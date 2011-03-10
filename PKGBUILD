@@ -1,6 +1,6 @@
 # Maintainer: Jan "heftig" Steffens <jan.steffens@gmail.com>
 pkgname=gnome-video-effects
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="A collection of GStreamer effects"
 arch=('any')
@@ -9,7 +9,7 @@ license=('GPL2')
 depends=('gstreamer0.10')
 makedepends=('intltool')
 source=(http://download.gnome.org/sources/$pkgname/${pkgver%.*}/$pkgname-$pkgver.tar.bz2)
-sha256sums=('1247e8dbaf5c062ad19d84a40dba285d7ad9d4142cee00a4c13bccde0093bc16')
+sha256sums=('c637f81f5da65846247c6f28d139a7ac0ef294c737cd0da5288b4d2e36b08e7d')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
