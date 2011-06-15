@@ -2,7 +2,7 @@
 
 pkgname=moc
 pkgver=20110528
-pkgrel=2
+pkgrel=3
 pkgdesc="An ncurses console audio player with support for the mp3, ogg, and wave formats"
 arch=('i686' 'x86_64')
 url="http://moc.daper.net/"
