@@ -1,7 +1,8 @@
-# Maintainer: Jan "heftig" Steffens <jan.steffens@gmail.com>
+# Maintainer: Jan Alexander Steffens (heftig) <jan.steffens@gmail.com>
+
 pkgname=gnome-video-effects
 pkgver=0.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A collection of GStreamer effects"
 arch=('any')
 url="http://www.gtk.org/"
@@ -21,7 +22,7 @@ build() {
 
 package() {
   cd "$srcdir/$pkgname-$pkgver"
-  make DESTDIR="${pkgdir}" install
+  make DESTDIR="$pkgdir" install
 }
 
 # vim:set ts=2 sw=2 et:
