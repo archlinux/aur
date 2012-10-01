@@ -2,7 +2,7 @@
 
 pkgname=moc
 pkgver=20120717
-pkgrel=1
+pkgrel=2
 pkgdesc="An ncurses console audio player designed to be powerful and easy to use"
 arch=('i686' 'x86_64')
 url="http://moc.daper.net/"
