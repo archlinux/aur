@@ -2,7 +2,7 @@
 
 pkgname=moc
 pkgver=2.5beta1
-pkgrel=3
+pkgrel=4
 epoch=1
 pkgdesc="An ncurses console audio player designed to be powerful and easy to use"
 arch=('i686' 'x86_64')
@@ -40,9 +40,13 @@ mksource() {
   gpg --detach-sign --use-agent -u ${GPGKEY} ${pkgname}-${pkgver}.tar.xz
 }
 
-build() {
-  cd "${srcdir}/${pkgname}-2.5.0-beta1"
+prepare() {
+  cd ${pkgname}-2.5.0-beta1
   patch -p0 -i "${srcdir}/moc-ffmpeg.patch"
+}
+
+build() {
+  cd ${pkgname}-2.5.0-beta1
   ./configure --prefix=/usr --without-rcc \
     --with-oss --with-alsa --with-jack --with-aac --with-mp3 \
     --with-musepack --with-vorbis --with-flac --with-wavpack \
@@ -52,6 +56,6 @@ build() {
 }
 
 package() {
-  cd "${srcdir}/${pkgname}-2.5.0-beta1"
+  cd ${pkgname}-2.5.0-beta1
   make DESTDIR="${pkgdir}" install
 }
