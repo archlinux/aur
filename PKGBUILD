@@ -51,7 +51,7 @@ build() {
     --with-oss --with-alsa --with-jack --with-aac --with-mp3 \
     --with-musepack --with-vorbis --with-flac --with-wavpack \
     --with-sndfile --with-modplug --with-ffmpeg --with-speex \
-    --with-samplerate --with-curl --disable-debug
+    --with-samplerate --with-curl  --disable-cache --disable-debug
   make
 }
 
