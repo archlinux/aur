@@ -17,7 +17,6 @@ optdepends=('speex: for using the speex plugin'
             'wavpack: for using the wavpack plugin' 
             'faad2: for using the aac plugin' 
 	    'libmodplug: for using the modplug plugin')
-options=('!libtool')
 source=(ftp://ftp.daper.net/pub/soft/moc/unstable/moc-2.5.0-beta1.tar.bz2{,.sig} \
         moc-ffmpeg.patch)
 sha1sums=('4030a1fa5c7cfef06909c54d8c7a1fbb93f23caa'
