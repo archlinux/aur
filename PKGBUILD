@@ -20,6 +20,7 @@ optdepends=('speex: for using the speex plugin'
 source=(http://ftp.daper.net/pub/soft/moc/stable/${pkgname}-${pkgver}.tar.bz2{,.sig})
 sha1sums=('a02c10075541995771dbdccb7f2d0ecd19d70b81'
           'SKIP')
+validpgpkeys=('59359B80406D9E73E80599BEF3121E4F2885A7AA')
 
 build() {
   cd ${pkgname}-${pkgver}
