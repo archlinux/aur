@@ -2,7 +2,7 @@
 
 pkgname=moc
 pkgver=2.5.0
-pkgrel=4
+pkgrel=5
 epoch=1
 pkgdesc="An ncurses console audio player designed to be powerful and easy to use"
 arch=('i686' 'x86_64')
