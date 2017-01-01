@@ -1,7 +1,7 @@
 # Maintainer: Eric Bélanger <eric@archlinux.org>
 
 pkgname=moc
-pkgver=2.5.1
+pkgver=2.5.2
 pkgrel=1
 epoch=1
 pkgdesc="An ncurses console audio player designed to be powerful and easy to use"
@@ -18,7 +18,7 @@ optdepends=('speex: for using the speex plugin'
             'faad2: for using the aac plugin'
 	    'libmodplug: for using the modplug plugin')
 source=(http://ftp.daper.net/pub/soft/moc/stable/${pkgname}-${pkgver}.tar.bz2{,.sig})
-sha1sums=('9e9a9bf0260cd7d7c170e4ef957041cf2275de32'
+sha1sums=('9d27a929b63099416263471c16367997c0ae6dba'
           'SKIP')
 validpgpkeys=('59359B80406D9E73E80599BEF3121E4F2885A7AA')
 
