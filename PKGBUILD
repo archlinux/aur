@@ -3,10 +3,11 @@
 pkgname=gnome-video-effects
 pkgver=0.4.2
 pkgrel=1
-pkgdesc="A collection of GStreamer effects"
+pkgdesc="Collection of GStreamer effects for GNOME"
 arch=(any)
 url="https://git.gnome.org/browse/gnome-video-effects"
 license=(GPL2)
+depends=(gst-plugins-good gst-plugins-bad frei0r-plugins)
 makedepends=(intltool gnome-common git)
 _commit=931719e48d9b43945955c82670a9cd788ebb77a2  # master~1
 source=("git+$url#commit=$_commit")
