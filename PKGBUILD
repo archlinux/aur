@@ -1,15 +1,15 @@
 # Maintainer: Jan Alexander Steffens (heftig) <jan.steffens@gmail.com>
 
 pkgname=gnome-video-effects
-pkgver=0.4.1+56+g393c78f
+pkgver=0.4.2
 pkgrel=1
 pkgdesc="A collection of GStreamer effects"
 arch=(any)
 url="https://git.gnome.org/browse/gnome-video-effects"
 license=(GPL2)
 makedepends=(intltool gnome-common git)
-_commit=393c78fc9a7dd0a78383b50f0ea08139160377df
-source=("git://git.gnome.org/gnome-video-effects#commit=$_commit")
+_commit=931719e48d9b43945955c82670a9cd788ebb77a2  # master~1
+source=("git+$url#commit=$_commit")
 sha256sums=('SKIP')
 
 pkgver() {
@@ -19,6 +19,8 @@ pkgver() {
 
 prepare() {
   cd $pkgname
+  # Add missing tag for pkgver()
+  git tag -f 0.4.2 931719e48d9b43945955c82670a9cd788ebb77a2
   NOCONFIGURE=1 ./autogen.sh
 }
 
