@@ -5,13 +5,13 @@ pkgver=0.4.3+13+g6867955
 pkgrel=1
 pkgdesc="Collection of GStreamer effects for GNOME"
 arch=(any)
-url="https://git.gnome.org/browse/gnome-video-effects"
+url="https://gitlab.gnome.org/GNOME/gnome-video-effects"
 license=(GPL2)
 depends=(gst-plugins-good gst-plugins-bad frei0r-plugins)
 makedepends=(intltool gnome-common git)
 _commit=68679559275ebcfe17b7591687268514b7d0b2b4  # master
 groups=(gnome)
-source=("git+$url#commit=$_commit")
+source=("git+$url.git#commit=$_commit")
 sha256sums=('SKIP')
 
 pkgver() {
