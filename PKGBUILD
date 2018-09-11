@@ -5,7 +5,7 @@
 pkgname=code
 pkgdesc='The Open Source build of Visual Studio Code (vscode) editor'
 pkgver=1.27.1
-pkgrel=2
+pkgrel=3
 arch=('x86_64')
 url='https://github.com/Microsoft/vscode'
 license=('MIT')
@@ -53,6 +53,10 @@ prepare() {
 
   # See https://github.com/MicrosoftDocs/live-share/issues/262 for details
   patch -p1 < ../code-liveshare.patch
+
+  # Build native modules for system electron
+  local _target=$(</usr/lib/electron/version)
+  sed -i "s/^target .*/target \"${_target//v/}\"/" .yarnrc
 }
 
 build() {
@@ -60,20 +64,10 @@ build() {
 
   yarn install --arch=$_vscode_arch
 
-  # Rebuild native npm modules for system electron
-  # See https://electronjs.org/docs/tutorial/using-native-node-modules for details
-  sed -i '/postinstall/d' node_modules/vscode-ripgrep/package.json
-  npm rebuild \
-      --arch=$_vscode_arch \
-      --runtime=electron \
-      --target=$(</usr/lib/electron/version) \
-      --disturl=https://atom.io/download/electron \
-      --build-from-source
-
   # The default memory limit may be too low for current versions of node
-  # to successfully build vscode.  Uncomment this to set it to 2GB, or
-  # change it if this number still doesn't work for your system.
-  mem_limit="--max_old_space_size=2048"
+  # to successfully build vscode. Change it if this number still doesn't
+  # work for your system.
+  mem_limit="--max_old_space_size=4096"
 
   if ! /usr/bin/node $mem_limit /usr/bin/gulp vscode-linux-$_vscode_arch-min
   then
