@@ -1,12 +1,12 @@
 pkgbase = fish-fishtape
 	pkgdesc = TAP-based test runner for the fish shell
-	pkgver = 4.0.0
+	pkgver = 4.1.0
 	pkgrel = 1
 	url = https://github.com/jorgebucaran/fishtape
 	arch = any
 	license = MIT
 	depends = fish>=3.0
-	source = fish-fishtape-4.0.0.tar.gz::https://github.com/jorgebucaran/fishtape/archive/4.0.0.tar.gz
-	sha256sums = 710571c84b7c58f93ed292c04d557e4b85717aa3340d010d0d6425e47feb250b
+	source = fish-fishtape-4.1.0.tar.gz::https://github.com/jorgebucaran/fishtape/archive/4.1.0.tar.gz
+	sha256sums = edc3c2d130c7b7544d98b2c2d0dfee407c812938d8791631a2b5bd635d3927ed
 
 pkgname = fish-fishtape
