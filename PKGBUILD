@@ -1,7 +1,7 @@
 # Maintainer: Lennard Hofmann <lennard dot hofmann at web dot de>
 pkgname=fish-fishtape
 _reponame=fishtape
-pkgver=4.1.0
+pkgver=4.1.1
 pkgrel=1
 pkgdesc='TAP-based test runner for the fish shell'
 arch=(any)
@@ -9,7 +9,7 @@ url="https://github.com/jorgebucaran/$_reponame"
 license=(MIT)
 depends=('fish>=3.0')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz")
-sha256sums=('edc3c2d130c7b7544d98b2c2d0dfee407c812938d8791631a2b5bd635d3927ed')
+sha256sums=('cc17a374177e5d734f9739c3618dfe2c792c80c56c8a26f2498a4046af6b298a')
 
 package() {
 	cd "$_reponame-$pkgver"
