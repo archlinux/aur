@@ -2,8 +2,8 @@
 
 pkgname=fiery
 pkgver=1.1.0
-pkgrel=1
-pkgdesc='Mobile Git repository manager'
+pkgrel=2
+pkgdesc='A convergent web browser'
 url='A convergent web browser'
 arch=(x86_64)
 license=(GPL3)
