@@ -2,8 +2,8 @@
 
 pkgname=maui-station
 _pkgname=station
-pkgver=2.2.2
-pkgrel=2
+pkgver=3.0.0
+pkgrel=1
 pkgdesc='Convergent terminal emulator'
 url='https://mauikit.org/'
 arch=(x86_64)
@@ -12,7 +12,7 @@ depends=(mauikit-filebrowsing mauikit-terminal hicolor-icon-theme)
 makedepends=(extra-cmake-modules)
 groups=(maui)
 source=(https://download.kde.org/stable/maui/$_pkgname/$pkgver/$_pkgname-$pkgver.tar.xz)
-sha256sums=('4ba7c25252dc05257c812e120fc2627b1c1f406d8b189caf1e3481b9e4347aeb')
+sha256sums=('2641b59ff1f3c4e19e7edf4612cff16d66f3ba5b2562930345ae33882a6e7112')
 
 build() {
   cmake -B build -S $_pkgname-$pkgver
