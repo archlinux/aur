@@ -2,9 +2,9 @@
 
 pkgname=fiery
 pkgver=1.1.0
-pkgrel=2
+pkgrel=3
 pkgdesc='A convergent web browser'
-url='A convergent web browser'
+url='https://mauikit.org/'
 arch=(x86_64)
 license=(GPL3)
 depends=(mauikit-filebrowsing qt5-webengine)
