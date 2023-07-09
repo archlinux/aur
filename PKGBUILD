@@ -21,10 +21,6 @@ package() {
     $pkgname
 
   cd "$pkgdir"
-  # npm gives ownership of ALL FILES to build user
-  # https://bugs.archlinux.org/task/63396
-  chown -R root:root .
-
   # Delete unnecessary JavaScript source maps
   find usr/lib -depth -name "*.map" -delete
 
