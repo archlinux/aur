@@ -3,7 +3,7 @@
 # Contributor: Tomasz Jakub Rup <tomasz.rup@gmail.com>
 
 pkgname=pnpm
-pkgver=8.6.6
+pkgver=8.6.7
 pkgrel=1
 pkgdesc='Fast, disk space efficient package manager'
 arch=('any')
@@ -12,7 +12,7 @@ license=('MIT')
 depends=("nodejs>=16.14")
 makedepends=('jq' 'npm')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/pnpm/$pkgname/archive/v$pkgver.tar.gz")
-b2sums=('b569d10c8858b3d04c0b1b3fa6d4888639eb5618e3e8b498efb9dacb2c51a036582d9d573b7e645baaa86359cfe7482798d4e2659db717fef4ff16ccd9906648')
+b2sums=('b270fc45bfcaad0f0e0cfe247b4a5d84bf305b3b6093eab686b5ffd6ee708804637639a975a3bf10df92efc78559bf4dde10a3b099c3c3b2719847be1907706f')
 
 package() {
   npm install -g \
