@@ -1,29 +1,16 @@
 # Maintainer: Antonio Rojas <arojas@archlinux.org>
 
 pkgname=kcalutils
-pkgver=24.01.85
+pkgver=23.08.4
 pkgrel=1
 pkgdesc='The KDE calendar utility library'
 arch=(x86_64)
 url='https://kontact.kde.org'
 license=(LGPL)
-depends=(gcc-libs
-         glibc
-         kcalendarcore
-         kcodecs
-         kcoreaddons
-         ki18n
-         kiconthemes
-         kidentitymanagement
-         ktexttemplate
-         kwidgetsaddons
-         qt6-base)
-makedepends=(doxygen
-             extra-cmake-modules
-             qt6-doc
-             qt6-tools)
-source=(https://download.kde.org/unstable/release-service/$pkgver/src/$pkgname-$pkgver.tar.xz{,.sig})
-sha256sums=('dedb3b1a79550ed35fe3c9d772d3a8f221af193d5065230a6dd1ff840e50fe5d'
+depends=(kcalendarcore5 kidentitymanagement grantlee)
+makedepends=(extra-cmake-modules doxygen qt5-tools)
+source=(https://download.kde.org/stable/release-service/$pkgver/src/$pkgname-$pkgver.tar.xz{,.sig})
+sha256sums=('a4e549be3711a409cd49ed0147ffe4f228e207e21f1fffb00ff171462d4b569d'
             'SKIP')
 validpgpkeys=(CA262C6C83DE4D2FB28A332A3A6A4DB839EAA6D7  # Albert Astals Cid <aacid@kde.org>
               F23275E4BF10AFC1DF6914A6DBD2CE893E2D1C87  # Christoph Feck <cfeck@kde.org>
