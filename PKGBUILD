@@ -25,4 +25,6 @@ build() {
 
 package() {
   DESTDIR="$pkgdir" cmake --install build
+# Install missing header
+  install -Dm644 $pkgname-$pkgver/src/code/geolocation/kdtree.hpp -t "$pkgdir"/usr/include/MauiKit3/ImageTools
 }
