@@ -6,8 +6,8 @@ pkgname=code
 pkgdesc='The Open Source build of Visual Studio Code (vscode) editor'
 # Important: Remember to check https://github.com/microsoft/vscode/wiki/How-to-Contribute#prerequisites for target node version
 _electron=electron27
-pkgver=1.87.0
-pkgrel=2
+pkgver=1.87.1
+pkgrel=1
 arch=('x86_64')
 url='https://github.com/microsoft/vscode'
 license=('MIT')
@@ -100,7 +100,7 @@ prepare() {
   patch -p1 -i "$srcdir/clipath.patch"
 
   # electron checksum
-  echo -e "\n21b6d9bcf1f810738be17a47321a05e23feed087984f0187302098a19989ca63 *electron-v27.3.4-linux-x64.zip" >> build/checksums/electron.txt
+  echo -e "\n00de8895210c372d5e9884575047f4105a9fbf9e712a6d4e6f618be0b9a59d2d *electron-v27.3.5-linux-x64.zip" >> build/checksums/electron.txt
 }
 
 build() {
