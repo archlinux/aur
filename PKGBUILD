@@ -15,6 +15,7 @@ sha512sums=('716bb6b85cd6ece72f035eb5a7aaa4f36dfa4b2e899bef224c5080910bb91dd442c
 
 build() {
   cd xfs-${pkgver}
+  CFLAGS+=" -Wno-error=array-bounds"
   ./configure --prefix=/usr --sysconfdir=/etc
   make
 }
