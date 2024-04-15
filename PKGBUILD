@@ -110,16 +110,18 @@ prepare() {
   # The build process wants a zipped electron, let's construct one from system electron and put it in cache.
   local _electron_ver=$(</usr/lib/$_electron/version)
   local _hash=$(echo -n "https://github.com/electron/electron/releases/download/v$_electron_ver" | sha256sum | cut -d ' ' -f 1)
-  local _cache_dir="$HOME/.cache/electron/$_hash"
-  local _electron_zip="electron-v$_electron_ver-linux-$_electron_arch.zip"
+  export XDG_CACHE_HOME="$srcdir" # Don't let our manually created electron zip appear in users' cache dir
+  local _cache_dir="$XDG_CACHE_HOME/electron/$_hash"
   mkdir -p "$_cache_dir"
+  local _electron_zip="electron-v$_electron_ver-linux-$_electron_arch.zip"
   cd "/usr/lib/$_electron" && zip -r "$_cache_dir/$_electron_zip" . && cd -
-  echo "$(sha256sum "$_cache_dir/$_electron_zip" | cut -d " " -f 1) *$_electron_zip" >> build/checksums/electron.txt
+  echo "$(sha256sum "$_cache_dir/$_electron_zip" | cut -d " " -f 1) *$_electron_zip" > build/checksums/electron.txt
 }
 
 build() {
   cd vscode
   export ELECTRON_SKIP_BINARY_DOWNLOAD=1 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+  export XDG_CACHE_HOME="$srcdir"
   yarn install --arch=$_vscode_arch
   gulp --max_old_space_size=8192 \
        --openssl-legacy-provider \
