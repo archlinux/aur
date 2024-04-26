@@ -1,7 +1,7 @@
 # Maintainer: Antonio Rojas <arojas@archlinux.org>
 
 pkgname=kcalutils
-pkgver=24.02.2
+pkgver=24.04.80
 pkgrel=1
 pkgdesc='The KDE calendar utility library'
 arch=(x86_64)
@@ -22,8 +22,8 @@ makedepends=(doxygen
              extra-cmake-modules
              qt6-doc
              qt6-tools)
-source=(https://download.kde.org/stable/release-service/$pkgver/src/$pkgname-$pkgver.tar.xz{,.sig})
-sha256sums=('8a47ff05e7ef218e2a4836d8db16280ef631e9b90d9b5dff8c56a4ccae8d1c8d'
+source=(https://download.kde.org/unstable/release-service/$pkgver/src/$pkgname-$pkgver.tar.xz{,.sig})
+sha256sums=('5db418aaa5ee8eb4539a035c94b40bd957ef4981620fba0623547d1076c2a76f'
             'SKIP')
 validpgpkeys=(CA262C6C83DE4D2FB28A332A3A6A4DB839EAA6D7  # Albert Astals Cid <aacid@kde.org>
               F23275E4BF10AFC1DF6914A6DBD2CE893E2D1C87  # Christoph Feck <cfeck@kde.org>
