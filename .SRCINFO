@@ -1,15 +1,15 @@
 pkgbase = pnpm
 	pkgdesc = Fast, disk space efficient package manager
-	pkgver = 8.15.2
-	pkgrel = 2
+	pkgver = 9.1.0
+	pkgrel = 1
 	url = https://pnpm.io
 	arch = any
 	license = MIT
 	makedepends = git
 	makedepends = pnpm
 	depends = node-gyp
-	source = git+https://github.com/pnpm/pnpm.git#tag=v8.15.2?signed
+	source = git+https://github.com/pnpm/pnpm.git#tag=v9.1.0?signed
 	validpgpkeys = 7B74D1299568B586BA9962B5649E4D4AF74E7DEC
-	b2sums = 7abefa614be20bf90e1bf7cf47ee0d2700c5085931a91412fb477d9ea5cc75bf5e10a75a047afa4bef5fd0db5e99258c995a9f3f465d4b04ab6991afc47fcbc2
+	b2sums = 5e75a7b935f33706cf9d92366464c940a74d904890e0745e8405d7d849a6071e991c0456fb54ade668c07f34aea4469c18bde75acfae8685253a91d75ee2fe85
 
 pkgname = pnpm

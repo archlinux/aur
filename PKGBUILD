@@ -3,8 +3,8 @@
 # Contributor: Tomasz Jakub Rup <tomasz.rup@gmail.com>
 
 pkgname=pnpm
-pkgver=8.15.2
-pkgrel=2
+pkgver=9.1.0
+pkgrel=1
 pkgdesc='Fast, disk space efficient package manager'
 arch=('any')
 url=https://pnpm.io
@@ -12,13 +12,11 @@ license=('MIT')
 depends=('node-gyp')
 makedepends=('git' 'pnpm')
 source=("git+https://github.com/$pkgname/$pkgname.git#tag=v$pkgver?signed")
-b2sums=('7abefa614be20bf90e1bf7cf47ee0d2700c5085931a91412fb477d9ea5cc75bf5e10a75a047afa4bef5fd0db5e99258c995a9f3f465d4b04ab6991afc47fcbc2')
+b2sums=('5e75a7b935f33706cf9d92366464c940a74d904890e0745e8405d7d849a6071e991c0456fb54ade668c07f34aea4469c18bde75acfae8685253a91d75ee2fe85')
 validpgpkeys=('7B74D1299568B586BA9962B5649E4D4AF74E7DEC') # Zoltan Kochan <z@kochan.io>
 
 build() {
   cd $pkgname/$pkgname
-  git cherry-pick --no-commit 7f0aae82db3628581bc704a394ef025ab258ab28
-
   pnpm install --frozen-lockfile
   pnpm run compile
 }
@@ -33,5 +31,5 @@ package() {
   cp -r bin package.json "$pkgdir"/$mod_dir
   install -Dt "$pkgdir"/usr/share/licenses/$pkgname LICENSE
   cd dist
-  cp -r $pkgname.cjs pnpmrc scripts worker.js "$pkgdir"/$mod_dir/dist
+  cp -r $pkgname.cjs pnpmrc templates worker.js "$pkgdir"/$mod_dir/dist
 }
