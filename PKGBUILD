@@ -2,7 +2,7 @@
 
 pkgname=mauikit-imagetools
 pkgver=4.0.0
-pkgrel=2
+pkgrel=3
 pkgdesc='MauiKit Image Tools Components'
 url='https://mauikit.org/'
 arch=(x86_64)
@@ -27,7 +27,7 @@ source=(https://download.kde.org/stable/maui/$pkgname/$pkgver/$pkgname-$pkgver.t
         fix-path.patch)
 sha256sums=('7f1f02924691cc764af5f79c0c227735d75cdc3c68457160bd302ccee1699f02'
             'SKIP'
-            'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855')
+            'e2bf50fd2859776c49190e791b00e3c352442810a27f5ceceb691a04d5b54d76')
 validpgpkeys=(023625C8D02C0D8C15C3BABB86C793550794FEB8) # Camilo Higuita <milo.h@aol.com>                                    
 
 prepare() {
