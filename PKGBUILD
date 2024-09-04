@@ -2,7 +2,7 @@
 
 pkgname=mauikit-archiver
 pkgver=4.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc='QtQuick plugin for online archived/compressed files management'
 url='https://mauikit.org/'
 arch=(x86_64)
@@ -28,4 +28,6 @@ build() {
 
 package() {
   DESTDIR="$pkgdir" cmake --install build
+# Workaround https://invent.kde.org/maui/index-fm/-/issues/76
+  sed -e '/prefer/d' -i "$pkgdir"/usr/lib/qt6/qml/org/mauikit/archiver/qmldir
 }
