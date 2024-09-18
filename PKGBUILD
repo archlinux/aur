@@ -3,7 +3,7 @@
 # Contributor: Tomasz Jakub Rup <tomasz.rup@gmail.com>
 
 pkgname=pnpm
-pkgver=9.9.0
+pkgver=9.10.0
 pkgrel=1
 pkgdesc='Fast, disk space efficient package manager'
 arch=(any)
@@ -15,7 +15,7 @@ makedepends=(
   pnpm
 )
 source=("git+https://github.com/$pkgname/$pkgname.git#tag=v$pkgver?signed")
-b2sums=('3a0ea872b73be28f56400a35f66238511fd1ad37054ee6f0ef606c64144a7bcdf01e1ee6a0524663235303a7070af16a5f00522b7951a8f96a8facbe2fa001d1')
+b2sums=('450da3e8d0923a22c2a44d8837cd50e25c176f3e53e0deaa9a683a5f6c817b2cf0b54d58ff4264c8237167985773fcfdfd759260618476b40e4648e6897d9b3d')
 validpgpkeys=(7B74D1299568B586BA9962B5649E4D4AF74E7DEC) # Zoltan Kochan <z@kochan.io>
 
 prepare() {
