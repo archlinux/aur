@@ -3,7 +3,7 @@
 # Contributor: Tomasz Jakub Rup <tomasz.rup@gmail.com>
 
 pkgname=pnpm
-pkgver=9.15.3
+pkgver=10.0.0
 pkgrel=1
 pkgdesc='Fast, disk space efficient package manager'
 arch=(any)
@@ -15,12 +15,12 @@ makedepends=(
   pnpm
 )
 source=("git+https://github.com/$pkgname/$pkgname.git#tag=v$pkgver?signed")
-b2sums=('964b1f0b5a132c3800ab3f5fe324ca76146530c13062e86e6cc37c6ed865e3f0c8e2eba8751644b5e077237b743bd18453a226a6c8cbb4621639197352e34c31')
+b2sums=('ae968c6ba56d380f39dca6c8f619601cd4728f49d230e1496ed967ab5f1c95223dade6c61b8145413bef860516e82de074a384f33f179c92f7727b467ca892b5')
 validpgpkeys=(7B74D1299568B586BA9962B5649E4D4AF74E7DEC) # Zoltan Kochan <z@kochan.io>
 
 prepare() {
   cd $pkgname/$pkgname
-  pnpm install # --frozen-lockfile currently requires pre-release pnpm 10
+  pnpm install # --frozen-lockfile
 }
 
 build() {
