@@ -4,7 +4,7 @@
 
 pkgname=pnpm
 pkgver=10.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Fast, disk space efficient package manager'
 arch=(any)
 url=https://pnpm.io
@@ -20,7 +20,7 @@ validpgpkeys=(7B74D1299568B586BA9962B5649E4D4AF74E7DEC) # Zoltan Kochan <z@kocha
 
 prepare() {
   cd $pkgname/$pkgname
-  pnpm install # --frozen-lockfile
+  pnpm install --frozen-lockfile
 }
 
 build() {
