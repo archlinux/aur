@@ -44,6 +44,10 @@ case "$CARCH" in
     _vscode_arch=arm
     _electron_arch=armv7l
     ;;
+  aarch64)
+    _vscode_arch=arm64
+    _electron_arch=arm64
+    ;;
   riscv64)
     _vscode_arch=riscv64
     _electron_arch=riscv64
