@@ -1,6 +1,6 @@
 pkgbase = pnpm
 	pkgdesc = Fast, disk space efficient package manager
-	pkgver = 10.6.0
+	pkgver = 10.6.1
 	pkgrel = 1
 	url = https://pnpm.io
 	arch = any
@@ -8,8 +8,8 @@ pkgbase = pnpm
 	makedepends = git
 	makedepends = pnpm
 	depends = node-gyp
-	source = git+https://github.com/pnpm/pnpm.git#tag=v10.6.0?signed
+	source = git+https://github.com/pnpm/pnpm.git#tag=v10.6.1?signed
 	validpgpkeys = 7B74D1299568B586BA9962B5649E4D4AF74E7DEC
-	b2sums = 91b91c18ccb5e4e8f6ddeaaf3809d7cbd3377e65512272bd209039c3efac81a22b5955d9cc5f0a756c7176e6118065e96a39cf066785ca4e66fed4815eab50ca
+	b2sums = 1ad0edd02be6cecdc366bf134fe0e82e071e0404834c35f10cfd88207d4934df515790a9d472d23823b362678108e5f33842ef3eae3586f291e7c917661a1f28
 
 pkgname = pnpm
