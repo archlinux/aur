@@ -6,7 +6,7 @@ pkgname=code
 pkgdesc='The Open Source build of Visual Studio Code (vscode) editor'
 # Important: Remember to check https://github.com/microsoft/vscode/wiki/How-to-Contribute#prerequisites for target node version
 _electron=electron34
-pkgver=1.99.3
+pkgver=1.100.0
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/microsoft/vscode'
@@ -22,7 +22,7 @@ source=(vscode::"git+https://github.com/microsoft/vscode.git#tag=$pkgver"
         'code.sh'
         'product_json.diff'
         'clipath.patch')
-sha512sums=('5e6abd2d1f82ffc594a4f5783ffcdcfaa418ef17d39ee4275e86f7995c1c2496c6de0cb702760f8a383247241e2b07dc5253fdbf983589dd1a4b63c753f2c2b0'
+sha512sums=('7854ae66a606b446628bc39d1c0a0ca95ffc549cbfcc5f969cc5c4a9d20b0f49c80a1dc39d2e039c5cbd1fb11282c1f1e681253ad5d0f54ea9f44747870e8424'
             '793f9ff6306e3992ac89802d98110cba288ea1181a901467333293b7d76182ef9792c2a39ff49d9347a18a174b1f42bc58862091dff583f4146c2704eea28033'
             '937299c6cb6be2f8d25f7dbc95cf77423875c5f8353b8bd6cd7cc8e5603cbf8405b14dbf8bd615db2e3b36ed680fc8e1909410815f7f8587b7267a699e00ab37'
             'b1aa0d7c5b3e3e8ba1172822d75ea38e90efc431b270e0b4ca9e45bf9c0be0f60922c8618969ef071b5b6dbd9ac9f030294f1bf49bcc28c187b46d113dca63a7'
