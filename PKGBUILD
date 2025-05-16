@@ -15,20 +15,18 @@ depends=($_electron 'libsecret' 'libx11' 'libxkbfile' 'ripgrep')
 optdepends=('bash-completion: Bash completions'
             'zsh-completions: ZSH completitons'
             'x11-ssh-askpass: SSH authentication')
-makedepends=('gulp' 'git' 'npm' 'python' 'nodejs-lts-iron' 'desktop-file-utils' 'zip' 'jq')
+makedepends=('git' 'nodejs-lts-iron' 'npm' 'pnpm' 'gulp' 'python' 'desktop-file-utils' 'zip' 'jq')
 provides=('vscode')
 source=(vscode::"git+https://github.com/microsoft/vscode.git#tag=$pkgver"
         'code.mjs'
         'code.sh'
         'product_json.diff'
-        'clipath.patch'
-        'vcse-sign-package.patch')
+        'clipath.patch')
 sha512sums=('2694841afae736d7424d9f6ed4a9eebcccd1b6e167682c454da639b37a3442e62d405b009d28e138cc56de03b0711fedf6d28f5a2b0fdd105962421d9d563b6f'
             '793f9ff6306e3992ac89802d98110cba288ea1181a901467333293b7d76182ef9792c2a39ff49d9347a18a174b1f42bc58862091dff583f4146c2704eea28033'
             '937299c6cb6be2f8d25f7dbc95cf77423875c5f8353b8bd6cd7cc8e5603cbf8405b14dbf8bd615db2e3b36ed680fc8e1909410815f7f8587b7267a699e00ab37'
             'b1aa0d7c5b3e3e8ba1172822d75ea38e90efc431b270e0b4ca9e45bf9c0be0f60922c8618969ef071b5b6dbd9ac9f030294f1bf49bcc28c187b46d113dca63a7'
-            'e570b30cd470190aa56596913478d5fb8ba265a0f8c9d1408ea2118612cc69a360cc55e4523c3dc9c65f73e3dea53fc6620c97f6592fb9f86c3aca51ad3d9744'
-            'd919ed061cad4cc5a067e0448a14bfcf3bbc273b6c762c020b886d6330e3b081ca5ccf4de08fd30b4050ad46f2fca666d4db080f504e54985f1d419ba46d3dd1')
+            'e570b30cd470190aa56596913478d5fb8ba265a0f8c9d1408ea2118612cc69a360cc55e4523c3dc9c65f73e3dea53fc6620c97f6592fb9f86c3aca51ad3d9744')
 
 # Even though we don't officially support other archs, let's
 # allow the user to use this PKGBUILD to compile the package
@@ -112,7 +110,6 @@ prepare() {
   sed -i 's|@@APPNAME@@|code-oss|g' resources/completions/{bash/code-oss,zsh/_code-oss}
 
   patch -p1 -i "$srcdir/clipath.patch"
-  patch -p1 -i "$srcdir/vcse-sign-package.patch"
 
   # The build process wants a zipped electron, let's construct one from system electron and put it in cache.
   local _hash=$(echo -n "https://github.com/electron/electron/releases/download/v$_electronver" | sha256sum | cut -d ' ' -f 1)
@@ -128,6 +125,7 @@ build() {
   cd vscode
   export ELECTRON_SKIP_BINARY_DOWNLOAD=1 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
   export XDG_CACHE_HOME="$srcdir"
+  pnpm add @vscode/vsce-sign @vscode/vsce-sign-linux-$_vscode_arch
   npm install --cpu=$_vscode_arch
   gulp --max_old_space_size=8192 \
        --openssl-legacy-provider \
