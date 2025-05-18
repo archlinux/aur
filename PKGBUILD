@@ -114,13 +114,13 @@ prepare() {
 
   patch -p1 -i "$srcdir/clipath.patch"
 
-  # The build process wants a zipped electron, let's construct one from system electron and put it in cache.
+  # Put a fake of zipped electron required by the build process.
   local _hash=$(echo -n "https://github.com/electron/electron/releases/download/v$_electronver" | sha256sum | cut -d ' ' -f 1)
   export XDG_CACHE_HOME="$srcdir" # Don't let our manually created electron zip appear in users' cache dir
   local _cache_dir="$XDG_CACHE_HOME/electron/$_hash"
   mkdir -p "$_cache_dir"
   local _electron_zip="electron-v$_electronver-linux-$_electron_arch.zip"
-  cd "/usr/lib/$_electron" && zip -r "$_cache_dir/$_electron_zip" . && cd -
+  zip -q "$_cache_dir/$_electron_zip" . -i .
   echo "$(sha256sum "$_cache_dir/$_electron_zip" | cut -d " " -f 1) *$_electron_zip" > build/checksums/electron.txt
 }
 
