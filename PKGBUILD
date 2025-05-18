@@ -15,7 +15,7 @@ depends=($_electron 'libsecret' 'libx11' 'libxkbfile' 'ripgrep')
 optdepends=('bash-completion: Bash completions'
             'zsh-completions: ZSH completitons'
             'x11-ssh-askpass: SSH authentication')
-makedepends=('git' 'nodejs-lts-iron' 'npm' 'pnpm' 'gulp' 'python' 'desktop-file-utils' 'zip' 'jq')
+makedepends=('git' 'nodejs-lts-iron' 'npm' 'pnpm' 'python' 'desktop-file-utils' 'zip' 'jq')
 provides=('vscode')
 source=(vscode::"git+https://github.com/microsoft/vscode.git#tag=$pkgver"
         'code.mjs'
@@ -129,9 +129,9 @@ build() {
   export ELECTRON_SKIP_BINARY_DOWNLOAD=1 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
   export XDG_CACHE_HOME="$srcdir"
   npm install --cpu=$_vscode_arch
-  gulp --max_old_space_size=8192 \
+  npm run gulp \
        --openssl-legacy-provider \
-       vscode-linux-$_vscode_arch-min
+       vscode-linux-${_vscode_arch}-min
 }
 
 package() {
