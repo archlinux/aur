@@ -69,6 +69,9 @@ prepare() {
   fi
   _electronver=$(jq -r '.packages[""].devDependencies.electron' package-lock.json)
 
+  # Add vsce-sign necessary for extensions' signature verification
+  pnpm add @vscode/vsce-sign @vscode/vsce-sign-linux-$_vscode_arch
+
   # Change electron binary name to the target electron
   sed -e "s|name=electron|name=$_electron |" \
       -e '/PKGBUILD/d' \
@@ -125,7 +128,6 @@ build() {
   cd vscode
   export ELECTRON_SKIP_BINARY_DOWNLOAD=1 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
   export XDG_CACHE_HOME="$srcdir"
-  pnpm add @vscode/vsce-sign @vscode/vsce-sign-linux-$_vscode_arch
   npm install --cpu=$_vscode_arch
   gulp --max_old_space_size=8192 \
        --openssl-legacy-provider \
