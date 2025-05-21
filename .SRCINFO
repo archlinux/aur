@@ -1,7 +1,7 @@
 pkgbase = code
 	pkgdesc = The Open Source build of Visual Studio Code (vscode) editor
 	pkgver = 1.100.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/microsoft/vscode
 	arch = x86_64
 	license = MIT
@@ -22,6 +22,8 @@ pkgbase = code
 	optdepends = zsh-completions: ZSH completitons
 	optdepends = x11-ssh-askpass: SSH authentication
 	provides = vscode
+	options = !strip
+	options = !debug
 	source = vscode::git+https://github.com/microsoft/vscode.git#tag=1.100.2
 	source = code.mjs
 	source = code.sh
