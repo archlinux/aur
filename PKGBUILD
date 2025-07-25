@@ -12,12 +12,15 @@ arch=('i686' 'x86_64')
 url="https://salsa.debian.org/debian/pristine-tar"
 license=('GPL-2.0-or-later AND BSD-3-Clause')
 depends=(
+  bzip2
+  glibc
   pbzip2
   perl
   pixz
   xdelta
   xdelta3
   xz
+  zlib
 )
 conflicts=('pristine-tar-git')
 checkdepends=('shunit2' 'diffoscope')
