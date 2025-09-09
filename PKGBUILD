@@ -5,7 +5,7 @@
 _pkgname='attempt'
 pkgname="$_pkgname-git"
 pkgver=1.0.1.r0.gc083e94
-pkgrel=1
+pkgrel=2
 pkgdesc='CLI tool for retrying fallible commands (development version)'
 arch=('aarch64' 'x86_64')
 license=('Unlicense')  # SPDX-License-Identifier: Unlicense
@@ -20,7 +20,7 @@ sha256sums=('SKIP')
 prepare() {
   cd "$_pkgname"
 
-  #git clean -dfx
+  git clean -dfx
 }
 
 pkgver() {

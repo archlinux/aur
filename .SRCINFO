@@ -1,7 +1,7 @@
 pkgbase = attempt-git
 	pkgdesc = CLI tool for retrying fallible commands (development version)
 	pkgver = 1.0.1.r0.gc083e94
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/MaxBondABE/attempt
 	arch = aarch64
 	arch = x86_64
