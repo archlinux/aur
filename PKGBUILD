@@ -3,7 +3,7 @@
 
 pkgname=dnote-server-bin
 _pkgname="${pkgname%-bin}"
-pkgver=3.3.0
+pkgver=3.4.0
 pkgrel=1
 pkgdesc="A simple command line notebook for programmers (Server)"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 source_x86_64=("https://github.com/dnote/dnote/releases/download/server-v${pkgver}/dnote_server_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("https://github.com/dnote/dnote/releases/download/server-v${pkgver}/dnote_server_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('53b5b4f2781afd18de813170d2573c07e69f6aeb053516efd30a984ab185248a')
-sha256sums_aarch64=('0220dbaaf2bda7cd66ee1b754fd2f739550e9409b61d2dc8710f35763fc6d541')
+sha256sums_x86_64=('01b0502cb644595a6c26cf0377bc4a175a9cfedd1653729b8a5779968d8722f7')
+sha256sums_aarch64=('01a2c98a26a926ed50223bd1609ec2a2b5484e028c48d67311dec3635af5359e')
 
 package() {
 	install -Dm 755 "${_pkgname}" "${pkgdir}/usr/bin/${_pkgname}"
