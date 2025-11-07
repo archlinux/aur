@@ -88,7 +88,10 @@ prepare() {
   patch -p1 -i ../0009-openvsx-extension-signature.patch
 
   # Set the commit and build date
-  sed -e "s/@COMMIT@/$(git rev-parse HEAD)/" -e "s/@DATE@/$(date -u -Is | sed 's/\+00:00/Z/')/" -i product.json
+  local _commit _date
+  _commit=$(git rev-parse HEAD)
+  _date=$(date -u -Is --date=@"$SOURCE_DATE_EPOCH" | sed 's/\+00:00/Z/')
+  sed -e "s/@COMMIT@/$_commit/" -e "s/@DATE@/$_date/" -i product.json
 
   # Build native modules for system electron
   sed -i "s/^target .*/target \"${_electronver//v/}\"/" .npmrc
