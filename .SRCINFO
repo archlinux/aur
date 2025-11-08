@@ -1,6 +1,6 @@
 pkgbase = dnote-cli-bin
 	pkgdesc = A simple command line notebook for programmers
-	pkgver = 0.18.1
+	pkgver = 0.19.0
 	pkgrel = 1
 	url = https://www.getdnote.com/
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = dnote-cli-bin
 	depends = glibc
 	provides = dnote-cli
 	conflicts = dnote-cli
-	source_x86_64 = https://github.com/dnote/dnote/releases/download/cli-v0.18.1/dnote_0.18.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = d2cede7c988ee8d0ce9a1ec9cfdb326252f467763c32272432609b220bf364b4
-	source_aarch64 = https://github.com/dnote/dnote/releases/download/cli-v0.18.1/dnote_0.18.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = 54ebc18085de22503bf50a01be2dad4c06395fbb5acebe93727a881f8357a10e
+	source_x86_64 = https://github.com/dnote/dnote/releases/download/cli-v0.19.0/dnote_0.19.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = aef90400de5152be3002955d5145a3d8a1e6dcacc105e7add07bd3c08241b861
+	source_aarch64 = https://github.com/dnote/dnote/releases/download/cli-v0.19.0/dnote_0.19.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 208abe72b7e1e3b08a226c83ada1044ef08347a6def982f1e250814b2ea8a665
 
 pkgname = dnote-cli-bin
