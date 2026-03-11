@@ -36,7 +36,7 @@ sha512sums=('7216146d43b6158c4ff1a11e41f25fda0c6978659b08aba2b663ebe71ea99e396c1
 
 # Even though we don't officially support other archs, let's
 # allow the user to use this PKGBUILD to compile the package
-# for his architecture
+# for their architecture
 case "$CARCH" in
   i686)
     _vscode_arch=ia32
