@@ -52,8 +52,9 @@ prepare() {
   # Do not run fixincludes
   sed -i 's@\./fixinc\.sh@-c true@' gcc/Makefile.in
 
-  # Arch Linux installs x86_64 libraries /lib
+  # Arch Linux installs 64bit libraries /lib
   sed -i '/m64=/s/lib64/lib/' gcc/config/i386/t-linux64
+  sed -i '/lp64=/s/lib64/lib/' gcc/config/aarch64/t-aarch64-linux
 
   mkdir -p "$srcdir/gcc-build"
 }
