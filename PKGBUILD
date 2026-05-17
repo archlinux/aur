@@ -18,7 +18,7 @@ _commands=('cpz' 'rmz')
 
 prepare() {
 	cd "$pkgname-$pkgver"
-	cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+	cargo fetch --locked --target "$(rustc --print host-tuple)"
 	# Yeah, right
 	export RUSTC_BOOTSTRAP=1
 }
