@@ -4,7 +4,7 @@
 
 pkgname=pnpm
 pkgver=11.1.3
-pkgrel=1
+pkgrel=2
 pkgdesc='Fast, disk space efficient package manager'
 arch=(any)
 url=https://pnpm.io
@@ -34,7 +34,9 @@ package() {
 
   install -d "$pkgdir"/{usr/bin,$mod_dir/dist}
   ln -s $mod_dir/bin/$pkgname.mjs "$pkgdir"/usr/bin/$pkgname
+  ln -s $mod_dir/bin/$pkgname.mjs "$pkgdir"/usr/bin/pn
   ln -s $mod_dir/bin/pnpx.mjs "$pkgdir"/usr/bin/pnpx
+  ln -s $mod_dir/bin/pnpx.mjs "$pkgdir"/usr/bin/pnx
 
   cd $pkgname/$pkgname
   cp -r bin package.json "$pkgdir"/$mod_dir
