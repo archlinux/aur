@@ -1,0 +1,5 @@
+[zenictra-bin]
+source = "github"
+github = "oxyzenQ-systems/zenictra"
+use_latest_release = true
+prefix = "v"

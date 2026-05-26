@@ -1,0 +1,20 @@
+pkgbase = zenictra-bin
+	pkgdesc = Kernel-level macro engine for Wayland, tapped by pure eBPF, clicked by one virtual pointer. Zero daemon. Boring and serious.
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/oxyzenQ-systems/zenictra
+	arch = x86_64
+	license = GPL-3.0-only
+	provides = zenictra
+	conflicts = zenictra
+	options = !strip
+	source_x86_64 = https://github.com/oxyzenQ-systems/zenictra/releases/download/v1.0.0/zenictra-v1.0.0-linux-amd64-v3-musl.tar.gz
+	source_x86_64 = https://github.com/oxyzenQ-systems/zenictra/releases/download/v1.0.0/zenictra-v1.0.0-linux-amd64-v3-musl.tar.gz.b3sum
+	source_x86_64 = https://github.com/oxyzenQ-systems/zenictra/releases/download/v1.0.0/zenictra-v1.0.0-linux-amd64-v3-musl.tar.gz.sha512sum
+	source_x86_64 = https://github.com/oxyzenQ-systems/zenictra/releases/download/v1.0.0/zenictra-v1.0.0-linux-amd64-v3-musl.tar.gz.shake256
+	sha256sums_x86_64 = cae2762bcc459e659fc6d352295064f1d34aef51c8ad758fe28dbf979adfff9e
+	sha256sums_x86_64 = 43a124af9f8b9b2448d3e4b41529b741ba37d751474c0b635551eb8686e1bccb
+	sha256sums_x86_64 = de58a162ddeee1571c02c931d7bc0045ed22a9afc868cc848f12f7675787c7a8
+	sha256sums_x86_64 = d743bcee2e58b416fade091ff423fceef9be76ccb7018d2b6ca7604e01b5683b
+
+pkgname = zenictra-bin
