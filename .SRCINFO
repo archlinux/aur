@@ -1,0 +1,20 @@
+pkgbase = zylaxion-bin
+	pkgdesc = Keyboard sound for Linux, decided in the kernel, synthesized in pure math. A passive eBPF input tap hears every keystroke; the zero-sample procedural engine voices it. Boring and stealth.
+	pkgver = 80.7.3
+	pkgrel = 1
+	url = https://github.com/oxyzenQ-systems/zylaxion
+	arch = x86_64
+	license = GPL-3.0-only
+	provides = zylaxion
+	conflicts = zylaxion
+	options = !strip
+	source_x86_64 = https://github.com/oxyzenQ-systems/zylaxion/releases/download/v80.7.3/zylaxion-v80.7.3-linux-amd64-v3-gnu.tar.gz
+	source_x86_64 = https://github.com/oxyzenQ-systems/zylaxion/releases/download/v80.7.3/zylaxion-v80.7.3-linux-amd64-v3-gnu.tar.gz.b3sum
+	source_x86_64 = https://github.com/oxyzenQ-systems/zylaxion/releases/download/v80.7.3/zylaxion-v80.7.3-linux-amd64-v3-gnu.tar.gz.sha512sum
+	source_x86_64 = https://github.com/oxyzenQ-systems/zylaxion/releases/download/v80.7.3/zylaxion-v80.7.3-linux-amd64-v3-gnu.tar.gz.shake256
+	sha256sums_x86_64 = 08035a7918e9c5a8528c34c799384962b89d9a3061c104b35739d6acb5d270fb
+	sha256sums_x86_64 = b91fdb458eb4b2ccc66201aa138f10062589275fe7b681fd5d99baa3cd7d6a3a
+	sha256sums_x86_64 = 3b82ba4c0207f3eb3f61c2b84974ab63d049b687b3ff3ff890682dd3336636b6
+	sha256sums_x86_64 = c07384b24ba9bc5264d7aef31c0508afe18d55dbad73fc32c9b0cd921ab715a5
+
+pkgname = zylaxion-bin

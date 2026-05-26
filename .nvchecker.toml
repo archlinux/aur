@@ -1,0 +1,5 @@
+[zylaxion-bin]
+source = "github"
+github = "oxyzenQ-systems/zylaxion"
+use_latest_release = true
+prefix = "v"
