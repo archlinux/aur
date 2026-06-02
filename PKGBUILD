@@ -7,8 +7,7 @@ pkgdesc='The KDE calendar utility library'
 arch=(x86_64)
 url='https://kontact.kde.org'
 license=(LGPL-2.0-or-later)
-depends=(gcc-libs
-         glibc
+depends=(glibc
          kcalendarcore
          kcodecs
          kcoreaddons
@@ -17,6 +16,8 @@ depends=(gcc-libs
          kidentitymanagement
          ktexttemplate
          kwidgetsaddons
+         libgcc
+         libstdc++
          qt6-base)
 makedepends=(extra-cmake-modules)
 source=(https://download.kde.org/stable/release-service/$pkgver/src/$pkgname-$pkgver.tar.xz{,.sig})
