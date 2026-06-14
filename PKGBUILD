@@ -3,7 +3,7 @@
 pkgname='python-optax'
 _pkgname=${pkgname#python-}
 pkgver=0.2.8
-pkgrel=1
+pkgrel=2
 pkgdesc='A gradient processing and optimization library for JAX'
 arch=('any')
 url='https://github.com/google-deepmind/optax'
@@ -22,6 +22,9 @@ prepare() {
     cd "$_pkgname-$pkgver"
     sed -i "s/^__version__.*/__version__ = '$pkgver'/" optax/__init__.py
     patch -p 1 -i ../optax.diff
+
+    # Until https://github.com/google-deepmind/optax/issues/1388 is resolved.
+    touch optax/py.typed
 }
 
 build() {
