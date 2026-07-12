@@ -7,7 +7,7 @@ pkgrel=1
 pkgdesc='Fonts for Apple platforms, including San Francisco and New York typefaces'
 arch=(any)
 url='https://developer.apple.com/fonts/'
-license=('custom')
+license=('LicenseRef-Apple-Fonts-License-Agreement')
 provides=('ttf-font')
 depends=()
 makedepends=(7zip)
@@ -30,7 +30,7 @@ prepare() {
         cd tmp/
         7z x -txar *.pkg -y
         _fntname=`grep -o -e "THE APPLE .* FONT" Resources/English.lproj/License.rtf | head -n 1`
-        mv Resources/English.lproj/License.rtf "$srcdir/licenses/LICENSE.${_fontname// /-}"
+        mv Resources/English.lproj/License.rtf "$srcdir/licenses/LICENSE.${_fntname// /-}.rtf"
         cd *.pkg/
         _fntver=`grep -o -e ' version=".*">' PackageInfo`
         _fntver="${_fntver:10:-2}"
