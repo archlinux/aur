@@ -1,7 +1,7 @@
 # Contributor: Matthias Fulz < mfulz [at] olznet [dot] de >
 
 pkgname=openvas-scanner
-pkgver=23.48.0
+pkgver=23.49.0
 pkgrel=1
 pkgdesc='Vulnerability scanning Daemon'
 arch=('x86_64')
@@ -17,7 +17,7 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz"
         ${pkgname}-${pkgver}.tar.gz.asc::${url}/releases/download/v${pkgver}/${pkgname}-v${pkgver}.tar.gz.asc
         openvas-scanner.tmpfiles
         openvasd.service)
-sha512sums=('593f91118bc8248b0e0ebb949bf2b22851bbc1a4f5fb0d7acf5d5e465d4c950793c9a89aec32df74a3a889cfe4174d0d8bac82d2131c2f84e830c726b3d22f02'
+sha512sums=('320fca418fd2c6451ed4075dc98c488c3dbaf3c1afe41d916507b23a5bf7f8168fbf1ea0f718d88fb8d91c5d2a36be3132bcb8db3740f58b4f870a217e3a2e44'
             'SKIP'
             'c87d7890698368a6b8d569d9af73712676d0e0061de8e058cc6c7f609da1def99ebbf9b11d35d1dd0234538dbb07987ff18bbf186928ea39c33441f231eb8751'
             '476e0aaeb916959b93082bf2529774ff46db46e6e699c34ea0ac246c461d554c87d15c25a2bc6565c06f0cd39df5dd14609d99777608c1c8afb824b0a6de99ae')
