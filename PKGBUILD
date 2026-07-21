@@ -16,15 +16,17 @@ build() {
     cd "$srcdir/$pkgname-$pkgver"
 
     cargo build --release --locked
+    cargo build --release --locked --bin ccp-mangen
 }
 
 package() {
     cd "$srcdir/$pkgname-$pkgver"
 
     install -Dm755 target/release/ccp "$pkgdir/usr/bin/ccp"
+    target/release/ccp-mangen "$srcdir"
+    install -Dm644 "$srcdir/ccp.1" "$pkgdir/usr/share/man/man1/ccp.1"
     install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
-
 
 
