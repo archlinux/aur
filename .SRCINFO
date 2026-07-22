@@ -1,6 +1,6 @@
 pkgbase = manora-git
 	pkgdesc = A simple CLI & TUI tool to display, download and save man pages as PDF files (git version)
-	pkgver = 2.2.4.r218.a8c7db9
+	pkgver = 2.2.11.r269.f27ae8d
 	pkgrel = 1
 	url = https://github.com/Antiz96/manora
 	arch = x86_64
@@ -8,7 +8,6 @@ pkgbase = manora-git
 	license = GPL-3.0-or-later
 	makedepends = cargo
 	makedepends = git
-	makedepends = scdoc
 	depends = glibc
 	depends = libgcc
 	depends = man
