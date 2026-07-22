@@ -1,6 +1,6 @@
 pkgbase = oniri-git
 	pkgdesc = A tool that automatically maximizes the only window of a niri workspace (git version)
-	pkgver = 1.3.1.r109.0082467
+	pkgver = 1.3.11.r162.11cd996
 	pkgrel = 1
 	url = https://github.com/Antiz96/oniri
 	arch = x86_64
@@ -8,7 +8,6 @@ pkgbase = oniri-git
 	license = GPL-3.0-or-later
 	makedepends = cargo
 	makedepends = git
-	makedepends = scdoc
 	depends = glibc
 	depends = libgcc
 	depends = niri

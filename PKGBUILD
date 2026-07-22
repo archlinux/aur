@@ -2,14 +2,14 @@
 
 pkgname=oniri-git
 _pkgname="${pkgname%-git}"
-pkgver=1.3.1.r109.0082467
+pkgver=1.3.11.r162.11cd996
 pkgrel=1
 pkgdesc="A tool that automatically maximizes the only window of a niri workspace (git version)"
 url="https://github.com/Antiz96/oniri"
 arch=('x86_64' 'aarch64')
 license=('GPL-3.0-or-later')
 depends=('glibc' 'libgcc' 'niri')
-makedepends=('cargo' 'git' 'scdoc')
+makedepends=('cargo' 'git')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 source=("git+${url}.git")
@@ -31,7 +31,11 @@ build() {
 	export RUSTUP_TOOLCHAIN=stable
 	export CARGO_TARGET_DIR=target
 	cargo build --frozen --release --all-features
-	scdoc < "doc/man/${_pkgname}.1.scd" > "doc/man/${_pkgname}.1"
+
+	"./target/release/${_pkgname}" completion bash > "${_pkgname}.bash"
+	"./target/release/${_pkgname}" completion zsh > "${_pkgname}.zsh"
+	"./target/release/${_pkgname}" completion fish > "${_pkgname}.fish"
+	"./target/release/${_pkgname}" manual > "${_pkgname}.1"
 }
 
 check() {
@@ -43,9 +47,9 @@ check() {
 package() {
 	cd "${_pkgname}"
 	install -Dm 755 "target/release/${_pkgname}" "${pkgdir}/usr/bin/${_pkgname}"
-	install -Dm 644 "res/completions/${_pkgname}.bash" "${pkgdir}/usr/share/bash-completion/completions/${_pkgname}"
-	install -Dm 644 "res/completions/${_pkgname}.zsh" "${pkgdir}/usr/share/zsh/site-functions/_${_pkgname}"
-	install -Dm 644 "res/completions/${_pkgname}.fish" "${pkgdir}/usr/share/fish/vendor_completions.d/${_pkgname}.fish"
-	install -Dm 644 "doc/man/${_pkgname}.1" "${pkgdir}/usr/share/man/man1/${_pkgname}.1"
+	install -Dm 644 "${_pkgname}.bash" "${pkgdir}/usr/share/bash-completion/completions/${_pkgname}"
+	install -Dm 644 "${_pkgname}.zsh" "${pkgdir}/usr/share/zsh/site-functions/_${_pkgname}"
+	install -Dm 644 "${_pkgname}.fish" "${pkgdir}/usr/share/fish/vendor_completions.d/${_pkgname}.fish"
+	install -Dm 644 "${_pkgname}.1" "${pkgdir}/usr/share/man/man1/${_pkgname}.1"
 	install -Dm 644 README.md "${pkgdir}/usr/share/doc/${_pkgname}/README.md"
 }
