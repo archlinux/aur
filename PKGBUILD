@@ -167,7 +167,7 @@ package() {
   find "$pkgdir" -name rg -print0 | xargs --null --replace ln -s -vsf /usr/bin/rg {}
 
   # Remove bundled onnxruntime and rely on system version
-  rm --verbose "$pkgdir"/usr/lib/code/node_modules.asar.unpacked/onnxruntime-node/bin/napi-v6/linux/x64/libonnxruntime*
+  rm --verbose "$pkgdir"/usr/lib/code/node_modules.asar.unpacked/onnxruntime-node/bin/napi-v6/linux/$_vscode_arch/libonnxruntime*
 
   # Install binary
   install -Dm 755 code.sh "$pkgdir"/usr/bin/code-oss
