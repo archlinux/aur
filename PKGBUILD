@@ -1,7 +1,7 @@
 # Maintainer: Lotte V
 # Contributor: Lotte V
 pkgname=ultrakiss
-pkgver=5.3
+pkgver=5.4
 pkgrel=1
 pkgdesc="Full featured IDE for creating, editing and viewing online KiSS sets"
 arch=('any')
@@ -12,9 +12,9 @@ depends=('java-runtime=17' 'hicolor-icon-theme' 'jre17-openjdk')
 makedepends=('java-environment=17')
 source=("$pkgname-$pkgver.sh::https://github.com/kisekae/${pkgname}/releases/download/V${pkgver}/${pkgname}_unix_${pkgver//./_}.sh"
 		"ultrakiss.desktop")
-md5sums=('8659f7e754af77a8d9b238cb4cc712ba'
+md5sums=('d82d2d8674be621d31a87789a54e39e0'
          '486a3c20a3cba0e344a0f794d7afea94')
-sha256sums=('b9b0c99fe4ad135f4629d1ac600b74d43cab0d36744691e6818ee543fb1e7eed'
+sha256sums=('788eba4705ff6cc4868badaa0307cce245eaf19c539598a2350d03398f1c6831'
             'a7850eda7f44532e3446dbf01c20b4d98b63ce6bd5e3cfefa00113438774d45a')
 
 package() {
