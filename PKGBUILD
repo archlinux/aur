@@ -1,6 +1,6 @@
 # Maintainer: Shiny_Pachirisu <harman-bin@proton.me>
 pkgname=iris-colors
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="semantic color scheme generator for linux ricing"
 arch=('any')

@@ -1,6 +1,6 @@
 pkgbase = iris-colors
 	pkgdesc = semantic color scheme generator for linux ricing
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/Harman1307/iris
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = iris-colors
 	depends = python
 	depends = python-pillow
 	depends = python-numpy
-	source = iris-colors-0.1.1.tar.gz::https://github.com/Harman1307/iris/archive/v0.1.1.tar.gz
+	source = iris-colors-0.1.2.tar.gz::https://github.com/Harman1307/iris/archive/v0.1.2.tar.gz
 	sha256sums = 4aa00afdae88111bf176b7f7375945daea57f33f3a5cf65725f03eeb31d8f901
 
 pkgname = iris-colors
