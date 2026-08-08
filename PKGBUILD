@@ -51,7 +51,8 @@ package() {
   sed -i 's/JAVA_PROPS="-Djava.net.preferIPv4Stack=true"/#JAVA_PROPS="-Djava.net.preferIPv4Stack=true"/' $pkgname
 
   msg2 "Moving stuff in place..."
-  sed 's/\r//' $pkgname >"$pkgdir"/usr/bin/$pkgname
+  sed -i 's/\r//' $pkgname
+  install -m 755 $pkgname "$pkgdir"/usr/bin/
   mv $pkgname.svg "$pkgdir"/usr/share/pixmaps/
   sed 's/\r//' $pkgname.desktop >"$pkgdir"/usr/share/applications/$pkgname.desktop
   mv 3rdPartyLicences.txt GPL.txt GPLv3.txt "$pkgdir"/usr/share/licenses/$pkgname/  
