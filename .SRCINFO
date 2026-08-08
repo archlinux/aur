@@ -1,6 +1,6 @@
 pkgbase = hxc-floppy-emulator
 	pkgdesc = HxC Floppy Emulator toolkit
-	pkgver = 2.16.11.1
+	pkgver = 2.16.13.1
 	pkgrel = 2
 	url = http://hxc2001.com
 	arch = i686
@@ -8,9 +8,9 @@ pkgbase = hxc-floppy-emulator
 	license = GPL
 	makedepends = git
 	depends = fltk>=1.3
-	source = https://github.com/jfdelnero/HxCFloppyEmulator/archive/refs/tags/HxCFloppyEmulator_V2_16_11_1.tar.gz
-	source = HxCFloppyEmulator-HxCFloppyEmulator_V2_16_11_1-adfReleaseDevice-prototype.patch
-	md5sums = cb4d038c02927803500d9ecbad0008eb
-	md5sums = ffde5d0793441bdd018d755c5aaea752
+	source = https://github.com/jfdelnero/HxCFloppyEmulator/archive/refs/tags/HxCFloppyEmulator_V2_16_13_1.tar.gz
+	source = fix-adfReleaseDevice-signature.patch
+	md5sums = a9b055a2df6028533bccd39a21794e19
+	md5sums = 8a294c04735b1772c98d26ab7cbe90c4
 
 pkgname = hxc-floppy-emulator
