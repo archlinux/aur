@@ -1,6 +1,6 @@
 pkgbase = arch-update
 	pkgdesc = An interactive update notifier & applier that assists you with important pre / post update tasks
-	pkgver = 4.5.1
+	pkgver = 4.6.0
 	pkgrel = 1
 	url = https://github.com/Antiz96/arch-update
 	arch = x86_64
@@ -35,7 +35,7 @@ pkgbase = arch-update
 	optdepends = sudo: Privilege elevation
 	optdepends = sudo-rs: Privilege elevation
 	optdepends = opendoas: Privilege elavation
-	source = arch-update-4.5.1.tar.gz::https://github.com/Antiz96/arch-update/archive/v4.5.1.tar.gz
-	sha256sums = 4a38795c400971fcf4c5171889786ee8f095703f3e61a838005357b8cd82cf8f
+	source = arch-update-4.6.0.tar.gz::https://github.com/Antiz96/arch-update/archive/v4.6.0.tar.gz
+	sha256sums = 2f5ffd211cfdd2dfa401b005e8fe6b1a0497b7bc766adf2321e584016494d248
 
 pkgname = arch-update
