@@ -1,7 +1,7 @@
 # Maintainer: Robin Candau <antiz@archlinux.org>
 
 pkgname=arch-update
-pkgver=4.7.1
+pkgver=4.7.2
 pkgrel=1
 pkgdesc="An interactive update notifier & applier that assists you with important pre / post update tasks"
 url="https://github.com/Antiz96/arch-update"
@@ -23,7 +23,7 @@ optdepends=('paru: AUR Packages support'
             'sudo-rs: Privilege elevation'
             'opendoas: Privilege elavation')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('fd2a242422f9fd29a392e6c2687a06da0d263044d5be4105361c55b2664f5ee8')
+sha256sums=('8bf2ba7cc259b9c635e9f8ca7246ee6c26e271dc39b8f42d0b9d8a8d6020244b')
 
 prepare() {
 	cd "${pkgname}-${pkgver}"
