@@ -2,14 +2,14 @@
 
 pkgname=lungo-git
 _pkgname="${pkgname%-git}"
-pkgver=1.0.5.r31.83a5d4f
+pkgver=1.0.12.r87.b2b4aad
 pkgrel=1
 pkgdesc="A simple systray applet to prevent the system from going idle or suspending on demand (git version)"
 url="https://github.com/Antiz96/lungo"
 arch=('x86_64' 'aarch64')
 license=('GPL-3.0-or-later')
 depends=('glibc' 'libgcc' 'systemd' 'hicolor-icon-theme')
-makedepends=('cargo' 'git' 'scdoc')
+makedepends=('cargo' 'git')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 source=("git+${url}.git")
@@ -31,7 +31,11 @@ build() {
 	export RUSTUP_TOOLCHAIN=stable
 	export CARGO_TARGET_DIR=target
 	cargo build --frozen --release --all-features
-	scdoc < "doc/man/${_pkgname}.1.scd" > "doc/man/${_pkgname}.1"
+
+	"./target/release/${_pkgname}" completion bash > "${_pkgname}.bash"
+	"./target/release/${_pkgname}" completion zsh > "${_pkgname}.zsh"
+	"./target/release/${_pkgname}" completion fish > "${_pkgname}.fish"
+	"./target/release/${_pkgname}" manual > "${_pkgname}.1"
 }
 
 check() {
@@ -47,10 +51,10 @@ package() {
 	install -Dm 644 "res/icons/${_pkgname}-on.svg" "${pkgdir}/usr/share/icons/hicolor/scalable/apps/${_pkgname}-on.svg"
 	install -Dm 644 "res/desktop/${_pkgname}.desktop" "${pkgdir}/usr/share/applications/${_pkgname}.desktop"
 	install -Dm 644 "res/desktop/${_pkgname}.desktop" "${pkgdir}/etc/xdg/autostart/${_pkgname}.desktop"
-	install -Dm 644 "res/completions/${_pkgname}.bash" "${pkgdir}/usr/share/bash-completion/completions/${_pkgname}"
-	install -Dm 644 "res/completions/${_pkgname}.zsh" "${pkgdir}/usr/share/zsh/site-functions/_${_pkgname}"
-	install -Dm 644 "res/completions/${_pkgname}.fish" "${pkgdir}/usr/share/fish/vendor_completions.d/${_pkgname}.fish"
-	install -Dm 644 "doc/man/${_pkgname}.1" "${pkgdir}/usr/share/man/man1/${_pkgname}.1"
+	install -Dm 644 "${_pkgname}.bash" "${pkgdir}/usr/share/bash-completion/completions/${_pkgname}"
+	install -Dm 644 "${_pkgname}.zsh" "${pkgdir}/usr/share/zsh/site-functions/_${_pkgname}"
+	install -Dm 644 "${_pkgname}.fish" "${pkgdir}/usr/share/fish/vendor_completions.d/${_pkgname}.fish"
+	install -Dm 644 "${_pkgname}.1" "${pkgdir}/usr/share/man/man1/${_pkgname}.1"
 	install -Dm 644 README.md "${pkgdir}/usr/share/doc/${_pkgname}/README.md"
 	install -Dm 644 THIRD-PARTY-NOTICES.md "${pkgdir}/usr/share/licenses/${_pkgname}/THIRD-PARTY-NOTICES.md"
 }
