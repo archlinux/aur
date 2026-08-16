@@ -1,17 +1,17 @@
 # Maintainer: Robin Candau <antiz@archlinux.org>
 
 pkgname=aps
-pkgver=1.3.5
+pkgver=1.3.6
 pkgrel=1
-pkgdesc="A fast and powerful patterns searcher for AUR package sources"
+pkgdesc="A fast and powerful patterns searcher for AUR packages sources"
 url="https://github.com/Antiz96/aps"
 arch=('x86_64' 'aarch64')
 license=('GPL-3.0-or-later')
 depends=('glibc' 'libgcc')
-makedepends=('cargo' 'scdoc')
-options=(!lto) # aws-lc crates cause linking errors
+makedepends=('cargo')
+options=('!lto') # aws-lc crates cause linking errors
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('ee7d5923e3aa10399cbe0a95cd80b05427c0fe08b71505541bdd287d44ba1452')
+sha256sums=('c4a69db8d0524074c1d8d9bb0c314a6dd3c4cb3342419d7c99b5130bafb90327')
 
 prepare() {
 	cd "${pkgname}-${pkgver}"
@@ -25,7 +25,11 @@ build() {
 	export CARGO_TARGET_DIR=target
 	export AWS_LC_SYS_NO_JITTER_ENTROPY=1
 	cargo build --frozen --release --all-features
-	scdoc < "doc/man/${pkgname}.1.scd" > "doc/man/${pkgname}.1"
+
+	"./target/release/${pkgname}" --completion bash > "${pkgname}.bash"
+	"./target/release/${pkgname}" --completion zsh > "${pkgname}.zsh"
+	"./target/release/${pkgname}" --completion fish > "${pkgname}.fish"
+	"./target/release/${pkgname}" --manual > "${pkgname}.1"
 }
 
 check() {
@@ -37,9 +41,9 @@ check() {
 package() {
 	cd "${pkgname}-${pkgver}"
 	install -Dm 755 "target/release/${pkgname}" "${pkgdir}/usr/bin/${pkgname}"
-	install -Dm 644 "res/completions/${pkgname}.bash" "${pkgdir}/usr/share/bash-completion/completions/${pkgname}"
-	install -Dm 644 "res/completions/${pkgname}.zsh" "${pkgdir}/usr/share/zsh/site-functions/_${pkgname}"
-	install -Dm 644 "res/completions/${pkgname}.fish" "${pkgdir}/usr/share/fish/vendor_completions.d/${pkgname}.fish"
-	install -Dm 644 "doc/man/${pkgname}.1" "${pkgdir}/usr/share/man/man1/${pkgname}.1"
+	install -Dm 644 "${pkgname}.bash" "${pkgdir}/usr/share/bash-completion/completions/${pkgname}"
+	install -Dm 644 "${pkgname}.zsh" "${pkgdir}/usr/share/zsh/site-functions/_${pkgname}"
+	install -Dm 644 "${pkgname}.fish" "${pkgdir}/usr/share/fish/vendor_completions.d/${pkgname}.fish"
+	install -Dm 644 "${pkgname}.1" "${pkgdir}/usr/share/man/man1/${pkgname}.1"
 	install -Dm 644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
 }
