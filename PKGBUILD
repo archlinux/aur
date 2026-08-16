@@ -1,7 +1,7 @@
 # Maintainer: Robin Candau <antiz@archlinux.org>
 
 pkgname=aps
-pkgver=1.3.6
+pkgver=1.3.7
 pkgrel=1
 pkgdesc="A fast and powerful patterns searcher for AUR packages sources"
 url="https://github.com/Antiz96/aps"
@@ -11,7 +11,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 options=('!lto') # aws-lc crates cause linking errors
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('c4a69db8d0524074c1d8d9bb0c314a6dd3c4cb3342419d7c99b5130bafb90327')
+sha256sums=('6b5a84d7dda43465b4cf111f6010f0e51671b9869bc60c13442e0e66f6bf42e3')
 
 prepare() {
 	cd "${pkgname}-${pkgver}"
@@ -26,10 +26,10 @@ build() {
 	export AWS_LC_SYS_NO_JITTER_ENTROPY=1
 	cargo build --frozen --release --all-features
 
-	"./target/release/${pkgname}" --completion bash > "${pkgname}.bash"
-	"./target/release/${pkgname}" --completion zsh > "${pkgname}.zsh"
-	"./target/release/${pkgname}" --completion fish > "${pkgname}.fish"
-	"./target/release/${pkgname}" --manual > "${pkgname}.1"
+	"./target/release/${pkgname}" completion bash > "${pkgname}.bash"
+	"./target/release/${pkgname}" completion zsh > "${pkgname}.zsh"
+	"./target/release/${pkgname}" completion fish > "${pkgname}.fish"
+	"./target/release/${pkgname}" manual > "${pkgname}.1"
 }
 
 check() {

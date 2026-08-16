@@ -1,6 +1,6 @@
 pkgbase = aps
 	pkgdesc = A fast and powerful patterns searcher for AUR packages sources
-	pkgver = 1.3.6
+	pkgver = 1.3.7
 	pkgrel = 1
 	url = https://github.com/Antiz96/aps
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = aps
 	depends = glibc
 	depends = libgcc
 	options = !lto
-	source = aps-1.3.6.tar.gz::https://github.com/Antiz96/aps/archive/v1.3.6.tar.gz
-	sha256sums = c4a69db8d0524074c1d8d9bb0c314a6dd3c4cb3342419d7c99b5130bafb90327
+	source = aps-1.3.7.tar.gz::https://github.com/Antiz96/aps/archive/v1.3.7.tar.gz
+	sha256sums = 6b5a84d7dda43465b4cf111f6010f0e51671b9869bc60c13442e0e66f6bf42e3
 
 pkgname = aps
