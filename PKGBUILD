@@ -2,7 +2,7 @@
 
 pkgname=aps-bin
 _pkgname="${pkgname%-bin}"
-pkgver=1.3.6
+pkgver=1.3.7
 pkgrel=1
 pkgdesc="A fast and powerful patterns searcher for AUR packages sources (bin version)"
 url="https://github.com/Antiz96/aps"
@@ -14,15 +14,15 @@ conflicts=("${_pkgname}")
 options=('!strip')
 source=("README-${pkgver}.md::${_raw_url}/v${pkgver}/README.md")
 source_x86_64=("${_pkgname}-${pkgver}-x86_64::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-x86_64")
-sha256sums=('e20e6436925b0acb14fed7612882515e9bfddceffa078a777b6dd7a372799bd1')
-sha256sums_x86_64=('ad31fb42f840c0aefb40c0afdacadd27facbf985c66bef670d096bcc42b81647')
+sha256sums=('2d24dbd76361d212e251cd8cba6304cabf3743d407060cfef0f5da625b74d2f5')
+sha256sums_x86_64=('a88384b37e2f19d4e21b29ec4212151490510113775a684d27110b0ff16988b4')
 
 build() {
 	chmod +x "${_pkgname}-${pkgver}-${CARCH}"
-	"./${_pkgname}-${pkgver}-${CARCH}" --completion bash > "${_pkgname}.bash"
-	"./${_pkgname}-${pkgver}-${CARCH}" --completion zsh > "${_pkgname}.zsh"
-	"./${_pkgname}-${pkgver}-${CARCH}" --completion fish > "${_pkgname}.fish"
-	"./${_pkgname}-${pkgver}-${CARCH}" --manual > "${_pkgname}.1"
+	"./${_pkgname}-${pkgver}-${CARCH}" completion bash > "${_pkgname}.bash"
+	"./${_pkgname}-${pkgver}-${CARCH}" completion zsh > "${_pkgname}.zsh"
+	"./${_pkgname}-${pkgver}-${CARCH}" completion fish > "${_pkgname}.fish"
+	"./${_pkgname}-${pkgver}-${CARCH}" manual > "${_pkgname}.1"
 }
 
 package() {
