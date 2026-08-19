@@ -1,6 +1,6 @@
 pkgbase = mingw-w64-cppwinrt
 	pkgdesc = C++ language projection for Windows Runtime (WinRT) APIs (mingw-w64)
-	pkgver = 2.0.250303.1
+	pkgver = 3.0.260818.1
 	pkgrel = 1
 	url = https://aka.ms/cppwinrt
 	arch = any
@@ -15,9 +15,9 @@ pkgbase = mingw-w64-cppwinrt
 	options = staticlibs
 	options = !strip
 	options = !emptydirs
-	source = https://github.com/microsoft/cppwinrt/archive/2.0.250303.1/cppwinrt-2.0.250303.1.tar.gz
-	source = https://github.com/microsoft/windows-rs/archive/65/windows-rs-65.tar.gz
-	sha256sums = da75b7047f4615a3db582ed8c75ee327f228b05bb47750621593594d2d0459e1
-	sha256sums = f044c5046fd32745bef1fa43b27db1977b0f4f2be615b65f69ef7c4a8ed61b3a
+	source = https://github.com/microsoft/cppwinrt/archive/3.0.260818.1/cppwinrt-3.0.260818.1.tar.gz
+	source = https://github.com/microsoft/windows-rs/archive/73/windows-rs-73.tar.gz
+	sha256sums = 082d4b4b0db1d258a449fe3eda1b394921420cfe21b1e03917b486972bfc2e6f
+	sha256sums = cfcba6fce91907a4fbcfb009f606e0c6868ab8f88816b40c1d5f182e8b269493
 
 pkgname = mingw-w64-cppwinrt
