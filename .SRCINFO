@@ -1,0 +1,21 @@
+pkgbase = xtop-cli-bin
+	pkgdesc = A cross-platform TUI system monitor written in Rust
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://github.com/xtop-cli/xtop
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	depends = curl
+	depends = git
+	provides = xtop
+	conflicts = xtop-cli
+	options = !strip
+	source_x86_64 = xtop-x86_64-0.1.1.tgz::https://github.com/xtop-cli/xtop/releases/download/v0.1.1/xtop-0.1.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = f96dc9c6ad420702d8fa3787d8e92743ccf4cef3d73c4b806ab34ff6934b9232
+	source_aarch64 = xtop-aarch64-0.1.1.tgz::https://github.com/xtop-cli/xtop/releases/download/v0.1.1/xtop-0.1.1-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = a5de21055b399062bf5c868ba296bdf651f869c16957474f6d339e8db19adc44
+
+pkgname = xtop-cli-bin
