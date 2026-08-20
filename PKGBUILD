@@ -35,7 +35,7 @@ makedepends=(
   'pnpm'
   'nodejs'
 )
-source=("radicle-desktop::git+https://seed.radicle.xyz/z4D5UCArafTzTQpDZNQRuqswh3ury.git")
+source=("radicle-desktop::git+https://seed.radicle.dev/z4D5UCArafTzTQpDZNQRuqswh3ury.git")
 sha256sums=('SKIP')
 
 pkgver() {

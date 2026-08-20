@@ -27,7 +27,7 @@ pkgbase = radicle-desktop-git
 	depends = libsoup
 	depends = pango
 	depends = webkit2gtk-4.1
-	source = radicle-desktop::git+https://seed.radicle.xyz/z4D5UCArafTzTQpDZNQRuqswh3ury.git
+	source = radicle-desktop::git+https://seed.radicle.dev/z4D5UCArafTzTQpDZNQRuqswh3ury.git
 	sha256sums = SKIP
 
 pkgname = radicle-desktop-git
