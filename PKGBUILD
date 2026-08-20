@@ -2,7 +2,7 @@
 # Contributor: Thomas Scholtes <geigerzaehler@axiom.fm>
 
 pkgname=radicle-desktop-git
-pkgver=0.12.0.r9.gf922e9415
+pkgver=0.15.0.r1.g5d3ab09af
 pkgrel=1
 pkgdesc='Radicle desktop app (Git version)'
 arch=('x86_64')

@@ -1,6 +1,6 @@
 pkgbase = radicle-desktop-git
 	pkgdesc = Radicle desktop app (Git version)
-	pkgver = 0.12.0.r9.gf922e9415
+	pkgver = 0.15.0.r1.g5d3ab09af
 	pkgrel = 1
 	url = https://desktop.radicle.dev/
 	arch = x86_64
