@@ -1,0 +1,22 @@
+diff --git a/.cargo/config.toml b/.cargo/config.toml
+--- a/.cargo/config.toml
++++ b/.cargo/config.toml
+@@ -1,15 +1,15 @@
+ # Keep RELR disabled for now. GNU/Linux binaries using packed relative
+ # relocations require glibc 2.36 or newer and would not run on supported older
+ # distributions such as Ubuntu 22.04, Debian 11, or RHEL 9.
+-# [target.'cfg(all(target_os = "linux", target_env = "gnu"))']
+-# rustflags = ["-C", "link-arg=-Wl,-z,pack-relative-relocs"]
++[target.'cfg(all(target_os = "linux", target_env = "gnu"))']
++rustflags = ["-C", "link-arg=-Wl,-z,pack-relative-relocs"]
+ 
+ # Avoid the large runtime relocation table emitted by the default PIE link.
+ # This gives up main-executable ASLR and applies to all Cargo profiles because
+ # target rustflags cannot be scoped to release builds.
+ [target.'cfg(all(target_os = "linux", target_env = "gnu", target_arch = "x86_64"))']
+ rustflags = [
+-    "-C", "link-arg=-Wl,--no-pie",
++    # "-C", "link-arg=-Wl,--no-pie",
+     # LLD's safe identical code folding shares duplicate native functions
+     # while preserving observable function address identity.
+     "-C", "link-arg=-Wl,--icf=safe",
