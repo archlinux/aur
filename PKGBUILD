@@ -1,11 +1,10 @@
 # Maintainer: Sergius <sergius AT sarbs DOT xyz>
 
 _gitname=dotfiles
-_destdir=sarbs-dotfiles
 pkgname=sarbs-dotfiles-git
-pkgver=2026.08.31.r199.g4db1c1c
+pkgver=2026.09.06.r200.gd4c4b9d
 pkgrel=1
-pkgdesc="Sergi's Dotfiles (Teil von SARBS)"
+pkgdesc="Sergi's Dotfiles als /etc/skel-Vorlage für neue Nutzer (Teil von SARBS)"
 arch=('any')
 url="https://codeberg.org/Sergius/dotfiles"
 license=('MIT')
@@ -28,9 +27,16 @@ package() {
   # beim Packen der deutschen Dateinamen.
   export LC_ALL=C.utf8
 
-  install -d "$pkgdir/usr/share/$_destdir"
-  cp -a "$_gitname/." "$pkgdir/usr/share/$_destdir/"
-  rm -rf "$pkgdir/usr/share/$_destdir/.git"
+  # Dotfiles als Skelett für neue Nutzer: „useradd -m“ kopiert den
+  # Inhalt von /etc/skel automatisch ins neue Home-Verzeichnis.
+  install -d "$pkgdir/etc/skel"
+  cp -a "$_gitname/." "$pkgdir/etc/skel/"
+
+  # Repo-Metadaten und Doku gehören nicht in ein Home-Verzeichnis
+  rm -rf "$pkgdir/etc/skel/.git"
+  rm -f "$pkgdir/etc/skel/"*.md \
+    "$pkgdir/etc/skel/FUNDING.yml" \
+    "$pkgdir/etc/skel/.gitmodules"
 
   install -Dm644 "$_gitname/LICENSE" \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
