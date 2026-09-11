@@ -1,0 +1,17 @@
+pkgbase = waybar-timer
+	pkgdesc = A simple & customizable timer for your bar
+	pkgver = 0.4
+	pkgrel = 1
+	url = https://github.com/jbirnick/waybar-timer
+	changelog = .CHANGELOG
+	arch = i686
+	arch = x86_64
+	arch = armv6h
+	arch = armv7h
+	license = MIT
+	makedepends = cargo
+	provides = waybar_timer
+	source = https://github.com/jbirnick/waybar-timer/archive/refs/tags/v0.4.tar.gz
+	sha256sums = a49bbac83b2d36c1c5a3f3aab77cc72ff3a07334bac26d698107bd82af6cc057
+
+pkgname = waybar-timer

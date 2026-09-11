@@ -1,0 +1,24 @@
+    v0.4 - under the hood changes
+
+This is just a changes something under the hood: The sockets now live in
+the abstract namespace (instead of the file system).
+
+The interface etc. works as usual.
+
+    v0.3 - support multiple monitors
+
+To support multiple monitors, the interface changed slightly.
+
+Now there is a serve command which you need to run when your compositor
+starts. Then, what used to be tail is now called hook. See the README
+for details.
+
+    v0.2.1 - better notifications
+
+    v0.2 - reintroduced commands
+
+Enjoy!
+
+    v0.1 - moving to Rust
+
+Rewrote waybar-timer in Rust, no more data races!

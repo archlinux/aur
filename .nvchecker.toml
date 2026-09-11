@@ -1,0 +1,4 @@
+[waybar-timer]
+source = "git"
+git = "https://github.com/jbirnick/waybar-timer.git"
+prefix = "v"
