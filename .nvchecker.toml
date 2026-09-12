@@ -1,0 +1,5 @@
+[git-ownership-bin]
+source = "github"
+github = "MichaelMure/git-ownership"
+use_latest_release = true
+prefix = "v"
