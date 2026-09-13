@@ -19,7 +19,8 @@ sha256sums=('SKIP'
 
 prepare() {
   cd "$pkgname-$pkgver"
-  npm install
+  npm pkg set --json allowScripts.better-sqlite3=true
+  npm ci --omit=dev
 }
 
 build() {
@@ -31,6 +32,8 @@ package() {
   cd "$pkgname-$pkgver"
   install -d "$pkgdir/usr/lib/$pkgname"
   cp -r dist node_modules package.json "$pkgdir/usr/lib/$pkgname/"
+  mkdir "$pkgdir/usr/lib/$pkgname/src"
+  cp -r src/templates "$pkgdir/usr/lib/$pkgname/src/"
 
   install -Dm640 .env.example "$pkgdir/etc/actual-ai/actual-ai.env"
   install -Dm644 "$srcdir/$pkgname.service" "$pkgdir/usr/lib/systemd/system/$pkgname.service"
