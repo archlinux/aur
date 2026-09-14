@@ -2,7 +2,7 @@
 
 pkgname=arch-update-bin
 _pkgname="${pkgname%-bin}"
-pkgver=4.7.0
+pkgver=4.7.1
 pkgrel=1
 pkgdesc="An interactive update notifier & applier that assists you with important pre / post update tasks (bin version)"
 url="https://github.com/Antiz96/arch-update"
@@ -28,8 +28,8 @@ conflicts=("${_pkgname}")
 options=(!strip)
 source=("${_pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
 source_x86_64=("${_pkgname}-tray-${pkgver}-x86_64::${url}/releases/download/v${pkgver}/${_pkgname}-tray-${pkgver}-x86_64")
-sha256sums=('25205413de6098bc93891debcaced168ff1aa87daf5bb8630f250604c36f3b44')
-sha256sums_x86_64=('f1504c76092ea68f064e0f86d8483bf195413add63368497f60921cb9724c6f0')
+sha256sums=('fd2a242422f9fd29a392e6c2687a06da0d263044d5be4105361c55b2664f5ee8')
+sha256sums_x86_64=('6fc9860d156ff9020583bfe0b81b86f20c98be5729c6c873000dea481fa47437')
 
 prepare() {
 	cd "${_pkgname}-${pkgver}"
