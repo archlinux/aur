@@ -1,6 +1,6 @@
 pkgbase = arch-update-bin
 	pkgdesc = An interactive update notifier & applier that assists you with important pre / post update tasks (bin version)
-	pkgver = 4.7.1
+	pkgver = 4.7.2
 	pkgrel = 1
 	url = https://github.com/Antiz96/arch-update
 	arch = x86_64
@@ -36,9 +36,9 @@ pkgbase = arch-update-bin
 	provides = arch-update
 	conflicts = arch-update
 	options = !strip
-	source = arch-update-4.7.1.tar.gz::https://github.com/Antiz96/arch-update/archive/v4.7.1.tar.gz
-	sha256sums = fd2a242422f9fd29a392e6c2687a06da0d263044d5be4105361c55b2664f5ee8
-	source_x86_64 = arch-update-tray-4.7.1-x86_64::https://github.com/Antiz96/arch-update/releases/download/v4.7.1/arch-update-tray-4.7.1-x86_64
-	sha256sums_x86_64 = 6fc9860d156ff9020583bfe0b81b86f20c98be5729c6c873000dea481fa47437
+	source = arch-update-4.7.2.tar.gz::https://github.com/Antiz96/arch-update/archive/v4.7.2.tar.gz
+	sha256sums = 8bf2ba7cc259b9c635e9f8ca7246ee6c26e271dc39b8f42d0b9d8a8d6020244b
+	source_x86_64 = arch-update-tray-4.7.2-x86_64::https://github.com/Antiz96/arch-update/releases/download/v4.7.2/arch-update-tray-4.7.2-x86_64
+	sha256sums_x86_64 = 1cecb6a4212e8515b075ce4f8761a0474428dd89f068bd4b9ff038edc1272a71
 
 pkgname = arch-update-bin
