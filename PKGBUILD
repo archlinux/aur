@@ -2,7 +2,7 @@
 
 pkgname=arch-update-cli
 _pkgname="${pkgname%-cli}"
-pkgver=4.5.1
+pkgver=4.6.0
 pkgrel=1
 pkgdesc="An interactive update notifier & applier that assists you with important pre / post update tasks (cli only version)"
 url="https://github.com/Antiz96/arch-update"
@@ -25,7 +25,7 @@ optdepends=('paru: AUR Packages support'
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 source=("${_pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('4a38795c400971fcf4c5171889786ee8f095703f3e61a838005357b8cd82cf8f')
+sha256sums=('2f5ffd211cfdd2dfa401b005e8fe6b1a0497b7bc766adf2321e584016494d248')
 
 prepare() {
 	cd "${_pkgname}-${pkgver}"
