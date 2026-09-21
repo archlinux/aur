@@ -1,7 +1,7 @@
 # Contributor: Matthias Fulz < mfulz [at] olznet [dot] de >
 
 pkgname=gvmd
-pkgver=26.38.0
+pkgver=26.39.0
 pkgrel=1
 pkgdesc='Vulnerability manager Daemon'
 arch=('x86_64')
@@ -18,7 +18,7 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz"
         "archlinux_postgres_headers.patch"
         "0001_include-assert.patch"
         "gvmd.tmpfiles")
-sha512sums=('4c887195d869235bf53aec6ff1da216516b57bca2aaa5d3b3b612f8e037841de9813bbe83a9a3ce94d9d718325cc5d342ab51fe13186c2857aeae544c2d8040d'
+sha512sums=('dd97bf2366ec677bfe2779b2efb57150d1a9014506e1530c32aad3b53535d1169ffc38f43e71711704323e27ebe31356e8435f8996b20ecd39cac5fcde788cc4'
             'SKIP'
             'ec2cbedf87bfd8cc1abfc6be9c566b6d2e6f7b1f902f5596d496b01faf208c9921b502d77ec9281ef3c0d03462f2d49bb973f4f9216a106116cd824e938951c2'
             'b37b4151bfb314b2ab0bbafe2a7429aea8cbfbe88d14071a94395ecd03c1376fe6e46936ca6185cf8bfd65dd3f3264a97c72d47608b49821a604ca33ca4781d3'
