@@ -22,6 +22,7 @@ optdepends=(
 )
 provides=('wl-longshot')
 conflicts=('wl-longshot')
+options=('!debug')
 source=("git+https://github.com/SHORiN-KiWATA/wl-longshot.git")
 sha256sums=('SKIP')
 
