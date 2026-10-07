@@ -57,10 +57,7 @@ package() {
   # Ensure correct execution permissions on binaries and dynamic libraries
   chmod 755 "$pkgdir/usr/bin/whisper-desktop"
   if [ -d "$pkgdir/usr/lib/Whisper Desktop/resources" ]; then
-    chmod 755 "$pkgdir/usr/lib/Whisper Desktop/resources"/ffmpeg
-    chmod 755 "$pkgdir/usr/lib/Whisper Desktop/resources"/ffprobe
-    chmod 755 "$pkgdir/usr/lib/Whisper Desktop/resources"/whisper-cli-*
-    find "$pkgdir/usr/lib/Whisper Desktop/resources" -name "*.so*" -exec chmod 755 {} +
+    chmod -R 755 "$pkgdir/usr/lib/Whisper Desktop/resources"
   fi
 
   # Install upstream license
