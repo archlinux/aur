@@ -1,0 +1,21 @@
+pkgbase = nebaz-bin
+	pkgdesc = A fast, keyboard-driven, read-only terminal UI for browsing Azure
+	pkgver = 0.10.0
+	pkgrel = 1
+	url = https://github.com/neboto/nebaz
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	optdepends = aws-cli
+	optdepends = aws-session-manager-plugin
+	provides = nebaz
+	conflicts = nebaz
+	options = !strip
+	source_x86_64 = nebaz-x86_64-0.10.0.tgz::https://github.com/neboto/nebaz/releases/download/v0.10.0/nebaz-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = ee99b8836178703330e6387ff1fcbb77687f0eb5708922dad5c36930f9d071a1
+	source_aarch64 = nebaz-aarch64-0.10.0.tgz::https://github.com/neboto/nebaz/releases/download/v0.10.0/nebaz-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = fbe580aa8e3bbb181d29605bb9aeea6bd77b69208c29a9c4da2ad1c261e4adbc
+
+pkgname = nebaz-bin

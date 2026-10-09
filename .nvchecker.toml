@@ -1,0 +1,5 @@
+[nebaz-bin]
+source = "github"
+github = "neboto/nebaz"
+use_latest_release = true
+prefix = "v"
