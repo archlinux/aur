@@ -1,6 +1,6 @@
 pkgbase = pnpm
 	pkgdesc = Fast, disk space efficient package manager
-	pkgver = 12.11.2
+	pkgver = 12.12.0
 	pkgrel = 1
 	url = https://pnpm.io
 	arch = any
@@ -11,8 +11,8 @@ pkgbase = pnpm
 	makedepends = npm
 	makedepends = python
 	depends = node-gyp
-	source = git+https://github.com/pnpm/pnpm.git#tag=v12.11.2?signed
+	source = git+https://github.com/pnpm/pnpm.git#tag=v12.12.0?signed
 	validpgpkeys = 7B74D1299568B586BA9962B5649E4D4AF74E7DEC
-	b2sums = e763248cbd8b681d182464e5a9cd7de395e8fae36cebc2c6b62c41cb304b5decdc6a666e12f04672acfdbaf7b940bfecf691aa51ba68242b0b6d1942657221b6
+	b2sums = 570205122c2f5c2a332c24e15fb2992e46616248033203083aa5b8fd36fdf8374f86b5fc9db4ab3ad65c05ea2ce57ab34d511678091eacab8a435ab23b57e4e5
 
 pkgname = pnpm
