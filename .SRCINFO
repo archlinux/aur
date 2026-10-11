@@ -1,13 +1,14 @@
 pkgbase = pnpm
 	pkgdesc = Fast, disk space efficient package manager
 	pkgver = 12.12.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://pnpm.io
 	arch = x86_64
 	license = MIT
 	makedepends = cargo
 	makedepends = git
 	makedepends = mold
+	makedepends = npm
 	depends = sh
 	depends = glibc
 	depends = libgcc

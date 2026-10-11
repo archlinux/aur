@@ -4,19 +4,27 @@
 
 pkgname=pnpm
 pkgver=12.12.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Fast, disk space efficient package manager'
 arch=(x86_64)
 url=https://pnpm.io
 license=(MIT)
 depends=(sh glibc libgcc)
-makedepends=(cargo git mold)
+makedepends=(cargo git mold npm)
 source=("git+https://github.com/$pkgname/$pkgname.git#tag=v$pkgver?signed")
 b2sums=('4d48d9d15061ddb3e842b1fc4ee391116a200e51fbda4c24fca0f9c80a42b8cb49b641cb8ae13677bd59b831855a32b696b99f7440c1a10c88aa4933478fa64e')
 validpgpkeys=(7B74D1299568B586BA9962B5649E4D4AF74E7DEC) # Zoltan Kochan <z@kochan.io>
 
 prepare() {
   cd $pkgname
+
+  # Generate pnpm/crates/deps-restorer/src/cas-loader.mjs.inc.
+  catalog() { awk -v p="$1" '/^catalog:/{c=1;next} /^[^ #]/{c=0} c && $1==p":"{print $2}' pnpm-workspace.yaml; }
+  npm install --prefix "$srcdir/deps" --ignore-scripts --no-audit --no-fund \
+    "enhanced-resolve@$(catalog enhanced-resolve)" "esbuild@$(catalog esbuild)"
+  ln -s "$srcdir/deps/node_modules" pnpm/esm-loader/node_modules
+  node pnpm/esm-loader/scripts/bundle-runtime.mjs
+
   cargo fetch --locked --target host-tuple
 }
 
