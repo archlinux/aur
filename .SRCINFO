@@ -1,7 +1,7 @@
 pkgbase = zondd-git
 	pkgdesc = SSH-authenticated operations with command policies and manual approval
-	pkgver = r26.78933ab
-	pkgrel = 2
+	pkgver = r36.1427c53
+	pkgrel = 1
 	url = https://github.com/futpib/zondd
 	arch = x86_64
 	license = GPL-3.0-or-later
