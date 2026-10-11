@@ -1,7 +1,7 @@
 # Maintainer: futpib-bot <futpib-bot@users.noreply.github.com>
 
 pkgname=zondd-git
-pkgver=r38.0fe401f
+pkgver=r39.c4067f0
 pkgrel=1
 pkgdesc='SSH-authenticated operations with command policies and manual approval'
 arch=('x86_64')
