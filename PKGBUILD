@@ -3,8 +3,8 @@
 # Contributor: Tomasz Jakub Rup <tomasz.rup@gmail.com>
 
 pkgname=pnpm
-pkgver=12.12.1
-pkgrel=3
+pkgver=12.13.0
+pkgrel=1
 pkgdesc='Fast, disk space efficient package manager'
 arch=(x86_64)
 url=https://pnpm.io
@@ -12,7 +12,7 @@ license=(MIT)
 depends=(sh glibc libgcc sqlite)
 makedepends=(cargo git mold npm)
 source=("git+https://github.com/$pkgname/$pkgname.git#tag=v$pkgver?signed")
-b2sums=('4d48d9d15061ddb3e842b1fc4ee391116a200e51fbda4c24fca0f9c80a42b8cb49b641cb8ae13677bd59b831855a32b696b99f7440c1a10c88aa4933478fa64e')
+b2sums=('7119460ba3c5224748722cd2c1835a1d10e548d9ce2ad674ff48139b3c6900ac69abc07433f0cc79298167df4de86892edefbb17488a8b2e8c273987d8d89104')
 validpgpkeys=(7B74D1299568B586BA9962B5649E4D4AF74E7DEC) # Zoltan Kochan <z@kochan.io>
 
 prepare() {
@@ -47,13 +47,9 @@ package() {
   install -Dm0644 <(target/release/pnpm completion fish) "${pkgdir}/usr/share/fish/vendor_completions.d/${pkgname}.fish"
   install -Dm0644 <(target/release/pnpm completion zsh) "${pkgdir}/usr/share/zsh/site-functions/_${pkgname}"
 
-  # Create common aliases
   (
     cd "${pkgdir}/usr/bin"
-
-    # pnx/pnpx are just `pnpm dlx` wrapper
     install -Dm0755 <(echo -e '#!/bin/sh\nexec /usr/bin/pnpm dlx "$@"') pnpx
-
     ln -s pnpm pn
     ln -s pnpx pnx
   )
