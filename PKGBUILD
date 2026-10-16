@@ -9,7 +9,8 @@ pkgdesc='Simple, lightweight and easy-to-use RSS/ATOM feed aggregator developed 
 arch=('i686' 'x86_64' 'aarch64')
 url='https://github.com/martinrotter/rssguard'
 license=('GPL-3.0-only')
-optdepends=('oxygen-icons: fallback icon theme')
+optdepends=('oxygen-icons: fallback icon theme'
+            'mariadb-libs: use MariaDB as alternate storge backend')
 makedepends=('git' 'cmake' 'go' 'qt6-base' 'qt6-tools' 'qt6-declarative' 'qt6-webengine' 'qt6-multimedia' 'qxmpp' 'mpv')
 source=("git+${url}.git"
         git+https://codeberg.org/gumbo-parser/gumbo-parser

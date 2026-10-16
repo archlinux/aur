@@ -18,6 +18,7 @@ pkgbase = rssguard-git
 	makedepends = qxmpp
 	makedepends = mpv
 	optdepends = oxygen-icons: fallback icon theme
+	optdepends = mariadb-libs: use MariaDB as alternate storge backend
 	source = git+https://github.com/martinrotter/rssguard.git
 	source = git+https://codeberg.org/gumbo-parser/gumbo-parser
 	source = git+https://github.com/martinrotter/qt-publicsuffix
