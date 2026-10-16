@@ -29,15 +29,13 @@ prepare() {
 }
 
 build() {
-    cd "${_pkgname}"
     rm -rf build && mkdir build
     cd build
-    cmake ../src -DCMAKE_INSTALL_PREFIX=/usr -DHTML_DOCS_DIR=../doc/src/_build-bundled
+    cmake ../${_pkgname}/src -DCMAKE_INSTALL_PREFIX=/usr -DHTML_DOCS_DIR=../${_pkgname}/doc/src/_build-bundled
     make
 }
 
 package() {
-    cd "${_pkgname}"
     cd build
     make DESTDIR="${pkgdir}" install
 }
