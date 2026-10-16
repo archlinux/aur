@@ -39,13 +39,11 @@ build() {
   rm -Rf build* && mkdir build{,-nowebengine}
   cd "${srcdir}"/build
   cmake "${srcdir}"/${_pkgbase}/ \
-        -DCMAKE_BUILD_TYPE=debug \
         -DCMAKE_INSTALL_PREFIX=/usr \
         -DBUILD_XMPP_PLUGIN=ON
   make
   cd "${srcdir}"/build-nowebengine
   cmake "${srcdir}"/$_pkgbase/ \
-        -DCMAKE_BUILD_TYPE=debug \
         -DCMAKE_INSTALL_PREFIX=/usr \
         -DBUILD_XMPP_PLUGIN=ON \
         -DWEB_ARTICLE_VIEWER_WEBENGINE=OFF
