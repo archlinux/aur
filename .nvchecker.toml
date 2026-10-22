@@ -1,3 +1,5 @@
 [lld18]
 source = "git"
 git = "https://github.com/llvm/llvm-project.git"
+include_regex = 'llvmorg-18\.\d+\.\d+'
+prefix = "llvmorg-"
