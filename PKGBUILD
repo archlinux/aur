@@ -12,8 +12,16 @@ license=(MIT)
 depends=(sh glibc libgcc sqlite)
 depends_aarch64=(libatomic)
 makedepends=(cargo git mold npm)
-source=("git+https://github.com/$pkgname/$pkgname.git#tag=v$pkgver?signed")
-b2sums=('70667d178a8cb9e2218294ae366722f4f271fc7a74d06d176eaf1ddd0640cbb9e78b49bc96e5623946325002f280eb7fcc8c302f81f7fbdaa4f78197fa3144a2')
+source=(
+  "git+https://github.com/$pkgname/$pkgname.git#tag=v$pkgver?signed"
+  pnpm.sh
+  pnpm.fish
+)
+b2sums=(
+  '70667d178a8cb9e2218294ae366722f4f271fc7a74d06d176eaf1ddd0640cbb9e78b49bc96e5623946325002f280eb7fcc8c302f81f7fbdaa4f78197fa3144a2'
+  'f0b7eb8016921175423dc33b7bf2f47a0f79d64fa5870630ed6b423576b3ea16d5021d153f125592e36d3b179d2a6105388dcb741a0503fb7d93c50a795262e8'
+  '40bf9fbad001022f2930ae4fdd9946eb3230954a011d1e7bcf86ca7efb839c001204cd342a380c9b965a9f6800d6c1fa4fdbcd116a1d9a251ea6cd1ce7c988b3'
+)
 validpgpkeys=(7B74D1299568B586BA9962B5649E4D4AF74E7DEC) # Zoltan Kochan <z@kochan.io>
 
 prepare() {
@@ -54,4 +62,8 @@ package() {
     ln -s pnpm pn
     ln -s pnpx pnx
   )
+
+  install -Dm0644 "${srcdir}/pnpm.sh" "${pkgdir}/etc/profile.d/pnpm.sh"
+  install -Dm0644 "${srcdir}/pnpm.fish" \
+    "${pkgdir}/usr/share/fish/vendor_conf.d/pnpm.fish"
 }
