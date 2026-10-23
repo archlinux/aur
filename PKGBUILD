@@ -2,7 +2,7 @@
 
 pkgbase=radicle-explorer-git
 pkgname=(radicle-{explorer,httpd}-git)
-pkgver=0.27.0.r2.gab514fe0d
+pkgver=0.28.0.r1046.g45b3ac690
 pkgrel=1
 pkgdesc="open source, peer-to-peer code collaboration stack built on Git"
 arch=('x86_64')
@@ -38,7 +38,7 @@ pkgver() {
 }
 
 prepare() {
-	cd radicle-explorer
+	cd radicle-explorer/explorer
 	pnpm import
 	pnpm install \
 		--dangerously-allow-all-builds \
@@ -49,7 +49,7 @@ prepare() {
 }
 
 build() {
-	cd radicle-explorer
+	cd radicle-explorer/explorer
 	export VITE_RUNTIME_CONFIG=true
 	pnpm --config.verifyDepsBeforeRun=false \
 		build
@@ -78,7 +78,7 @@ build() {
 }
 
 check() {
-	cd radicle-explorer
+	cd radicle-explorer/explorer
 	(
 	# Ideally, we'd use `env -i`, but `cargo test` forces a recompilation
 	# if build flags don't match (+ we want to test what we ship anyway).
@@ -104,7 +104,7 @@ package_radicle-explorer-git() {
 	provides=('radicle-explorer')
 	conflicts=('radicle-explorer')
 
-	cd radicle-explorer
+	cd radicle-explorer/explorer
 
 	install -dm755 \
 		"$pkgdir/usr/share/radicle-explorer"
@@ -136,7 +136,7 @@ package_radicle-httpd-git() {
 	provides=('radicle-httpd')
 	conflicts=('radicle-httpd')
 
-	cd radicle-explorer
+	cd radicle-explorer/explorer
 
 	#
 	# TODO: proper radicle-search integration
