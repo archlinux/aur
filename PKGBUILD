@@ -2,7 +2,7 @@
 # Contributor: Thomas Scholtes <geigerzaehler@axiom.fm>
 
 pkgname=radicle-desktop-git
-pkgver=0.15.0.r1.g5d3ab09af
+pkgver=0.28.0.r1046.g45b3ac690
 pkgrel=1
 pkgdesc='Radicle desktop app (Git version)'
 arch=('x86_64')
@@ -35,27 +35,23 @@ makedepends=(
   'pnpm'
   'nodejs'
 )
-source=("radicle-desktop::git+https://seed.radicle.dev/z4D5UCArafTzTQpDZNQRuqswh3ury.git")
+_node="seed.radicle.dev"
+_rid="rad:z4V1sjrXqjvFdnCUbxPFqd5p4DtH5"
+url="https://app.radicle.dev/nodes/$_node/$_rid"
+source=(
+  # radicle-desktop is maintained in radicle-explorer's repository
+  "radicle-explorer::git+https://$_node/${_rid#rad:}.git"
+)
 sha256sums=('SKIP')
 
 pkgver() {
-	cd radicle-desktop
+  cd radicle-explorer
 
-	# this project does not use git tags for versioning; sunrise by hand
-	local version tag count rev
-	version="$(jq -r '.version' crates/radicle-tauri/tauri.conf.json)"
-	tag="$(git log -1 --format=%H -G '"version"' -- crates/radicle-tauri/tauri.conf.json)"
-	count="$(git rev-list --count "$tag..")"
-	rev="$(git rev-parse --short HEAD)"
-	if (( count > 0 )); then
-		printf "%s.r%s.g%s\n" "$version" "$count" "$rev"
-	else
-		printf "%s\n" "$version"
-	fi
+  git describe --long --tags | sed -r 's#^releases/##; s/^v//; s/-rc\./rc/; s/[^-]*-g/r&/; s/-/./g'
 }
 
 prepare() {
-  cd radicle-desktop
+  cd radicle-explorer/desktop
 
   # use cargo-tauri rather than downloading random blobs off Internet
   sed -r '\|@tauri-apps/cli|d' \
@@ -81,7 +77,7 @@ prepare() {
 }
 
 build() {
-  cd radicle-desktop
+  cd radicle-explorer/desktop
 
   # _Disable_ cross-toolchain LTO because we are using different toolchains
   # for C/C++ and Rust code (i.e., LLVM LTO is incompatible with GCC LTO).
@@ -103,7 +99,7 @@ package() {
     radicle-node
   )
 
-  cd radicle-desktop
+  cd radicle-explorer/desktop
   cp -vdR --preserve=mode,timestamps \
     target/release/bundle/deb/*/data \
     -T "$pkgdir"
