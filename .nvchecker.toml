@@ -1,0 +1,4 @@
+[noodle]
+source = "git"
+git = "https://github.com/wilfredinni/noodle.git"
+prefix = "v"
