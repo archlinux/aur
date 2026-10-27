@@ -1,7 +1,7 @@
 # Contributor: Matthias Fulz < mfulz [at] olznet [dot] de >
 
 pkgname=gsa
-pkgver=28.6.0
+pkgver=28.7.0
 pkgrel=1
 pkgdesc='Greenbone Security Assistant - OpenVAS web frontend'
 arch=('any')
@@ -12,7 +12,7 @@ depends=('gsad' 'openvas-scanner')
 groups=('greenbone-vulnerability-manager')
 source=("${pkgname}-${pkgver}.tar.gz::$url/releases/download/v${pkgver}/${pkgname}-dist-${pkgver}.tar.gz"
         "${pkgname}-${pkgver}.tar.gz.asc::$url/releases/download/v${pkgver}/${pkgname}-dist-${pkgver}.tar.gz.asc")
-sha512sums=('b9f1f01a17739720433804651e09609f7e239e13b4c2ef4e64f8183bc84939222508a8242cef334e5ceb2b3d2899ae6696597b1f94dbc20b2856aeb2ed76d7c4'
+sha512sums=('83d7eff40d72fa153bab09629979d089c42339f3b1b02259fdd0c31fa1b714ace41a9f745cd410aa9a0dd835f69101cf16d67e3675c264381c53ef4e7d53b086'
             'SKIP')
 validpgpkeys=('8AE4BE429B60A59B311C2E739823FAA60ED1E580')
 
