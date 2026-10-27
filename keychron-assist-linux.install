@@ -1,0 +1,7 @@
+post_install() {
+  echo ">>> Keychron Assist for Linux reads your keyboard and mouse to share them."
+  echo ">>> Add yourself to the input group, then log out and back in:"
+  echo ">>>   sudo usermod -aG input \$USER"
+  echo ">>> On first start the app downloads Keychron's interface from launcher.keychron.com."
+}
+post_upgrade() { :; }

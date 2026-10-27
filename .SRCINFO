@@ -1,0 +1,21 @@
+pkgbase = keychron-assist-linux-bin
+	pkgdesc = Unofficial Linux port of Keychron Assistant: share keyboard and mouse with Windows/macOS PCs, send files
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Tymon3310/keychron-assist-linux
+	install = keychron-assist-linux.install
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	depends = libayatana-appindicator
+	depends = hicolor-icon-theme
+	provides = keychron-assist-linux
+	conflicts = keychron-assist-linux
+	noextract = keychron-assist-linux-0.1.0.deb
+	options = !strip
+	options = !debug
+	source = keychron-assist-linux-0.1.0.deb::https://github.com/Tymon3310/keychron-assist-linux/releases/download/v0.1.0/keychron-assist-linux_0.1.0_amd64.deb
+	sha256sums = d1a2699f5bfaf5593abaaf312f85ac938177e7871514180cd1a84cf3f1f24df1
+
+pkgname = keychron-assist-linux-bin
