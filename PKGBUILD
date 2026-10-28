@@ -1,4 +1,5 @@
 # Maintainer: executter <executter at hotmail dot com>
+# Co-Maintainer: mhaquila
 
 pkgname=ocsinventory-agent3
 pkgver=3.0.0
