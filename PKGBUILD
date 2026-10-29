@@ -10,6 +10,7 @@ arch=(x86_64)
 url=https://pnpm.io
 license=(MIT)
 depends=(sh glibc libgcc sqlite)
+depends_aarch64=(libatomic)
 makedepends=(cargo git mold npm)
 source=("git+https://github.com/$pkgname/$pkgname.git#tag=v$pkgver?signed")
 b2sums=('70667d178a8cb9e2218294ae366722f4f271fc7a74d06d176eaf1ddd0640cbb9e78b49bc96e5623946325002f280eb7fcc8c302f81f7fbdaa4f78197fa3144a2')
