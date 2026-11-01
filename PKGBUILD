@@ -2,8 +2,8 @@
 # Contributor: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=mingw-w64-avisynthplus
-pkgver=3.7.5
-pkgrel=2
+pkgver=3.7.6
+pkgrel=1
 pkgdesc='An improved version of the AviSynth frameserver (mingw-w64)'
 arch=('any')
 url='https://avs-plus.net/'
@@ -20,28 +20,34 @@ makedepends=(
 #    'mingw-w64-devil'
     'mingw-w64-soundtouch'
     'mingw-w64-wine'
+    'patchutils'
 )
 source=("https://github.com/AviSynth/AviSynthPlus/archive/v${pkgver}/avisynthplus-${pkgver}.tar.gz"
-        '010-avisynthplus-fix-symbol-conflict-with-vmaf.patch'::'https://github.com/AviSynth/AviSynthPlus/commit/d1a32d5229602f181574c95fa0db68bcf1762606.patch'
+        '010-avisynthplus-fix-lto.patch'::'https://github.com/AviSynth/AviSynthPlus/commit/b37efbea3c65611db454dc515861f9ac38cf1537.patch'
         'avisynthplus.xml'
         'mingw.patch'
-        'staticlib.patch')
-sha256sums=('2533fafe5b5a8eb9f14d84d89541252a5efd0839ef62b8ae98f40b9f34b3f3d5'
-            '30aeed221e21aef5aa1d99687bf49a5543602681e0f05bd857d3cf717343a6ee'
+        'staticlib.patch'
+        'fix-lto-2.patch')
+sha256sums=('8c019a934189688e73fe1cd85e6768cc0bc120fe1f4a3310c889060283c9e083'
+            '0d09b1b57a88b7e2dd3b618e4f197c6ff950dbc65359923289b9422aae9886a5'
             'c4b270a3df7fbe1c153400215169c4ae4cae3b7a8710c843393e3a6ed0fd8a3e'
-            '692e6cf0b2abf1adcd8716b129022a059b61c9f9909d7032067abdfee81875a3'
-            '0be77313c68329ccd2ec42828e2e5a8ad76822f9debb037d92b8a8145531eae6')
-_architectures="i686-w64-mingw32 x86_64-w64-mingw32"
+            '241d327ab6729a6bec8246462718094525ec0718afd30ec8e99a12c8383a0b51'
+            '801b86b5e5918dd6fa828ac5b46deb70c10de8406a9350ae041458af34de77f9'
+            'fb0ae6d6b40e8d744af652a1da08c5590ad27c6708293786fc409dbb5f2e3167')
+_architectures="${MINGW_W64_ARCHS:-x86_64-w64-mingw32}"
 
 prepare() {
+  filterdiff -x '*.txt' -x '*.rst' 010-avisynthplus-fix-lto.patch | patch -d "AviSynthPlus-${pkgver}" -Np1
+
   cd "${srcdir}/AviSynthPlus-${pkgver}"
 
-  # https://gitlab.archlinux.org/archlinux/packaging/packages/ffmpeg/-/issues/19
-  patch -Np1 -i "${srcdir}/010-avisynthplus-fix-symbol-conflict-with-vmaf.patch"
   patch -Np1 -i "${srcdir}/mingw.patch"
   patch -Np1 -i "${srcdir}/staticlib.patch"
+  patch -Np1 -i "${srcdir}/fix-lto-2.patch"
 
-  rm "avs_core/include/avisynth.h.orig" # included in the package if not removed
+  # rename file so cmake adds required -msse4.1
+  mv avs_core/convert/intel/convert_planar_sse.cpp avs_core/convert/intel/convert_planar_sse41.cpp
+  mv avs_core/convert/intel/convert_bits_sse.cpp avs_core/convert/intel/convert_bits_sse41.cpp
 }
 
 build() {
@@ -52,7 +58,7 @@ build() {
         -DCMAKE_BUILD_TYPE:STRING='None' \
 	-DWITH_STATIC_LIB:BOOL='ON' \
 	-DBUILD_SHIBATCH:BOOL='OFF' \
-        -Wno-dev
+        -Wno-author
     cmake --build build-${_arch}
   done
 }

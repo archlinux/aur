@@ -1,0 +1,99 @@
+--- a/avs_core/core/MTGuard.cpp	2026-11-02 19:38:22.621392982 +0100
++++ b/avs_core/core/MTGuard.cpp	2026-11-02 19:37:00.403464146 +0100
+@@ -159,6 +159,9 @@
+   //FilterCtor.reset();
+ }
+ 
++#if (defined(GCC) || defined(CLANG))  && defined(X86_32)
++__attribute__((__target__("sse4.1")))
++#endif
+ PVideoFrame __stdcall MTGuard::GetFrame(int n, IScriptEnvironment* env_)
+ {
+   assert(nThreads > 0);
+@@ -224,6 +227,9 @@
+   return frame;
+ }
+ 
++#if (defined(GCC) || defined(CLANG))  && defined(X86_32)
++__attribute__((__target__("sse4.1")))
++#endif
+ void __stdcall MTGuard::GetAudio(void* buf, int64_t start, int64_t count, IScriptEnvironment* env_)
+ {
+   assert(nThreads > 0);
+--- a/avs_core/core/cache.cpp	2026-11-02 19:50:55.730498350 +0100
++++ b/avs_core/core/cache.cpp	2026-11-02 19:53:43.251411512 +0100
+@@ -157,6 +157,9 @@
+   delete _pimpl;
+ }
+ 
++#if (defined(GCC) || defined(CLANG)) && defined(X86_32)
++__attribute__((__target__("sse4.1")))
++#endif
+ PVideoFrame __stdcall AvsCache::GetFrame(int n, IScriptEnvironment* env_)
+ {
+ #ifdef _DEBUG
+--- a/avs_core/core/main.cpp	2026-11-02 19:52:53.144193026 +0100
++++ b/avs_core/core/main.cpp	2026-11-02 20:01:17.839843640 +0100
+@@ -57,6 +57,10 @@
+ 
+ #include <float.h>
+ 
++#ifdef X86_32
++#include <mmintrin.h>
++#endif
++
+ #ifdef MSVC
+ constexpr uint32_t FP_STATE = 0x9001f;
+ #ifdef _M_X64
+@@ -694,6 +698,9 @@
+   return result;
+ }
+ 
++#if (defined(GCC) || defined(CLANG)) && defined(X86_32)
++__attribute__((__target__("sse4.1")))
++#endif
+ bool CAVIFileSynth::DelayInit2() {
+   // _RPT1(0,"Original: 0x%.4x\n", _control87( 0, 0 ) );
+ #if defined(MSVC)
+@@ -1474,6 +1481,9 @@
+   return result;
+ }
+ 
++#if (defined(GCC) || defined(CLANG)) && defined(X86_32)
++__attribute__((__target__("sse4.1")))
++#endif
+ HRESULT CAVIStreamSynth::Read2(LONG lStart, LONG lSamples, LPVOID lpBuffer, LONG cbBuffer, LONG *plBytes, LONG *plSamples) {
+ 
+   //  _RPT3(0,"%p->CAVIStreamSynth::Read(%ld samples at %ld)\n", this, lSamples, lStart);
+--- a/avs_core/filters/conditional/intel/conditional_functions_sse.cpp	2026-11-02 20:08:23.258429737 +0100
++++ b/avs_core/filters/conditional/intel/conditional_functions_sse.cpp	2026-11-02 20:06:25.829100993 +0100
+@@ -45,6 +45,9 @@
+ 
+ #include <algorithm>
+ 
++#if (defined(GCC) || defined(CLANG)) && defined(X86_32)
++__attribute__((__target__("sse4.1")))
++#endif
+ // sum: sad with zero
+ double get_sum_of_pixels_sse2(const uint8_t* srcp, size_t height, size_t width, size_t pitch) {
+   size_t mod16_width = width / 16 * 16;
+@@ -71,6 +74,9 @@
+   return (double)(result + val);
+ }
+ 
++#if (defined(GCC) || defined(CLANG)) && defined(X86_32)
++__attribute__((__target__("sse4.1")))
++#endif
+ // 10-16 bit: sum of uint16_t pixels.
+ // Using pivot unsigned-signed trick to use madd, with post-correction
+ double get_sum_of_pixels_uint16_sse2(const uint8_t* srcp, size_t height, size_t width, size_t pitch) {
+@@ -109,6 +115,9 @@
+   return (double)(result + val);
+ }
+ 
++#if (defined(GCC) || defined(CLANG)) && defined(X86_32)
++__attribute__((__target__("sse4.1")))
++#endif
+ #ifdef X86_32
+ double get_sum_of_pixels_isse(const uint8_t* srcp, size_t height, size_t width, size_t pitch) {
+   size_t mod8_width = width / 8 * 8;

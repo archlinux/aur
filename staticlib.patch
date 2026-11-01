@@ -1,7 +1,7 @@
 diff -ruN AviSynthPlus-3.7.4/avs_core/CMakeLists.txt patched/avs_core/CMakeLists.txt
 --- AviSynthPlus-3.7.4/avs_core/CMakeLists.txt	2025-03-26 16:56:09.563990577 +0100
 +++ patched/avs_core/CMakeLists.txt	2025-03-26 16:56:22.999721313 +0100
-@@ -236,3 +236,22 @@
+@@ -379,3 +379,27 @@
  
  INSTALL(FILES "${CMAKE_CURRENT_BINARY_DIR}/avisynth.pc"
          DESTINATION "${CMAKE_INSTALL_LIBDIR}/pkgconfig")
@@ -9,6 +9,11 @@ diff -ruN AviSynthPlus-3.7.4/avs_core/CMakeLists.txt patched/avs_core/CMakeLists
 +if (BUILD_STATIC_LIB)
 +  add_library("AvsCoreStatic" STATIC ${AvsCore_Sources})
 +  set_target_properties("AvsCoreStatic" PROPERTIES "OUTPUT_NAME" "${CoreName}")
++
++if(DEFINE_AVX512)
++    # dont' use add_definitions(-DINTEL_INTRINSICS_AVX512)
++    target_compile_definitions("AvsCoreStatic" PRIVATE INTEL_INTRINSICS_AVX512)
++endif()
 +
 +  # Specify include directories
 +  target_include_directories("AvsCoreStatic" PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
@@ -39,6 +44,15 @@ diff -ruN AviSynthPlus-3.7.4/CMakeLists.txt patched/CMakeLists.txt
    include(GNUInstallDirs)
  
    # Avoid uselessly linking to unused libraries
+@@ -422,7 +427,7 @@
+   # Combine AvsCore and the newly discovered plugins into one list for fixing
+   set(ALL_AFFECTED_TARGETS)
+   if(TARGET AvsCore)
+-      list(APPEND ALL_AFFECTED_TARGETS AvsCore)
++      list(APPEND ALL_AFFECTED_TARGETS AvsCore AvsCoreStatic)
+   endif()
+   list(APPEND ALL_AFFECTED_TARGETS ${NEW_PLUGIN_TARGETS})
+   
 diff -ruN AviSynthPlus-3.7.4/plugins/ConvertStacked/CMakeLists.txt patched/plugins/ConvertStacked/CMakeLists.txt
 --- AviSynthPlus-3.7.4/plugins/ConvertStacked/CMakeLists.txt	2025-03-24 02:26:29.000000000 +0100
 +++ patched/plugins/ConvertStacked/CMakeLists.txt	2025-03-26 17:00:50.983234725 +0100

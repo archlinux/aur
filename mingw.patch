@@ -37,18 +37,6 @@ diff -ruN AviSynthPlus-3.7.4/avs_core/core/BufferPool.h patched/avs_core/core/Bu
    void Free(void* ptr);
  
  };
-diff -ruN AviSynthPlus-3.7.4/avs_core/core/internal.h patched/avs_core/core/internal.h
---- AviSynthPlus-3.7.4/avs_core/core/internal.h	2025-03-24 02:26:29.000000000 +0100
-+++ patched/avs_core/core/internal.h	2025-03-26 16:51:50.665178233 +0100
-@@ -47,7 +47,7 @@
- #include <limits.h>
- #endif
- #include "InternalEnvironment.h"
--#ifdef INTEL_INTRINSICS
-+#if defined(INTEL_INTRINSICS) && !defined(__MINGW32__)
- #ifdef AVS_WINDOWS
- #include <intrin.h>
- #else
 diff -ruN AviSynthPlus-3.7.4/avs_core/core/ThreadPool.h patched/avs_core/core/ThreadPool.h
 --- AviSynthPlus-3.7.4/avs_core/core/ThreadPool.h	2025-03-24 02:26:29.000000000 +0100
 +++ patched/avs_core/core/ThreadPool.h	2025-03-26 16:51:50.665748865 +0100
