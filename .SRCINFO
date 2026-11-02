@@ -1,7 +1,7 @@
 pkgbase = uzdoom-bin
 	pkgdesc = A fork of GZDoom, a feature-centric fork of ZDoom
 	pkgver = 5.0.3
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/UZDoom/UZDoom
 	arch = x86_64
 	license = BSD

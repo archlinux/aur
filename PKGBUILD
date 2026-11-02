@@ -1,6 +1,6 @@
 pkgname=uzdoom-bin
 pkgver=5.0.3
-pkgrel=1
+pkgrel=3
 pkgdesc='A fork of GZDoom, a feature-centric fork of ZDoom'
 arch=('x86_64')
 url="https://github.com/UZDoom/UZDoom"
@@ -58,9 +58,8 @@ package() {
     rm -rf "$srcdir/squashfs-root/usr/lib"
     
     cp -r "$srcdir/squashfs-root/usr" "$pkgdir"
-    install -Dm755 "$startdir/uzdoom" "$pkgdir/usr/bin/uzdoom"
+    install -Dm755 "$srcdir/uzdoom" "$pkgdir/usr/bin/uzdoom"
    #Patch binary and lib fix
     #patchelf --set-interpreter "/lib64/ld-linux-x86-64.so.2" "$pkgdir/usr/bin/uzdoom"
-    cp -a "$srcdir/uzdoom" "$pkgdir/usr/bin/uzdoom"
     cp -a "$srcdir/squashfs-root/usr/bin/uzdoom" "$pkgdir/usr/share/uzdoom/uzdoom"
 }
