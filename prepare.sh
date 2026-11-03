@@ -38,9 +38,11 @@ if $MODIFIED; then
   FINAL_PKGREL=$(grep -E "^\s*pkgrel = " .SRCINFO | cut -d' ' -f3)
   MESSAGE="v${FINAL_PKGVER}-${FINAL_PKGREL}"
 
-  git add .SRCINFO PKGBUILD && \
-  git commit -m "$MESSAGE" && \
+  git add .SRCINFO PKGBUILD
+  git commit -m "$MESSAGE"
   git push origin
+  # NOTE: separate lines on purpose — a && chain here would NOT abort under
+  # set -e when commit fails (&&-list exemption), silently skipping the bump.
   # mirror to the real AUR only where that remote exists (desktop checkout)
   if git remote | grep -q '^aur$'; then git push aur; fi
 else
