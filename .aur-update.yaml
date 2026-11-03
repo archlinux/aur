@@ -1,0 +1,6 @@
+kind: github-release
+upstream_repo: nzbgetcom/nzbget
+tag: testing
+rolling: true
+hook: prepare.sh
+build: false
