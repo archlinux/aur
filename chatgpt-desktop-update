@@ -1,0 +1,386 @@
+#!/usr/bin/python3
+"""Update the system ChatGPT installation from OpenAI's package repository.
+
+Invoked by chatgpt-desktop-update.service as the dedicated chatgpt-autoupdate
+account. Updates are atomic and do not restart open windows. User settings and
+conversations are not modified. To check manually:
+sudo systemctl start chatgpt-desktop-update.service.
+"""
+import fcntl
+import hashlib
+import io
+import os
+from pathlib import Path
+import platform
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+from datetime import datetime, timezone
+from functools import cmp_to_key
+from urllib.parse import urlparse
+from urllib.request import Request, urlopen
+
+ROOT = Path('/var/lib/chatgpt-desktop-autoupdate')
+KEYRING = Path('/usr/share/keyrings/chatgpt-desktop-autoupdate.gpg')
+REPO = 'https://persistent.oaistatic.com/codex-app-prod/linux/deb'
+SUITE = 'stable'
+COMPONENT = 'main'
+PACKAGE = 'chatgpt'
+EXE = Path('usr/lib/chatgpt/ChatGPT')
+HOST = 'persistent.oaistatic.com'
+# Codex Linux Repository
+FINGERPRINT = '3BFA0E4AE8B8CC16A2D9BA684A3B4A566C4660E4'
+ARCHITECTURES = {'x86_64': 'amd64', 'aarch64': 'arm64'}
+USER_AGENT = 'chatgpt-desktop-autoupdate/1.0 (+https://github.com/jjunho/chatgpt-desktop-autoupdate)'
+
+
+def fetch(url):
+    response = urlopen(Request(url, headers={'User-Agent': USER_AGENT}), timeout=120)
+    parsed = urlparse(response.url)
+    if parsed.scheme != 'https' or parsed.hostname != HOST:
+        response.close()
+        raise ValueError(f'Download redirected outside https://{HOST}')
+    return response
+
+
+def fetch_bytes(path):
+    with fetch(f'{REPO}/{path}') as response:
+        return response.read()
+
+
+def signed_body(inrelease):
+    """Return the text covered by the clearsignature, without dash escaping."""
+    lines = inrelease.splitlines()
+    if not lines or b'BEGIN PGP SIGNED MESSAGE' not in lines[0]:
+        raise ValueError('InRelease is not a clearsigned message')
+    index = 1
+    while index < len(lines) and lines[index].strip():
+        index += 1
+    body = []
+    for line in lines[index + 1:]:
+        if line.startswith(b'-----BEGIN PGP SIGNATURE-----'):
+            break
+        body.append(line[2:] if line.startswith(b'- ') else line)
+    return b'\n'.join(body) + b'\n'
+
+
+def verify(inrelease, keyring):
+    """Require a valid signature from the pinned key in the shipped keyring."""
+    with tempfile.TemporaryDirectory(prefix='.gpg-') as directory:
+        signed = Path(directory) / 'InRelease'
+        signed.write_bytes(inrelease)
+        result = subprocess.run(
+            ['gpgv', '--homedir', directory, '--keyring', str(Path(keyring).resolve()),
+             '--status-fd', '1', '--', str(signed)],
+            capture_output=True, text=True,
+        )
+    if result.returncode != 0:
+        detail = result.stderr.strip().splitlines()
+        raise ValueError('InRelease signature verification failed'
+                         + (f': {detail[-1]}' if detail else ''))
+    signed_by = [line.split()[2].upper() for line in result.stdout.splitlines()
+                 if line.startswith('[GNUPG:] VALIDSIG ')]
+    if not signed_by or any(fingerprint != FINGERPRINT.upper() for fingerprint in signed_by):
+        raise ValueError('InRelease was not signed by the expected key')
+
+
+def release_field(body, name):
+    for line in body.decode('utf-8').splitlines():
+        if line.lower().startswith(name.lower() + ':'):
+            return line.split(':', 1)[1].strip()
+    return None
+
+
+def release_digest(body, path):
+    section = None
+    for line in body.decode('utf-8').splitlines():
+        if not line.strip():
+            section = None
+        elif line[0].isspace():
+            if section == 'SHA256':
+                digest, size, name = line.split()
+                if name == path:
+                    return digest.lower(), int(size)
+        else:
+            section = line.split(':', 1)[0]
+    raise ValueError(f'InRelease does not list {path}')
+
+
+def check_expiry(body):
+    expires = release_field(body, 'Valid-Until')
+    if expires is None:
+        return
+    try:
+        deadline = datetime.strptime(expires, '%a, %d %b %Y %H:%M:%S UTC')
+    except ValueError:
+        raise ValueError('InRelease has an unreadable Valid-Until field')
+    if deadline.replace(tzinfo=timezone.utc) < datetime.now(timezone.utc):
+        raise ValueError('Repository metadata has expired')
+
+
+def parse_packages(text):
+    entries, current = [], {}
+    for line in text.splitlines():
+        if not line.strip():
+            if current:
+                entries.append(current)
+                current = {}
+        elif line[0].isspace():
+            continue
+        else:
+            key, _, value = line.partition(':')
+            current[key.strip()] = value.strip()
+    if current:
+        entries.append(current)
+    return entries
+
+
+def order(character):
+    if character == '~':
+        return -1
+    if character.isdigit():
+        return 0
+    if character.isalpha():
+        return ord(character)
+    return ord(character) + 256
+
+
+def compare_part(left, right):
+    i = j = 0
+    while i < len(left) or j < len(right):
+        while ((i < len(left) and not left[i].isdigit())
+               or (j < len(right) and not right[j].isdigit())):
+            a = order(left[i]) if i < len(left) and not left[i].isdigit() else 0
+            b = order(right[j]) if j < len(right) and not right[j].isdigit() else 0
+            if a != b:
+                return a - b
+            i += 1
+            j += 1
+        while i < len(left) and left[i] == '0':
+            i += 1
+        while j < len(right) and right[j] == '0':
+            j += 1
+        a, b = i, j
+        while a < len(left) and left[a].isdigit():
+            a += 1
+        while b < len(right) and right[b].isdigit():
+            b += 1
+        if a - i != b - j:
+            return (a - i) - (b - j)
+        if left[i:a] != right[j:b]:
+            return -1 if left[i:a] < right[j:b] else 1
+        i, j = a, b
+    return 0
+
+
+def compare_versions(left, right):
+    def split(version):
+        epoch, _, rest = version.partition(':')
+        if not rest:
+            epoch, rest = '0', version
+        upstream, _, revision = rest.rpartition('-')
+        if not upstream:
+            upstream, revision = rest, '0'
+        return int(epoch), upstream, revision
+    left_epoch, left_upstream, left_revision = split(left)
+    right_epoch, right_upstream, right_revision = split(right)
+    if left_epoch != right_epoch:
+        return (left_epoch > right_epoch) - (left_epoch < right_epoch)
+    result = compare_part(left_upstream, right_upstream)
+    return result or compare_part(left_revision, right_revision)
+
+
+def newest(entries, architecture):
+    candidates = [entry for entry in entries
+                  if entry.get('Package') == PACKAGE
+                  and entry.get('Architecture') == architecture]
+    if not candidates:
+        raise ValueError(f'Repository does not offer {PACKAGE}/{architecture}')
+    return max(candidates, key=cmp_to_key(
+        lambda left, right: compare_versions(left['Version'], right['Version'])))
+
+
+def download(path, size, digest, target):
+    if '..' in path.split('/') or path.startswith('/'):
+        raise ValueError('Invalid package path')
+    url = f'{REPO}/{path}'
+    parsed = urlparse(url)
+    if parsed.scheme != 'https' or not parsed.path.startswith(urlparse(REPO).path + '/'):
+        raise ValueError('Invalid package path')
+    hasher = hashlib.sha256()
+    written = 0
+    with fetch(url) as response, target.open('wb') as output:
+        while chunk := response.read(1 << 20):
+            output.write(chunk)
+            hasher.update(chunk)
+            written += len(chunk)
+    if written != size:
+        raise ValueError('Download size mismatch')
+    if hasher.hexdigest() != digest:
+        raise ValueError('Download SHA-256 mismatch')
+
+
+class Slice(io.RawIOBase):
+    """Seekable view of one member inside the Debian ar archive."""
+
+    def __init__(self, stream, offset, size):
+        self._stream = stream
+        self._offset = offset
+        self._size = size
+        self._position = 0
+
+    def readable(self):
+        return True
+
+    def seekable(self):
+        return True
+
+    def readinto(self, buffer):
+        remaining = self._size - self._position
+        if remaining <= 0:
+            return 0
+        self._stream.seek(self._offset + self._position)
+        read = self._stream.readinto(memoryview(buffer)[:min(len(buffer), remaining)])
+        self._position += read
+        return read
+
+    def seek(self, position, whence=os.SEEK_SET):
+        if whence == os.SEEK_CUR:
+            position += self._position
+        elif whence == os.SEEK_END:
+            position += self._size
+        if position < 0:
+            raise ValueError('Negative seek')
+        self._position = position
+        return position
+
+    def tell(self):
+        return self._position
+
+
+def extract(deb, destination):
+    with deb.open('rb') as archive:
+        if archive.read(8) != b'!<arch>\n':
+            raise ValueError('Not a Debian package')
+        while True:
+            header = archive.read(60)
+            if len(header) != 60 or header[58:] != b'`\n':
+                raise ValueError('Debian package has no data.tar member')
+            name = header[:16].decode().strip()
+            size = int(header[48:58].decode().strip())
+            offset = archive.tell()
+            if name.rstrip('/').startswith('data.tar'):
+                with tarfile.open(fileobj=io.BufferedReader(Slice(archive, offset, size)),
+                                  mode='r:*') as bundle:
+                    bundle.extractall(destination, filter='data')
+                return
+            archive.seek(size + (size & 1), os.SEEK_CUR)
+
+
+def running_executables():
+    """Executables of all users, or None when a running app cannot be ruled out."""
+    running = set()
+    for entry in Path('/proc').iterdir():
+        if not entry.name.isdigit():
+            continue
+        try:
+            running.add((entry / 'exe').resolve(strict=True))
+        except (OSError, RuntimeError):
+            # Protected non-app daemons are common. An app process that cannot
+            # be inspected must keep every release, so pruning is skipped.
+            try:
+                name = (entry / 'comm').read_text().strip()
+            except OSError:
+                return None
+            if name.startswith(('chatgpt', 'ChatGPT', 'codex', 'electron')):
+                return None
+    return running
+
+
+def prune(root):
+    for staging in root.glob('.update-*'):
+        if staging.is_symlink():
+            staging.unlink()
+        elif staging.is_dir():
+            shutil.rmtree(staging)
+    current = (root / 'current').resolve()
+    running = running_executables()
+    if running is None:
+        return
+    for release in root.glob('release-*'):
+        executable = release / EXE
+        if (re.fullmatch(r'release-[0-9A-Za-z.+~-]{1,64}', release.name)
+                and release.is_dir() and not release.is_symlink()
+                and release != current
+                and executable not in running
+                and executable.resolve() not in running):
+            shutil.rmtree(release)
+
+
+def update(root, keyring=KEYRING):
+    if os.geteuid() == 0:
+        raise SystemExit('Run the updater as its unprivileged service account, not root.')
+    if not root.is_dir() or root.is_symlink() or root.stat().st_uid != os.getuid():
+        raise SystemExit(f'{root} must be a directory owned by your user.')
+    with (root / '.update.lock').open('w') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        prune(root)
+        inrelease = fetch_bytes(f'dists/{SUITE}/InRelease')
+        verify(inrelease, keyring)
+        body = signed_body(inrelease)
+        check_expiry(body)
+        machine = platform.machine()
+        if machine not in ARCHITECTURES:
+            raise ValueError(f'Unsupported architecture: {machine}')
+        architecture = ARCHITECTURES[machine]
+        index = f'{COMPONENT}/binary-{architecture}/Packages'
+        digest, size = release_digest(body, index)
+        packages = fetch_bytes(f'dists/{SUITE}/{index}')
+        if len(packages) != size or hashlib.sha256(packages).hexdigest() != digest:
+            raise ValueError('Packages index does not match InRelease')
+        entry = newest(parse_packages(packages.decode('utf-8')), architecture)
+        version = entry['Version']
+        if not re.fullmatch(r'[0-9A-Za-z.+~-]{1,64}', version):
+            raise ValueError('Invalid package version')
+        release = root / ('release-' + version)
+        current = root / 'current'
+        installed = current.resolve().name
+        if installed == release.name:
+            print(f'ChatGPT {version} is up to date.')
+            return
+        if (installed.startswith('release-')
+                and compare_versions(installed[len('release-'):], version) > 0):
+            print(f'ChatGPT {installed[len("release-"):]} is newer than the '
+                  f'repository index ({version}); keeping it.')
+            return
+        with tempfile.TemporaryDirectory(prefix='.update-', dir=root) as tmp:
+            tmp = Path(tmp)
+            package = tmp / 'chatgpt.deb'
+            print(f'Downloading ChatGPT {version} from OpenAI...', flush=True)
+            download(entry['Filename'], int(entry['Size']), entry['SHA256'].lower(), package)
+            unpacked = tmp / 'unpacked'
+            unpacked.mkdir()
+            extract(package, unpacked)
+            if not os.access(unpacked / EXE, os.X_OK):
+                raise ValueError('Archive does not contain the expected application')
+            if not release.exists():
+                unpacked.rename(release)
+            link = tmp / 'current'
+            link.symlink_to(release.name)
+            link.replace(current)
+        prune(root)
+        print(f'ChatGPT {version} installed. Reopen the app to use it.')
+
+
+def main():
+    if len(sys.argv) != 1:
+        print(__doc__)
+        return
+    update(ROOT)
+
+
+if __name__ == '__main__':
+    main()

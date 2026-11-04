@@ -1,0 +1,33 @@
+post_install() {
+  systemd-sysusers /usr/lib/sysusers.d/chatgpt-desktop-autoupdate.conf || return
+  systemd-tmpfiles --create /usr/lib/tmpfiles.d/chatgpt-desktop-autoupdate.conf || return
+  systemctl --no-reload enable chatgpt-desktop-update.timer || return
+  if [[ -d /run/systemd/system ]]; then
+    systemctl daemon-reload || return
+    systemctl start chatgpt-desktop-update.timer || return
+  fi
+  printf '%s\n' 'ChatGPT Desktop and automatic updates are ready. Open ChatGPT from the menu or run chatgpt.'
+}
+
+post_upgrade() {
+  post_install
+}
+
+pre_remove() {
+  systemctl --no-reload disable chatgpt-desktop-update.timer
+  if [[ -d /run/systemd/system ]]; then
+    systemctl daemon-reload
+    systemctl stop chatgpt-desktop-update.timer chatgpt-desktop-update.service
+  fi
+}
+
+post_remove() {
+  rm -rf --one-file-system -- /var/lib/chatgpt-desktop-autoupdate
+  rm -f -- /var/lib/systemd/timers/stamp-chatgpt-desktop-update.timer
+  if getent passwd chatgpt-autoupdate >/dev/null; then
+    userdel chatgpt-autoupdate || return
+  fi
+  if getent group chatgpt-autoupdate >/dev/null; then
+    groupdel chatgpt-autoupdate
+  fi
+}

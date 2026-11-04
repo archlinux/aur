@@ -1,0 +1,6 @@
+/editor/
+/src/
+/pkg/
+/*.pkg.tar.*
+/*.src.tar.*
+/__pycache__/

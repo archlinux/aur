@@ -1,0 +1,38 @@
+#!/usr/bin/python3
+"""Launch one immutable ChatGPT release while coordinating with its updater."""
+from contextlib import ExitStack
+import fcntl
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+BUNDLED = Path('/usr/lib/chatgpt-desktop-autoupdate/bundled')
+ROOT = Path('/var/lib/chatgpt-desktop-autoupdate')
+EXE = Path('usr/lib/chatgpt/ChatGPT')
+
+
+def main():
+    if os.geteuid() == 0:
+        raise SystemExit('Do not run ChatGPT as root.')
+    with ExitStack() as stack:
+        try:
+            lock = stack.enter_context((ROOT / '.update.lock').open('rb'))
+        except FileNotFoundError:
+            release = BUNDLED.resolve(strict=True)
+        else:
+            fcntl.flock(lock, fcntl.LOCK_SH)
+            current = ROOT / 'current'
+            release = (current if (current / EXE).is_file() else BUNDLED).resolve(strict=True)
+        child = subprocess.Popen(
+            [str(release / EXE), *sys.argv[1:]], close_fds=True,
+        )
+    try:
+        status = child.wait()
+    except KeyboardInterrupt:
+        return 130
+    return status if status >= 0 else 128 - status
+
+
+if __name__ == '__main__':
+    sys.exit(main())

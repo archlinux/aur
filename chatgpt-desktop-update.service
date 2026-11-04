@@ -1,0 +1,16 @@
+[Unit]
+Description=Update OpenAI ChatGPT Desktop
+
+[Service]
+Type=oneshot
+User=chatgpt-autoupdate
+Group=chatgpt-autoupdate
+StateDirectory=chatgpt-desktop-autoupdate
+StateDirectoryMode=0755
+UMask=0022
+ExecStart=/usr/lib/chatgpt-desktop-autoupdate/chatgpt-desktop-update
+TimeoutStartSec=30min
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true

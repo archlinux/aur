@@ -1,0 +1,3 @@
+d /var/lib/chatgpt-desktop-autoupdate 0755 chatgpt-autoupdate chatgpt-autoupdate -
+f /var/lib/chatgpt-desktop-autoupdate/.update.lock 0644 chatgpt-autoupdate chatgpt-autoupdate -
+L /var/lib/chatgpt-desktop-autoupdate/current - - - - /usr/lib/chatgpt-desktop-autoupdate/bundled
