@@ -3,7 +3,7 @@
 # Maintainer: Rafael Dominiquini <rafaeldominiquini at gmail dor com>
 
 pkgname='svu-bin'
-pkgver=3.4.1
+pkgver=3.4.4
 pkgrel=1
 pkgdesc='Semantic Version Utility'
 url='https://github.com/caarlos0/svu'
@@ -13,10 +13,10 @@ provides=('svu')
 conflicts=('svu')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/caarlos0/svu/releases/download/v${pkgver}/svu_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('801f310be2f91df86868a2de1f61fefaf06e3eb773431be7dde9765ecde4d21c')
+sha256sums_aarch64=('06e35970f1f728472a573a01a2a48e1dbde476121d922d717b00d672dc102f69')
+sha256sums_x86_64=('f113776c1c4c2a2a3c6e27991efaa8071aafc1ec5644fa77ff809ec69aacd5da')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/caarlos0/svu/releases/download/v${pkgver}/svu_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('7ee8c91998c15109130638dc661a912d5f426e2f8642f6f6c04e6502be920770')
 
 package() {
   # bin
