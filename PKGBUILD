@@ -1,7 +1,7 @@
 # Maintainer: Christoph Brill <aur@christophbrill.de>
 
 pkgname=gitea-mcp
-pkgver=1.12.0
+pkgver=1.13.0
 pkgrel=1
 pkgdesc="A Model Context Protocol (MCP) server for interacting with Gitea instances"
 arch=('x86_64' 'aarch64' 'i686')
@@ -13,7 +13,7 @@ options=('!debug')
 # The Gitea source archive endpoint requires authentication and does not serve
 # anonymous tarballs/zips, so the source is fetched via git pinned to the tag.
 source=("git+${url}.git#tag=v${pkgver}")
-sha256sums=('daad660bfc2c03371c4879d06feb4eb3fb71afa8d8b39e15cb9e04da00e1e540')
+sha256sums=('c7ff5481670796c430c96034128e19c0893c172f5ff4324b737e93350a739142')
 
 build() {
   cd "${srcdir}/${pkgname}"
