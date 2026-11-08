@@ -1,7 +1,7 @@
 pkgname=v6emul-bin
-pkgver=1.0.0
+pkgver=1.0.5
 pkgrel=1
-_date=2026.04.28
+_date=2026.10.22
 pkgdesc="Command-line emulator for the Vector-06C Soviet PC. Binary release"
 arch=('x86_64')
 url="https://github.com/parallelno/v6emul"
@@ -13,8 +13,8 @@ options=('!strip' '!debug')
 _archive="v6emul-${_date}-linux-x86_64"
 source=("${_archive}.tar.gz::${url}/releases/download/v${pkgver}/${_archive}.tar.gz"
         "v6emul-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('b50bdce5957746140efd503a71feecce7a7521c876a24ab16a1d7e682f754f72'
-            'ccf8c0dbc2df27d66af0d028a927f2821f1b9be2b254f42bc644215d4fe42ffb')
+sha256sums=('2b994e09be6204ab23feff443cc81498184baecf829837b947ad1ee925183287'
+            '158fb9d70babd02bbb08c1202611914640ca5c9ddc87e013434bc48877ae90a4')
 
 package() {
   install -Dm755 "${srcdir}/v6emul" "${pkgdir}/usr/bin/v6emul"
