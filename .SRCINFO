@@ -1,6 +1,6 @@
 pkgbase = alistral
 	pkgdesc = Power tools for Listenbrainz
-	pkgver = 0.6.9
+	pkgver = 0.6.10
 	pkgrel = 1
 	url = https://github.com/RustyNova016/Alistral
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = alistral
 	depends = openssl
 	depends = bzip2
 	depends = xz
-	source = alistral-0.6.9.tar.gz::https://github.com/RustyNova016/Alistral/archive/refs/tags/v0.6.9.tar.gz
-	b2sums = 96473160cf667e64d9bf271f1c3f25a54c69176923da34e40bf1fc08387e2de37740d49f246585c5262ca2eae70664cd4b6f698febede5d743c927b8e323c266
+	source = alistral-0.6.10.tar.gz::https://github.com/RustyNova016/Alistral/archive/refs/tags/v0.6.10.tar.gz
+	b2sums = 2a5f3063fa3f20ac085870987b1f5c01072f31afc38205e42e13c4856c0e2e062a91c40681886529e2b35acdee4a71144a787adda77c5ecaf36c10e0fabe0de4
 
 pkgname = alistral

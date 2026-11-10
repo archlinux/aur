@@ -1,7 +1,7 @@
 # Maintainer: Maxr1998 <aur@maxr1998.de>
 pkgname=alistral
 _reponame=Alistral
-pkgver=0.6.9
+pkgver=0.6.10
 pkgrel=1
 pkgdesc="Power tools for Listenbrainz"
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('glibc' 'gcc-libs' 'openssl' 'bzip2' 'xz')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/RustyNova016/$_reponame/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('96473160cf667e64d9bf271f1c3f25a54c69176923da34e40bf1fc08387e2de37740d49f246585c5262ca2eae70664cd4b6f698febede5d743c927b8e323c266')
+b2sums=('2a5f3063fa3f20ac085870987b1f5c01072f31afc38205e42e13c4856c0e2e062a91c40681886529e2b35acdee4a71144a787adda77c5ecaf36c10e0fabe0de4')
 
 prepare() {
     cd "$_reponame-$pkgver"
