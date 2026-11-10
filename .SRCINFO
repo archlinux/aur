@@ -8,6 +8,7 @@ pkgbase = ttf-zen-maru-gothic-hinted
 	makedepends = git
 	makedepends = python
 	makedepends = python-fonttools
+	makedepends = python-freetype-py
 	makedepends = fontforge
 	makedepends = ttfautohint
 	provides = ttf-zen-maru-gothic
