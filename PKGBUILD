@@ -10,7 +10,7 @@ arch=('any')
 url='https://github.com/jakubfoglar/raveo'
 license=('custom:OFL')
 depends=('fontconfig')
-makedepends=('git' 'python' 'python-fonttools' 'python-skia-pathops' 'fontforge' 'parallel' 'ttfautohint' 'libarchive')
+makedepends=('git' 'python' 'python-fonttools' 'python-freetype-py' 'python-skia-pathops' 'fontforge' 'parallel' 'ttfautohint' 'libarchive')
 conflicts=('raveo-ttf')
 source=(
   "Raveo.${_raveover}.zip::https://github.com/jakubfoglar/raveo/releases/download/v${_raveover}/Raveo.${_raveover}.zip"
