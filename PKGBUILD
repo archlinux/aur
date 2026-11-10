@@ -9,7 +9,7 @@ pkgname=pi-hole-ftl
 _pkgname=FTL
 _servicename=pihole-FTL
 pkgver=6.9
-pkgrel=1
+pkgrel=2
 
 # Upstream release metadata, used to stamp the version into the binary.
 # Update both with every version bump.
@@ -98,8 +98,6 @@ package() {
   install -Dm644 /dev/null "$pkgdir"/etc/pihole/dhcp.leases
 
   install -Dm644 "$pkgname.service" "$pkgdir"/usr/lib/systemd/system/$_servicename.service
-  install -dm755 "$pkgdir/usr/lib/systemd/system/multi-user.target.wants"
-  ln -s ../$_servicename.service "$pkgdir/usr/lib/systemd/system/multi-user.target.wants/$_servicename.service"
 
   install -Dm644 "$_pkgname"-$pkgver/LICENSE "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
 
