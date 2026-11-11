@@ -1,6 +1,6 @@
 pkgbase = sourcegit
 	pkgdesc = GUI client for GIT users
-	pkgver = 2026.22
+	pkgver = 2026.24
 	pkgrel = 1
 	url = https://github.com/sourcegit-scm/sourcegit
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = sourcegit
 	depends = git
 	depends = xdg-utils
 	optdepends = git-credential-manager: third-party authentication support
-	source = git+https://github.com/sourcegit-scm/sourcegit.git#tag=v2026.22
+	source = git+https://github.com/sourcegit-scm/sourcegit.git#tag=v2026.24
 	source = git+https://github.com/love-linger/AvaloniaEdit.git
-	sha256sums = edf961513401500f2fae218e43395e4a6e5cbaea4619725bd1009157964528ab
+	sha256sums = 5b02ad8d8097d63341110fda01deffb17f83ba3e12f6c561cf98597e95419d5d
 	sha256sums = SKIP
 
 pkgname = sourcegit
