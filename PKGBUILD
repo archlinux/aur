@@ -7,13 +7,13 @@
 pkgname=pi-hole-ftl
 _pkgname=FTL
 _servicename=pihole-FTL
-pkgver=6.8
+pkgver=6.9
 pkgrel=1
 
 # Upstream release metadata, used to stamp the version into the binary.
 # Update both with every version bump.
-_commit='29c8b13f4bba0c4f4f47598e45a65cbf1cedac88'
-_commit_date='2026-10-17 11:08:09 +0000'
+_commit='2a0fcb7421d84d065f4501eb226d2775d3767011'
+_commit_date='2026-11-11 18:30:30 +0000'
 
 arch=('i686' 'x86_64' 'arm' 'armv6h' 'armv7h' 'aarch64')
 pkgdesc="The Pi-hole FTL engine"
@@ -34,7 +34,7 @@ source=("$pkgname-v$pkgver.tar.gz::https://github.com/pi-hole/FTL/archive/v$pkgv
         "$pkgname.tmpfile"
         "$pkgname.sysuser"
         "$pkgname.service")
-sha256sums=('93c237c43781e04e1f881536a81e65a3c9d32e052a6e61b4b3f70863d8c6c86b'
+sha256sums=('e7733980cbb5659e0a66046eb3e6832a639f60c639025b837d104a4931eb3bc2'
             '0feb4597a4afd9054553505d305b0feb7e1f6e1705b092561648ff37d0a2893c'
             'dd1d2a341e774d4e549373ae75604031b9af0ee44debcd71a89259d9110d2a77'
             'b8e81784ff08d3df0dd2b78303be8e9e4f84e8f143443e2e1661d9fa47da1976')
