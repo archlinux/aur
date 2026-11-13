@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Arch Linux contributors
+# SPDX-License-Identifier: 0BSD
+
 # Maintainer: peippo <christoph+aur@christophfink.com>
 
 pkgname=librdp
@@ -7,7 +10,7 @@ algorithms"
 url="https://github.com/urschrei/rdp"
 license=("MIT")
 pkgver=0.15.0
-pkgrel=1
+pkgrel=2
 
 arch=("i686" "x86_64")
 makedepends=(
@@ -15,7 +18,9 @@ makedepends=(
 )
 
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/urschrei/rdp/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=("d6e205d99bbdace7e0dd6de4236d27443d2e73d42a2abbbe667f793781dea150dee07f2a1cb338d61dc893714e94bc8752d3b89d52eee6b4ab7f2aca6b0cb4c7")
+b2sums=(
+    "d6e205d99bbdace7e0dd6de4236d27443d2e73d42a2abbbe667f793781dea150dee07f2a1cb338d61dc893714e94bc8752d3b89d52eee6b4ab7f2aca6b0cb4c7"
+)
 
 prepare() {
     cd ${srcdir}/${_pkgname}-${pkgver}
