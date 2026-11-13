@@ -1,6 +1,6 @@
 pkgbase = python-configparser
 	pkgdesc = Backport of configparser from Python's stdlib.
-	pkgver = 7.2.0
+	pkgver = 7.3.0
 	pkgrel = 1
 	url = https://github.com/jaraco/configparser/
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = python-configparser
 	makedepends = python-setuptools-scm
 	makedepends = git
 	depends = python
-	source = git+https://github.com/jaraco/configparser.git#tag=v7.2.0
-	sha256sums = f89031fa5900228f02bf22995a5a94ac68a5d3c23496e019b14ac9149d996e65
+	source = git+https://github.com/jaraco/configparser.git#tag=v7.3.0
+	sha256sums = 59c286ab2533076b55854e66d7576920c9e60260dd909c18e368b1654396e11d
 
 pkgname = python-configparser
