@@ -2,7 +2,7 @@
 
 _pkgname=libbpf
 pkgname=${_pkgname}-static
-pkgver=1.7.0
+pkgver=1.8.0
 pkgrel=1
 pkgdesc='Library for loading eBPF programs and reading and manipulating eBPF objects from user-space (static libraries)'
 url='https://github.com/libbpf/libbpf'
@@ -14,9 +14,9 @@ provides=('libbpf.a')
 options=('staticlibs')
 source=(https://github.com/libbpf/libbpf/archive/v${pkgver}/${_pkgname}-${pkgver}.tar.gz
         "add-install-static-target.patch")
-sha512sums=('29996f76d45222070b7554c1a098d67cf0933876a0fb3965800a304239a7e8dcc4d2ecc3ffe049dfbebe62e29e12cca793c6b22d5845955dd17faff5786691dd'
+sha512sums=('1557a835610ceeb01cf84f0eed009061a45a1277f4256f89cd82150eceddbecad0afa35c6959f4d71c9dab2d33044407fd37e482cc8da9b45e5460fa1beac028'
             '8cbbef9233029e89688dfc7b29f5626de8a87ee0294e3cf4f674cc98798029268f325141b485f4d0729f9769555c0f713aa66f6d58267a96249dd643f41d9963')
-b2sums=('e1bfc94bf90aa566bbdad55384bcf4f365e1f1619f83d45285e3596700c393cda054462c78938ff268483ad534f59df177ce29629c565a99069f793b4857bd18'
+b2sums=('bfc16d0c2f7cb58ab48d10cb12c9a6744b40d3c2f0d24fff1c3d531aae370683c821ffaf1e111a6457c1259eaed3cff3ae8f62ebe34ed1211aa92b36a05485c1'
         'c63de3ef270515aaf1d452c5f74e36509859066f240cb0c4f92b049d67b5cbd74272b47c61762b7a3078a48108febf737cc5a880550d835dc528899ddea92533')
 
 prepare() {
