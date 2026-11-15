@@ -1,6 +1,6 @@
 pkgname=rauthy
 pkgver=0.37.2
-pkgrel=2
+pkgrel=3
 pkgdesc="Single Sign-On Identity & Access Management via OpenID Connect, OAuth 2, and PAM"
 arch=('x86_64' 'aarch64')
 url="https://github.com/sebadob/rauthy"

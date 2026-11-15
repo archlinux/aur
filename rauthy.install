@@ -32,6 +32,8 @@ EOF
   cat <<EOF
 node_id = 1
 nodes = ['1 localhost:8100 localhost:8200']
+listen_addr_raft = '127.0.0.1'
+listen_addr_api = '127.0.0.1'
 EOF
   rauthy generate-enc-key
   cat <<EOF
