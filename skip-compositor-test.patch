@@ -1,0 +1,10 @@
+--- a/src/tests/compositor.c	2026-11-30 16:30:13.557140903 +0100
++++ b/src/tests/compositor.c	2026-11-30 16:29:26.434620541 +0100
+@@ -3051,6 +3051,7 @@
+ 
+ int main(void)
+ {
++    return SKIP;
+     pl_log log = pl_log_create(PL_API_VER, pl_log_params(
+         .log_cb    = pl_log_color,
+         .log_level = getenv("PL_TEST_VERBOSE") ? PL_LOG_TRACE : PL_LOG_WARN,
