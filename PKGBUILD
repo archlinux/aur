@@ -35,9 +35,10 @@ package() {
     # and is referenced by absolute path.
     install -Dm755 "$_repodir/share/ai-sandbox/playwright-mcp" "$pkgdir/usr/share/ai-sandbox/playwright-mcp"
     # Shared shell library sourced by bin/ai-sandbox and bin/oc-sandbox.
-    for _lib in common mounts docker bwrap; do
+    for _lib in common mounts docker bwrap host seatbelt; do
         install -Dm644 "$_repodir/share/ai-sandbox/lib/$_lib.sh" "$pkgdir/usr/share/ai-sandbox/lib/$_lib.sh"
     done
+    install -Dm644 "$_repodir/share/ai-sandbox/seatbelt/base.sbpl" "$pkgdir/usr/share/ai-sandbox/seatbelt/base.sbpl"
     # Shell completions (bash + zsh). Authoritative copies under the data dir;
     # the shell-specific dirs auto-load for bash-completion / zsh compinit.
     install -Dm644 "$_repodir/share/ai-sandbox/completions/ai-sandbox.bash" "$pkgdir/usr/share/ai-sandbox/completions/ai-sandbox.bash"
