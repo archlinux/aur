@@ -1,6 +1,6 @@
 # Maintainer: Tymon3310 <aur@tymon3310.dev>
 pkgname=pipette-desktop-bin
-pkgver=0.5.0
+pkgver=0.5.3
 pkgrel=1
 pkgdesc="Pipette — Vial-compatible keyboard configurator (AppImage)"
 arch=("x86_64")
@@ -14,7 +14,7 @@ depends=('webkit2gtk-4.1' 'libsoup3' 'gtk3' 'glib2' 'cairo' 'gdk-pixbuf2' 'libay
 options=('!strip' '!debug')
 _appimage="${pkgname}-${pkgver}.AppImage"
 source=("${_appimage}::https://github.com/darakuneko/pipette-desktop/releases/download/v${pkgver}/Pipette-linux-x86_64.AppImage")
-sha256sums=('fa9ab2e7cbfe90a3cbd4ac5d99edce225a49657226c3c7213fc2a0234107199d')
+sha256sums=('e07605192648c58deeb655fa89020603809997c438da9898ce37c286f5eac88f')
 
 prepare() {
   cd "$srcdir"
