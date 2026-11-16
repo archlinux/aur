@@ -1,6 +1,6 @@
 # Maintainer: René Wagner <rwa at clttr dot info>
 pkgname=art-rawconverter
-pkgver=1.26.8
+pkgver=1.26.11
 pkgrel=1
 pkgdesc="raw image converter ART (forked from RawTherapee with ease of use in mind)"
 arch=('i686' 'x86_64' 'aarch64')
@@ -35,4 +35,4 @@ package() {
 	cd "$srcdir/${pkgname}_build"
 	make DESTDIR="$pkgdir/" install
 }
-sha256sums=('e0ba1b4ab8092556ee89610a09cc972610aca20c57998e876748294c6693329b')
+md5sums=('fe87b0c8bdd6a0b73bd9b243be61dd2f')

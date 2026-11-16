@@ -1,6 +1,6 @@
 pkgbase = art-rawconverter
 	pkgdesc = raw image converter ART (forked from RawTherapee with ease of use in mind)
-	pkgver = 1.26.8
+	pkgver = 1.26.11
 	pkgrel = 1
 	url = https://artraweditor.github.io/
 	arch = i686
@@ -36,7 +36,7 @@ pkgbase = art-rawconverter
 	conflicts = art-rawconverter-git
 	options = !debug
 	options = !lto
-	source = art-rawconverter_1.26.8::https://github.com/artpixls/ART/archive/refs/tags/1.26.8.tar.gz
-	sha256sums = e0ba1b4ab8092556ee89610a09cc972610aca20c57998e876748294c6693329b
+	source = art-rawconverter_1.26.11::https://github.com/artpixls/ART/archive/refs/tags/1.26.11.tar.gz
+	md5sums = fe87b0c8bdd6a0b73bd9b243be61dd2f
 
 pkgname = art-rawconverter
