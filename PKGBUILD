@@ -9,7 +9,7 @@ pkgdesc='Fast, disk space efficient package manager'
 arch=(x86_64)
 url=https://pnpm.io
 license=(MIT)
-depends=(sh glibc libgcc sqlite)
+depends=(sh glibc libgcc sqlite zstd)
 depends_aarch64=(libatomic)
 makedepends=(cargo git mold npm)
 source=(
@@ -39,6 +39,7 @@ build() {
   cd "$pkgname"
 
   export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
+  export ZSTD_SYS_USE_PKG_CONFIG=1
   export RUSTFLAGS+=" -C link-args=-fuse-ld=mold"
 
   cargo build --frozen --release --all-features -p pnpm-cli --bin pnpm

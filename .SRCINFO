@@ -13,6 +13,7 @@ pkgbase = pnpm
 	depends = glibc
 	depends = libgcc
 	depends = sqlite
+	depends = zstd
 	source = git+https://github.com/pnpm/pnpm.git#tag=v12.21.0?signed
 	source = pnpm.sh
 	source = pnpm.fish
