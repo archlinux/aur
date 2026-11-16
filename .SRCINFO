@@ -1,18 +1,21 @@
 pkgbase = mingw-w64-libmodplug
 	pkgdesc = A MOD playing library (mingw-w64)
-	pkgver = 0.8.9.0
+	pkgver = 0.8.9.2
 	pkgrel = 1
-	url = http://modplug-xmms.sourceforge.net/
+	url = https://github.com/Konstanty/libmodplug
 	arch = any
-	license = custom
+	license = LicenseRef-PublicDomain
 	makedepends = mingw-w64-gcc
 	makedepends = mingw-w64-configure
+	makedepends = git
 	depends = mingw-w64-crt
 	options = !strip
 	options = !buildflags
 	options = staticlibs
-	source = https://downloads.sourceforge.net/modplug-xmms/libmodplug-0.8.9.0.tar.gz
-	sha1sums = 9d18572f85fdd95091befa972ee5d94139dcefde
+	options = !debug
+	source = git+https://github.com/Konstanty/libmodplug.git#tag=v0.8.9.2
+	source = libmodplug-0.8.9.0-no-fast-math.patch
+	sha256sums = cf35b5b5a9b504a7fbf3d5b28fb096e2e9d015a20c9cebec372c41c7d6bd277f
+	sha256sums = 24b97252803b39546199715158ab1d61616755c6c9756f8b2b9b1948477ce4ed
 
 pkgname = mingw-w64-libmodplug
-
