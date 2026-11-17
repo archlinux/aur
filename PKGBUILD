@@ -8,7 +8,7 @@ _prefix="${_prefix:-/opt/comfyui}"
 # ──────────────────────────────────────────────────────────────────────
 
 pkgname=comfyui
-pkgver=0.46.0
+pkgver=0.48.0
 pkgrel=1
 pkgdesc="The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface"
 arch=('x86_64')
@@ -33,7 +33,7 @@ source=(
 )
 
 sha256sums=(
-    '1281a61ab7b5f32b4d771c4f89633573eadcd820f5e1e93e92c261f54ac3890a'
+    'f0d3e71f5b14e497b7eb999597ecbf5fa03200613437133b26b7c9528ed83cbc'
     'SKIP'
     'SKIP'
     'SKIP'
