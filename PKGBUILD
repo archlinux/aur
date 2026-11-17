@@ -41,7 +41,7 @@ optdepends=(
   'gst-plugins-good: for video support'
 )
 source=("practal-$pkgver-x86_64.tar.zst::https://github.com/bjesus/practal/releases/download/v$pkgver/practal-linux-x86_64.tar.zst")
-sha256sums=('SKIP')
+sha256sums=('3c3738010613ff77ca373442aa665892f1781659be916ce2f8203524051eb39f')
 
 package() {
   cp -a "$srcdir/usr" "$pkgdir/"
