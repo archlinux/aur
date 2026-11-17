@@ -1,7 +1,7 @@
 # Maintainer: Toby Collier <firstname dot lastname at maths.ox.ac.uk>
 
 pkgname=mtgarena
-_shortver=14589.1332174
+_shortver=14672.1335447
 pkgver=0.1.$_shortver
 pkgrel=2
 pkgdesc="Magic: the Gathering Arena (via Wine)"
@@ -18,7 +18,7 @@ source=(
 )
 
 sha256sums=(
-    '4ce2477e7d54c6595e102b106c00567ce2d352adbca26da36c1197b15269e2e7'
+    '4ef1b8a7ffd1b91da6ee3c026f272f0284ef2d2d353f8adee14089e0d73f5992'
     'f7389c8dd1dba42a1af5f3fed0fe8f0bea591322a363bc981e9365c1df5e08fd'
     'b646e4cbbeefc6d5dab93991d87afa21de3b3e6e54a06b37d92d1a9bfc5528ae'
 )
