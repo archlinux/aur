@@ -1,6 +1,6 @@
-_dotnet_version=10.0
+_dotnet_version=11.0
 pkgname="csharp-ls"
-pkgver=0.28.0
+pkgver=0.29.0
 pkgrel=1
 pkgdesc="Roslyn-based LSP language server for C#"
 arch=("x86_64")
@@ -9,7 +9,7 @@ license=("MIT")
 depends=("dotnet-sdk-$_dotnet_version" "dotnet-runtime-$_dotnet_version")
 makedepends=("dotnet-targeting-pack-$_dotnet_version")
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('e6ca4891e1ac499c637a61204665017d6d7797261abd43260f9a848541ea4cc2')
+sha256sums=('c9249720a2df8701e3463c54fa0179f1b276b810ad056737ffdab964c84af149')
 
 prepare() {
     dotnet --info | grep RID | cut -d : -f 2 | sed 's/arch/linux/' | xargs > _runtime
