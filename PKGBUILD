@@ -1,10 +1,10 @@
 # Maintainer: renyuneyun (Rui Zhao) <email@ryey.icu>
 pkgname=ai-sandbox
-pkgver=0.9.0
+pkgver=0.9.1
 pkgrel=1
 pkgdesc="Sandboxed coding-agent runtime (Claude Code, Codex, OpenCode) with git push protection"
 arch=('any')
-url="https://github.com/renyuneyuny/claude-sandboxed"
+url="https://github.com/renyuneyun/ai-sandbox"
 license=('Apache')
 depends=('docker')
 optdepends=('nodejs: runtime for the optional on-host Playwright MCP browser service'
