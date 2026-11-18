@@ -21,7 +21,8 @@ package() {
     # Reuse the canonical layout from install.sh so the script and package
     # cannot drift. --no-systemd keeps the unit out of the per-user directory;
     # the package installs its own copy under /usr/lib/systemd/user below.
-    bash "$_repodir/install.sh" --prefix "$pkgdir/usr" --no-systemd
+    # Output is suppressed because the staging prefix is not a user install.
+    bash "$_repodir/install.sh" --prefix "$pkgdir/usr" --no-systemd >/dev/null
 
     # systemd user unit installed to the packaged user-unit directory. Fill in
     # the launcher's absolute path (the @PLAYWRIGHT_MCP_BIN@ marker) at package
