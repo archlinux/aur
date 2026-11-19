@@ -69,13 +69,22 @@ sha256sums=('SKIP'
 #    FONTTUNE_OTF2TTF      true/false   OTF -> TrueType outlines (FreeType only
 #                                       autohints TrueType under hintslight)
 #    FONTTUNE_WEIGHTS      true/false   normalise usWeightClass
-#    FONTTUNE_TRAK         ""|strip|stat|<pt>   trak table: leave, remove, keep+STAT, or
-#                                       bake the tracking at <pt> points (default 13)
+#    FONTTUNE_TRAK         ""|strip|stat|auto|usage|<pt>   trak table: leave, remove,
+#                                       keep+STAT, or bake the tracking at <pt> points
+#                                       (default 13), at the GNOME interface size (auto),
+#                                       or per family at the size GNOME uses it (usage:
+#                                       interface/document/monospace font; SF Pro as a
+#                                       14 pt document font gets -22 units, not +12)
 #    FONTTUNE_EVEN_SPACING ""|all|latin,greek,cyrillic
 #    FONTTUNE_PIXEL_GRID   ""|auto|<ppem>      exclusive with EVEN_SPACING
 #    FONTTUNE_FEATURES     ""|fonts.conf|tag,tag   bake into calt so every program applies them
 #    FONTTUNE_FEATURE_SUFFIX  e.g. " Alt": install renamed families next to nothing else
 #    FONTTUNE_GASP         keep|sized|smooth|gridfit
+#    FONTTUNE_NOHINT       true/false   ship conf.avail/81-$pkgname-nohint.conf: hintnone
+#                                       for these families (drawn as designed, as on
+#                                       macOS; SF Pro 0.040 from the design instead of
+#                                       0.133 under hintslight). Off until linked into
+#                                       /etc/fonts/conf.d/; excludes FONTTUNE_HINT
 #    Extra: FONTTUNE_REPO / FONTTUNE_REF pick the fonttune source (local testing:
 #    `FONTTUNE_DEV=true` (see _ft_local)).
 #
@@ -567,6 +576,19 @@ package() {
       -o "$pkgdir/usr/share/fontconfig/conf.avail/80-$pkgname.conf" \
       "$pkgdir"/usr/share/fonts/apple/*.ttf
     chmod 644 "$pkgdir/usr/share/fontconfig/conf.avail/80-$pkgname.conf"
+  fi
+
+  # Opt-in hintnone snippet (fonttune nohint): these families drawn unhinted, the
+  # outlines as designed and only anti-aliased (as macOS draws them). Every
+  # built font is named, variable ones too. Enable it by linking it into conf.d.
+  if grep -q '^nohint = true' "$srcdir/fonttune.toml"; then
+    install -d "$pkgdir/usr/share/fontconfig/conf.avail"
+    python "$(_ft)/bin/fonttune" hintconf --style none --name "$pkgname" \
+      -o "$pkgdir/usr/share/fontconfig/conf.avail/81-$pkgname-nohint.conf" \
+      "$pkgdir"/usr/share/fonts/apple/*.[ot]tf
+    chmod 644 "$pkgdir/usr/share/fontconfig/conf.avail/81-$pkgname-nohint.conf"
+    echo "==> nohint: ships conf.avail/81-$pkgname-nohint.conf (hintstyle=hintnone for these families; off until enabled):"
+    echo "    sudo ln -s /usr/share/fontconfig/conf.avail/81-$pkgname-nohint.conf /etc/fonts/conf.d/ && fc-cache -f"
   fi
 
   install -d "$pkgdir/usr/share/licenses/$pkgname"
