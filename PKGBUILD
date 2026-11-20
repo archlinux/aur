@@ -2,7 +2,7 @@
 
 _real_name=helm-git
 pkgname=${_real_name}-plug
-pkgver=1.3.0
+pkgver=1.5.2
 pkgrel=1
 pkgdesc="Helm Plugin - Install Helm Charts strait from Git repositories "
 arch=('any')
@@ -10,7 +10,7 @@ url="https://github.com/aslafy-z/helm-git"
 license=('MIT')
 makedepends=('nodejs' 'npm')
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha512sums=('86aa322083def4f0a5284a8caeebbd548fa9f03b13aca3820d18a3e1033d9d06f3f41ba08fc36fa9ec44a625068065ddfde0c7ac45f84110aa1c2aa94b077bb9')
+sha512sums=('e5e001fe388726226bfe3221f6da58aeb436873b3dfcb9bba8a6edaf5edd3b8d2932289b7a95095409b9a6c7ddaa45f644ce9aa05655617eb4197b66d6df0608')
 srcdir=${_real_name}-${pkgver}
 
 package()
