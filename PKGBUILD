@@ -1,9 +1,9 @@
 # Maintainer: Smoolak <smoolak@gmail.com>
 
 pkgname=python-tritonclient
-pkgver=2.74.0
+pkgver=2.75.0
 pkgrel=1
-_commit=b047a08cf64e96f9aff28fa90d704b664d1ffa99
+_commit=feccfa70b64828a2478199439afba7ea02741f5e
 pkgdesc='Python client libraries for NVIDIA Triton Inference Server (HTTP/gRPC)'
 arch=('any')
 url='https://github.com/triton-inference-server/client'
@@ -13,7 +13,7 @@ depends=(
   'python-numpy>=1.19.1'
   'python-rapidjson>=0.9.1'
   'python-urllib3>=2.0.7'
-  'python-ml-dtypes<0.7'
+  'python-ml-dtypes<0.8'
 )
 makedepends=(
   'python-build'
@@ -59,7 +59,7 @@ prepare() {
   # Exercise these Arch versions in check(): BF16 serialization, locally
   # generated gRPC stubs, and 100 actual HTTP request/teardown cycles. The
   # latter specifically guards the teardown regression behind the greenlet pin.
-  sed -i 's/ml_dtypes<=0.5.4/ml_dtypes<0.7/' requirements/requirements.txt
+  sed -i 's/ml_dtypes<=0.5.4/ml_dtypes<0.8/' requirements/requirements.txt
   sed -i 's/greenlet<3.4.0/greenlet<3.6/' requirements/requirements_http.txt
   sed -i 's/protobuf>=6.30.0,<7.0/protobuf>=6.30.0,<8.0/' requirements/requirements_grpc.txt
   # The gRPC stubs aren't shipped in the repo (Triton's cmake generates them from
