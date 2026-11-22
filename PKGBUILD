@@ -54,7 +54,6 @@ build() {
   cd "$pkgname"
 
   cabal build --offline
-  cabal run -v0 pandoc-cli -- --bash-completion > pandoc.bash
 }
 
 check() {
