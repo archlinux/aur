@@ -1,13 +1,17 @@
 pkgbase = geas
-	pkgdesc = Contract oriented interop language: contracts compile to in process C ABI modules and a gRPC bridge
-	pkgver = 0.7.3
+	pkgdesc = Language for durable obligations: contracts with deadlines, remedies, and signals, enforced by a C runtime any language can load
+	pkgver = 1.0.1
 	pkgrel = 1
 	url = https://github.com/choice404/geas
 	arch = x86_64
 	license = MIT
-	makedepends = dusk-lang
+	makedepends = cmake
 	depends = gcc
-	source = geas-0.7.3.tar.gz::https://github.com/choice404/geas/archive/refs/tags/v0.7.3.tar.gz
-	sha256sums = 7e9248ea5fe1705799240463828b914147849f2e834303fa42418d620dfdde5f
+	depends = glibc
+	depends = libstdc++
+	conflicts = geas-git
+	conflicts = geas-bin
+	source = geas-1.0.1.tar.gz::https://github.com/choice404/geas/archive/refs/tags/v1.0.1.tar.gz
+	sha256sums = 8b26a115a52186a67fd213f428b8d8fd95f85c775c75037c60f797d26cec9f80
 
 pkgname = geas
