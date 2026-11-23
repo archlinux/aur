@@ -1,16 +1,12 @@
 pkgbase = landrun
 	pkgdesc = Run any Linux process in a secure, unprivileged sandbox using Landlock LSM
-	pkgver = 0.1.15
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/Zouuup/landrun
 	arch = x86_64
 	license = MIT
-	checkdepends = curl
 	makedepends = go
-	provides = landrun=0.1.15
-	conflicts = landrun-bin
-	conflicts = landrun-git
-	source = landrun-0.1.15.tar.gz::https://github.com/Zouuup/landrun/archive/refs/tags/v0.1.15.tar.gz
-	sha512sums = 387b8f37318b295baa781ede946fdbf2a2e3564f66673c8cccd6ed4f04393a5422cc493e484c0ff20b8fcb861a5aef96276f8b6fe9ca31f8b418464b104ed266
+	source = landrun-0.2.0.tar.gz::https://github.com/Zouuup/landrun/archive/refs/tags/v0.2.0.tar.gz
+	b2sums = 83413c6346d9b35a84309ecd8dfa1f42fc71e496544c94b641d18e48c2ea700fdd2f40bceaabb6f565d73f4ddbf42c6531915099b7e09055b1cbec4363bc81df
 
 pkgname = landrun
