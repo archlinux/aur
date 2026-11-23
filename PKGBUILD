@@ -1,6 +1,6 @@
 # Maintainer: Kemel Zaidan <kemelzaidan at gmail dot com>
 pkgname=edamame
-pkgver=0.1.7
+pkgver=0.1.8
 pkgrel=1
 pkgdesc="A Terminal Markdown editor that stays rendered while you edit"
 arch=("i686" "x86_64" "aarch64")

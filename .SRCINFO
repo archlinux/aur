@@ -1,6 +1,6 @@
 pkgbase = edamame
 	pkgdesc = A Terminal Markdown editor that stays rendered while you edit
-	pkgver = 0.1.7
+	pkgver = 0.1.8
 	pkgrel = 1
 	url = https://github.com/mijowi/edamame
 	arch = i686
@@ -14,7 +14,7 @@ pkgbase = edamame
 	depends = libgcc
 	options = !lto
 	options = !debug
-	source = edamame-0.1.7::git+https://github.com/mijowi/edamame.git#branch=main
+	source = edamame-0.1.8::git+https://github.com/mijowi/edamame.git#branch=main
 	sha256sums = SKIP
 
 pkgname = edamame
