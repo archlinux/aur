@@ -1,18 +1,22 @@
 pkgbase = paexec
 	pkgdesc = Parallel executor, distributes tasks over network or CPUs
-	pkgver = 1.1.4
+	pkgver = 1.1.6
 	pkgrel = 1
 	url = https://github.com/cheusov/paexec
 	arch = i686
 	arch = x86_64
 	license = MIT
+	makedepends = git
 	makedepends = bmake
-	makedepends = libmaa
 	makedepends = mk-configure
 	makedepends = clang
 	depends = runawk
-	source = https://github.com/cheusov/paexec/archive/paexec-1.1.4.tar.gz
-	sha256sums = e0ad09598e6824e6a06f52a84c2646320b01757db757c06d340ebdbfc078d956
+	depends = bash
+	depends = glibc
+	depends = libmaa
+	depends = gawk
+	conflicts = paexec-git
+	source = paexec::git+https://github.com/cheusov/paexec.git#tag=paexec-1.1.6
+	sha256sums = SKIP
 
 pkgname = paexec
-

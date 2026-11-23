@@ -1,40 +1,55 @@
+# Maintainer: Felipe BF <fprgw32 at gmail dot com>
+# Contributor: Stefan Husmann <stefan-husmann@t-online.de>
 # Contributor: Andy Weidenbaum <archbaum@gmail.com>
-# Maintainer: Stefan Husmann <stefan-husmann@t-online.de>
 
-pkgname=paexec
-pkgver=1.1.4
+_name=paexec
+pkgname="${_name}"
+pkgver=1.1.6
 pkgrel=1
 pkgdesc="Parallel executor, distributes tasks over network or CPUs"
 arch=('i686' 'x86_64')
-depends=('runawk')
-makedepends=('bmake' 'libmaa' 'mk-configure' 'clang')
-url="https://github.com/cheusov/paexec"
+url="https://github.com/cheusov/${_name}"
 license=('MIT')
-source=("https://github.com/cheusov/$pkgname/archive/$pkgname-$pkgver.tar.gz")
-sha256sums=('e0ad09598e6824e6a06f52a84c2646320b01757db757c06d340ebdbfc078d956')
+conflicts=("${_name}-git")
+depends=('runawk' 'bash' 'glibc' 'libmaa' 'gawk')
+makedepends=('git' 'bmake' 'mk-configure' 'clang')
+
+source=("${_name}::git+${url}.git#tag=${_name}-$pkgver")
+sha256sums=('SKIP')
+
+prepare() {
+  cd "${_name}"
+
+  export PREFIX=/usr SYSCONFDIR=/etc MANDIR=/usr/share/man CC=clang
+  export SUBPRJ_DFLT='paexec paargs doc examples'
+
+  mkc_compiler_settings
+}
 
 build() {
-  cd $pkgname-$pkgname-$pkgver
+  cd "${_name}"
 
-  msg2 'Building...'
   export PREFIX=/usr SYSCONFDIR=/etc MANDIR=/usr/share/man CC=clang
-  export SUBPRJ_DFLT='paexec doc examples'
-  mkc_compiler_settings
+  export SUBPRJ_DFLT='paexec paargs doc examples'
+
+  CFLAGS+=" -Wno-unused-but-set-global"
   mkcmake all
 }
 
 check() {
-  cd $pkgname-$pkgname-$pkgver
+  cd "${_name}"
 
-  msg2 'Testing...'
   mkcmake test
 }
 
 package() {
-  cd $pkgname-$pkgname-$pkgver
+  cd "${_name}"
 
-  msg2 'Installing...'
   export PREFIX=/usr SYSCONFDIR=/etc MANDIR=/usr/share/man
-  export SUBPRJ_DFLT='paexec doc examples'
+  export SUBPRJ_DFLT='paexec paargs doc examples'
+
   mkcmake DESTDIR="$pkgdir" install
+
+  install -Dm644 <(sed -n '45,64p' Makefile | sed 's/^# //; s/^#//') "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
+
