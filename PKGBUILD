@@ -1,4 +1,4 @@
-# Maintainer: mutantmonkey <archpkgs@mutantmonkey.mx>
+# Maintainer: mutantmonkey <aur@mutantmonkey.mx>
 # Contributor: VCalV
 
 pkgname="landrun"
