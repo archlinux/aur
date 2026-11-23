@@ -1,15 +1,19 @@
 pkgbase = revng-bin
-	pkgdesc = An open source binary analysis framework based on LLVM and QEMU
-	pkgver = 0.0.0.r2.g8cc34f32
+	pkgdesc = Binary analysis framework and decompiler based on LLVM and QEMU
+	pkgver = 0.1.1795438381.g7361e00740573e8990d13651cedd5314e89e5adc
 	pkgrel = 1
 	url = https://rev.ng/
 	arch = x86_64
-	license = GPL2
+	license = GPL-2.0-only
+	makedepends = patchelf
+	depends = bash
+	depends = glibc
 	provides = revng
+	conflicts = revng
 	options = !strip
-	source = https://rev.ng/downloads/revng-distributable/none_8cc34f323d01f473be0ee6098ab992d1db1af5f7.tar.xz
-	source = launcher.sh
-	sha256sums = e42962ab4c629e0432ed1870f705793af0e667d91cba175be3c4341caba4eb35
-	sha256sums = 4605f93ff27ba081036acebb204af5e81614394357d941ae917e8e97e58d7252
+	options = !debug
+	options = staticlibs
+	source = revng-0.1.1795438381.g7361e00740573e8990d13651cedd5314e89e5adc.tar.xz::https://rev.ng/downloads/revng-distributable/none_7361e00740573e8990d13651cedd5314e89e5adc.tar.xz
+	sha256sums = f19060db47165388df24343c6c7abc824742ac9063beeb614d474f3c6b764238
 
 pkgname = revng-bin
