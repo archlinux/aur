@@ -5,15 +5,18 @@ pkgbase = r-box
 	url = https://cran.r-project.org/package=box
 	arch = x86_64
 	license = MIT
+	depends = r
 	optdepends = r-devtools
 	optdepends = r-knitr
+	optdepends = r-r6
+	optdepends = r-rlang
 	optdepends = r-rmarkdown
 	optdepends = r-roxygen2
-	optdepends = r-rstudioapi
 	optdepends = r-shiny
 	optdepends = r-stringr
+	optdepends = r-testthat
 	source = https://cran.r-project.org/src/contrib/box_1.2.3.tar.gz
 	md5sums = 49bf0f6e39fb08189d528b48a6d0e0d0
-	b2sums = 83776a4eb077c6330f40bda0e10cef25c42612a3172eeab74908b785531bdf2741c68c6627a6585908640850eb213ecff83c19dfb488a85227b99797dce9f95c
+	sha256sums = 0c6514e244c73177b4057357dcb58526957943c88e80640cb3a2278b90598b00
 
 pkgname = r-box
