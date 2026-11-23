@@ -32,5 +32,5 @@ package() {
   cd "${pkgname}-${pkgver}"
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
   install -Dm644 -t "${pkgdir}/usr/share/doc/${pkgname}" *.md
-  install -Dm755 build/landrun "${pkgdir}/usr/bin/${pkgname}"
+  install -Dm755 landrun "${pkgdir}/usr/bin/${pkgname}"
 }
