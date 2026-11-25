@@ -1,0 +1,24 @@
+pkgbase = synology-note-station-v3
+	pkgdesc = Synology Note Station Client 3.x, for Note Station on DSM 7.0 and above
+	pkgver = 3.0.0_930
+	pkgrel = 1
+	url = https://www.synology.com/support/download/
+	arch = x86_64
+	license = (C) Synology: Proprietary
+	depends = gtk3
+	depends = nss
+	depends = at-spi2-core
+	depends = alsa-lib
+	depends = libcups
+	depends = libnotify
+	depends = libsecret
+	depends = libxss
+	depends = libxtst
+	depends = mesa
+	depends = xdg-utils
+	optdepends = libappindicator-gtk3: tray icon support
+	options = !strip
+	source = https://global.synologydownload.com/download/Utility/NoteStationClientV2/3.0.0-930/Linux/x86_64/synology-note-station-client-v2-3.0.0-930-linux-amd64.deb
+	sha256sums = 83fe3a0fc776c6e105371e0138428b4647bd95db068998f2c9274c1f83e3fd8e
+
+pkgname = synology-note-station-v3
