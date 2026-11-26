@@ -1,5 +1,5 @@
 pkgname=v6asm-git
-pkgver=2026.10.28.r5.gadc33b3
+pkgver=2026.10.28.r9.g4f1f333
 pkgrel=1
 pkgdesc="CLI Intel 8080/Z80 assembler and FDD image tool for Vector-06c. Git version"
 arch=('x86_64')
