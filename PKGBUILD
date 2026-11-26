@@ -6,7 +6,7 @@
 
 _pkgname="icecat"
 pkgname="$_pkgname-bin"
-pkgver=153.7.0
+pkgver=153.8.0
 pkgrel=1
 pkgdesc="GNU version of the Firefox ESR browser"
 url="https://codeberg.org/jessienab/icecat-bin"
@@ -24,7 +24,7 @@ _dl_file="icecat-$pkgver.en-US.linux-$CARCH.tar.xz"
 noextract=("$_dl_url/$_dl_file")
 
 source=("$_dl_url/$_dl_file")
-sha256sums=('72f53d918ce741c6c84aa542a1c92e6bfbc518b8490ef6e8e0f8ee2c2e50dc54')
+sha256sums=('d7e99260429486e5fe62c5c0dfbfd17d89f9d4b6e1a61ecb146d256be8d219d8')
 
 package() {
   depends=(
