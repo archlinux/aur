@@ -1,0 +1,54 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: redxherring <redxherring@donotreply.com>
+Date: Thu, 26 Nov 2026 16:25:39 +0000
+Subject: [PATCH] arch/inkling2: fix -Werror=format-security on group-name lookup
+
+The four convolution group names are plain names, but they reach Names::f, which
+is declared __attribute__((format(printf, 2, 3))). A printf-attributed call with
+a non-literal format and no variadic arguments is what -Wformat-security rejects,
+and the hardening flags Arch, Debian and Fedora build with make it an error:
+
+  arch/inkling2/inkling2.cpp:685: error: format not a string literal and no format arguments [-Werror=format-security]
+    685 |             *gs[s] = rad_decl_kv_group(b, nm.f(names[s]), &cd);
+  cc1plus: some warnings being treated as errors
+
+The diagnostic is right on its own terms, too: f() hands fmt straight to
+vsnprintf with a va_list started by a call that passed no variadic arguments, so
+reading it is undefined behaviour whatever the name holds. "conv_k", "conv_v",
+"conv_a" and "conv_m" contain no '%', which is the only reason the loop has
+returned the right names so far.
+
+Passing the name through "%s" satisfies the attribute and leaves the declared
+name identical: vsnprintf copies it verbatim into the same 256-byte buffer.
+
+The other non-literal calls in this file are well-formed and left alone --
+nm.f(name, l), nm.f(sp.name, l) and nm.ckpt(src, pfx) are each a "%d" or "%s"
+template with its argument, and -Wformat-security fires only when there are no
+arguments. The durable fix is a non-varargs overload for plain names:
+
+    const char* f(const char* name) { pool_.emplace_back(scope_ + name); return pool_.back().c_str(); }
+
+which takes the printf contract away from call sites that have no format
+arguments at all; overload resolution prefers it for the single-argument calls.
+This one-liner is the smallest change that unblocks the build.
+---
+ arch/inkling2/inkling2.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/inkling2/inkling2.cpp b/arch/inkling2/inkling2.cpp
+index b88752f6..7bead123 100644
+--- a/arch/inkling2/inkling2.cpp
++++ b/arch/inkling2/inkling2.cpp
+@@ -682,7 +682,7 @@ static int declare(RadBuilder* b, const RadModelMeta* meta, const RadBuildCtx* c
+             cd.n_head_kv = 1;
+             cd.head_dim = widths[s];
+             cd.conv_width = kWidth;
+-            *gs[s] = rad_decl_kv_group(b, nm.f(names[s]), &cd);
++            *gs[s] = rad_decl_kv_group(b, nm.f("%s", names[s]), &cd);
+             if (!*gs[s]) return RAD_E_INVAL;
+         }
+         for (int a = 0; a < kApps; ++a) {
+-- 
+2.56.1
+base-commit: 3b13fd32663ef52252a7f0be255523480aa22ffe
+-- 
