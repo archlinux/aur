@@ -1,14 +1,19 @@
 pkgbase = zejtron-bin
-	pkgdesc = Unified Linux introspection toolkit for paths, ports, processes, files, services, and diagnostics
-	pkgver = 11.0.0
+	pkgdesc = Read-only evidence ledger for the Linux host.
+	pkgver = 80.6.0
 	pkgrel = 1
 	url = https://github.com/oxyzenQ/zejtron
 	arch = x86_64
 	license = GPL-3.0-only
 	depends = glibc
-	depends = gcc-libs
+	depends = libgcc
+	depends = bash
 	provides = zejtron
 	conflicts = zejtron
 	options = !strip
+	source = USAGE-80.6.0.md::https://raw.githubusercontent.com/oxyzenQ/zejtron/v80.6.0/docs/USAGE.md
+	sha256sums = 29a4645ee57d3191dc17651cbed822fcf4df1d97105c48fa16b6a0f5063d1e88
+	source_x86_64 = zejtron-x86_64-80.6.0.tgz::https://github.com/oxyzenQ/zejtron/releases/download/v80.6.0/zejtron-v80.6.0-linux-amd64-v3-musl.tar.gz
+	sha256sums_x86_64 = 667ba8248cec482ecd057b874a1a5681bf31139e461cfc2709f9f4b9dee294bd
 
 pkgname = zejtron-bin

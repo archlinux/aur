@@ -1,67 +1,45 @@
-# Maintainer: rezky_nightky <with dot rezky at gmail dot com>
-pkgname=zejtron-bin
-pkgver=11.0.0
+# Maintainer: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
+
+_gitauthor=oxyzenQ
+_gitname=zejtron
+_appname=${_gitname}
+pkgname=${_appname}-bin
+pkgdesc="Read-only evidence ledger for the Linux host."
+
+pkgver=80.6.0
 pkgrel=1
-pkgdesc="Unified Linux introspection toolkit for paths, ports, processes, files, services, and diagnostics"
+_gitversion=v${pkgver}
+
+_cpu=v3
+_libc=musl
 arch=('x86_64')
-url="https://github.com/oxyzenQ/zejtron"
+_barch=("linux-amd64-${_cpu}-${_libc}")
+
+_ghurl="https://github.com/${_gitauthor}/${_gitname}"
+_ghurlraw="https://raw.githubusercontent.com/${_gitauthor}/${_gitname}/${_gitversion}"
+url=${_ghurl}
+
 license=('GPL-3.0-only')
-depends=('glibc' 'gcc-libs')
-provides=('zejtron')
-conflicts=('zejtron')
+
+provides=("${_appname}")
+conflicts=("${_appname}")
+depends=('glibc' 'libgcc' 'bash')
+
 options=('!strip')
-source=()
-sha512sums=()
 
-prepare() {
-  local tag="v${pkgver}"
-  local asset="zejtron-${tag}-linux-amd64-gnu"
+source=("USAGE-${pkgver}.md::${_ghurlraw}/docs/USAGE.md")
+source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[0]}.tar.gz")
+sha256sums=('29a4645ee57d3191dc17651cbed822fcf4df1d97105c48fa16b6a0f5063d1e88')
+sha256sums_x86_64=('667ba8248cec482ecd057b874a1a5681bf31139e461cfc2709f9f4b9dee294bd')
 
-  local base_url="https://github.com/oxyzenQ/zejtron/releases/download/${tag}"
-  curl -fL -o "${asset}.tar.gz" "${base_url}/${asset}.tar.gz"
-  curl -fL -o "${asset}.tar.gz.sha512sum" "${base_url}/${asset}.tar.gz.sha512sum"
-
-  # -- Verify integrity --
-  # SHA-512 is always verified (mandatory — every Linux has sha512sum).
-  # BLAKE2b-512 + SHAKE256 are optional quantum-resistant checksums.
-  # They are verified only when the corresponding tool is available.
-  msg2 "Verifying SHA512 checksum (required)..."
-  sha512sum --check "${asset}.tar.gz.sha512sum"
-
-  # Optional: BLAKE2b-512 (quantum-resistant, in GNU coreutils)
-  if command -v b2sum >/dev/null 2>&1; then
-    msg2 "Verifying BLAKE2b checksum (optional, quantum-resistant)..."
-    curl -fL -o "${asset}.tar.gz.b2sum" "${base_url}/${asset}.tar.gz.b2sum"
-    b2sum --check "${asset}.tar.gz.b2sum"
-  else
-    msg2 "b2sum not found — skipping BLAKE2b verification (optional)"
-  fi
-
-  # Optional: SHAKE256 (quantum-resistant, NIST PQ standard, via Python)
-  if command -v python3 >/dev/null 2>&1; then
-    msg2 "Verifying SHAKE256 checksum (optional, quantum-resistant)..."
-    curl -fL -o "${asset}.tar.gz.shake256" "${base_url}/${asset}.tar.gz.shake256"
-    COMPUTED=$(python3 -c "
-import hashlib
-data = open('${asset}.tar.gz', 'rb').read()
-print(hashlib.shake_256(data).hexdigest(64))
-")
-    EXPECTED=$(awk '{print $1}' "${asset}.tar.gz.shake256")
-    [ "${COMPUTED}" = "${EXPECTED}" ] || {
-      error "SHAKE256 verification FAILED"
-      return 1
-    }
-    msg2 "SHAKE256 verification OK"
-  else
-    msg2 "python3 not found — skipping SHAKE256 verification (optional)"
-  fi
-
-  mkdir -p "${srcdir}/archive"
-  tar -xzf "${asset}.tar.gz" -C "${srcdir}/archive"
-}
 
 package() {
-  install -Dm755 "${srcdir}/archive/zejtron" "${pkgdir}/usr/bin/zejtron"
-  install -Dm644 "${srcdir}/archive/LICENSE" "${pkgdir}/usr/share/licenses/zejtron-bin/LICENSE"
-  install -Dm644 "${srcdir}/archive/README.md" "${pkgdir}/usr/share/doc/zejtron-bin/README.md"
+	cd "${srcdir}/" || exit
+
+	install -Dm755 "${_appname}" "${pkgdir}/usr/bin/${_appname}"
+
+	install -Dm644 "README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+	install -Dm644 "USAGE-${pkgver}.md" "${pkgdir}/usr/share/doc/${pkgname}/USAGE.md"
+
+	install -Dm644 "LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }

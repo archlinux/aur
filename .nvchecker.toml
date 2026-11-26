@@ -1,0 +1,5 @@
+[zejtron-bin]
+source = "github"
+github = "oxyzenQ/zejtron"
+use_latest_release = true
+prefix = "v"
