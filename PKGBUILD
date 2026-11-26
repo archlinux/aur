@@ -28,9 +28,8 @@ install=mx-cleanup.install
 source=("https://github.com/MX-Linux/mx-cleanup/archive/refs/tags/26.11.tar.gz")
 sha256sums=('abc618b018fa7eedbe9d3805447f5e82b30ee26b8e624bd7f49ed6dce0ce0c80')
 
-# dpkg-source packed this tarball from a directory called "src", so that - not
-# ${pkgname}-${pkgver} - is what it unpacks to.
-_srcdir="mx-cleanup-26.11"
+# GitHub omits a leading v from numeric tags in the extracted directory.
+_srcdir="${pkgname}-${pkgver#v}"
 
 build() {
     cd "${srcdir}/${_srcdir}"
