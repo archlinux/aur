@@ -2,7 +2,7 @@
 # Contributor: hanchain <85230240+HanchaiN@users.noreply.github.com>
 
 pkgname=lyrical
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc='Simple lyrics program for waybar and others'
 arch=(x86_64)
@@ -11,7 +11,7 @@ license=(GPL-3.0-or-later)
 depends=(dbus libgcc openssl)
 makedepends=(cargo)
 source=("$pkgname-$pkgver.tar.gz::https://static.crates.io/crates/$pkgname/$pkgname-$pkgver.crate")
-sha256sums=('df15cca026980fc5c88df290be8897a86432fdf33f2e0b27ab92dc7468feecee')
+sha256sums=('c40d6bd42d6781fbb9beb1944e309eb29140e568d2edf25fb2c727ef15738251')
 
 prepare() {
     cd "$pkgname-$pkgver"
