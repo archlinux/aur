@@ -2,14 +2,14 @@
 
 pkgname=git-pages-cli
 pkgdesc='Command line application for publishing sites to git-pages'
-pkgver=1.13.1
+pkgver=1.13.2
 pkgrel=1
 url=https://codeberg.org/git-pages/git-pages-cli
 license=(0BSD)
 arch=(x86_64)
 makedepends=(go)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('24e85894961d2299cf7bf407bff9b6753f81230f380c1a733e872db006a2f5aa')
+sha256sums=('082f7bdf36380e2fe157c659efc91bc11c9584a0e043bf9322a6160723ce1a7e')
 
 prepare () {
 	export GOPATH="$srcdir"
