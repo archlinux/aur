@@ -1,7 +1,7 @@
 # Contributor: PandaDEV <contact@pandadev.net>
 
 pkgname=dbdelve
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc='A modern and performant database client for PostgreSQL, MySQL and SQLite'
 arch=(x86_64 aarch64)
@@ -14,7 +14,7 @@ optdepends=('org.freedesktop.secrets: store database passwords in a Secret Servi
             'xdg-desktop-portal: file export dialogs')
 options=(!lto)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('a34a95b761559c768aa99916a521e9650822373f7a4f85912d6b35b06938d890')
+sha256sums=('6d1b8fa524bb9f2c0eca4824598de045e193dc06c309f7f6e7341faa230d4347')
 
 prepare() {
     export RUSTUP_TOOLCHAIN=stable
