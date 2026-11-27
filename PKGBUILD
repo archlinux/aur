@@ -1,6 +1,6 @@
 # Maintainer: J. Nathanael Philipp <jnathanael@philipp.land>
 pkgname=gnome-shell-extension-quick-lofi
-pkgver=1.10.1
+pkgver=1.11.0
 pkgrel=1
 pkgdesc='Play lofi music and other sounds, locally or online, on your GNOME desktop with just a click!'
 arch=('any')
@@ -13,7 +13,7 @@ source=(
     "https://raw.githubusercontent.com/EuCaue/gnome-shell-extension-quick-lofi/refs/heads/master/LICENSE"
 )
 sha256sums=(
-    "c955185e0d452e8739249484c71b24772f0f67a39a0ae09de5b03bb5398e8bed"
+    "ed9d9a719d1e08f871917fd9a395549bae0682f1ed516c9fdabfc8a091a1a28f"
     "d9b35296af104bd3ee62939b8d80ab8db7fe0aa61b30d2fe14acb2704904d299"
 )
 
