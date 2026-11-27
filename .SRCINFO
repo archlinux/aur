@@ -1,0 +1,15 @@
+pkgbase = pun
+	pkgdesc = The ultrafast unified PHP toolchain. Format, lint, analyse and install your packages.
+	pkgver = 0.4.3
+	pkgrel = 1
+	url = https://punphp.com/
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	makedepends = git
+	makedepends = openssl
+	source = git+https://github.com/shipfastlabs/pun.git#tag=v0.4.3
+	b2sums = b9e037d344c1301bade41e0a35362799b04485b8cbf7fdb1d58d2a716072869f3b193e682531ad9f923c04c9c2441691604c9026b158c01a0a725b8fcb0c15b3
+
+pkgname = pun
