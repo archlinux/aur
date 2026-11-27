@@ -1,12 +1,12 @@
 pkgbase = maki-bin
 	pkgdesc = An efficient AI coding agent
-	pkgver = 0.7.3
+	pkgver = 0.7.4
 	pkgrel = 1
 	url = https://github.com/tontinton/maki
 	arch = x86_64
 	license = MIT
 	options = !debug
-	source = https://github.com/tontinton/maki/releases/download/v0.7.3/maki-v0.7.3-x86_64-unknown-linux-musl.tar.gz
-	sha256sums = 89948bd1834d659abfd7f3e5947d71abe46e5b11e061e495555e174f6a7c564e
+	source = https://github.com/tontinton/maki/releases/download/v0.7.4/maki-v0.7.4-x86_64-unknown-linux-musl.tar.gz
+	sha256sums = 25b93f56bb3506fa893477effc590bed79f79fadbf4759d0256ce0c6a8d673b9
 
 pkgname = maki-bin
