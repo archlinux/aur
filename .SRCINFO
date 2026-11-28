@@ -1,6 +1,6 @@
 pkgbase = sppy
 	pkgdesc = Watch videos in sync with friends: a Syncplay alternative (mpv or VLC)
-	pkgver = 0.3.1
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/vlukyanets/sppy
 	arch = x86_64
@@ -21,9 +21,9 @@ pkgbase = sppy
 	optdepends = xdg-desktop-portal: the folder picker in Settings
 	options = !lto
 	options = !debug
-	source = sppy-0.3.1.tar.gz::https://github.com/vlukyanets/sppy/archive/v0.3.1.tar.gz
+	source = sppy-0.4.0.tar.gz::https://github.com/vlukyanets/sppy/archive/v0.4.0.tar.gz
 	source = sppy.desktop
-	sha256sums = cb3853de33912943168245bba1d79029a57535b44d21c3f90880359529e0d451
+	sha256sums = 82157a258bfa3fc4d83f000385b4e27f2f3673da7ee772652418fd50472e52d3
 	sha256sums = 2f47059f4e4b3ffd331f13adcaadf07a0b1eeab53c488d2e964e12154c252326
 
 pkgname = sppy
