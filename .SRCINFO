@@ -1,17 +1,18 @@
 pkgbase = gvisor-git
 	pkgdesc = OCI container sandbox runtime focused on security, efficiency, and ease of use
 	pkgver = 20261102.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gvisor.dev
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
 	makedepends = git
-	makedepends = go
-	optdepends = docker: for Docker runtime support
+	makedepends = bazel
+	optdepends = docker: Docker runtime integration
+	optdepends = containerd: containerd shim integration
 	provides = gvisor
 	conflicts = gvisor
-	source = git+https://github.com/google/gvisor#branch=go
+	source = git+https://github.com/google/gvisor
 	sha512sums = SKIP
 
 pkgname = gvisor-git
