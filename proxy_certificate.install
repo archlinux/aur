@@ -4,6 +4,7 @@ install_proxy_cert(){
    if [ ! -f dnssec.cer ] || [ ! -f dnssec.key ] || [ ! -s dnssec.key ] || [ ! -s dnssec.cer ]; then
    umask 0077
    openssl genrsa -out dnssec.key 4096
+   #openssl req -x509 -nodes -new -sha512 -days 3650 -newkey rsa:4096 -keyout 'dnssec.key' -out 'dnssec.cer' -extensions v3_ca -subj "/CN=DNSSEC"
    openssl req \
        -x509 \
        -new \
