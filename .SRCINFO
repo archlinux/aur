@@ -5,6 +5,7 @@ pkgbase = accolade
 	url = https://github.com/LaPingvino/accolade
 	arch = x86_64
 	arch = aarch64
+	license = MIT
 	license = GPL-3.0-or-later
 	makedepends = go
 	makedepends = pkgconf
