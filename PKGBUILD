@@ -1,7 +1,7 @@
 # Maintainer: Josh Ellithorpe <quest@mac.com>
 
 pkgname=cashonize-appimage
-pkgver=0.16.0
+pkgver=0.17.0
 pkgrel=1
 pkgdesc="A Bitcoin Cash (BCH) Wallet which supports CashTokens, WalletConnect and CashConnect."
 provides=('cashonize')
@@ -15,7 +15,7 @@ _filename=Cashonize-${pkgver}.AppImage
 source=(
   https://github.com/cashonize/cashonize-wallet/releases/download/v${pkgver}/${_filename}
 )
-sha512sums=('61ef3e15ca2136691aa9bbe268c3a2f9b03a0b5b6279296e77c4d938d46cb89fa7d66290f78f441a146aa85526e40a8da24159dae31806d606b6fbcd8236074f')
+sha512sums=('f55851b5087a61a7b44af66d7e977f32b3be3293e1b18d7d88f58a2ad7f63965f4b10943729fd70f4df8e6147574623ce76817c932e46b1aa66d00fad13b6dac')
 
 prepare() {
   cd "${srcdir}"
