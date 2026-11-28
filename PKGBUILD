@@ -1,6 +1,6 @@
 # Maintainer: Coobyk <mail@coobyk.com>
 pkgname=tdrive-bin
-pkgver=0.3.11
+pkgver=0.3.12
 pkgrel=2
 pkgdesc="TDrive-compatible Telegram-backed cloud drive client — prebuilt binary"
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('fuse3' 'openssl' 'fontconfig' 'libxcb' 'libxkbcommon' 'wayland')
 provides=('tdrive')
 conflicts=('tdrive')
 source=("tdrive-linux-x86_64-$pkgver.tar.gz::https://github.com/Coobyk/tdrive/releases/download/v$pkgver/tdrive-linux-x86_64-$pkgver.tar.gz")
-sha256sums=('cceb427996fd8a148faa526cddc628a1544564405f1ea4afe588e51b0946b1e1')
+sha256sums=('3a01fa68323b2b59605a4eeea480e8aae81b29fe785237c8c32b75d880c93f90')
 
 package() {
     install -Dm755 "tdrive" "$pkgdir/usr/bin/tdrive"
