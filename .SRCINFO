@@ -1,12 +1,13 @@
 pkgbase = gvisor-bin
 	pkgdesc = OCI container sandbox runtime focused on security, efficiency, and ease of use
 	pkgver = 20261102.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gvisor.dev
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
-	optdepends = docker: for Docker runtime support
+	optdepends = docker: Docker runtime integration
+	optdepends = containerd: containerd shim integration
 	provides = gvisor
 	conflicts = gvisor
 	source_x86_64 = gvisor-bin-x86_64-20261102.0.tar.zst::https://github.com/google/gvisor/releases/download/release-20261102.0/gvisor-x86_64.tar.zstd

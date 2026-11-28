@@ -5,12 +5,15 @@ pkgname='gvisor-bin'
 _pkgbin='runsc'
 _pkgshim='containerd-shim-runsc-v1'
 pkgver=20261102.0
-pkgrel=1
+pkgrel=2
 pkgdesc='OCI container sandbox runtime focused on security, efficiency, and ease of use'
 arch=('x86_64' 'aarch64')
 url='https://gvisor.dev'
 license=('Apache-2.0')
-optdepends=('docker: for Docker runtime support')
+optdepends=(
+	'docker: Docker runtime integration'
+	'containerd: containerd shim integration'
+)
 provides=(
 	"${pkgname%-bin}"
 )
@@ -27,6 +30,8 @@ sha512sums_x86_64=('3c400f72be459b57b99b1c4f69be96bcd67eef3caf2078e595fc98e688b6
 sha512sums_aarch64=('e829ca32eef36f4e960460a6dcb094d7945ab507e9bfe0275f09467ab9bfeb846528fddfd42349ad64bb4f5b02148e1065c06e573feb8f6a8b3f47efa30a7d2e')
 
 package() {
-	install -Dm 755 "$_pkgbin" "$pkgdir/usr/bin/$_pkgbin"
-	install -Dm 755 "$_pkgshim" "$pkgdir/usr/bin/$_pkgshim"
+	install -Dm755 "$_pkgbin" "$pkgdir/usr/lib/${pkgname%-bin}/$_pkgbin"
+	install -Dm755 -t "$pkgdir/usr/lib/${pkgname%-bin}/gvisor-bin" gvisor-bin/*
+	install -Dm755 "$_pkgshim" "$pkgdir/usr/bin/$_pkgshim"
+	ln -s "../lib/${pkgname%-bin}/$_pkgbin" "$pkgdir/usr/bin/$_pkgbin"
 }
