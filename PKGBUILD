@@ -13,7 +13,6 @@ depends=(
   'glibc'
   'hip-runtime-amd'
   'hipblas'
-  'hipblaslt'
   'rocblas'
 )
 makedepends=(
@@ -47,30 +46,17 @@ build() {
   fi
   archs="${archs//,/;}"
 
-  local jobs="${STRATA_BUILD_JOBS:-$(nproc)}"
-  local cmake_prefix_path="${STRATA_CMAKE_PREFIX_PATH:-/opt/rocm}"
-  [[ $jobs =~ ^[1-9][0-9]*$ ]] || {
-    error "Invalid STRATA_BUILD_JOBS: ${jobs}"
-    return 1
-  }
-
-  export PATH="/opt/rocm/bin:/opt/rocm/llvm/bin:${PATH}"
-  export HIP_PATH=/opt/rocm
-
   cmake -S "Strata-${pkgver}/engine" -B build -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_HIP_ARCHITECTURES="$archs" \
     -DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++ \
-    -DCMAKE_HIP_COMPILER_ROCM_ROOT=/opt/rocm \
     -DCMAKE_HIP_FLAGS="-ffile-prefix-map=${srcdir}=/usr/src/${pkgname}-${pkgver}" \
-    -DCMAKE_PREFIX_PATH="$cmake_prefix_path" \
     -DCMAKE_SKIP_RPATH=ON \
     -DSTRATA_BUILD_TESTS=OFF \
     -DSTRATA_ENABLE_CUDA=OFF \
-    -DSTRATA_ENABLE_HIP=ON \
-    -DSTRATA_PORTABLE=ON
+    -DSTRATA_ENABLE_HIP=ON
 
-  cmake --build build --target strata strata-device --parallel "$jobs"
+  cmake --build build --target strata strata-device
 }
 
 package() {

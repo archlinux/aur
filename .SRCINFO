@@ -13,7 +13,6 @@ pkgbase = strata-rocm
 	depends = glibc
 	depends = hip-runtime-amd
 	depends = hipblas
-	depends = hipblaslt
 	depends = rocblas
 	provides = strata
 	conflicts = strata
