@@ -1,6 +1,6 @@
 pkgbase = mesh-client-bin
 	pkgdesc = Electron desktop client for Meshtastic, MeshCore and Reticulum with BLE, USB serial, TCP and MQTT transports
-	pkgver = 6.12.0
+	pkgver = 6.13.0
 	pkgrel = 1
 	url = https://github.com/Colorado-Mesh/mesh-client
 	arch = x86_64
@@ -21,9 +21,9 @@ pkgbase = mesh-client-bin
 	provides = mesh-client
 	conflicts = mesh-client
 	options = !strip
-	source_x86_64 = mesh-client-bin-6.12.0-x86_64.deb::https://github.com/Colorado-Mesh/mesh-client/releases/download/v6.12.0/mesh-client_6.12.0_amd64.deb
-	sha256sums_x86_64 = 8db8e04b8fa44b141c5e879461e6d702085a585c397ee772e48aaf750e2f3005
-	source_aarch64 = mesh-client-bin-6.12.0-aarch64.deb::https://github.com/Colorado-Mesh/mesh-client/releases/download/v6.12.0/mesh-client_6.12.0_arm64.deb
-	sha256sums_aarch64 = cc7a10e66df4b3d6d85fc9dfbbcdeacb89953c4a3fc4f59b551c08c49ae71b75
+	source_x86_64 = mesh-client-bin-6.13.0-x86_64.deb::https://github.com/Colorado-Mesh/mesh-client/releases/download/v6.13.0/mesh-client_6.13.0_amd64.deb
+	sha256sums_x86_64 = 5b9dd8ef3dac0c20bbb9ead24d62725c1ef2ca783fef2281ea9ebaac795798b1
+	source_aarch64 = mesh-client-bin-6.13.0-aarch64.deb::https://github.com/Colorado-Mesh/mesh-client/releases/download/v6.13.0/mesh-client_6.13.0_arm64.deb
+	sha256sums_aarch64 = 978feaba8e3671b9c48111cb4cd7b6a93578ec7487b7a75bf83e724737133c40
 
 pkgname = mesh-client-bin
