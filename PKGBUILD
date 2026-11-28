@@ -70,6 +70,8 @@ build() {
     -DCMAKE_HIP_ARCHITECTURES="$archs" \
     -DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++ \
     -DCMAKE_HIP_FLAGS="-ffile-prefix-map=${srcdir}=/usr/src/${pkgname}-${pkgver}" \
+    -DCMAKE_PREFIX_PATH=/opt/rocm \
+    -DCMAKE_DISABLE_FIND_PACKAGE_hipblaslt=ON \
     -DCMAKE_SKIP_RPATH=ON \
     -DSTRATA_BUILD_TESTS=OFF \
     -DSTRATA_ENABLE_CUDA=OFF \
