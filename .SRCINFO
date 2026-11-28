@@ -1,7 +1,7 @@
 pkgbase = dionysus-git
 	pkgdesc = Simple GTK4 application launcher for Wayland
-	pkgver = c9e137e
-	pkgrel = 1
+	pkgver = 24a04a1
+	pkgrel = 3
 	url = https://github.com/dzavadindev/dionysus
 	arch = x86_64
 	license = GPL-3.0-or-later

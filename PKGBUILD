@@ -1,6 +1,6 @@
 # Maintainer: Dan Zavadin <daniil.zavadin@gmail.com>
 pkgname=dionysus-git
-pkgver=c9e137e
+pkgver=r37.24a04a1
 pkgrel=1
 pkgdesc="Simple GTK4 application launcher for Wayland"
 arch=('x86_64')
@@ -18,7 +18,9 @@ sha256sums=('SKIP')
 
 pkgver() {
   cd "$srcdir/dionysus"
-  git rev-parse --short HEAD
+  printf "r%s.%s" \
+    "$(git rev-list --count HEAD)" \
+    "$(git rev-parse --short=7 HEAD)"
 }
 
 build() {
