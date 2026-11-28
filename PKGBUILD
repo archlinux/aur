@@ -4,8 +4,8 @@
 pkgname='gvisor-bin'
 _pkgbin='runsc'
 _pkgshim='containerd-shim-runsc-v1'
-pkgver=20261102.0
-pkgrel=2
+pkgver=20261123.1
+pkgrel=1
 pkgdesc='OCI container sandbox runtime focused on security, efficiency, and ease of use'
 arch=('x86_64' 'aarch64')
 url='https://gvisor.dev'
@@ -26,8 +26,8 @@ source_x86_64=(
 source_aarch64=(
 	"$pkgname-aarch64-$pkgver.tar.zst::https://github.com/google/${pkgname%-bin}/releases/download/release-$pkgver/${pkgname%-bin}-aarch64.tar.zstd"
 )
-sha512sums_x86_64=('3c400f72be459b57b99b1c4f69be96bcd67eef3caf2078e595fc98e688b6b9a3af7802646b3dde7da8a9aba96d34f86be303e0430c7868ab2d13becdd403c0c1')
-sha512sums_aarch64=('e829ca32eef36f4e960460a6dcb094d7945ab507e9bfe0275f09467ab9bfeb846528fddfd42349ad64bb4f5b02148e1065c06e573feb8f6a8b3f47efa30a7d2e')
+sha512sums_x86_64=('e8ed92b5a4287c33b03803cd936a68b094b3206e3f09e5d862d7aba7a9b1404b5511b8da59282d26171fe21e4ed63b5a266182ab03de088b923c467fb56eafdd')
+sha512sums_aarch64=('2d3ebf8d9b819dd8155eca685e70ec60184770369cd49fd6c77913f74cc246f9e8b1168a1e699c5aea1b38e2cbf2e22c0ec22f1d490b1e6db3bca5c4838d30cc')
 
 package() {
 	install -Dm755 "$_pkgbin" "$pkgdir/usr/lib/${pkgname%-bin}/$_pkgbin"
