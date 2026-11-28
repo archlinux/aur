@@ -62,6 +62,7 @@ package() {
    install -vDm 0644 -t "$pkgdir/usr/lib/pkgconfig/"   ../target/release/usr/lib/pkgconfig/dane_without_root.pc
    install -vdm 0755 "$pkgdir"/etc/dane-proxy
    install -vDm 0644 dane-proxy.conf                   "$pkgdir"/etc/dane-proxy/dane-proxy.conf
+   install -vDm 0644 openssl.cnf                       "$pkgdir"/etc/dane-proxy/openssl.cnf
    install -vDm 0644 valid_dane_domain.txt -t          "$pkgdir"/usr/share/dane-without-root
    ln -sf "libdane_without_root.so.0.1.64"             "$pkgdir/usr/lib/libdane_without_root.so.0.1"
    ln -sf "libdane_without_root.so.0.1.64"             "$pkgdir/usr/lib/libdane_without_root.so"

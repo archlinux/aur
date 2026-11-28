@@ -3,17 +3,8 @@ install_proxy_cert(){
    cd etc/dane-proxy/
    if [ ! -f dnssec.cer ] || [ ! -f dnssec.key ] || [ ! -s dnssec.key ] || [ ! -s dnssec.cer ]; then
    umask 0077
-   openssl genrsa -out dnssec.key 4096
-   #openssl req -x509 -nodes -new -sha512 -days 3650 -newkey rsa:4096 -keyout 'dnssec.key' -out 'dnssec.cer' -extensions v3_ca -subj "/CN=DNSSEC"
-   openssl req \
-       -x509 \
-       -new \
-       -nodes \
-       -key dnssec.key \
-       -sha512 \
-       -days 3650 \
-       -out dnssec.cer \
-       -subj "/CN=DNSSEC"
+   openssl req -x509 -sha3-512 -nodes -new -days 3650 -newkey rsa:4096 -keyout 'dnssec.key' -out 'dnssec.cer' \
+    -config openssl.cnf -extensions v3_ca -subj "/CN=DNSSEC"
    chmod 0640 dnssec.key
    chmod 0644 dnssec.cer
    chgrp dane-proxy dnssec.key dnssec.cer
