@@ -19,7 +19,7 @@
 #   alembic      -> python-alembic
 #   defusedxml   -> python-defusedxml
 pkgname=sysmanage-agent
-pkgver=3.15.0.18
+pkgver=3.15.0.20
 pkgrel=1
 pkgdesc="Cross-platform system management agent for SysManage"
 arch=('any')
@@ -41,7 +41,7 @@ depends=(
 makedepends=('python-setuptools')
 backup=('etc/sysmanage-agent.yaml')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/bceverly/sysmanage-agent/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('f956341a73a72f9b60b3c4bbaec2ec888c58f4c91c2e86dc6014a12b41bd53e1')
+sha256sums=('cd3046698f4b14d531b0cddd5acb66d2d1f9c9e1e0b91ceab9bda7c2c147f6a1')
 
 package() {
     cd "${srcdir}/${pkgname}-${pkgver}"
