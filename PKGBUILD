@@ -31,13 +31,32 @@ build() {
   local archs="${STRATA_HIP_ARCHS:-}"
 
   if [[ -z $archs ]]; then
+    local supported=' gfx1010 gfx1011 gfx1012 gfx1030 gfx1031 gfx1032 gfx1034 gfx1100 gfx1101 gfx1102 gfx1152 gfx1153 gfx1170 gfx1171 gfx1172 gfx1200 gfx1201 gfx1250 '
+    local -a detected compatible ignored
+    local arch
+
     mapfile -t detected < <(
       /opt/rocm/bin/rocminfo 2>/dev/null \
         | awk '/^[[:space:]]*Name:[[:space:]]+gfx[0-9]+/ { print $2 }' \
         | sort -u
     )
     if (( ${#detected[@]} > 0 )); then
-      archs="$(IFS=';'; printf '%s' "${detected[*]}")"
+      for arch in "${detected[@]}"; do
+        if [[ $supported == *" $arch "* ]]; then
+          compatible+=("$arch")
+        else
+          ignored+=("$arch")
+        fi
+      done
+
+      if (( ${#ignored[@]} > 0 )); then
+        warning "Ignoring GPU architectures unsupported by Strata: ${ignored[*]}"
+      fi
+      if (( ${#compatible[@]} == 0 )); then
+        error "No Strata-compatible AMD GPU detected: ${detected[*]}"
+        return 1
+      fi
+      archs="$(IFS=';'; printf '%s' "${compatible[*]}")"
     else
       archs='gfx1100'
       warning 'No AMD GPU detected; defaulting to gfx1100.'
