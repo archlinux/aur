@@ -1,5 +1,3 @@
-*
-!.nvchecker.toml
-!.gitignore
-!PKGBUILD
-!.SRCINFO
+src/
+pkg/
+*.pkg.tar.*
