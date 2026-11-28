@@ -2,14 +2,15 @@
 
 pkgname='updaurpkg-git'
 _pkgname='updaurpkg'
-pkgver=4.37ac19a
+pkgver=6.7008b21
 pkgrel=1
 pkgdesc="Simple tool to automatize checking for upstream updates of arch linux user repository packages"
 arch=('any')
 url="https://github.com/Anty0/updaurpkg"
-license=('GPL')
-depends=('git' 'jq')
-makedepends=()
+license=('GPL-2.0-only')
+depends=('bash' 'curl' 'git' 'jq' 'pacman-contrib')
+optdepends=('nvchecker: nvchecker source type')
+makedepends=('git')
 provides=('updaurpkg')
 conflicts=('updaurpkg')
 source=('git+https://github.com/Anty0/updaurpkg')
