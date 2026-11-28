@@ -1,7 +1,7 @@
 # Maintainer: robertfoster
 pkgname=kuna-bin
 _pkgname="${pkgname%-bin}"
-pkgver=1.1008 # renovate: datasource=github-releases depName=Noelo-Lab/kuna
+pkgver=1.1009 # renovate: datasource=github-releases depName=Noelo-Lab/kuna
 pkgrel=1
 pkgdesc="Agent-first decompiler, ported from Ghidra to Rust, designed to be refined by other agents"
 arch=('x86_64' 'aarch64')
@@ -16,9 +16,9 @@ _dl="${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}"
 source=("${_dl}-specs.tar.gz")
 source_x86_64=("${_dl}-linux-x86_64.tar.gz")
 source_aarch64=("${_dl}-linux-arm64.tar.gz")
-sha256sums=('c4252aea5489d41527cc139f9870418d0717fe6da6fdd3e135dd4c1720c52de8')
-sha256sums_x86_64=('e34f0bb176e0cb228edf2ca1ca734b57334461148cc685fb66c66a8d92d597d5')
-sha256sums_aarch64=('4cc560dc2fdcee654ca4709b44d1e44634f337ad3bd903763f5a64af5173b1a3')
+sha256sums=('6a5e97f40651bcf4b853e000d51b051528b4dfc00c20ce1b386fcb1e962559a6')
+sha256sums_x86_64=('ed3dc23947ec6295273c072076a2986b9e6ca54771a72872ae82390d0e5d18a3')
+sha256sums_aarch64=('a0da9dcc562eacfce1714f6047ef15b112d678e4dd5b419d24badab9c61173bb')
 
 package() {
   local _dist="${srcdir}/${_pkgname}-v${pkgver}-linux-${CARCH/aarch64/arm64}"
