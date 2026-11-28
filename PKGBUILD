@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Read-only evidence ledger for the Linux host."
 
-pkgver=80.6.1
+pkgver=80.6.2
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,7 +30,7 @@ options=('!strip')
 source=("USAGE-${pkgver}.md::${_ghurlraw}/docs/USAGE.md")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[0]}.tar.gz")
 sha256sums=('29a4645ee57d3191dc17651cbed822fcf4df1d97105c48fa16b6a0f5063d1e88')
-sha256sums_x86_64=('2fc1604586bd3c3b78a91025bec49d8716287409eaafb3db7dbdf091977e1f8e')
+sha256sums_x86_64=('d6b12ec1304c819bc88ef823e3cae70f93e8ddceb7185cb7db41e9666fc844a2')
 
 
 package() {
