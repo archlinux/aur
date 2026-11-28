@@ -4,7 +4,7 @@
 # After tagging a new release: bump pkgver, run `updpkgsums`, then `makepkg --printsrcinfo > .SRCINFO`.
 
 pkgname=micforge
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="Microphone processor for PipeWire: voice-only gate, AI noise removal, effects, voice changer and VST3/LV2 plugin hosting"
 arch=('x86_64' 'aarch64')
@@ -21,7 +21,7 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "vst3_base::git+https://github.com/steinbergmedia/vst3_base.git#tag=$_vst3tag"
         "vst3_pluginterfaces::git+https://github.com/steinbergmedia/vst3_pluginterfaces.git#tag=$_vst3tag"
         "vst3_public_sdk::git+https://github.com/steinbergmedia/vst3_public_sdk.git#tag=$_vst3tag")
-sha256sums=('99853631947b0825964bbff603fd72a4fd4e5cab429eff5468d3d3a599d1684a'
+sha256sums=('94704a1f81ec20c3ab3d2305982b013ae8454ba67699480b4fc3e84dad75ed26'
             'SKIP'
             'SKIP'
             'SKIP')
