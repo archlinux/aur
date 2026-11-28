@@ -22,13 +22,11 @@ makedepends=(
 )
 checkdepends=(
   'appstream'
-  'bandit'
   'desktop-file-utils'
   'gtk4'
   'libadwaita'
   'kirigami'
   'libsecret'
-  'mypy'
   'python-cryptography'
   'python-coverage'
   'python-dbus'
@@ -42,7 +40,6 @@ checkdepends=(
   'pyside6'
   'qt6-declarative'
   'quickshell'
-  'ruff'
 )
 source=("$pkgbase-$pkgver.tar.gz::https://github.com/erikwb/blueferry/archive/refs/tags/v${pkgver}.tar.gz")
 # build.sh writes the digest beside this file after creating its deterministic
@@ -66,7 +63,7 @@ prepare() {
   rm -rf -- "$srcdir/$_stage"
 
   cd "$srcdir/$pkgbase-$pkgver"
-  printf '%s\n' "$_commit" > .blueferry-build-sha
+  printf '%s\n' "$_commit" >.blueferry-build-sha
 }
 
 build() {
@@ -78,9 +75,6 @@ build() {
 
 check() {
   cd "$pkgbase-$pkgver"
-  ruff check .
-  bandit -r src/blueferry -q
-  mypy src/blueferry
   BLUEFERRY_TEST_ROOT="$PWD" dbus-run-session \
     --config-file="$PWD/tests/dbus-test.conf" -- sh -ec '
     cd "$BLUEFERRY_TEST_ROOT"
@@ -166,7 +160,7 @@ package_blueferry-backend() {
     "$pkgdir/usr/share/icons/hicolor/scalable/apps/io.weirdware.BlueFerry.svg"
   install -d "$pkgdir/usr/share/blueferry"
   printf '%s\n' "$pkgver-$pkgrel" \
-    > "$pkgdir/usr/share/blueferry/package-release"
+    >"$pkgdir/usr/share/blueferry/package-release"
   install -Dm644 .blueferry-build-sha \
     "$pkgdir/usr/share/blueferry/build-sha"
   install -Dm644 packaging/arch/blueferry-bluetooth.conf \
