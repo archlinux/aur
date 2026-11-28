@@ -1,6 +1,6 @@
 # Maintainer: Coobyk <mail@coobyk.com>
 pkgname=tdrive
-pkgver=0.3.11
+pkgver=0.3.12
 pkgrel=2
 pkgdesc="TDrive-compatible Telegram-backed cloud drive client — Rust + GPUI desktop app"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ makedepends=('cargo')
 provides=('tdrive')
 conflicts=('tdrive')
 source=("tdrive-$pkgver.tar.gz::https://github.com/Coobyk/tdrive/archive/v$pkgver.tar.gz")
-sha256sums=('59516d989d7718d5d332c86ac1898a0c546fbe1755b08a23024d0e28fad7bfce')
+sha256sums=('eeed268db3d2a1a84e9bba09fd62f04e21fe5f149816090e5d92d8dbbd58b1b4')
 
 prepare() {
     cd "tdrive-$pkgver"
