@@ -4,8 +4,8 @@
 pkgname='gvisor-git'
 _pkgbin='runsc'
 _pkgshim='containerd-shim-runsc-v1'
-pkgver=20261102.0
-pkgrel=2
+pkgver=20261123.1
+pkgrel=1
 pkgdesc='OCI container sandbox runtime focused on security, efficiency, and ease of use'
 arch=('x86_64' 'aarch64')
 url='https://gvisor.dev'
