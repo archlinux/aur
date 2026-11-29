@@ -1,6 +1,6 @@
 # Maintainer: Stanisław Jasiewicz <stjasiewicz@protonmail.com>
 pkgname=nasher-bin
-pkgver=1.2.1
+pkgver=1.2.2
 pkgrel=1
 pkgdesc="A command-line utility for managing a Neverwinter Nights script or module repository"
 arch=('any')
@@ -11,7 +11,7 @@ optdepends=('nwnsc-bin: alternative compiler')
 conflicts=('nasher')
 provides=('nasher')
 source=("nasher_linux_${pkgver}.tar.gz::https://github.com/squattingmonk/nasher/releases/download/$pkgver/nasher_linux.tar.gz")
-md5sums=('391878473553544b27fa97f92baacd28')
+md5sums=('2ea21333ea9f74df1bcc958b42e920bc')
 
 package() {
     install -Dm 755 "nasher" -t "$pkgdir/usr/bin"

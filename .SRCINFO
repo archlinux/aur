@@ -1,6 +1,6 @@
 pkgbase = nasher-bin
 	pkgdesc = A command-line utility for managing a Neverwinter Nights script or module repository
-	pkgver = 1.2.1
+	pkgver = 1.2.2
 	pkgrel = 1
 	url = https://github.com/squattingmonk/nasher.nim
 	arch = any
@@ -9,7 +9,7 @@ pkgbase = nasher-bin
 	optdepends = nwnsc-bin: alternative compiler
 	provides = nasher
 	conflicts = nasher
-	source = nasher_linux_1.2.1.tar.gz::https://github.com/squattingmonk/nasher/releases/download/1.2.1/nasher_linux.tar.gz
-	md5sums = 391878473553544b27fa97f92baacd28
+	source = nasher_linux_1.2.2.tar.gz::https://github.com/squattingmonk/nasher/releases/download/1.2.2/nasher_linux.tar.gz
+	md5sums = 2ea21333ea9f74df1bcc958b42e920bc
 
 pkgname = nasher-bin
