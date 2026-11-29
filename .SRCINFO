@@ -1,14 +1,17 @@
 pkgbase = markra
 	pkgdesc = A WYSIWYG Markdown editor with native AI.
-	pkgver = 0.8.0
+	pkgver = 2.14.11
 	pkgrel = 1
 	url = https://github.com/murongg/markra
 	arch = x86_64
+	arch = aarch64
 	license = AGPL-3.0
 	conflicts = markra-bin
 	options = !strip
 	options = !debug
-	source = https://github.com/murongg/markra/releases/download/v0.8.0/Markra_0.8.0_linux_x64.rpm
-	sha256sums = cca5b89b0790cd0d6bf742432205c6328b598490977c4626302273e5fcd4f6bb
+	source_x86_64 = https://github.com/murongg/markra/releases/download/v2.14.11/Markra_2.14.11_linux_x64.rpm
+	sha256sums_x86_64 = 095049d39a0850b9130c4a2084e8d097b7efad22e0cabdd323eb4041d24b14c6
+	source_aarch64 = https://github.com/murongg/markra/releases/download/v2.14.11/Markra_2.14.11_linux_arm64.rpm
+	sha256sums_aarch64 = fa3ef4c0d816cdf94cfd9a20383c750896bcf6712b8350886c8238006dab704c
 
 pkgname = markra
