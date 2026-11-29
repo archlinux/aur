@@ -1,7 +1,7 @@
 # Maintainer: Karlach-xd <zarieltiefling@protonmail.com>
 
 pkgname=ante-bin
-pkgver=0.3.9
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Ante — A self-contained coding agent."
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ source_x86_64=("ante-v${pkgver}-linux-x86_64-musl.tar.gz::${_baseurl}/ante-v${pk
 source_aarch64=("ante-v${pkgver}-linux-arm64-musl.tar.gz::${_baseurl}/ante-v${pkgver}-linux-arm64-musl.tar.gz")
 
 sha256sums=('8704fc36dc5f6f29d1764aa26058c70452f9d75687bb815b0efe7cb01ce46dac')
-sha256sums_x86_64=('359a54fe35a4d4b502b882573d5f4545bf34c02504e8e329d6441e7bd8117c5f')
-sha256sums_aarch64=('9cef8c3248c6e3935b997f31c085226d30e12459262f3b5666c1b6b3942e1212')
+sha256sums_x86_64=('04c78f6ca2e5f043dcc70dc07cd7e09ae89845dd5b55847f711dffe2c19f3ceb')
+sha256sums_aarch64=('b99ebae501222d5168e33e9f6263dcc3a5147aa74c950bd492a658bebce59419')
 
 package() {
     install -Dm755 "$srcdir/ante" "$pkgdir/usr/bin/ante"
