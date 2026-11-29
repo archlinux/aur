@@ -1,5 +1,5 @@
 # Maintainer: ChTBoner
-pkgname=snitch-input-display
+pkgname=snitch-input-display-beta
 pkgver=1.2.3rc1
 pkgrel=1
 pkgdesc="Displays your SNES input reading directly from the console data"
