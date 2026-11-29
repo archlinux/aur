@@ -1,0 +1,34 @@
+pkgbase = regina-app
+	pkgdesc = Regina desktop terminal and coding-agent workspace (herdr-app)
+	pkgver = 0.1.22
+	pkgrel = 1
+	url = https://github.com/patcito/regina
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = cargo
+	makedepends = clang
+	makedepends = git
+	makedepends = pkgconf
+	makedepends = zig
+	depends = glibc
+	depends = gcc-libs
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = wayland
+	depends = vulkan-icd-loader
+	depends = fontconfig
+	depends = freetype2
+	depends = hicolor-icon-theme
+	optdepends = regina-core: local persistent terminal daemon (herdr-core / hc)
+	provides = herdr-app
+	conflicts = herdr-app
+	conflicts = regina-app-bin
+	options = !lto
+	source = regina::git+https://github.com/patcito/regina.git#tag=v0.1.22
+	source = herdr-app.desktop
+	sha256sums = SKIP
+	sha256sums = 82726ecfb72844d223784284534f5ae0ac429fe36c6a596bcc5c00121825ba38
+
+pkgname = regina-app
