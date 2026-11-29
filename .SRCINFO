@@ -1,6 +1,6 @@
 pkgbase = docker-credential-secretservice
 	pkgdesc = program to use secretservice to keep Docker credentials safe
-	pkgver = 0.9.5
+	pkgver = 0.9.13
 	pkgrel = 1
 	url = https://github.com/docker/docker-credential-helpers
 	install = docker-credential-secretservice.install
@@ -11,7 +11,7 @@ pkgbase = docker-credential-secretservice
 	makedepends = git
 	makedepends = go
 	depends = libsecret
-	source = git+https://github.com/docker/docker-credential-helpers#tag=v0.9.5
-	b2sums = 5754fca8e0c5575602f03768b27a436aa9a1f538e3b21fd99c8246a64f5480d7c9f872408eace3782e3971652dedff61c777e7b5c6da93f5705e60ed84c72a67
+	source = git+https://github.com/docker/docker-credential-helpers#tag=v0.9.13
+	b2sums = ef718282f76e167f9e003353f982b8963a7413c0c2bb417facad9d4f05f43300b46189fba017b998f402519fe4bfc237b7559e98da225ae1230dd2e1043842ad
 
 pkgname = docker-credential-secretservice

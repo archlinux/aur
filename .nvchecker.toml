@@ -1,0 +1,4 @@
+[docker-credential-secretservice]
+source = "git"
+git = "https://github.com/docker/docker-credential-helpers.git"
+prefix = "v"
