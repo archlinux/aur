@@ -1,11 +1,23 @@
 # Maintainer: MLM-stuff gfxoxinzh@mozmail.com
 pkgname=inkscape-bin
 pkgver=1.4.4
-pkgrel=1
+pkgrel=2
 pkgdesc="Professional vector graphics editor - Prebuilt AppImage"
 arch=('x86_64')
 url="https://inkscape.org"
-license=('GPL-2.0-or-later')
+license=('GPL-3.0-or-later'
+         'GPL-2.0-or-later'
+         'LGPL-2.1-or-later'
+         'LGPL-3.0-or-later'
+         'MPL-1.1'
+         'MPL-2.0'
+         'MIT'
+         'Apache-2.0'
+         'BSD-2-Clause'
+         'BSD-3-Clause'
+         'CC0-1.0'
+         'Zlib'
+         'PSF-2.0')
 depends=('fuse2' 'hicolor-icon-theme')
 optdepends=('python: for extensions'
             'python-numpy: for some extensions'
@@ -16,7 +28,7 @@ optdepends=('python: for extensions'
 provides=('inkscape')
 conflicts=('inkscape')
 options=('!strip')
-source=("inkscape-${pkgver}.AppImage::https://inkscape.org/gallery/item/59506/Inkscape-1.4.4.AppImage"
+source=("inkscape-${pkgver}.AppImage::https://media.inkscape.org/dl/resources/file/Inkscape-1.4.4.AppImage"
         "inkscape.desktop")
 sha256sums=('d217fe05c92faaed5c3af46856b6299c98933dc722819cb5bc2ca052c5522166'
             'SKIP')
@@ -24,7 +36,11 @@ noextract=("inkscape-${pkgver}.AppImage")
 
 prepare() {
     chmod +x "inkscape-${pkgver}.AppImage"
-    ./inkscape-${pkgver}.AppImage --appimage-extract >/dev/null 2>&1 || true
+    ./inkscape-${pkgver}.AppImage --appimage-extract >/dev/null 2>&1
+    if [[ ! -f "$srcdir/squashfs-root/AppRun" ]] || [[ ! -d "$srcdir/squashfs-root/usr/share/icons/hicolor" ]]; then
+        echo "AppImage extraction failed: expected bundled files are missing" >&2
+        return 1
+    fi
 }
 
 package() {
