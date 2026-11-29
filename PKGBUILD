@@ -15,7 +15,7 @@ depends=(
 )
 optdepends=('start-stop-daemon: sysv support')
 makedepends=(cargo git curl pkgconf openssl)
-sha256sums=('c81e3b8e752ad5a6b4adc67ec07388d75f4a3b56add113bc93e2711f9d73c93c')
+sha256sums=('4450b37a36912bc76bb0a9605bc65ea9aa5118c52dbe7ad593b1892e2e3da58c')
 source=("git+https://git.sr.ht/~yukikoo/dane_without_root?signed#tag=dane-${pkgver}")
 validpgpkeys=('FB798BFB115895C9C95900649C2B29DD4A62ED27')
 backup=(
@@ -42,6 +42,7 @@ build() {
 }
 check() {
     cd "$srcdir/dane_without_root"
+    ./tests/generate_attack.sh
     DANE_WITHOUT_ROOT_SYSTEM_VALID_DOMAIN_FILE=./implementation/valid_dane_domain.txt \
     DNSSEC_WITHOUT_ROOT_DIRECTORY=./dnssec_keys/usr/share/dnssec-keys/ \
     DANE_WITHOUT_ROOT_IS_REPLAY=1 \
