@@ -14,7 +14,7 @@ pkgbase = obs-studio-plugin-browser-nvidia
 	makedepends = simde
 	depends = obs-studio=33.0.3
 	depends = bubblewrap
-	depends = cef=156.0.30
+	depends = cef=158.0.6
 	depends = glibc
 	depends = libgcc
 	depends = libstdc++

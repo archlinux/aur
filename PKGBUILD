@@ -6,7 +6,7 @@ pkgdesc='NVIDIA browser source acceleration for OBS Studio via the obs-nvidia la
 arch=('x86_64')
 url='https://github.com/obsproject/obs-browser'
 license=('GPL-2.0-only')
-depends=("obs-studio=$pkgver" 'bubblewrap' 'cef=156.0.30' 'glibc' 'libgcc'
+depends=("obs-studio=$pkgver" 'bubblewrap' 'cef=158.0.6' 'glibc' 'libgcc'
          'libstdc++' 'libx11' 'qt6-base')
 makedepends=('cmake' 'libdrm' 'mesa' 'nlohmann-json' 'pkgconf' 'simde')
 conflicts=('obs-studio-nvidia-browser')
