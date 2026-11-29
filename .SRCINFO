@@ -1,0 +1,17 @@
+pkgbase = dolphin-emu-appimage
+	pkgdesc = A Gamecube and Wii emulator - AppImage version
+	pkgver = 2609b
+	pkgrel = 1
+	url = https://dolphin-emu.org
+	arch = x86_64
+	license = GPL-2.0-or-later
+	depends = fuse2
+	conflicts = dolphin-emu
+	conflicts = dolphin-emu-git
+	noextract = dolphin-2609b-x64.AppImage
+	options = !strip
+	options = !debug
+	source = https://dl.dolphin-emu.org/releases/2609b/dolphin-2609b-x64.AppImage
+	sha512sums = 07c2b88744f3a21a81a9312599c53241a316cac0b2fda9389227c9a0468f31b7f517a52833701ab5705cb0c78b3e55106a83455916ecdd54013f53fc92b2a3bf
+
+pkgname = dolphin-emu-appimage

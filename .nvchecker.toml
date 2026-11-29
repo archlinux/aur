@@ -1,0 +1,6 @@
+[dolphin-emu-appimage]
+source = "jq"
+# The beta track is for releases
+# See https://dolphin-emu.org/blog/2026/06/25/dolphin-progress-report-release-2606/
+url = "https://dolphin-emu.org/update/latest/beta"
+filter = '.shortrev'
