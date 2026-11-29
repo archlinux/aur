@@ -1,6 +1,6 @@
 pkgbase = spotifast-bin
 	pkgdesc = Native Spotify client
-	pkgver = 0.17.2
+	pkgver = 0.17.3
 	pkgrel = 1
 	url = https://github.com/crmne/spotifast
 	install = spotifast-bin.install
@@ -16,14 +16,14 @@ pkgbase = spotifast-bin
 	depends = libx11
 	optdepends = libxkbcommon-x11: keyboard handling in X11 sessions
 	optdepends = pipewire-pulse: PipeWire as the PulseAudio server
-	provides = spotifast=0.17.2
+	provides = spotifast=0.17.3
 	conflicts = spotifast
 	conflicts = spotifast-git
 	options = !debug
 	options = !strip
-	source_x86_64 = https://github.com/crmne/spotifast/releases/download/v0.17.2/spotifast-v0.17.2-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 8a4439478e7559d702ef903f32aba74be063ec9f5b35ad8affcae1346bb4fad4
-	source_aarch64 = https://github.com/crmne/spotifast/releases/download/v0.17.2/spotifast-v0.17.2-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = fd6ab6f6800b1bf176fd738c4778d74c6155d7ce680eff3befb76468abdf59e1
+	source_x86_64 = https://github.com/crmne/spotifast/releases/download/v0.17.3/spotifast-v0.17.3-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = fd8ffcf9459bf8f301942eac37788f9c0329c3fe1fdd511ad80d0c917d48be66
+	source_aarch64 = https://github.com/crmne/spotifast/releases/download/v0.17.3/spotifast-v0.17.3-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = f5c55e0209a90ccd52c6139b0af0827a3f8e7fbee62a4e8b5ae788a913529db8
 
 pkgname = spotifast-bin

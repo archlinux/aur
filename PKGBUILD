@@ -1,6 +1,6 @@
 # Maintainer: Carmine Paolino <carmine@paolino.me>
 pkgname=spotifast-bin
-pkgver=0.17.2
+pkgver=0.17.3
 pkgrel=1
 pkgdesc="Native Spotify client"
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ options=('!debug' '!strip')
 _repo="https://github.com/crmne/spotifast"
 source_x86_64=("${_repo}/releases/download/v${pkgver}/spotifast-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${_repo}/releases/download/v${pkgver}/spotifast-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('8a4439478e7559d702ef903f32aba74be063ec9f5b35ad8affcae1346bb4fad4')
-sha256sums_aarch64=('fd6ab6f6800b1bf176fd738c4778d74c6155d7ce680eff3befb76468abdf59e1')
+sha256sums_x86_64=('fd8ffcf9459bf8f301942eac37788f9c0329c3fe1fdd511ad80d0c917d48be66')
+sha256sums_aarch64=('f5c55e0209a90ccd52c6139b0af0827a3f8e7fbee62a4e8b5ae788a913529db8')
 
 package() {
   local target
