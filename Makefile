@@ -2,7 +2,7 @@
 all: upgrade build verify
 
 init:
-	yay -S --needed devtools nvchecker namcap
+	yay -S --needed devtools nvchecker namcap shellcheck
 
 clean:
 	while read f; do rm -r $$f &>/dev/null || :; done < .gitignore
