@@ -2,7 +2,7 @@
 
 _pkgname="intel-xed"
 pkgname="$_pkgname"
-pkgver=2026.08.23
+pkgver=2026.11.29
 pkgrel=1
 pkgdesc="A library for encoding and decoding x86 instructions"
 url="https://github.com/intelxed/xed"
@@ -27,7 +27,7 @@ source=(
   "$_pkgsrc"::"git+$url.git#tag=v$pkgver"
   "$_pkgsrc_mbuild"::"git+https://github.com/intelxed/mbuild"
 )
-sha256sums=('6c8da8d5df46b106e042de7680ab7087648e4df78cb33b40abb3ca011c124495'
+sha256sums=('4183eff22ca0fa96fd619134e956115deaadce56efb96ad352f0c2ec62d63e2d'
   'SKIP')
 
 build() (
