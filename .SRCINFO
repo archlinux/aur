@@ -1,0 +1,25 @@
+pkgbase = osmo-hnbgw
+	pkgdesc = Osmocom's 3G Home NodeB Gateway
+	pkgver = 1.9.0
+	pkgrel = 1
+	url = https://osmocom.org/projects/osmohnbgw
+	arch = i686
+	arch = x86_64
+	arch = aarch64
+	arch = armv7h
+	license = AGPL-3.0-or-later
+	depends = libasn1c>=0.9.30
+	depends = libosmocore>=1.14.2
+	depends = libosmo-netif>=1.8.0
+	depends = libosmo-sigtran>=2.3.0
+	depends = libosmo-pfcp>=0.7.0
+	depends = osmo-iuh>=1.8.1
+	depends = osmo-mgw>=1.16.0
+	depends = nftables
+	depends = talloc
+	conflicts = osmo-hnbgw-git
+	backup = etc/osmocom/osmo-hnbgw.cfg
+	source = https://downloads.osmocom.org/releases/osmo-hnbgw/osmo-hnbgw-1.9.0.tar.bz2
+	sha256sums = a5632b2db690f1c230f43bcd354d011c0d8ceb70b112fa7385b334e65ee0b919
+
+pkgname = osmo-hnbgw
