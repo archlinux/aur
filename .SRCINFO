@@ -1,0 +1,21 @@
+pkgbase = gitx-git
+	pkgdesc = Visibility-domain VCS with native secrets, lock-free workspaces, stacked diffs, and GitHub-compatible Git colocation
+	pkgver = 0.1.0.r26.g18508b1
+	pkgrel = 1
+	url = https://github.com/cube-one-ber/gitx
+	arch = x86_64
+	license = LicenseRef-Glassbox
+	makedepends = git
+	makedepends = cargo
+	makedepends = protobuf
+	makedepends = pkgconf
+	depends = gcc-libs
+	depends = glibc
+	optdepends = fuse3: mount lazy FUSE workspaces with gitx ws mount
+	provides = gitx
+	conflicts = gitx
+	options = !lto
+	source = gitx::git+https://github.com/cube-one-ber/gitx.git
+	sha256sums = SKIP
+
+pkgname = gitx-git
