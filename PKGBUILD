@@ -1,6 +1,6 @@
 # Maintainer: CallMeAlphabet
 pkgname=fasthex
-pkgver=22
+pkgver=23
 pkgrel=1
 pkgdesc="fasthex, a very fast hex dumper, builds from source"
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('gcc-libs')
 makedepends=('rustup')
 provides=('fasthex')
 conflicts=('fasthex-bin')
-_commit=14b407a15db5fafdb858c502b4cf299acce3cf38
+_commit=1ee79bd661ee82c6f93f5af2e1506c7a87abf5ec
 source=("fasthex-$pkgver-$_commit.tar.gz::https://github.com/CallMeAlphabet/fasthex/archive/$_commit.tar.gz")
 sha256sums=('SKIP')
 
