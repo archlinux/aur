@@ -1,6 +1,6 @@
 pkgbase = python-comfyui-frontend-package
 	pkgdesc = Official front-end implementation of ComfyUI
-	pkgver = 1.52.7
+	pkgver = 1.59.6
 	pkgrel = 1
 	url = https://github.com/Comfy-Org/ComfyUI_frontend/
 	arch = any
@@ -9,7 +9,7 @@ pkgbase = python-comfyui-frontend-package
 	makedepends = python-installer
 	makedepends = python-wheel
 	depends = python
-	source = https://files.pythonhosted.org/packages/source/c/comfyui-frontend-package/comfyui_frontend_package-1.52.7.tar.gz
-	sha512sums = b8e6b5941dd1dabb64ea7002bc27933c18535d34554810ce0d953dbc889b7c56a45b89e78ae7ded573338b630ea8b1529f1abc520fe192332fdc77d7bb8cfb6e
+	source = https://files.pythonhosted.org/packages/source/c/comfyui-frontend-package/comfyui_frontend_package-1.59.6.tar.gz
+	sha512sums = b3f618e1cafa03652be28ba2ed0d462c09aeabf943d3ecbe1b3a75809541c4b0e0488114fda27f4570e746dfbdcc50b3fbeb594432d5eb76915e035bde2bf88e
 
 pkgname = python-comfyui-frontend-package
