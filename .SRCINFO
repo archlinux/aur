@@ -1,6 +1,6 @@
 pkgbase = delta-backup
 	pkgdesc = Time travel for your files in GNOME, with BorgBackup
-	pkgver = 0.5.3
+	pkgver = 0.5.4
 	pkgrel = 1
 	url = https://delta.sincorchetes.tech
 	arch = any
@@ -20,7 +20,7 @@ pkgbase = delta-backup
 	optdepends = yelp: the help (F1)
 	optdepends = gst-plugins-base: the preview of a video or audio
 	optdepends = gst-plugins-good: the preview of a video or audio
-	source = delta-0.5.3.tar.gz::https://github.com/sincorchetes/delta/archive/v0.5.3.tar.gz
-	sha256sums = f5b85d0a696e123b5172afaa234e1dfff8022840b7a709b103b8b313cd150afd
+	source = delta-0.5.4.tar.gz::https://github.com/sincorchetes/delta/archive/v0.5.4.tar.gz
+	sha256sums = 5593d0fd5496e93c9249bcf93a0e223b8999eaa70bd8ad3523c408577f05f1a3
 
 pkgname = delta-backup
