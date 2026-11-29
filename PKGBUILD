@@ -3,7 +3,7 @@
 _prefix="/opt/comfyui"
 pkgname=comfyui-system
 install=$pkgname.install
-pkgver=0.37.0
+pkgver=0.46.4
 pkgrel=1
 pkgdesc="The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. (use system dependencies)"
 arch=('any')
@@ -15,7 +15,6 @@ depends=(
     'python-pytorch'
     'python-torchsde'
     'python-torchvision'
-    'python-torchaudio'
     'python-numpy'
     'python-einops'
     'python-transformers'
@@ -37,11 +36,11 @@ depends=(
     'python-simpleeval'
     'python-blake3'
 
-    'python-comfyui-frontend-package>=1.52.7'
-    'python-comfyui-workflow-templates>=0.11.66'
-    'python-comfyui-embedded-docs>=0.5.12'
-    'python-comfy-kitchen>=0.2.35'
-    'python-comfy-aimdo>=0.5.5'
+    'python-comfyui-frontend-package>=1.59.6'
+    'python-comfyui-workflow-templates>=0.11.121'
+    'python-comfyui-embedded-docs>=0.5.17'
+    'python-comfy-kitchen>=0.2.41'
+    'python-comfy-aimdo>=0.6.0'
     'python-comfy-angle>=0.1.1'
 
     # non-essential, but can remove warings
@@ -66,7 +65,7 @@ source=(
     'extra_model_paths.yaml'
 )
 
-sha256sums=('40348d8f0b0fa25b532fdf216dccbeda6d98022c6b60cd623dbafc21be1dcdd4'
+sha256sums=('0efb562d611317c3bacd8d5145da60243b9c8e36d0fbf3dc7b64be71fdc613bc'
             '3ab61291d91ec7111f3bbbb9ec83f12503d0e33d0d3e2ca150416559a586696b'
             '6c259a120202e252fcaceac13739d1c847b353120d56b6b1c240ebe5fd2a1a85')
 

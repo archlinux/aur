@@ -1,6 +1,6 @@
 pkgbase = comfyui-system
 	pkgdesc = The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. (use system dependencies)
-	pkgver = 0.37.0
+	pkgver = 0.46.4
 	pkgrel = 1
 	url = https://github.com/Comfy-Org/ComfyUI
 	install = comfyui-system.install
@@ -10,7 +10,6 @@ pkgbase = comfyui-system
 	depends = python-pytorch
 	depends = python-torchsde
 	depends = python-torchvision
-	depends = python-torchaudio
 	depends = python-numpy
 	depends = python-einops
 	depends = python-transformers
@@ -31,11 +30,11 @@ pkgbase = comfyui-system
 	depends = python-requests
 	depends = python-simpleeval
 	depends = python-blake3
-	depends = python-comfyui-frontend-package>=1.52.7
-	depends = python-comfyui-workflow-templates>=0.11.66
-	depends = python-comfyui-embedded-docs>=0.5.12
-	depends = python-comfy-kitchen>=0.2.35
-	depends = python-comfy-aimdo>=0.5.5
+	depends = python-comfyui-frontend-package>=1.59.6
+	depends = python-comfyui-workflow-templates>=0.11.121
+	depends = python-comfyui-embedded-docs>=0.5.17
+	depends = python-comfy-kitchen>=0.2.41
+	depends = python-comfy-aimdo>=0.6.0
 	depends = python-comfy-angle>=0.1.1
 	depends = python-kornia
 	depends = python-kornia-rs
@@ -48,10 +47,10 @@ pkgbase = comfyui-system
 	optdepends = python-pytorch-rocm: AMD GPU acceleration
 	optdepends = python-opengl-accelerate: OpenGL acceleration
 	conflicts = comfyui
-	source = comfyui-system-0.37.0.tar.gz::https://github.com/Comfy-Org/ComfyUI/archive/refs/tags/v0.37.0.tar.gz
+	source = comfyui-system-0.46.4.tar.gz::https://github.com/Comfy-Org/ComfyUI/archive/refs/tags/v0.46.4.tar.gz
 	source = comfyui.sh
 	source = extra_model_paths.yaml
-	sha256sums = 40348d8f0b0fa25b532fdf216dccbeda6d98022c6b60cd623dbafc21be1dcdd4
+	sha256sums = 0efb562d611317c3bacd8d5145da60243b9c8e36d0fbf3dc7b64be71fdc613bc
 	sha256sums = 3ab61291d91ec7111f3bbbb9ec83f12503d0e33d0d3e2ca150416559a586696b
 	sha256sums = 6c259a120202e252fcaceac13739d1c847b353120d56b6b1c240ebe5fd2a1a85
 
