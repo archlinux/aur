@@ -3,7 +3,7 @@
 pkgname=btop-swap
 _pkgname=btop
 pkgver=1.4.8.r22.gbb4cd01
-pkgrel=1
+pkgrel=2
 _commit=bb4cd01ec62887fb9a27dcca4bb93ef241b7a901
 pkgdesc='A monitor of system resources (btop) with zram shown separately from disk swap'
 arch=(x86_64)
@@ -24,7 +24,7 @@ sha256sums=('f8c5039b08783401ebee7b22932911f01e5146bfa984db8db6b2450991b7aae3')
 
 build() {
 	cd "$_archive"
-	make all
+	make all GIT_COMMIT="${_commit::7}"
 }
 
 package() {

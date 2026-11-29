@@ -1,7 +1,7 @@
 pkgbase = btop-swap
 	pkgdesc = A monitor of system resources (btop) with zram shown separately from disk swap
 	pkgver = 1.4.8.r22.gbb4cd01
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Vendetta1871/btop-swap
 	arch = x86_64
 	license = Apache-2.0
