@@ -1,6 +1,6 @@
 pkgbase = wtfutil
 	pkgdesc = Personal information dashboard for your terminal
-	pkgver = 0.51.0
+	pkgver = 0.51.1
 	pkgrel = 1
 	url = https://wtfutil.com
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = wtfutil
 	license = MPL-2.0
 	makedepends = go
 	depends = glibc
-	source = wtfutil-0.51.0.tar.gz::https://github.com/wtfutil/wtf/archive/v0.51.0.tar.gz
-	sha256sums = f34f37f01e44db4b60ae0ec56524ffb8420b037d3f7ca6515b177a0b9b7789c2
+	source = wtf-0.51.1.tar.gz::https://github.com/wtfutil/wtf/archive/v0.51.1.tar.gz
+	sha256sums = d06cf62027b2f213d9f666ca11edf1d4b298a379f0a6790fbfd0a8c32162d3d2
 
 pkgname = wtfutil
