@@ -1,6 +1,6 @@
 pkgbase = qo-bin
 	pkgdesc = Interactive minimalist TUI to query JSON, CSV, and TSV using SQL
-	pkgver = 0.5.2
+	pkgver = 0.5.3
 	pkgrel = 1
 	url = https://github.com/kiki-ki/go-qo
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = qo-bin
 	license = MIT
 	provides = qo
 	conflicts = go-qo
-	source_x86_64 = go-qo-x86_64-0.5.2.tgz::https://github.com/kiki-ki/go-qo/releases/download/v0.5.2/qo_0.5.2_linux_amd64.tar.gz
-	sha256sums_x86_64 = 70b0e5746edac7d9af16f6f800e229392fc392b09db8b53a9a7827f3b2df0d1f
-	source_aarch64 = go-qo-aarch64-0.5.2.tgz::https://github.com/kiki-ki/go-qo/releases/download/v0.5.2/qo_0.5.2_linux_arm64.tar.gz
-	sha256sums_aarch64 = 405d00e52773d53f0d103cc5ae310741c0250c98a87bd1ab0b50b95d5b60a584
+	source_x86_64 = go-qo-x86_64-0.5.3.tgz::https://github.com/kiki-ki/go-qo/releases/download/v0.5.3/qo_0.5.3_linux_amd64.tar.gz
+	sha256sums_x86_64 = ca033e42fa362649c86355311abd537eed9790f94e5fb762cebc29a1343dcd0e
+	source_aarch64 = go-qo-aarch64-0.5.3.tgz::https://github.com/kiki-ki/go-qo/releases/download/v0.5.3/qo_0.5.3_linux_arm64.tar.gz
+	sha256sums_aarch64 = 37c409beb44203c374ce2d0ef49323bf86e9f497a40772963ca0de60c1bf9ed5
 
 pkgname = qo-bin
