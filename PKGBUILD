@@ -10,7 +10,7 @@
 # Keep pkgver in step with debian/changelog: it names the tarball.
 
 pkgname=mx-tools
-pkgver=26.11.1
+pkgver=26.11.2
 pkgrel=1
 pkgdesc="MX Tools - Dashboard application launcher for various MX tools"
 arch=('x86_64')
@@ -18,12 +18,12 @@ url="https://mxlinux.org"
 license=('GPL-3.0-or-later')
 depends=('qt6-base' 'qt6-declarative' 'qt6-svg')
 makedepends=('cmake' 'ninja' 'qt6-declarative' 'qt6-tools')
-source=("https://github.com/MX-Linux/mx-tools/archive/refs/tags/26.11.1.tar.gz")
-sha256sums=('b0f9e83ece76748ea39ac4fded680cf1dc7f689504219dba80a3aa1eb92ee56f')
+source=("https://github.com/MX-Linux/mx-tools/archive/refs/tags/26.11.2.tar.gz")
+sha256sums=('57c3ebc56d8e65e656bd535232fc1a39af0d8cf0217bfedb7ccd3f260c53994f')
 
 # dpkg-source packed this tarball from a directory called "src", so that - not
 # ${pkgname}-${pkgver} - is what it unpacks to.
-_srcdir="mx-tools-26.11.1"
+_srcdir="mx-tools-26.11.2"
 
 build() {
     cd "${srcdir}/${_srcdir}"
