@@ -1,5 +1,5 @@
 pkgname=bitchord-desktop-bin
-pkgver=1.10.1rc1
+pkgver=1.10.1rc2
 pkgrel=1
 pkgdesc="Aesthetic YouTube Music desktop player with lossless audio, lyrics, and spectrum inspector"
 arch=('x86_64')
@@ -23,12 +23,12 @@ provides=('bitchord')
 conflicts=('bitchord')
 options=('!strip')
 source_x86_64=(
-    "BitChord-1.10.1-rc.1-linux-x64.tar.gz::https://github.com/efzynx/BitChord-Desktop/releases/download/v1.10.1-rc.1/BitChord-1.10.1-rc.1-linux-x64.tar.gz"
+    "BitChord-1.10.1-rc.2-linux-x64.tar.gz::https://github.com/efzynx/BitChord-Desktop/releases/download/v1.10.1-rc.2/BitChord-1.10.1-rc.2-linux-x64.tar.gz"
     "bitchord.desktop"
     "bitchord.png"
 )
 sha256sums_x86_64=(
-    '4a3eb5d5da1f7a1754c9135349d43ebd63402f8581c60e646e558301c4696674'
+    '35a6130997ff5116cf1410dd2fa1592819c4cdf7f9ec29112ee5b2f2a927b465'
     '49260a7602c56d6eed99819fcc69409b66c7cd30065bab552659c1fe89ba9fb6'
     '9b158be1d5a6f9350a922e8fe7a1ddccf870f36605897160cf51b3d184f1c4cf'
 )
