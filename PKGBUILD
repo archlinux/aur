@@ -4,8 +4,9 @@
 #   2. Update sha256sums (run: updpkgsums)
 #   3. Regenerate .SRCINFO (run: makepkg --printsrcinfo > .SRCINFO)
 #   4. Build and test (run: makepkg -sf)
+# (credit to aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=open-webui-desktop-bin for the directions):
 pkgname=radiance-inference
-pkgver=2.2.0
+pkgver=2.4.0
 pkgrel=1
 pkgdesc="C++20 LLM inference server for AMD GPUs (primarily gfx1201) with OpenAI-compatible HTTP API (release)"
 arch=('x86_64')
@@ -27,14 +28,24 @@ options=('!lto' '!debug')
 source=("https://codeberg.org/StillDeadcode/radiance/archive/v${pkgver}.tar.gz"
         radiance.service
         radiance.yaml
-        radiance.env)
-sha256sums=('d2298a3f90a8519746fcde25ee51fe1d0ad4fc5426783da11f6c6bba84c4ab26'
+        radiance.env
+        inkling2-format-security.patch)
+sha256sums=('a8674196b95fa108255e2fa13e7c9d1a0f8afef4ad22f86002959a78e3c2a191'
             'c903669f221faea09545b70525f780001d73648c66cfc472ac9b23df23956400'
             'f03e9c85f9540527b2d1a756238fb3dd25c1e4718c78b48eb0e0ef8b3313c9e5'
-            'a0310c047f107a493c275e5e92b896785238f8dbcc5319efca86ac537885c3ac')
+            'a0310c047f107a493c275e5e92b896785238f8dbcc5319efca86ac537885c3ac'
+            'fa0eca1c4cb8be25bac75aeef973abf44e333df08c58054f36eaa8de2109e951')
+# Upstream builds with -Wall -Wextra only; Arch's makepkg.conf CFLAGS add
+# -Werror=format-security, which is fatal on inkling2.cpp's nm.f(names[s]).
 
 # Edit for other hardware: run `offload-arch`.
 _hip_archs='gfx1201'
+
+# Patch paths are a/radiance/... so -p1 resolves them against ${srcdir}, not
+# against the extracted tree.
+prepare() {
+  patch -p1 -N -i "${srcdir}/inkling2-format-security.patch"
+}
 
 build() {
   cd "${srcdir}/radiance"
