@@ -5,8 +5,8 @@
 # once per version and installed to /usr/share/tabdock/tabdock.xpi for every user.
 pkgname=tabdock-bin
 _name=tabdock
-pkgver=0.15.0
-pkgrel=2
+pkgver=0.16.0
+pkgrel=1
 pkgdesc="Autohiding side panel for Firefox-family browsers on X11 and Wayland, signed extension"
 arch=('any')
 url="https://github.com/musqz/tabdock"
@@ -21,8 +21,8 @@ source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "$_name-$pkgver.xpi::$url/releases/download/v$pkgver/$_name-$pkgver.xpi")
 noextract=("$_name-$pkgver.xpi")  # a zip: makepkg would unpack it otherwise
 # run `updpkgsums` once the v$pkgver tag and its release asset exist
-sha256sums=('2855caef3a59b77536888f29ebb9007f7c2a59dfedc11aa85e2f3d55acb6bdb4'
-            '73856abf203b6795dd7c6dfb809b00adafad345c1bbd4fca3d491a404df85fcc')
+sha256sums=('0e5185cb7693bfad1633c0bbd928b5b365e6080ac18eb812f9ce13510984dec8'
+            '915c6dc7023b87a0714b7abcbdb958373b47ee5dd959ee14cab682d6d7267876')
 
 prepare() {
     cd "$_name-$pkgver"
@@ -92,6 +92,8 @@ package() {
     install -d "$pkgdir/usr/share/applications"
     sed -e "s|@BIN@|/usr/bin/tabdock|" -e "s|@ICON@|$share/icon.png|" configs/tabdock.desktop.in \
         > "$pkgdir/usr/share/applications/tabdock.desktop"
+
+    sed "s|@VERSION@|$pkgver|" man/tabdock.1 | install -Dm644 /dev/stdin "$pkgdir/usr/share/man/man1/tabdock.1"
 
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
     install -Dm644 README.md CHANGELOG.md docs/*.md -t "$pkgdir/usr/share/doc/$pkgname"  # whichever docs the tag has
