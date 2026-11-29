@@ -32,6 +32,8 @@ prepare() {
   export VCPKG_DISABLE_METRICS="true"
   unset CARGO_TARGET_DIR
   export RUSTUP_TOOLCHAIN="$(sed -n 's/^channel = "\(.*\)"/\1/p' ladybird/rust-toolchain.toml)"
+  # cargo races on installation (classic), so do this upfront.
+  rustup toolchain install --profile minimal "${RUSTUP_TOOLCHAIN}"
 
   local use_linker=
   if ! echo $'#if defined(__clang__)\nWE ARE ON CLANG\n#endif' | "${CC:-/usr/bin/cc}" -E - | grep -q 'WE ARE ON CLANG'; then
