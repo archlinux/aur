@@ -11,14 +11,15 @@ pkgname=(
 'vala-panel-appmenu-glib-git'
 )
 
-makedepends=('meson' 'vala' 'xcb-util-wm' 'libxcb' 'appmenu-glib-translator' 'git' 'glib2-devel' 'json-glib')
+makedepends=('meson' 'vala' 'gobject-introspection' 'glib2-devel' 'git')
 
 _pkgbase=vala-panel-appmenu
 pkgbase=${_pkgbase}-glib-git
 pkgver=26.11.1.r82.gb9d21b9
-pkgrel=1
+pkgrel=2
 pkgdesc="AppMenu (Global Menu) plugin - GLib common library"
 replaces=('vala-panel-appmenu-common-git')
+depends=('xcb-util-wm' 'libxcb' 'appmenu-glib-translator' 'json-glib' 'glib2')
 url="https://gitlab.com/vala-panel-project/vala-panel-appmenu"
 arch=('i686' 'x86_64')
 license=('LGPL3')
