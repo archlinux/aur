@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=pclink
 _app_id=xyz.bytedz.PCLink
-pkgver=5.1.0
+pkgver=5.2.0
 pkgrel=1
 _fc_ver=0.2.0
 pkgdesc="Desktop app for secure remote PC control and management"
@@ -72,7 +72,7 @@ optdepends=(
 )
 source=("PCLink-$pkgver.tar.gz::https://github.com/BYTEDz/PCLink/archive/refs/tags/v$pkgver.tar.gz"
         "FerrumCast-${_fc_ver}.tar.gz::https://github.com/BYTEDz/FerrumCast/archive/refs/tags/v${_fc_ver}.tar.gz")
-sha256sums=('855652b9133456e6a49bd8ba801dc366eb0a28b10bc465f83e9880ccb7af467c'
+sha256sums=('18f5ca990d02a1c13ddfe81bd2fb8fc4a48c64fdaf75dad0e268c67a76fdea88'
             '3b58bc84b95f1491eefb24f9e1ada197bc5fb6fb3c4579de3f4417a94f1f7cae')
 
 prepare() {
