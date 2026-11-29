@@ -3,7 +3,7 @@
 
 pkgname=agentsroom-bin
 _pkgname=agentsroom
-pkgver=1.298.0
+pkgver=1.299.0
 pkgrel=1
 pkgdesc="Visual command center to run and coordinate multiple AI coding agents"
 arch=('x86_64' 'aarch64')
@@ -21,8 +21,8 @@ conflicts=("${_pkgname}")
 options=('!strip' '!debug' '!emptydirs')
 source_x86_64=("${pkgname}-${pkgver}-x86_64.deb::${url}/downloads/desktop_${pkgver}_amd64.deb")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.deb::${url}/downloads/desktop_${pkgver}_arm64.deb")
-sha512sums_x86_64=('58858268298ac0df16303985980e5ea9fe57c20b45cd7fd70eaa99d56a5cd976b84e7a853eb65a727a5a70bafa186cedb446cf96f7d0e6bbcf4c1ac18fe0a854')
-sha512sums_aarch64=('d121db721bd4aaa5da104bda3739bb3118a16f71aad5ca65ebc71015622ef77ba4f6b2b6caa8a8507d88ceaf5882e1956c044153ebd0eb4b54133d752859aa07')
+sha512sums_x86_64=('b6774485efb8eb467aab47eaedd36ce8a750923ca64e550ef467b8182cf497f313a9c0a1c6aba5713d00b0ed8dedd59bd4fba4935bb0787a27d84164f844d7ea')
+sha512sums_aarch64=('cdb217cde7a7d7d70b3b65a8aacd8ee9be72c928c40bebb965f242863989cef6decc5bc439f259dbfc636cf15627289d15c2537030f0c0871d12592c877a29bf')
 # makepkg would only unwrap the outer `ar` archive; we unpack data.tar ourselves.
 noextract=("${pkgname}-${pkgver}-x86_64.deb" "${pkgname}-${pkgver}-aarch64.deb")
 install="${pkgname}.install"
