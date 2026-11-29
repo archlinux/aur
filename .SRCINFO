@@ -1,6 +1,6 @@
 pkgbase = youtube-dl-nightly
 	pkgdesc = A command-line program to download videos from YouTube.com and a few more sites
-	pkgver = 2026.11.06
+	pkgver = 2026.11.29
 	pkgrel = 1
 	url = https://github.com/ytdl-org/ytdl-nightly
 	arch = any
@@ -20,7 +20,7 @@ pkgbase = youtube-dl-nightly
 	optdepends = aria2: alternative parallel downloader
 	provides = youtube-dl
 	conflicts = youtube-dl
-	source = https://github.com/ytdl-org/ytdl-nightly/releases/download/2026.11.06/youtube-dl-2026.11.06.tar.gz
-	sha256sums = cf13d31ab278f71bbb0fc41520033341206fe5812663f067b91a19fef82d370b
+	source = https://github.com/ytdl-org/ytdl-nightly/releases/download/2026.11.29/youtube-dl-2026.11.29.tar.gz
+	sha256sums = 04dfaf4595407454e100a59b8a99844168008691d86fdd302572664fdfca5b0e
 
 pkgname = youtube-dl-nightly

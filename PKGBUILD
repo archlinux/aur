@@ -1,7 +1,7 @@
 # Maintainer: tarball <bootlctl@gmail.com>
 
 pkgname=youtube-dl-nightly
-pkgver=2026.11.06
+pkgver=2026.11.29
 pkgrel=1
 pkgdesc='A command-line program to download videos from YouTube.com and a few more sites'
 arch=('any')
@@ -20,7 +20,7 @@ optdepends=('ffmpeg: for video post-processing'
             'python-zstandard: support for zstd HTTP compression'
             'aria2: alternative parallel downloader')
 source=("$url/releases/download/$pkgver/youtube-dl-$pkgver.tar.gz")
-sha256sums=('cf13d31ab278f71bbb0fc41520033341206fe5812663f067b91a19fef82d370b')
+sha256sums=('04dfaf4595407454e100a59b8a99844168008691d86fdd302572664fdfca5b0e')
 
 prepare() {
   cd youtube-dl
