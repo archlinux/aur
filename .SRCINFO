@@ -1,0 +1,24 @@
+pkgbase = o-pi-remote-worker-git
+	pkgdesc = Remote worker for o-pi
+	pkgver = r782.g6c9b5acf
+	pkgrel = 1
+	url = https://github.com/Orion-zhen/o-pi
+	arch = x86_64
+	license = AGPL-3.0-only
+	makedepends = bun>=1.4.0
+	depends = bash
+	depends = git
+	depends = glibc
+	depends = gcc-libs
+	depends = icu
+	optdepends = o-pi: o-pi TUI
+	optdepends = o-pi-web: o-pi WebUI
+	optdepends = o-pi-desktop: o-pi Desktop App
+	provides = o-pi-remote-worker
+	conflicts = o-pi-remote-worker
+	options = !strip
+	options = !debug
+	source = o-pi::git+https://github.com/Orion-zhen/o-pi.git
+	sha256sums = SKIP
+
+pkgname = o-pi-remote-worker-git
