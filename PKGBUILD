@@ -2,7 +2,7 @@
 #repo copy of the aur pkg. same name as the aur one, cuz plain `pigment` is someone elses app
 pkgname=pigment-launcher
 _srcname=Pigment
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 pkgdesc="Roblox launcher and manager for Linux (drives the Sober runtime)"
 #sober dropped arm in sept 2026, so x86_64 is the only arch that can actually run roblox
@@ -18,7 +18,7 @@ optdepends=('flatpak: required to install and run the Sober runtime'
 options=('!lto')
 install=pigment-launcher.install
 source=("$pkgname-$pkgver.tar.gz::https://github.com/SpeeNotPee/Pigment/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('30830e6f80758c8a6b9953b444db05b5e840d7244ce5c33943f33399f0ed320a')
+sha256sums=('0f4145da8b6a1b8fce12d0437833667f1b1d72dae1c3d045350d599790c6a93e')
 
 prepare() {
   cd "$_srcname-$pkgver"
