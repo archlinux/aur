@@ -1,7 +1,7 @@
 # Maintainer: André Koch-Kramer <koch-kramer@web.de>
 
 pkgname=instaloader
-pkgver=4.16
+pkgver=4.16.1
 pkgrel=1
 pkgdesc="Command line tool to download pictures, videos and metadata from Instagram"
 arch=('any')
@@ -23,7 +23,7 @@ optdepends=(
 )
 options=('!emptydirs')
 source=($pkgname-$pkgver.tar.gz::https://codeload.github.com/instaloader/instaloader/tar.gz/v$pkgver)
-sha512sums=('15549904b4c59622ce322c0b51f3aa692664a890fe807e1eaa153a968dc93478a62d65ffa5b976b100b306e66c5faeffe5856c1e1269005063c5a44210706654')
+sha512sums=('00c461d495bc597ec79c010603d2930f7e1b774259e1466dabfed646d3ef09c2cfc33d596252ee8168140e1465927a6bd4679ff8a1b977b177bc347a3caaf399')
 
 build() {
 	cd "$srcdir/$pkgname-$pkgver"
