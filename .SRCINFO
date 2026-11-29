@@ -1,11 +1,9 @@
 pkgbase = froststrap-git
 	pkgdesc = A fork of Fishstrap/Bloxstrap, focused on performance and customization
-	pkgver = 2.0.8.r0.g06f7a389
+	pkgver = 2.0.9.beta.3.r13.g1a0fe2fc
 	pkgrel = 1
 	url = https://github.com/Froststrap/Froststrap
 	arch = x86_64
-	license = AGPL-3.0-or-later
-	license = MIT
 	license = MPL-2.0
 	makedepends = dotnet-sdk-10.0
 	makedepends = git
