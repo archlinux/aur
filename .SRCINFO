@@ -1,6 +1,6 @@
 pkgbase = pitwall-bin
 	pkgdesc = A desktop terminal for running several coding agents at once, with a sidebar that shows what each one is doing right now
-	pkgver = 0.3.18
+	pkgver = 0.3.19
 	pkgrel = 1
 	url = https://github.com/quanticstudios/pitwall
 	arch = x86_64
@@ -17,11 +17,11 @@ pkgbase = pitwall-bin
 	provides = pitwall
 	conflicts = pitwall
 	options = !strip
-	source = README-0.3.18.md::https://raw.githubusercontent.com/quanticstudios/pitwall/v0.3.18/README.md
+	source = README-0.3.19.md::https://raw.githubusercontent.com/quanticstudios/pitwall/v0.3.19/README.md
 	sha256sums = 6bb8e506b9d2a1d2b61184c01dfb13a55b7d08654ff28654eadf9857ca60bfe0
-	source_x86_64 = pitwall-x86_64-0.3.18.tgz::https://github.com/quanticstudios/pitwall/releases/download/v0.3.18/pitwall_linux_amd64.tar.gz
-	sha256sums_x86_64 = 0f8dfe90a9c90d6c260c1185ba25bceb06073fcc5d6685f2fd09626b5ebaa4ff
-	source_aarch64 = pitwall-aarch64-0.3.18.tgz::https://github.com/quanticstudios/pitwall/releases/download/v0.3.18/pitwall_linux_arm64.tar.gz
-	sha256sums_aarch64 = 0ce322ae1736b67a359be9dfa66f2d5179f57ee0986016b74b017ff7edec41de
+	source_x86_64 = pitwall-x86_64-0.3.19.tgz::https://github.com/quanticstudios/pitwall/releases/download/v0.3.19/pitwall_linux_amd64.tar.gz
+	sha256sums_x86_64 = 3053683f1ff5a1f515d3259831b8750e10e5264a7e37c7b41f8c61235f4f7909
+	source_aarch64 = pitwall-aarch64-0.3.19.tgz::https://github.com/quanticstudios/pitwall/releases/download/v0.3.19/pitwall_linux_arm64.tar.gz
+	sha256sums_aarch64 = 2d6852bf6c5ad01805fec28883161f2a177f9d75ce9a6dd5ce7ad5572c53ab79
 
 pkgname = pitwall-bin
