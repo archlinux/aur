@@ -1,6 +1,6 @@
 pkgbase = appimage-manager-plasma
 	pkgdesc = A lightweight KDE Plasma utility for installing, managing, and removing AppImage files
-	pkgver = 2.3.1
+	pkgver = 2.3.2
 	pkgrel = 1
 	url = https://github.com/strandzen/AppImage-Manager
 	arch = x86_64
@@ -31,7 +31,7 @@ pkgbase = appimage-manager-plasma
 	optdepends = libcanberra: completion sound notifications
 	provides = appimagemanager
 	conflicts = appimage-manager-plasma-git
-	source = appimage-manager-plasma-2.3.1.tar.gz::https://github.com/strandzen/AppImage-Manager/archive/refs/tags/v2.3.1.tar.gz
-	sha256sums = cc0c1098164b86773298d592577d3737b18d638cd04da36c147cfcc0660f3654
+	source = appimage-manager-plasma-2.3.2.tar.gz::https://github.com/strandzen/AppImage-Manager/archive/refs/tags/v2.3.2.tar.gz
+	sha256sums = 7a352680002a1ad3bdfb5121c66eee83bea124f88549e7190880a1c7c23c4b6f
 
 pkgname = appimage-manager-plasma

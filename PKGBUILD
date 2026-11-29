@@ -4,7 +4,7 @@
 # packaging/appimage-manager-plasma-git/PKGBUILD. On a new release, update pkgver and the
 # checksum (updpkgsums) once the tag is pushed, then regenerate .SRCINFO.
 pkgname=appimage-manager-plasma
-pkgver=2.3.1
+pkgver=2.3.2
 pkgrel=1
 pkgdesc="A lightweight KDE Plasma utility for installing, managing, and removing AppImage files"
 arch=('x86_64' 'aarch64')
@@ -42,7 +42,7 @@ optdepends=(
 provides=('appimagemanager')
 conflicts=('appimage-manager-plasma-git')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/strandzen/AppImage-Manager/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('cc0c1098164b86773298d592577d3737b18d638cd04da36c147cfcc0660f3654')
+sha256sums=('7a352680002a1ad3bdfb5121c66eee83bea124f88549e7190880a1c7c23c4b6f')
 
 build() {
     cmake \
