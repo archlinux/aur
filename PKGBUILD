@@ -1,6 +1,6 @@
 # Maintainer: Álvaro Castillo <sincorchetes@gmail.com>
 pkgname=delta-backup
-pkgver=0.5.2
+pkgver=0.5.3
 pkgrel=1
 pkgdesc='Time travel for your files in GNOME, with BorgBackup'
 arch=(any)
@@ -16,7 +16,7 @@ optdepends=(
   'gst-plugins-good: the preview of a video or audio'
 )
 source=("delta-$pkgver.tar.gz::https://github.com/sincorchetes/delta/archive/v$pkgver.tar.gz")
-sha256sums=('3f0ae5e45f7e48be6d1954f59e1d4bf52f33c6089c63d895c527d3f3b267c9f1')
+sha256sums=('f5b85d0a696e123b5172afaa234e1dfff8022840b7a709b103b8b313cd150afd')
 
 build() {
   arch-meson "delta-$pkgver" build
