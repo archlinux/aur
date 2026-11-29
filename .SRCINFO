@@ -1,6 +1,6 @@
 pkgbase = ziggity
 	pkgdesc = ⚡️ Ziggity an ultra fast, keyboard driven terminal UI for Git, written in Zig.
-	pkgver = 0.67.0
+	pkgver = 0.70.0
 	pkgrel = 1
 	url = https://github.com/simoarpe/ziggity
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = ziggity
 	depends = git
 	provides = ziggity
 	options = !strip
-	source_x86_64 = ziggity-x86_64-0.67.0.tgz::https://github.com/simoarpe/ziggity/archive/v0.67.0.tar.gz
-	sha256sums_x86_64 = a9545821acb1137a912f5d21e8fa792d33cf6e36f4ed5235ca7c7e2f6c20a4c8
+	source_x86_64 = ziggity-x86_64-0.70.0.tgz::https://github.com/simoarpe/ziggity/archive/v0.70.0.tar.gz
+	sha256sums_x86_64 = 509301b89d30620bf6f85f979897747b2c1f38e6ec551baf9de895772b4c2bc8
 
 pkgname = ziggity
