@@ -1,6 +1,6 @@
 pkgbase = regina-app-bin
 	pkgdesc = Regina desktop terminal and coding-agent workspace (herdr-app, prebuilt binary)
-	pkgver = 0.1.25
+	pkgver = 0.1.26
 	pkgrel = 1
 	url = https://github.com/patcito/regina
 	arch = x86_64
@@ -19,10 +19,10 @@ pkgbase = regina-app-bin
 	provides = herdr-app
 	conflicts = regina-app
 	conflicts = herdr-app
-	noextract = regina-app-0.1.25-1-x86_64.pkg.tar.zst
+	noextract = regina-app-0.1.26-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = https://github.com/patcito/regina/releases/download/v0.1.25/regina-app-0.1.25-1-x86_64.pkg.tar.zst
-	sha256sums = 73fc50c68a799568643b681a40f11d4eb5f1086acd88b5771a23b1480abcf0d5
+	source = https://github.com/patcito/regina/releases/download/v0.1.26/regina-app-0.1.26-1-x86_64.pkg.tar.zst
+	sha256sums = 1d53a6d5dc800b425144270a1b5575f2882f35b583e2e6b9e1b63c4e72bbca26
 
 pkgname = regina-app-bin

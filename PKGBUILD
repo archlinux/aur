@@ -1,6 +1,6 @@
 # Maintainer: patcito
 pkgname=regina-app-bin
-pkgver=0.1.25
+pkgver=0.1.26
 pkgrel=1
 pkgdesc="Regina desktop terminal and coding-agent workspace (herdr-app, prebuilt binary)"
 arch=('x86_64')
@@ -25,8 +25,8 @@ provides=('regina-app' 'herdr-app')
 conflicts=('regina-app' 'herdr-app')
 
 _asset="regina-app-${pkgver}-1-x86_64.pkg.tar.zst"
-source=("https://github.com/patcito/regina/releases/download/v0.1.25/${_asset}")
-sha256sums=('73fc50c68a799568643b681a40f11d4eb5f1086acd88b5771a23b1480abcf0d5')
+source=("https://github.com/patcito/regina/releases/download/v0.1.26/${_asset}")
+sha256sums=('1d53a6d5dc800b425144270a1b5575f2882f35b583e2e6b9e1b63c4e72bbca26')
 noextract=("${_asset}")
 
 package() {
