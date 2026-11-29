@@ -2,7 +2,7 @@
 
 _pkgname=lapower
 pkgname=${_pkgname}-bin
-pkgver="0.3.0"
+pkgver="0.3.2"
 pkgrel="1"
 pkgdesc="Desktop companion for WITRN USB power meters and POWER-Z KM003C/KM002C (upstream release deb)"
 # Upstream ships a Linux release for x64 only.
@@ -25,9 +25,9 @@ noextract=("${_deb}")
 source=("${_deb}::${url}/releases/download/v${pkgver}/laPower_${pkgver}_linux-x64.deb"
         "${_pkgname}-${pkgver}-COPYRIGHT::https://raw.githubusercontent.com/KHWLGH/laPower/v${pkgver}/COPYRIGHT"
         "${_pkgname}-${pkgver}-README.md::https://raw.githubusercontent.com/KHWLGH/laPower/v${pkgver}/README.md")
-sha256sums=('60ff7c9fbbe21ec8bbd9afd38ced56d7edbc5b9eb737fbef585b3cea7a18c853'
+sha256sums=('24cd049f434bf9f49f399f9b83c238efa4022ba787f99f53f355aa26f2db84cb'
             '5a799621774bb4766eeb9e1f16c320faa9981774cc25c4e362a8aa628a981a56'
-            'a9e4535a093ce0e13c00f9c393d8a4f6ea2139ae98964de1dfda582995569c53')
+            '64a5d174f14f95c2dc74c029eea87707afbb45f630c0558b8b9ef04f3e0270a4')
 
 prepare() {
     mkdir -p "${srcdir}/deb"
