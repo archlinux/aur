@@ -3,7 +3,6 @@ pkgbase = openmw-physics-git
 	pkgver = 0.51.0.r37915.gca83967300
 	pkgrel = 1
 	url = https://github.com/lukerb52/openmw
-	arch = i686
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0-or-later

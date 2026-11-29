@@ -4,7 +4,7 @@ pkgname=openmw-physics-git
 pkgver=0.51.0.r37915.gca83967300
 pkgrel=1
 pkgdesc="OpenMW 0.51 with cloth and character physics"
-arch=('i686' 'x86_64' 'aarch64')
+arch=('x86_64' 'aarch64')
 url="https://github.com/lukerb52/openmw"
 license=('GPL-3.0-or-later' 'MIT' 'custom')
 depends=('openal' 'openscenegraph' 'mygui' 'bullet-dp' 'qt6-base' 'qt6-svg' 'qt6-tools' 'qt6-declarative' 'ffmpeg' 'sdl2' 'unshield' 'libxt' 'boost-libs' 'luajit' 'recastnavigation' 'yaml-cpp' 'sqlite')
@@ -23,22 +23,25 @@ pkgver() {
 }
 
 build() {
-
   cmake \
-        -B _build \
-        -S "${srcdir}/openmw-physics"  \
-        -D CMAKE_INSTALL_PREFIX=/usr \
-        -D CMAKE_BUILD_TYPE=RelWithDebInfo \
-        -D OPENMW_USE_SYSTEM_RECASTNAVIGATION=ON \
-        -D OPENMW_USE_SYSTEM_MYGUI=ON \
-        -D OPENMW_LTO_BUILD=ON \
-        -D LICDIR=/usr/share/licenses/${pkgname}
-  make -C _build
+    -B _build \
+    -S "${srcdir}/openmw-physics" \
+    -D CMAKE_INSTALL_PREFIX=/usr \
+    -D CMAKE_BUILD_TYPE=RelWithDebInfo \
+    -D OPENMW_USE_SYSTEM_RECASTNAVIGATION=ON \
+    -D OPENMW_USE_SYSTEM_MYGUI=ON \
+    -D OPENMW_LTO_BUILD=OFF \
+    -D LICDIR=/usr/share/licenses/${pkgname}
+
+  cmake --build _build --parallel
 }
 
 package() {
-  make DESTDIR="$pkgdir" -C _build install
-  install -Dm 644 "openmw-physics/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
+  DESTDIR="$pkgdir" cmake --install _build
+
+  install -Dm644 \
+    "${srcdir}/openmw-physics/LICENSE" \
+    "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
 
 # vim:set ts=2 sw=2 et:
