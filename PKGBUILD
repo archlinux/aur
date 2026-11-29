@@ -3,7 +3,7 @@
 
 _pkgname=weechat-notify-send
 pkgname="$_pkgname-git"
-pkgver=0.11.r1.gfb3d8d0
+pkgver=0.11.r8.g94a7d6a
 pkgrel=1
 pkgdesc="A WeeChat script that sends highlight and message notifications through notify-send"
 url="https://github.com/s3rvac/weechat-notify-send"
