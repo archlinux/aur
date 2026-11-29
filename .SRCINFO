@@ -1,6 +1,6 @@
 pkgbase = laccy
 	pkgdesc = Lightweight, keyboard-first clipboard manager for Wayland
-	pkgver = 0.1.6
+	pkgver = 0.1.8
 	pkgrel = 1
 	url = https://github.com/mlkonrad/laccy
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = laccy
 	depends = glibc
 	options = !lto
 	options = !debug
-	source = laccy-0.1.6.tar.gz::https://github.com/mlkonrad/laccy/archive/v0.1.6.tar.gz
-	sha256sums = 63329aa47ae3ee8a21c900391c7223c0756efecd1c0e50fc0c25464549dde330
+	source = laccy-0.1.8.tar.gz::https://github.com/mlkonrad/laccy/archive/v0.1.8.tar.gz
+	sha256sums = ab174324397cf4a4d77c6a67952830e199349466d37843c9fcfb52f6ffdec5e8
 
 pkgname = laccy
