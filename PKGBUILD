@@ -1,6 +1,6 @@
 # Maintainer: 12tae12 <https://aur.archlinux.org/account/12tae12>
 pkgname=cadoodle-bin
-pkgver=1.9.010
+pkgver=1.9.015
 pkgrel=1
 pkgdesc="Simple drag-and-drop CAD tool, local TinkerCAD alternative (AppImage)"
 arch=('x86_64')
@@ -13,10 +13,10 @@ conflicts=('cadoodle')
 
 source=(
     "cadoodle-${pkgver}.AppImage::https://github.com/CommonWealthRobotics/CaDoodle/releases/download/${pkgver}/CaDoodle-Linux-${CARCH}.AppImage"
-    "cadoodle.png::https://github.com/CommonWealthRobotics/CaDoodle/blob/main/SourceIcon.png?raw=true"
+    "cadoodle.png::https://raw.githubusercontent.com/CommonWealthRobotics/CaDoodle/main/SourceIcon.png"
 )
 sha256sums=(
-    '33f7520cd94cb9b1984e9864615f86ffff8626df639e6716b7f0fc9a6d8678c3'
+    '86ebbe22b964acf741ae9495ea70f1069a9c41f6d0857e2d65948880adc0385b'
     '0cbecec683a9c1dbd609e6468e47a3f2e67c5825e514afe30976a111cd212348'
 )
 

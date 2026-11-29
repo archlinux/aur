@@ -1,6 +1,6 @@
 pkgbase = cadoodle-bin
 	pkgdesc = Simple drag-and-drop CAD tool, local TinkerCAD alternative (AppImage)
-	pkgver = 1.9.010
+	pkgver = 1.9.015
 	pkgrel = 1
 	url = https://cadoodlecad.com
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = cadoodle-bin
 	conflicts = cadoodle
 	options = !strip
 	options = !debug
-	source = cadoodle-1.9.010.AppImage::https://github.com/CommonWealthRobotics/CaDoodle/releases/download/1.9.010/CaDoodle-Linux-x86_64.AppImage
-	source = cadoodle.png::https://github.com/CommonWealthRobotics/CaDoodle/blob/main/SourceIcon.png?raw=true
-	sha256sums = 33f7520cd94cb9b1984e9864615f86ffff8626df639e6716b7f0fc9a6d8678c3
+	source = cadoodle-1.9.015.AppImage::https://github.com/CommonWealthRobotics/CaDoodle/releases/download/1.9.015/CaDoodle-Linux-x86_64.AppImage
+	source = cadoodle.png::https://raw.githubusercontent.com/CommonWealthRobotics/CaDoodle/main/SourceIcon.png
+	sha256sums = 86ebbe22b964acf741ae9495ea70f1069a9c41f6d0857e2d65948880adc0385b
 	sha256sums = 0cbecec683a9c1dbd609e6468e47a3f2e67c5825e514afe30976a111cd212348
 
 pkgname = cadoodle-bin
