@@ -1,0 +1,4 @@
+src/
+pkg/
+paru-wrapper/
+*.pkg.tar.*
