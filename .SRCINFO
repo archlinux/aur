@@ -1,13 +1,14 @@
 pkgbase = quiet-md
 	pkgdesc = 本地优先的富文本笔记，GPUI 绘制，兼容飞书 DocxXML，可直接编辑 Markdown 文件
 	pkgver = 0.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://quiet.md
 	arch = x86_64
 	license = MIT
 	makedepends = rust
 	makedepends = pkgconf
 	makedepends = freetype2
+	depends = fontconfig
 	depends = hicolor-icon-theme
 	depends = libxcb
 	depends = libxkbcommon

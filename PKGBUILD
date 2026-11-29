@@ -2,12 +2,13 @@
 
 pkgname=quiet-md
 pkgver=0.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc='本地优先的富文本笔记，GPUI 绘制，兼容飞书 DocxXML，可直接编辑 Markdown 文件'
 arch=('x86_64')
 url='https://quiet.md'
 license=('MIT')
 depends=(
+  'fontconfig'
   'hicolor-icon-theme'
   'libxcb'
   'libxkbcommon'
