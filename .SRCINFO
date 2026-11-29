@@ -1,0 +1,13 @@
+pkgbase = fraypad-bin
+	pkgdesc = High-performance virtual control software for Linux
+	pkgver = 0.6.2
+	pkgrel = 1
+	url = https://github.com/fraypad-hq/fraypad
+	arch = x86_64
+	license = Apache-2.0
+	provides = fraypad
+	conflicts = fraypad
+	source = fraypad-0.6.2.tar.gz::https://github.com/fraypad-hq/fraypad/releases/download/v0.6.2/fraypad-linux-x86_64.tar.gz
+	sha256sums = b7530f486066e5a68bd928ef63df2c0c4248b0ad7083e7364fd3779651f31424
+
+pkgname = fraypad-bin
