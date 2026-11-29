@@ -37,6 +37,41 @@ work at all), generates the calibration, and restarts `fprintd`. Then:
 This is a **press** sensor, not a swipe: press the whole oval firmly, hold a
 moment, lift off, and vary the angle between presses.
 
+## Installing on Omarchy (and other distros that ship their own libfprint)
+
+Omarchy's `omarchy` repo ships its own `libfprint-git`, which also provides
+`libfprint-2.so=2-64` and conflicts with `libfprint`. **This driver needs the
+TOD build instead: `libfprint-tod-git`.** The two cannot coexist — both install
+the same `/usr/lib/libfprint-2.so.2` — so installing this package automatically
+replaces the distro's `libfprint-git` with `libfprint-tod-git`, and this
+package's dependency on `libfprint-tod-git` holds that swap in place.
+
+The trap is what happens *later*: a refresh of the `fprint` group, a partial
+upgrade, or a rebuild of the distro package can pull Omarchy's `libfprint-git`
+back in and silently swap the TOD build out. The reader then vanishes
+(`fprintd-list "$USER"` reports no devices) even though
+`libfprint-2-tod1-synaptics009a` is still installed — the plugin simply has no
+TOD libfprint to load into. This is the issue hit while validating the package
+on Omarchy 7.2.15.
+
+After any upgrade that touches fingerprinting, check that the TOD build is the
+one installed:
+
+    pacman -Q libfprint-tod-git      # must list it
+    pacman -Q libfprint-git          # must say "not found"
+
+If `libfprint-git` crept back, reinstall the TOD stack:
+
+    sudo pacman -S libfprint-tod-git
+    sudo pacman -S libfprint-2-tod1-synaptics009a
+
+...and confirm the driver actually registered (a plugin that failed to load is a
+silent failure):
+
+    journalctl -u fprintd -b | grep "Registering libfprint-2-tod1"
+
+You should see `Registering libfprint-2-tod1 driver GType (... 06cb:009a)`.
+
 ## Optional: use it for sudo and login
 
     sudo synaptics009a-pam              # add pam_fprintd to /etc/pam.d/system-auth
