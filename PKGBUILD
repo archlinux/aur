@@ -2,7 +2,7 @@
 # Contributor: slbtty <shenlebantongying@gmail.com>
 
 pkgname=goldendict-ng
-pkgver=26.11.0
+pkgver=26.11.1
 pkgrel=1
 pkgdesc='The Next Generation GoldenDict (supports Qt WebEngine & Qt6)'
 arch=('i686' 'x86_64' 'aarch64')
@@ -34,7 +34,7 @@ conflicts=('goldendict' 'goldendict-git' 'goldendict-ng-git' 'goldendict-svn' 'g
 provides=('goldendict')
 replaces=('goldendict-svn' 'goldendict-git-opt' 'goldendict-webengine-git')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/xiaoyifang/goldendict-ng/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('6aa520851b6ffd632bf391f26651b795cfab6445f7a6ecb2aaf449d116c8e41f')
+sha256sums=('e8c52d08e9676ba23775136564db597bc585b1bb0364645a661c706cf0e02f52')
 
 prepare() {
   # This flag leads to crashes around Oct 2022; remove this in future.
