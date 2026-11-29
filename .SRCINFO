@@ -1,15 +1,17 @@
 pkgbase = runawk
 	pkgdesc = AWK wrapper that provides support for modules
-	pkgver = 1.6.1
-	pkgrel = 3
+	pkgver = 1.7.0
+	pkgrel = 1
 	url = https://github.com/cheusov/runawk
 	arch = i686
 	arch = x86_64
 	license = MIT
+	makedepends = git
 	makedepends = bmake
 	makedepends = mk-configure
-	source = https://github.com/cheusov/runawk/archive/runawk-1.6.1.tar.gz
-	sha256sums = 4f0faf7ef1413aab91203a17cf84be729a23ac07337863e2c290131468376521
+	depends = bash
+	conflicts = runawk-git
+	source = runawk::git+https://github.com/cheusov/runawk.git#tag=runawk-1.7.0
+	sha256sums = SKIP
 
 pkgname = runawk
-
