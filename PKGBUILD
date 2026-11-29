@@ -1,7 +1,7 @@
 # Maintainer: lalala <lalala_233@qq.com>
 pkgname=python-comfyui-workflow-templates-core
 _name=${pkgname#python-}
-pkgver=0.3.357
+pkgver=0.3.411
 pkgrel=1
 pkgdesc="Core helpers for ComfyUI workflow templates"
 arch=('any')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('python')
 makedepends=(python-build python-installer python-wheel python-setuptools)
 source=("https://files.pythonhosted.org/packages/source/${_name:0:1}/${_name}/${_name//-/_}-${pkgver}.tar.gz")
-sha512sums=('b70670ae1a34c8571f5713f5a6ded79b6233d825d74e684f9ec93fb5d485bfabaebbe7b6c5eb67319b124489c8cbd403f328ee6e97b6b8dd4ad015efcefd10a2')
+sha512sums=('3c8774a196e7474ede1402d175f9d3bae058c08706d249ba40ef0b81f1f37d15e403dc519aa41ca46a7994f3410f04591af4d0809a37aefc1362d5d12e70905f')
 
 build() {
   cd ${_name//-/_}-${pkgver}

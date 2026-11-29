@@ -1,6 +1,6 @@
 pkgbase = python-comfyui-workflow-templates-core
 	pkgdesc = Core helpers for ComfyUI workflow templates
-	pkgver = 0.3.357
+	pkgver = 0.3.411
 	pkgrel = 1
 	url = https://github.com/Comfy-Org/workflow_templates/
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = python-comfyui-workflow-templates-core
 	makedepends = python-wheel
 	makedepends = python-setuptools
 	depends = python
-	source = https://files.pythonhosted.org/packages/source/c/comfyui-workflow-templates-core/comfyui_workflow_templates_core-0.3.357.tar.gz
-	sha512sums = b70670ae1a34c8571f5713f5a6ded79b6233d825d74e684f9ec93fb5d485bfabaebbe7b6c5eb67319b124489c8cbd403f328ee6e97b6b8dd4ad015efcefd10a2
+	source = https://files.pythonhosted.org/packages/source/c/comfyui-workflow-templates-core/comfyui_workflow_templates_core-0.3.411.tar.gz
+	sha512sums = 3c8774a196e7474ede1402d175f9d3bae058c08706d249ba40ef0b81f1f37d15e403dc519aa41ca46a7994f3410f04591af4d0809a37aefc1362d5d12e70905f
 
 pkgname = python-comfyui-workflow-templates-core
