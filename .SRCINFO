@@ -1,7 +1,7 @@
 pkgbase = rust-anything-bin
 	pkgdesc = Incrementally port applications to Rust and verify them against recorded behavior
 	pkgver = 5.0.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/erkamyaman/rust-anything
 	arch = x86_64
 	arch = aarch64

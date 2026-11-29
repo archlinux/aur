@@ -1,7 +1,7 @@
 # Maintainer: Dmitriy Geels <dmitriy dot geels at gmail dot com>
 pkgname=rust-anything-bin
 pkgver=5.0.2
-pkgrel=1
+pkgrel=2
 pkgdesc='Incrementally port applications to Rust and verify them against recorded behavior'
 arch=('x86_64' 'aarch64')
 url='https://github.com/erkamyaman/rust-anything'
@@ -36,6 +36,6 @@ sha256sums_aarch64=('07423e13728792b0cd7bc5e08adb30273f2987ff14cdae048b9dd35bfed
 package() {
   cd "$srcdir/$_asset-$CARCH-unknown-linux-gnu"
   install -Dm755 rust-anything "$pkgdir/usr/bin/rust-anything"
-  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE-MIT LICENSE-APACHE
   install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname" README.md CHANGELOG.md
 }
