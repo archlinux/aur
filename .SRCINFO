@@ -23,14 +23,15 @@ pkgbase = tracktion-waveform
 	optdepends = ladspa-plugins: LADSPA audio plugins
 	optdepends = lame: MP3 export support
 	optdepends = vst-plugins: VST audio plugins
-	optdepends = vst3-plugins: VST3 audio plugins
+	optdepends = vst3-plugins: VST3 plugins
 	provides = waveform
 	provides = tracktion-waveform=14.1.24
-	conflicts = waveform-bundle
-	conflicts = tracktion-waveform-beta
+	noextract = tracktion-waveform-14.1.24.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = tracktion-waveform-14.1.24.deb::https://downloads.tracktion.com/w14/14124/waveform14_14.1.24_amd64.deb
-	sha256sums_x86_64 = bf140e492107a568a0f86dddb73ac510c9fa5d5edb4bb1f2426415683fe61af5
+	source = tracktion-waveform-14.1.24.deb::https://downloads.tracktion.com/w14/14124/waveform14_14.1.24_amd64.deb
+	source = LICENSE
+	sha256sums = bf140e492107a568a0f86dddb73ac510c9fa5d5edb4bb1f2426415683fe61af5
+	sha256sums = 530936c2dac25a3d86c3c14ebe841ea4012cb5fc897fa8b54ce7f7ec9a61f4d9
 
 pkgname = tracktion-waveform
