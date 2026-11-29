@@ -1,20 +1,19 @@
 # Maintainer: Alex Indigo <ai at aegis dot one>
-# Rebuild and reverify the private adapter gate before changing the Qt version.
 
 pkgname=qt6-configqml
 _projname=configqml
-pkgver=0.5.5
+pkgver=0.5.6
 pkgrel=1
 pkgdesc="Layered configuration for Qt and QML"
 arch=('x86_64')
 url="https://github.com/alexindigo/configqml"
 license=('LGPL-3.0-or-later')
-depends=('qt6-base=6.12.0' 'qt6-declarative=6.12.0' 'libgcc' 'libstdc++' 'glibc')
+depends=('qt6-base>=6.12' 'qt6-declarative>=6.12' 'libgcc' 'libstdc++' 'glibc')
 makedepends=('cmake')
 provides=("qt6-configqml=${pkgver}")
 conflicts=('qt6-configqml-git')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('b30d66b2f3f3a1b6edd8cd8c6fd45e4743bf17589b82c0c8bf1996ea4b2ec550')
+sha256sums=('9138579c904652c040f049f10320e2e6c0fab6ab3ee9babde3dfba3da233d2d6')
 
 build() {
     cmake -B build -S "${srcdir}/${_projname}-${pkgver}" -G "Unix Makefiles" \
@@ -26,5 +25,15 @@ build() {
 }
 
 package() {
+    local _qtver
+    # Source metadata resolves build prerequisites; the binary must match the
+    # private ABI CMake actually selected, even after a Qt patch upgrade.
+    _qtver=$(sed -n 's/^Core=//p' build/configqml-qt-build.txt) || return 1
+    if [[ ! $_qtver =~ ^6\.[0-9]+\.[0-9]+$ ]]; then
+        printf 'Invalid ConfigQml Qt build version: %s\n' "$_qtver" >&2
+        return 1
+    fi
+    depends[0]="qt6-base=${_qtver}"
+    depends[1]="qt6-declarative=${_qtver}"
     DESTDIR="${pkgdir}" cmake --install build
 }
