@@ -1,6 +1,6 @@
 pkgbase = vitis-fs
 	pkgdesc = Semantic file system
-	pkgver = 0.33.6
+	pkgver = 0.33.7
 	pkgrel = 0
 	url = https://gitlab.com/os-18/vitis
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = vitis-fs
 	depends = amalthea-ldc2
 	depends = oxfuse-ldc2
 	depends = fuse3
-	source = vitis-0.33.6.tar.gz::https://gitlab.com/os-18/vitis/-/archive/v0.33.6/vitis-v0.33.6.tar.gz
-	sha256sums = 9e6b9c0292243c862498c58e014dbbe1f330a845a2214b064bb0ac6b7b629e4e
+	source = vitis-0.33.7.tar.gz::https://gitlab.com/os-18/vitis/-/archive/v0.33.7/vitis-v0.33.7.tar.gz
+	sha256sums = 17f2849be97c773af13a4af028e602f48b993985d5da2f219e5139caee73c43e
 
 pkgname = vitis-fs
