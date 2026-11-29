@@ -1,0 +1,17 @@
+pkgbase = kubecontext
+	pkgdesc = Interactive Kubernetes context switcher built with Charm huh (binary release)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/mrtoadie/go-kubecontext-switcher
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	provides = kubecontext
+	provides = go-kubecontext-switcher
+	conflicts = go-kubecontext-switcher
+	options = !strip
+	options = !debug
+	source = kubecontext-0.1.0::https://github.com/mrtoadie/go-kubecontext-switcher/releases/download/v0.1.0/kubecontext-linux-amd64
+	sha256sums = dde19ac9cc1c8088afd1174ea591be3171403668d001a5c6e1470c98ab8a67c2
+
+pkgname = kubecontext
