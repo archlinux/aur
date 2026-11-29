@@ -30,7 +30,8 @@ depends=(
     'fcitx5'
     'jsoncpp'
     'curl'
-    'onnxruntime-cpu'
+    # 虚拟包：onnxruntime-cpu / onnxruntime-cuda 等任一实现均可满足。
+    'onnxruntime'
     'zlib'
     'libpulse'
     'openssl'
