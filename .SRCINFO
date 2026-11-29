@@ -1,0 +1,22 @@
+pkgbase = rustzone
+	pkgdesc = Native GPUI student client for DMU LearningZone
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/qwlp/rustzone
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	makedepends = pkgconf
+	depends = fontconfig
+	depends = gcc-libs
+	depends = glibc
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = vulkan-icd-loader
+	depends = xdg-utils
+	optdepends = chromium: 1-click DMU SSO sign-in popup
+	source = rustzone-0.2.0.tar.gz::https://github.com/qwlp/rustzone/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = 315ddf5aad46d6f3889f154e3d744e4bd79b25b0bc2b7bde118899aa20736504
+
+pkgname = rustzone
