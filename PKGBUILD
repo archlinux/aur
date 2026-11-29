@@ -1,7 +1,7 @@
 # Maintainer: Matthias Schabhüttl <matthias@matthiasschabhuettl.com>
 pkgname=bentwire-git
 _pkgname=bentwire
-pkgver=0.9.0.r0.gba911d8
+pkgver=0.10.0.r0.g8657fe6
 pkgrel=1
 pkgdesc='Desktop characters (Microsoft Agent and Office Assistant formats) for Wayland (development version)'
 arch=(x86_64)
@@ -61,6 +61,7 @@ package() {
   sed 's|%h/.local/share/bentwire/systemd/|/usr/share/bentwire/clients/systemd/|' \
     clients/systemd/bentwire-failure@.service >bentwire-failure@.service
   install -Dm644 bentwire-failure@.service -t "$pkgdir/usr/lib/systemd/user/"
+  install -Dm644 docs/man/*.1 -t "$pkgdir/usr/share/man/man1/"
   install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname/"
   install -Dm644 LICENSE-MIT LICENSE-APACHE assets/fonts/LICENSE-LGPL-2.1.txt \
     -t "$pkgdir/usr/share/licenses/$pkgname/"
