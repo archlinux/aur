@@ -1,6 +1,6 @@
 # Maintainer: Greg Lamberson <greg at lamco dot io>
 pkgname=lamco-rdp-server
-pkgver=1.4.5
+pkgver=1.4.6
 pkgrel=1
 pkgdesc="Native Wayland RDP server for GNOME, KDE, Sway, and Hyprland with H.264 encoding and VA-API acceleration"
 arch=('x86_64' 'aarch64')
@@ -17,6 +17,7 @@ depends=(
     'pam'
     'fuse3'
     'libva'
+    'mesa'      # libgbm: the encoder engine maps imported GPU buffers through it
 )
 makedepends=(
     'cargo'
@@ -27,7 +28,8 @@ makedepends=(
     'pkg-config'
 )
 optdepends=(
-    'vulkan-icd-loader: GPU-accelerated GUI rendering via wgpu'
+    'vulkan-icd-loader: Vulkan Video hardware encoding, and GPU-accelerated GUI rendering'
+    'nvidia-utils: NVENC hardware encoding on NVIDIA GPUs'
     'xdg-desktop-portal-gnome: screen capture and remote input for GNOME'
     'xdg-desktop-portal-kde: screen capture and remote input for KDE Plasma'
     'xdg-desktop-portal-wlr: screen capture for Sway and wlroots compositors'
@@ -37,20 +39,11 @@ optdepends=(
 # makepkg's LTO injects -flto=auto into CFLAGS; GCC LTO bitcode in native
 # C libraries (aws-lc-sys, ring, opus) is invisible to the Rust linker.
 options=(!lto)
-backup=('etc/dbus-1/system.d/io.lamco.RdpServer.System.conf')
+backup=('etc/dbus-1/system.d/io.lamco.RdpServer.System.conf'
+        'etc/pam.d/lamco-rdp-server')
 install=lamco-rdp-server.install
-source=("$pkgname-$pkgver.tar.xz::https://github.com/lamco-admin/$pkgname/releases/download/v$pkgver/$pkgname-$pkgver.tar.xz"
-        "cros-libva-vp9-compat.patch")
-sha256sums=('bf8e481a655b0d69ad770949a31e840b0069166aa87a8f14d38221ef897aa8bd'
-            '082ac1b7126c5106641db40790d34d97b573cc4995e47a54abeff84a21ca4bd2')
-
-prepare() {
-    cd "$pkgname-$pkgver"
-    # libva 2.23+ added fields to VAEncPictureParameterBufferVP9 that the
-    # vendored cros-libva 0.0.13 does not initialize; same patch OBS and
-    # RPM Fusion carry.
-    patch -Np1 -i "$srcdir/cros-libva-vp9-compat.patch"
-}
+source=("$pkgname-$pkgver.tar.xz::https://github.com/lamco-admin/$pkgname/releases/download/v$pkgver/$pkgname-$pkgver.tar.xz")
+sha256sums=('cfd616713a2577c44e530fee3fb76ba4663bb4585e55021efd7aebc5795c6d6c')
 
 build() {
     cd "$pkgname-$pkgver"
@@ -63,7 +56,7 @@ build() {
     export CARGO_PROFILE_RELEASE_LTO=thin
     export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=4
     # Vendored tarball: dependencies already in vendor/ with .cargo/config.toml
-    cargo build --frozen --release --no-default-features --features "pam-auth,h264,vaapi,opus-libopus,gui,wayland,libei,wl-clipboard,portal-generic"
+    cargo build --frozen --release --no-default-features --features "pam-auth,h264,vaapi,nvenc,vulkan-video,opus-libopus,gui,wayland,libei,wl-clipboard,portal-generic,metrics-server"
 }
 
 check() {
@@ -71,7 +64,7 @@ check() {
     export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
     # Some tests require a Wayland session; allow failure in chroot builds
-    cargo test --frozen --no-default-features --features "pam-auth,h264,vaapi,opus-libopus,gui,wayland,libei,wl-clipboard,portal-generic" || true
+    cargo test --frozen --no-default-features --features "pam-auth,h264,vaapi,nvenc,vulkan-video,opus-libopus,gui,wayland,libei,wl-clipboard,portal-generic,metrics-server" || true
 }
 
 package() {
@@ -84,6 +77,9 @@ package() {
     # Systemd user service
     install -Dm644 packaging/systemd/app-io.lamco.rdp-server.service \
         "$pkgdir/usr/lib/systemd/user/app-io.lamco.rdp-server.service"
+    # Or start it when a client connects instead of at login
+    install -Dm644 packaging/systemd/app-io.lamco.rdp-server.socket \
+        "$pkgdir/usr/lib/systemd/user/app-io.lamco.rdp-server.socket"
 
     # D-Bus service file (session bus activation)
     install -Dm644 packaging/dbus/io.lamco.RdpServer.service \
@@ -92,6 +88,11 @@ package() {
     # D-Bus system bus policy
     install -Dm644 packaging/dbus/io.lamco.RdpServer.System.conf \
         "$pkgdir/etc/dbus-1/system.d/io.lamco.RdpServer.System.conf"
+
+    # PAM service (auth_method = "pam", the default). Without it PAM falls
+    # back to /etc/pam.d/other, which denies everyone on Arch.
+    install -Dm644 packaging/pam/lamco-rdp-server.arch \
+        "$pkgdir/etc/pam.d/lamco-rdp-server"
 
     # Polkit policy
     install -Dm644 packaging/polkit/io.lamco.RdpServer.policy \
