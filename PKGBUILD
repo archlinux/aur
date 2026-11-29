@@ -121,8 +121,8 @@
 # ————————————————————————————— PKGBUILD —————————————————————————————————
 _pkgname=chatto-desktop
 pkgname=chatto-desktop-bin
-pkgver=0.5.0
-pkgrel=4
+pkgver=0.6.0
+pkgrel=1
 pkgdesc='Team and group chat desktop application'
 arch=('x86_64' 'aarch64')
 url="https://github.com/chattocorp/chatto"
@@ -135,27 +135,27 @@ depends=('alsa-lib' 'at-spi2-core' 'cairo' 'dbus' 'expat' 'glib2' 'glibc' 'gtk3'
          'systemd-libs' 'vulkan-icd-loader')
 options=('!strip' '!debug')
 source=("${_pkgname}.desktop")
-install=chatto-desktop.install
 source_x86_64=("https://github.com/chattocorp/chatto/releases/download/v${pkgver}/${_pkgname}_${pkgver}_Linux_X64.tar.gz")
 source_aarch64=("https://github.com/chattocorp/chatto/releases/download/v${pkgver}/${_pkgname}_${pkgver}_Linux_ARM64.tar.gz")
 sha256sums=('1cf89029fc7da60e0e1b5d1d9b2af120a65baf904e7d4509282d16e18a8d8b7e')
-sha256sums_x86_64=('40d01de1a3f6a230f69f6369ddb3bf03734ee9eb6547c26b4ee1163325ecebc4')
-sha256sums_aarch64=('a1aaeb591ef6c3b29b9454b2b2f09cb0d72fdc88249e688f9124888361fc92ba')
+sha256sums_x86_64=('8a84c9b511b205890d4f30f0e66f4785c8e5b70431ddfb9cd558d30a22e1928f')
+sha256sums_aarch64=('6907e45c1d4e3b201a8b58b578e2af8c50ddb6e3e5988b9aa02f17e84053b2c4')
 
 package() {
     #---------------- /OPT (app incl. libffmpeg.so, libvk_swiftshader.so and resources/build/icons)
+    cd "${srcdir}/${_pkgname}"
     install -dm755 "${pkgdir}/opt/${_pkgname}"
-    cp -r --preserve=timestamps ${_pkgname} "${pkgdir}/opt/${_pkgname}"
+    cp -r --preserve=timestamps . "${pkgdir}/opt/${_pkgname}"
     # use the system Vulkan loader (vulkan-icd-loader)
     [[ -f "${pkgdir}/opt/${_pkgname}/libvulkan.so.1" ]] && rm "${pkgdir}/opt/${_pkgname}/libvulkan.so.1"
 
     #---------------- LICENSES
     install -Dm644 -t "${pkgdir}/usr/share/licenses/${pkgname}/" \
-	 "${_pkgname}/resources/LICENSES/"* "${_pkgname}/LICENSES.chromium.html"
-    install -Dm644 "${_pkgname}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/electron_license.txt"
+	 resources/LICENSES/* LICENSES.chromium.html
+    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/electron_license.txt"
 
     #---------------- ICONS
-    local _icons="${_pkgname}/resources/build/icons" _hicolor="${pkgdir}/usr/share/icons/hicolor"
+    local _icons="resources/build/icons" _hicolor="${pkgdir}/usr/share/icons/hicolor"
     install -Dm644 "${_icons}/favicon.png"            "${_hicolor}/32x32/apps/${_pkgname}.png"
     install -Dm644 "${_icons}/notification-badge.png" "${_hicolor}/96x96/apps/${_pkgname}.png"
     install -Dm644 "${_icons}/apple-touch-icon.png"   "${_hicolor}/180x180/apps/${_pkgname}.png"
@@ -165,5 +165,5 @@ package() {
     #---------------- DESKTOP + LAUNCHER
     install -Dm644 "${srcdir}/${_pkgname}.desktop" -t "${pkgdir}/usr/share/applications/"
     install -dm755 "${pkgdir}/usr/bin"
-    ln -s "/opt/${_pkgname}/${_pkgname}/${_pkgname}" "${pkgdir}/usr/bin/${_pkgname}"
+    ln -s "/opt/${_pkgname}/${_pkgname}" "${pkgdir}/usr/bin/${_pkgname}"
 }
