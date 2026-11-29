@@ -1,7 +1,7 @@
 pkgbase='novelwriter'
 pkgname=('novelwriter')
 _module='novelWriter'
-pkgver='26.2.2'
+pkgver='26.2.3'
 pkgrel=1
 pkgdesc="A markdown-like document editor for writing novels"
 url="https://novelwriter.io"
@@ -10,7 +10,7 @@ makedepends=('python-setuptools' 'python-build' 'python-installer' 'python-wheel
 license=('GPL')
 arch=('any')
 source=("https://github.com/vkbo/$_module/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('2cbb002a82b944de241675c17868c8d02f42b81ccd4b33074a6f883bfa7c6ed5')
+sha256sums=('89573284133bd5d27ce99f65d39265545ba1577e0cc7e68a6004378046c64f10')
 
 build() {
     cd "${srcdir}/${_module}-${pkgver}"

@@ -1,6 +1,6 @@
 pkgbase = novelwriter
 	pkgdesc = A markdown-like document editor for writing novels
-	pkgver = 26.2.2
+	pkgver = 26.2.3
 	pkgrel = 1
 	url = https://novelwriter.io
 	arch = any
@@ -16,8 +16,8 @@ pkgbase = novelwriter
 	depends = python-pyqt6-webengine
 	depends = qt6-svg
 	depends = nuspell
-	source = https://github.com/vkbo/novelWriter/archive/refs/tags/v26.2.2.tar.gz
-	sha256sums = 2cbb002a82b944de241675c17868c8d02f42b81ccd4b33074a6f883bfa7c6ed5
+	source = https://github.com/vkbo/novelWriter/archive/refs/tags/v26.2.3.tar.gz
+	sha256sums = 89573284133bd5d27ce99f65d39265545ba1577e0cc7e68a6004378046c64f10
 
 pkgname = novelwriter
 	depends = python
