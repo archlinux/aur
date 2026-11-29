@@ -2,7 +2,7 @@
 # Contributor: Franco Tortoriello
 
 pkgname=dosbox-x-sdl2-git
-pkgver=2026.10.01.r9.gd69c0b309
+pkgver=2026.10.01.r505.g609704ee7
 pkgrel=1
 epoch=3
 pkgdesc="x86 emulator with builtin DOS, with patches with more features - sdl2 git version"
