@@ -1,7 +1,7 @@
 # Maintainer: Matthias Schabhüttl <matthias@matthiasschabhuettl.com>
 pkgname=bentwire-bin
 _pkgname=bentwire
-pkgver=0.9.0
+pkgver=0.10.0
 pkgrel=1
 pkgdesc='Desktop characters (Microsoft Agent and Office Assistant formats) for Wayland (release binaries)'
 arch=(x86_64)
@@ -13,7 +13,7 @@ provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname")
 options=(!debug)
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('9b62269508597380d6a4b7084da88706a7fd50ee40b6b7c69bd9b1463798b023')
+sha256sums_x86_64=('97fabeb658092a13eecee9b66da3115fdbc1b044ef5080088e42f53ef5ae3150')
 
 package() {
   cd "$_pkgname-$pkgver-$CARCH-unknown-linux-gnu"
@@ -30,6 +30,7 @@ package() {
   sed 's|%h/.local/share/bentwire/systemd/|/usr/share/bentwire/clients/systemd/|' \
     clients/systemd/bentwire-failure@.service >bentwire-failure@.service
   install -Dm644 bentwire-failure@.service -t "$pkgdir/usr/lib/systemd/user/"
+  install -Dm644 man/*.1 -t "$pkgdir/usr/share/man/man1/"
   install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname/"
   install -Dm644 LICENSE-MIT LICENSE-APACHE fonts/LICENSE-LGPL-2.1.txt \
     -t "$pkgdir/usr/share/licenses/$pkgname/"
