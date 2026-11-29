@@ -1,8 +1,8 @@
 # Maintainer: AUR maintainer
 # Stoat's official Solid.js web client (static site; no Node.js runtime required).
 pkgname=stoat-for-web
-pkgver=0.17.0
-pkgrel=5
+pkgver=0.18.0
+pkgrel=1
 pkgdesc='Official Stoat web client for self-hosted instances (static assets)'
 arch=('any')
 url='https://github.com/stoatchat/for-web'
@@ -14,7 +14,7 @@ optdepends=('nginx: serve the generated web assets with Nginx')
 backup=('etc/webapps/stoat-web/config')
 
 # Main repo tracks the release tag. Submodules must match gitlinks in that tag.
-_sdk_commit='e88f6aa2de5c283785fdb5669a150719346bb082'
+_sdk_commit='869f60b5e3daf484e7bd4266f401f63bb761c54d'
 _livekit_commit='a67176da7f0580ea9fdad22e58a963668f047fca'
 
 source=(
