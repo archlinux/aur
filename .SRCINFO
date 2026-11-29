@@ -1,13 +1,13 @@
 pkgbase = ttf-iosevka-fixed-slab
 	pkgdesc = Typeface family designed for coding, terminal use and technical documents.
-	pkgver = 34.9.1
+	pkgver = 34.9.2
 	pkgrel = 1
 	url = https://typeof.net/Iosevka/
 	arch = any
 	license = OFL
-	source = https://github.com/be5invis/Iosevka/releases/download/v34.9.1/PkgTTF-IosevkaFixedSlab-34.9.1.zip
-	source = ttf-iosevka-fixed-slab-34.9.1-1-LICENSE.md::https://raw.githubusercontent.com/be5invis/Iosevka/v34.9.1/LICENSE.md
-	sha256sums = c4fc136509edf5e9956922f860328f7f809aad2081acd5ae26c09aa233934b62
+	source = https://github.com/be5invis/Iosevka/releases/download/v34.9.2/PkgTTF-IosevkaFixedSlab-34.9.2.zip
+	source = ttf-iosevka-fixed-slab-34.9.2-1-LICENSE.md::https://raw.githubusercontent.com/be5invis/Iosevka/v34.9.2/LICENSE.md
+	sha256sums = 858bec2e36753bd55a68e0e43fec6b684d96c1063cc1189675f82ddf4ed555ee
 	sha256sums = 4ba53c7c1cb39279aae5f8d7d22054c485c71169920e5a36ed098b115e2e3c5d
 
 pkgname = ttf-iosevka-fixed-slab
