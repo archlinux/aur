@@ -1,6 +1,6 @@
 # Maintainer: gifnksm <makoto.nksm+aur@gmail.com>
 pkgname=cargo-sync-rdme
-pkgver=0.8.6
+pkgver=0.8.7
 pkgrel=1
 epoch=
 pkgdesc="Cargo subcommand to synchronize README with crate documentation"
@@ -11,7 +11,7 @@ depends=('libgit2' 'cargo')
 conflicts=('cargo-sync-rdme-bin')
 provides=('cargo-sync-rdme')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/gifnksm/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('3725b1b881284d1681ee2e4d25f7e165ffae2ca88f3ec6f9e1491a03cc1932cd')
+sha256sums=('d1d3134614bbf38059a51e93f348b4758d6414f091d9139dfd855fbae1943cb7')
 options=(!lto)
 
 build() {

@@ -1,6 +1,6 @@
 pkgbase = cargo-sync-rdme
 	pkgdesc = Cargo subcommand to synchronize README with crate documentation
-	pkgver = 0.8.6
+	pkgver = 0.8.7
 	pkgrel = 1
 	url = https://github.com/gifnksm/cargo-sync-rdme
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = cargo-sync-rdme
 	provides = cargo-sync-rdme
 	conflicts = cargo-sync-rdme-bin
 	options = !lto
-	source = cargo-sync-rdme-0.8.6.tar.gz::https://github.com/gifnksm/cargo-sync-rdme/archive/refs/tags/v0.8.6.tar.gz
-	sha256sums = 3725b1b881284d1681ee2e4d25f7e165ffae2ca88f3ec6f9e1491a03cc1932cd
+	source = cargo-sync-rdme-0.8.7.tar.gz::https://github.com/gifnksm/cargo-sync-rdme/archive/refs/tags/v0.8.7.tar.gz
+	sha256sums = d1d3134614bbf38059a51e93f348b4758d6414f091d9139dfd855fbae1943cb7
 
 pkgname = cargo-sync-rdme
