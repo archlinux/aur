@@ -4,7 +4,7 @@
 
 pkgname=simple_backup
 pkgdesc='Simple backup script that uses rsync to copy files'
-pkgver=4.7.0
+pkgver=4.7.1
 pkgrel=1
 url="https://git.shouldnt.work/fuxino/$pkgname"
 arch=('any')
@@ -24,7 +24,7 @@ checkdepends=('python-pytest'
 conflicts=('simple_backup-git')
 source=("git+$url?signed#tag=$pkgver")
 validpgpkeys=('7E12BC1FF3B6EDB2CD8053EB981A2B2A3BBF5514')
-sha256sums=('2e457b9efe12d7670bc6c279a3d31291be1debc6eab1d3971a77bf9c0fc6fd19')
+sha256sums=('0ff1f6f834e106548232aec8eb0ae9a3783011aae570c3d939cace018803cd2d')
 
 build()
 {
