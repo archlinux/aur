@@ -1,6 +1,6 @@
 pkgbase = mailchecker
 	pkgdesc = Cross-language email validation. Backed by a database of over 30 000 throwable email domains.
-	pkgver = 6.0.19
+	pkgver = 6.0.21
 	pkgrel = 1
 	url = https://github.com/FGRibreau/mailchecker/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = mailchecker
 	makedepends = npm
 	makedepends = python-installer
 	makedepends = python-build
-	source = mailchecker-6.0.19.tar.gz::https://github.com/FGRibreau/mailchecker//archive/v6.0.19.tar.gz
-	sha256sums = b2c58c93333351df52d53fb44602d38949373ce886907c596d715b24d8c3d01c
+	depends = python
+	source = mailchecker-6.0.21.tar.gz::https://github.com/FGRibreau/mailchecker//archive/v6.0.21.tar.gz
+	sha256sums = d0a0a9cb74180c8c11eb39ce77f997f9454821d7406ffb6eaa15a32c5ccc140f
 
 pkgname = python-mailchecker
-	depends = python
