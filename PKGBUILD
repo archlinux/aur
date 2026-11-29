@@ -1,6 +1,6 @@
 # Maintainer: Carlos Prieto Ortiz <prietus@live.com>
 pkgname=irkt-bin
-pkgver=0.3.20
+pkgver=0.3.21
 pkgrel=1
 pkgdesc="Modern terminal IRC client: full IRCv3, SASL/CertFP, inline images (Kitty/iTerm2/Sixel)"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ provides=('irkt')
 conflicts=('irkt' 'irkt-git')
 source_x86_64=("irkt-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/irkt-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("irkt-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/irkt-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('5c3568781d2df569f4f3c6372f3de4dc294369b10a30bb9e6f550f7739f407c7')
-sha256sums_aarch64=('88ac0c4e6b53be8710d236b8d9cd1f025e34055506001dc7256eed29c51e5f8b')
+sha256sums_x86_64=('3f140e7a2acc4d7b8aa8352603f07df12650b6cc33220edbf4c77837dee80473')
+sha256sums_aarch64=('3984f233a4a0d41ae481edaaf461218e3bb51e983afa0a87e527fa8d6e0c6f6a')
 
 package() {
 	install -Dm0755 irkt "$pkgdir/usr/bin/irkt"
