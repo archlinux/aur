@@ -21,7 +21,7 @@ pkgbase = rosec-git
 	optdepends = openssh: SSH agent support
 	optdepends = libnotify: desktop notifications on lock/unlock
 	optdepends = rosec-uhid-bin: FIDO2/WebAuthn virtual authenticator (serve passkeys to browsers)
-	provides = rosec
+	provides = rosec=0.0.41
 	provides = org.freedesktop.secrets
 	provides = rosec-provider-bitwarden-pm
 	provides = rosec-provider-bitwarden-sm

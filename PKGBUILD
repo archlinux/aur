@@ -7,7 +7,7 @@
 # Bitwarden (PM and SM), Proton Pass, KeePassXC, GNOME Keyring, and custom WASM plugins. It includes
 # an SSH agent with FUSE-mounted key files and PAM auto-unlock support.
 #
-# The release workflow renders this file by substituting 0.0.41.
+# The AUR publishing workflow renders this file by substituting 0.0.41.
 # At build time, pkgver() overrides the static version with the actual
 # git-derived version.
 
@@ -40,7 +40,7 @@ optdepends=(
     'rosec-uhid-bin: FIDO2/WebAuthn virtual authenticator (serve passkeys to browsers)'
 )
 provides=(
-    'rosec'
+    "rosec=${pkgver}"
     'org.freedesktop.secrets'
     'rosec-provider-bitwarden-pm'
     'rosec-provider-bitwarden-sm'
@@ -184,6 +184,8 @@ package() {
     # PAM module (native .so — stashes password in auth, forks helper in session)
     install -Dm755 contrib/pam/pam_rosec.so \
         "${pkgdir}/usr/lib/security/pam_rosec.so"
+
+    make -C contrib/pam DESTDIR="${pkgdir}" install-identity
 
     # PAM config snippet (include from /etc/pam.d/system-local-login or screen locker)
     install -Dm644 contrib/pam/rosec \
