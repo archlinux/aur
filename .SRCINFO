@@ -1,14 +1,14 @@
 pkgbase = python-webvtt-py
 	pkgdesc = Read, write and segment WebVTT caption files in Python
-	pkgver = 0.4.6
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/glut23/webvtt-py
 	arch = any
 	license = MIT
-	makedepends = python-setuptools
-	depends = python-docopt
-	source = webvtt-py-0.4.6.tar.gz::https://github.com/glut23/webvtt-py/archive/0.4.6.tar.gz
-	sha512sums = aca4420ab4816a1a2568e8b41f306eff4df0fd1bea7929655f02ffd393ed5a5edde27d708c4189bc4401d59b2482fb7ec25fc19b8aa2ee1dcf12233c78a1d282
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	source = webvtt-py-0.8.0.tar.gz::https://github.com/glut23/webvtt-py/archive/0.8.0.tar.gz
+	sha512sums = SKIP
 
 pkgname = python-webvtt-py
-
