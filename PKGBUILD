@@ -1,7 +1,7 @@
 # Maintainer: SpeeNotPee <heckingmaster666@gmail.com>
 pkgname=pigment-launcher-git
 _pkgname=pigment-launcher
-pkgver=0.2.2.r0.gfd47704
+pkgver=0.2.3.r0.ge00ca84
 pkgrel=1
 pkgdesc="Roblox launcher and manager for Linux (drives the Sober runtime) — latest git"
 #sober dropped arm in sept 2026, so x86_64 is the only arch that can actually run roblox
