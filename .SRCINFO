@@ -1,0 +1,23 @@
+pkgbase = av1gpu
+	pkgdesc = CUDA AV1 still-image (AVIF) encoder
+	pkgver = 0.13.0
+	pkgrel = 1
+	url = https://github.com/maddog107/av1gpu
+	arch = x86_64
+	license = BSD-2-Clause
+	checkdepends = aom
+	checkdepends = dav1d
+	checkdepends = python
+	makedepends = cmake
+	makedepends = ninja
+	depends = cuda
+	depends = gcc-libs
+	depends = glibc
+	depends = libjpeg-turbo
+	depends = libpng
+	depends = libwebp
+	options = !lto
+	source = av1gpu-0.13.0.tar.gz::https://github.com/maddog107/av1gpu/archive/refs/tags/v0.13.0.tar.gz
+	sha256sums = 05b88514bd8a7412e5c6c184b26c970a08eb6f58147d8248fee5f9dca20ca336
+
+pkgname = av1gpu
