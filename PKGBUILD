@@ -7,7 +7,7 @@
 # for split packages; it would only make CLI-only installs pull in GUI libs).
 pkgbase=tata-bin
 pkgname=('tata-bin' 'tata-cli-bin' 'tata-gui-bin')
-pkgver=2.2.0
+pkgver=2.3.0
 pkgrel=1
 pkgdesc="Grade Canvas assignments with AI, and stay in control"
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ source_x86_64=("tata-cli-${pkgver}-x86_64.tar.xz::${_release}/tata-cli-x86_64-un
                "tata-app-${pkgver}-x86_64.tar.xz::${_release}/tata-app-x86_64-unknown-linux-gnu.tar.xz")
 source_aarch64=("tata-cli-${pkgver}-aarch64.tar.xz::${_release}/tata-cli-aarch64-unknown-linux-gnu.tar.xz"
                 "tata-app-${pkgver}-aarch64.tar.xz::${_release}/tata-app-aarch64-unknown-linux-gnu.tar.xz")
-sha256sums_x86_64=('16805d57c1760e1b3cc63a1b72e37d9f9be9ec7c064e015fe74b745a93c5c141' 'eed3db5ca159a1ac02d416ab77f4b007991c019dae775a91432e74a94147b553')
-sha256sums_aarch64=('99f30be72ef2488b03a6f2122a492acd6a4930617dc79c3cef45d1a548cd2c86' '3fbce64bdbebdfffa65f963845bd44775d4727cbc5b741d01eb5378332e46c87')
+sha256sums_x86_64=('33c2ceb9c8bbc61fb8b5120c416d61381d2c6da16f3e0c6a187ae779f605e347' '5c25f2a9088c2fc7cb9ed0b652889cd4d61848a4ecf38ae56155f0829f9548f8')
+sha256sums_aarch64=('0b7cb5797cfc517c92306d4d639242f5f9d9679a777a611e3ccf7020f179ee48' '08a19baeb34d84175cc4de4544e8a600563b11c92a70b741bf29c552676eaac5')
 
 package_tata-bin() {
   pkgdesc="Grade Canvas assignments with AI, and stay in control (desktop app and command-line tool)"
