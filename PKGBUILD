@@ -1,7 +1,7 @@
 # Maintainer: Athulkrishna <athulkrishnasv2015@gmail.com>
 pkgname=cadcraft-bin
 _pkgname=cadcraft
-pkgver=0.20.1
+pkgver=0.21.0
 pkgrel=1
 pkgdesc="Open-source native CAD and drafting app, AutoCAD alternative (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ conflicts=("$_pkgname")
 options=('!strip')
 source_x86_64=("$_pkgname-$pkgver-linux-x86_64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-linux-aarch64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-aarch64.tar.gz")
-sha256sums_x86_64=('57b6f1b41b4f3c542a82f103202ed1a779440e5ff8d25c08ef66abda1a8cb1b9')
-sha256sums_aarch64=('b149db4bdf61d135fcb40ce7361828c75b18d6f3f710e165ca17f30819d23212')
+sha256sums_x86_64=('b636a7e7e5a417f3f3425167013b848a9829b961f21372603654a5523524dff4')
+sha256sums_aarch64=('30bef41575004048383aaa0c41009aadc2413dc34ae816d288262d5fb3a515f7')
 
 package() {
 	local _root="$srcdir/$_pkgname-$pkgver-linux-$CARCH"
