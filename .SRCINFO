@@ -1,6 +1,6 @@
 pkgbase = muffin-git
 	pkgdesc = Cinnamon window manager and compositor forked from Mutter (git version)
-	pkgver = 6.8.6.r8.g72b74f60
+	pkgver = 6.8.6.r9.g81826267
 	pkgrel = 1
 	url = https://github.com/linuxmint/muffin
 	arch = x86_64
