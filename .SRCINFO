@@ -1,6 +1,6 @@
 pkgbase = shellfirm-bin
 	pkgdesc = Intercept any risky patterns (default or defined by you) and prompt you a small challenge for double verification
-	pkgver = 0.4.2
+	pkgver = 0.4.3
 	pkgrel = 1
 	url = https://github.com/kaplanelad/shellfirm
 	arch = x86_64
@@ -12,11 +12,11 @@ pkgbase = shellfirm-bin
 	provides = shellfirm
 	conflicts = shellfirm
 	options = !debug
-	source = shellfirm-0.4.2.tar.gz::https://github.com/kaplanelad/shellfirm/archive/refs/tags/v0.4.2.tar.gz
-	sha256sums = 4c2493df918ecca8c9f36292661f81a504d5ff7101dede8980d71fbf463f7f4f
-	source_x86_64 = shellfirm-0.4.2-x86_64.tar.xz::https://github.com/kaplanelad/shellfirm/releases/download/v0.4.2/shellfirm-v0.4.2-x86_64-linux.tar.xz
-	sha256sums_x86_64 = b00d5ec25084e79251ab7a000a338bb9f0d285cf05143c280db8e1364ab072a7
-	source_aarch64 = shellfirm-0.4.2-aarch64.tar.xz::https://github.com/kaplanelad/shellfirm/releases/download/v0.4.2/shellfirm-v0.4.2-aarch64-linux.tar.xz
-	sha256sums_aarch64 = b06b8fa59d92c06cdf82b9eeda33a4accf9610f2ea3a4f3a1a88c8b6c72660a5
+	source = shellfirm-0.4.3.tar.gz::https://github.com/kaplanelad/shellfirm/archive/refs/tags/v0.4.3.tar.gz
+	sha256sums = 9ee0efe406a48bfd0ff6c256b2b9336474d9025607a3d57b9ed77990544816d2
+	source_x86_64 = shellfirm-0.4.3-x86_64.tar.xz::https://github.com/kaplanelad/shellfirm/releases/download/v0.4.3/shellfirm-v0.4.3-x86_64-linux.tar.xz
+	sha256sums_x86_64 = 62d906b0607e901a2a7d027b1b08d22a2842cd2b03ee143c937d95e6d6d0a5ac
+	source_aarch64 = shellfirm-0.4.3-aarch64.tar.xz::https://github.com/kaplanelad/shellfirm/releases/download/v0.4.3/shellfirm-v0.4.3-aarch64-linux.tar.xz
+	sha256sums_aarch64 = 343733e41b65a9f30d8e0149569db489e545e57e8612db9a0319c21dc0948a71
 
 pkgname = shellfirm-bin
