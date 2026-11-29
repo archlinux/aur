@@ -1,6 +1,6 @@
 pkgbase = crystal-nightly
 	pkgdesc = The Crystal Programming Language, nightly binaries
-	pkgver = 20261128
+	pkgver = 20261129
 	pkgrel = 1
 	url = http://crystal-lang.org
 	arch = x86_64
@@ -22,9 +22,9 @@ pkgbase = crystal-nightly
 	provides = shards
 	conflicts = crystal
 	conflicts = shards
-	noextract = crystal-nightly-20261128.tar.gz
+	noextract = crystal-nightly-20261129.tar.gz
 	options = !strip
-	source = crystal-nightly-20261128.tar.gz::https://artifacts.crystal-lang.org/dist/crystal-nightly-linux-x86_64.tar.gz
-	sha256sums = e7ae21196c7f946fc8301cce2f1b42d8d31ac82cbc2b0d4dd32f943c9dbf45f4
+	source = crystal-nightly-20261129.tar.gz::https://artifacts.crystal-lang.org/dist/crystal-nightly-linux-x86_64.tar.gz
+	sha256sums = a21bd5e3a5cdbf8cdde2a67f673eac2d62c787c11a669812b5a3a9d4753c6c77
 
 pkgname = crystal-nightly
