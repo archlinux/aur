@@ -50,7 +50,20 @@ _zensmu_dkms_install() {
         return 0
     fi
 
+    if [[ ! -f "${modload_conf}" ]]; then
+        mkdir -p /etc/modules-load.d
+        printf '# Managed by zensmu\nryzen_smu\n' > "${modload_conf}"
+    fi
+
     local target_dir="/usr/src/ryzen_smu-${smu_ver}"
+    if [[ -f "${target_dir}/.zensmu-managed" ]] && \
+        dkms status -m ryzen_smu -v "${smu_ver}" -k "$(uname -r)" 2>/dev/null | grep -q "installed"; then
+        if [[ ! -d /sys/kernel/ryzen_smu_drv ]] && command -v modprobe >/dev/null 2>&1; then
+            modprobe ryzen_smu >/dev/null 2>&1 || true
+        fi
+        return 0
+    fi
+
     mkdir -p "${target_dir}"
     local f
     for f in drv.c smu.c smu.h Makefile LICENSE dkms.conf VERSION; do
@@ -59,11 +72,6 @@ _zensmu_dkms_install() {
         fi
     done
     printf '%s\n' "${smu_ver}" > "${target_dir}/.zensmu-managed"
-
-    if [[ ! -f "${modload_conf}" ]]; then
-        mkdir -p /etc/modules-load.d
-        printf '# Managed by zensmu\nryzen_smu\n' > "${modload_conf}"
-    fi
 
     dkms status -m ryzen_smu -v "${smu_ver}" 2>/dev/null | grep -q "ryzen_smu" || \
         dkms add -m ryzen_smu -v "${smu_ver}" >/dev/null 2>&1 || true
