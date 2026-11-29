@@ -5,7 +5,7 @@ pkgname="${_pkgname}-bin"
 
 pkgdesc="Advanced N64 TASing emulator"
 
-pkgver=1.5.0_3
+pkgver=1.5.0_8
 pkgrel=1
 
 arch=(any)
@@ -24,7 +24,7 @@ source=(
 	mupen64.svg
 	"${_pkgname}"
 )
-md5sums=(29179ddfa3eab61a6942c3f1fc70ba3e ac784fbdf320838192bccab95f1c912c d382dc9368c4d4d236b5c516fd6b57ff)
+md5sums=(1e7c222010d637178ed7c90e4a19b989 ac784fbdf320838192bccab95f1c912c d382dc9368c4d4d236b5c516fd6b57ff)
 
 install="${_pkgname}.install"
 
