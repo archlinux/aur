@@ -1,6 +1,6 @@
 pkgbase = evo-cli-bin
 	pkgdesc = CLI and MCP server for Cloud.ru Evolution
-	pkgver = 1.9.0
+	pkgver = 1.9.2
 	pkgrel = 1
 	url = https://github.com/shatim-ops/evo-cli
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = evo-cli-bin
 	provides = cloudru-vm
 	conflicts = evo-cli
 	conflicts = cloudru-vm
-	source_x86_64 = https://github.com/shatim-ops/evo-cli/releases/download/v1.9.0/evo_1.9.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 52746b3b1417e6aeafa1500cde5da6bcc705654d8acc549ae1a894bcc3d0d901
-	source_aarch64 = https://github.com/shatim-ops/evo-cli/releases/download/v1.9.0/evo_1.9.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = f02e95ea59727de3108a72522264fde58384f475e6874523eb7434c7b6759321
+	source_x86_64 = https://github.com/shatim-ops/evo-cli/releases/download/v1.9.2/evo_1.9.2_linux_amd64.tar.gz
+	sha256sums_x86_64 = ede585eef531eece89e822ec8dcc3718ce659fc651d33724b739c3171f64181d
+	source_aarch64 = https://github.com/shatim-ops/evo-cli/releases/download/v1.9.2/evo_1.9.2_linux_arm64.tar.gz
+	sha256sums_aarch64 = 9f81885b4c473506b6eda2d2ea16b13a8589c05d94ef242883202ce95dc155ed
 
 pkgname = evo-cli-bin

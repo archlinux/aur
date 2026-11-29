@@ -1,6 +1,6 @@
 # Maintainer: Artem Shustrov <shustrov_a@inbox.ru>
 pkgname=evo-cli-bin
-pkgver=1.9.0
+pkgver=1.9.2
 pkgrel=1
 pkgdesc='CLI and MCP server for Cloud.ru Evolution'
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ optdepends=('kubectl: Kubernetes commands' 'helm: Helm commands')
 
 source_x86_64=("${url}/releases/download/v${pkgver}/evo_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${url}/releases/download/v${pkgver}/evo_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('52746b3b1417e6aeafa1500cde5da6bcc705654d8acc549ae1a894bcc3d0d901')
-sha256sums_aarch64=('f02e95ea59727de3108a72522264fde58384f475e6874523eb7434c7b6759321')
+sha256sums_x86_64=('ede585eef531eece89e822ec8dcc3718ce659fc651d33724b739c3171f64181d')
+sha256sums_aarch64=('9f81885b4c473506b6eda2d2ea16b13a8589c05d94ef242883202ce95dc155ed')
 
 package() {
     install -Dm755 "${srcdir}/evo" "${pkgdir}/usr/bin/evo"
