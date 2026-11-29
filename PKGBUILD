@@ -1,7 +1,7 @@
 # Maintainer: ParticleG <particle_g@outlook.com>
 pkgname=twintaillauncher-cn
 _pkgname=twintaillauncher
-pkgver=2.5.3.cn.2
+pkgver=2.5.4.cn.1
 pkgrel=1
 # pkgver 2.5.3.cn.1 is built from tag ttl-v2.5.3-cn.1
 _tag="ttl-v${pkgver/.cn./-cn.}"
@@ -16,7 +16,7 @@ makedepends=('git' 'openssl' 'appmenu-gtk-module' 'libappindicator-gtk3' 'librsv
 provides=("$_pkgname")
 conflicts=("$_pkgname" "$_pkgname-bin" "$_pkgname-git")
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('235aab1c7c01f42c2c04afd1d4d14254a64f4ab077f7c050dbfee880bc8a36eb')
+sha256sums=('4b4b782efbad3f97feeb37a1c3f59e0a4e605b072cd096d117b762db74a0856f')
 options=('!lto' '!debug')
 
 prepare() {

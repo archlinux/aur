@@ -1,6 +1,6 @@
 pkgbase = twintaillauncher-cn
 	pkgdesc = TwintailLauncher fork with working third-party game repositories
-	pkgver = 2.5.3.cn.2
+	pkgver = 2.5.4.cn.1
 	pkgrel = 1
 	url = https://github.com/ParticleG/TwintailLauncher-CN
 	arch = x86_64
@@ -33,7 +33,7 @@ pkgbase = twintaillauncher-cn
 	conflicts = twintaillauncher-git
 	options = !lto
 	options = !debug
-	source = twintaillauncher-cn-2.5.3.cn.2.tar.gz::https://github.com/ParticleG/TwintailLauncher-CN/archive/refs/tags/ttl-v2.5.3-cn.2.tar.gz
-	sha256sums = 235aab1c7c01f42c2c04afd1d4d14254a64f4ab077f7c050dbfee880bc8a36eb
+	source = twintaillauncher-cn-2.5.4.cn.1.tar.gz::https://github.com/ParticleG/TwintailLauncher-CN/archive/refs/tags/ttl-v2.5.4-cn.1.tar.gz
+	sha256sums = 4b4b782efbad3f97feeb37a1c3f59e0a4e605b072cd096d117b762db74a0856f
 
 pkgname = twintaillauncher-cn
