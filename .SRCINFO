@@ -1,6 +1,6 @@
 pkgbase = obs-mplflow
 	pkgdesc = Media playlist source for OBS Studio with automated scene transitions
-	pkgver = 0.0.35
+	pkgver = 0.1.0
 	pkgrel = 1
 	url = https://github.com/mibli/obs-mplflow
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = obs-mplflow
 	depends = glibc
 	depends = libgcc
 	depends = libstdc++
-	source = obs-mplflow-0.0.35.tar.gz::https://github.com/mibli/obs-mplflow/archive/refs/tags/v0.0.35.tar.gz
-	sha256sums = 7d14606cb46d95993235c35fbb4be5f23d9496a9b2bc2a229629ae349db58fe5
+	source = obs-mplflow-0.1.0.tar.gz::https://github.com/mibli/obs-mplflow/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = 69c5cc7a26542fcffe5be219dafff74278dba26d6a89ff2cb3d7bee1357ad6d9
 
 pkgname = obs-mplflow

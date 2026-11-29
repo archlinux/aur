@@ -1,8 +1,9 @@
 # SPDX-FileCopyrightText: 2026 [mibli@github]
 # SPDX-License-Identifier: GPL-3.0-or-later
 
+# Maintainer: mibli <mibli@gmx.com>
 pkgname=obs-mplflow
-pkgver=0.0.35
+pkgver=0.1.0
 pkgrel=1
 pkgdesc='Media playlist source for OBS Studio with automated scene transitions'
 arch=('x86_64')
@@ -12,7 +13,7 @@ makedepends=('cmake' 'ninja' 'boost')
 url='https://github.com/mibli/obs-mplflow'
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # Filled from the published archive by prepare-release.sh.
-sha256sums=('7d14606cb46d95993235c35fbb4be5f23d9496a9b2bc2a229629ae349db58fe5')
+sha256sums=('69c5cc7a26542fcffe5be219dafff74278dba26d6a89ff2cb3d7bee1357ad6d9')
 
 build() {
   cmake -S "$srcdir/$pkgname-$pkgver" -B "$srcdir/build" -G Ninja \
