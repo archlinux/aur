@@ -1,6 +1,6 @@
 pkgbase = pter
 	pkgdesc = Console UI to manage your todo.txt file(s)
-	pkgver = 3.23.1
+	pkgver = 3.23.2
 	pkgrel = 1
 	url = https://codeberg.org/pter/pter/
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = pter
 	depends = python
 	depends = python-pytodotxt>=3.1.0
 	depends = python-cursedspace
-	source = https://files.pythonhosted.org/packages/source/p/pter/pter-3.23.1.tar.gz
-	sha256sums = c5afba3fdea2872f2a9664bd7e72e86f3a15029b6a1e3e23640a1f357beb1f95
+	source = https://files.pythonhosted.org/packages/source/p/pter/pter-3.23.2.tar.gz
+	sha256sums = eac824fbfd12c84107744cb22e850a3b4064bc99df68cf74d282426fcb61d3c4
 
 pkgname = pter

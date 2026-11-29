@@ -1,6 +1,6 @@
 # Maintainer: Robert Labudda <contact+aur-pter@vonshednob.cc>
 pkgname="pter"
-pkgver='3.23.1'
+pkgver='3.23.2'
 pkgrel='1'
 pkgdesc="Console UI to manage your todo.txt file(s)"
 url="https://codeberg.org/pter/${pkgname}/"
@@ -15,7 +15,7 @@ makedepends=('python-setuptools'
              'python-docutils'
              'python-wheel')
 source=("https://files.pythonhosted.org/packages/source/${pkgname::1}/${pkgname}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('c5afba3fdea2872f2a9664bd7e72e86f3a15029b6a1e3e23640a1f357beb1f95')
+sha256sums=('eac824fbfd12c84107744cb22e850a3b4064bc99df68cf74d282426fcb61d3c4')
 
 build() {
     cd "${pkgname}-${pkgver}"
