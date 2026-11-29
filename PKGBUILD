@@ -4,11 +4,11 @@ pkgname=froststrap
 _tag='v2.0.8'
 pkgver=${_tag#v}
 pkgver=${pkgver//-/.}
-pkgrel=1
+pkgrel=2
 pkgdesc="A fork of Fishstrap/Bloxstrap, focused on performance and customization"
 arch=('x86_64')
 url="https://github.com/Froststrap/Froststrap"
-license=('AGPL-3.0-or-later' 'MIT' 'MPL-2.0')
+license=('MPL-2.0')
 depends=('icu' 'dbus' 'fontconfig' 'hicolor-icon-theme')
 makedepends=('dotnet-sdk-10.0' 'git' 'rust' 'clang' 'zlib')
 source=("git+${url}.git#tag=${_tag}")
@@ -33,7 +33,7 @@ package() {
 
     # Install the AOT binary and native libraries (layout mirrors
     # upstream's own packages; the app resolves /usr/lib/froststrap
-    # itself, see Froststrap/AppInitializer.cs)
+    # itself, see Froststrap/Startup/AppInitializer.cs)
     install -Dm755 .build/publish/froststrap "$pkgdir/usr/bin/froststrap"
     install -Dm755 .build/publish/libs/*.so -t "$pkgdir/usr/lib/froststrap/"
 
@@ -55,7 +55,5 @@ MimeType=x-scheme-handler/roblox;x-scheme-handler/roblox-player;
 EOF
 
     # Install licenses
-    install -Dm644 LICENSES/AGPL-3.0-only "$pkgdir/usr/share/licenses/$pkgname/AGPL-3.0"
-    install -Dm644 LICENSES/MIT "$pkgdir/usr/share/licenses/$pkgname/MIT"
-    install -Dm644 LICENSES/MPL-2.0 "$pkgdir/usr/share/licenses/$pkgname/MPL-2.0"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/MPL-2.0"
 }
