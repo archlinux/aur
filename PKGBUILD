@@ -1,12 +1,15 @@
 # Maintainer: dvjn <git@dvjn.dev>
 pkgname=ears-bin
-pkgver=0.5.0 # x-release-please-version
+pkgver=0.6.1 # x-release-please-version
 pkgrel=1
 pkgdesc="Voice dictation: press a hotkey, speak, and ears types what you said"
 arch=('x86_64')
 url="https://github.com/dvjn/ears"
 license=('MIT')
-depends=('webkit2gtk-4.1' 'gtk3' 'libayatana-appindicator' 'alsa-lib')
+# What `ldd` lists, plus the Vulkan loader, a Vulkan driver and Wayland,
+# which the app opens at runtime.
+depends=('alsa-lib' 'libxkbcommon' 'libxkbcommon-x11' 'libxcb' 'vulkan-icd-loader'
+         'vulkan-driver' 'wayland')
 optdepends=(
     'pipewire-pulse: pick a microphone by name (or a PulseAudio server)'
     'grim: screen text as context on wlroots compositors'
@@ -20,7 +23,7 @@ options=('!debug')
 install=ears-bin.install
 source=("ears_${pkgver}_amd64.deb::$url/releases/download/v$pkgver/ears_${pkgver}_amd64.deb"
         "LICENSE-$pkgver::https://raw.githubusercontent.com/dvjn/ears/v$pkgver/LICENSE")
-sha256sums=('0afc48dc869d303419d798f941d6b6c9d0870ff5a8f14386e22e95e3a373b9dc'
+sha256sums=('b275c358aa8dbbecd19fcf691959a2b02a9c6837a279716c13c01e49fd78a459'
             '8130265ac5f616e5ea648f8f93e2f8c332f90fb95ab898fe9175367abac2daf7')
 
 package() {
