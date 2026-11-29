@@ -1,6 +1,6 @@
 pkgbase = dcmfx
 	pkgdesc = CLI tool for working with DICOM and DICOM JSON
-	pkgver = 0.58.0
+	pkgver = 0.58.1
 	pkgrel = 1
 	url = https://dcmfx.github.io
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = dcmfx
 	depends = gcc-libs
 	depends = glibc
 	options = !lto
-	source = dcmfx-0.58.0.tar.gz::https://github.com/dcmfx/dcmfx/archive/v0.58.0.tar.gz
-	sha256sums = 50b5cb0565de4300d954fea675c68394e522ed8149107f69e9ec5177bc9b5b34
+	source = dcmfx-0.58.1.tar.gz::https://github.com/dcmfx/dcmfx/archive/v0.58.1.tar.gz
+	sha256sums = fdc1afe22e1c4cbe3b55deef04a8a5da19def5945f67ceb43d29af3b7d93e650
 
 pkgname = dcmfx
