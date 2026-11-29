@@ -5,8 +5,8 @@
 
 _pkgname="trilium"
 pkgname="$_pkgname-next"
-pkgver=0.107.0
-pkgrel=2
+pkgver=0.108.0
+pkgrel=1
 pkgdesc="A hierarchical note taking application"
 url="https://github.com/TriliumNext/Trilium"
 license=('AGPL-3.0-only')
@@ -25,7 +25,7 @@ conflicts=("$_pkgname")
 _pkgsrc="${_pkgname^}-$pkgver"
 _pkgext="tar.gz"
 source=("$_pkgname-$pkgver.$_pkgext"::"$url/archive/refs/tags/v$pkgver.$_pkgext")
-sha256sums=('011e22eeab44a9932a61f9dd749f850ac74f4e669d3ee3011f7a46f202eb41ca')
+sha256sums=('8cd73251b4d2f4694c5579bced1e85037bea568ad154666bfbd8b6bc0c94f5e9')
 
 _nvm_env() {
   [ -n "$NVM_DIR" ] && return

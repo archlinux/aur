@@ -1,7 +1,7 @@
 pkgbase = trilium-next
 	pkgdesc = A hierarchical note taking application
-	pkgver = 0.107.0
-	pkgrel = 2
+	pkgver = 0.108.0
+	pkgrel = 1
 	url = https://github.com/TriliumNext/Trilium
 	arch = x86_64
 	license = AGPL-3.0-only
@@ -11,8 +11,8 @@ pkgbase = trilium-next
 	makedepends = python
 	provides = trilium
 	conflicts = trilium
-	source = trilium-0.107.0.tar.gz::https://github.com/TriliumNext/Trilium/archive/refs/tags/v0.107.0.tar.gz
-	sha256sums = 011e22eeab44a9932a61f9dd749f850ac74f4e669d3ee3011f7a46f202eb41ca
+	source = trilium-0.108.0.tar.gz::https://github.com/TriliumNext/Trilium/archive/refs/tags/v0.108.0.tar.gz
+	sha256sums = 8cd73251b4d2f4694c5579bced1e85037bea568ad154666bfbd8b6bc0c94f5e9
 
 pkgname = trilium-next
 	depends = electron
