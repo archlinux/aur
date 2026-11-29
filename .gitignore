@@ -1,0 +1,5 @@
+/gigacode-cli-linux-*.tar.gz*
+/*.pkg.tar.*
+/.update.*/
+/src/
+/pkg/

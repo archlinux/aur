@@ -1,0 +1,25 @@
+pkgbase = gigacode-cli-bin
+	pkgdesc = GigaCode AI assistant for the terminal
+	pkgver = 26.11.141
+	pkgrel = 1
+	url = https://gitverse.ru/services/gigacode?instruction_ide=cli
+	arch = x86_64
+	license = unknown
+	depends = bash
+	depends = coreutils
+	depends = glib2
+	depends = glibc
+	depends = libatomic
+	depends = libgcc
+	depends = libsecret
+	depends = libstdc++
+	optdepends = git: Git integration
+	optdepends = xdg-utils: Open links in the browser
+	provides = gigacode-cli=26.11.141
+	conflicts = gigacode-cli
+	options = !strip
+	options = !debug
+	source = https://gigacode.ru/plugins/gigacode-cli-linux-26.11.141.tar.gz
+	sha256sums = 81f7c053fe69a2e7d7dd3690cd00d71c4b249e5a7b661c86b6a85c7d58615372
+
+pkgname = gigacode-cli-bin
