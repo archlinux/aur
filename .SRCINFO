@@ -1,6 +1,6 @@
 pkgbase = solidcraft-bin
 	pkgdesc = Open-source parametric 3D CAD (binary release)
-	pkgver = 0.51.2
+	pkgver = 0.52.0
 	pkgrel = 1
 	url = https://github.com/tangency-labs/solidcraft
 	arch = x86_64
@@ -22,15 +22,15 @@ pkgbase = solidcraft-bin
 	depends = libxrandr
 	optdepends = vulkan-driver: Vulkan rendering (falls back to OpenGL/EGL without one)
 	optdepends = xdg-desktop-portal: open/save dialogs and file chooser portals on Wayland/desktop sandboxes
-	provides = solidcraft=0.51.2
+	provides = solidcraft=0.52.0
 	provides = solvecraft
 	conflicts = solidcraft
 	conflicts = solvecraft
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/tangency-labs/solidcraft/releases/download/v0.51.2/solidcraft-0.51.2-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 308cf5f1500101ebab97ea12fd9a92e35ab227e6096d86ae6eacd860c9cf4072
-	source_aarch64 = https://github.com/tangency-labs/solidcraft/releases/download/v0.51.2/solidcraft-0.51.2-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 0140a8b9f3db5b866025567c410c8f3e012a8d0201c00b8b0063bc6c0d78fd89
+	source_x86_64 = https://github.com/tangency-labs/solidcraft/releases/download/v0.52.0/solidcraft-0.52.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 6e475f71778709a954609146ed6ad64045c77ca89124a1e5f28ff0181d11f495
+	source_aarch64 = https://github.com/tangency-labs/solidcraft/releases/download/v0.52.0/solidcraft-0.52.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 8d17d00162e5397acaabe21de6917b5cc6e8cbcb105d33b2402aaaff178d27f3
 
 pkgname = solidcraft-bin
