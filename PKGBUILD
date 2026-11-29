@@ -1,6 +1,6 @@
 # Maintainer: Bink
 pkgname=memerist
-pkgver=2.6.1
+pkgver=2.6.2
 pkgrel=1
 pkgdesc="A simple and modern meme editor"
 arch=('x86_64' 'aarch64')
@@ -22,7 +22,7 @@ makedepends=(
   'ninja'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=('30cbca36b452382ad7cb39251b2b99de93a86e715adf49458530e001dc4fc137c3be9aff64a33b2d77dc72fca7711aea85ea3ae016c5696cc7306b6500f84fe5')
+b2sums=('9b92ca5a9aecf08887bb7234b271402217fa8a7dc71864572e7b4cca762820ed28e872cbf01eb0ff26b85c0bd397297706e1b5a201cef2e7cbded1af271393f4')
 
 build() {
   cd "${pkgname}-${pkgver}" || exit

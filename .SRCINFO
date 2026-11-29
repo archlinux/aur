@@ -1,6 +1,6 @@
 pkgbase = memerist
 	pkgdesc = A simple and modern meme editor
-	pkgver = 2.6.1
+	pkgver = 2.6.2
 	pkgrel = 1
 	url = https://github.com/vani-tty1/memerist
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = memerist
 	depends = libadwaita
 	depends = libepoxy
 	depends = pango
-	source = memerist-2.6.1.tar.gz::https://github.com/vani-tty1/memerist/archive/refs/tags/v2.6.1.tar.gz
-	b2sums = 30cbca36b452382ad7cb39251b2b99de93a86e715adf49458530e001dc4fc137c3be9aff64a33b2d77dc72fca7711aea85ea3ae016c5696cc7306b6500f84fe5
+	source = memerist-2.6.2.tar.gz::https://github.com/vani-tty1/memerist/archive/refs/tags/v2.6.2.tar.gz
+	b2sums = 9b92ca5a9aecf08887bb7234b271402217fa8a7dc71864572e7b4cca762820ed28e872cbf01eb0ff26b85c0bd397297706e1b5a201cef2e7cbded1af271393f4
 
 pkgname = memerist
