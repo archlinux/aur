@@ -1,6 +1,6 @@
 pkgbase = procinsh
 	pkgdesc = A web-based process inspector for Linux
-	pkgver = 0.2.2
+	pkgver = 0.2.3
 	pkgrel = 1
 	url = https://github.com/akawashiro/procinsh
 	install = procinsh.install
@@ -17,7 +17,7 @@ pkgbase = procinsh
 	depends = zlib
 	provides = procinsh
 	conflicts = procinsh
-	source = procinsh-0.2.2.crate::https://crates.io/api/v1/crates/procinsh/0.2.2/download
-	sha256sums = 242d0c2675af3204ccecf6f49b65bbee340d969986d8d56eee9abf05c8bac027
+	source = procinsh-0.2.3.crate::https://crates.io/api/v1/crates/procinsh/0.2.3/download
+	sha256sums = e31fc8cff33a5cee077cbae19b81cfda7514aff4b761fa0b14b390676e7bd2dc
 
 pkgname = procinsh

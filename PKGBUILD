@@ -10,7 +10,7 @@ _cratename=${_pkgname}
 pkgname=${_cratename}
 pkgdesc="A web-based process inspector for Linux"
 
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 _pkgvername=${pkgver}
 
@@ -30,7 +30,7 @@ conflicts=("${_pkgname}")
 install="${pkgname}.install"
 
 source=("${_pkgname}-${_pkgvername}.crate::https://crates.io/api/v1/crates/${_cratename}/${_pkgvername}/download")
-sha256sums=('242d0c2675af3204ccecf6f49b65bbee340d969986d8d56eee9abf05c8bac027')
+sha256sums=('e31fc8cff33a5cee077cbae19b81cfda7514aff4b761fa0b14b390676e7bd2dc')
 
 
 build() {
