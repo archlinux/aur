@@ -1,27 +1,34 @@
 # Maintainer: Dmitriy Geels <dmitriy dot geels at gmail dot com>
 pkgname=rust-anything
-pkgver=3.3.0
+pkgver=5.0.2
 pkgrel=1
 pkgdesc='Incrementally port applications to Rust and verify them against recorded behavior'
 arch=('x86_64' 'aarch64')
 url='https://github.com/erkamyaman/rust-anything'
-license=('MIT')
-depends=('glibc' 'libgcc')
+license=('MIT OR Apache-2.0')
+depends=('glibc' 'libgcc' 'procps-ng')
 makedepends=('rust>=1:1.97')
 # Rust's linker cannot read GCC LTO objects from the bundled Tree-sitter parsers.
 options=('!lto')
 conflicts=('rust-anything-bin')
 optdepends=(
-  'rust: build Rust ports and run gate checks with Cargo, rustfmt, and Clippy'
-  'nodejs: record JavaScript and TypeScript behavior'
-  'python: run the Python and C recording and replay harnesses'
+  'rust>=1:1.97: build Rust ports and run gate checks with Cargo, rustfmt, and Clippy'
+  'nodejs>=22.6: record JavaScript and TypeScript behavior'
+  'python>=3.9: run the Python and C recording and replay harnesses'
   'gcc: compile C originals for recording'
-  'go: record Go behavior'
-  'ruby: record Ruby behavior'
-  'java-environment: provide javac and java for the Java harness'
+  'go>=2:1.22: record Go behavior'
+  'ruby>=3: record Ruby behavior'
+  'java-environment>=17: provide the JDK for Java and Kotlin workflows'
+  'kotlin: compile Kotlin originals for recording and replay'
+  'php>=8: run PHP recording and replay with the FFI extension enabled'
+  'dotnet-sdk: build and run the C# harness'
+  'powershell-bin>=7.4: run the PowerShell harness'
+  'rust-wasm: provide the wasm32-unknown-unknown target for the Arch Rust toolchain'
+  'wasm-bindgen: build WebAssembly bindings with the exact version from Cargo.lock'
+  'android-tools: provide adb for Android on-device recording and diffing'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('2771ce130be663433dfd16cf4efd822d14d6ea3609ff49d5890c0b3a7bd044a3')
+sha256sums=('3eb7195a5cea50d6968e0ff7231989714cb73f686608f60dfb5151f87c361891')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -47,6 +54,6 @@ check() {
 package() {
   cd "$pkgname-$pkgver"
   install -Dm755 target/release/rust-anything "$pkgdir/usr/bin/rust-anything"
-  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE-MIT LICENSE-APACHE
   install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname" README.md CHANGELOG.md
 }
