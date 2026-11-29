@@ -1,6 +1,4 @@
 post_install() {
-    /usr/bin/mechrevo-control sync-profiles >/dev/null 2>&1 ||
-        printf '%s\n' 'mechrevo-console: profile migration was not applied; run mechrevo-control sync-profiles as root.' >&2
     udevadm control --reload-rules ||
         printf '%s\n' 'mechrevo-console: could not reload touchpad udev rules.' >&2
     systemctl daemon-reload || return 1
