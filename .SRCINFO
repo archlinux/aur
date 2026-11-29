@@ -1,0 +1,16 @@
+pkgbase = agent-context-viewer-bin
+	pkgdesc = TUI that shows how AI coding agents assemble context (Pi, Codex, Claude Code, opencode, Cursor, VS Code)
+	pkgver = 0.2.1
+	pkgrel = 1
+	url = https://github.com/arafays/agent-context-viewer
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	options = !strip
+	source_x86_64 = acv-linux-x64::https://github.com/arafays/agent-context-viewer/releases/download/v0.2.1/acv-linux-x64
+	sha256sums_x86_64 = cd55b61b65068ddc975fadf52798f850539636a951259fe0e2172974cfdf4b55
+	source_aarch64 = acv-linux-aarch64::https://github.com/arafays/agent-context-viewer/releases/download/v0.2.1/acv-linux-aarch64
+	sha256sums_aarch64 = 50ec428b475bba79b6eb76b78c6aace6c2ee990d50eacddfec0ef14278d289dc
+
+pkgname = agent-context-viewer-bin
