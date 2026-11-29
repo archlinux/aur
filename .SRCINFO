@@ -1,20 +1,25 @@
 pkgbase = twilightmc-bolide-bin
 	pkgdesc = TwilightMC launcher (Bolide alpha)
-	pkgver = alpha-v0.7.1
+	pkgver = 0.7.1~alpha
 	pkgrel = 1
 	url = https://github.com/BlackCatOfficialytb/TwilightMC-OSS
 	arch = x86_64
 	license = AGPL-3.0-only
 	license = Apache-2.0
+	options = !strip
+	options = !debug
 	depends = webkit2gtk-4.1
 	depends = gtk3
 	depends = openssl
 	depends = alsa-lib
+	depends = dbus
 	provides = twilightmc
 	provides = twilightmc-bin
 	conflicts = twilightmc
 	conflicts = twilightmc-bin
-	source = twilightmc-bolide-bin-alpha-v0.7.1.tar.zst::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/releases/download/alpha-v0.7.1/twilight-alpha-v0.7.1-linux-gcc-x86_64.tar.zst
+	source = twilight-alpha-v0.7.1-linux-gcc-x86_64.tar.zst::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/releases/download/alpha-v0.7.1/twilight-alpha-v0.7.1-linux-gcc-x86_64.tar.zst
+	source = logo.png::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/blob/main/crates/twilight-ui/ui/public/logo.png?raw=true
 	sha256sums = 48ab0b74c24ea481188a2d36081e12ab2cb289a84e2f7f4325b68e7329eab494
+	sha256sums = SKIP
 
 pkgname = twilightmc-bolide-bin
