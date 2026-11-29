@@ -1,6 +1,6 @@
 pkgbase = perl-b-utils
 	pkgdesc = Helper functions for op tree manipulation
-	pkgver = 0.28
+	pkgver = 0.29
 	pkgrel = 1
 	url = https://metacpan.org/dist/B-Utils
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = perl-b-utils
 	depends = perl>=5.6.0
 	optdepends = perl-cpan-meta>=2.120900
 	options = !emptydirs
-	source = https://cpan.metacpan.org/authors/id/E/ET/ETHER/B-Utils-0.28.tar.gz
-	sha256sums = 04c002fd75a3365e217ae4a8cc265d0be8061e83ca5b5eea49359f08983531c6
+	source = https://cpan.metacpan.org/authors/id/E/ET/ETHER/B-Utils-0.29.tar.gz
+	sha256sums = 8b0d4b3635a746159f3b3fc5e0aeb4cb54c8ffa0369f2ea5c19e9f8d06a14487
 
 pkgname = perl-b-utils

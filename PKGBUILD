@@ -5,7 +5,7 @@
 _author=ETHER
 _dist=B-Utils
 pkgname=perl-${_dist@L}
-pkgver=0.28
+pkgver=0.29
 pkgrel=1
 pkgdesc='Helper functions for op tree manipulation'
 arch=('x86_64')
@@ -30,7 +30,7 @@ checkdepends=(
 optdepends=('perl-cpan-meta>=2.120900')
 options=('!emptydirs')
 source=("https://cpan.metacpan.org/authors/id/${_author::1}/${_author::2}/$_author/$_dist-$pkgver.tar.gz")
-sha256sums=('04c002fd75a3365e217ae4a8cc265d0be8061e83ca5b5eea49359f08983531c6')
+sha256sums=('8b0d4b3635a746159f3b3fc5e0aeb4cb54c8ffa0369f2ea5c19e9f8d06a14487')
 
 build()
 {
