@@ -1,6 +1,6 @@
 pkgbase = mirador
 	pkgdesc = An opinionated personal dashboard for your terminal
-	pkgver = 1.22.3
+	pkgver = 1.22.4
 	pkgrel = 1
 	url = https://github.com/jchultarsky/mirador
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = mirador
 	provides = mirador
 	options = !lto
 	options = !strip
-	source = mirador-1.22.3.tgz::https://github.com/jchultarsky/mirador/archive/v1.22.3.tar.gz
-	sha256sums = 238c3106dee1ac876b7d50d2529bc89e0e0a14041f28490cd59e0b41063de14d
+	source = mirador-1.22.4.tgz::https://github.com/jchultarsky/mirador/archive/v1.22.4.tar.gz
+	sha256sums = f89cfdc3790a92f4e60238d3e3652ef57731f926e5b9ed80d41d7a64e52e7c9c
 
 pkgname = mirador
