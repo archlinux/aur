@@ -6,7 +6,7 @@
 # 上游 .desktop 本身就以 /opt/ZCode/zcode 绝对路径启动，不占用 /usr/bin/zcode。
 
 pkgname=zcode-open
-pkgver=3.15.1
+pkgver=4.0.0
 pkgrel=1
 pkgdesc="ZCode open-source AI coding workbench (desktop app) built from source"
 # 仅验证了 x86_64；aarch64 需要交叉构建 Electron 与原生依赖，未测试故不声明。
@@ -22,7 +22,7 @@ conflicts=('zcode' 'zcode-bin' 'z-code-bin' 'zcode-desktop-bin' 'zcode-ce-bin'
 options=('!strip' '!debug')
 install="${pkgname}.install"
 source=("zcode-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('dfab1f9fdf0d454d8fbeceae2d5454af4e4db248f74029e3a1821b1deb343139')
+sha256sums=('f9ca39a51b0b3181f979f466280123cdb3e964c0f3ed0676ede9e39e0db48d5b')
 
 build() {
   cd "ZCode-${pkgver}"
@@ -90,8 +90,8 @@ package() {
   bsdtar --zstd -xf "${_pkg}" -C "${_extract_dir}" \
     --exclude=.PKGINFO --exclude=.INSTALL --exclude=.MTREE --exclude=.BUILDINFO
 
-  cp -a "${_extract_dir}/opt" "${pkgdir}/"
-  cp -a "${_extract_dir}/usr" "${pkgdir}/"
+  cp -a --no-preserve=ownership "${_extract_dir}/opt" "${pkgdir}/"
+  cp -a --no-preserve=ownership "${_extract_dir}/usr" "${pkgdir}/"
 
   # 提供显式命令；不占用 /usr/bin/zcode，避免与 zcode-cli 冲突。
   install -dm755 "${pkgdir}/usr/bin"
