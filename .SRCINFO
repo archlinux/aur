@@ -1,7 +1,7 @@
 pkgbase = hummingbird-player
 	pkgdesc = Modern music player written in Rust using GPUI with a focus on design and performance
 	pkgver = 0.4.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://git.mailliw.org/hummingbird/hummingbird
 	arch = x86_64
 	arch = aarch64
@@ -39,6 +39,6 @@ pkgbase = hummingbird-player
 	depends = libzstd.so
 	options = !debug
 	source = hummingbird-0.4.1.tar.gz::https://git.mailliw.org/hummingbird/hummingbird/archive/0.4.1.tar.gz
-	sha256sums = 7f449676b683ce7fc2b3ec7f18eadfb146771ab252f025c348064d4c46628bf8
+	sha256sums = 5cdc55add1f8049abd169bc9c3b6a9b2d826ddea9b5a7c16f14736439af2fe8a
 
 pkgname = hummingbird-player

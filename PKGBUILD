@@ -3,7 +3,7 @@
 pkgname=hummingbird-player
 _pkgname=hummingbird
 pkgver=0.4.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Modern music player written in Rust using GPUI with a focus on design and performance"
 arch=(x86_64 aarch64)
 url="https://git.mailliw.org/hummingbird/hummingbird"
@@ -35,7 +35,7 @@ makedepends=(cargo
              clang)
 options=(!debug)
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz")
-sha256sums=(7f449676b683ce7fc2b3ec7f18eadfb146771ab252f025c348064d4c46628bf8)
+sha256sums=(5cdc55add1f8049abd169bc9c3b6a9b2d826ddea9b5a7c16f14736439af2fe8a)
 
 prepare() {
 	cd "$_pkgname"
