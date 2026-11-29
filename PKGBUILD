@@ -14,7 +14,7 @@ optdepends=(
 provides=('nouveau-utils')
 backup=('etc/nouveau-dynclockd.conf')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Twilight0/nouveau-utils/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('bc49a121719a7858c5473cc54fe1d21d20d3525c08dc9c8cecfcd8d488c6c0bc')
+sha256sums=('3e6a108d9615f727c2d495f1908a8fcaef836209617652a3406fb979057736f4')
 
 package() {
   cd "${srcdir}/${pkgname}-${pkgver}"
