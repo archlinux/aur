@@ -1,0 +1,22 @@
+pkgbase = wolai
+	pkgdesc = 我来: docs, notes and collaboration desktop app (upstream deb, runs on system electron)
+	pkgver = 1.3.7
+	pkgrel = 1
+	url = https://www.wolai.com
+	arch = x86_64
+	license = LicenseRef-custom
+	makedepends = asar
+	depends = electron
+	depends = libxkbfile
+	conflicts = wolai-bin
+	noextract = wolai-1.3.7-x86_64.deb
+	options = !strip
+	options = !debug
+	source = wolai-1.3.7-x86_64.deb::https://cdn.wostatic.cn/dist/installers/wolai_1.3.7_amd64.deb
+	source = wolai.sh
+	source = LICENSE.html
+	sha256sums = 2880934f624b6130f6eaa604e5b7fe6827c452ac7df87ebf43d57a5189758802
+	sha256sums = 920e0866e0e6742e4efa2e6e1130f04dddac87209255b9b378bb64ae0333347e
+	sha256sums = 04b7a1e4cecbadd2e1bc903b3ad518834f93b9b76542bf53fcb18f24faac099c
+
+pkgname = wolai
