@@ -1,0 +1,21 @@
+pkgbase = ddrescuemap
+	pkgdesc = Live view of GNU ddrescue rescues: finds running ddrescue processes and shows their mapfile (GTK 4/libadwaita)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/maxir3/ddrescuemap
+	arch = any
+	license = GPL-3.0-or-later
+	checkdepends = desktop-file-utils
+	depends = python
+	depends = python-gobject
+	depends = python-cairo
+	depends = gtk4
+	depends = libadwaita
+	depends = glib2
+	depends = pango
+	depends = hicolor-icon-theme
+	optdepends = ddrescue: the data recovery tool whose mapfiles are shown
+	source = ddrescuemap-0.1.0.tar.gz::https://github.com/maxir3/ddrescuemap/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = f191d4ab24fcef2415b5691730a344bd3dd738288de0f37d218cd28c8628211e
+
+pkgname = ddrescuemap
