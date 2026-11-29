@@ -1,6 +1,6 @@
 pkgbase = serein-bin
 	pkgdesc = Unofficial native Discord client (prebuilt binary)
-	pkgver = 1.0.0pre.nightly.20261126.105
+	pkgver = 1.0.0pre.nightly.20261129.108
 	pkgrel = 1
 	url = https://github.com/ViceVerse-cz/Serein
 	arch = x86_64
@@ -33,7 +33,7 @@ pkgbase = serein-bin
 	conflicts = serein
 	options = !strip
 	options = !debug
-	source = serein-1.0.0pre.nightly.20261126.105-x86_64.pkg.tar.zst::https://github.com/ViceVerse-cz/Serein/releases/download/v1.0.0-nightly.20261126.105/serein-v1.0.0-nightly.20261126.105-Linux-arch-serein-1.0.0pre.nightly.20261126.105-1-x86_64.pkg.tar.zst
-	sha256sums = cacb6034ffabe6b68238cb49d8253b7072bbdd04a974bbd977b2049b7640b223
+	source = serein-1.0.0pre.nightly.20261129.108-x86_64.pkg.tar.zst::https://github.com/ViceVerse-cz/Serein/releases/download/v1.0.0-nightly.20261129.108/serein-v1.0.0-nightly.20261129.108-Linux-arch-serein-1.0.0pre.nightly.20261129.108-1-x86_64.pkg.tar.zst
+	sha256sums = 1574a97704d850863ec2db1838d77001338b5fe851ab2cb683115df1cf8fccaa
 
 pkgname = serein-bin
