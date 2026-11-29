@@ -2,7 +2,7 @@
 pkgname=python-comfy-aimdo
 _name=${pkgname#python-}
 _py=cp39
-pkgver=0.5.5
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="AI Model Dynamic Offloader for ComfyUI"
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ _filename_aarch64=${_name//-/_}-$pkgver-$_py-abi3-manylinux2014_aarch64.manylinu
 source_x86_64=("https://files.pythonhosted.org/packages/$_py/${_name::1}/$_name/${_filename_x86_64}")
 source_aarch64=("https://files.pythonhosted.org/packages/$_py/${_name::1}/$_name/${_filename_aarch64}")
 noextract=("${_filename_x86_64}" "${_filename_aarch64}")
-sha512sums_x86_64=('76171d522a4027ede528b7d8a7a5f78d5c40e4be1f6e632ea101dc670e732e8a55bdb1eaf7428a5eb2caac31332f74b48c6dd5926ca2403607f6fd429f1a4c1c')
-sha512sums_aarch64=('395ddef05cc176ab099a809448efad211cdf67cad5865b5a8fd07b9de6c5f49fbbc9f0afc8485348499fe62c236039ba022a8906e43785bc76f8f4c1ff89a0f5')
+sha512sums_x86_64=('1fe8fd6b2e5cad5dc4d8906b40c515e3ce5c090ec6746aa698d7c3419ef00fe1a7f568b6218af379ee6c8cf316b8338423962f8869f6a92e00237d9e062e241d')
+sha512sums_aarch64=('0f57eeb05763f1cad260058e56be1835582b135b8df9ce60bdac1b23214a49d892649151de08ae130d5d7f2b354efb1ac3df8e2c03015dee0cf554323a5693d4')
 
 # build() {
 #   cd ${_name//-/_}-${pkgver}
