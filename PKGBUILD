@@ -6,10 +6,11 @@ pkgdesc="TwilightMC launcher (git)"
 arch=('x86_64')
 url="https://github.com/BlackCatOfficialytb/TwilightMC-OSS"
 license=('AGPL-3.0-only' 'Apache-2.0')
-depends=('webkit2gtk-4.1' 'gtk3' 'openssl' 'alsa-lib')
+depends=('webkit2gtk-4.1' 'gtk3' 'openssl' 'alsa-lib' 'dbus')
 makedepends=('cargo' 'rust' 'npm' 'git')
 provides=('twilightmc')
 conflicts=('twilightmc' 'twilightmc-bin')
+options=('!strip' '!debug')
 source=("twilightmc::git+https://github.com/BlackCatOfficialytb/TwilightMC-OSS.git" "twilightmc-tangled::git+https://tangled.org/BlackCatOfficialytb/TwilightMC-OSS.git")
 sha256sums=('SKIP' 'SKIP')
 
@@ -34,8 +35,13 @@ build() {
 
 package() {
   cd "$srcdir/twilightmc" || cd "$srcdir/twilightmc-tangled"
-  install -Dm755 target/release/twilight "$pkgdir/usr/bin/twilight"
-  install -Dm755 target/release/twilight-ui "$pkgdir/usr/bin/twilight-ui"
+  local bin
+  bin="$(find "${srcdir}" -maxdepth 4 -type f -path '*/target/release/twilight' -print -quit)"
+  [ -n "$bin" ] || { echo "twilight binary not found" >&2; return 1; }
+  install -Dm755 "$bin" "$pkgdir/usr/bin/twilight"
+  local ui
+  ui="$(find "${srcdir}" -maxdepth 4 -type f -path '*/target/release/twilight-ui' -print -quit)"
+  if [ -n "$ui" ]; then install -Dm755 "$ui" "$pkgdir/usr/bin/twilight-ui"; fi
   if [ -f README.md ]; then install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"; fi
   if [ -f LICENSE.md ]; then install -Dm644 LICENSE.md "$pkgdir/usr/share/licenses/$pkgname/LICENSE.md"; fi
 }
