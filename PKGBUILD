@@ -11,8 +11,8 @@
 # both point at the same build, and the app's own electron-updater feed
 # (resources/app-update.yml) uses that host as well, so it is the official
 # release location. Versioned files are served next to the latest aliases and
-# are used here; pkgver is the deb control "Version", cross-checked against
-# latest-linux.yml (asserted in prepare()).
+# are used here; pkgver is the deb control "Version" of that file (bump it from
+# the deb's control archive when upstream ships a release).
 #
 # The deb installs to /opt with a postinst that registers /usr/bin/monkeyai,
 # sets the sandbox helper and loads its AppArmor profile; those steps are
@@ -20,7 +20,7 @@
 
 pkgname=monkeyai-bin
 pkgver=26.1127.2
-pkgrel=1
+pkgrel=2
 _appdir='MonkeyAI'
 pkgdesc='Team AI workspace desktop client (百智办公 / MonkeyAI, official Linux build)'
 arch=('x86_64' 'aarch64')
@@ -47,28 +47,17 @@ install="${pkgname}.install"
 provides=('monkeyai')
 conflicts=('monkeyai')
 options=('!strip')
-# latest-linux.yml is the release manifest the app's own updater reads; it is a
-# moving target, so its checksum (and therefore this package) must be bumped
-# whenever upstream publishes a release. It pins the version for prepare().
-source=("latest-linux.yml::https://release.monkeycode-ai.com/public/monkeyai/desktop/linux/x64/latest-linux.yml")
+# Only the versioned debs are fetched: the versioned URL makes a wrong pkgver
+# fail immediately, and dropping the mutable latest-linux.yml keeps old
+# versions rebuildable instead of breaking as soon as upstream ships a release.
+source=()
 source_x86_64=("monkeyai-${pkgver}-amd64.deb::https://release.monkeycode-ai.com/public/monkeyai/desktop/linux/x64/MonkeyAI-${pkgver}-linux-amd64.deb")
 source_aarch64=("monkeyai-${pkgver}-arm64.deb::https://release.monkeycode-ai.com/public/monkeyai/desktop/linux/arm64/MonkeyAI-${pkgver}-linux-arm64.deb")
 noextract=("monkeyai-${pkgver}-amd64.deb"
            "monkeyai-${pkgver}-arm64.deb")
-sha256sums=('fe78532fca7a6d31a774b5449139cd30047a8fc6b900182b6fc9871203cbdbe8')
+sha256sums=()
 sha256sums_x86_64=('59fba6f4959cc4b9b6a2bbfa0ca5a52fc2f1c6bb6598aea1ae79b9057f5e7db6')
 sha256sums_aarch64=('29d16dd818702c33d10451a16e64d7b95ec09bc77c7a263aa94eb58ef666d8a8')
-
-prepare() {
-  # The versioned deb names are derived from pkgver, so a silently moved
-  # download page cannot ship a package whose pkgver is older than its payload.
-  grep -qx "version: ${pkgver}" "${srcdir}/latest-linux.yml" ||
-    { echo "error: latest-linux.yml does not report ${pkgver}" >&2; return 1; }
-  if [[ "${CARCH}" == 'x86_64' ]]; then
-    grep -q "MonkeyAI-${pkgver}-linux-amd64.deb" "${srcdir}/latest-linux.yml" ||
-      { echo "error: latest-linux.yml does not list the ${pkgver} deb" >&2; return 1; }
-  fi
-}
 
 package() {
   local _deb _tmp _data _icon _size

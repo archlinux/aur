@@ -1,7 +1,7 @@
 pkgbase = monkeyai-bin
 	pkgdesc = Team AI workspace desktop client (百智办公 / MonkeyAI, official Linux build)
 	pkgver = 26.1127.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://work.baizhi.cloud/
 	install = monkeyai-bin.install
 	arch = x86_64
@@ -24,8 +24,6 @@ pkgbase = monkeyai-bin
 	noextract = monkeyai-26.1127.2-amd64.deb
 	noextract = monkeyai-26.1127.2-arm64.deb
 	options = !strip
-	source = latest-linux.yml::https://release.monkeycode-ai.com/public/monkeyai/desktop/linux/x64/latest-linux.yml
-	sha256sums = fe78532fca7a6d31a774b5449139cd30047a8fc6b900182b6fc9871203cbdbe8
 	source_x86_64 = monkeyai-26.1127.2-amd64.deb::https://release.monkeycode-ai.com/public/monkeyai/desktop/linux/x64/MonkeyAI-26.1127.2-linux-amd64.deb
 	sha256sums_x86_64 = 59fba6f4959cc4b9b6a2bbfa0ca5a52fc2f1c6bb6598aea1ae79b9057f5e7db6
 	source_aarch64 = monkeyai-26.1127.2-arm64.deb::https://release.monkeycode-ai.com/public/monkeyai/desktop/linux/arm64/MonkeyAI-26.1127.2-linux-arm64.deb
