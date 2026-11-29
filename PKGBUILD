@@ -6,7 +6,7 @@ _execname=cjsh
 pkgname=${_execname}-bin
 pkgdesc="POSIX shell scripting meets Modern Shell Features"
 
-pkgver=1.5.12
+pkgver=1.5.13
 pkgrel=1
 _appversion=v${pkgver}
 
@@ -45,8 +45,8 @@ sha256sums=('83bf7a41fe45471798fa9db47090a5e62de0b0935a6392ef3db23411c20b5728'
             '9350242d058d08f89d5153b6461ab20a62d1019590a595f0618e96bf2b60e88a'
             'eda9c39b6f7bb47be6cf10b0a1446f8fcd5705847ef10f3d602af0b1a30e1103'
             '191c2c32842f9d28a525ec9b7aefcafb985a5731c0abe1a156e090fe943ab54b')
-sha256sums_x86_64=('d48f753f0d64fad1c5311c1a55019f746cfb83db933ed36b368ab21dd88e0ffc')
-sha256sums_aarch64=('7cbefe33dc7c77fda0ce338eccb603596389f48f88540d786d03eab30dbe9b55')
+sha256sums_x86_64=('00943a4ca849771ea6c9baf2a1549e3b537ec117398928eb1c12d705af0692b2')
+sha256sums_aarch64=('7bd42b284fd5e84f99618b34ad0238b74bc28441342a7cf8583d78e722c8c330')
 
 
 case ${CARCH} in
