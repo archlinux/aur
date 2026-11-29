@@ -2,12 +2,12 @@
 
 pkgname='python-dm-haiku'
 _pkgname=${pkgname#python-}
-pkgver=0.0.15
+pkgver=0.0.16
 pkgrel=1
 pkgdesc='A library for building neural networks in JAX'
 arch=('x86_64')
-url='https://github.com/deepmind/dm-haiku'
-license=('Apache')
+url='https://github.com/google-deepmind/dm-haiku'
+license=('Apache-2.0')
 groups=('deepmind' 'jax')
 depends=('python-absl' 'python-jax' 'python-jmp' 'python-numpy' 'python-tabulate')
 makedepends=('python-build' 'python-installer' 'python-setuptools')
@@ -16,7 +16,7 @@ optdepends=(
 )
 source=("${_pkgname}-${pkgver}.tar.gz::https://github.com/deepmind/${_pkgname}/archive/refs/tags/v${pkgver}.tar.gz"
         'python-dm-haiku.diff')
-sha256sums=('6fde1130d0634007750a1a1f6e26f78b3d09086c428c65565a519d04a6f501ab'
+sha256sums=('7eff4d3c655237d95c1b47bdbc425ce108a0cb1674f6433dc82014d802db4e67'
             'SKIP')
 
 prepare() {
