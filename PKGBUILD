@@ -1,14 +1,29 @@
 # Maintainer: WeeXnes <weexnes@weexnes.dev>
+# Source of truth for the AUR package; CI copies this folder into the AUR repo on every release.
 
 pkgname=controlcenter-daemon
-pkgver=2.0.0
+pkgver=2.1.0
 pkgrel=1
-pkgdesc="ControlCenter Daemon (standalone C# service)"
+pkgdesc="ControlCenter node daemon: telemetry, VMs, services, logs and terminal over an outbound tunnel"
 arch=('x86_64')
 url="https://code.weexnes.dev/ControlCenter/ControlCenter.Daemon"
 license=('GPL3')
-depends=('glibc' 'zlib')
+depends=('glibc' 'zlib' 'util-linux' 'iproute2')
 makedepends=('dotnet-sdk')
+optdepends=('libvirt: virtual machine management'
+            'qemu-base: run KVM guests'
+            'virt-install: clone VMs (virt-clone)'
+            'osinfo-db-tools: operating system list in the VM wizard'
+            'edk2-ovmf: UEFI firmware for VMs'
+            'swtpm: TPM for VMs'
+            'smartmontools: disk health'
+            'lvm2: LVM overview'
+            'docker: container management'
+            'podman: container management'
+            'pacman-contrib: checkupdates for safe update checks'
+            'firewalld: firewall management'
+            'ufw: firewall management'
+            'wireguard-tools: WireGuard peer status')
 provides=('controlcenter-daemon')
 conflicts=('controlcenter-daemon-git')
 options=('!strip')
@@ -26,14 +41,10 @@ build() {
 package() {
   install -d "$pkgdir/opt/controlcenter-daemon"
   cp -r "$srcdir/output/"* "$pkgdir/opt/controlcenter-daemon/"
-
-  # Make executable
   chmod +x "$pkgdir/opt/controlcenter-daemon/ControlCenter.Daemon"
 
-  # Link to /usr/local/bin (Actually /usr/bin is better for AUR packages, but sticking to standard /usr/bin)
   install -d "$pkgdir/usr/bin"
   ln -s /opt/controlcenter-daemon/ControlCenter.Daemon "$pkgdir/usr/bin/controlcenter-daemon"
 
-  # Install systemd service
   install -Dm644 "$srcdir/controlcenter-daemon.service" "$pkgdir/usr/lib/systemd/system/controlcenter-daemon.service"
 }

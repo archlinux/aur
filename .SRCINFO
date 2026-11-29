@@ -1,6 +1,6 @@
 pkgbase = controlcenter-daemon
-	pkgdesc = ControlCenter Daemon (standalone C# service)
-	pkgver = 2.0.0
+	pkgdesc = ControlCenter node daemon: telemetry, VMs, services, logs and terminal over an outbound tunnel
+	pkgver = 2.1.0
 	pkgrel = 1
 	url = https://code.weexnes.dev/ControlCenter/ControlCenter.Daemon
 	install = controlcenter-daemon.install
@@ -9,10 +9,26 @@ pkgbase = controlcenter-daemon
 	makedepends = dotnet-sdk
 	depends = glibc
 	depends = zlib
+	depends = util-linux
+	depends = iproute2
+	optdepends = libvirt: virtual machine management
+	optdepends = qemu-base: run KVM guests
+	optdepends = virt-install: clone VMs (virt-clone)
+	optdepends = osinfo-db-tools: operating system list in the VM wizard
+	optdepends = edk2-ovmf: UEFI firmware for VMs
+	optdepends = swtpm: TPM for VMs
+	optdepends = smartmontools: disk health
+	optdepends = lvm2: LVM overview
+	optdepends = docker: container management
+	optdepends = podman: container management
+	optdepends = pacman-contrib: checkupdates for safe update checks
+	optdepends = firewalld: firewall management
+	optdepends = ufw: firewall management
+	optdepends = wireguard-tools: WireGuard peer status
 	provides = controlcenter-daemon
 	conflicts = controlcenter-daemon-git
 	options = !strip
-	source = controlcenter-daemon-2.0.0.tar.gz::https://code.weexnes.dev/~downloads/projects/74/archives?revision=2.0.0&format=tgz
+	source = controlcenter-daemon-2.1.0.tar.gz::https://code.weexnes.dev/~downloads/projects/74/archives?revision=2.1.0&format=tgz
 	source = controlcenter-daemon.service
 	sha256sums = SKIP
 	sha256sums = SKIP
