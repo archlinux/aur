@@ -1,6 +1,6 @@
 pkgbase = reflectcpp-git
 	pkgdesc = A C++20 library for fast serialization, deserialization and validation using reflection
-	pkgver = 0.27.1.r18.g5ac7b16e
+	pkgver = 0.27.1.r20.g290bdb24
 	pkgrel = 1
 	url = https://github.com/getml/reflect-cpp
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = reflectcpp-git
 	depends = tomlplusplus
 	depends = yaml-cpp
 	provides = reflectcpp
-	provides = reflectcpp=0.27.1.r18.g5ac7b16e
+	provides = reflectcpp=0.27.1.r20.g290bdb24
 	conflicts = reflectcpp
 	source = git+https://github.com/getml/reflect-cpp.git
 	sha256sums = SKIP
