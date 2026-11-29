@@ -4,8 +4,8 @@
 # Contributor: Bill Fraser <wfraser@codewise.org>
 # Contributor: Felipe Contreras <felipe.contreras@gmail.com>
 
-pkgname=lib32-flex
-pkgver=2.7.6
+pkgname=flex
+pkgver=2.7.9
 pkgrel=1
 pkgdesc="A tool for generating text-scanning programs"
 arch=('x86_64')
@@ -18,9 +18,11 @@ depends+=("flex>=${pkgver}")
 options=('!debug')
 _srcdir="flex-$pkgver"
 source=("https://github.com/westes/flex/releases/download/v$pkgver/flex-$pkgver.tar.gz")
-sha256sums=('d7aedd600702e6a42d221f799bcd10c274254fbfafab49b6fb9c03573e3d92de')
+sha256sums=('eda7d158abe845c49956554488a0749a637891124824a77ab16dadbe0ce58eb7')
 validpgpkeys=('56D664C70CC2364CF5164914B7DFE8BB6C241FED'  # Flex Releases
               '56C67868E93390AA1039AD1CE4B29C8D64885307') # Will Estes
+
+pkgname="lib32-${pkgname}"
 
 build() {
 	cd "${_srcdir}"
