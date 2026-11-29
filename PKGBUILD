@@ -3,7 +3,7 @@
 
 _name=plotnine
 pkgname=python-$_name
-pkgver=0.15.8
+pkgver=0.15.9
 pkgrel=1
 pkgdesc='A grammar of graphics for python'
 arch=(any)
@@ -39,7 +39,7 @@ makedepends=(
 # 	python-geopandas
 # )
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/${_name}/${_name}-${pkgver}.tar.gz")
-sha256sums=('d3859997c3abd6edff6dee376d912716e75bbe0b0099b7054176d84fe11e8e20')
+sha256sums=('1e128aea448944e26130ec595b36fb3f8711215cc0a1b8d75612e4887566e0d2')
 
 build() {
 	cd "${_name}-${pkgver}"
