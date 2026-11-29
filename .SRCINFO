@@ -1,16 +1,16 @@
 pkgbase = justray-bin
 	pkgdesc = A modern VPN client that lives in your terminal
-	pkgver = 1.9.3
+	pkgver = 1.9.4
 	pkgrel = 1
 	url = https://github.com/luynrs/justray
 	license = GPL-3.0-or-later
 	conflicts = justray
 	provides = justray
 	arch = aarch64
-	source_aarch64 = justray-bin_1.9.3_aarch64.tar.gz::https://github.com/luynrs/justray/releases/download/v1.9.3/justray-1.9.3-linux-arm64.tar.gz
-	sha256sums_aarch64 = 7c138109c1e9b92cae0cbd4833382832c0e83e4065e31134e11b216b1868eef0
+	source_aarch64 = justray-bin_1.9.4_aarch64.tar.gz::https://github.com/luynrs/justray/releases/download/v1.9.4/justray-1.9.4-linux-arm64.tar.gz
+	sha256sums_aarch64 = b26a421c40e9d057720c94df38f0900445a3d1dea0b08b4152f231145ae29d9d
 	arch = x86_64
-	source_x86_64 = justray-bin_1.9.3_x86_64.tar.gz::https://github.com/luynrs/justray/releases/download/v1.9.3/justray-1.9.3-linux-amd64.tar.gz
-	sha256sums_x86_64 = 06497d08706e57215e139c1818f5e17231752b5d126e235ebeffb1d30fd2d86d
+	source_x86_64 = justray-bin_1.9.4_x86_64.tar.gz::https://github.com/luynrs/justray/releases/download/v1.9.4/justray-1.9.4-linux-amd64.tar.gz
+	sha256sums_x86_64 = ab382f974334d5ded4295b5394e69c78bb71d23c02710054c094e73688c396a8
 	
 pkgname = justray-bin
