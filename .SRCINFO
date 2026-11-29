@@ -1,0 +1,19 @@
+pkgbase = libretro-n64emu-git
+	pkgdesc = N64 emulator for libretro.
+	pkgver = r150.510ab1a
+	pkgrel = 1
+	url = https://github.com/mlcodewerks/n64emu
+	arch = x86_64
+	arch = i686
+	arch = aarch64
+	arch = armv7h
+	groups = libretro
+	license = BSD-3-Clause
+	makedepends = git
+	depends = libretro-core-info
+	provides = libretro-n64emu
+	conflicts = libretro-n64emu
+	source = git+https://github.com/mlcodewerks/n64emu.git
+	sha256sums = SKIP
+
+pkgname = libretro-n64emu-git
