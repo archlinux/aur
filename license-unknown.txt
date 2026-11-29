@@ -1,0 +1,6 @@
+As of 2026-11-29 it is unknown what the license of this distribution is, given
+that there is no copyright notice in the module or a license file.
+
+Assume full copyright to the author Yuval Kogman. The author likely forgot to
+add them since some of their distributions include at least a copyright notice.
+See https://metacpan.org/author/NUFFIN/.

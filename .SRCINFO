@@ -1,0 +1,18 @@
+pkgbase = perl-devel-stderr-indent
+	pkgdesc = Indents STDERR to aid in print-debugging recursive algorithms.
+	pkgver = 0.06
+	pkgrel = 1
+	url = https://metacpan.org/dist/Devel-STDERR-Indent
+	arch = any
+	license = LicenseRef-unknown
+	makedepends = perl-extutils-makemaker
+	depends = perl
+	depends = perl-moose
+	depends = perl-namespace-clean
+	depends = perl-sub-exporter
+	depends = perl-task-weaken
+	options = !emptydirs
+	source = https://cpan.metacpan.org/authors/id/N/NU/NUFFIN/Devel-STDERR-Indent-0.06.tar.gz
+	sha256sums = 9e944836f75a6741c414da15957234025c056005cd67f86d117c99ce66b43303
+
+pkgname = perl-devel-stderr-indent
