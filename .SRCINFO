@@ -1,0 +1,19 @@
+pkgbase = holyiot-beacon-config-git
+	pkgdesc = Configure Holyiot BLE beacons (UUID, major/minor, name, TX power, interval) from Linux without the vendor app
+	pkgver = r4.9b8ad4f
+	pkgrel = 1
+	url = https://github.com/michaelsidenius/holyiot-beacon-config
+	arch = any
+	license = MIT
+	makedepends = git
+	depends = python
+	depends = python-bleak
+	depends = bluez
+	optdepends = bluez-utils: btmon for status --hci-timing
+	optdepends = sudo: status --hci-timing
+	provides = holyiot-beacon-config
+	conflicts = holyiot-beacon-config
+	source = git+https://github.com/michaelsidenius/holyiot-beacon-config.git
+	sha256sums = SKIP
+
+pkgname = holyiot-beacon-config-git
