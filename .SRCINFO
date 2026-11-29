@@ -1,6 +1,6 @@
 pkgbase = cyberdropdownloader
 	pkgdesc = Bulk asynchronous downloader for multiple file hosts
-	pkgver = 10.17.1
+	pkgver = 10.17.3
 	pkgrel = 1
 	url = https://github.com/Cyberdrop-DL/cyberdrop-dl
 	arch = any
@@ -44,7 +44,7 @@ pkgbase = cyberdropdownloader
 	optdepends = python-lxml: Faster HTML parsing
 	conflicts = cyberdrop-dl
 	conflicts = cyberdrop-dl-git
-	source = https://files.pythonhosted.org/packages/source/c/cyberdrop_dl_patched/cyberdrop_dl_patched-10.17.1.tar.gz
-	sha256sums = a21637adefa83ad1ed1144a8a8264361c8665b9c3ea138ae5d46fe9e7b34fa6e
+	source = https://files.pythonhosted.org/packages/source/c/cyberdrop_dl_patched/cyberdrop_dl_patched-10.17.3.tar.gz
+	sha256sums = 5702d8a8fcbc094065ec76a23f804681045a24d0354d7ee5bc62c7868f16b07c
 
 pkgname = cyberdropdownloader
