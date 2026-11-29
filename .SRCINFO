@@ -1,7 +1,7 @@
 pkgbase = python-jaxlib-cuda
 	pkgdesc = XLA library for JAX
-	pkgver = 0.9.0
-	pkgrel = 3
+	pkgver = 0.12.1
+	pkgrel = 1
 	url = https://github.com/jax-ml/jax
 	arch = x86_64
 	groups = jax
@@ -11,23 +11,24 @@ pkgbase = python-jaxlib-cuda
 	makedepends = python-installer
 	makedepends = python-setuptools
 	makedepends = python-wheel
-	depends = cuda
-	depends = cudnn
-	depends = nccl
-	depends = python-jaxlib
+	makedepends = xxd
+	depends = cuda>=13.4
+	depends = cudnn>=9.12.0
+	depends = nccl>=2.30.7
+	depends = python-jaxlib=0.12.1
 	depends = python-ml-dtypes
 	depends = python-numpy
 	depends = python-scipy
-	noextract = bazel-7.7.0-linux-x86_64
-	source = jax-0.9.0.tar.gz::https://github.com/jax-ml/jax/archive/refs/tags/jax-v0.9.0.tar.gz
-	source = jax-xla-0.9.0.tar.gz::https://github.com/openxla/xla/archive/bb760b047bdbfeff962f0366ad5cc782c98657e0.tar.gz
-	source = bazel-7.7.0-linux-x86_64::https://github.com/bazelbuild/bazel/releases/download/7.7.0/bazel-7.7.0-linux-x86_64
+	noextract = bazel-9.3.1-linux-x86_64
+	source = jax-0.12.1.tar.gz::https://github.com/jax-ml/jax/archive/refs/tags/jax-v0.12.1.tar.gz
+	source = jax-xla-0.12.1.tar.gz::https://github.com/openxla/xla/archive/97b8433b3ed82b78b742f751d2c7f510e5d78d25.tar.gz
+	source = https://releases.bazel.build/9.3.1/release/bazel-9.3.1-linux-x86_64
 	source = bazelrc.sh
 	source = jax.diff
 	source = xla.diff
-	sha256sums = 8525c72ac7ea01851297df5b25ca4622c65299c265c87dfe78420bb29e7b1bb3
-	sha256sums = 665ec74f3ca69905ac21dbf075ccaeed97755d8e125e068a4297b5c6c35d3a5c
-	sha256sums = fe7e799cbc9140f986b063e06800a3d4c790525075c877d00a7112669824acbf
+	sha256sums = be61de89ec651bd896544cab1bfb458286625c1749a73b0d143971eb5291d96a
+	sha256sums = d938d6b873fa15c8f0c017bb58da4757fe78901ae2677ac88d24ed5a51763bb2
+	sha256sums = 7f775b54bbec487efaf0f49ccda1d2ed02cd34f582edfdd6aeeec76e39ef585c
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP

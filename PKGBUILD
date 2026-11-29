@@ -1,18 +1,18 @@
 # Maintainer: Daniel Bershatsky <bepshatsky@yandex.ru>
 
 pkgname=python-jaxlib-cuda
-pkgver=0.9.0
-pkgrel=3
+pkgver=0.12.1
+pkgrel=1
 pkgdesc='XLA library for JAX'
 arch=('x86_64')
 url='https://github.com/jax-ml/jax'
 license=('Apache-2.0')
 groups=('jax')
 depends=(
-    'cuda'
-    'cudnn'
-    'nccl'
-    'python-jaxlib'
+    'cuda>=13.4'
+    'cudnn>=9.12.0'
+    'nccl>=2.30.7'
+    "python-jaxlib=$pkgver"
     'python-ml-dtypes'
     'python-numpy'
     'python-scipy'
@@ -23,43 +23,42 @@ makedepends=(
     'python-installer'
     'python-setuptools'
     'python-wheel'
+    'xxd'
 )
-_bazel_ver=7.7.0
-_xla_sha='bb760b047bdbfeff962f0366ad5cc782c98657e0'
+_bazel_ver=9.3.1
+_xla_sha='97b8433b3ed82b78b742f751d2c7f510e5d78d25'
 source=("jax-${pkgver}.tar.gz::$url/archive/refs/tags/jax-v${pkgver}.tar.gz"
         "jax-xla-${pkgver}.tar.gz::https://github.com/openxla/xla/archive/${_xla_sha}.tar.gz"
-        "bazel-${_bazel_ver}-linux-x86_64::https://github.com/bazelbuild/bazel/releases/download/${_bazel_ver}/bazel-${_bazel_ver}-linux-x86_64"
+        "https://releases.bazel.build/${_bazel_ver}/release/bazel-${_bazel_ver}-linux-x86_64"
         'bazelrc.sh'
         'jax.diff'
         'xla.diff')
 noextract=("bazel-${_bazel_ver}-linux-x86_64")
-sha256sums=('8525c72ac7ea01851297df5b25ca4622c65299c265c87dfe78420bb29e7b1bb3'
-            '665ec74f3ca69905ac21dbf075ccaeed97755d8e125e068a4297b5c6c35d3a5c'
-            'fe7e799cbc9140f986b063e06800a3d4c790525075c877d00a7112669824acbf'
+sha256sums=('be61de89ec651bd896544cab1bfb458286625c1749a73b0d143971eb5291d96a'
+            'd938d6b873fa15c8f0c017bb58da4757fe78901ae2677ac88d24ed5a51763bb2'
+            '7f775b54bbec487efaf0f49ccda1d2ed02cd34f582edfdd6aeeec76e39ef585c'
             'SKIP'
             'SKIP'
             'SKIP')
 
 prepare() {
-    mkdir -p {base,cache,dist,repo,sandbox}
+    mkdir -p {base,cache,repo,sandbox}
 
-    ln -sf "$(readlink bazel-${_bazel_ver}-linux-x86_64)" "$srcdir/bazel"
-    chmod +x $srcdir/bazel-${_bazel_ver}-linux-x86_64
+    install -m755 "bazel-${_bazel_ver}-linux-x86_64" bazel
 
     env -i srcdir="${srcdir}" envsubst < bazelrc.sh > bazelrc
 
     cd "$srcdir/jax-jax-v$pkgver"
-    patch -p 1 -i ../jax.diff
+    patch -Np1 -i "$srcdir/jax.diff"
 
     cd "$srcdir/xla-$_xla_sha"
-    patch -p 1 -i ../xla.diff
+    # The local module override bypasses the patches in JAX's archive_override.
+    patch -Np1 -i "$srcdir/jax-jax-v$pkgver/third_party/xla/wsl_vmm_large_allocations.patch"
+    patch -Np1 -i "$srcdir/xla.diff"
 }
 
 build() {
     cd jax-jax-v$pkgver
-
-    # Override default version.
-    export JAXLIB_RELEASE=$pkgver
 
     # ArchLinux have been started to use source fortification level 3 since
     # 2023. It is too restrictive to build complex projects.
@@ -68,20 +67,17 @@ build() {
     export CFLAGS="${CFLAGS/-Wp,-D_FORTIFY_SOURCE=3/} -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2"
     export CXXFLAGS="${CXXFLAGS/-Wp,-D_FORTIFY_SOURCE=3/} -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2"
 
-    ../bazel-${_bazel_ver}-linux-x86_64 --bazelrc=../bazelrc build \
-        --override_repository=cuda_crt="$(realpath $srcdir/../cuda_crt)" \
-        --override_repository=xla="${srcdir}/xla-${_xla_sha}" \
-        //jaxlib/tools:jax_cuda13_plugin_wheel
+    ../bazel --bazelrc=../bazelrc build \
+        --override_module=xla="${srcdir}/xla-${_xla_sha}" \
+        //jaxlib/tools:jax_cuda13_plugin_wheel \
+        //jaxlib/tools:jax_cuda13_pjrt_wheel
 }
 
 package() {
     cd jax-jax-v$pkgver
     install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 
-    bazel_bin=$(../bazel-${_bazel_ver}-linux-x86_64 --bazelrc=../bazelrc \
-                info bazel-bin 2> /dev/null)
-    wheel_abi=cp314-cp314-manylinux_2_27_x86_64
-    wheel="jax_cuda13_plugin-${pkgver}.dev0+selfbuilt-${wheel_abi}.whl"
-    python -m installer --compile-bytecode=1 --destdir=$pkgdir \
-        "${bazel_bin}/jaxlib/tools/dist/$wheel"
+    python -m installer --compile-bytecode=1 --destdir="$pkgdir" \
+        "bazel-bin/jaxlib/tools/dist/jax_cuda13_plugin-${pkgver}-cp314-cp314-manylinux_2_27_x86_64.whl" \
+        "bazel-bin/jaxlib/tools/dist/jax_cuda13_pjrt-${pkgver}-py3-none-manylinux_2_27_x86_64.whl"
 }
