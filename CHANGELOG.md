@@ -2,6 +2,20 @@
 
 All the changes made to runa are documented here.
 
+## [0.16.1] - 2026-11-29
+
+#### Command runner output fix
+
+### Fixed
+- **Command outputs**: All non terminal commands (`terminal = false`, `output = "message"` and `output = "overlay"`) now run in their own process group on Unix, preventing them from reading terminal input from runa.
+
+### Internal
+- **Dependencies**: Ran `cargo update`.
+
+
+---
+
+
 ## [0.16.0] - 2026-11-29
 
 #### Customizable command output widgets, trash/recycle-bin view and more.

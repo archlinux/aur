@@ -1,6 +1,6 @@
 pkgbase = runa-bin
 	pkgdesc = A fast and lightweight terminal file manager written in Rust
-	pkgver = 0.16.0
+	pkgver = 0.16.1
 	pkgrel = 1
 	url = https://github.com/runa-fm/runa
 	changelog = CHANGELOG.md
@@ -11,11 +11,11 @@ pkgbase = runa-bin
 	depends = libgcc
 	provides = runa
 	conflicts = runa
-	source_x86_64 = runa-bin-0.16.0-x86_64-gnu.tar.gz::https://github.com/runa-fm/runa/releases/download/v0.16.0/runa-linux-x86_64-gnu.tar.gz
-	sha256sums_x86_64 = d1638155fc62795d42616c52196c63de8bfdca4dcf9c5dadf35b3a61207028a9
-	source_aarch64 = runa-bin-0.16.0-aarch64-gnu.tar.gz::https://github.com/runa-fm/runa/releases/download/v0.16.0/runa-linux-aarch64-gnu.tar.gz
-	sha256sums_aarch64 = 31450ce61a90b7082bbf0f38e0bd47b045bcaf43d9e24c5f3a2715af07a01a08
-	source_ppc64le = runa-bin-0.16.0-ppc64le-gnu.tar.gz::https://github.com/runa-fm/runa/releases/download/v0.16.0/runa-linux-ppc64le-gnu.tar.gz
-	sha256sums_ppc64le = 05c4a6db61b35de1a2f613171b06f639ab539585a5f6699ab91115d8c77cdb86
+	source_x86_64 = runa-bin-0.16.1-x86_64-gnu.tar.gz::https://github.com/runa-fm/runa/releases/download/v0.16.1/runa-linux-x86_64-gnu.tar.gz
+	sha256sums_x86_64 = 45115026b19f88c43e0f61873ab16677b3bb20bf22b1f93ff314e14086a15e22
+	source_aarch64 = runa-bin-0.16.1-aarch64-gnu.tar.gz::https://github.com/runa-fm/runa/releases/download/v0.16.1/runa-linux-aarch64-gnu.tar.gz
+	sha256sums_aarch64 = d4da3a677a3561c45f275a07f973b0cbbbabf4fd1153ed760f6a1f9ed27acc78
+	source_ppc64le = runa-bin-0.16.1-ppc64le-gnu.tar.gz::https://github.com/runa-fm/runa/releases/download/v0.16.1/runa-linux-ppc64le-gnu.tar.gz
+	sha256sums_ppc64le = 9d2d290f443912daf5e4ab4888a3c978c255cc017096aa47851672304470e754
 
 pkgname = runa-bin
