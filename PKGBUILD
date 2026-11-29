@@ -7,9 +7,9 @@
 # Hardware support is limited. Nvidia cards should work fine.
 # If you're running a hybrid setup, try with primusrun/optirun.
 
-# Get the source file DaVinci_Resolve_Studio_${pkgver}_Linux.zip from:
-# https://www.blackmagicdesign.com/support/family/davinci-resolve-and-fusion
-# and save it in the same directory of this PKGBUILD
+# DaVinci_Resolve_Studio_${pkgver}_Linux.zip is downloaded automatically by
+# davinci-resolve-studio-download.sh (Studio downloads need no registration).
+# A zip saved by hand next to this PKGBUILD is used as is.
 
 # This variant applies josephg/resolve-aacfix at build time for AAC support
 # the e9patch trampolines are compiled and spliced into bin/resolve, and the 
@@ -20,7 +20,7 @@
 _pkgname=resolve
 pkgname=davinci-resolve-studio-aacfix
 pkgver=21.2
-pkgrel=2
+pkgrel=3
 pkgdesc='Professional A/V post-production software suite from Blackmagic Design. Studio edition with AAC audio decode restored (resolve-aacfix), requires license key or license dongle.'
 arch=('x86_64')
 url="https://www.blackmagicdesign.com/support/family/davinci-resolve-and-fusion"
@@ -46,12 +46,17 @@ conflicts=('davinci-resolve' 'davinci-resolve-beta' 'davinci-resolve-studio'
 _aacfix_ver=0.1.1
 _e9patch_commit=682ab1f7f0480aa45edf1fd94457e5ee2dd01043
 _ffmpeg_ver=6.0.1
-source=("file://DaVinci_Resolve_Studio_${pkgver}_Linux.zip"
+# Blackmagic download id, to bump with pkgver:
+#   curl -s https://www.blackmagicdesign.com/api/support/latest-stable-version/davinci-resolve-studio/linux \
+#     | jq -r '.linux | "\(.major).\(.minor).\(.releaseNum) \(.downloadId)"'
+_downloadid=fff76b4e83b746cbbfaf743a4750261c
+source=("DaVinci_Resolve_Studio_${pkgver}_Linux.zip::bmd://${_downloadid}"
         "davinci-control-panels-setup.sh"
         "resolve-aacfix-${_aacfix_ver}.tar.gz::https://github.com/josephg/resolve-aacfix/archive/refs/tags/v${_aacfix_ver}.tar.gz"
         "e9patch::git+https://github.com/GJDuck/e9patch.git#commit=${_e9patch_commit}"
         "https://ffmpeg.org/releases/ffmpeg-${_ffmpeg_ver}.tar.xz"{,.asc}
-        "resolve-aacfix-gate1-register.patch")
+        "resolve-aacfix-gate1-register.patch"
+        "davinci-resolve-studio-download.sh")
 # The ffmpeg tarball sum below is a placeholder: run `updpkgsums` once.
 sha256sums=('6f90643d81c9db57f248d910ce1ec55247779f3e07123e719bafd84dec6c4a2d'
             'f17236fd68cead727c647bc31404e402922cdd491df5526f4b62364cbef9d3b8'
@@ -59,7 +64,10 @@ sha256sums=('6f90643d81c9db57f248d910ce1ec55247779f3e07123e719bafd84dec6c4a2d'
             '1384cf1df809ae4429cf42ce55cefc081766a6baa5c51537dd9ef083ccebbe13'
             '9b16b8731d78e596b4be0d720428ca42df642bb2d78342881ff7f5bc29fc9623'
             'SKIP'
-            'e10a8fa4c1500bed75890f559cc8962e928a7b0b450e4f880d97f73d53f4afc9')
+            'e10a8fa4c1500bed75890f559cc8962e928a7b0b450e4f880d97f73d53f4afc9'
+            '4d2834530e4f39597afca2c2543e6b284fcd3d7aaebe7eb800453eededc407af')
+# Agents run from $SRCDEST, hence the absolute (space-escaped) path.
+DLAGENTS+=("bmd::/usr/bin/bash ${startdir// /\\ }/davinci-resolve-studio-download.sh %u %o")
 validpgpkeys=('FCF986EA15E6E293A5644F10B4322F04D67658D8') # FFmpeg release signing key
 # Extracted from scratch in prepare(), see there.
 noextract=("ffmpeg-${_ffmpeg_ver}.tar.xz")
