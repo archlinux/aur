@@ -1,7 +1,7 @@
 # Maintainer: Sebastian Korotkiewicz <skorotkiewicz@gmail.com>
 pkgname=effectcraft-bin
 _pkgname=${pkgname%-bin}
-pkgver=0.25.1
+pkgver=0.26.0
 pkgrel=1
 pkgdesc='Motion graphics and visual effects compositor (prebuilt binaries)'
 arch=('x86_64' 'aarch64')
@@ -31,8 +31,8 @@ sha256sums=('5c7208b499b28b7589a014a6d5517ae6912923b197dd2f3f0323c7d512bb614d'
             '262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a'
             'a76abf002c49097d146e86740a3105a5d00450b1592e820a1109a8c5680cd697'
             'cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a')
-sha256sums_x86_64=('6f29ff7e0359909fe1dbf6fd3cfd8430a0362349b612c5eb2cfc8fee7b9e2760')
-sha256sums_aarch64=('a4a96c8db77030ab2b2c2418361aebef44edb29794b5c064b3b8c811e9eaa523')
+sha256sums_x86_64=('d176035efd5abb0a8b55e387504aa9cf71d00b4fbd562d20f68fadf6fec73757')
+sha256sums_aarch64=('4a91cf28ab393173e5fee65db7d83b35ca0bf7ac2fa9d1294217603d12973fce')
 
 package() {
   cd "$srcdir/$_pkgname-$pkgver-linux-$CARCH"
