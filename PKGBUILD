@@ -4,7 +4,7 @@
 _author=ETHER
 _dist=Web-Simple
 pkgname=perl-${_dist@L}
-pkgver=0.036
+pkgver=0.037
 pkgrel=1
 pkgdesc='A quick and easy way to build simple web applications'
 arch=('any')
@@ -38,7 +38,7 @@ optdepends=(
 )
 options=('!emptydirs')
 source=("https://cpan.metacpan.org/authors/id/${_author::1}/${_author::2}/$_author/$_dist-$pkgver.tar.gz")
-sha256sums=('bdf6ba641274a37ffa8e36b1aac8df397c2428e2404856a46474561075bcc064')
+sha256sums=('16ece25a3cbccef6c21f6f27a62aaeb3c70483b4a7e5778cae17447b194c3ab0')
 
 build()
 {
