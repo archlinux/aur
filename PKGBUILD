@@ -3,7 +3,7 @@
 _pkgauthor=overcuriousity
 _pkgname=bitvault
 pkgname=${_pkgname}-bin
-pkgver=2026.11.7
+pkgver=2026.11.8
 _pkgvername=v${pkgver}
 pkgrel=1
 pkgdesc="A secure, configurable file-sharing and URL shortening web app written in Rust."
@@ -27,8 +27,8 @@ source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/$
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-${pkgver}-${_barch[1]}-offline.tar.gz")
 sha256sums=('89dc84174bf4bdc8895f75625e535401a108418ff9cb207f0776b414cf7e2f0a'
             'b6852f1d215f82b8d31a5556ba62c146733e98d9805e88b5f2c580d1250c3944')
-sha256sums_x86_64=('02890b3b1f7c72386e054b7deacece3cdcfb6efeeb2067781a0f88fd5b356b40')
-sha256sums_aarch64=('30f58e38118d806778179a396781ad225087375bd1e1c22a0055d6e8d8388c13')
+sha256sums_x86_64=('fee54d8d11757620f68511f48465f8adb50ddcaca62548b08598721e80040652')
+sha256sums_aarch64=('9fd07abc19f0b3e54dc8bfe38367b73be8c69f136d718ecfe1b0060c0cdde524')
 
 
 case ${CARCH} in
