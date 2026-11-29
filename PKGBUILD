@@ -8,7 +8,7 @@
 # Maintainer: Eser KUBALI <eserlxl@gmail.com>
 
 pkgname=linux-cleaner
-pkgver=1.10.0
+pkgver=1.11.0
 pkgrel=1
 pkgdesc='Safe, configuration-driven cleaner for caches and temporary files'
 arch=('any')
@@ -19,7 +19,7 @@ optdepends=('pacman-contrib: paccache-based package-cache actions' 'libnotify: d
 backup=('etc/linux-cleaner/cleaner.conf')
 install='linux-cleaner.install'
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('49653a1631d22b5fd907e2ccf001297632b47b047c18762b742a6b6f9a12de4f2bc0e108d6ca8ac412e28951c1734baf8c4c13a94fedb39deb2b27b9344766d0')
+b2sums=('6008a18333969baa70527f56a9d31935223a2f3855f01e9df32d1511654f6e15af7c610b4568a40f51d32617cf0444b4a2f55f876e0da611676dd23559f03cd7')
 
 build() {
     cd "$srcdir/cleaner-$pkgver"
