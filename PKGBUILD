@@ -1,11 +1,11 @@
 pkgname=pock
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Fast translator popup for X11 desktops like dwm, with a command line and a local history"
 arch=('x86_64')
 url="https://pock.saeed.cool"
 license=('MIT')
-depends=('alsa-lib' 'glibc' 'libgcc')
+depends=('alsa-lib' 'glibc' 'libgcc' 'libx11' 'libxcursor' 'libxi' 'libxkbcommon-x11')
 options=('!debug' '!lto')
 makedepends=('cargo')
 optdepends=('tesseract: read text on screen'
@@ -13,7 +13,7 @@ optdepends=('tesseract: read text on screen'
             'tesseract-data-ara: read arabic text on screen'
             'espeak-ng: offline pronunciation')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/saeeedhany/pock/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('619005c7a7b2d376da765b402d78655d9140ce54436d417eca9c9b7c3ac94694')
+sha256sums=('c7e643a8dad42f77850b0055b73f4ca36c342ae24e3afeb3676cea4f5131943b')
 
 prepare() {
   cd "$pkgname-$pkgver"
