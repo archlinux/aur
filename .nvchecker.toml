@@ -1,0 +1,4 @@
+[switchtop]
+source = "git"
+git = "https://github.com/oso/switchtop.git"
+prefix = "v"
