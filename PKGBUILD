@@ -1,7 +1,7 @@
 # rootapp-bin
 pkgname=rootapp-bin
 pkgver=0.9.167
-pkgrel=1
+pkgrel=3
 pkgdesc="Root App is a new Discord alternative, designed for gaming communities and large online groups"
 arch=('x86_64')
 url="https://www.rootapp.com"
@@ -54,7 +54,6 @@ depends=('alsa-lib'
 provides=('rootapp')
 conflicts=('rootapp')
 optdepends=('bluez: org.bluez Bluetooth service (bluetooth.service) for Web Bluetooth peripherals'
-            'cups: org.cups.cupsd printing service (socket-activated cups.socket) for the Chromium portal Print interface and the libcups.so.2 client'
             'xdg-desktop-portal: file-picker and screen-share dialogs'
             'xdg-desktop-portal-gnome: file-picker, settings and screen-share backend on GNOME'
             'xdg-desktop-portal-gtk: file-picker and settings backend on GTK desktops'
@@ -77,8 +76,6 @@ optdepends=('bluez: org.bluez Bluetooth service (bluetooth.service) for Web Blue
             'gnome-keyring: org.freedesktop.secrets service for session-token and password storage on GNOME and GTK desktops'
             'gnome-shell-extension-appindicator: org.kde.StatusNotifierItem tray host on GNOME'
             'plasma-desktop: org.kde.StatusNotifierWatcher tray host on KDE Plasma'
-            'fcitx5: org.fcitx.Fcitx input-method service for Avalonia D-Bus IME on Fcitx (alternative to ibus)'
-            'ibus: org.freedesktop.IBus.InputContext/Portal/Service input-method service probed by the payload (Avalonia IME); Arch ships it as ibus'
             'kwallet: Plasma 6 secret storage (ksecretd) and kwalletd6 wallet for session-token and password storage on KDE Plasma'
             'snixembed: StatusNotifierItem-to-XEmbed bridge for trays on minimal X11 sessions'
             'waybar: org.kde.StatusNotifierWatcher tray host on wlroots compositors'
@@ -113,7 +110,7 @@ prepare() {
 
 package() {
     install -dm755 "${pkgdir}/opt/${pkgname}"
-    cp -r "${srcdir}/squashfs-root/"* "${pkgdir}/opt/${pkgname}/"
+    cp -a "${srcdir}/squashfs-root/." "${pkgdir}/opt/${pkgname}/"
     chmod 755 "${pkgdir}/opt/${pkgname}/AppRun"
 
     rm -f "${pkgdir}/opt/${pkgname}/usr/bin/Root.dbg"
