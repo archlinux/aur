@@ -1,0 +1,24 @@
+pkgbase = doppler-git
+	pkgdesc = Two synchronized shuffle playlists for desktop and phone
+	pkgver = 1.0.39.r0.g3d6c3a7
+	pkgrel = 1
+	url = https://github.com/ieatfood314/doppler
+	arch = any
+	license = MIT
+	license = OFL-1.1
+	makedepends = git
+	depends = python
+	depends = mpv
+	depends = hicolor-icon-theme
+	optdepends = python-mutagen: audio metadata support for the hub
+	optdepends = ffmpeg: cover thumbnails and fallback audio metadata support
+	optdepends = qt6-declarative: desktop window
+	optdepends = python-dbus: media keys and tray icon
+	optdepends = python-gobject: media keys and tray icon
+	optdepends = libayatana-appindicator: tray icon
+	provides = doppler=1.0.39.r0.g3d6c3a7
+	conflicts = doppler
+	source = doppler::git+https://github.com/ieatfood314/doppler.git
+	sha256sums = SKIP
+
+pkgname = doppler-git
