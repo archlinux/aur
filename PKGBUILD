@@ -1,6 +1,6 @@
 # Maintainer: Evert Vorster <evorster at gmail dot com>
 pkgname=pi-ext-mempalace
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc='MemPalace durable memory extension for pi coding agent — structured memories, knowledge graph, session hooks, and cross-wing navigation'
 arch=('any')
@@ -8,7 +8,7 @@ url='https://github.com/evertvorster/pi-ext-mempalace'
 license=('MIT')
 depends=('pi-coding-agent' 'python' 'python-mempalace')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/evertvorster/pi-ext-mempalace/archive/v${pkgver}.tar.gz")
-sha256sums=('af2990b2e58ae533c0fbe8ddfd1d2454a5f06e87e7aa1b07c30856a2d3d012d1')
+sha256sums=('e8c63abb385da23621ab61bb2db9aa6c400c9263fef4b24b9eaea3207afedeec')
 install=pi-ext.install
 
 package() {

@@ -7,6 +7,11 @@ To make it available to pi, add /usr/share/pi/extensions to your
 
     ln -s /usr/share/pi/extensions/mempalace ~/.pi/agent/extensions-ordered/00-mempalace
 
+For the mempalace-memory SKILL to be discoverable, link it into a skills root as well
+(without this the extension's own docs are unreadable by the agent):
+
+    ln -sfn /usr/share/pi/extensions/mempalace/skills/mempalace-memory ~/.pi/agent/skills/mempalace-memory
+
 Requires python-mempalace (installed automatically as a dependency).
 
 EOF
