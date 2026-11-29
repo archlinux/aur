@@ -1,6 +1,6 @@
 # Maintainer: ChTBoner
 pkgname=snitch-input-display
-pkgver=1.1.0rc1
+pkgver=1.2.3rc1
 pkgrel=1
 pkgdesc="Displays your SNES input reading directly from the console data"
 license=("GPL3")
@@ -8,12 +8,12 @@ arch=("x86_64")
 provides=("SnITCH")
 depends=("alsa-lib" "systemd-libs")
 url="https://github.com/ChTPwner/SnITCH"
-_tag="v1.1.0-rc1"
+_tag="v1.2.3-rc1"
 source=("SnITCH-linux-x86_64::https://github.com/ChTPwner/SnITCH/releases/download/${_tag}/SnITCH-linux-x86_64"
   "SnITCH.desktop::https://raw.githubusercontent.com/ChTPwner/SnITCH/${_tag}/dist/arch/SnITCH.desktop"
   "SnITCH.png::https://raw.githubusercontent.com/ChTPwner/SnITCH/${_tag}/images/icon.png")
 sha256sums=(
-  "7356b0aa2240d99873114e8cfc3e06a9f2d9888eb57fee986392f649ab367ade"
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
   "65aaac91dcab166fab0fc56d85083cbe0af83ecef4ef5d126562cd4c633a6869"
   "8a0981e8c4e1593aca244881f5c491da0dbe914e44550650afc25aa2e3a9f069"
 )
