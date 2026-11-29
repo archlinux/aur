@@ -1,0 +1,156 @@
+--- a/Makefile
++++ b/Makefile
+@@ -194,10 +194,18 @@ endif
+ ifeq ($(USE_OPENCV), 1)
+ 	LIBRARIES += opencv_core opencv_highgui opencv_imgproc
+ 
+-	ifeq ($(OPENCV_VERSION), 3)
+-		LIBRARIES += opencv_imgcodecs
++	ifdef OPENCV_VERSION
++		# Add required library for OpenCV 3 or later
++		ifneq ($(OPENCV_VERSION), $(filter $(OPENCV_VERSION), 2))
++			LIBRARIES += opencv_imgcodecs
++		endif
++		# Configure include directory for OpenCV 4 or later
++		ifneq ($(OPENCV_VERSION), $(filter $(OPENCV_VERSION), 2 3))
++			ifeq ($(USE_PKG_CONFIG), 1)
++				INCLUDE_DIRS += $(shell pkg-config opencv$(OPENCV_VERSION) --cflags-only-I | sed 's/-I//g')
++			endif
++		endif
+ 	endif
+-
+ endif
+ PYTHON_LIBRARIES ?= boost_python python2.7
+ WARNINGS := -Wall -Wno-sign-compare
+@@ -419,7 +427,11 @@ LINKFLAGS += -pthread -fPIC $(COMMON_FLAGS) $(WARNINGS)
+ 
+ USE_PKG_CONFIG ?= 0
+ ifeq ($(USE_PKG_CONFIG), 1)
+-	PKG_CONFIG := $(shell pkg-config opencv --libs)
++	ifneq ($(OPENCV_VERSION), $(filter $(OPENCV_VERSION), 2 3))
++		PKG_CONFIG := $(shell pkg-config opencv$(OPENCV_VERSION) --libs)
++	else
++		PKG_CONFIG := $(shell pkg-config opencv --libs)
++	endif
+ else
+ 	PKG_CONFIG :=
+ endif
+--- a/Makefile.config.example
++++ b/Makefile.config.example
+@@ -17,7 +17,7 @@
+ #	possibility of simultaneous read and write
+ # ALLOW_LMDB_NOLOCK := 1
+ 
+-# Uncomment if you're using OpenCV 3
++# Uncomment and set accordingly if you're using OpenCV 3 or later
+ # OPENCV_VERSION := 3
+ 
+ # To customize your choice of compiler, uncomment and set the following.
+--- a/docs/installation.md
++++ b/docs/installation.md
+@@ -40,7 +40,7 @@ Caffe has several dependencies:
+ 
+ Optional dependencies:
+ 
+-* [OpenCV](http://opencv.org/) >= 2.4 including 3.0
++* [OpenCV](http://opencv.org/) >= 2.4 including 3.0 or later
+ * IO libraries: `lmdb`, `leveldb` (note: leveldb requires `snappy`)
+ * cuDNN for GPU acceleration (v6)
+ 
+--- a/src/caffe/layers/window_data_layer.cpp
++++ b/src/caffe/layers/window_data_layer.cpp
+@@ -1,5 +1,4 @@
+ #ifdef USE_OPENCV
+-#include <opencv2/highgui/highgui_c.h>
+ #include <stdint.h>
+ 
+ #include <algorithm>
+@@ -12,6 +11,10 @@
+ #include "opencv2/highgui/highgui.hpp"
+ #include "opencv2/imgproc/imgproc.hpp"
+ 
++#if (defined(CV_VERSION_MAJOR) && CV_VERSION_MAJOR <= 3) || (defined(CV_MAJOR_VERSION) && CV_MAJOR_VERSION <= 3)
++#include <opencv2/highgui/highgui_c.h>
++#endif
++
+ #include "caffe/data_transformer.hpp"
+ #include "caffe/internal_thread.hpp"
+ #include "caffe/layers/base_data_layer.hpp"
+@@ -290,7 +293,11 @@ void WindowDataLayer<Dtype>::load_batch(Batch<Dtype>* batch) {
+           image_database_cache_[window[WindowDataLayer<Dtype>::IMAGE_INDEX]];
+         cv_img = DecodeDatumToCVMat(image_cached.second, true);
+       } else {
++#if (defined(CV_VERSION_MAJOR) && CV_VERSION_MAJOR >= 4) || (defined(CV_MAJOR_VERSION) && CV_MAJOR_VERSION >= 4)
++        cv_img = cv::imread(image.first, cv::IMREAD_COLOR);
++#else
+         cv_img = cv::imread(image.first, CV_LOAD_IMAGE_COLOR);
++#endif
+         if (!cv_img.data) {
+           LOG(ERROR) << "Could not open or find file " << image.first;
+           return;
+--- a/src/caffe/test/test_io.cpp
++++ b/src/caffe/test/test_io.cpp
+@@ -1,7 +1,9 @@
+ #ifdef USE_OPENCV
+ #include <opencv2/core/core.hpp>
+ #include <opencv2/highgui/highgui.hpp>
++#if (defined(CV_VERSION_MAJOR) && CV_VERSION_MAJOR <= 3) || (defined(CV_MAJOR_VERSION) && CV_MAJOR_VERSION <= 3)
+ #include <opencv2/highgui/highgui_c.h>
++#endif
+ #include <opencv2/imgproc/imgproc.hpp>
+ 
+ #include <string>
+@@ -20,8 +22,13 @@ class IOTest : public ::testing::Test {};
+ bool ReadImageToDatumReference(const string& filename, const int label,
+     const int height, const int width, const bool is_color, Datum* datum) {
+   cv::Mat cv_img;
++#if (defined(CV_VERSION_MAJOR) && CV_VERSION_MAJOR >= 4) || (defined(CV_MAJOR_VERSION) && CV_MAJOR_VERSION >= 4)
++  int cv_read_flag = (is_color ? cv::IMREAD_COLOR :
++    cv::IMREAD_GRAYSCALE);
++#else
+   int cv_read_flag = (is_color ? CV_LOAD_IMAGE_COLOR :
+     CV_LOAD_IMAGE_GRAYSCALE);
++#endif
+ 
+   cv::Mat cv_img_origin = cv::imread(filename, cv_read_flag);
+   if (!cv_img_origin.data) {
+--- a/src/caffe/util/io.cpp
++++ b/src/caffe/util/io.cpp
+@@ -5,7 +5,9 @@
+ #ifdef USE_OPENCV
+ #include <opencv2/core/core.hpp>
+ #include <opencv2/highgui/highgui.hpp>
++#if (defined(CV_VERSION_MAJOR) && CV_VERSION_MAJOR <= 3) || (defined(CV_MAJOR_VERSION) && CV_MAJOR_VERSION <= 3)
+ #include <opencv2/highgui/highgui_c.h>
++#endif
+ #include <opencv2/imgproc/imgproc.hpp>
+ #endif  // USE_OPENCV
+ #include <stdint.h>
+@@ -73,8 +75,13 @@ void WriteProtoToBinaryFile(const Message& proto, const char* filename) {
+ cv::Mat ReadImageToCVMat(const string& filename,
+     const int height, const int width, const bool is_color) {
+   cv::Mat cv_img;
++#if (defined(CV_VERSION_MAJOR) && CV_VERSION_MAJOR >= 4) || (defined(CV_MAJOR_VERSION) && CV_MAJOR_VERSION >= 4)
++  int cv_read_flag = (is_color ? cv::IMREAD_COLOR :
++    cv::IMREAD_GRAYSCALE);
++#else
+   int cv_read_flag = (is_color ? CV_LOAD_IMAGE_COLOR :
+     CV_LOAD_IMAGE_GRAYSCALE);
++#endif
+   cv::Mat cv_img_origin = cv::imread(filename, cv_read_flag);
+   if (!cv_img_origin.data) {
+     LOG(ERROR) << "Could not open or find file " << filename;
+@@ -179,8 +186,13 @@ cv::Mat DecodeDatumToCVMat(const Datum& datum, bool is_color) {
+   CHECK(datum.encoded()) << "Datum not encoded";
+   const string& data = datum.data();
+   std::vector<char> vec_data(data.c_str(), data.c_str() + data.size());
++#if (defined(CV_VERSION_MAJOR) && CV_VERSION_MAJOR >= 4) || (defined(CV_MAJOR_VERSION) && CV_MAJOR_VERSION >= 4)
++  int cv_read_flag = (is_color ? cv::IMREAD_COLOR :
++    cv::IMREAD_GRAYSCALE);
++#else
+   int cv_read_flag = (is_color ? CV_LOAD_IMAGE_COLOR :
+     CV_LOAD_IMAGE_GRAYSCALE);
++#endif
+   cv_img = cv::imdecode(vec_data, cv_read_flag);
+   if (!cv_img.data) {
+     LOG(ERROR) << "Could not decode datum ";
