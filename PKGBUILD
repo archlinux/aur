@@ -1,7 +1,7 @@
 # Maintainer: Donien <donien.96@hotmail.com>
 
 pkgname="pulp-cli"
-pkgver="0.41.1"
+pkgver="0.41.2"
 pkgrel=1
 epoch=0
 pkgdesc="Command line interface to talk to the Pulp 3 REST API"
@@ -54,7 +54,7 @@ source=(
 )
 noextract=()
 sha256sums=(
-    "abd87fe52cb039ca23fc1e339a9e3617903e163efb19ec8c4072bd279e38f302"
+    "2a32813e2c7fdb27fb6239d8ed8cefc4fcb119528e420db0c9e7b37d01f618d3"
 )
 
 
