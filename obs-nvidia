@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+
+stock=/usr/lib/obs-modules/core
+plugin=/usr/lib/obs-browser-nvidia
+for file in obs-browser.so obs-browser-page; do
+  if [ ! -f "$stock/$file" ] || [ ! -f "$plugin/$file" ]; then
+    printf 'obs-nvidia: missing browser component %s\n' "$file" >&2
+    exit 1
+  fi
+done
+
+# Overlay only the browser binaries in this launch's mount namespace.
+exec /usr/bin/bwrap --bind / / \
+  --ro-bind "$plugin/obs-browser.so" "$stock/obs-browser.so" \
+  --ro-bind "$plugin/obs-browser-page" "$stock/obs-browser-page" \
+  -- /usr/bin/obs "$@"

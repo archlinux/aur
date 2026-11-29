@@ -1,0 +1,11 @@
+post_install() {
+  cat <<'MESSAGE'
+To use NVIDIA acceleration for OBS Browser Sources, close any running OBS
+instance and start OBS with:
+
+    obs-nvidia
+
+Use the existing Browser Source in your scenes. Launch OBS the usual way
+to use Arch's bundled browser module.
+MESSAGE
+}
