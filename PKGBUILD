@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=linger-bin
-pkgver=0.1.11
+pkgver=0.1.12
 pkgrel=1
 pkgdesc="Personal AI agent that runs a local model on your own machine, turning mail, chats and meetings into shared memory"
 arch=('x86_64')
@@ -21,7 +21,7 @@ _archive="Linger-${pkgver}-linux-x64.tar.gz"
 source=("${_archive}::https://github.com/simplexai-labs/linger/releases/download/${_tag}/${_archive}"
         "linger.svg::https://raw.githubusercontent.com/simplexai-labs/linger/${_tag}/assets/logo-horizontal.svg"
         "LICENSE::https://raw.githubusercontent.com/simplexai-labs/linger/${_tag}/LICENSE")
-sha256sums=('593195811ce6d35afc1ddefa27dc33eba42371a83db8fb2b4e4ce2a10b5e14a7'
+sha256sums=('dd4947f12f835e3ad601c424599a586657f4ebef89d6cfa8df2de262451a9d06'
             'a0aa9e9fc9f9ba51456486bdacbca16f24234b922a23fe9bedf5ec45dceaf86b'
             'c0885bd7ddca2e3a26648168725d358cd2dc7269e80968a9481dacebb4139e65')
 
