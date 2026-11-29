@@ -1,6 +1,6 @@
 pkgbase = rgy-search-avx2-bin
 	pkgdesc = Whole-filesystem name search and content search in one stack (AVX2 optimized binary release)
-	pkgver = 0.1.10.5
+	pkgver = 0.1.10.6
 	pkgrel = 1
 	url = https://github.com/danalec/rgy
 	install = rgy-search-avx2-bin.install
@@ -12,7 +12,7 @@ pkgbase = rgy-search-avx2-bin
 	conflicts = rgy-search-bin
 	conflicts = rgy-search-znver4-bin
 	options = !strip
-	source = rgy-v0.1.10.5-avx2-linux.tar.gz::https://github.com/danalec/rgy/releases/download/rgy-v0.1.10.5/rgy-v0.1.10.5-avx2-linux.tar.gz
-	sha256sums = 6b1cc24988408a67d7a842dde92f259378e09d32ed9de590ad4fed8bbacfe5c5
+	source = rgy-v0.1.10.6-avx2-linux.tar.gz::https://github.com/danalec/rgy/releases/download/rgy-v0.1.10.6/rgy-v0.1.10.6-avx2-linux.tar.gz
+	sha256sums = e097a4633487127df47abc08917c513c7be1e5a85d78cbe4c789eafcda25a86d
 
 pkgname = rgy-search-avx2-bin
