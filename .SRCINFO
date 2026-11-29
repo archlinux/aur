@@ -1,6 +1,6 @@
 pkgbase = python-fintech
 	pkgdesc = Finance tech: SEPA, EBICS & more
-	pkgver = 7.10.1
+	pkgver = 8.0.1
 	pkgrel = 1
 	url = https://www.joonis.de/en/fintech/
 	arch = any
@@ -13,8 +13,11 @@ pkgbase = python-fintech
 	depends = python-certifi
 	depends = python-fpdf2
 	depends = python-defusedxml
-	noextract = fintech-7.10.1-cp314-none-any.whl
-	source = https://files.pythonhosted.org/packages/cp314/f/fintech/fintech-7.10.1-cp314-none-any.whl
-	sha256sums = d106ad5e6f39bbf8171ca267123f6f74e480b5b81a22ecc2456c17392c50574f
+	optdepends = python-pypdf: fintech.invoicing
+	optdepends = python-qrcode: fintech.invoicing
+	optdepends = python-factur-x: fintech.invoicing
+	noextract = fintech-8.0.1-cp314-none-any.whl
+	source = https://files.pythonhosted.org/packages/cp314/f/fintech/fintech-8.0.1-cp314-none-any.whl
+	sha256sums = 4ab71f338965a492b64be6d2f3bd29c673f9671185dae59183044166a37abf13
 
 pkgname = python-fintech
