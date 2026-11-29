@@ -1,0 +1,69 @@
+# Whether chrome-sandbox needs the setuid bit depends on the target machine's
+# user-namespace policy, exactly like the deb's postinst: probe as an
+# unprivileged user (a root probe would always succeed and hide the need) and
+# keep 0755 when user namespaces work.
+
+_apply_sandbox_mode() {
+  local _target='/opt/MonkeyAI/chrome-sandbox'
+  [[ -f "${_target}" ]] || return 0
+
+  if command -v setpriv >/dev/null 2>&1 && command -v unshare >/dev/null 2>&1 \
+    && setpriv --reuid=65534 --regid=65534 --clear-groups \
+      unshare --user true >/dev/null 2>&1; then
+    chmod 0755 "${_target}"
+  else
+    chmod 4755 "${_target}"
+  fi
+}
+
+_monkeyai_apparmor_load() {
+  local _profile='/opt/MonkeyAI/resources/apparmor-profile'
+  local _target='/etc/apparmor.d/monkeyai'
+
+  command -v apparmor_status >/dev/null 2>&1 || return 0
+  apparmor_status --enabled >/dev/null 2>&1 || return 0
+  command -v apparmor_parser >/dev/null 2>&1 || return 0
+  [[ -f "${_profile}" ]] || return 0
+
+  # Dry-run the parser like the Debian maintainer script does; skip the
+  # profile on AppArmor versions that reject its abi/4.0 declaration.
+  apparmor_parser --skip-kernel-load --debug "${_profile}" >/dev/null 2>&1 || return 0
+
+  install -Dm644 "${_profile}" "${_target}"
+  if ! { [[ -x /usr/bin/ischroot ]] && /usr/bin/ischroot; }; then
+    apparmor_parser --replace --write-cache --skip-read-cache "${_target}" || true
+  fi
+}
+
+_monkeyai_note() {
+  echo ":: MonkeyAI is installed under /opt/MonkeyAI. Start it from the"
+  echo ":: application menu or run: monkeyai"
+  echo ":: Upstream ships an electron-updater feed; update this package with"
+  echo ":: pacman, because letting the built-in updater replace files breaks"
+  echo ":: the package database."
+}
+
+post_install() {
+  _apply_sandbox_mode
+  _monkeyai_apparmor_load
+  _monkeyai_note
+}
+
+post_upgrade() {
+  _apply_sandbox_mode
+  _monkeyai_apparmor_load
+  _monkeyai_note
+}
+
+post_remove() {
+  local _target='/etc/apparmor.d/monkeyai'
+
+  [[ -f "${_target}" ]] || return 0
+  if command -v apparmor_status >/dev/null 2>&1 \
+    && apparmor_status --enabled >/dev/null 2>&1 \
+    && command -v apparmor_parser >/dev/null 2>&1 \
+    && ! { [[ -x /usr/bin/ischroot ]] && /usr/bin/ischroot; }; then
+    apparmor_parser --remove "${_target}" >/dev/null 2>&1 || true
+  fi
+  rm -f "${_target}" '/etc/apparmor.d/cache/monkeyai'
+}
