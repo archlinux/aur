@@ -1,12 +1,12 @@
 pkgbase = o-pi-git
 	pkgdesc = Orion's Pi Agent with custom tools and enhancements (TUI version)
-	pkgver = r535.g99afe65
+	pkgver = r783.g7cca5664
 	pkgrel = 1
 	url = https://github.com/Orion-zhen/o-pi
 	arch = x86_64
 	license = AGPL-3.0-only
-	makedepends = bun>=1.4.0
 	depends = bash
+	depends = bun
 	depends = git
 	depends = glibc
 	depends = gcc-libs
