@@ -1,6 +1,6 @@
 # Maintainer: Thomas Flori <thflori@gmail.com>
 pkgname=vte-console-git
-pkgver=1.0.0rc1.r0.g9454abc
+pkgver=1.0.0rc1.r2.g9d60487
 pkgrel=1
 pkgdesc="Wayland-native dropdown terminal (GTK4 + VTE + gtk4-layer-shell)"
 arch=(any)
