@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=serial-studio
-pkgver=4.2.2
+pkgver=4.2.3
 pkgrel=1
 pkgdesc="Multi-purpose serial data visualization & processing program"
 arch=($CARCH)
@@ -53,7 +53,7 @@ backup=()
 options=()
 install=
 source=("${pkgname}::git+${url}.git#tag=v${pkgver}")
-sha256sums=('6e3c38f4fe0b1af133db5232df8655adc62fa2022ed92b09d2639a602a53689d')
+sha256sums=('fdffcb08094e8cb1afba27d0857e07a61844b2fe269922bd423e96eb649693dc')
 noextract=()
 
 prepare() {
