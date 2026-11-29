@@ -1,7 +1,7 @@
 # Maintainer: danalec
 pkgname=rgy-search-bin
 install='rgy-search-bin.install'
-pkgver=0.1.10.4
+pkgver=0.1.10.5
 pkgrel=1
 pkgdesc="Whole-filesystem name search and content search in one stack (binary release)"
 arch=('x86_64')
@@ -10,15 +10,21 @@ license=('Apache-2.0')
 depends=('glibc' 'gcc-libs')
 conflicts=('rgy-search-avx2-bin' 'rgy-search-znver4-bin')
 source=("rgy-v${pkgver}-x86_64-linux.tar.gz::https://github.com/danalec/rgy/releases/download/rgy-v${pkgver}/rgy-v${pkgver}-x86_64-linux.tar.gz")
-sha256sums=('cac0c6c419c577075e287b72fb76b59557fdaa9b791e33fe7b99c4df5799b57d')
+sha256sums=('2e4052aa01c793c5d56df022321197db72557e2be459f767b07dec5f554395db')
 options=('!strip')
 
 package() {
     cd "${srcdir}"
-    install -Dm755 searchctl "${pkgdir}/usr/bin/searchctl"
-    install -Dm755 searchd "${pkgdir}/usr/bin/searchd"
-    install -Dm755 rgy-autostart "${pkgdir}/usr/bin/rgy-autostart"
-    install -Dm755 rgxy "${pkgdir}/usr/bin/rgxy"
+    local tier
+    tier=$(./searchctl --cpu 2>/dev/null || echo portable)
+    local src="${srcdir}"
+    if [[ "${tier}" != "portable" && -x "${srcdir}/${tier}/searchctl" ]]; then
+        src="${srcdir}/${tier}"
+    fi
+    install -Dm755 "${src}/searchctl" "${pkgdir}/usr/bin/searchctl"
+    install -Dm755 "${src}/searchd" "${pkgdir}/usr/bin/searchd"
+    install -Dm755 "${src}/rgy-autostart" "${pkgdir}/usr/bin/rgy-autostart"
+    install -Dm755 "${src}/rgxy" "${pkgdir}/usr/bin/rgxy"
     ln -s searchctl "${pkgdir}/usr/bin/rgy"
     install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
     install -Dm644 MANUAL.md "${pkgdir}/usr/share/doc/${pkgname}/MANUAL.md"
