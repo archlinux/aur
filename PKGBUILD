@@ -2,7 +2,7 @@
 
 _pkgname=mate-desktop
 pkgname=${_pkgname}-git
-pkgver=1.29.1.r0.gf1a64ea
+pkgver=1.29.3.r0.g6ea21a5
 pkgrel=1
 pkgdesc="Library with common API for various MATE modules"
 arch=(x86_64)

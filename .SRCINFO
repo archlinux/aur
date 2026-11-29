@@ -1,6 +1,6 @@
 pkgbase = mate-desktop-git
 	pkgdesc = Library with common API for various MATE modules
-	pkgver = 1.29.1.r0.gf1a64ea
+	pkgver = 1.29.3.r0.g6ea21a5
 	pkgrel = 1
 	url = https://github.com/mate-desktop/mate-desktop
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = mate-desktop-git
 	depends = libx11
 	depends = libxrandr
 	depends = startup-notification
-	provides = mate-desktop=1.29.1
+	provides = mate-desktop=1.29.3
 	conflicts = mate-desktop
 	source = git+https://github.com/mate-desktop/mate-desktop.git
 	b2sums = SKIP
