@@ -1,0 +1,16 @@
+diff -u -r old/Arcade-Learning-Environment-0.12.1/src/ale/CMakeLists.txt new/Arcade-Learning-Environment-0.12.1/src/ale/CMakeLists.txt
+--- old/Arcade-Learning-Environment-0.12.1/src/ale/CMakeLists.txt	2026-08-16 23:39:02.000000000 +0200
++++ new/Arcade-Learning-Environment-0.12.1/src/ale/CMakeLists.txt	2026-11-29 00:25:31.817459234 +0100
+@@ -5,11 +5,6 @@
+ set(CMAKE_CXX_STANDARD 17)
+ set(CMAKE_CXX_STANDARD_REQUIRED TRUE)
+ set(CMAKE_CXX_EXTENSIONS FALSE)
+-# Skip IPO/LTO for sanitizer and RelWithDebInfo builds so stack traces from
+-# valgrind/sanitizers resolve to real function names instead of '???'.
+-if(NOT ENABLE_SANITIZER AND NOT CMAKE_BUILD_TYPE STREQUAL "RelWithDebInfo")
+-  set(CMAKE_INTERPROCEDURAL_OPTIMIZATION TRUE)
+-endif()
+ set(CMAKE_POSITION_INDEPENDENT_CODE TRUE)
+ 
+ # Compiler options
+Only in old: arcade-learning-environment-0.12.1.tar.gz

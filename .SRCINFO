@@ -1,16 +1,18 @@
 pkgbase = arcade-learning-environment
 	pkgdesc = The Arcade Learning Environment (ALE) is a simple object-oriented framework that allows researchers and hobbyists to develop AI agents for Atari 2600 games
-	pkgver = 0.6.1
-	pkgrel = 3
-	url = https://github.com/mgbellemare/Arcade-Learning-Environment
+	pkgver = 0.12.1
+	pkgrel = 1
+	url = https://github.com/Farama-Foundation/Arcade-Learning-Environment
 	arch = x86_64
 	license = GPL2
 	makedepends = cmake
+	makedepends = nanobind
 	depends = sdl
 	depends = zlib
 	depends = gcc-libs
-	source = arcade-learning-environment-0.6.1.tar.gz::https://github.com/mgbellemare/Arcade-Learning-Environment/archive/v0.6.1.tar.gz
-	sha256sums = 8059a4087680da03878c1648a8ceb0413a341032ecaa44bef4ef1f9f829b6dde
+	source = arcade-learning-environment-0.12.1.tar.gz::https://github.com/Farama-Foundation/Arcade-Learning-Environment/archive/v0.12.1.tar.gz
+	source = disable-lto.patch
+	sha256sums = ade05f76416b4a49e8d6e5cc9bebb0745ae69f813aaeabe5813043f288db8ab3
+	sha256sums = af9e8515524694fcf925b9d9875fdc007fc157500ee33be936750d5bf415e304
 
 pkgname = arcade-learning-environment
-
