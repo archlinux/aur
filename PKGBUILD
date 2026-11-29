@@ -3,13 +3,13 @@
 # AUR package: rosec-bin
 #
 # This PKGBUILD installs pre-built binaries from the GitHub release.
-# The release workflow renders this file by substituting 0.0.41 and
-# 06e51fee9e0b4694e7d16f78c2a7a5c971b7ac342bb805b257d0b30276151a54 / @AARCH64_SHA256@ before committing to the AUR.
+# The release workflow renders this file by substituting 0.1.0 and
+# 41510da5683ffe962b6c2d57dc775f3c3502d4a86dff9c2ba41b334f7a2127cb / @AARCH64_SHA256@ before committing to the AUR.
 #
 # To build manually, replace the placeholders and run makepkg -si.
 
 pkgname=rosec-bin
-pkgver=0.0.41
+pkgver=0.1.0
 pkgrel=1
 pkgdesc="Multi-provider Secret Service daemon with SSH agent, FUSE mount, and PAM unlock"
 arch=('x86_64' 'aarch64')
@@ -32,7 +32,7 @@ optdepends+=(
     'rosec-provider-protonpass-bin: Proton Pass read-only provider (experimental)'
     'rosec-uhid-bin: FIDO2/WebAuthn virtual authenticator (serve passkeys to browsers)'
 )
-provides=('rosec' 'org.freedesktop.secrets')
+provides=("rosec=${pkgver}" 'org.freedesktop.secrets')
 conflicts=('rosec')
 install=rosec.install
 
@@ -43,7 +43,7 @@ source_aarch64=(
     "rosec-${pkgver}-aarch64.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v${pkgver}/rosec-${pkgver}-aarch64-unknown-linux-gnu.tar.gz"
 )
 
-sha256sums_x86_64=('06e51fee9e0b4694e7d16f78c2a7a5c971b7ac342bb805b257d0b30276151a54')
+sha256sums_x86_64=('41510da5683ffe962b6c2d57dc775f3c3502d4a86dff9c2ba41b334f7a2127cb')
 sha256sums_aarch64=('@AARCH64_SHA256@')
 
 package() {
@@ -65,6 +65,13 @@ package() {
         install -Dm755 "${srcdir_inner}/pam_rosec.so" \
             "${pkgdir}/usr/lib/security/pam_rosec.so"
     fi
+
+    install -Dm644 "${srcdir_inner}/contrib/pam/org.rosec.PamIdentity1.conf" \
+        "${pkgdir}/usr/share/dbus-1/system.d/org.rosec.PamIdentity1.conf"
+    install -Dm644 "${srcdir_inner}/contrib/pam/org.rosec.PamIdentity1.service" \
+        "${pkgdir}/usr/share/dbus-1/system-services/org.rosec.PamIdentity1.service"
+    install -Dm644 "${srcdir_inner}/contrib/pam/rosec-pam-identity.service" \
+        "${pkgdir}/usr/lib/systemd/system/rosec-pam-identity.service"
 
     # PAM config snippet (include from /etc/pam.d/system-local-login or screen locker)
     install -Dm644 "${srcdir_inner}/contrib/pam/rosec" \
