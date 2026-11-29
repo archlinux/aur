@@ -7,13 +7,13 @@
 pkgname=('mysql84' 'libmysqlclient84' 'mysql-clients84')
 pkgbase=mysql84
 _pkgbase=mysql
-pkgver=8.4.8
+pkgver=8.4.13.1
 pkgrel=1
 pkgdesc="Fast SQL database server, community edition, v8.4"
 arch=('x86_64')
-makedepends=('openssl' 'zlib' 'cmake' 'systemd-tools' 'systemd-libs' 'libaio'
+makedepends=('openssl' 'openssl-3' 'zlib' 'cmake' 'systemd-tools' 'systemd-libs' 'libaio'
              'jemalloc' 'rpcsvc-proto' 'libtirpc' 'icu' 'libedit' 'libevent'
-             'libfido2' 're2' 'rapidjson')
+             'libfido2' 're2' 'rapidjson' 'patchelf')
 license=('GPL-2.0-only')
 url="https://www.mysql.com/products/community/"
 source=("https://cdn.mysql.com/Downloads/MySQL-8.4/${_pkgbase}-${pkgver}.tar.gz"{,.asc}
@@ -23,7 +23,7 @@ source=("https://cdn.mysql.com/Downloads/MySQL-8.4/${_pkgbase}-${pkgver}.tar.gz"
         "mysqld_service.patch"
         "systemd-tmpfiles.patch"
         "systemd-sysusers.conf")
-sha256sums=('be9d96cdf87f276952a2cdd960f106b960a8860e46c115ed39c1b5f2e0387a20'
+sha256sums=('e4b78afe83375e672f674662725049e17db17db2fb18060c64933e54e1ec6502'
             'SKIP'
             '6bc24ae510f6b6bbad6b3edda2d0028b29292937b482274a4c2fae335f4de328'
             'e1c23fa0971a13d998f2790379b68c475438d05b6d6f2691b99051dbf497567f'
@@ -32,6 +32,18 @@ sha256sums=('be9d96cdf87f276952a2cdd960f106b960a8860e46c115ed39c1b5f2e0387a20'
             '270074dc0a01e0f959590ad95e5bbaaac3f821bb44eba32d039a6aee506b9c6a'
             '200a992eb41c95efa99845d017439ddd4018a3e51f57ffca8cb802b0d25123f1')
 validpgpkeys=('BCA43417C3B485DD128EC6D4B7B3B788A8D3785C') # MySQL Release Engineering
+
+prepare() {
+  cd "${_pkgbase}-${pkgver}"
+  # Add openssl-3 pkg-config data
+  mkdir -p "${srcdir}/openssl3/lib"
+  ln -sf "/usr/include/openssl-3" "${srcdir}/openssl3/include"
+  cp -L "/usr/lib/libssl.so.3" "${srcdir}/openssl3/lib"
+  ln -s "libssl.so.3" "${srcdir}/openssl3/lib/libssl.so"
+  cp -L "/usr/lib/libcrypto.so.3" "${srcdir}/openssl3/lib"
+  ln -s "libcrypto.so.3" "${srcdir}/openssl3/lib/libcrypto.so"
+  export PKG_CONFIG_PATH="/usr/lib/openssl-3/pkgconfig:${srcdir}/openssl3"
+}
 
 build() {
   rm -rf build
@@ -64,7 +76,13 @@ build() {
     -DROUTER_INSTALL_LOGDIR=/var/log/mysqlrouter \
     -DWITH_SYSTEM_LIBS=ON \
     -DWITH_FIDO=system \
-    -DWITH_SSL=system \
+    -DWITH_SSL="${srcdir}/openssl3" \
+    -DOPENSSL_LIBRARY="${srcdir}/openssl3/lib/libssl.so" \
+    -DCRYPTO_LIBRARY="${srcdir}/openssl3/lib/libcrypto.so" \
+    -DOPENSSL_INCLUDE_DIR="${srcdir}/openssl3/include" \
+    -DOPENSSL_EXECUTABLE=/usr/bin/openssl \
+    -DCMAKE_BUILD_RPATH=/usr/lib/openssl-3 \
+    -DCMAKE_INSTALL_RPATH=/usr/lib/openssl-3 \
     -DWITH_LIBWRAP=OFF \
     -DWITH_LTO=ON \
     -DWITH_JEMALLOC=ON \
@@ -113,7 +131,7 @@ package_libmysqlclient84(){
 
 package_mysql-clients84(){
   pkgdesc="MySQL client tools, community edition, v8.4"
-  depends=('libmysqlclient' 'zlib' 'openssl' 'jemalloc' 'libedit' 'lz4' 'zstd' 'bash')
+  depends=('libmysqlclient' 'zlib' 'openssl-3' 'jemalloc' 'libedit' 'lz4' 'zstd' 'bash')
   conflicts=('mariadb-clients' 'mysql-clients')
   provides=("mariadb-clients=${pkgver}" "mysql-clients=${pkgver}")
 
@@ -168,7 +186,7 @@ package_mysql84(){
   rm "${pkgdir}/usr/lib/libmysqlclient.a"
   rm "${pkgdir}/usr/lib/libmysqlclient.so"
   rm "${pkgdir}/usr/lib/libmysqlclient.so.24"
-  rm "${pkgdir}/usr/lib/libmysqlclient.so.24.0.8"
+  rm "${pkgdir}/usr/lib/libmysqlclient.so.24.2.13"
   rm "${pkgdir}/usr/lib/libmysqlservices.a"
   rm "${pkgdir}/usr/lib/pkgconfig/mysqlclient.pc"
   rmdir "${pkgdir}/usr/lib/pkgconfig"
