@@ -1,6 +1,6 @@
 pkgbase = gogcli
 	pkgdesc = Google Suite CLI: Gmail, GCal, GDrive, GContacts.
-	pkgver = 0.48.1
+	pkgver = 0.48.2
 	pkgrel = 1
 	url = https://github.com/steipete/gogcli
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = gogcli
 	depends = glibc
 	provides = gog
 	conflicts = gog
-	source = gogcli-0.48.1.tar.gz::https://github.com/steipete/gogcli/archive/refs/tags/v0.48.1.tar.gz
-	sha256sums = faec62b748b7d4d12109eb9ed28e79a592f4a8da06449fe23965a92e48562247
+	source = gogcli-0.48.2.tar.gz::https://github.com/steipete/gogcli/archive/refs/tags/v0.48.2.tar.gz
+	sha256sums = fdefc2d810c5d581536cdae8645b8870156ea710c7bde9bfc91220e5853d85b7
 
 pkgname = gogcli
