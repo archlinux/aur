@@ -1,7 +1,7 @@
 # Maintainer: Mattias Andrée <m@`base64 -d`(bWFhbmRyZWU).se>
 
 pkgname=xpybar
-pkgver=1.21.1
+pkgver=1.21.2
 pkgrel=1
 pkgdesc="A highly extensible minimalistic dock panel configured in Python 3"
 arch=(any)
@@ -28,7 +28,7 @@ optdepends=("alarm: for limiting the time of a file search in locks"
 makedepends=(make coreutils sed zip auto-auto-complete texinfo)
 install=xpybar.install
 source=($pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz)
-sha256sums=(162ea07a0b84ce1df7f4f7be5d338253019205c12dea4d2464436ab96720ce73)
+sha256sums=(334d8b2a21343ec98c6f3ce0498f1b4137b3355aa606e416bd9545c59470d910)
 
 
 build() {

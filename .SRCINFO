@@ -1,6 +1,6 @@
 pkgbase = xpybar
 	pkgdesc = A highly extensible minimalistic dock panel configured in Python 3
-	pkgver = 1.21.1
+	pkgver = 1.21.2
 	pkgrel = 1
 	url = https://codeberg.org/maandree/xpybar
 	install = xpybar.install
@@ -34,7 +34,7 @@ pkgbase = xpybar
 	optdepends = python-pytz: for timezone support
 	optdepends = python-sysv-ipc: for ropty example
 	optdepends = solar-python: for solar data (>= 2.5)
-	source = xpybar-1.21.1.tar.gz::https://codeberg.org/maandree/xpybar/archive/1.21.1.tar.gz
-	sha256sums = 162ea07a0b84ce1df7f4f7be5d338253019205c12dea4d2464436ab96720ce73
+	source = xpybar-1.21.2.tar.gz::https://codeberg.org/maandree/xpybar/archive/1.21.2.tar.gz
+	sha256sums = 334d8b2a21343ec98c6f3ce0498f1b4137b3355aa606e416bd9545c59470d910
 
 pkgname = xpybar
