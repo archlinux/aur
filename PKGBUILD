@@ -1,6 +1,6 @@
 # Maintainer: Philipp A. <flying-sheep@web.de>
 pkgname=terrafirma
-pkgver=4.0.6
+pkgver=4.0.8
 pkgrel=1
 pkgdesc='Mapping for Terraria'
 arch=(x86_64 aarch64 armv7h)
