@@ -1,0 +1,20 @@
+pkgbase = btop-swap
+	pkgdesc = A monitor of system resources (btop) with zram shown separately from disk swap
+	pkgver = 1.4.8.r22.gbb4cd01
+	pkgrel = 1
+	url = https://github.com/Vendetta1871/btop-swap
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = lowdown
+	makedepends = rocm-smi-lib
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libstdc++
+	optdepends = rocm-smi-lib: AMD GPU support
+	provides = btop=1.4.8
+	conflicts = btop
+	source = btop-swap-bb4cd01ec62887fb9a27dcca4bb93ef241b7a901.tar.gz::https://github.com/Vendetta1871/btop-swap/archive/bb4cd01ec62887fb9a27dcca4bb93ef241b7a901.tar.gz
+	sha256sums = f8c5039b08783401ebee7b22932911f01e5146bfa984db8db6b2450991b7aae3
+
+pkgname = btop-swap
