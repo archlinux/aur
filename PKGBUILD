@@ -4,14 +4,14 @@
 _pkgname=FanFicFare
 pkgname=fanficfare
 pkgver=4.63.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A tool for downloading fanfiction to eBook formats"
 arch=('any')
 url="https://github.com/JimmXinu/${_pkgname}"
 license=('Apache')
 changelog=changelog.txt
 _deps=('beautifulsoup4' 'brotli' 'chardet' 'cloudscraper' 'html5lib' 'html2text'
-       'requests-file')
+       'requests-file' 'apsw')
 depends=("${_deps[@]/#/python-}")
 optdepends=('calibre: use FanFicFare as a calibre plugin'
             'python-pillow: support for converting/resizing story images and covers')

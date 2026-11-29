@@ -1,7 +1,7 @@
 pkgbase = fanficfare
 	pkgdesc = A tool for downloading fanfiction to eBook formats
 	pkgver = 4.63.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/JimmXinu/FanFicFare
 	changelog = changelog.txt
 	arch = any
@@ -17,6 +17,7 @@ pkgbase = fanficfare
 	depends = python-html5lib
 	depends = python-html2text
 	depends = python-requests-file
+	depends = python-apsw
 	optdepends = calibre: use FanFicFare as a calibre plugin
 	optdepends = python-pillow: support for converting/resizing story images and covers
 	source = fanficfare-4.63.0.tar.gz::https://github.com/JimmXinu/FanFicFare/archive/v4.63.0.tar.gz
