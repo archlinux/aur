@@ -3,7 +3,7 @@
 
 _repo_name=transcribe.cpp
 pkgname=transcribe-cpp-vulkan
-pkgver=0.5.1
+pkgver=0.5.2
 pkgrel=1
 pkgdesc='C/C++ speech-to-text inference library and CLI based on ggml (Vulkan)'
 arch=('x86_64')
@@ -29,7 +29,7 @@ optdepends=(
 source=(
   "${url}/archive/refs/tags/v${pkgver}.tar.gz"
 )
-sha256sums=('48f74c7b200e5ebf95612a8115040fb2767b2e46dc5f3fcb1ccbd205f5739d98')
+sha256sums=('b517cac583e86ace2c98c0998aecd7e24c883d0967c0bcd2c0bfaa17df02fa38')
 
 build() {
   cmake -S "${_repo_name}-${pkgver}" -B build \
