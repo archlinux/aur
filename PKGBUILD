@@ -2,7 +2,7 @@
 # Builds ZapFast Plus from the tagged source. Update pkgver, the source hash
 # and .SRCINFO (makepkg --printsrcinfo > .SRCINFO) on every release.
 pkgname=zapfast-plus
-pkgver=0.23.0
+pkgver=0.23.2
 pkgrel=1
 pkgdesc="Personal ZapFast fork with GB-inspired privacy, productivity, media and interface options"
 arch=('x86_64' 'aarch64')
@@ -25,7 +25,7 @@ conflicts=('zapfast' 'zapfast-bin' 'zapfast-git' 'zapfast-plus-bin' 'zapfast-plu
 # undefined ring_core_* symbols.
 options=('!debug' '!lto')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/lucasapolinarioo/zapfast-plus/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('b0b04b26d11756852179e0bc764207df9d1029013f28e402a520705863573e4a')
+sha256sums=('15423f3335b47c08e3c5a4757c9c6968e31506dab6697b53fc3034a3ce4f4412')
 
 prepare() {
   cd "${srcdir}/${pkgname}-${pkgver}"
