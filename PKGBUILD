@@ -2,7 +2,7 @@
 
 pkgname=jotty-bin
 _pkgname=jotty
-pkgver=2.4.0
+pkgver=2.5.0
 pkgrel=1
 pkgdesc='An opinionated, Wayland-native terminal emulator that supports both CPU and GPU renderer'
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ provides=("$_pkgname")
 conflicts=("$_pkgname")
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-linux.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-aarch64-linux.tar.gz")
-sha256sums_x86_64=('3cc0e85023e686fb8184e189c4ff0cb70ba1d2979ec7f934ef38d0f5e2472e8a')
-sha256sums_aarch64=('d0ed4c091159b909cd2771c11c97cffd7f36acac3211230b070d456a8222f974')
+sha256sums_x86_64=('d2bd40fe93805503b02c217faa6aa0148b80e4e54d5c46524423ab8f591b5503')
+sha256sums_aarch64=('706129648fcdabcb805616ced1b167d1e9b0ce856c028e5458d6916f791007e0')
 options=('!debug' '!strip')
 
 package() {
