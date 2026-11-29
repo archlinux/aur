@@ -1,7 +1,7 @@
 # Maintainer: HurricanePootis <hurricanepootis@protonmail.com>
 pkgbase=source2viewer-bin
 pkgname=(source2viewer-bin source2viewer-cli-bin)
-pkgver=21.1
+pkgver=21.2
 pkgrel=1
 pkgdesc="Valve's Source 2 resource file format parser, decompiler, and exporter."
 arch=('x86_64' 'aarch64')
@@ -14,10 +14,10 @@ source=("$url/archive/refs/tags/$pkgver.tar.gz")
 source_x86_64=(cli-linux-x64-${pkgver}.zip::"$url/releases/download/$pkgver/cli-linux-x64.zip"
 "Source2Viewer-${pkgver}.exe::$url/releases/download/$pkgver/Source2Viewer.exe")
 source_aarch64=(cli-linux-arm64-${pkgver}.zip::"$url/releases/download/$pkgver/cli-linux-arm64.zip")
-sha256sums=('6700eb517c5969464d7867f240ecfe6c6ba57ceecf6ba0e82779ef5dbb7a9928')
-sha256sums_x86_64=('6c76b646485977480b9f25bcf5026c30856f70e5d138a1eb127b52d768156843'
-                   'dff46d35a85de32e2d9fa54028464d146156933c64febce5972a713db4b01117')
-sha256sums_aarch64=('ec201982d304b8b00c0c7a1ff5167f63cb503ea1e27b80163f1514f95834f023')
+sha256sums=('4b8a63d852d8d669b5714f24075995df25b33cf3434d06c6c1bf60e87c906e5d')
+sha256sums_x86_64=('e097d2d69854fa28d2ae7bd3698de23fc922f64a89037abedb3ed8b34527f8ba'
+                   '9b34ffe821541995bb9713eea615957c164ec75f73d4172f64064ce8ae999f87')
+sha256sums_aarch64=('d87e721c74e72f8f16bd0fa43e8020412602f24ff063ea5cadcc5f8f66af0df7')
 
 
 package_source2viewer-cli-bin() {
