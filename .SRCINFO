@@ -1,6 +1,6 @@
 pkgbase = plannotator-tui-bin
 	pkgdesc = Annotate Markdown in the terminal: select, comment, looks-good, delete; send the review to your agent
-	pkgver = 0.11.8
+	pkgver = 0.12.1
 	pkgrel = 1
 	url = https://github.com/plannotator/plannotator-tui
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = plannotator-tui-bin
 	provides = plannotator-tui
 	conflicts = plannotator-tui
 	conflicts = plannotator-tui-git
-	source = LICENSE-v0.11.8::https://raw.githubusercontent.com/plannotator/plannotator-tui/v0.11.8/LICENSE
+	source = LICENSE-v0.12.1::https://raw.githubusercontent.com/plannotator/plannotator-tui/v0.12.1/LICENSE
 	sha256sums = 5f1c1dc8da2d0456bd0ae1f6f88d75b807cdba3fe5cff3e71ec31632bd62915c
-	source_x86_64 = plannotator-tui-x86_64-v0.11.8::https://github.com/plannotator/plannotator-tui/releases/download/v0.11.8/plannotator-tui-x86_64-unknown-linux-gnu
-	sha256sums_x86_64 = 023bf65c3b6f8e8c3817395bbbc1ea140a503060f9407ad55248dbd8690a05bf
-	source_aarch64 = plannotator-tui-aarch64-v0.11.8::https://github.com/plannotator/plannotator-tui/releases/download/v0.11.8/plannotator-tui-aarch64-unknown-linux-gnu
-	sha256sums_aarch64 = 0ce89a5a2537b07ed90912b02c39f6eb2263bb9d8c528f362ecc1b091927d02e
+	source_x86_64 = plannotator-tui-x86_64-v0.12.1::https://github.com/plannotator/plannotator-tui/releases/download/v0.12.1/plannotator-tui-x86_64-unknown-linux-gnu
+	sha256sums_x86_64 = 8c403377f8a6643c9f21182353a1d52a8d128a15a9e8fa72680a483eeb0fb52c
+	source_aarch64 = plannotator-tui-aarch64-v0.12.1::https://github.com/plannotator/plannotator-tui/releases/download/v0.12.1/plannotator-tui-aarch64-unknown-linux-gnu
+	sha256sums_aarch64 = ad3ee6d93f46b8c57f1ff891a4b841a8524d74d3128c1ab88fc1ec4d89b8c34f
 
 pkgname = plannotator-tui-bin
