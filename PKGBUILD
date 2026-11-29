@@ -6,7 +6,7 @@
 # Qt WebEngine, in /opt/hyperbox. The system gives only the libraries the AppImage leaves out.
 # Its updater does nothing here (no Velopack install context): pacman updates it.
 pkgname=hyperbox-bin
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Open-source mail, calendar and booking for Linux'
 arch=('x86_64')
@@ -27,7 +27,7 @@ conflicts=('hyperbox')
 options=('!debug' '!strip')
 _release="https://github.com/daedlock/hyperbox/releases/download/v${pkgver}"
 source_x86_64=("${_release}/hyperbox-${pkgver}-x86_64.tar.gz")
-sha256sums_x86_64=('d711193e763807a38057702b0908084311239b96cdd40173f96304f7a5fc6bf7')
+sha256sums_x86_64=('dbbab57ccfb8760f11ad04bb0d1f65205bb1dc453a5805edcb6f0cb7d7ddbc03')
 
 package() {
   local app=opt/hyperbox share="${srcdir}/opt/hyperbox/usr/share"
