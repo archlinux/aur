@@ -2,7 +2,7 @@
 _srcdir=meo-login-manager-59d689c0008bbb7efe2846d869657c004a5fb679
 pkgname=meo-plasma-login-manager
 pkgver=6.8.1
-pkgrel=2
+pkgrel=3
 pkgdesc="Meo Login display manager for MeoArch"
 arch=('x86_64')
 url='https://github.com/QwQdoge/meo-login-manager'

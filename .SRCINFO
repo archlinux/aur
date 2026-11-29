@@ -1,7 +1,7 @@
 pkgbase = meo-plasma-login-manager
 	pkgdesc = Meo Login display manager for MeoArch
 	pkgver = 6.8.1
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/QwQdoge/meo-login-manager
 	arch = x86_64
 	license = GPL-2.0-or-later
