@@ -1,6 +1,6 @@
 pkgbase = open-cad-studio-appimage
 	pkgdesc = A CAD application built with Rust — 2D/3D drawing, DWG/DXF support, and GPU-accelerated rendering (AppImage)
-	pkgver = 2026.47
+	pkgver = 2026.48
 	pkgrel = 1
 	url = https://github.com/HakanSeven12/OpenCADStudio
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = open-cad-studio-appimage
 	depends = fuse2
 	provides = open-cad-studio
 	conflicts = open-cad-studio
-	noextract = OpenCADStudio-v2026.47-linux-x86_64.AppImage
+	noextract = OpenCADStudio-v2026.48-linux-x86_64.AppImage
 	options = !strip
-	source = OpenCADStudio-v2026.47-linux-x86_64.AppImage::https://github.com/HakanSeven12/OpenCADStudio/releases/download/v2026.47/OpenCADStudio-v2026.47-linux-x86_64.AppImage
-	sha256sums = a08324a684954b66b72f35559d31c4222eb4fec36cacdb2f569c2dc112cc02bf
+	source = OpenCADStudio-v2026.48-linux-x86_64.AppImage::https://github.com/HakanSeven12/OpenCADStudio/releases/download/v2026.48/OpenCADStudio-v2026.48-linux-x86_64.AppImage
+	sha256sums = 664e27bd8ba2d47269b5a3bcc824de4d8318d91afb679a963e06ab8a3e001db1
 
 pkgname = open-cad-studio-appimage
