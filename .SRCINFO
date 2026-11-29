@@ -1,6 +1,6 @@
 pkgbase = sabiql
 	pkgdesc = A fast, driver-less TUI to browse, query, and edit PostgreSQL databases
-	pkgver = 3.1.0
+	pkgver = 3.2.0
 	pkgrel = 1
 	url = https://github.com/riii111/sabiql
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = sabiql
 	depends = postgresql-libs
 	optdepends = graphviz: for ER diagrams
 	options = !lto
-	source = https://github.com/riii111/sabiql/archive/refs/tags/v3.1.0.tar.gz
-	sha512sums = f4412005f1333586600ca550985d34e4333aff81b6fbd8043e5abdcf609e161da2a834a2b77b469c7e977911d4148ef75e70004c0379b42236175ea8b87a070a
+	source = https://github.com/riii111/sabiql/archive/refs/tags/v3.2.0.tar.gz
+	sha512sums = 95b411d5433cf2fdda0d6216fdec068fe1e7123fe98f0fb4927e568202be9c71d8072af85b3f005726727158dcf5d3612275aca46322756dff484c10cfa230af
 
 pkgname = sabiql
