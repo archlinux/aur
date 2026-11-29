@@ -3,7 +3,7 @@
 # Contributor: Matthew McGinn <mamcgi@gmail.com>
 
 pkgname=proxysql
-pkgver=3.0.11
+pkgver=3.0.13
 pkgrel=1
 pkgdesc='High-performance MySQL proxy with query routing, caching, and load balancing (built from source)'
 arch=('x86_64')
@@ -20,7 +20,7 @@ source=("${pkgname}-${pkgver}.tar.gz::https://github.com/sysown/proxysql/archive
         "fix-mariadb-zlib-cmake-version.patch"
         "fix-clickhouse-cpp-cmake-version.patch"
         "fix-postgresql-bool-c23.patch")
-sha256sums=('7710c1ab9a6080a4505e319ae7f6370c52223a71271d293dd07d3454fb635c90'
+sha256sums=('7ad85cc3d3d83c69ac6fc2412d0263d83d1a91f6be596b4c5cda21f097d0e47a'
             '65265d694a42f44c01c0da7378f767bebce871e8ab9e9207119fe4a60397c8a9'
             '72d4a077d90a939927ce0d62757683b020373209bf5d0c519b79e8f77ffe4ee9'
             '582f28e7a9dd6ded1100841bb1c9dff1b1783b7622f04365e81bf23e85f5072c'
@@ -73,11 +73,8 @@ build() {
   unset CFLAGS
   unset CXXFLAGS
 
-  # Set GIT_VERSION environment variable for build
-  export GIT_VERSION="v${pkgver}"
-
-  # Build ProxySQL
-  make
+  # Release archives do not have Git metadata.
+  make GIT_VERSION_BASE="v${pkgver}"
 }
 
 package() {
