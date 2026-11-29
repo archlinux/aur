@@ -1,6 +1,6 @@
 # Maintainer: overrule <basbasbas at protonmail dot com>
 pkgname=icloudpd-bin
-pkgver=1.34.0
+pkgver=1.35.0
 pkgrel=1
 pkgdesc='A command-line tool to download photos from iCloud'
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -17,9 +17,9 @@ source_aarch64=("${pkgname}-${pkgver}-aarch64::${_ghbin}-linux-arm64")
 source_armv7h=("${pkgname}-${pkgver}-armv7h::${_ghbin}-linux-arm32v7")
 
 sha256sums=('bb04f6adb55cf312f3f5fefc559bf332bc8fb2bd680e309041449c18644ae385')
-sha256sums_x86_64=('c1ae40027cea92eeb5ee24338a25fb79d564ae0f06c42d322b41282bbd2d3b02')
-sha256sums_aarch64=('a5d59bd72145d7f00530cc02c15ccc463db05bb11a5068ac6a8656faa4cf8e6e')
-sha256sums_armv7h=('10594f511bc4e8d7b0f7bbbb951cf00396826f3bb8ac5f098c39d2052ecfa470')
+sha256sums_x86_64=('21cf6a53df8b93ba01f2547f4b390bd54b6989ff2ff642a4ed2e6418cd77e746')
+sha256sums_aarch64=('9a39d50ebc87547bd11c24626a361df66a71864e55f019a24b5728e1479fa935')
+sha256sums_armv7h=('5cf390d94ebce27a6923923d229527d1975202dc75e1fe952b3c41b2dbb1f977')
 
 package() {
   install -Dm755 ${pkgname}-${pkgver}-${CARCH} "${pkgdir}/usr/bin/${pkgname%-bin}"
