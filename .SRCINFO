@@ -1,7 +1,7 @@
 pkgbase = osmo-hnbgw-git
 	pkgdesc = Osmocom's 3G Home NodeB Gateway
 	pkgver = 1.9.0.r3.g76bd150
-	pkgrel = 1
+	pkgrel = 2
 	url = https://osmocom.org/projects/osmohnbgw
 	arch = i686
 	arch = x86_64
@@ -9,13 +9,13 @@ pkgbase = osmo-hnbgw-git
 	arch = armv7h
 	license = AGPL-3.0-or-later
 	makedepends = git
-	depends = libasn1c>=0.9.30
-	depends = libosmocore>=1.14.2
-	depends = libosmo-netif>=1.8.0
-	depends = libosmo-sigtran>=2.3.0
-	depends = libosmo-pfcp>=0.7.0
-	depends = osmo-iuh>=1.8.1
-	depends = osmo-mgw>=1.16.0
+	depends = libasn1c-git
+	depends = libosmocore-git
+	depends = libosmo-netif-git
+	depends = libosmo-sigtran-git
+	depends = libosmo-pfcp-git
+	depends = osmo-iuh-git
+	depends = osmo-mgw-git
 	depends = nftables
 	depends = talloc
 	provides = osmo-hnbgw=1.9.0.r3.g76bd150
