@@ -1,6 +1,6 @@
 # Maintainer: jarbowski <jarbowski@laposte.net>
 pkgname=tape24-bin
-pkgver=0.9.560
+pkgver=0.9.570
 pkgrel=1
 pkgdesc="Destructive tape-style 24-track DAW (X11-backed, XWayland on Wayland sessions)"
 arch=('x86_64')
@@ -46,7 +46,7 @@ conflicts=('tape24' 'tape24-wayland-bin' 'tape24-x11-bin')
 options=('!strip' '!debug')
 install=tape24-bin.install
 source=("TAPE-24-v${pkgver}-Linux-Release.zip::https://github.com/jackpaterson1/TAPE-24-Public-Releases/releases/download/${pkgver}/TAPE-24-v${pkgver}-Linux-Release.zip")
-sha256sums=('091cd8b770723d14de36ab887ed9f545ece5d7560b8b2b757d038558adc1a5e7')
+sha256sums=('4f60103c4f49805f3ba8cffde2189ab3aa3198f30822137bf1ae54179ee5864e')
 
 package() {
   # Upstream zip root is typically TAPE-24-v${pkgver}-Linux-Release;
