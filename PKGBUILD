@@ -8,17 +8,17 @@ url="https://castsound.app"
 license=('custom')
 provides=('castsound')
 conflicts=('castsound')
-depends=('alsa-lib' 'libpulse' 'pipewire' 'ffmpeg')
+depends=('alsa-lib' 'gtk3' 'libpulse' 'pipewire' 'ffmpeg')
 optdepends=(
   'pipewire-pulse: PulseAudio compatibility via PipeWire'
   'v4l2loopback-dkms: Virtual camera streaming support'
 )
 source=('.managed_by_aur')
 sha256sums=('e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855')
-source_x86_64=("CastSound-1.0.38-linux-x86_64.tar.gz::https://github.com/CastSound/CastSound-Desktop/releases/download/v${pkgver}/CastSound-1.0.38-linux-x86_64.tar.gz")
-source_aarch64=("CastSound-1.0.38-linux-aarch64.tar.gz::https://github.com/CastSound/CastSound-Desktop/releases/download/v${pkgver}/CastSound-1.0.38-linux-aarch64.tar.gz")
-sha256sums_x86_64=('8e3b41d18c8e8c5d29318e1399769da1d32f233c68e8836841c38385a6fd3831')
-sha256sums_aarch64=('8736e0ad7aba1a0e59ea0c28f46f8e1a953441f254ef51e2c405dac558a0936c')
+source_x86_64=("CastSound-${pkgver}-linux-x86_64.tar.gz::https://github.com/CastSound/CastSound-Desktop/releases/download/v${pkgver}/CastSound-${pkgver}-linux-x86_64.tar.gz")
+source_aarch64=("CastSound-${pkgver}-linux-aarch64.tar.gz::https://github.com/CastSound/CastSound-Desktop/releases/download/v${pkgver}/CastSound-${pkgver}-linux-aarch64.tar.gz")
+sha256sums_x86_64=('11a3bf2a5c895c20d4e3939d95b09a044d290d2137fe0600b82dd2b494a1d70b')
+sha256sums_aarch64=('c48fe5896be5037c3ec71056c99facfbb7812f9729ae82ff64c5a26148b28918')
 
 package() {
   cd "${srcdir}"
