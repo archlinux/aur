@@ -1,6 +1,6 @@
 pkgbase = python-scanpydoc
 	pkgdesc = A series of Sphinx extensions to get easy to maintain, numpydoc style documentation.
-	pkgver = 0.17.5
+	pkgver = 0.17.6
 	pkgrel = 1
 	url = https://github.com/theislab/scanpydoc
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = python-scanpydoc
 	makedepends = python-installer
 	makedepends = python-wheel
 	depends = python-sphinx
-	source = https://files.pythonhosted.org/packages/source/s/scanpydoc/scanpydoc-0.17.5.tar.gz
-	sha256sums = 861fb65fa1771d139b51b29868b1a2b7e93ece2014fd45b0cabdfb67f274bea3
+	source = https://files.pythonhosted.org/packages/source/s/scanpydoc/scanpydoc-0.17.6.tar.gz
+	sha256sums = 7fd2723e837ba333b15e5bf748051defd44900fe50883c166362f6c741fa4ecd
 
 pkgname = python-scanpydoc
