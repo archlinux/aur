@@ -5,7 +5,7 @@ _pkgname=rookery
 pkgname=${_pkgname}-bin
 pkgdesc="Local inference command center"
 
-pkgver=0.1.14
+pkgver=0.1.15
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -32,14 +32,14 @@ source=("${_pkgname}.service"
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_barch[0]}.tar.gz")
 sha256sums=('e4555c44eef28c0de9660da0878d0a3b7df15c60e77a21783f356e7fb8aeaab6'
-            'd070a3979e38ecaeba896528c93f49cea930b40ccdd9953749b6175e0bd5c025'
+            'e4b463a97e8f6d25145ccada309bfbbb5bdc51c2ac2589bc6e1111cae236c0b9'
             '525b7709fb61a9e9f6bf321c20aea65d2b8a384b3fb4edf75ac70246a2aebdad'
-            '8fee53a21a428741817a48683f242a4bb6de11bf7331825c89901436f3a8031f'
+            'c65480a71177202c02e5d504824058dc1f5b2487099e675e0ff4af7f6bbc2ab2'
             '109f8cff56c707dc356b948d1d33946d01fb5cf4672fa2b479f0dc4ffa9dde5b'
             'dee60470438ecf75bb0a0e7b655fed25aa460232b569f55c10af42a3acbc17aa'
             '41c94c4b6c7f3068f1f4d820c0aed7f40537aa2f283fac18f1c2670b3e8ca491')
-sha256sums_x86_64=('cc949ba21e4444ba81593af82fef6e57ed0c8fab5bd5076da01a8ed133d131fb')
-sha256sums_aarch64=('cc949ba21e4444ba81593af82fef6e57ed0c8fab5bd5076da01a8ed133d131fb')
+sha256sums_x86_64=('5dabe064305d3ee4b48d73fd3b4224de30e7990f39b85f7ded7e2d31babf0980')
+sha256sums_aarch64=('5dabe064305d3ee4b48d73fd3b4224de30e7990f39b85f7ded7e2d31babf0980')
 
 build() {
 	cd "${srcdir}/" || exit
