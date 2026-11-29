@@ -1,101 +1,104 @@
-# Maintainer: Juan Roa <hello@juanroa.dev>
+# Maintainer: Your Name <you@example.com>
 pkgname=athas
-pkgver=0.13.0
-pkgrel=1
-pkgdesc="Lightweight code editor built with React, TypeScript, and Tauri"
-arch=('x86_64' 'aarch64')
-url="https://athas.dev"
+pkgver=0.19.1
+pkgrel=3
+pkgdesc="A lightweight, cross-platform code editor, written in Rust and drawn by the GPU with GPUI, with Git support, AI agents, vim keybindings."
+arch=('x86_64')
+url="https://github.com/athasdev/athas"
 license=('AGPL-3.0-or-later')
-depends=('gtk3' 'hicolor-icon-theme' 'libayatana-appindicator' 'openssl' 'webkit2gtk-4.1')
-makedepends=('bun' 'cmake' 'npm' 'rust')
-conflicts=('athas-bin')
-_source_name=athas
-source=("${_source_name}-${pkgver}.tar.gz::https://github.com/athasdev/athas/archive/refs/tags/v${pkgver}.tar.gz"
-        '0001-add-missing-js-deps-and-swift-cli-override.patch'
-        '0002-add-packaging-tree-sitter-bootstrap-script.patch')
-sha256sums=('c9c3d3f037a296ec625c06a5055654228e16252b26054d735906b6aaa47219fe'
-            '2f380497a9708d316e82457120737f08c0c08c708ef70d559a4190a57d966f85'
-            'bc65eec041814fbab5b7e4336d633abe6975227cd630e92ddf07f69a3624e492')
+depends=(
+    alsa-lib
+    curl
+    git
+    glib2
+    glibc
+    libgcc
+    libstdc++
+    libxcb
+    libx11
+    libxkbcommon
+    libxkbcommon-x11
+    netcat
+    sqlite
+    vulkan-driver
+    vulkan-icd-loader
+    wayland
+    fontconfig
+    zstd
+    webkit2gtk-4.1
+    gtk3
+)
+makedepends=(
+    cargo
+    cargo-about
+    clang
+    cmake
+    protobuf
+    pkgconf
+    vulkan-headers
+    vulkan-validation-layers
+    vulkan-utility-libraries
+    libxi
+    zlib
+    dbus
+    freetype2
+    libglibutil
+)
+options=('strip' '!staticlibs' '!zipman' '!debug' 'buildflags' 'lto')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
+sha256sums=('fecf1c7b48cce8b120da33c13d15e4e5da2787f8c8ef4161539755c6470020f6')
 
-_builddir="${_source_name}-${pkgver}"
-
-latestver() {
-	gh api --paginate repos/athasdev/athas/releases --jq \
-		'.[] | select(.prerelease == false and .draft == false) | .tag_name' |
-		sed -nE 's/^v?([0-9]+(\.[0-9]+)*)$/\1/p' |
-		sort -V |
-		tail -1
+_srcenv() {
+	export CARGO_HOME="$srcdir"
+	export CARGO_PROFILE_RELEASE_DEBUG=0
+	export CARGO_PROFILE_RELEASE_STRIP=true
+	export CARGO_PROFILE_RELEASE_LTO=thin
+	export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
+	export CARGO_PROFILE_RELEASE_OPT_LEVEL=3
+	export RUSTUP_TOOLCHAIN=stable
+	export CARGO_TARGET_DIR=target
+	CFLAGS+=' -ffat-lto-objects'
+	CXXFLAGS+=' -ffat-lto-objects'
+	RUSTFLAGS+=" --remap-path-prefix $PWD=/"
+	export RELEASE_VERSION="$pkgver"
+	export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
+	export ZSTD_SYS_USE_PKG_CONFIG=1
+	export OPENSSL_NO_VENDOR=1
 }
 
 prepare() {
-	cd "${_builddir}"
-
-	local cargo_home="${srcdir}/cargo"
-
-	rm -f scripts/bootstrap-tree-sitter-cli.sh
-
-	patch -Np1 < "${srcdir}/0001-add-missing-js-deps-and-swift-cli-override.patch"
-	patch -Np1 < "${srcdir}/0002-add-packaging-tree-sitter-bootstrap-script.patch"
-
-	export CARGO_HOME="${cargo_home}"
-	mkdir -p "${cargo_home}"
+  cd "$pkgname-$pkgver" && _srcenv
+  cargo fetch --locked --target host-tuple
 }
 
 build() {
-	cd "${_builddir}"
+  cd "$pkgname-$pkgver" && _srcenv
+  export PROTOC=/usr/bin/protoc
+  export PROTOC_INCLUDE=/usr/include
+  cargo build --release --package athas --package cli
+}
 
-	local cargo_home="${srcdir}/cargo"
-	local cargo_target="${srcdir}/target"
-	local debug_prefix="/usr/src/debug/${pkgname}"
-
-	export CFLAGS="${CFLAGS/-flto=auto/}"
-	export CXXFLAGS="${CXXFLAGS/-flto=auto/}"
-	export LDFLAGS="${LDFLAGS/-flto=auto/}"
-	export CFLAGS="${CFLAGS} -ffile-prefix-map=${srcdir}=${debug_prefix}"
-	export CXXFLAGS="${CXXFLAGS} -ffile-prefix-map=${srcdir}=${debug_prefix}"
-	export RUSTFLAGS="${RUSTFLAGS:+${RUSTFLAGS} }--remap-path-prefix=${srcdir}=${debug_prefix}"
-	export CARGO_HOME="${cargo_home}"
-	export CARGO_TARGET_DIR="${cargo_target}"
-	export OPENSSL_NO_VENDOR=1
-	export npm_config_fetch_retries=5
-	export npm_config_fetch_retry_maxtimeout=300000
-	export npm_config_fetch_retry_mintimeout=20000
-	export CXXFLAGS="${CXXFLAGS} -std=gnu++20"
-
-	npm install --allow-git=all --legacy-peer-deps --install-strategy=nested --ignore-scripts
-	bash scripts/bootstrap-tree-sitter-cli.sh "${CARCH}"
-
-	npm rebuild tree-sitter-swift
-	bun scripts/postinstall.ts
-	npx vite build
-	cargo build --release --manifest-path src-tauri/Cargo.toml
+check() {
+  cd "$pkgname-$pkgver" && _srcenv
+  cargo test --frozen --package athas --package cli
 }
 
 package() {
-	cd "${_builddir}"
-
-	local cargo_target="${srcdir}/target"
-
-	install -Dm755 "${cargo_target}/release/athas" "${pkgdir}/usr/bin/${pkgname}"
-	install -d "${pkgdir}/usr/lib/Athas"
-	cp -r src/extensions/bundled "${pkgdir}/usr/lib/Athas/"
-
-	install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
-	install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
-
-	install -Dm644 src-tauri/icons/32x32.png "${pkgdir}/usr/share/icons/hicolor/32x32/apps/${pkgname}.png"
-	install -Dm644 src-tauri/icons/128x128.png "${pkgdir}/usr/share/icons/hicolor/128x128/apps/${pkgname}.png"
-	install -Dm644 src-tauri/icons/128x128@2x.png "${pkgdir}/usr/share/icons/hicolor/256x256/apps/${pkgname}.png"
-	install -Dm644 src-tauri/icons/icon.png "${pkgdir}/usr/share/icons/hicolor/512x512/apps/${pkgname}.png"
-
-	install -Dm644 /dev/stdin "${pkgdir}/usr/share/applications/${pkgname}.desktop" <<'EOF'
+  cd "$pkgname-$pkgver"
+  install -Dm0755 "target/release/$pkgname" -t "$pkgdir/usr/bin/"
+  install -Dm0755 "target/release/$pkgname-cli" -t "$pkgdir/usr/bin/"
+  install -Dm0644 packaging/icons/128x128.png "$pkgdir/usr/share/icons/hicolor/128x128/apps/athas.png"
+  install -Dm0644 /dev/stdin "$pkgdir/usr/share/applications/athas.desktop" <<EOF
 [Desktop Entry]
 Type=Application
 Name=Athas
-Comment=Lightweight code editor built with Tauri
-Exec=athas %U
+Comment=A code editor
+Exec=athas %F
 Icon=athas
+StartupWMClass=athas
 Terminal=false
-Categories=Development;IDE;
+Categories=Utility;TextEditor;Development;
+Keywords=Code;Editor;Text;Development;Programming;
 EOF
+
 }
