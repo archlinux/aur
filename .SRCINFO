@@ -1,0 +1,18 @@
+pkgbase = regina-core-bin
+	pkgdesc = Regina persistent terminal daemon and CLI (herdr-core / hc, prebuilt binary)
+	pkgver = 0.1.22
+	pkgrel = 1
+	url = https://github.com/patcito/regina
+	arch = x86_64
+	license = Apache-2.0
+	provides = regina-core
+	provides = herdr-core
+	conflicts = regina-core
+	conflicts = herdr-core
+	noextract = regina-core-0.1.22-1-x86_64.pkg.tar.zst
+	options = !strip
+	options = !debug
+	source = https://github.com/patcito/regina/releases/download/v0.1.22/regina-core-0.1.22-1-x86_64.pkg.tar.zst
+	sha256sums = 2024dc5b5f7a4b3f90fbb48e621a64466c24d63b8be08a3ad30768ab0904b332
+
+pkgname = regina-core-bin
