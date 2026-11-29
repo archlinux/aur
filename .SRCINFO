@@ -1,6 +1,6 @@
 pkgbase = ssm-bin
 	pkgdesc = SSH connection manager with a TUI
-	pkgver = 2.6.0
+	pkgver = 2.6.1
 	pkgrel = 1
 	url = https://github.com/lfaoro/ssm
 	license = MIT
@@ -8,10 +8,10 @@ pkgbase = ssm-bin
 	conflicts = ssm
 	provides = ssm
 	arch = aarch64
-	source_aarch64 = https://github.com/lfaoro/ssm/releases/download/2.6.0/ssm_2.6.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 1e8b533784756be380070421fa2a4986ce648390cdbf123e4ad6eae00eda84e4
+	source_aarch64 = ssm-bin_2.6.1_aarch64.tar.gz::https://github.com/lfaoro/ssm/releases/download/2.6.1/ssm_2.6.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = 85df9d5c24661a4d44d7044978700ab118ec3fe49b68560e3aae40a65efd22a0
 	arch = x86_64
-	source_x86_64 = https://github.com/lfaoro/ssm/releases/download/2.6.0/ssm_2.6.0_linux_x86_64.tar.gz
-	sha256sums_x86_64 = 09add1a6a1fcd68d1a04c7e4f2435411b17a44f39ed83707960353518a336dbc
+	source_x86_64 = ssm-bin_2.6.1_x86_64.tar.gz::https://github.com/lfaoro/ssm/releases/download/2.6.1/ssm_2.6.1_linux_x86_64.tar.gz
+	sha256sums_x86_64 = 6093463ca46cfeb1c149958e83de781c6afce5b6bc65421949c14335a786b21d
 	
 pkgname = ssm-bin

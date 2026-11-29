@@ -2,7 +2,7 @@
 # Maintainer: Leonardo Faoro <ssm@leonardofaoro.com>
 
 pkgname='ssm-bin'
-pkgver=2.6.0
+pkgver=2.6.1
 pkgrel=1
 pkgdesc='SSH connection manager with a TUI'
 url='https://github.com/lfaoro/ssm'
@@ -13,10 +13,10 @@ conflicts=('ssm')
 depends=('openssh')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/lfaoro/ssm/releases/download/${pkgver}/ssm_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('1e8b533784756be380070421fa2a4986ce648390cdbf123e4ad6eae00eda84e4')
+sha256sums_aarch64=('85df9d5c24661a4d44d7044978700ab118ec3fe49b68560e3aae40a65efd22a0')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/lfaoro/ssm/releases/download/${pkgver}/ssm_${pkgver}_linux_x86_64.tar.gz")
-sha256sums_x86_64=('09add1a6a1fcd68d1a04c7e4f2435411b17a44f39ed83707960353518a336dbc')
+sha256sums_x86_64=('6093463ca46cfeb1c149958e83de781c6afce5b6bc65421949c14335a786b21d')
 
 package() {
   install -Dm755 "./ssm" "${pkgdir}/usr/bin/ssm"
