@@ -11,7 +11,8 @@ for file in obs-browser.so obs-browser-page; do
 done
 
 # Overlay only the browser binaries in this launch's mount namespace.
-exec /usr/bin/bwrap --bind / / \
+# Preserve OBS access to the device nodes available to the invoking user.
+exec /usr/bin/bwrap --bind / / --dev-bind /dev /dev \
   --ro-bind "$plugin/obs-browser.so" "$stock/obs-browser.so" \
   --ro-bind "$plugin/obs-browser-page" "$stock/obs-browser-page" \
   -- /usr/bin/obs "$@"
