@@ -1,7 +1,7 @@
 # Maintainer: w
 
 pkgname=spokenly
-pkgver=1.2.0
+pkgver=1.5.7
 pkgrel=1
 pkgdesc='Fast voice dictation for your desktop'
 arch=('x86_64')
@@ -21,16 +21,17 @@ depends=(
   'libxtst'
   'webkit2gtk-4.1'
   'libstdc++'
-  'libgcc'  
+  'libgcc' 
+  'vulkan-icd-loader' 
 )
 provides=('spokenly')
 conflicts=('spokenly')
-options=('!strip')
+
 source=(
   "Spokenly_${pkgver}_amd64.deb::https://cdn.spokenly.app/releases/linux/Spokenly_${pkgver}_amd64.deb"
   'LICENSE'
 )
-sha256sums=('8dff012e52f6ee1b68ff94fa2ee25c7184ffaf65f8f37fed1ee41f78d99751e1'
+sha256sums=('add0e1e064282e249253fce94789ecbe0a8935b7e2593ce2f3945f4ee3daffe5'
             '36281e6dc02d369943554f1681ee1aae9d86429fc7a6e5b44b53f6c620b5dffe')
 
 package() {
