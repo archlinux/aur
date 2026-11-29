@@ -1,0 +1,11 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Operation = Remove
+Type = Path
+Target = usr/lib/jvm/*/
+
+[Action]
+Description = Selecting a compatible Java runtime for MPLABX IDE
+When = PostTransaction
+Exec = /opt/microchip/mplabx/find-jdk.sh

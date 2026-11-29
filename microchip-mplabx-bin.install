@@ -1,0 +1,17 @@
+#!/bin/bash
+set -e -o pipefail
+
+post_install() {
+  /opt/microchip/mplabx/find-jdk.sh
+}
+
+post_upgrade() {
+  post_install
+}
+
+post_remove() {
+  if [[ -e /opt/microchip/mplabx/java ]]; then
+    rm -f /opt/microchip/mplabx/java
+    rmdir --ignore-fail-on-non-empty /opt/microchip{/mplabx,/}
+  fi
+}
