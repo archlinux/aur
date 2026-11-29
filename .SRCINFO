@@ -1,17 +1,17 @@
 pkgbase = gaze-hyprlock-bin
 	pkgdesc = Hyprlock PAM integration for Gaze
-	pkgver = 0.5.3
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://gaze.gundulabs.com
 	install = gaze-hyprlock-bin.install
 	arch = x86_64
 	license = GPL-3.0-or-later
 	optdepends = gaze-bin
-	provides = gaze-hyprlock=0.5.3-1
+	provides = gaze-hyprlock=0.6.0-1
 	conflicts = gaze-hyprlock
 	backup = etc/pam.d/hyprlock-gaze
 	backup = etc/pam.d/hyprlock-gaze-simultaneous
-	source = gaze-hyprlock-0.5.3-1-x86_64.pkg.tar.zst::https://packages.gundulabs.com/arch/packages/gaze-hyprlock-0.5.3-1-x86_64.pkg.tar.zst
-	sha256sums = 2b95de78396c7d66bbad2f7af75646daedbcb41e4dbe3a8af4ffdfbe44cdf540
+	source = gaze-hyprlock-0.6.0-1-x86_64.pkg.tar.zst::https://packages.gundulabs.com/arch/packages/gaze-hyprlock-0.6.0-1-x86_64.pkg.tar.zst
+	sha256sums = 54cc76e0d0e8a3277a0d44ab11105aa8eef15cdd39e88175acd7809ba6483941
 
 pkgname = gaze-hyprlock-bin
