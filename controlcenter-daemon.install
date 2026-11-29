@@ -11,10 +11,10 @@ _drop_old_override() {
 
 post_install() {
   _drop_old_override
+  systemctl enable --now controlcenter-daemon.service 2>/dev/null || true
   echo
-  echo "Join this node with the command from the panel (Settings -> Nodes -> Add node):"
-  echo "  sudo controlcenter-daemon join https://<panel>:4382 <token> --fingerprint <sha256>"
-  echo "It enables and starts controlcenter-daemon.service."
+  echo "If the ControlCenter panel runs on this machine, the daemon joins it automatically."
+  echo "For a panel elsewhere, run the join command from Settings -> Nodes -> Add node."
 }
 
 post_upgrade() {
