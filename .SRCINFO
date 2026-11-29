@@ -1,6 +1,6 @@
 pkgbase = hongguo-desktop-bin
 	pkgdesc = 红果短剧桌面版（预编译 AppImage）
-	pkgver = 0.2.185
+	pkgver = 0.2.186
 	pkgrel = 1
 	url = https://github.com/aston314/hongguo-tv-releases
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = hongguo-desktop-bin
 	conflicts = hongguo-desktop
 	options = !strip
 	options = !debug
-	source = https://github.com/aston314/hongguo-tv-releases/releases/download/linux-v0.2.185-test.1/hongguo-desktop-0.2.185-x86_64.AppImage
-	sha256sums = a38abb532a5bf26b1298d3b5e866c762cfd41d24ad9451e5cfded4ebdd4e7371
+	source = https://github.com/aston314/hongguo-tv-releases/releases/download/linux-v0.2.186-test.1/hongguo-desktop-0.2.186-x86_64.AppImage
+	sha256sums = 7579ac46fe9705426a5c8c792a7ee9fd7e61b4854a0972b7975e19ef5518e93e
 
 pkgname = hongguo-desktop-bin
