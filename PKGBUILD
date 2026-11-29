@@ -1,14 +1,14 @@
 # Maintainer: Orion-zhen <https://github.com/Orion-zhen>
 
 pkgname=o-pi-desktop-git
-pkgver=r545.g8bf6f09
+pkgver=r783.g7cca566
 pkgrel=1
 pkgdesc="Orion's Pi Agent with custom tools and enhancements (Desktop version)"
 arch=('x86_64')
 url='https://github.com/Orion-zhen/o-pi'
 license=('AGPL-3.0-only')
 depends=('bash' 'electron' 'gcc-libs' 'git' 'glibc')
-makedepends=('bun>=1.4.0' 'nodejs')
+makedepends=('bun' 'nodejs')
 provides=('o-pi-desktop')
 conflicts=('o-pi-desktop')
 
@@ -27,20 +27,20 @@ prepare() {
 
 build() {
   cd "$srcdir/o-pi"
-  bun run build:desktop --dir
+  bun run tar:desktop --dir
 }
 
 package() {
   cd "$srcdir/o-pi"
   install -dm755 "$pkgdir/usr/lib/opi-desktop"
-  cp -r dist/desktop/app/. "$pkgdir/usr/lib/opi-desktop/"
+  cp -a dist/desktop/app/. "$pkgdir/usr/lib/opi-desktop/"
 
   install -dm755 "$pkgdir/usr/bin"
-  cat > "$pkgdir/usr/bin/opi-desktop" <<'EOF'
+  cat > "$pkgdir/usr/lib/opi-desktop/opi-desktop" <<'EOF'
 #!/bin/sh
 exec /usr/bin/electron /usr/lib/opi-desktop/ "$@"
 EOF
-  chmod 755 "$pkgdir/usr/bin/opi-desktop"
+  ln -s ../lib/opi-desktop/opi-desktop "$pkgdir/usr/bin/opi-desktop"
 
   local icon size
   for icon in assets/icons/linux/*.png; do
