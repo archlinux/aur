@@ -1,6 +1,6 @@
 pkgbase = pane-bin
 	pkgdesc = Terminal-native AI agent manager — any provider, one unified interface
-	pkgver = 2.4.262
+	pkgver = 2.4.265
 	pkgrel = 1
 	url = https://github.com/dcouple/Pane
 	arch = x86_64
@@ -9,10 +9,10 @@ pkgbase = pane-bin
 	depends = fuse2
 	provides = pane
 	conflicts = pane
-	noextract = Pane-2.4.262-linux-x86_64.AppImage
+	noextract = Pane-2.4.265-linux-x86_64.AppImage
 	options = !strip
 	options = !debug
-	source = Pane-2.4.262-linux-x86_64.AppImage::https://github.com/greenfield-inc/Pane/releases/download/v2.4.262/Pane-2.4.262-linux-x86_64.AppImage
-	sha256sums = cabac66ea929eb56729dbb903c647d4d490a434678c616f4922888873ef35a81
+	source = Pane-2.4.265-linux-x86_64.AppImage::https://github.com/greenfield-inc/Pane/releases/download/v2.4.265/Pane-2.4.265-linux-x86_64.AppImage
+	sha256sums = 50e82c40df9d3bd09f2040bddbe4e6186d170b3a1abb680276c46d64a5576a0f
 
 pkgname = pane-bin
