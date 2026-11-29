@@ -1,7 +1,7 @@
 # Maintainer: Mohamed Amine Zghal (medaminezghal) <medaminezghal at outlook dot com>
 
 pkgname=waaiya
-pkgver=0.2.19
+pkgver=0.2.21
 pkgrel=1
 pkgdesc="Removes musical instruments from everything your computer plays and keeps the voice (speech, Quran recitation)"
 arch=('x86_64')
@@ -43,7 +43,7 @@ optdepends=('pipewire-pulse: sound server'
             'wayland: screen blur on Wayland'
             'pipewire: screen blur on Wayland')
 _models_tag=models-v1
-_vision_tag=models-vision-v1
+_vision_tag=models-vision-v2
 _flutterver=3.41.5
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "$url/releases/download/$_models_tag/dfn3_stream_int8.onnx"
@@ -52,17 +52,17 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "$url/releases/download/$_models_tag/voice_v1_fp16.onnx"
         "$url/releases/download/$_models_tag/voice_v1_fp16.state_init.bin"
         "$url/releases/download/$_vision_tag/person_yolox_nano.onnx"
-        "$url/releases/download/$_vision_tag/gender_v2.onnx"
+        "$url/releases/download/$_vision_tag/gender_v3.onnx"
         "$url/releases/download/$_vision_tag/nsfw_marqo_int8.onnx"
         "org.islamicmute.waaiya_desktop.desktop")
-sha256sums=('b82486839630fd3e399f0a22ce9e8bd9cdfabc66a3e6966ada75074b9a68cef6'
+sha256sums=('94a7de71c2cfbde06aa667190c279eb063ac89b7a2409983871b9bc0fe270e35'
             'd3cb83617f8c21f2ec1f7a027560c9443f4346a34f6e324d481d8fcf3a320ed0'
             '43350d1f808ed0f92f7cea0a6c33a378c3c63decd46652750c19ab9183797aea'
             'df8e56bd2ce1cef3e2522293b962cfc8b0edde39a88a82659a30ac577658f939'
             'a849608386b55381f0db594c63e15a7530f4c258f8adc4ac59c1babf0c061f3b'
             '43350d1f808ed0f92f7cea0a6c33a378c3c63decd46652750c19ab9183797aea'
-            '84ffd72339c81f196c1db930dac1bc9b9e90d8aadd9f46ba74a169d6f2b9aa73'
-            '057dd0a0da51caddd6d8173dcb89a9d9addb9f52333070ce773d500cb0362d93'
+            'a5bbdf5d7dc26b3e66c81c28f9133b6fe487c813b7b2dc89d11cb12e4f163642'
+            '6c05d034b0b6532192d11aab121dd4f2c835556a49f5beb08488de3cdaf70335'
             '827c9e6ba79202b6edc2e01efc9ffb74c2eb040599d52d4436e7d2a9eb577d16'
             '9cc57fd4cda9242aa8058a28d2424bd036de2ec3118cc8a90614f676881b2f16')
 
@@ -77,7 +77,7 @@ prepare() {
   install -Dm644 "$srcdir"/dfn3_stream_int8.{onnx,state_init.bin} -t models/dfn3/
   install -Dm644 "$srcdir"/detector_v1.onnx -t models/detector/
   install -Dm644 "$srcdir"/voice_v1_fp16.{onnx,state_init.bin} -t models/voice/v3/
-  install -Dm644 "$srcdir"/{person_yolox_nano,gender_v2,nsfw_marqo_int8}.onnx -t models/vision/
+  install -Dm644 "$srcdir"/{person_yolox_nano,gender_v3,nsfw_marqo_int8}.onnx -t models/vision/
   # The "no pactl" test expects no pactl in /usr/bin, but libpulse ships one: use a copy of /usr/bin without it
   sed -i "s|'PATH': '\${p('bin')}:/usr/bin:/bin'|'PATH': '\${p('bin')}:$srcdir/test-path'|" desktop/test/linux_engine_test.dart
 }
