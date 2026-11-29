@@ -1,0 +1,16 @@
+pkgbase = python-comfyui-workflow-templates-media-assets-03
+	pkgdesc = Media assets bundle 03 for ComfyUI workflow templates
+	pkgver = 0.1.4
+	pkgrel = 1
+	url = https://github.com/Comfy-Org/workflow_templates/
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-setuptools
+	depends = python
+	source = https://files.pythonhosted.org/packages/source/c/comfyui-workflow-templates-media-assets-03/comfyui_workflow_templates_media_assets_03-0.1.4.tar.gz
+	sha512sums = 04a82b549214a5c34eac8ed3be9477da6e735aee006895766b53b4b5bf12e66992ef9ad08b9557d7e7752a200be04c1254846e8e3db75155090fa2badcf20060
+
+pkgname = python-comfyui-workflow-templates-media-assets-03
