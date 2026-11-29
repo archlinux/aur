@@ -2,7 +2,7 @@
 
 _pkgname='aquilum'
 pkgname="${_pkgname}-bin"
-pkgver=0.3.32
+pkgver=0.3.33
 pkgrel=1
 pkgdesc="Fast local-first Markdown knowledge base with live preview, search, graph, Dataview, book reader, and MCP"
 arch=('x86_64')
@@ -11,7 +11,7 @@ license=('AGPL-3.0-only')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 source_x86_64=("${url}/releases/download/v${pkgver}/Aquilum_${pkgver}_amd64.deb")
-sha256sums_x86_64=('cc2783dbe9bfe4fdda1863a8523317c1b600edf992deae137ed858577aec4a26')
+sha256sums_x86_64=('62d7e8d0d009a2fd0e605e179890d8298bf47063f66d5ab4e1dfcb9345fb8708')
 makedepends=('libarchive')
 depends=(
     'gst-plugins-base'     # Provides libgstvideo-1.0.so.0
