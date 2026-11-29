@@ -3,7 +3,7 @@
 
 _pkgname=zen-browser-twilight
 pkgname=${_pkgname}-bin
-pkgver=1.26t.20261128
+pkgver=1.26t.20261129
 pkgrel=1
 pkgdesc="Zen Browser (Twilight Build) - Performance oriented Firefox-based web browser"
 arch=('x86_64' 'aarch64')
@@ -43,8 +43,8 @@ source_aarch64=("zen.linux-aarch64-${pkgver}-${pkgrel}.tar.xz::https://github.co
 b2sums=('bc733dba0aad89145425cf6e82a22379c1115b736f0938203e80d7e78f3e0f4c6a4c6abab0ceb36d5eecb009163b77d0b8f2145ffcf6b985a8f142f6fabaec6d'
         'f75e803fa9da53ab9c263cc357f388de87137393fac90e86dfb528029de1434d887c2c25050ea167fbe9959d2eec11f81c85f28010126bd0c46884b59bb6ae41'
         'f83302f32649f214d97f2cadf41d353d7d76fc3b50b6dabc6e25256dc52b7a98aed024a14a88966d0a4f18ee5546ad8f45b4de626aa6ed38c9f8e7a99ef151c3')
-b2sums_x86_64=('9629c24fc8f8c5600dac9416382176a4981e3c8bd78ee8cbbc897075de36a568f968f6b1ec79ec64ed5317df71702fb8c7d855a00b4ef678ed0fca6447a1b27c')
-b2sums_aarch64=('a5114985ea9d3309b399ccf5f225ce5f15f39c0bf75b0bf7aedf0e619710f32ce071aeead1cbe81a07ad7b992ac8c9a5f9ee4e1db6eb2c48bf39a7dc6636c1e8')
+b2sums_x86_64=('ef13a00c90d445d2a604f6780533e56279c081cabc1d0c0527a747ccbd25740429383a7c19097efe4d876c1eb381c3eb99132aff638c148b607f968a39bc5332')
+b2sums_aarch64=('60c6ee234074c1c4fa944b98e5844c17f2c5c9691492328317fba4f40ce5ddfac869805248b12975e7530f40d3d2ae66889c6e66c1545b45d1948dc48ea19730')
 
 package() {
     # Browser files
