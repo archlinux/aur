@@ -1,0 +1,125 @@
+--- a/Makefile
++++ b/Makefile
+@@ -434,6 +434,8 @@ CXXFLAGS += -MMD -MP
+ COMMON_FLAGS += $(foreach includedir,$(INCLUDE_DIRS),-I$(includedir))
+ CXXFLAGS += -pthread -fPIC $(COMMON_FLAGS) $(WARNINGS)
+ NVCCFLAGS += -ccbin=$(CXX) -Xcompiler -fPIC $(COMMON_FLAGS)
++# Restore legacy CUDA kernel visibility and linkage with CUDA 13+
++NVCCFLAGS += --device-entity-has-hidden-visibility=false --static-global-template-stub=false
+ # mex may invoke an older gcc that is too liberal with -Wuninitalized
+ MATLAB_CXXFLAGS := $(CXXFLAGS) -Wno-uninitialized
+ LINKFLAGS += -pthread -fPIC $(COMMON_FLAGS) $(WARNINGS)
+--- a/src/caffe/common.cpp
++++ b/src/caffe/common.cpp
+@@ -170,11 +170,19 @@ void Caffe::SetDevice(const int device_id) {
+ void Caffe::DeviceQuery() {
+   cudaDeviceProp prop;
+   int device;
++#if defined(CUDA_VERSION) && CUDA_VERSION >= 13000
++  int clockRate = 0;
++  int kernelExecTimeout = 0;
++#endif
+   if (cudaSuccess != cudaGetDevice(&device)) {
+     printf("No cuda device present.\n");
+     return;
+   }
+   CUDA_CHECK(cudaGetDeviceProperties(&prop, device));
++#if defined(CUDA_VERSION) && CUDA_VERSION >= 13000
++  cudaDeviceGetAttribute(&clockRate, cudaDevAttrClockRate, device);
++  cudaDeviceGetAttribute(&kernelExecTimeout, cudaDevAttrKernelExecTimeout, device);
++#endif
+   LOG(INFO) << "Device id:                     " << device;
+   LOG(INFO) << "Major revision number:         " << prop.major;
+   LOG(INFO) << "Minor revision number:         " << prop.minor;
+@@ -191,14 +199,26 @@ void Caffe::DeviceQuery() {
+   LOG(INFO) << "Maximum dimension of grid:     "
+       << prop.maxGridSize[0] << ", " << prop.maxGridSize[1] << ", "
+       << prop.maxGridSize[2];
++#if defined(CUDA_VERSION) && CUDA_VERSION >= 13000
++  LOG(INFO) << "Clock rate:                    " << clockRate;
++#else
+   LOG(INFO) << "Clock rate:                    " << prop.clockRate;
++#endif
+   LOG(INFO) << "Total constant memory:         " << prop.totalConstMem;
+   LOG(INFO) << "Texture alignment:             " << prop.textureAlignment;
+   LOG(INFO) << "Concurrent copy and execution: "
++#if defined(CUDA_VERSION) && CUDA_VERSION >= 13000
++      << (prop.asyncEngineCount ? "Yes" : "No");
++#else
+       << (prop.deviceOverlap ? "Yes" : "No");
++#endif
+   LOG(INFO) << "Number of multiprocessors:     " << prop.multiProcessorCount;
+   LOG(INFO) << "Kernel execution timeout:      "
++#if defined(CUDA_VERSION) && CUDA_VERSION >= 13000
++      << (kernelExecTimeout ? "Yes" : "No");
++#else
+       << (prop.kernelExecTimeoutEnabled ? "Yes" : "No");
++#endif
+   return;
+ }
+ 
+--- a/src/caffe/test/test_platform.cpp
++++ b/src/caffe/test/test_platform.cpp
+@@ -15,6 +15,20 @@ extern cudaDeviceProp CAFFE_TEST_CUDA_PROP;
+ class PlatformTest : public ::testing::Test {};
+ 
+ TEST_F(PlatformTest, TestInitialization) {
++#if defined(CUDA_VERSION) && CUDA_VERSION >= 13000
++  int clockRate = 0;
++  int device = 0;
++  int kernelExecTimeout = 0;
++
++  if (cudaGetDevice(&device) != cudaSuccess) {
++    printf("No cuda device present.\n");
++    return;
++  }
++
++  cudaDeviceGetAttribute(&clockRate, cudaDevAttrClockRate, device);
++  cudaDeviceGetAttribute(&kernelExecTimeout, cudaDevAttrKernelExecTimeout, device);
++#endif
++
+   printf("Major revision number:         %d\n",  CAFFE_TEST_CUDA_PROP.major);
+   printf("Minor revision number:         %d\n",  CAFFE_TEST_CUDA_PROP.minor);
+   printf("Name:                          %s\n",  CAFFE_TEST_CUDA_PROP.name);
+@@ -36,17 +50,29 @@ TEST_F(PlatformTest, TestInitialization) {
+   for (int i = 0; i < 3; ++i)
+     printf("Maximum dimension %d of grid:   %d\n", i,
+            CAFFE_TEST_CUDA_PROP.maxGridSize[i]);
++#if defined(CUDA_VERSION) && CUDA_VERSION >= 13000
++  printf("Clock rate:                    %d\n", clockRate);
++#else
+   printf("Clock rate:                    %d\n", CAFFE_TEST_CUDA_PROP.clockRate);
++#endif
+   printf("Total constant memory:         %lu\n",
+          CAFFE_TEST_CUDA_PROP.totalConstMem);
+   printf("Texture alignment:             %lu\n",
+          CAFFE_TEST_CUDA_PROP.textureAlignment);
+   printf("Concurrent copy and execution: %s\n",
++#if defined(CUDA_VERSION) && CUDA_VERSION >= 13000
++         (CAFFE_TEST_CUDA_PROP.asyncEngineCount ? "Yes" : "No"));
++#else
+          (CAFFE_TEST_CUDA_PROP.deviceOverlap ? "Yes" : "No"));
++#endif
+   printf("Number of multiprocessors:     %d\n",
+          CAFFE_TEST_CUDA_PROP.multiProcessorCount);
+   printf("Kernel execution timeout:      %s\n",
++#if defined(CUDA_VERSION) && CUDA_VERSION >= 13000
++         (kernelExecTimeout ? "Yes" : "No"));
++#else
+          (CAFFE_TEST_CUDA_PROP.kernelExecTimeoutEnabled ? "Yes" : "No"));
++#endif
+   printf("Unified virtual addressing:    %s\n",
+          (CAFFE_TEST_CUDA_PROP.unifiedAddressing ? "Yes" : "No"));
+   EXPECT_TRUE(true);
+--- a/src/caffe/util/math_functions.cu
++++ b/src/caffe/util/math_functions.cu
+@@ -1,4 +1,9 @@
++#include <cuda.h>
++#if defined(CUDA_VERSION) && CUDA_VERSION >= 10000
++#include <cuda_runtime.h>  // CUDA's, not caffe's, for fabs, signbit
++#else
+ #include <math_functions.h>  // CUDA's, not caffe's, for fabs, signbit
++#endif
+ #include <thrust/device_vector.h>
+ #include <thrust/functional.h>  // thrust::plus
+ #include <thrust/reduce.h>

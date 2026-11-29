@@ -5,12 +5,13 @@ pkgname=(
     'caffe-cuda-git'
     'caffe-cuda-doc-git')
 pkgver=1.0.r136.g9b8915401
-pkgrel=5
+pkgrel=6
 pkgdesc='A deep learning framework made with expression, speed, and modularity in mind (with cuda support, git version)'
 arch=('x86_64')
 url='https://caffe.berkeleyvision.org/'
 license=('BSD-2-Clause')
 makedepends=(
+    'abseil-cpp'
     'boost'
     'boost-libs'
     'cuda'
@@ -29,40 +30,38 @@ makedepends=(
     'python'
     'python-numpy'
     'python-pandas'
-    'python-protobuf' # to satisfy pkgcheck
-    'python-scikit-image' # to satisfy pkgcheck
-    'python-scipy' # to satisfy pkgcheck
-    'python-six' # to satisfy pkgcheck
+    'python-protobuf' # for satisfying namcap
+    'python-pydot' # for satisfying namcap
+    'python-scikit-image' # for satisfying namcap
+    'python-scipy' # for satisfying namcap
+    'python-six' # for satisfying namcap
     'texlive-core'
     'texlive-fontutils'
     'texlive-latexextra')
+checkdepends=('nvidia-utils')
 source=('git+https://github.com/BVLC/caffe.git'
         'Makefile.config'
-        '010-caffe-opencv4-fix.patch'::'https://github.com/BVLC/caffe/commit/7f503bd9a19758a173064e299ab9d4cac65ed60f.patch'
-        '020-caffe-protobuf3.19.4-fix.patch'::'https://github.com/BVLC/caffe/commit/1b317bab3f6413a1b5d87c9d3a300d785a4173f9.patch'
-        '030-caffe-cuda10-fix.patch'::'https://github.com/BVLC/caffe/commit/7ae5c5b9d07895e77a6ed0cafbe790aa5504b6a7.patch'
-        '040-caffe-cuda13-fix.patch'::'https://github.com/BVLC/caffe/commit/ef66a5ce0d32ee8773999ed477499ca7340e4a82.patch')
+        '010-caffe-support-opencv-4-and-5.patch'
+        '020-caffe-support-boost-1.89-and-protobuf-22.0.patch'
+        '030-caffe-support-glog-0.7.patch'
+        '040-caffe-support-cuda13.patch'
+        '050-caffe-fix-cuda-context-cleanup.patch')
 sha256sums=('SKIP'
-            '9852ef4696efc3401e7c16a2226be3a34648dc6782ab456608682a5df37e90bf'
-            '2072c8ca1393b53ef280a15c43af940cc9bf1419ae32b3d8a6541b10b8cb50e9'
-            '65be5a646ab32e9b277b4352b702a57ac6c79af5258e12e33b9751f07d1031aa'
-            'a46aa391d4f7df7dd038c753ecbc0459722cd4df19dbac166a3b3f39a659d39a'
-            '92d8221211e1cd08a5d0de885a8d9171710d72303d7846da28176a9de3204705')
+            '1563f3154b77a20d0e7967fffae486305c9091ee61ad77b35399a0ec06b80e75'
+            'b5dc4d97cfd1ca8f01b9496d7d2c00360c9fc7069979bab1dc9fa6c8da8c9f2f'
+            'ded69a10b56d922e039a6742052356cbc1875e112ee44b906f4cc9ed1608b275'
+            '6825b8683663a09e955d5283ae70b1995f1907212c97b9a2199b7b7225775044'
+            '4d8d669436f2b6a66e88474e198e5bff7d02153dd7fef278d1f6d0a8b2917b09'
+            '16d06aed46710dc4751ffe37968a364d4727cc680705d8f21654309f05331c7f')
 
 prepare() {
     cp -af Makefile.config caffe
     
-    # https://github.com/BVLC/caffe/pull/6625
-    patch -d caffe -Np1 -i "${srcdir}/010-caffe-opencv4-fix.patch"
-    
-    # https://github.com/BVLC/caffe/pull/7044
-    patch -d caffe -Np1 -i "${srcdir}/020-caffe-protobuf3.19.4-fix.patch"
-    
-    # https://github.com/BVLC/caffe/pull/6681
-    patch -d caffe -Np1 -i "${srcdir}/030-caffe-cuda10-fix.patch"
-    
-    # https://github.com/BVLC/caffe/pull/7092
-    patch -d caffe -Np1 -i "${srcdir}/040-caffe-cuda13-fix.patch"
+    patch -d caffe -Np1 -i "${srcdir}/010-caffe-support-opencv-4-and-5.patch"
+    patch -d caffe -Np1 -i "${srcdir}/020-caffe-support-boost-1.89-and-protobuf-22.0.patch"
+    patch -d caffe -Np1 -i "${srcdir}/030-caffe-support-glog-0.7.patch"
+    patch -d caffe -Np1 -i "${srcdir}/040-caffe-support-cuda13.patch"
+    patch -d caffe -Np1 -i "${srcdir}/050-caffe-fix-cuda-context-cleanup.patch"
 }
 
 pkgver() {
@@ -70,9 +69,6 @@ pkgver() {
 }
 
 build() {
-    # definitions needed by glog >= 0.7.0
-    export COMMON_FLAGS='-DGLOG_USE_GLOG_EXPORT -DGLOG_USE_GFLAGS'
-    
     make -C caffe all pycaffe test
     rm -rf  caffe/doxygen
     make -C caffe docs distribute
@@ -84,14 +80,16 @@ check() {
 
 package_caffe-cuda-git() {
     depends=(
+        'abseil-cpp'
         'boost-libs'
         'cuda'
-        'gcc-libs'
         'gflags'
-        'google-glog'
         'glibc'
+        'google-glog'
         'hdf5'
         'leveldb'
+        'libgcc'
+        'libstdc++'
         'lmdb'
         'nccl'
         'openblas'
@@ -102,6 +100,7 @@ package_caffe-cuda-git() {
         'python-pandas')
     optdepends=(
         'python-protobuf: for Python bindings'
+        'python-pydot: for Python bindings'
         'python-pydotplus: for draw_net.py executable'
         'python-scikit-image: for Python bindings'
         'python-scipy: for Python bindings'

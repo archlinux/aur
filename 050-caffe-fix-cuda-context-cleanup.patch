@@ -1,0 +1,37 @@
+--- a/include/caffe/common.hpp
++++ b/include/caffe/common.hpp
+@@ -108,6 +108,9 @@ class Caffe {
+   // on OSX. Also fails on Linux with CUDA 7.0.18.
+   static Caffe& Get();
+ 
++  // Release the current thread's Caffe context.
++  static void ReleaseThreadContext();
++
+   enum Brew { CPU, GPU };
+ 
+   // This random number generator facade hides boost and CUDA rng
+--- a/src/caffe/common.cpp
++++ b/src/caffe/common.cpp
+@@ -12,6 +12,11 @@ namespace caffe {
+ // Make sure each thread can have different values.
+ static boost::thread_specific_ptr<Caffe> thread_instance_;
+ 
++// Release CUDA resources before the CUDA runtime shuts down.
++void Caffe::ReleaseThreadContext() {
++  thread_instance_.reset();
++}
++
+ Caffe& Caffe::Get() {
+   if (!thread_instance_.get()) {
+     thread_instance_.reset(new Caffe());
+--- a/src/caffe/test/test_caffe_main.cpp
++++ b/src/caffe/test/test_caffe_main.cpp
+@@ -34,5 +34,7 @@ int main(int argc, char** argv) {
+   cout << "Current device name: " << CAFFE_TEST_CUDA_PROP.name << endl;
+ #endif
+   // invoke the test.
+-  return RUN_ALL_TESTS();
++  const int result = RUN_ALL_TESTS();
++  caffe::Caffe::ReleaseThreadContext();
++  return result;
+ }

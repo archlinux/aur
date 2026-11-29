@@ -1,0 +1,12 @@
+--- a/Makefile
++++ b/Makefile
+@@ -424,6 +424,9 @@ LIBRARY_DIRS += $(BLAS_LIB)
+ 
+ LIBRARY_DIRS += $(LIB_BUILD_DIR)
+ 
++# Definitions needed by glog 0.7+
++COMMON_FLAGS += -DGLOG_USE_GLOG_EXPORT -DGLOG_USE_GFLAGS
++
+ # Automatic dependency generation (nvcc is handled separately)
+ CXXFLAGS += -MMD -MP
+ 
