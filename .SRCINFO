@@ -1,0 +1,18 @@
+pkgbase = fgss
+	pkgdesc = Push and run scripts on remote hosts over ssh/scp, using your ssh config
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/StepanKomis/fgss
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	license = GPL-3.0-or-later
+	makedepends = go
+	depends = openssh
+	depends = glibc
+	backup = etc/fgss/fgss.conf
+	backup = etc/fgss/scripts/health.sh
+	source = fgss-0.1.0.tar.gz::https://github.com/StepanKomis/fgss/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = b014e1ed7d996c4ea4e1e0f2a03c5d915ed31f15ef8ef3f9523e1ae7965ccbeb
+
+pkgname = fgss
