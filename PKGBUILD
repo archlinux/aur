@@ -3,17 +3,17 @@
 pkgname=python-oslash
 _pkgname=oslash
 _name=OSlash
-pkgver=2.0.0
+pkgver=3.0.0
 pkgrel=1
 pkgdesc="OSlash (Ø) is a library for playing with functional programming in Python 3.8+."
 arch=('any')
 depends=('python>=3.12')
-makedepends=('python-build' 'python-installer' 'python-wheel')
+makedepends=('python-build' 'python-installer' 'python-wheel' 'python-hatchling')
 url="https://github.com/dbrattli/OSlash"
 license=('MIT')
 options=('!emptydirs' '!strip')
 source=(https://github.com/dbrattli/${_name}/archive/refs/tags/oslash-v${pkgver}.tar.gz)
-sha256sums=('8d94b5a75a066e11aea678247acd0e7cd29ff9d478fa2ee83c494ea93b624afc')
+sha256sums=('b53e71fe27845e49d50a68b0f6cfec305df1ff0004003d4ea58a397bc65cabe9')
 
 build() {
   cd "$srcdir/$_name-$_pkgname-v$pkgver"

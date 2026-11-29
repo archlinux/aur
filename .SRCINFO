@@ -1,6 +1,6 @@
 pkgbase = python-oslash
 	pkgdesc = OSlash (Ø) is a library for playing with functional programming in Python 3.8+.
-	pkgver = 2.0.0
+	pkgver = 3.0.0
 	pkgrel = 1
 	url = https://github.com/dbrattli/OSlash
 	arch = any
@@ -8,10 +8,11 @@ pkgbase = python-oslash
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-wheel
+	makedepends = python-hatchling
 	depends = python>=3.12
 	options = !emptydirs
 	options = !strip
-	source = https://github.com/dbrattli/OSlash/archive/refs/tags/oslash-v2.0.0.tar.gz
-	sha256sums = 8d94b5a75a066e11aea678247acd0e7cd29ff9d478fa2ee83c494ea93b624afc
+	source = https://github.com/dbrattli/OSlash/archive/refs/tags/oslash-v3.0.0.tar.gz
+	sha256sums = b53e71fe27845e49d50a68b0f6cfec305df1ff0004003d4ea58a397bc65cabe9
 
 pkgname = python-oslash
