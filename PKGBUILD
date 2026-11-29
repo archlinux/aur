@@ -2,7 +2,7 @@
 # Automatically updated by CI — do not edit pkgver/sha256sums manually.
 _pkgbase=warp-terminal-oss
 pkgname=warp-terminal-oss-bin
-pkgver=r2745.6b5d34e
+pkgver=r2746.f3ab08c
 pkgrel=1
 pkgdesc="Warp, the Rust-based terminal for developers and teams (OSS build, prebuilt binary)"
 arch=('x86_64')
@@ -32,7 +32,7 @@ optdepends=(
 )
 options=('!strip')
 source=("${_pkgbase}-${pkgver}-x86_64.tar.gz::https://github.com/leozeli/warp-terminal-oss-aur/releases/download/${pkgver}/${_pkgbase}-x86_64.tar.gz")
-sha256sums=('d4a6f389068c59d2c3ec9542c9400fcd2c5d338f36b633b10b1bebc2a6f3be58')
+sha256sums=('ec76965955e6f266f16af8f79bb18b79c162a759c251137437ca431cb4dba86e')
 
 package() {
 	# The tarball contains opt/ and usr/share/ directory trees ready to install.
