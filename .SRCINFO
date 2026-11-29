@@ -1,6 +1,6 @@
 pkgbase = mbv
 	pkgdesc = mpv/Emby and Audiobookshelf front-end
-	pkgver = 0.29.4
+	pkgver = 0.30.0
 	pkgrel = 1
 	url = https://github.com/slatkin/mbv
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = mbv
 	depends = fontconfig
 	depends = vulkan-icd-loader
 	optdepends = pinwin>=0.4.1: pinned panel support
-	source = mbv-0.29.4-linux-x86_64.tar.gz::https://github.com/slatkin/mbv/releases/download/v0.29.4/mbv-0.29.4-linux-x86_64.tar.gz
-	sha256sums = 6b29a5221786484dcb6e0b8e02473eabaae95031dfc90b1a50ccb72cbe873328
+	source = mbv-0.30.0-linux-x86_64.tar.gz::https://github.com/slatkin/mbv/releases/download/v0.30.0/mbv-0.30.0-linux-x86_64.tar.gz
+	sha256sums = a22c8515bad11ade1ca48565be4aa684228ba980d189e6cfaf4769e2d3829a63
 
 pkgname = mbv
