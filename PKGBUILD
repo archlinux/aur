@@ -8,15 +8,15 @@ pkgname=('mysql81' 'libmysqlclient81' 'mysql-clients81')
 pkgbase=mysql81
 _pkgbase=mysql
 pkgver=8.1.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Fast SQL database server, community edition, v8.1"
 arch=('x86_64')
-makedepends=('openssl' 'zlib' 'cmake' 'systemd-tools' 'systemd-libs' 'libaio'
+makedepends=('openssl-3' 'zlib' 'cmake' 'systemd-tools' 'systemd-libs' 'libaio'
              'jemalloc' 'rpcsvc-proto' 'libtirpc' 'icu' 'libedit' 'libevent'
              'libfido2' 're2' 'rapidjson')
 license=('GPL-2.0-only')
 url="https://www.mysql.com/products/community/"
-source=("https://cdn.mysql.com/Downloads/MySQL-8.1/${_pkgbase}-boost-${pkgver}.tar.gz"
+source=("https://cdn.mysql.com/archives/mysql-8.1/${_pkgbase}-boost-${pkgver}.tar.gz"
         "my-default.cnf"
         "mysql-ld.so.conf"
         "mysql.sysconfig"
@@ -37,6 +37,11 @@ prepare() {
   cd "${_pkgbase}-${pkgver}"
   # Apply fixed for GCC 13
   patch -p1 -i "../gcc-13.patch"
+  
+  # Add openssl-3 pkg-config data
+  mkdir -p "${srcdir}/openssl3"
+  ln -sf "/usr/lib/openssl-3/pkgconfig/openssl.pc" "${srcdir}/openssl3/openssl3.pc"
+  export PKG_CONFIG_PATH="/usr/lib/openssl-3/pkgconfig:${srcdir}/openssl3"
 }
 
 build() {
@@ -70,7 +75,7 @@ build() {
     -DROUTER_INSTALL_LOGDIR=/var/log/mysqlrouter \
     -DWITH_SYSTEM_LIBS=ON \
     -DWITH_FIDO=system \
-    -DWITH_SSL=system \
+    -DWITH_SSL=openssl3 \
     -DWITH_LIBWRAP=OFF \
     -DWITH_LTO=ON \
     -DWITH_JEMALLOC=ON \
@@ -119,7 +124,7 @@ package_libmysqlclient81(){
 
 package_mysql-clients81(){
   pkgdesc="MySQL client tools, community edition, v8.1"
-  depends=('libmysqlclient' 'zlib' 'openssl' 'jemalloc' 'libedit' 'lz4' 'zstd' 'bash')
+  depends=('libmysqlclient' 'zlib' 'openssl-3' 'jemalloc' 'libedit' 'lz4' 'zstd' 'bash')
   conflicts=('mariadb-clients' 'mysql-clients')
   provides=("mariadb-clients=${pkgver}" "mysql-clients=${pkgver}")
 
