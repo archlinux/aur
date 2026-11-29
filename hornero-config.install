@@ -5,5 +5,8 @@ post_install() {
   # a service an admin disabled with `systemctl disable`.
   if command -v systemctl >/dev/null 2>&1; then
     systemctl preset bluetooth.service >/dev/null 2>&1 || true
+    for unit in systemd-oomd.service paccache.timer fstrim.timer; do
+      systemctl preset "$unit" >/dev/null 2>&1 || true
+    done
   fi
 }

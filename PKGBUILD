@@ -4,7 +4,7 @@
 # shellcheck shell=bash disable=SC2034,SC2154,SC2164
 
 pkgname=hornero-config
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="HorneroOS curated desktop defaults: Hornero Signal themes, compositor, terminal, GTK/Qt, fonts, XDG handlers"
 arch=('any')
@@ -67,7 +67,7 @@ optdepends=(
 # AUR chroot builds identical to local packaging/ builds.
 install=hornero-config.install
 backup=('etc/wireplumber/wireplumber.conf.d/51-hornero-bluetooth.conf')
-source=("config::git+https://github.com/HorneroOS/config.git#commit=22ec9499b25544795f164839f9ceba6781a577bd")
+source=("config::git+https://github.com/HorneroOS/config.git#commit=308cea89817d59989c095e126d857a19d31d39aa")
 sha256sums=('SKIP')
 
 # Locate the checkout root both when building from a local clone
@@ -209,9 +209,11 @@ package() {
   install -Dm644 "$stage/.config/niri/config.kdl" \
     "$pkgdir/etc/niri/config.kdl"
 
-  # Bluetooth audio policy: WirePlumber's system drop-in directory.
+  # Audio policy: WirePlumber system drop-ins (Bluetooth + Studio ALSA/USB anti-suspend).
   install -Dm644 "$stage/.config/wireplumber/wireplumber.conf.d/51-hornero-bluetooth.conf" \
     "$pkgdir/etc/wireplumber/wireplumber.conf.d/51-hornero-bluetooth.conf"
+  install -Dm644 "$stage/.config/wireplumber/wireplumber.conf.d/52-hornero-studio-nosuspend.conf" \
+    "$pkgdir/etc/wireplumber/wireplumber.conf.d/52-hornero-studio-nosuspend.conf"
 
   # BlueZ factory template. Arch's bluez package owns
   # /etc/bluetooth/main.conf, so this package must not ship that path;
@@ -225,6 +227,14 @@ package() {
   # (packaging/hornero-config.install runs `systemctl preset`).
   install -Dm644 "$repo_root/desktop/systemd/90-hornero-bluetooth.preset" \
     "$pkgdir/usr/lib/systemd/system-preset/90-hornero-bluetooth.preset"
+
+  # Workstation kernel sysctl defaults (Zram, inotify, Proton/IDE map count, BBR).
+  install -Dm644 "$repo_root/system/sysctl.d/99-hornero-workstation.conf" \
+    "$pkgdir/usr/lib/sysctl.d/99-hornero-workstation.conf"
+
+  # Workstation systemd presets (systemd-oomd for app slices, paccache, fstrim).
+  install -Dm644 "$repo_root/system/systemd-preset/90-hornero-workstation.preset" \
+    "$pkgdir/usr/lib/systemd/system-preset/90-hornero-workstation.preset"
 
   # Alacritty's documented system fallback uses /etc/alacritty. The user
   # config from materialize.sh stays XDG-aware for chezmoi installs.
@@ -328,6 +338,13 @@ package() {
   cp -a "$stage/.local/share/hornero/wallpapers/." \
     "$pkgdir/usr/share/hornero/wallpapers/"
 
+  # Seed the default Signal Night wallpaper pointer for fresh accounts
+  # (/etc/skel) pointing at the packaged raster (HorneroOS/config#200).
+  install -dm755 "$pkgdir/etc/skel/.local/state/hornero/wallpaper"
+  printf '%s\n' "/usr/share/hornero/wallpapers/hornero-signal-night/hornero-signal-night-01.png" \
+    > "$pkgdir/etc/skel/.local/state/hornero/wallpaper/path"
+  chmod 644 "$pkgdir/etc/skel/.local/state/hornero/wallpaper/path"
+
 
   # Boot themes (GRUB menu + Plymouth splash). Shipped inert at their
   # canonical theme paths; nothing edits boot configuration at install time.
@@ -352,12 +369,14 @@ package() {
   find "$pkgdir/etc/xdg" "$pkgdir/etc/alacritty" "$pkgdir/etc/skel" \
     "$pkgdir/etc/systemd/user" "$pkgdir/etc/wireplumber" \
     "$pkgdir/usr/lib/systemd/system-preset" \
+    "$pkgdir/usr/lib/sysctl.d" \
     "$pkgdir/usr/share/hornero" "$pkgdir/usr/share/themes" \
     "$pkgdir/usr/share/ghostty/themes" "$pkgdir/usr/share/applications" \
     -type d -exec chmod 755 {} +
   find "$pkgdir/etc/xdg" "$pkgdir/etc/alacritty" "$pkgdir/etc/skel" \
     "$pkgdir/etc/systemd/user" "$pkgdir/etc/wireplumber" \
     "$pkgdir/usr/lib/systemd/system-preset" \
+    "$pkgdir/usr/lib/sysctl.d" \
     "$pkgdir/usr/share/hornero" "$pkgdir/usr/share/themes" \
     "$pkgdir/usr/share/ghostty/themes" "$pkgdir/usr/share/applications" \
     -type f -exec chmod 644 {} +
