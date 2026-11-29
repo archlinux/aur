@@ -2,7 +2,7 @@
 
 _pkgname_base=pixivfe
 pkgname=$_pkgname_base-git
-pkgver=v3.1.0.r149.gf68854e
+pkgver=v3.1.0.r249.g161e5a3
 pkgrel=1
 pkgdesc='An open source alternative frontend for Pixiv'
 arch=('any')
@@ -27,7 +27,6 @@ pkgver() {
 
 prepare() {
     cd "$srcdir/$pkgname"
-    export GOPATH="$srcdir"/gopath
     export CGO_ENABLED=0
     go mod download
 }

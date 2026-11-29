@@ -1,6 +1,6 @@
 pkgbase = pixivfe-git
 	pkgdesc = An open source alternative frontend for Pixiv
-	pkgver = v3.1.0.r149.gf68854e
+	pkgver = v3.1.0.r249.g161e5a3
 	pkgrel = 1
 	url = https://gitlab.com/pixivfe/PixivFE
 	arch = any
