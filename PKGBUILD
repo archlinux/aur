@@ -3,7 +3,7 @@
 # Maintainer: Damien Flament <damien dot flament at gmx dot com>
 
 pkgname='tine-outliner-bin'
-pkgver=0.9.2
+pkgver=0.9.3
 pkgrel=1
 pkgdesc="A fast, local, Logseq-compatible outliner (prebuilt release)"
 url='https://tine.page/'
@@ -17,8 +17,8 @@ conflicts=('tine-outliner' 'tine-outliner-git')
 _source_base="https://github.com/martinkoutecky/tine/releases/download/v${pkgver}/Tine_${pkgver}"
 source_x86_64=("${_source_base}_amd64.deb")
 source_aarch64=("${_source_base}_arm64.deb")
-sha256sums_x86_64=('1978a75f2ad00beb11b60f90729962d211e36f37b5cb7648ef3d34504ad03ba8')
-sha256sums_aarch64=('d046764c1fdd58b7f27ac4d70d16c92d839fb0856367e9ac8515443093d894cf')
+sha256sums_x86_64=('20dc5665475db9a4014327b1595256d1ec55fb7643804b111b599be76fac6cf3')
+sha256sums_aarch64=('e1632c13acddb0c252be4a9f48d3da0a39705fd5e649da77cec31f9275e989b0')
 
 function package {
   tar -xf data.tar.gz -C "${pkgdir}"
