@@ -1,7 +1,7 @@
 # Maintainer: LandWarderer2772 <navaneethbinoy@gmail.com>
 
 pkgname=yapfast-nightly-bin
-pkgver=0.5.0nightly.20261120.19
+pkgver=0.5.0nightly.20261128.22
 _tag="${pkgver/nightly/-nightly}"
 pkgrel=1
 pkgdesc='Native Discord client that stays light on memory (nightly prebuilt binary)'
@@ -48,7 +48,7 @@ optdepends=(
 )
 
 source=("https://github.com/yapfast/yapfast/releases/download/v${_tag}/yapfast-${pkgver}-1-${CARCH}.pkg.tar.zst")
-sha256sums=('78c49919521e8d24f897be6b453df6148dc48b1a92ebf014cb0d98ac9cde50cb')
+sha256sums=('d6c720f12f443e21a22e808da08f7d286092b2d0c40b8aa8f90e7d167770c0c3')
 
 package() {
   cp -a "$srcdir/usr" "$pkgdir/"

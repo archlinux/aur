@@ -1,6 +1,6 @@
 pkgbase = yapfast-nightly-bin
 	pkgdesc = Native Discord client that stays light on memory (nightly prebuilt binary)
-	pkgver = 0.5.0nightly.20261120.19
+	pkgver = 0.5.0nightly.20261128.22
 	pkgrel = 1
 	url = https://yapfast.com
 	arch = x86_64
@@ -38,7 +38,7 @@ pkgbase = yapfast-nightly-bin
 	conflicts = yapfast-bin
 	options = !strip
 	options = !debug
-	source = https://github.com/yapfast/yapfast/releases/download/v0.5.0-nightly.20261120.19/yapfast-0.5.0nightly.20261120.19-1-x86_64.pkg.tar.zst
-	sha256sums = 78c49919521e8d24f897be6b453df6148dc48b1a92ebf014cb0d98ac9cde50cb
+	source = https://github.com/yapfast/yapfast/releases/download/v0.5.0-nightly.20261128.22/yapfast-0.5.0nightly.20261128.22-1-x86_64.pkg.tar.zst
+	sha256sums = d6c720f12f443e21a22e808da08f7d286092b2d0c40b8aa8f90e7d167770c0c3
 
 pkgname = yapfast-nightly-bin
