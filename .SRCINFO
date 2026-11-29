@@ -1,6 +1,6 @@
 pkgbase = lapower
 	pkgdesc = Desktop companion for WITRN USB power meters and POWER-Z KM003C/KM002C
-	pkgver = 0.3.0
+	pkgver = 0.3.2
 	pkgrel = 1
 	url = https://github.com/KHWLGH/laPower
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = lapower
 	optdepends = noto-fonts-cjk: CJK text in the video report export
 	optdepends = ttf-dejavu: Latin text in the video report export
 	options = !lto
-	source = lapower-0.3.0.tar.gz::https://github.com/KHWLGH/laPower/archive/refs/tags/v0.3.0.tar.gz
-	sha256sums = 954a7c661d35d5eb3b12c42e3ae50800a142252a722809d49ed23c128eb6878b
+	source = lapower-0.3.2.tar.gz::https://github.com/KHWLGH/laPower/archive/refs/tags/v0.3.2.tar.gz
+	sha256sums = 2f2a21c4241bd5e8fde843a729e60f967952301ae2dd0b7c3e1aea171e1d362d
 
 pkgname = lapower

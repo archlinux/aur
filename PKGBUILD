@@ -1,7 +1,7 @@
 # Maintainer: Glucy2 <glucy-2@outlook.com>
 
 pkgname=lapower
-pkgver="0.3.0"
+pkgver="0.3.2"
 pkgrel="1"
 pkgdesc="Desktop companion for WITRN USB power meters and POWER-Z KM003C/KM002C"
 arch=('x86_64')
@@ -20,7 +20,7 @@ checkdepends=('git' 'ttf-dejavu')
 # flags those hold GCC LTO bytecode, which the lld that rustc links with cannot read.
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('954a7c661d35d5eb3b12c42e3ae50800a142252a722809d49ed23c128eb6878b')
+sha256sums=('2f2a21c4241bd5e8fde843a729e60f967952301ae2dd0b7c3e1aea171e1d362d')
 
 prepare() {
     export RUSTUP_TOOLCHAIN=stable
