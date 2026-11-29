@@ -1,0 +1,17 @@
+pkgbase = elx
+	pkgdesc = Fast, configurable ls replacement with git status, tree view and gitignore-aware filtering
+	pkgver = 0.4.0
+	pkgrel = 1
+	url = https://github.com/rozeraf/elx
+	arch = x86_64
+	license = MIT
+	checkdepends = git
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	optdepends = ttf-nerd-fonts-symbols: file icons
+	options = !debug
+	source = elx-0.4.0.tar.gz::https://github.com/rozeraf/elx/archive/refs/tags/v0.4.0.tar.gz
+	b2sums = d5379e96e528108b6c52baccb46ca4fbb2dcb7190eeeec5112d32f7072195a95b52c52a4e50647802e72604afddcb694f5ec4abbab78dec6c8904600c9916c8e
+
+pkgname = elx
