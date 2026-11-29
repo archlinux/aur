@@ -1,6 +1,6 @@
 pkgbase = perl-app-cpm
 	pkgdesc = a fast CPAN module installer
-	pkgver = v1.1.6
+	pkgver = v1.1.7
 	pkgrel = 1
 	epoch = 1
 	url = https://metacpan.org/dist/App-cpm
@@ -25,11 +25,10 @@ pkgbase = perl-app-cpm
 	depends = perl-parallel-pipes>=v1.0.0
 	depends = perl-parse-localdistribution>=0.20
 	depends = perl-proc-forksafe>=v1.0.0
-	depends = perl-yaml-pp
 	depends = perl>=5.24.0
 	optdepends = perl-carton
 	options = !emptydirs
-	source = https://cpan.metacpan.org/authors/id/S/SK/SKAJI/App-cpm-v1.1.6.tar.gz
-	sha256sums = c78f0ce4bb7770fff95334956bfd63a9cab537d4cca4bdb1d1844990ad601fa8
+	source = https://cpan.metacpan.org/authors/id/S/SK/SKAJI/App-cpm-v1.1.7.tar.gz
+	sha256sums = 34e4809ad6726a1aa32ce66ec5209d6d7319c4ea46ac24e4b3a5d221478c30cd
 
 pkgname = perl-app-cpm

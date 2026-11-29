@@ -5,7 +5,7 @@
 _author=SKAJI
 _dist=App-cpm
 pkgname=perl-${_dist@L}
-pkgver=v1.1.6
+pkgver=v1.1.7
 pkgrel=1
 epoch=1
 pkgdesc='a fast CPAN module installer'
@@ -31,14 +31,13 @@ depends=(
     'perl-parallel-pipes>=v1.0.0'
     'perl-parse-localdistribution>=0.20'
     'perl-proc-forksafe>=v1.0.0'
-    'perl-yaml-pp'
     'perl>=5.24.0'
 )
 makedepends=('perl-module-build-tiny>=0.053')
 optdepends=('perl-carton')
 options=('!emptydirs')
 source=("https://cpan.metacpan.org/authors/id/${_author::1}/${_author::2}/$_author/$_dist-$pkgver.tar.gz")
-sha256sums=('c78f0ce4bb7770fff95334956bfd63a9cab537d4cca4bdb1d1844990ad601fa8')
+sha256sums=('34e4809ad6726a1aa32ce66ec5209d6d7319c4ea46ac24e4b3a5d221478c30cd')
 
 build()
 {
