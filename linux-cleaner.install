@@ -13,10 +13,10 @@ AURGEN_MESSAGES
 
 pre_remove() {
     cat <<'AURGEN_MESSAGES'
-==> linux-cleaner: disable the units you enabled before removing:
-systemctl --user disable --now linux-cleaner-clean.timer
-systemctl --user disable --now linux-cleaner-monitor.timer
-systemctl --user disable --now linux-cleaner-retention.timer
+==> linux-cleaner: disable any enabled user timers before removal:
+      systemctl --user disable --now linux-cleaner-clean.timer linux-cleaner-retention.timer linux-cleaner-monitor.timer
+    After removal, reload the user systemd daemon:
+      systemctl --user daemon-reload
 AURGEN_MESSAGES
 }
 

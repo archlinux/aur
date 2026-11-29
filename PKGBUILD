@@ -8,18 +8,18 @@
 # Maintainer: Eser KUBALI <eserlxl@gmail.com>
 
 pkgname=linux-cleaner
-pkgver=1.9.1
+pkgver=1.10.0
 pkgrel=1
 pkgdesc='Safe, configuration-driven cleaner for caches and temporary files'
 arch=('any')
 url='https://github.com/eserlxl/cleaner'
 license=('GPL-3.0-or-later')
-depends=('bash>=4.4' 'coreutils' 'findutils' 'gawk' 'sed')
+depends=('bash>=4.4' 'coreutils' 'findutils' 'gawk' 'grep' 'sed')
 optdepends=('pacman-contrib: paccache-based package-cache actions' 'libnotify: desktop notifications for --notify' 'git: skip cleanup targets that hold git-tracked files')
 backup=('etc/linux-cleaner/cleaner.conf')
 install='linux-cleaner.install'
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('851306000a43cd5a033dbf83bef14581a189e9835f93136237adb5b88bc392d86c25d07ddfd13467d14a561de7871a0bab342c20dbc70b30b34f3dfcf3550c67')
+b2sums=('49653a1631d22b5fd907e2ccf001297632b47b047c18762b742a6b6f9a12de4f2bc0e108d6ca8ac412e28951c1734baf8c4c13a94fedb39deb2b27b9344766d0')
 
 build() {
     cd "$srcdir/cleaner-$pkgver"
