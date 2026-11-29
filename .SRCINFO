@@ -1,14 +1,14 @@
 pkgbase = pmrp-git
 	pkgdesc = Little Bash script for playing various internet radio stations
-	pkgver = r9.910741d
-	pkgrel = 3
+	pkgver = r21.a185281
+	pkgrel = 1
 	url = https://github.com/hakerdefo/pmrp
 	arch = any
-	license = Creative Commons Zero
+	license = CC0-1.0
 	makedepends = git
+	depends = bash
 	depends = mpg123
 	source = pmrp-git::git+https://github.com/hakerdefo/pmrp.git
-	md5sums = SKIP
+	sha256sums = SKIP
 
 pkgname = pmrp-git
-

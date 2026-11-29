@@ -1,14 +1,19 @@
-pkgname=pmrp-git
-pkgver=r9.910741d
-pkgrel=3
+# Maintainer: Felipe BF <fprgw32 at gmail dot com>
+# Contributor: Ryszard Knop <dragoon at dragonic dot eu>
+
+_name=pmrp
+pkgname="${_name}-git"
+pkgver=r21.a185281
+pkgrel=1
 pkgdesc="Little Bash script for playing various internet radio stations"
 arch=('any')
-url="https://github.com/hakerdefo/pmrp"
-license=('Creative Commons Zero')
-depends=('mpg123')
+url="https://github.com/hakerdefo/${_name}"
+license=('CC0-1.0')
+depends=('bash' 'mpg123')
 makedepends=('git')
-source=($pkgname::git+https://github.com/hakerdefo/pmrp.git)
-md5sums=('SKIP')
+
+source=($pkgname::git+$url.git)
+sha256sums=('SKIP')
 
 pkgver() {
   cd "$srcdir/$pkgname"
@@ -20,7 +25,7 @@ pkgver() {
 
 package() {
   cd "$pkgname"
-  mkdir -p "$pkgdir/usr/bin"
-  cp pmrp "$pkgdir/usr/bin/pmrp"
-  chmod +x "$pkgdir/usr/bin/pmrp"
+  install -Dm755 "${_name}" "$pkgdir/usr/bin/${_name}"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
+
