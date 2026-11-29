@@ -1,6 +1,6 @@
 pkgbase = porter-app-bin
 	pkgdesc = A sleek, fast, and secure desktop port monitoring application built with Tauri, React, and TypeScript
-	pkgver = 0.8.5
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/t21dev/porter-app
 	arch = x86_64
@@ -17,9 +17,9 @@ pkgbase = porter-app-bin
 	provides = Porter
 	conflicts = porter-app
 	options = !strip
-	source = LICENSE-0.8.5::https://raw.githubusercontent.com/t21dev/porter-app/v0.8.5/LICENSE
+	source = LICENSE-0.9.0::https://raw.githubusercontent.com/t21dev/porter-app/v0.9.0/LICENSE
 	sha256sums = 3e6ec8b6bcef8ed4adeb55701eab79825d1dd5125f8bb0c8395131b32b0aff22
-	source_x86_64 = Porter-x86_64-0.8.5.deb::https://github.com/t21dev/porter-app/releases/download/v0.8.5/Porter_0.8.5_amd64.deb
-	sha256sums_x86_64 = b23e42305aa9bdfc5eebbdd1028723abc43d954a829c303a382c036e5ca31e78
+	source_x86_64 = Porter-x86_64-0.9.0.deb::https://github.com/t21dev/porter-app/releases/download/v0.9.0/Porter_0.9.0_amd64.deb
+	sha256sums_x86_64 = 6e78f76282616c74e56e39a10d6b78c65d0eae2b845603e8808ab9b857590c98
 
 pkgname = porter-app-bin
