@@ -1,6 +1,6 @@
 # Maintainer: jarbowski <jarbowski@laposte.net>
 pkgname=tape16-bin
-pkgver=0.9.560
+pkgver=0.9.570
 pkgrel=1
 pkgdesc="Destructive tape-style 16-track DAW (X11-backed, XWayland on Wayland sessions)"
 arch=('x86_64')
@@ -46,7 +46,7 @@ conflicts=('tape16' 'tape16-wayland-bin' 'tape16-x11-bin')
 options=('!strip' '!debug')
 install=tape16-bin.install
 source=("TAPE-16-v${pkgver}-Linux-Release.zip::https://github.com/jackpaterson1/TAPE-16-Public-Releases/releases/download/${pkgver}/TAPE-16-v${pkgver}-Linux-Release.zip")
-sha256sums=('d9cd022fa7bc0786214a30f09f789c5a053860fb3b2e3936d070c6704193b014')
+sha256sums=('e10cfc782bf2c8435b76c494724631be847c0e07cd73b03b3ada5cf71ba32bac')
 
 package() {
   # Upstream zip root is typically TAPE-16-v${pkgver}-Linux-Release;
