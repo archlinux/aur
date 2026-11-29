@@ -1,0 +1,7 @@
+*
+!PKGBUILD
+!.SRCINFO
+!.gitignore
+!*.install
+!horizon-launcher
+!horizon.env

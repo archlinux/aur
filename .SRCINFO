@@ -1,0 +1,23 @@
+pkgbase = horizon-news-radar-git
+	pkgdesc = AI-powered news radar that builds daily briefings from RSS, Hacker News, Reddit and more
+	pkgver = r391.c139b50
+	pkgrel = 1
+	url = https://github.com/Thysrael/Horizon
+	install = horizon-news-radar.install
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = git
+	makedepends = uv
+	depends = python
+	provides = horizon-news-radar
+	conflicts = horizon-news-radar
+	backup = etc/horizon/horizon.env
+	source = Horizon::git+https://github.com/Thysrael/Horizon.git
+	source = horizon-launcher
+	source = horizon.env
+	sha256sums = SKIP
+	sha256sums = 64071587b3773111d7f41cddd3b3a4f55b66586e795b86814ca36d2ab7c40e41
+	sha256sums = 6f8161bd57ea84f4d54adb630deed9f23dd429a9e751ee6d46475209afc6132b
+
+pkgname = horizon-news-radar-git

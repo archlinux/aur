@@ -1,0 +1,12 @@
+post_install() {
+  cat <<'EOF'
+==> Horizon installed. Next steps:
+==>   1. Add API keys:   sudoedit /etc/horizon/horizon.env
+==>   2. Configure:      horizon-wizard        (interactive, recommended)
+==>                      or copy /usr/share/horizon/config.example.json to
+==>                      ~/.local/share/horizon/data/config.json and edit it
+==>   3. Run:            horizon --hours 24
+==> Data and config live in ~/.local/share/horizon (override with HORIZON_HOME).
+==> Other commands: horizon-mcp, horizon-chatgpt, horizon-webhook, horizon-wechat.
+EOF
+}

@@ -1,0 +1,26 @@
+#!/bin/sh
+# Shared entry point for the horizon* commands: seeds an XDG workspace, loads
+# API keys from /etc/horizon, then runs the matching script from the bundled venv.
+
+workspace=${HORIZON_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/horizon}
+data_dir=$workspace/data
+
+install -d -m700 "$data_dir"
+for f in config.example.json presets.json; do
+  [ -e "$data_dir/$f" ] || install -m644 "/usr/share/horizon/$f" "$data_dir/$f"
+done
+
+if [ -r /etc/horizon/horizon.env ]; then
+  set -a
+  . /etc/horizon/horizon.env
+  set +a
+fi
+
+# horizon-mcp resolves its workspace from HORIZON_PATH (config at <path>/data/config.json).
+export HORIZON_PATH=${HORIZON_PATH:-$workspace}
+
+name=${0##*/}
+case $name in
+  horizon-mcp|horizon-chatgpt) exec "/opt/horizon/venv/bin/$name" "$@" ;;
+  *) exec "/opt/horizon/venv/bin/$name" -d "$data_dir" "$@" ;;
+esac
