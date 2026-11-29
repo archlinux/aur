@@ -1,6 +1,6 @@
 pkgbase = tsshd
 	pkgdesc = UDP-based SSH server with seamless roaming and auto-reconnect
-	pkgver = 0.1.10
+	pkgver = 0.1.11
 	pkgrel = 1
 	epoch = 0
 	url = https://trzsz.github.io/tsshd
@@ -10,7 +10,7 @@ pkgbase = tsshd
 	license = MIT
 	makedepends = go>=1.26.0
 	provides = tsshd
-	source = https://github.com/trzsz/tsshd/archive/refs/tags/v0.1.10.tar.gz
-	md5sums = 618cc4c9f7a81bba44dbc6d2256bf8dd
+	source = https://github.com/trzsz/tsshd/archive/refs/tags/v0.1.11.tar.gz
+	md5sums = efba6e92d57e5dcaf5f9ab63d097f6d4
 
 pkgname = tsshd

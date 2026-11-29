@@ -1,6 +1,6 @@
 # Maintainer: Lonny Wong <lonnywong@qq.com>
 pkgname="tsshd"
-pkgver="0.1.10"
+pkgver="0.1.11"
 pkgrel=1
 epoch=0
 pkgdesc="UDP-based SSH server with seamless roaming and auto-reconnect"
@@ -21,7 +21,7 @@ install=
 changelog=
 source=("https://github.com/trzsz/tsshd/archive/refs/tags/v$pkgver.tar.gz")
 noextract=()
-md5sums=('618cc4c9f7a81bba44dbc6d2256bf8dd')
+md5sums=('efba6e92d57e5dcaf5f9ab63d097f6d4')
 validpgpkeys=()
 
 build() {
