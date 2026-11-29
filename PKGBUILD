@@ -2,7 +2,7 @@
 
 pkgname="python-memory-graph"
 pkgdesc="Generate intuitive graphs of your Python data"
-pkgver=0.3.93
+pkgver=0.3.94
 pkgrel=1
 
 _pypi_package=${pkgname##python-}
@@ -16,7 +16,7 @@ depends=('python' 'python-graphviz' 'python-numpy' 'python-pandas')
 makedepends=('python-setuptools' 'python-wheel' 'python-build' 'python-installer')
 
 source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
-sha256sums=('3fb7b3f77358ebff46b303bb7ead2950417029a2a26c93e0a14685837096c5bb')
+sha256sums=('f8766f459ada6ee53a923e0a4fceaeb30c64b55ad7792694439d9e25f2c9d96a')
 
 
 build() {
