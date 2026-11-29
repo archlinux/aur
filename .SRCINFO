@@ -1,6 +1,6 @@
 pkgbase = mouseforge
 	pkgdesc = Configure any mouse on Linux: DPI, polling rate, lighting, sensitivity, button remapping, macros and per-app profiles
-	pkgver = 1.0.1
+	pkgver = 1.0.2
 	pkgrel = 1
 	url = https://github.com/StuartW-Source/mouseforge
 	install = mouseforge.install
@@ -21,7 +21,7 @@ pkgbase = mouseforge
 	optdepends = rivalcfg: hardware settings for SteelSeries mice
 	optdepends = libnotify: notifications for profile switches and low battery
 	optdepends = xorg-xprop: per-app profiles on X11 desktops
-	source = mouseforge-1.0.1.tar.gz::https://github.com/StuartW-Source/mouseforge/archive/refs/tags/v1.0.1.tar.gz
-	sha256sums = 396f8c2b2e34b7fb47d2e5501130f847bf7beaacc07b447a9a82163e3505345d
+	source = mouseforge-1.0.2.tar.gz::https://github.com/StuartW-Source/mouseforge/archive/refs/tags/v1.0.2.tar.gz
+	sha256sums = 2e25e9fd3175125c72cf7a85e04b0aa5539913e5bf8d5613049378cf254dcadd
 
 pkgname = mouseforge

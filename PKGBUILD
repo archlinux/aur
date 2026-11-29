@@ -1,7 +1,7 @@
 # Maintainer: StuartW-Source
 
 pkgname=mouseforge
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc="Configure any mouse on Linux: DPI, polling rate, lighting, sensitivity, button remapping, macros and per-app profiles"
 arch=('any')
@@ -16,7 +16,7 @@ optdepends=('libratbag: hardware settings for Logitech, ASUS ROG, Roccat, many S
             'xorg-xprop: per-app profiles on X11 desktops')
 install=mouseforge.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('396f8c2b2e34b7fb47d2e5501130f847bf7beaacc07b447a9a82163e3505345d')
+sha256sums=('2e25e9fd3175125c72cf7a85e04b0aa5539913e5bf8d5613049378cf254dcadd')
 
 build() {
   cd "$pkgname-$pkgver"
