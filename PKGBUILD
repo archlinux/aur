@@ -1,23 +1,45 @@
-# Maintainer: Amolith <amolith@secluded.site>
-pkgname="dotree-bin"
-pkgver=0.8.2
-_pkgid="${pkgname%-bin}-${pkgver}"
-pkgrel=1
+# Maintainer: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
+# Contributor: Amolith <amolith@secluded.site>
+
+_gitauthor=KnorrFG
+_gitname=dotree
+_appname=${_gitname}
+_execname=dt
+pkgname=${_appname}-bin
 pkgdesc="A small, interactive command runner"
+
+pkgver=0.8.2
+pkgrel=1
+_gitversion=${pkgver}
+
 arch=('x86_64')
-url="https://github.com/KnorrFG/dotree"
+_barch=('linux-x86_64')
+
+_ghurl="https://github.com/${_gitauthor}/${_gitname}"
+_ghurlraw="https://raw.githubusercontent.com/${_gitauthor}/${_gitname}/${_gitversion}"
+url=${_ghurl}
+
 license=('GPL-3.0')
-provides=("${pkgname%-bin}")
+
+provides=("${_execname}")
 conflicts=("${pkgname%-bin}")
 
-source_x86_64=("dt"::"${url}/releases/download/${pkgver}/dt")
+options=('!strip')
+
+source=("README-${pkgver}.md::${_ghurlraw}/README.md"
+		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
+source_x86_64=("${_execname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_execname}")
+sha256sums=('340c37cf99f03a6c450b739a38ca26d9d005108bc3fb8fa95e48eb3ad93916b3'
+            '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
 sha256sums_x86_64=('d5cbb5a2f0f2ec7062c434bf10a80e56505a478abfdd94b8f39d23eb81b6b03f')
 
-prepare() {
-  chmod +x dt
-}
 
 package() {
-  mkdir -p "${pkgdir}/usr/local/bin/"
-  cp "${srcdir}/dt" "${pkgdir}/usr/local/bin/dt"
+	cd "${srcdir}/" || exit
+
+	install -Dm755 "${_execname}-${arch[0]}-${pkgver}" "${pkgdir}/usr/bin/${_execname}"
+
+	install -Dm644 "README-${pkgver}.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+
+	install -Dm644 "LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }

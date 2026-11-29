@@ -1,0 +1,5 @@
+[dotree-bin]
+source = "github"
+github = "KnorrFG/dotree"
+use_latest_release = true
+prefix = ""

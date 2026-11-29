@@ -5,9 +5,14 @@ pkgbase = dotree-bin
 	url = https://github.com/KnorrFG/dotree
 	arch = x86_64
 	license = GPL-3.0
-	provides = dotree
+	provides = dt
 	conflicts = dotree
-	source_x86_64 = dt::https://github.com/KnorrFG/dotree/releases/download/0.8.2/dt
+	options = !strip
+	source = README-0.8.2.md::https://raw.githubusercontent.com/KnorrFG/dotree/0.8.2/README.md
+	source = LICENSE-0.8.2::https://raw.githubusercontent.com/KnorrFG/dotree/0.8.2/LICENSE
+	sha256sums = 340c37cf99f03a6c450b739a38ca26d9d005108bc3fb8fa95e48eb3ad93916b3
+	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+	source_x86_64 = dt-x86_64-0.8.2::https://github.com/KnorrFG/dotree/releases/download/0.8.2/dt
 	sha256sums_x86_64 = d5cbb5a2f0f2ec7062c434bf10a80e56505a478abfdd94b8f39d23eb81b6b03f
 
 pkgname = dotree-bin

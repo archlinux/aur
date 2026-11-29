@@ -1,4 +1,5 @@
-dt
-*.pkg.tar.zst
-src/
-pkg/
+*
+!.nvchecker.toml
+!.gitignore
+!PKGBUILD
+!.SRCINFO
