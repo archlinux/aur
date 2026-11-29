@@ -1,6 +1,6 @@
 pkgbase = reliabilitty
 	pkgdesc = A small, fast, reliable X11 terminal emulator
-	pkgver = 0.1.21
+	pkgver = 0.1.23
 	pkgrel = 1
 	url = https://github.com/pkgforge-apps/reliabilitty
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = reliabilitty
 	makedepends = git
 	depends = glibc
 	depends = libgcc
-	source = reliabilitty::git+https://github.com/pkgforge-apps/reliabilitty.git#tag=v0.1.21
+	source = reliabilitty::git+https://github.com/pkgforge-apps/reliabilitty.git#tag=v0.1.23
 	sha256sums = SKIP
 
 pkgname = reliabilitty
