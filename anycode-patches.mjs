@@ -219,6 +219,51 @@ patchFile(hostFile, 'Claude tabs load the user\'s skills, commands and plugins',
   ],
 ], hostHelper);
 
+// 2b. Claude tabs: the `model` set in the user's Claude Code settings (e.g.
+//     opusplan) is the tab default. The default spawn leaves out the `user`
+//     setting source, so the CLI neither runs that model nor lists it: it only
+//     adds a custom alias such as opusplan to its model catalog when a setting
+//     names it. The spawn therefore passes just that key back through
+//     --settings '{"model":...}' (no hooks, permissions or MCP), which makes
+//     the CLI default, the composer's model list and resumed sessions agree.
+//     A new tab left on "CLI default" then selects that model explicitly, so
+//     it is labelled by name instead of "Default (recommended)" (also with the
+//     opt-in, where the CLI reads the setting itself). An explicit pick in the
+//     composer still wins, and a model the account's catalog does not list is
+//     ignored.
+const userModelHelper = `
+
+// --- anycode-bin downstream patch: the user's Claude Code model as the tab default ---
+function anycodeBinUserSettingsModel() {
+  try {
+    const fs2 = process.getBuiltinModule("node:fs");
+    const path2 = process.getBuiltinModule("node:path");
+    const os2 = process.getBuiltinModule("node:os");
+    const dir = process.env.CLAUDE_CONFIG_DIR || path2.join(os2.homedir(), ".claude");
+    const model = JSON.parse(fs2.readFileSync(path2.join(dir, "settings.json"), "utf8"))?.model;
+    return typeof model === "string" && /^[\\w.:[\\]-]{1,200}$/.test(model.trim()) ? model.trim() : void 0;
+  } catch { return void 0; }
+}
+function anycodeBinUserClaudeModel(catalog) {
+  const model = catalog.available ? anycodeBinUserSettingsModel() : void 0;
+  return model === void 0 ? void 0 : catalog.resolveId(model);
+}
+`;
+patchFile(hostFile, 'Claude tabs default to the user\'s Claude Code model', [
+  [
+    '  if (!overlay && options.projectTrusted !== false) args.push(...anycodeBinClaudeUserArgs(options.anycodeBinCwd));\n',
+    '  if (!overlay && options.projectTrusted !== false) args.push(...anycodeBinClaudeUserArgs(options.anycodeBinCwd));\n' +
+      '  if (!overlay && options.projectTrusted !== false && !anycodeBinFullUserSettings()) {\n' +
+      '    const anycodeBinModel = anycodeBinUserSettingsModel();\n' +
+      '    if (anycodeBinModel !== void 0) args.push("--settings", JSON.stringify({ model: anycodeBinModel }));\n' +
+      '  }\n',
+  ],
+  [
+    'const requested = resolveModel(catalog, options.selection, notices);',
+    'const requested = resolveModel(catalog, options.selection, notices) ?? anycodeBinUserClaudeModel(catalog);',
+  ],
+], userModelHelper);
+
 // 3. Claude tabs: the `/` menu lists only AnyCode's fixed commands, although
 //    the CLI expands a typed /name. The skills-list IPC reply gains
 //    `claudeCommands` (what the CLI loads: workspace and personal commands and
