@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=pig-bin
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="PiG (Pi in Go) - a Go port of the Pi coding agent"
 arch=('x86_64' 'aarch64')
@@ -11,8 +11,8 @@ conflicts=('pig')
 options=('!strip' '!debug')
 source_x86_64=("pig-${pkgver}-linux-amd64.tar.gz::https://github.com/MichaelKinsy/PiG/releases/download/v${pkgver}/pig-${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("pig-${pkgver}-linux-arm64.tar.gz::https://github.com/MichaelKinsy/PiG/releases/download/v${pkgver}/pig-${pkgver}-linux-arm64.tar.gz")
-sha256sums_x86_64=('e5f4188b193b5b9722039c9cb8378b2dbd62d1aeebaeda1a62589ac1303ef23c')
-sha256sums_aarch64=('ec7abf7cd366526cc76ce2c72f4a195e13bde748f9ec9512c5c09965a22f0e84')
+sha256sums_x86_64=('d2cb95f627ee00cb8d75b41ac2e8a24f97f66b8e082d2e4e0a232eef13291cac')
+sha256sums_aarch64=('57c25f639c941210bc73300d6aee8deb69032b4fd30e2691364b6d04e3c79ec2')
 
 package() {
     local _arch="amd64"
