@@ -2,7 +2,7 @@
 
 pkgauthor="crftwr"
 pkgname="xefm"
-pkgver=1.17.1
+pkgver=1.18.0
 pkgrel=1
 pkgdesc="A dual-pane file manager for the desktop and the terminal"
 
@@ -23,7 +23,7 @@ depends=('python' 'python-pillow' 'python-botocore' 'python-boto3' 'python-trust
 
 # source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
 source=("${_pypi_package}-${_pypi_version}.tar.gz::${_url_github}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('f4a2d64852dc74703cd9882b83a2343a27bdd8d9cc55f4d8ee298ec8d558e96f')
+sha256sums=('43acd4f0e75d7a13ff64be7db51bd915dcf6930210d2f7a351ad2f958fc1a992')
 
 build() {
     cd "${srcdir}/${_pypi_package}-${_pypi_version}/" || exit
