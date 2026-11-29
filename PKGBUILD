@@ -9,8 +9,8 @@
 
 pkgname=rbw-enhanced
 _pkgname=rbw
-_commit=18cd5cb92433bbf1c3c16ad4bbab756fc0afef8e
-pkgver=1.15.0.r59.g18cd5cb
+_commit=a36085ba6fb49ffc519ba83460e0d6b15dc19371
+pkgver=1.15.0.r62.ga36085b
 pkgrel=1
 pkgdesc='Unofficial Bitwarden client: TUI, full editing, howdy/fingerprint/PIN unlock, persistent login (rbw fork)'
 arch=(x86_64)
@@ -34,7 +34,7 @@ optdepends=(
 makedepends=(rust)
 options=(!lto)
 source=("$_pkgname-$_commit.tar.gz::https://github.com/rylos/rbw/archive/$_commit.tar.gz")
-sha256sums=('7f92878ddaee36c1f160eb11436519e6c4bda3c7dc11882e4c9f73a07c0a0fe1')
+sha256sums=('3db9c2055297f2e8f000d6bac17058774ab3496fd74bfbd014633789a3225642')
 
 # PORTABLE_CPU (e.g. x86-64-v3, set in ~/.config/pacman/makepkg.conf) replaces
 # the native CPU flags of makepkg.conf, so one package runs on every machine
