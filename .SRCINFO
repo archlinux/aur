@@ -1,6 +1,6 @@
 pkgbase = zapfast-plus-bin
 	pkgdesc = Personal ZapFast fork with GB-inspired privacy, productivity, media and interface options
-	pkgver = 0.23.0
+	pkgver = 0.23.2
 	pkgrel = 1
 	url = https://github.com/lucasapolinarioo/zapfast-plus
 	install = zapfast-plus-bin.install
@@ -31,9 +31,9 @@ pkgbase = zapfast-plus-bin
 	conflicts = zapfast-plus-git
 	options = !debug
 	options = !strip
-	source_x86_64 = https://github.com/lucasapolinarioo/zapfast-plus/releases/download/v0.23.0/zapfast-v0.23.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 5bad4a9905e423b2101e722fb4942931ff34c2903c1a0d3725501d2017b82a4d
-	source_aarch64 = https://github.com/lucasapolinarioo/zapfast-plus/releases/download/v0.23.0/zapfast-v0.23.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 71db12c536b856a095ddf2d4cbabce357e875574152de6873936632a393092dc
+	source_x86_64 = https://github.com/lucasapolinarioo/zapfast-plus/releases/download/v0.23.2/zapfast-v0.23.2-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 3088376274cc1435771c05cf14967333d5a14c480688a9504df1b1ebff606370
+	source_aarch64 = https://github.com/lucasapolinarioo/zapfast-plus/releases/download/v0.23.2/zapfast-v0.23.2-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 04718cffba54fb5dd8befec1af04345e4d75728a4b618512a5acf0927c63e004
 
 pkgname = zapfast-plus-bin

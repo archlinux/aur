@@ -2,7 +2,7 @@
 # Installs the prebuilt release archive. Update pkgver and both hashes from
 # the release's checksums.txt, then regenerate .SRCINFO.
 pkgname=zapfast-plus-bin
-pkgver=0.23.0
+pkgver=0.23.2
 pkgrel=1
 pkgdesc="Personal ZapFast fork with GB-inspired privacy, productivity, media and interface options"
 arch=('x86_64' 'aarch64')
@@ -22,8 +22,8 @@ options=('!debug' '!strip')
 _repo="https://github.com/lucasapolinarioo/zapfast-plus"
 source_x86_64=("${_repo}/releases/download/v${pkgver}/zapfast-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${_repo}/releases/download/v${pkgver}/zapfast-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('5bad4a9905e423b2101e722fb4942931ff34c2903c1a0d3725501d2017b82a4d')
-sha256sums_aarch64=('71db12c536b856a095ddf2d4cbabce357e875574152de6873936632a393092dc')
+sha256sums_x86_64=('3088376274cc1435771c05cf14967333d5a14c480688a9504df1b1ebff606370')
+sha256sums_aarch64=('04718cffba54fb5dd8befec1af04345e4d75728a4b618512a5acf0927c63e004')
 
 package() {
   local target
