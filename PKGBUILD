@@ -2,7 +2,7 @@
 
 pkgbase=clice-nightly-bin
 pkgname=('clice-nightly-bin' 'clice-nightly-bin-debug')
-pkgver=1.1.2026112710
+pkgver=1.1.2026112810
 pkgrel=1
 pkgdesc='Nightly C++ language server and matching crash symbols'
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ source_x86_64=(
   "clice-${pkgver}.x86_64-unknown-linux-gnu.symbols.tar.xz::${url}/releases/download/v${pkgver}/clice-${pkgver}.x86_64-unknown-linux-gnu.symbols.tar.xz"
 )
 sha256sums_x86_64=(
-  '64859ccfcc9110f95b8fe389dd5802421e867d74a28d770d7139c3d4598074ea'
-  '0079e1c33ad9705822c85b6eb4e66f1ba3c491fc8a1469eb71152382c0d01cd1'
+  'e0ff17aae339e11bb4285a339540120881ae7326ad35d9b4dcd45d2fde0ee45a'
+  '7ccd3908fc93bbba2bb797f2a4f8c3151646631c6dfd1e973305e787a3827d77'
 )
 
 source_aarch64=(
@@ -28,8 +28,8 @@ source_aarch64=(
   "clice-${pkgver}.aarch64-unknown-linux-gnu.symbols.tar.xz::${url}/releases/download/v${pkgver}/clice-${pkgver}.aarch64-unknown-linux-gnu.symbols.tar.xz"
 )
 sha256sums_aarch64=(
-  '00d70b6c4adb5104b15c3b3a78c490110819411b90171a469e9afd1cd7402444'
-  'a47948fcd340ad8da689303a6026c2c5cd4f678609fc33145b7ed691bf53310d'
+  '223e335aeb7238127d1c248c47c496c823bac24c7db9906784ebed734afaa813'
+  '1c12b7eae39d5d8b039dcf5422f2e41a2ff85d58cbe56ed4be4324e0a6233483'
 )
 
 package_clice-nightly-bin() {
