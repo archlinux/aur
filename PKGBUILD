@@ -5,7 +5,7 @@ _pkgname=matcha
 pkgname=${_pkgname}-client-bin
 pkgdesc="A powerful, feature-rich email client for your terminal"
 
-pkgver=1.5.0
+pkgver=1.6.0
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -22,8 +22,8 @@ conflicts=("${_pkgname}")
 
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('0651d57ce1c16dfcea81e0ba57d835e6e9977908bf3208cf2aadfd7c983cfb09')
-sha256sums_aarch64=('8623addb8b91d559614dcdcd8f45cd5e08ad39bba4b8239f948933e0d8ce72b1')
+sha256sums_x86_64=('e647e8043628ed801a26f9245109a436d5a208047f6a839706095b76a0ebc5af')
+sha256sums_aarch64=('93bfa423ea253c921b941a8033397bdb62b71a3586c7b773b4489081b279a650')
 
 
 package() {
