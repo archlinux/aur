@@ -1,6 +1,6 @@
 # Maintainer: William Varmus <0@willvar.tw>
 pkgname=php-opentelemetry
-pkgver=1.4.2
+pkgver=1.5.0
 pkgrel=1
 pkgdesc='OpenTelemetry auto-instrumentation support extension for PHP'
 arch=('x86_64')
@@ -8,7 +8,7 @@ url='https://github.com/open-telemetry/opentelemetry-php-instrumentation'
 license=('Apache-2.0')
 depends=('php')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/open-telemetry/opentelemetry-php-instrumentation/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('f2d9806c7e72458886f102ddd49f0cf45a84c4eece3a03f54c3148ab2655e37a')
+sha256sums=('e59de8020a23963259411824255cf21e1e9d92bd36210e833d5dbc1bdf27126a')
 
 prepare() {
   cd "${srcdir}/opentelemetry-php-instrumentation-${pkgver}/ext"

@@ -1,12 +1,12 @@
 pkgbase = php-opentelemetry
 	pkgdesc = OpenTelemetry auto-instrumentation support extension for PHP
-	pkgver = 1.4.2
+	pkgver = 1.5.0
 	pkgrel = 1
 	url = https://github.com/open-telemetry/opentelemetry-php-instrumentation
 	arch = x86_64
 	license = Apache-2.0
 	depends = php
-	source = php-opentelemetry-1.4.2.tar.gz::https://github.com/open-telemetry/opentelemetry-php-instrumentation/archive/refs/tags/1.4.2.tar.gz
-	sha256sums = f2d9806c7e72458886f102ddd49f0cf45a84c4eece3a03f54c3148ab2655e37a
+	source = php-opentelemetry-1.5.0.tar.gz::https://github.com/open-telemetry/opentelemetry-php-instrumentation/archive/refs/tags/1.5.0.tar.gz
+	sha256sums = e59de8020a23963259411824255cf21e1e9d92bd36210e833d5dbc1bdf27126a
 
 pkgname = php-opentelemetry
