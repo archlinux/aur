@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Quark
+GenericName=Integrated Development Environment
+Comment=A batteries-included IDE written in Rust
+Exec=quark-ide %f
+Icon=quark-ide
+Terminal=false
+Categories=Development;IDE;
+MimeType=text/plain;inode/directory;
+Keywords=ide;editor;code;rust;python;typescript;javascript;
+StartupNotify=true
+StartupWMClass=quark-ide
