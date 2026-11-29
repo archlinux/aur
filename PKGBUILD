@@ -2,7 +2,7 @@
 
 pkgname=jotty-git
 _pkgname=jotty
-pkgver=2.4.0.r0.g3aeeb19
+pkgver=2.5.0.r0.g25a8ef6
 pkgrel=1
 pkgdesc='An opinionated, Wayland-native terminal emulator that supports both CPU and GPU renderer'
 arch=('x86_64' 'aarch64')
