@@ -1,6 +1,6 @@
 pkgbase = python-zarr
 	pkgdesc = An implementation of chunked, compressed, N-dimensional arrays for Python
-	pkgver = 3.4.1
+	pkgver = 3.4.2
 	pkgrel = 1
 	url = https://github.com/zarr-developers/zarr-python
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = python-zarr
 	depends = python-google-crc32c
 	depends = python-typing_extensions
 	depends = python-donfig
-	source = https://files.pythonhosted.org/packages/source/z/zarr/zarr-3.4.1.tar.gz
-	sha256sums = b34bda11ceb199c81ee78ecd42cd02f46c7f67a6d8a1e9bc501cafd5a1795356
+	source = https://files.pythonhosted.org/packages/source/z/zarr/zarr-3.4.2.tar.gz
+	sha256sums = 645d64f292f457120fc0ca18dbe38f665b4c21aaea38a2a88b5eead8f06f3d28
 
 pkgname = python-zarr
