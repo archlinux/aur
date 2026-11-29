@@ -1,6 +1,6 @@
 pkgbase = python-graph-genus
 	pkgdesc = Python/SageMath interface for computing the genus of a graph
-	pkgver = 0.1.1
+	pkgver = 0.1.4
 	pkgrel = 1
 	url = https://github.com/SanderGi/Genus
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = python-graph-genus
 	makedepends = python-installer
 	makedepends = python-setuptools
 	depends = python
-	source = https://files.pythonhosted.org/packages/source/g/graph_genus/graph_genus-0.1.1.tar.gz
-	sha256sums = df0e4a164ca5b25f661c44e22c1ee88d950d63e405881e61c251b4c52d4d9cd0
+	source = https://files.pythonhosted.org/packages/source/g/graph_genus/graph_genus-0.1.4.tar.gz
+	sha256sums = a9c474cf6fdc67ce70c392f7b3499b0c4813dc64c2d3d11afaffe0a3f30045ed
 
 pkgname = python-graph-genus
