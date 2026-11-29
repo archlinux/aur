@@ -1,8 +1,8 @@
 # Maintainer: saatvik333 <saatvik333sharma@gmail.com>
 pkgname=bongocat
-pkgver=2.1.1
-_tag=v2.1.1
-_srcdir=wayland-bongocat-2.1.1
+pkgver=2.2.0
+_tag=v2.2.0
+_srcdir=wayland-bongocat-2.2.0
 pkgrel=1
 pkgdesc="Delightful Wayland overlay that displays an animated bongo cat reacting to keyboard input"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ license=('MIT')
 depends=('wayland')
 makedepends=('make' 'gcc')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('1a92eef42b4148fb636661e591015529fe73bf7a1a8c0ba03a92f1087086bec8')
+sha256sums=('9824a70ea02448b70da5abf5bb8bfc458cf869d8f889bb7b42d106897ab7d31a')
 
 build() {
   cd "$_srcdir"

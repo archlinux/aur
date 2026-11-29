@@ -1,6 +1,6 @@
 pkgbase = bongocat
 	pkgdesc = Delightful Wayland overlay that displays an animated bongo cat reacting to keyboard input
-	pkgver = 2.1.1
+	pkgver = 2.2.0
 	pkgrel = 1
 	url = https://github.com/saatvik333/wayland-bongocat
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = bongocat
 	makedepends = make
 	makedepends = gcc
 	depends = wayland
-	source = bongocat-2.1.1.tar.gz::https://github.com/saatvik333/wayland-bongocat/archive/refs/tags/v2.1.1.tar.gz
-	sha256sums = 1a92eef42b4148fb636661e591015529fe73bf7a1a8c0ba03a92f1087086bec8
+	source = bongocat-2.2.0.tar.gz::https://github.com/saatvik333/wayland-bongocat/archive/refs/tags/v2.2.0.tar.gz
+	sha256sums = 9824a70ea02448b70da5abf5bb8bfc458cf869d8f889bb7b42d106897ab7d31a
 
 pkgname = bongocat
