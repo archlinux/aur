@@ -4,7 +4,7 @@
 
 _projectname='ppxlib'
 pkgname="ocaml-$_projectname"
-pkgver='0.38.0'
+pkgver='0.39.0'
 pkgrel='1'
 epoch='1'
 pkgdesc='Utilities for working with Jane Street AST constructs'
@@ -25,22 +25,11 @@ depends=(
 makedepends=('dune>=3.8.0')
 #checkdepens=('ocaml-cinaps')
 options=('!strip')
-source=(
-	"$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz"
-	'remove-stdlib-shims-dep.diff'
-)
-b2sums=('d5504fddd17d39f6e633c5b3b41d9ceead884925265b3bf6fb4ed80bfa99201d18ffcf9030bb6be30f5bbe2c8a664329ea01a7c0cc32c3b08043145d9fbf2f90'
+source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz")
+b2sums=('1719c5f6266d46aba36f2dd92d6bd9d16961ec85d108ce577b833e3ee0ef2ded71ca132b4caeb670ea5ef913fb50ce51bea6c940783188a1a67ae8ec02644433'
         '4cf15c42b407b0aaabae83c587fbd1bad451bf7bbe5a179852adea8f287c577c0fc9f576f19953438ddbd6f7c02b41c7631ddfc9aa8e52e601bd765dd66c34b5')
 
 _sourcedirectory="$_projectname-$pkgver"
-
-prepare()
-{
-	cd "$srcdir/$_sourcedirectory/"
-
-	# Remove stdlib-shims dependency, as we're always running on OCaml >= 4.08.0
-	patch --forward -p1 < '../remove-stdlib-shims-dep.diff'
-}
 
 build()
 {
