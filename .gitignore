@@ -1,0 +1,5 @@
+# makepkg 工作目录和产物
+src/
+pkg/
+*.pkg.tar.*
+*.src.tar.*

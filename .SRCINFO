@@ -1,0 +1,34 @@
+pkgbase = quiet-md-official-bin
+	pkgdesc = Local-first Markdown notes editor and scriptable CLI (official prebuilt Arch package)
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://quiet.md
+	arch = x86_64
+	license = MIT
+	depends = fontconfig
+	depends = hicolor-icon-theme
+	depends = libx11
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = vulkan-icd-loader
+	depends = wayland
+	depends = xdg-utils
+	optdepends = noto-fonts: 界面字体 Noto Sans
+	optdepends = noto-fonts-cjk: 中文界面和文档需要的 Noto Sans CJK
+	optdepends = xdg-desktop-portal: 打开/保存文件时的选择框
+	optdepends = vulkan-intel: Intel 显卡的 Vulkan 驱动
+	optdepends = vulkan-radeon: AMD 显卡的 Vulkan 驱动
+	optdepends = vulkan-nouveau: NVIDIA 开源驱动的 Vulkan 支持
+	optdepends = nvidia-utils: NVIDIA 专有驱动的 Vulkan 支持
+	optdepends = vulkan-swrast: 没有 GPU 驱动时的软件 Vulkan（虚拟机/容器）
+	provides = quiet-md=0.2.0
+	conflicts = quiet-md
+	conflicts = quiet-md-bin
+	noextract = quiet-md-0.2.0-x86_64.pkg.tar.zst
+	options = !strip
+	options = !debug
+	source = quiet-md-0.2.0-x86_64.pkg.tar.zst::https://github.com/s1dashu/quiet-md/releases/download/v0.2.0/quiet-md-bin-0.2.0-1-x86_64.pkg.tar.zst
+	sha256sums = cf52167dbdb668a9d3a3a61ad734a80f8039a76bdb9ef9e47ed2d015b1ffbe6e
+
+pkgname = quiet-md-official-bin
