@@ -1,7 +1,7 @@
 # Maintainer: Bernardo Pinto Gomes <bernardopgomes@hotmail.com>
 # Development package: builds the latest commit of the main branch.
 pkgname=bitter-browser-git
-pkgver=0.6.2.r0.ge005603
+pkgver=0.7.0.r0.gef0962f
 pkgrel=1
 pkgdesc='Focused, native web browser for the Linux desktop'
 arch=('x86_64')
@@ -16,7 +16,7 @@ optdepends=('gst-plugins-good: VP9, WebM and Opus video, as used by YouTube'
             'xdg-utils: make Bitter Browser the default browser on every desktop'
             'geoclue: location for sites you allow'
             'hunspell-en_us: spell checking dictionary (install the ones for your languages)')
-makedepends=('cargo' 'git' 'meson')
+makedepends=('cargo' 'git' 'meson' 'perl')
 # The bundled SQLite is C; makepkg LTO turns it into GCC bitcode that the Rust linker cannot read.
 options=('!lto')
 provides=('bitter-browser')
