@@ -1,4 +1,5 @@
-# Maintainer: Piotr Zarycki <piotr.zarycki@gmail.com>
+# Maintainer: Mathieu Gunther <mathieu dot gunther at gmail dot com>
+# Contributor: Piotr Zarycki <piotr.zarycki@gmail.com>
 # Contributor: Mettacrawer <metta.crawler@gmail.com>
 # Contributor: luizribeiro <luizribeiro@gmail.com>
 # Contributor: max.bra <max dot bra dot gtalk at gmail dot com>
