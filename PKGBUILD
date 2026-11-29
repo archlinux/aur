@@ -2,7 +2,7 @@
 
 pkgname=python-asslayer
 _pkgname=asslayer
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="Wayland desktop overlay for ASS subtitles and libplacebo shader Hooks"
 arch=('x86_64')
@@ -31,7 +31,7 @@ makedepends=(
   'shaderc'
 )
 source=("https://files.pythonhosted.org/packages/source/a/$_pkgname/$_pkgname-$pkgver.tar.gz")
-sha256sums=('de2c428c074ac0c33757175823637f0fbc7aa3bd964b8b121b7092f7ffec1e7c')
+sha256sums=('7a24ef0d4ae4cc4db459464bf1d78f01c907cb96d2f783c574f80f24b8e87cb3')
 
 build() {
   cd "$_pkgname-$pkgver"

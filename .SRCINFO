@@ -1,6 +1,6 @@
 pkgbase = python-asslayer
 	pkgdesc = Wayland desktop overlay for ASS subtitles and libplacebo shader Hooks
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/sitiyou/asslayer
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = python-asslayer
 	depends = libplacebo>=6.338
 	depends = libass
 	depends = fontconfig
-	source = https://files.pythonhosted.org/packages/source/a/asslayer/asslayer-0.2.0.tar.gz
-	sha256sums = de2c428c074ac0c33757175823637f0fbc7aa3bd964b8b121b7092f7ffec1e7c
+	source = https://files.pythonhosted.org/packages/source/a/asslayer/asslayer-0.2.1.tar.gz
+	sha256sums = 7a24ef0d4ae4cc4db459464bf1d78f01c907cb96d2f783c574f80f24b8e87cb3
 
 pkgname = python-asslayer
