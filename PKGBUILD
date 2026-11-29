@@ -1,10 +1,10 @@
 # Maintainer: liblaf <30631553+liblaf@users.noreply.github.com>
 
 pkgname=faceform-wrap
-pkgver=2025.11.14
-pkgrel=3
+pkgver=2026.11.6
+pkgrel=1
 # Opaque path component of the versioned download URL; updated with pkgver.
-_download_id=9f99598ca4cd3b373d0b26a450d9a47d
+_download_id=a38c6c17040082c9915bbd34d5139c66
 pkgdesc='Topology transfer tool that fits a base mesh to 3D scans'
 arch=('x86_64')
 url='https://faceform.com/wrap/'
@@ -13,54 +13,54 @@ depends=(
   'alsa-lib'
   'dbus'
   'expat'
-  'gcc-libs'
+  'freetype2'
   'gdbm'
-  'gdk-pixbuf2'
   'glib2'
   'glibc'
-  'gmp'
-  'graphite'
   'gst-plugins-base-libs'
+  'gstreamer'
+  'hicolor-icon-theme'
+  'hwloc'
   'krb5'
-  'libasyncns'
   'libcap'
   'libdrm'
+  'libgcc'
   'libglvnd'
-  'libgpg-error'
-  'libsm'
-  'libtasn1'
-  'libthai'
-  'libxcrypt-compat'
-  'libxfixes'
-  'libxrender'
-  'mesa'
+  'libgomp'
+  'libquadmath'
+  'libstdc++'
   'orc'
-  'p11-kit'
-  'pixman'
+  'sh'
+  'sqlite'
   'systemd-libs'
   'util-linux-libs'
-  'v4l-utils'
+  'wayland'
   'xz'
+  'zlib'
 )
 makedepends=('imagemagick' 'patchelf')
 optdepends=('xdg-utils: open documentation links in a web browser')
 # The vendor bundle ships its own Qt and Python; keep it as distributed.
 options=('!strip' '!debug')
 source=(
-  "https://downloads.faceform.com/file/faceform/Wrap/${pkgver}/${_download_id}/Faceform_Wrap_${pkgver}_Linux.tar.xz"
-  "${pkgname}.ico::https://docs.faceform.com/Wrap/_static/Wrap.ico"
+  "Faceform_Wrap_${pkgver}_${_download_id}_Linux.tar.xz::https://downloads.faceform.com/file/faceform/Wrap/${pkgver}/${_download_id}/Faceform_Wrap_${pkgver}_Linux.tar.xz"
+  "${pkgname}-${pkgver}-${pkgrel}.ico::https://docs.faceform.com/Wrap/_static/Wrap.ico"
   "${pkgname}.desktop"
 )
-sha256sums=('42402bf790adb1f8e39635da9772db1c7c5987bde7fbbc3413d2c1c29b64ed98'
+sha256sums=('bc17d2c473a4c9078c096c6b090ac757c9ae9cb5f1a3dfa861b9f8e74aa400b6'
             '15ff8592cec9b6169440a428ffe0603d26dc820ea88aaee0ba77a09fd397914e'
             '9dd85365f5b960563ed2834f9b4d5393dabe266b104c95f78f5753e1c1a2f212')
 
 prepare() {
-  local file rpath entry kept
-  local -a entries flags
-  # Drop the vendor's build-machine library paths, keeping only $ORIGIN-relative ones.
+  local bundle="Faceform_Wrap_${pkgver}_Linux"
+  local file rpath entry kept rel binary
+  local -a entries
+  # Replace vendor build-machine library paths with $ORIGIN-relative paths to bundled libs.
   while IFS= read -r -d '' file; do
-    [[ "$(head -c 4 "${file}")" == $'\x7fELF' ]] || continue
+    case "${file}" in
+      "${bundle}/Wrap" | "${bundle}/WrapCmd" | "${bundle}/WrapServer") continue ;;
+    esac
+    [[ "$(od -An -tx1 -N4 "${file}")" == ' 7f 45 4c 46' ]] || continue
     rpath=$(patchelf --print-rpath "${file}")
     [[ -n "${rpath}" ]] || continue
     kept=
@@ -71,23 +71,37 @@ prepare() {
     done
     [[ "${kept}" != "${rpath}" ]] || continue
     if [[ -z "${kept}" ]]; then
-      patchelf --remove-rpath "${file}"
-      continue
+      rel=$(realpath --relative-to="$(dirname "${file}")" "${bundle}/lib")
+      if [[ "${rel}" == '.' ]]; then
+        # shellcheck disable=SC2016
+        kept='$ORIGIN'
+      else
+        kept="\$ORIGIN/${rel}"
+      fi
     fi
-    # Keep DT_RPATH, which also applies to the bundled libraries' own dependencies.
-    flags=()
-    readelf -d "${file}" | grep -q '(RPATH)' && flags=(--force-rpath)
-    patchelf "${flags[@]}" --set-rpath "${kept}" "${file}"
-  done < <(find "Faceform_Wrap_${pkgver}_Linux" -type f -print0)
+    # Use DT_RPATH so executables' $ORIGIN/lib also applies to bundled libraries' dependencies.
+    patchelf --force-rpath --set-rpath "${kept}" "${file}"
+  done < <(find "${bundle}" -type f -print0)
+
+  # Ensure top-level executables always use DT_RPATH even if upstream drops vendor paths.
+  for binary in Wrap WrapCmd WrapServer; do
+    # shellcheck disable=SC2016
+    patchelf --force-rpath --set-rpath '$ORIGIN/lib' "${bundle}/${binary}"
+  done
 }
 
 build() {
-  magick "${pkgname}.ico[5]" "${pkgname}.png"
+  local icon="${pkgname}-${pkgver}-${pkgrel}.ico[5]"
+  [[ "$(magick identify -format '%wx%h' "${icon}")" == '256x256' ]]
+  magick "${icon}" "${pkgname}.png"
 }
 
 package() {
   install -d "${pkgdir}/usr/lib/${pkgname}"
   cp -a --no-preserve=ownership "Faceform_Wrap_${pkgver}_Linux/." "${pkgdir}/usr/lib/${pkgname}/"
+  # The bundled libwayland-client.so.0 links libffi.so.6, which upstream dropped
+  # in favor of libffi.so.8; use the system wayland libraries instead.
+  rm "${pkgdir}/usr/lib/${pkgname}/lib/libwayland-"{client.so.0,cursor.so.0,egl.so.1}
   chmod -R u=rwX,go=rX "${pkgdir}/usr/lib/${pkgname}"
 
   # Replace the vendor launchers, keeping their documented names. The embedded
@@ -106,6 +120,7 @@ package() {
 
   install -Dm644 "${pkgname}.desktop" -t "${pkgdir}/usr/share/applications"
   install -Dm644 "${pkgname}.png" "${pkgdir}/usr/share/icons/hicolor/256x256/apps/${pkgname}.png"
+  [[ -f "${pkgdir}/usr/lib/${pkgname}/Faceform Wrap EULA.html" ]]
   install -d "${pkgdir}/usr/share/licenses/${pkgname}"
   ln -s "/usr/lib/${pkgname}/Faceform Wrap EULA.html" "${pkgdir}/usr/share/licenses/${pkgname}/EULA.html"
 }
