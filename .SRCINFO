@@ -1,6 +1,6 @@
 pkgbase = python-typechat-git
 	pkgdesc = TypeChat is a library that makes it easy to build natural language interfaces using types.
-	pkgver = r505.9f7b3f6
+	pkgver = r507.7db81c2
 	pkgrel = 1
 	url = https://github.com/microsoft/TypeChat
 	arch = any
