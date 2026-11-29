@@ -1,6 +1,6 @@
 # Maintainer: Nils Pukropp <contact@narl.io>
 pkgname=proton-stream
-pkgver=2.5.1
+pkgver=2.6.0
 pkgrel=1
 pkgdesc="Unofficial media library for Proton Drive: browse and stream public links and your own Drive folders"
 arch=('x86_64')
@@ -18,7 +18,7 @@ provides=('pstr')
 conflicts=('proton-stream-bin' 'proton-stream-git')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$_repo/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('6b544d0de863bc4c3717cab46fdd5d634dd6dea34dfe69842b7bbf96de199325')
+sha256sums=('2f5c1482cbf21773d6cc991744bfc8c31dbfaac867674cfa35887ff69e6a7b7c')
 _srcname="proton-stream-$pkgver"
 
 prepare() {
