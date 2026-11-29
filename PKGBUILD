@@ -1,15 +1,16 @@
 # Maintainer: Braulio Oliveira <brauliobo@gmail.com>
 # Release package: builds the tag v$pkgver from GitHub.
 pkgname=pg_sift
-pkgver=5.1.0
+pkgver=6.0rc1
 pkgrel=1
-pkgdesc='Fast analytics for PostgreSQL: just add an index, plus BM25 full-text search'
-arch=('x86_64')
+pkgdesc='Columnar analytics, column tables, and BM25 full-text search for PostgreSQL'
+arch=('x86_64' 'aarch64')
 url='https://github.com/brauliobo/pg_sift'
 license=('PostgreSQL')
-depends=('postgresql>=18' 'postgresql<19' 'lz4' 'zstd')
+depends=('postgresql>=17' 'postgresql<20' 'lz4' 'zstd')
+optdepends=('curl: tiering to S3 and R2 object storage')
 install=pg_sift.install
-makedepends=('git' 'make' 'gcc')
+makedepends=('git' 'make' 'gcc' 'python')
 source=("pg_sift::git+$url.git#tag=v$pkgver")
 sha256sums=('SKIP')
 

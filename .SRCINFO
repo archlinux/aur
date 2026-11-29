@@ -1,19 +1,22 @@
 pkgbase = pg_sift
-	pkgdesc = Fast analytics for PostgreSQL: just add an index, plus BM25 full-text search
-	pkgver = 5.1.0
+	pkgdesc = Columnar analytics, column tables, and BM25 full-text search for PostgreSQL
+	pkgver = 6.0rc1
 	pkgrel = 1
 	url = https://github.com/brauliobo/pg_sift
 	install = pg_sift.install
 	arch = x86_64
+	arch = aarch64
 	license = PostgreSQL
 	makedepends = git
 	makedepends = make
 	makedepends = gcc
-	depends = postgresql>=18
-	depends = postgresql<19
+	makedepends = python
+	depends = postgresql>=17
+	depends = postgresql<20
 	depends = lz4
 	depends = zstd
-	source = pg_sift::git+https://github.com/brauliobo/pg_sift.git#tag=v5.1.0
+	optdepends = curl: tiering to S3 and R2 object storage
+	source = pg_sift::git+https://github.com/brauliobo/pg_sift.git#tag=v6.0rc1
 	sha256sums = SKIP
 
 pkgname = pg_sift
