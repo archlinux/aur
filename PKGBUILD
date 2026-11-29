@@ -1,17 +1,17 @@
 # Maintainer: Tuomas Rinne <tuomas.rin@protonmail.com>
 
 pkgname=('hyprland-focused-booster')
-pkgver=0.1.7
+pkgver=0.2.0
 pkgrel=1
 arch=('x86_64')
 url='https://codeberg.org/tumrin/hyprland-focused-booster'
 license=('MIT')
-pkgdesc='Active window VRAM booster for Hyprland'
+pkgdesc='Active window resource prioritization for Hyprland'
 makedepends=('cargo')
 depends=('dmemcg-booster' 'glibc' 'systemd')
 install=hyprland-focused-booster.install
 source=("https://codeberg.org/tumrin/$pkgname/archive/$pkgver.tar.gz")
-sha256sums=('46d20b90e48d93bcde07b98db4180b24829d5935eda3179782a5c88c0930328a')
+sha256sums=('73d8a1171f65e42b7de8f02ded30b545ee6888b4855beee7cbb9b78f3a08ccf7')
 
 prepare() {
   export RUSTUP_TOOLCHAIN=stable
