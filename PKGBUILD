@@ -1,6 +1,6 @@
 # Maintainer: Leo <i@hardrain980.com>
 pkgname=qbittorrent-enhanced
-pkgver=5.2.4.10
+pkgver=5.3.1.10
 pkgrel=1
 pkgdesc="A bittorrent client powered by C++, Qt and libtorrent (Enhanced Edition)"
 arch=('x86_64')
@@ -12,7 +12,7 @@ optdepends=('python: needed for torrent search tab')
 provides=('qbittorrent')
 conflicts=('qbittorrent')
 source=("qbittorrent-enhanced-$pkgver.tar.gz::https://github.com/c0re100/qBittorrent-Enhanced-Edition/archive/release-$pkgver.tar.gz")
-sha256sums=('19e1f0ff615834780abc7bf75a8d1c999fc368c28dae9845c658f93a51ec5b9b')
+sha256sums=('7eb7778f013a38bdc4fe21f000556d5f92138a1c157a1b8c4c7e46c2f1261458')
 
 
 build() {
