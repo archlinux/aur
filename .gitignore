@@ -1,2 +1,5 @@
-dela-*.crate
-dela-*.pkg.tar.zst
+*
+!.nvchecker.toml
+!.gitignore
+!PKGBUILD
+!.SRCINFO
