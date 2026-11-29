@@ -1,6 +1,6 @@
 # Maintainer: Tim Falken <tim@timfalken.com>
 pkgname=bluegit
-pkgver=20261127110847
+pkgver=20261129101858
 pkgrel=1
 pkgdesc='Self-hosted git-platform'
 arch=('x86_64')
@@ -11,9 +11,9 @@ makedepends=('go')
 backup=('etc/bluegit/config.yml')
 options=('!debug')
 install=bluegit.install
-_commit=8354e9a27638d7f16b960e2a7bba1bc31f642f01
+_commit=c78e01d5423b56a5bfba98fb68e035e3e808f2ee
 source=("bluegit-${_commit}.tar.gz::https://git.timfalken.com/timfa/bluegit/-/archive/${_commit}/bluegit-${_commit}.tar.gz")
-sha256sums=('f7d2cd2a93ec0efa1abe8411ecf59d64ce07f431e218c1e871874bce52b58453')
+sha256sums=('d98c44f412ecbca6811ec28a36a0abfac0a3ff15b021a857d64cbac13b0b763e')
 
 build() {
   cd "$srcdir/bluegit-${_commit}"
@@ -36,6 +36,9 @@ package() {
   install -Dm644 packaging/storage.conf "$pkgdir/usr/share/bluegit/storage.conf.example"
   install -Dm644 packaging/sysusers.conf "$pkgdir/usr/lib/sysusers.d/bluegit.conf"
   install -Dm644 packaging/tmpfiles.conf "$pkgdir/usr/lib/tmpfiles.d/bluegit.conf"
+  install -Dm644 packaging/systemd/bluegit.slice "$pkgdir/usr/lib/systemd/system/bluegit.slice"
+  install -Dm644 packaging/systemd/bluegit-ci.slice "$pkgdir/usr/lib/systemd/system/bluegit-ci.slice"
+  install -Dm644 packaging/systemd/bluegit-priority.conf "$pkgdir/usr/lib/systemd/system/bluegit.service.d/00-bluegit-priority.conf"
   install -Dm755 packaging/bluegit-update.sh "$pkgdir/usr/lib/bluegit/update"
   install -Dm644 packaging/bluegit-update.service "$pkgdir/usr/lib/systemd/system/bluegit-update.service"
   install -Dm644 packaging/bluegit-update.rules "$pkgdir/usr/share/polkit-1/rules.d/49-bluegit-update.rules"

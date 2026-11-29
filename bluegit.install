@@ -104,6 +104,10 @@ post_upgrade() {
 
 pre_remove() {
   _bluegit_run disable --now bluegit.service
+  # De slices horen bij het pakket. Stoppen ruimt ze op; een ontbrekende
+  # slice (oude installatie) laat de verwijdering niet mislukken.
+  _bluegit_run stop bluegit-ci.slice || true
+  _bluegit_run stop bluegit.slice || true
 }
 
 post_remove() {
