@@ -1,6 +1,6 @@
 pkgbase = mercury-modem
 	pkgdesc = Digital Radio OFDM HF modem protocol for ARQ data connections
-	pkgver = 1.9.25
+	pkgver = 1.9.26
 	pkgrel = 1
 	url = https://github.com/Rhizomatica/mercury
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = mercury-modem
 	depends = libpulse
 	depends = openssl
 	backup = etc/mercury/mercury.ini
-	source = mercury-1.9.25.tar.gz::https://github.com/Rhizomatica/mercury/archive/refs/tags/v1.9.25.tar.gz
-	sha256sums = a21196c9bc2b0f5bed303bd4e09f530a2bf1b59337fed7b816634f54f9219b6e
+	source = mercury-1.9.26.tar.gz::https://github.com/Rhizomatica/mercury/archive/refs/tags/v1.9.26.tar.gz
+	sha256sums = 68524540eabd70c1655772f8baabe92a3dd93631f995973aee8a4ae57f569f9d
 
 pkgname = mercury-modem
