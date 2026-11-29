@@ -2,8 +2,8 @@
 # https://wiki.archlinux.org/title/PKGBUILD
 
 pkgname=qownnotes
-pkgver=26.11.16
-tag="361ca4d95d4036615dff56e416d27860991f85c9"
+pkgver=26.11.17
+tag="0ee8be2d7ea7ea12aee13cf52da05202cb5a010b"
 pkgrel=1
 pkgdesc="Plain-text file markdown note taking with Nextcloud/ownCloud integration"
 arch=('i686' 'x86_64' 'armv7h' 'aarch64')
@@ -13,7 +13,7 @@ groups=('qownnotes')
 depends=('qt6-base' 'qt6-svg' 'qt6-declarative' 'qt6-websockets' 'aspell' 'botan' 'libgit2' 'libsecret')
 makedepends=('qt6-tools' 'cmake')
 source=("https://github.com/pbek/QOwnNotes/releases/download/v${pkgver}/qownnotes-${pkgver}.tar.xz")
-sha256sums=('4f9f19e0f8b82b912c65f636e49ffc2b92b88d68fa587ecf66241c760a68902b')
+sha256sums=('a7be42d231ec7710036562a769ed3376a5dd0e72eb13f2d75c290ac4f2b8e094')
 
 prepare() {
     cd "${pkgname}-${pkgver}"
