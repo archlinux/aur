@@ -1,18 +1,19 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=QFeatures
-_pkgver=1.22.0
+_pkgver=1.24.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
 pkgdesc="Quantitative features for mass spectrometry data"
 arch=(any)
 url="https://bioconductor.org/packages/$_pkgname"
-license=('Artistic-2.0')
+license=('GPL-3.0-only')
 depends=(
   r-annotationfilter
   r-biobase
   r-biocgenerics
+  r-dplyr
   r-igraph
   r-iranges
   r-lazyeval
@@ -30,7 +31,6 @@ optdepends=(
   r-arrow
   r-biocstyle
   r-complexheatmap
-  r-dplyr
   r-dt
   r-ggplot2
   r-gplots
@@ -40,7 +40,6 @@ optdepends=(
   r-knitr
   r-limma
   r-matrixstats
-  r-msdata
   r-msdatahub
   r-norm
   r-pcamethods
@@ -53,8 +52,8 @@ optdepends=(
   r-vsn
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('f353735501524059f9bb1c3845d4711c')
-b2sums=('119d8e6a53b838af0bd41bbad42d51669c5676bc6c85698a4d5f8b2bd6f4413edd37fcf675c1436d480b535fcf4420afa96929c2a027b2c53e26ebce32821263')
+md5sums=('949344ac810c2c2b490b8ec992ba5f05')
+b2sums=('29b717b118be4363023d882c281f64c075905ac1bc453556e51cc67b129e4fed674ab5e7807a60cc03ef7fabe89a849f2b771fb2a8f2b771458f2ef13316330f')
 
 build() {
   mkdir build
