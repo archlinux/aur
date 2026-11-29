@@ -3,7 +3,7 @@
 # 解包官方 AppImage，不编译
 
 pkgname=quiet-md-bin
-pkgver=0.1.14
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='本地优先的富文本笔记，GPUI 绘制，兼容飞书 DocxXML（官方 AppImage 解包）'
 arch=('x86_64')
@@ -39,7 +39,7 @@ optdepends=(
 makedepends=('imagemagick')
 
 source=("quiet-md-$pkgver-x86_64.AppImage::https://github.com/s1dashu/quiet-md/releases/download/v$pkgver/quiet-md-$pkgver-x86_64.AppImage")
-sha256sums=('b6abe974c13559a6fdda63bcb2439ca26669080df2543a478f45070e20439f36')
+sha256sums=('f18369a219057c23ea7e0eddc570850ceaded01ae887adab5d6b04b06cb29a6b')
 
 prepare() {
   chmod +x "$srcdir/quiet-md-$pkgver-x86_64.AppImage"
