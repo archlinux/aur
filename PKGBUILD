@@ -1,9 +1,9 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=visionmpv-bin
-_tagname=1.38.6
+_tagname=1.38.7
 pkgver=${_tagname//-/+}
-pkgrel=3
+pkgrel=1
 pkgdesc="VisionMPV Cinema Media Player (uses system mpv)"
 arch=('x86_64')
 url="https://github.com/sunweike/VisionMPV"
@@ -30,7 +30,7 @@ install=${pkgname}.install
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${_tagname}/VisionMPV-Linux-${CARCH}-v${_tagname}.tar.gz"
         "${pkgname}.install")
-sha256sums=('ff1fe92bdbcd2eeee8774504944dc84e55e14c13b47fa25e4da3fdc6f1fa23ba'
+sha256sums=('2241f63e655d3ed11b5c65702e882d79517f833a6112470c67c1864433ef7228'
             '9ba579bf91e450dff773dcd141ddc6a45fd0baf0cdf373a0288884d0f4044840')
 noextract=("${pkgname}-${_tagname}.tar.gz")
 
