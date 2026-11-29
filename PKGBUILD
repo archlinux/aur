@@ -1,7 +1,7 @@
 # Maintainer: Bernardo Pinto Gomes <bernardopgomes@hotmail.com>
 # Release package: builds the tagged source archive.
 pkgname=bitter-browser
-pkgver=0.6.2
+pkgver=0.7.0
 pkgrel=1
 pkgdesc='Focused, native web browser for the Linux desktop'
 arch=('x86_64')
@@ -16,13 +16,13 @@ optdepends=('gst-plugins-good: VP9, WebM and Opus video, as used by YouTube'
             'xdg-utils: make Bitter Browser the default browser on every desktop'
             'geoclue: location for sites you allow'
             'hunspell-en_us: spell checking dictionary (install the ones for your languages)')
-makedepends=('cargo' 'meson')
+makedepends=('cargo' 'meson' 'perl')
 conflicts=('bitter-browser-bin' 'bitter-browser-git')
 # The bundled SQLite is C; makepkg LTO turns it into GCC bitcode that the Rust linker cannot read.
 options=('!lto')
 # The release asset, not GitHub's generated archive, whose checksum is not stable.
 source=("https://github.com/bernardopg/bitter-browser/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('1657d5c63f1a6b502bb46f80d67ca113ffe6457d390e06fe826a382675f468ca')
+sha256sums=('0d12f2db9562607f75dab5e9f46bb68a6685d5adc27a25b515149c7e384ff0f0')
 
 prepare() {
     cd "$pkgname-$pkgver"

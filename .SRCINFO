@@ -1,12 +1,13 @@
 pkgbase = bitter-browser
 	pkgdesc = Focused, native web browser for the Linux desktop
-	pkgver = 0.6.2
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://browser.bebitterbebetter.com.br/
 	arch = x86_64
 	license = MPL-2.0
 	makedepends = cargo
 	makedepends = meson
+	makedepends = perl
 	depends = dconf
 	depends = glib2
 	depends = glibc
@@ -28,7 +29,7 @@ pkgbase = bitter-browser
 	conflicts = bitter-browser-bin
 	conflicts = bitter-browser-git
 	options = !lto
-	source = https://github.com/bernardopg/bitter-browser/releases/download/v0.6.2/bitter-browser-0.6.2.tar.gz
-	sha256sums = 1657d5c63f1a6b502bb46f80d67ca113ffe6457d390e06fe826a382675f468ca
+	source = https://github.com/bernardopg/bitter-browser/releases/download/v0.7.0/bitter-browser-0.7.0.tar.gz
+	sha256sums = 0d12f2db9562607f75dab5e9f46bb68a6685d5adc27a25b515149c7e384ff0f0
 
 pkgname = bitter-browser
