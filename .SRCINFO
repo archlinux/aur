@@ -1,6 +1,6 @@
 pkgbase = designcraft-bin
 	pkgdesc = Page layout and desktop publishing (prebuilt binaries)
-	pkgver = 0.21.1
+	pkgver = 0.22.0
 	pkgrel = 1
 	url = https://github.com/storytold/designcraft
 	arch = x86_64
@@ -24,26 +24,26 @@ pkgbase = designcraft-bin
 	optdepends = vulkan-driver: hardware-accelerated Vulkan rendering
 	optdepends = xdg-desktop-portal: native file dialogs
 	optdepends = xdg-utils: open external links
-	provides = designcraft=0.21.1
+	provides = designcraft=0.22.0
 	conflicts = designcraft
 	options = !strip
-	source = designcraft-0.21.1-NOTICE.txt::https://raw.githubusercontent.com/storytold/designcraft/v0.21.1/NOTICE
-	source = designcraft-0.21.1-LICENSE-brand.txt::https://raw.githubusercontent.com/storytold/designcraft/v0.21.1/docs/brand/LICENSE-brand.txt
-	source = designcraft-0.21.1-LICENSE-app-icon.txt::https://raw.githubusercontent.com/storytold/designcraft/v0.21.1/assets/app-icon/LICENSE.txt
-	source = designcraft-0.21.1-OFL-Inter.txt::https://raw.githubusercontent.com/storytold/designcraft/v0.21.1/assets/fonts/OFL-Inter.txt
-	source = designcraft-0.21.1-OFL-JetBrainsMono.txt::https://raw.githubusercontent.com/storytold/designcraft/v0.21.1/assets/fonts/OFL-JetBrainsMono.txt
-	source = designcraft-0.21.1-OFL-SourceSans3.txt::https://raw.githubusercontent.com/storytold/designcraft/v0.21.1/assets/fonts/OFL-SourceSans3.txt
-	source = designcraft-0.21.1-OFL-SourceSerif4.txt::https://raw.githubusercontent.com/storytold/designcraft/v0.21.1/assets/fonts/OFL-SourceSerif4.txt
-	sha256sums = 7a6219fb118a122ba26831f8701037edac159ede9bbf2bc768434f1d7d770670
+	source = designcraft-0.22.0-NOTICE.txt::https://raw.githubusercontent.com/storytold/designcraft/v0.22.0/NOTICE
+	source = designcraft-0.22.0-LICENSE-brand.txt::https://raw.githubusercontent.com/storytold/designcraft/v0.22.0/docs/brand/LICENSE-brand.txt
+	source = designcraft-0.22.0-LICENSE-app-icon.txt::https://raw.githubusercontent.com/storytold/designcraft/v0.22.0/assets/app-icon/LICENSE.txt
+	source = designcraft-0.22.0-OFL-Inter.txt::https://raw.githubusercontent.com/storytold/designcraft/v0.22.0/assets/fonts/OFL-Inter.txt
+	source = designcraft-0.22.0-OFL-JetBrainsMono.txt::https://raw.githubusercontent.com/storytold/designcraft/v0.22.0/assets/fonts/OFL-JetBrainsMono.txt
+	source = designcraft-0.22.0-OFL-SourceSans3.txt::https://raw.githubusercontent.com/storytold/designcraft/v0.22.0/assets/fonts/OFL-SourceSans3.txt
+	source = designcraft-0.22.0-OFL-SourceSerif4.txt::https://raw.githubusercontent.com/storytold/designcraft/v0.22.0/assets/fonts/OFL-SourceSerif4.txt
+	sha256sums = 62f0b42a6c7b745a10e729e9b7d80b010fac04a6c5a43199c787c1d04da768c6
 	sha256sums = 68fb0e786130f8ead0350a352f66d7027d0f8a8ebebcf30d51de9146405f670e
 	sha256sums = eb3f3cfc6437fd370e31ca8449c7312314c191d15347bd70934d9ce2df5331bd
 	sha256sums = 262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a
 	sha256sums = a76abf002c49097d146e86740a3105a5d00450b1592e820a1109a8c5680cd697
 	sha256sums = 56af9b9c6715597e458284a474dc118a50a4150e9d547c70f7b4a33c3e6a9328
 	sha256sums = c21d7293d87b6d7ab1d0229a2f55b77f33a7613a6a4e66f6693d68d7d8d09464
-	source_x86_64 = https://github.com/storytold/designcraft/releases/download/v0.21.1/designcraft-0.21.1-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 211e74b9f5cee5bfc3cdb46983d0bdb1fdbd09164bfd807f4ff70706935d40ae
-	source_aarch64 = https://github.com/storytold/designcraft/releases/download/v0.21.1/designcraft-0.21.1-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 0accf303da25b0e1ad2b00a4d812de9207a45fec236c19421d9a404c9d291dd6
+	source_x86_64 = https://github.com/storytold/designcraft/releases/download/v0.22.0/designcraft-0.22.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = cef3956cbbd4df1087bc845200e59e5c478666a40b1829d4b96592e007fd9ba6
+	source_aarch64 = https://github.com/storytold/designcraft/releases/download/v0.22.0/designcraft-0.22.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = a560d4197e153dbcccc2ed69ac448db7f54a2f615aa31ef0ae4a5b2ce9b03a04
 
 pkgname = designcraft-bin
