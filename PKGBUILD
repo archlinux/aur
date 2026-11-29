@@ -1,6 +1,6 @@
 # Maintainer: adelmonte
 pkgname=file-browser-tui
-pkgver=1.4.3
+pkgver=1.4.4
 pkgrel=1
 pkgdesc="A Dolphin-like file manager for kitty"
 arch=('x86_64')
@@ -25,7 +25,7 @@ optdepends=(
 )
 install=file-browser-tui.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('27fd50de9928c9eddf5db41c47c99783932f52e55f37ab9d6f22f343f4bbb1ad')
+sha256sums=('91809804c66d104fc20cbf6d1cfc47d092769eb68cad970a19b16b66e49e4869')
 
 prepare() {
     cd "$pkgname-$pkgver"
