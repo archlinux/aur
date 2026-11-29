@@ -2,7 +2,7 @@
 # Tracks the development branch. pkgver() supplies the version and .SRCINFO
 # carries no hash, so only a dependency change needs a recipe update.
 pkgname=zapfast-plus-git
-pkgver=0.23.0.r0.g0000000
+pkgver=0.23.2.r1.gede7902
 pkgrel=1
 pkgdesc="Personal ZapFast fork with GB-inspired privacy, productivity, media and interface options (development)"
 arch=('x86_64' 'aarch64')
