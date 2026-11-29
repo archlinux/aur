@@ -1,6 +1,6 @@
 pkgbase = steam-rom-manager-bin
 	pkgdesc = An app for managing ROMs in Steam (extracted from Debian package)
-	pkgver = 2.5.44
+	pkgver = 2.6.3
 	pkgrel = 1
 	url = https://github.com/SteamGridDB/steam-rom-manager
 	arch = x86_64
@@ -13,11 +13,11 @@ pkgbase = steam-rom-manager-bin
 	depends = at-spi2-core
 	depends = util-linux-libs
 	depends = libsecret
-	provides = steam-rom-manager=2.5.44
+	provides = steam-rom-manager=2.6.3
 	conflicts = steam-rom-manager-git
 	conflicts = steam-rom-manager-appimage
 	options = !strip
-	source = https://github.com/SteamGridDB/steam-rom-manager/releases/download/v2.5.44/steam-rom-manager_2.5.44_amd64.deb
-	md5sums = 2041189f65cb174d077f8e522768d9fc
+	source = https://github.com/SteamGridDB/steam-rom-manager/releases/download/v2.6.3/steam-rom-manager_2.6.3_amd64.deb
+	md5sums = e644bbe93042f1af955414172f484a01
 
 pkgname = steam-rom-manager-bin
