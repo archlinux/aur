@@ -3,13 +3,14 @@
 pkgname=xaskpass
 pkgdesc="A lightweight passphrase dialog"
 url="https://github.com/user827/xaskpass.git"
-pkgver=2.5.11
+pkgver=2.6.0
 pkgrel=1
 arch=('x86_64')
-license=('Apache')
+license=('Apache-2.0')
 makedepends=('git' 'cargo' 'clang')
-depends=(libxcb pango cairo libxkbcommon libxkbcommon-x11)
+depends=(libxcb pango cairo libxkbcommon libxkbcommon-x11 fontconfig glib2)
 provides=('x11-ssh-askpass')
+conflicts=('x11-ssh-askpass')
 source=("$pkgname::git+$url#tag=v${pkgver}")
 sha256sums=(SKIP)
 # Needs maintenance
@@ -44,6 +45,10 @@ package() {
   cd "$pkgname"
   local outdir=manout
   install -D -m755 target/release/xaskpass "$pkgdir"/usr/bin/xaskpass
-  install -D -m755 xaskpass.default.toml "$pkgdir/etc/xdg/xaskpass/xaskpass.default.toml"
+  install -D -m644 xaskpass.default.toml "$pkgdir/etc/xdg/xaskpass/xaskpass.default.toml"
   install -D -m644 "$outdir"/xaskpass.man "$pkgdir/usr/share/man/man1/xaskpass.1"
+  # Where x11-ssh-askpass is. The first one is what ssh runs when SSH_ASKPASS is not set.
+  install -d "$pkgdir/usr/lib/ssh"
+  ln -s /usr/bin/xaskpass "$pkgdir/usr/lib/ssh/ssh-askpass"
+  ln -s /usr/bin/xaskpass "$pkgdir/usr/lib/ssh/x11-ssh-askpass"
 }
