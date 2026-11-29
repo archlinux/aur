@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=kotonoha
-pkgver=0.3.2
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Wayland lyrics overlay for MPRIS-compatible media players"
 provides=(${pkgname})
@@ -41,7 +41,7 @@ makedepends=(
 optdepends=()
 license=('LGPL-2.1-or-later' 'MIT AND ISC')
 source=("${pkgname}::git+${url}.git#tag=v$pkgver")
-sha256sums=('da3727c8cd099fefcad9d35484caa8c022eaf3b942632ec50f00585e28109e51')
+sha256sums=('c63d1231af1ba9967bef454f7d91270720818be1dfc89d678c3ebd89c4d7f47c')
 
 prepare() {
     git -C "${srcdir}/${pkgname}" clean -dfx

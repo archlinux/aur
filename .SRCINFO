@@ -1,6 +1,6 @@
 pkgbase = kotonoha
 	pkgdesc = Wayland lyrics overlay for MPRIS-compatible media players
-	pkgver = 0.3.2
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/locez/kotonoha
 	arch = x86_64
@@ -31,7 +31,7 @@ pkgbase = kotonoha
 	depends = python-qasync
 	provides = kotonoha
 	conflicts = kotonoha
-	source = kotonoha::git+https://github.com/locez/kotonoha.git#tag=v0.3.2
-	sha256sums = da3727c8cd099fefcad9d35484caa8c022eaf3b942632ec50f00585e28109e51
+	source = kotonoha::git+https://github.com/locez/kotonoha.git#tag=v0.4.0
+	sha256sums = c63d1231af1ba9967bef454f7d91270720818be1dfc89d678c3ebd89c4d7f47c
 
 pkgname = kotonoha
