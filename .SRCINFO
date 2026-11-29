@@ -1,8 +1,9 @@
 pkgbase = visionmpv-bin
 	pkgdesc = VisionMPV Cinema Media Player (uses system mpv)
 	pkgver = 1.38.6
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/sunweike/VisionMPV
+	install = visionmpv-bin.install
 	arch = x86_64
 	license = GPL-2.0-only
 	license = LGPL-2.1-only
@@ -22,8 +23,9 @@ pkgbase = visionmpv-bin
 	noextract = visionmpv-bin-1.38.6.tar.gz
 	options = !strip
 	options = !debug
-	backup = etc/visionmpv/visionmpv.env
 	source = visionmpv-bin-1.38.6.tar.gz::https://github.com/sunweike/VisionMPV/releases/download/v1.38.6/VisionMPV-Linux-x86_64-v1.38.6.tar.gz
+	source = visionmpv-bin.install
 	sha256sums = ff1fe92bdbcd2eeee8774504944dc84e55e14c13b47fa25e4da3fdc6f1fa23ba
+	sha256sums = 9ba579bf91e450dff773dcd141ddc6a45fd0baf0cdf373a0288884d0f4044840
 
 pkgname = visionmpv-bin

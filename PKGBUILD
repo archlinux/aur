@@ -3,7 +3,7 @@
 pkgname=visionmpv-bin
 _tagname=1.38.6
 pkgver=${_tagname//-/+}
-pkgrel=2
+pkgrel=3
 pkgdesc="VisionMPV Cinema Media Player (uses system mpv)"
 arch=('x86_64')
 url="https://github.com/sunweike/VisionMPV"
@@ -26,10 +26,12 @@ optdepends=(
 )
 provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}")
-backup=('etc/visionmpv/visionmpv.env')
+install=${pkgname}.install
 options=('!strip' '!debug')
-source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${_tagname}/VisionMPV-Linux-${CARCH}-v${_tagname}.tar.gz")
-sha256sums=('ff1fe92bdbcd2eeee8774504944dc84e55e14c13b47fa25e4da3fdc6f1fa23ba')
+source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${_tagname}/VisionMPV-Linux-${CARCH}-v${_tagname}.tar.gz"
+        "${pkgname}.install")
+sha256sums=('ff1fe92bdbcd2eeee8774504944dc84e55e14c13b47fa25e4da3fdc6f1fa23ba'
+            '9ba579bf91e450dff773dcd141ddc6a45fd0baf0cdf373a0288884d0f4044840')
 noextract=("${pkgname}-${_tagname}.tar.gz")
 
 prepare() {
@@ -46,9 +48,7 @@ package() {
         "${pkgdir}/usr/share/icons/hicolor/512x512/apps" \
         "${pkgdir}/usr/share/licenses/${pkgname}" \
         "${pkgdir}/usr/share/doc/${pkgname}" \
-        "${pkgdir}/usr/lib/systemd/system" \
-        "${pkgdir}/usr/lib/sysusers.d" \
-        "${pkgdir}/etc/visionmpv"
+        "${pkgdir}/usr/lib/systemd/user"
 
     cp -a "${_srcdir}"/. "${_appdir}/"
 
@@ -70,7 +70,9 @@ set -euo pipefail
 APP_DIR=/opt/${pkgname%-bin}
 export VISION_MPV_BIN="\${VISION_MPV_BIN:-/usr/bin/mpv}"
 export MPV_HOME="\${MPV_HOME:-\${APP_DIR}/portable_config}"
-export VISION_CONFIG_DIR="\${VISION_CONFIG_DIR:-\${APP_DIR}/portable_config}"
+# Must be user-writable: vision-desktop writes vision.db and endpoint tokens here.
+export VISION_CONFIG_DIR="\${VISION_CONFIG_DIR:-\${XDG_STATE_HOME:-\$HOME/.local/state}/${pkgname%-bin}}"
+mkdir -p "\${VISION_CONFIG_DIR}"
 export PATH="\${APP_DIR}:\$PATH"
 exec "\${APP_DIR}/vision-desktop" "\$@"
 EOF
@@ -117,24 +119,22 @@ Name[zh_CN]=直接启动 mpv 内核
 Exec=/usr/bin/vision-mpv %U
 EOF
 
-    # System user for the headless server.
-    install -vDm644 /dev/stdin "${pkgdir}/usr/lib/sysusers.d/${pkgname%-bin}.conf" <<EOF
-u ${pkgname%-bin} - "VisionMPV media server" /var/lib/${pkgname%-bin} /usr/bin/nologin
-EOF
-
-    # Environment file for the service (backup so user can override).
-    install -vDm600 /dev/stdin "${pkgdir}/etc/visionmpv/visionmpv.env" <<EOF
-# VisionMPV server environment. See vision-server --help for more options.
+    # User service: same data dir as desktop mode (~/.local/state/visionmpv),
+    # no dedicated system user. Optional per-user config:
+    #   ~/.config/visionmpv/visionmpv.env
+    install -vDm644 /dev/stdin "${pkgdir}/usr/share/doc/${pkgname}/visionmpv.env.example" <<EOF
+# Copy to ~/.config/visionmpv/visionmpv.env and edit as needed.
+# See vision-server --help for all options.
 VISION_ADDR=127.0.0.1:17889
-VISION_CONFIG_DIR=/var/lib/${pkgname%-bin}
-VISION_DATA_ROOT=/var/lib/${pkgname%-bin}
+# VISION_CONFIG_DIR=\${XDG_STATE_HOME:-\$HOME/.local/state}/visionmpv
+# VISION_DATA_ROOT=\${XDG_STATE_HOME:-\$HOME/.local/state}/visionmpv
 VISION_MPV_BIN=/usr/bin/mpv
 # VISION_API_TOKEN=change-me
 # VISION_ALLOWED_HOSTS=example.com,localhost
 # VISION_PUBLIC_BASE_URL=http://192.168.1.50:17889
 EOF
 
-    install -vDm644 /dev/stdin "${pkgdir}/usr/lib/systemd/system/${pkgname%-bin}.service" <<EOF
+    install -vDm644 /dev/stdin "${pkgdir}/usr/lib/systemd/user/${pkgname%-bin}.service" <<EOF
 [Unit]
 Description=VisionMPV media server (Web / WebDAV / remote control)
 Documentation=${url}
@@ -142,28 +142,17 @@ After=network.target
 
 [Service]
 Type=simple
-User=${pkgname%-bin}
-Group=${pkgname%-bin}
-EnvironmentFile=/etc/visionmpv/visionmpv.env
-StateDirectory=${pkgname%-bin}
-StateDirectoryMode=0700
-WorkingDirectory=/var/lib/${pkgname%-bin}
+Environment=VISION_MPV_BIN=/usr/bin/mpv
+Environment=VISION_CONFIG_DIR=%h/.local/state/visionmpv
+Environment=VISION_DATA_ROOT=%h/.local/state/visionmpv
+Environment=VISION_ADDR=127.0.0.1:17889
+EnvironmentFile=-%E/visionmpv/visionmpv.env
 ExecStart=/opt/${pkgname%-bin}/vision-server
 Restart=on-failure
 RestartSec=5
 
-NoNewPrivileges=true
-PrivateTmp=true
-ProtectSystem=strict
-ProtectHome=true
-ProtectKernelTunables=true
-ProtectKernelModules=true
-ProtectControlGroups=true
-RestrictSUIDSGID=true
-ReadWritePaths=/var/lib/${pkgname%-bin}
-
 [Install]
-WantedBy=multi-user.target
+WantedBy=default.target
 EOF
 
     install -vDm644 "${_srcdir}/README-Linux.txt" -t "${pkgdir}/usr/share/doc/${pkgname}/"

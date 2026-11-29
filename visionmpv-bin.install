@@ -1,0 +1,83 @@
+post_install() {
+    cat <<'EOF'
+
+============================================================
+  VisionMPV / 视界 MPV 使用说明 (zh_CN)
+============================================================
+
+1) 数据目录 / Data directory
+   桌面模式与后台服务共用同一个用户数据目录:
+     ${XDG_STATE_HOME:-$HOME/.local/state}/visionmpv
+   默认即 ~/.local/state/visionmpv，内含 vision.db、
+   vision-*.json 与 cache/ 下的 endpoint/token 文件。
+   媒体库、收藏和设置在这里统一保存。
+
+2) 桌面图形模式 / Desktop mode
+   从应用菜单启动 "VisionMPV"，或运行:
+     visionmpv
+   桌面端会启动自己的内嵌后端。直接播放单个视频:
+     vision-mpv /path/to/video.mkv
+   注意: "Vision Center" 链接使用随机端口，请在应用
+   内嵌窗口中打开，不要用外部浏览器手动访问。
+
+3) 后台服务模式 / Headless server mode (user systemd)
+   默认监听 127.0.0.1:17889，以当前用户运行:
+     systemctl --user enable --now visionmpv.service
+   如需退出登录后继续运行，先启用 linger:
+     loginctl enable-linger "$USER"
+
+   可选配置文件: ~/.config/visionmpv/visionmpv.env
+   示例见: /usr/share/doc/visionmpv-bin/visionmpv.env.example
+   如需局域网访问，在配置文件中写入:
+     VISION_ADDR=0.0.0.0:17889
+     VISION_API_TOKEN=<请设置强随机令牌>
+     VISION_ALLOWED_HOSTS=your.domain.example
+   然后: systemctl --user restart visionmpv.service
+   手机遥控: http://<主机IP>:17889/remote
+   WebDAV:   http://<主机IP>:17889/dav/
+
+   安全提示: 不要在公网暴露 17889 端口，除非已设置
+   VISION_API_TOKEN 并通过 HTTPS 反向代理访问。
+
+   注意: 桌面端与后台服务同时运行时，两者都会写
+   endpoint 文件，最后启动的一方会成为默认后端。
+
+4) 关于 mpv / About mpv
+   本包使用系统 mpv (Arch 官方源)。内置 mpv 的 3D MVC /
+   edge264mvc / --vision-stereo3d-out 定制功能不可用。
+
+============================================================
+  Quick start (en_US)
+============================================================
+
+1) Data directory: desktop mode and the user service share
+   ${XDG_STATE_HOME:-$HOME/.local/state}/visionmpv
+   (default ~/.local/state/visionmpv). Library, favourites and
+   settings are stored there in one place.
+
+2) Desktop: launch "VisionMPV" from your menu, or run `visionmpv`.
+   It starts its own embedded backend. Use `vision-mpv FILE` to
+   play a file directly with the system mpv. Open the "Vision
+   Center" link inside the app window; it uses a random port and
+   cannot be opened directly in an external browser.
+
+3) Headless server: `systemctl --user enable --now visionmpv.service`
+   binds 127.0.0.1:17889 by default. Run
+   `loginctl enable-linger "$USER"` to keep it running after logout.
+   Optional config: ~/.config/visionmpv/visionmpv.env
+   (see /usr/share/doc/visionmpv-bin/visionmpv.env.example).
+   For LAN access set VISION_ADDR=0.0.0.0:17889 and a strong
+   VISION_API_TOKEN, then `systemctl --user restart visionmpv.service`.
+   Remote: http://<HOST>:17889/remote  WebDAV: http://<HOST>:17889/dav/
+
+   Do not expose port 17889 to the Internet without a token and
+   an HTTPS reverse proxy. If desktop and service run at the same
+   time, the last one started becomes the default backend.
+
+4) This package uses the system mpv; bundled 3D MVC features are absent.
+EOF
+}
+
+post_upgrade() {
+    post_install
+}
