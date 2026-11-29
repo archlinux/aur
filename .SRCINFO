@@ -1,0 +1,15 @@
+pkgbase = switchtop
+	pkgdesc = top-like per-port bandwidth monitor for SNMP-enabled switches
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/oso/switchtop
+	arch = any
+	license = GPL-2.0-or-later
+	depends = python
+	depends = net-snmp
+	depends = iputils
+	optdepends = avahi: mDNS discovery of switches
+	source = https://github.com/oso/switchtop/releases/download/v1.0.0/switchtop-1.0.0.tar.gz
+	sha256sums = 895c260f0beb7de3a6e7a217b9e1cb6b25046dfbc71171c06df372831a8cdeed
+
+pkgname = switchtop
