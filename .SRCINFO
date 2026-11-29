@@ -1,6 +1,6 @@
 pkgbase = biglybt
 	pkgdesc = Feature-filled Bittorrent client based on the Azureus project
-	pkgver = 4.1.0.0
+	pkgver = 4.2.0.0
 	pkgrel = 1
 	url = https://www.biglybt.com/
 	install = biglybt.install
@@ -15,7 +15,7 @@ pkgbase = biglybt
 	optdepends = libappindicator-gtk3
 	optdepends = ttf-dejavu
 	options = !strip
-	source = GitHub_BiglyBT_Installer_4.1.0.0.sh::https://github.com/BiglySoftware/BiglyBT/releases/download/v4.1.0.0/GitHub_BiglyBT_Installer.sh
-	sha256sums = d644108d0f5014e11f90527a9091f5c65b4da0838d89a2249626b3c0bf7ee185
+	source = GitHub_BiglyBT_Installer_4.2.0.0.sh::https://github.com/BiglySoftware/BiglyBT/releases/download/v4.2.0.0/GitHub_BiglyBT_Installer.sh
+	sha256sums = 1bb9e59a557895a6d9b2ea63960c53ad4a2a657f613ccf990ee7d08641c845a0
 
 pkgname = biglybt
