@@ -1,7 +1,7 @@
 # Maintainer: Max Shaughnessy <max@mshaugh.com>
 
 pkgname=dnscontrol-bin
-pkgver=5.10.0
+pkgver=5.11.0
 pkgrel=1
 pkgdesc="Synchronize your DNS to multiple providers from a simple DSL (binary release)"
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('MIT')
 provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}")
 source=("https://github.com/StackExchange/dnscontrol/releases/download/v${pkgver}/dnscontrol_${pkgver}_linux_amd64.tar.gz")
-sha256sums=('fbf4ef901f41abbe44b3e5ef6d0fe19541d3d841a09db19fb8f08bd7b6fee4c9')
+sha256sums=('4e70606466e0cf16249aa5f55cd800b33a9b20cf36aa386aab256106a6c69e9b')
 
 build() {
 	./dnscontrol shell-completion zsh > completions.zsh
