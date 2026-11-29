@@ -1,6 +1,6 @@
 pkgbase = python-orbax-checkpoint
 	pkgdesc = Common utility libraries for JAX users (checkpoint).
-	pkgver = 0.12.10
+	pkgver = 0.12.11
 	pkgrel = 1
 	url = https://github.com/google/orbax
 	arch = any
@@ -28,7 +28,7 @@ pkgbase = python-orbax-checkpoint
 	optdepends = python-prometheus-client: Expose telemetry to Prometheus
 	conflicts = python-orbax
 	replaces = python-orbax
-	source = orbax-checkpoint-0.12.10.tar.gz::https://github.com/google/orbax/archive/refs/tags/v0.12.10.tar.gz
+	source = orbax-checkpoint-0.12.11.tar.gz::https://github.com/google/orbax/archive/refs/tags/v0.12.11.tar.gz
 	source = python-orbax-checkpoint.diff
 	sha256sums = d4f6c60ff7046f8706b02189a97e62b6567562e497a05060cb01b7575ccffda9
 	sha256sums = SKIP
