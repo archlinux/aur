@@ -1,7 +1,7 @@
 pkgbase = meo-icon-studio
 	pkgdesc = MeoArch per-application icon renderer and reviewed identity source sheet
 	pkgver = 0.1.0
-	pkgrel = 2
+	pkgrel = 4
 	url = https://github.com/QwQdoge/meo-kde
 	install = meo-icon-studio.install
 	arch = any

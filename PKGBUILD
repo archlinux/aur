@@ -2,7 +2,7 @@
 _srcdir=meo-kde-3663bfdbc62c041727b9379ba5a34829a1763328
 pkgname=meo-icon-studio
 pkgver=0.1.0
-pkgrel=2
+pkgrel=4
 pkgdesc="MeoArch per-application icon renderer and reviewed identity source sheet"
 arch=('any')
 url='https://github.com/QwQdoge/meo-kde'
