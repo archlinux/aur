@@ -1,6 +1,6 @@
 pkgbase = shoin
 	pkgdesc = A no-clutter terminal Markdown editor with modal editing
-	pkgver = 0.2.5
+	pkgver = 0.2.6
 	pkgrel = 1
 	url = https://github.com/nol00p/Shoin
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = shoin
 	provides = shoin
 	options = !lto
 	options = !strip
-	source = shoin-0.2.5.tgz::https://github.com/nol00p/Shoin/archive/v0.2.5.tar.gz
-	sha256sums = 86acfd2da14b2ed3bc9dd6da12e6071971ea4e583ef16f69f9c7da2d446e5533
+	source = shoin-0.2.6.tgz::https://github.com/nol00p/Shoin/archive/v0.2.6.tar.gz
+	sha256sums = db32dce2d9b0525fcd40734aa157d626fcf50a3783153072903e0e2886ade568
 
 pkgname = shoin
