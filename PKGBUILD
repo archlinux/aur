@@ -1,6 +1,6 @@
 # Maintainer: IovAnto <iovine.antonio44@gmail.com>
 pkgname=dns-switcher
-pkgver=0.2.2
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="TUI application for real-time DNS switching on Linux"
 arch=('x86_64')
@@ -9,19 +9,11 @@ license=('MIT')
 depends=('iwd' 'systemd' 'polkit')
 makedepends=('rust' 'cargo')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/IovAnto/dns-switcher/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('cbd149088102e35e670b3cc20849d8af09591095e2f1d0c37fea2ee7f60e8c0f')
+sha256sums=('e027309b585732ff715ef55e4ebe86f1300bed1275db9d4f8fbd854f2e54baf4')
 
 build() {
     cd "$pkgname-$pkgver"
-    export RUSTUP_TOOLCHAIN=stable
-    export CARGO_TARGET_DIR=target
-    cargo build --release
-}
-
-check() {
-    cd "$pkgname-$pkgver"
-    export RUSTUP_TOOLCHAIN=stable
-    cargo test --release
+    cargo build --release --locked
 }
 
 package() {

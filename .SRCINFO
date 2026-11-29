@@ -1,6 +1,6 @@
 pkgbase = dns-switcher
 	pkgdesc = TUI application for real-time DNS switching on Linux
-	pkgver = 0.2.2
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/IovAnto/dns-switcher
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = dns-switcher
 	depends = iwd
 	depends = systemd
 	depends = polkit
-	source = dns-switcher-0.2.2.tar.gz::https://github.com/IovAnto/dns-switcher/archive/refs/tags/v0.2.2.tar.gz
-	sha256sums = cbd149088102e35e670b3cc20849d8af09591095e2f1d0c37fea2ee7f60e8c0f
+	source = dns-switcher-0.3.0.tar.gz::https://github.com/IovAnto/dns-switcher/archive/refs/tags/v0.3.0.tar.gz
+	sha256sums = e027309b585732ff715ef55e4ebe86f1300bed1275db9d4f8fbd854f2e54baf4
 
 pkgname = dns-switcher
