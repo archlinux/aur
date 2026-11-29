@@ -16,7 +16,7 @@ sha1sums=('SKIP')
 options=(debug strip)
 
 pkgver() {
-  cd "$srcdir/openmw"
+  cd "$srcdir/openmw-physics"
   printf '0.51.0.r%s.g%s' \
     "$(git rev-list --count HEAD)" \
     "$(git rev-parse --short HEAD)"
@@ -26,7 +26,7 @@ build() {
 
   cmake \
         -B _build \
-        -S "${srcdir}/${pkgname%-git}"  \
+        -S "${srcdir}/openmw-physics"  \
         -D CMAKE_INSTALL_PREFIX=/usr \
         -D CMAKE_BUILD_TYPE=RelWithDebInfo \
         -D OPENMW_USE_SYSTEM_RECASTNAVIGATION=ON \
@@ -38,7 +38,7 @@ build() {
 
 package() {
   make DESTDIR="$pkgdir" -C _build install
-  install -Dm 644 "${pkgname%-git}/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
+  install -Dm 644 "openmw-physics/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }
 
 # vim:set ts=2 sw=2 et:
