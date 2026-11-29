@@ -2,7 +2,7 @@
 
 _pkgname=mate-control-center
 pkgname=${_pkgname}-git
-pkgver=1.29.1.r20.g67791226
+pkgver=1.29.1.r35.ge421f257
 pkgrel=1
 pkgdesc="The Control Center for MATE"
 arch=(x86_64)
@@ -20,7 +20,7 @@ depends=(
   glibc
   gnome-themes-extra
   gtk3
-#  gtk-layer-shell
+  gtk-layer-shell
   hicolor-icon-theme
   libappindicator
   libcanberra
@@ -34,20 +34,20 @@ depends=(
   libxml2
   libxss
   'marco>=1.29.0'
-  mate-desktop
+  'mate-desktop>=1.29.3' #for mate-wayland-protocols
   mate-menus
   mate-panel
   mate-settings-daemon
   pango
   polkit
   udisks2
-#  wayland
+  wayland
 )
 makedepends=(
   git
   glib2-devel
   mate-common
-#  wayland-protocols
+  wayland-protocols
   yelp-tools
 )
 groups=('mate-git')
@@ -68,7 +68,7 @@ pkgver() {
 
 build() {
   local meson_options=(
-    -D wayland=disabled # seems like this doesn't build yet for missing mate-wayland-protocols
+    -D wayland=enabled
     -D accountsservice=enabled
     -D libappindicator=enabled
   )

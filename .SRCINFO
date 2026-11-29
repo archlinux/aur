@@ -1,6 +1,6 @@
 pkgbase = mate-control-center-git
 	pkgdesc = The Control Center for MATE
-	pkgver = 1.29.1.r20.g67791226
+	pkgver = 1.29.1.r35.ge421f257
 	pkgrel = 1
 	url = https://github.com/mate-desktop/mate-control-center
 	arch = x86_64
@@ -9,6 +9,7 @@ pkgbase = mate-control-center-git
 	makedepends = git
 	makedepends = glib2-devel
 	makedepends = mate-common
+	makedepends = wayland-protocols
 	makedepends = yelp-tools
 	depends = accountsservice
 	depends = at-spi2-core
@@ -21,6 +22,7 @@ pkgbase = mate-control-center-git
 	depends = glibc
 	depends = gnome-themes-extra
 	depends = gtk3
+	depends = gtk-layer-shell
 	depends = hicolor-icon-theme
 	depends = libappindicator
 	depends = libcanberra
@@ -34,13 +36,14 @@ pkgbase = mate-control-center-git
 	depends = libxml2
 	depends = libxss
 	depends = marco>=1.29.0
-	depends = mate-desktop
+	depends = mate-desktop>=1.29.3
 	depends = mate-menus
 	depends = mate-panel
 	depends = mate-settings-daemon
 	depends = pango
 	depends = polkit
 	depends = udisks2
+	depends = wayland
 	provides = mate-control-center=1.29.1
 	conflicts = mate-control-center
 	source = git+https://github.com/mate-desktop/mate-control-center.git
