@@ -1,6 +1,6 @@
 pkgbase = avernella-bin
 	pkgdesc = Native Linux client for LINE, packaged from the Avernella Ubuntu release
-	pkgver = 0.1+git94.a2deebe
+	pkgver = 0.1+git95.9480c41
 	pkgrel = 1
 	url = https://github.com/novesce/avernella
 	arch = x86_64
@@ -29,12 +29,12 @@ pkgbase = avernella-bin
 	optdepends = vulkan-icd-loader: native GPU rendering with a Vulkan driver
 	optdepends = xdg-desktop-portal: file chooser, screenshots and screen sharing
 	optdepends = zbar: scanning QR images
-	provides = avernella=0.1+git94.a2deebe
+	provides = avernella=0.1+git95.9480c41
 	conflicts = avernella
-	noextract = avernella_0.1+git94.a2deebe_amd64.deb
+	noextract = avernella_0.1+git95.9480c41_amd64.deb
 	options = !strip
 	options = !debug
-	source = https://github.com/novesce/avernella-packaging/releases/download/avernella-a2deebe25371970d7755abab8ce9b0242844762b/avernella_0.1+git94.a2deebe_amd64.deb
-	sha256sums = 670c4173462bf063f7bf96494ec6c9baccec0869f88bf0a591e3dcb932a14ae3
+	source = https://github.com/novesce/avernella-packaging/releases/download/avernella-9480c41f070ac3c9e58b251092647f5e2e5b22d3/avernella_0.1+git95.9480c41_amd64.deb
+	sha256sums = c72dabd7f5dbcaaedf17a1c091d17f138264e3f0325a97fd5671e68919fbafef
 
 pkgname = avernella-bin
