@@ -1,0 +1,8 @@
+pkg/
+src/
+*.deb
+*.pkg.tar.zst
+*.pkg.tar.xz
+data.tar.*
+control.tar.*
+debian-binary
