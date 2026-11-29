@@ -33,12 +33,12 @@ pkgbase = oh-my-pi
 	source = skip-native-embed-for-aur.patch
 	source = system-grammars-for-aur.patch
 	source = stable-rust-const.patch
-	source = relative-json-assets.patch
+	source = relative-bundle-labels.patch
 	sha256sums = df66fbd9b4dbabf65279afc69bf90e1c1f80b5be07da9ee67473b76a2a28de94
 	sha256sums = 33718946cc77d4032911d4efe03a66dbcbfbd2bb16c3da06aaeadcc637c32216
 	sha256sums = 0f4c3a662fac5dc6420d260c7439ab0399061a1501dbbc1692e8fdf3e8db1785
 	sha256sums = 64e7ad5941b4578c59529ba30ffc8b18a5e2c21c333c52007aa20060096127b8
 	sha256sums = 687a39858c877258bc7d3fd96853646df4835ac8896bf6f86b745bcc47fdf3ba
-	sha256sums = aa9a59cc6d6edce378a79e6c1b9194f49318d8ee777c6f58caf92faac67cbdaf
+	sha256sums = ecd9d6ffeb5f0b40608922b0a69571d655233bca1f7587787aa6686d602ad0eb
 
 pkgname = oh-my-pi
