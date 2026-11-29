@@ -2,7 +2,7 @@
 
 pkgname=caveman-bin
 _pkgname=caveman
-pkgver=4.2.0
+pkgver=5.0.0
 # Companion binary release the CLI pins (BINARY_RELEASE in the npm tarball).
 # Usually equals pkgver; when upstream diverges, prepare() fails: set it literally.
 _binver=$pkgver
@@ -45,27 +45,27 @@ source_aarch64=("caveman-proxy-$_binver-aarch64::$_rel/caveman-proxy_linux_arm64
     "caveman-shrink-$_binver-aarch64::$_rel/caveman-shrink_linux_arm64"
     "caveman-blocks-$_binver-aarch64::$_rel/caveman-blocks_linux_arm64")
 # Release binaries/notices: from upstream's signed checksums.txt (bin-v$_binver).
-sha256sums=('010938f5f2b369360e248aabd62089e9a894a88d005ace29b24a82da9bbcc4cc'
-            '7a4a6d86714171105fa5509030c2085494aea368d59a1a527c7f994b3f129a06'
+sha256sums=('cc4c67781ce3586d78eb920ff68d7a644f4e42f904e2657e6532cabad5e098af'
+            'b87bf3736b79cdbe001c5aba83227a6320f18e3a3906329e0e1dd981402a2026'
             'ac8b226fb6e5d7ca20804794bf3da9c5bad3030191c312a89d6c55c0c14e104f'
             'bb4dec62bfc539d7f7edf66d4fac1edfb84eeb705733f8f63611e0aa87171378'
             'f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af'
             '5c537d6853e005298a285d508cff9ac7192cea23576c840d485b2b586a7ff177'
             'f33fe8679d5b2abecc4f1313ce6c6bfa58262964de5f7bca146596a7318047af'
             '1e74cb82bf476843e97c2596297b04219b1a7e51f7238944a8c031cb9401fa87')
-sha256sums_x86_64=('15674af7d23e53a2caa994dfe02108b8cde81f901035b450f713bb7c5c1a6d9f'
-                   '8844668345b094ff46ee6037ab2e8453dfc97b979f3e9c3a9b520c509bdef860'
-                   '2579992faa94f2c68f91a5b544ad99faa77d87b1ca87b3e6bc634caa21fb8d73'
-                   '3c5eaf897fa01d35d54d56175cc1bebe817814571f6d3caeec796db10f37c607'
-                   '42a7782779b33bf05eb0be8c9389c4d507f349ae6d6ed4b63b0eed8016723d20'
-                   '84ab4f69a1a5a8a86af0d49eefda90e07ae8a425c16e11e88aafc01360dc9af5'
+sha256sums_x86_64=('85df8d2c71026675233671d153a7cf6ea08e1aa7bc3659664f9d5702039c773f'
+                   'f994e12024f83c8be1646748f8f5e545eb38c710c3b7b282f6bc9bc787c0f94b'
+                   '0e9e0d07c0c876e1f5137df1b24e07dc82e8dac06f87c6d4594d6927de0b6314'
+                   'e0c6c75e718c406ff2fe0b9b5bc35440d9ef251e351e50a6c9839d4a085312fd'
+                   '74bb7afa9e56b7b4045c687c275b1285bb7e42cbfd5797e6330364fc8853ef15'
+                   '8fffae0c75806c23b4201e4a8959d14b64a6a7bf4fe9c2817a64b550fb06f579'
                    'edb917309d776e5b12aa009334049da1ca8ea4de33679490df284e6f7682a006')
-sha256sums_aarch64=('3124ef687136fdac8f622b1862cdc553e60f423cb6db51ca2f2655086c491c15'
-                    '2e1617562020863e8e77e0cbea85793d9d3827d74747526b1a076d6bfa1db849'
-                    'ac16e252c31b91224173ea57992fc8fc4fa1e4ab5cacc66727f423a8c069dafe'
-                    '677b9211fe93c92edb17a7efe3800cc6a47c720bb3ed77835a8e94a0d840e9a9'
-                    'be87b21c3a4750da5b6c69006af4b66efa6ee12d17eca89abc22756abdbda25c'
-                    '5795ca8dddbd35330b0bd66a75ba5692a22338d64841a719ce2bd5abd457d8c2'
+sha256sums_aarch64=('9f08041ada8640ba8bafacc9bbbf347c05789dce4b373e4a29618f83675d78e6'
+                    'accaa7c73fc20ba66af4035526452a142c8af234fb6ecf1110901300b31b38bb'
+                    'df95c986f355ad270e69754aa6fa8c7ebe763c1d256c7f390084ecbffadac460'
+                    '5ef884ee887ba4f220d5211acb59bef8b06ade0c1721748acc348de8db44953e'
+                    'b351bcd6dcc5f8575fd87a34228e0798cb62eb4976e71ae970d0f124881a7f39'
+                    '2e60c257c2f3c887467bb42c3152be38b96d71df65f0f77e6ef8b6cf4a39380d'
                     '33b38b27e326fcee794c2dbba14883cd081e6e08c2dfd6ac9e0b491f7f4d292f')
 
 prepare() {
