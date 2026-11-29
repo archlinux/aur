@@ -3,8 +3,8 @@
 
 pkgname=android-apktool
 pkgver=3.0.3
-pkgrel=1
-_jdkver=26
+pkgrel=2
+_jdkver=25
 pkgdesc="A tool for reengineering Android apk files"
 arch=("any")
 url="https://github.com/iBotPeaches/Apktool"
