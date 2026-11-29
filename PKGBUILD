@@ -1,7 +1,7 @@
 # Maintainer: hup2c <huping@cmict.chinamobile.com>
 
 pkgname=motty-bin
-pkgver=0.4.42
+pkgver=0.4.43
 pkgrel=1
 pkgdesc='SSH, SFTP, port forwarding, VNC/RDP and AI assistant in one native window'
 arch=('x86_64' 'aarch64')
@@ -35,8 +35,8 @@ source=('LICENSE')
 source_x86_64=("${_upstream}-${pkgver}-linux-amd64.tar.gz::${_release}/${_upstream}-${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("${_upstream}-${pkgver}-linux-arm64.tar.gz::${_release}/${_upstream}-${pkgver}-linux-arm64.tar.gz")
 sha256sums=('cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30')
-sha256sums_x86_64=('0433661e5ec2944e09217399cc07d9edecd3c7406b6407d155807cbf260ee98a')
-sha256sums_aarch64=('21e90d3b59233e888815b6fb3d1e421332d378b3e906f5943f877087f93411cd')
+sha256sums_x86_64=('6abf2935bba8f784179d1b557d189d2affa48ed806ceff7a07bd1783d8000d4d')
+sha256sums_aarch64=('c66ca1711ab2f127e0720e845782995f9022e56b1ff3c2ba5006b33dbb9e1429')
 
 package() {
   if [[ $CARCH == 'x86_64' ]]; then
