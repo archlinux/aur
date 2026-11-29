@@ -1,0 +1,26 @@
+version = 1
+
+[[annotations]]
+path = [
+    "*.desktop",
+    "*.hook",
+    "*.install",
+    "*.logrotate",
+    "*.pam",
+    "*.service",
+    "*.socket",
+    "*.sysusers",
+    "*.timer",
+    "*.tmpfiles",
+    "*sysusers.conf",
+    "*tmpfiles.conf",
+    ".SRCINFO",
+    ".gitignore",
+    ".nvchecker.toml",
+    "PKGBUILD",
+    "README.md",
+    "keys/**",
+    "license-unknown.txt",
+]
+SPDX-FileCopyrightText = "Arch Linux contributors"
+SPDX-License-Identifier = "0BSD"
