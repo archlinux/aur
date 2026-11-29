@@ -4,7 +4,7 @@
 # shellcheck shell=bash disable=SC2034,SC2154,SC2164
 
 pkgname=hornero-config
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="HorneroOS curated desktop defaults: Hornero Signal themes, compositor, terminal, GTK/Qt, fonts, XDG handlers"
 arch=('any')
@@ -17,14 +17,13 @@ license=('MIT' 'CC-BY-2.0' 'LicenseRef-owner-curated-unverified')
 # theme format from the schema-v2 roles at apply time (stdlib only).
 # ttf-ibm-plex: RFC 0001 §3.3 families (IBM Plex Sans / Mono / Sans Condensed)
 # named by GTK, Qt, Kitty, fontconfig and hyprlock defaults.
-# polkit-gnome: both compositor configs autostart its authentication agent
-# (Hyprland autostart.lua, Niri spawn-at-startup); without it no agent is
-# registered and every pkexec flow fails with "No session for cookie"
-# (hornero#366). Hard dependency so existing installs gain the agent on the
-# next hornero-config update, not only fresh installs via the catalogue.
-depends=('bash' 'git' 'polkit-gnome' 'python' 'ttf-ibm-plex')
+# polkit-gnome: optional fallback Polkit authentication agent launched by
+# hornero-polkit-fallback only when Hornero Shell (Quickshell.Services.Polkit)
+# is not running after startup grace period (hornero#366).
+depends=('bash' 'git' 'python' 'ttf-ibm-plex')
 makedepends=('librsvg')
 optdepends=(
+  'polkit-gnome: fallback Polkit authentication agent when Hornero Shell is not running'
   'hyprland: compositor defaults under /etc/xdg/hypr'
   'xdg-desktop-portal-hyprland: portal backend for Hyprland sessions'
   'niri: compositor defaults in /etc/niri (fallback) and ~/.config/niri'
@@ -42,7 +41,6 @@ optdepends=(
   'btop: monitor defaults under /etc/xdg/btop'
   'cava: visualizer defaults under /etc/xdg/cava'
   'thunar: file manager defaults under /etc/xdg/Thunar'
-  'copyq: clipboard defaults under /etc/xdg/copyq'
   'handlr: default-application handler under /etc/xdg/handlr'
   'qt6ct: Qt6 platform-theme defaults under /etc/xdg/qt6ct'
   'qt5ct: Qt5 platform-theme defaults under /etc/xdg/qt5ct'
@@ -67,7 +65,7 @@ optdepends=(
 # AUR chroot builds identical to local packaging/ builds.
 install=hornero-config.install
 backup=('etc/wireplumber/wireplumber.conf.d/51-hornero-bluetooth.conf')
-source=("config::git+https://github.com/HorneroOS/config.git#commit=308cea89817d59989c095e126d857a19d31d39aa")
+source=("config::git+https://github.com/HorneroOS/config.git#commit=1899ea0e522eca58f1b086d6ac35dfd3a80faa27")
 sha256sums=('SKIP')
 
 # Locate the checkout root both when building from a local clone
@@ -281,6 +279,12 @@ package() {
   mkdir -p "$pkgdir/usr/share/hornero/lib"
   cp -a "$stage/.local/lib/hornero" "$pkgdir/usr/share/hornero/lib/hornero"
   cp -aL "$stage/.local/bin"/hornero-* "$pkgdir/usr/share/hornero/bin/"
+  # Session-invoked wrappers live in /usr/bin so compositor startup hooks and
+  # keybindings resolve them without requiring ~/.local/bin on PATH.
+  install -Dm755 "$repo_root/bin/hornero-clipboard" \
+    "$pkgdir/usr/bin/hornero-clipboard"
+  install -Dm755 "$repo_root/bin/hornero-polkit-fallback" \
+    "$pkgdir/usr/bin/hornero-polkit-fallback"
   # Hornero Apps trust policy read-only baseline + desktop launcher entries.
   install -Dm644 "$repo_root/desktop/hornero-apps/policy.json" \
     "$pkgdir/usr/share/hornero/apps/policy.json"
