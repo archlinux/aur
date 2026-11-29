@@ -6,12 +6,12 @@ url="https://github.com/doandat943/zalo-for-linux"
 license=('BSD-3-Clause')
 pkgver=26.11.10+26.3.r386.784f24f
 pkgrel=1
-epoch=2
+epoch=3
 provides=('zalo')
 conflicts=('zalo' 'zalo-for-linux-bin')
 
 depends=(
-    'electron22-bin'
+    'electron43'
     'glibc'
     'hicolor-icon-theme'
     'python'
@@ -28,8 +28,6 @@ makedepends=(
 )
 
 optdepends=(
-    'wl-clipboard: paste images from clipboard on Wayland'
-    'xclip: paste images from clipboard on X11'
     'zenity: call window when the engine is run standalone'
 )
 
@@ -42,7 +40,7 @@ source=(
 )
 sha256sums=(
     'SKIP'
-    '277f7b54fc65deb7d524537ac73a110c23aab771aabff092d19c114abd305c91'
+    'cdcd15c84d24657a9876d77bc64c89483d88a8a1815a201829ab83d92bd98631'
     '9c692898a06c7d311e1cd2cbe53a4b0a0e5b46a42c69c8320318dce12d48bb47'
 )
 
