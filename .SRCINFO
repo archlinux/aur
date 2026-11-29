@@ -1,7 +1,7 @@
 pkgbase = vala-panel-appmenu-valapanel-git
 	pkgdesc = AppMenu (Global Menu) plugin for vala-panel
 	pkgver = 26.11.1.r83.g10f8d5f
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitlab.com/vala-panel-project/vala-panel-appmenu
 	arch = i686
 	arch = x86_64
@@ -27,6 +27,6 @@ pkgname = vala-panel-appmenu-valapanel-git
 	conflicts = vala-panel-appmenu-valapanel
 
 pkgname = vala-panel-appmenu-schema-git
-	depends = glib-2.0
+	depends = glib2
 	provides = vala-panel-appmenu-schema=26.11.1.r83.g10f8d5f
 	conflicts = vala-panel-appmenu-schema

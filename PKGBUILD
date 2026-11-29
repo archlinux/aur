@@ -3,7 +3,7 @@
 _pkgbase=vala-panel-appmenu
 pkgbase=vala-panel-appmenu-valapanel-git
 pkgver=26.11.1.r83.g10f8d5f
-pkgrel=1
+pkgrel=2
 pkgdesc="AppMenu (Global Menu) plugin for vala-panel"
 url="https://gitlab.com/vala-panel-project/vala-panel-appmenu"
 arch=('i686' 'x86_64')
@@ -65,7 +65,7 @@ package_vala-panel-appmenu-valapanel-git()
 
 package_vala-panel-appmenu-schema-git()
 {
-  depends=('glib-2.0')
+  depends=('glib2')
   conflicts=('vala-panel-appmenu-schema')
   provides=("vala-panel-appmenu-schema=${pkgver}")
   DESTDIR="${pkgdir}" meson install -C build
