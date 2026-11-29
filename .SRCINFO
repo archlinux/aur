@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-sr
 	pkgdesc = Serbian language pack for Firefox Nightly
-	pkgver = 163.0a1.20261128.083209
+	pkgver = 163.0a1.20261129.091950
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-sr
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-sr-163.0a1.20261128.083209.xpi
-	source = firefox-nightly-i18n-sr-163.0a1.20261128.083209.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-163.0a1.sr.langpack.xpi
-	sha256sums = b7db01acc5ed132a9bd3936e8629c3adcccb82d8ca6bc60c988459ebccf549ee
+	noextract = firefox-nightly-i18n-sr-163.0a1.20261129.091950.xpi
+	source = firefox-nightly-i18n-sr-163.0a1.20261129.091950.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-163.0a1.sr.langpack.xpi
+	sha256sums = 78cfdb4b646cb66ea4e09559ebf30608e27587ba1d90381d66d38680fc917291
 
 pkgname = firefox-nightly-i18n-sr
