@@ -4,7 +4,7 @@ _dotnet_ver=10.0
 _reponame=SyncClipboard
 _pkgname="${_reponame,,}"
 pkgname="${_pkgname}-desktop"
-pkgver=3.3.4
+pkgver=3.3.5
 pkgrel=1
 pkgdesc="Cross-Platform Cipboard Syncing Solution (Desktop)"
 arch=("x86_64" "aarch64")
@@ -14,7 +14,7 @@ depends=("aspnet-runtime-${_dotnet_ver}")
 makedepends=("aspnet-targeting-pack" "dotnet-sdk-${_dotnet_ver}" "librsvg")
 source=("${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         "${_pkgname}.desktop")
-sha256sums=('e9a4f7c814d87ecb998751342dc58feb10363b0b536d1fdc9dd04a1116824ff2'
+sha256sums=('172202743771deb44eab2890218869dcb9f7bbdd1583ff8b36d26da6a8b0a95e'
             '77a340cd087cbfd79fdbbb1d53a33288884c21cd0945b6ea4abfd0c6a298fc75')
 case $CARCH in
     x86_64)  _dotnet_cpu=x64;;
@@ -56,7 +56,7 @@ package() {
     install -Dm644 icon.svg                "${pkgdir}/usr/share/icons/hicolor/symbolic/apps/${_pkgname}.svg"
     install -Dm644 icon.svg                "${pkgdir}/usr/share/icons/hicolor/scalable/apps/${_pkgname}.svg"
     install -Dm644 LICENSE                 "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
-    install -Dm644 *.md docs/*.md       -t "${pkgdir}/usr/share/doc/${pkgname}"
+    install -Dm644 *.md                -t "${pkgdir}/usr/share/doc/${pkgname}"
     install -dm755 "${pkgdir}/usr/bin"     "${pkgdir}/usr/lib/${_pkgname}"
     cp -r --preserve=mode "builddir"       "${pkgdir}/usr/lib/${_pkgname}/desktop"
     ln -sf "${_binary}"                    "${pkgdir}/usr/bin/${pkgname}"
