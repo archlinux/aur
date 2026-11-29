@@ -1,17 +1,21 @@
 pkgbase = python-jsonrpcserver
 	pkgdesc = Process JSON-RPC requests in Python.
-	pkgver = 5.0.9
+	pkgver = 5.2.0
 	pkgrel = 1
 	url = https://github.com/bcb/jsonrpcserver
 	arch = any
 	license = MIT
+	checkdepends = python-pytest-asyncio
+	checkdepends = python-pytest
 	makedepends = python-setuptools
-	makedepends = python-nose
+	makedepends = python-flit-core
+	makedepends = python-build
+	makedepends = python-installer
 	depends = python
 	depends = python-jsonschema
 	depends = python-oslash
 	options = !emptydirs
-	source = python-jsonrpcserver-5.0.9.tar.gz::https://files.pythonhosted.org/packages/source/j/jsonrpcserver/jsonrpcserver-5.0.9.tar.gz
-	sha256sums = a71fb2cfa18541c80935f60987f92755d94d74141248c7438847b96eee5c4482
+	source = python-jsonrpcserver-5.2.0.tar.gz::https://files.pythonhosted.org/packages/source/j/jsonrpcserver/jsonrpcserver-5.2.0.tar.gz
+	sha256sums = e85c9147d30198cdaf10801b3e8974f7aa9341ada7865180b0047d0555dc9019
 
 pkgname = python-jsonrpcserver
