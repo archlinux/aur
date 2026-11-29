@@ -1,15 +1,15 @@
 pkgbase = circleci-cli-bin
 	pkgdesc = CircleCI's new command-line application.
-	pkgver = 1.18.0
+	pkgver = 1.20.0
 	pkgrel = 1
 	url = https://github.com/CircleCI-Public/circleci-cli
 	arch = x86_64
 	license = MIT
 	provides = circleci-cli
 	conflicts = circleci-cli
-	source = circleci-cli-1.18.0.tar.gz::https://github.com/CircleCI-Public/circleci-cli/releases/download/v1.18.0/circleci-cli_1.18.0_linux_amd64.tar.gz
-	source = LICENSE::https://raw.githubusercontent.com/CircleCI-Public/circleci-cli/refs/tags/v1.18.0/LICENSE
-	sha256sums = 74880b19c86bc8d7eea23dcc0816cc2d7e318f33173724db0060f988ad967c8e
+	source = circleci-cli-1.20.0.tar.gz::https://github.com/CircleCI-Public/circleci-cli/releases/download/v1.20.0/circleci-cli_1.20.0_linux_amd64.tar.gz
+	source = LICENSE::https://raw.githubusercontent.com/CircleCI-Public/circleci-cli/refs/tags/v1.20.0/LICENSE
+	sha256sums = 1080fb8bc7766fe0b03398cfc00446a4c19ff2cfaef604bd5c84a819bf8947e6
 	sha256sums = SKIP
 
 pkgname = circleci-cli-bin
