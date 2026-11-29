@@ -1,6 +1,6 @@
 pkgbase = openxlr
 	pkgdesc = A Wave Link replacement for Linux: a PipeWire mixer with effects and an OpenDeck plugin for any microphone, plus full control of Elgato XLR interfaces and Wave microphones
-	pkgver = 0.9.5
+	pkgver = 0.9.6
 	pkgrel = 1
 	url = https://github.com/emaspa/openxlr
 	install = openxlr.install
@@ -45,9 +45,9 @@ pkgbase = openxlr
 	options = !debug
 	backup = etc/chromium/native-messaging-hosts/com.emaspa.openxlr.browser.json
 	backup = etc/opt/chrome/native-messaging-hosts/com.emaspa.openxlr.browser.json
-	source = openxlr-0.9.5.tar.gz::https://github.com/emaspa/openxlr/archive/refs/tags/v0.9.5.tar.gz
+	source = openxlr-0.9.6.tar.gz::https://github.com/emaspa/openxlr/archive/refs/tags/v0.9.6.tar.gz
 	source = DeepFilterNet3_onnx-0.5.6.tar.gz::https://raw.githubusercontent.com/Rikorose/DeepFilterNet/v0.5.6/models/DeepFilterNet3_onnx.tar.gz
-	sha256sums = 15ed68f99d7b3213cfffc616934111dc73482c18ba6a870d0015373bc9bfdc4d
+	sha256sums = 6f014f5081829b9b648a6aa6996e23af81bcdc07a869ef7d8e1bad5645992bce
 	sha256sums = c94d91f70911001c946e0fabb4aa9adc37045f45a03b56008cb0c8244cb63616
 
 pkgname = openxlr
