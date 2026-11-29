@@ -10,7 +10,7 @@
 # verified. pacman owns the binary, so `tephro-server admin upgrade` refuses
 # to swap it and names the package command instead.
 pkgname=tephro-server-bin
-pkgver=0.24.0
+pkgver=0.25.0
 pkgrel=1
 pkgdesc="Self-hosted group chat server: text, voice, video and screen sharing in one binary (release build)"
 arch=('x86_64' 'aarch64')
@@ -23,9 +23,9 @@ options=('!strip' '!debug')
 source=('tephro-server.service' 'tephro-server@.service' 'tephro-server.sysusers' 'tephro-server.tmpfiles')
 source_x86_64=("tephro-${pkgver}-linux-amd64::https://gitlab.com/encenillo/tephro/-/releases/server%2Fv${pkgver}/downloads/tephro-${pkgver}-linux-amd64")
 source_aarch64=("tephro-${pkgver}-linux-arm64::https://gitlab.com/encenillo/tephro/-/releases/server%2Fv${pkgver}/downloads/tephro-${pkgver}-linux-arm64")
-sha256sums=('3ebba40ea53fcb7a071c46e2f176732fcde797d596b15520ad93278438bc0c26' 'dcf28b77b8404f020330827acf5c827f610a816d3d2189d1af584b896028d045' 'cd0cfdf2590d83d352a028e6ad1bf9c7bcddfabc43bce665d74ba4b2b3dcbde7' 'd2058578c4b27880a4fd6cedfe3956e9591c7afd240e11f8c78b55b4f3ceb57e')
-sha256sums_x86_64=('9e063793b06780498bd8f497ba5028664f806bc7db60982e03883fa72aa8b555')
-sha256sums_aarch64=('97e7e8cc03a0fedb8ba62a6dae16997c3ed49468723349efd16a9e977eb88d10')
+sha256sums=('5f5120caf695c46664eb24ffbcc073e6b78c3d25f4b0fac3ecccdcc8f45a3598' '13fb93e037fae44b66400fa88f89d7a71de82436a986ba147194eb6bd64cbcea' 'cd0cfdf2590d83d352a028e6ad1bf9c7bcddfabc43bce665d74ba4b2b3dcbde7' 'd2058578c4b27880a4fd6cedfe3956e9591c7afd240e11f8c78b55b4f3ceb57e')
+sha256sums_x86_64=('ef5a41cedef5fa7a0e98401d1b80bd7b7bff26ffb1115d953fa7c9cb58c0128a')
+sha256sums_aarch64=('214e2e435380fd25d74b9dae0fb9908eb34a8aa83aa8e3dc9d7cee3eefeb137f')
 
 package() {
   local goarch=amd64

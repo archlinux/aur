@@ -30,6 +30,19 @@ User=tephro
 Group=tephro
 Environment=TEPHRO_DATA_DIR=/var/lib/tephro/default
 Environment=TEPHRO_LISTEN=0.0.0.0:443
+# The TLS key, sealed from the first start (docs/HOSTING.md, Sealing the
+# TLS key): the certificate is made as the service's user, then, as root (+),
+# its key is sealed with systemd-creds (the TPM2 and the host key, or the host
+# key alone) and opened into the RuntimeDirectory, where the server reads it
+# and removes the plain key.pem. Neither step fails the start (-). A sealed
+# key that no longer opens is the server's refusal, exit 78, with the command
+# that puts the key back from a backup, and systemd does not restart into it.
+# `tephro-server admin tls unseal` keeps the key plain.
+RuntimeDirectory=tephro/default
+RuntimeDirectoryMode=0700
+RestartPreventExitStatus=78
+ExecStartPre=-/usr/local/bin/tephro-server admin tls cert
+ExecStartPre=-+/usr/local/bin/tephro-server admin tls seal --auto
 ExecStart=/usr/local/bin/tephro-server serve
 ExecReload=/bin/kill -HUP $MAINPID
 Restart=on-failure
