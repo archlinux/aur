@@ -1,7 +1,7 @@
 # Maintainer: Wrxn <arch at rnny dot xyz>
 _pkgname=Tkmm
 pkgname=tkmm-appimage
-pkgver=2.1.4
+pkgver=2.2.3
 pkgrel=1
 pkgdesc="TotK Mod Manager, a mod manager and merger for Tears of the Kingdom"
 arch=('x86_64')
@@ -18,7 +18,7 @@ source=(
     "LICENSE-${pkgver}::${_ghraw}/v${pkgver}/License.md"
 )
 noextract=("${_appimage}")
-sha256sums=('47137ad4e0648ecb28f66125bbad1692b0cb18bfd4d239f2ba5f94f3b21b8014'
+sha256sums=('62ba44e4a8b8d2f58887dd4cf19705dde1c054fe18625e4b093be685ab048413'
             'f61e96cc0d00ece12e001f021cb5732bb9954dd8dc7c0d9c47e4ba499b18a58c')
 prepare() {
     chmod +x "${_appimage}"
