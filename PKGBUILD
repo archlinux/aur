@@ -1,31 +1,27 @@
 # Maintainer: Muflone http://www.muflone.com/contacts/english/
 # Contributor: Aelius (find me on Freenode)
+# Contributor: callmejoe mrsteve0924@verizon.net
 
 pkgname=gdevilspie
-pkgver=0.5
-pkgrel=4
-pkgdesc="An user friendly interface to devilspie window matching daemon"
+pkgver=0.6
+pkgrel=1
+pkgdesc='GTK graphical interface for the Devilspie window matching daemon'
 arch=('any')
-url="http://code.google.com/p/gdevilspie"
-license=('GPL')
-depends=('pygtk' 'devilspie' 'python2-wnck' 'python2' 'python2-xdg')
-makedepends=()
-source=("https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/${pkgname}/${pkgname}-${pkgver}.tar.bz2"
-        "xdg_basedirectory.patch")
-sha256sums=('e03ab813e56b6dc6d868db7c318d280c9864cfa6e8a4ca84a5bb5d05542f55ff'
-            'b8d287159b14a779c4fed525d010ad4a907eacd392e9409a2c199a4350342c89')
-
-prepare() {
-  cd "${pkgname}-${pkgver}"
-  patch -p1 -i "${srcdir}/xdg_basedirectory.patch"
-}
-
-build() {
-  cd "${pkgname}-${pkgver}"
-  python2 setup.py build
-}
+url="https://github.com/mrsteve0924/gdevilspie/tree/python3-gtk3"
+license=('GPL-3.0-or-later')
+depends=('python' 'python-gobject' 'gtk3' 'libwnck3' 'python-pyxdg' 'procps-ng' 'devilspie')
+source=("${pkgname}-${pkgver}.tar.gz"::"https://github.com/mrsteve0924/${pkgname}/archive/refs/tags/${pkgver}.tar.gz")
+sha256sums=('9ce3ecc4d8a9a6bc3e228e5c00858cf4be50b321b1047d97400e1df46267f240')
 
 package() {
   cd "${pkgname}-${pkgver}"
-  python2 setup.py install --optimize=1 --root "${pkgdir}"
+  local site_packages
+  site_packages=$(python -c 'import sysconfig; print(sysconfig.get_path("purelib", vars={"base": "/usr"}))')
+  install -D -m 755 gdevilspie "${pkgdir}/usr/bin/gdevilspie"
+  install -D -m 644 -t "${pkgdir}${site_packages}/gDevilspie" gDevilspie/*.py
+  python -m compileall -q -o 0 -o 1 -s "${pkgdir}" -p / "${pkgdir}${site_packages}/gDevilspie"
+  install -D -m 644 -t "${pkgdir}/usr/share/gdevilspie" gdevilspie.glade gdevilspie.png
+  install -D -m 644 "gdevilspie.desktop" "${pkgdir}/usr/share/applications/gdevilspie.desktop"
+  install -D -m 644 "gdevilspie.png" "${pkgdir}/usr/share/pixmaps/gdevilspie.png"
+  install -D -m 644 -t "${pkgdir}/usr/share/doc/gdevilspie" "README" "Changelog" "TODO"
 }
