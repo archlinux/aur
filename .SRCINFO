@@ -1,6 +1,6 @@
 pkgbase = mouseforge
 	pkgdesc = Configure any mouse on Linux: DPI, polling rate, lighting, sensitivity, button remapping, macros and per-app profiles
-	pkgver = 1.0.0
+	pkgver = 1.0.1
 	pkgrel = 1
 	url = https://github.com/StuartW-Source/mouseforge
 	install = mouseforge.install
@@ -17,11 +17,11 @@ pkgbase = mouseforge
 	depends = python-gobject
 	depends = hicolor-icon-theme
 	optdepends = libratbag: hardware settings for Logitech, ASUS ROG, Roccat, many SteelSeries and older Glorious mice
-	optdepends = openrazer-daemon: hardware settings for Razer mice
+	optdepends = openrazer-daemon: hardware settings for Razer mice (add your user to the openrazer group)
 	optdepends = rivalcfg: hardware settings for SteelSeries mice
 	optdepends = libnotify: notifications for profile switches and low battery
 	optdepends = xorg-xprop: per-app profiles on X11 desktops
-	source = mouseforge-1.0.0.tar.gz::https://github.com/StuartW-Source/mouseforge/archive/refs/tags/v1.0.0.tar.gz
-	sha256sums = 9dbda9f3470901406232fe8f218d8defa5eb52457d7573e593307a40ea146ccd
+	source = mouseforge-1.0.1.tar.gz::https://github.com/StuartW-Source/mouseforge/archive/refs/tags/v1.0.1.tar.gz
+	sha256sums = 396f8c2b2e34b7fb47d2e5501130f847bf7beaacc07b447a9a82163e3505345d
 
 pkgname = mouseforge

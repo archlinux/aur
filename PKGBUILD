@@ -1,7 +1,7 @@
 # Maintainer: StuartW-Source
 
 pkgname=mouseforge
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Configure any mouse on Linux: DPI, polling rate, lighting, sensitivity, button remapping, macros and per-app profiles"
 arch=('any')
@@ -10,13 +10,13 @@ license=('GPL-3.0-or-later')
 depends=('python' 'python-pyqt6' 'qt6-svg' 'python-evdev' 'python-gobject' 'hicolor-icon-theme')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 optdepends=('libratbag: hardware settings for Logitech, ASUS ROG, Roccat, many SteelSeries and older Glorious mice'
-            'openrazer-daemon: hardware settings for Razer mice'
+            'openrazer-daemon: hardware settings for Razer mice (add your user to the openrazer group)'
             'rivalcfg: hardware settings for SteelSeries mice'
             'libnotify: notifications for profile switches and low battery'
             'xorg-xprop: per-app profiles on X11 desktops')
 install=mouseforge.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('9dbda9f3470901406232fe8f218d8defa5eb52457d7573e593307a40ea146ccd')
+sha256sums=('396f8c2b2e34b7fb47d2e5501130f847bf7beaacc07b447a9a82163e3505345d')
 
 build() {
   cd "$pkgname-$pkgver"
