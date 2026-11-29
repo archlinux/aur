@@ -6,85 +6,105 @@
 
 # UT 辞書のプロジェクトページ: https://utuhiro78.github.io/linuxplayers/mozc-ut.html
 
-ENABLED_DICTIONARIES=(
+EXTRA_UT_DICTIONARIES=(
     'alt-cannadic'
     'edict2'
     'jawiki'
     'neologd'
-    'personal-names'
-    'place-names'
     'skk-jisyo'
-    'sudachidict'
 )
 
 pkgname=fcitx5-mozkey-ibg-ut
-pkgver=0.10.4
+pkgver=0.11.0
 pkgrel=1
 pkgdesc='Mozkey IbG Japanese input method for Fcitx 5 with UT dictionaries'
 arch=('x86_64')
 url='https://github.com/kazormia296/mozkey-ibg'
-license=('Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND CC-BY-2.5 AND CC-BY-SA-3.0 AND CC-BY-SA-4.0 AND GFDL-1.3-only AND GPL-2.0-only AND GPL-2.0-or-later AND LGPL-2.1-or-later AND MIT AND NAIST-2003 AND Unicode-3.0 AND LicenseRef-Okinawa-Dictionary')
+license=('Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND CC-BY-2.5 AND CC-BY-SA-3.0 AND CC-BY-SA-4.0 AND GFDL-1.3-only AND GPL-2.0-only AND GPL-2.0-or-later AND LGPL-2.1-or-later AND MIT AND NAIST-2003 AND Unicode-3.0 AND LicenseRef-Okinawa-Dictionary' 'LicenseRef-Review-Required')
 depends=('fcitx5' 'hicolor-icon-theme' 'llama-cpp' 'qt6-base')
-makedepends=('git' 'bazelisk' 'python' 'gettext' 'bzip2' 'pkg-config')
-provides=('mozkey-ibg=0.10.4' 'fcitx5-mozkey-ibg=0.10.4')
+makedepends=('git' 'bazelisk' 'python' 'gettext' 'bzip2' 'pkg-config' 'powershell')
+provides=("mozkey-ibg=${pkgver}" "fcitx5-mozkey-ibg=${pkgver}")
 conflicts=('mozkey-ibg' 'mozkey-ibg-bin' 'fcitx5-mozkey-ibg')
 options=('!debug' '!strip')
 source=(
     "mozkey-ibg::git+https://github.com/kazormia296/mozkey-ibg.git#tag=v${pkgver}"
-    # UT dictionary
-    'git+https://github.com/utuhiro78/merge-ut-dictionaries.git#commit=15c1c64502b43e31d328012860376c03c3eaf633'
+    # UT dictionary (上流 3種 + dic-nico-intersection-pixiv は local-evaluation で取得)
     'git+https://github.com/utuhiro78/mozcdic-ut-alt-cannadic.git#commit=08e033f4558b7a0b03d8ad6920216d9473f15627'
     'git+https://github.com/utuhiro78/mozcdic-ut-edict2.git#commit=d7279ba285fd5ddfe158b0bfd0c4fcda1f7b08c3'
     'git+https://github.com/utuhiro78/mozcdic-ut-jawiki.git#commit=b50cabaecaf32c03d102db55fc5d0b98e334ec9e'
     'git+https://github.com/utuhiro78/mozcdic-ut-neologd.git#commit=d8307abf02b830b185c9320822cffa0d0787c54e'
-    'git+https://github.com/utuhiro78/mozcdic-ut-personal-names.git#commit=5896ebef5f39d5772f4575fa05eb24436ce5a5f1'
-    'git+https://github.com/utuhiro78/mozcdic-ut-place-names.git#commit=6f9d9bda14f0bd2c10c1563d2aed9150ea95095c'
-    'git+https://github.com/utuhiro78/mozcdic-ut-skk-jisyo.git#commit=7c02e535bd6d999a715a53b58c3366f2401bfb7f'
-    'git+https://github.com/utuhiro78/mozcdic-ut-sudachidict.git#commit=7def3da408b1854801bd5b559273f9fb8001ef5b'
-    'https://dumps.wikimedia.org/jawiki/20260601/jawiki-20260601-pages-articles-multistream-index.txt.bz2')
-noextract=('jawiki-20260601-pages-articles-multistream-index.txt.bz2')
-b2sums=('33d7df80a31ed7bb126949fd0f995ff08c41753d15062ecb7a2bf058c5855685d60963270d4a77ffe351e7a9ee8e9acb83a5a2a4ab6f98401d493ebc7440e978'
-        '84150b8d743335d4b2801d15b74640380da0cfb95815bfc32a98f48f0fc7ac25b98ab417afee715c87a70dd8127568bd999e8e6a2c17da09d2a560fcdba030d3'
+    'git+https://github.com/utuhiro78/mozcdic-ut-skk-jisyo.git#commit=7c02e535bd6d999a715a53b58c3366f2401bfb7f')
+b2sums=('55925621cc9b78d9643aef7c8df845cf831acd03dcf033c5d9612af1a4f62a1eeab94a325dfab0051b6bf577ebef2b00cc6362474657011ca94c6d3628debe4b'
         'f320adaf559ad3b51cb323c19f1ac0155f33f1b59939bfc34577f429cfc64d589271c5b6a9fe481fa7be6b97e7043832b0b7bf339e0559a836fa5a1b62101f5d'
         'e9555a886657f237a55552f8f8aec769f0522cb54b4765f805ec1cd06dc80d8e8f735c35099132471bb46bda8219cf2991f6357b2cca5df24ff38f63c5d8f331'
         '55a45669af70fa125127f27298f161180e7e6c4869611f6dc7a89416f0e82ed99453bdf87f674f5cd860acd174ab0ee14d3551d02fc1c2aa6ee8c38abb993a92'
         '2eca0fd11c44091b2cf0a59de232a8d9b30e6c0a16cb4ece11d8a9f54457fe14b7ec9dd58aa1e67828df113d83a46b077a80b683333dc23a28617fbb3fe13fd0'
-        '83746b7d3b3cfe66e5f3b931abaf907fd37071a003d22e4d0cb065f91f554f33533104ed3b4dbe58840cdcb438dfa69882ea099fcfbfd0e8df0cf28417ae60a7'
-        'a93db79ae5e75ede45217f6a3feaf2982f2c948dfe4a0695854339f6baceda1358bf98f6118c4b7291fe2a11670e4e0e4c4164328fa03e9bad6aa7fd20bf54a5'
-        '1add7e57200df1899f48e0a0ba03351523c121eee95068aa7e332c3a3967089d78c4146ffd4528f0513b2228fbd2cfb72661b41427a6e3330b275edb83e23bbd'
-        '602388543678e45d4703e6165d718265a2a9e1a6f4c5359aa090ccd6eaa901d2f329da72814fc0064e9b08b936f70a0291d29da09b5d1ef68aa272058f589d44'
-        'cd4c02ee67d98084b6e4909eea77ca464d3cca838595538c5219710927aa42630fa67110f45297252c11f8e8c84d5a3c346a378b848d86ca14b4eb84505c1f74')
+        '1add7e57200df1899f48e0a0ba03351523c121eee95068aa7e332c3a3967089d78c4146ffd4528f0513b2228fbd2cfb72661b41427a6e3330b275edb83e23bbd')
 
 prepare() {
-    cd "${srcdir}/merge-ut-dictionaries/src/merge/"
+    cd "${srcdir}/mozkey-ibg"
 
-    # 固定したローカルスナップショット（mozkey-ibg ソースと jawiki dump）を使う。
-    # merge_dictionaries.py は本来 Google の mozc-master.zip を取得するため、
-    # mozc-ut と同じ要領でローカルファイルを参照するよう書き換える。
+    # Step 1: 上流日次辞書生成（上流 UT 3種 + dic-nico-intersection-pixiv + 構文ガード）
+    # import_merge_ut.ps1 が merge-ut 作業ツリーを削除するため、実行前に lock 済み
+    # merge_dictionaries.py を退避して Step 2 で再利用する（D-02: source=() 追加なし）。
+    local merge_ut_rev merge_ut_stash
+    merge_ut_rev="$(python3 -c "import json; print(json.load(open('tools/dictionary/daily_sources.lock.json'))['sources']['merge-ut-dictionaries']['revision'])")"
+    merge_ut_stash="${srcdir}/merge-ut-locked"
+    rm -rf "${merge_ut_stash}"
+    git init -q "${merge_ut_stash}"
+    git -C "${merge_ut_stash}" remote add origin https://github.com/utuhiro78/merge-ut-dictionaries.git
+    git -C "${merge_ut_stash}" fetch --depth 1 origin "${merge_ut_rev}"
+    git -C "${merge_ut_stash}" checkout -q --detach FETCH_HEAD
+
+    python3 tools/dictionary/prepare_daily_dictionary_linux.py \
+        --source-mode download \
+        --profile local-evaluation
+
+    # Step 2: 追加 5 種 UT をマージ（Step 1 で退避した merge-ut と上流取得済み jawiki を再利用）
+    local extra_work="${srcdir}/ut-extra-work"
+    local merge_script jawiki_dump
+    merge_script="${merge_ut_stash}/src/merge/merge_dictionaries.py"
+    jawiki_dump="$(find "${srcdir}/mozkey-ibg" -name 'jawiki-*-pages-articles-multistream-index.txt.bz2' | head -n 1)"
+
+    rm -rf "${extra_work}"
+    mkdir -p "${extra_work}"
+    cp -a "$(dirname "${merge_script}")/." "${extra_work}/"
+
+    cd "${extra_work}"
     sed -i -e "s|mozc-master/src/data/dictionary_oss|${srcdir}/mozkey-ibg/src/data/dictionary_oss|g ;
-               84s|ZipFile(f'mozc-{date_str}\.zip') as zip_ref|open('merge_dictionaries\.py') as dummy_ref| ;
-               86s|zip_ref\.|| ;
-               96s|zip_ref\.namelist()|os\.listdir(path='${srcdir}/mozkey-ibg/src/data/dictionary_oss')| ;
-               104s|zip_ref\.|| ;
-               169s|jawiki_index_file = .*|jawiki_index_file = '${srcdir}/jawiki-20260601-pages-articles-multistream-index.txt.bz2'| ;
-               152,168d;89,90d;80,83d;67,79d ;
-               7i import os" merge_dictionaries.py
+                84s|ZipFile(f'mozc-{date_str}\.zip') as zip_ref|open('merge_dictionaries\.py') as dummy_ref| ;
+                86s|zip_ref\.|| ;
+                96s|zip_ref\.namelist()|os\.listdir(path='${srcdir}/mozkey-ibg/src/data/dictionary_oss')| ;
+                104s|zip_ref\.|| ;
+                169s|jawiki_index_file = .*|jawiki_index_file = '${jawiki_dump}'| ;
+                152,168d;89,90d;80,83d;67,79d ;
+                7i import os" merge_dictionaries.py
 
-    # UT 辞書をコンパイルする
-    printf '\nCompiling the UT dictionary...\n\n'
-
-    [[ -e mozcdic-ut.txt ]] && rm mozcdic-ut.txt
-
-    for dict in "${ENABLED_DICTIONARIES[@]}"
-    do
-        bzip2 -dfk "${srcdir}"/mozcdic-ut-${dict}/mozcdic-ut-${dict}.txt.bz2
-        cat "${srcdir}"/mozcdic-ut-${dict}/mozcdic-ut-${dict}.txt >> mozcdic-ut.txt
+    : > mozcdic-ut-extra.txt
+    for dict in "${EXTRA_UT_DICTIONARIES[@]}"; do
+        bzip2 -dfk "${srcdir}/mozcdic-ut-${dict}/mozcdic-ut-${dict}.txt.bz2"
+        cat "${srcdir}/mozcdic-ut-${dict}/mozcdic-ut-${dict}.txt" >> mozcdic-ut-extra.txt
     done
+    python3 merge_dictionaries.py mozcdic-ut-extra.txt
 
-    python merge_dictionaries.py mozcdic-ut.txt
+    # Step 3: 上流の mozcdic-ut-safe.txt と結合し、profile_merge_ut.py で一括優先度調整・重複排除
+    cd "${srcdir}/mozkey-ibg"
+    cat src/data/dictionary_koyasi/generated/mozcdic-ut-safe.txt \
+        "${extra_work}/mozcdic-ut-extra.txt" \
+        > "${extra_work}/mozcdic-ut-combined.txt"
 
-    # UT 辞書を mozkey-ibg のベース辞書へ追記する
-    cat mozcdic-ut.txt >> "${srcdir}"/mozkey-ibg/src/data/dictionary_oss/dictionary00.txt
+    python3 tools/dictionary/profile_merge_ut.py \
+        --profile daily \
+        --input "${extra_work}/mozcdic-ut-combined.txt" \
+        --output src/data/dictionary_koyasi/generated/profiled/mozcdic-ut-daily.txt
+
+    # Step 4: 拡張後の mozcdic-ut-daily.txt に対して人名辞書を再整合
+    python3 tools/dictionary/profile_personal_names.py \
+        --input src/data/dictionary_koyasi/generated/personal_names/mozcdic-ut-personal-names.txt \
+        --output src/data/dictionary_koyasi/generated/profiled/mozcdic-ut-personal-names-daily.txt \
+        --daily src/data/dictionary_koyasi/generated/profiled/mozcdic-ut-daily.txt \
+        --nico-pixiv-delta src/data/dictionary_koyasi/generated/profiled/dic-nico-pixiv-delta.txt \
+        --id-def src/data/dictionary_oss/id.def
 }
 
 build() {
@@ -202,7 +222,7 @@ package() {
         "${licdir}/THIRD_PARTY_NOTICES.md"
 
     # UT 辞書ごとのライセンス（ソースリポジトリ付属の LICENSE をそのまま同梱）
-    for dict in "${ENABLED_DICTIONARIES[@]}"
+    for dict in "${EXTRA_UT_DICTIONARIES[@]}"
     do
         install -Dm644 "${srcdir}/mozcdic-ut-${dict}/LICENSE" \
             "${licdir}/ut/${dict}-LICENSE.txt"
