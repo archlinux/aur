@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=dbine-bin
-pkgver=1.7.1
+pkgver=1.7.2
 pkgrel=1
 pkgdesc="DBine - desktop manager for 130+ SQL and NoSQL databases with notebooks, schema compare and AI assistant"
 arch=('x86_64')
@@ -11,7 +11,7 @@ provides=('dbine')
 conflicts=('dbine')
 options=('!strip' '!debug')
 source_x86_64=("DBine_${pkgver}_amd64.deb::https://github.com/addlayer-io/dbine/releases/download/v${pkgver}/DBine_${pkgver}_amd64.deb")
-sha256sums_x86_64=('0ffe6ead943502dd09029d3eec89e32980c3a5e06f6a15dd443068804eb8addc')
+sha256sums_x86_64=('332d38073aab3902ca5082f3ace7b942f57d9f8d58d3713a999f3c09af60c7a4')
 
 package() {
     local _deb="DBine_${pkgver}_amd64.deb"
