@@ -1,7 +1,7 @@
 # Maintainer: Arzet Ro <arzeth0@gmail.com>
 pkgname=python-deepspeed
-pkgver=0.20.0
-pkgrel=2
+pkgver=0.20.2
+pkgrel=1
 pkgdesc="DeepSpeed is a deep learning optimization library that makes distributed training and inference easy, efficient, and effective."
 #depends=(python python-hjson ninja python-numpy python-packaging python-psutil python-py-cpuinfo python-pydantic python-pynvml python-pytorch python-tqdm)
 #depends+=(python-cupy python-huggingface-hub tensorboard python-transformers python-mpi4py python-tabulate python-fairscale python-safetensors)
@@ -30,7 +30,7 @@ depends=(
 	python-scipy
 
 	# requirements-inf.txt
-	python-protobuf python-safetensors python-sentencepiece python-transformers
+	python-protobuf python-safetensors python-sentencepiece 'python-transformers>=4.45.0'
 	# also: `lm-eval==0.3.0` and `qtorch` and `google`
 
 	# requirements-sd.txt
@@ -56,8 +56,19 @@ url="https://github.com/deepspeedai/DeepSpeed"
 license=('Apache-2.0')
 # 204 MiB, but building takes ~5 sec,
 # and .pkg.tar.zst is 4 MiB (if `-18` is passed to `zstd`)
-source=("https://github.com/deepspeedai/DeepSpeed/archive/refs/tags/v$pkgver.tar.gz")
-sha384sums=('aa40c97885922eb0b86cf314305444e130dab9d7d26b78ee72c1716a7cffa02c7e1127bf299e76502c58a196999feb41')
+source=("$url/archive/refs/tags/v$pkgver.tar.gz")
+sha384sums=('4969b8db5ff4018314e1e6d0daaebe07ebf6a0bd1f083c080dafb2e472c37938cd6a3b7e7feb10a40e46f0cd096a5fb3')
+
+prepare() {
+	cd "${srcdir}/DeepSpeed-$pkgver"
+
+	# Fix WARNING Package 'deepspeed.ops.csrc.xpu.adagrad' is absent from the `packages` configuration.
+	# and 44 similar messages each followed by a big wall of text.
+	sed -i \
+		-e 's/from setuptools import setup, find_packages/from setuptools import setup, find_namespace_packages/' \
+		-e "s/packages=find_packages(include=\['deepspeed', 'deepspeed.\*'\])/packages=find_namespace_packages(include=['deepspeed', 'deepspeed.*'])/" \
+		setup.py
+}
 
 build() {
 	cd "${srcdir}/DeepSpeed-$pkgver"
@@ -73,7 +84,4 @@ package() {
 	# The package already provides /usr/bin/{deepspeed,ds_report}
 	# which are exactly the same, i.e. aliases.
 	rm "$pkgdir/usr/bin/ds"{,r}
-
-	# See https://github.com/deepspeedai/DeepSpeed/commit/baa95c6256c1064f602049918cb64db3859cc00b
-	rm "$pkgdir/usr/bin/ds_bench"
 }

@@ -1,7 +1,7 @@
 pkgbase = python-deepspeed
 	pkgdesc = DeepSpeed is a deep learning optimization library that makes distributed training and inference easy, efficient, and effective.
-	pkgver = 0.20.0
-	pkgrel = 2
+	pkgver = 0.20.2
+	pkgrel = 1
 	url = https://github.com/deepspeedai/DeepSpeed
 	arch = x86_64
 	license = Apache-2.0
@@ -28,12 +28,12 @@ pkgbase = python-deepspeed
 	depends = python-protobuf
 	depends = python-safetensors
 	depends = python-sentencepiece
-	depends = python-transformers
+	depends = python-transformers>=4.45.0
 	depends = python-diffusers
 	depends = python-triton
 	depends = python-torchaudio
 	optdepends = python-torchembed>=0.3.0: Optional fused RoPE backend
-	source = https://github.com/deepspeedai/DeepSpeed/archive/refs/tags/v0.20.0.tar.gz
-	sha384sums = aa40c97885922eb0b86cf314305444e130dab9d7d26b78ee72c1716a7cffa02c7e1127bf299e76502c58a196999feb41
+	source = https://github.com/deepspeedai/DeepSpeed/archive/refs/tags/v0.20.2.tar.gz
+	sha384sums = 4969b8db5ff4018314e1e6d0daaebe07ebf6a0bd1f083c080dafb2e472c37938cd6a3b7e7feb10a40e46f0cd096a5fb3
 
 pkgname = python-deepspeed
