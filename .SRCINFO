@@ -1,25 +1,25 @@
 pkgbase = tata-bin
 	pkgdesc = Grade Canvas assignments with AI, and stay in control
-	pkgver = 2.3.0
+	pkgver = 2.3.1
 	pkgrel = 1
 	url = https://github.com/TeddyHuang-00/TATA
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	options = !debug
-	source_x86_64 = tata-cli-2.3.0-x86_64.tar.xz::https://github.com/TeddyHuang-00/TATA/releases/download/v2.3.0/tata-cli-x86_64-unknown-linux-gnu.tar.xz
-	source_x86_64 = tata-app-2.3.0-x86_64.tar.xz::https://github.com/TeddyHuang-00/TATA/releases/download/v2.3.0/tata-app-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = 33c2ceb9c8bbc61fb8b5120c416d61381d2c6da16f3e0c6a187ae779f605e347
-	sha256sums_x86_64 = 5c25f2a9088c2fc7cb9ed0b652889cd4d61848a4ecf38ae56155f0829f9548f8
-	source_aarch64 = tata-cli-2.3.0-aarch64.tar.xz::https://github.com/TeddyHuang-00/TATA/releases/download/v2.3.0/tata-cli-aarch64-unknown-linux-gnu.tar.xz
-	source_aarch64 = tata-app-2.3.0-aarch64.tar.xz::https://github.com/TeddyHuang-00/TATA/releases/download/v2.3.0/tata-app-aarch64-unknown-linux-gnu.tar.xz
-	sha256sums_aarch64 = 0b7cb5797cfc517c92306d4d639242f5f9d9679a777a611e3ccf7020f179ee48
-	sha256sums_aarch64 = 08a19baeb34d84175cc4de4544e8a600563b11c92a70b741bf29c552676eaac5
+	source_x86_64 = tata-cli-2.3.1-x86_64.tar.xz::https://github.com/TeddyHuang-00/TATA/releases/download/v2.3.1/tata-cli-x86_64-unknown-linux-gnu.tar.xz
+	source_x86_64 = tata-app-2.3.1-x86_64.tar.xz::https://github.com/TeddyHuang-00/TATA/releases/download/v2.3.1/tata-app-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 59004c46b2df656093b46d11892d9be023cff801de48852e8ed1a6656386e893
+	sha256sums_x86_64 = caabc302699d160927c4b2184187e5efe540eedc2cc50563f296365b250cfd13
+	source_aarch64 = tata-cli-2.3.1-aarch64.tar.xz::https://github.com/TeddyHuang-00/TATA/releases/download/v2.3.1/tata-cli-aarch64-unknown-linux-gnu.tar.xz
+	source_aarch64 = tata-app-2.3.1-aarch64.tar.xz::https://github.com/TeddyHuang-00/TATA/releases/download/v2.3.1/tata-app-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = adf9b4bbb18fd7c476510218e4af3972129578ebaa629fb1bc6294ff66a0f254
+	sha256sums_aarch64 = af8c6a59d071f12193dc424237217644db7eca32104b39b1234be96ef4c401b3
 
 pkgname = tata-bin
 	pkgdesc = Grade Canvas assignments with AI, and stay in control (desktop app and command-line tool)
-	depends = tata-cli-bin=2.3.0
-	depends = tata-gui-bin=2.3.0
+	depends = tata-cli-bin=2.3.1
+	depends = tata-gui-bin=2.3.1
 	provides = tata
 	conflicts = tata
 
