@@ -1,6 +1,6 @@
 # Maintainer: jerosch <jeroch@users.noreply.github.com>
 pkgname=gnome-shell-extension-ufw-switcher
-pkgver=1.1.0
+pkgver=1.2.0
 pkgrel=1
 pkgdesc="Toggle the ufw firewall and switch between location profiles (Home/Office/Public) from GNOME Quick Settings"
 arch=('any')
@@ -10,7 +10,7 @@ depends=('gnome-shell' 'ufw' 'python-gobject' 'polkit')
 makedepends=('glib2' 'gettext')
 optdepends=('gufw: graphical firewall configuration')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('3682833a30b8515311e3c7e66d77d96f0ab993790df67bb91e38d62cd858e35f')
+sha256sums=('352a56cf088b5c2784ddb8c0f89b0cecbe25fdad46d8a45164c774597fe453d7')
 install="${pkgname}.install"
 
 build() {
@@ -29,6 +29,7 @@ package() {
   # Privileged helper daemon (D-Bus service, PolicyKit-guarded)
   install -d "${pkgdir}/usr/lib/gnome-ufw-switcher"
   install -m 0755 daemon/ufw_switcherd.py "${pkgdir}/usr/lib/gnome-ufw-switcher/"
+  install -m 0755 daemon/install-auto-rule.sh "${pkgdir}/usr/lib/gnome-ufw-switcher/"
   install -d "${pkgdir}/usr/share/dbus-1/system.d"
   install -m 0644 daemon/org.gnome.UfwSwitcher.conf "${pkgdir}/usr/share/dbus-1/system.d/"
   install -d "${pkgdir}/usr/share/polkit-1/actions"
