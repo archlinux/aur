@@ -1,6 +1,6 @@
 pkgbase = avalonia86
 	pkgdesc = A cross-platform configuration manager for the 86Box emulator
-	pkgver = 1.5.2
+	pkgver = 1.5.3
 	pkgrel = 1
 	url = https://github.com/notBald/Avalonia86
 	arch = aarch64
@@ -10,7 +10,7 @@ pkgbase = avalonia86
 	makedepends = gendesk
 	depends = dotnet-runtime
 	optdepends = 86box>=2.0: emulator used with this configuration manager
-	source = avalonia86-1.5.2.tar.gz::https://github.com/notBald/Avalonia86/archive/refs/tags/v1.5.2.tar.gz
-	md5sums = b1793a456bafddf12d7cf86eff03dcdc
+	source = avalonia86-1.5.3.tar.gz::https://github.com/notBald/Avalonia86/archive/refs/tags/v1.5.3.tar.gz
+	md5sums = f1496428b487d2af6a943cdc1efdc4ca
 
 pkgname = avalonia86

@@ -3,7 +3,7 @@
 pkgname="avalonia86"
 pkgdesc="A cross-platform configuration manager for the 86Box emulator"
 
-pkgver=1.5.2
+pkgver=1.5.3
 pkgrel=1
 
 arch=(aarch64 x86_64)
@@ -16,7 +16,7 @@ makedepends=('dotnet-sdk>=10.0' gendesk)
 optdepends=('86box>=2.0: emulator used with this configuration manager')
 
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-md5sums=(b1793a456bafddf12d7cf86eff03dcdc)
+md5sums=(f1496428b487d2af6a943cdc1efdc4ca)
 
 prepare() {
 	# move to source directory
@@ -39,7 +39,7 @@ build() {
 	case "${CARCH}" in
 		aarch64) RID='linux-arm64' ;;
 		x86_64) RID='linux-x64' ;;
-		*) echo "Unsupported architecture: ${CARCH}" && exit 1 ;;
+		*) echo "Unsupported architecture: ${CARCH}" || exit 1 ;;
 	esac
 
 	# build project
