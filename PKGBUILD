@@ -7,9 +7,8 @@
 #   and download_files never sees a PKGBUILD that obs_scm extracted, so
 #   source= must name a file the service already provides: that tarball.
 #   obs (fish) keeps pkgver and source= in step with debian/changelog.
-# - AUR: release.sh and release-aur copy it into aur/, point source= at the
-#   GitHub tag tarball with its real checksum and set _srcdir to the
-#   directory that tarball unpacks to.
+# - AUR: release.sh and release-aur copy it into aur/ and point source= at the
+#   GitHub tag tarball with its real checksum.
 # - Local: "./build.sh --arch" builds the working tree from a git archive
 #   tarball laid out like the debs/ one.
 #
@@ -17,7 +16,7 @@
 # file itself and only expands plain variables.
 
 pkgname=mx-samba-config
-pkgver=26.11
+pkgver=26.11.1
 pkgrel=1
 pkgdesc="Samba configuration GUI tool"
 arch=('x86_64' 'i686')
@@ -26,15 +25,32 @@ license=('GPL3')
 depends=('samba' 'qt6-base' 'polkit' 'xdg-utils')
 makedepends=('cmake' 'ninja' 'qt6-tools')
 install=mx-samba-config.install
-source=("https://github.com/MX-Linux/mx-samba-config/archive/refs/tags/26.11.tar.gz")
-sha256sums=('672bcba45fc84e70ffe6791d168624a399747f162a3bc94946a9412e255656af')
+source=("https://github.com/MX-Linux/mx-samba-config/archive/refs/tags/26.11.1.tar.gz")
+sha256sums=('2d8f28ef8bd4c6030753e395f5b942b96707d5c748818cdbccf4624311655dd1')
 
-# dpkg-source packed the debs/ tarball from a directory called "src"; the AUR
-# copy sets this to the "${pkgname}-${pkgver}" its tag tarball unpacks to
-_srcdir="mx-samba-config-26.11"
+# Enter the directory the source archive unpacks to. dpkg-source names it
+# after the checkout it ran in and GitHub after the tag, so read it from the
+# archive instead of assuming it; a reused srcdir can hold an older release.
+_cd_project() {
+    local archive=${source[0]} listing root
+    if [[ $archive == *::* ]]; then archive=${archive%%::*}; else archive=${archive##*/}; fi
+    if ! listing=$(bsdtar -tf "${srcdir}/${archive}"); then
+        echo "Could not read ${archive}" >&2
+        return 1
+    fi
+    # Drop leading ./ components, and the ./ entry they leave empty
+    listing=$(sed -e 's|^\(\./\)*||' -e '/^$/d' <<< "$listing")
+    root=$(awk -F/ '{print $1}' <<< "$listing" | sort -u)
+    # Check the archive itself: the extracted tree may hold an older release
+    if [[ -z $root || $root == *$'\n'* ]] || ! grep -qxF -- "${root}/CMakeLists.txt" <<< "$listing"; then
+        echo "Could not find the project directory in ${archive}" >&2
+        return 1
+    fi
+    cd "${srcdir}/${root}"
+}
 
 build() {
-    cd "${srcdir}/${_srcdir}"
+    _cd_project
 
     rm -rf build
 
@@ -49,7 +65,7 @@ build() {
 }
 
 package() {
-    cd "${srcdir}/${_srcdir}"
+    _cd_project
 
     install -Dm755 build/mx-samba-config "${pkgdir}/usr/bin/mx-samba-config"
 

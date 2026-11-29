@@ -1,6 +1,6 @@
 pkgbase = mx-samba-config
 	pkgdesc = Samba configuration GUI tool
-	pkgver = 26.11
+	pkgver = 26.11.1
 	pkgrel = 1
 	url = https://github.com/MX-Linux/mx-samba-config
 	install = mx-samba-config.install
@@ -14,7 +14,7 @@ pkgbase = mx-samba-config
 	depends = qt6-base
 	depends = polkit
 	depends = xdg-utils
-	source = https://github.com/MX-Linux/mx-samba-config/archive/refs/tags/26.11.tar.gz
-	sha256sums = 672bcba45fc84e70ffe6791d168624a399747f162a3bc94946a9412e255656af
+	source = https://github.com/MX-Linux/mx-samba-config/archive/refs/tags/26.11.1.tar.gz
+	sha256sums = 2d8f28ef8bd4c6030753e395f5b942b96707d5c748818cdbccf4624311655dd1
 
 pkgname = mx-samba-config
