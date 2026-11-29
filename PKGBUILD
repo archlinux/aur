@@ -3,8 +3,8 @@
 _pkgname=Eden
 pkgname=eden-nightly-bin
 
-_tagstamp=1795491592
-_buildcommit=b5d668560b
+_tagstamp=1795656132
+_buildcommit=1cd2ecd562
 _upstream_tag="v${_tagstamp}.${_buildcommit}"
 
 pkgver="${_tagstamp}.${_buildcommit}"
@@ -19,7 +19,7 @@ provides=('eden')
 conflicts=('eden')
 _appimage="Eden-Linux-${_buildcommit}-amd64-clang-pgo.AppImage"
 source=("${_appimage}::https://nightly.eden-emu.dev/${_upstream_tag}/${_appimage}")
-sha256sums=('c830c6c2b220b8c3018d8699f9a3f73e54bc9ae5e777c518851f90ccaec57222')
+sha256sums=('e1472740893263f41f2e463b458ec25148a66b8edee7328b5fcdd57d7cfaaf8e')
 
 prepare() {
     chmod +x "${_appimage}"
