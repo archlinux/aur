@@ -1,6 +1,6 @@
 pkgbase = massiveeq-git
-	pkgdesc = Beta device-aware equalizer for PipeWire and Wayland desktops
-	pkgver = 0.3.0.beta.2.r44.g06a9fdc
+	pkgdesc = Device-aware system equalizer for PipeWire and Wayland desktops
+	pkgver = 1.0.0.r0.g13a6279
 	pkgrel = 1
 	url = https://github.com/massiveadam/massiveeq
 	install = massiveeq.install
@@ -23,6 +23,7 @@ pkgbase = massiveeq-git
 	depends = glibc
 	depends = libgcc
 	depends = hicolor-icon-theme
+	depends = inter-font
 	optdepends = carla: native VST3/LV2 microphone plugin hosting
 	optdepends = pipewire-jack: independent microphone plugin routing
 	optdepends = python: microphone companion
