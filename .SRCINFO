@@ -1,6 +1,6 @@
 pkgbase = vibe_player
 	pkgdesc = A music player for the Lyrion music server
-	pkgver = 0.9.1
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/GeoffClements/lms-player
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = vibe_player
 	makedepends = clang
 	depends = libdbus
 	depends = libpipewire
-	source = vibe_player-0.9.1.tar.gz::https://github.com/GeoffClements/lms-player/archive/refs/tags/vibe-v0.9.1.tar.gz
-	sha256sums = bde0c8e42b67d261921dc7d7dd9523e510902d0d88188d720d9e48a694411add
+	source = vibe_player-0.10.0.tar.gz::https://github.com/GeoffClements/lms-player/archive/refs/tags/vibe-v0.10.0.tar.gz
+	sha256sums = 37b6cbab6a6466dc5fc45536fd8784960b910a652951dd9b466d5384211b5f14
 
 pkgname = vibe_player
