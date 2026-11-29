@@ -1,6 +1,6 @@
 pkgbase = netcheck
 	pkgdesc = Check network connectivity
-	pkgver = 1.11.2
+	pkgver = 1.12.1
 	pkgrel = 1
 	url = https://github.com/gene-git/netcheck
 	arch = any
@@ -11,12 +11,13 @@ pkgbase = netcheck
 	makedepends = rsync
 	makedepends = bash
 	depends = python>3.14
-	depends = python-pandas
-	depends = python-matplotlib
-	depends = python-pyconcurrent
 	depends = python-dateutil
-	source = git+https://github.com/gene-git/netcheck#tag=1.11.2
+	depends = python-matplotlib
+	depends = python-pandas
+	depends = python-pyconcurrent
+	depends = python-rich
+	source = git+https://github.com/gene-git/netcheck#tag=1.12.1
 	validpgpkeys = 7CCA1BA66669F3273DB52678E5B81343AB9809E1
-	sha512sums = SKIP
+	sha512sums = 92b7b15f9771389f8f432f634681bdd9f67fa84716e1dd91c9473b60613ec1f0b8e91f234b40ede0a51fe0054f52d2f213035f9f1254dfe6a07e7f4edd096005
 
 pkgname = netcheck

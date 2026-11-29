@@ -12,7 +12,7 @@ pkgname='netcheck'
 pkgdesc='Check network connectivity'
 _gitname='netcheck'
 
-pkgver="1.11.2"
+pkgver="1.12.1"
 pkgrel=1
 url="https://github.com/gene-git/netcheck"
 
@@ -22,10 +22,11 @@ license=(GPL-2.0-or-later)
 # To build docs uncommont sphinx/texlive
 depends=(
     'python>3.14'
-    python-pandas
-    python-matplotlib
-    python-pyconcurrent
     python-dateutil
+    python-matplotlib
+    python-pandas
+    python-pyconcurrent
+    python-rich
 )
 
 makedepends=(
@@ -53,7 +54,7 @@ validpgpkeys=( '7CCA1BA66669F3273DB52678E5B81343AB9809E1')   # Gene C
 
 #source=("git+https://github.com/gene-git/${_gitname}#tag=${pkgver}?signed")
 source=("git+https://github.com/gene-git/${_gitname}#tag=${pkgver}")
-sha512sums=('SKIP')
+sha512sums=('92b7b15f9771389f8f432f634681bdd9f67fa84716e1dd91c9473b60613ec1f0b8e91f234b40ede0a51fe0054f52d2f213035f9f1254dfe6a07e7f4edd096005')
 
 build() {
     cd "${_gitname}"
