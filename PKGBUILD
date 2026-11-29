@@ -1,6 +1,6 @@
 # Maintainer: CallMeAlphabet
 pkgname=fasthex-bin
-pkgver=46
+pkgver=48
 pkgrel=1
 pkgdesc="fasthex, a very fast hex dumper, prebuilt binary"
 arch=('x86_64')
@@ -11,8 +11,8 @@ provides=('fasthex')
 conflicts=('fasthex')
 source=("fasthex-$pkgver::https://github.com/CallMeAlphabet/fasthex/releases/download/latest/fasthex-x86_64-linux-musl"
         "fasthex-$pkgver.sha256::https://github.com/CallMeAlphabet/fasthex/releases/download/latest/fasthex-x86_64-linux-musl.sha256")
-sha256sums=('4b97b76c3d4f1600f8a9b6ec623c698454e2b29d366b70ee94dcc9e8331b0167'
-            '9782f4e3e0c8d06f86dbf680fc6126916d840756abcd400ee15ca87b1bac102a')
+sha256sums=('f4b0fe06ddaec6975b7bcb04f232139f1823c36aa88061153dd3ea2c06bddfd1'
+            '6b4863a1fba1869006c53abd1d9df6db1fd0597d9a94f9cc344ae16909b6a4a0')
 
 check() {
     cd "$srcdir"
