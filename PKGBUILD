@@ -1,6 +1,6 @@
 # Maintainer: Matthias Schabhüttl <matthias@matthiasschabhuettl.com>
 pkgname=bentwire
-pkgver=0.9.0
+pkgver=0.10.0
 pkgrel=1
 pkgdesc='Desktop characters (Microsoft Agent and Office Assistant formats) for Wayland'
 arch=(x86_64)
@@ -13,7 +13,7 @@ checkdepends=(dbus)
 # libdeflate-sys builds C code: GCC LTO objects cannot be linked by rustc's lld
 options=(!lto)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('7859756ff830fc678821ab633ec87a305a92c0a73ae003867ce0c739dd739a7e')
+sha256sums=('cbb425679860060bd3f27f8ceb323e3d3472a683b6ca4db3a450aaccd5387707')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -53,6 +53,7 @@ package() {
   sed 's|%h/.local/share/bentwire/systemd/|/usr/share/bentwire/clients/systemd/|' \
     clients/systemd/bentwire-failure@.service >bentwire-failure@.service
   install -Dm644 bentwire-failure@.service -t "$pkgdir/usr/lib/systemd/user/"
+  install -Dm644 docs/man/*.1 -t "$pkgdir/usr/share/man/man1/"
   install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname/"
   install -Dm644 LICENSE-MIT LICENSE-APACHE assets/fonts/LICENSE-LGPL-2.1.txt \
     -t "$pkgdir/usr/share/licenses/$pkgname/"
