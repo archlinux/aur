@@ -1,6 +1,6 @@
 # Maintainer: worstmageplayer
 pkgname=taskview
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Linux desktop calendar built with Rust (egui/eframe) for dated, undated, and recurring tasks"
 arch=('x86_64' 'aarch64')
@@ -9,7 +9,7 @@ license=('GPL-3.0-only')
 depends=('libxkbcommon' 'wayland' 'libx11' 'libxcb' 'libglvnd')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d0d3b246aec2fbad261053ba00d4e10c31fbb6bebef249d52d710bbd6ee08ea2')
+sha256sums=('cadcb90263076b38e6cfb366e964ff1c4f65cf7c11e29cda77a5b49bbce724ab')
 
 prepare() {
   cd "$pkgname-$pkgver"
