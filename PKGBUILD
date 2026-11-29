@@ -1,8 +1,8 @@
 # Maintainer: adelmonte
 pkgname=langis-gui
-pkgver=0.1.7
+pkgver=0.1.8
 pkgrel=1
-_langisver=0.1.1
+_langisver=0.1.2
 pkgdesc='A native Signal desktop client for Linux on the langis library, drawn with egui (unofficial)'
 arch=('x86_64')
 url='https://github.com/adelmonte/langis-gui'
@@ -15,8 +15,8 @@ optdepends=('noto-fonts-emoji: color emoji'
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
         "langis-$_langisver.tar.gz::https://github.com/adelmonte/langis/archive/v$_langisver.tar.gz")
-sha256sums=('1075351a50a35aeec0982667333636cdf6ea4f646ac4399dec0dbd58faf0562b'
-            '94215f411e4a86cd914b44549b6fc0b6663ed4dbdcb72132134a01a72150cf04')
+sha256sums=('da32bf4bc1fc53949f533d6bab816b52e65c5488a6c24d3a2faabb9c3eadeb51'
+            'a816021b1e54eb74b578829c9880411f7b4b2a58ace5d08f5415c3725fa2feaf')
 
 prepare() {
   # langis-gui builds against langis checked out next to it (../langis).

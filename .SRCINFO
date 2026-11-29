@@ -1,6 +1,6 @@
 pkgbase = langis-gui
 	pkgdesc = A native Signal desktop client for Linux on the langis library, drawn with egui (unofficial)
-	pkgver = 0.1.7
+	pkgver = 0.1.8
 	pkgrel = 1
 	url = https://github.com/adelmonte/langis-gui
 	arch = x86_64
@@ -21,9 +21,9 @@ pkgbase = langis-gui
 	optdepends = xdg-desktop-portal: screen sharing
 	options = !lto
 	options = !debug
-	source = langis-gui-0.1.7.tar.gz::https://github.com/adelmonte/langis-gui/archive/v0.1.7.tar.gz
-	source = langis-0.1.1.tar.gz::https://github.com/adelmonte/langis/archive/v0.1.1.tar.gz
-	sha256sums = 1075351a50a35aeec0982667333636cdf6ea4f646ac4399dec0dbd58faf0562b
-	sha256sums = 94215f411e4a86cd914b44549b6fc0b6663ed4dbdcb72132134a01a72150cf04
+	source = langis-gui-0.1.8.tar.gz::https://github.com/adelmonte/langis-gui/archive/v0.1.8.tar.gz
+	source = langis-0.1.2.tar.gz::https://github.com/adelmonte/langis/archive/v0.1.2.tar.gz
+	sha256sums = da32bf4bc1fc53949f533d6bab816b52e65c5488a6c24d3a2faabb9c3eadeb51
+	sha256sums = a816021b1e54eb74b578829c9880411f7b4b2a58ace5d08f5415c3725fa2feaf
 
 pkgname = langis-gui
