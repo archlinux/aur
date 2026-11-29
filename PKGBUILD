@@ -1,7 +1,7 @@
 # Maintainer: Sebastian Korotkiewicz <skorotkiewicz@gmail.com>
 pkgname=lightcraft-bin
 _pkgname=${pkgname%-bin}
-pkgver=0.21.1
+pkgver=0.22.0
 pkgrel=1
 pkgdesc='Photo library and non-destructive raw development (prebuilt binaries)'
 arch=('x86_64' 'aarch64')
@@ -23,12 +23,12 @@ source=("$_pkgname-$pkgver-NOTICE.txt::https://raw.githubusercontent.com/storyto
         "$_pkgname-$pkgver-OFL-Inter.txt::https://raw.githubusercontent.com/storytold/$_pkgname/v$pkgver/assets/fonts/OFL-Inter.txt")
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-aarch64.tar.gz")
-sha256sums=('3f441009b57339b31404e8b56ea4e2d32b74a0c1c9aa0276b947c8f1452adc09'
+sha256sums=('a73e743f1bcd2cba4f6b416e7cc782d3061d94bcf4aa517143006cfdaa0d8f14'
             'd516dfeae4a19d636c0d16f389d0a8593efd9dd259b8832bb06722a3dc09e0ce'
             '6426c23f529938deddfbaed543e7135e08b514fa6a75b330734331d877c78faf'
             '262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a')
-sha256sums_x86_64=('b123de16915809a79e64ba4ee3aee9e1cded6ef23b737c06f81cdc7e2f286d62')
-sha256sums_aarch64=('ae8c557ef7028cbfaefe105c27c30cef9490d25c199803c3f1cbe072bc39d7b6')
+sha256sums_x86_64=('103b3178047be768d29f88616308604a3474c305575bd42f922103939f15246c')
+sha256sums_aarch64=('41a871f04f274eb06c215f91af01efc93b6246b03cf78df6bd5617d735250368')
 
 package() {
   cd "$srcdir/$_pkgname-$pkgver-linux-$CARCH"
