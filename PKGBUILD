@@ -2,7 +2,7 @@
 
 _pkgname="ymir-emu"
 pkgname="$_pkgname-git"
-pkgver=0.4.0.r3.ga52bcd8
+pkgver=0.4.1.r116.g1526ade
 pkgrel=1
 pkgdesc="Sega Saturn emulator"
 url="https://github.com/StrikerX3/Ymir"
@@ -12,11 +12,13 @@ arch=('x86_64')
 depends=(
   hicolor-icon-theme
   libcurl.so
+  libfmt.so
   liblz4.so
   librtmidi.so
   libzstd.so
   miniz
   sdl3
+  vulkan-icd-loader
 )
 makedepends=(
   cmake
@@ -30,11 +32,10 @@ makedepends=(
   nlohmann-json
   tomlplusplus
 
-  # vulkan backend, unimplemented
+  # vulkan backend
   directx-shader-compiler
   spirv-tools
   vulkan-headers
-  vulkan-icd-loader
 )
 
 provides=("$_pkgname")
@@ -52,7 +53,11 @@ sha256sums=(
 
 prepare() {
   cd "$_pkgsrc"
+  git rm -r vcpkg
   git rm -r vendor/lz4/lz4
+  git rm -r vendor/wil
+  git rm -r vendor/SDL3/SDL
+  git rm -r vendor/fmt
   git submodule update --init --recursive --depth=1
 
   # prevent wayland scaling bug
@@ -76,32 +81,37 @@ END
 
   # allow find modules; config may not exist
   sed -E -e '/find_package/s&\bCONFIG\b&&g' \
-    -i apps/ymir-sandbox/CMakeLists.txt \
-    apps/ymir-sdl3/CMakeLists.txt
+    -i apps/ymir-{sandbox,sdl3}/CMakeLists.txt
 
   # set location of cmake modules
-  sed -e '1i list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake")' -i apps/CMakeLists.txt
+  sed -e '1i list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake")' -i CMakeLists.txt
 
   # add missing include
-  sed -e '1a include_directories(${CMAKE_SOURCE_DIR}/../neargye-semver/include)' -i apps/CMakeLists.txt
+  sed -e '1a include_directories(${CMAKE_SOURCE_DIR}/../neargye-semver/include)' -i CMakeLists.txt
 
   # stb is header only
   sed -E -e '/find_package\(Stb/d' \
-    -i apps/ymir-sandbox/CMakeLists.txt \
-    apps/ymir-sdl3/CMakeLists.txt
+    -i apps/ymir-{sandbox,sdl3}/CMakeLists.txt
 
   # don't force libcurl_static
   sed -E -e 's&(CURL::libcurl)_static\b&\1&' \
-    -i apps/ymir-sandbox/CMakeLists.txt \
-    apps/ymir-sdl3/CMakeLists.txt
+    -i apps/ymir-{sandbox,sdl3}/CMakeLists.txt
 
   # don't force libzstd_static
   sed -E -e 's&(zstd::libzstd)_static\b&\1&' \
     -i vendor/libchdr/CMakeLists.txt
 
+  # use system fmt
+  sed -E -e '/fmt/Id' -i vendor/CMakeLists.txt
+  sed -e '1i find_package(fmt REQUIRED GLOBAL)' -i vendor/CMakeLists.txt
+
+  # use system sdl3
+  sed -E -e '/SDL/d' -i vendor/CMakeLists.txt
+  sed -e '1i find_package(SDL3 REQUIRED GLOBAL)' -i vendor/CMakeLists.txt
+
   # use system lz4
   sed -E -e '/lz4/d' -i vendor/CMakeLists.txt
-  sed -e '1i find_package(LZ4)' -i apps/ymir-sdl3/CMakeLists.txt
+  sed -e '1i find_package(LZ4 REQUIRED GLOBAL)' -i vendor/CMakeLists.txt
 
   # find module for lz4
   cat > cmake/FindLZ4.cmake << 'END'
@@ -206,7 +216,7 @@ END
 
 package() {
   # binary
-  install -Dm755 "$(realpath build/apps/ymir-sdl3/ymir-sdl3)" "$pkgdir/usr/bin/$_pkgname"
+  install -Dm755 "build/apps/ymir-sdl3/ymir-sdl3" "$pkgdir/usr/bin/$_pkgname"
 
   # license
   install -Dm644 "$_pkgsrc/LICENSE" -t "$pkgdir/usr/share/licenses/$pkgname"
