@@ -2,8 +2,8 @@
 
 pkgname='python-optax'
 _pkgname=${pkgname#python-}
-pkgver=0.2.8
-pkgrel=2
+pkgver=0.2.9
+pkgrel=1
 pkgdesc='A gradient processing and optimization library for JAX'
 arch=('any')
 url='https://github.com/google-deepmind/optax'
@@ -15,7 +15,7 @@ optdepends=('python-dm-haiku: Deep learning framework from DeepMind'
             'python-flax: Deep learning framework from Google')
 source=("${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         'optax.diff')
-sha256sums=('c5864f15c7f9ddfa3f703d8a1f73d5a516db07d220fb0a434741d23f45da4559'
+sha256sums=('7c7bf67ca25f8948052a6dab5096dbad0c92f7dae0507717c9d1c1cb98504fad'
             'SKIP')
 
 prepare() {
