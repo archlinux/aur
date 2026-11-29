@@ -1,6 +1,6 @@
 pkgbase = fagram-bin
 	pkgdesc = Telegram Desktop based messenger with Feature-rich modifications.
-	pkgver = 2.6.0
+	pkgver = 2.6.1
 	pkgrel = 1
 	url = https://github.com/fagramdesktop/fadesktop
 	arch = x86_64
@@ -46,7 +46,7 @@ pkgbase = fagram-bin
 	provides = fagram
 	conflicts = fagram
 	options = !debug
-	source = https://github.com/fagramdesktop/fadesktop/releases/download/2.6.0/fagram-2.6.0.tar.zst
-	sha256sums = 3c7070e0e99e7dd58cf7f316c8823d5fd69a6078ba8059ee0a344a35bc50d756
+	source = https://github.com/fagramdesktop/fadesktop/releases/download/2.6.1/fagram-2.6.1.tar.zst
+	sha256sums = 05d571dd1f381a1f79e7668d6f4db452dc66e24d345362e100e544c8e62a6ce3
 
 pkgname = fagram-bin

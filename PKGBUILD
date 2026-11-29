@@ -1,6 +1,6 @@
 # Maintainer: Burhanverse <contact@burhanverse.eu.org>
 pkgname=fagram-bin
-pkgver=2.6.0
+pkgver=2.6.1
 pkgrel=1
 pkgdesc="Telegram Desktop based messenger with Feature-rich modifications."
 arch=(x86_64)
@@ -54,7 +54,7 @@ options=(!debug)
 
 source=("https://github.com/fagramdesktop/fadesktop/releases/download/${pkgver}/fagram-${pkgver}.tar.zst")
 
-sha256sums=('3c7070e0e99e7dd58cf7f316c8823d5fd69a6078ba8059ee0a344a35bc50d756')
+sha256sums=('05d571dd1f381a1f79e7668d6f4db452dc66e24d345362e100e544c8e62a6ce3')
 
 package() {
     cd "${srcdir}/"
