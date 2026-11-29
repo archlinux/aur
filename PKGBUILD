@@ -5,7 +5,7 @@ _pkgname=gistui
 _execname=${_pkgname}
 
 pkgname=${_pkgname}
-pkgver=0.25.0
+pkgver=0.25.1
 pkgrel=1
 _pkgver=v${pkgver}
 pkgdesc="A terminal UI for managing GitHub Gists"
@@ -19,7 +19,7 @@ provides=("${_execname}")
 makedepends=('rust')
 
 source=("${pkgname}-${pkgver}.tgz::https://github.com/${_pkgauthor}/${_pkgname}/archive/${_pkgver}.tar.gz")
-sha256sums=('56872aa640d71fe7e384dad9f2daafd0e507967e3bef7aa6a71467a1bfbebb07')
+sha256sums=('2abc2572b43812a9b8a7f9a7186bf288fb47ad15a095ba6f133a78116f0778ac')
 
 prepare() {
 	cd ${srcdir}/${pkgname}-${pkgver}/ || exit 1
