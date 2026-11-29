@@ -1,7 +1,7 @@
 pkgbase = meo-icons
 	pkgdesc = Meo Symbols Material Design 3 icon theme
 	pkgver = 0.4.0
-	pkgrel = 5
+	pkgrel = 6
 	url = https://github.com/QwQdoge/meo-kde
 	arch = any
 	license = Apache-2.0

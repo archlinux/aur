@@ -2,7 +2,7 @@
 _srcdir=meo-kde-3663bfdbc62c041727b9379ba5a34829a1763328
 pkgname=meo-icons
 pkgver=0.4.0
-pkgrel=5
+pkgrel=6
 pkgdesc="Meo Symbols Material Design 3 icon theme"
 arch=('any')
 url='https://github.com/QwQdoge/meo-kde'
