@@ -11,7 +11,7 @@
 # See https://creativecommons.org/licenses/by/4.0/deed.de
 # endregion
 pkgname=certbot-proxy
-pkgver=4.0.0
+pkgver=4.0.1
 pkgrel=1
 pkgdesc='generic dockerized nginx proxy server with certbot'
 arch=(any)
@@ -26,7 +26,7 @@ backup=(
 # NOTE: Only the service files are needed, the image is pulled from the
 # registry.
 source=("https://github.com/thaibault/certbot-proxy/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('1a3bf4b38353ae397aeb75dba703b9cc11e1f2358ac6367d34a6b0aa6023cd54')
+sha256sums=('3b21d4a5fbefb9fb31f18e5c8e6615f7b86e62ba2b22bf4e3eb33dedc8e1b258')
 copy_to_aur=true
 
 package() {
