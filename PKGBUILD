@@ -1,6 +1,6 @@
 # Maintainer: Atharva Potdar <atharva-potdar@users.noreply.github.com>
 pkgname=fraypad-bin
-pkgver=0.6.4
+pkgver=0.6.5
 pkgrel=1
 pkgdesc="High-performance virtual control software for Linux"
 arch=('x86_64')
@@ -10,12 +10,12 @@ depends=('dbus')
 provides=('fraypad')
 conflicts=('fraypad')
 source=(
-    "fraypad-${pkgver}.tar.gz::https://github.com/fraypad-hq/fraypad/releases/download/v0.6.4/fraypad-linux-x86_64.tar.gz"
-    "fraypad-tray-${pkgver}.tar.gz::https://github.com/fraypad-hq/fraypad/releases/download/v0.6.4/fraypad-tray-linux-x86_64.tar.gz"
+    "fraypad-${pkgver}.tar.gz::https://github.com/fraypad-hq/fraypad/releases/download/v0.6.5/fraypad-linux-x86_64.tar.gz"
+    "fraypad-tray-${pkgver}.tar.gz::https://github.com/fraypad-hq/fraypad/releases/download/v0.6.5/fraypad-tray-linux-x86_64.tar.gz"
 )
 sha256sums=(
-    '14b6a030ed59aaadac88a8929d5b14ad730b38cb3b4969b65c31146e070ba238'
-    '8171b1cac73fae42e095248c5500ff4614ea501f88c307ecf2d5e1ea1a6e1f71'
+    'fcc758c149b247b3fb373bbdd74c15fef7b66ffa89e78d4b1a2bd41bf12d7b25'
+    'b00e6d063f9b2e7b9b305c6b76a6a56e072a10e5a079bca45abd3c039b7fa0a6'
 )
 
 package() {
