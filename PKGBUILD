@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=cheatengine-bin
-pkgver=7.7.1
-pkgrel=2
+pkgver=7.7.3
+pkgrel=1
 pkgdesc="Memory scanner/debugger for game hacking and reverse engineering"
 arch=('x86_64')
 url="https://cheatengine.org"
@@ -13,7 +13,7 @@ conflicts=('cheatengine')
 options=('!strip' '!debug')
 source=("CheatEngineLinux${pkgver//./}.zip::https://cheatengine.org/download/CheatEngineLinux${pkgver//./}.zip"
         "user-overlay.lua")
-sha256sums=('0fb0d9043ae856acde03b5b871a2f3627ebcf674aeacd045f86d56d91a07f177'
+sha256sums=('fadacb459d1b53d2a93d06b5f9ec24b16b7c69d514afa1431ac99e2bee734501'
             '7b0341d55bb5e16d473783eb7a5ab29552e3a91ab3f9a3f0aa9f79cebafe29c5')
 
 _instdir="usr/lib/cheatengine"
@@ -29,7 +29,7 @@ package() {
     # Bundled shared libraries (RUNPATH=$ORIGIN + dlopen from CWD)
     for lib in libQt6Pas.so.6 liblua53.so libtcc-64.so libtcc-64-windows.so libtcc-32.so libtcc-32-windows.so libtcc-arm64.so \
                libcrypt.so.1.1.0 libcrypto.so.1.1 libssl.so.1.1 \
-               libceapi.so libceserver-extension_x86_64_linux.so libceserver-extension_x86_linux.so libceserver-extension_i386_linux.so; do
+               libceapi.so libceserver-extension_linux_x86_64.so libceserver-extension_linux_x86.so; do
         install -Dm755 "$lib" "${pkgdir}/${_instdir}/$lib"
     done
 
@@ -146,6 +146,8 @@ open('icon.png','wb').write(d[best[0]:best[0]+best[1]])
 }
 
 latestver() {
-    curl -fsSL https://cheatengine.org/downloads.php |
-        grep -aoP 'Download Cheat Engine \K[0-9]+(\.[0-9]+)+(?= For Linux)'
+    # The downloads page keeps the old Linux version label after a release;
+    # the version endpoint is what the client itself checks for updates.
+    curl -fsSL https://cheatengine.org/latestversion2.txt |
+        sed -n '3{s/\r$//;p;}'
 }
