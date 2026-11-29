@@ -1,5 +1,5 @@
 pkgname=rdesk-util-bin
-pkgver=1
+pkgver=1.0
 pkgrel=1
 pkgdesc="A simple and modern GUI for remote desktop administration over the LAN."
 arch=('x86_64')
@@ -22,8 +22,8 @@ optdepends=(
 
 options=('!debug' '!strip')
 
-source=("https://github.com/mijocecr/rdesk-util/releases/download/rdesk-util_v1/RDESK-Util.tar.gz")
-sha256sums=('1913e285667f0c35dec0179e6344852eeaac4c549330d6318399bba375a631ec')
+source=("https://github.com/mijocecr/rdesk-util/releases/download/rdesk-util_v1.0/RDESK-Util.tar.gz")
+sha256sums=('2fc3d925bca2dbe766f9883f4312122e15290688ce0723aea12615acab85a1eb')
 
 package() {
   install -d "$pkgdir/usr/lib/rdesk-util"
