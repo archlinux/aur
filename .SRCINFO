@@ -1,7 +1,7 @@
 pkgbase = davinci-resolve-studio-aacfix
 	pkgdesc = Professional A/V post-production software suite from Blackmagic Design. Studio edition with AAC audio decode restored (resolve-aacfix), requires license key or license dongle.
 	pkgver = 21.2
-	pkgrel = 3
+	pkgrel = 2
 	url = https://www.blackmagicdesign.com/support/family/davinci-resolve-and-fusion
 	install = davinci-resolve-studio-aacfix.install
 	arch = x86_64

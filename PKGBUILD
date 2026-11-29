@@ -20,7 +20,7 @@
 _pkgname=resolve
 pkgname=davinci-resolve-studio-aacfix
 pkgver=21.2
-pkgrel=3
+pkgrel=2
 pkgdesc='Professional A/V post-production software suite from Blackmagic Design. Studio edition with AAC audio decode restored (resolve-aacfix), requires license key or license dongle.'
 arch=('x86_64')
 url="https://www.blackmagicdesign.com/support/family/davinci-resolve-and-fusion"
