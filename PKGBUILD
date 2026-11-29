@@ -3,13 +3,12 @@ pkgname=python-comfy-kitchen
 _name=${pkgname#python-}
 _py=py3
 pkgver=0.2.41
-pkgrel=1
+pkgrel=2
 pkgdesc="Fast Kernel Library for ComfyUI with multiple compute backends"
 arch=('any')
 url="https://github.com/Comfy-Org/comfy-kitchen"
 license=('MIT')
 depends=('python' 'python-pytorch')
-provides=("python-comfy-kitchen=$pkgver")
 conflicts=('python-comfy-kitchen-cuda')
 makedepends=(python-build python-installer python-wheel python-setuptools)
 
