@@ -1,8 +1,8 @@
 # Maintainer: BarbUk <julien.virey@gmail.com>
 
 pkgname=cleanuparr
-pkgver=2.11.2
-pkgrel=2
+pkgver=2.11.3
+pkgrel=1
 pkgdesc='Automate the cleanup of unwanted or blocked files in Sonarr, Radarr, and supported download clients like qBittorrent, Deluge and Transmission.'
 arch=(x86_64 aarch64)
 url='https://github.com/Cleanuparr/Cleanuparr'
@@ -24,7 +24,7 @@ source=(
   cleanuparr.tmpfiles
   cleanuparr.install
 )
-sha256sums=('ed2baee979d46b057c6e4749a4be880dfda33979825da1141b193f9bf3a37b0b'
+sha256sums=('9b3e11dad3f268a807af16a896defdd91a48a01fb3324b34b68afce8527981be'
             'e64633347d71185ef886314a74881f81ea70cbb896f285547dfd7739ecbe0188'
             '4606d163398bbfa37f8f6b8967c0bee7c950823f766983699194828f0f8b008e'
             '9a16872bfaeb80898641efc70a92a559c49f3893b792b2ce9be9a4cf7143dbe4'
