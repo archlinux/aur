@@ -1,7 +1,7 @@
 # Maintainer: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
 
 pkgname="pipelex-tools"
-pkgver=0.14.2
+pkgver=0.15.0
 pkgrel=1
 pkgdesc="MTHDS/TOML formatter, linter, and LSP"
 
@@ -19,7 +19,7 @@ provides=("plxt")
 
 source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
 # source=("${_pypi_package}-${_pypi_version}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('c12fd6ca6bd2a449b95d4c295bdc9a4770293ba22695786483fbe10ee4772e89')
+sha256sums=('7a312bdc151ac413bee1f08261d4d9d9cd1f4102278fcc903e997d1cf23206c8')
 
 build() {
     cd "${srcdir}/${_pypi_package//-/_}-${_pypi_version}/"
