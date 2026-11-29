@@ -1,7 +1,7 @@
 # Maintainer: SteamedFish <steamedfish@hotmail.com>
 
 pkgname=onair
-pkgver=4.6.0
+pkgver=4.7.0
 pkgrel=1
 pkgdesc="SDR receiver for digital TV (DVB-T/T2, DVB-S/S2, ATSC), DAB+, FM, DRM, ADS-B, GNSS and DMR"
 arch=('x86_64' 'aarch64')
@@ -51,7 +51,7 @@ optdepends=('codec2: FreeDV and M17 speech (dlopened at run time, searched in /u
             'libsecret: store credentials for the plugin store (dlopened at run time)')
 conflicts=('onair-bin')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/adswill/OnAir/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('6e00357600a024e9623894fb8dfc4eec2e9156edfd11718612771e0440c4f743')
+sha256sums=('a90ab9a1993c3fe9091497581c78751577f304598ef2476f964d48eecc882dcf')
 
 prepare() {
     # The udev-rule / blacklist fix-it hints tell the user to run
