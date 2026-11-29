@@ -138,6 +138,11 @@ _build_native() {
     # both variants map onto the same units and each build recompiles the
     # whole graph over the other's. A target dir per variant keeps both caches
     # warm across makepkg runs.
+    #
+    # Upstream's .cargo/config.toml sets `trim-paths` on the dev and release
+    # profiles (since 19.3.0). Their nightly Cargo accepts it as stable; stable
+    # Cargo rejects the whole config unless -Ztrim-paths opts in, which
+    # RUSTC_BOOTSTRAP=1 permits.
     RUSTC_BOOTSTRAP=1 \
     CARGO_TARGET_DIR="${_target_dir}" \
     CARGO_ENCODED_RUSTFLAGS="-Ctarget-cpu=${_target_cpu}"$'\x1f'"--remap-path-prefix=${srcdir}/=" \
@@ -145,7 +150,7 @@ _build_native() {
     PCRE2_SYS_STATIC=0 \
     ZSTD_SYS_USE_PKG_CONFIG=1 \
     RUSTONIG_SYSTEM_LIBONIG=1 \
-        cargo build --frozen --ignore-rust-version \
+        cargo build -Ztrim-paths --frozen --ignore-rust-version \
             --config "${srcdir}/system-opus.toml" \
             --profile ci --package omp-natives
 
