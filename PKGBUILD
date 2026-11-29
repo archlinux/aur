@@ -15,7 +15,7 @@ optdepends=(
     'parted: GPT partition layout for Windows live USB creation'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-md5sums=('684b803da81111f4e0a0ec3d6d792f19')
+md5sums=('a39c35f8932ea36e24d3a77639aca1a6')
 build() {
     cd "${srcdir}/${pkgname}-${pkgver}"
     make CXX=g++
