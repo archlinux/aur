@@ -1,0 +1,18 @@
+pkgbase = taskview
+	pkgdesc = Linux desktop calendar built with Rust (egui/eframe) for dated, undated, and recurring tasks
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/worstmageplayer/taskview
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	makedepends = cargo
+	depends = libxkbcommon
+	depends = wayland
+	depends = libx11
+	depends = libxcb
+	depends = libglvnd
+	source = taskview-0.1.0.tar.gz::https://github.com/worstmageplayer/taskview/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = d0d3b246aec2fbad261053ba00d4e10c31fbb6bebef249d52d710bbd6ee08ea2
+
+pkgname = taskview
