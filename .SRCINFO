@@ -1,10 +1,11 @@
 pkgbase = pstoedit-nomagick
 	pkgdesc = Translates PS/PDF graphics to other vector formats (no ImageMagick dependency)
-	pkgver = 4.3
+	pkgver = 4.4
 	pkgrel = 1
 	url = https://www.pstoedit.com/
 	arch = x86_64
 	license = GPL-2.0-or-later
+	makedepends = autoconf-archive
 	makedepends = texlive-basic
 	makedepends = texlive-bin
 	makedepends = texlive-latex
@@ -18,7 +19,7 @@ pkgbase = pstoedit-nomagick
 	depends = plotutils
 	provides = pstoedit
 	conflicts = pstoedit
-	source = https://github.com/woglu/pstoedit/archive/v4.3/pstoedit-4.3.tar.gz
-	sha256sums = 36dfdc79c750930dd57e2c4a4dee2a6ab1a1fe65cd8fc4dc047dbfb6f2cfa15b
+	source = https://github.com/woglu/pstoedit/archive/v4.4/pstoedit-4.4.tar.gz
+	sha256sums = da1ba1f1ef9c96f2b8845fafb430f0492314eafb7570976f4c5b44a97bb20fd3
 
 pkgname = pstoedit-nomagick
