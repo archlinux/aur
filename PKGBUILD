@@ -1,7 +1,7 @@
 # Maintainer: xmengnet <my@liyp.cc>
 
 pkgname=finallyshell-git
-pkgver=0.4.1.preview.5.r2.g4ecd207
+pkgver=0.5.0.r0.g9b57ee5
 pkgrel=1
 pkgdesc='A source-available SSH client with a FinalShell-like layout, written in Go'
 arch=('x86_64' 'aarch64')
