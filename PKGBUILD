@@ -6,7 +6,7 @@
 _author=YVES
 _dist=Data-Dump-Streamer
 pkgname=perl-${_dist@L}
-pkgver=3.001
+pkgver=3.002
 pkgrel=1
 pkgdesc='Accurately serialize a data structure as Perl code.'
 arch=('x86_64')
@@ -16,7 +16,7 @@ depends=(
     'perl-data-dumper'
     'perl-exporter'
     'perl-io'
-    'perl>=5.18.0'
+    'perl>=5.12.0'
 )
 makedepends=('perl-extutils-makemaker')
 checkdepends=(
@@ -35,7 +35,7 @@ optdepends=(
 )
 options=('!emptydirs')
 source=("https://cpan.metacpan.org/authors/id/${_author::1}/${_author::2}/$_author/$_dist-$pkgver.tar.gz")
-sha256sums=('c5aacd11eb4f09e587b6927a09d0c66799070be0ae3751094c69ff44a7705b86')
+sha256sums=('28bd1d6d007a2e7ef2c0f40dad3e2f921c33896c1629df7ff8345215a36ae58d')
 
 build()
 {

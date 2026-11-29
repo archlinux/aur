@@ -1,6 +1,6 @@
 pkgbase = perl-data-dump-streamer
 	pkgdesc = Accurately serialize a data structure as Perl code.
-	pkgver = 3.001
+	pkgver = 3.002
 	pkgrel = 1
 	url = https://metacpan.org/dist/Data-Dump-Streamer
 	arch = x86_64
@@ -14,14 +14,14 @@ pkgbase = perl-data-dump-streamer
 	depends = perl-data-dumper
 	depends = perl-exporter
 	depends = perl-io
-	depends = perl>=5.18.0
+	depends = perl>=5.12.0
 	optdepends = perl-algorithm-diff
 	optdepends = perl-cpanel-json-xs
 	optdepends = perl-io-compress
 	optdepends = perl-mime-base64
 	optdepends = perl-padwalker>=0.99
 	options = !emptydirs
-	source = https://cpan.metacpan.org/authors/id/Y/YV/YVES/Data-Dump-Streamer-3.001.tar.gz
-	sha256sums = c5aacd11eb4f09e587b6927a09d0c66799070be0ae3751094c69ff44a7705b86
+	source = https://cpan.metacpan.org/authors/id/Y/YV/YVES/Data-Dump-Streamer-3.002.tar.gz
+	sha256sums = 28bd1d6d007a2e7ef2c0f40dad3e2f921c33896c1629df7ff8345215a36ae58d
 
 pkgname = perl-data-dump-streamer
