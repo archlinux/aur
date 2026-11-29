@@ -2,7 +2,7 @@
 
 pkgname=python-tinytuya
 _pkgname=tinytuya
-pkgver=1.21.1
+pkgver=1.21.2
 pkgrel=1
 pkgdesc="Python module to interface with Tuya WiFi smart devices"
 arch=(x86_64)
@@ -21,7 +21,7 @@ install=
 changelog=
 source=("https://github.com/jasonacox/$_pkgname/archive/refs/tags/v$pkgver.tar.gz")
 noextract=()
-sha256sums=('0dff89bf0660f789b5741cf1d16e95559f87494d31f95e850ceefde6a15b59c1')
+sha256sums=('12372978028d54c349f1a1cef93bcb7ef5b2e3fbcc8ea7604eca409585125d57')
 validpgpkeys=()
 
 build() {
