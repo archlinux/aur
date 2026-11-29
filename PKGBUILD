@@ -1,6 +1,6 @@
 # Maintainer: HurricanePootis <hurricanepootis@protonmail.com>
 pkgname=cfspeedtest
-pkgver=2.2.2
+pkgver=2.3.0
 pkgrel=1
 pkgdesc="Unofficial CLI for speed.cloudflare.com"
 arch=('x86_64' 'aarch64')
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('glibc' 'libgcc')
 makedepends=('cargo')
 source=("$url/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('20fe82a2bed7ab0e8e8b29c6ed846b057c1a4c688639054fcbfc8494c7991591')
+sha256sums=('615be78f1031102ea4bba72edc2d01c88d6b8e4c54d571297e53d3c73e7cf89c')
 
 prepare() {
 	cd "$srcdir/$pkgname-$pkgver"
