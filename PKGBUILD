@@ -2,7 +2,7 @@
 pkgbase=protonmail-bridge-free
 pkgname=(protonmail-bridge-free protonmail-bridge-free-core)
 pkgver=3.27.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Integrate ProtonMail account with any program that supports IMAP and SMTP"
 arch=(x86_64)
 url="https://github.com/ProtonMail/proton-bridge"
@@ -12,6 +12,8 @@ source=("$pkgbase::git+$url#tag=v$pkgver"
 	"https://gitlab.archlinux.org/archlinux/packaging/packages/protonmail-bridge/-/raw/03d60b89cfb30580ad1bb8bc5c86e28348fa6ad2/protonmail-bridge.service"
 	"remove-vcpkg-dependency.patch"
 	"fix-wayland-icon.patch"
+	"protonmail-bridge.sh"
+	"protonmail-bridge-core.sh"
 	# Patches from https://github.com/mnixry/proton-bridge. They make the app work for free users and only require the patches from this fork to work
 	"1.patch::https://github.com/mnixry/proton-bridge/commit/c9f2dd7383ad2b1c0d9ca97c7a0701124f475156.patch"
 	"2.patch::https://github.com/mnixry/proton-bridge/commit/3e18e82603030749fc1357b7d7e65444d45d9dd9.patch"
@@ -24,6 +26,8 @@ sha256sums=('ba962b4427120fb09feb4adfef0af5b370d01bd0dcc04f4a6dada87648adc8dc'
             '5d273f1245fec8549a3daa3fe76e22bb6c23957cf5bcb51c24f878e19c7a5692'
             '87c01adf8bfc3d3f4ee346d0bc83997a8b8e83104a7d5e53b91de58e3b13b3d7'
             '869bcdb550e2899de1fffec8288fffea8c5ce1949322982d6c22f744814aed9c'
+            'caddf21da15386232607fec37370e8c7b5aea83507a34bf49211ac39327be06b'
+            '054ecc70816ffe8d5d998ef7b7373c3c91dc8883383e41241255f23a25b6447a'
             '82fd6ae3c03b9c5c23a933ebfa48272b0590a2c0385e1867b3075b4530e5b4b9'
             'f5910692eff580dc28239283b233b57f56ede18c3989b360025d260b7e656c9c'
             'b14eab75d97b0c1e73aab426a782b3d97ef9b2edacbaaa81d2831375ccbe50aa'
@@ -50,7 +54,7 @@ prepare() {
 	sed -e 's|FILENAME_VARIABLE|OUTPUT_SCRIPT|' -i internal/frontend/bridge-gui/bridge-gui/CMakeLists.txt
 
 	# Fix binary name for lookup
-	sed -i 's|QString const exeName = "bridge"|QString const exeName = "protonmail-bridge-core"|g' internal/frontend/bridge-gui/bridge-gui/main.cpp
+	#sed -i 's|QString const exeName = "bridge"|QString const exeName = "protonmail-bridge-core"|g' internal/frontend/bridge-gui/bridge-gui/main.cpp
 }
 
 build() {
@@ -114,7 +118,8 @@ package_protonmail-bridge-free() {
 
 	install -Dm755 "$srcdir/build/bridge-gui" "$pkgdir/usr/lib/protonmail/bridge/bridge-gui"
 	install -dm755 "$pkgdir/usr/bin"
-	ln -s /usr/lib/protonmail/bridge/bridge-gui "$pkgdir/usr/bin/protonmail-bridge"
+	#ln -s /usr/lib/protonmail/bridge/bridge-gui "$pkgdir/usr/bin/protonmail-bridge"
+	install -Dm755 "$srcdir/protonmail-bridge.sh" "$pkgdir/usr/bin/protonmail-bridge"
 }
 
 package_protonmail-bridge-free-core() {
@@ -134,5 +139,6 @@ package_protonmail-bridge-free-core() {
 
 	install -Dm755 bridge "$pkgdir/usr/lib/protonmail/bridge/bridge"
 	install -dm755 "$pkgdir/usr/bin"
-	ln -s /usr/lib/protonmail/bridge/bridge "$pkgdir/usr/bin/protonmail-bridge-core"
+	#ln -s /usr/lib/protonmail/bridge/bridge "$pkgdir/usr/bin/protonmail-bridge-core"
+	install -Dm755 "$srcdir/protonmail-bridge-core.sh" "$pkgdir/usr/bin/protonmail-bridge-core"
 }

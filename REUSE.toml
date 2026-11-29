@@ -18,6 +18,8 @@ path = [
     "*.timer",
     "*.desktop",
     "*.hook",
+    "protonmail-bridge-core.sh",
+    "protonmail-bridge.sh".
 ]
 SPDX-FileCopyrightText = "2026 HurricanePootis <hurricanepootis@protonmail.com>"
 SPDX-License-Identifier = "0BSD"
