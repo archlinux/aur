@@ -1,14 +1,14 @@
 pkgbase = aeosd
 	pkgdesc = An OSD for changing screen brightness
-	pkgver = 0.4.2
-	pkgrel = 3
+	pkgver = 0.4.3
+	pkgrel = 1
 	url = https://git.sr.ht/~aeldit/aeosd
 	arch = any
 	license = GPL-2.0-only
 	makedepends = cargo
 	depends = glibc
 	depends = gcc-libs
-	source = https://git.sr.ht/~aeldit/aeosd/archive/0.4.2.tar.gz
-	sha256sums = 7baf64ba7a18b7fcda54e67ec197d167c967061da934ccbd0597245a1fd2c08b
+	source = https://git.sr.ht/~aeldit/aeosd/archive/0.4.3.tar.gz
+	sha256sums = 49a54af0113857940e4995e273fbed49a186b3aec9f86d4570c99aebc024779c
 
 pkgname = aeosd
