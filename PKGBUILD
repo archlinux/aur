@@ -3,14 +3,14 @@
 _extname=jsonpath
 pkgname=php-$_extname
 pkgdesc='Extract data using JSONPath notation for PHP'
-pkgver=3.1.0
+pkgver=5.0.0
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/supermetrics-public/pecl-jsonpath'
 license=('PHP-3.01')
-depends=('php>=8.0')
-source=("http://pecl.php.net/get/$_extname-$pkgver.tgz")
-sha256sums=('e15d3ea5e252be660e64a10e77a3ffc1455ff26c0da32392fdfb765dce0123c0')
+depends=('php>=8.3')
+source=("${pkgname}-${pkgver}.tgz::https://pecl.php.net/get/${_extname}-${pkgver}.tgz")
+sha256sums=('17b23ad80b9196e68b4c58b6748484f72de1fe1bbb8d497850a3f99792c6bbc1')
 
 prepare() {
   cd "${srcdir}/${_extname}-${pkgver}"
