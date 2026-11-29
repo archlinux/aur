@@ -9,14 +9,19 @@ pkgname=cef-vaapi
 # To update this package, update the _cef_commit and _chromium_ver variables.
 # For the CEF versioning scheme, see
 # https://chromiumembedded.github.io/cef/branches_and_building#version-number-format
-pkgver=156.0.30
+pkgver=158.0.6
 # See https://github.com/chromiumembedded/cef/tree/<release branch>
 # Also see https://chromiumembedded.github.io/cef/branches_and_building
-_cef_commit=6028375a4532fb89d23b58635f5c0d3a82c93959
+_cef_commit=23f1736e2d5e65155607a588e09ab3efd254dd38
 # the chromium version must match CHROMIUM_BUILD_COMPATIBILITY.txt in the CEF repo
-_chromium_ver=156.0.8078.93
+_chromium_ver=158.0.8127.89
+# Set to 1 to build with a different version than the one CEF expects.
+_unsupported_chromium_ver=0
 _system_clang=1
-pkgrel=3
+# Check the CRUBIT_REVISION found in tools/rust/update_rust.py
+# and keep in sync with the chromium PKGBUILD
+_crubit_rev=d757594f6f7ac27c0cf9c8ea63d9136f8e1f77ae
+pkgrel=1
 pkgdesc="Chromium Embedded Framework (CEF), simple framework for embedding Chromium-based browsers in other applications (VAAPI-enabled variant)"
 provides=("cef=$pkgver")  # provides="cef=$pkgver"
 conflicts=('cef')  # conflicts='cef'
@@ -66,6 +71,8 @@ makedepends=(
   'rsync'
   'rust'
   'rust-bindgen'
+  'rust-src'
+  'rustc-dev'
   'typescript'
   'vulkan-headers'
   'libxtst'
@@ -74,18 +81,16 @@ options=('!lto') # Chromium adds its own flags for ThinLTO
 source=(
   "chromium-$_chromium_ver-lite.tar.xz::https://commondatastorage.googleapis.com/chromium-browser-official/chromium-$_chromium_ver-lite.tar.xz"
   "cef::git+https://github.com/chromiumembedded/cef.git#commit=${_cef_commit}"
+  "git+https://chromium.googlesource.com/external/github.com/google/crubit.git#commit=$_crubit_rev"
   chromium-138-nodejs-version-check.patch
   chromium-145-fix-SYS_SECCOMP.patch
   chromium-147-rust-1.95-bytemuck.patch
-  chromium-149-use-of-undeclared-identifier-ERROR.patch
   chromium-150-revert-avx-flag-change.patch
   chromium-153-hermetic-python.patch
   chromium-155-use-system-esbuild.patch
-  chromium-156-crubit.patch
-  chromium-156-remove-private_verification_tokens.patch
-  chromium-156-revert-gn-check-includes.patch
-  chromium-156-typescript.patch
-  chromium-156-isolatedDeclarations.patch
+  chromium-158-isolatedDeclarations.patch
+  chromium-157-typescript.patch
+  chromium-158-revert-gn-check-includes.patch
   compiler-rt-adjust-paths.patch
   increase-fortify-level.patch
   glibc-2.42-baud-rate-fix.patch
@@ -95,20 +100,18 @@ source=(
   FindCEF.cmake
   chromium-154-fallback-linux-ui-portal-color-scheme.patch
 )
-sha256sums=('858bac041597aee091865adef72e39d469f40d3ed1da2136dab2073c60480a88'
-            '4ef2e056035b6772a30416fcb744de696fff4ed9b6619c9fe458990005decfd0'
+sha256sums=('c75aaa5bebf958c4dcca8a839a088a47cce5235c102feda67899ba13a5f9047d'
+            'e3690244b789574af0b525111d76dbc747e194c0ca2604903ce2a6b4e03d659d'
+            'fa10e66c8078c2e02cf7e1df0810b7c7d77b89592cc27fca7a756cc4a5ba06cb'
             '11a96ffa21448ec4c63dd5c8d6795a1998d8e5cd5a689d91aea4d2bdd13fb06e'
             '4fc040a0656a0a524dd8ad090cd129fc5b6cb21adcc66be82080165789e8c13e'
             'b9e6339221efe03540ffb360c161d93604a1fc93a5a1c53e5e9849066f987d05'
-            '951514535be65f0e2f84e82305d96292be1da353c1427ba1048ea24be70003c4'
             '5f6ccb7b945c8a13c690493723bad816b36f2f25792d47e677b56f8200907e60'
             'ebf74154266d0b6d6cc957c413f845052c5fcfce7745befb8821595cdf3f7d49'
             'ded2abcb912ac4b6ad139e56384eea8f3b470cf57ecb0baa2c2d042df7575a23'
-            '0c8bd7769496ab71116cd73ac17c096b0979fa70fb2e76676f76d34c7424449e'
-            '8170368b531a0ae70071da054db4a09a6902b8b7854083d5505570f86a73e644'
-            'c666f9b009d3a2c737501d714689677e6d474982695966651fe7cdbcbc6e5815'
-            '946d4f70daeb446b911197bca804983d305c0ee809bc5507d05451bd07fe9523'
-            'f6aefbd3f70dbda9242cf815a1dca56af729632166bc57e5067755b119cc95de'
+            '1aa9498c8056d4c40e0e5adb690b0712b263d9a29ac44953aba60af417f4199e'
+            '655a43eaff824ba27f359790c31c43abd9fc4234026b0d039b8f2633dcb057cb'
+            'a41079e62008c016c179643f085107a55b095c8e2d64867b701ff0047951b0b6'
             'ec8e49b7114e2fa2d359155c9ef722ff1ba5fe2c518fa48e30863d71d3b82863'
             'd634d2ce1fc63da7ac41f432b1e84c59b7cceabf19d510848a7cff40c8025342'
             '1c1898f263eaacbc069a8e1a3e732852350350d1dad4cb1a6bba430e3b796cd0'
@@ -254,8 +257,6 @@ prepare() {
   # https://crbug.com/456677057
   patch -Np1 -i ../glibc-2.42-baud-rate-fix.patch
 
-  patch -Np1 -i ../chromium-149-use-of-undeclared-identifier-ERROR.patch
-
   # Fix issue about missing AVX functions
   # Credit: https://github.com/ungoogled-software/ungoogled-chromium/pull/3837
   patch -Np1 -i ../chromium-150-revert-avx-flag-change.patch
@@ -266,18 +267,17 @@ prepare() {
 
   patch -Np1 -i ../chromium-155-use-system-esbuild.patch
 
-  patch -Np1 -i ../chromium-156-crubit.patch
-
-  patch -Np1 -i ../chromium-156-remove-private_verification_tokens.patch
-
-  patch -Np1 -i ../chromium-156-revert-gn-check-includes.patch
-
-  patch -Np1 -i ../chromium-156-isolatedDeclarations.patch
+  patch -Np1 -i ../chromium-158-isolatedDeclarations.patch
 
   # Work around TypeScript becoming a build dependency: disable tsgo for the
   # WebUI and point devtools at the system tsc binary
   # https://github.com/ungoogled-software/ungoogled-chromium/pull/3966
-  patch -Np1 -i ../chromium-156-typescript.patch
+  patch -Np1 -i ../chromium-157-typescript.patch
+
+  patch -Np1 -i ../chromium-158-revert-gn-check-includes.patch
+
+  # The unbundled brotli doesn't provide brotli:headers
+  sed -i '/brotli:headers/ d' third_party/pdfium/core/fxcodec/BUILD.gn
 
   # CEF: Remove sysroot requirement for non-x64 builds
   patch -Np1 -i ../cef-no-sysroot.patch
@@ -296,7 +296,8 @@ prepare() {
     third_party/jdk/current/bin \
     third_party/rust-toolchain/bin \
     third_party/dawn/tools/golang/linux-amd64/bin \
-    third_party/dawn/tools/golang/linux-arm64/bin
+    third_party/dawn/tools/golang/linux-arm64/bin \
+    third_party/rust-toolchain/crubit/lib/third_party/
 
   ln -s /usr/bin/node third_party/node/linux/node-linux-x64/bin/
   ln -s /usr/bin/node third_party/node/linux/node-linux-arm64/bin/
@@ -304,6 +305,7 @@ prepare() {
   ln -s /usr/bin/rustc third_party/rust-toolchain/bin/
   ln -s /usr/bin/go third_party/dawn/tools/golang/linux-amd64/bin/
   ln -s /usr/bin/go third_party/dawn/tools/golang/linux-arm64/bin/
+  ln -s "$srcdir/crubit" third_party/rust-toolchain/crubit/lib/third_party/crubit
 
   # remove x86_64 binary and use our own
   rm -f third_party/gperf/cipd/bin/gperf
@@ -350,9 +352,13 @@ prepare() {
   local _expected_chromium_ver=$(grep -oP "refs/tags/\K[0-9.]+" cef/CHROMIUM_BUILD_COMPATIBILITY.txt)
   if [[ "$_expected_chromium_ver" != "$_chromium_ver" ]]; then
     echo "Error: CEF expects chromium $_expected_chromium_ver, but $_chromium_ver was set in PKGBUILD" >&2
-    # There is no tarball for 156.0.8078.96, so we need to use .93
-    # exit 1
+    if ((!_unsupported_chromium_ver)); then
+      exit 1
+    fi
   fi
+
+  cd ../crubit
+  cargo fetch --locked --target host-tuple
 }
 
 pkgver() {
@@ -386,6 +392,9 @@ build() {
   # Use system ninja, remove the wrapper which only supports x86_64
   rm -f third_party/depot_tools/ninja
 
+  # /usr for pacman managed rust
+  local _rust_sysroot="/usr"
+
   # GN defines passed to CEF's gclient_hook.py via GN_DEFINES env var
   local _flags=(
     'custom_toolchain="//build/toolchain/linux/unbundle:default"'
@@ -416,6 +425,7 @@ build() {
     'use_vaapi=true'
     'use_clang_modules=false'
     'devtools_bundle=false'
+    'rust_crubit_root="//third_party/rust-toolchain/crubit/"'
   )
 
   if [[ -n ${_system_libs[icu]+set} ]]; then
@@ -442,9 +452,10 @@ build() {
     export RUSTC_BOOTSTRAP=1
 
     _flags+=(
-      'rust_sysroot_absolute="/usr"'
+      "rust_sysroot_absolute=\"$_rust_sysroot\""
       'rust_bindgen_root="/usr"'
       "rustc_version=\"$(rustc --version | awk '{ print $2 ;}')\""
+      'added_rust_stdlib_libs=["addr2line","adler2","gimli","miniz_oxide"]'
     )
   fi
 
@@ -512,6 +523,15 @@ build() {
     CXXFLAGS="${CXXFLAGS/-march=*([^ ]) }"
   fi
 
+  (
+    cd ../crubit
+    _rustc_libs="$_rust_sysroot/lib/rustlib/$(rustc --print host-tuple)/lib"
+    export CARGO_TARGET_DIR=target
+    export RUSTC_BOOTSTRAP=1
+    export RUSTFLAGS+=" -Clink-args=-Wl,-z,origin -Clink-args=-Wl,-rpath,$_rustc_libs"
+    cargo build --frozen --release -p cc_bindings_from_rs --bin cc_bindings_from_rs
+    install -Dm755 -t ../chromium-$_chromium_ver/third_party/rust-toolchain/crubit/bin/ target/release/cc_bindings_from_rs
+  )
   python3 cef/tools/gclient_hook.py
   sed -i '/__sanitizer_set_death_callback/d' v8/src/sandbox/testing.cc
 
