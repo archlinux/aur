@@ -1,0 +1,15 @@
+pkgbase = polo-tweaks
+	pkgdesc = Settings program for Polo wayland compositor
+	pkgver = 1.1.0
+	pkgrel = 1
+	url = https://github.com/KeremSoke/polo-tweaks
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = vala
+	makedepends = meson
+	depends = polo
+	depends = mate-desktop>=1.29.3
+	source = polo-tweaks-1.1.0.tar.xz::https://github.com/KeremSoke/polo-tweaks/releases/download/v1.1.0/polo-tweaks-1.1.0.tar.xz
+	sha256sums = 6e0815e4c639bfec569f4ea0954f2c57b69cae60e3784f1c69b9aa2ef5e97d07
+
+pkgname = polo-tweaks
