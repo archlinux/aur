@@ -3,15 +3,15 @@
 # Source: https://github.com/jmelahman/pkgbuilds
 
 pkgname=clive
-pkgver=0.12.17
-pkgrel=3
+pkgver=0.12.18
+pkgrel=1
 pkgdesc="⚡ Automates terminal operations."
 arch=('x86_64' 'aarch64')
 url="https://github.com/koki-develop/clive"
 license=('MIT')
 depends=('glibc')
 makedepends=('go' 'git')
-_commit='08808fc196a4c22e9d6d25ce78d78a5672325e02'
+_commit='2a54ab6b852c9d6dabf7c3637584a6c2f56a0e96'
 source=("git+https://github.com/koki-develop/clive.git#commit=$_commit")
 sha256sums=('SKIP')
 
