@@ -1,7 +1,7 @@
 # Maintainer: Hans Gaiser <hansg91@email.com>
 
 pkgname=moonshine-bin
-pkgver=0.19.0
+pkgver=0.20.0
 pkgrel=1
 _ferriscope_ver=0.2.2
 pkgdesc="Streaming server for Moonlight clients, written in Rust."
@@ -9,12 +9,15 @@ arch=('x86_64')
 url="https://github.com/hgaiser/moonshine"
 license=('BSD-2-Clause')
 depends=(
+	bash
+	bubblewrap
 	expat
-	gcc-libs
 	glibc
 	libdrm
 	libevdev
 	libffi
+	libgcc
+	libstdc++
 	libxkbcommon
 	mesa
 	opus
@@ -29,7 +32,7 @@ source=(
 	# Only for the ferriscope license texts; the layer itself is prebuilt.
 	"ferriscope-$_ferriscope_ver.tar.gz::https://github.com/hgaiser/ferriscope/archive/refs/tags/v$_ferriscope_ver.tar.gz"
 )
-sha256sums=('8bbd81e0fe8d93050c88816b9d971a72c6ee0ce3af8b37754354c07d18664fea'
+sha256sums=('281e1f4548b32285c759e3902104b346d2dcb250930c32eab27a3e1391aeb69c'
             '8fbfcce2c117e558da8955e32d7d1cba5f21863040e324b36e0dcfabc3dc1ef5')
 
 package() {
@@ -45,6 +48,7 @@ package() {
 		"$pkgdir/usr/share/licenses/$pkgname/ferriscope-swapchain-v1.xml"
 	install -Dm644 share/moonshine/moonshine@.service "$pkgdir/usr/lib/systemd/system/moonshine@.service"
 	install -Dm644 share/moonshine/60-moonshine.rules "$pkgdir/usr/lib/udev/rules.d/60-moonshine.rules"
+	install -Dm644 share/moonshine/72-moonshine-isolation.rules "$pkgdir/usr/lib/udev/rules.d/72-moonshine-isolation.rules"
 	install -Dm755 lib/ferriscope/libferriscope_wsi.so "$pkgdir/usr/lib/ferriscope/libferriscope_wsi.so"
 	install -Dm644 share/vulkan/implicit_layer.d/VkLayer_FERRISCOPE_wsi.x86_64.json \
 		"$pkgdir/usr/share/vulkan/implicit_layer.d/VkLayer_FERRISCOPE_wsi.x86_64.json"
