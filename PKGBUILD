@@ -3,8 +3,8 @@
 _pkgname='vrcx-0'
 pkgname="${_pkgname}-bin"
 pkgdesc='Friendship management tool for VRChat (Tauri version)'
-pkgver='2.35.0'
-pkgrel='1'
+pkgver='2.36.0'
+pkgrel=1
 arch=('x86_64')
 url='https://github.com/Map1en/VRCX-0'
 license=(
@@ -15,7 +15,7 @@ depends=('webkit2gtk-4.1' 'libappindicator')
 conflicts=("${_pkgname}")
 provides=("${_pkgname}")
 source=("https://github.com/Map1en/VRCX-0/releases/download/v${pkgver}/VRCX-0_${pkgver}_linux_x86_64.deb")
-sha256sums=('eefb339ee2ee9d43ba83880fb18d5e1d17d3368954ce8f2845b123fd2a40cb64')
+sha256sums=('d9c800b5974d2692572911fd6beaadbdfd01db7a61f2de3702e42f22e034455c')
 
 package() {
   cd "$srcdir"
