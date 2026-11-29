@@ -1,0 +1,26 @@
+pkgbase = cosmic-ext-tasks
+	pkgdesc = A simple task management application for the COSMIC desktop
+	pkgver = 0.4.2
+	pkgrel = 1
+	url = https://github.com/cosmic-ext-orbit/cosmic-ext-tasks
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	checkdepends = appstream
+	checkdepends = desktop-file-utils
+	makedepends = cargo
+	makedepends = git
+	makedepends = just
+	depends = hicolor-icon-theme
+	depends = libxkbcommon
+	provides = tasks
+	conflicts = tasks
+	conflicts = tasks-git
+	conflicts = cosmic-tasks
+	conflicts = cosmic-tasks-git
+	conflicts = cosmic-ext-tasks-git
+	replaces = tasks
+	source = git+https://github.com/cosmic-ext-orbit/cosmic-ext-tasks.git#tag=0.4.2
+	sha256sums = SKIP
+
+pkgname = cosmic-ext-tasks
