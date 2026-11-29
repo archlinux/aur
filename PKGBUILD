@@ -2,7 +2,7 @@
 
 pkgname=python-django-ipware
 _name=${pkgname#python-}
-pkgver=8.0.0
+pkgver=9.0.1
 pkgrel=1
 pkgdesc='A Django application to retrieve clients IP address'
 arch=(any)
@@ -11,7 +11,7 @@ license=("MIT")
 depends=("python" "python-django" "python-ipware")
 makedepends=("python-build" "python-installer" "python-setuptools" "python-wheel")
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('39c722fd977367a916d430880b6fbdf4407533ecfaf43b10d6ec6e32473dddc6')
+sha256sums=('1124afa4d46b00dec668c2d5a9685b05dee2ba6d6cfb3a6d41e55aa1c0d2cdc1')
 
 build() {
     cd "$_name-$pkgver"
