@@ -1,6 +1,6 @@
 pkgbase = pt-depiler
 	pkgdesc = A web extension that can improve the efficiency of PT sites, based on PT-Plugin-Plus and Manifest v3.
-	pkgver = 0.0.6.2145
+	pkgver = 0.0.6.2154
 	pkgrel = 1
 	url = https://github.com/pt-plugins/PT-depiler
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = pt-depiler
 	optdepends = ptd-cli: Command-line interface for the PT-Depiler
 	provides = pt-depiler
 	conflicts = pt-depiler
-	source = pt-depiler::git+https://github.com/pt-plugins/PT-depiler.git#tag=v0.0.6.2145
-	sha256sums = ea8484960a1d9d8bc13ebf9af78f1e4984f96e75d650213b9ea39e4f68276b42
+	source = pt-depiler::git+https://github.com/pt-plugins/PT-depiler.git#tag=v0.0.6.2154
+	sha256sums = 5b4c92e128e710a6388d1041beb88c39f415d8e54627b56f121e7f3376334267
 
 pkgname = pt-depiler
