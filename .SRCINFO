@@ -1,6 +1,6 @@
 pkgbase = irkt-git
 	pkgdesc = Modern terminal IRC client: full IRCv3, SASL/CertFP, inline images (Kitty/iTerm2/Sixel)
-	pkgver = 0.3.20.r1.gadaed07
+	pkgver = 0.3.21.r0.g61e2cdf
 	pkgrel = 1
 	url = https://github.com/prietus/irkt
 	arch = x86_64
