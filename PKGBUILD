@@ -1,11 +1,13 @@
+# Maintainer: Fermín Olaiz <fermin@olaiz.net>
 # Maintainer: Christian Hesse <mail@eworm.de>
 # Maintainer: Robin Candau <antiz@archlinux.org>
+# Contribtor: David Rankin <drankinatty@gmail.com>
 # Contributor: Maxime Gauduin <alucryd@archlinux.org>
 # Contributor: TingPing <tingping@tingping.se>
 
 pkgname=hexchat
 pkgver=2.16.2
-pkgrel=5
+pkgrel=6
 pkgdesc='A popular and easy to use graphical IRC (chat) client'
 arch=('x86_64')
 url='https://hexchat.github.io/'
@@ -18,8 +20,18 @@ optdepends=('enchant: Spell check'
             'lua: Lua plugin'
             'perl: Perl plugin'
             'python-cffi: Python plugin')
-source=("git+https://github.com/hexchat/hexchat.git#tag=v${pkgver}")
-sha256sums=('5d9e457ba10ac756b96561db098bbb2bc7e63de4e1552be570f1b5175eddf313')
+source=("git+https://github.com/hexchat/hexchat.git#tag=v${pkgver}"
+        "openssl_ERR_remove_state.patch")
+sha256sums=('5d9e457ba10ac756b96561db098bbb2bc7e63de4e1552be570f1b5175eddf313'
+            '5a0160afe972fb9bfc3b4e1e509cf81f9fb8e9a9e247db466efd6c9f3e190639')
+
+prepare() {
+  cd "$srcdir/$pkgname"
+  # update c version from gnu89 to gnu99
+  sed -i 's/c_std=gnu89/c_std=gnu99/' meson.build
+  # include patch for openssl 4 removal of ERR_remove_state (ERR_STATE is opaque now)
+  patch -Np1 -i ../openssl_ERR_remove_state.patch
+}
 
 build() {
   arch-meson hexchat build \

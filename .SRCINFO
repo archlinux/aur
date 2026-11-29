@@ -1,7 +1,7 @@
 pkgbase = hexchat
 	pkgdesc = A popular and easy to use graphical IRC (chat) client
 	pkgver = 2.16.2
-	pkgrel = 5
+	pkgrel = 6
 	url = https://hexchat.github.io/
 	arch = x86_64
 	license = GPL-2.0-or-later
@@ -29,6 +29,8 @@ pkgbase = hexchat
 	optdepends = perl: Perl plugin
 	optdepends = python-cffi: Python plugin
 	source = git+https://github.com/hexchat/hexchat.git#tag=v2.16.2
+	source = openssl_ERR_remove_state.patch
 	sha256sums = 5d9e457ba10ac756b96561db098bbb2bc7e63de4e1552be570f1b5175eddf313
+	sha256sums = 5a0160afe972fb9bfc3b4e1e509cf81f9fb8e9a9e247db466efd6c9f3e190639
 
 pkgname = hexchat

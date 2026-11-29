@@ -1,0 +1,17 @@
+diff -ruNb a/src/common/ssl.c b/src/common/ssl.c
+--- a/src/common/ssl.c	2026-11-28 20:46:50.198647185 -0600
++++ b/src/common/ssl.c	2026-11-28 23:49:00.821142880 -0600
+@@ -354,8 +354,13 @@
+ 	ERR_remove_thread_state (NULL);
+ #endif
+ #else
++/* add check for openssl < 4.0 for ERR_remove_state, completely removed in 4.0 making
++ * ERR_STATE opaque: https://docs.openssl.org/master/man7/ossl-removed-api/#description
++ */
++#if OPENSSL_VERSION_NUMBER < 0x40000000L
+ 	ERR_remove_state (0);
+ #endif
++#endif
+ }
+ 
+ /* Hostname validation code based on OpenBSD's libtls. */
