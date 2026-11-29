@@ -1,7 +1,7 @@
 # Maintainer: danalec
 pkgname=rgy-search-znver4-bin
 install='rgy-search-znver4-bin.install'
-pkgver=0.1.10.4
+pkgver=0.1.10.5
 pkgrel=1
 pkgdesc="Whole-filesystem name search and content search in one stack (AMD Zen 4 optimized binary release)"
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('glibc' 'gcc-libs')
 provides=('rgy-search-bin')
 conflicts=('rgy-search-bin' 'rgy-search-avx2-bin')
 source=("rgy-v${pkgver}-znver4-linux.tar.gz::https://github.com/danalec/rgy/releases/download/rgy-v${pkgver}/rgy-v${pkgver}-znver4-linux.tar.gz")
-sha256sums=('c7f485488e3a2653c8b74fedf3df30123e7a1f7ffc2df8a54145f321a4d214da')
+sha256sums=('0b5af8672a7bae57e48ec6f7d130a25f1c0b5f0a4f76f728ef0d768af0c94225')
 options=('!strip')
 
 package() {
