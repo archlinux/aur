@@ -1,6 +1,6 @@
 pkgbase = python-web-pdb
 	pkgdesc = Web interface for Python’s built-in PDB debugger.
-	pkgver = 1.6.3
+	pkgver = 2.0.1
 	pkgrel = 1
 	url = https://github.com/romanvm/python-web-pdb
 	arch = any
@@ -10,9 +10,7 @@ pkgbase = python-web-pdb
 	makedepends = python-installer
 	makedepends = python-wheel
 	depends = python
-	depends = python-bottle
-	depends = python-asyncore-wsgi
-	source = https://files.pythonhosted.org/packages/source/w/web-pdb/web-pdb-1.6.3.tar.gz
-	sha256sums = cc8169d5b0edfd6090029bc7452a2928786dbcad9dc9f228e8eb45351b88f6e9
+	source = https://files.pythonhosted.org/packages/source/w/web-pdb/web_pdb-2.0.1.tar.gz
+	sha256sums = 7d0bf3e5a844780450d02969d72d9ddfd8b514d7d0393babd6dd53c8b746b6e4
 
 pkgname = python-web-pdb
