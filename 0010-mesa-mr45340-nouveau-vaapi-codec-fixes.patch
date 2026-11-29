@@ -1,0 +1,840 @@
+From 1fcec6d3eabe0c088415e02ff8cee794f1cf0ad6 Mon Sep 17 00:00:00 2001
+From: Francesco Stimola
+ <1268108-francesco-stimola@users.noreply.gitlab.freedesktop.org>
+Date: Sat, 17 Oct 2026 21:34:24 +0200
+Subject: [PATCH] nouveau: keep H.264 references in the same VP slot
+
+VP3 to VP5 identify reference pictures by their slot (fifo_idx), and the
+motion vectors stored with each picture refer to those slots. ffmpeg
+puts the newest reference first, so the slots shift and B frames with
+temporal direct prediction use the wrong pictures, which shows as blocks
+in moving areas.
+
+Keep each reference in the slot it already had and put new references
+in free slots.
+
+Cc: mesa-stable
+Tested-by: Youssef Mahmoud <youssefma255681@gmail.com>
+Tested-by: MrNoname3 <1271030-MrNonam3@users.noreply.gitlab.freedesktop.org>
+Generated-by: LLM
+---
+ .../drivers/nouveau/nouveau_vp3_video.h       |  2 ++
+ .../drivers/nouveau/nouveau_vp3_video_vp.c    | 32 ++++++++++++++++---
+ 2 files changed, 29 insertions(+), 5 deletions(-)
+
+diff --git a/src/gallium/drivers/nouveau/nouveau_vp3_video.h b/src/gallium/drivers/nouveau/nouveau_vp3_video.h
+index e49080733616..47c555ad87a3 100644
+--- a/src/gallium/drivers/nouveau/nouveau_vp3_video.h
++++ b/src/gallium/drivers/nouveau/nouveau_vp3_video.h
+@@ -110,6 +110,8 @@ struct nouveau_vp3_decoder {
+       unsigned decoded_bottom : 1;
+       unsigned decoded_first : 1;
+    } refs[17];
++   /* H.264 reference pictures by fifo_idx - 1, as the last picture used them */
++   struct nouveau_vp3_video_buffer *h264_refs[16];
+    unsigned fence_seq, fw_sizes, last_frame_num, tmp_stride, ref_stride;
+ 
+    unsigned bsp_idx, vp_idx, ppp_idx;
+diff --git a/src/gallium/drivers/nouveau/nouveau_vp3_video_vp.c b/src/gallium/drivers/nouveau/nouveau_vp3_video_vp.c
+index 4e5a46ce3bbd..00d521c49341 100644
+--- a/src/gallium/drivers/nouveau/nouveau_vp3_video_vp.c
++++ b/src/gallium/drivers/nouveau/nouveau_vp3_video_vp.c
+@@ -235,7 +235,7 @@ nouveau_vp3_fill_picparm_h264_vp(struct nouveau_vp3_decoder *dec,
+                                  char *map)
+ {
+    struct h264_picparm_vp stub_h = {}, *h = &stub_h;
+-   unsigned ring, i, j = 0;
++   unsigned ring, i, j = 0, num_refs, slot[16];
+    assert(offsetof(struct h264_picparm_vp, u224) == 0x224);
+    *is_ref = d->is_reference;
+    dec->last_frame_num = d->frame_num;
+@@ -278,10 +278,33 @@ nouveau_vp3_fill_picparm_h264_vp(struct nouveau_vp3_decoder *dec,
+    memcpy(h->m4x4, d->pps->ScalingList4x4, sizeof(h->m4x4));
+    memcpy(h->m8x8, d->pps->ScalingList8x8, sizeof(h->m8x8));
+    h->u220 = 0;
+-   for (i = 0; i < d->num_ref_frames; ++i) {
+-      if (!d->ref[i])
+-         break;
++
++   /* The motion vectors VP stores with a picture name the pictures they
++    * point to by fifo_idx. Temporal direct prediction in B slices reads the
++    * vectors of the colocated picture, so these names must still point to
++    * the same pictures: a reference keeps its fifo_idx for as long as it is
++    * one. Applications may reorder the reference list at every picture
++    * (ffmpeg puts the newest reference first), so keep each reference in
++    * the slot it had for the previous picture and put new ones in free
++    * slots.
++    */
++   for (num_refs = 0; num_refs < d->num_ref_frames && d->ref[num_refs]; ++num_refs) {
++      for (j = 0; j < 16 && dec->h264_refs[j] != (void *)d->ref[num_refs]; ++j);
++      slot[num_refs] = j;
++      if (j < 16)
++         refs[j] = dec->h264_refs[j];
++   }
++   for (i = 0; i < num_refs; ++i) {
++      if (slot[i] < 16)
++         continue;
++      for (j = 0; refs[j]; ++j);
++      slot[i] = j;
+       refs[j] = (struct nouveau_vp3_video_buffer *)d->ref[i];
++   }
++   memcpy(dec->h264_refs, refs, sizeof(dec->h264_refs));
++
++   for (i = 0; i < num_refs; ++i) {
++      j = slot[i];
+       h->refs[j].fifo_idx = j + 1;
+       h->refs[j].tmp_idx = refs[j]->valid_ref;
+       assert(dec->refs[refs[j]->valid_ref].vidbuf == refs[j]);
+@@ -302,7 +325,6 @@ nouveau_vp3_fill_picparm_h264_vp(struct nouveau_vp3_decoder *dec,
+          dec->refs[refs[j]->valid_ref].decoded_bottom && d->bottom_is_reference[i] ?
+          1 + d->is_long_term[i] : 0;
+       h->refs[j].pad = 0;
+-      j++;
+    }
+    for (; i < 16; ++i)
+       assert(!d->ref[i]);
+-- 
+GitLab
+
+
+From 1f2b23a0006e737c3873a30d1f57210c19094a7f Mon Sep 17 00:00:00 2001
+From: Francesco Stimola
+ <1268108-francesco-stimola@users.noreply.gitlab.freedesktop.org>
+Date: Thu, 26 Nov 2026 10:09:24 +0100
+Subject: [PATCH] nouveau: don't advertise H.264 High 10, 4:2:2 and 4:4:4
+
+The VP2 to VP5 decoders only handle 8-bit 4:2:0 H.264: they take NV12
+surfaces only and never read the bit depth or chroma format. Both
+get_video_param functions still report every H.264 profile as supported,
+so the VA frontend lists VAProfileH264High10 and FFmpeg uses it for
+10-bit streams instead of decoding them in software.
+
+Only report H.264 profiles up to High.
+
+Generated-by: LLM
+---
+ src/gallium/drivers/nouveau/nouveau_vp3_video.c | 2 +-
+ src/gallium/drivers/nouveau/nv50/nv84_video.c   | 3 ++-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/src/gallium/drivers/nouveau/nouveau_vp3_video.c b/src/gallium/drivers/nouveau/nouveau_vp3_video.c
+index 4d193102c63a..aeabb8c5bb30 100644
+--- a/src/gallium/drivers/nouveau/nouveau_vp3_video.c
++++ b/src/gallium/drivers/nouveau/nouveau_vp3_video.c
+@@ -503,7 +503,7 @@ nouveau_vp3_screen_get_video_param(struct pipe_screen *pscreen,
+    case PIPE_VIDEO_CAP_SUPPORTED:
+       return entrypoint == PIPE_VIDEO_ENTRYPOINT_BITSTREAM &&
+          profile >= PIPE_VIDEO_PROFILE_MPEG1 &&
+-         profile < PIPE_VIDEO_PROFILE_HEVC_MAIN &&
++         profile <= PIPE_VIDEO_PROFILE_MPEG4_AVC_HIGH &&
+          firmware_present(pscreen, profile);
+    case PIPE_VIDEO_CAP_MAX_WIDTH:
+       switch (codec) {
+diff --git a/src/gallium/drivers/nouveau/nv50/nv84_video.c b/src/gallium/drivers/nouveau/nv50/nv84_video.c
+index 3b9cf51fc284..9dc53792724f 100644
+--- a/src/gallium/drivers/nouveau/nv50/nv84_video.c
++++ b/src/gallium/drivers/nouveau/nv50/nv84_video.c
+@@ -818,7 +818,8 @@ nv84_screen_get_video_param(struct pipe_screen *pscreen,
+    switch (param) {
+    case PIPE_VIDEO_CAP_SUPPORTED:
+       codec = u_reduce_video_profile(profile);
+-      return (codec == PIPE_VIDEO_FORMAT_MPEG4_AVC ||
++      return ((codec == PIPE_VIDEO_FORMAT_MPEG4_AVC &&
++               profile <= PIPE_VIDEO_PROFILE_MPEG4_AVC_HIGH) ||
+               codec == PIPE_VIDEO_FORMAT_MPEG12) &&
+          firmware_present(pscreen, codec);
+    case PIPE_VIDEO_CAP_MAX_WIDTH:
+-- 
+GitLab
+
+
+From 3e464d2da515aa5ad33ba503490b4dca8f826051 Mon Sep 17 00:00:00 2001
+From: Francesco Stimola
+ <1268108-francesco-stimola@users.noreply.gitlab.freedesktop.org>
+Date: Wed, 25 Nov 2026 21:38:20 +0100
+Subject: [PATCH] nouveau: report the size of exported buffers
+
+nouveau_screen_bo_get_handle never set whandle->size, so
+vaExportSurfaceHandle gave every object a size of 0. GStreamer's VA
+plugin warns about a driver bug for each plane of each surface and reads
+the size from the fd instead.
+
+Set it to the size of the buffer object.
+
+Generated-by: LLM
+---
+ src/gallium/drivers/nouveau/nouveau_screen.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/gallium/drivers/nouveau/nouveau_screen.c b/src/gallium/drivers/nouveau/nouveau_screen.c
+index b144b8977e7e..f483f255c24d 100644
+--- a/src/gallium/drivers/nouveau/nouveau_screen.c
++++ b/src/gallium/drivers/nouveau/nouveau_screen.c
+@@ -145,6 +145,7 @@ nouveau_screen_bo_get_handle(struct pipe_screen *pscreen,
+                              struct winsys_handle *whandle)
+ {
+    whandle->stride = stride;
++   whandle->size = bo->size;
+ 
+    if (whandle->type == WINSYS_HANDLE_TYPE_SHARED) {
+       return nouveau_bo_name_get(bo, &whandle->handle) == 0;
+-- 
+GitLab
+
+
+From 81a79f24b00e676c1f51adcf8d0e1bfe706f8947 Mon Sep 17 00:00:00 2001
+From: Francesco Stimola
+ <1268108-francesco-stimola@users.noreply.gitlab.freedesktop.org>
+Date: Wed, 25 Nov 2026 15:59:57 +0100
+Subject: [PATCH] nouveau: add a start code to vc1 simple and main pictures
+
+VP3 to VP5's BSP expects a start code in front of each VC-1 picture. The
+VA frontend only adds one for Advanced profile, so Simple and Main
+pictures decode to garbage, and VP can hang on a later picture.
+
+Add the frame start code in front of Simple and Main pictures, and drop
+the assert against Simple in nouveau_vp3_fill_picparm_vc1_vp, which made
+debug builds abort on the first Simple picture.
+
+Tested-by: MrNoname3 <1271030-MrNonam3@users.noreply.gitlab.freedesktop.org>
+Generated-by: LLM
+---
+ src/gallium/drivers/nouveau/nouveau_vp3_video_bsp.c | 12 ++++++++++++
+ src/gallium/drivers/nouveau/nouveau_vp3_video_vp.c  |  1 -
+ 2 files changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/src/gallium/drivers/nouveau/nouveau_vp3_video_bsp.c b/src/gallium/drivers/nouveau/nouveau_vp3_video_bsp.c
+index a81090b575d3..92b8da42d231 100644
+--- a/src/gallium/drivers/nouveau/nouveau_vp3_video_bsp.c
++++ b/src/gallium/drivers/nouveau/nouveau_vp3_video_bsp.c
+@@ -220,6 +220,18 @@ nouveau_vp3_bsp_begin(struct nouveau_vp3_decoder *dec)
+    memset(dec->bsp_ptr, 0, 0x200);
+ #endif
+    dec->bsp_ptr += 0x200;
++
++   /* BSP expects a start code in front of each VC-1 picture. Advanced
++    * profile bitstreams come with one, Simple and Main ones don't.
++    */
++   if (u_reduce_video_profile(dec->base.profile) == PIPE_VIDEO_FORMAT_VC1 &&
++       dec->base.profile != PIPE_VIDEO_PROFILE_VC1_ADVANCED) {
++      static const uint8_t start_code[] = { 0x00, 0x00, 0x01, 0x0d };
++
++      memcpy(dec->bsp_ptr, start_code, sizeof(start_code));
++      dec->bsp_ptr += sizeof(start_code);
++      str_bsp->w0[0] += sizeof(start_code);
++   }
+ }
+ 
+ void
+diff --git a/src/gallium/drivers/nouveau/nouveau_vp3_video_vp.c b/src/gallium/drivers/nouveau/nouveau_vp3_video_vp.c
+index 00d521c49341..8029aba3f6ef 100644
+--- a/src/gallium/drivers/nouveau/nouveau_vp3_video_vp.c
++++ b/src/gallium/drivers/nouveau/nouveau_vp3_video_vp.c
+@@ -371,7 +371,6 @@ nouveau_vp3_fill_picparm_vc1_vp(struct nouveau_vp3_decoder *dec,
+ {
+    struct vc1_picparm_vp *vc = (struct vc1_picparm_vp *)map;
+    unsigned ring;
+-   assert(dec->base.profile != PIPE_VIDEO_PROFILE_VC1_SIMPLE);
+    *is_ref = d->picture_type <= 1;
+ 
+    nouveau_vp3_ycbcr_offsets(dec, &vc->ofs[1], &vc->ofs[3], &vc->ofs[4]);
+-- 
+GitLab
+
+
+From 3af5cb8a121dd8202710d8408fe5b364471bbcfd Mon Sep 17 00:00:00 2001
+From: Francesco Stimola
+ <1268108-francesco-stimola@users.noreply.gitlab.freedesktop.org>
+Date: Wed, 25 Nov 2026 15:59:58 +0100
+Subject: [PATCH] nouveau: pick the vc1 microcode for each picture type
+
+nouveau loads vuc-vc1-0 for every VC-1 picture. NVIDIA's driver loads
+vuc-vc1-1 for fields and vuc-vc1-2 for interlaced frames: with the
+progressive one, VP decodes the second field of a frame wrongly, and the
+frames after it too, and a stream mixing fields with interlaced frames
+hangs it.
+
+Load all three and pick one for each picture. Where this is untested
+(VP3 and VP5) or vuc-vc1-1 or 2 is missing, refuse interlaced pictures
+instead, so that end_frame fails and the application can fall back to
+software decoding.
+
+Tested-by: MrNoname3 <1271030-MrNonam3@users.noreply.gitlab.freedesktop.org>
+Generated-by: LLM
+---
+ .../drivers/nouveau/nouveau_vp3_video.c       | 76 ++++++++++++++-----
+ .../drivers/nouveau/nouveau_vp3_video.h       | 41 ++++++++++
+ .../drivers/nouveau/nouveau_vp3_video_vp.c    |  2 -
+ src/gallium/drivers/nouveau/nv50/nv98_video.c | 23 +++++-
+ .../drivers/nouveau/nv50/nv98_video_vp.c      | 11 ++-
+ src/gallium/drivers/nouveau/nvc0/nvc0_video.c |  8 +-
+ .../drivers/nouveau/nvc0/nvc0_video_vp.c      | 11 ++-
+ 7 files changed, 143 insertions(+), 29 deletions(-)
+
+diff --git a/src/gallium/drivers/nouveau/nouveau_vp3_video.c b/src/gallium/drivers/nouveau/nouveau_vp3_video.c
+index 7753f22764fa..4d193102c63a 100644
+--- a/src/gallium/drivers/nouveau/nouveau_vp3_video.c
++++ b/src/gallium/drivers/nouveau/nouveau_vp3_video.c
+@@ -301,31 +301,20 @@ static void vp4_getpath(enum pipe_video_profile profile, char *path)
+    }
+ }
+ 
+-int
+-nouveau_vp3_load_firmware(struct nouveau_vp3_decoder *dec,
+-                          enum pipe_video_profile profile,
+-                          unsigned chipset)
++static int
++vp3_read_firmware(const char *path, void *map, enum pipe_video_profile profile,
++                  unsigned *fw_sizes)
+ {
+    int fd;
+-   char path[PATH_MAX];
+    ssize_t r;
+    uint32_t *end, endval;
+-   struct nouveau_screen *screen = nouveau_screen(dec->base.context->screen);
+-
+-   if (chipset >= 0xa3 && chipset != 0xaa && chipset != 0xac)
+-      vp4_getpath(profile, path);
+-   else
+-      vp3_getpath(profile, path);
+-
+-   if (BO_MAP(screen, dec->fw_bo, NOUVEAU_BO_WR, dec->client))
+-      return 1;
+ 
+    fd = open(path, O_RDONLY | O_CLOEXEC);
+    if (fd < 0) {
+       fprintf(stderr, "opening firmware file %s failed: %m\n", path);
+       return 1;
+    }
+-   r = read(fd, dec->fw_bo->map, 0x4000);
++   r = read(fd, map, 0x4000);
+    close(fd);
+ 
+    if (r < 0) {
+@@ -343,32 +332,79 @@ nouveau_vp3_load_firmware(struct nouveau_vp3_decoder *dec,
+       return 1;
+    }
+ 
+-   end = dec->fw_bo->map + r - 4;
++   end = map + r - 4;
+    endval = *end;
+    while (endval == *end)
+       end--;
+ 
+-   r = (intptr_t)end - (intptr_t)dec->fw_bo->map + 4;
++   r = (intptr_t)end - (intptr_t)map + 4;
+ 
+    switch (u_reduce_video_profile(profile)) {
+       case PIPE_VIDEO_FORMAT_MPEG12: {
+          assert((r & 0xff) == 0xe0);
+-         dec->fw_sizes = (0x2e0<<16) | (r - 0x2e0);
++         *fw_sizes = (0x2e0<<16) | (r - 0x2e0);
+          break;
+       }
+       case PIPE_VIDEO_FORMAT_VC1: {
+          assert((r & 0xff) == 0xac);
+-         dec->fw_sizes = (0x3ac<<16) | (r - 0x3ac);
++         *fw_sizes = (0x3ac<<16) | (r - 0x3ac);
+          break;
+       }
+       case PIPE_VIDEO_FORMAT_MPEG4_AVC: {
+          assert((r & 0xff) == 0x70);
+-         dec->fw_sizes = (0x370<<16) | (r - 0x370);
++         *fw_sizes = (0x370<<16) | (r - 0x370);
+          break;
+       }
+       default:
+          return 1;
+    }
++   return 0;
++}
++
++int
++nouveau_vp3_load_firmware(struct nouveau_vp3_decoder *dec,
++                          enum pipe_video_profile profile,
++                          unsigned chipset)
++{
++   char path[PATH_MAX];
++   bool vp4 = chipset >= 0xa3 && chipset != 0xaa && chipset != 0xac;
++   struct nouveau_screen *screen = nouveau_screen(dec->base.context->screen);
++
++   if (vp4)
++      vp4_getpath(profile, path);
++   else
++      vp3_getpath(profile, path);
++
++   if (BO_MAP(screen, dec->fw_bo, NOUVEAU_BO_WR, dec->client))
++      return 1;
++
++   if (vp3_read_firmware(path, dec->fw_bo->map, profile, &dec->fw_sizes))
++      return 1;
++
++   /* The microcode for interlaced pictures, see nouveau_vp3_vc1_fw_image().
++    * Only tested on GT21x and Fermi so far: on VP3, and unless both files
++    * are there, interlaced pictures are refused.
++    */
++   if (u_reduce_video_profile(profile) == PIPE_VIDEO_FORMAT_VC1) {
++      char paths[2][PATH_MAX];
++      struct stat s;
++      bool present = vp4 && chipset < 0xd0;
++
++      dec->vc1_fw_sizes[0] = dec->fw_sizes;
++      for (unsigned i = 0; i < 2; ++i) {
++         snprintf(paths[i], sizeof(paths[i]),
++                  vp4 ? "/lib/firmware/nouveau/vuc-vc1-%u" :
++                        "/lib/firmware/nouveau/vuc-vp3-vc1-%u", i + 1);
++         present = present && !stat(paths[i], &s);
++      }
++      for (unsigned i = 0; i < 2 && present; ++i)
++         present = !vp3_read_firmware(paths[i], (char *)dec->fw_bo->map +
++                                      (i + 1) * NOUVEAU_VP3_VC1_FW_STRIDE,
++                                      profile, &dec->vc1_fw_sizes[i + 1]);
++      if (!present)
++         dec->vc1_fw_sizes[1] = dec->vc1_fw_sizes[2] = 0;
++   }
++
+    munmap(dec->fw_bo->map, dec->fw_bo->size);
+    dec->fw_bo->map = NULL;
+    return 0;
+diff --git a/src/gallium/drivers/nouveau/nouveau_vp3_video.h b/src/gallium/drivers/nouveau/nouveau_vp3_video.h
+index 47c555ad87a3..2b8de643a1fd 100644
+--- a/src/gallium/drivers/nouveau/nouveau_vp3_video.h
++++ b/src/gallium/drivers/nouveau/nouveau_vp3_video.h
+@@ -114,14 +114,55 @@ struct nouveau_vp3_decoder {
+    struct nouveau_vp3_video_buffer *h264_refs[16];
+    unsigned fence_seq, fw_sizes, last_frame_num, tmp_stride, ref_stride;
+ 
++   /* VC-1 has one VP microcode per picture type, vuc-vc1-0 to 2, loaded
++    * NOUVEAU_VP3_VC1_FW_STRIDE apart in fw_bo. 1 and 2 are 0 unless both
++    * were loaded.
++    */
++   unsigned vc1_fw_sizes[3];
++
+    unsigned bsp_idx, vp_idx, ppp_idx;
+ 
+    /* End of the bsp bo where new data should be appended between one begin/end
+     * frame.
+     */
+    char *bsp_ptr;
++
++   /* The current picture was refused, see nouveau_vp3_vc1_refused() */
++   bool skip_picture;
+ };
+ 
++#define NOUVEAU_VP3_VC1_FW_STRIDE 0x4000
++
++/* The VC-1 microcode for a picture, as NVIDIA's driver picks it:
++ * vuc-vc1-0 for progressive pictures, vuc-vc1-1 for fields, vuc-vc1-2 for
++ * interlaced frames. frame_coding_mode is 0 progressive, 1 interlaced
++ * frame, 2 field, as the VA frontend passes it.
++ */
++static inline unsigned
++nouveau_vp3_vc1_fw_image(const struct pipe_vc1_picture_desc *d)
++{
++   static const unsigned image[3] = { 0, 2, 1 };
++
++   return d->frame_coding_mode < 3 ? image[d->frame_coding_mode] : 0;
++}
++
++/* Interlaced VC-1 pictures need their own microcode. Without it (VP5 has no
++ * fw_bo, it isn't loaded where untested, or a file is missing) VP decodes
++ * them wrongly and can hang, so they are refused instead and the
++ * application can decode them in software.
++ */
++static inline bool
++nouveau_vp3_vc1_refused(struct nouveau_vp3_decoder *dec,
++                        struct pipe_picture_desc *picture)
++{
++   struct pipe_vc1_picture_desc *d = (struct pipe_vc1_picture_desc *)picture;
++
++   return u_reduce_video_profile(dec->base.profile) == PIPE_VIDEO_FORMAT_VC1 &&
++          d->frame_coding_mode != 0 &&
++          (d->frame_coding_mode > 2 ||
++           !dec->vc1_fw_sizes[nouveau_vp3_vc1_fw_image(d)]);
++}
++
+ struct comm {
+    uint32_t bsp_cur_index; // 000
+    uint32_t byte_ofs; // 004
+diff --git a/src/gallium/drivers/nouveau/nouveau_vp3_video_vp.c b/src/gallium/drivers/nouveau/nouveau_vp3_video_vp.c
+index 8029aba3f6ef..63264a79d052 100644
+--- a/src/gallium/drivers/nouveau/nouveau_vp3_video_vp.c
++++ b/src/gallium/drivers/nouveau/nouveau_vp3_video_vp.c
+@@ -422,8 +422,6 @@ void nouveau_vp3_vp_caps(struct nouveau_vp3_decoder *dec, union pipe_desc desc,
+    case PIPE_VIDEO_FORMAT_VC1: {
+       *caps = nouveau_vp3_fill_picparm_vc1_vp(dec, desc.vc1, refs, is_ref, vp);
+       nouveau_vp3_handle_references(dec, refs, dec->fence_seq, target);
+-      if (desc.vc1->frame_coding_mode == 3)
+-         debug_printf("Field-Interlaced possibly incorrectly handled\n");
+       dec->refs[target->valid_ref].decoded_top = 1;
+       dec->refs[target->valid_ref].decoded_bottom = 1;
+       return;
+diff --git a/src/gallium/drivers/nouveau/nv50/nv98_video.c b/src/gallium/drivers/nouveau/nv50/nv98_video.c
+index 220143654adf..d9a463161a1e 100644
+--- a/src/gallium/drivers/nouveau/nv50/nv98_video.c
++++ b/src/gallium/drivers/nouveau/nv50/nv98_video.c
+@@ -37,13 +37,18 @@ nv98_decoder_decode_bitstream(struct pipe_video_codec *decoder,
+ {
+    struct nouveau_vp3_decoder *dec = (struct nouveau_vp3_decoder *)decoder;
+    struct nouveau_vp3_video_buffer *target = (struct nouveau_vp3_video_buffer *)video_target;
+-   uint32_t comm_seq = ++dec->fence_seq;
++   uint32_t comm_seq;
+    union pipe_desc desc;
+ 
+    unsigned vp_caps, is_ref;
+    ASSERTED unsigned ret; /* used in debug checks */
+    struct nouveau_vp3_video_buffer *refs[16] = {};
+ 
++   dec->skip_picture = nouveau_vp3_vc1_refused(dec, picture);
++   if (dec->skip_picture)
++      return;
++
++   comm_seq = ++dec->fence_seq;
+    desc.base = picture;
+ 
+    assert(target->base.buffer_format == PIPE_FORMAT_NV12);
+@@ -59,6 +64,16 @@ nv98_decoder_decode_bitstream(struct pipe_video_codec *decoder,
+    nv98_decoder_ppp(dec, desc, target, comm_seq);
+ }
+ 
++static int
++nv98_decoder_end_frame(struct pipe_video_codec *decoder,
++                       struct pipe_video_buffer *target,
++                       struct pipe_picture_desc *picture)
++{
++   struct nouveau_vp3_decoder *dec = (struct nouveau_vp3_decoder *)decoder;
++
++   return dec->skip_picture ? -1 : 0;
++}
++
+ static const struct nouveau_mclass
+ nv98_decoder_msvld[] = {
+    { G98_MSVLD, -1 },
+@@ -179,6 +194,7 @@ nv98_create_decoder(struct pipe_context *context,
+ 
+    dec->base.context = context;
+    dec->base.decode_bitstream = nv98_decoder_decode_bitstream;
++   dec->base.end_frame = nv98_decoder_end_frame;
+ 
+    for (i = 0; i < NOUVEAU_VP3_VIDEO_QDEPTH && !ret; ++i)
+       ret = nouveau_bo_new(screen->device, NOUVEAU_BO_VRAM,
+@@ -216,7 +232,10 @@ nv98_create_decoder(struct pipe_context *context,
+    }
+ 
+    ret = nouveau_bo_new(screen->device, NOUVEAU_BO_VRAM, 0,
+-                           0x4000, NULL, &dec->fw_bo);
++                           u_reduce_video_profile(templ->profile) ==
++                           PIPE_VIDEO_FORMAT_VC1 ?
++                           3 * NOUVEAU_VP3_VC1_FW_STRIDE : 0x4000,
++                           NULL, &dec->fw_bo);
+    if (ret)
+       goto fail;
+ 
+diff --git a/src/gallium/drivers/nouveau/nv50/nv98_video_vp.c b/src/gallium/drivers/nouveau/nv50/nv98_video_vp.c
+index 33f6f758a41c..7833a93ec577 100644
+--- a/src/gallium/drivers/nouveau/nv50/nv98_video_vp.c
++++ b/src/gallium/drivers/nouveau/nv50/nv98_video_vp.c
+@@ -73,7 +73,7 @@ nv98_decoder_vp(struct nouveau_vp3_decoder *dec, union pipe_desc desc,
+ {
+    struct nouveau_pushbuf *push = dec->pushbuf[1];
+    uint32_t bsp_addr, comm_addr, inter_addr, ucode_addr, pic_addr[17], last_addr, null_addr;
+-   uint32_t slice_size, bucket_size, ring_size, i;
++   uint32_t slice_size, bucket_size, ring_size, i, fw_sizes;
+    enum pipe_video_format codec = u_reduce_video_profile(dec->base.profile);
+    struct nouveau_bo *bsp_bo = dec->bsp_bo[comm_seq % NOUVEAU_VP3_VIDEO_QDEPTH];
+    struct nouveau_bo *inter_bo = dec->inter_bo[comm_seq & 1];
+@@ -127,12 +127,19 @@ nv98_decoder_vp(struct nouveau_vp3_decoder *dec, union pipe_desc desc,
+       ucode_addr = dec->fw_bo->offset >> 8;
+    else
+       ucode_addr = 0;
++   fw_sizes = dec->fw_sizes;
++   if (codec == PIPE_VIDEO_FORMAT_VC1 && dec->fw_bo) {
++      unsigned image = nouveau_vp3_vc1_fw_image(desc.vc1);
++
++      ucode_addr = (dec->fw_bo->offset + image * NOUVEAU_VP3_VC1_FW_STRIDE) >> 8;
++      fw_sizes = dec->vc1_fw_sizes[image];
++   }
+ 
+    BEGIN_NV04(push, SUBC_VP(0x700), 7);
+    PUSH_DATA (push, caps); // 700
+    PUSH_DATA (push, comm_seq); // 704
+    PUSH_DATA (push, 0); // 708 fuc targets, ignored for nv98
+-   PUSH_DATA (push, dec->fw_sizes); // 70c
++   PUSH_DATA (push, fw_sizes); // 70c
+    PUSH_DATA (push, bsp_addr+(VP_OFFSET>>8)); // 710 picparm_addr
+    PUSH_DATA (push, inter_addr); // 714 inter_parm
+    PUSH_DATA (push, inter_addr + slice_size + bucket_size); // 718 inter_data_ofs
+diff --git a/src/gallium/drivers/nouveau/nvc0/nvc0_video.c b/src/gallium/drivers/nouveau/nvc0/nvc0_video.c
+index 9df9c33243c6..032dd49e36f3 100644
+--- a/src/gallium/drivers/nouveau/nvc0/nvc0_video.c
++++ b/src/gallium/drivers/nouveau/nvc0/nvc0_video.c
+@@ -76,6 +76,9 @@ nvc0_decoder_end_frame(struct pipe_video_codec *decoder,
+    ASSERTED unsigned ret; /* used in debug checks */
+    struct nouveau_vp3_video_buffer *refs[16] = {};
+ 
++   if (nouveau_vp3_vc1_refused(dec, picture))
++      return -1;
++
+    desc.base = picture;
+ 
+    ret = nvc0_decoder_bsp_end(dec, desc, target, comm_seq, &vp_caps, &is_ref, refs);
+@@ -240,7 +243,10 @@ nvc0_create_decoder(struct pipe_context *context,
+ 
+    if (screen->device->chipset < 0xd0) {
+       ret = nouveau_bo_new(screen->device, NOUVEAU_BO_VRAM, 0,
+-                           0x4000, &cfg, &dec->fw_bo);
++                           u_reduce_video_profile(templ->profile) ==
++                           PIPE_VIDEO_FORMAT_VC1 ?
++                           3 * NOUVEAU_VP3_VC1_FW_STRIDE : 0x4000,
++                           &cfg, &dec->fw_bo);
+       if (ret)
+          goto fail;
+ 
+diff --git a/src/gallium/drivers/nouveau/nvc0/nvc0_video_vp.c b/src/gallium/drivers/nouveau/nvc0/nvc0_video_vp.c
+index 98dc1c937fcf..9634c065cc03 100644
+--- a/src/gallium/drivers/nouveau/nvc0/nvc0_video_vp.c
++++ b/src/gallium/drivers/nouveau/nvc0/nvc0_video_vp.c
+@@ -73,7 +73,7 @@ nvc0_decoder_vp(struct nouveau_vp3_decoder *dec, union pipe_desc desc,
+ {
+    struct nouveau_pushbuf *push = dec->pushbuf[1];
+    uint32_t bsp_addr, comm_addr, inter_addr, ucode_addr, pic_addr[17], last_addr, null_addr;
+-   uint32_t slice_size, bucket_size, ring_size, i;
++   uint32_t slice_size, bucket_size, ring_size, i, fw_sizes;
+    enum pipe_video_format codec = u_reduce_video_profile(dec->base.profile);
+    struct nouveau_bo *bsp_bo = dec->bsp_bo[comm_seq % NOUVEAU_VP3_VIDEO_QDEPTH];
+    struct nouveau_bo *inter_bo = dec->inter_bo[comm_seq & 1];
+@@ -127,12 +127,19 @@ nvc0_decoder_vp(struct nouveau_vp3_decoder *dec, union pipe_desc desc,
+       ucode_addr = dec->fw_bo->offset >> 8;
+    else
+       ucode_addr = 0;
++   fw_sizes = dec->fw_sizes;
++   if (codec == PIPE_VIDEO_FORMAT_VC1 && dec->fw_bo) {
++      unsigned image = nouveau_vp3_vc1_fw_image(desc.vc1);
++
++      ucode_addr = (dec->fw_bo->offset + image * NOUVEAU_VP3_VC1_FW_STRIDE) >> 8;
++      fw_sizes = dec->vc1_fw_sizes[image];
++   }
+ 
+    BEGIN_NVC0(push, SUBC_VP(0x700), 7);
+    PUSH_DATA (push, caps); // 700
+    PUSH_DATA (push, comm_seq); // 704
+    PUSH_DATA (push, 0); // 708 fuc targets, ignored for nvc0
+-   PUSH_DATA (push, dec->fw_sizes); // 70c
++   PUSH_DATA (push, fw_sizes); // 70c
+    PUSH_DATA (push, bsp_addr+(VP_OFFSET>>8)); // 710 picparm_addr
+    PUSH_DATA (push, inter_addr); // 714 inter_parm
+    PUSH_DATA (push, inter_addr + slice_size + bucket_size); // 718 inter_data_ofs
+-- 
+GitLab
+
+
+From 2d388360a9d64dfd8bc96d0d8c9a32f7faeecdb8 Mon Sep 17 00:00:00 2001
+From: Francesco Stimola
+ <1268108-francesco-stimola@users.noreply.gitlab.freedesktop.org>
+Date: Fri, 27 Nov 2026 18:51:12 +0100
+Subject: [PATCH] nouveau: give the vc1 vp the picture height
+
+The VC-1 VP parameters take the macroblock-aligned height, while NVIDIA's
+driver passes the picture height there, 1080 for a 1920x1080 stream. When
+the height is not a multiple of 16, motion vectors pointing below the
+picture then read the decoded rows of the last macroblock row instead of
+the repeated bottom edge, and the error spreads through the following
+frames.
+
+Pass the picture height.
+
+Tested-by: MrNoname3 <1271030-MrNonam3@users.noreply.gitlab.freedesktop.org>
+Generated-by: LLM
+---
+ src/gallium/drivers/nouveau/nouveau_vp3_video_vp.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/gallium/drivers/nouveau/nouveau_vp3_video_vp.c b/src/gallium/drivers/nouveau/nouveau_vp3_video_vp.c
+index 63264a79d052..fc70b4f47f38 100644
+--- a/src/gallium/drivers/nouveau/nouveau_vp3_video_vp.c
++++ b/src/gallium/drivers/nouveau/nouveau_vp3_video_vp.c
+@@ -377,7 +377,7 @@ nouveau_vp3_fill_picparm_vc1_vp(struct nouveau_vp3_decoder *dec,
+    vc->ofs[5] = vc->ofs[3];
+    vc->ofs[0] = vc->ofs[2] = 0;
+    vc->width = dec->base.width;
+-   vc->height = mb(dec->base.height)<<4;
++   vc->height = dec->base.height;
+    vc->unk0c = vc->unk10 = mb(dec->base.width)<<4; // Stride
+    vc->pad = vc->pad2 = 0;
+    nouveau_vp3_inter_sizes(dec, 1, &ring, &vc->bucket_size, &vc->inter_ring_data_size);
+-- 
+GitLab
+
+
+From 06cc5acb0e8ffb83c3b4f7c720fc53d525204e6d Mon Sep 17 00:00:00 2001
+From: Francesco Stimola
+ <1268108-francesco-stimola@users.noreply.gitlab.freedesktop.org>
+Date: Sat, 28 Nov 2026 14:16:49 +0100
+Subject: [PATCH] frontends/va: don't transpose mpeg2 quantiser matrices
+
+VA-API passes the MPEG-2 quantiser matrices in zigzag scan order.
+reverse_inverse_zscan turned them into column order instead of the raster
+order of the picture description, so drivers got the transposed matrix.
+The default intra matrix is nearly symmetric, which kept the error small;
+asymmetric matrices from the stream decode visibly wrong.
+
+Use vl_zscan_normal to put the matrices back in raster order, the order
+the VDPAU frontend already passes.
+
+Fixes: d507bcdcf26b ("st/va: reverse qt matrix back to its original order")
+Cc: mesa-stable
+Generated-by: LLM
+---
+ src/gallium/frontends/va/picture_mpeg12.c | 28 ++++++-----------------
+ 1 file changed, 7 insertions(+), 21 deletions(-)
+
+diff --git a/src/gallium/frontends/va/picture_mpeg12.c b/src/gallium/frontends/va/picture_mpeg12.c
+index daf95f7403c6..68cc50601cbb 100644
+--- a/src/gallium/frontends/va/picture_mpeg12.c
++++ b/src/gallium/frontends/va/picture_mpeg12.c
+@@ -26,19 +26,7 @@
+  **************************************************************************/
+ 
+ #include "va_private.h"
+-
+-const int reverse_inverse_zscan[] =
+-{
+-   /* Reverse inverse z scan pattern */
+-    0,  2,  3,  9, 10, 20, 21, 35,
+-    1,  4,  8, 11, 19, 22, 34, 36,
+-    5,  7, 12, 18, 23, 33, 37, 48,
+-    6, 13, 17, 24, 32, 38, 47, 49,
+-   14, 16, 25, 31, 39, 46, 50, 57,
+-   15, 26, 30, 40, 45, 51, 56, 58,
+-   27, 29, 41, 44, 52, 55, 59, 62,
+-   28, 42, 43, 53, 54, 60, 61, 63,
+-};
++#include "util/vl_zscan_data.h"
+ 
+ void vlVaHandlePictureParameterBufferMPEG12(vlVaDriver *drv, vlVaContext *context, vlVaBuffer *buf)
+ {
+@@ -84,22 +72,20 @@ void vlVaHandleIQMatrixBufferMPEG12(vlVaContext *context, vlVaBuffer *buf)
+ 
+    assert(buf->size >= sizeof(VAIQMatrixBufferMPEG2) && buf->num_elements == 1);
+    if (mpeg2->load_intra_quantiser_matrix) {
+-      /* The quantiser matrix that VAAPI provides has been applied
+-         with inverse z-scan. However, what we expect in MPEG2
+-         picture description is the original order. Therefore,
+-         we need to reverse it back to its original order.
++      /* VA-API gives the quantiser matrices in zigzag scan order, the
++         MPEG2 picture description has them in raster order.
+       */
+       for (int i = 0; i < 64; i++)
+-         temp_intra_matrix[i] =
+-            mpeg2->intra_quantiser_matrix[reverse_inverse_zscan[i]];
++         temp_intra_matrix[vl_zscan_normal[i]] =
++            mpeg2->intra_quantiser_matrix[i];
+       context->desc.mpeg12.intra_matrix = temp_intra_matrix;
+    } else
+       context->desc.mpeg12.intra_matrix = NULL;
+ 
+    if (mpeg2->load_non_intra_quantiser_matrix) {
+       for (int i = 0; i < 64; i++)
+-         temp_nonintra_matrix[i] =
+-            mpeg2->non_intra_quantiser_matrix[reverse_inverse_zscan[i]];
++         temp_nonintra_matrix[vl_zscan_normal[i]] =
++            mpeg2->non_intra_quantiser_matrix[i];
+       context->desc.mpeg12.non_intra_matrix = temp_nonintra_matrix;
+    } else
+       context->desc.mpeg12.non_intra_matrix = NULL;
+-- 
+GitLab
+
+
+From f935b2c67e0e975be66a1430e37ea886436cd8f1 Mon Sep 17 00:00:00 2001
+From: Francesco Stimola
+ <1268108-francesco-stimola@users.noreply.gitlab.freedesktop.org>
+Date: Sat, 28 Nov 2026 15:00:23 +0100
+Subject: [PATCH] nouveau: tell the vp3 mpeg2 decoder which field comes second
+
+The VP has to know whether a field picture is the second field of its
+frame. This was worked out from top_field_first, which is always 0 in
+field pictures, so every bottom field was taken as the second one: right
+when the top field comes first, wrong for both fields when the bottom
+field does.
+
+Take a field as the second one when it follows the field of the other
+parity in the same target, as the two fields of a frame do.
+
+Cc: mesa-stable
+Generated-by: LLM
+---
+ src/gallium/drivers/nouveau/nouveau_vp3_video.h |  6 ++++++
+ .../drivers/nouveau/nouveau_vp3_video_vp.c      | 17 ++++++++++++++---
+ 2 files changed, 20 insertions(+), 3 deletions(-)
+
+diff --git a/src/gallium/drivers/nouveau/nouveau_vp3_video.h b/src/gallium/drivers/nouveau/nouveau_vp3_video.h
+index 2b8de643a1fd..c6b8cf69b2be 100644
+--- a/src/gallium/drivers/nouveau/nouveau_vp3_video.h
++++ b/src/gallium/drivers/nouveau/nouveau_vp3_video.h
+@@ -120,6 +120,12 @@ struct nouveau_vp3_decoder {
+     */
+    unsigned vc1_fw_sizes[3];
+ 
++   /* MPEG-2: target and structure of the last picture, to tell the second
++    * field of a frame from the first one.
++    */
++   struct nouveau_vp3_video_buffer *mpeg12_last_target;
++   unsigned mpeg12_last_structure;
++
+    unsigned bsp_idx, vp_idx, ppp_idx;
+ 
+    /* End of the bsp bo where new data should be appended between one begin/end
+diff --git a/src/gallium/drivers/nouveau/nouveau_vp3_video_vp.c b/src/gallium/drivers/nouveau/nouveau_vp3_video_vp.c
+index fc70b4f47f38..df38e1185cc7 100644
+--- a/src/gallium/drivers/nouveau/nouveau_vp3_video_vp.c
++++ b/src/gallium/drivers/nouveau/nouveau_vp3_video_vp.c
+@@ -34,7 +34,7 @@ struct mpeg12_picparm_vp {
+    uint32_t inter_ring_data_size; // 28
+    uint16_t unk2c; // 2c
+    uint16_t alternate_scan; // 2e
+-   uint16_t unk30; // 30 not seen set yet
++   uint16_t second_field; // 30 second field picture of a frame
+    uint16_t picture_structure; // 32
+    uint16_t pad2[3];
+    uint16_t unk3a; // 3a set on I frame?
+@@ -181,6 +181,7 @@ nouveau_vp3_handle_references(struct nouveau_vp3_decoder *dec, struct nouveau_vp
+ static uint32_t
+ nouveau_vp3_fill_picparm_mpeg12_vp(struct nouveau_vp3_decoder *dec,
+                                    struct pipe_mpeg12_picture_desc *desc,
++                                   struct nouveau_vp3_video_buffer *target,
+                                    struct nouveau_vp3_video_buffer *refs[16],
+                                    unsigned *is_ref,
+                                    char *map)
+@@ -209,7 +210,17 @@ nouveau_vp3_fill_picparm_mpeg12_vp(struct nouveau_vp3_decoder *dec,
+ 
+    pic_vp->alternate_scan = desc->alternate_scan;
+    pic_vp->pad2[0] = pic_vp->pad2[1] = pic_vp->pad2[2] = 0;
+-   pic_vp->unk30 = desc->picture_structure < 3 && (desc->picture_structure == 2 - desc->top_field_first);
++   /* The two fields of a frame are decoded one after the other into the
++    * same target, so the second one follows a field of the other parity.
++    * top_field_first can't tell: it is 0 in field pictures.
++    */
++   pic_vp->second_field =
++      desc->picture_structure != PIPE_MPEG12_PICTURE_STRUCTURE_FRAME &&
++      dec->mpeg12_last_target == target &&
++      dec->mpeg12_last_structure != PIPE_MPEG12_PICTURE_STRUCTURE_FRAME &&
++      dec->mpeg12_last_structure != desc->picture_structure;
++   dec->mpeg12_last_target = target;
++   dec->mpeg12_last_structure = desc->picture_structure;
+    pic_vp->unk3a = (desc->picture_coding_type == 1);
+    for (i = 0; i < 4; ++i)
+       pic_vp->f_code[i] = desc->f_code[i/2][i%2] + 1; // FU
+@@ -404,7 +415,7 @@ void nouveau_vp3_vp_caps(struct nouveau_vp3_decoder *dec, union pipe_desc desc,
+ 
+    switch (codec){
+    case PIPE_VIDEO_FORMAT_MPEG12:
+-      *caps = nouveau_vp3_fill_picparm_mpeg12_vp(dec, desc.mpeg12, refs, is_ref, vp);
++      *caps = nouveau_vp3_fill_picparm_mpeg12_vp(dec, desc.mpeg12, target, refs, is_ref, vp);
+       nouveau_vp3_handle_references(dec, refs, dec->fence_seq, target);
+       switch (desc.mpeg12->picture_structure) {
+       case PIPE_MPEG12_PICTURE_STRUCTURE_FIELD_TOP:
+-- 
+GitLab
+
+
