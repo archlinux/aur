@@ -1,0 +1,31 @@
+pkgbase = jfdbg-bin
+	pkgdesc = Rust/GPUI Java debugger with JDI backend, bytecode disassembly, and native JIT inspection (prebuilt binary)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/qwlp/jf
+	arch = x86_64
+	license = Apache-2.0
+	license = MIT
+	depends = glibc
+	depends = gcc-libs
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = wayland
+	depends = vulkan-icd-loader
+	depends = fontconfig
+	optdepends = java-environment: JDK 17+ for Java debugging (JDK 24+ for native JIT mode)
+	optdepends = gcc: C compiler for building the native JIT JVMTI agent
+	optdepends = xdg-desktop-portal: desktop file chooser integration
+	provides = jfdbg=0.1.0
+	conflicts = jfdbg
+	conflicts = jf
+	noextract = jf-0.1.0-x86_64
+	options = !strip
+	options = !debug
+	source = jf-0.1.0.tar.gz::https://github.com/qwlp/jf/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = e8d17c4b6d76111f610c609bc8a6b6537497a9ab838ec7c25714df2b6d6cacd8
+	source_x86_64 = jf-0.1.0-x86_64::https://github.com/qwlp/jf/releases/download/v0.1.0/jf-linux-x86_64
+	sha256sums_x86_64 = aedec781279825c871db2be6b1e5f9f03364baef37431f6ec491ebeef991200a
+
+pkgname = jfdbg-bin
