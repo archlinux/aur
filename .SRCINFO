@@ -1,6 +1,6 @@
 pkgbase = unifyterm-bin
 	pkgdesc = One terminal for Windows, macOS and Linux: the same Unix commands everywhere, a command history you can search as you type, pictures and markdown in the terminal
-	pkgver = 0.9.6
+	pkgver = 0.9.7
 	pkgrel = 1
 	url = https://github.com/newdee/unifyterm
 	arch = x86_64
@@ -15,10 +15,10 @@ pkgbase = unifyterm-bin
 	optdepends = ffmpeg: play video and audio inside the terminal
 	provides = unifyterm
 	conflicts = unifyterm
-	noextract = unifyterm_0.9.6-1_amd64.deb
+	noextract = unifyterm_0.9.7-1_amd64.deb
 	options = !strip
 	options = !debug
-	source = unifyterm_0.9.6-1_amd64.deb::https://github.com/newdee/unifyterm/releases/download/v0.9.6/unifyterm_0.9.6-1_amd64.deb
-	sha256sums = 77115840feb630268ad5b5805d99124883894473a333b853132df1f6499eb147
+	source = unifyterm_0.9.7-1_amd64.deb::https://github.com/newdee/unifyterm/releases/download/v0.9.7/unifyterm_0.9.7-1_amd64.deb
+	sha256sums = 90e56c7504b4191f91e384323f1ee15df5c2fe9488656f7c8e1562f6183bc430
 
 pkgname = unifyterm-bin
