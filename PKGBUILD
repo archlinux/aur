@@ -10,7 +10,7 @@
 
 pkgname=ffmpeg-headless
 pkgver=9.1
-pkgrel=1
+pkgrel=2
 epoch=1
 pkgdesc='Complete solution to record, convert and stream audio and video; optimised for server (headless) systems'
 arch=(i686 x86_64 armv7h armv6h aarch64)
@@ -45,6 +45,7 @@ depends=(
   libopenmpt
   libplacebo
   libraw1394
+  librist
   librsvg
   libsoxr
   libssh
@@ -169,6 +170,7 @@ build() {
     --enable-libplacebo \
     --disable-libpulse \
     --enable-librav1e \
+    --enable-librist \
     --enable-librsvg \
     --enable-librubberband \
     --enable-libsnappy \
@@ -220,6 +222,7 @@ package() {
     libopenmpt.so
     # libplacebo.so
     librav1e.so
+    # librist.so
     librsvg-2.so
     librubberband.so
     libva.so
