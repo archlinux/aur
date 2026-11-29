@@ -16,7 +16,7 @@ source=("obs-browser-$_commit.tar.gz::https://codeload.github.com/obsproject/obs
         'CMakeLists.txt' 'obs-nvidia' 'obs-browser-nvidia-gpu-rendering.patch')
 sha256sums=('ac2c3e322467827245f54dd99098031b1ea12898511c8c8162e42f6e46c2a2f1'
             '09b4ef6077eb477105573423875fcd5b07903f4f113c29d5e48172196b5619f8'
-            'c075b168eddab6831082d4b8907c9e197197dbbfcc1f07741d979fcce35d417a'
+            '3bbbbc541c11a5541e82433158c1d015a61701a778d8b6268cd6611d1d14930e'
             'd120b6a9b42a89170f6c784f03725f7f0565892de3b3087c3b164f7436123795')
 
 prepare() {

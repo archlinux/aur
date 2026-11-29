@@ -3,16 +3,20 @@ set -eu
 
 stock=/usr/lib/obs-modules/core
 plugin=/usr/lib/obs-browser-nvidia
+cef=/usr/lib/cef
+set -- -- /usr/bin/obs "$@"
 for file in obs-browser.so obs-browser-page; do
   if [ ! -f "$stock/$file" ] || [ ! -f "$plugin/$file" ]; then
     printf 'obs-nvidia: missing browser component %s\n' "$file" >&2
     exit 1
   fi
+  set -- --ro-bind "$plugin/$file" "$stock/$file" "$@"
 done
 
-# Overlay only the browser binaries in this launch's mount namespace.
-# Preserve OBS access to the device nodes available to the invoking user.
-exec /usr/bin/bwrap --bind / / --dev-bind /dev /dev \
-  --ro-bind "$plugin/obs-browser.so" "$stock/obs-browser.so" \
-  --ro-bind "$plugin/obs-browser-page" "$stock/obs-browser-page" \
-  -- /usr/bin/obs "$@"
+# Providers that bundle CEF may have older Chromium data at the helper path.
+for file in locales libcef.so icudtl.dat resources.pak chrome_100_percent.pak chrome_200_percent.pak v8_context_snapshot.bin libvk_swiftshader.so libvulkan.so.1 vk_swiftshader_icd.json; do
+  if [ -e "$stock/$file" ] && [ -e "$cef/$file" ]; then
+    set -- --ro-bind "$cef/$file" "$stock/$file" "$@"
+  fi
+done
+exec /usr/bin/bwrap --bind / / --dev-bind /dev /dev "$@"
