@@ -1,6 +1,6 @@
 # Maintainer: ramisotti13-eng
 pkgname=basecamp-linux
-pkgver=4.1.0
+pkgver=4.1.1
 pkgrel=1
 pkgdesc="Unofficial Linux companion app for Mountain peripherals (Everest Max/60 keyboards, Makalu 67/Max mouse, DisplayPad)"
 arch=('x86_64')
@@ -26,7 +26,7 @@ source=("${pkgname}-${pkgver}.AppImage::https://github.com/ramisotti13-eng/BaseC
         "app_icon_256.png::https://raw.githubusercontent.com/ramisotti13-eng/BaseCamp-Linux/v${pkgver}/resources/app_icon_256.png"
         "basecamp-linux.desktop"
         "basecamp-linux.sh")
-sha256sums=('8eaea81a3ad173a60f537fb9d85a30e3b1f6297a4220ee2ac6586992b15eba29'
+sha256sums=('0032db1a390efd7add3da11f56644201d631b482e79c342be5f37f2b1767e05b'
             'SKIP'
             'SKIP'
             'SKIP'
