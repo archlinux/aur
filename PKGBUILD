@@ -4,7 +4,7 @@
 
 pkgname=python-fastcore
 _pkgname=fastcore
-pkgver=2.2.46
+pkgver=2.3.9
 pkgrel=1
 pkgdesc='Python supercharged for the fastai library'
 arch=('any')
@@ -22,7 +22,7 @@ makedepends=(
   python-setuptools
 )
 source=("${_pkgname}-${pkgver}.tar.gz::https://github.com/fastai/fastcore/archive/refs/tags/${pkgver}.tar.gz")
-sha512sums=('27c6f396521b54f06dd35646523b6f7fa68524cd4359c9c1c7aeea1b64d5442b7e8e813d28834b21a0642d966fc11c16d5126785cec5d9724611835f6107a771')
+sha512sums=('143f4d9d23e1905ed2187651ee4cfbfb91b5a89711f875f403078ddd4505e5c8b8df7fd46a11f80fd0225e27926b55e500399b1cd47844e11bbd35c1c4362356')
 
 build() {
   cd "${srcdir}/${_pkgname}-${pkgver}"
