@@ -1,6 +1,6 @@
 pkgbase = radioshed
 	pkgdesc = Station-centric player for a local music library
-	pkgver = 1.10.1
+	pkgver = 1.11.0
 	pkgrel = 1
 	url = https://www.visorcraft.com/
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = radioshed
 	options = !strip
 	source = LICENSE
 	sha256sums = f1099d46419c109bc8ad60dfe24a81c90b4d61f76747c7255fb599dd6f608832
-	source_x86_64 = radioshed-1.10.1.AppImage::https://github.com/visorcraft/RadioShed/releases/download/v1.10.1/RadioShed-1.10.1-x86_64.AppImage
-	sha256sums_x86_64 = 0f03a8ea4fc342bdfb37d4ceab2d61e994f392297664e732d75efe715ea7c41f
+	source_x86_64 = radioshed-1.11.0.AppImage::https://github.com/visorcraft/RadioShed/releases/download/v1.11.0/RadioShed-1.11.0-x86_64.AppImage
+	sha256sums_x86_64 = a2b2af09e5f9d7c1101ffa408e16504d93dbe8dc1a26e07828a1098d630a27c6
 
 pkgname = radioshed
