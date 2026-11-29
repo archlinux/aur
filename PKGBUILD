@@ -1,12 +1,12 @@
 # Maintainer: Albert Alvarez Estelles <114157589+kukapu@users.noreply.github.com>
 
 pkgname=wispr-flow-hyprland
-pkgver=1.6.957
+pkgver=1.6.1655
 pkgrel=1
 pkgdesc='Unofficial Wispr Flow desktop client packaged for Omarchy 4 (Hyprland Lua) on Arch'
 arch=('x86_64')
 url='https://github.com/kukapu/whsprflow-arch'
-license=('0BSD AND BSD-3-Clause AND LicenseRef-Proprietary AND MIT AND Unlicense')
+license=('0BSD AND BSD-3-Clause AND CC-BY-SA-3.0 AND LicenseRef-Proprietary AND MIT AND Unlicense')
 depends=(
   'alsa-lib'
   'at-spi2-core'
@@ -49,19 +49,23 @@ depends=(
   'xdg-utils'
   'xorg-xwayland'
 )
-makedepends=('asar' 'perl' 'python' 'unzip')
+makedepends=('asar' 'python' 'unzip')
 optdepends=('uwsm: managed Hyprland autostart with wispr-flow --autostart')
 provides=("wispr-flow=${pkgver}")
 conflicts=('wispr-flow')
 options=('!strip' '!debug')
 install=wispr-flow-hyprland.install
 
-_support_commit='e1a7ce49e5ff1fe965415fd81f5239c467e3667f'
-_port_commit='6fb43cd809f8319a9e05da4b4e7a2d3264c126ab'
-_electron_version='42.3.0'
+_support_commit='b32ecfae1da4072a94f6640acdce0987ad23f995'
+_port_commit='ed9d3460abafe7b1a070cdf64ae249bec505b098'
+_electron_version='43.8.13'
 _nupkg="WisprFlow-${pkgver}-full.nupkg"
 _electron_zip="electron-v${_electron_version}-linux-x64.zip"
 _sqlite="node_sqlite3-${CARCH}.node"
+_onnx_version='1.31.1'
+_onnx_tar="onnxruntime-node-${_onnx_version}.tgz"
+# The npm tarball omits ONNX Runtime's license and third-party notices.
+_onnx_notices="onnxruntime-${_onnx_version}-cp312-cp312-manylinux_2_28_x86_64.whl"
 
 source=(
   "${pkgname}-support-${_support_commit}.tar.gz::https://codeload.github.com/kukapu/whsprflow-arch/tar.gz/${_support_commit}"
@@ -69,16 +73,20 @@ source=(
   "${_nupkg}::https://dl.wisprflow.com/wispr-flow/win32/x64/${_nupkg}"
   "${_electron_zip}::https://github.com/electron/electron/releases/download/v${_electron_version}/${_electron_zip}"
   "${_sqlite}::https://github.com/wispr-flow-linux/native-modules/releases/download/native-v1/${_sqlite}"
+  "${_onnx_tar}::https://registry.npmjs.org/onnxruntime-node/-/${_onnx_tar}"
+  "${_onnx_notices}::https://files.pythonhosted.org/packages/eb/27/c6a823bac55b2977bea2027c3ec9393a2c1002cb9a09eb40354563e02730/${_onnx_notices}"
   'wispr-flow.desktop'
   '70-wispr-flow-input.rules'
 )
-noextract=("${_nupkg}" "${_electron_zip}")
+noextract=("${_nupkg}" "${_electron_zip}" "${_onnx_tar}" "${_onnx_notices}")
 sha256sums=(
-  '5e0171d79eb67bad6495af7bf51214de095b6b9cbdcd421c7209b66a9f182e31'
-  '365c68a8b3915a643a51634c298ac178cd0e441bd112707878f318cdef8dcac2'
-  '1b6875eb829283bae219c4e99089bee06485842d89a4a389cdc5420cf6498e28'
-  '487a667ca6a734b958c16cff1df74d9d44d2c18a6cccdb4dd51f6301a356c420'
+  'b813e324eff57f1702a83fe4c4d99532c172b0eafbfee6729ad69f0ad68d8582'
+  'e13538472b04117b60e9f5f4c8a62e14f2d399700428fcc84468a633b8146c1f'
+  '2e4f495037930663b19edad4e920b833443e387ee203de896d8df8d98864253c'
+  'eeffe4c07910744a3548adf718e54a8275c067c66d734901788967466830ad11'
   'c9bd0419f77efb3b5d3a691fda04e265f740ad8dc195f0b56003cdeac92e9a34'
+  'd7a3de2b1bba92614abc74af909cc0ba4f4dd5347735418794edeb58cfef2d22'
+  '1f3dea47f2f0e5117c2404cea7d21fd253ae7836a3bf167a501cdfbb2600d536'
   '3b65d10698a9c944c5494cfd9a5fa3f04dd7b5a02f8fce0ace9333b6f1646ba5'
   '3d7d9cab9b2af22cfd60b0dd965ff1b0f6e315e03c203add9f9646ae320bb97d'
 )
@@ -93,6 +101,8 @@ build() {
     --nupkg "$srcdir/${_nupkg}" \
     --electron-zip "$srcdir/${_electron_zip}" \
     --sqlite "$srcdir/${_sqlite}" \
+    --onnx-tar "$srcdir/${_onnx_tar}" \
+    --onnx-notices "$srcdir/${_onnx_notices}" \
     --helper "$support_dir/assets/wispr-flow-linux-helper-${CARCH}" \
     --port-dir "$port_dir" \
     --output-dir "$srcdir/runtime" \
@@ -118,14 +128,62 @@ check() {
     "$sqlite" | sha256sum -c -
 
   /usr/bin/asar list "$app_asar" > "$asar_files"
-  ! grep -qE 'crypt32-|[.]orig$' "$asar_files"
+  if grep -qE 'crypt32-|[.]orig$' "$asar_files"; then
+    printf 'El ASAR contiene modulos crypt32 o copias de los parches.\n' >&2
+    return 1
+  fi
   rm -rf -- "$check_app"
   /usr/bin/asar extract "$app_asar" "$check_app"
   [[ $(node -e 'process.stdout.write(require(process.argv[1]).version)' \
     "$check_app/package.json") == "$pkgver" ]]
+  node - "$check_app" "$srcdir/runtime/resources/fasttext" <<'JS'
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const path = require('node:path')
+
+async function check() {
+  const [app, fasttext] = process.argv.slice(2)
+  const ort = require(path.join(app, 'node_modules', 'onnxruntime-node'))
+  // One float input and output connected by an ONNX Identity node.
+  const model = Buffer.from(
+    'CAg6UwocCgZzYW1wbGUSCGlkZW50aXR5IghJZGVudGl0eRIFc21va2VaFAoGc2FtcGxlEgoKCAgBEgQKAggBYhYKCGlkZW50aXR5EgoKCAgBEgQKAggBQgIQDQ==',
+    'base64',
+  )
+  const session = await ort.InferenceSession.create(model, { executionProviders: ['cpu'] })
+  try {
+    const { identity } = await session.run({ sample: new ort.Tensor('float32', [2.5], [1]) })
+    assert.deepEqual([...identity.data], [2.5])
+  } finally {
+    await session.release()
+  }
+
+  const wasm = await require(path.join(fasttext, 'fasttext_wasm.cjs'))({
+    print: () => {}, printErr: () => {},
+  })
+  const weights = fs.readFileSync(path.join(fasttext, 'lid.176.ftz'))
+  wasm.FS.writeFile('/lid.176.ftz', weights)
+  const classifier = new wasm.FastText()
+  classifier.loadModel('/lid.176.ftz')
+  const predictions = classifier.predict('Esta frase está escrita en español.', 1, 0)
+  try {
+    assert.equal(predictions.get(0)[1], '__label__es')
+  } finally {
+    predictions.delete()
+    classifier.delete()
+  }
+  console.log('ONNX CPU and fastText language identification passed.')
+}
+
+check().catch(error => {
+  console.error(error)
+  process.exitCode = 1
+})
+JS
   local main_bundle="$check_app/.webpack/main/index.js"
   local marker
   for marker in \
+    WISPR_LINUX_DEEPLINK_QUEUE \
+    WISPR_LINUX_WARM_DEEPLINK \
     WISPR_LINUX_HIDE_STATUS_WINDOW_SHOW \
     WISPR_LINUX_HIDE_STATUS_WINDOW_DICTATION \
     WISPR_LINUX_LOCAL_START_SOUND \
@@ -161,7 +219,7 @@ package() {
   local license_dir="$pkgdir/usr/share/licenses/$pkgname"
 
   install -d "$pkgdir/opt/wispr-flow-hyprland/usr/lib"
-  cp -a "$srcdir/runtime" "$app_dir"
+  cp -a --no-preserve=ownership "$srcdir/runtime" "$app_dir"
   chmod 4755 "$app_dir/chrome-sandbox"
 
   install -Dm755 "$support_dir/bin/wispr-flow" \
@@ -179,6 +237,10 @@ package() {
   install -Dm644 "$app_dir/LICENSE" "$license_dir/ELECTRON-MIT"
   install -Dm644 "$app_dir/LICENSES.chromium.html" \
     "$license_dir/ELECTRON-THIRD-PARTY.html"
+  install -Dm644 "$app_dir/resources/licenses/ONNX-MIT" \
+    "$app_dir/resources/licenses/ONNX-THIRD-PARTY" -t "$license_dir"
+  install -Dm644 "$app_dir/resources/fasttext/LICENSE-fastText" "$license_dir/FASTTEXT-MIT"
+  install -Dm644 "$app_dir/resources/fasttext/NOTICE" "$license_dir/FASTTEXT-NOTICE"
   cat > "$license_dir/WISPR-FLOW-PROPRIETARY-NOTICE" <<'EOF'
 The Wispr Flow client is proprietary software and remains subject to Wispr's
 terms and policies. This community package and its support code grant no
