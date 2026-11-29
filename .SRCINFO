@@ -1,7 +1,7 @@
 pkgbase = pyobd
 	pkgdesc = An OBD-II compliant car diagnostic tool
-	pkgver = 1.19
-	pkgrel = 3
+	pkgver = 1.20
+	pkgrel = 1
 	url = https://github.com/barracuda-fsh/pyobd
 	arch = x86_64
 	license = GPL-2.0-only
@@ -22,7 +22,7 @@ pkgbase = pyobd
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = zlib
-	source = https://github.com/barracuda-fsh/pyobd/archive/refs/tags/v1.19.tar.gz
-	sha256sums = 94ce6f7574cff7ed3a8412002c06a6bea2251fed0bb1f890db33ad080154d10f
+	source = https://github.com/barracuda-fsh/pyobd/archive/refs/tags/v1.20.tar.gz
+	sha256sums = 13ba296395005846090a0cd92c83330f4f65eaf41b5b3b352679c7adb92fdded
 
 pkgname = pyobd

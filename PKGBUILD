@@ -1,8 +1,8 @@
 # Maintainer: Presence <dan465 at mail dot com>
 
 pkgname=pyobd
-pkgver=1.19
-pkgrel=3
+pkgver=1.20
+pkgrel=1
 pkgdesc="An OBD-II compliant car diagnostic tool"
 arch=('x86_64')
 url="https://github.com/barracuda-fsh/pyobd"
@@ -13,7 +13,7 @@ makedepends=('pyinstaller' 'python-wxpython' 'python-pyserial' 'python-numpy'
 	'python-psutil' 'python-charset-normalizer')
 depends=('glibc' 'hicolor-icon-theme' 'zlib')
 source=(https://github.com/barracuda-fsh/pyobd/archive/refs/tags/v${pkgver}.tar.gz)
-sha256sums=('94ce6f7574cff7ed3a8412002c06a6bea2251fed0bb1f890db33ad080154d10f')
+sha256sums=('13ba296395005846090a0cd92c83330f4f65eaf41b5b3b352679c7adb92fdded')
 
 build() {
     cd "$srcdir/${pkgname}-${pkgver}"
