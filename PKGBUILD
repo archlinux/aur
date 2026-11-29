@@ -3,11 +3,11 @@
 pkgname='python-jmp'
 _pkgname=${pkgname#python-}
 pkgver=0.0.4
-pkgrel=3
+pkgrel=4
 pkgdesc='A mixed precision library for JAX'
 arch=('x86_64')
-url='https://github.com/deepmind/jmp'
-license=('Apache')
+url='https://github.com/google-deepmind/jmp'
+license=('Apache-2.0')
 group=('deepmind' 'jax')
 depends=('python-jax' 'python-numpy')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
@@ -25,7 +25,7 @@ package() {
         $_pkgname-$pkgver/dist/${_pkgname/-/_}-$pkgver-*.whl
 
     # TODO(@daskol): Fix setup.py of optax.
-    rm -rfv $pkgdir/usr/lib/python3.10/site-packages/build
-    rm -rfv $pkgdir/usr/lib/python3.10/site-packages/docs
-    rm -rfv $pkgdir/usr/lib/python3.10/site-packages/examples
+    rm -rfv $pkgdir/usr/lib/python3.14/site-packages/build
+    rm -rfv $pkgdir/usr/lib/python3.14/site-packages/docs
+    rm -rfv $pkgdir/usr/lib/python3.14/site-packages/examples
 }
