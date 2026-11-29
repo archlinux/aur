@@ -1,7 +1,7 @@
 # Maintainer: BlackCherry <blackcherry at danwin1210 dot de>
 
 pkgname=mangowm-wlonly
-stablecommit=3d8177f550b66500e74c849171b935c72af0935f
+stablecommit=1d749f1541ec6e19118f463f93c5fb750480a2e6
 pkgver='0.19.4'
 pkgrel=1
 pkgdesc="mangowm without scenefx"

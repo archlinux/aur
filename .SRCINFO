@@ -27,7 +27,7 @@ pkgbase = mangowm-wlonly
 	provides = wayland-compositor
 	conflicts = mangowm
 	conflicts = mangowm-git
-	source = mangowm-wlonly::git+https://github.com/mangowm/mango.git#commit=3d8177f550b66500e74c849171b935c72af0935f
+	source = mangowm-wlonly::git+https://github.com/mangowm/mango.git#commit=1d749f1541ec6e19118f463f93c5fb750480a2e6
 	md5sums = SKIP
 
 pkgname = mangowm-wlonly
