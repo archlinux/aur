@@ -2,7 +2,7 @@
 
 pkgname=mutmap
 _name=MutMap
-pkgver=2.4.0
+pkgver=2.4.1
 pkgrel=1
 pkgdesc='Pipeline to identify causative mutations responsible for a phenotype. https://doi.org/10.7717/peerj.13170'
 arch=('x86_64')
@@ -26,7 +26,7 @@ makedepends=(
             )
 options=(!emptydirs)
 source=($_name-$pkgver::"https://github.com/YuSugihara/MutMap/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('063df95b43e8d930be444674db45e9f945fb0391b18b2494167e92d0a9ae12ab')
+sha256sums=('badcc6c66e242bff219149ddadcf59f27221f8a5b74377c71a10c94d13c26b70')
 
 build() {
   cd "$srcdir/$_name-$pkgver"
