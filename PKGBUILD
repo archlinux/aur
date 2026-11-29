@@ -2,7 +2,7 @@
 # Maintainer: G-grbz <gkhn.gurbuz@hotmail.com>
 
 pkgname=lurviko
-pkgver=1.6.4
+pkgver=1.7.0
 pkgrel=1
 pkgdesc='Qt Quick file manager with media libraries, cloud storage and an encrypted vault'
 arch=('x86_64')
@@ -15,7 +15,7 @@ depends=(
   'kio' 'kservice' 'kwallet' 'kiconthemes' 'karchive' 'kwindowsystem' 'kcoreaddons'
   'openssl>=3.2' 'ffmpeg' 'hicolor-icon-theme'
 )
-makedepends=('cmake>=3.21' 'extra-cmake-modules' 'ninja')
+makedepends=('cmake>=3.21' 'extra-cmake-modules' 'ninja' 'zig')
 checkdepends=(
   'git'
   'python' 'python-pytest' 'python-cryptography' 'breeze-icons' 'desktop-file-utils'
@@ -52,8 +52,8 @@ optdepends=(
 )
 install=lurviko.install
 source=("Lurviko-${pkgver}-${pkgrel}.tar::${url}/releases/download/v${pkgver}/Lurviko-${pkgver}.tar")
-# SHA-256 of the reproducible v1.6.4 source archive.
-sha256sums=('3b451a79d6e886f222c40f41ddacd5e64ac54b11ca03f341b9e7d8f42ce02cdf')
+# SHA-256 of the reproducible v1.7.0 source archive.
+sha256sums=('d4af84afd2dec429a3f5ab85501d887710562b4d746975c9ffb6652f15ae1488')
 
 prepare() {
   # Installed workers are found in /usr/share/Lurviko. Do not embed the
@@ -70,7 +70,16 @@ prepare() {
 }
 
 build() {
+  # The embedded terminal engine (libghostty-vt) is compiled from source.
+  # It needs Zig 0.17.x at build time only; use the pinned toolchain when the
+  # repository's Zig has moved to another series.
+  local zig=zig
+  if [[ "$(zig version 2>/dev/null)" != 0.17.* ]]; then
+    zig="$(bash "${srcdir}/Lurviko-${pkgver}/packaging/scripts/fetch-zig.sh" "${srcdir}/zig-toolchain")"
+  fi
   cmake -S "Lurviko-${pkgver}" -B build -G Ninja \
+    -DLURVIKO_EMBEDDED_TERMINAL=ON \
+    -DZIG_EXECUTABLE="$(command -v "$zig" || echo "$zig")" \
     -DCMAKE_BUILD_TYPE=None \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_INSTALL_LIBDIR=lib \
