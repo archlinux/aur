@@ -1,5 +1,5 @@
 pkgbase = backintime
-	pkgver = 1.6.2
+	pkgver = 1.7.0
 	pkgrel = 1
 	url = https://github.com/bit-team/backintime
 	arch = any
@@ -7,17 +7,17 @@ pkgbase = backintime
 	makedepends = asciidoctor
 	makedepends = man-db
 	makedepends = python-pyfakefs
-	source = backintime-1.6.2.tar.gz::https://github.com/bit-team/backintime/archive/refs/tags/v1.6.2.tar.gz
+	source = backintime-1.7.0.tar.gz::https://github.com/bit-team/backintime/archive/refs/tags/v1.7.0.tar.gz
 	source = backintime-backup-job.service
 	source = backintime-backup-job.timer
-	sha256sums = 2ca5305492c818a6756839ba9fee4f450467d3359b13b7e456005f3b820178fa
+	sha256sums = 68b429ef374f67c021eb0a7ba6d8eed00a03aac11f11c92921f4f745127f3c8a
 	sha256sums = bd775a9e1e865323874ad737e61853df873c29c902bb988806fc3943645fb44d
 	sha256sums = 5f9346be71d16786cb547362fe35755c8af59095e985c27d28ac14dfe791b7c8
 
 pkgname = backintime
 	pkgdesc = Simple backup system inspired from the Flyback Project and TimeVault. Qt6 GUI version.
 	install = backintime.install
-	depends = backintime-cli=1.6.2
+	depends = backintime-cli=1.7.0
 	depends = polkit
 	depends = python-pyqt6
 	depends = python-secretstorage
