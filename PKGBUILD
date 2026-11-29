@@ -4,16 +4,15 @@
 
 _extname=event
 pkgname=php-${_extname}
-pkgver=3.1.6
+pkgver=3.2.0
 pkgrel=1
 pkgdesc='Provides interface to libevent library for PHP'
 arch=('x86_64')
 url="https://bitbucket.org/osmanov/pecl-${_extname}"
 license=('PHP-3.01')
 depends=('php>=5.4' 'libevent' 'openssl')
-source=("${pkgname}-${pkgver}.zip::https://bitbucket.org/osmanov/pecl-${_extname}/get/${pkgver}.zip")
-noextract=("${pkgname}-${pkgver}.zip")
-sha256sums=('9bfbb7cbc170a21162939033c0d3a8aca506be3160e91ed97fb93d1dc0efd7c6')
+source=("${pkgname}-${pkgver}.tgz::https://pecl.php.net/get/${_extname}-${pkgver}.tgz")
+sha256sums=('fb3d4e3c9fdc79125274f2b46461492923edec6b489ed7077973f7e65f41dc1c')
 
 prepare() {
   if ! php -m | grep -q '^sockets$'; then
@@ -22,8 +21,6 @@ prepare() {
     echo "  extension=sockets"
     exit 1
   fi
-  mkdir -p "${srcdir}/${_extname}-${pkgver}"
-  bsdtar -xf "${srcdir}/${pkgname}-${pkgver}.zip" -C "${srcdir}/${_extname}-${pkgver}" --strip-components=1
   cd "${srcdir}/${_extname}-${pkgver}"
   phpize --clean
   phpize

@@ -1,6 +1,6 @@
 pkgbase = php-event
 	pkgdesc = Provides interface to libevent library for PHP
-	pkgver = 3.1.6
+	pkgver = 3.2.0
 	pkgrel = 1
 	url = https://bitbucket.org/osmanov/pecl-event
 	arch = x86_64
@@ -8,8 +8,7 @@ pkgbase = php-event
 	depends = php>=5.4
 	depends = libevent
 	depends = openssl
-	noextract = php-event-3.1.6.zip
-	source = php-event-3.1.6.zip::https://bitbucket.org/osmanov/pecl-event/get/3.1.6.zip
-	sha256sums = 9bfbb7cbc170a21162939033c0d3a8aca506be3160e91ed97fb93d1dc0efd7c6
+	source = php-event-3.2.0.tgz::https://pecl.php.net/get/event-3.2.0.tgz
+	sha256sums = fb3d4e3c9fdc79125274f2b46461492923edec6b489ed7077973f7e65f41dc1c
 
 pkgname = php-event
