@@ -4,7 +4,7 @@
 
 pkgname=lichii-bin
 pkgver=410
-pkgrel=1
+pkgrel=2
 pkgdesc="Experimental Nintendo Switch and Switch 2 emulator, fork of Eden (upstream AppImage)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/zortos293/Lichii"
@@ -20,13 +20,15 @@ optdepends=('vulkan-driver: Vulkan renderer'
 provides=('lichii')
 conflicts=('lichii')
 options=('!strip' '!debug')
-# the PGO build, which upstream recommends. Some releases have none: then
-# _flavor is empty and the standard build is used. Synced by pkg.sh.
-_flavor=""
-source_x86_64=("${pkgname}-${pkgver}-x86_64.AppImage::${url}/releases/download/build-${pkgver}/lichii-linux-x86_64${_flavor}.AppImage")
-source_aarch64=("${pkgname}-${pkgver}-aarch64.AppImage::${url}/releases/download/build-${pkgver}/lichii-linux-aarch64${_flavor}.AppImage")
+# the PGO build, which upstream recommends. Some releases lack it for one or
+# both arches: then that arch's flavor is empty and the standard build is
+# used. Synced by pkg.sh.
+_flavor_x86_64="-pgo"
+_flavor_aarch64=""
+source_x86_64=("${pkgname}-${pkgver}-x86_64.AppImage::${url}/releases/download/build-${pkgver}/lichii-linux-x86_64${_flavor_x86_64}.AppImage")
+source_aarch64=("${pkgname}-${pkgver}-aarch64.AppImage::${url}/releases/download/build-${pkgver}/lichii-linux-aarch64${_flavor_aarch64}.AppImage")
 noextract=("${pkgname}-${pkgver}-x86_64.AppImage" "${pkgname}-${pkgver}-aarch64.AppImage")
-sha256sums_x86_64=('90cf654a17d2faa07e4898383cc7c63d01d551973f11b49e8e6a3c7ffe8533bd')
+sha256sums_x86_64=('1d0014c858759dc70abb55cbd1409fd17d09c0914303e6138ef1eaeb99498185')
 sha256sums_aarch64=('2a128d5509a729590ffc6ca0d738a6843a7bb7f675307cf0ba9047be7030350f')
 
 prepare() {

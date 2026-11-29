@@ -1,7 +1,7 @@
 pkgbase = lichii-bin
 	pkgdesc = Experimental Nintendo Switch and Switch 2 emulator, fork of Eden (upstream AppImage)
 	pkgver = 410
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/zortos293/Lichii
 	arch = x86_64
 	arch = aarch64
@@ -34,8 +34,8 @@ pkgbase = lichii-bin
 	noextract = lichii-bin-410-aarch64.AppImage
 	options = !strip
 	options = !debug
-	source_x86_64 = lichii-bin-410-x86_64.AppImage::https://github.com/zortos293/Lichii/releases/download/build-410/lichii-linux-x86_64.AppImage
-	sha256sums_x86_64 = 90cf654a17d2faa07e4898383cc7c63d01d551973f11b49e8e6a3c7ffe8533bd
+	source_x86_64 = lichii-bin-410-x86_64.AppImage::https://github.com/zortos293/Lichii/releases/download/build-410/lichii-linux-x86_64-pgo.AppImage
+	sha256sums_x86_64 = 1d0014c858759dc70abb55cbd1409fd17d09c0914303e6138ef1eaeb99498185
 	source_aarch64 = lichii-bin-410-aarch64.AppImage::https://github.com/zortos293/Lichii/releases/download/build-410/lichii-linux-aarch64.AppImage
 	sha256sums_aarch64 = 2a128d5509a729590ffc6ca0d738a6843a7bb7f675307cf0ba9047be7030350f
 
