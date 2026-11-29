@@ -2,7 +2,7 @@
 # Contributor: kehon
 
 pkgname=traccar-bin
-pkgver=6.17.0 # renovate: datasource=github-tags depName=tananaev/traccar
+pkgver=6.18.0 # renovate: datasource=github-tags depName=tananaev/traccar
 pkgrel=1
 pkgdesc="Open source GPS tracking system"
 arch=('x86_64')
@@ -19,4 +19,4 @@ package() {
   chmod 755 -R "${pkgdir}/opt"
 }
 
-sha256sums=('fab4c25c0223aed24e6cd079a4aa043e893a605474469acd9249ecf2385fa24a')
+sha256sums=('d1e4ca4d6895325199303f63dde22a8b81c290d148c8d869c46281bf96ba4f70')
