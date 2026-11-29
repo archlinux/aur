@@ -27,6 +27,17 @@ build() {
     export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
     cargo build --frozen --release
+    # One file per command (makepkg stops on a failing one, which it does not in a pipe), each
+    # checked for content, so an empty man page or completion file is never packaged.
+    mkdir -p generated
+    target/release/elx --man > generated/elx.1
+    target/release/elx --completions bash > generated/elx.bash
+    target/release/elx --completions zsh > generated/_elx
+    target/release/elx --completions fish > generated/elx.fish
+    local file
+    for file in generated/*; do
+        [[ -s $file ]] || { echo "empty: $file" >&2; return 1; }
+    done
 }
 
 check() {
@@ -38,12 +49,11 @@ check() {
 
 package() {
     cd "$pkgname-$pkgver"
-    local bin=target/release/elx
-    install -Dm755 "$bin" "$pkgdir/usr/bin/elx"
-    "$bin" --man | install -Dm644 /dev/stdin "$pkgdir/usr/share/man/man1/elx.1"
-    "$bin" --completions bash | install -Dm644 /dev/stdin "$pkgdir/usr/share/bash-completion/completions/elx"
-    "$bin" --completions zsh | install -Dm644 /dev/stdin "$pkgdir/usr/share/zsh/site-functions/_elx"
-    "$bin" --completions fish | install -Dm644 /dev/stdin "$pkgdir/usr/share/fish/vendor_completions.d/elx.fish"
+    install -Dm755 target/release/elx "$pkgdir/usr/bin/elx"
+    install -Dm644 generated/elx.1 "$pkgdir/usr/share/man/man1/elx.1"
+    install -Dm644 generated/elx.bash "$pkgdir/usr/share/bash-completion/completions/elx"
+    install -Dm644 generated/_elx "$pkgdir/usr/share/zsh/site-functions/_elx"
+    install -Dm644 generated/elx.fish "$pkgdir/usr/share/fish/vendor_completions.d/elx.fish"
     install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname/" LICENSE THIRD-PARTY-LICENSES.html
     install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname/" README.md
 }
