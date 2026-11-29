@@ -1,6 +1,6 @@
 pkgbase = multicliprelay-bin
 	pkgdesc = Real-time Wayland/xclip clipboard sync via TCP relay (text/images/files/dirs; prebuilt)
-	pkgver = 0.1.9
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/KasumiNova/MultiClipRelay
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = multicliprelay-bin
 	conflicts = multicliprelay-git
 	conflicts = multicliprelay-debug
 	conflicts = multicliprelay-git-debug
-	source = https://github.com/KasumiNova/MultiClipRelay/releases/download/v0.1.9/multicliprelay-0.1.9-x86_64-linux.tar.gz
-	sha256sums = 1c02e6db8680eda1603ee668192510cae0110b270d30216ec5ba3260daa173df
+	source = https://github.com/KasumiNova/MultiClipRelay/releases/download/v0.2.0/multicliprelay-0.2.0-x86_64-linux.tar.gz
+	sha256sums = 19096dead1dbdd7cb1bd15985950ec66354219b53e0430c766fd7aeb208ca439
 
 pkgname = multicliprelay-bin

@@ -4,7 +4,7 @@
 # Recommended package name on AUR: multicliprelay-bin
 
 pkgname=multicliprelay-bin
-pkgver=0.1.9
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Real-time Wayland/xclip clipboard sync via TCP relay (text/images/files/dirs; prebuilt)"
 arch=(x86_64)
@@ -30,7 +30,7 @@ conflicts=(
 )
 
 source=("${url}/releases/download/v${pkgver}/multicliprelay-${pkgver}-x86_64-linux.tar.gz")
-sha256sums=('1c02e6db8680eda1603ee668192510cae0110b270d30216ec5ba3260daa173df')
+sha256sums=('19096dead1dbdd7cb1bd15985950ec66354219b53e0430c766fd7aeb208ca439')
 
 package() {
   local dir="multicliprelay-${pkgver}-x86_64-linux"
