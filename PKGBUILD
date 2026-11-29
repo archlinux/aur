@@ -1,6 +1,6 @@
 # Maintainer: Lonny Wong <lonnywong@qq.com>
 pkgname="tssh"
-pkgver="0.1.27"
+pkgver="0.1.28"
 pkgrel=1
 epoch=0
 pkgdesc="Highly OpenSSH-compatible client with extended features"
@@ -21,7 +21,7 @@ install=
 changelog=
 source=("https://github.com/trzsz/trzsz-ssh/archive/refs/tags/v$pkgver.tar.gz")
 noextract=()
-md5sums=('b7086804dd6c726947dd1b831df5cce9')
+md5sums=('e332939eff3d54244c1539df522cd558')
 validpgpkeys=()
 
 build() {

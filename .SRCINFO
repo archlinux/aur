@@ -1,6 +1,6 @@
 pkgbase = tssh
 	pkgdesc = Highly OpenSSH-compatible client with extended features
-	pkgver = 0.1.27
+	pkgver = 0.1.28
 	pkgrel = 1
 	epoch = 0
 	url = https://trzsz.github.io/tssh
@@ -10,7 +10,7 @@ pkgbase = tssh
 	license = MIT
 	makedepends = go>=1.26.0
 	provides = tssh
-	source = https://github.com/trzsz/trzsz-ssh/archive/refs/tags/v0.1.27.tar.gz
-	md5sums = b7086804dd6c726947dd1b831df5cce9
+	source = https://github.com/trzsz/trzsz-ssh/archive/refs/tags/v0.1.28.tar.gz
+	md5sums = e332939eff3d54244c1539df522cd558
 
 pkgname = tssh
