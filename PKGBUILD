@@ -3,7 +3,7 @@
 
 pkgname=vutronmusic-bin
 _pkgname=VutronMusic
-pkgver=4.1.0
+pkgver=4.2.0
 pkgrel=1
 pkgdesc="高颜值的第三方网易云播放器，支持本地音乐播放、离线歌单、桌面歌词、Touch Bar歌词、Mac状态栏歌词显示"
 arch=('x86_64')
@@ -26,7 +26,7 @@ source=(
   "${_pkgname}-${pkgver}_linux_amd64.deb::${url}/releases/download/v${pkgver}/VutronMusic-${pkgver}_linux_amd64.deb"
 )
 sha256sums=(
-  '3eab6e6ab9f7eda8ea757b9c1eb637f59d128adaebb72a3b500dd26ce9d459fa'
+  '1280ba727bd2152f947d769b2dd0707155486f8af7e8b57d200f49a688c79237'
 )
 
 package(){
