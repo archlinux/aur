@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Global DNS propagation checker TUI"
 
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,8 +27,8 @@ options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.txz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.xz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.txz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.xz")
-sha256sums_x86_64=('b2b293972463deee845ffd7c1c1217eff645bfd5f7ec549d99ba830dc4c0b598')
-sha256sums_aarch64=('95d3ad8e343fe8e4d34ab8b7a78dc42f2a9ff950ae141852f718314a6c3c717b')
+sha256sums_x86_64=('7bbeb6b75dd00c68142c968c1484407264dd65660714b4a77e5a843eb17cef92')
+sha256sums_aarch64=('6ad398aebcae7f2dd94c3f262d2f1d437110451b414de9280ddb4e565a600753')
 
 
 case ${CARCH} in
