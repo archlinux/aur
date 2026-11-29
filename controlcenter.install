@@ -7,16 +7,26 @@ post_install() {
   if [ -n "$user" ] && [ "$user" != "root" ]; then
     echo "Configuring controlcenter service to run as user: $user"
     mkdir -p /etc/systemd/system/controlcenter.service.d
-    cat <<EOF >/etc/systemd/system/controlcenter.service.d/override.conf
+    cat <<EOT >/etc/systemd/system/controlcenter.service.d/override.conf
 [Service]
 User=$user
-EOF
+EOT
     systemctl daemon-reload
   fi
+  echo
+  echo "Start with: sudo systemctl enable --now controlcenter"
+  echo "First run: open https://<host>:4382 and enter the setup token from"
+  echo "  journalctl -u controlcenter   (or ~/.controlcenter/setup-token of the service user)"
 }
 
 post_upgrade() {
   post_install
+  if [ "$(vercmp "$2" 3.1.0)" -lt 0 ]; then
+    echo
+    echo "ControlCenter 3.1 is a rewrite: nodes must re-join with a join command from"
+    echo "Settings -> Nodes -> Add node, and you set the admin password again on first start."
+  fi
+  systemctl try-restart controlcenter.service 2>/dev/null || true
 }
 
 post_remove() {

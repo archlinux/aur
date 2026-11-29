@@ -1,13 +1,14 @@
 # Maintainer: WeeXnes <weexnes@weexnes.dev>
+# Source of truth for the AUR package; CI copies this folder into the AUR repo on every release.
 
 pkgname=controlcenter
-pkgver=3.0.0
+pkgver=3.1.0
 pkgrel=1
-pkgdesc="ControlCenter Web Interface built with Nuxt (stable version)"
+pkgdesc="ControlCenter: self-hosted control panel for Linux servers and KVM hosts"
 arch=('any')
 url="https://code.weexnes.dev/ControlCenter"
 license=('GPL3')
-depends=('nodejs')
+depends=('nodejs>=22.13' 'openssl')
 makedepends=('npm')
 provides=('controlcenter')
 conflicts=('controlcenter-git')
@@ -20,16 +21,12 @@ sha256sums=('SKIP'
 
 build() {
   cd "$srcdir"
-  # Install all dependencies for build
   npm install
-  # Build the Nuxt application
   npm run build
-  # Prune devDependencies to keep package size minimal
   npm prune --omit=dev
 }
 
 package() {
-  # Install build output
   install -d "$pkgdir/opt/controlcenter"
   cp -r "$srcdir/.output/"* "$pkgdir/opt/controlcenter/"
 
@@ -37,6 +34,5 @@ package() {
   rm -rf "$pkgdir/opt/controlcenter/server/node_modules"
   cp -r "$srcdir/node_modules" "$pkgdir/opt/controlcenter/server/"
 
-  # Install systemd service
   install -Dm644 "$srcdir/controlcenter.service" "$pkgdir/usr/lib/systemd/system/controlcenter.service"
 }

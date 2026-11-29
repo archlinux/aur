@@ -1,13 +1,22 @@
 [Unit]
-Description=ControlCenter Web Interface
-After=network.target
+Description=ControlCenter panel
+After=network-online.target
+Wants=network-online.target
 
 [Service]
 Type=simple
 WorkingDirectory=/opt/controlcenter
 Environment=PORT=4382
+Environment=HOST=0.0.0.0
+Environment=NODE_ENV=production
 ExecStart=/usr/bin/node /opt/controlcenter/server/index.mjs
 Restart=always
+RestartSec=3
+# The panel never needs privileges; it runs as the user set in the drop-in from post_install.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+UMask=0077
 
 [Install]
 WantedBy=multi-user.target
