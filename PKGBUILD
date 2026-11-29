@@ -5,7 +5,7 @@
 # NOTE: the fork keeps SLIC3R_APP_KEY "OrcaSlicer", so it shares the config directory
 # ~/.config/OrcaSlicer (profiles, presets) with the regular OrcaSlicer.
 pkgname=orcaslicer-mcp-bin
-pkgver=2.5.0_mcp.19
+pkgver=2.5.0_mcp.20
 pkgrel=1
 pkgdesc="OrcaSlicer fork with a local Remote API for AI assistants (MCP)"
 arch=('x86_64')
@@ -23,7 +23,7 @@ _tag="v${pkgver//_/-}"
 _appimage="OrcaSlicer-MCP-${_tag#v}-linux-x64.AppImage"
 noextract=("${_appimage}")
 source_x86_64=("${_appimage}::${url}/releases/download/${_tag}/${_appimage}")
-sha256sums_x86_64=('dfba58437aea8729e37b7382ec1b3d95f6115936b0b410e690831782297f4725')
+sha256sums_x86_64=('e4acd1909e8dfba322ce244be35dc67ab5ad23e4abde682ddf435135d0cfee39')
 
 prepare() {
 	# Squashfs payload starts right after the ELF runtime (end of section header table)

@@ -1,6 +1,6 @@
 pkgbase = orcaslicer-mcp-bin
 	pkgdesc = OrcaSlicer fork with a local Remote API for AI assistants (MCP)
-	pkgver = 2.5.0_mcp.19
+	pkgver = 2.5.0_mcp.20
 	pkgrel = 1
 	url = https://github.com/MaxEllis/OrcaSlicer
 	install = orcaslicer-mcp-bin.install
@@ -39,11 +39,11 @@ pkgbase = orcaslicer-mcp-bin
 	depends = webkit2gtk-4.1
 	depends = xz
 	depends = zlib
-	noextract = OrcaSlicer-MCP-2.5.0-mcp.19-linux-x64.AppImage
+	noextract = OrcaSlicer-MCP-2.5.0-mcp.20-linux-x64.AppImage
 	options = !strip
 	options = !debug
 	options = !emptydirs
-	source_x86_64 = OrcaSlicer-MCP-2.5.0-mcp.19-linux-x64.AppImage::https://github.com/MaxEllis/OrcaSlicer/releases/download/v2.5.0-mcp.19/OrcaSlicer-MCP-2.5.0-mcp.19-linux-x64.AppImage
-	sha256sums_x86_64 = dfba58437aea8729e37b7382ec1b3d95f6115936b0b410e690831782297f4725
+	source_x86_64 = OrcaSlicer-MCP-2.5.0-mcp.20-linux-x64.AppImage::https://github.com/MaxEllis/OrcaSlicer/releases/download/v2.5.0-mcp.20/OrcaSlicer-MCP-2.5.0-mcp.20-linux-x64.AppImage
+	sha256sums_x86_64 = e4acd1909e8dfba322ce244be35dc67ab5ad23e4abde682ddf435135d0cfee39
 
 pkgname = orcaslicer-mcp-bin
