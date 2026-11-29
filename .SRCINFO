@@ -3,7 +3,6 @@ pkgbase = mihomo-smart-bin
 	pkgver = 1.19.35.alpha.smart.r4870.g1348c4d
 	pkgrel = 1
 	url = https://github.com/vernesong/mihomo
-	install = mihomo-smart-bin.install
 	arch = x86_64
 	license = GPL-3.0-or-later
 	provides = mihomo
