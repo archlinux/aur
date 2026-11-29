@@ -1,7 +1,7 @@
 # Maintainer: Athulkrishna <athulkrishnasv2015@gmail.com>
 pkgname=soundcraft-bin
 _pkgname=soundcraft
-pkgver=0.20.1
+pkgver=0.21.0
 pkgrel=1
 pkgdesc="Open-source native digital audio workstation, Pro Tools alternative (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ conflicts=("$_pkgname")
 options=('!strip')
 source_x86_64=("$_pkgname-$pkgver-linux-x86_64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-linux-aarch64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-aarch64.tar.gz")
-sha256sums_x86_64=('caefcf85c4f1138717d592d31ce5be07f2fca616ec36d63fac6760cdefbe28a9')
-sha256sums_aarch64=('93c6c6e5e37c0e57acea76201faacc777ed0f7b8fb8b86baaa71bb55cfd33dfd')
+sha256sums_x86_64=('865c004305f8704fc5568b94a28db6f6ce5c2809a0a3ce34a02f62c07fdacf98')
+sha256sums_aarch64=('82959ccc812deb78e841d362047f18cd67318a54b3984c7aeb66508e52b6a9e5')
 
 package() {
 	local _root="$srcdir/$_pkgname-$pkgver-linux-$CARCH"
