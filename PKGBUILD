@@ -4,7 +4,7 @@
 _name=moderngl
 
 pkgname=python-moderngl-git
-pkgver=5.13.0.r14.gd99e5cc9
+pkgver=6.0.1b2.r1.g883d881b
 pkgrel=1
 pkgdesc="Modern OpenGL binding for python."
 
@@ -32,7 +32,6 @@ makedepends=(
 )
 checkdepends=(
     "python-numpy"
-    "python-pytest"
     "python-scipy"
     "python-virtualenv"
 )
@@ -52,7 +51,7 @@ check () {
 
     python -m venv --system-site-packages venv
     source venv/bin/activate
-    pip install ./dist/*.whl
+    pip install ./dist/*.whl pytest
     python setup.py build_ext -i
     pytest
     rm -rf venv
