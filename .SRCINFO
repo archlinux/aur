@@ -1,6 +1,6 @@
 pkgbase = python-comfyui-embedded-docs
 	pkgdesc = Embedded documentation for ComfyUI nodes
-	pkgver = 0.5.12
+	pkgver = 0.5.17
 	pkgrel = 1
 	url = https://github.com/Comfy-Org/embedded-docs/
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = python-comfyui-embedded-docs
 	makedepends = python-wheel
 	makedepends = python-setuptools
 	depends = python
-	source = https://files.pythonhosted.org/packages/source/c/comfyui-embedded-docs/comfyui_embedded_docs-0.5.12.tar.gz
-	sha512sums = 6fc29f3f385de73a7b88a3e4b3da1b237994371f5647868f056c6cf7f0cffeeb6eef169a4e7a1fdbe9cf9a0ddbe3f2753726e25f6e33c9d1bf74e64d80b3a03c
+	source = https://files.pythonhosted.org/packages/source/c/comfyui-embedded-docs/comfyui_embedded_docs-0.5.17.tar.gz
+	sha512sums = 095f70e4bac1ecca4bda1817f9d5ac43a674137b2b3a126d36080c88a49a7a3196d52112175f753e45b32a129dff170d4a2ad915c9f2583e9f94cd690fdfbdf8
 
 pkgname = python-comfyui-embedded-docs
