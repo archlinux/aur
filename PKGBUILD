@@ -4,7 +4,7 @@ pkgbase=python-naima
 _pyname=${pkgbase#python-}
 pkgname=("python-${_pyname}")
 #"python-${_pyname}-doc")
-pkgver=0.10.4
+pkgver=0.11.0
 pkgrel=1
 pkgdesc="Derivation of non-thermal particle distributions through MCMC spectral fitting"
 arch=('any')
@@ -42,7 +42,7 @@ source=("https://files.pythonhosted.org/packages/source/${_pyname:0:1}/${_pyname
 #        "${pkgver}-RXJ1713_IC_pdist.png::https://github.com/zblz/naima/raw/refs/tags/${pkgver}/docs/_static/RXJ1713_IC_pdist.png"
 #        "${pkgver}-RXJ1713_IC_We.png::https://github.com/zblz/naima/raw/refs/tags/${pkgver}/docs/_static/RXJ1713_IC_We.png"
 #)
-md5sums=('c88da455651dbc0d202146bbe5329b2a')
+md5sums=('5cf25f232071be3ab57abc0ecdbb3776')
 
 #prepare() {
 #    cd ${srcdir}/${_pyname}-${pkgver}/docs/_static
@@ -59,6 +59,7 @@ build() {
 #    mkdir -p dist/lib
 #    bsdtar -xpf dist/${_pyname/-/_}-${pkgver}-py3-none-any.whl -C dist/lib
 #    PYTHONPATH="../dist/lib" make -C docs html
+##   PYTHONPATH="../src" make -C docs html
 ##   python setup.py build_sphinx
 }
 
@@ -66,7 +67,7 @@ build() {
 #    cd ${srcdir}/${_pyname}-${pkgver}
 #    # cost time
 ##   PYTHONPATH="dist/lib" pytest -vv -l -ra --color=yes -o console_output_style=count -p xdist -n 4 # || warning "Tests failed" # -vv -l -ra --color=yes -o console_output_style=count -p xdist -n 4 #
-#    PYTHONPATH="src" pytest -vv -l -ra --color=yes -o console_output_style=count #-p xdist -n 4 # || warning "Tests failed" # -vv -l -ra --color=yes -o console_output_style=count -p xdist -n 4 #
+#    PYTHONPATH="src" pytest -vv -l -ra --color=yes -o console_output_style=count -p xdist -n 4 # || warning "Tests failed" # -vv -l -ra --color=yes -o console_output_style=count -p xdist -n 4 #
 #}
 
 package_python-naima() {
