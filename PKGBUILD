@@ -1,8 +1,8 @@
 # Maintainer: MeoArch <https://github.com/QwQdoge>
-_srcdir=meo-kde-4f2b18778ecf19bc22e75eabc4fc7c159ec78f77
+_srcdir=meo-kde-1c1c0017f8812faf363bf934790382d651388a30
 pkgname=meo-kde-runtime
 pkgver=0.4.0beta3
-pkgrel=8
+pkgrel=9
 pkgdesc="Minimal Meo KDE runtime bridge for Meo applications"
 arch=('x86_64')
 url='https://github.com/QwQdoge/meo-kde'
@@ -13,8 +13,8 @@ depends=('meoui-qml>=1.0.4beta1' 'qt6-declarative' 'kirigami'
 # plasma-workspace also provides LibTaskManagerConfig.cmake for the source-tree
 # task role smoke target; its runtime QML modules are consumed too.
 makedepends=('cmake' 'ninja' 'extra-cmake-modules')
-source=('meo-kde-4f2b18778ecf19bc22e75eabc4fc7c159ec78f77.tar.gz::https://codeload.github.com/QwQdoge/meo-kde/tar.gz/4f2b18778ecf19bc22e75eabc4fc7c159ec78f77')
-sha256sums=('e4367a456e67516e1842f7acb29c215d526c5caae3aba51bbbdd836a02fef68f')
+source=('meo-kde-1c1c0017f8812faf363bf934790382d651388a30.tar.gz::https://codeload.github.com/QwQdoge/meo-kde/tar.gz/1c1c0017f8812faf363bf934790382d651388a30')
+sha256sums=('0d7b04057541d7565b63b7dd368198161d47daa9727fa52779e56e71eb5f8f3d')
 
 # The protected release renderer supplies a pinned MeoKDE tree as
 # $srcdir/$_srcdir.  Building only native/system keeps the application-facing

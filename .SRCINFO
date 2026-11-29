@@ -1,7 +1,7 @@
 pkgbase = meo-kde-runtime
 	pkgdesc = Minimal Meo KDE runtime bridge for Meo applications
 	pkgver = 0.4.0beta3
-	pkgrel = 8
+	pkgrel = 9
 	url = https://github.com/QwQdoge/meo-kde
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -23,7 +23,7 @@ pkgbase = meo-kde-runtime
 	depends = libplasma>=6.8
 	depends = kconfig
 	depends = plasma-workspace>=6.8
-	source = meo-kde-4f2b18778ecf19bc22e75eabc4fc7c159ec78f77.tar.gz::https://codeload.github.com/QwQdoge/meo-kde/tar.gz/4f2b18778ecf19bc22e75eabc4fc7c159ec78f77
-	sha256sums = e4367a456e67516e1842f7acb29c215d526c5caae3aba51bbbdd836a02fef68f
+	source = meo-kde-1c1c0017f8812faf363bf934790382d651388a30.tar.gz::https://codeload.github.com/QwQdoge/meo-kde/tar.gz/1c1c0017f8812faf363bf934790382d651388a30
+	sha256sums = 0d7b04057541d7565b63b7dd368198161d47daa9727fa52779e56e71eb5f8f3d
 
 pkgname = meo-kde-runtime
