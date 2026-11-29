@@ -3,7 +3,7 @@
 # Repository: https://github.com/minpeter/aur-zuse-bin
 
 pkgname=zuse-bin
-pkgver=0.27.10
+pkgver=0.27.11
 pkgrel=1
 pkgdesc='Desktop and browser control plane for coding agents'
 arch=('x86_64' 'aarch64')
@@ -38,8 +38,8 @@ makedepends=('libarchive')
 
 source_x86_64=("https://github.com/opcodehq/zuse/releases/download/v${pkgver}/zuse-${pkgver}-linux-x86_64.deb")
 source_aarch64=("https://github.com/opcodehq/zuse/releases/download/v${pkgver}/zuse-${pkgver}-linux-aarch64.deb")
-sha256sums_x86_64=('f82ad80f767c9cf6d03209704f20c668b1822bc69c3edec25551389e9562e819')
-sha256sums_aarch64=('3f7efef30a96f837ee9291310a32c98b26c589984ab6d40ee5d8ad63d084b40a')
+sha256sums_x86_64=('46180c96f48960289e4acf0ec3ac0f4d696c73b95dac3da30e8ba245c96564f2')
+sha256sums_aarch64=('80ac3eb5c3aeeeb397a6755cd2a2b765a32297b0f07e56cad1f23b3f58bd382b')
 noextract=(
   "zuse-${pkgver}-linux-x86_64.deb"
   "zuse-${pkgver}-linux-aarch64.deb"
