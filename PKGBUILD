@@ -1,7 +1,7 @@
 # Maintainer: desbma
 # shellcheck disable=SC2034,SC2148,SC2154,SC2164
 pkgname=bdf
-pkgver=1.1.0
+pkgver=1.1.1
 pkgrel=1
 pkgdesc='Btrfs Duplicate Finder'
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('GPL3')
 depends=('gcc-libs')
 makedepends=('cargo')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/desbma/${pkgname}/archive/${pkgver}.tar.gz")
-sha512sums=('7027c3980197285c039972cb3e63dac5fa20e2852d863d6ef4f114fae88004f0f0683a5575425481c2b814ade95f3ae07c8f2281f49ead403ace94ea345faa07')
+sha512sums=('66c5301f14af123387142eddf9bde6f1ea878f2f548b4d3f16619622d8d2b47889b74f4312a120203524adc13787ddce26afdd04361e49b381c1cd769b1d4742')
 
 prepare() {
     cd "${pkgname}-${pkgver}"
