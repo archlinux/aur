@@ -3,7 +3,7 @@
 
 _pkgname="qbittorrent-enhanced"
 pkgname="${_pkgname}"-appimage
-pkgver=5.2.4.10
+pkgver=5.3.1.10
 pkgrel=1
 pkgdesc="A bittorrent client powered by C++, Qt and the good libtorrent library (Enhanced Edition)"
 arch=('x86_64')
@@ -19,7 +19,7 @@ source_x86_64=(
 )
 
 sha256sums=('e675cd856f9817474455200ba7e6f5b7cc42d6598a5eecbbbdaa0e6fd304d6b7')
-sha256sums_x86_64=('648502c598e974f538a79c878e7bff506d968b4acbb33f751d23b9d51074a20d')
+sha256sums_x86_64=('569b12853ed3bdebb0fe379d79d5c444c43c61a656cf17a5f2d13504c4b2c579')
 
 prepare () {
     chmod +x "${_pkgname}-${pkgver}.AppImage"

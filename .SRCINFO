@@ -1,6 +1,6 @@
 pkgbase = qbittorrent-enhanced-appimage
 	pkgdesc = A bittorrent client powered by C++, Qt and the good libtorrent library (Enhanced Edition)
-	pkgver = 5.2.4.10
+	pkgver = 5.3.1.10
 	pkgrel = 1
 	url = https://github.com/c0re100/qBittorrent-Enhanced-Edition
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = qbittorrent-enhanced-appimage
 	conflicts = qbittorrent
 	options = !strip
 	options = !debug
-	source = https://github.com/c0re100/qBittorrent-Enhanced-Edition/raw/release-5.2.4.10/COPYING
+	source = https://github.com/c0re100/qBittorrent-Enhanced-Edition/raw/release-5.3.1.10/COPYING
 	sha256sums = e675cd856f9817474455200ba7e6f5b7cc42d6598a5eecbbbdaa0e6fd304d6b7
-	source_x86_64 = qbittorrent-enhanced-5.2.4.10.AppImage::https://github.com/c0re100/qBittorrent-Enhanced-Edition/releases/download/release-5.2.4.10/qBittorrent-Enhanced-Edition-x86_64.AppImage
-	sha256sums_x86_64 = 648502c598e974f538a79c878e7bff506d968b4acbb33f751d23b9d51074a20d
+	source_x86_64 = qbittorrent-enhanced-5.3.1.10.AppImage::https://github.com/c0re100/qBittorrent-Enhanced-Edition/releases/download/release-5.3.1.10/qBittorrent-Enhanced-Edition-x86_64.AppImage
+	sha256sums_x86_64 = 569b12853ed3bdebb0fe379d79d5c444c43c61a656cf17a5f2d13504c4b2c579
 
 pkgname = qbittorrent-enhanced-appimage
