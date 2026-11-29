@@ -1,0 +1,27 @@
+post_install() {
+  cat <<'EOF'
+
+==> MouseForge: finish setting up (as your normal user, not root):
+    systemctl --user enable --now mouseforge-remap.service   # button remaps, per-app profiles
+    mouseforge autostart on                                  # tray icon at login (optional)
+    sudo usermod -aG input "$USER"                           # only if `id -nG` lacks "input"; then log out/in
+  Unplug and replug your mouse (or its receiver) once so the new device permissions apply.
+  Run `mouseforge doctor` (or Setup check in the app) to see what works on your machine.
+
+EOF
+}
+
+post_upgrade() {
+  cat <<'EOF'
+==> MouseForge updated. Restart the service to load the new version:
+    systemctl --user restart mouseforge-remap.service
+EOF
+}
+
+pre_remove() {
+  cat <<'EOF'
+==> Before removing MouseForge, stop its service (as your user):
+    systemctl --user disable --now mouseforge-remap.service
+    mouseforge autostart off
+EOF
+}
