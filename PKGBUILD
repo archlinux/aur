@@ -11,14 +11,17 @@ depends=('ca-certificates')
 conflicts=('asc-git')
 options=('!strip' '!debug')
 _commit='d8a7da9163c9fa36384a91fa863f93dd6f68ac23'
-_binary="asc_${pkgver}_linux_amd64"
-source=("$url/releases/download/$pkgver/$_binary"
-        "asc-$pkgver-LICENSE::https://raw.githubusercontent.com/rorkai/App-Store-Connect-CLI/$_commit/LICENSE")
-noextract=("$_binary")
+_binary="${pkgname}-${pkgver}-linux-amd64"
+source=(
+  "${_binary}::${url}/releases/download/${pkgver}/asc_${pkgver}_linux_amd64"
+  "${pkgname}-LICENSE::https://raw.githubusercontent.com/rorkai/App-Store-Connect-CLI/${_commit}/LICENSE"
+)
+noextract=("${_binary}")
 sha256sums=('1dc4e070a30a4ea9786b66baf64f1e530079ca56b703a739ce1bbefb56ebb9fc'
             '56fde5f70d5af10b746863208dee6bf0b99e49066da1f76e1800c760e276139b')
 
 package() {
-  install -Dm755 "$srcdir/$_binary" "$pkgdir/usr/bin/asc"
-  install -Dm644 "$srcdir/asc-$pkgver-LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm755 "${srcdir}/${_binary}" "${pkgdir}/usr/bin/asc"
+  install -Dm644 "${srcdir}/${pkgname}-LICENSE" \
+    "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
