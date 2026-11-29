@@ -1,0 +1,15 @@
+pkgbase = rswc
+	pkgdesc = a tiny utility to download files from the network
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://sr.ht/~juanvel400/rswc
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = pkg-config
+	makedepends = meson
+	makedepends = ninja
+	depends = openssl
+	source = https://dl.juanvel400.com/rswc/rswc-0.1.0.tar.xz
+	sha256sums = 2cf3bedc2659bda6c6aacebfc13eca94f4bc5eb07e4112d35471431c367e51a1
+
+pkgname = rswc
