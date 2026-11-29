@@ -1,6 +1,6 @@
 # Maintainer: patcito
 pkgname=regina-core
-pkgver=0.1.25
+pkgver=0.1.26
 pkgrel=1
 pkgdesc="Regina persistent terminal daemon and CLI (herdr-core / hc)"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ makedepends=('cargo' 'git' 'zig')
 provides=('herdr-core')
 conflicts=('herdr-core' 'regina-core-bin')
 options=('!lto')
-source=("regina::git+https://github.com/patcito/regina.git#tag=v0.1.25")
+source=("regina::git+https://github.com/patcito/regina.git#tag=v0.1.26")
 sha256sums=('SKIP')
 
 prepare() {
