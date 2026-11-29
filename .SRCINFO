@@ -1,6 +1,6 @@
 pkgbase = ptcpdump
 	pkgdesc = packet capture tool with process awareness
-	pkgver = 0.37.2
+	pkgver = 0.38.0
 	pkgrel = 1
 	url = https://github.com/mozillazg/ptcpdump
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = ptcpdump
 	makedepends = go
 	depends = libpcap
 	depends = glibc
-	source = ptcpdump-0.37.2.tar.gz::https://github.com/mozillazg/ptcpdump/archive/v0.37.2.tar.gz
-	sha256sums = ce48c34dba6d92ae05bb63c9e2c474bcd6cdb4140831472bc41e36fc61f199f8
+	source = ptcpdump-0.38.0.tar.gz::https://github.com/mozillazg/ptcpdump/archive/v0.38.0.tar.gz
+	sha256sums = e2821392cf7dc7ac14f8bda52d05237b207614f74b650a8aa4b4f08eca0bb254
 
 pkgname = ptcpdump
