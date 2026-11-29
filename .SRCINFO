@@ -1,6 +1,6 @@
 pkgbase = bayesian-ssh-bin
 	pkgdesc = A fast multi environment ssh connexion manager
-	pkgver = 2.18.0
+	pkgver = 2.18.2
 	pkgrel = 1
 	url = https://github.com/abdoufermat5/bayesian-ssh
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = bayesian-ssh-bin
 	depends = gcc-libs
 	provides = bayesian-ssh
 	conflicts = bayesian-ssh
-	source = LICENSE-2.18.0::https://raw.githubusercontent.com/abdoufermat5/bayesian-ssh/v2.18.0/LICENSE
-	source = README-2.18.0.md::https://raw.githubusercontent.com/abdoufermat5/bayesian-ssh/v2.18.0/README.md
+	source = LICENSE-2.18.2::https://raw.githubusercontent.com/abdoufermat5/bayesian-ssh/v2.18.2/LICENSE
+	source = README-2.18.2.md::https://raw.githubusercontent.com/abdoufermat5/bayesian-ssh/v2.18.2/README.md
 	sha256sums = b9836a6627fcb346bc64e118b2ff89f31ea834398cd30721e62855bd31199dbe
-	sha256sums = 6350bdb1f1bc160e8d29e701a1e57f5288b11ff0896102e96caf7ca01f410786
-	source_x86_64 = bayesian-ssh-x86_64-2.18.0::https://github.com/abdoufermat5/bayesian-ssh/releases/download/v2.18.0/bayesian-ssh-linux-x86_64
-	sha256sums_x86_64 = a44882a03fb92851697ab0be556561ae0af469e03255391d47b0820f25db352f
+	sha256sums = cc5730d4f13aa3a382dd7cb05998088978b6a509d189bf971ce289fff423c445
+	source_x86_64 = bayesian-ssh-x86_64-2.18.2::https://github.com/abdoufermat5/bayesian-ssh/releases/download/v2.18.2/bayesian-ssh-linux-x86_64
+	sha256sums_x86_64 = 94616b54050c16500f1130706fc0622896d737e6e12221aff6de34c4f86c2b4d
 
 pkgname = bayesian-ssh-bin
