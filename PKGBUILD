@@ -2,7 +2,7 @@
 # Old Maintainer: korjjj <korjjj+aur[at]gmail[dot]com>
 
 pkgname=ubridge
-pkgver=1.3.0
+pkgver=1.3.2
 pkgrel=1
 pkgdesc='Bridge for UDP tunnels, Ethernet, TAP and VMnet interfaces.'
 arch=('i686' 'x86_64')
@@ -12,7 +12,7 @@ groups=('gns3')
 depends=('libpcap')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/GNS3/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
 install="${pkgname}.install"
-sha512sums=('bb054c83d79fd73a0812d8d52450040597fa1474d85f2da1ce2fb1148dba9aa76153e2175ebff37ea6fb4eed7f03f8d16e8ffbcfcc8b5bd584364c7a90904d77')
+sha512sums=('6197d48162d6d335906fb4a023c1d510244b3892d9a23ac6caed2b0ee601fe73a14f26245c32b607e321cbefe5bd5201201bde6c54e92db95e39597956199bf8')
 
 build() {
   cd "${pkgname}-${pkgver}"
