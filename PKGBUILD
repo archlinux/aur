@@ -1,14 +1,14 @@
 # Contributor: Mr.Smith1974 < ... >
 # Maintainer: Jonathan Hilger <joni dot hilger at yahoo dot de>
 pkgname=vpinball-git
-pkgver=r9830.61d58e3
+pkgver=r11696.342374d
 pkgrel=1
 pkgdesc="An open source pinball table editor and simulator - BGFX standalone version built with dependencies as defined by the developers"
 arch=('x86_64')
 url="https://github.com/vpinball/vpinball"
 license=('GPL-3.0-or-later' 'LicenseRef-MAME')
 depends=('python' 'glibc' 'gcc-libs' 'python-lxml' 'python-pillow' 'libxkbcommon' 'libx11' 'nasm' 'wayland' 'systemd-libs' 'mesa' 'zlib-ng' 'alsa-lib' 'zenity')
-makedepends=('unzip' 'cmake' 'git' 'curl')
+makedepends=('unzip' 'cmake' 'git' 'curl' 'imagemagick')
 provides=('vpinball' 'vpinball-git')
 conflicts=('vpinball')
 source=("${pkgname}::git+https://github.com/vpinball/vpinball.git"
@@ -29,9 +29,9 @@ pkgver() {
 
 build() {
   cd "${srcdir}/${pkgname}"
-  # This installs the necessary (version of) dependencies as the devs advise in their docs:
   export CFLAGS="${CFLAGS/-Werror=format-security/}"
   export CXXFLAGS="${CXXFLAGS/-Werror=format-security/}"
+  # This installs the necessary (version of) dependencies as the devs advise in their docs:
   platforms/linux-x64/external.sh
   cmake -DCMAKE_BUILD_TYPE=Release -B build
   cmake --build build
@@ -48,6 +48,7 @@ package() {
   cp -r build/* "${pkgdir}/opt/vpinball/"
   cp -r build/docs "${pkgdir}/usr/share/doc/vpinball/"
   chmod 775 "${pkgdir}/opt/vpinball/tables"
+  magick "${pkgdir}/opt/vpinball/assets/vpinball.webp" "${pkgdir}/opt/vpinball/assets/vpinball.png"
   #
   ln -s "/opt/vpinball/VPinballX_BGFX" 				"${pkgdir}/usr/bin/VPinballX_BGFX"
   install -Dm 755 "${srcdir}/vpinball-launcher.sh"		"${pkgdir}/opt/vpinball/vpinball-launcher.sh"
