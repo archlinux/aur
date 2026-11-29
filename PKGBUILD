@@ -1,7 +1,7 @@
 # Maintainer: @aardbol
 pkgname=vestige-bin
 _pkgname=vestige
-pkgver=7.0.0
+pkgver=7.1.0
 pkgrel=1
 pkgdesc='Long-term memory MCP server for AI agents with deterministic root-cause retrieval'
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=('vestige' 'vestige-git')
 options=('!strip' '!debug')
 
 source_x86_64=("${url}/releases/download/v${pkgver}/${_pkgname}-mcp-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('2aa6fe87c875552ab20270d1502954987be5ea954573c392e6f810476a695294')
+sha256sums_x86_64=('c353c811b74585c27b0d600b5f25c85f71619f2b3877d395aa094da0ca9c6bf4')
 
 package() {
     local bin
