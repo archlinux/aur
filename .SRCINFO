@@ -1,6 +1,6 @@
 pkgbase = rosec-provider-bitwarden-pm-bin
 	pkgdesc = Bitwarden Password Manager provider for rosec (sync, SSH keys) (prebuilt)
-	pkgver = 0.0.41
+	pkgver = 0.1.0
 	pkgrel = 1
 	url = https://github.com/jmylchreest/rosec
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = rosec-provider-bitwarden-pm-bin
 	depends = rosec
 	provides = rosec-provider-bitwarden-pm
 	conflicts = rosec-provider-bitwarden-pm
-	source = rosec-provider-bitwarden-pm-0.0.41.wasm.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v0.0.41/rosec-provider-bitwarden-pm-0.0.41.wasm.tar.gz
-	sha256sums = b1553433eb2868c35133321d800ee83a6078a369932a543e8c15d23f6526df46
+	source = rosec-provider-bitwarden-pm-0.1.0.wasm.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v0.1.0/rosec-provider-bitwarden-pm-0.1.0.wasm.tar.gz
+	sha256sums = 22050abc85a20ae65589377f18045685462e2a5f6de990365a0e528655eeb971
 
 pkgname = rosec-provider-bitwarden-pm-bin
