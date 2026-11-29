@@ -1,14 +1,13 @@
 # Maintainer: Orion-zhen <https://github.com/Orion-zhen>
 
 pkgname=o-pi-remote-worker-git
-pkgver=r782.g6c9b5acf
+pkgver=r783.g7cca5664
 pkgrel=1
 pkgdesc="Remote worker for o-pi"
 arch=('x86_64')
 url='https://github.com/Orion-zhen/o-pi'
 license=('AGPL-3.0-only')
-depends=('bash' 'git' 'glibc' 'gcc-libs' 'icu')
-makedepends=('bun>=1.4.0')
+depends=('bash' 'bun' 'git' 'glibc' 'gcc-libs' 'icu')
 optdepends=(
   'o-pi: o-pi TUI'
   'o-pi-web: o-pi WebUI'
@@ -27,16 +26,22 @@ pkgver() {
 
 prepare() {
   cd "$srcdir/o-pi"
-  bun install --no-save
+  ELECTRON_SKIP_BINARY_DOWNLOAD=1 bun install --no-save
 }
 
 build() {
   cd "$srcdir/o-pi"
-  bun run build:remote-worker
+  bun run tar:remote-worker --dir
 }
 
 package() {
   cd "$srcdir/o-pi"
-  install -Dm755 dist/remote-worker/opi-remote-worker "$pkgdir/usr/bin/opi-remote-worker"
+  install -dm755 "$pkgdir/usr/lib/opi-remote-worker" "$pkgdir/usr/bin"
+  cp -a dist/remote-worker/app/. "$pkgdir/usr/lib/opi-remote-worker/"
+  cat > "$pkgdir/usr/lib/opi-remote-worker/opi-remote-worker" <<'EOF'
+#!/bin/sh
+exec /usr/bin/bun --no-env-file --config=/dev/null /usr/lib/opi-remote-worker/main.mjs "$@"
+EOF
+  ln -s ../lib/opi-remote-worker/opi-remote-worker "$pkgdir/usr/bin/opi-remote-worker"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
