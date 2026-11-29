@@ -1,6 +1,6 @@
 pkgbase = platypush
 	pkgdesc = Universal multi-platform command executor and automation manager
-	pkgver = 1.4.0
+	pkgver = 1.4.1
 	pkgrel = 1
 	url = https://git.platypush.tech/platypush/platypush
 	arch = any
@@ -92,7 +92,7 @@ pkgbase = platypush
 	provides = platypush
 	conflicts = platypush-git
 	options = !strip
-	source = v1.4.0.tar.gz::https://git.platypush.tech/platypush/platypush/archive/v1.4.0.tar.gz
-	sha512sums = 9dfafa77c7cda5f27b7e61a5bdcbabf3b02c42866934df304e8170b780917ca229838536c8410d69a02099e4818357d4ee7e0cd690b59f06984bc64b8c9e2580
+	source = v1.4.1.tar.gz::https://git.platypush.tech/platypush/platypush/archive/v1.4.1.tar.gz
+	sha512sums = b008117c65ceba0212a0aa47011496b1b4b57183fe9d030fd16c0788cbc446598a3f3e2b95e6b5bcad751566b5bfbf1393e9741cf25a541e395ff144f7ddc4ce
 
 pkgname = platypush
