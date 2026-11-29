@@ -1,49 +1,75 @@
-# Maintainer: spider-mario <spidermario@free.fr>
+# Maintainer: Fabio 'Lolix' Loli <fabio.loli@disroot.org> -> https://github.com/FabioLolix
+# Contributor: spider-mario <spidermario@free.fr>
 # Contributor: Jaroslav Lichtblau <svetlemodry@archlinux.org>
 # Contributor: Lukas Jirkovsky <l.jirkovsky@gmail.com>
 # Contributor: Dmitry N. Shilov <stormblast@land.ru>
 
 pkgname=luminancehdr-git
-pkgver=2.6.0.r298.gf5042b48
+pkgver=2.6.0.r335.gc767afb
 pkgrel=1
-pkgdesc='Open source graphical user interface application that aims to provide a workflow for HDR imaging'
-arch=('x86_64')
-url='http://qtpfsgui.sourceforge.net/'
-license=('GPL')
-depends=('exiv2' 'fftw' 'gsl' 'lcms2' 'libraw' 'openexr' 'qt5-webengine' 'qt5-svg'
-         'ccfits' 'desktop-file-utils' 'hicolor-icon-theme' 'boost-libs')
-makedepends=('git' 'cmake' 'boost' 'eigen' 'gtest' 'qt5-tools' 'patch')
+pkgdesc="Open source graphical user interface application that aims to provide a workflow for HDR imaging"
+arch=(x86_64)
+url="https://github.com/LuminanceHDR/LuminanceHDR"
+license=(GPL-2.0-or-later)
+depends=(
+    exiv2
+    fftw
+    gsl
+    lcms2
+    libraw
+    openexr
+    qt6-webengine
+    #qt6-svg
+    #ccfits
+    hicolor-icon-theme
+    boost-libs
+    cfitsio
+    glibc
+    libgcc
+    libgomp
+    libjpeg-turbo
+    libpng
+    libstdc++
+    libtiff
+    qt6-base
+    )
+makedepends=(
+    git
+    cmake
+    boost
+    eigen
+    qt6-tools
+    qt6-svg
+    vulkan-headers
+    )
 optdepends=('hugin: align image stack functionality')
-provides=('luminancehdr')
-conflicts=('luminancehdr')
-options=('!emptydirs')
-source=('git+https://github.com/LuminanceHDR/LuminanceHDR.git'
-        'cmake-build-type.patch')
-b2sums=('SKIP'
-        '759f5b096f4b72cb9a11e24d5e31983ba26d0b84d67e85d25551f482b88e0366ac0996020b6ae5f2a3340c8be9e6f2ed5fb5b52d59754ff3d7e9829796910c82')
+provides=(luminancehdr)
+conflicts=(luminancehdr)
+#options=('!emptydirs')
+source=("git+https://github.com/LuminanceHDR/LuminanceHDR.git#branch=release/3.0.0")
+b2sums=('SKIP')
 
 pkgver() {
-  cd "${srcdir}"/LuminanceHDR
-  git describe --long | sed 's/^v\.//;s/\([^-]*-g\)/r\1/;s/-/./g'
-}
-
-prepare() {
-  cd "${srcdir}"/LuminanceHDR
-  git apply -3 ../cmake-build-type.patch
+  cd LuminanceHDR
+  git describe --long --tags --abbrev=7 | sed 's/^v.//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 build() {
-  mkdir -p build
-  cd build
+  # Disable warning Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+  export LANG=C.UTF-8
+  export LC_ALL=C.UTF-8
 
-  cmake \
-    -DCMAKE_INSTALL_PREFIX=/usr \
-    -DCMAKE_BUILD_TYPE=None \
-     "${srcdir}"/LuminanceHDR
-  make
+  # Disable all warnings
+  export CFLAGS+=" -w"
+  export CXXFLAGS+=" -w"
+
+  cmake -B build -S "LuminanceHDR" -Wno-author \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr
+
+  cmake --build build
 }
 
 package() {
-  cd build
-  make DESTDIR="${pkgdir}" install
+  DESTDIR="${pkgdir}" cmake --install build
 }
