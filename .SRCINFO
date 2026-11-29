@@ -1,7 +1,7 @@
 pkgbase = gitmun
 	pkgdesc = A cross-platform Git GUI built with Tauri
 	pkgver = 0.14.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/cst8t/gitmun
 	arch = x86_64
 	license = GPL-3.0-only
