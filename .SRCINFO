@@ -1,6 +1,6 @@
 pkgbase = nullspace
 	pkgdesc = Tasks, notes, screen captures, voice notes and dictation from one key
-	pkgver = 1.2.1
+	pkgver = 1.2.2
 	pkgrel = 1
 	url = https://github.com/ieatfood314/nullspace
 	arch = x86_64
@@ -33,14 +33,14 @@ pkgbase = nullspace
 	depends = glib2
 	optdepends = aspell-en: learn your vocabulary and mishearings
 	optdepends = kanata: stop the trigger key doing its own job too
-	provides = squelch=0.13.1
+	provides = squelch=0.13.2
 	conflicts = squelch
 	options = !debug
-	source = nullspace-1.2.1.tar.gz::https://github.com/ieatfood314/nullspace/archive/refs/tags/desktop-v1.2.1.tar.gz
-	source = squelch-0.13.1.tar.gz::https://github.com/ieatfood314/squelch/archive/refs/tags/v0.13.1.tar.gz
+	source = nullspace-1.2.2.tar.gz::https://github.com/ieatfood314/nullspace/archive/refs/tags/desktop-v1.2.2.tar.gz
+	source = squelch-0.13.2.tar.gz::https://github.com/ieatfood314/squelch/archive/refs/tags/v0.13.2.tar.gz
 	source = whisper.cpp::git+https://github.com/ggml-org/whisper.cpp.git#commit=0c7be696371069e0baa2515ed7aa08d5a5473aa6
-	sha256sums = b4e65b2917a548dad6bc9a931477ef5a4162615ea5a808f7ac3a6819447ee430
-	sha256sums = 477fc7c474ed647776c879b0aa8174955244f22a3c769dea6d5002e2760a7ed9
+	sha256sums = 520fb81c05b3c64b8e3241675f632830b68e15b060a8cb28a9b3154921e5a8a8
+	sha256sums = 9fc5aed333e01c4b166fe37ecc548470ee056be72891df3bec3c2da333afc0a3
 	sha256sums = SKIP
 
 pkgname = nullspace
