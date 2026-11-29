@@ -1,4 +1,5 @@
 *.tar.zst
 *.tar.bz2
+*.log
 pkg/
 src/

@@ -1,14 +1,14 @@
 # Contributor: G_Syme <demichan(at)mail(dot)upb(dot)de>
 # Contributor: Stefan Husmann <stefan-husmann@t-online.de>
-# Former Maintainer:  Thorsten Töpper <atsutane-tu@freethoughts.de>
-# Maintainer: ParaSait <parasait at proton dot me>
+# Maintainer:  Thorsten Töpper <atsutane-aur@freethoughts.de>
+# Contributor: ParaSait <parasait at proton dot me>
 
 pkgname=mathomatic
 pkgver=16.0.5
-pkgrel=9
+pkgrel=10
 pkgdesc='General purpose Computer Algebra System written in C'
 arch=('x86_64')
-license=('LGPL')
+license=('LGPL-2.1-or-later')
 url="http://mathomatic.orgserve.de/math/"
 depends=('readline')
 makedepends=('python')
@@ -19,36 +19,36 @@ optdepends=('python: for running /usr/share/doc/mathomatic/factorial/factorial'
             'rlwrap: for readline editing'
             'gnuplot: for plotting')
 # The original author is dead and the projects site no longer exists. Uploaded a backup copy.
-source=('https://github.com/Atsutane/mathomatic/raw/master/mathomatic-16.0.5.tar.bz2')
-sha256sums=('976e6fed1014586bcd584e417c074fa86e4ca6a0fcc2950254da2efde99084ca')
+source=('https://github.com/Atsutane/mathomatic/raw/master/mathomatic-16.0.5.tar.bz2'
+        '0001-Make-compatible-with-gcc-15-and-Python-3.patch')
+sha256sums=('976e6fed1014586bcd584e417c074fa86e4ca6a0fcc2950254da2efde99084ca'
+            '4354c7dd9010a4556f9a3bf3f46a90bc0679b886bb9d45c57ef050b294542349')
 
 prepare() {
-  cd "$srcdir/$pkgname-$pkgver"
-  2to3 -wn examples/factorial primes/{matho-mult,matho-sum,primorial}
+  cd "${srcdir}/${pkgname}-${pkgver}"
+  patch -p 1 < "${srcdir}/0001-Make-compatible-with-gcc-15-and-Python-3.patch"
 }
 
 build() {
-  cd "$srcdir/$pkgname-$pkgver"
+  cd "${srcdir}/${pkgname}-${pkgver}"
   make READLINE=1
   cd primes
   make
 }
 
 check() {
-  cd "$srcdir/$pkgname-$pkgver"
+  cd "${srcdir}/${pkgname}-${pkgver}"
   make test
   cd primes
   make test
 }
 
 package() {
-  cd "$srcdir/$pkgname-$pkgver"
-  make prefix="$pkgdir"/usr m4install
-  sed -i 's+/build/pkg++' "$pkgdir"/usr/bin/matho
+  cd "${srcdir}/${pkgname}-${pkgver}"
+  make DESTDIR="${pkgdir}/" prefix=/usr m4install
 
   cd primes
-  make prefix="$pkgdir"/usr install
-  sed -i "s+$pkgdir++" "$pkgdir/usr/bin/matho"
+  make DESTDIR="${pkgdir}/" prefix=/usr install
 }
 
 # vim:set ts=2 sw=2 et:

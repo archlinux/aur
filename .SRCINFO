@@ -1,10 +1,10 @@
 pkgbase = mathomatic
 	pkgdesc = General purpose Computer Algebra System written in C
 	pkgver = 16.0.5
-	pkgrel = 9
+	pkgrel = 10
 	url = http://mathomatic.orgserve.de/math/
 	arch = x86_64
-	license = LGPL
+	license = LGPL-2.1-or-later
 	checkdepends = time
 	makedepends = python
 	depends = readline
@@ -14,6 +14,8 @@ pkgbase = mathomatic
 	optdepends = rlwrap: for readline editing
 	optdepends = gnuplot: for plotting
 	source = https://github.com/Atsutane/mathomatic/raw/master/mathomatic-16.0.5.tar.bz2
+	source = 0001-Make-compatible-with-gcc-15-and-Python-3.patch
 	sha256sums = 976e6fed1014586bcd584e417c074fa86e4ca6a0fcc2950254da2efde99084ca
+	sha256sums = 4354c7dd9010a4556f9a3bf3f46a90bc0679b886bb9d45c57ef050b294542349
 
 pkgname = mathomatic
