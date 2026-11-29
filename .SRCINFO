@@ -1,16 +1,16 @@
 pkgbase = lazykiq-bin
 	pkgdesc = A rich terminal UI for Sidekiq.
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/kpumuk/lazykiq
 	license = MIT
 	conflicts = lazykiq
 	provides = lazykiq
 	arch = aarch64
-	source_aarch64 = lazykiq-bin_0.2.0_aarch64.tar.gz::https://github.com/kpumuk/lazykiq/releases/download/v0.2.0/lazykiq-0.2.0-linux-arm64.tar.gz
-	sha256sums_aarch64 = af0ed9bd032d5bf1f8f673e30bf308e7fdcf97a17df0f7fc93cd4a21f8e1ce2e
+	source_aarch64 = lazykiq-bin_0.3.0_aarch64.tar.gz::https://github.com/kpumuk/lazykiq/releases/download/v0.3.0/lazykiq-0.3.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 6df58e3e64ec7a80787f3db786e427fd49a23a531ee117fd9bcbd3d2db9e271a
 	arch = x86_64
-	source_x86_64 = lazykiq-bin_0.2.0_x86_64.tar.gz::https://github.com/kpumuk/lazykiq/releases/download/v0.2.0/lazykiq-0.2.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = eac4b9696f204c3db282a6755e9136e47ead3ac31f881d8d1002b886749379f4
+	source_x86_64 = lazykiq-bin_0.3.0_x86_64.tar.gz::https://github.com/kpumuk/lazykiq/releases/download/v0.3.0/lazykiq-0.3.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 52dd99d881ad88a38c62b199b5bdc63377618bdeb44e78886bcf082fa834e9df
 	
 pkgname = lazykiq-bin

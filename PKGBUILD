@@ -2,7 +2,7 @@
 # Maintainer: Dmytro Shteflyuk <kpumuk@kpumuk.info>
 
 pkgname='lazykiq-bin'
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='A rich terminal UI for Sidekiq.'
 url='https://github.com/kpumuk/lazykiq'
@@ -12,10 +12,10 @@ provides=('lazykiq')
 conflicts=('lazykiq')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/kpumuk/lazykiq/releases/download/v${pkgver}/lazykiq-${pkgver}-linux-arm64.tar.gz")
-sha256sums_aarch64=('af0ed9bd032d5bf1f8f673e30bf308e7fdcf97a17df0f7fc93cd4a21f8e1ce2e')
+sha256sums_aarch64=('6df58e3e64ec7a80787f3db786e427fd49a23a531ee117fd9bcbd3d2db9e271a')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/kpumuk/lazykiq/releases/download/v${pkgver}/lazykiq-${pkgver}-linux-x86_64.tar.gz")
-sha256sums_x86_64=('eac4b9696f204c3db282a6755e9136e47ead3ac31f881d8d1002b886749379f4')
+sha256sums_x86_64=('52dd99d881ad88a38c62b199b5bdc63377618bdeb44e78886bcf082fa834e9df')
 
 package() {
   install -Dm755 "./lazykiq" "${pkgdir}/usr/bin/lazykiq"
