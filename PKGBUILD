@@ -2,9 +2,9 @@
 
 pkgname=archon-appimage
 _pkgapp=archon
-_pkgbuild_commit=7386304
+_pkgbuild_commit=1f387c2
 pkgver=9.7.31
-pkgrel=8
+pkgrel=9
 pkgdesc="Desktop uploader app for Archon packaged as the upstream AppImage"
 arch=('x86_64')
 url='https://www.archon.gg/download'
