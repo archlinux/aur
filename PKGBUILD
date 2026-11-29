@@ -7,11 +7,11 @@
 pkgname=('mysql80' 'libmysqlclient80' 'mysql-clients80')
 pkgbase=mysql80
 _pkgbase=mysql
-pkgver=8.0.44
+pkgver=8.0.46
 pkgrel=1
 pkgdesc="Fast SQL database server, community edition, v8.0"
 arch=('x86_64')
-makedepends=('openssl' 'zlib' 'cmake' 'systemd-tools' 'systemd-libs' 'libaio'
+makedepends=('openssl-3' 'zlib' 'cmake' 'systemd-tools' 'systemd-libs' 'libaio'
              'jemalloc' 'rpcsvc-proto' 'libtirpc' 'icu' 'libedit' 'libevent'
              'libfido2' 're2' 'rapidjson')
 license=('GPL-2.0-only')
@@ -23,7 +23,7 @@ source=("https://cdn.mysql.com/Downloads/MySQL-8.0/${_pkgbase}-boost-${pkgver}.t
         "mysqld_service.patch"
         "systemd-tmpfiles.patch"
         "systemd-sysusers.conf")
-sha256sums=('a8cc09a35af63668c5235cf282aef789428c6f30c1d9a581b337c816ce8ce8bb'
+sha256sums=('dff4332ee7f8f37fc0516c66763600a22a81c8192c743c477b6484206e314f2f'
             'SKIP'
             '6bc24ae510f6b6bbad6b3edda2d0028b29292937b482274a4c2fae335f4de328'
             'e1c23fa0971a13d998f2790379b68c475438d05b6d6f2691b99051dbf497567f'
@@ -32,6 +32,14 @@ sha256sums=('a8cc09a35af63668c5235cf282aef789428c6f30c1d9a581b337c816ce8ce8bb'
             '270074dc0a01e0f959590ad95e5bbaaac3f821bb44eba32d039a6aee506b9c6a'
             '200a992eb41c95efa99845d017439ddd4018a3e51f57ffca8cb802b0d25123f1')
 validpgpkeys=('BCA43417C3B485DD128EC6D4B7B3B788A8D3785C') # MySQL Release Engineering
+
+prepare() {
+  cd "${_pkgbase}-${pkgver}"
+  # Add openssl-3 pkg-config data
+  mkdir -p "${srcdir}/openssl3"
+  ln -sf "/usr/lib/openssl-3/pkgconfig/openssl.pc" "${srcdir}/openssl3/openssl3.pc"
+  export PKG_CONFIG_PATH="/usr/lib/openssl-3/pkgconfig:${srcdir}/openssl3"
+}
 
 build() {
   rm -rf build
@@ -64,7 +72,7 @@ build() {
     -DROUTER_INSTALL_LOGDIR=/var/log/mysqlrouter \
     -DWITH_SYSTEM_LIBS=ON \
     -DWITH_FIDO=system \
-    -DWITH_SSL=system \
+    -DWITH_SSL=openssl3 \
     -DWITH_LIBWRAP=OFF \
     -DWITH_LTO=ON \
     -DWITH_JEMALLOC=ON \
@@ -113,7 +121,7 @@ package_libmysqlclient80(){
 
 package_mysql-clients80(){
   pkgdesc="MySQL client tools, community edition, v8.0"
-  depends=('libmysqlclient' 'zlib' 'openssl' 'jemalloc' 'libedit' 'lz4' 'zstd' 'bash')
+  depends=('libmysqlclient' 'zlib' 'openssl-3' 'jemalloc' 'libedit' 'lz4' 'zstd' 'bash')
   conflicts=('mariadb-clients' 'mysql-clients')
   provides=("mariadb-clients=${pkgver}" "mysql-clients=${pkgver}")
 
@@ -171,7 +179,7 @@ package_mysql80(){
   rm "${pkgdir}/usr/lib/libmysqlclient.a"
   rm "${pkgdir}/usr/lib/libmysqlclient.so"
   rm "${pkgdir}/usr/lib/libmysqlclient.so.21"
-  rm "${pkgdir}/usr/lib/libmysqlclient.so.21.2.44"
+  rm "${pkgdir}/usr/lib/libmysqlclient.so.21.2.46"
   rm "${pkgdir}/usr/lib/libmysqlservices.a"
   rm "${pkgdir}/usr/lib/pkgconfig/mysqlclient.pc"
   rmdir "${pkgdir}/usr/lib/pkgconfig"
