@@ -1,6 +1,6 @@
 pkgbase = vleer
 	pkgdesc = Music, but without the subscription
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://vleer.app
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = vleer
 	conflicts = vleer-bin
 	conflicts = vleer-nightly-bin
 	conflicts = vleer-git
-	source = vleer-0.2.0.tar.gz::https://github.com/vleerapp/vleer/archive/refs/tags/v0.2.0.tar.gz
-	sha256sums = 8ae3387a3e622e73b65bdefee4d8d29ca5bffe3ff2e1235e482a80956d366a37
+	source = vleer-0.2.1.tar.gz::https://github.com/vleerapp/vleer/archive/refs/tags/v0.2.1.tar.gz
+	sha256sums = 3644e4207f41b535316c6702fcf5f2bb2e09ff97772ac7761263fd6bd4a0bf34
 
 pkgname = vleer

@@ -1,5 +1,5 @@
 pkgname=vleer
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc='Music, but without the subscription'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ makedepends=('cargo' 'git')
 optdepends=('wayland: Wayland support')
 conflicts=('vleer-bin' 'vleer-nightly-bin' 'vleer-git')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/vleerapp/vleer/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('8ae3387a3e622e73b65bdefee4d8d29ca5bffe3ff2e1235e482a80956d366a37')
+sha256sums=('3644e4207f41b535316c6702fcf5f2bb2e09ff97772ac7761263fd6bd4a0bf34')
 
 prepare() {
   cd "vleer-${pkgver}"
