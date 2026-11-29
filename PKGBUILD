@@ -1,6 +1,6 @@
 # Maintainer: Ahmet Altindis
 pkgname=wipsync-bin
-pkgver=0.5.2
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Sync work-in-progress folders between machines, through restic and ssh"
 arch=(x86_64)
@@ -14,7 +14,7 @@ conflicts=(wipsync)
 options=(!debug)
 install=wipsync.install
 source=("wipsync-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/wipsync-$pkgver-x86_64.tar.gz")
-sha256sums=('9590006a560281e93818d9b344ba235e8a8aaf430f66dceb8fdf2fed3634a212')
+sha256sums=('b4d82150e0f8650d035488b87e554e18b955ffbd490edb3bb3e44de15beedd1b')
 
 package() {
   cd "wipsync-$pkgver-x86_64"
