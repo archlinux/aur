@@ -1,0 +1,53 @@
+pkgbase = networkmanager-vpn-plugin-xray
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/pinecrew/networkmanager-xray
+	arch = x86_64
+	license = GPL-2.0-or-later
+	checkdepends = xray
+	checkdepends = python
+	makedepends = git
+	makedepends = pkgconf
+	makedepends = cmake
+	makedepends = extra-cmake-modules
+	makedepends = libnm
+	makedepends = json-glib
+	makedepends = plasma-nm=6.8.3
+	makedepends = networkmanager-qt
+	makedepends = kcoreaddons
+	makedepends = ki18n
+	makedepends = kwidgetsaddons
+	makedepends = kservice
+	makedepends = kcolorscheme
+	source = networkmanager-vpn-plugin-xray::git+https://github.com/pinecrew/networkmanager-xray.git#tag=0.1.0
+	source = https://download.kde.org/stable/plasma/6.8.3/plasma-nm-6.8.3.tar.xz
+	sha256sums = SKIP
+	sha256sums = dd5e6e01efde63220110401f713165c77433ad7fb78664e3c94dc36bb4011554
+
+pkgname = networkmanager-vpn-plugin-xray
+	pkgdesc = NetworkManager VPN plugin for Xray-core (VLESS/Reality/XTLS, Trojan) using Xray's native TUN
+	depends = libnm
+	depends = json-glib
+	depends = glib2
+	depends = xray
+	depends = nftables
+	depends = iproute2
+	optdepends = v2ray-domain-list-community: geosite: entries in split-sites
+	optdepends = v2ray-geoip: geoip: entries in split-sites
+	optdepends = plasma-nm-vpn-plugin-xray: Plasma network applet and System Settings support
+
+pkgname = plasma-nm-vpn-plugin-xray
+	pkgdesc = Plasma network management UI plugin for Xray VPN connections
+	license = GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+	depends = networkmanager-vpn-plugin-xray=0.1.0
+	depends = plasma-nm>=6.8.3
+	depends = plasma-nm<6.8.99
+	depends = networkmanager-qt
+	depends = kcoreaddons
+	depends = ki18n
+	depends = kwidgetsaddons
+	depends = kservice
+	depends = kcolorscheme
+	depends = qt6-base
+	depends = libnm
+	depends = json-glib
