@@ -2,7 +2,7 @@
 
 pkgname=aps-git
 _pkgname="${pkgname%-git}"
-pkgver=1.3.5.r79.e18003f
+pkgver=1.3.7.r82.cc5aefb
 pkgrel=1
 pkgdesc="A fast and powerful patterns searcher for AUR packages sources (git version)"
 url="https://github.com/Antiz96/aps"
@@ -33,10 +33,10 @@ build() {
 	export CARGO_TARGET_DIR=target
 	cargo build --frozen --release --all-features
 
-	"./target/release/${_pkgname}" --completion bash > "${_pkgname}.bash"
-	"./target/release/${_pkgname}" --completion zsh > "${_pkgname}.zsh"
-	"./target/release/${_pkgname}" --completion fish > "${_pkgname}.fish"
-	"./target/release/${_pkgname}" --manual > "${_pkgname}.1"
+	"./target/release/${_pkgname}" completion bash > "${_pkgname}.bash"
+	"./target/release/${_pkgname}" completion zsh > "${_pkgname}.zsh"
+	"./target/release/${_pkgname}" completion fish > "${_pkgname}.fish"
+	"./target/release/${_pkgname}" manual > "${_pkgname}.1"
 }
 
 check() {
