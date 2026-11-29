@@ -1,8 +1,8 @@
 # Maintainer: BlackCherry <blackcherry at danwin1210 dot de>
 
 pkgname=mangowm-wlonly
-stablecommit=1d749f1541ec6e19118f463f93c5fb750480a2e6
-pkgver='0.19.4'
+stablecommit=5ec2ecd275e5110c775de6e054a1e05f674da266
+pkgver='0.19.5'
 pkgrel=1
 pkgdesc="mangowm without scenefx"
 url="https://github.com/mangowm/mango/tree/wl-only"
