@@ -1,7 +1,7 @@
 # Maintainer: Nikita Almakov <nikita.almakov@gmail.com>
 
 pkgname=rate-mirrors-git
-pkgver=0.34.4
+pkgver=0.35.0
 pkgrel=1
 pkgdesc="Everyday-use client-side map-aware mirror ranking tool"
 url="https://github.com/westandskif/rate-mirrors"
@@ -52,4 +52,4 @@ package() {
 }
 
 #vim: syntax=sh
-sha256sums=('8fd5fb66cdc044f7621e888b76b0c5ee472869db5d0ec0f77515085bfe0b55cf')
+sha256sums=('0475310ce605fb01e618889c9a19403085732d8913c1fce16fdd491ebcf94e70')
