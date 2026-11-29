@@ -13,8 +13,8 @@ pkgname=(
   'mariadb-mytop-git'
   'mariadb-pam-git')
 pkgdesc='Fast SQL database server, derived from MySQL'
-_pkgver=13.0
-pkgver=13.0.2.r0.g620a4b5
+_pkgver=13.1
+pkgver=13.1.2.r0.g8d58226
 pkgrel=1
 arch=('x86_64')
 license=('GPL-2.0-only')
