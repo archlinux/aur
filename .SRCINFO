@@ -1,6 +1,6 @@
 pkgbase = redumper-bin
 	pkgdesc = Low level CD dumper utility
-	pkgver = b775
+	pkgver = b776
 	pkgrel = 1
 	url = https://github.com/superg/redumper
 	arch = x86_64
@@ -10,10 +10,10 @@ pkgbase = redumper-bin
 	conflicts = redumper-gui
 	conflicts = redumper-git
 	conflicts = redumper
-	source = https://github.com/superg/redumper/releases/download/b775/redumper-b775-linux-x64.zip
+	source = https://github.com/superg/redumper/releases/download/b776/redumper-b776-linux-x64.zip
 	source = https://raw.githubusercontent.com/superg/redumper/main/README.md
 	source = https://raw.githubusercontent.com/superg/redumper/main/LICENSE
-	sha256sums = 6ebabafac5cf08b9007631af64aadd82818ae5c582fdb3fe6a1506bc42333904
+	sha256sums = e6127bea9cc856f08ca39030c3caaa0860b680f6962bf22f32d7392056ccf04b
 	sha256sums = SKIP
 	sha256sums = SKIP
 
