@@ -1,6 +1,6 @@
 pkgbase = python-rq
 	pkgdesc = Simple job queues for Python
-	pkgver = 3.0
+	pkgver = 3.0.1
 	pkgrel = 1
 	url = https://github.com/rq/rq
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = python-rq
 	provides = rq
 	provides = rqinfo
 	provides = rqworker
-	source = rq-3.0.tgz::https://github.com/rq/rq/archive/v3.0.tar.gz
-	sha256sums = a183ac3186be3b0be0663e4a5064aa4cf16e9e5c8a5d46d94d7a060fa0741ee2
+	source = rq-3.0.1.tgz::https://github.com/rq/rq/archive/v3.0.1.tar.gz
+	sha256sums = ff9bfd8dd9469de023e5f0ced678ddf3a63ddf02bfb3f7a0840b1ca0d5045a03
 
 pkgname = python-rq
