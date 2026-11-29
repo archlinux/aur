@@ -1,0 +1,19 @@
+pkgbase = app-store-connect-cli
+	pkgdesc = Unofficial command-line client for App Store Connect (built from source)
+	pkgver = 7.8.0
+	pkgrel = 1
+	url = https://github.com/rorkai/App-Store-Connect-CLI
+	arch = x86_64
+	license = MIT
+	makedepends = go>=1.27.4
+	depends = ca-certificates
+	conflicts = asc
+	conflicts = asc-bin
+	conflicts = asc-git
+	conflicts = app-store-connect-cli-bin
+	options = !strip
+	options = !debug
+	source = app-store-connect-cli-7.8.0.tar.gz::https://github.com/rorkai/App-Store-Connect-CLI/archive/d8a7da9163c9fa36384a91fa863f93dd6f68ac23.tar.gz
+	sha256sums = d092ea6bd1270c0bd3b3fec9853d2c415643ff656d950d66f72e03eface1e8ef
+
+pkgname = app-store-connect-cli
