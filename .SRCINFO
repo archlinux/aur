@@ -1,6 +1,6 @@
 pkgbase = shelf-cli-bin
 	pkgdesc = CLI for shelf, publish HTML pages and docs and get a link back
-	pkgver = 0.4.0
+	pkgver = 0.4.1
 	pkgrel = 1
 	url = https://github.com/BUR4KBEY/shelf
 	license = MIT
@@ -8,13 +8,13 @@ pkgbase = shelf-cli-bin
 	conflicts = shelf-git
 	provides = shelf
 	arch = aarch64
-	source_aarch64 = shelf-cli-bin_0.4.0_aarch64.tar.gz::https://github.com/BUR4KBEY/shelf/releases/download/v0.4.0/shelf_0.4.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 9e231359f7a691fbcca69826eafadbc1bdc2f7cd342c0d01c57a04e5dee70d04
+	source_aarch64 = shelf-cli-bin_0.4.1_aarch64.tar.gz::https://github.com/BUR4KBEY/shelf/releases/download/v0.4.1/shelf_0.4.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = 2c5dccc7486e8659efefc1d1e2b2b41bd54e28f66331bafc60017360fa420993
 	arch = armv7h
-	source_armv7h = shelf-cli-bin_0.4.0_armv7h.tar.gz::https://github.com/BUR4KBEY/shelf/releases/download/v0.4.0/shelf_0.4.0_linux_armv7.tar.gz
-	sha256sums_armv7h = 2af64700403ceacb6facab4b64436c77989d30c327448f96990a9297c9f044a4
+	source_armv7h = shelf-cli-bin_0.4.1_armv7h.tar.gz::https://github.com/BUR4KBEY/shelf/releases/download/v0.4.1/shelf_0.4.1_linux_armv7.tar.gz
+	sha256sums_armv7h = 51e620cefe0b6ef8c3c89703f015b30f42863085032129e73454cff32c2eac78
 	arch = x86_64
-	source_x86_64 = shelf-cli-bin_0.4.0_x86_64.tar.gz::https://github.com/BUR4KBEY/shelf/releases/download/v0.4.0/shelf_0.4.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 8a1bd26f46ef092ce16f7b51481088c921485d28963006c53968fd213a9c5de5
+	source_x86_64 = shelf-cli-bin_0.4.1_x86_64.tar.gz::https://github.com/BUR4KBEY/shelf/releases/download/v0.4.1/shelf_0.4.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = 4612082613edb647545627d973f18a715e4d86fc4912e656392d4c17fef0f868
 	
 pkgname = shelf-cli-bin
