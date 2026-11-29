@@ -2,7 +2,7 @@
 
 pkgname=llm-thalamus
 _pkgname=llm_thalamus
-pkgver=1.7
+pkgver=1.8
 pkgrel=1
 pkgdesc="Qt desktop GUI for the pi coding agent — rich chat interface using pi --mode rpc"
 arch=('any')
@@ -24,7 +24,7 @@ makedepends=('python')
 source=(
   "${pkgname}-${pkgver}.tar.gz::https://github.com/evertvorster/llm_thalamus/archive/refs/tags/v${pkgver}.tar.gz"
 )
-sha256sums=('5192425a9387555c2194f65ee332b84c43978fc781199157de7b47bf52c95dc3')
+sha256sums=('1f417063b117a379ed345b1e1faaf7f4377fb7b24d04f7f604ccfeaf57e825fe')
 
 build() {
   cd "${srcdir}/${_pkgname}-${pkgver}"
