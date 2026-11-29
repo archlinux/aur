@@ -1,0 +1,20 @@
+pkgbase = unifi-doorbell-notifier
+	pkgdesc = Desktop notification and sound when a UniFi Protect doorbell rings
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/oso/unifi-doorbell-notifier
+	arch = any
+	license = GPL-2.0-or-later
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-hatchling
+	depends = python
+	depends = python-aiohttp
+	depends = libnotify
+	optdepends = pipewire-audio: play the ring sound with pw-play
+	optdepends = libpulse: play the ring sound with paplay
+	optdepends = sound-theme-freedesktop: default ring sound
+	source = https://github.com/oso/unifi-doorbell-notifier/releases/download/v1.0.0/unifi-doorbell-notifier-1.0.0.tar.gz
+	sha256sums = b07b80689b773bd80cab17ce0d763fc8649bb669301911a289e0334be997e57a
+
+pkgname = unifi-doorbell-notifier
