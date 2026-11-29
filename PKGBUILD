@@ -1,8 +1,8 @@
-# Maintainer: bsd-source <git@null.net>
+# Maintainer: bsd-source <aur.handpick677@passfwd.com>
 
 pkgname=iwdtray
-pkgver=0.1.0
-pkgrel=3
+pkgver=0.1.2
+pkgrel=1
 pkgdesc='Tray icon and GUI front-end for iwd'
 url='https://github.com/bsd-source/iwdtray'
 arch=('x86_64')
@@ -10,12 +10,11 @@ license=('GPL-3.0-or-later')
 depends=('iwd' 'gtk4>=4.12' 'glib2' 'libgcc' 'glibc')
 makedepends=('cargo' 'git')
 checkdepends=('dbus')
-conflicts=('iwgtk')
 backup=('etc/iwdtray/iwdtray.conf')
 options=('!lto' '!debug')
 source=("$pkgname::git+$url.git#tag=v$pkgver")
 # Checksum of the tagged tree: run 'makepkg -g' after tagging each release.
-sha256sums=('74f22bf43040d0cdcb70839120357f01f1681e590a348db8660f2d33ea6850b9')
+sha256sums=('e42a49ac958bc6ffb17cd5608a481fdbee0e4d78ca81ff5d44b1c935bd28c475')
 
 prepare() {
     cd "$pkgname"
