@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=yank-bin
-pkgver=0.3.2
+pkgver=0.3.3
 pkgrel=1
 pkgdesc="Native clipboard history with self-hosted sync (GTK4 client and sync server)"
 arch=('x86_64' 'aarch64')
@@ -33,8 +33,8 @@ _deb_aarch64="yank_${pkgver}_arm64.deb"
 source_x86_64=("${_deb_x86_64}::https://github.com/ca-x/yank/releases/download/v${pkgver}/${_deb_x86_64}")
 source_aarch64=("${_deb_aarch64}::https://github.com/ca-x/yank/releases/download/v${pkgver}/${_deb_aarch64}")
 noextract=("${_deb_x86_64}" "${_deb_aarch64}")
-sha256sums_x86_64=('cdbb6acb16dde0ffe4cd25cabb9d8f1586e082fa481d11d4070ee47ed121e005')
-sha256sums_aarch64=('7852de771a10f572a4b6c9e0b2678a1ef83926d54e098199a41cb4e9e1d3f2ac')
+sha256sums_x86_64=('fe8ac8492ef660e539d56e63e51feff5a39768aff78b81d603afe91c80290baf')
+sha256sums_aarch64=('c579ecdc40fbb06aab1ee7ae6ef080e0d1901fd847a38a8ca3e17bd1a8636540')
 
 package() {
     local _deb_var="_deb_${CARCH}"
