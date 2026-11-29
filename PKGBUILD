@@ -6,7 +6,7 @@
 # the upstream repo and let `.github/workflows/ci.yml` republish.
 pkgname=hrdr-bin
 _pkgname=hrdr
-pkgver=0.18.0
+pkgver=0.19.0
 pkgrel=1
 pkgdesc="herder — fast, agentic coding harness for OpenAI-compatible models (binary release)"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ conflicts=("$_pkgname")
 
 source_x86_64=("hrdr-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hrdr/releases/download/v${pkgver}/hrdr-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("hrdr-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hrdr/releases/download/v${pkgver}/hrdr-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('9ee9ebb71a830441b7fc8564fcf131e62a2b5bf2a8f166a68abefd7e57f3d414')
-sha256sums_aarch64=('bbd9ca20b0d145c3d4a7a7c1b3e27085370e62f8e90c7b4abe9144a2bb8376de')
+sha256sums_x86_64=('01994317493d8d5bf1931b0f7759385abd4150764cf924ca8f1e795251d59782')
+sha256sums_aarch64=('b7e8624142b3a82500ecab1874d741d39789ca31a4249970fd85a789071a7baa')
 
 package() {
     install -Dm755 "$srcdir/hrdr" "$pkgdir/usr/bin/hrdr"
