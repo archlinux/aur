@@ -1,6 +1,6 @@
 # Maintainer: Jasmeet (Jazz) Bhatia
 pkgname=jerc
-pkgver=0.6.77
+pkgver=0.6.78
 pkgrel=1
 pkgdesc='Keyboard-driven terminal email client written in Rust'
 arch=('x86_64')
@@ -25,7 +25,7 @@ source=(
 )
 
 # Replace after publishing v0.6.1 using updpkgsums.
-sha256sums=('9c1f98725af57e48601a2e37bf172cd6c3378a4f745593d7157513cf9170351b')
+sha256sums=('50f32bdcad00a2654b773e9a6042e050de1cd30044483f4ca639ec54a743bba8')
 
 prepare() {
   cd "${srcdir}/${pkgname}-${pkgver}"

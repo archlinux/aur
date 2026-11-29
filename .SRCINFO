@@ -1,6 +1,6 @@
 pkgbase = jerc
 	pkgdesc = Keyboard-driven terminal email client written in Rust
-	pkgver = 0.6.77
+	pkgver = 0.6.78
 	pkgrel = 1
 	url = https://github.com/HiFiveJazz/jerc
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = jerc
 	optdepends = xdg-utils: open links in the default browser
 	conflicts = jerc-bin
 	options = !lto
-	source = jerc-v0.6.77.tar.gz::https://github.com/HiFiveJazz/jerc/archive/refs/tags/v0.6.77.tar.gz
-	sha256sums = 9c1f98725af57e48601a2e37bf172cd6c3378a4f745593d7157513cf9170351b
+	source = jerc-v0.6.78.tar.gz::https://github.com/HiFiveJazz/jerc/archive/refs/tags/v0.6.78.tar.gz
+	sha256sums = 50f32bdcad00a2654b773e9a6042e050de1cd30044483f4ca639ec54a743bba8
 
 pkgname = jerc
