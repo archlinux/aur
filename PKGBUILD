@@ -3,8 +3,8 @@
 # Contributor: TDY <tdy@gmx.com>
 # Contributor: Ivan Shapovalov <intelfx@intelfx.name>
 pkgname=git-cola
-pkgver=4.20.0
-pkgrel=2
+pkgver=4.20.1
+pkgrel=1
 pkgdesc="The highly caffeinated Git GUI"
 arch=('any')
 url="https://git-cola.gitlab.io"
@@ -49,7 +49,7 @@ optdepends=(
   'x11-ssh-askpass: Default askpass credential helper'
 )
 source=("git+https://github.com/git-cola/git-cola.git#tag=v$pkgver?signed")
-sha256sums=('647121c1a54b530ef485ba045d3f23252573f6972adea2cd6f7403e1a59de8c5')
+sha256sums=('1ec9e0145696c4027510642f40c1e2055321cdf83344c72c05509348f85e223b')
 validpgpkeys=('FA41BF59C1B48E8C5F3DA61C8CE26BF4A9F606B0') # David Aguilar <davvid@gmail.com>
 
 prepare() {
