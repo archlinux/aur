@@ -1,6 +1,6 @@
 # Maintainer: Emanuele Sparvoli <sparvoli@gmail.com>
 pkgname=bt-w
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="CLI and tray icon for the Creative BT-W5 and BT-W6 Bluetooth audio dongles"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ makedepends=('cargo')
 # hidapi's bundled C code, built as GCC LTO bitcode, won't link into the Rust binary.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('ccfccc3c276292abb20b45353976c18a2228d4842337a4f6ff007788d11e0048')
+sha256sums=('51be031f0ef52576c60e79a819ffcd453a5bc971c0888b3800faf8048fa91221')
 
 # The same flags for build and check, or check compiles everything again.
 # The remap keeps the build directory out of the binary.
