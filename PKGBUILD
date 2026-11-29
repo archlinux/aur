@@ -166,7 +166,15 @@ build() {
 check() {
     cd "${srcdir}/${pkgname}"
     export ROSEC_PACKAGED_PROVIDERS="${srcdir}/packaged-providers.json"
-    dbus-run-session -- cargo test --release --locked --workspace
+    local -a excluded_crates=(
+        rosec-uhid # AUR: rosec-uhid-git, rosec-uhid-bin
+    )
+    local -a exclude_args=()
+    local crate
+    for crate in "${excluded_crates[@]}"; do
+        exclude_args+=(--exclude "$crate")
+    done
+    dbus-run-session -- cargo test --release --locked --workspace "${exclude_args[@]}"
 }
 
 package() {
