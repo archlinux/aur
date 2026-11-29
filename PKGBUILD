@@ -7,7 +7,7 @@ pkgname=(${_gitname}-bin ${_gitname}-desktop-bin)
 pkgbase=${pkgname[0]}
 _pkgdesc="Find processes using files, directories, and local ports"
 
-pkgver=0.9.0
+pkgver=0.9.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -32,10 +32,10 @@ source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/$
 			   "${_appname}-${arch[1]}-${pkgver}.deb::${_ghurl}/releases/download/${_gitversion}/${_appname}-desktop.${_barch[1]}.deb")
 sha256sums=('73b6ed3bcbb82aba1c723181eefde2c539172c376e4cc5504273bc942dc4726c'
             '79d2fcdb0c79c0bf33e1afd2151b0187115b190c78c806a6aaf99b507a73ab31')
-sha256sums_x86_64=('b3b6b651f90d68e8ca47f9e9d6a741e1538f6abab308e0c48c5b6c89f27a2f38'
-                   '84b78e35974805187bb9f236e14c9d9a6e3b590f19acc8398df517d9ffb4e2ca')
-sha256sums_aarch64=('ad0df8b287eef75220818a1bc4908ce982db348f12919535674de1d62e1b579a'
-                    '2ec5ffbe04b79d8278873549d9d6e4d9892d4e7f31c08710bf3cb70a0c425954')
+sha256sums_x86_64=('f3cd7dfadfe33f6d336e12850b67ec34cd5611cefb2e4e075765c9d21d335850'
+                   'ee530db38ac7112334577e3e90322a72e7951f12f5a9d35c12cf2b52e00dc445')
+sha256sums_aarch64=('e6a37e3afef2785182b9b70a2da2189c7a1ebd9ada9f8385167155426a1b90cd'
+                    'b08a537141f6f5fdf67fa16cd63c41705b345a18843a54a9ce87c56d95c99363')
 
 
 package_open-file-lock-handle-bin() {
