@@ -2,7 +2,7 @@
 
 _name=anndata2ri
 pkgname=python-$_name
-pkgver=2.0.1
+pkgver=3.0.0
 pkgrel=1
 pkgdesc='Converter between Python’s AnnData and R’s SingleCellExperiment.'
 arch=(any)
@@ -11,7 +11,7 @@ license=(GPL3)
 depends=(python-anndata python-rpy2 python-tzlocal)
 makedepends=(python-hatchling python-hatch-vcs python-build python-installer python-wheel)
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
-sha256sums=('449a245d0855bdcedd87225f24ae8693153f49b683dc7f66fa64a05210054f9c')
+sha256sums=('d314fb7c8512792e3dcaf7510be23e8723818b19a9451652511a7bb44b7dd7dc')
 
 build() {
 	cd "$_name-$pkgver"
