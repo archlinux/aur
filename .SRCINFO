@@ -1,6 +1,6 @@
 pkgbase = gaze-omarchy-bin
 	pkgdesc = Omarchy Quickshell lock screen integration for Gaze
-	pkgver = 0.5.3
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://gaze.gundulabs.com
 	install = gaze-omarchy-bin.install
@@ -8,10 +8,10 @@ pkgbase = gaze-omarchy-bin
 	license = GPL-3.0-or-later
 	depends = gaze-bin
 	depends = jq
-	provides = gaze-omarchy=0.5.3-1
+	provides = gaze-omarchy=0.6.0-1
 	conflicts = gaze-omarchy
 	backup = etc/pam.d/gaze-omarchy-face
-	source = gaze-omarchy-0.5.3-1-x86_64.pkg.tar.zst::https://packages.gundulabs.com/arch/packages/gaze-omarchy-0.5.3-1-x86_64.pkg.tar.zst
-	sha256sums = 6c1e9fe8760a87adcb2e52676b0a2cc76197a2f68110b9d7589559c58f9bc265
+	source = gaze-omarchy-0.6.0-1-x86_64.pkg.tar.zst::https://packages.gundulabs.com/arch/packages/gaze-omarchy-0.6.0-1-x86_64.pkg.tar.zst
+	sha256sums = c1f9f6151363871c0b26b45215eca88f86d177171fcff1a5a76dae1f93798a7d
 
 pkgname = gaze-omarchy-bin
