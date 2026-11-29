@@ -1,6 +1,6 @@
 pkgbase = 0c-ime
 	pkgdesc = Zhuyin (Bopomofo) input method with statistical and neural candidate selection, for Fcitx5 and IBus
-	pkgver = 0.2.13
+	pkgver = 0.2.16
 	pkgrel = 1
 	url = https://github.com/0c-biggo/0c-ime
 	arch = x86_64
@@ -32,7 +32,7 @@ pkgbase = 0c-ime
 	optdepends = python: neural candidate selection and punctuation
 	optdepends = python-numpy: neural candidate selection and punctuation
 	optdepends = python-onnxruntime: neural candidate selection and punctuation
-	source = https://github.com/0c-biggo/0c-ime/releases/download/v0.2.13/0c-ime-0.2.13.tar.xz
-	sha256sums = 4a61dbb508109de0192f81bd5890c9a6001a4a36b85415130d3aa8ab6be4429d
+	source = https://github.com/0c-biggo/0c-ime/releases/download/v0.2.16/0c-ime-0.2.16.tar.xz
+	sha256sums = fa1d4e0ae727355af33333f273e110058d8708548c20b7e96dfc1b80bfd07af4
 
 pkgname = 0c-ime
