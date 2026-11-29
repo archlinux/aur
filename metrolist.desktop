@@ -2,7 +2,7 @@
 Type=Application
 Name=Metrolist
 Exec=env "/opt/metrolist-desktop-bin/metrolist.AppImage" %u
-Icon=/home/hussien/.local/share/icons/hicolor/512x512/apps/Metrolist.png
+Icon=/usr/share/icons/hicolor/512x512/apps/metrolist.png
 StartupWMClass=Metrolist
 Comment=Metrolist music client
 Categories=AudioVideo;Player;
