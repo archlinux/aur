@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=clevRvis
-_pkgver=1.12.0
+_pkgver=1.14.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -40,8 +40,8 @@ optdepends=(
   r-rmarkdown
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('283114c3ce73d461ec3f158619ef31af')
-b2sums=('9888a9ad8f34e680b8dc60dff14f6206a61f7885a6a4dfdd46c104e0ca4d01d09029c37aef0cb5ee3b0bf72929368dd891072e47ba77df96de4aca516a720d73')
+md5sums=('6a9769b2d839c4086b9b19792f05f0e5')
+b2sums=('76a5cf1e24e305d9a165b93a1d42380b9ff64a8ead0c631e5ae51e293903f616a342ca077ce7fd9321779815fc59d726ea7b2ed208c3f2824881f34e2b6bc6ca')
 
 build() {
   mkdir build
