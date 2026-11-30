@@ -1,0 +1,14 @@
+pkgbase = gnome-shell-extension-squircle-corners
+	pkgdesc = Squircle window corners with a shadow in the same shape for every app, compatible with wobbly windows
+	pkgver = 1
+	pkgrel = 1
+	url = https://github.com/gaou-piou/squircle-corners
+	arch = any
+	license = GPL-3.0-or-later
+	makedepends = git
+	depends = gnome-shell>=1:51
+	depends = gnome-shell<1:52
+	source = squircle-corners::git+https://github.com/gaou-piou/squircle-corners.git#tag=v1
+	sha256sums = SKIP
+
+pkgname = gnome-shell-extension-squircle-corners
