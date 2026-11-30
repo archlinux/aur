@@ -2,7 +2,7 @@
 # Contributor: Yuuki Rika <yvvki@duck.com>
 
 pkgname=vale-ls
-pkgver=0.5.1
+pkgver=0.6.0
 pkgrel=1
 pkgdesc='An implementation of the Language Server Protocol (LSP) for the Vale command-line tool.'
 arch=(any)
@@ -16,7 +16,7 @@ makedepends=(cargo)
 
 _pkgsrc=$pkgname-$pkgver
 source=("$_pkgsrc.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('d3bf32a5f81b2b6406c63324f825a2830d7ed0d3f1b740669df826b26d691230185a8581f294181061b78a70f90e4927a42e9ee4b0d284eb45d0aef4debdcc19')
+b2sums=('d1b9292651e94bf45a45f440d60c614f3c3caa22e1c9a597626b6f46d7241119c359609154059f955407a8806f3582b277ddedecd355e158afd4ec96d5df9dc5')
 
 prepare() {
   cd $_pkgsrc
