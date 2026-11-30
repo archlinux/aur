@@ -1,6 +1,6 @@
 pkgbase = mailcraft
 	pkgdesc = vibe coded clean-room reimplementation of Microsoft Outlook
-	pkgver = 0.15.0
+	pkgver = 0.16.0
 	pkgrel = 1
 	url = https://github.com/UCS-Care-Group/mailcraft
 	arch = x86_64
@@ -10,8 +10,8 @@ pkgbase = mailcraft
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = libgcc
-	source = https://github.com/UCS-Care-Group/mailcraft/archive/refs/tags/v0.15.0/mailcraft-0.15.0.tar.gz
-	sha256sums = 7f2c7eb381b84f37f788412dcbd0bd8c2ccfe662ff89ebf9c8b2a33775c0c237
+	source = https://github.com/UCS-Care-Group/mailcraft/archive/refs/tags/v0.16.0/mailcraft-0.16.0.tar.gz
+	sha256sums = 0ba604723b72d0e3b236684cd0e561e7cdf5f324d21f38f717412dbdb3d93efd
 
 pkgname = mailcraft
 	depends = glibc
