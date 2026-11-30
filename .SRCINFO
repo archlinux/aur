@@ -1,6 +1,6 @@
 pkgbase = turbocrypt-bin
 	pkgdesc = Encrypt and decrypt files, git repositories and directory trees
-	pkgver = 0.9.10
+	pkgver = 0.9.11
 	pkgrel = 1
 	url = https://github.com/jedisct1/turbocrypt
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = turbocrypt-bin
 	provides = turbocrypt
 	conflicts = turbocrypt
 	options = !debug
-	source_x86_64 = turbocrypt-bin-0.9.10-x86_64.tar.gz::https://github.com/jedisct1/turbocrypt/releases/download/0.9.10/turbocrypt_0.9.10_linux_x86_64.tar.gz
-	sha256sums_x86_64 = 6272527205a81a9edc0c957233c9b469dce5f20175c13ff95f147195404bddce
-	source_aarch64 = turbocrypt-bin-0.9.10-aarch64.tar.gz::https://github.com/jedisct1/turbocrypt/releases/download/0.9.10/turbocrypt_0.9.10_linux_arm64.tar.gz
-	sha256sums_aarch64 = 76fe84f0e196e387a7ae45950cbbbb6744ecbea400412a2ecc0ade53fc4e690f
+	source_x86_64 = turbocrypt-bin-0.9.11-x86_64.tar.gz::https://github.com/jedisct1/turbocrypt/releases/download/0.9.11/turbocrypt_0.9.11_linux_x86_64.tar.gz
+	sha256sums_x86_64 = b985ef9a59a78c8a10232db1f2c44bac8dc9c2a9a3afb9c610d5df631582735c
+	source_aarch64 = turbocrypt-bin-0.9.11-aarch64.tar.gz::https://github.com/jedisct1/turbocrypt/releases/download/0.9.11/turbocrypt_0.9.11_linux_arm64.tar.gz
+	sha256sums_aarch64 = 5ef6c0e15f5979eb519a746f5eac499f237b363feb36757b611001dd5e7fb65b
 
 pkgname = turbocrypt-bin
