@@ -1,6 +1,16 @@
-pkg/
-src/
-*.pkg.tar.xz
-*.pkg.tar.zst
-__pycache__/
-*.pyc
+# 默认忽略全部内容，再逐项排除（白名单）需要提交的文件
+*
+
+# # --- 需要提交的文件 ---
+# 本包不走 lilac：.SRCINFO 正常跟踪维护（AUR 必需；更新 PKGBUILD 后
+# makepkg --printsrcinfo 重新生成并一并提交）
+!.gitignore
+!.SRCINFO
+!PKGBUILD
+!LICENSE
+!REUSE.toml
+!les11-mc-dx-reader.py
+
+# LICENSES/ 目录（父目录被 * 忽略，必须先放开目录本身）
+!LICENSES/
+!LICENSES/*
