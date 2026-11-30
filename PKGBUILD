@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=gately-bin
-pkgver=0.6.8.8
+pkgver=0.6.9
 pkgrel=1
 pkgdesc="Self-hosted gateway with reverse proxy, automatic HTTPS, DDNS, NAT traversal and WAF"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/gately_v${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/gately_v${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('781217c8ae267096ed3c04d721718a2df183084bbb5dd9420ca3d87be4ee17c8')
-sha256sums_aarch64=('958559ba3c4b6006a0eb1a3afdd1b70ca7dbd2b05fb280acff2f1fe705ae8c91')
+sha256sums_x86_64=('4fb92ff2e0c599953ef635bd62774a0268494955baadb67e78cc0fa8ab3b3deb')
+sha256sums_aarch64=('0d905be2d5f606282f41ea9a9a0e2768b484663d3b35fad7fa8286310296fb4f')
 
 package() {
   install -Dm755 "gately" "${pkgdir}/usr/bin/gately"
