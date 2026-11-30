@@ -1,28 +1,23 @@
 pkgbase = uniclipboard-git
-	pkgdesc = Real-time clipboard sync across macOS, Windows and Linux — local-first, peer-to-peer, and end-to-end encrypted
-	pkgver = 1.6.2.alpha.1.r0.g885546c
+	pkgdesc = Cross-device clipboard synchronization
+	pkgver = 2.0.1.r853.gcdb43f026
 	pkgrel = 1
-	url = https://www.uniclipboard.app
+	url = https://uniclipboard.app
 	arch = x86_64
 	arch = aarch64
 	license = AGPL-3.0-only
 	makedepends = git
-	makedepends = rust
 	makedepends = go
-	makedepends = bun
-	makedepends = jq
-	makedepends = pkgconf
-	depends = gtk4>=4.14
-	depends = webkitgtk-6.0
-	depends = libx11
-	depends = libsoup3
+	makedepends = python
+	depends = gtk3
+	depends = libappindicator-gtk3
 	provides = uniclipboard
-	provides = uniclipboard=1.6.2.alpha.1.r0.g885546c
 	conflicts = uniclipboard
 	conflicts = uniclipboard-bin
-	options = !lto
+	options = !strip
 	options = !debug
-	source = uniclipboard::git+https://github.com/UniClipboard/UniClipboard.git
+	options = !lto
+	source = uniclipboard::git+https://github.com/UniClipboard/UniClipboard.git#branch=main
 	sha256sums = SKIP
 
 pkgname = uniclipboard-git

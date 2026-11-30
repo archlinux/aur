@@ -1,109 +1,51 @@
-# Maintainer: UniClipboard <aur@uniclipboard.app>
-#
-# Source package that tracks main: it clones the repository and builds the Go/Wails desktop host
-# (apps/gui-go) plus the Rust daemon (uniclipd). It conflicts with the `uniclipboard-bin` package that
-# repackages the .deb.
-#
-# Sync rules: this file is the source of truth. .github/workflows/aur.yml builds it in a clean Arch
-# container on every packaging change and publishes validated main snapshots automatically. A daily
-# comparison catches source changes; manual dispatch can also validate without publishing.
-# Do not edit the AUR copy by hand; it is overwritten by the next publish.
-
+# Source-built Desktop snapshot; its CLI/service still use the exact source lock.
 pkgname=uniclipboard-git
-_pkgname=uniclipboard
-# Snapshot shown on the AUR web page; makepkg recomputes it with pkgver() below. The publish step
-# replaces this line with the current `git describe` value.
-pkgver=1.6.2.alpha.1.r0.g885546c
+pkgver=2.0.1.r853.gcdb43f026
 pkgrel=1
-pkgdesc="Real-time clipboard sync across macOS, Windows and Linux — local-first, peer-to-peer, and end-to-end encrypted"
+pkgdesc='Cross-device clipboard synchronization'
 arch=('x86_64' 'aarch64')
-url="https://www.uniclipboard.app"
+url='https://uniclipboard.app'
 license=('AGPL-3.0-only')
-# The GUI links GTK >= 4.14, WebKitGTK 6.0 and Xlib. GTK4 uses an ordinary quick-panel window.
-# The tray and notifications use D-Bus directly; no GTK3 Layer Shell library is needed.
-depends=('gtk4>=4.14' 'webkitgtk-6.0' 'libx11' 'libsoup3')
-# `bun` builds the shared frontend (extra/bun). `jq` reads the app identity from apps/gui-go/app.json, the
-# single source of it. The `go` in extra satisfies the toolchain line of apps/gui-go/go.mod, so no
-# toolchain is downloaded during the build.
-makedepends=('git' 'rust' 'go' 'bun' 'jq' 'pkgconf')
-provides=("$_pkgname" "$_pkgname=$pkgver")
-# Packages share one executable path, so they cannot be installed together.
-conflicts=("$_pkgname" "${_pkgname}-bin")
-source=("$_pkgname::git+https://github.com/UniClipboard/UniClipboard.git")
+depends=('gtk3' 'libappindicator-gtk3')
+makedepends=('git' 'go' 'python')
+provides=('uniclipboard')
+conflicts=('uniclipboard' 'uniclipboard-bin')
+source=('uniclipboard::git+https://github.com/UniClipboard/UniClipboard.git#branch=main')
 sha256sums=('SKIP')
-# The Rust release profile already uses thin LTO; makepkg's global LTO flags would only fight it, and
-# Go and Cargo do not use CFLAGS for their own code. Both executables are stripped at link time, so there is
-# nothing for a separate -debug package to split off.
-options=('!lto' '!debug')
+options=('!strip' '!debug' '!lto')
 
 pkgver() {
-  cd "$_pkgname"
-  # v0.10.1-alpha.2-3-g1234567 -> 0.10.1.alpha.2.r3.g1234567
-  # 1) sed 's/^v//'             drop the v prefix
-  # 2) 's/\([^-]*-g\)/r\1/'     put an r before the trailing "<count>-g<hash>"
-  # 3) 's/-/./g'                every - becomes . to satisfy the pacman version format
-  local description
-  if description="$(git describe --long --tags --abbrev=7 2>/dev/null)"; then
-    printf '%s\n' "$description" | sed 's/^v//; s/\([^-]*-g\)/r\1/; s/-/./g'
-  else
-    printf "0.0.0.r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
-  fi
+  cd "$srcdir/uniclipboard"
+  local version
+  version=$(python -c 'import tomllib; print(tomllib.load(open("release/products.toml","rb"))["products"]["desktop"]["version"])')
+  printf '%s.r%s.g%s' "$version" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
 prepare() {
-  cd "$_pkgname"
-  export CARGO_HOME="$srcdir/cargo-home" GOPATH="$srcdir/gopath"
-  # --frozen-lockfile fails when the lockfile and package.json disagree, so a main commit with
-  # inconsistent dependencies is caught here instead of silently upgrading.
-  bun install --frozen-lockfile
-  # Fetch every module now so build() needs no network. The dependency set is the locked one
-  # (Cargo.lock, go.sum); -modcacherw keeps the module cache removable by makepkg.
-  cargo fetch --locked --target "$(rustc -vV | sed -n 's/^host: //p')"
-  (cd apps/gui-go && go mod download -modcacherw)
+  cd "$srcdir/uniclipboard"
+  local target=linux-amd64
+  [[ $CARCH == aarch64 ]] && target=linux-arm64
+  python tools/package/desktop.py fetch-cli --target "$target" --output "$srcdir/accepted-cli"
+  go mod download
 }
 
 build() {
-  cd "$_pkgname"
-  export CARGO_HOME="$srcdir/cargo-home" GOPATH="$srcdir/gopath"
-  export CGO_ENABLED=1 CARGO_TARGET_DIR="$PWD/target"
-
-  # The daemon the GUI starts as its sibling ($pkgdir/usr/bin/uniclipd).
-  cargo build --frozen --release -p uc-daemon --bin uniclipd
-
-  # The shipped frontend bundle is embedded into the GUI executable.
-  (cd packages/desktop-host-go && go generate ./buildinfo)
-  UC_UI_PLATFORM=linux bun --bun run --cwd apps/gui-go/frontend build
-  # The frontend build records its target in dist/.ui-platform; never embed another platform's bundle.
-  [[ "$(cat apps/gui-go/frontend/dist/.ui-platform 2>/dev/null)" == linux ]] || { echo "frontend/dist was not built for UI platform linux" >&2; exit 1; }
-
-  # Product name, identifier and updater key come from app.json. The identifier keys the
-  # single-instance scope, login item and notifications, so it must match the other packages. The
-  # update key is baked in like in every build, but a package-manager install never replaces itself.
-  local root="$PWD" product identifier pubkey
-  product="$(jq -r .productName apps/gui-go/app.json)"
-  identifier="$(jq -r .identifier apps/gui-go/app.json)"
-  pubkey="$(jq -r .updater.pubkey apps/gui-go/app.json)"
-  (cd apps/gui-go && go build -tags gtk4,production,release \
-      -trimpath -buildvcs=false -mod=readonly -modcacherw \
-      -ldflags "-w -s -X main.updaterPublicKey=$pubkey -X main.productName=$product -X main.bundleID=$identifier" \
-      -o "$root/target/release/$_pkgname" .)
+  cd "$srcdir/uniclipboard"
+  local target=linux-amd64
+  [[ $CARCH == aarch64 ]] && target=linux-arm64
+  python tools/package/desktop.py stage --target "$target" \
+    --cli-manifest "$srcdir/accepted-cli/release-manifest.json" --output "$srcdir/desktop-stage"
+  python tools/package/desktop.py smoke --stage "$srcdir/desktop-stage"
 }
 
 package() {
-  cd "$_pkgname"
-
-  install -Dm755 "target/release/$_pkgname" "$pkgdir/usr/bin/$_pkgname"
-  install -Dm755 "target/release/uniclipd"  "$pkgdir/usr/bin/uniclipd"
-
-  install -Dm644 "packaging/linux/$_pkgname.desktop" \
-                 "$pkgdir/usr/share/applications/$_pkgname.desktop"
-
-  # hicolor icons, renamed from the size-named sources. The @2x file is 256x256 pixels: Linux
-  # selects by size, not by Retina scale. Same set as the deb, rpm and AppImage
-  # (apps/gui-go/e2e/package_linux.py ICONS).
-  install -Dm644 "apps/gui-go/icons/32x32.png"      "$pkgdir/usr/share/icons/hicolor/32x32/apps/$_pkgname.png"
-  install -Dm644 "apps/gui-go/icons/128x128.png"    "$pkgdir/usr/share/icons/hicolor/128x128/apps/$_pkgname.png"
-  install -Dm644 "apps/gui-go/icons/128x128@2x.png" "$pkgdir/usr/share/icons/hicolor/256x256/apps/$_pkgname.png"
-
-  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  cd "$srcdir/uniclipboard"
+  install -dm755 "$pkgdir/usr/lib/uniclipboard" "$pkgdir/usr/bin"
+  cp -a "$srcdir/desktop-stage/payload/." "$pkgdir/usr/lib/uniclipboard/"
+  ln -s /usr/lib/uniclipboard/unic-desktop "$pkgdir/usr/bin/uniclipboard"
+  install -Dm644 packaging/linux/uniclipboard.desktop "$pkgdir/usr/share/applications/app.uniclipboard.desktop.desktop"
+  install -Dm644 "$srcdir/desktop-stage/payload/icon.png" "$pkgdir/usr/share/icons/hicolor/512x512/apps/uniclipboard.png"
+  install -Dm644 "$srcdir/desktop-stage/payload/icon-linux-48.png" "$pkgdir/usr/share/icons/hicolor/48x48/apps/uniclipboard.png"
+  install -Dm644 "$srcdir/desktop-stage/payload/icon-linux.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/uniclipboard.svg"
+  install -Dm644 "$srcdir/desktop-stage/manifest.json" "$pkgdir/usr/share/doc/uniclipboard/source-build.json"
 }
