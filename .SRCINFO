@@ -30,7 +30,7 @@ pkgbase = designcraft-private-bin
 	conflicts = designcraft-bin
 	conflicts = designcraft-git
 	conflicts = ai.storyteller.designcraft
-	source = https://cdn.gh-proxy.org/https://github.com/storytold/designcraft/releases/download/v0.22.0/designcraft-0.22.0-linux-x86_64.pkg.tar.zst
+	source = https://ghfast.top/https://github.com/storytold/designcraft/releases/download/v0.22.0/designcraft-0.22.0-linux-x86_64.pkg.tar.zst
 	sha256sums = f8c411aeceb168de3b4a4c70250ab41acb179675fa562ea6a6c752f19fa430e0
 
 pkgname = designcraft-private-bin
