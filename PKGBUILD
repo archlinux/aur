@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=centrifugo-bin
-pkgver=6.10.3
+pkgver=6.10.4
 pkgrel=1
 pkgdesc='Scalable real-time messaging server (prebuilt)'
 arch=('x86_64' 'aarch64' 'armv6h')
@@ -20,9 +20,9 @@ source_armv6h=("${_release}/centrifugo_${pkgver}_linux_armv6.tar.gz")
 sha256sums=('f61eeb35bfa248be947b0da434bf82815d2a0396f10933e4aadac06a73462f9c'
             'dd656417db47b6dd5260a8a6b1f82005c80b6555ac65dd375a95e3aa5168e728'
             '3a4a5123db7293dc103187f406a168214ced95bda0c4f6c0f06508cf262a9718')
-sha256sums_x86_64=('780bfd4d1266746c3a8bbc66d2ffe66d7bac8917bfa9218b46c83771a1e669d5')
-sha256sums_aarch64=('d332630f8aeaf045845206ab74061c77ee0ac8746d788743959c59764ca22071')
-sha256sums_armv6h=('ec97aba676579bec2a0c97662ca55333ccc247d248020bf5c4452cfe128dd9da')
+sha256sums_x86_64=('99cbf3107d6288726802936d13c7f4aa348a70456fcd3c9223d75c5bffe39d47')
+sha256sums_aarch64=('4c78ccb5e099b8725ccb456539917056f1abc77c399bc29b8b1ddcabe5c3ecd0')
+sha256sums_armv6h=('ea6b8916992db28e0edf9673833e866941e450985ffded481222c2c1bab39b90')
 
 package() {
   install -Dm755 centrifugo -t "${pkgdir}/usr/bin"
