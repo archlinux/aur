@@ -1,6 +1,6 @@
 pkgbase = cua-driver-bin
 	pkgdesc = Desktop control daemon (cua-driver-rs) from trycua/cua — background window driving, clicks, typing, browser automation via MCP
-	pkgver = 0.68.0
+	pkgver = 0.69.0
 	pkgrel = 1
 	url = https://github.com/trycua/cua
 	install = cua-driver-bin.install
@@ -14,10 +14,10 @@ pkgbase = cua-driver-bin
 	optdepends = gnome-shell: wayland-helper GNOME extension (winrects@cua)
 	optdepends = ffmpeg: video capture (start_recording)
 	optdepends = wf-recorder: native Wayland video capture
-	source = cua-driver-rs-0.68.0-linux-x86_64-binary.tar.gz::https://github.com/trycua/cua/releases/download/cua-driver-rs-v0.68.0/cua-driver-rs-0.68.0-linux-x86_64-binary.tar.gz
-	source = LICENSE.md::https://raw.githubusercontent.com/trycua/cua/cua-driver-rs-v0.68.0/LICENSE.md
+	source = cua-driver-rs-0.69.0-linux-x86_64-binary.tar.gz::https://github.com/trycua/cua/releases/download/cua-driver-rs-v0.69.0/cua-driver-rs-0.69.0-linux-x86_64-binary.tar.gz
+	source = LICENSE.md::https://raw.githubusercontent.com/trycua/cua/cua-driver-rs-v0.69.0/LICENSE.md
 	source = cua-driver.service
-	sha256sums = 8e18942db45a3376519db960c4bb43c9804b29b93fa2d2491547583921a7c437
+	sha256sums = 83103437af93b2b88ed191e4b06babb730ec5183f54da53430e61c5e7257dfee
 	sha256sums = c0779290c1d4783169aa3dbfb55feb505e563ef8a004bbf55298ceffcfbda8d9
 	sha256sums = SKIP
 
