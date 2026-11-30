@@ -5,17 +5,17 @@
 # sets pkgver from the tag, and runs `updpkgsums` to fill sha256sums from the
 # actual GitHub tarball. Do not hand-edit pkgver/sha256sums here.
 pkgname=zish
-pkgver=0.25.2
+pkgver=0.26.1
 pkgrel=1
 pkgdesc="fast, familiar POSIX/bash shell in Zig with kernel-enforced (Landlock+seccomp) sandboxing"
 arch=('x86_64')
 url="https://github.com/rotkonetworks/zish"
 license=('MIT')
 depends=('glibc')
-# zish requires the Zig 0.16 std/build API (std.Io, module link_libc, etc.).
-makedepends=('zig>=0.16.0')
+# zish requires the Zig 0.17 std/build API.
+makedepends=('zig>=0.17.0')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/rotkonetworks/$pkgname/archive/v$pkgver.tar.gz")
-sha256sums=('fb5d72d2cd7d0a2d86af1120dc637370a3c836385d798f8521d5353ef1ac28f8')
+sha256sums=('eb2e38574f774af1836aae29db686f7767ef7c328cfe9ead88a982c0a9ed98cf')
 
 build() {
     cd "$pkgname-$pkgver"
@@ -31,7 +31,7 @@ build() {
 }
 
 # No check(): `zig build test` builds the test exe in Debug (all modules +
-# debug info), which is heavy on RAM/disk; on a constrained builder Zig 0.16.0
+# debug info), which is heavy on RAM/disk; on a constrained builder Zig
 # can abort ungracefully mid-write ("DWARF TODO: 'DiskQuota' ...") instead of
 # reporting cleanly. Tests are run in CI (.github/workflows) with adequate
 # resources; packaging shouldn't gate a user's install on it.
