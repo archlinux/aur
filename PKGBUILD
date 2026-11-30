@@ -1,7 +1,7 @@
 # Maintainer: "Amhairghin" Oscar Garcia Amor (https://ogarcia.me)
 
 pkgname=cloudflare-warp-nox-bin
-pkgver=2026.8.2115
+pkgver=2026.9.3927
 pkgrel=1
 pkgdesc="Cloudflare Warp Client (for servers without graphical environment)"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug' '!strip' '!emptydirs')
 source_x86_64=("${pkgname}-${pkgver}-x86_64.deb::https://pkg.cloudflareclient.com/pool/noble/main/c/cloudflare-warp/cloudflare-warp_${pkgver}.0_amd64.deb")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.deb::https://pkg.cloudflareclient.com/pool/noble/main/c/cloudflare-warp/cloudflare-warp_${pkgver}.0_arm64.deb")
 noextract=("${pkgname}-${pkgver}-x86_64.deb" "${pkgname}-${pkgver}-aarch64.deb")
-b2sums_x86_64=('b93fedf3c579a03686cfea0d09e0a7f2610869b341e15a91e23751841276ecdd7ab4fa3a1ded6370af2660a0eb857f112cecfecd9f0e7d6f2bd12119324f402b')
-b2sums_aarch64=('cd36209805d8549d051d8fa5c5f83bb2def77f83a9ae7144e54328c0a64548158bf155c4dccd9f498edeeb46cc3ee0b09a371e92d9be20f3e39d2daa27832399')
+b2sums_x86_64=('7e4a7ca2e2b8383a7417ac2d25fdd2087bb88fa5b148f8dec093441479cb01eb2b2d21fd35a50de0fddcb64dbb4474dae01823d8f6526162820eab8fa55ba48f')
+b2sums_aarch64=('6c15f306bff93ff12222ac4ba2760fc5cd0d49cc78a500a63425283c8b1ee3befd83d2706fc8b28d945d35bf062ffb4820c8c1c0dac5bec9c6e034b206399fda')
 
 prepare() {
   mkdir -p "${srcdir}/extract"
