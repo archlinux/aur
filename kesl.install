@@ -1,5 +1,6 @@
-TMPDIR=/tmp
 KESLDIR=/etc/kesl
+HELPER=/usr/lib/kesl/kesl-arch-helper
+PKGSCRIPTS=/var/opt/kaspersky/kesl/pkgscripts
 
 # checkout https://support.kaspersky.com/KES4Linux/12/en-US/161263.htm for all
 # possible options. Another way is to export all settings like that:
@@ -33,34 +34,96 @@ remove_tmp(){
     [ -d "$KTMP" ] && rm -rf "$KTMP"
 }
 
+# pacman version (12.4.0.1225-1) -> debian version (12.4.0-1225)
+deb_ver(){
+    local v="${1%-*}"
+    echo "${v%.*}-${v##*.}"
+}
+
+# load kesl.ini and export each key both as KEY and KESL_KEY
+load_ini(){
+    source $PKGSCRIPTS/kesl.ini
+    for k in $(grep -E -v "^#" $PKGSCRIPTS/kesl.ini);do
+        key=${k/=*}; kkey="KESL_${key}"; v="${k/*=}"
+        export ${key}=$v ${kkey}=$v
+    done
+}
+
+kesl_reachable(){
+    [ -x /usr/bin/kesl-control ] && /usr/bin/kesl-control --app-info > /dev/null 2>&1
+}
+
+# kesl_wait_ready SECONDS
+kesl_wait_ready(){
+    local n="$1"
+    while [ "$n" -gt 0 ]; do
+        kesl_reachable && return 0
+        sleep 2
+        n=$((n - 2))
+    done
+    return 1
+}
+
+# make sure kesl answers after the debian postinst ran. If the KESL launcher
+# failed half-way (it removes its symlinks before starting the new version),
+# recreate the missing symlinks and start the service again.
+kesl_ensure_running(){
+    # not booted with systemd (chroot, container): nothing we can do here
+    [ -d /run/systemd/system ] || return 1
+
+    kesl_wait_ready 60 && return 0
+
+    echo -e "\e[93m... kesl does not answer: repairing symlinks and restarting the service\e[0m"
+    systemctl daemon-reload
+    $HELPER repair-symlinks
+    systemctl restart kesl.service
+    kesl_wait_ready 120 && return 0
+
+    echo -e "\n\e[31m\e[1mkesl is NOT running.\e[0m Check:\n  systemctl status kesl\n  sudo tail -n 60 /var/log/kaspersky/kesl/kesl_launcher.log\n"
+    return 1
+}
+
+# write the output of a command to a file ONLY if the command succeeded
+# and produced something: a failed export must never erase a good backup
+save_output(){
+    local dest="$1"; shift
+    local tmp
+    tmp=$(mktemp "$KESLDIR/.export.XXXXX")
+    if "$@" > "$tmp" 2>/dev/null && [ -s "$tmp" ]; then
+        mv -f "$tmp" "$dest"
+    else
+        rm -f "$tmp"
+    fi
+}
+
 # backup current kesl config
 kesl_exportconf(){
-    #echo $FUNCNAME
-    # must be survive between different calls to this kesl.install file so
-    # we use a static path + name instead of KTMP here:
-    [ ! -d "$KESLDIR" ] && mkdir -p "$KESLDIR" && chmod 700 $KESLDIR
+    # must survive between different calls to this kesl.install file so
+    # we use a static path + name instead of KTMP here
+    [ ! -d "$KESLDIR" ] && mkdir -p "$KESLDIR" && chmod 700 "$KESLDIR"
+
+    if ! kesl_reachable; then
+        echo -e "\e[93m... kesl is not reachable: keeping the previous backup in $KESLDIR untouched\e[0m"
+        return 0
+    fi
 
     # this does not work on import ("internal error" nothing in log):
-    kesl-control --export-settings | sed 's/\[/\n[/g' > $KESLDIR/allsettings.conf
+    save_output "$KESLDIR/allsettings.conf" sh -c 'kesl-control --export-settings | sed "s/\[/\n[/g"'
 
-    kesl-control --get-app-settings > $KESLDIR/app.conf
-    kesl-control --get-net-settings > $KESLDIR/net.conf
+    save_output "$KESLDIR/app.conf" kesl-control --get-app-settings
+    save_output "$KESLDIR/net.conf" kesl-control --get-net-settings
     for k in $KSET ; do
-        kesl-control --get-settings $k > $KESLDIR/${k}.conf 2> /dev/null
+        save_output "$KESLDIR/${k}.conf" kesl-control --get-settings "$k"
     done
 }
 
 # restore kesl config
 kesl_importconf(){
-    #echo $FUNCNAME
     echo -e "\n"
-    # must survive between different calls to this kesl.install file so
-    # we use static paths + name instead of KTMP here.
     # during import any file with the extension "persistent" will be used when found
     # otherwise a previous conf will be used if found, otherwise default settings will be used.
     # "*.persistent" files need to be created manually and will never be touched by the installer other then read-only.
-
-    #[ -s "$KESLDIR/config.export" ] && kesl-control --import-settings --file $KESLDIR/config.export && echo "... restored pervious configuration"
+    # NB: settings locked by a Kaspersky Security Center policy will be refused, that is expected.
 
     if [ -s "$KESLDIR/app.conf.persistent" ];then
         kesl-control --set-app-settings --file $KESLDIR/app.conf.persistent --accept-ksn && echo "... restored persistent configuration (app)"
@@ -83,114 +146,113 @@ kesl_importconf(){
 }
 
 kesl_updatedb(){
-    #echo $FUNCNAME
     # upgrading the database can take a LONG time while any other pacman
     # jobs would wait until this has been finished. so we start the process but without progress (i.e. running in background)
-    kesl-control --start-task Update
-    echo -e "\n\n\e[93m\e[1mThe AV database update has been started in the background.\nCheck the GUI or watch the progress on the CLI with the following command:\e[0m\nkesl-control --get-task-state Update\n\n\e[93m\e[1mkesl will be fully operational first when this update has been finished\n(especially on new installation this will take a very long time)\e[0m\n\n"
+    if kesl-control --start-task Update; then
+        echo -e "\n\n\e[93m\e[1mThe AV database update has been started in the background.\nCheck the GUI or watch the progress on the CLI with the following command:\e[0m\nkesl-control --get-task-state Update\n\n\e[93m\e[1mkesl will be fully operational first when this update has been finished\n(especially on new installation this will take a very long time)\e[0m\n\n"
+    else
+        echo -e "\n\e[93m\e[1mThe AV database update could NOT be started (blocked by the Kaspersky Security Center policy?).\e[0m\n"
+    fi
 }
 
-#pre_install(){
-    #echo $FUNCNAME
-    # this always breaks post_install:
-    #/var/opt/kaspersky/kesl/pkgscripts/preinst install
-#}
-
+# pacman: $1 = new version
 post_install(){
-    #echo $FUNCNAME
-
-    # load preconfiguration variables and export them
-    source /var/opt/kaspersky/kesl/pkgscripts/kesl.ini
-    for k in $(grep -E -v "^#" /var/opt/kaspersky/kesl/pkgscripts/kesl.ini);do
-        key=${k/=*}; kkey="KESL_${key}"; v="${k/*=}"
-        export ${key}=$v ${kkey}=$v
-    done
+    load_ini
     KTMP=$(create_tmp)
-    
+
+    # KESL >= 12.5 does not start without a package manager it knows
+    $HELPER dpkg-stub-ensure "$1"
+
     # exec the debian package postinst
-    /var/opt/kaspersky/kesl/pkgscripts/postinst configure
+    $PKGSCRIPTS/postinst configure
 
     # execute the kesl installer with preconfigured settings
     echo -e "\e[32m\e[1m ... starting '/opt/kaspersky/kesl/bin/kesl-setup.pl' now\e[0m\n(no need to execute it again after installation has finished)."
     echo set user $SUDO_USER as kesl admin
-    cp /var/opt/kaspersky/kesl/pkgscripts/kesl.ini $KTMP/
+    cp $PKGSCRIPTS/kesl.ini $KTMP/
     sed -i "s/@YOU@/$SUDO_USER/g" $KTMP/kesl.ini
     /opt/kaspersky/kesl/bin/kesl-setup.pl --autoinstall=$KTMP/kesl.ini
 
-    kesl-control -L --query
-    kesl_importconf
+    if kesl_ensure_running; then
+        kesl-control -L --query
+        kesl_importconf
 
-    if [ "$SCHEDULE_AUTOUPDATES" == "y" ];then
-        kesl-control --set-schedule Update RuleType=Minutely RunMissedStartRules=Yes StartTime="00:00:00; $SCHEDULE_UPDATE_INTERVAL" RandomInterval=99 \
-            && echo "... scheduled virus database updates once within >${SCHEDULE_UPDATE_INTERVAL}< minutes"
+        if [ "$SCHEDULE_AUTOUPDATES" == "y" ];then
+            kesl-control --set-schedule Update RuleType=Minutely RunMissedStartRules=Yes StartTime="00:00:00; $SCHEDULE_UPDATE_INTERVAL" RandomInterval=99 \
+                && echo "... scheduled virus database updates once within >${SCHEDULE_UPDATE_INTERVAL}< minutes"
+        fi
+
+        # disable all modules except file threat protection (realtime/on-access)
+        # the user should enable the modules manually:
+        kesl-control --import-settings --file $PKGSCRIPTS/kesl.start.conf \
+            && echo -e "... imported initial startup config - all modules disabled except realtime-scan\n"
+
+        kesl_exportconf
+        kesl_updatedb
     fi
 
-    # disable all modules except file threat protection (realtime/on-access)
-    # the user should enable the modules manually:
-    kesl-control --import-settings --file /var/opt/kaspersky/kesl/pkgscripts/kesl.start.conf \
-        && echo -e "... imported initial startup config - all modules disabled except realtime-scan\n"
-
-    kesl_exportconf
-    kesl_updatedb
-
     remove_tmp "$KTMP"
 }
 
+# pacman: $1 = new version, $2 = old version
 pre_upgrade(){
-    #echo $FUNCNAME
     KTMP=$(create_tmp)
     kesl_exportconf
+    load_ini
 
-    for k in $(grep -E -v "^#" /var/opt/kaspersky/kesl/pkgscripts/kesl.ini);do
-        key=${k/=*}; kkey="KESL_${key}"; v="${k/*=}"
-        export ${key}=$v ${kkey}=$v
-    done
-
-
-    # exec the debian package preinst
-    man_pre
-    /var/opt/kaspersky/kesl/pkgscripts/preinst upgrade
-    man_post
+    # exec the debian package preinst.
+    # NB: at this point the files on disk still belong to the OLD package,
+    # so this is the old preinst (debian would run the new one).
+    $PKGSCRIPTS/preinst upgrade "$(deb_ver "$2")"
 
     remove_tmp "$KTMP"
 }
 
+# pacman: $1 = new version, $2 = old version
 post_upgrade(){
-    #echo $FUNCNAME
-
-    # load preconfiguration variables and export them
-    source /var/opt/kaspersky/kesl/pkgscripts/kesl.ini
-    for k in $(grep -E -v "^#" /var/opt/kaspersky/kesl/pkgscripts/kesl.ini);do
-        key=${k/=*}; kkey="KESL_${key}"; v="${k/*=}"
-        export ${key}=$v ${kkey}=$v
-    done
+    load_ini
     KTMP=$(create_tmp)
-    #kesl_symlinks
-    man_pre
 
-    # exec the debian package postinst
-    /var/opt/kaspersky/kesl/pkgscripts/preinst configure
-    man_post
+    # must be done BEFORE the postinst: the new launcher checks it on start,
+    # and a failed start leaves kesl without its symlinks
+    $HELPER dpkg-stub-ensure "$1"
 
-    kesl_importconf
-    kesl_updatedb
+    # exec the debian package postinst, with the old version like dpkg does
+    $PKGSCRIPTS/postinst configure "$(deb_ver "$2")"
+
+    if kesl_ensure_running; then
+        kesl_importconf
+        kesl_updatedb
+    fi
 
     remove_tmp "$KTMP"
 }
 
 pre_remove(){
-    #echo $FUNCNAME
-    # ensure the configuration does not get lost even on a full uninstall
-    #kesl_exportconf
-
     # exec the debian package rm scripts (post_remove is too late)
-    /var/opt/kaspersky/kesl/pkgscripts/prerm remove
-    /var/opt/kaspersky/kesl/pkgscripts/postrm remove
+    $PKGSCRIPTS/prerm remove
+    $PKGSCRIPTS/postrm remove
+
+    # the helper is gone in post_remove
+    $HELPER dpkg-stub-remove
 }
 
 post_remove(){
-    #echo $FUNCNAME
-    rm -rf /etc/opt/kaspersky/ /opt/kaspersky/ /usr/share/licenses/kesl /var/opt/kaspersky
-    rm /etc/kesl/*.conf
-}
+    # only remove kesl: /opt/kaspersky, /var/opt/kaspersky and /etc/opt/kaspersky
+    # are shared with the Kaspersky Network Agent (klnagent64), which must survive.
+    rm -rf /opt/kaspersky/kesl /var/opt/kaspersky/kesl /var/log/kaspersky/kesl /var/log/kaspersky/kesl-user /usr/share/licenses/kesl
 
+    # symlinks created by the KESL launcher
+    for l in /etc/opt/kaspersky/kesl \
+             /etc/opt/kaspersky/klnagent/connectors64.d/lfs.conf \
+             /etc/opt/kaspersky/klnagent/connectors64.d/kesl-uninstall.kpd \
+             /usr/bin/kesl-control /usr/bin/response \
+             /lib/systemd/system-sleep/kesl_hook.sh; do
+        [ -L "$l" ] && rm -f "$l"
+    done
+
+    # parent directories, only when empty
+    rmdir /opt/kaspersky /var/opt/kaspersky /etc/opt/kaspersky /var/log/kaspersky 2> /dev/null
+
+    rm -f /etc/kesl/*.conf
+}

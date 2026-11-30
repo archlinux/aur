@@ -1,0 +1,121 @@
+#!/bin/bash
+# kesl-arch-helper - glue needed to run Kaspersky Endpoint Security for Linux on Arch Linux
+#
+#   dpkg-stub-ensure [VERSION]
+#       Make `dpkg -l dpkg` and `dpkg -l kesl` report "installed".
+#       KESL >= 12.5 refuses to start when it cannot find dpkg or rpm
+#       ("Cant find supported package manager for ALL" in kesl_launcher.log).
+#       VERSION is the pacman version of kesl (default: output of `pacman -Q kesl`).
+#
+#   dpkg-stub-remove
+#       Remove the entries added by dpkg-stub-ensure.
+#
+#   repair-symlinks
+#       Recreate the symlinks normally created by the KESL launcher
+#       (/opt/kaspersky/kesl/*, /usr/bin/kesl-control, ...) when they are missing,
+#       e.g. after a failed upgrade. Existing files and links are never touched.
+
+set -u
+
+ADMINDIR=${KESL_DPKG_ADMINDIR:-/var/lib/dpkg}
+DB=$ADMINDIR/status
+MARK='kesl AUR package (dpkg stub, see /usr/lib/kesl/kesl-arch-helper)'
+CURRENT=/var/opt/kaspersky/kesl/install-current
+
+die(){ echo "kesl-arch-helper: $*" >&2; exit 1; }
+
+# pacman version (12.5.0.1569-2) -> debian version (12.5.0-1569)
+deb_ver(){
+    local v="${1%-*}"
+    echo "${v%.*}-${v##*.}"
+}
+
+pkg_status(){
+    dpkg-query --admindir="$ADMINDIR" -W -f='${Status}|${Version}' "$1" 2>/dev/null
+}
+
+# rewrite the status file without the stanza of package $1
+# with $2 = "ours", only a stanza added by this script is dropped
+drop_stanza(){
+    [ -s "$DB" ] || return 0
+    local tmp
+    tmp=$(mktemp) || return 1
+    awk -v p="$1" -v only="${2:-}" -v mark="$MARK" '
+        BEGIN { RS = ""; ORS = "\n\n" }
+        {
+            split($0, line, "\n")
+            if (line[1] == "Package: " p && (only != "ours" || index($0, "Maintainer: " mark) > 0)) next
+            print
+        }' "$DB" > "$tmp" && cat "$tmp" > "$DB"
+    rm -f "$tmp"
+}
+
+# set_stanza NAME VERSION DESCRIPTION
+set_stanza(){
+    drop_stanza "$1"
+    printf 'Package: %s\nStatus: install ok installed\nPriority: optional\nSection: admin\nInstalled-Size: 1\nMaintainer: %s\nArchitecture: amd64\nVersion: %s\nDescription: %s\n\n' \
+        "$1" "$MARK" "$2" "$3" >> "$DB"
+}
+
+dpkg_stub_ensure(){
+    command -v dpkg-query > /dev/null || die "dpkg-query not found (install the dpkg package)"
+
+    local kver="${1:-}" dver want
+    [ -n "$kver" ] || kver=$(pacman -Q kesl 2> /dev/null | awk '{print $2}')
+    [ -n "$kver" ] || die "cannot determine the kesl version"
+    dver=$(pacman -Q dpkg 2> /dev/null | awk '{sub(/-[^-]*$/, "", $2); print $2}')
+
+    mkdir -p "$ADMINDIR/info" "$ADMINDIR/updates"
+    touch "$DB"
+
+    case "$(pkg_status dpkg)" in
+        "install ok installed|"*) ;;
+        *) set_stanza dpkg "${dver:-1.0}" "placeholder: lets KESL detect a supported package manager" ;;
+    esac
+
+    want=$(deb_ver "$kver")
+    if [ "$(pkg_status kesl)" != "install ok installed|$want" ]; then
+        set_stanza kesl "$want" "placeholder: the real kesl package is managed by pacman"
+    fi
+}
+
+dpkg_stub_remove(){
+    drop_stanza kesl
+    drop_stanza dpkg ours
+}
+
+repair_symlinks(){
+    [ -d "$CURRENT/" ] || die "$CURRENT not found"
+    local link target n=0
+    while read -r link target; do
+        { [ -e "$link" ] || [ -L "$link" ]; } && continue
+        [ -e "$CURRENT/$target" ] || continue
+        mkdir -p "$(dirname "$link")"
+        ln -s "$CURRENT/$target" "$link" && echo "created $link" && n=$((n + 1))
+    done <<EOF
+/opt/kaspersky/kesl/libexec opt/kaspersky/kesl/libexec
+/opt/kaspersky/kesl/bin opt/kaspersky/kesl/bin
+/opt/kaspersky/kesl/lib64 opt/kaspersky/kesl/lib64
+/opt/kaspersky/kesl/src opt/kaspersky/kesl/src
+/opt/kaspersky/kesl/doc opt/kaspersky/kesl/doc
+/opt/kaspersky/kesl/shared opt/kaspersky/kesl/shared
+/opt/kaspersky/kesl/resource opt/kaspersky/kesl/resource
+/etc/opt/kaspersky/klnagent/connectors64.d/lfs.conf etc/opt/kaspersky/klnagent/connectors64.d/lfs.conf
+/etc/opt/kaspersky/klnagent/connectors64.d/kesl-uninstall.kpd etc/opt/kaspersky/klnagent/connectors64.d/kesl-uninstall.kpd
+/etc/opt/kaspersky/kesl etc/opt/kaspersky/kesl
+/var/opt/kaspersky/kesl/private var/opt/kaspersky/kesl/private
+/usr/bin/kesl-control opt/kaspersky/kesl/bin/kesl-control
+/usr/bin/response opt/kaspersky/kesl/bin/response
+/lib/systemd/system-sleep/kesl_hook.sh opt/kaspersky/kesl/shared/kesl_hook.sh
+EOF
+    echo "$n symlink(s) created"
+}
+
+[ "$(id -u)" -eq 0 ] || [ -n "${KESL_DPKG_ADMINDIR:-}" ] || die "must be run as root"
+
+case "${1:-}" in
+    dpkg-stub-ensure) shift; dpkg_stub_ensure "$@" ;;
+    dpkg-stub-remove) dpkg_stub_remove ;;
+    repair-symlinks)  repair_symlinks ;;
+    *) echo "usage: $0 {dpkg-stub-ensure [VERSION]|dpkg-stub-remove|repair-symlinks}" >&2; exit 2 ;;
+esac
