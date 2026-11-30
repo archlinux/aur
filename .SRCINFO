@@ -1,6 +1,6 @@
 pkgbase = owlnc-bin
 	pkgdesc = Wayland notification daemon: toasts, searchable history, a notification window, rules, chimes and an MCP server (prebuilt)
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://somegit.dev/Owlibou/owlnc
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = owlnc-bin
 	optdepends = chezmoi: let the window save settings into a chezmoi source
 	provides = owlnc
 	conflicts = owlnc
-	source = https://somegit.dev/Owlibou/owlnc/releases/download/v0.1.0/owlnc-0.1.0-x86_64-linux.tar.gz
-	b2sums = a68e88632ed58914596a5bb534f29574af9cf9ea0abc9b9c01773b1b9ff392b94b67ef83f172ed4f72cf170b96dc5d2c53393c2d04b0e265a433bd12d6d8b775
+	source = https://somegit.dev/Owlibou/owlnc/releases/download/v0.1.1/owlnc-0.1.1-x86_64-linux.tar.gz
+	b2sums = 1450cb2d435b52d7835519c447c876d6812048f64206074d6250072d5f60b7d6f408d6eeb6bbf7a4e1a8a4fb3d9d9a1f482d52be42ada2e83aa33375b450e80d
 
 pkgname = owlnc-bin
