@@ -1,7 +1,7 @@
 # Maintainer: ycna07 <aozakitouko at foxmail dot com>
 pkgname=reinamanager
 _pkgname=ReinaManager
-pkgver=0.34.0
+pkgver=0.35.0
 pkgrel=1
 pkgdesc="A lightweight galgame/visual-novel manager,Under development..."
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ conflicts=("${pkgname}-bin" "${pkgname}-git")
 options=('!lto' '!strip' '!emptydirs')
 source=("${url}/archive/refs/tags/v${pkgver}.zip")
 install=hint.install
-sha256sums=('22a60b5f6675dd58b18e0978fa88c47f8fe649e1391eca0cdee5bf4d612ee231')
+sha256sums=('1be01f17d67709a72a3b0884cc76927a0a1b54fd9ed585d42ff562adec9878dd')
 
 
 

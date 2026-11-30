@@ -1,6 +1,6 @@
 pkgbase = reinamanager
 	pkgdesc = A lightweight galgame/visual-novel manager,Under development...
-	pkgver = 0.34.0
+	pkgver = 0.35.0
 	pkgrel = 1
 	url = https://github.com/huoshen80/ReinaManager
 	install = hint.install
@@ -24,7 +24,7 @@ pkgbase = reinamanager
 	options = !lto
 	options = !strip
 	options = !emptydirs
-	source = https://github.com/huoshen80/ReinaManager/archive/refs/tags/v0.34.0.zip
-	sha256sums = 22a60b5f6675dd58b18e0978fa88c47f8fe649e1391eca0cdee5bf4d612ee231
+	source = https://github.com/huoshen80/ReinaManager/archive/refs/tags/v0.35.0.zip
+	sha256sums = 1be01f17d67709a72a3b0884cc76927a0a1b54fd9ed585d42ff562adec9878dd
 
 pkgname = reinamanager
