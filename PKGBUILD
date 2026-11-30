@@ -1,7 +1,7 @@
 # Maintainer: Daniel Azevedo <daniazevedo77@posteo.net>
 
 pkgname=kantele
-pkgver=0.6.2
+pkgver=0.6.3
 pkgrel=1
 pkgdesc="Settings GUI for the d77 window managers (pwm, wmd77, wasp, spitfire)"
 arch=('any')
@@ -11,7 +11,7 @@ depends=('python' 'python-pyqt6' 'python-tomlkit' 'lua54' 'qt6-wayland')
 optdepends=('libnotify: notifications from kantele-shell')
 checkdepends=('python-tomlkit' 'lua54')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('0615ff5405e27d3b79ea2ae3fc9b0922d11db50a708cbab729640f0a262f5de1')
+sha256sums=('341661ebb32b7680677eb75599367f36195f60b5300f44ad610a398a6ebc5353')
 
 check() {
     cd "$pkgname-$pkgver"
