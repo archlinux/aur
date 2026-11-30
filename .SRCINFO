@@ -1,7 +1,7 @@
 pkgbase = xaskpass
 	pkgdesc = A lightweight passphrase dialog
 	pkgver = 2.6.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/user827/xaskpass.git
 	arch = x86_64
 	license = Apache-2.0
@@ -15,8 +15,6 @@ pkgbase = xaskpass
 	depends = libxkbcommon-x11
 	depends = fontconfig
 	depends = glib2
-	provides = x11-ssh-askpass
-	conflicts = x11-ssh-askpass
 	options = strip
 	source = xaskpass::git+https://github.com/user827/xaskpass.git#tag=v2.6.0
 	sha256sums = SKIP
