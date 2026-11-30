@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=DepecheR
-_pkgver=1.28.0
+_pkgver=1.30.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -39,8 +39,8 @@ optdepends=(
   r-uwot
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('90016b8b6f0ce471be9788f582d12fbc')
-b2sums=('f9420cd26a194c526464f9466bc0a8f2efc9a0eedf7da6abd1314306b5956408fc2224137ec3b4d611f63ed7dbbe0c2c9c8d1883fd65136ef4d625aa40f15411')
+md5sums=('aba228125f8083605aa94e68e807f887')
+b2sums=('568b1bd96552cd208aebef2145138ae8c02276d2d735d04ed00de62ab68e524ff067b76941b42f06e0e95087d6088318b464581b6c792f1d9a2c14d0122f577d')
 
 build() {
   mkdir build
