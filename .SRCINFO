@@ -1,6 +1,6 @@
 pkgbase = ares-commander
 	pkgdesc = DWG compatible 2D and 3D CAD software
-	pkgver = 2020.3.1.4072
+	pkgver = 2021.3.1.4338
 	pkgrel = 1
 	url = https://www.graebert.com/cad-software/ares-commander/
 	arch = x86_64
@@ -39,7 +39,7 @@ pkgbase = ares-commander
 	depends = zlib
 	options = !strip
 	options = !debug
-	source = https://files.graebert.com/ares/2020.3.1.4072/ARES_Commander_2020-2020.3.1.4072-64.tar.bz2
-	sha256sums = 96e7a1d1a10745c67000c732a8f990ef239d3a1df009910e9f45cf5203c342fe
+	source = https://files.graebert.com/ares/2021.3.1.4338/ARES-Commander-2022-2021.3.1.4338-64.tbz2
+	sha256sums = 2025d3a10290a28321103213fdeadefcb0c51ee2dde609621aca97e8e48fe0ca
 
 pkgname = ares-commander
