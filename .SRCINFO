@@ -1,6 +1,6 @@
 pkgbase = textus-bin
 	pkgdesc = Writing environment with documents, AI and plugins side by side
-	pkgver = 1.4.8
+	pkgver = 1.4.9
 	pkgrel = 1
 	url = https://github.com/CatVinci-Studio/Textus
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = textus-bin
 	provides = textus
 	conflicts = textus
 	options = !debug
-	source_x86_64 = textus-bin-1.4.8-x86_64.tar.gz::https://github.com/CatVinci-Studio/Textus/releases/download/v1.4.8/Textus_1.4.8_linux_x86_64.tar.gz
-	sha256sums_x86_64 = d0730e8d05d1ce5f31b56acdc8054d16eb8e87549d03a96b8a264e1faf885cbf
+	source_x86_64 = textus-bin-1.4.9-x86_64.tar.gz::https://github.com/CatVinci-Studio/Textus/releases/download/v1.4.9/Textus_1.4.9_linux_x86_64.tar.gz
+	sha256sums_x86_64 = 0f9f928f001aa6f0083949e56d5ab28f7b3529095ebb2f65f97843e2f40a92d8
 
 pkgname = textus-bin
