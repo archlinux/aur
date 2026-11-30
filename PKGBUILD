@@ -1,23 +1,33 @@
-#Contributor: Hector Mtz-Seara (hseara#at#gmail#com)
+# Contributor: Hector Mtz-Seara (hseara#at#gmail#com)
+
 pkgname=python-griddataformats
-pkgver=1.0.2
+_name=griddataformats
+pkgver=1.2.0
 pkgrel=1
-pkgdesc="The gridDataFormats package provides classes to unify reading and writing n-dimensional datasets. One can read grid data from files, make them available as a Grid object, and allows one to write out the data again."
-url="https://github.com/orbeckst/GridDataFormats/"
-license=("GPL")
-arch=('x86_64')
-depends=('python-numpy')
-
-
-source=(https://github.com/orbeckst/GridDataFormats/archive/$pkgver.tar.gz)
-sha256sums=('19522bc2de4af0bc4dd7d44716951852cd7ff6a98f59de3551301fcea70ff57c')
+pkgdesc='Reading and writing of data on regular grids in Python'
+url='https://github.com/MDAnalysis/GridDataFormats'
+license=('LGPL-3.0-or-later')
+arch=('any')
+depends=('python' 'python-numpy' 'python-scipy' 'python-mrcfile')
+optdepends=('openvdb: OpenVDB volumetric data export')
+makedepends=('python-build' 'python-installer' 'python-setuptools'
+             'python-versioningit' 'python-wheel')
+checkdepends=('python-pytest' 'openvdb')
+options=('!strip' '!debug')
+source=("https://files.pythonhosted.org/packages/source/g/${_name}/${_name}-${pkgver}.tar.gz")
+sha256sums=('6aec0c1cebf4373b5f59adc8f35a79037ab2ed970cae8f0eb1924724884fc45d')
 
 build() {
-  cd $srcdir/GridDataFormats-$pkgver
-  python setup.py build
+  cd "$_name-$pkgver"
+  python -m build --wheel --no-isolation
 }
 
-package(){
-  cd $srcdir/GridDataFormats-$pkgver
-  python setup.py install --root=$pkgdir --optimize=1
+check() {
+  cd "$_name-$pkgver"
+  python -m pytest gridData/tests
+}
+
+package() {
+  cd "$_name-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
 }
