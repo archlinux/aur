@@ -1,6 +1,6 @@
 pkgbase = gaia-amd
 	pkgdesc = AI-powered inference engine for AMD hardware
-	pkgver = 0.26.0
+	pkgver = 0.27.0
 	pkgrel = 1
 	url = https://github.com/amd/gaia
 	arch = x86_64
@@ -47,7 +47,7 @@ pkgbase = gaia-amd
 	depends = uvicorn
 	depends = python-python-multipart
 	depends = python-faiss
-	depends = lemonade-server>=2026.44.1
+	optdepends = lemonade-server>=2026.44.1: share one system-wide Lemonade Server instead of GAIA's private copy
 	optdepends = python-pypdfium2: PDF indexing for document chat (AUR)
 	optdepends = python-pypdf: PDF reading for document chat
 	optdepends = python-docx: Word document indexing and generation
@@ -67,14 +67,16 @@ pkgbase = gaia-amd
 	optdepends = ffmpeg: transcribing audio and video recordings
 	optdepends = npm: MCP servers started with npx
 	optdepends = uv: MCP servers started with uvx
-	source = gaia-amd-0.26.0.tar.gz::https://github.com/amd/gaia/archive/refs/tags/v0.26.0.tar.gz
+	source = gaia-amd-0.27.0.tar.gz::https://github.com/amd/gaia/archive/refs/tags/v0.27.0.tar.gz
 	source = gaia.service
 	source = gaia-user.service
 	source = gaia.sysusers
-	sha256sums = 1dbd95a6608bb41f7de66128318eaa38e04a763608fca67a71ac7fffd67f3dfe
-	sha256sums = 037ab4a7275fa111521ffb8d02c3e55cc7173fb7ff59431cd279d13ed7c22575
-	sha256sums = 2dc78e16a4f806faf9d58f8fd1e2608a8269f422a8bdd5787f71ff9bfe7e3de7
+	source = gaia-ui-link
+	sha256sums = 28ddd4443fe24f8b50b62e8e515caca019f5583b8341826c7590d77c27b1181d
+	sha256sums = f0338c5b7d811c8998d0049bded183f111eabcac34c781aa848f0c93f901c2dc
+	sha256sums = 73ef1a41043aeef2bc725da0f16973408c7000529c7c709b5a6632bc6328551d
 	sha256sums = 3d185692ac7bd9834643052cb570a6a214878bf74f9e6e14b8c5115493bc7c7e
+	sha256sums = 921e934589c139beeabcfc3d57415e38ce16aafcbc724993be967eb194c9d068
 
 pkgname = gaia-amd
 	install = gaia-amd.install
@@ -82,7 +84,7 @@ pkgname = gaia-amd
 
 pkgname = gaia-amd-cli
 	pkgdesc = Terminal UI for the AMD Gaia inference engine
-	depends = gaia-amd=0.26.0
+	depends = gaia-amd=0.27.0
 	depends = glibc
 	depends = hicolor-icon-theme
 	optdepends = wl-clipboard: paste images from the clipboard (Wayland)
@@ -90,7 +92,7 @@ pkgname = gaia-amd-cli
 
 pkgname = gaia-amd-webui
 	pkgdesc = Electron desktop UI for the AMD Gaia inference engine
-	depends = gaia-amd=0.26.0
+	depends = gaia-amd=0.27.0
 	depends = electron44
 	depends = libappindicator
 	depends = hicolor-icon-theme

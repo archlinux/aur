@@ -1,7 +1,7 @@
 # Maintainer: Mark Austin <ganthore@gmail.com>
 
 pkgname=(gaia-amd gaia-amd-cli gaia-amd-webui)
-pkgver=0.26.0
+pkgver=0.27.0
 pkgrel=1
 pkgdesc="AI-powered inference engine for AMD hardware"
 arch=(x86_64)
@@ -19,6 +19,7 @@ license=(MIT)
 #
 # Required packages that come from the AUR: python-apscheduler,
 # python-discord, python-tavily-python, python-faiss (faiss-cpu or faiss-gpu).
+# lemonade-server is optional since 0.27 (see optdepends).
 #
 # Runtime deps for gaia-amd; gaia-amd-cli and gaia-amd-webui override with
 # their own depends=().
@@ -55,10 +56,13 @@ depends=(
     uvicorn
     python-python-multipart
     python-faiss
-    # model server; upstream refuses anything older
-    'lemonade-server>=2026.44.1'
 )
 optdepends=(
+    # GAIA's default model server is its own private Lemonade, which it
+    # downloads (SHA-256 pinned) into ~/.gaia/lemonade on first run. The system
+    # package is only used when lemonade_mode is "external"; upstream refuses
+    # anything older than 2026.44.1.
+    'lemonade-server>=2026.44.1: share one system-wide Lemonade Server instead of GAIA'"'"'s private copy'
     # upstream [ui]/[rag] extras: document formats
     'python-pypdfium2: PDF indexing for document chat (AUR)'
     'python-pypdf: PDF reading for document chat'
@@ -98,15 +102,17 @@ makedepends=(
     libappindicator
 )
 
-sha256sums=(1dbd95a6608bb41f7de66128318eaa38e04a763608fca67a71ac7fffd67f3dfe
-            037ab4a7275fa111521ffb8d02c3e55cc7173fb7ff59431cd279d13ed7c22575
-            2dc78e16a4f806faf9d58f8fd1e2608a8269f422a8bdd5787f71ff9bfe7e3de7
-            3d185692ac7bd9834643052cb570a6a214878bf74f9e6e14b8c5115493bc7c7e)
+sha256sums=(28ddd4443fe24f8b50b62e8e515caca019f5583b8341826c7590d77c27b1181d
+            f0338c5b7d811c8998d0049bded183f111eabcac34c781aa848f0c93f901c2dc
+            73ef1a41043aeef2bc725da0f16973408c7000529c7c709b5a6632bc6328551d
+            3d185692ac7bd9834643052cb570a6a214878bf74f9e6e14b8c5115493bc7c7e
+            921e934589c139beeabcfc3d57415e38ce16aafcbc724993be967eb194c9d068)
 
 source=("gaia-amd-$pkgver.tar.gz::https://github.com/amd/gaia/archive/refs/tags/v$pkgver.tar.gz"
         "gaia.service"
         "gaia-user.service"
-        "gaia.sysusers")
+        "gaia.sysusers"
+        "gaia-ui-link")
 
 # Apply a sed expression and fail the build unless it changes exactly one line,
 # so a patch that stops matching upstream (or starts matching twice) is noticed
@@ -130,7 +136,16 @@ prepare() {
     cmake -B "$srcdir/build" -S . \
         -G Ninja \
         -DCMAKE_BUILD_TYPE=Release \
-        -DCMAKE_INSTALL_PREFIX=/usr
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DGAIACPP_VERSION="$pkgver"
+
+    # gaiacpp ("Fast and light") is built above and installed to /usr/bin. The
+    # Python backend looks for it only in ~/.gaia/bin outside a frozen build,
+    # and otherwise offers to download upstream's binary there, so add the
+    # packaged copy to its search list (after ~/.gaia/bin, as gaia-cli does).
+    _sed_checked \
+        '/candidates\.append(gaia_home() \/ "bin" \/ name)/a\    candidates.append(Path("/usr/bin") / name)  # Arch package' \
+        "$srcdir/gaia-$pkgver/src/gaia/daemon/sidecars/fetch.py"
 
     # The desktop app runs only the `gaia` backend it ships, which it looks for
     # under process.resourcesPath. With system Electron that is
@@ -204,12 +219,15 @@ package_gaia-amd() {
     cd "$srcdir/gaia-$pkgver"
     python -m installer --destdir="$pkgdir" dist/*.whl
 
+    install -Dm755 "$srcdir/build/gaiacpp" "$pkgdir/usr/bin/gaiacpp"
     install -Dm755 "$srcdir/build/vlm_agent" "$pkgdir/usr/bin/gaia-vlm"
     install -Dm755 "$srcdir/build/security_demo" "$pkgdir/usr/bin/gaia-security-demo"
 
     install -Dm644 "$srcdir/gaia.service"      "$pkgdir/usr/lib/systemd/system/gaia.service"
     install -Dm644 "$srcdir/gaia-user.service" "$pkgdir/usr/lib/systemd/user/gaia.service"
     install -Dm644 "$srcdir/gaia.sysusers"     "$pkgdir/usr/lib/sysusers.d/gaia.conf"
+    # Sign-in link for a UI started by systemd, which prints none (0.27+ token).
+    install -Dm755 "$srcdir/gaia-ui-link"      "$pkgdir/usr/bin/gaia-ui-link"
 
     install -Dm644 "$srcdir/gaia-$pkgver/LICENSE.md" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 

@@ -1,0 +1,71 @@
+#!/usr/bin/python3
+"""Print a single-use sign-in link for a running GAIA Agent UI (gaia.service).
+
+Since 0.27 every Agent UI request needs the install's token. The desktop app
+and `gaia --ui` in a terminal sign you in themselves; a UI started by systemd
+prints no link, so this asks it for one. The token itself never leaves the
+token file: the link carries a code that works once, for 10 minutes.
+
+    gaia-ui-link                 # your user service (~/.gaia/agent-ui-token)
+    sudo gaia-ui-link --system   # the system service (/var/lib/gaia/.gaia)
+"""
+
+import argparse
+import json
+import os
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+SYSTEM_TOKEN = Path("/var/lib/gaia/.gaia/agent-ui-token")
+
+
+def user_token() -> Path:
+    override = os.environ.get("GAIA_UI_TOKEN_FILE", "").strip()
+    if override:
+        return Path(os.path.expandvars(os.path.expanduser(override)))
+    home = os.environ.get("GAIA_HOME", "").strip()
+    return (Path(os.path.expanduser(home)) if home else Path.home() / ".gaia") / "agent-ui-token"
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--system", action="store_true", help=f"use the system service's token ({SYSTEM_TOKEN})")
+    parser.add_argument("--port", type=int, default=4200, help="Agent UI port (default 4200)")
+    args = parser.parse_args()
+
+    path = SYSTEM_TOKEN if args.system else user_token()
+    try:
+        token = path.read_text(encoding="utf-8").strip()
+    except PermissionError:
+        print(f"gaia-ui-link: cannot read {path}; it is private to the user running GAIA"
+              + (" (run with sudo)" if args.system else ""), file=sys.stderr)
+        return 1
+    except FileNotFoundError:
+        print(f"gaia-ui-link: {path} does not exist; start the Agent UI first", file=sys.stderr)
+        return 1
+    if not token:
+        print(f"gaia-ui-link: {path} is empty", file=sys.stderr)
+        return 1
+
+    base = f"http://127.0.0.1:{args.port}"
+    req = urllib.request.Request(f"{base}/api/auth/launch-code", data=b"", method="POST",
+                                 headers={"Authorization": f"Bearer {token}", "X-Gaia-UI": "1"})
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            body = json.load(resp)
+    except urllib.error.HTTPError as exc:
+        print(f"gaia-ui-link: the Agent UI at {base} refused: HTTP {exc.code}"
+              + (" (wrong token: try --system, or drop it)" if exc.code == 401 else ""), file=sys.stderr)
+        return 1
+    except (urllib.error.URLError, OSError) as exc:
+        print(f"gaia-ui-link: no Agent UI answering at {base}: {exc}", file=sys.stderr)
+        return 1
+    print(f"{base}{body['path']}")
+    print(f"(single use, valid {body.get('expires_in', 600) // 60} minutes)", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

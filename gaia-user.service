@@ -10,7 +10,10 @@ StartLimitBurst=5
 
 [Service]
 Type=simple
-Environment=PYTHON_KEYRING_BACKEND=keyring.backends.null.Keyring
+# No PYTHON_KEYRING_BACKEND override: since 0.27 GAIA keeps connector tokens
+# and cloud keys in a vault whose master key lives in your login keyring
+# (gnome-keyring, KWallet), and the startup keyring check that used to hang
+# the UI now runs off the startup path.
 # Basic security measure: the Agent UI listens on 127.0.0.1 only (`gaia --ui`
 # binds loopback). Keep it that way; to reach it from another machine use an
 # SSH tunnel or an authenticating reverse proxy rather than a wider bind.

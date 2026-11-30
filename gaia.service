@@ -13,6 +13,9 @@ Type=simple
 User=gaia
 Group=gaia
 Environment=HOME=/var/lib/gaia
+# The gaia system user has no login keyring, so GAIA cannot keep connector
+# tokens or cloud keys here; the null backend makes it say so plainly.
+# Supply cloud keys through their environment variables instead.
 Environment=PYTHON_KEYRING_BACKEND=keyring.backends.null.Keyring
 Environment=MPLCONFIGDIR=/var/lib/gaia/.config/matplotlib
 StateDirectory=gaia gaia/.gaia gaia/.config gaia/.config/matplotlib gaia/.cache
