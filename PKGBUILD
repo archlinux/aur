@@ -1,13 +1,13 @@
 # Maintainer: Axel H. <noirbizarre@gmail.com>
 #
-# Prebuilt binary package. `0.20.0`, `ede4c9cba79d4df8ec1a75c372ce3d25577f4abc095996e437d6f8988d8736c2` and `ac460b14e73c0ecc95447ad27cc9c27043c421f55a8a916c94b1e7bf1a90109c`
+# Prebuilt binary package. `0.20.1`, `c39cfe0aee320543b3c53dcf5c5b3a5267948fa6e4167b18a68e06b8bb112628` and `609665fc4df6753e7fdd6826f98b555c3991e63061af187e98545dc144860ee5`
 # are substituted by .github/workflows/aur.yaml from the published release
 # assets, and the result is pushed to the AUR. Edit this template, never the
 # PKGBUILD in the AUR repository: that one is regenerated at every release.
 
 pkgname=git-tpl-bin
 _pkgname=git-tpl
-pkgver=0.20.0
+pkgver=0.20.1
 pkgrel=1
 pkgdesc="Git-native project templates (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -32,8 +32,8 @@ options=('!strip' '!debug')
 # tags without a `v` prefix, so the tag is `$pkgver` as-is.
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/$pkgver/git-tpl_${pkgver}_linux-amd64.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/$pkgver/git-tpl_${pkgver}_linux-arm64.tar.gz")
-sha256sums_x86_64=('ede4c9cba79d4df8ec1a75c372ce3d25577f4abc095996e437d6f8988d8736c2')
-sha256sums_aarch64=('ac460b14e73c0ecc95447ad27cc9c27043c421f55a8a916c94b1e7bf1a90109c')
+sha256sums_x86_64=('c39cfe0aee320543b3c53dcf5c5b3a5267948fa6e4167b18a68e06b8bb112628')
+sha256sums_aarch64=('609665fc4df6753e7fdd6826f98b555c3991e63061af187e98545dc144860ee5')
 
 # Fetched separately because the release archive carries no licence file, and
 # MIT is not one of the licences Arch keeps in /usr/share/licenses/common — so
