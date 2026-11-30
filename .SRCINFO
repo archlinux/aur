@@ -1,6 +1,6 @@
 pkgbase = shotivo-bin
 	pkgdesc = Free screenshots. Free sharing. (precompiled)
-	pkgver = 1.0.1
+	pkgver = 1.0.2
 	pkgrel = 1
 	url = https://shotivo.app
 	arch = x86_64
@@ -20,9 +20,9 @@ pkgbase = shotivo-bin
 	options = !strip
 	options = !emptydirs
 	backup = etc/xdg/autostart/dev.valens.shotivo.desktop
-	source_x86_64 = shotivo-1.0.1-linux-x86_64.tar.gz::https://shotivo.app/downloads/releases/1.0.1/linux/x86_64/shotivo-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 5d469f83dbe42bbaeb9edd6ae9656d2cb77ff4208713d9e73e163e53fb477f51
-	source_aarch64 = shotivo-1.0.1-linux-aarch64.tar.gz::https://shotivo.app/downloads/releases/1.0.1/linux/aarch64/shotivo-linux-aarch64.tar.gz
-	sha256sums_aarch64 = d7e4cf6bee46bba068007d49b1af7f9cfd19bf09920c825b63e19cafecb5728e
+	source_x86_64 = shotivo-1.0.2-linux-x86_64.tar.gz::https://shotivo.app/downloads/releases/1.0.2/linux/x86_64/shotivo-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 98f5d5afe024b90c14657d84ec4ef07686f8b90117f17d4e72cecf5125399811
+	source_aarch64 = shotivo-1.0.2-linux-aarch64.tar.gz::https://shotivo.app/downloads/releases/1.0.2/linux/aarch64/shotivo-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 43a200c8924aad8dc958137e060b8dc1f0bdb9d7acb815bd0edb9bb1b925dae3
 
 pkgname = shotivo-bin
