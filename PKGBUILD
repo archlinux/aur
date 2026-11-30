@@ -6,7 +6,7 @@
 
 pkgname=python-speechrecognition
 pkgdesc='Speech recognition module for Python, supporting several engines and APIs'
-pkgver=3.17.0
+pkgver=3.18.0
 pkgrel=1
 url='https://github.com/Uberi/speech_recognition'
 arch=(any)
@@ -43,8 +43,10 @@ optdepends=(
   'python-pocketsphinx: CMU Sphinx backend (local)'
   'python-google-cloud-speech: Google Cloud Speech-to-Text backend'
   'python-google-api-core: required for Google Cloud Speech-to-Text'
+  'python-nemo-toolkit: NVIDIA NeMo ASR backend (local)'
   'python-tensorflow: Tensorflow backend (local)'
   'python-vosk: Vosk backend (local)'
+  'python-tqdm: required for Vosk backend'
   'python-whisper: OpenAI Whisper backend (local)'
   'python-faster-whisper: Faster Whisper backend (local)'
   'python-numpy: required for local Whisper and audio split'
@@ -58,7 +60,7 @@ optdepends=(
   'python-cohere: Cohere API backend'
 )
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-b2sums=('ef71c2912045045ff2f84015359b137c668f1f30bd462dd149a3cc80363f0ab649e5a08d06f0e8dded5850243c38d30ced5cefb8f15e8759b9df88719fc4f995')
+b2sums=('f0f5cbafc1e306433ffde9142ec98a4d6fbea663fbfc859fd8f1c02fe124457c67a0643542dce1b671f1cf9c968ad6890b0c7cb9bba50126dda88417971fee4b')
 
 build() {
   cd "speech_recognition-${pkgver}"
@@ -81,7 +83,7 @@ check() {
 package() {
   cd "speech_recognition-${pkgver}"
 
-  python -m installer --destdir "${pkgdir}" dist/*.whl
+  python -m installer --destdir="${pkgdir}" dist/*.whl
 
   install -vD -t "${pkgdir}/usr/share/licenses/${pkgname}/" -m644 LICENSE*
 }
