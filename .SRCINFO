@@ -1,7 +1,7 @@
 pkgbase = nyxt-cef
 	pkgdesc = The hacker's web browser, built on Common Lisp and CEF (default renderer)
 	pkgver = 5.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://nyxt-browser.com
 	install = nyxt.install
 	arch = x86_64
