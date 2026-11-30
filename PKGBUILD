@@ -1,6 +1,6 @@
 # Maintainer: Roland Rodriguez <roland@govcraft.ai>
 pkgname=bk-bin
-pkgver=0.44.0
+pkgver=0.45.0
 pkgrel=1
 pkgdesc="Double-entry accounting on the command line — SQLCipher-encrypted, multi-tenant"
 arch=('x86_64' 'aarch64')
@@ -11,8 +11,8 @@ conflicts=('bk')
 
 source_x86_64=("${url}/releases/download/beankeeper-cli-v${pkgver}/bk-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${url}/releases/download/beankeeper-cli-v${pkgver}/bk-${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('ca667934c26bb76a9fba1174cfd5f42f3af7a7a349569076eb7af5dfb2378c7a')
-sha256sums_aarch64=('6df8b28c2de3153e1fe3f3751aa373c768f5b6d6287bdf132ba71e690a80c0c4')
+sha256sums_x86_64=('2872bb8ebc93d484b5276fb91a3a19c77ea7f3849d073482a7d640121317ea1d')
+sha256sums_aarch64=('76ba92e784b8cc49384280d6f67d1d0ed7a1bbcf95bb2cf415f52bb068246b95')
 
 package() {
     install -Dm755 "bk-${pkgver}-${CARCH}-unknown-linux-gnu/bk" "${pkgdir}/usr/bin/bk"
