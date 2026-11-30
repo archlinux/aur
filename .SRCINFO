@@ -1,0 +1,19 @@
+pkgbase = python-chromaterm2
+	pkgdesc = Color your Terminal with RegEx! (maintained fork)
+	pkgver = 2.1.0
+	pkgrel = 1
+	url = https://github.com/rgcr/ChromaTerm2
+	arch = any
+	license = MIT
+	makedepends = python-setuptools
+	makedepends = python-build
+	makedepends = python-installer
+	depends = python
+	depends = python-psutil
+	depends = python-pyaml
+	provides = python-chromaterm
+	conflicts = python-chromaterm
+	source = ChromaTerm2-2.1.0.tar.gz::https://github.com/rgcr/ChromaTerm2/archive/refs/tags/v2.1.0.tar.gz
+	sha256sums = 0176576e524678373c746e0c12623a1dfc1370f001334f277cb39ae6087c16ca
+
+pkgname = python-chromaterm2
