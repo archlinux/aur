@@ -1,6 +1,6 @@
 # Maintainer: Polyfrost <contact@atmofrost.org>
 pkgname=oneclient
-pkgver=2.13.1
+pkgver=2.14.0
 pkgrel=1
 pkgdesc="Next-generation open source Minecraft launcher (built from source)"
 arch=('x86_64')
@@ -32,7 +32,7 @@ options=(
   '!debug'
 )
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/oneclient-${pkgver}.tar.gz")
-sha256sums=('c0984a5a725265c27ad6cf3d8fd99ef01b71c1c6b3e46abf77a9ab4e41e0e63b')
+sha256sums=('9ed52e0fb5359012abae8af0ebca175cf547146ac3cfebb8aba2f4852f1437c5')
 
 _srcdir="OneLauncher-oneclient-${pkgver}"
 
@@ -58,10 +58,13 @@ package() {
   ln -s oneclient_app "$pkgdir/usr/bin/oneclient"
 
   install -dm755 "$pkgdir/usr/share/applications"
+  # The entry's file name is the desktop id the window's app id (oneclient_app)
+  # is matched against, so it has to match what the deb/rpm ship; under any
+  # other name KDE finds no entry for the running window and shows no icon
   sed -e 's|{{exec}}|oneclient_app|g' \
       -e 's|{{icon}}|org.polyfrost.OneClient|g' \
       "$appdir/distribution/linux/org.polyfrost.oneclient.template" \
-      > "$pkgdir/usr/share/applications/org.polyfrost.OneClient.desktop"
+      > "$pkgdir/usr/share/applications/oneclient_app.desktop"
 
   install -Dm644 "$appdir/icons/32x32.png"    "$pkgdir/usr/share/icons/hicolor/32x32/apps/org.polyfrost.OneClient.png"
   install -Dm644 "$appdir/icons/128x128.png"  "$pkgdir/usr/share/icons/hicolor/128x128/apps/org.polyfrost.OneClient.png"
