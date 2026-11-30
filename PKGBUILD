@@ -1,10 +1,10 @@
 # Maintainer: vash909 <iu1bot@xzgroup.net>
 
 pkgname=grappa-bin
-pkgver=1.6.7
+pkgver=1.7.0
 pkgrel=1
-_upstream_tag=v1.6.7
-_asset=grappa-1.6.7-1-x86_64.pkg.tar.zst
+_upstream_tag=v1.7.0
+_asset=grappa-1.7.0-1-x86_64.pkg.tar.zst
 pkgdesc='Always-on IRC bouncer with a REST/WebSocket API and bundled cicchetto web client (official binary)'
 arch=('x86_64')
 url='https://github.com/vjt/grappa-irc'
@@ -21,7 +21,7 @@ install=grappa.install
 source=("${pkgname}-${_upstream_tag}-${_asset}::${url}/releases/download/${_upstream_tag}/${_asset}"
         'README.md')
 noextract=("${pkgname}-${_upstream_tag}-${_asset}")
-sha256sums=('505cc35c11297fdf72898981916140f537b14f5fc3af41821aa10814b968e71e'
+sha256sums=('c93089d8664243abff1756f4044effd3bd7f10397509f96fa3d6becc915f73be'
             '1d037e0e576fb87f6b7abe29004060184b874a9e7794dea1e1a32faa2878286c')
 
 package() {
