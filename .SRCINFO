@@ -1,16 +1,14 @@
 pkgbase = eddie-cli
 	pkgdesc = Eddie - VPN tunnel - CLI
-	pkgver = 2.26.2
+	pkgver = 2.27.3
 	pkgrel = 1
 	url = https://eddie.website
 	install = eddie-cli.install
 	arch = x86_64
 	arch = aarch64
-	arch = armv7l
-	license = GPLv3
+	license = GPL-3.0-or-later
 	makedepends = git
 	makedepends = cmake
-	makedepends = patchelf
 	makedepends = dotnet-runtime>=10
 	makedepends = dotnet-sdk>=10
 	depends = curl
@@ -22,8 +20,9 @@ pkgbase = eddie-cli
 	conflicts = airvpn
 	conflicts = airvpn-beta-bin
 	conflicts = airvpn-git
+	conflicts = eddie-cli-git
 	options = !strip
-	source = https://github.com/AirVPN/Eddie/archive/2.26.2.tar.gz
-	sha1sums = 077f820a53469a0737fd2d1dd7c043708398f21f
+	source = https://github.com/AirVPN/Eddie/archive/2.27.3.tar.gz
+	sha256sums = 1d07fa0d05991f227bbb155b20000875b6c038db2ffb919813e20e36464a3cf7
 
 pkgname = eddie-cli

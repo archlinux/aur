@@ -3,20 +3,20 @@
 
 
 pkgname=eddie-cli
-pkgver=2.26.2
+pkgver=2.27.3
 pkgrel=1
 pkgdesc='Eddie - VPN tunnel - CLI'
-arch=('x86_64' 'aarch64' 'armv7l')
+arch=('x86_64' 'aarch64')
 url=https://eddie.website
-license=(GPLv3)
+license=('GPL-3.0-or-later')
 depends=(curl openvpn sudo)
 optdepends=('stunnel: VPN over SSL' 'openssh: VPN over SSH')
-makedepends=(git cmake patchelf 'dotnet-runtime>=10' 'dotnet-sdk>=10')
+makedepends=(git cmake 'dotnet-runtime>=10' 'dotnet-sdk>=10')
 provides=('eddie-cli')
-conflicts=('airvpn' 'airvpn-beta-bin' 'airvpn-git')
+conflicts=('airvpn' 'airvpn-beta-bin' 'airvpn-git' 'eddie-cli-git')
 install=eddie-cli.install
-source=('https://github.com/AirVPN/Eddie/archive/2.26.2.tar.gz')
-sha1sums=('077f820a53469a0737fd2d1dd7c043708398f21f')
+source=('https://github.com/AirVPN/Eddie/archive/2.27.3.tar.gz')
+sha256sums=('1d07fa0d05991f227bbb155b20000875b6c038db2ffb919813e20e36464a3cf7')
 options=('!strip') # Incompatible with net10
 
 LINE="l"
@@ -29,8 +29,6 @@ if [ "$RID" = "linux-x86_64" ]; then
   RID=linux-x64
 elif [ "$RID" = "linux-aarch64" ]; then
   RID=linux-arm64
-elif [ "$RID" = "linux-armv7l" ]; then
-  RID=linux-arm
 fi
 
 build() {  
@@ -64,10 +62,11 @@ build() {
           src/Lib.UI/src/iapp.cpp \
           -std=c++17 \
           -o src/App.UI.Linux/bin/eddie-ui \
-          $(pkg-config --cflags --libs gtk+-3.0 ayatana-appindicator3-0.1 webkit2gtk-4.1)
+          -Wl,--as-needed \
+          $(pkg-config --cflags --libs gtk+-3.0 ayatana-appindicator3-0.1 webkit2gtk-4.1) \
+          -Wl,--enable-new-dtags,-rpath,'$ORIGIN'
 
         strip -S --strip-unneeded src/App.UI.Linux/bin/eddie-ui
-        patchelf --set-rpath '$ORIGIN' src/App.UI.Linux/bin/eddie-ui
         chmod a+x src/App.UI.Linux/bin/eddie-ui
     elif [ "$LINE" = "l" ]; then
 
@@ -94,8 +93,6 @@ build() {
         # mkbundle        
         if [ $ARCH = "x64" ]; then
             MKBUNDLECROSSTARGET="mono-6.8.0-debian-10-x64"
-        elif [ $ARCH = "armv7l" ]; then
-            MKBUNDLECROSSTARGET="mono-6.0.0-raspbian-9-arm"
         elif [ $ARCH = "aarch64" ]; then
             MKBUNDLECROSSTARGET="mono-6.6.0-debian-10-arm64"
         else
@@ -114,8 +111,23 @@ build() {
         sed -i 's/\$mono_libdir\///g' src/App.Forms.Linux/bin/x64/Release/mkbundle.config
 
         cd src/App.Forms.Linux/bin/x64/Release/
-        mkbundle App.Forms.Linux.exe -o eddie-ui --cross ${MKBUNDLECROSSTARGET} --i18n all --config mkbundle.config --library ../../../../../repository/linux_portable/mkbundle/${ARCH}/libMonoPosixHelper.so --library ../../../../../repository/linux_portable/mkbundle/${ARCH}/libgdiplus.so.0 --library /usr/lib/libmono-native.so
-        cd ../../../../..        
+
+        # aarch64: kernels with 16 KB or 64 KB pages refuse the 4 KB aligned offset of the first embedded file;
+        # bundle with a copy of the target whose runtime is padded so that the first file is at 64 KB, then check it.
+        MKBUNDLETARGET=(--cross "${MKBUNDLECROSSTARGET}")
+        if [ $ARCH = "aarch64" ]; then
+            rm -rf "${srcdir}/mkbundle-sdk"
+            bash ../../../../../repository/linux_portable/mkbundle/mkbundle-align.sh sdk "${HOME}/.mono/targets/${MKBUNDLECROSSTARGET}" "${srcdir}/mkbundle-sdk"
+            MKBUNDLETARGET=(--sdk "${srcdir}/mkbundle-sdk")
+        fi
+
+        mkbundle App.Forms.Linux.exe -o eddie-ui "${MKBUNDLETARGET[@]}" --i18n all --config mkbundle.config --library ../../../../../repository/linux_portable/mkbundle/${ARCH}/libMonoPosixHelper.so --library ../../../../../repository/linux_portable/mkbundle/${ARCH}/libgdiplus.so.0 --library /usr/lib/libmono-native.so
+
+        if [ $ARCH = "aarch64" ]; then
+            bash ../../../../../repository/linux_portable/mkbundle/mkbundle-align.sh check eddie-ui
+            rm -rf "${srcdir}/mkbundle-sdk"
+        fi
+        cd ../../../../..
     fi    
   fi
 
