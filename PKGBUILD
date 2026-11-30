@@ -2,7 +2,7 @@
 # Contributor: Chinmay Dalal <exu9qiu7p AT relay DOT firefox DOT com>
 
 pkgname=zuban
-pkgver=0.10.2
+pkgver=0.11.1
 pkgrel=1
 pkgdesc="A Mypy-compatible Python Language Server built in Rust"
 arch=('x86_64')
@@ -14,7 +14,7 @@ source=("git+https://github.com/zubanls/zuban.git#tag=v${pkgver}"
         "git+https://github.com/python/typeshed.git"
         "git+https://github.com/davidhalter/mypy.git"
         "git+https://github.com/typeddjango/django-stubs.git")
-sha256sums=('0edd45047842df0842b98807d20c41367dd45ac6176cc9b59b0f6c71a63c6a5f'
+sha256sums=('4e80d459e03c41b58f321fc36af54265d1c23017094851c3ed67cc10b17f1374'
             'SKIP'
             'SKIP'
             'SKIP')

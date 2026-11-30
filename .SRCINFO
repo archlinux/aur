@@ -1,6 +1,6 @@
 pkgbase = zuban
 	pkgdesc = A Mypy-compatible Python Language Server built in Rust
-	pkgver = 0.10.2
+	pkgver = 0.11.1
 	pkgrel = 1
 	url = https://zubanls.com
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = zuban
 	makedepends = python-installer
 	depends = glibc
 	depends = libgcc
-	source = git+https://github.com/zubanls/zuban.git#tag=v0.10.2
+	source = git+https://github.com/zubanls/zuban.git#tag=v0.11.1
 	source = git+https://github.com/python/typeshed.git
 	source = git+https://github.com/davidhalter/mypy.git
 	source = git+https://github.com/typeddjango/django-stubs.git
-	sha256sums = 0edd45047842df0842b98807d20c41367dd45ac6176cc9b59b0f6c71a63c6a5f
+	sha256sums = 4e80d459e03c41b58f321fc36af54265d1c23017094851c3ed67cc10b17f1374
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
