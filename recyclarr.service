@@ -6,18 +6,20 @@ Description=Recyclarr Daemon
 Wants=network-online.target
 After=network-online.target
 ConditionPathExists=/etc/recyclarr/recyclarr.yml
+StartLimitIntervalSec=1h
+StartLimitBurst=5
 
 [Service]
 Type=oneshot
 User=recyclarr
-Group=recyclarr
+Group=media
 SyslogIdentifier=recyclarr
-Environment=RECYCLARR_CONFIG_DIR=/var/lib/recyclarr
-ExecStart=/usr/bin/recyclarr sync --config /etc/recyclarr/recyclarr.yml
+Environment=RECYCLARR_CONFIG_DIR=/etc/recyclarr
+Environment=RECYCLARR_STATE_DIR=/var/lib/recyclarr
+Environment=RECYCLARR_DATA_DIR=/var/cache/recyclarr
+ExecStart=/usr/bin/recyclarr sync
 Restart=on-failure
 RestartSec=5
-StartLimitIntervalSec=1h
-StartLimitBurst=5
 
 [Install]
 WantedBy=multi-user.target

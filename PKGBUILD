@@ -3,7 +3,7 @@
 
 pkgname=recyclarr-bin
 _pkgname="${pkgname%-bin}"
-pkgver=8.8.1
+pkgver=9.0.0
 pkgrel=1
 pkgdesc='Automatically synchronize recommended settings from the TRaSH guides to your Sonarr/Radarr instances'
 arch=(x86_64 aarch64 armv7h)
@@ -24,7 +24,7 @@ conflicts=(recyclarr)
 backup=('etc/recyclarr/recyclarr.yml')
 options=(!debug !strip)
 source=(
-  "https://github.com/recyclarr/recyclarr/raw/refs/tags/v${pkgver}/LICENSE"
+  "recyclarr.license::https://github.com/recyclarr/recyclarr/raw/refs/tags/v${pkgver}/LICENSE"
   recyclarr.service
   recyclarr.sysusers
   recyclarr.timer
@@ -35,18 +35,19 @@ source_x86_64=("${_pkgname}-${pkgver}.linux-x64.tar.xz::https://github.com/recyc
 source_aarch64=("${_pkgname}-${pkgver}.linux-arm64.tar.xz::https://github.com/recyclarr/recyclarr/releases/download/v${pkgver}/recyclarr-linux-arm64.tar.xz")
 source_armv7h=("${_pkgname}-${pkgver}.linux-arm.tar.xz::https://github.com/recyclarr/recyclarr/releases/download/v${pkgver}/recyclarr-linux-arm.tar.xz")
 sha256sums=('0dde0ee4db0e535bad3b4f20a2a30736c4656f8987f2d5dc70e53fbee4c34c41'
-            '878fa21d90d1f67d8809b90e98363f52fd71b513b11600279f47d6c4f81f88c1'
-            '3d2a1b3690d956a8f195c2cd1b28c28beecda354023e8de78471ca35610fb57d'
+            'f2a68ee8baee4a4363fde5f927eb88917a0e6c04df7c02c886a4a002d77aeca3'
+            '7822b03a6394ab7ebaf964d6e72c582aae4084a5d0a57186f622777df4bfb933'
             'e8a2959e079a6a77c3eefaf77defd69e76944c2a1378257dcaf0286abde002a6'
-            '458b7c0550f3c2e41f63bac197ce55a5699432ee24080f7917b001c0eec2c7ec'
-            'ed7f78e603f778e8a80aeb73d4e4781ff900fed8704d72ea7e2d48205f1cc0eb')
-sha256sums_x86_64=('960fe20cf2dd1c322ca7a6395469dcbefeaa7df08b217caad7686023b840feb9')
-sha256sums_aarch64=('0d39c3f09ed2b244af012ee4d524e3c2dbf1d2e16f8752c0cd46dbc28651968f')
-sha256sums_armv7h=('f708f3a8e26179b714917cfc45b5f38de22956e314207c5096c1fefa43b14811')
+            '5b662aeeee6dc04e4604fc5e4c5c7dfc48d97487ce4eb4c2f02da618c1f95ace'
+            '8ce9c98d785980e930d39ab9bc24131736c42b6cc69eb2217810fd0652f2c0e6')
+sha256sums_x86_64=('e1bd8acb52d68d866ebb4c0dcc0d3c9daea6ecfb648a8b230d166dd4aa0e643e')
+sha256sums_aarch64=('de4169a2d4ea247025bc4b64a7efb9f596e53a8669cafe4e07dacfd705b1423d')
+sha256sums_armv7h=('3d86703bf636828676d632a248668b5d1cc04ba50d20f4787686c944b3eaf4d2')
 
 package() {
-  install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm644 recyclarr.license "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
   install -Dm755 recyclarr "${pkgdir}/usr/bin/recyclarr"
+  install -Dm755 recyclarr-server "${pkgdir}/usr/bin/recyclarr-server"
   install -Dm644 recyclarr.yml "${pkgdir}/etc/recyclarr/recyclarr.yml"
   install -Dm644 recyclarr.service "${pkgdir}/usr/lib/systemd/system/recyclarr.service"
   install -Dm644 recyclarr.timer "${pkgdir}/usr/lib/systemd/system/recyclarr.timer"
