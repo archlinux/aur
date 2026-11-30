@@ -1,0 +1,8 @@
+# Ownership as set by the upstream postinst script
+d /var/lib/CodeMeter           0755 codemeter-backend-classic codemeter-backend-classic
+d /var/lib/CodeMeter/CmAct     0755 codemeter-backend-classic codemeter-backend-classic
+d /var/lib/CodeMeter/CmCloud   0755 codemeter-backend-classic codemeter-backend-classic
+d /var/lib/CodeMeter/NamedUser 0755 codemeter-backend-classic codemeter-backend-classic
+d /var/lib/CodeMeter/WebAdmin  0755 codemeter-webadmin        codemeter-webadmin
+d /var/log/CodeMeter           0775 codemeter-logger          codemeter-logger
+Z /etc/wibu/CodeMeter          -    codemeter-backend-classic codemeter-backend-classic

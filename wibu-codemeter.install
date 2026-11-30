@@ -1,0 +1,21 @@
+_setup() {
+  # The upstream postinst runs this; CmActLicense import fails without it
+  CodeMeterLin -x >/dev/null 2>&1 || true
+}
+
+post_install() {
+  # Pacman hooks run after this script, but the setup needs these
+  systemd-sysusers codemeter.conf
+  systemd-tmpfiles --create wibu-codemeter.conf
+  _setup
+
+  echo "Start the CodeMeter license server with:"
+  echo "  systemctl enable --now codemeter-logger.socket codemeter.service"
+  echo "Optionally, start the web interface on http://localhost:22352 with:"
+  echo "  systemctl enable --now codemeter-webadmin.service"
+}
+
+post_upgrade() {
+  _setup
+  echo "Restart the CodeMeter services to use the new version."
+}
