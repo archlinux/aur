@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=filmcraft
-pkgver=0.20.1
+pkgver=0.21.0
 pkgrel=1
 url="https://getartcraft.com/apps/$pkgname"
 _url="https://github.com/storytold/$pkgname"
@@ -15,7 +15,7 @@ depends=(alsa-lib
 makedepends=(cargo)
 _archive="$pkgname-$pkgver"
 source=("$_url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('1f442d91aa31858ddd4dec9817a466e76c6dafb47f3e402f0f8b6be467c53fe4')
+sha256sums=('50a3fc695259b3e2d301a239dcdee72d010826ef8f9b650a69fa0c3fade97faa')
 
 _srcenv() {
 	cd "$_archive"
