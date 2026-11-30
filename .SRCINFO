@@ -1,6 +1,6 @@
 pkgbase = sdrtop-bin
 	pkgdesc = Terminal monitor for SDR hardware
-	pkgver = 0.8.1
+	pkgver = 0.8.2
 	pkgrel = 1
 	url = https://github.com/musithang/sdrtop
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = sdrtop-bin
 	optdepends = soapysdrplay3-git: SoapySDR support (SDRPlay plugin)
 	provides = sdrtop
 	conflicts = sdrtop
-	source_x86_64 = https://github.com/musithang/sdrtop/releases/download/v0.8.1/sdrtop-0.8.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = ab345a250f23790cc8cbd2c9e8fe08e9011ad623e7488399d042e773166045cc
+	source_x86_64 = https://github.com/musithang/sdrtop/releases/download/v0.8.2/sdrtop-0.8.2-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = ece8151068dfc7121093cf4468b250f34c1076296eb6db2820f319d1d66edf9f
 
 pkgname = sdrtop-bin
