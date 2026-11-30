@@ -1,6 +1,6 @@
 pkgbase = caishen
 	pkgdesc = Local-first, always-encrypted household financial ledger
-	pkgver = 1.4.1
+	pkgver = 1.4.2
 	pkgrel = 1
 	url = https://github.com/visorcraft/CaiShen
 	arch = x86_64
@@ -30,8 +30,8 @@ pkgbase = caishen
 	conflicts = caishen-bin
 	conflicts = caishen-git
 	options = !lto
-	source = caishen::git+https://github.com/visorcraft/CaiShen#tag=v1.4.1?signed
+	source = caishen::git+https://github.com/visorcraft/CaiShen#tag=v1.4.2?signed
 	validpgpkeys = 198BC500E85FE8B2C24227B90526453161165CE5
-	sha256sums = e94aad823a25e7717815735d8c04ae9103ee00c38faf3f6f53f2ae9690257665
+	sha256sums = cab8bedb23220d9b58723ab34e02e4ebdb70b0d4db17e24ffb8cf97536f32bb9
 
 pkgname = caishen
