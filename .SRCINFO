@@ -1,6 +1,6 @@
 pkgbase = regina-core-bin
 	pkgdesc = Regina persistent terminal daemon and CLI (herdr-core / rgn, hc kept as an alias, prebuilt binary)
-	pkgver = 0.1.28
+	pkgver = 0.1.29
 	pkgrel = 1
 	url = https://github.com/patcito/regina
 	arch = x86_64
@@ -9,10 +9,10 @@ pkgbase = regina-core-bin
 	provides = herdr-core
 	conflicts = regina-core
 	conflicts = herdr-core
-	noextract = regina-core-0.1.28-1-x86_64.pkg.tar.zst
+	noextract = regina-core-0.1.29-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = https://github.com/patcito/regina/releases/download/v0.1.28/regina-core-0.1.28-1-x86_64.pkg.tar.zst
-	sha256sums = 82b2e63d3171289cedea7f71e03eb569a70a29d01b46fbdf9ace7340b9a899c1
+	source = https://github.com/patcito/regina/releases/download/v0.1.29/regina-core-0.1.29-1-x86_64.pkg.tar.zst
+	sha256sums = a3257c886cd0106172948994761a78b6492474178fbbd85a400db3aac746f130
 
 pkgname = regina-core-bin
