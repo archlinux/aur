@@ -2,7 +2,7 @@
 pkgname=inkstone-git
 _pkgname=Inkstone
 _zhsname='砚'
-pkgver=0.17.2.r0.g5090c93
+pkgver=0.18.0.r0.ge425a75
 _electronversion=45
 _nodeversion=24
 pkgrel=1
@@ -14,8 +14,8 @@ conflicts=("${pkgname%-git}")
 provides=("${pkgname%-git}=${pkgver%.r*}")
 depends=(
 	"electron${_electronversion}"
-    'nodejs'
-    'python'
+	'nodejs'
+	'python'
 )
 makedepends=(
 	'npm'
@@ -23,6 +23,7 @@ makedepends=(
 	'nvm'
 	'gendesk'
 	'jq'
+	'imagemagick'
 )
 source=(
 	"${pkgname//-/.}::git+${url}.git"
@@ -30,8 +31,8 @@ source=(
 	"${pkgname%-git}.sh"
 )
 sha256sums=('SKIP'
-            'b2190e52307557102005cf35ba6fdc921487428224761ecbc554d4dd91764c2b'
-            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+			'4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
+			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_project_dir() {
 	local d
 	while IFS= read -r d; do
@@ -89,6 +90,17 @@ _delete_other_arch_files() {
 		-prune -exec rm -rf {} +
 	rm -rf "$(_get_app_dir)/resources/default_app.asar"
 }
+_generate_icons() {
+	local _src="$(_get_project_dir)/build/icon.png" _s _max _last=0 _sizes=()
+	_max=$(magick identify -format '%[fx:min(w,h)]' "${_src}") || return 1
+	for (( _s=16; _s<=_max; _s*=2 )); do
+		_sizes+=("$_s"); _last=$_s; (( _s<=64 && _s*3/2<=_max )) && { _sizes+=("$((_s*3/2))"); _last=$((_s*3/2)); }
+	done
+	(( _max > _last )) && _sizes+=("$_max")
+	for _s in "${_sizes[@]}"; do
+		install -d "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps"; magick "${_src}" -background none -filter Lanczos -resize "${_s}x${_s}^" -gravity center -extent "${_s}x${_s}" -strip -define png:compression-level=9 "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/${pkgname%-git}.png"
+	done
+}
 prepare() {
 	cd "$(_get_project_dir)"
 	_get_electron_version
@@ -102,15 +114,15 @@ prepare() {
 		--categories="Development" \
 		--name="${_pkgname}" \
 		--exec="${pkgname%-git} %U" \
-        --custom=Name[zh]="${_zhsname}"
+		--custom=Name[zh]="${_zhsname}"
 	_ensure_local_nvm
 	_set_electron_build_env
 	_set_npm_build_env
 	jq --arg ver "${SYSTEM_ELECTRON_VERSION}" '.devDependencies.electron = $ver' package.json > package.json.tmp && mv package.json.tmp package.json
 	export NODE_ENV=development
 	npm install
-    npm install -g "@earendil-works/pi-coding-agent"
-    npm add -D node-pty
+	npm install -g "@earendil-works/pi-coding-agent"
+	npm add -D node-pty
 }
 build() {
 	cd "$(_get_project_dir)"
@@ -118,7 +130,7 @@ build() {
 	_set_electron_build_env
 	_set_npm_build_env
 	export NODE_ENV=production
-    npm run vendor:pi
+	npm run vendor:pi
 	npm run build
 	npm exec -c "electron-builder --linux dir -c.electronDist=${ELECTRON_DIST} --config electron-builder.yml"
 	_delete_other_arch_files
@@ -127,7 +139,7 @@ package() {
 	install -Dm755 "${srcdir}/${pkgname%-git}.sh" "${pkgdir}/usr/bin/${pkgname%-git}"
 	install -Dm644 "${srcdir}/${pkgname%-git}.js" -t "${pkgdir}/usr/lib/${pkgname%-git}"
 	cp -a "$(_get_app_dir)/resources/." "${pkgdir}/usr/lib/${pkgname%-git}/"
-	install -Dm644 "$(_get_project_dir)/build/icon.png" "${pkgdir}/usr/share/icons/hicolor/512x512/apps/${pkgname%-git}.png"
+	_generate_icons
 	install -Dm644 "$(_get_project_dir)/${pkgname%-git}.desktop" -t "${pkgdir}/usr/share/applications"
 	install -Dm644 "$(_get_project_dir)/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }

@@ -1,6 +1,6 @@
 pkgbase = inkstone-git
 	pkgdesc = A lightweight desktop client for pi, with MCP and project workspaces.
-	pkgver = 0.17.2.r0.g5090c93
+	pkgver = 0.18.0.r0.ge425a75
 	pkgrel = 1
 	url = https://github.com/Yu-DaTouX/Inkstone
 	arch = any
@@ -10,16 +10,17 @@ pkgbase = inkstone-git
 	makedepends = nvm
 	makedepends = gendesk
 	makedepends = jq
+	makedepends = imagemagick
 	depends = electron45
 	depends = nodejs
 	depends = python
-	provides = inkstone=0.17.2
+	provides = inkstone=0.18.0
 	conflicts = inkstone
 	source = inkstone.git::git+https://github.com/Yu-DaTouX/Inkstone.git
 	source = inkstone.js
 	source = inkstone.sh
 	sha256sums = SKIP
-	sha256sums = b2190e52307557102005cf35ba6fdc921487428224761ecbc554d4dd91764c2b
+	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = inkstone-git
