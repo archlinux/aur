@@ -26,9 +26,9 @@ pkgbase = uu-remote-linux-private-bin
 	optdepends = wl-clipboard: Wayland 剪贴板同步
 	provides = uu-remote-linux=0.2.71
 	conflicts = uu-remote-linux
-	source_x86_64 = https://cdn.gh-proxy.org/https://github.com/VallierDev/uu-remote-linux/releases/download/v0.2.71/uu-remote-linux-v0.2.71-x86_64-linux.tar.gz
+	source_x86_64 = https://ghfast.top/https://github.com/VallierDev/uu-remote-linux/releases/download/v0.2.71/uu-remote-linux-v0.2.71-x86_64-linux.tar.gz
 	sha256sums_x86_64 = d0902b6dea301149259de73740a04f2aaed5566589415adbece77b3a99c5f4fd
-	source_aarch64 = https://cdn.gh-proxy.org/https://github.com/VallierDev/uu-remote-linux/releases/download/v0.2.71/uu-remote-linux-v0.2.71-aarch64-linux.tar.gz
+	source_aarch64 = https://ghfast.top/https://github.com/VallierDev/uu-remote-linux/releases/download/v0.2.71/uu-remote-linux-v0.2.71-aarch64-linux.tar.gz
 	sha256sums_aarch64 = 3ac1d9c472dbfe9497e5bdf6d03ed9d26b64581d5236464ae887d3e1703ff078
 
 pkgname = uu-remote-linux-private-bin
