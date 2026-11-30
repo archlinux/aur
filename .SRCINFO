@@ -1,6 +1,6 @@
 pkgbase = lagrange
 	pkgdesc = Beautiful Gemini Client
-	pkgver = 2.0.4
+	pkgver = 2.0.5
 	pkgrel = 1
 	url = https://git.skyjake.fi/skyjake/lagrange
 	install = lagrange.install
@@ -23,8 +23,8 @@ pkgbase = lagrange
 	depends = zlib
 	optdepends = libwebp: Webp decode support
 	optdepends = libjxl: JPEG XL image decoding
-	source = https://git.skyjake.fi/skyjake/lagrange/releases/download/v2.0.4/lagrange-2.0.4.tar.gz
-	sha256sums = c45e80c13cf327570f67ae2ea94e91fd24483c7b447cf31b473b3fbb3394513b
+	source = https://git.skyjake.fi/skyjake/lagrange/releases/download/v2.0.5/lagrange-2.0.5.tar.gz
+	sha256sums = 3673d8fb042eb69021458877a96b41182ba834f634abea3e99019943fc6dac31
 
 pkgname = lagrange
 	depends = hicolor-icon-theme
