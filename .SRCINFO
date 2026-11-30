@@ -1,6 +1,6 @@
 pkgbase = sysforge-git
 	pkgdesc = AUR helper that builds and tracks packages tuned to your CPU with PGO, BOLT and LTO (git)
-	pkgver = 4.0.0.r0.g0000000
+	pkgver = 4.0.1.r0.g0000000
 	pkgrel = 1
 	url = https://github.com/KeithRaghubar/sysforge
 	install = sysforge.install
