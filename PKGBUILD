@@ -5,7 +5,7 @@
 
 pkgname=ditrigon
 pkgver=1.6.0
-pkgrel=2
+pkgrel=3
 pkgdesc='A popular and easy to use graphical IRC (chat) client'
 arch=('x86_64')
 url='https://github.com/bluewww/ditrigon'
@@ -25,6 +25,7 @@ options=(!debug)
 prepare() {
 	cd $srcdir/ditrigon
 	sed -i s/1.5.3/$pkgver/ meson.build
+	sed -i '/ERR_remove_state (0);/d' src/common/ssl.c
 }
 build() {
   cd "$srcdir/ditrigon"

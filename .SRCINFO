@@ -1,7 +1,7 @@
 pkgbase = ditrigon
 	pkgdesc = A popular and easy to use graphical IRC (chat) client
 	pkgver = 1.6.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/bluewww/ditrigon
 	arch = x86_64
 	license = GPL-2.0-or-later
