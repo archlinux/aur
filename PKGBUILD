@@ -1,6 +1,6 @@
 # Maintainer: Byeonghoon Yoo <bh322yoo@gmail.com>
 pkgname=posthog-cli-bin
-pkgver=0.20.1
+pkgver=0.20.2
 pkgrel=1
 pkgdesc="PostHog CLI tool for feature flags, experiments, and analytics"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ _base_url="${url}/releases/download/posthog-cli/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_base_url}/posthog-cli-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_base_url}/posthog-cli-aarch64-unknown-linux-gnu.tar.gz")
 
-sha256sums_x86_64=('42de1b77431fefc10653aada1f5a8023839090cd62d043b7746b273d2b75ca9d')
-sha256sums_aarch64=('e4eb32f64deef2c7251a572ca3c3dae455a4d652305ab669df3bdc0ea2775338')
+sha256sums_x86_64=('850f28c97701191530ab3874ff561dc00199810045d68388bfa83128ee764461')
+sha256sums_aarch64=('17c625e0b1dca269ed252899feaaceaac1971548bdc8b20ab001bc32e8d0c998')
 
 package() {
     install -Dm755 "posthog-cli-${CARCH}-unknown-linux-gnu/posthog-cli" \
