@@ -4,7 +4,7 @@ _gitname="GoZen"
 _godot_version="4.7.2-stable"
 
 pkgname=gozen
-pkgver=0.21
+pkgver=1.0
 pkgrel=1 # Increment this if you change the PKGBUILD but not pkgver.
 pkgdesc="A minimalistic video editor"
 arch=('x86_64')
@@ -31,8 +31,7 @@ optdepends=(
     'x265: for H.265/HEVC encoding support via FFmpeg'
 )
 source=(
-	# NOTE: Change -beta once going into full release
-	"git+https://github.com/VoylinsGamedevJourney/GoZen.git#tag=v${pkgver}-beta"
+	"git+https://github.com/VoylinsGamedevJourney/GoZen.git#tag=v${pkgver}"
     "godot-editor-${_godot_version}.zip::https://github.com/godotengine/godot-builds/releases/download/${_godot_version}/Godot_v${_godot_version}_linux.x86_64.zip"
     "godot-templates-${_godot_version}.tpz::https://github.com/godotengine/godot-builds/releases/download/${_godot_version}/Godot_v${_godot_version}_export_templates.tpz"
 )
