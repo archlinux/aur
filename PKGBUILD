@@ -4,8 +4,8 @@
 _android_arch=aarch64
 
 pkgname=android-${_android_arch}-libgcrypt
-pkgver=1.11.2
-pkgrel=2
+pkgver=1.12.4
+pkgrel=1
 arch=('any')
 pkgdesc="General purpose cryptographic library based on the code from GnuPG (Android ${_android_arch})"
 url="https://www.gnupg.org"
@@ -15,7 +15,7 @@ makedepends=("android-configure")
 options=(!strip !buildflags staticlibs !emptydirs)
 # https://www.gnupg.org/download/integrity_check.html
 source=("https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-${pkgver}.tar.bz2")
-md5sums=('84ce2ad07794b987fe6341b63cf5f537')
+md5sums=('93dbb26a9caaeb0cdae4a6dcd8c04300')
 
 prepare() {
     cd "$srcdir/libgcrypt-${pkgver}"

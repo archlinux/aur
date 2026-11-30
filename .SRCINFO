@@ -1,7 +1,7 @@
 pkgbase = android-aarch64-libgcrypt
 	pkgdesc = General purpose cryptographic library based on the code from GnuPG (Android aarch64)
-	pkgver = 1.11.2
-	pkgrel = 2
+	pkgver = 1.12.4
+	pkgrel = 1
 	url = https://www.gnupg.org
 	arch = any
 	license = LGPL
@@ -11,7 +11,7 @@ pkgbase = android-aarch64-libgcrypt
 	options = !buildflags
 	options = staticlibs
 	options = !emptydirs
-	source = https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.11.2.tar.bz2
-	md5sums = 84ce2ad07794b987fe6341b63cf5f537
+	source = https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.12.4.tar.bz2
+	md5sums = 93dbb26a9caaeb0cdae4a6dcd8c04300
 
 pkgname = android-aarch64-libgcrypt
