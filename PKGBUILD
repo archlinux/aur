@@ -1,7 +1,7 @@
 # Maintainer: Oystein Sture <oysstu@gmail.com>
 # Contributor: 
 pkgname=python-gpflow
-pkgver=2.11.2
+pkgver=2.11.3
 pkgrel=1
 pkgdesc="Gaussian process methods in tensorflow"
 url="https://github.com/GPflow/GPflow"
@@ -12,7 +12,7 @@ checkdepends=('python-pytest')
 optdepends=('python-matplotlib: Image to tensorboard extra utility')
 makedepends=('python-setuptools' 'findutils' 'python-build' 'python-installer' 'python-wheel')
 source=("https://github.com/GPflow/GPflow/archive/v${pkgver}.tar.gz")
-sha256sums=('cebd8a23d793c3c30868a4cabb46a20e3367806b541c10dc3449a66ed76f7a76')
+sha256sums=('5c70c4d87ec4bd4806c2a37bec9bd6430cab12d6d204c4c2c1cc2b13432891e2')
 
 prepare() {
     # Do not install tests into site-packages root

@@ -1,6 +1,6 @@
 pkgbase = python-gpflow
 	pkgdesc = Gaussian process methods in tensorflow
-	pkgver = 2.11.2
+	pkgver = 2.11.3
 	pkgrel = 1
 	url = https://github.com/GPflow/GPflow
 	arch = any
@@ -23,7 +23,7 @@ pkgbase = python-gpflow
 	depends = python-lark-parser
 	depends = python-check-shapes
 	optdepends = python-matplotlib: Image to tensorboard extra utility
-	source = https://github.com/GPflow/GPflow/archive/v2.11.2.tar.gz
-	sha256sums = cebd8a23d793c3c30868a4cabb46a20e3367806b541c10dc3449a66ed76f7a76
+	source = https://github.com/GPflow/GPflow/archive/v2.11.3.tar.gz
+	sha256sums = 5c70c4d87ec4bd4806c2a37bec9bd6430cab12d6d204c4c2c1cc2b13432891e2
 
 pkgname = python-gpflow
