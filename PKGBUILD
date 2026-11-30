@@ -1,4 +1,4 @@
-# Maintainer: Robin Candau <antiz@archlinux.org>
+# Contributor: Robin Candau <antiz@archlinux.org>
 # Contributor: Jared Meeker <jared[at]meekers[dot]org>
 # Contributor: Dimitris Kiziridis <ragouel[at]outlook[dot]com>
 
