@@ -1,8 +1,8 @@
 ## Maintainer: AudioLinux  <audiolinux AT fastmail DOT fm>
 
 pkgname=hqplayer-network-audio-daemon
-_debpkgver=6.1.4-71
-pkgver=6.1.4
+_debpkgver=6.2.0-73
+pkgver=6.2.0
 pkgrel=1
 pkgdesc="Signalyst Network Audio Daemon"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ source=('networkaudio.service')
 source_aarch64=("https://www.signalyst.com/bins/naa/linux/trixie/networkaudiod_"$_debpkgver"_arm64.deb")
 source_x86_64=("https://www.signalyst.com/bins/naa/linux/trixie/networkaudiod_"$_debpkgver"_amd64.deb")
 sha256sums=('75d45b226dcbb78dfb61e941ee5ef2a8f0d88efbf414d2618b42520fe3cb129e')
-sha256sums_x86_64=('96bf8525cd61efdcc734213a1e5e1a03afa8807b3c39172bed5fdf19368d5139')
-sha256sums_aarch64=('461f00ba3b5613961fa9e189a5b1df702f35b59cfcdd97cc66554ae7da21628c')
+sha256sums_x86_64=('43e7d865c4579355eac190bbc29ca59b7cef1f07a9004a2f4a88ad2d66005cc0')
+sha256sums_aarch64=('f7f9285bcbc417a99379922f569506827bab8622768f25bee11d3de0484ae39e')
 
 package() {
  bsdtar xf data.tar.xz -C "$srcdir"
