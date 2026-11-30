@@ -2,21 +2,22 @@
 
 pkgname=mailcraft-bin
 _pkgname=mailcraft
-pkgver=0.15.0
+pkgver=0.16.0
 pkgrel=1
 pkgdesc='Open-source native mail, calendar, contacts and tasks app, Outlook alternative (binary release)'
 arch=('x86_64' 'aarch64')
-url='https://github.com/UCS-Care-Group/mailcraft'
+url='https://github.com/UCSLabs/mailcraft'
 # The upstream binaries are Rust programs: every crate is linked
 # statically. Inventory: the crates whose source paths the binaries
 # embed, with their crates.io licenses, completed from Cargo.lock for
 # the crates that leave no path (Linux targets, non-dev dependencies),
-# and the fonts compiled into mailcraft (mailcraft-cli has none). A
-# crate that offers MIT or Apache-2.0 adds nothing; only the other
-# terms are listed. Left out: webpki-root-certs (CDLA-Permissive-2.0,
-# browser and Android builds only), clipboard-win and error-code
-# (BSL-1.0, Windows only), colored (MPL-2.0, test tooling only), the
-# uniffi crates (MPL-2.0, mobile app only).
+# the fonts compiled into mailcraft (mailcraft-cli has none), the
+# spelling dictionary compiled into both, and the logo of mailcraft's
+# About box. A crate that offers MIT or Apache-2.0 adds nothing; only
+# the other terms are listed. Left out: webpki-root-certs
+# (CDLA-Permissive-2.0, browser and Android builds only), clipboard-win
+# and error-code (BSL-1.0, Windows only), colored (MPL-2.0, test
+# tooling only), the uniffi crates (MPL-2.0, mobile app only).
 license=(
   # MailCraft
   'MIT OR Apache-2.0'
@@ -44,6 +45,14 @@ license=(
   'Ubuntu-font-1.0'
   # Hack (egui): MIT, with the glyphs of Bitstream Vera Sans Mono
   'Bitstream-Vera'
+  # US English dictionary (crates/spell): the SCOWL word list, under
+  # Kevin Atkinson's notice (close to HPND-sell-variant, outside its
+  # matching guidelines), and the affix file from Geoff Kuenning's Ispell
+  'LicenseRef-SCOWL'
+  'BSD-Mark-Modifications'
+  # UCS Labs monogram (About box): trademark, all rights reserved, not
+  # covered by MailCraft's own terms (TRADEMARKS.md)
+  'LicenseRef-UCS-Labs-trademarks'
 )
 # The binaries link only glibc and libgcc_s (ELF NEEDED). Windowing,
 # GPU and D-Bus libraries are dlopen'd, which namcap cannot see: this
@@ -69,9 +78,18 @@ depends=(
 # from the shared MIME database (glib2 does not depend on it). kde-open
 # is tried only where gio is missing, which kde-cli-tools rules out
 # (qt6-base needs glib2). xdg-open only shows the data folder.
+# The scripts the bundled fonts lack come from system fonts that
+# MailCraft looks up by file name, without fontconfig (FALLBACK_FACES
+# in crates/ui-egui/src/theme.rs): any other CJK font is not seen.
+# noto-fonts and noto-fonts-cjk ship the first names of its lists;
+# adobe-source-han-sans-otc-fonts ships SourceHanSans.ttc, not among
+# them. DejaVu Sans, the last resort, has Hebrew, Georgian and Arabic,
+# but neither CJK, Thai nor Devanagari.
 optdepends=(
   'glib2: open attachments with gio'
   'gnupg: OpenPGP keys kept in GnuPG'
+  'noto-fonts: Hebrew and Georgian interface, Arabic, Thai and Devanagari text'
+  'noto-fonts-cjk: Japanese interface, Chinese, Japanese and Korean text'
   'opensc: S/MIME keys on smart cards and USB tokens (PKCS#11)'
   'org.freedesktop.secrets: remember sign-ins between sessions (e.g. gnome-keyring)'
   'pdfcraft: preview PDF attachments (off by default)'
@@ -85,26 +103,26 @@ provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname")
 # Keep the upstream binaries as released (already stripped, no debug info)
 options=('!strip' '!debug')
-_raw="https://raw.githubusercontent.com/UCS-Care-Group/$_pkgname/v$pkgver"
+_raw="https://raw.githubusercontent.com/UCSLabs/$_pkgname/v$pkgver"
 # egui's font crate as pinned by Cargo.lock at v$pkgver: only used for
 # the license texts of the fonts it compiles into mailcraft.
 _epaint_fonts=0.37.0
 source=(
-  "$_pkgname-$pkgver-NOTICE::$_raw/NOTICE"
   "$_pkgname-$pkgver-OFL-Inter.txt::$_raw/assets/fonts/OFL-Inter.txt"
   "$_pkgname-$pkgver-OFL-SourceSans3.txt::$_raw/assets/fonts/OFL-SourceSans3.txt"
   "$_pkgname-$pkgver-OFL-JetBrainsMono.txt::$_raw/assets/fonts/OFL-JetBrainsMono.txt"
+  "$_pkgname-$pkgver-TRADEMARKS.md::$_raw/TRADEMARKS.md"
   "epaint_default_fonts-$_epaint_fonts.tar.gz::https://static.crates.io/crates/epaint_default_fonts/epaint_default_fonts-$_epaint_fonts.crate"
 )
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-aarch64.tar.gz")
-sha256sums=('24cae84af9daaafda42a085ebdbbfcd33e14b713b6449e312a018e32c2d3e07a'
-            '262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a'
+sha256sums=('262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a'
             '56af9b9c6715597e458284a474dc118a50a4150e9d547c70f7b4a33c3e6a9328'
             'a76abf002c49097d146e86740a3105a5d00450b1592e820a1109a8c5680cd697'
+            '6221ea8a1eaaed962e5d57657b8a409d5d6d4dc7d4ec565b36af5154ac23a5ea'
             'cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19')
-sha256sums_x86_64=('d9f9321d6dfe636fb7ad0758517311a416e8906d370d4fbbdefb0cd268fd5081')
-sha256sums_aarch64=('1b0bf8d9aef8e92460b83e46e5dbd39ff8aedb4d18a2ccd583f0bd99e6079413')
+sha256sums_x86_64=('7b2b686ee9277773af6006b86f31cec7370cb93315b080ebf677f4f346fd1695')
+sha256sums_aarch64=('0b78405a5f66a0d25f26cffe0ad046b570db9579978e5bd5c3090ecb7fd4c980')
 
 package() {
   cd "$_pkgname-$pkgver-linux-$CARCH"
@@ -115,13 +133,17 @@ package() {
   cp -r bin share "$pkgdir/usr/"
 
   # Licenses that are not plain common texts (copyright notices, font
-  # licenses). The Apache-2.0 text comes with the licenses package.
-  local _lic="$pkgdir/usr/share/licenses/$pkgname"
-  install -Dm644 "share/doc/$_pkgname/LICENSE-MIT" "$_lic/LICENSE-MIT"
+  # licenses, the dictionary's README with the SCOWL and Ispell terms,
+  # the trademark notice). The Apache-2.0 text comes with the licenses
+  # package.
+  local _lic="$pkgdir/usr/share/licenses/$pkgname" _file
+  for _file in LICENSE-MIT NOTICE LICENSE-en_US-dictionary.txt; do
+    install -Dm644 "share/doc/$_pkgname/$_file" "$_lic/$_file"
+  done
 
   cd "$srcdir"
-  local _file
-  for _file in NOTICE OFL-Inter.txt OFL-SourceSans3.txt OFL-JetBrainsMono.txt; do
+  for _file in OFL-Inter.txt OFL-SourceSans3.txt OFL-JetBrainsMono.txt \
+    TRADEMARKS.md; do
     install -Dm644 "$_pkgname-$pkgver-$_file" "$_lic/$_file"
   done
   # egui's fonts: the Noto Emoji copyright line is in NOTICE
