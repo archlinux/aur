@@ -2,7 +2,7 @@
 # Contributor: Nogweii <packages@nogweii.net>
 
 pkgname=poptracker
-pkgver=0.35.4
+pkgver=0.36.0
 pkgrel=1
 pkgdesc='universal, scriptable randomizer tracking solution that is open source, runs everywhere and supports auto-tracking.'
 arch=(x86_64)
@@ -10,24 +10,28 @@ arch=(x86_64)
 url="https://github.com/black-sliver/poptracker"
 license=(GPL-3.0-only)
 depends=(sdl2 sdl2_image sdl2_ttf openssl)
-makedepends=(git)
-source=("git+${url}.git#tag=v${pkgver}" poptracker.desktop)
-sha256sums=('b03e6e4cdc324ea4f3775fcee8d6bf7ca1de82e9a669061d5927e2c96ba13aff'
-            '6d84910cabcadf7c14bc74fc4c1fc6e3402ee8bbcce07d6e7b4609ea456fd8e7')
+makedepends=(git meson)
+source=("git+${url}.git#tag=v${pkgver}"
+	poptracker.desktop
+        openssl4-fix.patch)
+sha256sums=('bc9a42cd81d15c2d0799cf4a5b0d74b8edc76e70b3fb8311646c852a0e17b18f'
+            '6d84910cabcadf7c14bc74fc4c1fc6e3402ee8bbcce07d6e7b4609ea456fd8e7'
+            'ce873a5b5490ef728b58c27f157399e245a5d34f9207c03648d63e7c13dab475')
 
 prepare() {
     cd "$pkgname"
     git submodule update --init --recursive
+    patch -Np1 -i "${srcdir}/openssl4-fix.patch"
 }
 
 build() {
     cd "$pkgname"
-    make native CONF=RELEASE
+    meson setup build && meson compile -C build
 }
 
 package() {
     cd "$pkgname"
-    install -Dm755 -t "$pkgdir/usr/share/$pkgname" "build/linux-x86_64/$pkgname"
+    install -Dm755 -t "$pkgdir/usr/share/$pkgname" "build/$pkgname"
     mkdir -p "$pkgdir/usr/bin"
     cat << EOF > "$pkgdir/usr/bin/$pkgname"
 #!/bin/sh
