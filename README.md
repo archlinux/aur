@@ -126,26 +126,32 @@ azur-promilia --fix-x     # 重启 Xwayland，清空连接（会断开本会话�
 
 ## 可选：反虚化补丁（仅国服）
 
-移除角色在大世界中的虚化效果。补丁来自
-[azurpromilia-switcher](https://github.com/username-1234567/azurpromilia-switcher)（MIT），
-替换 `.res/default_package/BundleFiles/rjmh704fkrsjimysndpsg.r`，只改相机预制体的 51 个组件，
-文件大小不变、CRC 已配平。
+移除角色在大世界中的虚化效果，替换
+`.res/default_package/BundleFiles/rjmh704fkrsjimysndpsg.r`。
 
 > ⚠️ **风险**：替换客户端资源包属于修改客户端文件，违反游戏用户协议，**可能导致封号**。
-> 这是可选功能，默认不启用，是否使用由你自行决定。
+> 默认不启用，是否使用由你自行决定。
 
-### 打包方式
+### 补丁文件不随包分发
 
-补丁资源**随包分发**（构建时从上游仓库拉取），但**默认不应用**——
-不执行下面的命令，游戏资源和原版完全一致。
+补丁本体是修改过的游戏资源，既受版权约束，又与客户端版本强绑定，所以 AUR 包里不带。
+需要自己准备两个文件：
+
+| 文件 | 作用 |
+|---|---|
+| `patch.json` | 记录原始 / 修改后的 md5 |
+| `rjmh704fkrsjimysndpsg.r` | 修改后的资源包 |
+
+放到 `~/.local/share/azur-promilia/nofade/`，或设 `AZUR_NOFADE_DIR` 指到已有目录。
+缺文件时 `--nofade` 会提示，状态里显示「未就绪」，不影响正常启动。
 
 ### 使用
 
 ```bash
-azur-promilia --nofade status            # 当前是原始/已应用/版本不匹配
+azur-promilia --nofade status            # 原始 / 已应用 / 版本不匹配
 azur-promilia --nofade install --accept-risk
 azur-promilia --nofade restore           # 从备份还原
 ```
 
-安装前会校验当前资源的 md5 与补丁期望值是否一致——**游戏更新后补丁会自动拒绝安装**，
+安装前校验当前资源 md5 与补丁期望值是否一致——**游戏更新后补丁会自动拒绝安装**，
 不会把不匹配的资源硬塞进去。原文件备份在 `AzurPromilia_Game/.nofade-backup/`。

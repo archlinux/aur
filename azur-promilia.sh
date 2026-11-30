@@ -403,7 +403,7 @@ usage() {
   --restore       把游戏目录里的官方 SDK 还原（桥接异常退出后使用）
   --fix-x         重启 Xwayland，清理泄漏的 X11 连接（启动「秒退」时用）
   --nofade        反虚化补丁：status | install --accept-risk | restore
-                  （仅国服；需要构建时用 NOFADE=1，默认不含补丁）
+                  （仅国服；补丁文件需自备，不随包分发）
 
 首次使用顺序：
   azur-promilia --install      # 装官方启动器
@@ -418,6 +418,7 @@ usage() {
   AZUR_INSTALLER_DIR 额外的安装包搜索目录
   AZUR_OFFICIAL_URL 官方下载页（默认国服官网）
   AZUR_NO_OPEN      设 1 时 --install 不自动打开浏览器
+  AZUR_NOFADE_DIR   反虚化补丁目录（默认 ~/.local/share/azur-promilia/nofade）
   AZUR_DXVK_HUD     DXVK 覆盖层（默认关闭；如 fps,frametimes,version,gpuload）
   AZUR_MANGOHUD     设 1 用 MangoHud 替代 DXVK HUD
   AZUR_X11_MAX_CLIENTS   预检阈值（默认 240）
@@ -426,8 +427,17 @@ EOF
 }
 
 
-# ── 可选：反虚化补丁（仅国服；构建时 NOFADE=1 才会装进包里）────────────
-NOFADE_DIR="${AZUR_NOFADE_DIR:-/usr/share/azur-promilia/nofade}"
+# ── 可选：反虚化补丁（仅国服）────────────────────────────────────────
+# 补丁本体是修改过的游戏资源，不随包分发，由用户自备：
+#   ~/.local/share/azur-promilia/nofade/  （或 AZUR_NOFADE_DIR 指定）
+if [ -n "${AZUR_NOFADE_DIR:-}" ]; then
+    NOFADE_DIR="$AZUR_NOFADE_DIR"
+else
+    NOFADE_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/azur-promilia/nofade"
+    if [ ! -f "$NOFADE_DIR/patch.json" ] && [ -f /usr/share/azur-promilia/nofade/patch.json ]; then
+        NOFADE_DIR=/usr/share/azur-promilia/nofade
+    fi
+fi
 NOFADE_REL=".res/default_package/BundleFiles/rjmh704fkrsjimysndpsg.r"
 
 nofade_target() { printf '%s\n' "$GAME_DIR/AzurPromilia_Data/$NOFADE_REL"; }
@@ -445,9 +455,13 @@ PYEOF
 nofade_cmd() {
     local sub="${1:-status}" tgt orig patched cur bk
     if [ ! -f "$NOFADE_DIR/patch.json" ]; then
-        cat >&2 <<'EOF'
-此包构建时没有启用反虚化补丁。
-需要的话，重新构建时加环境变量：NOFADE=1 makepkg -si
+        cat >&2 <<EOF
+反虚化补丁文件不在本机：$NOFADE_DIR
+
+发行包不包含游戏资源补丁（版权 + 版本锁定），需要自行准备这两个文件：
+    patch.json
+    rjmh704fkrsjimysndpsg.r
+放进上面的目录，或设 AZUR_NOFADE_DIR 指向已有目录后重试。
 EOF
         return 1
     fi
@@ -514,7 +528,7 @@ EOF
 # 反虚化当前状态（供状态报告与安装指引复用）
 nofade_state_word() {
     local tgt orig patched cur
-    [ -f "$NOFADE_DIR/patch.json" ] || { printf '%s' "未打包"; return; }
+    [ -f "$NOFADE_DIR/patch.json" ] || { printf '%s' "未就绪（需自备补丁文件）"; return; }
     tgt="$(nofade_target)"
     [ -f "$tgt" ] || { printf '%s' "未安装本体"; return; }
     orig="$(nofade_meta original_md5)"
@@ -528,8 +542,8 @@ nofade_state_word() {
 # 安装/自检末尾统一提示反虚化选项
 guide_nofade() {
     local st
+    [ -f "$NOFADE_DIR/patch.json" ] || return 0
     st="$(nofade_state_word)"
-    [ "$st" = "未打包" ] && return 0
     echo
     echo "可选：反虚化补丁（仅国服）——当前状态：$st"
     echo "  会替换客户端资源包，属修改客户端，违反用户协议，风险自负。"
