@@ -6,7 +6,7 @@ _appname=(netdoc{,-sim})
 pkgname=${_gitname}-bin
 pkgdesc="A network troubleshooting TUI that turns interface, DNS, TCP, TLS, HTTP, proxy, and path-MTU checks into one plain-English diagnosis"
 
-pkgver=2.3.1
+pkgver=2.4.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -34,10 +34,10 @@ source_aarch64=("${_appname[0]}-${arch[1]}-${pkgver}::${_ghurl}/releases/downloa
 				"${_appname[1]}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname[1]}_${pkgver}_${_barch[1]}")
 sha256sums=('bad7a635351aeb0c9197ce1267db6a41b6beeac63dcbfb354d0b50ede9e6f64f'
             'c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('684883ef5d923993ae09e995ea2da900b28cbb157e3e5bf0913506d1c0763136'
-                   'e865034ffbb6e46455091c89442de5047fad5f3262d3c6d7f3753ef35d20f086')
-sha256sums_aarch64=('9017ee3bf3747208c1213747aa5a9f9a24fbcc902b94548538fb5fb0abcc1500'
-                    '7dc9133b1598da5514753531eb4b79e5fc2497e02eda01ef887300d09d003b57')
+sha256sums_x86_64=('0f7c8eb5d40ed01fc51c5bf86c0074aee3b611a297c47dd886574d6c05a12067'
+                   '29cd5b6431d99b09b666871e1380f089838a8b90f0d3cb230de7fef0ecba9d99')
+sha256sums_aarch64=('dd409775894f4d12871c250c2c16e03e3c2aae682885d9c430e17e2ee888c15e'
+                    '8290a70c1d1618b74d31a1d37061dcbea4248b4d2323de5e21928ac2c61f13fa')
 
 
 prepare() {
