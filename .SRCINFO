@@ -1,12 +1,12 @@
 pkgbase = go-fuck
 	pkgdesc = A blazingly fast reimplementation of thefuck in Go
-	pkgver = 4.4.2
+	pkgver = 4.5.0
 	pkgrel = 1
 	url = https://github.com/leafevans/go-fuck
 	arch = x86_64
 	license = MIT
 	makedepends = go
-	source = go-fuck-4.4.2.tar.gz::https://github.com/leafevans/go-fuck/archive/refs/tags/v4.4.2.tar.gz
-	sha256sums = 174d3c34636eda5adda76b85a47e69c75200e4ddfefa80817481f09777f12705
+	source = go-fuck-4.5.0.tar.gz::https://github.com/leafevans/go-fuck/archive/refs/tags/v4.5.0.tar.gz
+	sha256sums = a62ffed5572e5f447cd4603c9f1a583836dfd67104203153d6e9e756b230fc92
 
 pkgname = go-fuck

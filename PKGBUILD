@@ -1,6 +1,6 @@
 # Maintainer: LeafEvans <leafevans@foxmail.com>
 pkgname=go-fuck
-pkgver=4.4.2
+pkgver=4.5.0
 pkgrel=1
 pkgdesc='A blazingly fast reimplementation of thefuck in Go'
 arch=('x86_64')
@@ -8,7 +8,7 @@ url='https://github.com/leafevans/go-fuck'
 license=('MIT')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('174d3c34636eda5adda76b85a47e69c75200e4ddfefa80817481f09777f12705')
+sha256sums=('a62ffed5572e5f447cd4603c9f1a583836dfd67104203153d6e9e756b230fc92')
 
 build() {
   cd "$pkgname-$pkgver"
@@ -22,5 +22,6 @@ package() {
   cd "$pkgname-$pkgver"
   install -Dm755 go-fuck "$pkgdir/usr/bin/go-fuck"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 THIRD_PARTY_NOTICES.md "$pkgdir/usr/share/licenses/$pkgname/THIRD_PARTY_NOTICES.md"
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 }
