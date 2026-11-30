@@ -1,7 +1,7 @@
 pkgbase = autofs
 	pkgdesc = A kernel-based automounter for Linux
 	pkgver = 5.2.0
-	pkgrel = 3
+	pkgrel = 4
 	url = https://www.kernel.org/pub/linux/daemons/autofs/
 	arch = x86_64
 	license = GPL-2.0-or-later
@@ -26,12 +26,14 @@ pkgbase = autofs
 	backup = etc/default/autofs
 	source = https://mirrors.edge.kernel.org/pub/linux/daemons/autofs/v5/autofs-5.2.0.tar.xz
 	source = https://mirrors.edge.kernel.org/pub/linux/daemons/autofs/v5/autofs-5.2.0.tar.sign
+	source = https://www.kernel.org/pub/linux/daemons/autofs/v5/5.2.1/autofs-5.2.0-fix-map-type-check-when-reading-master-map.patch
+	source = https://www.kernel.org/pub/linux/daemons/autofs/v5/5.2.1/autofs-5.2.0-fix-map-type-check-when-reading-master-map.patch.sign
 	source = autofs-arch-configuration-path.patch
-	source = 567b4ea211b8e429b634791337b4a3e4a0e47bf7.patch::https://git.kernel.org/pub/scm/linux/storage/autofs/autofs.git/patch/?id=567b4ea211b8e429b634791337b4a3e4a0e47bf7
 	validpgpkeys = CD0A6E3CBB6768800B0736A8E7677380F54FD8A9
 	sha256sums = 131a642acbb9fe98a41fb52b05adc979e9094e025dd18a1ae7bef00ca72351b0
 	sha256sums = SKIP
+	sha256sums = 4bdb021f750f15d9ecfef694e792dce34d96ca91f392af7533027514460f844d
+	sha256sums = SKIP
 	sha256sums = def52bda93a414896c41e587c2ffbefdd360767f938399767b7582d55c329a34
-	sha256sums = 94b1e745952eedaa4d4269822b0bf5962a8a23524eabd8b95130867273ef4f00
 
 pkgname = autofs
