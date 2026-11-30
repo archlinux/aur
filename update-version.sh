@@ -17,7 +17,7 @@ makepkg --printsrcinfo > .SRCINFO
 
 # Git ops
 git add PKGBUILD planmakernx planmaker-nx.desktop presentationsnx presentations-nx.desktop softmaker-office-nx.xml .SRCINFO textmakernx textmaker-nx.desktop update-version.sh
-git commit -m "Update to $VER"
+#git commit -m "Update to $VER"
 
 # Cleanup
 rm -rf pkg/ src/ *.pkg.tar.zst *.tgzj

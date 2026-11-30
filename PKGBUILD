@@ -2,7 +2,7 @@
 
 pkgname=softmaker-office-nx-bin
 pkgver=1506
-pkgrel=1
+pkgrel=2
 pkgdesc='Proprietary office suite (subscription version)'
 arch=('x86_64')
 url='https://www.softmaker.com'
@@ -13,10 +13,8 @@ provides=('softmaker-office-nx')
 conflicts=('softmaker-office-nx')
 
 depends=(
-  'bash' 'cairo' 'glib2' 'glibc' 'gst-plugins-base-libs'
-  'gstreamer' 'gtk3' 'hicolor-icon-theme' 'libdecor' 'libgcc' 'libgl'
-  'libstdc++' 'libx11' 'libxext' 'libxmu' 'libxrandr' 'libxrender'
-  'pango' 'zlib'
+  'bash' 'cairo' 'dbus' 'glib2' 'glibc' 'gst-plugins-base-libs' 'gstreamer' 'gtk3' 'hicolor-icon-theme' 'libdecor' 
+  'libgcc' 'libglvnd' 'libstdc++' 'libx11' 'libxext' 'libxmu' 'libxrandr' 'libxrender' 'pango' 'wayland' 'zlib'
 )
 
 options=('!strip' '!debug')
