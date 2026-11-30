@@ -1,0 +1,20 @@
+pkgbase = ccswitch-bin
+	pkgdesc = Switch between multiple Claude Code accounts from the command line
+	pkgver = 0.1.4
+	pkgrel = 1
+	url = https://github.com/mysqto/ccswitch
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	optdepends = claude-code: launch sessions and sign in to accounts
+	provides = ccswitch
+	conflicts = ccswitch
+	options = !debug
+	source_x86_64 = ccswitch-bin-0.1.4-x86_64.tar.gz::https://github.com/mysqto/ccswitch/releases/download/v0.1.4/ccswitch-v0.1.4-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 5af532aa088734633b3c8a2285c1ece47211135cf099a1316d273d58dbfd1398
+	source_aarch64 = ccswitch-bin-0.1.4-aarch64.tar.gz::https://github.com/mysqto/ccswitch/releases/download/v0.1.4/ccswitch-v0.1.4-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = e1dfd96e149200bef9abc1420ad671d911b73106e83313effeb58e7e63bf319c
+
+pkgname = ccswitch-bin
