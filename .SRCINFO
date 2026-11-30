@@ -31,7 +31,7 @@ pkgbase = umbriel-git-v3-bin
 	provides = umbriel
 	conflicts = umbriel
 	conflicts = umbriel-git
-	source = umbriel-git-v3-bin-0.1.0.r1734.g3d9065d.pkg.tar.zst::https://cdn.gh-proxy.org/https://github.com/Become-ILLUSORY/aur-auto-update/releases/download/umbriel-latest/umbriel-0.1.0.r1734.g3d9065d-1-x86_64.pkg.tar.zst
+	source = umbriel-git-v3-bin-0.1.0.r1734.g3d9065d.pkg.tar.zst::https://ghfast.top/https://github.com/Become-ILLUSORY/aur-auto-update/releases/download/umbriel-latest/umbriel-0.1.0.r1734.g3d9065d-1-x86_64.pkg.tar.zst
 	sha256sums = 697dc71b1be6e219916059db674f98db8033c30bb79bd8f268806eba3a973c55
 
 pkgname = umbriel-git-v3-bin
