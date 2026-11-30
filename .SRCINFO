@@ -1,6 +1,6 @@
 pkgbase = opensaucer-git
 	pkgdesc = Vehicular soccer
-	pkgver = r305.106b7a8
+	pkgver = r310.9bc1826
 	pkgrel = 1
 	url = https://gitlab.com/luckeyproductions/games/opensaucer
 	arch = x86_64

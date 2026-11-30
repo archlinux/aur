@@ -2,7 +2,7 @@
 
 _pkgname=opensaucer
 pkgname=${_pkgname}-git
-pkgver=r305.106b7a8
+pkgver=r310.9bc1826
 pkgrel=1
 pkgdesc='Vehicular soccer'
 arch=('x86_64')
