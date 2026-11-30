@@ -1,0 +1,30 @@
+pkgbase = owlock-bin
+	pkgdesc = Wayland session locker (ext-session-lock-v1) and greetd greeter, with a direct DRM backend (prebuilt)
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://somegit.dev/Owlibou/owlock
+	arch = x86_64
+	license = GPL-3.0-or-later
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	depends = mesa
+	depends = seatd
+	depends = systemd-libs
+	depends = libinput
+	depends = pam
+	depends = libxkbcommon
+	depends = libglvnd
+	optdepends = greetd: to run owlock greeter as the login screen
+	optdepends = niri: a compositor with ext-session-lock-v1 to lock
+	optdepends = mangowm: a compositor with ext-session-lock-v1 to lock
+	optdepends = otf-geist-mono-nerd: the theme font, found without configuration
+	optdepends = swaylock: a fallback locker, as fallback = ["swaylock", "-f"] in owlock.toml
+	provides = owlock
+	conflicts = owlock
+	options = !debug
+	backup = etc/pam.d/owlock
+	source = https://somegit.dev/Owlibou/owlock/releases/download/v0.3.0/owlock-0.3.0-x86_64-linux.tar.gz
+	b2sums = 29a8478ae4808b13bf3713a99a3895225eca1855f1364a11c50fdd7e3ff1807088ec63b7a76d4c79afb3760f7d5f7ac23fa68724b62cecafd7dfa3fb6cf6ab5a
+
+pkgname = owlock-bin
