@@ -1,3 +1,14 @@
+post_upgrade() {
+  if [ "$(vercmp "$2" 1:0)" -lt 0 ]; then
+    cat <<END
+
+Ankama Launcher has been upgraded to v2. On first launch, it imports the games installed with v1 and you will need to sign in again.
+Once your games show up in v2, the v1 launcher data in \$HOME/.config/zaap is no longer used and can be removed. Do not remove the games themselves (\$HOME/.config/Ankama by default), v2 uses them in place.
+
+END
+  fi
+}
+
 post_remove() {
   cat <<END
 
@@ -5,6 +16,10 @@ The launcher has been removed, but the files and games it installed are still th
 - \$HOME/.config/Ankama
 - \$HOME/.config/Ankama\\ Launcher
 - \$HOME/.config/zaap
+- \$HOME/.config/zaap2
+- \$HOME/.config/Ankama\\ Launcher\\ 2
+- \$HOME/.local/share/Ankama\\ Launcher\\ 2
+- \$HOME/.local/share/Ankama
 - \$HOME/.config/unity3d/Ankama/
 - \$HOME/.config/Dofus\\ Retro
 
