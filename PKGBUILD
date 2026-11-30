@@ -1,7 +1,7 @@
 # Maintainer: Nathan Burke <dev@bigland.cc>
 pkgname=sysmon-tui
 _repo=sysmon
-pkgver=1.2.0
+pkgver=1.2.1
 pkgrel=1
 pkgdesc='Live terminal system monitor written in pure C'
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('glibc')
 makedepends=('gcc' 'make')
 conflicts=('sysmon' 'sysmon-git')
 source=("$_repo-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('4bc3f15f858a7b6ccc99238c157d017ca48cc47906fc2e20f36ea1e9b896363c')
+sha256sums=('5fb15ccad0bc2ab65daf7a73be642a645bedab9067239d32a16c8dd02a3d139d')
 
 build() {
   cd "$_repo-$pkgver"

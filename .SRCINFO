@@ -1,6 +1,6 @@
 pkgbase = sysmon-tui
 	pkgdesc = Live terminal system monitor written in pure C
-	pkgver = 1.2.0
+	pkgver = 1.2.1
 	pkgrel = 1
 	url = https://github.com/Lightcode-Dev/sysmon
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = sysmon-tui
 	depends = glibc
 	conflicts = sysmon
 	conflicts = sysmon-git
-	source = sysmon-1.2.0.tar.gz::https://github.com/Lightcode-Dev/sysmon/archive/refs/tags/v1.2.0.tar.gz
-	sha256sums = 4bc3f15f858a7b6ccc99238c157d017ca48cc47906fc2e20f36ea1e9b896363c
+	source = sysmon-1.2.1.tar.gz::https://github.com/Lightcode-Dev/sysmon/archive/refs/tags/v1.2.1.tar.gz
+	sha256sums = 5fb15ccad0bc2ab65daf7a73be642a645bedab9067239d32a16c8dd02a3d139d
 
 pkgname = sysmon-tui
