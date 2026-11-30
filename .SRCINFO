@@ -1,6 +1,6 @@
 pkgbase = oku-bin
 	pkgdesc = Swap and bridge across 30+ chains and trade perps on Oku, from your terminal or your AI agent.
-	pkgver = 0.0.11
+	pkgver = 0.0.12
 	pkgrel = 1
 	url = https://github.com/oku-trade/oku-cli
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = oku-bin
 	conflicts = oku
 	options = !strip
 	options = !debug
-	source_x86_64 = oku_v0.0.11_linux_amd64.tar.gz::https://github.com/oku-trade/oku-cli/releases/download/v0.0.11/oku_v0.0.11_linux_amd64.tar.gz
-	sha256sums_x86_64 = 12d8e1418341febb39ce6b1b8ca0a6489dfcc653f618ea7cfa073c917c0f9b5b
-	source_aarch64 = oku_v0.0.11_linux_arm64.tar.gz::https://github.com/oku-trade/oku-cli/releases/download/v0.0.11/oku_v0.0.11_linux_arm64.tar.gz
-	sha256sums_aarch64 = 93e1db5be0f19b3d538aad9b2e91eac9ce37cf0b4adf172608fcdf5d6eba040d
+	source_x86_64 = oku_v0.0.12_linux_amd64.tar.gz::https://github.com/oku-trade/oku-cli/releases/download/v0.0.12/oku_v0.0.12_linux_amd64.tar.gz
+	sha256sums_x86_64 = 4321b1360e3512be0cb415ae3ec2fc05ccd72b17221f54da0b21feec07a9e197
+	source_aarch64 = oku_v0.0.12_linux_arm64.tar.gz::https://github.com/oku-trade/oku-cli/releases/download/v0.0.12/oku_v0.0.12_linux_arm64.tar.gz
+	sha256sums_aarch64 = 13ac33407a4d8d433456335bfb475f8ed63b036f1bf1a6dbd62e31451d331d1e
 
 pkgname = oku-bin
