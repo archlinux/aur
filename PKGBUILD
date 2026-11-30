@@ -1,7 +1,7 @@
 # Maintainer: Matteo Bonora <bonora.matteo@gmail.com>
 pkgname=s32-design-studio
-pkgver=3.6.10
-pkgrel=2
+pkgver=3.6.12
+pkgrel=1
 pkgdesc="IDE for editing, compiling, debugging and flashing NXP S32 designs (Kinetis, LPC, S32K, S32G, SAF). With Linux-specific fixes for RTD libraries"
 arch=('x86_64')
 url="https://www.nxp.com/design/design-center/software/automotive-software-and-tools/s32-design-studio-ide:S32-DESIGN-STUDIO-IDE"
@@ -50,9 +50,16 @@ optdepends=('gtk2: legacy JavaFX GTK2 backend shipped with the IDE'
 # without an nxp.com account, so it has to be placed next to this PKGBUILD (or
 # fetched with your own account) before running makepkg.  It is 2.9 GB and
 # needs roughly 20 GB of free space while it is being built.
-installer="SW32_S32DS_${pkgver}_RFP_D2607_linux.$arch.bin"
-source=("$installer::https://freescaleesd.flexnetoperations.com/337170/607/20142607/SW32_S32DS_3.6.11_RFP_D2609_linux.x86_64.bin?ftpRequestID=4480565751&server=freescaleesd.flexnetoperations.com&ext=.bin")
-sha256sums=('4b4d760f0400080ba59d628f923d45bad936e066638d21862266ce4b154b2ed3')
+# NXP's build number of the release, part of the installer's file name.
+_build=D2610
+installer="SW32_S32DS_${pkgver}_RFP_${_build}_linux.${arch}.bin"
+# file:// because the AUR refuses a bare file name that is not committed with
+# the PKGBUILD ("missing source file"), and the installer cannot be: it is not
+# redistributable. makepkg still takes the file from the directory of this
+# PKGBUILD (or $SRCDEST) when it is there, and fails to fetch it otherwise.
+# The nxp.com download links are per account and expire, so there is no URL.
+source=("file://$installer")
+sha256sums=('50d726b1dcf69e05a51901b0e5a5e4caab2a8e907f83cfef79847f524bd840c1')
 # Reloads the udev rules of the debug probes after install, so they are usable
 # without a reboot, repairs the Windows paths of the SDK component
 # descriptors, see s32ds-fix-linux-case, restores the world writable state the

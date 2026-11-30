@@ -94,8 +94,11 @@ resolve_case() {
         _cur=$_cur/$_seg
         ;;
       *)
-        _hit=$(find "$_cur" -mindepth 1 -maxdepth 1 -iname "$_seg" \
+        # a real entry wins over a case alias someone symlinked next to it
+        _hit=$(find "$_cur" -mindepth 1 -maxdepth 1 -iname "$_seg" ! -type l \
           -printf '%f\n' 2>/dev/null | head -n 1)
+        [ -n "$_hit" ] || _hit=$(find "$_cur" -mindepth 1 -maxdepth 1 \
+          -iname "$_seg" -printf '%f\n' 2>/dev/null | head -n 1)
         [ -n "$_hit" ] || return 1
         _new=${_new:+$_new/}$_hit
         _cur=$_cur/$_hit
@@ -104,6 +107,35 @@ resolve_case() {
   done
   printf '%s\n' "$_new"
 }
+
+# resolves_plainly DIR REF: REF exists from DIR without crossing a symbolic
+# link.  A hand made case alias such as components/<pack>/gpio_dio ->
+# Gpio_Dio makes the wrong case resolve, which would hide the reference from
+# the repair below while the tools still see the component twice.
+resolves_plainly() {
+  [ -e "$1/$2" ] || return 1
+  _base=$(realpath "$1") || return 1
+  [ "$(realpath -m "$_base/$2")" = "$(realpath -m -s "$_base/$2")" ]
+}
+
+# --- case aliases next to the real component directories --------------------
+# Symbolic links whose name differs from a sibling directory only in case were
+# the usual hand made workaround before this script.  The configuration tools
+# load the component through both names, offer to "migrate" a project between
+# them and rewrite its type_id to the alias.  Reported, not removed: they are
+# not ours.
+for _link in "$components"/*/*; do
+  [ -L "$_link" ] || continue
+  _name=$(basename "$_link")
+  _target=$(readlink "$_link")
+  case $_target in */*) continue ;; esac
+  [ "$_target" != "$_name" ] || continue
+  if [ "$(printf '%s' "$_target" | tr '[:upper:]' '[:lower:]')" = \
+       "$(printf '%s' "$_name" | tr '[:upper:]' '[:lower:]')" ]; then
+    printf 's32ds-fix-linux-case: %s is a case alias of %s: remove it, the tools load the component twice\n' \
+      "${_link#"$root"/}" "$_target" >&2
+  fi
+done
 
 # --- the code generator references of every component descriptor -----------
 for descriptor in "$components"/*/*/*.component; do
@@ -121,7 +153,7 @@ for descriptor in "$components"/*/*/*.component; do
   _script=
   for _ref in $_refs; do
     # a reference that resolves as it stands needs no attention
-    [ -e "$_dir/$_ref" ] && continue
+    resolves_plainly "$_dir" "$_ref" && continue
     if ! _fixed=$(resolve_case "$_dir" "$_ref"); then
       printf 's32ds-fix-linux-case: %s references %s, which does not exist\n' \
         "${descriptor#"$root"/}" "$_ref" >&2

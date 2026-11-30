@@ -229,6 +229,15 @@ their own descriptors and are seen by the launcher, never by pacman.
 `S32DS_SKIP_CASE_FIX=1` bypasses it; `s32ds-fix-linux-case
 /path/to/installation` repairs a different root.
 
+A reference counts as correct only if it resolves without crossing a symbolic
+link. Lower case symlinks next to the component directories (`gpio_dio ->
+Gpio_Dio` and the like) were the usual hand made workaround before this
+script; they make the wrong case resolve, and the configuration tools then load
+each component twice, offer to "migrate" a project between the two names and
+leave its `.mex` with the alias as `type_id`. The script reports such aliases
+(it does not remove them, they are not the package's) and still rewrites the
+descriptors to the real directory; delete the aliases and reopen the project.
+
 Two things it deliberately does not do: it cannot repair projects the tools
 already pruned (see above), and it does not rename the template files whose
 name case makes the code generator produce blank `.c`/`.h` files — the
