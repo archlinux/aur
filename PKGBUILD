@@ -1,6 +1,6 @@
 # Maintainer: Michal Skorupka <michal@skorupka.me>
 pkgname=superfar
-pkgver=0.9.7
+pkgver=0.9.8
 pkgrel=1
 pkgdesc="Dual-pane file manager: Directory Opus workflow, Thunar weight, FAR-style function keys"
 arch=('x86_64' 'aarch64')
@@ -12,12 +12,12 @@ optdepends=('gvfs: trash, mounts, network shares, administrator access'
             'libarchive: open archives as folders, pack into them'
             'tumbler: thumbnails and media previews'
             'poppler: PDF pages in the preview'
-            'ffmpeg: video playback in the preview'
+            'ffmpeg: video and audio in the preview, with sound'
             'bat: syntax colours in the viewer and the preview'
             'xdg-terminal-exec: F4 and the command line in your terminal')
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('7a291d253d14deaf9c68924932bb3385b0a2ab2a8c80786459e26b118b71abfb')
+sha256sums=('adceaa0f2cc0c6239a4f26a4fe30053cbb7e9713291e97db0c7bf1410edc891c')
 
 build() {
   cmake -S "$pkgname-$pkgver" -B build -G Ninja \
