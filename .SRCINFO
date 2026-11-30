@@ -1,6 +1,6 @@
 pkgbase = gz-transport13
 	pkgdesc = Transport library for component communication based on publication/subscription and service calls.
-	pkgver = 13.6.0
+	pkgver = 13.7.0
 	pkgrel = 1
 	url = https://github.com/gazebosim/gz-transport
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = gz-transport13
 	depends = protobuf
 	depends = zeromq
 	provides = gz-transport=13
-	source = https://github.com/gazebosim/gz-transport/archive/gz-transport13_13.6.0.tar.gz
-	sha256sums = 8c69165728368c568a6b44844cc47a3bd8a2f9b2cd3387f8f9af115d640ee609
+	source = https://github.com/gazebosim/gz-transport/archive/gz-transport13_13.7.0.tar.gz
+	sha256sums = 16ab2a0db559f6b4d29c9a59673be6cdd754e205f865651ba89787d45d361dde
 
 pkgname = gz-transport13
