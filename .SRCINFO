@@ -1,7 +1,7 @@
 pkgbase = ryface
 	pkgdesc = Windows Hello-style face login in pure Rust: IR liveness, neural recognition on the CPU (replaces howdy)
-	pkgver = 0.8.2
-	pkgrel = 2
+	pkgver = 0.8.3
+	pkgrel = 1
 	url = https://github.com/rylos/ryface
 	install = ryface.install
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = ryface
 	provides = ryface
 	conflicts = ryface-git
 	options = !lto
-	source = ryface-0.8.2.tar.gz::https://github.com/rylos/ryface/archive/refs/tags/v0.8.2.tar.gz
-	sha256sums = 2d0a0369241cbd0e1955e6cedfd1e669870ca7f87eec202c857fc9fc6f3494f2
+	source = ryface-0.8.3.tar.gz::https://github.com/rylos/ryface/archive/refs/tags/v0.8.3.tar.gz
+	sha256sums = 2506adace833f4281baf8a84515e75e0e48154df1c28dce1571f46a1b0903878
 
 pkgname = ryface
