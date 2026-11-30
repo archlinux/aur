@@ -1,0 +1,17 @@
+pkgbase = amber-mpris-qt5-git
+	pkgdesc = Qt and QML MPRIS interface and adaptor
+	pkgver = r117.0dc2c15
+	pkgrel = 1
+	url = https://github.com/sailfishos/amber-mpris
+	arch = x86_64
+	license = LGPL-2.1-or-later
+	makedepends = git
+	depends = qt5-base
+	depends = qt5-declarative
+	provides = amber-mpris-qt5
+	conflicts = amber-mpris-qt5
+	conflicts = amber-mpris
+	source = amber-mpris-qt5-git::git+https://github.com/sailfishos/amber-mpris.git
+	sha512sums = SKIP
+
+pkgname = amber-mpris-qt5-git
