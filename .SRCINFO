@@ -1,6 +1,6 @@
 pkgbase = figcraft
 	pkgdesc = vibe coded clean-room reimplementation of Figma Design
-	pkgver = 0.18.1
+	pkgver = 0.19.0
 	pkgrel = 1
 	url = https://getartcraft.com/apps/figcraft
 	arch = x86_64
@@ -10,8 +10,8 @@ pkgbase = figcraft
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = libgcc
-	source = https://github.com/storytold/figcraft/archive/refs/tags/v0.18.1/figcraft-0.18.1.tar.gz
-	sha256sums = 809f52ffc049bfc05e3a297c8794a789199d4548ada5113048e235a3bfea4efb
+	source = https://github.com/storytold/figcraft/archive/refs/tags/v0.19.0/figcraft-0.19.0.tar.gz
+	sha256sums = c1e8f78dfdff6b1f695a89073b0d11fb85a690f896d38f9bb558e1514a457f3e
 
 pkgname = figcraft
 	depends = glibc
