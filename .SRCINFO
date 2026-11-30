@@ -1,18 +1,19 @@
 pkgbase = m3u8-downloader-bin
-	pkgdesc = M3U8-Downloader, electron, multi-threading, resumable upload, encrypted video download cache.(Prebuilt version.Use system-wide electron)
-	pkgver = 2.3.3
+	pkgdesc = M3U8-Downloader, electron, multi-threading, resumable upload, encrypted video download cache.
+	pkgver = 2.3.4
 	pkgrel = 1
 	url = https://github.com/12343954/M3U8-Downloader
 	arch = x86_64
 	license = MIT
-	makedepends = asar
-	depends = electron24
+	depends = electron24-bin
 	depends = nodejs
-	provides = m3u8-downloader=2.3.3
+	provides = m3u8-downloader=2.3.4
 	conflicts = m3u8-downloader
-	source = m3u8-downloader-2.3.3.deb::https://github.com/12343954/M3U8-Downloader/releases/download/v2.3.3/M3U8-Downloader-linux_amd64-2.3.3.deb
+	source = m3u8-downloader-2.3.4.deb::https://github.com/12343954/M3U8-Downloader/releases/download/v2.3.4/M3U8-Downloader-linux_amd64-2.3.4.deb
+	source = m3u8-downloader.js
 	source = m3u8-downloader.sh
-	sha256sums = ab74ea1f8696eb080c5f02f6c83758e807a4f8d4dc3e8394d3a4d0299211f281
-	sha256sums = a774c2f54fbbeeaac3cefc0f7250796d30c86d27f0fd40b7eaf9c0fdb021623d
+	sha256sums = 495ab2b7151d6a632dd5065ec5e569f2a2364c4f61820ff03a24a4463a298705
+	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = m3u8-downloader-bin
