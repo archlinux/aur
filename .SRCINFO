@@ -1,7 +1,7 @@
 pkgbase = wechat-universal-bwrap
 	pkgdesc = WeChat (Universal) with bwrap sandbox
 	pkgver = 4.1.13.29
-	pkgrel = 1
+	pkgrel = 2
 	url = https://linux.weixin.qq.com/
 	install = wechat-universal.install
 	arch = x86_64

@@ -5,7 +5,7 @@
 _pkgname=wechat-universal
 pkgname=${_pkgname}-bwrap
 pkgver=4.1.13.29
-pkgrel=1
+pkgrel=2
 pkgdesc="WeChat (Universal) with bwrap sandbox"
 arch=('x86_64' 'aarch64' 'loong64')
 url='https://linux.weixin.qq.com/'
@@ -13,6 +13,10 @@ license=('LicenseRef-wechat-license')
 install="${_pkgname}".install
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
+if [[ "${WECHAT_ALIAS_ICON}" == 'yes' ]]; then
+    provides+=('wechat')
+    conflicts+=('wechat')
+fi
 replaces=('wechat-beta'{,-bwrap})
 depends=(
     'at-spi2-core'
@@ -161,6 +165,9 @@ package() {
         # Plasma resolves WeChat's hardcoded desktop-entry=wechat to get the app icon.
         # This however conflicts with non-wrap version, so don't install the icon by default
         install -Dm644 "${_pkgname}-alias-icon.desktop" "${pkgdir}/usr/share/applications/${_upstream_name}.desktop"
+        for res in 16 32 48 64 128 256; do
+            ln -s "${_pkgname}.png" "${pkgdir}/usr/share/icons/hicolor/${res}x${res}/apps/${_upstream_name}.png"
+        done
         # Addtional "fixup" for tray / window icon for built-in browser and official accounts
         install -Dm644 "${_pkgname}-alias-browser.desktop" "${pkgdir}/usr/share/applications/com.tencent.wechatappex.desktop"
         ln -s common.sh "${_wechat_root}"/wechatappex.sh
