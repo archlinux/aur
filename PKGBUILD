@@ -1,8 +1,8 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=bookget
-pkgver=25.0701
-pkgrel=2
+pkgver=26.1130
+pkgrel=1
 pkgdesc="bookget 数字图书馆下载工具，目前支持约 50+ 个数字图书馆。"
 arch=($CARCH)
 url="https://github.com/deweizhu/bookget"
@@ -20,7 +20,7 @@ backup=()
 options=('!strip' '!debug')
 #install=${pkgname}.install
 source=("${pkgname}::git+${url}.git#tag=v${pkgver}")
-sha256sums=('8072e9df522d2049ed954a12f19e746efccd53b0125cbf4a5dca0dc906d4db7b')
+sha256sums=('11d34e5cf63c5bd95ec01531cceeee37408f15b65bd5e34b9391da5b04b9c3a8')
 
 prepare() {
     git -C "${srcdir}/${pkgname}" clean -dfx
