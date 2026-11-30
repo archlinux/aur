@@ -1,7 +1,7 @@
 # Maintainer: oysstu <oysstu at gmail dot com>
 
 pkgname=gz-sim9
-pkgver=9.6.0
+pkgver=9.7.0
 pkgrel=1
 _pkgmaj=${pkgver%%.*}
 _pkgbase=${pkgname::-${#_pkgmaj}}
@@ -37,7 +37,7 @@ makedepends=(
   )
 provides=("${_pkgbase}=${_pkgmaj}")
 source=("https://github.com/gazebosim/${_pkgbase}/archive/${pkgname}_${pkgver}.tar.gz")
-sha256sums=('dece3138c04d5efb652acfcf1ddde07e1b6d34c43082343537e8f506b38371ba')
+sha256sums=('7a416e0390c47bbd8bbbb593174da625a1970179eb1a89f7ae354480cc8c2e3e')
 
 build() {
   cmake -B build -S "${_pkgbase}-${pkgname}_${pkgver}" \
