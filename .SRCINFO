@@ -1,6 +1,6 @@
 pkgbase = pixelflasher-bin
 	pkgdesc = Pixel phone flashing GUI utility with features.
-	pkgver = 10.5.1.1
+	pkgver = 11.0.0.0
 	pkgrel = 1
 	url = https://github.com/badabing2005/PixelFlasher
 	arch = x86_64
@@ -14,10 +14,10 @@ pkgbase = pixelflasher-bin
 	provides = pixelflasher
 	conflicts = pixelflasher
 	options = !strip
-	source = PixelFlasher-10.5.1.1::https://github.com/badabing2005/PixelFlasher/releases/download/v10.5.1.1/PixelFlasher_Ubuntu_24_04
-	source = https://raw.githubusercontent.com/badabing2005/PixelFlasher/v10.5.1.1/images/icon-dark-256.png
+	source = PixelFlasher-11.0.0.0::https://github.com/badabing2005/PixelFlasher/releases/download/v11.0.0.0/PixelFlasher_Ubuntu_24_04
+	source = https://raw.githubusercontent.com/badabing2005/PixelFlasher/v11.0.0.0/images/icon-dark-256.png
 	source = PixelFlasher.desktop
-	sha256sums = 52b5506581d5acf6a703482e4940a44fa053ef3f3db1050343eb4d5159cdfaa6
+	sha256sums = fd1a56e67aa0b92eb88d77c8eac263508b817553e62a16e2fbb4706b12d9b23b
 	sha256sums = 32d3cd1ee316e6edae31eabf8335d7ed29445e1ff9b842c77060f900037f867c
 	sha256sums = cd96ad8759d7cb5b530aa7b542b422be5f08d92ad92f28fcdf8413d3015dc7cb
 
