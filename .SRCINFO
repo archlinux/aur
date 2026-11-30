@@ -1,6 +1,6 @@
 pkgbase = nuvio-desktop-bin
 	pkgdesc = Desktop media app to browse, organize, and play media from sources you add
-	pkgver = 0.1.39alpha
+	pkgver = 0.1.40alpha
 	pkgrel = 1
 	url = https://github.com/NuvioMedia/NuvioDesktop
 	arch = x86_64
@@ -31,10 +31,10 @@ pkgbase = nuvio-desktop-bin
 	provides = nuvio-desktop
 	conflicts = nuvio
 	conflicts = nuvio-desktop
-	noextract = nuvio-0.1.39-alpha.deb
+	noextract = nuvio-0.1.40-alpha.deb
 	options = !strip
 	options = !debug
-	source = nuvio-0.1.39-alpha.deb::https://github.com/NuvioMedia/NuvioDesktop/releases/download/0.1.39-alpha/Nuvio-Linux-x86_64-0.1.39-alpha.deb
-	sha256sums = e7c06e3ea0af7044d7511154a2705d0bd5a216c8f6c53cb675fec270f110f969
+	source = nuvio-0.1.40-alpha.deb::https://github.com/NuvioMedia/NuvioDesktop/releases/download/0.1.40-alpha/Nuvio-Linux-x86_64-0.1.40-alpha.deb
+	sha256sums = 93f58f22d062add8732364f8ea4c8d97077bc825dbc165d0f1015e13e8b8d775
 
 pkgname = nuvio-desktop-bin
