@@ -1,6 +1,6 @@
 pkgbase = frenfoil-bin
 	pkgdesc = e2e-only messenger on its own protocol, post-quantum
-	pkgver = 0.63.7
+	pkgver = 0.63.8
 	pkgrel = 1
 	url = https://git.josf.dev/josefandersson/frenfoil
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = frenfoil-bin
 	conflicts = frenfoil
 	options = !strip
 	options = !debug
-	source = frenfoil-0.63.7-linux-x64.zip::https://git.josf.dev/josefandersson/frenfoil/releases/download/v0.63.7/frenfoil-0.63.7-linux-x64.zip
-	source = frenfoil-0.63.7.desktop::https://git.josf.dev/josefandersson/frenfoil/raw/tag/v0.63.7/frenfoil.desktop
-	sha256sums = 2d05b783b762e26afdcb3e4649c00ce92728c39d66be25264e2edb2db4f7cdc6
+	source = frenfoil-0.63.8-linux-x64.zip::https://git.josf.dev/josefandersson/frenfoil/releases/download/v0.63.8/frenfoil-0.63.8-linux-x64.zip
+	source = frenfoil-0.63.8.desktop::https://git.josf.dev/josefandersson/frenfoil/raw/tag/v0.63.8/frenfoil.desktop
+	sha256sums = c1c1cd6a961b3fc4d64fb245e9d6a246cc4562371327d957aa4ea4b15d949df3
 	sha256sums = 75dbb90de272ebc99a4736598fe5e8a07f0a7fe7f276916a78481849bbacf143
 
 pkgname = frenfoil-bin
