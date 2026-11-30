@@ -1,6 +1,6 @@
 pkgbase = dotenc-bin
 	pkgdesc = Git-native encrypted environments powered by SSH keys
-	pkgver = 0.15.6
+	pkgver = 0.15.7
 	pkgrel = 1
 	url = https://dotenc.org
 	arch = x86_64
@@ -9,16 +9,16 @@ pkgbase = dotenc-bin
 	depends = glibc
 	depends = openssh
 	depends = ca-certificates
-	provides = dotenc=0.15.6
+	provides = dotenc=0.15.7
 	conflicts = dotenc
 	options = !strip
-	source = dotenc-0.15.6-LICENSE::https://raw.githubusercontent.com/dotenc/dotenc/v0.15.6/LICENSE
+	source = dotenc-0.15.7-LICENSE::https://raw.githubusercontent.com/dotenc/dotenc/v0.15.7/LICENSE
 	source = install-method
 	sha256sums = d48b1571cf2a471c7e1ee8aad052071db0d15d474bb5e2ca805f613b7cfd1631
 	sha256sums = 4d6db8b1fdb0b4613b9f7e5477d58165a6daac803e8a9fd4e4cf0694fa01bf52
-	source_x86_64 = dotenc-0.15.6-x86_64.tar.gz::https://github.com/dotenc/dotenc/releases/download/v0.15.6/dotenc-linux-x64.tar.gz
-	sha256sums_x86_64 = b4d64ad2cfc6e30e4a01740d85e287cb0b5b77e2f927745f2b74fa541a323a0a
-	source_aarch64 = dotenc-0.15.6-aarch64.tar.gz::https://github.com/dotenc/dotenc/releases/download/v0.15.6/dotenc-linux-arm64.tar.gz
-	sha256sums_aarch64 = 920716cc4b5a7dec322f20908ce13c93d36008510e2683e3f340f8e73ffbacb0
+	source_x86_64 = dotenc-0.15.7-x86_64.tar.gz::https://github.com/dotenc/dotenc/releases/download/v0.15.7/dotenc-linux-x64.tar.gz
+	sha256sums_x86_64 = c371cb83974d73906062c223e172bbeac2c5b7d0d038721231ff8049e99985e6
+	source_aarch64 = dotenc-0.15.7-aarch64.tar.gz::https://github.com/dotenc/dotenc/releases/download/v0.15.7/dotenc-linux-arm64.tar.gz
+	sha256sums_aarch64 = 5394d250681075ce89ba39e6ad9d57bce01c3ef45465ca997d502ff66d6204ea
 
 pkgname = dotenc-bin
