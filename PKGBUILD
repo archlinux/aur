@@ -12,6 +12,13 @@ url="https://gitea.kosmos.org/raucao/regent"
 license=('Unlicense')
 depends=('gtk4' 'libadwaita' 'glib2' 'glibc' 'gcc-libs')
 makedepends=('cargo' 'meson' 'blueprint-compiler' 'git')
+# makepkg's default `lto` appends `-flto=auto` to CFLAGS, and ring and
+# secp256k1-sys compile their C through the `cc` crate, which honours it. rustc's
+# final link never passes `-flto`, so GCC's LTO plugin does not run and lld
+# reports the C symbols as undefined ("undefined symbol:
+# rustsecp256k1_v0_10_0_…"). Disable the C-flag-level LTO; Rust's own
+# `lto = true` (Cargo.toml) is unaffected.
+options=('!lto')
 provides=('regent')
 conflicts=('regent')
 source=("$pkgname::git+https://gitea.kosmos.org/raucao/regent.git")

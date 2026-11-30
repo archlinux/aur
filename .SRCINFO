@@ -16,6 +16,7 @@ pkgbase = regent-git
 	depends = gcc-libs
 	provides = regent
 	conflicts = regent
+	options = !lto
 	source = regent-git::git+https://gitea.kosmos.org/raucao/regent.git
 	sha256sums = SKIP
 
