@@ -1,6 +1,6 @@
 pkgbase = edgar-ssh
 	pkgdesc = A small utility to maintain SSH config files
-	pkgver = 6.0
+	pkgver = 7.1
 	pkgrel = 1
 	url = https://git.umaneti.net/edgar/about/
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = edgar-ssh
 	makedepends = python-wheel
 	depends = python
 	depends = python-yaml
-	source = https://git.umaneti.net/edgar/snapshot/edgar-6.0.tar.gz
-	sha256sums = fb5fcc96cc271f0de76df0057f78c065f3520307aad6102fbb5417ae256f081f
+	source = https://git.umaneti.net/edgar/snapshot/edgar-7.1.tar.gz
+	sha256sums = 94b5994b1b7e4693f0c7fc11be9b3b9f46a9862c13f0692d8c7f1172b3d28628
 
 pkgname = edgar-ssh
