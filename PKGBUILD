@@ -1,14 +1,14 @@
 pkgname=mcpls
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=1
 url="https://github.com/bug-ops/mcpls"
 pkgdesc="Universal MCP to LSP bridge - expose Language Server Protocol capabilities as MCP tools for AI agents"
 arch=(x86_64 aarch64)
 license=(Apache-2.0 MIT)
-: "${_fragment:=tag=v0.10.0}"
+: "${_fragment:=tag=v0.11.0}"
 source=("git+$url.git#$_fragment")
 makedepends=(git cargo)
-md5sums=('29275cf906ae8e8fb27008937cd3855e')
+md5sums=('a17733876870e2451b8bee98c7512b9d')
 
 pkgver() {
 	cd "$pkgname"

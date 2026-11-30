@@ -1,6 +1,6 @@
 pkgbase = mcpls
 	pkgdesc = Universal MCP to LSP bridge - expose Language Server Protocol capabilities as MCP tools for AI agents
-	pkgver = 0.10.0
+	pkgver = 0.11.0
 	pkgrel = 1
 	url = https://github.com/bug-ops/mcpls
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = mcpls
 	license = MIT
 	makedepends = git
 	makedepends = cargo
-	source = git+https://github.com/bug-ops/mcpls.git#tag=v0.10.0
-	md5sums = 29275cf906ae8e8fb27008937cd3855e
+	source = git+https://github.com/bug-ops/mcpls.git#tag=v0.11.0
+	md5sums = a17733876870e2451b8bee98c7512b9d
 
 pkgname = mcpls
