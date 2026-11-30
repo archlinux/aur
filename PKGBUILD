@@ -10,7 +10,7 @@
 # Contributor: Gavin Luo <lunt.luo@gmail.com>
 
 pkgbase=zen-browser-i18n
-pkgver=1.24.2b
+pkgver=1.25b
 pkgrel=1
 
 _languages=(
@@ -101,7 +101,7 @@ source=(
   '0004-Use-wasm32-wasip1-target.patch'
   'Use-Zen-langpack-EID.patch'
 )
-sha256sums=('61435d4fd7df83f216d0d18cbc6686d43ecbaf8b79cf159c10604c229d628dff'
+sha256sums=('90e9e7628b15f61e26d53fb49adfe1e8dd17dd7d1510ff0b246938364f967b1e'
             '28b086f5492d8e6731fe0dfe34a2e4c6d4d502a9eefa15a31e44b5788cf4df89'
             '90ee92d93beeeeb8d0838f51312d9a2ece17631cdf0a2d2fdc96a5e6be898018')
 
