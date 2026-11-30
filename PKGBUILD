@@ -2,7 +2,7 @@
 # Maintainer: Donald Webster <fryfrog at gmail dot com>
 
 pkgname='unpackerr'
-pkgver=1.0.1
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='Extracts downloads so Radarr, Sonarr, Lidarr or Readarr may import them.'
 url='https://unpackerr.zip'
@@ -19,8 +19,8 @@ optdepends=(
 )
 backup=('etc/unpackerr/unpackerr.conf')
 install=unpackerr.install
-source=("unpackerr-1.0.1.tar.gz::https://github.com/Unpackerr/unpackerr/releases/download/v1.0.1/unpackerr-1.0.1.tar.gz")
-sha256sums=('2549b8f3f1dd837d8b3ffee2ea632a740a664475ddae19854627b7a982fe425d')
+source=("unpackerr-1.1.0.tar.gz::https://github.com/Unpackerr/unpackerr/releases/download/v1.1.0/unpackerr-1.1.0.tar.gz")
+sha256sums=('11e518ed3a8657c8af014aa533b96bfd2702a984a7629babb6ff5bfb63880bdc')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
