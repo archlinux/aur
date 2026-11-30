@@ -1,6 +1,6 @@
 pkgbase = configarr-bin
 	pkgdesc = Sync TRaSH Guides and custom configs with Sonarr and Radarr
-	pkgver = 1.40.0
+	pkgver = 1.41.1
 	pkgrel = 1
 	url = https://github.com/raydak-labs/configarr
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = configarr-bin
 	provides = configarr
 	conflicts = configarr
 	options = !debug
-	source = configarr-bin-1.40.0-LICENSE::https://raw.githubusercontent.com/raydak-labs/configarr/v1.40.0/LICENSE
+	source = configarr-bin-1.41.1-LICENSE::https://raw.githubusercontent.com/raydak-labs/configarr/v1.41.1/LICENSE
 	sha256sums = 3c2c95ba9cd306762be1d3636575c0051b076831d197d9d3be9d1000c622025d
-	source_x86_64 = configarr-bin-1.40.0-x86_64.tar.xz::https://github.com/raydak-labs/configarr/releases/download/v1.40.0/configarr-linux-x64.tar.xz
-	sha256sums_x86_64 = 896d50b15d909d865eb7c4d5b3c0a59361358d203820c4a044d6b9736260ef0b
-	source_aarch64 = configarr-bin-1.40.0-aarch64.tar.xz::https://github.com/raydak-labs/configarr/releases/download/v1.40.0/configarr-linux-arm64.tar.xz
-	sha256sums_aarch64 = f0d50d34ef4aab49714a43c321cc772da1da432cf214eaa3d43017f769945ad9
+	source_x86_64 = configarr-bin-1.41.1-x86_64.tar.xz::https://github.com/raydak-labs/configarr/releases/download/v1.41.1/configarr-linux-x64.tar.xz
+	sha256sums_x86_64 = 3aade6fffd9411a11d62042ecde596f319a0c04ce7bb7c8529d5b58a7a2718df
+	source_aarch64 = configarr-bin-1.41.1-aarch64.tar.xz::https://github.com/raydak-labs/configarr/releases/download/v1.41.1/configarr-linux-arm64.tar.xz
+	sha256sums_aarch64 = 00fe0ade07b85ec0c21e942a536d94a32209d52d26a7dc67c31de86e0ad2d105
 
 pkgname = configarr-bin
