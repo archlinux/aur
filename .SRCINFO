@@ -1,6 +1,6 @@
 pkgbase = fast-text-editor-bin
 	pkgdesc = A fast customised text editor in rust
-	pkgver = 0.9.1
+	pkgver = 0.9.2
 	pkgrel = 1
 	url = https://github.com/Fast-Text-editor/Fast-text-editor
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = fast-text-editor-bin
 	depends = libgcc
 	conflicts = fast-text-editor
 	options = !strip
-	source_x86_64 = fast-text-editor-x86_64-0.9.1.tgz::https://github.com/Fast-Text-editor/Fast-text-editor/releases/download/v0.9.1/fast-text-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 8a40d176acdca10dc7b26f9ba909ad795628b96375e6d218276de7f2527e9795
-	source_aarch64 = fast-text-editor-aarch64-0.9.1.tgz::https://github.com/Fast-Text-editor/Fast-text-editor/releases/download/v0.9.1/fast-text-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 9daa6f7246407248f16daf15b2c73c5409ca8435e1a5ba66c3b37d4c4f5dbc39
+	source_x86_64 = fast-text-editor-x86_64-0.9.2.tgz::https://github.com/Fast-Text-editor/Fast-text-editor/releases/download/v0.9.2/fast-text-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 215d3fb5d55abaea72f7dc7202729968d1ed7ababf93e7acfdb22cb6c04d3a2b
+	source_aarch64 = fast-text-editor-aarch64-0.9.2.tgz::https://github.com/Fast-Text-editor/Fast-text-editor/releases/download/v0.9.2/fast-text-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 7bb40358dbbb3edbd74b7da08c70683dd9e13421bb7ece4c62e6cd40152eaed5
 
 pkgname = fast-text-editor-bin
