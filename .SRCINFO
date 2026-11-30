@@ -1,7 +1,7 @@
 pkgbase = ttf-inter-hinted
 	pkgdesc = Inter, a typeface designed for UI legibility, tuned with fonttune (optionally Nerd Fonts patched)
 	pkgver = 4.1
-	pkgrel = 8
+	pkgrel = 9
 	url = https://rsms.me/inter/
 	arch = any
 	license = OFL-1.1
