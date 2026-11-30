@@ -4,7 +4,7 @@ pkgbase=python-sshfs
 _pyname=${pkgbase#python-}
 pkgname=("python-${_pyname}")
 #"python-${_pyname}-doc")
-pkgver=2026.11.0
+pkgver=2026.11.1
 pkgrel=1
 pkgdesc="SSH Filesystem -- Async SSH/SFTP backend for fsspec"
 arch=('any')
@@ -23,7 +23,7 @@ checkdepends=('python-pytest-asyncio'
 #             'openssh'
 #             'openbsd-netcat'
 source=("https://files.pythonhosted.org/packages/source/${_pyname:0:1}/${_pyname}/${_pyname}-${pkgver}.tar.gz")
-md5sums=('3908b85efae97f854b409e0e67e8dd48')
+md5sums=('7110f83b7010e3879669e7da9dc073e0')
 
 #prepare() {
 #    cd ${srcdir}/${_pyname}-${pkgver}
