@@ -3,7 +3,7 @@
 # Auto Upgrade: https://github.com/phnx47/pkgbuilds
 
 pkgname=moon
-pkgver=2.6.6
+pkgver=2.6.8
 pkgrel=1
 pkgdesc='Task runner and repo management tool for the web ecosystem'
 license=('MIT')
@@ -12,7 +12,7 @@ arch=('x86_64' 'aarch64')
 depends=('glibc' 'libgcc')
 makedepends=('rustup' 'cmake' 'protobuf')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('c488915d88621582274baa829ab85b06451273e409b31d6bafa43b4aba65871e')
+sha256sums=('ca8d1d03c3b607f7ae29bfb71253874b0911230586f0b017819f2f61d2d911ed')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
