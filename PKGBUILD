@@ -2,7 +2,7 @@
 # Contributor: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=compcodeR
-_pkgver=1.48.1
+_pkgver=1.50.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -56,8 +56,8 @@ optdepends=(
   r-tidytree
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('2ec7e8657486e0744e0d9b921ff9c30b')
-b2sums=('80b55365c22ca25146fd0351c58161da016491f55c3ff18be354e9fcd3817a86edeb8d88a10225b8941aaf6045a49309aad8546cf570d2a9179002cf6a6d4626')
+md5sums=('7fa3f44af3e790df449a20719a42383c')
+b2sums=('2afa9e0018360cede70689a6f6ba14c93195e514a49e982047e8a5eb4ebcefcc30a5b3b98dd32b5cc39191e3eef06940a3caeb13658691792fcfacc665502201')
 
 build() {
   mkdir build

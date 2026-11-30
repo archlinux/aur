@@ -1,6 +1,6 @@
 pkgbase = r-compcoder
 	pkgdesc = RNAseq data simulation, differential expression analysis and performance comparison of differential expression methods
-	pkgver = 1.48.1
+	pkgver = 1.50.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/compcodeR
 	arch = any
@@ -44,8 +44,8 @@ pkgbase = r-compcoder
 	optdepends = r-tcc
 	optdepends = r-testthat
 	optdepends = r-tidytree
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/compcodeR_1.48.1.tar.gz
-	md5sums = 2ec7e8657486e0744e0d9b921ff9c30b
-	b2sums = 80b55365c22ca25146fd0351c58161da016491f55c3ff18be354e9fcd3817a86edeb8d88a10225b8941aaf6045a49309aad8546cf570d2a9179002cf6a6d4626
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/compcodeR_1.50.0.tar.gz
+	md5sums = 7fa3f44af3e790df449a20719a42383c
+	b2sums = 2afa9e0018360cede70689a6f6ba14c93195e514a49e982047e8a5eb4ebcefcc30a5b3b98dd32b5cc39191e3eef06940a3caeb13658691792fcfacc665502201
 
 pkgname = r-compcoder
