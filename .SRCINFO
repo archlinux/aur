@@ -1,13 +1,13 @@
 pkgbase = vencord-bin
 	pkgdesc = The cutest Discord client mod
-	pkgver = 1.15.19
+	pkgver = 1.15.20
 	pkgrel = 1
 	url = https://vencord.dev
 	arch = any
 	license = GPL3
 	makedepends = unzip
-	source = vencord-bin-1.15.19.zip::https://github.com/Vencord/builds/archive/73deb5f181f9cc69495394c3fa706072da02f4ad.zip
-	sha256sums = cd7e4fcacca36e9e924628379f44e61b5f89e416889847e4d81f35b8f27c5a3f
+	source = vencord-bin-1.15.20.zip::https://github.com/Vencord/builds/archive/9a08a1916138f2a74d1b41139d535b545edcddd5.zip
+	sha256sums = 14c2f98b9cb39a6b023dcd3e9818c28398a5c4a62419fcffffb918370dcd0e2e
 
 pkgname = vencord-bin
 	pkgdesc = The cutest Discord client mod (replaces Vesktop's built-in Vencord)
