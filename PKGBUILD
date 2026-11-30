@@ -29,8 +29,8 @@ options=('!strip' 'staticlibs')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('3a37981104858ae52f7d81b84b7418726a569684658c313c4cb1161e2384fa0e')
-sha256sums_aarch64=('05cf56cf9c91afea88a843dd70d53a1dc8c5271cc16bc025f97a59577c93d03a')
+sha256sums_x86_64=('0a1825cb8d16e23656ae39362d8460a294d2880217c527dff659242e3bc1674a')
+sha256sums_aarch64=('c1ee6a9e0e1036d488fb6fa479bf295b279e00e668086ef583ccda762a19836c')
 
 
 case ${CARCH} in
