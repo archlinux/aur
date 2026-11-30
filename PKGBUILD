@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=bragibooks-bin
-pkgver=2.2.0
+pkgver=2.3.0
 pkgrel=1
 pkgdesc="Self-hosted audiobook library organizer with metadata matching and m4b merging"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/bragibooks_${pkgver}_linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/bragibooks_${pkgver}_linux-arm64.tar.gz")
-sha256sums_x86_64=('c2fb6e3732e372fc2b65082474c75afc9a44bd29b277ff8558f6b1431724d2c9')
-sha256sums_aarch64=('d1a4fbb213b381c5dc286a8c5924bbabd507408ef0b9b4404c5ec1ca2836e313')
+sha256sums_x86_64=('48f2b374c6eab0b805b3f10c8b268156e6efaeed5acae6d125a2e59ac1c9e3f0')
+sha256sums_aarch64=('3553436cf40b3101d4e67e93c9527aded3c1b382534c923c1744604ca4f2719e')
 
 package() {
   install -Dm755 "bragibooks" "${pkgdir}/usr/bin/bragibooks"
