@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-ca-valencia
 	pkgdesc = Catalan (Valencian) language pack for Firefox Nightly
-	pkgver = 163.0a1.20261129.091950
+	pkgver = 163.0a1.20261130.095155
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-ca-valencia
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-ca-valencia-163.0a1.20261129.091950.xpi
-	source = firefox-nightly-i18n-ca-valencia-163.0a1.20261129.091950.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-163.0a1.ca-valencia.langpack.xpi
-	sha256sums = 8052ff5488733666dc0eaee4142cf966af914a52ee7206f416a659ef35ff9729
+	noextract = firefox-nightly-i18n-ca-valencia-163.0a1.20261130.095155.xpi
+	source = firefox-nightly-i18n-ca-valencia-163.0a1.20261130.095155.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-163.0a1.ca-valencia.langpack.xpi
+	sha256sums = b40576a1cc91a144bae2dd9bcde48a73c38c90c5839afae19e6c9c84e0dd98a0
 
 pkgname = firefox-nightly-i18n-ca-valencia
