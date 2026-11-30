@@ -1,7 +1,7 @@
 # Maintainer: Guiradev <aur.evacuate190@passinbox.com>
 
 pkgname=gentle-ai
-pkgver=5.0.0
+pkgver=5.1.0
 pkgrel=1
 pkgdesc="CLI tool to manage and configure AI coding agents ecosystems"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('glibc')
 makedepends=('go')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('46681f4beeaaecf3048418b20bb8bccc18af330534f7c666df7818c7510ef6a6')
+sha256sums=('842af1d5dcf233eac601e18542256f5ee6a2ec0dd64ee6eeaa5b4a3786c110b0')
 
 prepare() {
   cd "${pkgname}-${pkgver}"

@@ -1,6 +1,6 @@
 pkgbase = gentle-ai
 	pkgdesc = CLI tool to manage and configure AI coding agents ecosystems
-	pkgver = 5.0.0
+	pkgver = 5.1.0
 	pkgrel = 1
 	url = https://github.com/Gentleman-Programming/gentle-ai
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = gentle-ai
 	license = MIT
 	makedepends = go
 	depends = glibc
-	source = gentle-ai-5.0.0.tar.gz::https://github.com/Gentleman-Programming/gentle-ai/archive/v5.0.0.tar.gz
-	sha256sums = 46681f4beeaaecf3048418b20bb8bccc18af330534f7c666df7818c7510ef6a6
+	source = gentle-ai-5.1.0.tar.gz::https://github.com/Gentleman-Programming/gentle-ai/archive/v5.1.0.tar.gz
+	sha256sums = 842af1d5dcf233eac601e18542256f5ee6a2ec0dd64ee6eeaa5b4a3786c110b0
 
 pkgname = gentle-ai
