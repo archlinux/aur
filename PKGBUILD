@@ -1,7 +1,7 @@
 # Maintainer: oysstu <oysstu at gmail dot com>
 
 pkgname=gz-cmake5
-pkgver=5.1.1
+pkgver=5.2.0
 pkgrel=1
 _pkgmaj=${pkgver%%.*}
 _pkgbase=${pkgname::-${#_pkgmaj}}
@@ -12,7 +12,7 @@ license=('Apache-2.0')
 makedepends=('cmake' 'doxygen')
 provides=("${_pkgbase}=${_pkgmaj}")
 source=("https://github.com/gazebosim/${_pkgbase}/archive/${pkgname}_${pkgver}.tar.gz")
-sha256sums=('5424e481b765e7e88347c167e87b1c89f152ded2f8bbc7f24c7559ea3694f83f')
+sha256sums=('7537f4a110eecee76883b357a47425173ce3f3b6c814cb97737f53ddbb948e9f')
 
 build() {
   cmake -B build -S "${_pkgbase}-${pkgname}_${pkgver}" \
