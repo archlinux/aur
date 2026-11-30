@@ -1,7 +1,7 @@
 # Maintainer: illusory <becomeillusory@gmail.com>
 # 自用维护：仅信任官方 GitHub release 资产，sha256 锁定官方 SHA256SUMS.txt。
 pkgname=soundcraft-private-bin
-pkgver=0.20.1
+pkgver=0.21.0
 pkgrel=4
 pkgdesc='自用维护：开源 clean-room 版 Pro Tools 替代（DAW 音频），上游 storytold/soundcraft'
 arch=('x86_64')
@@ -27,7 +27,7 @@ optdepends=('alsa-lib: sound support'
             'xdg-desktop-portal: native desktop integration and file dialogs'
             'cups: printing support')
 source=("${_gh_mirror}https://github.com/storytold/soundcraft/releases/download/v${pkgver}/soundcraft-${pkgver}-linux-x86_64.pkg.tar.zst")
-sha256sums=('fa629b37c70c03ed89e5e20617a049de725fc28cbb50a7f4cbcd4c3c26a3727d')
+sha256sums=('13732168c810e3294de1dc1ba5ad78e85fbafa9f8eb558aea8d4226912b7b30d')
 
 package() {
   bsdtar -xf "$srcdir/soundcraft-$pkgver-linux-x86_64.pkg.tar.zst" \
