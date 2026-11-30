@@ -1,0 +1,23 @@
+pkgbase = thedot-cursor-theme
+	pkgdesc = Mouse cursor theme made of circles (Dark/Light/Transparent), with extra Xcursor sizes (incl. 22px) and a scalable SVG tree for GNOME 50+
+	pkgver = 1.0
+	pkgrel = 1
+	url = https://www.gnome-look.org/p/1244392
+	install = thedot-cursor-theme.install
+	arch = any
+	license = MIT
+	makedepends = curl
+	makedepends = jq
+	makedepends = perl
+	makedepends = python
+	makedepends = python-numpy
+	makedepends = python-pillow
+	options = !strip
+	options = !docs
+	options = !debug
+	source = xcursor-add-sizes.py
+	source = xcursor-to-scalable.py
+	sha256sums = 6e1cbbcbe985f13a077b380944646e6467e3fba6ba6e89ffa691372f0982433f
+	sha256sums = 94b535771dcfe40ec606295f5929cbbcb9cd309dff4c1e4d7c9a7c4babf20798
+
+pkgname = thedot-cursor-theme
