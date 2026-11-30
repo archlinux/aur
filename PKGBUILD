@@ -1,10 +1,10 @@
 # Maintainer: Axel Haustant <noirbizarre@gmail.com>
 #
-# Source package. `0.7.0` and `a924ff21e7bf230a02fd615145bdd365d0cf4703233eb6b5c696d2f722c373d2` are substituted by
+# Source package. `0.9.0` and `b5d3d2473c5c75c0de7cdd458ec7511c5aeed04c557aa1712392debf1dfbcb0e` are substituted by
 # .github/workflows/aur.yaml from the published release assets.
 
 pkgname=git-wipe
-pkgver=0.7.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="Wipe out merged local branches and worktrees"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ license=('MIT')
 # `git` is a runtime dependency, not just a build one: every operation shells
 # out to it, and the test suite builds real repositories with it.
 depends=('gcc-libs' 'glibc' 'git')
-makedepends=('cargo')
+makedepends=('cargo' 'jq')
 # makepkg adds `-flto=auto` to CFLAGS, and `ring`'s build script (via the `cc`
 # crate) picks it up: its objects become GCC LTO bytecode that rustc's lld
 # linker cannot read, so the link fails with "undefined symbol: ring_core_*".
@@ -30,53 +30,74 @@ conflicts=('git-synchronizer')
 replaces=('git-synchronizer')
 # The project tags without a `v` prefix, so the tag in the URL is `$pkgver`.
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('a924ff21e7bf230a02fd615145bdd365d0cf4703233eb6b5c696d2f722c373d2')
+sha256sums=('b5d3d2473c5c75c0de7cdd458ec7511c5aeed04c557aa1712392debf1dfbcb0e')
 
 prepare() {
-  cd "$pkgname-$pkgver"
-  # Arch's Rust package guidelines: vendor the dependency graph up front so
-  # build() can run offline with `--frozen`.
-  export RUSTUP_TOOLCHAIN=stable
-  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+	cd "$pkgname-$pkgver"
+	# Arch's Rust package guidelines: vendor the dependency graph up front so
+	# build() can run offline with `--frozen`.
+	export RUSTUP_TOOLCHAIN=stable
+	cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 
 build() {
-  cd "$pkgname-$pkgver"
-  export RUSTUP_TOOLCHAIN=stable
-  export CARGO_TARGET_DIR=target
-  # `--frozen` honours the tracked Cargo.lock shipped in the tarball, so the
-  # package is built from the exact dependency graph upstream CI tested.
-  cargo build --frozen --release --all-features
+	cd "$pkgname-$pkgver"
+	export RUSTUP_TOOLCHAIN=stable
+	export CARGO_TARGET_DIR=target
+	# Never let a failed rebuild leave a usable path from an earlier build.
+	rm -f .cargo-out-dir
+	# `--frozen` honours the tracked Cargo.lock shipped in the tarball, so the
+	# package is built from the exact dependency graph upstream CI tested.
+	# Capture messages without a pipeline so compilation failures cannot be masked.
+	cargo build --frozen --release --all-features --message-format=json-render-diagnostics \
+		> .cargo-build.json || return 1
+	local package_id
+	package_id=$(cargo pkgid --frozen) || return 1
+	# Cargo 1.100 changed its internal layout; its JSON reports OUT_DIR even
+	# for cached builds. Match the root package exactly, excluding dependencies.
+	jq -ers --arg package_id "$package_id" '
+		[.[] | select(.reason == "build-script-executed" and .package_id == $package_id) | .out_dir]
+		| if length == 1 and (.[0] | type == "string" and length > 0) then .[0]
+		else error("could not identify git-wipe OUT_DIR; inspect .cargo-build.json and rebuild") end
+	' .cargo-build.json > .cargo-out-dir || return 1
 }
 
 check() {
-  cd "$pkgname-$pkgver"
-  export RUSTUP_TOOLCHAIN=stable
-  cargo test --frozen --release --all-features
+	cd "$pkgname-$pkgver"
+	export RUSTUP_TOOLCHAIN=stable
+	cargo test --frozen --release --all-features
 }
 
 package() {
-  cd "$pkgname-$pkgver"
+	cd "$pkgname-$pkgver"
 
-  install -Dm755 target/release/git-wipe "$pkgdir/usr/bin/git-wipe"
+	install -Dm755 target/release/git-wipe "$pkgdir/usr/bin/git-wipe"
 
-  # build.rs writes the man pages and completions into the build script's
-  # OUT_DIR, which cargo places in a hash-suffixed directory.
-  local out
-  out=$(find target/release/build -type d -path '*git-wipe-*/out' -print -quit)
-  [ -n "$out" ] || return 1
+	# Use the build's recorded path rather than depending on Cargo's internal layout.
+	local out
+	if ! read -r out < .cargo-out-dir || [[ ! -d "$out" ]]; then
+		printf '%s\n' 'Missing Cargo OUT_DIR; rerun build() before packaging.' >&2
+		return 1
+	fi
+	local artifact
+	for artifact in man/git-wipe.1 completions/git-wipe.bash completions/_git-wipe completions/git-wipe.fish; do
+		if [[ ! -f "$out/$artifact" ]]; then
+			printf 'Missing generated artifact %s; rebuild git-wipe to regenerate documentation.\n' "$out/$artifact" >&2
+			return 1
+		fi
+	done
 
-  # The man pages are not a nicety: git rewrites `git wipe --help` into
-  # `git help wipe`, which runs `man git-wipe` and fails without them.
-  install -Dm644 -t "$pkgdir/usr/share/man/man1" "$out"/man/*.1
+	# The man pages are not a nicety: git rewrites `git wipe --help` into
+	# `git help wipe`, which runs `man git-wipe` and fails without them.
+	install -Dm644 -t "$pkgdir/usr/share/man/man1" "$out"/man/*.1
 
-  install -Dm644 "$out/completions/git-wipe.bash" \
-    "$pkgdir/usr/share/bash-completion/completions/git-wipe"
-  install -Dm644 "$out/completions/_git-wipe" \
-    "$pkgdir/usr/share/zsh/site-functions/_git-wipe"
-  install -Dm644 "$out/completions/git-wipe.fish" \
-    "$pkgdir/usr/share/fish/vendor_completions.d/git-wipe.fish"
+	install -Dm644 "$out/completions/git-wipe.bash" \
+		"$pkgdir/usr/share/bash-completion/completions/git-wipe"
+	install -Dm644 "$out/completions/_git-wipe" \
+		"$pkgdir/usr/share/zsh/site-functions/_git-wipe"
+	install -Dm644 "$out/completions/git-wipe.fish" \
+		"$pkgdir/usr/share/fish/vendor_completions.d/git-wipe.fish"
 
-  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+	install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+	install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 }

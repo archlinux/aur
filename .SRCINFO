@@ -1,12 +1,13 @@
 pkgbase = git-wipe
 	pkgdesc = Wipe out merged local branches and worktrees
-	pkgver = 0.7.0
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/noirbizarre/git-wipe
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = cargo
+	makedepends = jq
 	depends = gcc-libs
 	depends = glibc
 	depends = git
@@ -15,7 +16,7 @@ pkgbase = git-wipe
 	replaces = git-synchronizer
 	options = !lto
 	options = !debug
-	source = git-wipe-0.7.0.tar.gz::https://github.com/noirbizarre/git-wipe/releases/download/0.7.0/git-wipe-0.7.0.tar.gz
-	sha256sums = a924ff21e7bf230a02fd615145bdd365d0cf4703233eb6b5c696d2f722c373d2
+	source = git-wipe-0.9.0.tar.gz::https://github.com/noirbizarre/git-wipe/releases/download/0.9.0/git-wipe-0.9.0.tar.gz
+	sha256sums = b5d3d2473c5c75c0de7cdd458ec7511c5aeed04c557aa1712392debf1dfbcb0e
 
 pkgname = git-wipe
