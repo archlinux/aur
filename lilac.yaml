@@ -1,0 +1,20 @@
+build_prefix: extra-x86_64
+
+maintainers:
+  - github: lucaszhou007
+    email: lucaszhou007@gmail.com
+
+update_on:
+  - source: pypi
+    pypi: pyhumps
+
+pre_build_script: |
+  if getattr(_G, 'newver', None):
+      update_pkgver_and_pkgrel(_G.newver)
+  else:
+      # forced rebuild (lilac <pkg> without a new upstream version)
+      update_pkgrel()
+
+post_build_script: |
+  git_pkgbuild_commit()
+  update_aur_repo()
