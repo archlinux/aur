@@ -1,6 +1,6 @@
 pkgbase = swaync-git
 	pkgdesc = A simple notification daemon with a GTK panel for checking previous notifications like other DEs
-	pkgver = r677.0d9266d
+	pkgver = r691.274bb76
 	pkgrel = 1
 	url = https://github.com/ErikReider/SwayNotificationCenter
 	arch = x86_64
@@ -22,7 +22,6 @@ pkgbase = swaync-git
 	depends = libpulse
 	depends = gvfs
 	depends = libnotify
-	depends = granite7
 	depends = blueprint-compiler
 	depends = libadwaita
 	provides = swaync
