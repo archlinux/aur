@@ -1,0 +1,4 @@
+[python-functionfs]
+source = "github"
+github = "vpelletier/python-functionfs"
+use_max_tag = true
