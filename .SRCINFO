@@ -1,7 +1,7 @@
 pkgbase = nythera-lib-git
 	pkgdesc = Shared infrastructure for Nythera Shell and Files
 	pkgver = 0.1.0.r17.gbc201312d9aa
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/Nythera-Dev/NytheraLib
 	arch = x86_64
 	license = MIT
@@ -15,6 +15,15 @@ pkgbase = nythera-lib-git
 	makedepends = toml11>=4.4
 	makedepends = toml11<5
 	makedepends = wayland-protocols
+	depends = libblake3
+	depends = xxhash
+	depends = exiv2
+	depends = ffmpeg
+	depends = gdk-pixbuf2
+	depends = libarchive
+	depends = libxml2
+	depends = poppler-glib
+	depends = sqlite
 	depends = cairo
 	depends = curl
 	depends = fontconfig

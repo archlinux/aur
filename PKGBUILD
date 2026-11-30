@@ -2,12 +2,12 @@
 _pkgname=nythera-lib
 pkgname=${_pkgname}-git
 pkgver=0.1.0.r17.gbc201312d9aa
-pkgrel=2
+pkgrel=3
 pkgdesc='Shared infrastructure for Nythera Shell and Files'
 arch=(x86_64)
 url='https://github.com/Nythera-Dev/NytheraLib'
 license=(MIT Apache-2.0)
-depends=(cairo curl fontconfig freetype2 glib2 glibc harfbuzz libgcc libglvnd libjxl
+depends=(libblake3 xxhash exiv2 ffmpeg gdk-pixbuf2 libarchive libxml2 poppler-glib sqlite cairo curl fontconfig freetype2 glib2 glibc harfbuzz libgcc libglvnd libjxl
          librsvg libstdc++ libwebp libxkbcommon md4c nlohmann-json pango
          tomlplusplus wayland zlib)
 makedepends=(cmake git meson ninja pkgconf stb 'toml11>=4.4' 'toml11<5' wayland-protocols)
