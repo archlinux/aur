@@ -1,6 +1,6 @@
 pkgbase = wendy
 	pkgdesc = Wendy CLI - Remote device debugging and deployment for Raspberry Pi, NVIDIA Jetson, and other Linux devices
-	pkgver = 2026.11.27_165438
+	pkgver = 2026.11.30_181953
 	pkgrel = 1
 	url = https://wendy.dev
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = wendy
 	depends = ca-certificates
 	provides = wendy
 	conflicts = wendy-git
-	source_x86_64 = wendy-2026.11.27-165438-x86_64.tar.gz::https://github.com/wendylabsinc/wendy-agent/releases/download/2026.11.27-165438/wendy-cli-linux-amd64-2026.11.27-165438.tar.gz
-	sha256sums_x86_64 = cd05f0fe9a02c68ff8683cd825109a370323d279311bc033685fca086261a84e
-	source_aarch64 = wendy-2026.11.27-165438-aarch64.tar.gz::https://github.com/wendylabsinc/wendy-agent/releases/download/2026.11.27-165438/wendy-cli-linux-arm64-2026.11.27-165438.tar.gz
-	sha256sums_aarch64 = 3631aa601c260f6b23d4356e56632db4665dc89a84d86d86e03921cb4e45372c
+	source_x86_64 = wendy-2026.11.30-181953-x86_64.tar.gz::https://github.com/wendylabsinc/wendy-agent/releases/download/2026.11.30-181953/wendy-cli-linux-amd64-2026.11.30-181953.tar.gz
+	sha256sums_x86_64 = fdb69daa40774191044473ca3c2fc822cde5e7c6c926544a6e5bfd781774e306
+	source_aarch64 = wendy-2026.11.30-181953-aarch64.tar.gz::https://github.com/wendylabsinc/wendy-agent/releases/download/2026.11.30-181953/wendy-cli-linux-arm64-2026.11.30-181953.tar.gz
+	sha256sums_aarch64 = 1203fc914ed21a63afdb7e9a57fc2d6a237de0b79b2d012201405ecdd501dfb7
 
 pkgname = wendy
