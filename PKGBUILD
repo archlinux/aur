@@ -6,7 +6,7 @@
 # Maintainer: Andy Brennan <andy@hund.io>
 
 pkgname=studio-3t
-pkgver=2026.13.1
+pkgver=2026.16.0
 pkgrel=1
 pkgdesc="The Professional Client, IDE and GUI for MongoDB"
 arch=('x86_64')
@@ -19,7 +19,7 @@ replaces=('mongochef')
 
 source=("$pkgname-$pkgver.tar.gz::https://download.studio3t.com/studio-3t/linux/${pkgver}/${pkgname}-linux-x64.tar.gz")
 
-sha256sums=('d3352c8f555b6f60c424edbfade6b29077ec83af791cc16f7d84df743b600da8')
+sha256sums=('7dbd40055adee3e8fe0736ef874106bdb7650320d63a296b3ed94cd1b1105998')
 
 prepare() {
   # Extract, rename and add execution permision
