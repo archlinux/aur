@@ -1,8 +1,8 @@
 # Maintainer: oysstu <oysstu at gmail dot com>
 
 pkgname=gz-common6
-pkgver=6.4.0
-pkgrel=3
+pkgver=6.4.1
+pkgrel=1
 _pkgmaj=${pkgver%%.*}
 _pkgbase=${pkgname::-${#_pkgmaj}}
 pkgdesc="Gazebo Common, a component of Gazebo, provides a set of libraries that cover many different use cases."
@@ -28,7 +28,7 @@ makedepends=(
   )
 provides=("${_pkgbase}=${_pkgmaj}")
 source=("https://github.com/gazebosim/${_pkgbase}/archive/${pkgname}_${pkgver}.tar.gz")
-sha256sums=('796f91d56a340ab96d5e0d3020e56386cb2299c00835953386ba2e2ee10b41bc')
+sha256sums=('33c2a8a21be0890516b5a2ffc70eb50f9799e06e8122795262c605584140d8f5')
 
 prepare() {
   cd "${_pkgbase}-${pkgname}_${pkgver}"

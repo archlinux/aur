@@ -1,7 +1,7 @@
 pkgbase = gz-common6
 	pkgdesc = Gazebo Common, a component of Gazebo, provides a set of libraries that cover many different use cases.
-	pkgver = 6.4.0
-	pkgrel = 3
+	pkgver = 6.4.1
+	pkgrel = 1
 	url = https://github.com/gazebosim/gz-common
 	arch = any
 	license = Apache-2.0
@@ -19,7 +19,7 @@ pkgbase = gz-common6
 	depends = tinyxml2
 	depends = util-linux-libs
 	provides = gz-common=6
-	source = https://github.com/gazebosim/gz-common/archive/gz-common6_6.4.0.tar.gz
-	sha256sums = 796f91d56a340ab96d5e0d3020e56386cb2299c00835953386ba2e2ee10b41bc
+	source = https://github.com/gazebosim/gz-common/archive/gz-common6_6.4.1.tar.gz
+	sha256sums = 33c2a8a21be0890516b5a2ffc70eb50f9799e06e8122795262c605584140d8f5
 
 pkgname = gz-common6
