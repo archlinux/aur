@@ -1,13 +1,15 @@
 # Maintainer: Rubin Simons <me@rubin55.org>
 
 pkgname=ares-commander
-pkgver=2026.3.1.4145
+pkgver=2027.2.1.3142
 pkgrel=1
 pkgdesc="DWG compatible 2D and 3D CAD software"
 url="https://www.graebert.com/cad-software/ares-commander/"
 arch=(x86_64)
 license=(LicenseRef-Graebert)
 depends=(
+  alsa-lib
+  brotli
   dbus
   expat
   fontconfig
@@ -18,27 +20,24 @@ depends=(
   hicolor-icon-theme
   jbigkit
   libcups
+  libevent
   libgcc
   libglvnd
   libice
   libjpeg-turbo
+  libpulse
   libsm
   libstdc++
   libx11
   libxcb
-  libxcomposite
-  libxdamage
-  libxext
-  libxfixes
   libxkbcommon
   libxkbcommon-x11
-  libxml2-legacy
-  libxrandr
-  libxslt
-  libxtst
   nspr
   nss
+  openssl
+  opus
   pcre2
+  xcb-util-cursor
   xcb-util-image
   xcb-util-keysyms
   xcb-util-renderutil
@@ -46,13 +45,14 @@ depends=(
   zlib
   zstd
 )
+optdepends=('dotnet-runtime>=8.0: .NET add-ins')
 # Prebuilt binaries; do not strip them or make a debug package.
 options=(!strip !debug)
 _year=${pkgver%%.*}
 _app="ARES Commander $_year"
 _src=ARES-Commander-$_year-${pkgver#20}-x86_64
-source=("https://files.graebert.com/ares/${pkgver#20}/$_src.tbz2")
-sha256sums=('0fb06fbd6efe21918eaa45f8f2bdf0927d6f78389fc4c5107cc288061e21fa53')
+source=("https://files.graebert.com/ares/${pkgver#20}/$_src.tar.zst")
+sha256sums=('83b4dd4bcad77bcfdf26e24b2cbbcb269d84e7e022303a3745a2f8516c6701b8')
 
 package() {
   cd "$_src/opt/graebert-gmbh/$_app"
@@ -74,8 +74,10 @@ for a; do
   [ -e "\$a" ] && a=\$(realpath -- "\$a")
   set -- "\$@" "\$a"
 done
-# The bundled Qt 5.9 has only the xcb platform plugin
+# The bundled Qt has only the xcb platform plugin
 export QT_QPA_PLATFORM=xcb
+# Let the .NET 8 code run on a newer .NET runtime
+export DOTNET_ROLL_FORWARD=Major
 cd "/opt/$pkgname/Linux" && exec ./ARESC "\$@"
 EOF
 
