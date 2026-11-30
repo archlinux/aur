@@ -1,6 +1,6 @@
 pkgbase = holon-bin
 	pkgdesc = Local workbench for always-on AI agents
-	pkgver = 0.61.1
+	pkgver = 0.62.0
 	pkgrel = 1
 	url = https://github.com/holon-run/holon
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = holon-bin
 	provides = holon
 	conflicts = holon
 	options = !debug
-	source = holon-bin-0.61.1-LICENSE::https://raw.githubusercontent.com/holon-run/holon/v0.61.1/LICENSE
+	source = holon-bin-0.62.0-LICENSE::https://raw.githubusercontent.com/holon-run/holon/v0.62.0/LICENSE
 	sha256sums = f7f222f158ee8777294fb46434f69658fcec61cf116c7614d2aaa0e6fe1d14de
-	source_x86_64 = holon-bin-0.61.1-x86_64.tar.gz::https://github.com/holon-run/holon/releases/download/v0.61.1/holon-linux-amd64.tar.gz
-	sha256sums_x86_64 = 7a77cda152b3e7acad5c7faaa540a147a4cf1c415d173f902167272eec9923af
+	source_x86_64 = holon-bin-0.62.0-x86_64.tar.gz::https://github.com/holon-run/holon/releases/download/v0.62.0/holon-linux-amd64.tar.gz
+	sha256sums_x86_64 = fac38ef8d20b9ad309add5bcc2d06983fa68e06715c619eeb2824f2612cab795
 
 pkgname = holon-bin
