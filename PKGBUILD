@@ -1,7 +1,7 @@
 # Maintainer: huochenghai <huochenghai@gmail.com>
 _basepkgname="syncclipboard"
 pkgname=${_basepkgname}-desktop-bin
-pkgver="3.3.4"
+pkgver="3.3.5"
 pkgrel=1
 pkgdesc="跨平台剪贴板同步、历史记录管理工具 / Cross-platform cipboard syncing, history management tool"
 arch=("x86_64")
@@ -14,7 +14,7 @@ license=("MIT")
 
 source=("${pkgname}-${pkgver}.AppImage::${_githuburl}/releases/download/v${pkgver}/SyncClipboard_linux_x64.AppImage"
     'LICENSE::https://raw.githubusercontent.com/Jeric-X/SyncClipboard/master/LICENSE')
-sha256sums=('edc8a1996878fa2786cea2e27858fcf5afdbe5b906cbff0e0cd40e291bf5a3e8'
+sha256sums=('75702168f9527f8442a7f390464b0e434087efcb2585a2b7fed391028c62c105'
             'dfa38ed49c5407a5d8685c935703eb0bf8233db9f8c40700fd9059aff2a7e22f')
 
 package() {
