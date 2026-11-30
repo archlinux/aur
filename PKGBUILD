@@ -1,7 +1,7 @@
 # Maintainer: Connor Etherington <connor@agentics.co.za>
 # ---
 pkgname=agentics-agentboard
-pkgver=0.3.338
+pkgver=0.3.339
 pkgrel=1
 pkgdesc="Agentics AgentBoard - the desktop PowerBoard host, an encrypted Agentics component decrypted and run at runtime by the Agentics launcher"
 arch=('x86_64')
@@ -9,11 +9,11 @@ url="https://agentics.co.za"
 license=('custom')
 depends=('agentics')
 options=('!strip' '!debug')
-source=("agentics-agentboard-0.3.338-x86_64::https://repo.agentics.co.za/x86_64/agentics-agentboard-0.3.338-x86_64")
-sha512sums=('c185c3210fd97bcfc7333b9d70078096bc40bc01f6cddde86d8f6ca1bc78e7c865969a5d85a17234ec80902932ff20ddbf496fc46eb71bbb127dfca0b4a40a39')
+source=("agentics-agentboard-0.3.339-x86_64::https://repo.agentics.co.za/x86_64/agentics-agentboard-0.3.339-x86_64")
+sha512sums=('bddd7e6938f6d4dec8fbe69057dfb7fd0c66c6bf297622ec161271d35941af1400c865e75fc18fe706cebc2bbe8711f4e3b5239607b4c462e6993583f3964041')
 
 package() {
-  install -Dm644 "$srcdir/agentics-agentboard-0.3.338-x86_64" "$pkgdir/opt/agentics/components/agentboard/0.3.338/agentboard-0.3.338-linux-amd64.enc"
+  install -Dm644 "$srcdir/agentics-agentboard-0.3.339-x86_64" "$pkgdir/opt/agentics/components/agentboard/0.3.339/agentboard-0.3.339-linux-amd64.enc"
   install -dm755 "$pkgdir/usr/share/doc/agentics-agentboard"
   printf '%s\n' \
     'agentics-agentboard ships the encrypted Agentics agentboard component.' \
