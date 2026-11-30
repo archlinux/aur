@@ -1,11 +1,13 @@
 # Maintainer: Sokpiseth Thin <sokpiseth.thin@gmail.com>
 pkgname=rustzone
-pkgver=0.2.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="Native GPUI student client for DMU LearningZone"
 arch=('x86_64')
 url="https://github.com/qwlp/rustzone"
 license=('MIT')
+# Native TLS objects do not link reliably with makepkg's C/C++ LTO flags.
+options=('!lto')
 depends=(
   'fontconfig'
   'gcc-libs'
@@ -16,10 +18,15 @@ depends=(
   'vulkan-icd-loader'
   'xdg-utils'
 )
-makedepends=('cargo' 'pkgconf')
-optdepends=('chromium: 1-click DMU SSO sign-in popup')
+makedepends=('cargo' 'clang' 'pkgconf')
+optdepends=(
+  'chromium: 1-click DMU SSO sign-in popup'
+  'libreoffice-fresh: inline Word and PowerPoint previews'
+  'libsecret: store DMU credentials in the system keyring'
+  'libnotify: desktop notifications for new grades, slides, and announcements'
+)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('315ddf5aad46d6f3889f154e3d744e4bd79b25b0bc2b7bde118899aa20736504')
+sha256sums=('edfc210ea622c727cdd16e7db7a7da6927a4f6e4c94e256abf0deeec6b698472')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -38,7 +45,7 @@ check() {
   cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
-  cargo test --frozen
+  cargo test --frozen --release
 }
 
 package() {
