@@ -1,20 +1,24 @@
 # Maintainer: Philippe Proulx <eeppeliteloop@gmail.com>
 pkgname=jome
-pkgver=1.5.0
+pkgver=1.6.0
 pkgrel=1
 pkgdesc='Keyboard centric emoji picker desktop application'
 arch=(i686 x86_64)
 url=https://github.com/eepp/jome
 license=(MIT)
-depends=(qt5-base)
-makedepends=(qt5-base 'cmake>=3.30.0' 'boost>=1.70.0')
+depends=(qt6-base fmt)
+makedepends=(qt6-base fmt 'cmake>=3.24.0' nlohmann-json)
+optdepends=('qt6-wayland: native Wayland support'
+            'wl-clipboard: copy to the clipboard with `-b` (Wayland)'
+            'xclip: copy to the clipboard with `-b` (X11)')
 source=(https://github.com/eepp/jome/releases/download/v$pkgver/jome-$pkgver.tar.gz)
-sha1sums=(216170d6fc1519309dc4d7c7e8451e8aa9d6d100)
+sha1sums=(efe5aa70a27c631b5aceaa572a4e4b35472dcb94)
 
 build() {
   cmake -S "$srcdir/$pkgname-$pkgver" -B build \
-    -DCMAKE_BUILD_TYPE=release \
-    -DCMAKE_INSTALL_PREFIX=/usr
+    -DCMAKE_BUILD_TYPE=None \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -Wno-dev
   cmake --build build
 }
 
