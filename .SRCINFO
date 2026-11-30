@@ -1,6 +1,6 @@
 pkgbase = regolith-bin
 	pkgdesc = Minecraft Bedrock add-on compiler pipeline
-	pkgver = 1.8.0
+	pkgver = 1.9.0
 	pkgrel = 1
 	url = https://github.com/Bedrock-OSS/regolith
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = regolith-bin
 	provides = regolith
 	conflicts = regolith
 	options = !debug
-	source_x86_64 = regolith-bin-1.8.0-x86_64.tar.gz::https://github.com/Bedrock-OSS/regolith/releases/download/1.8.0/regolith_1.8.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 22d293c896e9b857e5e95f536cb32257e2056fc0b7863b1c3ebfd5612a91eb67
-	source_aarch64 = regolith-bin-1.8.0-aarch64.tar.gz::https://github.com/Bedrock-OSS/regolith/releases/download/1.8.0/regolith_1.8.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = e70c83f056b71c82d0889ac87ad6b2c8a287792c1a8444dc662e6a039ba2533d
+	source_x86_64 = regolith-bin-1.9.0-x86_64.tar.gz::https://github.com/Bedrock-OSS/regolith/releases/download/1.9.0/regolith_1.9.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = f76be8279f7d4c885f67ae510a18c778237a6d4a8bc5d825cdfdf7e34206db1d
+	source_aarch64 = regolith-bin-1.9.0-aarch64.tar.gz::https://github.com/Bedrock-OSS/regolith/releases/download/1.9.0/regolith_1.9.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 775aaeb11338818ad5d8d957b5840e23b9d63869e5b49589e31e6de8f6a66d9c
 
 pkgname = regolith-bin
