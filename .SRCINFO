@@ -1,0 +1,27 @@
+pkgbase = mingw-w64-librist
+	pkgdesc = A library that can be used to add the RIST protocol to applications (mingw-w64)
+	pkgver = 0.2.20
+	pkgrel = 1
+	url = https://code.videolan.org/rist/librist/
+	arch = any
+	license = BSD-2-Clause
+	makedepends = mingw-w64-cmake
+	makedepends = mingw-w64-cmocka
+	makedepends = mingw-w64-gcc
+	makedepends = mingw-w64-meson
+	makedepends = mingw-w64-wine
+	depends = mingw-w64-cjson
+	depends = mingw-w64-crt
+	depends = mingw-w64-libmicrohttpd
+	depends = mingw-w64-lz4
+	depends = mingw-w64-mbedtls
+	options = !strip
+	options = !buildflags
+	options = staticlibs
+	options = !debug
+	source = https://code.videolan.org/rist/librist/-/archive/v0.2.20/librist-v0.2.20.tar.bz2
+	source = 010-librist-disable-multicast-tests.patch
+	sha256sums = 20a5cdce88ccaeab11cd8860c82c565472f21572705d9a476265c5148bf4aeb1
+	sha256sums = ce3c9e6065c13287ec55168a16722969b8741eb312972b5f574907671a86d858
+
+pkgname = mingw-w64-librist
