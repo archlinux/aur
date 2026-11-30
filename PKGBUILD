@@ -1,6 +1,6 @@
 # Maintainer: Martin Kopecký <kopecky@thekrew.app>
 pkgname=spot-git
-pkgver=0.10.4.r0.gd0e4822
+pkgver=0.10.5.r0.g88b8abb
 pkgrel=1
 pkgdesc='TOML+CSS dialog runtime for Wayland (layer-shell overlays), built from git'
 arch=('x86_64')
@@ -38,6 +38,7 @@ package() {
   # examples/ has a demo/ subdirectory, which `install -t ... examples/*` would refuse
   cp -r examples "$pkgdir/usr/share/doc/spot/"
   [ ! -d docs ] || cp -r docs "$pkgdir/usr/share/doc/spot/"   # absent before v0.2.1
+  [ ! -d schema ] || { install -d "$pkgdir/usr/share/spot" && cp -r schema "$pkgdir/usr/share/spot/"; }
   [ ! -f packaging/systemd/spot.service ] ||   # absent before v0.4.1
     install -Dm644 packaging/systemd/spot.service "$pkgdir/usr/lib/systemd/user/spot.service"
 }
