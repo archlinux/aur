@@ -1,7 +1,7 @@
 # Maintainer: oysstu <oysstu at gmail dot com>
 
 pkgname=gz-transport14
-pkgver=14.3.0
+pkgver=14.4.1
 pkgrel=1
 _pkgmaj=${pkgver%%.*}
 _pkgbase=${pkgname::-${#_pkgmaj}}
@@ -26,7 +26,7 @@ makedepends=(
   )
 provides=("${_pkgbase}=${_pkgmaj}")
 source=("https://github.com/gazebosim/${_pkgbase}/archive/${pkgname}_${pkgver}.tar.gz")
-sha256sums=('6b3ae4dca1cfc6e4b25b316ae1bb1e814040a04cfbfbb9c3a1f9edf8db522990')
+sha256sums=('7a90a9b587e2773b4ec09cb2bb7df2fa178aabfded8b1782aaa0ed88bbc45bcb')
 
 _build_dir="${_pkgbase}-${pkgname}_${pkgver}/build"
 
