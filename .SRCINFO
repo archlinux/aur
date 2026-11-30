@@ -30,7 +30,7 @@ pkgbase = filmcraft-private-bin
 	conflicts = filmcraft-bin
 	conflicts = filmcraft-git
 	conflicts = ai.storyteller.filmcraft
-	source = https://cdn.gh-proxy.org/https://github.com/storytold/filmcraft/releases/download/v0.21.0/filmcraft-0.21.0-linux-x86_64.pkg.tar.zst
+	source = https://ghfast.top/https://github.com/storytold/filmcraft/releases/download/v0.21.0/filmcraft-0.21.0-linux-x86_64.pkg.tar.zst
 	sha256sums = 18e1d4d77789c00917216dd1df6d2bde1dbd4c4fe84c39d8313524d0ef4d04f1
 
 pkgname = filmcraft-private-bin
