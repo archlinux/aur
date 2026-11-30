@@ -1,7 +1,7 @@
 # Maintainer: Andreas Wendleder <gonsolo@gmail.com>
 
 pkgname=swift-format
-pkgver=6.4
+pkgver=604.0.0
 pkgrel=1
 pkgdesc="Formatting technology for Swift source code"
 url="https://github.com/apple/swift-format"
@@ -10,13 +10,13 @@ license=('Apache-2.0')
 depends=('swift-bin')
 makedepends=('git')
 source=(
-  swift-format-${pkgver}.tar.gz::https://github.com/swiftlang/swift-format/archive/refs/tags/604.0.0.tar.gz
+  swift-format-${pkgver}.tar.gz::https://github.com/swiftlang/swift-format/archive/refs/tags/${pkgver}.tar.gz
 )
 sha256sums=('43f7f4d039dd85733fdb6119dcd29271d08936592ee9904840f0fd743b061894')
 
 prepare() {
     rm -rf swift-format
-    mv swift-format-604.0.0 swift-format
+    mv swift-format-${pkgver} swift-format
 }
 
 build() {
