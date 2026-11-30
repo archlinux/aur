@@ -43,3 +43,16 @@ package() {
     install -Dm755 "$srcdir/openhouse-install" "$pkgdir/usr/bin/openhouse-install"
     install -Dm755 "$srcdir/openhouse-uninstall" "$pkgdir/usr/bin/openhouse-uninstall"
 }
+
+post_upgrade() {
+    echo "=================================================================="
+    echo "WARNING: The openhouse-bin AUR package is DEPRECATED and no longer maintained."
+    echo "Please migrate to the official installer:"
+    echo "https://github.com/YusufOzmen01/openhouse/releases"
+    echo "=================================================================="
+}
+
+post_install() {
+    post_upgrade
+}
+
