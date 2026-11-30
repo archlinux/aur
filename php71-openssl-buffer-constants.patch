@@ -1,0 +1,43 @@
+--- a/ext/openssl/openssl.c
++++ b/ext/openssl/openssl.c
+@@ -464,9 +464,9 @@
+ 	errors = OPENSSL_G(errors);
+ 
+ 	do {
+-		errors->top = (errors->top + 1) % ERR_NUM_ERRORS;
++		errors->top = (errors->top + 1) % PHP_OPENSSL_ERR_BUFFER_SIZE;
+ 		if (errors->top == errors->bottom) {
+-			errors->bottom = (errors->bottom + 1) % ERR_NUM_ERRORS;
++			errors->bottom = (errors->bottom + 1) % PHP_OPENSSL_ERR_BUFFER_SIZE;
+ 		}
+ 		errors->buffer[errors->top] = error_code;
+ 	} while ((error_code = ERR_get_error()));
+@@ -6800,7 +6800,7 @@
+ 		RETURN_FALSE;
+ 	}
+ 
+-	OPENSSL_G(errors)->bottom = (OPENSSL_G(errors)->bottom + 1) % ERR_NUM_ERRORS;
++	OPENSSL_G(errors)->bottom = (OPENSSL_G(errors)->bottom + 1) % PHP_OPENSSL_ERR_BUFFER_SIZE;
+ 	val = OPENSSL_G(errors)->buffer[OPENSSL_G(errors)->bottom];
+ 
+ 	if (val) {
+--- a/ext/openssl/php_openssl.h
++++ b/ext/openssl/php_openssl.h
+@@ -44,6 +44,8 @@
+ #endif
+ #endif
+ 
++#define PHP_OPENSSL_ERR_BUFFER_SIZE 16
++
+ #define OPENSSL_RAW_DATA 1
+ #define OPENSSL_ZERO_PADDING 2
+ #define OPENSSL_DONT_ZERO_PAD_KEY 4
+@@ -73,7 +75,7 @@
+ #endif
+ 
+ struct php_openssl_errors {
+-	int buffer[ERR_NUM_ERRORS];
++	int buffer[PHP_OPENSSL_ERR_BUFFER_SIZE];
+ 	int top;
+ 	int bottom;
+ };
