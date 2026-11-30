@@ -1,6 +1,6 @@
 pkgbase = plakar
 	pkgdesc = plakar is a backup solution
-	pkgver = 1.1.0
+	pkgver = 1.1.8
 	pkgrel = 1
 	url = https://plakar.io/
 	arch = i686
@@ -13,7 +13,7 @@ pkgbase = plakar
 	license = ISC
 	makedepends = go
 	makedepends = fuse2
-	source = plakar-1.1.0.tar.gz::https://github.com/PlakarKorp/plakar/archive/v1.1.0.tar.gz
-	sha256sums = f44380395c39889289b31a5f20432d85a86eba5283a804d4601ce8ec25a6c527
+	source = plakar-1.1.8.tar.gz::https://github.com/PlakarKorp/plakar/archive/v1.1.8.tar.gz
+	sha256sums = 4c3979c43bfc61a41609d398b9e48ca0681b58715fa0a6c256accba8f4627377
 
 pkgname = plakar
