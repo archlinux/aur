@@ -1,7 +1,7 @@
 pkgbase = tewi
 	pkgdesc = Text-based interface for BitTorrent clients (Transmission, qBittorrent, Deluge, rTorrent)
-	pkgver = 4.0.0
-	pkgrel = 2
+	pkgver = 5.0.0
+	pkgrel = 1
 	url = https://github.com/anlar/tewi
 	arch = any
 	license = GPL-3.0-or-later
@@ -20,7 +20,7 @@ pkgbase = tewi
 	depends = python-shtab
 	optdepends = python-debugpy: remote debugging with --debug
 	provides = tewi
-	source = https://files.pythonhosted.org/packages/source/t/tewi_torrent/tewi_torrent-4.0.0.tar.gz
-	sha256sums = 3b4e1f829101b2e8008d940edf5478fb1d48c8c5e84b02ac39a87289cbc05afa
+	source = https://files.pythonhosted.org/packages/source/t/tewi_torrent/tewi_torrent-5.0.0.tar.gz
+	sha256sums = a31c8ec8335873547b186ce1624688b31007edb6835bfa56f36e3482772cb0ef
 
 pkgname = tewi
