@@ -1,6 +1,6 @@
 pkgbase = jlivertool
 	pkgdesc = Simple Bilibili Danmaku Tool.Bilibili 弹幕机.
-	pkgver = 3.2.1
+	pkgver = 3.3.0
 	pkgrel = 1
 	url = http://jlivertool.xinrea.cn/
 	arch = any
@@ -11,11 +11,13 @@ pkgbase = jlivertool
 	depends = xdotool
 	depends = gdk-pixbuf2
 	depends = gtk3
-	depends = openssl
+	depends = openssl-3
 	depends = libxkbcommon-x11
 	provides = jlivertool
 	conflicts = jlivertool
-	source = jlivertool-3.2.1.tar.gz::https://github.com/Xinrea/JLiverTool/archive/refs/tags/v3.2.1.tar.gz
-	sha256sums = 808ce949861c7600bc08a5688dd785605a4b0a0433a3e9e61c61d1d634d72c34
+	source = jlivertool-3.3.0.tar.gz::https://github.com/Xinrea/JLiverTool/archive/refs/tags/v3.3.0.tar.gz
+	source = jlivertool.sh
+	sha256sums = ebd7ae7da338d35035c4e18d95e8f0e9ef8515cb59101ef708a8e433677a8eda
+	sha256sums = a46613b6df5ea182d243b68fa5ed3df97f307cf9d81788c9ff4c0e1d6f671dfe
 
 pkgname = jlivertool
