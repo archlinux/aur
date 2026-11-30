@@ -5,7 +5,7 @@
 pkgbase=devilutionx
 pkgname=("${pkgbase}" "${pkgbase}-fonts" "${pkgbase}-voices")
 pkgver=1.5.5 # renovate: datasource=github-tags depName=diasurgical/devilutionX
-pkgrel=2
+pkgrel=3
 pkgdesc="Diablo devolved for linux"
 arch=('armv6h' 'armv7h' 'arm' 'aarch64' 'x86_64')
 url="https://github.com/diasurgical/devilutionX"
@@ -24,6 +24,10 @@ prepare() {
   cd "${pkgbase}-src-${pkgver}"
   grep -rlZ 'fmt/core\.h' Source dist/sdl_audiolib-src |
     xargs -0 sed -i 's|<fmt/core\.h>|<fmt/format.h>|'
+
+  # integer scaling: avoid SIGFPE when the saved resolution exceeds the desktop
+  sed -i 's|int factor = std::min(mode.w / width, mode.h / height);|int factor = std::max(1, std::min(mode.w / width, mode.h / height));|' \
+    Source/utils/display.cpp
 }
 
 build() {
