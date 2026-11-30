@@ -1,6 +1,6 @@
 pkgbase = entire-brain-bin
 	pkgdesc = Memory layer for your Git repository
-	pkgver = 0.5.1
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/entireio/entire-brain
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = entire-brain-bin
 	provides = entire-brain
 	conflicts = entire-brain
 	options = !debug
-	source = entire-brain-bin-0.5.1-LICENSE::https://raw.githubusercontent.com/entireio/entire-brain/v0.5.1/LICENSE
+	source = entire-brain-bin-0.6.0-LICENSE::https://raw.githubusercontent.com/entireio/entire-brain/v0.6.0/LICENSE
 	sha256sums = 7e763e0342febb10b46d5ea3d513c7d07a59dc09be3c508d01de899b6086fe25
-	source_x86_64 = entire-brain-bin-0.5.1-x86_64.tar.gz::https://github.com/entireio/entire-brain/releases/download/v0.5.1/entire-brain_0.5.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = 60c456a176e2a848336a7627b3c406cc9221badc5fa50c577f06c7474f610970
-	source_aarch64 = entire-brain-bin-0.5.1-aarch64.tar.gz::https://github.com/entireio/entire-brain/releases/download/v0.5.1/entire-brain_0.5.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = 5663e9c30ab4f740560db83f8c5c55e575dc6aa2afa9d6d6103f860011243335
+	source_x86_64 = entire-brain-bin-0.6.0-x86_64.tar.gz::https://github.com/entireio/entire-brain/releases/download/v0.6.0/entire-brain_0.6.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 2e6c8cb2f534405c8a2838c93523522809bd334aff75e321f245ef387ee3b770
+	source_aarch64 = entire-brain-bin-0.6.0-aarch64.tar.gz::https://github.com/entireio/entire-brain/releases/download/v0.6.0/entire-brain_0.6.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 6c8514364e992330419437a8e3a495c68771b573feca968720697c4e7ddd8aaf
 
 pkgname = entire-brain-bin
