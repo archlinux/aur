@@ -1,23 +1,25 @@
 pkgbase = katago-opencl
-	pkgdesc = Baduk engine with no human-provided knowledge.
-	pkgver = 1.15.1
+	pkgdesc = GTP engine and self-play learning in Go (OpenCL backend)
+	pkgver = 1.18.2
 	pkgrel = 1
 	url = https://github.com/lightvector/KataGo
 	arch = x86_64
 	license = MIT
-	makedepends = git
-	makedepends = opencl-headers
 	makedepends = cmake
-	makedepends = boost
+	makedepends = ninja
+	makedepends = opencl-headers
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	depends = libzip
 	depends = ocl-icd
-	depends = boost-libs
+	depends = zlib
 	provides = katago
-	source = katago-opencl::git+https://github.com/lightvector/KataGo#tag=v1.15.1
-	source = kata1-b18c384nbt-s9644029184-d4221915864.bin.gz::https://media.katagotraining.org/uploaded/networks/models/kata1/kata1-b18c384nbt-s9644029184-d4221915864.bin.gz
-	source = kata1-b18c384nbt-s9613886976-d4214024973.bin.gz::https://media.katagotraining.org/uploaded/networks/models/kata1/kata1-b18c384nbt-s9613886976-d4214024973.bin.gz
-	sha512sums = SKIP
-	sha512sums = 43e24435e3691aeb095905362420736623153eae8982b54288fb5cc94e1f9d0ab120f9d75e35c8d696e00ea877dc7fcbc8dbb68b4b7038f2bd285fe0719f6359
-	sha512sums = 1feb96d870b044832cd7ab33c08d12727d9baf3f649df3e72200f7407eb90531243e2fe287d398e996b5b5f5461334e949d0fd6b916bbd79709e89dd41c6b80c
+	conflicts = katago
+	noextract = kata1-tf3-b11c768-s12382M-d6533M.bin.gz
+	source = katago-opencl-1.18.2.tar.gz::https://github.com/lightvector/KataGo/archive/refs/tags/v1.18.2.tar.gz
+	source = https://media.katagotraining.org/uploaded/networks/models/kata1/kata1-tf3-b11c768-s12382M-d6533M.bin.gz
+	sha256sums = fefd554bfaf0daa00d97ac3a767c7aef8d303545b135b0fbf8bd6837772f8bf9
+	sha256sums = 956c98c653825131233ca63ffe39f2a2270db957faf8650cddc8a60165b438a1
 
 pkgname = katago-opencl
