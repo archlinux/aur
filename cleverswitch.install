@@ -5,12 +5,28 @@ post_install() {
 :: CleverSwitch installed.
 ::   - Replug your Logitech receiver so the udev rule takes effect.
 ::   - Start now + at login:  systemctl --user enable --now cleverswitch.service
+::   - Edge switch needs an `edge_switch` section in ~/.config/cleverswitch/config.yaml.
 MSG
+
+    if [ -d /usr/share/gnome-shell/extensions/cleverswitch@mikalaibarysevich.github.io ]; then
+        cat <<'GNOME'
+::   - Edge switch on GNOME: log out and back in, then:
+::       gnome-extensions enable cleverswitch@mikalaibarysevich.github.io
+GNOME
+    fi
+
+    cat <<'DOCS'
+::   - Guides: /usr/share/doc/cleverswitch (README.md and docs/)
+DOCS
 }
 
 post_upgrade() {
     udevadm control --reload-rules
     udevadm trigger
+    cat <<'MSG'
+:: CleverSwitch upgraded. If the udev rule changed, replug your Logitech receiver.
+:: After a new GNOME Shell extension version, log out and back in.
+MSG
 }
 
 post_remove() {
