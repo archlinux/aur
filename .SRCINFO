@@ -1,6 +1,6 @@
 pkgbase = dedrunk-bin
 	pkgdesc = Kalibr IMU calibration from MCAP recordings.
-	pkgver = 0.2.0
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://codeberg.org/stelzo/dedrunk
 	arch = x86_64
@@ -19,9 +19,9 @@ pkgbase = dedrunk-bin
 	options = !lto
 	options = !strip
 	options = !debug
-	source_x86_64 = dedrunk-0.2.0-bin.tar.gz::https://codeberg.org/stelzo/dedrunk/releases/download/v0.2.0/dedrunk-0.2.0-x86_64-unknown-linux-gnu.tar.gz
+	source_x86_64 = dedrunk-0.2.2-bin.tar.gz::https://codeberg.org/stelzo/dedrunk/releases/download/v0.2.2/dedrunk-0.2.2-x86_64-unknown-linux-gnu.tar.gz
 	sha256sums_x86_64 = SKIP
-	source_aarch64 = dedrunk-0.2.0-bin.tar.gz::https://codeberg.org/stelzo/dedrunk/releases/download/v0.2.0/dedrunk-0.2.0-aarch64-unknown-linux-gnu.tar.gz
+	source_aarch64 = dedrunk-0.2.2-bin.tar.gz::https://codeberg.org/stelzo/dedrunk/releases/download/v0.2.2/dedrunk-0.2.2-aarch64-unknown-linux-gnu.tar.gz
 	sha256sums_aarch64 = SKIP
 
 pkgname = dedrunk-bin

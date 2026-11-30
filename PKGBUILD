@@ -1,6 +1,6 @@
 # Maintainer: stelzo <stelzo@steado.de>
 pkgname=dedrunk-bin
-pkgver=0.2.0
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="Kalibr IMU calibration from MCAP recordings."
 arch=('x86_64' 'aarch64')
