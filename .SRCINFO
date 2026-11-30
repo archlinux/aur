@@ -1,6 +1,6 @@
 pkgbase = gcopy
 	pkgdesc = A clipboard synchronization service for different devices that can synchronize text, screenshots, and files
-	pkgver = 3.0.0
+	pkgver = 3.0.1
 	pkgrel = 1
 	url = https://github.com/llaoj/gcopy
 	install = gcopy.install
@@ -21,9 +21,9 @@ pkgbase = gcopy
 	conflicts = gcopy-web
 	replaces = gcopy-web
 	backup = etc/conf.d/gcopy
-	source = gcopy-3.0.0.tar.gz::https://github.com/llaoj/gcopy/archive/refs/tags/v3.0.0.tar.gz
+	source = gcopy-3.0.1.tar.gz::https://github.com/llaoj/gcopy/archive/refs/tags/v3.0.1.tar.gz
 	source = gcopy.service
-	sha256sums = e7248ce7a8f2c50e7b18194b092e3626d19074968b9f29a7e91fa271e1ee9138
+	sha256sums = 970d7fe5cfd9052e215907285195a917f7ed6a8346168243b4b17fc7227542b6
 	sha256sums = 03d17f7cf39eaf04d36ab8defb1f14effb33eb061b52c4ab64f401d3ce2b8934
 
 pkgname = gcopy
