@@ -2,7 +2,7 @@
 
 pkgname=srmgui
 pkgver=2.0.2
-pkgrel=1
+pkgrel=2
 pkgdesc="GUI tool to switch Rust Cargo registry mirrors, built with GPUI Kit"
 arch=($CARCH)
 url="https://github.com/ljporljp/srmgui"
@@ -10,19 +10,12 @@ license=('MIT')
 provides=(${pkgname})
 conflicts=(${pkgname})
 depends=(
-    # alsa-lib
-    # fontconfig
-    # freetype2
-    # gcc-libs
     glibc
     hicolor-icon-theme
     libgcc
-    # libx11
     libxcb
     libxkbcommon
     libxkbcommon-x11
-    # vulkan-icd-loader
-    # wayland
 )
 makedepends=(
     cargo
