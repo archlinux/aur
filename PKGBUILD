@@ -1,7 +1,7 @@
 # Maintainer: oysstu <oysstu at gmail dot com>
 
 pkgname=gz-gui10
-pkgver=10.1.1
+pkgver=10.2.0
 pkgrel=1
 _pkgmaj=${pkgver%%.*}
 _pkgbase=${pkgname::-${#_pkgmaj}}
@@ -34,7 +34,7 @@ makedepends=(
   )
 provides=("${_pkgbase}=${_pkgmaj}")
 source=("https://github.com/gazebosim/${_pkgbase}/archive/${pkgname}_${pkgver}.tar.gz")
-sha256sums=('cd315b50c2080a112d6d75c9df6b7e7dfcffe7ddd27f186084075a2dc17414f4')
+sha256sums=('f2df28c803724fbf5f75c5fd861778ffe6bd83e308cd5cdcfca1919cb204a94f')
 
 prepare() {
   cd "${_pkgbase}-${pkgname}_${pkgver}"
