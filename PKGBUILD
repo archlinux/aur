@@ -1,6 +1,6 @@
 # Maintainer: Senya <senya at riseup.net>
 pkgname=crowdin-cli
-pkgver=5.6.0
+pkgver=5.6.1
 pkgrel=1
 pkgdesc="Command line tool that allows you to manage and synchronize localization resources with your Crowdin project"
 url="https://crowdin.github.io/crowdin-cli"
@@ -17,8 +17,8 @@ source_aarch64=("crowdin-$pkgver-aarch64::https://github.com/crowdin/crowdin-cli
 # The binary checksums are filled in by the publish workflow (.github/workflows/publish.yml)
 # from the crowdin-cli_checksums.sha256 release asset.
 sha256sums=('86ca3b5b587e7e8722996a29717755d83bf9348b1b6d52a519232b1bf26527af')
-sha256sums_x86_64=('cce779df4046a10e8728b4f5ba873e882ab3e1ba4ee7b9d766e2bfa1240ddfcc')
-sha256sums_aarch64=('fa9e116eee8ca81b494c01ab587ae5df0769b4ba0da88a7559bef01c3f70abcd')
+sha256sums_x86_64=('b8829ab32527a94f28087ab4fbd1e9e868de533ecd70b54984d9e4106b7023c5')
+sha256sums_aarch64=('986c32a7205eda0b49cc2f851468632a456d4ca108f7c74f6e16016bbac79d64')
 
 build() {
   cd "$srcdir"

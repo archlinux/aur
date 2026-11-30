@@ -1,6 +1,6 @@
 pkgbase = crowdin-cli
 	pkgdesc = Command line tool that allows you to manage and synchronize localization resources with your Crowdin project
-	pkgver = 5.6.0
+	pkgver = 5.6.1
 	pkgrel = 1
 	url = https://crowdin.github.io/crowdin-cli
 	arch = x86_64
@@ -8,11 +8,11 @@ pkgbase = crowdin-cli
 	license = MIT
 	depends = glibc
 	options = !strip
-	source = LICENSE-5.6.0::https://raw.githubusercontent.com/crowdin/crowdin-cli/5.6.0/LICENSE
+	source = LICENSE-5.6.1::https://raw.githubusercontent.com/crowdin/crowdin-cli/5.6.1/LICENSE
 	sha256sums = 86ca3b5b587e7e8722996a29717755d83bf9348b1b6d52a519232b1bf26527af
-	source_x86_64 = crowdin-5.6.0-x86_64::https://github.com/crowdin/crowdin-cli/releases/download/5.6.0/crowdin-linux-x64
-	sha256sums_x86_64 = cce779df4046a10e8728b4f5ba873e882ab3e1ba4ee7b9d766e2bfa1240ddfcc
-	source_aarch64 = crowdin-5.6.0-aarch64::https://github.com/crowdin/crowdin-cli/releases/download/5.6.0/crowdin-linux-arm64
-	sha256sums_aarch64 = fa9e116eee8ca81b494c01ab587ae5df0769b4ba0da88a7559bef01c3f70abcd
+	source_x86_64 = crowdin-5.6.1-x86_64::https://github.com/crowdin/crowdin-cli/releases/download/5.6.1/crowdin-linux-x64
+	sha256sums_x86_64 = b8829ab32527a94f28087ab4fbd1e9e868de533ecd70b54984d9e4106b7023c5
+	source_aarch64 = crowdin-5.6.1-aarch64::https://github.com/crowdin/crowdin-cli/releases/download/5.6.1/crowdin-linux-arm64
+	sha256sums_aarch64 = 986c32a7205eda0b49cc2f851468632a456d4ca108f7c74f6e16016bbac79d64
 
 pkgname = crowdin-cli
