@@ -1,19 +1,22 @@
 # Maintainer: ibrokemypie <ibrokemypie@bastardi.net>
 pkgname=python-yummyanime
 _name=${pkgname#python-}
-pkgver=0.0.8
+pkgver=1.1.1
 pkgrel=1
 pkgdesc="YummyAnime library"
 arch=('any')
 url="https://github.com/IM1corp/YummyAPI"
-license=('GPL2')
+license=('MIT')
 depends=('python' 'python-beautifulsoup4' 'python-aiohttp' 'python-json5')
-makedepends=('python-pip')
-source=("https://files.pythonhosted.org/packages/f6/f3/b1aa1559d6b580a4a9b9015570345a766497604dd70e35ac9d5a2c29bdc2/yummyanime-0.0.8-py3-none-any.whl")
-sha256sums=('937dd28c303e2fa2f32399b33831a90f58da25a24b605e2c74e53738d91d518a')
+makedepends=('python-installer')
+source=("https://files.pythonhosted.org/packages/8b/78/82b214e5d844b5725663fa32c5f16f2ac16d6ed705a5d5947d8214f4f3f8/yummyanime-1.1.1-py3-none-any.whl")
+sha256sums=('49c0e9838bde727afe40a9ebf5b33c3d48b7ffff7773dbee531e6f9d4c86fe01')
 
 package() {
-	PIP_CONFIG_FILE=/dev/null pip install --isolated --root="$pkgdir" --ignore-installed --no-deps *.whl
+	python -m installer --destdir="$pkgdir" "${_name}-${pkgver}-py3-none-any.whl"
+	local site_packages
+	site_packages=$(python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
+	install -Dm644 "$pkgdir$site_packages/${_name}-${pkgver}.dist-info/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
 
 

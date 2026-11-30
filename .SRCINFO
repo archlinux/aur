@@ -1,16 +1,16 @@
 pkgbase = python-yummyanime
 	pkgdesc = YummyAnime library
-	pkgver = 0.0.8
+	pkgver = 1.1.1
 	pkgrel = 1
 	url = https://github.com/IM1corp/YummyAPI
 	arch = any
-	license = GPL2
-	makedepends = python-pip
+	license = MIT
+	makedepends = python-installer
 	depends = python
 	depends = python-beautifulsoup4
 	depends = python-aiohttp
 	depends = python-json5
-	source = https://files.pythonhosted.org/packages/f6/f3/b1aa1559d6b580a4a9b9015570345a766497604dd70e35ac9d5a2c29bdc2/yummyanime-0.0.8-py3-none-any.whl
-	sha256sums = 937dd28c303e2fa2f32399b33831a90f58da25a24b605e2c74e53738d91d518a
+	source = https://files.pythonhosted.org/packages/8b/78/82b214e5d844b5725663fa32c5f16f2ac16d6ed705a5d5947d8214f4f3f8/yummyanime-1.1.1-py3-none-any.whl
+	sha256sums = 49c0e9838bde727afe40a9ebf5b33c3d48b7ffff7773dbee531e6f9d4c86fe01
 
 pkgname = python-yummyanime
