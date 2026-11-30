@@ -1,6 +1,6 @@
 pkgbase = cherrytree-git
 	pkgdesc = Hierarchical note-taking application, git version
-	pkgver = 1.7.0.r87.g1f4a4488
+	pkgver = 1.7.3.r24.g0454a5cd
 	pkgrel = 1
 	url = https://github.com/giuspen/cherrytree
 	arch = x86_64
@@ -12,7 +12,8 @@ pkgbase = cherrytree-git
 	makedepends = spdlog
 	depends = fmt
 	depends = gspell
-	depends = gtksourceviewmm
+	depends = gtkmm3
+	depends = gtksourceview4
 	depends = libxml++2.6
 	depends = uchardet
 	depends = vte3
