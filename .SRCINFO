@@ -1,6 +1,6 @@
 pkgbase = kanban-tui
 	pkgdesc = Kanban task manager with a TUI that agents can use
-	pkgver = 0.22.0
+	pkgver = 0.22.1
 	pkgrel = 1
 	url = https://github.com/Zaloog/kanban-tui
 	arch = any
@@ -21,7 +21,7 @@ pkgbase = kanban-tui
 	depends = python-tomli-w
 	depends = python-tzdata
 	depends = python-xdg-base-dirs
-	source = https://files.pythonhosted.org/packages/source/k/kanban_tui/kanban_tui-0.22.0.tar.gz
-	sha256sums = 08a471539193df1bd92f17074e3c39781d22db75c3854770fe3504ca58e80f05
+	source = https://files.pythonhosted.org/packages/source/k/kanban_tui/kanban_tui-0.22.1.tar.gz
+	sha256sums = 1a4b5cbe4125de9cedb05331673c781526269c1f09f5159b2b5bbfee228f6c23
 
 pkgname = kanban-tui
