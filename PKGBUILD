@@ -1,7 +1,7 @@
 # Maintainer: fufu1437 <mono2681 at outlook dot com>
 
 pkgname=typewriter-nocturne-bin
-pkgver=1.0.0
+pkgver=1.2.0
 pkgrel=1
 pkgdesc="A literary, typewriter-inspired terminal based on Hyper"
 arch=('x86_64')
@@ -43,7 +43,7 @@ conflicts=('typewriter-nocturne' 'typewriter-nocturne-git')
 options=('!strip' '!debug')
 source=("$pkgname-$pkgver.AppImage::https://github.com/Chaosnap/Typewriter-Nocturne/releases/download/v$pkgver/Typewriter-Nocturne-$pkgver-linux-x86_64.AppImage"
         "LICENSE::https://github.com/Chaosnap/Typewriter-Nocturne/raw/v$pkgver/LICENSE")
-sha256sums=('4dfdd79d580610d5448da3859b2ed1e50bd72d2a0a778e6867cf9ac7aefad56b'
+sha256sums=('cd6a3039732031d43bfadf0b24d5f2194bcb3b58ef52bcaa8d3827aa2f3ab7ae'
             '703a8623a47d9c3aa9d4f9fc08f29b9e51aeabd106b13cb18ec20f96a11b919c')
 
 prepare() {
@@ -65,8 +65,9 @@ package() {
          "$appdir/typewriter-nocturne.png"
   rm -rf "$appdir/usr"
 
-  # 清理构建环境遗留：Windows 专用源码与构建机绝对路径符号链接
-  rm -rf "$appdir/resources/app.asar.unpacked/node_modules/node-pty/deps/winpty"
+  # 清理构建环境遗留：其他平台专用源码/预编译二进制与构建机绝对路径符号链接
+  rm -rf "$appdir/resources/app.asar.unpacked/node_modules/node-pty/deps/winpty" \
+         "$appdir/resources/app.asar.unpacked/node_modules/node-pty/prebuilds"
   find "$appdir" -type l -lname '*hostedtoolcache*' -delete
   find "$appdir" -type d -name node_gyp_bins -empty -delete
 
