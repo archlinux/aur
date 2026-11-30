@@ -66,6 +66,15 @@ history:
   ``idea/2026.3.1-preview`` (build 263.8311.30, product version 2026.3.1
   Preview). The script ignores the later tag, says that it is doing so,
   and keeps the higher build number.
+- JetBrains sometimes publishes a newer build with only a build-number
+  tag, because the version-tag name already points at another line.
+  ``idea/263.8311.100`` is the 2026.3.1 RC, and ``idea/2026.3.1-rc`` is the
+  older 263.7307.353 commit. When YouTrack lists such a build for IntelliJ
+  IDEA, the product version is on the yyyy.r line or a newer one, and the
+  build number is higher, the script packages that build. The pre-release
+  word in the package version comes from the YouTrack title. The script
+  leaves out a build-number tag that YouTrack does not list, and it leaves
+  out a commit that has no tag.
 
 Packages needed besides ``base-devel``:
 
@@ -1034,6 +1043,154 @@ def choose_release(
     return winner
 
 
+def lone_build_tags(
+    idea_tags: dict[str, str], winner_build: BuildNumber
+) -> list[tuple[str, str]]:
+    """Return build-number tags on a commit that has no version tag.
+
+    Each tag's build number is higher than ``winner_build``. The result is
+    sorted from the lowest of those builds to the highest.
+    """
+    version_shas = {
+        sha for name, sha in idea_tags.items() if classify_tag(name) is TagKind.VERSION
+    }
+    higher: list[tuple[BuildNumber, str, str]] = []
+    for name, sha in idea_tags.items():
+        if classify_tag(name) is not TagKind.BUILD or sha in version_shas:
+            continue
+        build = BuildNumber.parse(tag_core_name(name))
+        if build <= winner_build:
+            continue
+        higher.append((build, name, sha))
+    higher.sort()
+    return [(name, sha) for _build, name, sha in higher]
+
+
+def youtrack_published_version(build_text: str) -> tuple[ParsedVersion, str] | None:
+    """Return the YouTrack version and article ID for an IntelliJ IDEA build.
+
+    Return None when no article title names that build.
+    """
+    articles = youtrack_search(f"{build_text} build", top=15)
+    for article in articles:
+        parsed = parse_youtrack_summary(article.get("summary") or "")
+        if parsed is None:
+            continue
+        version, build = parsed
+        if build != build_text:
+            continue
+        article_id = article.get("idReadable") or ""
+        if article_id:
+            return version, article_id
+    return None
+
+
+def version_meets_floor(yyyy_r_n_m: str, floor: tuple[int, int]) -> bool:
+    """Return whether ``yyyy_r_n_m`` is on ``floor``'s yyyy.r line or a newer one."""
+    yyyy, release, *_rest = (int(part) for part in yyyy_r_n_m.split("."))
+    return (yyyy, release) >= floor
+
+
+def about_suffix_matches_announcement(suffix: str, pre_snake: str) -> bool:
+    """Return whether Help > About's suffix is the YouTrack release kind.
+
+    ``EAP`` matches ``eap`` and ``eap_2``. An empty suffix matches a release.
+    """
+    announced = pre_snake.split("_", 1)[0]
+    return announced == suffix.lower()
+
+
+def promote_lone_build_tags(
+    winner: ScoredRelease,
+    idea_tags: dict[str, str],
+    floor: tuple[int, int],
+    tag_datetimes: dict[str, datetime],
+    repo: Path,
+) -> ScoredRelease:
+    """When YouTrack lists a build whose number is higher, return that build.
+
+    The product version has to be on ``floor``'s yyyy.r line or a newer one.
+    The script leaves out a tag YouTrack does not list, and it leaves out
+    every commit that has no tag. If YouTrack cannot be read, ``winner``
+    stands.
+    """
+    candidates = lone_build_tags(idea_tags, winner.build)
+    if not candidates:
+        return winner
+    published: list[ScoredRelease] = []
+    article_ids: dict[str, str] = {}
+    try:
+        for name, sha in candidates:
+            build_text = tag_core_name(name)
+            listed = youtrack_published_version(build_text)
+            if listed is None:
+                info(
+                    "ignoring "
+                    f"`{format_tag(name, sha)}`: build `{build_text}` is higher "
+                    f"than `{winner.build}`, and YouTrack lists no IntelliJ IDEA "
+                    "release for it"
+                )
+                continue
+            parsed, article_id = listed
+            about = read_application_info_version(repo, sha)
+            about_version = yyyy_r_n_m_from_about_version(about.version)
+            if not version_meets_floor(about_version, floor):
+                info(
+                    "ignoring "
+                    f"`{format_tag(name, sha)}`: YouTrack {article_id} lists "
+                    f"build `{build_text}`, and its product version "
+                    f"{about.version} is below the {floor[0]}.{floor[1]} line"
+                )
+                continue
+            if not about_suffix_matches_announcement(
+                about.version_suffix, parsed.pre_snake
+            ):
+                warn(
+                    f"YouTrack {article_id} calls build {build_text} "
+                    f"{parsed.pre_snake or 'a release'}, while Help > About "
+                    f"shows suffix {about.version_suffix or '(none)'}; "
+                    "the package pre-release identifier follows YouTrack"
+                )
+            moment = tag_datetime(name, sha, tag_datetimes) or _OLDEST_MOMENT
+            published.append(
+                ScoredRelease(
+                    build=BuildNumber.parse(build_text),
+                    candidate=VersionCandidate(
+                        key=parsed.key,
+                        moment=moment,
+                        pre_num=parsed.pre_num,
+                        name=name,
+                        sha=sha,
+                        parsed=parsed,
+                    ),
+                    build_number_source=f"git tag {name}",
+                )
+            )
+            article_ids[name] = article_id
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as error:
+        warn(
+            "could not read YouTrack "
+            f"({error}); a build-number tag with no version tag stays out"
+        )
+        return winner
+    if not published:
+        return winner
+    scored = [winner, *published]
+    chosen = max(scored)
+    report_newer_tags_with_lower_builds(chosen, scored)
+    if chosen.candidate.name == winner.candidate.name:
+        return winner
+    info(
+        "choosing "
+        f"`{format_tag(chosen.candidate.name, chosen.candidate.sha)}` "
+        f"from YouTrack {article_ids[chosen.candidate.name]}: "
+        f"build `{chosen.build}` is higher than `{winner.build}` from "
+        f"`{format_tag(winner.candidate.name, winner.candidate.sha)}`, "
+        "and this commit has no version tag"
+    )
+    return chosen
+
+
 def discover_release(
     state: PkgState,
     idea_tags: dict[str, str],
@@ -1044,14 +1201,17 @@ def discover_release(
 
     Return that release and the tags that are left after dropping tags older
     than a year. A newer tag with a lower build number is ignored first.
+    When YouTrack lists a build whose commit has no version tag and whose
+    number is higher, the script packages that build.
     """
     moments = load_local_tag_datetimes(repo)
     recent_tags = filter_tags_older_than_one_year(idea_tags, moments)
     floor = parse_pkgbuild_version_floor(state.version_yyyy_r_n_m)
     fail_on_unrecognized_tags(unrecognized_idea_tags(recent_tags), moments, recent_tags)
-    chosen = choose_release(
+    version_winner = choose_release(
         version_candidates(recent_tags, floor, moments), recent_tags
     )
+    chosen = promote_lone_build_tags(version_winner, recent_tags, floor, moments, repo)
     about = read_application_info_version(repo, chosen.candidate.sha)
     parsed = parsed_with_about_version(chosen.candidate.parsed, about.version)
     info(
@@ -1608,22 +1768,89 @@ def confirm_release_and_launch(
 # Commit and push.
 
 
-def commit_update(repo: Path, plan: UpdatePlan) -> None:
-    """Commit PKGBUILD and ``.SRCINFO``.
+# Pre-release words as a person would write them in a commit subject.
+PRE_RELEASE_WORD_TO_LABEL = {
+    "eap": "EAP",
+    "rc": "RC",
+    "beta": "Beta",
+    "preview": "Preview",
+}
 
-    The subject is "Update to <tag> tag" or, when that would be longer than 50
-    characters, "Update to <build number>".
+
+def about_version_text(version_yyyy_r_n_m: str) -> str:
+    """Return the About version, dropping trailing zeros after yyyy.r.
+
+    ``2026.3.1.0`` becomes ``2026.3.1``. ``2026.3.0.1`` stays ``2026.3.0.1``.
     """
+    parts = version_yyyy_r_n_m.split(".")
+    while len(parts) > 2 and parts[-1] == "0":
+        parts.pop()
+    return ".".join(parts)
+
+
+def pre_release_words(pre_snake: str) -> str:
+    """Return the pre-release words, such as ``RC`` or ``EAP 2``."""
+    if not pre_snake:
+        return ""
+    word, _, number = pre_snake.partition("_")
+    label = PRE_RELEASE_WORD_TO_LABEL.get(word, word.upper())
+    return f"{label} {number}" if number else label
+
+
+def update_commit_subject(plan: UpdatePlan) -> str:
+    """Return the subject of the package-update commit.
+
+    A version tag already names the release, so the subject keeps that tag.
+    A build-number tag does not, so the subject names the release instead,
+    such as ``Update to IDEA 2026.3.1 RC``.
+    """
+    if classify_tag(plan.version_tag) is TagKind.BUILD:
+        release = about_version_text(plan.version_yyyy_r_n_m)
+        kind = pre_release_words(plan.pre_snake)
+        named = f"Update to IDEA {release}"
+        if kind:
+            named = f"{named} {kind}"
+        short = f"Update to {release}"
+        if kind:
+            short = f"{short} {kind}"
+        if len(named) <= 50:
+            return named
+        if len(short) <= 50:
+            return short
     tag_subject = f"Update to {plan.version_tag} tag"
-    subject = (
-        tag_subject if len(tag_subject) <= 50 else f"Update to {plan.build_number}"
-    )
-    message = (
-        f"{subject}\n\n"
-        f"Pinned idea={plan.idea_sha} android={plan.android_sha} via hash overrides.\n"
-        if plan.use_hash_overrides
-        else f"{subject}\n"
-    )
+    if len(tag_subject) <= 50:
+        return tag_subject
+    return f"Update to {plan.build_number}"
+
+
+def update_commit_message(plan: UpdatePlan) -> str:
+    """Return the package-update commit message.
+
+    When the tag is only a build number, the body says why the subject names
+    the release: that commit has no version tag.
+    """
+    subject = update_commit_subject(plan)
+    paragraphs: list[str] = []
+    if classify_tag(plan.version_tag) is TagKind.BUILD:
+        paragraphs.append(
+            f"The source tag is {plan.version_tag}.\n"
+            "This commit has no version tag, so the subject uses the product\n"
+            "version and the pre-release identifier."
+        )
+    if plan.use_hash_overrides:
+        paragraphs.append(
+            "Pinned "
+            f"idea={plan.idea_sha} android={plan.android_sha} via hash overrides."
+        )
+    if not paragraphs:
+        return f"{subject}\n"
+    return f"{subject}\n\n" + "\n\n".join(paragraphs) + "\n"
+
+
+def commit_update(repo: Path, plan: UpdatePlan) -> None:
+    """Commit PKGBUILD and ``.SRCINFO``."""
+    subject = update_commit_subject(plan)
+    message = update_commit_message(plan)
     with tempfile.NamedTemporaryFile("w", encoding="utf-8", delete=False) as handle:
         handle.write(message)
         path = handle.name
