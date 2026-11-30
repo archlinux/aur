@@ -1,7 +1,7 @@
 # Maintainer: Stefan Wimmer <info@stefanwimmer128.xyz>
 
 _pkgname=firedragon
-_pkgver=13.14.0
+_pkgver=13.14.1
 _branding=dr460nized
 
 __pkgname=$_pkgname
@@ -61,9 +61,9 @@ noextract=($__pkgname-v$_pkgver.linux-x64.tar.xz
 source=($_pkgname::git+$url.git#tag=v$_pkgver)
 source_x86_64=($__pkgname-v$_pkgver.linux-x64.tar.xz::$url/-/releases/v$_pkgver/downloads/$__pkgname.linux-x64.tar.xz)
 source_aarch64=($__pkgname-v$_pkgver.linux-arm64.tar.xz::$url/-/releases/v$_pkgver/downloads/$__pkgname.linux-arm64.tar.xz)
-sha256sums=('8193b2ff7d199edb1338f3e578165fa800e33698be4bed7afe74b1b0f64a1073')
-sha256sums_x86_64=('19c2c251fdb3a751bc5ff687ffa28ffe58022105ec472bf415bb7c2c5ed86506')
-sha256sums_aarch64=('fc0aa886cb77a9bdb8022b66a2fe308cfaa8d7c0fc02019319cfba013629fad1')
+sha256sums=('1b586a0348beb8de90b31252bbe5f9eef296d097d32deee6ddba821cef20bed5')
+sha256sums_x86_64=('81c49d9d48e30d569adceb90a1af3b58d74df881bdcc1e4216829ba7a3165662')
+sha256sums_aarch64=('8456edd7f27138820cbcaed6bd734616eed2c206da1bbc4046518a10692019b6')
 
 package() {
   mkdir -p "$pkgdir/usr/lib"
