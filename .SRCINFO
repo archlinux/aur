@@ -1,6 +1,6 @@
 pkgbase = git-wipe-bin
 	pkgdesc = Wipe out merged local branches and worktrees (prebuilt binary)
-	pkgver = 0.8.0
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/noirbizarre/git-wipe
 	arch = x86_64
@@ -9,15 +9,15 @@ pkgbase = git-wipe-bin
 	depends = gcc-libs
 	depends = glibc
 	depends = git
-	provides = git-wipe=0.8.0
+	provides = git-wipe=0.9.0
 	conflicts = git-wipe
 	conflicts = git-synchronizer-bin
 	replaces = git-synchronizer-bin
 	options = !strip
 	options = !debug
-	source_x86_64 = git-wipe-0.8.0-x86_64.tar.gz::https://github.com/noirbizarre/git-wipe/releases/download/0.8.0/git-wipe_0.8.0_linux-amd64.tar.gz
-	sha256sums_x86_64 = 0b940c32ad0890a8ad0166fb2e0eeff3691a37f3c485c85bebaa64d81a26ad31
-	source_aarch64 = git-wipe-0.8.0-aarch64.tar.gz::https://github.com/noirbizarre/git-wipe/releases/download/0.8.0/git-wipe_0.8.0_linux-arm64.tar.gz
-	sha256sums_aarch64 = 2ee50b631c588bd282ce4c946926d7a422725afb1613fed8c67d7ca2c9b8c296
+	source_x86_64 = git-wipe-0.9.0-x86_64.tar.gz::https://github.com/noirbizarre/git-wipe/releases/download/0.9.0/git-wipe_0.9.0_linux-amd64.tar.gz
+	sha256sums_x86_64 = c5b1320f704206b987a8ce373501bdbf8b314ef440c948aef096494432df8125
+	source_aarch64 = git-wipe-0.9.0-aarch64.tar.gz::https://github.com/noirbizarre/git-wipe/releases/download/0.9.0/git-wipe_0.9.0_linux-arm64.tar.gz
+	sha256sums_aarch64 = ead91ac0e49cdf47d97c1139bea71b7c7539369b46a1ee9518d5e1456ee4dfc4
 
 pkgname = git-wipe-bin

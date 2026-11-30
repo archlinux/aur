@@ -1,13 +1,13 @@
 # Maintainer: Axel H. <noirbizarre@gmail.com>
 #
-# Prebuilt binary package. `0.8.0` and the `@SHA256_*@` placeholders are
+# Prebuilt binary package. `0.9.0` and the `@SHA256_*@` placeholders are
 # substituted by .github/workflows/aur.yaml from the published release
 # assets, and the result is pushed to the AUR. Edit this template, never the
 # PKGBUILD in the AUR repository: that one is regenerated at every release.
 
 pkgname=git-wipe-bin
 _pkgname=git-wipe
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="Wipe out merged local branches and worktrees (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -27,12 +27,12 @@ options=('!strip' '!debug')
 # This project tags without a `v` prefix, so the tag is `$pkgver` as-is.
 #
 # The release archive, not the raw executable: it carries the man pages,
-# completions and service unit the bare binary cannot. makepkg extracts it into
+# and completions the bare binary cannot. makepkg extracts it into
 # `$srcdir/<crate>-$pkgver-<asset>/`, laid out as a prefix.
 source_x86_64=("git-wipe-$pkgver-x86_64.tar.gz::$url/releases/download/$pkgver/git-wipe_${pkgver}_linux-amd64.tar.gz")
-sha256sums_x86_64=('0b940c32ad0890a8ad0166fb2e0eeff3691a37f3c485c85bebaa64d81a26ad31')
+sha256sums_x86_64=('c5b1320f704206b987a8ce373501bdbf8b314ef440c948aef096494432df8125')
 source_aarch64=("git-wipe-$pkgver-aarch64.tar.gz::$url/releases/download/$pkgver/git-wipe_${pkgver}_linux-arm64.tar.gz")
-sha256sums_aarch64=('2ee50b631c588bd282ce4c946926d7a422725afb1613fed8c67d7ca2c9b8c296')
+sha256sums_aarch64=('ead91ac0e49cdf47d97c1139bea71b7c7539369b46a1ee9518d5e1456ee4dfc4')
 
 package() {
 	case "$CARCH" in
@@ -43,8 +43,8 @@ package() {
 
 	install -Dm755 bin/git-wipe "$pkgdir/usr/bin/git-wipe"
 	# The rest of the archive is already laid out as `/usr`: man pages,
-	# completions and the service unit land where they belong, and only what
-	# the project actually ships is there to copy.
+	# and completions land where they belong, and only what the project
+	# actually ships is there to copy.
 	[ -d share ] && cp -a share "$pkgdir/usr/"
 	[ -d lib ] && cp -a lib "$pkgdir/usr/"
 	# MIT is not one of the licences Arch keeps in /usr/share/licenses/common.
