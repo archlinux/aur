@@ -1,6 +1,6 @@
 pkgbase = homemesh
 	pkgdesc = Open the home folders of your other computers in any file manager; pair them with a code
-	pkgver = 0.8.3
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/MikolajQ/homemesh
 	install = homemesh.install
@@ -18,10 +18,14 @@ pkgbase = homemesh
 	optdepends = avahi: name.local addresses on systems without systemd-resolved
 	optdepends = nss-mdns: name.local addresses together with avahi
 	optdepends = bubblewrap: share only chosen folders
+	optdepends = grim: let other computers see this screen on labwc, sway, Wayfire, Hyprland and the like
+	optdepends = spectacle: let other computers see this screen on KDE Plasma
+	optdepends = gst-plugin-pipewire: let other computers see this screen on GNOME
+	optdepends = gst-plugins-base: let other computers see this screen on GNOME
 	optdepends = tailscale: reach the computers away from home (or another VPN)
 	options = !strip
 	options = !debug
-	source = homemesh-0.8.3.tar.gz::https://github.com/MikolajQ/homemesh/archive/v0.8.3.tar.gz
-	sha256sums = 95bdcd8b50d66fb9d64689a21952a87f69047b186b1e9c51d50b23aa0f2f676d
+	source = homemesh-0.9.0.tar.gz::https://github.com/MikolajQ/homemesh/archive/v0.9.0.tar.gz
+	sha256sums = 82a655a099cd714cd307adffd148970244e3a0a452d97c02c6fb36e04f3a8295
 
 pkgname = homemesh

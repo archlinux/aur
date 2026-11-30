@@ -1,7 +1,7 @@
 # Maintainer: MikolajQ
 
 pkgname=homemesh
-pkgver=0.8.3
+pkgver=0.9.0
 pkgrel=1
 pkgdesc='Open the home folders of your other computers in any file manager; pair them with a code'
 arch=('any')
@@ -14,16 +14,20 @@ optdepends=('gvfs: open the computers in Nautilus, Nemo, Thunar and Caja'
             'avahi: name.local addresses on systems without systemd-resolved'
             'nss-mdns: name.local addresses together with avahi'
             'bubblewrap: share only chosen folders'
+            'grim: let other computers see this screen on labwc, sway, Wayfire, Hyprland and the like'
+            'spectacle: let other computers see this screen on KDE Plasma'
+            'gst-plugin-pipewire: let other computers see this screen on GNOME'
+            'gst-plugins-base: let other computers see this screen on GNOME'
             'tailscale: reach the computers away from home (or another VPN)')
 # Python only: nothing to strip, no debug package.
 options=('!strip' '!debug')
 install=$pkgname.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('95bdcd8b50d66fb9d64689a21952a87f69047b186b1e9c51d50b23aa0f2f676d')
+sha256sums=('82a655a099cd714cd307adffd148970244e3a0a452d97c02c6fb36e04f3a8295')
 
 check() {
   cd "$pkgname-$pkgver"
-  # The full suite (make test: 160 tests, real sshd instances) runs before
+  # The full suite (make test: 193 tests, real sshd instances) runs before
   # every release. Here only whether this system's Python loads every
   # module and the helpers parse: a fraction of a second. The window needs
   # a display, so it is checked by compileall in package() alone.
