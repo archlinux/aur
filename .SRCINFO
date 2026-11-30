@@ -1,6 +1,6 @@
 pkgbase = apm-git
 	pkgdesc = Agent Package Manager (microsoft/apm) built from git
-	pkgver = 0.35.1.r76.g4782e389d
+	pkgver = 0.39.2.r249.g45a49d9cf4
 	pkgrel = 1
 	url = https://github.com/microsoft/apm
 	arch = any

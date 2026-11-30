@@ -1,6 +1,6 @@
 # Maintainer: keemcophoff
 pkgname=apm-git
-pkgver=0.35.1.r76.g4782e389d
+pkgver=0.39.2.r249.g45a49d9cf4
 pkgrel=1
 pkgdesc='Agent Package Manager (microsoft/apm) built from git'
 arch=('any')
@@ -34,9 +34,20 @@ conflicts=('apm')
 source=("$pkgname::git+$url.git")
 sha256sums=('SKIP')
 
+# Upstream cuts patch releases from release/* branches, so main's nearest tag lags behind.
+_latest_release() {
+  git tag -l 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -1 | sed 's/^v//'
+}
+
+prepare() {
+  cd "$pkgname"
+  sed -i "0,/^version = .*/s//version = \"$(_latest_release)\"/" pyproject.toml
+}
+
 pkgver() {
   cd "$pkgname"
-  git describe --long --tags --match 'v*' | sed 's/^v//; s/\([^-]*-g\)/r\1/; s/-/./g'
+  printf '%s.%s' "$(_latest_release)" \
+    "$(git describe --long --tags --match 'v*' | sed 's/^.*-\([0-9]*\)-g/r\1.g/')"
 }
 
 build() {
