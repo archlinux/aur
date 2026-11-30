@@ -40,7 +40,7 @@
 # The Widevine CDM is not in this package: Chromium downloads it from Google on first use.
 
 pkgname=uzumaki
-pkgver=0.4.6
+pkgver=0.4.7
 # The upstream build: 1 is tag v<version>, a rebuild of the same version is v<version>-<build>
 # (tarball uzumaki-<version>-<build>.tar.gz, still unpacking to uzumaki-<version>/).
 _build=1
@@ -101,7 +101,7 @@ options=('!lto')
 source=("$pkgname-$_rel.tar.gz::https://github.com/hanami117/uzumaki/releases/download/v$_rel/uzumaki-$_rel.tar.gz")
 # The tarball's sha256 (packaging/release.sh prints it; uzumaki-<version>.tar.gz.sha256 on the release).
 # Keep this line alone: the release workflow rewrites exactly `sha256sums=('...')`.
-sha256sums=('4720232604b408bac4416752a2b04824d457b46ccc1183f4e02b901f8a1225ac')
+sha256sums=('1cc1c036e0d266e6988f0ea9f5e1f1f9eadbfb02c574d3015c7f7a9ea5acba47')
 # The AirPlay helper cliairplay at the tag scripts/airplay/build-cliairplay.sh pins (a test in
 # airplay/tests/packaging.rs keeps the two equal), with the libraop submodules its build reads
 # (libraop's prebuilt codec, mDNS and OpenSSL 3 archives; their own nested submodules, the codec and
