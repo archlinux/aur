@@ -1,7 +1,7 @@
 # Maintainer: 郑祎
 pkgname=fcitx5-windinput-bin
-pkgver=0.133.0
-pkgrel=2
+pkgver=0.134.0
+pkgrel=1
 pkgdesc='基于 Debian 发行包重打包的清风输入法 Fcitx5 Linux 预览版'
 arch=('x86_64' 'aarch64')
 url='https://windinput.com'
@@ -41,8 +41,8 @@ source=("WindInput-$pkgver-LICENSE::https://raw.githubusercontent.com/huanfeng/W
 source_x86_64=("https://github.com/huanfeng/WindInput/releases/download/v$pkgver/WindInput-$pkgver-linux-amd64.deb")
 source_aarch64=("https://github.com/huanfeng/WindInput/releases/download/v$pkgver/WindInput-$pkgver-linux-arm64.deb")
 sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('3fc94444ae4a473854f2c17d762fd3c0cac67f567e22067154b21c930b26af6d')
-sha256sums_aarch64=('db73b75e18e277abb778b7adc8587450cc8d77a97df0d6102b7c511a360c77d7')
+sha256sums_x86_64=('27e9ffad6945723a0dc514eca02f5a8aa434d400fbfde2d0fcc0d80ccd6dd467')
+sha256sums_aarch64=('d9bc59df9bc11942e15e9cbbf5b3f0fd91d92c6491738e6a73e5f4ecc31af8ac')
 
 package() {
   local _multiarch
