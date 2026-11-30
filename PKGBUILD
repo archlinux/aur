@@ -1,6 +1,6 @@
 # Maintainer: Johan Larsson <johan@jolars.co>
 pkgname=fatou-bin
-pkgver=0.27.0
+pkgver=0.28.0
 pkgrel=1
 pkgdesc="A language server, formatter, and linter for Julia"
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ conflicts=('fatou')
 options=(!strip)
 source_x86_64=("fatou-$pkgver-x86_64-unknown-linux-gnu.tar.gz::$url/releases/download/v$pkgver/fatou-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("fatou-$pkgver-aarch64-unknown-linux-gnu.tar.gz::$url/releases/download/v$pkgver/fatou-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('d4b4dc057809bb0af5bb2ac7aff126e7b2d4213364776def8a385b0a22ab6ff6')
-sha256sums_aarch64=('9e92f25b082f8807d332de76708d56689c523f11a9f4a06c273222ab8cca2162')
+sha256sums_x86_64=('03c939b45612ce619aec90021c15025e656b54b4915ed19c9c8f66bd0ffdbcff')
+sha256sums_aarch64=('2b0cbc2bbb16f37ac9b511ee5aac5d9ae6a4d26b0e7104e488971a4ad5872c56')
 
 package() {
     install -Dm755 fatou "$pkgdir/usr/bin/fatou"
