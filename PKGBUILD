@@ -24,17 +24,18 @@ pkgver() {
 
 build() {
     cd "$_pkgname"
+    ZIG_GLOBAL_CACHE_DIR="$srcdir/zig-global-cache" \
     zig build \
         --cache-dir "$srcdir/zig-cache" \
-        --global-cache-dir "$srcdir/zig-global-cache" \
-        -Doptimize=ReleaseSafe
+        -Doptimize=ReleaseSafe \
+        -Dcpu=baseline
 }
 
 package() {
     cd "$_pkgname"
+    ZIG_GLOBAL_CACHE_DIR="$srcdir/zig-global-cache" \
     zig build installexe \
         --cache-dir "$srcdir/zig-cache" \
-        --global-cache-dir "$srcdir/zig-global-cache" \
         -Ddest_directory="$pkgdir" \
         -Dname="ly-dm" \
         -Dinit_system=systemd
