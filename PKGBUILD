@@ -21,8 +21,7 @@ depends=(
     'wayland'
 )
 provides=("${_name}=${pkgver}" 'razer-laptop-control')
-conflicts=("${_name}" 'razer-laptop-control'
-           'razer-laptop-control-rust-bin' 'razer-laptop-control-rust-git')
+conflicts=("${_name}" 'razer-laptop-control')
 options=('!strip' '!debug')
 install="${_name}.install"
 _archive="${_repo}-${pkgver}-x86_64-linux"
