@@ -6,7 +6,7 @@
 # checksums with `updpkgsums`, so review keeps surfacing genuine changes only.
 
 pkgname=kdash
-pkgver=2.1.1
+pkgver=2.1.2
 pkgrel=1
 pkgdesc='A simple and fast dashboard for Kubernetes'
 arch=('armv7h' 'aarch64' 'i686' 'x86_64')
@@ -21,7 +21,7 @@ optdepends=('libxcb: copy-to-clipboard support')
 makedepends=('git' 'rust')
 options=('!lto')
 source=("${pkgname}::git+https://github.com/kdash-rs/${pkgname}.git#tag=v${pkgver}")
-b2sums=('01079297f08d8bd2fbcfb275471f1d2c5bc4871610665f4e67b9ba5e3c49dd9e6466d4b51d43a7550b51538927187caa5dfb96bfe6f1ed3fd1ee50ab909e6d46')
+b2sums=('bb590a5f9508f21505d96cf6aff7c058e090bac45d282f400abf3b628577fe234edf824e5d9413692590813671780f02424c4879e95fe636bbb6d23b337eba8a')
 
 prepare() {
   cd "${pkgname}"
