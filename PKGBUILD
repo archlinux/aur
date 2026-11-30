@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=kiri-desktop-bin
-pkgver=0.2.2
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Tiny, fast container runtime speaking the Docker API (with GUI and bundled docker CLI, Compose, buildx)"
 arch=('x86_64' 'aarch64')
@@ -40,8 +40,8 @@ source_aarch64=(
 sha256sums=('1e8f1730d7bca0eacdc7d1dea9e86e2dc690e1e14434fd90d98ad54bcf48df8d'
             'fa0bd2c3b048b5205b21c66959ba23e63ddde224ee0b1a14a11d2ad13f9375e2'
             '270725dbf2ca755ca30400dab099b56b96f37d5efcd6d316a863de28b5fbc10f')
-sha256sums_x86_64=('639f64abb7f3bd063a80ed1744e891156351c56cf2ad502633c47536c397a961')
-sha256sums_aarch64=('2b29a93a45f1597ed8c3239d3de28b7dbf91b813d61e53750ed9d6f216b09fb8')
+sha256sums_x86_64=('0faaa0ed2f8af21c4bf37684061978403c97385bfd23a1515239caa210197afc')
+sha256sums_aarch64=('82eec4003843ec8804df6891871cc94f48f3315d3573da58c4a31820ea95ad1a')
 # makepkg would unpack the .deb into srcdir; _unpack_deb does it per package.
 noextract=("kiri-${pkgver}-x86_64.deb" "kiri-${pkgver}-aarch64.deb")
 
