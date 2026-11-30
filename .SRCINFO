@@ -1,0 +1,13 @@
+pkgbase = garage-webadmin
+	pkgdesc = Administer your Garage cluster in the browser
+	pkgver = 0.2.3
+	pkgrel = 1
+	url = https://git.deuxfleurs.fr/Deuxfleurs/garage-webadmin
+	arch = any
+	license = AGPL-3.0-only
+	makedepends = nodejs
+	makedepends = npm
+	source = garage-webadmin-0.2.3.tar.gz::https://git.deuxfleurs.fr/Deuxfleurs/garage-webadmin/archive/v0.2.3.tar.gz
+	sha256sums = 0cb41da740dc889a4e3daf1ce59258d7ea6fb9daab0e035581744d67b3a17efc
+
+pkgname = garage-webadmin
