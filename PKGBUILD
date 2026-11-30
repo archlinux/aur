@@ -11,7 +11,7 @@ _ftapi=1       # fonttune API this PKGBUILD was written for; the build stops if 
 # families (SF Mono alone gives 18.0.1.1+nf3.5.1), restore both lines before
 # committing: `git checkout PKGBUILD` and re-apply the pkgrel bump.
 pkgver=22.2.2.1+nf3.5.1
-pkgrel=2
+pkgrel=3
 pkgdesc="Apple fonts (SF Pro, SF Compact, SF Mono, SF Arabic, NY), optionally Nerd Fonts patched, tuned with fonttune"
 arch=(any)
 url="https://developer.apple.com/fonts/"
