@@ -4,15 +4,18 @@
 pkgname=todesk-bin
 _pkgname=${pkgname%-bin}
 _binaryname=ToDesk
-pkgver=4.9.8.1
+pkgver=5.2.4.0
 pkgrel=1
 pkgdesc="Remote control and team work"
 arch=('x86_64' 'aarch64')
 url="https://www.todesk.com/"
-license=('custom')
+license=('LicenseRef-proprietary')
 depends=('gtk3'
          'libappindicator-gtk3'
-         'noto-fonts-cjk')
+         'noto-fonts-cjk'
+         # ToDesk 与 libzrtc.so 直接 NEEDED nss / libpulse，包内未提供兜底
+         'nss'
+         'libpulse')
 makedepends=('wget' 'tar')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
@@ -27,11 +30,13 @@ DLAGENTS=("https::/usr/bin/wget -U 'Mozilla' -O %o %u")
 install="${_pkgname}.install"
 source=('license.html')
 source_x86_64=("https://dl.todesk.com/linux/${_pkgname}-v${pkgver}-amd64.deb")
-source_aarch64=("https://dl.todesk.com/linux/${_pkgname}-v4.8.5.1-arm64.deb")
-source_armv7h=("https://dl.todesk.com/linux/${_pkgname}-v${pkgver}-armv7l.deb")
+source_aarch64=("https://dl.todesk.com/linux/${_pkgname}-v${pkgver}-arm64.deb")
+# 不提供 armv7h：上游 armv7l 只有 2022-10-09 的 4.1.0 一个版本
+# （todesk_4.1.0_armv7l.deb，注意是下划线命名，与 amd64/arm64 的 todesk-v<ver>-<arch>.deb 不同），
+# 该包早已无法使用，更新版本一律 404，故 arch 中不含 armv7h
 sha256sums=('402b2db2586c723af990beb0f96249b9680880f4f30e58a7cbe7cbd20b979a0b')
-sha256sums_x86_64=('a257916c32ca792826dd1027596395278259050fee42ca8fd0a0aaa8851940e1')
-sha256sums_aarch64=('0c3a78f52df7b2d7877f05cb0ed9a112607be5976e09c01527cacfe3fb8dc2fc')
+sha256sums_x86_64=('c25419999601837b788dc9d8ce113e09633913abc9a7d707b5ce4fbb347bb2ff')
+sha256sums_aarch64=('e74139e4cf5034461357d6de6de201448e24b66fe4e3a733f297e2038ce79862')
 
 _install() {
   find ${@: 2} -type f -exec install -Dm$1 {} ${pkgdir}/{} \;
@@ -62,8 +67,9 @@ package() {
   cp -a opt/${_pkgname}/bin/*.so* ${pkgdir}/opt/${_pkgname}/bin/
   # _install 644 opt/${_pkgname}/bin -name libzrtc.so
 
-  # 4.9.8.1 起上游新增 opt/todesk/lib：系统缺失时提供 xcb / pipewire 兜底库，
+  # 上游新增 opt/todesk/lib：系统缺失时提供 xcb / pipewire 兜底库，
   # 由 todesk.install 在 post_install 里按需软链到 bin/（RPATH=$ORIGIN）
+  # （x86_64 自 4.9.8.1、aarch64 自 5.2.4.0 起提供）
   cp -a opt/${_pkgname}/lib ${pkgdir}/opt/${_pkgname}/
 
   # icon
