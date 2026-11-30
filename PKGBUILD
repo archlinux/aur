@@ -3,7 +3,7 @@
 # Contributor: Amirul Fitri <tounghacker@gmail.com>
 
 pkgname=playit
-pkgver=2.0.2
+pkgver=2.1.0
 pkgrel=1
 pkgdesc='Tool to make your locally running game server public'
 arch=('x86_64' 'aarch64' 'armv7h' 'i686')
@@ -19,7 +19,7 @@ options=('!lto')
 _repo='playit-cloud/playit-agent'
 _source_dir="playit-agent-${pkgver}"
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/${_repo}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('19f796aa59a9f5c4691b05b62c565df99ac9479a55a381040742d975981409a9')
+sha256sums=('c3b1a58c638dc4a67be338418cb117b9ae28d9e9e94d7be1e943969170fce765')
 
 prepare() {
   cd "${srcdir}/${_source_dir}"
