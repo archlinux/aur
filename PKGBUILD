@@ -3,23 +3,18 @@
 
 pkgname=ytcui
 pkgver=5.0.4
-pkgrel=1
+pkgrel=2
 pkgdesc='A lightweight terminal-based YouTube client written in C++'
 arch=('x86_64')
 url="https://github.com/MilkmanAbi/${pkgname}"
 license=('MIT')
 conflicts=(ytcui-bin)
 depends=(yt-dlp ncurses mpv curl libsixel)
-makedepends=(git)
+makedepends=(git cmake)
 optdepends=('chafa: thumbnail rendering on non-sixel terminals')
 
-source=("git+${url}.git")
+source=("git+${url}.git#tag=v${pkgver}")
 b2sums=('SKIP')
-
-pkgver() {
-  cd "${srcdir}/${pkgname}"
-  cat VERSION
-}
 
 build() {
   cd "${srcdir}/${pkgname}"
