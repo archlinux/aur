@@ -1,14 +1,14 @@
 pkgbase = gearcoleco
 	pkgdesc = ColecoVision emulator
-	pkgver = 1.8.1
+	pkgver = 1.8.2
 	pkgrel = 1
 	url = https://github.com/drhelius/Gearcoleco
 	arch = x86_64
 	license = GPL3
 	depends = sdl3
-	source = https://github.com/drhelius/Gearcoleco/archive/refs/tags/1.8.1.tar.gz
+	source = https://github.com/drhelius/Gearcoleco/archive/refs/tags/1.8.2.tar.gz
 	source = gearcoleco.desktop
-	sha256sums = e964e2f0175e09366e04d0c1c12cf5a09e04e5bf1e9617944afa1b934801c37e
+	sha256sums = 18a2bd230824e39b9cb094c4cfce894ae9925fd5080354b32821b6687a6090cf
 	sha256sums = 873e59dd6a517a36163f7dd6473e82e420fe49230195154aef16e570cf62b408
 
 pkgname = gearcoleco

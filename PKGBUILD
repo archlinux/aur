@@ -1,7 +1,7 @@
 # Maintainer: aquova <mail at aquova dot net>
 
 pkgname="gearcoleco"
-pkgver=1.8.1
+pkgver=1.8.2
 pkgrel=1
 pkgdesc="ColecoVision emulator"
 url="https://github.com/drhelius/Gearcoleco"
@@ -13,7 +13,7 @@ source=(
     "gearcoleco.desktop"
 )
 sha256sums=(
-    "e964e2f0175e09366e04d0c1c12cf5a09e04e5bf1e9617944afa1b934801c37e"
+    "18a2bd230824e39b9cb094c4cfce894ae9925fd5080354b32821b6687a6090cf"
     "873e59dd6a517a36163f7dd6473e82e420fe49230195154aef16e570cf62b408"
 )
 
