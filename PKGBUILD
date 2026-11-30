@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=timeOmics
-_pkgver=1.24.0
+_pkgver=1.26.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -34,8 +34,8 @@ optdepends=(
   r-tidyverse
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('8ac9d6d5db4adf7372c378e46b4c7946')
-b2sums=('1e8b969ba8c3025e17d9d42d37bb134416371459cc5171151aa4133fac06040bf87a1e2ab73fcbb7a12273f8f721adb942f7eb5f5bc045b6e9b016e98c8fadcc')
+md5sums=('78f332d808a851cd97ebefb784dccf98')
+b2sums=('66defb9226daac875fe61607c4ba743f79e57e9052f2431a09a8a4c75b2a94c5cd951c3c285b627f56164f1b4c75027f5c5c7e12601b7ed469d96e1d71403896')
 
 build() {
   mkdir build
