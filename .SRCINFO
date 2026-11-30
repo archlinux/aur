@@ -1,6 +1,6 @@
 pkgbase = gz-math8
 	pkgdesc = General purpose math library for robot applications.
-	pkgver = 8.4.0
+	pkgver = 8.5.0
 	pkgrel = 1
 	url = https://github.com/gazebosim/gz-math
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = gz-math8
 	depends = gz-utils=3
 	provides = gz-math=8
 	conflicts = gz-math
-	source = https://github.com/gazebosim/gz-math/archive/gz-math8_8.4.0.tar.gz
-	sha256sums = 36002123cd6383bf70309f744571a1d70c699d2c0af16446d4f81f4e20623736
+	source = https://github.com/gazebosim/gz-math/archive/gz-math8_8.5.0.tar.gz
+	sha256sums = 2a6b970aa258e7131aca998486b5f2679176dc3fc666c551c81b2544b89981b4
 
 pkgname = gz-math8

@@ -1,7 +1,7 @@
 # Maintainer: oysstu <oysstu at gmail dot com>
 
 pkgname=gz-math8
-pkgver=8.4.0
+pkgver=8.5.0
 pkgrel=1
 _pkgmaj=${pkgver%%.*}
 _pkgbase=${pkgname::-${#_pkgmaj}}
@@ -25,7 +25,7 @@ makedepends=(
 provides=("${_pkgbase}=${_pkgmaj}")
 conflicts=("${_pkgbase}")   # Ruby bindings are unversioned and conflicts (ruby/gz/math.so)
 source=("https://github.com/gazebosim/${_pkgbase}/archive/${pkgname}_${pkgver}.tar.gz")
-sha256sums=('36002123cd6383bf70309f744571a1d70c699d2c0af16446d4f81f4e20623736')
+sha256sums=('2a6b970aa258e7131aca998486b5f2679176dc3fc666c551c81b2544b89981b4')
 
 build() {
   cmake -B build -S "${_pkgbase}-${pkgname}_${pkgver}" \
