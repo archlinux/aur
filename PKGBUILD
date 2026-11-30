@@ -1,12 +1,12 @@
 # Maintainer: hossbeast <todd DOT freed AT gmail DOT com>
 
 pkgname=meshboard
-pkgver=0.5.6
+pkgver=0.5.7
 pkgrel=1
 pkgdesc="Synchronize the clipboard across a mesh of hosts"
 arch=('x86_64')
 url="https://git.sr.ht/~hossbeast/meshboard"
-license=('GPL3')
+license=('GPL-3.0-only')
 depends=('glibc' 'wayland' 'libxfixes' 'libx11')
 makedepends=('git' 'perl')
 source=(
