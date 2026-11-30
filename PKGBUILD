@@ -5,7 +5,7 @@
 pkgbase=devilutionx
 pkgname=("${pkgbase}" "${pkgbase}-fonts" "${pkgbase}-voices")
 pkgver=1.5.5 # renovate: datasource=github-tags depName=diasurgical/devilutionX
-pkgrel=1
+pkgrel=2
 pkgdesc="Diablo devolved for linux"
 arch=('armv6h' 'armv7h' 'arm' 'aarch64' 'x86_64')
 url="https://github.com/diasurgical/devilutionX"
@@ -18,6 +18,13 @@ source=("${url}/releases/download/${pkgver}/devilutionx-src.tar.xz"
   "${url}-assets/releases/download/v4/pl.mpq"
   "${url}-assets/releases/download/v4/ru.mpq"
 )
+
+prepare() {
+  # fmt 12: fmt/core.h no longer provides fmt::format
+  cd "${pkgbase}-src-${pkgver}"
+  grep -rlZ 'fmt/core\.h' Source dist/sdl_audiolib-src |
+    xargs -0 sed -i 's|<fmt/core\.h>|<fmt/format.h>|'
+}
 
 build() {
   cmake -S "${pkgbase}-src-${pkgver}" \
