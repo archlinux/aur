@@ -2,7 +2,7 @@
 
 _pkgname=luckeypark
 pkgname=${_pkgname}-git
-pkgver=r485.c246891
+pkgver=r495.a536966
 pkgrel=1
 pkgdesc="It's just a ride"
 arch=('x86_64')
