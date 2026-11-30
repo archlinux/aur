@@ -1,6 +1,6 @@
 # Maintainers: Théo Le Calvar <tlc@kher.nl>
 pkgname=cecil-bin
-pkgver=9.31.0
+pkgver=9.32.0
 pkgrel=1
 pkgdesc="Static site generator"
 url="https://cecil.app/"
@@ -20,7 +20,7 @@ DLAGENTS=("https::/usr/bin/curl \
 )
 
 source=("${_pkgsrc_file}"::"${_pkgsrc_url}")
-sha256sums=('7a00a6e80e3500ac6dc12e5cfd3e8dd46ccfd93ec5e8ad47d645695dc0cb4ca0')
+sha256sums=('72783a57cf489655e908823810272f8733a776f0eb63d5e4f7bf3786fb64e533')
 
 package() {
     mkdir -p "${pkgdir}/usr/bin/"
