@@ -9,7 +9,7 @@
 
 pkgname=morgan-bin
 _nombre=morgan
-pkgver=0.3.5
+pkgver=0.3.7
 pkgrel=1
 pkgdesc='Shell de escritorio para Hyprland: barra, centro de control, notificaciones, launcher, OSD y bloqueo (binario)'
 arch=('x86_64')
@@ -39,7 +39,9 @@ optdepends=(
     'hyprsunset: luz nocturna'
     'ddcutil: brillo de monitores externos (DDC/CI)'
     'upower: nivel de batería en notebooks'
-    'hyprshot: capturas de pantalla'
+    'grim: capturas de pantalla'
+    'slurp: capturas de pantalla, elegir la región'
+    'wayfreeze: capturas, congelar la pantalla al elegir la región'
     'cliphist: launcher, portapapeles'
     'wtype: launcher, escribir símbolos'
     'libqalculate: calculadora'
@@ -50,7 +52,7 @@ optdepends=(
     'papirus-folders: color de las carpetas del tema de íconos'
     'greetd: morgan-greet, la pantalla de inicio de sesión'
     'xdg-desktop-portal-gtk: que navegadores y apps de Electron sigan el modo claro u oscuro'
-    'jq: morgan-cuota (cuotas de Claude Code y Antigravity) y umbriel-ciclar (atajos que ciclan apps en Umbriel)'
+    'jq: capturas, morgan-cuota (cuotas de Claude Code y Antigravity) y umbriel-ciclar (atajos que ciclan apps en Umbriel)'
 )
 provides=("morgan=$pkgver" 'notification-daemon')
 conflicts=('morgan' 'morgan-git')
@@ -58,7 +60,7 @@ backup=('etc/pam.d/morgan-lock')
 options=('!strip' '!debug')
 install=morgan.install
 source=("$_nombre-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/$_nombre-$pkgver-x86_64.tar.gz")
-sha256sums=('b6f5617fbd8b6afadd1fc685d5db7b03b6eb3b238eac23c622dcd0539baa6c07')
+sha256sums=('5a01fc2cc98d3ce4caa39fda3862d4e944b91157e0dca5e35b846197a11dac7e')
 
 package() {
     cp -a --no-preserve=ownership "$_nombre-$pkgver-x86_64"/. "$pkgdir/"
