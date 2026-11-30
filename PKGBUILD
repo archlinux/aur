@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=hotpath
-pkgver=0.33.0
+pkgver=0.33.1
 pkgrel=1
 _srcdir="hotpath-${pkgver}"
 pkgdesc="A Rust profiler for CPU, memory, async, SQL, I/O, and lock contention with a live TUI dashboard"
@@ -12,7 +12,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('c3247785bcb8ced4c54e0f2b061799adafdcbc92546e05be3b858cf364cb9ae5')
+sha256sums=('de1e7dcde3e78c2ccd3f52e8bffa200f6c9ce5bb34938a4cc5c27a15c368cede')
 
 prepare() {
   cd "${_srcdir}"
