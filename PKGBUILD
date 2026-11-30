@@ -1,7 +1,7 @@
 # Maintainer: duanluan <duanluan@outlook.com>
 
 pkgname=edithere-bin
-pkgver=0.14.7
+pkgver=0.14.10
 pkgrel=1
 pkgdesc='Screenshot annotation and visual feedback tool (prebuilt binary)'
 arch=('x86_64')
@@ -15,7 +15,7 @@ source=(
   'NOTICE'
 )
 sha256sums=(
-  'c3befb856af24d0eaeee65e54a90d4a2957ee4b2bd35b9791efb12455e7149b8'
+  '14f3b07edab3431aee81e6bd162cc68f821f074686e944ded64879b72472c0ce'
   'ffcca38841adb694b6f380647e15f17c446a4d1656fed51a1e2041d064c94cc8'
   '8d29c679a40ae2af03703948916a1284da69dd13d15e5561c0a496c2c6ff6367'
 )
