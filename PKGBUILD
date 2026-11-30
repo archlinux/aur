@@ -1,7 +1,7 @@
 # Maintainer: ezhkov <alexcez94@gmail.com>
 pkgname=voltius-bin
 _pkgname=voltius
-pkgver=0.88.1
+pkgver=0.88.3
 pkgrel=1
 pkgdesc="Local-first SSH/SFTP/Serial client with E2EE sync, plugins, and no account required (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ depends=('webkit2gtk-4.1' 'gtk3' 'libappindicator-gtk3' 'librsvg' 'libsecret' 'h
 makedepends=('dpkg')
 source_x86_64=("$pkgname-$pkgver.deb::https://github.com/VoltiusApp/voltius/releases/download/v$pkgver/Voltius_${pkgver}_amd64.deb")
 source_aarch64=("$pkgname-$pkgver.deb::https://github.com/VoltiusApp/voltius/releases/download/v$pkgver/Voltius_${pkgver}_arm64.deb")
-sha256sums_x86_64=('055971555a9928e28fdfa3288a45bbb36d5b1163cfac128637abd1d1adebaf2b')
-sha256sums_aarch64=('055971555a9928e28fdfa3288a45bbb36d5b1163cfac128637abd1d1adebaf2b')
+sha256sums_x86_64=('7b42600712663b3a4ff9700b77b6565f3c8fe0c1ffd23fab49fa18fc7129ee7a')
+sha256sums_aarch64=('7b42600712663b3a4ff9700b77b6565f3c8fe0c1ffd23fab49fa18fc7129ee7a')
 
 package() {
   dpkg-deb -x "$pkgname-$pkgver.deb" "$pkgdir"
