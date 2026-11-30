@@ -1,5 +1,5 @@
 pkgname=3dgenstudio-git
-pkgver=r9455472
+pkgver=r52eda59
 pkgrel=1
 pkgdesc="AI image-to-3D model generation studio (Vite UI + Node/Python backend)"
 arch=(x86_64)
