@@ -1,7 +1,7 @@
 # Maintainer: Nebulosa  <nebulosa2007-at-yandex-dot-ru>
 
 pkgname=3x-ui
-pkgver=3.11.0
+pkgver=3.12.0
 pkgrel=1
 pkgdesc="Xray panel supporting multi-protocol multi-user expire day & traffic & IP limit"
 arch=(aarch64 armv7h i686 x86_64)
@@ -28,7 +28,7 @@ optdepends=(
 )
 options=(!debug)
 source=($url/archive/v$pkgver/$pkgname-$pkgver.tar.gz)
-b2sums=('ca4545497eb6aca9a988334068c2ef47f0f58fb4417be1303e7765f614b1176d860bfc6644c7ee21fa169f663dbbb15f62acf1cda9cc7c7f78e7051a72d53ce0')
+b2sums=('f23edbf6fe449d9b3bdb2a030342a75513b963cade0bc253728bc150f1b6d8c3ddb0d2c8a5a8de1215b782f9a53ef23a2bd8be7080ee55e020c235bfe3c67a01')
 
 prepare() {
   cd $pkgname-$pkgver
