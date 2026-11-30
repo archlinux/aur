@@ -1,6 +1,6 @@
 pkgbase = texoria-bin
 	pkgdesc = An elegant, fast LaTeX editor
-	pkgver = 0.8.0
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/Herbrant/TeXoria
 	arch = x86_64
@@ -24,9 +24,9 @@ pkgbase = texoria-bin
 	conflicts = texoria
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/Herbrant/TeXoria/releases/download/v0.8.0/texoria-0.8.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = e4c198526630fcea94047e530bc51f82b915f599b76551a13c0fcc5fa112874d
-	source_aarch64 = https://github.com/Herbrant/TeXoria/releases/download/v0.8.0/texoria-0.8.0-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 32703eee26a6875d3b884e39401ff4ce99c30c4b7341218f28793cd6a8193ebe
+	source_x86_64 = https://github.com/Herbrant/TeXoria/releases/download/v0.9.0/texoria-0.9.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 3a41f16869c6f036f47ba7f3d3b6c1a25697baa229705aa5dd58ca25c1de93de
+	source_aarch64 = https://github.com/Herbrant/TeXoria/releases/download/v0.9.0/texoria-0.9.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 4fee92fc7bc330a02bb8dbaa5afc598eeca82c39bc3e45cac0405b3c1a2f7410
 
 pkgname = texoria-bin

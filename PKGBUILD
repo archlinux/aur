@@ -2,7 +2,7 @@
 # Template rendered by scripts/render-manifests.sh and pushed to the AUR as texoria-bin by the
 # release workflow. Keep depends in sync with crates/texoria/packaging/linux/nfpm.yaml.
 pkgname=texoria-bin
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc='An elegant, fast LaTeX editor'
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ conflicts=('texoria')
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$pkgver/texoria-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/texoria-$pkgver-linux-aarch64.tar.gz")
-sha256sums_x86_64=('e4c198526630fcea94047e530bc51f82b915f599b76551a13c0fcc5fa112874d')
-sha256sums_aarch64=('32703eee26a6875d3b884e39401ff4ce99c30c4b7341218f28793cd6a8193ebe')
+sha256sums_x86_64=('3a41f16869c6f036f47ba7f3d3b6c1a25697baa229705aa5dd58ca25c1de93de')
+sha256sums_aarch64=('4fee92fc7bc330a02bb8dbaa5afc598eeca82c39bc3e45cac0405b3c1a2f7410')
 
 package() {
   cp -a "$srcdir/usr" "$pkgdir/"
