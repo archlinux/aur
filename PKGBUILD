@@ -16,16 +16,19 @@ backup=('etc/mkinitcpio.conf.d/50-nvdriver.conf')
 _gsp_version=620.70.06
 _gsp_archive="nvdriver-gsp-$_gsp_version.tar.zst"
 _ada_boot_archive="nvdriver-ada-boot-$_gsp_version.tar.zst"
+_ada_scrubber_archive="nvdriver-ada-scrubber-$_gsp_version.tar.zst"
 source=("nvdriver::git+$url.git#branch=master"
         "https://github.com/LIghtJUNction/nvdriver-firmware/releases/download/v$_gsp_version/$_gsp_archive"
         "https://github.com/LIghtJUNction/nvdriver-firmware/releases/download/v$_gsp_version-ada-boot/$_ada_boot_archive"
+        "https://github.com/LIghtJUNction/nvdriver-firmware/releases/download/v$_gsp_version-ada-scrubber/$_ada_scrubber_archive"
         'nvdriver.modprobe.conf'
         'nvdriver.service'
         '61-nvdriver.rules')
-noextract=("$_gsp_archive" "$_ada_boot_archive")
+noextract=("$_gsp_archive" "$_ada_boot_archive" "$_ada_scrubber_archive")
 sha256sums=('SKIP'
             'fb24dee2f0ecd9515df054975d7409660b123b7db202fdde6bf72d282506132f'
             '70ae095a14ace35d04cc43b180065fe3631bad2712f07601055428b963e98abd'
+            'a8f31aee9d3b6883dba4c51a390d436da85896a7afdab50765df782d04ac5f44'
             '0b977c72267bb79db11502a9e13c1dca0c14169ab9e9fa6a627594cff88175e9'
             '3dd604ebd212d4d51286bd7525bc6ca5082a84c3aa859ed26e43ed6da8b3ce73'
             '41db5512f66bcf645cb2a9db8a09579e3c77b89d325db92867661690e8f0f162')
@@ -67,11 +70,15 @@ package() {
         ./gsp_ad102_boot.bin ./gsp_ad102_boot.desc \
         ./gsp_ad102_sec2_load.bin ./gsp_ad102_sec2_load.desc ./gsp_ad102_sec2_load.sig \
         ./gsp_ad102_sec2_unload.bin ./gsp_ad102_sec2_unload.desc ./gsp_ad102_sec2_unload.sig
+    bsdtar -xf "$srcdir/$_ada_scrubber_archive" -C "$firmware_dir" \
+        gsp_ad102_sec2_scrub.bin gsp_ad102_sec2_scrub.desc gsp_ad102_sec2_scrub.sig
 
     install -Dm644 NOTICE.txt "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
     install -Dm644 supported-gpus.txt "$pkgdir/usr/share/licenses/$pkgname/supported-gpus.txt"
     bsdtar -xOf "$srcdir/$_gsp_archive" NVIDIA-FIRMWARE-LICENSE > "$pkgdir/usr/share/licenses/$pkgname/NVIDIA-FIRMWARE-LICENSE"
     [[ -s "$pkgdir/usr/share/licenses/$pkgname/NVIDIA-FIRMWARE-LICENSE" ]] || return 1
     bsdtar -xOf "$srcdir/$_ada_boot_archive" ./NVIDIA-ADA-BOOT-LICENSE > "$pkgdir/usr/share/licenses/$pkgname/NVIDIA-ADA-BOOT-LICENSE"
-    [[ -s "$pkgdir/usr/share/licenses/$pkgname/NVIDIA-ADA-BOOT-LICENSE" ]]
+    [[ -s "$pkgdir/usr/share/licenses/$pkgname/NVIDIA-ADA-BOOT-LICENSE" ]] || return 1
+    bsdtar -xOf "$srcdir/$_ada_scrubber_archive" NVIDIA-ADA-SCRUBBER-LICENSE > "$pkgdir/usr/share/licenses/$pkgname/NVIDIA-ADA-SCRUBBER-LICENSE"
+    [[ -s "$pkgdir/usr/share/licenses/$pkgname/NVIDIA-ADA-SCRUBBER-LICENSE" ]]
 }
