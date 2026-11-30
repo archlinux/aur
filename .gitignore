@@ -1,6 +1,10 @@
-.idea
+# 默认忽略全部内容，再逐项排除（白名单）需要提交的文件
 *
-!.SRCINFO
+
+# # --- 需要提交的文件 ---
+# 本包不走 lilac：.SRCINFO 正常跟踪维护（AUR 必需；更新 PKGBUILD 后
+# makepkg --printsrcinfo 重新生成并一并提交）
 !.gitignore
+!.SRCINFO
 !PKGBUILD
 !FinalShell.desktop
