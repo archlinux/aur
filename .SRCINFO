@@ -1,6 +1,6 @@
 pkgbase = agentics-agentboard
 	pkgdesc = Agentics AgentBoard - the desktop PowerBoard host, an encrypted Agentics component decrypted and run at runtime by the Agentics launcher
-	pkgver = 0.3.337
+	pkgver = 0.3.338
 	pkgrel = 1
 	url = https://agentics.co.za
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = agentics-agentboard
 	depends = agentics
 	options = !strip
 	options = !debug
-	source = agentics-agentboard-0.3.337-x86_64::https://repo.agentics.co.za/x86_64/agentics-agentboard-0.3.337-x86_64
-	sha512sums = 424408fd22bc610792cabfe710e24d9b8e5398de6fc4a2c9609f1f3268dd6cb4eec61cb1794bc54999e2959bf8ef6f0575c201ce0046e074de413efea9f042bd
+	source = agentics-agentboard-0.3.338-x86_64::https://repo.agentics.co.za/x86_64/agentics-agentboard-0.3.338-x86_64
+	sha512sums = c185c3210fd97bcfc7333b9d70078096bc40bc01f6cddde86d8f6ca1bc78e7c865969a5d85a17234ec80902932ff20ddbf496fc46eb71bbb127dfca0b4a40a39
 
 pkgname = agentics-agentboard
