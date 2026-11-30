@@ -1,6 +1,6 @@
 # Maintainer: Riccardo Marotti
 pkgname=noematon
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Command-line FM and plucked-string synthesizer with MIDI input and offline WAV rendering'
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('MIT OR Apache-2.0')
 depends=('alsa-lib' 'glibc' 'libgcc')
 makedepends=('cargo' 'pkgconf')
 source=("$url/-/archive/v$pkgver/$pkgname-v$pkgver.tar.gz")
-sha256sums=('a5f78d27ba3782ef474ed3873a9258c0ef1f59b84a8577dc84fd8650dcf8792e')
+sha256sums=('cace22ec0ba2fc57bb00d7d36aede0ad3e3095581fd14c4119666b06e044fe61')
 
 prepare() {
   cd "$pkgname-v$pkgver"

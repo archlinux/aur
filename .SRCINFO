@@ -1,6 +1,6 @@
 pkgbase = noematon
 	pkgdesc = Command-line FM and plucked-string synthesizer with MIDI input and offline WAV rendering
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://gitlab.com/rutilante/noematon
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = noematon
 	depends = alsa-lib
 	depends = glibc
 	depends = libgcc
-	source = https://gitlab.com/rutilante/noematon/-/archive/v0.1.0/noematon-v0.1.0.tar.gz
-	sha256sums = a5f78d27ba3782ef474ed3873a9258c0ef1f59b84a8577dc84fd8650dcf8792e
+	source = https://gitlab.com/rutilante/noematon/-/archive/v0.1.1/noematon-v0.1.1.tar.gz
+	sha256sums = cace22ec0ba2fc57bb00d7d36aede0ad3e3095581fd14c4119666b06e044fe61
 
 pkgname = noematon
