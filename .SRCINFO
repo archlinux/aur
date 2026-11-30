@@ -1,6 +1,6 @@
 pkgbase = nomm-git
 	pkgdesc = Modern Linux-first mod manager (git version)
-	pkgver = r1283.b782858
+	pkgver = r1284.03009a8
 	pkgrel = 1
 	url = https://github.com/NOMM-Team/nomm-app
 	arch = any

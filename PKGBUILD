@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=nomm-git
-pkgver=r1283.b782858
+pkgver=r1284.03009a8
 pkgrel=1
 pkgdesc='Modern Linux-first mod manager (git version)'
 arch=('any')
