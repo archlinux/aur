@@ -1,8 +1,8 @@
 # Maintainer: Nate Simon <njsimon10@gmail.com>
 
 pkgname=pix
-pkgver=3.4.13
-pkgrel=3
+pkgver=3.4.14
+pkgrel=1
 pkgdesc="Image viewer and browser based on gthumb. X-Apps Project."
 arch=('i686' 'x86_64' 'armv7h')
 license=('GPL-2.0-or-later')
@@ -42,7 +42,7 @@ conflicts=('pix-git')
 url='https://github.com/linuxmint/pix'
 
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/linuxmint/${pkgname}/archive/${pkgver}.tar.gz")
-md5sums=('085cd2da59fdcaf72018ce02e78b578d')
+md5sums=('fbb512cf1d5a9b15bf64838bd8be0b9f')
 
 prepare() {
     cd "${srcdir}"/${pkgname}-${pkgver}
