@@ -24,6 +24,8 @@ pkgbase = slit-scan-git
 	provides = slit-scan
 	conflicts = slit-scan
 	source = slit-scan::git+https://github.com/flajann2/slit-scan-cpp.git
+	source = hekate::git+https://github.com/flajann2/hekate.git
+	sha256sums = SKIP
 	sha256sums = SKIP
 
 pkgname = slit-scan-git

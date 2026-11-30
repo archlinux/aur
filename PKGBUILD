@@ -15,8 +15,20 @@ depends=('gtkmm-4.0' 'opencv' 'yaml-cpp' 'libzip' 'ffmpeg' 'freetype2'
 makedepends=('cmake' 'ninja' 'git' 'vtk' 'hdf5')
 provides=("$_pkgname")
 conflicts=("$_pkgname")
-source=("$_pkgname::git+https://github.com/flajann2/slit-scan-cpp.git")
-sha256sums=('SKIP')
+# Hekate, the command-line parser, is a git submodule; makepkg
+# fetches it as a source of its own, and prepare() points the
+# submodule at that copy.
+source=("$_pkgname::git+https://github.com/flajann2/slit-scan-cpp.git"
+        "hekate::git+https://github.com/flajann2/hekate.git")
+sha256sums=('SKIP'
+            'SKIP')
+
+prepare() {
+  cd "$_pkgname"
+  git submodule init
+  git config submodule.third_party/hekate.url "$srcdir/hekate"
+  git -c protocol.file.allow=always submodule update
+}
 
 pkgver() {
   cd "$_pkgname"
