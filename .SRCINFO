@@ -1,13 +1,13 @@
 pkgbase = hextazy
 	pkgdesc = A coloful hexadecimal editor
-	pkgver = 0.8.6
+	pkgver = 0.8.7
 	pkgrel = 1
 	url = https://github.com/0xfalafel/hextazy
 	arch = x86_64
 	license = MIT
 	makedepends = cargo
 	depends = gcc-libs
-	source = hextazy-0.8.6.tar.gz::https://github.com/0xfalafel/hextazy/archive/0.8.6.tar.gz
-	sha512sums = abb16ebc3c07ec97cd05c674c18fac56dd61d463ab98eeebee58a82f8a5165ba510ef1641776951b9b30199c908403e9f33a571996857a51e41fe7b43f78f18e
+	source = hextazy-0.8.7.tar.gz::https://github.com/0xfalafel/hextazy/archive/0.8.7.tar.gz
+	sha512sums = 1a6634a9bbdf92ffd3504d696b0832ad53301297e64f4747c9b01d3f230196da282781ffaf7176ba98e2280d10e13e34ac9af20d5d81e37a274f69ca802793a3
 
 pkgname = hextazy

@@ -2,7 +2,7 @@
 # https://github.com/orhun/pkgbuilds
 
 pkgname=hextazy
-pkgver=0.8.6
+pkgver=0.8.7
 pkgrel=1
 pkgdesc="A coloful hexadecimal editor"
 arch=('x86_64')
@@ -11,7 +11,7 @@ license=('MIT')
 depends=('gcc-libs')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz")
-sha512sums=('abb16ebc3c07ec97cd05c674c18fac56dd61d463ab98eeebee58a82f8a5165ba510ef1641776951b9b30199c908403e9f33a571996857a51e41fe7b43f78f18e')
+sha512sums=('1a6634a9bbdf92ffd3504d696b0832ad53301297e64f4747c9b01d3f230196da282781ffaf7176ba98e2280d10e13e34ac9af20d5d81e37a274f69ca802793a3')
 
 prepare() {
   cd "$pkgname-$pkgver"
