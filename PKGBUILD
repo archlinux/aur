@@ -1,11 +1,12 @@
 # Maintainer: Twilight0 <twilight0@vivaldi.net>
 pkgname=blender-4.5-lts-bin
-pkgver=4.5.15
+pkgver=4.5.17
 pkgrel=1
 pkgdesc="A fully integrated 3D graphics creation suite (official 4.5 LTS precompiled binary release)"
 arch=('x86_64')
 url="https://www.blender.org"
 license=('GPL-3.0-or-later')
+options=('!strip' '!debug')
 depends=(
   'desktop-file-utils'
   'hicolor-icon-theme'
@@ -26,15 +27,15 @@ optdepends=(
   'intel-compute-runtime: Cycles renderer Intel OneAPI support'
   'libdecor: Wayland client-side decorations support'
 )
-provides=('blender=4.5.15' 'blender-4.5' 'blender-lts')
+provides=('blender=4.5.17' 'blender-4.5' 'blender-lts')
 conflicts=('blender')
 source=(
   "https://download.blender.org/release/Blender4.5/blender-${pkgver}-linux-x64.tar.xz"
   "blender-4.5.sh"
 )
 sha256sums=(
-  '0d2b8bb2efe97e6c8eb57de6b7322f8800e1984e3125b60decca5f6771e4773e'
-  'fc8b07fcf73a77c9a1e074ec09a35c680d7adcf6a98a427556c923fe0aefb6e0'
+  'b7d09d1aa7c346fed1e56390e815dbf1589d47324734fbad9e2007fe75ca0b8d'
+  '6e8ced0471cb4832fd4919a6bdaa11e7045b5155d3de9de1c45895bb37f9b870'
 )
 
 package() {
