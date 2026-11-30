@@ -1,6 +1,6 @@
 # Maintainer: Kristofer Lund <kristoferlund@users.noreply.github.com>
 pkgname=ostt-cuda-bin
-pkgver=0.0.35
+pkgver=0.0.36
 pkgrel=1
 pkgdesc="Open Speech-to-Text: terminal app for recording and transcribing audio (prebuilt binary, NVIDIA CUDA 13 build)"
 arch=('x86_64')
@@ -19,7 +19,7 @@ source=("ostt-${pkgver}-cuda13.tar.gz::${url}/releases/download/v${pkgver}/ostt-
         'ostt.bash'
         '_ostt'
         'ostt.fish')
-sha256sums=('5259e6cc782773af56b97a60a81d53b982bbfb7a8cab43653a8832cb083414d5'
+sha256sums=('2f15a9090c7525b8978e0faddb464d6519afd9934b851bc3d3eeb260d0cf6f3d'
             '8bcb6bd9c06c2cce21a54db8e1455c1aa154275667828f772dd74d03272e65bd'
             'de2a36070c295498fcffb293778e5c9b3983e7197d894005226c676918703061'
             'f0758cba99f876f371448d14b7ac77043204b798a07063cfa77bfedbbb4abeb6'
