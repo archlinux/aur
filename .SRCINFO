@@ -1,8 +1,8 @@
 pkgbase = plasmazones-bin
 	pkgdesc = Window snapping, tiling and scrolling for KDE Plasma (binary)
 	pkgver = 3.5.5
-	pkgrel = 3
-	url = https://github.com/fuddlesworth/PlasmaZones
+	pkgrel = 4
+	url = https://github.com/phosphor-works/PlasmaZones
 	install = plasmazones.install
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -24,7 +24,7 @@ pkgbase = plasmazones-bin
 	provides = plasmazones
 	conflicts = plasmazones
 	conflicts = plasmazones-git
-	source = plasmazones-bin-3.5.5-3.tar.gz::https://github.com/fuddlesworth/PlasmaZones/releases/download/v3.5.5-r3/plasmazones-3.5.5-linux-x86_64.tar.gz
+	source = plasmazones-bin-3.5.5-4.tar.gz::https://github.com/phosphor-works/PlasmaZones/releases/download/v3.5.5-r3/plasmazones-3.5.5-linux-x86_64.tar.gz
 	sha256sums = cad3afdf2335d73033bbee09be96f2635ff27df8cab6af9edc0294cb3ecd75c9
 
 pkgname = plasmazones-bin
