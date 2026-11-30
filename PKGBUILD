@@ -18,7 +18,7 @@ source=(
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('e6da48cdbe2e7fc9e4be6c21e963339ed0b23efe76fa02d9298101064b1efe3a'
+sha256sums=('bd579b630b1fecfd612b36f8fe8ab5c3dec2e3b75b3104605efc966c7a8dcef2'
             '4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_app_dir() {
