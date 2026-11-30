@@ -1,0 +1,15 @@
+pkgbase = 2ms
+	pkgdesc = Finds secrets in files and on systems like CMS, chats and git
+	pkgver = 5.4.0
+	pkgrel = 1
+	url = https://github.com/checkmarx/2ms
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = go
+	depends = glibc
+	optdepends = git: scan git repositories
+	source = 2ms-5.4.0.tar.gz::https://github.com/checkmarx/2ms/archive/refs/tags/v5.4.0.tar.gz
+	sha256sums = 392938f0a55a0fcb30c537700d1b0ba37659d09bd52fac045d49e78248e17868
+
+pkgname = 2ms
