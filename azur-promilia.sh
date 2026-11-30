@@ -403,7 +403,7 @@ usage() {
   --restore       把游戏目录里的官方 SDK 还原（桥接异常退出后使用）
   --fix-x         重启 Xwayland，清理泄漏的 X11 连接（启动「秒退」时用）
   --nofade        反虚化补丁：status | install --accept-risk | restore
-                  （仅国服；补丁文件需自备，不随包分发）
+                  （仅国服；资源随包分发，默认不应用）
 
 首次使用顺序：
   azur-promilia --install      # 装官方启动器
@@ -428,14 +428,15 @@ EOF
 
 
 # ── 可选：反虚化补丁（仅国服）────────────────────────────────────────
-# 补丁本体是修改过的游戏资源，不随包分发，由用户自备：
-#   ~/.local/share/azur-promilia/nofade/  （或 AZUR_NOFADE_DIR 指定）
+# 资源随包分发（上游该提交已从 HEAD 移除，包内固定到历史提交）；
+# 也可用 AZUR_NOFADE_DIR 或 ~/.local/share/azur-promilia/nofade 覆盖。
 if [ -n "${AZUR_NOFADE_DIR:-}" ]; then
     NOFADE_DIR="$AZUR_NOFADE_DIR"
 else
-    NOFADE_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/azur-promilia/nofade"
-    if [ ! -f "$NOFADE_DIR/patch.json" ] && [ -f /usr/share/azur-promilia/nofade/patch.json ]; then
-        NOFADE_DIR=/usr/share/azur-promilia/nofade
+    NOFADE_DIR=/usr/share/azur-promilia/nofade
+    if [ ! -f "$NOFADE_DIR/patch.json" ] &&
+       [ -f "${XDG_DATA_HOME:-$HOME/.local/share}/azur-promilia/nofade/patch.json" ]; then
+        NOFADE_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/azur-promilia/nofade"
     fi
 fi
 NOFADE_REL=".res/default_package/BundleFiles/rjmh704fkrsjimysndpsg.r"
@@ -456,12 +457,11 @@ nofade_cmd() {
     local sub="${1:-status}" tgt orig patched cur bk
     if [ ! -f "$NOFADE_DIR/patch.json" ]; then
         cat >&2 <<EOF
-反虚化补丁文件不在本机：$NOFADE_DIR
+反虚化补丁文件缺失：$NOFADE_DIR
 
-发行包不包含游戏资源补丁（版权 + 版本锁定），需要自行准备这两个文件：
-    patch.json
-    rjmh704fkrsjimysndpsg.r
-放进上面的目录，或设 AZUR_NOFADE_DIR 指向已有目录后重试。
+包里本应带有 patch.json 与 rjmh704fkrsjimysndpsg.r，
+缺文件说明安装不完整。重装本包，或设 AZUR_NOFADE_DIR
+指向自备的补丁目录后重试。
 EOF
         return 1
     fi

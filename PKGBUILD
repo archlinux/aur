@@ -1,7 +1,7 @@
 # Maintainer: eon <eon@localhost>
 pkgname=azur-promilia-launcher
 pkgver=1.0.0
-pkgrel=11
+pkgrel=12
 pkgdesc="蓝色星原：旅谣 Linux 启动器（dwproton + azur 补丁 + SDK 桥接登录）"
 arch=('x86_64')
 url="https://github.com/puji4810/azur-sdk-qt"
@@ -13,15 +13,18 @@ optdepends=('libnotify: 桌面通知（从图标启动失败时提示原因）'
 makedepends=('git' 'mingw-w64-gcc')
 options=('!strip')
 install=azur-promilia-launcher.install
-# 反虚化补丁（仅国服）不在包内分发：补丁本体是修改过的游戏资源，
-# 既受版权约束又与客户端版本强绑定。用户自备 patch.json 与 .r 后，
-# 用 azur-promilia --nofade install --accept-risk 显式应用。
+# 反虚化补丁（仅国服）：上游仓库 HEAD 已移除该资源（提交在侧支上），
+# 这里固定到仍包含 patch.json 与 .r 的提交。资源随包分发但默认不应用，
+# 需显式执行 azur-promilia --nofade install --accept-risk。
+_nofade_commit=a5b6fc3d5e6bd7bd5de7d11b13357043eb0af3dd
 source=("azur-sdk-qt::git+https://github.com/puji4810/azur-sdk-qt.git"
+        "azur-nofade::git+https://github.com/username-1234567/azurpromilia-switcher.git#commit=$_nofade_commit"
         "azur-promilia.sh"
         "azur-promilia.desktop"
         "azur-promilia-login.desktop"
         "azur-promilia.png")
 sha256sums=('SKIP'
+            'SKIP'
             'SKIP'
             'SKIP'
             'SKIP'
@@ -53,4 +56,11 @@ package() {
         "$pkgdir/usr/share/applications/azur-promilia-login.desktop"
     install -Dm644 "$srcdir/azur-promilia.png" \
         "$pkgdir/usr/share/icons/hicolor/256x256/apps/azur-promilia.png"
+
+    # 反虚化补丁资源（随包分发、默认不应用）
+    install -dm755 "$pkgdir/usr/share/azur-promilia/nofade"
+    install -m644 \
+        "$srcdir/azur-nofade/azp/patches/cn/nofade/patch.json" \
+        "$srcdir/azur-nofade/azp/patches/cn/nofade/rjmh704fkrsjimysndpsg.r" \
+        "$pkgdir/usr/share/azur-promilia/nofade/"
 }
