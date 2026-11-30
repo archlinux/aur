@@ -1,7 +1,7 @@
 # Maintainer: Sokpiseth Thin <sokpiseth.thin@gmail.com>
 pkgname=rustzone-bin
 _pkgname=rustzone
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Native GPUI student client for DMU LearningZone (prebuilt binary)"
 arch=('x86_64')
@@ -17,12 +17,17 @@ depends=(
   'vulkan-icd-loader'
   'xdg-utils'
 )
-optdepends=('chromium: 1-click DMU SSO sign-in popup')
+optdepends=(
+  'chromium: 1-click DMU SSO sign-in popup'
+  'libreoffice-fresh: inline Word & PowerPoint previews'
+  'libsecret: store DMU credentials in the system keyring'
+  'libnotify: desktop notifications for new grades, slides, and announcements'
+)
 provides=('rustzone')
 conflicts=('rustzone')
 options=('!strip')
 source=("${_pkgname}-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-x86_64.tar.gz")
-sha256sums=('5519407ac3a08f5b3029bdad20069d92fa674d4a32f2e2d591670fc7719972e4')
+sha256sums=('0d76ad309331a2ffe8732a482ae7398edadfe2a5b136284c1cddc6e19ad6cd48')
 
 package() {
   cd "${_pkgname}-${pkgver}"

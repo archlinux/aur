@@ -1,6 +1,6 @@
 pkgbase = rustzone-bin
 	pkgdesc = Native GPUI student client for DMU LearningZone (prebuilt binary)
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/qwlp/rustzone
 	arch = x86_64
@@ -14,10 +14,13 @@ pkgbase = rustzone-bin
 	depends = vulkan-icd-loader
 	depends = xdg-utils
 	optdepends = chromium: 1-click DMU SSO sign-in popup
+	optdepends = libreoffice-fresh: inline Word & PowerPoint previews
+	optdepends = libsecret: store DMU credentials in the system keyring
+	optdepends = libnotify: desktop notifications for new grades, slides, and announcements
 	provides = rustzone
 	conflicts = rustzone
 	options = !strip
-	source = rustzone-0.2.0-x86_64.tar.gz::https://github.com/qwlp/rustzone/releases/download/v0.2.0/rustzone-0.2.0-x86_64.tar.gz
-	sha256sums = 5519407ac3a08f5b3029bdad20069d92fa674d4a32f2e2d591670fc7719972e4
+	source = rustzone-0.3.0-x86_64.tar.gz::https://github.com/qwlp/rustzone/releases/download/v0.3.0/rustzone-0.3.0-x86_64.tar.gz
+	sha256sums = 0d76ad309331a2ffe8732a482ae7398edadfe2a5b136284c1cddc6e19ad6cd48
 
 pkgname = rustzone-bin
