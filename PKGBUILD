@@ -2,7 +2,7 @@
 
 _pkgname=blipnblup
 pkgname=${_pkgname}-git
-pkgver=r524.7918802
+pkgver=r535.e1c18da
 pkgrel=1
 pkgdesc='A Bubble Bobble inspired platform game'
 arch=('x86_64')
