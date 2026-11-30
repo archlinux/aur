@@ -11,7 +11,7 @@
 # See https://creativecommons.org/licenses/by/4.0/deed.de
 # endregion
 pkgname=bashlink
-pkgver=2.0.3
+pkgver=2.0.4
 pkgrel=1
 pkgdesc='A high reliable bash library.'
 arch=(any)
@@ -25,7 +25,7 @@ optdepends=(
 provides=(bashlink bashlink-doctest bashlink-document)
 # NOTE: The published package keeps the folder structure (e.g. "prompt/").
 source=("https://registry.npmjs.org/bashlink/-/bashlink-${pkgver}.tgz")
-sha256sums=('2190f418a44eed2b3fd7884867bda32638cf669106e22cb9120c554f4ec8732c')
+sha256sums=('eaf4804320affaaa4939024f4e4158015751f9ad13dd0d84a1b26d365d9e89bc')
 copy_to_aur=true
 
 package() {
