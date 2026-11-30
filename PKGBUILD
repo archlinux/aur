@@ -1,8 +1,8 @@
 # Maintainer: oysstu <oysstu at gmail dot com>
 
 pkgname=gz-gui9
-pkgver=9.0.2
-pkgrel=2
+pkgver=9.1.0
+pkgrel=1
 _pkgmaj=${pkgver%%.*}
 _pkgbase=${pkgname::-${#_pkgmaj}}
 pkgdesc="Graphical interfaces for robotics applications"
@@ -35,7 +35,7 @@ makedepends=(
   )
 provides=("${_pkgbase}=${_pkgmaj}")
 source=("https://github.com/gazebosim/${_pkgbase}/archive/${pkgname}_${pkgver}.tar.gz")
-sha256sums=('8241c31c7ef3668b286426de4103b83ef4c29509c02910b02af9bb6f9e93cec7')
+sha256sums=('1c0a7be85f3f30c8add59da4e99ca1115c778a941e847de1a2f71d35a145cf85')
 
 prepare() {
   cd "${_pkgbase}-${pkgname}_${pkgver}"
