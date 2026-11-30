@@ -30,7 +30,7 @@ pkgbase = gridcraft-private-bin
 	conflicts = gridcraft-bin
 	conflicts = gridcraft-git
 	conflicts = ai.storyteller.gridcraft
-	source = https://cdn.gh-proxy.org/https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-0.20.0-linux-x86_64.pkg.tar.zst
+	source = https://ghfast.top/https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-0.20.0-linux-x86_64.pkg.tar.zst
 	sha256sums = 08622ad815deaa6559b8d0db7b8dc5d014544daf944fb1a9d03af79aa73d597d
 
 pkgname = gridcraft-private-bin
