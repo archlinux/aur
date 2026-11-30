@@ -1,6 +1,6 @@
 pkgbase = massiveeq-git
 	pkgdesc = Device-aware system equalizer for PipeWire and Wayland desktops
-	pkgver = 1.0.0.r1.g30d7320
+	pkgver = 1.0.0.r2.ga93a0b0
 	pkgrel = 1
 	url = https://github.com/massiveadam/massiveeq
 	install = massiveeq.install
