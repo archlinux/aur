@@ -1,7 +1,7 @@
 # Maintainer: Rubin Simons <me@rubin55.org>
 
 pkgname=ares-commander
-pkgver=2025.3.1.4204
+pkgver=2026.3.1.4145
 pkgrel=1
 pkgdesc="DWG compatible 2D and 3D CAD software"
 url="https://www.graebert.com/cad-software/ares-commander/"
@@ -52,7 +52,7 @@ _year=${pkgver%%.*}
 _app="ARES Commander $_year"
 _src=ARES-Commander-$_year-${pkgver#20}-x86_64
 source=("https://files.graebert.com/ares/${pkgver#20}/$_src.tbz2")
-sha256sums=('b0604218d27880b82dbed688473875859901e5da9d15072587689414d0f88e25')
+sha256sums=('0fb06fbd6efe21918eaa45f8f2bdf0927d6f78389fc4c5107cc288061e21fa53')
 
 package() {
   cd "$_src/opt/graebert-gmbh/$_app"
