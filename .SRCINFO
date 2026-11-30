@@ -1,6 +1,6 @@
 pkgbase = ofdgo-git
 	pkgdesc = Native cross-platform pure-Go OFD / PDF rendering and viewing tool
-	pkgver = v1.0.0+r0+g8356815
+	pkgver = 1.0.2+r1+g3a3d747
 	pkgrel = 1
 	url = https://github.com/xiaoqidun/ofdgo
 	arch = x86_64
