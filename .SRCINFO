@@ -1,6 +1,6 @@
 pkgbase = vutronmusic
 	pkgdesc = A high-quality third-party NetEase Cloud Music player that supports local music playback, offline playlists, and desktop lyrics.高颜值的第三方网易云播放器，支持本地音乐播放、离线歌单、桌面歌词、Touch Bar歌词、Mac状态栏歌词显示、Linux-gnome桌面状态栏歌词显示.
-	pkgver = 4.1.0
+	pkgver = 4.2.0
 	pkgrel = 1
 	url = https://github.com/stark81/VutronMusic
 	arch = any
@@ -11,12 +11,13 @@ pkgbase = vutronmusic
 	makedepends = yarn
 	makedepends = git
 	makedepends = jq
+	makedepends = imagemagick
 	depends = electron43
-	source = vutronmusic-4.1.0.tar.gz::https://github.com/stark81/VutronMusic/archive/refs/tags/v4.1.0.tar.gz
+	source = vutronmusic-4.2.0.tar.gz::https://github.com/stark81/VutronMusic/archive/refs/tags/v4.2.0.tar.gz
 	source = vutronmusic.js
 	source = vutronmusic.sh
-	sha256sums = 5fc7414fd935868a156b2ef18c44b09440c574137aa4c9a8e134832cd9bb37e3
-	sha256sums = 03d27412abc18434c4b7935b8cb69bcbd70c96ec7c118cf2a521369c0e083a86
+	sha256sums = 6aa0dd4a8efb3e75078259e899f94b66060876cd1b90c708b6bf1b2261d7338b
+	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = vutronmusic
