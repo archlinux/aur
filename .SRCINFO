@@ -1,6 +1,6 @@
 pkgbase = sablier-bin
 	pkgdesc = Start your containers on demand, shut them down automatically when there's no activity
-	pkgver = 1.21.1
+	pkgver = 1.22.0
 	pkgrel = 1
 	url = https://github.com/sablierapp/sablier
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = sablier-bin
 	provides = sablier
 	conflicts = sablier
 	options = !debug
-	source_x86_64 = sablier-bin-1.21.1-x86_64.tar.gz::https://github.com/sablierapp/sablier/releases/download/v1.21.1/sablier-1.21.1-linux-amd64.tar.gz
-	sha256sums_x86_64 = 732ccbf475e149e6c0e116147ea0259a2454e4c066e4f08d90a9fac675075b94
-	source_aarch64 = sablier-bin-1.21.1-aarch64.tar.gz::https://github.com/sablierapp/sablier/releases/download/v1.21.1/sablier-1.21.1-linux-arm64.tar.gz
-	sha256sums_aarch64 = f4611b153cd7c2dd6aa16065269045ddf35a222542462e11957adfd0feb9cabb
+	source_x86_64 = sablier-bin-1.22.0-x86_64.tar.gz::https://github.com/sablierapp/sablier/releases/download/v1.22.0/sablier-1.22.0-linux-amd64.tar.gz
+	sha256sums_x86_64 = 20e0549598d4476738d9045c9238625bc88d0c3e670e96d41f82875f1d0bd276
+	source_aarch64 = sablier-bin-1.22.0-aarch64.tar.gz::https://github.com/sablierapp/sablier/releases/download/v1.22.0/sablier-1.22.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 4ad50f43355b191e23daece7ecf1ced0a1a9a288245c7d2b633c6050815735e4
 
 pkgname = sablier-bin
