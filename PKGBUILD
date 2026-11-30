@@ -2,7 +2,7 @@
 # shellcheck shell=bash disable=SC2034,SC2154,SC2164
 
 pkgname=yaabsa-bin
-pkgver=1.17.0
+pkgver=1.18.0
 pkgrel=1
 pkgdesc="Unofficial feature rich, responsive, modern client for Audiobookshelf"
 arch=('x86_64' 'aarch64')
@@ -30,5 +30,5 @@ package() {
   install -dm755 "${pkgdir}/usr/bin/"
 }
 
-sha256sums_x86_64=('18816603267ea9c05e8bd500fbc98a9732439fcf978f7fabbe58f2ca36026f94')
-sha256sums_aarch64=('47aefbbe371cde12db877fb22fa553069f01a10c8940c5bca52812521468e8d2')
+sha256sums_x86_64=('15a80b218bba47dce831b20401362eb6d88f43e30717b614ac207d145f1b065d')
+sha256sums_aarch64=('67b0c3d329efd3304893f833a759ca68c515dfbdfbff46e993fe4e5908bb9cdc')
