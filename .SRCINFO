@@ -1,6 +1,6 @@
 pkgbase = coven-bin
 	pkgdesc = Local-first runtime and TUI for running Codex, Claude Code
-	pkgver = 0.5.0
+	pkgver = 0.5.2
 	pkgrel = 1
 	url = https://github.com/OpenCoven/coven
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = coven-bin
 	provides = coven
 	conflicts = coven
 	options = !debug
-	source = coven-bin-0.5.0-LICENSE::https://raw.githubusercontent.com/OpenCoven/coven/v0.5.0/LICENSE
+	source = coven-bin-0.5.2-LICENSE::https://raw.githubusercontent.com/OpenCoven/coven/v0.5.2/LICENSE
 	sha256sums = 8d7f1b6fc46dad4f5cb473e2fb4dc010a3236c731cb24f5f89bdfbab5c321a35
-	source_x86_64 = coven-bin-0.5.0-x86_64.tar.gz::https://github.com/OpenCoven/coven/releases/download/v0.5.0/coven-v0.5.0-linux-x64.tar.gz
-	sha256sums_x86_64 = 60c329e1f598794c17324804b50f6981a50f925ef1d9696624db828fce014128
+	source_x86_64 = coven-bin-0.5.2-x86_64.tar.gz::https://github.com/OpenCoven/coven/releases/download/v0.5.2/coven-v0.5.2-linux-x64.tar.gz
+	sha256sums_x86_64 = 9639342c6714d72cb84fc141069305dfe2c46f95a963bc380e22fd65769dab97
 
 pkgname = coven-bin
