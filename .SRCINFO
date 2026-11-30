@@ -1,0 +1,22 @@
+pkgbase = slidown
+	pkgdesc = Native GTK4 live Markdown presentation viewer powered by Pandoc and Reveal.js
+	pkgver = 2.1.0
+	pkgrel = 1
+	url = https://github.com/riccardomarotti/slidown
+	arch = x86_64
+	license = GPL-3.0-only
+	license = MIT
+	makedepends = rust
+	makedepends = pkgconf
+	makedepends = desktop-file-utils
+	depends = gtk4>=4.10
+	depends = webkitgtk-6.0
+	depends = pandoc-cli>=3.12.1
+	depends = glibc
+	depends = gcc-libs
+	optdepends = chromium: export slides to PDF
+	conflicts = slidown-git
+	source = slidown-2.1.0.tar.gz::https://github.com/riccardomarotti/slidown/releases/download/v2.1.0/slidown-2.1.0.tar.gz
+	sha256sums = a1ba0ac6b8019f1afdc80be8fe2ab7e264f204f6e63b8a269bb3b7950c069fc5
+
+pkgname = slidown
