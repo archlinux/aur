@@ -6,7 +6,7 @@
 # Contributor: Matheus <matheusgwdl@protonmail.com>
 # Contributor: Michele <king_duckz@gmx.com>
 
-declare -r _version_frequi="3.3.0"
+declare -r _version_frequi="3.3.1"
 readonly _pkgname="freqtrade"
 
 pkgname="python-freqtrade"
@@ -24,7 +24,7 @@ conflicts=("python-freqtrade-git")
 source=("${pkgname}-v${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz"
     "frequi-v${_version_frequi}.zip::https://github.com/freqtrade/frequi/releases/download/${_version_frequi}/freqUI.zip")
 sha512sums=("b6704728d471d04da44ec78e527369f7ca0e15158e7476f7c8ff52b70f7b94a665c371b9edce36996f0bac9d1beba3fa4f8108df142b0df136445a8d6b5f17f0"
-    "d4baf404a8b163e983fdb02d06ca5271b6d0044cfd963e39aa0e2e9ba544a556599c1d196e479dc2d92415e9cabfae43f565699894bda44dd38389cd115dbf89")
+    "b2aca78bc632355e812201ed5332f613aa6ce3098b1d26d92ce822bb5bb920f89e02a72cfd22681ea48b314d76ce7c31d3041f2cf954408f3f0529efc1c77ec8")
 
 build()
 {
