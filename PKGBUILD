@@ -4,7 +4,7 @@ _pkgname=neocities-deploy
 pkgname=$_pkgname-bin
 pkgdesc='Command-line tool for deploying your Neocities site (prebuilt statically-linked binary)'
 url="https://github.com/kugland/$_pkgname"
-pkgver=0.1.29
+pkgver=0.1.30
 pkgrel=1
 arch=('x86_64' 'i686' 'aarch64' 'armv7h')
 license=('GPL-3.0-or-later')
@@ -13,11 +13,11 @@ source_x86_64=("$_pkgname-$pkgver-bin-x86_64.tar.gz::${url}/releases/download/v$
 source_i686=("$_pkgname-$pkgver-bin-i686.tar.gz::${url}/releases/download/v$pkgver/$_pkgname-Linux-i686-musl.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-bin-aarch64.tar.gz::${url}/releases/download/v$pkgver/$_pkgname-Linux-aarch64-musl.tar.gz")
 source_armv7h=("$_pkgname-$pkgver-bin-arm.tar.gz::${url}/releases/download/v$pkgver/$_pkgname-Linux-arm-musl.tar.gz")
-sha256sums=('31f441224192998320310d9c53ed12943d47df86288273deaf82c0a4d3710957')
-sha256sums_x86_64=('2382be41a21aec3f11e1f374d16fdafcee9e2486e63674176e545255c2d3b9bc')
-sha256sums_i686=('c5a7a69707432d8f12a264e03746a8606fc0a2f119567aafb58bb81569f8247f')
-sha256sums_aarch64=('1202438c2922d6b1917ed6f00b28dd5f084d0e6507ff27ec890b73dd1cc41ee3')
-sha256sums_armv7h=('6322077b36ca0bab16347239f0d456bffc355fe46210615edfb982954fa641c6')
+sha256sums=('25fa26c27ffaffcc1758df7350b3c50a05a3adc9e11f5288df62a3de31286283')
+sha256sums_x86_64=('e2c74581b042481d386b3a60b132c985b6b88d05fc4c7dc9cd05d7b2bef45abd')
+sha256sums_i686=('212ee76689fc7a5394aaa60115a4befbd6b5cb6a073419e9030edc962de57c96')
+sha256sums_aarch64=('77b37c6b0bd5708e42ec1d948700773cf3c3088899e5ca3f27480b4c599ade40')
+sha256sums_armv7h=('057130f4fe253be86fe3bed372014513dde28a13711ea91a67159800900a6eb7')
 
 package() {
     cd "$srcdir"
