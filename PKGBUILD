@@ -2,7 +2,7 @@
 
 pkgname=whisper-cpp-cuda-git
 _pkgsrc=whisper.cpp
-pkgver=1.9.4.r183.g60c0be6
+pkgver=1.9.6.r181.g79b1191
 pkgrel=1
 pkgdesc="High-performance inference of OpenAI's Whisper automatic speech recognition (ASR) model (leveraging NVIDIA CUDA optimizations)"
 arch=(x86_64 aarch64)
@@ -10,8 +10,9 @@ url=https://github.com/ggml-org/whisper.cpp
 license=(MIT)
 depends=(
   ffmpeg
-  gcc-libs
   glibc
+  libgcc libgcc_s.so
+  libstdc++ libstdc++.so
   llama.cpp-cuda-git
   sdl2-compat
 )
@@ -26,7 +27,7 @@ conflicts=(
   whisper.cpp-cuda
 )
 makedepends=(
-  cmake
+  'cmake>=4.4'
   git
   ninja
   patchelf
@@ -49,7 +50,7 @@ build() {
     -DWHISPER_BUILD_SERVER=ON \
     -DWHISPER_BUILD_TESTS=OFF \
     -DWHISPER_USE_SYSTEM_LLAMA=ON \
-    -Wno-dev
+    -Wno-author
   cmake --build build
 }
 
