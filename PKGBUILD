@@ -2,7 +2,7 @@
 # Maintainer: Chris Lahaye <mail@chrislahaye.com>
 
 pkgname=cfn-teleport-bin
-pkgver=0.52.9
+pkgver=0.52.10
 pkgrel=1
 pkgdesc="A command-line tool for managing CloudFormation resources across and within stacks"
 arch=("aarch64" "arm" "armv7h" "i686" "x86_64")
@@ -20,11 +20,11 @@ source_i686=("${url}/releases/download/v${pkgver}/cfn-teleport-i686-unknown-linu
 source_x86_64=("${url}/releases/download/v${pkgver}/cfn-teleport-x86_64-unknown-linux-musl-v${pkgver}.tar.gz")
 
 # Checksums
-sha256sums_aarch64=("e00f29e5d2bb2267cc25dae59372ff428cd0491b0641c6189767a79ee3d31e00")
-sha256sums_arm=("e9e86a85520efff6f116c41e923d1183437b1dc77218e11db2f5b268f04a1ee1")
-sha256sums_armv7h=("8671a9cbf73701e8e2cd0418d6cf5f65ddd694729aa53a920f426100e1fdcfe6")
-sha256sums_i686=("19201313c4996bcffab594a69f5bf7967554beb5bc0ec850f726b6c3ffa4b307")
-sha256sums_x86_64=("07b4daa7d406c6548bb2288de3facaec141e8c8161d6cb8be09d4c83503656b6")
+sha256sums_aarch64=("956162ab638ffb0ce784bcb8b2cfbef68e8fe30f7178417fa83eb122f625b060")
+sha256sums_arm=("fcf22b370553f7c81df072a8ce616043c99b5503515ebf79b2bca915fb75bca1")
+sha256sums_armv7h=("f6ee6318c0ddf34fb97b2eb286b29796dba8335ad68bf4e0921d620077a8bcf0")
+sha256sums_i686=("f6bf1ae516d08d5eb737f4bfeebe72c7f03623a66bdc3ed6e17fdbdcff59eb1c")
+sha256sums_x86_64=("f6822ae968ebf14ff8be8ab7eae7223b09a00b99dbe775c8fc9b52a43ce775a4")
 
 # Build function
 build() {
