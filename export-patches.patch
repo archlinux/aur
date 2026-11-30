@@ -1,5 +1,5 @@
 diff --git a/Telegram/SourceFiles/export/export_api_wrap.cpp b/Telegram/SourceFiles/export/export_api_wrap.cpp
-index ea2165c..4bfb7fe 100644
+index eb36ea6..ac3c899 100644
 --- a/Telegram/SourceFiles/export/export_api_wrap.cpp
 +++ b/Telegram/SourceFiles/export/export_api_wrap.cpp
 @@ -11,20 +11,48 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -63,8 +63,8 @@ index ea2165c..4bfb7fe 100644
 +}
 +
  struct LocationKey {
- 	uint64 type;
- 	uint64 id;
+ 	uint64 type = 0;
+ 	uint64 id = 0;
 @@ -442,6 +474,54 @@ private:
  
  };
@@ -1378,7 +1378,7 @@ index ae2e323..00eb2dc 100644
  	TimeId singlePeerFrom = 0;
  	TimeId singlePeerTill = 0;
 diff --git a/Telegram/SourceFiles/export/view/export.style b/Telegram/SourceFiles/export/view/export.style
-index 29092ed..9033818 100644
+index 948c253..cc94f9c 100644
 --- a/Telegram/SourceFiles/export/view/export.style
 +++ b/Telegram/SourceFiles/export/view/export.style
 @@ -27,6 +27,8 @@ exportFileSizeLabel: LabelSimple(defaultLabelSimple) {
@@ -1388,8 +1388,8 @@ index 29092ed..9033818 100644
 +exportTypeSizeLabelPadding: margins(56px, 0px, 22px, 0px);
 +exportTypeSizeSliderPadding: margins(56px, 8px, 22px, 12px);
  
- exportLocationLabel: FlatLabel(boxLabel) {
- 	maxHeight: 21px;
+ exportFormatButtonTop: 1px;
+ exportFormatButton: RoundButton(defaultLightButton) {
 diff --git a/Telegram/SourceFiles/export/view/export_view_panel_controller.cpp b/Telegram/SourceFiles/export/view/export_view_panel_controller.cpp
 index c9bbe92..4117798 100644
 --- a/Telegram/SourceFiles/export/view/export_view_panel_controller.cpp
@@ -1420,10 +1420,10 @@ index c9bbe92..4117798 100644
  
  void PanelController::stopWithConfirmation(Fn<void()> callback) {
 diff --git a/Telegram/SourceFiles/export/view/export_view_settings.cpp b/Telegram/SourceFiles/export/view/export_view_settings.cpp
-index f47cc04..362c608 100644
+index c28bfd7..5315ae9 100644
 --- a/Telegram/SourceFiles/export/view/export_view_settings.cpp
 +++ b/Telegram/SourceFiles/export/view/export_view_settings.cpp
-@@ -57,16 +57,6 @@ constexpr auto kMegabyte = int64(1024) * 1024;
+@@ -58,16 +58,6 @@ constexpr auto kMegabyte = int64(1024) * 1024;
  	});
  }
  
@@ -1437,10 +1437,10 @@ index f47cc04..362c608 100644
 -	return (optionWidth + labelWidth <= available);
 -}
 -
- void ChooseFormatBox(
- 		not_null<Ui::GenericBox*> box,
- 		Output::Format format,
-@@ -782,35 +772,49 @@ void SettingsWidget::addChatOption(
+ } // namespace
+ 
+ int64 SizeLimitByIndex(int index) {
+@@ -736,35 +726,49 @@ void SettingsWidget::addChatOption(
  
  void SettingsWidget::addMediaOptions(
  		not_null<Ui::VerticalLayout*> container) {
@@ -1515,7 +1515,7 @@ index f47cc04..362c608 100644
  }
  
  not_null<Ui::Checkbox*> SettingsWidget::addMediaOption(
-@@ -839,66 +843,50 @@ not_null<Ui::Checkbox*> SettingsWidget::addMediaOption(
+@@ -793,66 +797,50 @@ not_null<Ui::Checkbox*> SettingsWidget::addMediaOption(
  
  void SettingsWidget::addSizeSlider(
  		not_null<Ui::VerticalLayout*> container,
@@ -1617,7 +1617,7 @@ index f47cc04..362c608 100644
  
  void SettingsWidget::refreshButtons(
 diff --git a/Telegram/SourceFiles/export/view/export_view_settings.h b/Telegram/SourceFiles/export/view/export_view_settings.h
-index 8f255a3..1418912 100644
+index dcfc379..a9cdf79 100644
 --- a/Telegram/SourceFiles/export/view/export_view_settings.h
 +++ b/Telegram/SourceFiles/export/view/export_view_settings.h
 @@ -85,7 +85,9 @@ private:
@@ -1630,9 +1630,9 @@ index 8f255a3..1418912 100644
 +	void addReuseMediaOption(not_null<Ui::VerticalLayout*> container);
  	void addLocationLabel(
  		not_null<Ui::VerticalLayout*> container);
- 	void addFormatAndLocationLabel(
+ 	void addFormatAndLocation(
 diff --git a/Telegram/SourceFiles/storage/storage_account.cpp b/Telegram/SourceFiles/storage/storage_account.cpp
-index afe6f61..b5d7bb9 100644
+index 8d5581f..f7c27e0 100644
 --- a/Telegram/SourceFiles/storage/storage_account.cpp
 +++ b/Telegram/SourceFiles/storage/storage_account.cpp
 @@ -66,6 +66,12 @@ constexpr auto kSinglePeerTypeChat = qint32(8 + 2);

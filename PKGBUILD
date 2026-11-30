@@ -1,14 +1,17 @@
 # Maintainer: Remenod <remenod@gmail.com>
 # Contributor: Sven-Hendrik Haase <svenstaro@archlinux.org>
+# Contributor: Felix Yan <felixonmars@archlinux.org>
+# Contributor: George Hu <integral@archlinux.org>
+# Contributor: DeepChirp <deepchirp@archlinux.org>
 # Contributor: hexchain <i@hexchain.org>
-# Generated from Arch Linux's extra/telegram-desktop 7.4.4-2
+# Generated from Arch Linux's extra/telegram-desktop 7.4.7-1
 # by https://github.com/Remenod/telegram-desktop-export (packaging branch).
 
 pkgname=telegram-desktop-export
-pkgver=7.4.4
-_td_commit=c15d3f5a5de6e3ba5839822c451152e5e18bb700
+pkgver=7.4.7
+_td_commit=e7ac61dd69409c31b3c8c7367b33b07eecce701f
 _wallet_engine_ver=0.0.7
-pkgrel=2
+pkgrel=1
 pkgdesc='Telegram Desktop with export patches: media reused between exports, size limits per media type, no hangs on lost media'
 arch=('x86_64')
 url="https://github.com/Remenod/telegram-desktop-export"
@@ -19,7 +22,6 @@ conflicts=('telegram-desktop')
 options=('!lto' '!debug')
 depends=(
   'abseil-cpp'
-  'ada'
   'cairo'
   'ffmpeg'
   'fontconfig'
@@ -29,6 +31,7 @@ depends=(
   'hunspell'
   'kcoreaddons'
   'libavif'
+  'libdispatch'
   'libfido2'
   'libgcc'
   'libheif'
@@ -55,6 +58,7 @@ depends=(
   'opus'
   'pango'
   'pipewire'
+  'qrcodegencpp-cmake'
   'qt6-base'
   'qt6-declarative'
   'qt6-imageformats'
@@ -62,6 +66,7 @@ depends=(
   'qt6-wayland'
   'rnnoise'
   'tlottie'
+  'ttf-opensans'
   'xxhash'
   'zlib'
 )
@@ -85,8 +90,9 @@ makedepends=(
   'vulkan-headers'
 )
 optdepends=(
-  'geoclue: geoinformation support'
   'crow-translate: translation provider'
+  'enchant: system spellcheck dictionaries support'
+  'geoclue: geoinformation support'
   'webkit2gtk-4.1: embedded browser features provided by webkit2gtk-4.1 (gtk3)'
   'webkitgtk-6.0: embedded browser features provided by webkitgtk-6.0 (gtk4)'
   'xdg-desktop-portal: desktop integration'
@@ -99,16 +105,17 @@ source=(
   https://github.com/desktop-app/patches/raw/refs/heads/master/wallet-engine.patch
   export-patches.patch
 )
-sha512sums=('fc597cf9a04edd6228fc06503ca11a37590f4bc423612137ea1a953206c01da33cc8fa8177956f5175922ce848939f64166f4a12a9e07a3824731906549088de'
-            'dd4741b3621c5e76ba7c9eee44ffd41b1e6b6c24fdb19988efd780d307aff79a9dcfd710be9ad63db6857cbbd71c273c54d82be524a5326fc22f1233d9eb6ca2'
+sha512sums=('63e1649120de004530961b9fae6a3a0cb015af8ad24d2aba60bf2187e442a7a2cad02a876682a3b1bd8e6526de0c8b1457890caad6be0f18d935a3e832fe3702'
+            'b77517cefa298b6420890a060fc917fb0d95ebf7b2c2a60fc491203859da3296fe33229ea03f53032642ed0eb14ef118916f9099ed0f0ba7c643dcb684d1d891'
             'f1a38de20459c5b780c98aaab037fdf34357980e7f3b93c4b523636d016ca4ffc9d9679c2ee4a246b138ef0474b8190d2db1874b204c006b0f30b3c950c62ff6'
-            '71c9b0aacef42e87febee042d251c2835e3d30b8000f9b00afb48d74a7e7aba93a36530c1ef0d6da69bb4d115e7a852a8888f1bcf868d1bd60d9e3f55a024088'
-            '1545c8ad6e24d9fe4a0eb1e918ab5465c955f7e82036483c5ede74574a1adfadc6049c800e1480f78b5d4346abced4eeff821ee5df25d9dc3ea6f9fbffefaaaf')
+            '02a56630652d9fbf80a78a4aba46d64a6a32cc9768dab8465a5ede75686895d10716b9ade03957eefdbec50abb4d93788352bf507f782a7e9b9f890ff2eca91d'
+            '7cf53b550c20d9c20b129fd1ad70eee2a2bf096d636be8ce9478e71f1dd4273eda889cc1577ee7db3ea29c0ce6948f15bda593e6dee1ee29e80c89e7589f0848')
 
 prepare() {
   patch -Np1 -d "$srcdir/tdesktop-$pkgver-full" -i "$srcdir/export-patches.patch"
   cd wallet-engine-${_wallet_engine_ver}
   patch -Np1 -i "$srcdir"/wallet-engine.patch
+  cargo fetch --locked --target host-tuple
 }
 
 build() {
@@ -138,9 +145,11 @@ build() {
   cmake -B build -S tdesktop-$pkgver-full -G Ninja \
     -DCMAKE_VERBOSE_MAKEFILE=ON \
     -DCMAKE_INSTALL_PREFIX="/usr" \
+    -DCMAKE_INSTALL_LIBEXECDIR=lib \
     -Dtde2e_DIR="$PWD/td/install/lib/cmake/tde2e" \
     -DCMAKE_PREFIX_PATH="$PWD/wallet-engine-${_wallet_engine_ver}/install" \
     -DCMAKE_BUILD_TYPE=None \
+    -DDESKTOP_APP_USE_PACKAGED_FONTS=ON \
     -DTDESKTOP_API_ID=611335 \
     -DTDESKTOP_API_HASH=d524b414d21f4d37f08684c1df41ac9c
   cmake --build build
