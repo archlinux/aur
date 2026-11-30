@@ -1,6 +1,6 @@
 pkgbase = locator-bin
 	pkgdesc = Lightning fast indexing and searching tool for any directory/external drive
-	pkgver = 0.5.2
+	pkgver = 0.5.9
 	pkgrel = 1
 	url = https://github.com/NotTanJune/locator
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = locator-bin
 	provides = lctr
 	conflicts = locator
 	options = !strip
-	source_x86_64 = lctr-x86_64-0.5.2.tgz::https://github.com/NotTanJune/locator/releases/download/v0.5.2/lctr-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 9b6106609a2bc7e2d55a1ab695ecdda2fce978fd8eeabfe933e45f1e0da0cf25
+	source_x86_64 = lctr-x86_64-0.5.9.tgz::https://github.com/NotTanJune/locator/releases/download/v0.5.9/lctr-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = f0d66ad0e51427f657cd497ebd9d206568b7c320fce2d053d530743b0a59e3ab
 
 pkgname = locator-bin

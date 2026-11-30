@@ -6,7 +6,7 @@ _appname=lctr
 pkgname=${_gitname}-bin
 pkgdesc="Lightning fast indexing and searching tool for any directory/external drive"
 
-pkgver=0.5.2
+pkgver=0.5.9
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,7 +26,7 @@ depends=('glibc' 'libgcc')
 options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
-sha256sums_x86_64=('9b6106609a2bc7e2d55a1ab695ecdda2fce978fd8eeabfe933e45f1e0da0cf25')
+sha256sums_x86_64=('f0d66ad0e51427f657cd497ebd9d206568b7c320fce2d053d530743b0a59e3ab')
 
 
 package() {
