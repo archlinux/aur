@@ -1,6 +1,6 @@
 pkgbase = lig-bin
 	pkgdesc = Fig-style IDE autocomplete for your terminal: subcommands, options, branches and paths in a popup (zsh, bash, fish)
-	pkgver = 1.4.4
+	pkgver = 1.4.5
 	pkgrel = 1
 	url = https://github.com/KevenGoncalves/lig
 	install = lig-bin.install
@@ -12,13 +12,13 @@ pkgbase = lig-bin
 	provides = lig
 	conflicts = lig
 	conflicts = lig-git
-	noextract = lig_1.4.4_amd64.deb
-	noextract = lig_1.4.4_arm64.deb
+	noextract = lig_1.4.5_amd64.deb
+	noextract = lig_1.4.5_arm64.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = lig_1.4.4_amd64.deb::https://github.com/KevenGoncalves/lig/releases/download/v1.4.4/lig_1.4.4_amd64.deb
-	sha256sums_x86_64 = 00bc178e18c818c63086463e9f92907f49b7482a55fce4b72c7c7460c850316a
-	source_aarch64 = lig_1.4.4_arm64.deb::https://github.com/KevenGoncalves/lig/releases/download/v1.4.4/lig_1.4.4_arm64.deb
-	sha256sums_aarch64 = ae8b0b65399ca02e1ca84c9ab1040b6a0988f2818ee09e1a00f414586e68c974
+	source_x86_64 = lig_1.4.5_amd64.deb::https://github.com/KevenGoncalves/lig/releases/download/v1.4.5/lig_1.4.5_amd64.deb
+	sha256sums_x86_64 = bb13d371017c73a0ff97dac265abcd610a5a7252fd0af59832e538c62e8fc35f
+	source_aarch64 = lig_1.4.5_arm64.deb::https://github.com/KevenGoncalves/lig/releases/download/v1.4.5/lig_1.4.5_arm64.deb
+	sha256sums_aarch64 = 043e48208b8921775a1289583e86dfe25fa2b536f850991873356bfc84b722b0
 
 pkgname = lig-bin
