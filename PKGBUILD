@@ -4,7 +4,7 @@
 _android_arch=aarch64
 
 pkgname=android-${_android_arch}-libnghttp2
-pkgver=1.68.0
+pkgver=1.71.0
 pkgrel=1
 arch=('any')
 pkgdesc="Framing layer of HTTP/2 is implemented as a reusable C library (Android ${_android_arch})"
@@ -15,7 +15,7 @@ depends=('android-ndk')
 makedepends=('android-configure')
 options=(!strip !buildflags staticlibs !emptydirs)
 source=("https://github.com/nghttp2/nghttp2/releases/download/v${pkgver}/nghttp2-${pkgver}.tar.xz")
-md5sums=('d5ba082629f15c67e72b4c26f7935500')
+md5sums=('724eea9a3ddc1541277c8af0f01def7a')
 
 build() {
     cd "${srcdir}/nghttp2-${pkgver}"
