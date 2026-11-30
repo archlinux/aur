@@ -1,0 +1,19 @@
+--- a/tests/unity/src/unity_internals.h	2026-11-30 21:42:26.208878142 +0100
++++ b/tests/unity/src/unity_internals.h	2026-11-30 21:40:32.907244600 +0100
+@@ -120,6 +120,8 @@
+     typedef UNITY_INT32 UNITY_INT;
+ #else
+ 
++#pragma GCC diagnostic push
++#pragma GCC diagnostic ignored "-Wlong-long"
+     /* 64-bit Support */
+   #if (UNITY_LONG_WIDTH == 32)
+     typedef unsigned long long UNITY_UINT64;
+@@ -132,6 +134,7 @@
+   #endif
+     typedef UNITY_UINT64 UNITY_UINT;
+     typedef UNITY_INT64 UNITY_INT;
++#pragma GCC diagnostic pop
+ 
+ #endif
+ 

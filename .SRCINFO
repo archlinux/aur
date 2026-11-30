@@ -1,0 +1,23 @@
+pkgbase = mingw-w64-cjson
+	pkgdesc = Ultralightweight JSON parser in ANSI C
+	pkgver = 1.7.19
+	pkgrel = 1
+	url = https://github.com/DaveGamble/cJSON
+	arch = any
+	license = MIT
+	makedepends = mingw-w64-cmake
+	makedepends = mingw-w64-gcc
+	makedepends = mingw-w64-wine
+	depends = mingw-w64-crt
+	options = !strip
+	options = !buildflags
+	options = staticlibs
+	options = !debug
+	source = cjson-1.7.19.tar.gz::https://github.com/DaveGamble/cJSON/archive/v1.7.19.tar.gz
+	source = c89-warning-fix.patch
+	source = tests-wine.patch
+	sha512sums = 7b22bdd05b8e0bf8b24ab79db128dbab9f8c2c167f4b1d3073922b8ff1e0f0e8917322283d6d4091002f014f42692984f4f641761f05965d3b66fb3eca14dc46
+	sha512sums = f0d0f5e8e291b820b2ab1f80ce2166f93478b4ffc36fad683b92221cec0f2c7d1367006307106b89132578a1812ebadd1b098278d1e35b4e4d97743fdd30839f
+	sha512sums = 5e2f62b846cf3a5e7d752c5a28a24243c5fff7cd81e824a3f967e8cb18372eef2bb92f88d08f4645e5de31ca77187b2f1699d2a0cf2f816bcae9abede7ff2fde
+
+pkgname = mingw-w64-cjson

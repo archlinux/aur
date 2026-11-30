@@ -1,0 +1,31 @@
+--- a/CMakeLists.txt	2026-11-30 22:00:51.963947198 +0100
++++ b/CMakeLists.txt	2026-11-30 22:32:27.590249131 +0100
+@@ -245,7 +245,7 @@
+     add_executable("${TEST_CJSON}" test.c)
+     target_link_libraries("${TEST_CJSON}" "${CJSON_LIB}")
+ 
+-    add_test(NAME ${TEST_CJSON} COMMAND "${CMAKE_CURRENT_BINARY_DIR}/${TEST_CJSON}")
++    add_test(NAME ${TEST_CJSON} COMMAND "${CMAKE_CROSSCOMPILING_EMULATOR}" "${CMAKE_CURRENT_BINARY_DIR}/${TEST_CJSON}.exe")
+ 
+     # Disable -fsanitize=float-divide-by-zero for cJSON_test
+     if (FLAG_SUPPORTED_fsanitizefloatdividebyzero)
+--- a/tests/CMakeLists.txt	2026-11-30 22:01:42.123875572 +0100
++++ b/tests/CMakeLists.txt	2026-11-30 22:32:20.687758827 +0100
+@@ -82,7 +82,7 @@
+                 COMMAND "${MEMORYCHECK_COMMAND}" ${MEMORYCHECK_COMMAND_OPTIONS} "${CMAKE_CURRENT_BINARY_DIR}/${unity_test}")
+         else()
+             add_test(NAME "${unity_test}"
+-                COMMAND "./${unity_test}")
++                COMMAND "${CMAKE_CROSSCOMPILING_EMULATOR}" "./${unity_test}.exe")
+         endif()
+     endforeach()
+ 
+@@ -110,7 +110,7 @@
+                     COMMAND "${MEMORYCHECK_COMMAND}" ${MEMORYCHECK_COMMAND_OPTIONS} "${CMAKE_CURRENT_BINARY_DIR}/${cjson_utils_test}")
+             else()
+                 add_test(NAME "${cjson_utils_test}"
+-                    COMMAND "./${cjson_utils_test}")
++                    COMMAND "${CMAKE_CROSSCOMPILING_EMULATOR}" "./${cjson_utils_test}.exe")
+             endif()
+         endforeach()
+ 
