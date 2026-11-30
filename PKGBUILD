@@ -2,7 +2,7 @@
 # Maintainer: coolapso <coolapso@coolapso.tech>
 
 pkgname='tfimport-bin'
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc='The auto-pilot for tfimports'
 url='https://tfimport.cooolapso.sh'
@@ -11,14 +11,14 @@ license=('MIT')
 provides=('tfimport')
 conflicts=('tfimport')
 
-source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/coolapso/tfimport/releases/download/v0.5.0/tfimport_0.5.0_linux_arm64.tar.gz")
-sha256sums_aarch64=('e583ba80b7236d1d992b22b15eb370e9b959280b54f54669386b1a0d8460f08b')
+source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/coolapso/tfimport/releases/download/v0.6.0/tfimport_0.6.0_linux_arm64.tar.gz")
+sha256sums_aarch64=('4cf3793c180044ebcb9f680b906d8ad4a65e99b33ed6071d0ba7f82645def7ba')
 
-source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/coolapso/tfimport/releases/download/v0.5.0/tfimport_0.5.0_linux_386.tar.gz")
-sha256sums_i686=('2f3ba39d278e4e8c9a2aba6a18bc6fe72b5d68ebd10be4dd16fbe6b1680e391f')
+source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/coolapso/tfimport/releases/download/v0.6.0/tfimport_0.6.0_linux_386.tar.gz")
+sha256sums_i686=('e4b1edd1b26b06853a9e525f9263e58c2c205da93a59e0dd94d94872f0c32747')
 
-source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/coolapso/tfimport/releases/download/v0.5.0/tfimport_0.5.0_linux_amd64.tar.gz")
-sha256sums_x86_64=('6090dea582f9d5a0ed4c903c1e649503242847c831f058e727651d0729119b9c')
+source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/coolapso/tfimport/releases/download/v0.6.0/tfimport_0.6.0_linux_amd64.tar.gz")
+sha256sums_x86_64=('0fc89bd505b6d6d55a5d7ade062c0d75af1f2fe655de4d3ec872cd3d8bd90bb2')
 
 package() {
   install -Dm755 "./tfimport" "${pkgdir}/usr/bin/tfimport"
