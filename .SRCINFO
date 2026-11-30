@@ -1,0 +1,22 @@
+pkgbase = regent-git
+	pkgdesc = Remote signer for Nostr (NIP-46) — development build
+	pkgver = r0.0.0
+	pkgrel = 1
+	url = https://gitea.kosmos.org/raucao/regent
+	arch = x86_64
+	license = Unlicense
+	makedepends = cargo
+	makedepends = meson
+	makedepends = blueprint-compiler
+	makedepends = git
+	depends = gtk4
+	depends = libadwaita
+	depends = glib2
+	depends = glibc
+	depends = gcc-libs
+	provides = regent
+	conflicts = regent
+	source = regent-git::git+https://gitea.kosmos.org/raucao/regent.git
+	sha256sums = SKIP
+
+pkgname = regent-git
