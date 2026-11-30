@@ -1,6 +1,6 @@
 pkgbase = fist-bin
 	pkgdesc = A fast and intuitive search tool for the filesystem
-	pkgver = 0.0.7
+	pkgver = 0.0.8
 	pkgrel = 1
 	url = https://github.com/Squirreljetpack/fist
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = fist-bin
 	depends = libgcc
 	provides = fs
 	conflicts = fist
-	source_x86_64 = fist-x86_64-0.0.7.txz::https://github.com/Squirreljetpack/fist/releases/download/v0.0.7/fist-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = af37c77d28aaad7c4177b39f0b67fffa95088b4209690c927ee5a2b5a13f0678
-	source_aarch64 = fist-aarch64-0.0.7.txz::https://github.com/Squirreljetpack/fist/releases/download/v0.0.7/fist-aarch64-unknown-linux-gnu.tar.xz
-	sha256sums_aarch64 = c7548b2526ff817b1b3e387f3f77a54ddeb012748e635c1e583716e4de6e2374
+	source_x86_64 = fist-x86_64-0.0.8.txz::https://github.com/Squirreljetpack/fist/releases/download/v0.0.8/fist-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 98ee5b0f50ef1f21b15181c0ca35d963d15237ededac4196ab7787fb28dbedb0
+	source_aarch64 = fist-aarch64-0.0.8.txz::https://github.com/Squirreljetpack/fist/releases/download/v0.0.8/fist-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = b5000807b8eacd99fe608882c27bf7694b7f3f06fee4e5adb2103e40ae6f7dd0
 
 pkgname = fist-bin
