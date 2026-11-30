@@ -1,7 +1,7 @@
 pkgbase = ttf-akt-hinted
 	pkgdesc = Akt (Google Fonts), a grotesque sans with a wght axis (100-900), Greek and Cyrillic, tuned with fonttune (optionally static / Nerd Fonts patched)
 	pkgver = 1.100
-	pkgrel = 3
+	pkgrel = 4
 	url = https://fonts.google.com/specimen/Akt
 	arch = any
 	license = OFL-1.1
