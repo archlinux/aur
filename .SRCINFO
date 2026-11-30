@@ -1,6 +1,6 @@
 pkgbase = nvdriver-git
 	pkgdesc = Experimental Rust NVIDIA kernel modules for the Arch Linux kernel (development snapshot)
-	pkgver = 0.1.0.r42.g312fa674de
+	pkgver = 0.1.0.r43.g7c7ee181af
 	pkgrel = 1
 	url = https://github.com/LIghtJUNction/nvdriver
 	arch = x86_64
@@ -21,6 +21,7 @@ pkgbase = nvdriver-git
 	conflicts = nvidia-340xx
 	options = !strip
 	options = !debug
+	backup = etc/mkinitcpio.conf.d/50-nvdriver.conf
 	source = nvdriver::git+https://github.com/LIghtJUNction/nvdriver.git
 	sha256sums = SKIP
 
