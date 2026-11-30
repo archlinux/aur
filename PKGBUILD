@@ -1,9 +1,9 @@
 #Maintainer: Toni Sagrista Selles <tsagrista@ari.uni-heidelberg.de>
 pkgname=gaiasky
-pkgver=3.9.2
+pkgver=4.0.0
 pkgrel=1
 epoch=3
-_versionstr=3.9.2.95a9305a9
+_versionstr=4.0.0.9d427e60d
 _srcname="$pkgname-${_versionstr//_/-}"
 pkgdesc="Open source 3D universe simulator for desktop and VR with support for more than a billion objects"
 arch=(x86_64)
@@ -13,7 +13,7 @@ depends=('java-runtime>=26' 'xorg-xrandr')
 changelog=releasenotes.txt
 source=("https://gaia.ari.uni-heidelberg.de/gaiasky/files/releases/${_versionstr//_/-}/$pkgname-${_versionstr//_/-}.tar.gz")
 noextract=()
-sha256sums=("7059f2214eb500c3e49b8b02b19b534d3975aaa96baaa460b698fcd7f9332cf6")
+sha256sums=("a319a738c450d6ef0d8d6ccb7ac6bd90d2b50c6c5ce20fb7ee827959447d060f")
 validpgpkeys=()
 
 prepare() {
