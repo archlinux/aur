@@ -1,6 +1,6 @@
 pkgbase = gputube-bin
 	pkgdesc = Lightweight, configurable YouTube desktop client: GPUI, embedded mpv, yt-dlp (prebuilt binary)
-	pkgver = 0.51.1
+	pkgver = 0.51.2
 	pkgrel = 1
 	url = https://github.com/antlis/gputube
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = gputube-bin
 	provides = unbloated-youtube
 	conflicts = gputube
 	options = !strip
-	source = https://github.com/antlis/gputube/releases/download/v0.51.1/gputube-0.51.1-x86_64-linux.tar.gz
-	sha256sums = 51a45397c7cf6547b0ff55184d9ca81518e4fb21667f14c560176ce42e424a07
+	source = https://github.com/antlis/gputube/releases/download/v0.51.2/gputube-0.51.2-x86_64-linux.tar.gz
+	sha256sums = d382e247f4f7e6568d47324c6fd9c37d53ef28981534679e4c2ea555db4acd0a
 
 pkgname = gputube-bin
