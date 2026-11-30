@@ -1,6 +1,6 @@
 pkgbase = hubble.md-bin
 	pkgdesc = Local-first Markdown editor (Hubble desktop app) — prebuilt binary
-	pkgver = 0.3.5
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://hubble.md
 	arch = x86_64
@@ -16,17 +16,17 @@ pkgbase = hubble.md-bin
 	depends = util-linux-libs
 	depends = libsecret
 	optdepends = libappindicator-gtk3: system tray icon support
-	provides = hubble.md=0.3.5
-	provides = hubble-md=0.3.5
+	provides = hubble.md=0.4.0
+	provides = hubble-md=0.4.0
 	conflicts = hubble.md
 	conflicts = hubble-md
 	options = !strip
 	options = !debug
-	source = hubble.md-0.3.5-LICENSE::https://raw.githubusercontent.com/bholmesdev/hubble.md/desktop-v0.3.5/LICENSE
+	source = hubble.md-0.4.0-LICENSE::https://raw.githubusercontent.com/bholmesdev/hubble.md/desktop-v0.4.0/LICENSE
 	sha256sums = 86ee45fc09f4b8b03eb68e2ba5fbb3eca0ace3e5ece46f805d8c6103266230b4
-	source_x86_64 = hubble.md-0.3.5-x86_64.deb::https://github.com/bholmesdev/hubble.md/releases/download/desktop-v0.3.5/hubble_0.3.5_amd64.deb
-	sha256sums_x86_64 = 056be9132e257718e7adc0997545a28952d692e7cfdcbe30ff99b7fb94104116
-	source_aarch64 = hubble.md-0.3.5-aarch64.deb::https://github.com/bholmesdev/hubble.md/releases/download/desktop-v0.3.5/hubble_0.3.5_arm64.deb
-	sha256sums_aarch64 = 79599849a1f5abdfe2523ff55bfe2df4ed68643237a41b7f1080fb1812e1659e
+	source_x86_64 = hubble.md-0.4.0-x86_64.deb::https://github.com/bholmesdev/hubble.md/releases/download/desktop-v0.4.0/hubble_0.4.0_amd64.deb
+	sha256sums_x86_64 = 952bc0cf72e684fd26b14dbf7920dc584da771972bf3115837f874a8c098647a
+	source_aarch64 = hubble.md-0.4.0-aarch64.deb::https://github.com/bholmesdev/hubble.md/releases/download/desktop-v0.4.0/hubble_0.4.0_arm64.deb
+	sha256sums_aarch64 = e94f29f679a6c56102ac9b3d22ff8e00b7a3ca31919cd478c5763efd3ea92dcd
 
 pkgname = hubble.md-bin
