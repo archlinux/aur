@@ -1,7 +1,7 @@
 # Maintainer: Sebastian Korotkiewicz <skorotkiewicz@gmail.com>
 pkgname=vectorcraft-bin
 _pkgname=${pkgname%-bin}
-pkgver=0.24.1
+pkgver=0.25.0
 pkgrel=1
 pkgdesc='Vector illustration and graphics editor (prebuilt binaries)'
 arch=('x86_64' 'aarch64')
@@ -27,7 +27,7 @@ source=("$_pkgname-$pkgver-NOTICE.txt::https://raw.githubusercontent.com/storyto
         "$_pkgname-$pkgver-LICENSE-lucide.txt::https://raw.githubusercontent.com/storytold/$_pkgname/v$pkgver/assets/icons/LICENSE-lucide.txt")
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-aarch64.tar.gz")
-sha256sums=('59502af9bc014f1374e01e696950cf7a9ce3e2ab8898873ffb3c1d828ffe5054'
+sha256sums=('57640be7ae1e8b4ac713d8e5520e444e2a6d0411b41b968c35d35f7f6ea6cc18'
             '197b20a10ffd9474e63c08893440abb7724a410c975829d809390f2ce21fac1e'
             '7323e2ad58efcf69f0871f419531f707ae6bee61d00c7d84de6f8300d7ad19f7'
             '262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a'
@@ -35,8 +35,8 @@ sha256sums=('59502af9bc014f1374e01e696950cf7a9ce3e2ab8898873ffb3c1d828ffe5054'
             '56af9b9c6715597e458284a474dc118a50a4150e9d547c70f7b4a33c3e6a9328'
             'c21d7293d87b6d7ab1d0229a2f55b77f33a7613a6a4e66f6693d68d7d8d09464'
             'b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57')
-sha256sums_x86_64=('a090514252fde145495ac6fc65d6ff1311d698998e57ba434d5d0896c3d1fbfa')
-sha256sums_aarch64=('4b9735489789d336c1ca4344689eb4a1d4a3f0b6e8db7f8c0659c24d10653455')
+sha256sums_x86_64=('0d7c5b6676363e6bde4f55d90e8ad22e229790e17b6ef0867c4ac31b207c40e0')
+sha256sums_aarch64=('fff37d3648f4d28a278adea7a536d85a8d9fa83e3b372d651279c5f43a54ac69')
 
 package() {
   cd "$srcdir/$_pkgname-$pkgver-linux-$CARCH"
