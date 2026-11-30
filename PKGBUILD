@@ -1,7 +1,7 @@
 # Maintainer: Avenge Media <avengemediallc at gmail dot com>
 
 pkgname=dux-qt-base
-pkgver=0.4.74
+pkgver=0.4.75
 pkgrel=1
 pkgdesc='Quickshell QML runtime as a shared library with a C entry point'
 arch=(x86_64 aarch64)
@@ -34,7 +34,7 @@ optdepends=('qt6-svg: svg images and icons')
 provides=(libdux-qt-base.so)
 conflicts=("$pkgname-git" "$pkgname-bin")
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d2959effbe5a7952a4af35fe5856bf61207153f6b4791dcc0c52c8d95b6b6b26')
+sha256sums=('47463d892ccf058ba72757132dd2b8b3bed10fe42059868cbc0c46b3b84858bf')
 
 build() {
 	cmake -GNinja -S "$pkgname-$pkgver" -B build \
