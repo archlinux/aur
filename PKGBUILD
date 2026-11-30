@@ -22,18 +22,22 @@ conflicts=('lichii')
 options=('!strip' '!debug')
 # the PGO build, which upstream recommends. Some releases lack it for one or
 # both arches: then that arch's flavor is empty and the standard build is
-# used. Synced by pkg.sh.
+# used. Synced by pkg.sh. The flavor is part of the local file name, so a
+# switch never reuses a cached download of the other build.
 _flavor_x86_64="-pgo"
 _flavor_aarch64=""
-source_x86_64=("${pkgname}-${pkgver}-x86_64.AppImage::${url}/releases/download/build-${pkgver}/lichii-linux-x86_64${_flavor_x86_64}.AppImage")
-source_aarch64=("${pkgname}-${pkgver}-aarch64.AppImage::${url}/releases/download/build-${pkgver}/lichii-linux-aarch64${_flavor_aarch64}.AppImage")
-noextract=("${pkgname}-${pkgver}-x86_64.AppImage" "${pkgname}-${pkgver}-aarch64.AppImage")
+_appimage_x86_64="${pkgname}-${pkgver}-x86_64${_flavor_x86_64}.AppImage"
+_appimage_aarch64="${pkgname}-${pkgver}-aarch64${_flavor_aarch64}.AppImage"
+source_x86_64=("${_appimage_x86_64}::${url}/releases/download/build-${pkgver}/lichii-linux-x86_64${_flavor_x86_64}.AppImage")
+source_aarch64=("${_appimage_aarch64}::${url}/releases/download/build-${pkgver}/lichii-linux-aarch64${_flavor_aarch64}.AppImage")
+noextract=("$_appimage_x86_64" "$_appimage_aarch64")
 sha256sums_x86_64=('1d0014c858759dc70abb55cbd1409fd17d09c0914303e6138ef1eaeb99498185')
 sha256sums_aarch64=('2a128d5509a729590ffc6ca0d738a6843a7bb7f675307cf0ba9047be7030350f')
 
 prepare() {
-  chmod +x "$srcdir/${pkgname}-${pkgver}-${CARCH}.AppImage"
-  "$srcdir/${pkgname}-${pkgver}-${CARCH}.AppImage" --appimage-extract > /dev/null
+  local _appimage="_appimage_$CARCH"
+  chmod +x "$srcdir/${!_appimage}"
+  "$srcdir/${!_appimage}" --appimage-extract > /dev/null
 }
 
 package() {
