@@ -10,6 +10,6 @@ pkgbase = quick-ssh
 	provides = quick-ssh
 	conflicts = quick-ssh
 	source = https://github.com/CCE-Li/Quick-SSH/releases/download/v2.0.4/qssh-x86_64-linux.tar.gz
-	sha256sums = SKIP
+	sha256sums = 45038db96e8a2f027c2a519072f8b9e9d446a15c0d6475ecd8bb61a7e44d3614
 
 pkgname = quick-ssh
