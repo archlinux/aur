@@ -1,7 +1,7 @@
 # Maintainer: IO-ZetZor <swag100iq111@gmail.com>
 
 pkgname=visor
-pkgver=1.6.1
+pkgver=1.6.2
 pkgrel=1
 pkgdesc="A minimal, fast, graphical UEFI boot manager"
 arch=('x86_64' 'aarch64')
@@ -17,15 +17,15 @@ optdepends=('sbctl: Secure Boot signing with sbctl'
             'python-numpy: VBG backgrounds (visor convert --vbg)')
 install=visor.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('8b1d3ac63724e4a59f8c7e6f45c0a7cf9dc385289ec31c207d4da4fa8d73b5bd')
+sha256sums=('338010a8d43ef4fb4cad8e47354f6382728fa98bda2913ffbd3fcda10a2e6802')
 
 _dir="Visor-BootManager-$pkgver"
 
 build() {
   cd "$srcdir/$_dir"
   case "$CARCH" in
-    aarch64) make ARCH=aarch64 ;;
-    *)       make ARCH=x86_64  ;;
+    aarch64) make ARCH=aarch64 VISOR_VERSION="$pkgver" ;;
+    *)       make ARCH=x86_64  VISOR_VERSION="$pkgver" ;;
   esac
 }
 
@@ -38,7 +38,8 @@ package() {
   esac
   install -Dm644 "$_efi" "$pkgdir/usr/lib/visor/$_efi"
 
-  install -Dm755 visor "$pkgdir/usr/bin/visor"
+  sed "s/^CLI_VERSION=\"@VISOR_CLI_VERSION@\"\$/CLI_VERSION=\"$pkgver\"/" visor > "$srcdir/visor-cli"
+  install -Dm755 "$srcdir/visor-cli" "$pkgdir/usr/bin/visor"
   install -Dm644 boot.conf.example "$pkgdir/usr/share/visor/boot.conf.example"
   install -Dm644 docs/boot.conf.schema.json "$pkgdir/usr/share/visor/boot.conf.schema.json"
 
