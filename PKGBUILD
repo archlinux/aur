@@ -1,6 +1,6 @@
 # Maintainer: gonsolo@gmail.com
 pkgname=python-wasmtime
-pkgver=50.0.1
+pkgver=51.0.0
 pkgrel=1
 pkgdesc="Python 3 extension for interfacing with Wasmtime/Cranelift."
 arch=('x86_64' 'aarch64')
@@ -9,7 +9,7 @@ license=('Apache')
 depends=('python' 'wasmtime')
 makedepends=('git' 'python-build' 'python-installer' 'python-wheel' 'python-setuptools' 'python-setuptools-git-versioning')
 source=("${pkgname}-${pkgver}::git+https://github.com/bytecodealliance/wasmtime-py.git#tag=${pkgver}")
-sha384sums=('a868895c8f70035f09f0125a90556616d5dc20d91d5f95de54e74c64e4c1cfff6922a17f03606eee7050e510e6a8fa57')
+sha384sums=('1739affaeff4eb0206e1547b6a86b2f0167c9a25eea359569101dd130bd6ce603c4963a7e216a14199e9442b06b2a4b3')
 
 prepare() {
   cd "${srcdir}/${pkgname}-${pkgver}"
