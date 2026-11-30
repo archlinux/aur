@@ -1,11 +1,11 @@
 pkgbase = okd-client-bin
 	pkgdesc = Client tools for OpenShift
-	pkgver = 5.1.0_okd_scos.ec.6
+	pkgver = 5.1.0_okd_scos.ec.7
 	pkgrel = 1
 	url = https://github.com/okd-project/okd
 	arch = x86_64
 	license = Apache
-	source = https://github.com/okd-project/okd/releases/download/5.1.0-okd-scos.ec.6/openshift-client-linux-5.1.0-okd-scos.ec.6.tar.gz
-	sha256sums = 310ca1c1c8d38fd10be82c60b3aabcc3011c8945695e10772188c6dcfd64dbf6
+	source = https://github.com/okd-project/okd/releases/download/5.1.0-okd-scos.ec.7/openshift-client-linux-5.1.0-okd-scos.ec.7.tar.gz
+	sha256sums = 7b4324d30f10719f090fb77d69fa921c2e15b43b25dd939d115ae71122b45c55
 
 pkgname = okd-client-bin
