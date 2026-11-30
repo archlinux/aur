@@ -1,6 +1,6 @@
 pkgbase = petsc-complex
 	pkgdesc = Portable, extensible toolkit for scientific computation (complex scalars)
-	pkgver = 3.26.1
+	pkgver = 3.26.2
 	pkgrel = 1
 	url = https://petsc.org
 	install = petsc.install
@@ -38,12 +38,12 @@ pkgbase = petsc-complex
 	optdepends = triangle: support for the two-dimensional quality mesh generator and Delaunay triangulator
 	optdepends = valgrind: support for valgrind to help find memory-management problems in programs
 	optdepends = zoltan: support for zoltan
-	provides = petsc=3.26.1
+	provides = petsc=3.26.2
 	conflicts = petsc
 	options = staticlibs
-	source = https://web.cels.anl.gov/projects/petsc/download/release-snapshots/petsc-lite-3.26.1.tar.gz
+	source = https://web.cels.anl.gov/projects/petsc/download/release-snapshots/petsc-lite-3.26.2.tar.gz
 	source = test_optdepends.sh
-	sha512sums = 78c260d628c8572e44b70b34ed57b220b5dfc3f6f561a9861f095ce2d329bcd14831bd6875d2cdf86416dda7ca27d55ec636eb5185fb1a73d38acbd63f62bb5c
+	sha512sums = 9b434d56ae99902ac0eb4be4508d8f8cb4a10f6336db527513b11085fec32dbb393693f9f9c284257c3be0fd5dde7c84ce978e1d52de096bd7d3735f682312f6
 	sha512sums = ecffd8038523be647d730d4148fc2edf68a7ac2681433ff1d8377ad65fc871c19b4de78e09796e3968d7589c506dd436c16a52927f8503bd6a44604c45ff30ce
 
 pkgname = petsc-complex
