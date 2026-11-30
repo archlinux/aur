@@ -2,28 +2,28 @@
 # Maintainer: Dotenc <security@dotenc.org>
 
 pkgname=dotenc-bin
-pkgver=0.15.7
+pkgver=0.15.8
 pkgrel=1
 pkgdesc='Git-native encrypted environments powered by SSH keys'
 arch=('x86_64' 'aarch64')
 url='https://dotenc.org'
 license=('MIT')
 depends=('glibc' 'openssh' 'ca-certificates')
-provides=("dotenc=0.15.7")
+provides=("dotenc=0.15.8")
 conflicts=('dotenc')
 options=('!strip')
 source=(
-  'dotenc-0.15.7-LICENSE::https://raw.githubusercontent.com/dotenc/dotenc/v0.15.7/LICENSE'
+  'dotenc-0.15.8-LICENSE::https://raw.githubusercontent.com/dotenc/dotenc/v0.15.8/LICENSE'
   'install-method'
 )
 sha256sums=(
   'd48b1571cf2a471c7e1ee8aad052071db0d15d474bb5e2ca805f613b7cfd1631'
   '4d6db8b1fdb0b4613b9f7e5477d58165a6daac803e8a9fd4e4cf0694fa01bf52'
 )
-source_x86_64=('dotenc-0.15.7-x86_64.tar.gz::https://github.com/dotenc/dotenc/releases/download/v0.15.7/dotenc-linux-x64.tar.gz')
-sha256sums_x86_64=('c371cb83974d73906062c223e172bbeac2c5b7d0d038721231ff8049e99985e6')
-source_aarch64=('dotenc-0.15.7-aarch64.tar.gz::https://github.com/dotenc/dotenc/releases/download/v0.15.7/dotenc-linux-arm64.tar.gz')
-sha256sums_aarch64=('5394d250681075ce89ba39e6ad9d57bce01c3ef45465ca997d502ff66d6204ea')
+source_x86_64=('dotenc-0.15.8-x86_64.tar.gz::https://github.com/dotenc/dotenc/releases/download/v0.15.8/dotenc-linux-x64.tar.gz')
+sha256sums_x86_64=('7194d6263f1255e3262f60547779ae01a96f4aef40823048eff2f1e8eb72208b')
+source_aarch64=('dotenc-0.15.8-aarch64.tar.gz::https://github.com/dotenc/dotenc/releases/download/v0.15.8/dotenc-linux-arm64.tar.gz')
+sha256sums_aarch64=('d548c5252b353b59a569cee2c5d5a0c7db27b73f9d73cbb04d1ab83a232d6c15')
 
 check() {
   local binary
@@ -46,5 +46,5 @@ package() {
 
   install -Dm755 "$srcdir/$binary" "$pkgdir/usr/bin/dotenc"
   install -Dm644 "$srcdir/install-method" "$pkgdir/usr/share/dotenc/install-method"
-  install -Dm644 "$srcdir/dotenc-0.15.7-LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 "$srcdir/dotenc-0.15.8-LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
