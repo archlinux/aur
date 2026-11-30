@@ -2,7 +2,7 @@
 # Stamped by tools/aur.sh at a release, which fills the placeholders.
 
 pkgname=arch-os-manager
-pkgver=2.6.1
+pkgver=2.6.2
 pkgrel=1
 pkgdesc='Update, maintain and repair Arch Linux from one place'
 arch=('x86_64')
@@ -28,7 +28,7 @@ provides=('system-manager')
 conflicts=('system-manager')
 install=arch-os-manager.install
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('1755a4e4a131df1ee28de92cc458a1e692258919bf70cf32ce050cd84d368007')
+sha256sums=('f83acad05b823d1553320e5906f428b948941bafb05efd7458dd5e79729dd246')
 
 prepare() {
     cd "${pkgname}-${pkgver}"
