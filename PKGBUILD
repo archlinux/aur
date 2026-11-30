@@ -1,5 +1,5 @@
 pkgname=rapidcsv
-pkgver=8.99
+pkgver=9.09
 pkgrel=1
 pkgdesc="C++ CSV parser library"
 arch=('any')
@@ -8,7 +8,7 @@ license=('BSD')
 makedepends=('cmake')
 source=($pkgver-$pkgname.tar.gz::https://github.com/d99kris/rapidcsv/archive/refs/tags/v${pkgver}.tar.gz
         fix-install-dirs.patch)
-sha256sums=('fbbf738483e31e788dc7b37af5a899db7314be416400f7d87b9d771dd5ebac03'
+sha256sums=('8f122a0dfba97c58a283c9e07ea9fd1ab0c95c0712a05a96871cf08134ee3d08'
             'dbe9a63fbecc4f8653b6e79b80ac298ff8cc6619614923a1346720e22ef5f101')
 
 prepare() {
@@ -17,6 +17,7 @@ prepare() {
 }
 
 build() {
+  rm -rf build
   local cmake_options=(
     -B build
     -S $pkgname-$pkgver
