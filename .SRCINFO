@@ -1,6 +1,6 @@
 pkgbase = rockstar-bin
 	pkgdesc = Home of the Rockstar programming language
-	pkgver = 2.0.38
+	pkgver = 2.0.45
 	pkgrel = 1
 	url = https://github.com/RockstarLang/rockstar
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = rockstar-bin
 	provides = rockstar
 	conflicts = rockstar
 	options = !debug
-	source = rockstar-bin-2.0.38-LICENSE::https://raw.githubusercontent.com/RockstarLang/rockstar/v2.0.38/LICENSE
+	source = rockstar-bin-2.0.45-LICENSE::https://raw.githubusercontent.com/RockstarLang/rockstar/v2.0.45/LICENSE
 	sha256sums = 8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
-	source_x86_64 = rockstar-bin-2.0.38-x86_64.tar.gz::https://github.com/RockstarLang/rockstar/releases/download/v2.0.38/rockstar-v2.0.38-linux-x64.tar.gz
-	sha256sums_x86_64 = 2560dd5312877852fb644680978c55234cfb15566de78ed6b006fb13879e88aa
+	source_x86_64 = rockstar-bin-2.0.45-x86_64.tar.gz::https://github.com/RockstarLang/rockstar/releases/download/v2.0.45/rockstar-v2.0.45-linux-x64.tar.gz
+	sha256sums_x86_64 = f18dbfec1cdb0414eeb2d049f91f6fa891efc59a43919cfd25aad0db844324a0
 
 pkgname = rockstar-bin
