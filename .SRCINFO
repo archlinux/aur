@@ -1,6 +1,6 @@
 pkgbase = chaitin-cli-bin
 	pkgdesc = Command-line interface for Chaitin security products
-	pkgver = 2611.0.1
+	pkgver = 2611.0.2
 	pkgrel = 1
 	url = https://github.com/chaitin/chaitin-cli
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = chaitin-cli-bin
 	provides = chaitin-cli
 	conflicts = chaitin-cli
 	options = !debug
-	source_x86_64 = chaitin-cli-bin-2611.0.1-x86_64.tar.gz::https://github.com/chaitin/chaitin-cli/releases/download/v2611.0.1/chaitin-cli_v2611.0.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = 5b8c95c8ec0281dc4b131f9291b30d0cca1379895763338273af790bcc5be92a
-	source_aarch64 = chaitin-cli-bin-2611.0.1-aarch64.tar.gz::https://github.com/chaitin/chaitin-cli/releases/download/v2611.0.1/chaitin-cli_v2611.0.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = eb6f44497a55c3f71203068769d2161c30570937ee5d18af5a779651be4415b0
+	source_x86_64 = chaitin-cli-bin-2611.0.2-x86_64.tar.gz::https://github.com/chaitin/chaitin-cli/releases/download/v2611.0.2/chaitin-cli_v2611.0.2_linux_amd64.tar.gz
+	sha256sums_x86_64 = 0e43b2612a83402c0abfb25eee7192ec5437a0b155cc1a450c45711cce0d3422
+	source_aarch64 = chaitin-cli-bin-2611.0.2-aarch64.tar.gz::https://github.com/chaitin/chaitin-cli/releases/download/v2611.0.2/chaitin-cli_v2611.0.2_linux_arm64.tar.gz
+	sha256sums_aarch64 = 0b414147bc440c29a2b2529279fe70265d7ad999910103f86b0fcf5632fae5dd
 
 pkgname = chaitin-cli-bin
