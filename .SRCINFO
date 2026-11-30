@@ -1,24 +1,24 @@
 pkgbase = vutronmusic-electron-bin
-	pkgdesc = A high-quality third-party NetEase Cloud Music player that supports local music playback, offline playlists, and desktop lyrics.(Prebuilt version,use system-wide electron)高颜值的第三方网易云播放器，支持本地音乐播放、离线歌单、桌面歌词、Touch Bar歌词、Mac状态栏歌词显示、Linux-gnome桌面状态栏歌词显示.
-	pkgver = 4.1.0
+	pkgdesc = A high-quality third-party NetEase Cloud Music player that supports local music playback, offline playlists, and desktop lyrics.高颜值的第三方网易云播放器，支持本地音乐播放、离线歌单、桌面歌词、Touch Bar歌词、Mac状态栏歌词显示、Linux-gnome桌面状态栏歌词显示.
+	pkgver = 4.2.0
 	pkgrel = 1
 	url = https://github.com/stark81/VutronMusic
 	arch = aarch64
 	arch = x86_64
 	license = MIT
 	depends = electron43
-	provides = vutronmusic=4.1.0
+	provides = vutronmusic=4.2.0
 	conflicts = vutronmusic
 	options = !emptydirs
-	source = LICENSE-4.1.0::https://raw.githubusercontent.com/stark81/VutronMusic/v4.1.0/LICENSE
+	source = LICENSE-4.2.0::https://raw.githubusercontent.com/stark81/VutronMusic/v4.2.0/LICENSE
 	source = vutronmusic-electron.js
 	source = vutronmusic-electron.sh
 	sha256sums = 6e2dc41556237850d3e147d56d4bf63718f8044e2898a99599367b723418af1e
-	sha256sums = 03d27412abc18434c4b7935b8cb69bcbd70c96ec7c118cf2a521369c0e083a86
+	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = vutronmusic-electron-4.1.0-aarch64.deb::https://github.com/stark81/VutronMusic/releases/download/v4.1.0/VutronMusic-4.1.0_linux_arm64.deb
-	sha256sums_aarch64 = 7919964570b57b94793f71b8bb656148668b92933b882d8788e4a030bb77c918
-	source_x86_64 = vutronmusic-electron-4.1.0-x86_64.deb::https://github.com/stark81/VutronMusic/releases/download/v4.1.0/VutronMusic-4.1.0_linux_amd64.deb
-	sha256sums_x86_64 = 3eab6e6ab9f7eda8ea757b9c1eb637f59d128adaebb72a3b500dd26ce9d459fa
+	source_aarch64 = vutronmusic-electron-4.2.0-aarch64.deb::https://github.com/stark81/VutronMusic/releases/download/v4.2.0/VutronMusic-4.2.0_linux_arm64.deb
+	sha256sums_aarch64 = a4ea187fd740838e68c38189f7e87085ecba5a89b447b78f6259eba6735ef345
+	source_x86_64 = vutronmusic-electron-4.2.0-x86_64.deb::https://github.com/stark81/VutronMusic/releases/download/v4.2.0/VutronMusic-4.2.0_linux_amd64.deb
+	sha256sums_x86_64 = 1280ba727bd2152f947d769b2dd0707155486f8af7e8b57d200f49a688c79237
 
 pkgname = vutronmusic-electron-bin
