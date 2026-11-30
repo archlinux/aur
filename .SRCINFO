@@ -1,6 +1,6 @@
 pkgbase = agildodock
 	pkgdesc = Liquid Glass dock and integrated macOS-style top bar for Wayland (KDE Plasma / Hyprland)
-	pkgver = 2.1.1
+	pkgver = 2.1.3
 	pkgrel = 1
 	url = https://github.com/juglesbass/AgildoDockCpp_Wayland
 	install = agildodock.install
@@ -24,11 +24,14 @@ pkgbase = agildodock
 	depends = qt6-shadertools
 	depends = qt6-wayland
 	depends = wayland
+	optdepends = kde-cli-tools: preferred .desktop app launcher via kioclient on KDE Plasma
+	optdepends = wireplumber: volume and mute controls via wpctl
+	optdepends = pipewire-pulse: audio output listing and switching via pactl (provides libpulse)
 	optdepends = networkmanager: Wi-Fi and VPN quick toggles in Control Center
 	optdepends = bluez: Bluetooth quick controls in Control Center
 	optdepends = power-profiles-daemon: power profile switcher in Control Center
 	optdepends = agildomonitor: quick-launch full system monitor from the top bar hardware popup
-	source = AgildoDockCpp_Wayland-2.1.1.tar.gz::https://github.com/juglesbass/AgildoDockCpp_Wayland/archive/refs/tags/v2.1.1.tar.gz
-	sha256sums = 6409f2c54729779db7454babacbf4d47df22561e19555a1140231a81839a2452
+	source = AgildoDockCpp_Wayland-2.1.3.tar.gz::https://github.com/juglesbass/AgildoDockCpp_Wayland/archive/refs/tags/v2.1.3.tar.gz
+	sha256sums = dbe81ce17a82168aae38555c56bb8610b3c1a6750896b8fe62fc3cf3047205d2
 
 pkgname = agildodock

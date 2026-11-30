@@ -12,7 +12,7 @@ pkgname=agildodock
 _githubuser=juglesbass
 _repo=AgildoDockCpp_Wayland # pasta ao extrair: ${_repo}-${pkgver}
 
-pkgver=2.1.1
+pkgver=2.1.3
 pkgrel=1
 
 pkgdesc="Liquid Glass dock and integrated macOS-style top bar for Wayland (KDE Plasma / Hyprland)"
@@ -43,6 +43,9 @@ makedepends=(
   "qt6-tools"
 )
 optdepends=(
+  "kde-cli-tools: preferred .desktop app launcher via kioclient on KDE Plasma"
+  "wireplumber: volume and mute controls via wpctl"
+  "pipewire-pulse: audio output listing and switching via pactl (provides libpulse)"
   "networkmanager: Wi-Fi and VPN quick toggles in Control Center"
   "bluez: Bluetooth quick controls in Control Center"
   "power-profiles-daemon: power profile switcher in Control Center"
@@ -56,7 +59,7 @@ validpgpkeys=()
 _source_file="${_repo}-${pkgver}.tar.gz"
 # ATENÇÃO: não envies SKIP ao servidor AUR com tarball estático — corre «updpkgsums» aqui primeiro.
 source=("${_source_file}::https://github.com/${_githubuser}/${_repo}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('6409f2c54729779db7454babacbf4d47df22561e19555a1140231a81839a2452')
+sha256sums=('dbe81ce17a82168aae38555c56bb8610b3c1a6750896b8fe62fc3cf3047205d2')
 
 build() {
   cd "${srcdir}/${_repo}-${pkgver}"
@@ -65,7 +68,22 @@ build() {
     -DCMAKE_BUILD_TYPE=None \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -Wno-dev
-  cmake --build build --parallel
+
+  # Limita o paralelismo pela menor entre -jN (ou nproc) e ~1 job a cada 1,5 GiB de RAM,
+  # evitando saturacao de memoria/OOM em sistemas com muitos threads e 8 GB de RAM
+  # (inclusive quando /etc/makepkg.conf define MAKEFLAGS="-j$(nproc)" por padrao).
+  local _jobs _mem_mb _mem_jobs
+  if [[ "${MAKEFLAGS:-}" =~ -j[[:space:]]*([0-9]+) ]]; then
+    _jobs="${BASH_REMATCH[1]}"
+  else
+    _jobs="$(nproc)"
+  fi
+  _mem_mb="$(awk '/^MemTotal:/ {print int($2/1024)}' /proc/meminfo 2>/dev/null || echo 4096)"
+  _mem_jobs="$(( _mem_mb / 1536 ))"
+  (( _mem_jobs < 1 )) && _mem_jobs=1
+  (( _jobs > _mem_jobs )) && _jobs="${_mem_jobs}"
+
+  cmake --build build --parallel "${_jobs}"
 }
 
 check() {
