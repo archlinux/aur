@@ -2,7 +2,7 @@
 pkgname=craft-launcher-bin
 _pkgname=craft-launcher
 _distname=artcraft-launcher
-pkgver=0.20.5
+pkgver=0.20.7
 pkgrel=1
 pkgdesc="The Craft App Launcher (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ conflicts=("$_pkgname" "$_distname" "artcraft-launcher-git")
 options=('!strip')
 source_x86_64=("$_distname-$pkgver-linux-x86_64.tar.gz::$url/releases/download/v$pkgver/$_distname-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$_distname-$pkgver-linux-aarch64.tar.gz::$url/releases/download/v$pkgver/$_distname-$pkgver-linux-aarch64.tar.gz")
-sha256sums_x86_64=('a0e5f04cbef2165b320c4b1c95a8b482a3f681cfb348234affd3a355fc7a1e4c')
-sha256sums_aarch64=('156356531530a53dfbe449b6e712d161baddb590f156413c2073bc5ec8d1f438')
+sha256sums_x86_64=('fd93a1ade2b939fab2a7539b5ec8174fc46c8f70490c0a593c4d37bdbd3ca9a6')
+sha256sums_aarch64=('f56f25ffe8eae4bdb96bb6cf2ff8a762dfae829df903e52a16c95cf0ee6164e6')
 
 package() {
 	local _root="$srcdir/$_distname-$pkgver-linux-$CARCH"
