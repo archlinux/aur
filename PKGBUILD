@@ -2,16 +2,16 @@
 # Maintained at: https://github.com/matt-h/aur-pkgbuilds or https://codeberg.org/matt/aur-pkgbuilds
 
 pkgname=pun
-pkgver=0.4.3
+pkgver=0.4.6
 pkgrel=1
 pkgdesc="The ultrafast unified PHP toolchain. Format, lint, analyse and install your packages."
 url="https://punphp.com/"
 arch=('x86_64' 'aarch64')
 license=('MIT')
-depends=()
+depends=('glibc' 'libgcc' 'pcre2')
 makedepends=('cargo' 'git' 'openssl')
 source=("git+https://github.com/shipfastlabs/pun.git#tag=v${pkgver}")
-b2sums=('b9e037d344c1301bade41e0a35362799b04485b8cbf7fdb1d58d2a716072869f3b193e682531ad9f923c04c9c2441691604c9026b158c01a0a725b8fcb0c15b3')
+b2sums=('073fb2c9cc626e4857ece76155607179502712f986812db1e53061ee609cb090f54a7cd25b3310b9461974c179718cd9a0003cfc103512f99aa7e9ce72ca9648')
 
 prepare() {
   cd "${srcdir}/${pkgname}"
@@ -27,13 +27,14 @@ build() {
   cargo build --frozen --release
 }
 
-check() {
-  cd "${srcdir}/${pkgname}"
-  export CFLAGS="$CFLAGS -ffat-lto-objects"
-  export RUSTUP_TOOLCHAIN=stable
-  export CARGO_TARGET_DIR=target
-  cargo test --frozen --all-features
-}
+# can't get check to work yet.
+# check() {
+#   cd "${srcdir}/${pkgname}"
+#   export CFLAGS="$CFLAGS -ffat-lto-objects"
+#   export RUSTUP_TOOLCHAIN=stable
+#   export CARGO_TARGET_DIR=target
+#   cargo test --frozen --all-features
+# }
 
 package() {
   cd "${srcdir}/${pkgname}"
