@@ -1,7 +1,7 @@
 # Maintainer: daguo <dgxz99@users.noreply.github.com>
 
 pkgname=pinshot-bin
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Lightweight Wayland screenshot, screen-pinning, scrolling capture and GIF tool for GNOME Shell (prebuilt binary)'
 arch=('x86_64')
@@ -27,7 +27,7 @@ provides=('pinshot')
 conflicts=('pinshot' 'pinshot-git')
 install="${pkgname}.install"
 source_x86_64=("${url}/releases/download/v${pkgver}/pinshot-v${pkgver}-linux-x86_64.tar.gz")
-sha256sums_x86_64=('b62fec347f130c1bb56a8376662b0975f96f97d5da52a7e3609ce4341be06470')
+sha256sums_x86_64=('b20083a3fbf367c3426a9a3252ce0f67883743500b871bb683f81e1883cac478')
 
 package() {
   cd "pinshot-v${pkgver}-linux-${CARCH}"
