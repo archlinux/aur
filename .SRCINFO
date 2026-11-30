@@ -1,0 +1,19 @@
+pkgbase = fleet-cli-git
+	pkgdesc = Deploy workloads from Git to large fleets of Kubernetes clusters (git version)
+	pkgver = r4882.5ed0121
+	pkgrel = 1
+	url = https://github.com/rancher/fleet
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = git
+	makedepends = go
+	depends = glibc
+	provides = fleet-cli
+	conflicts = fleet-cli
+	conflicts = fleet
+	conflicts = fleet-rust-git
+	source = fleet-cli::git+https://github.com/rancher/fleet.git
+	sha256sums = SKIP
+
+pkgname = fleet-cli-git
