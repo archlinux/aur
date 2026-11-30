@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=monbooru-bin
-pkgver=1.24.1
+pkgver=1.25.0
 pkgrel=1
 pkgdesc="Self-hosted booru-style gallery for personal image collections"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/monbooru_${pkgver}_portable_lite_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/monbooru_${pkgver}_portable_lite_linux_arm64.tar.gz")
-sha256sums_x86_64=('3b02d9a7fdc48e9531de4854ba11b57ecb5a8aebd6ebfa39bccb4b283b5b7d72')
-sha256sums_aarch64=('65ff43d6dc10a54d8e563d5e9c631a2cf58742d4a5c47850d27b3cd5e2835dc0')
+sha256sums_x86_64=('009f8cb0a8296bf7dd3e033b5b354a954bf4aa2fb1f60f01d9f0ac7e266bc4bf')
+sha256sums_aarch64=('d965507b4fe63e6dcc977da305c0af5800cce19f969984d1a07bb336c08c9787')
 
 package() {
   local _dir
