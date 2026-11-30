@@ -5,7 +5,7 @@
 # Contributor: vscncls <lucaslou4@protonmail.com>
 
 pkgname=insomnia
-pkgver=13.3.0
+pkgver=13.5.0
 pkgrel=1
 pkgdesc="Cross-platform HTTP and GraphQL Client"
 url="https://github.com/Kong/insomnia"
@@ -17,7 +17,7 @@ source=(
   "https://github.com/Kong/insomnia/archive/refs/tags/core@${pkgver}.tar.gz"
   "insomnia.desktop"
 )
-b2sums=('5888a1b0ebb36e2b53379f18b36d17a6383ba7023e0584484c179c047f3ff71d81bda6fd9d2fd995f373b58247789cff64b08d7397c290461cffd8ddce62df80'
+b2sums=('28d9b9dbc82c2beebc99faa39a536581e723609e5b842864954c5a0f463cf66d66da2de8893f3d513785c0f279dc1b46d8dd66f930bc79d22b47d51593b63a55'
         '38c2edd681b012931e25498a4a65007cc2a2152c9bbc5505dbb7cf03e1143a7365c41e9ad7eb2318c8ea894dccad0e0b6601cf76f680ea4085d12b5059e61a6e')
 
 _ensure_local_nvm() {
