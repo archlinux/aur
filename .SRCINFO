@@ -1,6 +1,6 @@
 pkgbase = rash-sh
 	pkgdesc = rash, the rat ass shell, is a rudimentary shell written in C
-	pkgver = 0.8.2
+	pkgver = 0.8.3
 	pkgrel = 1
 	url = https://git.myriation.xyz/parker_macdonald/rash
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = rash-sh
   arch = armv7h
   arch = aarch64
 	license = MIT
-	source = rash-sh-0.8.2.tar.gz::https://git.myriation.xyz/parker_macdonald/rash/archive/0.8.2.tar.gz
-	sha256sums = 2d3d7e52207c60e7c93abe4b996779741b3130007d9b5c7876aab842202b5b12
+	source = rash-sh-0.8.3.tar.gz::https://git.myriation.xyz/parker_macdonald/rash/archive/0.8.3.tar.gz
+	sha256sums = f909d11fd3e03f9394b850d0005eb2a705ad41c6b554ba1fc07171cf09f7d276
 
 pkgname = rash-sh
