@@ -1,6 +1,6 @@
 pkgbase = r-flowsom
 	pkgdesc = Using self-organizing maps for visualization and interpretation of cytometry data
-	pkgver = 2.20.0
+	pkgver = 2.22.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/FlowSOM
 	arch = x86_64
@@ -29,7 +29,7 @@ pkgbase = r-flowsom
 	optdepends = r-pheatmap
 	optdepends = r-scattermore
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/FlowSOM_2.20.0.tar.gz
-	sha256sums = 56512cea66a437900e6a9c0f540ca7e5598e1cb015fd56034715d7acab89d59c
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/FlowSOM_2.22.0.tar.gz
+	sha256sums = 62711a7f50082aac69b63618b71f4dc943f04bdb2ea7fb8fbccc23b92f108e65
 
 pkgname = r-flowsom
