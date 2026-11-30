@@ -1,36 +1,56 @@
 # Maintainer: jaoppb <joaopedroperes06@gmail.com>
 pkgname=cranky
-pkgver=0.14.0
+pkgver=0.15.0
 pkgrel=1
 pkgdesc="A minimalist, performant, and modular bar for Hyprland"
 arch=('x86_64' 'aarch64')
 url="https://github.com/jaoppb/cranky"
-license=('MIT' 'Apache')
-depends=('wayland' 'libxkbcommon' 'fontconfig' 'dbus')
+license=('MIT')
+depends=('glibc' 'libgcc' 'libxkbcommon' 'fontconfig' 'dbus')
 optdepends=('uwsm: for systemd session management')
-makedepends=('cargo' 'pkg-config')
+makedepends=('cargo' 'pkgconf')
+# The text rendering unit tests need a font, which a clean chroot lacks.
+checkdepends=('ttf-dejavu')
+# makepkg's default lto compiles the vendored Lua to GCC LTO bytecode, which
+# the Rust linker cannot read: the link fails on every lua_* symbol.
+options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('c0cc9919a19c1765e8b37138764ed764302ea7251c0bebcf3ea95d4bcab21c87')
+sha256sums=('7d60b3891350a77dfa5aeef8181d259a00dcf9a72d03f5a9a5b173609c06be57')
 
 prepare() {
-	cd "$pkgname-$pkgver"
+	cd "${srcdir}/${pkgname}-${pkgver}"
+	export CARGO_HOME="${srcdir}/cargo-home"
+	export RUSTUP_TOOLCHAIN=stable
 	cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 
 build() {
-	cd "$pkgname-$pkgver"
+	cd "${srcdir}/${pkgname}-${pkgver}"
+	export CARGO_HOME="${srcdir}/cargo-home"
 	export RUSTUP_TOOLCHAIN=stable
 	export CARGO_TARGET_DIR=target
+	# A package build may use a newer Rust than rust-toolchain.toml pins; the
+	# lints Cargo.toml denies must not fail it.
+	export RUSTFLAGS="${RUSTFLAGS:-} --cap-lints warn"
+	# makepkg strips, and splits cranky-debug when makepkg.conf asks for it;
+	# the release profile's own strip would leave that package empty.
+	export CARGO_PROFILE_RELEASE_STRIP=none
 	cargo build --frozen --release --all-features
 }
 
 check() {
-	cd "$pkgname-$pkgver"
-	cargo test --frozen
+	cd "${srcdir}/${pkgname}-${pkgver}"
+	export CARGO_HOME="${srcdir}/cargo-home"
+	export RUSTUP_TOOLCHAIN=stable
+	export CARGO_TARGET_DIR=target
+	export RUSTFLAGS="${RUSTFLAGS:-} --cap-lints warn"
+	# Unit tests only: the integration tests need dbus-daemon, a headless sway
+	# and grim, and tests/architecture.rs is a gate for the repository.
+	cargo test --frozen --workspace --lib --bins
 }
 
 package() {
-	cd "$pkgname-$pkgver"
+	cd "${srcdir}/${pkgname}-${pkgver}"
 	install -Dm755 "target/release/${pkgname}" "${pkgdir}/usr/bin/${pkgname}"
 	install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
 	install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
@@ -38,3 +58,4 @@ package() {
 	install -Dm644 "contrib/systemd/${pkgname}.service" "${pkgdir}/usr/lib/systemd/user/${pkgname}.service"
 	install -Dm644 "contrib/systemd/${pkgname}-uwsm.service" "${pkgdir}/usr/lib/systemd/user/${pkgname}-uwsm.service"
 }
+
