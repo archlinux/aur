@@ -2,14 +2,14 @@
 # Source of truth for the AUR package; CI copies this folder into the AUR repo on every release.
 
 pkgname=controlcenter
-pkgver=3.2.0
+pkgver=3.2.1
 pkgrel=1
 pkgdesc="ControlCenter: self-hosted control panel for Linux servers and KVM hosts"
 arch=('any')
 url="https://code.weexnes.dev/ControlCenter"
 license=('GPL3')
-# The daemon manages this server itself (VMs, services, storage) and joins the panel automatically.
-depends=('nodejs>=22.13' 'openssl' 'controlcenter-daemon>=2.2.0')
+depends=('nodejs>=22.13' 'openssl')
+optdepends=('controlcenter-daemon: manage this server itself (VMs, services, storage); joins the panel automatically')
 makedepends=('npm')
 provides=('controlcenter')
 conflicts=('controlcenter-git')

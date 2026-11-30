@@ -13,11 +13,9 @@ User=$user
 EOT
     systemctl daemon-reload
   fi
-  # The local daemon joins this panel by itself once both run.
-  systemctl enable --now controlcenter-daemon.service 2>/dev/null || true
   echo
   echo "Start with: sudo systemctl enable --now controlcenter"
-  echo "This server appears as a node automatically (controlcenter-daemon is enabled)."
+  echo "Optional: install controlcenter-daemon on this server too and it joins the panel automatically."
   echo "First run: open https://<host>:4382 and enter the setup token from"
   echo "  journalctl -u controlcenter   (or ~/.controlcenter/setup-token of the service user)"
 }
