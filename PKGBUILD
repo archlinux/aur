@@ -1,7 +1,7 @@
 # Maintainer: Keith Raghubar <aur.archlinux.org.buckskin000@passmail.net>
 
 pkgname=sysforge
-pkgver=4.0.0
+pkgver=4.0.1
 pkgrel=1
 pkgdesc="AUR helper that builds and tracks packages tuned to your CPU with PGO, BOLT and LTO"
 arch=('any')
@@ -48,7 +48,7 @@ backup=(
 validpgpkeys=('23774499080F9288FEFB49CE7AAE22E6E1B4B22C')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
         "$pkgname-$pkgver.tar.gz.asc::$url/releases/download/v$pkgver/sysforge-$pkgver.tar.gz.asc")
-sha256sums=('e9b748430796edfd4ed25f545d2415f4a00a97d88ad1ba9c24791efa1e1fbe69'
+sha256sums=('42dc0451a207e17d9d00721b03e1334344b6f7f4b4b890361886219f2a6fc74b'
             'SKIP')
 
 build() {

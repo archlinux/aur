@@ -1,6 +1,6 @@
 pkgbase = sysforge
 	pkgdesc = AUR helper that builds and tracks packages tuned to your CPU with PGO, BOLT and LTO
-	pkgver = 4.0.0
+	pkgver = 4.0.1
 	pkgrel = 1
 	url = https://github.com/KeithRaghubar/sysforge
 	install = sysforge.install
@@ -30,10 +30,10 @@ pkgbase = sysforge
 	backup = etc/sysforge/packages.toml
 	backup = etc/sysforge/kernel.toml
 	backup = etc/sysforge/toolchain.toml
-	source = sysforge-4.0.0.tar.gz::https://github.com/KeithRaghubar/sysforge/archive/v4.0.0.tar.gz
-	source = sysforge-4.0.0.tar.gz.asc::https://github.com/KeithRaghubar/sysforge/releases/download/v4.0.0/sysforge-4.0.0.tar.gz.asc
+	source = sysforge-4.0.1.tar.gz::https://github.com/KeithRaghubar/sysforge/archive/v4.0.1.tar.gz
+	source = sysforge-4.0.1.tar.gz.asc::https://github.com/KeithRaghubar/sysforge/releases/download/v4.0.1/sysforge-4.0.1.tar.gz.asc
 	validpgpkeys = 23774499080F9288FEFB49CE7AAE22E6E1B4B22C
-	sha256sums = e9b748430796edfd4ed25f545d2415f4a00a97d88ad1ba9c24791efa1e1fbe69
+	sha256sums = 42dc0451a207e17d9d00721b03e1334344b6f7f4b4b890361886219f2a6fc74b
 	sha256sums = SKIP
 
 pkgname = sysforge
