@@ -1,12 +1,12 @@
 # Maintainer: LIghtJUNction <lightjunction.me@gmail.com>
 # SPDX-License-Identifier: 0BSD
 pkgname=nvdriver-git
-pkgver=0.1.0.r46.gfa7a91e253
+pkgver=0.1.0.r47.gb0eaa70f7d
 pkgrel=1
 pkgdesc='Experimental Rust NVIDIA kernel modules for the Arch Linux kernel (development snapshot)'
 arch=('x86_64')
 url='https://github.com/LIghtJUNction/nvdriver'
-license=('LicenseRef-Unspecified' 'LicenseRef-NVIDIA-Driver-License-Agreement')
+license=('LicenseRef-Unspecified' 'LicenseRef-NVIDIA-Driver-License-Agreement' 'MIT')
 depends=('linux' 'nvidia-utils=620.73.04')
 makedepends=('git' 'linux-headers' 'python' 'rustup' 'kmod' 'zstd')
 provides=('nvdriver')
@@ -15,14 +15,17 @@ options=('!strip' '!debug')
 backup=('etc/mkinitcpio.conf.d/50-nvdriver.conf')
 _gsp_version=620.70.06
 _gsp_archive="nvdriver-gsp-$_gsp_version.tar.zst"
+_ada_boot_archive="nvdriver-ada-boot-$_gsp_version.tar.zst"
 source=("nvdriver::git+$url.git#branch=master"
         "https://github.com/LIghtJUNction/nvdriver-firmware/releases/download/v$_gsp_version/$_gsp_archive"
+        "https://github.com/LIghtJUNction/nvdriver-firmware/releases/download/v$_gsp_version-ada-boot/$_ada_boot_archive"
         'nvdriver.modprobe.conf'
         'nvdriver.service'
         '61-nvdriver.rules')
-noextract=("$_gsp_archive")
+noextract=("$_gsp_archive" "$_ada_boot_archive")
 sha256sums=('SKIP'
             'fb24dee2f0ecd9515df054975d7409660b123b7db202fdde6bf72d282506132f'
+            '70ae095a14ace35d04cc43b180065fe3631bad2712f07601055428b963e98abd'
             '0b977c72267bb79db11502a9e13c1dca0c14169ab9e9fa6a627594cff88175e9'
             '3dd604ebd212d4d51286bd7525bc6ca5082a84c3aa859ed26e43ed6da8b3ce73'
             '41db5512f66bcf645cb2a9db8a09579e3c77b89d325db92867661690e8f0f162')
@@ -60,9 +63,15 @@ package() {
     local firmware_dir="$pkgdir/usr/lib/firmware/updates/nvidia/$_gsp_version"
     install -d "$firmware_dir"
     bsdtar -xf "$srcdir/$_gsp_archive" -C "$firmware_dir" gsp_ga10x.bin gsp_tu10x.bin
+    bsdtar -xf "$srcdir/$_ada_boot_archive" -C "$firmware_dir" \
+        ./gsp_ad102_boot.bin ./gsp_ad102_boot.desc \
+        ./gsp_ad102_sec2_load.bin ./gsp_ad102_sec2_load.desc ./gsp_ad102_sec2_load.sig \
+        ./gsp_ad102_sec2_unload.bin ./gsp_ad102_sec2_unload.desc ./gsp_ad102_sec2_unload.sig
 
     install -Dm644 NOTICE.txt "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
     install -Dm644 supported-gpus.txt "$pkgdir/usr/share/licenses/$pkgname/supported-gpus.txt"
     bsdtar -xOf "$srcdir/$_gsp_archive" NVIDIA-FIRMWARE-LICENSE > "$pkgdir/usr/share/licenses/$pkgname/NVIDIA-FIRMWARE-LICENSE"
-    [[ -s "$pkgdir/usr/share/licenses/$pkgname/NVIDIA-FIRMWARE-LICENSE" ]]
+    [[ -s "$pkgdir/usr/share/licenses/$pkgname/NVIDIA-FIRMWARE-LICENSE" ]] || return 1
+    bsdtar -xOf "$srcdir/$_ada_boot_archive" ./NVIDIA-ADA-BOOT-LICENSE > "$pkgdir/usr/share/licenses/$pkgname/NVIDIA-ADA-BOOT-LICENSE"
+    [[ -s "$pkgdir/usr/share/licenses/$pkgname/NVIDIA-ADA-BOOT-LICENSE" ]]
 }
