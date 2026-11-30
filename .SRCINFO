@@ -30,7 +30,7 @@ pkgbase = figcraft-private-bin
 	conflicts = figcraft-bin
 	conflicts = figcraft-git
 	conflicts = ai.storyteller.figcraft
-	source = https://cdn.gh-proxy.org/https://github.com/storytold/figcraft/releases/download/v0.19.0/figcraft-0.19.0-linux-x86_64.pkg.tar.zst
+	source = https://ghfast.top/https://github.com/storytold/figcraft/releases/download/v0.19.0/figcraft-0.19.0-linux-x86_64.pkg.tar.zst
 	sha256sums = 4424c2862834e1904fa8ac8212e11d881a1d57d0b8551b14b4cd0cde8973e695
 
 pkgname = figcraft-private-bin
