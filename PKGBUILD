@@ -4,7 +4,7 @@
 # published copy (version and checksum filled in, plus .SRCINFO) into its `aur` artifact.
 
 pkgname=uqbit
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc="uQ's torrent app: a Qt Quick front-end for qBittorrent-nox that follows the uQ theme"
 arch=('x86_64' 'aarch64')
@@ -21,7 +21,7 @@ optdepends=('qt6-wayland: run natively on Wayland'
             'networkmanager: find the VPN for the kill switch (else by interface name)'
             'uq: Torrents page in uQ Settings, bar icon and quick settings tile')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('283a81887ec399ac8ddd6db0903dc61846484f441bb9ec49c0a88e568485d14f')
+sha256sums=('b9f78f87942b0081aef2447e40c58fcc55e72c253bca8dc9b51bb9f5f4535429')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
