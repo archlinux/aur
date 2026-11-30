@@ -2,7 +2,7 @@
 # Maintainer: bethropolis <bethropolis at gmail dot com>
 
 pkgname='podbox'
-pkgver=0.9.8
+pkgver=0.9.9
 pkgrel=1
 pkgdesc='Podman-native container environment manager'
 url='https://github.com/bethropolis/podbox'
@@ -14,7 +14,7 @@ depends=('podman')
 makedepends=('rustup')
 optdepends=('fish: default shell in prebuilt images' 'openssh: for SSH agent forwarding')
 source=("${pkgname}_${pkgver}.tar.gz::https://github.com/bethropolis/podbox/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('caa26c512806bf2e60486d4d15ac06599afa441e89c372742e6b0cebfdb4ad6a')
+sha256sums=('06ff16106f0be64145298469d306909b0eac519fdeb3dbb6fdb78a8217147ab3')
 prepare() {
   cd "$pkgname-$pkgver"
 
