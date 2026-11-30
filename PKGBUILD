@@ -2,14 +2,14 @@
 
 pkgname=anycable-go
 pkgdesc="AnyCable WebSocket Server written in Go"
-pkgver=1.6.21
+pkgver=1.6.22
 pkgrel=1
 arch=('i686' 'x86_64')
 url="http://anycable.io"
 license=('MIT')
 makedepends=('go' 'rsync')
 source=("https://github.com/anycable/anycable/archive/v${pkgver}.tar.gz")
-sha256sums=('af9cc9a79e758e4ee125bd6d74850fa747817da205c69fe0ecfe999fe06a336a')
+sha256sums=('6f3253a90a64b6cc1be1b7dd32a734d3f74f34be7060357a7314b9bc1b6e1190')
 
 # See https://wiki.archlinux.org/index.php/Go_package_guidelines
 prepare(){
