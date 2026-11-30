@@ -1,6 +1,6 @@
 pkgbase = figcraft-private-bin
 	pkgdesc = 自用维护：开源 clean-room 版 Figma 替代（界面设计），上游 storytold/figcraft
-	pkgver = 0.18.1
+	pkgver = 0.19.0
 	pkgrel = 4
 	url = https://getartcraft.com/apps/figcraft
 	arch = x86_64
@@ -25,12 +25,12 @@ pkgbase = figcraft-private-bin
 	optdepends = vulkan-driver: GPU rendering through Vulkan
 	optdepends = xdg-desktop-portal: native desktop integration and file dialogs
 	optdepends = cups: printing support
-	provides = figcraft=0.18.1
+	provides = figcraft=0.19.0
 	conflicts = figcraft
 	conflicts = figcraft-bin
 	conflicts = figcraft-git
 	conflicts = ai.storyteller.figcraft
-	source = https://cdn.gh-proxy.org/https://github.com/storytold/figcraft/releases/download/v0.18.1/figcraft-0.18.1-linux-x86_64.pkg.tar.zst
-	sha256sums = d2b37692cd25f883dac9eb363ae319dd9de350f8e4640e7c219348d0f8eca2cf
+	source = https://cdn.gh-proxy.org/https://github.com/storytold/figcraft/releases/download/v0.19.0/figcraft-0.19.0-linux-x86_64.pkg.tar.zst
+	sha256sums = 4424c2862834e1904fa8ac8212e11d881a1d57d0b8551b14b4cd0cde8973e695
 
 pkgname = figcraft-private-bin
