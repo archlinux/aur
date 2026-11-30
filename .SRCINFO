@@ -1,7 +1,7 @@
 pkgbase = python-pyhumps
 	pkgdesc = Convert strings (and dictionary keys) between snake case, camel case and pascal case
 	pkgver = 3.8.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/nficano/humps
 	arch = any
 	license = Unlicense

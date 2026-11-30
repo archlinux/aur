@@ -3,7 +3,7 @@
 pkgname=python-pyhumps
 _name=pyhumps
 pkgver=3.8.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Convert strings (and dictionary keys) between snake case, camel case and pascal case'
 arch=('any')
 url='https://github.com/nficano/humps'
