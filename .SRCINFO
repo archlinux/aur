@@ -1,6 +1,6 @@
 pkgbase = openmeters
 	pkgdesc = Fast and professional audio metering/visualization for Linux.
-	pkgver = 1.18.0
+	pkgver = 1.19.0
 	pkgrel = 1
 	url = https://github.com/httpsworldview/openmeters
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = openmeters
 	provides = openmeters
 	conflicts = openmeters
 	options = !lto
-	source = git+https://github.com/httpsworldview/openmeters.git#tag=v1.18.0
-	sha256sums = 90401d526de90f987e875751143e2d19cb768efd3e9c36baeafba75eee1926e4
+	source = git+https://github.com/httpsworldview/openmeters.git#tag=v1.19.0
+	sha256sums = 62a1cdf4d14c7fb98887dcca6df6dd1c435047cf841bf70d996be5414ac0cc07
 
 pkgname = openmeters
