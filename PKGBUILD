@@ -1,7 +1,7 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
-# Created with assistance from GLM 5.3 Flash.
+# Created with assistance from Hy4 flash Free.
 pkgname=opencadstudio
-pkgver=2026.47.0
+pkgver=2026.48.0
 pkgrel=1
 pkgdesc="A CAD application built with Rust — 2D/3D drawing, DWG/DXF support, and GPU-accelerated rendering"
 arch=('x86_64')
@@ -15,7 +15,7 @@ makedepends=(
 options=(!debug !lto)
 # The tag drops the trailing .0: pkgver 2026.44.0 -> tag v2026.44 -> extracts to OpenCADStudio-2026.44
 source=("$pkgname-$pkgver.tar.gz::https://github.com/HakanSeven12/OpenCADStudio/archive/refs/tags/v${pkgver%.*}.tar.gz")
-sha256sums=('c4f4c79ee62c1bd4e54271e7c55859fa650d9511f65103202796b4a50a384165')
+sha256sums=('054d0645e055e80fe679864bd5b1f9b26dd053771a82c2909dd8f4282951f4df')
 
 _pkgdir="OpenCADStudio-${pkgver%.*}"
 
