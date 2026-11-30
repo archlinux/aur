@@ -8,7 +8,7 @@
 # (the checksum is also in the SHA256SUMS file of the release).
 
 pkgname=hydra64-bin
-pkgver=1.0.1
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Chess databases, engine analysis, play against an engine and engine tournaments"
 arch=('x86_64')
@@ -22,7 +22,7 @@ conflicts=('hydra64')
 options=('!strip' '!debug')
 _appimage="Hydra64-v$pkgver-linux-x86_64.AppImage"
 source=("$_appimage::https://github.com/Antidote1911/Hydra64/releases/download/v$pkgver/$_appimage")
-sha256sums=('0e1e2d37046b9c67bbbe900cac0953fdc946178e6dca28c3ce287597622c7a37')
+sha256sums=('f070cfaba5b82ed765134970b5adf9a9721bda529e82a72bf3c7ea601756fc80')
 
 prepare() {
     chmod +x "$_appimage"
