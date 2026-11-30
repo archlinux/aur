@@ -15,7 +15,7 @@ options=('!strip' '!debug')
 backup=('etc/mkinitcpio.conf.d/50-nvdriver.conf')
 _gsp_version=620.70.06
 _gsp_archive="nvdriver-gsp-$_gsp_version.tar.zst"
-source=("nvdriver::git+$url.git"
+source=("nvdriver::git+$url.git#branch=master"
         "https://github.com/LIghtJUNction/nvdriver-firmware/releases/download/v$_gsp_version/$_gsp_archive"
         'nvdriver.modprobe.conf'
         'nvdriver.service'

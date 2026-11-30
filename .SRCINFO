@@ -25,7 +25,7 @@ pkgbase = nvdriver-git
 	options = !strip
 	options = !debug
 	backup = etc/mkinitcpio.conf.d/50-nvdriver.conf
-	source = nvdriver::git+https://github.com/LIghtJUNction/nvdriver.git
+	source = nvdriver::git+https://github.com/LIghtJUNction/nvdriver.git#branch=master
 	source = https://github.com/LIghtJUNction/nvdriver-firmware/releases/download/v620.70.06/nvdriver-gsp-620.70.06.tar.zst
 	source = nvdriver.modprobe.conf
 	source = nvdriver.service
