@@ -1,0 +1,14 @@
+[Unit]
+Description=kiipr clipboard history watcher
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/kiipr daemon --foreground
+ExecStop=/usr/bin/kiipr stop
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target
