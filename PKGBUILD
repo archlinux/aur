@@ -2,9 +2,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=PMCMRplus
-_pkgver=1.9.12
+_pkgver=1.9.13
 pkgname=r-${_pkgname,,}
-pkgver=1.9.12
+pkgver=1.9.13
 pkgrel=1
 pkgdesc='Calculate Pairwise Multiple Comparisons of Mean Rank Sums Extended'
 arch=('x86_64')
@@ -37,7 +37,7 @@ makedepends=(
   gcc-fortran
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('5ec1a1bce07802bb41907a0599b4b759e9afde2a24564e9d3b2bee93e7e595b1')
+sha256sums=('9825a69aa1b708a736bd19cca2c5fbaf4671f34249bfb18c9fed9c5882801df5')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"

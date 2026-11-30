@@ -1,6 +1,6 @@
 pkgbase = r-pmcmrplus
 	pkgdesc = Calculate Pairwise Multiple Comparisons of Mean Rank Sums Extended
-	pkgver = 1.9.12
+	pkgver = 1.9.13
 	pkgrel = 1
 	url = https://cran.r-project.org/package=PMCMRplus
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = r-pmcmrplus
 	optdepends = r-pwr
 	optdepends = r-rmarkdown
 	optdepends = r-xtable
-	source = https://cran.r-project.org/src/contrib/PMCMRplus_1.9.12.tar.gz
-	sha256sums = 5ec1a1bce07802bb41907a0599b4b759e9afde2a24564e9d3b2bee93e7e595b1
+	source = https://cran.r-project.org/src/contrib/PMCMRplus_1.9.13.tar.gz
+	sha256sums = 9825a69aa1b708a736bd19cca2c5fbaf4671f34249bfb18c9fed9c5882801df5
 
 pkgname = r-pmcmrplus
