@@ -11,7 +11,7 @@ pkgname=(python-ipalib
          freeipa-common
          freeipa-client-common
          freeipa-client)
-pkgver=4.13.5
+pkgver=4.13.6
 pkgrel=1
 pkgdesc='The Identity, Policy and Audit system'
 arch=('i686' 'x86_64')
@@ -44,7 +44,7 @@ source=("git+https://codeberg.org/freeipa/freeipa.git?signed#tag=release-${pkgve
         'git+https://github.com/freeipa/freeipa-webui.git'
         'nis-domainname.service'
         'ipaplatform.tar.gz')
-sha256sums=('e0145669c4af2bb98d3042be354c907f13276d00260031b4390880ea8ecbc520'
+sha256sums=('fe3c4e2b09f5020a169f71d3a462c1f0dfff9f8aba409603ea9ae703c57340fa'
             'SKIP'
             '74a394af693e3677146eff18a770a4271fba961b2af93b15b8ae26157af1760a'
             '7e20412c9347106485adee06b5fcee174c67eb5a30b6730452e300dfc44faa5e')
