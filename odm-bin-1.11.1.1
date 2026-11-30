@@ -48,8 +48,8 @@ The three canonical invocations:
 .B odm \-c 16 https://files.test.xyz/file.tar.gz
 .RE
 .PP
-2. Batch (no \fB\-sf\fR): 16 URLs, 1 connection per file, 16 files run in
-parallel.
+2. Batch (no \fB\-j\fR): \fB\-c\fR is split across all URLs, so every file is
+active with \fBfloor(\-c / N)\fR connections.
 .B RECOMMENDED:
 space-separated positional args (comma-safe).
 .PP
@@ -57,11 +57,11 @@ space-separated positional args (comma-safe).
 .B odm \-c 16 https://files.test.xyz/file1.tar.gz url2 url3 ...   # 16 urls
 .RE
 .PP
-3. Batch with \fB\-sf 4\fR: 16 connections split 4 per file \(-> 4 files run
-in parallel (the rest queue automatically as slots free).
+3. Batch with \fB\-j 4\fR: 16 connections split across 4 files at a time
+(\fB[4,4,4,4]\fR); the rest queue automatically as slots free.
 .PP
 .RS
-.B odm \-c 16 \-sf 4 https://files.test.xyz/file1.tar.gz url2 url3 ...
+.B odm \-c 16 \-j 4 https://files.test.xyz/file1.tar.gz url2 url3 ...
 .RE
 .PP
 For large batches (>10 URLs) prefer an input file:
@@ -70,20 +70,22 @@ For large batches (>10 URLs) prefer an input file:
 .B odm \-i file-list.txt        # one URL per line, '#' comments and blanks skipped
 .RE
 .SH "CONNECTION BALANCER"
-.I ( \-c , \-sf )
+.I ( \-c , \-j )
 .PP
 .B \-c
 is the
 .I total
-parallel-connection budget. What it controls depends on the mode:
+parallel-connection budget, split across the files that are active at once.
+.B \-j
+caps how many files that is:
 .TS
 allbox tab(@);
 cb cb cb cb
 l lw(2.5i) lw(3i).
-Mode@Condition@What \fB\-c\fR controls@per-file connections
-A@one URL (\fB\-sf\fR ignored)@whole budget \(-> the one file@\fBmin(\-c, \-\-max\-connections)\fR
-B@many URLs, no \fB\-sf\fR@how many files run in parallel@1 each
-C@many URLs + \fB\-sf N\fR@\fBfloor(\-c / N)\fR files run in parallel@N (remainder distributed to the first files)
+Case@Condition@Active files@per-file connections
+single@one URL@1@whole budget
+batch@many URLs, no \fB\-j\fR@all URLs@\fBfloor(\-c / N)\fR (remainder to the first files)
+batch@many URLs + \fB\-j M\fR@at most M@\fBfloor(\-c / M)\fR (the rest queue)
 .TE
 .PP
 .BR \-\-max\-connections
@@ -120,9 +122,9 @@ total parallel-connection budget
 ceiling; exceeding it just warns
 .RI ( default " 32" )
 .TP
-.BR \-\-split-file ", " \-sf " \fIN\fR"
-connections per file in batch mode
-.RI ( unset " = 1 per file" )
+.BR \-j ", " \-\-jobs " \fIN\fR"
+max files to run in parallel per batch
+.RI ( unset " = all URLs" )
 .SS "Inputs / output"
 .TP
 .BR \-o ", " \-\-output " \fINAME\fR"
@@ -280,7 +282,7 @@ Example:
 .nf
 connections        = 5
 max-connections    = 32
-split-file         =
+jobs               =
 dir                 = /home/user/Downloads
 max-redirect        = 5
 retry               = 3
@@ -526,11 +528,11 @@ Batch download a space-separated list, 5 files at a time (the default
 .B odm url1 url2 url3 url4 url5 url6
 .RE
 .PP
-Batch with explicit split: 8 connections split 4 per file \-> 2 files at a
-time, resuming any incomplete ones, dumping progress to logs only:
+Batch limited to two files at a time: 8 connections split 4 each, resuming
+any incomplete ones, dumping progress to logs only:
 .PP
 .RS
-.B odm \-c 8 \-sf 4 \-x \-q \-i list.txt
+.B odm \-c 8 \-j 2 \-x \-q \-i list.txt
 .RE
 .PP
 Throttle to 5 MiB/s aggregate and verify a sha256 after completion:

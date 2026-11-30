@@ -10,7 +10,7 @@
 # --- Balancer ----------------------------------------------------------
 connections        = 5          # total parallel-connection budget (-c)
 max-connections    = 32         # ceiling; exceeding warns, doesn't error
-split-file         =            # connections per file in batch mode (unset = 1 each)
+jobs               =            # max files in parallel per batch (unset = all URLs)
 
 # --- Inputs / output --------------------------------------------------------
 # dir                 = /home/user/Downloads   # destination directory (-d)

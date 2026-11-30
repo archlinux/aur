@@ -1,7 +1,7 @@
 # Maintainer: Fahry-a <farhannzarm@gmail.com>
 
 pkgname=odm-bin
-pkgver=1.11.0
+pkgver=1.11.1
 pkgrel=1
 pkgdesc="Oryn Download Manager — aria2c-inspired CLI download manager with Connection Balancer, parallel download acceleration, pacman/ILoveCandy progress bar, JSON-RPC + WebSocket daemon, and resume support"
 arch=('i686' 'x86_64' 'armv7h' 'aarch64')
@@ -40,22 +40,22 @@ source_aarch64=(
     "${pkgname}-${pkgver}.LICENSE"
 )
 
-sha256sums_i686=('b9610628e5801b32a69e50ae704c186ce2e989e21fa624848e95bf9a6b925ba0'
+sha256sums_i686=('f98d8257751396fcde84818c410959b258f6379f8289ee66bbbe8fea664d7e58'
                     'SKIP'
                     'SKIP'
                     'SKIP'
                     'SKIP')
-sha256sums_x86_64=('0424c6eadc31d79d7ee6333468cc0896f25e862b70aef34fd801ff148b8eeecf'
+sha256sums_x86_64=('ef1b73e3c626985efbf300596f7027bdae6b6a9c417bbb25427ae190f2ca2ba7'
                     'SKIP'
                     'SKIP'
                     'SKIP'
                     'SKIP')
-sha256sums_armv7h=('22bf52354832eb94e22817637f086ce3e5a17420bdfaaf1176cae2e904444189'
+sha256sums_armv7h=('5178b97d010ba7d90e4fe82e2c35288c6f20ca14a3d1c9498e7b876930d12ed8'
                     'SKIP'
                     'SKIP'
                     'SKIP'
                     'SKIP')
-sha256sums_aarch64=('fb6d1b9e3934a4f6b5df99064e16e030d7c83afd04698760bef006265e80d52a'
+sha256sums_aarch64=('08704b2c542ebd528b75e60fa4eb166392fca6ba601960c4a3ca927238e424b7'
                     'SKIP'
                     'SKIP'
                     'SKIP'
