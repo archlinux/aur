@@ -3,14 +3,14 @@
 pkgname=next-ai-draw-io-bin
 _pkgname=next-ai-draw-io
 _dist_name="Next AI Draw.io"
-pkgver=0.5.1
-_electronversion=39
-pkgrel=3
+pkgver=0.5.2
+_electronversion=45
+pkgrel=1
 pkgdesc="Next AI Powered Draw.io (Desktop version). Built for system-wide electron."
 arch=('x86_64' 'aarch64')
 url="https://github.com/DayuanJiang/next-ai-draw-io"
 license=('Apache-2.0')
-depends=("electron${_electronversion}" 'hicolor-icon-theme')
+depends=("electron${_electronversion}-bin" 'hicolor-icon-theme')
 provides=('next-ai-draw-io')
 conflicts=('next-ai-draw-io' 'next-ai-draw-io-bin-autoupdate')
 makedepends=('asar')
@@ -18,11 +18,12 @@ options=('!strip' '!emptydirs')
 
 source_x86_64=("${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb")
 source_aarch64=("${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_arm64.deb")
-source=("${_pkgname}.sh")
+source=("${_pkgname}.sh" "LICENSE-${pkgver}::https://raw.githubusercontent.com/DayuanJiang/next-ai-draw-io/v${pkgver}/LICENSE")
 
-sha256sums=('83c45b7af305f75c312c9cf75a08c7b997a2484ebcd31943f1f0ace20457adac')
-sha256sums_x86_64=('c7f7dc66a958938c6a2d7386b3483fe6490a0489cf23935daac7664840bf79f8')
-sha256sums_aarch64=('9a452ff5a4b0e451848d5d91cba793632e9250abede1cea74023c4fbdb94b435')
+sha256sums=('83c45b7af305f75c312c9cf75a08c7b997a2484ebcd31943f1f0ace20457adac'
+            'edcc537d7b303d03624347d5047c36772bcc1828e1ae0208096cc94cc58de95e')
+sha256sums_x86_64=('0e43b47cca19ad14bb10a275f61fe9a9fb156b6b90c6e7dddcd62abce879eda8')
+sha256sums_aarch64=('0e908a1df30c1adbbf54de5a5f3e085e9d5f953cd57046d905e68f56a2e863b6')
 
 prepare() {
     sed -i -e "
@@ -68,15 +69,19 @@ package() {
     # Use the patched app.asar
     install -Dm644 "${srcdir}/app.asar" "${_lib_dir}/app.asar"
 
-    # 原生模块及其依赖库（asar pack --unpack 产出的目录）
-    cp -a "${srcdir}/app.asar.unpacked" "${_lib_dir}/"
+    # 原生模块及其依赖库：0.5.2 起上游把 sharp 等 .node/.so 移到
+    # standalone/node_modules（随下面的 standalone 整体拷贝），app.asar 里已无
+    # 原生模块，因此 asar pack 不再产出 .unpacked 目录；旧版本仍可能存在。
+    if [ -d "${srcdir}/app.asar.unpacked" ]; then
+        cp -a "${srcdir}/app.asar.unpacked" "${_lib_dir}/"
+    fi
     
     # Copy other resources (standalone server, etc.)
     cp -r "${srcdir}/opt/${_dist_name}/resources/standalone" "${_lib_dir}/"
     cp -r "${srcdir}/opt/${_dist_name}/resources/icon.png" "${_lib_dir}/"
     
     # Install license
-    install -Dm644 "${srcdir}/opt/${_dist_name}/resources/standalone/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+    install -Dm644 "${srcdir}/LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
     
     # Install icons and desktop entry
     cp -r "${srcdir}/usr/share/"* "${pkgdir}/usr/share/"
