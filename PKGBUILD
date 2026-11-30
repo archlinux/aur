@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=artcraft-launcher
-pkgver=0.20.3
+pkgver=0.20.5
 pkgrel=1
 url="https://github.com/storytold/${pkgname#art}"
 pkgdesc='install and launch ArtCraft apps'
@@ -13,7 +13,7 @@ depends=(glibc # libc.so libm.so
 makedepends=(cargo)
 _archive="${pkgname#art}-$pkgver"
 source=("$url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('939c51347b501a860a3f934747efe0702134a313223594c50071cd739e97eeda')
+sha256sums=('84e3fdfa339e2cb8a7dc245e4df9b6bbc4aea02df0912e8b54c30d91f3f54c27')
 
 _srcenv() {
 	cd "$_archive"
