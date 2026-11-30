@@ -4,8 +4,8 @@
 _android_arch=aarch64
 
 pkgname=android-${_android_arch}-libpsl
-pkgver=0.21.5
-pkgrel=2
+pkgver=0.23.3
+pkgrel=1
 arch=('any')
 pkgdesc="Public Suffix List library (Android ${_android_arch})"
 url='https://github.com/rockdaboot/libpsl'
@@ -17,7 +17,7 @@ makedepends=('android-meson'
              "android-${_android_arch}-libxslt")
 options=(!strip !buildflags staticlibs !emptydirs)
 source=("https://github.com/rockdaboot/libpsl/releases/download/${pkgver}/libpsl-${pkgver}.tar.gz")
-md5sums=('870a798ee9860b6e77896548428dba7b')
+md5sums=('596df43f3c2a8f1d4a677b032ccbc820')
 
 build() {
     cd "${srcdir}/libpsl-${pkgver}"

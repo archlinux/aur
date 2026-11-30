@@ -1,7 +1,7 @@
 pkgbase = android-aarch64-libpsl
 	pkgdesc = Public Suffix List library (Android aarch64)
-	pkgver = 0.21.5
-	pkgrel = 2
+	pkgver = 0.23.3
+	pkgrel = 1
 	url = https://github.com/rockdaboot/libpsl
 	arch = any
 	groups = android-libpsl
@@ -14,7 +14,7 @@ pkgbase = android-aarch64-libpsl
 	options = !buildflags
 	options = staticlibs
 	options = !emptydirs
-	source = https://github.com/rockdaboot/libpsl/releases/download/0.21.5/libpsl-0.21.5.tar.gz
-	md5sums = 870a798ee9860b6e77896548428dba7b
+	source = https://github.com/rockdaboot/libpsl/releases/download/0.23.3/libpsl-0.23.3.tar.gz
+	md5sums = 596df43f3c2a8f1d4a677b032ccbc820
 
 pkgname = android-aarch64-libpsl
