@@ -1,6 +1,6 @@
 pkgbase = gz-cmake3
 	pkgdesc = A set of CMake modules that are used by the C++-based Gazebo projects.
-	pkgver = 3.6.0
+	pkgver = 3.7.0
 	pkgrel = 1
 	url = https://github.com/gazebosim/gz-cmake
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = gz-cmake3
 	makedepends = cmake
 	makedepends = doxygen
 	provides = gz-cmake=3
-	source = https://github.com/gazebosim/gz-cmake/archive/gz-cmake3_3.6.0.tar.gz
-	sha256sums = d713b5750b4768d45623917852bccecf30dbc6471df6a9d780eef06cb53b6283
+	source = https://github.com/gazebosim/gz-cmake/archive/gz-cmake3_3.7.0.tar.gz
+	sha256sums = 1a97a750e9260ae0b6224d762cae06f79bb0f2cbb0d5cc5f404acd52dafccf49
 
 pkgname = gz-cmake3
