@@ -1,0 +1,21 @@
+pkgbase = kiipr-bin
+	pkgdesc = Minimalist CLI clipboard manager designed for Linux
+	pkgver = 3.5.3
+	pkgrel = 1
+	url = https://github.com/dip-bash/kiipr
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	provides = kiipr
+	conflicts = kiipr
+	options = !strip
+	source = README-3.5.3.md::https://raw.githubusercontent.com/dip-bash/kiipr/3.5.3/README.md
+	source = LICENSE-3.5.3::https://raw.githubusercontent.com/dip-bash/kiipr/3.5.3/LICENSE
+	sha256sums = 0afa4e6d931aad8bf35f44e011a86d4ffb718d3574608518f0a35b177220411d
+	sha256sums = 6d4f723073018e8894fea332efd42edc3f3a252787ce1d35b51fc839cdea65b0
+	source_x86_64 = kiipr-x86_64-3.5.3::https://github.com/dip-bash/kiipr/releases/download/3.5.3/kiipr-linux-x86_64
+	sha256sums_x86_64 = 8a721a3dfca358904b85e1146b8becbcc1fb46bac029ac2633daf658d483ee6f
+	source_aarch64 = kiipr-aarch64-3.5.3::https://github.com/dip-bash/kiipr/releases/download/3.5.3/kiipr-linux-aarch64
+	sha256sums_aarch64 = 13671ffc98e7ee427a5e3de5cdb51afd6aea274261884e4f6d594e6ae482cc45
+
+pkgname = kiipr-bin
