@@ -1,6 +1,6 @@
 # Maintainer: Mare Devi <me@maredevi.moe>
 pkgname=astro-editor-bin
-pkgver=1.0.20
+pkgver=1.2.1
 pkgrel=1
 pkgdesc="A schema-aware markdown editor for Astro content collections"
 arch=('x86_64')
@@ -18,7 +18,7 @@ depends=(
 provides=('astro-editor')
 conflicts=('astro-editor')
 source=("${pkgname}-${pkgver}.deb::https://github.com/dannysmith/astro-editor/releases/download/v${pkgver}/Astro.Editor_${pkgver}_amd64.deb")
-sha256sums=('638d413f63843d4cb0a18a63b958b5ee53db061948457f4d795cbe30d9d99e08')
+sha256sums=('5e30c5295fc21a75b7c51fcec79a948313918ede7cd8df8cf26a3ad83c470f9a')
 
 package() {
   tar -xzf data.tar.gz -C "${pkgdir}"
