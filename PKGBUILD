@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=whycodes-bin
-pkgver=0.6.39
+pkgver=0.6.40
 pkgrel=1
 pkgdesc="A fast, provider-independent AI coding agent for the terminal that works with hosted APIs"
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/whycodes-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('e9e628117a3484249d1293466693bef0fb8791f39a85ef29ba13c1b12590140d')
+sha256sums_x86_64=('e993389a5c0bf63ccfe273702b2c42e465757281e212bc9e79bf5834ea168418')
 
 package() {
   install -Dm755 "whycodes" "${pkgdir}/usr/bin/whycodes"
