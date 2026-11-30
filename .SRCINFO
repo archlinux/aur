@@ -1,7 +1,7 @@
 pkgbase = ttf-xmind-hinted
 	pkgdesc = Xmind (Google Fonts), a humanist sans with a wght axis and Greek/Cyrillic, tuned with fonttune (optionally static / Nerd Fonts patched)
 	pkgver = 1.001
-	pkgrel = 3
+	pkgrel = 4
 	url = https://fonts.google.com/specimen/Xmind
 	arch = any
 	license = OFL-1.1
