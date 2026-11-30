@@ -1,6 +1,6 @@
 pkgbase = miracle-wm
 	pkgdesc = Wayland tiling window manager built on Mir
-	pkgver = 0.11.1
+	pkgver = 0.12.0
 	pkgrel = 1
 	url = https://github.com/miracle-wm-org/miracle-wm
 	arch = x86_64
@@ -28,7 +28,7 @@ pkgbase = miracle-wm
 	depends = wasmedge
 	depends = wayland
 	depends = yaml-cpp
-	source = git+https://github.com/miracle-wm-org/miracle-wm.git#tag=v0.11.1
-	sha256sums = 7a09cbf7c426c9e0b41ce29eef6775509ee8a926658c77fdc2e39dcc5fc67aa0
+	source = git+https://github.com/miracle-wm-org/miracle-wm.git#tag=v0.12.0
+	sha256sums = 73a645817a2b7877d9d80562c3a95117c57e3f3cf34dbfe0686823776f04a5c8
 
 pkgname = miracle-wm

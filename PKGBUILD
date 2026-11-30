@@ -3,7 +3,7 @@
 # Contributor: twa022 <twa022 at gmail dot com>
 
 pkgname=miracle-wm
-pkgver=0.11.1
+pkgver=0.12.0
 pkgrel=1
 pkgdesc="Wayland tiling window manager built on Mir"
 arch=(x86_64)
@@ -40,7 +40,7 @@ source=("git+https://github.com/miracle-wm-org/miracle-wm.git#tag=v${pkgver}"
         #0001-bugfix-only-install-libmirrenderer-dev-if-it-is-avai.patch
         #0002-task-remove-version-checks-in-order-to-assume-latest.patch
     )
-sha256sums=('7a09cbf7c426c9e0b41ce29eef6775509ee8a926658c77fdc2e39dcc5fc67aa0')
+sha256sums=('73a645817a2b7877d9d80562c3a95117c57e3f3cf34dbfe0686823776f04a5c8')
 
 prepare() {
   cd miracle-wm
