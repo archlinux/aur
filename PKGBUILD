@@ -13,7 +13,7 @@
 # on Arch. It does hard-require a download transport, hence curl in depends.
 
 pkgname=unsloth-desktop-bin
-pkgver=0.1.925.beta
+pkgver=0.1.926.beta
 pkgrel=1
 pkgdesc='Unsloth Desktop - train and run open models locally (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -52,9 +52,9 @@ options=('!strip')
 
 _tag="v${pkgver/.beta/-beta}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.deb"::"https://github.com/unslothai/unsloth/releases/download/${_tag}/Unsloth-Desktop-Ubuntu.deb")
-sha256sums_x86_64=('9f44c41eb917609626875027d47e41c0119e4711132a5816af1d4fd2c7e4db32')
+sha256sums_x86_64=('2957d61a0f3e73ea6bf42ecad2f9a2eea688dfe4c401a46de78528cedc36fb05')
 source_aarch64=("${pkgname}-${pkgver}-aarch64.deb"::"https://github.com/unslothai/unsloth/releases/download/${_tag}/Unsloth-Desktop-Ubuntu-ARM64.deb")
-sha256sums_aarch64=('892a91e0a499d64b84ee084cbe9ac5c0e01b0d10c903b3dcae2ef47e2346a7dd')
+sha256sums_aarch64=('8eff32f160bafc6210fbc15c2ce89e26f5f839b372ef46a176a0678602757563')
 
 package() {
 	bsdtar -xf data.tar.gz -C "$pkgdir"
