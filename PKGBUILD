@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=fast-anything-bin
-pkgver=0.9.0
+pkgver=0.9.1
 pkgrel=1
 pkgdesc="Don't rewrite it in Rust"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/fast-anything-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/fast-anything-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('34d870022b873c4e8dbb800ab8e89c0a054d1a1b8ed121167f7bf4c486f42fbb')
-sha256sums_aarch64=('0c6b101ed771132540f209f955229d297866155acd3c437bae27adc02d6f060a')
+sha256sums_x86_64=('a5a69a2176a7478133c95638e48ab28da3eae6b8b2fd97aa28b0e0a1945f063b')
+sha256sums_aarch64=('5607ef7c61e352a986da0f163bc860f07b537c2a6e6c87136b62a88209b4f592')
 
 package() {
   local _dir
