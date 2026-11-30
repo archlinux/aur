@@ -2,7 +2,7 @@
 
 _gpuarch=gfx120X-all
 pkgname="rocm-nightly-${_gpuarch,,}-bin"
-pkgver=10.3.0a20261115
+pkgver=10.3.0a20261130
 pkgrel=1
 pkgdesc="AMD ROCm Nightly Release (RDNA4) - Monolithic Install"
 arch=('x86_64')
@@ -35,7 +35,7 @@ provides=("${_rocm_packages[@]}" opencl-driver "rocm=${pkgver}")
 conflicts=("${_rocm_packages[@]}" "rocm")
 options=('!strip' '!debug')
 source=("${url}/core/tarball/therock-dist-linux-${_gpuarch}-${pkgver}.tar.gz")
-sha256sums=('ced04709c8e1c20c6780de8f794d36ece0aaa13628c24e869939327a7836bdf7')
+sha256sums=('d1ef7e2ef10427d85eab8ed8939facf6621dccc55876db5b163be0ffa796a0ae')
 
 noextract=("${source[@]##*/}")
 
