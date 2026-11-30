@@ -1,7 +1,7 @@
 # Maintainer: Anas Elgarhy <anas.elgarhy.dev@gmail.com>
 pkgname=gitpane-bin
 _pkgname=gitpane
-pkgver=0.18.13
+pkgver=0.20.3
 pkgrel=1
 pkgdesc='Multi-repo Git workspace dashboard for the terminal'
 arch=(
@@ -27,8 +27,8 @@ source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/affromero/$_pkgnam
 source_x86_64=("$_pkgname-$pkgver-bin.tar.gz::$url/releases/download/v$pkgver/$_pkgname-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-bin.tar.gz::$url/releases/download/v$pkgver/$_pkgname-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('5953e81de31e9fbf77306d93feac10000c25889ec5a35c1e954d0d6efc3fd794')
-sha256sums_x86_64=('3fb504d31ceef5e69aef82574af1fd198730f30c7e0ceb41ee5f455e77331875')
-sha256sums_aarch64=('4c660560c6f8ba577ad19e265d6b546b181b3c6514a05e66d7e3d59a4888c2e9')
+sha256sums_x86_64=('8613d370c46822a8d687bfdcd2976088ba9d6bdbcbc8c03bad3f86e394e429e8')
+sha256sums_aarch64=('c1e5e42268643181518d0d530a4029a9b3d410c67a657078d7d466ddf49a082b')
 
 package() {
     install -Dm0755 gitpane "$pkgdir/usr/bin/gitpane"

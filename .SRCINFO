@@ -1,6 +1,6 @@
 pkgbase = gitpane-bin
 	pkgdesc = Multi-repo Git workspace dashboard for the terminal
-	pkgver = 0.18.13
+	pkgver = 0.20.3
 	pkgrel = 1
 	url = https://github.com/affromero/gitpane
 	arch = x86_64
@@ -14,11 +14,11 @@ pkgbase = gitpane-bin
 	conflicts = gitpane-git
 	options = !debug
 	options = !strip
-	source = LICENSE-0.18.13::https://raw.githubusercontent.com/affromero/gitpane/refs/tags/v0.18.13/LICENSE
+	source = LICENSE-0.20.3::https://raw.githubusercontent.com/affromero/gitpane/refs/tags/v0.20.3/LICENSE
 	sha256sums = 5953e81de31e9fbf77306d93feac10000c25889ec5a35c1e954d0d6efc3fd794
-	source_x86_64 = gitpane-0.18.13-bin.tar.gz::https://github.com/affromero/gitpane/releases/download/v0.18.13/gitpane-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 3fb504d31ceef5e69aef82574af1fd198730f30c7e0ceb41ee5f455e77331875
-	source_aarch64 = gitpane-0.18.13-bin.tar.gz::https://github.com/affromero/gitpane/releases/download/v0.18.13/gitpane-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 4c660560c6f8ba577ad19e265d6b546b181b3c6514a05e66d7e3d59a4888c2e9
+	source_x86_64 = gitpane-0.20.3-bin.tar.gz::https://github.com/affromero/gitpane/releases/download/v0.20.3/gitpane-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 8613d370c46822a8d687bfdcd2976088ba9d6bdbcbc8c03bad3f86e394e429e8
+	source_aarch64 = gitpane-0.20.3-bin.tar.gz::https://github.com/affromero/gitpane/releases/download/v0.20.3/gitpane-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = c1e5e42268643181518d0d530a4029a9b3d410c67a657078d7d466ddf49a082b
 
 pkgname = gitpane-bin
