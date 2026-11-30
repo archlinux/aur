@@ -3,8 +3,8 @@
 
 _name=lancedb
 pkgname=python-$_name
-pkgver=0.41.0
-pkgrel=2
+pkgver=0.42.0
+pkgrel=1
 pkgdesc='Serverless, low-latency vector database for AI applications'
 arch=('x86_64' 'aarch64')
 _repo='https://github.com/lancedb/lancedb'
@@ -75,7 +75,7 @@ optdepends=('python-pylance: pylance'
             'python-adlfs: azure')
 options=('!debug' '!lto')
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('5e2820bedee7556af2a1194488784a517622cb7c4ead366704e95ea874739358')
+sha256sums=('61815b0a7262caa6094f42043d64d0657a35a3ef453b595f5083ba8c854e139a')
 
 prepare() {
   cd "$_name-$pkgver"
