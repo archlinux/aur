@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=lightcraft
-pkgver=0.21.1
+pkgver=0.22.0
 pkgrel=1
 url="https://getartcraft.com/apps/$pkgname"
 _url="https://github.com/storytold/$pkgname"
@@ -14,7 +14,7 @@ depends=(glibc # libc.so libm.so
 makedepends=(cargo)
 _archive="$pkgname-$pkgver"
 source=("$_url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('d635ea3de98b299686511b5663f6bd978353e0f491dcdbfe4b6f34267366e5e1')
+sha256sums=('4ae4a80baf282625d076e82cc72b279f1ea78073e030ee9f497dd95f89144c06')
 
 _srcenv() {
 	cd "$_archive"

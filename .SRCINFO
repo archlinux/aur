@@ -1,6 +1,6 @@
 pkgbase = lightcraft
 	pkgdesc = vibe coded clean-room reimplementation of Adobe Lightroom
-	pkgver = 0.21.1
+	pkgver = 0.22.0
 	pkgrel = 1
 	url = https://getartcraft.com/apps/lightcraft
 	arch = x86_64
@@ -10,8 +10,8 @@ pkgbase = lightcraft
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = libgcc
-	source = https://github.com/storytold/lightcraft/archive/refs/tags/v0.21.1/lightcraft-0.21.1.tar.gz
-	sha256sums = d635ea3de98b299686511b5663f6bd978353e0f491dcdbfe4b6f34267366e5e1
+	source = https://github.com/storytold/lightcraft/archive/refs/tags/v0.22.0/lightcraft-0.22.0.tar.gz
+	sha256sums = 4ae4a80baf282625d076e82cc72b279f1ea78073e030ee9f497dd95f89144c06
 
 pkgname = lightcraft
 	depends = glibc
