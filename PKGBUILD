@@ -1,6 +1,6 @@
 # Maintainer: John Regan <john@jrjrtech.com>
 pkgname=fluux-messenger
-pkgver=0.18.3
+pkgver=0.19.0
 pkgrel=1
 pkgdesc="A fast, modern, cross-platform XMPP client for communities and organizations."
 arch=('x86_64' 'aarch64')
@@ -83,5 +83,5 @@ package() {
 }
 
 sha512sums=(
-'59b8439bcc2c4f1ee481d60221fd081eac95893705a82020f60e6b72dd9fb345851e112dba73751741e0973c0f27ad5483a7e35afdc42772c51b9ff9da9400da'
+'ca84fcc086ff5ff91c9ed11e56cc06e0884dbe15fafbb0ffa4dbcd286d48885fc43f62c9ab4501ec56f7825569a9ffc065865084c34a335759e94f9fc8b69bfb'
 )
