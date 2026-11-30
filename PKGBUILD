@@ -17,6 +17,7 @@ depends=(
 makedepends=(
   boost
   doxygen
+  git
 )
 #source=("https://shibboleth.net/downloads/c++-opensaml/$pkgver/$pkgname-$pkgver.tar.gz"
 #        "https://shibboleth.net/downloads/c++-opensaml/$pkgver/$pkgname-$pkgver.tar.gz.asc")

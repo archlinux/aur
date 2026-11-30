@@ -7,6 +7,7 @@ pkgbase = xmltooling
 	license = Apache
 	makedepends = boost
 	makedepends = doxygen
+	makedepends = git
 	depends = curl
 	depends = gcc-libs
 	depends = log4shib
