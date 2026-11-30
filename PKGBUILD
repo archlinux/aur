@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=CCPlotR
-_pkgver=1.10.0
+_pkgver=1.12.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -39,8 +39,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('ab48914aae7e41ed79fafe93a5ae9e0c')
-b2sums=('24936e0d768820e1cefafaf72b351ca291c854c647f9ee15a8e0988ae9cc87c17e184a6e6c51bef701c645c3302e8a1f4f5399cb931bb842bac4c4db9f15a9e9')
+md5sums=('2d16df8f8cb3d74ad7b447b00a097b30')
+b2sums=('cd2df3e7ab7276f349651db27324abae15f33fe137727990f6fea56e2dc40323782f3595198c84c25c61bed122969c1a6c18649ec92ccc0113a7d9b9b2d84ca8')
 
 build() {
   mkdir build
