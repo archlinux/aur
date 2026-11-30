@@ -3,15 +3,15 @@
 
 
 pkgname=eddie-ui-git
-pkgver=2.27.2
+pkgver=2.27.3
 pkgrel=1
 pkgdesc='Eddie - VPN tunnel - UI'
 arch=('x86_64' 'aarch64')
 url=https://eddie.website
 license=('GPL-3.0-or-later')
-depends=(mono curl openvpn sudo polkit libnotify libayatana-appindicator)
+depends=(mono curl openvpn sudo polkit libnotify libayatana-appindicator libayatana-indicator)
 optdepends=('stunnel: VPN over SSL' 'openssh: VPN over SSH')
-makedepends=(git cmake patchelf 'dotnet-runtime>=10' 'dotnet-sdk>=10' mono-msbuild mono desktop-file-utils)
+makedepends=(git cmake 'dotnet-runtime>=10' 'dotnet-sdk>=10' mono-msbuild mono desktop-file-utils)
 provides=('eddie-ui')
 conflicts=('airvpn' 'airvpn-beta-bin' 'airvpn-git' 'eddie-ui')
 install=eddie-ui.install
@@ -62,10 +62,11 @@ build() {
           src/Lib.UI/src/iapp.cpp \
           -std=c++17 \
           -o src/App.UI.Linux/bin/eddie-ui \
-          $(pkg-config --cflags --libs gtk+-3.0 ayatana-appindicator3-0.1 webkit2gtk-4.1)
+          -Wl,--as-needed \
+          $(pkg-config --cflags --libs gtk+-3.0 ayatana-appindicator3-0.1 webkit2gtk-4.1) \
+          -Wl,--enable-new-dtags,-rpath,'$ORIGIN'
 
         strip -S --strip-unneeded src/App.UI.Linux/bin/eddie-ui
-        patchelf --set-rpath '$ORIGIN' src/App.UI.Linux/bin/eddie-ui
         chmod a+x src/App.UI.Linux/bin/eddie-ui
     elif [ "$LINE" = "l" ]; then
 
@@ -110,8 +111,23 @@ build() {
         sed -i 's/\$mono_libdir\///g' src/App.Forms.Linux/bin/x64/Release/mkbundle.config
 
         cd src/App.Forms.Linux/bin/x64/Release/
-        mkbundle App.Forms.Linux.exe -o eddie-ui --cross ${MKBUNDLECROSSTARGET} --i18n all --config mkbundle.config --library ../../../../../repository/linux_portable/mkbundle/${ARCH}/libMonoPosixHelper.so --library ../../../../../repository/linux_portable/mkbundle/${ARCH}/libgdiplus.so.0 --library /usr/lib/libmono-native.so
-        cd ../../../../..        
+
+        # aarch64: kernels with 16 KB or 64 KB pages refuse the 4 KB aligned offset of the first embedded file;
+        # bundle with a copy of the target whose runtime is padded so that the first file is at 64 KB, then check it.
+        MKBUNDLETARGET=(--cross "${MKBUNDLECROSSTARGET}")
+        if [ $ARCH = "aarch64" ]; then
+            rm -rf "${srcdir}/mkbundle-sdk"
+            bash ../../../../../repository/linux_portable/mkbundle/mkbundle-align.sh sdk "${HOME}/.mono/targets/${MKBUNDLECROSSTARGET}" "${srcdir}/mkbundle-sdk"
+            MKBUNDLETARGET=(--sdk "${srcdir}/mkbundle-sdk")
+        fi
+
+        mkbundle App.Forms.Linux.exe -o eddie-ui "${MKBUNDLETARGET[@]}" --i18n all --config mkbundle.config --library ../../../../../repository/linux_portable/mkbundle/${ARCH}/libMonoPosixHelper.so --library ../../../../../repository/linux_portable/mkbundle/${ARCH}/libgdiplus.so.0 --library /usr/lib/libmono-native.so
+
+        if [ $ARCH = "aarch64" ]; then
+            bash ../../../../../repository/linux_portable/mkbundle/mkbundle-align.sh check eddie-ui
+            rm -rf "${srcdir}/mkbundle-sdk"
+        fi
+        cd ../../../../..
     fi    
   fi
 
