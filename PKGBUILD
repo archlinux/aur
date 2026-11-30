@@ -2,12 +2,12 @@
 
 pkgname=owlnc-git
 _pkgname=owlnc
-pkgver=0.1.3.r1.g7f0bfa0
+pkgver=0.1.4.r0.g7b32c41
 pkgrel=1
 pkgdesc='Wayland notification daemon: toasts, searchable history, a notification window, rules, chimes and an MCP server (git main)'
 arch=(x86_64 aarch64)
 url='https://somegit.dev/Owlibou/owlnc'
-license=(GPL-3.0-or-later MIT)
+license=(GPL-3.0-or-later MIT Apache-2.0 LGPL-2.1-or-later)
 depends=(gcc-libs glibc libxkbcommon sqlite)
 # owlnc and owlkit declare rust-version 1.100, newer than Arch's rust; build
 # with rustup's stable toolchain.
@@ -54,6 +54,10 @@ package() {
   install -Dm644 contrib/owlnc.service "$pkgdir/usr/lib/systemd/user/owlnc.service"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 LICENSES/Apex-MIT.txt "$pkgdir/usr/share/licenses/$pkgname/Apex-MIT.txt"
+  # owlkit's built-in themes, compiled in (THEMES.md says which is which).
+  for f in Apache-2.0-TokyoNight.txt LGPL-2.1-or-later-Adwaita.txt THEMES.md; do
+    install -Dm644 "LICENSES/$f" "$pkgdir/usr/share/licenses/$pkgname/$f"
+  done
   install -Dm644 README.md "$pkgdir/usr/share/doc/$_pkgname/README.md"
   install -Dm644 docs/DESIGN.md "$pkgdir/usr/share/doc/$_pkgname/DESIGN.md"
 }
