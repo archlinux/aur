@@ -1,0 +1,11 @@
+pkgbase = miyu-agent
+	pkgdesc = Miyu, an AI assistant that runs on your own computer: the core with the terminal interface
+	pkgver = 2026.11.0rc6
+	pkgrel = 1
+	url = https://github.com/miyu-agent/miyu
+	arch = any
+	license = AGPL-3.0-or-later
+	depends = miyu-core=2026.11.0rc6
+	depends = miyu-tui=2026.11.0rc6
+
+pkgname = miyu-agent
