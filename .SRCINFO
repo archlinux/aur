@@ -1,6 +1,6 @@
 pkgbase = wolf-lang
 	pkgdesc = The wolf systems language: the wolfgang compiler, its runtime and the C importer
-	pkgver = 0.2.41
+	pkgver = 0.2.42
 	pkgrel = 1
 	url = https://github.com/wolffe-lang/wolf-lang
 	install = wolf-lang.install
@@ -21,8 +21,8 @@ pkgbase = wolf-lang
 	conflicts = wolf-lang-bin
 	conflicts = wolf
 	options = !debug
-	source = git+https://github.com/wolffe-lang/wolf-lang.git#tag=v0.2.41
-	source = wolf-std::git+https://github.com/wolffe-lang/wolf-std.git#commit=32a1cd062e215f80c97572f984e5bec2c927e6d8
+	source = git+https://github.com/wolffe-lang/wolf-lang.git#tag=v0.2.42
+	source = wolf-std::git+https://github.com/wolffe-lang/wolf-std.git#commit=d58f9e1ce3af39b65a1502db21c7e6656b9f2b64
 	sha256sums = SKIP
 	sha256sums = SKIP
 
