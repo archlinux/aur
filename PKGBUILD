@@ -1,21 +1,21 @@
 # Maintainer: faetalize
 
 pkgname=waytator
-pkgver=1.6.0
+pkgver=1.7.0
 pkgrel=1
-pkgdesc='Screenshot and screen recording tool with an image and video editor'
+pkgdesc='Fast screen capture and editing'
 arch=('x86_64')
 url='https://github.com/faetalize/waytator'
 license=('GPL-3.0-or-later')
 depends=('gtk4' 'libadwaita' 'gtk4-layer-shell' 'wayland' 'wl-clipboard'
-         'ffmpeg' 'libpipewire' 'rubberband' 'mesa' 'libglvnd')
+         'ffmpeg' 'libva' 'libpipewire' 'rubberband' 'mesa' 'libglvnd')
 optdepends=('tesseract: OCR support'
             'xdg-desktop-portal: screen recording, and screenshots on compositors without wlr-screencopy'
             'gifski: better looking GIF export')
 makedepends=('meson' 'ninja' 'pkgconf' 'wayland-protocols' 'libdrm')
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/faetalize/waytator/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('187b86dcf818239af99a5d2c5d493d54abebc5ba4b28f18f6a22eccc65ee1774')
+sha256sums=('4d49cd1ac28a49b2c75edefae079ddf5769d44959d79b6d8f0b4186e56106bd7')
 
 build() {
   local meson_options=(
