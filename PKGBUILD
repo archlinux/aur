@@ -1,6 +1,6 @@
 # Maintainer: Juliette Cordor
 pkgname=kiri
-pkgver=0.2.2
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='A small, fast container runtime for macOS, Windows and Linux with free Ngrok alternative'
 arch=('x86_64' 'aarch64')
@@ -32,9 +32,7 @@ optdepends=(
 source=(
 	"$pkgname-$pkgver.tar.gz::https://github.com/libracoder/kiri/archive/refs/tags/v$pkgver.tar.gz"
 )
-sha512sums=(
-	'a140491540e4985cb2fa887f975266f56274498aaa563c7c733b8a50b335cdeb5de029a386088ae1f28f9d9891d1e5917ccf7c7142c7bf20764eb22e21532e43'
-)
+sha512sums=('491f58a965a185eb0c123c18f426e66ab824edb206b4b95928c7f7e4498020a080bff00f2da5559af24352eabfb74f3c47807cad66a3c0f8fa9a1ceccf9fd813')
 
 prepare() {
   cd "$srcdir/$pkgname-$pkgver"
