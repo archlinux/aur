@@ -1,7 +1,7 @@
 # Maintainer: Microck <contact@micr.dev>
 
 pkgname=kagi-cli
-pkgver=0.24.1
+pkgver=0.24.2
 pkgrel=1
 pkgdesc="Agent-native CLI for Kagi subscribers with JSON-first search output"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('gcc-libs')
 makedepends=('cargo' 'git')
 provides=('kagi')
 conflicts=('kagi')
-source=("$pkgname-$pkgver::git+$url.git#commit=4b85de5d4bb42e51cab77a6812737e0dcac53daa")
+source=("$pkgname-$pkgver::git+$url.git#commit=ffe0f477771d906386db82c57c02a67ad25e9f4d")
 sha256sums=('SKIP')
 
 _set_arch_lto_compatible_cflags() {
