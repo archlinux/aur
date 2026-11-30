@@ -1,3 +1,12 @@
+2026-12-01 GregTheMadMonk <yagreg7@gmail.com>
+    * Fixed the visual bell animation showing artifacts
+    * Fixed running with GLES2 renderer
+    * Fixed black cursor on MacOS and possibly some Linux drivers
+    * Fixed manpages generation
+    * Add some antiflicked to the smooth cursor
+    * Minor refactoring
+    * Pull in Sixel and iTerm2 graphics protocols from
+      https://github.com/ayosec/alacritty (enabled by default, but optional)
 2025-08-30 GregTheMadMonk <yagreg7@gmail.com>
     * Rework cursor rendering: better rendering over text and transition to
       hidden cursor now work

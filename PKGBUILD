@@ -1,7 +1,7 @@
 # Credit: PKGBUILD from https://aur.archlinux.org/packages/alacritty-git
 pkgname='alacritty-smooth-cursor-git'
 _pkgname="alacritty"
-pkgver=0.17.0.2464.gaf2923b5
+pkgver=0.18.0.2608.gc1740dce
 pkgrel=1
 epoch=1
 arch=('x86_64' 'i686' 'aarch64')
@@ -13,7 +13,10 @@ makedepends=('rust' 'cargo' 'cmake' 'fontconfig' 'ncurses' 'desktop-file-utils' 
 checkdepends=('ttf-dejavu') # for monospace fontconfig test
 provides=('alacritty')
 conflicts=('alacritty')
-source=("$_pkgname::git+https://github.com/gregthemadmonk/alacritty.git#branch=all-patches")
+
+_fragment="${ALACRITTY_FRAGMENT:-#branch=all-and-graphics}"
+
+source=("$_pkgname::git+https://github.com/gregthemadmonk/alacritty.git${_fragment}")
 sha256sums=('SKIP')
 install=smooth-cursor.install
 

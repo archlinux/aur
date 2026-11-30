@@ -1,6 +1,6 @@
 pkgbase = alacritty-smooth-cursor-git
 	pkgdesc = A cross-platform, GPU-accelerated terminal emulator with a smooth cursor motion patch
-	pkgver = 0.17.0.2464.gaf2923b5
+	pkgver = 0.18.0.2608.gc1740dce
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/GregTheMadMonk/alacritty-smooth-cursor
@@ -29,7 +29,7 @@ pkgbase = alacritty-smooth-cursor-git
 	depends = libxrandr
 	provides = alacritty
 	conflicts = alacritty
-	source = alacritty::git+https://github.com/gregthemadmonk/alacritty.git#branch=all-patches
+	source = alacritty::git+https://github.com/gregthemadmonk/alacritty.git#branch=all-and-graphics
 	sha256sums = SKIP
 
 pkgname = alacritty-smooth-cursor-git
