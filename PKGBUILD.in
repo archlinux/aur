@@ -30,13 +30,14 @@ prepare() {
 }
 
 build() {
-  pushd "${pkgname}-${pkgver}/ui"
+  cd "${pkgname}-${pkgver}"
+  pushd ui
   pnpm install --frozen-lockfile
   pnpm build
   rm -f ../internal/service/frontend/assets/*
   cp dist/* ../internal/service/frontend/assets/
-
   popd
+
   export CGO_CPPFLAGS="${CPPFLAGS}"
   export CGO_CFLAGS="${CFLAGS}"
   export CGO_CXXFLAGS="${CXXFLAGS}"
