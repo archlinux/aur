@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=HiCool
-_pkgver=1.12.0
+_pkgver=1.13.2
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -10,7 +10,6 @@ arch=(any)
 url="https://bioconductor.org/packages/$_pkgname"
 license=('MIT')
 depends=(
-  r-basilisk
   r-basilisk.utils
   r-biocio
   r-dplyr
@@ -19,12 +18,10 @@ depends=(
   r-interactionset
   r-iranges
   r-plotly
-  r-reticulate
   r-rmarkdown
   r-rmdformats
   r-s4vectors
   r-sessioninfo
-  r-stringr
   r-vroom
 )
 optdepends=(
@@ -37,8 +34,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('acae95914b54bbca1c4fb652eba3e29d')
-b2sums=('ab01ef988f42b58bdbcebbe73ba0d237191229820ebe7912096faa96071c3ea0b212d76cb53fd95aa9d2f3427b761214e570a24b9767668a8fbb76ed0da47d33')
+md5sums=('1e0b745652a9d847b6c9cd63dbfb4a43')
+b2sums=('113d9654e9939d03721e8b6c7ad7ded359ebd95215835f9eab2c3688b4376615259f8d4221d9d13f4e78fecd7c3b85135545f7b283261c06306b1e43ce46ab39')
 
 build() {
   mkdir build
