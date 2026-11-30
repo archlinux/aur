@@ -1,6 +1,6 @@
 # Maintainer: Leonid Lednev <leonidledn at gmail dot com>
 pkgname=nuclei-git
-pkgver=3.11.1.r7173.b2ea1489fd
+pkgver=3.11.1.r7413.c108156200
 pkgrel=1
 pkgdesc="Fast and customizable vulnerability scanner"
 arch=('x86_64' 'aarch64' 'i686' 'armv7h')
@@ -11,7 +11,7 @@ depends=(
 )
 makedepends=(
   'git'
-  'go>=1.27.3'
+  'go>=1.27.4'
 )
 provides=("nuclei=$pkgver")
 conflicts=("nuclei"{,-debug})
