@@ -1,0 +1,39 @@
+# Unsloth Studio — user-level service shipped by
+# unsloth-studio-rocm-gfx90a-updater.
+#
+# This unit is intentionally portable: it uses systemd %h specifiers and holds
+# no machine-specific paths or resource limits. Local/custom tuning belongs in
+# a user drop-in, e.g. ~/.config/systemd/user/unsloth-studio.service.d/override.conf
+#
+#   systemctl --user daemon-reload && systemctl --user enable --now unsloth-studio
+#   journalctl --user -u unsloth-studio -f
+#
+# The updater (unsloth-updater.service/timer) no longer asks the upstream
+# installer to generate this unit. Studio's own update checks are left enabled
+# below (UNSLOTH_DISABLE_UPDATE_CHECK=0); this package's timer remains optional.
+# On a successful upgrade the updater restarts this service automatically.
+
+[Unit]
+Description=Unsloth Studio (local LLM web UI + OpenAI-compatible API)
+Documentation=https://docs.unsloth.ai/
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/.unsloth/studio
+ExecStart=%h/.unsloth/studio/unsloth_studio/bin/unsloth studio --port 8888 --host 127.0.0.1
+
+# Keep Studio's built-in update checks/auto-update enabled; version upgrades
+# are handled by Studio itself (this package's timer remains optional).
+Environment=UNSLOTH_DISABLE_UPDATE_CHECK=0
+
+Restart=on-failure
+RestartSec=10
+# Give Studio enough time to stop its child inference servers on shutdown.
+TimeoutStopSec=120
+
+SyslogIdentifier=unsloth-studio
+
+[Install]
+WantedBy=default.target

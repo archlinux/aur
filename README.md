@@ -9,6 +9,8 @@
 
 > **llama.cpp / whisper.cpp / audio.cpp 不在本包更新范围内。**实测它们的 release tarball 与 Studio 在 `~/.unsloth` 的落盘布局不一致（llama.cpp 是 `build/bin/` 叠加层 + 顶层软链 + 安装记录 json；whisper.cpp 的 `libggml.so.*` 与配套 llama.cpp 构建硬链接成对），整包替换会破坏可运行状态。这三个组件交给 Studio 自身的安装器管理。
 
+`unsloth-studio.service` 由本包提供（`/usr/lib/systemd/user/unsloth-studio.service`），其中 `UNSLOTH_DISABLE_UPDATE_CHECK=0`，**保留 Studio 自带的更新检查/自动更新**。本包的 timer 为可选组件（需手动 `enable`），仅用于定时检查 PyTorch ROCm 栈并钉装/验证 gfx90a 版本；Studio 自身更新检查开启时，升级由 Studio 自行负责。
+
 ## 安装后启用（用户级 timer，不自动开机启动）
 
 ```bash
@@ -45,6 +47,7 @@ systemctl --user enable --now unsloth-updater.timer   # 每天约 05:00 + 随机
 - `/usr/lib/unsloth-updater/unsloth-updater.sh` — 主脚本
 - `/usr/lib/unsloth-updater/amd_pytorch.py` — AMD 索引版本解析（nvchecker cmd source 调用）
 - `/usr/share/unsloth-updater/nvchecker.toml` — 检查条目定义
-- `/usr/lib/systemd/user/unsloth-updater.{service,timer}` — systemd 用户单元
+- `/usr/lib/systemd/user/unsloth-updater.{service,timer}` — systemd 用户单元（更新器）
+- `/usr/lib/systemd/user/unsloth-studio.service` — systemd 用户单元（Studio 本体，由本包提供，`UNSLOTH_DISABLE_UPDATE_CHECK=0`）
 
 > 注意：本包不经过 lilac 管理；更新的是 `~/.unsloth` 里 Studio 自己安装的组件，与系统 Python 无关。
