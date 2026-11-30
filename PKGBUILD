@@ -1,6 +1,6 @@
 # Maintainer: TwilightMC OSS <https://github.com/BlackCatOfficialytb/TwilightMC-OSS>
 pkgname=twilightmc-snapshot-bin
-pkgver=0.8.0~snapshot.20261130.f79ff0c
+pkgver=0.8.0~snapshot.20261130.ce73b41
 pkgrel=1
 pkgdesc="TwilightMC launcher (snapshot)"
 arch=('x86_64')
@@ -10,14 +10,14 @@ depends=('webkit2gtk-4.1' 'gtk3' 'openssl' 'alsa-lib' 'dbus')
 provides=('twilightmc' 'twilightmc-bin')
 conflicts=('twilightmc' 'twilightmc-bin')
 options=('!strip' '!debug')
-source=('twilight-snapshot-v0.8.0-30112026-f79ff0c-linux-gcc-x86_64.tar.zst::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/releases/download/snapshot/twilight-snapshot-v0.8.0-30112026-f79ff0c-linux-gcc-x86_64.tar.zst'
+source=('twilight-snapshot-v0.8.0-30112026-ce73b41-linux-gcc-x86_64.tar.zst::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/releases/download/snapshot/twilight-snapshot-v0.8.0-30112026-ce73b41-linux-gcc-x86_64.tar.zst'
         'logo.png::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/blob/main/crates/twilight-ui/ui/public/logo.png?raw=true')
-sha256sums=('2bf56f223742f3e517bbc0731f470b712877a6663dcdb7768297d236fb96bb8d'
+sha256sums=('dc42bd92477762359fdaae5b130f8eb03bf101f65d57e9651af34086da96d336'
             'SKIP')
 
 package() {
   cd "$srcdir" || return 1
-  tar -xf 'twilight-snapshot-v0.8.0-30112026-f79ff0c-linux-gcc-x86_64.tar.zst'
+  tar -xf 'twilight-snapshot-v0.8.0-30112026-ce73b41-linux-gcc-x86_64.tar.zst'
   local bin
   bin="$(find "$srcdir" -maxdepth 4 -type f -name 'twilight' -perm -u+x -print -quit)"
   if [ -z "$bin" ]; then
