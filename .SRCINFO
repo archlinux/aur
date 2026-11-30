@@ -1,6 +1,6 @@
 pkgbase = pock-bin
 	pkgdesc = Fast translator popup for X11 desktops like dwm, with a command line and a local history (prebuilt)
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://pock.saeed.cool
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = pock-bin
 	provides = pock
 	conflicts = pock
 	options = !debug
-	source = https://github.com/saeeedhany/pock/releases/download/v0.2.0/pock-v0.2.0-x86_64-linux.tar.gz
-	sha256sums = a5b8efa2bd93fad4f56a94427564a64e59af3a3ab033f390139cbb4663db5d37
+	source = https://github.com/saeeedhany/pock/releases/download/v0.3.0/pock-v0.3.0-x86_64-linux.tar.gz
+	sha256sums = 2376b71fc62082243adc0bf5bf9df1e6da46d46179eaf250030c9c88f7cdb4eb
 
 pkgname = pock-bin

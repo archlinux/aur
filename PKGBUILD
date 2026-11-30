@@ -1,6 +1,6 @@
 pkgname=pock-bin
 _name=pock
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Fast translator popup for X11 desktops like dwm, with a command line and a local history (prebuilt)"
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=('tesseract: read text on screen'
 provides=("$_name")
 conflicts=("$_name")
 source=("https://github.com/saeeedhany/pock/releases/download/v$pkgver/$_name-v$pkgver-$CARCH-linux.tar.gz")
-sha256sums=('a5b8efa2bd93fad4f56a94427564a64e59af3a3ab033f390139cbb4663db5d37')
+sha256sums=('2376b71fc62082243adc0bf5bf9df1e6da46d46179eaf250030c9c88f7cdb4eb')
 
 package() {
   cd "$_name-v$pkgver-$CARCH-linux"
