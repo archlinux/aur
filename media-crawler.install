@@ -10,8 +10,16 @@ SQLite databases are stored there:
   media-crawler --help
   media-crawler-webui
 
-The Web UI listens on http://127.0.0.1:8080. The default CDP mode requires a
-local Chromium-based browser. Playwright browser drivers are not bundled.
+A systemd service running the Web UI as the "media-crawler" system user is
+installed, but NOT enabled or started — decide that yourself:
+  config:  /etc/media-crawler/media-crawler.conf  (listen host/port)
+  data:    /var/lib/media-crawler
+  start:   systemctl start media-crawler
+  boot:    systemctl enable media-crawler         (only if you want it)
+
+The Web UI listens on http://127.0.0.1:8080 by default (see the config file
+to change it). The default CDP mode requires a local Chromium-based browser.
+Playwright browser drivers are not bundled.
 EOF
 }
 

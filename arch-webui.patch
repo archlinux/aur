@@ -1,6 +1,8 @@
+diff --git a/api/main.py b/api/main.py
+index af49b15..c3cf256 100644
 --- a/api/main.py
 +++ b/api/main.py
-@@ -105,10 +105,10 @@
+@@ -105,10 +105,10 @@ async def check_environment():
              stdout, stderr = process.stdout, process.stderr  # bytes
          else:
              process = await asyncio.create_subprocess_exec(
@@ -13,12 +15,30 @@
              )
              stdout, stderr = await asyncio.wait_for(
                  process.communicate(),
-@@ -202,4 +202,4 @@
+@@ -202,4 +202,20 @@ if os.path.exists(WEBUI_DIR):
  
  
  if __name__ == "__main__":
 -    uvicorn.run(app, host="0.0.0.0", port=8080)
-+    uvicorn.run(app, host="127.0.0.1", port=8080)
++    import configparser
++
++    # Listen address/port: /etc/media-crawler/media-crawler.conf wins,
++    # then the environment, then the built-in default.
++    _conf = configparser.ConfigParser()
++    _conf.read("/etc/media-crawler/media-crawler.conf")
++    _host = (
++        _conf.get("server", "host", fallback=None)
++        or os.environ.get("MEDIA_CRAWLER_HOST")
++        or "127.0.0.1"
++    )
++    _port = int(
++        _conf.get("server", "port", fallback=None)
++        or os.environ.get("MEDIA_CRAWLER_PORT")
++        or 8080
++    )
++    uvicorn.run(app, host=_host, port=_port)
+diff --git a/api/services/crawler_manager.py b/api/services/crawler_manager.py
+index 83119cc..9cd9e01 100644
 --- a/api/services/crawler_manager.py
 +++ b/api/services/crawler_manager.py
 @@ -18,6 +18,7 @@
@@ -29,7 +49,7 @@
  import signal
  import os
  from typing import Optional, List
-@@ -126,7 +127,7 @@
+@@ -126,7 +127,7 @@ class CrawlerManager:
                      text=True,
                      encoding='utf-8',
                      bufsize=1,
@@ -38,7 +58,7 @@
                      env={**os.environ, "PYTHONUNBUFFERED": "1"}
                  )
  
-@@ -204,7 +205,7 @@
+@@ -204,7 +205,7 @@ class CrawlerManager:
  
      def _build_command(self, config: CrawlerStartRequest) -> list:
          """Build main.py command line arguments"""

@@ -3,7 +3,7 @@
 
 pkgname=media-crawler-git
 pkgver=r859.6b1f169
-pkgrel=2
+pkgrel=3
 # Commit pinned for reproducible builds; lilac moves it forward via
 # pre_build_script (see lilac.yaml). Source of truth: upstream main branch.
 _commit='6b1f1693af27026be53044c6f091859c158e7c7b'
@@ -49,6 +49,7 @@ depends=(
   'nodejs'
 )
 makedepends=('git' 'npm')
+backup=('etc/media-crawler/media-crawler.conf')
 install='media-crawler.install'
 optdepends=(
   'chromium: browser required by the default CDP configuration'
@@ -61,12 +62,20 @@ source=(
   'arch-webui.patch'
   'media-crawler'
   'media-crawler.install'
+  'media-crawler.service'
+  'media-crawler.sysusers'
+  'media-crawler.tmpfiles'
+  'media-crawler.conf'
 )
 sha512sums=('SKIP'
             'a08d5647cb06f2ae040244cc431fa5b50c086386d9a51932587e2a470ce56c8ddc790b02c07291b9c19d89fadb6c09a64525b15d78625a0de4415159f75c58cc'
-            '9a8ed3f9e437835f2b8b10e19dd4038ebbaf9d5f7b1d07c6b9b673e34f86320c930730a19e09c48997de003147522571697be2a749b2c88b3d8d267c9ae69ff0'
+            '7bad3acd06838f536150fb5dfdb21ca1b571b612bcf39dcdd70ee372d613d7fa5b7cd1fc08553af9ccd391a7c91c537a16fc7df3cf2aca97f6a098fe1492fc4b'
             '685d4532bf99ba4bd616dbb5a778249b80710e69032f21b37435902cd7c69e902f7a083432cd3743f0f0792ce20a4dcd32f5b21bc33d5d503a00d043a381d53c'
-            '21ae061ac5b6f04f4812b569a1a41ce8cea4f6c470691c4dedf74115b5a903047a73da1f5ee547fbd7ebfe30fd7ddf235be784d494dd172476608fcf95ae1663')
+            'a4b4c827875e4ec31f98cfa728a4bb1d9c1c82aad41fd14068b5a382ab44c0bf6bb3379568e11466a8b784c3998f84959b1e206ff824ea0a2f6d932705a92aab'
+            '657da161597fdf457b7ee8c8438f7bad1f00d26b79fcb35bf857af22b51345ddeead828700f4aac158cd483c8fc292190bb26658c164708512eea12a484f3775'
+            '6cf55c56fc568f7f9553b1a3c30fe6015055b95633934ee45ec734a7e84c1b41ca8aaad11f43e7eef3bfc3cf9b04b24df6cdcd665091520829901398b18744eb'
+            'ab2fd9b759bc473084d0ede60957ae83e4fb6f9a266d725d66d6ab1238fb0aab69b3f9208cf4d4db4859179e016b378c759b5acaba019efef18725c72e4e209e'
+            '63bef4ee03a406adbcd66135b96f3b9c91bfa55143939127d63f90d18560269c3b71574f2f1af0869da3c333172391ade65d927eef81794c2b69b503896219ef')
 
 pkgver() {
   cd "$srcdir/mediacrawler"
@@ -109,4 +118,12 @@ package() {
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm755 "$srcdir/media-crawler" "$pkgdir/usr/bin/media-crawler"
   ln -s media-crawler "$pkgdir/usr/bin/media-crawler-webui"
+  install -Dm644 "$srcdir/media-crawler.service" \
+    "$pkgdir/usr/lib/systemd/system/media-crawler.service"
+  install -Dm644 "$srcdir/media-crawler.sysusers" \
+    "$pkgdir/usr/lib/sysusers.d/media-crawler.conf"
+  install -Dm644 "$srcdir/media-crawler.tmpfiles" \
+    "$pkgdir/usr/lib/tmpfiles.d/media-crawler.conf"
+  install -Dm644 "$srcdir/media-crawler.conf" \
+    "$pkgdir/etc/media-crawler/media-crawler.conf"
 }

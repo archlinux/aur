@@ -1,0 +1,33 @@
+[Unit]
+Description=MediaCrawler Web UI
+Documentation=https://github.com/NanmiCoder/MediaCrawler
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=media-crawler
+Group=media-crawler
+WorkingDirectory=/var/lib/media-crawler
+Environment=HOME=/var/lib/media-crawler
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/media-crawler-webui
+Restart=on-failure
+RestartSec=5s
+UMask=0027
+
+# App writes only to /var/lib/media-crawler and its private /tmp.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/media-crawler
+PrivateTmp=yes
+ProtectHome=read-only
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictRealtime=yes
+
+[Install]
+WantedBy=multi-user.target
