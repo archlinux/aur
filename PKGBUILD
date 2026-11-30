@@ -2,7 +2,7 @@
 # Maintainer: Bret Comnes <bcomnes@gmail.com>
 
 pkgname=homebridge
-pkgver=2.5.0
+pkgver=2.5.1
 pkgrel=1
 pkgdesc='HomeKit support for the impatient'
 arch=('any')
@@ -14,8 +14,8 @@ optdepends=('homebridge-config-ui-x: for web-based management tool')
 options=('!emptydirs' '!strip')
 source=("https://registry.npmjs.org/$pkgname/-/$pkgname-$pkgver.tgz")
 noextract=("$pkgname-$pkgver.tgz")
-sha512sums=('eae4f350596d09945f100cc0fee18fd06dbdee3108dd601523061d6e5ef9294d7f19cd09dac2fef5ebb51ac8923664a6618ec120b5cbdf5321090442a922d462')
-b2sums=('80701ab51182847ae164f517383b4f567c04514dab3919cd6b95fa13c01421f469e069b15a5de8d93b0da1906f544195a06ffc1a0ff5434504c660c040475e06')
+sha512sums=('97ee18693b1a4431f7c972518325bb07c9789a2e59bb6bcd1b8903e3b9c1009c808077cb2f1a60d9e2ee0ea0dbf851a7dd171d9105437af066bcd5d07ff9007f')
+b2sums=('6483eb2fcfa92ef92f3d885670a84f97b40f2d195779217693f9e010556c2aab72c91805229545048d2aadb2a1f92774e20fbca06c739d8a9e4574249a646718')
 
 package() {
   npm install \
