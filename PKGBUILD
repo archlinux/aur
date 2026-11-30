@@ -1,7 +1,7 @@
 # Maintainer: robertfoster
 pkgname=kerf
 # renovate: datasource=github-tags depName=multikernel/kerf
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Orchestrate and manage multiple kernel instances on a single host (Multikernel Linux)"
 arch=(x86_64 aarch64 riscv64)
@@ -12,8 +12,10 @@ depends=(
   'python'
   'python-click'
   'python-cryptography'
+  'python-lz4'
   'python-pyudev'
   'python-yaml'
+  'python-zstandard'
 )
 makedepends=(
   'musl'
@@ -23,7 +25,6 @@ makedepends=(
 )
 optdepends=(
   'docker: boot instances from container images (kerf load --image)'
-  'python-zstandard: load zstd-compressed kernel images'
 )
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/multikernel/kerf/archive/refs/tags/v$pkgver.tar.gz")
@@ -38,7 +39,8 @@ package() {
   python -m installer --destdir="$pkgdir" dist/*.whl
 
   # Static musl binary injected into spawned kernels; makepkg leaves it unstripped
-  local _site=$(python -c 'import site; print(site.getsitepackages()[0])')
+  local _site
+  _site=$(python -c 'import site; print(site.getsitepackages()[0])')
   strip "$pkgdir$_site/kerf/data/kerf-init"
 }
-sha256sums=('0e29fe9bb09df99b38849b3c796fe620db8bd656f711cab4ba6378cfb73ca948')
+sha256sums=('5a34f397e1998faf7be9e4d4b2339500b379c0c92fd905c107077a3a07b84fee')
