@@ -1,6 +1,6 @@
 pkgbase = python-strictdoc
 	pkgdesc = Software for technical documentation and requirements management.
-	pkgver = 0.32.2
+	pkgver = 0.32.3
 	pkgrel = 1
 	url = https://github.com/strictdoc-project/strictdoc
 	arch = any
@@ -33,7 +33,7 @@ pkgbase = python-strictdoc
 	depends = uvicorn
 	optdepends = python-graphviz
 	optdepends = python-webdriver-manager
-	source = https://files.pythonhosted.org/packages/source/s/strictdoc/strictdoc-0.32.2.tar.gz
-	sha512sums = 0e50fdd3e9b9af476090b623fb371c1ce623de019e8b8efc1757b397d99503b9668a8f9dfd2bf5890aea8ff9fa4aa1061fa384489d3643d64a3b74d238ad569f
+	source = https://files.pythonhosted.org/packages/source/s/strictdoc/strictdoc-0.32.3.tar.gz
+	sha512sums = 4cba08481de1d03e61e76c13963a1e10e9fb4106c9fb6e4c2659c0c19ca56cb7b7796cdac17eb489b7c57b3fe09c55cbc2be6f1bdca3cbe362df781031b07dd0
 
 pkgname = python-strictdoc
