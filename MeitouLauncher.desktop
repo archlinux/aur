@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0.0
+Name=Meitou Launcher
+Type=Application
+Exec=meitou-launcher
+Icon=meitou-launcher
+Terminal=false
+StartupNotify=true
+Categories=Game;
+Comment=Open-source reimplementation of the Kenshi engine in C# / .NET 10.
+Comment[de_DE]=Open-Source-Neuimplementierung der Kenshi-Engine mit C# / .NET 10.
+Comment[pl_PL]=Silnik gry Kenshi zaimplementowany od nowa jako projekt open source w C# / .NET 10.
+Comment[ru_RU]=Движок игры Kenshi, заново реализованный в виде проекта с открытым исходным кодом на C# / .NET 10.
