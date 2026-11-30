@@ -58,6 +58,7 @@ _app_manifests=(
   loom-settings
   loom-audio
   loom-sidepanels
+  loom-sidepanels/stack
   loom-tui
 )
 
@@ -415,7 +416,11 @@ package_loom-sidepanels-git() {
   cd "${_pkgname}"
   install -Dm755 "${srcdir}/target/release/loom-sidepanels" \
     "${pkgdir}/usr/bin/loom-sidepanels"
+  install -Dm755 "${srcdir}/target/release/loom-sidepanels-stack" \
+    "${pkgdir}/usr/bin/loom-sidepanels-stack"
   _install_doc loom-sidepanels-git loom-sidepanels/README.md
+  install -Dm644 loom-sidepanels/stack/README.md \
+    "${pkgdir}/usr/share/doc/loom-sidepanels-git/README.stack.md"
   _install_license loom-sidepanels-git
 }
 

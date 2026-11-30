@@ -1,6 +1,6 @@
 pkgbase = loom-niri-git
 	pkgdesc = Loom: a connected desktop ecosystem built around niri
-	pkgver = r3942.g48f914c
+	pkgver = r4030.gcad8856
 	pkgrel = 1
 	url = https://github.com/fram446742/loom-niri
 	arch = x86_64
@@ -72,7 +72,7 @@ pkgname = loom-niri-git
 	optdepends = vulkan-radeon: Vulkan driver for AMD GPUs
 	optdepends = vulkan-intel: Vulkan driver for Intel GPUs
 	optdepends = nvidia-utils: GL/Vulkan driver for NVIDIA GPUs
-	provides = loom-niri=0
+	provides = loom-niri=r4030.gcad8856
 	provides = wayland-compositor
 	provides = xdg-desktop-portal-impl
 	options = !strip
@@ -114,8 +114,8 @@ pkgname = loom-niri-replace-git
 	optdepends = vulkan-radeon: Vulkan driver for AMD GPUs
 	optdepends = vulkan-intel: Vulkan driver for Intel GPUs
 	optdepends = nvidia-utils: GL/Vulkan driver for NVIDIA GPUs
-	provides = niri=0
-	provides = loom-niri-replace=0
+	provides = niri=r4030.gcad8856
+	provides = loom-niri-replace=r4030.gcad8856
 	provides = wayland-compositor
 	provides = xdg-desktop-portal-impl
 	conflicts = niri
