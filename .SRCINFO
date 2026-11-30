@@ -1,6 +1,6 @@
 pkgbase = kiri-desktop-lite-bin
 	pkgdesc = Tiny, fast container runtime speaking the Docker API (engine only)
-	pkgver = 0.2.2
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://runkiri.com
 	install = kiri-desktop-lite-bin.install
@@ -14,13 +14,13 @@ pkgbase = kiri-desktop-lite-bin
 	conflicts = kiri-bin
 	conflicts = kiri-lite-bin
 	conflicts = kiri-desktop-bin
-	noextract = kiri-lite-0.2.2-x86_64.deb
-	noextract = kiri-lite-0.2.2-aarch64.deb
+	noextract = kiri-lite-0.3.0-x86_64.deb
+	noextract = kiri-lite-0.3.0-aarch64.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = kiri-lite-0.2.2-x86_64.deb::https://download.runkiri.com/kiri-lite_0.2.2_amd64.deb
-	sha256sums_x86_64 = 24798125ee50bb24db86594a9ee1469b1032d9b2ffd7da616b06e40763c723b9
-	source_aarch64 = kiri-lite-0.2.2-aarch64.deb::https://download.runkiri.com/kiri-lite_0.2.2_arm64.deb
-	sha256sums_aarch64 = 5388bd5651db97a23d7eb9f057881522cbad8a27b3463d293f337b8c8797d7f2
+	source_x86_64 = kiri-lite-0.3.0-x86_64.deb::https://download.runkiri.com/kiri-lite_0.3.0_amd64.deb
+	sha256sums_x86_64 = fe65b5fedbe368a5c050054e40f1186c51f4f39f2ca6ddec570d9abfb81d664e
+	source_aarch64 = kiri-lite-0.3.0-aarch64.deb::https://download.runkiri.com/kiri-lite_0.3.0_arm64.deb
+	sha256sums_aarch64 = 1154441a89ab6b882fa81f00016d5b88385c8e1787d13930e381a7d143bdb3cb
 
 pkgname = kiri-desktop-lite-bin
