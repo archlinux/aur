@@ -1,6 +1,6 @@
 # Maintainer: Renan BS <renan.biegel@gmail.com>
 pkgname=orca-ade-bin
-pkgver=1.4.282
+pkgver=1.4.283
 pkgrel=1
 pkgdesc='Next-gen IDE for parallel agentic development'
 arch=('x86_64' 'aarch64')
@@ -31,8 +31,8 @@ source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/stablyai/orca/v${p
 source_x86_64=("${_debrel}/orca-ide_${pkgver}_amd64.deb")
 source_aarch64=("${_debrel}/orca-ide_${pkgver}_arm64.deb")
 sha512sums=('faaf3b47b8ad4018071f90277e350ec5a6f393f0b43cf7f8d8ce94ac5553a57c94476ed282491e6899da0543fcdecd08598931e3ef1bb06ca8aaa388da13e70f')
-sha512sums_x86_64=('71328eb7d485a8a8b40bef76fe449a56da16e8fb76623ad8f158ded698303aae6ba7d15d44f58e59767ae5f777632d0bcb9efd3c9c946c0b3b3416c4dc5facb2')
-sha512sums_aarch64=('f564b2a0a2e253219dcc1e1057ab022eb0994c7f5f59ec50d8029681729152467b880eefa957d489f93a91ef85ac506ae07288ef43b2712065029bb05ee4f283')
+sha512sums_x86_64=('0347d56bdc10631cffc9c1e19154220911dda213f032b3dd6251a5f80162633261460199553b43110a3bcc84fca48b552b16b3aaf384863c8166b44d863dd624')
+sha512sums_aarch64=('57605aabd1adc7ee42a681d6e57d59fe777696a84618a15d88cf4ec1de982647c3c4109d04f884bd627403d1b0f01ee3aee61e1f5b1331cb6fc43c03607d767a')
 
 _debname() {
   case $CARCH in
