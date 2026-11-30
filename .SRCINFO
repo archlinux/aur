@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-fi
 	pkgdesc = Finnish language pack for Firefox Nightly
-	pkgver = 163.0a1.20261129.091950
+	pkgver = 163.0a1.20261130.095155
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-fi
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-fi-163.0a1.20261129.091950.xpi
-	source = firefox-nightly-i18n-fi-163.0a1.20261129.091950.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-163.0a1.fi.langpack.xpi
-	sha256sums = d6ff0a188d119c5ed380d1970e6d6767c34b1fcbedc9d7352b72923719cb8cc6
+	noextract = firefox-nightly-i18n-fi-163.0a1.20261130.095155.xpi
+	source = firefox-nightly-i18n-fi-163.0a1.20261130.095155.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-163.0a1.fi.langpack.xpi
+	sha256sums = 20978a7ba753573c1dad467eb99e96393b519da401d0ee8fba1fbb5058a6c3e3
 
 pkgname = firefox-nightly-i18n-fi
