@@ -2,31 +2,23 @@
 _pkgname=nythera-files
 pkgname=${_pkgname}-git
 pkgver=0.1.0.r23.gd3f8a4a12531
-pkgrel=3
+pkgrel=5
 pkgdesc='Nythera Files native Wayland file manager'
 arch=(x86_64)
 url='https://github.com/Nythera-Dev/Nythera-Files'
 license=(MIT)
-depends=('nythera-lib-git>=0.1.0' 'nythera-lib-git<0.2.0' libnythera_lib.so
+depends=(libblake3 xxhash 'nythera-lib-git>=0.1.0' 'nythera-lib-git<0.2.0' libnythera_lib.so
          desktop-file-utils gdk-pixbuf2 glib2 glibc jemalloc 'libarchive>=3.4.0' libgcc libstdc++
-         libxkbcommon polkit shared-mime-info tomlplusplus wayland xz zlib)
+         libxkbcommon polkit shared-mime-info tomlplusplus wayland xz zlib
+         gvfs gvfs-afc gvfs-dnssd gvfs-gphoto2 gvfs-smb gvfs-mtp gvfs-nfs
+         udisks2 ffmpeg poppler)
 optdepends=(
   '7zip: create and extract password-protected 7z archives'
-  'gvfs: Wastebin (trash://), removable media mounting, and remote filesystem support'
-  'gvfs-afc: Apple mobile device browsing'
-  'gvfs-dnssd: DNS-SD network service discovery'
-  'gvfs-gphoto2: digital camera browsing'
-  'gvfs-smb: SMB/CIFS network share browsing'
-  'gvfs-mtp: MTP device browsing'
-  'gvfs-nfs: NFS network share browsing'
-  'polkit-gnome: graphical Polkit authentication in sessions without an agent'
-  'udisks2: removable drive discovery and unmounting'
-  'ffmpeg: video stills, embedded audio artwork, and media metadata'
   'ffmpegthumbnailer: filmstrip borders for video thumbnails'
-  'poppler: first-page PDF thumbnails and metadata'
-  'fzf: fuzzy filename search'
-  'ripgrep: search plain-text file contents'
-  'ripgrep-all: search extracted document and archive contents'
+  'fzf: fuzzy matching and advanced filename search modes'
+  'ripgrep: plain-text file content search'
+  'ripgrep-all: extracted content search in supported files and archives'
+  'pandoc: extended document content search'
 )
 makedepends=(git meson ninja pkgconf)
 provides=("${_pkgname}=${pkgver%%.r*}")
