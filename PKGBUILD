@@ -10,7 +10,7 @@
 # "unused"/"unassigned" heuristics don't apply to a PKGBUILD.
 # shellcheck shell=bash disable=SC2034,SC2154
 pkgname=agent-glovebox
-pkgver=0.115.0
+pkgver=0.116.0
 pkgrel=1
 pkgdesc='Hardware-isolated, firewalled microVM sandbox for AI agent evals and coding'
 arch=('any')
@@ -33,8 +33,8 @@ optdepends=(
 )
 
 install="$pkgname.install"
-source=("$pkgname-$pkgver.tar.gz::https://github.com/AlexanderMattTurner/agent-glovebox/releases/download/v0.115.0/agent-glovebox-0.115.0.tar.gz")
-sha256sums=('475cf02d53c3d2cac0c095616e226d954bfa973ef6cea7457b365b611666fef6')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/AlexanderMattTurner/agent-glovebox/releases/download/v0.116.0/agent-glovebox-0.116.0.tar.gz")
+sha256sums=('f4960e34ecef402b4f5ab53353b3de66b9dcdef6c3315afa051f30f8a70293f5')
 
 package() {
   cd "$srcdir/$pkgname-$pkgver" || exit 1
