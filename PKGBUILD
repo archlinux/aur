@@ -21,7 +21,7 @@ url=${_ghurl}
 license=('Apache-2.0')
 
 provides=("${_execname}")
-conflicts=("${_appname}")
+conflicts=("${pkgname%-bin}")
 
 makedepends=('sed')
 depends=('glibc' 'libgcc')
