@@ -1,6 +1,6 @@
 # Maintainer: Tim Falken <tim@timfalken.com>
 pkgname=bluegit-backup
-pkgver=20261129232449
+pkgver=20261129234317
 pkgrel=1
 pkgdesc='Backup server for a BlueGit instance: incremental copy, archives, rollback'
 arch=('x86_64' 'aarch64')
@@ -9,9 +9,9 @@ license=('GPL-3.0-or-later')
 makedepends=('go')
 options=('!debug')
 install=bluegit-backup.install
-_commit=12171d3f21b916d3cf71146d58249b6a7499835d
+_commit=b3f0d16a93950e9d9be611c3afb986635396b796
 source=("bluegit-${_commit}.tar.gz::https://git.timfalken.com/timfa/bluegit/-/archive/${_commit}/bluegit-${_commit}.tar.gz")
-sha256sums=('fd90cd1afb24f93e8e7ed37792ff9a499d3a4e852326de4b7fa7781b125f8b6f')
+sha256sums=('24ef5a76d38046b10f3dec240f739cc8551a3efcff70c545b094af69e93ff3b6')
 
 build() {
   cd "$srcdir/bluegit-${_commit}"
