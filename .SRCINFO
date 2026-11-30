@@ -1,6 +1,6 @@
 pkgbase = spot-git
 	pkgdesc = TOML+CSS dialog runtime for Wayland (layer-shell overlays), built from git
-	pkgver = 0.10.5.r0.g88b8abb
+	pkgver = 0.10.6.r0.gf5dbc5a
 	pkgrel = 1
 	url = https://github.com/KopyTKG/spot
 	arch = x86_64
