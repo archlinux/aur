@@ -91,6 +91,7 @@ Exec=$pkgname %F
 Icon=$pkgname
 MimeType=image/vnd.dwg;image/vnd.dxf;
 Categories=Graphics;2DGraphics;3DGraphics;
+StartupWMClass=ares-commander-$_year
 EOF
 
   # Handles areskudo:// links, for example from the account login
