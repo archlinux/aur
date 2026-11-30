@@ -2,7 +2,7 @@
 pkgname=ttf-misans-latin-hinted
 _ftapi=1       # fonttune API this PKGBUILD was written for; the build stops if main moved to another one
 pkgver=4.007
-pkgrel=9
+pkgrel=10
 pkgdesc="MiSans Latin (Latin, Greek, Cyrillic) by Xiaomi, tuned with fonttune (fontconfig-friendly weight classes, optional hinting)"
 arch=(any)
 url="https://hyperos.mi.com/font/en/download/"
