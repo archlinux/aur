@@ -4,8 +4,8 @@
 # Maintainer: Luciano Ciccariello <luciano.ciccariello@docker.com>
 
 pkgname=docker-desktop
-pkgver=4.100.1
-_revision=247138
+pkgver=4.101.0
+_revision=247714
 pkgrel=1
 pkgdesc="Docker Desktop is an easy-to-install application that enables you to locally build and share containerized applications and microservices."
 arch=('x86_64')
@@ -17,7 +17,7 @@ provides=('docker-compose' 'docker-buildx' 'docker-debug' 'docker-mcp' 'docker-s
 makedepends=('w3m')
 install='docker-desktop.install'
 source=("$pkgname-$pkgver-x86_64.tar.zst::https://desktop.docker.com/linux/main/amd64/$_revision/$pkgname-x86_64.pkg.tar.zst")
-sha256sums=('be6bb6530f2e8a9f022ce2b9345205771a4e44a180b195276fd251964b197958')
+sha256sums=('6ef558805df8b6083e81435cde147268d9a74e1ccd74aa64ffe9b5fbcab093a9')
 
 package() {
     install -d "${pkgdir}/usr/bin"
