@@ -30,7 +30,7 @@ pkgbase = deckcraft-private-bin
 	conflicts = deckcraft-bin
 	conflicts = deckcraft-git
 	conflicts = ai.storyteller.deckcraft
-	source = https://cdn.gh-proxy.org/https://github.com/storytold/deckcraft/releases/download/v0.20.0/deckcraft-0.20.0-linux-x86_64.pkg.tar.zst
+	source = https://ghfast.top/https://github.com/storytold/deckcraft/releases/download/v0.20.0/deckcraft-0.20.0-linux-x86_64.pkg.tar.zst
 	sha256sums = 7ea716982332429fb721644b8ecc724b111569c5ea6de54c193941b100250178
 
 pkgname = deckcraft-private-bin
