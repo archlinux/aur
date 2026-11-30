@@ -2,7 +2,7 @@
 # The tarball is built by CI and upstream publishes SHA256SUMS.txt with every release.
 # The published checksum for this release is pinned in sha256sums below.
 pkgname=sumi-bin
-pkgver=0.1.2
+pkgver=0.1.3
 pkgrel=1
 pkgdesc='Paint, draw and sketch: the Sumi desktop app (prebuilt binary)'
 arch=('x86_64')
@@ -41,7 +41,7 @@ optdepends=(
   'alsa-utils: Feedback Sounds and brush sounds via aplay (ALSA)'
 )
 source=("$pkgname-$pkgver-linux-x86_64.tar.gz::https://github.com/mafuzyk/sumi/releases/download/v$pkgver/sumi-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('4356c5d685b9f9962f25823ea12a1cc69861bb03c4e853af1690eb1257bdc6b4')
+sha256sums=('8f59be9f16731262639afb0e073b5bedb4758b30436f036c09db90c2d008ade7')
 
 package() {
   cd "$srcdir/sumi-$pkgver-linux-x86_64"
