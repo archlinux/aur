@@ -7,7 +7,7 @@
 # Playback still needs host libvlc; the AppImage does not bundle it.
 
 pkgname=radioshed
-pkgver=1.11.1
+pkgver=1.11.2
 pkgrel=1
 pkgdesc="Station-centric player for a local music library"
 arch=(x86_64)
@@ -26,7 +26,7 @@ source_x86_64=(
     "$pkgname-$pkgver.AppImage::https://github.com/visorcraft/RadioShed/releases/download/v$pkgver/RadioShed-$pkgver-x86_64.AppImage"
 )
 sha256sums=('f1099d46419c109bc8ad60dfe24a81c90b4d61f76747c7255fb599dd6f608832')
-sha256sums_x86_64=('392bcb8406a2e6ba61003ce98ce1d140499f7cfedb2508fea9119d09ba860d6b')
+sha256sums_x86_64=('d35ba60eb3b8439fed56cc50fcb435f609d22c62046f03ab2850576a8a374f80')
 
 prepare() {
     chmod +x "$pkgname-$pkgver.AppImage"
