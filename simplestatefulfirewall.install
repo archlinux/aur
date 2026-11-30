@@ -1,16 +1,15 @@
 post_install() {
 	if ps -acx | grep -q "[s]shd-session"; then
-		echo "
-	     You have ssh session and this script will brick all network on remote
-	     Script will automatically run after disconect or connect event in any existing
-	     Network Manager connection, at ~1m after boot,
-	     and set persistent iptables rules with new sysctl settings for system and network.
-	     Create some problems with tools like docker, lxc, and in some vpc, developed and tested
-	     ONLY for using at every day desktop/worksation with isolated development boxes.
-	     Have some compability with STEAM but in some cases block 'magic' on lo.
+		echo "You have ssh session and this script will brick all network on remote
+	      Script will automatically run after disconect or connect event in any existing
+              Network Manager connection, at ~1m after boot,
+              and set persistent iptables rules with new sysctl settings for system and network.
+              Create some problems with tools like docker, lxc, and in some vpc, developed and tested
+              ONLY for using at every day desktop/worksation with isolated development boxes.
+              Have some compability with STEAM but in some cases block 'magic' on lo.
 
-	     Run sudo pacman -R simple-stateful-firewall-git
-	     "
+              Run sudo pacman -R simple-stateful-firewall-git
+             "
 		systemctl stop simplestatefulfirewall.timer
 		systemctl disable simplestatefulfirewall.timer
 		systemctl stop iptables
@@ -18,20 +17,20 @@ post_install() {
 		systemctl stop ip6tables
 		systemctl disable ip6tables
 	else
+		bash /usr/bin/set_sysctl_settings.sh
 		systemctl enable simplestatefulfirewall.timer
 		systemctl start simplestatefulfirewall.timer
 
-		echo "
-	     Script will automatically run after disconect or connect event in any existing
-	     Network Manager connection, at ~1m after boot,
-             and set persistent iptables rules with new sysctl settings for system and network.
-             Create some problems with tools like docker, lxc, and in some vpc, developed and tested
-             ONLY for using at every day desktop/worksation with isolated development boxes.
-             Have some compability with STEAM but in some cases block 'magic' on lo.
+		echo "Script will automatically run after disconect or connect event in any existing
+              Network Manager connection, at ~1m after boot,
+              and set persistent iptables rules with new sysctl settings for system and network.
+              Create some problems with tools like docker, lxc, and in some vpc, developed and tested
+              ONLY for using at every day desktop/worksation with isolated development boxes.
+              Have some compability with STEAM but in some cases block 'magic' on lo.
 
-             run     - sudo systemctl start simplestatefulfirewall.service
-             restart - sudo systemctl restart simplestatefulfirewall.service
-             "
+              run     - sudo systemctl start simplestatefulfirewall.service
+              restart - sudo systemctl restart simplestatefulfirewall.service
+         "
 	fi
 }
 
@@ -45,14 +44,14 @@ pre_upgrade() {
 
 post_upgrade() {
 	if ps -acx | grep -q "[s]shd-session"; then
-		echo "
-	     You have ssh session and this script will brick all network on remote
+		echo "You have ssh session and this script will brick all network on remote
 
-             Run sudo pacman -R simple-stateful-firewall
+              Run sudo pacman -R simple-stateful-firewall
              "
 		systemctl stop simplestatefulfirewall.timer
 		systemctl disable simplestatefulfirewall.timer
 	else
+		bash /usr/bin/set_sysctl_settings.sh
 		systemctl enable simplestatefulfirewall.timer
 		systemctl start simplestatefulfirewall.timer
 		echo "
