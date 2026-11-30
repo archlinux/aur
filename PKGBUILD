@@ -2,7 +2,7 @@
 
 pkgname=orca-ide
 pkgver=1.4.283
-pkgrel=1
+pkgrel=2
 pkgdesc="Next-gen IDE for parallel agentic development"
 arch=('x86_64' 'aarch64')
 url="https://github.com/stablyai/orca"
@@ -10,7 +10,8 @@ license=('MIT')
 # 同一上游的 AUR 包（deb / rpm / AppImage / 源码构建），全部互斥
 conflicts=('orca-ide-bin' 'onorca-bin' 'stably-orca' 'stably-orca-bin' 'stably-orca-git')
 # 上游 deb 的 Depends/Recommends 映射；headless 模式（orca serve）依赖 python 与虚拟显示栈
-depends=('alsa-lib' 'at-spi2-core' 'gtk3' 'libnotify' 'libsecret' 'libxss' 'libxtst'
+# github-cli：PR 面板与 per-project 账号绑定会 exec `gh`（app.asar 内 gh-exec-file chunk）
+depends=('alsa-lib' 'at-spi2-core' 'github-cli' 'gtk3' 'libnotify' 'libsecret' 'libxss' 'libxtst'
          'mesa' 'nss' 'python' 'python-gobject' 'util-linux-libs' 'xdg-utils'
          'xclip' 'xdotool' 'xorg-server-xvfb')
 optdepends=('libappindicator-gtk3: system tray indicator support')
@@ -29,7 +30,24 @@ b2sums_x86_64=('ba8126a27b4fb0785dcdaeea7b4b6d935216ba77a370718494408edb9ea97437
 b2sums_aarch64=('a01d4d02ad8173b6f269856ee4ba69c4ec4a200e09c2c20e167d4cabdfb1b36b7b496186f94495c4d6f1b5959776a18c3715a3852687ce5b3013acfa9972df5e')
 
 package() {
-    bsdtar --no-same-owner -xf data.tar.xz -C "${pkgdir}/"
+    bsdtar --no-same-owner -xf data.tar.* -C "${pkgdir}/"
+
+    # orcad-template/targets 与 resources/ripgrep 里是 9 个平台的 node-pty/watcher
+    # 原生模块与 rg 二进制，运行时只按 host target 取用（orcad-local-serve-selection-entry），
+    # 其余目录纯占体积。x86_64 额外保留 glibc217：glibc 2.17–2.27 主机的降级 target（上游无 arm64 版）。
+    local _tpl="${pkgdir}/opt/Orca/resources/orcad-template" _keep _rgarch _t
+    case "${CARCH}" in
+        x86_64)  _keep='linux-x64-glibc|linux-x64-glibc217' _rgarch='linux-x64' ;;
+        aarch64) _keep='linux-arm64-glibc'                  _rgarch='linux-arm64' ;;
+    esac
+    if [[ -n ${_keep} ]]; then
+        for _t in "${_tpl}"/targets/*/; do
+            [[ "${_t%/}" =~ /(${_keep})$ ]] || rm -rf "${_t}"
+        done
+        for _t in "${pkgdir}/opt/Orca/resources/ripgrep"/*/; do
+            [[ "${_t%/}" =~ /(${_rgarch}|licenses)$ ]] || rm -rf "${_t}"
+        done
+    fi
 
     # 上游 postinst 为无 unprivileged user namespace 的主机设置 SUID
     chmod 4755 "${pkgdir}/opt/Orca/chrome-sandbox"

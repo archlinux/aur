@@ -1,13 +1,14 @@
 pkgbase = orca-ide
 	pkgdesc = Next-gen IDE for parallel agentic development
 	pkgver = 1.4.283
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/stablyai/orca
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	depends = alsa-lib
 	depends = at-spi2-core
+	depends = github-cli
 	depends = gtk3
 	depends = libnotify
 	depends = libsecret
