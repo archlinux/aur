@@ -1,6 +1,6 @@
 pkgbase = go2rtc-bin
 	pkgdesc = Ultimate camera streaming application with support RTSP, RTMP, HTTP-FLV, WebRTC, MSE, HLS, MP4, MJPEG, HomeKit, FFmpeg, etc.(Prebuilt version)
-	pkgver = 1.9.15
+	pkgver = 1.10.0
 	pkgrel = 1
 	url = https://github.com/AlexxIT/go2rtc
 	arch = aarch64
@@ -8,10 +8,10 @@ pkgbase = go2rtc-bin
 	arch = i686
 	arch = x86_64
 	license = MIT
-	provides = go2rtc=1.9.15
+	provides = go2rtc=1.10.0
 	conflicts = go2rtc
 	options = !strip
-	source = LICENSE-1.9.15::https://raw.githubusercontent.com/AlexxIT/go2rtc/v1.9.15/LICENSE
+	source = LICENSE-1.10.0::https://raw.githubusercontent.com/AlexxIT/go2rtc/v1.10.0/LICENSE
 	source = go2rtc.yaml
 	source = go2rtc.tmpfile.conf
 	source = go2rtc.service
@@ -21,13 +21,13 @@ pkgbase = go2rtc-bin
 	sha256sums = f8caf9965af10be2ca90819898f9124966b69dcb3a477a9436e050cfb6bb5a29
 	sha256sums = d1e19d906719b847456a11c430a77b4dd0ec73414e60e629df76be65bc372a10
 	sha256sums = 8e6c994be0a3fc65d909d23ead70dbc2b32c8747cc96bb1f5c2a83e93f16f7f5
-	source_aarch64 = go2rtc-1.9.15-aarch64::https://github.com/AlexxIT/go2rtc/releases/download/v1.9.15/go2rtc_linux_arm64
-	sha256sums_aarch64 = af416f22b21a24ab83b8d78642190b4932ae695b4e386853f11d1b0319781763
-	source_armv7h = go2rtc-1.9.15-armv7h::https://github.com/AlexxIT/go2rtc/releases/download/v1.9.15/go2rtc_linux_arm
-	sha256sums_armv7h = cbffe4075a004e2015fd9d7e324800ab7968b52f49e9ce803361879d5e246028
-	source_i686 = go2rtc-1.9.15-i686::https://github.com/AlexxIT/go2rtc/releases/download/v1.9.15/go2rtc_linux_i386
-	sha256sums_i686 = 3a4d74b7d6ba2a04c5c7e7c7ee6208f9060fd17dfcce5a0975d44b6621a85c1e
-	source_x86_64 = go2rtc-1.9.15-x86_64::https://github.com/AlexxIT/go2rtc/releases/download/v1.9.15/go2rtc_linux_amd64
-	sha256sums_x86_64 = 20b46c6910734cb05ecefb234066f36868ff19b42ba1418a7a32e13a3e035712
+	source_aarch64 = go2rtc-1.10.0-aarch64::https://github.com/AlexxIT/go2rtc/releases/download/v1.10.0/go2rtc_linux_arm64
+	sha256sums_aarch64 = 60cf1bd3fa7fe6fbcbcba94fc61fc628a7576b14e4b485609b68160c86900b58
+	source_armv7h = go2rtc-1.10.0-armv7h::https://github.com/AlexxIT/go2rtc/releases/download/v1.10.0/go2rtc_linux_arm
+	sha256sums_armv7h = 6f30661c9f310cf84265a534dbd945394f4a70f82aba098a09850f4fa215bc91
+	source_i686 = go2rtc-1.10.0-i686::https://github.com/AlexxIT/go2rtc/releases/download/v1.10.0/go2rtc_linux_i386
+	sha256sums_i686 = 470a0398dc0787bc91016bfb132a5813d1ab8523d5e155565cfdbf72625ae07f
+	source_x86_64 = go2rtc-1.10.0-x86_64::https://github.com/AlexxIT/go2rtc/releases/download/v1.10.0/go2rtc_linux_amd64
+	sha256sums_x86_64 = 4446615151954aa0dd107f69f93cbc643058d891c685c02ac93c385c67c5b922
 
 pkgname = go2rtc-bin
