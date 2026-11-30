@@ -1,11 +1,11 @@
 pkgbase = rizoma
 	pkgdesc = File manager for Linux, a Genoma app in Bioma's style
-	pkgver = 1.0.1
+	pkgver = 1.0.2
 	pkgrel = 1
 	url = https://github.com/AkusenArcade/Rizoma
 	arch = any
 	license = MIT
-	depends = genoma>=0.1.27
+	depends = genoma>=0.1.28
 	depends = hicolor-icon-theme
 	depends = shared-mime-info
 	optdepends = udisks2: drives mounted and ejected
@@ -13,7 +13,7 @@ pkgbase = rizoma
 	optdepends = ffmpegthumbnailer: thumbnails of videos
 	optdepends = poppler-glib: thumbnails of PDFs
 	optdepends = xdg-terminal-exec: the desktop's own terminal
-	source = rizoma-1.0.1.tar.gz::https://github.com/AkusenArcade/Rizoma/archive/refs/tags/v1.0.1.tar.gz
-	sha256sums = 529ba67ea297dd758f3a8e43555663b1dbdfb26a3ab57bb8492a3c6fa1a20d9c
+	source = rizoma-1.0.2.tar.gz::https://github.com/AkusenArcade/Rizoma/archive/refs/tags/v1.0.2.tar.gz
+	sha256sums = 5e52594968839ec261924c3bc8098ae936597e0cd33a4006c554e0b9075e5c34
 
 pkgname = rizoma
