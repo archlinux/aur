@@ -2,7 +2,7 @@
 # Maintainer: Obedience Corp <contact@obediencecorp.com>
 
 pkgname='festival-bin'
-pkgver=0.3.39
+pkgver=0.3.40
 pkgrel=1
 pkgdesc='Festival Methodology CLI suite (fest, camp, and festival) - AI-native project planning'
 url='https://fest.build'
@@ -13,10 +13,10 @@ conflicts=('fest' 'camp' 'festival')
 install=festival.install
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/Obedience-Corp/festival/releases/download/v${pkgver}/festival-${pkgver}-linux-arm64.tar.gz")
-sha256sums_aarch64=('d723ec5bd14c886e68df9db28947c0079c094d887406c922b009177c9b6476e7')
+sha256sums_aarch64=('80480cdd5c3a6eae4bdd93a80494bdacaa62657b3a07bddcb0a450cc70ccef70')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/Obedience-Corp/festival/releases/download/v${pkgver}/festival-${pkgver}-linux-x86_64.tar.gz")
-sha256sums_x86_64=('955f9ab6630489be326810c7ead5b89327c3ccfcc7ba296c42d6e10f36d819aa')
+sha256sums_x86_64=('f29da2f9731c61e7a8787dbaa3532df108ee24d02943fa69c919981e9ca1df13')
 
 package() {
   install -Dm755 "./fest" "${pkgdir}/usr/bin/fest"
