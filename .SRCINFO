@@ -1,7 +1,7 @@
 pkgbase = dolphin-emu-appimage
 	pkgdesc = A Gamecube and Wii emulator - AppImage version
 	pkgver = 2609b
-	pkgrel = 1
+	pkgrel = 2
 	url = https://dolphin-emu.org
 	arch = x86_64
 	license = GPL-2.0-or-later

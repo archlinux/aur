@@ -2,7 +2,7 @@
 
 pkgname=dolphin-emu-appimage
 pkgver=2609b
-pkgrel=1
+pkgrel=2
 pkgdesc="A Gamecube and Wii emulator - AppImage version"
 arch=('x86_64')
 url="https://dolphin-emu.org"
@@ -31,7 +31,7 @@ build() {
 package() {
   install -Dm755 "${srcdir}/${_appimage}" "${pkgdir}/opt/dolphin-emu/dolphin-emu.AppImage"
 
-  install -dm755 "${pkgdir}/usr/share/"
+  install -dm644 "${pkgdir}/usr/share/"
   cp -a --no-preserve=mode,ownership "${srcdir}/squashfs-root/usr/share/icons" \
                                      "${pkgdir}/usr/share/"
 
