@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Scalable browser runtime for agents"
 
-pkgver=0.1.3
+pkgver=0.1.4
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,8 +30,8 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[1]}.tar.gz")
 sha256sums=('536b66e2fa513fc00401ac56c38c20fdb03189fc80bc7dc292a64246d0c77e7b')
-sha256sums_x86_64=('7d2b2fcbff44cf8fd087f3dfa8c4fe0e3e51ed912ffe0b32375946551187b391')
-sha256sums_aarch64=('fd137b6117df9027a9221ec8d8b15de886c09dcb2061912de42901294994dc4f')
+sha256sums_x86_64=('4ff70b3dfba4934252e02a09fc4110056f0e9bd4a9ec9a7a06fd5e1602ef01b6')
+sha256sums_aarch64=('acf319bf72f2f0606a2be9354dd766e02ff873b6d09e5bf05f48447d017f24fc')
 
 
 case ${CARCH} in

@@ -1,6 +1,6 @@
 pkgbase = brimp-bin
 	pkgdesc = Scalable browser runtime for agents
-	pkgver = 0.1.3
+	pkgver = 0.1.4
 	pkgrel = 1
 	url = https://github.com/lexiforest/brimp
 	arch = x86_64
@@ -12,11 +12,11 @@ pkgbase = brimp-bin
 	provides = brimp
 	conflicts = brimp
 	options = !strip
-	source = README-0.1.3.md::https://raw.githubusercontent.com/lexiforest/brimp/v0.1.3/README.md
+	source = README-0.1.4.md::https://raw.githubusercontent.com/lexiforest/brimp/v0.1.4/README.md
 	sha256sums = 536b66e2fa513fc00401ac56c38c20fdb03189fc80bc7dc292a64246d0c77e7b
-	source_x86_64 = brimp-x86_64-0.1.3.tgz::https://github.com/lexiforest/brimp/releases/download/v0.1.3/brimp-v0.1.3-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 7d2b2fcbff44cf8fd087f3dfa8c4fe0e3e51ed912ffe0b32375946551187b391
-	source_aarch64 = brimp-aarch64-0.1.3.tgz::https://github.com/lexiforest/brimp/releases/download/v0.1.3/brimp-v0.1.3-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = fd137b6117df9027a9221ec8d8b15de886c09dcb2061912de42901294994dc4f
+	source_x86_64 = brimp-x86_64-0.1.4.tgz::https://github.com/lexiforest/brimp/releases/download/v0.1.4/brimp-v0.1.4-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 4ff70b3dfba4934252e02a09fc4110056f0e9bd4a9ec9a7a06fd5e1602ef01b6
+	source_aarch64 = brimp-aarch64-0.1.4.tgz::https://github.com/lexiforest/brimp/releases/download/v0.1.4/brimp-v0.1.4-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = acf319bf72f2f0606a2be9354dd766e02ff873b6d09e5bf05f48447d017f24fc
 
 pkgname = brimp-bin
