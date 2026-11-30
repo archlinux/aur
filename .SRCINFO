@@ -1,6 +1,6 @@
 pkgbase = spot
 	pkgdesc = A C++17 library for LTL, omega automata manipulation and model checking.
-	pkgver = 2.15.1
+	pkgver = 2.16.3
 	pkgrel = 1
 	url = https://spot.lrde.epita.fr/
 	arch = i686
@@ -10,7 +10,7 @@ pkgbase = spot
 	depends = sh
 	depends = python
 	depends = libtool
-	source = http://www.lrde.epita.fr/dload/spot/spot-2.15.1.tar.gz
-	sha256sums = 65013a2edf3f314854d7619888145f52c8dd36bfd27894d9db9b272d9a16ce4b
+	source = http://www.lrde.epita.fr/dload/spot/spot-2.16.3.tar.gz
+	sha256sums = c17eb7f3d7634c8b4e1587ab37303a118805bbf5740bdd28e90589db3c7d2034
 
 pkgname = spot

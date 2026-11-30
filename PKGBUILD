@@ -3,7 +3,7 @@
 # Contributor: Aaron Schaefer <aaron@elasticdog.com>
 
 pkgname=spot
-pkgver=2.15.1
+pkgver=2.16.3
 pkgrel=1
 pkgdesc="A C++17 library for LTL, omega automata manipulation and model checking."
 arch=('i686' 'x86_64')
@@ -11,7 +11,7 @@ url="https://spot.lrde.epita.fr/"
 license=('GPL3')
 depends=('glibc' 'sh' 'python' 'libtool')
 source=(http://www.lrde.epita.fr/dload/${pkgname}/${pkgname}-${pkgver}.tar.gz)
-sha256sums=('65013a2edf3f314854d7619888145f52c8dd36bfd27894d9db9b272d9a16ce4b')
+sha256sums=('c17eb7f3d7634c8b4e1587ab37303a118805bbf5740bdd28e90589db3c7d2034')
 
 build() {
   cd ${srcdir}/${pkgname}-${pkgver}
