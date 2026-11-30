@@ -1,6 +1,6 @@
 pkgbase = dash-player-git
 	pkgdesc = A video player designed specifically for English learning.一款专为英语学习打造的视频播放器
-	pkgver = 6.19.1.r0.g4e5f551
+	pkgver = 6.23.0.r5.g7624ccb
 	pkgrel = 1
 	url = https://dash-player.solidspoon.xyz/
 	arch = any
@@ -15,13 +15,13 @@ pkgbase = dash-player-git
 	depends = electron45
 	depends = ffmpeg
 	depends = yt-dlp
-	provides = dash-player=6.19.1
+	provides = dash-player=6.23.0
 	conflicts = dash-player
 	source = dash-player.git::git+https://github.com/solidSpoon/DashPlayer.git
 	source = dash-player.js
 	source = dash-player.sh
 	sha256sums = SKIP
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = ace275e253744ca62d2572776df26b947f3c89616239985003126db635fc300e
+	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = dash-player-git
