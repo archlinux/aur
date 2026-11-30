@@ -2,7 +2,7 @@
 pkgname=lotti-bin
 _pkgname=Lotti
 _debname="com.matthiasn.${pkgname%-bin}"
-pkgver=1.1.110+4500
+pkgver=1.1.116+4506
 pkgrel=1
 pkgdesc="A private logbook with a staff of personal AI assistants. Agents read what you record and propose what to do next — you approve the changes. End-to-end encrypted sync between your own devices — servers only ever see ciphertext. Local AI optional."
 arch=('x86_64')
@@ -32,7 +32,7 @@ source=(
 	"${pkgname%-bin}-${pkgver}.tar.gz::${_ghurl}/releases/download/${pkgver}/linux.x64.tar.gz"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('7b9f9e971bd41a8fb9706474f485e28d6de6e3bdacf5b522bce00034d6c8054a'
+sha256sums=('6cbc85a925e222161884638acd03918eda28ee74de2ab0e8cf19036095bc6f94'
 			'd7002fa1a9ae60749490e982fa8a4f4622f7381b02559f5b014df033c0773a3c')
 _install_icons() {
 	local _src="${1:-${srcdir}}" _name="${pkgname%-bin}" _icon _ext _size _dest
