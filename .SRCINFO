@@ -1,0 +1,20 @@
+pkgbase = 18xx-maker-bin
+	pkgdesc = 🚂 Prototyping tool for 18xx games 💸.
+	pkgver = 1.0.0_beta.147
+	pkgrel = 1
+	url = https://18xx-maker.com
+	arch = x86_64
+	license = MIT
+	depends = electron44
+	provides = 18xx-maker=1.0.0_beta.147
+	conflicts = 18xx-maker
+	source = 18xx-maker-1.0.0_beta.147-x86_64.AppImage::https://github.com/18xx-maker/18xx-maker/releases/download/v1.0.0-beta.147/18xx-maker-1.0.0-beta.147-linux-x86_64.AppImage
+	source = LICENSE-1.0.0_beta.147::https://raw.githubusercontent.com/18xx-maker/18xx-maker/v1.0.0-beta.147/LICENSE
+	source = 18xx-maker.js
+	source = 18xx-maker.sh
+	sha256sums = 043ca32d65563ebe7a905029f180801130313bbd0264584a7f103e339334b8e5
+	sha256sums = ca3f115c74f082bf21464ebb0e1cf0694142eb88837553d866889a028278b5f6
+	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+
+pkgname = 18xx-maker-bin
