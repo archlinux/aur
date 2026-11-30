@@ -2,7 +2,7 @@
 # Source of truth for the AUR package; CI copies this folder into the AUR repo on every release.
 
 pkgname=controlcenter-daemon
-pkgver=2.5.5
+pkgver=2.5.6
 pkgrel=1
 pkgdesc="ControlCenter node daemon: telemetry, VMs, services, logs and terminal over an outbound tunnel"
 arch=('x86_64')
