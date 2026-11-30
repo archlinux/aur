@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Forensics and audit toolkit for shell environments"
 
-pkgver=1.1.0
+pkgver=1.2.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,10 +29,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tzst::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[0]}.pkg.tar.zst")
 source_linux_386=("${_appname}-${arch[1]}-${pkgver}.tzst::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[1]}.pkg.tar.zst")
 source_aarch64=("${_appname}-${arch[2]}-${pkgver}.tzst::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[02]}.pkg.tar.zst")
-sha256sums=('fd99602f9d33031fe9957a5fcece68951cd6d0a18b0a1ea06b4fa9fb116c2369'
+sha256sums=('e6df04578dbbdc00d7e0367c1d84a38fe5bc3b7dbd6887886acc38b89ecf9689'
             '9ff9f3810963da568c194ffa007b480c9c66dfc44cbde49c2efcc1fc5508bc37')
-sha256sums_x86_64=('1dd06d4be93724dd63508045cf5bf2499736a9ec511a97cfd083e78e7eee0af2')
-sha256sums_aarch64=('d23d8286b60a165a062d8937dd1d0c99a5b99a68fe77b5ebe3131f094e0ccc8e')
+sha256sums_x86_64=('dd08ae2e745d8fdb9615a6b1047144b31db308a15f946cf614432b43fa0d4b4e')
+sha256sums_aarch64=('b628899d4116b3df7a7a7f4b2b31c4f5b418db4262086a676babf2657cd1d69f')
 
 
 package() {
