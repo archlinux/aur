@@ -7,14 +7,12 @@
 # The upstream CMake project() still hard-codes VERSION 0.2.0, so the
 # release tag is injected via -DSNOW_PACKAGE_VERSION below.
 #
-# v0.3.2 predates KWin 6.8, where the paint* virtuals (and the
-# EffectHandler pass-throughs) return bool instead of void. The effect
-# must match the base class signature and propagate a failed paint, so
-# the patch below adds a return-type guard, applied in prepare(). Drop
-# the patch once upstream ships a release built for KWin 6.8.
+# KWin ABI compatibility (6.6/6.7/6.8 API generations) is handled upstream
+# via CMake compile definitions (SNOW_KWIN_*), so no local patching is
+# needed.
 
 pkgname=kwin-effect-snow
-pkgver=0.3.2
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Native KWin effect that renders falling snow on windows and panels'
 arch=('x86_64')
@@ -25,7 +23,6 @@ makedepends=(
     'kwin'
     'cmake'
     'ninja'
-    'patch'
     'extra-cmake-modules'
     'qt6-base'
     'qt6-declarative'
@@ -39,15 +36,8 @@ makedepends=(
 )
 source=(
     "https://github.com/joepadmiraal/kwin-snow/archive/refs/tags/v${pkgver}.tar.gz"
-    "kwin-6.8-paint-returns-bool.patch"
 )
-sha256sums=('1f464b8980e864011d176e70b1e2f1cf8d049f3fdd87575ce30e1e81b1888653'
-            '18fb60bef449820a861a07a43ab017608968323b352934e9b993403069258aa9')
-
-prepare() {
-    cd "${srcdir}/kwin-snow-${pkgver}"
-    patch -Np2 -i "${srcdir}/kwin-6.8-paint-returns-bool.patch"
-}
+sha256sums=('e279bc328e6b2ff92718291ab8ff1a159f37f1a29e86de91c42496d0954c164d')
 
 build() {
     cmake -B "${srcdir}/build" \
