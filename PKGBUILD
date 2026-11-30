@@ -1,13 +1,13 @@
 # Maintainer: LIghtJUNction <lightjunction.me@gmail.com>
 # SPDX-License-Identifier: 0BSD
 pkgname=nvdriver-git
-pkgver=0.1.0.r43.g7c7ee181af
-pkgrel=4
+pkgver=0.1.0.r44.g95ed491176
+pkgrel=1
 pkgdesc='Experimental Rust NVIDIA kernel modules for the Arch Linux kernel (development snapshot)'
 arch=('x86_64')
 url='https://github.com/LIghtJUNction/nvdriver'
 license=('LicenseRef-Unspecified' 'LicenseRef-NVIDIA-Driver-License-Agreement')
-depends=('linux' 'nvidia-utils')
+depends=('linux' 'nvidia-utils=620.73.04')
 makedepends=('git' 'linux-headers' 'python' 'rustup' 'kmod' 'zstd')
 provides=('nvdriver')
 conflicts=('nvdriver' 'NVIDIA-MODULE' 'nvidia' 'nvidia-dkms' 'nvidia-lts' 'nvidia-340xx')
@@ -23,7 +23,7 @@ source=("nvdriver::git+$url.git#branch=master"
 noextract=("$_gsp_archive")
 sha256sums=('SKIP'
             'fb24dee2f0ecd9515df054975d7409660b123b7db202fdde6bf72d282506132f'
-            'b3d44f8212d0090f68a5436cb64fb75174e06e483b596a6e965561490d0b4391'
+            '0b977c72267bb79db11502a9e13c1dca0c14169ab9e9fa6a627594cff88175e9'
             '3dd604ebd212d4d51286bd7525bc6ca5082a84c3aa859ed26e43ed6da8b3ce73'
             '41db5512f66bcf645cb2a9db8a09579e3c77b89d325db92867661690e8f0f162')
 
