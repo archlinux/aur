@@ -2,7 +2,7 @@
 
 pkgname=rustmusic
 pkgver=0.8.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A high-performance music player built with Rust and Tauri"
 arch=('x86_64' 'aarch64')
 url="https://github.com/LingyunStudio/RustMusic"
@@ -12,9 +12,8 @@ license=('Apache-2.0')
 depends=('alsa-lib' 'cairo' 'dbus' 'gdk-pixbuf2' 'glib2' 'gtk3'
          'libayatana-appindicator' 'libsoup3' 'webkit2gtk-4.1')
 options=('!strip' '!debug')
-# deb 内不含 LICENSE，走 main 分支而非 v${pkgver}：版本升级后 updater 不会更新
-# 无架构后缀的 source=，锚定 tag 会让 LICENSE 永久停在旧版本，旧 tag 删除还会断构建
-source=("LICENSE::https://raw.githubusercontent.com/LingyunStudio/RustMusic/main/LICENSE")
+# updater 不管理两架构共用的 LICENSE；如上游许可变化，须手工核对并更新。
+source=("${pkgname}-LICENSE::https://raw.githubusercontent.com/LingyunStudio/RustMusic/cff1abc919efecb116b05a9fdfc1b3b258013f6b/LICENSE")
 # 写完整字面 URL：updater 遇到含 shell 变量的 URL 会跳过更新
 # （pkgbuild_editor._update_source_field），用 ${pkgver} 模板会让
 # update_source_url 静默失效。上游文件名含版本号，SRCDEST 不会命中旧缓存
@@ -35,5 +34,5 @@ package() {
     mv "${pkgdir}/usr/share/applications/RustMusic.desktop" \
         "${pkgdir}/usr/share/applications/${pkgname}.desktop"
 
-    install -Dm644 "LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+    install -Dm644 "${pkgname}-LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
