@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=plein-git
 _pkgname=Plein
-pkgver=0.16.1.r0.g2a7ec3f
+pkgver=0.17.3.r0.gd252340
 _electronversion=45
 _nodeversion=26
 pkgrel=1
@@ -37,7 +37,7 @@ options=(
 )
 sha256sums=('SKIP'
 			'4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
-			'd1e4e7e73d690e97039739dd1bf8f1eb046c2fd7e44305b15008ad842a503904')
+			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_project_dir() {
 	local _d _f _t _bt= _best= _bs=0
 	while IFS= read -r _d; do
