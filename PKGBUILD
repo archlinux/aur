@@ -2,7 +2,7 @@
 # Source of truth for the AUR package; CI copies this folder into the AUR repo on every release.
 
 pkgname=controlcenter
-pkgver=3.5.5
+pkgver=3.5.6
 pkgrel=1
 pkgdesc="ControlCenter: self-hosted control panel for Linux servers and KVM hosts"
 arch=('any')
