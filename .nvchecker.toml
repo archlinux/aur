@@ -1,0 +1,5 @@
+[rustel-bin]
+source = "github"
+github = "tzfm/rustel"
+use_latest_release = true
+prefix = "v"
