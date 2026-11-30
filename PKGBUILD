@@ -2,7 +2,7 @@
 
 _pkgname=hexon
 pkgname=${_pkgname}-git
-pkgver=r647.af974dd
+pkgver=r778.3490deb
 pkgrel=1
 pkgdesc='heXon is a free and open source twin-stick-shooter created using the Dry game engine.'
 arch=('x86_64')
@@ -22,9 +22,7 @@ pkgver() {
 
 build() {
   cd "${srcdir}/${pkgname}"
-  rm -f Dry
-  ln -s /opt/dry/ Dry
-  qmake heXon.pro "DATADIR=/usr/share"
+  DRY_HOME=/opt/dry/ qmake heXon.pro "DATADIR=/usr/share"
   make
 }
 
