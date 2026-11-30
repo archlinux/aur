@@ -6,7 +6,7 @@ _appname=${_gitname,,}
 pkgname=${_appname}-bin
 pkgdesc="A modern and lightweight file manager for Windows and Linux"
 
-pkgver=0.3.8
+pkgver=0.3.9
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,9 +29,9 @@ options=('!strip')
 source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
-sha256sums=('9d18506f9b59ceaa4f95547c8e4348081f770c6a6bddd98a9c635249a9454082'
+sha256sums=('6979104b697c1bcd8b0e44629edc574d77b238d4997de686c208b5f97fa7016b'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('9e89b4b28f2fbf5ba6f7cf98ca232ee1e43338dbeb5b2e50b4346e5b86970a8d')
+sha256sums_x86_64=('6fea8e3d1607769336e4993d726d0abe80d04909af1ecc256af1e040f0cdb547')
 
 
 package() {

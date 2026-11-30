@@ -1,6 +1,6 @@
 pkgbase = favnyr-bin
 	pkgdesc = A modern and lightweight file manager for Windows and Linux
-	pkgver = 0.3.8
+	pkgver = 0.3.9
 	pkgrel = 1
 	url = https://github.com/GlitchAwakened/Favnyr
 	arch = x86_64
@@ -12,11 +12,11 @@ pkgbase = favnyr-bin
 	provides = favnyr
 	conflicts = favnyr
 	options = !strip
-	source = README-0.3.8.md::https://raw.githubusercontent.com/GlitchAwakened/Favnyr/v0.3.8/README.md
-	source = LICENSE-0.3.8::https://raw.githubusercontent.com/GlitchAwakened/Favnyr/v0.3.8/LICENSE
-	sha256sums = 9d18506f9b59ceaa4f95547c8e4348081f770c6a6bddd98a9c635249a9454082
+	source = README-0.3.9.md::https://raw.githubusercontent.com/GlitchAwakened/Favnyr/v0.3.9/README.md
+	source = LICENSE-0.3.9::https://raw.githubusercontent.com/GlitchAwakened/Favnyr/v0.3.9/LICENSE
+	sha256sums = 6979104b697c1bcd8b0e44629edc574d77b238d4997de686c208b5f97fa7016b
 	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
-	source_x86_64 = favnyr-x86_64-0.3.8.tgz::https://github.com/GlitchAwakened/Favnyr/releases/download/v0.3.8/favnyr-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 9e89b4b28f2fbf5ba6f7cf98ca232ee1e43338dbeb5b2e50b4346e5b86970a8d
+	source_x86_64 = favnyr-x86_64-0.3.9.tgz::https://github.com/GlitchAwakened/Favnyr/releases/download/v0.3.9/favnyr-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 6fea8e3d1607769336e4993d726d0abe80d04909af1ecc256af1e040f0cdb547
 
 pkgname = favnyr-bin
