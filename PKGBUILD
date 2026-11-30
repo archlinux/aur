@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=octo-agent-bin
-pkgver=1.17.24
+pkgver=1.18.0
 pkgrel=1
 pkgdesc="Self-hosted AI agent in a single binary"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/octo_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/octo_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('72043ac4747587a4dc37675b6b903edeb28e88dc8de36e33d8bdad52fbf38365')
-sha256sums_aarch64=('bf6b6f111eed68a139d7481565da95ac4c257c01a9f19bcc8ddbe514bd5e8561')
+sha256sums_x86_64=('2e363539a6af17df7d7f5e523ac13e8245b080476caaabde61edd473befb8fad')
+sha256sums_aarch64=('a0ada14d7c61c79c3c66ed70b713a7cc1d30147a2ca53cd9e06a3b460a0c9635')
 
 package() {
   install -Dm755 "octo" "${pkgdir}/usr/bin/octo"
