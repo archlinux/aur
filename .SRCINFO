@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-si
 	pkgdesc = Sinhala language pack for Firefox Nightly
-	pkgver = 163.0a1.20261129.091950
+	pkgver = 163.0a1.20261130.095155
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-si
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-si-163.0a1.20261129.091950.xpi
-	source = firefox-nightly-i18n-si-163.0a1.20261129.091950.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-163.0a1.si.langpack.xpi
-	sha256sums = 719255bd0c7b5ddf86090bbc6db501827722c19fdfb6680425deb5740fd4b4be
+	noextract = firefox-nightly-i18n-si-163.0a1.20261130.095155.xpi
+	source = firefox-nightly-i18n-si-163.0a1.20261130.095155.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-163.0a1.si.langpack.xpi
+	sha256sums = e7e7a1abc9f233f6e953c35acc675404724c8f259e0f6031a5227ff7c7556029
 
 pkgname = firefox-nightly-i18n-si
