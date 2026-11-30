@@ -1,13 +1,13 @@
 pkgbase = gocryptfs-standalone
 	pkgdesc = Synchronizes a gocryptfs (plaintext names) encrypted directory with a decrypted copy without needing FUSE or admin rights.
-	pkgver = 1.5.1
+	pkgver = 1.6.0
 	pkgrel = 1
 	url = https://tsickert.com/gocryptfs-standalone
 	arch = any
 	license = CC-BY-4.0
 	depends = nodejs>=26
 	optdepends = libsecret: to store passwords of configured pairs in the keychain
-	source = https://registry.npmjs.org/gocryptfs-standalone/-/gocryptfs-standalone-1.5.1.tgz
-	sha256sums = b8d490f24e98e610c71a2e56693ba0583ff02f71f96cdea4e9ab93ac9fe7e717
+	source = https://registry.npmjs.org/gocryptfs-standalone/-/gocryptfs-standalone-1.6.0.tgz
+	sha256sums = b106e3d2b3f2f1898dc45955cf987024612d0a88392b889f86772cacc01806b0
 
 pkgname = gocryptfs-standalone
