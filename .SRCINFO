@@ -1,23 +1,23 @@
 pkgbase = python-hyperspy-gui-ipywidgets
 	pkgdesc = ipywidgets (jupyter) GUI elements for HyperSpy
-	pkgver = 2.1.1
+	pkgver = 2.2.0
 	pkgrel = 1
 	url = https://github.com/hyperspy/hyperspy_gui_ipywidgets
 	arch = any
 	license = GPL-3.0-or-later
-	makedepends = python-setuptools>=64
+	makedepends = python-setuptools>=77
 	makedepends = python-setuptools-scm>=8
 	makedepends = python-wheel
 	makedepends = python-build
 	makedepends = python-installer
-	depends = python-hyperspy>=2.3.0
+	depends = python-hyperspy>=2.6.0
 	depends = python-ipywidgets>=8.0
 	depends = python-link-traits
 	depends = python-ipympl
 	provides = hyperspy-gui-ipywidgets
 	conflicts = hyperspy-gui-ipywidgets
 	replaces = hyperspy-gui-ipywidgets
-	source = https://github.com/hyperspy/hyperspy_gui_ipywidgets/archive/v2.1.1.tar.gz
-	sha256sums = 0cbdde0c26554724045bc8cd34e3975b186b77e94ffa180b22c36a65f14d89aa
+	source = https://github.com/hyperspy/hyperspy_gui_ipywidgets/archive/v2.2.0.tar.gz
+	sha256sums = eba09a495505cbfbfab2500c192f1e674cb3abb24c129621791723ea77814803
 
 pkgname = python-hyperspy-gui-ipywidgets

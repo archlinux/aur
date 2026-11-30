@@ -4,14 +4,14 @@
 #
 pkgname=python-hyperspy-gui-ipywidgets
 pkginst=hyperspy_gui_ipywidgets
-pkgver=2.1.1
+pkgver=2.2.0
 pkgrel=1
 pkgdesc="ipywidgets (jupyter) GUI elements for HyperSpy" 
 arch=('any')
 url="https://github.com/hyperspy/hyperspy_gui_ipywidgets"
 license=('GPL-3.0-or-later')
 
-depends=('python-hyperspy>=2.3.0'
+depends=('python-hyperspy>=2.6.0'
          'python-ipywidgets>=8.0'
          'python-link-traits'
          'python-ipympl' # for convenience
@@ -19,7 +19,7 @@ depends=('python-hyperspy>=2.3.0'
 
 #optdepends=()
 
-makedepends=('python-setuptools>=64'
+makedepends=('python-setuptools>=77'
              'python-setuptools-scm>=8'
              'python-wheel'
              'python-build'
@@ -43,4 +43,4 @@ package() {
   python -m installer --destdir="$pkgdir" dist/*.whl
 }
 
-sha256sums=('0cbdde0c26554724045bc8cd34e3975b186b77e94ffa180b22c36a65f14d89aa')
+sha256sums=('eba09a495505cbfbfab2500c192f1e674cb3abb24c129621791723ea77814803')
