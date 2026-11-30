@@ -1,16 +1,18 @@
-# Maintainer: Javier Tia <floss@jetm.me>
+# Maintainer: Felipe BF <fprgw32 at gmail dot com>
+# Contributor: Javier Tia <floss@jetm.me>
 
 pkgname=ytcui
-pkgver=4.1.0
+pkgver=5.0.4
 pkgrel=1
 pkgdesc='A lightweight terminal-based YouTube client written in C++'
 arch=('x86_64')
 url="https://github.com/MilkmanAbi/${pkgname}"
 license=('MIT')
+conflicts=(ytcui-bin)
 depends=(yt-dlp ncurses mpv curl libsixel)
 makedepends=(git)
 optdepends=('chafa: thumbnail rendering on non-sixel terminals')
-conflicts=(ytcui-bin)
+
 source=("git+${url}.git")
 b2sums=('SKIP')
 
