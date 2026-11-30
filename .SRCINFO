@@ -1,6 +1,6 @@
 pkgbase = kodi-addon-visualization-lactea
 	pkgdesc = Lactea visualizer for Kodi: MilkDrop 2/3 and projectM-compatible presets rendered by a pure-Rust engine on wgpu
-	pkgver = 21.0.1
+	pkgver = 21.0.2
 	pkgrel = 1
 	url = https://github.com/M0Rf30/visualization.lactea
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = kodi-addon-visualization-lactea
 	depends = libgl
 	optdepends = projectm-presets-m0rf30-git: preset collection
 	optdepends = projectm-presets: preset collection
-	source = kodi-addon-visualization-lactea-21.0.1.tar.gz::https://github.com/M0Rf30/visualization.lactea/archive/refs/tags/v21.0.1.tar.gz
-	sha256sums = fff96bbb0f08da7d6ee74ba17613a46cf0ba2350a68d47127ff99c5d9968815e
+	source = kodi-addon-visualization-lactea-21.0.2.tar.gz::https://github.com/M0Rf30/visualization.lactea/archive/refs/tags/v21.0.2.tar.gz
+	sha256sums = 61befd59d27f7560bb8bdb37129e81a1bf103f9aca02590997326485b4809b36
 
 pkgname = kodi-addon-visualization-lactea
