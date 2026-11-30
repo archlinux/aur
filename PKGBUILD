@@ -2,12 +2,13 @@
 
 pkgname=signal-desktop-git
 _pkgname=Signal-Desktop
-pkgver=7.89.0.alpha.1.r23.g753766e4de
+pkgver=8.39.0.alpha.1.r66.g01e5971945
 pkgrel=1
 pkgdesc="Signal Private Messenger for Linux"
 license=('AGPL-3.0-only')
-arch=('x86_64')
+arch=('x86_64' 'aarch64')
 url="https://signal.org"
+install="${pkgname}.install"
 provides=('signal-desktop')
 conflicts=('signal-desktop')
 depends=(
@@ -16,15 +17,16 @@ depends=(
   'cairo' 'libcairo.so'
   'dbus' 'libdbus-1.so'
   'expat' 'libexpat.so'
-  'gcc-libs'
   'glib2' 'libgio-2.0.so'
   'glibc'
   'gtk3'
   'hicolor-icon-theme'
   'libcups'
   'libdrm'
+  'libgcc'
   'libnotify'
   'libpulse'
+  'libstdc++' 'libstdc++.so'
   'libx11'
   'libxcb'
   'libxcomposite'
@@ -45,6 +47,7 @@ makedepends=(
   'libxcrypt-compat'
   'node-gyp'
   'nodejs'
+  'npm'
   'pnpm'
   'python'
   'jq'
@@ -52,12 +55,15 @@ makedepends=(
 optdepends=('xdg-desktop-portal: Screensharing with Wayland')
 source=(
   "git+https://github.com/signalapp/${_pkgname}.git"
-  "${_pkgname,,}.desktop"
+  "signal.desktop"
+  "${pkgname}.sh"
 )
 sha256sums=('SKIP'
-            'bf388df4b5bbcab5559ebbf220ed4748ed21b057f24b5ff46684e3fe6e88ccce')
+            'bf388df4b5bbcab5559ebbf220ed4748ed21b057f24b5ff46684e3fe6e88ccce'
+            '37701c610829ea3d0ae984b468ef83870fb75358396feb85b5f13f69cdbf1e68')
 b2sums=('SKIP'
-        'ffb8f7bab4fd84aacf13e7b6d2835daf449b6650b4b3fa723456792ba7fb6cae352928fea11cb030510d558ce30036ff5a1513444f067b94c7fff0158b4f2265')
+        'ffb8f7bab4fd84aacf13e7b6d2835daf449b6650b4b3fa723456792ba7fb6cae352928fea11cb030510d558ce30036ff5a1513444f067b94c7fff0158b4f2265'
+        '3b52b3e8530652472560fbc83f709cd1377210098c81b84cb9b14a985fbfcb349897843bb995cb772de31568517e038b497277b2fddca18b4a6dba5315d1a7c1')
 
 pkgver() {
   # Grab version from package.json and append revisions since and last git commit_hash.
@@ -82,8 +88,15 @@ prepare() {
   # Install dependencies for sticker-creator
   pnpm install --dir sticker-creator
 
+  # Configure electron-builder's Linux target for the current Arch architecture.
+  case "${CARCH}" in
+    "aarch64") electron_arch="arm64" ;;
+    *) electron_arch="x64" ;;
+  esac
+  node scripts/prepare_linux_build.mjs deb "${electron_arch}"
+
   # Install dependencies for signal-desktop
-  pnpm install
+  pnpm install --frozen-lockfile
 }
 
 build() {
@@ -99,14 +112,32 @@ build() {
 package() {
   cd "${_pkgname}"
 
-  install -d "${pkgdir}/usr/"{lib,bin}
-  cp -a release/linux-unpacked "${pkgdir}/usr/lib/${_pkgname,,}"
-  ln -s "/usr/lib/${_pkgname,,}/${_pkgname,,}" "${pkgdir}/usr/bin/"
+  case "${CARCH}" in
+    "aarch64") folder="linux-arm64-unpacked" ;;
+    *) folder="linux-unpacked" ;;
+  esac
+
+  install -d "${pkgdir}/usr/lib"
+  # fakeroot owns the tree, so file ownership need not be copied
+  cp -a --no-preserve=ownership "release/${folder}" "${pkgdir}/usr/lib/${_pkgname,,}"
+
+  # Launcher
+  install -Dm755 "${srcdir}/${pkgname}.sh" "${pkgdir}/usr/bin/${_pkgname,,}"
+
   chmod u+s "${pkgdir}/usr/lib/${_pkgname,,}/chrome-sandbox"
 
-  install -Dm 644 "../${_pkgname,,}.desktop" -t "${pkgdir}/usr/share/applications"
+  install -Dm 644 "../signal.desktop" -t "${pkgdir}/usr/share/applications"
   for i in 16 24 32 48 64 128 256 512 1024; do
     install -Dm 644 "build/icons/png/${i}x${i}.png" \
       "${pkgdir}/usr/share/icons/hicolor/${i}x${i}/apps/${_pkgname,,}.png"
+  done
+
+  # move the polkit actions into the correct place. See also
+  # https://github.com/signalapp/Signal-Desktop/blob/v8.30.0/patches/app-builder-lib.patch#L155-L181
+  install -d "${pkgdir}/usr/share/polkit-1/actions"
+  for _policy in enable-backups view-aep plaintext-export; do
+    mv "${pkgdir}/usr/lib/${_pkgname,,}/resources/org.signalapp.${_policy}.policy" \
+      "${pkgdir}/usr/share/polkit-1/actions/org.signalapp.${_pkgname,,}.${_policy}.policy"
+    chmod 644 "${pkgdir}/usr/share/polkit-1/actions/org.signalapp.${_pkgname,,}.${_policy}.policy"
   done
 }
