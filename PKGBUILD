@@ -1,13 +1,13 @@
 # Maintainer: Jenrikku (JkKU)
 pkgname=autumn-bin
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A WIP 3D Land stage editor."
 arch=('x86_64' 'aarch64')
 url="https://github.com/Jenrikku/Autumn"
 license=('GPL-3.0-only')
 depends=('dotnet-runtime>=10.0' 'hicolor-icon-theme' 'glfw')
-makedepends=('dotnet-sdk-10.0' 'git' 'unzip')
+makedepends=('git' 'unzip')
 provides=('autumn')
 conflicts=('autumn')
 source=("autumn.desktop"
