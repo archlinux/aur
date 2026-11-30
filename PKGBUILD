@@ -2,7 +2,7 @@
 # Maintainer: Raj Nakarja <raj@siliconwitchery.com>
 
 pkgname='scry-bin'
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='A terminal email client with a browser viewer'
 url='https://github.com/siliconwitch/scry'
@@ -12,10 +12,10 @@ provides=('scry')
 conflicts=('scry')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/siliconwitch/scry/releases/download/v${pkgver}/scry_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('8103b3aea83a44fdc4b18c02541fb1e8fdc8385632d0215adad9f35ef5401d2c')
+sha256sums_aarch64=('ff1593d8e3c0662f081dbb9206ae47684ceaebc3cfe9baedec6f1a4733effde4')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/siliconwitch/scry/releases/download/v${pkgver}/scry_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('caabab8eda8b827d1a269527ff9736380e54c5f19a40b9ef64d3be792ec6c220')
+sha256sums_x86_64=('6d782fd75ad7b19bdf488823b1da3d179c5fd64d5f17f4fce3a9a723b294c3f5')
 
 package() {
   install -Dm755 "./scry" "${pkgdir}/usr/bin/scry"
