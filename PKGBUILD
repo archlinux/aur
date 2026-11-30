@@ -1,13 +1,15 @@
 # Maintainer: Jenrikku (JkKU)
 pkgname=autumn-git
-pkgver=r609.8b59552
+pkgver=r617.8c7456d
 pkgrel=1
 pkgdesc="A WIP 3D Land stage editor."
-arch=('x86_64')
+arch=('x86_64' 'aarch64')
 url="https://github.com/Jenrikku/Autumn"
 license=('GPL-3.0-only')
-depends=('dotnet-runtime>=10.0' 'hicolor-icon-theme')
+depends=('dotnet-runtime>=10.0' 'hicolor-icon-theme' 'glfw')
 makedepends=('dotnet-sdk-10.0' 'git')
+provides=('autumn')
+conflicts=('autumn')
 source=("git+https://github.com/Jenrikku/Autumn.git"
         "autumn.desktop"
         "autumn.svg")
@@ -29,7 +31,9 @@ pkgver() {
 build() {
 	cd "Autumn"
 	export DOTNET_CLI_TELEMETRY_OPTOUT=1
-	dotnet publish -c Release -r linux-x64 -o "$srcdir/publish" ./Autumn
+
+	[[ "$CARCH" == "x86_64" ]] && _runtime="linux-x64" || _runtime="linux-arm64"
+	dotnet publish -c Release -r $_runtime -o "$srcdir/publish" -p Version=0 ./Autumn
 
 	cd "$srcdir/publish/"
 	rm *.pdb

@@ -1,14 +1,18 @@
 pkgbase = autumn-git
 	pkgdesc = A WIP 3D Land stage editor.
-	pkgver = r609.8b59552
+	pkgver = r617.8c7456d
 	pkgrel = 1
 	url = https://github.com/Jenrikku/Autumn
 	arch = x86_64
+	arch = aarch64
 	license = GPL-3.0-only
 	makedepends = dotnet-sdk-10.0
 	makedepends = git
 	depends = dotnet-runtime>=10.0
 	depends = hicolor-icon-theme
+	depends = glfw
+	provides = autumn
+	conflicts = autumn
 	options = !strip
 	options = !debug
 	source = git+https://github.com/Jenrikku/Autumn.git
