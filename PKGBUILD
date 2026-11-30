@@ -2,9 +2,9 @@
 
 pkgname=netron-with-mime-bin
 _pkgname=Netron
-pkgver=9.3.7
+pkgver=9.3.8
 _electronversion=45
-pkgrel=2
+pkgrel=1
 pkgdesc="Visualizer for neural network, deep learning and machine learning models (Prebuilt, system-wide electron, with MIME file associations)"
 arch=('x86_64')
 url="https://netron.app/"
@@ -26,7 +26,7 @@ source_x86_64=("netron-${pkgver}-amd64.deb::${_ghurl}/releases/download/v${pkgve
 sha256sums=('535cb2c7c8990f967c106e3035e4df8d3e070144af1163b86c8bb58b65fe5e88'
             'bfc878da35b701d2ddf602b89c44c85ba409b908d5c03842c5044ce80e6b2bb0'
             'b65f75c354a52e15610c45d5e92359ee7af2c919ff6af204badaa2ead7833e2b')
-sha256sums_x86_64=('401a1101e47faa69574cd6bbaa8b23f4490d765eeb3948b544d76e1db4ac92cc')
+sha256sums_x86_64=('ca570e8b503e4dcd166a97b0e7a7e524500d661516aa2c76424f030e52c16564')
 
 _check_electron_version() {
     echo "Verifying Electron version..."
