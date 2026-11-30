@@ -1,7 +1,7 @@
 # Maintainer: illusory <becomeillusory@gmail.com>
 # 自用维护：仅信任官方 GitHub release 资产，sha256 锁定官方 SHA256SUMS.txt。
 pkgname=gridcraft-private-bin
-pkgver=0.19.1
+pkgver=0.20.0
 pkgrel=4
 pkgdesc='自用维护：开源 clean-room 版 Microsoft Excel 替代（电子表格），上游 storytold/gridcraft'
 arch=('x86_64')
@@ -27,7 +27,7 @@ optdepends=('alsa-lib: sound support'
             'xdg-desktop-portal: native desktop integration and file dialogs'
             'cups: printing support')
 source=("${_gh_mirror}https://github.com/storytold/gridcraft/releases/download/v${pkgver}/gridcraft-${pkgver}-linux-x86_64.pkg.tar.zst")
-sha256sums=('ab8f44806b81e79ead6d408bf8f9f63bb896330380ec30a71b70359edcf66d44')
+sha256sums=('08622ad815deaa6559b8d0db7b8dc5d014544daf944fb1a9d03af79aa73d597d')
 
 package() {
   bsdtar -xf "$srcdir/gridcraft-$pkgver-linux-x86_64.pkg.tar.zst" \
