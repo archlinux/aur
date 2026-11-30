@@ -2,7 +2,7 @@
 # Contributor: Rowan <rowan@zeusteam.dev>
 pkgname=ferron-bin
 pkgver=2.8.1
-pkgrel=12
+pkgrel=13
 pkgdesc='A fast, modern web server written in Rust (prebuilt binaries)'
 arch=('x86_64' 'i686' 'armv7h' 'aarch64' 'riscv64')
 url='https://ferron.sh'
@@ -23,7 +23,7 @@ case "$CARCH" in
 esac
 
 _commit=8ac3f138f1a37c2c18bb74338d718e06946dcb83
-source=("ferron-LICENSE::https://raw.githubusercontent.com/ferronweb/ferron/$_commit/LICENSE")
+source=("LICENSE::https://raw.githubusercontent.com/ferronweb/ferron/$_commit/LICENSE")
 sha256sums=('c1db5c351e357ea68362c01faff8dc046c59e1d7466317f64482c2a6d3e6a695')
 
 _archive="ferron-$pkgver-$_arch-unknown-linux-gnu${_abi}.zip"
@@ -64,7 +64,7 @@ package() {
         fi
         install -Dm755 "$binary" "$pkgdir/usr/bin/$binary"
     done
-    install -Dm644 "$srcdir/ferron-LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
     cp -r wwwroot "$pkgdir/usr/share/ferron/wwwroot"
     cat > "$pkgdir/usr/share/ferron/ferron.kdl.default" << 'EOF'
 // Global-only configuration
