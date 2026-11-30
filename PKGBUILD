@@ -6,7 +6,7 @@
 # fills in the checksums with updpkgsums.
 pkgname=arenahub-bin
 _pkgname=ArenaHub
-pkgver=0.4.2
+pkgver=0.4.3
 pkgrel=1
 pkgdesc="Installer and launcher for Quake III Arena, Team Arena and classic mods"
 arch=('x86_64')
@@ -26,7 +26,7 @@ options=('!strip' '!debug')
 source=("$_pkgname-$pkgver-linux-x64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-linux-x64.tar.gz"
         "arenahub-$pkgver.svg::https://raw.githubusercontent.com/Evilchuck666/$_pkgname/v$pkgver/assets/icons/arenahub.svg"
         'arenahub.desktop')
-sha256sums=('11b92fec555e4f2098f6eac375ff3ed89f16512d5568f335e3efc264445345aa'
+sha256sums=('dab007b86a60809b27785d411cf38a208fb0398fc0a19a849b6e50eecee64f22'
             '442267b4dcc8fda76ade20e912d8563da4c811e864ba197ea171f097ebb21da5'
             '05e21ea59cedf7d789557cad4b83251056896495bb0159b082b115776929eab8')
 
