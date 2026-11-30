@@ -1,13 +1,13 @@
 pkgbase = azros-agent
 	pkgdesc = Azros Agent - the Azros coding agent on its own, building into your AzrOS Workspace
-	pkgver = 0.1.73
+	pkgver = 0.1.74
 	pkgrel = 1
 	url = https://agentics.co.za
 	arch = x86_64
 	license = custom
 	options = !strip
 	options = !debug
-	source = azros-agent-0.1.73-x86_64.AppImage::https://repo.agentics.co.za/x86_64/azros-agent-0.1.73-x86_64.AppImage
-	sha512sums = e9a7dc535fc6189e85976f301ed3647ef23b10dab27d4faa20cf53d315f2171acdad7139b7f333ac7170c6e147c5bc326aa5a3e26c98d3b5a6768ddd4ac23d6b
+	source = azros-agent-0.1.74-x86_64.AppImage::https://repo.agentics.co.za/x86_64/azros-agent-0.1.74-x86_64.AppImage
+	sha512sums = 2f3ec4e6fb0f1509c9f4780bff867383dcf1cbd3f360b18acd3b837245be4d5ee7ec91b5f9e8ca8e7388ea90dc2f28b8e258f746ad4de932b381f7a1d7706f74
 
 pkgname = azros-agent
