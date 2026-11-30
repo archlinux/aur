@@ -1,6 +1,6 @@
 pkgbase = easyeda-bin
 	pkgdesc = A Simple and Powerful Electronic Circuit Design Tool
-	pkgver = 6.5.51
+	pkgver = 6.5.61
 	pkgrel = 1
 	url = https://easyeda.com/
 	arch = x86_64
@@ -12,7 +12,8 @@ pkgbase = easyeda-bin
 	depends = alsa-lib
 	provides = easyeda
 	conflicts = easyeda
-	source = easyeda-6.5.51.zip::https://image.easyeda.com/files/easyeda-linux-x64-6.5.51.zip
-	sha256sums = 40b85f629635a1ae3e2b34c124f963d6dc9bf4de6254c794f7b12c5dd95c2f02
+	options = !debug
+	source = easyeda-6.5.61.zip::https://image.easyeda.com/files/easyeda-linux-x64-6.5.61.zip
+	sha256sums = 28136f62b0dac9b4051ca0e467d69ab2c58b18360b4656d21ff9bfc15ccb6777
 
 pkgname = easyeda-bin
