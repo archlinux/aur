@@ -1,6 +1,6 @@
 pkgbase = network-doctor
 	pkgdesc = A network troubleshooting TUI that turns interface, DNS, TCP, TLS, HTTP, proxy, and path-MTU checks into one plain-English diagnosis
-	pkgver = 2.3.1
+	pkgver = 2.4.0
 	pkgrel = 1
 	url = https://github.com/heymaikol/network-doctor
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = network-doctor
 	provides = netdoc
 	provides = netdoc-sim
 	options = !strip
-	source = network-doctor-2.3.1.tgz::https://github.com/heymaikol/network-doctor/archive/v2.3.1.tar.gz
-	sha256sums = 6f1307de31733389fd3968fdb3fc296e4f4cc75aa7f35d4c9806256d60d4636d
+	source = network-doctor-2.4.0.tgz::https://github.com/heymaikol/network-doctor/archive/v2.4.0.tar.gz
+	sha256sums = c0b03768afbae605dec89797088e4fcf754b7d5ce5910c2602830eda75760171
 
 pkgname = network-doctor
