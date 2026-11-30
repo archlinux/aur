@@ -2,7 +2,7 @@
 
 _pkgname=edddy
 pkgname=${_pkgname}-git
-pkgver=r572.b879512
+pkgver=r644.dccf602
 pkgrel=1
 pkgdesc='Thee block-based map editor'
 arch=('x86_64')

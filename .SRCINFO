@@ -1,6 +1,6 @@
 pkgbase = edddy-git
 	pkgdesc = Thee block-based map editor
-	pkgver = r572.b879512
+	pkgver = r644.dccf602
 	pkgrel = 1
 	url = https://gitlab.com/luckeyproductions/tools/edddy
 	arch = x86_64
