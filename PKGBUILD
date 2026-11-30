@@ -2,7 +2,7 @@
 # Contributor: sukanka <su975853527@gmail.com>
 
 _pkgname=stars
-_pkgver=0.7-3
+_pkgver=0.7-4
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -71,8 +71,8 @@ optdepends=(
   r-zoo
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('5de2bee88edeb66ddd4f40a76f22bf28')
-b2sums=('cdcb6dfcdc0e826e53a9cc2b2ab9ba5312fe1cf741cb8ec59262a7f7904eefb41998364558665c3d3b09022b3d8ee6788c95a4290cce0841d2ba4a27e9c74aee')
+md5sums=('a61474bd3acf11147603dc28d6349253')
+b2sums=('bce78cd724d784735af979ec2511ef47a4c1b16ab93079d761562f56f9350327000439066ac30c14b6a02eae29ae60c03cf6d7dff6b2de69d287efcc7106e3ad')
 
 build() {
   mkdir build
