@@ -1,0 +1,19 @@
+pkgbase = miyu-tui
+	pkgdesc = Miyu, an AI assistant that runs on your own computer: the terminal interface
+	pkgver = 2026.11.0rc6
+	pkgrel = 1
+	url = https://github.com/miyu-agent/miyu
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-or-later
+	depends = miyu-core=2026.11.0rc6
+	depends = glibc
+	depends = gcc-libs
+	options = !strip
+	options = !debug
+	source_x86_64 = miyu-tui-2026.11.0-rc.6-linux-x86_64.tar.gz::https://github.com/miyu-agent/miyu/releases/download/v2026.11.0-rc.6/tui-2026.11.0-rc.6-linux-x86_64.tar.gz
+	sha256sums_x86_64 = eb33a972279a4568cbaddb53dc6314b1b2af27acf6e987e2e970bc442dda03df
+	source_aarch64 = miyu-tui-2026.11.0-rc.6-linux-aarch64.tar.gz::https://github.com/miyu-agent/miyu/releases/download/v2026.11.0-rc.6/tui-2026.11.0-rc.6-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 089c8ce0852965bec953f986055605a4cc17970a65614ed8bd64fc165bf5e30d
+
+pkgname = miyu-tui
