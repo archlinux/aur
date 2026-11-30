@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=blanc-bin
 _pkgname=Blanc
-pkgver=1.52.0
+pkgver=1.53.0
 _electronversion=45
 pkgrel=1
 pkgdesc="Open-source desktop browser with a minimal Island interface, built-in ad and tracker blocking, private tabs."
@@ -20,10 +20,10 @@ source=(
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('a32c985be6709489ddab1895b2bba930bd888a9ae02e8390e5e7eeb784c78d13'
+sha256sums=('294fab3aff2cd1546b62d89558d2a0ad17ca715a7f786437934dd193f98df9b9'
             '2ed3f1dce1cdce4260ece8e13f7bb6e367be1b9766b479624c0f4c4cf6701369'
-            '562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627'
-            'd1e4e7e73d690e97039739dd1bf8f1eb046c2fd7e44305b15008ad842a503904')
+            '4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
+            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_app_dir() {
 	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
