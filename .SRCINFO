@@ -1,21 +1,30 @@
 pkgbase = llama.cpp-cuda-git
 	pkgdesc = Port of Facebook's LLaMA model in C/C++ (with NVIDIA CUDA optimizations)
-	pkgver = b12670.r9.af5c58347f
+	pkgver = b12855.r0.9a278b02b8
 	pkgrel = 1
 	url = https://github.com/ggml-org/llama.cpp
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	makedepends = cmake
+	makedepends = cmake>=4.4
 	makedepends = gcc
 	makedepends = git
 	makedepends = ninja
 	depends = cuda
-	depends = gcc-libs
+	depends = libcublas.so
+	depends = libcudart.so
 	depends = glibc
+	depends = libgcc
+	depends = libgcc_s.so
+	depends = libgomp
+	depends = libgomp.so
+	depends = libstdc++
+	depends = libstdc++.so
 	depends = nccl
 	depends = nvidia-utils
 	depends = openssl
+	depends = libcrypto.so
+	depends = libssl.so
 	optdepends = ccache: greatly reduce package re-build time
 	optdepends = rdma-core: RDMA transport for RPC (rebuild with _aur_llamacpp_cmakeopts="-DGGML_RPC_RDMA=ON")
 	optdepends = python-numpy: needed for convert_hf_to_gguf.py
