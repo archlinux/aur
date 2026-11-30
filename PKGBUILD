@@ -1,7 +1,7 @@
 # Maintainer: oysstu <oysstu at gmail dot com>
 
 pkgname=gz-physics8
-pkgver=8.5.0
+pkgver=8.5.1
 pkgrel=1
 _pkgmaj=${pkgver%%.*}
 _pkgbase=${pkgname::-${#_pkgmaj}}
@@ -30,7 +30,7 @@ optdepends=(
 )
 provides=("${_pkgbase}=${_pkgmaj}")
 source=("https://github.com/gazebosim/${_pkgbase}/archive/${pkgname}_${pkgver}.tar.gz")
-sha256sums=('3e0a2ca7cff8a823023c5fea0ac6ba9eed8d2b385f07a1c114c262d979cc57e9')
+sha256sums=('dbff0910f1efbe91d20563a09e40ef2a4363969799fbb123a892c2e11060e395')
 
 _build_dir="${_pkgbase}-${pkgname}_${pkgver}/build"
 
