@@ -1,0 +1,30 @@
+pkgbase = 0security-bin
+	pkgdesc = Persistent AI security agents that find and fix security risks (prebuilt, includes foxguard)
+	pkgver = 0.47.0
+	pkgrel = 1
+	url = https://github.com/0sec-labs/0security
+	arch = x86_64
+	arch = aarch64
+	license = MIT OR Apache-2.0
+	provides = 0security=0.47.0
+	provides = foxguard
+	conflicts = 0security
+	conflicts = foxguard
+	options = !strip
+	options = !debug
+	source = LICENSE-MIT-0.47.0::https://raw.githubusercontent.com/0sec-labs/0security/v0.47.0/LICENSE-MIT
+	source = LICENSE-APACHE-0.47.0::https://raw.githubusercontent.com/0sec-labs/0security/v0.47.0/LICENSE-APACHE
+	source = README-0.47.0.md::https://raw.githubusercontent.com/0sec-labs/0security/v0.47.0/README.md
+	sha256sums = d9e77d5f395475a2334ed5258000ca8d6d5ec896ed9fe281f229c076ea04d9c3
+	sha256sums = 9b99582fe11a8bccd147a2e0f0d9a033ba9d6841c47995e0661a47ff34631778
+	sha256sums = c8077ee03c8493d217a64e1075c4767ad59134366f5c7580da276428a6af4122
+	source_x86_64 = 0security-0.47.0-x86_64::https://github.com/0sec-labs/0security/releases/download/v0.47.0/0security-linux-x64
+	source_x86_64 = foxguard-0.47.0-x86_64::https://github.com/0sec-labs/0security/releases/download/v0.47.0/foxguard-linux-x64
+	sha256sums_x86_64 = 389767b75da548c66b22bffe2d54d1e5a8d07b0decaf07e3f511c16046aa64a6
+	sha256sums_x86_64 = 33bbe771319ead6d1acf24ea88176be426cb19d3d54f63d14476e6027f14a696
+	source_aarch64 = 0security-0.47.0-aarch64::https://github.com/0sec-labs/0security/releases/download/v0.47.0/0security-linux-arm64
+	source_aarch64 = foxguard-0.47.0-aarch64::https://github.com/0sec-labs/0security/releases/download/v0.47.0/foxguard-linux-arm64
+	sha256sums_aarch64 = b5a12c82a370a488288b441cb95d047a9c112657f47138d241a9f817be5f1b6e
+	sha256sums_aarch64 = a933c985532519b582fc9f24b366fa6f2dac040d9795eb8226432271e5885b1d
+
+pkgname = 0security-bin
