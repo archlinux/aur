@@ -1,6 +1,6 @@
 # Maintainer: Martin Kopecký <kopecky@thekrew.app>
 pkgname=spot-bin
-pkgver=0.10.4
+pkgver=0.10.5
 pkgrel=1
 pkgdesc='TOML+CSS dialog runtime for Wayland (layer-shell overlays), prebuilt binary'
 arch=('x86_64')
@@ -17,9 +17,9 @@ source=("spot-linux-x64-$pkgver::$_release/spot-linux-x64"
         "spot-mod-host-linux-x64-$pkgver::$_release/spot-mod-host-linux-x64"
         "spot-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 noextract=("spot-linux-x64-$pkgver" "spot-mod-host-linux-x64-$pkgver")
-sha256sums=('8fd726e567a600d57dfcfbffe1f93d2d16065fd04433f619ae372e149b7a2f97'
+sha256sums=('352525ccfca9da5e37b1af7bf8b4cb3300875230ddf3b106d2764599a4b10d16'
             'fb62a5b78e065f1f98220bd5c3f66db2ceb4120d804779d072aa199a0317aa79'
-            '9f2b2f9842639c7e3ca13c339dd2a538e370844bb61add14a6ab2375636810f2')
+            '650094505f13e73092a6fa8784e27ddf47c12d266c2048f02f3b3d8fa8a727fd')
 
 package() {
   install -Dm755 "$srcdir/spot-linux-x64-$pkgver" "$pkgdir/usr/bin/spot"
@@ -31,6 +31,7 @@ package() {
   # examples/ has a demo/ subdirectory, which `install -t ... examples/*` would refuse
   cp -r examples "$pkgdir/usr/share/doc/spot/"
   [ ! -d docs ] || cp -r docs "$pkgdir/usr/share/doc/spot/"   # absent before v0.2.1
+  [ ! -d schema ] || { install -d "$pkgdir/usr/share/spot" && cp -r schema "$pkgdir/usr/share/spot/"; }
   [ ! -f packaging/systemd/spot.service ] ||   # absent before v0.4.1
     install -Dm644 packaging/systemd/spot.service "$pkgdir/usr/lib/systemd/user/spot.service"
 }
