@@ -1,6 +1,6 @@
 # Maintainer: jiutong <jiutong@localhost>
 pkgname=mayoi-bin
-pkgver=0.23.5
+pkgver=0.23.6
 pkgrel=1
 pkgdesc="A small, fast code editor written in Go with a native GPU-drawn UI (no webview, no Electron)"
 arch=('x86_64' 'aarch64')
@@ -12,9 +12,9 @@ source_x86_64=("https://github.com/sorrycc/Mayoi/releases/download/v${pkgver}/ma
 	"https://raw.githubusercontent.com/sorrycc/Mayoi/v${pkgver}/LICENSE")
 source_aarch64=("https://github.com/sorrycc/Mayoi/releases/download/v${pkgver}/mayoi-${pkgver}-linux-arm64.tar.gz"
 	"https://raw.githubusercontent.com/sorrycc/Mayoi/v${pkgver}/LICENSE")
-sha256sums_x86_64=('74038c12fc8449d615f7fc52265845f7c24165060bd1d9dd66a88498a3752037'
+sha256sums_x86_64=('ad953306f79165e6e3b55082cd6ea60f6074b5c3dc5c654a08c488096a813430'
                    'd0ab3d39f23b23a30fdfff2039f533588c766cc7624ce6a8ac414975e76652e1')
-sha256sums_aarch64=('8038f87a9997c4d6e3f0fbd5941b7ae44970b10952b88ccaf2e95fc6d0beac19'
+sha256sums_aarch64=('986b8b6c91f98893258e384c207702b2715c20fe1ed7ab7b4a683939c8925714'
                     'd0ab3d39f23b23a30fdfff2039f533588c766cc7624ce6a8ac414975e76652e1')
 
 package() {
