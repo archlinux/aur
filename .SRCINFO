@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-ms
 	pkgdesc = Malay language pack for Firefox Nightly
-	pkgver = 163.0a1.20261129.091950
+	pkgver = 163.0a1.20261130.095155
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-ms
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-ms-163.0a1.20261129.091950.xpi
-	source = firefox-nightly-i18n-ms-163.0a1.20261129.091950.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-163.0a1.ms.langpack.xpi
-	sha256sums = 60f08e3d9689c71bb2c083e3c58b0d406fc722a91aea0e6891f08eb5d1c166a8
+	noextract = firefox-nightly-i18n-ms-163.0a1.20261130.095155.xpi
+	source = firefox-nightly-i18n-ms-163.0a1.20261130.095155.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-163.0a1.ms.langpack.xpi
+	sha256sums = a6d154673745b5b28c53ff16d4417e00bc3c34791d4c373ab7c6487aeba999dc
 
 pkgname = firefox-nightly-i18n-ms
