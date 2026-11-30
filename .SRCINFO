@@ -1,6 +1,6 @@
 pkgbase = anicraft
 	pkgdesc = vibe coded clean-room reimplementation of Adobe Animate
-	pkgver = 0.2.1
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://getartcraft.com/apps/anicraft
 	arch = x86_64
@@ -11,8 +11,8 @@ pkgbase = anicraft
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = libgcc
-	source = https://github.com/storytold/anicraft/archive/refs/tags/v0.2.1/anicraft-0.2.1.tar.gz
-	sha256sums = af9a49e30bfae2c2dbdb04472b29a0acd2854eb043936bc7bbc1fbee08ac2f59
+	source = https://github.com/storytold/anicraft/archive/refs/tags/v0.3.0/anicraft-0.3.0.tar.gz
+	sha256sums = a0c43156a4ee4b4c2bc541f0dca7e580c78e26ae64680b67a8e44264b3dda448
 
 pkgname = anicraft
 	depends = alsa-lib
