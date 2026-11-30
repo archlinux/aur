@@ -1,18 +1,18 @@
 pkgbase = repath-studio-bin
 	pkgdesc = A web-based vector graphics editor that combines procedural tooling with traditional design workflows.
-	pkgver = 0.4.29
+	pkgver = 0.4.30
 	pkgrel = 1
 	url = https://repath.studio/
 	arch = x86_64
 	license = AGPL-3.0-only
 	depends = electron45
-	provides = repath-studio=0.4.29
+	provides = repath-studio=0.4.30
 	conflicts = repath-studio
-	source = repath-studio-0.4.29-x86_64.AppImage::https://github.com/repath-studio/repath-studio/releases/download/v0.4.29/repath-studio-linux.AppImage
+	source = repath-studio-0.4.30-x86_64.AppImage::https://github.com/repath-studio/repath-studio/releases/download/v0.4.30/repath-studio-linux.AppImage
 	source = repath-studio.js
 	source = repath-studio.sh
-	sha256sums = 1cadfd357f959620c05952423a158acda72dafec0687318050038c07848ed9af
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = d1e4e7e73d690e97039739dd1bf8f1eb046c2fd7e44305b15008ad842a503904
+	sha256sums = 0edcaa25628aec7c52924b7089c78d7312c1e963a166b50234690685b522e3bd
+	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = repath-studio-bin
