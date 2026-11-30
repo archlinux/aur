@@ -1,21 +1,21 @@
 pkgbase = doriterm-bin
 	pkgdesc = Your devices, one terminal. Every machine you own, linked through an end-to-end encrypted mesh: the shells and coding agents on your machines in a browser tab, a phone and a desktop app, through a relay that only sees ciphertext.
-	pkgver = 0.1.28
+	pkgver = 0.1.29
 	pkgrel = 1
 	url = https://doriterm.com
 	arch = aarch64
 	arch = x86_64
 	license = AGPL-3.0-only
 	depends = electron45
-	provides = doriterm=0.1.28
+	provides = doriterm=0.1.29
 	conflicts = doriterm
 	source = doriterm.js
 	source = doriterm.sh
 	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = doriterm-0.1.28-aarch64.deb::https://github.com/sisyphuslabs/doriterm/releases/download/v0.1.28/Doriterm_0.1.28_arm64.deb
-	sha256sums_aarch64 = d760709be29cac078c813cc35608285b67e2add582b2233f428858fc79c2286e
-	source_x86_64 = doriterm-0.1.28-x86_64.deb::https://github.com/sisyphuslabs/doriterm/releases/download/v0.1.28/Doriterm_0.1.28_amd64.deb
-	sha256sums_x86_64 = ee5b324336fd0d37b88e94796c5676f6c6220811eb90da3068caca9e3f567724
+	source_aarch64 = doriterm-0.1.29-aarch64.deb::https://github.com/sisyphuslabs/doriterm/releases/download/v0.1.29/Doriterm_0.1.29_arm64.deb
+	sha256sums_aarch64 = 24f9fcf8ad9ab29e01d62d0df8e9f4832b692467939b2af01f29f3cc9efd4ec4
+	source_x86_64 = doriterm-0.1.29-x86_64.deb::https://github.com/sisyphuslabs/doriterm/releases/download/v0.1.29/Doriterm_0.1.29_amd64.deb
+	sha256sums_x86_64 = e0386269f06dda6338f927f5b251b02bf21b51b760f166522e4e72e097231173
 
 pkgname = doriterm-bin
