@@ -2,7 +2,7 @@
 
 pkgname=cherry-studio-bin
 _pkgname=cherry-studio
-pkgver=2.2.5
+pkgver=2.2.6
 pkgrel=1
 pkgdesc="🍒 Cherry Studio is a desktop client that supports for multiple LLM providers "
 arch=('x86_64' 'aarch64')
@@ -32,10 +32,10 @@ noextract=("${_pkgname}-${pkgver}.AppImage")
 # Architecture-specific SHA256 checksums
 case "$CARCH" in
   x86_64)
-    _sha256sum='cacbef4a27da9f87a2b7754f903ab28707d27626713d1faf11554e4a9232cb2a'
+    _sha256sum='a1ff8e4903dddd5f8a8b14e7e4f2c9e141f99c61f7b5fcec7d6d56b1f0a4b48b'
     ;;
   aarch64)
-    _sha256sum='21c962c537025517d1c159d020b16616073d2b180410343af41f6816b9b3adc8'
+    _sha256sum='cb19df76c2f1ea50130cc7c25a0826d3b47a13f52f3e1d3f26559f7eee56ca91'
     ;;
 esac
 
