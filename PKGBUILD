@@ -16,7 +16,7 @@ depends=(
 	'qt5-location'
 	'qt5-connectivity'
 	'amber-mpris-qt5'
-	'nemo-qml-plugin-dbus'
+	'nemo-qml-plugin-dbus-qt5'
 	'kirigami2'
 	'bluez-qt5'
 )
