@@ -17,7 +17,7 @@ _ghurl="https://github.com/${_gitauthor}/${_gitname}"
 _ghurlraw="https://raw.githubusercontent.com/${_gitauthor}/${_gitname}/${_gitversion}"
 url=${_ghurl}
 
-license=('Apache-2.0')
+license=('MIT')
 
 provides=("${_appname}")
 conflicts=("${pkgname%-bin}")
