@@ -1,6 +1,6 @@
 pkgbase = r-synergyfinder
 	pkgdesc = Calculate and Visualize Synergy Scores for Drug Combinations
-	pkgver = 3.20.0
+	pkgver = 3.21.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/synergyfinder
 	arch = any
@@ -31,7 +31,7 @@ pkgbase = r-synergyfinder
 	depends = r-vegan
 	optdepends = r-knitr
 	optdepends = r-rmarkdown
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/synergyfinder_3.20.0.tar.gz
-	sha256sums = a23f757272bffeee7d729e1f6d3bfba062e8ecd25a7597dc34421a7409fdb1f1
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/synergyfinder_3.21.0.tar.gz
+	sha256sums = 42d637e58463fc3f6c9eddd2e0d52dee94b7dbdd51c19d3cab46dd06a5d54aa8
 
 pkgname = r-synergyfinder
