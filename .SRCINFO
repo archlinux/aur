@@ -1,6 +1,6 @@
 pkgbase = r-schex
 	pkgdesc = Hexbin plots for single cell omics data
-	pkgver = 1.26.0
+	pkgver = 1.28.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/schex
 	arch = any
@@ -27,7 +27,7 @@ pkgbase = r-schex
 	optdepends = r-shinydashboard
 	optdepends = r-tenxpbmcdata
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/schex_1.26.0.tar.gz
-	sha256sums = 812de87580a36680256734379df4d88c3587646dad0ceabd56de86957151b5a0
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/schex_1.28.0.tar.gz
+	sha256sums = 4f49196f358a5bbea3251d6be5255ec9487c1745a0e8f219482424e8d7ef0035
 
 pkgname = r-schex
