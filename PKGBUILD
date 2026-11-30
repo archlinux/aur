@@ -51,8 +51,10 @@ check() {
     cd "${srcdir}/laPower-${pkgver}"
     npm test
     # boot_timing's a_stage_stamp_reaches_the_report_in_process_time asserts debug_build, so it
-    # cannot pass in a release profile.
-    cargo test --frozen --release --workspace -- --skip a_stage_stamp_reaches_the_report_in_process_time
+    # cannot pass in a release profile. Its tests also share one process-wide WEB timing, which
+    # the others overwrite, so they race when run in parallel (context_ms_bridges_the_two_clocks
+    # fails intermittently); run them on one thread.
+    cargo test --frozen --release --workspace -- --test-threads=1 --skip a_stage_stamp_reaches_the_report_in_process_time
 }
 
 package() {
