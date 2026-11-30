@@ -1,7 +1,7 @@
 # Maintainer: Koen Hendriks <info@koenhendriks.nl>
 
 pkgname=vox
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 pkgdesc='Make your microphone sound better in every app, with switchable voice profiles'
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ depends=('qt6-base' 'qt6-declarative' 'qt6-multimedia' 'qt6-svg' 'qt6-wayland' '
 makedepends=('gcc' 'make')
 _src="$pkgname-$pkgver"
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('d59eaf55d34ce1fe5bbc9645d53473e48b3a2690bad3d86e96f85b11208470b1')
+sha256sums=('bd502e7f3949a14efefa29312bc7ee8b1284171f500ae955b6117d089b488060')
 
 build() {
 	cd "$_src"

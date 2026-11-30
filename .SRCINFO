@@ -1,6 +1,6 @@
 pkgbase = vox
 	pkgdesc = Make your microphone sound better in every app, with switchable voice profiles
-	pkgver = 0.6.0
+	pkgver = 0.6.1
 	pkgrel = 1
 	url = https://github.com/koenhendriks/vox
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = vox
 	depends = noise-suppression-for-voice
 	depends = x42-plugins-lv2
 	depends = ffmpeg
-	source = https://github.com/koenhendriks/vox/releases/download/v0.6.0/vox-0.6.0.tar.gz
-	sha256sums = d59eaf55d34ce1fe5bbc9645d53473e48b3a2690bad3d86e96f85b11208470b1
+	source = https://github.com/koenhendriks/vox/releases/download/v0.6.1/vox-0.6.1.tar.gz
+	sha256sums = bd502e7f3949a14efefa29312bc7ee8b1284171f500ae955b6117d089b488060
 
 pkgname = vox
