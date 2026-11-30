@@ -1,0 +1,23 @@
+pkgbase = vbcc
+	pkgdesc = Portable and retargetable ISO C compiler
+	pkgver = 0.9i.pre.20260111
+	pkgrel = 1
+	url = http://www.compilers.de/vbcc.html
+	arch = x86_64
+	license = LicenseRef-vbcc
+	depends = glibc
+	depends = vasm
+	depends = vlink
+	noextract = vbcc-0.9i.pre.20260111.tar.gz
+	source = vbcc-0.9i.pre.20260111.tar.gz::http://www.ibaug.de/vbcc/vbcc.tar.gz
+	source = arm-regs-modified.patch
+	source = bc16-no-fprs.patch
+	source = falco16-use-libcall.patch
+	source = fire16-fixes.patch
+	sha256sums = 67e221062b50fb590613487ec2948a00db80552e061bbe348e6eaed5b33f0af8
+	sha256sums = 083f891c91c66dbea19fd4d50a4d03ef2f8f8a8511e69eba0fa3f3c5a7bf3b12
+	sha256sums = 515b3eba9eb19da06265a0f9173cff1076c8b5dabf3b868d84495ead242730fd
+	sha256sums = 28c0bac176cee51ce0136615cfeb63838053d07229f77128be601fa428e6ba32
+	sha256sums = 5e43472943281cddd51aa62e68f82dca3171dc9dd3183cabaa45c0e6ececeff9
+
+pkgname = vbcc

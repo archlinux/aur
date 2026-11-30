@@ -1,0 +1,71 @@
+Fix crashes and libcall names in the fire16 backend.
+
+The register pair names need 4 bytes, but got 3, which corrupted the
+heap. use_libcall() built names that did not match the ones that
+init_cg() declares, and named conversions with the target type first.
+freturn() did not return a value for 64 bit types. getreturn did not
+support a target in memory.
+
+diff --git a/machines/fire16/machine.c b/machines/fire16/machine.c
+index e838c11..9d018f1 100644
+--- a/machines/fire16/machine.c
++++ b/machines/fire16/machine.c
+@@ -1387,8 +1387,10 @@ gc_func_getreturn(struct gc_state *gc, struct IC *node)
+ 		/* Yes, need move */
+ 		_gc_move_gpr(gc, node->z.reg, node->q1.reg);
+ 	} else {
+-		/* Nope, not supported */
+-		ierror(0);
++		/* Nope, move to a scratch register and store it */
++		dst_reg = _gc_store_sel(node);
++		_gc_move_gpr(gc, dst_reg, node->q1.reg);
++		_gc_store_op(gc, &node->z, dst_reg, ztyp(node));
+ 	}
+ }
+ 
+@@ -1581,7 +1583,7 @@ int init_cg(void)
+ 	for (i=0; i<8; i++)
+ 	{
+ 		j = R_R0P + i;
+-		regnames[j] = mymalloc(3);
++		regnames[j] = mymalloc(4);
+ 		sprintf(regnames[j], "r%xp", 2*i);
+ 		regsize[j] = l2zm(2L);
+ 		regtype[j] = &ltyp;
+@@ -1591,7 +1593,7 @@ int init_cg(void)
+ 	for (i=0; i<8; i++)
+ 	{
+ 		j = R_S0P + i;
+-		regnames[j] = mymalloc(3);
++		regnames[j] = mymalloc(4);
+ 		sprintf(regnames[j], "s%xp", 2*i);
+ 		regsize[j] = l2zm(2L);
+ 		regtype[j] = &ltyp;
+@@ -1815,6 +1817,9 @@ int freturn(struct Typ *t)
+ 	/* Any scalar that fits in 32 bits used R0/R1 as return register */
+ 	if (ISSCALAR(f) && (msizetab[f] == 2))
+ 		return R_R0P;
++
++	/* Anything else is not returned in a register */
++	return 0;
+ }
+ 
+ /*  Returns 0 if register r cannot store variables of   */
+@@ -2055,7 +2060,7 @@ char *use_libcall(int c,int t,int t2)
+ 	if (c == CONVERT)
+ 	{
+ 		/* Build name */
+-		snprintf(fname, sizeof(fname)-1, "__%s%sto%s%s", s, n, s2, n2);
++		snprintf(fname, sizeof(fname)-1, "__%s%sto%s%s", s2, n2, s, n);
+ 
+ 		/* All conversion with float are library */
+ 		if (ISFLOAT(t) || ISFLOAT(t2))
+@@ -2078,7 +2083,7 @@ char *use_libcall(int c,int t,int t2)
+ 
+ 		/* Build name */
+ 		if (lib_ops[i].use_sign)
+-			snprintf(fname, sizeof(fname)-1, "__%s%s%s", ename[c], s, n);
++			snprintf(fname, sizeof(fname)-1, "__%s%s%s", c == COMPARE ? "cmp" : ename[c], (t & UNSIGNED) ? "u" : "", n);
+ 		else
+ 			snprintf(fname, sizeof(fname)-1, "__%s%s", ename[c], n);
+ 

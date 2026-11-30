@@ -1,0 +1,31 @@
+Do not reserve FP registers in bc16 when it has none.
+
+bc16 sets NUM_FPRS to 0, but init_cg() still reserved two FP
+registers. The second one wrote past the end of regsa[] and
+regscratch[]. This crashed the compiler, depending on memory layout.
+
+diff --git a/machines/bc16/machine.c b/machines/bc16/machine.c
+index 82ab96f..961f9ce 100755
+--- a/machines/bc16/machine.c
++++ b/machines/bc16/machine.c
+@@ -670,14 +670,16 @@ int init_cg(void)
+   sp=FIRST_GPR;
+   t1=FIRST_GPR+1;
+   t2=FIRST_GPR+2;
+-  f1=FIRST_FPR;
+-  f2=FIRST_FPR+1;
+   regsa[t1]=regsa[t2]=1;
+-  regsa[f1]=regsa[f2]=1;
+   regsa[sp]=1;
+   regscratch[t1]=regscratch[t2]=0;
+-  regscratch[f1]=regscratch[f2]=0;
+   regscratch[sp]=0;
++#if NUM_FPRS
++  f1=FIRST_FPR;
++  f2=FIRST_FPR+1;
++  regsa[f1]=regsa[f2]=1;
++  regscratch[f1]=regscratch[f2]=0;
++#endif
+ 
+   for(i=FIRST_GPR;i<=LAST_GPR-VOL_GPRS;i++)
+     regscratch[i]=1;

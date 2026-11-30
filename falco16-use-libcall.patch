@@ -1,0 +1,100 @@
+Port falco16 use_libcall() to the current backend interface.
+
+The core calls use_libcall(code, typf, typf2) on ICs and expects a
+three-way compare result. Libcalls are declared in init_cg() with
+declare_builtin(), as the interface documentation requires.
+
+diff --git a/machines/falco16/machine.c b/machines/falco16/machine.c
+index 91ada14..323f527 100755
+--- a/machines/falco16/machine.c
++++ b/machines/falco16/machine.c
+@@ -1999,6 +1999,25 @@ int init_cg(void)
+ 
+   target_macros=marray;
+ 
++// declare all library functions that use_libcall() can return
++  {
++    static const int ops[] = { LSHIFT, RSHIFT, ADD, SUB, MINUS, MULT, DIV, MOD, COMPARE };
++    static const int types[] = { CHAR, UNSIGNED|CHAR, INT, UNSIGNED|INT,
++                                 SHORT, UNSIGNED|SHORT, LONG, UNSIGNED|LONG,
++                                 FLOAT, DOUBLE };
++    int o, j, c, t;
++    char *n;
++    for (o = 0; o < sizeof(ops)/sizeof(*ops); o++)
++      for (j = 0; j < sizeof(types)/sizeof(*types); j++) {
++        c = ops[o];
++        t = types[j];
++        if (!(n = use_libcall(c, t, INT))) continue;
++        declare_builtin(n, c == COMPARE ? LIBCALL_CMPTYPE : t, t, 0,
++                        c == MINUS ? 0 : (c == LSHIFT || c == RSHIFT) ? INT : t, 0,
++                        1, 0);
++      }
++  }
++
+ // local label counter
+   label_count = 0;
+ 
+@@ -2097,7 +2116,7 @@ int must_convert(int src, int dst, int const_expr)
+ 
+ /* Return name of library function, if this node should be
+    implemented via libcall. */
+-char *use_libcall(np p)
++char *use_libcall(int c,int t,int t2)
+ {
+ 
+ /*
+@@ -2132,26 +2151,24 @@ MOD          L        L        L     X      A      X       X
+    char		*dtype;
+    int		code;
+ 
+-   if(p->flags>=EQUAL&&p->flags<=GREATEREQ){
+-   extern struct Typ *arith_typ();
+-    struct Typ *t=arith_typ(p->left->ntyp,p->right->ntyp);
+-    f=t->flags&NU;
+-    freetyp(t);
++   ret = 0;
++   if(c==COMPARE){
++    f=t&NU;
+     if((f&NQ)==LLONG){
+-      sprintf(fname,"__cmp%s%sll",ename[p->flags],(f&UNSIGNED)&&p->flags!=EQUAL&&p->flags!=INEQUAL?"u":"");
++      sprintf(fname,"__cmp%sll",(f&UNSIGNED)?"u":"");
+       ret=fname;
+     }else if((f&NQ)==FLOAT){
+-      sprintf(fname,"__cmp%s%sf",ename[p->flags],(f&UNSIGNED)&&p->flags!=EQUAL&&p->flags!=INEQUAL?"u":"");
++      sprintf(fname,"__cmpf");
+       ret=fname;
+     }else if((f&NQ)==DOUBLE||(f&NQ)==LDOUBLE){
+-      sprintf(fname,"__cmp%s%sd",ename[p->flags],(f&UNSIGNED)&&p->flags!=EQUAL&&p->flags!=INEQUAL?"u":"");
++      sprintf(fname,"__cmpd");
+       ret=fname;
+     }
+    }else{
+ // get code of operation
+-      code = p->flags;
++      code = c;
+ // get data type
+-      f = p->ntyp->flags & NU;
++      f = t & NU;
+ 
+       sign = "s";
+       if (f & UNSIGNED) {
+@@ -2193,19 +2210,6 @@ MOD          L        L        L     X      A      X       X
+       }
+    }
+   
+-   if(ret){
+-/* declare function if necessary */
+-      struct struct_declaration *sd;struct Typ *t;
+-      if(!find_ext_var(ret)){
+-         sd = mymalloc(sizeof(*sd));
+-         sd->count = 0;
+-         t = new_typ();
+-         t->flags = FUNKT;
+-         t->exact = add_sd(sd, FUNKT);
+-         t->next = clone_typ(p->ntyp);
+-         add_var(ret, t, EXTERN, 0);
+-      }
+-   }
+    return ret;
+ }
+ 

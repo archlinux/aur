@@ -1,0 +1,19 @@
+Fix the register loop in the arm gen_code().
+
+The loop started at "c=i" with i uninitialized, so it read
+garbage. This crashed the compiler, or skipped marking registers
+as modified. Start at i=1, as the generic backend does.
+
+diff --git a/machines/arm/machine.c b/machines/arm/machine.c
+index 1462bef..7fc7e59 100755
+--- a/machines/arm/machine.c
++++ b/machines/arm/machine.c
+@@ -2041,7 +2041,7 @@ void gen_code(FILE *f,struct IC *p,struct Var *v,zmax offset)
+ 
+   /*peephole(p); @@@ FIXME */
+ 
+-  for (c=i; i<=MAXR; i++) {
++  for (i=1; i<=MAXR; i++) {
+     if (regsa[i] || regused[i])
+       BSET(regs_modified,i);
+     if (!regsa[i] && !regscratch[i] && regused[i])
