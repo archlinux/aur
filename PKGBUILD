@@ -1,9 +1,9 @@
 # Maintainer: chadsr <git at ross dot ch>
 
 pkgname=creality-print-appimage
-pkgver=7.3.2 # renovate: datasource=github-releases depName=CrealityOfficial/CrealityPrint
+pkgver=7.3.3 # renovate: datasource=github-releases depName=CrealityOfficial/CrealityPrint
 pkgrel=1
-_build_id=6412
+_build_id=6465
 pkgdesc="Creality Print is a slicer dedicated to FDM printers."
 arch=('x86_64')
 url="https://github.com/CrealityOfficial/CrealityPrint"
@@ -22,8 +22,8 @@ source_x86_64=(
 	"${_filename}::https://github.com/CrealityOfficial/CrealityPrint/releases/download/v${pkgver}/CrealityPrint-V${pkgver}.${_build_id}-${arch[0]}-Release.AppImage"
 	"CrealityPrint.desktop.patch"
 )
-b2sums_x86_64=('3b36de3f7c0aedc6a40dd23dbb59556cebdc6cd4b503b06db01db198005075e02065dca0f2035641a11768fea2a7c2c63e71467a9bbc89bbb940c6d95b455c73'
-	'ae7b31dda7ca9b311e9781314dc5a552da3fd7161f8ed0bb260ceb88e26bdd9903b2ace17436fb5929daf3ba93faa067f627384cb116c346875fe2864ca41e35')
+b2sums_x86_64=('570c648d6c836b581d7a633efbc3fa3e2bcece9680141a18f39f2b5690ea3953478a03d8382177440feb6bcec040458d7e93107d8ee90b4ea63fc8332c0de8da'
+               'ae7b31dda7ca9b311e9781314dc5a552da3fd7161f8ed0bb260ceb88e26bdd9903b2ace17436fb5929daf3ba93faa067f627384cb116c346875fe2864ca41e35')
 
 prepare() {
 	cd "${srcdir}"
