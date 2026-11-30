@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=elp-bin
-pkgver=2026.11.20
+pkgver=2026.11.30
 _otp=otp-29.1
 pkgrel=1
 pkgdesc='LSP server and CLI for Erlang (prebuilt)'
@@ -17,8 +17,8 @@ source=("elp-${pkgver}-LICENSE-MIT::https://raw.githubusercontent.com/WhatsApp/e
 source_x86_64=("elp-${pkgver}-${_otp}-x86_64.tar.gz::${_release}/elp-linux-x86_64-unknown-linux-gnu-${_otp}.tar.gz")
 source_aarch64=("elp-${pkgver}-${_otp}-aarch64.tar.gz::${_release}/elp-linux-aarch64-unknown-linux-gnu-${_otp}.tar.gz")
 sha256sums=('da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93')
-sha256sums_x86_64=('30f726acc7a1a941bffdb4c117d7a147fcf10c9b302fa8cd71bd31dae3bc28d2')
-sha256sums_aarch64=('b17aebea19a3fac8bc2c6c15f1267c8926df4c18c8791637c7a231a76322340c')
+sha256sums_x86_64=('f3acf1a9992d086af6ba5d07713b96d78f3385a3029d9ffbfc98dca1fc354f83')
+sha256sums_aarch64=('3623b275ffecc4e8c4a1b17e61a9789a45d3887d14aab3117c45ba578a729faa')
 
 build() {
   for shell in bash fish zsh; do
