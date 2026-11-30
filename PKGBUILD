@@ -2,7 +2,7 @@
 # Contributor: Rowan <rowan@zeusteam.dev>
 pkgname=ferron-bin
 pkgver=2.8.1
-pkgrel=13
+pkgrel=14
 pkgdesc='A fast, modern web server written in Rust (prebuilt binaries)'
 arch=('x86_64' 'i686' 'armv7h' 'aarch64' 'riscv64')
 url='https://ferron.sh'

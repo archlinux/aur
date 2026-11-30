@@ -1,7 +1,7 @@
 pkgbase = ferron-bin
 	pkgdesc = A fast, modern web server written in Rust (prebuilt binaries)
 	pkgver = 2.8.1
-	pkgrel = 13
+	pkgrel = 14
 	url = https://ferron.sh
 	install = ferron-bin.install
 	arch = x86_64
