@@ -13,7 +13,7 @@ pkgrel=1
 pkgdesc="Optimized HTTP server with support for HTTP/1.x and HTTP/2"
 arch=('i686' 'x86_64' 'aarch64')
 # if you want websocket support, you'll also need aur/wslay
-depends=('libuv' 'zlib' 'libwslay' 'libcap' 'brotli' 'bcc' 'sh' 'glibc' 'gcc-libs' 'liburing')
+depends=('libuv' 'zlib' 'libwslay' 'libcap' 'brotli' 'bcc' 'sh' 'glibc' 'gcc-libs' 'liburing' 'openssl-3')
 optdepends=('zlib-ng: optional replacement for zlib (faster decompression) - enable at build time with _enable_zlib_ng=1')
 makedepends=('bison' 'cmake' 'libtool' 'make' 'pkg-config' 'ruby' 'libaegis' 'git')
 url="https://github.com/h2o/h2o"
@@ -21,7 +21,7 @@ license=('MIT')
 options=('lto')
 
 #source=("git+https://github.com/h2o/h2o.git"
-source=("git+https://github.com/h2o/h2o.git#commit=${_commit}?signed/"
+source=("git+https://github.com/h2o/h2o.git#commit=${_commit}"
         # openssl
         #fix-openssl-deprecated-warn.patch
         #openssl-no-engine.patch
@@ -69,6 +69,11 @@ prepare() {
     sed -i 's/VERSION 2.8.12/VERSION 3.15/g' CMakeLists.txt
 
     sed -i 's|example|/usr/share/doc/h2o/example|' examples/h2o/h2o.conf
+
+	# openssl-3
+    export PKG_CONFIG_PATH="/usr/lib/openssl-3/pkgconfig:""$PKG_CONFIG_PATH"
+    CPPFLAGS+=" -I/usr/include/openssl-3"
+    LDFLAGS+=" -L/usr/lib/openssl-3/"
 
     export CFLAGS="$CFLAGS $LTOFLAGS"
     export CXXFLAGS="$CXXFLAGS $LTOFLAGS"
