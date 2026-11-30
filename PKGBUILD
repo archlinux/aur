@@ -11,7 +11,7 @@
 #   4. git commit && git push
 
 pkgname=quick-ssh
-pkgver=2.0.4
+pkgver=2.0.5
 pkgrel=1
 pkgdesc="🚀 Quick-SSH - Docker-style SSH connection manager with TUI (Rust native binary)"
 arch=('x86_64')
@@ -21,7 +21,7 @@ depends=('glibc' 'openssh')
 provides=('quick-ssh')
 conflicts=('quick-ssh')
 source=("$url/releases/download/v$pkgver/qssh-x86_64-linux.tar.gz")
-sha256sums=('45038db96e8a2f027c2a519072f8b9e9d446a15c0d6475ecd8bb61a7e44d3614')
+sha256sums=('1c073ee02f50f554f8eadf28a38b8760ca20473485e7d724c7eb022ad153ff3e')
 # 注: 发布前请从 Release 的 SHA256SUMS 中获取真实哈希值替换 SKIP
 
 package() {
@@ -30,4 +30,3 @@ package() {
   install -m755 "$srcdir/qssh-x86_64-linux/qssh" "$pkgdir/usr/bin/qssh"
   install -m755 "$srcdir/qssh-x86_64-linux/qssh-uploader" "$pkgdir/usr/bin/qssh-uploader"
 }
-

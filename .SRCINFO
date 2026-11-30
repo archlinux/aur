@@ -1,6 +1,6 @@
 pkgbase = quick-ssh
 	pkgdesc = 🚀 Quick-SSH - Docker-style SSH connection manager with TUI (Rust native binary)
-	pkgver = 2.0.4
+	pkgver = 2.0.5
 	pkgrel = 1
 	url = https://github.com/CCE-Li/Quick-SSH
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = quick-ssh
 	depends = openssh
 	provides = quick-ssh
 	conflicts = quick-ssh
-	source = https://github.com/CCE-Li/Quick-SSH/releases/download/v2.0.4/qssh-x86_64-linux.tar.gz
-	sha256sums = 45038db96e8a2f027c2a519072f8b9e9d446a15c0d6475ecd8bb61a7e44d3614
+	source = https://github.com/CCE-Li/Quick-SSH/releases/download/v2.0.5/qssh-x86_64-linux.tar.gz
+	sha256sums = 1c073ee02f50f554f8eadf28a38b8760ca20473485e7d724c7eb022ad153ff3e
 
 pkgname = quick-ssh
