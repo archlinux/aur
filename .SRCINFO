@@ -1,12 +1,18 @@
 pkgbase = gromacs-charmm36
-	pkgdesc = CHARMM36 force field in GROMACS format.
-	pkgver = 202102
+	pkgdesc = CHARMM36 and CHARMM36m force fields in GROMACS format, including LJ-PME and CGenFF variants.
+	pkgver = 202602
 	pkgrel = 1
-	url = http://mackerell.umaryland.edu/charmm_ff.shtml#gromacs
+	url = https://mackerell.umaryland.edu/charmm_ff.shtml#gromacs
 	arch = any
 	license = GPL
 	depends = gromacs
-	source = http://mackerell.umaryland.edu/download.php?filename=CHARMM_ff_params_files/charmm36-feb2021.ff.tgz
-	sha256sums = 480637fddcf47d900d7dcf8240cc8fbcde4178e988913c95126cbfed99775ce9
+	source = charmm36-feb2026_cgenff-5.0.ff.tgz::https://mackerell.umaryland.edu/download.php?filename=CHARMM_ff_params_files/charmm36-feb2026_cgenff-5.0.ff.tgz
+	source = charmm36-feb2026_ljpme_cgenff-5.0.ff.tgz::https://mackerell.umaryland.edu/download.php?filename=CHARMM_ff_params_files/charmm36-feb2026_ljpme_cgenff-5.0.ff.tgz
+	source = charmm36-feb2026_cgenff-4.6.ff.tgz::https://mackerell.umaryland.edu/download.php?filename=CHARMM_ff_params_files/charmm36-feb2026_cgenff-4.6.ff.tgz
+	source = charmm36-feb2026_ljpme_cgenff-4.6.ff.tgz::https://mackerell.umaryland.edu/download.php?filename=CHARMM_ff_params_files/charmm36-feb2026_ljpme_cgenff-4.6.ff.tgz
+	sha256sums = c2b0c70e21cced150528ee25d205e5bd3367a5e55e85c2ff0403911980528151
+	sha256sums = b2221dcba73066b6b5c30a52b9894216d03ea6c3e68206d9ce43857dd8116c21
+	sha256sums = 7041529806f849b7f2f0b68b0be211a7d93103e38f0b4f2d2b6168e84c9cc6a9
+	sha256sums = 2339e799cf26bef037d240574b97283e1e22794178dace12f86f1a349f3fab1b
 
 pkgname = gromacs-charmm36
