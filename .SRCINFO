@@ -1,6 +1,6 @@
 pkgbase = telert
 	pkgdesc = Alerts when commands finish, code runs or system events happen
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://github.com/navig-me/telert
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = telert
 	depends = python-ping3
 	depends = python-psutil
 	depends = python-requests
-	source = https://files.pythonhosted.org/packages/source/t/telert/telert-0.3.0.tar.gz
-	sha256sums = 96d6f0dd09cd955ffb2567ef6e7bc37ce93dfbaf21318d25e93b5b3d16d57b6e
+	source = https://files.pythonhosted.org/packages/source/t/telert/telert-0.3.1.tar.gz
+	sha256sums = 552993f5131497278ed932a399c8c82c02ca4726448093e3e905e100e7cb7ca0
 
 pkgname = telert
