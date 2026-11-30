@@ -1,7 +1,7 @@
 # Maintainer: Coraline Shuryn <coraline.shuryn@gmail.com>
 
 pkgname=spirula-studio-git
-pkgver=2026.10.30.r24.g41ad1d0
+pkgver=2026.11.27.r14.gc8c40d4
 pkgrel=1
 pkgdesc="End-to-end 3D Gaussian Splatting pipeline (Vulkan backend), git version"
 arch=('x86_64' 'aarch64')
@@ -43,20 +43,21 @@ source=(
   "spirula-studio.desktop"
 )
 source_x86_64=(
-  "slang-${_slangver}-linux-${CARCH}.tar.gz::https://github.com/shader-slang/slang/releases/download/v${_slangver}/slang-${_slangver}-linux-x86_64.tar.gz"
+  "https://github.com/shader-slang/slang/releases/download/v${_slangver}/slang-${_slangver}-linux-x86_64.tar.gz"
 )
 source_aarch64=(
-  "slang-${_slangver}-linux-${CARCH}.tar.gz::https://github.com/shader-slang/slang/releases/download/v${_slangver}/slang-${_slangver}-linux-aarch64.tar.gz"
+  "https://github.com/shader-slang/slang/releases/download/v${_slangver}/slang-${_slangver}-linux-aarch64.tar.gz"
 )
 noextract=(
-  "slang-${_slangver}-linux-${CARCH}.tar.gz"
+  "slang-${_slangver}-linux-x86_64.tar.gz"
+  "slang-${_slangver}-linux-aarch64.tar.gz"
 )
 sha256sums=('SKIP'
             'fecb33d33930e12ff53a34064e9d3a06c8f7c3e04408f14cd36c80e3faac863b'
             'cf015b623bca66d6a55711bbf428b155d1cdd6c0656ef7c7d587ddf29f474de7'
             '9637abbeb17aa1fff2ba542ad17be4bd5d91b814008b620b2bedb950c2a7e0ca')
 sha256sums_x86_64=('bbd36968b5aefdf91c2ede0d2e131f8b552cba6ed2444da59f1a0bc0bfc6792d')
-sha256sums_aarch64=('bbd36968b5aefdf91c2ede0d2e131f8b552cba6ed2444da59f1a0bc0bfc6792d')
+sha256sums_aarch64=('8ad6a8449e18d183aa3b75cb3c8421fd5eb5396ee4b095eba69aec75c022f5d3')
 
 pkgver() {
   cd "${srcdir}/${pkgname%-git}"
@@ -85,6 +86,7 @@ build() {
     -DSS_BACKEND=vulkan \
     -DSS_BUILD_GUI=ON \
     -DSS_CHECK_COMMENTS=OFF \
+    -DSS_WARNINGS_AS_ERRORS=OFF \
     -DSS_SLANGC="${srcdir}/slang/bin/slangc" \
     -DFETCHCONTENT_FULLY_DISCONNECTED=ON \
     -DFETCHCONTENT_SOURCE_DIR_IMGUI="${srcdir}/imgui-${_imguiver}"
