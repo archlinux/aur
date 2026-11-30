@@ -1,22 +1,24 @@
 # Maintainer: Rubin Simons <me@rubin55.org>
 
 pkgname=ares-commander
-pkgver=2019.4.1.5003
+pkgver=2020.3.1.4072
 pkgrel=1
 pkgdesc="DWG compatible 2D and 3D CAD software"
 url="https://www.graebert.com/cad-software/ares-commander/"
 arch=(x86_64)
 license=(LicenseRef-Graebert)
 depends=(
+  alsa-lib
   dbus
+  expat
   fontconfig
   freetype2
   glib2
   glibc
-  gst-plugins-base-libs
-  gstreamer
   harfbuzz
+  hicolor-icon-theme
   libcups
+  libevent
   libgcc
   libglvnd
   libice
@@ -25,15 +27,17 @@ depends=(
   libstdc++
   libx11
   libxcb
-  libxcomposite
-  libxi
   libxkbcommon
   libxkbcommon-x11
   libxml2-legacy
   libxrender
   libxslt
+  libxss
+  minizip
+  nspr
+  nss
+  opus
   pcre
-  sqlite
   util-linux-libs
   zlib
 )
@@ -41,16 +45,17 @@ depends=(
 options=(!strip !debug)
 _year=${pkgver%%.*}
 _app="ARES Commander $_year"
-source=("https://files.graebert.com/ares/$pkgver/ARES_Commander_${_year}_SP4-$pkgver-64.tbz2")
-sha256sums=('621a5ec5d4dfbfddf2d887bcd7fbe7c9f3f096bdf077af9adff6f1cb9efd8669')
+source=("https://files.graebert.com/ares/$pkgver/ARES_Commander_${_year}-$pkgver-64.tar.bz2")
+sha256sums=('96e7a1d1a10745c67000c732a8f990ef239d3a1df009910e9f45cf5203c342fe')
 
 package() {
   cd "$_app-$pkgver-64/opt/graebert-gmbh/$_app"
   install -d "$pkgdir/opt/$pkgname"
   cp -a --no-preserve=ownership . "$pkgdir/opt/$pkgname"
 
-  # TD_PdfExport.tx links the Debian file name of libpcre
+  # Some libraries link the Debian or Ubuntu file names
   ln -s /usr/lib/libpcre.so.1 "$pkgdir/opt/$pkgname/Libraries/libpcre.so.3"
+  ln -s /usr/lib/libevent-2.1.so.7 "$pkgdir/opt/$pkgname/Libraries/libevent-2.1.so.6"
 
   # The license activation writes here, as the user
   install -dm1777 "$pkgdir/var/opt/graebert-gmbh/ares-commander-edition/licence"
@@ -79,6 +84,17 @@ Exec=$pkgname %F
 Icon=$pkgname
 MimeType=image/vnd.dwg;image/vnd.dxf;
 Categories=Graphics;2DGraphics;3DGraphics;
+EOF
+
+  # Handles areskudo:// links, for example from the account login
+  install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/$pkgname-url.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=ARES Commander URL Handler
+Exec=$pkgname -url %u
+Icon=$pkgname
+MimeType=x-scheme-handler/areskudo;
+NoDisplay=true
 EOF
 
   local s
