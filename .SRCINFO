@@ -1,17 +1,19 @@
 pkgbase = freeblocks-git
 	pkgdesc = Tetris Attack-like puzzle game
-	pkgver = r193.gfa7088c
-	pkgrel = 2
+	pkgver = 0.5.r64.gec356b4
+	pkgrel = 1
+	epoch = 1
 	url = https://github.com/dorkster/freeblocks
 	arch = i686
 	arch = x86_64
-	license = GPL3
+	license = GPL-3.0-or-later
 	makedepends = git
 	makedepends = cmake
 	depends = sdl2
 	depends = sdl2_image
 	depends = sdl2_mixer
 	depends = sdl2_ttf
+	depends = hicolor-icon-theme
 	provides = freeblocks
 	conflicts = freeblocks
 	replaces = freeblocks
@@ -19,4 +21,3 @@ pkgbase = freeblocks-git
 	sha256sums = SKIP
 
 pkgname = freeblocks-git
-
