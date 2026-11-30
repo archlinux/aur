@@ -1,13 +1,13 @@
 pkgbase = papr-bin
 	pkgdesc = A keyboard-first terminal workspace for academic papers
-	pkgver = 0.1.2
+	pkgver = 0.1.3
 	pkgrel = 1
 	url = https://github.com/AfrozSaqlain/Papr
 	arch = x86_64
 	license = MIT
 	provides = papr
 	conflicts = papr
-	source_x86_64 = papr-tui-0.1.2-x86_64-unknown-linux-gnu.tar.gz::https://github.com/AfrozSaqlain/Papr/releases/download/v0.1.2/papr-tui-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 599fa54d09f9f6a509830603b866de58d4a87e14c0ef7e4ce8a6f2f7fab2d046
+	source_x86_64 = papr-tui-0.1.3-x86_64-unknown-linux-gnu.tar.gz::https://github.com/AfrozSaqlain/Papr/releases/download/v0.1.3/papr-tui-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 62a684644035eeff8d75f35d0e3af9f1b3a42d74f06037d2badac0cac1218dfa
 
 pkgname = papr-bin
