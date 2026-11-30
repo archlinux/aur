@@ -1,6 +1,6 @@
 pkgbase = r-gee
 	pkgdesc = Generalized Estimation Equation Solver
-	pkgver = 4.13.29
+	pkgver = 4.13.31
 	pkgrel = 1
 	url = https://cran.r-project.org/package=gee
 	arch = x86_64
@@ -8,8 +8,8 @@ pkgbase = r-gee
 	makedepends = gcc-fortran
 	depends = blas
 	depends = r
-	source = https://cran.r-project.org/src/contrib/gee_4.13-29.tar.gz
-	md5sums = e1a257a32d40956e61039b59318b944b
-	b2sums = 1d26492127980972db87f9a082d6222f25eb425b56536c4f48ed75eca816726f4c7afb19519097e992eae5d5d558dd99b0be0ada0c05ec61ab9369ff88e25eb9
+	source = https://cran.r-project.org/src/contrib/gee_4.13-31.tar.gz
+	md5sums = c91f3efff2a9e10a3a266816e8583db6
+	b2sums = dd352292769a3757c9c1e66bac7522083c8d3459822ce9f61845ff057143d31f801f208f68f26380fa27a474ad593374c87e1014e85ca32d594292d3fafc7226
 
 pkgname = r-gee
