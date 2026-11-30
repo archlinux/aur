@@ -1,8 +1,8 @@
 pkgname=imageflow-bin
 pkgver=1.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Photoshop-class image editor with layers, masks, PSD support and on-device AI (upstream binary)"
-arch=('x86_64' 'aarch64')
+arch=('x86_64')
 url="https://imageflow.dev"
 license=('LicenseRef-ImageFlow')
 depends=(
@@ -37,10 +37,8 @@ optdepends=('xdg-utils: open links with the default desktop applications')
 provides=("imageflow=${pkgver}")
 conflicts=('imageflow')
 options=('!debug' '!strip')
-source_x86_64=("https://updates.imageflow.dev/releases/${pkgver}/ImageFlow-${pkgver}-linux-amd64.deb")
-source_aarch64=("https://updates.imageflow.dev/releases/${pkgver}/ImageFlow-${pkgver}-linux-arm64.deb")
-sha256sums_x86_64=('0ecba8d8629d8e5c7ee2c0227d61badec7d9766acd179790b8fd26e8970c227b')
-sha256sums_aarch64=('4a268e507db7d7133c669bdcdc1ef964c77042a2d018c75e10bddfad484907af')
+source=("https://updates.imageflow.dev/releases/${pkgver}/ImageFlow-${pkgver}-linux-amd64.deb")
+sha256sums=('0ecba8d8629d8e5c7ee2c0227d61badec7d9766acd179790b8fd26e8970c227b')
 
 # The main process is V8 bytecode built for the bundled Electron release,
 # so the system electron packages cannot run it. Keep the upstream runtime
