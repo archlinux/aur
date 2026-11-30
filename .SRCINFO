@@ -1,7 +1,7 @@
 pkgbase = ttf-geom-hinted
 	pkgdesc = Geom (Google Fonts), a geometric sans with a wght axis and Greek, tuned with fonttune (optionally static / Nerd Fonts patched)
 	pkgver = 1.102
-	pkgrel = 3
+	pkgrel = 4
 	url = https://fonts.google.com/specimen/Geom
 	arch = any
 	license = OFL-1.1
