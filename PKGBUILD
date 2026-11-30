@@ -4,7 +4,7 @@
 _pkgname=zen-browser-twilight
 pkgname=${_pkgname}-bin
 pkgver=1.26t.20261129
-pkgrel=1
+pkgrel=2
 pkgdesc="Zen Browser (Twilight Build) - Performance oriented Firefox-based web browser"
 arch=('x86_64' 'aarch64')
 url='https://zen-browser.app/'
@@ -51,10 +51,12 @@ package() {
     install -d "${pkgdir}${_installdir}"
     cp -a "${srcdir}/zen/." "${pkgdir}${_installdir}/"
 
-    # SUID sandbox helpers
-    local _suid_bins=(glxtest vaapitest)
-    for _bin in "${_suid_bins[@]}"; do
-        [[ -f "${pkgdir}${_installdir}/${_bin}" ]] && chmod 4755 "${pkgdir}${_installdir}/${_bin}"
+    # Graphics probes do not need elevated privileges; cp -a preserves upstream modes.
+    local _probe
+    for _probe in "${pkgdir}${_installdir}"/{glxtest,vaapitest}; do
+        if [[ -f "${_probe}" && ! -L "${_probe}" ]]; then
+            chmod u-s,g-s,o-t "${_probe}"
+        fi
     done
 
     # Launcher
