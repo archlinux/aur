@@ -30,7 +30,7 @@ pkgbase = cadcraft-private-bin
 	conflicts = cadcraft-bin
 	conflicts = cadcraft-git
 	conflicts = ai.storyteller.cadcraft
-	source = https://cdn.gh-proxy.org/https://github.com/storytold/cadcraft/releases/download/v0.21.0/cadcraft-0.21.0-linux-x86_64.pkg.tar.zst
+	source = https://ghfast.top/https://github.com/storytold/cadcraft/releases/download/v0.21.0/cadcraft-0.21.0-linux-x86_64.pkg.tar.zst
 	sha256sums = d28ab99e7638c69ea904388baf96ae6efba870ad52408c237f69d8c7366d775d
 
 pkgname = cadcraft-private-bin
