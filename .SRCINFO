@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-th
 	pkgdesc = Thai language pack for Firefox Nightly
-	pkgver = 163.0a1.20261129.091950
+	pkgver = 163.0a1.20261130.095155
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-th
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-th-163.0a1.20261129.091950.xpi
-	source = firefox-nightly-i18n-th-163.0a1.20261129.091950.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-163.0a1.th.langpack.xpi
-	sha256sums = cdccf0c7f52093b20c8692d3c0b8d6444c38a74fb45aa6228b9220d37be15636
+	noextract = firefox-nightly-i18n-th-163.0a1.20261130.095155.xpi
+	source = firefox-nightly-i18n-th-163.0a1.20261130.095155.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-163.0a1.th.langpack.xpi
+	sha256sums = 052f8805ac83f67fa8e2d999199a7c40e7f4cd18f92bbc9d81dcd94195081000
 
 pkgname = firefox-nightly-i18n-th
