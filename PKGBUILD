@@ -3,7 +3,7 @@
 pkgname=fluent-gtk-theme-fixed-git
 _name=fluent-gtk-theme
 _fixes=fluent
-pkgver=2025.04.17.r44.g7a49a46.f7.0c09bae
+pkgver=2025.04.17.r44.g7a49a46.f29.78ae454
 pkgrel=1
 pkgdesc="Fluent design GTK theme, with GTK 3/4 geometry fixes (window buttons, headerbars, Nautilus, Electron/Chromium titlebars)"
 arch=('any')
