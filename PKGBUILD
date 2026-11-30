@@ -1,7 +1,7 @@
 # Maintainer: bromigOS <packages@bromigos.org>
 # Contributor: blackflame
 pkgname=mehshell
-pkgver=0.2.6
+pkgver=0.2.7
 pkgrel=1
 pkgdesc='Fast parallel zsh prompt engine for bromigOS'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ makedepends=('go')
 conflicts=('mehshell-bin')
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('0737453f451f9743c66e3073d4813717c792d79091579fb958dfb53cdb8267f9')
+sha256sums=('6f5835a708a9eb29ebde341b1aca2024ac3615547d5a1c8421f577f98a17f670')
 build() {
   cd "$pkgname-$pkgver"
   CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.Version=$pkgver" -o mehshell .
