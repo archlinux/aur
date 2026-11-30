@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=zerobyte-bin
-pkgver=0.44.2
+pkgver=0.46.0
 pkgrel=1
 pkgdesc="Backup automation for self-hosters"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/nicotsx
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/zerobyte-agent-linux-x64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/zerobyte-agent-linux-arm64")
 sha256sums=('8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef')
-sha256sums_x86_64=('aed756e91fb0b97f02301acde40cad5bfbe5b8a728a159669368bee43f614fdd')
-sha256sums_aarch64=('9f9a8a015c6ddaae64eb865f742024b15602a9ae78d7f8c43ec70750fc168f51')
+sha256sums_x86_64=('4a260edd17fceff2fc9fae1e097c21ecc5c2914746a2ba06a99b7dacc181dd9c')
+sha256sums_aarch64=('d3a87f67b513b778a1a3dcd24202d6da6527fa2f1e87d1484079ec386b816249')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/zerobyte-agent"
