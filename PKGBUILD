@@ -5,7 +5,7 @@
 _projectname='ppxlib'
 pkgname="ocaml-$_projectname"
 pkgver='0.39.0'
-pkgrel='1'
+pkgrel='2'
 epoch='1'
 pkgdesc='Utilities for working with Jane Street AST constructs'
 arch=('x86_64' 'aarch64')
@@ -26,8 +26,7 @@ makedepends=('dune>=3.8.0')
 #checkdepens=('ocaml-cinaps')
 options=('!strip')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz")
-b2sums=('1719c5f6266d46aba36f2dd92d6bd9d16961ec85d108ce577b833e3ee0ef2ded71ca132b4caeb670ea5ef913fb50ce51bea6c940783188a1a67ae8ec02644433'
-        '4cf15c42b407b0aaabae83c587fbd1bad451bf7bbe5a179852adea8f287c577c0fc9f576f19953438ddbd6f7c02b41c7631ddfc9aa8e52e601bd765dd66c34b5')
+b2sums=('1719c5f6266d46aba36f2dd92d6bd9d16961ec85d108ce577b833e3ee0ef2ded71ca132b4caeb670ea5ef913fb50ce51bea6c940783188a1a67ae8ec02644433')
 
 _sourcedirectory="$_projectname-$pkgver"
 
