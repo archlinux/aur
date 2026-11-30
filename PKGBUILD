@@ -2,7 +2,7 @@
 # Created with assistance from Hy4 flash Free.
 
 pkgname=telegram-drive
-pkgver=4.2.0
+pkgver=4.2.1
 pkgrel=1
 pkgdesc="Turn your Telegram account into an unlimited, secure cloud storage drive"
 arch=('x86_64' 'aarch64')
@@ -38,7 +38,7 @@ conflicts=('telegram-drive-appimage')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/caamer20/Telegram-Drive/archive/refs/tags/v${pkgver}.tar.gz")
 # codeload распаковывает архив в каталог с именем репозитория
 _src="Telegram-Drive-${pkgver}" 
-sha256sums=('b7da1f29a847f091bacbdd6a87e98ca05fbcd2ceb6f0da2666c0fde77326774d')
+sha256sums=('40a998ada5551baa09d5ae4dc28fd2e9a11b84b65981429b5033c87ad82d8433')
 
 build() {
     cd "${srcdir}/${_src}/app"
