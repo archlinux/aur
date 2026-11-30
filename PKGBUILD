@@ -2,7 +2,7 @@
 # Co-Maintainer: agony <27015 at riseup dot net>
 
 pkgname=plasma-drop
-pkgver=1.18.2
+pkgver=1.18.3
 pkgrel=1
 pkgdesc="KDE Plasma 6 dropdown app launcher for Wayland (Yakuake-style for any app)"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ license=('GPL-3.0-or-later')
 depends=('glibc' 'libgcc' 'kwin')
 makedepends=('cargo')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('3595cd73143aa573363d455da2c334dfa019aee4f6a9f0f3995230eaa8207227')
+sha256sums=('41dc03da57f673181163d476081b674f7def823c5b456fdd1dc8f6ad063f0dcd')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
