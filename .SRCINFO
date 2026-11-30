@@ -1,6 +1,6 @@
 pkgbase = nokkvi-bin
 	pkgdesc = A native Rust/Iced desktop client for Navidrome music servers
-	pkgver = 0.33.0
+	pkgver = 0.33.1
 	pkgrel = 1
 	url = https://github.com/f-o-o-g-s/nokkvi
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = nokkvi-bin
 	provides = nokkvi
 	conflicts = nokkvi
 	options = !debug
-	source = nokkvi-bin-0.33.0.tar.gz::https://github.com/f-o-o-g-s/nokkvi/releases/download/v0.33.0/nokkvi-v0.33.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums = e542e1e47e8162e18b1b1f3d9b408caeb678282be8a386ad1adacc90fc2b741e
+	source = nokkvi-bin-0.33.1.tar.gz::https://github.com/f-o-o-g-s/nokkvi/releases/download/v0.33.1/nokkvi-v0.33.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = f29af7763b4916e8771930d5094f6dd040dd8d1de610e4d76fc920789eb67627
 
 pkgname = nokkvi-bin
