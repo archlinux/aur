@@ -1,7 +1,7 @@
 # Maintainer: AUR maintainer
 # Stoat's official Solid.js web client (static site; no Node.js runtime required).
 pkgname=stoat-for-web
-pkgver=0.18.0
+pkgver=0.18.2
 pkgrel=1
 pkgdesc='Official Stoat web client for self-hosted instances (static assets)'
 arch=('any')
