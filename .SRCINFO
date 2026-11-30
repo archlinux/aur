@@ -1,0 +1,27 @@
+pkgbase = scuffle
+	pkgdesc = Install, update and launch the public World of Warcraft clients without Battle.net
+	pkgver = 0.3.2
+	pkgrel = 1
+	url = https://github.com/nyrda/scuffle
+	arch = x86_64
+	license = MIT
+	makedepends = mingw-w64-gcc
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = pyside6
+	depends = python
+	depends = python-jeepney
+	depends = qt6-svg
+	depends = qt6-webengine
+	depends = umu-launcher
+	depends = util-linux
+	optdepends = gamemode: GameMode support
+	optdepends = gamescope: Gamescope wrapper
+	optdepends = mangohud: MangoHud overlay
+	optdepends = steam: Proton builds and Steam shortcuts
+	source = scuffle-0.3.2.tar.gz::https://github.com/nyrda/scuffle/archive/refs/tags/v0.3.2.tar.gz
+	sha256sums = e8a816605ddc02a0abbc1d30af8873242a9307f87c31cd1b0824b6d9729ca6c8
+
+pkgname = scuffle
