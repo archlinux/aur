@@ -1,7 +1,8 @@
-# Maintainer: Michael Czigler <info at mcpcpc dot com>
+# Maintainer: taotieren <admin@taotieren.com>
+# Contributor: Michael Czigler <info at mcpcpc dot com>
 
 pkgname=xwm
-pkgver=0.1.8
+pkgver=0.1.9
 pkgrel=1
 pkgdesc="A tiny XCB floating window manager"
 url="https://github.com/mcpcpc/xwm"
@@ -15,7 +16,7 @@ makedepends=(
   git
 )
 source=("${pkgname}::git+$url.git#tag=$pkgver")
-sha256sums=('04819c823ce8f072f7d4c907b02a2d2e505c6fbbe91091e881a57a15e949e8a7')
+sha256sums=('48034a2fdbebe1988b7c92f78e75d0da108780f0e00b8b9590f011f615fe59cd')
 
 prepare() {
   git -C "${srcdir}/${pkgname}" clean -dfx
