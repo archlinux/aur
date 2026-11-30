@@ -1,7 +1,7 @@
 pkgbase = nekokolpa2
 	pkgdesc = Cross-platform eSIM management app for working with local eUICCs, external readers, and remote reader endpoints
-	pkgver = 2.7.0
-	pkgrel = 608
+	pkgver = 2.8.2
+	pkgrel = 611
 	url = https://github.com/iebb/NekokoLPA2
 	arch = x86_64
 	license = MIT
@@ -10,7 +10,7 @@ pkgbase = nekokolpa2
 	depends = ccid
 	depends = pcsclite
 	options = !debug
-	source = https://github.com/iebb/NekokoLPA2/releases/download/v2.7.0%2B608/ee.nekoko.nlpa2.linux-2.7.0-608-x64.tar.gz
-	sha256sums = 545ef1220bdbdf73bdcc02f73dcf740591b4e32a782a564379f6ab996f30e429
+	source = https://github.com/iebb/NekokoLPA2/releases/download/v2.8.2%2B611/ee.nekoko.nlpa2.linux-2.8.2-611-x64.tar.gz
+	sha256sums = 4b71de463dab1055ac5566714c0e36bfffa5b5594c08f594830965437058c367
 
 pkgname = nekokolpa2

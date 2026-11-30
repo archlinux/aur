@@ -1,6 +1,6 @@
 pkgname=nekokolpa2
-pkgver=2.7.0
-pkgrel=608
+pkgver=2.8.2
+pkgrel=611
 pkgdesc='Cross-platform eSIM management app for working with local eUICCs, external readers, and remote reader endpoints'
 arch=(x86_64)
 url='https://github.com/iebb/NekokoLPA2'
@@ -9,7 +9,7 @@ depends=(gtk3 ccid pcsclite)
 options=(!debug)
 makedepends=(imagemagick)
 source=("https://github.com/iebb/NekokoLPA2/releases/download/v${pkgver}%2B${pkgrel}/ee.nekoko.nlpa2.linux-${pkgver}-${pkgrel}-x64.tar.gz")
-sha256sums=('545ef1220bdbdf73bdcc02f73dcf740591b4e32a782a564379f6ab996f30e429')
+sha256sums=('4b71de463dab1055ac5566714c0e36bfffa5b5594c08f594830965437058c367')
 
 package() {
     install -Dm755 "${startdir}/nlpa2.sh" "${pkgdir}/usr/bin/nlpa2"
