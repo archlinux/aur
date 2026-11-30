@@ -1,19 +1,19 @@
-# Maintainer: Kristopher James Kent <kris@kjkent.dev>
+# Maintainer: Zen Wen <zen.8841@gmail.com>
+# Contributor: Kristopher James Kent <kris@kjkent.dev>
+
 pkgname='imsprog'
 _pkgname='IMSProg'
-depends=('libusb>=1.0.20' 'qt5-base' 'wget')
-makedepends=('cmake>=3.10.0', 'qt5-tools')
+depends=('libusb>=1.0.20' 'qt6-base' 'hicolor-icon-theme' 'libftdi' 'glibc' 'libgcc' 'libstdc++')
+makedepends=('cmake>=3.10.0' 'qt6-tools')
 url="https://github.com/bigbigmdm/$pkgname"
-pkgver='1.8.3'
+pkgver='1.9.2'
 pkgrel='1'
 arch=('x86_64')
 license=('GPL-3.0-only')
 pkgdesc='I2C, SPI and MicroWire EEPROM/flash chip programmer for CH341a devices.'
-source=("$url/archive/refs/tags/v$pkgver.tar.gz")
+source=("${pkgname}-v${pkgver}.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 
-# Used in lieu of upstream hash
-# curl -Ls https://github.com/bigbigmdm/IMSProg/archive/refs/tags/v$pkgver.tar.gz | b2sum | cut -d ' ' -f 1
-b2sums=('7af16b4f415ced3ebe742317431e75cd8613d7958ca2ce32a0caa611ee7564eeacfe796729bbb6712e66ad41bebfb5edbbb9874ae835fa97cad3b0c18faacf5f')
+b2sums=('61efe4f2568d4875ff2753c21f581fab652550c95527bf50efeac57c246d32b1f0a3ab4fe4a892fb0cd6b969360e67543dd238fd533820c03520b846d8d137f7')
 
 _srcprefix="$_pkgname-$pkgver/$_pkgname"
 _srcdirs=("${_srcprefix}_editor" "${_srcprefix}_programmer")
