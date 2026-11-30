@@ -1,5 +1,5 @@
---- a/etc/proftpd/proftpd.conf	2026-11-23 16:26:25.000000000 +0100
-+++ b/etc/proftpd/proftpd.conf	2026-11-23 17:20:21.145481590 +0100
+--- a/sample-configurations/basic.conf	2026-11-19 21:36:10.152086028 +0100
++++ b/sample-configurations/basic.conf	2026-11-30 12:42:20.000000000 +0100
 @@ -11,7 +11,7 @@
  Port				21
  

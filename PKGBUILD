@@ -3,7 +3,7 @@
 _pkgname=proftpd
 pkgname="${_pkgname}"-git
 pkgver=1.3.10rc6.r61.g4614e3475
-pkgrel=1
+pkgrel=2
 pkgdesc='High-performance, scalable FTP server'
 arch=('x86_64' 'i686' 'aarch64')
 url='http://www.proftpd.org/'
@@ -20,11 +20,20 @@ sha256sums=('SKIP'
             'eaacf8df09c3d267cb08e962910af9cab50d1d5b007b232eb79b5240d8c5a721'
             '3a4558773ed747ab66b51551b6fc1732148e30908edc010f00a5e8675c817e64'
             '359cb8f5b30e66627929f7c50cbdd7dcc6919f7261f36eb617045210caf90abb'
-            '6e4f5277feeb8ef2852010c6f935017a2ad83e3a3b1187963a7df3ceef77014b')
+            '12044ef96bd51940a4e2e54d2eecca2096f0031158e977d84a6a159f93a904c1')
 
 pkgver(){
     cd ${_pkgname}
     git describe --tags | sed 's/^v//;s/-/.r/;s/-/./'
+}
+
+prepare() {
+    cd ${_pkgname}
+    for p in "${srcdir}"/*.patch
+    do
+        echo "Applying patch $(basename "${srcdir}"/${p})"
+        patch -p1 -i "${p}"
+    done
 }
 
 build() {
@@ -60,7 +69,4 @@ package() {
     install -Dm644 ../proftpd.tmpfiles "${pkgdir}"/usr/lib/tmpfiles.d/proftpd.conf
 
     install -Dm644 ../proftpd.logrotate "${pkgdir}"/etc/logrotate.d/proftpd
-
-    cd "${pkgdir}"
-    patch -p1 < "${srcdir}"/proftpd.conf.patch
 }
