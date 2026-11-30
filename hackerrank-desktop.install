@@ -1,0 +1,20 @@
+post_install() {
+    cat <<'EOF'
+==> HackerRank Desktop setup:
+  1. Download HackerRank-latest-setup.exe from your HackerRank test invitation link
+     into your Downloads folder.
+  2. Launch "HackerRank Desktop" from your app menu, or run:
+       hackerrank-desktop
+       # or: hackerrank-desktop --install ~/Downloads/HackerRank-latest-setup.exe
+  3. Customize scaling/resolution per user with:
+       hackerrank-desktop --config
+  4. Run diagnostics across your DE/WM, webcam, and MIME handlers with:
+       hackerrank-desktop --doctor
+  5. If your webcam is not detected, add your user to the video group and re-login:
+       sudo usermod -aG video "$USER"
+EOF
+}
+
+post_upgrade() {
+    post_install
+}
