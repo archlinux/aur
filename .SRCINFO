@@ -1,6 +1,6 @@
 pkgbase = ionix-system-git
 	pkgdesc = Ionix system files
-	pkgver = r17.b6a96d1
+	pkgver = r18.f3f73f3
 	pkgrel = 1
 	url = https://github.com/LucasionGS/ionix-iso
 	arch = any
