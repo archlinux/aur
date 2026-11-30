@@ -2,7 +2,7 @@
 # makepkg reads the annotated metadata variables after sourcing this recipe.
 # Maintainer: Music Player Contributors <https://github.com/selfAnnihilator/kaze>
 pkgname=kaze
-pkgver=2.2.3
+pkgver=2.2.5
 # shellcheck disable=SC2034
 pkgrel=1
 # shellcheck disable=SC2034
@@ -39,7 +39,7 @@ source=(
 )
 # shellcheck disable=SC2034
 sha256sums=(
-    '4e0c7703bbb5d99e63735943eabb81611c8b06f35ca99938ddc18e3b59f78283'
+    'edde881e5c116e2563fd2b4bb9103ac52a50b4660d69f54b3b9cb46edd5d9d1b'
     'eaf39dc7d4a05cefeb1543018e5a2ae84148343e3b5a8de50ba365087d43dd0c'
 )
 
