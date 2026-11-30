@@ -1,6 +1,6 @@
 pkgbase = ares-commander
 	pkgdesc = DWG compatible 2D and 3D CAD software
-	pkgver = 2021.3.1.4338
+	pkgver = 2022.3.1.4085
 	pkgrel = 1
 	url = https://www.graebert.com/cad-software/ares-commander/
 	arch = x86_64
@@ -15,7 +15,6 @@ pkgbase = ares-commander
 	depends = harfbuzz
 	depends = hicolor-icon-theme
 	depends = libcups
-	depends = libevent
 	depends = libgcc
 	depends = libglvnd
 	depends = libice
@@ -39,7 +38,7 @@ pkgbase = ares-commander
 	depends = zlib
 	options = !strip
 	options = !debug
-	source = https://files.graebert.com/ares/2021.3.1.4338/ARES-Commander-2022-2021.3.1.4338-64.tbz2
-	sha256sums = 2025d3a10290a28321103213fdeadefcb0c51ee2dde609621aca97e8e48fe0ca
+	source = https://files.graebert.com/ares/2022.3.1.4085/ARES-Commander-2023-2022.3.1.4085-64.tbz2
+	sha256sums = 6d8a794b349dbf8005ed86ca9ea05c1f2142d51877f0b798afcff5dc806910b8
 
 pkgname = ares-commander

@@ -1,7 +1,7 @@
 # Maintainer: Rubin Simons <me@rubin55.org>
 
 pkgname=ares-commander
-pkgver=2021.3.1.4338
+pkgver=2022.3.1.4085
 pkgrel=1
 pkgdesc="DWG compatible 2D and 3D CAD software"
 url="https://www.graebert.com/cad-software/ares-commander/"
@@ -18,7 +18,6 @@ depends=(
   harfbuzz
   hicolor-icon-theme
   libcups
-  libevent
   libgcc
   libglvnd
   libice
@@ -44,19 +43,18 @@ depends=(
 # Prebuilt binaries; do not strip them or make a debug package.
 options=(!strip !debug)
 # The product year can differ from the version year
-_year=2022
-_app=ARES-Commander-$_year
-source=("https://files.graebert.com/ares/$pkgver/$_app-$pkgver-64.tbz2")
-sha256sums=('2025d3a10290a28321103213fdeadefcb0c51ee2dde609621aca97e8e48fe0ca')
+_year=2023
+_app="ARES Commander $_year"
+source=("https://files.graebert.com/ares/$pkgver/ARES-Commander-$_year-$pkgver-64.tbz2")
+sha256sums=('6d8a794b349dbf8005ed86ca9ea05c1f2142d51877f0b798afcff5dc806910b8')
 
 package() {
-  cd "$_app-$pkgver-64/opt/graebert-gmbh/$_app"
+  cd "ARES-Commander-$_year-$pkgver-64/opt/graebert-gmbh/$_app"
   install -d "$pkgdir/opt/$pkgname"
   cp -a --no-preserve=ownership . "$pkgdir/opt/$pkgname"
 
-  # Some libraries link the Debian or Ubuntu file names
+  # TD_PdfExport.tx links the Debian file name of libpcre
   ln -s /usr/lib/libpcre.so.1 "$pkgdir/opt/$pkgname/Libraries/libpcre.so.3"
-  ln -s /usr/lib/libevent-2.1.so.7 "$pkgdir/opt/$pkgname/Libraries/libevent-2.1.so.6"
 
   # The license activation writes here, as the user
   install -dm1777 "$pkgdir/var/opt/graebert-gmbh/ares-commander-edition/licence"
