@@ -1,6 +1,6 @@
 pkgbase = mediachips-bin
 	pkgdesc = Manage your videos, add any metadata to them and play them.
-	pkgver = 2.1.0
+	pkgver = 2.2.0
 	pkgrel = 1
 	url = https://mediachips.app/
 	arch = x86_64
@@ -8,14 +8,14 @@ pkgbase = mediachips-bin
 	depends = electron42
 	depends = nodejs
 	depends = ffmpeg
-	provides = mediachips=2.1.0
+	provides = mediachips=2.2.0
 	conflicts = mediachips
 	options = !emptydirs
-	source = mediachips-2.1.0-x86_64.AppImage::https://github.com/fupdec/mediaChips/releases/download/v2.1.0/MediaChips.v2.1.0.Linux.AppImage
+	source = mediachips-2.2.0-x86_64.AppImage::https://github.com/fupdec/mediaChips/releases/download/v2.2.0/MediaChips.v2.2.0.Linux.AppImage
 	source = mediachips.js
 	source = mediachips.sh
-	sha256sums = fd9ee5cce43c417df4ba2bb752b5229a60178c7c878d2407c77e0bd1d868e81f
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = d1e4e7e73d690e97039739dd1bf8f1eb046c2fd7e44305b15008ad842a503904
+	sha256sums = fabbb4634b5fd0747a476e2128944e8933efd007f0760d04a7f261bb110a4a8f
+	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = mediachips-bin
