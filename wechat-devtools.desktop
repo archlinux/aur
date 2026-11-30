@@ -1,0 +1,14 @@
+[Desktop Entry]
+Name=WeChat DevTools
+Name[zh_CN]=微信开发者工具
+Comment=The development tools for WeChat mini programs
+Comment[zh_CN]=微信小程序开发者工具
+Categories=Development;WebDevelopment;IDE;
+Exec=/usr/bin/wechat-devtools %U
+Icon=wechat-devtools
+Type=Application
+Terminal=false
+StartupNotify=true
+StartupWMClass=wechat-devtools
+MimeType=x-scheme-handler/wechatide;
+Keywords=wechat;miniprogram;devtools;IDE;
