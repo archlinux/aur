@@ -1,6 +1,6 @@
 pkgbase = vicinae-bin
 	pkgdesc = A focused launcher for your desktop — native, fast, extensible
-	pkgver = 0.30.1
+	pkgver = 0.31.0
 	pkgrel = 1
 	url = https://github.com/vicinaehq/vicinae
 	install = vicinae-bin.install
@@ -19,10 +19,10 @@ pkgbase = vicinae-bin
 	depends = vulkan-icd-loader
 	provides = vicinae
 	conflicts = vicinae
-	noextract = vicinae-x86_64-v0.30.1-1.tgz
-	source = vicinae-x86_64-v0.30.1-1.tgz::https://github.com/vicinaehq/vicinae/releases/download/v0.30.1/vicinae-linux-x86_64-v0.30.1.tar.gz
+	noextract = vicinae-x86_64-v0.31.0-1.tgz
+	source = vicinae-x86_64-v0.31.0-1.tgz::https://github.com/vicinaehq/vicinae/releases/download/v0.31.0/vicinae-linux-x86_64-v0.31.0.tar.gz
 	source = vicinae.hook
-	sha256sums = fc4dbf462acc26dcfdce06ec5b9b5f60d4daef0c902462ffc0d37ec76cf005ab
+	sha256sums = bbc739b9766ae314dd925627af4e8b695b32f634f143609e0abf5d1def224da1
 	sha256sums = 03f23ea908d2426070d7cc9b2c3e9f5b1ceb566e3bd6c5c9cebeb42f1759f92b
 
 pkgname = vicinae-bin
