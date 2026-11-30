@@ -2,7 +2,7 @@
 # Maintainer: Jonas Lähnemann <jonas at pdi-berlin dot de>
 pkgname=python-exspy
 pkgshort=exspy
-pkgver=0.3.2
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Analysis of EDS and EELS data with HyperSpy"
 arch=('any')
@@ -11,7 +11,7 @@ license=('GPL-3.0-or-later')
 
 depends=('python'
          'python-dask'
-         'python-hyperspy>=2.3.0'
+         'python-hyperspy>=2.6.0'
          'python-matplotlib'
          'python-numpy'
          'python-pint'
@@ -28,7 +28,7 @@ optdepends=('python-hyperspy-gui-ipywidgets>=2.1.0: GUI components for Jupyter' 
              )
 
 
-makedepends=('python-setuptools>=64'
+makedepends=('python-setuptools>=77'
              'python-setuptools-scm>=8'
              'python-wheel'
              'python-build'
@@ -56,4 +56,4 @@ package() {
   python -m installer --destdir="$pkgdir" dist/*.whl
 }
 
-md5sums=('d376e34dd9e21b7bde94bd7f23d4aa8d')
+sha256sums=('cb6aacc33bd47d0f93b4a5de5644c8a0dc08c40ebf37dc5142a2637739930cda')

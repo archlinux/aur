@@ -1,6 +1,6 @@
 pkgbase = python-exspy
 	pkgdesc = Analysis of EDS and EELS data with HyperSpy
-	pkgver = 0.3.2
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = http://hyperspy.org/exspy
 	arch = any
@@ -9,14 +9,14 @@ pkgbase = python-exspy
 	checkdepends = python-pytest-cov>=2.8.1
 	checkdepends = python-pytest-mpl
 	checkdepends = python-pytest-xdist
-	makedepends = python-setuptools>=64
+	makedepends = python-setuptools>=77
 	makedepends = python-setuptools-scm>=8
 	makedepends = python-wheel
 	makedepends = python-build
 	makedepends = python-installer
 	depends = python
 	depends = python-dask
-	depends = python-hyperspy>=2.3.0
+	depends = python-hyperspy>=2.6.0
 	depends = python-matplotlib
 	depends = python-numpy
 	depends = python-pint
@@ -29,7 +29,7 @@ pkgbase = python-exspy
 	optdepends = python-hyperspy-gui-traitsui>=2.1.0: GUI components for desktop
 	optdepends = python-numexpr: speed
 	provides = exspy
-	source = https://github.com/hyperspy/exspy/archive/v0.3.2.tar.gz
-	md5sums = d376e34dd9e21b7bde94bd7f23d4aa8d
+	source = https://github.com/hyperspy/exspy/archive/v0.4.0.tar.gz
+	sha256sums = cb6aacc33bd47d0f93b4a5de5644c8a0dc08c40ebf37dc5142a2637739930cda
 
 pkgname = python-exspy
