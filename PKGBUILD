@@ -2,7 +2,7 @@
 
 pkgname=leaf-reader-bin
 pkgver=0.19.4
-pkgrel=1
+pkgrel=2
 pkgdesc="Read PDFs, markdown files and web articles in the terminal"
 arch=('x86_64' 'aarch64')
 url="https://github.com/DeepanshuMishraa/leaf"
@@ -12,8 +12,8 @@ depends=('glibc' 'gcc-libs' 'alsa-lib')
 _url_raw="https://raw.githubusercontent.com/DeepanshuMishraa/leaf/v$pkgver"
 
 source=(
-    "leaf.zsh::$_url_raw/completions/_leaf"
-    "leaf.fish::$_url_raw/completions/leaf.fish"
+    "leaf-$pkgver.zsh::$_url_raw/completions/_leaf"
+    "leaf-$pkgver.fish::$_url_raw/completions/leaf.fish"
 )
 
 source_x86_64=(
@@ -32,6 +32,6 @@ sha256sums_aarch64=('09c9e1c401d8b88e472b319f652bcef2f670e35cdb99b2fecdf90d2ce58
 package() {
     install -Dm755 "$srcdir/leaf" "$pkgdir/usr/bin/leaf"
     install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-    install -Dm644 "$srcdir/leaf.zsh" "$pkgdir/usr/share/zsh/site-functions/_leaf"
-    install -Dm644 "$srcdir/leaf.fish" "$pkgdir/usr/share/fish/vendor_completions.d/leaf.fish"
+    install -Dm644 "$srcdir/leaf-$pkgver.zsh" "$pkgdir/usr/share/zsh/site-functions/_leaf"
+    install -Dm644 "$srcdir/leaf-$pkgver.fish" "$pkgdir/usr/share/fish/vendor_completions.d/leaf.fish"
 }
