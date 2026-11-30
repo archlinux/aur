@@ -1,4 +1,4 @@
-pkgname=textcraft
+pkgname=textcraft-bin
 pkgver=0.1.0
 pkgrel=1
 pkgdesc="Native text editor with CLI and MCP control"

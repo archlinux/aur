@@ -1,4 +1,4 @@
-pkgbase = textcraft
+pkgbase = textcraft-bin
 	pkgdesc = Native text editor with CLI and MCP control
 	pkgver = 0.1.0
 	pkgrel = 1
@@ -12,4 +12,4 @@ pkgbase = textcraft
 	sha256sums = 3ae67b6c487b0167e73aed3854be84f672e4f6827050a7afbafba390d20deb9b
 	sha256sums = ef6397d19062b7c13a62472f6d433ce82dbdbc2b04b61c654980c1ff5bba61b2
 
-pkgname = textcraft
+pkgname = textcraft-bin
