@@ -1,7 +1,7 @@
 #Maintainer: Rongbo <wurongbo2012@hotmail.com>
 
 pkgname=appmenu-gtk-module-wayland
-pkgver=26.11.05
+pkgver=26.11.30
 pkgrel=1
 pkgdesc="GTK3 global menu on plasma wayland."
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ optdepends=(
 source=(
   "${url}/archive/refs/tags/${pkgver}.tar.gz"
 )
-sha256sums=('588518f3d1a8e4725a17de0b6d992aae53bedbf6e55045dbf4568b76081a4813')
+sha256sums=('9b54b4562e99bdc72789703fa652b0657802d8cd4a23b1357fc8560c2b68b2e4')
 
 build() {
     cd "$pkgname-${pkgver}"

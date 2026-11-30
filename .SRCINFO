@@ -1,6 +1,6 @@
 pkgbase = appmenu-gtk-module-wayland
 	pkgdesc = GTK3 global menu on plasma wayland.
-	pkgver = 26.11.05
+	pkgver = 26.11.30
 	pkgrel = 1
 	url = https://github.com/guiodic/appmenu-gtk-module-wayland
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = appmenu-gtk-module-wayland
 	makedepends = cmake
 	depends = libdbusmenu-gtk3
 	optdepends = kwayland
-	source = https://github.com/guiodic/appmenu-gtk-module-wayland/archive/refs/tags/26.11.05.tar.gz
-	sha256sums = 588518f3d1a8e4725a17de0b6d992aae53bedbf6e55045dbf4568b76081a4813
+	source = https://github.com/guiodic/appmenu-gtk-module-wayland/archive/refs/tags/26.11.30.tar.gz
+	sha256sums = 9b54b4562e99bdc72789703fa652b0657802d8cd4a23b1357fc8560c2b68b2e4
 
 pkgname = appmenu-gtk-module-wayland
