@@ -1,8 +1,8 @@
-# Maintainer : MorsMortium <morsmortium@disroot.org>
+# Maintainer : MorsMortium <mors.mortium.8@protonmail.com>
 # Contributor: Ikosse <andre.lofgren@mailbox.org>
 
 pkgname=harbour-amazfish
-pkgver=2.9.0
+pkgver=3.0.0
 pkgrel=1
 pkgdesc="Companion application for Huami Devices and the Pinetime Infinitime"
 arch=('x86_64' 'aarch64')
@@ -15,14 +15,14 @@ depends=(
 	'kcontacts5'
 	'qt5-location'
 	'qt5-connectivity'
-	'qtmpris'
+	'amber-mpris-qt5'
 	'nemo-qml-plugin-dbus'
 	'kirigami2'
 	'bluez-qt5'
 )
 makedepends=('git' 'cmake')
-source=("https://github.com/piggz/$pkgname/archive/refs/tags/$pkgver.tar.gz")
-sha512sums=('9a311aeb425039b05e19cc5686d0c56bb46d9bb599ce13dd8a1602206c21280ea56c453051eeb4bac4620273406ebae001cc1a3cbf9e7967219415bd7cd725f4')
+source=("${pkgname}::https://github.com/piggz/$pkgname/archive/refs/tags/$pkgver.tar.gz")
+sha512sums=('4c8c75342e22dc227656083a5df6465f4e25f4e463ceac54f7312a526204cebe7de8c3ad16ee88fdf8ccf2848943a7262f8776d3edd636371e8f2df5caf3b829')
 
 prepare() {
 	cd "$srcdir/$pkgname-$pkgver"
@@ -35,7 +35,7 @@ prepare() {
 		rm -rf qble
 		git submodule add https://github.com/piggz/qble.git qble
 		cd qble
-		git checkout eb6192b
+		git checkout 2657063
 		cd ..
 	fi
 
@@ -44,7 +44,7 @@ prepare() {
 		git submodule add https://github.com/piggz/libwatchfish.git \
 			daemon/libwatchfish
 		cd daemon/libwatchfish
-		git checkout 41b885d
+		git checkout 825e014
 		cd ../..
 	fi
 

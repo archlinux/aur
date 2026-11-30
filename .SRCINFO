@@ -1,6 +1,6 @@
 pkgbase = harbour-amazfish
 	pkgdesc = Companion application for Huami Devices and the Pinetime Infinitime
-	pkgver = 2.9.0
+	pkgver = 3.0.0
 	pkgrel = 1
 	url = https://github.com/piggz/harbour-amazfish
 	arch = x86_64
@@ -14,11 +14,11 @@ pkgbase = harbour-amazfish
 	depends = kcontacts5
 	depends = qt5-location
 	depends = qt5-connectivity
-	depends = qtmpris
+	depends = amber-mpris-qt5
 	depends = nemo-qml-plugin-dbus
 	depends = kirigami2
 	depends = bluez-qt5
-	source = https://github.com/piggz/harbour-amazfish/archive/refs/tags/2.9.0.tar.gz
-	sha512sums = 9a311aeb425039b05e19cc5686d0c56bb46d9bb599ce13dd8a1602206c21280ea56c453051eeb4bac4620273406ebae001cc1a3cbf9e7967219415bd7cd725f4
+	source = harbour-amazfish::https://github.com/piggz/harbour-amazfish/archive/refs/tags/3.0.0.tar.gz
+	sha512sums = 4c8c75342e22dc227656083a5df6465f4e25f4e463ceac54f7312a526204cebe7de8c3ad16ee88fdf8ccf2848943a7262f8776d3edd636371e8f2df5caf3b829
 
 pkgname = harbour-amazfish
