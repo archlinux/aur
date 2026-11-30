@@ -1,19 +1,20 @@
 pkgbase = mawejs-bin
 	pkgdesc = A writer's editor written with ElectronJS, React and NodeJS. It is aimed for plantsers, writers who start by writing and make structuring in later phases.
-	pkgver = 0.29.0
+	pkgver = 0.30.0
 	pkgrel = 1
 	url = https://github.com/mkoskim/mawejs
 	arch = x86_64
 	license = MIT
-	makedepends = asar
 	depends = electron41
-	provides = mawejs=0.29.0
+	provides = mawejs=0.30.0
 	conflicts = mawejs
-	source = mawejs-0.29.0-x86_64.AppImage::https://github.com/mkoskim/mawejs/releases/download/v0.29.0/mawejs-0.29.0.AppImage
-	source = LICENSE-0.29.0::https://raw.githubusercontent.com/mkoskim/mawejs/v0.29.0/LICENSE
+	source = mawejs-0.30.0-x86_64.AppImage::https://github.com/mkoskim/mawejs/releases/download/v0.30.0/mawejs-0.30.0.AppImage
+	source = LICENSE-0.30.0::https://raw.githubusercontent.com/mkoskim/mawejs/v0.30.0/LICENSE
+	source = mawejs.js
 	source = mawejs.sh
-	sha256sums = aad71fc5d75fc4599e07cca21e9cc98439053aec5453224a16b95ab944719264
+	sha256sums = 45b6a34a1eae0ba06f5a8d8a5087bf69439842116baf75b6c4e884f434cd5ef2
 	sha256sums = c06aed1315c117a4f121a7b45831e3df87c51948e2aff6e105dbb94a2fcb619d
-	sha256sums = bd5358d8f323d3c2c2f0733364ee4ea55f551dd86ba0be2a76846210b60897fc
+	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = mawejs-bin
