@@ -99,8 +99,7 @@ build() {
     -B build
     -S "${_pkgname}"
     -DCMAKE_BUILD_TYPE=Release
-    -DCMAKE_INSTALL_PREFIX='/usr'
-    -DCMAKE_CUDA_HOST_COMPILER="${_nvcc_host_cxx}"
+    -DCMAKE_INSTALL_PREFIX='/usr'    
     -DBUILD_SHARED_LIBS=ON
     -DLLAMA_ALL_WARNINGS=OFF
     -DLLAMA_BUILD_EXAMPLES=OFF
