@@ -1,0 +1,40 @@
+pkgbase = miyu-agent-desktop
+	pkgdesc = Miyu, an AI assistant that runs on your own computer: the core with the web interface and the tray app
+	pkgver = 2026.11.0rc6
+	pkgrel = 1
+	url = https://github.com/miyu-agent/miyu
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-or-later
+	depends = gtk3
+	depends = cairo
+	depends = gdk-pixbuf2
+	depends = glib2
+	depends = glibc
+	depends = gcc-libs
+	provides = miyu-core=2026.11.0rc6
+	provides = miyu-webui=2026.11.0rc6
+	provides = miyu-applet=2026.11.0rc6
+	conflicts = miyu<2026
+	conflicts = miyu-core
+	conflicts = miyu-webui
+	conflicts = miyu-applet
+	replaces = miyu-core
+	replaces = miyu-webui
+	replaces = miyu-applet
+	options = !strip
+	options = !debug
+	source_x86_64 = miyu-core-2026.11.0-rc.6-linux-x86_64.tar.gz::https://github.com/miyu-agent/miyu/releases/download/v2026.11.0-rc.6/miyu-core-2026.11.0-rc.6-linux-x86_64.tar.gz
+	source_x86_64 = miyu-webui-2026.11.0-rc.6-linux-x86_64.tar.gz::https://github.com/miyu-agent/miyu/releases/download/v2026.11.0-rc.6/webui-2026.11.0-rc.6-linux-x86_64.tar.gz
+	source_x86_64 = miyu-applet-2026.11.0-rc.6-linux-x86_64.tar.gz::https://github.com/miyu-agent/miyu/releases/download/v2026.11.0-rc.6/miyu-applet-2026.11.0-rc.6-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 3e163c13a14a184b0dc2e9b42533888f858992b56d3090e77d6113a0e22d23d9
+	sha256sums_x86_64 = 33de242d8a4cd2c1782543e8a40c8da119358a065e932badebfcce5af39bb66d
+	sha256sums_x86_64 = 0b94e96092569000d0aff86aa3d8d4d8fbe61c95d43088794d49cbf97c1f61b1
+	source_aarch64 = miyu-core-2026.11.0-rc.6-linux-aarch64.tar.gz::https://github.com/miyu-agent/miyu/releases/download/v2026.11.0-rc.6/miyu-core-2026.11.0-rc.6-linux-aarch64.tar.gz
+	source_aarch64 = miyu-webui-2026.11.0-rc.6-linux-aarch64.tar.gz::https://github.com/miyu-agent/miyu/releases/download/v2026.11.0-rc.6/webui-2026.11.0-rc.6-linux-aarch64.tar.gz
+	source_aarch64 = miyu-applet-2026.11.0-rc.6-linux-aarch64.tar.gz::https://github.com/miyu-agent/miyu/releases/download/v2026.11.0-rc.6/miyu-applet-2026.11.0-rc.6-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 3e759597cc380c79591862e4acc701c2a76c79dfa41d71d6998c2c075eaf2896
+	sha256sums_aarch64 = bc97bfec520656253d645e4b67b5cf59c9b9900743c6b5696876c67fc7ecafd9
+	sha256sums_aarch64 = c346e24bdae86e4f209ba15929aee0169b203b6a8558469a9d9aec2be90ed1fb
+
+pkgname = miyu-agent-desktop
