@@ -1,6 +1,6 @@
 pkgbase = controlcenter-daemon
 	pkgdesc = ControlCenter node daemon: telemetry, VMs, services, logs and terminal over an outbound tunnel
-	pkgver = 2.5.0
+	pkgver = 2.5.1
 	pkgrel = 1
 	url = https://code.weexnes.dev/ControlCenter/ControlCenter.Daemon
 	install = controlcenter-daemon.install
@@ -28,7 +28,7 @@ pkgbase = controlcenter-daemon
 	provides = controlcenter-daemon
 	conflicts = controlcenter-daemon-git
 	options = !strip
-	source = controlcenter-daemon-2.5.0.tar.gz::https://code.weexnes.dev/~downloads/projects/74/archives?revision=2.5.0&format=tgz
+	source = controlcenter-daemon-2.5.1.tar.gz::https://code.weexnes.dev/~downloads/projects/74/archives?revision=2.5.1&format=tgz
 	source = controlcenter-daemon.service
 	sha256sums = SKIP
 	sha256sums = SKIP
