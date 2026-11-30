@@ -2,7 +2,7 @@
 # Stamped by tools/aur.sh at a release, which fills the placeholders.
 
 pkgname=arch-os-manager
-pkgver=2.5.0
+pkgver=2.6.0
 pkgrel=1
 pkgdesc='Update, maintain and repair Arch Linux from one place'
 arch=('x86_64')
@@ -21,12 +21,14 @@ optdepends=(
     'fwupd: updates the firmware of the device'
     'libnotify: desktop notifications about new updates'
     'meld: merges configuration updates side by side'
+    'kdiff3: merges configuration updates side by side'
+    'vim: merges configuration updates in the terminal'
 )
 provides=('system-manager')
 conflicts=('system-manager')
 install=arch-os-manager.install
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('35173bcb03249a04514f7d9ad1ec9112d1e525057fc9466138291307dc8aed10')
+sha256sums=('b1f667f6e20291b1544d70215807f7d6f7180cfced117d43ce00b86682a46702')
 
 prepare() {
     cd "${pkgname}-${pkgver}"
