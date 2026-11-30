@@ -3,7 +3,7 @@
 pkgname=ggml-cuda-git
 _pkgname="${pkgname%-cuda-git}"
 _srcname=llama.cpp
-pkgver=b11434.r0.5e03bdd870
+pkgver=b12855.r0.9a278b02b8
 pkgrel=1
 epoch=1
 pkgdesc="Tensor library for machine learning (with NVIDIA CUDA optimizations)"
@@ -11,17 +11,19 @@ arch=(x86_64 aarch64)
 url='https://github.com/ggml-org/ggml'
 license=('MIT')
 depends=(
-  cuda
-  gcc-libs
+  cuda libcublas.so libcudart.so
   glibc
+  libgcc libgcc_s.so
+  libgomp libgomp.so
+  libstdc++ libstdc++.so
   nccl
   nvidia-utils
 )
 makedepends=(
-  cmake
-  gcc
-  git
-  ninja
+  'cmake>=4.4'
+  'gcc'
+  'git'
+  'ninja'
 )
 optdepends=(
   'rdma-core: RDMA transport for RPC (rebuild with _aur_ggml_cmakeopts="-DGGML_RPC_RDMA=ON")'
@@ -77,10 +79,10 @@ EOF
     -S "${_wrapper}"
     -DCMAKE_BUILD_TYPE=Release
     -DCMAKE_INSTALL_PREFIX='/usr'
-    -DCMAKE_CUDA_HOST_COMPILER="${_nvcc_host_cxx}"
     -DBUILD_SHARED_LIBS=ON
     -DGGML_ALL_WARNINGS=OFF
     -DGGML_ALL_WARNINGS_3RD_PARTY=OFF
+    -DLLAMA_BUILD_EXAMPLES=OFF
     -DGGML_BUILD_EXAMPLES=OFF
     -DGGML_BUILD_TESTS=OFF
     -DGGML_OPENMP=ON
@@ -89,13 +91,13 @@ EOF
     -DGGML_RPC_RDMA=OFF
     -DGGML_CUDA=ON
     -DGGML_CUDA_NCCL=ON
-    -DGGML_CUDA_FA_ALL_QUANTS=ON
+    -DGGML_CUDA_FA_QUANTS=all
     -DGGML_CUDA_COMPRESSION_MODE=speed
     -DGGML_CUDA_GRAPHS=ON
     -DGGML_LLAMAFILE=ON
     -DGGML_BLAS=OFF
     -DGGML_VULKAN=OFF
-    -Wno-dev
+    -Wno-author
   )
 
   if [[ ${_aur_ggml_build_universal} == true ]]; then

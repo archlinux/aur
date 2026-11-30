@@ -1,19 +1,26 @@
 pkgbase = ggml-cuda-git
 	pkgdesc = Tensor library for machine learning (with NVIDIA CUDA optimizations)
-	pkgver = b11434.r0.5e03bdd870
+	pkgver = b12855.r0.9a278b02b8
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/ggml-org/ggml
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	makedepends = cmake
+	makedepends = cmake>=4.4
 	makedepends = gcc
 	makedepends = git
 	makedepends = ninja
 	depends = cuda
-	depends = gcc-libs
+	depends = libcublas.so
+	depends = libcudart.so
 	depends = glibc
+	depends = libgcc
+	depends = libgcc_s.so
+	depends = libgomp
+	depends = libgomp.so
+	depends = libstdc++
+	depends = libstdc++.so
 	depends = nccl
 	depends = nvidia-utils
 	optdepends = rdma-core: RDMA transport for RPC (rebuild with _aur_ggml_cmakeopts="-DGGML_RPC_RDMA=ON")
