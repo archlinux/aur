@@ -1,7 +1,7 @@
 # Maintainer: Jonathan Neidel <aur@jneidel.com>
 
 pkgname=phpactor
-pkgver="2026.10.07.0"
+pkgver="2026.11.22.0"
 pkgrel=1
 _tmppkgver="${pkgver}"
 pkgdesc="PHP completion, refactoring, introspection tool and language server"
@@ -14,7 +14,7 @@ optdepends=('composer: faster class location and more features'
             'git: faster refactorings in your repository scope')
 provides=(phpactor)
 source=("https://github.com/phpactor/phpactor/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=("d30869c172cf9279b3e0018cf5fedd51fdb53bd4d36265e9a7233a20c3180baf")
+sha256sums=("3cb32869fb5dfd514c8994f689ee12ceede816657b10f9a8a8579123a7e36bbf")
 
 check() {
   if ! php -m | grep iconv >/dev/null; then
