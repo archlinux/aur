@@ -6,7 +6,7 @@
 # from a checkout instead.
 
 pkgname=appofholding
-pkgver=0.12.5
+pkgver=0.12.6
 pkgrel=1
 pkgdesc='AppImage manager: menu integration, updates, launch options and sandboxing'
 arch=('x86_64' 'aarch64')
@@ -21,7 +21,9 @@ optdepends=('zsync: delta updates for AppImages that publish .zsync files'
 # Rust does its own LTO; makepkg's C/C++ LTO flags break the cxx-qt objects.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('bb7dc902dd1cd66bd955a4ef3e6b7ac3ce591606d51945cac7b7eb8fdbfdf91f')
+sha256sums=('687b45735b76ad6364900a8eef2e04c881cff806b6d057a1334a0f511f52578c')
+
+conflicts+=('oysterav<0.5.0' 'uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
 prepare() {
   cd "$pkgname-$pkgver"

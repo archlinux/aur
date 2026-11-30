@@ -1,6 +1,6 @@
 pkgbase = appofholding
 	pkgdesc = AppImage manager: menu integration, updates, launch options and sandboxing
-	pkgver = 0.12.5
+	pkgver = 0.12.6
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/appofholding
 	arch = x86_64
@@ -22,8 +22,10 @@ pkgbase = appofholding
 	optdepends = zsync: delta updates for AppImages that publish .zsync files
 	optdepends = libnotify: desktop notifications from the background updater
 	optdepends = uq: AppImages page, update tile and app-menu actions in the uQ desktop
+	conflicts = oysterav<0.5.0
+	conflicts = uq<0.3.41
 	options = !lto
-	source = appofholding-0.12.5.tar.gz::https://github.com/asafelobotomy/appofholding/archive/refs/tags/v0.12.5.tar.gz
-	sha256sums = bb7dc902dd1cd66bd955a4ef3e6b7ac3ce591606d51945cac7b7eb8fdbfdf91f
+	source = appofholding-0.12.6.tar.gz::https://github.com/asafelobotomy/appofholding/archive/refs/tags/v0.12.6.tar.gz
+	sha256sums = 687b45735b76ad6364900a8eef2e04c881cff806b6d057a1334a0f511f52578c
 
 pkgname = appofholding
