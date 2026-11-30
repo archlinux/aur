@@ -5,9 +5,9 @@ pkgname=(
 )
 pkgbase=mako-render
 _app_id=io.github.eugeniosegala.mako
-pkgver=5.0.0
+pkgver=5.5.0
 pkgrel=1
-_vkmako_ver=0.3.2.10-22
+_vkmako_ver=0.3.2.10-25
 _vulkan_ver=1.4.365
 pkgdesc="Next-generation, Vulkan-powered graphics layer for Linux gaming"
 arch=('x86_64')
@@ -45,8 +45,8 @@ checkdepends=('nodejs')
 source=("MAKO-render-v$pkgver.tar.gz::https://github.com/eugeniosegala/MAKO/archive/refs/tags/render-v$pkgver.tar.gz"
         "vkBasalt-mako-v${_vkmako_ver}.tar.gz::https://github.com/eugeniosegala/vkBasalt/archive/refs/tags/mako-v${_vkmako_ver}.tar.gz"
         "git+https://github.com/KhronosGroup/Vulkan-Headers#tag=v${_vulkan_ver}")
-sha256sums=('203ec7217d69b1108e4afcb6fcda0ae8086964c03e54b69e4907b6f5569d0b12'
-            'e9140172a1f1d667fe0cad0cf549fe47bad19371037a7ceb9cc6c24232d4aabd'
+sha256sums=('f2c418a5abe7df24eebb2fc5fdc93adbc16544e229bab8313b03723d6ea8082f'
+            'a546126d71c6ede71137cda43c89f75cbfe173006936bcc721ff761ff4cd9cbe'
             '370e49717f9f926114725400096e928e905c28b70d0d64039c14702d683478dc')
 
 prepare() {
@@ -142,15 +142,14 @@ check() {
     --parallel $(nproc)
     --exclude-regex "$excluded_tests"
   )
-  # ctest  "${ctest_flags[@]}"
+  ctest  "${ctest_flags[@]}"
 
   desktop-file-validate "engine/mako-ui/rsc/${_app_id}.desktop"
   popd
 
   meson test -C build_vkbasalt --no-rebuild --print-errorlogs
 
-  # explicit HDR colour and graph lifetime test fails
-  meson test -C build_vkbasalt_x86 --no-rebuild --print-errorlogs || :
+  meson test -C build_vkbasalt_x86 --no-rebuild --print-errorlogs
 }
 
 package_mako-render() {
