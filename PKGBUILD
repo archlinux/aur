@@ -3,7 +3,7 @@
 
 pkgname=xwm
 pkgver=0.1.9
-pkgrel=1
+pkgrel=2
 pkgdesc="A tiny XCB floating window manager"
 url="https://github.com/mcpcpc/xwm"
 arch=($CARCH)
