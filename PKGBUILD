@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=censcyt
-_pkgver=1.16.0
+_pkgver=1.22.0
 pkgname=r-${_pkgname,,}
-pkgver=1.16.0
+pkgver=1.22.0
 pkgrel=1
 pkgdesc='Differential abundance analysis with a right censored covariate in high-dimensional cytometry'
 arch=('any')
@@ -38,7 +38,7 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('0a66f5db2703191e78e17e7773517e1789d00fb5dfd901a02dd61cad4c97ab43')
+sha256sums=('02c2283ceb4264be8138d9f0138e05642b06ae5b48039f7ddbf0c4ab532c4f7f')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
