@@ -1,0 +1,17 @@
+pkgbase = Ommesh-bin
+	pkgdesc = Chat over a MeshCore LoRa mesh through a radio on Bluetooth, USB or Wi-Fi.
+	pkgver = 0.13.0
+	pkgrel = 4
+	url = https://ommesh.ru/#features
+	arch = x86_64
+	arch = arm64
+	license = GPL3
+	depends = libayatana-appindicator
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	provides = Ommesh
+	conflicts = Ommesh
+	source = https://github.com/cm4ker/Ommesh/releases/download/v0.13.0/Ommesh_0.13.0_amd64.deb
+	sha256sums = 68004ae7bd4c982ba7306ff0616f7b544321ce71405d1b594856934778704dee
+
+pkgname = Ommesh-bin
