@@ -4,7 +4,7 @@
 
 _pkgname=moon
 pkgname="${_pkgname}-bin"
-pkgver=2.6.6
+pkgver=2.6.8
 pkgrel=1
 pkgdesc='Task runner and repo management tool for the web ecosystem'
 license=('MIT')
@@ -15,8 +15,8 @@ arch=('x86_64' 'aarch64')
 depends=('glibc' 'libgcc')
 source_x86_64=("${_pkgname}-${pkgver}-${arch[0]}.tar.xz::${url}/releases/download/v${pkgver}/moon_cli-${arch[0]}-unknown-linux-gnu.tar.xz")
 source_aarch64=("${_pkgname}-${pkgver}-${arch[1]}.tar.xz::${url}/releases/download/v${pkgver}/moon_cli-${arch[1]}-unknown-linux-gnu.tar.xz")
-sha256sums_x86_64=('8b811543d321980f7a47acf501a7854f9f1b655ea4bc50bc47d8a783870dac98')
-sha256sums_aarch64=('7fe5255ca60e271672836a50d1b4c3216078c310eae26ffed02c6596ccb17bfe')
+sha256sums_x86_64=('230bbcf12204f8e265e9fba57abe3e292823fc294c338c81a76b87fd837144e9')
+sha256sums_aarch64=('66f69f5d4afc83ed9c19605ea55d920c33847ce816ac186b92c71a73c62a37af')
 
 prepare() {
   cd "moon_cli-${CARCH}-unknown-linux-gnu"
