@@ -1,5 +1,5 @@
 pkgname=gale-bin
-pkgver=1.23.3
+pkgver=1.24.0
 pkgrel=1
 pkgdesc="Lightweight Thunderstore client"
 arch=('x86_64')
@@ -10,7 +10,7 @@ options=('!strip' '!emptydirs')
 source_x86_64=("https://github.com/Kesomannen/gale/releases/download/$pkgver/gale_"$pkgver"_amd64.deb"
     "webkit-disable-compositing.patch"
 )
-sha256sums_x86_64=('83489744fc1f893cf3b8db73b8a47e905d16401641d4da74da0b4c3413f3d3d9'
+sha256sums_x86_64=('00d56cfa14410a691f0ca9a7014a5a2c45e51b50f0e0e9c9289afbeb4ce7ed47'
     SKIP
 )
 
