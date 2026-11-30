@@ -1,6 +1,6 @@
 pkgbase = ghost-downloader-git
 	pkgdesc = A multi-threading async downloader with QThread based on PyQt/PySide.多线程下载器 协程下载器.
-	pkgver = 4.6.r1.g67940f7
+	pkgver = 4.6.2.r1.g09f98d7
 	pkgrel = 1
 	url = https://gd.xychr.com/
 	arch = any

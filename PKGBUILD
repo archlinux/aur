@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=ghost-downloader-git
 _pkgname=Ghost-Downloader
-pkgver=4.6.r1.g67940f7
+pkgver=4.6.2.r1.g09f98d7
 pkgrel=1
 pkgdesc="A multi-threading async downloader with QThread based on PyQt/PySide.多线程下载器 协程下载器."
 arch=('any')
@@ -11,34 +11,34 @@ license=('GPL-3.0-only')
 provides=("${pkgname%-git}")
 conflicts=("${pkgname%-git}")
 depends=(
-    'xcb-util-cursor'
-    'xcb-util-renderutil'
-    'xcb-util-keysyms'
-    'xcb-util-wm'
-    'xcb-util-image'
-    'gtk3'
-    'qt6-base'
-    'qt6-declarative'
-    'libxkbcommon-x11'
-    'python'
-    'python-certifi'
-    'python-loguru'
-    'ffmpeg'
-    'libtorrent-rasterbar'
+	'xcb-util-cursor'
+	'xcb-util-renderutil'
+	'xcb-util-keysyms'
+	'xcb-util-wm'
+	'xcb-util-image'
+	'gtk3'
+	'qt6-base'
+	'qt6-declarative'
+	'libxkbcommon-x11'
+	'python'
+	'python-certifi'
+	'python-loguru'
+	'ffmpeg'
+	'libtorrent-rasterbar'
 )
 makedepends=(
-    'git'
-    'gendesk'
-    'patchelf'
-    'uv'
-    'imagemagick'
+	'git'
+	'gendesk'
+	'patchelf'
+	'uv'
+	'imagemagick'
 )
 source=(
-    "${pkgname%-git}.git::git+${_ghurl}"
-    "${pkgname%-git}.sh"
+	"${pkgname%-git}.git::git+${_ghurl}"
+	"${pkgname%-git}.sh"
 )
 sha256sums=('SKIP'
-            '1ea8181f36e7a4b37f6fbe8c2c9bda7bd92fcc4e7934cedca97eed1826751b67')
+			'1ea8181f36e7a4b37f6fbe8c2c9bda7bd92fcc4e7934cedca97eed1826751b67')
 _get_project_dir() {
 	local d
 	while IFS= read -r d; do
@@ -74,32 +74,32 @@ _generate_icons() {
 	done
 }
 prepare() {
-    cd "$(_get_project_dir)"
-    _set_python_uv_build_env
-    sed -i -e "
-        s/@appname@/${pkgname%-git}/g
-        s/@runname@/${_pkgname}-3.bin/g
-    " "${srcdir}/${pkgname%-git}.sh"
-    gendesk -q -f -n \
-        --pkgname="${pkgname%-git}" \
-        --pkgdesc="${pkgdesc}" \
-        --categories="Network" \
-        --name="${_pkgname}" \
-        --exec="${pkgname%-git} %U"
-    local _pyver="$(cat .python-version)"
-    uv venv --clear --python "${_pyver}"
-    uv sync --python "${_pyver}"
+	cd "$(_get_project_dir)"
+	_set_python_uv_build_env
+	sed -i -e "
+		s/@appname@/${pkgname%-git}/g
+		s/@runname@/${_pkgname}-3.bin/g
+	" "${srcdir}/${pkgname%-git}.sh"
+	gendesk -q -f -n \
+		--pkgname="${pkgname%-git}" \
+		--pkgdesc="${pkgdesc}" \
+		--categories="Network" \
+		--name="${_pkgname}" \
+		--exec="${pkgname%-git} %U"
+	local _pyver="$(cat .python-version)"
+	uv venv --clear --python "${_pyver}"
+	uv sync --python "${_pyver}"
 }
 build() {
-    cd "$(_get_project_dir)"
-    _set_python_uv_build_env
-    uv run scripts/deploy.py
+	cd "$(_get_project_dir)"
+	_set_python_uv_build_env
+	uv run scripts/deploy.py
 }
 package() {
-    install -Dm755 "${srcdir}/${pkgname%-git}.sh" "${pkgdir}/usr/bin/${pkgname%-git}"
-    install -Dm755 -d "${pkgdir}/usr/lib/${pkgname%-git}/plugins"
-    cp -a "$(_get_project_dir)/dist/${_pkgname}-3.dist/." "${pkgdir}/usr/lib/${pkgname%-git}"
-    install -Dm644 "$(_get_project_dir)/${pkgname%-git}.desktop" -t "${pkgdir}/usr/share/applications"
-    _generate_icons
-    install -Dm644 "$(_get_project_dir)/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
+	install -Dm755 "${srcdir}/${pkgname%-git}.sh" "${pkgdir}/usr/bin/${pkgname%-git}"
+	install -Dm755 -d "${pkgdir}/usr/lib/${pkgname%-git}/plugins"
+	cp -a "$(_get_project_dir)/dist/${_pkgname}-3.dist/." "${pkgdir}/usr/lib/${pkgname%-git}"
+	install -Dm644 "$(_get_project_dir)/${pkgname%-git}.desktop" -t "${pkgdir}/usr/share/applications"
+	_generate_icons
+	install -Dm644 "$(_get_project_dir)/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }
