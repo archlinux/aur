@@ -4,7 +4,7 @@
 
 _name=a2a-sdk
 pkgname=python-$_name
-pkgver=1.3.0
+pkgver=1.4.0
 pkgrel=1
 pkgdesc='A2A Python SDK.'
 arch=('any')
@@ -96,17 +96,8 @@ optdepends=('python-sse-starlette: http-server'
             'python-opentelemetry-sdk: all'
             'python-pyjwt: all'
             'python-alembic: all')
-source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
-        "fix-test-task-resubscription.patch")
-sha256sums=('3e7f7b1ffcf6c13ec35c674569123306be7aa067f514c4124868a3ba9ad3ced3'
-            '364d5d85e977b2815d66ef1b33b47cd2df4773c4b35ec7aa4d492a1588e269f4')
-
-prepare() {
-  cd "a2a-python-$pkgver"
-  # test_task_resubscription stopped reading after the first SSE event, then expected all three;
-  # backport upstream's fix (6ca8593, #1406)
-  patch -Np1 -i "$srcdir"/fix-test-task-resubscription.patch
-}
+source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('82f295e40a45e4aa5107033851c6913489e7bca323ac72bf56e094b49722816e')
 
 build() {
   cd "a2a-python-$pkgver"
@@ -121,7 +112,9 @@ check() {
     --deselect tests/integration/cross_version
   )
   cd "a2a-python-$pkgver"
-  PYTHONPATH="$PWD/src" pytest "${pytest_options[@]}"
+  python -m venv --system-site-packages test-env
+  test-env/bin/python -m installer dist/*.whl
+  test-env/bin/python -P -m pytest "${pytest_options[@]}"
 }
 
 package() {
