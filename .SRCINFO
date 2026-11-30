@@ -30,7 +30,7 @@ pkgbase = lightcraft-private-bin
 	conflicts = lightcraft-bin
 	conflicts = lightcraft-git
 	conflicts = ai.storyteller.lightcraft
-	source = https://cdn.gh-proxy.org/https://github.com/storytold/lightcraft/releases/download/v0.22.0/lightcraft-0.22.0-linux-x86_64.pkg.tar.zst
+	source = https://ghfast.top/https://github.com/storytold/lightcraft/releases/download/v0.22.0/lightcraft-0.22.0-linux-x86_64.pkg.tar.zst
 	sha256sums = 71693a5116b454946cf1e5a215bfad1fbfef146754e1e84088e0b63129de63c8
 
 pkgname = lightcraft-private-bin
