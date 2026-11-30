@@ -1,14 +1,14 @@
 # Maintainer: hossbeast <todd DOT freed AT gmail DOT com>
 
 pkgname=meshboard-headless
-pkgver=0.5.6
+pkgver=0.5.7
 pkgrel=1
 pkgdesc="Synchronize the clipboard across a mesh of hosts, without display server support"
 provides=('meshboard')
 conflicts=('meshboard')
 arch=('x86_64')
 url="https://git.sr.ht/~hossbeast/meshboard"
-license=('GPL3')
+license=('GPL-3.0-only')
 depends=('glibc')
 makedepends=('git' 'perl')
 source=(
