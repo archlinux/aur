@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=magpie-cli-bin
-pkgver=0.1.5159
+pkgver=0.1.5225
 pkgrel=1
 pkgdesc="Terminal build of magpie: pick every AI coding agent's model without GUI dependencies"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("magpie-${pkgver}-LICENSE::https://raw.githubusercontent.com/yetone/magp
 source_x86_64=("magpie-cli-${pkgver}-amd64::https://github.com/yetone/magpie-releases/releases/download/v${pkgver}/magpie-cli-linux-amd64")
 source_aarch64=("magpie-cli-${pkgver}-arm64::https://github.com/yetone/magpie-releases/releases/download/v${pkgver}/magpie-cli-linux-arm64")
 sha256sums=('79d2c8444715d4bc453ec4f8a0aaf2051a4c1ee5ac08f5bd2e5848aef87c7572')
-sha256sums_x86_64=('b02bc3ab635ab4f91603b2a98e30648e8ba884e6684fb6c4c89413b015a683f4')
-sha256sums_aarch64=('8a42209dc1e4c23d3fcacc62c8de150734122bdd11836bf908764d85ccbc716e')
+sha256sums_x86_64=('16e2be91811d7143d8dd3df6342c3dd44b53c033c109cf3907bd0ed5ebbcf9ea')
+sha256sums_aarch64=('fd9a22d581025120aa15a279dc07988c7a49918b7c92cf37b5187f031b4ad1e0')
 
 package() {
     local _suffix
