@@ -2,40 +2,45 @@
 pkgname=grist-desktop
 _pkgname='Grist Desktop'
 _debname=com.getgrist.grist
-pkgver=0.3.17
+pkgver=0.3.18
 _electronversion=41
 _nodeversion=24
+_corecommit=b6eb2f03fe4e9c04d4b17a68c041d429474a92bb
 pkgrel=1
 pkgdesc="A modern relational spreadsheet. It combines the flexibility of a spreadsheet with the robustness of a database."
 arch=('any')
 url="https://github.com/gristlabs/grist-desktop"
 license=('Apache-2.0')
 depends=(
-    "electron${_electronversion}"
-    'python-colorama'
-    'python-lxml'
-    'python-gobject'
-    'python-typing_extensions'
-    'python-tornado'
+	"electron${_electronversion}"
+	'python-colorama'
+	'python-lxml'
+	'python-gobject'
+	'python-typing_extensions'
+	'python-tornado'
 )
 makedepends=(
-    'npm'
-    'nvm'
-    'git'
-    'yarn'
-    'jq'
+	'npm'
+	'nvm'
+	'git'
+	'yarn'
+	'jq'
+	'imagemagick'
 )
 options=(
-    '!strip'
+	'!strip'
 )
 source=(
-    "${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
-    "${pkgname}.js"
+	"${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
+	"${_corecommit}.tar.gz::https://github.com/gristlabs/grist-core/archive/${_corecommit}.tar.gz"
+	"${pkgname}.js"
 	"${pkgname}.sh"
 )
-sha256sums=('dc175794d6728c9a2098e52cfcf0ef039e7441aa4c48ee9a8a04637304fd0317'
-            '562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627'
-            '0f4675ddc96a032accf82723c7b6b66007bafd18aa8d919b61e983a68fd25328')
+noextract=("${_corecommit}.tar.gz")
+sha256sums=('912a9bc66283428bdeef023fde98a9ed2f1e53f1cd95df7f4259fee6f4124835'
+			'b6def386cf01c35945944469467387e9c79337defa0b5c0351ff126e0a53ef9c'
+			'4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
+			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_project_dir() {
 	local d
 	while IFS= read -r d; do
@@ -53,19 +58,29 @@ _get_app_dir() {
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
 }
 _get_electron_version() {
-	_elec_ver=$(find "$(_get_project_dir)" -name "package.json" ! -path "*/node_modules/*" -print \
-		| xargs -I{} jq -r '(.devDependencies.electron // .dependencies.electron) // empty' {} 2>/dev/null \
-		| grep -oE '[0-9]+' | head -1)
-	[[ -z "${_elec_ver}" ]] && return 1
-	(( _elec_ver == _electronversion )) && c=32 || c=31
-	echo -e "Electron version: \033[1;${c}m${_elec_ver}$([[ $c -eq 31 ]] && echo " (expected ${_electronversion})")\033[0m"
+	local _v=$(find "$(_get_project_dir)" -name package.json ! -path '*/node_modules/*' -exec jq -r '.. | (.electron? // empty) | strings' {} + 2>/dev/null | sed 's/^[^0-9]*//' | grep -E '^[0-9]' | head -1 | sed 's/\..*//')
+	_v=${_v:-$(grep -hoE 'electron[@":][^0-9]*[0-9]+\.[0-9.]+' "$(_get_project_dir)"/*lock* 2>/dev/null | grep -oE '[0-9]+\.[0-9.]+' | head -1 | sed 's/\..*//')}
+	[[ "$_v" =~ ^[0-9] ]] || return 1
+	(( ${_v} == _electronversion )) && echo -e "\033[1;32mElectron version: ${_v}\033[0m" || echo -e "\033[1;31mElectron version: ${_v} (expected ${_electronversion})\033[0m"
 }
-_set_yarn_build_env() {
+_delete_other_arch_files() {
+	local _archrem=$([[ "${CARCH}" == "aarch64" ]] && echo x64 || echo arm)
+	find "$(_get_app_dir)" -mindepth 1 -type d \
+		\( -name '*darwin*' -o -name '*android*' -o -name "*bsd*" -o -name "*musl*" -o -name "*loong*" -o -name "*riscv*" -o -name 'win32*' -o -name "*ia32*" -o -name "*${_archrem}*" \) \
+		-prune -exec rm -rf {} +
+	find "$(_get_app_dir)" -mindepth 1 -type f \
+		\( -name '*darwin*.node' -o -name '*android*.node' -o -name 'win32*.node' -o -name "*ia32*.node" -o -name "*${_archrem}*.node" \) \
+		-prune -exec rm -rf {} +
+	rm -rf "$(_get_app_dir)/resources/default_app.asar"
+}
+_set_electron_build_env() {
 	export ELECTRON_DIST="/usr/lib/electron${_electronversion}"
 	export ELECTRON_OVERRIDE_DIST_PATH="${ELECTRON_DIST}"
 	export ELECTRON_SKIP_BINARY_DOWNLOAD=1
 	export ELECTRON_BUILDER_OFFLINE=true
 	export SYSTEM_ELECTRON_VERSION="$(electron${_electronversion} -v | sed 's/^v//')"
+}
+_set_yarn_build_env() {
 	export HOME="${srcdir}/.home"
 	export XDG_CACHE_HOME="${HOME}/.cache"
 	export XDG_CONFIG_HOME="${HOME}/.config"
@@ -107,52 +122,62 @@ _set_yarn_build_env() {
 		export YARN_IGNORE_ENGINES=true
 		export YARN_PRODUCTION=false
 		mkdir -p "${HOME}" "${YARN_CACHE_FOLDER}" "${YARN_GLOBAL_FOLDER}" "${YARN_LINK_FOLDER}" "${YARN_TEMP_FOLDER}" "${COREPACK_HOME}"
+		export YARN_REGISTRY="${NPM_CONFIG_REGISTRY:-https://registry.yarnpkg.com}"
 	fi
 	local _reg="${NPM_CONFIG_REGISTRY:-https://registry.yarnpkg.com}"
-	export YARN_REGISTRY="${_reg}"
 	_reg="${_reg%/}"
-	if [[ -f .yarnrc ]]; then
-		sed -i "s|^registry .*|registry \"${_reg}\"|" .yarnrc
-	fi
-	if [[ -f yarn.lock ]] && grep -q 'resolved "https://registry.yarnpkg.com' yarn.lock; then
+	if [[ -f yarn.lock ]] && grep -q 'registry.yarnpkg.com' yarn.lock; then
 		sed -i "s|https://registry.yarnpkg.com/|${_reg}/|g" yarn.lock
 	fi
 }
+_generate_icons() {
+	local _sizes=(16 24 32 48 64 96 128 256 512 1024) _src="$(_get_project_dir)/core/static/icons/grist.png" _s
+	for _s in "${_sizes[@]}"; do
+		install -d "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps"
+		magick "${_src}" -background none -filter Lanczos -resize "${_s}x${_s}" \
+			-strip -define png:compression-level=9 \
+			"${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/${pkgname}.png"
+	done
+}
 prepare() {
-    cd "$(_get_project_dir)"
-    _get_electron_version
-    sed -i -e "
-        s/@electronversion@/${_electronversion}/g
-        s/@appname@/${pkgname}/g
-    " "${srcdir}/${pkgname}.sh" "${srcdir}/${pkgname}.js"
-    _ensure_local_nvm
+	cd "$(_get_project_dir)"
+	_get_electron_version
+	sed -i -e "
+		s/@electronversion@/${_electronversion}/g
+		s/@appname@/${pkgname}/g
+	" "${srcdir}/${pkgname}.sh"
+	_ensure_local_nvm
+	_set_electron_build_env
 	_set_yarn_build_env
-    sed -i "s/Icon=${_debname}/Icon=${pkgname}/g" "metadata/${_debname}.desktop"
-    sed -i "s/${_debname}/${pkgname}/g" "metadata/${_debname}-mime.xml"
-    sed -i "s/${_debname}/${pkgname}/g" "metadata/${_debname}.metainfo.xml"
-    jq --arg ver "${SYSTEM_ELECTRON_VERSION}" '.devDependencies.electron = $ver' package.json > package.json.tmp && mv package.json.tmp package.json
-    git submodule update --depth=1 --init --recursive
-    export NODE_ENV=development
+	sed -i "s/Icon=${_debname}/Icon=${pkgname}/g" "metadata/${_debname}.desktop"
+	sed -i "s/${_debname}/${pkgname}/g" "metadata/${_debname}-mime.xml"
+	sed -i "s/${_debname}/${pkgname}/g" "metadata/${_debname}.metainfo.xml"
+	jq --arg ver "${SYSTEM_ELECTRON_VERSION}" '.devDependencies.electron = $ver' package.json > package.json.tmp && mv package.json.tmp package.json
+	rm -rf core
+	mkdir -p core
+	bsdtar -xf "${srcdir}/${_corecommit}.tar.gz" -C core --strip-components=1
+	export NODE_ENV=development
 	yarn install
-    yarn upgrade sqlite3
-    yarn run setup
+	yarn upgrade sqlite3
+	yarn run setup
 }
 build() {
 	cd "$(_get_project_dir)"
-    _ensure_local_nvm
+	_ensure_local_nvm
+	_set_electron_build_env
 	_set_yarn_build_env
-    export NODE_ENV=production
+	export NODE_ENV=production
 	yarn run build
-    yarn electron-builder --linux dir -c.electronDist="${ELECTRON_DIST}"
-	rm -rf "$(_get_app_dir)/resources/default_app.asar"
+	yarn electron-builder --linux dir -c.electronDist="${ELECTRON_DIST}"
+	_delete_other_arch_files
 }
 package() {
-    install -Dm755 "${srcdir}/${pkgname}.sh" "${pkgdir}/usr/bin/${pkgname}"
+	install -Dm755 "${srcdir}/${pkgname}.sh" "${pkgdir}/usr/bin/${pkgname}"
 	install -Dm644 "${srcdir}/${pkgname}.js" -t "${pkgdir}/usr/lib/${pkgname}"
 	cp -a "$(_get_app_dir)/resources/." "${pkgdir}/usr/lib/${pkgname}/"
-    install -Dm644 "$(_get_project_dir)/core/static/icons/grist.png" "${pkgdir}/usr/share/pixmaps/${pkgname}.png"
-    install -Dm644 "$(_get_project_dir)/metadata/${_debname}.desktop" "${pkgdir}/usr/share/applications/${pkgname}.desktop"
-    install -Dm644 "$(_get_project_dir)/metadata/${_debname}-mime.xml" "${pkgdir}/usr/share/mime/application/${pkgname}.xml"
-    install -Dm644 "$(_get_project_dir)/metadata/${_debname}.metainfo.xml" "${pkgdir}/usr/share/metainfo/${pkgname}.metainfo.xml"
-    install -Dm644 "$(_get_project_dir)/LICENSE.txt" -t "${pkgdir}/usr/share/licenses/${pkgname}"
+	_generate_icons
+	install -Dm644 "$(_get_project_dir)/metadata/${_debname}.desktop" "${pkgdir}/usr/share/applications/${pkgname}.desktop"
+	install -Dm644 "$(_get_project_dir)/metadata/${_debname}-mime.xml" "${pkgdir}/usr/share/mime/application/${pkgname}.xml"
+	install -Dm644 "$(_get_project_dir)/metadata/${_debname}.metainfo.xml" "${pkgdir}/usr/share/metainfo/${pkgname}.metainfo.xml"
+	install -Dm644 "$(_get_project_dir)/LICENSE.txt" -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }
