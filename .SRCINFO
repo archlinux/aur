@@ -1,6 +1,6 @@
 pkgbase = badness-bin
 	pkgdesc = A language server, formatter, and linter for LaTeX
-	pkgver = 0.30.0
+	pkgver = 0.31.0
 	pkgrel = 1
 	url = https://github.com/jolars/badness
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = badness-bin
 	provides = badness
 	conflicts = badness
 	options = !strip
-	source_x86_64 = badness-0.30.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/jolars/badness/releases/download/v0.30.0/badness-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = fef131bebb977000af53a0276d5285d4dd5edfe9331f582bc17990c90661b248
-	source_aarch64 = badness-0.30.0-aarch64-unknown-linux-gnu.tar.gz::https://github.com/jolars/badness/releases/download/v0.30.0/badness-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = c6f202f4d22e608de223c03d8daf51658d64975f5139607bed56ac6ced6dc693
+	source_x86_64 = badness-0.31.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/jolars/badness/releases/download/v0.31.0/badness-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 4d3ec39f80fafb8f87a194b6d4af27c174ae69d06dbbde2d9136595151c6260e
+	source_aarch64 = badness-0.31.0-aarch64-unknown-linux-gnu.tar.gz::https://github.com/jolars/badness/releases/download/v0.31.0/badness-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = b59de8f108cfe0e229ead765867e6851be8ef39746b47f897f583a26ec23543d
 
 pkgname = badness-bin
