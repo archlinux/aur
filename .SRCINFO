@@ -1,12 +1,12 @@
 pkgbase = wfinfo-ng-git
 	pkgdesc = Analyze Warframe relic reward screen to determine platinum value of items.
-	pkgver = 0.1.0.114.gc440b6b
+	pkgver = 0.1.0.115.g2c6fbe6
 	pkgrel = 1
 	url = https://github.com/knoellle/wfinfo-ng
 	arch = any
 	license = GPL-3.0
 	makedepends = git
-	makedepends = rust>=1.74
+	makedepends = rust
 	makedepends = cmake
 	makedepends = clang
 	makedepends = libxtst

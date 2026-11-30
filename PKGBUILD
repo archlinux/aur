@@ -2,13 +2,13 @@
 _pkgname="wfinfo-ng"
 pkgname="$_pkgname-git"
 pkgdesc="Analyze Warframe relic reward screen to determine platinum value of items."
-pkgver=0.1.0.114.gc440b6b
+pkgver=0.1.0.115.g2c6fbe6
 pkgrel=1
 arch=(any)
 url="https://github.com/knoellle/wfinfo-ng"
 license=('GPL-3.0')
 depends=(curl '''''tesseract-data-eng''''' libxcb gcc-libs)
-makedepends=(git rust\>=1.74 cmake clang libxtst fontconfig)
+makedepends=(git rust cmake clang libxtst fontconfig)
 optdepends=('plocate: to autodetect non-default EE.log location')
 provides=('wfinfo')
 #conflicts=('wfinfo')
@@ -17,7 +17,7 @@ sha256sums=('SKIP' '127b76052941393f822df669405053f914dd713f573b703a3c879718848a
 
 pkgver() {
 	cd "$srcdir/$_pkgname"
-	grep '^version =' Cargo.toml|head -n1|cut -d\" -f2|cut -d\- -f1|tr -d \\n
+	grep '^version =' Cargo.toml|head -n1|cut -d\" -f2|cut -d- -f1|tr -d \\n
 	printf .
 	git rev-list --count HEAD|tr -d \\n
 	printf .g
@@ -26,7 +26,10 @@ pkgver() {
 
 build(){
 	cd "$srcdir/$_pkgname"
-	CFLAGS= cargo build --bin wfinfo --release --locked
+	sed -i '/^xcap /{ s/"0.0.4"$/"0.1.0"/;Tt;}; /^image /{ s/"0.24.3"/"0.25"/;Tt;}; b; :t;q 1' Cargo.toml
+	cargo update openssl --precise 0.10.78
+	# cargo update openssl-sys --precise 0.9.114
+	CFLAGS='' cargo build --bin wfinfo --release --locked
 }
 
 check(){
@@ -35,7 +38,7 @@ check(){
 	cat ./update.sh | sed 's/| jq \.//' | sh -
 	echo Grabbing test-images/1.png... # (bypassing git-lfs)
 	curl https://media.githubusercontent.com/media/knoellle/wfinfo-ng/master/test-images/1.png > test-images/1.png
-	CFLAGS= cargo test --bin wfinfo --release --locked -- --skip wfi_images_99_percent
+	CFLAGS='' cargo test --bin wfinfo --release --locked -- --skip wfi_images_99_percent
 }
 
 package() {
