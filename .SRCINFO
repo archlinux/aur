@@ -1,6 +1,6 @@
 pkgbase = phiola-bin
 	pkgdesc = Fast audio player, recorder, converter.
-	pkgver = 2.15
+	pkgver = 2.16
 	pkgrel = 1
 	url = https://github.com/stsaz/phiola
 	arch = aarch64
@@ -11,14 +11,14 @@ pkgbase = phiola-bin
 	depends = jack
 	depends = libpulse
 	depends = alsa-lib
-	provides = phiola=2.15
+	provides = phiola=2.16
 	conflicts = phiola
 	options = !strip
 	source = phiola.sh
 	sha256sums = a86a5988cb40aac382d8734e79a64ea3a2b36bf498253ed2e58d1c0fbfe1c01f
-	source_aarch64 = phiola-2.15-aarch64.tar.zst::https://github.com/stsaz/phiola/releases/download/v2.15/phiola-2.15-linux-aarch64.tar.zst
-	sha256sums_aarch64 = d783f85733c31aaa8e91c64ad2cfb978f99f11f2f0e9ac720854e8d55ac92867
-	source_x86_64 = phiola-2.15-x86_64.tar.zst::https://github.com/stsaz/phiola/releases/download/v2.15/phiola-2.15-linux-x86_64.tar.zst
-	sha256sums_x86_64 = de39c4da1936e13eb10353d067cc88b3c453c086446913ae1a50a7c02ea144d7
+	source_aarch64 = phiola-2.16-aarch64.tar.zst::https://github.com/stsaz/phiola/releases/download/v2.16/phiola-2.16-linux-aarch64.tar.zst
+	sha256sums_aarch64 = 620e387ee3166e6ea6cd096eed63f836198270e05662b92169368bd0e850f645
+	source_x86_64 = phiola-2.16-x86_64.tar.zst::https://github.com/stsaz/phiola/releases/download/v2.16/phiola-2.16-linux-x86_64.tar.zst
+	sha256sums_x86_64 = fb2cbfcd57a5f9cc29e22aa76648bac4ef8b67182545d0c359a0b01e86c2e5d0
 
 pkgname = phiola-bin
