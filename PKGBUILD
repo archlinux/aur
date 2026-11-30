@@ -1,7 +1,7 @@
 # Maintainer: LIghtJUNction <lightjunction.me@gmail.com>
 # SPDX-License-Identifier: 0BSD
 pkgname=nvdriver-git
-pkgver=0.1.0.r97.g5efee0c4f1
+pkgver=0.1.0.r98.g278caef32f
 pkgrel=1
 pkgdesc='Experimental Rust NVIDIA kernel modules for the Arch Linux kernel (development snapshot)'
 arch=('x86_64')
