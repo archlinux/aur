@@ -2,7 +2,7 @@
 
 _pkgname=amazingurho
 pkgname=${_pkgname}-git
-pkgver=r194.36da873
+pkgver=r207.8227cfc
 pkgrel=1
 pkgdesc='Eat all the shrimp as fast as you can in this rhythmic maze game'
 arch=('x86_64')
@@ -22,9 +22,7 @@ pkgver() {
 
 build() {
   cd "${srcdir}/${pkgname}"
-  rm -f Dry
-  ln -s /opt/dry/ Dry
-  qmake AmazingUrho.pro "DATADIR=/usr/share"
+  DRY_HOME=/opt/dry/ qmake AmazingUrho.pro "DATADIR=/usr/share"
   make
 }
 
