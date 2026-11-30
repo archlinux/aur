@@ -1,15 +1,17 @@
 pkgbase = bt-dualboot-ng
 	pkgdesc = Sync Bluetooth pairing keys between dualboot Linux and Windows
 	pkgver = 2.1.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/awsl1414/bt-dualboot
 	arch = any
 	license = MIT
+	checkdepends = python-pytest
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-hatchling
 	depends = python
 	depends = chntpw
+	optdepends = sudo: automatic privilege elevation when running as a non-root user
 	source = https://files.pythonhosted.org/packages/83/2a/f05096b724a9207068b8db0a740f94b7cca6b4745bbf5ead81102deeb4ab/bt_dualboot_ng-2.1.2.tar.gz
 	b2sums = 43c27a54b7d80f6e0ada450baeedf337cceaaaae9d2a1d65619d561a693c9b419a35d71377ed23ad0244e9f03939cfa6c95cd37a89dfe43de3b97fc8ea273d7c
 
