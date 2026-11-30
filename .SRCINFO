@@ -30,7 +30,7 @@ pkgbase = effectcraft-private-bin
 	conflicts = effectcraft-bin
 	conflicts = effectcraft-git
 	conflicts = ai.storyteller.effectcraft
-	source = https://cdn.gh-proxy.org/https://github.com/storytold/effectcraft/releases/download/v0.26.0/effectcraft-0.26.0-linux-x86_64.pkg.tar.zst
+	source = https://ghfast.top/https://github.com/storytold/effectcraft/releases/download/v0.26.0/effectcraft-0.26.0-linux-x86_64.pkg.tar.zst
 	sha256sums = 0bfd3f72e4a58f612a7fc9ed0139d25e7c044acacd0b728def816704751b71a3
 
 pkgname = effectcraft-private-bin
