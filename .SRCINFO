@@ -1,0 +1,27 @@
+pkgbase = owlnc-git
+	pkgdesc = Wayland notification daemon: toasts, searchable history, a notification window, rules, chimes and an MCP server (git main)
+	pkgver = 0.1.0.r1.g14a9105
+	pkgrel = 1
+	url = https://somegit.dev/Owlibou/owlnc
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	license = MIT
+	checkdepends = ttf-dejavu
+	makedepends = git
+	makedepends = rustup
+	depends = gcc-libs
+	depends = glibc
+	depends = libxkbcommon
+	depends = sqlite
+	optdepends = pipewire: chimes (pw-play)
+	optdepends = otf-geist-mono-nerd: the font the design is drawn in
+	optdepends = chezmoi: let the window save settings into a chezmoi source
+	provides = owlnc
+	conflicts = owlnc
+	source = owlnc::git+https://somegit.dev/Owlibou/owlnc.git
+	source = owlkit::git+https://somegit.dev/Owlibou/owlkit.git
+	b2sums = SKIP
+	b2sums = SKIP
+
+pkgname = owlnc-git
