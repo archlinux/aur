@@ -1,6 +1,6 @@
 # Maintainer: novesce <120620395+novesce@users.noreply.github.com>
 pkgname=avernella-bin
-pkgver=0.1+git101.81fe94a
+pkgver=0.1+git108.5db1a38
 pkgrel=1
 pkgdesc='Native Linux client for LINE, packaged from the Avernella Ubuntu release'
 arch=('x86_64')
@@ -16,9 +16,9 @@ optdepends=('mpv: in-app video player'
             'zbar: scanning QR images')
 provides=("avernella=$pkgver")
 conflicts=('avernella')
-_deb='avernella_0.1+git101.81fe94a_amd64.deb'
-source=("https://github.com/novesce/avernella-packaging/releases/download/avernella-81fe94ac09ba6d22f859a2a639f68b101cc825eb/$_deb")
-sha256sums=('af2c3b2cd55e187324681e454e7124966f9b018e95c73fa35ce25baff977b6be')
+_deb='avernella_0.1+git108.5db1a38_amd64.deb'
+source=("https://github.com/novesce/avernella-packaging/releases/download/avernella-5db1a38769f21cfa5a13e848304ff07b1fc0209e/$_deb")
+sha256sums=('76f63c81d9935b1c10ab825250421db8f57e4c73d47dd711a865bd1ac20157c6')
 noextract=("$_deb")
 options=('!strip' '!debug')
 
