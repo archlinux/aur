@@ -1,11 +1,10 @@
 [Desktop Entry]
+Version=1.0.0
 Name=Outertale
-Version=5.04
-Comment=Outertale is an open-source game inspired by Undertale by Toby Fox.
+Type=Application
 Exec=outertale
 Icon=outertale
-Type=Application
 Terminal=false
 StartupNotify=true
 Categories=Game;
-Encoding=UTF-8
+Comment=Outertale is an open-source game inspired by Undertale by Toby Fox.
