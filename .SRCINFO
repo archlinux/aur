@@ -1,22 +1,22 @@
 pkgbase = kei-cli-bin
 	pkgdesc = Haikei Labs CLI for signing in to Kei, running a runtime and governing coding agents, with kei-proxy (binary release)
-	pkgver = 0.6.0
+	pkgver = 0.6.1
 	pkgrel = 1
 	url = https://haikeilabs.com
 	install = kei-cli-bin.install
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	provides = kei-cli=0.6.0
+	provides = kei-cli=0.6.1
 	provides = kei-proxy
 	conflicts = kei-cli
 	conflicts = kei-proxy
 	conflicts = kei
 	options = !strip
 	options = !debug
-	source_x86_64 = kei-cli-0.6.0-x86_64.tar.gz::https://kei-cli-releases.s3.us-east-1.amazonaws.com/kei-cli/0.6.0/kei-cli_0.6.0_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = 5b715bd6d03d2971495bcd905c386cd7f3b5ca3e63d5252a733e691d7a1d7237
-	source_aarch64 = kei-cli-0.6.0-aarch64.tar.gz::https://kei-cli-releases.s3.us-east-1.amazonaws.com/kei-cli/0.6.0/kei-cli_0.6.0_Linux_arm64.tar.gz
-	sha256sums_aarch64 = 50e7a50b8367af0a051fc466bccf59f986bb5ef223634925607593bcdc1862da
+	source_x86_64 = kei-cli-0.6.1-x86_64.tar.gz::https://kei-cli-releases.s3.us-east-1.amazonaws.com/kei-cli/0.6.1/kei-cli_0.6.1_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 7c51de37dceaed9d67324dcfc2d56f899071a115638c50752a094f363168a416
+	source_aarch64 = kei-cli-0.6.1-aarch64.tar.gz::https://kei-cli-releases.s3.us-east-1.amazonaws.com/kei-cli/0.6.1/kei-cli_0.6.1_Linux_arm64.tar.gz
+	sha256sums_aarch64 = c66d461bc5da5232b8641ebc6ad12aea11dc75df7c2abffa40e1ad846d5f3405
 
 pkgname = kei-cli-bin
