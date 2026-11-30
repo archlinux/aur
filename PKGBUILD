@@ -2,7 +2,7 @@
 
 pkgname=owlnc-bin
 _pkgname=owlnc
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc='Wayland notification daemon: toasts, searchable history, a notification window, rules, chimes and an MCP server (prebuilt)'
 arch=(x86_64)
@@ -17,7 +17,7 @@ conflicts=("$_pkgname")
 # Built and tested in a clean Arch container by owlnc's release workflow
 # (.gitea/workflows/release.yml), which also bumps this file on each tag.
 source=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-linux.tar.gz")
-b2sums=('1450cb2d435b52d7835519c447c876d6812048f64206074d6250072d5f60b7d6f408d6eeb6bbf7a4e1a8a4fb3d9d9a1f482d52be42ada2e83aa33375b450e80d')
+b2sums=('0cb91b96fa72dc5a7ec54e9ee4621e58b4d384f5872bc80ef1cc8799975735a70abe822a721747b3cddca7fc7bffbefe3c02d48e09863c1126047bea9bdc4930')
 
 package() {
   cd "$_pkgname-$pkgver-x86_64-linux"
