@@ -1,6 +1,6 @@
 pkgbase = gz-rendering9
 	pkgdesc = C++ library designed to provide an abstraction for different rendering engines.
-	pkgver = 9.6.0
+	pkgver = 9.6.1
 	pkgrel = 1
 	url = https://github.com/gazebosim/gz-rendering
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = gz-rendering9
 	depends = gz-utils=3
 	depends = ogre-next2
 	provides = gz-rendering=9
-	source = https://github.com/gazebosim/gz-rendering/archive/gz-rendering9_9.6.0.tar.gz
-	sha256sums = d1ae03a8c41afc68375e1ae1df225148ef564c27b37b08834b318a06737b5a8c
+	source = https://github.com/gazebosim/gz-rendering/archive/gz-rendering9_9.6.1.tar.gz
+	sha256sums = cee4b9bd3b26846732fb74fd03ea61678b3ccbe532559402fbb7959f518d83b5
 
 pkgname = gz-rendering9

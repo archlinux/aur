@@ -1,7 +1,7 @@
 # Maintainer: oysstu <oysstu at gmail dot com>
 
 pkgname=gz-rendering9
-pkgver=9.6.0
+pkgver=9.6.1
 pkgrel=1
 _pkgmaj=${pkgver%%.*}
 _pkgbase=${pkgname::-${#_pkgmaj}}
@@ -26,7 +26,7 @@ makedepends=(
 optdepends=()
 provides=("${_pkgbase}=${_pkgmaj}")
 source=("https://github.com/gazebosim/${_pkgbase}/archive/${pkgname}_${pkgver}.tar.gz")
-sha256sums=('d1ae03a8c41afc68375e1ae1df225148ef564c27b37b08834b318a06737b5a8c')
+sha256sums=('cee4b9bd3b26846732fb74fd03ea61678b3ccbe532559402fbb7959f518d83b5')
 
 _build_dir="${_pkgbase}-${pkgname}_${pkgver}/build"
 
