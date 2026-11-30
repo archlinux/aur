@@ -2,7 +2,7 @@
 
 pkgbase=rivermonad
 pkgname=('rivermonad' 'rivermonad-dotfiles')
-pkgver=0.7.0
+pkgver=0.7.2
 pkgrel=1
 pkgdesc='xmonad-style tiling window manager for the river Wayland compositor'
 url='https://github.com/prietus/rivermonad'
@@ -17,7 +17,7 @@ optdepends=('foot: the default terminal'
             'river-fx: river with rounded corners, translucency, blur, shadows and fades (replaces river)'
             'libnotify: notifications when the configuration fails to compile')
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('0249ed75a33b748074e080809b8b84dab31028cd3f95cdc80aa15bed2358aee5')
+sha256sums=('3bc7392f0ea7c26eac0e84d78e566055a84725e8b845881e44ab5fa92b368fa9')
 
 build() {
   cd $pkgbase-$pkgver
@@ -74,8 +74,8 @@ package_rivermonad() {
 package_rivermonad-dotfiles() {
   pkgdesc='A complete river + rivermonad desktop: bar, living wallpaper, widgets, launcher, screenshots'
   arch=('any')
-  depends=("rivermonad=$pkgver" 'waymobar>=0.5.0' 'bgmonad' 'hasklets' 'shotlet>=0.1.1'
-           'locklet'                                               # lock screen, idle, Super+Shift+L
+  depends=("rivermonad=$pkgver" 'waymobar>=0.5.0' 'bgmonad' 'hasklets>=0.1.10.0' 'shotlet>=0.1.1'
+           'locklet>=0.2.1'                                        # lock screen, idle, Super+Shift+L
            'spacelet'                                              # overview of the workspaces, Super+A
            'polkit-gnome'                                          # password prompts for admin actions
            'cliphist'                                              # clipboard history (Super+C)
@@ -88,6 +88,9 @@ package_rivermonad-dotfiles() {
            'inter-font' 'noto-fonts-emoji' 'ttf-material-symbols-variable')
   optdepends=('powerline-fonts: Ubuntu Mono derivative Powerline, the font of foot.ini'
               'glib2: dark GTK themes set by rivermonad-setup (gsettings)'
+              'mochawaita-gtk-theme-git: GTK theme and icons that follow `theme <accent>`'
+              'gcc: `theme` draws the wallpaper of an accent that has none'
+              'imagemagick: `theme` draws the wallpaper of an accent that has none'
               'firefox: the browser on Super+B'
               'waybar: the alternative bar (needs the rivermonad modules, see contrib/waybar)')
 

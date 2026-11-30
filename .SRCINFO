@@ -1,6 +1,6 @@
 pkgbase = rivermonad
 	pkgdesc = xmonad-style tiling window manager for the river Wayland compositor
-	pkgver = 0.7.0
+	pkgver = 0.7.2
 	pkgrel = 1
 	url = https://github.com/prietus/rivermonad
 	arch = x86_64
@@ -18,8 +18,8 @@ pkgbase = rivermonad
 	optdepends = kanshi: monitor resolution and scale, started by the session
 	optdepends = river-fx: river with rounded corners, translucency, blur, shadows and fades (replaces river)
 	optdepends = libnotify: notifications when the configuration fails to compile
-	source = rivermonad-0.7.0.tar.gz::https://github.com/prietus/rivermonad/archive/v0.7.0.tar.gz
-	sha256sums = 0249ed75a33b748074e080809b8b84dab31028cd3f95cdc80aa15bed2358aee5
+	source = rivermonad-0.7.2.tar.gz::https://github.com/prietus/rivermonad/archive/v0.7.2.tar.gz
+	sha256sums = 3bc7392f0ea7c26eac0e84d78e566055a84725e8b845881e44ab5fa92b368fa9
 
 pkgname = rivermonad
 	optdepends = foot: the default terminal
@@ -32,12 +32,12 @@ pkgname = rivermonad
 pkgname = rivermonad-dotfiles
 	pkgdesc = A complete river + rivermonad desktop: bar, living wallpaper, widgets, launcher, screenshots
 	arch = any
-	depends = rivermonad=0.7.0
+	depends = rivermonad=0.7.2
 	depends = waymobar>=0.5.0
 	depends = bgmonad
-	depends = hasklets
+	depends = hasklets>=0.1.10.0
 	depends = shotlet>=0.1.1
-	depends = locklet
+	depends = locklet>=0.2.1
 	depends = spacelet
 	depends = polkit-gnome
 	depends = cliphist
@@ -63,5 +63,8 @@ pkgname = rivermonad-dotfiles
 	depends = ttf-material-symbols-variable
 	optdepends = powerline-fonts: Ubuntu Mono derivative Powerline, the font of foot.ini
 	optdepends = glib2: dark GTK themes set by rivermonad-setup (gsettings)
+	optdepends = mochawaita-gtk-theme-git: GTK theme and icons that follow `theme <accent>`
+	optdepends = gcc: `theme` draws the wallpaper of an accent that has none
+	optdepends = imagemagick: `theme` draws the wallpaper of an accent that has none
 	optdepends = firefox: the browser on Super+B
 	optdepends = waybar: the alternative bar (needs the rivermonad modules, see contrib/waybar)
