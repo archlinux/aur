@@ -1,0 +1,20 @@
+pkgbase = python-mrcfile
+	pkgdesc = Python library for reading and writing MRC2014 files
+	pkgver = 1.5.4
+	pkgrel = 1
+	url = https://github.com/ccpem/mrcfile
+	arch = any
+	license = BSD-3-Clause
+	checkdepends = python-pytest
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = python-numpy
+	source = https://files.pythonhosted.org/packages/source/m/mrcfile/mrcfile-1.5.4.tar.gz
+	source = support-numpy-2.5.patch
+	sha256sums = 8fa9eb2e237d87d99b301c61bf02854dd85a451db25eefcbe142c09b36d8d601
+	sha256sums = e5e522e2cf4d84ee826a80ec475733e0606b23c210459ad1f3d6b0c569bbc92a
+
+pkgname = python-mrcfile
