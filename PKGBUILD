@@ -2,7 +2,7 @@
 
 _gpuarch=gfx1151
 pkgname="rocm-nightly-${_gpuarch,,}-bin"
-pkgver=10.3.0a20261128
+pkgver=10.3.0a20261130
 pkgrel=1
 pkgdesc="AMD ROCm Nightly Release (${_gpuarch}) - Monolithic Install"
 arch=('x86_64')
@@ -34,7 +34,7 @@ provides=("${_rocm_packages[@]}" "rocm=${pkgver}" "opencl-driver")
 conflicts=("${_rocm_packages[@]}" "rocm")
 options=('!strip' '!debug')
 source=("${url}/rocm/core/tarball/therock-dist-linux-${_gpuarch}-${pkgver}.tar.gz")
-sha256sums=('88901f636541e4b94799a465f6d09955e2a9bc8ff613bf42adc5274048c7057a')
+sha256sums=('c1e8693ab28af8e4aee01fa7f8cd865bbf75a607241fdac58f30965a04281b3f')
 
 package() {
     local _tarball_name=$(basename "${source[0]}")
