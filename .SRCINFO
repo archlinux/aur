@@ -1,7 +1,7 @@
 pkgbase = ttf-didact-gothic-hinted
 	pkgdesc = Didact Gothic (Google Fonts), a single-weight geometric sans with Greek (incl. polytonic) and Cyrillic, tuned with fonttune, optionally Nerd Fonts patched
 	pkgver = 2.101
-	pkgrel = 2
+	pkgrel = 3
 	url = https://fonts.google.com/specimen/Didact+Gothic
 	arch = any
 	license = OFL-1.1
