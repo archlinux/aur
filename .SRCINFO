@@ -1,6 +1,6 @@
 pkgbase = nvdriver-git
 	pkgdesc = Experimental Rust NVIDIA kernel modules for the Arch Linux kernel (development snapshot)
-	pkgver = 0.1.0.r96.g1b4ec4cc23
+	pkgver = 0.1.0.r97.g5efee0c4f1
 	pkgrel = 1
 	url = https://github.com/LIghtJUNction/nvdriver
 	arch = x86_64
