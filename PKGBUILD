@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=xts
-pkgver=0.1.20
+pkgver=0.1.21
 pkgrel=1
 pkgdesc='XML typesetting system, experimental playground for speedata Publisher next generation'
 arch=(x86_64)
@@ -11,7 +11,7 @@ depends=(glibc)
 makedepends=(go)
 _archive="$pkgname-$pkgver"
 source=("$url/archive/v$pkgver/$_archive.tar.gz")
-sha256sums=('c39b4e6966990d5446df4d9de311e3ffd7fb5f00530b0bdd91680cfc0d62195e')
+sha256sums=('f020eb02f687a83f1e973decee49ddbe693a2ebfb349cbcc96b9a1a53dd9bf73')
 
 prepare() {
 	cd "$_archive"

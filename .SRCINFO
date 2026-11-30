@@ -1,13 +1,13 @@
 pkgbase = xts
 	pkgdesc = XML typesetting system, experimental playground for speedata Publisher next generation
-	pkgver = 0.1.20
+	pkgver = 0.1.21
 	pkgrel = 1
 	url = https://github.com/speedata/xts
 	arch = x86_64
 	license = BSD-3-Clause
 	makedepends = go
 	depends = glibc
-	source = https://github.com/speedata/xts/archive/v0.1.20/xts-0.1.20.tar.gz
-	sha256sums = c39b4e6966990d5446df4d9de311e3ffd7fb5f00530b0bdd91680cfc0d62195e
+	source = https://github.com/speedata/xts/archive/v0.1.21/xts-0.1.21.tar.gz
+	sha256sums = f020eb02f687a83f1e973decee49ddbe693a2ebfb349cbcc96b9a1a53dd9bf73
 
 pkgname = xts
