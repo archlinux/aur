@@ -1,12 +1,12 @@
 pkgbase = homer-web
 	pkgdesc = A very simple static homepage for your server
-	pkgver = 26.11.3
+	pkgver = 26.11.4
 	pkgrel = 1
 	url = https://github.com/homer-dashboard/homer
 	arch = any
 	license = Apache-2.0
-	noextract = homer-26.11.3.zip
-	source = homer-26.11.3.zip::https://github.com/homer-dashboard/homer/releases/download/v26.11.3/homer.zip
-	b2sums = bcdc33205bda0eeaf6bc404467757e4a64b6c7984617b2f05cf9323e17d5338ce4930abee2c4b12a7f6d553d4bd63d3747d8de5d5f196c0a5fa91c721d9ce508
+	noextract = homer-26.11.4.zip
+	source = homer-26.11.4.zip::https://github.com/homer-dashboard/homer/releases/download/v26.11.4/homer.zip
+	b2sums = eb00790bc68672b11388d57a46eda0889d8608f289eab6b11f7fd68b16a35f16fcd4941d9b4e0fd47752f858fccea58e983c352dd14be6b3452ccc2f6a7cb8c8
 
 pkgname = homer-web
