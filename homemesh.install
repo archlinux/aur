@@ -9,6 +9,11 @@ post_upgrade() {
     echo ">>> (domyślnie przy udostępnianym całym katalogu domowym, tak jak dotąd przez ssh)."
     echo ">>> Jeśli tego nie chcesz: „Wyłącz” w oknie HomeMesh albo homemesh share terminal off"
   fi
+  if [ "$(vercmp "$2" 0.9.0)" -lt 0 ]; then
+    echo ">>> HomeMesh 0.9: połączone komputery mogą oglądać ten ekran (z HomeMesh 0.9);"
+    echo ">>> dopóki oglądają, powiadomienie mówi, który. Mogą też wysłać komunikat na cały ekran."
+    echo ">>> Jeśli nie chcesz podglądu: „Co widzą inne komputery” w oknie albo homemesh share screen off"
+  fi
 }
 
 pre_remove() {

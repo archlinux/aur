@@ -2,7 +2,7 @@
 
 pkgname=homemesh-git
 _name=homemesh
-pkgver=0.8.3.r40.ga939863
+pkgver=0.9.0.r44.g7908b88
 pkgrel=1
 pkgdesc='Open the home folders of your other computers in any file manager; pair them with a code (development version)'
 arch=('any')
@@ -17,6 +17,10 @@ optdepends=('gvfs: open the computers in Nautilus, Nemo, Thunar and Caja'
             'bubblewrap: share only chosen folders'
             'avahi: name.local addresses on systems without systemd-resolved'
             'nss-mdns: name.local addresses together with avahi'
+            'grim: let other computers see this screen on labwc, sway, Wayfire, Hyprland and the like'
+            'spectacle: let other computers see this screen on KDE Plasma'
+            'gst-plugin-pipewire: let other computers see this screen on GNOME'
+            'gst-plugins-base: let other computers see this screen on GNOME'
             'tailscale: reach the computers away from home (or another VPN)')
 provides=("$_name")
 conflicts=("$_name")
@@ -37,7 +41,7 @@ pkgver() {
 
 check() {
   cd "$_name"
-  # The full suite (make test: 160 tests, real sshd instances) runs before
+  # The full suite (make test: 193 tests, real sshd instances) runs before
   # every release. Here only whether this system's Python loads every
   # module and the helpers parse: a fraction of a second. The window needs
   # a display, so it is checked by compileall in package() alone.
