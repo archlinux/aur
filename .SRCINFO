@@ -1,6 +1,6 @@
 pkgbase = pzmod-bin
 	pkgdesc = Terminal app and CLI for managing Project Zomboid dedicated-server mods
-	pkgver = 3.1.1
+	pkgver = 3.2.0
 	pkgrel = 1
 	url = https://github.com/kldzj/pzmod
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = pzmod-bin
 	provides = pzmod
 	conflicts = pzmod
 	options = !debug
-	source = pzmod-bin-3.1.1-LICENSE::https://raw.githubusercontent.com/kldzj/pzmod/v3.1.1/LICENSE
+	source = pzmod-bin-3.2.0-LICENSE::https://raw.githubusercontent.com/kldzj/pzmod/v3.2.0/LICENSE
 	sha256sums = d50e3fbebd7e867e540e6809b5ff7f0c9e8254872694ead779985879173f0d5b
-	source_x86_64 = pzmod-bin-3.1.1-x86_64::https://github.com/kldzj/pzmod/releases/download/v3.1.1/pzmod_linux_x86_64
-	sha256sums_x86_64 = 44adb886ab8a76b768f1264b1d924c2e91600dedcf76b91dfcacc7b205ca4b2d
-	source_aarch64 = pzmod-bin-3.1.1-aarch64::https://github.com/kldzj/pzmod/releases/download/v3.1.1/pzmod_linux_arm64
-	sha256sums_aarch64 = 5d8d0b7e22a116f596a0272fd58290c15c51438fbd7a85709165130bceec7cbb
+	source_x86_64 = pzmod-bin-3.2.0-x86_64::https://github.com/kldzj/pzmod/releases/download/v3.2.0/pzmod_linux_x86_64
+	sha256sums_x86_64 = 089dc32135b14a3d9025ce76f4c854d635b386165affcabb30f85c5cba87d5a9
+	source_aarch64 = pzmod-bin-3.2.0-aarch64::https://github.com/kldzj/pzmod/releases/download/v3.2.0/pzmod_linux_arm64
+	sha256sums_aarch64 = 406441fa5cbe94e13c4ad317ff79976cd9bf3c54faace18ae7bb5f20eb6b2b63
 
 pkgname = pzmod-bin
