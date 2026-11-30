@@ -50,9 +50,9 @@ _sign_url() {
         -H "Referer: https://im.qq.com/index/" \
         -H "x-oidb: {\"uint32_command\":\"0x9b8e\",\"uint32_service_type\":1}" \
         -b "tgw_l7_route=$cookie" \
-        --data-binary "$(python3 -c "import json,sys; print(json.dumps({'url': sys.argv[1]}))" "$url")" \
+        --data-binary "$(python3 -I -c "import json,sys; print(json.dumps({'url': sys.argv[1]}))" "$url")" \
         "$SIGN_URL" \
-        | python3 -c "import json,sys; print(json.load(sys.stdin)['data']['url'])")
+        | python3 -I -c "import json,sys; print(json.load(sys.stdin)['data']['url'])")
 
     if [[ -z "$signed_url" ]]; then
         echo "GetSign 返回结果中无 data.url" >&2
@@ -79,12 +79,12 @@ _resolve_deb_url() {
     config=$(curl -fsSL -A "$USER_AGENT" "$CONFIG_URL")
 
     if [[ "$key" == "loongarchDownloadUrl" ]]; then
-        deb_url=$(printf '%s' "$config" | python3 -c "
+        deb_url=$(printf '%s' "$config" | python3 -I -c "
 import json, sys
 print(json.load(sys.stdin)['Linux']['loongarchDownloadUrl'])
 ")
     else
-        deb_url=$(printf '%s' "$config" | python3 -c "
+        deb_url=$(printf '%s' "$config" | python3 -I -c "
 import json, sys
 print(json.load(sys.stdin)['Linux']['$key']['deb'])
 ")
