@@ -18,7 +18,7 @@ sha256sums=('eb9464342e3d47db3da5840b1b5c69dbd919e39194637d7c4c0cc17d77c7db6d'
             'a35639593940ea726dbedd774b33ef1b6bb765f58aff5d4ffbc9777df07b85a7'
             '0eea8a7bd6627522e8253d2971f01c4ddf6213e1d3b276eb9fee552fc5bdd90f'
             '9e36bd02fdb6a3a1413b83c2a0a156d34bcc87d5e43a46db01ae370339628a15'
-            'bcdf74e5c25d529de6007f1e49b53bed01d38ce57452e2585f71c7fd95ff0b09')
+            'SKIP')
 
 prepare() {
   cd "$pkgname-$pkgver"

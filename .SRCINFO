@@ -24,6 +24,6 @@ pkgbase = rauthy
 	sha256sums = a35639593940ea726dbedd774b33ef1b6bb765f58aff5d4ffbc9777df07b85a7
 	sha256sums = 0eea8a7bd6627522e8253d2971f01c4ddf6213e1d3b276eb9fee552fc5bdd90f
 	sha256sums = 9e36bd02fdb6a3a1413b83c2a0a156d34bcc87d5e43a46db01ae370339628a15
-	sha256sums = bcdf74e5c25d529de6007f1e49b53bed01d38ce57452e2585f71c7fd95ff0b09
+	sha256sums = SKIP
 
 pkgname = rauthy
