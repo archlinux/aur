@@ -1,7 +1,7 @@
 # Maintainer: Vadim Gerasimov <angryvadik@gmail.com>
 pkgname=media-server
 pkgver=0.9.5
-pkgrel=1
+pkgrel=2
 # Web client release to bundle. Must share the same minor version as pkgver
 # (the project keeps the server and web-client minor versions in lockstep).
 _webver=0.9.2
@@ -19,7 +19,7 @@ source=(
 )
 # git source uses SKIP (tag-pinned); tarball pins a real checksum (`updpkgsums`).
 sha256sums=('SKIP'
-            '6dde20e7008c2f0360d0bfc81813993342ef01b861939416406604db3f3696e6')
+            '22d2866f03de264e473e9e3caa2a44a708c8d31956811a0e8e4a6ec063755420')
 
 prepare() {
   cd "$srcdir/$pkgname-$pkgver"
