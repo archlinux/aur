@@ -3,7 +3,7 @@
 pkgname=bettbox-lite-pre
 _pkgname=Bettbox
 pkgver=1.20.3pre1
-pkgrel=1
+pkgrel=2
 _pkgver="${pkgver/pre/-pre}"
 pkgdesc="A cross-platform network traffic routing and DNS debugging tool, deeply built on the powerful Mihomo core. (Lite build: no EasyTier/Tailscale/ZeroTier/fake-TCP/gVisor)"
 arch=('x86_64' 'aarch64')
@@ -37,7 +37,7 @@ sha256sums=('00fd910495f3de95f266ae457177ecfd4186a9297bd060115ffafd40141db859'
 install=bettbox.install
 prepare() {
 	cd "${_pkgname}-${_pkgver}"
-	fvm use 3.47.9
+	fvm install
 	fvm flutter --disable-analytics
 	fvm flutter --no-version-check pub get
 }
