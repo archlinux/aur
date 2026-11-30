@@ -1,6 +1,6 @@
 pkgbase = git-tools-git
 	pkgdesc = Assorted git tools, including git-restore-mtime
-	pkgver = 2022.12.r6.gfaba1cd
+	pkgver = 2025.08.r0.gb5822d2
 	pkgrel = 1
 	url = https://github.com/MestreLion/git-tools
 	arch = any
