@@ -1,6 +1,6 @@
 pkgbase = controlcenter
 	pkgdesc = ControlCenter: self-hosted control panel for Linux servers and KVM hosts
-	pkgver = 3.5.2
+	pkgver = 3.5.3
 	pkgrel = 1
 	url = https://code.weexnes.dev/ControlCenter
 	install = controlcenter.install
@@ -13,7 +13,7 @@ pkgbase = controlcenter
 	provides = controlcenter
 	conflicts = controlcenter-git
 	options = !strip
-	source = controlcenter-3.5.2.tar.gz::https://code.weexnes.dev/~downloads/projects/73/archives?revision=3.5.2&format=tgz
+	source = controlcenter-3.5.3.tar.gz::https://code.weexnes.dev/~downloads/projects/73/archives?revision=3.5.3&format=tgz
 	source = controlcenter.service
 	sha256sums = SKIP
 	sha256sums = SKIP
