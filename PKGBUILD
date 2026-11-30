@@ -2,7 +2,7 @@
 # Maintained at: https://github.com/matt-h/aur-pkgbuilds or https://codeberg.org/matt/aur-pkgbuilds
 
 pkgname=elephc
-pkgver=0.27.9
+pkgver=0.27.10
 pkgrel=1
 pkgdesc="A PHP-to-native compiler. Takes a subset of PHP and compiles it directly to native assembly, producing standalone binaries."
 url="https://elephc.dev/"
@@ -12,7 +12,7 @@ depends=('libgcc' 'glibc')
 makedepends=('cargo' 'clang' 'postgresql' 'freetds' 'unixodbc')
 options=('!debug' '!lto')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/illegalstudio/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('f7db56c88dbf13a1c8621f73ebebca0af021811338680d64dc761ff2285846370f7ffe72ac3f03231f2bfe743cc1b3392f3955c4fefefa9f92d1021d756417bb')
+b2sums=('c8a1fc48ba984626bcb5d35420fb2fb7da65dc74ba972a910e9fae3cd791628af9777187728f8246ff37b0f6fc2924893010ca3cb1d55a5e918fb0de00aadb33')
 
 prepare() {
   cd "${srcdir}/${pkgname}-$pkgver"
