@@ -2,7 +2,7 @@
 
 _pkgname=tux
 pkgname=${_pkgname}-git
-pkgver=r1064.66cddf1
+pkgver=r1492.98e1a2c
 pkgrel=1
 pkgdesc='A 3D platform game featuring the famous Linux mascot.'
 arch=('x86_64')
