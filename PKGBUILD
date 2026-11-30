@@ -1,8 +1,8 @@
 # Maintainer: oysstu <oysstu at gmail dot com>
 
 pkgname=gz-utils3
-pkgver=3.1.1
-pkgrel=2
+pkgver=3.2.0
+pkgrel=1
 _pkgmaj=${pkgver%%.*}
 _pkgbase=${pkgname::-${#_pkgmaj}}
 pkgdesc="Classes and functions for robot applications."
@@ -17,7 +17,7 @@ makedepends=(
   )
 provides=("${_pkgbase}=${_pkgmaj}")
 source=("https://github.com/gazebosim/${_pkgbase}/archive/${pkgname}_${pkgver}.tar.gz")
-sha256sums=('e3cf80c00454c964d61948d13e79a790cfa14b82fbb0c76fbd8170105fb28761')
+sha256sums=('9e04ca5b0c9ebf4db9fe5869831ba65c534e9425f084157cec47e9ea269331ee')
 
 build() {
   cmake -B build -S "${_pkgbase}-${pkgname}_${pkgver}" \
