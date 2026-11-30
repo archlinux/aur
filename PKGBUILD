@@ -3,7 +3,7 @@
 pkgname=python-xhshow
 _name=xhshow
 pkgver=0.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc='XHS (Xiaohongshu) API signature generator'
 arch=('any')
 url='https://github.com/cloxl/xhshow'

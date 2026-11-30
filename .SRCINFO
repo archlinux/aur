@@ -1,7 +1,7 @@
 pkgbase = python-xhshow
 	pkgdesc = XHS (Xiaohongshu) API signature generator
 	pkgver = 0.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/cloxl/xhshow
 	arch = any
 	license = MIT
