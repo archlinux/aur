@@ -1,55 +1,106 @@
-# Maintainer: Alexander Minges <alexander dot minges at gmail dot com>
-# SPDX-License-Identifier: 0BSD
+# Maintainer: Aria Arctic <aria@zeusteam.dev>
+# Contributor: Rowan <rowan@zeusteam.dev>
 pkgname=ferron-bin
-pkgver=3.0.0rc11
-pkgrel=1
+pkgver=2.8.1
+pkgrel=11
 pkgdesc='A fast, modern web server written in Rust (prebuilt binaries)'
-arch=('x86_64' 'aarch64')
-url='https://github.com/ferronweb/ferron'
+arch=('x86_64' 'i686' 'armv7h' 'aarch64' 'riscv64')
+url='https://ferron.sh'
 license=('MIT')
-depends=('glibc' 'libgcc' 'ca-certificates')
-optdepends=('systemd: run ferron.service')
+depends=('gcc-libs' 'glibc' 'ca-certificates')
 provides=("ferron=$pkgver")
-conflicts=('ferron' 'ferronweb')
-backup=('etc/ferron/ferron.conf')
-options=('!strip' '!debug')
-_tag=3.0.0-rc.11
-_commit=63648d8c93d214f70686a0db72cfaec778f57156
-_raw="https://raw.githubusercontent.com/ferronweb/ferron/$_commit"
-_release="$url/releases/download/$_tag"
-_config="ferron.pkgunix-$_tag.conf"
-_license="ferron-$_tag.LICENSE"
-source=("$_config::$_raw/configs/ferron.pkgunix.conf"
-        "$_license::$_raw/LICENSE"
-        'ferron.service'
-        'ferron.sysusers')
-source_x86_64=("$_release/ferron-$_tag-x86_64-unknown-linux-gnu.tar.gz")
-source_aarch64=("$_release/ferron-$_tag-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums=('85a40b712cadd966bece80eeeaff640d5eb705d4bd1531c021f98cdcfe9348ab'
-            'c1db5c351e357ea68362c01faff8dc046c59e1d7466317f64482c2a6d3e6a695'
-            'f60a80735bf97656a39413e16c7568832bd565716649b8fa9355e69421e92948'
-            'ab52479e574200cfac7981e0e8f5cf31b5c8f6129685122d5f22f8c3184ee808')
-sha256sums_x86_64=('8db96c57ae01e8e8a4a6fe36447953aedaedf8078753c46de6370fb228c5d90c')
-sha256sums_aarch64=('85bd449d2fcf05dc91d2f46a4cbfc743b897597708b9791ebe8867f54fb27f84')
+conflicts=('ferron' 'ferron-git' 'ferron-rc' 'ferronweb-git')
+install=ferron-bin.install
+options=('!strip')
 
-prepare() {
-  sed 's|^    root /var/www/ferron$|    root /usr/share/ferron/wwwroot|' "$_config" > ferron-arch.conf
-  grep -qxF '    root /usr/share/ferron/wwwroot' ferron-arch.conf
-}
+case "$CARCH" in
+    x86_64) _arch='x86_64' ; _abi='' ;;
+    i686) _arch='i686' ; _abi='' ;;
+    armv7h) _arch='armv7' ; _abi='eabihf' ;;
+    aarch64) _arch='aarch64' ; _abi='' ;;
+    riscv64) _arch='riscv64gc' ; _abi='' ;;
+    *) error "Unsupported architecture: $CARCH"; exit 1 ;;
+esac
+
+_commit=8ac3f138f1a37c2c18bb74338d718e06946dcb83
+source=("LICENSE::https://raw.githubusercontent.com/ferronweb/ferron/$_commit/LICENSE")
+sha256sums=('c1db5c351e357ea68362c01faff8dc046c59e1d7466317f64482c2a6d3e6a695')
+
+_archive="ferron-$pkgver-$_arch-unknown-linux-gnu${_abi}.zip"
+source_x86_64=("$_archive::https://dl.ferron.sh/$pkgver/$_archive")
+source_i686=("$_archive::https://dl.ferron.sh/$pkgver/$_archive")
+source_armv7h=("$_archive::https://dl.ferron.sh/$pkgver/$_archive")
+source_aarch64=("$_archive::https://dl.ferron.sh/$pkgver/$_archive")
+source_riscv64=("$_archive::https://dl.ferron.sh/$pkgver/$_archive")
+sha256sums_x86_64=('3cf41cb1758c9fc653354a7fa5be2ca88a10a03a764cd82df67545216a3c5302')
+sha256sums_i686=('f6143583f9b78c3e9fb75c09844fb87eca2f1173c91230f87ee63f950d3432d4')
+sha256sums_armv7h=('d704a2148eb3c6b4e340534b4de02a4ef396969474fe347a1d075daa62cb410d')
+sha256sums_aarch64=('d4b5174146cbbd57a83f61b52dc2f969c5afbcaeb212531416ae7d5aa9769d07')
+sha256sums_riscv64=('a29e9cb38b4d5245dcecdd64cd035c50f9ef7b96efb617eab2d3caa2ee9804e0')
 
 check() {
-  local version
-  version=$(./ferron version)
-  printf '%s\n' "${version%%$'\n'*}" | grep -xF "Ferron $_tag"
-  ./ferron validate -c ferron-arch.conf
+    cd "$srcdir"
+    local version
+    version=$(./ferron --version)
+    printf '%s\n' "${version%%$'\n'*}" | grep -xF "Ferron $pkgver"
 }
 
 package() {
-  install -Dm755 -t "$pkgdir/usr/bin" ferron ferron-fmt ferron-kdl2ferron ferron-passwd ferron-precompress ferron-serve
-  install -Dm644 "$_license" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-  install -dm755 "$pkgdir/usr/share/ferron"
-  cp -R wwwroot "$pkgdir/usr/share/ferron/"
-  install -Dm644 ferron-arch.conf "$pkgdir/etc/ferron/ferron.conf"
-  install -Dm644 ferron.service "$pkgdir/usr/lib/systemd/system/ferron.service"
-  install -Dm644 ferron.sysusers "$pkgdir/usr/lib/sysusers.d/ferron.conf"
+    cd "$srcdir"
+    install -dm755 "$pkgdir/var/log/ferron"
+    install -dm755 "$pkgdir/var/www/ferron"
+    install -dm755 "$pkgdir/var/lib/ferron"
+    install -dm755 "$pkgdir/etc"
+    install -dm755 "$pkgdir/usr/lib/systemd/system"
+    install -dm755 "$pkgdir/usr/lib/tmpfiles.d"
+    install -dm755 "$pkgdir/usr/lib/sysusers.d"
+    install -dm755 "$pkgdir/usr/share/ferron"
+    install -dm755 "$pkgdir/usr/share/doc/$pkgname"
+    install -Dm755 ferron "$pkgdir/usr/bin/ferron"
+    for binary in ferron-passwd ferron-yaml2kdl ferron-precompress; do
+        if [ ! -f "$binary" ]; then
+            echo "ERROR: $binary missing from $_archive"
+            exit 1
+        fi
+        install -Dm755 "$binary" "$pkgdir/usr/bin/$binary"
+    done
+    install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    cp -r wwwroot "$pkgdir/usr/share/ferron/wwwroot"
+    cat > "$pkgdir/usr/share/ferron/ferron.kdl.default" << 'EOF'
+// Global-only configuration
+* {
+    default_http_port 80
+    default_https_port #null
+    auto_tls #false
+    protocols h1 h2
+    log "/var/log/ferron/access.log"
+    error_log "/var/log/ferron/error.log"
+}
+// Global configuration
+* {
+    root "/var/www/ferron"
+}
+EOF
+    cat > "$pkgdir/usr/lib/systemd/system/ferron.service" << 'EOF'
+[Unit]
+Description=Ferron web server
+After=network.target
+
+[Service]
+Type=simple
+User=ferron
+ExecStart=/usr/bin/ferron -c /etc/ferron.kdl
+ExecReload=kill -HUP $MAINPID
+Restart=on-failure
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+
+[Install]
+WantedBy=multi-user.target
+EOF
+    cat > "$pkgdir/usr/lib/tmpfiles.d/ferron.conf" << 'EOF'
+d /var/log/ferron 0755 ferron ferron -
+EOF
+    cat > "$pkgdir/usr/lib/sysusers.d/ferron.conf" << 'EOF'
+u ferron - "Ferron web server" /var/lib/ferron
+EOF
 }
