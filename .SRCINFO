@@ -1,7 +1,7 @@
 pkgbase = rootapp-bin
 	pkgdesc = Root App is a new Discord alternative, designed for gaming communities and large online groups
 	pkgver = 0.9.167
-	pkgrel = 3
+	pkgrel = 4
 	url = https://www.rootapp.com
 	arch = x86_64
 	license = LicenseRef-proprietary
@@ -76,6 +76,7 @@ pkgbase = rootapp-bin
 	optdepends = kwallet: Plasma 6 secret storage (ksecretd) and kwalletd6 wallet for session-token and password storage on KDE Plasma
 	optdepends = snixembed: StatusNotifierItem-to-XEmbed bridge for trays on minimal X11 sessions
 	optdepends = waybar: org.kde.StatusNotifierWatcher tray host on wlroots compositors
+	optdepends = libxkbcommon-x11: X11 keyboard backend for the global hotkey path
 	optdepends = speech-dispatcher: text-to-speech service for the Chromium libspeechd.so.2 probe (pulls libspeechd)
 	optdepends = libvlc: LibVLC runtime for the Root player (P/Invoke module libvlc, resolved through /usr/lib/libvlc.so)
 	optdepends = vlc-plugin-ffmpeg: video and stream codecs for LibVLC playback (pulls libvlc)
