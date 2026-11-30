@@ -1,6 +1,6 @@
 pkgname=shibboleth-sp
-pkgver=3.5.0
-pkgrel=2
+pkgver=3.6.1
+pkgrel=1
 pkgdesc="Shibboleth SAML2 Service Provider (including Apache mod_shib)"
 url="https://shibboleth.atlassian.net/wiki/spaces/SP3/overview"
 license=(Apache)
@@ -13,7 +13,7 @@ depends=(
   libsystemd
   log4shib
   opensaml
-  openssl
+  openssl-3
   unixodbc
   xerces-c
   xml-security-c
@@ -30,16 +30,18 @@ optdepends=(
   "apache: To use mod_shib in Apache."
   "fcgi: To use shibresponder and shibauthorizer in Nginx/Lighttpd."
 )
-# Git: git+https://git.shibboleth.net/git/cpp-sp.git
+#source=("git+https://codeberg.org/Shibboleth/cpp-sp#commit=$pkgver?signed")
 source=("https://shibboleth.net/downloads/service-provider/$pkgver/$pkgname-$pkgver.tar.gz"
         "https://shibboleth.net/downloads/service-provider/$pkgver/$pkgname-$pkgver.tar.gz.asc"
         "apache.conf"
+        "protocols.xml"
         "shibboleth-sp.sysusers"
         "shibboleth-sp.tmpfiles"
         "shibd.service")
-sha256sums=('ed76aedc3d9935982f743bcc87c505967d0f1f637fe8b5e4b42f3f635d6c2341'
+sha256sums=('2e16b00b64be57895d5168df46c4a6c9cb79f28fd2fa1052492317d92127e882'
             'SKIP'
             'ba57a546c213e06c8ff79f7de3daf1927a04ba0dd24f90e6343c2783c9a09c56'
+            '78d2f5dd3536bf76c0e2683add6f21a6bff4816e363189265f356969a0865b48'
             '8df312358f8341b246f08bc8b8691f49b00dd3fe639061aa24f60a5ddb9551db'
             '425b561c7e3c582aae635e2f41448cdf10e393ab39209668ab3063fd13acebcd'
             '9f2d48c1cd3b80108c1a567ed6778272880c53e8c647b16f18084d681c3b8671')
@@ -70,7 +72,9 @@ prepare() {
 
 build() {
   cd "$pkgname-$pkgver"
+  export PKG_CONFIG_PATH="/usr/lib/openssl-3/pkgconfig"
   export CXXFLAGS+=" -std=gnu++14"
+  export LDFLAGS+=" -L/usr/lib/openssl-3"
   ./configure \
     --prefix=/usr \
     --sysconfdir=/etc \
@@ -128,6 +132,11 @@ package() {
   rm -rf "$pkgdir"/var/run
   chmod 0700 "$pkgdir"/var/cache/shibboleth
   chmod 0750 "$pkgdir"/var/log/shibboleth
+
+  # Mitigations for secadv_20261130
+  # Not strictly necessary with opensaml 3.3.2, but you probably weren't using ECP anyway
+  install -Dm0644 "$srcdir"/protocols.xml \
+                    "$pkgdir"/etc/shibboleth/protocols.xml
 }
 
 # vim: ts=2:sw=2:et:
