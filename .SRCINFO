@@ -1,12 +1,12 @@
 pkgbase = freellmapi-desktop-bin
 	pkgdesc = FreeLLMAPI menu-bar app — local OpenAI-compatible LLM router
-	pkgver = 0.16.38
+	pkgver = 0.16.55
 	pkgrel = 1
 	url = https://github.com/tashfeenahmed/freellmapi
 	arch = x86_64
 	license = custom
 	options = !strip
-	source = FreeLLMAPI-0.16.38.AppImage::https://github.com/tashfeenahmed/freellmapi/releases/download/v0.16.38/FreeLLMAPI-0.16.38.AppImage
-	sha256sums = d54e0465e7210706f601f7919f8b677c6f98498f5d5232ad797dc5918ff3671c
+	source = FreeLLMAPI-0.16.55.AppImage::https://github.com/tashfeenahmed/freellmapi/releases/download/v0.16.55/FreeLLMAPI-0.16.55.AppImage
+	sha256sums = 922d612f86016c1cdebbbc66ab5ce387270e13f41c2de74b4d3e75c6eb300e03
 
 pkgname = freellmapi-desktop-bin
