@@ -12,7 +12,7 @@
 # package, so an RC or preview build would downgrade every Arch user.
 
 pkgname=vibex-bin
-pkgver=0.1.10
+pkgver=0.1.11
 pkgrel=1
 pkgdesc='Local-first AI coding workbench: Agent sessions, Git, terminals, and previews'
 arch=('x86_64' 'aarch64')
@@ -55,11 +55,11 @@ source_aarch64=(
   "vibex-${pkgver}-LICENSE::https://raw.githubusercontent.com/vibex-ai/vibex/v${pkgver}/LICENSE"
 )
 sha256sums_x86_64=(
-  '5772ff98f66fe92a5b2cf58bed92131c3f2281932b128069b403df0844efc00d'
+  '31c199ca87cfec1ceaeda9b379369e15b4c3241359ed4f7a1d6a62ddac42816e'
   '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0'
 )
 sha256sums_aarch64=(
-  '696b6d84c6a19a60b11de546b00d32f25e40e2d263a3dd7f77a94e895ac26c6d'
+  'fb0bfe2828779693d76a08f6454c6d623b69fe5b3f6db33cb41f0cdb92f0230f'
   '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0'
 )
 
