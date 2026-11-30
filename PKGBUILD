@@ -4,7 +4,7 @@
 pkgname=blockbench-bin
 _pkgname="${pkgname%-bin}"
 _pkgname_orig=Blockbench
-pkgver=5.2.2
+pkgver=5.2.4
 pkgrel=1
 pkgdesc='A low-poly 3D model editor'
 arch=(x86_64 armv7h)
@@ -42,7 +42,7 @@ provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 options=(!debug)
 source=("https://github.com/JannisX11/blockbench/releases/download/v${pkgver}/Blockbench_${pkgver}.deb")
-sha256sums=('76ea903a2d0086a112f177586efdeba9a1a87ea0218b2f1bbb4b2dc3ce177031')
+sha256sums=('fa41d45ef9f8936c99ad7b3777d2e37a0ea30c342914f6c8966d42b6183887a1')
 
 package() {
   bsdtar -xf data.tar.xz -C "${pkgdir}/"
