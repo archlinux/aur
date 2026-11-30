@@ -3,7 +3,7 @@
 
 pkgname=fselect-bin
 _pkgname="${pkgname%-bin}"
-pkgver=0.10.4
+pkgver=0.10.5
 pkgrel=3
 pkgdesc='Find files with SQL-like queries'
 url="https://github.com/jhspetersson/${_pkgname}"
@@ -25,9 +25,9 @@ source_x86_64=(
 )
 
 
-sha256sums_x86_64=('769f961c300fb790259fa8b6e54a09f2b4d661c7c4d8af1e1528bdaab6da45c1'
-                   '0ca10b70215997c58f7fdb6218055e109b40787f2236cb997fe1dfc21acf9086'
-                   'd8effb6f0505c0ed2f2977d66ddbc06f714bec94738bc2e3eb9d9c65f74e2034'
+sha256sums_x86_64=('e3cd32dc0318b510be46f02fe4e59738292325b14c2dfe04396439cf36e6ccd0'
+                   '8b478cdabeaa19a52b5c32271c6e46a0ca13279223067252dca9b0b269f826ae'
+                   '449119f614f85d5ab558ab7052027eb2bf7f0f0c5c3129d1a2e4de88f60f2ec0'
                    '4a7c7912e986d4102ed42ee47901e497d3645830976a724c8a8b71e76cca543a'
                    '23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3')
 
