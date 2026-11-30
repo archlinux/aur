@@ -1,0 +1,32 @@
+pkgbase = srmgui
+	pkgdesc = GUI tool to switch Rust Cargo registry mirrors, built with GPUI Kit
+	pkgver = 2.0.2
+	pkgrel = 1
+	url = https://github.com/ljporljp/srmgui
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	makedepends = clang
+	makedepends = cmake
+	makedepends = fontconfig
+	makedepends = freetype2
+	makedepends = git
+	makedepends = libx11
+	makedepends = pkgconf
+	makedepends = rust
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	optdepends = vulkan-driver: GPU rendering (e.g. mesa, nvidia-utils)
+	provides = srmgui
+	conflicts = srmgui
+	options = !debug
+	options = !strip
+	options = !lto
+	source = srmgui::git+https://github.com/ljporljp/srmgui#tag=v2.0.2
+	sha256sums = e4e65d622d251105dfbf0cd1d397c008d05f486f11fe9ab2269ebf93f6947949
+
+pkgname = srmgui
