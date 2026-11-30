@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=aTorch DL24P Test Viewer
+Comment=Offline analysis of aTorch DL24P test data
+Exec=atorch-dl24p-viewer
+Icon=atorch-dl24p
+Categories=Utility;Electronics;
