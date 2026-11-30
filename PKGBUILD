@@ -1,7 +1,7 @@
 # Maintainer: Rubin Simons <me@rubin55.org>
 
 pkgname=ares-commander
-pkgver=2024.3.1.4106
+pkgver=2025.3.1.4204
 pkgrel=1
 pkgdesc="DWG compatible 2D and 3D CAD software"
 url="https://www.graebert.com/cad-software/ares-commander/"
@@ -51,8 +51,8 @@ options=(!strip !debug)
 _year=${pkgver%%.*}
 _app="ARES Commander $_year"
 _src=ARES-Commander-$_year-${pkgver#20}-x86_64
-source=("https://files.graebert.com/ares/$pkgver/$_src.tbz2")
-sha256sums=('1c3c6b520b533dfeebcbaa688fedf0f9aa1adf125f85cec2009406e1a94884ae')
+source=("https://files.graebert.com/ares/${pkgver#20}/$_src.tbz2")
+sha256sums=('b0604218d27880b82dbed688473875859901e5da9d15072587689414d0f88e25')
 
 package() {
   cd "$_src/opt/graebert-gmbh/$_app"
@@ -76,7 +76,7 @@ for a; do
 done
 # The bundled Qt 5.9 has only the xcb platform plugin
 export QT_QPA_PLATFORM=xcb
-cd "/opt/$pkgname/Linux" && exec "./$_app" "\$@"
+cd "/opt/$pkgname/Linux" && exec ./ARESC "\$@"
 EOF
 
   install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/$pkgname.desktop" <<EOF
