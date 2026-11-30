@@ -1,0 +1,27 @@
+pkgbase = droxid-afterimage
+	pkgdesc = Cameras and screen shares of a Discord voice call as a click-through overlay
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/maxboeer/droxid-afterimage
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = cmake
+	makedepends = ninja
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = qt6-base
+	depends = qt6-declarative
+	depends = qt6-multimedia
+	depends = qt6-svg
+	depends = qt6-websockets
+	depends = layer-shell-qt
+	depends = kglobalaccel
+	depends = wayland
+	depends = hicolor-icon-theme
+	optdepends = qqc2-desktop-style: native look of the settings window on KDE Plasma
+	source = droxid-afterimage-0.1.0.tar.gz::https://github.com/maxboeer/droxid-afterimage/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = d8935bbf1bcda4d8945485a239e2f55164e829a992c87ae3d5d055514a43d522
+
+pkgname = droxid-afterimage
