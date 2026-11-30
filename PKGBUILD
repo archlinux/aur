@@ -1,6 +1,6 @@
 # Maintainer: juddisjudd <juddisjudd at users dot noreply dot github dot com>
 pkgname=bawkseek-bin
-pkgver=0.1.3
+pkgver=0.1.4
 pkgrel=1
 pkgdesc='Soulseek client and audio player'
 arch=('x86_64')
@@ -13,7 +13,7 @@ provides=('bawkseek')
 conflicts=('bawkseek')
 options=('!strip' '!debug')
 source=("https://github.com/juddisjudd/bawkseek/releases/download/v${pkgver}/bawkseek-v${pkgver}-linux-x64.tar.gz")
-sha256sums=('ffaae72936839805eb4acf884d8ecc04d68bf663dabeb700ee2323976e1e00e9')
+sha256sums=('76c7a2a62f01081588952218988849f5b9b9954a45f4b9ab39e88699e67e575a')
 
 package() {
   cd "bawkseek-v${pkgver}-linux-x64"
