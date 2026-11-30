@@ -1,6 +1,6 @@
 pkgbase = arch-os-manager
 	pkgdesc = Update, maintain and repair Arch Linux from one place
-	pkgver = 2.6.0
+	pkgver = 2.6.1
 	pkgrel = 1
 	url = https://github.com/murkl/arch-os-manager
 	install = arch-os-manager.install
@@ -27,7 +27,7 @@ pkgbase = arch-os-manager
 	optdepends = vim: merges configuration updates in the terminal
 	provides = system-manager
 	conflicts = system-manager
-	source = arch-os-manager-2.6.0.tar.gz::https://github.com/murkl/arch-os-manager/archive/refs/tags/2.6.0.tar.gz
-	sha256sums = b1f667f6e20291b1544d70215807f7d6f7180cfced117d43ce00b86682a46702
+	source = arch-os-manager-2.6.1.tar.gz::https://github.com/murkl/arch-os-manager/archive/refs/tags/2.6.1.tar.gz
+	sha256sums = 1755a4e4a131df1ee28de92cc458a1e692258919bf70cf32ce050cd84d368007
 
 pkgname = arch-os-manager
