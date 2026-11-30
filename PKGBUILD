@@ -1,7 +1,7 @@
 # Maintainer: anispwyn <anisphia_wynn_palettia@proton.me>
 
 pkgname=sleepy-launcher-bin
-pkgver=1.9.3
+pkgver=1.9.4
 pkgrel=1
 pkgdesc="Sleepy game launcher for Linux with telemetry disabling"
 url="https://github.com/an-anime-team/sleepy-launcher"
@@ -34,7 +34,7 @@ source=(
   "sleepy-launcher.desktop"
 )
 
-md5sums=('64f801513e9c7a046638f7ffb0384e63'
+md5sums=('9216c5bfbac83f28dbf4a7af867081cf'
          '808f0ccaac7bac70b56e400760f0b764'
          'a039b4bdbc28710d8784c84e2da16785')
 
