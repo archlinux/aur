@@ -1,14 +1,14 @@
 pkgbase = xwm
 	pkgdesc = A tiny XCB floating window manager
-	pkgver = 0.1.6
+	pkgver = 0.1.7
 	pkgrel = 1
-	url = http://github.com/mcpcpc/xwm
-	arch = x686
+	url = https://github.com/mcpcpc/xwm
 	arch = x86_64
 	license = MIT
+	makedepends = git
+	depends = libxcb
 	depends = xcb-util-keysyms
-	source = http://github.com/mcpcpc/xwm/archive/0.1.6.tar.gz
-	md5sums = SKIP
+	source = xwm::git+https://github.com/mcpcpc/xwm.git#tag=0.1.7
+	sha256sums = 9401370d06c88484e091619dcd0c4c9f91c61150bd77c1197d34aa8e2f58b2d9
 
 pkgname = xwm
-
