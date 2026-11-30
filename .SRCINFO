@@ -1,21 +1,21 @@
 pkgbase = elan-lean-bin
 	pkgdesc = Lean version manager
-	pkgver = 4.4.0
+	pkgver = 4.5.0
 	pkgrel = 1
 	url = https://github.com/leanprover/elan
 	arch = aarch64
 	arch = x86_64
 	license = Apache-2.0
 	license = MIT
-	provides = elan-lean=4.4.0
+	provides = elan-lean=4.5.0
 	conflicts = elan-lean
 	source = https://raw.githubusercontent.com/leanprover/elan/refs/heads/master/LICENSE-APACHE
 	source = https://raw.githubusercontent.com/leanprover/elan/refs/heads/master/LICENSE-MIT
 	sha256sums = SKIP
 	sha256sums = SKIP
-	source_aarch64 = elan-lean-bin-4.4.0-aarch64.tar.gz::https://github.com/leanprover/elan/releases/download/v4.4.0/elan-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 45cde3006f82f98804c94cf2ca4949d117060a5f3cc8afa62f523759947ee21f
-	source_x86_64 = elan-lean-bin-4.4.0-x86_64.tar.gz::https://github.com/leanprover/elan/releases/download/v4.4.0/elan-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2
+	source_aarch64 = elan-lean-bin-4.5.0-aarch64.tar.gz::https://github.com/leanprover/elan/releases/download/v4.5.0/elan-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = bcbd317af7c5b6a14c55cbaa601045f4bd2513ec36ae38cc0764bd894e270695
+	source_x86_64 = elan-lean-bin-4.5.0-x86_64.tar.gz::https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4
 
 pkgname = elan-lean-bin

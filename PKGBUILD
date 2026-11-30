@@ -1,7 +1,7 @@
 # Maintainer: Chocobo1 <chocobo1 AT archlinux DOT net>
 
 pkgname=elan-lean-bin
-pkgver=4.4.0
+pkgver=4.5.0
 pkgrel=1
 pkgdesc="Lean version manager"
 arch=('aarch64' 'x86_64')
@@ -14,8 +14,8 @@ source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::https://github.com/leanprover/
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::https://github.com/leanprover/elan/releases/download/v$pkgver/elan-x86_64-unknown-linux-gnu.tar.gz")
 sha256sums=('SKIP'
             'SKIP')
-sha256sums_aarch64=('45cde3006f82f98804c94cf2ca4949d117060a5f3cc8afa62f523759947ee21f')
-sha256sums_x86_64=('0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2')
+sha256sums_aarch64=('bcbd317af7c5b6a14c55cbaa601045f4bd2513ec36ae38cc0764bd894e270695')
+sha256sums_x86_64=('797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4')
 
 
 package() {
