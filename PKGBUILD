@@ -4,12 +4,14 @@
 pkgname='hikvision-mvs'
 pkgver=5.1.1
 _pkgdate=261016
-pkgrel=1
+pkgrel=2
 pkgdesc="Machine Vision Software by Hikvision, for their industrial cameras."
 arch=('x86_64' 'i686' 'aarch64')
 url="https://www.hikrobotics.com/"
 license=('LGPL2.1' 'LGPL3' 'custom')
-source=("https://www.hikrobotics.com/cn2/source/support/software/MVS-${pkgver}_Linux_${CARCH/i686/i386}_20${_pkgdate}.zip")
+source_x86_64=("https://www.hikrobotics.com/cn2/source/support/software/MVS-${pkgver}_Linux_x86_64_20${_pkgdate}.zip")
+source_i686=("https://www.hikrobotics.com/cn2/source/support/software/MVS-${pkgver}_Linux_i386_20${_pkgdate}.zip")
+source_aarch64=("https://www.hikrobotics.com/cn2/source/support/software/MVS-${pkgver}_Linux_aarch64_20${_pkgdate}.zip")
 sha256sums_x86_64=('6a2843ab55bd42c29c511543c741a9856ac1ad86a50ee9ec8da0c759092ee4cb')
 sha256sums_i686=('d594dda8474e5bc46f1570bce11814d3f694d62ed82b0aa7d753b4c79864fc33')
 sha256sums_aarch64=('f41336abbf06b2b7a56b06b6873462b06fdf6405668c4d48be51f721b7ab063f')
