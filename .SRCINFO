@@ -1,0 +1,16 @@
+pkgbase = yutu-bin
+	pkgdesc = CLI, MCP server, and AI agent to automate YouTube workflows (prebuilt)
+	pkgver = 0.11.1
+	pkgrel = 1
+	url = https://github.com/eat-pray-ai/yutu
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	provides = yutu=0.11.1
+	conflicts = yutu
+	source_x86_64 = yutu-0.11.1-linux-amd64::https://github.com/eat-pray-ai/yutu/releases/download/v0.11.1/yutu-linux-amd64
+	sha256sums_x86_64 = dac10bafa70d9647e22e003a90b55f7cce6f0460df5e4577f88546d32d3d8459
+	source_aarch64 = yutu-0.11.1-linux-arm64::https://github.com/eat-pray-ai/yutu/releases/download/v0.11.1/yutu-linux-arm64
+	sha256sums_aarch64 = 62430caae0e522c4df72606962ff8666b457888f5ea01ad1fc33da069eddb7bb
+
+pkgname = yutu-bin
