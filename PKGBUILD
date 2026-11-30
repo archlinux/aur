@@ -1,14 +1,14 @@
 # Maintainer: René Wagner <rwa at clttr dot info>
 pkgname=art-rawconverter-ctlscripts
-pkgver=1.2
+pkgver=1.4
 pkgrel=1
 pkgdesc="addon for ART raw converter with various CTL scripts"
-arch=('i686' 'x86_64' 'aarch64')
-url="https://art.pixls.us"
-license=('GPL3')
+arch=('any')
+url="https://github.com/artraweditor/ART-ctlscripts/"
+license=('GPL-3.0-only')
 depends=('art-rawconverter' 'ctl')
 makedepends=('pkgconf' 'git' 'fakeroot')
-source=("${pkgname}::git+https://github.com/artpixls/ART-ctlscripts.git#tag=${pkgver}")
+source=("${pkgname}::git+https://github.com/artraweditor/ART-ctlscripts.git#tag=${pkgver}")
 sha256sums=('SKIP')
 
 prepare() {
