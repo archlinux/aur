@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=liner-bin
-pkgver=0.2.11
+pkgver=2.2.0
 pkgrel=1
 pkgdesc="Music player that pulls your music and playlists from other platforms into one app, with synced lyrics (upstream binary)"
 arch=('x86_64')
@@ -24,7 +24,7 @@ options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.deb::${url}/releases/download/v${pkgver}/liner_${pkgver}_amd64.deb"
         "${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/tryliner/desktop/v${pkgver}/LICENSE")
 noextract=("${pkgname}-${pkgver}.deb")
-sha256sums=('b0b343b12907f307f191ca6244fcee76224fd7dcc1527cbfee067d44f46bfe13' '81f3f6b06e8d932ea52b9e0a2ff221aa2400e1fb73ae667431080f03da770940')
+sha256sums=('13297da2613b797c8e313370bfe3b39746271f7490af9e516d648c1e11fc3fee' '4aaaa17ed215e489d71ff957c81ee32e99bda638357c85b3b282a86a4d15ad78')
 
 package() {
   bsdtar -xOf "$srcdir/${pkgname}-${pkgver}.deb" 'data.tar.*' \
