@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=boxesandglue-glu
-pkgver=0.0.61
+pkgver=0.0.62
 pkgrel=1
 pkgdesc='a command line interface for boxes and glue using Lua scripting'
 arch=(x86_64)
@@ -11,7 +11,7 @@ depends=(glibc) # libc.so
 makedepends=(go)
 _archive="${pkgname#*-}-$pkgver"
 source=("$url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('68e9446002a6da64db1673b5823ddb08be2740b1fbe43e5d278b43c5f8207fe9')
+sha256sums=('b600a6351372aab113767a6bfe2f52356cb6041b3e87e60a7a263f8e1aef62a5')
 
 prepare() {
 	cd "$_archive"
