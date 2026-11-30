@@ -1,17 +1,18 @@
 pkgbase=imap
 pkgname=imap
 pkgver=2007f
-pkgrel=23
+pkgrel=24
 arch=('x86_64')
 license=('APACHE')
 url="https://github.com/uw-imap/imap"
-makedepends=('pam' 'git' 'openssl-3')
+makedepends=('pam' 'git' 'openssl')
 source=("imap-src::git+https://github.com/uw-imap/imap.git#tag=patches-FD29-RPM"
-        'c-client-2006k_GENTOO_amd64-so-fix.patch'
+        'c-client-2006k_GENTOO_amd64-so-fix.patch' 'openssl-4.patch'
         'imap' 'ipop2' 'ipop3')
 options=('staticlibs')
-sha256sums=('SKIP'
+sha256sums=('264c4b2480a5de9309958b8ba71980a897bfea2d0e152499f87cf4ee22c00762'
             '77de7621946c69638295ac11275124d0c405a4c6ba284a068f9a96c4994f3184'
+            '25faf36a997bf4e615a12902298f8d5a900c140496f3f922cb9f5ea33fca145d'
             'f192e6e6d7388c7f63441d4f122aa4c667a5eef93f22cb748b7aca0bfae2b034'
             '43899df58e2e21adcf08ed686cfa26e793ba1e4b376dd917cba4c1e34e7214bd'
             'b91477ef6706a693ea01e2dc15a7b826b6ae89be8182f91a6817d2fb95cbdb72')
@@ -23,17 +24,15 @@ prepare() {
     -e "s:-g -fno-omit-frame-pointer -O6:\${CFLAGS}:" \
     -e "s:SSLDIR=/usr/local/ssl:SSLDIR=/usr:" \
     -e "s:SSLCERTS=\$(SSLDIR)/certs:SSLCERTS=/etc/ssl/certs:" \
-    -e "s:SSLLIB=\$(SSLDIR)/lib:SSLLIB=\$(SSLDIR)/lib/openssl-3:" \
-    -e "s:-I\$(SSLINCLUDE)/openssl:-I\$(SSLINCLUDE)/openssl-3/openssl:" \
     -i src/osdep/unix/Makefile
 
   patch -p1 -i "$srcdir/c-client-2006k_GENTOO_amd64-so-fix.patch"
+  patch -Np1 -i "$srcdir/openssl-4.patch"
 }
 
 build() {
   cd "$srcdir/$pkgbase-src"
   CFLAGS+=" -ffat-lto-objects -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion "
-  export PKG_CONFIG_PATH="/usr/lib/openssl-3/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
   yes "y" | make -j1 lnp \
     EXTRAAUTHENTICATORS=gss \
     PASSWDTYPE=pam \
