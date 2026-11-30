@@ -2,7 +2,7 @@
 
 pkgname=owlnc-git
 _pkgname=owlnc
-pkgver=0.1.0.r1.g14a9105
+pkgver=0.1.3.r1.g7f0bfa0
 pkgrel=1
 pkgdesc='Wayland notification daemon: toasts, searchable history, a notification window, rules, chimes and an MCP server (git main)'
 arch=(x86_64 aarch64)
@@ -18,12 +18,10 @@ optdepends=('pipewire: chimes (pw-play)'
             'chezmoi: let the window save settings into a chezmoi source')
 provides=("$_pkgname")
 conflicts=("$_pkgname")
-# owlkit, the owl desktop's toolkit, is a path dependency (../owlkit), so its
-# main is checked out beside owlnc's.
-source=("$_pkgname::git+https://somegit.dev/Owlibou/owlnc.git"
-        "owlkit::git+https://somegit.dev/Owlibou/owlkit.git")
-b2sums=('SKIP'
-        'SKIP')
+# owlkit comes in through Cargo (a git dependency pinned by tag), fetched in
+# prepare().
+source=("$_pkgname::git+https://somegit.dev/Owlibou/owlnc.git")
+b2sums=('SKIP')
 
 pkgver() {
   cd "$_pkgname"
@@ -55,7 +53,7 @@ package() {
   install -Dm755 target/release/owlnc "$pkgdir/usr/bin/owlnc"
   install -Dm644 contrib/owlnc.service "$pkgdir/usr/lib/systemd/user/owlnc.service"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-  install -Dm644 ../owlkit/LICENSES/Apex-MIT.txt "$pkgdir/usr/share/licenses/$pkgname/Apex-MIT.txt"
+  install -Dm644 LICENSES/Apex-MIT.txt "$pkgdir/usr/share/licenses/$pkgname/Apex-MIT.txt"
   install -Dm644 README.md "$pkgdir/usr/share/doc/$_pkgname/README.md"
   install -Dm644 docs/DESIGN.md "$pkgdir/usr/share/doc/$_pkgname/DESIGN.md"
 }
