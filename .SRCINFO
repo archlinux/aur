@@ -1,6 +1,6 @@
 pkgbase = basctl
 	pkgdesc = Control-plane CLI and agent for Beangle Bas Server
-	pkgver = 0.0.4
+	pkgver = 0.0.6
 	pkgrel = 1
 	url = https://github.com/beangle/basctl
 	install = basctl.install
@@ -19,10 +19,10 @@ pkgbase = basctl
 	optdepends = jre-openjdk: run Java container instances
 	optdepends = firewalld: basctl firewall
 	backup = etc/logrotate.d/bas
-	source = basctl-0.0.4.tar.gz::https://codeload.github.com/beangle/basctl/tar.gz/refs/tags/v0.0.4
+	source = basctl-0.0.6.tar.gz::https://codeload.github.com/beangle/basctl/tar.gz/refs/tags/v0.0.6
 	source = basctl.sysusers
 	source = basctl.tmpfiles
-	sha256sums = 59a6cbc1e2be7ff8f109231941863db0be10fe59b00aae7fb10206a98341a758
+	sha256sums = 062d90034293bda9a711b38626b90412d7b5f4d3e7a2a5d466b5ba199a3277b4
 	sha256sums = 5f2b07b290434ed54b959fb0dc38a2b5d240a994184bf1e7753c99c2ce4dcb5c
 	sha256sums = 661d5917c8b3cc94d9988e32f682394373bdc46a291e81a8ab7c78a430fd1f34
 

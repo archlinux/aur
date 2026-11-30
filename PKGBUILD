@@ -8,7 +8,7 @@
 # -> git add -A && git commit && git push（AUR 只接受 master 分支上的 PKGBUILD/.SRCINFO）。
 
 pkgname=basctl
-pkgver=0.0.4
+pkgver=0.0.6
 pkgrel=1
 pkgdesc="Control-plane CLI and agent for Beangle Bas Server"
 arch=('x86_64')
@@ -31,7 +31,7 @@ source=(
   "basctl.sysusers"
   "basctl.tmpfiles"
 )
-sha256sums=('59a6cbc1e2be7ff8f109231941863db0be10fe59b00aae7fb10206a98341a758'
+sha256sums=('062d90034293bda9a711b38626b90412d7b5f4d3e7a2a5d466b5ba199a3277b4'
             '5f2b07b290434ed54b959fb0dc38a2b5d240a994184bf1e7753c99c2ce4dcb5c'
             '661d5917c8b3cc94d9988e32f682394373bdc46a291e81a8ab7c78a430fd1f34')
 
