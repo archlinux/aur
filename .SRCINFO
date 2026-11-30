@@ -1,6 +1,6 @@
 pkgbase = dotm
 	pkgdesc = Declarative dotfiles manager with normal file paths, delegated encryption, and first-class permission management
-	pkgver = 0.1.4
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://github.com/fkzys/dotm
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = dotm
 	optdepends = age: key management for sops
 	optdepends = bash: script execution
 	optdepends = diffutils: dotm diff
-	source = dotm-0.1.4.tar.gz::https://github.com/fkzys/dotm/archive/refs/tags/v0.1.4.tar.gz
-	sha256sums = d5f8eeae9e791331949b96423a1ebb33e43b750a7b2442f24bba5ed032c4d397
+	source = dotm-2.0.0.tar.gz::https://github.com/fkzys/dotm/archive/refs/tags/v2.0.0.tar.gz
+	sha256sums = 328466cf8b4aea64190c92e9a9971db5a96d22851141b0eaa13499553c39721d
 
 pkgname = dotm

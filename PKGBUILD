@@ -1,6 +1,6 @@
 # Maintainer: fkzys <fkzys at proton dot me>
 pkgname=dotm
-pkgver=0.1.4
+pkgver=2.0.0
 pkgrel=1
 pkgdesc="Declarative dotfiles manager with normal file paths, delegated encryption, and first-class permission management"
 arch=('x86_64')
@@ -14,7 +14,7 @@ optdepends=(
     'diffutils: dotm diff'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('d5f8eeae9e791331949b96423a1ebb33e43b750a7b2442f24bba5ed032c4d397')
+sha256sums=('328466cf8b4aea64190c92e9a9971db5a96d22851141b0eaa13499553c39721d')
 
 build() {
     cd "${pkgname}-${pkgver}"
