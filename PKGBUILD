@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=toktrack-bin
-pkgver=2.18.0
+pkgver=2.19.0
 pkgrel=1
 pkgdesc="Fast token and cost tracker for LLM coding tools"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/mag123c
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/toktrack-linux-x64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/toktrack-linux-arm64.tar.gz")
 sha256sums=('5315058f302bf7aa21a1d9aa77973721b8b3e31c817f20eddeefd115321705e3')
-sha256sums_x86_64=('7ca695be6191f0b6233ad3a6c6518950b2f1f5905b962cc682e5031ad564b83e')
-sha256sums_aarch64=('d2050d769fc624c0e541906f66595a9d2f5f4bf6fb2b731914fa192699223648')
+sha256sums_x86_64=('2a040f6b83ba1cc792387e57d3fbee7484aece90140801e9fb65d9ff61867e9f')
+sha256sums_aarch64=('d68853de3be64b76861579670fba0e262fdac50eeb97579ead6efb650fa4a07f')
 
 package() {
   install -Dm755 "toktrack" "${pkgdir}/usr/bin/toktrack"
