@@ -4,7 +4,7 @@ _pkgname=Vesktop
 name=vesktop
 pkgname=vesktop-electron
 pkgdesc="An Electron-based Discord app with Vencord & improved Linux support using system provided electron. Unsupported"
-pkgver=1.7.0
+pkgver=1.7.1
 pkgrel=1
 
 _electron=electron44
@@ -25,7 +25,7 @@ conflicts=('vesktop')
 
 source=("$_pkgname-$pkgver.tar.gz::https://github.com/Vencord/Vesktop/archive/v${pkgver}.tar.gz" "vesktop.desktop" "vesktop.sh")
 
-sha256sums=('f3feadb58133a6e4555eee878f7e1ce3128abc93ba5203ace18ceafd1856e4a4'
+sha256sums=('c4a90ff8df8a1232ba4274824d47a56a1ca00a573a444ae4b80463ae1c22ea52'
             '455c00b862aa0a7e18ca8e23d65d5c5ee4506cdfb15f1bf6f622cce39827de46'
             '1daa65c031e9149f9074f2744e7946ed2f55abf231a6c1ba6e35e466693772fa')
 
