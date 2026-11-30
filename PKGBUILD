@@ -1,7 +1,7 @@
 # Maintainer: daguo <dgxz99@users.noreply.github.com>
 
 pkgname=pinshot
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Lightweight Wayland screenshot, screen-pinning, scrolling capture and GIF tool for GNOME Shell'
 arch=('x86_64')
@@ -41,7 +41,7 @@ source=(
   "ppocrv5-mobile-rec.yml::https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_rec_onnx/resolve/main/inference.yml"
 )
 sha256sums=(
-  '2eaf163eee37b1d68bed24c6301ec9c6ccf5bdbe653e40d92c654b5f47f419b5'
+  'f6a411219907969fb7127465a51fe5108bc4f0cba6a7fcad2e154b165076abef'
   'a431985659dc921974177a95adcfbb90fd9e51989a5e04d70d0b75f597b6e61d'
   '98069072e1b6b37d727fd9d9f11725faa46d6ea0de012f2ed26caea011c37699'
   'da72dc72ca4dc220df0dfde68c1dedc31c58d3e76a25871122e5056227d50092'
