@@ -1,0 +1,4 @@
+# Expose the nvdriver RM and UVM nodes under NVIDIA userspace's standard paths.
+SUBSYSTEM=="misc", KERNEL=="nvidia-rs-rmapi-ctl", GROUP="video", MODE="0660", TAG+="uaccess", SYMLINK+="nvidiactl char/195:255"
+SUBSYSTEM=="misc", KERNEL=="nvidia-rs-rmapi-gpu[0-9]*", GROUP="video", MODE="0660", TAG+="uaccess", SYMLINK+="nvidia%n char/195:%n"
+SUBSYSTEM=="misc", KERNEL=="nvidia-rs-uvm", GROUP="video", MODE="0660", TAG+="uaccess", SYMLINK+="nvidia-uvm"
