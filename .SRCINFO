@@ -1,0 +1,15 @@
+pkgbase = osmo-live-git
+	pkgdesc = A simple Go tool to stream from your DJI Osmo straight to RTMP
+	pkgver = 0.0.0.r5.g77f4901
+	pkgrel = 1
+	url = https://github.com/KevinCowleys/osmo-live
+	arch = x86_64
+	license = MIT
+	makedepends = git
+	makedepends = go
+	provides = osmo-live=0.0.0.r5.g77f4901
+	conflicts = osmo-live
+	source = git+https://github.com/KevinCowleys/osmo-live.git
+	sha256sums = SKIP
+
+pkgname = osmo-live-git
