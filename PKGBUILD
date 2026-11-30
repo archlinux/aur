@@ -3,7 +3,7 @@
 : "${_aur_llamacpp_build_universal:=${aur_llamacpp_build_universal:-false}}"
 pkgname=llama.cpp-cuda-git
 _pkgname="${pkgname%-cuda-git}"
-pkgver=b12855.r0.9a278b02b8
+pkgver=b12879.r5.78c9ca4b06
 pkgrel=1
 pkgdesc="Port of Facebook's LLaMA model in C/C++ (with NVIDIA CUDA optimizations)"
 arch=(x86_64 aarch64)
@@ -56,10 +56,12 @@ provides=(
   libllama-completion-impl.so
   libllama-bench-impl.so
   libllama-batched-bench-impl.so
+  llama-cpp
 )
 conflicts=(
   "${_pkgname}"
   libggml
+  llama-cpp
   ggml
   ggml-cuda-git
 )
