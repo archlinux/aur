@@ -1,7 +1,7 @@
 pkgbase = barrier
 	pkgdesc = Open-source KVM software based on Synergy
 	pkgver = 2.4.0
-	pkgrel = 3
+	pkgrel = 5
 	url = https://github.com/debauchee/barrier
 	changelog = CHANGELOG.rst
 	arch = x86_64
@@ -27,15 +27,17 @@ pkgbase = barrier
 	source = git+https://github.com/google/googlemock.git
 	source = git+https://github.com/gulrak/filesystem.git
 	source = 1886.patch
+	source = barrier-openssl4-x509-const.patch
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = 4b2e2c3c2c6524dfd3f2f1003c62e218a459291f0e6fb87a3ce56ba48a4a11fe
+	sha256sums = 39facc622e1c9b8d4ad58d354356a1e17be9feff3d9867170a7d9139c0d8dd4a
 
 pkgname = barrier
 	pkgdesc = Open-source KVM software based on Synergy (GUI)
-	depends = barrier-headless=2.4.0-3
+	depends = barrier-headless=2.4.0-5
 	depends = qt5-base
 	depends = hicolor-icon-theme
 

@@ -1,0 +1,15 @@
+--- barrier.orig/src/lib/net/SecureUtils.cpp
++++ barrier/src/lib/net/SecureUtils.cpp
+@@ -183,7 +183,11 @@
+     X509_gmtime_adj(X509_get_notAfter(cert), expiration_days * 24 * 3600);
+     X509_set_pubkey(cert, private_key);
+ 
+-    auto* name = X509_get_subject_name(cert);
++    /* OpenSSL 4.x returns a const X509_NAME*; X509_NAME_add_entry_by_txt()
++     * still takes a mutable one. The cert was just created here, so we own
++     * it and casting away const is safe. No-op on OpenSSL 3.x, where the
++     * return type is already non-const. */
++    auto* name = const_cast<X509_NAME*>(X509_get_subject_name(cert));
+     X509_NAME_add_entry_by_txt(name, "CN", MBSTRING_ASC,
+                                reinterpret_cast<const unsigned char *>("Barrier"), -1, -1, 0);
+     X509_set_issuer_name(cert, name);

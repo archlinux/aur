@@ -3,7 +3,7 @@
 
 pkgname=(barrier barrier-headless)
 pkgver=2.4.0
-pkgrel=4
+pkgrel=5
 pkgdesc="Open-source KVM software based on Synergy"
 arch=(x86_64)
 url="https://github.com/debauchee/barrier"
@@ -17,12 +17,14 @@ source=("git+https://github.com/debauchee/barrier.git#tag=v${pkgver}"
         "git+https://github.com/google/googletest.git"
         "git+https://github.com/google/googlemock.git"
         "git+https://github.com/gulrak/filesystem.git"
-        "1886.patch")
+        "1886.patch"
+        "barrier-openssl4-x509-const.patch")
 sha256sums=('SKIP'
             'SKIP'
             'SKIP'
             'SKIP'
-            '4b2e2c3c2c6524dfd3f2f1003c62e218a459291f0e6fb87a3ce56ba48a4a11fe')
+            '4b2e2c3c2c6524dfd3f2f1003c62e218a459291f0e6fb87a3ce56ba48a4a11fe'
+            '39facc622e1c9b8d4ad58d354356a1e17be9feff3d9867170a7d9139c0d8dd4a')
 
 prepare() {
     cd "barrier"
@@ -44,6 +46,9 @@ prepare() {
     # Add missing cstdint includes for GCC 13
     # https://github.com/debauchee/barrier/pull/1886
     patch -Np1 < "$srcdir/1886.patch"
+
+    # OpenSSL 4.x made X509_get_subject_name() return const
+    patch -Np1 -i "$srcdir/barrier-openssl4-x509-const.patch"
 }
 
 build() {
