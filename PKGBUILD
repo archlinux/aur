@@ -2,7 +2,7 @@
 # Contributor: jdn06 <jdn06.jdn06@outlook.fr>
 
 pkgname=aqualung-git
-pkgver=2.0.r7.gb2328bd
+pkgver=2.1.r1.g5dbff2a
 pkgrel=1
 pkgdesc="High quality music player with gapless support"
 arch=(x86_64 i686)
@@ -60,8 +60,6 @@ pkgver() {
 
 prepare() {
   cd "aqualung"
-  # Enlarge MAX_SAMPLERATE
-  #sed -i 's/MAX_SAMPLERATE 96000/MAX_SAMPLERATE 192000/g' src/core.h
   ./autogen.sh
 }
 
@@ -72,8 +70,7 @@ build() {
 
   cd "aqualung"
   ./configure \
-    --prefix=/usr \
-    --without-ifp
+    --prefix=/usr
 
   make
 }
