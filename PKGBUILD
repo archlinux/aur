@@ -3,7 +3,7 @@
 # Part of : CV4PVE Suite - https://www.corsinvest.it/cv4pve
 
 pkgname=cv4pve-diag
-pkgver=2.8.0
+pkgver=2.9.0
 pkgrel=1
 pkgdesc="Diagnostic tool for Proxmox VE: checks nodes, VMs, LXC containers and storage for common issues"
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -18,9 +18,9 @@ source_x86_64=("${pkgname}-${pkgver}-x86_64.zip::https://github.com/Corsinvest/c
 source_aarch64=("${pkgname}-${pkgver}-aarch64.zip::https://github.com/Corsinvest/cv4pve-diag/releases/download/v${pkgver}/cv4pve-diag-linux-arm64.zip")
 source_armv7h=("${pkgname}-${pkgver}-armv7h.zip::https://github.com/Corsinvest/cv4pve-diag/releases/download/v${pkgver}/cv4pve-diag-linux-arm.zip")
 
-sha256sums_x86_64=('5d3142b12d6e4b5b0b653bf6448e362203e69c823eb6342063df6180093796bf')
-sha256sums_aarch64=('66b53ad4f4f801c1a135d6941add605e97ec21a3239fd2aca8c4994164781489')
-sha256sums_armv7h=('e1f0da9243b61b33a3dfa7738d8ca79d1ced394ddc47dc3719299f4acc8e45ff')
+sha256sums_x86_64=('4ec600932e6287e091ea00323836c50fe7fb428f8f60c5e7060a1afe0c8e8bb4')
+sha256sums_aarch64=('e21f962ab87f2420734db1ed28d4839974d24d4525b4a211ac5c48f7fc11048a')
+sha256sums_armv7h=('408a40a134d90c39252d286307db6f3eafd8841ad02d6d4f797bbe64d12612ab')
 
 package() {
     install -Dm755 "${srcdir}/${pkgname}" "${pkgdir}/usr/bin/${pkgname}"
