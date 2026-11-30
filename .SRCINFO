@@ -1,6 +1,6 @@
 pkgbase = python-ciel
 	pkgdesc = A tool for managing Process Design Kits (PDKs) for ASIC and FPGA flows.
-	pkgver = 3.2.0
+	pkgver = 3.3.0
 	pkgrel = 1
 	url = https://github.com/fossi-foundation/ciel
 	arch = any
@@ -13,13 +13,13 @@ pkgbase = python-ciel
 	depends = git
 	depends = python
 	depends = python-click
-	depends = python-httpx
+	depends = python-httpx2
 	depends = python-pcpp
 	depends = python-pyyaml
 	depends = python-rich
 	depends = python-truststore
 	depends = python-zstandard
-	source = ciel-3.2.0.tar.gz::https://github.com/fossi-foundation/ciel/archive/refs/tags/3.2.0.tar.gz
-	sha256sums = fd22712bed00c917780807a8fcb6cdf4523dd050a04c957c3ccd04a5b582a086
+	source = ciel-3.3.0.tar.gz::https://github.com/fossi-foundation/ciel/archive/refs/tags/3.3.0.tar.gz
+	sha256sums = 3b660ca36175f8ee42359d2d0a69b0aefc842d34672f1ea643c99c92d772ce4e
 
 pkgname = python-ciel

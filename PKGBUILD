@@ -1,6 +1,6 @@
 # Maintainer: Andreas Wendleder <gonsolo@gmail.com>
 pkgname=python-ciel
-pkgver=3.2.0
+pkgver=3.3.0
 pkgrel=1
 pkgdesc="A tool for managing Process Design Kits (PDKs) for ASIC and FPGA flows."
 arch=('any')
@@ -11,7 +11,7 @@ depends=(
     'git'
     'python'
     'python-click'
-    'python-httpx'
+    'python-httpx2'
     'python-pcpp'
     'python-pyyaml'
     'python-rich'
@@ -28,7 +28,7 @@ makedepends=(
 )
 
 source=("ciel-${pkgver}.tar.gz::https://github.com/fossi-foundation/ciel/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('fd22712bed00c917780807a8fcb6cdf4523dd050a04c957c3ccd04a5b582a086')
+sha256sums=('3b660ca36175f8ee42359d2d0a69b0aefc842d34672f1ea643c99c92d772ce4e')
 
 build() {
     cd "ciel-${pkgver}"
