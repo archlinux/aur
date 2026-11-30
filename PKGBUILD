@@ -2,7 +2,7 @@
 # Contributor: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=mactahoe-gtk-theme-fixed-git
 _name=mactahoe-gtk-theme
-pkgver=2026.09.10.r7.g1e45e19.f7.8d3878b
+pkgver=2026.09.10.r7.g1e45e19.f31.78ae454
 pkgrel=1
 pkgdesc='MacTahoe GTK theme, with GTK 3/4 geometry fixes (window buttons, headerbars, Nautilus, Electron/Chromium titlebars)'
 arch=('any')
@@ -111,6 +111,39 @@ package() {
   install -d "${share}/other"
   cp -r tweaks.sh libs "${share}"
   cp -r other/firefox "${share}/other"
+  # tweaks.sh -f links the theme only into profile dirs with "default" in the name
+  # (for config_dir in "$FIREFOX_DIR/"*"default"*), which skips the ones Firefox and Floorp 12
+  # create now (xxxx.Profile 1): take the profiles from profiles.ini instead (fd 3: a command in
+  # the loop must not read the list from stdin). Fails when upstream changed the loop.
+  local lib="${share}/libs/lib-install.sh"
+  cat > "${srcdir}/profile-dirs.sh" <<'EOF'
+# Profile dirs of ${1}/profiles.ini; the "*default*" dirs when there is no profiles.ini
+firefox_profile_dirs() {
+  local base="${1}" dir
+  if [[ -f "${base}/profiles.ini" ]]; then
+    awk -F= -v base="${base}" '
+      function emit() { if (path != "") print (rel == "0" ? path : base "/" path); path = ""; rel = "" }
+      /^\[/ { emit(); inp = ($0 ~ /^\[Profile/); next }
+      inp && $1 == "Path" { sub(/^[^=]*=/, ""); path = $0 }
+      inp && $1 == "IsRelative" { rel = $2 }
+      END { emit() }' "${base}/profiles.ini" |
+      while IFS= read -r dir; do [[ -d "${dir}" ]] && echo "${dir}"; done
+  else
+    for dir in "${base}/"*"default"*; do [[ -d "${dir}" ]] && echo "${dir}"; done
+  fi
+}
+
+EOF
+  sed -i \
+    -e '/^install_firefox_theme() {$/e cat "'"${srcdir}"'/profile-dirs.sh"' \
+    -e '/^  for config_dir in "\${FIREFOX_DIR}\/"\*"default"\*; do$/,/^  done$/{
+          s|^  for config_dir in .*; do$|  while IFS= read -r -u 3 config_dir; do|
+          s|^  done$|  done 3< <(firefox_profile_dirs "${FIREFOX_DIR}")|
+        }' "${lib}"
+  grep -q 'read -r -u 3 config_dir' "${lib}" && grep -q '^firefox_profile_dirs()' "${lib}" || {
+    error 'tweaks.sh -f profile loop not patched: upstream changed lib-install.sh'
+    return 1
+  }
   # -f never needs the sass options, and src/ is not shipped: drop the unconditional call
   sed -i '/^  customize_theme$/d' "${share}/tweaks.sh"
   install -Dm755 /dev/stdin "${pkgdir}/usr/bin/mactahoe-firefox-theme" <<EOF
