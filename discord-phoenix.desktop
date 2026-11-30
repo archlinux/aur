@@ -1,12 +1,17 @@
 [Desktop Entry]
 Type=Application
-Name=Discord Phoenix (Sunbird)
+Name=Discord Phoenix
 GenericName=Internet Messenger
 Comment=Discord Phoenix with the Sunbird plugin runtime
-Exec=discord-phoenix-sunbird %u
+Exec=discord-phoenix %u
 Icon=com.discord.libdiscord
 StartupWMClass=com.discord.libdiscord
 Categories=Network;InstantMessaging;
 MimeType=x-scheme-handler/discord;
 StartupNotify=true
 Terminal=false
+Actions=gate-only;
+
+[Desktop Action gate-only]
+Name=Access gate only (no plugins)
+Exec=discord-phoenix --no-runtime

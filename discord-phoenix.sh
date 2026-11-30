@@ -6,5 +6,5 @@ while [ "${1:-}" = --no-runtime ] || [ "${1:-}" = --gate-only ]; do
 	export SUNBIRD_GATE_ONLY=1
 	shift
 done
-export LD_PRELOAD="/usr/lib/discord-phoenix-sunbird/libphoenix.so${LD_PRELOAD:+:$LD_PRELOAD}"
+export LD_PRELOAD="/usr/lib/discord-phoenix/libphoenix.so${LD_PRELOAD:+:$LD_PRELOAD}"
 exec /opt/discord-phoenix/discord-phoenix.AppImage "$@"
