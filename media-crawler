@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+
+_appdir=/opt/media-crawler-git
+export PYTHONPATH="$_appdir${PYTHONPATH:+:$PYTHONPATH}"
+
+if [ ! -e libs ] && [ ! -L libs ]; then
+  ln -s "$_appdir/libs" libs
+fi
+
+case "${0##*/}" in
+  media-crawler-webui)
+    exec python -m api.main "$@"
+    ;;
+  *)
+    exec python "$_appdir/main.py" "$@"
+    ;;
+esac

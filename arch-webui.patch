@@ -1,0 +1,49 @@
+--- a/api/main.py
++++ b/api/main.py
+@@ -105,10 +105,10 @@
+             stdout, stderr = process.stdout, process.stderr  # bytes
+         else:
+             process = await asyncio.create_subprocess_exec(
+-                "uv", "run", "main.py", "--help",
++                sys.executable, str(PROJECT_ROOT / "main.py"), "--help",
+                 stdout=subprocess.PIPE,
+                 stderr=subprocess.PIPE,
+-                cwd=str(PROJECT_ROOT)  # Project root directory
++                cwd=str(Path.cwd())
+             )
+             stdout, stderr = await asyncio.wait_for(
+                 process.communicate(),
+@@ -202,4 +202,4 @@
+ 
+ 
+ if __name__ == "__main__":
+-    uvicorn.run(app, host="0.0.0.0", port=8080)
++    uvicorn.run(app, host="127.0.0.1", port=8080)
+--- a/api/services/crawler_manager.py
++++ b/api/services/crawler_manager.py
+@@ -18,6 +18,7 @@
+ 
+ import asyncio
+ import subprocess
++import sys
+ import signal
+ import os
+ from typing import Optional, List
+@@ -126,7 +127,7 @@
+                     text=True,
+                     encoding='utf-8',
+                     bufsize=1,
+-                    cwd=str(self._project_root),
++                    cwd=str(Path.cwd()),
+                     env={**os.environ, "PYTHONUNBUFFERED": "1"}
+                 )
+ 
+@@ -204,7 +205,7 @@
+ 
+     def _build_command(self, config: CrawlerStartRequest) -> list:
+         """Build main.py command line arguments"""
+-        cmd = ["uv", "run", "python", "main.py"]
++        cmd = [sys.executable, str(self._project_root / "main.py")]
+ 
+         cmd.extend(["--platform", config.platform.value])
+         cmd.extend(["--lt", config.login_type.value])
