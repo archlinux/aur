@@ -3,7 +3,7 @@
 # Maintainer: Patrick Münch <patrick@mondoo.com>
 #
 pkgname=mql
-originalVersion="14.14.0"
+originalVersion="14.15.0"
 pkgver="${originalVersion/-/_}"
 pkgrel=1
 pkgdesc="Cloud-Native Query - Asset Inventory Framework"
@@ -15,7 +15,7 @@ arch=('x86_64')
 depends=()
 conflicts=('cnquery')
 replaces=('cnquery')
-sha256sums=('e15ea1656e183532623286567decdc6bceb29fbd730b765e79ae02ab53ccef6d'
+sha256sums=('fc0c6be05e814842d31e7156ee8dae0eb8cf6c835e3f7e6943afc0769fdd4738'
             )
 
 
