@@ -3,7 +3,7 @@
 _pkgname=nyxt
 pkgname="${_pkgname}-cef"
 pkgver=5.1.0
-pkgrel=2
+pkgrel=3
 pkgdesc="The hacker's web browser, built on Common Lisp and CEF (default renderer)"
 arch=('x86_64')
 url="https://nyxt-browser.com"
@@ -81,9 +81,16 @@ prepare() {
   # Fetch Lisp dependencies into the source tree
   ocicl -c never install
   
-  # PATCH: Force traditional, always-visible scrollbars by injecting the 
+  # PATCH 1: Force traditional, always-visible scrollbars by injecting the 
   # Chromium flag directly into cl-cef's argv builder.
   sed -i 's|extra))|extra (list "--disable-features=OverlayScrollbar")))|' ocicl/cl-cef-*/source/lisp/core.lisp
+
+  # PATCH 2: Force cl-cef to use the installed system paths (/usr/lib/nyxt/)
+  # instead of the temporary build directory for the helper and resources.
+  # This prevents the build directory path leak and ensures cl-cef-helper 
+  # and locales are found correctly at runtime.
+  sed -i 's|(asdf:system-relative-pathname :cl-cef "build/")|#P"/usr/lib/nyxt/"|g' ocicl/cl-cef-*/source/lisp/core.lisp
+  sed -i 's|(asdf:system-relative-pathname :cl-cef "build/cl-cef-helper")|#P"/usr/lib/nyxt/cl-cef-helper"|g' ocicl/cl-cef-*/source/lisp/core.lisp
 
   # Extract CEF into the source tree so CMake can find it
   tar -xjf "${srcdir}/cef_binary.tar.bz2"
