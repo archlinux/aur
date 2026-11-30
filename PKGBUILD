@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=cadcraft
-pkgver=0.20.1
+pkgver=0.21.0
 pkgrel=1
 url="https://getartcraft.com/apps/$pkgname"
 _url="https://github.com/storytold/$pkgname"
@@ -14,7 +14,7 @@ depends=(glibc # libc.so libm.so
 makedepends=(cargo)
 _archive="$pkgname-$pkgver"
 source=("$_url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('9956ef16e0670339db148d60975ebab2c10b394ee566ead11b29fd614e788144')
+sha256sums=('e498ea16f8ff5dafe5cd34535aa4e0f36480b0ef909cd4535e21a2c08c8959b2')
 
 _srcenv() {
 	cd "$_archive"
