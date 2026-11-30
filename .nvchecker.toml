@@ -1,0 +1,5 @@
+[brimp-bin]
+source = "github"
+github = "lexiforest/brimp"
+use_latest_release = true
+prefix = "v"
