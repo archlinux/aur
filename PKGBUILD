@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=safebucket-bin
-pkgver=0.8.1
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="Self-hosted file sharing service"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/safebuc
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/safebucket-linux-amd64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/safebucket-linux-arm64")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('95a8c3f64e32104c58e5205880f1e2a59b2444b2217b6af19afca84432ac2609')
-sha256sums_aarch64=('ac3ac172ca49798149cc04e1548c74fef84a2865e125d82802ece98ebec62f5f')
+sha256sums_x86_64=('bbbddab3da8262a850c8c60a7efa6e468e00d570f5b9e7355fe71e39bd9ffc09')
+sha256sums_aarch64=('5f524862a69c3413623824a4bbbe127ac0516fd73728c74485484af70132d25a')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/safebucket"
