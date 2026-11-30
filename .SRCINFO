@@ -1,0 +1,15 @@
+pkgbase = vitess
+	pkgdesc = Database clustering system for horizontal scaling of MySQL
+	pkgver = 24.0.5
+	pkgrel = 1
+	url = https://github.com/vitessio/vitess
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = go
+	depends = glibc
+	depends = bash
+	optdepends = etcd: topology server of the bundled examples
+	source = vitess-24.0.5.tar.gz::https://github.com/vitessio/vitess/archive/refs/tags/v24.0.5.tar.gz
+	sha256sums = 1979489971e3422437ead3906e9c25af553f5c211d5e53b2a34ae89299b9612d
+
+pkgname = vitess
