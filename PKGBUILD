@@ -2,7 +2,7 @@
 
 pkgname=evcc-bin
 pkgver=0.320.0
-pkgrel=1
+pkgrel=2
 pkgdesc="evcc is an extensible EV Charge Controller and home energy management system"
 arch=(x86_64 armv7h aarch64)
 url="https://evcc.io/"
@@ -19,7 +19,7 @@ sha256sums_aarch64=('3b1c75e75704c1471bb5f7ae51192885caf58991ed4e4c85adb0053268b
 
 package() {
   cd "$srcdir"
-  bsdtar -xf ${srcdir}/data.tar.gz -C ${pkgdir}/
+  bsdtar -xf ${srcdir}/data.tar.xz -C ${pkgdir}/
   mv ${pkgdir}/lib ${pkgdir}/usr/
   install -D -m644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 
