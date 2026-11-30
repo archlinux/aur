@@ -1,19 +1,50 @@
-# xpad-beitong-dkms 1.4-1
+# xpad-beitong-dkms
 
-Source-only DKMS packaging of the existing Beitong GIP initialization workaround. Original patch: Zixing Liu; GCC/source acquisition bug reports: ilevnn (upstream PRs #3/#4). The independent successor fixes those paths without executing the contributor recipes. See SOURCES.md for immutable sources, signatures, checksums and attribution.
+[简体中文](README_zh_CN.md)
 
-Supported exact x86_64 target releases:
+`xpad-beitong-dkms` packages Zixing Liu's Beitong KP-series GIP initialization patch for Arch Linux and CachyOS. **1.4-2 is published on the [AUR](https://aur.archlinux.org/packages/xpad-beitong-dkms).** The AUR page points to this GitHub project for source and issues. To build the released package, clone `https://aur.archlinux.org/xpad-beitong-dkms.git` and run `makepkg` with the dependencies below.
 
-- Official Arch linux: 7.3.4-arch1-2
-- Official Arch linux-zen: 7.3.4-zen2-2-zen
-- CachyOS: 7.3.4-1-cachyos, 6.18.60-2-cachyos-lts
-- Previously validated CachyOS: 7.3.3-1-cachyos (not freshly rebuilt after its headers were removed)
+## Release scope and sources
 
-Kernel headers and their matching compiler are required. Target .config selects GCC or Clang; explicit overrides remain available. Unknown releases are deliberately refused rather than compiled from an older/mismatched snapshot. Do not upgrade expecting the Beitong workaround on an unlisted kernel; ask for review/testing of that exact release first. A stock fallback is not equivalent to the workaround.
+The package pins three stock `xpad.c` snapshots from Linux 7.3.3, 7.3.4 and 6.18.60. `makepkg` verifies SHA-256 checksums and applies the corresponding Beitong patch with zero fuzz. The stock `xpad.c` for `7.3.6-3-cachyos` matches the 7.3.4 snapshot byte for byte. DKMS selects the prepatched source by exact kernel release. See the [source record](SOURCES.md) and the [7.3.6 comparison](VALIDATION-7.3.6.md).
 
-The package contains only source/configuration/provenance under /usr/src. There is no prebuilt .ko or .INSTALL. Standard Arch DKMS hooks own the package lifecycle; signing follows DKMS framework policy. No script explicitly reloads a live module. Review transaction logs and DKMS state; a pacman exit code alone does not prove every hook succeeded.
+## Build and lifecycle
 
-Official linux/linux-zen inputs and source tags were verified with the existing Arch keyring. Controlled-root actual install, upgrade, legacy 1.0-1 migration and removal passed on the four currently available targets; stock files restored exactly. This is not a live kernel-load test, production Secure Boot/signature acceptance test or full physical-controller test. KP70C1 support remains unverified; no new device ID/quirk was guessed.
+On Arch/CachyOS, install DKMS, `patch` and headers matching each intended target kernel. Clang-built targets also need Clang, LLVM and LLD; GCC-built targets need the matching GCC/binutils toolchain. Kernel configuration determines which kernel features are compiled into the driver.
 
-Upstream project: https://github.com/675076143/xpad-beitong-dkms
-Candidate implementation: af6f96e33fa18700a695a5a4e98d7a26ea373ed6
+Build the package with `makepkg`. It contains only seven files under `/usr/src/xpad-beitong-1.4/`: three prepatched snapshots in `sources/`, `Kbuild`, `Makefile`, `dkms.conf` and the pinned source/attribution record `SOURCES.md`. There is no host-specific `.ko`, custom `.install` hook or modprobe configuration.
+
+Arch's DKMS pacman hooks handle registration, rebuild, installation and removal during package transactions. Review `dkms status` for each kernel you plan to boot. On a running kernel, `modinfo -F srcversion xpad` identifies the selected on-disk module and `/sys/module/xpad/srcversion` identifies the loaded module when present.
+
+The Makefile wrapper reads the **target** `KDIR/.config`: `CONFIG_CC_IS_CLANG=y` selects `LLVM=1`, and `CONFIG_CC_IS_GCC=y` selects GCC. Unknown configuration fails explicitly. `KVER` must be an allowed release and match the target header release. A separate `Kbuild` prevents DKMS's `KERNELRELEASE` argument from bypassing the wrapper. `KVER` defaults to the running kernel only for direct manual builds; DKMS supplies its own target header directory and release.
+
+Explicit `LLVM=...` and command-line `CC=...` overrides are passed through. `XPAD_LLVM=...` takes precedence even over LLVM arguments appended by DKMS (empty means GCC). Overrides do not establish compatibility with a mismatched kernel toolchain.
+
+## Validation
+
+1.4-2 selects the following exact x86_64 releases. DKMS skips unlisted releases, including `6.18.65-1-cachyos-lts` and `7.4.0-rc4-1-cachyos-rc`.
+
+| Target headers | Compiler selection | Validation |
+|---|---|---|
+| `7.3.6-3-cachyos` | Clang 23.1.5, LLD, ThinLTO | 1.4-2 isolated lifecycle, host upgrade from 1.0-2 and module load |
+| `7.3.4-1-cachyos` | Clang 23.1.5, LLD, ThinLTO | 1.4-1 isolated lifecycle (kernel built with Clang 23.1.4) |
+| `6.18.60-2-cachyos-lts` | GCC 16.2.1, binutils | 1.4-1 isolated lifecycle |
+| `7.3.4-arch1-2` | GCC 16.2.1, binutils | 1.4-1 isolated lifecycle with signed Arch inputs |
+| `7.3.4-zen2-2-zen` | GCC 16.2.1, binutils | 1.4-1 isolated lifecycle with signed Arch inputs |
+| `7.3.3-1-cachyos` | Clang 23.1.4, LLVM, ThinLTO | Historical 1.2 compile |
+
+The isolated lifecycle covers package installation, upgrade, removal and restoration of the stock module. For commands and results see the [1.4-2 validation](VALIDATION-7.3.6.md), the [1.4-1 transactions](https://github.com/675076143/xpad-beitong-dkms/blob/master/ARCH-RELEASE-VALIDATION.md) and the [1.2 build record](https://github.com/675076143/xpad-beitong-dkms/blob/master/VALIDATION.md).
+
+In a checkout of the [GitHub repository](https://github.com/675076143/xpad-beitong-dkms), run `python tests/test_package.py` for the offline packaging and compiler-selection checks.
+
+With matching headers installed, run `python tests/validate_local.py /path/to/new-evidence 7.3.6-3-cachyos` to build the package and its kernel module in a new evidence directory. Specify each kernel to test. Omitting kernel arguments requests every target in the table.
+
+## Device status
+
+On December 1, 2026, a KP40A on `7.3.6-3-cachyos` changed from idle receiver `20dd:5127` to active `20bc:5127`. The game interface bound to `xpad`, and the live `srcversion` matched the 1.4-2 disk module. The operator felt both the strong and weak main-motor effects. The gamepad advertised buttons, axes and rumble. Button, stick and trigger events, reconnect, warm reboot and cold boot still need verification. [Hardware observations in issue #7](https://github.com/675076143/xpad-beitong-dkms/issues/7#issuecomment-7285379987)
+
+The patch also lists `20bc` IDs `5125–5128`, `512f–5130`, `5133–5134`, `5145–5146`, `5149–514a`, `5150–5155`, `5158–5159`, `515b–5160` and `5169–516a`. The observation above covers `20bc:5127`.
+
+[Issue #2](https://github.com/675076143/xpad-beitong-dkms/issues/2) reports KP70C1 Mint as `20dd:518b` while idle and `20bc:518b` while active. The reporter supplied USB descriptors and found that manually adding the ID did not restore operation. KP70C1 support still needs evidence of the active driver binding, input events and device initialization on that model.
+
+The [KP70C1 test plan](https://github.com/675076143/xpad-beitong-dkms/blob/master/KP70C1-VALIDATION.md) and [protocol investigation](https://github.com/675076143/xpad-beitong-dkms/blob/master/docs/runtime-investigation.md) describe the evidence needed from that model. Thanks to ilevnn for the GCC, source-packaging and reboot reports in [PR #3](https://github.com/675076143/xpad-beitong-dkms/pull/3), [PR #4](https://github.com/675076143/xpad-beitong-dkms/pull/4) and [PR #5](https://github.com/675076143/xpad-beitong-dkms/pull/5), to MrDreadWolf for the KP70C1 captures in [issue #2](https://github.com/675076143/xpad-beitong-dkms/issues/2), and to EvernightFedora for the Fedora patch references in [issue #1](https://github.com/675076143/xpad-beitong-dkms/issues/1).
