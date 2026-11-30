@@ -1,7 +1,7 @@
 pkgbase = ttf-commissioner-hinted
 	pkgdesc = Commissioner, a low-contrast humanist sans with Flare/Volume/Weight axes and a separate italic, tuned with fonttune (optionally static / Nerd Fonts patched)
 	pkgver = 1.012
-	pkgrel = 6
+	pkgrel = 7
 	url = https://github.com/kosbarts/Commissioner
 	arch = any
 	license = OFL-1.1
