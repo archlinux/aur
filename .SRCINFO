@@ -1,6 +1,6 @@
 pkgbase = docking-bin
 	pkgdesc = A lightweight, feature-rich dock for Linux written in Python with GTK 3 and Cairo
-	pkgver = 2.35.0
+	pkgver = 2.36.0
 	pkgrel = 1
 	url = https://github.com/edumucelli/docking
 	arch = x86_64
@@ -18,9 +18,9 @@ pkgbase = docking-bin
 	depends = adwaita-icon-theme
 	provides = docking
 	conflicts = docking
-	source_x86_64 = docking-2.35.0-x86_64.pkg.tar.zst::https://github.com/edumucelli/docking/releases/download/v2.35.0/docking-2.35.0-linux-x86_64.pkg.tar.zst
-	sha256sums_x86_64 = eb234b42cff3b07ce1a12858c339aa799bd3567079508bf7f9c142a75aff482a
-	source_aarch64 = docking-2.35.0-aarch64.pkg.tar.xz::https://github.com/edumucelli/docking/releases/download/v2.35.0/docking-2.35.0-linux-aarch64.pkg.tar.xz
-	sha256sums_aarch64 = 272bc04fa226372e82841a842cf58334d8c409b01cbef06464e0d693f983def5
+	source_x86_64 = docking-2.36.0-x86_64.pkg.tar.zst::https://github.com/edumucelli/docking/releases/download/v2.36.0/docking-2.36.0-linux-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = 21c5104ecc7bf809b6d976a0f9e993e0fcce7c690c0921492ffb430e1fe4ae51
+	source_aarch64 = docking-2.36.0-aarch64.pkg.tar.xz::https://github.com/edumucelli/docking/releases/download/v2.36.0/docking-2.36.0-linux-aarch64.pkg.tar.xz
+	sha256sums_aarch64 = bc7353960fd2503d858043fafbde23a36caaf92be6e9a0fe40e5686d3997eeba
 
 pkgname = docking-bin
