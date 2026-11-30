@@ -1,6 +1,6 @@
 # Maintainer: HITCJK <1641796967@qq.com>
 pkgname=psd2live-bin
-pkgver=3.8.3
+pkgver=3.8.5
 pkgrel=1
 pkgdesc='Turn layered PSD files into editable Live2D models (prebuilt binary release)'
 arch=('x86_64' 'aarch64')
@@ -55,11 +55,11 @@ sha256sums=(
 )
 
 source_x86_64=("https://github.com/tsunehimatoi/psd2live/releases/download/v$pkgver/PSD2Live-$pkgver-linux-x64.tar.gz")
-sha256sums_x86_64=('2abe566de809122ee1efc0e11d6d1dd4938103724488522b5c979f030c5484a7')
+sha256sums_x86_64=('cf981b34aa91ab5df99b55495d8af96f700f51c649c9530adea96a4c4d050ec7')
 
 # arm64 uses Live2D's experimental Cubism Core (see upstream statement above).
 source_aarch64=("https://github.com/tsunehimatoi/psd2live/releases/download/v$pkgver/PSD2Live-$pkgver-linux-arm64.tar.gz")
-sha256sums_aarch64=('449e4c8391579ec3fa13838f2e90801b9310f248cf4d507517641f400214b95b')
+sha256sums_aarch64=('582c312144c88c1a9573eb19618e97a25ac6cfea24a6a7269dbbf8ec9e1457c8')
 
 package() {
   # The tarball is a self-contained jpackage app image with its own JRE.
