@@ -1,6 +1,6 @@
 pkgbase = mime-bin
 	pkgdesc = Running Windows programs on Linux by reimplementing Windows.
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://code.vexcited.com/mime/mime
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = mime-bin
 	conflicts = mime
 	options = !debug
 	options = !strip
-	source = mime-0.1.0-x86_64-linux.tar.gz::https://github.com/vexcited/mime/releases/download/0.1.0/mime-x86_64-linux.tar.gz
-	sha256sums = 384a604a4b05a878ad213030557bec64e7414ff22f2ca4d7500b2929a7de8ae4
+	source = mime-0.1.1-x86_64-linux.tar.gz::https://github.com/vexcited/mime/releases/download/0.1.1/mime-x86_64-linux.tar.gz
+	sha256sums = 598746f579d805d8f37de6350caac43ef771e4a0ad10bb53b6e03c85155c7f35
 
 pkgname = mime-bin
