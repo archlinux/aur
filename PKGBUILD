@@ -24,6 +24,7 @@ depends=(
   'libieee1284'
   'libserialport'
   'libsigc++'
+  'libtirpc'
   'libusb'
   'libzip'
   'nettle'
@@ -55,11 +56,13 @@ source=(
   "$_pkgsrc"::"git+https://github.com/sigrokproject/libsigrok.git"
   'libsigrok-swig-4.1.patch'
   'libsigrok-fix-ruby-binding-location.patch'
+  'libsigrok-swig-4.5-PR303.patch'
 )
 sha256sums=(
   'SKIP'
   '5a4d0660326d358d6f75c084309afc0fb5b76204ddf7f7b6c57f04c07d0165aa'
   'de6add6d1a6ee193999d0f3dd27b2bf263a6a7b0d66841c685eb7d748fd54432'
+  'a35ad200e115b3ec9ca815554c221806af3a8301b84662a421e570e5d49b2dcc'
 )
 
 prepare() {
@@ -73,11 +76,6 @@ prepare() {
       patch -d "$_pkgsrc" -Np1 -F100 -i "${srcdir:?}/$src"
     fi
   done
-
-  cd "$_pkgsrc"
-
-  # Python 3.14
-  sed -e 's&return nullptr;&return -1;&' -i "bindings/python/sigrok/core/classes.i"
 }
 
 pkgver() (
