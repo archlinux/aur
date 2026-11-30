@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=msime-bin
-pkgver=0.17.0
+pkgver=0.18.0
 pkgrel=1
 pkgdesc="MSIME (Metasequoia) Linux input method: IBus host, desktop tools and a Fcitx5 addon"
 arch=('x86_64' 'aarch64')
@@ -27,8 +27,8 @@ _upstream_deb="msime-linux_${pkgver}"
 
 source_x86_64=("${_upstream_deb}_amd64.deb::https://github.com/metasequoiaime/msime/releases/download/linux-v${pkgver}/${_upstream_deb}_amd64.deb")
 source_aarch64=("${_upstream_deb}_arm64.deb::https://github.com/metasequoiaime/msime/releases/download/linux-v${pkgver}/${_upstream_deb}_arm64.deb")
-sha256sums_x86_64=('144a90598fa900ab27ce8c28e20c439b6f4cfb613434ff27b845b3bcf81e5a02')
-sha256sums_aarch64=('0486ffc35428dc408c2482d3626fd77cc9fcfd90f51e9a3e0ad83fe84d135b52')
+sha256sums_x86_64=('ebc8621e086f3f4dcdbaaefaf6f3e4dc8e14f91d5ed0b904d4f71e0f1b1c01b9')
+sha256sums_aarch64=('3f8790a298038f9997e806db74a20749c506842c707dc9a2b5d3bca41f38412f')
 noextract=(
     "${_upstream_deb}_amd64.deb"
     "${_upstream_deb}_arm64.deb"

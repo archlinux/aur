@@ -1,6 +1,6 @@
 pkgbase = msime-bin
 	pkgdesc = MSIME (Metasequoia) Linux input method: IBus host, desktop tools and a Fcitx5 addon
-	pkgver = 0.17.0
+	pkgver = 0.18.0
 	pkgrel = 1
 	url = https://github.com/metasequoiaime/msime
 	arch = x86_64
@@ -32,13 +32,13 @@ pkgbase = msime-bin
 	optdepends = quickshell: bar status widget for Omarchy/Quickshell sessions
 	provides = msime-linux
 	conflicts = msime-linux
-	noextract = msime-linux_0.17.0_amd64.deb
-	noextract = msime-linux_0.17.0_arm64.deb
+	noextract = msime-linux_0.18.0_amd64.deb
+	noextract = msime-linux_0.18.0_arm64.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = msime-linux_0.17.0_amd64.deb::https://github.com/metasequoiaime/msime/releases/download/linux-v0.17.0/msime-linux_0.17.0_amd64.deb
-	sha256sums_x86_64 = 144a90598fa900ab27ce8c28e20c439b6f4cfb613434ff27b845b3bcf81e5a02
-	source_aarch64 = msime-linux_0.17.0_arm64.deb::https://github.com/metasequoiaime/msime/releases/download/linux-v0.17.0/msime-linux_0.17.0_arm64.deb
-	sha256sums_aarch64 = 0486ffc35428dc408c2482d3626fd77cc9fcfd90f51e9a3e0ad83fe84d135b52
+	source_x86_64 = msime-linux_0.18.0_amd64.deb::https://github.com/metasequoiaime/msime/releases/download/linux-v0.18.0/msime-linux_0.18.0_amd64.deb
+	sha256sums_x86_64 = ebc8621e086f3f4dcdbaaefaf6f3e4dc8e14f91d5ed0b904d4f71e0f1b1c01b9
+	source_aarch64 = msime-linux_0.18.0_arm64.deb::https://github.com/metasequoiaime/msime/releases/download/linux-v0.18.0/msime-linux_0.18.0_arm64.deb
+	sha256sums_aarch64 = 3f8790a298038f9997e806db74a20749c506842c707dc9a2b5d3bca41f38412f
 
 pkgname = msime-bin
