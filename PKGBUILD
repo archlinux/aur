@@ -1,7 +1,7 @@
 # Maintainer: Maik Broemme <mbroemme@libmpq.org>
 pkgname="libmpq"
 pkgdesc="A C library for reading and creating Blizzard MPQ archives"
-pkgver="0.8.1"
+pkgver="0.9.0"
 pkgrel="1"
 arch=("x86_64")
 url="https://libmpq.org/"
@@ -15,7 +15,7 @@ source=(
   "https://github.com/mbroemme/${pkgname}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz"
 )
 sha256sums=(
-  "19d6a9a6cee300c308b2fcbca98641f222a5bf9bc5dd4294b095e7b1962bbded"
+  "b68ace5131b82753f3518831dc7aa02b9a68b33d0e4350952ffeaba864354702"
 )
 
 prepare() {
