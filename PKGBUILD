@@ -21,9 +21,17 @@ pkgver() {
 package() {
     cd leds-valve-dkms
 
-    cp debian/dkms dkms.conf
+    _dkms_name="leds-valve"
+    _dkms_dir="${_dkms_name}-${pkgver}"
 
-    install -D dkms.conf            ${pkgdir}/usr/src/leds-valve-dkms-0.1/dkms.conf
-    install -D src/Makefile         ${pkgdir}/usr/src/leds-valve-dkms-0.1/Makefile
-    install -D src/leds-valve.c     ${pkgdir}/usr/src/leds-valve-dkms-0.1/leds-valve.c
+    # Install source files
+    install -D src/Makefile "${pkgdir}/usr/src/${_dkms_dir}/Makefile"
+    install -D src/leds-valve.c "${pkgdir}/usr/src/${_dkms_dir}/leds-valve.c"
+
+    # Create dkms.conf with proper PACKAGE_NAME and PACKAGE_VERSION
+    install -Dm644 src/dkms.conf "${pkgdir}/usr/src/${_dkms_dir}/dkms.conf"
+    sed -i "s/PACKAGE_NAME=\"leds-valve\"/PACKAGE_NAME=\"${_dkms_name}\"/" \
+        "${pkgdir}/usr/src/${_dkms_dir}/dkms.conf"
+    sed -i "s/PACKAGE_VERSION=\"1.0\"/PACKAGE_VERSION=\"${pkgver}\"/" \
+        "${pkgdir}/usr/src/${_dkms_dir}/dkms.conf"
 }
