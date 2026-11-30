@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=scBubbletree
-_pkgver=1.14.0
+_pkgver=1.16.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -31,8 +31,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('4f1f5351a19a923ab9b5ba5e3ee73ed0')
-b2sums=('884488b850d45d0af66459a06e4c60d587b93be49acb06673ea5fa93288c72090591ce43108a9eafd72d22bcd99df234aaf32c84260efdf68680ea4c8d0642e7')
+md5sums=('dd22f753e6d8405fe6eb495fcb8fa10d')
+b2sums=('6e57b2e36024e83e7ccf9a09bf7c6ec67c74eda07188997492dae0cab43a0278158259ef912705c08fe8134db8ee94635f2651831a3950a4ef393e55774ab351')
 
 build() {
   mkdir build
