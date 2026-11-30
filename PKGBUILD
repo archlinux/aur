@@ -41,9 +41,7 @@ depends=(
 options=(!strip !debug)
 _year=${pkgver%%.*}
 _app="ARES Commander $_year"
-# Note: you need to buy ARES Commander at $url and place the tbz2 file
-# in the current or $SRCDEST directory.
-source=("local://ARES_Commander_${_year}_SP4-$pkgver-64.tbz2")
+source=("https://files.graebert.com/ares/$pkgver/ARES_Commander_${_year}_SP4-$pkgver-64.tbz2")
 sha256sums=('621a5ec5d4dfbfddf2d887bcd7fbe7c9f3f096bdf077af9adff6f1cb9efd8669')
 
 package() {
