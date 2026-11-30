@@ -4,7 +4,7 @@
 # published copy (version and checksum filled in, plus .SRCINFO) into its `aur` artifact.
 
 pkgname=uqbit
-pkgver=0.6.1
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="uQ's torrent app: a Qt Quick front-end for qBittorrent-nox that follows the uQ theme"
 arch=('x86_64' 'aarch64')
@@ -15,11 +15,15 @@ depends=('qbittorrent-nox' 'qt6-base' 'qt6-declarative' 'qt6-svg' 'glibc' 'gcc-l
          'hicolor-icon-theme')
 makedepends=('cmake' 'ninja' 'qt6-tools')
 optdepends=('qt6-wayland: run natively on Wayland'
+            'oysterav: scan finished downloads for viruses'
+            'clamav: scan finished downloads when oysterAV is not installed'
             'python: search through search plugins'
             'networkmanager: find the VPN for the kill switch (else by interface name)'
             'uq: Torrents page in uQ Settings, bar icon and quick settings tile')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('f64d8d0e32d50145dfd2ffe0420eedffa673cfeda431f6fb7298b4ccedde8919')
+sha256sums=('283a81887ec399ac8ddd6db0903dc61846484f441bb9ec49c0a88e568485d14f')
+
+conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
 build() {
   cmake -S "$pkgname-$pkgver" -B build -G Ninja \
