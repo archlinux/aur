@@ -1,6 +1,6 @@
 pkgbase = python-bonsai
 	pkgdesc = Python 3 module for accessing LDAP directory servers.
-	pkgver = 1.5.5
+	pkgver = 1.6.0
 	pkgrel = 1
 	url = https://github.com/noirello/bonsai
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = python-bonsai
 	optdepends = python-gevent: enable bonsai.gevent
 	optdepends = python-tornado: enable bonsai.tornado
 	optdepends = python-trio: enable bonsai.trio
-	source = bonsai-1.5.5.tar.gz::https://github.com/noirello/bonsai/archive/refs/tags/v1.5.5.tar.gz
-	sha256sums = 013f03f83a82107e8fb3df276ae941ab3111388a5b77d99d38b1e36f03ad17e6
+	source = bonsai-1.6.0.tar.gz::https://github.com/noirello/bonsai/archive/refs/tags/v1.6.0.tar.gz
+	sha256sums = 2d84b2adc8f05364931634bb32c2cf824f890a8aa95147dc6b0eaa5dd5f53924
 
 pkgname = python-bonsai

@@ -3,7 +3,7 @@
 
 _pkgname=bonsai
 pkgname="python-$_pkgname"
-pkgver=1.5.5
+pkgver=1.6.0
 pkgrel=1
 pkgdesc="Python 3 module for accessing LDAP directory servers."
 arch=('x86_64' 'i686' 'armv7h' 'aarch64')
@@ -16,7 +16,7 @@ optdepends=('python-gevent: enable bonsai.gevent'
             'python-tornado: enable bonsai.tornado'
             'python-trio: enable bonsai.trio')
 source=("${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('013f03f83a82107e8fb3df276ae941ab3111388a5b77d99d38b1e36f03ad17e6')
+sha256sums=('2d84b2adc8f05364931634bb32c2cf824f890a8aa95147dc6b0eaa5dd5f53924')
 
 build() {
     cd "${_pkgname}-${pkgver}"
