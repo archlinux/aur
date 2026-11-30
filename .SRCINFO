@@ -1,6 +1,6 @@
 pkgbase = h2o-git
 	pkgdesc = Optimized HTTP server with support for HTTP/1.x and HTTP/2
-	pkgver = 2.2.0.r9236.gd19f742
+	pkgver = 2.2.0.r9269.gd3e43fc
 	pkgrel = 1
 	url = https://github.com/h2o/h2o
 	arch = i686
@@ -33,10 +33,10 @@ pkgbase = h2o-git
 	conflicts = libh2o
 	options = lto
 	backup = etc/h2o.conf
-	source = git+https://github.com/h2o/h2o.git#commit=d19f742b00a4bb71207524f2eed99464854d24cd
+	source = git+https://github.com/h2o/h2o.git#commit=d3e43fcf00c3e6b17826b95d2d362d646185918a
 	source = https://github.com/h2o/h2o/pull/3553.patch
 	source = h2o.service
-	sha256sums = a0419d11b3cca8dc2a37dec94eef35d04c67237cb52944cd677955ecc3aaae2a
+	sha256sums = 4eb760f4024ad85d4f607746135872bebf97fa82f06c629f672077c5c43b0f76
 	sha256sums = 930bed0a8b6d75973e21cacb4cfda6bcacf08bc6d1b504b5cc36f56f9d6bfaf8
 	sha256sums = 7fccdeb1a89134b48674764dc243f8967eb1234679e401af93e210fbf0934b62
 
