@@ -1,6 +1,6 @@
 # Maintainer: zsh-ncursed <zsh.ncursed@gmail.com>
 pkgname=somafm_tui
-pkgver=0.9.0
+pkgver=0.9.1
 pkgrel=1
 pkgdesc="Terminal user interface for SomaFM internet radio"
 arch=('any')
@@ -53,6 +53,7 @@ package() {
     install -dm755 "$pkgdir/usr/bin"
     install -dm755 "$pkgdir/usr/lib/somafm_tui/somafm_tui"
     install -dm755 "$pkgdir/usr/lib/somafm_tui/somafm_tui/core"
+    install -dm755 "$pkgdir/usr/lib/somafm_tui/somafm_tui-${pkgver}.dist-info"
     install -dm755 "$pkgdir/usr/share/licenses/$pkgname"
     install -dm755 "$pkgdir/usr/share/doc/$pkgname"
     install -dm755 "$pkgdir/usr/share/bash-completion/completions"
@@ -75,6 +76,16 @@ package() {
     install -Dm644 "$srcdir/$pkgname/somafm_tui/cli.py" "$pkgdir/usr/lib/somafm_tui/somafm_tui/cli.py"
     install -Dm644 "$srcdir/$pkgname/somafm_tui/bitrate_utils.py" "$pkgdir/usr/lib/somafm_tui/somafm_tui/bitrate_utils.py"
     install -Dm644 "$srcdir/$pkgname/somafm_tui/constants.py" "$pkgdir/usr/lib/somafm_tui/somafm_tui/constants.py"
+
+    # Install minimal package metadata. The application reads its version with
+    # importlib.metadata; without a .dist-info directory an AUR install falls
+    # back to "0.0.0-dev" instead of the packaged version.
+    cat > "$pkgdir/usr/lib/somafm_tui/somafm_tui-${pkgver}.dist-info/METADATA" <<EOF
+Metadata-Version: 2.1
+Name: somafm-tui
+Version: ${pkgver}
+Summary: Terminal user interface for SomaFM internet radio
+EOF
 
     # Install core module files
     install -Dm644 "$srcdir/$pkgname/somafm_tui/core/__init__.py" "$pkgdir/usr/lib/somafm_tui/somafm_tui/core/__init__.py"
