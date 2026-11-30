@@ -1,6 +1,6 @@
 pkgbase = regina-app-bin
 	pkgdesc = Regina desktop terminal and coding-agent workspace (herdr-app, prebuilt binary)
-	pkgver = 0.1.26
+	pkgver = 0.1.27
 	pkgrel = 1
 	url = https://github.com/patcito/regina
 	arch = x86_64
@@ -14,15 +14,15 @@ pkgbase = regina-app-bin
 	depends = fontconfig
 	depends = freetype2
 	depends = hicolor-icon-theme
-	optdepends = regina-core: local persistent terminal daemon (herdr-core / hc)
+	optdepends = regina-core: local persistent terminal daemon (herdr-core / rgn)
 	provides = regina-app
 	provides = herdr-app
 	conflicts = regina-app
 	conflicts = herdr-app
-	noextract = regina-app-0.1.26-1-x86_64.pkg.tar.zst
+	noextract = regina-app-0.1.27-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = https://github.com/patcito/regina/releases/download/v0.1.26/regina-app-0.1.26-1-x86_64.pkg.tar.zst
-	sha256sums = 1d53a6d5dc800b425144270a1b5575f2882f35b583e2e6b9e1b63c4e72bbca26
+	source = https://github.com/patcito/regina/releases/download/v0.1.27/regina-app-0.1.27-1-x86_64.pkg.tar.zst
+	sha256sums = 8e7662debd3f3383a7aacbccf6fb42e8e5e1e1a023c08d05bfa3108c8004636a
 
 pkgname = regina-app-bin
