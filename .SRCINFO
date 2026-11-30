@@ -1,6 +1,6 @@
 pkgbase = hypruse
 	pkgdesc = Computer use for Hyprland: semantic desktop state over IPC plus vision and native Wayland input, in one MCP server
-	pkgver = 0.16.0
+	pkgver = 0.16.1
 	pkgrel = 1
 	url = https://github.com/IlyasKhallouki/hypruse
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = hypruse
 	depends = wtype
 	optdepends = wl-clipboard: opt-in clipboard tool (HYPRUSE_CLIPBOARD=1)
 	optdepends = imagemagick: numbered Set-of-Marks captures (marks tool)
-	source = hypruse-0.16.0.tar.gz::https://github.com/IlyasKhallouki/hypruse/archive/refs/tags/v0.16.0.tar.gz
-	sha256sums = bbdb167aa741260d94a15ef1fb25f28f0ba95571b4dd01b32c58f3187c2aec5b
+	source = hypruse-0.16.1.tar.gz::https://github.com/IlyasKhallouki/hypruse/archive/refs/tags/v0.16.1.tar.gz
+	sha256sums = 4d2680c9bfd09633ff1b32d8854ae2cef7c1b8e732a9b51be9bb35bbaf9346f8
 
 pkgname = hypruse
