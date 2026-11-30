@@ -1,6 +1,6 @@
 # Maintainer: Benigno B. Junior <benignobjunior@gmail.com>
 pkgname=skillshare-bin
-pkgver=0.34.2
+pkgver=0.35.0
 pkgrel=1
 pkgdesc='Sync skills across all AI CLI tools with one command'
 arch=('x86_64' 'aarch64')
@@ -10,8 +10,8 @@ provides=('skillshare')
 conflicts=('skillshare')
 source_x86_64=("${url}/releases/download/v${pkgver}/skillshare_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${url}/releases/download/v${pkgver}/skillshare_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('370d8be83436c699675de3db850f326ed99f0d858cac8ccf3fe95500904f0582')
-sha256sums_aarch64=('2470f138b316a72e5b497d25de312d4fa4782ecfce45168d044a61e3998659ab')
+sha256sums_x86_64=('7bdbcf0e3adc2085539dface84b6eb4d2eafdf6292b6ccd3c49bab2df5e50bbd')
+sha256sums_aarch64=('57de5edc6b40b439c2d24899ea199524ff390ad721b0c369d945899591fb4218')
 
 package() {
     install -Dm755 skillshare "$pkgdir/usr/bin/skillshare"

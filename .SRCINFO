@@ -1,6 +1,6 @@
 pkgbase = skillshare-bin
 	pkgdesc = Sync skills across all AI CLI tools with one command
-	pkgver = 0.34.2
+	pkgver = 0.35.0
 	pkgrel = 1
 	url = https://github.com/runkids/skillshare
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = skillshare-bin
 	license = MIT
 	provides = skillshare
 	conflicts = skillshare
-	source_x86_64 = https://github.com/runkids/skillshare/releases/download/v0.34.2/skillshare_0.34.2_linux_amd64.tar.gz
-	sha256sums_x86_64 = 370d8be83436c699675de3db850f326ed99f0d858cac8ccf3fe95500904f0582
-	source_aarch64 = https://github.com/runkids/skillshare/releases/download/v0.34.2/skillshare_0.34.2_linux_arm64.tar.gz
-	sha256sums_aarch64 = 2470f138b316a72e5b497d25de312d4fa4782ecfce45168d044a61e3998659ab
+	source_x86_64 = https://github.com/runkids/skillshare/releases/download/v0.35.0/skillshare_0.35.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 7bdbcf0e3adc2085539dface84b6eb4d2eafdf6292b6ccd3c49bab2df5e50bbd
+	source_aarch64 = https://github.com/runkids/skillshare/releases/download/v0.35.0/skillshare_0.35.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 57de5edc6b40b439c2d24899ea199524ff390ad721b0c369d945899591fb4218
 
 pkgname = skillshare-bin
