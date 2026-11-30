@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Discord Phoenix (Sunbird)
+GenericName=Internet Messenger
+Comment=Discord Phoenix with the Sunbird plugin runtime
+Exec=discord-phoenix-sunbird %u
+Icon=com.discord.libdiscord
+StartupWMClass=com.discord.libdiscord
+Categories=Network;InstantMessaging;
+MimeType=x-scheme-handler/discord;
+StartupNotify=true
+Terminal=false

@@ -1,0 +1,20 @@
+pkgbase = discord-phoenix-sunbird-bin
+	pkgdesc = Sunbird plugin runtime and access-gate loader for Discord Phoenix (prebuilt, preloaded by a launcher)
+	pkgver = 2026.11.30.1711_a501a6b
+	pkgrel = 1
+	url = https://sunbird.tools/
+	arch = x86_64
+	license = EUPL-1.2
+	depends = discord-phoenix-bin
+	options = !strip
+	options = !debug
+	source = libphoenix-2026.11.30.1711_a501a6b.so::https://assets.sunbird.tools/plugins/libphoenix-linux-x86_64.so
+	source = discord-phoenix-sunbird.sh
+	source = discord-phoenix-sunbird.desktop
+	source = discord-phoenix-sunbird-gate-only.desktop
+	sha256sums = aa447c87256fb289210ba90ea1c088aedda08de23e3f2191fc4194df74d60c54
+	sha256sums = ee306304fa8b72b6890afa65e2713467257d6e50aa8691be20f67001b3a6e57c
+	sha256sums = 6c25d04f09615d31f8e12c159606a8cfd44a82fd0e630fe915d5a344e3982473
+	sha256sums = aded54903d4eefce0a7e09830cf7ac5039f3d765f5b10e98c073efa125f4f4c1
+
+pkgname = discord-phoenix-sunbird-bin
