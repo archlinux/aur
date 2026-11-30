@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=animalcules
-_pkgver=1.28.0
+_pkgver=1.30.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -43,6 +43,7 @@ depends=(
 optdepends=(
   r-biocstyle
   r-biomformat
+  r-curl
   r-devtools
   r-glmnet
   r-knitr
@@ -51,8 +52,8 @@ optdepends=(
   r-usethis
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('75ab6c20a2d4850b18ff85d995ed379d')
-b2sums=('b0336ca0cb13da1e843ef59649f37f55d061e0d5c9590a81dce691fb8122458c35b616ee2c213040e871ed95ff9167cc6b96a97a9569dffd44095576ecc360a7')
+md5sums=('0b29a6364cc907bf831b20b7fea31e96')
+b2sums=('a40521cfaec7cabe5bb544ea33c2279adde327b9e971e68e31b6eb5917e399ce5e4ad6739d0d095b632dd40a76db3ca1b05cc4f5ada9ff0668cb22fd6e87a380')
 
 build() {
   mkdir build
