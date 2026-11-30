@@ -1,6 +1,6 @@
 pkgbase = xfe
 	pkgdesc = X File Explorer (Xfe) is an MS-Explorer like file manager for X
-	pkgver = 2.1.13
+	pkgver = 2.2.0
 	pkgrel = 1
 	url = http://roland65.free.fr/xfe
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = xfe
 	depends = freetype2
 	depends = xcb-util
 	depends = libxft
-	source = https://downloads.sourceforge.net/sourceforge/xfe/xfe-2.1.13.tar.xz
-	sha256sums = 5278750f3ef7e35b07dfeba06b009cdcd21626009b131d5bc1479aa43505e6f2
+	source = https://downloads.sourceforge.net/sourceforge/xfe/xfe-2.2.0.tar.xz
+	sha256sums = 24ac8c9a7a25c5ee12f0fb9cb5f78280049bb9327c1c34153263eaca5a0beba6
 
 pkgname = xfe
