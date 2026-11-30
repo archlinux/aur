@@ -1,7 +1,7 @@
 # Maintainer: Marco Cadetg <cadetg@gmail.com>
 
 pkgname=rustnet-bin
-pkgver=1.7.0
+pkgver=1.8.0
 pkgrel=1
 pkgdesc="Real-time network monitoring TUI with process identification via eBPF and deep packet inspection"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ conflicts=('rustnet' 'rustnet-git')
 install=rustnet-bin.install
 source_x86_64=("rustnet-${pkgver}-x86_64.tar.gz::https://github.com/domcyrus/rustnet/releases/download/v${pkgver}/rustnet-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("rustnet-${pkgver}-aarch64.tar.gz::https://github.com/domcyrus/rustnet/releases/download/v${pkgver}/rustnet-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('1c97c175193b204def364252afe4edc6cf8ec47f802e103f739bfe89cdaf07b2')
-sha256sums_aarch64=('03ee1f24e30eeecb1a8ae0d8c9b83120618cf859556190abce8337c31b89c7c5')
+sha256sums_x86_64=('d9f68ebb33cc3b22cb4f3d5cf1fd1f346fdb0831d629e9a34aa6006c02013b78')
+sha256sums_aarch64=('c4f0e04f22e4446b2c8a4a7964434390be73baeae6184362550c3426d3df560a')
 
 package() {
     # Extract the archive
