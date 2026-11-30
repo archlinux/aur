@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=triproxy-bin
 _pkgname=TriProxy
-pkgver=0.2.10
+pkgver=0.2.11
 pkgrel=1
 pkgdesc="A modern multi-core proxy client: unified lifecycle management for Mihomo, sing-box and Xray."
 arch=('x86_64')
@@ -15,9 +15,12 @@ depends=(
 	'webkit2gtk-4.1'
 	'libayatana-indicator'
 	'libappindicator'
+	'mihomo'
+	'sing-box'
+	'xray'
 )
 source=("${pkgname%-bin}-${pkgver}.deb::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-x64-full.deb")
-sha256sums=('a738b0940ea26cba64f841db073614fa2ee93368712a69edd259312f7b69de02')
+sha256sums=('738360ff9783e8e803a011205b92d0eaed0543baff489b54a147d013d9f00bf4')
 _install_icons() {
 	local _src="${1:-${srcdir}}" _name="${pkgname%-bin}" _icon _ext _size _dest
 	while IFS= read -r -d '' _icon; do
@@ -35,6 +38,9 @@ prepare() {
 		s/Exec=${pkgname%-bin}-app/Exec=${pkgname%-bin}/g
 		s/Icon=${pkgname%-bin}-app/Icon=${pkgname%-bin}/g
 	" "${srcdir}/usr/share/applications/${_pkgname}.desktop"
+	for _files in mihomo sing-box xray; do
+		ln -sf "/usr/bin/${_files}" "${srcdir}/usr/lib/${_pkgname}/cores/${_files}"
+	done
 }
 package() {
 	install -Dm755 "${srcdir}/usr/bin/${pkgname%-bin}-app" "${pkgdir}/usr/bin/${pkgname%-bin}"
