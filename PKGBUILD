@@ -1,7 +1,7 @@
 # Maintainer: Adrià Arrufat A <swiftscythe@gmail.com>
 
 pkgname=geminicommit
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc='A CLI that writes your git commit messages for you with Google Gemini AI'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('GPL3')
 depends=('git')
 makedepends=('go')
 source=("https://github.com/tfkhdyt/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('0106cd5665ab5a0d8d62ad095163f1cc1d7f69604b745c387d8bc07aec9e7b60')
+sha256sums=('ccec3a7462dd23743267137ce159d6046210e79949612f96a9559b69f4f5b2d1')
 
 
 build() {
