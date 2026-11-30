@@ -1,7 +1,7 @@
 # Maintainer: oysstu <oysstu at gmail dot com>
 
 pkgname=gz-fuel-tools11
-pkgver=11.0.0
+pkgver=11.0.1
 pkgrel=1
 _pkgmaj=${pkgver%%.*}
 _pkgbase=${pkgname::-${#_pkgmaj}}
@@ -31,7 +31,7 @@ optdepends=(
   )
 provides=("${_pkgbase}=${_pkgmaj}")
 source=("https://github.com/gazebosim/${_pkgbase}/archive/${pkgname}_${pkgver}.tar.gz")
-sha256sums=('508ee5f0c8e9ab43effa6ce307736f146914bb22580cd154d7e09b67e4838c54')
+sha256sums=('ec5ce3f6eeea719ca742838a141c3babfdf00d860930212190c3d71f7f7d72f8')
 
 build() {
   cmake -B build -S "${_pkgbase}-${pkgname}_${pkgver}" \
