@@ -5,7 +5,7 @@
 # this file to the AUR with pkgrel=1 and fills in the checksums with updpkgsums.
 pkgname=quakedock-bin
 _pkgname=QuakeDock
-pkgver=1.3.0
+pkgver=1.3.1
 pkgrel=1
 pkgdesc="Desktop installer and launcher for Quake (vkQuake campaign, ezQuake + nQuake multiplayer)"
 arch=('x86_64')
@@ -25,7 +25,7 @@ options=('!strip' '!debug')
 source=("$_pkgname-$pkgver-linux-x64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-linux-x64.tar.gz"
         "quakedock-$pkgver.svg::https://raw.githubusercontent.com/Evilchuck666/$_pkgname/v$pkgver/assets/icons/vkQuake.svg"
         'quakedock.desktop')
-sha256sums=('7dd8b546130324f8b0018888fb560dd501ac5764a793c7365312ced4a6c2edf2'
+sha256sums=('a0ee91f2d9884d8ebb4a42e5bfb05e9b944e399f70980214667ec165b7926dd9'
             'a374ea0f8604905816fb7e219f60e53b0194c757c98150012d272e0bcf97c1be'
             '28226e09d2a45310941319c3208acbf0ab266cbb743b83fc5e4da7a265cebd44')
 
