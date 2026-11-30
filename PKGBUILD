@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=cheatengine-bin
 pkgver=7.7.3
-pkgrel=1
+pkgrel=2
 pkgdesc="Memory scanner/debugger for game hacking and reverse engineering"
 arch=('x86_64')
 url="https://cheatengine.org"
@@ -13,7 +13,7 @@ conflicts=('cheatengine')
 options=('!strip' '!debug')
 source=("CheatEngineLinux${pkgver//./}.zip::https://cheatengine.org/download/CheatEngineLinux${pkgver//./}.zip"
         "user-overlay.lua")
-sha256sums=('fadacb459d1b53d2a93d06b5f9ec24b16b7c69d514afa1431ac99e2bee734501'
+sha256sums=('227ddf416c4dab2aebacd58fdf6ab62a48530bbe6eaead7a396bdad61b31c71e'
             '7b0341d55bb5e16d473783eb7a5ab29552e3a91ab3f9a3f0aa9f79cebafe29c5')
 
 _instdir="usr/lib/cheatengine"
