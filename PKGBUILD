@@ -1,16 +1,16 @@
 # Maintainer: ibrokemypie <ibrokemypie@bastardi.net>
 pkgname=python-yummyanime
 _name=${pkgname#python-}
-pkgver=1.1.1
+pkgver=1.1.2
 pkgrel=1
 pkgdesc="YummyAnime library"
 arch=('any')
-url="https://github.com/IM1corp/YummyAPI"
+url="https://github.com/yummyanime/YummyAPI"
 license=('MIT')
 depends=('python' 'python-beautifulsoup4' 'python-aiohttp' 'python-json5')
 makedepends=('python-installer')
-source=("https://files.pythonhosted.org/packages/8b/78/82b214e5d844b5725663fa32c5f16f2ac16d6ed705a5d5947d8214f4f3f8/yummyanime-1.1.1-py3-none-any.whl")
-sha256sums=('49c0e9838bde727afe40a9ebf5b33c3d48b7ffff7773dbee531e6f9d4c86fe01')
+source=("https://files.pythonhosted.org/packages/3d/ba/639e5f33032f7602a2ff5a7ea809d9e3f6feeed0cace3aeae4293b6111db/yummyanime-1.1.2-py3-none-any.whl")
+sha256sums=('ab3e0bcd8f75b8c1b88a5bc12d32b0a9021d260701ed973978d64ab341d695c1')
 
 package() {
 	python -m installer --destdir="$pkgdir" "${_name}-${pkgver}-py3-none-any.whl"
