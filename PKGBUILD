@@ -11,7 +11,7 @@
 # into its `aur` artifact.
 
 pkgname=bindle
-pkgver=0.1.59
+pkgver=0.1.60
 pkgrel=1
 pkgdesc='Fresh-install setup wizard and system updater (bindleUP) for Arch Linux'
 arch=('x86_64')
@@ -26,7 +26,7 @@ optdepends=('snapper: a snapshot before each apply or update, and undo'
 # Rust does its own LTO; makepkg's C/C++ LTO flags break the cxx-qt objects.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('40088b75b576743bd844f8fba49d4626fd8d1d0fb0f14ac3b472e53aa3a69ffe')
+sha256sums=('5b8e354031dfb238525c605108c892ce2586754dfcf028501b7c266ba5475864')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
@@ -62,6 +62,19 @@ Exec=bindle open
 Icon=bindle
 Terminal=false
 Categories=System;
+DESKTOP
+  # bindleUP in the app menu: the update window, or bindleup in a terminal where it can't start.
+  install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/bindleup.desktop" <<'DESKTOP'
+[Desktop Entry]
+Type=Application
+Name=bindleUP
+GenericName=System update
+Comment=Update the whole system in one run
+Exec=bindleup --gui --detach
+Icon=bindle
+Terminal=false
+Categories=System;
+Keywords=update;upgrade;pacman;aur;flatpak;firmware;
 DESKTOP
   install -Dm644 -t "$pkgdir/usr/share/metainfo" packaging/io.github.asafelobotomy.bindle.metainfo.xml
   install -Dm644 branding/bindle.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/bindle.svg"
