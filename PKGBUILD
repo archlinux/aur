@@ -2,8 +2,8 @@
 
 pkgname=sing-box-cagedbird-bin
 _pkgname=sing-box
-_pkgver=1.15.0-alpha.13-cagedbird.20261125154022.9d135e899
-pkgver=1.15.0_alpha.13_cagedbird.20261125154022.9d135e899
+_pkgver=1.15.0-alpha.13-cagedbird.20261130143126.f83aa81b1
+pkgver=1.15.0_alpha.13_cagedbird.20261130143126.f83aa81b1
 epoch=1
 pkgrel=1
 pkgdesc='The universal proxy platform with native Clash subscription support (cagedbird binary build)'
@@ -30,8 +30,8 @@ sha256sums=('4da8152e6cc1b50b1eaa4ff5606510aeb6d3f6a6a5c91614d4b2c0ea9a2b1bde'
             '0cb351b7dfb6cbebaf9f7d615758d242a35e3862b4419ef97107188420504fd6'
             '2bff7f164d93f912d14b60901bd3505d0c38027319790e418b6fd25b6fda28e9'
             'ba33c0c5bfdc5cd68b44c576cd97b33f0bfa0198e66ff8f34f21e706e97fda9e')
-sha256sums_x86_64=('1e48d3b39824e828024edcb67c418bf031e646fc10cce7b723b20c4b030601bd')
-sha256sums_aarch64=('cacb911ed3ea14fa1bcf662ed9d1dcea2ce48d86d45c79b61b23e9d62511179e')
+sha256sums_x86_64=('9751c6df765da9cf657a3e4e3b9613cdc931ec8173a87b1ea7d99f1a7c6ddf3f')
+sha256sums_aarch64=('9fad92f966caa692fd8053f664817ccf6d7254970de74f3cc58f4f9107995c07')
 
 package() {
     install -Dm644 "config.json-${_pkgver}" "${pkgdir}/etc/sing-box/config.json"
