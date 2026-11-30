@@ -1,0 +1,23 @@
+pkgbase = autumn
+	pkgdesc = A WIP 3D Land stage editor.
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Jenrikku/Autumn
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	makedepends = dotnet-sdk-10.0
+	makedepends = git
+	depends = dotnet-runtime>=10.0
+	depends = hicolor-icon-theme
+	depends = glfw
+	options = !strip
+	options = !debug
+	source = git+https://github.com/Jenrikku/Autumn.git#tag=v0.1.0
+	source = autumn.desktop
+	source = autumn.svg
+	sha256sums = SKIP
+	sha256sums = b4aab3c4c51b1b4940ca8dcdc7eadca0a85be47f538a6b0bf1edf4486808bf25
+	sha256sums = 20e9908698469cdd00e397fe4b0858f854f6611589b5f935f6dc208b59530e98
+
+pkgname = autumn
