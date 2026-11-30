@@ -29,7 +29,7 @@ pkgbase = oplus-connect-private-bin
 	provides = oplus-connect=1.0.0.r31.g4a8b48c
 	conflicts = oplus-connect
 	conflicts = oplus-connect-git
-	source = oplus-connect-private-bin-1.0.0.r31.g4a8b48c.pkg.tar.zst::https://cdn.gh-proxy.org/https://github.com/Become-ILLUSORY/aur-auto-update/releases/download/oplus-connect-latest/oplus-connect-1.0.0.r31.g4a8b48c-1-x86_64.pkg.tar.zst
+	source = oplus-connect-private-bin-1.0.0.r31.g4a8b48c.pkg.tar.zst::https://ghfast.top/https://github.com/Become-ILLUSORY/aur-auto-update/releases/download/oplus-connect-latest/oplus-connect-1.0.0.r31.g4a8b48c-1-x86_64.pkg.tar.zst
 	sha256sums = b3f0999f3ec07d653d510c0ec95e1b2a72e76732723f9b4280db28c2c099fb6d
 
 pkgname = oplus-connect-private-bin
