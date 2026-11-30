@@ -2,9 +2,9 @@
 # Maintainer: Elias Elwyn <a@jthvai.net>
 
 pkgname=helm-ls
-pkgver=0.5.4
+pkgver=0.5.5
 pkgrel=1
-_commit=ffae6053017dda12227fea9a7a4624934dae27f9
+_commit=4525406b9e09d66390ff326351fd64b09654c09d
 pkgdesc='Language server for Helm'
 license=(MIT)
 
