@@ -1,0 +1,8 @@
+post_install() {
+    cat <<'NOTE'
+==> Avernella is an unofficial LINE client, not affiliated with LY
+    Corporation. It comes with ABSOLUTELY NO WARRANTY (GPL-3.0-or-later).
+    LINE may restrict accounts that use unofficial clients; for an account
+    you cannot afford to lose, use an official LINE app.
+NOTE
+}
