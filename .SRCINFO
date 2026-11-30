@@ -1,7 +1,7 @@
 pkgbase = ttf-zen-maru-gothic-hinted
 	pkgdesc = Zen Maru Gothic (Google Fonts), a rounded Japanese gothic with Latin/Greek/Cyrillic, tuned with fonttune (optionally Nerd Fonts patched)
 	pkgver = 1.002
-	pkgrel = 3
+	pkgrel = 4
 	url = https://fonts.google.com/specimen/Zen+Maru+Gothic
 	arch = any
 	license = OFL-1.1
