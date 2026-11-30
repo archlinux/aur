@@ -1,6 +1,6 @@
 pkgbase = gz-msgs12
 	pkgdesc = Messages for Gazebo robot simulation.
-	pkgver = 12.0.2
+	pkgver = 12.1.0
 	pkgrel = 1
 	url = https://github.com/gazebosim/gz-msgs
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = gz-msgs12
 	depends = python
 	depends = tinyxml2
 	provides = gz-msgs=12
-	source = https://github.com/gazebosim/gz-msgs/archive/gz-msgs12_12.0.2.tar.gz
-	sha256sums = 886e32cc3fe57237e56a0026e1468bd26b728a58c1b867f78ba3f153483e70dc
+	source = https://github.com/gazebosim/gz-msgs/archive/gz-msgs12_12.1.0.tar.gz
+	sha256sums = 55846a595cd887cb4be8f33a93ae0a22d694a586a4601136854b5d9cd6a9bd4e
 
 pkgname = gz-msgs12

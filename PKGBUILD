@@ -1,7 +1,7 @@
 # Maintainer: oysstu <oysstu at gmail dot com>
 
 pkgname=gz-msgs12
-pkgver=12.0.2
+pkgver=12.1.0
 pkgrel=1
 _pkgmaj=${pkgver%%.*}
 _pkgbase=${pkgname::-${#_pkgmaj}}
@@ -25,7 +25,7 @@ makedepends=(
   )
 provides=("${_pkgbase}=${_pkgmaj}")
 source=("https://github.com/gazebosim/${_pkgbase}/archive/${pkgname}_${pkgver}.tar.gz")
-sha256sums=('886e32cc3fe57237e56a0026e1468bd26b728a58c1b867f78ba3f153483e70dc')
+sha256sums=('55846a595cd887cb4be8f33a93ae0a22d694a586a4601136854b5d9cd6a9bd4e')
 
 build() {
   cmake -B build -S "${_pkgbase}-${pkgname}_${pkgver}" \
