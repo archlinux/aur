@@ -1,7 +1,7 @@
 pkgbase = media-crawler-git
 	pkgdesc = Multi-platform social media crawler with a web interface, for non-commercial learning
 	pkgver = r859.6b1f169
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/NanmiCoder/MediaCrawler
 	install = media-crawler.install
 	arch = any

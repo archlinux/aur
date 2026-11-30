@@ -3,10 +3,10 @@
 
 pkgname=media-crawler-git
 pkgver=r859.6b1f169
-pkgrel=1
+pkgrel=2
 # Commit pinned for reproducible builds; lilac moves it forward via
 # pre_build_script (see lilac.yaml). Source of truth: upstream main branch.
-_commit=6b1f1693af27026be53044c6f091859c158e7c7b
+_commit='6b1f1693af27026be53044c6f091859c158e7c7b'
 pkgdesc='Multi-platform social media crawler with a web interface, for non-commercial learning'
 arch=('any')
 url='https://github.com/NanmiCoder/MediaCrawler'
