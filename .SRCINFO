@@ -1,7 +1,7 @@
 pkgbase = yaabsa-bin
 	pkgdesc = Unofficial feature rich, responsive, modern client for Audiobookshelf
 	pkgver = 1.18.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Vito0912/yaabsa
 	install = yaabsa.install
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = yaabsa-bin
 	depends = libayatana-indicator
 	depends = libayatana-appindicator
 	depends = hicolor-icon-theme
-	provides = yaabsa
+	provides = yaabsa=1.18.0
 	conflicts = yaabsa
 	options = strip
 	options = !libtool

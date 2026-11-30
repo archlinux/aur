@@ -1,7 +1,3 @@
-post_upgrade() {
-	ln -v -s "/usr/share/yaabsa/yaabsa" "/usr/bin/yaabsa" || true
-}
-
-post_remove() {
+pre_upgrade() {
 	rm -v "/usr/bin/yaabsa" || true
 }
