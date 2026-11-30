@@ -1,6 +1,6 @@
 pkgbase = r-cytofqc
 	pkgdesc = Labels normalized cells for CyTOF data and assigns probabilities for each label
-	pkgver = 2.0.0
+	pkgver = 2.2.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/cytofQC
 	arch = any
@@ -25,8 +25,8 @@ pkgbase = r-cytofqc
 	optdepends = r-rcolorbrewer
 	optdepends = r-testthat
 	optdepends = r-uwot
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/cytofQC_2.0.0.tar.gz
-	md5sums = 75aaf1cc9b991bc61c585fa9deea7277
-	b2sums = bf88c3bc76edea0b0f6b7c0e5f81e3889360233a0e804c61b061494f3302b820f1d4f680a6967271f392f68798c59aa29121c6c13c4fc8bdec99f60999d9dab7
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/cytofQC_2.2.0.tar.gz
+	md5sums = f30d3af4996de2928dc3fa3e261b85cc
+	b2sums = 54e5de8e04fee6e8cb5872a847ec4639cb379060f950c3249afbf007d947c82eb48cf13bfcef6d2dd5b41e5064337d4c829b599943a172c7b8e076a5794fed17
 
 pkgname = r-cytofqc
