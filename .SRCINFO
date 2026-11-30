@@ -1,6 +1,6 @@
 pkgbase = planisphere-bin
 	pkgdesc = Elite Dangerous Expedition Planner and Astrometric Telemetry Terminal
-	pkgver = 1.1.1
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://github.com/amot-dev/planisphere
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = planisphere-bin
 	depends = webkit2gtk-4.1
 	provides = planisphere
 	conflicts = planisphere
-	source = https://github.com/amot-dev/planisphere/releases/download/v1.1.1/planisphere-v1.1.1-linux-amd64.tar.gz
-	sha256sums = 70f9e7f19a7433b660e906c3966fd469212310e5c5030d78f5df4e54006bac16
+	source = https://github.com/amot-dev/planisphere/releases/download/v1.2.0/planisphere-v1.2.0-linux-amd64.tar.gz
+	sha256sums = 9c96087cd902538c5f4b116434d80065ce6fa22b8f07fdfb1c2d00deb08255fd
 
 pkgname = planisphere-bin
