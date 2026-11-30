@@ -3,7 +3,7 @@
 # publish-aur.yml copies this file into the AUR repo on every release and
 # rewrites pkgver, pkgrel and sha256sums, so those three are placeholders.
 pkgname=gryt-chat-bin
-pkgver=1.16.5
+pkgver=1.16.6
 pkgrel=1
 pkgdesc='Gryt Chat — real-time voice chat desktop client'
 arch=('x86_64')
@@ -18,7 +18,7 @@ provides=('gryt-chat')
 conflicts=('gryt-chat')
 options=('!strip' '!debug')
 source=("https://github.com/Gryt-chat/gryt/releases/download/v${pkgver}/Gryt-Chat-${pkgver}-linux-amd64.deb")
-sha256sums=('399568638d8e96b40dc71789ddd8e957b434f90ba39f05e87b984246b6543935')
+sha256sums=('6e457a6a76da9e2cb7972bb4f319d8c202059801d4dbb0cf882ca5c25551d1c3')
 
 package() {
   bsdtar -xf data.tar.xz -C "${pkgdir}/"
