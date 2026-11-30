@@ -6,7 +6,7 @@
 
 pkgname=python-desktop-notifier
 pkgdesc='Python library for cross-platform desktop notifications'
-pkgver=6.2.0
+pkgver=6.3.0
 pkgrel=1
 url='https://github.com/SamSchott/desktop-notifier'
 arch=(any)
@@ -27,10 +27,11 @@ depends=(
   'python-certifi'
   'python-charset-normalizer'
   'python-dbus-fast'
+  'python-immutabledict'
   'python-packaging'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-b2sums=('06089ff50acfc46d82a8c2c33d91e24d1c3ab22c1c76d1e312e08f4f22d5d44a51f92dd0eebc17757cc54d4f8acbef1b00d5341d99fea0ffe3a0d8b7b44066dc')
+b2sums=('26a2934547d94d6fd757160229831a6693b0217b9f8fe90d0ba040b44c4d791d81ed218e21eaac409c81af206aa0096aab46904ae7982bc58acd96d9b8e47e01')
 
 build() {
   cd "desktop-notifier-${pkgver}"
