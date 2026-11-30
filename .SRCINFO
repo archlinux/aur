@@ -1,0 +1,17 @@
+pkgbase = python-xhshow
+	pkgdesc = XHS (Xiaohongshu) API signature generator
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/cloxl/xhshow
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-hatchling
+	makedepends = python-hatch-vcs
+	depends = python
+	depends = python-pycryptodome
+	source = xhshow-0.2.0.tar.gz::https://files.pythonhosted.org/packages/source/x/xhshow/xhshow-0.2.0.tar.gz
+	sha512sums = a4a7bab78ab2824e2605542020cdb39f0917c9c1fddd5c351ab725e6d891e4530f7456a23a2e700f43bc907e2226841e95cac1c2b09b36da632c16e18e0916f7
+
+pkgname = python-xhshow
