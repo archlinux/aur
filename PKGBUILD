@@ -1,6 +1,6 @@
 # Maintainer: Arnaud Gissinger <agissing@student.42.fr>
 pkgname=pen-dev-appimage
-pkgver=1.2.27
+pkgver=2.0.0
 pkgrel=1
 pkgdesc='Pen: AI-powered design canvas (formerly Pencil) (appimage)'
 arch=('x86_64' 'aarch64')
@@ -20,9 +20,9 @@ sha256sums=(
     'c488ed6256fd9663637e95d5e5e8632b523d22e5f873145c76ccf016d409081d'
 )
 source_x86_64=("${_release}/Pen-${pkgver}-linux-x86_64.AppImage")
-sha256sums_x86_64=('8de5f31ee69f0d08b16abeccdd6a53882b91bd6e29f5be5d09fe08681eebb0d5')
+sha256sums_x86_64=('2e7f6652d2177f08365f2050597acc126476f93b8e4a01c0b8ed536f045aba10')
 source_aarch64=("${_release}/Pen-${pkgver}-linux-arm64.AppImage")
-sha256sums_aarch64=('97a1c4e032dabe4f8afe6ec257a88c1fc64db1fd8c04206c4e53d3c70829aaef')
+sha256sums_aarch64=('5c04d2bbfc103010acfc6d174f0f7eb961f92f1d3eb0a0a35a5c3a7be7b239a4')
 
 noextract=("Pen-${pkgver}-linux-x86_64.AppImage" "Pen-${pkgver}-linux-arm64.AppImage")
 
