@@ -2,7 +2,7 @@
 # Contributor: Rowan <rowan@zeusteam.dev>
 pkgname=ferronweb
 pkgver=2.8.1
-pkgrel=13
+pkgrel=14
 pkgdesc='Shim to push users from this package to the new ferron-bin package'
 arch=('x86_64' 'i686' 'armv7h' 'aarch64' 'riscv64')
 url='https://ferron.sh'

@@ -1,7 +1,7 @@
 pkgbase = ferronweb
 	pkgdesc = Shim to push users from this package to the new ferron-bin package
 	pkgver = 2.8.1
-	pkgrel = 13
+	pkgrel = 14
 	url = https://ferron.sh
 	install = ferronweb.install
 	arch = x86_64
