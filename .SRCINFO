@@ -1,6 +1,6 @@
 pkgbase = kappastream-bin
 	pkgdesc = A lightweight, anonymous Twitch viewer (live stream, chat, favorites) for Linux
-	pkgver = 1.2.1
+	pkgver = 1.2.2
 	pkgrel = 1
 	url = https://github.com/kappy7777/kappastream
 	arch = x86_64
@@ -14,10 +14,10 @@ pkgbase = kappastream-bin
 	depends = mpv
 	depends = libayatana-appindicator
 	depends = hicolor-icon-theme
-	provides = kappastream=1.2.1
+	provides = kappastream=1.2.2
 	conflicts = kappastream
 	conflicts = kappastream-git
-	source = https://github.com/kappy7777/kappastream/releases/download/v1.2.1/kappastream-1.2.1-x86_64.tar.gz
-	sha256sums = af4b356f17c04c851a5613ffb4c8caccab83b83617f6e4620844133a04612986
+	source = https://github.com/kappy7777/kappastream/releases/download/v1.2.2/kappastream-1.2.2-x86_64.tar.gz
+	sha256sums = 1b1512fe6c98ccce3872906a7ba024ab6833b60576d2be41bf4f44f39663412a
 
 pkgname = kappastream-bin
