@@ -6,7 +6,7 @@ pkgrel=1
 arch=('x86_64' 'aarch64')
 license=('MIT')
 
-pkgver="0.1.0"
+pkgver="0.1.1"
 _tag="v${pkgver}"
 
 provides=('xepak')
@@ -21,8 +21,8 @@ source_aarch64=(
 )
 
 # Architecture-specific checksums
-sha256sums_x86_64=('0f991aff164fdfb693e41d95b4c26b9cb1c78d639757f922fa03aaa746ec2ade')
-sha256sums_aarch64=('f0d9939c8a7f5be73a6cb48b1f58a20657dcab6eef1331b7294caa9181b315a2')
+sha256sums_x86_64=('a065b3057072543f6c69d104c1d73867b4ddc725d906ec3f02b6d58906c0b9eb')
+sha256sums_aarch64=('2756a25c11d83ee0074c226e6ed712e43d5d57a0c081f39be6f9aa94d753fcc0')
 
 package() {
   cd "${srcdir}"
