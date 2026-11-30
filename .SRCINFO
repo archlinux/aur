@@ -1,6 +1,6 @@
 pkgbase = liketaskmanager-git
 	pkgdesc = Process monitor that mimics the performance and process tab of Windows Task Manager
-	pkgver = 4.0.3.r3.gb287ddb
+	pkgver = 4.1.0.r0.g292f90c
 	pkgrel = 1
 	url = https://github.com/rejuce/LikeTaskManager
 	arch = x86_64

@@ -1,7 +1,9 @@
-# Maintainer:
+# Maintainer: Felipe BF <fprgw32 at gmail dot com>
 # Contributor: Mark Wagie <mark dot wagie at proton dot me>
-pkgname=liketaskmanager-git
-pkgver=4.0.3.r3.gb287ddb
+
+_name=liketaskmanager
+pkgname="${_name}-git"
+pkgver=4.1.0.r0.g292f90c
 pkgrel=1
 pkgdesc="Process monitor that mimics the performance and process tab of Windows Task Manager"
 arch=('x86_64')
@@ -18,9 +20,10 @@ makedepends=(
   'git'
   'qt6-tools'
 )
-provides=("${pkgname%-git}")
-conflicts=("${pkgname%-git}")
-source=("git+https://github.com/rejuce/LikeTaskManager.git")
+provides=("${_name}")
+conflicts=("${_name}")
+
+source=("git+$url.git")
 sha256sums=('SKIP')
 
 pkgver() {
@@ -48,6 +51,7 @@ build() {
     -W no-author
     -D CMAKE_BUILD_TYPE='RelWithDebInfo'
     -D CMAKE_INSTALL_PREFIX='/usr'
+    -D CMAKE_CXX_FLAGS='-Wno-unused-result'
   )
   cmake "${cmake_options[@]}"
   cmake --build build
@@ -69,3 +73,4 @@ package() {
   install -Dm644 LikeTaskManager/LikeTaskManager.desktop -t \
     "$pkgdir/usr/share/applications/"
 }
+
