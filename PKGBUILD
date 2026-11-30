@@ -1,6 +1,6 @@
 pkgname=rauthy
-pkgver=0.37.2
-pkgrel=3
+pkgver=0.38.0
+pkgrel=1
 pkgdesc="Single Sign-On Identity & Access Management via OpenID Connect, OAuth 2, and PAM"
 arch=('x86_64' 'aarch64')
 url="https://github.com/sebadob/rauthy"
@@ -14,11 +14,11 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         'rauthy.sysusers'
         'rauthy.tmpfiles'
         'fido-mds-blob.jwt::https://mds.fidoalliance.org/')
-sha256sums=('7623784ebaf5db642af063b7837a2341c002d595b9a54fd445e0dd556de72226'
+sha256sums=('eb9464342e3d47db3da5840b1b5c69dbd919e39194637d7c4c0cc17d77c7db6d'
             'a35639593940ea726dbedd774b33ef1b6bb765f58aff5d4ffbc9777df07b85a7'
             '0eea8a7bd6627522e8253d2971f01c4ddf6213e1d3b276eb9fee552fc5bdd90f'
             '9e36bd02fdb6a3a1413b83c2a0a156d34bcc87d5e43a46db01ae370339628a15'
-            'SKIP')
+            'bcdf74e5c25d529de6007f1e49b53bed01d38ce57452e2585f71c7fd95ff0b09')
 
 prepare() {
   cd "$pkgname-$pkgver"
