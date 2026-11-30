@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=numara-bin
 _pkgname=Numara
-pkgver=8.1.0
+pkgver=8.2.0
 _electronversion=45
 pkgrel=1
 pkgdesc="A sleek, minimal-but-powerful notepad calculator which evaluates expressions as you type. It combines the flexibility of a text editor with the power of a scientific calculator."
@@ -25,10 +25,10 @@ source=(
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-arm64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-amd64.deb")
 sha256sums=('b944c7642b6a0ccf0c24e98d199d8bf4c8d556ebc7d87ddb9af98cab67b378b5'
-			'b2190e52307557102005cf35ba6fdc921487428224761ecbc554d4dd91764c2b'
-			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
-sha256sums_aarch64=('ac46b7ce11a651c9e12b30cf59106edd4a85819daaec7f3e7cc120a15f453d07')
-sha256sums_x86_64=('284ca188c00ef3c1a4d0345a82608bc662c10f83497bddd04408791cefa5621b')
+            '4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
+            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+sha256sums_aarch64=('63e7b7d1d159d4ece3ad982ddc0709eca153167fe122caa41442c1125e59883c')
+sha256sums_x86_64=('e281a0436397bc9e77c626746620d53720728f612ce68149d959582a76e88191')
 _get_app_dir() {
 	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
