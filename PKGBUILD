@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=mineradio-vision-git
 _pkgname=Mineradio-Vision
-pkgver=3.3.6.r0.g062c292
+pkgver=3.3.7.r4.gf5a8724
 _electronversion=44
 _nodeversion=24
 pkgrel=1
