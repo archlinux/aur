@@ -5,6 +5,7 @@ KDIR ?= /usr/lib/modules/$(KVER)/build
 
 # Only exact reviewed releases have a source. Never fall back to an older driver.
 XPAD_SOURCE_7.3.3-1-cachyos := sources/xpad-linux-7.3.3.c
+XPAD_SOURCE_7.3.6-3-cachyos := sources/xpad-linux-7.3.4.c
 XPAD_SOURCE_7.3.4-1-cachyos := sources/xpad-linux-7.3.4.c
 # Signed Arch/zen release trees have the identical xpad blob; see SOURCES.md.
 XPAD_SOURCE_7.3.4-arch1-2 := sources/xpad-linux-7.3.4.c
