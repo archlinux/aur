@@ -1,6 +1,6 @@
 pkgbase = ipsw-bin
 	pkgdesc = iOS/macOS Research Swiss Army Knife
-	pkgver = 3.1.754
+	pkgver = 3.1.756
 	pkgrel = 1
 	url = https://github.com/blacktop/ipsw
 	license = MIT
@@ -8,10 +8,10 @@ pkgbase = ipsw-bin
 	provides = ipsw
 	backup = etc/ipsw.conf
 	arch = aarch64
-	source_aarch64 = ipsw-bin_3.1.754_aarch64.tar.gz::https://github.com/blacktop/ipsw/releases/download/v3.1.754/ipsw_3.1.754_linux_arm64.tar.gz
-	sha256sums_aarch64 = cdbc7c44cef777bc1f0f20719337dac2dcb9bbbbe38011fccb0c7d2bec21da8a
+	source_aarch64 = ipsw-bin_3.1.756_aarch64.tar.gz::https://github.com/blacktop/ipsw/releases/download/v3.1.756/ipsw_3.1.756_linux_arm64.tar.gz
+	sha256sums_aarch64 = 66df7f7b21970c0e36075add060c9e80ac62621d7f04e8d48fc3d86501c99482
 	arch = x86_64
-	source_x86_64 = ipsw-bin_3.1.754_x86_64.tar.gz::https://github.com/blacktop/ipsw/releases/download/v3.1.754/ipsw_3.1.754_linux_x86_64.tar.gz
-	sha256sums_x86_64 = f9054f9f12378d953f7e259b9a5621eba9c92cb62c515332f103dda339f5f25a
+	source_x86_64 = ipsw-bin_3.1.756_x86_64.tar.gz::https://github.com/blacktop/ipsw/releases/download/v3.1.756/ipsw_3.1.756_linux_x86_64.tar.gz
+	sha256sums_x86_64 = 65332ca545504ef6f8bc5d7f7f490a9c871b199812515f47fbb7a382cb2e55df
 	
 pkgname = ipsw-bin
