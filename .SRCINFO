@@ -1,18 +1,19 @@
 pkgbase = r-biocio
 	pkgdesc = Standard Input and Output for Bioconductor Packages
-	pkgver = 1.22.0
+	pkgver = 1.24.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/BiocIO
 	arch = any
 	license = Artistic2.0
 	depends = r
+	depends = r-biocbaseutils
 	depends = r-biocgenerics
 	depends = r-s4vectors
 	optdepends = r-biocstyle
 	optdepends = r-knitr
 	optdepends = r-rmarkdown
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/BiocIO_1.22.0.tar.gz
-	sha256sums = a6a3e618c7bf00cd9c77cf04326617b8dd97ce3783b1f742c9408a01f920c07b
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/BiocIO_1.24.0.tar.gz
+	sha256sums = b9253558833271e744baa458e39a1a111e75416d2fbce636f7fd3a33e983d28d
 
 pkgname = r-biocio
