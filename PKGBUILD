@@ -1,36 +1,36 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=netcatty
 _pkgname=Netcatty
-pkgver=1.1.93
-_electronversion=42
+pkgver=1.1.96
+_electronversion=45
 _nodeversion=24
 pkgrel=1
 pkgdesc="AI-Powered SSH Client, SFTP Browser & Terminal Manager."
 arch=(
-    'aarcb64'
-    'x86_64'
+	'aarcb64'
+	'x86_64'
 )
 url="https://netcatty.app/"
 _ghurl="https://github.com/binaricat/Netcatty"
 license=('GPL-3.0-or-later')
 depends=(
-    "electron${_electronversion}"
-    'python'
-    'nodejs'
+	"electron${_electronversion}"
+	'nodejs'
+	'imagemagick'
 )
 makedepends=(
-    'npm'
-    'nvm'
-    'git'
-    'gendesk'
-    'jq'
+	'npm'
+	'nvm'
+	'git'
+	'gendesk'
+	'jq'
 )
 source=(
-    "${pkgname}-${pkgver}.tar.gz::${_ghurl}/archive/refs/tags/v${pkgver}.tar.gz"
-    "${pkgname}.js"
-    "${pkgname}.sh"
+	"${pkgname}-${pkgver}.tar.gz::${_ghurl}/archive/refs/tags/v${pkgver}.tar.gz"
+	"${pkgname}.js"
+	"${pkgname}.sh"
 )
-sha256sums=('e375596abff9f1fa15e715d5aa020794dc876867be5cb12a8f7827692a2f78d2'
+sha256sums=('37c261403aabc7ee184a65383b8bc61290531476a5585ff12d2f991b4e15f1d9'
             '4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_project_dir() {
@@ -104,50 +104,47 @@ _generate_icons() {
 	done
 }
 prepare() {
-    cd "$(_get_project_dir)"
-    _get_electron_version
-    sed -i -e "
-        s/@electronversion@/${_electronversion}/g
-        s/@appname@/${pkgname}/g
-    " "${srcdir}/${pkgname}.sh"
-    gendesk -q -f -n \
-        --pkgname="${pkgname}" \
-        --pkgdesc="${pkgdesc}" \
-        --categories="System;Utility" \
-        --name="${_pkgname}" \
-        --exec="${pkgname} %U"
-    _ensure_local_nvm
-    _set_electron_build_env
-    _set_npm_build_env
-    jq --arg ver "${SYSTEM_ELECTRON_VERSION}" '.devDependencies.electron = $ver' package.json > package.json.tmp && mv package.json.tmp package.json
-    cat > noop-hook.cjs << 'EOF'
-module.exports = function() {};
-module.exports.default = module.exports;
-EOF
-    export NODE_ENV=development
-    npm install
-    npm add async-exit-hook
+	cd "$(_get_project_dir)"
+	_get_electron_version
+	sed -i -e "
+		s/@electronversion@/${_electronversion}/g
+		s/@appname@/${pkgname}/g
+	" "${srcdir}/${pkgname}.sh"
+	gendesk -q -f -n \
+		--pkgname="${pkgname}" \
+		--pkgdesc="${pkgdesc}" \
+		--categories="System;Utility" \
+		--name="${_pkgname}" \
+		--exec="${pkgname} %U"
+	_ensure_local_nvm
+	_set_electron_build_env
+	_set_npm_build_env
+	jq --arg ver "${SYSTEM_ELECTRON_VERSION}" '.devDependencies.electron = $ver' package.json > package.json.tmp && mv package.json.tmp package.json
+	export NODE_ENV=development
+	npm install
+	npm add async-exit-hook
 }
 build() {
 	cd "$(_get_project_dir)"
 	_ensure_local_nvm
-    _set_electron_build_env
-    _set_npm_build_env
-    export NODE_ENV=production
-    export NODE_OPTIONS=--disable-warning=DEP0190
-    npm run build:plugin-packages
-    npx vite build
-    local _archbuild=$([[ "${CARCH}" == "aarch64" ]] && echo arm64 || echo x64)
-    npx electron-rebuild --force --arch "${_archbuild}" -w "node-pty,@serialport/bindings-cpp"
-    npm exec -c "electron-builder --linux dir -c.electronDist=${ELECTRON_DIST} -c.beforePack=./noop-hook.cjs -c.npmRebuild=false --config electron-builder.config.cjs"
-    _delete_other_arch_files
+	_set_electron_build_env
+	_set_npm_build_env
+	export NODE_ENV=production
+	export NODE_OPTIONS=--disable-warning=DEP0190
+	npm run build:preload
+	npm run build:plugin-packages
+	npx vite build
+	local _archbuild=$([[ "${CARCH}" == "aarch64" ]] && echo arm64 || echo x64)
+	npx electron-rebuild --force --arch "${_archbuild}" -w "node-pty,@serialport/bindings-cpp"
+	npm exec -c "electron-builder --linux dir -c.electronDist=${ELECTRON_DIST} -c.beforePack=./noop-hook.cjs -c.npmRebuild=false --config electron-builder.config.cjs"
+	_delete_other_arch_files
 }
 package() {
-    install -Dm755 "${srcdir}/${pkgname}.sh" "${pkgdir}/usr/bin/${pkgname}"
-    install -Dm644 "${srcdir}/${pkgname}.js" -t "${pkgdir}/usr/lib/${pkgname}"
+	install -Dm755 "${srcdir}/${pkgname}.sh" "${pkgdir}/usr/bin/${pkgname}"
+	install -Dm644 "${srcdir}/${pkgname}.js" -t "${pkgdir}/usr/lib/${pkgname}"
 	cp -a "$(_get_app_dir)/resources/." "${pkgdir}/usr/lib/${pkgname}/"
-    _icon_sizes=(16x16 32x32 48x48 64x64 128x128 256x256 512x512)
-    for _icons in "${_icon_sizes[@]}";do
+	_icon_sizes=(16x16 32x32 48x48 64x64 128x128 256x256 512x512)
+	for _icons in "${_icon_sizes[@]}";do
 		install -Dm644 "$(_get_project_dir)/build/icons/${_icons}.png" \
 			"${pkgdir}/usr/share/icons/hicolor/${_icons}/apps/${pkgname%-git}.png"
 	done

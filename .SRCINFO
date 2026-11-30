@@ -1,6 +1,6 @@
 pkgbase = netcatty
 	pkgdesc = AI-Powered SSH Client, SFTP Browser & Terminal Manager.
-	pkgver = 1.1.93
+	pkgver = 1.1.96
 	pkgrel = 1
 	url = https://netcatty.app/
 	arch = aarcb64
@@ -11,13 +11,13 @@ pkgbase = netcatty
 	makedepends = git
 	makedepends = gendesk
 	makedepends = jq
-	depends = electron42
-	depends = python
+	depends = electron45
 	depends = nodejs
-	source = netcatty-1.1.93.tar.gz::https://github.com/binaricat/Netcatty/archive/refs/tags/v1.1.93.tar.gz
+	depends = imagemagick
+	source = netcatty-1.1.96.tar.gz::https://github.com/binaricat/Netcatty/archive/refs/tags/v1.1.96.tar.gz
 	source = netcatty.js
 	source = netcatty.sh
-	sha256sums = e375596abff9f1fa15e715d5aa020794dc876867be5cb12a8f7827692a2f78d2
+	sha256sums = 37c261403aabc7ee184a65383b8bc61290531476a5585ff12d2f991b4e15f1d9
 	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
