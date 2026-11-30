@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=AlpsNMR
-_pkgver=4.14.0
+_pkgver=4.16.0
 pkgname=r-${_pkgname,,}
-pkgver=4.14.0
+pkgver=4.16.0
 pkgrel=1
 pkgdesc='Automated spectraL Processing System for NMR'
 arch=('any')
@@ -58,7 +58,7 @@ optdepends=(
   r-zip
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('5609478ca81e47cef9d575893c40d0717829089de1fbeb66e8382f8fd56d9406')
+sha256sums=('a95d3a263a8dfce9c0355101a962d92dfe2918a753886db484ff2da66faa790b')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
