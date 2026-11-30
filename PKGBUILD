@@ -1,7 +1,7 @@
 # Maintainer: oysstu <oysstu at gmail dot com>
 
 pkgname=sdformat15
-pkgver=15.4.0
+pkgver=15.5.0
 pkgrel=1
 _pkgmaj=${pkgver%%.*}
 _pkgbase=${pkgname::-${#_pkgmaj}}
@@ -25,7 +25,7 @@ makedepends=(
   )
 provides=("${_pkgbase}=${_pkgmaj}")
 source=("https://github.com/gazebosim/${_pkgbase}/archive/${pkgname}_${pkgver}.tar.gz")
-sha256sums=('8133bc8c3fd10e5445b6e7e44e25fd5c0cfceb362c12e06d8794f45a5d2bf06e')
+sha256sums=('4d9cd746115dba3a9dba054ea361d3b9d912a2292a9f2f39a76659c046fb39e2')
 
 build() {
   cmake -B build -S "${_pkgbase}-${pkgname}_${pkgver}" \

@@ -1,6 +1,6 @@
 pkgbase = sdformat15
 	pkgdesc = Simulation Description Format (SDFormat) parser and description files.
-	pkgver = 15.4.0
+	pkgver = 15.5.0
 	pkgrel = 1
 	url = https://github.com/gazebosim/sdformat
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = sdformat15
 	depends = gz-math=8
 	depends = gz-utils=3
 	provides = sdformat=15
-	source = https://github.com/gazebosim/sdformat/archive/sdformat15_15.4.0.tar.gz
-	sha256sums = 8133bc8c3fd10e5445b6e7e44e25fd5c0cfceb362c12e06d8794f45a5d2bf06e
+	source = https://github.com/gazebosim/sdformat/archive/sdformat15_15.5.0.tar.gz
+	sha256sums = 4d9cd746115dba3a9dba054ea361d3b9d912a2292a9f2f39a76659c046fb39e2
 
 pkgname = sdformat15
