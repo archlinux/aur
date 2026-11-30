@@ -3,7 +3,7 @@
 _pkgauthor=jdx
 _pkgname=packslip
 pkgname=${_pkgname}-bin
-pkgver=1.11.5
+pkgver=1.11.6
 _pkgvername=v${pkgver}
 pkgrel=1
 pkgdesc="A signed release manifest for vendor binaries"
@@ -23,8 +23,8 @@ source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tar.xz::${url}/releases/downloa
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tar.xz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_pkgvername}-linux-${_barch[1]}.tar.xz")
 sha256sums=('b88d66b6653e1c48856f66ad51b5a7c97e9496b85b9ae23fe7a1c9ec17fd02d8'
             '821abac2a5f69f55177241b3eeff61125a9f37e83b1d297639300ef8b93b0c73')
-sha256sums_x86_64=('8f69db2646f31a59ccbee65ffd907bd5d0fb7edca772fcdb416d69359ce8630f')
-sha256sums_aarch64=('22542a0243235de8edcdceb5e13dc56dd3351efd382cdbc6555f13f7ae9d6493')
+sha256sums_x86_64=('cdbbb4469518f27188e352d36a590f61368a864b7e7a65b502801bbaf13f532c')
+sha256sums_aarch64=('4b13f48f6ec4a019ef27edf7950e9b3fb64d6ec8f318ad948765d524084d17c9')
 
 
 case ${CARCH} in
