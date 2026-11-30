@@ -1,5 +1,5 @@
 pkgname=xerabora
-pkgver=2.2.0
+pkgver=2.3.0
 pkgrel=1
 pkgdesc="Desktop RetroAchievements client with live tracking for a real PlayStation 2 through a patched Open PS2 Loader"
 arch=('x86_64' 'aarch64')
@@ -7,6 +7,8 @@ url="https://github.com/hacan359/xerabora"
 license=('MIT')
 depends=('curl' 'hicolor-icon-theme')
 makedepends=('git')
+provides=('xerabora')
+conflicts=('xerabora')
 optdepends=('xdg-utils: open the interface in the default browser'
             'libpulse: notification sounds through paplay'
             'alsa-utils: notification sounds through aplay'
@@ -15,7 +17,7 @@ source=("git+https://github.com/hacan359/xerabora.git#tag=v$pkgver"
         "git+https://github.com/RetroAchievements/rcheevos.git"
         "xerabora.service"
         "xerabora.desktop")
-sha256sums=('85d15ebe1845ad0294ab5fd28752382d56a81171900fd4b24f4930ae1bfd8c89'
+sha256sums=('d1fdc1542a837295346c9994e1a29a94e3f97758122b813354db3604f9d2ea55'
             'SKIP'
             '10893d77fcac28ab2e90729d7fd22e652cb24669bed101f67d95ed7a9a492772'
             'de1f8e91560ee89b6ed3e259fbd1119cbab9daccf10c543e2078fbb6637ad673')
