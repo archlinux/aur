@@ -1,0 +1,15 @@
+pkgbase = textcraft
+	pkgdesc = Native text editor with CLI and MCP control
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/denix666/textcraft
+	arch = x86_64
+	license = MIT
+	source = https://github.com/denix666/textcraft/releases/download/v0.1.0/textcraft_linux_x86_64.tar.gz
+	source = textcraft.png
+	source = textcraft.desktop
+	sha256sums = 11dad5fce46f784b7e123d7522042d12994975fc9e17866acc578d384f821037
+	sha256sums = 3ae67b6c487b0167e73aed3854be84f672e4f6827050a7afbafba390d20deb9b
+	sha256sums = ef6397d19062b7c13a62472f6d433ce82dbdbc2b04b61c654980c1ff5bba61b2
+
+pkgname = textcraft

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=TextCraft
+GenericName=Text Editor
+GenericName[ru]=Текстовый редактор
+Comment=Native text editor with CLI and MCP control
+Comment[ru]=Нативный редактор с управлением через CLI и MCP
+Exec=textcraft %f
+Icon=textcraft
+Terminal=false
+Categories=Utility;TextEditor;
+MimeType=text/plain;
+StartupWMClass=textcraft
