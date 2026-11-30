@@ -4,21 +4,21 @@
 #
 pkgname=python-hyperspy-gui-traitsui
 pkginst=hyperspy_gui_traitsui
-pkgver=2.1.1
+pkgver=2.2.0
 pkgrel=1
 pkgdesc="traitsui (desktop) GUI elements for HyperSpy" 
 arch=('any')
 url="https://github.com/hyperspy/hyperspy_gui_traitsui"
 license=('GPL-3.0-or-later')
 
-depends=('python-hyperspy>=2.3.0'
-         'python-traits>=6.3'
-         'python-traitsui>=7.3'
+depends=('python-hyperspy>=2.6.0'
+         'python-traits>=7.0.2'
+         'python-traitsui>=7.4.1'
          )
 
 #optdepends=()
 
-makedepends=('python-setuptools>=64'
+makedepends=('python-setuptools>=77'
              'python-setuptools-scm>=8'
              'python-wheel'
              'python-build'
@@ -42,4 +42,4 @@ package() {
   python -m installer --destdir="$pkgdir" dist/*.whl
 }
 
-md5sums=('0bddd1e84fad7b0aad7dcfcc6f6ceb62')
+sha256sums=('e41e491e172602b527e7fcdb6d89b9af35c4c28b3782d4b1fec3653db5d7a044')

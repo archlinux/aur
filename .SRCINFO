@@ -1,22 +1,22 @@
 pkgbase = python-hyperspy-gui-traitsui
 	pkgdesc = traitsui (desktop) GUI elements for HyperSpy
-	pkgver = 2.1.1
+	pkgver = 2.2.0
 	pkgrel = 1
 	url = https://github.com/hyperspy/hyperspy_gui_traitsui
 	arch = any
 	license = GPL-3.0-or-later
-	makedepends = python-setuptools>=64
+	makedepends = python-setuptools>=77
 	makedepends = python-setuptools-scm>=8
 	makedepends = python-wheel
 	makedepends = python-build
 	makedepends = python-installer
-	depends = python-hyperspy>=2.3.0
-	depends = python-traits>=6.3
-	depends = python-traitsui>=7.3
+	depends = python-hyperspy>=2.6.0
+	depends = python-traits>=7.0.2
+	depends = python-traitsui>=7.4.1
 	provides = hyperspy-gui-traitsui
 	conflicts = hyperspy-gui-traitsui
 	replaces = hyperspy-gui-traitsui
-	source = https://github.com/hyperspy/hyperspy_gui_traitsui/archive/v2.1.1.tar.gz
-	md5sums = 0bddd1e84fad7b0aad7dcfcc6f6ceb62
+	source = https://github.com/hyperspy/hyperspy_gui_traitsui/archive/v2.2.0.tar.gz
+	sha256sums = e41e491e172602b527e7fcdb6d89b9af35c4c28b3782d4b1fec3653db5d7a044
 
 pkgname = python-hyperspy-gui-traitsui
