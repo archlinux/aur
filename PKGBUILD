@@ -5,7 +5,7 @@
 
 pkgname=ryface
 pkgver=0.8.2
-pkgrel=1
+pkgrel=2
 pkgdesc='Windows Hello-style face login in pure Rust: IR liveness, neural recognition on the CPU (replaces howdy)'
 arch=(x86_64 aarch64)
 url='https://github.com/rylos/ryface'
@@ -46,7 +46,9 @@ build() {
 check() {
   _portable_flags
   cd "$pkgname-$pkgver"
-  cargo test --frozen --release --workspace
+  # two jobs: test binaries are linked with LTO in parallel otherwise, which needs more
+  # memory than many machines (and CI runners) have
+  cargo test --frozen --release --workspace --jobs 2
 }
 
 package() {
