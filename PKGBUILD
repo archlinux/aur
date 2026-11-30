@@ -6,7 +6,7 @@
 # Contributor: Matheus <matheusgwdl@protonmail.com>
 
 pkgname="haveno"
-pkgver="1.13.0"
+pkgver="1.14.0"
 pkgrel="1"
 pkgdesc="Decentralised P2P exchange built on Monero and Tor."
 arch=("any")
@@ -16,7 +16,7 @@ depends=("bash" "gtk3" "java-runtime>=21")
 makedepends=("java-environment>=21")
 source=("${pkgname}-v${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
     "${pkgname}.desktop")
-sha512sums=("f102cbc994bae6adda3c60cad117fc85da78ee42a118ffd39217984fb78dd8d8e0428cbc7e76e719f3549ca2933889f479aabe29f087a3e6ae3d47d35e094c78"
+sha512sums=("5091cb3b2cd707efb4dd77c9a7c12aeffee0591748366d372be4b0db3ca2b06dc60a49a5eee90f8e1b50450ea430536f343d3f7b75a40175e6a8015d8361338e"
     "046e32ecc69058d270b5660d55c323d1458b91989f1a3ddc8a107edc28c196029d25b5a5f5f46b754a778919cca13d016ef3e17813578605938c2b3b289b8e93")
 
 build()
