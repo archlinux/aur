@@ -1,0 +1,4 @@
+[python-libaio]
+source = "github"
+github = "vpelletier/python-libaio"
+use_max_tag = true

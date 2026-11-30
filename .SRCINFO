@@ -1,0 +1,17 @@
+pkgbase = python-libaio
+	pkgdesc = Pure Python library for playing sounds
+	pkgver = 0.9.5
+	pkgrel = 1
+	url = https://github.com/vpelletier/python-libaio
+	arch = any
+	license = LGPL-3.0-or-later
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = libaio
+	depends = python
+	source = python-libaio-0.9.5.tar.gz::https://github.com/vpelletier/python-libaio/archive/0.9.5.tar.gz
+	sha256sums = 274865f65c99b3cd8f14c2a77ef4627fcd82414dfa870974a2a462071b2fe418
+
+pkgname = python-libaio
