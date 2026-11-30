@@ -2,7 +2,7 @@
 
 _name=pyqwest
 pkgname=python-$_name
-pkgver=0.14.0
+pkgver=0.15.0
 pkgrel=1
 pkgdesc='A modern, high-performance HTTP client for Python and Rust.'
 arch=('x86_64' 'aarch64')
@@ -34,13 +34,14 @@ checkdepends=('python-aiohttp'
               'python-trio'
               'python-trustme'
               'python-uvloop'
+              'python-gevent'
               'python-envoy-server'
               'python-find_libpython'
               'python-yaml')
 options=(!lto)
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "pyvoy::git+https://github.com/curioswitch/pyvoy.git")
-sha256sums=('b3b5d35a05420d05f1c1cff97a0e357929d73a90dd9219dfc7bad976f4ee4e07'
+sha256sums=('9a48cef7632dea44d7e139d218fa27077a1e1f7de39bf6bb1dc55414cf643926'
             'SKIP')
 
 prepare() {

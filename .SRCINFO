@@ -1,6 +1,6 @@
 pkgbase = python-pyqwest
 	pkgdesc = A modern, high-performance HTTP client for Python and Rust.
-	pkgver = 0.14.0
+	pkgver = 0.15.0
 	pkgrel = 1
 	url = https://github.com/curioswitch/pyqwest
 	arch = x86_64
@@ -22,6 +22,7 @@ pkgbase = python-pyqwest
 	checkdepends = python-trio
 	checkdepends = python-trustme
 	checkdepends = python-uvloop
+	checkdepends = python-gevent
 	checkdepends = python-envoy-server
 	checkdepends = python-find_libpython
 	checkdepends = python-yaml
@@ -36,9 +37,9 @@ pkgbase = python-pyqwest
 	depends = libgcc
 	depends = glibc
 	options = !lto
-	source = pyqwest-0.14.0.tar.gz::https://github.com/curioswitch/pyqwest/archive/refs/tags/v0.14.0.tar.gz
+	source = pyqwest-0.15.0.tar.gz::https://github.com/curioswitch/pyqwest/archive/refs/tags/v0.15.0.tar.gz
 	source = pyvoy::git+https://github.com/curioswitch/pyvoy.git
-	sha256sums = b3b5d35a05420d05f1c1cff97a0e357929d73a90dd9219dfc7bad976f4ee4e07
+	sha256sums = 9a48cef7632dea44d7e139d218fa27077a1e1f7de39bf6bb1dc55414cf643926
 	sha256sums = SKIP
 
 pkgname = python-pyqwest
