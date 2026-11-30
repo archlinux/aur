@@ -1,0 +1,86 @@
+From 193d2b0a435965b9442a730493c5a694fb9e5c1e Mon Sep 17 00:00:00 2001
+From: osmo-live patch <patch@example.com>
+Date: Mon, 30 Nov 2026 20:49:04 +0000
+Subject: [PATCH] Don't regress pairing state during stream setup
+
+Connect() assigned StatePairing after sendValid. The reader can already
+have walked Idle -> Resetting -> Preparing on the first notification, so
+that late assignment aborted the livestream and left the Pocket 3 on
+"preparing to stream".
+
+Enter StatePairing before starting the reader, and identify Pocket 3 from
+the BLE local name when manufacturer data is absent so the post-WiFi path
+skips the Action-only configure step.
+---
+ pkg/ble/connection.go | 16 ++++++++++++++++
+ pkg/osmo/client.go    | 13 ++++++++++---
+ 2 files changed, 26 insertions(+), 3 deletions(-)
+
+diff --git a/pkg/ble/connection.go b/pkg/ble/connection.go
+index 0434cce..b389f70 100644
+--- a/pkg/ble/connection.go
++++ b/pkg/ble/connection.go
+@@ -171,6 +171,22 @@ func Connect(address string) (*Connection, error) {
+ 		}
+ 	}
+ 
++	if identifiedModel == DjiModelUnknown {
++		// Pocket 3 often advertises no manufacturer data; the local name is authoritative.
++		switch name := deviceToConnect.LocalName(); {
++		case strings.Contains(name, "Pocket3"):
++			identifiedModel = DjiModelOsmoPocket3
++		case strings.Contains(name, "Action3"):
++			identifiedModel = DjiModelOsmoAction3
++		case strings.Contains(name, "Action4"):
++			identifiedModel = DjiModelOsmoAction4
++		case strings.Contains(name, "Action5"):
++			identifiedModel = DjiModelOsmoAction5Pro
++		case strings.Contains(name, "Action6"):
++			identifiedModel = DjiModelOsmoAction6
++		}
++	}
++
+ 	fmt.Printf("Connecting to %s...\n", deviceToConnect.LocalName())
+ 	device, err := adapter.Connect(deviceToConnect.Address, bluetooth.ConnectionParams{})
+ 	if err != nil {
+diff --git a/pkg/osmo/client.go b/pkg/osmo/client.go
+index 56cfe78..703d685 100644
+--- a/pkg/osmo/client.go
++++ b/pkg/osmo/client.go
+@@ -195,6 +195,13 @@ func (c *Client) Connect(address string) {
+ 		c.Conn = conn
+ 		c.Log.Printf("Connected to %s\n", conn.Name())
+ 
++		// Enter pairing before the reader starts. A notification handled while
++		// still StateConnecting sends its own pair packet and can reach Idle
++		// (and then Preparing) before the assignment below used to run, which
++		// stomped that later state back to Pairing and abandoned the stream.
++		c.State = StatePairing
++		c.pushUpdate(Update{Type: UpdateStateChange, Payload: StatePairing})
++
+ 		// Sync channel to make sure we're subscribed before sending packets
+ 		ready := make(chan struct{})
+ 		go c.run(ready)
+@@ -211,9 +218,6 @@ func (c *Client) Connect(address string) {
+ 		b, _ := pkt.Encode()
+ 
+ 		c.sendValid(b)
+-
+-		c.State = StatePairing
+-		c.pushUpdate(Update{Type: UpdateStateChange, Payload: StatePairing})
+ 	}()
+ }
+ 
+@@ -310,6 +314,9 @@ func (c *Client) checkBattery(data []byte) {
+ }
+ 
+ func (c *Client) stateMachine(data []byte) {
++	if len(data) >= 11 && data[0] == 0x55 && data[8]&0x80 != 0 {
++		c.Log.Printf("> rx state=%d seq=%02x%02x type=%02x%02x%02x\n", c.State, data[6], data[7], data[8], data[9], data[10])
++	}
+ 	switch c.State {
+ 	case StateConnecting:
+ 		c.Log.Println("> Pairing...")
+-- 
+2.39.5
+

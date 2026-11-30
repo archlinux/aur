@@ -1,0 +1,137 @@
+From 7a92643242fba36b986fa7f9df9a967866efc88e Mon Sep 17 00:00:00 2001
+From: osmo-live patch <patch@example.com>
+Date: Mon, 30 Nov 2026 20:04:46 +0000
+Subject: [PATCH] Fix Pocket 3 pairing: arm via fff4, write DUML to fff5,
+ token=osmo
+
+---
+ pkg/ble/connection.go   | 26 +++++++++++++++++++++-----
+ pkg/commands/pairing.go |  4 ++--
+ pkg/osmo/client.go      | 12 +++++++++++-
+ 3 files changed, 34 insertions(+), 8 deletions(-)
+
+diff --git a/pkg/ble/connection.go b/pkg/ble/connection.go
+index 2706381..0434cce 100644
+--- a/pkg/ble/connection.go
++++ b/pkg/ble/connection.go
+@@ -29,8 +29,9 @@ type Connection struct {
+ 	Device         bluetooth.Device
+ 	Name           string
+ 	Model          DjiDeviceModel
+-	ReadChar       *bluetooth.DeviceCharacteristic // fff4 (Notify)
+-	WriteChar      *bluetooth.DeviceCharacteristic // fff3 (Write)
++	ReadChar       *bluetooth.DeviceCharacteristic // fff4 (Notify + arm)
++	WriteChar      *bluetooth.DeviceCharacteristic // fff5 (DUML WriteWithoutResponse)
++	ArmChar        *bluetooth.DeviceCharacteristic // fff4 (arm write)
+ 	NotifyCallback func([]byte)
+ }
+ 
+@@ -199,7 +200,7 @@ func (c *Connection) discoverServices() error {
+ 		return fmt.Errorf("failed to discover services: %w", err)
+ 	}
+ 
+-	// Find fff0 Service -> fff3 (Write) & fff4 (Notify)
++	// Find fff0 Service -> fff4 (notify/arm) & fff5 (DUML write)
+ 	for _, srv := range srvs {
+ 		if !strings.Contains(srv.UUID().String(), "fff0") {
+ 			continue
+@@ -212,18 +213,23 @@ func (c *Connection) discoverServices() error {
+ 
+ 		for _, char := range chars {
+ 			uuid := char.UUID().String()
+-			if strings.Contains(uuid, "fff3") {
++			if strings.Contains(uuid, "fff5") {
+ 				cCopy := char
+ 				c.WriteChar = &cCopy
+ 			} else if strings.Contains(uuid, "fff4") {
+ 				cCopy := char
+ 				c.ReadChar = &cCopy
++				c.ArmChar = &cCopy
+ 			}
+ 		}
+ 	}
+ 
+ 	if c.WriteChar == nil || c.WriteChar.UUID().String() == "" {
+-		return fmt.Errorf("could not find write characteristic (fff3)")
++		return fmt.Errorf("could not find write characteristic (fff5)")
++	}
++
++	if c.ArmChar == nil || c.ArmChar.UUID().String() == "" {
++		return fmt.Errorf("could not find arm characteristic (fff4)")
+ 	}
+ 
+ 	if c.ReadChar == nil || c.ReadChar.UUID().String() == "" {
+@@ -233,6 +239,16 @@ func (c *Connection) discoverServices() error {
+ 	return nil
+ }
+ 
++// ArmPairing writes [0x01, 0x00] to fff4 to put the camera into pairing mode
++// (required for the on-screen approval prompt on Pocket 3).
++func (c *Connection) ArmPairing() error {
++	if c.ArmChar == nil {
++		return fmt.Errorf("arm characteristic not available")
++	}
++	_, err := c.ArmChar.WriteWithoutResponse([]byte{0x01, 0x00})
++	return err
++}
++
+ func (c *Connection) Send(data []byte) error {
+ 	_, err := c.WriteChar.WriteWithoutResponse(data)
+ 	return err
+diff --git a/pkg/commands/pairing.go b/pkg/commands/pairing.go
+index b78fea2..84c1f3e 100644
+--- a/pkg/commands/pairing.go
++++ b/pkg/commands/pairing.go
+@@ -11,9 +11,9 @@ func ConstructPairingPacket() (*protocol.Packet, error) {
+ 	payload := []byte{0x20}
+ 	payload = append(payload, []byte("284ae5b8d76b3375a04a6417ad71bea3")...)
+ 
+-	// Default pin code "love"
++	// Token shown on camera screen for approval (osmosis uses "osmo")
+ 	payload = append(payload, 0x04)
+-	payload = append(payload, []byte("love")...)
++	payload = append(payload, []byte("osmo")...)
+ 
+ 	return &protocol.Packet{
+ 		Target:     0x0702,
+diff --git a/pkg/osmo/client.go b/pkg/osmo/client.go
+index 4f96454..56cfe78 100644
+--- a/pkg/osmo/client.go
++++ b/pkg/osmo/client.go
+@@ -70,6 +70,7 @@ func Scan(duration time.Duration) ([]DiscoveredDevice, error) {
+ }
+ 
+ type Conn interface {
++	ArmPairing() error
+ 	Send(data []byte) error
+ 	Subscribe(func([]byte)) error
+ 	Read() ([]byte, error)
+@@ -199,8 +200,13 @@ func (c *Client) Connect(address string) {
+ 		go c.run(ready)
+ 		<-ready
+ 
+-		// Start the handshake sequence
++		// Arm pairing (write [0x01, 0x00] to fff4) so the camera shows the approval prompt
+ 		c.Log.Println("Starting pairing...")
++		if err := c.Conn.ArmPairing(); err != nil {
++			c.Log.Printf("Arm pairing failed (continuing): %v\n", err)
++		}
++		time.Sleep(200 * time.Millisecond)
++
+ 		pkt, _ := commands.ConstructPairingPacket()
+ 		b, _ := pkt.Encode()
+ 
+@@ -211,6 +217,10 @@ func (c *Client) Connect(address string) {
+ 	}()
+ }
+ 
++func (w *BleWrapper) ArmPairing() error {
++	return w.Connection.ArmPairing()
++}
++
+ func (w *BleWrapper) Name() string {
+ 	return w.Connection.Name
+ }
+-- 
+2.39.5
+

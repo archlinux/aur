@@ -1,0 +1,86 @@
+From 60251a5ea235e9075e96c9c147684ec8055059c9 Mon Sep 17 00:00:00 2001
+From: osmo-live patch <patch@example.com>
+Date: Mon, 30 Nov 2026 21:00:07 +0000
+Subject: [PATCH] Send the RTMP start command after configure
+
+0x08/0x78 only stores the URL. Pocket 3 acks it and shows Live but does
+not open the RTMP socket until 0x02/0x8E with payload 01 01 1a 00 01 01.
+---
+ pkg/commands/intermediate.go | 14 ++++++++++++++
+ pkg/osmo/client.go           | 21 +++++++++++++++++++--
+ 2 files changed, 33 insertions(+), 2 deletions(-)
+
+diff --git a/pkg/commands/intermediate.go b/pkg/commands/intermediate.go
+index 77e4fcb..cc98fd8 100644
+--- a/pkg/commands/intermediate.go
++++ b/pkg/commands/intermediate.go
+@@ -17,6 +17,20 @@ func ConstructStopStreamingPacket() (*protocol.Packet, error) {
+ 	}, nil
+ }
+ 
++// ConstructStartStreamingPacket opens the RTMP socket.
++// Same command as stop; last byte 0x01 starts, 0x02 stops.
++// Configure (0x08/0x78) only stores the URL — Pocket 3 does not connect until this is sent.
++func ConstructStartStreamingPacket() (*protocol.Packet, error) {
++	return &protocol.Packet{
++		Target:     0x0802,
++		SequenceID: 0xeac9,
++		CmdType:    0x40,
++		CmdSet:     0x02,
++		CmdID:      0x8E,
++		Payload:    []byte{0x01, 0x01, 0x1a, 0x00, 0x01, 0x01},
++	}, nil
++}
++
+ // ConstructPreparingPacket sends 0xE1 command
+ // Target: 0x0802
+ func ConstructPreparingPacket() (*protocol.Packet, error) {
+diff --git a/pkg/osmo/client.go b/pkg/osmo/client.go
+index 703d685..57a82e8 100644
+--- a/pkg/osmo/client.go
++++ b/pkg/osmo/client.go
+@@ -25,6 +25,7 @@ const (
+ 	StateWiFi
+ 	StateConfiguring
+ 	StateStartingRTMP
++	StateConfirming
+ 	StateStreaming
+ )
+ 
+@@ -315,7 +316,11 @@ func (c *Client) checkBattery(data []byte) {
+ 
+ func (c *Client) stateMachine(data []byte) {
+ 	if len(data) >= 11 && data[0] == 0x55 && data[8]&0x80 != 0 {
+-		c.Log.Printf("> rx state=%d seq=%02x%02x type=%02x%02x%02x\n", c.State, data[6], data[7], data[8], data[9], data[10])
++		payload := data[11:]
++		if len(payload) > 8 {
++			payload = payload[:8]
++		}
++		c.Log.Printf("> rx state=%d seq=%02x%02x type=%02x%02x%02x payload=%x\n", c.State, data[6], data[7], data[8], data[9], data[10], payload)
+ 	}
+ 	switch c.State {
+ 	case StateConnecting:
+@@ -402,7 +407,19 @@ func (c *Client) stateMachine(data []byte) {
+ 			return
+ 		}
+ 		c.reset()
+-		c.Log.Println("> Stream Requested. Monitoring.")
++		c.Log.Println("> RTMP configured. Sending start...")
++		pkt, _ := commands.ConstructStartStreamingPacket()
++		b, _ := pkt.Encode()
++		c.sendValid(b)
++		c.State = StateConfirming
++		c.pushUpdate(Update{Type: UpdateStateChange, Payload: StateConfirming})
++
++	case StateConfirming:
++		if !c.isSeq(data, 0xc9, 0xea) {
++			return
++		}
++		c.reset()
++		c.Log.Println("> Stream started. Monitoring.")
+ 		c.State = StateStreaming
+ 		c.pushUpdate(Update{Type: UpdateStateChange, Payload: StateStreaming})
+ 	}
+-- 
+2.39.5
+
