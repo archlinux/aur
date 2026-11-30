@@ -11,7 +11,7 @@
 # tarball checksum below.
 
 pkgname=snd-usb-babyface-pro-dkms
-pkgver=0.2.5
+pkgver=0.2.6
 pkgrel=1
 pkgdesc="DKMS driver for the RME Babyface Pro FS (proprietary USB mode)"
 arch=('any')
@@ -22,7 +22,7 @@ optdepends=(
     'linux-headers: build against the stock kernel'
 )
 source=("${url}/archive/v${pkgver}/babyface-pro-linux-${pkgver}.tar.gz")
-sha256sums=('19085273a900520db20116738cf11b1e7289e81c50d048df6cdd672825fbbf4c')
+sha256sums=('1c618b37d233ead2d0c5fd8bd214ccaa49d5c7eb291d7a403b91988862d6a333')
 
 package() {
     cd "${srcdir}/babyface-pro-linux-${pkgver}"
