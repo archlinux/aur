@@ -1,6 +1,6 @@
 pkgbase = agy-switch-bin
 	pkgdesc = AntiGravity Switch: manage Antigravity accounts, quotas and local usage on macOS, Windows and Linux
-	pkgver = 4.10.19
+	pkgver = 4.10.20
 	pkgrel = 1
 	url = https://github.com/anglee0323/agy-switch
 	arch = x86_64
@@ -20,9 +20,9 @@ pkgbase = agy-switch-bin
 	conflicts = agy-switch
 	options = !strip
 	options = !debug
-	source = https://github.com/anglee0323/agy-switch/releases/download/v4.10.19/agy-switch-4.10.19-linux-amd64.deb
-	source = https://raw.githubusercontent.com/anglee0323/agy-switch/v4.10.19/LICENSE
-	sha256sums = bf22ea9d653aaa2b5d102b95205cff641d5ac92c48d525552659575aef32e0bd
+	source = https://github.com/anglee0323/agy-switch/releases/download/v4.10.20/agy-switch-4.10.20-linux-amd64.deb
+	source = https://raw.githubusercontent.com/anglee0323/agy-switch/v4.10.20/LICENSE
+	sha256sums = 018077d57d154c4216e366a5a045d801d9c7ff6c11b1b7e6f3b9882a38dc3657
 	sha256sums = 6f0afc78b16f446941c6201dcc0a53e1d19dcb96b9fc2ccb497b1bf029aa3512
 
 pkgname = agy-switch-bin
