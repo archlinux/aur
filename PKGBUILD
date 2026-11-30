@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="KitchenOwl is a self-hosted grocery list and recipe manager."
 
-pkgver=0.9.0
+pkgver=0.9.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -35,7 +35,7 @@ sha256sums=('f9dedaa5f945914ec5d191e781568b785ffdbf833eef1e4f8893375595d04fac'
             '15c3bbe7db615abc3745c5d013e0c04b6e47ad48265ecdc077d59dadcdb1bffa'
             '06f7b7e317e1732feda0bce957af7bf7b8a797147d865951df21532cb949863b'
             '8ec1df01450010aefb23728c69b8ff6eb2d9ceae9e1e1464374c6f0ae36a30c1')
-sha256sums_x86_64=('7ff5db16832bced1ed5437f3108ed25e5a12f9337db2b796208a4b20c6cc4c1d')
+sha256sums_x86_64=('11155251480de061794133ba2f78d487b4339813d33e604ffb28bd2c9d76f3f0')
 
 package() {
 	cd "${srcdir}/" || exit
