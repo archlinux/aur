@@ -4,7 +4,7 @@
 
 _srcname=todo.txt-cli
 pkgname=todotxt
-pkgver=2.14.0
+pkgver=2.15.0
 pkgrel=1
 pkgdesc='Simple and extensible shell script for managing your todo.txt file'
 arch=(any)
@@ -14,9 +14,11 @@ makedepends=(git)
 optdepends=('bash-completion: tab completion')
 install=$pkgname.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('fb1a783a24c908419f3b43f855ef5749db7e90ed55ba4cd4cbd9cea2b1537e8c')
+sha256sums=('2a827473c46130479395f44c71861e8be5ff1c719944d5062474d7a8d84ba724')
 
 prepare() {
+  echo "VERSION=$pkgver" >$_srcname-$pkgver/VERSION-FILE
+
   # Rename completion file to "todo.sh"
   sed -i 's/\(todo_completion.*todo$\)/\1.sh/' $_srcname-$pkgver/Makefile
 }
@@ -31,7 +33,7 @@ check() {
 
 package() {
   make -C $_srcname-$pkgver install \
-    CONFIG_DIR="$pkgdir/etc" \
     INSTALL_DIR="$pkgdir/usr/bin" \
+    CONFIG_DIR="$pkgdir/etc" \
     BASH_COMPLETION="$pkgdir/usr/share/bash-completion/completions"
 }

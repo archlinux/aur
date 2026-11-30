@@ -1,6 +1,6 @@
 pkgbase = todotxt
 	pkgdesc = Simple and extensible shell script for managing your todo.txt file
-	pkgver = 2.14.0
+	pkgver = 2.15.0
 	pkgrel = 1
 	url = https://github.com/todotxt/todo.txt-cli
 	install = todotxt.install
@@ -8,7 +8,7 @@ pkgbase = todotxt
 	license = GPL-3.0-or-later
 	makedepends = git
 	optdepends = bash-completion: tab completion
-	source = todotxt-2.14.0.tar.gz::https://github.com/todotxt/todo.txt-cli/archive/refs/tags/v2.14.0.tar.gz
-	sha256sums = fb1a783a24c908419f3b43f855ef5749db7e90ed55ba4cd4cbd9cea2b1537e8c
+	source = todotxt-2.15.0.tar.gz::https://github.com/todotxt/todo.txt-cli/archive/refs/tags/v2.15.0.tar.gz
+	sha256sums = 2a827473c46130479395f44c71861e8be5ff1c719944d5062474d7a8d84ba724
 
 pkgname = todotxt
