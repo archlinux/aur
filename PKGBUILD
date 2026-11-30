@@ -1,7 +1,7 @@
 # Maintainer: bobo <https://aur.archlinux.org/account/bobosingle>
 
 pkgname=manis-bin
-pkgver=0.1.228
+pkgver=0.1.231
 pkgrel=1
 pkgdesc="GPUI desktop workbench for policy-based proxy routing"
 arch=('x86_64')
@@ -31,7 +31,7 @@ _upstream_pkgrel=1
 source_x86_64=(
   "manis-${pkgver}-${_upstream_pkgrel}-${CARCH}.pkg.tar.zst::https://github.com/kaigedong/Manis/releases/download/build-${pkgver}/manis-${pkgver}-${_upstream_pkgrel}-${CARCH}.pkg.tar.zst"
 )
-sha256sums_x86_64=('5d2d560484058ce9495f3b6d8b471d23e9e5073757d2feb6f4eae5613c3cbe81')
+sha256sums_x86_64=('1f9eeb1f8928c9477e8509f9fc5a76c499dc1352e58fac71f8e1d85318631b32')
 
 package() {
   cp -a "${srcdir}/usr" "${pkgdir}/"
