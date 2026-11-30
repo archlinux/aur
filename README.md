@@ -39,7 +39,7 @@ After installation, you can launch Kodo Browser:
 ## Package Information
 
 - **Package Name**: `kodo-browser-bin`
-- **Version**: 2.3.2
+- **Version**: 2.3.3
 - **Architecture**: x86_64
 - **License**: Apache-2.0
 - **Upstream**: https://github.com/qiniu/kodo-browser

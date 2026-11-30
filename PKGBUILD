@@ -1,7 +1,7 @@
 pkgname=kodo-browser-bin
 _pkgname=kodo-browser
-pkgver=2.3.2
-pkgrel=3
+pkgver=2.3.3
+pkgrel=1
 pkgdesc="Kodo Browser 为七牛对象存储（Kodo）提供类似 Windows 资源管理器的功能。用户可以很方便的浏览文件，上传下载文件，支持断点续传等。 "
 arch=('x86_64')
 url="https://github.com/qiniu/kodo-browser"
@@ -14,7 +14,7 @@ source=(
     "${_pkgname}.desktop"
 )
 sha256sums=(
-    'c0efcb569e2c49c12db16bef1327dddca69dd552d84425955419a775ff8cec7c'
+    '4a9d791500d4d6d771219d5cf2aad8479584f2552175c2349e9705bdeb736a84'
     'fd7a00eb0b70d863e1f5f1b23c2c7b0ac8c5153ca3ba2f7778a523bcf10c89a0'
     'da1d7d01a5f569c28ba1eb9f830630de5ab7598c4cbcf6f8876d9fc97af928e2'
 )
