@@ -2,8 +2,8 @@
 # Contributor: Chris Sutcliff <chris@sutcliff.me>
 # Contributor: Jonathan Bangert <jonathan@bangert.dk>
 pkgname=music-assistant-desktop
-pkgver=0.7.4
-pkgrel=2
+pkgver=0.8.0
+pkgrel=1
 pkgdesc="Music Assistant Desktop Companion App"
 arch=('x86_64')
 url="https://github.com/music-assistant/desktop-app"
@@ -23,6 +23,7 @@ depends=(
     'openssl'
     'libayatana-appindicator'
     'webkit2gtk-4.1'
+    'xdg-desktop-portal'
 )
 makedepends=(
     'cargo'
@@ -35,7 +36,7 @@ makedepends=(
 )
 conflicts=('music-assistant-desktop-git' 'music-assistant-desktop-bin' 'music-assistant-companion-git' 'music-assistant-app-git' 'music-assistant-desktop-app-git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('ee25901524fba870ad6caa295a4ee2db2ba6e807ff6daa3b82236ebe69e695dc')
+sha256sums=('e64e1b2e30cfa085ddf49d35b004d01f4847f5ed0e62b0f836fa04f143bc7874')
 # Never let makepkg put -flto in CFLAGS/CXXFLAGS/LDFLAGS here. The C sources
 # pulled in through build.rs ('cc' crate) are compiled by gcc and emit GNU IR,
 # which rust-lld cannot consume, so the final link fails on unresolved symbols.
