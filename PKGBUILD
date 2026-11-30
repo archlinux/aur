@@ -1,5 +1,5 @@
 pkgname=gitmun-bin
-pkgver=0.14.4
+pkgver=0.15.0
 pkgrel=1
 pkgdesc="A cross-platform Git GUI built with Tauri"
 arch=('x86_64')
@@ -26,13 +26,13 @@ options=('!strip' '!debug' '!emptydirs')
 install=gitmun.install
 
 source=("LICENSE.gitmun")
-source_x86_64=("https://github.com/cst8t/gitmun/releases/download/v0.14.4/gitmun_0.14.4-1_amd64.deb")
+source_x86_64=("https://github.com/cst8t/gitmun/releases/download/v0.15.0/gitmun_0.15.0-1_amd64.deb")
 sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('5b1ed6bfa0d9ee1ce8dbf6a04d6daafcd02428711f98c24615635c7be6d29fcf')
+sha256sums_x86_64=('a37c114a7f3fed714324d4c99e355eb5ee484a14c4174818f3b21a36e6168ff1')
 
 package() {
   cd "${srcdir}"
-  ar x "gitmun_0.14.4-1_amd64.deb"
+  ar x "gitmun_0.15.0-1_amd64.deb"
   local _data_tar
   _data_tar=""
   for _candidate in data.tar.zst data.tar.xz data.tar.gz data.tar.bz2; do
@@ -43,7 +43,7 @@ package() {
   done
 
   if [[ -z "${_data_tar}" ]]; then
-    echo "No data.tar.* payload found in gitmun_0.14.4-1_amd64.deb" >&2
+    echo "No data.tar.* payload found in gitmun_0.15.0-1_amd64.deb" >&2
     return 1
   fi
 
