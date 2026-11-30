@@ -1,6 +1,6 @@
 pkgbase = open-orpheus-bin
 	pkgdesc = An open-source implementation of Netease Cloud Music's Orpheus browser host.
-	pkgver = 0.20.0
+	pkgver = 0.21.0
 	pkgrel = 1
 	url = https://github.com/YUCLing/open-orpheus
 	arch = x86_64
@@ -16,13 +16,13 @@ pkgbase = open-orpheus-bin
 	depends = libdrm
 	depends = mesa
 	depends = libxcb
-	provides = open-orpheus=0.20.0
+	provides = open-orpheus=0.21.0
 	conflicts = open-orpheus
 	source = LICENSE
 	sha256sums = 4499595d653b7a9e65001bb09239e6fb5d33e650d1f9db808ce87905021e9ff8
-	source_x86_64 = open-orpheus_0.20.0-1_amd64.deb::https://github.com/YUCLing/open-orpheus/releases/download/v0.20.0/open-orpheus_0.20.0-1_amd64.deb
-	sha256sums_x86_64 = 45b46d2f8a585cc10bd0aae62fef8265f15a4f9d670f396187a2e73ad12793cd
-	source_aarch64 = open-orpheus_0.20.0-1_arm64.deb::https://github.com/YUCLing/open-orpheus/releases/download/v0.20.0/open-orpheus_0.20.0-1_arm64.deb
-	sha256sums_aarch64 = f6a1eed8ba5fdc40e76c0b38ba431a6ba732eb354e794cf81036914a37d47187
+	source_x86_64 = open-orpheus_0.21.0-1_amd64.deb::https://github.com/YUCLing/open-orpheus/releases/download/v0.21.0/open-orpheus_0.21.0-1_amd64.deb
+	sha256sums_x86_64 = 5694904b8f5da94c9b6483b249ded7085b86f94567ad3b01efb06c8f22188d6d
+	source_aarch64 = open-orpheus_0.21.0-1_arm64.deb::https://github.com/YUCLing/open-orpheus/releases/download/v0.21.0/open-orpheus_0.21.0-1_arm64.deb
+	sha256sums_aarch64 = f89135d9150c3de39c0f753ad55d297dec220cf1a995e8780297d7635a9c35c0
 
 pkgname = open-orpheus-bin
