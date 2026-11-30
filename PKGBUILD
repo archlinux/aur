@@ -2,7 +2,7 @@
 
 pkgname=python-comicfn2dict
 _pkgname="${pkgname#python-}"
-pkgver=1.1.3
+pkgver=1.1.4
 pkgrel=1
 pkgdesc='Parse common comic filenames and return a dict of metadata attributes'
 arch=(any)
@@ -25,7 +25,7 @@ checkdepends=(
 )
 options=(!debug)
 source=("https://files.pythonhosted.org/packages/source/${_pkgname::1}/${_pkgname}/${_pkgname}-${pkgver}.tar.gz")
-sha256sums=('355cf56f3a57f5c8e4d64256882d1264927e56a4445cf50361f8c0954e5321ab')
+sha256sums=('659b27ee5b404f8d873cc65bcb800c9e382fd8b7b767216f338854e551535c2e')
 
 build() {
   cd "${_pkgname}-${pkgver}"

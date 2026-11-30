@@ -1,6 +1,6 @@
 pkgbase = python-comicfn2dict
 	pkgdesc = Parse common comic filenames and return a dict of metadata attributes
-	pkgver = 1.1.3
+	pkgver = 1.1.4
 	pkgrel = 1
 	url = https://github.com/ajslater/comicfn2dict
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = python-comicfn2dict
 	makedepends = python-wheel
 	depends = python
 	options = !debug
-	source = https://files.pythonhosted.org/packages/source/c/comicfn2dict/comicfn2dict-1.1.3.tar.gz
-	sha256sums = 355cf56f3a57f5c8e4d64256882d1264927e56a4445cf50361f8c0954e5321ab
+	source = https://files.pythonhosted.org/packages/source/c/comicfn2dict/comicfn2dict-1.1.4.tar.gz
+	sha256sums = 659b27ee5b404f8d873cc65bcb800c9e382fd8b7b767216f338854e551535c2e
 
 pkgname = python-comicfn2dict
