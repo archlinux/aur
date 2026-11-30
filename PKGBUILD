@@ -2,7 +2,7 @@
 
 _name=gds2palace
 pkgname=python-${_name}
-pkgver=0.13.0
+pkgver=0.13.1
 pkgrel=1
 pkgdesc="Create AWS Palace (FEM Solver) model from GDSII layout files"
 arch=(any)
@@ -32,7 +32,7 @@ optdepends=(
 
 # FIXME: v0.9.1 isn't tagged, use the commit directly)
 source=("${_name}::git+${url}#tag=v${pkgver}")
-b2sums=('660bdb3e5e4a500deea22c09477a20409df00f46edbf983ad53df0dc46bfb41c258ba68d9c582a0769dc82dc2a8c190d68bd248b0d42fc7a7b19f877c9080eba')
+b2sums=('0b9128202f6434f800cd470513cb5c3e8539d630a68330e802fbecae8336c2f7c306e552d3988507787f3f84467e11498459e23731a513d3f4c279a7d06fe0be')
 
 build() {
     cd "${_name}"
