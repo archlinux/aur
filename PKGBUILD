@@ -2,7 +2,7 @@
 
 pkgname=python-pylink-square
 _name=${pkgname#python-}
-pkgver=2.0.2
+pkgver=2.1.1
 pkgrel=1
 pkgdesc="Python interface for the SEGGER J-Link"
 arch=(any)
@@ -38,7 +38,7 @@ options=('!strip' '!debug')
 # source=($pkgname-$pkgver.tar.gz::https://github.com/square/pylink/archive/refs/tags/v$pkgver.tar.gz)
 source=("${_name}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz"
   "0001-fix-import-mock.patch")
-sha512sums=('cfca93e8b1e0adc13d16cf3793be49e5a353bfef91559cfed559c231534a91c808fe90d79bf50e2d23f13ad1d31e4e99f5c639ec1c0b82ed5bd42e2648f43a83'
+sha512sums=('2e8f724c1784e067e9618f201d49581aecb311e74b3f6fb74e8f89d49431cb4f2bfd5d1342f374d315536dc3822e13af09a5290d3067e35251089b1ce0862900'
             'b61584eccd29d9087bf668377cd4220b0c45d00039b46bcfa1454b244a36eecaa3f5643f31adbc4c575ebe815fb119bbb92a4b926a918647bb03f0adbd49c64b')
 
 prepare() {
