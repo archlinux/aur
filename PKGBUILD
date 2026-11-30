@@ -1,5 +1,6 @@
-# skwir's Arch packages built from main, for the AUR (ADR-040): those
-# ../PKGBUILD makes from a release, from the repository's last commit.
+# skwir's Arch packages built from main, for the AUR (ADR-040, ADR-041
+# amended): those ../PKGBUILD makes from a release, from the repository's
+# last commit, each named with -git and standing for the release's.
 # Their build and package functions are that PKGBUILD's, word for word
 # but for the folder and what they provide (release-tools-check compares
 # them); the PDFium they carry is the one the commit pins, which prepare()
@@ -8,8 +9,14 @@
 # Maintainer: venator <venator at tutamail dot com>
 
 pkgbase=skwir-git
-pkgname=(skwir-git skwir-mermaid-git skwir-math-git skwir-mupdf-git)
-pkgver=0.7.2.r0.gf211376
+pkgname=(
+  skwir-minimal-git skwir-documents-git skwir-media-git
+  skwir-maps-models-git skwir-remote-git skwir-tools-git
+  skwir-print-git skwir-heif-git skwir-tree-sitter-git
+  skwir-wasm-git skwir-poppler-git skwir-mupdf-git skwir-git
+  skwir-full-git skwir-mermaid-git skwir-math-git
+)
+pkgver=0.8.0.r0.gf13268f
 pkgrel=1
 pkgdesc='An augmented file manager, for humans and agents (its last commit)'
 arch=('x86_64' 'aarch64')
@@ -59,6 +66,10 @@ build() {
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
   . tools/build/order-link-env.sh
+  # Its helpers are named by the packages that hold them where one is
+  # missing, with this base's suffix (skwir_platform::packaged, ADR-041
+  # amended): skwir-documents-git, not the release's.
+  export SKWIR_PACKAGES=linux-git
   # shellcheck disable=SC2046 # one `-p name` per program
   cargo build --frozen --profile dist $(sed 's/^/-p /' tools/package/programs)
   # The desktop entry and the metainfo in every language translated
@@ -66,9 +77,21 @@ build() {
   tools/package/linux/l10n.sh merge target/l10n
 }
 
-package_skwir-git() {
-  provides=("skwir=$pkgver")
-  conflicts=('skwir')
+# A package's licence and the notices of what its programs link, the
+# source's (ADR-063), in the folder named as the package is, whichever
+# base made it: skwir looks in skwir-minimal's for its own
+# (crates/platform/src/about.rs).
+_licences() {
+  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$1/"
+  if [ -f "tools/package/notices/$1/THIRD-PARTY-NOTICES" ]; then
+    install -Dm644 "tools/package/notices/$1/THIRD-PARTY-NOTICES" -t "$pkgdir/usr/share/licenses/$1/"
+  fi
+}
+
+package_skwir-minimal-git() {
+  provides=("skwir-minimal=$pkgver")
+  conflicts=('skwir-minimal')
+  pkgdesc='An augmented file manager, for humans and agents: the program alone'
   # What its programs link, and what skwir opens at run time (the Vulkan
   # loader and a driver for it, fontconfig).
   depends=(
@@ -76,62 +99,20 @@ package_skwir-git() {
     'fontconfig' 'vulkan-icd-loader' 'vulkan-driver' 'libarchive'
   )
   optdepends=(
-    'gstreamer: audio and video playback'
-    'gst-plugins-base-libs: audio and video playback'
-    'gst-plugins-base: audio and video playback'
-    'gst-plugins-good: more audio and video formats'
-    'gst-plugins-bad: more audio and video formats'
-    'gst-plugins-ugly: more audio and video formats'
-    'gst-libav: more audio and video formats'
-    'poppler-glib: PDFs through Poppler, beside the PDFium skwir carries'
-    'djvulibre: DjVu through DjVuLibre, beside the djvu-rs reader skwir carries'
-    'libheif: HEIC and AVIF pictures shown sharp at any size'
-    'skwir-mermaid: Mermaid diagrams drawn in Markdown previews'
-    'skwir-math: formulas typeset in Markdown, notebooks and HTML'
-    'skwir-mupdf: the MuPDF engine, PDFs and books laid out into pages'
+    'skwir-git: every feature that shows with nothing added'
     'bubblewrap: LibreOffice, ImageMagick and thumbnailers run isolated'
-    'libreoffice-fresh: office documents shown as pages'
-    'pandoc-cli: text documents read by Pandoc'
     'imagemagick: pictures no thumbnailer draws'
     'ffmpeg: still frames of films'
-    'perl-image-exiftool: writing and removing pictures locations'
     'plocate: instant name searches over whole disks'
-    'skwird: name searches answered from an index kept current'
     'udisks2: unmounting volumes from the sidebar'
-    'sshfs: opening sftp:// addresses through your ssh'
-    'rclone: opening rclone remotes, s3:// and servers that ask a password'
-    'gvfs: opening smb://, dav://, ftp:// and other addresses through GVfs'
-    'gvfs-smb: Windows shares through GVfs'
-    'gvfs-mtp: phones over MTP'
-    'gvfs-gphoto2: cameras'
-    'gvfs-afc: iPhones'
-    'gvfs-nfs: NFS shares through GVfs'
-    'kio-fuse: smb://, dav:// and ftp:// through KIO on KDE Plasma'
-    'rsync: copies to and from sftp servers in batches'
-    'fuse3: rclone mounts, and phones KDE holds'
-    'avahi: servers nearby, a NAS or a Mac'
-    'wsdd: Windows PCs nearby'
     "inter-font: skwir's own interface font, when chosen"
     "ttf-jetbrains-mono: skwir's own code font, when chosen"
   )
-  # skwir's own, PDFium's, and the Poppler and DjVuLibre readers': a
-  # program linking Poppler (GPL v2 or v3) or DjVuLibre (GPL v2 or later)
-  # with code under Apache-2.0 is under the GPL v3 (ADR-042, ADR-061).
-  license=('Apache-2.0' 'BSD-3-Clause' 'GPL-3.0-only' 'LGPL-2.1-only')
   cd skwir
   install -Dm755 target/dist/skwir "$pkgdir/usr/bin/skwir"
   # Started under this name, skwir is `skwir view` (ADR-151).
   ln -s skwir "$pkgdir/usr/bin/skw"
-  while read -r program; do
-    case "$program" in
-    skwir | skwir-mermaid-worker | skwir-math-worker | skwir-mupdf-worker) ;;
-    *) install -Dm755 "target/dist/$program" -t "$pkgdir/usr/lib/skwir/" ;;
-    esac
-  done < tools/package/programs
-  install -Dm755 "$srcdir/lib/libpdfium.so" -t "$pkgdir/usr/lib/skwir/"
-  # skwir's folders, which it looks in for its licences
-  # (crates/platform/src/about.rs) whichever package holds it.
-  install -Dm644 "$srcdir/LICENSE" "$srcdir"/licenses/* -t "$pkgdir/usr/share/licenses/skwir/pdfium/"
+  install -Dm755 target/dist/skwir-archive-worker -t "$pkgdir/usr/lib/skwir/"
   install -Dm644 target/l10n/applications/org.skwir.skwir.desktop -t "$pkgdir/usr/share/applications/"
   install -Dm644 target/l10n/applications/org.skwir.skwir.view.desktop -t "$pkgdir/usr/share/applications/"
   install -Dm644 target/l10n/metainfo/org.skwir.skwir.metainfo.xml -t "$pkgdir/usr/share/metainfo/"
@@ -140,43 +121,226 @@ package_skwir-git() {
   install -Dm644 tools/package/linux/skwir.portal -t "$pkgdir/usr/share/xdg-desktop-portal/portals/"
   install -Dm644 tools/package/linux/org.freedesktop.impl.portal.desktop.skwir.service -t "$pkgdir/usr/share/dbus-1/services/"
   install -Dm644 crates/ui/assets/org.skwir.skwir.svg -t "$pkgdir/usr/share/icons/hicolor/scalable/apps/"
-  install -Dm644 README.md -t "$pkgdir/usr/share/doc/skwir/"
-  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/skwir/"
-  # The notices of what its programs link, the source's (ADR-063): Arch's
-  # skwir holds helpers Debian's ships apart.
-  install -Dm644 tools/package/notices/arch/skwir/THIRD-PARTY-NOTICES -t "$pkgdir/usr/share/licenses/skwir/"
+  install -Dm644 README.md -t "$pkgdir/usr/share/doc/skwir-minimal/"
+  _licences skwir-minimal
 }
 
-package_skwir-mermaid-git() {
-  provides=("skwir-mermaid=$pkgver")
-  conflicts=('skwir-mermaid')
-  pkgdesc="Mermaid diagrams drawn in skwir's Markdown previews"
-  depends=('skwir-git' 'libgcc' 'glibc')
+package_skwir-documents-git() {
+  provides=("skwir-documents=$pkgver")
+  # The packages merged into it before 0.7.3, compared with pkgver(),
+  # which is `git describe`: built from a tree whose last tag is before
+  # v0.8.0 (0.7.2.rN), its own skwir-mermaid-git and skwir-math-git are
+  # below 0.7.3 too, and the base conflicts with itself. aur-prepare
+  # publishes it from the release's tag, after which every build is newer.
+  conflicts=(
+    'skwir-documents' 'skwir-mermaid<0.7.3' 'skwir-math<0.7.3'
+    'skwir-mermaid-git<0.7.3' 'skwir-math-git<0.7.3'
+  )
+  pkgdesc="skwir's documents and reading: PDFs through PDFium, DjVu, Mermaid diagrams and formulas"
+  depends=('skwir-minimal-git' 'skwir-print-git' 'libgcc' 'glibc' 'djvulibre')
+  optdepends=(
+    'libreoffice-fresh: office documents shown as pages'
+    'pandoc-cli: text documents read by Pandoc'
+  )
+  # Its helpers were skwir's own, and Mermaid's and the formulas' packages
+  # of their own, up to 0.7.2 (tools/package/packages' `merged`): their
+  # packages of before conflict with it, those made below hold nothing.
+  replaces=('skwir-mermaid-git' 'skwir-math-git')
+  # skwir's own, PDFium's, the DjVuLibre reader's (a program linking
+  # DjVuLibre, GPL v2 or later, with code under Apache-2.0 is under the
+  # GPL v3, ADR-061) and KaTeX's fonts', which the formulas' helper
+  # carries.
+  license=('Apache-2.0' 'BSD-3-Clause' 'GPL-3.0-only' 'OFL-1.1')
   cd skwir
-  install -Dm755 target/dist/skwir-mermaid-worker -t "$pkgdir/usr/lib/skwir/"
-  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/skwir-mermaid/"
-  install -Dm644 tools/package/notices/skwir-mermaid/THIRD-PARTY-NOTICES -t "$pkgdir/usr/share/licenses/skwir-mermaid/"
+  for program in skwir-pdf-worker skwir-djvu-worker skwir-djvulibre-worker skwir-mermaid-worker skwir-math-worker; do
+    install -Dm755 "target/dist/$program" -t "$pkgdir/usr/lib/skwir/"
+  done
+  install -Dm755 "$srcdir/lib/libpdfium.so" -t "$pkgdir/usr/lib/skwir/"
+  install -Dm644 "$srcdir/LICENSE" "$srcdir"/licenses/* -t "$pkgdir/usr/share/licenses/skwir-documents/pdfium/"
+  _licences skwir-documents
 }
 
-package_skwir-math-git() {
-  provides=("skwir-math=$pkgver")
-  conflicts=('skwir-math')
-  pkgdesc="Formulas typeset in skwir's Markdown, notebook and HTML previews"
-  depends=('skwir-git' 'libgcc' 'glibc')
+package_skwir-media-git() {
+  provides=("skwir-media=$pkgver")
+  conflicts=('skwir-media')
+  pkgdesc="skwir's audio and video player, through GStreamer"
+  # Its probe asks for GStreamer's playback (base); good and libav play
+  # most files. The bad and ugly sets, for the rest, are skwir-full's:
+  # the player says when a file needs them (ADR-041 amended).
+  depends=(
+    'skwir-minimal-git' 'libgcc' 'glibc' 'gstreamer' 'gst-plugins-base-libs'
+    'gst-plugins-base' 'gst-plugins-good' 'gst-libav'
+  )
+  optdepends=(
+    'gst-plugins-bad: more audio and video formats'
+    'gst-plugins-ugly: more audio and video formats'
+  )
   cd skwir
-  install -Dm755 target/dist/skwir-math-worker -t "$pkgdir/usr/lib/skwir/"
-  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/skwir-math/"
-  install -Dm644 tools/package/notices/skwir-math/THIRD-PARTY-NOTICES -t "$pkgdir/usr/share/licenses/skwir-math/"
+  install -Dm755 target/dist/skwir-media-worker -t "$pkgdir/usr/lib/skwir/"
+  _licences skwir-media
+}
+
+package_skwir-maps-models-git() {
+  provides=("skwir-maps-models=$pkgver")
+  conflicts=('skwir-maps-models')
+  pkgdesc="skwir's 3D models, drawings and G-code drawn in its previews"
+  depends=('skwir-minimal-git' 'libgcc' 'glibc')
+  optdepends=('perl-image-exiftool: writing and removing pictures locations')
+  # The STEP reader the model helper is built with (ogeom) is under the
+  # LGPL 2.1.
+  license=('Apache-2.0' 'LGPL-2.1-only')
+  cd skwir
+  install -Dm755 target/dist/skwir-model-worker -t "$pkgdir/usr/lib/skwir/"
+  _licences skwir-maps-models
+}
+
+package_skwir-remote-git() {
+  provides=("skwir-remote=$pkgver")
+  conflicts=('skwir-remote')
+  pkgdesc="skwir's remote folders, through sshfs and GVfs, and the phones KDE holds"
+  # What remote folders mount through (ADR-077): sshfs for sftp://, GVfs
+  # for SMB and the other addresses, and the FUSE the phone helper needs.
+  depends=('skwir-minimal-git' 'libgcc' 'glibc' 'fuse3' 'sshfs' 'gvfs' 'gvfs-smb')
+  optdepends=(
+    'rclone: opening rclone remotes, s3:// and servers that ask a password'
+    'gvfs-mtp: phones over MTP'
+    'gvfs-gphoto2: cameras'
+    'gvfs-afc: iPhones'
+    'gvfs-nfs: NFS shares through GVfs'
+    'kio-fuse: smb://, dav:// and ftp:// through KIO on KDE Plasma'
+    'rsync: copies to and from sftp servers in batches'
+    'avahi: servers nearby, a NAS or a Mac'
+    'wsdd: Windows PCs nearby'
+  )
+  cd skwir
+  install -Dm755 target/dist/skwir-kmtp-worker -t "$pkgdir/usr/lib/skwir/"
+  _licences skwir-remote
+}
+
+package_skwir-tools-git() {
+  provides=("skwir-tools=$pkgver")
+  conflicts=('skwir-tools')
+  pkgdesc="skwir's tools: Git's state and histories beside the files"
+  depends=('skwir-minimal-git' 'skwir-print-git' 'libgcc' 'glibc')
+  cd skwir
+  install -Dm755 target/dist/skwir-git-worker -t "$pkgdir/usr/lib/skwir/"
+  _licences skwir-tools
+}
+
+package_skwir-print-git() {
+  provides=("skwir-print=$pkgver")
+  conflicts=('skwir-print')
+  pkgdesc="skwir's printing, booklets and Smaller copies"
+  depends=('skwir-minimal-git' 'libgcc' 'glibc')
+  cd skwir
+  install -Dm755 target/dist/skwir-print-worker -t "$pkgdir/usr/lib/skwir/"
+  _licences skwir-print
+}
+
+package_skwir-heif-git() {
+  provides=("skwir-heif=$pkgver")
+  conflicts=('skwir-heif')
+  pkgdesc='HEIC and AVIF pictures read by libheif for skwir'
+  depends=('skwir-minimal-git' 'libgcc' 'glibc' 'libheif')
+  cd skwir
+  install -Dm755 target/dist/skwir-heif-worker -t "$pkgdir/usr/lib/skwir/"
+  _licences skwir-heif
+}
+
+package_skwir-tree-sitter-git() {
+  provides=("skwir-tree-sitter=$pkgver")
+  conflicts=('skwir-tree-sitter')
+  pkgdesc='Code colored in skwir by the tree-sitter grammars editors installed'
+  depends=('skwir-minimal-git' 'libgcc' 'glibc')
+  cd skwir
+  install -Dm755 target/dist/skwir-tree-sitter-worker -t "$pkgdir/usr/lib/skwir/"
+  _licences skwir-tree-sitter
+}
+
+package_skwir-wasm-git() {
+  provides=("skwir-wasm=$pkgver")
+  conflicts=('skwir-wasm')
+  pkgdesc="skwir's plugins from outside that run as WebAssembly modules"
+  depends=('skwir-minimal-git' 'libgcc' 'glibc')
+  cd skwir
+  install -Dm755 target/dist/skwir-module-worker -t "$pkgdir/usr/lib/skwir/"
+  _licences skwir-wasm
+}
+
+package_skwir-poppler-git() {
+  provides=("skwir-poppler=$pkgver")
+  conflicts=('skwir-poppler')
+  pkgdesc="skwir's PDF reader through Poppler"
+  depends=('skwir-minimal-git' 'libgcc' 'glibc' 'poppler-glib' 'cairo' 'glib2')
+  # skwir's code, linking Poppler (GPL v2 or v3, ADR-042).
+  license=('GPL-3.0-only')
+  cd skwir
+  install -Dm755 target/dist/skwir-poppler-worker -t "$pkgdir/usr/lib/skwir/"
+  _licences skwir-poppler
 }
 
 package_skwir-mupdf-git() {
   provides=("skwir-mupdf=$pkgver")
   conflicts=('skwir-mupdf')
   pkgdesc="skwir's MuPDF engine: PDFs, and books laid out into pages"
-  depends=('skwir-git' 'libgcc' 'glibc')
+  depends=('skwir-minimal-git' 'libgcc' 'glibc')
   # skwir's code, linking MuPDF (ADR-014).
   license=('AGPL-3.0-or-later')
   cd skwir
   install -Dm755 target/dist/skwir-mupdf-worker -t "$pkgdir/usr/lib/skwir/"
-  install -Dm644 tools/package/notices/skwir-mupdf/THIRD-PARTY-NOTICES -t "$pkgdir/usr/share/licenses/skwir-mupdf/"
+  _licences skwir-mupdf
+}
+
+package_skwir-git() {
+  provides=("skwir=$pkgver")
+  conflicts=('skwir')
+  # Every feature that shows with nothing added (ADR-041 amended): a
+  # package holding only its licence, depending on its tier's packages.
+  depends=(
+    'skwir-minimal-git' 'skwir-documents-git' 'skwir-media-git' 'skwir-maps-models-git'
+    'skwir-remote-git' 'skwir-tools-git' 'skwir-print-git' 'skwir-heif-git' 'skwir-tree-sitter-git'
+  )
+  optdepends=(
+    'skwird: name searches answered from an index kept current'
+    'skwir-full-git: the other PDF engines, WebAssembly plugins, more audio and video formats'
+  )
+  cd skwir
+  _licences skwir
+}
+
+package_skwir-full-git() {
+  provides=("skwir-full=$pkgver")
+  conflicts=('skwir-full')
+  pkgdesc='An augmented file manager, for humans and agents, with everything it can use'
+  depends=(
+    'skwir-git' 'skwir-wasm-git' 'skwir-poppler-git' 'skwir-mupdf-git'
+    'gst-plugins-bad' 'gst-plugins-ugly'
+  )
+  optdepends=('skwird: name searches answered from an index kept current')
+  cd skwir
+  _licences skwir-full
+}
+
+# The packages merged into skwir-documents (tools/package/packages'
+# `merged`), holding only their licence and depending on it: an AUR
+# helper that updates what is installed, with `pacman -U`, which leaves
+# `replaces` to repositories, updates them to these and installs
+# skwir-documents-git in the same transaction, which takes their files.
+# Once skwir is updated they can be removed.
+package_skwir-mermaid-git() {
+  provides=("skwir-mermaid=$pkgver")
+  conflicts=('skwir-mermaid')
+  pkgdesc='A transitional package: skwir-documents holds Mermaid diagrams now; it can be removed'
+  depends=('skwir-documents-git')
+  cd skwir
+  _licences skwir-mermaid
+}
+
+package_skwir-math-git() {
+  provides=("skwir-math=$pkgver")
+  conflicts=('skwir-math')
+  pkgdesc='A transitional package: skwir-documents holds the formulas now; it can be removed'
+  depends=('skwir-documents-git')
+  cd skwir
+  _licences skwir-math
 }
