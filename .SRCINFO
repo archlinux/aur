@@ -1,0 +1,28 @@
+pkgbase = nodejs-lts-iron-bin
+	pkgdesc = Evented I/O for V8 javascript (LTS release: Iron)
+	pkgver = 20.20.2
+	pkgrel = 1
+	url = https://nodejs.org
+	arch = x86_64
+	arch = armv7h
+	arch = aarch64
+	license = MIT
+	depends = openssl-3
+	depends = zlib
+	depends = icu
+	depends = libuv
+	depends = c-ares
+	depends = brotli
+	depends = libnghttp2
+	depends = zstd
+	optdepends = npm: nodejs package manager
+	provides = nodejs=20.20.2
+	conflicts = nodejs
+	source_x86_64 = nodejs-lts-iron_20.20.2_x86_64.tar.xz::https://nodejs.org/dist/v20.20.2/node-v20.20.2-linux-x64.tar.xz
+	sha256sums_x86_64 = df770b2a6f130ed8627c9782c988fda9669fa23898329a61a871e32f965e007d
+	source_armv7h = nodejs-lts-iron_20.20.2_armv7h.tar.xz::https://nodejs.org/dist/v20.20.2/node-v20.20.2-linux-armv7l.tar.xz
+	sha256sums_armv7h = f704ce75d9a194c30c378049b516000e49612c2f046ac83c7435eb33ec2926f0
+	source_aarch64 = nodejs-lts-iron_20.20.2_aarch64.tar.xz::https://nodejs.org/dist/v20.20.2/node-v20.20.2-linux-arm64.tar.xz
+	sha256sums_aarch64 = 73093db209e4e9e09dd7d15a47aeaab1b74833830df03efa5f942a1122c5fa71
+
+pkgname = nodejs-lts-iron-bin
