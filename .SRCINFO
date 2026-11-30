@@ -1,6 +1,6 @@
 pkgbase = rbw-enhanced
 	pkgdesc = Unofficial Bitwarden client: TUI, full editing, howdy/fingerprint/PIN unlock, persistent login (rbw fork)
-	pkgver = 1.15.0.r62.ga36085b
+	pkgver = 1.15.0.r63.gb701992
 	pkgrel = 1
 	url = https://github.com/rylos/rbw
 	arch = x86_64
@@ -15,10 +15,10 @@ pkgbase = rbw-enhanced
 	optdepends = fprintd: fingerprint unlock through polkit
 	optdepends = openssh: create ssh key items
 	optdepends = dotool: type credentials from rbw tui (or wtype, ydotool, xdotool)
-	provides = rbw=1.15.0.r62.ga36085b
+	provides = rbw=1.15.0.r63.gb701992
 	conflicts = rbw
 	options = !lto
-	source = rbw-a36085ba6fb49ffc519ba83460e0d6b15dc19371.tar.gz::https://github.com/rylos/rbw/archive/a36085ba6fb49ffc519ba83460e0d6b15dc19371.tar.gz
-	sha256sums = 3db9c2055297f2e8f000d6bac17058774ab3496fd74bfbd014633789a3225642
+	source = rbw-b701992b737502d01a52378ec239dc1512c7dfc1.tar.gz::https://github.com/rylos/rbw/archive/b701992b737502d01a52378ec239dc1512c7dfc1.tar.gz
+	sha256sums = 3ee19905ee021ad658665b8c2d7ed5cd7ca875f9a1bb327206fa367f2ee137e7
 
 pkgname = rbw-enhanced
