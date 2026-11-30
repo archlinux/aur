@@ -3,7 +3,7 @@
 pkgname=quark-ide-git
 _pkgname=quark-ide
 _gitname=Quark
-pkgver=0.1.0.r4.gff32c1d
+pkgver=r37.ff32c1d
 pkgrel=1
 pkgdesc='A batteries-included IDE written in Rust with Tauri, Leptos, and Tailwind CSS'
 arch=('x86_64' 'aarch64')
