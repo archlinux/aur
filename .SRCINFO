@@ -1,0 +1,20 @@
+pkgbase = mavi-bin
+	pkgdesc = MilkDrop presets for any music, drawn in your terminal (prebuilt binary)
+	pkgver = 0.2.2
+	pkgrel = 1
+	url = https://github.com/LargeModGames/mavi
+	arch = x86_64
+	license = MIT
+	depends = alsa-lib
+	depends = pipewire
+	depends = vulkan-icd-loader
+	depends = gcc-libs
+	depends = glibc
+	provides = mavi
+	conflicts = mavi
+	options = !strip
+	options = !debug
+	source_x86_64 = mavi-0.2.2-x86_64.tar.gz::https://github.com/LargeModGames/mavi/releases/download/v0.2.2/mavi-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 06de50da5d306a010934eeca1c0c75316e77bde2afcd93411b6d10f0214a2240
+
+pkgname = mavi-bin
