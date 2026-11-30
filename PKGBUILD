@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=ggtree
-_pkgver=4.2.1
+_pkgver=4.4.0
 pkgname=r-${_pkgname,,}
-pkgver=4.2.1
+pkgver=4.4.0
 pkgrel=1
 pkgdesc='an R package for visualization of tree and annotation data'
 arch=('any')
@@ -25,6 +25,7 @@ depends=(
   r-tidyr
   r-tidytree
   r-treeio
+  r-treelayout
   r-yulab.utils
 )
 optdepends=(
@@ -42,7 +43,7 @@ optdepends=(
   r-tibble
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('241506075f4fd5828421aea7c37aa5b70d04e6dfdb1fc7fd3df0a02b2dff7cc0')
+sha256sums=('49ddec2a74ec7dffbf4c9450703ef24c5518166e8ed4d991f45dcccafb221944')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"

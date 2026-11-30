@@ -1,6 +1,6 @@
 pkgbase = r-ggtree
 	pkgdesc = an R package for visualization of tree and annotation data
-	pkgver = 4.2.1
+	pkgver = 4.4.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/ggtree
 	arch = any
@@ -20,6 +20,7 @@ pkgbase = r-ggtree
 	depends = r-tidyr
 	depends = r-tidytree
 	depends = r-treeio
+	depends = r-treelayout
 	depends = r-yulab.utils
 	optdepends = r-biostrings
 	optdepends = r-emojifont
@@ -33,7 +34,7 @@ pkgbase = r-ggtree
 	optdepends = r-shadowtext
 	optdepends = r-testthat
 	optdepends = r-tibble
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/ggtree_4.2.1.tar.gz
-	sha256sums = 241506075f4fd5828421aea7c37aa5b70d04e6dfdb1fc7fd3df0a02b2dff7cc0
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/ggtree_4.4.0.tar.gz
+	sha256sums = 49ddec2a74ec7dffbf4c9450703ef24c5518166e8ed4d991f45dcccafb221944
 
 pkgname = r-ggtree
