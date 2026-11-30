@@ -3,7 +3,7 @@
 # Contributor: Olivier Biesmans <o dot archlinux at biesmans dot fr>
 
 pkgname=certigo
-pkgver=1.18.1
+pkgver=1.18.2
 pkgrel=1
 pkgdesc='A utility to examine and validate certificates in a variety of formats'
 arch=('x86_64' 'i686')
@@ -12,7 +12,7 @@ license=('MIT')
 makedepends=('go' 'git')
 depends=('glibc')
 source=("${pkgname}-${pkgver}.tar.gz"::"https://github.com/square/${pkgname}/archive/v${pkgver}.tar.gz")
-b2sums=('089c2e90d0e44ea7ce7750f028a872431c2189795dd872deb9e817dc8fb2bf181b813fbb95f008cf8d7e9eb9674cdeddac73893f336dcd0cd68cabb72b7d98a4')
+b2sums=('c480b23d6df4fc721cdf1b65ec94bcb6b57ec2486e64f3e5d8e34ebca592d1c15ffe4786e955938194d0aa3813287c2986f39a65e4a0055ad5b69b6202af2b37')
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"
