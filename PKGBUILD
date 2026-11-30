@@ -1,14 +1,13 @@
 # Maintainer: Rubin Simons <me@rubin55.org>
 
 pkgname=ares-commander
-pkgver=2022.3.1.4085
+pkgver=2024.3.1.4106
 pkgrel=1
 pkgdesc="DWG compatible 2D and 3D CAD software"
 url="https://www.graebert.com/cad-software/ares-commander/"
 arch=(x86_64)
 license=(LicenseRef-Graebert)
 depends=(
-  alsa-lib
   dbus
   expat
   fontconfig
@@ -17,44 +16,51 @@ depends=(
   glibc
   harfbuzz
   hicolor-icon-theme
+  jbigkit
   libcups
   libgcc
   libglvnd
   libice
-  libpulse
+  libjpeg-turbo
   libsm
   libstdc++
   libx11
   libxcb
+  libxcomposite
+  libxdamage
+  libxext
+  libxfixes
   libxkbcommon
   libxkbcommon-x11
   libxml2-legacy
-  libxrender
+  libxrandr
   libxslt
-  libxss
-  minizip
+  libxtst
   nspr
   nss
-  opus
-  pcre
-  util-linux-libs
+  pcre2
+  xcb-util-image
+  xcb-util-keysyms
+  xcb-util-renderutil
+  xcb-util-wm
   zlib
+  zstd
 )
 # Prebuilt binaries; do not strip them or make a debug package.
 options=(!strip !debug)
-# The product year can differ from the version year
-_year=2023
+_year=${pkgver%%.*}
 _app="ARES Commander $_year"
-source=("https://files.graebert.com/ares/$pkgver/ARES-Commander-$_year-$pkgver-64.tbz2")
-sha256sums=('6d8a794b349dbf8005ed86ca9ea05c1f2142d51877f0b798afcff5dc806910b8')
+_src=ARES-Commander-$_year-${pkgver#20}-x86_64
+source=("https://files.graebert.com/ares/$pkgver/$_src.tbz2")
+sha256sums=('1c3c6b520b533dfeebcbaa688fedf0f9aa1adf125f85cec2009406e1a94884ae')
 
 package() {
-  cd "ARES-Commander-$_year-$pkgver-64/opt/graebert-gmbh/$_app"
+  cd "$_src/opt/graebert-gmbh/$_app"
   install -d "$pkgdir/opt/$pkgname"
   cp -a --no-preserve=ownership . "$pkgdir/opt/$pkgname"
 
-  # TD_PdfExport.tx links the Debian file name of libpcre
-  ln -s /usr/lib/libpcre.so.1 "$pkgdir/opt/$pkgname/Libraries/libpcre.so.3"
+  # The included libtiff links the Debian file name of libjbig
+  ln -s /usr/lib/libjbig.so.2.2 "$pkgdir/opt/$pkgname/Libraries/libjbig.so.0"
 
   # The license activation writes here, as the user
   install -dm1777 "$pkgdir/var/opt/graebert-gmbh/ares-commander-edition/licence"
