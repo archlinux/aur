@@ -1,7 +1,7 @@
 # Maintainer: Balasubramanian Periannan <balathepharmacist@gmail.com>
 pkgname=lixplore-cli
-pkgver=1.2.3
-pkgrel=2
+pkgver=1.2.4
+pkgrel=1
 pkgdesc="Academic Literature Search & Export CLI Tool - Search PubMed, arXiv, Crossref, DOAJ, EuropePMC"
 arch=('any')
 url="https://github.com/pryndor/Lixplore_cli"
@@ -21,7 +21,7 @@ makedepends=(
     'python-setuptools'
 )
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/pryndor/Lixplore_cli/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('6159d728caa1b9c91161d52157d3868742ebf602f009c7be3792e600c1bbe2f5')
+sha256sums=('70d3256a3199b1b8de9923713ca503c0aed3d47e859a005a686fee7b2685635b')
 
 build() {
     cd "Lixplore_cli-${pkgver}"
