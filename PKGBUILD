@@ -1,7 +1,7 @@
 # Maintainer: Coobyk <coobyk@github>
 
 pkgname=gpu-screen-recorder-gpui
-pkgver=5.7.12
+pkgver=5.7.13
 pkgrel=1
 pkgdesc="GPUI (Rust) frontend for gpu-screen-recorder"
 arch=('x86_64')
@@ -34,7 +34,7 @@ makedepends=(
 # Mutually exclusive with the prebuilt package.
 conflicts=('gpu-screen-recorder-gpui-bin')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('8b6e52b3cb5a009e2acd1120d1a3d9c171d33af9f1fd808489eecc14d94ac7d8')
+sha256sums=('2ea8867c7a94a227a39f33b7a2bb1cbd69984adfa01c198afc54c867393ff4b6')
 
 build() {
     cd "$pkgname-$pkgver"

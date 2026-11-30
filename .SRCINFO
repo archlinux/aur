@@ -1,6 +1,6 @@
 pkgbase = gpu-screen-recorder-gpui
 	pkgdesc = GPUI (Rust) frontend for gpu-screen-recorder
-	pkgver = 5.7.12
+	pkgver = 5.7.13
 	pkgrel = 1
 	url = https://github.com/Coobyk/gpu-screen-recorder-gpui
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = gpu-screen-recorder-gpui
 	depends = libxdmcp
 	conflicts = gpu-screen-recorder-gpui-bin
 	options = !lto
-	source = gpu-screen-recorder-gpui-5.7.12.tar.gz::https://github.com/Coobyk/gpu-screen-recorder-gpui/archive/v5.7.12.tar.gz
-	sha256sums = 8b6e52b3cb5a009e2acd1120d1a3d9c171d33af9f1fd808489eecc14d94ac7d8
+	source = gpu-screen-recorder-gpui-5.7.13.tar.gz::https://github.com/Coobyk/gpu-screen-recorder-gpui/archive/v5.7.13.tar.gz
+	sha256sums = 2ea8867c7a94a227a39f33b7a2bb1cbd69984adfa01c198afc54c867393ff4b6
 
 pkgname = gpu-screen-recorder-gpui
