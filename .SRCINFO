@@ -1,6 +1,6 @@
 pkgbase = emobie
 	pkgdesc = Compact emoji palette with macros and optional text expansion
-	pkgver = 0.9.8
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/emobie
 	install = emobie.install
@@ -18,9 +18,10 @@ pkgbase = emobie
 	optdepends = wl-clipboard: externally-verified Wayland clipboard for reliable Expand paste; copying emoji from uQ's look=see>do_
 	optdepends = uq: emoji search in uQ's look=see>do_ (type :) and following uQ's theme
 	optdepends = acl: setfacl for instant keyboard access after Grant without logout
+	optdepends = noto-fonts: characters for every font style (script, fraktur, circled and the rest)
 	conflicts = uq<0.3.41
 	options = !lto
-	source = emobie-0.9.8.tar.gz::https://github.com/asafelobotomy/emobie/archive/refs/tags/v0.9.8.tar.gz
-	sha256sums = 417507bc7148f77ccbc89e5a0bbae48a4267daa4b2ef512aae6d8b97dd586dfa
+	source = emobie-0.10.0.tar.gz::https://github.com/asafelobotomy/emobie/archive/refs/tags/v0.10.0.tar.gz
+	sha256sums = 7c878bbdcbb93b73612dc1c0a3a68f0d04fe4d6365a2d7edc9cd30878e9c6d0e
 
 pkgname = emobie
