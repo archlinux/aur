@@ -1,10 +1,9 @@
 pkgbase = neodisk-bin
 	pkgdesc = Disk space visualizer with treemap and sunburst views (upstream binary)
 	pkgver = 2.91.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/tkslucas/Neodisk
 	arch = x86_64
-	arch = aarch64
 	license = GPL-3.0-or-later
 	makedepends = patchelf
 	depends = cairo
@@ -25,10 +24,8 @@ pkgbase = neodisk-bin
 	options = !debug
 	options = !strip
 	source = LICENSE-2.91.0::https://raw.githubusercontent.com/tkslucas/Neodisk/v2.91.0/LICENSE
+	source = https://github.com/tkslucas/Neodisk/releases/download/v2.91.0/neodisk-2.91.0-linux-x86_64.tar.gz
 	sha256sums = 49f51e89dd0718b6df57c50b4148336512ab72905b14bd17334b4aaf4e60322f
-	source_x86_64 = https://github.com/tkslucas/Neodisk/releases/download/v2.91.0/neodisk-2.91.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = aa8f5e2fad538ef690d7328623c428964dc38f9789e56ff9aba3f640b1415ff0
-	source_aarch64 = https://github.com/tkslucas/Neodisk/releases/download/v2.91.0/neodisk-2.91.0-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 3fbdada5f561261f7238fe14c1679a01eea4604e298b7dc5f90676cfed812f2b
+	sha256sums = aa8f5e2fad538ef690d7328623c428964dc38f9789e56ff9aba3f640b1415ff0
 
 pkgname = neodisk-bin

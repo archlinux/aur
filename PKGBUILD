@@ -1,8 +1,8 @@
 pkgname=neodisk-bin
 pkgver=2.91.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Disk space visualizer with treemap and sunburst views (upstream binary)"
-arch=('x86_64' 'aarch64')
+arch=('x86_64')
 url="https://github.com/tkslucas/Neodisk"
 license=('GPL-3.0-or-later')
 depends=(
@@ -23,12 +23,12 @@ makedepends=('patchelf')
 provides=("neodisk=${pkgver}")
 conflicts=('neodisk' 'neodisk-git')
 options=('!debug' '!strip')
-source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/tkslucas/Neodisk/v${pkgver}/LICENSE")
-sha256sums=('49f51e89dd0718b6df57c50b4148336512ab72905b14bd17334b4aaf4e60322f')
-sha256sums_x86_64=('aa8f5e2fad538ef690d7328623c428964dc38f9789e56ff9aba3f640b1415ff0')
-sha256sums_aarch64=('3fbdada5f561261f7238fe14c1679a01eea4604e298b7dc5f90676cfed812f2b')
-source_x86_64=("${url}/releases/download/v${pkgver}/neodisk-${pkgver}-linux-x86_64.tar.gz")
-source_aarch64=("${url}/releases/download/v${pkgver}/neodisk-${pkgver}-linux-aarch64.tar.gz")
+source=(
+  "LICENSE-${pkgver}::https://raw.githubusercontent.com/tkslucas/Neodisk/v${pkgver}/LICENSE"
+  "${url}/releases/download/v${pkgver}/neodisk-${pkgver}-linux-x86_64.tar.gz"
+)
+sha256sums=('49f51e89dd0718b6df57c50b4148336512ab72905b14bd17334b4aaf4e60322f'
+            'aa8f5e2fad538ef690d7328623c428964dc38f9789e56ff9aba3f640b1415ff0')
 
 prepare() {
   patchelf --remove-rpath bin/neodisk
