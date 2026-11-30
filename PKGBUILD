@@ -2,7 +2,7 @@
 
 pkgname=rox-player-bin
 _pkgname=rox
-pkgver=1.36.0
+pkgver=1.36.1
 pkgrel=1
 pkgdesc="Fast, composable music player written in rust (foobar2000 for the current year) (prebuilt binary)"
 arch=('x86_64')
@@ -34,7 +34,7 @@ provides=("rox-player=$pkgver" 'rox')
 conflicts=('rox-player' 'rox-player-git')
 options=('!strip' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$_pkgname-v$pkgver-linux-x86_64.tar.gz")
-sha256sums=('a67a77bcae77f7ad677aa3fb2442e44f5491e385211bcbde923edc3ab28fabcc')
+sha256sums=('2574bc6b7eb47b49457ab3eed8f1f9636c3e8b8faa36be576e2b8ad534e5a15b')
 
 package() {
   cd "$_pkgname-v$pkgver-linux-x86_64"
