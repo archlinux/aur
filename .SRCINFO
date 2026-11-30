@@ -1,6 +1,6 @@
 pkgbase = python-lyricsgenius
 	pkgdesc = A Python client for the Genius.com API, that provides a simple interface to the song, artist, and lyrics data stored on Genius.com
-	pkgver = 3.18.1
+	pkgver = 3.19.0
 	pkgrel = 1
 	url = https://github.com/johnwmillr/LyricsGenius
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = python-lyricsgenius
 	depends = python
 	depends = python-beautifulsoup4
 	depends = python-requests
-	source = https://files.pythonhosted.org/packages/source/l/lyricsgenius/lyricsgenius-3.18.1.tar.gz
-	b2sums = 61b1a74f660130e1790b5d272db4f88d5b8ea1c1995d0a3fc63e61834f80a8ae31c6ddb95686321eba895824f02ba9318373d628b6e87f4668fc85c4c0330e5b
+	source = https://files.pythonhosted.org/packages/source/l/lyricsgenius/lyricsgenius-3.19.0.tar.gz
+	b2sums = 44194fdb72b3e4b522cc34f8970523d0a3c994bc355b060e2448761628d90e90116f72f1ed55b228a1864bffbe3daf1510dc36acd04e62de18ded2d7e953bb59
 
 pkgname = python-lyricsgenius
