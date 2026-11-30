@@ -1,0 +1,27 @@
+pkgbase = gtasa-open-downgrader-bin
+	pkgdesc = Downgrade GTA San Andreas and manage mods and multiplayer clients
+	pkgver = 0.3.2
+	pkgrel = 1
+	url = https://github.com/xxanqw/gtasa-open-downgrader
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libglvnd
+	depends = libx11
+	depends = libxcursor
+	depends = libxi
+	depends = libxinerama
+	depends = libxkbcommon
+	depends = libxrandr
+	depends = libxxf86vm
+	depends = wayland
+	depends = xz
+	provides = gtasa-open-downgrader
+	conflicts = gtasa-open-downgrader
+	options = !strip
+	options = !debug
+	source = gtasa-open-downgrader-0.3.2-linux-x86_64.tar.gz::https://github.com/xxanqw/gtasa-open-downgrader/releases/download/v0.3.2/gtasa-open-downgrader-linux-x86_64.tar.gz
+	sha256sums = 83d66d640ef63b792aa4606fbeb25f6123053dbdfcba2e872f7a398d15ab64de
+
+pkgname = gtasa-open-downgrader-bin
