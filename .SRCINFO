@@ -1,7 +1,7 @@
 pkgbase = nuvio-desktop-git
 	pkgdesc = A modern media hub desktop application (built from git source)
-	pkgver = 0.1.39_alpha
-	pkgrel = 1
+	pkgver = 0.1.40_alpha
+	pkgrel = 2
 	url = https://github.com/NuvioMedia/NuvioDesktop
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -14,12 +14,11 @@ pkgbase = nuvio-desktop-git
 	makedepends = cmake
 	depends = java-runtime>=17
 	depends = mpv
-	provides = nuvio-desktop-git
-	conflicts = nuvio-desktop-git
+	provides = nuvio-desktop
 	conflicts = nuvio-desktop-bin
 	conflicts = nuvio
 	conflicts = nuvio-desktop
-	source = nuvio-desktop-git::git+https://github.com/NuvioMedia/NuvioDesktop.git#tag=0.1.39-alpha
+	source = nuvio-desktop-git::git+https://github.com/NuvioMedia/NuvioDesktop.git#tag=0.1.40-alpha
 	sha256sums = SKIP
 
 pkgname = nuvio-desktop-git

@@ -1,8 +1,8 @@
 # Maintainer: Sam M <contact@s-mc.io>
 pkgname=nuvio-desktop-git
 _pkgname=nuvio-desktop
-pkgver=0.1.39_alpha
-pkgrel=1
+pkgver=0.1.40_alpha
+pkgrel=2
 pkgdesc="A modern media hub desktop application (built from git source)"
 arch=('x86_64')
 url="https://github.com/NuvioMedia/NuvioDesktop"
@@ -17,11 +17,15 @@ makedepends=(
 	'pkgconf'
 	'cmake'
 )
-provides=("${pkgname}")
-conflicts=("${pkgname}" "nuvio-desktop-bin" "nuvio" "nuvio-desktop")
+provides=("${_pkgname}")
+conflicts=("nuvio-desktop-bin" "nuvio" "nuvio-desktop")
 
 # Maps pkgver to git tag format (e.g., 0.1.12_alpha -> 0.1.12-alpha)
 _git_tag="${pkgver//_/-}"
+
+# Single source of truth for install location and Gradle output dir
+_installdir="/opt/${_pkgname}"
+_app_dir="composeApp/build/compose/binaries/main-release/app/Nuvio"
 source=("${pkgname}::git+${url}.git#tag=${_git_tag}")
 sha256sums=('SKIP')
 
@@ -31,7 +35,23 @@ prepare() {
 	# 1. Create a dummy local.properties file to satisfy the Gradle task input validator
 	touch local.properties
 
-	# 2. De-duplicate XML keys in the Italian translation file (if still present in tag release)
+	# 2. Desktop-only build: drop the Android-only modules so the Android Gradle
+	#    Plugin never needs an SDK. settings.gradle.kts includes composeApp,
+	#    androidApp, desktopSentry and baselineprofile; the last is an Android
+	#    baseline-profile test module and needs the SDK as well.
+	echo "Removing Android-only modules from settings.gradle.kts..."
+	sed -i -E \
+		-e '/^[[:space:]]*include\([[:space:]]*":(androidApp|baselineprofile)"[[:space:]]*\)[[:space:]]*$/d' \
+		-e 's/[[:space:]]*":(androidApp|baselineprofile)"[[:space:]]*,//g' \
+		-e 's/,[[:space:]]*":(androidApp|baselineprofile)"//g' \
+		settings.gradle.kts
+	if grep -qE '":(androidApp|baselineprofile)"' settings.gradle.kts; then
+		echo "ERROR: Android modules still included in settings.gradle.kts:" >&2
+		grep -nE '":(androidApp|baselineprofile)"' settings.gradle.kts >&2
+		return 1
+	fi
+
+	# 3. De-duplicate XML keys in the Italian translation file (if still present in tag release)
 	_it_strings="composeApp/src/commonMain/composeResources/values-it/strings.xml"
 	if [ -f "${_it_strings}" ]; then
 		echo "De-duplicating XML keys in values-it/strings.xml..."
@@ -51,10 +71,10 @@ build() {
 	cd "${srcdir}/${pkgname}"
 
 	# Run the task to compile the raw optimized distribution directory (bypassing jpackage)
-	./gradlew :composeApp:createReleaseDistributable --no-configuration-cache
+	./gradlew --no-daemon --stacktrace \
+		:composeApp:createReleaseDistributable --no-configuration-cache
 
 	# Bundle the player bridge if compiled, and patch its RPATH
-	_app_dir="composeApp/build/compose/binaries/main-release/app/Nuvio"
 	_player_bridge="composeApp/build/native/linux/libplayer_bridge.so"
 
 	if [ -f "${_player_bridge}" ]; then
@@ -65,18 +85,18 @@ build() {
 
 package() {
 	cd "${srcdir}/${pkgname}"
-	_app_dir="composeApp/build/compose/binaries/main-release/app/Nuvio"
 
-	# 1. Install compiled application structure into /opt/nuvio
-	install -d "${pkgdir}/opt/${_pkgname}"
-	cp -Rp "${_app_dir}/." "${pkgdir}/opt/${_pkgname}/"
+	# 1. Install compiled application structure into ${_installdir}
+	install -d "${pkgdir}${_installdir}"
+	cp -Rp "${_app_dir}/." "${pkgdir}${_installdir}/"
 
 	# 2. Setup the launch binary wrapper in /usr/bin
+	#    (unquoted heredoc so ${_installdir} expands now; \$ keeps runtime vars literal)
 	install -d "${pkgdir}/usr/bin"
-	cat <<'EOF' >"${pkgdir}/usr/bin/${_pkgname}"
+	cat <<EOF >"${pkgdir}/usr/bin/${_pkgname}"
 #!/bin/sh
-export LD_LIBRARY_PATH="/opt/nuvio/lib:/opt/nuvio/lib/runtime/lib:${LD_LIBRARY_PATH}"
-exec "/opt/nuvio/bin/Nuvio" "$@"
+export LD_LIBRARY_PATH="${_installdir}/lib:${_installdir}/lib/runtime/lib:\${LD_LIBRARY_PATH}"
+exec "${_installdir}/bin/Nuvio" "\$@"
 EOF
 	chmod +x "${pkgdir}/usr/bin/${_pkgname}"
 
