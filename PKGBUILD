@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=youta-bin
-pkgver=1.25.7
+pkgver=1.26.0
 pkgrel=1
 pkgdesc="An audio player for YouTube, Yandex Music, podcasts, audiobooks, radio, and local files"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/vitaly-
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/youta-${pkgver}-linux-amd64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/youta-${pkgver}-linux-arm64")
 sha256sums=('40c6322f9ff7ec63f0c23e61a7b9d0d72eb83ca27d468a4704539d6ffbe6e4d5')
-sha256sums_x86_64=('0e98f65d1f1ab8ee73aa757d63e68d83bcf93894067150e0338188aa1927ff7f')
-sha256sums_aarch64=('7d8fc247ac0900931e305f6dba0827845718a39f28511f566b51548e7ced79b8')
+sha256sums_x86_64=('68cb888943ec6a62ce8e2e450d9e3f573e11a0c27074d737dbfed57250ad1d3e')
+sha256sums_aarch64=('6ff7d51363fe4d4349cba31b28908fa8544f45d57ac490afcf1dfb79677cfd34')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/youta"
