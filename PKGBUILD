@@ -1,7 +1,7 @@
 # Maintainer: aquova <mail at aquova dot net>
 
 pkgname=jgenesis
-pkgver=0.15.0
+pkgver=0.15.1
 pkgrel=1
 pkgdesc="Sega Genesis / Sega CD / SNES / Master System / Game Gear Emulator"
 arch=("x86_64")
@@ -13,7 +13,7 @@ source=(
     "jgenesis.desktop"
 )
 sha256sums=(
-    "dafcb6aef37db5681c2ce3fb2a231164eb725e8cb2e3c582e94f6d69c03ed3e7"
+    "6364ff91eab791647bc3ee562c1a6edd5291b41f06383cf6af68744289e6df6c"
     "a95ba7ea825261fe78d374cf30b709f5ecfe6f9e830092c51e8bb823bf410f39"
 )
 
