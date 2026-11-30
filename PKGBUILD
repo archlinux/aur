@@ -1,11 +1,11 @@
 # Maintainer: polarours <polarours@github.com>
 pkgname=hyprfetch-git
-pkgver=0.2.3.r17.gba239af
+pkgver=0.2.3.r23.g0cf36a0
 pkgrel=1
 pkgdesc="Hyprland-native fetch utility for system, session, and rice state"
 arch=("x86_64" "aarch64")
 url="https://github.com/polarours/hyprfetch"
-license=("GPL-3.0-only")
+license=("GPL3")
 depends=("gcc-libs" "glibc")
 makedepends=("cargo" "git")
 optdepends=(
@@ -33,6 +33,11 @@ prepare() {
 build() {
   cd "$srcdir/hyprfetch"
   cargo build --release --locked --target "$CARCH-unknown-linux-gnu"
+}
+
+check() {
+  cd "$srcdir/hyprfetch"
+  cargo test --locked
 }
 
 package() {
