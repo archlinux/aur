@@ -1,6 +1,6 @@
 pkgbase = dux-qt-base-bin
 	pkgdesc = Quickshell QML runtime as a shared library with a C entry point (prebuilt)
-	pkgver = 0.4.74
+	pkgver = 0.4.75
 	pkgrel = 1
 	url = https://github.com/duxlabs-dev/dux-qt-base
 	arch = x86_64
@@ -21,17 +21,17 @@ pkgbase = dux-qt-base-bin
 	depends = qt6-wayland
 	depends = wayland
 	optdepends = qt6-svg: svg images and icons
-	provides = dux-qt-base=0.4.74
+	provides = dux-qt-base=0.4.75
 	provides = libdux-qt-base.so
 	conflicts = dux-qt-base
 	conflicts = dux-qt-base-git
-	source = LICENSE-0.4.74::https://raw.githubusercontent.com/duxlabs-dev/dux-qt-base/v0.4.74/LICENSE
-	source = LICENSE-GPL-0.4.74::https://raw.githubusercontent.com/duxlabs-dev/dux-qt-base/v0.4.74/LICENSE-GPL
+	source = LICENSE-0.4.75::https://raw.githubusercontent.com/duxlabs-dev/dux-qt-base/v0.4.75/LICENSE
+	source = LICENSE-GPL-0.4.75::https://raw.githubusercontent.com/duxlabs-dev/dux-qt-base/v0.4.75/LICENSE-GPL
 	sha256sums = e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118
 	sha256sums = 1b3782ccad7b8614100cda30d3faf42fc39f2e97932908c543005053b654ca68
-	source_x86_64 = dux-qt-base-0.4.74-qt6.12.1-x86_64.tar.zst::https://github.com/duxlabs-dev/dux-qt-base/releases/download/v0.4.74/dux-qt-base-0.4.74-qt6.12.1-x86_64.tar.zst
-	sha256sums_x86_64 = a971c6fb709619175915058a82f56fe9fba500917727524d69adf836536ce619
-	source_aarch64 = dux-qt-base-0.4.74-qt6.12.1-aarch64.tar.zst::https://github.com/duxlabs-dev/dux-qt-base/releases/download/v0.4.74/dux-qt-base-0.4.74-qt6.12.1-aarch64.tar.zst
-	sha256sums_aarch64 = 2c0ce79ddf4c14b00ad82e4549ff1fd8ac685ab6747ea5544fe93582c8f358cf
+	source_x86_64 = dux-qt-base-0.4.75-qt6.12.1-x86_64.tar.zst::https://github.com/duxlabs-dev/dux-qt-base/releases/download/v0.4.75/dux-qt-base-0.4.75-qt6.12.1-x86_64.tar.zst
+	sha256sums_x86_64 = 7076851ea63a88cc1c44bf8b2619c5e247ab67b94d376f21a5a8b05c5cb207d5
+	source_aarch64 = dux-qt-base-0.4.75-qt6.12.1-aarch64.tar.zst::https://github.com/duxlabs-dev/dux-qt-base/releases/download/v0.4.75/dux-qt-base-0.4.75-qt6.12.1-aarch64.tar.zst
+	sha256sums_aarch64 = 4bebb4004c442ab3adbda34f42cb4bcb647641d312517d0fb194823cc25fadf0
 
 pkgname = dux-qt-base-bin
