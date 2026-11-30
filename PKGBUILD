@@ -2,7 +2,7 @@
 # Contributor: Jonny Stoten <jonny@jonnystoten.com>
 
 pkgname="stripe-cli-bin"
-pkgver=1.55.15
+pkgver=1.55.16
 pkgrel=1
 pkgdesc="A command-line tool for Stripe"
 arch=("x86_64" "aarch64")
@@ -18,8 +18,8 @@ provides=("stripe" "stripe-cli")
 conflicts=("stripe-cli")
 source_x86_64=("https://github.com/stripe/stripe-cli/releases/download/v$pkgver/stripe_${pkgver}_linux_x86_64.tar.gz")
 source_aarch64=("https://github.com/stripe/stripe-cli/releases/download/v$pkgver/stripe_${pkgver}_linux_arm64.tar.gz")
-b2sums_x86_64=('575eada1bd594100b7a1a75b60a80f6892ae71e5514009cc45c759064eb20e4f876c05077d006232d1f517616be638fa85f89ae61f0c1d448e1eafeb4b338c45')
-b2sums_aarch64=('41e0a1b501a0bd8514a26f90841d7460935541e178e5fb14ecbdd2674de842f85db3c20591e4114c0d596efbe492207f09efaeadc3f7c0b39169224d9037febc')
+b2sums_x86_64=('ba2e00ea0086a7660147f9892e5957b5aaa6f254975c7cc119975940889fbe01bfd8b1821de887496b53406ccd61f552b26dccb1a013afc7d7303e325ecba5d5')
+b2sums_aarch64=('197a83d8896be803ab5f714dc81b5ca2a89c7f2b7230cde5a29a1c05fa0813c61afb494a8e7bb8514fc81636aecadc7746f225d93d97578bc858f0b7a79884ee')
 
 package() {
  install -D -m 0755 "stripe" "$pkgdir/usr/bin/stripe"
