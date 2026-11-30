@@ -1,5 +1,5 @@
 pkgname=dogma
-pkgver=3.4.2
+pkgver=3.5.0
 pkgrel=1
 pkgdesc="Bridges secrets from vault backends and infrastructure outputs into sops-encrypted files deployed to NixOS machines"
 arch=('x86_64' 'aarch64')
@@ -9,7 +9,7 @@ depends=('glibc')
 makedepends=('rust')
 
 source=("$pkgname-$pkgver.tar.gz::https://codeload.github.com/x71c9/$pkgname/tar.gz/refs/tags/v$pkgver")
-sha256sums=("ed905a2cdb837e08cbd67a977b59f1b1a98ca18df28b486aa8081af1fd674f49")
+sha256sums=("f9ae3c54f2ce4876f2fca01918fbc34fbed97399c00a83677c109fd8112cbad0")
 
 prepare() {
   cd "$pkgname-$pkgver"
