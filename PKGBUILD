@@ -1,6 +1,6 @@
 # Maintainer: Coobyk <mail@coobyk.com>
 pkgname=oblyx-gui
-pkgver=0.2.8
+pkgver=0.2.9
 pkgrel=1
 pkgdesc="Convert GoodNotes notebooks to SVG, PDF, PNG, and Notability .ntb (GUI)"
 arch=('x86_64')
@@ -12,7 +12,7 @@ optdepends=('poppler: rasterize PDF page backgrounds for SVG/PNG output'
             'oblyx: command-line converter')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Coobyk/oblyx/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=(''63ce644c0db024e1a37b921dba8f224a79792acfbe80f89d74be59e98f17ad3e'')
+sha256sums=(''dfd6295e2b519db6eaa7229c42292764628331c8787c8cff7219583594201e64'')
 
 prepare() {
   cd "oblyx-$pkgver"
