@@ -1,7 +1,7 @@
 # Maintainer: bromigOS <packages@bromigos.org>
 # Contributor: blackflame
 pkgname=bromigos-keyring
-pkgver=0.0.0.r3.g6f8c6e3
+pkgver=0.0.0.r3.g6f8c6e3c
 pkgrel=1
 pkgdesc='bromigOS package-signing key for pacman'
 arch=('any')
