@@ -1,6 +1,6 @@
 # Maintainer: ralgar (me@ralgar.dev)
 pkgname='vkshade'
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='A ReShade-compatible Vulkan post-processing layer'
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('libx11' 'libxcb' 'libxi' 'libxkbcommon' 'spdlog' 'wayland')
 makedepends=('git' 'glm' 'meson' 'ninja' 'vulkan-headers' 'vulkan-utility-libraries')
 optdepends=('reshade-shaders-git')
 source=("vkshade-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('afbd489aafa4ea432094e0421899ec2ade1257de5de1f19d4594f0487dabeccc')
+sha256sums=('5d75849bad6df9f470c78df19db56a64b121caa1c86fc9cc8c9f0fac4357d943')
 
 prepare() {
   cd ${srcdir}/vkShade-${pkgver}
