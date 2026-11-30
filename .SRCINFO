@@ -1,6 +1,6 @@
 pkgbase = locklet
 	pkgdesc = Lock screen for river and rivermonad (ext-session-lock-v1), with the blurred wallpaper of bgmonad
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/prietus/locklet
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = locklet
 	optdepends = grim: start from the screen as it was and crossfade
 	optdepends = bgmonad: the same wallpaper as the desktop on every output
 	backup = etc/pam.d/locklet
-	source = locklet-0.2.0.tar.gz::https://github.com/prietus/locklet/archive/v0.2.0.tar.gz
-	sha256sums = 6eafdfad2e1b59d422efcb2597e1a842197ca7c8cc968e83d5cad8d53c23419e
+	source = locklet-0.2.1.tar.gz::https://github.com/prietus/locklet/archive/v0.2.1.tar.gz
+	sha256sums = 7215b0b7fce8fdc88597977ec7ab917f6c4202ce5fd1a85f05a747318f070829
 
 pkgname = locklet
