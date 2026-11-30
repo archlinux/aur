@@ -1,6 +1,6 @@
 pkgbase = r-orthogene
 	pkgdesc = Interspecies gene mapping
-	pkgver = 1.18.1
+	pkgver = 1.20.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/orthogene
 	arch = any
@@ -35,7 +35,7 @@ pkgbase = r-orthogene
 	optdepends = r-rworkflows
 	optdepends = r-testthat
 	optdepends = r-treetools
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/orthogene_1.18.1.tar.gz
-	sha256sums = 003075bbf28d73144787b1840167c8357f52c9c949872fef49c281d7785702e5
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/orthogene_1.20.0.tar.gz
+	sha256sums = c3ad485a218cee2cee6da99a7c4bb1c3b77d3d3063a6ac97ab37e21c9ee78017
 
 pkgname = r-orthogene
