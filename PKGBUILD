@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: 0BSD
 pkgname=nvdriver-git
 pkgver=0.1.0.r43.g7c7ee181af
-pkgrel=3
+pkgrel=4
 pkgdesc='Experimental Rust NVIDIA kernel modules for the Arch Linux kernel (development snapshot)'
 arch=('x86_64')
 url='https://github.com/LIghtJUNction/nvdriver'
@@ -14,15 +14,15 @@ conflicts=('nvdriver' 'NVIDIA-MODULE' 'nvidia' 'nvidia-dkms' 'nvidia-lts' 'nvidi
 options=('!strip' '!debug')
 backup=('etc/mkinitcpio.conf.d/50-nvdriver.conf')
 _gsp_version=620.70.06
-_gsp_package="nvidia-utils-$_gsp_version-1-x86_64.pkg.tar.zst"
+_gsp_archive="nvdriver-gsp-$_gsp_version.tar.zst"
 source=("nvdriver::git+$url.git"
-        "https://archive.archlinux.org/packages/n/nvidia-utils/$_gsp_package"
+        "https://github.com/LIghtJUNction/nvdriver-firmware/releases/download/v$_gsp_version/$_gsp_archive"
         'nvdriver.modprobe.conf'
         'nvdriver.service'
         '61-nvdriver.rules')
-noextract=("$_gsp_package")
+noextract=("$_gsp_archive")
 sha256sums=('SKIP'
-            '069ed87a6b3548b2903765208e68290db0b2af04f81a256c63eb3f46d91ff04a'
+            'fb24dee2f0ecd9515df054975d7409660b123b7db202fdde6bf72d282506132f'
             'b3d44f8212d0090f68a5436cb64fb75174e06e483b596a6e965561490d0b4391'
             '3dd604ebd212d4d51286bd7525bc6ca5082a84c3aa859ed26e43ed6da8b3ce73'
             '41db5512f66bcf645cb2a9db8a09579e3c77b89d325db92867661690e8f0f162')
@@ -57,17 +57,12 @@ package() {
 
     install -Dm644 "$srcdir/61-nvdriver.rules" "$pkgdir/usr/lib/udev/rules.d/61-nvdriver.rules"
 
-    local firmware_source="usr/lib/firmware/nvidia/$_gsp_version"
     local firmware_dir="$pkgdir/usr/lib/firmware/updates/nvidia/$_gsp_version"
-    local firmware
     install -d "$firmware_dir"
-    for firmware in gsp_ga10x.bin gsp_tu10x.bin; do
-        bsdtar -xOf "$srcdir/$_gsp_package" "$firmware_source/$firmware" > "$firmware_dir/$firmware"
-        [[ -s "$firmware_dir/$firmware" ]] || return 1
-    done
+    bsdtar -xf "$srcdir/$_gsp_archive" -C "$firmware_dir" gsp_ga10x.bin gsp_tu10x.bin
 
     install -Dm644 NOTICE.txt "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
     install -Dm644 supported-gpus.txt "$pkgdir/usr/share/licenses/$pkgname/supported-gpus.txt"
-    bsdtar -xOf "$srcdir/$_gsp_package" usr/share/licenses/nvidia-utils/LICENSE > "$pkgdir/usr/share/licenses/$pkgname/NVIDIA-FIRMWARE-LICENSE"
+    bsdtar -xOf "$srcdir/$_gsp_archive" NVIDIA-FIRMWARE-LICENSE > "$pkgdir/usr/share/licenses/$pkgname/NVIDIA-FIRMWARE-LICENSE"
     [[ -s "$pkgdir/usr/share/licenses/$pkgname/NVIDIA-FIRMWARE-LICENSE" ]]
 }
