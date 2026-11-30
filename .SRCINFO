@@ -1,6 +1,6 @@
 pkgbase = r-sitepath
 	pkgdesc = Phylogenetic pathway–dependent recognition of fixed substitutions and parallel mutations
-	pkgver = 1.28.0
+	pkgver = 1.30.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/sitePath
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = r-sitepath
 	optdepends = r-magick
 	optdepends = r-rmarkdown
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/sitePath_1.28.0.tar.gz
-	sha256sums = 0f13ca3ffe473191df3fc851311fe70b9ed393a8d0e99e91e909ff3a810cc0dd
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/sitePath_1.30.0.tar.gz
+	sha256sums = 094bb79283fa707371d102cfed71b4db0466d5b492a04488091c00eaab90961e
 
 pkgname = r-sitepath
