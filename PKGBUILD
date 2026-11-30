@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=go-test-coverage-bin
-pkgver=2.23.0
+pkgver=2.23.1
 pkgrel=1
 pkgdesc="Report when Go test coverage falls below a threshold"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/vladopa
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/go-test-coverage_v${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/go-test-coverage_v${pkgver}_linux_arm64.tar.gz")
 sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('5a19fb5858e73888e287bf09930b72f91c44f846826665fc06f17a6bd7cac948')
-sha256sums_aarch64=('db5f159b42397b903206860e252bdca928aff4471684277b1384e23156bc2072')
+sha256sums_x86_64=('2b5cdd5e46fd2246f36e651b5cae4f6d67844ea262f634a815a2b15346507efe')
+sha256sums_aarch64=('883c44ddc5f4ca7cf237f44de60f252d5d9ce8fa78a611bd8a5b5558aa76133f')
 
 package() {
   install -Dm755 "go-test-coverage" "${pkgdir}/usr/bin/go-test-coverage"
