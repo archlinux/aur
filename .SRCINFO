@@ -1,0 +1,17 @@
+pkgbase = yutu-git
+	pkgdesc = CLI, MCP server, and AI agent to automate YouTube workflows (git version)
+	pkgver = r835.59e2564
+	pkgrel = 1
+	url = https://github.com/eat-pray-ai/yutu
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = git
+	makedepends = go
+	depends = glibc
+	provides = yutu
+	conflicts = yutu
+	source = yutu::git+https://github.com/eat-pray-ai/yutu.git
+	sha256sums = SKIP
+
+pkgname = yutu-git
