@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=soundcraft
-pkgver=0.20.1
+pkgver=0.21.0
 pkgrel=1
 url="https://getartcraft.com/apps/$pkgname"
 _url="https://github.com/storytold/$pkgname"
@@ -15,7 +15,7 @@ depends=(alsa-lib
 makedepends=(cargo)
 _archive="$pkgname-$pkgver"
 source=("$_url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('f0ebdb92df0e25806ec7e4678e054e88f49dd4f2e0084d251dbac2c147ec4393')
+sha256sums=('cb62f2802ef562a50bab5625a8829d89d36e23852d1d33ed6f4d963448f200ce')
 
 _srcenv() {
 	cd "$_archive"
