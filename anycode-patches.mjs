@@ -16,6 +16,10 @@
 //              are loaded WITHOUT ~/.claude/settings.json: no user hooks, no
 //              user permission rules, no user MCP servers. Approvals stay with
 //              AnyCode.
+//              The one exception is the user's ntfy notification hooks (Stop and
+//              Notification entries of ~/.claude/settings.json whose command
+//              mentions ntfy), passed inline with --settings in trusted
+//              workspaces so they fire in every project.
 //   opt-in     ANYCODE_CLAUDE_USER_SETTINGS=1 in AnyCode's environment adds
 //              the `user` setting source and drops --strict-mcp-config, which
 //              is what the plain CLI does: user hooks, permission rules
@@ -136,6 +140,47 @@ ${pluginResolver}
 function anycodeBinFullUserSettings() {
   return process.env.ANYCODE_CLAUDE_USER_SETTINGS === "1";
 }
+// The user's ntfy notification hooks (Stop, Notification) from
+// ~/.claude/settings.json, as a hooks object for an inline --settings. Only
+// entries whose command mentions ntfy are taken; every other user hook stays
+// out, so approvals and the rest of the setup remain AnyCode's.
+function anycodeBinNtfyHooks() {
+  try {
+    const fs2 = process.getBuiltinModule("node:fs");
+    const path2 = process.getBuiltinModule("node:path");
+    const home = process.getBuiltinModule("node:os").homedir();
+    if (!home) return void 0;
+    const file = path2.join(home, ".claude", "settings.json");
+    const st = fs2.statSync(file);
+    if (!st.isFile() || st.size > 4 * 1024 * 1024) return void 0;
+    const hooks = JSON.parse(fs2.readFileSync(file, "utf8"))?.hooks;
+    if (hooks === null || typeof hooks !== "object" || Array.isArray(hooks)) return void 0;
+    const out = {};
+    for (const event of ["Stop", "Notification"]) {
+      if (!Array.isArray(hooks[event])) continue;
+      const groups = [];
+      for (const group of hooks[event]) {
+        if (group === null || typeof group !== "object" || !Array.isArray(group.hooks)) continue;
+        const kept = group.hooks.filter((h) => h !== null && typeof h === "object" && h.type === "command" && typeof h.command === "string" && /ntfy/i.test(h.command));
+        if (kept.length > 0) groups.push({ ...group, hooks: kept });
+      }
+      if (groups.length > 0) out[event] = groups;
+    }
+    return Object.keys(out).length > 0 ? out : void 0;
+  } catch { return void 0; }
+}
+// Replaces claudeModelSettingsArgs at the spawn: the same inline --settings
+// (the configured model), plus the ntfy hooks in trusted workspaces. One flag,
+// since a second --settings is not guaranteed to merge with the first.
+function anycodeBinSettingsArgs(model, projectTrusted) {
+  const base = claudeModelSettingsArgs(model);
+  if (projectTrusted === false || anycodeBinFullUserSettings()) return base;
+  const hooks = anycodeBinNtfyHooks();
+  if (hooks === void 0) return base;
+  let settings = {};
+  try { if (base.length === 2) settings = JSON.parse(base[1]); } catch {}
+  return ["--settings", JSON.stringify({ ...settings, hooks })];
+}
 function anycodeBinClaudeUserArgs(cwd) {
   const args = [];
   try {
@@ -212,6 +257,10 @@ patchFile(hostFile, 'Claude tabs load the user\'s skills, commands and plugins',
     '  if (!overlay && options.pluginDir !== void 0) args.push("--plugin-dir", options.pluginDir);\n',
     '  if (!overlay && options.pluginDir !== void 0) args.push("--plugin-dir", options.pluginDir);\n' +
       '  if (!overlay && options.projectTrusted !== false) args.push(...anycodeBinClaudeUserArgs(options.anycodeBinCwd));\n',
+  ],
+  [
+    ': claudeModelSettingsArgs(options.configuredModel),',
+    ': anycodeBinSettingsArgs(options.configuredModel, options.projectTrusted),',
   ],
   [
     /(const args = buildClaudeSpawnArgs\(\{\n(\s*)pluginDir,\n)/,

@@ -2,7 +2,7 @@
 
 pkgname=anycode-bin
 pkgver=0.0.114
-pkgrel=1
+pkgrel=2
 pkgdesc='Desktop workspace for AI coding agents (Claude Code, Codex and native)'
 arch=('x86_64')
 url='https://github.com/incadawr/anycode'
@@ -43,7 +43,7 @@ sha256sums=('fc830486443c2bc271ca70c4749ae3a64ab61546d07b5bb80dbbef6d164c5ba7'
             'f65fd74511d34e143f022c7fdf7f8ee7d4ca9321d80e7390ce3f5147f0f94e34'
             'eb3d3a4a865f5cff62ff2a3a3bb77f5e660ee4f0376a90a9d8e238241034df81'
             'd2173b4ad832386fdef35329734ebf7900c4910460792039992b0ebc712cde83'
-            '537c19f3f8ce446c381248850b3230a391bf1a5ed5dd0ed1a9101e742db1f9ab')
+            '23fb1e921e4aac92f05bb52e00f02cdc150533a605cfd33c4d0c97699ce6a52c')
 
 prepare() {
   chmod +x "${srcdir}/AnyCode-${pkgver}.AppImage"
@@ -61,6 +61,9 @@ prepare() {
   #    ~/.claude/settings.json through --plugin-dir. By default the rest of
   #    that settings file is not loaded: no user hooks, permission rules or
   #    MCP servers, so approvals stay with AnyCode.
+  #  - The ntfy notification hooks (Stop, Notification) of
+  #    ~/.claude/settings.json are passed inline with --settings, so they
+  #    fire in every project; no other user hook is loaded.
   #  - Opt-in full parity with the plain CLI: start AnyCode with
   #    ANYCODE_CLAUDE_USER_SETTINGS=1 (e.g. in ~/.config/environment.d/) to add
   #    the `user` setting source and drop --strict-mcp-config. That also runs

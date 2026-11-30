@@ -1,7 +1,7 @@
 pkgbase = anycode-bin
 	pkgdesc = Desktop workspace for AI coding agents (Claude Code, Codex and native)
 	pkgver = 0.0.114
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/incadawr/anycode
 	arch = x86_64
 	license = Apache-2.0
@@ -34,6 +34,6 @@ pkgbase = anycode-bin
 	sha256sums = f65fd74511d34e143f022c7fdf7f8ee7d4ca9321d80e7390ce3f5147f0f94e34
 	sha256sums = eb3d3a4a865f5cff62ff2a3a3bb77f5e660ee4f0376a90a9d8e238241034df81
 	sha256sums = d2173b4ad832386fdef35329734ebf7900c4910460792039992b0ebc712cde83
-	sha256sums = 537c19f3f8ce446c381248850b3230a391bf1a5ed5dd0ed1a9101e742db1f9ab
+	sha256sums = 23fb1e921e4aac92f05bb52e00f02cdc150533a605cfd33c4d0c97699ce6a52c
 
 pkgname = anycode-bin
