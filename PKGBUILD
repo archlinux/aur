@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=TENxIO
-_pkgver=1.14.0
+_pkgver=1.16.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -42,8 +42,8 @@ optdepends=(
   r-tinytest
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('7509a5d47964b7d40aa94fd85012e0db')
-b2sums=('ecd83b4d23d85fbd4bfa397605b4d241e2b690bfe8c5bddf0e4c729bd21513b802d5ab807780fc86a6c01ef273e27b81d80d85c2255feba04490dfe3c5e55f5d')
+md5sums=('7d82de459c9aedb8f1074d63566f657e')
+b2sums=('35c305931e48d484b946912f825a51f6356f7ebab0214561689c6fea262bc5e7a1346e358c5e106cef0d8e7a0e4b9c3084caf570ad8cf964bc20c4b3115537ea')
 
 build() {
   mkdir build
