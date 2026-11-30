@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 # Co-Maintainer: Aaron J. Graves <linux@ajgraves.com>
 pkgname=tutanota-desktop-bin
-pkgver=371.261123.0
+pkgver=373.261126.0
 pkgrel=1
 pkgdesc="The desktop client for Tutanota, the secure e-mail service."
 arch=('x86_64')
@@ -20,8 +20,8 @@ source=("${pkgname%-bin}-$pkgver.AppImage::https://github.com/tutao/tutanota/rel
         "tutao-pub-$pkgver.pem::https://github.com/tutao/tutanota/raw/${pkgname%-bin}-release-$pkgver/tutao-pub.pem")
 provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}" "${pkgname%-bin}-linux")
-sha512sums=('18dd98188ecb86c8c94bd214a8288b1d2a1f11fb067216b6755301112b23530c9d99e2f119b80e10a0edfd33fa9bccdd88e0b03bc60ac468683c8897fc34e4ba'
-            '9f1d9d9e2f7d7b72c907e890606bebdec8318590c7b935d32f5c785cd6222accbdd19f55804249b75af4b00dd3317df0584b865579803b175fe632ae0a723456'
+sha512sums=('0a32b9907add9842f0c980376bb8ce8db5a72a3f0d4156c9882a2d4de6faa111c3d6ac3c902b5348dbeaa0f2d645b945ba8af3e88e77306a62d06c4dad29004a'
+            'a841a842fed13c8b4bad8dd483ea49d733af30c8d7755961e13195441e406e3b84c40b5e6665b56418fbd34c00dc861d695a39b0b2f6623c5332e1b18bf156ac'
             '7c6cf9f1074c08b4d38567ced95159c0809af025efe01b0163d9bb5107daabfa873064255186c071a7dc3a9177ccd0c1b2fcc8b085bdbff234965a6710b3ae45')
 
 prepare() {
