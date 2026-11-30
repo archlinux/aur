@@ -1,6 +1,6 @@
 # Maintainer: Kristofer Lund <kristoferlund@users.noreply.github.com>
 pkgname=ostt-bin
-pkgver=0.0.35
+pkgver=0.0.36
 pkgrel=1
 pkgdesc="Open Speech-to-Text: terminal app for recording and transcribing audio (prebuilt CPU binary)"
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ source_aarch64=("ostt-${pkgver}-aarch64.tar.gz::${url}/releases/download/v${pkgv
 sha256sums=('de2a36070c295498fcffb293778e5c9b3983e7197d894005226c676918703061'
             'f0758cba99f876f371448d14b7ac77043204b798a07063cfa77bfedbbb4abeb6'
             '086d92b388ff2d510eaef7941cde20682a151cd6f564ac6d942f8d4be73d841d')
-sha256sums_x86_64=('90fc25d9b8ea8e5964bf7dc116dfea2aeeaa5454262fd6a215285788cbc02dfe')
-sha256sums_aarch64=('0b7c9d36a849215de2251f647d9db739a5ec2d15a6d3edbc0e9838983151f345')
+sha256sums_x86_64=('f8b42120375974b0344e2c2de3529aee744d9f41632265769bb7a6c1c777aebf')
+sha256sums_aarch64=('e9a98fedf96a81e3eb32ed0c13e041015adcba85342c9e6daddc368e7deab510')
 
 package() {
     local triple
