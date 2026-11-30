@@ -1,7 +1,7 @@
 pkgbase = azahar
 	pkgdesc = An open-source 3DS emulator project based on Citra.
-	pkgver = 2127.0
-	pkgrel = 2
+	pkgver = 2127.1
+	pkgrel = 1
 	epoch = 1
 	url = https://github.com/azahar-emu/azahar
 	install = azahar.install
@@ -37,7 +37,7 @@ pkgbase = azahar
 	depends = libgcc
 	depends = boost-libs
 	depends = libbacktrace
-	source = https://github.com/azahar-emu/azahar/releases/download/2127.0/azahar-unified-source-2127.0.tar.xz
-	sha256sums = c817b4cd96169413165e87809cd5e7135a54f858e327abf60bfa1e55b36f71e7
+	source = https://github.com/azahar-emu/azahar/releases/download/2127.1/azahar-unified-source-2127.1.tar.xz
+	sha256sums = 09e50e7a9e4ed843cb3425cc484b65209d61e5ffd22d68577ce07707580adca5
 
 pkgname = azahar
