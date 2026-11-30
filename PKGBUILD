@@ -79,7 +79,7 @@ package() {
     cd "openvpn-${pkgver}"/
 
     # Install openvpn
-    make CFLAGS="-march=native" DESTDIR="${pkgdir}" install
+    make DESTDIR="${pkgdir}" install
 
     # Create empty configuration directories
     install -d -m0750 -g 90 "${pkgdir}"/etc/openvpn/{client,server}
