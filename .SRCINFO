@@ -1,5 +1,5 @@
 pkgbase = meguri-bin
-	pkgdesc = Local video and image browser with thumbnails, search, and playback
+	pkgdesc = Local video, image, and audio browser with thumbnails, search, and playback
 	pkgver = 0.14.0
 	pkgrel = 1
 	url = https://github.com/zabuton-app/meguri
