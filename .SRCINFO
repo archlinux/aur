@@ -1,6 +1,6 @@
 pkgbase = postybirb-git
 	pkgdesc = An application that helps artists post art and other multimedia to multiple websites more quickly.
-	pkgver = 4.1.8.r0.g7e9c1bd
+	pkgver = 4.1.10.r0.gd1e42d0
 	pkgrel = 1
 	url = https://www.postybirb.com/
 	arch = aarch64
@@ -12,15 +12,16 @@ pkgbase = postybirb-git
 	makedepends = nvm
 	makedepends = gendesk
 	makedepends = jq
+	makedepends = imagemagick
 	depends = electron42
-	provides = postybirb=4.1.8
+	provides = postybirb=4.1.10
 	conflicts = postybirb
 	conflicts = postybirb-plus
 	source = postybirb.git::git+https://github.com/mvdicarlo/postybirb.git
 	source = postybirb.js
 	source = postybirb.sh
 	sha256sums = SKIP
-	sha256sums = b2190e52307557102005cf35ba6fdc921487428224761ecbc554d4dd91764c2b
+	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = postybirb-git
