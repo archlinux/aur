@@ -1,5 +1,5 @@
 pkgname=pock
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Fast translator popup for X11 desktops like dwm, with a command line and a local history"
 arch=('x86_64')
@@ -13,7 +13,7 @@ optdepends=('tesseract: read text on screen'
             'tesseract-data-ara: read arabic text on screen'
             'espeak-ng: offline pronunciation')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/saeeedhany/pock/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c7e643a8dad42f77850b0055b73f4ca36c342ae24e3afeb3676cea4f5131943b')
+sha256sums=('215db28d12556bc9dcc16684a8b26d67f0bd3a1cd70bf525d6bd637fb82c474d')
 
 prepare() {
   cd "$pkgname-$pkgver"
