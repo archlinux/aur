@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=miloR
-_pkgver=2.8.1
+_pkgver=2.10.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -64,8 +64,8 @@ optdepends=(
   r-uwot
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('073954f6f91066bbdd21c4f92f3eccf0')
-b2sums=('bb70e1639cd5ca0fc3d7f6aa902407ed23fcbbc97fc4d14f19a27c0b25321c7bb0aa5d191871742f9c5d25071134c3d3f9a8882266c14cad309fb101f4fc1ef2')
+md5sums=('a6e66c5821b3115e69f6399b5ae8f006')
+b2sums=('41c6b5faf3dd72996e40bc589a9c905932a02cf4fa8faf9e0d6797925d63e5b602abb0fbd1d7ec3e4789f8dc5c69fc4c95782970fbbed9cecdf416d20808b1cd')
 
 build() {
   mkdir build
