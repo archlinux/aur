@@ -1,7 +1,7 @@
 # Maintainer: JageloR <jagelor@yandex.ru>
 pkgname=tray-idle-inhibitor
 pkgver=0.1.4
-pkgrel=2
+pkgrel=3
 pkgdesc="Tray applet: idle inhibitor (wayland + logind) for Wayland (labwc/LXQt)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/JageloR/tray-idle-inhibitor"

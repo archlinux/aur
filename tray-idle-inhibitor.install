@@ -22,26 +22,19 @@ _restore_system_config() {
 
 post_install() {
   cat <<'MSG'
-Окончательный запуск выберите сами:
-
-  * автозапуск при каждом входе — /etc/xdg/autostart/tray-idle-inhibitor.desktop;
-    после установки он уже включён (флаг --auto);
-  * разовый запуск — команда `tray-idle-inhibitor --auto` в терминале.
-
-Для автовключения по медиа нужен playerctl (optdepends).
-
-Пример конфига лежит в /etc/xdg/tray-idle-inhibitor/config.toml.example.
-Копировать его не обязательно: значения по умолчанию в программе те же.
-Кладите свой конфиг в ~/.config/tray-idle-inhibitor/config.toml — там
-достаточно только изменяемых ключей.
+Autostart is installed: /etc/xdg/autostart/tray-idle-inhibitor.desktop (--auto).
+Manual start: tray-idle-inhibitor --auto
+Optional: playerctl for --auto; config example in
+/etc/xdg/tray-idle-inhibitor/config.toml.example. Details: README.md / README.ru.md.
 MSG
 }
 
+# Сообщение печатается только при установке и при обновлении с версии,
+# чья схема файлов отличалась (0.1.1 ставил config.toml, 0.1.2 — нет).
 pre_upgrade() {
   _preserve_system_config
 }
 
 post_upgrade() {
   _restore_system_config
-  post_install
 }
