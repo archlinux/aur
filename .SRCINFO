@@ -10,6 +10,7 @@ pkgbase = amber-mpris-git
 	depends = qt6-declarative
 	provides = amber-mpris
 	conflicts = amber-mpris
+	conflicts = amber-mpris-qt5
 	source = amber-mpris-git::git+https://github.com/sailfishos/amber-mpris.git
 	sha512sums = SKIP
 
