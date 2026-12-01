@@ -1,6 +1,6 @@
 pkgbase = neru-bin
 	pkgdesc = tool to navigate your entire screen without touching the mouse
-	pkgver = 1.63.0
+	pkgver = 1.64.0
 	pkgrel = 1
 	url = https://github.com/y3owk1n/neru
 	arch = x86_64
@@ -22,9 +22,9 @@ pkgbase = neru-bin
 	conflicts = neru
 	conflicts = neru-git
 	options = !debug
-	source = neru-1.63.0.zip::https://github.com/y3owk1n/neru/releases/download/v1.63.0/neru-linux-amd64.zip
+	source = neru-1.64.0.zip::https://github.com/y3owk1n/neru/releases/download/v1.64.0/neru-linux-amd64.zip
 	source = neru_license::https://raw.githubusercontent.com/y3owk1n/neru/main/LICENSE
-	sha256sums = 4fbb423a6eb4f7bb0a9c05958b57e0ab60c3e9e8f96adf7c3efff4785eb90f51
+	sha256sums = 8625be3da44245db0747b167901fbc4a78f4b73f893e8aef6d725bab0545f792
 	sha256sums = SKIP
 
 pkgname = neru-bin
