@@ -1,13 +1,12 @@
 pkgbase = discord-phoenix-sunbird-bin
 	pkgdesc = Discord Phoenix (unreleased native Rust client, alpha) with the Sunbird plugin runtime preloaded
 	pkgver = 0.1.0.2334
-	pkgrel = 1
+	pkgrel = 2
 	epoch = 1
 	url = https://sunbird.tools/
 	arch = x86_64
 	license = LicenseRef-custom
 	license = EUPL-1.2
-	depends = fuse3
 	depends = alsa-lib
 	depends = at-spi2-core
 	depends = cairo
@@ -43,6 +42,6 @@ pkgbase = discord-phoenix-sunbird-bin
 	sha256sums = 8c4cb5773e34e8d5c5116d8e821ccc51e6c1978636704f2143600636142b059c
 	sha256sums = aa447c87256fb289210ba90ea1c088aedda08de23e3f2191fc4194df74d60c54
 	sha256sums = 3cdbfd3335030f85ae0f10ba5ce72cfd687d294bc80eaf0c42fcb70f5e6657c0
-	sha256sums = ee696fe02b9779dc17b0c97d2fa2709c8ab174a62d5c5f6ea21c45d48c3940f6
+	sha256sums = c582ff7ec775c6d398ec2b4e4101a62ded6557b522382054d5116f8b10486a75
 
 pkgname = discord-phoenix-sunbird-bin

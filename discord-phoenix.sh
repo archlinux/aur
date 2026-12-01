@@ -7,4 +7,4 @@ while [ "${1:-}" = --no-runtime ] || [ "${1:-}" = --gate-only ]; do
 	shift
 done
 export LD_PRELOAD="/usr/lib/discord-phoenix/libphoenix.so${LD_PRELOAD:+:$LD_PRELOAD}"
-exec /opt/discord-phoenix/discord-phoenix.AppImage "$@"
+exec /opt/discord-phoenix/usr/bin/discord-phoenix "$@"
