@@ -1,9 +1,9 @@
 # Maintainer: sen
 
 pkgname=dualsensectl-gui
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
-pkgdesc="Desktop GUI for dualsensectl: lightbar, LEDs, audio and adaptive triggers on a PS5 DualSense"
+pkgdesc="Desktop GUI for dualsensectl: lightbar, LEDs, audio, adaptive triggers and Xbox 360 emulation for a PS5 DualSense"
 arch=('x86_64' 'aarch64')
 url="https://gitlab.com/00sen/dualsensectl-gui"
 license=('MIT')
@@ -23,7 +23,7 @@ depends=(
 )
 makedepends=('cargo' 'git')
 source=("$pkgname::git+$url.git#tag=v$pkgver")
-sha256sums=('db7180ac82cdefc0c2ed9e6c8d6af614f9c1e638f981bc71219741d01c5f2cad')
+sha256sums=('2f422dd3323eff35a12ff69e4e602bc87c63df8cfb22c8c2cf5bc7cb846370dd')
 
 prepare() {
   cd "$pkgname"
@@ -44,4 +44,7 @@ package() {
   install -Dm644 "assets/$pkgname.desktop" "$pkgdir/usr/share/applications/$pkgname.desktop"
   install -Dm644 "assets/$pkgname.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/$pkgname.svg"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  # hidraw (dualsensectl) and /dev/uinput (Xbox mode) access without Steam's
+  # rules. pacman's udev-reload hook applies it on install, no reconnect needed.
+  install -Dm644 "assets/70-$pkgname.rules" "$pkgdir/usr/lib/udev/rules.d/70-$pkgname.rules"
 }
