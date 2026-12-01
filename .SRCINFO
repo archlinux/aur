@@ -1,0 +1,18 @@
+pkgbase = crustty-bin
+	pkgdesc = C interpreter and debugger with a terminal interface
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/aicheye/crustty
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	provides = crustty
+	conflicts = crustty
+	options = !debug
+	source = crustty-bin-1.0.0-LICENSE::https://raw.githubusercontent.com/aicheye/crustty/v1.0.0/LICENSE.md
+	sha256sums = 3da00a7948bcbacf16707643e8c7cc722107127f9667912495fb0205929a6ccd
+	source_x86_64 = crustty-bin-1.0.0-x86_64.zip::https://github.com/aicheye/crustty/releases/download/v1.0.0/crustty-linux-x64.zip
+	sha256sums_x86_64 = a5006fffb8313038bc14fe8e99df228d204d18d9345bb3f9faac99ccd927ed99
+
+pkgname = crustty-bin
