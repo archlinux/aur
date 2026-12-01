@@ -1,6 +1,6 @@
 pkgbase = r-sevenc
 	pkgdesc = Computational Chromosome Conformation Capture by Correlation of ChIP-seq at CTCF motifs
-	pkgver = 1.32.0
+	pkgver = 1.34.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/sevenC
 	arch = any
@@ -22,7 +22,7 @@ pkgbase = r-sevenc
 	optdepends = r-knitr
 	optdepends = r-rmarkdown
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/sevenC_1.32.0.tar.gz
-	sha256sums = f616bf25b69b97b875ee6f58dc37ec6ed3288ba315ec2d5b8193b0aeef54ca54
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/sevenC_1.34.0.tar.gz
+	sha256sums = 7f3869365122f838ab88798f0317d2b0ffd4e69d575dfebb7202bdfc5faf6364
 
 pkgname = r-sevenc
