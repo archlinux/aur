@@ -78,6 +78,7 @@ _zensmu_dkms_install() {
 
     if dkms build -m ryzen_smu -v "${smu_ver}" && dkms install -m ryzen_smu -v "${smu_ver}" --force; then
         if command -v modprobe >/dev/null 2>&1; then
+            modprobe -r ryzen_smu >/dev/null 2>&1 || true
             if ! modprobe ryzen_smu >/dev/null 2>&1; then
                 echo "zensmu: built & installed ryzen_smu/${smu_ver} via DKMS, but 'modprobe ryzen_smu' did not load (check 'zensmu driver status')." >&2
             fi
