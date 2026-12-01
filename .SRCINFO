@@ -1,0 +1,26 @@
+pkgbase = archon-cli-bin
+	pkgdesc = Harness builder for AI coding: deterministic, repeatable agent workflows (CLI)
+	pkgver = 0.17.2
+	pkgrel = 1
+	url = https://github.com/coleam00/Archon
+	install = archon-cli-bin.install
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	optdepends = git: run workflows in git repositories
+	optdepends = claude-code: Claude provider
+	optdepends = openai-codex: Codex provider
+	provides = archon-cli
+	conflicts = archon-cli
+	conflicts = archon-appimage
+	options = !strip
+	options = !debug
+	source = LICENSE-0.17.2::https://raw.githubusercontent.com/coleam00/Archon/v0.17.2/LICENSE
+	sha256sums = be39e59fb1d5f09c831ab6d8d38cba6d07812afb27eed300520dc493580cc7f6
+	source_x86_64 = archon-0.17.2-x86_64::https://github.com/coleam00/Archon/releases/download/v0.17.2/archon-linux-x64
+	sha256sums_x86_64 = 27d9407438ae16061e3367e31b84ec5a48fdfdaf3cab4908b911a371352f68b3
+	source_aarch64 = archon-0.17.2-aarch64::https://github.com/coleam00/Archon/releases/download/v0.17.2/archon-linux-arm64
+	sha256sums_aarch64 = 6308789dd028b94c3ef2f64af98663ac90727b56927754db9b3d3523a7c5fc96
+
+pkgname = archon-cli-bin
