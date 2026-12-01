@@ -1,7 +1,7 @@
 # Maintainer: icyleaf <icyleaf.cn at gmail dot com>
 
 pkgname=omawarden-git
-pkgver=0.20.0.r273.gf6ad2b9
+pkgver=0.20.0.r274.g35d6c5a
 pkgrel=1
 pkgdesc="High-performance Bitwarden CLI and resident daemon (VCS build from develop branch)"
 arch=('x86_64' 'aarch64')
