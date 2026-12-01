@@ -1,6 +1,6 @@
 # Maintainer: Smoolak <smoolak@gmail.com>
 pkgname=python-assoc-scan
-pkgver=0.0.6
+pkgver=0.1.0
 pkgrel=1
 pkgdesc='Associative scan in PyTorch with optional GPU acceleration'
 arch=(any)
@@ -9,9 +9,9 @@ license=(MIT)
 depends=('python-accelerated-scan>=0.3.0' 'python-einops>=0.8.0' 'python-pytorch>=2.0')
 makedepends=(python-build python-setuptools python-wheel python-installer)
 checkdepends=(python-pytest)
-_commit=d1d628b09ea7306e88dd86e11c53eae4be16d9ed
+_commit=8570416ffd62de1d130a23b96c654a3e6d65706b
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$_commit.tar.gz")
-sha256sums=('052918749329ae77c11b181c08bc1ae2cbef8032f7f97da41eb6d00203a46816')
+sha256sums=('5f36ad0335e02566572d4a4caaac97b46fe3902b1943e5db711463bdeb62efb0')
 
 build() {
   cd "assoc-scan-$_commit"
