@@ -1,7 +1,7 @@
 pkgbase = python-langchain-classic
 	pkgdesc = Building applications with LLMs through composability (Legacy version)
-	pkgver = 1.0.8
-	pkgrel = 2
+	pkgver = 1.1.0
+	pkgrel = 1
 	url = https://github.com/langchain-ai/langchain/tree/master/libs/langchain
 	arch = any
 	license = MIT
@@ -27,13 +27,14 @@ pkgbase = python-langchain-classic
 	makedepends = python-installer
 	makedepends = python-hatchling
 	depends = python
-	depends = python-langchain-core>=1.4.4
+	depends = python-langchain-core>=1.4.7
 	depends = python-langchain-text-splitters>=1.1.2
-	depends = python-langsmith>=0.1.17
+	depends = python-langsmith>=0.14.4
 	depends = python-pydantic>=2.7.4
 	depends = python-yaml>=5.3
 	depends = python-requests>=2
 	depends = python-sqlalchemy
+	optdepends = python-aiosqlite: asynchronous SQLite record manager
 	optdepends = python-langchain-community: community integrations
 	optdepends = python-langchain-ollama: Ollama integration
 	optdepends = python-langchain-openai: OpenAI integration
@@ -42,10 +43,8 @@ pkgbase = python-langchain-classic
 	optdepends = python-pandas: Pandas DataFrame output parsing
 	optdepends = python-scipy: embedding-distance evaluation
 	source = sqlalchemy-1.4-async.patch
-	source = python-langchain-classic-1.0.8.tar.gz::https://github.com/langchain-ai/langchain/archive/refs/tags/langchain-classic%3D%3D1.0.8.tar.gz
-	source = langchain-openai-1.3.5-test-compat.patch
+	source = python-langchain-classic-1.1.0.tar.gz::https://github.com/langchain-ai/langchain/archive/refs/tags/langchain-classic%3D%3D1.1.0.tar.gz
 	sha256sums = e0fa595608997f95734dbc1a43b9de3cd745b27664f81fd7e92460ee3e754a29
-	sha256sums = 6c681b8a830ad99ae155fb527f31f0354508cea14f08073da9f38b748a775167
-	sha256sums = c004dd50ab35c9bf2b51a9b31ee0389acf8f3f77061c716b14b0f3663694963b
+	sha256sums = 3d959e7e41620a66f1d359622529d7f1a68f11a3a6a489c9276e2a4659ce2a03
 
 pkgname = python-langchain-classic

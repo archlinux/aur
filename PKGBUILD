@@ -6,17 +6,17 @@
 _pkgname=langchain-classic
 _pipname=${_pkgname//-/_}
 pkgname="python-${_pkgname}"
-pkgver=1.0.8
-pkgrel=2
+pkgver=1.1.0
+pkgrel=1
 pkgdesc="Building applications with LLMs through composability (Legacy version)"
 arch=('any')
 url='https://github.com/langchain-ai/langchain/tree/master/libs/langchain'
 license=('MIT')
 depends=(
     'python'
-    'python-langchain-core>=1.4.4'
+    'python-langchain-core>=1.4.7'
     'python-langchain-text-splitters>=1.1.2'
-    'python-langsmith>=0.1.17'
+    'python-langsmith>=0.14.4'
     'python-pydantic>=2.7.4'
     'python-yaml>=5.3'
     'python-requests>=2'
@@ -50,6 +50,7 @@ checkdepends=(
     'python-toml'
 )
 optdepends=(
+    'python-aiosqlite: asynchronous SQLite record manager'
     'python-langchain-community: community integrations'
     'python-langchain-ollama: Ollama integration'
     'python-langchain-openai: OpenAI integration'
@@ -64,18 +65,15 @@ _archive="langchain-${_pkgname}-${pkgver}"
 source=(
     'sqlalchemy-1.4-async.patch'
     "${pkgname}-${pkgver}.tar.gz::${url%/tree/*}/archive/refs/tags/${_pkgname}%3D%3D${pkgver}.tar.gz"
-    'langchain-openai-1.3.5-test-compat.patch'
 )
 sha256sums=(
     'e0fa595608997f95734dbc1a43b9de3cd745b27664f81fd7e92460ee3e754a29'
-    '6c681b8a830ad99ae155fb527f31f0354508cea14f08073da9f38b748a775167'
-    'c004dd50ab35c9bf2b51a9b31ee0389acf8f3f77061c716b14b0f3663694963b'
+    '3d959e7e41620a66f1d359622529d7f1a68f11a3a6a489c9276e2a4659ce2a03'
 )
 
 prepare() {
     cd "${_archive}/libs/langchain"
     patch -Np1 -i "$srcdir/sqlalchemy-1.4-async.patch"
-    patch -Np1 -i "$srcdir/langchain-openai-1.3.5-test-compat.patch"
 }
 
 build() {
