@@ -1,6 +1,6 @@
 pkgbase = opentubex-nightly-bin
 	pkgdesc = A private desktop YouTube client, nightly channel
-	pkgver = 0.38.2.nightly.3708
+	pkgver = 0.38.2.nightly.3743
 	pkgrel = 1
 	epoch = 1
 	url = https://opentubex.org
@@ -23,9 +23,9 @@ pkgbase = opentubex-nightly-bin
 	provides = opentubex
 	conflicts = opentubex
 	options = !strip
-	source_x86_64 = opentubex-nightly-bin-0.38.2.nightly.3708-amd64.deb::https://github.com/OpenTubeX/OpenTubeX/releases/download/v0.38.2-nightly-3708/opentubex_0.38.2-nightly-3708_amd64.deb
-	sha256sums_x86_64 = 5546e9d155d0134022ba33884b86d90c246cbf411269f6977a6cd1a922760487
-	source_aarch64 = opentubex-nightly-bin-0.38.2.nightly.3708-arm64.deb::https://github.com/OpenTubeX/OpenTubeX/releases/download/v0.38.2-nightly-3708/opentubex_0.38.2-nightly-3708_arm64.deb
-	sha256sums_aarch64 = f8f48b8204599221301245d2e46d8fdf5c94bda191f69f8dd8aee6776fe99aca
+	source_x86_64 = opentubex-nightly-bin-0.38.2.nightly.3743-amd64.deb::https://github.com/OpenTubeX/OpenTubeX/releases/download/v0.38.2-nightly-3743/opentubex_0.38.2-nightly-3743_amd64.deb
+	sha256sums_x86_64 = 8de6e5f439fab88f9319eb43862623fbd9ec5b6f72a38aa3cc2e841f8d3d8359
+	source_aarch64 = opentubex-nightly-bin-0.38.2.nightly.3743-arm64.deb::https://github.com/OpenTubeX/OpenTubeX/releases/download/v0.38.2-nightly-3743/opentubex_0.38.2-nightly-3743_arm64.deb
+	sha256sums_aarch64 = 5ae74e62700af06e2472b2df29904a119c2c6ecd0c184ba9dc8661276736a0d0
 
 pkgname = opentubex-nightly-bin
