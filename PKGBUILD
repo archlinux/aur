@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=alabaster.vcf
-_pkgver=1.12.0
+_pkgver=1.14.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -28,8 +28,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('581c138db67dd403c554925f6806e3dc')
-b2sums=('20078768f6132cd33d4aace85905c6d6f7f40287eb38f817ef2d75bdcdf1357cf1989f6cb6b8ffb4c1efbb1298bc3e68c0419ea0eedfd04ce94842e4d56f861a')
+md5sums=('837f4c466390be7821682d8c042219b4')
+b2sums=('46a525e9fa1de60486b5f01930b89976e7c8d9e3f6bbc6502d43d829dc2e52426a3c8d8429d4cf4b398fa8df4b959584539b031834620e140bb56615259a83dc')
 
 build() {
   mkdir build
