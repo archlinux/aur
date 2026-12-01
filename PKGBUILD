@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=gitea-cli-bin
-pkgver=2.0.0
+pkgver=2.1.0
 pkgrel=1
 pkgdesc="The official CLI for Gitea: manage repositories, issues, pull requests, releases and Actions from the command line"
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -25,9 +25,9 @@ source_armv7h=("${_deb_armv7h}::${_releases}/${_deb_armv7h}")
 
 noextract=("${_deb_x86_64}" "${_deb_aarch64}" "${_deb_armv7h}")
 
-sha256sums_x86_64=('6869816e73605ec4d6dbac924ce2b4b320568fd6a5e943d8f1a897af559f229f')
-sha256sums_aarch64=('15c405274bb05690c6e2c5994eda198b144f501e7ebbaec19b29989711155232')
-sha256sums_armv7h=('7df62bb2fb306aa1fd902283502e3787b4f64afe8e4d4f02a3492b4d10da71a4')
+sha256sums_x86_64=('3bdf348a85d4bc994cab6639a955cb4f731d961b3897ad432ab263875e502273')
+sha256sums_aarch64=('a7b3537f5a91d1f4fb1327f78e2dfb14137f0ea0dcc67945154505a7c41d4e52')
+sha256sums_armv7h=('ac356fc301d93520ec95530f3afd1df4e4a40635faaffbe694a6badac39f6358')
 
 package() {
     local deb_var="_deb_${CARCH}"
