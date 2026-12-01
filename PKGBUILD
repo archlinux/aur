@@ -1,6 +1,6 @@
 # Maintainer: y0sif <https://github.com/y0sif>
 pkgname=whisrs-bin
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 pkgdesc='Linux-first voice-to-text dictation tool, written in Rust (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -11,8 +11,8 @@ provides=("whisrs=$pkgver")
 conflicts=('whisrs' 'whisrs-git')
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/whisrs-linux-x86_64.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/whisrs-linux-aarch64.tar.gz")
-sha256sums_x86_64=('022ffaa8866dda5af848f3b28bf0f372fb833a072ea3a412c5b534d10cae0277')
-sha256sums_aarch64=('93b747d359494f4ec99d883762987a62ca075ab55c23618e47b7e019653fefe6')
+sha256sums_x86_64=('6a4332e7825014bbb7891d5ee5326e8499e07b8aac477edbd481505fecb15e29')
+sha256sums_aarch64=('3260435cb045bcb9630c9d227737a670dfe6a78d7588318e48c4af0bb7e76077')
 
 package() {
   install -Dm755 whisrs "$pkgdir/usr/bin/whisrs"
