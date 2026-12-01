@@ -1,6 +1,6 @@
 pkgbase = r-roar
 	pkgdesc = Identify differential APA usage from RNA-seq alignments
-	pkgver = 1.48.0
+	pkgver = 1.50.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/roar
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = r-roar
 	depends = r-summarizedexperiment
 	optdepends = r-rnaseqdata.hnrnpc.bam.chr14
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/roar_1.48.0.tar.gz
-	sha256sums = 0a6562ec3054b503abe2204f5413b85f8a1bf00e9969def6d6cdd8ef8b61b0ec
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/roar_1.50.0.tar.gz
+	sha256sums = 5e114949ec25202126c3a1539333d1768cde51aa1b1cbf127744eec2024ca13c
 
 pkgname = r-roar
