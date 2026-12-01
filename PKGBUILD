@@ -1,5 +1,6 @@
 # Maintainer: Juliette Cordor
-pkgname=kiri-lite
+_pkgname=kiri
+pkgname="$_pkgname-lite"
 pkgver=0.3.0
 pkgrel=2
 pkgdesc='A small, fast container runtime for macOS, Windows and Linux with free Ngrok alternative'
@@ -12,6 +13,7 @@ makedepends=(
 depends=(
 	'libgcc_s.so=1-64'
 )
+# fixes ring compilation
 options=(!lto)
 optdepends=(
 	# TODO: add docker cli to kiri libexec dir
@@ -21,8 +23,8 @@ optdepends=(
 )
 
 source=(
-	"$pkgname-$pkgver.tar.gz::https://github.com/libracoder/kiri/archive/refs/tags/v$pkgver.tar.gz"
-	'kiri.sysusers'
+	"$pkgname-$pkgver.tar.gz::https://github.com/libracoder/$_pkgname/archive/refs/tags/v$pkgver.tar.gz"
+	"$_pkgname.sysusers"
 )
 sha512sums=(
 	'491f58a965a185eb0c123c18f426e66ab824edb206b4b95928c7f7e4498020a080bff00f2da5559af24352eabfb74f3c47807cad66a3c0f8fa9a1ceccf9fd813'
@@ -30,38 +32,41 @@ sha512sums=(
 )
 
 prepare() {
-  cd "$srcdir/kiri-$pkgver"
+  cd "$srcdir/$_pkgname-$pkgver"
 
   cargo fetch --locked --target host-tuple
 }
 
 build() {
-	cd "$srcdir/kiri-$pkgver"
+	cd "$srcdir/$_pkgname-$pkgver"
 	export RUSTUP_TOOLCHAIN=stable
 	export CARGO_TARGET_DIR=target
-	export RUSTFLAGS="-Clinker=clang"
 
-	cargo build --frozen --release -p kiri -p kiri-init
+	cargo build --frozen --release -p $_pkgname -p $_pkgname-init
 }
 
 check() {
-	cd "$srcdir/kiri-$pkgver"
+	cd "$srcdir/$_pkgname-$pkgver"
+
+	# for some reason that i cant fathom, this env var being set breaks the tests
+	unset OLDPWD
 
 	export RUSTUP_TOOLCHAIN=stable
 	export CARGO_TARGET_DIR=target
 
-	# tests currently failing
-	# cargo test --frozen -p kiri -p kiri-init
+	# running using multiple threads sometimes breaks a test that requires a file lock
+	# tests still failing though 🥲
+	# cargo test --workspace --frozen -j1
 }
 
 package() {
-	bindir="$srcdir/kiri-$pkgver/target/release"
-	servicedir="$srcdir/kiri-$pkgver/packaging/linux"
+	bindir="$srcdir/$_pkgname-$pkgver/target/release"
+	servicedir="$srcdir/$_pkgname-$pkgver/packaging/linux"
 
-	install -Dm755 "$bindir/kiri" "$bindir/kiri-init" -t "$pkgdir/usr/bin/"
-	install -Dm644 "$servicedir/kiri.service" "$pkgdir/usr/lib/systemd/system/kiri.service"
+	install -Dm755 "$bindir/$_pkgname" "$bindir/$_pkgname-init" -t "$pkgdir/usr/bin/"
+	install -Dm644 "$servicedir/$_pkgname.service" "$pkgdir/usr/lib/systemd/system/$_pkgname.service"
 
-	install -Dm644 "$srcdir/kiri-$pkgver/LICENSE" "$srcdir/kiri-$pkgver/NOTICE" -t "$pkgdir/usr/share/licenses/$pkgname/"
+	install -Dm644 "$srcdir/$_pkgname-$pkgver/LICENSE" "$srcdir/$_pkgname-$pkgver/NOTICE" -t "$pkgdir/usr/share/licenses/$pkgname/"
 
-	install -Dm644 "$srcdir/kiri.sysusers" "$pkgdir/usr/lib/sysusers.d/kiri.conf"
+	install -Dm644 "$srcdir/$_pkgname.sysusers" "$pkgdir/usr/lib/sysusers.d/$_pkgname.conf"
 }
