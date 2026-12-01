@@ -1,6 +1,6 @@
 pkgbase = python-ai-dynamo-runtime
 	pkgdesc = NVIDIA Dynamo inference framework runtime (Rust/pyo3 core)
-	pkgver = 1.5.1
+	pkgver = 1.7.0
 	pkgrel = 1
 	url = https://github.com/ai-dynamo/dynamo
 	arch = x86_64
@@ -59,7 +59,7 @@ pkgbase = python-ai-dynamo-runtime
 	optdepends = python-nixl: Python NIXL connector support (also supplies NumPy and PyTorch)
 	optdepends = python-transformers: logits-processing examples
 	options = !lto
-	source = git+https://github.com/ai-dynamo/dynamo.git#commit=2093662a4d4e5fd318732935213dde08dc7be818
+	source = git+https://github.com/ai-dynamo/dynamo.git#commit=1a96a04cc606e5f36c5a473f5127cf9b860679c2
 	source = vectorized_copy-b83b1d9304ebfc624709ac46db32b1b6f1ff1615.fatbin::https://raw.githubusercontent.com/ai-dynamo/dynamo/b83b1d9304ebfc624709ac46db32b1b6f1ff1615/lib/llm/src/block_manager/block/transfer/kernels/vectorized_copy.fatbin
 	source = python314-test-cleanup.patch
 	sha256sums = SKIP

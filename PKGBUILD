@@ -1,9 +1,9 @@
 # Maintainer: Smoolak <smoolak@gmail.com>
 
 pkgname=python-ai-dynamo-runtime
-pkgver=1.5.1
+pkgver=1.7.0
 pkgrel=1
-_commit=2093662a4d4e5fd318732935213dde08dc7be818
+_commit=1a96a04cc606e5f36c5a473f5127cf9b860679c2
 _kernel_commit=b83b1d9304ebfc624709ac46db32b1b6f1ff1615
 pkgdesc='NVIDIA Dynamo inference framework runtime (Rust/pyo3 core)'
 arch=('x86_64')
@@ -105,9 +105,9 @@ prepare() {
   # (makedepends), so drop it so the --no-isolation build-dep check passes.
   sed -i 's/, "patchelf"//' pyproject.toml
   # Trial Arch's Pydantic 2.14 with the retained binding and runtime suites.
-  sed -i 's/pydantic>=2\.10\.6,<=2\.13/pydantic>=2.10.6,<2.15/' pyproject.toml
+  sed -i 's/pydantic>=2\.10\.6,<=2\.13\.5/pydantic>=2.10.6,<2.15/' pyproject.toml
   # Match the feature set used by upstream's production runtime wheel.  Cargo
-  # defaults to an intentionally lean library build. Match the common 1.5.1
+  # defaults to an intentionally lean library build. Match the common 1.7.0
   # production flags in container/templates/wheel_builder.Dockerfile, including
   # the renamed mm-routing feature and the slot/selection/AIC services.
   python - <<'PY'
@@ -118,7 +118,7 @@ text = path.read_text(encoding="utf-8")
 anchor = "[tool.maturin]\n"
 assert text.count(anchor) == 1
 path.write_text(
-    text.replace(anchor, anchor + 'features = ["kv-indexer", "slot-tracker", "select-service", "mm-routing", "aic-forward-pass", "request-trace-s3"]\n'),
+    text.replace(anchor, anchor + 'features = ["kv-indexer", "slot-tracker", "select-service", "mm-routing", "ais-forward-pass", "request-trace-s3"]\n'),
     encoding="utf-8",
 )
 PY
@@ -155,7 +155,7 @@ check() {
 
   # This crate is an upstream sub-workspace.  Run the same complete Rust test
   # surfaces as upstream CI, including doctests and every target.
-  cargo test --locked --features 'kv-indexer,slot-tracker,select-service,mm-routing,aic-forward-pass,request-trace-s3' --doc
+  cargo test --locked --features 'kv-indexer,slot-tracker,select-service,mm-routing,ais-forward-pass,request-trace-s3' --doc
   # PyO3's extension-module feature correctly leaves Python symbols unresolved
   # in the wheel: the importing interpreter supplies them. The standalone Rust
   # test executable has no such host, and production features retain Python
@@ -192,7 +192,7 @@ PY
   # The lifecycle test enters Python::with_gil(). Unlike an imported extension,
   # this standalone executable must also initialize its interpreter. Enable
   # PyO3's embedding initialization only for tests, after building the wheel.
-  PATH="$test_linker:$PATH" cargo test --locked --features 'kv-indexer,slot-tracker,select-service,mm-routing,aic-forward-pass,request-trace-s3,pyo3/auto-initialize' --all-targets
+  PATH="$test_linker:$PATH" cargo test --locked --features 'kv-indexer,slot-tracker,select-service,mm-routing,ais-forward-pass,request-trace-s3,pyo3/auto-initialize' --all-targets
 
   local site_packages
   local test_root="${srcdir}/test-install"
