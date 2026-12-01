@@ -1,13 +1,13 @@
 # Maintainer: Parham Alvani <parham.alvani@gmail.com>
 
 pkgname=daftar-bin
-pkgver=0.36.0
+pkgver=0.37.0
 pkgrel=1
 pkgdesc="A native GTK app and a command line for an Obsidian vault in a Git repository"
 arch=(x86_64)
 url="https://github.com/parham-alvani/notes-linux"
 license=('GPL-3.0-only')
-depends=(gtk4 libadwaita webkitgtk-6.0 gtksourceview5 vte4 pango cairo glib2 graphene libsoup3 gcc-libs glibc)
+depends=(gtk4 'libadwaita>=1.7' webkitgtk-6.0 gtksourceview5 vte4 pango cairo glib2 graphene libsoup3 gcc-libs glibc)
 optdepends=('git: syncing the vault'
             'neovim: the Neovim editing mode'
             'librsvg: SVG pictures in the editor'
@@ -17,7 +17,7 @@ provides=('daftar' 'daftar-cli')
 conflicts=('daftar' 'daftar-cli' 'daftar-cli-bin')
 source=("https://github.com/parham-alvani/notes-linux/releases/download/v${pkgver}/daftar-${pkgver}-x86_64.tar.gz"
         "LICENSE-${pkgver}::https://raw.githubusercontent.com/parham-alvani/notes-linux/v${pkgver}/LICENSE")
-sha256sums=('b63fdb84e4100df02585f1df07c51e6e6f9e3d446c82abf6eaff6bbb70f1a9d7'
+sha256sums=('709ead40daf8db0cb967312572474e1505fc575df7224e7055e17b02199354c1'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
 
 package() {
