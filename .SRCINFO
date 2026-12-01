@@ -1,6 +1,6 @@
 pkgbase = data-peek
 	pkgdesc = A minimal, fast SQL client desktop application with AI-powered querying. Built for developers who want to quickly peek at their data without the bloat. Supports PostgreSQL, MySQL, and Microsoft SQL Server.
-	pkgver = 0.39.1
+	pkgver = 0.40.0
 	pkgrel = 1
 	url = https://www.datapeek.dev/
 	arch = any
@@ -11,13 +11,14 @@ pkgbase = data-peek
 	makedepends = git
 	makedepends = gendesk
 	makedepends = jq
+	makedepends = imagemagick
 	depends = electron38
 	optdepends = ollama
-	source = data-peek-0.39.1.tar.gz::https://github.com/Rohithgilla12/data-peek/archive/refs/tags/v0.39.1.tar.gz
+	source = data-peek-0.40.0.tar.gz::https://github.com/Rohithgilla12/data-peek/archive/refs/tags/v0.40.0.tar.gz
 	source = data-peek.js
 	source = data-peek.sh
-	sha256sums = 817def9d714a687ce7468e72f78842063dd2a9f2b2662c4b14413744001386c3
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = d1e4e7e73d690e97039739dd1bf8f1eb046c2fd7e44305b15008ad842a503904
+	sha256sums = 88c0269ea9532a2fcd372649b485e37d6d0f47407cc515178fad3927b2cde72b
+	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = data-peek
