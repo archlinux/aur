@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=IVAS
-_pkgver=2.32.0
+_pkgver=2.34.0
 pkgname=r-${_pkgname,,}
-pkgver=2.32.0
+pkgver=2.34.0
 pkgrel=1
 pkgdesc='Identification of genetic Variants affecting Alternative Splicing'
 arch=('any')
@@ -30,7 +30,7 @@ optdepends=(
   r-biocstyle
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('d4941c18388e51f19f67b4f5dcb2037b17a9f2c72643f1e397d1329b8ce6bd0c')
+sha256sums=('0cd4a9c38fddf2004f87cabbcd8b46b35f6f84a87a196177dd02700165b3c8a2')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
