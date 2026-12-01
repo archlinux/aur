@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=mirTarRnaSeq
-_pkgver=1.20.0
+_pkgver=1.22.0
 pkgname=r-${_pkgname,,}
-pkgver=1.20.0
+pkgver=1.22.0
 pkgrel=1
 pkgdesc='mirTarRnaSeq'
 arch=('any')
@@ -32,7 +32,7 @@ optdepends=(
   r-sponge
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('97668d412fb1ab781905701669bc806eadac84340420293bd61882a477d220ed')
+sha256sums=('649ef5aef3ce97cd99a955639d8c65780df2fc3f290750a92dc824667a7bd9c9')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
