@@ -10,7 +10,7 @@ wait_ready() {
 }
 
 # Create VM
-incus launch images:archlinux archsysbox --vm \
+incus launch images:archlinux archsysbox --vm --ephemeral \
     -c security.secureboot=false \
     -c limits.cpu=4 -c limits.memory=4GiB
 wait_ready
