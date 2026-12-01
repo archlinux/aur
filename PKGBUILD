@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=ChIPsim
-_pkgver=1.66.0
+_pkgver=1.68.0
 pkgname=r-${_pkgname,,}
-pkgver=1.66.0
+pkgver=1.68.0
 pkgrel=1
 pkgdesc='Simulation of ChIP-seq experiments'
 arch=('any')
@@ -21,7 +21,7 @@ optdepends=(
   r-zoo
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('0fec7ea9eda813f69f05f30a8bdf7184625b191b3b9903a63999998f905c8139')
+sha256sums=('d1c4c7b664752bfdb31823b07ab04bf6e6cbada8a78c8e4399a1008eb816f1af')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
