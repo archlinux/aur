@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=AMARETTO
-_pkgver=1.24.0
+_pkgver=1.29.0
 pkgname=r-${_pkgname,,}
-pkgver=1.24.0
+pkgver=1.29.0
 pkgrel=1
 pkgdesc='Regulatory Network Inference and Driver Gene Evaluation using Integrative Multi-Omics Analysis and Penalized Regression'
 arch=('any')
@@ -42,7 +42,7 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('63b46b3ba86486d3ee69574f6ea2287b7f48788acb7fb4bd7f49934f6a474e5a')
+sha256sums=('6bfe2bc7dbf67aa20b99632e8d22b6adb6560de9cab13e400219e38c032925cd')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
