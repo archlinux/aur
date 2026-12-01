@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=katdetectr
-_pkgver=1.14.0
+_pkgver=1.16.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -44,8 +44,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('3e7beaf0916d9a3d8dd97c74fd3f8543')
-b2sums=('0ad3475b9dc7e02e420de8402cdd2ff8d6e277577ec43b50e2682875ce7f0397985e894aad8568b11e31fee69775f0cca8d562cde79d234c0740c09b4106b7c2')
+md5sums=('7efcafc02fbb5e2459e2ea46780d5515')
+b2sums=('f88e4e2af6d81bcfb5ad2126e9b4357b8203af921d778e54632cf0e80a20cd4273d4bf22f6a59805804b56f09af8b633cedc63bb3d448d2871e596dcf0f0592a')
 
 build() {
   mkdir build
