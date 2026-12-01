@@ -1,6 +1,6 @@
 pkgbase = skillshare
 	pkgdesc = Sync skills across all AI CLI tools with one command
-	pkgver = 0.35.0
+	pkgver = 0.36.1
 	pkgrel = 1
 	url = https://github.com/runkids/skillshare
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = skillshare
 	makedepends = go
 	depends = glibc
 	conflicts = skillshare-bin
-	source = skillshare-0.35.0.tar.gz::https://github.com/runkids/skillshare/archive/v0.35.0.tar.gz
-	sha256sums = 212ec9825e3a3f7d464e8f7af7fb3c2877e50fe4ee8fc0f276a61a303606b8de
+	source = skillshare-0.36.1.tar.gz::https://github.com/runkids/skillshare/archive/v0.36.1.tar.gz
+	sha256sums = a3024c27c9fd49b1efbae1ab8f66d266335c6f636a8a1b67bc7777dac4673e24
 
 pkgname = skillshare
