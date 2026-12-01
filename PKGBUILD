@@ -1,5 +1,5 @@
 pkgname=eshot-bin
-pkgver=5.0.0
+pkgver=5.0.1
 pkgrel=1
 pkgdesc='Screenshot, annotation, OCR, GIF and video capture tool'
 arch=('x86_64')
@@ -26,7 +26,7 @@ options=('!strip')
 _appimage="EShot-v${pkgver}-x86_64.AppImage"
 source=("${_appimage}::https://github.com/Benoks/EShot/releases/download/v${pkgver}/${_appimage}"
         'eshot')
-sha256sums=('f8108453462eb1d3b66a98518b433db70b2826514ccad996ad3b58e7a6af1eda'
+sha256sums=('f26d257731e8b35e0e5b35a3c9ac6de5617d187b05608e1dc9b708feed440357'
             'SKIP')
 
 prepare() {
