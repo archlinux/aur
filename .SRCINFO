@@ -1,5 +1,5 @@
 pkgbase = litemiyu-bin
-	pkgdesc = Distilled Miyu: under 5 MB of RAM, yet capable enough for everyday work and for rescue
+	pkgdesc = Extremely Lightweight TUI Agent Harness, yet user-friendly and capable enough for everyday work.
 	pkgver = 2026.11.3
 	pkgrel = 1
 	url = https://github.com/miyu-agent/litemiyu

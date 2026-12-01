@@ -16,7 +16,7 @@ _version=2026.11.3
 pkgver=2026.11.3
 pkgrel=1
 # namcap 不许说明里带包名（照子串比）：这里不写 litemiyu。
-pkgdesc='Distilled Miyu: under 5 MB of RAM, yet capable enough for everyday work and for rescue'
+pkgdesc='Extremely Lightweight TUI Agent Harness, yet user-friendly and capable enough for everyday work.'
 arch=('x86_64' 'aarch64')
 url='https://github.com/miyu-agent/litemiyu'
 license=('AGPL-3.0-or-later')
