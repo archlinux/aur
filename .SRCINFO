@@ -1,6 +1,6 @@
 pkgbase = r-kissde
 	pkgdesc = Retrieves Condition-Specific Variants in RNA-Seq Data
-	pkgver = 1.32.0
+	pkgver = 1.34.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/kissDE
 	arch = any
@@ -24,7 +24,7 @@ pkgbase = r-kissde
 	optdepends = r-biocstyle
 	optdepends = r-quarto
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/kissDE_1.32.0.tar.gz
-	sha256sums = dbc503c708e6381d7c1d477293ab0e4b9cfb7c85f92bfc50039e3aadea11ccfd
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/kissDE_1.34.0.tar.gz
+	sha256sums = 896b088609693d3bbf23e02d7b35ab5b2a7fa04d10880e0de879809b116cfa85
 
 pkgname = r-kissde
