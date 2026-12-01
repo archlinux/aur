@@ -4,7 +4,7 @@
 # pkgver is the Cargo.toml version with '-rc.N' written 'rcN' (pacman forbids '-');
 # scripts/bump-version.sh keeps them in step.
 pkgname=uq
-pkgver=0.3.52
+pkgver=0.3.53
 pkgrel=1
 _tag=${pkgver/rc/-rc.}
 # The uq-hyprland-pin this release's config/hypr/base.lua is tested with: equal to
@@ -18,7 +18,7 @@ license=(MIT)
 depends=("uq-hyprland-pin>=$_pin" dbus glib2 shared-mime-info qt6ct gcc-libs 'quickshell>=0.3.1' 'quickshell<0.4' brightnessctl upower systemd noto-fonts-emoji gnome-keyring
   kirigami qqc2-desktop-style qt6-declarative kvantum polkit kcolorscheme kconfig
   plasma-integration papirus-icon-theme adw-gtk-theme inter-font ttf-jetbrains-mono
-  xdg-desktop-portal-gtk libnotify)
+  xdg-desktop-portal-gtk libnotify hyprsunset libxkbcommon xkeyboard-config)
 install=uq.install
 makedepends=(cargo qt6-base qt6-declarative kcolorscheme kconfig)
 checkdepends=(lua qt6-declarative)
@@ -61,7 +61,7 @@ backup=(etc/pam.d/uq-greetd etc/pam.d/uq-greeter etc/pam.d/uq-lock etc/pam.d/uq-
 # (so its checksum) can change. The release workflow uploads exactly this file and prints its sum.
 source=("$pkgname-$_tag.tar.gz::$url/releases/download/v$_tag/$pkgname-$_tag.tar.gz")
 # The release asset's sha256 for this tag; update it with pkgver at each release (docs/releasing.md).
-sha256sums=('4bfa37c7c87ae0b64caa7ae58fe1c224b701769eca1d3c5ce1e022b660d1c34c')
+sha256sums=('d0934eed4c93a8479491740b64e168c9b018efb24879e0a3da746c3268fab5ca')
 
 conflicts+=('bindle<0.1.47' 'kyko<1.3.3' 'oysterav<0.5.0' 'uqbit<0.6.1' 'uqview<0.1.6')  # uq-compat: from uQ's compat/family.toml
 
@@ -75,7 +75,7 @@ build() {
   cd "$srcdir/$pkgname-$_tag"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
-  cargo build --frozen --release -p uqd -p uqctl -p uqlip -p uq-settings -p uq-settings-helper
+  cargo build --frozen --release -p uqd -p uqctl -p uqlip -p uqpad -p uq-settings -p uq-settings-helper
 }
 
 # The full suite (cargo plus ~950 QML tests, about a minute) runs in CI before every tag, so builds
@@ -102,6 +102,7 @@ package() {
   install -Dm755 target/release/uqd "$pkgdir/usr/bin/uqd"
   install -Dm755 target/release/uqctl "$pkgdir/usr/bin/uqctl"
   install -Dm755 target/release/uqlip "$pkgdir/usr/bin/uqlip"
+  install -Dm755 target/release/uqpad "$pkgdir/usr/bin/uqpad"
   install -Dm755 scripts/uq-dev "$pkgdir/usr/bin/uq-dev"
   # The uQ session entry: runs `uqctl setup` on first login, then Hyprland.
   install -Dm755 packaging/uq-session "$pkgdir/usr/bin/uq-session"
@@ -168,9 +169,12 @@ package() {
   install -dm755 "$pkgdir/usr/share/uq/settings/pages"
   # uqlip's own page (the clipboard history).
   install -Dm644 -t "$pkgdir/usr/share/uq/settings/pages/uqlip" uq/pages/uqlip/*
+  # uqpad's own page (game controllers and the on-screen keyboard).
+  install -Dm644 -t "$pkgdir/usr/share/uq/settings/pages/uqpad" uq/pages/uqpad/*
   install -Dm644 packaging/uqd.service "$pkgdir/usr/lib/systemd/user/uqd.service"
   install -Dm644 packaging/uq-shell.service "$pkgdir/usr/lib/systemd/user/uq-shell.service"
   install -Dm644 packaging/uqlip.service "$pkgdir/usr/lib/systemd/user/uqlip.service"
+  install -Dm644 packaging/uqpad.service "$pkgdir/usr/lib/systemd/user/uqpad.service"
   install -Dm644 packaging/uq-lock.service "$pkgdir/usr/lib/systemd/user/uq-lock.service"
   install -Dm755 packaging/uq-lock-run "$pkgdir/usr/lib/uq/uq-lock-run"
   install -Dm644 packaging/pam/uq-greetd "$pkgdir/etc/pam.d/uq-greetd"

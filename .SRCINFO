@@ -1,6 +1,6 @@
 pkgbase = uq
 	pkgdesc = Themeable Hyprland desktop: shell, theme and layout daemon, CLI and base config
-	pkgver = 0.3.52
+	pkgver = 0.3.53
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uq
 	install = uq.install
@@ -40,6 +40,9 @@ pkgbase = uq
 	depends = ttf-jetbrains-mono
 	depends = xdg-desktop-portal-gtk
 	depends = libnotify
+	depends = hyprsunset
+	depends = libxkbcommon
+	depends = xkeyboard-config
 	optdepends = plasma5-integration: Qt 5 apps follow the uQ theme (with kvantum-qt5)
 	optdepends = kvantum-qt5: the uQ widget style for Qt 5 apps
 	optdepends = kyko: default terminal (SUPER+Return)
@@ -82,7 +85,7 @@ pkgbase = uq
 	backup = etc/pam.d/uq-lock-fingerprint
 	backup = etc/uq/greetd.toml
 	backup = etc/uq/greeter.toml
-	source = uq-0.3.52.tar.gz::https://github.com/asafelobotomy/uq/releases/download/v0.3.52/uq-0.3.52.tar.gz
-	sha256sums = 4bfa37c7c87ae0b64caa7ae58fe1c224b701769eca1d3c5ce1e022b660d1c34c
+	source = uq-0.3.53.tar.gz::https://github.com/asafelobotomy/uq/releases/download/v0.3.53/uq-0.3.53.tar.gz
+	sha256sums = d0934eed4c93a8479491740b64e168c9b018efb24879e0a3da746c3268fab5ca
 
 pkgname = uq
