@@ -1,0 +1,5 @@
+[artcraft-materialcraft-bin]
+source = "github"
+github = "storytold/materialcraft"
+prefix = "v"
+use_latest_release = true
