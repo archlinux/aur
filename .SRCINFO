@@ -1,6 +1,6 @@
 pkgbase = r-normr
 	pkgdesc = Normalization and difference calling in ChIP-seq data
-	pkgver = 1.38.1
+	pkgver = 1.40.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/normr
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = r-normr
 	optdepends = r-knitr
 	optdepends = r-rmarkdown
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/normr_1.38.1.tar.gz
-	sha256sums = 840acf6aee280821c19b84fa296e7712642b0199ce3a46912d075b3b1318cfbd
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/normr_1.40.0.tar.gz
+	sha256sums = aa2e23dc3e60e12377ece6f0f62c037022aaafc1853090b73e39e638e414920d
 
 pkgname = r-normr
