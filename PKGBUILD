@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=rifi
-_pkgver=1.16.0
+_pkgver=1.18.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -35,8 +35,8 @@ optdepends=(
   r-rmarkdown
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('ffdd4b600eb4e1ac15f31cafda0ed571')
-b2sums=('a995d9fdac92b0f99fd7e8ae3c865d17fb7717cd1f9618a76b722af231307c2e5b346e4a600c4cea9f40ba2e3ebab300ddef49876406a0e9bbfb92b86c2d5408')
+md5sums=('72c9477d820e8980930eeb5805764b2d')
+b2sums=('97ec3d555b236629e1400e6542c565b11f68d10d51fa3c81525abd7172332e808a05866f489bac43eac1e737b0e880b8fb1227d8fb18348c15ef14473d6179fb')
 
 build() {
   mkdir build
