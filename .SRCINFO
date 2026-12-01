@@ -1,6 +1,6 @@
-pkgbase = colibri-social-beta-bin
-	pkgdesc = Call, chat, and hang out on a platform built for you! (spaces version)
-	pkgver = 0.6.0_spaces.38
+pkgbase = colibri-social-bin
+	pkgdesc = Call, chat, and hang out on a platform built for you!
+	pkgver = 0.7.5
 	pkgrel = 1
 	url = https://github.com/colibri-social/colibri.social
 	arch = x86_64
@@ -21,9 +21,9 @@ pkgbase = colibri-social-beta-bin
 	depends = alsa-lib
 	conflicts = colibri-social
 	conflicts = colibri-social-beta
-	source = colibri-social-beta-bin-0.6.0-spaces.38.tar.gz::https://github.com/colibri-social/colibri.social/releases/download/v0.6.0-spaces.38/Colibri.Social_0.6.0-spaces.38_amd64.deb
-	source = LICENSE_0.6.0_spaces.38::https://raw.githubusercontent.com/colibri-social/colibri.social/refs/tags/v0.6.0-spaces.38/LICENSE
-	sha256sums = 3c1534a63b8a96862edc3a29347a3e47d37c4c4df6c4e4c7aff802da4f207f0f
+	source = colibri-social-bin-0.7.5.tar.gz::https://github.com/colibri-social/colibri.social/releases/download/v0.7.5/Colibri.Social_0.7.5_amd64.deb
+	source = LICENSE_0.7.5::https://raw.githubusercontent.com/colibri-social/colibri.social/refs/tags/v0.7.5/LICENSE
+	sha256sums = faa60e07123a8f47e8ac0a3bbd3f137d9f3d39edf9e10b008b75529ca8be1d7f
 	sha256sums = SKIP
 
-pkgname = colibri-social-beta-bin
+pkgname = colibri-social-bin
