@@ -1,6 +1,6 @@
 pkgbase = raven-bin
 	pkgdesc = Static analyzer for R — a language server in your editor, a checker in CI
-	pkgver = 0.24.0
+	pkgver = 0.24.1
 	pkgrel = 1
 	url = https://github.com/jbearak/raven
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = raven-bin
 	depends = glibc
 	conflicts = raven
 	options = !debug
-	source_x86_64 = raven-bin-0.24.0-x86_64.zip::https://github.com/jbearak/raven/releases/download/v0.24.0/raven-linux-x64.zip
-	provides_x86_64 = raven=0.24.0
-	sha256sums_x86_64 = 51a19125e2bcf2d9745367b282909b82524ac0d100b32e870ddd154857e372a4
-	source_aarch64 = raven-bin-0.24.0-aarch64.zip::https://github.com/jbearak/raven/releases/download/v0.24.0/raven-linux-arm64.zip
-	provides_aarch64 = raven=0.24.0
-	sha256sums_aarch64 = 844baef7c9c0d6bafef0db32842140abc32027b548b9d2a9f456e1283511c8fe
+	source_x86_64 = raven-bin-0.24.1-x86_64.zip::https://github.com/jbearak/raven/releases/download/v0.24.1/raven-linux-x64.zip
+	provides_x86_64 = raven=0.24.1
+	sha256sums_x86_64 = 70e542a8c294f536a5272877c2909f2d76fea3b735041b51e99935f1e8fe2360
+	source_aarch64 = raven-bin-0.24.1-aarch64.zip::https://github.com/jbearak/raven/releases/download/v0.24.1/raven-linux-arm64.zip
+	provides_aarch64 = raven=0.24.1
+	sha256sums_aarch64 = 7c7786bf4cb26f9276979d217e941f0fa3405d319a0bde527ba37d5902de8544
 
 pkgname = raven-bin
