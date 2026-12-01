@@ -1,6 +1,6 @@
 pkgbase = r-coverageview
 	pkgdesc = Coverage visualization package for R
-	pkgver = 1.50.0
+	pkgver = 1.52.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/CoverageView
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = r-coverageview
 	depends = r-rsamtools
 	depends = r-rtracklayer
 	depends = r-s4vectors
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/CoverageView_1.50.0.tar.gz
-	sha256sums = edb5d57fe608d6b546316a2f8633a83f080f6cab5fd16ea276679b502467c39a
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/CoverageView_1.52.0.tar.gz
+	sha256sums = 08483c53755c7b680306dbb0298046aa33356f5e69bf733e5f587c1c47dcc205
 
 pkgname = r-coverageview
