@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=GeoTcgaData
-_pkgver=2.12.0
+_pkgver=2.14.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -48,8 +48,8 @@ optdepends=(
   r-tidyr
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('cc545389779d90f334d1385891fbbf63')
-b2sums=('9479ec998a7d5147d525e866801cea6425f72f01c41aafc98a85be6a398134592e7f0963ffa386aebedc8e6f1ebc9a8af1edb0c86f6a36c5fa7b20b2da5e9b5f')
+md5sums=('75b7d24b49162c9e8a46fb00c66d9bad')
+b2sums=('84a95eba777346af5b1cb9eb4ab00938b7a70d3717eece3e4d076d504c02606781fe593901bbeabd3578afcb98b308142556941e64a07e8d181b2f9d780a53c5')
 
 build() {
   mkdir build
