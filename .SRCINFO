@@ -1,6 +1,6 @@
 pkgbase = visual-studio-code-insiders-bin
 	pkgdesc = Visual Studio Code Insiders (vscode): Editor for building and debugging modern web and cloud applications (official binary version)
-	pkgver = 1796030467
+	pkgver = 1796104402
 	pkgrel = 1
 	url = https://code.visualstudio.com/
 	install = visual-studio-code-insiders-bin.install
@@ -33,11 +33,11 @@ pkgbase = visual-studio-code-insiders-bin
 	options = !strip
 	source = visual-studio-code-insiders-bin.sh
 	sha256sums = bf8abef6671392bf1f11d203fd940cc44e764e9c6352be7799880535c2f15087
-	source_x86_64 = code_x64_1796030467.deb::https://vscode.download.prss.microsoft.com/dbazure/download/insider/ece165ef0878f6e663a4dd0f1ef99fd318f64443/code-insiders_1.149.0-1796030467_amd64.deb
-	sha256sums_x86_64 = add00cb449cc58099f12ebe899c7ed02b2b267234ac18937e934451a8b1f766d
-	source_aarch64 = code_arm64_1796030460.deb::https://vscode.download.prss.microsoft.com/dbazure/download/insider/ece165ef0878f6e663a4dd0f1ef99fd318f64443/code-insiders_1.149.0-1796030460_arm64.deb
-	sha256sums_aarch64 = e5b94bd50ea66e6eba72284743e18a16b75c0949acf9cc65b298bfba257e525f
-	source_armv7h = code_armhf_1796030130.deb::https://vscode.download.prss.microsoft.com/dbazure/download/insider/ece165ef0878f6e663a4dd0f1ef99fd318f64443/code-insiders_1.149.0-1796030130_armhf.deb
-	sha256sums_armv7h = 1fabfcd27eb2fb5aeba13e4e3b4b97db558d6c0572da13da2f7e64d8ffe73c9f
+	source_x86_64 = code_x64_1796104402.deb::https://vscode.download.prss.microsoft.com/dbazure/download/insider/b834d498355a43174b6926582833f26044f5a443/code-insiders_1.149.0-1796104402_amd64.deb
+	sha256sums_x86_64 = 85e93216c0579841ae0757ef84cdc326b95cef580296d8422c7569920d8af74c
+	source_aarch64 = code_arm64_1796104258.deb::https://vscode.download.prss.microsoft.com/dbazure/download/insider/b834d498355a43174b6926582833f26044f5a443/code-insiders_1.149.0-1796104258_arm64.deb
+	sha256sums_aarch64 = 8f31fd30e1c3082fb3b06906b9e44c3651ac9c5d450601a007bdddb0971ceffe
+	source_armv7h = code_armhf_1796103905.deb::https://vscode.download.prss.microsoft.com/dbazure/download/insider/b834d498355a43174b6926582833f26044f5a443/code-insiders_1.149.0-1796103905_armhf.deb
+	sha256sums_armv7h = 6e74187a4f08234b00da03c694f0e96b9b609ed3cdabf3e71cbd12cf3c78d21c
 
 pkgname = visual-studio-code-insiders-bin
