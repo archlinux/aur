@@ -1,6 +1,6 @@
 pkgbase = zswap-cli-git
 	pkgdesc = Command-line tool to control ZSwap Linux kernel module
-	pkgver = 1.1.2.r8.gb753e1d
+	pkgver = 2.1.0.r0.gb4a306e
 	pkgrel = 1
 	url = https://github.com/xvitaly/zswap-cli
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = zswap-cli-git
 	optdepends = semver: Semantic versioning for C++
 	provides = zswap-cli
 	conflicts = zswap-cli
-	backup = etc/zswap-cli/zswap-cli.conf
+	backup = etc/zswap-cli/system.conf
 	source = zswap-cli::git+https://github.com/xvitaly/zswap-cli
 	sha512sums = SKIP
 
