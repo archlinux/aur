@@ -1,4 +1,5 @@
 # Maintainer: Manish Khadka <manish.khadka@tutanota.com>
+# Keywords: terraform kubernetes hcl yaml converter
 
 pkgname=tfk8s-bin
 _pkgname=tfk8s
