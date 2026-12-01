@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=alabaster
-_pkgver=1.12.0
+_pkgver=1.14.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -27,8 +27,8 @@ optdepends=(
   r-rmarkdown
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('60f820395c1ba7cfa364a3438790b4a4')
-b2sums=('a8a9fcce8923baa0b83701680ae9a00044c0dd4918de67ad6dbb7a82708b6f9ef76f653e84f3573298b027c5fbbb5c148fc0f3f883ff221c792789318300397b')
+md5sums=('276a82f7a8b3286066578202181e0223')
+b2sums=('9043cb992a94d6db5dc86caf988a918d90ea9f4e0065a575ca214ba01592e204d82bd0b892e41879159177e9095a35f74ce97901427281adaa54432e23a2576c')
 
 build() {
   mkdir build
