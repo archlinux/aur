@@ -1,6 +1,6 @@
 pkgbase = agentty-bin
 	pkgdesc = Blazing-fast Claude in your terminal — 8.8 MB static binary, sandboxed by default, one-command SSH airgap. C++26 alternative to claude-code.
-	pkgver = 0.9.68
+	pkgver = 0.9.69
 	pkgrel = 1
 	url = https://github.com/agentty-org/agentty
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = agentty-bin
 	optdepends = openssh: for `agentty airgap`
 	provides = agentty
 	conflicts = agentty
-	source_x86_64 = agentty-0.9.68-x86_64::https://github.com/agentty-org/agentty/releases/download/v0.9.68/agentty-linux-x86_64
-	sha256sums_x86_64 = 4f40cc027f4d128607d7a112ced3075e33abd557d4f1c50a905366cbf4d8a8a5
-	source_aarch64 = agentty-0.9.68-aarch64::https://github.com/agentty-org/agentty/releases/download/v0.9.68/agentty-linux-aarch64
-	sha256sums_aarch64 = cb8423347bb2a7fb7828f9113cec442a85d2c691df84d2f507efeec151fec9be
+	source_x86_64 = agentty-0.9.69-x86_64::https://github.com/agentty-org/agentty/releases/download/v0.9.69/agentty-linux-x86_64
+	sha256sums_x86_64 = 546bc4d5305693b12bc8a8d53f248311ea77061ea35ac5b213e49ee06a8243e5
+	source_aarch64 = agentty-0.9.69-aarch64::https://github.com/agentty-org/agentty/releases/download/v0.9.69/agentty-linux-aarch64
+	sha256sums_aarch64 = 480b3e53fef77f195789ed746878d13344406f32ef1228ae74b956e779d4461a
 
 pkgname = agentty-bin
