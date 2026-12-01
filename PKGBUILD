@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=clash-of-rust-bin
 _pkgname=Clash-of-Rust
-pkgver=0.7.3
+pkgver=0.7.4
 pkgrel=1
 pkgdesc="Cross-platform client side based on Rust, Slint and mihomo."
 arch=(
@@ -21,8 +21,8 @@ depends=(
 )
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-arm64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-amd64.deb")
-sha256sums_aarch64=('fe2e60866008e908010f0818cf777aff58b405e0f0b224587bfdcf850a8600a3')
-sha256sums_x86_64=('f6759f3457f597d1c40ecd8e1d1ba6d8aa6c30fad472b4949dd935ba29e54ac4')
+sha256sums_aarch64=('d9d0c09b6cfc3e5796a0e8cc04d8579ef21dc072260a462f32bafcf27aa5d1fc')
+sha256sums_x86_64=('dcb3e24aa63ee5adff1aa5de94e859b7f67c1bafc1383ca8b1cfbb5756e028be')
 _install_icons() {
 	local _s="${1:-$srcdir}" _n="${pkgname%-bin}" _i _e _z
 	while IFS= read -r -d '' _i; do
