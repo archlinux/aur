@@ -1,5 +1,5 @@
 pkgbase = miyu-agent-desktop
-	pkgdesc = Miyu, an AI assistant that runs on your own computer: the core with the web interface and the tray app
+	pkgdesc = A lightweight, user-friendly and extensible agent harness.
 	pkgver = 2026.11.0rc6
 	pkgrel = 1
 	url = https://github.com/miyu-agent/miyu
