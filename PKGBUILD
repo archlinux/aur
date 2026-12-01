@@ -1,7 +1,7 @@
 # Maintainer: Simon Pera <simon@nextmiracle.eu>
 # Contributor: Previous maintainer's Jonne Haß <me@jhass.eu>
 pkgname=workflowy
-pkgver=4.3.2611280845
+pkgver=4.3.2612011046
 pkgrel=1
 pkgdesc="Desktop app for workflowy.com, a note taking tool based on lists"
 arch=('x86_64')
@@ -31,4 +31,4 @@ package() {
 	cp -av squashfs-root/usr/share/icons/hicolor/* "$pkgdir/usr/share/icons/hicolor/"
 	chmod -R a+rX "$pkgdir/usr/share/icons/hicolor"
 }
-sha256sums=('a2714d87a03e9c9fffbbc8d61be9c31707ddc4b3f81c73f1770dd14bbc1e6d69')
+sha256sums=('53fd6d2dd6f569923d0ec7fad7d24aa1b055e99fee986988f54da288ad13fc59')
