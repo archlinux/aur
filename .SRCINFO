@@ -1,6 +1,6 @@
 pkgbase = orca-slicer
 	pkgdesc = G-code generator for 3D printers (Bambu, Prusa, Voron, VzBot, RatRig, Creality, etc.)
-	pkgver = 2.5.2
+	pkgver = 2.5.3
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/OrcaSlicer/OrcaSlicer
@@ -59,10 +59,10 @@ pkgbase = orca-slicer
 	options = !debug
 	options = !emptydirs
 	options = !lto
-	source = OrcaSlicer-v2.5.2.tar.gz::https://codeload.github.com/OrcaSlicer/OrcaSlicer/tar.gz/refs/tags/v2.5.2
+	source = OrcaSlicer-v2.5.3.tar.gz::https://codeload.github.com/OrcaSlicer/OrcaSlicer/tar.gz/refs/tags/v2.5.3
 	source = orca-slicer.sh
 	source = ffmpeg.patch::https://patch-diff.githubusercontent.com/raw/OrcaSlicer/OrcaSlicer/pull/17523.patch
-	sha256sums = a2ee2af4ed708e04ef073c2d1d820150ed9b213779e409b6cbb99613e67416a6
+	sha256sums = 91aaaa63dbe29759f8c089c457411614cc372034d66a583ad834600e66e128e3
 	sha256sums = 9c492877cc058adee9a53e1626fb147327a683f9654a68747aacf0f62a73f271
 	sha256sums = 6b7c48550c12db4c20ad564c47a232eec0e069b9dc6c18b4e184139faf3a23ea
 
