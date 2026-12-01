@@ -1,0 +1,32 @@
+pkgbase = razer-blade-control-git
+	pkgdesc = BladeControl: daemon, CLI and Synapse-style settings app for Razer laptops (git version)
+	pkgver = 1.0.0.r0.g18589cc
+	pkgrel = 1
+	url = https://github.com/yorukai/razer-laptop-control-rust
+	install = razer-blade-control.install
+	arch = x86_64
+	license = GPL-2.0-only
+	makedepends = clang
+	makedepends = git
+	makedepends = pkgconf
+	makedepends = rust
+	depends = dbus
+	depends = fontconfig
+	depends = freetype2
+	depends = hicolor-icon-theme
+	depends = libx11
+	depends = libxkbcommon
+	depends = systemd-libs
+	depends = vulkan-icd-loader
+	depends = wayland
+	provides = razer-blade-control=1.0.0.r0.g18589cc
+	provides = razer-laptop-control
+	conflicts = razer-blade-control
+	conflicts = razer-laptop-control
+	options = !lto
+	source = razer-laptop-control-rust::git+https://github.com/yorukai/razer-laptop-control-rust.git
+	source = razer-blade-control.install
+	sha256sums = SKIP
+	sha256sums = SKIP
+
+pkgname = razer-blade-control-git

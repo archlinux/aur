@@ -1,0 +1,17 @@
+post_install() {
+    udevadm control --reload-rules
+    udevadm trigger --subsystem-match=hidraw
+    echo ':: Enable the BladeControl daemon as your user with:'
+    echo '     systemctl --user enable --now razercontrol'
+}
+
+post_upgrade() {
+    udevadm control --reload-rules
+    udevadm trigger --subsystem-match=hidraw
+    echo ':: Restart the daemon to load the new version:'
+    echo '     systemctl --user restart razercontrol'
+}
+
+post_remove() {
+    udevadm control --reload-rules
+}
