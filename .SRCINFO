@@ -1,6 +1,6 @@
 pkgbase = r-vtpnet
 	pkgdesc = variant-transcription factor-phenotype networks
-	pkgver = 0.52.0
+	pkgver = 0.54.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/vtpnet
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = r-vtpnet
 	optdepends = r-motifdb
 	optdepends = r-rgraphviz
 	optdepends = r-variantannotation
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/vtpnet_0.52.0.tar.gz
-	sha256sums = c2efd50b2e04ae565857e6ce90ad62a02655de84778c232cc320e438abe1a440
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/vtpnet_0.54.0.tar.gz
+	sha256sums = 89fa71d27d8b6be228ad1a16e7c42e7cbed44922667b3700d7225770c6bb0388
 
 pkgname = r-vtpnet

@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=vtpnet
-_pkgver=0.52.0
+_pkgver=0.54.0
 pkgname=r-${_pkgname,,}
-pkgver=0.52.0
+pkgver=0.54.0
 pkgrel=1
 pkgdesc='variant-transcription factor-phenotype networks'
 arch=('any')
@@ -23,7 +23,7 @@ optdepends=(
   r-variantannotation
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('c2efd50b2e04ae565857e6ce90ad62a02655de84778c232cc320e438abe1a440')
+sha256sums=('89fa71d27d8b6be228ad1a16e7c42e7cbed44922667b3700d7225770c6bb0388')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
