@@ -1,6 +1,6 @@
 pkgbase = r-traser
 	pkgdesc = GWAS trait-associated SNP enrichment analyses in genomic intervals
-	pkgver = 1.42.0
+	pkgver = 1.43.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/traseR
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = r-traser
 	optdepends = r-biocgenerics
 	optdepends = r-biocstyle
 	optdepends = r-runit
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/traseR_1.42.0.tar.gz
-	sha256sums = 5c9fb525ecf6a0b38def50eee7d6a038d8e884090a4facbe69df60862e1d0c76
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/traseR_1.43.0.tar.gz
+	sha256sums = dcce8ab18e638de437dddbaaafb281d62262922b5255e89a87dca4bfac2ea03d
 
 pkgname = r-traser
