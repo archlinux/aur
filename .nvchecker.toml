@@ -1,0 +1,5 @@
+[dusk-menu]
+source = "github"
+github = "rodneyosodo/dusk"
+prefix = "v"
+use_latest_release = true
