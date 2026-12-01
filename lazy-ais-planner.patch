@@ -1,0 +1,51 @@
+--- a/components/src/dynamo/planner/core/perf_model/ais_adapter.py
++++ b/components/src/dynamo/planner/core/perf_model/ais_adapter.py
+@@ -19,9 +19,6 @@
+ from pathlib import Path
+ from tempfile import TemporaryDirectory
+ from typing import Any, Optional
+-
+-from aisimulate_core.datasets import prepare_execution_profile
+-from aisimulate_core.sdk import ForwardPassPerfModelConfig
+ 
+ from dynamo.common.forward_pass_metrics import (
+     FPM_VERSION,
+@@ -253,6 +250,8 @@
+             return spec.roles[self._worker_type]
+         key = (source.root, source.manifest)
+         if key != self._profile_source:
++            from aisimulate_core.datasets import prepare_execution_profile
++
+             directory = TemporaryDirectory(prefix="dynamo-ais-profile-")
+             try:
+                 prepared = prepare_execution_profile(
+@@ -276,6 +275,8 @@
+         return self._profile_config
+ 
+     def _build_ais_config(self) -> dict[str, Any]:
++        from aisimulate_core.sdk import ForwardPassPerfModelConfig
++
+         spec = self._config.ais_perf_model
+         if spec is None:
+             config = asdict(
+--- a/components/src/dynamo/planner/core/perf_model/engine_query.py
++++ b/components/src/dynamo/planner/core/perf_model/engine_query.py
+@@ -19,7 +19,6 @@
+ from typing import Any, Callable, Literal, Optional
+ 
+ import msgspec
+-from aisimulate_core.sdk import RustForwardPassPerfModel as AISForwardPassPerfModel
+ 
+ from dynamo.common.forward_pass_metrics import (
+     FPM_VERSION,
+@@ -219,7 +218,9 @@
+     ) -> AISCoreEnginePerfModel:
+         if ais_config["worker_type"] != worker_type:
+             raise ValueError("AIS worker_type must match the Planner deployment role")
+-        model = AISForwardPassPerfModel.best_available(ais_config)
++        from aisimulate_core.sdk import RustForwardPassPerfModel
++
++        model = RustForwardPassPerfModel.best_available(ais_config)
+         return cls(
+             model=model,
+             worker_type=worker_type,

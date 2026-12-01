@@ -84,6 +84,7 @@ source=(
   'python314-test-cleanup.patch'
   'ffmpeg-91-cargo-lock.patch'
   'ffmpeg-91-cc-lock.patch'
+  'lazy-ais-planner.patch'
 )
 sha256sums=(
   'SKIP'
@@ -91,6 +92,7 @@ sha256sums=(
   '25350951a0d4d333243087226ba944af2ff4e31dc5d68bb7cc6a1deab3c432ec'
   '3c8d1594fae602cc8a9a8bd28b7352b0d9e4f474a361886a9984a6a92be2d73c'
   '15043b5a1149cface68400b48c5671a855b9e73f91979cc78f03c35140aa064a'
+  'f0fe4c02695582ca7b3a4e361741df58b77f34a844dd9ee21dea53d98ffd42d0'
 )
 
 pkgver() { echo "$pkgver"; }
@@ -178,6 +180,7 @@ if lazy + call not in text:
     assert text.count(eager) == text.count(call) == 1
     path.write_text(text.replace(eager, "", 1).replace(call, lazy + call, 1))
 PYLAZY
+  patch -d "$srcdir/dynamo" -Np1 --fuzz=0 -i "$srcdir/lazy-ais-planner.patch"
   export CARGO_HOME="${srcdir}/cargo" CARGO_NET_OFFLINE=true
   # The CMake builder keeps AWS-LC jitterentropy compiled at -O0.
   export AWS_LC_SYS_CMAKE_BUILDER=1
@@ -395,6 +398,26 @@ PYFORKREPORT
   PYTHONPATH="$test_root$site_packages:${srcdir}/dynamo/components/src" \
     python -m pytest -s -o addopts='' --basetemp="$pytest_tmp/deprecated-nats" \
       tests/test_deprecated_enable_nats.py || test_failure=1
+  # Keep the video assertions and surface the Python cause of opaque HTTP errors.
+  python - tests/test_http_server.py <<'PYVIDEO'
+from pathlib import Path
+import sys
+
+path = Path(sys.argv[1])
+text = path.read_text()
+call = "            await _decode_request_videos(user_message)\n"
+instrumented = (
+    "            try:\n"
+    "    " + call +
+    "            except Exception:\n"
+    "                import traceback\n"
+    "                traceback.print_exc()\n"
+    "                raise\n"
+)
+if instrumented not in text:
+    assert text.count(call) == 1
+    path.write_text(text.replace(call, instrumented, 1))
+PYVIDEO
   mkdir -p "$pytest_tmp"
   GRPC_PYTHON_DISABLE_ABSL_INIT_LOG=1 ENABLE_ISOLATED_ETCD_AND_NATS=0 \
   PYTHONPATH="$test_root$site_packages:${srcdir}/dynamo/components/src" \

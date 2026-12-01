@@ -67,10 +67,12 @@ pkgbase = python-ai-dynamo-runtime
 	source = python314-test-cleanup.patch
 	source = ffmpeg-91-cargo-lock.patch
 	source = ffmpeg-91-cc-lock.patch
+	source = lazy-ais-planner.patch
 	sha256sums = SKIP
 	sha256sums = b2119000573efab28d15b7fddd9a48816ad545e199ec821e9092dd0bd69c1508
 	sha256sums = 25350951a0d4d333243087226ba944af2ff4e31dc5d68bb7cc6a1deab3c432ec
 	sha256sums = 3c8d1594fae602cc8a9a8bd28b7352b0d9e4f474a361886a9984a6a92be2d73c
 	sha256sums = 15043b5a1149cface68400b48c5671a855b9e73f91979cc78f03c35140aa064a
+	sha256sums = f0fe4c02695582ca7b3a4e361741df58b77f34a844dd9ee21dea53d98ffd42d0
 
 pkgname = python-ai-dynamo-runtime
