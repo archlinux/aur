@@ -3,7 +3,7 @@
 _pkgauthor=walles
 _pkgname=moor
 pkgname=${_pkgname}-bin
-pkgver=2.19.8
+pkgver=2.19.9
 pkgrel=1
 pkgdesc="A pager designed to just do the right thing without any configuration"
 
@@ -29,10 +29,10 @@ source_aarch64=("${_pkgname}-${arch[2]}-${pkgver}::${url}/releases/download/v${p
 sha256sums=('41714f76d145598971d9800de7bd7417ff41ffd642c0cca579336377db6348df'
             'f5f073e5c2be82c3e2cb7e0b67a5a72c7f563f08bf7e45da3ed05b8c1358d45c'
             '663fec717c38f524c8e5c707ea17bd5d6ac92433f1487ade5f0e6fdebfee1358'
-            '84ae764772094b903442462fce5eff4d38d50142a327c6cb709a8d19060d102f')
-sha256sums_x86_64=('8a1869fdf13aec896ee0262f3a3838e58af156be46d988c238e08a0843e1c943')
-sha256sums_i686=('aaca3fb1beb390ac0a81fda5fdda46712309a89925df494f1b56ac642b91ae98')
-sha256sums_aarch64=('4adc644ce3fb88ede274980d71d3774c8bd8058ff544fc28bc21c0247846d5bd')
+            'ff3c59cf1b86169fb520640b9698344200bee0a81f24c2c824ea4a3507715203')
+sha256sums_x86_64=('d0f96a8bb56c0858d4cb85568c4682d047ce772ce0e752aee81176207969126d')
+sha256sums_i686=('b0a4328149865bff13b167225f59527e1dfeb93eb70adde1284b0dcd9733a06e')
+sha256sums_aarch64=('d15f6e4cab78c1e04049dc10974dba759beafd8da3e3481458a01084fc8f6c87')
 
 
 package() {
