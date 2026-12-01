@@ -2,7 +2,7 @@
 # Prebuilt binary variant: repackages the release AppImage (no Rust/Arrow/Slint compile).
 pkgname=correlation-bin
 _pkgname=correlation
-pkgver=4.10.0
+pkgver=4.11.0
 pkgrel=1
 pkgdesc="Analysis tool for liquid and amorphous solid structures (prebuilt binary)"
 arch=('x86_64')
@@ -15,8 +15,7 @@ options=('!strip')
 source=("Correlation-${pkgver}-x86_64.AppImage::${url}/releases/download/v${pkgver}/Correlation_Analysis_Tool-x86_64.AppImage"
         "${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
 noextract=("Correlation-${pkgver}-x86_64.AppImage")
-sha256sums=('697329a466e05dca5ef04cf6220c5b078fe066091a3dbe4f24f8962348fe7b4d'
-            '01d1ec899b95281d0a9d05bee43ad57f903ec52f32cf89e7ec02ba060ba34199')
+sha256sums=('8bf8ab95ff138f01595bcf8ddfadb5e66b1802b56c51b715ec0c5459787432e5' '05a01535e215aeb4a8d2f13c3c6e99322090c97cd84f9c6e5c6b0bdf31909ff9')
 
 prepare() {
   chmod +x "Correlation-${pkgver}-x86_64.AppImage"
@@ -30,6 +29,8 @@ package() {
   ln -s "/opt/${_pkgname}/AppRun" "${pkgdir}/usr/bin/${_pkgname}"
   install -Dm644 "Correlation-${pkgver}/packaging/correlation.desktop" \
     "${pkgdir}/usr/share/applications/${_pkgname}.desktop"
+  install -Dm644 squashfs-root/correlation.png \
+    "${pkgdir}/usr/share/pixmaps/${_pkgname}.png"
   install -Dm644 "Correlation-${pkgver}/LICENSE" \
     "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
