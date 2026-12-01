@@ -4,7 +4,7 @@
 _slug=wildergarden
 _name=wildergarden-vcv
 pkgname=vcvrack-wildergarden
-pkgver=2.2.0
+pkgver=2.2.1
 pkgrel=1
 pkgdesc='Wildergarden VCV Rack modules'
 arch=(aarch64 x86_64)
@@ -14,9 +14,9 @@ groups=(pro-audio vcvrack-plugins)
 depends=(gcc-libs vcvrack)
 makedepends=(git jq simde zstd)
 # get release commit from https://github.com/VCVRack/library/issues/821
-_commit=cbb5d1b9f9144caa71ab0bd7e8a75933f55fa00f
+_commit=d64af98f57163890cc190f9503c0bb0d3d25fb14
 source=("git+https://github.com/ArdenButterfield/$_name#commit=$_commit")
-sha256sums=('abd149ea496a68b83400910c00fffa9c28d796f44c163b7d3246a428d72e9123')
+sha256sums=('93a727d2951beec4b3910a57aebd12f9978781a57ea7ca5cbafa05c21d416b87')
 
 prepare() {
   cd $_name
