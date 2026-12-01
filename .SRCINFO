@@ -1,0 +1,19 @@
+pkgbase = cuqueclicker-bin
+	pkgdesc = Idle-clicker game for the terminal
+	pkgver = 1.2.1
+	pkgrel = 1
+	url = https://github.com/flipbit03/cuqueclicker
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = cuqueclicker
+	conflicts = cuqueclicker
+	options = !debug
+	source = cuqueclicker-bin-1.2.1-LICENSE::https://raw.githubusercontent.com/flipbit03/cuqueclicker/v1.2.1/LICENSE
+	sha256sums = 8d59575047263f1b72f8758b5613ee0df8ab8388ec0ec18fa9e2eceb87075d9d
+	source_x86_64 = cuqueclicker-bin-1.2.1-x86_64::https://github.com/flipbit03/cuqueclicker/releases/download/v1.2.1/cuqueclicker_linux_x86_64
+	sha256sums_x86_64 = ca6e8753c3a425d0259e52282dc0d8de5f1bf077847987f54c9738994380c238
+	source_aarch64 = cuqueclicker-bin-1.2.1-aarch64::https://github.com/flipbit03/cuqueclicker/releases/download/v1.2.1/cuqueclicker_linux_aarch64
+	sha256sums_aarch64 = 0af0be7c00cdf25080e6d63df56c155d5aa526ddea800d9d11cbf490309a37a8
+
+pkgname = cuqueclicker-bin
