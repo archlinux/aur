@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=methylPipe
-_pkgver=1.42.1
+_pkgver=1.48.0
 pkgname=r-${_pkgname,,}
-pkgver=1.42.1
+pkgver=1.48.0
 pkgrel=1
 pkgdesc='Base resolution DNA methylation data analysis'
 arch=('x86_64')
@@ -32,7 +32,7 @@ optdepends=(
   r-txdb.hsapiens.ucsc.hg18.knowngene
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('0721b4a93bad7dc2bdd59dc1163bd1bba5df1948ea9e697523749ce1793464cf')
+sha256sums=('eb037c651f9c37689e193a2be01de289904d5604f8af2d27619647a78aa6bd0c')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"

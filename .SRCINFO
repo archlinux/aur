@@ -1,6 +1,6 @@
 pkgbase = r-methylpipe
 	pkgdesc = Base resolution DNA methylation data analysis
-	pkgver = 1.42.1
+	pkgver = 1.48.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/methylPipe
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = r-methylpipe
 	optdepends = r-knitr
 	optdepends = r-methylseekr
 	optdepends = r-txdb.hsapiens.ucsc.hg18.knowngene
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/methylPipe_1.42.1.tar.gz
-	sha256sums = 0721b4a93bad7dc2bdd59dc1163bd1bba5df1948ea9e697523749ce1793464cf
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/methylPipe_1.48.0.tar.gz
+	sha256sums = eb037c651f9c37689e193a2be01de289904d5604f8af2d27619647a78aa6bd0c
 
 pkgname = r-methylpipe
