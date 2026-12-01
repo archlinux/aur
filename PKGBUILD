@@ -5,7 +5,7 @@
 pkgname=gamemaker-beta-bin
 
 # Version
-pkgver=2026.200.0.1217
+pkgver=2026.200.0.1219
 pkgrel=1
 
 # Generic
@@ -33,13 +33,13 @@ conflicts=('gamemaker-beta')
 options=(!strip)
 
 # Sources
-# https://gms.yoyogames.com/GameMaker-Beta-2026.200.0.1217.deb
+# https://gms.yoyogames.com/GameMaker-Beta-2026.200.0.1219.deb
 source=(
     "https://gms.yoyogames.com/GameMaker-Beta-${pkgver}.deb"
     "LICENSE.txt"    
 )
 sha256sums=(
-    '0351ae7853368b8cf2d2ce7a3ef256c1c5e729c4399a01bfaea5c1e86f6e093a'
+    '841846b84563bb64bc9f8e898ce42a46145deb0a2e60e53325b1f962d08d0779'
     '9ebe45546ac7bb43156c62f42947ccaf660f96cd4fcc684f42df49754aaeac51'
 )
 
