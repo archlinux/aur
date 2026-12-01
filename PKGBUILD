@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=enrichplot
-_pkgver=1.32.1
+_pkgver=2.0.0
 pkgname=r-${_pkgname,,}
-pkgver=1.32.1
+pkgver=2.0.0
 pkgrel=1
 pkgdesc='Visualization of Functional Enrichment Result'
 arch=('any')
@@ -53,7 +53,7 @@ optdepends=(
   r-tidyr
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('abab78cd8a3620558056ffeb15073e579d3a8a0faf9403278752977c9f02d8cc')
+sha256sums=('52bd939506a5063edc548c0f6533b1c5712604bde8e95ae00c9a7108d3ebbf80')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
