@@ -1,56 +1,44 @@
-# Maintainer: Dennis Værum <archlinux@varum.dk>
+# Maintainer: qubeck <qubeck at disroot dot org>
+# Contributor: Dennis Værum <archlinux@varum.dk>
 
-_name=toggl-cli
-pkgname="python-togglcli"
-pkgver=3.0.2
+pkgname=python-togglcli
+_name=${pkgname#python-}
+pkgver=4.0.1
 pkgrel=1
 pkgdesc="Command line tool and set of Python wrapper classes for interacting with toggl's API"
-arch=('any')
-url="https://github.com/auhau/toggl-cli"
-license=('MIT')
-groups=()
+arch=(any)
+url='https://toggl.uhlir.dev'
+license=(MIT)
 depends=(
-    python-pendulum
-    python-requests
-    python-click
-    python-inquirer
-    python-prettytable
-    python-validate-email
-    python-click-completion
-    python-pbr
-    python-notify-py
+  python
+  python-click
+  python-click-completion
+  python-inquirer
+  python-notify-py
+  python-pbr
+  python-pendulum
+  python-prettytable
+  python-requests
+  python-validate-email
 )
 makedepends=(
-    python-build
-    python-installer
-    python-wheel
-    twine
+  git
+  python-build
+  python-installer
+  python-setuptools
+  python-wheel
+  twine
 )
-checkdepends=(
-    python-inquirer
-    python-notify-py
-)
-optdepends=()
-provides=()
-conflicts=()
-replaces=()
-options=()
-source=("https://github.com/AuHau/${_name}/archive/refs/tags/v${pkgver}.tar.gz")
-noextract=()
-
-sha512sums=('e98f5f2815bf4cf09389ab122bc3ee1cfb82b002ac012efac99028e203d4cb37b61096ce6e80c164af090a1603cd033c9f06376b8a0b57526f8fd975eabc6e73')
-#sha512sums=("$(curl --location --show-error --silent "${source[0]}" | sha512sum | tr -d '\n -')")
+source=("${pkgname}::git+https://github.com/auhau/toggl-cli.git#tag=v${pkgver}")
+sha256sums=('9d6c22c57892f98234fa4753f1fb07fa459c7fc4a7b7671770a132061672cfc5')
 
 build() {
-    cd "${_name}-${pkgver}"
-
-    # Source: https://docs.openstack.org/pbr/latest/user/packagers.html
-    # export PBR_VERSION=1.2.3
-
-    python -m build --wheel --no-isolation
+  cd "${pkgname}"
+  python -m build --wheel --no-isolation
 }
 
 package() {
-    cd "${srcdir}/${_name}-${pkgver}"
-    python -m installer --destdir="${pkgdir}" dist/*.whl
+  cd "${pkgname}"
+  python -m installer --destdir="${pkgdir}" --prefix=/usr dist/*.whl
+  install -Dm644 LICENSE -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }

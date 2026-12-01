@@ -1,24 +1,27 @@
 pkgbase = python-togglcli
 	pkgdesc = Command line tool and set of Python wrapper classes for interacting with toggl's API
-	pkgver = 3.0.2
+	pkgver = 4.0.1
 	pkgrel = 1
-	url = https://github.com/auhau/toggl-cli
+	url = https://toggl.uhlir.dev
 	arch = any
 	license = MIT
+	makedepends = git
 	makedepends = python-build
 	makedepends = python-installer
+	makedepends = python-setuptools
 	makedepends = python-wheel
 	makedepends = twine
-	depends = python-pendulum
-	depends = python-requests
+	depends = python
 	depends = python-click
-	depends = python-inquirer
-	depends = python-prettytable
-	depends = python-validate-email
 	depends = python-click-completion
-	depends = python-pbr
+	depends = python-inquirer
 	depends = python-notify-py
-	source = https://github.com/AuHau/toggl-cli/archive/refs/tags/v3.0.2.tar.gz
-	sha512sums = e98f5f2815bf4cf09389ab122bc3ee1cfb82b002ac012efac99028e203d4cb37b61096ce6e80c164af090a1603cd033c9f06376b8a0b57526f8fd975eabc6e73
+	depends = python-pbr
+	depends = python-pendulum
+	depends = python-prettytable
+	depends = python-requests
+	depends = python-validate-email
+	source = python-togglcli::git+https://github.com/auhau/toggl-cli.git#tag=v4.0.1
+	sha256sums = 9d6c22c57892f98234fa4753f1fb07fa459c7fc4a7b7671770a132061672cfc5
 
 pkgname = python-togglcli
