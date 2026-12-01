@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=subcraft
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 url="https://aalzard.github.io/$pkgname"
 _url="https://github.com/Aalzard/$pkgname"
@@ -13,7 +13,7 @@ depends=(glibc # libc.so libm.so
 makedepends=(cargo)
 _archive="$pkgname-$pkgver"
 source=("$_url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('164ed69a3acef2d3252e5f71811ac974376f723721a8aae8650458eeeed0c21a')
+sha256sums=('de56b95983936dfaa7bacef5a74ef33bd788146fafda3e45e67fbccac82993bf')
 
 _srcenv() {
 	cd "$_archive"
