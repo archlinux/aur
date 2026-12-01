@@ -1,0 +1,27 @@
+pkgbase = quaver-astra-appimage
+	pkgdesc = Lightweight native-like Quaver Music client built with Go/GTK (AppImage)
+	pkgver = 12.1
+	pkgrel = 1
+	url = https://github.com/Team-Quaver/quaver-astra
+	arch = x86_64
+	license = AGPL-3.0-only
+	depends = gcc-libs
+	depends = glib2
+	depends = gtk3
+	depends = libglvnd
+	depends = libx11
+	depends = libxkbcommon
+	depends = mesa
+	depends = wayland
+	optdepends = fuse2: FUSE mount (the AppImage falls back to extraction without it)
+	optdepends = pipewire: PipeWire audio output
+	optdepends = xdg-utils: open links in the default browser
+	provides = quaver-astra
+	conflicts = quaver-astra
+	conflicts = quaver-astra-bin
+	options = !strip
+	options = !debug
+	source = Quaver-Astra-12.1-linux-amd64.AppImage::https://github.com/Team-Quaver/quaver-astra/releases/download/v12.1/Quaver-Astra-12.1-linux-amd64.AppImage
+	sha256sums = b88f33d6a92366950854679a0a8cb4c4d646ba41cb70b61844e413a26cb6ee3d
+
+pkgname = quaver-astra-appimage
