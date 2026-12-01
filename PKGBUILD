@@ -2,7 +2,7 @@
 # Builds from the release's prebuilt Exact tarball (the Exact app needs the
 # Exact toolchain, so it is not compiled here).
 pkgname=regina-app
-pkgver=0.1.30
+pkgver=0.1.31
 pkgrel=1
 pkgdesc="Regina desktop terminal for herdr-core hosts (Exact build; replaces the herdr-app GPUI app, which is no longer packaged)"
 arch=('x86_64')
@@ -24,19 +24,18 @@ provides=('herdr-app')
 conflicts=('herdr-app' 'regina-app-bin')
 options=('!strip' '!debug')
 source=(
-  "regina-exact-linux-x86_64.tar.gz::https://github.com/patcito/regina/releases/download/v0.1.30/regina-exact-linux-x86_64.tar.gz"
+  "regina-exact-linux-x86_64.tar.gz::https://github.com/patcito/regina/releases/download/v0.1.31/regina-exact-linux-x86_64.tar.gz"
   "regina.desktop"
 )
 sha256sums=(
-  'bef6830292738adc99beadaed2ed434c5b916138de113905eaca86716f8e175a'
+  '7cd65f825201a178256d2e12b27d39e9af0db7a46f7bab72c93750d1e7d9004f'
   '8614f1a2128351a49541f0988718dce84c449d27a7b40e93d4769a993c09b1f6'
 )
 noextract=("regina-exact-linux-x86_64.tar.gz")
 
 package() {
-  # Regina's desktop app is the Exact build (the herdr-app GPUI app is still in
-  # the repo under app/ but is no longer packaged). The release tarball has one
-  # top folder, regina-exact-linux-<sha8>.
+  # Regina's desktop app is the Exact build (the old herdr-app GPUI app is gone).
+  # The release tarball has one top folder, regina-exact-linux-<sha8>.
   bsdtar -xf "${srcdir}/regina-exact-linux-x86_64.tar.gz" -C "${srcdir}" --strip-components=1
   cd "${srcdir}"
   # The host opens libregina_gpu.so from beside itself, so the three stay together.
