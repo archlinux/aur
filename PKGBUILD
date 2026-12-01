@@ -5,7 +5,7 @@
 _srcname=todo.txt-cli
 pkgname=todotxt
 pkgver=2.15.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Simple and extensible shell script for managing your todo.txt file'
 arch=(any)
 url=https://github.com/todotxt/todo.txt-cli
@@ -32,6 +32,8 @@ check() {
 }
 
 package() {
+  mkdir -p $_srcname-$pkgver/todo.txt_cli-$pkgver # Patch
+
   make -C $_srcname-$pkgver install \
     INSTALL_DIR="$pkgdir/usr/bin" \
     CONFIG_DIR="$pkgdir/etc" \
