@@ -1,0 +1,19 @@
+pkgbase = respan-gateway-bin
+	pkgdesc = Open-source LLM gateway
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/respanai/respan-gateway
+	arch = x86_64
+	arch = aarch64
+	license = MIT OR Apache-2.0
+	depends = glibc
+	depends = libgcc
+	provides = respan-gateway
+	conflicts = respan-gateway
+	options = !debug
+	source_x86_64 = respan-gateway-bin-0.3.0-x86_64.tar.gz::https://github.com/respanai/respan-gateway/releases/download/v0.3.0/respan-gateway-v0.3.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = deae974f5686cc3872abb7beb12fbdecbdc9a50ecd6db0a6c5401de5c2b09e1c
+	source_aarch64 = respan-gateway-bin-0.3.0-aarch64.tar.gz::https://github.com/respanai/respan-gateway/releases/download/v0.3.0/respan-gateway-v0.3.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 4b4c68bd2ef78d2a0a3e274a945d7380f7ed859671f11956cca02aa5863437eb
+
+pkgname = respan-gateway-bin
