@@ -129,6 +129,23 @@ PY
   # targets, so do not restrict this fetch to the host target.
   export CARGO_HOME="${srcdir}/cargo"
   cargo fetch --locked
+  # ffmpeg-sys-next's CUDA stub omits the array types used by FFmpeg 9.1.
+  # Use the installed CUDA SDK headers to bind the real ABI.
+  local wrapper=("$CARGO_HOME"/registry/src/*/ffmpeg-sys-next-9.0.0/hwcontext_wrapper.h)
+  [[ ${#wrapper[@]} == 1 && -f ${wrapper[0]} ]]
+  python - "${wrapper[0]}" <<'PYCUDA'
+from pathlib import Path
+import sys
+
+path = Path(sys.argv[1])
+text = path.read_text()
+stub = """#define CUDA_VERSION 12000
+typedef struct CUctx_st *CUcontext;
+typedef struct CUstream_st *CUstream;
+"""
+assert text.count(stub) == 1
+path.write_text(text.replace(stub, "#include <cuda.h>\n", 1))
+PYCUDA
 }
 
 build() {
@@ -149,6 +166,7 @@ build() {
   # CUDARC_CUDA_VERSION (checked before nvcc detection) pins 13.1 (format
   # majorMINOR0 -> "13010"); CUDA 13.x is forward-compatible so 13.1 bindings work.
   export CUDARC_CUDA_VERSION=13010
+  export BINDGEN_EXTRA_CLANG_ARGS="-I/opt/cuda/include${BINDGEN_EXTRA_CLANG_ARGS:+ $BINDGEN_EXTRA_CLANG_ARGS}"
   python -m build --wheel --no-isolation
 }
 
@@ -173,6 +191,7 @@ PYLAZY
   export RUSTFLAGS="--cfg tokio_unstable${RUSTFLAGS:+ $RUSTFLAGS}"
   export NIXL_PREFIX=/usr
   export CUDARC_CUDA_VERSION=13010
+  export BINDGEN_EXTRA_CLANG_ARGS="-I/opt/cuda/include${BINDGEN_EXTRA_CLANG_ARGS:+ $BINDGEN_EXTRA_CLANG_ARGS}"
 
   # This crate is an upstream sub-workspace.  Run the same complete Rust test
   # surfaces as upstream CI, including doctests and every target.
