@@ -31,6 +31,9 @@ user_settings = {
     #Enable automatic upgrading of AMD FidelityFX Super Resolution (FSR) to FSR4.
 #   "PROTON_FSR4_UPGRADE": "1",
 
+#   Switch between FSR4 models: fp8, int8, int8_lite or int8_rdna2. for int8_lite you need amdxcffx64.dll.
+#   "FSR4_MODEL": "1",
+
     # Enable multi frame gen
 #   "PROTON_MLFG_UPGRADE": "1",
 
