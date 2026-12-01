@@ -4,7 +4,7 @@
 
 pkgname=paintrs
 pkgver=0.8.0
-pkgrel=1
+pkgrel=2
 pkgdesc='paint.rs, an image editor in the style of Paint.NET, written in Rust'
 arch=('x86_64')
 url='https://github.com/daijro/paint.rs'
@@ -32,10 +32,12 @@ _od_release=v0.1.0-beta.1
 # pdn-core has path dependencies at ../../../../../opend2d, so the tree sits two levels deep.
 
 source=("git+${url/%paint.rs/paint.rs.git}#commit=${_commit}"
-        "opend2d-${_od_commit}.tar.gz::https://github.com/daijro/opend2d/releases/download/${_od_release}/opend2d-${_od_commit}.tar.gz")
+        "opend2d-${_od_commit}.tar.gz::https://github.com/daijro/opend2d/releases/download/${_od_release}/opend2d-${_od_commit}.tar.gz"
+        "crop-after-invert.patch")
 noextract=("opend2d-${_od_commit}.tar.gz")
 sha256sums=('SKIP'
-            'c02bfdc576eb463bb70432ad86beef93e9dcc289c7f73c057b53f224d48974ef')
+            'c02bfdc576eb463bb70432ad86beef93e9dcc289c7f73c057b53f224d48974ef'
+            'c31dfeae5518bdc8a812e70ee605f6d1a6130b128aa3ef1903ab8653bc2fd8ed')
 
 prepare() {
   # $srcdir/build/wt/paintrs -> up five levels from crates/pdn-core must be $srcdir
@@ -45,6 +47,12 @@ prepare() {
   bsdtar -xf "$srcdir/opend2d-${_od_commit}.tar.gz" -C "$srcdir/opend2d" --strip-components=1
 
   cd "$srcdir/build/wt/paintrs"
+
+  # Local fix: Crop to Selection after Invert Selection kept the full canvas
+  # (crop used polygon bounds, which include the document rectangle after invert).
+  # Remove once fixed upstream.
+  patch -Np1 -i "$srcdir/crop-after-invert.patch"
+
   export RUSTUP_TOOLCHAIN=stable
   # All targets, not just the host: cargo metadata in package() needs them offline.
   cargo fetch --locked

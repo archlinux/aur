@@ -1,7 +1,7 @@
 pkgbase = paintrs
 	pkgdesc = paint.rs, an image editor in the style of Paint.NET, written in Rust
 	pkgver = 0.8.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/daijro/paint.rs
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -35,7 +35,9 @@ pkgbase = paintrs
 	options = !debug
 	source = git+https://github.com/daijro/paint.rs.git#commit=9fc7b73936788ab3dfff367d3d5b7dbc107637dd
 	source = opend2d-92aa6f6c313cac6aa7c716527d2d438ac89250bf.tar.gz::https://github.com/daijro/opend2d/releases/download/v0.1.0-beta.1/opend2d-92aa6f6c313cac6aa7c716527d2d438ac89250bf.tar.gz
+	source = crop-after-invert.patch
 	sha256sums = SKIP
 	sha256sums = c02bfdc576eb463bb70432ad86beef93e9dcc289c7f73c057b53f224d48974ef
+	sha256sums = c31dfeae5518bdc8a812e70ee605f6d1a6130b128aa3ef1903ab8653bc2fd8ed
 
 pkgname = paintrs

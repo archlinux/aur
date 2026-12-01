@@ -1,0 +1,83 @@
+diff --git a/crates/pdn-core/src/io/ops.rs b/crates/pdn-core/src/io/ops.rs
+index 6568c30..a658997 100644
+--- a/crates/pdn-core/src/io/ops.rs
++++ b/crates/pdn-core/src/io/ops.rs
+@@ -159,6 +159,30 @@ pub fn crop_bounds(r: &Rectangle, w: u32, h: u32) -> IntRect {
+     IntRect::bound_of(&bounds).intersect(&IntRect::new(0, 0, w, h))
+ }
+ 
++/// Tightens `b` to the bounding box of the pixels the clip mask actually covers (mask > 0).
++/// The selection's vertex bounds are not enough: an inverted selection keeps the document
++/// rectangle in its polygon list (it cancels under even-odd), so its vertex bounds are always the
++/// whole canvas. Empty when no pixel in `b` is covered.
++fn tighten_to_coverage(b: IntRect, mask: &crate::pixel::mask::Mask) -> IntRect {
++    let (mut x0, mut y0, mut x1, mut y1) = (i32::MAX, i32::MAX, i32::MIN, i32::MIN);
++    let r = mask.rect;
++    for y in b.y.max(r.y)..(b.y + b.h as i32).min(r.y + r.h as i32) {
++        let row = ((y - r.y) as usize) * r.w as usize;
++        for x in b.x.max(r.x)..(b.x + b.w as i32).min(r.x + r.w as i32) {
++            if mask.data[row + (x - r.x) as usize] != 0 {
++                x0 = x0.min(x);
++                x1 = x1.max(x);
++                y0 = y0.min(y);
++                y1 = y1.max(y);
++            }
++        }
++    }
++    if x0 > x1 {
++        return IntRect::new(b.x, b.y, 0, 0);
++    }
++    IntRect::new(x0, y0, (x1 - x0 + 1) as u32, (y1 - y0 + 1) as u32)
++}
++
+ /// §2.5: output pixel (x, y) reads FlipH (W−1−x, y), FlipV (x, H−1−y), Rot90CW (y, H−1−x),
+ /// Rot90CCW (W−1−y, x), Rot180 (W−1−x, H−1−y). `out` holds the transformed size.
+ fn transform_into(src: &[u8], w: u32, h: u32, t: Transform, out: &mut [u8]) {
+@@ -405,13 +429,16 @@ pub fn crop_to_selection(app: &mut AppWorkspace) -> bool {
+             return false;
+         };
+         let d = &ws.document;
+-        let b = crop_bounds(&ws.selection.get_bounds(), d.width, d.height);
++        let mask = crate::effect::selection_mask(&ws.selection, quality, d.width, d.height);
++        let mut b = crop_bounds(&ws.selection.get_bounds(), d.width, d.height);
++        if let Some(m) = &mask {
++            b = tighten_to_coverage(b, m);
++        }
+         if b.is_empty() || check_memory(d.layers.size(), b.w, b.h, 0).is_err() {
+             return false;
+         }
+         let v = &ws.view;
+         let (zoom, fit, before) = (v.zoom, v.zoom_to_window, v.get_render_bounds());
+-        let mask = crate::effect::selection_mask(&ws.selection, quality, d.width, d.height);
+         let mut doc = Document::new(b.w, b.h, d.resolution);
+         for l in d.layers.iter() {
+             let Ok(mut s) = try_surface(b.w, b.h) else {
+@@ -747,6 +774,28 @@ mod tests {
+         assert_eq!(app.active_ws().unwrap().document.width, 2);
+     }
+ 
++    /// Regression: Invert Selection keeps the document rectangle in its polygon list, so Crop to
++    /// Selection after "wand the background, invert" must still shrink to the selected pixels.
++    #[test]
++    fn crop_after_invert_shrinks_to_the_selected_pixels() {
++        use crate::selection::CombineMode;
++        let mut app = fresh_doc(40, 30, Some(4));
++        // Select the canvas minus a hole (a "wand on the background" selection), then invert it.
++        {
++            let ws = app.active_ws_mut().unwrap();
++            ws.selection
++                .set_continuation(&Rectangle::new(0.0, 0.0, 40.0, 30.0), CombineMode::Replace);
++            ws.selection.commit_continuation();
++            ws.selection
++                .set_continuation(&Rectangle::new(5.0, 4.0, 20.0, 12.0), CombineMode::Exclude);
++            ws.selection.commit_continuation();
++        }
++        crate::action::perform(&mut app, "menu.edit.invertSelection");
++        assert!(crop_to_selection(&mut app));
++        let d = &app.active_ws().unwrap().document;
++        assert_eq!((d.width, d.height), (20, 12));
++    }
++
+     /// §2.4: ε bounds; A·m rounded; m = 0 → transparent black.
+     #[test]
+     fn crop_bounds_and_mask() {
