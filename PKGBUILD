@@ -2,7 +2,7 @@
 # Maintainer: janosmiko <janosmiko@users.noreply.github.com>
 
 pkgname='lfk-bin'
-pkgver=0.19.22
+pkgver=0.19.23
 pkgrel=1
 pkgdesc='Lightning Fast Kubernetes navigator - keyboard-focused TUI for managing K8s clusters'
 url='https://github.com/janosmiko/lfk'
@@ -13,10 +13,10 @@ conflicts=('lfk')
 optdepends=('kubectl: Kubernetes CLI integration' 'helm: Helm release management' 'trivy: Container image vulnerability scanning')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/janosmiko/lfk/releases/download/v${pkgver}/lfk_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('a110e1c0046292c9cb93b5369217bd829398729338d40c7175fb072a15d64f18')
+sha256sums_aarch64=('6e913b16708c1e864355e048aaedad8f8d95d34f64e5650afffc2b41164cb528')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/janosmiko/lfk/releases/download/v${pkgver}/lfk_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('d9f43be9a4c507db020152cd69eae588c3e81e7cc0935a2f761b8c50a573db2c')
+sha256sums_x86_64=('e6cefd9a2fa13767ff45c73c03eca9cac687b42aea047028d160c1b999a39fc9')
 
 package() {
   install -Dm755 "./lfk" "${pkgdir}/usr/bin/lfk"
