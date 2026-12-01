@@ -2,7 +2,7 @@
 
 pkgname=mujoco
 pkgver=4.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Multi-Joint dynamics with Contact. A general purpose physics simulator."
 arch=($CARCH)
 url="https://www.mujoco.org"
