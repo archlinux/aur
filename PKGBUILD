@@ -1,10 +1,10 @@
 # Maintainer: Kingkor Roy Tirtho <krtirho@gmail.com>
 pkgname=spotube-bin
-pkgver=6.0.0
+pkgver=6.1.0
 pkgrel=1
 pkgdesc="Open source, plugin powered music streaming client"
 arch=(x86_64 aarch64)
-url="https://spotube.cc"
+url="https://spotube.org"
 license=('AGPL-3.0-or-later')
 # libvlc + plugins for playback (FFmpeg demux/decode, GnuTLS for HTTPS streams, PulseAudio/PipeWire output),
 # WebKitGTK 4.1 for the webview, and the X11/GL/ALSA libraries the AWT/Skiko natives link
@@ -18,8 +18,8 @@ conflicts=('spotube')
 options=('!strip' '!debug')
 source_x86_64=("https://github.com/team-spotube/spotube/releases/download/v${pkgver}/spotube-linux-${pkgver}-x86_64.tar.xz")
 source_aarch64=("https://github.com/team-spotube/spotube/releases/download/v${pkgver}/spotube-linux-${pkgver}-aarch64.tar.xz")
-sha256sums_x86_64=('460ef44cf50de638e8ecdaf5a7fad1bc7f81cf2dd276d8794eea341726595e7d')
-sha256sums_aarch64=('7525d019e67fce222ae2bb3aec34c8764dcd7569e6df0740e15dc6b9641ced77')
+sha256sums_x86_64=('29441ff459b3e7260a26ea2f8a725aa92f4a9c5ddd2f4d4207c65a988cde795f')
+sha256sums_aarch64=('f59e233ee915e985c8788a48532f9a731f3d3c18bbe5067a4f3fbfc4b41afe48')
 
 package() {
   cd "spotube-linux-${pkgver}-${CARCH}"
