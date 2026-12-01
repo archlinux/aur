@@ -1,0 +1,23 @@
+pkgbase = romp
+	pkgdesc = Natively run your RomM library games
+	pkgver = 0.23.1
+	pkgrel = 1
+	url = https://github.com/RompEmu/RomP
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	makedepends = cargo
+	depends = fontconfig
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = libglvnd
+	depends = libpulse
+	depends = hicolor-icon-theme
+	depends = speexdsp
+	options = !lto
+	options = !buildflags
+	source = romp-0.23.1.tar.gz::https://github.com/RompEmu/RomP/archive/refs/tags/v0.23.1.tar.gz
+	sha256sums = 885f951e382d55db2c2b91a1f4f200c58526cacb57dc0797493e68b96db09666
+
+pkgname = romp
