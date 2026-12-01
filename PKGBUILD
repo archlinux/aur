@@ -21,25 +21,27 @@ backup=(
 "etc/$pkgname/completed.toml"
 )
 
-_release=release
-
 prepare() {
   cd "$pkgname"
   export RUSTUP_TOOLCHAIN=stable
-  #force update for 'rustup' package users (not necessary for 'rust' package users)
-  pacman -Qo $(which cargo) | grep -q rustup && rustup update
-  cargo fetch --locked --target  "$CARCH-unknown-linux-gnu"
+  cargo fetch --locked --target "$CARCH-unknown-linux-gnu"
 }
 
 build() {
   cd "$pkgname"
-  mold -run cargo build --profile "$_release" --target-dir target
+  export RUSTUP_TOOLCHAIN=stable
+  mold -run cargo build --frozen --release --target-dir target
 }
 
 check() {
   cd "$pkgname"
-  mold -run cargo test
-  mold -run cargo test --doc
+  export RUSTUP_TOOLCHAIN=stable
+
+  local version
+  version=$(./target/release/trctl --version)
+  [ "$version" = "$pkgname $pkgver" ]
+
+  mold -run cargo test --frozen --release --target-dir target
 }
 
 package() {
@@ -49,19 +51,12 @@ package() {
   install -D -m644 configs/trmv-magnet.desktop "$pkgdir"/usr/share/applications/trmv-magnet.desktop
   install -D -m644 configs/bittorrent.png "$pkgdir"/usr/share/pixmaps/trmv.png
 
-  local _builddir=release
-  if [ "$_release" = dev ]; then
-      _builddir=debug
-  fi
-  install -D -m755 target/"$_builddir"/trmv "$pkgdir"/usr/bin/trmv
-  install -D -m755 target/"$_builddir"/trctl "$pkgdir"/usr/bin/trctl
+  install -D -m755 target/release/trmv "$pkgdir"/usr/bin/trmv
+  install -D -m755 target/release/trctl "$pkgdir"/usr/bin/trctl
 
   install -D -m755 scripts/logging.sh "$pkgdir"/usr/lib/"$pkgname"/logging.sh
   install -D -m755 scripts/move.sh "$pkgdir"/usr/lib/"$pkgname"/move.sh
   install -D -m755 scripts/completed.sh "$pkgdir"/usr/lib/"$pkgname"/completed.sh
   install -D -m644 scripts/completed.toml "$pkgdir"/etc/"$pkgname"/completed.toml
-  mkdir -p "$pkgdir"/usr/share/zsh/site-functions/
-  #target/release/trctl gen-completions zsh > "$pkgdir"/usr/share/zsh/site-functions/_trctl
-  #chmod 644 "$pkgdir"/usr/share/zsh/site-functions/_trctl
   install -D -m644 scripts/_trctl "$pkgdir"/usr/share/zsh/site-functions/_trctl
 }
