@@ -1,6 +1,6 @@
 pkgbase = gocloc-bin
 	pkgdesc = A little fast CLOC (Count Lines Of Code)
-	pkgver = 0.7.0
+	pkgver = 0.7.1
 	pkgrel = 1
 	url = https://github.com/hhatto/gocloc
 	arch = aarch64
@@ -9,11 +9,11 @@ pkgbase = gocloc-bin
 	license = MIT
 	provides = gocloc
 	conflicts = gocloc
-	source_aarch64 = gocloc-0.7.0-aarch64.tar.gz::https://github.com/hhatto/gocloc/releases/download/v0.7.0/gocloc_Linux_arm64.tar.gz
-	sha256sums_aarch64 = d58cd4bdc74ade751bc682cef7e10a265c65e2059b11f596f3868ad43c2276f2
-	source_i686 = gocloc-0.7.0-i686.tar.gz::https://github.com/hhatto/gocloc/releases/download/v0.7.0/gocloc_Linux_i386.tar.gz
-	sha256sums_i686 = a11a0370ba5bfe098c561ea170cd40a348e51f8de69fb2966526cffa08fa8e55
-	source_x86_64 = gocloc-0.7.0-x86_64.tar.gz::https://github.com/hhatto/gocloc/releases/download/v0.7.0/gocloc_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = 2fb210585430f3185923ae77fff555e2960101287fdc28af50a9dac6033ea9c5
+	source_aarch64 = gocloc_0.7.1_Linux_arm64.tar.gz::https://github.com/hhatto/gocloc/releases/download/v0.7.1/gocloc_Linux_arm64.tar.gz
+	sha256sums_aarch64 = 236d7400b4f56fc1bae47224a64bedd56ff3c3805b7ff2d45f76a7e7071217dd
+	source_i686 = gocloc_0.7.1_Linux_i386.tar.gz::https://github.com/hhatto/gocloc/releases/download/v0.7.1/gocloc_Linux_i386.tar.gz
+	sha256sums_i686 = 6de9480b68c156f0d52540f4767476bf5f9ed6622b32c63610213cbec45aafae
+	source_x86_64 = gocloc_0.7.1_Linux_x86_64.tar.gz::https://github.com/hhatto/gocloc/releases/download/v0.7.1/gocloc_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = b0b01bf52699ac2d3363b5f79d21e45664debb4b0c10bb9bd900f152113a85b7
 
 pkgname = gocloc-bin

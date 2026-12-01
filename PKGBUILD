@@ -2,21 +2,36 @@
 
 _pkgname="gocloc"
 pkgname="${_pkgname}-bin"
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc="A little fast CLOC (Count Lines Of Code)"
-arch=('aarch64' 'i686' 'x86_64')
+arch=(
+  'aarch64'
+  'i686'
+  'x86_64'
+)
 url="https://github.com/hhatto/${_pkgname}"
-license=('MIT')
-provides=("${_pkgname}")
-conflicts=("${_pkgname}")
-_pkgsrc="${_pkgname}-${pkgver}"
-source_aarch64=("${_pkgsrc}-aarch64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_arm64.tar.gz")
-source_i686=("${_pkgsrc}-i686.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_i386.tar.gz")
-source_x86_64=("${_pkgsrc}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_x86_64.tar.gz")
-sha256sums_aarch64=('d58cd4bdc74ade751bc682cef7e10a265c65e2059b11f596f3868ad43c2276f2')
-sha256sums_i686=('a11a0370ba5bfe098c561ea170cd40a348e51f8de69fb2966526cffa08fa8e55')
-sha256sums_x86_64=('2fb210585430f3185923ae77fff555e2960101287fdc28af50a9dac6033ea9c5')
+license=(
+  'MIT'
+)
+provides=(
+  "${_pkgname}"
+)
+conflicts=(
+  "${_pkgname}"
+)
+source_aarch64=(
+  "${_pkgname}_${pkgver}_Linux_arm64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_arm64.tar.gz"
+)
+source_i686=(
+  "${_pkgname}_${pkgver}_Linux_i386.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_i386.tar.gz"
+)
+source_x86_64=(
+  "${_pkgname}_${pkgver}_Linux_x86_64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_x86_64.tar.gz"
+)
+sha256sums_aarch64=('236d7400b4f56fc1bae47224a64bedd56ff3c3805b7ff2d45f76a7e7071217dd')
+sha256sums_i686=('6de9480b68c156f0d52540f4767476bf5f9ed6622b32c63610213cbec45aafae')
+sha256sums_x86_64=('b0b01bf52699ac2d3363b5f79d21e45664debb4b0c10bb9bd900f152113a85b7')
 
 package() {
   cd "${srcdir}"
