@@ -33,21 +33,13 @@ echo "Updating $current_ver -> $latest_tag"
 workdir=$(mktemp -d)
 trap 'rm -rf "$workdir"' EXIT
 
-x64_url="https://github.com/$repo/releases/download/v${latest_tag}/Apps2Samsung-v${latest_tag}-linux-x64.tar.gz"
-arm64_url="https://github.com/$repo/releases/download/v${latest_tag}/Apps2Samsung-v${latest_tag}-linux-arm64.tar.gz"
-
-curl -fsSL -o "$workdir/x64.tar.gz" "$x64_url"
-curl -fsSL -o "$workdir/arm64.tar.gz" "$arm64_url"
-
-sha256_x64=$(sha256sum "$workdir/x64.tar.gz" | cut -d' ' -f1)
-sha256_arm64=$(sha256sum "$workdir/arm64.tar.gz" | cut -d' ' -f1)
-
 sed -i \
 	-e "s/^pkgver=.*/pkgver=${latest_tag}/" \
 	-e "s/^pkgrel=.*/pkgrel=1/" \
-	-e "s/^sha256sums_x86_64=.*/sha256sums_x86_64=('${sha256_x64}')/" \
-	-e "s/^sha256sums_aarch64=.*/sha256sums_aarch64=('${sha256_arm64}')/" \
 	"$pkgbuild"
+
+# Downloads every source (both architectures, LICENSE, NOTICE) and rewrites all checksums.
+SRCDEST="$workdir" updpkgsums
 
 makepkg --printsrcinfo > .SRCINFO
 

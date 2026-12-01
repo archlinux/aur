@@ -1,20 +1,29 @@
 # Maintainer: Alexis Rossfelder <rossfelderalexis@gmail.com>
 pkgname=apps2samsung-bin
 pkgver=3.3.1
-pkgrel=1
-pkgdesc="One-click app installer for Samsung TVs, projectors and smart monitors (Tizen) — Jellyfin, Moonlight and more"
+pkgrel=2
+pkgdesc="One-click app installer for Samsung TVs and projectors (Tizen)"
 arch=('x86_64' 'aarch64')
 url="https://apps2samsung.madebypatrick.nl"
-license=('MIT')
-depends=('icu' 'openssl' 'libx11' 'libxcursor' 'libxext' 'libxi' 'libxrandr' 'libice' 'libsm' 'fontconfig' 'mesa')
-optdepends=('vulkan-icd-loader: Vulkan rendering support')
+license=('GPL-3.0-only')
+depends=('fontconfig' 'gcc-libs' 'icu' 'libglvnd' 'libice' 'libsm' 'libx11' 'libxcursor'
+         'libxext' 'libxfixes' 'libxi' 'libxrandr' 'openssl')
+optdepends=('gtk3: native file dialogs'
+            'krb5: GSSAPI authentication'
+            'vulkan-icd-loader: Vulkan rendering support')
 provides=('apps2samsung')
 conflicts=('apps2samsung')
 options=('!strip')
 
-source_x86_64=("Apps2Samsung-v${pkgver}-linux-x64.tar.gz::https://github.com/Apps2Samsung/Apps2Samsung/releases/download/v${pkgver}/Apps2Samsung-v${pkgver}-linux-x64.tar.gz")
-source_aarch64=("Apps2Samsung-v${pkgver}-linux-arm64.tar.gz::https://github.com/Apps2Samsung/Apps2Samsung/releases/download/v${pkgver}/Apps2Samsung-v${pkgver}-linux-arm64.tar.gz")
+_raw="https://raw.githubusercontent.com/Apps2Samsung/Apps2Samsung/v$pkgver"
+_rel="https://github.com/Apps2Samsung/Apps2Samsung/releases/download/v$pkgver"
+source=("$pkgname-LICENSE-$pkgver::$_raw/LICENSE"
+        "$pkgname-NOTICE-$pkgver.md::$_raw/NOTICE.md")
+source_x86_64=("Apps2Samsung-v$pkgver-linux-x64.tar.gz::$_rel/Apps2Samsung-v$pkgver-linux-x64.tar.gz")
+source_aarch64=("Apps2Samsung-v$pkgver-linux-arm64.tar.gz::$_rel/Apps2Samsung-v$pkgver-linux-arm64.tar.gz")
 
+sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
+            '41555e7cd51ebafaf4b53f9d603675c477e51c9f31d8905c67c6c39fe324ca3c')
 sha256sums_x86_64=('9e3388a87c42626fba3a51053524d2d358c71e4469ae1d07c4b7b8b44f1eedbc')
 sha256sums_aarch64=('55ad74fe26b6332f50a7a6b03267ebef9f0a717e612d18c7ca83fa006a272623')
 
@@ -51,9 +60,13 @@ package() {
 	install -Dm644 "$srcdir/Assets/jelly2sams.png" \
 		"$pkgdir/usr/share/pixmaps/apps2samsung.png"
 
+	# Upstream's notice file carries the attributions for the bundled third-party code.
+	install -Dm644 "$srcdir/$pkgname-LICENSE-$pkgver" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+	install -Dm644 "$srcdir/$pkgname-NOTICE-$pkgver.md" "$pkgdir/usr/share/licenses/$pkgname/NOTICE.md"
+
 	install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/apps2samsung.desktop" <<-EOF
 	[Desktop Entry]
-	Version=$pkgver
+	Version=1.0
 	Type=Application
 	Name=Apps2Samsung
 	Comment=Install any app on Samsung TVs, projectors and smart monitors
