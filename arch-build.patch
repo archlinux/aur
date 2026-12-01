@@ -1,0 +1,101 @@
+--- a/scripts/build-linux.sh
++++ b/scripts/build-linux.sh
+@@ -9,7 +9,7 @@
+ [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.-]+)?$ ]] || { echo 'Invalid VERSION.' >&2; exit 1; }
+ pkg-config --atleast-version=2.40 webkit2gtk-4.1
+ pkg-config --exists gtk+-3.0 json-glib-1.0
+-bash scripts/fetch-linux-proxy-core.sh
++test -x _output/linux-deps/mihomo
+ if [[ "${1:-}" != --prebuilt-backend ]]; then
+   make cage GOOS=linux GOARCH=amd64 CGO_ENABLED=0 VERSION="$version"
+ else
+@@ -24,9 +24,9 @@
+ trap 'rm -rf "$stage"' EXIT
+ app="$stage/app"
+ mkdir -p "$app/licenses/mihomo"
+-cc -std=c11 -O2 -Wall -Wextra -Werror -Wno-deprecated-declarations \
++cc ${CPPFLAGS:-} ${CFLAGS:-} -std=c11 -Wall -Wextra -Werror -Wno-deprecated-declarations \
+   "-DCAGE_VERSION=\"$version\"" desktop/linux/cage-desktop.c \
+-  $(pkg-config --cflags --libs gtk+-3.0 webkit2gtk-4.1 json-glib-1.0) \
++  ${LDFLAGS:-} $(pkg-config --cflags --libs gtk+-3.0 webkit2gtk-4.1 json-glib-1.0) \
+   -o "$app/cage-desktop"
+ install -m 755 _output/bin/cage "$app/cage"
+ node scripts/bundle-cloud-kit.mjs "$app"
+--- a/scripts/bundle-cloud-kit.mjs
++++ b/scripts/bundle-cloud-kit.mjs
+@@ -6,14 +6,14 @@
+ import { execFileSync } from "node:child_process";
+ import { createGzip } from "node:zlib";
+ import { pipeline } from "node:stream/promises";
+-import { fetchBuildArtifact, sha256 as digest } from "./fetch-build-artifact.mjs";
++import { sha256 as digest } from "./fetch-build-artifact.mjs";
+ 
+ const destination = process.argv[2];
+ const offline = process.env.CAGE_CLOUD_KIT;
+ async function prepareCore() {
+-  const {mihomo} = JSON.parse(fs.readFileSync("packaging/linux/dependencies.json"));
+-  const archive = await fetchBuildArtifact(mihomo.url, mihomo.sha256, path.resolve("_output/linux-deps", mihomo.file));
+-  return { archive, checksum: mihomo.sha256 };
++  const archive = path.resolve("_output/linux-deps/mihomo.gz");
++  await pipeline(fs.createReadStream("_output/linux-deps/mihomo"), createGzip(), fs.createWriteStream(archive));
++  return { archive, checksum: await digest(archive) };
+ }
+ if (destination === "--prefetch") {
+   if (!offline) console.log("Verified cloud kit dependency at " + (await prepareCore()).archive);
+--- a/cmd/cage/update.go
++++ b/cmd/cage/update.go
+@@ -32,6 +32,10 @@
+ }
+ 
+ func runHostUpdate(ctx context.Context, config string, opts hostUpdateOptions, stdin, stdout, stderr *os.File) error {
++	if executable, _ := os.Executable(); executable == "/usr/lib/claude-cage/cage" {
++		fmt.Fprintln(stdout, "Update claude-cage-git through the Arch User Repository.")
++		return nil
++	}
+ 	fmt.Fprintln(stderr, "正在检查 Cage 应用更新…")
+ 	release, err := appupdate.Check(ctx, config)
+ 	if err != nil {
+--- a/internal/appupdate/update.go
++++ b/internal/appupdate/update.go
+@@ -132,7 +132,7 @@
+ 		return 0
+ 	}
+ 	if runtime.GOOS == "linux" {
+-		return fail(errors.New("Linux 版本使用系统安装包更新，请从发布页面下载新版 .deb"))
++		return fail(errors.New("Linux 版本使用系统安装包更新，请通过 AUR 更新 claude-cage-git"))
+ 	}
+ 	localName := "Cage.dmg"
+ 	if runtime.GOOS == "windows" {
+--- a/desktop/linux/cage-desktop.c
++++ b/desktop/linux/cage-desktop.c
+@@ -542,7 +542,7 @@
+ static void reply_update_state(WebKitScriptMessageReply *reply, JSCContext *context) {
+     const char *text = CAGE_CLIENT_ONLY
+         ? "轻量客户端使用独立安装包更新。退出客户端后更换程序；连接配置会保留，云端任务继续运行。"
+-        : "Linux 版本使用系统安装包更新。请保存工作、停止环境并退出 Cage，再安装新版 .deb；用户数据会保留。";
++        : "Linux 版本使用系统安装包更新。请保存工作、停止环境并退出 Cage，再安装新版 claude-cage-git；用户数据会保留。";
+     char *version = quote(CAGE_VERSION), *message = quote(text), *latest = update_latest ? quote(update_latest) : NULL;
+     char *state = latest
+         ? g_strdup_printf("{\"phase\":\"manual\",\"currentVersion\":%s,\"latestVersion\":%s,\"message\":%s}", version, latest, message)
+@@ -1559,6 +1559,21 @@
+     webkit_settings_set_javascript_can_open_windows_automatically(web_settings, FALSE);
+     webkit_settings_set_enable_write_console_messages_to_stdout(web_settings, FALSE);
+     webkit_settings_set_enable_webgl(web_settings, FALSE);
++#if WEBKIT_CHECK_VERSION(2, 42, 0)
++    /* WebKitGTK 2.54 can abort in GStreamer GL when noVNC probes H.264.
++     * The workbench still supports noVNC's other encodings. */
++    if (webkit_get_major_version() == 2 && webkit_get_minor_version() == 54) {
++        WebKitFeatureList *features = webkit_settings_get_all_features();
++        for (gsize i = 0; i < webkit_feature_list_get_length(features); i++) {
++            WebKitFeature *feature = webkit_feature_list_get(features, i);
++            if (!strcmp(webkit_feature_get_identifier(feature), "WebCodecsVideo")) {
++                webkit_settings_set_feature_enabled(web_settings, feature, FALSE);
++                break;
++            }
++        }
++        webkit_feature_list_unref(features);
++    }
++#endif
+     webkit_settings_set_enable_media_stream(web_settings, !app.software_fallback);
+     if (app.software_fallback) {
+         webkit_settings_set_hardware_acceleration_policy(web_settings, WEBKIT_HARDWARE_ACCELERATION_POLICY_NEVER);

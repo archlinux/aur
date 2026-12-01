@@ -1,0 +1,51 @@
+pkgbase = claude-cage-git
+	pkgdesc = Isolated Claude development workspace with a persistent Linux virtual machine
+	pkgver = 0.2.3.r69.g65745e8
+	pkgrel = 1
+	url = https://github.com/Lee-xeo/Claude-Cage
+	arch = x86_64
+	license = MIT
+	license = Apache-2.0
+	license = BSD-2-Clause
+	license = BSD-3-Clause
+	license = GPL-3.0-only
+	license = ISC
+	license = MPL-2.0
+	makedepends = curl
+	makedepends = git
+	makedepends = go>=1.26.10
+	makedepends = imagemagick
+	makedepends = nodejs>=22.13
+	makedepends = npm
+	makedepends = python
+	makedepends = uv
+	depends = ca-certificates
+	depends = cairo
+	depends = gdk-pixbuf2
+	depends = glib2
+	depends = glibc
+	depends = gtk3
+	depends = hicolor-icon-theme
+	depends = iproute2
+	depends = json-glib
+	depends = openssh
+	depends = pango
+	depends = systemd
+	depends = webkit2gtk-4.1
+	optdepends = qemu-system-x86: run local virtual machines
+	optdepends = qemu-img: manage local virtual disks
+	optdepends = edk2-ovmf: UEFI firmware for local virtual machines
+	optdepends = git: share host Git repositories with guests
+	optdepends = libnotify: desktop notifications
+	optdepends = noto-fonts-cjk: CJK fallback fonts
+	optdepends = zenity: native file dialogs
+	optdepends = kdialog: native file dialogs on KDE
+	provides = claude-cage=0.2.3.r69.g65745e8
+	conflicts = claude-cage
+	options = !debug
+	source = git+https://github.com/Lee-xeo/Claude-Cage.git
+	source = arch-build.patch
+	sha256sums = SKIP
+	sha256sums = d2adda9ac8ebe08dd031ce6d95a5d0c332efe6ba7e43b692908ec34990ef22ac
+
+pkgname = claude-cage-git
