@@ -1,6 +1,6 @@
 pkgbase = simplex-chat
 	pkgdesc = The first messaging network operating without user identifiers of any kind (CLI client)
-	pkgver = 7.1.4
+	pkgver = 7.1.5
 	pkgrel = 1
 	url = https://github.com/simplex-chat/simplex-chat
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = simplex-chat
 	conflicts = simplex-chat-git
 	options = !lto
 	options = !debug
-	source = simplex-chat-7.1.4.tar.gz::https://github.com/simplex-chat/simplex-chat/archive/refs/tags/v7.1.4.tar.gz
-	sha256sums = 9268f2cc19eb4c142cc7e6f61dd137c5c8ff81e829b25add748f0546bd30d226
+	source = simplex-chat-7.1.5.tar.gz::https://github.com/simplex-chat/simplex-chat/archive/refs/tags/v7.1.5.tar.gz
+	sha256sums = f75c8ad86d9e4be8332f2f81c462d5ca37a6bed6a88c1bc236e9cb0163fb7a0e
 
 pkgname = simplex-chat

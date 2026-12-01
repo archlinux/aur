@@ -1,5 +1,5 @@
 pkgname=simplex-chat
-pkgver=7.1.4
+pkgver=7.1.5
 pkgrel=1
 pkgdesc='The first messaging network operating without user identifiers of any kind (CLI client)'
 arch=('x86_64')
@@ -27,7 +27,7 @@ source=(
   "${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
 )
 sha256sums=(
-  '9268f2cc19eb4c142cc7e6f61dd137c5c8ff81e829b25add748f0546bd30d226'
+  'f75c8ad86d9e4be8332f2f81c462d5ca37a6bed6a88c1bc236e9cb0163fb7a0e'
 )
 options=(
   '!lto'
