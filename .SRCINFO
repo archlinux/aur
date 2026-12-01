@@ -1,6 +1,6 @@
 pkgbase = vynody-bin
 	pkgdesc = Cross-platform local music/audio player with synced lyrics and audio tag editor
-	pkgver = 3.5.3
+	pkgver = 3.7.0
 	pkgrel = 1
 	url = https://github.com/axel10/vynody
 	arch = x86_64
@@ -18,10 +18,10 @@ pkgbase = vynody-bin
 	depends = pango
 	depends = hicolor-icon-theme
 	optdepends = ffmpeg: Audio decoding support
-	provides = vynody=3.5.3
+	provides = vynody=3.7.0
 	conflicts = vynody
 	options = !strip
-	source_x86_64 = vynody-bin-3.5.3.deb::https://github.com/axel10/vynody/releases/download/3.5.3/vynody-linux-3.5.3-1-amd64.deb
-	sha256sums_x86_64 = 89384efe2d6bed67df7f6133c50f9f2ca85e7796b5e3473bef2d19318ea90a06
+	source_x86_64 = vynody-bin-3.7.0.deb::https://github.com/axel10/vynody/releases/download/3.7.0/vynody-linux-3.7.0-1-amd64.deb
+	sha256sums_x86_64 = 5f1e1e628a22da475f12a67a16516af4c96acae0f9f9f3a87e3d6eed10c16a56
 
 pkgname = vynody-bin
