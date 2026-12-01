@@ -7,7 +7,7 @@ pkgname=(${_gitname}-bin ${_gitname}-desktop-bin)
 pkgbase=${pkgname[0]}
 _pkgdesc="Find processes using files, directories, and local ports"
 
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,12 +30,12 @@ source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${
 			   "${_appname}-${arch[0]}-${pkgver}.deb::${_ghurl}/releases/download/${_gitversion}/${_appname}-desktop.${_barch[0]}.deb")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-cli.${_barch[1]}"
 			   "${_appname}-${arch[1]}-${pkgver}.deb::${_ghurl}/releases/download/${_gitversion}/${_appname}-desktop.${_barch[1]}.deb")
-sha256sums=('73b6ed3bcbb82aba1c723181eefde2c539172c376e4cc5504273bc942dc4726c'
+sha256sums=('7b4c485fc54064b1989851cc8108158d5e34750846cc0131723bd31b49e618f6'
             '79d2fcdb0c79c0bf33e1afd2151b0187115b190c78c806a6aaf99b507a73ab31')
-sha256sums_x86_64=('d57618528f49b5a9af2cbfea594c7725a588424d1b60c605800479b4f9d43f27'
-                   '1cd177d7242cc88f3a0ab38bdefca9e4f89bc3530ec6f7a4868f6350a544bed1')
-sha256sums_aarch64=('b9c796f40f5a1839cdd99761389687ff81f61bc367e5223935f7057bf8da211b'
-                    '87f2ad686dacedfda7a1c5da988e5ebf8e66a794e527395a4719519fcf9f2cd2')
+sha256sums_x86_64=('a4538d5f49459fe4a876323984fb21861e3a3f3a59136534133b3747f0391b56'
+                   'adf6c9970b75f743f6b07cef1213adf384b6e0d8bff1685028b4b9d183a50724')
+sha256sums_aarch64=('a68bd7a1626a2e75f5c88d4a888ff5744b477b3bb50b38a5386dbbede9cb313c'
+                    '59a42cd23934cf743a2184dd0342111b88e938cdde011abc518966a877830f9c')
 
 
 package_open-file-lock-handle-bin() {
