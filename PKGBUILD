@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=scFeatures
-_pkgver=1.12.0
+_pkgver=1.14.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -52,8 +52,8 @@ optdepends=(
   r-survminer
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('95d415fc95a7d35870ba957b0c49656c')
-b2sums=('6ca524c9cec219fbba29911a48496c312ddd1b5df9d8a81288867746e2bfb5827d7c4f383fce89e3bcb58d0b80db4f078490d9f38342648785a041b95afef083')
+md5sums=('95cdadf858cbf3f6d584fcb5456ed845')
+b2sums=('edd1228c8d450baca3a1d7e37fa19692a67b6d0393e261cb6100ef1f68eced09e4544a6534c31c25a35bbb26f9f0e0f4eb620565d31b43258ff59e1ac5b3d12d')
 
 build() {
   mkdir build
