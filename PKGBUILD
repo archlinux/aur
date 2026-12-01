@@ -1,9 +1,8 @@
 # Maintainer: Antonio Rojas <arojas@archlinux.org>
 
 pkgname=sagemath-doc-git
-pkgver=10.8.beta7.r0.g9f905404644
+pkgver=11.0.beta8.r0.g82c3b42bdf6
 pkgrel=1
-_commit=05eebe278f1223e3e456d91d28ff729de5d57628
 pkgdesc='HTML documentation for SageMath'
 arch=(any)
 url='http://www.sagemath.org'
@@ -22,15 +21,12 @@ makedepends=(boost
              python-sphinx-copybutton
              python-sphinx-furo
              python-sphinx-inline-tabs
+             python-sphinxcontrib-bibtex
              sagemath-git)
 conflicts=(sagemath-doc)
 provides=(sagemath-doc)
-source=(git+https://github.com/sagemath/sage
-        warnings.patch
-        maxima-5.48.patch)
-sha256sums=('SKIP'
-            '06ce501d3be154f854bdbabd57f79287aec6b7d1b0ddf3abb904c68f79d51464'
-            'b7114f2828d7e6eaaa0b7221f87cdd8c956f7710bf598b33b6225544faff5d9a')
+source=(git+https://github.com/sagemath/sage)
+sha256sums=('SKIP')
 options=(!strip) # nothing to strip, save packaging time
 
 pkgver() {
@@ -40,11 +36,6 @@ pkgver() {
 
 prepare() {
   cd sage
-
-# Fix build errors due to missing pyx sources
-  patch -p1 -i ../warnings.patch
-# Update tests for maxima 5.48
-  patch -p1 -i ../maxima-5.48.patch
 }
 
 build() {
