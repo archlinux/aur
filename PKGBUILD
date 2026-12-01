@@ -3,7 +3,7 @@
 # Co-Maintainer: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
 
 pkgname="gizmosql-bin"
-pkgver=1.42.4
+pkgver=1.42.5
 pkgrel=1
 pkgdesc="A Flight SQL Server implementation with DuckDB and SQLite back-ends"
 
@@ -17,8 +17,8 @@ options=("!strip")
 
 source_x86_64=("gizmosql-${pkgver}-amd64.zip::https://github.com/gizmodata/gizmosql/releases/download/v${pkgver}/gizmosql_cli_linux_amd64.zip")
 source_aarch64=("gizmosql-${pkgver}-arm64.zip::https://github.com/gizmodata/gizmosql/releases/download/v${pkgver}/gizmosql_cli_linux_arm64.zip")
-b2sums_x86_64=('baf08d18106b620c5ff7b59312be795e9940c4e38c67a660e24c779be9d46cadbee273989c49a970bd5466da8c4b79fad272c95af5547288ec3c3f2d72f8cc5f')
-b2sums_aarch64=('9644f9da6fb0b6ee4b4e03fe83bb0a07189e213d96a797c1372a4e0e22f49af564b8f30a54a0b4c2f855a21ecf9ea6dca30eb47a45ae3938877f95274e7c554c')
+b2sums_x86_64=('00af5e00ba1fbdef913a6063d3368a36fdd72997a9b308f3b90875038efcf71fd71d810577d69e200761c030456592f8d9cbfcb215162827a22129a8fd47bf67')
+b2sums_aarch64=('04243b61741d641fdd56bc1f5a77a796fb92a6dfaa64b4b1496802adef9bfbb408aafd35ec9c0887a05a0ea3dc68f49fbb325a3396c37afb4418af0fb64c69cd')
 
 package(){
     install -D -m 755 "gizmosql_server" -t "${pkgdir}/usr/bin"
