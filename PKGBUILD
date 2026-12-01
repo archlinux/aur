@@ -1,4 +1,5 @@
 # Maintainer: Manish Khadka <manish.khadka@tutanota.com>
+# Keywords: spyware pegasus forensics mobile-security ioc
 
 pkgname=zero-breach-toolkit-bin
 _pkgname=zero-breach-toolkit
