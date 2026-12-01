@@ -1,19 +1,19 @@
 pkgbase = boring-bin
 	pkgdesc = The boring SSH tunnel manager (prebuilt binary)
-	pkgver = 0.17.0
+	pkgver = 0.18.2
 	pkgrel = 1
 	url = https://github.com/alebeck/boring
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	depends = glibc
-	provides = boring=0.17.0
+	provides = boring=0.18.2
 	conflicts = boring
 	options = !strip
 	options = !debug
-	source_x86_64 = boring-v0.17.0-linux-amd64.tar.gz::https://github.com/alebeck/boring/releases/download/v0.17.0/boring-v0.17.0-linux-amd64.tar.gz
-	sha256sums_x86_64 = f70aeeae71c9a69fffdde0a33640f1694214f8246293196f9df5d46d83f3228b
-	source_aarch64 = boring-v0.17.0-linux-arm64.tar.gz::https://github.com/alebeck/boring/releases/download/v0.17.0/boring-v0.17.0-linux-arm64.tar.gz
-	sha256sums_aarch64 = 14b0df9c331c553b4b29b01d094c5029e2c761c11f0f32b7e253d190d8a28dec
+	source_x86_64 = boring-v0.18.2-linux-amd64.tar.gz::https://github.com/alebeck/boring/releases/download/v0.18.2/boring-v0.18.2-linux-amd64.tar.gz
+	sha256sums_x86_64 = 9097baf0d8d52f2a524b2bb6d27cd4aeff27aedb44301e598622098f03121d73
+	source_aarch64 = boring-v0.18.2-linux-arm64.tar.gz::https://github.com/alebeck/boring/releases/download/v0.18.2/boring-v0.18.2-linux-arm64.tar.gz
+	sha256sums_aarch64 = 46e0c9d1282b00cadffa4390f2605199c2e6f903d467cb813a028729cf762394
 
 pkgname = boring-bin
