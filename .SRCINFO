@@ -1,6 +1,6 @@
 pkgbase = copicseal-git
-	pkgdesc = A picture watermarking tool that supports reading EXIF information. Users can customize the watermark style and position, and quickly add camera parameters such as shutter and ISO to photos.(Use system-wide electron)
-	pkgver = 0.1.1.r6.g08d44b7
+	pkgdesc = An EXIF-based photo watermarking tool for adding camera settings like shutter speed and ISO. 一款基于 EXIF 的图片边框水印工具。
+	pkgver = 0.4.3.r0.gac70955
 	pkgrel = 1
 	url = https://github.com/copicseal/copicseal
 	arch = any
@@ -8,14 +8,16 @@ pkgbase = copicseal-git
 	makedepends = pnpm
 	makedepends = nvm
 	makedepends = git
-	makedepends = curl
+	makedepends = jq
 	makedepends = gendesk
-	depends = electron31
-	provides = copicseal=0.1.1
+	depends = gtk3
+	depends = gdk-pixbuf2
+	depends = webkit2gtk-4.1
+	depends = libayatana-indicator
+	depends = libappindicator
+	provides = copicseal=0.4.3
 	conflicts = copicseal
 	source = copicseal.git::git+https://github.com/copicseal/copicseal.git
-	source = copicseal.sh
 	sha256sums = SKIP
-	sha256sums = 291f50480f5a61bc9c68db7d44cd0412071128706baa868a9cb854f8779a1980
 
 pkgname = copicseal-git
