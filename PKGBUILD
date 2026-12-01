@@ -1,6 +1,6 @@
 # Maintainer: dimflix <dimflix.official@gmail.com>
 pkgname=mewline-qs
-pkgver=2.5.0
+pkgver=2.6.0
 pkgrel=1
 pkgdesc="Quickshell shell for Hyprland, niri and bspwm — bar, widgets and menus (successor of mewline)"
 arch=('any')
@@ -8,7 +8,12 @@ url="https://github.com/meowrch/mewline-qs"
 license=('GPL-3.0-only')
 depends=('quickshell')
 optdepends=(
-  'python: runtime helper scripts and peripheral battery polling'
+  'python: runtime helpers, including optional Hyprbars build/load and peripheral battery polling'
+  'git: fetch the pinned Hyprbars source for optional Hyprland Desktop Mode'
+  'gcc: C++ compiler for the optional Hyprbars build'
+  'make: build the optional Hyprbars plugin'
+  'pkgconf: find matching Hyprland and Lua headers for the optional Hyprbars build'
+  'lua: development headers for the optional Hyprbars build'
   'python-dbus: Bluetooth battery levels via BlueZ Battery1'
   'bspwm: X11 window management (required on bspwm)'
   'sxhkd: X11 hotkey daemon for the widget binds (required on bspwm)'
@@ -21,6 +26,9 @@ optdepends=(
   'hyprland: Wayland window management (required on Hyprland)'
   'cava: audio visualizer for the music widget'
   'cliphist: clipboard history'
+  'wl-clipboard: read and copy clipboard items and emoji on Wayland'
+  'xclip: copy emoji on X11'
+  'awww: apply wallpapers on Wayland'
   'brightnessctl: brightness control'
   'grim: screenshots'
   'slurp: screenshot region selection'
@@ -33,7 +41,7 @@ optdepends=(
 )
 install=mewline-qs.install
 source=("$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('530daa3bd6d33107bc98fe95ce0bddd3c15c6eb361b1200733dc4953390793ed')
+sha256sums=('e1e604e20d10a23cf7b1ac0051774fd7245b3fb9a81cc53b9fbf9a37fe51130e')
 
 package() {
   cd "$srcdir/mewline-qs-$pkgver"
@@ -48,6 +56,12 @@ package() {
   # handover), picom rules and the sxhkdrc fragment.
   cp -r config/bspwm "$pkgdir/usr/share/mewline-qs/bspwm"
 
+  # Hyprland integration is opt-in; do not build or load a plugin on install.
+  local integration="$pkgdir/usr/share/mewline-qs/hyprland"
+  install -Dm644 config/hyprland/desktop-mode.lua "$integration/desktop-mode.lua"
+  install -Dm755 config/hyprland/mewline-hyprbars "$integration/mewline-hyprbars"
+
   install -Dm644 README.md "$pkgdir/usr/share/doc/mewline-qs/README.md"
+  install -Dm644 docs/hyprland-desktop-mode.md "$pkgdir/usr/share/doc/mewline-qs/docs/hyprland-desktop-mode.md"
   install -Dm644 LICENSE "$pkgdir/usr/share/doc/mewline-qs/LICENSE"
 }
