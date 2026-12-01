@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=vsclust
-_pkgver=1.14.0
+_pkgver=1.16.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -34,8 +34,8 @@ optdepends=(
   r-yaml
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('7ec83c3777459f80e8649ed7ba6a305b')
-b2sums=('6ed32b192d6815b2b94768824e15a4f5402b96cb3b1e43b35817ed71f60a384e77d8816ae2b2439f011419b96a8170eec70fffc25a07e6f0e5e6bb40d70103b2')
+md5sums=('3528f7b9465ecb24c2d48ff880cff9a0')
+b2sums=('9769e8974794be9be8cdc50f7d139173c7153d30fd25021cefe33aa1d5f6ac06161cddff61ecd54b419847fd3c319ebd4cd0d5db40e1e7b899b77661ea5a2d90')
 
 build() {
   mkdir build
