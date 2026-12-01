@@ -1,7 +1,7 @@
 # Maintainer: Nico <d3sox at protonmail dot com>
 _pkgname=futo-notes
 pkgname=${_pkgname}-bin
-pkgver=1.9.4
+pkgver=2.0.3
 pkgrel=1
 pkgdesc="Fast, private, local-first notes"
 arch=('x86_64')
@@ -16,7 +16,7 @@ source=("LICENSE.md::https://gitlab.futo.org/futo-notes/futo-notes/-/raw/v${pkgv
 source_x86_64=("${_appimage}::https://gitlab.futo.org/api/v4/projects/488/packages/generic/${_pkgname}/v${pkgver}/FUTO-Notes-${pkgver}-x86_64.AppImage")
 noextract=("${_appimage}")
 sha256sums=('808950f8388f37b47a07217fbb90ef2e3512fd60abd492f1abe4ea1507857a8a')
-sha256sums_x86_64=('05184060a4eef742fd0c97630ca6896dfcdfc66ff0fdce618c404a2043308c01')
+sha256sums_x86_64=('17a27288ea0820da3c141a91f0a756fba59105f09ab6b556dd348fea7c0a44ab')
 
 prepare() {
   chmod +x "${_appimage}"
