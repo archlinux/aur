@@ -19,6 +19,7 @@ makedepends=(
 depends=(
   'python'
   'python-anyqt>=0.2.0'
+  'qt5-svg'
   'python-docutils'
   'python-commonmark>=0.8.1'
   'python-requests'
