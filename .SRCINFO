@@ -1,0 +1,27 @@
+pkgbase = artcraft-soundcraft-bin
+	pkgdesc = Open-source native digital audio workstation, Pro Tools alternative (prebuilt binary)
+	pkgver = 0.21.0
+	pkgrel = 1
+	url = https://github.com/storytold/soundcraft
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	license = MIT
+	depends = alsa-lib
+	depends = gcc-libs
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libxkbcommon
+	optdepends = vulkan-icd-loader: GPU-accelerated rendering
+	provides = soundcraft=0.21.0
+	conflicts = soundcraft
+	conflicts = soundcraft-bin
+	conflicts = soundcraft-git
+	conflicts = ai.storyteller.soundcraft
+	options = !strip
+	source_x86_64 = soundcraft-0.21.0-linux-x86_64.tar.gz::https://github.com/storytold/soundcraft/releases/download/v0.21.0/soundcraft-0.21.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 865c004305f8704fc5568b94a28db6f6ce5c2809a0a3ce34a02f62c07fdacf98
+	source_aarch64 = soundcraft-0.21.0-linux-aarch64.tar.gz::https://github.com/storytold/soundcraft/releases/download/v0.21.0/soundcraft-0.21.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 82959ccc812deb78e841d362047f18cd67318a54b3984c7aeb66508e52b6a9e5
+
+pkgname = artcraft-soundcraft-bin
