@@ -1,8 +1,8 @@
 # Maintainer: arqueon <arqueonautis@gmail.com>
 pkgname=dux-mail-git
 pkgver=r126.edb1e01
-pkgrel=2
-pkgdesc="Mail notifier, triage controller, and MCP server for Linux — Go daemon + Quickshell UI (git version)"
+pkgrel=3
+pkgdesc="Multi-account Linux mail app (Gmail, Graph, IMAP/SMTP) with Go daemon, Quickshell UI, rich composer, and MCP server (git)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/arqueon/dux-mail"
 license=('GPL-3.0-or-later')
