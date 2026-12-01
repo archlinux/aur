@@ -1,6 +1,6 @@
 pkgbase = trufos-git
 	pkgdesc = A fast, offline-first REST client with no account required and no telemetry.
-	pkgver = 0.8.0.r82.gb610bbf
+	pkgver = 1.0.0.r23.gc48c217
 	pkgrel = 1
 	url = https://exxeta.github.io/trufos/
 	arch = any
@@ -8,16 +8,17 @@ pkgbase = trufos-git
 	makedepends = npm
 	makedepends = nvm
 	makedepends = git
-	makedepends = curl
 	makedepends = gendesk
 	makedepends = jq
 	makedepends = zip
-	depends = electron43
-	provides = trufos=0.8.0
+	depends = electron45
+	provides = trufos=1.0.0
 	conflicts = trufos
 	source = trufos.git::git+https://github.com/EXXETA/trufos.git
+	source = trufos.js
 	source = trufos.sh
 	sha256sums = SKIP
-	sha256sums = a774c2f54fbbeeaac3cefc0f7250796d30c86d27f0fd40b7eaf9c0fdb021623d
+	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = trufos-git
