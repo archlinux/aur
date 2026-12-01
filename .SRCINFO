@@ -1,6 +1,6 @@
 pkgbase = qqtui
 	pkgdesc = Terminal frontend using the native Linux QQ service
-	pkgver = 0.1.5
+	pkgver = 0.1.6
 	pkgrel = 1
 	url = https://github.com/w568w/qqtui
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = qqtui
 	depends = xorg-xkbcomp
 	depends = tigervnc
 	depends = novnc
-	depends = linuxqq=5:3.2.35_54395
+	depends = linuxqq=5:3.2.36_55123
 	optdepends = kitty: inline images and animations
 	optdepends = noto-fonts-cjk: Chinese text in the terminal and QQ login page
 	optdepends = firefox: browser for first login (other graphical browsers also work)
@@ -26,7 +26,7 @@ pkgbase = qqtui
 	optdepends = xclip: X11 clipboard
 	optdepends = xdg-utils: open files and links in external applications
 	options = !lto
-	source = qqtui-0.1.5.tar.gz::https://github.com/w568w/qqtui/archive/refs/tags/v0.1.5.tar.gz
-	sha256sums = 5673dc11f7e001d216fcb713018d7e3dcee28998d4d481e0a8ecdbb2281b926b
+	source = qqtui-0.1.6.tar.gz::https://github.com/w568w/qqtui/archive/refs/tags/v0.1.6.tar.gz
+	sha256sums = a470c431280406d3df60389f121d7fc9fcf89630cfc7bd91e386091ab3a383a4
 
 pkgname = qqtui
