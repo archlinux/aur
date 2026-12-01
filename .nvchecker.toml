@@ -1,0 +1,5 @@
+[absmach-propeller-bin]
+source = "github"
+github = "absmach/propeller"
+prefix = "v"
+use_latest_release = true
