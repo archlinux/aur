@@ -1,4 +1,5 @@
 # Maintainer: Manish Khadka <manish.khadka@tutanota.com>
+# Keywords: github osint secrets-detection dorks security
 
 pkgname=github-dorks-git
 _pkgname=github-dorks
