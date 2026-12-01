@@ -1,0 +1,16 @@
+pkgbase = mtk-log-util-git
+	pkgdesc = Mtkclient wrapper for logs from a mediatek device
+	pkgver = r30.34d04ca
+	pkgrel = 1
+	url = https://github.com/chkndrp/mtk-log-util
+	arch = any
+	license = GPL-3.0-or-later
+	makedepends = git
+	depends = python
+	depends = mtkclient
+	provides = mtk-log-util
+	conflicts = mtk-log-util
+	source = mtk-log-util-git::git+https://github.com/chkndrp/mtk-log-util.git#branch=master
+	sha256sums = SKIP
+
+pkgname = mtk-log-util-git
