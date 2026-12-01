@@ -2,7 +2,7 @@
 
 _pkgname=sing-box
 pkgname=sing-box-extended-bin
-_pkgver="1.14.3-extended-2.7.3"
+_pkgver="1.14.6-extended-2.7.4"
 pkgver="${_pkgver//-/\~}"
 pkgrel=1
 
@@ -27,9 +27,9 @@ sha256sums=('a828ee277711a6b376c8cf4c9a1f73458ca39ef262dd9d2a726f63111ff19e09'
             '927315d96d5681a1c019de450b2bb4de3d0e56e6db4fd619dc13c925b37e5405'
             '77d1b5fbcfe27e3effbe382c574f3bde140ca4eb18fab76faa31e147f74b7f71'
             '44f3e5d85740b26c9f4d5cbbddfced42fce98bdf6fd8d28e1480b93c9edf18d6')
-sha256sums_x86_64=('c9fd27564d55b6abc7b21c9fdd1e29dee4834e034aeb6b7b8255055bff46a3f5')
-sha256sums_armv7h=('7af9ccb1c8fc2867a00eef02dce2b7dc3ce9a69b9ab506740f2bd2c1fdb0179b')
-sha256sums_aarch64=('da50f003ee172ba048068145c6d07db5cc6f1202831a358be549a5f2bb1975a6')
+sha256sums_x86_64=('8cb4e523029a53caf877a01d5965bb71a2818d3927bb0d59cfb4f6b827963857')
+sha256sums_armv7h=('56114952d6da32b23b6bf5527a80a450ab12a8c902c9adb9325a0d96d3635c10')
+sha256sums_aarch64=('ceda488f6c668554b44ad0beeef22425d88436e9dba0bea634fc995153fdcbae')
 conflicts=($_pkgname "$_pkgname-git" "$_pkgname-beta" "$_pkgname-extended")
 
 backup=("etc/sing-box/config.json")
