@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=nvrlink
+GenericName=NVR Viewer
+Comment=Live view, playback and alerts for Reolink-compatible NVRs
+Exec=nvrlink
+Icon=camera-video
+Terminal=false
+Categories=AudioVideo;Video;
+Keywords=nvr;camera;cctv;security;reolink;
