@@ -5,7 +5,7 @@
 # .SRCINFO; see docs/RELEASE.md.
 pkgname=ratclone-bin
 _pkgname=ratclone
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="A keyboard-driven terminal UI for rclone (static binary)"
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ conflicts=("$_pkgname")
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-aarch64-unknown-linux-musl.tar.gz")
-sha256sums_x86_64=('18ca5a0788d176899f284edd344a75e272fa4c7abff622ccc1bfaac24559f1f0')
-sha256sums_aarch64=('ca4005a65b5caa805dd52f375de92fef9bb5b080d74e47ff417f1c23501cc7ac')
+sha256sums_x86_64=('da2edc7c931572150984248ae6d5f7e978d9ae0c13bdc51fe4d89871401df1b8')
+sha256sums_aarch64=('ab69914fabb435304828de23c1fd53b9e18cc660e68d87d76e7b43a587e80fc4')
 
 package() {
   cd "$_pkgname-$pkgver-$CARCH-unknown-linux-musl"

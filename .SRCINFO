@@ -1,6 +1,6 @@
 pkgbase = ratclone-bin
 	pkgdesc = A keyboard-driven terminal UI for rclone (static binary)
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/SyscallBrain/ratclone
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = ratclone-bin
 	conflicts = ratclone
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/SyscallBrain/ratclone/releases/download/v0.1.1/ratclone-0.1.1-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = 18ca5a0788d176899f284edd344a75e272fa4c7abff622ccc1bfaac24559f1f0
-	source_aarch64 = https://github.com/SyscallBrain/ratclone/releases/download/v0.1.1/ratclone-0.1.1-aarch64-unknown-linux-musl.tar.gz
-	sha256sums_aarch64 = ca4005a65b5caa805dd52f375de92fef9bb5b080d74e47ff417f1c23501cc7ac
+	source_x86_64 = https://github.com/SyscallBrain/ratclone/releases/download/v0.1.2/ratclone-0.1.2-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = da2edc7c931572150984248ae6d5f7e978d9ae0c13bdc51fe4d89871401df1b8
+	source_aarch64 = https://github.com/SyscallBrain/ratclone/releases/download/v0.1.2/ratclone-0.1.2-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = ab69914fabb435304828de23c1fd53b9e18cc660e68d87d76e7b43a587e80fc4
 
 pkgname = ratclone-bin
