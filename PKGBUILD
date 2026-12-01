@@ -28,6 +28,14 @@ prepare() {
 	# desktop file name, so compositors show a generic icon without this
 	grep -q '^StartupWMClass=' squashfs-root/*.desktop ||
 		sed -i '/^\[Desktop Entry\]/a StartupWMClass=orca-slicer' squashfs-root/*.desktop
+
+	# Handle "Open in slicer" links (MakerWorld etc.). Skip schemes upstream
+	# already lists, so a release that adds them doesn't get duplicates
+	local _scheme
+	for _scheme in orcaslicer bambustudio; do
+		grep -q "x-scheme-handler/$_scheme;" squashfs-root/*.desktop ||
+			sed -i "/^MimeType=/ s|\$|x-scheme-handler/$_scheme;|" squashfs-root/*.desktop
+	done
 }
 
 package() {
