@@ -1,7 +1,7 @@
 pkgbase = tuql
 	pkgdesc = Automatically create a GraphQL server from a SQLite database or a SQL file
 	pkgver = 1.7.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/bradleyboy/tuql
 	arch = any
 	license = MIT
@@ -14,4 +14,3 @@ pkgbase = tuql
 	sha1sums = 0442e974defdcc042bdf52f8e20912791e9d05b0
 
 pkgname = tuql
-

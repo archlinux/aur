@@ -6,7 +6,7 @@ _npmname=tuql
 _npmver=1.7.0
 pkgname=$_npmname
 pkgver=1.7.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Automatically create a GraphQL server from a SQLite database or a SQL file"
 arch=('any')
 url="https://github.com/bradleyboy/tuql"
@@ -21,15 +21,19 @@ source=(https://registry.npmjs.org/$_npmname/-/$_npmname-$_npmver.tgz)
 noextract=($_npmname-$_npmver.tgz)
 sha1sums=(0442e974defdcc042bdf52f8e20912791e9d05b0)
 
-package() {
-  cd $srcdir
-  local _npmdir="$pkgdir/usr/lib/node_modules/"
-  mkdir -p $_npmdir
-  cd $_npmdir
-  npm install -g --prefix "$pkgdir/usr" $_npmname@$_npmver
+# npm runs in build(), outside fakeroot: under fakeroot, npm's worker threads and
+# faked deadlock on the SysV message queue (all blocked in msgsnd, no CPU, for hours).
+build() {
+  local _npm=(npm install -g --cache "$srcdir/npm-cache" --no-audit --no-fund
+              --no-update-notifier --prefix "$srcdir/stage/usr")
+  "${_npm[@]}" "$srcdir/$_npmname-$_npmver.tgz"
 
   # See https://github.com/sequelize/sequelize/issues/11174
-  npm install -g --prefix "$pkgdir/usr" sqlite3
+  "${_npm[@]}" sqlite3
+}
+
+package() {
+  cp -a "$srcdir/stage/usr" "$pkgdir/"
 
   # Non-deterministic race in npm gives 777 permissions to random directories.
   # See https://github.com/npm/npm/issues/9359 for details.
