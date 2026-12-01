@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=HiCExperiment
-_pkgver=1.12.0
+_pkgver=1.13.1
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -38,8 +38,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('e00ad4bb0f7b67c3414426afb811731a')
-b2sums=('da0ce91d4a9d2819efde02f2ab06f262b32be4430926054f44a668d24cbc10561cc7df61453c95cc70192aaddfdb553ddf69b32603887251d5788808583b5552')
+md5sums=('267e5f5813754d834d24e45ad6afeb59')
+b2sums=('336d65ef3e14d5c9e84295b7d04484b089a71b74596102b5f5e75a27f0cb7579ae4cb4c68b2b9b5307a8d905ea5cbfb63f670cd67ba68e5acf08f5dbea8a1695')
 
 build() {
   mkdir build
