@@ -1,0 +1,17 @@
+pkgbase = puls-bin
+	pkgdesc = System monitoring and management tool
+	pkgver = 0.10.0
+	pkgrel = 1
+	url = https://github.com/word-sys/puls
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	provides = puls
+	conflicts = puls
+	options = !debug
+	source_x86_64 = puls-bin-0.10.0-x86_64.tar.gz::https://github.com/word-sys/puls/releases/download/v0.10.0/puls-0.10.0-x86_64-linux-musl.tar.gz
+	sha256sums_x86_64 = d0cbf42376fc9c78b48fc908c9e8828b3ba6751de1f03eefc4afb4d385eded2b
+	source_aarch64 = puls-bin-0.10.0-aarch64.tar.gz::https://github.com/word-sys/puls/releases/download/v0.10.0/puls-0.10.0-aarch64-linux-musl.tar.gz
+	sha256sums_aarch64 = 961de6da774d300016c50b17864d306cc3bd0e3ed8ebb20aafa53709d4d54773
+
+pkgname = puls-bin
