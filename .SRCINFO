@@ -1,7 +1,7 @@
 pkgbase = archon-appimage
 	pkgdesc = Desktop uploader app for Archon packaged as the upstream AppImage
-	pkgver = 9.7.31
-	pkgrel = 13
+	pkgver = 9.7.44
+	pkgrel = 1
 	url = https://www.archon.gg/download
 	arch = x86_64
 	license = custom
@@ -10,7 +10,7 @@ pkgbase = archon-appimage
 	conflicts = archon
 	conflicts = archon-bin
 	options = !strip
-	source = archon-v9.7.31.AppImage::https://github.com/RPGLogs/Uploaders-archon/releases/download/v9.7.31/archon-v9.7.31.AppImage
-	sha256sums = 5aa42f7f1561ea57d2e475ccd87380aec1eed57df3edfdae7205ad2b5b00bbf5
+	source = archon-v9.7.44.AppImage::https://github.com/RPGLogs/Uploaders-archon/releases/download/v9.7.44/archon-v9.7.44.AppImage
+	sha256sums = ea9e901b353f21b1929f0196eb0866ce4bd99d443a1bd0ea0eceb4ff69e4b7ee
 
 pkgname = archon-appimage
