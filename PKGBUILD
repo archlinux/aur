@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=claude-code-rust-bin
-pkgver=0.16.3
+pkgver=0.16.4
 pkgrel=1
 pkgdesc="A native terminal interface for Claude Code that renders inline into the terminal's scrollback"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!strip' '!debug' '!emptydirs')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/claude-code-rust-${pkgver}-linux-x64-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/claude-code-rust-${pkgver}-linux-arm64-gnu.tar.gz")
-sha256sums_x86_64=('4e999f361153b63c5fe6a48dea29d049a1a1939f24b5670c86c6b21dafa466b4')
-sha256sums_aarch64=('5c4ddbd83fdf322fb45aa82d8831c8eb9896aa0d8005384483eac3de90f5361e')
+sha256sums_x86_64=('7b1099b6d28a8db5b3addefc2ec989c9c56e59b98de88eebbaeacac1f386f530')
+sha256sums_aarch64=('952c56fbda1d45ace55149ceade639dd2d259e7c031417ab74a8cf40c21c4213')
 
 package() {
   local _dir
