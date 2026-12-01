@@ -1,6 +1,6 @@
 # Maintainer: John-Michael Mulesa <jmulesa@gmail.com>
 pkgname=transom-git
-pkgver=0.1.1.r194.g6688834
+pkgver=0.1.2.r211.gf399aca
 pkgrel=1
 pkgdesc="Sharp remote desktops over RDP (GTK 4, HiDPI-correct) (Git version)"
 arch=('x86_64' 'aarch64')
