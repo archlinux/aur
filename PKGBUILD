@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=borealis
-_pkgver=1.16.0
+_pkgver=1.18.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -43,8 +43,8 @@ optdepends=(
   r-txdb.hsapiens.ucsc.hg19.knowngene
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('63a8cb12b8cc39165f4050ba7a66c74d')
-b2sums=('f875aa736d5d6248c7ccd71585480e79838115f1fdde78e91986226ce91363bdacbf8e7834620884fbfec08ea7a55f65e8d9f91abe4eca29efb8d83cde940aa3')
+md5sums=('75b12cad99e1e812cccc627ea38d0d0f')
+b2sums=('dd6ab6f5c38523e97178bf5dab78925b25e0dc777ff1ab6d17c313f1f1f4a9c061109e9e341c66c0b62eebdd9962fed8b1d6be6930a4e1b2526dd594daafcb79')
 
 build() {
   mkdir build
