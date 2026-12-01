@@ -1,0 +1,36 @@
+From 057adff555ecc962c76b28bcebe9652a3cdb735f Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Joan=20Bruguera=20Mic=C3=B3?= <joanbrugueram@gmail.com>
+Date: Tue, 1 Dec 2026 22:42:55 +0000
+Subject: [PATCH 2/3] wxWidgets 3.3.x compatibility - Fix wxAUI assert
+
+Without this, an assert appears at startup, see:
+https://github.com/wxWidgets/wxWidgets/blob/v3.3.4/docs/changes.txt#L154-L156
+---
+ src/paravermain.cpp | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/paravermain.cpp b/src/paravermain.cpp
+index 2de7898..c084ceb 100644
+--- a/src/paravermain.cpp
++++ b/src/paravermain.cpp
+@@ -616,7 +616,7 @@ void paraverMain::CreateControls()
+   choiceWindowBrowser = new wxChoicebook( itemFrame1, ID_CHOICEWINBROWSER, wxDefaultPosition, wxDefaultSize, wxBK_DEFAULT|wxWANTS_CHARS );
+ 
+   itemFrame1->GetAuiManager().AddPane(choiceWindowBrowser, wxAuiPaneInfo()
+-    .Name(wxT("auiWindowBrowser")).Caption(_("Window browser")).Centre().Position(1).CloseButton(false).DestroyOnClose(false).Resizable(true));
++    .Name(wxT("auiWindowBrowser")).Caption(_("Window browser")).Centre().CloseButton(false).DestroyOnClose(false).Resizable(true));
+ 
+   toolBookFilesProperties = new wxToolbook( itemFrame1, ID_TOOLBOOKFILESANDPROPERTIES, wxDefaultPosition, wxDefaultSize, wxBK_DEFAULT );
+   wxImageList* toolBookFilesPropertiesImageList = new wxImageList(16, 16, true, 2);
+@@ -637,7 +637,7 @@ void paraverMain::CreateControls()
+   toolBookFilesProperties->AddPage(windowProperties, wxEmptyString, false, 1);
+ 
+   itemFrame1->GetAuiManager().AddPane(toolBookFilesProperties, wxAuiPaneInfo()
+-    .Name(wxT("auiCfgAndProperties")).Caption(_("Files & Window Properties")).Centre().Position(2).CloseButton(false).DestroyOnClose(false).Resizable(true).PaneBorder(false));
++    .Name(wxT("auiCfgAndProperties")).Caption(_("Files & Window Properties")).Centre().CloseButton(false).DestroyOnClose(false).Resizable(true).PaneBorder(false));
+ 
+   panelAutoRedraw = new wxPanel( itemFrame1, ID_PANEL_AUTOREDRAW, wxDefaultPosition, wxDefaultSize, 0 );
+   panelAutoRedraw->SetExtraStyle(wxWS_EX_VALIDATE_RECURSIVELY);
+-- 
+2.56.1
+

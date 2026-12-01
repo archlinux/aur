@@ -1,0 +1,181 @@
+From 54ad67a1ef5a64cd390ef56409b6fba264f5d305 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Joan=20Bruguera=20Mic=C3=B3?= <joanbrugueram@gmail.com>
+Date: Tue, 1 Dec 2026 22:45:13 +0000
+Subject: [PATCH 3/3] wxWidgets 3.3.x compatibility - Fix wxPropertyGrid
+ virtual methods
+
+Without this, the code builds, but the timeline triggers an assert,
+since wxWidgets checks at runtime that we override the new method.
+
+See:
+https://github.com/wxWidgets/wxWidgets/blob/v3.3.4/src/propgrid/property.cpp#L1110-L1124
+https://github.com/wxWidgets/wxWidgets/blob/v3.3.4/include/wx/propgrid/property.h#L1140-L1150
+---
+ include/pg_extraprop.h | 23 ++++++++++++++---------
+ src/pg_extraprop.cpp   | 18 +++++++++---------
+ 2 files changed, 23 insertions(+), 18 deletions(-)
+
+diff --git a/include/pg_extraprop.h b/include/pg_extraprop.h
+index 21156a4..cbe153d 100644
+--- a/include/pg_extraprop.h
++++ b/include/pg_extraprop.h
+@@ -28,6 +28,11 @@
+ #include <wx/propgrid/propgrid.h>
+ #include <wx/version.h>
+ #include <wx/propgrid/property.h>
++
++// Shim for wxWidgets < 3.3, which used plain int flags in wxPGProperty virtual functions
++#if !wxCHECK_VERSION( 3, 3, 0 )
++using wxPGPropValFormatFlags = int;
++#endif
+ #include "loadedwindows.h"
+ 
+ class Timeline;
+@@ -56,8 +61,8 @@ class prvEventTypeProperty: public wxPGProperty
+     virtual ~prvEventTypeProperty();
+ 
+     virtual void OnSetValue();
+-    virtual wxString ValueToString( wxVariant & value, int argFlags = 0 ) const;
+-    virtual bool StringToValue( wxVariant& variant, const wxString& text, int argFlags = 0 ) const;
++    virtual wxString ValueToString( wxVariant & value, wxPGPropValFormatFlags argFlags = {} ) const override;
++    virtual bool StringToValue( wxVariant& variant, const wxString& text, wxPGPropValFormatFlags argFlags = {} ) const override;
+     bool OnEvent( wxPropertyGrid* propgrid,
+                   wxWindow* WXUNUSED(primary),
+                   wxEvent& event );
+@@ -114,8 +119,8 @@ class prvEventInfoProperty: public wxPGProperty
+     virtual ~prvEventInfoProperty();
+ 
+     virtual void OnSetValue();
+-    virtual wxString ValueToString( wxVariant & value, int argFlags = 0 ) const;
+-    virtual bool StringToValue( wxVariant& variant, const wxString& text, int argFlags = 0 ) const;
++    virtual wxString ValueToString( wxVariant & value, wxPGPropValFormatFlags argFlags = {} ) const override;
++    virtual bool StringToValue( wxVariant& variant, const wxString& text, wxPGPropValFormatFlags argFlags = {} ) const override;
+     bool OnEvent( wxPropertyGrid* propgrid,
+                   wxWindow* WXUNUSED(primary),
+                   wxEvent& event );
+@@ -180,7 +185,7 @@ class prvSemanticThreadProperty: public wxPGProperty
+                                const wxString& value );
+     virtual ~prvSemanticThreadProperty();
+ 
+-    virtual wxString ValueToString( wxVariant & value, int argFlags = 0 ) const;
++    virtual wxString ValueToString( wxVariant & value, wxPGPropValFormatFlags argFlags = {} ) const override;
+ 
+     bool OnEvent( wxPropertyGrid* propgrid,
+                   wxWindow* WXUNUSED(primary),
+@@ -207,7 +212,7 @@ class prvRowsSelectionProperty: public wxPGProperty
+                                
+     virtual ~prvRowsSelectionProperty();
+ 
+-    virtual wxString ValueToString( wxVariant & value, int argFlags = 0 ) const;
++    virtual wxString ValueToString( wxVariant & value, wxPGPropValFormatFlags argFlags = {} ) const override;
+ 
+     void GetSelectionAsVector( TTraceLevel whichLevel,
+                                std::vector<TObjectOrder> &levelSelections );
+@@ -242,8 +247,8 @@ class prvNumbersListProperty: public wxPGProperty
+     virtual ~prvNumbersListProperty();
+ 
+     virtual void OnSetValue();
+-    virtual wxString ValueToString( wxVariant & value, int argFlags = 0 ) const;
+-    virtual bool StringToValue( wxVariant& variant, const wxString& text, int argFlags = 0 ) const;
++    virtual wxString ValueToString( wxVariant & value, wxPGPropValFormatFlags argFlags = {} ) const override;
++    virtual bool StringToValue( wxVariant& variant, const wxString& text, wxPGPropValFormatFlags argFlags = {} ) const override;
+ 
+     bool OnEvent( wxPropertyGrid* propgrid,
+                   wxWindow* WXUNUSED(primary),
+@@ -277,7 +282,7 @@ class prvTimelineTreeProperty: public wxPGProperty
+                              std::vector<TWindowID> windows );
+     virtual ~prvTimelineTreeProperty();
+ 
+-    virtual wxString ValueToString( wxVariant & value, int argFlags = 0 ) const;
++    virtual wxString ValueToString( wxVariant & value, wxPGPropValFormatFlags argFlags = {} ) const override;
+ 
+     bool OnEvent( wxPropertyGrid* propgrid,
+                   wxWindow* WXUNUSED(primary),
+diff --git a/src/pg_extraprop.cpp b/src/pg_extraprop.cpp
+index dc9307d..079000b 100644
+--- a/src/pg_extraprop.cpp
++++ b/src/pg_extraprop.cpp
+@@ -103,7 +103,7 @@ void prvEventTypeProperty::OnSetValue()
+ }
+ 
+ 
+-wxString prvEventTypeProperty::ValueToString( wxVariant& value, int argFlags ) const
++wxString prvEventTypeProperty::ValueToString( wxVariant& value, wxPGPropValFormatFlags argFlags ) const
+ {
+   return value.GetString();
+ }
+@@ -218,7 +218,7 @@ bool prvEventTypeProperty::OnEvent( wxPropertyGrid* propgrid, wxWindow* WXUNUSED
+   return false;
+ }
+ 
+-bool prvEventTypeProperty::StringToValue( wxVariant& variant, const wxString& text, int ) const
++bool prvEventTypeProperty::StringToValue( wxVariant& variant, const wxString& text, wxPGPropValFormatFlags ) const
+ {
+   wxArrayString arr;
+ 
+@@ -351,7 +351,7 @@ void prvEventInfoProperty::OnSetValue()
+ }
+ 
+ 
+-wxString prvEventInfoProperty::ValueToString( wxVariant& value, int argFlags ) const
++wxString prvEventInfoProperty::ValueToString( wxVariant& value, wxPGPropValFormatFlags argFlags ) const
+ {
+   return value.GetString();
+ }
+@@ -541,7 +541,7 @@ bool prvEventInfoProperty::OnEvent( wxPropertyGrid* propgrid, wxWindow* WXUNUSED
+   return false;
+ }
+ 
+-bool prvEventInfoProperty::StringToValue( wxVariant& variant, const wxString& text, int ) const
++bool prvEventInfoProperty::StringToValue( wxVariant& variant, const wxString& text, wxPGPropValFormatFlags ) const
+ {
+   wxArrayString arr;
+ 
+@@ -686,7 +686,7 @@ bool prvSemanticThreadProperty::OnEvent( wxPropertyGrid* propgrid, wxWindow* WXU
+   return true;
+ }
+ 
+-wxString prvSemanticThreadProperty::ValueToString( wxVariant& value, int argFlags ) const
++wxString prvSemanticThreadProperty::ValueToString( wxVariant& value, wxPGPropValFormatFlags argFlags ) const
+ {
+   return value.GetString();
+ }
+@@ -728,7 +728,7 @@ prvRowsSelectionProperty::~prvRowsSelectionProperty()
+ }
+ 
+ 
+-wxString prvRowsSelectionProperty::ValueToString( wxVariant& value, int argFlags ) const
++wxString prvRowsSelectionProperty::ValueToString( wxVariant& value, wxPGPropValFormatFlags argFlags ) const
+ {
+   return value.GetString();
+ }
+@@ -842,7 +842,7 @@ void prvNumbersListProperty::OnSetValue()
+   GenerateValueAsString();
+ }
+ 
+-wxString prvNumbersListProperty::ValueToString( wxVariant& value, int argFlags ) const
++wxString prvNumbersListProperty::ValueToString( wxVariant& value, wxPGPropValFormatFlags argFlags ) const
+ {
+   return value.GetString();
+ }
+@@ -855,7 +855,7 @@ void prvNumbersListProperty::GenerateValueAsString()
+ }
+ 
+ 
+-bool prvNumbersListProperty::StringToValue( wxVariant& variant, const wxString& text, int ) const
++bool prvNumbersListProperty::StringToValue( wxVariant& variant, const wxString& text, wxPGPropValFormatFlags ) const
+ {
+   wxArrayString arr;
+   bool error = false;
+@@ -1010,7 +1010,7 @@ bool prvTimelineTreeProperty::OnEvent( wxPropertyGrid* propgrid, wxWindow* WXUNU
+   return true;
+ }
+ 
+-wxString prvTimelineTreeProperty::ValueToString( wxVariant& value, int argFlags ) const
++wxString prvTimelineTreeProperty::ValueToString( wxVariant& value, wxPGPropValFormatFlags argFlags ) const
+ {
+   return value.GetString();
+ }
+-- 
+2.56.1
+
