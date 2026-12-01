@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=multiWGCNA
-_pkgver=1.10.0
+_pkgver=1.12.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -45,8 +45,8 @@ optdepends=(
   r-vegan
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('85fd0e78fd39cd7066537246fc6ac0ad')
-b2sums=('b04f65f58448543500666d2caebf66bf37b6d02c885698fd1d70a9c958b3206b6b4eea314c6cc928b72b269e7441fb5b3068b0f159d04140bb587952d5d7f766')
+md5sums=('f363d65da70e60362a0c1bf992487f7f')
+b2sums=('d548fffd7d2ed3f1034af78544280b43223d2af8943053ed65bb3dcd3b425e291b4b7f748482de0f00c7e85ae35bc31589efbac73660003753e88925103e9d88')
 
 build() {
   mkdir build
