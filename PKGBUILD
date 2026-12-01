@@ -13,7 +13,7 @@ pkgbase="${_pkgbase}-bin"
 pkgname=(
   "${_pkgname[@]/%/-bin}"
 )
-pkgver=2.33.0
+pkgver=2.34.0
 pkgrel=1
 pkgdesc="gRPC to JSON proxy generator following the gRPC HTTP spec"
 arch=(
@@ -36,10 +36,10 @@ for _name in "${_binname[@]}"; do
 done
 sha256sums=('ec7902ab2f79c912dc54b20500002358a4c2f00e753708de18a5bd196cc9b6ed'
             'a15b1d1b168954c92ff7fb1620382418f7c72f4f4d251ee791d1098ad68ab0c4')
-sha256sums_aarch64=('65c06587096d3cb6527cc9ad31e63340dfb4536fab5c5a7568be5e687c34cbcb'
-                    'b4bbd6ccd79381664991d395e8c3aa2174973d44d84323c98bce8268b8cd7b03')
-sha256sums_x86_64=('82b7858911a3d41994e33fd99d360f5bd13b808f9324dc52b9cbc4d517c13ec5'
-                   '005b04e18bee5167fdeddd7c77f59a34a6238d04bc6900c29cf07470ba1c119d')
+sha256sums_aarch64=('ac6ec61fc86a20a3ab0f53530070f348c89782a09a48bc956434baab8ecc6502'
+                    'e98e999d1697bbfdf93e9ff6485037893f28348627052571ec61522c28171ab8')
+sha256sums_x86_64=('d01feeb66ec5ba2047d486902feee391290aba78ca3aacb9c68599bd4668146d'
+                   '60eee18a2b64978fbfcad9271774c20e998c8a2e39a721f97c64829a3d4f5d77')
 
 package_grpc-gateway-common-bin() {
   pkgdesc+=" (common files)"

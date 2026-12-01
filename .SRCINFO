@@ -1,42 +1,42 @@
 pkgbase = grpc-gateway-bin
 	pkgdesc = gRPC to JSON proxy generator following the gRPC HTTP spec
-	pkgver = 2.33.0
+	pkgver = 2.34.0
 	pkgrel = 1
 	url = https://grpc-ecosystem.github.io/grpc-gateway/
 	arch = aarch64
 	arch = x86_64
 	license = BSD-3-Clause
-	source = grpc-gateway-2.33.0-README.md::https://github.com/grpc-ecosystem/grpc-gateway/raw/refs/tags/v2.33.0/README.md
-	source = grpc-gateway-2.33.0-LICENSE::https://github.com/grpc-ecosystem/grpc-gateway/raw/refs/tags/v2.33.0/LICENSE
+	source = grpc-gateway-2.34.0-README.md::https://github.com/grpc-ecosystem/grpc-gateway/raw/refs/tags/v2.34.0/README.md
+	source = grpc-gateway-2.34.0-LICENSE::https://github.com/grpc-ecosystem/grpc-gateway/raw/refs/tags/v2.34.0/LICENSE
 	sha256sums = ec7902ab2f79c912dc54b20500002358a4c2f00e753708de18a5bd196cc9b6ed
 	sha256sums = a15b1d1b168954c92ff7fb1620382418f7c72f4f4d251ee791d1098ad68ab0c4
-	source_aarch64 = protoc-gen-grpc-gateway-2.33.0-aarch64::https://github.com/grpc-ecosystem/grpc-gateway/releases/download/v2.33.0/protoc-gen-grpc-gateway-v2.33.0-linux-arm64
-	source_aarch64 = protoc-gen-openapiv2-2.33.0-aarch64::https://github.com/grpc-ecosystem/grpc-gateway/releases/download/v2.33.0/protoc-gen-openapiv2-v2.33.0-linux-arm64
-	sha256sums_aarch64 = 65c06587096d3cb6527cc9ad31e63340dfb4536fab5c5a7568be5e687c34cbcb
-	sha256sums_aarch64 = b4bbd6ccd79381664991d395e8c3aa2174973d44d84323c98bce8268b8cd7b03
-	source_x86_64 = protoc-gen-grpc-gateway-2.33.0-x86_64::https://github.com/grpc-ecosystem/grpc-gateway/releases/download/v2.33.0/protoc-gen-grpc-gateway-v2.33.0-linux-x86_64
-	source_x86_64 = protoc-gen-openapiv2-2.33.0-x86_64::https://github.com/grpc-ecosystem/grpc-gateway/releases/download/v2.33.0/protoc-gen-openapiv2-v2.33.0-linux-x86_64
-	sha256sums_x86_64 = 82b7858911a3d41994e33fd99d360f5bd13b808f9324dc52b9cbc4d517c13ec5
-	sha256sums_x86_64 = 005b04e18bee5167fdeddd7c77f59a34a6238d04bc6900c29cf07470ba1c119d
+	source_aarch64 = protoc-gen-grpc-gateway-2.34.0-aarch64::https://github.com/grpc-ecosystem/grpc-gateway/releases/download/v2.34.0/protoc-gen-grpc-gateway-v2.34.0-linux-arm64
+	source_aarch64 = protoc-gen-openapiv2-2.34.0-aarch64::https://github.com/grpc-ecosystem/grpc-gateway/releases/download/v2.34.0/protoc-gen-openapiv2-v2.34.0-linux-arm64
+	sha256sums_aarch64 = ac6ec61fc86a20a3ab0f53530070f348c89782a09a48bc956434baab8ecc6502
+	sha256sums_aarch64 = e98e999d1697bbfdf93e9ff6485037893f28348627052571ec61522c28171ab8
+	source_x86_64 = protoc-gen-grpc-gateway-2.34.0-x86_64::https://github.com/grpc-ecosystem/grpc-gateway/releases/download/v2.34.0/protoc-gen-grpc-gateway-v2.34.0-linux-x86_64
+	source_x86_64 = protoc-gen-openapiv2-2.34.0-x86_64::https://github.com/grpc-ecosystem/grpc-gateway/releases/download/v2.34.0/protoc-gen-openapiv2-v2.34.0-linux-x86_64
+	sha256sums_x86_64 = d01feeb66ec5ba2047d486902feee391290aba78ca3aacb9c68599bd4668146d
+	sha256sums_x86_64 = 60eee18a2b64978fbfcad9271774c20e998c8a2e39a721f97c64829a3d4f5d77
 
 pkgname = grpc-gateway-common-bin
 	pkgdesc = gRPC to JSON proxy generator following the gRPC HTTP spec (common files)
 	arch = any
-	provides = grpc-gateway-common=2.33.0
+	provides = grpc-gateway-common=2.34.0
 	conflicts = grpc-gateway-common
 
 pkgname = protoc-gen-grpc-gateway-bin
-	depends = grpc-gateway-common>=2.33.0
+	depends = grpc-gateway-common>=2.34.0
 	depends = protobuf
 	depends = protoc-gen-go
 	depends = protoc-gen-go-grpc
-	provides = protoc-gen-grpc-gateway=2.33.0
+	provides = protoc-gen-grpc-gateway=2.34.0
 	conflicts = protoc-gen-grpc-gateway
 
 pkgname = protoc-gen-openapiv2-bin
-	depends = grpc-gateway-common>=2.33.0
+	depends = grpc-gateway-common>=2.34.0
 	depends = protobuf
 	depends = protoc-gen-go
 	depends = protoc-gen-go-grpc
-	provides = protoc-gen-openapiv2=2.33.0
+	provides = protoc-gen-openapiv2=2.34.0
 	conflicts = protoc-gen-openapiv2
