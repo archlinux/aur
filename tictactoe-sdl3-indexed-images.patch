@@ -1,6 +1,6 @@
 --- a/pettingzoo/classic/tictactoe/tictactoe.py
 +++ b/pettingzoo/classic/tictactoe/tictactoe.py
-@@ -89,6 +89,11 @@
+@@ -89,6 +89,12 @@
  
      cwd = os_path.dirname(__file__)
      image = pygame.image.load(cwd + "/" + path)
@@ -8,7 +8,8 @@
 +    # on a display mode, since rgb_array rendering also works headlessly.
 +    if image.get_bitsize() == 8:
 +        expanded = pygame.Surface(image.get_size(), pygame.SRCALPHA, 32)
-+        return image.convert(expanded)
++        expanded.blit(image, (0, 0))
++        return expanded
      return image
  
  
