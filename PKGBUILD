@@ -1,7 +1,7 @@
 # Maintainer: Gradia <gradia@disroot.org>
 
 pkgname=clonaut
-pkgver=0.5.2
+pkgver=0.5.3
 pkgrel=1
 pkgdesc='Desktop GUI for rclone: remotes, transfers with progress, safety trash, dry runs and scheduled syncs'
 arch=('any')
