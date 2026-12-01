@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=kdeglance-bin
-pkgver=2.1.0
+pkgver=2.1.1
 pkgrel=1
 # Upstream's own package release in the asset name, synced by pkg.sh. It moves
 # when upstream rebuilds a version that has already shipped.
@@ -17,7 +17,7 @@ license=('GPL-3.0-or-later')
 # pulls it in). The Qt minimum is the Qt upstream built against.
 depends=('dolphin' 'glibc' 'hicolor-icon-theme' 'kcoreaddons' 'kimageformats'
          'kio' 'kio-fuse' 'kjobwidgets' 'kservice' 'kwindowsystem' 'libgcc'
-         'libraw' 'libstdc++' 'poppler-qt6' 'procps-ng' 'qt6-5compat' 'qt6-base>=6.12.0'
+         'libraw' 'libstdc++' 'poppler-qt6' 'procps-ng' 'qt6-5compat' 'qt6-base>=6.12.1'
          'qt6-imageformats' 'qt6-multimedia' 'qt6-multimedia-ffmpeg' 'qt6-svg'
          'syntax-highlighting')
 optdepends=('libreoffice: Office document previews'
@@ -36,7 +36,7 @@ install=kdeglance.install
 # The release asset is a pacman package built by upstream on CachyOS from its
 # packaging/arch/PKGBUILD. makepkg extracts it, only its usr/ is taken.
 source=("${url}/releases/download/v${pkgver}/kdeglance-${pkgver}-${_relver}-x86_64.pkg.tar.zst")
-sha256sums=('26fa7e751d2d7094e24bfc1bf83a842ae7e01e1c150e7676d32cc6758aeb0bbf')
+sha256sums=('30a5e83fa44f5f7e03215d814991a34d6aba6929287ba9f2b5aa690481d866db')
 
 prepare() {
   # The viewer is built for x86-64-v3, and glibc refuses to start it on an
