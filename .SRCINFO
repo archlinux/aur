@@ -59,6 +59,10 @@ pkgbase = python-ai-dynamo-runtime
 	depends = nixl
 	depends = openucx
 	depends = ffmpeg
+	depends = libavcodec.so=63-64
+	depends = libavformat.so=63-64
+	depends = libavutil.so=61-64
+	depends = libswscale.so=10-64
 	optdepends = python-aisim=0.14.0b1: AIS mocker performance modeling (currently unavailable in Arch/AUR)
 	optdepends = python-nixl: Python NIXL connector support (also supplies NumPy and PyTorch)
 	optdepends = python-transformers: logits-processing examples

@@ -22,6 +22,11 @@ depends=(
   'nixl'
   'openucx'
   'ffmpeg'
+  # Require the ABI linked by the media-ffmpeg bindings across providers.
+  'libavcodec.so=63-64'
+  'libavformat.so=63-64'
+  'libavutil.so=61-64'
+  'libswscale.so=10-64'
 )
 optdepends=(
   # Upstream requires AISimulate only on Python <3.14; it has no Arch/AUR provider.
