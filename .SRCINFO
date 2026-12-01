@@ -1,6 +1,6 @@
 pkgbase = pun
 	pkgdesc = The ultrafast unified PHP toolchain. Format, lint, analyse and install your packages.
-	pkgver = 0.4.6
+	pkgver = 0.4.7
 	pkgrel = 1
 	url = https://punphp.com/
 	arch = x86_64
@@ -14,9 +14,9 @@ pkgbase = pun
 	depends = glibc
 	depends = libgcc
 	depends = pcre2
-	source = git+https://github.com/shipfastlabs/pun.git#tag=v0.4.6
+	source = git+https://github.com/shipfastlabs/pun.git#tag=v0.4.7
 	source = arch-test-fixtures.patch
-	b2sums = 073fb2c9cc626e4857ece76155607179502712f986812db1e53061ee609cb090f54a7cd25b3310b9461974c179718cd9a0003cfc103512f99aa7e9ce72ca9648
+	b2sums = dd1130d8f637aa40dc57652df6eac0b9c691b3b36ec77f69f2106eafc613354d633ce977ef47f5d8e881e48f0b62d615ac2e18474b2a166731fccf0950fdd795
 	b2sums = e7661908e9927f798173cb2311cbb2d1d36acac13a86fa99a3abd42c082bbe63b340288152355bdac91767d2ecf44d7a56c1b0047fc27b2cd3e9135827c3d742
 
 pkgname = pun
