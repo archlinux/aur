@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Minimalist CLI clipboard manager designed for Linux"
 
-pkgver=3.5.3
+pkgver=3.6.0
 pkgrel=1
 _gitversion=${pkgver}
 
@@ -32,8 +32,8 @@ source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/$
 sha256sums=('0afa4e6d931aad8bf35f44e011a86d4ffb718d3574608518f0a35b177220411d'
             '6d4f723073018e8894fea332efd42edc3f3a252787ce1d35b51fc839cdea65b0'
             '19d4e8a6994d6ad0c9da19ae4bb0f379ce348499ce578cdc27882de0ebc4965b')
-sha256sums_x86_64=('8a721a3dfca358904b85e1146b8becbcc1fb46bac029ac2633daf658d483ee6f')
-sha256sums_aarch64=('13671ffc98e7ee427a5e3de5cdb51afd6aea274261884e4f6d594e6ae482cc45')
+sha256sums_x86_64=('e037906ad7cbd6d7e73536f317866fb997fcc8fb3d7deeff1a64c6934dd36fa0')
+sha256sums_aarch64=('ec11fd47493768f09c2dc0f80e3b4853cc524a8511cb33959e6d09c9485e2ea8')
 
 
 package() {
