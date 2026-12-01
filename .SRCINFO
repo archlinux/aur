@@ -1,6 +1,6 @@
 pkgbase = pokerth
 	pkgdesc = Client to online Poker game written in C++/Qt
-	pkgver = 2.1.11
+	pkgver = 2.1.12
 	pkgrel = 1
 	url = http://www.pokerth.net/
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = pokerth
 	depends = qt6-base
 	depends = qt6-declarative
 	depends = qt6-multimedia
-	source = pokerth-2.1.11.tar.gz::https://github.com/pokerth/pokerth/archive/refs/tags/v2.1.11.tar.gz
-	md5sums = a1ed45d8d95b87747ad8a3a3186f5e5f
+	source = pokerth-2.1.12.tar.gz::https://github.com/pokerth/pokerth/archive/refs/tags/v2.1.12.tar.gz
+	md5sums = 088c7da277acf4adf9dd85b59b3e1e6b
 
 pkgname = pokerth
