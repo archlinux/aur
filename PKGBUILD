@@ -2,7 +2,7 @@
 
 _pkgname=agent-desktop
 pkgname=agent-desktop-bin
-pkgver=1.3.1
+pkgver=1.4.0
 pkgrel=1
 pkgdesc="Desktop computer use for AI agents through OS accessibility trees (pre-compiled binary)"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("LICENSE-v${pkgver}::https://raw.githubusercontent.com/vercel-labs/${_pk
 source_x86_64=("${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30')
-sha256sums_x86_64=('ca77b6b75034eeb12e537dd8c0a4f2a3424119253f38b7e6bd79ba0d2fef1264')
-sha256sums_aarch64=('438990a703fbeb19775596c341c3701435e80adbfa1b2f64b82ff17567d5573b')
+sha256sums_x86_64=('f602cc8c33374a99bdb03d9af3ebe1abc36b0216d18c6914cb780960139cf6f3')
+sha256sums_aarch64=('40132c7eb6d9e4393137ba6a6700848c3114966cd75fea45618bbd72e0be898d')
 
 package() {
   # agent-desktop looks for its helper next to its own executable
