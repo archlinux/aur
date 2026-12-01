@@ -1,6 +1,6 @@
 # Maintainer: Martin Kopecký <kopecky@thekrew.app>
 pkgname=spot-bin
-pkgver=0.10.13
+pkgver=0.11.0
 pkgrel=1
 pkgdesc='TOML+CSS dialog runtime for Wayland (layer-shell overlays), prebuilt binary'
 arch=('x86_64')
@@ -15,17 +15,23 @@ _release="$url/releases/download/v$pkgver"
 # The tagged source archive supplies LICENSE, README.md and examples/.
 source=("spot-linux-x64-$pkgver::$_release/spot-linux-x64"
         "spot-mod-host-linux-x64-$pkgver::$_release/spot-mod-host-linux-x64"
+        "spot-approve-linux-x64-$pkgver::$_release/spot-approve-linux-x64"
         "spot-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-noextract=("spot-linux-x64-$pkgver" "spot-mod-host-linux-x64-$pkgver")
-sha256sums=('87d11b32c267672d9f2e60a06d51fabcd25f9c11ef2448f8934cecf143754260'
-            'fb62a5b78e065f1f98220bd5c3f66db2ceb4120d804779d072aa199a0317aa79'
-            '2442742cf8a0179b2279a16a372e6c43a6ca50d752862576e911e82a96ff6875')
+noextract=("spot-linux-x64-$pkgver" "spot-mod-host-linux-x64-$pkgver" "spot-approve-linux-x64-$pkgver")
+sha256sums=('981abf30944fdce4b4ad3fcb472f6b3c02c98da56254299d2666da100aa43ecd'
+            '88a99e3ba804c594af068a309de3281d01ad2ae89369197494c89cffa6e6a56c'
+            '16b060ad76265e8e59afa4a0a7715acbbe2e25692c2d4b15e691f7d02d5d0c38'
+            'db5bb490ed6147a9daa73863ee7bfe5f933c0df08bd383e92536fa926aa49bf8')
 
 package() {
   install -Dm755 "$srcdir/spot-linux-x64-$pkgver" "$pkgdir/usr/bin/spot"
   # Beside spot, where it looks for it; runs mods in their sandbox.
   install -Dm755 "$srcdir/spot-mod-host-linux-x64-$pkgver" "$pkgdir/usr/bin/spot-mod-host"
+  # Runs as root, through your own /etc/spot/escalate: where spot looks for it.
+  install -Dm755 "$srcdir/spot-approve-linux-x64-$pkgver" "$pkgdir/usr/lib/spot/spot-approve"
   cd "$srcdir/spot-$pkgver"
+  # An example only: installing an escalator is your own act.
+  install -Dm755 packaging/escalate.example "$pkgdir/usr/share/spot/escalate.example"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 README.md "$pkgdir/usr/share/doc/spot/README.md"
   # examples/ has a demo/ subdirectory, which `install -t ... examples/*` would refuse
