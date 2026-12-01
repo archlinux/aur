@@ -1,6 +1,6 @@
 pkgbase = r-otubase
 	pkgdesc = Provides structure and functions for the analysis of OTU data
-	pkgver = 1.62.0
+	pkgver = 1.64.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/OTUbase
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = r-otubase
 	depends = r-s4vectors
 	depends = r-shortread
 	depends = r-vegan
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/OTUbase_1.62.0.tar.gz
-	sha256sums = c6d53a46f655ee3cb47817e12a7a21452e9f2f7c848f6ebf252f77a7753a784d
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/OTUbase_1.64.0.tar.gz
+	sha256sums = 15d5d1922c49afb522ea713630697826b2627a6afbd4ec9ac1d15a268fdfaa2d
 
 pkgname = r-otubase
