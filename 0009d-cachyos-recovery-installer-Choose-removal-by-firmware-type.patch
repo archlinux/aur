@@ -1,0 +1,27 @@
+From fe48104a1b458ca2d8994887c9081cca855f46f9 Mon Sep 17 00:00:00 2001
+From: jabla <jabla@users.noreply.github.com>
+Subject: [PATCH] cachyos-recovery-installer: Choose removal by firmware type
+
+The remove step took the EFI branch only when the packaged image
+existed. A package that passes its image in CACHYOS_RECOVERY_IMAGE has
+none, so its removal on a UEFI machine ran the BIOS branch. That
+printed rm errors and left the recovery image, its addon and the boot
+entry behind. Removal now checks the firmware like the install step
+does.
+---
+ package/cachyos-recovery-installer | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/package/cachyos-recovery-installer b/package/cachyos-recovery-installer
+index 115e1dc..4e8babd 100644
+--- a/package/cachyos-recovery-installer
++++ b/package/cachyos-recovery-installer
+@@ -648,7 +648,7 @@ if [[ "${1:-}" == "install" ]]; then
+         install_recovery_bios
+     fi
+ elif [[ "${1:-}" == "remove" ]]; then
+-    if [[ -e "/usr/lib/cachyos-recovery/cachyos-recovery.efi" ]]; then
++    if is_efi; then
+         remove_recovery_efi
+     else
+         remove_recovery_bios

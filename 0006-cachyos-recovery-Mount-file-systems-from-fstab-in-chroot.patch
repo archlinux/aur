@@ -1,0 +1,52 @@
+From b1e7510d8124fa6edd1af29950caead94aac75a3 Mon Sep 17 00:00:00 2001
+From: jabla <jabla@users.noreply.github.com>
+Subject: [PATCH] cachyos-recovery: Mount file systems from fstab in chroot
+
+The chroot started the target system without its fstab mounts, so the
+ESP, /home and separate subvolumes such as /var/log were missing there.
+mkinitcpio failed in the chroot and logs went into the root subvolume.
+The chroot now mounts the fstab entries and unmounts them afterwards.
+---
+ mkosi.extra/usr/local/bin/cachyos-recovery | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/mkosi.extra/usr/local/bin/cachyos-recovery b/mkosi.extra/usr/local/bin/cachyos-recovery
+index f8de62f..2116c9a 100755
+--- a/mkosi.extra/usr/local/bin/cachyos-recovery
++++ b/mkosi.extra/usr/local/bin/cachyos-recovery
+@@ -1167,7 +1167,7 @@ function system_reboot() {
+ }
+ 
+ function system_chroot() {
+-    local error
++    local error target
+ 
+     info "Chrooting into target system..."
+ 
+@@ -1176,12 +1176,26 @@ function system_chroot() {
+         return 1
+     fi
+ 
++    # Mount other file systems of target system, e. g. ESP and /home
++    if ! error="$(mount --all --fstab /sysroot/etc/fstab --target-prefix /sysroot 2>&1)"; then
++        error "Failed to mount file systems from /etc/fstab: %s" "${error}"
++        info "Press enter to continue"
++        read -r _
++    fi
++
+     systemd-nspawn \
+         --timezone=off \
+         --resolv-conf=off \
+         --boot \
+         -D /sysroot || true
+ 
++    while read -r target; do
++        umount "${target}" || error "Failed to unmount ${target}"
++    done < <(findmnt --list --noheadings --output TARGET --submounts /sysroot \
++        | tail -n +2 \
++        | sort -r
++    )
++
+     if ! error="$(mount -o remount,ro /sysroot 2>&1)"; then
+         show_error "Failed to remount /sysroot as read-only" "${error}"
+         return 1

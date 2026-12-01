@@ -1,0 +1,11 @@
+[Trigger]
+Type = Package
+Operation = Install
+Operation = Upgrade
+Target = *
+
+[Action]
+Description = Rebuilding the recovery image if its inputs changed...
+When = PostTransaction
+Exec = /usr/lib/cachyos-recovery/cachyos-recovery-build --hook
+NeedsTargets

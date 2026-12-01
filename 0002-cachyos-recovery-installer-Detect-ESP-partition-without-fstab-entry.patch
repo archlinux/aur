@@ -1,0 +1,32 @@
+From 056811404c464536d13a09d0877b0711326e3ce0 Mon Sep 17 00:00:00 2001
+From: jabla <jabla@users.noreply.github.com>
+Subject: [PATCH] cachyos-recovery-installer: Detect ESP partition without
+ fstab entry
+
+Installers such as archinstall add packages before they write
+/etc/fstab, so the hook printed "No ESP partition was found" and the
+image never reached the ESP. When fstab has no ESP entry, ask bootctl
+for the mounted ESP.
+---
+ package/cachyos-recovery-installer | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/package/cachyos-recovery-installer b/package/cachyos-recovery-installer
+index 73daa95..28e6164 100644
+--- a/package/cachyos-recovery-installer
++++ b/package/cachyos-recovery-installer
+@@ -146,6 +146,11 @@ function find_esp_partition() {
+         --output TARGET || true
+     )
+ 
++    # fstab may not list the ESP yet, e.g. while a new system is installed
++    if [[ -z "${esp:-}" ]]; then
++        esp="$(bootctl --print-esp-path 2>/dev/null || true)"
++    fi
++
+     echo "${esp:-}"
+ }
+ 
+-- 
+2.56.1
+

@@ -1,0 +1,41 @@
+From 55d5004bccdce1a5f8759edcf109ffb7a49a2c61 Mon Sep 17 00:00:00 2001
+From: jabla <jabla@users.noreply.github.com>
+Subject: [PATCH] hooks/overlayfs: Keep ESP read-only in booted snapshot
+
+A booted snapshot mounted the ESP read-write, so a kernel update there
+wrote boot files of the temporary system onto the real ESP. The hook
+now adds ro=vfs to the ESP line of the snapshot's fstab in the overlay.
+A rollback can still mount the ESP writable.
+---
+ mkosi.extra/usr/lib/initcpio/hooks/overlayfs | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/mkosi.extra/usr/lib/initcpio/hooks/overlayfs b/mkosi.extra/usr/lib/initcpio/hooks/overlayfs
+index e3e23c2..2a82166 100755
+--- a/mkosi.extra/usr/lib/initcpio/hooks/overlayfs
++++ b/mkosi.extra/usr/lib/initcpio/hooks/overlayfs
+@@ -80,6 +80,24 @@ mount_overlayfs() {
+         fi
+     fi
+ 
++    # Mount ESP read-only, so that booted snapshot can't change boot files of
++    # the real system. ro=vfs keeps the file system writable for rollback.
++    # nofail is for util-linux before 2.41, which doesn't know ro=vfs.
++    if [[ -s /sysroot/etc/fstab ]] && ! awk '
++        $1 !~ /^#/ && $3 == "vfat" && ($2 == "/boot" || $2 == "/boot/efi" || $2 == "/efi") {
++            $4 = $4 ",ro=vfs,nofail"
++        }
++        { print }
++    ' /sysroot/etc/fstab > "${upper_dir}/upper/etc/fstab"; then
++        rm -f "${upper_dir}/upper/etc/fstab"
++        logger -t "$0" -p err "Failed to make ESP read-only"
++    fi
++
++    # bootctl can't update its random seed on read-only ESP
++    if ! ln -sf /dev/null "${upper_dir}/upper/etc/systemd/system/systemd-boot-random-seed.service"; then
++        logger -t "$0" -p err "Failed to create systemd override symlink"
++    fi
++
+     if ! cp /usr/local/bin/cachyos-recovery-notifier \
+         "${upper_dir}/upper/usr/local/bin/cachyos-recovery-notifier"; then
+         logger -t "$0" -p err "Failed to copy rollback notifier"

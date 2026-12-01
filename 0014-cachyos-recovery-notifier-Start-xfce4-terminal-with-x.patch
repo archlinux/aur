@@ -1,0 +1,26 @@
+From 54821bf7395be5bb5cbf5b1b098409f1a6ac77ae Mon Sep 17 00:00:00 2001
+From: jabla <jabla@users.noreply.github.com>
+Subject: [PATCH] cachyos-recovery-notifier: Start xfce4-terminal with -x
+
+--command takes a single argument, so xfce4-terminal rejected the
+rollback command and the button did nothing on Xfce.
+---
+ mkosi.extra/usr/local/bin/cachyos-recovery-notifier | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/mkosi.extra/usr/local/bin/cachyos-recovery-notifier b/mkosi.extra/usr/local/bin/cachyos-recovery-notifier
+index e43f5c2..2738ddd 100755
+--- a/mkosi.extra/usr/local/bin/cachyos-recovery-notifier
++++ b/mkosi.extra/usr/local/bin/cachyos-recovery-notifier
+@@ -29,7 +29,7 @@ declare -A terminals=(
+     ["10. rio"]="rio -e"
+     ["11. st"]="st"
+     ["12. terminator"]="terminator -x"
+-    ["13. xfce4-terminal"]="xfce4-terminal --disable-server --command"
++    ["13. xfce4-terminal"]="xfce4-terminal --disable-server -x"
+     ["14. xterm"]="xterm -e"
+     ["15. ptyxis"]="ptyxis -e"
+ )
+-- 
+2.56.1
+

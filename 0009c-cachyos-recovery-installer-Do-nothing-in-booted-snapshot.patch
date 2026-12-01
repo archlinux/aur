@@ -1,0 +1,31 @@
+From fcde903787a30b702b149b562514edaf84cfd1c0 Mon Sep 17 00:00:00 2001
+From: jabla <jabla@users.noreply.github.com>
+Subject: [PATCH] cachyos-recovery-installer: Do nothing in booted snapshot
+
+A booted snapshot runs on a temporary overlay, but it shares the ESP and
+the UEFI boot entries with the installed system. Removing the package
+there deleted the recovery image and boot entry of the installed system.
+An upgrade there copied the snapshot's image to the ESP. The installer
+now exits without changes when the root is an overlay.
+---
+ package/cachyos-recovery-installer | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/package/cachyos-recovery-installer b/package/cachyos-recovery-installer
+index 9529db1..115e1dc 100644
+--- a/package/cachyos-recovery-installer
++++ b/package/cachyos-recovery-installer
+@@ -634,6 +634,13 @@ function remove_recovery_bios() {
+     fi
+ }
+ 
++# A booted snapshot runs on a temporary overlay root, but the ESP and the
++# UEFI boot entries belong to the installed system
++if [[ "$(findmnt -no FSTYPE /)" == "overlay" ]]; then
++    echo "Root is overlay (booted snapshot), leaving ESP and boot entries unchanged"
++    exit 0
++fi
++
+ if [[ "${1:-}" == "install" ]]; then
+     if is_efi; then
+         install_recovery_efi

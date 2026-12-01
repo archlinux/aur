@@ -1,0 +1,35 @@
+From b792aa21cdca9c1dc190fb929265741076e6d02b Mon Sep 17 00:00:00 2001
+From: jabla <jabla@users.noreply.github.com>
+Subject: [PATCH] cachyos-recovery-bootstrap: Do not promise an emergency shell
+
+The root account of the image is locked, so a failed start ends in a
+sulogin loop instead of a shell. The message now says how to reboot.
+---
+ mkosi.extra/usr/local/lib/cachyos-recovery-bootstrap | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/mkosi.extra/usr/local/lib/cachyos-recovery-bootstrap b/mkosi.extra/usr/local/lib/cachyos-recovery-bootstrap
+index f9fcbf2..30d2761 100755
+--- a/mkosi.extra/usr/local/lib/cachyos-recovery-bootstrap
++++ b/mkosi.extra/usr/local/lib/cachyos-recovery-bootstrap
+@@ -128,7 +128,7 @@ function bootstrap() {
+ 
+     if ! mkdir -p /sysroot /tmp /dev/pts; then
+         echo "Failed to create temporary directories" >&2
+-        echo "Failed to start Arch Linux recovery menu, you are in emergency shell" >&2
++        echo "Failed to start Arch Linux recovery menu, press Ctrl+Alt+Del to reboot" >&2
+         return 1
+     fi
+ 
+@@ -139,7 +139,7 @@ function bootstrap() {
+     # TODO: Prompt user to select root partition manually
+     if ! mount_sysroot; then
+         echo "Failed to mount sysroot" >&2
+-        echo "Failed to start Arch Linux recovery menu, you are in emergency shell" >&2
++        echo "Failed to start Arch Linux recovery menu, press Ctrl+Alt+Del to reboot" >&2
+         return 1
+     fi
+ 
+-- 
+2.56.1
+

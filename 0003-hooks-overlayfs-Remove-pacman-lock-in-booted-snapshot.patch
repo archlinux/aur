@@ -1,0 +1,28 @@
+From bc9e4ef5726d0d05a3bd6a1547f5533da3398755 Mon Sep 17 00:00:00 2001
+From: jabla <jabla@users.noreply.github.com>
+Subject: [PATCH] hooks/overlayfs: Remove pacman lock in booted snapshot
+
+Snapshots taken by snap-pac contain pacman's db.lck, so pacman failed
+with "could not lock database" in a booted snapshot. The hook now
+removes the lock in the overlay.
+---
+ mkosi.extra/usr/lib/initcpio/hooks/overlayfs | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/mkosi.extra/usr/lib/initcpio/hooks/overlayfs b/mkosi.extra/usr/lib/initcpio/hooks/overlayfs
+index 5ebc613..e3e23c2 100755
+--- a/mkosi.extra/usr/lib/initcpio/hooks/overlayfs
++++ b/mkosi.extra/usr/lib/initcpio/hooks/overlayfs
+@@ -110,6 +110,12 @@ EOF
+         return 1
+     fi
+ 
++    # Snapshots taken during a pacman transaction, e. g. by snap-pac,
++    # contain its lock
++    if ! rm -f /sysroot/var/lib/pacman/db.lck; then
++        logger -t "$0" -p err "Failed to remove pacman database lock"
++    fi
++
+     logger -t "$0" -p info "Overlayfs mounted"
+     return 0
+ }

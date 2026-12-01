@@ -1,0 +1,26 @@
+From 40d997ce38ea8b1d9cc45afc289bd27303375882 Mon Sep 17 00:00:00 2001
+From: jabla <jabla@users.noreply.github.com>
+Subject: [PATCH] cachyos-recovery-installer: Take image path from environment
+
+A package that builds the recovery image on the system itself cannot
+keep it in /usr, which holds only packaged files. Such a package can now
+pass its image in CACHYOS_RECOVERY_IMAGE. Without the variable the
+installer copies the packaged image as before.
+---
+ package/cachyos-recovery-installer | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/package/cachyos-recovery-installer b/package/cachyos-recovery-installer
+index 28e6164..9529db1 100644
+--- a/package/cachyos-recovery-installer
++++ b/package/cachyos-recovery-installer
+@@ -336,7 +336,8 @@ function install_recovery_efi() {
+         return 1
+     fi
+ 
+-    source="/usr/lib/cachyos-recovery/cachyos-recovery.efi"
++    # A package that builds the image on the system passes its path
++    source="${CACHYOS_RECOVERY_IMAGE:-/usr/lib/cachyos-recovery/cachyos-recovery.efi}"
+     target="${esp}/EFI/Linux/cachyos-recovery.efi"
+ 
+     if [[ ! -s "${source}" ]]; then

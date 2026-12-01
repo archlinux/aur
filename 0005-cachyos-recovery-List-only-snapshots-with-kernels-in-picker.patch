@@ -1,0 +1,150 @@
+From 276ce5409a00cca970e0a3fcd84ed9c4723ed477 Mon Sep 17 00:00:00 2001
+From: jabla <jabla@users.noreply.github.com>
+Subject: [PATCH] cachyos-recovery: List only snapshots with kernels in picker
+
+With a second snapper config, such as archinstall's for /home, the
+picker listed snapshots that can't be booted or restored (#11). It now
+lists only snapshots with kernels, the newest first, with their snapper
+number, date and description. The kernel picker also shows the kernel
+version.
+---
+ mkosi.extra/usr/local/bin/cachyos-recovery | 82 ++++++++++++++++------
+ 1 file changed, 62 insertions(+), 20 deletions(-)
+
+diff --git a/mkosi.extra/usr/local/bin/cachyos-recovery b/mkosi.extra/usr/local/bin/cachyos-recovery
+index 36999ae..e7ca5e6 100755
+--- a/mkosi.extra/usr/local/bin/cachyos-recovery
++++ b/mkosi.extra/usr/local/bin/cachyos-recovery
+@@ -344,7 +344,7 @@ function boot_btrfs_snapshot() {
+ }
+ 
+ function get_btrfs_snapshots() {
+-    local snapshots output
++    local snapshots output id date path info num desc type match hex char
+     local root="${1}"
+ 
+     if ! output="$(btrfs subvolume list -r -s "${root}" 2>&1)"; then
+@@ -380,7 +380,44 @@ function get_btrfs_snapshots() {
+         return 1
+     fi
+ 
+-    echo "${snapshots}"
++    output=""
++    # Newest snapshot first
++    while IFS=$'\t' read -r id date path; do
++        # Skip snapshots without kernels, e. g. snapshots of /home
++        if [[ -z "$(compgen -G "${root}/${path}/usr/lib/modules/*/pkgbase")" ]]; then
++            continue
++        fi
++
++        num="" desc="" type=""
++        info="${root}/${path%/snapshot}/info.xml"
++
++        if [[ "${path}" == */snapshot && -e "${info}" ]]; then
++            num="$(grep -m1 -Po "^\s*<num>\K(.*)(?=</num>\$)" "$info" || true)"
++            desc="$(grep -m1 -Po "^\s*<description>\K(.*)(?=</description>\$)" "$info" || true)"
++            type="$(grep -m1 -Po "^\s*<type>\K(.*)(?=</type>\$)" "$info" || true)"
++
++            # Decode XML format to represent Unicode characters
++            while [[ $desc =~ (&#x([[:xdigit:]]+)\;) ]]; do
++                match="${BASH_REMATCH[1]}"
++                hex="${BASH_REMATCH[2]}"
++                printf -v char "\\U$hex"
++                desc="${desc//"$match"/"$char"}"
++            done
++        fi
++
++        # Fields: ID, date, path, list entry, snapper number, description, type
++        printf -v output '%s%s\t%s\t%s\t%-5s %s  %s\t%s\t%s\t%s\n' "${output}" \
++            "${id}" "${date}" "${path}" \
++            "${num:+#${num}}" "${date}" "${desc:-${path}}" \
++            "${num}" "${desc}" "${type}"
++    done < <(sort -t $'\t' -k 1,1nr <<< "${snapshots}")
++
++    if [[ -z "$output" ]]; then
++        echo "No snapshots with kernels were found"
++        return 1
++    fi
++
++    printf '%s' "${output}"
+ }
+ 
+ function select_kernel() {
+@@ -390,7 +427,6 @@ function select_kernel() {
+         "${FZF_COMMON_OPTIONS[@]}"
+         --delimiter='\t'
+         --header="Select kernel from snapshot to boot"
+-        --with-nth=1
+         --read0
+     )
+ 
+@@ -404,43 +440,49 @@ function select_btrfs_snapshot() {
+     local snapshots_or_error
+     local selected
+     local header="${1}"
++    local device root error
++
++    device="$(findmnt -vno SOURCE /sysroot)"
++
++    # List snapshots from the top level, they may be outside of root subvolume
++    if ! root="$(mktemp -d -t btrfs.XXXXXX 2>&1)"; then
++        show_error "Failed to create temporary directory" "${root}"
++        return 1
++    fi
+ 
+-    if ! snapshots_or_error="$(get_btrfs_snapshots /sysroot)"; then
++    if ! error="$(mount -o ro,subvolid=5 "${device}" "${root}" 2>&1)"; then
++        rmdir "${root}"
++        show_error "Failed to mount Btrfs top level subvolume" "${error}"
++        return 1
++    fi
++
++    if ! snapshots_or_error="$(get_btrfs_snapshots "${root}")"; then
++        umount "${root}" && rmdir "${root}"
+         show_error "Failed to get Btrfs snapshots" "${snapshots_or_error}"
+         return 1
+     fi
+ 
++    umount "${root}" && rmdir "${root}"
++
+     local -a opts=(
+         "${FZF_COMMON_OPTIONS[@]}"
+         --delimiter='\t'
+         --exact
+         --header="${header}"
+-        --preview-window='wrap'
++        --preview-window='down,50%,wrap'
++        --with-nth=4
+         --with-shell='/usr/bin/bash -c'
+         --preview="$(cat <<'EOF'
+-subvol_id={1} date={2} path={3}
++subvol_id={1} date={2} path={3} num={5} desc={6} type={7}
+ echo "Btrfs Subvolume ID: ${subvol_id}"
+ echo "Date: ${date}"
+ echo "Path: ${path}"
+ 
+-snapper_info="/sysroot/${path%/snapshot}/info.xml"
+-if [[ ! -e "${snapper_info}" ]]; then
++if [[ -z "${num}" ]]; then
+     exit 0
+ fi
+ 
+ echo -e "\nSnapper metadata:\n"
+-
+-desc="$(grep -m1 -Po "^\s*<description>\K(.*)(?=</description>\$)" "$snapper_info")"
+-type="$(grep -m1 -Po "^\s*<type>\K(.*)(?=</type>\$)" "$snapper_info")"
+-
+-# Decode XML format to represent Unicode characters
+-while [[ $desc =~ (&#x([[:xdigit:]]+)\;) ]]; do
+-    match="${BASH_REMATCH[1]}"
+-    hex="${BASH_REMATCH[2]}"
+-    printf -v char "\\U$hex"
+-    desc="${desc//"$match"/$char}"
+-done
+-
+ echo "Description: ${desc}"
+ echo "Type: ${type}"
+ EOF
+-- 
+2.56.1
+

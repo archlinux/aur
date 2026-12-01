@@ -1,0 +1,114 @@
+From 45d57441ce40c77a3b612514d77167ec40e89076 Mon Sep 17 00:00:00 2001
+From: jabla <jabla@users.noreply.github.com>
+Subject: [PATCH] cachyos-recovery: Show snapshot and log in rollback dialogs
+
+The rollback question named no snapshot. After a rollback from the
+menu, the reboot dialog hid the log. Now the question shows ID and path
+of the snapshot and the dialog shows the log.
+---
+ mkosi.extra/usr/local/bin/cachyos-recovery | 40 ++++++++++++++++------
+ 1 file changed, 30 insertions(+), 10 deletions(-)
+
+diff --git a/mkosi.extra/usr/local/bin/cachyos-recovery b/mkosi.extra/usr/local/bin/cachyos-recovery
+index ff4738c..994a189 100755
+--- a/mkosi.extra/usr/local/bin/cachyos-recovery
++++ b/mkosi.extra/usr/local/bin/cachyos-recovery
+@@ -952,11 +952,14 @@ function copy_boot_files() {
+ }
+ 
+ function rollback_btrfs_snapshot_wrapper() {
+-    local device error
++    local device error log
+     local -i status=0
+     local -a opts=(
+         "${FZF_COMMON_OPTIONS[@]}"
+         --header="Snapshot rollback completed. Do you want reboot?"
++        --preview-label=" Rollback log "
++        --preview-window='down,65%,wrap,follow'
++        --preview='cat -- "$FZF_ROLLBACK_LOG"'
+         --read0
+     )
+ 
+@@ -966,14 +969,23 @@ function rollback_btrfs_snapshot_wrapper() {
+         return 0
+     fi
+ 
+-    rollback_btrfs_snapshot "${snapshot}" "/sysroot" || status=$?
++    if ! log="$(mktemp -t rollback.XXXXXX 2>&1)"; then
++        show_error "Failed to create temporary file" "${log}"
++        return 1
++    fi
++
++    # Keep the log for the dialog below
++    rollback_btrfs_snapshot "${snapshot}" "/sysroot" 2>&1 | tee -i "${log}" \
++        || status="${PIPESTATUS[0]}"
+ 
+     # Rollback was declined
+     if ((status == 2)); then
++        rm -f "${log}"
+         return 0
+     fi
+ 
+     if ((status != 0)); then
++        rm -f "${log}"
+         error "Failed to rollback Btrfs snapshot. Press enter to return in main menu."
+         read -r _
+         return 1
+@@ -988,10 +1000,14 @@ function rollback_btrfs_snapshot_wrapper() {
+             "${error}")")
+     fi
+ 
+-    if ! answer="$(printf '%s\0' "No, go back" "Yes, reboot" | fzf "${opts[@]}")"; then
++    if ! answer="$(printf '%s\0' "No, go back" "Yes, reboot" \
++        | FZF_ROLLBACK_LOG="${log}" fzf "${opts[@]}")"; then
++        rm -f "${log}"
+         return 0
+     fi
+ 
++    rm -f "${log}"
++
+     if [[ "$answer" == "Yes, reboot" ]]; then
+         system_reboot
+     fi
+@@ -1031,7 +1047,8 @@ function rollback_btrfs_snapshot() {
+         oldroot \
+         rollback \
+         boot \
+-        kernels
++        kernels \
++        path
+     local -i completed=0
+     local snapshot="${1:-}"
+     local root="${2:-"/"}"
+@@ -1050,12 +1067,6 @@ function rollback_btrfs_snapshot() {
+         return 1
+     fi
+ 
+-    if ! ask_yes_no "Are you really want to restore this snapshot?"; then
+-        return 2
+-    fi
+-
+-    msg "Starting snapshot rollback..."
+-
+     device="$(findmnt -vno SOURCE "${root}" 2>/dev/null)"
+ 
+     # Find root if we're booted in snapshot
+@@ -1142,6 +1153,15 @@ function rollback_btrfs_snapshot() {
+         return 1
+     fi
+ 
++    path="$(btrfs inspect-internal subvolid-resolve "${snapshot}" "${tmp}/snapshot" 2>/dev/null || true)"
++
++    if ! ask_yes_no "Do you really want to restore snapshot ${snapshot}${path:+ (${path})}?"; then
++        rmdir "${boot}" || true
++        return 2
++    fi
++
++    msg "Starting snapshot rollback..."
++
+     esp="$(find_esp_partition "${tmp}/snapshot")"
+ 
+     # We don't support any other ESP locations expect /boot, /efi and /boot/efi
+-- 
+2.56.1
+

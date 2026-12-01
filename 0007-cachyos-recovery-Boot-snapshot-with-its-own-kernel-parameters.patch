@@ -1,0 +1,114 @@
+From aae77b87a038bbf0cde9b20c09e7a327b7c5c353 Mon Sep 17 00:00:00 2001
+From: jabla <jabla@users.noreply.github.com>
+Subject: [PATCH] cachyos-recovery: Boot snapshot with its own kernel
+ parameters
+
+kexec booted a snapshot with the kernel parameters of the recovery, so
+options such as zswap.enabled=0 were lost. The snapshot's parameters
+are now read as mkinitcpio puts them in UKIs, from /etc/kernel/cmdline
+and /etc/cmdline.d/*.conf. They are used with the root device of the
+recovery. If they have no LUKS parameters, those of the recovery are
+added. LUKS parameters of the snapshot are kept even if they name the
+mapping differently, since root= names the file system by UUID.
+resume= and resume_offset= are dropped and noresume is added, so the
+snapshot never resumes a hibernation image. Without these files only
+noresume is added.
+---
+ mkosi.extra/usr/local/bin/cachyos-recovery | 74 ++++++++++++++++++++--
+ 1 file changed, 68 insertions(+), 6 deletions(-)
+
+diff --git a/mkosi.extra/usr/local/bin/cachyos-recovery b/mkosi.extra/usr/local/bin/cachyos-recovery
+index 0359a7d..9a2b240 100755
+--- a/mkosi.extra/usr/local/bin/cachyos-recovery
++++ b/mkosi.extra/usr/local/bin/cachyos-recovery
+@@ -263,6 +263,73 @@ function generate_temporary_initramfs() {
+     return 0
+ }
+ 
++# Kernel parameters to boot snapshot with: its own ones as mkinitcpio puts them
++# in UKIs, but with root device of recovery
++function get_snapshot_cmdline() {
++    local mountpoint="${1}"
++    local snapshot="${2}"
++    local file param
++    local -a files=() params=() cmdline=()
++    local -i luks=0
++
++    # /etc/kernel/cmdline or /usr/lib/kernel/cmdline, then /etc/cmdline.d
++    for file in "${mountpoint}"/{etc,usr/lib}/kernel/cmdline; do
++        if [[ -e "${file}" && ! -d "${file}" ]]; then
++            files+=("${file}")
++            break
++        fi
++    done
++
++    if [[ -d "${mountpoint}/etc/cmdline.d" ]]; then
++        mapfile -d '' -O "${#files[@]}" files < <(
++            LC_ALL=C.UTF-8 find "${mountpoint}/etc/cmdline.d" -xtype f -name '*.conf' -print0 \
++            | LC_ALL=C.UTF-8 sort -zVu
++        )
++    fi
++
++    # Snapshot has no kernel parameters of its own, use those of recovery
++    if ((${#files[@]} == 0)); then
++        cat /proc/cmdline \
++            | tr ' ' '\n' \
++            | sed -e 's|^rw$|ro|g' \
++            -e "s|^rootflags=.*$|rootflags=subvolid=${snapshot}|g" \
++            | tr '\n' ' '
++        echo noresume
++        return 0
++    fi
++
++    read -r -d '' -a params < <(grep -ha -- '^[^#]' "${files[@]}") || true
++
++    for param in "${params[@]}"; do
++        case "${param}" in
++            root=*|rootflags=*|rw|ro|resume=*|resume_offset=*)
++                continue
++                ;;
++            cryptdevice=*|rd.luks=*|rd.luks.*|luks=*|luks.*)
++                luks=1
++                ;;
++        esac
++        cmdline+=("${param}")
++    done
++
++    # LUKS parameters of recovery unlock its root device if snapshot has none
++    read -r -a params < /proc/cmdline
++
++    for param in "${params[@]}"; do
++        case "${param}" in
++            root=*)
++                cmdline+=("${param}")
++                ;;
++            cryptdevice=*|rd.luks=*|rd.luks.*|luks=*|luks.*)
++                ((luks)) || cmdline+=("${param}")
++                ;;
++        esac
++    done
++
++    cmdline+=("rootflags=subvolid=${snapshot}" ro noresume)
++    echo "${cmdline[*]}"
++}
++
+ function boot_btrfs_snapshot() {
+     local snapshot \
+         kernel \
+@@ -320,12 +387,7 @@ function boot_btrfs_snapshot() {
+         return 1
+     fi
+ 
+-    cmdline="$(cat /proc/cmdline \
+-        | tr ' ' '\n' \
+-        | sed -e 's|^rw$|ro|g' \
+-        -e "s|^rootflags=.*$|rootflags=subvolid=${snapshot}|g" \
+-        | tr '\n' ' '
+-    )"
++    cmdline="$(get_snapshot_cmdline "${mountpoint}" "${snapshot}")"
+ 
+     step "Loading kernel image to boot..."
+     if ! error="$(kexec -l "$vmlinux" \
+-- 
+2.56.1
+

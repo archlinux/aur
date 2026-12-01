@@ -1,0 +1,89 @@
+#!/bin/bash
+# mkinitcpio install hook of the recovery image: the cachyos-recovery menu in
+# a systemd initrd, built from the installed packages instead of mkosi. The
+# upstream image files (mkosi.extra) live in /usr/lib/cachyos-recovery/image
+# and keep their paths inside the image.
+
+build() {
+    local img=/usr/lib/cachyos-recovery/image f p
+    local -a files
+
+    # KernelModules= of upstream's mkosi.conf (mkosi globs: a leading / is
+    # relative to kernel/, a pattern with a / matches anywhere)
+    for f in '/kernel/fs/nls/' '/ata/' '/crypto/' '/tpm/' '/input/keyboard/' '/input/serio/'; do
+        add_all_modules "$f"
+    done
+    map add_module ahci? atkbd? btrfs dm-crypt dm-mod evdev? ext4? f2fs? hid-apple? hid-generic? \
+        i2c-designware-pci? i2c-designware-platform? i2c_hid_acpi? i8042? intel-lpss-acpi? \
+        intel-lpss-pci? mmc_block? nvme? overlay scsi_mod? sd_mod? sdhci-acpi? sdhci-pci? serio? \
+        sr_mod? uas? usb-storage? usbhid? vfat virtio_blk? virtio_console? virtio_pci? virtio_scsi? \
+        vmd? xfs?
+
+    # bash first: fzf runs --preview through $SHELL or sh, scripts need /bin/sh
+    add_binary bash
+    add_symlink /usr/bin/sh bash
+
+    # Every command of the basic tool packages of upstream's image, so the
+    # scripts find whatever they call
+    for p in attr coreutils findutils gawk grep kmod sed util-linux; do
+        mapfile -t files < <(pacman -Qlq "$p" | grep '^/usr/bin/.')
+        for f in "${files[@]}"; do
+            if [[ -f $f && -x $f ]]; then
+                add_binary "$f"
+            fi
+        done
+    done
+    # The rest the bootstrap, the menu and the fzf previews call
+    map add_binary btrfs clear cryptsetup fzf kexec kmscon systemctl systemd-nspawn udevadm
+
+    # kmscon: font engines without the GL modules (as RemoveFiles upstream)
+    for f in /usr/lib/kmscon/mod-{freetype,pango,psf,unifont}.so; do
+        add_binary "$f"
+    done
+    add_full_dir /etc/fonts
+    add_full_dir /usr/share/fontconfig
+    mapfile -t files < <(pacman -Qlq ttf-dejavu | grep '\.ttf$')
+    map add_file "${files[@]}"
+    add_full_dir /usr/share/xkeyboard-config-2
+    add_symlink /usr/share/X11/xkb /usr/share/xkeyboard-config-2
+    add_file /usr/share/terminfo/x/xterm-256color
+    add_file /usr/share/terminfo/l/linux
+    add_full_dir /usr/share/kbd/keymaps
+    printf 'LANG=C.UTF-8\n' | add_file - /etc/locale.conf 644
+
+    # udev settle (cachyos-recovery.service wants it)
+    add_systemd_unit systemd-udev-settle.service
+
+    # D-Bus system bus and systemd-machined: without them systemd-nspawn
+    # (menu "Chroot") fails with "Failed to open system bus"
+    add_binary /usr/lib/systemd/systemd-machined
+    if [[ -x /usr/bin/dbus-broker ]]; then
+        add_binary dbus-broker
+    fi
+    map add_systemd_unit dbus.socket dbus.service systemd-machined.service \
+        systemd-machined.socket machine.slice
+    map add_file /usr/share/dbus-1/system.conf \
+        /usr/share/dbus-1/system.d/org.freedesktop.{systemd1,machine1}.conf \
+        /usr/share/dbus-1/system-services/org.freedesktop.{systemd1,machine1}.service
+    getent passwd dbus >> "$BUILDROOT/etc/passwd"
+    getent group dbus >> "$BUILDROOT/etc/group"
+
+    # Upstream image files at their image paths
+    while IFS= read -r -d '' f; do
+        if [[ -L $f ]]; then
+            add_symlink "${f#"$img"}" "$(readlink "$f")"
+        else
+            add_file "$f" "${f#"$img"}"
+        fi
+    done < <(find "$img" ! -type d -print0)
+    ln -sfn os-release "$BUILDROOT/etc/initrd-release"
+}
+
+help() {
+    cat <<HELPEOF
+The cachyos-recovery menu in a systemd initrd (no switch-root). Only for the
+recovery's own mkinitcpio config, see /usr/lib/cachyos-recovery.
+HELPEOF
+}
+
+# vim: set ft=sh ts=4 sw=4 et:
