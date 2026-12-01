@@ -1,6 +1,6 @@
 pkgbase = airscout-rs
 	pkgdesc = Aircraft tracking and aircraft scatter prediction for amateur radio
-	pkgver = 1.4.5.1.002
+	pkgver = 1.4.5.1.003
 	pkgrel = 1
 	url = https://github.com/HamRadioOnline/AirScout-RS
 	install = arch-install
@@ -38,7 +38,7 @@ pkgbase = airscout-rs
 	conflicts = airscout-rs-git
 	options = !lto
 	backup = etc/airscout-planeserver/planeserver.toml
-	source = airscout-rs-1.4.5.1.002-source.tar.gz::https://github.com/HamRadioOnline/AirScout-RS/releases/download/v1.4.5.1.002/airscout-rs-1.4.5.1.002-source.tar.gz
-	sha256sums = 510eef76cf4f8ac4bda045a64f3d18d8dd5c91074cdaee2bd43f4a41930065e9
+	source = airscout-rs-1.4.5.1.003-source.tar.gz::https://github.com/HamRadioOnline/AirScout-RS/releases/download/v1.4.5.1.003/airscout-rs-1.4.5.1.003-source.tar.gz
+	sha256sums = f606cb67a9f355d4027082eaf9532ef3bd9c7a2aa00d45f083ac84061b5027a4
 
 pkgname = airscout-rs
