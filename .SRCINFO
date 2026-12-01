@@ -1,6 +1,6 @@
 pkgbase = fast-anything-bin
 	pkgdesc = Don't rewrite it in Rust
-	pkgver = 0.9.1
+	pkgver = 0.9.2
 	pkgrel = 1
 	url = https://github.com/EL4CTEO/fast-anything
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = fast-anything-bin
 	provides = fast-anything
 	conflicts = fast-anything
 	options = !debug
-	source_x86_64 = fast-anything-bin-0.9.1-x86_64.tar.gz::https://github.com/EL4CTEO/fast-anything/releases/download/v0.9.1/fast-anything-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = a5a69a2176a7478133c95638e48ab28da3eae6b8b2fd97aa28b0e0a1945f063b
-	source_aarch64 = fast-anything-bin-0.9.1-aarch64.tar.gz::https://github.com/EL4CTEO/fast-anything/releases/download/v0.9.1/fast-anything-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 5607ef7c61e352a986da0f163bc860f07b537c2a6e6c87136b62a88209b4f592
+	source_x86_64 = fast-anything-bin-0.9.2-x86_64.tar.gz::https://github.com/EL4CTEO/fast-anything/releases/download/v0.9.2/fast-anything-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = ecf76a13f717734958d2cf0a4bb4af2be1471c07eaac8cff32f6d4c339b7a82e
+	source_aarch64 = fast-anything-bin-0.9.2-aarch64.tar.gz::https://github.com/EL4CTEO/fast-anything/releases/download/v0.9.2/fast-anything-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 2d3929ebd7a74e097d3d1f306d9ab1967c3fa7c34d2654bdde4d6efc1e2e5cb9
 
 pkgname = fast-anything-bin
