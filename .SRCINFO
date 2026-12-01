@@ -1,6 +1,6 @@
 pkgbase = eglantine-daily-pgo-bin
 	pkgdesc = The Eglantine Nintendo Switch 2 emulator AppImage (PGO build).
-	pkgver = 20261130
+	pkgver = 20261201
 	pkgrel = 1
 	url = https://github.com/Djihads80/Eglantine
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = eglantine-daily-pgo-bin
 	conflicts = eglantine-git
 	options = !strip
 	options = !debug
-	source_x86_64 = eglantine-daily-pgo-bin-20261130.AppImage::https://github.com/Djihads80/Eglantine/releases/download/daily-20261130/eglantine-linux-x86_64-pgo.AppImage
+	source_x86_64 = eglantine-daily-pgo-bin-20261201.AppImage::https://github.com/Djihads80/Eglantine/releases/download/daily-20261201/eglantine-linux-x86_64-pgo.AppImage
 	sha256sums_x86_64 = SKIP
 
 pkgname = eglantine-daily-pgo-bin

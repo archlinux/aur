@@ -2,7 +2,7 @@
 
 _pkgname=eglantine
 pkgname=eglantine-daily-pgo-bin
-pkgver=20261130
+pkgver=20261201
 pkgrel=1
 pkgdesc="The Eglantine Nintendo Switch 2 emulator AppImage (PGO build)."
 arch=('x86_64')
