@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=MutationalPatterns
-_pkgver=3.22.0
+_pkgver=3.23.0
 pkgname=r-${_pkgname,,}
-pkgver=3.22.0
+pkgver=3.23.0
 pkgrel=1
 pkgdesc='Comprehensive genome-wide analysis of mutational processes'
 arch=('any')
@@ -48,7 +48,7 @@ optdepends=(
   r-txdb.hsapiens.ucsc.hg19.knowngene
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('be115a148f3b378f4aaf7ec5b423127ce25c75b7bdd2407ad6d83e14a6195a0a')
+sha256sums=('7dc38dff17e367f2b0ca85cc8bdabc3a6ee73cde32ff2aae0b5c489c10809828')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
