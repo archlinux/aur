@@ -2,7 +2,7 @@
 pkgname=subview-nightly-bin
 provides=('subview')
 conflicts=('subview' 'subview-bin')
-pkgver=0.2.0+nightly+20261114+3+g38d81a3b
+pkgver=0.3.0+nightly+20261201+0+gb5401b90
 pkgrel=1
 pkgdesc="Display a subtitle stream from stdin as a desktop overlay — nightly build"
 arch=('x86_64' 'aarch64')
