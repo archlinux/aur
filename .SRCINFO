@@ -1,13 +1,13 @@
 pkgbase = immortal
 	pkgdesc = A *nix cross-platform (OS agnostic) supervisor
-	pkgver = 0.24.4
+	pkgver = 0.24.7
 	pkgrel = 1
 	url = https://immortal.run
 	arch = x86_64
-	license = BSD
+	license = BSD-3-Clause
 	makedepends = go
 	depends = glibc
-	source = immortal-0.24.4.tar.gz::https://github.com/immortal/immortal/archive/0.24.4.tar.gz
-	sha256sums = a343581dbe58fb0faa1c65b233a067820d8d5ecefc9726da5ad3ef979a2a0b08
+	source = immortal-0.24.7.tar.gz::https://github.com/immortal/immortal/archive/refs/tags/v0.24.7.tar.gz
+	sha256sums = f4e646bda8ed8124271f002ceefea4949fcb8d70e2ec55856641b4be8cf69c51
 
 pkgname = immortal
