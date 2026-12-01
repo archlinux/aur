@@ -6,7 +6,7 @@
 # to the release, sha256sums to its archive, and pkgrel.
 
 pkgname=scuffle
-pkgver=0.3.4
+pkgver=0.3.5
 pkgrel=1
 pkgdesc='Install, update and launch the public World of Warcraft clients without Battle.net'
 arch=(x86_64)
@@ -21,13 +21,13 @@ optdepends=(
 )
 makedepends=(mingw-w64-gcc python-build python-installer python-setuptools python-wheel)
 source=("scuffle-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('b35fc814a8f6396d8c6cc235656d11f453e875c3792c69679c4ac3e36284897d')
+sha256sums=('518724746c18709cdf75e5cad129488390b39f08f57e0f14dd9e8ffe60cdba81')
 
 build() {
   cd "scuffle-$pkgver"
   x86_64-w64-mingw32-gcc -Os -Wall -Wextra -Werror -mwindows -static \
     bridge/auth_bridge.c bridge/device_id.c \
-    -o wow_auth_bridge.exe -lcrypt32 -ladvapi32 -liphlpapi
+    -o wow_auth_bridge.exe -lcrypt32 -ladvapi32 -liphlpapi -lshell32
   python -m build --wheel --no-isolation
 }
 
