@@ -3,8 +3,8 @@
 
 _pkgname=zen-browser-twilight
 pkgname=${_pkgname}-bin
-pkgver=1.26t.20261129
-pkgrel=2
+pkgver=1.26t.20261201
+pkgrel=1
 pkgdesc="Zen Browser (Twilight Build) - Performance oriented Firefox-based web browser"
 arch=('x86_64' 'aarch64')
 url='https://zen-browser.app/'
@@ -43,20 +43,18 @@ source_aarch64=("zen.linux-aarch64-${pkgver}-${pkgrel}.tar.xz::https://github.co
 b2sums=('bc733dba0aad89145425cf6e82a22379c1115b736f0938203e80d7e78f3e0f4c6a4c6abab0ceb36d5eecb009163b77d0b8f2145ffcf6b985a8f142f6fabaec6d'
         'f75e803fa9da53ab9c263cc357f388de87137393fac90e86dfb528029de1434d887c2c25050ea167fbe9959d2eec11f81c85f28010126bd0c46884b59bb6ae41'
         'f83302f32649f214d97f2cadf41d353d7d76fc3b50b6dabc6e25256dc52b7a98aed024a14a88966d0a4f18ee5546ad8f45b4de626aa6ed38c9f8e7a99ef151c3')
-b2sums_x86_64=('ef13a00c90d445d2a604f6780533e56279c081cabc1d0c0527a747ccbd25740429383a7c19097efe4d876c1eb381c3eb99132aff638c148b607f968a39bc5332')
-b2sums_aarch64=('60c6ee234074c1c4fa944b98e5844c17f2c5c9691492328317fba4f40ce5ddfac869805248b12975e7530f40d3d2ae66889c6e66c1545b45d1948dc48ea19730')
+b2sums_x86_64=('d1978dc38a5e70fefc7fc061687d4f1c7eb6dab0ad8fe494b1be9a12ee5ae6aea8e7dd2dd5f417b6e79014ea72e66a7fadac4d8270629392bbddfa94b690c07e')
+b2sums_aarch64=('0a3abe17e4493989b31a19e6544f54c7637c8ffb96863ec997eb2ad44e2512171adb7c15c338b145860e3b328d77bf2854bef99242f5da6fa158bd1b95ced6a0')
 
 package() {
     # Browser files
     install -d "${pkgdir}${_installdir}"
     cp -a "${srcdir}/zen/." "${pkgdir}${_installdir}/"
 
-    # Graphics probes do not need elevated privileges; cp -a preserves upstream modes.
-    local _probe
-    for _probe in "${pkgdir}${_installdir}"/{glxtest,vaapitest}; do
-        if [[ -f "${_probe}" && ! -L "${_probe}" ]]; then
-            chmod u-s,g-s,o-t "${_probe}"
-        fi
+    # SUID sandbox helpers
+    local _suid_bins=(glxtest vaapitest)
+    for _bin in "${_suid_bins[@]}"; do
+        [[ -f "${pkgdir}${_installdir}/${_bin}" ]] && chmod 4755 "${pkgdir}${_installdir}/${_bin}"
     done
 
     # Launcher
