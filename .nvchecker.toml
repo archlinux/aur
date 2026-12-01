@@ -1,0 +1,4 @@
+# The pkgver is a commit count and hash, which nvchecker cannot derive.
+# .github/workflows/ladybird.yml tracks upstream master and publishes this package.
+[ladybird-nightly-git]
+source = "manual"
