@@ -1,6 +1,6 @@
 pkgname=python-threejs_materials
-_build_fragment="tag=v1.0.4"  # the repo has multiple tags on the same commit...
-pkgver=1.0.3
+_build_fragment="tag=v1.2.5"
+pkgver=1.2.5
 pkgrel=1
 pkgdesc="A db to maintain materialx definitions"
 arch=(any)
@@ -25,10 +25,8 @@ python-installer
 python-wheel
 )
 
-
 source=("git+https://github.com/bernhard-42/threejs-materials#${_build_fragment}")
-
-b2sums=('754337b78c1f20d63d6e7f7ff4035ab64163b102a1b817e20d058b478a8e3b20fb47527d72b3a4cca607ab159ed3fa98bdbaa998e98fb4d9442b46686806b440')
+b2sums=('47535b5afdf28af6dabbab0b9d82d92bed2d2dc3aa42cde6ba8b94df586efa4372989068a747a926c0ba1eca7a05363d2a8d423916777143fd21dba246d83f5c')
 
 pkgver() {
   cd threejs-materials
@@ -53,9 +51,7 @@ check() {
   python -m installer dist/*.whl
 
   # disable some tests that fail because of missing display
-  LD_PRELOAD=/usr/lib/libjemalloc.so python -m pytest -v -s tests/ \
-	  --deselect "tests/test_convert.py::TestDisplacement::test_warning_logged" \
-	  --deselect "tests/test_fixes.py::TestAlwaysBakeProcedural::test_bake_called_without_textures"
+  LD_PRELOAD=/usr/lib/libjemalloc.so python -m pytest -v -s tests/
 
   deactivate
 }
