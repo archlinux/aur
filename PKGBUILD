@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=opensave-bin
-pkgver=2.4.1
+pkgver=2.5.0
 pkgrel=1
 pkgdesc="Peer-to-peer game save sync"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/Liquid-
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/opensave-linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/opensave-linux-arm64.tar.gz")
 sha256sums=('fb7fe6dc0a8ff110a5da8e8c06dab2faa4dea4a4d73f40bf85256bfc956066cc')
-sha256sums_x86_64=('061f620863aa8db46f41c0ab89bf899fd29b163cb996b0080f3a067c675226b2')
-sha256sums_aarch64=('06d9a22df02385640da5ceb3436446b76ae9fc02f87bea0a177e7c3c6e1adf5d')
+sha256sums_x86_64=('9d6053c9abdfb094a8b10b403cbd9e9bb8884a8841f25d02f1a83795ed8f30e3')
+sha256sums_aarch64=('a4b7eb40f487833dda031577fc2ce1036f175e019814740eadd0160137fe5238')
 
 package() {
   local _dir
