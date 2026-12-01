@@ -1,0 +1,17 @@
+pkgbase = swarmcli-bin
+	pkgdesc = A terminal UI for Docker Swarm that makes cluster state easier to see, understand, and reason about
+	pkgver = 2.6.0
+	pkgrel = 1
+	url = https://github.com/eldara-tech/swarmcli
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	provides = swarmcli
+	conflicts = swarmcli
+	options = !debug
+	source_x86_64 = swarmcli-bin-2.6.0-x86_64.tar.gz::https://github.com/eldara-tech/swarmcli/releases/download/v2.6.0/swarmcli_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 5dd643a0c6e12a4d5691cbe577fb09d5a01616493a6cf447422140f94ff55bff
+	source_aarch64 = swarmcli-bin-2.6.0-aarch64.tar.gz::https://github.com/eldara-tech/swarmcli/releases/download/v2.6.0/swarmcli_Linux_arm64.tar.gz
+	sha256sums_aarch64 = 990bb48f10fe46b5751d55e9f49a911dec672dc812097a2453fedd61278cce75
+
+pkgname = swarmcli-bin
