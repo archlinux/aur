@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=netcatty
 _pkgname=Netcatty
-pkgver=1.1.97
+pkgver=1.1.98
 _electronversion=45
 _nodeversion=24
 pkgrel=1
@@ -25,12 +25,18 @@ makedepends=(
 	'jq'
 	'imagemagick'
 )
+options=(
+	'!strip'
+	'!lto'
+	'!emptydirs'
+	'!debug'
+)
 source=(
 	"${pkgname}-${pkgver}.tar.gz::${_ghurl}/archive/refs/tags/v${pkgver}.tar.gz"
 	"${pkgname}.js"
 	"${pkgname}.sh"
 )
-sha256sums=('2d86293fb322250f59668abba79129b57ae019e12650c0012f49d97f6a99ce01'
+sha256sums=('3285690325d9850bf0046e5ecda5f037d366e9f39533ccdb47907cb6079418a6'
 			'4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
 			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_project_dir() {
@@ -82,11 +88,16 @@ _set_electron_build_env() {
 	export ELECTRON_BUILDER_OFFLINE=true
 	export SYSTEM_ELECTRON_VERSION="$(electron${_electronversion} -v | sed 's/^v//')"
 }
-_set_npm_build_env() {
+_set_build_cache() {
 	export HOME="${srcdir}/.home"
 	export XDG_CACHE_HOME="${HOME}/.cache"
 	export XDG_CONFIG_HOME="${HOME}/.config"
 	export XDG_DATA_HOME="${HOME}/.local/share"
+	export XDG_STATE_HOME="${HOME}/.local/state"
+	mkdir -p "${HOME}" "${XDG_CACHE_HOME}" "${XDG_CONFIG_HOME}" "${XDG_DATA_HOME}" "${XDG_STATE_HOME}"
+}
+_set_npm_build_env() {
+	_set_build_cache
 	export npm_config_cache="${HOME}/.npm_cache"
 	export COREPACK_NPM_REGISTRY="${COREPACK_NPM_REGISTRY:-${NPM_CONFIG_REGISTRY:-https://registry.npmjs.org}}"
 	export COREPACK_HOME="${HOME}/.corepack"
