@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=methylSig
-_pkgver=1.24.4
+_pkgver=1.26.0
 pkgname=r-${_pkgname,,}
-pkgver=1.24.4
+pkgver=1.26.0
 pkgrel=1
 pkgdesc='MethylSig: Differential Methylation Testing for WGBS and RRBS Data'
 arch=('any')
@@ -29,7 +29,7 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('a8c6cbffbdb56bd1536b663975aa02c4169e598e492863f3bb210b3a8fedd402')
+sha256sums=('1701baa38709a92c3ee824de08f56ad185457a5425268533949c7197a8067346')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
