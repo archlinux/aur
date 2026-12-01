@@ -4,7 +4,7 @@ _appauthor="open-meteo"
 _appname="openmeteo-sdk"
 
 pkgname="python-${_appname}"
-pkgver=1.31.1
+pkgver=1.31.2
 pkgrel=1
 pkgdesc="Open-Meteo Python SDK"
 
@@ -23,7 +23,7 @@ depends=('python' 'python-flatbuffers')
 
 source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
 # source=("${_pypi_package}-${_pypi_version}.tar.gz::${_url_github}/archive/refs/tags/v${_pypi_version}.tar.gz")
-sha256sums=('fab920d9be9f2c7759dda7b51c235c97ceee8bef70adac85107da8d7913ae50a')
+sha256sums=('439c2483f2a922baef3a61b4b25e59cc5eb0fb32675f50c589b3eb8088659c60')
 
 
 build() {
