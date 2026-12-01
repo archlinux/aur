@@ -1,6 +1,6 @@
 pkgbase = r-daglogo
 	pkgdesc = dagLogo: a Bioconductor package for visualizing conserved amino acid sequence pattern in groups based on probability theory
-	pkgver = 1.50.0
+	pkgver = 1.52.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/dagLogo
 	arch = any
@@ -20,7 +20,7 @@ pkgbase = r-daglogo
 	optdepends = r-rmarkdown
 	optdepends = r-testthat
 	optdepends = r-xml
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/dagLogo_1.50.0.tar.gz
-	sha256sums = 4471ba9c76090180862be297f96f2e336675d597666b8ffbcf05d2ed5715dfe1
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/dagLogo_1.52.0.tar.gz
+	sha256sums = 162b4656cd661a3dbd7fcdac8924baa55b1fe5f6e3e866f59da055c7b458616c
 
 pkgname = r-daglogo
