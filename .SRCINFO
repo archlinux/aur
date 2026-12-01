@@ -1,5 +1,5 @@
 pkgbase = miyu-agent
-	pkgdesc = A lightweight, user-friendly and extensible TUI agent harness.
+	pkgdesc = A TUI agent harness that's user-friendly, RAM-efficient, good-looking and extensible.
 	pkgver = 2026.11.0rc6
 	pkgrel = 1
 	url = https://github.com/miyu-agent/miyu
