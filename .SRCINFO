@@ -1,6 +1,6 @@
 pkgbase = certora-cli
 	pkgdesc = Runner for the Certora Prover: formal verification of EVM, Solana and Stellar smart contracts
-	pkgver = 8.20.3
+	pkgver = 8.21.0
 	pkgrel = 1
 	url = https://www.certora.com
 	arch = any
@@ -27,7 +27,7 @@ pkgbase = certora-cli
 	optdepends = certora-gambit-bin: mutant generation for certoraMutate
 	optdepends = solidity: solc compiler for building Solidity contracts
 	optdepends = graphviz: TAC reports
-	source = https://files.pythonhosted.org/packages/source/c/certora_cli/certora_cli-8.20.3.tar.gz
-	sha256sums = b0ecc71580c12ffd9dc9420f6890f18d4eddc10b3219fe6bf9668e8e403bd00e
+	source = https://files.pythonhosted.org/packages/source/c/certora_cli/certora_cli-8.21.0.tar.gz
+	sha256sums = e35e04fda481dc62cc2e8879a589cbfc6fb3eaf27f019ab7aaa4cbb05f9e9ff6
 
 pkgname = certora-cli

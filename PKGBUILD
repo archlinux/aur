@@ -2,7 +2,7 @@
 
 pkgname=certora-cli
 _name=certora_cli
-pkgver=8.20.3
+pkgver=8.21.0
 pkgrel=1
 pkgdesc="Runner for the Certora Prover: formal verification of EVM, Solana and Stellar smart contracts"
 arch=('any')
@@ -28,7 +28,7 @@ optdepends=('certora-prover-bin: run verification locally instead of on Certora'
             'solidity: solc compiler for building Solidity contracts'
             'graphviz: TAC reports')
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/${_name}/${_name}-${pkgver}.tar.gz")
-sha256sums=('b0ecc71580c12ffd9dc9420f6890f18d4eddc10b3219fe6bf9668e8e403bd00e')
+sha256sums=('e35e04fda481dc62cc2e8879a589cbfc6fb3eaf27f019ab7aaa4cbb05f9e9ff6')
 
 latestver() {
     curl -fsSL https://pypi.org/pypi/${pkgname}/json | jq -r '.info.version'
