@@ -1,6 +1,6 @@
 pkgbase = karmada-bin
 	pkgdesc = Open, Multi-Cloud, Multi-Cluster Kubernetes Orchestration
-	pkgver = 1.19.1
+	pkgver = 1.19.2
 	pkgrel = 1
 	url = https://github.com/karmada-io/karmada
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = karmada-bin
 	provides = karmada
 	conflicts = karmada
 	options = !debug
-	source_x86_64 = karmada-bin-1.19.1-x86_64.tgz::https://github.com/karmada-io/karmada/releases/download/v1.19.1/karmadactl-linux-amd64.tgz
-	sha256sums_x86_64 = 718df9bc8be26f071dc0420fe8a26f22bf1259b69470abe87e44b964e9aeea4e
-	source_aarch64 = karmada-bin-1.19.1-aarch64.tgz::https://github.com/karmada-io/karmada/releases/download/v1.19.1/karmadactl-linux-arm64.tgz
-	sha256sums_aarch64 = 698fa16df83d32606defd8a7c5f3a2eb94dc0bdfd5c3a793415b58c0bae62190
+	source_x86_64 = karmada-bin-1.19.2-x86_64.tgz::https://github.com/karmada-io/karmada/releases/download/v1.19.2/karmadactl-linux-amd64.tgz
+	sha256sums_x86_64 = 9b7a030b408177cdb78937c12bc06a3c7a28f83ab67c26664c4714a806161f4a
+	source_aarch64 = karmada-bin-1.19.2-aarch64.tgz::https://github.com/karmada-io/karmada/releases/download/v1.19.2/karmadactl-linux-arm64.tgz
+	sha256sums_aarch64 = 8828f7581c7f335029bcb4a0959c9092c8f71c983510a1aedbcc88a5e6ff370f
 
 pkgname = karmada-bin
