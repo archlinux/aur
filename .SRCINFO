@@ -1,0 +1,16 @@
+pkgbase = hare-lsp-git
+	pkgdesc = Language Server Protocol implementation for Hare
+	pkgver = 0.3.0.r0.g386710e
+	pkgrel = 1
+	url = https://git.sr.ht/~whynothugo/hare-lsp
+	arch = x86_64
+	license = LicenseRef-custom
+	makedepends = git
+	makedepends = hare-json
+	depends = hare-git
+	provides = hare-lsp
+	conflicts = hare-lsp
+	source = hare-lsp::git+https://git.sr.ht/~whynothugo/hare-lsp
+	sha256sums = SKIP
+
+pkgname = hare-lsp-git
