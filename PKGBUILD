@@ -1,6 +1,6 @@
 # Maintainer: John-Michael Mulesa <jmulesa@gmail.com>
 pkgname=transom-bin
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Sharp remote desktops over RDP (GTK 4, HiDPI-correct) (Pre-compiled Binary)"
 arch=('x86_64')
@@ -30,7 +30,7 @@ provides=("transom=${pkgver}")
 conflicts=('transom')
 # Use the official Arch pre-compiled package as the source
 source=("${pkgname}-${pkgver}.pkg.tar.zst::${url}/releases/download/v${pkgver}/transom-${CARCH}.pkg.tar.zst")
-sha256sums=('f63b62f6ed60b59d3043aaa291897ebe9b73cf81e0045ed5b92c8ace135b92a9')
+sha256sums=('da7b630fdb4807705e077fbfb2a92686ed3ef1cf4aaaad94ecaabee9e8823620')
 
 package() {
   # The source is a .pkg.tar.zst which makepkg extracts to $srcdir.
