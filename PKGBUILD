@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=nullranges
-_pkgver=1.14.0
+_pkgver=1.20.0
 pkgname=r-${_pkgname,,}
-pkgver=1.14.0
+pkgver=1.20.0
 pkgrel=1
 pkgdesc='Generation of null ranges via bootstrapping or covariate matching'
 arch=('any')
@@ -49,7 +49,7 @@ optdepends=(
   r-tidysummarizedexperiment
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('0dddf1e7e40ef30d2504798be17541a2b7124c3b448ed8cbb9dbd54a32baa890')
+sha256sums=('798adce0fa4c7023c14c30e04059eb9ad7e85ad7fdc4792efd4563f5ee8db31c')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
