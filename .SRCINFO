@@ -1,0 +1,18 @@
+pkgbase = nitid-vfx-runtime
+	pkgdesc = NVIDIA VFX runtime for Nitid's AI upscaling and frame generation (downloaded from NVIDIA)
+	pkgver = 0.2.0.0
+	pkgrel = 1
+	url = https://pypi.nvidia.com/nvidia-vfx/
+	arch = x86_64
+	license = LicenseRef-NVIDIA-Software-License-Agreement
+	depends = nvidia-utils
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	noextract = nvidia_vfx-0.2.0.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+	options = !strip
+	options = !debug
+	source = https://pypi.nvidia.com/nvidia-vfx/nvidia_vfx-0.2.0.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+	sha256sums = 0252866a7b798a6f92c8543443d88f716e8c5bbc6a7ddd77a2754728dada9fa8
+
+pkgname = nitid-vfx-runtime
