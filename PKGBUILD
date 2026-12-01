@@ -42,8 +42,6 @@ checkdepends=('python-aiohttp'
               'python-opentelemetry-api'
               'python-pillow')
 optdepends=('python-pylance: pylance'
-            'python-pandas: pandas DataFrame input and output'
-            'python-polars: Polars DataFrame input and output'
 
             'python-opentelemetry-api: otel'
 
@@ -111,9 +109,4 @@ check() {
 package() {
   cd "$_name-$pkgver/python"
   python -m installer --destdir="$pkgdir" dist/*.whl
-  local site
-  site=$(python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
-  rm -- "$pkgdir$site/lancedb/conftest.py"
-  # Keep the installed wheel manifest aligned with the packaged files.
-  sed -i '/^lancedb\/conftest\.py,/d' "$pkgdir$site/lancedb-$pkgver.dist-info/RECORD"
 }
