@@ -2,7 +2,7 @@
 pkgname=ghost-downloader-bin
 _pkgname=Ghost-Downloader
 _debname=com.xychr.ghostdownloader
-pkgver=4.6.2
+pkgver=4.6.3
 pkgrel=1
 pkgdesc="A multi-threading async downloader with QThread based on PyQt/PySide.多线程下载器,协程下载器"
 arch=(
@@ -15,11 +15,6 @@ license=('GPL-3.0-only')
 provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}")
 depends=(
-	'xcb-util-cursor'
-	'xcb-util-renderutil'
-	'xcb-util-keysyms'
-	'xcb-util-wm'
-	'xcb-util-image'
 	'gtk3'
 	'qt6-base'
 	'qt6-declarative'
@@ -42,15 +37,16 @@ source=("${pkgname%-bin}.sh")
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.tar.xz::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-Linux-arm64.tar.xz")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.tar.xz::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-Linux-x86_64.tar.xz")
 sha256sums=('1ea8181f36e7a4b37f6fbe8c2c9bda7bd92fcc4e7934cedca97eed1826751b67')
-sha256sums_aarch64=('c654652a137fe4fd18b0bab59eda6bea8819e1d3ea591d513273fd328834dc5f')
-sha256sums_x86_64=('6e81f7386748f7dea185bdb1f6bd6662c4eb92fe853e503719e68dc25b43ac22')
+sha256sums_aarch64=('5273bbc8780e3d9ec53888df99ed25371494addcaf0f901c91530ae14b698067')
+sha256sums_x86_64=('9c2d1711e397a177e1edf320aaa1871ad2fe295864b5d95950127d944798e7d0')
 _generate_icons() {
-	local _sizes=(16 24 32 48 64 96 128 256 512 1024) _src="${srcdir}/usr/lib/${pkgname%-bin}/logo.png" _s
+	local _src="${srcdir}/usr/lib/${pkgname%-bin}/logo.png" _s _max _last=0 _sizes=()
+	_max=$(magick identify -format '%[fx:min(w,h)]' "${_src}") || return 1
+	for (( _s=16; _s<=_max; _s*=2 )); do
+		_sizes+=("$_s"); _last=$_s; (( _s<=64 && _s*3/2<=_max )) && { _sizes+=("$((_s*3/2))"); _last=$((_s*3/2)); }
+	done
 	for _s in "${_sizes[@]}"; do
-		install -d "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps"
-		magick "${_src}" -background none -filter Lanczos -resize "${_s}x${_s}" \
-			-strip -define png:compression-level=9 \
-			"${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/${pkgname%-bin}.png"
+		install -d "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps"; magick "${_src}" -background none -filter Lanczos -resize "${_s}x${_s}^" -gravity center -extent "${_s}x${_s}" -strip -define png:compression-level=9 "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/${pkgname%-bin}.png"
 	done
 }
 prepare() {
