@@ -1,6 +1,6 @@
 pkgbase = r-txdb.hsapiens.ucsc.hg38.knowngene
 	pkgdesc = Annotation package for TxDb object(s)
-	pkgver = 3.22.0
+	pkgver = 3.24.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/TxDb.Hsapiens.UCSC.hg38.knownGene
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = r-txdb.hsapiens.ucsc.hg38.knowngene
 	depends = r
 	depends = r-annotationdbi
 	depends = r-genomicfeatures
-	source = https://bioconductor.org/packages/release/data/annotation/src/contrib/TxDb.Hsapiens.UCSC.hg38.knownGene_3.22.0.tar.gz
-	sha256sums = feb61126a6d874949423703c90e92e6073d22fecf2db18c44aa9859a43d53f4e
+	source = https://bioconductor.org/packages/release/data/annotation/src/contrib/TxDb.Hsapiens.UCSC.hg38.knownGene_3.24.0.tar.gz
+	sha256sums = 94356189a8fadee76ad0e8d834fd67c4cd816e08b5b5aa3209fbe7d5e6ae8f63
 
 pkgname = r-txdb.hsapiens.ucsc.hg38.knowngene

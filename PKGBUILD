@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=TxDb.Hsapiens.UCSC.hg38.knownGene
-_pkgver=3.22.0
+_pkgver=3.24.0
 pkgname=r-${_pkgname,,}
-pkgver=3.22.0
+pkgver=3.24.0
 pkgrel=1
 pkgdesc='Annotation package for TxDb object(s)'
 arch=('any')
@@ -15,7 +15,7 @@ depends=(
   r-genomicfeatures
 )
 source=("https://bioconductor.org/packages/release/data/annotation/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('feb61126a6d874949423703c90e92e6073d22fecf2db18c44aa9859a43d53f4e')
+sha256sums=('94356189a8fadee76ad0e8d834fd67c4cd816e08b5b5aa3209fbe7d5e6ae8f63')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
