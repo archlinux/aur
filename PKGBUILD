@@ -1,7 +1,7 @@
 # Maintainer: Kozika <kozikakkozika+aur at gmail dot com>
 
 pkgname=luma-bin
-pkgver=4.0.0
+pkgver=5.0.0
 pkgrel=1
 pkgdesc='Official Frida GUI for interactive dynamic instrumentation (prebuilt binary)'
 arch=('x86_64')
@@ -13,8 +13,8 @@ depends=(
   'curl'
   'fontconfig'
   'freetype2'
-  'gcc-libs'
   'gdk-pixbuf2'
+  'glib-networking'
   'glib2'
   'glibc'
   'graphene'
@@ -22,20 +22,26 @@ depends=(
   'gtk4'
   'gtksourceview5'
   'harfbuzz'
+  'hicolor-icon-theme'
   'json-glib'
   'libadwaita'
-  'libelf'
+  'libbpf'
   'libepoxy'
   'libffi'
+  'libgcc'
   'libgee'
   'libnghttp2'
+  'libngtcp2'
   'libnice'
   'librsvg'
   'libsoup3'
-  'libunwind'
+  'libstdc++'
+  'libusb'
   'libx11'
+  'libxml2-legacy'
   'libzip'
-  'openssl-3'
+  'lz4'
+  'openssl'
   'pango'
   'qemu-img'
   'qemu-system-aarch64'
@@ -55,10 +61,11 @@ optdepends=(
 provides=('luma')
 conflicts=('luma')
 options=('!strip')
-source=("${pkgname}-${pkgver}.deb::https://github.com/frida/luma/releases/download/${pkgver}/luma-${pkgver}-ubuntu-26.04-x86_64.deb")
-sha256sums=('3c4d58198547d0110366c566a1b03cb19dd16bab726d58d72b1e17ceebc9d6ff')
+install=luma.install
+source=("${pkgname}-${pkgver}.pkg.tar.zst::https://github.com/frida/luma/releases/download/${pkgver}/luma-${pkgver}-arch-x86_64.pkg.tar.zst")
+noextract=("${pkgname}-${pkgver}.pkg.tar.zst")
+sha256sums=('381ca16b55ba6ce9dc9e5882e7b70c8e25ba0c50ce31255a3c1f43ae9998654e')
 
 package() {
-  bsdtar -xf "${srcdir}/${pkgname}-${pkgver}.deb" -C "${srcdir}" data.tar.zst
-  bsdtar -xf "${srcdir}/data.tar.zst" -C "${pkgdir}"
+  bsdtar -xf "${srcdir}/${pkgname}-${pkgver}.pkg.tar.zst" -C "${pkgdir}" usr
 }
