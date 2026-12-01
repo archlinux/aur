@@ -1,0 +1,19 @@
+diff --unified --recursive src/lib/systemd/system/intune-daemon.service new/lib/systemd/system/intune-daemon.service
+--- src/lib/systemd/system/intune-daemon.service	2026-03-19 01:00:00.000000000 +0100
++++ new/lib/systemd/system/intune-daemon.service	2026-12-01 11:46:46.166908738 +0100
+@@ -7,6 +7,7 @@
+ ExecReload=/bin/kill -HUP $MAINPID
+ StateDirectory=intune
+ StateDirectoryMode=0700
++BindReadOnlyPaths=/opt/microsoft/intune/share/os-release:/usr/lib/os-release
+ 
+ [Install]
+ Also=intune-daemon.socket
+diff --unified --recursive src/lib/systemd/user/intune-agent.service new/lib/systemd/user/intune-agent.service
+--- src/lib/systemd/user/intune-agent.service	2026-03-19 01:00:00.000000000 +0100
++++ new/lib/systemd/user/intune-agent.service	2026-12-01 11:46:56.412371834 +0100
+@@ -6,3 +6,4 @@
+ ExecStart=/opt/microsoft/intune/bin/intune-agent
+ StateDirectory=intune
+ Slice=background.slice
++BindReadOnlyPaths=/opt/microsoft/intune/share/os-release:/usr/lib/os-release
