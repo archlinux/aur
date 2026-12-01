@@ -2,7 +2,7 @@
 
 pkgname=python-ultimate-sitemap-parser
 _pkgname=ultimate-sitemap-parser
-pkgver=1.8.1
+pkgver=1.8.2
 pkgrel=1
 pkgdesc="A performant library for parsing and crawling sitemaps"
 arch=('any')
@@ -11,7 +11,7 @@ license=('GPL-3.0-or-later')
 depends=('python' 'python-dateutil' 'python-requests')
 makedepends=('python-build' 'python-installer')
 source=("$_pkgname-$pkgver.tar.gz::https://github.com/GateNLP/ultimate-sitemap-parser/archive/$pkgver.tar.gz")
-sha256sums=('e5ccd025dd1cdda29bdde5364fa30c0e7785b3f6a37a0c8897fc15d92c1957b4')
+sha256sums=('e0d17c82045ee52f03850e2c410ceb16399ba1de317dfe6fc1096db05c62bf21')
 
 build() {
   cd "$_pkgname-$pkgver"
