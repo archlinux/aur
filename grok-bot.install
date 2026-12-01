@@ -1,0 +1,26 @@
+# AppArmor handling for the shipped userns profile (/etc/apparmor.d/grok-bot,
+# installed and owned by the package). Mirrors the upstream RPM scriptlets.
+# Desktop/mime/icon caches are covered by pacman hooks.
+
+_load_profile() {
+  if command -v apparmor_parser >/dev/null 2>&1 \
+     && apparmor_status --enabled >/dev/null 2>&1; then
+    apparmor_parser --replace --write-cache --skip-read-cache \
+      /etc/apparmor.d/grok-bot 2>/dev/null || true
+  fi
+}
+
+post_install() {
+  _load_profile
+}
+
+post_upgrade() {
+  _load_profile
+}
+
+pre_remove() {
+  if command -v apparmor_parser >/dev/null 2>&1 \
+     && apparmor_status --enabled >/dev/null 2>&1; then
+    apparmor_parser --remove /etc/apparmor.d/grok-bot 2>/dev/null || true
+  fi
+}
