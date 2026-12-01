@@ -17,6 +17,7 @@ depends=('python'
          # pygame-ce provides the pygame API without a versioned capability.
          # Keep the upstream minimum on concrete providers below.
          'python-pygame'
+         'python-pillow>=8.0.1'
          # The public pygame-ce split recipe builds SDL3 without declaring
          # SDL3_mixer. Supply its build headers and retained runtime library.
          'sdl3_mixer')
@@ -29,7 +30,6 @@ checkdepends=('python-pytest')
 optdepends=('python-pybox2d>=2.3.5: required for the SISL environments'
             'python-scipy>=1.4.1: required for the SISL environments'
             'python-pymunk>=6.2.0: required for the SISL and butterfly environments'
-            'python-pillow>=8.0.1: required for some environments'
             'python-chess>=1.9.4: required for the chess environment'
             'python-rlcard>=1.0.5: required for the card game (classic) environments'
             'python-shimmy>=1.2.0: required for the OpenSpiel classic environments'
@@ -38,7 +38,7 @@ _archive="PettingZoo-$pkgver"
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Farama-Foundation/PettingZoo/archive/refs/tags/$pkgver.tar.gz"
         'tictactoe-sdl3-indexed-images.patch')
 sha256sums=('ad6245842385017c7fc6858481214a7b2291dc6ddc2a1224855262b6d05a579f'
-            'a81232134a3f3986638670258f1769b08a0d3285cc460dca2adbf147f543eb51')
+            'a002df8e48d636b39f0351e6878a7183eb891085b67ee9a7a2c16e4e92df4aa3')
 
 prepare() {
     cd "$srcdir/$_archive"

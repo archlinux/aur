@@ -1,15 +1,18 @@
 --- a/pettingzoo/classic/tictactoe/tictactoe.py
 +++ b/pettingzoo/classic/tictactoe/tictactoe.py
-@@ -89,6 +89,12 @@
+@@ -89,6 +89,15 @@
  
      cwd = os_path.dirname(__file__)
      image = pygame.image.load(cwd + "/" + path)
-+    # SDL3 cannot scale indexed surfaces. Expand the palette without relying
-+    # on a display mode, since rgb_array rendering also works headlessly.
-+    if image.get_bitsize() == 8 or not 1 <= image.get_bytesize() <= 4:
-+        expanded = pygame.Surface(image.get_size(), pygame.SRCALPHA, 32)
-+        expanded.blit(image, (0, 0))
-+        return expanded
++    if not 1 <= image.get_bytesize() <= 4:
++        # SDL3 cannot scale or blit sub-byte PNG surfaces. Decode to RGBA
++        # without using a display or the SDL surface conversion.
++        from PIL import Image
++
++        with Image.open(os_path.join(cwd, path)) as png:
++            rgba = png.convert("RGBA")
++            image = pygame.image.fromstring(rgba.tobytes(), rgba.size, "RGBA")
++
      return image
  
  
