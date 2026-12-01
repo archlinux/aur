@@ -1,0 +1,56 @@
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1313,9 +1313,9 @@
+ 
+ [[package]]
+ name = "cc"
+-version = "1.4.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a3eb0f42d6c360dc3f8a821f6bf2fdea7f72bfd36b3076eb0e6d1e9e0752fff4"
++version = "1.12.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66"
+ dependencies = [
+  "find-msvc-tools",
+  "jobserver",
+@@ -3834,9 +3834,9 @@
+ 
+ [[package]]
+ name = "find-msvc-tools"
+-version = "0.1.12"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3e0f1c7c3a72c66fd80abe965175f7523475c0489a87d3ff9d6e8c87d87a9d2d"
++version = "0.1.16"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3e44f110d1777dc6559a51e7d45083945ded4f1bf3305494350f693b6d20b9c8"
+ 
+ [[package]]
+ name = "fixedbitset"
+--- a/lib/bindings/python/Cargo.lock
++++ b/lib/bindings/python/Cargo.lock
+@@ -1232,9 +1232,9 @@
+ 
+ [[package]]
+ name = "cc"
+-version = "1.4.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a3eb0f42d6c360dc3f8a821f6bf2fdea7f72bfd36b3076eb0e6d1e9e0752fff4"
++version = "1.12.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66"
+ dependencies = [
+  "find-msvc-tools",
+  "jobserver",
+@@ -3175,9 +3175,9 @@
+ 
+ [[package]]
+ name = "find-msvc-tools"
+-version = "0.1.12"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3e0f1c7c3a72c66fd80abe965175f7523475c0489a87d3ff9d6e8c87d87a9d2d"
++version = "0.1.16"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3e44f110d1777dc6559a51e7d45083945ded4f1bf3305494350f693b6d20b9c8"
+ 
+ [[package]]
+ name = "fixedbitset"
