@@ -1,6 +1,6 @@
 pkgbase = r-qpgraph
 	pkgdesc = Estimation of genetic and molecular regulatory networks from high-throughput genomics data
-	pkgver = 2.46.0
+	pkgver = 2.48.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/qpgraph
 	arch = x86_64
@@ -28,7 +28,7 @@ pkgbase = r-qpgraph
 	optdepends = r-rlecuyer
 	optdepends = r-runit
 	optdepends = r-snow
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/qpgraph_2.46.0.tar.gz
-	sha256sums = 019692900c18ab54396a082ec97054e6b768e70caed99a3fa4d37c6761e4a65d
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/qpgraph_2.48.0.tar.gz
+	sha256sums = d7ec1e0e379aae9b9f55bce86f7e890ff1bc5ac3df58b4462a9b68995fd16f0a
 
 pkgname = r-qpgraph
