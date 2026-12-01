@@ -1,6 +1,6 @@
 pkgbase = r-superlearner
 	pkgdesc = Super Learner Prediction
-	pkgver = 2.0.42
+	pkgver = 2.0.43
 	pkgrel = 1
 	url = https://cran.r-project.org/package=SuperLearner
 	arch = any
@@ -49,7 +49,7 @@ pkgbase = r-superlearner
 	optdepends = r-sva
 	optdepends = r-testthat
 	optdepends = r-xgboost
-	source = https://cran.r-project.org/src/contrib/SuperLearner_2.0-42.tar.gz
-	sha256sums = e984a0e0f72d5d3ea4217293f8e278a9bcab06f412be728603689b09073fab3a
+	source = https://cran.r-project.org/src/contrib/SuperLearner_2.0-43.tar.gz
+	sha256sums = 81eb0ea5d3ff66da1e60e8a9bfe28c93fd36bcfc0f2e2ab762635443a84a9914
 
 pkgname = r-superlearner
