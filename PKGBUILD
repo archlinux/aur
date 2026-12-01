@@ -1,6 +1,6 @@
 # Maintainer: Geequlim <geequlim at gmail dot com>
 pkgname=thirtyfile-bin
-pkgver=1.4.0
+pkgver=1.5.0
 pkgrel=1
 pkgdesc='Self-hosted file manager with a Windows File Explorer-style web interface'
 arch=('x86_64' 'aarch64')
@@ -18,11 +18,11 @@ source=(
   'thirtyfile.conf'
   'thirtyfile.sysusers'
 )
-sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4' 'c52f473870a3de1cd69bd0c1bfdaa9f7ab9311b0dad67faafce0d503b10c7558' '0bb4a0d1b7ddfa1e1cfc63dac968f98b3d44d5595d23f4204be93391c1216e88' '405fd58517be07ff8fd74c26d5c8507280af9b787e526d90d9281556b5059d91' '0e71c018bb6e44e3ae4bd423222b7af0d2e246192221ddc7d5bfad3f71628e5f')
+sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4' 'ad9e96be34a202b608bbddc132827345c7f7b4129524a5388750187df2c06e1c' '0bb4a0d1b7ddfa1e1cfc63dac968f98b3d44d5595d23f4204be93391c1216e88' '405fd58517be07ff8fd74c26d5c8507280af9b787e526d90d9281556b5059d91' '0e71c018bb6e44e3ae4bd423222b7af0d2e246192221ddc7d5bfad3f71628e5f')
 source_x86_64=("https://github.com/ThirtyFile/ThirtyFile/releases/download/v${pkgver}/thirtyfile-${pkgver}-linux-amd64")
-sha256sums_x86_64=('8e2b7bb47ef51e3f61988e95af4699f2cb89ab7d52ee65984ab87595a7647c34')
+sha256sums_x86_64=('251e4080ebd210693a45cf576e73882815f589944dd4f294339b4ea30746881f')
 source_aarch64=("https://github.com/ThirtyFile/ThirtyFile/releases/download/v${pkgver}/thirtyfile-${pkgver}-linux-arm64")
-sha256sums_aarch64=('9a09ceb9ad9d6e317a07725b9f7fef89108e2cfe7946446d7997bbb650509f80')
+sha256sums_aarch64=('16d2271cd3f2861d1c74241aa63794ea59e2bf0e918ddee945a341552c6176a6')
 noextract=("thirtyfile-${pkgver}-linux-amd64" "thirtyfile-${pkgver}-linux-arm64")
 
 package() {
