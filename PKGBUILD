@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=rtracklayer
-_pkgver=1.72.0
+_pkgver=1.73.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -43,8 +43,8 @@ optdepends=(
   r-txdb.hsapiens.ucsc.hg19.knowngene
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('f5ec8a266f6b044f791b5783734b74af')
-b2sums=('ba03e31aa5afe8237e06ef3c28ecc67b02447b06a065f64aa83021795610954e6bbd46080d86fe74bcf973791f9673aab580e94d51eb196e58aacb2cd87304f9')
+md5sums=('4432582abee4d30dc4479e243537820b')
+b2sums=('9158551e3a6e3986017b6294f871f4d50479202de781100bcf9f77ea46d96dff0712179a6b55523891af38916845585bbeef08614ee7b8234eaa702ac5587a58')
 
 build() {
   mkdir build

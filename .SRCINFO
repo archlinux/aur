@@ -1,6 +1,6 @@
 pkgbase = r-rtracklayer
 	pkgdesc = R interface to genome annotation files and the UCSC genome browser
-	pkgver = 1.72.0
+	pkgver = 1.73.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/rtracklayer
 	arch = x86_64
@@ -34,8 +34,8 @@ pkgbase = r-rtracklayer
 	optdepends = r-org.hs.eg.db
 	optdepends = r-runit
 	optdepends = r-txdb.hsapiens.ucsc.hg19.knowngene
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/rtracklayer_1.72.0.tar.gz
-	md5sums = f5ec8a266f6b044f791b5783734b74af
-	b2sums = ba03e31aa5afe8237e06ef3c28ecc67b02447b06a065f64aa83021795610954e6bbd46080d86fe74bcf973791f9673aab580e94d51eb196e58aacb2cd87304f9
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/rtracklayer_1.73.0.tar.gz
+	md5sums = 4432582abee4d30dc4479e243537820b
+	b2sums = 9158551e3a6e3986017b6294f871f4d50479202de781100bcf9f77ea46d96dff0712179a6b55523891af38916845585bbeef08614ee7b8234eaa702ac5587a58
 
 pkgname = r-rtracklayer
