@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=ggkegg
-_pkgver=1.10.0
+_pkgver=1.12.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -38,8 +38,8 @@ optdepends=(
   r-annotationdbi
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('a6ed0fcd05bbfa97720a6b8ac55cc184')
-b2sums=('b4118e2cc0a6c0872f08810e9812d5d91b7584c07b0b7f71f970efa8c11b4614e8f425031757f07782343f1ddf1d1c481919dab2309d8c6a65127a969860b000')
+md5sums=('9e1dde2937b3b56bb18689f8ffefe107')
+b2sums=('29855e1e412c7cd3daf77168bf38c3938ad03f6a8e9b1cb43ee6d333c517393ddc2b8871b024624a61b9baa5ff30040f5d99a866bc52794284cba03595935636')
 
 build() {
   mkdir build
