@@ -1,6 +1,6 @@
 pkgbase = r-mosaics
 	pkgdesc = MOSAiCS (MOdel-based one and two Sample Analysis and Inference for ChIP-Seq)
-	pkgver = 2.50.0
+	pkgver = 2.52.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/mosaics
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = r-mosaics
 	depends = perl
 	optdepends = r-mosaicsexample
 	optdepends = r-parallel
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/mosaics_2.50.0.tar.gz
-	sha256sums = 3c750bfc4c3ed0f1d159e5330cc38681bb272330693223273083870d77cd8a25
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/mosaics_2.52.0.tar.gz
+	sha256sums = 22e39bc74de47a2acd2450e0bff086c3fdfcd813b0a70d80fe22b1361e48835f
 
 pkgname = r-mosaics
