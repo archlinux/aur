@@ -1,0 +1,16 @@
+pkgbase = tackler
+	pkgdesc = Plain text accounting engine with native Git support
+	pkgver = 26.10.1
+	pkgrel = 1
+	url = https://github.com/tackler-ng/tackler
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	options = !lto
+	source = tackler-26.10.1.tar.gz::https://github.com/tackler-ng/tackler/archive/refs/tags/v26.10.1.tar.gz
+	sha256sums = 0f37579adede3976789b4d0d15ed6476697469e6131e1ea961a0371a161fd92e
+
+pkgname = tackler
