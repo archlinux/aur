@@ -1,21 +1,21 @@
 pkgbase = wj-markdown-editor-bin
 	pkgdesc = An open-source desktop markup editor that supports webdav.一款支持webdav的开源桌面端markdown编辑器
-	pkgver = 3.1.1
+	pkgver = 3.1.2
 	pkgrel = 1
 	url = https://github.com/nlbwqmz/wj-markdown-editor
 	arch = x86_64
 	license = MIT
 	depends = electron43
-	provides = wj-markdown-editor=3.1.1
+	provides = wj-markdown-editor=3.1.2
 	conflicts = wj-markdown-editor
 	conflicts = wj-markdown-editor-git
-	source = wj-markdown-editor-3.1.1.rpm::https://github.com/nlbwqmz/wj-markdown-editor/releases/download/3.1.1/wj-markdown-editor-linux-x86_64-3.1.1.rpm
-	source = LICENSE-3.1.1::https://raw.githubusercontent.com/nlbwqmz/wj-markdown-editor/3.1.1/LICENSE
+	source = wj-markdown-editor-3.1.2.deb::https://github.com/nlbwqmz/wj-markdown-editor/releases/download/3.1.2/wj-markdown-editor-linux-amd64-3.1.2.deb
+	source = LICENSE-3.1.2::https://raw.githubusercontent.com/nlbwqmz/wj-markdown-editor/3.1.2/LICENSE
 	source = wj-markdown-editor.js
 	source = wj-markdown-editor.sh
-	sha256sums = 67f1a38baaca84de2ec8944466dacfa281e440fb25260c407a6cc126302f8914
+	sha256sums = b56df5cda715fc37cbd874621e54d3d4460f6b275d91c9987e777f6ce13eabcd
 	sha256sums = 4db85f2bcfa2b60623a893393a61158a562fd907cf1244a06f41fd11eb6f8605
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = ace275e253744ca62d2572776df26b947f3c89616239985003126db635fc300e
+	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = wj-markdown-editor-bin
