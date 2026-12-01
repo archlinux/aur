@@ -1,0 +1,50 @@
+# Monarch.panel was called ControlCenter (package controlcenter) before 4.0. pacman replaces the old
+# package; this keeps its service user and enablement. The panel moves ~/.controlcenter to
+# ~/.monarch-panel on its first start, so the admin account, nodes and settings carry over.
+_service_user() {
+  # Keep the user the old controlcenter service ran as, otherwise the invoking or first /home user.
+  local old=/etc/systemd/system/controlcenter.service.d/override.conf user=""
+  [ -f "$old" ] && user=$(sed -n 's/^User=//p' "$old" | head -n1)
+  [ -z "$user" ] && user="${SUDO_USER:-$USER}"
+  if [ -z "$user" ] || [ "$user" = "root" ]; then
+    user=$(find /home -maxdepth 1 -mindepth 1 -type d -printf '%f\n' | head -n 1)
+  fi
+  echo "$user"
+}
+
+_configure() {
+  local user was_enabled=0
+  user=$(_service_user)
+  if [ -n "$user" ] && [ "$user" != "root" ] && [ ! -f /etc/systemd/system/monarch-panel.service.d/override.conf ]; then
+    echo "Configuring the monarch-panel service to run as user: $user"
+    mkdir -p /etc/systemd/system/monarch-panel.service.d
+    printf '[Service]\nUser=%s\n' "$user" >/etc/systemd/system/monarch-panel.service.d/override.conf
+  fi
+  if [ -e /etc/systemd/system/multi-user.target.wants/controlcenter.service ]; then
+    was_enabled=1
+    rm -f /etc/systemd/system/multi-user.target.wants/controlcenter.service
+  fi
+  rm -rf /etc/systemd/system/controlcenter.service.d
+  systemctl daemon-reload
+  [ "$was_enabled" = 1 ] && systemctl enable --now monarch-panel.service 2>/dev/null && echo "controlcenter.service was enabled: monarch-panel.service now runs instead."
+  true
+}
+
+post_install() {
+  _configure
+  echo
+  echo "Start with: sudo systemctl enable --now monarch-panel"
+  echo "Install monarch-daemon on this server too and it joins the panel automatically."
+  echo "First run: open https://<host>:4382 and enter the setup token from"
+  echo "  journalctl -u monarch-panel   (or ~/.monarch-panel/setup-token of the service user)"
+}
+
+post_upgrade() {
+  _configure
+  systemctl try-restart monarch-panel.service 2>/dev/null || true
+}
+
+post_remove() {
+  rm -rf /etc/systemd/system/monarch-panel.service.d
+  systemctl daemon-reload
+}

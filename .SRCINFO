@@ -1,0 +1,25 @@
+pkgbase = monarch-panel
+	pkgdesc = Monarch panel: control panel for Monarch KVM hosts and any Linux server (formerly ControlCenter)
+	pkgver = 4.1.0
+	pkgrel = 1
+	url = https://code.weexnes.dev/monarch/panel
+	install = monarch-panel.install
+	arch = any
+	license = GPL3
+	makedepends = npm
+	makedepends = git
+	depends = nodejs>=22.13
+	depends = openssl
+	optdepends = monarch-daemon: manage this server itself (VMs, services, storage); joins the panel automatically
+	provides = monarch-panel
+	provides = controlcenter
+	conflicts = controlcenter
+	conflicts = controlcenter-git
+	replaces = controlcenter
+	options = !strip
+	source = monarch-panel::git+https://code.weexnes.dev/monarch/panel.git#tag=4.1.0
+	source = monarch-panel.service
+	sha256sums = SKIP
+	sha256sums = SKIP
+
+pkgname = monarch-panel
