@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=ez-azfw-manager-bin
 _pkgname='EZ AzFW Manager'
-pkgver=1.7.0
+pkgver=1.8.0
 _electronversion=45
 pkgrel=1
 pkgdesc="Desktop app for managing Azure Firewalls, policies, rules and IP groups with a draft, review and commit workflow."
@@ -19,7 +19,7 @@ source=(
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('9ba28b738089264d635d16b168c416de3fb4f50bf58dde15e782a191ebb15330'
+sha256sums=('0abeaaf558932d44e32bc22aeb63ac7510e093e05a6238eeb5a809b19239b03d'
             'e7d631bc5081fc1c974281ec790a5536b1c30a915f8c6d0c14219cd0b199b960'
             '4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
