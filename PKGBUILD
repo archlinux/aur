@@ -4,7 +4,7 @@
 pkgname=php-zstd
 _pkgname=php-ext-zstd
 pkgdesc='Zstd Extension for PHP'
-pkgver=0.18.0
+pkgver=0.19.1
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/kjdev/php-ext-zstd'
@@ -12,7 +12,7 @@ license=('MIT')
 depends=('php' 'zstd' 'glibc')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/kjdev/$_pkgname/archive/$pkgver.tar.gz"
   'zstd.ini')
-b2sums=('bcf5516c4693af7ef35506442540fe5207fbdd643c2195f5eeb24a6a9bfc6c4b5cd3981ad710f5801a334e90e4ebf35accf2b59d1f5e6b3baf36bf2a90d291aa'
+b2sums=('b3a1aaab2e07ae405bf53b2c720f63bbaa3009a1e66f7e2114ae807ae6be4f563b1c57a1ce8cdfc97df9b577fd9a55a97f753bcd3a7e7bead36e678e8eb54186'
         '00a1b0d80b05764c518768dd21370625887a85a5ce989ab708746fee731ab8e9b00f725531015abd99f953073b70efbfed9ae864054799c49810b126c0f4306e')
 
 prepare() {
