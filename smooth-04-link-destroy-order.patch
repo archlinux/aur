@@ -1,0 +1,36 @@
+Upstream-Subject: impl-link: remove first input and then output on destroy
+Upstream PipeWire master commit ced30cf (for https://gitlab.freedesktop.org/pipewire/pipewire/-/work_items/5408), unmodified.
+
+From e836beaacc06e128f644df7e8e86a533503b21fd Mon Sep 17 00:00:00 2001
+From: Wim Taymans <wtaymans@redhat.com>
+Date: Fri, 21 Aug 2026 15:11:16 +0200
+Subject: [PATCH] impl-link: remove first input and then output on destroy
+
+First remove the input port with the io and buffers and then remove the
+output port.
+
+The reason is that the output port will destroy the buffers and then the
+input port could potentially access the destroyed buffers.
+
+(cherry picked from commit ced30cf0dc807e914603e593802c28a3a18925bd)
+---
+ src/pipewire/impl-link.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/pipewire/impl-link.c b/src/pipewire/impl-link.c
+index 37b7ada..6864d86 100644
+--- a/src/pipewire/impl-link.c
++++ b/src/pipewire/impl-link.c
+@@ -1789,8 +1789,8 @@ void pw_impl_link_destroy(struct pw_impl_link *link)
+ 
+ 	try_unlink_controls(impl, link->output, link->input);
+ 
+-	output_remove(link);
+ 	input_remove(link);
++	output_remove(link);
+ 
+ 	if (link->global) {
+ 		spa_hook_remove(&link->global_listener);
+-- 
+2.43.0
+

@@ -1,0 +1,389 @@
+pkgbase = pipewire-smooth-patch-git
+	pkgdesc = Low-latency audio/video router and processor - smooth patch: latest release with temporary fixes for audio artifacts (lost audio/clicks on pause, cut-off stream ends, xruns when streams start/stop) until they land upstream
+	pkgver = 1.6.12
+	pkgrel = 1
+	epoch = 1
+	url = https://pipewire.org
+	arch = x86_64
+	license = MIT
+	checkdepends = desktop-file-utils
+	checkdepends = openal
+	makedepends = alsa-lib
+	makedepends = avahi
+	makedepends = bluez-libs
+	makedepends = dbus
+	makedepends = dconf
+	makedepends = doxygen
+	makedepends = fftw
+	makedepends = git
+	makedepends = glib2
+	makedepends = glib2-devel
+	makedepends = graphviz
+	makedepends = gst-plugins-base
+	makedepends = jack2
+	makedepends = libcamera
+	makedepends = libcanberra
+	makedepends = libebur128
+	makedepends = libfdk-aac
+	makedepends = libffado
+	makedepends = libfreeaptx
+	makedepends = libgcc
+	makedepends = liblc3
+	makedepends = libldac
+	makedepends = libmysofa
+	makedepends = libpulse
+	makedepends = libsndfile
+	makedepends = libstdc++
+	makedepends = libusb
+	makedepends = libx11
+	makedepends = libxfixes
+	makedepends = lilv
+	makedepends = meson
+	makedepends = ncurses
+	makedepends = onnxruntime
+	makedepends = opus
+	makedepends = python-docutils
+	makedepends = readline
+	makedepends = roc-toolkit
+	makedepends = rtkit
+	makedepends = sbc
+	makedepends = sdl2
+	makedepends = spandsp
+	makedepends = systemd
+	makedepends = valgrind
+	makedepends = webrtc-audio-processing-1
+	source = git+https://gitlab.freedesktop.org/pipewire/pipewire.git
+	source = pipewire-sysusers.conf
+	source = smooth-01-async-pause-and-drain.patch
+	source = smooth-01b-async-pause-and-drain-1.8.patch
+	source = smooth-02-mixer-fade-backport.patch
+	source = smooth-03-xrun-diagnostics-stuck-targets.patch
+	source = smooth-04-link-destroy-order.patch
+	source = smooth-05-no-driver-pending-on-start.patch
+	source = smooth-06-warn-xruns.patch
+	source = smooth-07-inactive-node-pending.patch
+	b2sums = SKIP
+	b2sums = ea19c2cd60b7b9773b48b2a044c764fbec260ec356d4a0f66a31737015dad5f1509145bf97094988fc2ea55282e98d52df4448a80e46b9e3c2fef57345b87846
+	b2sums = 5741e808126a457ad044766d8b4d5a9e2f00043ac974c1bdc195cbdff3f892743832d05812f0f0d657039aba8b83f01dd6b10a83a869e4fb9be0d1ebf1164663
+	b2sums = 6e8d9706d87732168e9c171098686cdf8841a25ff64323a2ddbe44e31622fd202840e8e4477f4710380f9133e27ffb26d780acc965c7a9770cad3bc66a17cdf0
+	b2sums = 05591aa47aa3959da22ebaa8549e833d7d315b9e748791efbb6a5cdb597a14c3ba07e121e1ada0a901c4a96f7337df4a66c456b2dca9adfbda689f3d8c203003
+	b2sums = 22d43402064e7a5e21c0ea4dbc3ccb324f7ef3d535ac85f6d35211051d9641ad4ff6de297b4be846dbdd07f1d68d784f79f98b89040d49374bdaf9437dcfe7dc
+	b2sums = 02c2ee5721ecd6c22ab1870126f67810a1c489c13c6375da70a5a5488904cd440f02807592f5ffea75bf3484297702848ad88529e785e1b7e0c55da85f51cecb
+	b2sums = fed20d0ec950bffe737b5ddd1e19c64676dbccf9b91c6fff89a54c9d12ca62d4fb11e26a16688e00428d0ff5d70a09c9caac5baee58985450adcdf15a71e8601
+	b2sums = 65686f374ff2c97699acde73e3341a464a6ea522c61345cf74e74718394df83b4713d09dbcaab0edfe1c7a216338b67b6812a857776b5d34220deed4d83ed234
+	b2sums = 675853e4d5c75b3e28c78897a7ff94e34b5466f1d85b37cfb6a9ee5d631b7f3e5c89e148fab32b9dfbd37f822a8474991a5ef9d2fb13929505c3aa8bc584e2a5
+
+pkgname = pipewire-smooth-patch-git
+	install = pipewire.install
+	license = MIT
+	license = LGPL-2.1-or-later
+	depends = libpipewire=1:1.6.12-1
+	depends = libpipewire-0.3.so
+	depends = dbus
+	depends = libdbus-1.so
+	depends = glibc
+	depends = libgcc
+	depends = ncurses
+	depends = libncursesw.so
+	depends = readline
+	depends = libreadline.so
+	optdepends = gst-plugin-pipewire: GStreamer plugin
+	optdepends = pipewire-alsa: ALSA configuration
+	optdepends = pipewire-audio: Audio support
+	optdepends = pipewire-docs: Documentation
+	optdepends = pipewire-ffado: FireWire support
+	optdepends = pipewire-jack-client: PipeWire as JACK client
+	optdepends = pipewire-jack: JACK replacement
+	optdepends = pipewire-libcamera: Libcamera support
+	optdepends = pipewire-netjack2: netJACK2 support
+	optdepends = pipewire-onnx: ONNX filter support
+	optdepends = pipewire-pulse: PulseAudio replacement
+	optdepends = pipewire-roc: ROC streaming
+	optdepends = pipewire-session-manager: Session manager
+	optdepends = pipewire-system-services: System daemon (not recommended)
+	optdepends = pipewire-v4l2: V4L2 interceptor
+	optdepends = pipewire-x11-bell: X11 bell
+	optdepends = pipewire-zeroconf: Zeroconf support
+	optdepends = realtime-privileges: realtime privileges with rt module
+	optdepends = rtkit: realtime privileges with rtkit module
+	provides = pipewire=1:1.6.12-1
+	conflicts = pipewire
+
+pkgname = alsa-card-profiles-smooth-patch-git
+	pkgdesc = Low-latency audio/video router and processor - smooth patch: latest release with temporary fixes for audio artifacts (lost audio/clicks on pause, cut-off stream ends, xruns when streams start/stop) until they land upstream - ALSA card profiles
+	license = LGPL-2.1-or-later
+	provides = alsa-card-profiles=1:1.6.12-1
+	conflicts = alsa-card-profiles
+
+pkgname = gst-plugin-pipewire-smooth-patch-git
+	pkgdesc = Multimedia graph framework - pipewire plugin
+	depends = libpipewire=1:1.6.12-1
+	depends = libpipewire-0.3.so
+	depends = pipewire-audio=1:1.6.12-1
+	depends = pipewire=1:1.6.12-1
+	depends = glib2
+	depends = libglib-2.0.so
+	depends = libgobject-2.0.so
+	depends = glibc
+	depends = gst-plugins-base-libs
+	depends = gstreamer
+	depends = libgcc
+	depends = pipewire-session-manager
+	provides = gst-plugin-pipewire=1:1.6.12-1
+	conflicts = gst-plugin-pipewire
+
+pkgname = libpipewire-smooth-patch-git
+	pkgdesc = Low-latency audio/video router and processor - smooth patch: latest release with temporary fixes for audio artifacts (lost audio/clicks on pause, cut-off stream ends, xruns when streams start/stop) until they land upstream - client library
+	depends = dbus
+	depends = libdbus-1.so
+	depends = glib2
+	depends = libglib-2.0.so
+	depends = glibc
+	depends = libgcc
+	depends = systemd-libs
+	depends = libsystemd.so
+	depends = libudev.so
+	provides = libpipewire=1:1.6.12-1
+	provides = libpipewire-0.3.so
+	conflicts = libpipewire
+
+pkgname = pipewire-alsa-smooth-patch-git
+	pkgdesc = Low-latency audio/video router and processor - smooth patch: latest release with temporary fixes for audio artifacts (lost audio/clicks on pause, cut-off stream ends, xruns when streams start/stop) until they land upstream - ALSA configuration
+	depends = pipewire-audio=1:1.6.12-1
+	depends = pipewire=1:1.6.12-1
+	depends = pipewire-session-manager
+	provides = pipewire-alsa=1:1.6.12-1
+	conflicts = pipewire-alsa
+
+pkgname = pipewire-audio-smooth-patch-git
+	pkgdesc = Low-latency audio/video router and processor - smooth patch: latest release with temporary fixes for audio artifacts (lost audio/clicks on pause, cut-off stream ends, xruns when streams start/stop) until they land upstream - Audio support
+	depends = libpipewire=1:1.6.12-1
+	depends = libpipewire-0.3.so
+	depends = pipewire=1:1.6.12-1
+	depends = alsa-card-profiles
+	depends = alsa-lib
+	depends = libasound.so
+	depends = bluez-libs
+	depends = libbluetooth.so
+	depends = dbus
+	depends = libdbus-1.so
+	depends = fftw
+	depends = libfftw3f.so
+	depends = glib2
+	depends = libglib-2.0.so
+	depends = libgobject-2.0.so
+	depends = libgio-2.0.so
+	depends = glibc
+	depends = libebur128
+	depends = libfdk-aac
+	depends = libfdk-aac.so
+	depends = libfreeaptx
+	depends = libfreeaptx.so
+	depends = libgcc
+	depends = liblc3
+	depends = liblc3.so
+	depends = libldac
+	depends = libldacBT_enc.so
+	depends = libmysofa
+	depends = libmysofa.so
+	depends = libsndfile
+	depends = libsndfile.so
+	depends = libstdc++
+	depends = libusb
+	depends = libusb-1.0.so
+	depends = lilv
+	depends = liblilv-0.so
+	depends = opus
+	depends = libopus.so
+	depends = sbc
+	depends = libsbc.so
+	depends = spandsp
+	depends = libspandsp.so
+	depends = systemd-libs
+	depends = webrtc-audio-processing-1
+	depends = libwebrtc-audio-processing-1.so
+	provides = pipewire-audio=1:1.6.12-1
+	provides = ladspa-host
+	provides = lv2-host
+	conflicts = pipewire-audio
+
+pkgname = pipewire-docs-smooth-patch-git
+	pkgdesc = Low-latency audio/video router and processor - smooth patch: latest release with temporary fixes for audio artifacts (lost audio/clicks on pause, cut-off stream ends, xruns when streams start/stop) until they land upstream - documentation
+	provides = pipewire-docs=1:1.6.12-1
+	conflicts = pipewire-docs
+
+pkgname = pipewire-ffado-smooth-patch-git
+	pkgdesc = Low-latency audio/video router and processor - smooth patch: latest release with temporary fixes for audio artifacts (lost audio/clicks on pause, cut-off stream ends, xruns when streams start/stop) until they land upstream - FireWire support
+	depends = libpipewire=1:1.6.12-1
+	depends = libpipewire-0.3.so
+	depends = pipewire-audio=1:1.6.12-1
+	depends = pipewire=1:1.6.12-1
+	depends = glibc
+	depends = libffado
+	depends = libffado.so
+	provides = pipewire-ffado=1:1.6.12-1
+	conflicts = pipewire-ffado
+
+pkgname = pipewire-jack-smooth-patch-git
+	pkgdesc = Low-latency audio/video router and processor - smooth patch: latest release with temporary fixes for audio artifacts (lost audio/clicks on pause, cut-off stream ends, xruns when streams start/stop) until they land upstream - JACK replacement
+	license = MIT
+	license = GPL-2.0-only
+	license = LGPL-2.1-or-later
+	depends = libpipewire=1:1.6.12-1
+	depends = libpipewire-0.3.so
+	depends = pipewire-audio=1:1.6.12-1
+	depends = pipewire=1:1.6.12-1
+	depends = glibc
+	depends = pipewire-session-manager
+	depends = sh
+	optdepends = jack-example-tools: for official JACK example-clients and tools
+	provides = pipewire-jack=1:1.6.12-1
+	provides = jack
+	provides = libjack.so
+	provides = libjacknet.so
+	provides = libjackserver.so
+	conflicts = pipewire-jack
+	conflicts = jack
+	conflicts = jack2
+	conflicts = pipewire-jack-client
+	conflicts = pipewire-jack-client-smooth-patch-git
+
+pkgname = pipewire-jack-client-smooth-patch-git
+	pkgdesc = Low-latency audio/video router and processor - smooth patch: latest release with temporary fixes for audio artifacts (lost audio/clicks on pause, cut-off stream ends, xruns when streams start/stop) until they land upstream - PipeWire as JACK client
+	depends = libpipewire=1:1.6.12-1
+	depends = libpipewire-0.3.so
+	depends = pipewire-audio=1:1.6.12-1
+	depends = pipewire=1:1.6.12-1
+	depends = dbus
+	depends = libdbus-1.so
+	depends = glibc
+	depends = jack
+	depends = libjack.so
+	depends = libgcc
+	provides = pipewire-jack-client=1:1.6.12-1
+	conflicts = pipewire-jack-client
+	conflicts = pipewire-jack
+	conflicts = pipewire-jack-smooth-patch-git
+
+pkgname = pipewire-libcamera-smooth-patch-git
+	pkgdesc = Low-latency audio/video router and processor - smooth patch: latest release with temporary fixes for audio artifacts (lost audio/clicks on pause, cut-off stream ends, xruns when streams start/stop) until they land upstream - Libcamera support
+	depends = pipewire=1:1.6.12-1
+	depends = glibc
+	depends = libcamera
+	depends = libcamera-base.so
+	depends = libcamera.so
+	depends = libgcc
+	depends = libstdc++
+	provides = pipewire-libcamera=1:1.6.12-1
+	conflicts = pipewire-libcamera
+
+pkgname = pipewire-netjack2-smooth-patch-git
+	pkgdesc = Low-latency audio/video router and processor - smooth patch: latest release with temporary fixes for audio artifacts (lost audio/clicks on pause, cut-off stream ends, xruns when streams start/stop) until they land upstream - netJACK2 support
+	depends = libpipewire=1:1.6.12-1
+	depends = libpipewire-0.3.so
+	depends = pipewire-audio=1:1.6.12-1
+	depends = pipewire=1:1.6.12-1
+	depends = glibc
+	depends = opus
+	depends = libopus.so
+	provides = pipewire-netjack2=1:1.6.12-1
+	conflicts = pipewire-netjack2
+
+pkgname = pipewire-onnx-smooth-patch-git
+	pkgdesc = Low-latency audio/video router and processor - smooth patch: latest release with temporary fixes for audio artifacts (lost audio/clicks on pause, cut-off stream ends, xruns when streams start/stop) until they land upstream - ONNX filter support
+	depends = pipewire-audio=1:1.6.12-1
+	depends = pipewire=1:1.6.12-1
+	depends = glibc
+	depends = onnxruntime
+	provides = pipewire-onnx=1:1.6.12-1
+	conflicts = pipewire-onnx
+
+pkgname = pipewire-pulse-smooth-patch-git
+	pkgdesc = Low-latency audio/video router and processor - smooth patch: latest release with temporary fixes for audio artifacts (lost audio/clicks on pause, cut-off stream ends, xruns when streams start/stop) until they land upstream - PulseAudio replacement
+	install = pipewire-pulse.install
+	depends = libpipewire=1:1.6.12-1
+	depends = libpipewire-0.3.so
+	depends = pipewire-audio=1:1.6.12-1
+	depends = pipewire=1:1.6.12-1
+	depends = avahi
+	depends = libavahi-client.so
+	depends = libavahi-common.so
+	depends = dbus
+	depends = libdbus-1.so
+	depends = dconf
+	depends = glib2
+	depends = libglib-2.0.so
+	depends = libgobject-2.0.so
+	depends = libgio-2.0.so
+	depends = glibc
+	depends = libgcc
+	depends = libpulse
+	depends = libpulse.so
+	depends = pipewire-session-manager
+	provides = pipewire-pulse=1:1.6.12-1
+	provides = pulse-native-provider
+	conflicts = pipewire-pulse
+	conflicts = pulseaudio
+
+pkgname = pipewire-roc-smooth-patch-git
+	pkgdesc = Low-latency audio/video router and processor - smooth patch: latest release with temporary fixes for audio artifacts (lost audio/clicks on pause, cut-off stream ends, xruns when streams start/stop) until they land upstream - ROC streaming support
+	depends = libpipewire=1:1.6.12-1
+	depends = libpipewire-0.3.so
+	depends = pipewire-audio=1:1.6.12-1
+	depends = pipewire=1:1.6.12-1
+	depends = glibc
+	depends = libgcc
+	depends = roc-toolkit
+	depends = libroc.so
+	provides = pipewire-roc=1:1.6.12-1
+	conflicts = pipewire-roc
+
+pkgname = pipewire-system-services-smooth-patch-git
+	pkgdesc = Low-latency audio/video router and processor - smooth patch: latest release with temporary fixes for audio artifacts (lost audio/clicks on pause, cut-off stream ends, xruns when streams start/stop) until they land upstream - System services
+	depends = pipewire-pulse=1:1.6.12-1
+	depends = pipewire=1:1.6.12-1
+	provides = pipewire-system-services=1:1.6.12-1
+	conflicts = pipewire-system-services
+
+pkgname = pipewire-v4l2-smooth-patch-git
+	pkgdesc = Low-latency audio/video router and processor - smooth patch: latest release with temporary fixes for audio artifacts (lost audio/clicks on pause, cut-off stream ends, xruns when streams start/stop) until they land upstream - V4L2 interceptor
+	depends = libpipewire=1:1.6.12-1
+	depends = libpipewire-0.3.so
+	depends = pipewire=1:1.6.12-1
+	depends = glibc
+	depends = pipewire-session-manager
+	depends = sh
+	provides = pipewire-v4l2=1:1.6.12-1
+	conflicts = pipewire-v4l2
+
+pkgname = pipewire-x11-bell-smooth-patch-git
+	pkgdesc = Low-latency audio/video router and processor - smooth patch: latest release with temporary fixes for audio artifacts (lost audio/clicks on pause, cut-off stream ends, xruns when streams start/stop) until they land upstream - X11 bell
+	depends = libpipewire=1:1.6.12-1
+	depends = libpipewire-0.3.so
+	depends = pipewire-audio=1:1.6.12-1
+	depends = pipewire=1:1.6.12-1
+	depends = glibc
+	depends = libcanberra
+	depends = libcanberra.so
+	depends = libx11
+	depends = libxfixes
+	provides = pipewire-x11-bell=1:1.6.12-1
+	conflicts = pipewire-x11-bell
+
+pkgname = pipewire-zeroconf-smooth-patch-git
+	pkgdesc = Low-latency audio/video router and processor - smooth patch: latest release with temporary fixes for audio artifacts (lost audio/clicks on pause, cut-off stream ends, xruns when streams start/stop) until they land upstream - Zeroconf support
+	depends = libpipewire=1:1.6.12-1
+	depends = libpipewire-0.3.so
+	depends = pipewire-audio=1:1.6.12-1
+	depends = pipewire=1:1.6.12-1
+	depends = avahi
+	depends = libavahi-client.so
+	depends = libavahi-common.so
+	depends = glibc
+	depends = libgcc
+	depends = openssl
+	depends = libcrypto.so
+	depends = opus
+	depends = libopus.so
+	provides = pipewire-zeroconf=1:1.6.12-1
+	conflicts = pipewire-zeroconf

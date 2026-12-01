@@ -1,0 +1,12 @@
+version = 1
+
+[[annotations]]
+path = [
+    "PKGBUILD",
+    ".SRCINFO",
+    "*.install",
+    "*sysusers.conf",
+    "*.patch",
+]
+SPDX-FileCopyrightText = ["Arch Linux contributors", "LogicalKarma", "Wim Taymans and the PipeWire contributors"]
+SPDX-License-Identifier = "MIT"
