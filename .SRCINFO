@@ -1,6 +1,6 @@
 pkgbase = openagentd-bin
 	pkgdesc = Local coding agent with a desktop app
-	pkgver = 3.63.1
+	pkgver = 3.64.0
 	pkgrel = 1
 	url = https://github.com/lthoangg/OpenAgentd
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = openagentd-bin
 	provides = openagentd
 	conflicts = openagentd
 	options = !debug
-	source_x86_64 = openagentd-bin-3.63.1-x86_64.tar.gz::https://github.com/lthoangg/OpenAgentd/releases/download/v3.63.1/openagentd-3.63.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 460603cdaedc27fd2344cd011226b9f3ceaac9248ece4d1700bf04ed95c41bb6
-	source_aarch64 = openagentd-bin-3.63.1-aarch64.tar.gz::https://github.com/lthoangg/OpenAgentd/releases/download/v3.63.1/openagentd-3.63.1-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 644dbadb721aad7ff422d41870832c40576d173db41f2a277ce61fcffb0e2531
+	source_x86_64 = openagentd-bin-3.64.0-x86_64.tar.gz::https://github.com/lthoangg/OpenAgentd/releases/download/v3.64.0/openagentd-3.64.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = f545d7a9d9fe78463284660cc77cbc26df65e9fa5d49c064a360db6be73bccde
+	source_aarch64 = openagentd-bin-3.64.0-aarch64.tar.gz::https://github.com/lthoangg/OpenAgentd/releases/download/v3.64.0/openagentd-3.64.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = a96300fa28b1e06197856f1d1cc93a88bbed163fe4c61c29bf7b0ef4e5bc3cd0
 
 pkgname = openagentd-bin
