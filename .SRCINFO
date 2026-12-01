@@ -1,6 +1,6 @@
 pkgbase = dux-mail
 	pkgdesc = Multi-account Linux mail app (Gmail, Graph, IMAP/SMTP) with Go daemon, Quickshell UI, rich composer, and native MCP server
-	pkgver = 0.7.0
+	pkgver = 0.7.1
 	pkgrel = 1
 	url = https://github.com/arqueon/dux-mail
 	install = dux-mail.install
@@ -11,10 +11,10 @@ pkgbase = dux-mail
 	depends = quickshell
 	depends = xdg-utils
 	optdepends = gnome-keyring: Secret Service storage for tokens and passwords
-	provides = dankmail=0.7.0
+	provides = dankmail=0.7.1
 	conflicts = dankmail<0.5.1
 	replaces = dankmail<0.5.1
-	source = dux-mail-0.7.0.tar.gz::https://github.com/arqueon/dux-mail/archive/refs/tags/v0.7.0.tar.gz
-	sha256sums = b758c0abd7c1b589ce7cba5aa4f3e52ccca3b4ccf285a0e93e0eeee31cce2017
+	source = dux-mail-0.7.1.tar.gz::https://github.com/arqueon/dux-mail/archive/refs/tags/v0.7.1.tar.gz
+	sha256sums = c7ac686476ba4390d0f64d92964a662c83f1505448ae711fdd39dafef1c2cb16
 
 pkgname = dux-mail
