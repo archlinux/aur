@@ -338,7 +338,7 @@ PY
   GRPC_PYTHON_DISABLE_ABSL_INIT_LOG=1 ENABLE_ISOLATED_ETCD_AND_NATS=0 \
   PYTHONPATH="$test_root$site_packages:${srcdir}/dynamo/components/src" \
     python -m pytest -s -o addopts='' --basetemp="$pytest_tmp/remainder" \
-      --ignore=tests/replay/test_replay_aic_integration.py \
+      --ignore=tests/replay/test_replay_ais_integration.py \
       --ignore=tests/test_kserve_grpc.py \
       --ignore=tests/cancellation \
       --ignore=tests/test_deprecated_enable_nats.py \
