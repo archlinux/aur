@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=CNEr
-_pkgver=1.48.0
+_pkgver=1.50.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -13,8 +13,8 @@ depends=(
   r-annotate
   r-biocgenerics
   r-biostrings
+  r-cigarillo
   r-dbi
-  r-genomeinfodb
   r-genomicalignments
   r-genomicranges
   r-ggplot2
@@ -45,8 +45,8 @@ optdepends=(
   r-txdb.drerio.ucsc.danrer10.refgene
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('2d1b5e22415790430a213ccaea172277')
-b2sums=('96b6247fb3ca75b9d4ac98990cb818ad3443b59345931335206dbf87509810d99de69241921ef38295292e1ccef2449fb87370a43cf6cb4b5fb12da8212bf3d0')
+md5sums=('9eef9779a2affc0ac29cab3576289a23')
+b2sums=('f7aaf6a02d9e64c7e0730fb23beb8b0c9d808bda3680a7fabad0e2bded0df98b08df65dbeddd592852959555eab479fdba6e784b76b20962c5f941828f7ac2a1')
 
 build() {
   mkdir build
