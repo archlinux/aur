@@ -6,7 +6,7 @@ pkgname=(
   "${pkgbase}-client"
   "${pkgbase}-server"
 )
-pkgver=1.4.0
+pkgver=1.4.1
 pkgrel=1
 pkgdesc="OOB interaction gathering server and client library"
 arch=(
@@ -27,7 +27,7 @@ _pkgsrc="${url##*/}"
 source=(
   "${_pkgsrc}::git+${url}.git#tag=v${pkgver}"
 )
-b2sums=('4f991568cbcfced5bbf4e8cc5e1c01da0c6fd019c58f33101441f97697a98757e4c66809703cb96f3354d51e850122594255530bcf440627e0c73c7333d35904')
+b2sums=('98eaa682996a3858fd73c879e2bb5080b9a9baf868632f9a534569159255460a4f39ce365d5ffcc2d5f7b3a7ae088fbaee2554a389fa779e4dbb9100638b565e')
 
 prepare() {
   export GOMODCACHE="${srcdir}/go-mod-cache"
