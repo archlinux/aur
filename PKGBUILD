@@ -1,6 +1,6 @@
 # Maintainer: rg-Sens Contributors
 pkgname=rg-sens
-pkgver=0.9.7
+pkgver=0.9.8
 pkgrel=1
 pkgdesc="A fast, customizable system monitoring dashboard for Linux"
 arch=('x86_64')
@@ -29,7 +29,7 @@ options=(!lto)
 provides=('rg-sens')
 conflicts=('rg-sens-git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('1f978f287dcf6f89de361950f52b81117417d109a9b0c04e2099699f79711a57')
+sha256sums=('32c59d637159702cd83f5a8b46b0c262aef34ede6ff1b09684b613b157e4765f')
 
 build() {
     cd "rg-Sens-$pkgver"
