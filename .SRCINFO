@@ -1,6 +1,6 @@
 pkgbase = zapfast-plus
 	pkgdesc = Personal ZapFast fork with GB-inspired privacy, productivity, media and interface options
-	pkgver = 0.23.2
+	pkgver = 0.24.1
 	pkgrel = 1
 	url = https://github.com/lucasapolinarioo/zapfast-plus
 	install = zapfast-plus.install
@@ -35,7 +35,7 @@ pkgbase = zapfast-plus
 	conflicts = zapfast-plus-git
 	options = !debug
 	options = !lto
-	source = zapfast-plus-0.23.2.tar.gz::https://github.com/lucasapolinarioo/zapfast-plus/archive/refs/tags/v0.23.2.tar.gz
-	sha256sums = 15423f3335b47c08e3c5a4757c9c6968e31506dab6697b53fc3034a3ce4f4412
+	source = zapfast-plus-0.24.1.tar.gz::https://github.com/lucasapolinarioo/zapfast-plus/archive/refs/tags/v0.24.1.tar.gz
+	sha256sums = 3778a2cc42f113871ecd06e436d43a6c6d50818e23671e2222defebbf5df065a
 
 pkgname = zapfast-plus
