@@ -3,7 +3,7 @@
 
 pkgname=sonora
 pkgver=0.51.1
-pkgrel=1
+pkgrel=2
 pkgdesc='A native, familiar music streaming client'
 arch=('x86_64' 'aarch64')
 url='https://github.com/sonorahq/sonora'
@@ -56,7 +56,7 @@ package() {
   done
 
   install -Dm644 COPYING "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
-  install -Dm644 THIRD-PARTY.md "${pkgdir}/usr/share/licenses/${pkgname}/THIRD-PARTY.md"
+  install -Dm644 docs/THIRD-PARTY.md "${pkgdir}/usr/share/licenses/${pkgname}/THIRD-PARTY.md"
   install -Dm644 assets/fonts/LICENSE.txt \
     "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.Inter"
   install -Dm644 assets/icons/LICENSE \
