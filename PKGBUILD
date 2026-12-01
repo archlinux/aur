@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=OGRE
-_pkgver=1.16.0
+_pkgver=1.18.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -37,8 +37,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('fe5fac5c93b11989a8d912115f5fa0b7')
-b2sums=('39e3c90ce041856a1ce771e58f07158ca525759a4739aee57946e6de793a9d2b752a0df2978014ddac5938d68ceeaeb79bd01586e11be58f66a5f7e120b6e8ec')
+md5sums=('a706ff15823a3613494430fba756d466')
+b2sums=('aa0872297ba9e38774ef28c7fbb861c3e26d927b313815922faf81f64485b02bbda8245ed2a16404fe22eb73e3d141d9d6fb8d72c699dee10206d0f1e39ff0f7')
 
 build() {
   mkdir build
