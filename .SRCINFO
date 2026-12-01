@@ -13,6 +13,7 @@ pkgbase = python-orange-widget-base
 	depends = python
 	depends = python-matplotlib
 	depends = python-pyqtgraph
+	depends = python-colorama
 	depends = python-anyqt
 	depends = python-typing_extensions
 	depends = python-orange-canvas-core>=0.2

@@ -14,6 +14,8 @@ makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel
 depends=('python'
          'python-matplotlib'
          'python-pyqtgraph'
+         # The public pyqtgraph package imports colorama from its debug module.
+         'python-colorama'
          'python-anyqt'
          'python-typing_extensions'
          'python-orange-canvas-core>=0.2'
