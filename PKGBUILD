@@ -1,6 +1,6 @@
 # Maintainer: James Farr Gomez <james@nertwork.com>
 pkgname=bluepill
-pkgver=1.2.17
+pkgver=1.2.18
 pkgrel=1
 pkgdesc="BluePill — Native Linux/Wayland Qt6/QML desktop & CLI client for iMessage, RCS, and SMS"
 arch=('x86_64' 'aarch64')
@@ -20,7 +20,7 @@ optdepends=(
 )
 options=('!debug')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/nertwork/bluepill/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('bb0091db305002b827ab4ef3dbd3ee88620f17d9b5f279407b564a8098feeb0d')
+sha256sums=('bfbdb9c87f34fdc29f9d19272a05ef1730a2f36a96002ba62016a1236f8a4605')
 
 build() {
     cd "$srcdir/bluepill-${pkgver}"
