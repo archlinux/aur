@@ -1,7 +1,7 @@
 # Maintainer: icyleaf <icyleaf.cn at gmail dot com>
 
 pkgname=omawarden-git
-pkgver=0.12.2.r0.g0000000
+pkgver=0.20.0.r272.g9ecce62
 pkgrel=1
 pkgdesc="High-performance Bitwarden CLI and resident daemon (VCS build from develop branch)"
 arch=('x86_64' 'aarch64')
@@ -27,7 +27,10 @@ pkgver() {
 
 build() {
     cd "${srcdir}/omawarden"
-    cargo build --frozen --release --bin omawarden
+    # No vendor directory exists, so --frozen (offline) cannot resolve
+    # the registry. Fetch with the committed lock file, then build.
+    cargo fetch --locked
+    cargo build --locked --release --bin omawarden
 }
 
 package() {
