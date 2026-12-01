@@ -1,6 +1,6 @@
 # Maintainer: f02xygen <i@f02xy.ru>
 pkgname=xrat
-pkgver=0.35.1
+pkgver=0.36.0
 pkgrel=1
 pkgdesc="Rust CLI/TUI proxy manager for Xray-core, V2Ray-core, and sing-box"
 arch=('x86_64' 'aarch64')
@@ -18,7 +18,7 @@ optdepends=(
 )
 
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('152b40bb7bdef28b88cb7ad6e005f857b44b7ba461a7b8e1d67db1d7ec00c1b8')
+sha256sums=('45a76adfb60449218f3a7fe8c106ad4f133bf618260368dcadc0486ecc99c90b')
 
 prepare() {
   cd "$pkgname-$pkgver"
