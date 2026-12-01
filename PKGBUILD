@@ -2,7 +2,7 @@
 # Contributor: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=CellBarcode
-_pkgver=1.18.0
+_pkgver=1.20.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -38,8 +38,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('6533955a08693eb935a8ba518bf9570f')
-b2sums=('39158c4a24d90fc02e21ecab719200deb85fb5e8de30df95eed8c169155163071b783758b46a58584426fb1fb6fe5edb052ca63bcc474c3d7f69aae49c9067fc')
+md5sums=('d6a74b56222d6f440545b35f0af60f40')
+b2sums=('559dd99faaa490566bc7c6bfb11b8716b1b672edad4e93bb8f0f7b2ea642b742f8ea6a1ee76ce198b0f5c6a07e6c65d0cb1564ba20a90a776783c2ac7caa2377')
 
 build() {
   mkdir build
