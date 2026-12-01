@@ -1,7 +1,7 @@
 # Maintainer: Massimiliano Torromeo <massimiliano.torromeo@gmail.com>
 
 pkgname=nginx-mainline-mod-cache_purge
-pkgver=3.0.2
+pkgver=4.0.2
 pkgrel=1
 
 _modname="${pkgname#nginx-mainline-mod-}"
@@ -14,7 +14,7 @@ url="https://github.com/nginx-modules/ngx_cache_purge"
 license=('CUSTOM')
 
 source=(https://github.com/nginx-modules/ngx_cache_purge/archive/$pkgver/ngx_cache_purge-$pkgver.tar.gz)
-sha256sums=('627f60bfd514bbe6de7af1bfcb4c69271d4588348d5e359cbd26679adf0f2fb0')
+sha256sums=('b2653d384bae2c7b4ccccee35f48c4d16cc737d78d18050dea9bd803991d37eb')
 
 prepare() {
 	mkdir -p build
