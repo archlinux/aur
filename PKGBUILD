@@ -2,7 +2,7 @@
 # Contributor: Foxma <foxma at fermentedfox dot co dot uk>
 
 pkgname=mixing-station
-pkgver=3.2.2
+pkgver=3.2.4
 pkgrel=1
 pkgdesc='Mixer remote control for multiple mixers'
 arch=('any')
@@ -12,13 +12,13 @@ depends=('jre25-openjdk' 'zenity')
 replaces=('mixing-station-pc' 'mixing-station-pc-bin')
 conflicts=('mixing-station-pc' 'mixing-station-pc-bin')
 source=(
-  "$pkgname-$pkgver-$pkgrel.zip::https://mixingstation.app/backend/api/web/download/archive/mixing-station-pc/update/$pkgver"
+  "$pkgname-$pkgver-$pkgrel.zip::https://mixingstation.app/backend/api/web/download/update/mixing-station-pc/release"
   'mixing-station'
   'copyright.txt'
   'ms-icon.png::https://mixingstation.app/ms-docs/assets/ms.png'
   'mixing-station.desktop')
 sha256sums=(
-  '78fbdf076e10ba5e2d2edf9dfe8073d27df86a3440730efb375550f5647daf6d' # mixing-station.zip
+  'c2b0c3cece0368cad32206f5ae0a024ec06d35fd9c875fea415a1f0286ec54d1' # mixing-station.zip
   '37b9813d290880f5ff73d569d354867d70a822c3ca87150db7415130b3606410' # mixing-station
   'a5d350e62b37f9394944421d94aaa1a823f396a0e76727cb37898029bc5d77bf' # copyright.txt
   '2a9b5fedbaf45ff7c7822b9cfc6dd50541b68ca39545611814f034608c2f9a00' # ms-icon.png
