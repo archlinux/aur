@@ -2,7 +2,7 @@
 # Based on the official Arch Linux obs-studio package (Christian Heusel, Jonathan Grotelüschen, DeepChirp).
 
 pkgname=obs-studio-nvidia-browser
-pkgver=33.0.1
+pkgver=33.0.3
 pkgrel=1
 pkgdesc="OBS Studio with GPU-rendered browser sources on the NVIDIA driver"
 arch=('x86_64')
@@ -36,16 +36,16 @@ provides=("obs-studio=$pkgver" "obs-studio-plugin-browser=$pkgver")
 conflicts=('obs-studio' 'obs-studio-plugin-browser')
 source=(
   "obs-studio::git+https://github.com/obsproject/obs-studio#tag=$pkgver"
-  "obs-studio-libdshowcapture::git+https://github.com/obsproject/libdshowcapture.git"
-  "obs-studio-obs-browser::git+https://github.com/obsproject/obs-browser.git"
-  "obs-studio-obs-websocket::git+https://github.com/obsproject/obs-websocket.git"
+  "obs-studio-libdshowcapture::git+https://github.com/obsproject/libdshowcapture.git#commit=8878638324393815512f802640b0d5ce940161f1"
+  "obs-studio-obs-browser::git+https://github.com/obsproject/obs-browser.git#commit=08a0ada1d77b7003735823ff07cf1be1fb427ac1"
+  "obs-studio-obs-websocket::git+https://github.com/obsproject/obs-websocket.git#commit=e28f84975984340e84fc4879cfc05741cc0afde1"
   "obs-browser-nvidia-gpu-rendering.patch"
   "obs-unit-tests.patch"
 )
-sha256sums=('146e64de76ee79a8bc9155a7eb33886ab7b9b3a3de0f275a7ba3ff75ceb2ac74'
-            'SKIP'
-            'SKIP'
-            'SKIP'
+sha256sums=('00e29d0f4f9f43118740ee427068cd31b0314e88da2088f92e115fadbcfb3149'
+            'bba073ddbdade38ecac46fe0eb1a17a627b962d3994c0dcac1a69295c5c6d855'
+            '993abfa967315dc28eff7c12f930f12a58166a23dce3c040c40dfe61404bf31b'
+            '5b925273f70faeaa80351ecbea6b55873588d4105c2824cddd71faf4c1aad3b5'
             'd120b6a9b42a89170f6c784f03725f7f0565892de3b3087c3b164f7436123795'
             '7368dc7adf4aaee5bb4c24b630f1b2b85b583e0b802c9281cc6676fd5cf963e8')
 
