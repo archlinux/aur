@@ -6,7 +6,7 @@ _appname=mdd
 pkgname=${_gitname}-bin
 pkgdesc="Real Markdown, right in your terminal"
 
-pkgver=1.7.0
+pkgver=1.7.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,10 +28,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.gz")
-sha256sums=('44426acb6d43e88f280cd500223ff98f9aeb84ee633c0edb067dca753ae1ce58'
+sha256sums=('7face4c8f6600e87cbf91f211ac2dff933c5f8aa53d070a9ed409a99ffb9a326'
             '30c5c6791b321d00ab79f1acc16cf45e970f19ca47df93e90ac83dd09b5052bd')
-sha256sums_x86_64=('622356baddbf5c692679546fd82c0acd32e3b8983d771f6456aba1d05e294c18')
-sha256sums_aarch64=('21292ea8cdb7f03229c181ccbeeef25cd31c61d9ab59e3005c6fc3f631ccd244')
+sha256sums_x86_64=('2815e297b898500ce16af931fe4af5cafeef95203a0217c3262c57bd1478a627')
+sha256sums_aarch64=('f9a2c8a8078d90a844634f64c54fe025e12e6b6d7fd7d71d2f42346b9a572f07')
 
 
 package() {
