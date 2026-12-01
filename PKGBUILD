@@ -2,7 +2,7 @@
 # Contributor: robertfoster <morf3089 at gmail dot com>
 
 pkgname=codenomad-bin
-pkgver=1.1.0
+pkgver=1.2.1
 pkgrel=1
 pkgdesc='A fast, multi-instance workspace for running OpenCode sessions (Electron build)'
 arch=('x86_64')
@@ -55,7 +55,7 @@ source=("codenomad.desktop"
 noextract=("${_distname}.deb")
 b2sums=('959ec0b4bb861e8e0947a71210cfa7448a34274a794786e2079a51ef20df825b917dc280668036b2ad5d4cb1671d7bb51206f33304bf3f902d39b38ccf5dd992'
         '1200e66eb498d10ee23b51c89c526716b1582bd0f0c7bcf45d78d4b4687e7e6d28002249e881e4c6c7e75d00775ce2bc2a32c4576e3fe51e8b5e09bc6de46920'
-        '5743f22cc889e5820a9235e7a2055a22f6ac3315a36aed7b004bdc2c5c91ee10e2d87c26f6fbb843f32d7147085e82a244e624e782f23acc22f5fdfaa8d270d7')
+        'd4c71446ec396e25cd83aab0bd725a64e84b61c004e69bfb2bcac954ecc521fa9ec92459733102ed2bfda8dbfdee0caaf3fcf3823afbe8e2d24948951405c95b')
 
 package() {
   set -o pipefail
