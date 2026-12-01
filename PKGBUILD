@@ -2,7 +2,7 @@
 
 pkgname="transparent-tor-proxy"
 pkgver=0.5.1
-pkgrel=1
+pkgrel=2
 pkgdesc="A Linux CLI tool that transparently routes all system traffic through the Tor network using nftables"
 
 _git_author="onyks-os"
@@ -41,6 +41,8 @@ build() {
 	# cd "${srcdir}/${_pypi_package}-${_pypi_version}/" || exit
 	# cd "${srcdir}/${_git_name}-${_git_version#v}/" || exit
 
+	# Use standard Python tools to build a 'wheel' (.whl) package, into $srcdir so that nothing is written to the checkout.
+	# --no-isolation tells it to use the system's python-build dependencies (listed in makedepends) rather than downloading them in a temporary virtual environment.
 	python -m build --wheel --no-isolation
 }
 
@@ -49,14 +51,29 @@ package() {
 	# cd "${srcdir}/${_pypi_package}-${_pypi_version}/" || exit
 	# cd "${srcdir}/${_git_name}-${_git_version#v}/" || exit
 
+	# Use python-installer to extract the wheel built in the previous step and place its contents (the Python code and the 'ttp' executable command) into $pkgdir.
 	python -m installer --destdir="${pkgdir}" dist/*.whl
 
+	# The settings file is optional; every value in it is a built-in default.
 	install -Dm644 "assets/${_execname}.conf.example" "${pkgdir}/etc/${_execname}/${_execname}.conf"
 
+	# The session watchdog's service account (ttp-watchdog). Without it the watchdog runs as root, without NoNewPrivileges or a capability bound.
+	install -Dm644 "packaging/${pkgname}.sysusers" "${pkgdir}/usr/lib/sysusers.d/${pkgname}.conf"
+	# Lets ttp-watchdog restart ttp-tor.service and ttp-watchdog.service, and nothing else.
+	install -Dm644 "ttp/resources/polkit/50-ttp-watchdog.rules" "${pkgdir}/usr/share/polkit-1/rules.d/50-ttp-watchdog.rules"
+
+	# Optional: `systemctl enable --now ttp` to start a session at boot.
+	install -Dm644 "packaging/${_execname}.service" "${pkgdir}/usr/lib/systemd/system/${_execname}.service"
+
+	# Install some documentation.
 	install -Dm644 "README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
 	install -Dm644 "docs/bridges.md" "${pkgdir}/usr/share/doc/$pkgname/BRIDGES.md"
 	install -Dm644 "docs/profiles.md" "${pkgdir}/usr/share/doc/$pkgname/PROFILES.md"
+	install -Dm644 "docs/web/how-to/vpn.md" "${pkgdir}/usr/share/doc/$pkgname/VPN.md"
 	install -Dm644 "docs/interfaces.md" "${pkgdir}/usr/share/doc/$pkgname/INTERFACES.md"
+	install -Dm644 "docs/web/how-to/apparmor.md" "${pkgdir}/usr/share/doc/$pkgname/APPARMOR.md"
+	install -Dm644 "docs/web/how-to/session-observations.md" "${pkgdir}/usr/share/doc/$pkgname/SESSION-OBSERVATIONS.md"
 
+	# Install the license file (required by Arch Linux standards for MIT).
 	install -Dm644 "LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
