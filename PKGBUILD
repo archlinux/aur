@@ -1,6 +1,7 @@
 pkgname=atproto-pds
 pkgver=0.4.600
 pkgrel=1
+epoch=1
 pkgdesc='AT Protocol PDS (Personal Data Server)'
 url='https://github.com/bluesky-social/pds'
 license=(MIT Apache-2.0)

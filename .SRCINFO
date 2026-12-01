@@ -2,6 +2,7 @@ pkgbase = atproto-pds
 	pkgdesc = AT Protocol PDS (Personal Data Server)
 	pkgver = 0.4.600
 	pkgrel = 1
+	epoch = 1
 	url = https://github.com/bluesky-social/pds
 	install = atproto-pds.install
 	arch = x86_64
