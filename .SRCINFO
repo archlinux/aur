@@ -1,6 +1,6 @@
 pkgbase = r-diffbind
 	pkgdesc = Differential Binding Analysis of ChIP-Seq Peak Data
-	pkgver = 3.22.2
+	pkgver = 3.24.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/DiffBind
 	arch = x86_64
@@ -41,7 +41,7 @@ pkgbase = r-diffbind
 	optdepends = r-testthat
 	optdepends = r-xlconnect
 	optdepends = r-xtable
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/DiffBind_3.22.2.tar.gz
-	sha256sums = 2968cd6798f6fb4e60ec54a17547705c72cee9801620eed24f77ea3851553751
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/DiffBind_3.24.0.tar.gz
+	sha256sums = c0d15eb46a5bd7d07a820b84b3a8f4be166436365df3d3f7e4389ab443b3251b
 
 pkgname = r-diffbind

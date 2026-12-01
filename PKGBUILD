@@ -2,9 +2,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=DiffBind
-_pkgver=3.22.2
+_pkgver=3.24.0
 pkgname=r-${_pkgname,,}
-pkgver=3.22.2
+pkgver=3.24.0
 pkgrel=1
 pkgdesc='Differential Binding Analysis of ChIP-Seq Peak Data'
 arch=('x86_64')
@@ -51,7 +51,7 @@ optdepends=(
   r-xtable
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('2968cd6798f6fb4e60ec54a17547705c72cee9801620eed24f77ea3851553751')
+sha256sums=('c0d15eb46a5bd7d07a820b84b3a8f4be166436365df3d3f7e4389ab443b3251b')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
