@@ -1,8 +1,8 @@
 # Maintainer: Eric Busch <me@etbus.ch>
 _name=pebble_tool
 pkgname=pebble-tool
-pkgver=5.1.1
-pkgrel=2
+pkgver=5.3.0
+pkgrel=1
 pkgdesc="Command-line tool for the Pebble SDK: build, install and debug apps for Pebble smartwatches"
 arch=('any')
 url="https://github.com/coredevices/pebble-tool"
@@ -16,8 +16,8 @@ depends=('python' 'python-cobs' 'python-colorama' 'python-freetype-py'
          'python-sourcemap' 'python-websocket-client' 'websockify'
          'python-wheel' 'npm' 'pypkjs')
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-hatchling')
-source=("https://files.pythonhosted.org/packages/89/46/a5f424d32f92968c448df7e3ff4e1eaa3f8ef6f9403679a37fb21dd8f1b0/$_name-$pkgver.tar.gz")
-sha256sums=('b79d5e43c4ce593eadab95dfb109ec7b652eb9e6ef1fdfea1e25681fa4c4d84f')
+source=("https://files.pythonhosted.org/packages/e3/56/5232f5f1b83f77b9d8e5d2bec9362fe24788cc5cc2f1865f390b3fe4572a/$_name-$pkgver.tar.gz")
+sha256sums=('168bf45c7ce4e2bbfaf16d2fc4e7ceee3fa3e5bd45c7b075da74be79cfd21c0b')
 
 build() {
   cd "$_name-$pkgver"
