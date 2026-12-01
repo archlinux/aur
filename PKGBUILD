@@ -2,10 +2,10 @@
 
 pkgname=python-unsloth
 _pkgname=unsloth
-pkgver=2026.11.9
+pkgver=2026.11.13
 # Upstream's Studio tag corresponds to 2026.11.5. This later commit
 # contains the 2026.11.9 Python release version in unsloth/_version.py.
-_commit=e581061a11dd2cc74fc56380ae2f617b4cf6a498
+_commit=78eece71b32af0ef9cb351ebae0999e34b33c5ff
 _source="${_pkgname}-${_commit}"
 pkgrel=1
 pkgdesc="2-5x faster LLM fine-tuning with 70% less memory"
@@ -22,7 +22,7 @@ depends=(
     'glibc'
     'gcc-libs'
     'python'
-    'python-unsloth-zoo>=2026.11.8'
+    'python-unsloth-zoo>=2026.11.13'
     'python-pytorch>=2.4'
     'python-pytorch<2.16'
     'python-torchvision'
@@ -44,7 +44,7 @@ depends=(
     'python-peft>=0.18'
     'python-peft<1'
     'python-trl>=0.18.2'
-    'python-trl<=1.15.0'
+    'python-trl<=1.19.0'
     'python-huggingface-hub>=0.34'
     # Current Arch Hub 2.x is a compatibility trial, verified separately.
     # Its epoch is part of the package constraint.
@@ -199,7 +199,7 @@ source=(
     'oxc-notice-c71d239df91726fc519c.txt::https://raw.githubusercontent.com/cloudwego/sonic-rs/41ae6e8a5962da26eab34432d1412f35ea6d199e/licenses/LICENSE-sonic'
 )
 sha256sums=(
-    'b43ed4c3957bd2fb2a8c137b6bbf09f63648b6399239f8cd52a8e92002c7f4fe'
+    '6628ebb16b46932dc408152c82d002650e188cdde36d40f87dbc384b5b7e83fd'
     '25fd9c2f251904b0ff5547c3b6023b22295028ebb33d436f2070dc395965fe1a'
     '7a6a453af08875e984ef1addb673122b0232bf3979c282435a96111e1183aa3f'
     '6f76ab18ae09ee637f89058bedafcf3c031f31e289922e78e23d83af9c3b4fba'

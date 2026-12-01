@@ -1,6 +1,6 @@
 pkgbase = python-unsloth
 	pkgdesc = 2-5x faster LLM fine-tuning with 70% less memory
-	pkgver = 2026.11.9
+	pkgver = 2026.11.13
 	pkgrel = 1
 	url = https://github.com/unslothai/unsloth
 	arch = x86_64
@@ -38,7 +38,7 @@ pkgbase = python-unsloth
 	depends = glibc
 	depends = gcc-libs
 	depends = python
-	depends = python-unsloth-zoo>=2026.11.8
+	depends = python-unsloth-zoo>=2026.11.13
 	depends = python-pytorch>=2.4
 	depends = python-pytorch<2.16
 	depends = python-torchvision
@@ -59,7 +59,7 @@ pkgbase = python-unsloth
 	depends = python-peft>=0.18
 	depends = python-peft<1
 	depends = python-trl>=0.18.2
-	depends = python-trl<=1.15.0
+	depends = python-trl<=1.19.0
 	depends = python-huggingface-hub>=0.34
 	depends = python-huggingface-hub<1:3
 	depends = python-hf-transfer
@@ -113,7 +113,7 @@ pkgbase = python-unsloth
 	options = !strip
 	options = !debug
 	options = !lto
-	source = unsloth-e581061a11dd2cc74fc56380ae2f617b4cf6a498.tar.gz::https://github.com/unslothai/unsloth/archive/e581061a11dd2cc74fc56380ae2f617b4cf6a498.tar.gz
+	source = unsloth-78eece71b32af0ef9cb351ebae0999e34b33c5ff.tar.gz::https://github.com/unslothai/unsloth/archive/78eece71b32af0ef9cb351ebae0999e34b33c5ff.tar.gz
 	source = frontend-runtime-inventory.ts
 	source = frontend-vite.config.ts
 	source = arch-torchvision-pair.patch
@@ -184,7 +184,7 @@ pkgbase = python-unsloth
 	source = oxc-notice-95ced5ecf1133fbf41d4.txt::https://raw.githubusercontent.com/oxc-project/oxc-index-vec/8e09fe324eb6df02f56e4eacdfac958930300380/LICENSE
 	source = oxc-notice-b05785f9f18e6716bab6.txt::https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/MIT.txt
 	source = oxc-notice-c71d239df91726fc519c.txt::https://raw.githubusercontent.com/cloudwego/sonic-rs/41ae6e8a5962da26eab34432d1412f35ea6d199e/licenses/LICENSE-sonic
-	sha256sums = b43ed4c3957bd2fb2a8c137b6bbf09f63648b6399239f8cd52a8e92002c7f4fe
+	sha256sums = 6628ebb16b46932dc408152c82d002650e188cdde36d40f87dbc384b5b7e83fd
 	sha256sums = 25fd9c2f251904b0ff5547c3b6023b22295028ebb33d436f2070dc395965fe1a
 	sha256sums = 7a6a453af08875e984ef1addb673122b0232bf3979c282435a96111e1183aa3f
 	sha256sums = 6f76ab18ae09ee637f89058bedafcf3c031f31e289922e78e23d83af9c3b4fba
