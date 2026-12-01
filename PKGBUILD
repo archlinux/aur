@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=GenVisR
-_pkgver=1.44.0
+_pkgver=1.45.0
 pkgname=r-${_pkgname,,}
-pkgver=1.44.0
+pkgver=1.45.0
 pkgrel=1
 pkgdesc='Genomic Visualizations in R'
 arch=('any')
@@ -48,7 +48,7 @@ optdepends=(
   r-vdiffr
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('838b5261349a84b89d285b11c89817a49892610b9264c70803cbb39dc3e3f420')
+sha256sums=('eb53a51761b8b0d7bd8443b08e63ecbc3dd4cd38f058b18637091a780ac2492d')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"

@@ -1,6 +1,6 @@
 pkgbase = r-genvisr
 	pkgdesc = Genomic Visualizations in R
-	pkgver = 1.44.0
+	pkgver = 1.45.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/GenVisR
 	arch = any
@@ -39,7 +39,7 @@ pkgbase = r-genvisr
 	optdepends = r-txdb.hsapiens.ucsc.hg19.knowngene
 	optdepends = r-txdb.hsapiens.ucsc.hg38.knowngene
 	optdepends = r-vdiffr
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/GenVisR_1.44.0.tar.gz
-	sha256sums = 838b5261349a84b89d285b11c89817a49892610b9264c70803cbb39dc3e3f420
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/GenVisR_1.45.0.tar.gz
+	sha256sums = eb53a51761b8b0d7bd8443b08e63ecbc3dd4cd38f058b18637091a780ac2492d
 
 pkgname = r-genvisr
