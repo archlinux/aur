@@ -5,7 +5,7 @@ _pkgname=roborev
 pkgname=${_pkgname}-bin
 pkgdesc="Continuous background code review database for agents, work faster and smarter with accountability for every line of generated code."
 
-pkgver=0.76.0
+pkgver=0.77.0
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -26,10 +26,10 @@ source=("README-${pkgver}.md::${_urlraw}/README.md"
 		"LICENSE-${pkgver}::${_urlraw}/LICENSE")
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums=('c62e9d83c3eada5818edad463d32feadb540c33c8ee668ac70c85496a6d4026a'
+sha256sums=('4e6144cbfde3a8445c1be267b1dc64163c8931452c6786e8984811975628c4ce'
             'f7440e20d28e4a11ed8ede489f90405e038b4da4d9281bcb1540bf9cde5d9c71')
-sha256sums_x86_64=('572c1dfb6fb4a440960d21f4c968635a495b0e651c0046ee999074195737d4b6')
-sha256sums_aarch64=('5bf2fc55fa4150fd2690db9f95688bc13764f53b5e9b44e1a9987ae21b39bb23')
+sha256sums_x86_64=('09198803418b4bc3ee0f8ad87582196e38585cd45f836e517b322f9b6dd11c3f')
+sha256sums_aarch64=('9caafda2b1f7362932ee8e227815f69a4fa4484895110e09a127cb37da993f9b')
 
 
 package() {
