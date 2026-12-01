@@ -3,8 +3,8 @@
 
 pkgname=python-pettingzoo
 _name=${pkgname#python-}
-pkgver=1.27.0
-pkgrel=2
+pkgver=1.28.0
+pkgrel=1
 pkgdesc="Gymnasium for multi-agent reinforcement learning"
 arch=('any')
 url="https://pettingzoo.farama.org/"
@@ -36,7 +36,7 @@ optdepends=('python-pybox2d>=2.3.5: required for the SISL environments'
             'python-pytest>=8.0.0: required for the packaged environment API test helpers')
 _archive="PettingZoo-$pkgver"
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Farama-Foundation/PettingZoo/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('da691c5a4416c6a1664fa7f9c38babb6371923df14451e0bb05538cea55f88aa')
+sha256sums=('ad6245842385017c7fc6858481214a7b2291dc6ddc2a1224855262b6d05a579f')
 
 build() {
     cd "$srcdir/$_archive"
