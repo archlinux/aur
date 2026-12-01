@@ -9,7 +9,7 @@ pkgrel=1
 pkgdesc="Base widget and workflow definitions for Orange."
 arch=('any')
 url="http://orange.biolab.si/"
-license=('GPL3')
+license=('GPL-3.0-or-later')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel' 'python-trubar>=0.3.3')
 depends=('python'
          'python-matplotlib'
