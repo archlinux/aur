@@ -1,6 +1,6 @@
 pkgbase = lituus
 	pkgdesc = Settings app for Hyprland and other desktops without one
-	pkgver = 0.4.1
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/giosuel/lituus
 	arch = x86_64
@@ -35,7 +35,7 @@ pkgbase = lituus
 	optdepends = xdg-desktop-portal: file dialogs (certificates, VPN files, files to send)
 	optdepends = gnome-keyring: passwords kept "for me only" (or KWallet)
 	options = !debug
-	source = lituus-0.4.1.tar.gz::https://github.com/giosuel/lituus/archive/v0.4.1.tar.gz
-	sha256sums = 16c56aec57fb18f044ca416f896f1ef8f0ba83582547c13d436cb86f9279e085
+	source = lituus-0.5.0.tar.gz::https://github.com/giosuel/lituus/archive/v0.5.0.tar.gz
+	sha256sums = 7657f593e619a2be27b7a349ca0b7b000365c0c64b79351c8c6cb418b36e5499
 
 pkgname = lituus
