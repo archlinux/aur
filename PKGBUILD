@@ -3,7 +3,7 @@
 
 pkgname=layrics-git
 _pkgname=layrics
-pkgver=r126.304b1d3
+pkgver=r129.fd078fa
 pkgrel=1
 pkgdesc="Desktop lyrics overlay for Wayland — auto-synced with MPRIS players, with ASS and shader karaoke via asslayer"
 arch=('x86_64')
@@ -21,8 +21,8 @@ depends=(
   'python-diskcache'
   'python-pyaes'
   'python-appdirs'
-  'python-kara-templater>=1.2.2'
-  'python-kara-templater<2'
+  'python-kara-templater>=2.0.0'
+  'python-kara-templater<3'
 )
 makedepends=(
   'git'
