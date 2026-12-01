@@ -6,7 +6,7 @@
 
 pkgname=forskscope
 # Keep pkgver in sync with [workspace.package] version in Cargo.toml on each release.
-pkgver=0.203.0
+pkgver=0.204.0
 pkgrel=1
 pkgdesc="Local-first cross-platform diff and merge tool"
 arch=('x86_64')
@@ -28,7 +28,7 @@ source=("$pkgname-$pkgver.tar.gz::https://github.com/forskscope/forskscope/archi
 # here. This file is a template; do not copy it and run `makepkg -si`
 # expecting a verified download (see docs/src/users/installation.md's
 # Arch section for the supported path).
-sha256sums=('1757add6cba4d300ea92903b22c145933f708ddf9382eb7fa86f52ec75ccb69c')
+sha256sums=('b4d524026a61866078d4329157c1d61d2373e6816ddc8f3b329a64d8e225b0d0')
 
 build() {
     cd "$pkgname-$pkgver"
