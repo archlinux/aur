@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=gsean
-_pkgver=1.32.0
+_pkgver=1.34.0
 pkgname=r-${_pkgname,,}
-pkgver=1.32.0
+pkgver=1.34.0
 pkgrel=1
 pkgdesc='Gene Set Enrichment Analysis with Networks'
 arch=('x86_64')
@@ -25,7 +25,7 @@ optdepends=(
   r-wgcna
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('1aaab1fce9381e365498c12ee032b77bc43341165c39b76ab77c4f7fb58da1c2')
+sha256sums=('7cbfce142f83a6a8912ab370c84498c6d95cac7cd11a54cf42bf2c7b48729a25')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
