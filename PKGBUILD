@@ -5,7 +5,7 @@
 
 _pkgname=tailscale
 pkgname=derper-ipcert
-pkgver=1.104.4
+pkgver=1.104.7
 pkgrel=1
 pkgdesc="A tool that runs a custom Tailscale DERP server (IP certs version)"
 arch=('x86_64' 'aarch64')
@@ -30,7 +30,7 @@ source=("${pkgname}-v${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz"
         "derper.service"
         "openssl-cert-gen.sh"
         "openssl.cnf")
-sha256sums=('862f12b3177d5e961f2a86cf82fb1ff3551786afcaf95f2dc9a8318889f98732'
+sha256sums=('fa1c922b33d0f6db6b073800d7a62fa84081323d247b21547c63a98ed7ecac14'
             '8593d6c048f4174206cbac5d82810903eab8f0afef36c50be66a2c6018c9f988'
             'cda0c4e9b6e3be7ca4950ae43bd29588447eba7233e52ea067eb0215ee8eed18'
             '8473e7dde4617d2899f97e0f1716e2bfa780837486b3c8fe1f5a9f57c9c440d9'
