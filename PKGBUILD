@@ -3,7 +3,7 @@
 
 pkgname=media-crawler-git
 pkgver=r859.6b1f169
-pkgrel=3
+pkgrel=4
 # Commit pinned for reproducible builds; lilac moves it forward via
 # pre_build_script (see lilac.yaml). Source of truth: upstream main branch.
 _commit='6b1f1693af27026be53044c6f091859c158e7c7b'
@@ -94,7 +94,12 @@ prepare() {
 
 build() {
   cd "$srcdir/mediacrawler/webui"
-  npm ci
+  # registry.npmjs.org TLS connections get reset intermittently here; on
+  # failure retry via the npmmirror mirror — the lockfile integrity hashes
+  # still verify every tarball either way.
+  npm ci || npm ci \
+    --registry=https://registry.npmmirror.com \
+    --replace-registry-host=always
   npm run build
 }
 
