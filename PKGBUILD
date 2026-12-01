@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Finance terminal, in your terminal"
 
-pkgver=0.20.24
+pkgver=0.20.25
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,10 +29,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_gitname}-${arch[0]}-${pkgver}.gz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_barch[0]}.gz")
 source_aarch64=("${_gitname}-${arch[1]}-${pkgver}.gz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_barch[1]}.gz")
-sha256sums=('a4d8299e741547f1339ddc6f9c3302074f03385ceb36e52466ebdada012cc166'
+sha256sums=('abcaaffcac3d7f6a7aa3588ca9186639903467c67f06e2f7c75b00009798ccd1'
             '621768803b2a602fa8033ee7434d90bbda73622041c2bd26d7ce739485178728')
-sha256sums_x86_64=('c23669a8e281e4576902c8c3038e37bb61ca332ff7a7f79053055a7ca3a1d8fb')
-sha256sums_aarch64=('c493394d19d792d9d92ecee55fbd10e6ae4368edcd7a5148c5bb3c1433243826')
+sha256sums_x86_64=('e6cea8d9af3fba8fa2cd07a99cf382b72cd3e5c181bf3b1855e97db6b834aabe')
+sha256sums_aarch64=('f4e3d3dff27997ac97824ccbab8ab9e2285cfbc2ba564fcfac6218eac15c1254')
 
 
 package() {
