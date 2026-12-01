@@ -2,7 +2,7 @@
 # Contributor: matthias.lisin
 
 pkgname="mockery"
-pkgver=3.9.1
+pkgver=3.9.2
 pkgrel=1
 pkgdesc="A mock code autogenerator for Go"
 arch=(
@@ -33,7 +33,7 @@ _pkgsrc="${_url##*/}-${pkgver}"
 source=(
   "${_url}/archive/refs/tags/v${pkgver}/${_pkgsrc}.tar.gz"
 )
-sha256sums=('c73f648fac846b84cca2db017255faa4fd363f72a7a748f281e55d07ed6b3372')
+sha256sums=('99be2b46da10d1486e1a8860bf184a4098231b1e16894fb447b89ab61f236452')
 
 prepare() {
   export GOMODCACHE="${srcdir}/go-mod-cache"
