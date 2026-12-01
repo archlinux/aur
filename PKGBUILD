@@ -1,6 +1,6 @@
 # Maintainer: BonnyAD9 (Bonny4)
 pkgname=uamp-ffmpeg
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=4
 pkgdesc="Ffmpeg decoder plugin for uamp (Universal Advanced Audio Player)."
 arch=(x86_64)
@@ -11,7 +11,7 @@ makedepends=(git cargo)
 optdepends=()
 provides=()
 source=("https://github.com/BonnyAD9/uamp-ffmpeg/archive/refs/tags/v$pkgver.tar.gz")
-md5sums=('SKIP')
+md5sums=('d892dd873bf500a5bd71289bd4cd8c61')
 options=('!debug')
 
 build() {
