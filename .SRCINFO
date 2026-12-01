@@ -34,6 +34,7 @@ pkgbase = python-ultralytics
 	depends = yt-dlp
 	depends = python-onnx
 	depends = python-tensorflow
+	optdepends = ipython: notebook output for environment checks
 	source = python-ultralytics-8.4.224.tar.gz::https://github.com/ultralytics/ultralytics/archive/refs/tags/v8.4.224.tar.gz
 	sha256sums = c28298cdc8125f980f51ecea19e0af40b332fd22c4b3b759c6927598f2c1b35f
 
