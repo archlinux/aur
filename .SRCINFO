@@ -1,0 +1,16 @@
+pkgbase = roke
+	pkgdesc = Terminal todo and kanban app with vim keybindings and mouse support
+	pkgver = 0.5.1
+	pkgrel = 1
+	url = https://github.com/Aethar01/roke
+	arch = x86_64
+	arch = aarch64
+	license = MIT OR Apache-2.0
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	options = !lto
+	source = roke-0.5.1.tar.gz::https://github.com/Aethar01/roke/archive/refs/tags/v0.5.1.tar.gz
+	sha256sums = 1b7498b9dbd8bda61616cdf3ab21f687c845656ef3053487f44af43a0ebfc035
+
+pkgname = roke
