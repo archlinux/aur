@@ -5,7 +5,7 @@
 # Contributor: Grey Christoforo <first name at last name dot net>
 
 _pkgname=dada2
-_pkgver=1.40.0
+_pkgver=1.42.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -31,8 +31,8 @@ optdepends=(
   r-rmarkdown
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('7b804276d0f5e33f11d07da065b5a716')
-b2sums=('f516cae3fce2fee3e24176cc5001cf192a639ac861eb89f6aa63ec8a2ec74f9c4dbe52910dc78b6009b62b6a7d215cb18b63d697a8589d11724abcb43e04a0c1')
+md5sums=('7faa87a3433fe6af2ff831e6f8b3fd09')
+b2sums=('3408aba2a867dfcc2042f461eafce379c97332eda9149556c48bdf48b643e9233319bfedd98d5f1a9b5a0d6e1044812c65de5096be4bf4744bc574210d2c7b3f')
 
 build() {
   mkdir build

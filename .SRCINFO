@@ -1,6 +1,6 @@
 pkgbase = r-dada2
 	pkgdesc = Accurate, high-resolution sample inference from amplicon sequencing data
-	pkgver = 1.40.0
+	pkgver = 1.42.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/dada2
 	arch = x86_64
@@ -18,8 +18,8 @@ pkgbase = r-dada2
 	optdepends = r-biocstyle
 	optdepends = r-knitr
 	optdepends = r-rmarkdown
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/dada2_1.40.0.tar.gz
-	md5sums = 7b804276d0f5e33f11d07da065b5a716
-	b2sums = f516cae3fce2fee3e24176cc5001cf192a639ac861eb89f6aa63ec8a2ec74f9c4dbe52910dc78b6009b62b6a7d215cb18b63d697a8589d11724abcb43e04a0c1
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/dada2_1.42.0.tar.gz
+	md5sums = 7faa87a3433fe6af2ff831e6f8b3fd09
+	b2sums = 3408aba2a867dfcc2042f461eafce379c97332eda9149556c48bdf48b643e9233319bfedd98d5f1a9b5a0d6e1044812c65de5096be4bf4744bc574210d2c7b3f
 
 pkgname = r-dada2
