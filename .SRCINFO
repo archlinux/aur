@@ -1,0 +1,17 @@
+pkgbase = jiggy
+	pkgdesc = Minimalistic mouse jiggler
+	pkgver = 2.0.1
+	pkgrel = 1
+	url = https://github.com/0xdea/jiggy
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	depends = xdotool
+	options = !lto
+	source = jiggy-2.0.1.tar.gz::https://github.com/0xdea/jiggy/archive/refs/tags/v2.0.1.tar.gz
+	sha256sums = ef6deced3bc492dcf3bdbeb7673312670b7ef5410ec319334417458ece0bcb29
+
+pkgname = jiggy
