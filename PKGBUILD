@@ -2,7 +2,7 @@
 # Maintainer: Rafael Baboni Dominiquini <rafaeldominiquini at gmail dot com>
 pkgname=supercronic
 # renovate: datasource=github-releases depName=aptible/supercronic
-pkgver=0.2.51
+pkgver=0.2.52
 pkgrel=1
 pkgdesc='A crontab-compatible job runner, designed specifically to run in containers'
 arch=(aarch64 arm armv6h armv7h i686 pentium4 riscv64 x86_64)
@@ -22,7 +22,7 @@ options=(
 	!emptydirs # Remove empty directories from package because why not
 )
 source=("${pkgname}::git+https://github.com/aptible/${pkgname}.git#tag=v${pkgver}")
-b2sums=('985c9d2930bbf2d339a1fe6d3434b731f19ab09204047d1d1491f3c274aab65d9a4f17f05ea0433ea36c945220630306b50f826db9bf640d4794f024bb57e5f5')
+b2sums=('338653715d763e9d3e1d20a61342aea1e3c5dfbd6d46c5c1659d3bf1b5278162e6de9d937d2d37f6da35d64586c8bc99bad709a2db291b4a55b29af587f2e9b6')
 
 build() {
 	export GOPATH="${srcdir}/gopath/"

@@ -1,6 +1,6 @@
 pkgbase = supercronic
 	pkgdesc = A crontab-compatible job runner, designed specifically to run in containers
-	pkgver = 0.2.51
+	pkgver = 0.2.52
 	pkgrel = 1
 	url = https://github.com/aptible/supercronic
 	arch = aarch64
@@ -19,7 +19,7 @@ pkgbase = supercronic
 	conflicts = supercronic-git
 	options = !strip
 	options = !emptydirs
-	source = supercronic::git+https://github.com/aptible/supercronic.git#tag=v0.2.51
-	b2sums = 985c9d2930bbf2d339a1fe6d3434b731f19ab09204047d1d1491f3c274aab65d9a4f17f05ea0433ea36c945220630306b50f826db9bf640d4794f024bb57e5f5
+	source = supercronic::git+https://github.com/aptible/supercronic.git#tag=v0.2.52
+	b2sums = 338653715d763e9d3e1d20a61342aea1e3c5dfbd6d46c5c1659d3bf1b5278162e6de9d937d2d37f6da35d64586c8bc99bad709a2db291b4a55b29af587f2e9b6
 
 pkgname = supercronic
