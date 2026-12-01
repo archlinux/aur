@@ -3,7 +3,7 @@
 
 pkgname='python-strictdoc'
 _name=${pkgname#python-}
-pkgver=0.32.3
+pkgver=0.32.4
 pkgrel=1
 pkgdesc="Software for technical documentation and requirements management."
 url="https://github.com/strictdoc-project/strictdoc"
@@ -41,7 +41,7 @@ makedepends=('python-pipreqs' 'python-setuptools')
 license=('Apache-2.0')
 arch=('any')
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/${_name}/${_name}-${pkgver}.tar.gz")
-sha512sums=('4cba08481de1d03e61e76c13963a1e10e9fb4106c9fb6e4c2659c0c19ca56cb7b7796cdac17eb489b7c57b3fe09c55cbc2be6f1bdca3cbe362df781031b07dd0')
+sha512sums=('1297e6c2f0637afa91e8bb51326494039eec765dd61ddd0b0c0bca22773e4647b04f2554f3cd1a0e84071152de42390bbd4a29baf205944dad1bc1b97919f85b')
 
 build() {
 	cd "${srcdir}/${_name}-${pkgver}"
