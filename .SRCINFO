@@ -1,6 +1,6 @@
 pkgbase = memex-bin
 	pkgdesc = Search and resume Claude Code, Codex, Pi, OpenCode, Copilot and Cursor transcripts (prebuilt binary)
-	pkgver = 0.34.0
+	pkgver = 0.36.0
 	pkgrel = 1
 	url = https://github.com/nicosuave/memex
 	arch = x86_64
@@ -9,14 +9,15 @@ pkgbase = memex-bin
 	depends = glibc
 	depends = libgcc
 	depends = libstdc++
-	depends = openssl
+	depends = libcrypto.so=3-64
+	depends = libssl.so=3-64
 	provides = memex
 	conflicts = memex
-	source = LICENSE-0.34.0::https://raw.githubusercontent.com/nicosuave/memex/v0.34.0/LICENSE
+	source = LICENSE-0.36.0::https://raw.githubusercontent.com/nicosuave/memex/v0.36.0/LICENSE
 	sha256sums = 9a5ac0bc0f2967d314a6b4d69e503a90660b24ef145fc465d80b49906ddfd11b
-	source_x86_64 = memex-bin-0.34.0-x86_64.tar.gz::https://github.com/nicosuave/memex/releases/download/v0.34.0/memex-0.34.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 41305ab7ba633e9578f2e48da8e6f4e9923dc6e9db93c56ee91c6072c77850cc
-	source_aarch64 = memex-bin-0.34.0-aarch64.tar.gz::https://github.com/nicosuave/memex/releases/download/v0.34.0/memex-0.34.0-linux-arm64.tar.gz
-	sha256sums_aarch64 = ba685681cff19468ce35ab9449d47045c4f51723e2c7e9adf6177f4f751d1cfa
+	source_x86_64 = memex-bin-0.36.0-x86_64.tar.gz::https://github.com/nicosuave/memex/releases/download/v0.36.0/memex-0.36.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = eafa2d1f215ba3a1c1dafd9bf16eb10f46a4fd7c66c2f9f4b34c20f756a70876
+	source_aarch64 = memex-bin-0.36.0-aarch64.tar.gz::https://github.com/nicosuave/memex/releases/download/v0.36.0/memex-0.36.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 43a99dd163cbf1fcabd0060c183d13f2915bc00aa0d9deeae0488f2cf84eb78a
 
 pkgname = memex-bin
