@@ -1,5 +1,5 @@
 pkgname=vercel
-pkgver=68.0.0
+pkgver=68.1.0
 pkgrel=1
 pkgdesc="The command line interface for Vercel"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ makedepends=('npm' 'jq')
 options=('!strip' '!debug')
 source=(http://registry.npmjs.org/$pkgname/-/$pkgname-$pkgver.tgz)
 noextract=($pkgname-$pkgver.tgz)
-sha256sums=('b1d699966d8dd25bdd64b003a07e4b4e2db55bda191ed04b2675274686e71a20')
+sha256sums=('c14408cc2f6050fd2831fa72c09233dc52e94da6c20014eacb3258b703a5be32')
 
 # For more info about this package see:
 # https://wiki.archlinux.org/index.php/Node.js_package_guidelines
