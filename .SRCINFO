@@ -1,0 +1,31 @@
+pkgbase = sweeter-git
+	pkgdesc = Graphical greeter for greetd (git)
+	pkgver = r51.6c5bb3c
+	pkgrel = 1
+	url = https://github.com/sweetwm/sweeter
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = git
+	makedepends = meson
+	makedepends = ninja
+	makedepends = pkgconf
+	makedepends = wayland-protocols
+	makedepends = scdoc
+	depends = glibc
+	depends = wayland
+	depends = libxkbcommon
+	depends = cairo
+	depends = pango
+	depends = glib2
+	depends = libjpeg-turbo
+	depends = greetd
+	depends = cage
+	optdepends = inter-font: the font the default theme asks for
+	provides = sweeter=r51.6c5bb3c
+	conflicts = sweeter
+	options = !debug
+	backup = etc/sweeter/config.toml
+	source = sweeter::git+https://github.com/sweetwm/sweeter.git
+	sha256sums = SKIP
+
+pkgname = sweeter-git
