@@ -1,7 +1,7 @@
 # Maintainer: Kcocoa <kamforzn2@proton.me>
 
 pkgname=cpa-usage-keeper-systemd-bin
-pkgver=2.1.2
+pkgver=2.2.0
 pkgrel=1
 pkgdesc="CPA usage persistence and analytics dashboard (prebuilt binary with systemd service)"
 arch=('x86_64' 'aarch64')
@@ -28,8 +28,8 @@ source_aarch64=(
 sha256sums=('bb8358668d819291ca111df9ba81dbbbcc7ee47f2bae22fce8da616aca2a2ad7'
             '881ae236ce3f3e5c1bf8aa806a288ac67accf1a0bb848fd4baa3d16df84d81a0'
             '69319d4ab7251749afddd8cdb697020a438b18e93edc6bfaac7db4ebe10608cd')
-sha256sums_x86_64=('cb63f75a2ab66f5027da64e8c3fd87161a482d554c33bbe9f707acd1943b8711')
-sha256sums_aarch64=('0c493b874c22b18d098d21be5cafdb08a99098b102cbc6495023a8b8d41dea0c')
+sha256sums_x86_64=('a66ec2d4acd23fafb4ffc1c4ab698338c390fce086cd461b9a4a479d31cbb67a')
+sha256sums_aarch64=('80f6d7a7d5dd509f8e03d5b6d6824b4799f2ec4bd7e4c0c64c1b2f5ae78be077')
 
 package() {
   local _pkgdir
