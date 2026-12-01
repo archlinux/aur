@@ -1,4 +1,4 @@
-*.tar.zst
+*.tar.*
 *.zip
 LICENSE*
 pkg/

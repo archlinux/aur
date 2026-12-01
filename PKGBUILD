@@ -6,8 +6,8 @@ pkgname="${_pkgbase}-bin"
 pkgdesc='A rust written ziso compressor with multipple threads support'
 url='https://github.com/Danixu/ziso_compressor_rust'
 license=('Apache-2.0')
-pkgver='1.0.1'
-pkgrel='2'
+pkgver='1.0.2'
+pkgrel='1'
 arch=('x86_64')
 provides=("$_bin")
 conflict=("$_bin")
@@ -18,10 +18,8 @@ source=(
 	"${_src}.zip::${url}/releases/download/v${pkgver}/ziso-linux-x64-glibc.zip"
 	"${_license}::https://raw.githubusercontent.com/Danixu/ziso_compressor_rust/refs/tags/v${pkgver}/LICENSE"
 )
-b2sums=(
-	'378d1571b04be56fc27caff1e96e8a9c61215444ec1db11df97880699659a431e5daeaf7106ec74257880d99924fc76cbe58086d2e0c820d398cabda028cbbdb'
-	'7e49a6bd1b1d8756ff8516fa4c7ec9503cfc2955ae12f53ded3332e82e5b2cef1bae036578a020f493ab642029424938cc6a5435cb2ee07c5d3c717e396e40ef'
-)
+b2sums=('f597d6fe16ebdcc93679e475444c5423404f225dededb3e51e9f1352e4b2a3ff7c6dd6f8096b1d0b0c2ca58f21134583ca0be9ebe7a2c85041747dc48717c74f'
+	'7e49a6bd1b1d8756ff8516fa4c7ec9503cfc2955ae12f53ded3332e82e5b2cef1bae036578a020f493ab642029424938cc6a5435cb2ee07c5d3c717e396e40ef')
 
 package() {
 	cd "${srcdir}" || exit
