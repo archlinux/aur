@@ -1,6 +1,6 @@
 pkgbase = nuvio-linux-git
 	pkgdesc = Nuvio desktop media player — upstream source packaged for Arch Linux (git)
-	pkgver = r4455.g04c94b543
+	pkgver = r4587.gba5fa7735
 	pkgrel = 1
 	url = https://github.com/NuvioMedia/NuvioDesktop
 	install = nuvio-linux-git.install
@@ -15,6 +15,9 @@ pkgbase = nuvio-linux-git
 	makedepends = libxcomposite
 	makedepends = libxext
 	makedepends = cmake
+	makedepends = android-sdk
+	makedepends = android-platform
+	makedepends = android-sdk-build-tools
 	depends = mpv
 	depends = webkit2gtk-4.1
 	depends = gtk3

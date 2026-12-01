@@ -13,14 +13,14 @@
 # webkit2gtk-4.1 headers at build time.
 
 pkgname=nuvio-linux-git
-pkgver=r4455.g04c94b543
+pkgver=r4587.gba5fa7735
 pkgrel=1
 pkgdesc="Nuvio desktop media player — upstream source packaged for Arch Linux (git)"
 arch=('x86_64')
 url="https://github.com/NuvioMedia/NuvioDesktop"
 license=('GPL3')
 depends=('mpv' 'webkit2gtk-4.1' 'gtk3' 'glibc' 'gcc-libs' 'libx11' 'libxcomposite' 'libxext' 'libxrender' 'libxi' 'libxtst')
-makedepends=('git' 'jdk21-temurin' 'gcc' 'mpv' 'webkit2gtk-4.1' 'gtk3' 'libxcomposite' 'libxext' 'cmake')
+makedepends=('git' 'jdk21-temurin' 'gcc' 'mpv' 'webkit2gtk-4.1' 'gtk3' 'libxcomposite' 'libxext' 'cmake' 'android-sdk' 'android-platform' 'android-sdk-build-tools')
 install=nuvio-linux-git.install
 provides=('nuvio-linux')
 conflicts=('nuvio-linux' 'nuvio-linux-bin')
@@ -57,6 +57,9 @@ build() {
   # Baseline x86-64 JDK (Temurin 21 LTS, AUR) — set unconditionally so the
   # bundled jpackage runtime stays portable (never a -march=v3|v4 JDK build).
   export JAVA_HOME="/usr/lib/jvm/java-21-temurin"
+  # Android SDK — required at Gradle configuration time since upstream
+  # 0.1.41-alpha (`:baselineprofile` module), even for desktop-only builds.
+  export ANDROID_HOME="/opt/android-sdk"
 
   # generateRuntimeConfigs requires local.properties to exist (it is gitignored
   # and absent from the archive); write the public Supabase client config so
