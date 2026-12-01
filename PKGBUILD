@@ -2,14 +2,17 @@
 
 pkgname=trctl
 pkgdesc="A transmission daemon CLI"
-url="https://github.com/user827/trctl.git"
+url="https://github.com/user827/trctl"
 pkgver=2.7.10
 pkgrel=1
-arch=('any')
-license=('Apache')
-source=("$pkgname::git+$url#tag=v${pkgver}?signed")
-optdepends=('s-nail')
-makedepends=('mold')
+arch=('x86_64')
+license=('Apache-2.0')
+source=("$pkgname::git+$url.git#tag=v${pkgver}?signed")
+# the scripts use rsync, flock from util-linux and systemd-cat
+depends=(gcc-libs glibc sqlite bash coreutils findutils rsync util-linux systemd)
+optdepends=('transmission-cli: the daemon, when it runs on this host'
+            's-nail: mail when a torrent has completed')
+makedepends=(cargo git mold)
 sha256sums=(SKIP)
 validpgpkeys=(D47AF080A89B17BA083053B68DFE60B7327D52D6) # user827
 options=(strip)
