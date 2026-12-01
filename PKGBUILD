@@ -1,6 +1,6 @@
 # Maintainer: Matteo Giordano <mail at matteogiordano dot me>
 pkgname="sabiql"
-pkgver=3.2.0
+pkgver=3.3.0
 pkgrel=1
 pkgdesc="A fast, driver-less TUI to browse, query, and edit PostgreSQL databases"
 arch=("x86_64")
@@ -11,7 +11,7 @@ makedepends=('cargo')
 optdepends=('graphviz: for ER diagrams')
 options=(!lto)
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha512sums=('95b411d5433cf2fdda0d6216fdec068fe1e7123fe98f0fb4927e568202be9c71d8072af85b3f005726727158dcf5d3612275aca46322756dff484c10cfa230af')
+sha512sums=('d45c46afb3eb32b3b8fd5b6d90bcc6b8afe8501e597cf299d3f5366c08fd924b03771fc899b8a0a2e96770b9554ac9191477966592ec456bda85e4233f1f1055')
 
 build() {
 	cd "$pkgname-$pkgver"
