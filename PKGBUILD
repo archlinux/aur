@@ -1,6 +1,6 @@
 # Maintainer: chenpi11 <chenpi11@users.noreply.github.com>
 pkgname=sub-store-git
-pkgver=2.42.6.r0.g1f0318bc
+pkgver=2.44.35.r0.g08b272c5
 pkgrel=1
 pkgdesc='Advanced Subscription Manager for QX, Loon, Surge, Stash, Egern and Shadowrocket (git)'
 arch=('any')
