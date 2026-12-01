@@ -1,6 +1,6 @@
 pkgbase = clacks
 	pkgdesc = Encrypted, self-hosted sync for AI coding sessions
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/rodneyosodo/clacks
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = clacks
 	makedepends = go
 	optdepends = opencode: the sessions clacks syncs
 	conflicts = clacks-bin
-	source = clacks-0.2.1.tar.gz::https://github.com/rodneyosodo/clacks/archive/refs/tags/v0.2.1.tar.gz
+	source = clacks-0.2.2.tar.gz::https://github.com/rodneyosodo/clacks/archive/refs/tags/v0.2.2.tar.gz
 	source = clacks.service
-	sha256sums = e94c1393804208ebab0d0dfddce8621576d58bd6437e74b102a5c924fac10bad
+	sha256sums = 06ba87a013272fc425adb46c85844ac82cc1dd656a2f252fac684e3990eb8492
 	sha256sums = f40acb644896600724a249e5d6b261ff38bcd3adffd70cc9034961f17681999f
 
 pkgname = clacks
