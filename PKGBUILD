@@ -2,7 +2,7 @@
 # Contributor: janosmiko <janosmiko@users.noreply.github.com>
 
 pkgname=lfk
-pkgver=0.19.21
+pkgver=0.19.22
 pkgrel=1
 pkgdesc='Lightning Fast Kubernetes navigator - keyboard-focused TUI for managing K8s clusters'
 url='https://github.com/janosmiko/lfk'
@@ -14,7 +14,7 @@ optdepends=(
     'helm: Helm release management'
     'trivy: Container image vulnerability scanning')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('2b1d78a9c8190df2c15d7c4514883125d809d9d80598b51a6c7109fc37f19c28')
+sha256sums=('e9a619fb95899ada12a9f2e0307dbb05777fd89035ac1a5b59d4a8c74fca61c6')
 
 prepare() {
     cd "$pkgname-$pkgver"
