@@ -1,6 +1,6 @@
 pkgbase = rustgis
 	pkgdesc = open-source GIS in pure Rust for mapping, analyzing and sharing geospatial data
-	pkgver = 0.8.0
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://rustgis.app/
 	arch = x86_64
@@ -8,8 +8,8 @@ pkgbase = rustgis
 	makedepends = cargo
 	depends = glibc
 	depends = libgcc
-	source = https://github.com/opengeos/RustGIS/archive/refs/tags/v0.8.0/RustGIS-0.8.0.tar.gz
-	sha256sums = b4b70573438992a11236ceca0da59988287f85b7dd698bfb34ed699855b6965a
+	source = https://github.com/opengeos/RustGIS/archive/refs/tags/v0.9.0/RustGIS-0.9.0.tar.gz
+	sha256sums = 079e7c95bc6c29059cfcc3fa6c338f5b7af1b2be9bdb3d78ddeb3245e0dd7c30
 
 pkgname = rustgis
 	depends = glibc
