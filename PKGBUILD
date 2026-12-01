@@ -1,0 +1,31 @@
+# Maintainer: Kaarel <github.com/kaareloun>
+# Installs the prebuilt beacon binary from the GitHub release. Updated by .github/workflows/release.yml.
+pkgname=soroi-beacon-bin
+_app=beacon
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="A fast keyboard launcher: apps, calculator, system commands and Claude, with Rosé Pine themes (prebuilt binary)"
+arch=('x86_64')
+url="https://github.com/soroistack/soroi-desktop"
+license=('MIT')
+depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcursor' 'libxi' 'libxrandr')
+optdepends=('claude-code: ask Claude from the launcher' 'wl-clipboard: copy results and clipboard history')
+provides=('soroi-beacon')
+conflicts=('soroi-beacon' 'beacon')
+options=('!debug')
+source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
+sha256sums_x86_64=('480cb7ac7b46b211c5a576af1efe4c10e97525d84d104f2bb8e918544d1dfd1b')
+
+package() {
+  cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
+  install -Dm755 beacon "$pkgdir/usr/bin/beacon"
+  install -Dm644 beacon.desktop "$pkgdir/usr/share/applications/beacon.desktop"
+  for s in 32 48 64 128 256 512; do
+    install -Dm644 "icons/beacon-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/beacon.png"
+  done
+  install -Dm644 icon.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/beacon.svg"
+  # Some launchers look in pixmaps only.
+  install -Dm644 icons/beacon-256.png "$pkgdir/usr/share/pixmaps/beacon.png"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}
