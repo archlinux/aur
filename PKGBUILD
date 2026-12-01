@@ -5,7 +5,7 @@
 
 pkgbase=xzram
 pkgname=('xzram' 'xzram-gui')
-pkgver=0.7.6
+pkgver=0.7.8
 pkgrel=1
 pkgdesc="Cross-distro Linux swap management (zram, swap files, sysctl tuning)"
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,9 @@ _srcname=XZram
 source=("$_srcname-$pkgver.tar.gz::https://github.com/asafelobotomy/XZram/archive/refs/tags/v$pkgver.tar.gz")
 # Pinned from the published v$pkgver tag archive (release CI: scripts/ci-aur-package.sh
 # AUR_MODE=release). Re-pin on every version bump.
-sha256sums=('655a12b3f112ff60e5554e2148b03fffcb065d39bb27d3971519b067a82270a4')
+sha256sums=('da52e304ee512680debe20c87d72d81465c02ade13db0944e9c1db08b714f087')
+
+conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
 prepare() {
   cd "$_srcname-$pkgver"
@@ -51,14 +53,24 @@ package_xzram() {
   cd "$_srcname-$pkgver"
   local target="${CARGO_TARGET_DIR:-$srcdir/target}"
   install -Dm755 "$target/release/xzram" "$pkgdir/usr/bin/xzram"
-  install -Dm755 "$target/release/xzram-helper" "$pkgdir/usr/libexec/xzram-helper"
-  install -Dm755 "$target/release/xzramd" "$pkgdir/usr/libexec/xzramd"
+  # Arch has no /usr/libexec: the helper and daemon go in /usr/lib/xzram, and the
+  # polkit policy, D-Bus service and unit that name them are pointed there below.
+  install -Dm755 "$target/release/xzram-helper" "$pkgdir/usr/lib/xzram/xzram-helper"
+  install -Dm755 "$target/release/xzramd" "$pkgdir/usr/lib/xzram/xzramd"
   install -Dm644 data/io.github.xzram.policy "$pkgdir/usr/share/polkit-1/actions/io.github.xzram.policy"
   install -Dm644 data/bash-completion/xzram "$pkgdir/usr/share/bash-completion/completions/xzram"
   install -Dm644 data/io.github.XZram.service "$pkgdir/usr/lib/systemd/system/xzramd.service"
   install -Dm644 data/io.github.XZram.conf "$pkgdir/usr/share/dbus-1/system.d/io.github.XZram.conf"
   install -Dm644 data/dbus-1/system-services/io.github.XZram1.service \
     "$pkgdir/usr/share/dbus-1/system-services/io.github.XZram1.service"
+  sed -i 's|/usr/libexec/|/usr/lib/xzram/|g' \
+    "$pkgdir/usr/share/polkit-1/actions/io.github.xzram.policy" \
+    "$pkgdir/usr/lib/systemd/system/xzramd.service" \
+    "$pkgdir/usr/share/dbus-1/system-services/io.github.XZram1.service"
+  if grep -rq /usr/libexec "$pkgdir/usr/share/polkit-1" "$pkgdir/usr/lib/systemd" "$pkgdir/usr/share/dbus-1"; then
+    echo "a packaged file still names /usr/libexec" >&2
+    return 1
+  fi
   install -Dm644 docs/SCOPE.md "$pkgdir/usr/share/doc/xzram/SCOPE.md"
   install -Dm644 docs/SNAPSHOTS.md "$pkgdir/usr/share/doc/xzram/SNAPSHOTS.md"
   install -Dm644 -t "$pkgdir/usr/share/uq/settings/pages/xzram" uq/pages/xzram/*
@@ -66,7 +78,7 @@ package_xzram() {
 }
 
 package_xzram-gui() {
-  depends=('xzram' 'qt6-base' 'hicolor-icon-theme')
+  depends=("xzram=$pkgver-$pkgrel" 'qt6-base' 'hicolor-icon-theme')
   pkgdesc="Qt6 GUI for XZram swap management"
 
   cd "$_srcname-$pkgver"
