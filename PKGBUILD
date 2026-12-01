@@ -1,7 +1,7 @@
 # Maintainer: Athulkrishna <athulkrishnasv2015@gmail.com>
 pkgname=pdfcraft-bin
 _pkgname=pdfcraft
-pkgver=0.23.0
+pkgver=0.23.1
 pkgrel=1
 pkgdesc="Open-source native PDF workbench, Acrobat alternative (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ conflicts=("$_pkgname")
 options=('!strip')
 source_x86_64=("$_pkgname-$pkgver-linux-x86_64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-linux-aarch64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-aarch64.tar.gz")
-sha256sums_x86_64=('4ede3dbc965cb7c7a51392a838cef0551f1737b1d8a4b918e6d1bbd88374e4bc')
-sha256sums_aarch64=('e8b6c48fe9d2651db5aa317d73292067b4f05eec4e2261773e814e2ca593abe6')
+sha256sums_x86_64=('cba2b9f42538ed808bd07e3a4f526d7ebbd73a3f695b0b5d49232eefc8cd9435')
+sha256sums_aarch64=('04c6105954c2d86f9a0190cfcdc2fa54abaa650b3752969257af7aa148d650a2')
 
 package() {
 	local _root="$srcdir/$_pkgname-$pkgver-linux-$CARCH"
