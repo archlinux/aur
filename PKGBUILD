@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=nzbfast-bin
-pkgver=1.10.0
+pkgver=1.11.0
 pkgrel=1
 pkgdesc="Fast Usenet downloader"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/nzbfast-${pkgver}-linux-x64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/nzbfast-${pkgver}-linux-arm64.tar.gz")
-sha256sums_x86_64=('315963fa5a11fefbeef3d7a78a6ce86df7597ef7bfd1959139a84678b86f8592')
-sha256sums_aarch64=('bc5775f146a435cec79c67b3de2551579012dbdd4f56b36a5c30a6e41bc44f2c')
+sha256sums_x86_64=('6bdea8a44cf69c21888af602bcd80a2289a1201faa12e9bf1a7f05ced816e714')
+sha256sums_aarch64=('3961b61578c1fa7a4b1da1e91c2b488d90c57be9045e5e337c7c81827a61712e')
 
 package() {
   local _dir

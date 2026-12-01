@@ -1,6 +1,6 @@
 pkgbase = nzbfast-bin
 	pkgdesc = Fast Usenet downloader
-	pkgver = 1.10.0
+	pkgver = 1.11.0
 	pkgrel = 1
 	url = https://github.com/nzbfast/nzbfast
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = nzbfast-bin
 	provides = nzbfast
 	conflicts = nzbfast
 	options = !debug
-	source_x86_64 = nzbfast-bin-1.10.0-x86_64.tar.gz::https://github.com/nzbfast/nzbfast/releases/download/v1.10.0/nzbfast-1.10.0-linux-x64.tar.gz
-	sha256sums_x86_64 = 315963fa5a11fefbeef3d7a78a6ce86df7597ef7bfd1959139a84678b86f8592
-	source_aarch64 = nzbfast-bin-1.10.0-aarch64.tar.gz::https://github.com/nzbfast/nzbfast/releases/download/v1.10.0/nzbfast-1.10.0-linux-arm64.tar.gz
-	sha256sums_aarch64 = bc5775f146a435cec79c67b3de2551579012dbdd4f56b36a5c30a6e41bc44f2c
+	source_x86_64 = nzbfast-bin-1.11.0-x86_64.tar.gz::https://github.com/nzbfast/nzbfast/releases/download/v1.11.0/nzbfast-1.11.0-linux-x64.tar.gz
+	sha256sums_x86_64 = 6bdea8a44cf69c21888af602bcd80a2289a1201faa12e9bf1a7f05ced816e714
+	source_aarch64 = nzbfast-bin-1.11.0-aarch64.tar.gz::https://github.com/nzbfast/nzbfast/releases/download/v1.11.0/nzbfast-1.11.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 3961b61578c1fa7a4b1da1e91c2b488d90c57be9045e5e337c7c81827a61712e
 
 pkgname = nzbfast-bin
