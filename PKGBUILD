@@ -2,7 +2,7 @@
 pkgname=lerxu-bin
 _pkgname=Lerxu
 pkgver=3.2.4
-_electronversion=44
+_electronversion=45
 pkgrel=1
 pkgdesc="A modern download manager powered by the XferCore engine."
 arch=(
