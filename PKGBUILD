@@ -2,7 +2,7 @@
 # Maintainer: Blacktop <https://github.com/blacktop>
 
 pkgname='ipswd-bin'
-pkgver=3.1.757
+pkgver=3.1.758
 pkgrel=1
 pkgdesc='ipsw - Daemon'
 url='https://github.com/blacktop/ipsw'
@@ -13,10 +13,10 @@ conflicts=('ipsw')
 backup=('etc/ipsw.conf')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/blacktop/ipsw/releases/download/v${pkgver}/ipswd_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('98936d19566cef6c51a090517cce703af9f2457e1fab8e0ade07b4c8bbb47202')
+sha256sums_aarch64=('0f841716519f2edf8d265eff1fd7cae636c6c3c05531a1127fe5dc79e4225719')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/blacktop/ipsw/releases/download/v${pkgver}/ipswd_${pkgver}_linux_x86_64.tar.gz")
-sha256sums_x86_64=('b9c214088700b56e6e152909daffb0b18bbfc0864bf36fcfbf9b3f96c101a33b')
+sha256sums_x86_64=('36816ae26b8a66e63168d9a35bca128e5393dd80cc9f5c4ad092bfc3750b0769')
 
 package() {
   # bin
