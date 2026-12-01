@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=ReactomePA
-_pkgver=1.56.0
+_pkgver=2.0.0
 pkgname=r-${_pkgname,,}
-pkgver=1.56.0
+pkgver=2.0.0
 pkgrel=1
 pkgdesc='Reactome Pathway Analysis'
 arch=('any')
@@ -31,7 +31,7 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('e8c65e31c5725333002c12b630f0d68e5874892bab1f2f3da98ec9228fc0ef72')
+sha256sums=('6af329434c5501e0b968f15ba11afd5f2206c05e9aef67094783dc6b3ef17410')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"

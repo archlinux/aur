@@ -1,6 +1,6 @@
 pkgbase = r-reactomepa
 	pkgdesc = Reactome Pathway Analysis
-	pkgver = 1.56.0
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/ReactomePA
 	arch = any
@@ -22,7 +22,7 @@ pkgbase = r-reactomepa
 	optdepends = r-prettydoc
 	optdepends = r-rmarkdown
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/ReactomePA_1.56.0.tar.gz
-	sha256sums = e8c65e31c5725333002c12b630f0d68e5874892bab1f2f3da98ec9228fc0ef72
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/ReactomePA_2.0.0.tar.gz
+	sha256sums = 6af329434c5501e0b968f15ba11afd5f2206c05e9aef67094783dc6b3ef17410
 
 pkgname = r-reactomepa
