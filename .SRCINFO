@@ -1,0 +1,34 @@
+pkgbase = sshtune
+	pkgdesc = Edit, inspect and test OpenSSH client configuration
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/mfat/sshtune
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	license = LGPL-2.1-or-later
+	license = MIT
+	makedepends = meson
+	makedepends = ninja
+	makedepends = gettext
+	makedepends = desktop-file-utils
+	makedepends = appstream
+	makedepends = gobject-introspection
+	makedepends = zig>=0.17
+	makedepends = zig<0.18
+	depends = python
+	depends = gtk4
+	optdepends = gtksourceview5: highlighting in the Raw view
+	source = sshtune-0.1.0.tar.gz::https://github.com/mfat/sshtune/archive/refs/tags/v0.1.0.tar.gz
+	source = https://release.files.ghostty.org/libghostty-vt/1.0.0/libghostty-vt-1.0.0.tar.gz
+	source = https://release.files.ghostty.org/libghostty-vt/1.0.0/libghostty-vt-1.0.0-deps.tar.gz
+	sha256sums = a7dd186e6c6156d21e4832a4d991221a5f927f546f5e6bc036c3bd0b47e05d6a
+	sha256sums = 4a6ef758be721923e1969e7b81b443dcc92d8dd3fb5a39600c03a8817a753676
+	sha256sums = 4d5ea5e448e4c7ea8fb55ccbaa8668f2a97d44f438cee831e2b7ecd162d85c29
+
+pkgname = sshtune
+	depends = python
+	depends = gtk4
+	depends = python-gobject
+	depends = libadwaita
+	depends = openssh
