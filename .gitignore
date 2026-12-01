@@ -1,0 +1,4 @@
+src/
+pkg/
+libfprint-fpc-a921-git/
+*.pkg.tar.zst
