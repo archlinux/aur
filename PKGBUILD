@@ -8,7 +8,7 @@ declare -Ag _arch=(
 _Name="YoutubeDownloader"
 _pkgname="${_Name,,}"
 pkgname="${_pkgname}-bin"
-pkgver=1.17.1
+pkgver=1.17.2
 pkgrel=1
 pkgdesc="Downloads videos and playlists from YouTube"
 arch=(
@@ -54,12 +54,12 @@ noextract+=(
   \"\${source_${_carch}[@]%%::*}\"
 )"
 done
-sha256sums=('25b03493f9ca784164c7548bf0721a0957d8ad9d75d35e04cb90d85af0d3f2e6'
+sha256sums=('61764a2062734cfb832c58f9223227c4979227cffae8b0ad5a5a8e86a40b592c'
             '06a2eca61c197a7922ba1c3ac8f3e4bef1e1e9012e4a8690a7ef09cdcee70a3e'
             'e837359283bb6d1298fb7794a59ca2cc0e221c8da988905133996f719ccb32fa'
             'be88ad49e24853d8eb4fbc025d5df985b3cb1d8694f903600c16e5ef7c5e267d')
-sha256sums_aarch64=('d8bc6b8fad2094bce3ea6eee7876f504397c053d1fbe0e3552176f2ffe459bcb')
-sha256sums_x86_64=('17d8757253c9c817e215ff631b1a81817640358f7d759fa280b2321a9e79b9b0')
+sha256sums_aarch64=('3ccf057af17468a2fcce54b1320c5cd58dffe6b7728e31de316d5744ba201b3b')
+sha256sums_x86_64=('740059e1fdef86aaa0c253dac2d0d699c881f7ec6071f1507a850a8cc89ddba2')
 
 build() {
   cd "${srcdir}"
