@@ -3,7 +3,7 @@
 pkgname=bc250-control-center-git
 # pkgver() rewrites this from the cloned main branch on every build; the
 # value here is only what the AUR shows until publish-aur.sh refreshes it.
-pkgver=1.22.10.r151.g2600d20
+pkgver=1.23.1.r155.g797e389
 pkgrel=1
 pkgdesc='BC-250 monitoring, tuning and recovery control center'
 arch=('any')
@@ -25,7 +25,7 @@ depends=(
   'pciutils'
   'kmod'
 )
-makedepends=('git')
+makedepends=('git' 'python')
 optdepends=(
   'lm_sensors: additional hardware sensor discovery'
   'stress: CPU tuning stability checks'
