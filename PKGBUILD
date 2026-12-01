@@ -20,9 +20,14 @@ pkgver() {
     git describe --long --tags | sed -E 's/^v//;s/([^-]*-g)/r\1/;s/-/./g'
 }
 
+prepare() {
+    cd "$_reponame"
+    cargo fetch --locked --target host-tuple
+}
+
 build() {
     cd "$_reponame"
-    cargo build --release # --locked is omitted since the build fails with it.
+    cargo build --release --frozen
 }
 
 package() {
