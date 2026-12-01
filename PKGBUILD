@@ -4,8 +4,8 @@
 
 pkgname=mingw-w64-zstd
 _pkgname=zstd
-pkgver=1.5.7
-pkgrel=2
+pkgver=1.6.0
+pkgrel=1
 pkgdesc="Zstandard - Fast real-time compression algorithm (mingw-w64)"
 url="https://facebook.github.io/zstd/"
 arch=('any')
@@ -14,7 +14,7 @@ depends=('mingw-w64-crt')
 makedepends=('mingw-w64-cmake' 'ninja')
 options=('staticlibs' '!buildflags' '!strip')
 source=("${_pkgname}-${pkgver}.tar.gz::https://github.com/facebook/${_pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('37d7284556b20954e56e1ca85b80226768902e2edabd3b649e9e72c0c9012ee3')
+sha256sums=('289bb207935e5b4f241239f9832e665fa6b9636c3f87f479e125371e13842b8e')
 
 _architectures="i686-w64-mingw32 x86_64-w64-mingw32"
 
