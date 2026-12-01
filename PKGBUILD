@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=plyinteractions
-_pkgver=1.10.0
+_pkgver=1.12.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -43,8 +43,8 @@ optdepends=(
   r-tidyverse
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('234654b3e83c4b6b4b96147a94379726')
-b2sums=('9e19798be1dbb727daae7fdaa90ecdb1c9a2083005cbf6433c3c748b7c820a3df9f77500269e263c9e75f230d35b4b35f1355d0d2ce4554c5ac408ba4f291ea5')
+md5sums=('10b022499348970084bea1a965f280fe')
+b2sums=('531ac137d0435743e80ca0d62d1b3cf3c5fd9a546d7c9679ad976454e55064e8e9dbf192b6bc5ff2b02f48e39fc5865af681f211ae1cc5578564c8a8caf63b12')
 
 build() {
   mkdir build
