@@ -1,0 +1,24 @@
+pkgbase = hyprscreenshot-git
+	pkgdesc = A hyprtoolkit-based screenshot utility
+	pkgver = 0.0.1
+	pkgrel = 1
+	url = https://github.com/hyprwm/hyprscreenshot
+	arch = x86_64
+	arch = aarch64
+	license = BSD-3-Clause
+	makedepends = cmake
+	makedepends = git
+	makedepends = ninja
+	depends = cairo
+	depends = hyprtoolkit-git
+	depends = hyprutils-git
+	depends = libdrm
+	depends = libpng
+	depends = libxkbcommon
+	depends = pixman
+	provides = hyprscreenshot=0.0.1
+	conflicts = hyprscreenshot
+	source = hyprscreenshot::git+https://github.com/hyprwm/hyprscreenshot.git
+	sha256sums = SKIP
+
+pkgname = hyprscreenshot-git
