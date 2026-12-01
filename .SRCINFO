@@ -1,6 +1,6 @@
 pkgbase = python-entropack
 	pkgdesc = CUDA tensor compression library for PyTorch
-	pkgver = 0.1.8
+	pkgver = 0.1.9
 	pkgrel = 1
 	url = https://github.com/modelscope/entropack
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = python-entropack
 	depends = python-numpy>=1.23
 	depends = python-dahuffman>=0.4
 	depends = python-cupy>=14
-	source = python-entropack-137350a181526740dfafe4b1ea00bf56f4b18d45.tar.gz::https://github.com/modelscope/entropack/archive/137350a181526740dfafe4b1ea00bf56f4b18d45.tar.gz
-	sha256sums = 3c875c80d6ce4693b0ee2d54353a3530917ae6da342c713094a56c47441baa61
+	source = python-entropack-a483a3cb2186d9d844484889a5657654ed0f98d2.tar.gz::https://github.com/modelscope/entropack/archive/a483a3cb2186d9d844484889a5657654ed0f98d2.tar.gz
+	sha256sums = b5a28ca6457821e68c25955d41e98ff8bb41665bc0120d53816a4dd740b61c0e
 
 pkgname = python-entropack
