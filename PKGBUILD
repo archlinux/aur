@@ -1,7 +1,7 @@
 # Maintainer: Oguz Kagan Eren <oguzkaganeren@gmail.com>
 pkgname=sennheiser-control-git
 _pkgname=sennheiser-control
-pkgver=0.1.0.r1.g82e092a
+pkgver=0.1.0.r2.g1a58d49
 pkgrel=1
 pkgdesc="Local Bluetooth GAIA v3 controller for Sennheiser MOMENTUM 4/5, MTW 4/5, and ACCENTUM headsets built with Rust and gpui-kit"
 arch=('x86_64' 'aarch64')
