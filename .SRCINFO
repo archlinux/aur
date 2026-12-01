@@ -1,6 +1,6 @@
 pkgbase = playontv-git
 	pkgdesc = 10-foot TV launcher built in Lazarus/FPC (Qt6) with remote, gamepad, AntiMicroX, and PWA support
-	pkgver = r1.0000000
+	pkgver = r6.eec2df2
 	pkgrel = 1
 	url = https://github.com/nightranger73/PlayOnTV
 	arch = x86_64
