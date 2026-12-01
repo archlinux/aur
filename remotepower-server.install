@@ -21,8 +21,12 @@ _setup_msg() {
            # /etc/nginx/snippets/remotepower-locations.conf, which already
            # proxy_passes /api/ to the app server on 127.0.0.1:8090
            nginx -t && systemctl reload nginx
-      3) Create the first admin user:
-           remotepower-passwd
+      3) Sign in. The first start of the service created the account "admin" with
+         a random one-time password in /var/lib/remotepower/first-run-admin-password
+         (readable by root and the http user only):
+           sudo cat /var/lib/remotepower/first-run-admin-password
+         Choose your own password at the first sign-in; the file is deleted then.
+         To set a password from the console instead, run: remotepower-passwd
       4) Browse to your server and log in.
 
     SSH gateway (optional): this package does not include the gateway daemon.

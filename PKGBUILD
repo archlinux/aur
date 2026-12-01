@@ -1,6 +1,6 @@
 # Maintainer: Jakob Munch Overgaard <jmo@tvipper.com>
 pkgname=remotepower-server
-pkgver=8.0.0
+pkgver=8.0.2
 pkgrel=1
 pkgdesc='Self-hosted fleet-management server for RemotePower (nginx + gunicorn/Flask): dashboards, CVE/drift/compliance, monitoring, AI'
 arch=('any')
@@ -20,6 +20,8 @@ optdepends=(
   'python-psycopg: PostgreSQL storage backend for large / multi-node fleets'
   'postgresql: PostgreSQL storage backend for large / multi-node fleets'
   'python-websockets: agent push (wake-nudge) daemon — remotepower-push exits without it'
+  'python-asyncssh: SSH gateway and web terminal — remotepower-sshgw and remotepower-webterm exit without it'
+  'python-ldap3: LDAP sign-in'
 )
 backup=('etc/nginx/snippets/remotepower-locations.conf')
 install="$pkgname.install"
@@ -30,7 +32,7 @@ source=(
   "remotepower-$pkgver.tar.gz.asc::$url/releases/download/v$pkgver/remotepower-$pkgver.tar.gz.asc"
 )
 sha256sums=(
-  '740468233b14059feffc8e68ebaa473415178fb06a029a4fa47cc3cb13856a27'
+  '4e7247510326bb89049ef9564487fc6874aa661be3babbc6f621d27eced942f6'
   'SKIP'
 )
 validpgpkeys=('E7B5AD456728B8462A8B54BFD488AF115D2CCDBF')  # Jakob Munch Overgaard <jmo@tvipper.com>
