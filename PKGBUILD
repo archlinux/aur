@@ -6,7 +6,7 @@ pkgname=(
   subtitles-contact-sheet-qt-gui
 )
 _pkgname=subtitles_contact_sheet_qt
-pkgver=1.21
+pkgver=1.22
 pkgrel=1
 pkgdesc="Create subtitles/video contact sheets, previews, small animations, screenshots and thumbnails"
 arch=('x86_64')
@@ -17,7 +17,7 @@ makedepends=('pandoc-cli')
 optdepends=('ttf-dejavu: default font for scs')
 conflicts=('subtitles-contact-sheet-qt-cli-git' 'subtitles-contact-sheet-qt-gui-git')
 source=("${_pkgname}-${pkgver}.tar.gz::https://gitlab.com/vongooB9/${_pkgname}/-/archive/${pkgver}/${_pkgname}-${pkgver}.tar.gz")
-b2sums=('4ccfac1832261372fa8b415623a71c38f461a3fecdac8244f55a427e572add73d09589f125d5caac40bbcd4aa021d548c19c1bfc06a76bf4a5550238b0135b94')
+b2sums=('d9b2cdb20d4286ae2a4f95c87fa9b27b09acab5b012d59a893be34f38b13b96a0e4b2a9852bb7a7bd79eff773b40efdcdea7b255914bbfd53d67b47ff3590f2d')
 
 build() {
   cd "${srcdir}/${_pkgname}-${pkgver}"
