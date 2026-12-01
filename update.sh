@@ -40,6 +40,14 @@ curl -fsSL -o "$workdir/libphoenix.so" https://assets.sunbird.tools/plugins/libp
 loader_sha=$(sha256sum "$workdir/libphoenix.so" | cut -d' ' -f1)
 cp "$workdir/libphoenix.so" "libphoenix-$latest_loader.so"
 
+# The loader version ends in the short commit it was built from; pin the license text to it.
+sunbird_commit=$(curl -fsSL "https://api.github.com/repos/sunbird-tools/sunbird/commits/${latest_loader##*-}" | jq -r '.sha // empty')
+if [[ -z "$sunbird_commit" ]]; then
+	echo "Could not resolve the Sunbird commit for loader $latest_loader" >&2
+	exit 1
+fi
+license_sha=$(curl -fsSL "https://raw.githubusercontent.com/sunbird-tools/sunbird/$sunbird_commit/LICENSE" | sha256sum | cut -d' ' -f1)
+
 new_ver=$current_ver
 new_rel=$((current_rel + 1))
 
@@ -82,11 +90,17 @@ sed -i \
 	-e "/^sha256sums=/{n;s/'[0-9a-f]*'/'$loader_sha'/}" \
 	"$pkgbuild"
 
+# The license is the third source; its checksum sits on the third line of sha256sums.
+sed -i \
+	-e "s/^_sunbird=.*/_sunbird=$sunbird_commit/" \
+	-e "/^sha256sums=/{n;n;s/'[0-9a-f]*'/'$license_sha'/}" \
+	"$pkgbuild"
+
 makepkg --printsrcinfo >.SRCINFO
 
 echo "Verifying build"
 makepkg -f --clean
-rm -f ./*.pkg.tar.* ./*.AppImage ./libphoenix-*.so
+rm -f ./*.pkg.tar.* ./*.AppImage ./libphoenix-*.so ./*-LICENSE-*
 rm -rf pkg src
 
 git add "$pkgbuild" .SRCINFO
