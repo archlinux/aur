@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=fullsend-bin
-pkgver=0.57.1
+pkgver=0.58.0
 pkgrel=1
 pkgdesc="Autonomous agentic engineering CLI"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/fullsend_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/fullsend_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('ee159b9609ebe24497a0381d5a6f4c42d898f669fba111ec547ec0d3a6334be0')
-sha256sums_aarch64=('b20d6a3986bfb596c705a830c5e9df0f97c69dcb7b9e432eb1291c5ad4761c3a')
+sha256sums_x86_64=('bf2ed878f4817690b2d231db6ab7a3ee1322a6b803234b06028656dbe2b3c15f')
+sha256sums_aarch64=('4fff7360bcdc20bff0e3f25fd1e67e6b43ef7a00d79578acad8b532e62876e69')
 
 package() {
   install -Dm755 "fullsend" "${pkgdir}/usr/bin/fullsend"
