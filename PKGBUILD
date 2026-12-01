@@ -1,4 +1,5 @@
 # Maintainer: Manish Khadka <manish.khadka@tutanota.com>
+# Keywords: shell safety bash zsh fish dangerous-commands
 
 pkgname=shellfirm-bin
 _pkgname=shellfirm
