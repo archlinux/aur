@@ -1,4 +1,5 @@
 # Maintainer: Manish Khadka <manish.khadka@tutanota.com>
+# Keywords: aws cloudformation testing iac
 
 pkgname=taskcat
 pkgver=0.9.58
