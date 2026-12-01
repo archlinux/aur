@@ -1,6 +1,6 @@
 pkgbase = r-qsea
 	pkgdesc = IP-seq data analysis and vizualization
-	pkgver = 1.38.0
+	pkgver = 1.40.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/qsea
 	arch = x86_64
@@ -28,7 +28,7 @@ pkgbase = r-qsea
 	optdepends = r-medipsdata
 	optdepends = r-rmarkdown
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/qsea_1.38.0.tar.gz
-	sha256sums = 7e725a5bdd209d760313c971e8fd7cf752df7b793b334725a932a4897a9d70a4
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/qsea_1.40.0.tar.gz
+	sha256sums = d0502ad082d4888ad02d2576c32bdf7dfe85a5e0e0cc34954fcf6175fc8100ab
 
 pkgname = r-qsea
