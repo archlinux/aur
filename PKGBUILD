@@ -6,8 +6,8 @@
 
 _gitname='fenrir'
 pkgname="${_gitname}"
-pkgver=2026.10.31
-pkgrel=3
+pkgver=2026.12.01
+pkgrel=1
 epoch=1
 pkgdesc='A user space console screen reader written in Go'
 arch=('x86_64' 'aarch64')
@@ -39,7 +39,7 @@ backup=(
 source=("git+https://git.stormux.org/storm/${_gitname}.git#tag=${pkgver}"
         'fenrirscreenreader.service')
 install=fenrir.install
-sha512sums=('SKIP'
+sha512sums=('d131a6252c585b76be2fb8af07adc6ac7a8099ff3fb0c39e8898fd3b2bc6cf120a6d0fc3f0917b8b6d9da4c545f77ca747546172baeff5dede575c5e0c5d8788'
             'f5fa96eae68d84c60a71d30a82a5bfd40b81c4d0f67c84e660f4a465e796e94a607de0c0cd1be2c9fc19a576a96495e94b8350b60be201ece8047767d0e55984')
 
 build()
