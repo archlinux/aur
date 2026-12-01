@@ -1,4 +1,5 @@
 # Maintainer: Manish Khadka <manish.khadka@tutanota.com>
+# Keywords: tcg tpm platform-certificate attestation nsacyber
 
 pkgname=paccor-bin
 _pkgname=paccor
