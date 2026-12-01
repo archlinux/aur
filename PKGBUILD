@@ -2,26 +2,38 @@
 # contributor: Caltlgin Stsodaat <contact@fossdaily.xyz>
 
 pkgname="proxify"
-pkgver=0.0.16
+pkgver=0.0.17
 pkgrel=1
 pkgdesc="Swiss Army knife Proxy tool for HTTP/HTTPS traffic capture, manipulation and replay"
-arch=('aarch64' 'armv7h' 'i686' 'x86_64')
+arch=(
+  'aarch64'
+  'armv7h'
+  'i686'
+  'x86_64'
+)
 url="https://github.com/projectdiscovery/${pkgname}"
-license=('MIT')
-depends=('glibc')
-makedepends=('git' 'go')
+license=(
+  'MIT'
+)
+depends=(
+  'glibc'
+)
+makedepends=(
+  'git'
+  'go'
+)
 _pkgsrc="${url##*/}"
-source=("${_pkgsrc}::git+${url}.git#tag=v${pkgver}")
-b2sums=('0cf6420cb2e2f44e2fb182817fe73f8e34e630c06d25660afcc006dcaaca499bb52534c9f3f3f13ac6543f5f27961503ec6770ad68dc432dd503ba1e75828f72')
+source=(
+  "${_pkgsrc}::git+${url}.git#tag=v${pkgver}"
+)
+b2sums=('8977ced35aa93f0f57700d543dd916d17dc15953a983c38dc7a06f512ec1fed77d428fe0ed355d8729bd1c6b7c0b9701aafee249f198e0c418d6b5dac27baa12')
 
 prepare() {
   export GOMODCACHE="${srcdir}/go-mod-cache"
 
   cd "${srcdir}/${_pkgsrc}"
-  go mod download -x
-  chmod -R ug+Xwr "${GOMODCACHE}"
-
-  mkdir -p "build"
+  go mod download -modcacherw -x
+  # go mod verify
 }
 
 build() {
