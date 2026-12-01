@@ -15,8 +15,3 @@ post_install() {
   BBDownSubscriptions.json 仍在原程序目录，需自行复制到新位置。
 EOF
 }
-
-post_upgrade() {
-  post_install
-}
-

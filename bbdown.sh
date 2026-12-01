@@ -17,4 +17,3 @@ case " $* " in
 esac
 
 exec /usr/lib/BBDown/BBDown "$@"
-
