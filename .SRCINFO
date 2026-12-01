@@ -1,6 +1,6 @@
 pkgbase = kappa-file-manager
 	pkgdesc = Brutalist file manager for Ryoku OS and any Wayland desktop (Rust core, Quickshell UI); independent community project
-	pkgver = 0.1.12
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/satodu/kappa-file-manager
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = kappa-file-manager
 	optdepends = matugen: Kappa-only color schemes (Appearance)
 	optdepends = swww: set an image as wallpaper from the details panel
 	optdepends = ghostty: default terminal for "Open terminal here" (any terminal in $TERMINAL also works)
-	source = kappa-file-manager-0.1.12.tar.gz::https://github.com/satodu/kappa-file-manager/archive/refs/tags/v0.1.12.tar.gz
-	sha256sums = ebdfc2df4435c53b8be6d8a03035935eea5507a8856d39e78db1ba43cbd98eed
+	source = kappa-file-manager-1.0.0.tar.gz::https://github.com/satodu/kappa-file-manager/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = d7f100a634fcd8ed06bbf056704ececb6117fdfe068bbbff622b728c43b6ec6c
 
 pkgname = kappa-file-manager
