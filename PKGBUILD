@@ -1,7 +1,7 @@
 # Maintainer: Nathan Burke <dev@bigland.cc>
 pkgname=sysmon-tui
 _repo=sysmon
-pkgver=1.3.0
+pkgver=1.4.0
 pkgrel=1
 pkgdesc='Live terminal system monitor written in pure C'
 arch=('x86_64' 'i686')
@@ -12,7 +12,7 @@ makedepends=('gcc' 'make')
 optdepends=('nvidia-utils: GPU panel for NVIDIA cards')
 conflicts=('sysmon' 'sysmon-git')
 source=("$_repo-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('484107d3a122dbb0852eb671acabdb72c73d198d4bcacbf5361e6a9c662e053f')
+sha256sums=('2bf2fdd684d50a42dd7978f8c3509829260f5176ba700c513d9fdab93483e5b7')
 
 build() {
   cd "$_repo-$pkgver"
