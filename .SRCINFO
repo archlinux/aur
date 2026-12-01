@@ -1,0 +1,25 @@
+pkgbase = sweeter-bin
+	pkgdesc = Graphical greeter for greetd
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/sweetwm/sweeter
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = glibc
+	depends = wayland
+	depends = libxkbcommon
+	depends = cairo
+	depends = pango
+	depends = glib2
+	depends = libjpeg-turbo
+	depends = greetd
+	depends = cage
+	optdepends = inter-font: the font the default theme asks for
+	provides = sweeter=0.1.0
+	conflicts = sweeter
+	options = !debug
+	backup = etc/sweeter/config.toml
+	source_x86_64 = sweeter-0.1.0-x86_64-linux.tar.xz::https://github.com/sweetwm/sweeter/releases/download/v0.1.0/sweeter-0.1.0-x86_64-linux.tar.xz
+	sha256sums_x86_64 = 2c6dc4d4983776caee8cfb4b4ba83c79662d3def72836a403e84ba5eab4ce4f3
+
+pkgname = sweeter-bin
