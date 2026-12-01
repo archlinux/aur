@@ -1,0 +1,17 @@
+pkgbase = autogitignore-bin
+	pkgdesc = Search, preview and generate .gitignore files
+	pkgver = 0.1.3
+	pkgrel = 1
+	url = https://github.com/bilal-akag/autogitignore
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	depends = openssl-3
+	provides = autogitignore
+	conflicts = autogitignore
+	options = !debug
+	source_x86_64 = autogitignore-bin-0.1.3-x86_64.tar.gz::https://github.com/bilal-akag/autogitignore/releases/download/v0.1.3/autogitignore-v0.1.3-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = e140a2ce7c3b23cb44aa186ad2325cd1ab58cfe1865840fa475eb61c4e181e75
+
+pkgname = autogitignore-bin
