@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=ROI.plugin.lpsolve
-_pkgver=1.0-2
+_pkgver=1.0-3
 pkgname=r-${_pkgname,,}
-pkgver=1.0.2
+pkgver=1.0.3
 pkgrel=1
 pkgdesc="'lp_solve' Plugin for the 'R' Optimization Infrastructure"
 arch=('any')
@@ -18,7 +18,7 @@ optdepends=(
   r-slam
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('b225677ed988bf349ae59f6c682f553c8c7b128f23b2bcb71f6ae982bf0bef75')
+sha256sums=('590ee478abbfba698c25ea7f91e868b4f7196fb97381682c80cc4a02f1136a65')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
