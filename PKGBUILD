@@ -1,8 +1,8 @@
 # Maintainer: Panda <sato.du@gmail.com>
-# Template: 1.3.4 is filled in by packaging/aur/publish.sh and by the release workflow.
+# Template: 1.3.5 is filled in by packaging/aur/publish.sh and by the release workflow.
 _pkgname=kde-webapp-manager
 pkgname=${_pkgname}-git
-pkgver=1.3.4
+pkgver=1.3.5
 pkgrel=1
 pkgdesc="A native Qt6 utility to easily generate and manage custom browser webapps on KDE Plasma"
 arch=('any')
