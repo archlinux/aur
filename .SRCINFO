@@ -1,6 +1,6 @@
 pkgbase = r-cogito
 	pkgdesc = Compare genomic intervals tool - Automated, complete, reproducible and clear report about genomic and epigenomic data sets
-	pkgver = 1.18.0
+	pkgver = 1.20.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/Cogito
 	arch = any
@@ -22,7 +22,7 @@ pkgbase = r-cogito
 	optdepends = r-knitr
 	optdepends = r-markdown
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/Cogito_1.18.0.tar.gz
-	sha256sums = b232978a23390e70460056f42bfc88defe1bc725fc485d737aa888fcf6bb5ec5
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/Cogito_1.20.0.tar.gz
+	sha256sums = ea78db55f186c752f33e7c4d9819638dfd1a1680d32e46c2b28bcc92aee32543
 
 pkgname = r-cogito
