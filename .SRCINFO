@@ -1,6 +1,6 @@
 pkgbase = ziso_compressor_rust-bin
 	pkgdesc = A rust written ziso compressor with multipple threads support
-	pkgver = 1.0.2
+	pkgver = 1.0.3
 	pkgrel = 1
 	url = https://github.com/Danixu/ziso_compressor_rust
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = ziso_compressor_rust-bin
 	depends = glibc
 	depends = libgcc
 	provides = ziso
-	source = ziso_compressor_rust-bin-1.0.2.zip::https://github.com/Danixu/ziso_compressor_rust/releases/download/v1.0.2/ziso-linux-x64-glibc.zip
-	source = LICENSE-1.0.2::https://raw.githubusercontent.com/Danixu/ziso_compressor_rust/refs/tags/v1.0.2/LICENSE
-	b2sums = f597d6fe16ebdcc93679e475444c5423404f225dededb3e51e9f1352e4b2a3ff7c6dd6f8096b1d0b0c2ca58f21134583ca0be9ebe7a2c85041747dc48717c74f
+	source = ziso_compressor_rust-bin-1.0.3.zip::https://github.com/Danixu/ziso_compressor_rust/releases/download/v1.0.3/ziso-linux-x64-glibc.zip
+	source = LICENSE-1.0.3::https://raw.githubusercontent.com/Danixu/ziso_compressor_rust/refs/tags/v1.0.3/LICENSE
+	b2sums = 02c80cc5417c769b6ae894e704e75bb9cb1ff3ddefeb19fb0b863dfa375376cb0d1fb2e3919128f82f2a37db2e5ac368501a66f81566fc552833a68fff14abd0
 	b2sums = 7e49a6bd1b1d8756ff8516fa4c7ec9503cfc2955ae12f53ded3332e82e5b2cef1bae036578a020f493ab642029424938cc6a5435cb2ee07c5d3c717e396e40ef
 
 pkgname = ziso_compressor_rust-bin
