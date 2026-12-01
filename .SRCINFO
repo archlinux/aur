@@ -32,6 +32,8 @@ pkgbase = python-ai-dynamo-runtime
 	checkdepends = python-pytest-forked
 	checkdepends = python-pytest-timeout
 	checkdepends = python-pytest-xdist
+	checkdepends = python-redis>=6.2.0
+	checkdepends = python-redis<9.0.0
 	checkdepends = python-requests
 	checkdepends = python-scikit-learn>=1.7.2
 	checkdepends = python-scikit-learn<2.0.0

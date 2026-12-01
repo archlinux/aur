@@ -71,6 +71,8 @@ checkdepends=(
   'python-pytest-forked'
   'python-pytest-timeout'
   'python-pytest-xdist'
+  'python-redis>=6.2.0'
+  'python-redis<9.0.0'
   'python-requests'
   'python-scikit-learn>=1.7.2'
   'python-scikit-learn<2.0.0'
