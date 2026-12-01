@@ -1,4 +1,5 @@
 # Maintainer: Manish Khadka <manish.khadka@tutanota.com>
+# Keywords: substrate agent-substrate kubernetes ai-agents
 
 pkgname=kubectl-ate
 pkgver=1.0.1
