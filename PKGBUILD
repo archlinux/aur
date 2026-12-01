@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=annotatr
-_pkgver=1.38.3
+_pkgver=1.40.0
 pkgname=r-${_pkgname,,}
-pkgver=1.38.3
+pkgver=1.40.0
 pkgrel=1
 pkgdesc='Annotation of Genomic Regions to Genomic Annotations'
 arch=('any')
@@ -49,7 +49,7 @@ optdepends=(
   r-txdb.rnorvegicus.ucsc.rn6.refgene
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('2b1fd3df90c869ebb36907b0caf73312cb039c9731acd2aeff60f346e2190268')
+sha256sums=('af0cc37a529750fa7fe64511efc6f7bf490d4c46373a94dd421eb4f3e5778ccd')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
