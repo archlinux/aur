@@ -1,6 +1,6 @@
 pkgbase = rmux-bin
 	pkgdesc = Universal Rust multiplexer with a typed SDK
-	pkgver = 0.10.0
+	pkgver = 0.11.0
 	pkgrel = 1
 	url = https://github.com/Helvesec/rmux
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = rmux-bin
 	depends = libgcc
 	provides = rmux
 	conflicts = rmux
-	source = rmux-bin-0.10.0-x86_64.tar.gz::https://github.com/Helvesec/rmux/releases/download/v0.10.0/rmux-0.10.0-linux-x86_64.tar.gz
-	sha256sums = 1bec11eff08c3313c3a400196e7a93d00b8ad4a24f81ef13debb03355c2696c5
+	source = rmux-bin-0.11.0-x86_64.tar.gz::https://github.com/Helvesec/rmux/releases/download/v0.11.0/rmux-0.11.0-linux-x86_64.tar.gz
+	sha256sums = 8b3c08853b36360843121597c26d5a0bec92f3649700e807b8eea7a2f4c79388
 
 pkgname = rmux-bin
