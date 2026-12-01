@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=18xx-maker-bin
 _pkgname='18xx Maker'
-pkgver=1.0.0_beta.147
+pkgver=1.0.0_beta.148
 _electronversion=44
 _nodeversion=24
 pkgrel=1
@@ -21,10 +21,10 @@ source=(
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('043ca32d65563ebe7a905029f180801130313bbd0264584a7f103e339334b8e5'
-            'ca3f115c74f082bf21464ebb0e1cf0694142eb88837553d866889a028278b5f6'
-            '4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
-            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+sha256sums=('5f49cf0e8c6d792471c0afac5eb9be400e055d3e3fc743991921c2a4438e8731'
+			'ca3f115c74f082bf21464ebb0e1cf0694142eb88837553d866889a028278b5f6'
+			'4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
+			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_app_dir() {
 	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
