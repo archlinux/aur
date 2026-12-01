@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=Pigengene
-_pkgver=1.38.0
+_pkgver=1.40.0
 pkgname=r-${_pkgname,,}
-pkgver=1.38.0
+pkgver=1.40.0
 pkgrel=1
 pkgdesc='Infers biological signatures from gene expression data'
 arch=('any')
@@ -41,7 +41,7 @@ optdepends=(
   r-org.mm.eg.db
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('6637ab5be6032f1403e09e4ad783099bb8560e1a6c29d12044d3456e4cabca2b')
+sha256sums=('a80b6247de77399be00a3526cf8f02115a9987fafed2987846dbb844643c737c')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
