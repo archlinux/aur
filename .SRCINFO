@@ -1,6 +1,6 @@
 pkgbase = teamspeak-server
 	pkgdesc = TeamSpeak 6 dedicated voice server
-	pkgver = 6.0.0_beta13.1
+	pkgver = 6.0.0_beta14
 	pkgrel = 1
 	url = https://github.com/teamspeak/teamspeak6-server
 	install = teamspeak-server.install
@@ -14,7 +14,7 @@ pkgbase = teamspeak-server
 	backup = etc/teamspeak-server/tsserver.yaml
 	backup = etc/teamspeak-server/query_ip_allowlist.txt
 	backup = etc/teamspeak-server/query_ip_denylist.txt
-	source = teamspeak-server-6.0.0_beta13.1.tar.xz::https://github.com/teamspeak/teamspeak6-server/releases/download/v6.0.0-beta13.1/teamspeak6-server-linux-amd64.tar.xz
+	source = teamspeak-server-6.0.0_beta14.tar.xz::https://github.com/teamspeak/teamspeak6-server/releases/download/v6.0.0-beta14/teamspeak6-server-linux-amd64.tar.xz
 	source = teamspeak-server.service
 	source = teamspeak-server.sysusers
 	source = teamspeak-server.install

@@ -1,6 +1,6 @@
 
 pkgname=teamspeak-server
-pkgver=6.0.0_beta13.1
+pkgver=6.0.0_beta14
 pkgrel=1
 pkgdesc='TeamSpeak 6 dedicated voice server'
 arch=('x86_64')
