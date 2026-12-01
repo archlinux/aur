@@ -1,6 +1,6 @@
 # Maintainer: HamRadioOnline
 pkgname=airscout-rs-bin
-pkgver=1.4.5.1.001
+pkgver=1.4.5.1.002
 pkgrel=1
 pkgdesc="Aircraft tracking and aircraft scatter prediction for amateur radio (pre-built)"
 arch=('x86_64' 'aarch64' 'armv7h' 'i686')
@@ -12,13 +12,13 @@ conflicts=('airscout-rs' 'airscout-rs-git')
 backup=('etc/airscout-planeserver/planeserver.toml')
 install=arch-install
 source_x86_64=("AirScout-RS-v${pkgver}-linux-x86_64.pkg.tar.zst::https://github.com/HamRadioOnline/AirScout-RS/releases/download/v${pkgver}/AirScout-RS-v${pkgver}-linux-x86_64.pkg.tar.zst")
-sha256sums_x86_64=('b6987d19c1a1e3167ba137bc93072f37fa4c5b0ea1657c18d5cc2207306f857c')
+sha256sums_x86_64=('1bca06dae6ced3a6555faf2f9b60692cc927b5d1f3a9945e7ccc91d35ba76992')
 source_aarch64=("AirScout-RS-v${pkgver}-linux-arm64.pkg.tar.zst::https://github.com/HamRadioOnline/AirScout-RS/releases/download/v${pkgver}/AirScout-RS-v${pkgver}-linux-arm64.pkg.tar.zst")
-sha256sums_aarch64=('e1d792d8a4a84eee512b5106c62a9d99c24fe72be5487a2c17eed7c9b981c299')
+sha256sums_aarch64=('aa32fdb5b870dbb389f9628a678422623dbb0dff2a458bae243aef5f74fecf21')
 source_armv7h=("AirScout-RS-v${pkgver}-linux-armhf.pkg.tar.zst::https://github.com/HamRadioOnline/AirScout-RS/releases/download/v${pkgver}/AirScout-RS-v${pkgver}-linux-armhf.pkg.tar.zst")
-sha256sums_armv7h=('e69c6cbf8e63f937d74b68dcb7b9a0cfcde85dbae34ddb51637bb52ac4152d85')
+sha256sums_armv7h=('d30d06fc0aa619f9b511e54153473373732be877ec4adaf5b0420417bc3523c3')
 source_i686=("AirScout-RS-v${pkgver}-linux-i686.pkg.tar.zst::https://github.com/HamRadioOnline/AirScout-RS/releases/download/v${pkgver}/AirScout-RS-v${pkgver}-linux-i686.pkg.tar.zst")
-sha256sums_i686=('1d97d72698955068cb5cd3356529d6577f1a889dd8808d06e450a13f1c731f09')
+sha256sums_i686=('b0fc6d247fc7a4d3c572744021c4905cd08290584d6822836a385613956192db')
 
 package() {
     cp -a "${srcdir}/usr" "${pkgdir}/"
