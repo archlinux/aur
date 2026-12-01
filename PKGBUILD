@@ -1,5 +1,5 @@
 pkgname=sharpselecta-bin
-pkgver=1.1.0
+pkgver=1.1.1
 pkgrel=1
 pkgdesc='Cross-platform music player written in .NET'
 arch=('x86_64')
@@ -15,9 +15,9 @@ options=('!strip' '!debug')
 source=("https://github.com/ghorshy/SharpSelecta/releases/download/v$pkgver/SharpSelecta-$pkgver-linux-x64.tar.gz"
   "LICENSE-$pkgver::https://raw.githubusercontent.com/ghorshy/SharpSelecta/v$pkgver/LICENSE"
   "metainfo-$pkgver.xml::https://raw.githubusercontent.com/ghorshy/SharpSelecta/v$pkgver/packaging/linux/io.github.ghorshy.SharpSelecta.metainfo.xml")
-sha256sums=('7ee7f290363761335d3c742e75ba78d0e2aebae2c32e3ec1636a381dbed3a1dc'
-  '769dfa6d460c266bc5e06f0346ae9c3167e7738213636963c58ea532dc04b19d'
-  'e4fb14841640714bc54129239d86536388ce900d8091e2ec4954c92f040dfed2')
+sha256sums=('2ded08fab7d2aa2133c048880d5d07232a3bf75cc5274530b878a925573272e7'
+            '769dfa6d460c266bc5e06f0346ae9c3167e7738213636963c58ea532dc04b19d'
+            '75b5019daef592bbc17df4b429bab69b9c8246559e81738861b9e304ff21c472')
 
 package() {
   cd "SharpSelecta-$pkgver-linux-x64"
