@@ -1,6 +1,6 @@
 pkgbase = r-chromheatmap
 	pkgdesc = Heat map plotting by genome coordinate
-	pkgver = 1.66.0
+	pkgver = 1.68.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/ChromHeatMap
 	arch = any
@@ -15,7 +15,7 @@ pkgbase = r-chromheatmap
 	depends = r-rtracklayer
 	optdepends = r-all
 	optdepends = r-hgu95av2.db
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/ChromHeatMap_1.66.0.tar.gz
-	sha256sums = b2137976e2013638cda6831ac6dfc27bd69f5ab86d963db331626d2503125d5e
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/ChromHeatMap_1.68.0.tar.gz
+	sha256sums = d28f7a6b7cd8cee8127ea910cf582ddcfeb1d879953da7bfba301eb15f1eec57
 
 pkgname = r-chromheatmap
