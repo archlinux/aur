@@ -1,7 +1,7 @@
 # Maintainer: Christopher Arndt <aur -at- chrisarndt -dot- de>
 
 pkgname=faustdoctor
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="A post-processor for FAUST giving more flexibility at source generation"
 arch=(any)
@@ -19,7 +19,7 @@ makedepends=(
   python-wheel
 )
 source=("https://github.com/SpotlightKid/$pkgname/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha512sums=('308a068b645aed5a8c3faa66af53988f402a21b5f9ea052d72a0e5b176e59cf8c4bd8688cf3371600ad4cfb4920f48706b40fb0650f777fb4fd87406980549aa')
+sha512sums=('c6479b33276c47f04adece64a2f325db87f046687665795f48d92c8e3e71f74951372635e42947666cacbaefb2b7b8fb75e20623bc56e8a5bb3a38eb5f5b1aaa')
 
 build() {
   cd $pkgname-$pkgver

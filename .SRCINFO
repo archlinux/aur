@@ -1,6 +1,6 @@
 pkgbase = faustdoctor
 	pkgdesc = A post-processor for FAUST giving more flexibility at source generation
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/SpotlightKid/faustdoctor
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = faustdoctor
 	depends = faust
 	depends = python
 	depends = python-jinja
-	source = https://github.com/SpotlightKid/faustdoctor/releases/download/v0.2.0/faustdoctor-0.2.0.tar.gz
-	sha512sums = 308a068b645aed5a8c3faa66af53988f402a21b5f9ea052d72a0e5b176e59cf8c4bd8688cf3371600ad4cfb4920f48706b40fb0650f777fb4fd87406980549aa
+	source = https://github.com/SpotlightKid/faustdoctor/releases/download/v0.2.1/faustdoctor-0.2.1.tar.gz
+	sha512sums = c6479b33276c47f04adece64a2f325db87f046687665795f48d92c8e3e71f74951372635e42947666cacbaefb2b7b8fb75e20623bc56e8a5bb3a38eb5f5b1aaa
 
 pkgname = faustdoctor
