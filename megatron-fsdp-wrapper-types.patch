@@ -1,0 +1,89 @@
+--- a/verl/utils/megatron_utils.py
++++ b/verl/utils/megatron_utils.py
+@@ -557,11 +557,23 @@
+ 
+ 
+ try:
+-    from megatron.core.distributed.fsdp.mcore_fsdp_adapter import FullyShardedDataParallel as _MegatronFSDP
++    from megatron.core.distributed.fsdp import mcore_fsdp_adapter as _mcore_fsdp_adapter
+     from megatron.core.distributed.fsdp.src.megatron_fsdp.megatron_fsdp import MegatronFSDP
+ 
+-    ALL_MODULE_WRAPPER_CLASSNAMES = (DDP, Float16Module, _MegatronFSDP, MegatronFSDP)
++    # megatron-core 0.20 turned FullyShardedDataParallel into a factory function
++    # of the FullyShardedDataParallelV1 and FullyShardedDataParallelV2 classes.
++    # Type checks need the wrapper classes themselves.
++    _MEGATRON_FSDP_TYPES = tuple(
++        wrapper
++        for wrapper in (
++            getattr(_mcore_fsdp_adapter, name, None)
++            for name in ("FullyShardedDataParallel", "FullyShardedDataParallelV1", "FullyShardedDataParallelV2")
++        )
++        if isinstance(wrapper, type)
++    )
++    ALL_MODULE_WRAPPER_CLASSNAMES = (DDP, Float16Module, *_MEGATRON_FSDP_TYPES, MegatronFSDP)
+ except ImportError:
++    _MEGATRON_FSDP_TYPES = ()
+     ALL_MODULE_WRAPPER_CLASSNAMES = (DDP, Float16Module)
+ 
+ 
+@@ -1726,11 +1738,6 @@
+     from megatron.core.distributed import finalize_model_grads
+     from megatron.core.utils import get_model_config
+ 
+-    try:
+-        from megatron.core.distributed.fsdp.mcore_fsdp_adapter import FullyShardedDataParallel as megatron_FSDP
+-    except ImportError:
+-        megatron_FSDP = DDP
+-
+     # register some callbacks for megatron training, following https://github.com/NVIDIA/Megatron-LM/blob/core_v0.15.0rc7/megatron/training/training.py#L2039-L2057
+     for one_model in model:
+         config = get_model_config(one_model)
+@@ -1742,7 +1749,7 @@
+         align_grad_reduce = True  # default to True, seldom to be false
+         align_param_gather = getattr(one_model.ddp_config, "align_param_gather", False)
+ 
+-        if isinstance(model[0], megatron_FSDP | DDP) and overlap_grad_reduce:
++        if isinstance(model[0], (*_MEGATRON_FSDP_TYPES, DDP)) and overlap_grad_reduce:
+             assert config.no_sync_func is None, (
+                 "When overlap_grad_reduce is True, config.no_sync_func must be None; "
+                 "a custom no_sync_func is not supported when overlapping grad-reduce"
+--- /dev/null
++++ b/tests/utils/test_megatron_wrapper_types_on_cpu.py
+@@ -0,0 +1,37 @@
++# Arch Linux packaging regression test: megatron-core 0.20 exposes
++# FullyShardedDataParallel as a factory function, not as a wrapper class.
++from types import SimpleNamespace
++from unittest.mock import patch
++
++import torch
++
++from verl.utils import megatron_utils
++
++
++def test_module_wrapper_types_are_classes():
++    assert megatron_utils._MEGATRON_FSDP_TYPES
++    assert all(isinstance(wrapper, type) for wrapper in megatron_utils.ALL_MODULE_WRAPPER_CLASSNAMES)
++
++
++def test_unwrap_megatron_fsdp_wrappers():
++    inner = torch.nn.Linear(2, 2)
++    for wrapper_type in megatron_utils._MEGATRON_FSDP_TYPES:
++        wrapper = object.__new__(wrapper_type)
++        object.__setattr__(wrapper, "module", inner)
++        assert megatron_utils.unwrap_model(wrapper) is inner
++        assert megatron_utils.unwrap_model([wrapper]) == [inner]
++
++
++def test_training_hooks_accept_megatron_fsdp_wrapper():
++    wrapper = object.__new__(megatron_utils._MEGATRON_FSDP_TYPES[0])
++    hooks = SimpleNamespace(no_sync=lambda: None, start_grad_sync=lambda: None)
++    object.__setattr__(wrapper, "ddp_config", SimpleNamespace(overlap_grad_reduce=True, align_param_gather=False))
++    object.__setattr__(wrapper, "no_sync", hooks.no_sync)
++    object.__setattr__(wrapper, "start_grad_sync", hooks.start_grad_sync)
++    config = SimpleNamespace(no_sync_func=None)
++    optimizer = SimpleNamespace(scale_loss=lambda loss: loss, config=SimpleNamespace(overlap_param_gather=False))
++    with patch("megatron.core.utils.get_model_config", return_value=config):
++        megatron_utils.register_megatron_training_hooks([wrapper], optimizer)
++    assert config.no_sync_func is hooks.no_sync
++    assert config.grad_sync_func is hooks.start_grad_sync
++    assert config.grad_scale_func is optimizer.scale_loss

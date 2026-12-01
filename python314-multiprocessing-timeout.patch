@@ -1,0 +1,40 @@
+diff --git a/verl/utils/py_functional.py b/verl/utils/py_functional.py
+index 3eab8b4..a90ed0b 100644
+--- a/verl/utils/py_functional.py
++++ b/verl/utils/py_functional.py
+@@ -32,12 +32,22 @@ from verl.utils.metric import Metric
+ 
+ # --- Top-level helper for multiprocessing timeout ---
+ # This function MUST be defined at the top level to be pickleable
+-def _mp_target_wrapper(target_func: Callable, mp_queue: multiprocessing.Queue, args: tuple, kwargs: dict[str, Any]):
++def _mp_target_wrapper(
++    target_module: str,
++    target_qualname: str,
++    mp_queue: multiprocessing.Queue,
++    args: tuple,
++    kwargs: dict[str, Any],
++):
+     """
+     Internal wrapper function executed in the child process.
+     Calls the original target function and puts the result or exception into the queue.
+     """
+     try:
++        target_func = importlib.import_module(target_module)
++        for component in target_qualname.split("."):
++            target_func = getattr(target_func, component)
++        target_func = getattr(target_func, "__wrapped__", target_func)
+         result = target_func(*args, **kwargs)
+         mp_queue.put((True, result))  # Indicate success and put result
+     except Exception as e:
+@@ -108,7 +118,10 @@ def timeout_limit(seconds: float, use_signals: bool = False):
+             @wraps(func)
+             def wrapper_mp(*args, **kwargs):
+                 q = multiprocessing.Queue(maxsize=1)
+-                process = multiprocessing.Process(target=_mp_target_wrapper, args=(func, q, args, kwargs))
++                process = multiprocessing.Process(
++                    target=_mp_target_wrapper,
++                    args=(func.__module__, func.__qualname__, q, args, kwargs),
++                )
+                 process.start()
+                 process.join(timeout=seconds)
+ 

@@ -1,0 +1,43 @@
+--- a/verl/utils/checkpoint/megatron_checkpoint_manager.py
++++ b/verl/utils/checkpoint/megatron_checkpoint_manager.py
+@@ -840,7 +840,7 @@
+             get_torch_device().set_rng_state(rng_states[device_rng_key])
+ 
+         # Check for empty states array
+-        if not rng_states["rng_tracker_states"]:
++        if not rng_states["rng_tracker_states"] and is_device_available():
+             raise KeyError
+         tensor_parallel.get_cuda_rng_tracker().set_states(rng_states["rng_tracker_states"])
+ 
+--- a/tests/utils/ckpt/test_megatron_checkpoint_manager_on_cpu.py
++++ b/tests/utils/ckpt/test_megatron_checkpoint_manager_on_cpu.py
+@@ -263,6 +263,29 @@
+         result = mgr._build_extra_state_dict()
+         assert "rng_state" in result
+ 
++    def test_cpu_rng_round_trip(self):
++        import random
++        import numpy as np
++        from verl.utils.checkpoint.checkpoint_manager import BaseCheckpointManager
++
++        if torch.cuda.is_available() or getattr(getattr(torch, "npu", None), "is_available", lambda: False)():
++            pytest.skip("CPU-only RNG checkpoint regression")
++        mgr = _make_manager()
++        state = mgr.get_rng_state(use_dist_ckpt=False)
++        assert "cuda_rng_state" not in state[0]
++        expected = (random.random(), np.random.random(), torch.rand(5))
++        mgr.load_rng_states(state, use_dist_ckpt=False)
++        actual = (random.random(), np.random.random(), torch.rand(5))
++        assert actual[:2] == expected[:2]
++        torch.testing.assert_close(actual[2], expected[2], rtol=0, atol=0)
++
++        state = BaseCheckpointManager.get_rng_state()
++        expected = (random.random(), np.random.random(), torch.rand(5))
++        BaseCheckpointManager.load_rng_state(state)
++        actual = (random.random(), np.random.random(), torch.rand(5))
++        assert actual[:2] == expected[:2]
++        torch.testing.assert_close(actual[2], expected[2], rtol=0, atol=0)
++
+ 
+ # ===========================================================================
+ # Tests: save_checkpoint dispatch

@@ -1,0 +1,384 @@
+--- a/verl/workers/rollout/vllm_rollout/utils.py
++++ b/verl/workers/rollout/vllm_rollout/utils.py
+@@ -33,6 +33,14 @@
+ from verl.utils.vllm.vllm_quant_utils import apply_vllm_quant_patches, is_quantized_model, load_quanted_weights
+ from verl.workers.rollout.vllm_rollout.weight_update_utils import apply_buffer_updates, split_buffer_updates
+ 
++from verl.workers.rollout.vllm_common import (
++    _optional_bool_vllm_args,
++    monkey_patch_compute_logits,
++    _resolve_vllm_weight_sync_local_rank,
++    build_cli_args_from_config,
++    get_colocate_zmq_handle,
++)
++
+ logger = logging.getLogger(__file__)
+ logger.setLevel(os.getenv("VERL_LOGGING_LEVEL", "WARN"))
+ 
+@@ -44,30 +52,6 @@
+ VLLM_ASCEND_REQUIRED_ENV_VARS = {"VLLM_ALL2ALL_BACKEND": "flashinfer_all2allv", "VLLM_ASCEND_ENABLE_NZ": "0"}
+ 
+ 
+-def _resolve_vllm_weight_sync_local_rank(worker_local_rank: int, parallel_config: Any) -> int:
+-    worker_local_rank = int(worker_local_rank)
+-    if parallel_config is None:
+-        return worker_local_rank
+-
+-    tp_size = max(int(getattr(parallel_config, "tensor_parallel_size", 1) or 1), 1)
+-    dp_size = int(getattr(parallel_config, "data_parallel_size", 1) or 1)
+-    dp_local_size = int(getattr(parallel_config, "data_parallel_size_local", 1) or 1)
+-    if dp_size <= 1 and dp_local_size <= 1:
+-        return worker_local_rank
+-
+-    dp_local_rank = getattr(parallel_config, "data_parallel_rank_local", None)
+-    if dp_local_rank is None:
+-        dp_rank = getattr(parallel_config, "data_parallel_rank", None)
+-        if dp_rank is None:
+-            dp_rank = getattr(parallel_config, "data_parallel_index", None)
+-        if dp_rank is not None and dp_local_size > 0:
+-            dp_local_rank = int(dp_rank) % dp_local_size
+-
+-    if dp_local_rank is None:
+-        return worker_local_rank
+-
+-    tp_rank = worker_local_rank % tp_size
+-    return int(dp_local_rank) * tp_size + tp_rank
+ 
+ 
+ def set_death_signal():
+@@ -103,34 +87,6 @@
+ 
+ 
+ # https://github.com/vllm-project/vllm/issues/13175
+-def monkey_patch_compute_logits(model, vocab_size: int, banned_token_ids: Optional[list[int]] = None):
+-    """Mask the tokens the sampler must never pick.
+-
+-    Beyond the out-of-vocabulary tail, `banned_token_ids` covers tokens that live *inside* the
+-    vocabulary yet are still illegal to generate: the vision placeholders, which are meaningless
+-    unless a real image or video sits behind them. See `get_vision_placeholder_token_ids`.
+-    """
+-    original_compute_logits = model.compute_logits
+-    # Built once and cached on the device: compute_logits runs on every decode step, and
+-    # rebuilding the index there costs a host-to-device copy per step.
+-    banned_index = torch.tensor(banned_token_ids, dtype=torch.long) if banned_token_ids else None
+-
+-    def compute_logits(
+-        self,
+-        *args,
+-        **kwargs,
+-    ) -> torch.Tensor:
+-        nonlocal banned_index
+-
+-        logits = original_compute_logits(*args, **kwargs)
+-        logits[..., vocab_size:] = float("-inf")
+-        if banned_index is not None:
+-            if banned_index.device != logits.device:
+-                banned_index = banned_index.to(logits.device)
+-            logits.index_fill_(-1, banned_index, float("-inf"))
+-        return logits
+-
+-    model.compute_logits = MethodType(compute_logits, model)
+ 
+ 
+ class vLLMColocateWorkerExtension:
+@@ -413,22 +369,7 @@
+                     f"loaded_params: {len(param_updates)}, loaded_buffers: {loaded_buffers}"
+                 )
+ 
+-    def _get_zmq_handle(self) -> str:
+-        """Get ZMQ handle for communication.
+-
+-        Uses Ray job id + replica_rank + rollout-local rank to match the sender
+-        side and avoid cross-job collisions on shared hosts.
+-        In PD mode, each engine actor's local ranks start at 0; the optional
+-        VERL_ZMQ_BASE_TRAINER_RANK offset maps them back to trainer ranks.
+-        """
+-        replica_rank = os.environ.get("VERL_REPLICA_RANK", "0")
+-        job_id = os.environ.get("VERL_RAY_JOB_ID", "0")
+-        vllm_config = getattr(self.model_runner, "vllm_config", None)
+-        parallel_config = getattr(vllm_config, "parallel_config", None)
+-        local_rank = _resolve_vllm_weight_sync_local_rank(self.local_rank, parallel_config)
+-        trainer_rank_base = os.environ.get("VERL_ZMQ_BASE_TRAINER_RANK")
+-        trainer_rank = int(trainer_rank_base) + local_rank if trainer_rank_base is not None else local_rank
+-        return f"ipc:///tmp/rl-colocate-zmq-{job_id}-replica-{replica_rank}-rank-{trainer_rank}.sock"
++    _get_zmq_handle = get_colocate_zmq_handle
+ 
+     def update_verl_delta_weights(self, update_info: dict) -> None:
+         """Add this worker's IPC endpoint and forward the delta update to vLLM."""
+@@ -454,69 +395,8 @@
+         signal.signal = self.original_signal
+ 
+ 
+-@functools.lru_cache(maxsize=1)
+-def _optional_bool_vllm_args() -> set[str]:
+-    """Return boolean engine fields for which omitting False changes semantics.
+-
+-    For such fields an omitted flag leaves the None default, which vLLM can
+-    resolve to True at engine-config time (e.g. `enable_prefix_caching`), so
+-    an explicit False must be serialized as `--no-<flag>` instead of being
+-    dropped. Some vLLM versions annotate delayed-default fields as plain bool
+-    despite a None default (e.g. enable_flashinfer_autotune in 0.26). Plain
+-    bool fields defaulting to True also require an explicit negative flag.
+-    """
+-    from vllm.engine.arg_utils import AsyncEngineArgs
+-
+-    return {
+-        f.name
+-        for f in dataclasses.fields(AsyncEngineArgs)
+-        if set(get_args(f.type)) == {bool, type(None)} or (f.type is bool and (f.default is None or f.default is True))
+-    }
+-
+-
+-def build_cli_args_from_config(config: dict[str, Any]) -> list[str]:
+-    """
+-    Convert a config dictionary to CLI arguments for vLLM server.
+-
+-    Handles different value types appropriately:
+-    - None: skipped
+-    - bool True: adds '--key'
+-    - bool False: adds '--no-key' for optional boolean engine args or plain
+-      boolean engine args defaulting to None/True, otherwise skipped
+-    - list: expands to '--key item1 item2 ...'
+-    - empty list: skipped (vLLM uses nargs="+" which requires at least one value)
+-    - dict: JSON serialized
+-    - other: string converted
+-
+-    Args:
+-        config: Dictionary of configuration key-value pairs
+-
+-    Returns:
+-        List of CLI argument strings
+-    """
+-    cli_args = []
+-    for k, v in config.items():
+-        if v is None:
+-            continue
+-        if isinstance(v, bool):
+-            if v:
+-                cli_args.append(f"--{k}")
+-            elif k.replace("-", "_") in _optional_bool_vllm_args():
+-                # Omission may preserve True or resolve a delayed None to True.
+-                cli_args.append(f"--no-{k}")
+-        elif isinstance(v, list):
+-            if not v:
+-                # Skip empty lists - vLLM uses nargs="+" which requires at least one value
+-                continue
+-            # Lists need to be expanded as multiple separate arguments
+-            # e.g., --cuda-graph-sizes 1 2 4 8 becomes ['--cuda-graph-sizes', '1', '2', '4', '8']
+-            cli_args.append(f"--{k}")
+-            cli_args.extend([str(item) for item in v])
+-        else:
+-            cli_args.append(f"--{k}")
+-            # Use json.dumps for dict to ensure valid JSON format
+-            cli_args.append(json.dumps(v) if isinstance(v, dict) else str(v))
+-    return cli_args
++
++
+ 
+ 
+ def build_mtp_speculative_config(
+--- /dev/null
++++ b/verl/workers/rollout/vllm_common.py
+@@ -0,0 +1,166 @@
++# Copyright 2024 Bytedance Ltd. and/or its affiliates
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++import dataclasses
++import functools
++import json
++import os
++from types import MethodType
++from typing import Any, Optional, get_args
++
++import torch
++
++
++def monkey_patch_compute_logits(model, vocab_size: int, banned_token_ids: Optional[list[int]] = None):
++    """Mask the tokens the sampler must never pick.
++
++    Beyond the out-of-vocabulary tail, `banned_token_ids` covers tokens that live *inside* the
++    vocabulary yet are still illegal to generate: the vision placeholders, which are meaningless
++    unless a real image or video sits behind them. See `get_vision_placeholder_token_ids`.
++    """
++    original_compute_logits = model.compute_logits
++    # Built once and cached on the device: compute_logits runs on every decode step, and
++    # rebuilding the index there costs a host-to-device copy per step.
++    banned_index = torch.tensor(banned_token_ids, dtype=torch.long) if banned_token_ids else None
++
++    def compute_logits(
++        self,
++        *args,
++        **kwargs,
++    ) -> torch.Tensor:
++        nonlocal banned_index
++
++        logits = original_compute_logits(*args, **kwargs)
++        logits[..., vocab_size:] = float("-inf")
++        if banned_index is not None:
++            if banned_index.device != logits.device:
++                banned_index = banned_index.to(logits.device)
++            logits.index_fill_(-1, banned_index, float("-inf"))
++        return logits
++
++    model.compute_logits = MethodType(compute_logits, model)
++
++
++
++def _resolve_vllm_weight_sync_local_rank(worker_local_rank: int, parallel_config: Any) -> int:
++    worker_local_rank = int(worker_local_rank)
++    if parallel_config is None:
++        return worker_local_rank
++
++    tp_size = max(int(getattr(parallel_config, "tensor_parallel_size", 1) or 1), 1)
++    dp_size = int(getattr(parallel_config, "data_parallel_size", 1) or 1)
++    dp_local_size = int(getattr(parallel_config, "data_parallel_size_local", 1) or 1)
++    if dp_size <= 1 and dp_local_size <= 1:
++        return worker_local_rank
++
++    dp_local_rank = getattr(parallel_config, "data_parallel_rank_local", None)
++    if dp_local_rank is None:
++        dp_rank = getattr(parallel_config, "data_parallel_rank", None)
++        if dp_rank is None:
++            dp_rank = getattr(parallel_config, "data_parallel_index", None)
++        if dp_rank is not None and dp_local_size > 0:
++            dp_local_rank = int(dp_rank) % dp_local_size
++
++    if dp_local_rank is None:
++        return worker_local_rank
++
++    tp_rank = worker_local_rank % tp_size
++    return int(dp_local_rank) * tp_size + tp_rank
++
++
++
++def build_cli_args_from_config(config: dict[str, Any]) -> list[str]:
++    """
++    Convert a config dictionary to CLI arguments for vLLM server.
++
++    Handles different value types appropriately:
++    - None: skipped
++    - bool True: adds '--key'
++    - bool False: adds '--no-key' for optional boolean engine args or plain
++      boolean engine args defaulting to None/True, otherwise skipped
++    - list: expands to '--key item1 item2 ...'
++    - empty list: skipped (vLLM uses nargs="+" which requires at least one value)
++    - dict: JSON serialized
++    - other: string converted
++
++    Args:
++        config: Dictionary of configuration key-value pairs
++
++    Returns:
++        List of CLI argument strings
++    """
++    cli_args = []
++    for k, v in config.items():
++        if v is None:
++            continue
++        if isinstance(v, bool):
++            if v:
++                cli_args.append(f"--{k}")
++            elif k.replace("-", "_") in _optional_bool_vllm_args():
++                # Omission may preserve True or resolve a delayed None to True.
++                cli_args.append(f"--no-{k}")
++        elif isinstance(v, list):
++            if not v:
++                # Skip empty lists - vLLM uses nargs="+" which requires at least one value
++                continue
++            # Lists need to be expanded as multiple separate arguments
++            # e.g., --cuda-graph-sizes 1 2 4 8 becomes ['--cuda-graph-sizes', '1', '2', '4', '8']
++            cli_args.append(f"--{k}")
++            cli_args.extend([str(item) for item in v])
++        else:
++            cli_args.append(f"--{k}")
++            # Use json.dumps for dict to ensure valid JSON format
++            cli_args.append(json.dumps(v) if isinstance(v, dict) else str(v))
++    return cli_args
++
++
++
++def get_colocate_zmq_handle(self) -> str:
++    """Get ZMQ handle for communication.
++
++    Uses Ray job id + replica_rank + rollout-local rank to match the sender
++    side and avoid cross-job collisions on shared hosts.
++    In PD mode, each engine actor's local ranks start at 0; the optional
++    VERL_ZMQ_BASE_TRAINER_RANK offset maps them back to trainer ranks.
++    """
++    replica_rank = os.environ.get("VERL_REPLICA_RANK", "0")
++    job_id = os.environ.get("VERL_RAY_JOB_ID", "0")
++    vllm_config = getattr(self.model_runner, "vllm_config", None)
++    parallel_config = getattr(vllm_config, "parallel_config", None)
++    local_rank = _resolve_vllm_weight_sync_local_rank(self.local_rank, parallel_config)
++    trainer_rank_base = os.environ.get("VERL_ZMQ_BASE_TRAINER_RANK")
++    trainer_rank = int(trainer_rank_base) + local_rank if trainer_rank_base is not None else local_rank
++    return f"ipc:///tmp/rl-colocate-zmq-{job_id}-replica-{replica_rank}-rank-{trainer_rank}.sock"
++
++
++
++
++
++@functools.lru_cache(maxsize=1)
++def _optional_bool_vllm_args() -> set[str]:
++    """Return boolean engine fields for which omitting False changes semantics.
++
++    For such fields an omitted flag leaves the None default, which vLLM can
++    resolve to True at engine-config time (e.g. `enable_prefix_caching`), so
++    an explicit False must be serialized as `--no-<flag>` instead of being
++    dropped. Some vLLM versions annotate delayed-default fields as plain bool
++    despite a None default (e.g. enable_flashinfer_autotune in 0.26). Plain
++    bool fields defaulting to True also require an explicit negative flag.
++    """
++    from vllm.engine.arg_utils import AsyncEngineArgs
++
++    return {
++        f.name
++        for f in dataclasses.fields(AsyncEngineArgs)
++        if set(get_args(f.type)) == {bool, type(None)} or (f.type is bool and (f.default is None or f.default is True))
++    }
+--- a/tests/workers/rollout/test_vllm_cli_args_on_cpu.py
++++ b/tests/workers/rollout/test_vllm_cli_args_on_cpu.py
+@@ -22,11 +22,11 @@
+ # cpu_unit_tests skips this module; vllm.yml runs it in the vllm venv.
+ pytest.importorskip("vllm")
+ 
+-from verl.workers.rollout.vllm_rollout.utils import (
++from verl.workers.rollout.vllm_common import (
+     _optional_bool_vllm_args,
+     _resolve_vllm_weight_sync_local_rank,
+     build_cli_args_from_config,
+-    vLLMColocateWorkerExtension,
++    get_colocate_zmq_handle,
+ )
+ 
+ 
+@@ -289,7 +289,7 @@
+         monkeypatch.setenv("VERL_REPLICA_RANK", "2")
+         monkeypatch.setenv("VERL_RAY_JOB_ID", "job-123")
+ 
+-        handle = vLLMColocateWorkerExtension._get_zmq_handle(worker)
++        handle = get_colocate_zmq_handle(worker)
+ 
+         assert handle == "ipc:///tmp/rl-colocate-zmq-job-123-replica-2-rank-3.sock"
+ 
+--- a/tests/workers/rollout/test_vision_placeholder_tokens_on_cpu.py
++++ b/tests/workers/rollout/test_vision_placeholder_tokens_on_cpu.py
+@@ -30,7 +30,7 @@
+ pytest.importorskip("vllm")
+ 
+ from verl.workers.rollout.utils import get_vision_placeholder_token_ids
+-from verl.workers.rollout.vllm_rollout.utils import monkey_patch_compute_logits
++from verl.workers.rollout.vllm_common import monkey_patch_compute_logits
+ 
+ TOKENS = {151655: "<|image_pad|>", 151656: "<|video_pad|>"}
+ 

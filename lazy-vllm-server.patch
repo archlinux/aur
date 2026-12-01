@@ -1,0 +1,56 @@
+--- a/verl/workers/rollout/vllm_rollout/__init__.py
++++ b/verl/workers/rollout/vllm_rollout/__init__.py
+@@ -14,9 +14,6 @@
+ import os
+ from importlib.metadata import PackageNotFoundError, version
+ 
+-from .vllm_rollout import ServerAdapter  # noqa: F401
+-
+-
+ def get_version(pkg):
+     try:
+         return version(pkg)
+@@ -25,18 +22,30 @@
+ 
+ 
+ vllm_package_name = "vllm"
+-vllm_package_version = get_version(vllm_package_name)
+-if vllm_package_version is None:
+-    raise PackageNotFoundError(
+-        "To use vllm rollout, please ensure the 'vllm' package is properly installed. See "
+-        "https://verl.readthedocs.io/en/latest/start/install.html for more details"
+-    )
+ 
+-if "ROCM_PATH" in os.environ:
+-    import re
+ 
+-    match = re.match(r"(\d+\.\d+\.?\d*)", vllm_package_version)
+-    if match:
+-        vllm_package_version = match.group(1)
+-    else:
+-        raise ValueError(f"Warning: Could not parse version format: {vllm_package_version}")
++def __getattr__(name):
++    # The sibling bucketed_weight_transfer module supports CPU shared memory
++    # independently of vLLM. Load the optional server only when requested.
++    if name not in {"ServerAdapter", "vllm_package_version"}:
++        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
++    package_version = get_version(vllm_package_name)
++    if package_version is None:
++        raise PackageNotFoundError(
++            "To use vllm rollout, please ensure the 'vllm' package is properly installed. See "
++            "https://verl.readthedocs.io/en/latest/start/install.html for more details"
++        )
++    if "ROCM_PATH" in os.environ:
++        import re
++
++        match = re.match(r"(\d+\.\d+\.?\d*)", package_version)
++        if not match:
++            raise ValueError(f"Warning: Could not parse version format: {package_version}")
++        package_version = match.group(1)
++    globals()["vllm_package_version"] = package_version
++    if name == "vllm_package_version":
++        return package_version
++    from .vllm_rollout import ServerAdapter
++
++    globals()["ServerAdapter"] = ServerAdapter
++    return ServerAdapter

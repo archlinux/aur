@@ -1,0 +1,72 @@
+--- a/scripts/print_cfg.py
++++ b/scripts/print_cfg.py
+@@ -17,6 +17,9 @@
+     raise ImportError("Please install hydra-core via 'pip install hydra-core' and retry.") from e
+ 
+ 
++from verl.utils.config import omega_conf_to_dataclass
++
++
+ @hydra.main(config_path="../verl/trainer/config", config_name="ppo_trainer", version_base=None)
+ def main(config):
+     """Main entry point for PPO training with Hydra configuration management.
+@@ -25,7 +28,6 @@
+         config_dict: Hydra configuration dictionary containing training parameters.
+     """
+     print(config)
+-    from verl.utils.config import omega_conf_to_dataclass
+ 
+     profiler_config = omega_conf_to_dataclass(config.critic.profiler)
+     print(profiler_config)
+--- a/verl/__init__.py
++++ b/verl/__init__.py
+@@ -17,6 +17,11 @@
+ import os
+ 
+ from packaging.version import parse as parse_version
++
++from ._hydra_compat import patch_hydra_argparse
++
++patch_hydra_argparse()
++del patch_hydra_argparse
+ 
+ # `verl.protocol` (imported just below) is the first module that pulls in Ray, so any
+ # Ray flag read at import time must be set here first. When the training driver runs
+--- /dev/null
++++ b/verl/_hydra_compat.py
+@@ -0,0 +1,35 @@
++"""Compatibility for the public Hydra 1.3.2 package on Python 3.14."""
++
++import sys
++
++
++def patch_hydra_argparse():
++    if sys.version_info < (3, 14):
++        return
++
++    import argparse
++    from types import SimpleNamespace
++
++    import hydra
++    from hydra._internal import utils
++
++    if hydra.__version__ != "1.3.2" or utils.argparse is not argparse:
++        return
++
++    class HydraArgumentParser(argparse.ArgumentParser):
++        def add_argument(self, *args, **kwargs):
++            help_text = kwargs.get("help")
++            if (
++                type(help_text).__module__ == "hydra._internal.utils"
++                and type(help_text).__name__ == "LazyCompletionHelp"
++            ):
++                # Python 3.14 validates help strings during add_argument().
++                # Hydra's lazy object has a string representation but does not
++                # implement the containment operation that argparse now uses.
++                kwargs["help"] = str(help_text)
++            return super().add_argument(*args, **kwargs)
++
++    # Limit the adapter to Hydra in this process. Leave the standard argparse
++    # module and every installed dependency file unchanged.
++    utils.argparse = SimpleNamespace(**vars(argparse))
++    utils.argparse.ArgumentParser = HydraArgumentParser
