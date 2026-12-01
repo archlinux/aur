@@ -1,13 +1,13 @@
 pkgbase = qoder-cli-cn-bin
 	pkgdesc = Qoder CLI (CN version) - An agentic AI coding tool built for command-line developers
-	pkgver = 1.1.101
+	pkgver = 1.1.102
 	pkgrel = 1
 	url = https://qoder.com.cn
 	arch = x86_64
 	arch = aarch64
 	license = LicenseRef-Qoder-Product-Service
 	depends = glibc
-	provides = qoder-cli-cn=1.1.101
+	provides = qoder-cli-cn=1.1.102
 	conflicts = qoder-cli-cn
 	options = !strip
 	options = !debug
@@ -19,9 +19,9 @@ pkgbase = qoder-cli-cn-bin
 	sha256sums = 563610c8624be209fa8353b8b64b6371532400dc43a4139895ec8dc445db7da1
 	sha256sums = 35b2db9d976fd8ac3ec609d0ac4d13c5f47598c25d7a299a16ddd4a2d430cf31
 	sha256sums = acbcecde9ec8b3843b17f6a8b374babd62505bbc53277d50c2ec0399ec10809b
-	source_x86_64 = qoderclicn-1.1.101-linux-x64.tar.gz::https://static.qoder.com.cn/qoder-cli-cn/releases/1.1.101/qoderclicn-linux-x64.tar.gz
-	sha256sums_x86_64 = bac1dc4753668141e5d7f2cc5c5b224b95e8e28d0c838b4d1ab9f92d506f0540
-	source_aarch64 = qoderclicn-1.1.101-linux-arm64.tar.gz::https://static.qoder.com.cn/qoder-cli-cn/releases/1.1.101/qoderclicn-linux-arm64.tar.gz
-	sha256sums_aarch64 = fd6c41e876794313da6a17eb59196c56956d0365bf5dcf976c741bc020de599a
+	source_x86_64 = qoderclicn-1.1.102-linux-x64.tar.gz::https://static.qoder.com.cn/qoder-cli-cn/releases/1.1.102/qoderclicn-linux-x64.tar.gz
+	sha256sums_x86_64 = 8f4b0743447c356f8f5b26a7d4db081c0de30b479d0dfad1a2d84758296ee09b
+	source_aarch64 = qoderclicn-1.1.102-linux-arm64.tar.gz::https://static.qoder.com.cn/qoder-cli-cn/releases/1.1.102/qoderclicn-linux-arm64.tar.gz
+	sha256sums_aarch64 = 8742d74b9eeff7a227da35e29a0a61550aadef0914f17495c0a2ef1d4c490294
 
 pkgname = qoder-cli-cn-bin
