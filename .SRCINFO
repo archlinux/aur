@@ -18,7 +18,6 @@ pkgbase = microcontrol-git
 	depends = python-qrcode
 	depends = python-setproctitle
 	depends = power-profiles-daemon
-	depends = python-psutil
 	depends = python-pillow
 	depends = python-pywayland
 	depends = gammastep

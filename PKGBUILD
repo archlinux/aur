@@ -10,7 +10,7 @@ license=('GPL-3.0-or-later')
 depends=(
     'gtk3' 'networkmanager' 'bluez' 'bluez-utils' 'pipewire-pulse' 'brightnessctl' 'python'
     'python-gobject' 'python-dbus' 'python-qrcode' 'python-setproctitle' 'power-profiles-daemon'
-    'python-psutil' 'python-pillow' 'python-pywayland' 'gammastep' 'wl-mirror'
+    'python-pillow' 'python-pywayland' 'gammastep' 'wl-mirror'
 )
 makedepends=('git')
 provides=('microcontrol')
