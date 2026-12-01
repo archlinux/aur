@@ -2,7 +2,7 @@
 
 _pkgname="gopher64"
 pkgname="${_pkgname}-bin"
-pkgver=1.2.1
+pkgver=1.2.4
 pkgrel=1
 pkgdesc="N64 emulator written in Rust"
 arch=(
@@ -42,13 +42,13 @@ source_aarch64=(
 source_x86_64=(
   "${_pkgsrc}-x86_64::${url}/releases/download/v${pkgver}/${_pkgname}-linux-x86_64"
 )
-sha256sums=('3f365473f2e1d70b26f40bc4774d65d59507cfb0117901974a82c34465985011'
+sha256sums=('5e3207fe2d7ad242f93d54776184d238a9e1e72c146fa339e9ae2ef14d898725'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
             'c5b7d0fc27c4a838b174b6b2f3357d66b888b97cd9b5acd5460d1d102c7a8597'
             '886c63542d29a20804de8c3555a9abb2dac635b55b521ecffb067ec484780d67'
             '589dbc308e9910010fa0cbfdfa895dbc7dc895876ad3fda882008c59d7db3d22')
-sha256sums_aarch64=('2ffe4d27665dd19bb47d55e2dec3e38817546f45b41bf13f340ae5d30928a603')
-sha256sums_x86_64=('4822cbb76298b59f4df65560f285acd29c3e8fd7cb714637794ddd15d6132369')
+sha256sums_aarch64=('738390197d834093246d1055b578399c7935a873b855edf5a4a442c57012144b')
+sha256sums_x86_64=('d8d342936d5178ec9eccf7e9d793ae11b8fae57c9b98481d65cc3542901d9ab3')
 
 for _size in 128 256 512; do
   source+=(
