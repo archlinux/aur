@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=fCCAC
-_pkgver=1.34.0
+_pkgver=1.40.0
 pkgname=r-${_pkgname,,}
-pkgver=1.34.0
+pkgver=1.40.0
 pkgrel=1
 pkgdesc='functional Canonical Correlation Analysis to evaluate Covariance between nucleic acid sequencing datasets'
 arch=('any')
@@ -28,7 +28,7 @@ optdepends=(
   r-runit
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('ea70ddd61d1684afd46cfe0cb7476f6b3842fe24020761fb7d24eff1696c7c49')
+sha256sums=('8851fafcc49b82aa8cb1291c8425d2c453a6c84ea795b817d871bb8fc1abb712')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
