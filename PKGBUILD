@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=pandare2-bin
-pkgver=1.0.42
+pkgver=1.0.50
 pkgrel=1
 pkgdesc='Python interface for panda-ng, bundled with the QEMU 11.1 engine (binary release)'
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ options=('!strip' '!debug')
 noextract=("*.whl")
 source_x86_64=("pandare2-${pkgver}-py3-none-manylinux_2_38_x86_64.whl::https://github.com/panda-re/panda-ng/releases/download/v${pkgver}/pandare2-${pkgver}-py3-none-manylinux_2_38_x86_64.whl")
 source_aarch64=("pandare2-${pkgver}-py3-none-manylinux_2_38_aarch64.whl::https://github.com/panda-re/panda-ng/releases/download/v${pkgver}/pandare2-${pkgver}-py3-none-manylinux_2_38_aarch64.whl")
-sha256sums_x86_64=('5a77305e79a633b395a9b758ac1f006dd533d44d63bf9e047af0e36550e13787')
-sha256sums_aarch64=('72141708ebf389920d25f0a22a5f9f9f25920e1d2e3c6b03b353c63eae0a671a')
+sha256sums_x86_64=('508c195a61b90bfc7d3355777bf00bee9ffb7888d103420755e0bcd0c055c812')
+sha256sums_aarch64=('4aa29b2266bd90d578469c76f1e11c2a774699ecdbbf2b7655e4dc625c2a1a31')
 
 latestver() {
     curl -fsSL https://api.github.com/repos/panda-re/panda-ng/releases/latest |

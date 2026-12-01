@@ -1,6 +1,6 @@
 pkgbase = pandare2-bin
 	pkgdesc = Python interface for panda-ng, bundled with the QEMU 11.1 engine (binary release)
-	pkgver = 1.0.42
+	pkgver = 1.0.50
 	pkgrel = 1
 	url = https://github.com/panda-re/panda-ng
 	arch = x86_64
@@ -14,14 +14,14 @@ pkgbase = pandare2-bin
 	optdepends = pandare2: Python API provided by this package
 	optdepends = python-flask: PyPlugin web interface
 	optdepends = python-pandare: ioctl faker extras
-	provides = pandare2=1.0.42
+	provides = pandare2=1.0.50
 	conflicts = pandare2
 	noextract = *.whl
 	options = !strip
 	options = !debug
-	source_x86_64 = pandare2-1.0.42-py3-none-manylinux_2_38_x86_64.whl::https://github.com/panda-re/panda-ng/releases/download/v1.0.42/pandare2-1.0.42-py3-none-manylinux_2_38_x86_64.whl
-	sha256sums_x86_64 = 5a77305e79a633b395a9b758ac1f006dd533d44d63bf9e047af0e36550e13787
-	source_aarch64 = pandare2-1.0.42-py3-none-manylinux_2_38_aarch64.whl::https://github.com/panda-re/panda-ng/releases/download/v1.0.42/pandare2-1.0.42-py3-none-manylinux_2_38_aarch64.whl
-	sha256sums_aarch64 = 72141708ebf389920d25f0a22a5f9f9f25920e1d2e3c6b03b353c63eae0a671a
+	source_x86_64 = pandare2-1.0.50-py3-none-manylinux_2_38_x86_64.whl::https://github.com/panda-re/panda-ng/releases/download/v1.0.50/pandare2-1.0.50-py3-none-manylinux_2_38_x86_64.whl
+	sha256sums_x86_64 = 508c195a61b90bfc7d3355777bf00bee9ffb7888d103420755e0bcd0c055c812
+	source_aarch64 = pandare2-1.0.50-py3-none-manylinux_2_38_aarch64.whl::https://github.com/panda-re/panda-ng/releases/download/v1.0.50/pandare2-1.0.50-py3-none-manylinux_2_38_aarch64.whl
+	sha256sums_aarch64 = 4aa29b2266bd90d578469c76f1e11c2a774699ecdbbf2b7655e4dc625c2a1a31
 
 pkgname = pandare2-bin
