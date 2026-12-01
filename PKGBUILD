@@ -1,7 +1,7 @@
 # Maintainer:  Vitalii Kuzhdin <vitaliikuzhdin@gmail.com>
 
 pkgname="vault-unseal"
-pkgver=1.0.1
+pkgver=1.0.3
 pkgrel=1
 pkgdesc="Auto-unseal utility for Hashicorp Vault"
 arch=(
@@ -23,7 +23,7 @@ _pkgsrc="${url##*/}-${pkgver}"
 source=(
   "${url}/archive/refs/tags/v${pkgver}/${_pkgsrc}.tar.gz"
 )
-sha256sums=('2a3c0614f857ea4dc6527ea59ae0a9f8ac773a1d79ef454161746dcfd05728b6')
+sha256sums=('7f392abd5e7fdb59f726e92f8d27e2f5f8290302717910734d5ba63b00849cdb')
 
 prepare() {
   export GOMODCACHE="${srcdir}/go-mod-cache"
