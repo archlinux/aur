@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=hedos-bin
-pkgver=1.6.2
+pkgver=1.6.3
 pkgrel=1
 pkgdesc="A terminal shelf for the local AI models already on your machine"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.xz::${_dl}/hedos-x86_64-unknown-linux-gnu.tar.xz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.xz::${_dl}/hedos-aarch64-unknown-linux-gnu.tar.xz")
-sha256sums_x86_64=('1e174c75267fb120434ad34f22aae383b78093aab66ef3e1ecbd6a88c603dca5')
-sha256sums_aarch64=('bbde31feea536973538f057f9696a56642bc5e668471a38a98158038a2e4afd4')
+sha256sums_x86_64=('6df3e9c1d44b03d0aefefdecacbb1b8f862793586c9070923049b536b22c257b')
+sha256sums_aarch64=('04ce2b862ded6b17c4b365c4b6a43348a2c215e6d970a5ed3dd5804a61e6bcae')
 
 package() {
   local _dir

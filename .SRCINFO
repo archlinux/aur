@@ -1,6 +1,6 @@
 pkgbase = hedos-bin
 	pkgdesc = A terminal shelf for the local AI models already on your machine
-	pkgver = 1.6.2
+	pkgver = 1.6.3
 	pkgrel = 1
 	url = https://github.com/theiskaa/hedos
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = hedos-bin
 	provides = hedos
 	conflicts = hedos
 	options = !debug
-	source_x86_64 = hedos-bin-1.6.2-x86_64.tar.xz::https://github.com/theiskaa/hedos/releases/download/v1.6.2/hedos-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = 1e174c75267fb120434ad34f22aae383b78093aab66ef3e1ecbd6a88c603dca5
-	source_aarch64 = hedos-bin-1.6.2-aarch64.tar.xz::https://github.com/theiskaa/hedos/releases/download/v1.6.2/hedos-aarch64-unknown-linux-gnu.tar.xz
-	sha256sums_aarch64 = bbde31feea536973538f057f9696a56642bc5e668471a38a98158038a2e4afd4
+	source_x86_64 = hedos-bin-1.6.3-x86_64.tar.xz::https://github.com/theiskaa/hedos/releases/download/v1.6.3/hedos-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 6df3e9c1d44b03d0aefefdecacbb1b8f862793586c9070923049b536b22c257b
+	source_aarch64 = hedos-bin-1.6.3-aarch64.tar.xz::https://github.com/theiskaa/hedos/releases/download/v1.6.3/hedos-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = 04ce2b862ded6b17c4b365c4b6a43348a2c215e6d970a5ed3dd5804a61e6bcae
 
 pkgname = hedos-bin
