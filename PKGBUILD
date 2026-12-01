@@ -2,8 +2,8 @@
 # Contributor: TZ86
 
 pkgname=vivaldi-snapshot
-_rpmversion=8.4.4244.3-1
-pkgver=8.4.4244.3
+_rpmversion=8.4.4250.3-1
+pkgver=8.4.4250.3
 pkgrel=1
 pkgdesc='An advanced browser made with the power user in mind. Snapshot'
 url="https://vivaldi.com"
@@ -42,7 +42,7 @@ optdepends=(
 )
 source=("https://downloads.vivaldi.com/snapshot/vivaldi-snapshot-${_rpmversion}.x86_64.rpm"
         '0001-add-support-for-user-flags.patch')
-sha512sums=('3742d195d65a812a52e4e3af8a568ea6defbe69fb6fd53a9abc2c8bcc6783d8c1a5b914838dcc066002e2d1ad4110413197af90049d6b1ab83dc2124931fe69b'
+sha512sums=('6471606d038af8359ffa8b30ef7700c93735fe23028cffb8ac566c3cc0bafe6279069ad0706d205a0334fc9f4cd1d1ce08d75f019ac997d8571b91996c2982e8'
             '6b230614419416c44adf8fc2a677f8b1f1aca16949d20b7499417737001a6e9e314fc5841afaf402ad55b09910fca4c70fa7b6d38509b0546959bdbefb036726')
 
 package() {
