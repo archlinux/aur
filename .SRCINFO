@@ -1,6 +1,6 @@
 pkgbase = nythera-lib-git
 	pkgdesc = Shared infrastructure for Nythera Shell and Files
-	pkgver = 0.1.0.r65.g668a70f5349c
+	pkgver = 0.1.0.r66.g11b6336e3396
 	pkgrel = 1
 	url = https://github.com/Nythera-Dev/NytheraLib
 	arch = x86_64
