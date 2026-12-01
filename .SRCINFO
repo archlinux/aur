@@ -1,7 +1,7 @@
 pkgbase = notion-app-electron-bin
 	pkgdesc = Your connected workspace for wiki, docs & projects (official app, repacked)
 	pkgver = 7.46.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.notion.so/desktop
 	install = notion-app-electron-bin.install
 	arch = x86_64

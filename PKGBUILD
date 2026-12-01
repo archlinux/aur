@@ -19,7 +19,7 @@
 
 pkgname=notion-app-electron-bin
 pkgver=7.46.0  # fallback; overridden by pkgver()
-pkgrel=1
+pkgrel=2
 pkgdesc="Your connected workspace for wiki, docs & projects (official app, repacked)"
 arch=(x86_64)
 url="https://www.notion.so/desktop"
@@ -231,11 +231,16 @@ prepare() {
   _sg_patch \
     'if("darwin"===process.platform)$MAC;else if("win32"===process.platform){const $UNINSTALL=$ARGS=>$ARGS.find($ARG=>"--uninstall"===$ARG);$$$B}' \
     'if("darwin"===process.platform)$MAC;else if("linux"===process.platform){const $UNINSTALL=$ARGS=>$ARGS.find($ARG=>"--uninstall"===$ARG);$$$B}'
-  # 5. system Electron puts the asar in argv; do not treat it as a file
+  # 5. system Electron puts the asar in argv; do not treat it as a file.
+  # Anchor re-derived for 7.46.0: upstream swapped the path module for a
+  # namespace call i() and moved the URL-protocol check into a callee
+  # (0,co.e)(e), so the old $PATH.default/$SCHEME literal stopped matching.
   _sg_patch \
-    'function $F($ARG){const $EXT=$PATH.default.extname($ARG).toLowerCase();return!$ARG.startsWith("-")&&void 0===$SCHEME($ARG)&&$EXT.length>0&&".exe"!==$EXT}' \
-    'function $F($ARG){const $EXT=$PATH.default.extname($ARG).toLowerCase();return!$ARG.startsWith("-")&&void 0===$SCHEME($ARG)&&$EXT.length>0&&".exe"!==$EXT&&".asar"!==$EXT}'
-  # 6. a comma-expression left a bare 0 where a statement belonged
+    'function $F($ARG){const $EXT=$P.extname($ARG).toLowerCase();return!$ARG.startsWith("-")&&$$$MID&&$EXT.length>0&&".exe"!==$EXT}' \
+    'function $F($ARG){const $EXT=$P.extname($ARG).toLowerCase();return!$ARG.startsWith("-")&&$$$MID&&$EXT.length>0&&".exe"!==$EXT&&".asar"!==$EXT}'
+  # 6. a comma-expression left a bare 0 where a statement belonged.
+  # Anchor re-derived for 7.46.0: the initialiser now uses a real `arguments`
+  # call and the trailing 0 belongs to the sequence expression.
   _sg_patch \
     '($$$PRE,function(){$$$INIT}(),0)' \
     '($$$PRE,function(){$$$INIT}())'
@@ -265,8 +270,10 @@ prepare() {
   # `".asar"!==` only exists after the patch; the original ended at `.exe"!==`.
   _check argv-extension '".asar"!=='
   # The comma-expression patch drops the `,0` and keeps the trailing `()`.
-  # `}(),0)` is the unpatched form.
-  _check comma-expression 'function(){return arguments}()' '}(),0)'
+  # `}((),0)` is the unpatched form and the discriminating marker:
+  # `function(){return arguments}()` also exists in the untouched bundle
+  # (lodash's isArguments), so it cannot prove the patch landed alone.
+  _check comma-expression 'function(){return arguments}()' '}((),0)'
   [[ $_fail -eq 0 ]] || { error "one or more patches did not land"; return 1; }
   msg2 "all patches verified"
 
@@ -348,7 +355,19 @@ check() {
 
   # Stop it again. SIGTERM makes wait return 143, which would abort under
   # set -e, so the status is discarded.
+  #
+  # Notion is a persistent desktop app and Electron does not exit on SIGTERM
+  # while its zygote and renderer children live, so `wait` alone never
+  # returns: the check hung after the app had already proved it boots. Bound
+  # the wait, then SIGKILL the process group (the negated pid) so the helper
+  # processes go with it.
   kill -TERM "$_pid" 2>/dev/null || true
+  local _j
+  for _j in $(seq 1 20); do
+    kill -0 "$_pid" 2>/dev/null || break
+    sleep 0.5
+  done
+  kill -KILL -- "-$_pid" 2>/dev/null || kill -KILL "$_pid" 2>/dev/null || true
   wait "$_pid" 2>/dev/null || true
 
   [[ $_ready -eq 1 ]] \
