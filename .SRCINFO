@@ -1,20 +1,23 @@
 pkgbase = vic-diary-bin
 	pkgdesc = Support markdown syntax input, WYSIWYG cross-platform diary software.
-	pkgver = 2.3.0
+	pkgver = 2.4.0
 	pkgrel = 1
 	url = https://vic-diary.netlify.app/
+	arch = aarch64
 	arch = x86_64
 	license = MIT
-	depends = electron22
-	provides = vic-diary=2.3.0
+	depends = electron22-bin
+	provides = vic-diary=2.4.0
 	conflicts = vic-diary
-	source = LICENSE-2.3.0::https://raw.githubusercontent.com/vo-soft/vic-diary-releases/v2.3.0/LICENSE
+	source = LICENSE-2.4.0::https://raw.githubusercontent.com/vo-soft/vic-diary-releases/v2.4.0/LICENSE
 	source = vic-diary.js
 	source = vic-diary.sh
 	sha256sums = 9c2cde6ad2685c66d9fb8d476cff8646f499028c866b8c61c436a69f72e21ee1
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = ace275e253744ca62d2572776df26b947f3c89616239985003126db635fc300e
-	source_x86_64 = vic-diary-2.3.0-x86_64.deb::https://gitee.com/vo-soft/vic-diary-release/releases/download/latest/vic-diary_2.3.0_amd64.deb
-	sha256sums_x86_64 = 9abea35e2c388e5e8d936babd68faab5b72aed8e7686b5c1545cad01e3422670
+	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	source_aarch64 = vic-diary-2.4.0-aarch64.deb::https://github.com/vo-soft/vic-diary-releases/releases/download/v2.4.0/vic-diary_2.4.0_arm64.deb
+	sha256sums_aarch64 = 9544a8c6af129361772e171e4816b4aee53fe37c60c26acbb2eafd59f843509c
+	source_x86_64 = vic-diary-2.4.0-x86_64.deb::https://github.com/vo-soft/vic-diary-releases/releases/download/v2.4.0/vic-diary_2.4.0_amd64.deb
+	sha256sums_x86_64 = cac5bc522a9b4a2ee76af12b9aa0e9bcc722894f3bb95303a7a5d45ad87f75cc
 
 pkgname = vic-diary-bin
