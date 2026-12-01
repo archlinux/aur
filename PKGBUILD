@@ -1,8 +1,8 @@
 # Maintainer: Adam Wahab <awahab@adhoc.tools>
 _name=openrig
 pkgname=$_name-git
-pkgver=r230.cab1419
-pkgrel=2
+pkgver=r231.9ac90f9
+pkgrel=1
 pkgdesc="Guitar multi-effects pedalboard."
 arch=(x86_64 aarch64)
 url="https://github.com/Siryu6/$_name"
