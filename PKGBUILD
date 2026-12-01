@@ -2,7 +2,7 @@
 # Contributor: Mikhail Velichko <efklid@gmail.com>
 
 pkgname=lolka-x-bin
-pkgver=2.0.42
+pkgver=2.0.43
 pkgrel=1
 pkgdesc='Native desktop client for lolka.app - chat and voice with friends'
 arch=('x86_64')
@@ -37,14 +37,14 @@ optdepends=(
   'nvidia-utils: hardware video encoding (NVENC) on NVIDIA'
   'gtk3: native GTK dialogs and theme'
 )
-provides=('lolka-x=2.0.42')
+provides=('lolka-x=2.0.43')
 conflicts=('lolka-x')
 options=('!strip' '!debug')
-source=('lolka-x-2.0.42-x86_64.pkg.tar.zst::https://cdn.lolka.app/desktop/linux/2.0.42/lolka-x-bin-2.0.42-1-x86_64.pkg.tar.zst')
-noextract=('lolka-x-2.0.42-x86_64.pkg.tar.zst')
-sha512sums=('6b8d7f0d08fbc71502dd016371c927a3833e5e1fdfc091b4a578c8c23e6873dc94cdf6388e0fccdc7510df47361b50bb0947608bc08582190643efa22de3c58e')
+source=('lolka-x-2.0.43-x86_64.pkg.tar.zst::https://cdn.lolka.app/desktop/linux/2.0.43/lolka-x-bin-2.0.43-1-x86_64.pkg.tar.zst')
+noextract=('lolka-x-2.0.43-x86_64.pkg.tar.zst')
+sha512sums=('01dddc69a9e36126cd863c7a2076edfdc53caa00727aa0ecbe149e520fd06876ce64d929f9da741ee2491076d69e34ed5597c57a4467f9a9a81c6f40d0091fbe')
 
 package() {
-  bsdtar -xpf "${srcdir}/lolka-x-2.0.42-x86_64.pkg.tar.zst" -C "${pkgdir}" \
+  bsdtar -xpf "${srcdir}/lolka-x-2.0.43-x86_64.pkg.tar.zst" -C "${pkgdir}" \
     --exclude='.BUILDINFO' --exclude='.MTREE' --exclude='.PKGINFO' --exclude='.INSTALL' --exclude='.CHANGELOG'
 }
