@@ -1,6 +1,6 @@
 # Maintainer: Piero <biagini93@ik.me>
 pkgname=nirilayout
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="Quickly switch niri output configuration between different layouts (GTK switcher)"
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('gtk4' 'gtk4-layer-shell' 'glib2' 'cairo' 'pango' 'gdk-pixbuf2' 'graphene' 'glibc')
 makedepends=('go' 'gettext' 'gobject-introspection')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('a48355c54e1e092632759594dc0dc919846ec0b867faaabf5d5f06196d733055')
+sha256sums=('a7d3c7558b1aa49d66edcf4f0a8dbe7bc2ababf6c41141a4a62ac24ba58d5c4b')
 
 prepare() {
 	cd "$pkgname-$pkgver"
