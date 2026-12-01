@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=IdeoViz
-_pkgver=1.48.0
+_pkgver=1.50.0
 pkgname=r-${_pkgname,,}
-pkgver=1.48.0
+pkgver=1.50.0
 pkgrel=1
 pkgdesc='Plots data (continuous/discrete) along chromosomal ideogram'
 arch=('any')
@@ -19,7 +19,7 @@ depends=(
   r-rtracklayer
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('c7db764def0ce45133760b2bd8025ccf052319bd4a23ceb918158f8db10bff35')
+sha256sums=('4d71043b313375af2ebafd5f9c66dcdc678013606228c2ccf890f8033f967cbe')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
