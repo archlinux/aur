@@ -1,0 +1,49 @@
+# Maintainer: Kaarel <github.com/kaareloun>
+# Builds burrow from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
+pkgname=soroi-burrow
+_app=burrow
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="A fast, keyboard-friendly file browser for Linux, with previews and a trash"
+arch=('x86_64' 'aarch64')
+url="https://github.com/soroistack/soroi-desktop"
+license=('MIT')
+depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'xdg-utils')
+optdepends=('glib2: move files on other drives to their trash')
+makedepends=('cargo')
+conflicts=('burrow')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
+sha256sums=('dc4d2d993076584f31c6544970610c21f985514f54bf6efe9492f3a9e682f0e1')
+
+prepare() {
+  cd "soroi-desktop-$_app-v$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+  cd "soroi-desktop-$_app-v$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo build --frozen --release -p "$_app"
+}
+
+check() {
+  cd "soroi-desktop-$_app-v$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo test --frozen -p "$_app"
+}
+
+package() {
+  cd "soroi-desktop-$_app-v$pkgver"
+  install -Dm755 target/release/burrow "$pkgdir/usr/bin/burrow"
+  install -Dm644 apps/burrow/assets/burrow.desktop "$pkgdir/usr/share/applications/burrow.desktop"
+  for s in 32 48 64 128 256 512; do
+    install -Dm644 "apps/burrow/assets/icons/burrow-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/burrow.png"
+  done
+  install -Dm644 apps/burrow/assets/icon.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/burrow.svg"
+  # Some launchers look in pixmaps only.
+  install -Dm644 apps/burrow/assets/icons/burrow-256.png "$pkgdir/usr/share/pixmaps/burrow.png"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 apps/burrow/README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}
