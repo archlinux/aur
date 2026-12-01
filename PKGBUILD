@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=barklarm-bin
 _pkgname=Barklarm
-pkgver=4.0.3
+pkgver=4.1.0
 pkgrel=1
 pkgdesc="Displays the status of projects as an item in the tray menu bar."
 arch=(
@@ -23,7 +23,7 @@ depends=(
 )
 source=("${pkgname%-bin}-${pkgver}-aarch64.deb::${_ghurl}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_arm64.deb")
 source=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb")
-sha256sums=('2aedeb6d2ad8ccc785a969fa9b82925660d97e4368adcc15d8f29811b174b2da')
+sha256sums=('80dc2a385170c9db7a99c5f6838765899a597da20d6e1fb458c45154f96e9653')
 _install_icons() {
 	local _s="${1:-$srcdir}" _n="${pkgname%-bin}" _i _e _z
 	while IFS= read -r -d '' _i; do
