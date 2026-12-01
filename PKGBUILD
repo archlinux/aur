@@ -37,6 +37,8 @@ build() {
 	# cd "${srcdir}/${_pypi_package}-${_pypi_version}/" || exit
 	# cd "${srcdir}/${_git_name}-${_git_version#v}/" || exit
 
+	# Use standard Python tools to build a 'wheel' (.whl) package, into $srcdir so that nothing is written to the checkout.
+	# --no-isolation tells it to use the system's python-build dependencies (listed in makedepends) rather than downloading them in a temporary virtual environment.
 	python -m build --wheel --no-isolation
 }
 
@@ -45,12 +47,16 @@ package() {
 	# cd "${srcdir}/${_pypi_package}-${_pypi_version}/" || exit
 	# cd "${srcdir}/${_git_name}-${_git_version#v}/" || exit
 
+	# Use python-installer to extract the wheel built in the previous step and place its contents (the Python code and the 'ttp' executable command) into $pkgdir.
 	python -m installer --destdir="${pkgdir}" dist/*.whl
 
+	# Install some examples.
 	install -dm755 "${pkgdir}/usr/share/${pkgname}"
 	cp -rfa "examples" "${pkgdir}/usr/share/${pkgname}/"
 
+	# Install some documentation.
 	install -Dm644 "README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
 
+	# Install the license file (required by Arch Linux standards for MIT).
 	install -Dm644 "LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
