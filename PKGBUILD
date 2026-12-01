@@ -5,7 +5,7 @@ pkgname="${_bin}_compressor_rust"
 pkgdesc='A rust written ziso compressor with multipple threads support'
 url='https://github.com/Danixu/ziso_compressor_rust'
 license=('Apache-2.0')
-pkgver='1.0.2'
+pkgver='1.0.3'
 pkgrel='1'
 arch=('x86_64' 'aarch64')
 provides=("$_bin")
@@ -13,7 +13,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 _src="${pkgname}-${pkgver}"
 source=("${_src}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=('e48f0d2a0379a1c4b010fcc944cb5bc278bee24d9d371416856f2dcaba6e91b100340ee43c6f9fa3ce8801d2dba5e59ed91fac8e143b2015643900daf2d0686f')
+b2sums=('4d15b34b5c33049f1151f92d5fc8b9d2e649d1a8c9cdcbd92878d17e07f272121ad85fc275c5d0d5951b3447860b785fa2085beaa640ff5795ac33d16dfbc614')
 options=('!lto')
 
 prepare() {
