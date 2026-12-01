@@ -1,7 +1,7 @@
 pkgbase = openrig-git
 	pkgdesc = Guitar multi-effects pedalboard.
 	pkgver = r230.cab1419
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Siryu6/openrig
 	arch = x86_64
 	arch = aarch64

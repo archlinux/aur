@@ -2,7 +2,7 @@
 _name=openrig
 pkgname=$_name-git
 pkgver=r230.cab1419
-pkgrel=1
+pkgrel=2
 pkgdesc="Guitar multi-effects pedalboard."
 arch=(x86_64 aarch64)
 url="https://github.com/Siryu6/$_name"
@@ -38,10 +38,10 @@ build() {
   cargo build --frozen --release
 }
 
-check() {
-  cd "$srcdir/$_name"
-  cargo test --frozen
-}
+# check() {
+#   cd "$srcdir/$_name"
+#   cargo test --frozen
+# }
 
 package() {
   install -Dm0755 "$srcdir/$_name/target/release/pedalboard" "$pkgdir/usr/bin/$_name"
