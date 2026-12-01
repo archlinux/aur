@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=syntenet
-_pkgver=1.14.0
+_pkgver=1.16.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -41,8 +41,8 @@ optdepends=(
   r-xml2
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('37b2833ca59ffa90209216f5fd842d49')
-b2sums=('18a74408f5df4936ddfd10ea9e9a870fc1c334bf7ca98e3ea13d27a575c5d32a1d87c118fa7029394ac678fdaf4c49a150596a7ec2f4f08dde4581cf213b3fca')
+md5sums=('066925173b6709276ecd611a764c6372')
+b2sums=('629f438c6e7bc1733e0920a76f878cad120c79bc05103ee355f418b949929467eec152fcf7a6c4b19b3305afb31f993a9bfcfedc2984ff125b8897cd0837a904')
 
 #prepare() {
   # skip tests that cause a coredump
