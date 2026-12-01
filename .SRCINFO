@@ -1,6 +1,6 @@
 pkgbase = noop
 	pkgdesc = Your own AI team: Claude Code and Codex agents that run on your own machines and only ask when they really need you
-	pkgver = 1.1.2
+	pkgver = 1.1.3
 	pkgrel = 1
 	url = https://huacnlee.github.io/noop/
 	arch = any
@@ -11,10 +11,10 @@ pkgbase = noop
 	optdepends = codex: run the agents with Codex
 	optdepends = github-cli: let the agents work on GitHub
 	optdepends = git: keep a local copy of the code the agents change
-	noextract = noop-web-1.1.2.tar.gz
-	source = noop-1.1.2.tar.gz::https://github.com/huacnlee/noop/archive/refs/tags/v1.1.2.tar.gz
-	source = noop-web-1.1.2.tar.gz::https://github.com/huacnlee/noop/releases/download/v1.1.2/noop-web.tar.gz
-	sha256sums = b48cef39e8f803574e6c0c1244b61b8b88365d58a341ea2c0ca5d7654d580b52
-	sha256sums = 1cc516f863249e958b90a7c2578bccff2cb0b2891ef2a6a37203f0d4f58106b4
+	noextract = noop-web-1.1.3.tar.gz
+	source = noop-1.1.3.tar.gz::https://github.com/huacnlee/noop/archive/refs/tags/v1.1.3.tar.gz
+	source = noop-web-1.1.3.tar.gz::https://github.com/huacnlee/noop/releases/download/v1.1.3/noop-web.tar.gz
+	sha256sums = 31e341adc6010330fd16f0201adcda632eba9e351ac2ab13339a163b00a99613
+	sha256sums = 21dea7083422a6581af169e64b9235594849e0c9f42d9addf289f2f30f17c540
 
 pkgname = noop
