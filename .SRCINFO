@@ -5,10 +5,10 @@ pkgbase = openmeters-bin
 	url = https://github.com/httpsworldview/openmeters
 	arch = x86_64
 	license = GPL-3.0-or-later
-	depends = curl
+	depends = pipewire
 	provides = openmeters
 	conflicts = openmeters
-	source = openmeters-1.19.0.tar.gz::https://github.com/httpsworldview/openmeters/releases/download/v1.19.0/openmeters-1.19.0-x86_64-linux-gnu.tar.xz
+	source = openmeters-1.19.0.tar.xz::https://github.com/httpsworldview/openmeters/releases/download/v1.19.0/openmeters-1.19.0-x86_64-linux-gnu.tar.xz
 	sha256sums = eb78c5d18b5dec4d8db0a5363dbce8df77602962b34dd87ff95024f2d6670681
 
 pkgname = openmeters-bin
