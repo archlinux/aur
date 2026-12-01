@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=glmSparseNet
-_pkgver=1.30.0
+_pkgver=1.32.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -40,8 +40,8 @@ optdepends=(
   r-withr
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('97fe2b842dfb9e322df6161017b4f13f')
-b2sums=('fc9ac924ed7640e514933e25d96fc28a5a3aa26c48aba7e0f4c3b691b1788a696a84f46ae0ca0267e1657297a8bee227a0e84ebca2d742e65779fbe9e0a150fd')
+md5sums=('a8808d1a71ce7b811eb496639c44e298')
+b2sums=('2ca17245c8f23489b05223a62562a4503b31c059a4b801d495d95b1f9b4e3d394df68bfeca57b0f9259b30412295066109484ff3ce482bdbe76ad2b60f4b1335')
 
 build() {
   mkdir build
