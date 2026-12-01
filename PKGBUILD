@@ -2,7 +2,7 @@
 pkgbase=decklink
 pkgname=(decklink mediaexpress)
 _pkgname=decklink
-pkgver=16.5
+pkgver=16.6
 pkgrel=1
 pkgdesc="Drivers for Blackmagic Design DeckLink, Intensity or Multibridge video editing cards"
 arch=('i686' 'x86_64')
@@ -14,7 +14,7 @@ options=('!strip' 'staticlibs')
 [ "$CARCH" = "i686" ] && _arch='i386'
 [ "$CARCH" = "x86_64" ] && _arch='x86_64'
 
-_pkgsrc_url="https://www.blackmagicdesign.com/api/register/us/download/010c6a33d6d54705914513986e480db8"
+_pkgsrc_url="https://www.blackmagicdesign.com/api/register/us/download/1a81ca85c8b9425ca09837165fa050c6"
 _pkgsrc_file=${_pkgname}-${pkgver}.tar.gz
 
 DLAGENTS=("https::/usr/bin/curl \
@@ -33,9 +33,9 @@ source=("${_pkgsrc_file}"::"${_pkgsrc_url}"
         "01-makefile-clang.patch"
         "02-remove-dkms-warnings.patch"
     )
-sha256sums=('5cd2e24d732c1cd969c7a364b12798d4e55955870faf558758cbed992fd3ebd1'
-            '1e4085d79462defb5d19720b04072ba3601fc09e4428a5f836c2ea2ba2e6fba7'
-            '465bb6d619b49c72273e2979abe7621ae6d8be3f2af37664c867b149051601e4')
+sha256sums=('eb494fbf2cc974ae5172dda50d7e47aa1a90ec74f04a0f1526664c350a41bfd6'
+            '2ec348210d8e349a56e9ac4fcb633cae36839c2541126a19c0dbe0afb645bf87'
+            '30ab4abfa2f54ec52aefd6fc4ae4d74781f89f3c345571e02f0f34d6830d449d')
 
 prepare() {
   cd $srcdir/Blackmagic_Desktop_Video_Linux_$pkgver/other/${_arch}
