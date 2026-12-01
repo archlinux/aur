@@ -1,5 +1,5 @@
 pkgbase = ndstrim-rs
-	pkgdesc = A Cross Platform NDS(i) ROM trimmer written in Rust
+	pkgdesc = A cross-platform NDS(i) ROM trimmer written in Rust
 	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/Nemris/ndstrim-rs
