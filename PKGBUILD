@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=TOP
-_pkgver=1.12.0
+_pkgver=1.14.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -49,8 +49,8 @@ optdepends=(
   r-tidyverse
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('5fbc705683b64e9efdbe72cf0a791a30')
-b2sums=('9978faad1727a6ae56719b3bf36d9002f3e5aec4e7bdfcbb3377c86c44d805636dab43195846f5a9e02f2531d4d2dec843313e6bea8cbb41b4f2c9b78663fe4b')
+md5sums=('6fe4c60bf4412153d5fb546b9440f94d')
+b2sums=('a3852f93de42c2330e76e36471c4a3107122c6ea9fc9d7bcba1059b746deb698932e6637ea4e8b84ad8b21e03d461fc082cb2b6fd8781c001b3ebb08a4b1bb33')
 
 build() {
   mkdir build
