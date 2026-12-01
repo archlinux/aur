@@ -1,6 +1,6 @@
 pkgbase = adminer
 	pkgdesc = A full-featured MySQL management tool written in PHP
-	pkgver = 6.3.0
+	pkgver = 6.3.1
 	pkgrel = 1
 	url = https://www.adminer.org
 	install = adminer.install
@@ -15,7 +15,7 @@ pkgbase = adminer
 	optdepends = mysql
 	optdepends = postgresql
 	optdepends = sqlite
-	source = https://github.com/vrana/adminer/releases/download/v6.3.0/adminer-6.3.0.php
-	sha256sums = 641e1a31e8cc333a309e202ef9446e1fd38c2069ed5f9ee509b80d70089d0503
+	source = https://github.com/vrana/adminer/releases/download/v6.3.1/adminer-6.3.1.php
+	sha256sums = a9aed04e4e68c4e46283804a69ee70cad4fbf23203b46470b760868b2fd9bd76
 
 pkgname = adminer

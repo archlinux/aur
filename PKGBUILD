@@ -2,7 +2,7 @@
 # Contributor: Sabart Otto <seberm at gmail dot com>
 
 pkgname=adminer
-pkgver=6.3.0
+pkgver=6.3.1
 pkgrel=1
 pkgdesc="A full-featured MySQL management tool written in PHP"
 arch=(any)
@@ -12,7 +12,7 @@ optdepends=(apache elasticsearch mariadb mongodb mysql postgresql sqlite)
 url=https://www.adminer.org
 install=adminer.install
 source=("https://github.com/vrana/adminer/releases/download/v${pkgver}/adminer-${pkgver}.php")
-sha256sums=('641e1a31e8cc333a309e202ef9446e1fd38c2069ed5f9ee509b80d70089d0503')
+sha256sums=('a9aed04e4e68c4e46283804a69ee70cad4fbf23203b46470b760868b2fd9bd76')
 
 package() {
   install -Dm0644 "${pkgname}-${pkgver}.php" \
