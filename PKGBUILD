@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=tadar
-_pkgver=1.10.0
+_pkgver=1.12.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -36,8 +36,8 @@ optdepends=(
   r-tidyverse
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('d889b1dd968c9dbc9cb6f08a963184c4')
-b2sums=('c19fb217058be79d685a99076469e47ede737fdaf5c301210ae6c38f59f55d9bdc96020a0a731c4245493a2927e1a6d0d20c7f0e0580970602eaa62458885e52')
+md5sums=('47f59c875abd379e9ca3a0f5d2027fac')
+b2sums=('c95ca6ee32961c10600124d20dccb46dcb9d6e7a26f82050a8878d345c7979490051f45c6af5e8cfc6da3d2100da1992cdc694174df17e525859c26461b48527')
 
 build() {
   mkdir build
