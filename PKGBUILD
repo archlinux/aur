@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=PanomiR
-_pkgver=1.16.0
+_pkgver=1.18.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -34,8 +34,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('2cc706d2ff9c806a7ced31a5bd27aa0c')
-b2sums=('f904a452cb4971cc43edac0c8dabcde736d91f2f46135c1a93cf7650d8f4b5afe48dc086996d31cc4b791d58d4180baa98f3c698e614c11aabe644a2bcd0c575')
+md5sums=('55aad81178d9d0c86b9628e64d88a741')
+b2sums=('04693bab1a748b06c6c673e206145e92cd19a216501ca75ed374270c0f87f27247451dd141988201a2d1edb805492ed15b767bf719da3088e3e398842c4b4a31')
 
 build() {
   mkdir build
