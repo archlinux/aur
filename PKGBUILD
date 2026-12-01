@@ -3,25 +3,43 @@
 # Contributor: Alexandr Parkhomenko <it@52tour.ru>
 
 pkgname=python-orange-canvas-core
-pkgver=0.2.5
-pkgrel=2
+pkgver=0.2.10
+pkgrel=1
 pkgdesc="Orange Canvas core workflow editor."
 arch=('x86_64')
 url="https://orangedatamining.com"
-license=('GPL3')
-makedepends=('python-setuptools')
-depends=('python-docutils' 'python-anyqt' 'python-pip' 'python-requests' 'python-cachecontrol'
-         'python-dictdiffer' 'python-commonmark' 'python-lockfile' 'python-qasync'
-         'python-trubar')
-source=("${pkgname}-${pkgver}.tar.gz::https://github.com/biolab/orange-canvas-core/archive/${pkgver}.tar.gz")
-sha256sums=('302768229eab2497bc900d7dcbedd913b6d6fa6c1d336593dbe3e19abc49cf53')
+license=('GPL-3.0-only')
+makedepends=(
+  'python-build'
+  'python-installer'
+  'python-setuptools'
+  'python-wheel'
+  'python-trubar>=0.3.3'
+)
+depends=(
+  'python'
+  'python-anyqt>=0.2.0'
+  'python-docutils'
+  'python-commonmark>=0.8.1'
+  'python-requests'
+  'python-requests-cache'
+  'python-pip>=18'
+  'python-dictdiffer'
+  'python-qasync>=0.10.0'
+  'python-typing_extensions'
+  'python-packaging'
+  'python-numpy'
+  'python-truststore'
+)
+source=("${pkgname}-${pkgver}.tar.gz::https://github.com/biolab/orange-canvas-core/archive/refs/tags/${pkgver}.tar.gz")
+sha256sums=('6eee9ab37012993c0de52266faace83e0dd49a4f32e338049cb6ade735a8bdf0')
 
 build() {
   cd "${srcdir}/orange-canvas-core-$pkgver"
-  python setup.py build
+  python -m build --wheel --no-isolation
 }
 
 package() {
   cd "${srcdir}/orange-canvas-core-$pkgver"
-  python setup.py install --root="${pkgdir}" --optimize=1 --skip-build
+  python -m installer --destdir="$pkgdir" dist/*.whl
 }

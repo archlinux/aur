@@ -1,22 +1,29 @@
 pkgbase = python-orange-canvas-core
 	pkgdesc = Orange Canvas core workflow editor.
-	pkgver = 0.2.5
-	pkgrel = 2
+	pkgver = 0.2.10
+	pkgrel = 1
 	url = https://orangedatamining.com
 	arch = x86_64
-	license = GPL3
+	license = GPL-3.0-only
+	makedepends = python-build
+	makedepends = python-installer
 	makedepends = python-setuptools
+	makedepends = python-wheel
+	makedepends = python-trubar>=0.3.3
+	depends = python
+	depends = python-anyqt>=0.2.0
 	depends = python-docutils
-	depends = python-anyqt
-	depends = python-pip
+	depends = python-commonmark>=0.8.1
 	depends = python-requests
-	depends = python-cachecontrol
+	depends = python-requests-cache
+	depends = python-pip>=18
 	depends = python-dictdiffer
-	depends = python-commonmark
-	depends = python-lockfile
-	depends = python-qasync
-	depends = python-trubar
-	source = python-orange-canvas-core-0.2.5.tar.gz::https://github.com/biolab/orange-canvas-core/archive/0.2.5.tar.gz
-	sha256sums = 302768229eab2497bc900d7dcbedd913b6d6fa6c1d336593dbe3e19abc49cf53
+	depends = python-qasync>=0.10.0
+	depends = python-typing_extensions
+	depends = python-packaging
+	depends = python-numpy
+	depends = python-truststore
+	source = python-orange-canvas-core-0.2.10.tar.gz::https://github.com/biolab/orange-canvas-core/archive/refs/tags/0.2.10.tar.gz
+	sha256sums = 6eee9ab37012993c0de52266faace83e0dd49a4f32e338049cb6ade735a8bdf0
 
 pkgname = python-orange-canvas-core
