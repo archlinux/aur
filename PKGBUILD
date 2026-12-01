@@ -2,7 +2,7 @@
 # Contributor: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=benchdamic
-_pkgver=1.18.0
+_pkgver=1.20.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -57,8 +57,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('596a80ebbf75eddf27dc2f506558b7a3')
-b2sums=('a8dad358263d2d3f8618f6218659df933d1841495bab0699f1c14ed14dac273d285d148b99ce6f48619a930b918123a3ced258b1759a8415cea37be044282d27')
+md5sums=('99d7f224035da85c03ba926eebb64602')
+b2sums=('f9424cf4e2e33244af9e1bc4f9c2ff4e9abcc5cf8f2abde56475b988ad95fda8252419312bd0a41f6ef59fd7b7aed8f4e1faeee18803a3eb10b31114d86f295d')
 
 build() {
   mkdir build
