@@ -1,6 +1,6 @@
 pkgbase = snitch-input-display-beta
 	pkgdesc = Displays your SNES input reading directly from the console data
-	pkgver = 1.2.3rc1
+	pkgver = 1.1.0rc14
 	pkgrel = 1
 	url = https://github.com/ChTPwner/SnITCH
 	arch = x86_64
@@ -8,10 +8,10 @@ pkgbase = snitch-input-display-beta
 	depends = alsa-lib
 	depends = systemd-libs
 	provides = SnITCH
-	source = SnITCH-linux-x86_64::https://github.com/ChTPwner/SnITCH/releases/download/v1.2.3-rc1/SnITCH-linux-x86_64
-	source = SnITCH.desktop::https://raw.githubusercontent.com/ChTPwner/SnITCH/v1.2.3-rc1/dist/arch/SnITCH.desktop
-	source = SnITCH.png::https://raw.githubusercontent.com/ChTPwner/SnITCH/v1.2.3-rc1/images/icon.png
-	sha256sums = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+	source = SnITCH-linux-x86_64::https://github.com/ChTPwner/SnITCH/releases/download/v1.1.0-rc14/SnITCH-linux-x86_64
+	source = SnITCH.desktop::https://raw.githubusercontent.com/ChTPwner/SnITCH/v1.1.0-rc14/dist/arch/SnITCH.desktop
+	source = SnITCH.png::https://raw.githubusercontent.com/ChTPwner/SnITCH/v1.1.0-rc14/images/icon.png
+	sha256sums = f3fbbcf90397debc08e84ddaeaaeb129a520000f31a83b07bcbef5e30fd10614
 	sha256sums = 65aaac91dcab166fab0fc56d85083cbe0af83ecef4ef5d126562cd4c633a6869
 	sha256sums = 8a0981e8c4e1593aca244881f5c491da0dbe914e44550650afc25aa2e3a9f069
 
