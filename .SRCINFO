@@ -1,0 +1,20 @@
+pkgbase = helix-trainer-bin
+	pkgdesc = Master Helix editor keybindings through interactive practice
+	pkgver = 0.6.2
+	pkgrel = 1
+	url = https://github.com/bug-ops/helix-trainer
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = alsa-lib
+	depends = glibc
+	depends = libgcc
+	provides = helix-trainer
+	conflicts = helix-trainer
+	options = !debug
+	source_x86_64 = helix-trainer-bin-0.6.2-x86_64.tar.gz::https://github.com/bug-ops/helix-trainer/releases/download/v0.6.2/helix-trainer-v0.6.2-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 58b6503c7331fdc4c2c198858463733682a0cf39afba559485c123a898f375b5
+	source_aarch64 = helix-trainer-bin-0.6.2-aarch64.tar.gz::https://github.com/bug-ops/helix-trainer/releases/download/v0.6.2/helix-trainer-v0.6.2-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 95d5c72e68e95665a06a20388a88de57c9825eb80d586caf5775926369b61262
+
+pkgname = helix-trainer-bin
