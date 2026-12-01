@@ -1,6 +1,6 @@
 pkgbase = kiln-agents
 	pkgdesc = Native Claude and Codex session launcher with a paired phone client
-	pkgver = 0.37.11
+	pkgver = 0.37.12
 	pkgrel = 1
 	url = https://github.com/cjber/kiln
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = kiln-agents
 	conflicts = kiln
 	conflicts = kiln-agents-bin
 	options = !strip
-	source = kiln-agents-0.37.11.tar.gz::https://github.com/cjber/kiln/archive/refs/tags/v0.37.11.tar.gz
-	sha256sums = eb89f10f7ccde1525c50aa4d9734c76f0f9767d08d5c0f28ae1726cb6b60f67a
+	source = kiln-agents-0.37.12.tar.gz::https://github.com/cjber/kiln/archive/refs/tags/v0.37.12.tar.gz
+	sha256sums = 855f061813be31e333acac598f268cf579554171f2c083c4d1a6f886a92d878b
 
 pkgname = kiln-agents
