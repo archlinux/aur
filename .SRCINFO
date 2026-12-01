@@ -1,7 +1,7 @@
 pkgbase = networkmanager-airvpn
 	pkgdesc = NetworkManager VPN plugin for AirVPN (OpenVPN, with GNOME editor)
 	pkgver = 0.2.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/LiteApplication/networkmanager-airvpn
 	arch = x86_64
 	license = GPL-2.0-or-later
@@ -13,10 +13,12 @@ pkgbase = networkmanager-airvpn
 	depends = glib2
 	depends = gtk3
 	depends = gtk4
+	depends = libnm
 	depends = libnma
 	depends = libnma-gtk4
 	depends = libsecret
 	depends = json-glib
+	optdepends = nftables: kill switch support
 	source = networkmanager-airvpn-0.2.2.tar.gz::https://github.com/LiteApplication/networkmanager-airvpn/archive/v0.2.2.tar.gz
 	sha256sums = 50ab0d4187f98ede7f584af2ea8f818fa98751e386a4b4567677214e3a935fe1
 
