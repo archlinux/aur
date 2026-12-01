@@ -1,6 +1,6 @@
 pkgbase = rox-player
 	pkgdesc = Fast, composable music player written in rust (foobar2000 for the current year)
-	pkgver = 1.36.2
+	pkgver = 1.36.3
 	pkgrel = 1
 	url = https://github.com/zealsprince/rox
 	arch = x86_64
@@ -27,7 +27,7 @@ pkgbase = rox-player
 	provides = rox
 	conflicts = rox-player-git
 	options = !lto
-	source = rox-player-1.36.2.tar.gz::https://github.com/zealsprince/rox/archive/refs/tags/v1.36.2.tar.gz
-	sha256sums = 73570c8ce6754cd158eb8b24b22d41230a0019c174718417640cd3754660f214
+	source = rox-player-1.36.3.tar.gz::https://github.com/zealsprince/rox/archive/refs/tags/v1.36.3.tar.gz
+	sha256sums = a168522877287b76c737a28c6502062df38cb00fdaf2059b9343c458bc14b590
 
 pkgname = rox-player
