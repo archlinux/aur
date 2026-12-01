@@ -1,6 +1,6 @@
 pkgbase = zeroclaw-bin
 	pkgdesc = Private AI Assistant that runs entirely on your machine (prebuilt binary).
-	pkgver = 0.8.7
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/zeroclaw-labs/zeroclaw
 	arch = x86_64
@@ -14,13 +14,13 @@ pkgbase = zeroclaw-bin
 	conflicts = zeroclaw-git
 	options = !strip
 	options = !debug
-	source = LICENSE-MIT::https://raw.githubusercontent.com/zeroclaw-labs/zeroclaw/v0.8.7/LICENSE-MIT
-	source = LICENSE-APACHE::https://raw.githubusercontent.com/zeroclaw-labs/zeroclaw/v0.8.7/LICENSE-APACHE
+	source = LICENSE-MIT::https://raw.githubusercontent.com/zeroclaw-labs/zeroclaw/v0.9.0/LICENSE-MIT
+	source = LICENSE-APACHE::https://raw.githubusercontent.com/zeroclaw-labs/zeroclaw/v0.9.0/LICENSE-APACHE
 	sha256sums = 69ad6d0b3c96424e823dd77c3625682fefbf7cc2871a624fa38f5d762c4bcc94
 	sha256sums = 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a
-	source_x86_64 = zeroclaw-0.8.7-x86_64.tar.gz::https://github.com/zeroclaw-labs/zeroclaw/releases/download/v0.8.7/zeroclaw-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = e10e6e4ba7bf8a081af4a8769d8c16ca3eb48e8e897eac42b94ca4335b120a34
-	source_aarch64 = zeroclaw-0.8.7-x86_64.tar.gz::https://github.com/zeroclaw-labs/zeroclaw/releases/download/v0.8.7/zeroclaw-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = f28c52b29f71cce968368d88b7d337a93ae993b7fcecfa3cd32fae415cc57131
+	source_x86_64 = zeroclaw-0.9.0-x86_64.tar.gz::https://github.com/zeroclaw-labs/zeroclaw/releases/download/v0.9.0/zeroclaw-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = ce9cdfd3d419ff2ee668b0741d4cea41eaee9c637c6f590c3faf3e37b6507db9
+	source_aarch64 = zeroclaw-0.9.0-aarch64.tar.gz::https://github.com/zeroclaw-labs/zeroclaw/releases/download/v0.9.0/zeroclaw-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = f1ac85a2b2d35943bcc4ef651f8f99f47905ba10ff2c6db24b4bdd9fff75808d
 
 pkgname = zeroclaw-bin
