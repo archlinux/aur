@@ -1,11 +1,11 @@
 # Maintainer: mdmrk <mariodavo.20@gmail.com>
 
 pkgname=kytyps5-nightly-bin
-pkgver=2026.11.30.8b857b3
+pkgver=2026.11.30.86a5da1
 pkgrel=1
 _appname=kytyps5
-_tag=KytyPS5-2026-11-30-8b857b3
-_commit=8b857b3194ef32ea39c61eda172d0594b28ab1af
+_tag=KytyPS5-2026-11-30-86a5da1
+_commit=86a5da13e483b4f7dd506f7a8332dc714fe66dca
 pkgdesc="PlayStation 5 emulator (upstream nightly binary release)"
 arch=('x86_64')
 url="https://github.com/KytyPS5/KytyPS5"
@@ -58,7 +58,7 @@ source=(
   "$_appname.desktop"
 )
 sha256sums=(
-  '3dbc5bd04046534b2de7064b28e36d9a47c84304c836c24db4ae99d617f77e79'
+  '7f777e3ff3087807aa95d2c1145b95a5f0da669a87dc5368c3d8300be1217b0c'
   'f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505'
   '1bbcea0e75b3ac77b4711a12eefa3a3b7dfea43528fc0730af3178ba5cd55396'
   '33c2226b6bb65376d3eda37f624a539a6cba9d3963fed3d710fcf6d7ecc0d7e0'
