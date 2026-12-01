@@ -3,14 +3,14 @@
 pkgname=ankama-launcher
 epoch=1
 pkgver=0.16.0
-pkgrel=1
+pkgrel=2
 pkgdesc='A multi-game portal for all Ankama games.'
 url='https://www.ankama.com/en/launcher'
 
 arch=('x86_64' 'aarch64')
 license=('custom:Ankama License')
 install='ankama-launcher.install'
-depends=('alsa-lib' 'at-spi2-core' 'gtk3' 'libnotify' 'libsecret' 'libxss' 'libxtst' 'nss' 'util-linux-libs' 'xdg-utils')
+depends=('alsa-lib' 'at-spi2-core' 'gtk3' 'libnotify' 'libsecret' 'org.freedesktop.secrets' 'libxss' 'libxtst' 'nss' 'util-linux-libs' 'xdg-utils')
 optdepends=('libappindicator-gtk3: tray icon'
             'xdotool: game window focus shortcuts on X11'
             'java-runtime: to play Wakfu')
