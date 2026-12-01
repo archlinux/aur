@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=ProFak
+GenericName=Invoicing
+GenericName[pl]=Program do fakturowania
+Comment=Issue invoices, send them to KSeF, generate JPK, calculate PIT and ZUS
+Comment[pl]=Wystawianie faktur, KSeF, JPK, zaliczki PIT i składki ZUS
+Exec=profak
+Icon=profak
+Terminal=false
+Categories=Office;Finance;
+Keywords=invoice;KSeF;JPK;VAT;faktura;faktury;
+Keywords[pl]=faktura;faktury;KSeF;JPK;VAT;PIT;ZUS;KPiR;
+StartupWMClass=ProFak
