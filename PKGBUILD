@@ -1,6 +1,6 @@
 # Maintainer: adelmonte
 pkgname=langis-gui
-pkgver=0.1.8
+pkgver=0.1.9
 pkgrel=1
 _langisver=0.1.2
 pkgdesc='A native Signal desktop client for Linux on the langis library, drawn with egui (unofficial)'
@@ -15,7 +15,7 @@ optdepends=('noto-fonts-emoji: color emoji'
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
         "langis-$_langisver.tar.gz::https://github.com/adelmonte/langis/archive/v$_langisver.tar.gz")
-sha256sums=('da32bf4bc1fc53949f533d6bab816b52e65c5488a6c24d3a2faabb9c3eadeb51'
+sha256sums=('cdfbcdee9b5c2f19f0e5aca95c2894c3610c7b3241917af678a8ca6edf94ceb2'
             'a816021b1e54eb74b578829c9880411f7b4b2a58ace5d08f5415c3725fa2feaf')
 
 prepare() {
