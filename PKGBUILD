@@ -2,7 +2,7 @@
 # Contributor: lyj <lyj404@gmail.com>
 pkgname=bettbox-bin
 _pkgname=Bettbox
-pkgver=1.20.2
+pkgver=1.20.3
 pkgrel=1
 pkgdesc="Another Better Network Toolbox"
 arch=('x86_64' 'aarch64')
@@ -46,8 +46,8 @@ source_aarch64=(
 )
 sha256sums=('25e4c72f27aeecb3499f236b20a1aac26288710e855c8f13bb526cda94b9e287'
             '40d61c873b4a66e936b05df4c2c0f5b014ca9933bfc9578dedc2571325079187')
-sha256sums_x86_64=('77ae6022636710bb581139f3efb98bcff43c8f0db3572e2ced40c8e83b1059b2')
-sha256sums_aarch64=('10079a1efd69b29369a5f9f269b08f4ac794a03493e20218da9f871f5dfaaf8b')
+sha256sums_x86_64=('aa0d1df91caaf2281461f3870eccba88199fb4bd29036054204639013e6fc25c')
+sha256sums_aarch64=('fd278254dcda4f69e237a0c34d547cf9dc5431e94c3e4eece9b61520ca52178b')
 
 prepare() {
   bsdtar -xf "${srcdir}/data."*
