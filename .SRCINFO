@@ -1,6 +1,6 @@
 pkgbase = r-vanillaice
 	pkgdesc = A Hidden Markov Model for high throughput genotyping arrays
-	pkgver = 1.74.0
+	pkgver = 1.76.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/VanillaICE
 	arch = x86_64
@@ -27,7 +27,7 @@ pkgbase = r-vanillaice
 	optdepends = r-dosnow
 	optdepends = r-human610quadv1bcrlmm
 	optdepends = r-runit
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/VanillaICE_1.74.0.tar.gz
-	sha256sums = 866d37374127a70db9ad4e97bee98341133c579372e6e78547335331399dbd69
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/VanillaICE_1.76.0.tar.gz
+	sha256sums = 4374caae83b73645a3ce9008b3933ab40af47527a5baaecbc5e6c82673e8a228
 
 pkgname = r-vanillaice
