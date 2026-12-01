@@ -3,7 +3,7 @@
 # publish.sh stamps pkgver from the tag being released and fills in b2sums;
 # bump pkgrel here when the recipe changes without a new release.
 pkgname=laneway
-pkgver=0.24.0
+pkgver=0.24.1
 pkgrel=1
 pkgdesc='A terminal board for Jira'
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ depends=('glibc')
 makedepends=('go')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('5a7fda5303ea0d2e2a1b691cdddc891ac2f19bd55f1de679652cea7baec66b09f39bda6c2734300c569ba2738739d3a302a854a335534e8c5810cfb0908186d2')
+b2sums=('c1c45662e02a5de14c423e0a1b1bd7ae04176d99d882ea6eea1103e5f7f84fde0668ef1b63038c1594d99feec7f75d4ffea4fc360fdb280e09431ac819e5425c')
 
 prepare() {
 	cd "$pkgname-$pkgver"
