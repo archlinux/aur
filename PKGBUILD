@@ -2,7 +2,7 @@
 
 pkgname=python-html-sanitizer
 _name=html_sanitizer
-pkgver=2.5.0
+pkgver=2.8.0
 pkgrel=1
 pkgdesc="Allowlist-based and very opinionated HTML sanitizer that can be used both for untrusted and trusted sources."
 arch=('any')
@@ -11,8 +11,8 @@ license=('BSD-3-Clause')
 depends=('python' 'python-lxml-html-clean')
 makedepends=('python-setuptools' 'python-hatchling' 'python-build' 'python-installer')
 optdepends=('python-django: Ships with a module that can use Django settings') 
-source=("https://files.pythonhosted.org/packages/6a/71/84703065944d067694b1b63d69ff02a4248112ade0801353e51c5b522581/${_name}-${pkgver}.tar.gz")
-sha256sums=('8878c2383070e8a5023814d621e4133d15f8c013ec9a5619be280739d56d6ec5')
+source=("https://files.pythonhosted.org/packages/af/50/090382bdd6533fec92177c687a9a5624ef13d6b8f8c3c42b8c500c690709/${_name}-${pkgver}.tar.gz")
+sha256sums=('78fb6991a66f3a3da97d31d1ed0a6157f9d2b959deb111f83c4908f945c1ba0a')
 
 build() {
   cd "${srcdir}/${_name}-${pkgver}"
