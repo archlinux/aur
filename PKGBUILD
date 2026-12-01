@@ -4,7 +4,7 @@
 # shellcheck shell=bash disable=SC2034,SC2154,SC2164
 
 pkgname=hornero-config
-pkgver=0.9.0
+pkgver=0.10.0
 pkgrel=1
 pkgdesc="HorneroOS curated desktop defaults: Hornero Signal themes, compositor, terminal, GTK/Qt, fonts, XDG handlers"
 arch=('any')
@@ -31,6 +31,12 @@ optdepends=(
   'xdg-desktop-portal-gnome: screencasting portal for Niri sessions'
   'flatpak: sandboxed desktop applications and Flathub remote integration'
   'xwayland-satellite: XWayland bridge for Niri sessions'
+  'mangowc: experimental MangoWC session defaults under /etc/xdg/mango'
+  'sway: experimental Sway session defaults under /etc/xdg/sway'
+  'scroll: experimental Scroll session defaults under /etc/xdg/scroll'
+  'miracle-wm: experimental Miracle-WM session defaults under /etc/xdg/miracle-wm'
+  'labwc: experimental Labwc session defaults under /etc/xdg/labwc'
+  'xdg-desktop-portal-wlr: ScreenCast/Screenshot portal for the experimental wlroots sessions'
   'kitty: terminal defaults under /etc/xdg/kitty'
   'alacritty: optional terminal with factory defaults under /etc/alacritty'
   'ghostty: optional terminal; Hornero defaults are seeded for new users and themes are installed system-wide'
@@ -65,7 +71,7 @@ optdepends=(
 # AUR chroot builds identical to local packaging/ builds.
 install=hornero-config.install
 backup=('etc/wireplumber/wireplumber.conf.d/51-hornero-bluetooth.conf')
-source=("config::git+https://github.com/HorneroOS/config.git#commit=7af00284063de52573802997756673b8451ac684")
+source=("config::git+https://github.com/HorneroOS/config.git#commit=65f72a39dd04cd9de04913d459263adf3121de32")
 sha256sums=('SKIP')
 
 # Locate the checkout root both when building from a local clone
@@ -206,6 +212,13 @@ package() {
   fi
   install -Dm644 "$stage/.config/niri/config.kdl" \
     "$pkgdir/etc/niri/config.kdl"
+
+  # Greeter session entries for all 7 compositors (PR-COMP-4). The
+  # hornero- prefix avoids file-ownership collisions with the upstream
+  # compositor packages; TryExec hides entries whose compositor is absent.
+  install -dm755 "$pkgdir/usr/share/wayland-sessions"
+  install -m644 "$stage"/.local/share/wayland-sessions/*.desktop \
+    "$pkgdir/usr/share/wayland-sessions/"
 
   # Audio policy: WirePlumber system drop-ins (Bluetooth + Studio ALSA/USB anti-suspend).
   install -Dm644 "$stage/.config/wireplumber/wireplumber.conf.d/51-hornero-bluetooth.conf" \

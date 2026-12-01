@@ -1,6 +1,6 @@
 pkgbase = hornero-config
 	pkgdesc = HorneroOS curated desktop defaults: Hornero Signal themes, compositor, terminal, GTK/Qt, fonts, XDG handlers
-	pkgver = 0.9.0
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/HorneroOS/config
 	install = hornero-config.install
@@ -21,6 +21,12 @@ pkgbase = hornero-config
 	optdepends = xdg-desktop-portal-gnome: screencasting portal for Niri sessions
 	optdepends = flatpak: sandboxed desktop applications and Flathub remote integration
 	optdepends = xwayland-satellite: XWayland bridge for Niri sessions
+	optdepends = mangowc: experimental MangoWC session defaults under /etc/xdg/mango
+	optdepends = sway: experimental Sway session defaults under /etc/xdg/sway
+	optdepends = scroll: experimental Scroll session defaults under /etc/xdg/scroll
+	optdepends = miracle-wm: experimental Miracle-WM session defaults under /etc/xdg/miracle-wm
+	optdepends = labwc: experimental Labwc session defaults under /etc/xdg/labwc
+	optdepends = xdg-desktop-portal-wlr: ScreenCast/Screenshot portal for the experimental wlroots sessions
 	optdepends = kitty: terminal defaults under /etc/xdg/kitty
 	optdepends = alacritty: optional terminal with factory defaults under /etc/alacritty
 	optdepends = ghostty: optional terminal; Hornero defaults are seeded for new users and themes are installed system-wide
@@ -50,7 +56,7 @@ pkgbase = hornero-config
 	optdepends = thunar-volman: removable-media handling for Thunar
 	optdepends = nm-connection-editor: NetworkManager connection editor
 	backup = etc/wireplumber/wireplumber.conf.d/51-hornero-bluetooth.conf
-	source = config::git+https://github.com/HorneroOS/config.git#commit=7af00284063de52573802997756673b8451ac684
+	source = config::git+https://github.com/HorneroOS/config.git#commit=65f72a39dd04cd9de04913d459263adf3121de32
 	sha256sums = SKIP
 
 pkgname = hornero-config
