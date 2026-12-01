@@ -1,6 +1,6 @@
 # Maintainer: John-Michael Mulesa <jmulesa@gmail.com>
 pkgname=transom
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Sharp remote desktops over RDP (GTK 4, HiDPI-correct)"
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ optdepends=('libva-mesa-driver: hardware H.264 decoding on AMD (zero-copy video)
             'vulkan-icd-loader: GTK''s Vulkan renderer, needed to show hardware-decoded video')
 makedepends=('cargo' 'clang' 'pkgconf')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('8ba5ff7d01c321e2cf750bf58f56c14e7ff9be4616ab149319a7a31c8fb6c9f0')
+sha256sums=('5c55c9595977677e7d90ef1fa3e5a2525a99f63681e6658ba8fb582f23d93386')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
