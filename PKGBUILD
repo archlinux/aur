@@ -1,6 +1,6 @@
 # Maintainer: <ayedeil at posteo dot com>
 pkgname=bricklink-studio
-pkgver=2.26.10_1
+pkgver=2.26.11_1
 pkgrel=1
 pkgdesc="Lego cad software created by Bricklink"
 arch=('x86_64')
@@ -16,7 +16,7 @@ source=(
   "icon.png"
 )
 noextract=("$pkgname-$pkgver.exe")
-sha256sums=('c4dc13ba3fcd72246596dc774696c38da88f1566957d557fb4322a143126be62'
+sha256sums=('5ad454a6a1149a9546bf0a19b7bfae60f9b2a872753ce078f771dd93a54596ee'
             '3656055a9d5a87238c9a206c8b1df5e4892b05f8dd797edf43c35041a5cbdc67'
             'cd760f9ad2a3210359ff6c0862cc3aa548a78a81246962748896f624364da47b'
             '799ebcbfd268cba96294f128abb2ea4b24f6841a8ee4863a10ef4ad4912419f3'
