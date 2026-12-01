@@ -2,7 +2,7 @@
 
 pkgname=anycubicslicernext-bin
 pkgver=2.0.0.5
-pkgrel=1
+pkgrel=2
 pkgdesc="Anycubic Slicer is an open source slicer for FDM printers"
 arch=('x86_64')
 url="https://github.com/ANYCUBIC-3D/AnycubicSlicer"
@@ -15,15 +15,17 @@ source=("${_url_source}/pool/main/a/anycubicslicernext/AnycubicSlicerNext_linux-
     "https://archive.ubuntu.com/ubuntu/pool/main/i/icu/libicu74_74.2-1ubuntu3.1_amd64.deb"
     "https://archive.ubuntu.com/ubuntu/pool/main/libs/libselinux/libselinux1_3.5-2ubuntu2.1_amd64.deb"
     "AnycubicSlicerNext.sh"
-    "acnext-workbench-fix.c")
+    "acnext-workbench-fix.c"
+    "acnext-login-render-fix.c")
 
 noextract=("${source[@]##*/}")
 
 sha256sums=('fe087a56014ed25cdfe4c3c293b517adaee0a9b2e1ded79f5e394b7968817c15'
     'c9a70989678660eed9a1e904c74fa043da8bec8e2036856fc16e31ced79b04f8'
     '6abaa6c26f46ef17764c4a753e0e84de1cdadde5634fd2987621fdc617988d19'
-    '8b4157aa14a3500ac912ca0d9c366641e5a9ce79f553dd5f8aa10b390f08809f'
-    '2f0f4a7183f4f261478ab86edfa0ab5ca497f6f47665674ddf4196b0c125df3c')
+    '70fd1e49504f375c6e0712c5feaa89fc719b4fd8d898b57628a6815db3de5530'
+    '2f0f4a7183f4f261478ab86edfa0ab5ca497f6f47665674ddf4196b0c125df3c'
+    'fb4b335f9c416ef28f3bad608e7b7ed057e29831f707751bc39d8a793e387832')
 
 prepare() {
     [ -d AnycubicSlicerNext ] && rm -r AnycubicSlicerNext
@@ -53,6 +55,8 @@ build() {
     sed -i 's@Icon=/usr/share/AnycubicSlicerNext/resources/images/AnycubicSlicer.png@Icon=/opt/AnycubicSlicerNext/resources/images/AnycubicSlicer.png@' \
         AnycubicSlicerNext/usr/share/applications/AnycubicSlicer.desktop
     gcc -shared -fPIC -O2 -o acnext-workbench-fix.so acnext-workbench-fix.c -ldl
+    gcc -shared -fPIC -O2 $(pkg-config --cflags webkit2gtk-4.1) \
+        -o acnext-login-render-fix.so acnext-login-render-fix.c -ldl
 }
 
 package() {
@@ -71,5 +75,6 @@ package() {
     install -Dm644 libselinux1/usr/lib/x86_64-linux-gnu/libselinux.so.1 "${pkgdir}/opt/AnycubicSlicerNext/lib/libselinux.so.1"
     install -Dm644 AnycubicSlicerNext/usr/share/applications/AnycubicSlicer.desktop "${pkgdir}/usr/share/applications/AnycubicSlicer.desktop"
     install -Dm644 acnext-workbench-fix.so "${pkgdir}/opt/AnycubicSlicerNext/lib/acnext-workbench-fix.so"
+    install -Dm644 acnext-login-render-fix.so "${pkgdir}/opt/AnycubicSlicerNext/lib/acnext-login-render-fix.so"
     install -Dm755 AnycubicSlicerNext.sh "${pkgdir}/usr/bin/AnycubicSlicerNext"
 }
