@@ -1,0 +1,640 @@
+SPDX-License-Identifier: GPL-3.0-or-later
+SPDX-FileCopyrightText: 2026 LogicalKarma; modifies vlc-plugin-pipewire, (C) 2022 Rémi Denis-Courmont
+
+vlc-plugin-pipewire smooth patch - temporary fixes for audio artifacts in the PipeWire
+audio output of VLC 3 / libVLC (VLC, Elisa, ...) until they land upstream.
+
+1. Pause timing: VLC applies a pause tens of ms after the requested date while PipeWire
+   keeps playing; every pause left the audio ahead of VLC's clock (resampler crackle,
+   then inserted silence). Compensated on resume with a delayed reactivation.
+2. Start: the silence written before the first sample was not counted in the buffer size,
+   so PipeWire cut the end of the first buffer (click) and the stream ran ahead of VLC's
+   clock; and it was missing from the delay until the next latency snapshot, so VLC saw
+   "playback too early" (~40 ms) and resampled for nothing (fizzle with the default
+   resampler). Both counted now.
+3. Flush (seek, stop): the next 20 ms of the old audio (the real continuation) are played
+   faded out to zero before anything else; the stream stays in the graph, so PipeWire does
+   not have to extrapolate the waveform to fade it. On stop, that fade-out is played before
+   the stream is removed. Only when there is nothing to fade (or it cannot be scaled) the
+   stream is deactivated instead, so PipeWire's mixer fades it, and a restart within 30 ms
+   waits for that fade to finish.
+4. Drain (stop at a chosen point, e.g. --run-time): the last 20 ms of queued audio are
+   faded to zero so playback does not end mid-waveform.
+5. Start (also after a seek): the first 10 ms of audio are faded in; a seek lands
+   mid-waveform right after the start silence. The start time counts audio still ahead
+   of it (a fade-out, PipeWire's own queue). From a flush until the start has happened,
+   no delay is reported to VLC (as in VLC 4): it would be short by the start silence, and
+   VLC would resample or insert zeroes after every seek.
+6. Each cycle hands PipeWire only the frames it requested (pw_buffer.requested) instead
+   of a full buffer, so little old audio is out of the plugin's reach at a seek.
+
+Applies to pipewire.c of vlc-plugin-pipewire 4 (the patch is applied by file name).
+
+--- a/pipewire.c
++++ b/pipewire.c
+@@ -41,6 +41,17 @@
+     struct pw_stream *stream;
+     struct spa_hook listener;
+     size_t stride;
++    vlc_fourcc_t format;
++    unsigned channels;
++    size_t fade_in_left;    /**< frames still to fade in after a start */
++    size_t fade_in_len;
++    mtime_t flush_time;     /**< when an active stream was last flushed */
++    /* Fade-out on flush (seek, stop): the next few ms of the old audio,
++     * faded to zero, played before anything else. */
++    unsigned char *fadeout_buf;
++    size_t fadeout_cap;     /**< capacity in frames */
++    size_t fadeout_pos;     /**< frames already written to PipeWire */
++    size_t fadeout_left;    /**< frames still to write */
+ 
+     struct {
+         block_t *head;
+@@ -59,6 +70,20 @@
+     bool draining;
+     bool drained;
+ 
++    /* Pause timing. VLC (3.x) applies a pause from its decoder thread, which
++     * can reach us tens of milliseconds after the moment the pause was
++     * requested ("date"); VLC's clock stops at "date", but PipeWire keeps
++     * playing until we are called. Without compensation every pause leaves
++     * the audio ahead of the clock, VLC then resamples to catch up (audible
++     * as crackle), and after a few pauses it inserts silence.
++     * We compensate when resuming: the stream is activated that much later
++     * (a timer), so the audio picks up exactly where VLC's clock expects. */
++    mtime_t pause_lag;      /**< audio played past the pause date (us) */
++    mtime_t resume_time;    /**< when a delayed resume was requested */
++    bool resume_pending;    /**< the resume timer is armed */
++    bool has_timer;
++    vlc_timer_t resume_timer;
++
+     audio_output_t *aout;
+ };
+ 
+@@ -127,7 +152,8 @@
+     s->time.pts = ts.now / (INT64_C(1000000000) / CLOCK_FREQ);
+     s->time.pts += (d.quot * CLOCK_FREQ)
+                    + ((d.rem * CLOCK_FREQ) / ts.rate.denom);
+-    s->time.frames = ts.buffered + ts.queued + s->queue.depth;
++    s->time.frames = ts.buffered + ts.queued + s->queue.depth
++                   + s->fadeout_left;
+ #ifndef NDEBUG
+     size_t bytes;
+     block_ChainProperties(s->queue.head, NULL, &bytes, NULL);
+@@ -136,6 +162,114 @@
+     return 0;
+ }
+ 
++/* Fade lengths. PipeWire's own mixer fades over 20 ms. */
++#define VLC_PW_FADE_MS     20  /* fade-out at the end of a drain */
++#define VLC_PW_FADE_IN_MS  10  /* fade-in of the first audio after a start */
++/* After a flush of a playing stream, PipeWire fades its last audio out over
++ * the next cycles. Reactivating before that is over cuts the fade short (a
++ * pop on fast repeated seeks), so a start waits at least this long. */
++#define VLC_PW_FLUSH_GUARD (CLOCK_FREQ * 30 / 1000)
++
++static bool vlc_pw_can_scale(const struct vlc_pw_stream *s)
++{
++    switch (s->format) {
++        case VLC_CODEC_FL32: case VLC_CODEC_FL64:
++        case VLC_CODEC_S32N: case VLC_CODEC_S16N:
++            return s->channels > 0;
++        default: /* pass-through or 8-bit: leave as is */
++            return false;
++    }
++}
++
++static void vlc_pw_scale_frame(const struct vlc_pw_stream *s,
++                               unsigned char *frame, float g)
++{
++    for (unsigned c = 0; c < s->channels; c++) {
++        switch (s->format) {
++            case VLC_CODEC_FL32:
++                ((float *)frame)[c] *= g;
++                break;
++            case VLC_CODEC_FL64:
++                ((double *)frame)[c] *= g;
++                break;
++            case VLC_CODEC_S32N:
++                ((int32_t *)frame)[c] =
++                    (int32_t)(((int32_t *)frame)[c] * (double)g);
++                break;
++            case VLC_CODEC_S16N:
++                ((int16_t *)frame)[c] = (int16_t)(((int16_t *)frame)[c] * g);
++                break;
++        }
++    }
++}
++
++/**
++ * Fades in the first audio written after a start.
++ *
++ * A start (the first play, or after a seek) is preceded by silence. When
++ * the audio does not itself begin at zero, e.g. a seek into the middle of a
++ * song, the jump from silence to the waveform is a pop. PipeWire's fade-in
++ * on activation does not help: it is spent on that silence.
++ */
++static void vlc_pw_fade_in(struct vlc_pw_stream *s, unsigned char *p,
++                           size_t frames)
++{
++    for (size_t f = 0; f < frames && s->fade_in_left > 0; f++) {
++        size_t done = s->fade_in_len - s->fade_in_left;
++
++        vlc_pw_scale_frame(s, p + f * s->stride,
++                           (float)(done + 1) / (float)s->fade_in_len);
++        s->fade_in_left--;
++    }
++}
++
++static void vlc_pw_start_fade_in(struct vlc_pw_stream *s)
++{
++    s->fade_in_len = vlc_pw_can_scale(s)
++        ? (size_t)s->time.rate * VLC_PW_FADE_IN_MS / 1000 : 0;
++    s->fade_in_left = s->fade_in_len;
++    if (s->fade_in_len > 0)
++        vlc_pw_debug(s->context, "start: fading in %zu frames", s->fade_in_len);
++}
++
++/**
++ * Fades the end of the queued audio out to zero.
++ *
++ * VLC drains (rather than flushes) when playback stops at a point it chose,
++ * e.g. --run-time, the end of a play range or a stop while the decoder has
++ * finished. The queue then simply ends, usually mid-waveform, and the next
++ * PipeWire cycle continues with zeros: a pop. A short ramp over the last
++ * queued frames lands the waveform on zero first. At the natural end of a
++ * file the audio is normally silent already, and the ramp changes nothing.
++ */
++static void vlc_pw_stream_fade_tail(struct vlc_pw_stream *s)
++{
++    size_t total = s->queue.depth;
++    size_t n = (size_t)s->time.rate * VLC_PW_FADE_MS / 1000;
++    size_t first, idx = 0;
++
++    if (!vlc_pw_can_scale(s))
++        return;
++    if (n > total)
++        n = total;
++    if (n == 0)
++        return;
++    first = total - n;
++
++    for (block_t *b = s->queue.head; b != NULL; b = b->p_next) {
++        size_t frames = b->i_buffer / s->stride;
++
++        for (size_t f = 0; f < frames; f++, idx++) {
++            if (idx < first)
++                continue;
++            /* 1 -> 0 over n frames; the last frame is exactly zero */
++            float g = (float)(total - 1 - idx) / (float)n;
++            vlc_pw_scale_frame(s, b->p_buffer + f * s->stride, g);
++        }
++    }
++    vlc_pw_debug(s->context, "drain: faded out the last %zu frames", n);
++}
++
+ /**
+  * Stream processing callback.
+  *
+@@ -154,13 +288,36 @@
+         struct spa_chunk *chunk = d->chunk;
+         unsigned char *dst = d->data;
+         size_t frame_room = d->maxsize / s->stride;
+-        size_t room = frame_room * s->stride;
++        size_t room;
+         block_t *block;
+ 
++        /* Hand over only what this cycle needs. A full buffer would leave
++         * up to its whole size queued inside PipeWire, out of our reach:
++         * a seek would then have to play all of it before the fade-out. */
++        if (b->requested > 0 && b->requested < frame_room)
++            frame_room = b->requested;
++        room = frame_room * s->stride;
++
+         chunk->offset = 0;
+         chunk->stride = s->stride;
+         chunk->size = 0;
+ 
++        /* The faded-out end of the audio before a flush goes first */
++        if (s->fadeout_left > 0) {
++            size_t n = s->fadeout_left;
++
++            if (n > frame_room)
++                n = frame_room;
++            memcpy(dst, s->fadeout_buf + s->fadeout_pos * s->stride,
++                   n * s->stride);
++            s->fadeout_pos += n;
++            s->fadeout_left -= n;
++            dst += n * s->stride;
++            room -= n * s->stride;
++            frame_room -= n;
++            chunk->size += n * s->stride;
++        }
++
+         /* Adjust start time */
+         if (s->starting) {
+             /*
+@@ -168,6 +325,11 @@
+              * assume that the playback delay is no less than zero.
+              */
+             mtime_t pts = (val == 0) ? s->time.pts : mdate();
++            /* Audio still ahead of this point (a fade-out, or old audio
++             * that was not flushed) delays the first new sample. */
++            if (val == 0 && s->time.frames > (ptrdiff_t)s->queue.depth)
++                pts += ((s->time.frames - s->queue.depth) * CLOCK_FREQ)
++                       / s->time.rate;
+             mtime_t gap = s->start - pts;
+             mtime_t span = (frame_room * CLOCK_FREQ) / s->time.rate;
+             size_t skip;
+@@ -181,11 +343,13 @@
+                              val ? "without" : "on");
+                 skip = (gap * s->time.rate) / CLOCK_FREQ;
+                 s->starting = false;
++                vlc_pw_start_fade_in(s);
+ 
+             } else {
+                 vlc_pw_warn(s->context, "starting late");
+                 skip = 0;
+                 s->starting = false;
++                vlc_pw_start_fade_in(s);
+             }
+ 
+             skip *= s->stride;
+@@ -193,6 +357,23 @@
+             memset(dst, 0, skip);
+             dst += skip;
+             room -= skip;
++            /* The silence is part of the buffer: count it, or PipeWire plays
++             * only chunk->size bytes from offset 0, which cuts the last
++             * "skip" bytes of audio (a click) and leaves the stream that much
++             * ahead of VLC's clock (VLC then resamples to correct it). This
++             * includes a buffer that is all silence (still too early): it is
++             * played as such, and the next cycle's start time counts it. */
++            if (skip > 0) {
++                chunk->size += skip;
++                /* The latency snapshot above was taken before this buffer was
++                 * queued, so it does not know about the silence yet. Until
++                 * the next snapshot (next cycle), VLC asks for the delay and
++                 * would see it short by exactly this much: "playback too
++                 * early", and a resampler correction for nothing. */
++                s->time.frames += skip / s->stride;
++                vlc_pw_debug(s->context, "start: %zu frames of silence (counted)",
++                             skip / s->stride);
++            }
+         }
+ 
+         while ((block = s->queue.head) != NULL) {
+@@ -200,6 +381,8 @@
+             size_t length = (avail < room) ? avail : room;
+ 
+             memcpy(dst, block->p_buffer, length);
++            if (unlikely(s->fade_in_left > 0))
++                vlc_pw_fade_in(s, dst, length / s->stride);
+             block->p_buffer += length;
+             block->i_buffer -= length;
+             dst += length;
+@@ -224,7 +407,7 @@
+         pw_stream_queue_buffer(s->stream, b);
+     }
+ 
+-    if (s->queue.head == NULL && s->draining) {
++    if (s->queue.head == NULL && s->fadeout_left == 0 && s->draining) {
+         s->start = VLC_TS_INVALID;
+         s->starting = false;
+         s->draining = false;
+@@ -268,8 +451,17 @@
+     int ret = -1;
+ 
+     vlc_pw_lock(s->context);
++    /* After a flush (seek) and while starting, the first new sample is
++     * placed at its date by the start logic, after silence that is not
++     * queued yet: the delay is not known, and a value computed from what is
++     * queued (a fade-out, old audio) would be short by that silence. VLC
++     * asks before it hands over the first new block, so this covers the time
++     * from the flush until the start has happened. Reporting it anyway makes
++     * VLC see "playback too early", resample and insert zeroes after every
++     * seek. VLC 4 likewise reports no timing until the start. */
+     if (pw_stream_get_state(s->stream, NULL) == PW_STREAM_STATE_STREAMING
+-     && s->time.pts != VLC_TS_INVALID) {
++     && s->time.pts != VLC_TS_INVALID
++     && s->start != VLC_TS_INVALID && !s->starting) {
+         mtime_t elapsed = mdate() - s->time.pts;
+         *delay = ((s->time.frames * CLOCK_FREQ) / s->time.rate) - elapsed;
+         ret = 0;
+@@ -296,7 +488,23 @@
+     if (s->start == VLC_TS_INVALID) {
+         /* Upon flush or drain, the stream is implicitly inactivated. This
+          * re-activates it. In other cases, this should be a no-op. */
+-        pw_stream_set_active(s->stream, true);
++        mtime_t now = mdate();
++        mtime_t since = now - s->flush_time;
++
++        if (s->has_timer && s->flush_time != VLC_TS_INVALID
++         && since >= 0 && since < VLC_PW_FLUSH_GUARD) {
++            /* let PipeWire finish fading out the audio before the flush */
++            vlc_pw_debug(s->context, "start: activating in %"PRId64" us",
++                         (int64_t)(VLC_PW_FLUSH_GUARD - since));
++            s->resume_pending = true;
++            s->resume_time = now;
++            vlc_timer_schedule(s->resume_timer, false,
++                               VLC_PW_FLUSH_GUARD - since, 0);
++        } else {
++            pw_stream_set_active(s->stream, true);
++            s->resume_pending = false;
++        }
++        s->flush_time = VLC_TS_INVALID;
+         assert(!s->starting);
+         s->starting = true;
+         s->start = date;
+@@ -312,21 +520,103 @@
+     vlc_pw_unlock(s->context);
+ }
+ 
++static void vlc_pw_stream_resume_cb(void *data)
++{
++    struct vlc_pw_stream *s = data;
++
++    vlc_pw_lock(s->context);
++    if (s->resume_pending) {
++        s->resume_pending = false;
++        s->time.pts = VLC_TS_INVALID;
++        pw_stream_set_active(s->stream, true);
++    }
++    vlc_pw_unlock(s->context);
++}
++
++/* Upper bound for the compensation: a pause request older than this is not
++ * a scheduling delay, so don't try to correct for it. */
++#define VLC_PW_MAX_PAUSE_LAG (CLOCK_FREQ / 2)
++
+ /**
+  * Pauses or resumes the playback.
+  */
+ static void vlc_pw_stream_set_pause(struct vlc_pw_stream *s, bool paused,
+                                     mtime_t date)
+ {
++    mtime_t now = mdate();
++    mtime_t lag = now - date; /* how late this call is */
++
++    if (lag < 0 || lag > VLC_PW_MAX_PAUSE_LAG)
++        lag = 0;
++
+     vlc_pw_lock(s->context);
+-    pw_stream_set_active(s->stream, !paused);
+     s->time.pts = VLC_TS_INVALID;
+-    if (unlikely(s->starting)) {
+-        assert(s->start != VLC_TS_INVALID);
+-        if (paused)
+-            s->start -= date;
+-        else
+-            s->start += date;
++
++    if (unlikely(s->starting) || !s->has_timer) {
++        /* not playing yet: the start time logic handles it */
++        if (paused && s->resume_pending) {
++            /* a delayed activation after a flush is still armed */
++            s->resume_pending = false;
++            vlc_timer_schedule(s->resume_timer, false, 0, 0);
++        }
++        pw_stream_set_active(s->stream, !paused);
++        if (unlikely(s->starting)) {
++            assert(s->start != VLC_TS_INVALID);
++            if (paused)
++                s->start -= date;
++            else
++                s->start += date;
++        }
++        s->pause_lag = 0;
++    } else if (paused) {
++        pw_stream_set_active(s->stream, false);
++        /* Everything played between "date" and now is ahead of VLC's
++         * clock. If a delayed resume had not happened yet, the clock ran
++         * meanwhile without the audio: that much less is ahead. */
++        if (s->resume_pending) {
++            s->resume_pending = false;
++            vlc_timer_schedule(s->resume_timer, false, 0, 0);
++            lag -= now - s->resume_time;
++        }
++        s->pause_lag = lag;
++    } else {
++        /* A late resume is itself behind the clock by its lag. What remains
++         * is how far the audio is ahead: activate the stream that much
++         * later. If it is behind instead, drop that much queued audio. */
++        mtime_t ahead = s->pause_lag - lag;
++
++        s->pause_lag = 0;
++        if (ahead > 0) {
++            vlc_pw_debug(s->context, "resume: delaying by %"PRId64" us",
++                         (int64_t)ahead);
++            s->resume_pending = true;
++            s->resume_time = now;
++            vlc_timer_schedule(s->resume_timer, false, ahead, 0);
++        } else {
++            size_t frames = (-ahead * s->time.rate) / CLOCK_FREQ;
++
++            if (frames > 0)
++                vlc_pw_debug(s->context, "resume: skipping %"PRId64" us",
++                             (int64_t)-ahead);
++            while (frames > 0 && s->queue.head != NULL) {
++                block_t *block = s->queue.head;
++                size_t n = block->i_buffer / s->stride;
++
++                if (n > frames)
++                    n = frames;
++                block->p_buffer += n * s->stride;
++                block->i_buffer -= n * s->stride;
++                s->queue.depth -= n;
++                frames -= n;
++                if (block->i_buffer == 0) {
++                    s->queue.head = block->p_next;
++                    block_Release(block);
++                }
++            }
++            if (s->queue.head == NULL)
++                s->queue.tailp = &s->queue.head;
++            pw_stream_set_active(s->stream, true);
++        }
+     }
+     vlc_pw_unlock(s->context);
+ }
+@@ -334,9 +624,72 @@
+ /**
+  * Flushes (discards) all pending audio buffers.
+  */
++/**
++ * Copies the next frames of the queue (the audio that would have played next)
++ * into the fade-out buffer and ramps them down to zero.
++ * Returns the number of frames prepared.
++ */
++static size_t vlc_pw_prepare_fadeout(struct vlc_pw_stream *s)
++{
++    size_t n = (size_t)s->time.rate * VLC_PW_FADE_MS / 1000;
++    size_t got = 0;
++    /* if a fade-in is still running, start from the gain it has reached */
++    float g0 = 1.f;
++
++    if (s->fade_in_left > 0 && s->fade_in_len > 0)
++        g0 = (float)(s->fade_in_len - s->fade_in_left) / (float)s->fade_in_len;
++    if (n > s->fadeout_cap)
++        n = s->fadeout_cap;
++    if (n > s->queue.depth)
++        n = s->queue.depth;
++
++    for (block_t *b = s->queue.head; b != NULL && got < n; b = b->p_next) {
++        size_t frames = b->i_buffer / s->stride;
++
++        if (frames > n - got)
++            frames = n - got;
++        memcpy(s->fadeout_buf + got * s->stride, b->p_buffer,
++               frames * s->stride);
++        got += frames;
++    }
++    for (size_t f = 0; f < got; f++)
++        vlc_pw_scale_frame(s, s->fadeout_buf + f * s->stride,
++                           g0 * (float)(got - 1 - f) / (float)got);
++    s->fadeout_pos = 0;
++    s->fadeout_left = got;
++    return got;
++}
++
+ static void vlc_pw_stream_flush(struct vlc_pw_stream *s)
+ {
+     vlc_pw_lock(s->context);
++
++    bool streaming = pw_stream_get_state(s->stream, NULL)
++                     == PW_STREAM_STATE_STREAMING;
++    /* What is audible now must end at zero, without a jump. Either:
++     * - a fade-out from an earlier flush is still being played: it already
++     *   ends at zero, keep it;
++     * - new audio has not started yet (silence before a start): nothing to
++     *   do;
++     * - audio is playing: play the next 20 ms of it faded out (the real
++     *   continuation, which only we have), then silence. The stream stays
++     *   in the graph and what PipeWire already holds plays out normally.
++     * Otherwise (nothing queued to fade, paused, pass-through...) fall back
++     * to taking the stream out of the graph, and PipeWire's mixer fades it
++     * out by extrapolating the waveform. */
++    bool keep = false;
++
++    if (streaming && !s->resume_pending) {
++        if (s->fadeout_left > 0 || s->starting)
++            keep = true;
++        else if (s->fadeout_buf != NULL && vlc_pw_can_scale(s)
++              && vlc_pw_prepare_fadeout(s) > 0) {
++            vlc_pw_debug(s->context, "flush: fading out %zu frames",
++                         s->fadeout_left);
++            keep = true;
++        }
++    }
++
+     block_ChainRelease(s->queue.head);
+     s->queue.head = NULL;
+     s->queue.tailp = &s->queue.head;
+@@ -345,7 +698,26 @@
+     s->start = VLC_TS_INVALID;
+     s->starting = false;
+     s->draining = false;
+-    pw_stream_flush(s->stream, false);
++    s->pause_lag = 0;
++    s->fade_in_left = 0;
++    if (s->resume_pending) {
++        /* a flush (seek) reactivates through play() */
++        s->resume_pending = false;
++        vlc_timer_schedule(s->resume_timer, false, 0, 0);
++    }
++
++    if (!keep) {
++        /* Take the stream out of the graph before dropping its audio, the
++         * same way pause does, so PipeWire fades out the last audio it
++         * received. Flushing an active stream instead would drop the
++         * waveform straight to zero. play() reactivates it. */
++        s->fadeout_left = 0;
++        if (streaming)
++            s->flush_time = mdate();
++        pw_stream_set_active(s->stream, false);
++        vlc_pw_debug(s->context, "flush: deactivated before flushing");
++        pw_stream_flush(s->stream, false);
++    }
+     vlc_pw_unlock(s->context);
+ }
+ 
+@@ -358,14 +730,15 @@
+ static void vlc_pw_stream_drain(struct vlc_pw_stream *s)
+ {
+     vlc_pw_lock(s->context);
++    vlc_pw_stream_fade_tail(s);
+     s->start = VLC_TS_INVALID;
++    s->drained = false;
+     if (pw_stream_get_state(s->stream, NULL) == PW_STREAM_STATE_ERROR)
+         stream_drained(s); /* Don't wait on a failed stream */
+-    else if (s->queue.head == NULL)
++    else if (s->queue.head == NULL && s->fadeout_left == 0)
+         pw_stream_flush(s->stream, true); /* Drain now */
+     else
+         s->draining = true; /* Let ->process() drain */
+-    s->drained = false;
+     while (!s->drained)
+         vlc_pw_wait(s->context);
+     vlc_pw_unlock(s->context);
+@@ -427,10 +800,24 @@
+ static void vlc_pw_stream_destroy(struct vlc_pw_stream *s)
+ {
+     vlc_pw_stream_flush(s);
++
++    /* If the flush started a fade-out, let it play to the end before the
++     * stream goes away; otherwise the stream would vanish mid-waveform. */
++    vlc_pw_lock(s->context);
++    bool fading = s->fadeout_left > 0
++        && pw_stream_get_state(s->stream, NULL) == PW_STREAM_STATE_STREAMING;
++    vlc_pw_unlock(s->context);
++    if (fading) {
++        vlc_pw_debug(s->context, "stop: playing the fade-out first");
++        vlc_pw_stream_drain(s);
++    }
++    if (s->has_timer)
++        vlc_timer_destroy(s->resume_timer); /* waits for a running callback */
+     vlc_pw_lock(s->context);
+     pw_stream_disconnect(s->stream);
+     pw_stream_destroy(s->stream);
+     vlc_pw_unlock(s->context);
++    free(s->fadeout_buf);
+     free(s);
+ }
+ 
+@@ -563,6 +950,15 @@
+     s->context = ctx;
+     s->listener = (struct spa_hook){ };
+     s->stride = fmt->i_bytes_per_frame;
++    s->format = fmt->i_format;
++    s->channels = fmt->i_channels;
++    s->fade_in_left = s->fade_in_len = 0;
++    s->flush_time = VLC_TS_INVALID;
++    s->fadeout_pos = s->fadeout_left = 0;
++    s->fadeout_cap = (size_t)fmt->i_rate * VLC_PW_FADE_MS / 1000;
++    s->fadeout_buf = malloc(s->fadeout_cap * fmt->i_bytes_per_frame);
++    if (s->fadeout_buf == NULL)
++        s->fadeout_cap = 0; /* fall back to PipeWire's fade-out */
+     s->queue.head = NULL;
+     s->queue.tailp = &s->queue.head;
+     s->queue.depth = 0;
+@@ -571,12 +967,20 @@
+     s->start = VLC_TS_INVALID;
+     s->starting = false;
+     s->draining = false;
++    s->pause_lag = 0;
++    s->resume_time = 0;
++    s->resume_pending = false;
++    s->has_timer = vlc_timer_create(&s->resume_timer,
++                                    vlc_pw_stream_resume_cb, s) == 0;
+     s->aout = aout;
+ 
+     vlc_pw_lock(s->context);
+     s->stream = vlc_pw_stream_new(s->context, "audio stream", props);
+     if (unlikely(s->stream == NULL)) {
+         vlc_pw_unlock(s->context);
++        if (s->has_timer)
++            vlc_timer_destroy(s->resume_timer);
++        free(s->fadeout_buf);
+         free(s);
+         return NULL;
+     }

@@ -1,0 +1,6 @@
+version = 1
+
+[[annotations]]
+path = ["**"]
+SPDX-FileCopyrightText = ["2026 LogicalKarma", "vlc-plugin-pipewire AUR packaging contributors", "Rémi Denis-Courmont (vlc-plugin-pipewire, which the patch modifies)"]
+SPDX-License-Identifier = "GPL-3.0-or-later"

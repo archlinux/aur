@@ -1,0 +1,17 @@
+pkgbase = vlc-plugin-pipewire-smooth-patch
+	pkgdesc = PipeWire audio plugins for VLC - smooth patch: temporary fixes for audio artifacts (pops on start/seek/stop, fizzle from false resampling, drift after pause) until they land upstream
+	pkgver = 4
+	pkgrel = 1
+	url = https://www.remlab.net/vlc-plugin-pipewire/
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = vlc
+	depends = pipewire
+	provides = vlc-plugin-pipewire=4
+	conflicts = vlc-plugin-pipewire
+	source = vlc-plugin-pipewire-smooth.patch
+	source = https://www.remlab.net/files/vlc-plugin-pipewire/vlc-plugin-pipewire-v4.tar.xz
+	sha256sums = 7ef082591860852d027b1d205f5250034c1283e1e5419ab863947285642e6d5f
+	sha256sums = 13f19df13800c2a385c2b352299a7a69ccb1812a41bd77816db67f7a65faae8e
+
+pkgname = vlc-plugin-pipewire-smooth-patch
