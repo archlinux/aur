@@ -1,6 +1,6 @@
 pkgbase = sheprd
 	pkgdesc = Native GPUI client for an installed Herdr daemon (formerly herdr-gpui)
-	pkgver = 20261126.1
+	pkgver = 20261201.1
 	pkgrel = 1
 	url = https://github.com/sheprd-labs/sheprd
 	arch = x86_64
@@ -32,7 +32,7 @@ pkgbase = sheprd
 	conflicts = sheprd-bin
 	replaces = herdr-gpui
 	options = !lto
-	source = sheprd-20261126.1.tar.gz::https://github.com/sheprd-labs/sheprd/archive/refs/tags/v20261126.1.tar.gz
-	b2sums = 800702066e7656dc01079cc5704aa5d19b4a9d09674b2768dcff47dd9a5134eea0be8e4fd2225d5ecaf14d5f69ce171f59793441e91a437f08b9ef5add95c9fc
+	source = sheprd-20261201.1.tar.gz::https://github.com/sheprd-labs/sheprd/archive/refs/tags/v20261201.1.tar.gz
+	b2sums = 959bb1800b6b3e9a2cc6497884a1557e312740fd908ab71a43ca95b0e951ef82c1b8e4ee9cb5ec9c2a6523679eb9f3bb51c2d5f42875bf46a44438538c363d4a
 
 pkgname = sheprd
