@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=BindingSiteFinder
-_pkgver=2.10.0
+_pkgver=2.12.0
 pkgname=r-${_pkgname,,}
-pkgver=2.10.0
+pkgver=2.12.0
 pkgrel=1
 pkgdesc='Binding site defintion based on iCLIP data'
 arch=('any')
@@ -52,7 +52,7 @@ optdepends=(
   r-xlsx
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('ba972f87adf9314c2159c140204d9cb750532ba331db853bc16190e3e8148385')
+sha256sums=('5d2d6665527390ec34284febcb2dd8fea7d18c3a983b511a2639baf9238038d5')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"

@@ -1,6 +1,6 @@
 pkgbase = r-bindingsitefinder
 	pkgdesc = Binding site defintion based on iCLIP data
-	pkgver = 2.10.0
+	pkgver = 2.12.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/BindingSiteFinder
 	arch = any
@@ -43,7 +43,7 @@ pkgbase = r-bindingsitefinder
 	optdepends = r-testthat
 	optdepends = r-viridis
 	optdepends = r-xlsx
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/BindingSiteFinder_2.10.0.tar.gz
-	sha256sums = ba972f87adf9314c2159c140204d9cb750532ba331db853bc16190e3e8148385
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/BindingSiteFinder_2.12.0.tar.gz
+	sha256sums = 5d2d6665527390ec34284febcb2dd8fea7d18c3a983b511a2639baf9238038d5
 
 pkgname = r-bindingsitefinder
