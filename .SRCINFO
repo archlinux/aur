@@ -1,6 +1,6 @@
 pkgbase = lynx-imager-bin
 	pkgdesc = YNX Imager is open-source desktop software designed for flashing system images onto development boards
-	pkgver = 0.1+rc14
+	pkgver = 0.1+rc15
 	pkgrel = 1
 	url = https://github.com/dshanpi/lynx-imager
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = lynx-imager-bin
 	conflicts = lynx-imager
 	options = !strip
 	options = !debug
-	source = https://github.com/dshanpi/lynx-imager/releases/download/v0.1-rc14/LYNX-Imager_0.1.0-rc.14_linux-amd64.deb
-	sha256sums = 52405826fd71c49d53fa31ec7ba7c332556c08b48253ef362049004b93bdc650
+	source = https://github.com/dshanpi/lynx-imager/releases/download/v0.1-rc15/LYNX-Imager_0.1.0-rc.15_linux-amd64.deb
+	sha256sums = c42bb6da315434ce7b01dd09ecd9bed46cbf0984a38f12d080cbc2f1ac3c6fab
 
 pkgname = lynx-imager-bin

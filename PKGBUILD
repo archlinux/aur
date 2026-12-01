@@ -3,7 +3,7 @@
 pkgbase=lynx-imager-bin
 pkgname=lynx-imager-bin
 _pkgname=LYNX-Imager
-_tagname=0.1-rc14
+_tagname=0.1-rc15
 pkgver=${_tagname//-/+}
 pkgrel=1
 arch=('x86_64')
@@ -49,7 +49,7 @@ license=('GPL-3.0-or-later')
 url="https://github.com/dshanpi/lynx-imager"
 install=
 source=("${url}/releases/download/v${_tagname}/${_name}.deb")
-sha256sums=('52405826fd71c49d53fa31ec7ba7c332556c08b48253ef362049004b93bdc650')
+sha256sums=('c42bb6da315434ce7b01dd09ecd9bed46cbf0984a38f12d080cbc2f1ac3c6fab')
 # noextract=()
 
 # prepare() {
