@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=agenvoy-bin
-pkgver=1.5.1
+pkgver=1.5.2
 pkgrel=1
 pkgdesc="Local AI agent harness that runs continuously with auto-built tools, MCP and Ollama"
 arch=('x86_64' 'aarch64')
@@ -12,13 +12,14 @@ provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
+source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/pardnchiu/Agenvoy/v${pkgver}/LICENSE")
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/agen-v${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/agen-v${pkgver}-linux-arm64.tar.gz")
-sha256sums_x86_64=('f846e343ee05f6948f98b1a039e52492dd9d9a9559b3fc41a8e76a9486dd42d9')
-sha256sums_aarch64=('267d3e546e793472544aee93352374bcaa0dddf7ee0c37dea3a219e3b481e9db')
+sha256sums=('c0812640ad72afdf560e00c5039c13c9f7ebcc07f697fb67154db231163c569a')
+sha256sums_x86_64=('fe3ba45b68b131b90c91506a834a2be13a163b6cba7f62897e55f8469d7548db')
+sha256sums_aarch64=('f494aace6cf7c9a4b5962ae4d5b2f520f0927ddec22e615aa88c3f6f610878ec')
 
 package() {
   install -Dm755 "agen" "${pkgdir}/usr/bin/agen"
-  install -Dm644 "skills/skill-creator/license.txt" -t "${pkgdir}/usr/share/licenses/${pkgname}"
-  install -Dm644 "skills/skill-creator/README.md" -t "${pkgdir}/usr/share/doc/${pkgname}"
+  install -Dm644 "${srcdir}/${pkgname}-${pkgver}-LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
