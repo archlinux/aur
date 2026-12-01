@@ -11,7 +11,7 @@ _pkgname=kappastream
 _repo="https://github.com/kappy7777/kappastream"
 
 pkgname=${_pkgname}-bin
-pkgver=1.2.2
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="A lightweight, anonymous Twitch viewer (live stream, chat, favorites) for Linux"
 arch=('x86_64')
@@ -45,7 +45,7 @@ conflicts=("${_pkgname}" "${_pkgname}-git")
 # packaging/aur/build-release-tarball.sh). No makedepends, no build() — this
 # is a pure -bin repackage.
 source=("${_repo}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-x86_64.tar.gz")
-sha256sums=('1b1512fe6c98ccce3872906a7ba024ab6833b60576d2be41bf4f44f39663412a')
+sha256sums=('98a0f55aaf8632af1f1d57515d71a096a9d262b8d7e0ecfa57a3454ab3b63262')
 
 package() {
 	cd "${srcdir}/${_pkgname}-${pkgver}-x86_64"
