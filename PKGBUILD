@@ -1,6 +1,6 @@
 # Maintainer: Umar Alfarouk <medrivia@gmail.com>
 pkgname=mdrv-db
-pkgver=0.6.5
+pkgver=0.6.6
 pkgrel=1
 pkgdesc="Fjall durability envelope around a SQL data port and content-addressed blob store (fleet CLI)"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('libgcc')
 # latest stable. 1.99.1 is substituted from rust-toolchain.toml by CI.
 makedepends=('rustup')
 source=("mdrv-db-$pkgver.crate::https://static.crates.io/crates/mdrv-db/mdrv-db-$pkgver.crate")
-sha256sums=('ae4a0b57708db974ba8e9b097a4f53795966f4d900d24d036780df858291ed40')
+sha256sums=('2656d35300cf98f0b2818165d529b016f4828d9fe26058100386f88b1391e8ce')
 options=('!debug' '!lto')
 
 build() {

@@ -1,6 +1,6 @@
 pkgbase = mdrv-db
 	pkgdesc = Fjall durability envelope around a SQL data port and content-addressed blob store (fleet CLI)
-	pkgver = 0.6.5
+	pkgver = 0.6.6
 	pkgrel = 1
 	url = https://crates.io/crates/mdrv-db
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = mdrv-db
 	depends = libgcc
 	options = !debug
 	options = !lto
-	source = mdrv-db-0.6.5.crate::https://static.crates.io/crates/mdrv-db/mdrv-db-0.6.5.crate
-	sha256sums = ae4a0b57708db974ba8e9b097a4f53795966f4d900d24d036780df858291ed40
+	source = mdrv-db-0.6.6.crate::https://static.crates.io/crates/mdrv-db/mdrv-db-0.6.6.crate
+	sha256sums = 2656d35300cf98f0b2818165d529b016f4828d9fe26058100386f88b1391e8ce
 
 pkgname = mdrv-db
