@@ -5,7 +5,7 @@ _pkgname=sabiql
 pkgname=${_pkgname}-bin
 pkgdesc="A fast, driver-less TUI to browse, query, and edit PostgreSQL databases"
 
-pkgver=3.2.0
+pkgver=3.3.0
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -27,8 +27,8 @@ source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/$
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_barch[1]}.tar.gz")
 sha256sums=('59c2528a5b91c5a46f37624935c0db48fbfa24a12874cdc8e987eceb4ca88c2a'
             '74812e48d7ae28605df88571cdcf5002bb1de19b89c8a05a07ccfecd9c1962e4')
-sha256sums_x86_64=('48ecf21b1d7fb6573067228e5f37aa88b6f53c408af2e2e961b12d12ae8b3dba')
-sha256sums_aarch64=('ba88118393f231d8390f6055b7ae9d59b72f128add682b79f44765a902515b84')
+sha256sums_x86_64=('19f200283669790a93023146b3b8b978eff4ac7f744590b84aa4b28b6bef8aaf')
+sha256sums_aarch64=('1474c6215eb8477da66cddf2b396d3e6d1debd2cbc978902f364280f2be8ba82')
 
 
 package() {
