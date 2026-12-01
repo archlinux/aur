@@ -29,5 +29,5 @@ package() {
   install -Dm644 "share/zsh/site-functions/_${pkgname%-bin}" -t "$pkgdir/usr/share/zsh/site-functions/"
   install -Dm0755 "bin/${pkgname%-bin}" -t "$pkgdir/usr/bin/"
   install -Dm0755 "bin/${pkgname%-bin}-daemon" -t "$pkgdir/usr/bin/"
-  install -Dm0755 "libexec/${pkgname%-bin}/${pkgname%-bin}" -t "$pkgdir/usr/lib/libexec/${pkgname%-bin}/"
+  install -Dm0755 "libexec/${pkgname%-bin}/${pkgname%-bin}" -t "$pkgdir/usr/lib/${pkgname%-bin}/libexec/"
 }
