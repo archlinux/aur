@@ -1,6 +1,6 @@
 pkgbase = dprint-plugin-markdown
 	pkgdesc = Markdown code formatting plugin for dprint.
-	pkgver = 0.29.0
+	pkgver = 0.29.1
 	pkgrel = 1
 	url = https://github.com/dprint/dprint-plugin-markdown
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = dprint-plugin-markdown
 	makedepends = rust
 	makedepends = rust-wasm
 	depends = dprint
-	source = dprint-plugin-markdown-v0.29.0.tar.gz::https://github.com/dprint/dprint-plugin-markdown/archive/refs/tags/0.29.0.tar.gz
-	sha512sums = 8084ce0bebb2170c629d68fc7597214ca20d68fd0b9bcfb0629ea646a5f174913083b96cb7e19360bcf28dedd349aeedcf789cee3b7c32be43e3927cdd1093be
+	source = dprint-plugin-markdown-v0.29.1.tar.gz::https://github.com/dprint/dprint-plugin-markdown/archive/refs/tags/0.29.1.tar.gz
+	sha512sums = c593a8ad63e55106d1514cf749b9df2cd837c2715f56adc81ef82bb36aca4ebfccd12463de6c2c1c06dc4d99b447ce712997f2addbbb59b6a8d4bdf64bad0483
 
 pkgname = dprint-plugin-markdown
