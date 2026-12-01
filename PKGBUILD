@@ -1,14 +1,14 @@
 # Maintainer: LeafEvans <leafevans@foxmail.com>
 pkgname=go-fuck
-pkgver=4.5.1
-pkgrel=2
+pkgver=4.5.2
+pkgrel=1
 pkgdesc='A blazingly fast reimplementation of thefuck in Go'
 arch=('x86_64' 'aarch64')
 url='https://github.com/leafevans/go-fuck'
 license=('MIT')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('bdf89f1dbd67ec87572c7378f6cdbc032a82c2ceb06531ad9d4aaf1ad7d086fb')
+sha256sums=('8ecaf94596f1a332d5e9ccc8840f4773be5d9bb33ca566b088dedd23975cc3b0')
 
 build() {
   cd "$pkgname-$pkgver"
