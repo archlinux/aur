@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=enrichViewNet
-_pkgver=1.10.0
+_pkgver=1.12.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -35,8 +35,8 @@ optdepends=(
   r-scatterpie
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('895a466c6863c93233af17b5853cbb6c')
-b2sums=('05ebe62a2b14801bf8c9b26db35b010f0463fd77340d8cda66770cccde6b1525a253407f08d418ce343d13ee00122f01b822e8dd75da6c5f1915d7ab865a520b')
+md5sums=('304d608e9289bf6e38b22ec54741749c')
+b2sums=('0565db4de07d545a8138f5f8d78f23377926f502fce60bf7136a4968cf8490f0eea7d5f5204fb192e84949c80d9a8264314f96236e0b2ac0a5ae0792706c0a65')
 
 build() {
   mkdir build
