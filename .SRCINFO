@@ -1,6 +1,6 @@
 pkgbase = nora-git
 	pkgdesc = An elegant music player built using Electron and React. Inspired by Oto Music for Android by Piyush Mamidwar.
-	pkgver = 4.0.0.alpha.1.r1.g786004a
+	pkgver = 4.0.0_alpha.7.r0.g6debccd
 	pkgrel = 1
 	url = https://noramusic.netlify.app/
 	arch = any
@@ -10,12 +10,16 @@ pkgbase = nora-git
 	makedepends = nvm
 	makedepends = gendesk
 	makedepends = jq
-	depends = electron43
-	provides = nora=4.0.0.alpha.1
+	makedepends = rustup
+	depends = electron45
+	depends = nodejs
+	provides = nora=4.0.0_alpha.7
 	conflicts = nora
 	source = nora.git::git+https://github.com/Sandakan/Nora.git
+	source = nora.js
 	source = nora.sh
 	sha256sums = SKIP
-	sha256sums = bd5358d8f323d3c2c2f0733364ee4ea55f551dd86ba0be2a76846210b60897fc
+	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = nora-git
