@@ -1,6 +1,6 @@
 pkgbase = r-gsvadata
 	pkgdesc = Data employed in the vignette of the GSVA package
-	pkgver = 1.48.1
+	pkgver = 1.50.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/GSVAdata
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = r-gsvadata
 	depends = r-gseabase
 	depends = r-spatialexperiment
 	depends = r-summarizedexperiment
-	source = https://bioconductor.org/packages/release/data/experiment/src/contrib/GSVAdata_1.48.1.tar.gz
-	sha256sums = 6b0a6068c5b139c61c27c64f50d798af47e02ecaa88f2f8b38267f9726ab3f1f
+	source = https://bioconductor.org/packages/release/data/experiment/src/contrib/GSVAdata_1.50.0.tar.gz
+	sha256sums = 3e030fda62c20da735f3bf92f2e9db0001f880bd4c6761fbdea8791c78d34cc7
 
 pkgname = r-gsvadata
