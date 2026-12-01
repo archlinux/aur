@@ -6,7 +6,7 @@ pkgname=(
 pkgbase=mako-render
 _app_id=io.github.eugeniosegala.mako
 pkgver=5.5.0
-pkgrel=1
+pkgrel=2
 _vkmako_ver=0.3.2.10-25
 _vulkan_ver=1.4.365
 pkgdesc="Next-generation, Vulkan-powered graphics layer for Linux gaming"
@@ -163,15 +163,15 @@ package_mako-render() {
   DESTDIR="$pkgdir" cmake --install build
   popd
 
-  # Remove installer
-  rm -fv "$pkgdir/usr/bin/mako-installer"
-  rm -fv "$pkgdir/usr/share/applications/${_app_id}.uninstaller.desktop"
-
   meson install -C build_vkbasalt --no-rebuild --destdir "$pkgdir"
 
   install -d "$pkgdir/usr/share/$pkgbase/vulkan/vkbasalt.d"
   mv "$pkgdir/usr/share/vulkan/implicit_layer.d/vkBasalt.json" \
     "$pkgdir/usr/share/$pkgbase/vulkan/vkbasalt.d/"
+
+  # Remove installer
+  rm -fv "$pkgdir/usr/bin/mako-installer"
+  rm -fv "$pkgdir/usr/share/applications/${_app_id}.uninstaller.desktop"
 
   cd "vkBasalt-mako-v${_vkmako_ver}"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE-vkBasalt"
@@ -196,13 +196,13 @@ package_lib32-mako-render() {
   DESTDIR="$pkgdir" cmake --install build_x86
   popd
 
-  rm -rfv "$pkgdir"/usr/{bin,share/{doc,mako-render/mako_remote_play}}/
-
   meson install -C build_vkbasalt_x86 --no-rebuild --destdir "$pkgdir"
 
   install -d "$pkgdir/usr/share/$pkgbase/vulkan/vkbasalt.d"
   mv "$pkgdir/usr/share/vulkan/implicit_layer.d/vkBasalt.json" \
     "$pkgdir/usr/share/$pkgbase/vulkan/vkbasalt.d/vkBasalt.x86.json"
+
+  rm -rfv "$pkgdir"/usr/{bin,share/{doc,mako-render/mako_remote_play}}/
 
   cd "vkBasalt-mako-v${_vkmako_ver}"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE-vkBasalt"
