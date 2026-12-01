@@ -1,6 +1,6 @@
 pkgbase = todoist-appimage
 	pkgdesc = The to-do list to organize work & life.
-	pkgver = 9.36.2
+	pkgver = 9.37.0
 	pkgrel = 1
 	url = https://todoist.com/
 	arch = x86_64
@@ -8,10 +8,10 @@ pkgbase = todoist-appimage
 	depends = zlib
 	depends = fuse2
 	depends = appimagelauncher
-	noextract = todoist-appimage-9.36.2.AppImage
+	noextract = todoist-appimage-9.37.0.AppImage
 	options = !strip
 	options = !debug
-	source_x86_64 = todoist-appimage-9.36.2.AppImage::https://electron-dl.todoist.net/linux/Todoist-linux-9.36.2-x86_64-latest.AppImage
-	sha256sums_x86_64 = 288e9bd275ff6ff36ea3b8aff3585c8e30691550c273a2bf056dc029b08a4c7b
+	source_x86_64 = todoist-appimage-9.37.0.AppImage::https://electron-dl.todoist.net/linux/Todoist-linux-9.37.0-x86_64-latest.AppImage
+	sha256sums_x86_64 = c0b4a0883bb839a0b95deaa0b0831f1c114002b69450d8c42fb6d31aff94de32
 
 pkgname = todoist-appimage

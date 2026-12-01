@@ -6,7 +6,7 @@
 _pkgname=todoist
 
 pkgname="${_pkgname}"-appimage
-pkgver=9.36.2
+pkgver=9.37.0
 pkgrel=1
 pkgdesc="The to-do list to organize work & life."
 arch=('x86_64')
@@ -17,7 +17,7 @@ options=('!strip' '!debug')
 _appimage="${pkgname}-${pkgver}.AppImage"
 source_x86_64=("${_appimage}::https://electron-dl.todoist.net/linux/Todoist-linux-${pkgver}-x86_64-latest.AppImage")
 noextract=("${_appimage}")
-sha256sums_x86_64=('288e9bd275ff6ff36ea3b8aff3585c8e30691550c273a2bf056dc029b08a4c7b')
+sha256sums_x86_64=('c0b4a0883bb839a0b95deaa0b0831f1c114002b69450d8c42fb6d31aff94de32')
 
 prepare() {
   chmod +x "${_appimage}"
