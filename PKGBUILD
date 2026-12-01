@@ -1,8 +1,8 @@
 # Maintainer: worstmageplayer
 pkgname=taskview
 pkgver=0.1.4
-pkgrel=1
-pkgdesc="Linux desktop calendar built with Rust (egui/eframe) for dated, undated, and recurring tasks"
+pkgrel=2
+pkgdesc="Linux desktop calendar for organising tasks"
 arch=('x86_64' 'aarch64')
 url="https://github.com/worstmageplayer/taskview"
 license=('GPL-3.0-only')

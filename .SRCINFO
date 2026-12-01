@@ -1,7 +1,7 @@
 pkgbase = taskview
-	pkgdesc = Linux desktop calendar built with Rust (egui/eframe) for dated, undated, and recurring tasks
+	pkgdesc = Linux desktop calendar for organising tasks
 	pkgver = 0.1.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/worstmageplayer/taskview
 	arch = x86_64
 	arch = aarch64
