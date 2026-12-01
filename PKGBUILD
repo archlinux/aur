@@ -1,6 +1,13 @@
 # Maintainer: Bryan Everly <bryan@theeverlys.com>
 #
-# AUR package -- Phase 11.8 stub.
+# AUR package.
+#
+# Until 2026-12-01 this installed openSUSE's unit, which runs
+# /opt/sysmanage-agent/.venv/bin/python3 (this package installs to
+# /usr/lib/sysmanage-agent) as a sysmanage-agent user nothing created, with no
+# sudoers file: the agent could not start.  installer/arch/ now holds Arch's
+# own unit, sysusers.d and tmpfiles.d entries and sudoers file; pacman's
+# systemd hooks create the account and directories.
 #
 # pkgver is bumped to the release tag value by the ``aur`` job in
 # build-and-release.yml at publish time; do not hand-edit when releasing.
@@ -19,7 +26,7 @@
 #   alembic      -> python-alembic
 #   defusedxml   -> python-defusedxml
 pkgname=sysmanage-agent
-pkgver=3.15.0.28
+pkgver=3.15.0.29
 pkgrel=1
 pkgdesc="Cross-platform system management agent for SysManage"
 arch=('any')
@@ -37,11 +44,19 @@ depends=(
     'python-aiofiles'
     'python-alembic'
     'python-defusedxml'
+    'python-packaging'
+    'python-idna'
+    'python-mako'
+    'sudo'
+    # The agent upgrades itself by building this package (makepkg).
+    'fakeroot'
 )
 makedepends=('python-setuptools')
+# Pure Python: nothing to strip, no debug package.
+options=('!strip' '!debug')
 backup=('etc/sysmanage-agent.yaml')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/bceverly/sysmanage-agent/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('07a6251ba4bd3582f647d57ef7680cdfa180b47a33183e7bfad97f7beec02d82')
+sha256sums=('bbe77bffba533a04c219a1476d78fb235f46e5d40911b02c10df25cc6dba9012')
 
 package() {
     cd "${srcdir}/${pkgname}-${pkgver}"
@@ -63,10 +78,24 @@ exec /usr/bin/python3 /usr/lib/sysmanage-agent/main.py "$@"
 LAUNCH_EOF
     chmod 0755 "${pkgdir}/usr/bin/${pkgname}"
 
-    # systemd unit
-    install -d "${pkgdir}/usr/lib/systemd/system"
-    install -m 0644 installer/opensuse/sysmanage-agent.service \
+    # systemd unit, its account and its directories (Arch's own: the
+    # agent lives in /usr/lib/sysmanage-agent and runs the system python)
+    install -Dm 0644 installer/arch/sysmanage-agent.service \
         "${pkgdir}/usr/lib/systemd/system/${pkgname}.service"
+    install -Dm 0644 installer/arch/sysmanage-agent.sysusers \
+        "${pkgdir}/usr/lib/sysusers.d/${pkgname}.conf"
+    install -Dm 0644 installer/arch/sysmanage-agent.tmpfiles \
+        "${pkgdir}/usr/lib/tmpfiles.d/${pkgname}.conf"
+
+    # What the agent may run as root (the directory belongs to sudo)
+    install -Dm 0440 installer/arch/sysmanage-agent.sudoers \
+        "${pkgdir}/etc/sudoers.d/${pkgname}"
+    chmod 0750 "${pkgdir}/etc/sudoers.d"
+
+    # The malware-scan helper the other packages ship as
+    # /usr/sbin/sysmanage-malware-scan (Arch's /usr/sbin is /usr/bin)
+    install -Dm 0755 installer/common/malware-scan \
+        "${pkgdir}/usr/bin/sysmanage-malware-scan"
 
     # Example config -- package owns this path via the ``backup=()`` entry
     # so pacman keeps user edits on upgrade.
