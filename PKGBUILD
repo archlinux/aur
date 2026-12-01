@@ -1,4 +1,4 @@
-# Maintainer: hup2c <huping@cmict.chinamobile.com>
+# Maintainer: hup2c <hup@dr.com>
 
 pkgname=motty-bin
 pkgver=0.4.47
