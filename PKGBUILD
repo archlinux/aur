@@ -1,7 +1,7 @@
 # Maintainer: Renan BS <renan.biegel@gmail.com>
 pkgname=orca-ade-bin
 pkgver=1.4.285
-pkgrel=1
+pkgrel=2
 pkgdesc='Next-gen IDE for parallel agentic development'
 arch=('x86_64' 'aarch64')
 url='https://orca.dev/'
