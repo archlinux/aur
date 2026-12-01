@@ -1,6 +1,6 @@
 pkgbase = r-cssq
 	pkgdesc = Chip-seq Signal Quantifier Pipeline
-	pkgver = 1.24.0
+	pkgver = 1.26.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/CSSQ
 	arch = any
@@ -19,7 +19,7 @@ pkgbase = r-cssq
 	optdepends = r-knitr
 	optdepends = r-markdown
 	optdepends = r-rmarkdown
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/CSSQ_1.24.0.tar.gz
-	sha256sums = 2098c3cd57eabd438b69815ddf6c8b032dc6551a85ba5d75fadb57a506131061
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/CSSQ_1.26.0.tar.gz
+	sha256sums = 758d74d19a8e30fb701cf14d1b0dcefbb311f8dab765c7d60b76d56bdf0b89f3
 
 pkgname = r-cssq
