@@ -1,6 +1,6 @@
 pkgbase = uu-remote-linux-bin
 	pkgdesc = Unofficial Linux host and viewer for NetEase UU Remote (prebuilt binary)
-	pkgver = 0.2.71
+	pkgver = 0.2.72
 	pkgrel = 1
 	url = https://github.com/VallierDev/uu-remote-linux
 	install = uu-remote-linux-bin.install
@@ -39,9 +39,9 @@ pkgbase = uu-remote-linux-bin
 	source = 60-uu-remote-linux-uinput.rules
 	sha256sums = 1bba2b6ada40e980c23c4a78188d694e8c8bc39c3d39e9ffb8a41947501da48e
 	sha256sums = df21d14e39e6912261e9ecdc2422d242612053beb2cbc3a8755938020abf3e6f
-	source_x86_64 = uu-remote-linux-v0.2.71-x86_64-linux.tar.gz::https://github.com/VallierDev/uu-remote-linux/releases/download/v0.2.71/uu-remote-linux-v0.2.71-x86_64-linux.tar.gz
-	sha256sums_x86_64 = d0902b6dea301149259de73740a04f2aaed5566589415adbece77b3a99c5f4fd
-	source_aarch64 = uu-remote-linux-v0.2.71-aarch64-linux.tar.gz::https://github.com/VallierDev/uu-remote-linux/releases/download/v0.2.71/uu-remote-linux-v0.2.71-aarch64-linux.tar.gz
-	sha256sums_aarch64 = 3ac1d9c472dbfe9497e5bdf6d03ed9d26b64581d5236464ae887d3e1703ff078
+	source_x86_64 = uu-remote-linux-v0.2.72-x86_64-linux.tar.gz::https://github.com/VallierDev/uu-remote-linux/releases/download/v0.2.72/uu-remote-linux-v0.2.72-x86_64-linux.tar.gz
+	sha256sums_x86_64 = f3098aa1e340204ce4f7a7fa4a3f47c7819cced1ef180e65b3ba649933def626
+	source_aarch64 = uu-remote-linux-v0.2.72-aarch64-linux.tar.gz::https://github.com/VallierDev/uu-remote-linux/releases/download/v0.2.72/uu-remote-linux-v0.2.72-aarch64-linux.tar.gz
+	sha256sums_aarch64 = 523e613a48bcb21edf04b4382451ec5457e64464575f91e08df4d99bd18317ec
 
 pkgname = uu-remote-linux-bin
