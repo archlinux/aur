@@ -1,7 +1,7 @@
 # Maintainer: Aki-nyan <aur@catgirl.link>
 
 pkgname=nextpnr-nexus-nightly
-pkgver=20261130_nextpnr_0.11.1_134_ge8cf7979
+pkgver=20261201_nextpnr_0.11.1_138_g188bf1ca
 pkgrel=1
 epoch=1
 pkgdesc="nextpnr portable FPGA place and route tool - for nexus"
@@ -26,7 +26,7 @@ conflicts=(
 replaces=()
 provides=("nextpnr-nexus=$(cut -d _ -f 3 <<< "${pkgver}")")
 source=(
-	"nextpnr::git+https://github.com/YosysHQ/nextpnr.git#commit=e8cf7979"
+	"nextpnr::git+https://github.com/YosysHQ/nextpnr.git#commit=188bf1ca"
 )
 sha256sums=(
 	"SKIP"
