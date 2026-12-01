@@ -2,7 +2,7 @@
 
 _name=pantable
 pkgname=python-$_name
-pkgver=0.15.0
+pkgver=0.15.1
 pkgrel=1
 pkgdesc='CSV Tables in Markdown: Pandoc Filter for CSV Tables'
 arch=(any)
@@ -18,7 +18,7 @@ makedepends=(python-{build,installer,wheel}
              python-uv-build)
 _archive="$_name-$pkgver"
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_archive.tar.gz")
-sha256sums=('0288b928f10525b36b42b21d1c9150b0b3db05d10e739dafff31f425e82ccfe3')
+sha256sums=('15cba720aba09ba383b63d0a53332aabc1d7647e5e60de9d4128fe5c54553414')
 
 build() {
 	cd "$_archive"

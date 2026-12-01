@@ -1,6 +1,6 @@
 pkgbase = python-pantable
 	pkgdesc = CSV Tables in Markdown: Pandoc Filter for CSV Tables
-	pkgver = 0.15.0
+	pkgver = 0.15.1
 	pkgrel = 1
 	url = https://github.com/ickc/pantable
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = python-pantable
 	depends = python-panflute
 	depends = python-numpy
 	depends = python-yaml
-	source = https://files.pythonhosted.org/packages/source/p/pantable/pantable-0.15.0.tar.gz
-	sha256sums = 0288b928f10525b36b42b21d1c9150b0b3db05d10e739dafff31f425e82ccfe3
+	source = https://files.pythonhosted.org/packages/source/p/pantable/pantable-0.15.1.tar.gz
+	sha256sums = 15cba720aba09ba383b63d0a53332aabc1d7647e5e60de9d4128fe5c54553414
 
 pkgname = python-pantable
