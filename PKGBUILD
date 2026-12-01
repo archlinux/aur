@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=GSVA
-_pkgver=3.0.0
+_pkgver=3.0.2
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -71,8 +71,8 @@ optdepends=(
   r-tenxvisiumdata
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('3ae13808434d2cebbac9c33fb4057aaa')
-b2sums=('24d02fbb55c89f019a1e9b34785cdfaabac16db465cfdc78aacb171dd19a142ba3b759f35ca268ec181cb77fec0d6585faaef8f55dc5fe8ed93ca097c1922dce')
+md5sums=('5025b474424152aa8d623dcba688a9e6')
+b2sums=('627f71da917e172878b8946fcb2354d8cb15559aa924fd68fb7f83eee0f4c90adef239e1c86e81ce182127097d8b6d8e81da1288b09b2bb0e7e309ec97481e89')
 
 build() {
   mkdir build
