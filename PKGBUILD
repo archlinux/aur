@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=octad
-_pkgver=1.14.0
+_pkgver=1.16.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -39,8 +39,8 @@ optdepends=(
   r-rmarkdown
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('63dc10e6de925d7e03f96da4cc07c0aa')
-b2sums=('653c4e4d9c0425a91b476d4251563dbfccc0e1f4946ea98419cfa14e77d39d111ba4b8f462ebca2f87fce374300228e44a48acccdf4440498d6f7dcc47503481')
+md5sums=('ef2b7a20df4a8aeb4556a01daca64a67')
+b2sums=('058c6ea8f51bbd1487932b9ce8acf7dc3c82eab6c92e93b262cbad73f4a41680730e3d09e802b123f670bb57993d38c767a2fe0d2fe8d630c03faa1ccddcfcbd')
 
 build() {
   mkdir build
