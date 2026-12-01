@@ -1,18 +1,23 @@
 pkgbase = musicfree-desktop-bin
-	pkgdesc = Plug-in, customized, ad-free music player.(Prebuilt version.Use system-wide electron)插件化、定制化、无广告的免费音乐播放器
-	pkgver = 0.0.8
-	pkgrel = 2
+	pkgdesc = Plug-in, customized, ad-free music player.插件化、定制化、无广告的免费音乐播放器
+	pkgver = 1.0.0
+	pkgrel = 1
 	url = https://musicfree.catcat.work/
+	arch = aarch64
 	arch = x86_64
-	license = GPL-3.0-only
-	depends = electron25
-	provides = musicfree-desktop=0.0.8
+	license = AGPL-3.0-only
+	depends = electron45
+	provides = musicfree-desktop=1.0.0
 	conflicts = musicfree-desktop
 	options = !strip
 	options = !emptydirs
-	source = musicfree-desktop-0.0.8.deb::https://github.com/maotoumao/MusicFreeDesktop/releases/download/v0.0.8/MusicFree-0.0.8-linux-amd64.deb
+	source = musicfree-desktop.js
 	source = musicfree-desktop.sh
-	sha256sums = fb5a5c9307d76056870ec8b51a7213cbae0f1a3a5c25a9af84bf5c81e98aec7d
-	sha256sums = 31ad33b633744f5361abd964be306cea53ae1050e760c787115f7eca60045ae6
+	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	source_aarch64 = musicfree-desktop-1.0.0-aarch64.deb::https://github.com/maotoumao/MusicFreeDesktop/releases/download/v1.0.0/MusicFree-1.0.0-linux-arm64.deb
+	sha256sums_aarch64 = 973839f2ae623c18988e23fe13da3b4d57e989c1bad7e7e68ad6f0d2f9bb5641
+	source_x86_64 = musicfree-desktop-1.0.0-x86_64.deb::https://github.com/maotoumao/MusicFreeDesktop/releases/download/v1.0.0/MusicFree-1.0.0-linux-amd64.deb
+	sha256sums_x86_64 = e863d8dee8c043a34da3d9a14ea26e1ad85d5ee54fa5679909ba33b1aacb1d27
 
 pkgname = musicfree-desktop-bin
