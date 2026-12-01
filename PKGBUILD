@@ -1,9 +1,9 @@
 # Maintainer: Braulio Oliveira <brauliobo@gmail.com>
 
 pkgname=zensmu-git
-pkgver=0.7.3.r0.g0dcf589
+pkgver=0.7.4.r0.gbad1fb6
 pkgrel=1
-pkgdesc="Safety-first Rust CLI, live TUI, and unprivileged GUI for AMD Ryzen SMU control and telemetry"
+pkgdesc="Rust CLI, live TUI, and unprivileged GUI for AMD Ryzen SMU control and telemetry"
 arch=('x86_64')
 url="https://github.com/brauliobo/zensmu"
 license=('MIT')
