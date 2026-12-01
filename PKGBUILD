@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=atena
-_pkgver=1.18.0
+_pkgver=1.20.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -13,6 +13,7 @@ depends=(
   r-annotationhub
   r-biocgenerics
   r-biocparallel
+  r-cigarillo
   r-cli
   r-genomeinfodb
   r-genomicalignments
@@ -38,8 +39,8 @@ optdepends=(
   r-txdb.dmelanogaster.ucsc.dm6.ensgene
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('e7e4f7e7121c441408dc929c0b255340')
-b2sums=('0ebbec3245d5cca6940e502c7b056e2d582f190b856d875eedb626e3c322254ad7c9733b08628133273ed27b49cdc74079f8cbab1d34f906dc426590628a952d')
+md5sums=('ab2354a728b08d9b3d44fa6dc69c3b74')
+b2sums=('f43d4aa7f98cbd4fa9ffc12ce382ed462ddb90b6f861ace977b2e42a33fef9116382cee7f7f5d0e5494e2baa40a9c648f0e46a257db207ab7f1c8e2515ced8fd')
 
 build() {
   mkdir build
