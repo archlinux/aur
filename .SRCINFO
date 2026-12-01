@@ -1,6 +1,6 @@
 pkgbase = spark-store
 	pkgdesc = A community powered app store.
-	pkgver = 5.3.4
+	pkgver = 5.3.5
 	pkgrel = 1
 	url = https://www.spark-app.store/
 	install = spark-store.install
@@ -27,9 +27,9 @@ pkgbase = spark-store
 	depends = gtk3
 	options = !strip
 	options = !debug
-	source_x86_64 = https://www.gitlink.org.cn/shenmo7192/spark-store/releases/download/5.3.4/spark-store_5.3.4_amd64.deb
-	sha256sums_x86_64 = fad5b38da9061ff564f226501040c1041a57aa2f9cef9d62ed7f15f244898ea7
-	source_aarch64 = https://www.gitlink.org.cn/shenmo7192/spark-store/releases/download/5.3.4/spark-store_5.3.4_arm64.deb
-	sha256sums_aarch64 = 1745063e93578f48bf9e0c1fb44d2165559b90ed8191fdbc0767877de2c0953f
+	source_x86_64 = https://www.gitlink.org.cn/shenmo7192/spark-store/releases/download/5.3.5/spark-store_5.3.5_amd64.deb
+	sha256sums_x86_64 = 826e1b9a802a640e39e3b04b35ed389cf7cf9edb21c926036ba7cd0558a8e338
+	source_aarch64 = https://www.gitlink.org.cn/shenmo7192/spark-store/releases/download/5.3.5/spark-store_5.3.5_arm64.deb
+	sha256sums_aarch64 = 6f0028cc267d22d41217a412ffd4e07adcf908ed5a5df803ba3bd1221fa154a3
 
 pkgname = spark-store
