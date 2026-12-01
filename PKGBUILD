@@ -1,9 +1,9 @@
 # Maintainer:  Vitalii Kuzhdin <vitaliikuzhdin@gmail.com>
 
-_sdk=10.0
+_sdk=11.0
 _Name="YoutubeDownloader"
 pkgname="${_Name,,}"
-pkgver=1.17.1
+pkgver=1.17.2
 pkgrel=1
 pkgdesc="Downloads videos and playlists from YouTube"
 arch=(
@@ -33,7 +33,7 @@ source=(
   "${url}/archive/refs/tags/${pkgver}/${_pkgsrc}.tar.gz"
   "${pkgname}.sh"
 )
-b2sums=('be61a492b222cae562cbeca4f6eb83ff780b897f675af44b7789c60aec8a5ddc5a14aa6df5d9b883b3e1baed458b6697186c9f6add3f4b91f6177a737bded3b3'
+b2sums=('45dec7c0e1382430056973faebd2b819c5c60c3a00dd86dd35f01f5af11feb684e77b063ec79f537c3c57a79b78cc24bed334ea5518a1ce20c0cb4f326a97373'
         '1790bd5de94e0c11027d516385f2a824a43aa6285f04a8256b320dc0d33437efd6f87ec3217e921f4c02257924978c7097e525a5fa936c2a2040f3a6eff5784a')
 
 if   [ "${CARCH}" = 'aarch64' ]; then _msarch=arm64;
