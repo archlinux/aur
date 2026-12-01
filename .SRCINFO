@@ -1,7 +1,7 @@
 pkgbase = nythera-files-git
 	pkgdesc = Nythera Files native Wayland file manager
-	pkgver = 0.1.0.r23.gd3f8a4a12531
-	pkgrel = 5
+	pkgver = 0.1.0.r83.gfade9c288b3a
+	pkgrel = 1
 	url = https://github.com/Nythera-Dev/Nythera-Files
 	arch = x86_64
 	license = MIT
