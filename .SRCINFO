@@ -1,16 +1,17 @@
 pkgbase = mut
-	pkgdesc = Terminal-based LaTeX editor with pdflatex build and Zathura preview
-	pkgver = 1.1.0
+	pkgdesc = Terminal LaTeX studio with an embedded engine and Shelf file packs
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://github.com/faris0x/muT
 	arch = x86_64
-	license = MIT
+	license = AGPL-3.0-only
 	makedepends = cargo
-	makedepends = gcc
-	depends = texlive-core
-	depends = zathura
-	depends = zathura-pdf-poppler
-	source = muT-1.1.0.tar.gz::https://github.com/faris0x/muT/archive/v1.1.0.tar.gz
-	sha256sums = 2f294cd39f9dc00eb06c9532f8cc41f9f488a051128ee5f1d1e1e91b88a7de11
+	makedepends = rust
+	makedepends = git
+	depends = gcc-libs
+	optdepends = git: project checks and version control
+	optdepends = kitty: page preview graphics
+	source = mut-2.0.0.tar.gz::https://github.com/faris0x/muT/archive/v2.0.0.tar.gz
+	sha256sums = 448f55027a8d0ca48051cc499ba65f08e0a276e3c06b515b828179798d2c5e2b
 
 pkgname = mut

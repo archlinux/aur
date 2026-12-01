@@ -1,26 +1,23 @@
 # Maintainer: faris0x <farisalfarhan@icloud.com>
-# Contributor: faris0x <farisalfarhan@icloud.com>
+#
+# Source build for the AUR. The GitHub release packages are produced from a
+# prebuilt static binary by packaging/yap/PKGBUILD and YAP.
 
 pkgname=mut
-pkgver=1.1.0
+pkgver=2.0.0
 pkgrel=1
-pkgdesc="Terminal-based LaTeX editor with pdflatex build and Zathura preview"
+pkgdesc="Terminal LaTeX studio with an embedded engine and Shelf file packs"
 arch=('x86_64')
 url="https://github.com/faris0x/muT"
-license=('MIT')
-depends=(
-  'texlive-core'
-  'zathura'
-  'zathura-pdf-poppler'
+license=('AGPL-3.0-only')
+depends=('gcc-libs')
+makedepends=('cargo' 'rust' 'git')
+optdepends=(
+  'git: project checks and version control'
+  'kitty: page preview graphics'
 )
-makedepends=('cargo' 'gcc')
-source=("muT-$pkgver.tar.gz::https://github.com/faris0x/muT/archive/v$pkgver.tar.gz")
-sha256sums=('2f294cd39f9dc00eb06c9532f8cc41f9f488a051128ee5f1d1e1e91b88a7de11')
-validpgpkeys=()
-
-prepare() {
-  cd "$srcdir/muT-$pkgver"
-}
+source=("$pkgname-$pkgver.tar.gz::https://github.com/faris0x/muT/archive/v$pkgver.tar.gz")
+sha256sums=('448f55027a8d0ca48051cc499ba65f08e0a276e3c06b515b828179798d2c5e2b')
 
 build() {
   cd "$srcdir/muT-$pkgver"
@@ -29,19 +26,11 @@ build() {
 
 package() {
   cd "$srcdir/muT-$pkgver"
-
-  # Binary
-  install -Dm755 target/release/muT "$pkgdir/usr/bin/muT"
-
-  # Desktop entry
-  install -Dm644 resources/muT.desktop "$pkgdir/usr/share/applications/muT.desktop"
-
-  # Icon
-  install -Dm644 resources/muT.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/muT.svg"
-
-  # Man page
-  install -Dm644 resources/muT.1 "$pkgdir/usr/share/man/man1/muT.1"
-
-  # Shell completions (optional, bash)
-  install -Dm644 resources/completions/muT.bash "$pkgdir/usr/share/bash-completion/completions/muT" 2>/dev/null || true
+  install -Dm755 target/release/mut "$pkgdir/usr/bin/mut"
+  install -Dm644 resources/mut.desktop "$pkgdir/usr/share/applications/mut.desktop"
+  install -Dm644 resources/mut.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/mut.svg"
+  install -Dm644 resources/mut.1 "$pkgdir/usr/share/man/man1/mut.1"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/mut/LICENSE"
+  install -Dm644 NOTICE "$pkgdir/usr/share/licenses/mut/NOTICE"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/mut/README.md"
 }
