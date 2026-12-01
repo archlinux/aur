@@ -173,8 +173,10 @@ install_wasm_module() {
         echo "warning: no skywire.wasm.json at ${_base}; module left as is"
         return 0
     fi
-    ( cd "$_BIN_TMPDIR" && grep -E '[[:space:]]\*?skywire\.wasm\.json$' SHA256SUMS | sha256sum -c - ) >/dev/null 2>&1 \
-        || fail "skywire.wasm.json does not match SHA256SUMS — refusing the module"
+    if ! ( cd "$_BIN_TMPDIR" && grep -E '[[:space:]]\*?skywire\.wasm\.json$' SHA256SUMS | sha256sum -c - ) >/dev/null 2>&1; then
+        echo "warning: skywire.wasm.json does not match SHA256SUMS (release mid-publish?); module left as is"
+        return 0
+    fi
     _want=$(grep -oE '"sha256":"[0-9a-f]{64}"' "${_BIN_TMPDIR}/skywire.wasm.json" | grep -oE '[0-9a-f]{64}' || true)
     if [ -z "$_want" ]; then
         echo "warning: unreadable skywire.wasm.json at ${_base}; module left as is"
@@ -187,8 +189,10 @@ install_wasm_module() {
     curl -fsSL --retry 3 --retry-delay 2 --connect-timeout 20 --max-time 600 \
         -o "${_BIN_TMPDIR}/skywire.wasm.gz" "${_base}/skywire.wasm.gz" \
         || fail "download of skywire.wasm.gz from ${_base} failed"
-    [ "$(sha256sum "${_BIN_TMPDIR}/skywire.wasm.gz" | cut -d' ' -f1)" = "$_want" ] \
-        || fail "checksum mismatch for skywire.wasm.gz — refusing to install it"
+    if [ "$(sha256sum "${_BIN_TMPDIR}/skywire.wasm.gz" | cut -d' ' -f1)" != "$_want" ]; then
+        echo "warning: checksum mismatch for skywire.wasm.gz (release mid-publish?); module left as is"
+        return 0
+    fi
     install -Dm644 "${_BIN_TMPDIR}/skywire.wasm.gz" "${_dir}/skywire.wasm.gz"
     install -Dm644 "${_BIN_TMPDIR}/skywire.wasm.json" "${_dir}/skywire.wasm.json"
     echo "Installed the js/wasm module ${_want:0:12}"
