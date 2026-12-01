@@ -1,0 +1,26 @@
+pkgbase = soroi-headroom-bin
+	pkgdesc = See what fills your disks: a sunburst of folders and files, like Filelight (prebuilt binary)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/soroistack/soroi-desktop
+	arch = x86_64
+	license = MIT
+	depends = gcc-libs
+	depends = glibc
+	depends = libglvnd
+	depends = libxkbcommon
+	depends = wayland
+	depends = libx11
+	depends = libxcursor
+	depends = libxi
+	depends = libxrandr
+	optdepends = glib2: move files to the trash
+	optdepends = xdg-utils: open folders in the file manager
+	provides = soroi-headroom
+	conflicts = soroi-headroom
+	conflicts = headroom
+	options = !debug
+	source_x86_64 = headroom-0.1.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/headroom-v0.1.0/headroom-v0.1.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 421aeb3e94ca52b74b2f7ec4913db86708bb4581d0e59db23779a22f76c5c7c2
+
+pkgname = soroi-headroom-bin
