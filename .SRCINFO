@@ -1,6 +1,6 @@
 pkgbase = openwork
 	pkgdesc = An Open source alternative to Claude Cowork
-	pkgver = 0.18.74
+	pkgver = 0.18.75
 	pkgrel = 1
 	url = https://github.com/different-ai/openwork
 	arch = x86_64
@@ -19,9 +19,9 @@ pkgbase = openwork
 	depends = dbus
 	depends = hicolor-icon-theme
 	options = !strip
-	source_x86_64 = openwork-0.18.74-x64.tar.gz::https://github.com/different-ai/openwork/releases/download/v0.18.74/openwork-linux-x64-0.18.74.tar.gz
-	sha256sums_x86_64 = affb761ac15b0ae9c49899a4ce70394960bb653e3a6a000f2e9292c5c9484629
-	source_aarch64 = openwork-0.18.74-arm64.tar.gz::https://github.com/different-ai/openwork/releases/download/v0.18.74/openwork-linux-arm64-0.18.74.tar.gz
-	sha256sums_aarch64 = 273f7fa7d64c07780383016de1adfc99619fa54d24a632c4ad7ee9d0e048fda7
+	source_x86_64 = openwork-0.18.75-x64.tar.gz::https://github.com/different-ai/openwork/releases/download/v0.18.75/openwork-linux-x64-0.18.75.tar.gz
+	sha256sums_x86_64 = 58b5629db19d3d48c74ba499e11ee928f35191ce012fd2eec21c67e19e6c80e4
+	source_aarch64 = openwork-0.18.75-arm64.tar.gz::https://github.com/different-ai/openwork/releases/download/v0.18.75/openwork-linux-arm64-0.18.75.tar.gz
+	sha256sums_aarch64 = f991f5da637956f449a9c1d2ed66ef91df1b24bd7b9298f234c99e60422eddc8
 
 pkgname = openwork
