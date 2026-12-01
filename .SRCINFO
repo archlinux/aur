@@ -1,6 +1,6 @@
 pkgbase = wlib-bin
 	pkgdesc = Modern Linux game manager for F95Zone
-	pkgver = 1.0.0
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/kirin-3/wLib
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = wlib-bin
 	provides = wlib
 	conflicts = wlib
 	options = !strip
-	source = wlib-bin-1.0.0.tar.gz::https://github.com/kirin-3/wLib/releases/download/v1.0.0/wLib-v1.0.0-linux-x86_64.tar.gz
-	sha256sums = 33361aa4295947feaddc12c2d69f19d291350adbda3861aa574cf0ed7c361e69
+	source = wlib-bin-1.1.0.tar.gz::https://github.com/kirin-3/wLib/releases/download/v1.1.0/wLib-v1.1.0-linux-x86_64.tar.gz
+	sha256sums = 746f5137d5b2bae1eb84505b4e6f7dcbe7d674c8f4ff99c386eba2d2f73abd89
 
 pkgname = wlib-bin
