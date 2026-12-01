@@ -1,6 +1,6 @@
 # Maintainer: Luke Hsiao <luke@hsiao.dev>
 pkgname=pyproject-udeps-bin
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc='Find unused dependencies in pyproject.toml (prebuilt binary)'
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -20,9 +20,9 @@ source_x86_64=("pyproject-udeps-$pkgver-x86_64-unknown-linux-gnu.tar.gz::$_relur
 source_aarch64=("pyproject-udeps-$pkgver-aarch64-unknown-linux-gnu.tar.gz::$_relurl/pyproject-udeps-aarch64-unknown-linux-gnu.tar.gz")
 source_armv7h=("pyproject-udeps-$pkgver-armv7-unknown-linux-gnueabihf.tar.gz::$_relurl/pyproject-udeps-armv7-unknown-linux-gnueabihf.tar.gz")
 
-sha256sums_x86_64=('185ec78b6b905f7edef0c6c3fa743968b40b1a9f982c1d88a941507ddcd9121c')
-sha256sums_aarch64=('1fff201fe7e60069b75183f8348913376e806e5ed47c362e1793ecb5fc78f0c6')
-sha256sums_armv7h=('cd97284d026f1fbdd93902fc5506f3cd8d0d08c8adb0f6ceae92742aa2961745')
+sha256sums_x86_64=('bf7c6245d3f7167b8f45055c119853197c86c6b09d7a95443c6f1e56c565a9a0')
+sha256sums_aarch64=('9ad072d5f3c58f90faa7bff689086398353cc8640a99cf642b71ac53ccc034db')
+sha256sums_armv7h=('c0cb8be9fae0dd9d584f6614fd86a4ef0c63f386bee1f0cb3f1a404d7ddd4063')
 
 package() {
     install -Dm755 "$srcdir/pyproject-udeps" "$pkgdir/usr/bin/pyproject-udeps"

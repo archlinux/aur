@@ -1,6 +1,6 @@
 pkgbase = pyproject-udeps-bin
 	pkgdesc = Find unused dependencies in pyproject.toml (prebuilt binary)
-	pkgver = 0.4.0
+	pkgver = 0.4.1
 	pkgrel = 1
 	url = https://github.com/lukehsiao/pyproject-udeps
 	arch = x86_64
@@ -9,14 +9,14 @@ pkgbase = pyproject-udeps-bin
 	license = BlueOak-1.0.0
 	depends = glibc
 	depends = libgcc
-	provides = pyproject-udeps=0.4.0
+	provides = pyproject-udeps=0.4.1
 	conflicts = pyproject-udeps
 	options = !debug
-	source_x86_64 = pyproject-udeps-0.4.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/lukehsiao/pyproject-udeps/releases/download/v0.4.0/pyproject-udeps-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 185ec78b6b905f7edef0c6c3fa743968b40b1a9f982c1d88a941507ddcd9121c
-	source_aarch64 = pyproject-udeps-0.4.0-aarch64-unknown-linux-gnu.tar.gz::https://github.com/lukehsiao/pyproject-udeps/releases/download/v0.4.0/pyproject-udeps-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 1fff201fe7e60069b75183f8348913376e806e5ed47c362e1793ecb5fc78f0c6
-	source_armv7h = pyproject-udeps-0.4.0-armv7-unknown-linux-gnueabihf.tar.gz::https://github.com/lukehsiao/pyproject-udeps/releases/download/v0.4.0/pyproject-udeps-armv7-unknown-linux-gnueabihf.tar.gz
-	sha256sums_armv7h = cd97284d026f1fbdd93902fc5506f3cd8d0d08c8adb0f6ceae92742aa2961745
+	source_x86_64 = pyproject-udeps-0.4.1-x86_64-unknown-linux-gnu.tar.gz::https://github.com/lukehsiao/pyproject-udeps/releases/download/v0.4.1/pyproject-udeps-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = bf7c6245d3f7167b8f45055c119853197c86c6b09d7a95443c6f1e56c565a9a0
+	source_aarch64 = pyproject-udeps-0.4.1-aarch64-unknown-linux-gnu.tar.gz::https://github.com/lukehsiao/pyproject-udeps/releases/download/v0.4.1/pyproject-udeps-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 9ad072d5f3c58f90faa7bff689086398353cc8640a99cf642b71ac53ccc034db
+	source_armv7h = pyproject-udeps-0.4.1-armv7-unknown-linux-gnueabihf.tar.gz::https://github.com/lukehsiao/pyproject-udeps/releases/download/v0.4.1/pyproject-udeps-armv7-unknown-linux-gnueabihf.tar.gz
+	sha256sums_armv7h = c0cb8be9fae0dd9d584f6614fd86a4ef0c63f386bee1f0cb3f1a404d7ddd4063
 
 pkgname = pyproject-udeps-bin
