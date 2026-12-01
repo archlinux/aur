@@ -2,7 +2,7 @@
 
 _pkgname="tlsx"
 pkgname="${_pkgname}-bin"
-pkgver=1.4.0
+pkgver=1.5.0
 pkgrel=1
 pkgdesc="Fast and configurable TLS grabber focused on TLS based data collection"
 arch=(
@@ -33,10 +33,10 @@ source_i686=(
 source_x86_64=(
   "${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_linux_amd64.zip"
 )
-sha256sums_aarch64=('b757125d94c7d0e1f1f109534f0ed88d2a4b1c3856e1fa35efc1ef9e36781b0e')
-sha256sums_armv7h=('2e23f2e39210c0e211e87a2c26d5e3a1c167179e2f383a05dafd6695d28101f2')
-sha256sums_i686=('de75d945389076905ded8ff3d95d313354ef47d40db8961d4152916426bd2290')
-sha256sums_x86_64=('05628cec246e292e2f9afc6e7bc5de95aaa0fbe78fd556d5ad220b9f4702d364')
+sha256sums_aarch64=('04238d8df8f4e3ec4bd11608d2bcb9528287c0e8723bd57f5687818b9d71b9af')
+sha256sums_armv7h=('e471f02aef2aa51057cb0b06e23b9c7bba538790da9d54b3018f3eadd167c811')
+sha256sums_i686=('1059c3a48ae7b86452db97d96c158f63ba9e1fcc1af6d18be0aa8978b93f36a7')
+sha256sums_x86_64=('9458e2066d311f9d96973a6a103922fe2529ee98f1061eff464917f6f22809d4')
 
 package() {
   cd "${srcdir}"
