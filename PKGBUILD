@@ -87,6 +87,7 @@ source=(
   'ffmpeg-91-cargo-lock.patch'
   'ffmpeg-91-cc-lock.patch'
   'lazy-ais-planner.patch'
+  "dynamo-2p_10-${_commit}.mp4::https://media.githubusercontent.com/media/ai-dynamo/dynamo/${_commit}/lib/llm/tests/data/media/2p_10.mp4"
 )
 sha256sums=(
   'SKIP'
@@ -95,6 +96,7 @@ sha256sums=(
   '3c8d1594fae602cc8a9a8bd28b7352b0d9e4f474a361886a9984a6a92be2d73c'
   '15043b5a1149cface68400b48c5671a855b9e73f91979cc78f03c35140aa064a'
   'f0fe4c02695582ca7b3a4e361741df58b77f34a844dd9ee21dea53d98ffd42d0'
+  'ccf744a1e29f99d50d4988637f90a7d1110f3387ea059589c994a8f8ebdc25d4'
 )
 
 pkgver() { echo "$pkgver"; }
@@ -403,40 +405,8 @@ PYFORKREPORT
   PYTHONPATH="$test_root$site_packages:${srcdir}/dynamo/components/src" \
     python -m pytest -s -o addopts='' --basetemp="$pytest_tmp/deprecated-nats" \
       tests/test_deprecated_enable_nats.py || test_failure=1
-  # Run the same mock worker's decoder without the HTTP error envelope.
-  PYTHONPATH="$test_root$site_packages:${srcdir}/dynamo/components/src" python - <<'PYMEDIA' || test_failure=1
-import asyncio
-import runpy
-
-fixture = runpy.run_path("tests/test_http_server.py")
-decode = fixture["_decode_request_videos"]
-model = "test_model"
-def parts(url):
-    return fixture["_video_request"](model, url, False)["messages"][0]["content"]
-
-asyncio.run(decode(parts(fixture["_valid_clip_data_url"]())))
-print("Direct VP9 fixture decoding: PASS", flush=True)
-PYMEDIA
-  # Keep the video assertions and surface the Python cause of opaque HTTP errors.
-  python - tests/test_http_server.py <<'PYVIDEO'
-from pathlib import Path
-import sys
-
-path = Path(sys.argv[1])
-text = path.read_text()
-call = "            await _decode_request_videos(user_message)\n"
-instrumented = (
-    "            try:\n"
-    "    " + call +
-    "            except Exception:\n"
-    "                import traceback\n"
-    "                traceback.print_exc()\n"
-    "                raise\n"
-)
-if instrumented not in text:
-    assert text.count(call) == 1
-    path.write_text(text.replace(call, instrumented, 1))
-PYVIDEO
+  # Git stores an LFS pointer. Use the verified upstream clip for HTTP tests.
+  install -m644 "$srcdir/dynamo-2p_10-${_commit}.mp4" "lib/llm/tests/data/media/2p_10.mp4"
   mkdir -p "$pytest_tmp"
   GRPC_PYTHON_DISABLE_ABSL_INIT_LOG=1 ENABLE_ISOLATED_ETCD_AND_NATS=0 \
   PYTHONPATH="$test_root$site_packages:${srcdir}/dynamo/components/src" \
