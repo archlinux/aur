@@ -22,7 +22,7 @@ source=(
   'server.env'
   'tsserver.yaml'
 )
-sha256sums=('d5cbaae45e31e664991458a0f10069158964edee143328d4353f2cabcdce921a'
+sha256sums=('89390f38bd287a3a5cdcc5b24f94ccadfeecc0cf5fddea912fbef23ae9f20718'
             '94f3e493e86dff93617eb3a7f5c1022511a0bcfa4709056dd23459846a63e0da'
             'a2e17ab22d4012e4fe6fd511c3dad01fd8d6453976dee11740f996e5abc28019'
             'fa71718a9a1d66da15870f7b9766d759aace4d72aa3b014403ab9a38b52e0a5e'
