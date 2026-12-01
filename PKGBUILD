@@ -1,7 +1,7 @@
 pkgname=networkmanager-airvpn-core
 _pkgname=networkmanager-airvpn
 pkgver=0.2.2
-pkgrel=1
+pkgrel=2
 pkgdesc="NetworkManager VPN plugin for AirVPN (OpenVPN, nmcli only, no GNOME editor)"
 arch=('x86_64')
 url="https://github.com/LiteApplication/networkmanager-airvpn"
@@ -12,7 +12,9 @@ depends=(
   'curl'
   'glib2'
   'json-glib'
+  'libnm'
 )
+optdepends=('nftables: kill switch support')
 makedepends=('meson' 'ninja')
 provides=('networkmanager-airvpn')
 conflicts=('networkmanager-airvpn')
