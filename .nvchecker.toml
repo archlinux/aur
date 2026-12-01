@@ -1,0 +1,5 @@
+[artcraft-wordcraft-bin]
+source = "github"
+github = "storytold/wordcraft"
+prefix = "v"
+use_latest_release = true
