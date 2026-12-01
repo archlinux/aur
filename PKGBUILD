@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=miRspongeR
-_pkgver=2.16.2
+_pkgver=2.18.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -30,8 +30,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('0e31d8759a7f07adf70d946bd95fb7d2')
-b2sums=('4f4ae9a41c248f264be78c510904e975494f116fa4083d780731dcbea654cb023a8ed7930f97cd50cab9043e102709face331bc3b23f75cd56e1fcc5d2c3b7ba')
+md5sums=('8de8e94d3a4387c09374a68c13946116')
+b2sums=('a6a35656e970425f3a577a0becf99bd55fb60ec3bc37fe634870531b2b71422444d45453494dccb613a467f2ffeb963c3d73e3584c63717a3e97fbcb8bbabdcd')
 
 build() {
   mkdir build
