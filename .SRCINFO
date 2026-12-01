@@ -1,6 +1,6 @@
 pkgbase = r-tfutils
 	pkgdesc = TFutils
-	pkgver = 1.32.0
+	pkgver = 1.34.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/TFutils
 	arch = any
@@ -44,7 +44,7 @@ pkgbase = r-tfutils
 	optdepends = r-seqinfo
 	optdepends = r-testthat
 	optdepends = r-upsetr
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/TFutils_1.32.0.tar.gz
-	sha256sums = dbe37f8462151cd0fd9adea473d98ef22d0142865739a08b46faa89b697d45a5
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/TFutils_1.34.0.tar.gz
+	sha256sums = f4525af9c0c3d3af36c7ba582b899e2089e14d0344eb3b8015df43e9af8448d3
 
 pkgname = r-tfutils
