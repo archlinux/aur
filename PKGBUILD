@@ -2,7 +2,7 @@
 # Maintainer: Michael Lass <bevan@bi-co.net>
 
 pkgname=sslyze
-pkgver=6.3.1
+pkgver=7.0.0
 pkgrel=1
 pkgdesc="Fast and full-featured SSL scanner."
 arch=('i686' 'x86_64')
@@ -12,7 +12,7 @@ depends=('python')
 makedepends=('python-pip')
 source=("https://github.com/nabla-c0d3/sslyze/archive/${pkgver}.tar.gz"
         "sslyze")
-sha256sums=('d7a4c09357a7cb5ecde0a9670ecc817428dacd30163331c1142faaaa4ed1f2e6'
+sha256sums=('1d9d10b2152e8890cde8c613d4a170717db516708bff8cfc440480a294f72a40'
             '042db33726a889a64910121f2098e10e6a5ebf4a102a54d09d9a27ed363a8e5d')
 
 package() {
@@ -25,6 +25,7 @@ package() {
 		--isolated \
 		--no-cache-dir \
 		--no-warn-conflicts \
+		--root-user-action ignore \
 		.
 
 	# Create an indirect launcher in /usr/bin
