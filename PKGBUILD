@@ -1,7 +1,7 @@
 # Maintainer: WeeXnes <weexnes@weexnes.dev>
 
 pkgname=clyocloud-git
-_commit=ea681fac2dbe6d1ec4e6a9690a6cfd0ff33bcf32
+_commit=ad43fbfde135e2e46d67907cb2a2fafb4856d02f
 pkgver=2.21.3.r${_commit:0:7}
 pkgrel=1
 pkgdesc="A sleek personal cloud storage and media streaming server built with Nuxt (git version)"
