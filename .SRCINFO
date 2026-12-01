@@ -1,27 +1,27 @@
 pkgbase = bilibili-bin
 	pkgdesc = Bilibili official desktop client.哔哩哔哩官方客户端linux移植版。
-	pkgver = 1.20.0_3
-	pkgrel = 2
+	pkgver = 1.21.0_1
+	pkgrel = 1
 	epoch = 5
 	url = https://github.com/msojocs/bilibili-linux
 	arch = aarch64
 	arch = x86_64
 	license = MIT
 	depends = ffmpeg
-	depends = electron43
+	depends = electron45
 	depends = libappindicator
 	depends = libinput
-	provides = bilibili=1.20.0_3
+	provides = bilibili=1.21.0_1
 	conflicts = bilibili
-	source = LICENSE-1.20.0_3::https://raw.githubusercontent.com/msojocs/bilibili-linux/v1.20.0-3/license
+	source = LICENSE-1.21.0_1::https://raw.githubusercontent.com/msojocs/bilibili-linux/v1.21.0-1/license
 	source = bilibili.js
 	source = bilibili.sh
 	sha256sums = 21668b8229199de1a523b82805c80d6e110a67fef5766aa7cc3c7df4416d1468
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = d1e4e7e73d690e97039739dd1bf8f1eb046c2fd7e44305b15008ad842a503904
-	source_aarch64 = bilibili-1.20.0_3-aarch64.AppImage::https://github.com/msojocs/bilibili-linux/releases/download/v1.20.0-3/bilibili-1.20.0-arm64.AppImage
-	sha256sums_aarch64 = fbb0f13ff44607bd80b146e9a33e5ff1080419e88d7ef8f70cea1a71dcb2f6a8
-	source_x86_64 = bilibili-1.20.0_3-x86_64.AppImage::https://github.com/msojocs/bilibili-linux/releases/download/v1.20.0-3/bilibili-1.20.0-x86_64.AppImage
-	sha256sums_x86_64 = 04da150f423df9bc7a0ee0dd792b9ac103db037f659c788d9bfe2844ff12e8cd
+	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	source_aarch64 = bilibili-1.21.0_1-aarch64.AppImage::https://github.com/msojocs/bilibili-linux/releases/download/v1.21.0-1/bilibili-1.21.0-arm64.AppImage
+	sha256sums_aarch64 = a45086c7ffc2ae35c5d65920caf59dd67e6307d0050fa4a497429728c4d21eb0
+	source_x86_64 = bilibili-1.21.0_1-x86_64.AppImage::https://github.com/msojocs/bilibili-linux/releases/download/v1.21.0-1/bilibili-1.21.0-x86_64.AppImage
+	sha256sums_x86_64 = cb3a16e9d9d65e7251c61f59bf8e5b59ee102b296729715524cd1272fb56877c
 
 pkgname = bilibili-bin
