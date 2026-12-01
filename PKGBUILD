@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=netmount-bin
 _pkgname=NetMount
-pkgver=1.2.7
+pkgver=1.2.8
 pkgrel=1
 pkgdesc="Unified management and mounting of cloud storage facilities.统一管理和挂载云存储设施"
 arch=(
@@ -24,8 +24,8 @@ options=(
 )
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${_ghurl}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_arm64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb")
-sha256sums_aarch64=('b537ddb0bd27107fa7e2f4e3f1fdc87cf81f1dec8b83beff3368ed6683bb2b78')
-sha256sums_x86_64=('17d6219232d03f948c84d76495e1a5bd5eaade017d67d3dce0ef33085917c6a2')
+sha256sums_aarch64=('e547761210c9a0bf6e854000f639ed3fb241cffe178340c33f30aca3ef6dc166')
+sha256sums_x86_64=('d1dfc4116cd67fa093c74288680d795d207a70ad7c5ed11b3b2314927514a8e3')
 _generate_icons() {
 	local _src="${srcdir}/usr/share/icons/hicolor/712x712/apps/${pkgname%-bin}.png" _s _max _last=0 _sizes=()
 	_max=$(magick identify -format '%[fx:min(w,h)]' "${_src}") || return 1

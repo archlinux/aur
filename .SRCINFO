@@ -1,6 +1,6 @@
 pkgbase = netmount-bin
 	pkgdesc = Unified management and mounting of cloud storage facilities.统一管理和挂载云存储设施
-	pkgver = 1.2.7
+	pkgver = 1.2.8
 	pkgrel = 1
 	url = http://netmount.cn/
 	arch = aarch64
@@ -10,12 +10,12 @@ pkgbase = netmount-bin
 	depends = webkit2gtk-4.1
 	depends = rclone
 	depends = openlist
-	provides = netmount=1.2.7
+	provides = netmount=1.2.8
 	conflicts = netmount
 	options = !strip
-	source_aarch64 = netmount-1.2.7-aarch64.deb::https://github.com/VirtualHotBar/NetMount/releases/download/v1.2.7/NetMount_1.2.7_arm64.deb
-	sha256sums_aarch64 = b537ddb0bd27107fa7e2f4e3f1fdc87cf81f1dec8b83beff3368ed6683bb2b78
-	source_x86_64 = netmount-1.2.7-x86_64.deb::https://github.com/VirtualHotBar/NetMount/releases/download/v1.2.7/NetMount_1.2.7_amd64.deb
-	sha256sums_x86_64 = 17d6219232d03f948c84d76495e1a5bd5eaade017d67d3dce0ef33085917c6a2
+	source_aarch64 = netmount-1.2.8-aarch64.deb::https://github.com/VirtualHotBar/NetMount/releases/download/v1.2.8/NetMount_1.2.8_arm64.deb
+	sha256sums_aarch64 = e547761210c9a0bf6e854000f639ed3fb241cffe178340c33f30aca3ef6dc166
+	source_x86_64 = netmount-1.2.8-x86_64.deb::https://github.com/VirtualHotBar/NetMount/releases/download/v1.2.8/NetMount_1.2.8_amd64.deb
+	sha256sums_x86_64 = d1dfc4116cd67fa093c74288680d795d207a70ad7c5ed11b3b2314927514a8e3
 
 pkgname = netmount-bin
