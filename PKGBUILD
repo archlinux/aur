@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=segmenter
-_pkgver=1.18.0
+_pkgver=1.20.0
 pkgname=r-${_pkgname,,}
-pkgver=1.18.0
+pkgver=1.20.0
 pkgrel=1
 pkgdesc='Perform Chromatin Segmentation Analysis in R by Calling ChromHMM'
 arch=('any')
@@ -28,7 +28,7 @@ optdepends=(
   r-txdb.hsapiens.ucsc.hg18.knowngene
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('3953cfffb609143c6ae201760c2c080b77dbc45f65e1701571134d0f392868bc')
+sha256sums=('7e3f06939254ff0173b184d7423e6fcf26ddad0a967eb17d370232ec579e51af')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
