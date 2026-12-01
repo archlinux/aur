@@ -65,7 +65,7 @@ pkgbase = python-unsloth-zoo
 	source = arch-torchvision-pair.patch
 	sha256sums = 391cc83d48482dee6f81728502905dddcfc0ad4c9b495ffb50a9aafafc8fbebf
 	sha256sums = 6628ebb16b46932dc408152c82d002650e188cdde36d40f87dbc384b5b7e83fd
-	sha256sums = 9cf5a611d5e2490dbd7e77726c8c4115202b675221392676682b8d25388eda69
+	sha256sums = 35fe50103cf0bda8c86bb705d14d7035abc8775a745fa9e252897138970e6de0
 	sha256sums = 6f76ab18ae09ee637f89058bedafcf3c031f31e289922e78e23d83af9c3b4fba
 
 pkgname = python-unsloth-zoo
