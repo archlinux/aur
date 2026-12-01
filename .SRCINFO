@@ -1,0 +1,19 @@
+pkgbase = tmprl-bin
+	pkgdesc = Temporal TUI that takes you from a history event to the code behind it
+	pkgver = 0.6.0
+	pkgrel = 1
+	url = https://github.com/arisros/tmprl
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	provides = tmprl
+	conflicts = tmprl
+	options = !debug
+	source_x86_64 = tmprl-bin-0.6.0-x86_64.tar.xz::https://github.com/arisros/tmprl/releases/download/v0.6.0/tmprl-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 73460a6224145182464c35328f710b30e302879724f5966c6cbd6871940ceace
+	source_aarch64 = tmprl-bin-0.6.0-aarch64.tar.xz::https://github.com/arisros/tmprl/releases/download/v0.6.0/tmprl-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = 488f66590fd0784def871a060d75ea891ba9718e43719be191c62378ee75a980
+
+pkgname = tmprl-bin
