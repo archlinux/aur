@@ -1,58 +1,47 @@
 # Maintainer: Peter Justin <peter.justin@outlook.com>
 pkgname=d2rloader
-pkgver=1.7.1
+pkgver=2.0.0
 pkgrel=1
-pkgdesc="Cross-platform Diablo 2 Resurrected Loader written in Python/Qt"
-arch=('any')
-url="https://github.com/sh4nks/d2rloader"
+pkgdesc='Launch and manage several Diablo II: Resurrected accounts'
+arch=('x86_64')
+url='https://github.com/sh4nks/d2rloader'
 license=('MIT')
 depends=(
-  'pyside6'
-  'python-psutil'
-  'python-pydantic'
-  'python-unidecode'
-  'python-loguru'
-  'python-pluggy'
-  'umu-launcher'
-  'wmctrl'
+  gcc-libs
+  glibc
+  hicolor-icon-theme
+  kcolorscheme
+  kconfig
+  kcoreaddons
+  ki18n
+  kiconthemes
+  kirigami
+  kirigami-addons
+  knotifications
+  libxcb
+  qqc2-desktop-style
+  qt6-base
+  qt6-declarative
 )
+makedepends=(extra-cmake-modules)
 optdepends=(
-  'gamemode: use gamemode to run D2R instances'
+  'umu-launcher: run the game through Proton'
+  'steam: launch Steam accounts'
+  'gamemode: run the game with GameMode'
+  'breeze: Breeze widget style'
 )
-provides=("d2rloader")
-conflicts=("d2rloader")
-
-makedepends=('python-hatch' 'python-installer')
-
-source=("${pkgname}-${pkgver}.tar.gz::https://github.com/sh4nks/d2rloader/archive/v${pkgver}.tar.gz")
-sha256sums=('154383378fec3f57dd80cf3864c6e84c3baac41fd3b9f9dabfb3ae97f1cc8d50')
-
-prepare() {
-  cd "$pkgname-$pkgver"
-  wheels=$(ls dist/*.whl 2> /dev/null | wc -l)
-  if [ "$wheels" != "0" ]; then
-    rm dist/*.whl;
-  fi
-}
+source=("$pkgname-$pkgver.tar.gz::https://github.com/sh4nks/d2rloader/archive/v$pkgver.tar.gz")
+sha256sums=('43be8d593a154adc7ce7f646fd169ff75070887acb0c63e6729f22bd04f528a4')
 
 build() {
-  cd "$pkgname-$pkgver"
-  hatch build
+  cmake -B build -S d2rloader-$pkgver \
+    -DCMAKE_BUILD_TYPE=None \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DBUILD_TESTING=OFF
+  cmake --build build
 }
 
 package() {
-  cd "$pkgname-$pkgver"
-  python -m installer --destdir="$pkgdir" dist/*.whl
-
-  # link app icons to system folder
-  for res in 256x256 128x128 64x64 48x48 32x32 16x16; do
-    install -dm755 "${pkgdir}"/usr/share/icons/hicolor/${res}/apps
-    install -Dm644 "./resources/icons/${res}/d2rloader.png" "${pkgdir}"/usr/share/icons/hicolor/${res}/apps/d2rloader.png
-  done
-
-  install -dm755 "$pkgdir/usr/share/applications"
-  install -Dm644 './resources/d2rloader.desktop' "$pkgdir/usr/share/applications/d2rloader.desktop"
-
-  install -dm755 "$pkgdir/usr/bin"
-  install -Dm755 "./resources/bin/d2rloader" "$pkgdir/usr/bin/d2rloader"
+  DESTDIR="$pkgdir" cmake --install build
+  install -Dm644 d2rloader-$pkgver/LICENSE.md -t "$pkgdir/usr/share/licenses/$pkgname"
 }
