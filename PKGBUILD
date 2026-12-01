@@ -2,16 +2,16 @@
 
 pkgname=codeany-bin
 pkgver=1.0.1
-pkgrel=1
+pkgrel=2
 pkgdesc="AI-powered terminal coding agent"
 arch=('x86_64' 'aarch64')
-url="https://github.com/codeany-ai/codeany"
+url="https://github.com/codeany-ai/codeany-cli"
 license=('MIT')
 provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
-source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/codeany-ai/codeany/v${pkgver}/LICENSE")
+source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/codeany-ai/codeany-cli/v${pkgver}/LICENSE")
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/codeany_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/codeany_linux_arm64.tar.gz")
 sha256sums=('c60d393a1a1fd5bf5aafff95894408f9b3f1ee0a674f7a93b06f629b98149ab6')
