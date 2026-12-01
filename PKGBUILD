@@ -1,5 +1,5 @@
 pkgname='linuxtoys-bin'
-pkgver='7.12.6'
+pkgver='7.12.8'
 pkgrel=1
 arch=('x86_64' 'aarch64')
 depends=(bash git jq curl wget zenity appstream archlinux-appstream-data python python-gobject python-requests gtk3 vte3 sudo util-linux adwaita-icon-theme xapp-symbolic-icons webp-pixbuf-loader shared-mime-info)
@@ -7,7 +7,7 @@ makedepends=(rust cargo maturin python pkgconf patchelf gtk3)
 conflicts=(linuxtoys)
 provides=("linuxtoys=$pkgver")
 source=("https://github.com/psygreg/linuxtoys/releases/download/${pkgver}/linuxtoys-${pkgver}.tar.xz")
-sha256sums=('ccb8b15a0a107d1973701d065b821d86bdd27a9bb8b997312a03a0eb3aae8a6f')
+sha256sums=('66c147b61cf8103f356fcde808027ba714e4b4c67a167b1541119bbb5e08a713')
 options=(!lto)
 
 build() {
