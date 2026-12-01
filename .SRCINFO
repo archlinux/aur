@@ -1,0 +1,24 @@
+pkgbase = vsrustium-bin
+	pkgdesc = Native Rust-based VS Code alternative
+	pkgver = 1.148.0
+	pkgrel = 1
+	url = https://github.com/rokartur/vsrustium
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = gcc-libs
+	depends = gtk3
+	depends = webkit2gtk-4.1
+	depends = openssl
+	depends = libx11
+	depends = libxcb
+	depends = libxkbcommon
+	depends = sqlite
+	provides = vsrustium
+	conflicts = vsrustium
+	conflicts = vsrustium-git
+	options = !strip
+	source = vsrustium.tar.gz::https://github.com/rokartur/vsrustium/releases/download/v1.148.0-insider/VSRustium-1.148.0-insider-linux-x64.tar.gz
+	sha256sums = c1787fb34bd8caedbef3b175df33bf610ec0781bd9a03075892222cb1eeaed60
+
+pkgname = vsrustium-bin
