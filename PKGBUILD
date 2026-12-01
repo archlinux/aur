@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=BSgenomeForge
-_pkgver=1.12.0
+_pkgver=1.14.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -36,8 +36,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('bba4fde3b54e3833f7ef3cacaa9bd899')
-b2sums=('2d26d61f1315c4484ec0f3b3eeddc81cf1de29b95013a59bdcfe63eda410354fcbffa8eefc197b3369fc6a0dade4d1e13fea1ca64f032bb406ec572d52d34d32')
+md5sums=('7270dd3db15561aae5c3006602f7a40c')
+b2sums=('b2f656fddd06bfeb401c1446f458c2de9c88ddbcdb5e285b8184b48031ddb4b9b0f8db82d30c22c6994393860f9b080881c7184655661b53560387305d16cd46')
 
 build() {
   mkdir build
