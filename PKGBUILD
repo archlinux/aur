@@ -30,6 +30,12 @@ install=asdf-vm.install
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/asdf-vm/asdf/archive/refs/tags/v${pkgver}.tar.gz")
 sha256sums=('29f5b702f532f345270e2f7bb8b01ea07dbc6892e34ec8c97a180002794684e3')
 
+prepare() {
+  cd "${_pkgname}-${pkgver}"
+  export GOPATH="${srcdir}"
+  go mod download -modcacherw
+}
+
 build() {
   cd "${_pkgname}-${pkgver}"
   export CGO_CPPFLAGS="${CPPFLAGS}"
@@ -38,6 +44,12 @@ build() {
   export CGO_LDFLAGS="${LDFLAGS}"
   export GOFLAGS="-buildmode=pie -trimpath -ldflags=-linkmode=external -mod=readonly -modcacherw"
   go build -ldflags="-s -X main.version=${pkgver}-arch" -o build/ ./cmd/asdf
+}
+
+check() {
+  cd "${_pkgname}-${pkgver}"
+
+  go mod verify
 }
 
 package() {
