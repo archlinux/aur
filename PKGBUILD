@@ -3,7 +3,7 @@
 # Contributor: Sebastian Wieland <wieland.s[at]online[dot]de>
 _pkgname=nextcloud
 pkgname=${_pkgname}-client-appimage-daily
-pkgver=20261130
+pkgver=20261201
 _appimgname=linux-${pkgver##*.}
 pkgrel=1
 epoch=1
@@ -19,7 +19,7 @@ makedepends=('p7zip' 'curl')
 noextract=("$_appimgname.AppImage")
 options=('!strip')
 source=(${_pkgname}-${pkgver}.AppImage::${url}/${_appimgname}.AppImage)
-sha256sums=('4c6575c1add8aa2ce0ee1017575d94c977b0bfd599086828e1e06b229ba75c51')
+sha256sums=('993d9411263d6d71e78dd4303e33dd381ec7ab72e55efd967775fa0763fc15b9')
 
 prepare() {
     cd "${srcdir}"
