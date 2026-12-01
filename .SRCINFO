@@ -1,6 +1,6 @@
 pkgbase = movie-planner
 	pkgdesc = CLI that logs watched movies and syncs them to a CalDAV calendar
-	pkgver = 1.37.8
+	pkgver = 1.37.9
 	pkgrel = 1
 	url = https://github.com/alrayyes/movie-planner
 	arch = any
@@ -19,7 +19,7 @@ pkgbase = movie-planner
 	depends = python-tomlkit
 	depends = python-typer
 	depends = python-yaml
-	source = movie-planner-1.37.8.tar.gz::https://github.com/alrayyes/movie-planner/archive/movie-planner-v1.37.8.tar.gz
-	sha256sums = 750178192490d670d39f7d8af0776d5221833910cf9c4da693f2dd43d9c25472
+	source = movie-planner-1.37.9.tar.gz::https://github.com/alrayyes/movie-planner/archive/movie-planner-v1.37.9.tar.gz
+	sha256sums = 0ee19f53f57d2cf298f4f559c8e6bbd318eff53cebfa7edbe7262618c4918cfa
 
 pkgname = movie-planner
