@@ -1,0 +1,27 @@
+pkgbase = rigby2d-bin
+	pkgdesc = 2D skeletal animation editor for games and films
+	pkgver = 0.6.2
+	pkgrel = 1
+	url = https://github.com/jaisurya-dev-art/rigby2d
+	arch = x86_64
+	license = MIT
+	license = Apache-2.0
+	depends = glib2
+	depends = gtk3
+	depends = gdk-pixbuf2
+	depends = cairo
+	depends = dbus
+	depends = webkit2gtk-4.1
+	depends = libsoup3
+	depends = libgcc
+	provides = rigby2d=0.6.2
+	conflicts = rigby2d
+	options = !debug
+	source = rigby2d-0.6.2.deb::https://github.com/jaisurya-dev-art/rigby2d/releases/download/v0.6.2/Rigby2D_0.6.2_amd64.deb
+	source = LICENSE-MIT-0.6.2::https://raw.githubusercontent.com/jaisurya-dev-art/rigby2d/v0.6.2/LICENSE-MIT
+	source = LICENSE-APACHE-0.6.2::https://raw.githubusercontent.com/jaisurya-dev-art/rigby2d/v0.6.2/LICENSE-APACHE
+	sha256sums = 4d13748156097c2032a514ca6927cdb7f878311d44d4b5576d687becc4043e26
+	sha256sums = 2c3f5813600926e1aa318a3b90f7efdbbcd6f45f9092647c86c1f367ab034bc6
+	sha256sums = b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1
+
+pkgname = rigby2d-bin
