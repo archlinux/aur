@@ -1,6 +1,6 @@
 pkgbase = cai
 	pkgdesc = CLI tool that generates concise git commit messages from diffs or commit history using large language models
-	pkgver = 0.18.0
+	pkgver = 0.18.1
 	pkgrel = 1
 	url = https://github.com/thorstenfoltz/cai
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = cai
 	depends = python-requests
 	depends = python-typer
 	depends = git
-	source = cai-0.18.0.tar.gz::https://github.com/thorstenfoltz/cai/archive/refs/tags/0.18.0.tar.gz
-	sha256sums = ca64580f7c753634b8aaa2561f1ae1a3207558afb93c72b458f120113653449a
+	source = cai-0.18.1.tar.gz::https://github.com/thorstenfoltz/cai/archive/refs/tags/0.18.1.tar.gz
+	sha256sums = 7407217e21db968d9eabbd9a494cd415eded492799207404ab9caf3c21563689
 
 pkgname = cai
