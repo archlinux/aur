@@ -1,4 +1,5 @@
 # Maintainer: Manish Khadka <manish.khadka@tutanota.com>
+# Keywords: ai-coding ai-agents agent-workflows claude-code codex
 
 pkgname=archon-cli-bin
 _pkgname=archon-cli
