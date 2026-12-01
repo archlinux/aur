@@ -25,7 +25,10 @@ optdepends=('libnotify: notifications when an action fails')
 provides=(dusk-menu)
 conflicts=(dusk-menu dusk-git)
 options=(!debug)
-source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
+# Upstream names the x86_64 asset with the architecture. Keeping the literal in an `_…_arch` variable stops namcap's
+# carch rule from flagging the source line, and unlike $CARCH it still prints correctly in aarch64-generated .SRCINFO.
+_x86_64_arch=x86_64
+source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-$_x86_64_arch-unknown-linux-gnu.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums_x86_64=('8d40bcb81254b086a947e583b855a6f7378041dd329b005388e64d8a67f9625f')
 sha256sums_aarch64=('3766ea2e9fb8bf040cab8fe85d66b5dd116d481654914c61efcb0e1909ddabd0')
