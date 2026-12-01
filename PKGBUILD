@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=TEKRABber
-_pkgver=1.16.0
+_pkgver=1.18.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -38,8 +38,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('dcc763baf14dbe4097c0c3d594796742')
-b2sums=('16546098c9f66eafea28fdc8cdda1e41f31dd65e261c90b9bc4030ba665ab6cb09b8781963bdab3c5616e06d79fb13a30b50fba616e0c2f12ba5c5d64b2ecb1e')
+md5sums=('9c5afdc5cce2181c57d569b4027e4852')
+b2sums=('5e569afd3ed291d07339e929b49d7319061c3acbf621e5e288ec74e78f14cea4b1bf92bc425c5421cb4483741f5d03e162a0539e04e34f0b8960dd6299215081')
 
 build() {
   mkdir build
