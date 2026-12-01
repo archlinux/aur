@@ -1,8 +1,8 @@
 pkgbase = cosmic-ext-applet-kdeconnect
 	pkgdesc = Native KDE Connect applet for the COSMIC desktop
-	pkgver = 0.10.0
+	pkgver = 0.11.2
 	pkgrel = 1
-	url = https://github.com/cosmic-utils/kdeconnect
+	url = https://github.com/cosmic-ext-orbit/kdeconnect
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0-only
@@ -17,7 +17,7 @@ pkgbase = cosmic-ext-applet-kdeconnect
 	provides = cosmic-ext-applet-kdeconnect
 	conflicts = cosmic-ext-applet-kdeconnect-git
 	options = !lto
-	source = cosmic-ext-applet-kdeconnect-0.10.0.tar.gz::https://github.com/cosmic-utils/kdeconnect/archive/refs/tags/0.10.0.tar.gz
-	sha256sums = 52477c895c8781742a8debb9ec12cee9a739c41fcd863b987fdbc41a194d04e9
+	source = cosmic-ext-applet-kdeconnect-0.11.2.tar.gz::https://github.com/cosmic-ext-orbit/kdeconnect/archive/refs/tags/0.11.2.tar.gz
+	sha256sums = 46af7d2b1e0f0a0d3a0057726625e498763ccd0560acadd37b05b69607581121
 
 pkgname = cosmic-ext-applet-kdeconnect

@@ -1,12 +1,12 @@
 # Maintainer: smiley <smiley@aur.archlinux.org>
 
 pkgname=cosmic-ext-applet-kdeconnect
-pkgver=0.10.0
+pkgver=0.11.2
 pkgrel=1
 pkgdesc='Native KDE Connect applet for the COSMIC desktop'
 arch=('x86_64' 'aarch64')
 options=('!lto')
-url='https://github.com/cosmic-utils/kdeconnect'
+url='https://github.com/cosmic-ext-orbit/kdeconnect'
 license=('GPL-3.0-only')
 depends=(
   'cosmic-applets'
@@ -15,8 +15,8 @@ depends=(
 makedepends=('cargo' 'just' 'cmake' 'go' 'clang' 'lld')
 provides=('cosmic-ext-applet-kdeconnect')
 conflicts=('cosmic-ext-applet-kdeconnect-git')
-source=("$pkgname-$pkgver.tar.gz::https://github.com/cosmic-utils/kdeconnect/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('52477c895c8781742a8debb9ec12cee9a739c41fcd863b987fdbc41a194d04e9')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/cosmic-ext-orbit/kdeconnect/archive/refs/tags/$pkgver.tar.gz")
+sha256sums=('46af7d2b1e0f0a0d3a0057726625e498763ccd0560acadd37b05b69607581121')
 
 prepare() {
   cd "kdeconnect-$pkgver"
