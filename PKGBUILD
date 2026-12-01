@@ -1,4 +1,5 @@
 # Maintainer: Manish Khadka <manish.khadka@tutanota.com>
+# Keywords: obsidian anysocket sync self-hosted notes
 
 pkgname=obsidian-anysocket-sync-server
 pkgver=1.6.1
