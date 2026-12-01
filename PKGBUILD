@@ -32,6 +32,7 @@ optdepends=(
 makedepends=(
   'cargo'
   'clang'
+  'cmake'
   'cuda'
   'git'
   'patchelf'
@@ -141,6 +142,8 @@ PY
 build() {
   cd dynamo/lib/bindings/python
   export CARGO_HOME="${srcdir}/cargo" CARGO_NET_OFFLINE=true
+  # The CMake builder keeps AWS-LC jitterentropy compiled at -O0.
+  export AWS_LC_SYS_CMAKE_BUILDER=1
   # dynamo's code uses tokio's UNSTABLE RuntimeMetrics API (worker_steal_count,
   # worker_mean_poll_time, ...), which require --cfg tokio_unstable. dynamo ships a
   # .cargo/config.toml setting this, but maturin's build doesn't honour those config
@@ -176,6 +179,8 @@ if lazy + call not in text:
     path.write_text(text.replace(eager, "", 1).replace(call, lazy + call, 1))
 PYLAZY
   export CARGO_HOME="${srcdir}/cargo" CARGO_NET_OFFLINE=true
+  # The CMake builder keeps AWS-LC jitterentropy compiled at -O0.
+  export AWS_LC_SYS_CMAKE_BUILDER=1
   unset CARGO_ENCODED_RUSTFLAGS
   export RUSTFLAGS="--cfg tokio_unstable${RUSTFLAGS:+ $RUSTFLAGS}"
   export NIXL_PREFIX=/usr

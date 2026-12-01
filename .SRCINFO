@@ -40,6 +40,7 @@ pkgbase = python-ai-dynamo-runtime
 	checkdepends = python-yaml>=6.0.3
 	makedepends = cargo
 	makedepends = clang
+	makedepends = cmake
 	makedepends = cuda
 	makedepends = git
 	makedepends = patchelf
