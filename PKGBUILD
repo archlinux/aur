@@ -2,7 +2,7 @@
 
 pkgname=zswap-cli-git
 _pkgname="${pkgname%-git}"
-pkgver=1.1.2.r8.gb753e1d
+pkgver=2.1.0.r0.gb4a306e
 pkgrel=1
 pkgdesc="Command-line tool to control ZSwap Linux kernel module"
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=("$_pkgname")
 depends=('boost-libs' 'fmt' 'sdbus-cpp' 'systemd')
 makedepends=('boost' 'cmake' 'gcc' 'git' 'ninja' 'pandoc')
 optdepends=('semver: Semantic versioning for C++')
-backup=('etc/zswap-cli/zswap-cli.conf')
+backup=('etc/zswap-cli/system.conf')
 source=("${_pkgname}::git+$url")
 sha512sums=('SKIP')
 
@@ -34,6 +34,7 @@ build() {
     -DBUILD_MANPAGE:BOOL=ON \
     -DCMAKE_INSTALL_PREFIX:PATH='/usr' \
     -DCMAKE_BUILD_TYPE:STRING='RelWithDebInfo' \
+    -DINCLUDE_COMMIT_HASH:BOOL=ON \
     -Wno-dev
 
   cmake --build "${_pkgname}/build"
