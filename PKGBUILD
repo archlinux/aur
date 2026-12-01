@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=blacksheepr
-_pkgver=1.22.0
+_pkgver=1.28.0
 pkgname=r-${_pkgname,,}
-pkgver=1.22.0
+pkgver=1.28.0
 pkgrel=1
 pkgdesc='Outlier Analysis for pairwise differential comparison'
 arch=('any')
@@ -26,7 +26,7 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('edee86666a627795ddbedc1e2c44a5ecafa1446966504884562bf4a54fffdc17')
+sha256sums=('86ffb4eca3d710ac53b5574d5cd8bdb8666b87e99af71b2fb0f9696e947c5930')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
