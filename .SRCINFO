@@ -1,0 +1,22 @@
+pkgbase = absmach-synth-bin
+	pkgdesc = Open-source circuit compiler for engineers and AI agents
+	pkgver = 0.1.6
+	pkgrel = 1
+	url = https://github.com/absmach/synth
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	depends = gcc-libs
+	depends = glibc
+	conflicts = synth
+	conflicts = synth-bin
+	conflicts = synth-git
+	options = !debug
+	source = synth-0.1.6-LICENSE::https://raw.githubusercontent.com/absmach/synth/v0.1.6/LICENSE
+	sha256sums = 0ebe78cbd230f066a0004ec5016574c562345d63b0a0fedd0a5000cf9236a582
+	source_x86_64 = synth-0.1.6-linux-amd64::https://github.com/absmach/synth/releases/download/v0.1.6/synth-linux-amd64
+	sha256sums_x86_64 = dfb6487cd2d09e14765c883b0e8d6e7dfbbaf90e31f16c87ba23ede99718289a
+	source_aarch64 = synth-0.1.6-linux-arm64::https://github.com/absmach/synth/releases/download/v0.1.6/synth-linux-arm64
+	sha256sums_aarch64 = a46333dd5e954d15ea5302b7f44b620b0f0e4b31cf5a043636f22d2ca481e242
+
+pkgname = absmach-synth-bin

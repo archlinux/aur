@@ -1,0 +1,5 @@
+[absmach-synth-bin]
+source = "github"
+github = "absmach/synth"
+prefix = "v"
+use_latest_release = true
