@@ -1,0 +1,11 @@
+post_upgrade() {
+    if [ "$(vercmp "$2" 20-2)" -lt 0 ]; then
+        printf '%s\n' \
+            'Grayjay: Your old profile is still in ~/.local/share/grayjay.' \
+            'If your settings or subscriptions are missing, quit Grayjay and copy them' \
+            'to its new data folder (usually ~/.local/share/Grayjay, uppercase G).' \
+            'The "Base Directory" line in the startup log shows the exact path.' \
+            'Copy settings.json and your data folders, not the app or its Portable file.' \
+            'Keep the old folder as a backup. Do not overwrite an existing profile.'
+    fi
+}
