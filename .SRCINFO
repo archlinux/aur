@@ -1,6 +1,6 @@
 pkgbase = openchamber-arch-bin
 	pkgdesc = OpenChamber desktop application (official prebuilt Linux binary)
-	pkgver = 2.8.1
+	pkgver = 2.8.2
 	pkgrel = 1
 	url = https://openchamber.dev/
 	arch = x86_64
@@ -41,13 +41,13 @@ pkgbase = openchamber-arch-bin
 	conflicts = openchamber-desktop-appimage
 	options = !strip
 	options = !debug
-	source_x86_64 = OpenChamber-2.8.1-linux-amd64.deb::https://github.com/openchamber/openchamber/releases/download/v2.8.1/OpenChamber-2.8.1-linux-amd64.deb
-	source_x86_64 = LICENSE::https://raw.githubusercontent.com/openchamber/openchamber/v2.8.1/LICENSE
-	sha256sums_x86_64 = 28a57607ff9b5a67d652be4a2981d04d51a5c3a1c045eb9667f21d8d0cb58338
+	source_x86_64 = OpenChamber-2.8.2-linux-amd64.deb::https://github.com/openchamber/openchamber/releases/download/v2.8.2/OpenChamber-2.8.2-linux-amd64.deb
+	source_x86_64 = LICENSE::https://raw.githubusercontent.com/openchamber/openchamber/v2.8.2/LICENSE
+	sha256sums_x86_64 = e05b5b2c847bef0b543022be1314036c2e9ce221042e61b0a0985506f9cf86e2
 	sha256sums_x86_64 = 1f6e869a3feff6b4eb07907afc89176562b1f4324389f163d9fd94f09864b44e
-	source_aarch64 = OpenChamber-2.8.1-linux-arm64.deb::https://github.com/openchamber/openchamber/releases/download/v2.8.1/OpenChamber-2.8.1-linux-arm64.deb
-	source_aarch64 = LICENSE::https://raw.githubusercontent.com/openchamber/openchamber/v2.8.1/LICENSE
-	sha256sums_aarch64 = 2318cd44de64f868057e76a51c5163ebdc033e9223abb6bd86bc8ad7ca0568a8
+	source_aarch64 = OpenChamber-2.8.2-linux-arm64.deb::https://github.com/openchamber/openchamber/releases/download/v2.8.2/OpenChamber-2.8.2-linux-arm64.deb
+	source_aarch64 = LICENSE::https://raw.githubusercontent.com/openchamber/openchamber/v2.8.2/LICENSE
+	sha256sums_aarch64 = 11a2c3189ff36863cdd79cf4d997501fba7ea78f8d6f9c4aac2255daed15d688
 	sha256sums_aarch64 = 1f6e869a3feff6b4eb07907afc89176562b1f4324389f163d9fd94f09864b44e
 
 pkgname = openchamber-arch-bin
