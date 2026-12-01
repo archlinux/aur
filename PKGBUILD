@@ -1,5 +1,5 @@
 pkgname=tempesta-bin
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="The fastest and lightest bookmark manager CLI written in Rust (binary package)"
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ conflicts=('tempesta')
 source_x86_64=("tempesta-x86_64-$pkgver.tar.gz::https://github.com/x71c9/tempesta/releases/download/v$pkgver/tempesta-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("tempesta-aarch64-$pkgver.tar.gz::https://github.com/x71c9/tempesta/releases/download/v$pkgver/tempesta-aarch64-unknown-linux-gnu.tar.gz")
 
-sha256sums_x86_64=("6e5944df35d5d4d26024069c58c55286c6276581f1b5f4fa3ae03defd89235c9")
-sha256sums_aarch64=("abc993bb545ca18771929f6d58cb67e7c03c526a3ba2243f984ef0f1734e3eb2")
+sha256sums_x86_64=("28932488063e28a056fabdbc3bb491e1821afc33f99c09d56585f0197a2eead3")
+sha256sums_aarch64=("f59df714eb3cf0862e7c930fad1a07d9721394268775f1e3d89acc5fe2274fc9")
 
 package() {
   if [[ $CARCH == "x86_64" ]]; then
