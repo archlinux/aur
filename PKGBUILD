@@ -2,7 +2,7 @@
 # Contributor: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=SOMNiBUS
-_pkgver=1.20.0
+_pkgver=1.22.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -40,8 +40,8 @@ optdepends=(
   r-txdb.hsapiens.ucsc.hg38.knowngene
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('2a3d47efb84e87d5b15d3c281fadb420')
-b2sums=('1d00188aa88a77563b87c5a4f825ff77bbf9987703ddcceb984ced930a99037a74b74ac9f4cfba685441053552e2cb717e8c8881cf8d8f9d86acef59a0ac784a')
+md5sums=('dd50677a24fc1e3fcf5c5d2f515ec6ac')
+b2sums=('5b5268434f5c15cd08650ecd104e40cca7f2e13ec1eb678cf10d51e32a37674fd77dc2ff2253b8828fcded1e0961117cd14b00210974fefd0aeefce6d675d81c')
 
 build() {
   mkdir build
