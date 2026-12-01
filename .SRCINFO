@@ -1,0 +1,14 @@
+pkgbase = rapidocrlite
+	pkgdesc = The lightweight, fast edition of RapidOCR
+	pkgver = 5.0.0a16
+	pkgrel = 1
+	url = https://github.com/RapidAI/RapidOCRLite
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = git
+	makedepends = cmake
+	options = staticlibs
+	source = rapidocrlite.tar.gz::https://codeload.github.com/RapidAI/RapidOCRLite/tar.gz/refs/tags/v5.0.0a16
+	sha512sums = 40d03d3e712a803fd41da237a67415a5dbbac740e2681e89a3f8fcee617c86b0b62ba335d21ddd9a0f105d69795d5df9e44f9809728902fc7e5064a3f2096984
+
+pkgname = rapidocrlite
