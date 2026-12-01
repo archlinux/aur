@@ -1,6 +1,6 @@
 pkgbase = r-champdata
 	pkgdesc = Data Packages for ChAMP package
-	pkgver = 2.44.0
+	pkgver = 2.46.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/ChAMPdata
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = r-champdata
 	depends = r
 	depends = r-biocgenerics
 	depends = r-genomicranges
-	source = https://bioconductor.org/packages/release/data/experiment/src/contrib/ChAMPdata_2.44.0.tar.gz
-	sha256sums = 4ac82671c9395e514f11f5e8e64bc6436be5dda3e03b9129d663dd0659036407
+	source = https://bioconductor.org/packages/release/data/experiment/src/contrib/ChAMPdata_2.46.0.tar.gz
+	sha256sums = 2e909cd69f00969a8cc337958a1629b21ae3dc5988dc705a376dad468c3312d4
 
 pkgname = r-champdata
