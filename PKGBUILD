@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=yesplaymusic-bin
 _pkgname=YesPlayMusic
-pkgver=3.1.0
+pkgver=3.1.1
 pkgrel=1
 pkgdesc="A better-looking desktop music player for local files, media servers, and plugins.高颜值的桌面音乐播放器，音乐源由插件提供"
 arch=('x86_64')
@@ -26,7 +26,7 @@ source=(
 	"LICENSE-${pkgver}::https://raw.githubusercontent.com/qier222/YesPlayMusic/v${pkgver//_/-}/LICENSE"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('32c4995e5c549b2ccd88d7518b0561e4c5cce1e3547843e51b148244e898d729'
+sha256sums=('c22b46e276f0a776e8bd0f64da13500cbe3676cbc8ba965527b2ca66a554ddd5'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
             'd7002fa1a9ae60749490e982fa8a4f4622f7381b02559f5b014df033c0773a3c')
 _get_app_dir() {
