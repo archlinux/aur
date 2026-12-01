@@ -1,6 +1,6 @@
 pkgbase = python-torch-einops-utils
 	pkgdesc = PyTorch and einops tensor utilities used by lucidrains' model libraries
-	pkgver = 0.2.9
+	pkgver = 0.2.10
 	pkgrel = 1
 	url = https://github.com/lucidrains/torch-einops-utils
 	arch = any
@@ -15,7 +15,9 @@ pkgbase = python-torch-einops-utils
 	depends = python-numpy
 	depends = python-packaging
 	depends = python-pytorch>=2.5
-	source = python-torch-einops-utils-54823d08f30e7a68f33a7689669620ee85427f30.tar.gz::https://github.com/lucidrains/torch-einops-utils/archive/54823d08f30e7a68f33a7689669620ee85427f30.tar.gz
-	sha256sums = 3917ba52ba11d1c4e51c3c3d1f34082963843bba641392b38c49347c5dd57e8f
+	source = python-torch-einops-utils-378b07f6359e5907e003c387015961b2f133a8c3.tar.gz::https://github.com/lucidrains/torch-einops-utils/archive/378b07f6359e5907e003c387015961b2f133a8c3.tar.gz
+	source = stable-54823d08f30e7a68f33a7689669620ee85427f30.py::https://raw.githubusercontent.com/lucidrains/torch-einops-utils/54823d08f30e7a68f33a7689669620ee85427f30/torch_einops_utils/stable_softmax.py
+	sha256sums = 7465ea3d8710da3557e1f1ade666948f8f017aad86a3e0b11afd3cb212305ffb
+	sha256sums = dea44e66a42cdbc01637615facdcf450bdda9c456c5633d4ec69fefbe0b55224
 
 pkgname = python-torch-einops-utils

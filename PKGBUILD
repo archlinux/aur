@@ -2,10 +2,11 @@
 
 pkgname=python-torch-einops-utils
 _name=torch-einops-utils
-pkgver=0.2.9
+pkgver=0.2.10
 pkgrel=1
-# Upstream does not tag releases. Pin the commit that set version 0.2.9.
-_commit=54823d08f30e7a68f33a7689669620ee85427f30
+# Upstream does not tag releases. Pin the commit that set version 0.2.10.
+_commit=378b07f6359e5907e003c387015961b2f133a8c3
+_stable_commit=54823d08f30e7a68f33a7689669620ee85427f30
 pkgdesc="PyTorch and einops tensor utilities used by lucidrains' model libraries"
 arch=('any')
 url="https://github.com/lucidrains/torch-einops-utils"
@@ -26,8 +27,18 @@ checkdepends=(
     # setuptools, which the official PyTorch package does not declare.
     'python-setuptools'
 )
-source=("$pkgname-$_commit.tar.gz::$url/archive/$_commit.tar.gz")
-sha256sums=('3917ba52ba11d1c4e51c3c3d1f34082963843bba641392b38c49347c5dd57e8f')
+source=("$pkgname-$_commit.tar.gz::$url/archive/$_commit.tar.gz"
+        "stable-$_stable_commit.py::https://raw.githubusercontent.com/lucidrains/torch-einops-utils/$_stable_commit/torch_einops_utils/stable_softmax.py")
+sha256sums=('7465ea3d8710da3557e1f1ade666948f8f017aad86a3e0b11afd3cb212305ffb'
+            'dea44e66a42cdbc01637615facdcf450bdda9c456c5633d4ec69fefbe0b55224')
+
+prepare() {
+    cd "$_name-$_commit"
+    # The release imports stable.py, but only commits the re-export module.
+    # Restore the implementation from its immediate upstream parent.
+    test ! -e torch_einops_utils/stable.py
+    install -m644 "$srcdir/stable-$_stable_commit.py" torch_einops_utils/stable.py
+}
 
 build() {
     cd "$_name-$_commit"
