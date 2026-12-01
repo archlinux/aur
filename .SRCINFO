@@ -1,6 +1,6 @@
 pkgbase = ednition-catapult
 	pkgdesc = Catapult CLI — deploy and manage containerized apps on AWS (prebuilt binary)
-	pkgver = 0.28.1
+	pkgver = 0.28.2
 	pkgrel = 1
 	url = https://catapultapp.io
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = ednition-catapult
 	license = custom
 	provides = catapult
 	conflicts = catapult
-	source_x86_64 = https://dl.catapultapp.io/cli/v0.28.1/catapult_0.28.1_linux_x86_64.tar.gz
-	sha256sums_x86_64 = a746d5a2ae87dfea0f9136e8c7f2d9b895c9888d7940c6858960d30b16e879d3
-	source_aarch64 = https://dl.catapultapp.io/cli/v0.28.1/catapult_0.28.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = 4d45e72ea3fd7af039b96d4bbadba4e4c437b689e4e2af514c6cccb315ed4811
+	source_x86_64 = https://dl.catapultapp.io/cli/v0.28.2/catapult_0.28.2_linux_x86_64.tar.gz
+	sha256sums_x86_64 = 293cce628e125f03e3783045a8fddce97c054193c55f756ae29dcfd8b4f4c9d9
+	source_aarch64 = https://dl.catapultapp.io/cli/v0.28.2/catapult_0.28.2_linux_arm64.tar.gz
+	sha256sums_aarch64 = e0854b620bcedd993663fdb4ff1256c309d63f8f1791739328e7a4e7077c4ad4
 
 pkgname = ednition-catapult
