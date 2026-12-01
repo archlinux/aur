@@ -1,7 +1,7 @@
 # Maintainer: Julien Virey <julien.virey+aur@gmail.com>
 
 pkgname=rmux
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=1
 pkgdesc='Universal Rust multiplexer with a typed SDK'
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ conflicts=("$pkgname-bin")
 source=(
   $pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz
 )
-sha256sums=('06be73feda649bd77c88cc00df8113071b7fc14dbeda0fd27ba60f916ec16ee3')
+sha256sums=('3e38b932df0669d00db422f2a2b85b716486dd539c2a09ee3673464d5e82c8c1')
 
 prepare() {
   cd $pkgname-$pkgver
