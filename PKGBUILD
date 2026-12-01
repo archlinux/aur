@@ -35,8 +35,15 @@ optdepends=('python-pybox2d>=2.3.5: required for the SISL environments'
             'python-shimmy>=1.2.0: required for the OpenSpiel classic environments'
             'python-pytest>=8.0.0: required for the packaged environment API test helpers')
 _archive="PettingZoo-$pkgver"
-source=("$pkgname-$pkgver.tar.gz::https://github.com/Farama-Foundation/PettingZoo/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('ad6245842385017c7fc6858481214a7b2291dc6ddc2a1224855262b6d05a579f')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/Farama-Foundation/PettingZoo/archive/refs/tags/$pkgver.tar.gz"
+        'tictactoe-sdl3-indexed-images.patch')
+sha256sums=('ad6245842385017c7fc6858481214a7b2291dc6ddc2a1224855262b6d05a579f'
+            '1ee4e3c6978f1aaa2eac79e6e507980744303dc0298314105fe5c6d9d88a0592')
+
+prepare() {
+    cd "$srcdir/$_archive"
+    patch -Np1 --fuzz=0 -i "$srcdir/tictactoe-sdl3-indexed-images.patch"
+}
 
 build() {
     cd "$srcdir/$_archive"

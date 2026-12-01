@@ -30,6 +30,8 @@ pkgbase = python-pettingzoo
 	conflicts = python-pygame-ce-sdl3<2.3.0
 	conflicts = python-pygame-git<2.3.0
 	source = python-pettingzoo-1.28.0.tar.gz::https://github.com/Farama-Foundation/PettingZoo/archive/refs/tags/1.28.0.tar.gz
+	source = tictactoe-sdl3-indexed-images.patch
 	sha256sums = ad6245842385017c7fc6858481214a7b2291dc6ddc2a1224855262b6d05a579f
+	sha256sums = 1ee4e3c6978f1aaa2eac79e6e507980744303dc0298314105fe5c6d9d88a0592
 
 pkgname = python-pettingzoo

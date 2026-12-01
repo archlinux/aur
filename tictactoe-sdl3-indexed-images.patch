@@ -1,0 +1,14 @@
+--- a/pettingzoo/classic/tictactoe/tictactoe.py
++++ b/pettingzoo/classic/tictactoe/tictactoe.py
+@@ -89,6 +89,11 @@
+ 
+     cwd = os_path.dirname(__file__)
+     image = pygame.image.load(cwd + "/" + path)
++    # SDL3 cannot scale indexed surfaces. Expand the palette without relying
++    # on a display mode, since rgb_array rendering also works headlessly.
++    if image.get_bitsize() == 8:
++        expanded = pygame.Surface(image.get_size(), pygame.SRCALPHA, 32)
++        return image.convert(expanded)
+     return image
+ 
+ 
