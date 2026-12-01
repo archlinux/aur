@@ -1,6 +1,6 @@
 pkgbase = kiro-cli
 	pkgdesc = Prompt to code to deployment in your terminal
-	pkgver = 3.6.2
+	pkgver = 3.8.0
 	pkgrel = 1
 	url = https://kiro.dev/cli/
 	arch = aarch64
@@ -13,11 +13,11 @@ pkgbase = kiro-cli
 	source = Kiro-LICENSE.txt
 	sha256sums = 1840298f83a857294aa3f5adfc85835127499df54c557d8c3df76f04a56acf55
 	b2sums = 67ddcca288e9f92ee33d5f1e56dd66164542f4f85421a0c6004f55ff94b961b8db6908b249dea65c68c048925acf11c82d0f6c24f7da3948249ecf2aa4ce3880
-	source_aarch64 = kiro-cli-3.6.2-aarch64.tar.zst::https://prod.download.cli.kiro.dev/stable/3.6.2/kirocli-aarch64-linux.tar.zst
-	sha256sums_aarch64 = e1e808fcaadfa352cc79ce385e9d0ecfc50fb697e854dcc4b5b2f1884e65c735
-	b2sums_aarch64 = aba6e1a0a4df55ec765b58a7ca288a70ce6a1a24ceb9ad5f4dc2f7bae8e174dbf6dd91c1ba935080056153e7caab822b7444b0568aa6f7601be6a9a3ce66c0d7
-	source_x86_64 = kiro-cli-3.6.2-x86_64.tar.zst::https://prod.download.cli.kiro.dev/stable/3.6.2/kirocli-x86_64-linux.tar.zst
-	sha256sums_x86_64 = 460e65cf499371800320bdc15c24eda9cd236ad11eea0f585d808a5ba0e808f5
-	b2sums_x86_64 = 70c756b2d8c5a423b4189cddab722e31da454129da7b22303420aa121e982a5a728164cd94cc061b9a5679152d2cefce1bc87e9b9b37940f437d7dde7b3fb65d
+	source_aarch64 = kiro-cli-3.8.0-aarch64.tar.zst::https://prod.download.cli.kiro.dev/stable/3.8.0/kirocli-aarch64-linux.tar.zst
+	sha256sums_aarch64 = deb7fc40845a868130dccf37c399ce74c85ddde80006c3553d0d6560df86813f
+	b2sums_aarch64 = 5be53ad33a07a135d8e8f9bfdc7a474e28d3ca314aaaea0126a8574a1de2bd2782a39c243d971c52f9a9fe4ba35acc6b7d7a7be2157049ffb60a4237f985095c
+	source_x86_64 = kiro-cli-3.8.0-x86_64.tar.zst::https://prod.download.cli.kiro.dev/stable/3.8.0/kirocli-x86_64-linux.tar.zst
+	sha256sums_x86_64 = e6ddbedb968e1a956657d96056b815de1c50b88704385183bbae88d65801d8fa
+	b2sums_x86_64 = da4ce406b117b543bbc9985f7b9645dbf7ed52d8820ad454b420df9a9c66dbebb6802fc225a6b69f89cf96c4c63ce1b2db3ddd819fbd1e9cec4c69259ddcfa2e
 
 pkgname = kiro-cli
