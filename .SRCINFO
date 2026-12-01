@@ -1,7 +1,7 @@
 pkgbase = rbw-enhanced
 	pkgdesc = Unofficial Bitwarden client: TUI, full editing, howdy/fingerprint/PIN unlock, persistent login (rbw fork)
 	pkgver = 1.15.0.r64.gdd890cb
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/rylos/rbw
 	arch = x86_64
 	license = MIT
@@ -11,6 +11,7 @@ pkgbase = rbw-enhanced
 	depends = pinentry
 	optdepends = libnotify: notification when the login expired
 	optdepends = polkit: unlock with system authentication (see /usr/share/doc/rbw-enhanced/polkit)
+	optdepends = ryface: face unlock through polkit
 	optdepends = howdy: face unlock through polkit
 	optdepends = fprintd: fingerprint unlock through polkit
 	optdepends = openssh: create ssh key items
