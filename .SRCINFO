@@ -1,6 +1,6 @@
 pkgbase = r-shinybusy
 	pkgdesc = Busy Indicator for 'Shiny' Applications
-	pkgver = 0.3.3
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://cran.r-project.org/package=shinybusy
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = r-shinybusy
 	optdepends = r-knitr
 	optdepends = r-rmarkdown
 	optdepends = r-testthat
-	source = https://cran.r-project.org/src/contrib/shinybusy_0.3.3.tar.gz
-	sha256sums = 628360c74cc4d454e88ff622398b30cfb3cd6cdef0515f09b248b6d87a894eae
+	source = https://cran.r-project.org/src/contrib/shinybusy_0.4.0.tar.gz
+	sha256sums = 77c795d5006200982d39fb81b55b59d479e60e0efb3ab1b8c2654582b099e251
 
 pkgname = r-shinybusy
