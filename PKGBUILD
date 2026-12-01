@@ -1,28 +1,16 @@
-# Maintainer: Scott Little <swlittle7 [at] gmail.com>
+# Contributor: Scott Little <swlittle7 [at] gmail.com>
+# Maintainer: tee < teeaur at duck dot com >
 pkgname=uniclip
-pkgver=2.2.0
+pkgver=2.3.6
 pkgrel=1
-epoch=
 pkgdesc="Universal Clipboard, ala Apple"
 arch=(x86_64)
 url="https://github.com/quackduck/uniclip"
-license=('MIT')
-groups=()
-depends=()
-makedepends=("go")
-checkdepends=()
-optdepends=()
-provides=()
-conflicts=()
-replaces=()
-backup=()
-options=()
-install=
-changelog=
-source=("https://github.com/quackduck/uniclip/archive/v2.2.0.tar.gz")
-noextract=()
-sha256sums=("47a767e8eff0f8681534de861c8471f33eacab5ccdc066bffb712752155a0d56")
-validpgpkeys=()
+license=(MIT)
+depends=(glibc)
+makedepends=(go)
+source=("$url/archive/v$pkgver.tar.gz")
+b2sums=('f4a4a07b29898b3bc332200487b60cb2d70bce3479e8763d4600afa3526dae0ecec63c06998e4b17408832a0b6e7045dfbf41de690151bcd6f6331f1d8aad33f')
 
 build() {
 	cd "$pkgname-$pkgver"
@@ -31,6 +19,7 @@ build() {
 
 package() {
 	cd "$pkgname-$pkgver"
-	mkdir -p "$pkgdir"/usr/local/bin
-	cp uniclip "$pkgdir"/usr/local/bin
+	install -Dm755 uniclip -t "$pkgdir/usr/bin/"
+	install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname/"
+	install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
 }

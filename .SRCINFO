@@ -1,12 +1,13 @@
 pkgbase = uniclip
 	pkgdesc = Universal Clipboard, ala Apple
-	pkgver = 2.2.0
+	pkgver = 2.3.6
 	pkgrel = 1
 	url = https://github.com/quackduck/uniclip
 	arch = x86_64
 	license = MIT
 	makedepends = go
-	source = https://github.com/quackduck/uniclip/archive/v2.2.0.tar.gz
-	sha256sums = 47a767e8eff0f8681534de861c8471f33eacab5ccdc066bffb712752155a0d56
+	depends = glibc
+	source = https://github.com/quackduck/uniclip/archive/v2.3.6.tar.gz
+	b2sums = f4a4a07b29898b3bc332200487b60cb2d70bce3479e8763d4600afa3526dae0ecec63c06998e4b17408832a0b6e7045dfbf41de690151bcd6f6331f1d8aad33f
 
 pkgname = uniclip
