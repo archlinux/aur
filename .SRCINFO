@@ -1,6 +1,6 @@
 pkgbase = r-r3cseq
 	pkgdesc = Analysis of Chromosome Conformation Capture and Next-generation Sequencing (3C-seq)
-	pkgver = 1.58.0
+	pkgver = 1.60.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/r3Cseq
 	arch = any
@@ -22,7 +22,7 @@ pkgbase = r-r3cseq
 	optdepends = r-bsgenome.mmusculus.ucsc.mm10.masked
 	optdepends = r-bsgenome.mmusculus.ucsc.mm9.masked
 	optdepends = r-bsgenome.rnorvegicus.ucsc.rn5.masked
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/r3Cseq_1.58.0.tar.gz
-	sha256sums = 1ee3e4a9751a41265719d171255151494aafdab19c90a8fb7544afd1604680cb
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/r3Cseq_1.60.0.tar.gz
+	sha256sums = 76cb4df370642bb7467df96ec96623ef6eabf437a3ea656e87ad1dc079251fa3
 
 pkgname = r-r3cseq
