@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=MetaPhOR
-_pkgver=1.14.0
+_pkgver=1.16.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -26,8 +26,8 @@ optdepends=(
   r-rmarkdown
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('637cc53932ec58dab76a517b208f425a')
-b2sums=('3ce7f6cf5c1f93ce58355f691c3f1cc49327547260f8fce8cf1dfb07c8bf6448157023be89279e3c56021c8c89d862d8e0d542b6724441830346a7c3259563c3')
+md5sums=('163560109dd5eeac3ab521083beb1621')
+b2sums=('7e315f2a9a120be574092d5489b90763d8fe68be84969483a652b4f619a5b1c3548e3266eb80a34993dd8b0707357d63dceacee7c3bec919a21f7a5176741ac0')
 
 build() {
   mkdir build
