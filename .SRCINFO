@@ -1,6 +1,6 @@
 pkgbase = tde-ariadne
 	pkgdesc = A Nautilus-style file manager built with Qt 6
-	pkgver = 0.3.4
+	pkgver = 0.3.5
 	pkgrel = 1
 	url = https://github.com/zskamljic/tde-ariadne
 	install = ariadne.install
@@ -31,7 +31,7 @@ pkgbase = tde-ariadne
 	optdepends = qt6-imageformats: thumbnails for WebP, TIFF and other image formats
 	optdepends = adwaita-icon-theme: fallback for icons missing from the icon theme
 	optdepends = xdg-desktop-portal: picking files for other applications
-	source = tde-ariadne-0.3.4.tar.gz::https://github.com/zskamljic/tde-ariadne/archive/refs/tags/v0.3.4.tar.gz
-	sha256sums = 24468cf844c5056002094e69f894db30eda6a2aeb83ea7b9273a49800dbfc379
+	source = tde-ariadne-0.3.5.tar.gz::https://github.com/zskamljic/tde-ariadne/archive/refs/tags/v0.3.5.tar.gz
+	sha256sums = 238d88f33f2efebca5d8ed5407b758cb524ed0a02361dc7405ef5eb62fb50e90
 
 pkgname = tde-ariadne

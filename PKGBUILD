@@ -1,7 +1,7 @@
 # Maintainer: Zan Skamljic <zan.skamljic@gmail.com>
 
 pkgname=tde-ariadne
-pkgver=0.3.4
+pkgver=0.3.5
 pkgrel=1
 pkgdesc='A Nautilus-style file manager built with Qt 6'
 arch=(x86_64 aarch64)
@@ -39,7 +39,7 @@ optdepends=(
 )
 install=ariadne.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('24468cf844c5056002094e69f894db30eda6a2aeb83ea7b9273a49800dbfc379')
+sha256sums=('238d88f33f2efebca5d8ed5407b758cb524ed0a02361dc7405ef5eb62fb50e90')
 
 build() {
   cmake -B build -S "$pkgname-$pkgver" -G Ninja \
