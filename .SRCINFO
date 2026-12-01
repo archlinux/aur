@@ -1,6 +1,6 @@
 pkgbase = r-breakpointr
 	pkgdesc = Find breakpoints in Strand-seq data
-	pkgver = 1.30.0
+	pkgver = 1.32.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/breakpointR
 	arch = any
@@ -22,7 +22,7 @@ pkgbase = r-breakpointr
 	optdepends = r-biocstyle
 	optdepends = r-knitr
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/breakpointR_1.30.0.tar.gz
-	sha256sums = 0442d469e6250817e7c35a04e7f079e94ed055ec7d8308bf935b44770279db5e
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/breakpointR_1.32.0.tar.gz
+	sha256sums = 259eddb3f9217925e6e718ec82a446b2e44819ae0cbdd5a93e26dd2183bdeedc
 
 pkgname = r-breakpointr
