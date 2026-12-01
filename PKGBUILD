@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=mujoco
-pkgver=4.0.1
+pkgver=4.1.0
 pkgrel=1
 pkgdesc="Multi-Joint dynamics with Contact. A general purpose physics simulator."
 arch=($CARCH)
@@ -23,7 +23,7 @@ makedepends=(
   'mold'
 )
 source=("${pkgname}::git+https://github.com/deepmind/mujoco.git#tag=$pkgver")
-sha256sums=('9e0e68f9f0acd4783d6ef0d539b00b6f11e50a57a858306c708747800177274a')
+sha256sums=('01ca008f860d000e925526429089e02641e74c4792c107d2886543fcbf7b69e6')
 
 build() {
   cd "${pkgname}"
