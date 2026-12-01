@@ -1,6 +1,6 @@
 pkgbase = cliamp
 	pkgdesc = A retro terminal music player inspired by Winamp 2.x
-	pkgver = 2.4.1
+	pkgver = 2.5.0
 	pkgrel = 1
 	url = https://github.com/bjarneo/cliamp
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = cliamp
 	optdepends = pipewire-alsa: audio output on PipeWire systems
 	optdepends = pulseaudio-alsa: audio output on PulseAudio systems
 	optdepends = python-secretstorage: read Chromium-based browser cookies from GNOME Keyring via yt-dlp
-	source = cliamp-2.4.1.tar.gz::https://github.com/bjarneo/cliamp/archive/refs/tags/v2.4.1.tar.gz
-	sha256sums = fb5e43513b71287cd1db39403a293436b38db2ffa73fcd820a34ba3a73d2523e
+	source = cliamp-2.5.0.tar.gz::https://github.com/bjarneo/cliamp/archive/refs/tags/v2.5.0.tar.gz
+	sha256sums = 80cdbb837892a5f5351c4389264fed6933e68756b5e6e71a395eaa2abb6ad30e
 
 pkgname = cliamp

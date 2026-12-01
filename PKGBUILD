@@ -1,6 +1,6 @@
 # Maintainer: bjarneo <https://github.com/bjarneo>
 pkgname=cliamp
-pkgver=2.4.1
+pkgver=2.5.0
 pkgrel=1
 pkgdesc='A retro terminal music player inspired by Winamp 2.x'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ optdepends=('pipewire-alsa: audio output on PipeWire systems'
   'python-secretstorage: read Chromium-based browser cookies from GNOME Keyring via yt-dlp')
 makedepends=('go')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/bjarneo/cliamp/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('fb5e43513b71287cd1db39403a293436b38db2ffa73fcd820a34ba3a73d2523e')
+sha256sums=('80cdbb837892a5f5351c4389264fed6933e68756b5e6e71a395eaa2abb6ad30e')
 
 build() {
     cd "${pkgname}-${pkgver}"
