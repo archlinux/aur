@@ -1,0 +1,5 @@
+[artcraft-gridcraft-bin]
+source = "github"
+github = "storytold/gridcraft"
+prefix = "v"
+use_latest_release = true

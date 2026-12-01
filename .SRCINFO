@@ -1,0 +1,26 @@
+pkgbase = artcraft-gridcraft-bin
+	pkgdesc = Open-source native spreadsheet, Excel alternative (prebuilt binary)
+	pkgver = 0.20.0
+	pkgrel = 1
+	url = https://github.com/storytold/gridcraft
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	license = MIT
+	depends = gcc-libs
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libxkbcommon
+	optdepends = vulkan-icd-loader: GPU-accelerated rendering
+	provides = gridcraft=0.20.0
+	conflicts = gridcraft
+	conflicts = gridcraft-bin
+	conflicts = gridcraft-git
+	conflicts = ai.storyteller.gridcraft
+	options = !strip
+	source_x86_64 = gridcraft-0.20.0-linux-x86_64.tar.gz::https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-0.20.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = c990bb81168d50382ac5194b09cb93db4cd37a21ccd517c190f5557f57233165
+	source_aarch64 = gridcraft-0.20.0-linux-aarch64.tar.gz::https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-0.20.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 34afda8d11522185d13c54e2ca9d6d7d28d54be5c1e1894ab90fd928c36bcf53
+
+pkgname = artcraft-gridcraft-bin
