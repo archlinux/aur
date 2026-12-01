@@ -1,0 +1,17 @@
+pkgbase = pg_glimpse-bin
+	pkgdesc = Terminal-based PostgreSQL dashboard for monitoring queries, locks, replication, and performance
+	pkgver = 0.7.1
+	pkgrel = 1
+	url = https://github.com/dlt/pg_glimpse
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = pg_glimpse
+	conflicts = pg_glimpse
+	options = !debug
+	source_x86_64 = pg_glimpse-bin-0.7.1-x86_64.tar.gz::https://github.com/dlt/pg_glimpse/releases/download/v0.7.1/pg_glimpse-v0.7.1-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 77f53ece0e038d6f7f1f60515588ed661b0474135ec58e654b8f699a8454d728
+	source_aarch64 = pg_glimpse-bin-0.7.1-aarch64.tar.gz::https://github.com/dlt/pg_glimpse/releases/download/v0.7.1/pg_glimpse-v0.7.1-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = aa0d48b5b16859785ca4ebdb21c68e2872d83d1505143851f8761c9e5a392866
+
+pkgname = pg_glimpse-bin
