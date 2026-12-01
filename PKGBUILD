@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=scRNAseq
-_pkgver=2.26.0
+_pkgver=2.27.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -39,8 +39,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/data/experiment/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('6b93f67c72fac3ff1eb22285550538ea')
-b2sums=('ade2cb6c41cb5ef753dbd67b271b56fea5a988ce5febe5df8c01637417efb1154f8de6d7b166db0ebb45824b750a4f3aac965e865f9cd34452cade2da4477d22')
+md5sums=('7a5362dcb84a9816ced784346ead101f')
+b2sums=('4f8dde02018743f802e85dd5929235b34781f3495af56bca7098ee4bad66806b08abc1a2a6e1d11c70b45619d9ba5568db4829ae3ebc4a30b5b320a4b25de90b')
 
 build() {
   mkdir build
