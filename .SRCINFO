@@ -36,7 +36,7 @@ pkgbase = python-ai-dynamo-runtime
 	checkdepends = python-scikit-learn<2.0.0
 	checkdepends = python-tritonclient
 	checkdepends = python-transformers
-	checkdepends = python-yaml=6.0.3
+	checkdepends = python-yaml>=6.0.3
 	makedepends = cargo
 	makedepends = clang
 	makedepends = cuda

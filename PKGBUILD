@@ -73,7 +73,7 @@ checkdepends=(
   'python-scikit-learn<2.0.0'
   'python-tritonclient'
   'python-transformers'
-  'python-yaml=6.0.3'
+  'python-yaml>=6.0.3'
 )
 source=(
   "git+https://github.com/ai-dynamo/dynamo.git#commit=${_commit}"
