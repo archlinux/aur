@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=donetick-bin
-pkgver=0.1.89
+pkgver=0.1.90
 pkgrel=1
 pkgdesc="Donetick an open-source, user-friendly app for managing tasks and chores, featuring customizable options to help you and others stay organized"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/donetic
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/donetick_Linux_x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/donetick_Linux_arm64.tar.gz")
 sha256sums=('20b067f86de375aae6db0f283ab2e65de24d537733b89bd58432c101259d84cf')
-sha256sums_x86_64=('fea117709f29fd354c37fea09c707a9b134b58eff15825cbcf66acc02c42f90b')
-sha256sums_aarch64=('32bb87130af5cc4982b0c5b71de77ff8b1914b7bd6b8fdde3a7c3c68c57846e9')
+sha256sums_x86_64=('bd73747777c5501fa5a38ac954ec232a0fc44fdff219697fca7c8287dd130aa5')
+sha256sums_aarch64=('1bee95c7d74bf90b91d3fdeac93bbca312cd5d82fa33065aee0d007908882be7')
 
 package() {
   install -Dm755 "donetick" "${pkgdir}/usr/bin/donetick"
