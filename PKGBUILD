@@ -1,4 +1,5 @@
 # Maintainer: Manish Khadka <manish.khadka@tutanota.com>
+# Keywords: pentest penetration-testing offensive-security ai-agents
 
 pkgname=artex-bin
 _pkgname=artex
