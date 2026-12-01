@@ -7,8 +7,9 @@ arch=('x86_64' 'aarch64')
 url="https://github.com/Microck/openvector"
 license=('AGPL-3.0-only')
 depends=('gcc-libs')
-# no check(): upstream's tests need test/fixtures, which is not in the public repo
-makedepends=('cargo' 'git')
+provides=('openvector')
+# smoke-test: openvector --help
+makedepends=('cargo' 'git' 'python')
 options=(!lto !debug)
 source=("$pkgname::git+$url.git#tag=v$pkgver")
 sha256sums=('SKIP')
