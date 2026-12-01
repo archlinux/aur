@@ -1,6 +1,6 @@
 pkgbase = container-desktop-bin
 	pkgdesc = Podman desktop companion.A familiar desktop graphical interface to the free and open container manager, podman!
-	pkgver = 6.1.0
+	pkgver = 7.2.1
 	pkgrel = 1
 	url = https://iongion.github.io/container-desktop/
 	arch = aarch64
@@ -11,10 +11,10 @@ pkgbase = container-desktop-bin
 	depends = gtk3
 	depends = webkit2gtk-4.1
 	provides = container-desktop
-	conflicts = container-desktop=6.1.0
-	source_aarch64 = container-desktop-6.1.0-aarch64.pacman::https://github.com/iongion/container-desktop/releases/download/6.1.0/container-desktop-linux-aarch64-6.1.0.pacman
-	sha256sums_aarch64 = 57fbce5eab100b4e94986cd2701cd5a2f5fcc6bf67fc0c7524791921e5d5b073
-	source_x86_64 = container-desktop-6.1.0-x86_64.pacman::https://github.com/iongion/container-desktop/releases/download/6.1.0/container-desktop-linux-x64-6.1.0.pacman
-	sha256sums_x86_64 = 67db89d4633d3e3dd0b23ce1d4651a1245cb18e06f26e52a7868c38c7f7fd0b6
+	conflicts = container-desktop=7.2.1
+	source_aarch64 = container-desktop-7.2.1-aarch64.pacman::https://github.com/iongion/container-desktop/releases/download/7.2.1/container-desktop-linux-aarch64-7.2.1.pacman
+	sha256sums_aarch64 = 68c493f1098520a7ff1f1c4a1e4e84a9c9f747b4556ae3c9d6c8b9afb0fed033
+	source_x86_64 = container-desktop-7.2.1-x86_64.pacman::https://github.com/iongion/container-desktop/releases/download/7.2.1/container-desktop-linux-x64-7.2.1.pacman
+	sha256sums_x86_64 = d5a7cd71e3044d6b3217879248649c99403b4b67c9d9ac61c7db8981de8558c3
 
 pkgname = container-desktop-bin
