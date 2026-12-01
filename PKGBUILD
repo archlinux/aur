@@ -50,7 +50,7 @@ makedepends=(
   glib2-devel
   graphviz
   gst-plugins-base
-  jack2
+  jack
   libcamera
   libcanberra
   libebur128
