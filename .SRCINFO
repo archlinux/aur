@@ -1,6 +1,6 @@
 pkgbase = electerm-git
 	pkgdesc = Free and open-sourced terminal/ssh/sftp/ftp/telnet/serialport/RDP/VNC/Spice client.
-	pkgver = 5.20.0.r0.gde1237e
+	pkgver = 6.0.6.r0.gedf1ac9
 	pkgrel = 1
 	url = https://electerm.html5beta.com/
 	arch = aarch64
@@ -12,9 +12,14 @@ pkgbase = electerm-git
 	makedepends = gendesk
 	makedepends = python-setuptools
 	makedepends = jq
+	makedepends = imagemagick
 	depends = electron44
-	provides = electerm=5.20.0
+	provides = electerm=6.0.6
 	conflicts = electerm
+	options = !strip
+	options = !debug
+	options = !emptydirs
+	options = !debug
 	source = electerm.git::git+https://github.com/electerm/electerm.git
 	source = electerm.js
 	source = electerm.sh
