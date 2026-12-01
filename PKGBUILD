@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="🧟 Zonvie is a Fast, feature-rich Neovim GUI"
 
-pkgver=0.4.5
+pkgver=0.4.6
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,10 +30,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[1]}.tar.gz")
-sha256sums=('ba6b21546949b5967deefc31198714849cb339a5f32f75ed18a66f5b729909ad'
+sha256sums=('b53bce3445476fc08303afedddf3a4ce709fdcd04e0b2af063641bcfef616af5'
             '2d88afc70c716ff40f002f6a274da2b58798408a3d08f1b83d0b20d56ca956d0')
-sha256sums_x86_64=('957d3293184323af9f44f9c40002312ad860ddb6e3f341fabc0cf95145e0b778')
-sha256sums_aarch64=('230566a5c6f259beb88286ba4ed315f78f8352ab9b0d54e1bd0c0a56d27a6d82')
+sha256sums_x86_64=('84aa406e6bf5d1d40a733e5c10c9675d3fb53ed62019017ce2373a13db71518e')
+sha256sums_aarch64=('591d4b289d056a0217e787198b04a6120bef86a047a9bc5c80fe662f21caebcf')
 
 
 case ${CARCH} in
