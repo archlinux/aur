@@ -1,6 +1,6 @@
 pkgbase = litellm-bin
 	pkgdesc = Library to easily interface with LLM API providers (prebuilt wheel)
-	pkgver = 1.111.1
+	pkgver = 1.112.0
 	pkgrel = 1
 	url = https://github.com/BerriAI/litellm
 	arch = x86_64
@@ -123,10 +123,10 @@ pkgbase = litellm-bin
 	provides = litellm
 	provides = python-litellm
 	conflicts = litellm
-	noextract = litellm-1.111.1-cp310-abi3-manylinux_2_28_x86_64.whl
-	source_x86_64 = https://files.pythonhosted.org/packages/cp310/l/litellm/litellm-1.111.1-cp310-abi3-manylinux_2_28_x86_64.whl
-	sha256sums_x86_64 = 5ade9ddb34133670e612e9fa35576b360d54ec33eabc5e13e19636ba487ea17e
-	source_aarch64 = https://files.pythonhosted.org/packages/cp310/l/litellm/litellm-1.111.1-cp310-abi3-manylinux_2_28_aarch64.whl
-	sha256sums_aarch64 = 0ecabf0c2ccacd64cff98a57eb3b10e6fa7fde04dc149a648386b33700b2ad7e
+	noextract = litellm-1.112.0-cp310-abi3-manylinux_2_28_x86_64.whl
+	source_x86_64 = https://files.pythonhosted.org/packages/cp310/l/litellm/litellm-1.112.0-cp310-abi3-manylinux_2_28_x86_64.whl
+	sha256sums_x86_64 = 77e5e5656b0ee8243f994451c8bc7d6b4396c730fae6d807ebc85f71be0fb606
+	source_aarch64 = https://files.pythonhosted.org/packages/cp310/l/litellm/litellm-1.112.0-cp310-abi3-manylinux_2_28_aarch64.whl
+	sha256sums_aarch64 = 7b4d3a4709f916ab9bc36a85476dc388fe2efe246f5e319edf7f61b33986b5d0
 
 pkgname = litellm-bin
