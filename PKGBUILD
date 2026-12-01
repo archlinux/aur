@@ -1,13 +1,13 @@
 # Maintainer: Pooyan Khanjankhani
 
 pkgname=hare-lsp-git
-pkgver=0.2.1.r0.g0000000
+pkgver=0.3.0.r0.g386710e
 pkgrel=1
 pkgdesc='Language Server Protocol implementation for Hare'
 arch=('x86_64')
 url='https://git.sr.ht/~whynothugo/hare-lsp'
 license=('custom')
-depends=('hare')
+depends=('hare-git')
 makedepends=('git' 'hare-json')
 provides=('hare-lsp')
 conflicts=('hare-lsp')
