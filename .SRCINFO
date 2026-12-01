@@ -1,6 +1,6 @@
 pkgbase = comanda-bin
 	pkgdesc = CLI-native orchestrator for AI agent workflows
-	pkgver = 0.0.259
+	pkgver = 0.0.261
 	pkgrel = 1
 	url = https://github.com/kris-hansen/comanda
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = comanda-bin
 	provides = comanda
 	conflicts = comanda
 	options = !debug
-	source_x86_64 = comanda-bin-0.0.259-x86_64.zip::https://github.com/kris-hansen/comanda/releases/download/v0.0.259/comanda-linux-amd64.zip
-	sha256sums_x86_64 = 0e4f33e2376112eb86d6f62b152e58d48e3ddc226039c6735c3ff7f48513a6e3
-	source_aarch64 = comanda-bin-0.0.259-aarch64.zip::https://github.com/kris-hansen/comanda/releases/download/v0.0.259/comanda-linux-arm64.zip
-	sha256sums_aarch64 = 03e8fa53b686a10c79c8bb6efc0dd1cf1b3b3a409a26dbe2dfa9394150b81c6c
+	source_x86_64 = comanda-bin-0.0.261-x86_64.zip::https://github.com/kris-hansen/comanda/releases/download/v0.0.261/comanda-linux-amd64.zip
+	sha256sums_x86_64 = c4220ad6bc41ad85e7467e189877837de6e410c93c14fbd654ebb00180a9a905
+	source_aarch64 = comanda-bin-0.0.261-aarch64.zip::https://github.com/kris-hansen/comanda/releases/download/v0.0.261/comanda-linux-arm64.zip
+	sha256sums_aarch64 = 60dd071fc0b598efd3a5188223ec8ec0e2b69aea28d94a4133d69705d1ad163e
 
 pkgname = comanda-bin
