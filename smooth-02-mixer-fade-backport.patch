@@ -1,0 +1,811 @@
+Backport of PipeWire master's fade-in/fade-out on mixer inputs to 1.6.12 (for a local test build).
+
+On 1.6.12 a stream that is paused or resumed is cut in or out of the mix instantly, which
+clicks when the waveform is not at zero. master (1.7) fades inputs in and out over 20 ms, and
+extrapolates the last samples (Burg predictor) for the fade-out when the input disappears.
+
+Contents, taken verbatim from master at 1ea436cf4:
+  spa/plugins/audiomixer/mixer-dsp.c   (214b9f6 377bab0 b6fc57a 0599c54 753716d 6c60256 84949f5
+                                        f93beea 5b234e7 f2ae4fe 6ee0dad d7e0cbf c8332b6 773a105
+                                        04b6fff ea0139d 9d494de acc0f78 46d9214 ...)
+  spa/plugins/audiomixer/mix-ops.h     (88ec7c1)
+  spa/include/spa/utils/burg-pred.h    (879c932, header part only)
+  spa/include/spa/buffer/buffer.h      (f93beea: SPA_CHUNK_FLAG_FADE only)
+  src/pipewire/impl-node.c             (acc0f78: flush mixers on deactivate)
+Apply on top of pipewire-1.6.12-async-pause-and-drain.patch.
+
+diff --git a/spa/include/spa/buffer/buffer.h b/spa/include/spa/buffer/buffer.h
+index 29ef9f5..655beb6 100644
+--- a/spa/include/spa/buffer/buffer.h
++++ b/spa/include/spa/buffer/buffer.h
+@@ -61,6 +61,7 @@ struct spa_chunk {
+ #define SPA_CHUNK_FLAG_EMPTY		(1u<<1)	/**< chunk data is empty with media specific
+ 						  *  neutral data such as silence or black. This
+ 						  *  could be used to optimize processing. */
++#define SPA_CHUNK_FLAG_FADE		(1u<<2)	/**< data contains fade-in/out */
+ 	int32_t flags;			/**< chunk flags */
+ };
+ 
+diff --git a/spa/include/spa/utils/burg-pred.h b/spa/include/spa/utils/burg-pred.h
+new file mode 100644
+index 0000000..66c5ee6
+--- /dev/null
++++ b/spa/include/spa/utils/burg-pred.h
+@@ -0,0 +1,126 @@
++/* Simple Plugin API */
++/* SPDX-FileCopyrightText: Copyright © 2026 Wim Taymans */
++/* SPDX-License-Identifier: MIT */
++
++#ifndef SPA_BURG_PRED_H
++#define SPA_BURG_PRED_H
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++/**
++ * \defgroup spa_burg_pred Burg Predictor
++ * A Burg Predictor implementation
++ */
++
++/**
++ * \addtogroup spa_burg_pred
++ * \{
++ */
++
++struct spa_burg_pred;
++
++#include <spa/utils/defs.h>
++
++#ifndef SPA_API_BURG_PRED
++ #ifdef SPA_API_IMPL
++  #define SPA_API_BURG_PRED SPA_API_IMPL
++ #else
++  #define SPA_API_BURG_PRED static inline
++ #endif
++#endif
++
++struct spa_burg_pred {
++	double *coef;
++	uint32_t n_coef;
++	double *state;
++	uint32_t pos;
++};
++
++SPA_API_BURG_PRED void spa_burg_pred_fit(struct spa_burg_pred *p, float *samples, uint32_t len,
++		double threshold, double *state, double *coef, uint32_t max_coef)
++{
++	double f[SPA_MAX(len, 1u)], b[SPA_MAX(len, 1u)];
++	double a[max_coef+1], Dk0;
++	double thr = (1.0 - threshold) * (1.0 - threshold);
++	uint32_t i, m;
++	uint32_t order = len > 0 ? SPA_MIN(len - 1, max_coef) : 0;
++
++	memset(a, 0, sizeof(a));
++	a[0] = 1.0;
++
++	double Dk = 0.0;
++	for (i = 0; i < len; i++) {
++		f[i] = b[i] = samples[i];
++		Dk += 2.0 * f[i] * f[i];
++	}
++	if (len > 0)
++		Dk -= f[0] * f[0] + b[len-1] * b[len-1];
++	Dk0 = Dk;
++
++	for (m = 0; m < order; m++) {
++		if (Dk <= 0.0 || (Dk < thr * Dk0))
++		    break;
++
++		double mu = 0.0;
++		for (i = 0; i < len-1 - m; i++ )
++                        mu += f[i+m+1] * b[i];
++		mu *= -2.0 / Dk;
++
++		for (i = 0; i <= (m + 1) / 2; i++ ) {
++                        double t1 = a[m+1-i] + mu * a[i];
++                        a[i] = a[i] + mu * a[m+1-i];
++                        a[m+1-i] = t1;
++		}
++		for (i = 0; i < len-1 - m; i++ ) {
++			double t1 = f[i+m+1] + mu * b[i];
++			b[i] = b[i] + mu * f[i+m+1];
++                        f[i+m+1] = t1;
++		}
++		Dk0 = Dk;
++		Dk = (1.0 - mu*mu) * Dk - f[m+1] * f[m+1] - b[len-m-2] * b[len-m-2];
++	}
++	if (m == 0 && max_coef > 0 && len > 0) {
++		m = 1;
++		coef[0] = 1.0;
++		state[0] = samples[len-1];
++	} else {
++		for (i = 0; i < m; i++) {
++			coef[i] = -a[m-i];
++			state[i] = samples[len-m+i];
++		}
++	}
++	p->coef = coef;
++	p->state = state;
++	p->n_coef = m;
++	p->pos = 0;
++}
++
++SPA_API_BURG_PRED float spa_burg_pred_next(struct spa_burg_pred *p)
++{
++	uint32_t i;
++	double v;
++
++	if (p->n_coef < 1)
++		return 0.0f;
++
++	v = p->state[0] * p->coef[0];
++
++	for (i = 1; i < p->n_coef; i++)
++		v += p->coef[i] * (p->state[i-1] = p->state[i]);
++	p->state[i-1] = v;
++
++	return (float)v;
++}
++
++
++/**
++ * \}
++ */
++
++#ifdef __cplusplus
++}  /* extern "C" */
++#endif
++
++#endif /* SPA_BURG_PRED_H */
+diff --git a/spa/plugins/audiomixer/mix-ops.h b/spa/plugins/audiomixer/mix-ops.h
+index 45078f6..97f7c77 100644
+--- a/spa/plugins/audiomixer/mix-ops.h
++++ b/spa/plugins/audiomixer/mix-ops.h
+@@ -3,6 +3,7 @@
+ /* SPDX-License-Identifier: MIT */
+ 
+ #include <spa/utils/defs.h>
++#include <spa/utils/endian.h>
+ 
+ typedef struct {
+ #if __BYTE_ORDER == __LITTLE_ENDIAN
+diff --git a/spa/plugins/audiomixer/mixer-dsp.c b/spa/plugins/audiomixer/mixer-dsp.c
+index 45cce14..2123aa1 100644
+--- a/spa/plugins/audiomixer/mixer-dsp.c
++++ b/spa/plugins/audiomixer/mixer-dsp.c
+@@ -5,6 +5,7 @@
+ #include <errno.h>
+ #include <string.h>
+ #include <stdio.h>
++#include <math.h>
+ #include <sys/mman.h>
+ 
+ #include <spa/support/plugin.h>
+@@ -14,6 +15,7 @@
+ #include <spa/utils/list.h>
+ #include <spa/utils/names.h>
+ #include <spa/utils/string.h>
++#include <spa/utils/burg-pred.h>
+ #include <spa/node/node.h>
+ #include <spa/node/utils.h>
+ #include <spa/node/io.h>
+@@ -32,6 +34,12 @@ SPA_LOG_TOPIC_DEFINE_STATIC(log_topic, "spa.mixer-dsp");
+ #define MAX_DATAS	SPA_AUDIO_MAX_CHANNELS
+ #define MAX_PORTS	512
+ #define MAX_ALIGN	MIX_OPS_MAX_ALIGN
++#define MAX_CURVE	4096u
++
++#define FADE_DURATION		0.020f
++#define FADE_PRED_HIST		256
++#define FADE_PRED_ORDER		16
++#define FADE_PRED_THRESHOLD	0.98
+ 
+ #define PORT_DEFAULT_VOLUME	1.0
+ #define PORT_DEFAULT_MUTE	false
+@@ -58,7 +66,7 @@ struct buffer {
+ 	struct spa_meta_header *h;
+ 	struct spa_buffer buf;
+ 
+-	void *datas[MAX_DATAS];
++	void **datas;
+ };
+ 
+ struct port {
+@@ -77,13 +85,27 @@ struct port {
+ 
+ 	unsigned int have_format:1;
+ 
+-	struct buffer buffers[MAX_BUFFERS];
++	struct buffer *buffers;
+ 	uint32_t n_buffers;
++	uint32_t last_buffer;
+ 
+ 	struct spa_list queue;
+ 
+ 	struct spa_list mix_link;
+ 	bool active:1;
++	bool removing:1;
++	uint32_t ramp_up;
++	uint32_t ramp_down;
++
++	struct spa_burg_pred pred;
++	double *coef;
++	double *state;
++};
++
++struct ramp_info {
++	const float *data;
++	struct port *port;
++	int ramp_dir;
+ };
+ 
+ struct impl {
+@@ -98,6 +120,9 @@ struct impl {
+ 	struct spa_loop *data_loop;
+ 
+ 	uint32_t quantum_limit;
++	uint32_t n_pred_hist;
++	uint32_t n_pred_order;
++	double pred_threshold;
+ 
+ 	struct mix_ops ops;
+ 
+@@ -114,13 +139,21 @@ struct impl {
+ 	struct spa_list port_list;
+ 	struct spa_list free_list;
+ 
++	struct port *passthrough_port;
++
+ 	struct buffer *mix_buffers[MAX_PORTS];
+ 	const void *mix_datas[MAX_PORTS];
++	struct ramp_info ramp_info[MAX_PORTS];
+ 
+ 	int n_formats;
+ 	struct spa_audio_info format;
+ 	uint32_t stride;
+ 
++	float curve[MAX_CURVE];
++	uint32_t n_curve;
++	uint32_t curve_rate;
++	float fade_duration;
++
+ 	unsigned int have_format:1;
+ 	unsigned int started:1;
+ 
+@@ -140,6 +173,8 @@ struct impl {
+ #define GET_PORT(this,d,p)           (d == SPA_DIRECTION_INPUT ? GET_IN_PORT(this,p) : GET_OUT_PORT(this,p))
+ #define GET_PORT_ANY(this,d,p)       (CHECK_ANY_IN(this,d,p) ? NULL : GET_PORT(this,d,p))
+ 
++static int clear_buffers(struct impl *this, struct port *port);
++
+ static int impl_node_enum_params(void *object, int seq,
+ 				 uint32_t id, uint32_t start, uint32_t num,
+ 				 const struct spa_pod *filter)
+@@ -167,6 +202,29 @@ static int impl_node_set_io(void *object, uint32_t id, void *data, size_t size)
+ 	return 0;
+ }
+ 
++static void mix_port_deactivate(struct port *port)
++{
++	if (port->active) {
++		spa_list_remove(&port->mix_link);
++		port->active = false;
++	}
++}
++
++static int do_flush(struct spa_loop *loop, bool async, uint32_t seq,
++		const void *data, size_t size, void *user_data)
++{
++	struct impl *this = user_data;
++	struct port *port, *t;
++
++	spa_list_for_each_safe(port, t, &this->mix_list, mix_link) {
++		port->ramp_down = 0;
++		port->ramp_up = this->n_curve;
++		if (port->removing)
++			mix_port_deactivate(port);
++	}
++	return 0;
++}
++
+ static int impl_node_send_command(void *object, const struct spa_command *command)
+ {
+ 	struct impl *this = object;
+@@ -181,6 +239,12 @@ static int impl_node_send_command(void *object, const struct spa_command *comman
+ 	case SPA_NODE_COMMAND_Pause:
+ 		this->started = false;
+ 		break;
++	case SPA_NODE_COMMAND_Flush:
++		spa_loop_locked(this->data_loop, do_flush, 0, NULL, 0, this);
++		break;
++	case SPA_NODE_COMMAND_ParamBegin:
++	case SPA_NODE_COMMAND_ParamEnd:
++		break;
+ 	default:
+ 		return -ENOTSUP;
+ 	}
+@@ -243,13 +307,22 @@ impl_node_set_callbacks(void *object,
+ 
+ static struct port *get_free_port(struct impl *this)
+ {
+-	struct port *port;
+-	if (!spa_list_is_empty(&this->free_list)) {
+-		port = spa_list_first(&this->free_list, struct port, link);
+-		spa_list_remove(&port->link);
+-	} else {
+-		port = calloc(1, sizeof(struct port));
++	struct port *port, *tmp;
++	uint32_t pred_size;
++
++	pred_size = sizeof(double) * this->n_pred_order;
++
++	spa_list_for_each_safe(port, tmp, &this->free_list, link) {
++		if (!port->active) {
++			spa_list_remove(&port->link);
++			spa_memzero(port, sizeof(struct port));
++			goto done;
++		}
+ 	}
++	port = calloc(1, sizeof(struct port) + pred_size * 2);
++done:
++	port->coef = SPA_PTROFF(port, sizeof(struct port), double);
++	port->state = SPA_PTROFF(port->coef, pred_size, double);
+ 	return port;
+ }
+ 
+@@ -312,7 +385,7 @@ impl_node_remove_port(void *object, enum spa_direction direction, uint32_t port_
+ 		if (--this->n_formats == 0)
+ 			this->have_format = false;
+ 	}
+-	spa_memzero(port, sizeof(struct port));
++	clear_buffers(this, port);
+ 	spa_list_append(&this->free_list, &port->link);
+ 
+ 	spa_log_debug(this->log, "%p: remove port %d:%d", this,
+@@ -458,8 +531,17 @@ next:
+ static int clear_buffers(struct impl *this, struct port *port)
+ {
+ 	uint32_t i, j;
++	struct port *outport = GET_OUT_PORT(this, 0);
+ 
+ 	spa_log_debug(this->log, "%p: clear buffers %p %d", this, port, port->n_buffers);
++
++	if (this->passthrough_port == port && port != outport) {
++		spa_log_debug(this->log, "%p: restore buffers %p %d", this, outport, outport->n_buffers);
++		for (i = 0; i < outport->n_buffers; i++) {
++			struct buffer *b = &outport->buffers[i];
++			*b->buffer = b->buf;
++		}
++	}
+ 	for (i = 0; i < port->n_buffers; i++) {
+ 		struct buffer *b = &port->buffers[i];
+ 		if (SPA_FLAG_IS_SET(b->flags, BUFFER_FLAG_MAPPED)) {
+@@ -474,6 +556,8 @@ static int clear_buffers(struct impl *this, struct port *port)
+ 			SPA_FLAG_CLEAR(b->flags, BUFFER_FLAG_MAPPED);
+ 		}
+ 	}
++	free(port->buffers);
++	port->buffers = NULL;
+ 	port->n_buffers = 0;
+ 	spa_list_init(&port->queue);
+ 	return 0;
+@@ -627,16 +711,36 @@ impl_node_port_use_buffers(void *object,
+ 
+ 	clear_buffers(this, port);
+ 
++	if (n_buffers > 0) {
++		size_t buffers_size = n_buffers * sizeof(struct buffer);
++		size_t total_datas = 0;
++		void **datas;
++
++		for (i = 0; i < n_buffers; i++) {
++			if (buffers[i]->n_datas > MAX_DATAS) {
++				res = -ENOSPC;
++				goto error;
++			}
++			total_datas += buffers[i]->n_datas;
++		}
++
++		port->buffers = calloc(1, buffers_size + total_datas * sizeof(void*));
++		if (port->buffers == NULL) {
++			res = -errno;
++			goto error;
++		}
++		datas = SPA_PTROFF(port->buffers, buffers_size, void*);
++		for (i = 0; i < n_buffers; i++) {
++			port->buffers[i].datas = datas;
++			datas += buffers[i]->n_datas;
++		}
++	}
++
+ 	for (i = 0; i < n_buffers; i++) {
+ 		struct buffer *b;
+ 		uint32_t n_datas = buffers[i]->n_datas;
+ 		struct spa_data *d = buffers[i]->datas;
+ 
+-		if (n_datas > MAX_DATAS) {
+-			res = -ENOSPC;
+-			goto error;
+-		}
+-
+ 		b = &port->buffers[i];
+ 		b->buffer = buffers[i];
+ 		b->flags = 0;
+@@ -703,14 +807,58 @@ static int do_port_set_io(struct spa_loop *loop, bool async, uint32_t seq,
+ {
+ 	struct io_info *info = user_data;
+ 	struct port *port = info->port;
++	struct impl *impl = info->impl;
+ 
+-	if (info->data == NULL || info->size < sizeof(struct spa_io_buffers)) {
++	if ((info->data == NULL || info->size < sizeof(struct spa_io_buffers))) {
+ 		port->io[0] = NULL;
+ 		port->io[1] = NULL;
+-		if (port->active) {
+-			spa_list_remove(&port->mix_link);
+-			port->active = false;
++		if (port->removing)
++			return 0;
++		port->removing = true;
++
++		if (port->direction == SPA_DIRECTION_INPUT &&
++		    port->last_buffer < port->n_buffers) {
++			struct buffer *buf = &port->buffers[port->last_buffer];
++			uint32_t offs, size, order, hist;
++			float *s;
++			struct spa_data *bd = &buf->buffer->datas[0];
++			bool fading;
++
++			offs = SPA_MIN(bd->chunk->offset, bd->maxsize);
++			size = SPA_MIN(bd->maxsize - offs, bd->chunk->size);
++			size /= sizeof(float);
++
++			hist = SPA_MIN(size, impl->n_pred_hist);
++			offs += (size - hist) * sizeof(float);
++
++			s = SPA_PTROFF(bd->data, offs, float);
++
++			/* check if the buffer was completely faded to silence */
++			fading = SPA_FLAG_IS_SET(bd->chunk->flags, SPA_CHUNK_FLAG_FADE);
++			if (fading && hist > 0)
++				fading = s[hist-1] == 0.0f;
++
++			if (!fading) {
++				/* was not faded out, start extrapolation and
++				 * fade out */
++				order = SPA_MIN(impl->n_pred_order, hist / 4);
++
++				spa_burg_pred_fit(&port->pred, s, hist,
++						impl->pred_threshold, port->state,
++						port->coef, order);
++				port->ramp_down = impl->n_curve;
++			} else {
++				/* was faded out */
++				port->ramp_down = 0;
++			}
++			spa_log_info(impl->log, "fade-out %d:%u %u/%u/%u %d", port->direction,
++					port->id, port->ramp_up, port->ramp_down, impl->n_curve,
++					port->pred.n_coef);
++		} else {
++			port->ramp_down = 0;
+ 		}
++		if (port->ramp_down == 0)
++			mix_port_deactivate(port);
+ 	} else {
+ 		if (info->size >= sizeof(struct spa_io_async_buffers)) {
+ 			struct spa_io_async_buffers *ab = info->data;
+@@ -720,8 +868,12 @@ static int do_port_set_io(struct spa_loop *loop, bool async, uint32_t seq,
+ 			port->io[0] = info->data;
+ 			port->io[1] = info->data;
+ 		}
++		spa_log_info(impl->log, "fade-in %d:%u %u/%u/%u", port->direction, port->id,
++				port->ramp_up, port->ramp_down, impl->n_curve);
++		port->removing = false;
++		port->ramp_up = 0;
+ 		if (port->direction == SPA_DIRECTION_INPUT && !port->active) {
+-			spa_list_append(&info->impl->mix_list, &port->mix_link);
++			spa_list_append(&impl->mix_list, &port->mix_link);
+ 			port->active = true;
+ 		}
+ 	}
+@@ -777,16 +929,72 @@ static int impl_node_port_reuse_buffer(void *object, uint32_t port_id, uint32_t
+ 	return queue_buffer(this, port, &port->buffers[buffer_id]);
+ }
+ 
++static void rebuild_curve(struct impl *this, uint32_t rate)
++{
++	uint32_t i, n;
++	struct port *port;
++
++	if (rate == 0)
++		rate = 48000;
++	if (rate == this->curve_rate)
++		return;
++
++	n = SPA_MIN((uint32_t)(this->fade_duration * rate), MAX_CURVE);
++	this->curve_rate = rate;
++	this->n_curve = n;
++	for (i = 0; i < n; i++)
++		this->curve[i] = (float)(0.5 + 0.5 * cos(M_PI + M_PI * i / n));
++
++	/* Keep in-progress fades within the new curve length */
++	spa_list_for_each(port, &this->mix_list, mix_link) {
++		if (port->ramp_up > n)
++			port->ramp_up = n;
++		if (port->ramp_down > n)
++			port->ramp_down = n;
++	}
++	spa_log_debug(this->log, "%p: fade curve rate:%u samples:%u", this, rate, n);
++}
++
++static void ramp_up(struct impl *this, float *dst, uint32_t size, struct ramp_info *ri)
++{
++	uint32_t i, c;
++	struct port *port = ri->port;
++
++	spa_log_trace(this->log, "fade-in %u/%u", port->ramp_up, this->n_curve);
++
++	for (c = port->ramp_up, i = 0; i < size && c < this->n_curve; i++, c++)
++		dst[i] += ri->data[i] * this->curve[c];
++	for (; i < size; i++)
++		dst[i] += ri->data[i];
++	port->ramp_up = c;
++}
++
++static void ramp_down(struct impl *this, float *dst, uint32_t size, struct ramp_info *ri)
++{
++	uint32_t i, c;
++	struct port *port = ri->port;
++
++	spa_log_trace(this->log, "fade-out %u", port->ramp_down);
++
++	for (c = port->ramp_down, i = 0; i < size && c > 0; i++, c--)
++		dst[i] += spa_burg_pred_next(&port->pred) * this->curve[c-1];
++
++	port->ramp_down = c;
++	if (c == 0 && port->removing)
++		mix_port_deactivate(port);
++}
++
+ static int impl_node_process(void *object)
+ {
+ 	struct impl *this = object;
+-	struct port *outport, *inport;
++	struct port *outport, *inport, *passthrough_port = NULL;
+ 	struct spa_io_buffers *outio;
+-	uint32_t n_buffers, maxsize;
+-	struct buffer **buffers;
+-	struct buffer *outb;
++	uint32_t n_buffers, maxsize, n_ramps, i;
++	struct buffer *outb, *passthrough_buffer = NULL;
++	struct ramp_info *ramps;
+ 	const void **datas;
+ 	uint32_t cycle = this->position->clock.cycle & 1;
++	uint32_t duration = this->position->clock.duration;
+ 	struct spa_data *d;
+ 
+ 	spa_return_val_if_fail(this != NULL, -EINVAL);
+@@ -795,6 +1003,10 @@ static int impl_node_process(void *object)
+ 	if ((outio = outport->io[cycle]) == NULL)
+ 		return -EIO;
+ 
++	/* fade.duration is in seconds; rebuild when the graph rate changes */
++	if (SPA_LIKELY(this->position))
++		rebuild_curve(this, this->position->clock.rate.denom);
++
+ 	spa_log_trace_fp(this->log, "%p: status %p %d %d",
+ 			this, outio, outio->status, outio->buffer_id);
+ 
+@@ -807,43 +1019,71 @@ static int impl_node_process(void *object)
+ 		outio->buffer_id = SPA_ID_INVALID;
+ 	}
+ 
+-	buffers = this->mix_buffers;
+ 	datas = this->mix_datas;
+-	n_buffers = 0;
++	ramps = this->ramp_info;
++	n_buffers = n_ramps = 0;
+ 
+-	maxsize = UINT32_MAX;
++	maxsize = duration * sizeof(float);
+ 
+ 	spa_list_for_each(inport, &this->mix_list, mix_link) {
+-		struct spa_io_buffers *inio = inport->io[cycle];
+-		struct buffer *inb;
++		struct spa_io_buffers *inio;
++		struct buffer *inb = NULL;
+ 		struct spa_data *bd;
+ 		uint32_t size, offs;
++		float *s;
+ 
+-		if (inio->buffer_id >= inport->n_buffers ||
++		if (SPA_UNLIKELY((inio = inport->io[cycle]) == NULL)) {
++			spa_log_trace_fp(this->log, "%p: skip input id:%d io:%p/%p/%d ramp:%d/%d",
++					this, inport->id, inport->io[0], inport->io[1], cycle,
++					inport->ramp_up, inport->ramp_down);
++		}
++		else if (inio->buffer_id >= inport->n_buffers ||
+ 		    inio->status != SPA_STATUS_HAVE_DATA) {
+-			spa_log_trace_fp(this->log, "%p: skip input idx:%d "
+-					"io:%p status:%d buf_id:%d n_buffers:%d", this,
+-				inport->id, inio, inio->status, inio->buffer_id, inport->n_buffers);
+-			continue;
++			spa_log_trace_fp(this->log, "%p: skip input id:%d "
++					"io:%p status:%d buf_id:%d n_buffers:%d ramp:%d/%d", this,
++				inport->id, inio, inio->status, inio->buffer_id, inport->n_buffers,
++				inport->ramp_up, inport->ramp_down);
++		} else {
++			inb = &inport->buffers[inio->buffer_id];
+ 		}
+-
+-		inb = &inport->buffers[inio->buffer_id];
+-		bd = &inb->buffer->datas[0];
+-
+-		offs = SPA_MIN(bd->chunk->offset, bd->maxsize);
+-		size = SPA_MIN(bd->maxsize - offs, bd->chunk->size);
+-		maxsize = SPA_MIN(maxsize, size);
+-
+-		spa_log_trace_fp(this->log, "%p: mix input %d %p->%p %d %d/%d %d:%d/%d %u", this,
+-				inport->id, inio, outio, inio->status, inio->buffer_id, inport->n_buffers,
+-				offs, size, (int)sizeof(float),
+-				bd->chunk->flags);
+-
+-		if (!SPA_FLAG_IS_SET(bd->chunk->flags, SPA_CHUNK_FLAG_EMPTY)) {
+-			datas[n_buffers] = SPA_PTROFF(bd->data, offs, void);
+-			buffers[n_buffers++] = inb;
++		if (inb != NULL) {
++			bd = &inb->buffer->datas[0];
++
++			offs = SPA_MIN(bd->chunk->offset, bd->maxsize);
++			size = SPA_MIN(bd->maxsize - offs, bd->chunk->size);
++			maxsize = SPA_MIN(maxsize, size);
++			s = SPA_PTROFF(bd->data, offs, float);
++
++			spa_log_trace_fp(this->log, "%p: mix input %d %p->%p %d %d/%d %d:%d/%d %u", this,
++					inport->id, inio, outio, inio->status, inio->buffer_id, inport->n_buffers,
++					offs, size, (int)sizeof(float),
++					bd->chunk->flags);
++
++			if (SPA_UNLIKELY(inport->ramp_up < this->n_curve)) {
++				if (SPA_FLAG_IS_SET(bd->chunk->flags, SPA_CHUNK_FLAG_FADE) &&
++				    size > 0 && s[0] == 0.0f)
++					/* new buffer was fade in from silence, complete ramp-up */
++					inport->ramp_up = this->n_curve;
++			}
++			if (SPA_UNLIKELY(inport->ramp_up < this->n_curve)) {
++				struct ramp_info *ri = &ramps[n_ramps++];
++				ri->port = inport;
++				ri->ramp_dir = 1;
++				ri->data = s;
++			} else {
++				datas[n_buffers++] = s;
++				passthrough_buffer = inb;
++				passthrough_port = inport;
++			}
++			inport->last_buffer = inio->buffer_id;
++			inio->status = SPA_STATUS_NEED_DATA;
++		}
++		if (inport->ramp_down > 0) {
++			/* removed port, ramp down */
++			struct ramp_info *ri = &ramps[n_ramps++];
++			ri->port = inport;
++			ri->ramp_dir = -1;
+ 		}
+-		inio->status = SPA_STATUS_NEED_DATA;
+ 	}
+ 
+ 	outb = dequeue_buffer(this, outport);
+@@ -856,26 +1096,40 @@ static int impl_node_process(void *object)
+ 					suppressed, outport->n_buffers);
+ 		return -EPIPE;
+ 	}
+-
+ 	d = outb->buf.datas;
+ 
+-	if (n_buffers == 1 && SPA_FLAG_IS_SET(d[0].flags, SPA_DATA_FLAG_DYNAMIC)) {
++	if (n_buffers == 1 && SPA_FLAG_IS_SET(d[0].flags, SPA_DATA_FLAG_DYNAMIC) && n_ramps == 0) {
+ 		spa_log_trace_fp(this->log, "%p: %d passthrough", this, n_buffers);
+-		*outb->buffer = *buffers[0]->buffer;
++		*outb->buffer = *passthrough_buffer->buffer;
++		this->passthrough_port = passthrough_port;
+ 	} else {
++		bool empty = n_buffers == 0 && n_ramps == 0;
++		float *dst = d[0].data;
++		uint32_t dst_samples;
++
++		this->passthrough_port = NULL;
+ 		*outb->buffer = outb->buf;
+ 
+ 		maxsize = SPA_MIN(maxsize, d[0].maxsize);
++		dst_samples = maxsize / sizeof(float);
+ 
+ 		d[0].chunk->offset = 0;
+ 		d[0].chunk->size = maxsize;
+ 		d[0].chunk->stride = sizeof(float);
+-		SPA_FLAG_UPDATE(d[0].chunk->flags, SPA_CHUNK_FLAG_EMPTY, n_buffers == 0);
++		SPA_FLAG_UPDATE(d[0].chunk->flags, SPA_CHUNK_FLAG_EMPTY, empty);
++		SPA_FLAG_UPDATE(d[0].chunk->flags, SPA_CHUNK_FLAG_FADE, n_ramps > 0);
+ 
+-		spa_log_trace_fp(this->log, "%p: %d mix %d", this, n_buffers, maxsize);
++		spa_log_trace_fp(this->log, "%p: %d mix %d %u", this, n_buffers, maxsize, n_ramps);
+ 
+-		mix_ops_process(&this->ops, d[0].data,
+-				datas, n_buffers, maxsize / sizeof(float));
++		mix_ops_process(&this->ops, dst, datas, n_buffers, dst_samples);
++
++		for (i = 0; i < n_ramps; i++) {
++			struct ramp_info *ri = &ramps[i];
++			if (ri->ramp_dir < 0)
++				ramp_down(this, dst, dst_samples, ri);
++			else
++				ramp_up(this, dst, dst_samples, ri);
++		}
+ 	}
+ 
+ 	outio->buffer_id = outb->id;
+@@ -928,9 +1182,11 @@ static int impl_clear(struct spa_handle *handle)
+ 
+ 	this = (struct impl *) handle;
+ 
++	clear_buffers(this, GET_OUT_PORT(this, 0));
+ 	spa_list_insert_list(&this->free_list, &this->port_list);
+ 	spa_list_consume(port, &this->free_list, link) {
+ 		spa_list_remove(&port->link);
++		clear_buffers(this, port);
+ 		free(port);
+ 	}
+ 	return 0;
+@@ -977,11 +1233,24 @@ impl_init(const struct spa_handle_factory *factory,
+ 		this->max_align = SPA_MIN(MAX_ALIGN, spa_cpu_get_max_align(this->cpu));
+ 	}
+ 
++	this->fade_duration = FADE_DURATION;
++	this->n_pred_hist = FADE_PRED_HIST;
++	this->n_pred_order = FADE_PRED_ORDER;
++	this->pred_threshold = FADE_PRED_THRESHOLD;
++
+ 	for (i = 0; info && i < info->n_items; i++) {
+ 		const char *k = info->items[i].key;
+ 		const char *s = info->items[i].value;
+ 		if (spa_streq(k, "clock.quantum-limit"))
+ 			spa_atou32(s, &this->quantum_limit, 0);
++		if (spa_streq(k, "fade.duration"))
++			spa_atof(s, &this->fade_duration);
++		if (spa_streq(k, "fade.predict.threshold"))
++			spa_atod(s, &this->pred_threshold);
++		if (spa_streq(k, "fade.predict.history"))
++			spa_atou32(s, &this->n_pred_hist, 0);
++		if (spa_streq(k, "fade.predict.order"))
++			spa_atou32(s, &this->n_pred_order, 0);
+ 	}
+ 
+ 	spa_hook_list_init(&this->hooks);
+@@ -1021,6 +1290,8 @@ impl_init(const struct spa_handle_factory *factory,
+ 
+ 	spa_list_init(&port->queue);
+ 
++	rebuild_curve(this, 48000);
++
+ 	return 0;
+ }
+ 
+diff --git a/src/pipewire/impl-node.c b/src/pipewire/impl-node.c
+index ff2da53..80239b3 100644
+--- a/src/pipewire/impl-node.c
++++ b/src/pipewire/impl-node.c
+@@ -291,10 +291,14 @@ static void node_deactivate(struct pw_impl_node *this)
+ 	spa_list_for_each(port, &this->input_ports, link) {
+ 		spa_list_for_each(link, &port->links, input_link)
+ 			pw_impl_link_deactivate(link);
++		spa_node_send_command(port->mix,
++			&SPA_NODE_COMMAND_INIT(SPA_NODE_COMMAND_Flush));
+ 	}
+ 	spa_list_for_each(port, &this->output_ports, link) {
+ 		spa_list_for_each(link, &port->links, output_link)
+ 			pw_impl_link_deactivate(link);
++		spa_node_send_command(port->mix,
++			&SPA_NODE_COMMAND_INIT(SPA_NODE_COMMAND_Flush));
+ 	}
+ 	pw_context_thaw_recalc_graph(this->context, "node deactivate");
+ }

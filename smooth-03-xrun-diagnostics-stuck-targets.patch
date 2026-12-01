@@ -1,0 +1,108 @@
+Upstream-Subject: impl-node: make xrun diagnostics see stuck NOT_TRIGGERED targets
+Upstream PipeWire master commit 4fc2b60 (for https://gitlab.freedesktop.org/pipewire/pipewire/-/work_items/5408), unmodified.
+
+From 9f429ad4a746c5a8d055d78d2b97bfede6589e34 Mon Sep 17 00:00:00 2001
+From: Sebastian <sebion7125@gmail.com>
+Date: Fri, 31 Jul 2026 19:18:59 +0200
+Subject: [PATCH] impl-node: make xrun diagnostics see stuck NOT_TRIGGERED
+ targets
+
+debug_xrun_graph only printed targets in TRIGGERED or AWAKE state -
+nodes that were signaled but did not finish. A cycle can also fail
+because a target was NEVER signaled: when one of its required
+contributors went away without delivering its trigger, the target
+stays NOT_TRIGGERED with pending > 0 and the cycle cannot complete.
+That case was invisible: it is not counted as a follower xrun on
+reset (only TRIGGERED/AWAKE are), and the graph dump filtered it out.
+
+Print such stuck targets (and INACTIVE ones, so culprit and victim
+show up in the same dump), and dump the graph state from node_xrun
+when a driving node reports a device xrun - at that moment the
+accounting paths have no error to report, yet the stuck counter that
+starved the device is right there in the target list. The dump is
+forced to info level there; the device-xrun message itself is already
+ratelimited by the same limiter, which would otherwise push the dump
+below visibility.
+
+Found while chasing one device xrun per stream teardown on a USB
+batch device (ESI Gigaport eX, 128/48000): the dump immediately named
+the stuck target with pending:1/6 and signal_time == prev_signal_time,
+which the follow-up fixes address.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+(cherry picked from commit 4fc2b60163560c008bcc8d09cb50932eea115130)
+---
+ src/pipewire/impl-node.c | 32 ++++++++++++++++++++++++++++----
+ 1 file changed, 28 insertions(+), 4 deletions(-)
+
+diff --git a/src/pipewire/impl-node.c b/src/pipewire/impl-node.c
+index 80239b3..793b65e 100644
+--- a/src/pipewire/impl-node.c
++++ b/src/pipewire/impl-node.c
+@@ -1386,13 +1386,14 @@ static inline void debug_xrun_target(struct pw_impl_node *driver,
+ 		str_status(status), suppressed);
+ }
+ 
+-static inline void debug_xrun_graph(struct pw_impl_node *driver, uint64_t nsec, uint32_t old_status)
++static inline void debug_xrun_graph(struct pw_impl_node *driver, uint64_t nsec, uint32_t old_status,
++		bool force_info)
+ {
+-	int suppressed;
++	int suppressed = 0;
+ 	enum spa_log_level level = SPA_LOG_LEVEL_DEBUG;
+ 	struct pw_node_target *t;
+ 
+-	if ((suppressed = spa_ratelimit_test(&driver->rt.rate_limit, nsec)) >= 0)
++	if (force_info || (suppressed = spa_ratelimit_test(&driver->rt.rate_limit, nsec)) >= 0)
+ 		level = SPA_LOG_LEVEL_INFO;
+ 
+ 	pw_log(level, "(%s-%u) graph xrun %s (%d suppressed)",
+@@ -1416,6 +1417,22 @@ static inline void debug_xrun_graph(struct pw_impl_node *driver, uint64_t nsec,
+ 					a->finish_time - a->awake_time,
+ 					str_status(status));
+ 
++		} else if ((status == PW_NODE_ACTIVATION_NOT_TRIGGERED && state->pending > 0) ||
++			   status == PW_NODE_ACTIVATION_INACTIVE) {
++			/* NOT_TRIGGERED with pending left means the node was never
++			 * signaled this cycle: one of its required contributors
++			 * went away without delivering its trigger (e.g. an
++			 * INACTIVE node that was deactivated by its owner but
++			 * whose required contribution was not yet removed).
++			 * Print INACTIVE targets too so culprit and victim show
++			 * up in the same dump. */
++			pw_log(level, "(%s-%u) xrun stuck state:%p pending:%d/%d s:%"PRIu64
++					" prev_s:%"PRIu64" status:%s",
++					t->name, t->id, state,
++					state->pending, state->required,
++					a->signal_time,
++					a->prev_signal_time,
++					str_status(status));
+ 		}
+ 	}
+ }
+@@ -2150,7 +2167,7 @@ static int node_ready(void *data, int status)
+ 			 * emitted */
+ 			if (old_status != PW_NODE_ACTIVATION_TRIGGERED) {
+ 				/* otherwise, something was wrong and we debug */
+-				debug_xrun_graph(node, nsec, old_status);
++				debug_xrun_graph(node, nsec, old_status, false);
+ 				pw_impl_node_rt_emit_incomplete(driver);
+ 			}
+ 			SPA_FLAG_SET(cl->flags, SPA_IO_CLOCK_FLAG_XRUN_RECOVER);
+@@ -2298,6 +2315,13 @@ static int node_xrun(void *data, uint64_t trigger, uint64_t delay, struct spa_po
+ 				rate.num, rate.denom, a->xrun_count,
+ 				trigger, delay, a->max_delay,
+ 				suppressed);
++		/* device xrun on a driver: dump the graph state so we can
++		 * see WHICH target kept the cycle from completing (stuck
++		 * pending counters are invisible in the accounting paths:
++		 * a NOT_TRIGGERED target is not counted as a follower xrun,
++		 * yet it is exactly what starves the device) */
++		if (this->driving)
++			debug_xrun_graph(this, nsec, SPA_ATOMIC_LOAD(a->status), true);
+ 	}
+ 
+ 	pw_impl_node_rt_emit_xrun(this);
+-- 
+2.43.0
+
