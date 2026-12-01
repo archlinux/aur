@@ -1,6 +1,6 @@
 # Maintainer: huochenghai <huochenghai@gmail.com>
 pkgname="sparkle-bin"
-pkgver="1.26.10"
+pkgver="1.26.11"
 pkgrel=1
 pkgdesc="Another Mihomo GUI"
 arch=("x86_64" "aarch64")
@@ -14,9 +14,9 @@ provides=("sparkle=${pkgver}")
 conflicts=('sparkle' 'sparkle-git' 'sparkle-electron-git')
 license=("GPL-3.0-only")
 source=("https://github.com/xishang0128/sparkle/releases/download/${pkgver}/sparkle-linux-${pkgver}-amd64.deb")
-sha256sums=('e317eff80b36a4ee59d769068415d506e09760bffba18ab690d6cf621f818c98')
+sha256sums=('f3fa79e40a143edcaa59b5e12036ea3702a7519f530c31da519dcf94968be132')
+sha256sums_aarch64=('04944e48829ad59bb10eb1a339a2a789c3fced8d1afccc407bac7dba11070332')
 source_aarch64=("https://github.com/xishang0128/sparkle/releases/download/${pkgver}/sparkle-linux-${pkgver}-arm64.deb")
-sha256sums_aarch64=('66f2e76ddb1ef9a3b205ee8561df74635457cbb36a7b22a23c4d14ad2ba2a6ee')
 
 prepare() {
         if [ "$CARCH" = "aarch64" ]; then
