@@ -1,0 +1,19 @@
+pkgbase = terminal-toys-bin
+	pkgdesc = Screensavers for your terminal
+	pkgver = 0.9.0
+	pkgrel = 1
+	url = https://github.com/seebass22/terminal-toys
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	provides = terminal-toys
+	conflicts = terminal-toys
+	options = !debug
+	source_x86_64 = terminal-toys-bin-0.9.0-x86_64.tar.xz::https://github.com/seebass22/terminal-toys/releases/download/v0.9.0/terminal-toys-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 66410b06aad1a05f242b8a07e8e214658c26f364484e0cdc35ee5822566976d3
+	source_aarch64 = terminal-toys-bin-0.9.0-aarch64.tar.xz::https://github.com/seebass22/terminal-toys/releases/download/v0.9.0/terminal-toys-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = a8e328c33ae2cc38bc805debe149dea9dbd26135441ae1f3c874caaa4f6ef4ae
+
+pkgname = terminal-toys-bin
