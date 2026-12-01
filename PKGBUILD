@@ -1,7 +1,7 @@
 pkgname=python-build123d
-_build_fragment="tag=v0.13.0"
+_build_fragment="tag=v0.12.0"
 pkgdesc="A python CAD programming library"
-pkgver=0.13.0
+pkgver=0.12.0
 pkgrel=1
 arch=('any')
 url="https://github.com/gumyr/build123d"
@@ -33,11 +33,10 @@ python-wheel
 checkdepends=(
 gnu-free-fonts
 python-pytest
+python-bd_materials
 )
-#_name=${pkgname#python-}
 source=("git+https://github.com/gumyr/build123d#${_build_fragment}")
-#source=("https://files.pythonhosted.org/packages/source/${_name::1}/${_name//-/_}/${_name//-/_}-$pkgver.tar.gz")
-b2sums=('b07bae5fe99ac1b6b36fe13729f732ac30d4eede513237a206a8eb109545e1c7f2fb4edc992087bac95b4a8c45fbc7c350c82a6cf34a8a59d201a90b11c2a1a3')
+b2sums=('88341de821aaafa7148ada956a7f5b5266a2a9a26b5abec3ddcedf2b3005861e600932959aaba8ba9dab257755ecad596d832fba448e6e690ad6b3a9a4e638f7')
 
 pkgver() {
   cd build123d

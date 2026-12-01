@@ -1,4 +1,5 @@
 *.log
+*.zst
 src/
 pkg/
 build123d/
