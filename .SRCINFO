@@ -1,6 +1,6 @@
 pkgbase = qqtui
 	pkgdesc = Terminal frontend using the native Linux QQ service
-	pkgver = 0.1.6
+	pkgver = 0.1.7
 	pkgrel = 1
 	url = https://github.com/w568w/qqtui
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = qqtui
 	optdepends = xclip: X11 clipboard
 	optdepends = xdg-utils: open files and links in external applications
 	options = !lto
-	source = qqtui-0.1.6.tar.gz::https://github.com/w568w/qqtui/archive/refs/tags/v0.1.6.tar.gz
-	sha256sums = a470c431280406d3df60389f121d7fc9fcf89630cfc7bd91e386091ab3a383a4
+	source = qqtui-0.1.7.tar.gz::https://github.com/w568w/qqtui/archive/refs/tags/v0.1.7.tar.gz
+	sha256sums = fe4ce18d555f9e0a2742c64af9dd207704a7c590fe8ec8f3c2e4bc68bd13dc56
 
 pkgname = qqtui
