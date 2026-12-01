@@ -1,6 +1,6 @@
 pkgbase = blivet-gui-git
 	pkgdesc = GUI tool for storage configuration
-	pkgver = 2.6.0.r468.gbcafe05
+	pkgver = 2.6.0.r491.g89e7e77
 	pkgrel = 1
 	url = https://github.com/storaged-project/blivet-gui
 	arch = any
