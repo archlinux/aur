@@ -1,6 +1,6 @@
 pkgbase = ddns-watchdog-bin
 	pkgdesc = Dynamic DNS client for DNSPod, AliDNS, Cloudflare and Huawei Cloud
-	pkgver = 2.0.1
+	pkgver = 2.0.2
 	pkgrel = 1
 	url = https://github.com/y1jiong/ddns-watchdog
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = ddns-watchdog-bin
 	provides = ddns-watchdog
 	conflicts = ddns-watchdog
 	options = !debug
-	source_x86_64 = ddns-watchdog-bin-2.0.1-x86_64.tar.xz::https://github.com/y1jiong/ddns-watchdog/releases/download/v2.0.1/ddns-watchdog-client-2.0.1-linux-amd64.tar.xz
-	sha256sums_x86_64 = 52e9c7bf78896f0a341624dbf51af66f2a0eb825726af67079d2ab3d52973201
-	source_aarch64 = ddns-watchdog-bin-2.0.1-aarch64.tar.xz::https://github.com/y1jiong/ddns-watchdog/releases/download/v2.0.1/ddns-watchdog-client-2.0.1-linux-arm64.tar.xz
-	sha256sums_aarch64 = 9b8d12c12495cbe261fc672e3da85963ffffddc2c115538ebd4c7b98dba43cba
+	source_x86_64 = ddns-watchdog-bin-2.0.2-x86_64.tar.xz::https://github.com/y1jiong/ddns-watchdog/releases/download/v2.0.2/ddns-watchdog-client-2.0.2-linux-amd64.tar.xz
+	sha256sums_x86_64 = a817e7fef8069a7220554873d620d6fd347aa51b9e1d326d1804d48ed7b83f9d
+	source_aarch64 = ddns-watchdog-bin-2.0.2-aarch64.tar.xz::https://github.com/y1jiong/ddns-watchdog/releases/download/v2.0.2/ddns-watchdog-client-2.0.2-linux-arm64.tar.xz
+	sha256sums_aarch64 = 442ae8f46a3574fe7d9dfc566aabf04398f2eddbc4cca1556d36e843f3ecdac4
 
 pkgname = ddns-watchdog-bin
