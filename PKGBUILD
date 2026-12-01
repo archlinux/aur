@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=fieldcraft
-pkgver=0.8.1
+pkgver=0.9.1
 pkgrel=1
 url="https://tangency-labs.github.io/$pkgname/"
 _url="https://github.com/tangency-labs/$pkgname"
@@ -13,7 +13,7 @@ depends=(glibc # libc.so libm.so
 makedepends=(cargo)
 _archive="$pkgname-$pkgver"
 source=("$_url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('08281721ac0685db4c1b6d43d340ae6427af9d9206eb69da2c6c7c26a3bdf6af')
+sha256sums=('564ef79a497d0a0e8e85c2ffb527307edb59cccdc497d8f8fdfef6fe449afee7')
 
 _srcenv() {
 	cd "$_archive"
