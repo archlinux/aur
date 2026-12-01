@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=cardelino
-_pkgver=1.14.0
+_pkgver=1.16.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -35,8 +35,8 @@ optdepends=(
   r-vgam
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('d059162a3cd68ef119ef9ef20db3478c')
-b2sums=('01d81b3039d04780264db8dc4da888e2ee070efb400bada46557fd4ce283db6158bfd06b0863023ea27c8992fc12ccfad6feb568f1c8d256d23a093db458d91b')
+md5sums=('58db5429e26aa0c80608b4989fd59d37')
+b2sums=('4ffc539af181646c53ee7885a1e1043747fe1a6a71b7299c8079f9a593c107b5cb3e2f01aa6328420744249b2f911e8bc836aa0d25aa26311c4c21e23e74a2f7')
 
 build() {
   mkdir build
