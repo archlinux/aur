@@ -1,4 +1,5 @@
 # Maintainer: Manish Khadka <manish.khadka@tutanota.com>
+# Keywords: terraform opentofu compliance policy-as-code iac
 
 pkgname=ctfkit
 pkgver=0.11.1
