@@ -1,11 +1,11 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=toastui
-_pkgver=0.4.0
+_pkgver=0.4.1
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
-pkgdesc="Interactive Tables, Calendars and Charts for the Web"
+pkgdesc="Interactive Tables, Calendars, Charts and Editor for the Web"
 arch=(any)
 url="https://cran.r-project.org/package=$_pkgname"
 license=('MIT')
@@ -30,8 +30,8 @@ optdepends=(
   r-tinytest
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('85097a28ee748855055d7275a62f3bde')
-b2sums=('44a7a9a14236275d4dbcdcaf1496f8af0ec8bdd43e2d964baa0d4d119acda885c6b06ea1470b7af10969a212e8cd37cb1c4c823b3ab75f90c96c3dda4e3dc71a')
+md5sums=('eb4b3fc3f6781ef378395831be92ee3e')
+b2sums=('f4bebe9d6582ba1a472f22b0aa8c2caf822010b6dc438b833750b47e9915bafd7845c95d543d620c0cf709078ef74d166f6f5a3ad84715a75073946f4b2b528e')
 
 build() {
   mkdir build
