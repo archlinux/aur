@@ -1,6 +1,6 @@
 pkgbase = convex-bin
 	pkgdesc = Self-hosted Convex backend and dashboard (prebuilt binaries)
-	pkgver = 20261121.gcf39368
+	pkgver = 20261130.ge48d3c8
 	pkgrel = 1
 	url = https://github.com/convex/convex-backend
 	install = convex-bin.install
@@ -12,20 +12,20 @@ pkgbase = convex-bin
 	depends = caddy
 	depends = gcc-libs
 	depends = glibc>=2.35
-	provides = convex-self-hosted-bin=20261121.gcf39368
+	provides = convex-self-hosted-bin=20261130.ge48d3c8
 	conflicts = convex-self-hosted-bin
-	noextract = convex-dashboard-20261121.gcf39368.zip
+	noextract = convex-dashboard-20261130.ge48d3c8.zip
 	options = !strip
 	options = !debug
-	source = convex-dashboard-20261121.gcf39368.zip::https://github.com/convex/convex-backend/releases/download/precompiled-2026-11-21-cf39368/dashboard.zip
-	source = convex-LICENSE-20261121.gcf39368.md::https://github.com/convex/convex-backend/releases/download/precompiled-2026-11-21-cf39368/LICENSE.md
+	source = convex-dashboard-20261130.ge48d3c8.zip::https://github.com/convex/convex-backend/releases/download/precompiled-2026-11-30-e48d3c8/dashboard.zip
+	source = convex-LICENSE-20261130.ge48d3c8.md::https://github.com/convex/convex-backend/releases/download/precompiled-2026-11-30-e48d3c8/LICENSE.md
 	source = convex-backend
 	source = convex-backend.service
 	source = convex-dashboard.service
 	source = convex-dashboard.Caddyfile
 	source = convex.target
 	source = SETUP.md
-	sha256sums = 70113a035882b2223f88ca68d9b8fb6405960b920ff79e45b5cb87994bf5226c
+	sha256sums = 226b1c153b0b709286b98c01e8780afdec37dba4eccd0c8a9eec6065818e0b2a
 	sha256sums = 563cea54ba1ad9d2a1b36f4a62b1ebdc3e1dcfb8776a7afee06c99aad5294588
 	sha256sums = 0b76474cc5dcd9bff93ad88102bfabbd681e144f19ba09e96f2ab81015e2db7a
 	sha256sums = 474264631a77817a3938753b3b27603a70adf8b3b2445c21c69ba168a3456824
@@ -33,9 +33,9 @@ pkgbase = convex-bin
 	sha256sums = b737ad0b86a68d10f97e50fdd68528054630a6fee0a05f152119524e84fe7fb3
 	sha256sums = c7531e58abeed63b29b5147f4e5143107d23a5d1f1d0df81f99076a862b26827
 	sha256sums = f89744275d7eb26f33f272b2a01e319737a84edeccb50deb79de11fd490a3b88
-	source_x86_64 = convex-backend-20261121.gcf39368-x86_64.zip::https://github.com/convex/convex-backend/releases/download/precompiled-2026-11-21-cf39368/convex-local-backend-x86_64-unknown-linux-gnu.zip
-	sha256sums_x86_64 = a7bf39daa91535b93a4c59943bcf5c963c3852b021f02be132145500904b5f1d
-	source_aarch64 = convex-backend-20261121.gcf39368-aarch64.zip::https://github.com/convex/convex-backend/releases/download/precompiled-2026-11-21-cf39368/convex-local-backend-aarch64-unknown-linux-gnu.zip
-	sha256sums_aarch64 = 309cab736b37e5af742cf002732d920d453681cc721934c31ff0962a0806a1d7
+	source_x86_64 = convex-backend-20261130.ge48d3c8-x86_64.zip::https://github.com/convex/convex-backend/releases/download/precompiled-2026-11-30-e48d3c8/convex-local-backend-x86_64-unknown-linux-gnu.zip
+	sha256sums_x86_64 = ebae14bd0ab6a8086f12df77c47a9e66c2e4ab04470c77bc08aa97254a80d24c
+	source_aarch64 = convex-backend-20261130.ge48d3c8-aarch64.zip::https://github.com/convex/convex-backend/releases/download/precompiled-2026-11-30-e48d3c8/convex-local-backend-aarch64-unknown-linux-gnu.zip
+	sha256sums_aarch64 = 37b7f23aa3b79223e52f30034659b311132c9f48f2d4427725574ef0f95aa0f9
 
 pkgname = convex-bin
