@@ -1,20 +1,22 @@
 pkgbase = any-sync-gui
-	pkgdesc = Cross-platform local area network synchronization tool.(Use system-wide electron)一款支持在pc与pc或移动设备之间同步文本信息或文件的应用
-	pkgver = 1.6.0
-	pkgrel = 10
+	pkgdesc = Cross-platform local area network synchronization tool.一款支持在pc与pc或移动设备之间同步文本信息或文件的应用
+	pkgver = 1.7.0
+	pkgrel = 1
 	url = https://github.com/easyhutu/any-sync-gui
 	arch = any
 	license = ISC
 	makedepends = npm
 	makedepends = nvm
 	makedepends = gendesk
-	makedepends = curl
+	makedepends = jq
 	makedepends = git
-	depends = electron25
+	depends = electron25-bin
 	conflicts = any-sync-gui
-	source = any-sync-gui-1.6.0::git+https://github.com/easyhutu/any-sync-gui#tag=v1.6.0
+	source = any-sync-gui-1.7.0.tar.gz::https://github.com/easyhutu/any-sync-gui/archive/refs/tags/v1.7.0.tar.gz
+	source = any-sync-gui.js
 	source = any-sync-gui.sh
-	sha256sums = e2a3d2cd7e299d90edcd2ea10b83aa86bbed89c39dad0a8491ca3cbe4953e18d
-	sha256sums = 291f50480f5a61bc9c68db7d44cd0412071128706baa868a9cb854f8779a1980
+	sha256sums = 9d2cdada85b921de5784b8bc47aa63a72c1c1483f080fb07645cb8bb9fada539
+	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = any-sync-gui
