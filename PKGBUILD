@@ -1,6 +1,6 @@
 # Maintainer: Raj-Jagadeesh-A-P <rajjagadeesh2006@gmail.com>
 pkgname=aino
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Offline all-in-one CLI converter for PDF, images, documents and OCR"
 arch=('any')
@@ -18,7 +18,7 @@ optdepends=(
   'typst: default PDF engine for pandoc'
 )
 source=("$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('af2c410c23bc554de7ff82c1af3a8b9913d8ebf57d5e3ff40614f885f0ce3ec3')
+sha256sums=('d086d7c8cd9ce1e4e6638b7370eeba65f893f334a5eb9e0d6263e6ce8e675e9e')
 
 package() {
   cd "$srcdir/aino-$pkgver"
