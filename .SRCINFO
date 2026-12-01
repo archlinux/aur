@@ -1,6 +1,6 @@
 pkgbase = transmission-telegram-bin
 	pkgdesc = Control Transmission through a Telegram bot
-	pkgver = 2.2.1
+	pkgver = 2.3.0
 	pkgrel = 1
 	url = https://github.com/pyed/transmission-telegram
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = transmission-telegram-bin
 	provides = transmission-telegram
 	conflicts = transmission-telegram
 	options = !debug
-	source_x86_64 = transmission-telegram-bin-2.2.1-x86_64.tar.gz::https://github.com/pyed/transmission-telegram/releases/download/v2.2.1/transmission-telegram_v2.2.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = 8b672cb107daacaf110172015b0a78b247d50659eb1780c935a5b7c283e82982
-	source_aarch64 = transmission-telegram-bin-2.2.1-aarch64.tar.gz::https://github.com/pyed/transmission-telegram/releases/download/v2.2.1/transmission-telegram_v2.2.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = f9bba1b144157134a39f5bf0f5c850ec4cacab3593f21d83edc840480a444f8e
+	source_x86_64 = transmission-telegram-bin-2.3.0-x86_64.tar.gz::https://github.com/pyed/transmission-telegram/releases/download/v2.3.0/transmission-telegram_v2.3.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 7018aba6d97ef163222c707f173ceb47953becb8c7f9ae1f06634a8ef6b03ace
+	source_aarch64 = transmission-telegram-bin-2.3.0-aarch64.tar.gz::https://github.com/pyed/transmission-telegram/releases/download/v2.3.0/transmission-telegram_v2.3.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 032395c68b046b5b244540ce643fee570e1676402b11d4b06ac12c89c20b1928
 
 pkgname = transmission-telegram-bin
