@@ -9,7 +9,7 @@
 # archives are flat (brygge, LICENSE, build-info.txt at the tar root; see release.yml's `build` job), so
 # package() installs directly from $srcdir with no subdirectory to enter.
 pkgname=brygge-bin
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=1
 pkgdesc="Carries version-control history between systems: decodes Git, Mercurial, Subversion and CVS into a verifiable IR (the release's attested binary)"
 arch=('x86_64' 'aarch64')
@@ -38,8 +38,8 @@ conflicts=('brygge')
 # .SRCINFO that AUR helpers read, and that must be correct without evaluating the PKGBUILD.
 source_x86_64=("https://github.com/prikk-vcs/brygge/releases/download/$pkgver/brygge-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("https://github.com/prikk-vcs/brygge/releases/download/$pkgver/brygge-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('5d34238cb9a56a610293fbfe2e4ea815ea90c9f8f16aaaed2d1d16ea70a3fed3')
-sha256sums_aarch64=('dd96eee3ae516042a2d37de70928a737927eb3da315512fa4db2c232c306d7a5')
+sha256sums_x86_64=('c87f2bec9c9ce3de173b863ca54095be9812f4e54fd0b5523ad2494cb4613772')
+sha256sums_aarch64=('2e3bdd411936853a388515ba7977749a79b2263a61263efa587a5b8d345cba86')
 
 package() {
     install -Dm0755 -t "$pkgdir/usr/bin/" brygge
