@@ -2,7 +2,7 @@
 # Contributor: ThePirate42 <aur at thepirate42 dot org>
 
 pkgname=datamodel-code-generator
-pkgver=0.96.0
+pkgver=0.106.0
 pkgrel=1
 pkgdesc='Generate Python models from JSON Schema, OpenAPI, JSON, and YAML'
 arch=('any')
@@ -17,7 +17,7 @@ depends=('python' 'python-argcomplete' 'python-black' 'python-genson'
 # Declare them here too so the public helper can provision its build inputs.
 makedepends=('git' 'python-build' 'python-installer' 'python-wheel'
              'python-hatchling' 'python-hatch-vcs')
-checkdepends=('python-pytest' 'python-pytest-mock' 'python-time-machine'
+checkdepends=('python-pytest' 'python-pytest-timeout' 'python-pytest-mock' 'python-time-machine'
               'python-inline-snapshot' 'python-msgspec' 'python-packaging'
               'python-httpx' 'python-jsonschema' 'python-coverage' 'python-hypothesis'
               'python-rich')
@@ -31,9 +31,15 @@ optdepends=(
   'python-openapi-spec-validator: optional OpenAPI validation'
   'python-prance: optional OpenAPI validation'
 )
-_commit=2c0111e2c46bda51d02f30af2f7fb81c630614b2
-source=("source::git+${url}.git#commit=$_commit")
-sha256sums=('SKIP')
+_commit=a636ad6543c26b3263357a7657c581f4e8f98436
+source=("source::git+${url}.git#commit=$_commit"
+        'inline-snapshot-036.patch')
+sha256sums=('SKIP' '8eba47fcffb52e7a1fbc8e9b8c201b367d6fcd01193b57abb2791e5bfb33f8d9')
+
+prepare() {
+  cd source
+  patch -Np1 -i "$srcdir/inline-snapshot-036.patch"
+}
 
 build() {
   cd source
