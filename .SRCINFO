@@ -1,6 +1,6 @@
 pkgbase = r-uniquorn
 	pkgdesc = Identification of cancer cell lines based on their weighted mutational/ variational fingerprint
-	pkgver = 2.32.0
+	pkgver = 2.34.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/Uniquorn
 	arch = any
@@ -19,7 +19,7 @@ pkgbase = r-uniquorn
 	optdepends = r-knitr
 	optdepends = r-rmarkdown
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/Uniquorn_2.32.0.tar.gz
-	sha256sums = 34417806266340e7b671584aa28ac38567715b31e5529fdbdad1977cff70e81b
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/Uniquorn_2.34.0.tar.gz
+	sha256sums = f1a93c9cfefde22329cb1688f4063b9f141b79f512d919f19b43802b1e6d2c0b
 
 pkgname = r-uniquorn
