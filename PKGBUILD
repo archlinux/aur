@@ -1,7 +1,7 @@
 # Maintainer: Byeonghoon Yoo <bhyoo@bhyoo.com>
 
 pkgname=stably-orca
-pkgver=1.4.284
+pkgver=1.4.285
 pkgrel=1
 pkgdesc='Stably AI Orca agentic coding IDE and headless runtime (built from source)'
 arch=('x86_64' 'aarch64')
@@ -50,6 +50,7 @@ optdepends=(
 makedepends=(
   'nodejs-lts-krypton'
   'python-setuptools'
+  'rust'
 )
 provides=("orca-ide=$pkgver")
 conflicts=('stably-orca-bin' 'stably-orca-git' 'orca-ide' 'orca-ide-bin')
@@ -62,7 +63,7 @@ _electronmajor=45
 # changes the payload, so pin the peeled commit of tag v$pkgver instead.
 # Version bumps must resolve `git ls-remote $url "refs/tags/v<ver>^{}"` and
 # update _commit together with pkgver and the source checksum.
-_commit=d02f63665294434d86853308bdff93e484b43ca2
+_commit=d363d41b6f31840b566b9d810ef327acf83331e0
 source=(
   "$pkgname-$pkgver-$_commit.tar.gz::$url/archive/$_commit.tar.gz"
   "pnpm-$_pnpmver.tgz::https://registry.npmjs.org/pnpm/-/pnpm-$_pnpmver.tgz"
@@ -83,7 +84,7 @@ source_aarch64=(
   "pnpm-exe-linux-arm64-$_pnpmver.tgz::https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-$_pnpmver.tgz"
 )
 sha256sums=(
-  '5485d81acde967ad2c2fc145bc37a3bf461087e464599b061f7a52f6f347f9f2'
+  '1e58f110deb06cf49705790419bf26cdbd59e2f0b838db54159e5d91b202b8ab'
   '29d1d7d99bf6ec6d0a3dbb0ec5656f0d16e997e8be676ca45c581d11cb71f753'
   '44631efb6f8fbe5356304c93437c33d008dd94653222732234ad41efb23c52a4'
   '408f13e3c31e84cd268be94241954e25ca06d6fafa1fe563d06f68485ca5b281'
@@ -184,16 +185,31 @@ replacements = [
         "require('./scripts/desktop-distribution/linux/appimage-node-runtime.cjs')\n",
     ),
     (
-        "    return import('./scripts/native-build/build-journal-file-lock.mjs').then(\n"
-        "      ({ buildJournalFileLock }) => {\n"
-        "        const lockName =\n"
-        "          context.electronPlatformName === 'win32' ? 'journal-file-lock.exe' : 'journal-file-lock'\n"
+        "    return Promise.all([\n"
+        "      import('./scripts/native-build/build-journal-file-lock.mjs').then(\n"
+        "        ({ buildJournalFileLock }) => {\n"
+        "          const lockName =\n"
+        "            context.electronPlatformName === 'win32' ? 'journal-file-lock.exe' : 'journal-file-lock'\n"
+        "          const arch = normalizeElectronArchitecture(context.arch)\n"
+        "          buildJournalFileLock(\n"
+        "            join(__dirname, '..', journalFileLockBuildDir, arch, lockName),\n"
+        "            arch,\n"
+        "            {\n"
+        "              glibcFloor: context.electronPlatformName === 'linux' ? 'desktop' : false\n"
+        "            }\n"
+        "          )\n"
+        "        }\n"
+        "      ),\n"
+        "      import('./scripts/native-build/build-orca-sidecar.mjs').then(({ buildOrcaSidecar }) => {\n"
+        "        const sidecarName =\n"
+        "          context.electronPlatformName === 'win32' ? 'orca-sidecar.exe' : 'orca-sidecar'\n"
         "        const arch = normalizeElectronArchitecture(context.arch)\n"
-        "        buildJournalFileLock(join(__dirname, '..', journalFileLockBuildDir, arch, lockName), arch, {\n"
-        "          glibcFloor: context.electronPlatformName === 'linux' ? 'desktop' : false\n"
+        "        buildOrcaSidecar(join(__dirname, '..', orcaSidecarBuildDir, arch, sidecarName), arch, {\n"
+        "          platform: context.electronPlatformName,\n"
+        "          optional: true\n"
         "        })\n"
-        "      }\n"
-        "    )\n",
+        "      })\n"
+        "    ])\n",
         "",
     ),
     (
@@ -336,6 +352,13 @@ build() {
   install -d "$HOME" "$XDG_CACHE_HOME" "$XDG_DATA_HOME" "$PNPM_HOME" \
     "$npm_config_cache" "$npm_config_store_dir" "$ELECTRON_BUILDER_CACHE"
 
+  # Build the watcher against Arch's native libc and keep electron-builder's
+  # extraResources mapping. Upstream's hook targets a portable glibc baseline.
+  CARGO_HOME="$srcdir/.cargo" cargo build --locked --release \
+    --manifest-path native/orca-sidecar/Cargo.toml
+  install -Dm755 native/orca-sidecar/target/release/orca-sidecar \
+    "native/orca-sidecar/.build/$journal_arch/orca-sidecar"
+
   "${pnpm[@]}" install --frozen-lockfile --ignore-scripts \
     --cpu=current,x64,arm64
 
@@ -416,6 +439,7 @@ check() {
 
   python native/wayland-clipboard/protocol_test.py \
     "native/wayland-clipboard/.build/$wayland_arch/orca-wayland-clipboard"
+  "native/orca-sidecar/.build/$wayland_arch/orca-sidecar" --version
 }
 
 package() {
@@ -524,6 +548,10 @@ package() {
   fi
   [[ -x "$pkgdir/usr/lib/$pkgname/bin/orca-ide" ]] || {
     printf 'ERROR: packaged Orca CLI shim is missing\n' >&2
+    return 1
+  }
+  [[ -x "$pkgdir/usr/lib/$pkgname/bin/orca-sidecar" ]] || {
+    printf 'ERROR: packaged Orca file watcher is missing\n' >&2
     return 1
   }
   [[ -x "$pkgdir/usr/lib/$pkgname/bin/orca-wayland-clipboard" ]] || {
