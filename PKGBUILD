@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="The ultimate (terminal) client for Radio Paradise"
 
-pkgver=1.4.0
+pkgver=1.5.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,8 +29,8 @@ options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('924aba3d334fcaf40c401e49004ee7c4402135ed580339643adb6cedb0c40bd9')
-sha256sums_aarch64=('b2135bcc460282fdaf7d42d3f3aaff378d2ff148732927573de612a8345a7bd9')
+sha256sums_x86_64=('1840e40048fab001c20dacd9658dc2f09d44eee4113e289048fe78456f53235d')
+sha256sums_aarch64=('2ed6a72ec346d0e6718c1470cd0d73224b8a9db33ee0f1245fdbace8f9ce5479')
 
 
 package() {

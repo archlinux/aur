@@ -1,6 +1,6 @@
 pkgbase = rptui-bin
 	pkgdesc = The ultimate (terminal) client for Radio Paradise
-	pkgver = 1.4.0
+	pkgver = 1.5.0
 	pkgrel = 1
 	url = https://github.com/pdfrg/rptui
 	arch = x86_64
@@ -14,9 +14,9 @@ pkgbase = rptui-bin
 	provides = rptui
 	conflicts = rptui
 	options = !strip
-	source_x86_64 = rptui-x86_64-1.4.0.tgz::https://github.com/pdfrg/rptui/releases/download/v1.4.0/rptui_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = 924aba3d334fcaf40c401e49004ee7c4402135ed580339643adb6cedb0c40bd9
-	source_aarch64 = rptui-aarch64-1.4.0.tgz::https://github.com/pdfrg/rptui/releases/download/v1.4.0/rptui_Linux_arm64.tar.gz
-	sha256sums_aarch64 = b2135bcc460282fdaf7d42d3f3aaff378d2ff148732927573de612a8345a7bd9
+	source_x86_64 = rptui-x86_64-1.5.0.tgz::https://github.com/pdfrg/rptui/releases/download/v1.5.0/rptui_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 1840e40048fab001c20dacd9658dc2f09d44eee4113e289048fe78456f53235d
+	source_aarch64 = rptui-aarch64-1.5.0.tgz::https://github.com/pdfrg/rptui/releases/download/v1.5.0/rptui_Linux_arm64.tar.gz
+	sha256sums_aarch64 = 2ed6a72ec346d0e6718c1470cd0d73224b8a9db33ee0f1245fdbace8f9ce5479
 
 pkgname = rptui-bin
