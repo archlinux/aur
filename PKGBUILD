@@ -1,9 +1,9 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=drill-search
-pkgver=233
+pkgver=310
 pkgrel=1
 epoch=1
-_tag=46252963036-1
+_tag=46757335197-1
 pkgdesc="Very fast file searcher without indexing"
 arch=('x86_64')
 url="https://drill.software"
@@ -17,7 +17,7 @@ provides=('drill')
 conflicts=("$pkgname-cli" "$pkgname-gtk")
 source=("Drill-rust-release-${_tag}.tar.gz::https://github.com/yatima1460/Drill/archive/refs/tags/rust-release-${_tag}.tar.gz"
         'drill.desktop')
-sha256sums=('6b8167800966128eacb25c44ee6b587ee4e34973a57bf405bd8c181a2adfc9ae'
+sha256sums=('8dcfa4319661141f1c5e180f36e21680bc37ed5d4773b32ab377ed635693728e'
             '4b60e933f70b8114ef01abe00f893e9dc3ed7ec390f7bb1fb3dfac65b212ebf6')
 
 prepare() {
