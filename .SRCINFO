@@ -1,5 +1,5 @@
 pkgbase = sunshine-store
-	pkgver = 0.7.0
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/tak0dan/sunshine-store
 	arch = any
@@ -8,10 +8,10 @@ pkgbase = sunshine-store
 	makedepends = python-installer
 	makedepends = python-setuptools
 	makedepends = python-wheel
-	source = sunshine-store-0.7.0.tar.gz::https://codeload.github.com/tak0dan/sunshine-store/tar.gz/refs/tags/v0.7.0
-	source = uni-0.4.0.tar.gz::https://codeload.github.com/tak0dan/UNI-pkg-manager/tar.gz/refs/tags/v0.4.0
-	sha256sums = 119df1630c21f530599528896822e78f5f949025fbf983795674770b088e084b
-	sha256sums = 25c6004f54e05853ca57d0fc0b7486f9ad1bd04f49c77fd8f25b340987de059c
+	source = sunshine-store-0.8.0.tar.gz::https://codeload.github.com/tak0dan/sunshine-store/tar.gz/refs/tags/v0.8.0
+	source = uni-0.5.0.tar.gz::https://codeload.github.com/tak0dan/UNI-pkg-manager/tar.gz/refs/tags/v0.5.0
+	sha256sums = 5a2dff77e9bd68c3b0e3514964799d852c83db50b21720ec3b81eada82196a16
+	sha256sums = 00f2eb9f615cb44ccfad246c502777bbdb46894238ae6d730405adf4facb4305
 
 pkgname = uni-pkg
 	pkgdesc = UNI: one engine for native package managers and extra sources, with a catalogue, add-ons, widgets and a terminal store
@@ -33,12 +33,11 @@ pkgname = uni-pkg
 	optdepends = umu-launcher: run Windows games with Proton
 	optdepends = icoutils: program icons for Windows apps
 	optdepends = qt6-tools: switch Plasma widgets (qdbus6)
-	optdepends = windfall: weather widgets over the desktop
 	conflicts = uni-pkg-git
 
 pkgname = sunshine-store
 	pkgdesc = Graphical app store on top of UNI: pacman, AUR, Flatpak, AppImage and Snap, with layouts, themes, add-ons and widgets
-	depends = uni-pkg=0.7.0-1
+	depends = uni-pkg=0.8.0-1
 	depends = python-pyqt6
 	optdepends = libjxl: icons of repository apps
 	optdepends = qt6-imageformats: extra image formats
