@@ -3,3 +3,4 @@ src/
 pkg/
 *.so
 *.AppImage
+*.tar.gz
