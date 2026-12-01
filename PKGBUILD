@@ -13,7 +13,7 @@ license=('Apache-2.0')
 # (aws-lc, pcre2, the nixl wrapper) to LTO-bytecode objects, which the non-LTO Rust
 # cdylib link can't materialize -> 100s of undefined symbols in _core.abi3.so at
 # import. Disable LTO so those archives carry real objects.
-options=('!lto')
+options=('!lto' '!strip')
 depends=(
   'python'
   'python-pydantic>=2.10.6'
@@ -23,7 +23,8 @@ depends=(
   'openucx'
 )
 optdepends=(
-  'python-aiconfigurator-core=0.12.0: native AIC mocker performance modeling'
+  # Upstream requires AISimulate only on Python <3.14; it has no Arch/AUR provider.
+  'python-aisim=0.14.0b1: AIS mocker performance modeling (currently unavailable in Arch/AUR)'
   'python-nixl: Python NIXL connector support (also supplies NumPy and PyTorch)'
   'python-transformers: logits-processing examples'
 )
@@ -37,17 +38,14 @@ makedepends=(
   'python-build'
   'python-installer'
   'python-maturin'
-  # Required to build the public plotext dependency used by AIConfigurator.
-  'python-setuptools'
   'python-wheel'
   'rust'
 )
 checkdepends=(
-  'python-aiconfigurator-core=0.12.0'
   'etcd'
   'nats-server'
   'python-aiohttp'
-  'python-filterpy=1.4.5'
+  'python-filterpy>=2.0.0'
   'python-grpcio'
   'python-msgspec'
   'python-nixl'
@@ -63,6 +61,7 @@ checkdepends=(
   'python-prophet>=1.1.7'
   'python-prophet<2.0.0'
   'python-protobuf'
+  'python-psutil'
   'python-kubernetes'
   'python-pytest'
   'python-pytest-asyncio'
@@ -118,15 +117,21 @@ text = path.read_text(encoding="utf-8")
 anchor = "[tool.maturin]\n"
 assert text.count(anchor) == 1
 path.write_text(
-    text.replace(anchor, anchor + 'features = ["kv-indexer", "slot-tracker", "select-service", "mm-routing", "ais-forward-pass", "request-trace-s3"]\n'),
+    text.replace(anchor, anchor + 'features = ["kv-indexer", "slot-tracker", "select-service", "mm-routing", "ais-forward-pass", "request-trace-s3", "nvtx"]\n'),
     encoding="utf-8",
 )
 PY
+
+  # Fetch the complete locked crate graph for every target, so build() and
+  # check() run offline. Maturin's metadata query can need crates for other
+  # targets, so do not restrict this fetch to the host target.
+  export CARGO_HOME="${srcdir}/cargo"
+  cargo fetch --locked
 }
 
 build() {
   cd dynamo/lib/bindings/python
-  export CARGO_HOME="${srcdir}/cargo"
+  export CARGO_HOME="${srcdir}/cargo" CARGO_NET_OFFLINE=true
   # dynamo's code uses tokio's UNSTABLE RuntimeMetrics API (worker_steal_count,
   # worker_mean_poll_time, ...), which require --cfg tokio_unstable. dynamo ships a
   # .cargo/config.toml setting this, but maturin's build doesn't honour those config
@@ -136,7 +141,7 @@ build() {
   # nixl-sys locates NIXL via NIXL_PREFIX (default /opt/nvidia/nvda_nixl); our nixl
   # package is in /usr. With this set, nixl-sys compiles its real wrapper.cpp against
   # libnixl. (Those symbols, and the bundled aws-lc/pcre2, link into the cdylib only
-  # because options=('!lto') stops the cc crate emitting unlinkable LTO objects.)
+  # because options=('!lto' '!strip') stops the cc crate emitting unlinkable LTO objects.)
   export NIXL_PREFIX=/usr
   # cudarc 0.19.3 only knows CUDA toolkits up to 13.1 and panics on Arch's 13.2.
   # CUDARC_CUDA_VERSION (checked before nvcc detection) pins 13.1 (format
@@ -147,7 +152,7 @@ build() {
 
 check() {
   cd dynamo/lib/bindings/python
-  export CARGO_HOME="${srcdir}/cargo"
+  export CARGO_HOME="${srcdir}/cargo" CARGO_NET_OFFLINE=true
   unset CARGO_ENCODED_RUSTFLAGS
   export RUSTFLAGS="--cfg tokio_unstable${RUSTFLAGS:+ $RUSTFLAGS}"
   export NIXL_PREFIX=/usr
@@ -155,7 +160,7 @@ check() {
 
   # This crate is an upstream sub-workspace.  Run the same complete Rust test
   # surfaces as upstream CI, including doctests and every target.
-  cargo test --locked --features 'kv-indexer,slot-tracker,select-service,mm-routing,ais-forward-pass,request-trace-s3' --doc
+  cargo test --locked --features 'kv-indexer,slot-tracker,select-service,mm-routing,ais-forward-pass,request-trace-s3,nvtx' --doc
   # PyO3's extension-module feature correctly leaves Python symbols unresolved
   # in the wheel: the importing interpreter supplies them. The standalone Rust
   # test executable has no such host, and production features retain Python
@@ -192,7 +197,7 @@ PY
   # The lifecycle test enters Python::with_gil(). Unlike an imported extension,
   # this standalone executable must also initialize its interpreter. Enable
   # PyO3's embedding initialization only for tests, after building the wheel.
-  PATH="$test_linker:$PATH" cargo test --locked --features 'kv-indexer,slot-tracker,select-service,mm-routing,ais-forward-pass,request-trace-s3,pyo3/auto-initialize' --all-targets
+  PATH="$test_linker:$PATH" cargo test --locked --features 'kv-indexer,slot-tracker,select-service,mm-routing,ais-forward-pass,request-trace-s3,nvtx,pyo3/auto-initialize' --all-targets
 
   local site_packages
   local test_root="${srcdir}/test-install"
@@ -310,6 +315,43 @@ if "self._aur_inflight" not in text:
         text = text.replace(old, new)
     path.write_text(text)
 PY
+  # Make pytest-asyncio's fixture loop scopes explicit without suppressing
+  # warnings. Ordinary async fixtures are function-scoped. The hello-world
+  # subprocess fixture retains its upstream module lifetime on a module loop.
+  python - <<'PYSCOPE'
+from pathlib import Path
+
+config = Path("../../../pyproject.toml")
+text = config.read_text()
+setting = 'asyncio_default_fixture_loop_scope = "function"\n'
+if setting not in text:
+    anchor = 'asyncio_mode = "auto"\n'
+    assert text.count(anchor) == 1
+    config.write_text(text.replace(anchor, anchor + setting))
+path = Path("tests/test_example_hello_world.py")
+text = path.read_text()
+old = '@pytest.fixture(scope="module")\nasync def server_process(example_dir):'
+new = '@pytest_asyncio.fixture(scope="module", loop_scope="module")\nasync def server_process(example_dir):'
+if new not in text:
+    assert text.count(old) == 1
+    text = text.replace(old, new)
+    assert text.count('import pytest\n') == 1
+    text = text.replace('import pytest\n', 'import pytest\nimport pytest_asyncio\n')
+    path.write_text(text)
+PYSCOPE
+  # pytest 9.2 reports use an internal structured NodeId. The public forked
+  # plugin still marshals __dict__ directly. Adapt only this consumer's wire
+  # ID exactly as pytest does, preserving all outcomes and process isolation.
+  python - <<'PYFORKREPORT'
+from pathlib import Path
+
+path = Path("tests/conftest.py")
+text = path.read_text()
+hook = 'def pytest_configure(config):\n    import pytest_forked\n\n    original = pytest_forked.serialize_report\n\n    def serialize_report(report):\n        data = original(report)\n        # pytest 9.2 stores a structured NodeId in _id. Its own report\n        # serializer uses the public nodeid string as the wire format.\n        if "_id" in data:\n            data["nodeid"] = str(data.pop("_id"))\n        return data\n\n    pytest_forked.serialize_report = serialize_report\n'
+if hook not in text:
+    assert "def pytest_configure(" not in text
+    path.write_text(text + "\n\n" + hook)
+PYFORKREPORT
   mkdir -p "$pytest_tmp"
   GRPC_PYTHON_DISABLE_ABSL_INIT_LOG=1 ENABLE_ISOLATED_ETCD_AND_NATS=0 \
   PYTHONPATH="$test_root$site_packages:${srcdir}/dynamo/components/src" \
@@ -331,14 +373,28 @@ PY
     python -m pytest -s -o addopts='' --basetemp="$pytest_tmp/http-server" \
       tests/test_http_server.py || test_failure=1
   mkdir -p "$pytest_tmp"
-  # Replay/AIC integration belongs to the companion components package and
-  # imports AISimulate at collection time. That optional Python dependency has
-  # no public Arch provider and upstream excludes it on Python >=3.14. Keep
-  # the runtime/AIC Rust coverage and all remaining binding tests intact.
+  # These cases exercise the optional AISimulate Python distribution itself:
+  # every test in test_replay_ais_integration.py and the five AIS capacity
+  # cases import aisimulate_core or its estimator fixture, and two replay
+  # capacity cases normalize an AIS perf-model mocker configuration, which the
+  # extension delegates to aisimulate_core.sdk. AISimulate has no Arch/AUR
+  # provider and upstream requires it only on Python <3.14. The Rust
+  # ais-forward-pass suite, the AIS helper unit tests and every other binding
+  # test remain in scope; guarded AIS tests skip themselves as upstream intends.
+  # Node IDs are relative to the repository rootdir chosen by pyproject.toml.
+  local _ais_capacity=lib/bindings/python/tests/test_ais_capacity.py
+  local _ais_replay=lib/bindings/python/tests/replay/test_replay_ais_capacity.py
   GRPC_PYTHON_DISABLE_ABSL_INIT_LOG=1 ENABLE_ISOLATED_ETCD_AND_NATS=0 \
   PYTHONPATH="$test_root$site_packages:${srcdir}/dynamo/components/src" \
     python -m pytest -s -o addopts='' --basetemp="$pytest_tmp/remainder" \
       --ignore=tests/replay/test_replay_ais_integration.py \
+      --deselect "$_ais_capacity::test_session_passes_full_canonical_config_and_cached_prefix" \
+      --deselect "$_ais_capacity::test_session_decode_preserves_stride_kv_and_verification_width" \
+      --deselect "$_ais_capacity::test_session_rejects_cold_regression" \
+      --deselect "$_ais_capacity::test_canonical_session_matches_native_static_query_oracle" \
+      --deselect "$_ais_capacity::test_canonical_capacity_forwards_scheduler_options" \
+      --deselect "$_ais_replay::test_automatic_capacity_roundtrip_and_unbounded_limits" \
+      --deselect "$_ais_replay::test_explicit_capacity_skips_estimation_and_preserves_controls" \
       --ignore=tests/test_kserve_grpc.py \
       --ignore=tests/cancellation \
       --ignore=tests/test_deprecated_enable_nats.py \
