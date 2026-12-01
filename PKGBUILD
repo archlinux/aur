@@ -1,5 +1,5 @@
 pkgname=peekoo-bin
-pkgver=0.1.43
+pkgver=0.1.44
 pkgrel=1
 pkgdesc="Desktop AI pet and productivity companion"
 arch=('x86_64')
@@ -9,12 +9,12 @@ depends=('gtk3' 'webkit2gtk-4.1' 'libayatana-appindicator' 'libnotify')
 optdepends=('xdg-utils: open external links')
 options=('!strip')
 source=(
-  "https://github.com/feed-mob/peekoo-ai/releases/download/v${pkgver}/Peekoo_${pkgver}_amd64.AppImage"
+  "https://github.com/feed-mob/peekoo-ai/releases/download/v0.1.44/Peekoo_0.1.44_amd64.AppImage"
   'peekoo.desktop'
   'peekoo.png'
 )
 sha256sums=(
-  '83c4207e0d728d395974e870c123e2805ad2b966e2c55ade714cf9e9674bf095'
+  '8f273a238e348072d97ad99b68da56ecd1d39d2fcae11248e3107a64788187b4'
   'SKIP'
   'SKIP'
 )
