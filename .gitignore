@@ -1,0 +1,4 @@
+/openvector/
+/src/
+/pkg/
+*.pkg.tar.*
