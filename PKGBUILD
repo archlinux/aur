@@ -3,12 +3,12 @@
 pkgname=python-unsloth-zoo
 _pkgname=unsloth_zoo
 _archive=unsloth-zoo
-pkgver=2026.11.9
+pkgver=2026.11.13
 # Upstream does not tag releases. This is the version-bump commit immediately
 # preceding the PyPI upload.
-_commit=d388203918ab6a1071cfa2b70a0664b94f2d4127
-# Match the Unsloth 2026.11.8 source release used as the staged test companion.
-_unsloth_commit=8fe1882def85bdae35bf5e88b2caee8b11c45fac
+_commit=fc41a2466be324eb86b866dd4d04b2f8960a5024
+# Match the Unsloth 2026.11.13 source release used as the staged test companion.
+_unsloth_commit=78eece71b32af0ef9cb351ebae0999e34b33c5ff
 _source="${_archive}-${_commit}"
 _unsloth_source="unsloth-${_unsloth_commit}"
 pkgrel=1
@@ -35,13 +35,13 @@ depends=(
     'python-transformers>=4.52.4'
     'python-transformers<6'
     'python-datasets>=3.4.1'
-    'python-datasets<6'
+    'python-datasets<=5.2.0'
     'python-accelerate>=0.34.1'
     'python-accelerate<2'
     'python-peft>=0.18.0'
     'python-peft<1'
     'python-trl>=0.18.2'
-    'python-trl<=1.18.2'
+    'python-trl<=1.19.0'
     'python-huggingface-hub>=0.34'
     # Arch's package has epoch 1; retain compatibility with its current 2.x line.
     'python-huggingface-hub<1:3'
@@ -53,7 +53,7 @@ depends=(
     'python-wheel>=0.42'
     # Imported directly by the vision, llama.cpp and model-saving helpers.
     'python-certifi>=2026.10.19'
-    'python-requests'
+    'python-requests>=2.32.4'
     'python-safetensors'
     'python-torchvision'
 )
@@ -84,8 +84,8 @@ source=(
     'preserve-installed-triton.patch'
     'arch-torchvision-pair.patch'
 )
-sha256sums=('fb9741cd40509ea0f215485ce6164c135fba2dbc981010c5d118e8eb5df60eb4'
-            '74112d668b1c966a55c0f33763766daaeaafaf8b4350e277aa989ff1d98fabbd'
+sha256sums=('391cc83d48482dee6f81728502905dddcfc0ad4c9b495ffb50a9aafafc8fbebf'
+            '6628ebb16b46932dc408152c82d002650e188cdde36d40f87dbc384b5b7e83fd'
             '9cf5a611d5e2490dbd7e77726c8c4115202b675221392676682b8d25388eda69'
             '6f76ab18ae09ee637f89058bedafcf3c031f31e289922e78e23d83af9c3b4fba')
 
@@ -97,8 +97,8 @@ prepare() {
     sed -i 's/setuptools==84.2.1/setuptools>=84.2.1/' pyproject.toml
     sed -i 's/setuptools-scm==10.3.4/setuptools-scm>=10.3.4/' pyproject.toml
     # Validate Arch's Transformers 5.19 and Datasets 5 with the retained
-    # CPU compatibility suite before widening these upstream ceilings.
-    sed -i 's/<=5.18.0/<6/g; s/<5.0.0/<6/g' pyproject.toml
+    # CPU compatibility suite before widening this upstream Transformers ceiling.
+    sed -i 's/<=5.18.0/<6/g' pyproject.toml
 
     cd "$srcdir/$_unsloth_source"
     sed -i 's/setuptools==84.1.0/setuptools>=84.1.0/' pyproject.toml

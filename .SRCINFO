@@ -1,6 +1,6 @@
 pkgbase = python-unsloth-zoo
 	pkgdesc = Utility functions for Unsloth fine-tuning framework
-	pkgver = 2026.11.9
+	pkgver = 2026.11.13
 	pkgrel = 1
 	url = https://github.com/unslothai/unsloth-zoo
 	arch = any
@@ -36,13 +36,13 @@ pkgbase = python-unsloth-zoo
 	depends = python-transformers>=4.52.4
 	depends = python-transformers<6
 	depends = python-datasets>=3.4.1
-	depends = python-datasets<6
+	depends = python-datasets<=5.2.0
 	depends = python-accelerate>=0.34.1
 	depends = python-accelerate<2
 	depends = python-peft>=0.18.0
 	depends = python-peft<1
 	depends = python-trl>=0.18.2
-	depends = python-trl<=1.18.2
+	depends = python-trl<=1.19.0
 	depends = python-huggingface-hub>=0.34
 	depends = python-huggingface-hub<1:3
 	depends = python-hf-transfer
@@ -52,19 +52,19 @@ pkgbase = python-unsloth-zoo
 	depends = python-msgspec
 	depends = python-wheel>=0.42
 	depends = python-certifi>=2026.10.19
-	depends = python-requests
+	depends = python-requests>=2.32.4
 	depends = python-safetensors
 	depends = python-torchvision
 	optdepends = git: clone llama.cpp for GGUF model conversion
 	optdepends = python-bitsandbytes: 4-bit/8-bit quantization and LoRA merging
 	optdepends = python-fastapi: diffusion-studio HTTP service
 	optdepends = uvicorn: diffusion-studio HTTP service
-	source = unsloth-zoo-d388203918ab6a1071cfa2b70a0664b94f2d4127.tar.gz::https://github.com/unslothai/unsloth-zoo/archive/d388203918ab6a1071cfa2b70a0664b94f2d4127.tar.gz
-	source = unsloth-8fe1882def85bdae35bf5e88b2caee8b11c45fac.tar.gz::https://github.com/unslothai/unsloth/archive/8fe1882def85bdae35bf5e88b2caee8b11c45fac.tar.gz
+	source = unsloth-zoo-fc41a2466be324eb86b866dd4d04b2f8960a5024.tar.gz::https://github.com/unslothai/unsloth-zoo/archive/fc41a2466be324eb86b866dd4d04b2f8960a5024.tar.gz
+	source = unsloth-78eece71b32af0ef9cb351ebae0999e34b33c5ff.tar.gz::https://github.com/unslothai/unsloth/archive/78eece71b32af0ef9cb351ebae0999e34b33c5ff.tar.gz
 	source = preserve-installed-triton.patch
 	source = arch-torchvision-pair.patch
-	sha256sums = fb9741cd40509ea0f215485ce6164c135fba2dbc981010c5d118e8eb5df60eb4
-	sha256sums = 74112d668b1c966a55c0f33763766daaeaafaf8b4350e277aa989ff1d98fabbd
+	sha256sums = 391cc83d48482dee6f81728502905dddcfc0ad4c9b495ffb50a9aafafc8fbebf
+	sha256sums = 6628ebb16b46932dc408152c82d002650e188cdde36d40f87dbc384b5b7e83fd
 	sha256sums = 9cf5a611d5e2490dbd7e77726c8c4115202b675221392676682b8d25388eda69
 	sha256sums = 6f76ab18ae09ee637f89058bedafcf3c031f31e289922e78e23d83af9c3b4fba
 
