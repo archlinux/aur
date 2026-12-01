@@ -1,7 +1,7 @@
 # Maintainer: lod <aur@lod.sh>
 
 pkgname=edgetx-companion
-pkgver=2.12.5
+pkgver=2.12.6
 pkgrel=1
 pkgdesc="EEPROM Editor and Simulator for EdgeTX RC radio transmitter firmwares"
 arch=('x86_64')
@@ -22,7 +22,7 @@ source=("git+https://github.com/EdgeTX/edgetx.git#tag=v$pkgver"
         "git+https://github.com/nothings/stb.git"
         "git+https://github.com/microsoft/uf2"
         "git+https://github.com/signal11/hidapi")
-b2sums=('aa5a4e0d897ffafc7fd512def14e7726f4c821d0037778c6d20323c9cffd5f589acbe6ba1c8dfabba211030041184babc26191cecc442f08250a1ec32d5a33c5'
+b2sums=('7f2e609537d4f5a8edbcd10e64d6a87dce22ad93ce26434e623c992f768833053cb11eaea69b8ad8bca97add1d2aa0fb28d410d015965b954d20b72f37b3c06a'
         'SKIP'
         'SKIP'
         'SKIP'
@@ -74,10 +74,10 @@ build() {
                                 xlite xlites
                                 x10 x10express x12s
                                 zorro tx16s tx16smk3 tx15
-                                commando8 boxer pocket mt12 gx12 gx15 h17
+                                commando8 c14 boxer pocket mt12 gx10 gx12 gx15 h17
                                 tlite tpro tprov2 tpros bumblebee lr3pro t14
                                 nv14 el18 pl18 pl18ev pl18u st16 pa01
-                                f16 v12 v14 v15 v16)
+                                f16 v12 v14 v14lcd v15 v16)
 
   for plugin in "${simulator_plugins[@]}"
   do
