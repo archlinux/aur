@@ -1,6 +1,6 @@
 pkgbase = python-flax
 	pkgdesc = A neural network library and ecosystem for JAX designed for flexibility
-	pkgver = 0.12.9
+	pkgver = 0.12.12
 	pkgrel = 1
 	url = https://github.com/google/flax
 	arch = any
@@ -23,9 +23,9 @@ pkgbase = python-flax
 	depends = python-yaml
 	optdepends = python-matplotlib: Export to TensorBoard.
 	optdepends = tensorboard: TensorBoard visualization and logging.
-	source = flax-0.12.9.tar.gz::https://github.com/google/flax/archive/refs/tags/v0.12.9.tar.gz
+	source = flax-0.12.12.tar.gz::https://github.com/google/flax/archive/refs/tags/v0.12.12.tar.gz
 	source = python-flax.diff
-	sha256sums = 34c1239cc4223edc8aa1d1538d2a35bd87970f15c84593e817e8c0b16959fa5e
+	sha256sums = d03f7e78e1608596f2dc963e836bd6eb9ef2ceab9761f072eb9f4109ebaadbd1
 	sha256sums = 3b769ed13cab8ee6374ccd85089da7c0ab9a11faeb79ad050aa640b52328742a
 
 pkgname = python-flax
