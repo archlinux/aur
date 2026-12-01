@@ -1,6 +1,6 @@
 pkgbase = nextcloud-app-user-saml
 	pkgdesc = App for authenticating Nextcloud users using SAML
-	pkgver = 8.5.0
+	pkgver = 8.6.0
 	pkgrel = 1
 	url = https://github.com/nextcloud/user_saml
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = nextcloud-app-user-saml
 	makedepends = nextcloud
 	makedepends = rsync
 	makedepends = yq
-	source = https://github.com/nextcloud/user_saml/archive/v8.5.0/user_saml-8.5.0.tar.gz
-	sha256sums = 7f01d67861245b4c95ba84a341295f3cf8d88a2d43aa3d4bbe03c7f6a03008da
+	source = https://github.com/nextcloud/user_saml/archive/v8.6.0/user_saml-8.6.0.tar.gz
+	sha256sums = d410e4b03f44a480aae02abe2afd876750fd7c66d667529522c710f33002e502
 
 pkgname = nextcloud-app-user-saml
