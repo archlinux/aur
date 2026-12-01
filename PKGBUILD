@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=cleanUpdTSeq
-_pkgver=1.46.0
+_pkgver=1.52.0
 pkgname=r-${_pkgname,,}
-pkgver=1.46.0
+pkgver=1.52.0
 pkgrel=1
 pkgdesc="cleanUpdTSeq cleans up artifacts from polyadenylation sites from oligo(dT)-mediated 3' end RNA sequending data"
 arch=('any')
@@ -30,7 +30,7 @@ optdepends=(
   r-runit
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('540a2eea6fe77540118da363e2a8645fd9a9c8488a9d9277d7665e9e33d1705a')
+sha256sums=('d41ab6e05583894c1addaf7788b98da1f979161ddedf94ff694e70aa0801a85e')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
