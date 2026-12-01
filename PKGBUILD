@@ -1,6 +1,6 @@
 # Maintainer: Martin Kopecký <kopecky@thekrew.app>
 pkgname=spot-git
-pkgver=0.10.13.r0.ga599ad9
+pkgver=0.11.0.r0.g5f0926c
 pkgrel=1
 pkgdesc='TOML+CSS dialog runtime for Wayland (layer-shell overlays), built from git'
 arch=('x86_64')
@@ -27,12 +27,17 @@ build() {
   go build -ldflags "-X main.version=$pkgver" -o spot .
   # Static, and so not pie: the mod host's sandbox grants it nothing but itself.
   CGO_ENABLED=0 GOFLAGS="-trimpath -mod=readonly -modcacherw" go build -buildmode=exe -o spot-mod-host ./cmd/spot-mod-host
+  CGO_ENABLED=0 GOFLAGS="-trimpath -mod=readonly -modcacherw" go build -buildmode=exe -o spot-approve ./cmd/spot-approve
 }
 
 package() {
   cd "$pkgname"
   install -Dm755 spot "$pkgdir/usr/bin/spot"
   install -Dm755 spot-mod-host "$pkgdir/usr/bin/spot-mod-host"
+  # Runs as root, through your own /etc/spot/escalate: where spot looks for it.
+  install -Dm755 spot-approve "$pkgdir/usr/lib/spot/spot-approve"
+  # An example only: installing an escalator is your own act.
+  install -Dm755 packaging/escalate.example "$pkgdir/usr/share/spot/escalate.example"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 README.md "$pkgdir/usr/share/doc/spot/README.md"
   # examples/ has a demo/ subdirectory, which `install -t ... examples/*` would refuse
