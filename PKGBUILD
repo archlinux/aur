@@ -3,9 +3,9 @@
 pkgname=fabaria
 #_pkgname=fabariagest
 pkgver=3.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Gestionale aziendale." 
-url="https://www.codelinsoft.it/sito/2013-11-17-17-56-34/fabariagest.html"
+url="https://codelinsoft.it/fabariagest/"
 arch=('x86_64')
 depends=('qt5-base' 'qt5-connectivity' 'qt5-declarative' 'qt5-graphicaleffects' 'qt5-multimedia' 'qt5-svg' 'qt5-tools'  'qt5-translations' 'qt5-websockets' 'qt5-x11extras' 'qt5-xmlpatterns' 'mariadb' 'cmake' 'zlib' 'nspr' 'lsb-release' )
 license=(LGPL)
