@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A GPU-accelerated desktop Git client built in Rust with GPUI"
 
-pkgver=0.5.1
+pkgver=0.6.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -39,8 +39,8 @@ sha256sums=('25fd44f8c7bea68b876c37322e42bb898587d585394af069359cf419d3c5eb04'
             'f3c9ab74c5d4e4eb8c6d664d4beb971030b3cd2ae6495655b922539e4c5f03d2'
             '84c8d8c1ffa2114a14d9fa1be70b1b16897416e7d86d4d2801850fb49fe871c9'
             '1d7798802d4b382ba42cada0dd1324b6c86ad1a3c2cf2b3e01b12428f4a3669f'
-            '0d4a0abdf14284fa341cb696327baaf1921a0abdf4c3a01bae4565fad3a99dde')
-sha256sums_x86_64=('f2951046f310ad163c0358d68c25cc41de4478ab437339fe841bdb42dd565004')
+            '551f75a2d4504cd1a6b0f4b9deba28021ae58582d81af80bc866910aa61c2c9c')
+sha256sums_x86_64=('013c353fae72123d93053f4b62eac84370063c729d31bc277d8e42c82fcfaff2')
 
 
 package() {
