@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=DominoEffect
-_pkgver=1.32.0
+_pkgver=1.34.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -27,8 +27,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('9f4b3c25191566334e4f08d4d6f9edc2')
-b2sums=('4f95934d86fd084e587346f3a064854db1aa8f7233e70255afe6398eaebdc666cfc3ff48da27899c5593a8153381bf347fe87c2bffa50d32b2fe4b334d874ade')
+md5sums=('7a3b7365706fc4a99a3b93673813c55f')
+b2sums=('6a85a3f228dc6b984ab1dbdb7db6b2daa9d9fbed8b6e3d86e422522eb105de04c506b79f8a63d17dd1e810ba871ced4df57b36448fccc7fb20d1e95a3aa5e5ec')
 
 build() {
   mkdir build
