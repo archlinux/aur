@@ -3,7 +3,7 @@
 _name=razer-blade-control
 _repo=razer-laptop-control-rust
 pkgname="${_name}-bin"
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc='BladeControl: daemon, CLI and Synapse-style settings app for Razer laptops (prebuilt release)'
 arch=('x86_64')
@@ -27,7 +27,7 @@ install="${_name}.install"
 _archive="${_repo}-${pkgver}-x86_64-linux"
 source=("${_archive}-${pkgrel}.tar.gz::${url}/releases/download/v${pkgver}/${_archive}.tar.gz"
         "${_name}.install")
-sha256sums=('c209ca91d8db75d25853a5b6e33c0b1803a5d173ab266e378b17c93cb4e3dd52'
+sha256sums=('f69fff5b2f03891786971e8fbc9b411044f45d690791f10be910abb15dba0488'
             'SKIP')
 
 package() {
