@@ -38,7 +38,7 @@ _archive="PettingZoo-$pkgver"
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Farama-Foundation/PettingZoo/archive/refs/tags/$pkgver.tar.gz"
         'tictactoe-sdl3-indexed-images.patch')
 sha256sums=('ad6245842385017c7fc6858481214a7b2291dc6ddc2a1224855262b6d05a579f'
-            'c19adeeb11f27a6a725b6102c8e08d9f93a5d17497ce5f8d16230bae5da63d28')
+            'a81232134a3f3986638670258f1769b08a0d3285cc460dca2adbf147f543eb51')
 
 prepare() {
     cd "$srcdir/$_archive"

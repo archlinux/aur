@@ -6,7 +6,7 @@
      image = pygame.image.load(cwd + "/" + path)
 +    # SDL3 cannot scale indexed surfaces. Expand the palette without relying
 +    # on a display mode, since rgb_array rendering also works headlessly.
-+    if image.get_bitsize() == 8:
++    if image.get_bitsize() == 8 or not 1 <= image.get_bytesize() <= 4:
 +        expanded = pygame.Surface(image.get_size(), pygame.SRCALPHA, 32)
 +        expanded.blit(image, (0, 0))
 +        return expanded
