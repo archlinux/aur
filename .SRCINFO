@@ -1,6 +1,6 @@
 pkgbase = wallchanger
 	pkgdesc = Automatic wallpaper changer
-	pkgver = 1.7.3
+	pkgver = 1.8.0
 	pkgrel = 1
 	url = https://www.nongnu.org/wallchanger/
 	arch = i686
@@ -19,8 +19,7 @@ pkgbase = wallchanger
 	depends = gtk3>=3.22.0
 	depends = json-c>=0.12.1
 	depends = curl>=7.68.0
-	depends = flickcurl>=1.24
-	source = wallchanger-1.7.3.tar.gz::https://github.com/mi-bb/wallchanger/archive/refs/tags/v1.7.3.tar.gz
-	sha256sums = e5e3f74193a36550d8ac3a402785d9a8bb407954ba235c0c78fb776033a1df02
+	source = wallchanger-1.8.0.tar.gz::https://github.com/mi-bb/wallchanger/archive/refs/tags/v1.8.0.tar.gz
+	sha256sums = 25b4ed3d5e7278ba3652dd4597ab8c3f5ee18d23b2724cb8dddc3c45b628a29b
 
 pkgname = wallchanger
