@@ -38,27 +38,3 @@ pkgbase = python-ultralytics
 	sha256sums = c28298cdc8125f980f51ecea19e0af40b332fd22c4b3b759c6927598f2c1b35f
 
 pkgname = python-ultralytics
-	depends = python
-	depends = python-numpy>=1.23
-	depends = python-polars>=0.20
-	depends = python-nvidia-ml-py>=12
-	depends = python-ultralytics-platform>=0.1.102
-	depends = python-matplotlib
-	depends = python-opencv
-	depends = python-pillow
-	depends = python-requests
-	depends = python-scipy
-	depends = python-pytorch
-	depends = python-torchvision
-	depends = python-tqdm
-	depends = python-psutil
-	depends = python-py-cpuinfo
-	depends = python-ultralytics-thop>=2.2.4
-	depends = python-pandas
-	depends = python-seaborn
-	depends = python-lap>=0.5.12
-	depends = python-sentry_sdk
-	depends = python-flatbuffers
-	depends = yt-dlp
-	depends = python-onnx
-	depends = python-tensorflow
