@@ -34,17 +34,13 @@ echo "Updating $current_ver -> $latest_tag"
 workdir=$(mktemp -d)
 trap 'rm -rf "$workdir"' EXIT
 
-deb_url="https://github.com/$repo/releases/download/launcher-v${latest_tag}/pomme-launcher-linux-x64-gnu.deb"
-
-curl -fsSL -o "$workdir/pomme.deb" "$deb_url"
-
-sha256=$(sha256sum "$workdir/pomme.deb" | cut -d' ' -f1)
-
 sed -i \
 	-e "s/^pkgver=.*/pkgver=${latest_tag}/" \
 	-e "s/^pkgrel=.*/pkgrel=1/" \
-	-e "s/^sha256sums=.*/sha256sums=('${sha256}')/" \
 	"$pkgbuild"
+
+# Downloads every source (the .deb, LICENSE, THIRD_PARTY_LICENSES.md) and rewrites the checksums.
+SRCDEST="$workdir" updpkgsums
 
 makepkg --printsrcinfo > .SRCINFO
 
