@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=RcisTarget
-_pkgver=1.28.1
+_pkgver=1.34.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -41,8 +41,8 @@ optdepends=(
   r-visnetwork
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('d55e855ba3ba141df24368bd5396fd20')
-b2sums=('b7d8a30609b2f81686c679e023935e3b482a6e2a7fe6ae06dad204a6fc23517c9ccdd4fb2b4cc56f964a9c63470460b62413f1d32d3e718000ab04aae0b881a7')
+md5sums=('8e34ed2f2b330132a4eab7f32fda8166')
+b2sums=('573d846dffb0eadef72539e9a59849f9645939ae71549d66b17ba70aa58982c56ec84f412b55f324bf1fc7f0a53769df9be6c56b76a5749206114a7d39cff74b')
 
 build() {
   mkdir build
