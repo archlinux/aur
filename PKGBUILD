@@ -1,6 +1,6 @@
 # Maintainer: Nathan Chere <aur@nathanchere.com.au>
 pkgname=pacmate-bin
-pkgver=1.2.0
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="Interactive terminal UI wrapper for pacman"
 arch=('x86_64' 'i686' 'aarch64' 'armv7h')
@@ -18,10 +18,10 @@ source_i686=("${_base_url}/pacmate_v${pkgver//./_}_386.tar.gz")
 source_aarch64=("${_base_url}/pacmate_v${pkgver//./_}_arm64.tar.gz")
 source_armv7h=("${_base_url}/pacmate_v${pkgver//./_}_arm.tar.gz")
 
-sha256sums_x86_64=('5628e4143a653d0454aa4f2e51d79e1f964e2a6b6621b38e534df9b5e6db4b23')
-sha256sums_i686=('c95a50d6b1d993513eda2c53d6c2524ecb8566714a3953b0178eeebf06c0d40e')
-sha256sums_aarch64=('5ddeab63863af56f6571354f0ccc6b768d5e2e3720b18f60b88ec51fa5896db5')
-sha256sums_armv7h=('3e018d523703f56e5fdc955e4884640f6d9943d3277e656199443774b758352c')
+sha256sums_x86_64=('34d82b0a42a31a0c62efa8b9e8bf3c0de1ed825c4d38db51822b5455c51dd4ed')
+sha256sums_i686=('5e89376b7ec94d8345c18128a34ce7c6d780d5a33cbe03d1bec2bfa011371702')
+sha256sums_aarch64=('0be573182218f8e93a0cf38e5456644da42cb5bce487a6385fbf5216df9bfd93')
+sha256sums_armv7h=('90a88795277b2b5c6cc1b73a8a1424d770fc109ab1794f7eaa01fee13892fe87')
 
 package() {
     install -Dm755 "pacmate" "${pkgdir}/usr/bin/pacmate"
