@@ -5,7 +5,7 @@
 
 pkgname=clacks-bin
 _pkgname=clacks
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc='Encrypted, self-hosted sync for AI coding sessions (prebuilt)'
 arch=(x86_64 aarch64)
@@ -20,8 +20,8 @@ source=(clacks.service)
 source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-linux-amd64.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-linux-arm64.tar.gz")
 sha256sums=('f40acb644896600724a249e5d6b261ff38bcd3adffd70cc9034961f17681999f')
-sha256sums_x86_64=('538d0d0ccfff23423d32bdc5d83440448c03231d8615383a447ee2fc4ad9f933')
-sha256sums_aarch64=('b347cc1d0219fb7cc7e647439b1b71fabaa68b07a09e081b8713fa0b0e5c5666')
+sha256sums_x86_64=('b7d8ddef8667bb83f08359b9dc70547f2bfdadfc6a0aa9662a4479ca9129764b')
+sha256sums_aarch64=('dc0a40465db4fdeb78cb57cfa2dddb719aa68605430973e34bdc8716a6a56215')
 
 package() {
   local goarch
