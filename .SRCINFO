@@ -1,6 +1,6 @@
 pkgbase = tempesta-bin
 	pkgdesc = The fastest and lightest bookmark manager CLI written in Rust (binary package)
-	pkgver = 0.5.1
+	pkgver = 0.5.2
 	pkgrel = 1
 	url = https://github.com/x71c9/tempesta
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = tempesta-bin
 	depends = glibc
 	provides = tempesta
 	conflicts = tempesta
-	source_x86_64 = tempesta-x86_64-0.5.1.tar.gz::https://github.com/x71c9/tempesta/releases/download/v0.5.1/tempesta-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 28932488063e28a056fabdbc3bb491e1821afc33f99c09d56585f0197a2eead3
-	source_aarch64 = tempesta-aarch64-0.5.1.tar.gz::https://github.com/x71c9/tempesta/releases/download/v0.5.1/tempesta-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = f59df714eb3cf0862e7c930fad1a07d9721394268775f1e3d89acc5fe2274fc9
+	source_x86_64 = tempesta-x86_64-0.5.2.tar.gz::https://github.com/x71c9/tempesta/releases/download/v0.5.2/tempesta-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 367f04a39b5d4c58902231a00674957285ddba3dc0174877598d3a6c386497b9
+	source_aarch64 = tempesta-aarch64-0.5.2.tar.gz::https://github.com/x71c9/tempesta/releases/download/v0.5.2/tempesta-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 37a3e8b913b954d96f37b3224acf219ac96ea04217a6f962ccf5255182412ed5
 
 pkgname = tempesta-bin
