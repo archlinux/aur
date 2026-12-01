@@ -199,11 +199,4 @@ package() {
   ln -sf -- /opt/openbot/resources/cli/openbot-cli.mjs "${pkgdir}/usr/bin/openbot-cli"
   ln -sf -- /opt/openbot/openbot "${pkgdir}/usr/bin/openbot"
   ln -sf -- /opt/openbot/openbot "${pkgdir}/usr/bin/openbot-desktop"
-
-  # User update preferences
-  local _config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/OpenBot"
-  mkdir -p "${_config_dir}"
-  cat > "${_config_dir}/openbot-update-preference-v1.json" << 'EOF'
-{"version":1,"autoDownload":false,"allowRemoteUpdates":false,"autoInstall":false}
-EOF
 }
