@@ -2,9 +2,9 @@
 # Contributor: Aseem Athale <athaleaseem@gmail.com>
 
 pkgname=python-weaviate-client
-pkgver=4.25.0
+pkgver=4.25.1
 pkgrel=1
-_commit=21cc0f71
+_commit=112476f7
 pkgdesc='A python native client for easy interaction with a Weaviate instance.'
 arch=(any)
 url='https://github.com/weaviate/weaviate-python-client'
@@ -13,7 +13,7 @@ depends=(python python-httpx python-validators python-authlib python-pydantic py
 optdepends=(weaviate)
 makedepends=(git python-build python-installer python-setuptools python-wheel python-setuptools-scm)
 source=("$pkgname::git+$url#commit=${_commit}?signed")
-sha256sums=('840e12f9baeba9e8036c3ae56ca2178c7129a49bffa422175b563b9e92f2cec3')
+sha256sums=('890b127498457307bcfe2cb7e87fbeb43fed88ff779cd8920e56ecc13bee66e2')
 validpgpkeys=('968479A1AFF927E37D1A566BB5690EEEBB952194')
 
 build() {
