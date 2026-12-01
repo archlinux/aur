@@ -1,6 +1,6 @@
 pkgbase = r-badregionfinder
 	pkgdesc = BadRegionFinder: an R/Bioconductor package for identifying regions with bad coverage
-	pkgver = 1.40.0
+	pkgver = 1.41.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/BadRegionFinder
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = r-badregionfinder
 	depends = r-s4vectors
 	depends = r-variantannotation
 	optdepends = r-bsgenome.hsapiens.ucsc.hg19
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/BadRegionFinder_1.40.0.tar.gz
-	sha256sums = 1c95f7ba060a0da6b93b3a6c9575c7dc12f5caef23613fc6ea4ce5dbf882b07e
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/BadRegionFinder_1.41.0.tar.gz
+	sha256sums = 44481401ac37ca8211442ba8b2e07f67e76edd8e1554dabeb0425e70e6273595
 
 pkgname = r-badregionfinder
