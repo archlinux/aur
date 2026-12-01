@@ -1,6 +1,6 @@
 # Maintainer: K-Black <k-black@k-black.top>
 pkgname=splayer-next-bin
-pkgver=1.2.0
+pkgver=1.2.1
 pkgrel=1
 options=('!debug')
 pkgdesc="A modern cross-platform music player built with Electron, Vue 3, and TypeScript"
@@ -9,6 +9,9 @@ url="https://github.com/SPlayer-Dev/SPlayer-Next"
 license=('AGPL-3.0-only')
 depends=(
   'gtk3'
+  'alsa-lib'
+  'libpipewire'
+  'libpulse'
   'libnotify'
   'nss'
   'libxss'
@@ -25,7 +28,7 @@ source=(
   "https://raw.githubusercontent.com/SPlayer-Dev/SPlayer-Next/v${pkgver}/LICENSE"
 )
 sha256sums=(
-  '5b9ae8ea51c0856cf87ace79fb958a4288b6ff7cee5562012d4129b987cef1e1'
+  'f2875724481d5c29c732e0f225abcc9aff3135776111e26ca315ab17cd18c7bb'
   '76a97c878c9c7a8321bb395c2b44d3fe2f8d81314d219b20138ed0e2dddd5182'
 )
 
