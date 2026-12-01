@@ -1,6 +1,6 @@
 # Maintainer: Qingxu <me@linioi.com>
 pkgname=herdr-core-bin
-pkgver=0.1.22
+pkgver=0.1.23
 pkgrel=1
 pkgdesc='Background server that keeps Herdr terminals and coding agents running'
 url='https://herdr.dev/core/'
@@ -27,8 +27,8 @@ source_x86_64=(
 source_aarch64=(
     "$pkgname-$pkgver-aarch64.tar.gz::https://releases.herdr.dev/core/$pkgver/herdr-core-linux-aarch64.tar.gz"
 )
-sha256sums_x86_64=('3054ec3992ce80c5715d721caa9dcefa6056721d15dc113f4750afce763ba5df')
-sha256sums_aarch64=('98757985245d45f8d73dd85e68b139b7f167c28488bb89edd9834c3f5a5cf4cf')
+sha256sums_x86_64=('c2779a183d8dae5183e08a3492b7fcb24e95d5da26386428365a884a9c02066d')
+sha256sums_aarch64=('7ea2d4a3ed1d5b8b93331f72666aabf6e219dc73c1791a84ab4ff4a6ef93483d')
 
 package() {
     install -Dm755 "$srcdir/herdr-core" "$pkgdir/usr/bin/herdr-core"

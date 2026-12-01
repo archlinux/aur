@@ -1,18 +1,18 @@
 pkgbase = herdr-core-bin
 	pkgdesc = Background server that keeps Herdr terminals and coding agents running
-	pkgver = 0.1.22
+	pkgver = 0.1.23
 	pkgrel = 1
 	url = https://herdr.dev/core/
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
-	provides = herdr-core=0.1.22
+	provides = herdr-core=0.1.23
 	conflicts = herdr-core
 	options = !strip
 	options = !debug
-	source_x86_64 = herdr-core-bin-0.1.22-x86_64.tar.gz::https://releases.herdr.dev/core/0.1.22/herdr-core-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 3054ec3992ce80c5715d721caa9dcefa6056721d15dc113f4750afce763ba5df
-	source_aarch64 = herdr-core-bin-0.1.22-aarch64.tar.gz::https://releases.herdr.dev/core/0.1.22/herdr-core-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 98757985245d45f8d73dd85e68b139b7f167c28488bb89edd9834c3f5a5cf4cf
+	source_x86_64 = herdr-core-bin-0.1.23-x86_64.tar.gz::https://releases.herdr.dev/core/0.1.23/herdr-core-linux-x86_64.tar.gz
+	sha256sums_x86_64 = c2779a183d8dae5183e08a3492b7fcb24e95d5da26386428365a884a9c02066d
+	source_aarch64 = herdr-core-bin-0.1.23-aarch64.tar.gz::https://releases.herdr.dev/core/0.1.23/herdr-core-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 7ea2d4a3ed1d5b8b93331f72666aabf6e219dc73c1791a84ab4ff4a6ef93483d
 
 pkgname = herdr-core-bin
