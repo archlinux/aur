@@ -1,11 +1,12 @@
 #!/bin/sh
+# shellcheck shell=bash disable=SC2034,SC2154,SC2164
 # Maintainer: Aidan Timson (Timmo) <aidan@timmo.dev>
 # PKGBUILD for AUR -git (development) package
 # This is used for the AUR system-bridge-git package
 # pkgver is replaced by prepare-aur.sh before publication
 
 pkgname=system-bridge-git
-pkgver=5.32.2.r7709.ge9dff6e
+pkgver=5.32.2.r7725.gdac6850
 pkgrel=1
 pkgdesc="A bridge for your systems (git version)"
 makedepends=('git' 'mise')
@@ -49,6 +50,8 @@ build() {
   # installs this repo's mise.toml tools (bun, go, node) instead of their
   # entire personal toolset.
   export MISE_CONFIG_DIR="${srcdir}/.config/mise"
+  # The linters and hooks in mise.toml aren't needed to build.
+  export MISE_DISABLE_TOOLS="golangci-lint,hk,pkl,python,uv,pipx:yamllint,npm:markdownlint-cli2,actionlint,shellcheck"
   export PATH="${MISE_DATA_DIR}/shims:${PATH}"
   export STATIC_EXPORT=true
   export CGO_ENABLED=1
