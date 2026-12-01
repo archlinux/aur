@@ -2,9 +2,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=RcppAlgos
-_pkgver=2.10.4
+_pkgver=2.10.5
 pkgname=r-${_pkgname,,}
-pkgver=2.10.4
+pkgver=2.10.5
 pkgrel=1
 pkgdesc='High Performance Tools for Combinatorics and Computational Mathematics'
 arch=('x86_64')
@@ -24,7 +24,7 @@ optdepends=(
   r-testthat
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('c69f6e5f708d4be75056a720bf87e339dc095f8779fd9bec77c02aab76a8e794')
+sha256sums=('c2c1e24e8de23f62188604f45bdfa07b1fe12901319e4cf8d731ad54264e55bc')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
