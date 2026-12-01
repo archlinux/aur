@@ -1,0 +1,56 @@
+# Maintainer: Marco Ziliani (rylos)
+pkgname=ryfile-git
+_pkgname=ryfile
+pkgver=0.1.0.r1.gdf26ca0
+pkgrel=1
+pkgdesc='Fast file manager for the Linux desktop in pure Rust: tabs, dual pane, eza icons, detailed transfers (development version)'
+arch=(x86_64 aarch64)
+url='https://github.com/rylos/ryfile'
+license=('AGPL-3.0-or-later')
+depends=(gcc-libs glibc libxkbcommon libglvnd libarchive hicolor-icon-theme)
+makedepends=(cargo git)
+optdepends=(
+  'wayland: native Wayland window'
+  'libx11: X11 window'
+  'libxcursor: X11 window'
+  'libxrandr: X11 window'
+  'libxi: X11 window'
+  'udisks2: mount and eject drives from the sidebar'
+  'ffmpegthumbnailer: video thumbnails'
+  'ffmpeg: codecs and bitrate in the info panel'
+  'unrar: extract RAR archives'
+  '7zip: extract 7z archives and protected ones'
+  'libnotify: desktop notifications when long transfers end'
+)
+provides=(ryfile)
+conflicts=(ryfile ryfile-bin)
+source=("$_pkgname::git+$url.git")
+sha256sums=('SKIP')
+options=(!lto)
+
+pkgver() {
+  cd "$_pkgname"
+  printf '%s.r%s.g%s' "$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)" \
+    "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+prepare() {
+  cd "$_pkgname"
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+  cd "$_pkgname"
+  export CARGO_TARGET_DIR=target
+  cargo build --frozen --release
+}
+
+check() {
+  cd "$_pkgname"
+  cargo test --frozen --release --jobs 2
+}
+
+package() {
+  cd "$_pkgname"
+  ./packaging/install.sh "$pkgdir" /usr
+}
