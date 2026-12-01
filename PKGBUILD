@@ -2,7 +2,7 @@
 
 pkgname=yurigram-bin
 _pkgname=yurigram
-pkgver=7.3.5
+pkgver=7.4.7
 pkgrel=1
 pkgdesc='Yet another unofficial tdesktop client'
 arch=('x86_64' 'aarch64')
@@ -28,8 +28,8 @@ optdepends=('crow-translate: translation provider'
 source_x86_64=("$_pkgname-$pkgver-$pkgrel-x86_64.tar.gz::${url}/releases/download/$pkgver-$pkgrel/$_pkgname-$pkgver-$pkgrel-x86_64.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-$pkgrel-aarch64.tar.gz::${url}/releases/download/$pkgver-$pkgrel/$_pkgname-$pkgver-$pkgrel-aarch64.tar.gz")
 
-sha256sums_x86_64=('d7f8713801d6a429dfe59fc5ef280279c62466f8463a87d2e1ea5a794f7a2e97')
-sha256sums_aarch64=('5c6d73621b0372cce10d83e696e9768640e62eac8e3698702b3a467f91afe926')
+sha256sums_x86_64=('6d6a1d84fa0fe7ea3ef1658399a589fb618223ae16d05cce37edf85773542da7')
+sha256sums_aarch64=('b3cfa90027b296181c8b29e36908b4e3c23e884dfdc7f62b155fe79364fc2206')
 
 package() {
 
@@ -38,6 +38,7 @@ package() {
     find usr -type d -exec install -d -m755 "${pkgdir}/{}" \;
 
     install -m755 usr/bin/yurigram "${pkgdir}/usr/bin/yurigram"
+    install -m755 usr/lib/Yurigram/TelegramWidgetHelper "${pkgdir}/usr/lib/Yurigram/TelegramWidgetHelper"
 
     find usr/share -type f -exec install -m644 {} "${pkgdir}/{}" \;
 }
