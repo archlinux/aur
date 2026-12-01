@@ -6,7 +6,7 @@
 
 pkgname=animfetch-bin
 _pkgname=animfetch
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc='Animated system fetch that stays pinned above your shell while you work'
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ conflicts=("$_pkgname")
 source_x86_64=("$_pkgname-$pkgver-$pkgrel-x86_64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-v$pkgver-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-$pkgrel-aarch64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-v$pkgver-aarch64-unknown-linux-musl.tar.gz")
 # Refresh with `updpkgsums` on every version bump.
-sha256sums_x86_64=('4ea78298f683efc857fe93335cb888a3aca9363d83cace59fd98b6d0c62113e1')
-sha256sums_aarch64=('7375a1d8128d945cba42c3a1bee49ebf160821a7d82e1deb11fb2e0dc0dce957')
+sha256sums_x86_64=('121674d940ea6a382985247ed3f78f7a83a426e900114300feec230ac663ff16')
+sha256sums_aarch64=('6f4a6422fb333d3d08b08fedc6735c914d8254b1777fa2c5c9ad19941f62ac4b')
 
 package() {
 	# $CARCH is the leading component of the target triple for both
