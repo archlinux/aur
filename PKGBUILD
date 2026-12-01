@@ -1,7 +1,7 @@
 # Maintainer: Renan BS <renan.biegel@gmail.com>
 pkgname=orca-ade-bin
 pkgver=1.4.285
-pkgrel=2
+pkgrel=3
 pkgdesc='Next-gen IDE for parallel agentic development'
 arch=('x86_64' 'aarch64')
 url='https://orca.dev/'
@@ -25,6 +25,9 @@ makedepends=('libarchive')
 checkdepends=('desktop-file-utils')
 provides=("orca-ide=${pkgver}")
 conflicts=('orca-ide' 'orca-ide-bin' 'onorca-bin' 'stably-orca' 'stably-orca-bin' 'stably-orca-git')
+# Duplicates of the same prebuilt upstream release that are being merged into
+# this one; pacman swaps them out when this package is installed.
+replaces=('orca-ide' 'orca-ide-bin' 'onorca-bin')
 options=('!strip' '!debug')
 
 # Upstream ships a self-contained Electron runtime in /opt/Orca, so the package
