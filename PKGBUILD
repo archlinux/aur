@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=comapr
-_pkgver=1.16.0
+_pkgver=1.18.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -41,8 +41,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('b0e0d8b751b205d74cdb60d4ff9104f5')
-b2sums=('796a734a38ae5f8b178057325f346edc1c66500a44cbf1b70cedde6dbc7b84f73ef62544ae4df29d9b52648b438ba925140e215d76c0137c54229566724c0e7d')
+md5sums=('bb77a0bf803dfe920946542835738ac1')
+b2sums=('98a98e81cc72985c24f597bc4faab0626857a8beffb51d69ea0e913c94e2ed21f9f4e5dc93cd30c172075731879efeb0f0e2e7b28630fdd97020bdc7ecd529a3')
 
 build() {
   mkdir build
