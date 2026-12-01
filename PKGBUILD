@@ -6,7 +6,7 @@
 
 pkgbase=cyrus-imapd
 pkgname=(cyrus-imapd cyrus-imapd-docs)
-pkgver=3.12.4
+pkgver=3.12.5
 pkgrel=1
 pkgdesc="An email, contacts and calendar server"
 arch=('x86_64')
@@ -28,8 +28,9 @@ source=("https://github.com/cyrusimap/cyrus-imapd/releases/download/${pkgbase}-$
         "cyrus-imapd.service"
         "cyrus-imapd.sysusers.conf"
         "cyrus-imapd.tmpfiles.conf")
-validpgpkeys=('5B55619A9D7040A9DEE2A2CB554F04FEB36378E0') # ellie timoney <ellie@fastmail.com>
-sha512sums=('fa4c1090ea198ddf21dc8aba248d0f223b937239b820b3eaf8632964ff11f2c9407d800b21d1668a67b51da40d205a59d71f9c47055101218ce110372c64a48f'
+validpgpkeys=('5B55619A9D7040A9DEE2A2CB554F04FEB36378E0'  # ellie timoney <ellie@fastmail.com>
+              '2D021DF62624C96FED4DA9BF15D051C8F8C094C7') # Ricardo Signes <rjbs@fastmailteam.com>
+sha512sums=('6e23dddad5e8a8876b77582cb5aa7d7d7df173d8a8e7bbffa330b3c453818746d2c81bda25cd1c049a97c47c477bae3e676975905fb70d5ced48c66d02ee994f'
             'SKIP'
             '281110cc226b110cf9825cf8c3b213400a7e8a7754e40631240d3f5d424472b1e496c477c57333b94ede3b4b1acb8a99fb33fa334464aec548019849b4b2ac5c'
             '36e8374ebc5b233b6ccdb7f7010920212bb4436aac8e104d7e60bca3d21d79eb8988c425b5809de12200067a360bb31d68f1d19c033b1938fd9b9404c029632c'
