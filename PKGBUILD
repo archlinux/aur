@@ -3,7 +3,7 @@
 pkgname=trctl
 pkgdesc="A transmission daemon CLI"
 url="https://github.com/user827/trctl"
-pkgver=2.7.10
+pkgver=2.8.0
 pkgrel=1
 arch=('x86_64')
 license=('Apache-2.0')
@@ -19,6 +19,7 @@ options=(strip)
 
 backup=(
 "etc/$pkgname/completed.toml"
+"etc/$pkgname/completed.conf"
 )
 
 prepare() {
@@ -47,6 +48,7 @@ check() {
 package() {
   cd "$pkgname"
   install -D -m644 configs/sysusers.conf "$pkgdir"/usr/lib/sysusers.d/"$pkgname".conf
+  install -D -m644 configs/tmpfiles.conf "$pkgdir"/usr/lib/tmpfiles.d/"$pkgname".conf
   install -D -m644 configs/trmv.desktop "$pkgdir"/usr/share/applications/trmv.desktop
   install -D -m644 configs/trmv-magnet.desktop "$pkgdir"/usr/share/applications/trmv-magnet.desktop
   install -D -m644 configs/bittorrent.png "$pkgdir"/usr/share/pixmaps/trmv.png
@@ -57,6 +59,8 @@ package() {
   install -D -m755 scripts/logging.sh "$pkgdir"/usr/lib/"$pkgname"/logging.sh
   install -D -m755 scripts/move.sh "$pkgdir"/usr/lib/"$pkgname"/move.sh
   install -D -m755 scripts/completed.sh "$pkgdir"/usr/lib/"$pkgname"/completed.sh
-  install -D -m644 scripts/completed.toml "$pkgdir"/etc/"$pkgname"/completed.toml
+  # tmpfiles gives it to the torrent group, which exists only after the install
+  install -D -m640 scripts/completed.toml "$pkgdir"/etc/"$pkgname"/completed.toml
+  install -D -m644 scripts/completed.conf "$pkgdir"/etc/"$pkgname"/completed.conf
   install -D -m644 scripts/_trctl "$pkgdir"/usr/share/zsh/site-functions/_trctl
 }
