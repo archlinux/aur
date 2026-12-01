@@ -1,6 +1,6 @@
 # Maintainer: John-Michael Mulesa <jmulesa@gmail.com>
 pkgname=tributary-bin
-pkgver=0.7.4
+pkgver=0.7.5
 pkgrel=1
 pkgdesc="A high-performance, Rhythmbox-style media manager (Pre-compiled Binary)"
 arch=('x86_64')
@@ -20,7 +20,7 @@ provides=('tributary')
 conflicts=('tributary')
 # Use the official Arch pre-compiled package as the source
 source=("${pkgname}-${pkgver}.pkg.tar.zst::${url}/releases/download/v${pkgver}/tributary-x86_64.pkg.tar.zst")
-sha256sums=('5f0275201d2cac85f210e6655f0c5bd9efd52d189190cd741f51984c3c0bbcc3')
+sha256sums=('2d4a87debb29c362f4df67165f38d211a5e52ab669d34fa54dc3297f14f1931b')
 
 package() {
   # The source is a .pkg.tar.zst which makepkg extracts to $srcdir.
