@@ -4,7 +4,7 @@
 # Edit the template in the tide repository, not this file.
 
 pkgname=tide-bin
-pkgver=1.3.6
+pkgver=1.4.0
 pkgrel=1
 pkgdesc="Terminal RSS reader built with Bubble Tea"
 arch=('x86_64' 'aarch64')
@@ -26,8 +26,8 @@ source=("LICENSE-$pkgver::$url/raw/v$pkgver/LICENSE")
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/tide-linux-x86_64.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/tide-linux-aarch64.tar.gz")
 sha256sums=('7ded3abde5f4be92306e0ee24c6db97b1825e4eaa1b8fd473669c521f5a409dd')
-sha256sums_x86_64=('4958efcc3b61d36df8a5806b8ebdbe0568de13a21aae0fdfed0bbf3ceab21652')
-sha256sums_aarch64=('863559e7bcd4d9709d634b4f1b57c3d6b09ef8383d072ff87a5fd1feed2de8b3')
+sha256sums_x86_64=('4b5915aa262d7889707426c169f4b0c2f1821a662cb4c670af95f4b380416c4a')
+sha256sums_aarch64=('dbe505baec04c93cea91528090fe9d5f9f0293c7a40abf168d3719124f2ac421')
 
 package() {
   install -Dm755 "$srcdir/tide-linux-$CARCH" "$pkgdir/usr/bin/tide"
