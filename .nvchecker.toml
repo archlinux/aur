@@ -1,0 +1,5 @@
+[artcraft-craft-anything-bin]
+source = "github"
+github = "storytold/craft-anything"
+prefix = "v"
+use_latest_release = true
