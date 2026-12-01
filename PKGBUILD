@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=clusterProfiler
-_pkgver=4.20.3
+_pkgver=4.22.1
 pkgname=r-${_pkgname,,}
-pkgver=4.20.3
+pkgver=4.22.1
 pkgrel=1
 pkgdesc='A universal enrichment tool for interpreting omics data'
 arch=('any')
@@ -42,7 +42,7 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('4c0ac2ff598446fe05d82665c32c5548dbf525aff1e70dde24e46dced162e414')
+sha256sums=('c559afc9ef4882b94e626d4dff0a85bbfaa4c73de2f5b5a9ae0dde9f57ddfa77')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
