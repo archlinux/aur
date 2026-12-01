@@ -5,7 +5,7 @@
 # .SRCINFO; see docs/RELEASE.md.
 pkgname=virsh-tui-bin
 _pkgname=virsh-tui
-pkgver=0.3.1
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Keyboard-driven terminal UI for libvirt/virsh with vim keys and live graphs (static binary)"
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ conflicts=("$_pkgname")
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-aarch64-unknown-linux-musl.tar.gz")
-sha256sums_x86_64=('6be33c058260ac0d186ad0a49e22663c8351ca87a30a204253cc244905d3051a')
-sha256sums_aarch64=('e91ee879d5f3c47a11383c02ec8eb9c6d44efd1e78560779b537d583ee1332c7')
+sha256sums_x86_64=('0bd5c5ecced55cd8c1ba085df21fd20cd20929afe9250cafd6c6acc776457af1')
+sha256sums_aarch64=('a5c9386d31afcf11ff4e4bd90eb8ee2da5026c0e486bbe916543f89af23c9c9d')
 
 package() {
   cd "$_pkgname-$pkgver-$CARCH-unknown-linux-musl"
