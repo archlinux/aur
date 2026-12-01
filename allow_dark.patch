@@ -41,23 +41,10 @@ diff -ru a/browser/components/preferences/librewolf.js b/browser/components/pref
    id: "librewolfLetterboxing",
    pref: "privacy.resistFingerprinting.letterboxing",
  });
-diff -ru a/dom/base/Document.cpp b/dom/base/Document.cpp
---- a/dom/base/Document.cpp
-+++ b/dom/base/Document.cpp
-@@ -21145,7 +21145,8 @@
- 
- ColorScheme Document::PreferredColorScheme(IgnoreRFP aIgnoreRFP) const {
-   if (ShouldResistFingerprinting(RFPTarget::CSSPrefersColorScheme) &&
--      aIgnoreRFP == IgnoreRFP::No) {
-+      aIgnoreRFP == IgnoreRFP::No &&
-+      !StaticPrefs::privacy_override_rfp_for_color_scheme()) {
-     return ColorScheme::Light;
-   }
- 
 diff -ru a/modules/libpref/init/StaticPrefList.yaml b/modules/libpref/init/StaticPrefList.yaml
 --- a/modules/libpref/init/StaticPrefList.yaml
 +++ b/modules/libpref/init/StaticPrefList.yaml
-@@ -17836,6 +17836,12 @@
+@@ -18360,6 +18360,12 @@
    value: false
    mirror: always
  
@@ -70,3 +57,16 @@ diff -ru a/modules/libpref/init/StaticPrefList.yaml b/modules/libpref/init/Stati
  # Enforce tracking protection in all modes.
  - name: privacy.trackingprotection.enabled
    type: bool
+diff -ru a/toolkit/components/resistfingerprinting/nsRFPService.cpp b/toolkit/components/resistfingerprinting/nsRFPService.cpp
+--- a/toolkit/components/resistfingerprinting/nsRFPService.cpp
++++ b/toolkit/components/resistfingerprinting/nsRFPService.cpp
+@@ -349,7 +349,8 @@
+   }
+ 
+   if (mode == FingerprintingProtectionType::RFP) {
+-    return true;
++    return aTarget != RFPTarget::CSSPrefersColorScheme ||
++           !Preferences::GetBool("privacy.override_rfp_for_color_scheme", false);
+   }
+ 
+   if (aOverriddenFingerprintingSettings) {

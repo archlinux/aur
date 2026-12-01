@@ -7,7 +7,7 @@ conflicts=(librewolf)
 # The pkgver should always ends with a trailing ".0" for "round" release, so "155.0_1" should instead be "155.0.0_1" for instance
 # Otherwise, we will face version comparison issues: "warning: librewolf: local (154.0_2-1) is newer than extra-testing (154.0.1_2-1)"
 # We therefore "re-compute" the pkgver to match the actual upstream version scheme in the custom _pkgver variable, see README.md for more details
-pkgver=157.0.1_1
+pkgver=161.0.0_1
 # Extract the first part of the pkgver, this represents the Firefox release this LibreWolf release is based on
 _firefoxver="${pkgver%_*}"
 # Remove any trailing ".0" to match the real Firefox version, as "round" Firefox releases actually doesn't contain it,
@@ -102,10 +102,10 @@ source=(
   allow_dark.patch
 )
 
-sha256sums=('4b363d2c85eda694c671bda98fc1f0a0ad9cfa030c975ae4fd0e1092a3f59eb2'
+sha256sums=('81646ff5d0fda58239270ede958bd6655f502b2e3891cc7e9ce95c33629640d3'
             'SKIP'
             '3d6ac59ae9d5ba4c9fe15f95c1338fa68214dec6119f8432336403e3be50f8ae'
-            '9e6d74d85b1d43b702425d1080264ea9e8bcc2da661ac1bd2472c90a25f4c57c')
+            '4e85b98a66a7cccd04a9a6c02611e6888ad66cf2961fc1d49c9353b08ed1f4d3')
 
 validpgpkeys=('662E3CDD6FE329002D0CA5BB40339DD82B12EF16') # https://rpm.librewolf.net/pubkey.gpg
 
