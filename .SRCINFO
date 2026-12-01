@@ -1,30 +1,51 @@
 pkgbase = python-accelerate
 	pkgdesc = A simple way to train and use PyTorch models with multi-GPU, TPU, mixed-precision
-	pkgver = 1.15.0
+	pkgver = 1.16.0
 	pkgrel = 1
 	url = https://github.com/huggingface/accelerate
 	arch = any
 	groups = huggingface
 	license = Apache-2.0
+	checkdepends = python-parameterized
+	checkdepends = python-pytest>=1:7.2.0
+	checkdepends = python-pytest-order
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-setuptools
 	makedepends = python-wheel
-	depends = python>=3.10
-	depends = python-huggingface-hub>=0.21.0
+	depends = python>=3.11
+	depends = python-huggingface-hub>=1:0.21.0
 	depends = python-numpy>=1.17
 	depends = python-packaging>=20.0
 	depends = python-psutil
-	depends = python-pytorch>=2.0.0
+	depends = python-pytorch>=2.6.0
 	depends = python-safetensors>=0.4.3
 	depends = python-tqdm
 	depends = python-yaml
-	optdepends = python-deepspeed: DeepSpeed integration for distributed training
+	optdepends = python-bitsandbytes>=0.37.2: 8-bit quantization (4-bit requires 0.39.0 or newer)
+	optdepends = python-boto3: AWS IAM configuration for SageMaker
+	optdepends = python-clearml: Experiment tracking
+	optdepends = python-datasets: Hugging Face dataset integration
+	optdepends = python-deepspeed>=0.9.3: DeepSpeed integration for distributed training
+	optdepends = python-mlflow: Experiment tracking
+	optdepends = python-nvidia-ml-py: CPU affinity for NVIDIA GPUs
+	optdepends = python-peft: PEFT model and checkpoint integration
+	optdepends = python-pytest>=1:7.2.0: Extended self-tests and notebook tests
 	optdepends = python-rich: Rich terminal output
+	optdepends = python-tensorboardx: Alternative TensorBoard writer
 	optdepends = python-timm: Model memory estimation for timm models
 	optdepends = python-torchao>=0.6.1: FP8 training support
-	optdepends = python-transformers: Model memory estimation for Transformers models
-	source = accelerate-1.15.0.tar.gz::https://github.com/huggingface/accelerate/archive/refs/tags/v1.15.0.tar.gz
-	b2sums = 932a5db835e6cc7211352ce4a3ad271fb0a39c71732465c05d26d2934e7853c265fc0c8adf23a4b64ab56e985896981b913574de09322479eaf3a02c10ad51d4
+	optdepends = python-torchdata>=0.8.0: Stateful data loading
+	optdepends = python-trackio: Experiment tracking
+	optdepends = python-transformer-engine: FP8 training with NVIDIA Transformer Engine
+	optdepends = python-transformers: Model memory estimation and Transformers integration
+	optdepends = python-wandb: Experiment tracking
+	optdepends = tensorboard: Training metrics
+	source = accelerate-1.16.0.tar.gz::https://github.com/huggingface/accelerate/archive/refs/tags/v1.16.0.tar.gz
+	source = lazy-optional-model-imports.patch
+	source = cpu-distributed-backend.patch
+	b2sums = 787c5f86a6975c97694fa4a9052a1d55e91bc59a9ecb215c079d14d2368a1fafe7bed5e30b4799c86bf8b5e666530656339371ca38f437c0f14a11f6169cd28c
+	b2sums = ae2bd8b587062cf69376fdfcd5b8bfccd7c3ff4d926ae63d3ec7ec4d35ecb49734f308dd9875bdc7fdda67c9054b1ad28da8db394bec61f65356fe66d6ee9db0
+	b2sums = 7ce0341cf9b22cf352e78990c240dc72590b125980aa231040a1a5a5e715f3e399a1e4650daed2bf2c39fb4e9b1a4192958b0760a7f34c921584bee0173dbafe
 
 pkgname = python-accelerate
