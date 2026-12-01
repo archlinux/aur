@@ -1,7 +1,7 @@
 # Maintainer: Kozika <kozikakkozika+aur at gmail dot com>
 
 pkgname=luma-bin
-pkgver=5.0.0
+pkgver=5.1.0
 pkgrel=1
 pkgdesc='Official Frida GUI for interactive dynamic instrumentation (prebuilt binary)'
 arch=('x86_64')
@@ -64,7 +64,7 @@ options=('!strip')
 install=luma.install
 source=("${pkgname}-${pkgver}.pkg.tar.zst::https://github.com/frida/luma/releases/download/${pkgver}/luma-${pkgver}-arch-x86_64.pkg.tar.zst")
 noextract=("${pkgname}-${pkgver}.pkg.tar.zst")
-sha256sums=('381ca16b55ba6ce9dc9e5882e7b70c8e25ba0c50ce31255a3c1f43ae9998654e')
+sha256sums=('f5869c3e4ef7ab5cfec7ead361864c9afe77e2081053757aaf6cf28f262a772c')
 
 package() {
   bsdtar -xf "${srcdir}/${pkgname}-${pkgver}.pkg.tar.zst" -C "${pkgdir}" usr
