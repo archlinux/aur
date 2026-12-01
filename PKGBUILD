@@ -6,7 +6,7 @@
 # pkgver is replaced by prepare-aur.sh before publication
 
 pkgname=system-bridge-git
-pkgver=5.32.2.r7725.gdac6850
+pkgver=5.32.2.r7727.gce8ef2d
 pkgrel=1
 pkgdesc="A bridge for your systems (git version)"
 makedepends=('git' 'mise')
@@ -51,6 +51,8 @@ build() {
   # entire personal toolset.
   export MISE_CONFIG_DIR="${srcdir}/.config/mise"
   # The linters and hooks in mise.toml aren't needed to build.
+  # Don't resolve every tool for every platform to refresh mise.lock either
+  export MISE_LOCKFILE=false
   export MISE_DISABLE_TOOLS="golangci-lint,hk,pkl,python,uv,pipx:yamllint,npm:markdownlint-cli2,actionlint,shellcheck"
   export PATH="${MISE_DATA_DIR}/shims:${PATH}"
   export STATIC_EXPORT=true
