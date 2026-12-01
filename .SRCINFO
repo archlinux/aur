@@ -1,0 +1,14 @@
+pkgbase = katagami
+	pkgver = 1.9.1
+	pkgrel = 1
+	url = https://github.com/Kevin-Liu-01/Katagami
+	arch = any
+	license = OFL-1.1
+	source = Katagami-1.9.1.zip::https://github.com/Kevin-Liu-01/Katagami/releases/download/v1.9.1/Katagami-1.9.1.zip
+	sha256sums = cbe60d1c2a445539019d557859a4c8ff3d0e9ce2f76425099a3b6370523bb7df
+
+pkgname = ttf-katagami
+	pkgdesc = Katagami type family: Sans, Round, Text, Serif and Mono (variable fonts)
+
+pkgname = ttf-katagami-cjk
+	pkgdesc = Katagami CJK companions (SC, TC, JP, KR) of the Katagami type family (variable fonts)
