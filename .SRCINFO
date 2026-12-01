@@ -1,6 +1,6 @@
 pkgbase = archductor
 	pkgdesc = Archductor parallel coding-agent workflow tool built around Git worktrees
-	pkgver = 0.17.6
+	pkgver = 0.17.7
 	pkgrel = 1
 	url = https://github.com/perceo-ai/conductor-arch
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = archductor
 	depends = libxkbcommon
 	depends = libnotify
 	depends = libsecret
-	source = archductor-0.17.6.tar.gz::https://github.com/perceo-ai/conductor-arch/archive/refs/tags/v0.17.6.tar.gz
-	sha256sums = c715b8ccb31f4b94d6017272bef9d87229e6e8b5669a15a6bade1dfe7bcdd4e5
+	source = archductor-0.17.7.tar.gz::https://github.com/perceo-ai/conductor-arch/archive/refs/tags/v0.17.7.tar.gz
+	sha256sums = e6ac1fc40971444f4ea96cf2f864004f5d74502656f126635e729ec5136b9232
 
 pkgname = archductor
