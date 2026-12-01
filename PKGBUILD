@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=ChIPQC
-_pkgver=1.48.3
+_pkgver=1.50.0
 pkgname=r-${_pkgname,,}
-pkgver=1.48.3
+pkgver=1.50.0
 pkgrel=1
 pkgdesc='Quality metrics for ChIPseq data'
 arch=('any')
@@ -38,7 +38,7 @@ optdepends=(
   r-biocstyle
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('f3b72858b9f591c28dea74bbdff8139cba625137a74f10f18911b9190290bd39')
+sha256sums=('b113ba262f332545f47772467727c1adfe5dfe6da7928970568933e58712d373')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"

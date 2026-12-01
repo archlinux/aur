@@ -1,6 +1,6 @@
 pkgbase = r-chipqc
 	pkgdesc = Quality metrics for ChIPseq data
-	pkgver = 1.48.3
+	pkgver = 1.50.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/ChIPQC
 	arch = any
@@ -29,7 +29,7 @@ pkgbase = r-chipqc
 	depends = r-txdb.mmusculus.ucsc.mm9.knowngene
 	depends = r-txdb.rnorvegicus.ucsc.rn4.ensgene
 	optdepends = r-biocstyle
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/ChIPQC_1.48.3.tar.gz
-	sha256sums = f3b72858b9f591c28dea74bbdff8139cba625137a74f10f18911b9190290bd39
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/ChIPQC_1.50.0.tar.gz
+	sha256sums = b113ba262f332545f47772467727c1adfe5dfe6da7928970568933e58712d373
 
 pkgname = r-chipqc
