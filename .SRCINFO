@@ -1,13 +1,13 @@
 pkgbase = zeitgeist-dependencies
 	pkgdesc = The language-agnostic dependency checker
-	pkgver = 0.8.0
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/kubernetes-sigs/zeitgeist
 	arch = x86_64
 	license = Apache
 	makedepends = go
 	options = !lto
-	source = zeitgeist-0.8.0.tar.gz::https://github.com/kubernetes-sigs/zeitgeist/archive/v0.8.0.tar.gz
-	sha256sums = 2b6de736570c6c04f1fe569cfcbe886290f3d15567ab58f8f9d3681689603d3a
+	source = zeitgeist-0.10.0.tar.gz::https://github.com/kubernetes-sigs/zeitgeist/archive/v0.10.0.tar.gz
+	sha256sums = bd2d248ef5c4f8cd1d16ccf9a7fb7c56f5ddc574a8e354cb074bb7ca23597374
 
 pkgname = zeitgeist-dependencies
