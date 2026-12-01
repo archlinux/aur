@@ -1,0 +1,27 @@
+pkgbase = nori-bin
+	pkgdesc = Music player for Navidrome, Subsonic, YouTube Music and SoundCloud
+	pkgver = 1.2.1
+	pkgrel = 1
+	url = https://github.com/norifm/nori
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-only
+	depends = alsa-lib
+	depends = cairo
+	depends = dbus
+	depends = gdk-pixbuf2
+	depends = glib2
+	depends = glibc
+	depends = gtk3
+	depends = libgcc
+	depends = libsoup3
+	depends = webkit2gtk-4.1
+	provides = nori
+	conflicts = nori
+	options = !debug
+	source_x86_64 = nori-bin-1.2.1-x86_64.tar.gz::https://github.com/norifm/nori/releases/download/v1.2.1/nori-cli-1.2.1-linux-x86_64.tar.gz
+	sha256sums_x86_64 = f3391eb3866845326adda77593069820210c3436f6746096498bace909c46c62
+	source_aarch64 = nori-bin-1.2.1-aarch64.tar.gz::https://github.com/norifm/nori/releases/download/v1.2.1/nori-cli-1.2.1-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 776b2f4abe1d4e578ca87677f67a03e016adb9b0b55b50d74e955bbe2b7c962b
+
+pkgname = nori-bin
