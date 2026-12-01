@@ -1,6 +1,6 @@
 pkgbase = cherry-studio-electron-bin
 	pkgdesc = AI productivity studio with smart chat, autonomous agents, and 300+ assistants. Unified access to frontier LLMs.
-	pkgver = 2.2.5
+	pkgver = 2.2.6
 	pkgrel = 1
 	url = https://cherryai.com/
 	arch = aarch64
@@ -17,17 +17,17 @@ pkgbase = cherry-studio-electron-bin
 	depends = uv
 	depends = mise
 	optdepends = ollama: Use your local LLM
-	provides = cherry-studio=2.2.5
+	provides = cherry-studio=2.2.6
 	conflicts = cherry-studio
-	source = LICENSE-2.2.5::https://raw.githubusercontent.com/CherryHQ/cherry-studio/v2.2.5/LICENSE
+	source = LICENSE-2.2.6::https://raw.githubusercontent.com/CherryHQ/cherry-studio/v2.2.6/LICENSE
 	source = cherry-studio-electron.js
 	source = cherry-studio-electron.sh
 	sha256sums = 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
 	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = cherry-studio-electron-2.2.5-aarch64.deb::https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.5/Cherry-Studio-2.2.5-linux-arm64.deb
-	sha256sums_aarch64 = 9e9ec9f5ac344ed27b264d8b928060e87d0e3bfcd7b205f1dd37c6656864b17c
-	source_x86_64 = cherry-studio-electron-2.2.5-x86_64.deb::https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.5/Cherry-Studio-2.2.5-linux-x64.deb
-	sha256sums_x86_64 = 7feccc3c11dd7af338f34cb7e55595cd4ddc5f1e96551b773f7ac5a560f6e339
+	source_aarch64 = cherry-studio-electron-2.2.6-aarch64.deb::https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.6/Cherry-Studio-2.2.6-linux-arm64.deb
+	sha256sums_aarch64 = 83322cb71c0aed18a05f7a63dfe609a876495a16be682b20a88990d799d3ce74
+	source_x86_64 = cherry-studio-electron-2.2.6-x86_64.deb::https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.6/Cherry-Studio-2.2.6-linux-x64.deb
+	sha256sums_x86_64 = d6aa392ff79e7373c39d63f3207ad22cf803977c8f0acd91f27737f00c36475b
 
 pkgname = cherry-studio-electron-bin
