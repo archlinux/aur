@@ -1,6 +1,6 @@
 pkgbase = aizen-bin
 	pkgdesc = AI coding agent for your PC or VPS that you can control from your phone
-	pkgver = 0.7.9
+	pkgver = 0.7.10
 	pkgrel = 1
 	url = https://github.com/talmetis-labs/aizen
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = aizen-bin
 	provides = aizen
 	conflicts = aizen
 	options = !debug
-	source = aizen-bin-0.7.9-LICENSE::https://raw.githubusercontent.com/talmetis-labs/aizen/v0.7.9/LICENSE
+	source = aizen-bin-0.7.10-LICENSE::https://raw.githubusercontent.com/talmetis-labs/aizen/v0.7.10/LICENSE
 	sha256sums = e8d93eb072eb517dc7ecedc269fbfb84a10301ade2aad173ef5280f74ab1e8e5
-	source_x86_64 = aizen-bin-0.7.9-x86_64::https://github.com/talmetis-labs/aizen/releases/download/v0.7.9/aizen-v0.7.9-linux-x86_64
-	sha256sums_x86_64 = c9ba8b640ae655c6ce3375fc6f744bdcaae96d7a61ca9425439f2af5e16812e8
+	source_x86_64 = aizen-bin-0.7.10-x86_64::https://github.com/talmetis-labs/aizen/releases/download/v0.7.10/aizen-v0.7.10-linux-x86_64
+	sha256sums_x86_64 = 562d4d9eabff502b7603e91fb69ae3c0ce40f355ec35d60390f6c07860811246
 
 pkgname = aizen-bin
