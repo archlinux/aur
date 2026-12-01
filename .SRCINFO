@@ -1,6 +1,6 @@
 pkgbase = r-pviz
 	pkgdesc = Peptide Annotation and Data Visualization using Gviz
-	pkgver = 1.46.0
+	pkgver = 1.48.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/Pviz
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = r-pviz
 	depends = r-iranges
 	optdepends = r-knitr
 	optdepends = r-pepdat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/Pviz_1.46.0.tar.gz
-	sha256sums = 9c112285f71dd9c3c5d8584bcb43f8071968a84087132c7ec6573bae3b7ece51
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/Pviz_1.48.0.tar.gz
+	sha256sums = d5b9ee9aee8305f45839275ce2a3b66aeded17d6a0b59199d74b439cb583f0fb
 
 pkgname = r-pviz
