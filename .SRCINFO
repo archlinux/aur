@@ -1,6 +1,6 @@
 pkgbase = r-guideseq
 	pkgdesc = GUIDE-seq analysis pipeline
-	pkgver = 1.42.0
+	pkgver = 1.44.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/GUIDEseq
 	arch = any
@@ -40,7 +40,7 @@ pkgbase = r-guideseq
 	optdepends = r-runit
 	optdepends = r-testthat
 	optdepends = r-txdb.hsapiens.ucsc.hg19.knowngene
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/GUIDEseq_1.42.0.tar.gz
-	sha256sums = 4b26654b3924f9c915aa5f76dfb03aad9f65ab6d0ff155a1187aa050870d583a
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/GUIDEseq_1.44.0.tar.gz
+	sha256sums = 0462ed410bb599ed57bba943dfb2579f566837d990813cc7b73a9d354c29f652
 
 pkgname = r-guideseq
