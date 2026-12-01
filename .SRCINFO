@@ -1,6 +1,6 @@
 pkgbase = r-codex
 	pkgdesc = A Normalization and Copy Number Variation Detection Method for Whole Exome Sequencing
-	pkgver = 1.44.0
+	pkgver = 1.46.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/CODEX
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = r-codex
 	depends = r-rsamtools
 	depends = r-s4vectors
 	optdepends = r-wes.1kg.wugsc
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/CODEX_1.44.0.tar.gz
-	sha256sums = ab8e89fd49a1572257cf9fe9630ef573d60f8e660934775b35f03dd227201d89
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/CODEX_1.46.0.tar.gz
+	sha256sums = 82509bcb93e256c6a6832cb64181d12c3c8a1865635a9509c2a286071b5678fb
 
 pkgname = r-codex

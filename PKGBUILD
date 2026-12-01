@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=CODEX
-_pkgver=1.44.0
+_pkgver=1.46.0
 pkgname=r-${_pkgname,,}
-pkgver=1.44.0
+pkgver=1.46.0
 pkgrel=1
 pkgdesc='A Normalization and Copy Number Variation Detection Method for Whole Exome Sequencing'
 arch=('any')
@@ -22,7 +22,7 @@ optdepends=(
   r-wes.1kg.wugsc
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('ab8e89fd49a1572257cf9fe9630ef573d60f8e660934775b35f03dd227201d89')
+sha256sums=('82509bcb93e256c6a6832cb64181d12c3c8a1865635a9509c2a286071b5678fb')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
