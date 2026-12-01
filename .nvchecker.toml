@@ -1,0 +1,5 @@
+[agy-powertools-bin]
+source = "github"
+github = "WhiteBr1ck/agy-powertools"
+use_latest_release = true
+prefix = "v"

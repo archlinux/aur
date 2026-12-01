@@ -1,0 +1,5 @@
+pkg/
+src/
+*.pkg.tar.*
+agy-powertools-v*.zip
+*.src.tar.*

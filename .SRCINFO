@@ -1,0 +1,24 @@
+pkgbase = agy-powertools-bin
+	pkgdesc = Interface enhancements and local usage telemetry for Google Antigravity (upstream release archive)
+	pkgver = 2.19.4
+	pkgrel = 1
+	url = https://github.com/WhiteBr1ck/agy-powertools
+	install = agy-powertools.install
+	arch = any
+	license = MIT
+	depends = antigravity>=2.33
+	depends = nodejs>=22.13
+	depends = sh
+	optdepends = libsecret: Secret Service integration for multiple accounts
+	provides = agy-powertools=2.19.4
+	conflicts = agy-powertools
+	conflicts = agy-powertools-git
+	conflicts = agy-powertools-beta
+	source = https://github.com/WhiteBr1ck/agy-powertools/releases/download/v2.19.4/agy-powertools-v2.19.4.zip
+	source = agy-powertools.sh
+	source = LICENSE
+	sha256sums = 6f03de41043b0174da2157b89ddc7264ae097e156bf0c5a327f3cecd46d29d15
+	sha256sums = 56a8f8511e416a93ed6a08f260c9be3a0332513ca41624151ff460aca1cf0ef5
+	sha256sums = 0db3336be1d50c18d8d0f844a996cdddaf66a018dbdee58ab94933c1c6ffc2e9
+
+pkgname = agy-powertools-bin
