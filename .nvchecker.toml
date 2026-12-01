@@ -1,0 +1,5 @@
+[absmach-atom]
+source = "github"
+github = "absmach/atom"
+prefix = "v"
+use_latest_release = true

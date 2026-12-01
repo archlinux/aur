@@ -1,0 +1,25 @@
+pkgbase = absmach-atom
+	pkgdesc = Identity and authorization service with JWT/API-key auth, RBAC/ABAC, and audit logs
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/absmach/atom
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = cmake
+	makedepends = perl
+	makedepends = protobuf
+	makedepends = rust
+	depends = bash
+	depends = gcc-libs
+	depends = glibc
+	provides = atom
+	conflicts = atom
+	conflicts = atom-bin
+	conflicts = atom-git
+	options = !buildflags
+	options = !lto
+	source = atom-1.0.0.tar.gz::https://github.com/absmach/atom/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = f849ea37728db6f97dcaefdee2044bf3e6f3c208d03f83db14bffc14a92f9e57
+
+pkgname = absmach-atom
