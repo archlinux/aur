@@ -1,6 +1,6 @@
 pkgbase = rivermonad
 	pkgdesc = xmonad-style tiling window manager for the river Wayland compositor
-	pkgver = 0.7.2
+	pkgver = 0.7.3
 	pkgrel = 1
 	url = https://github.com/prietus/rivermonad
 	arch = x86_64
@@ -18,8 +18,8 @@ pkgbase = rivermonad
 	optdepends = kanshi: monitor resolution and scale, started by the session
 	optdepends = river-fx: river with rounded corners, translucency, blur, shadows and fades (replaces river)
 	optdepends = libnotify: notifications when the configuration fails to compile
-	source = rivermonad-0.7.2.tar.gz::https://github.com/prietus/rivermonad/archive/v0.7.2.tar.gz
-	sha256sums = 3bc7392f0ea7c26eac0e84d78e566055a84725e8b845881e44ab5fa92b368fa9
+	source = rivermonad-0.7.3.tar.gz::https://github.com/prietus/rivermonad/archive/v0.7.3.tar.gz
+	sha256sums = 35520787f688d85190ede260a351aa2f17dd6849d1e38e67134dd5e7f1531c95
 
 pkgname = rivermonad
 	optdepends = foot: the default terminal
@@ -32,11 +32,11 @@ pkgname = rivermonad
 pkgname = rivermonad-dotfiles
 	pkgdesc = A complete river + rivermonad desktop: bar, living wallpaper, widgets, launcher, screenshots
 	arch = any
-	depends = rivermonad=0.7.2
+	depends = rivermonad=0.7.3
 	depends = waymobar>=0.5.0
 	depends = bgmonad
 	depends = hasklets>=0.1.10.0
-	depends = shotlet>=0.1.1
+	depends = shotlet>=0.1.3
 	depends = locklet>=0.2.1
 	depends = spacelet
 	depends = polkit-gnome

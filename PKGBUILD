@@ -2,7 +2,7 @@
 
 pkgbase=rivermonad
 pkgname=('rivermonad' 'rivermonad-dotfiles')
-pkgver=0.7.2
+pkgver=0.7.3
 pkgrel=1
 pkgdesc='xmonad-style tiling window manager for the river Wayland compositor'
 url='https://github.com/prietus/rivermonad'
@@ -17,7 +17,7 @@ optdepends=('foot: the default terminal'
             'river-fx: river with rounded corners, translucency, blur, shadows and fades (replaces river)'
             'libnotify: notifications when the configuration fails to compile')
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('3bc7392f0ea7c26eac0e84d78e566055a84725e8b845881e44ab5fa92b368fa9')
+sha256sums=('35520787f688d85190ede260a351aa2f17dd6849d1e38e67134dd5e7f1531c95')
 
 build() {
   cd $pkgbase-$pkgver
@@ -74,7 +74,7 @@ package_rivermonad() {
 package_rivermonad-dotfiles() {
   pkgdesc='A complete river + rivermonad desktop: bar, living wallpaper, widgets, launcher, screenshots'
   arch=('any')
-  depends=("rivermonad=$pkgver" 'waymobar>=0.5.0' 'bgmonad' 'hasklets>=0.1.10.0' 'shotlet>=0.1.1'
+  depends=("rivermonad=$pkgver" 'waymobar>=0.5.0' 'bgmonad' 'hasklets>=0.1.10.0' 'shotlet>=0.1.3'
            'locklet>=0.2.1'                                        # lock screen, idle, Super+Shift+L
            'spacelet'                                              # overview of the workspaces, Super+A
            'polkit-gnome'                                          # password prompts for admin actions
