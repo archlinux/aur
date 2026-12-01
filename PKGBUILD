@@ -1,8 +1,8 @@
 # Maintainer: Demitrius Belai <demitriusbelai at gmail dot com>
 
 pkgname=anycubicslicernext-bin
-pkgver=2.0.0.5
-pkgrel=2
+pkgver=2.0.0.7
+pkgrel=1
 pkgdesc="Anycubic Slicer is an open source slicer for FDM printers"
 arch=('x86_64')
 url="https://github.com/ANYCUBIC-3D/AnycubicSlicer"
@@ -11,7 +11,7 @@ license=("AGPL-3.0")
 depends=('webkit2gtk-4.1' 'libxml2-legacy' 'libbsd' 'gtk3' 'zlib' 'wayland' 'libglvnd'
     'gst-plugins-base' 'gst-plugins-good' 'gst-libav' 'dbus' 'libsoup3')
 
-source=("${_url_source}/pool/main/a/anycubicslicernext/AnycubicSlicerNext_linux-v2.0.0.5-20260913065625.deb"
+source=("${_url_source}/pool/main/a/anycubicslicernext/AnycubicSlicerNext_linux-v2.0.0.7-20261126040754.deb"
     "https://archive.ubuntu.com/ubuntu/pool/main/i/icu/libicu74_74.2-1ubuntu3.1_amd64.deb"
     "https://archive.ubuntu.com/ubuntu/pool/main/libs/libselinux/libselinux1_3.5-2ubuntu2.1_amd64.deb"
     "AnycubicSlicerNext.sh"
@@ -20,7 +20,7 @@ source=("${_url_source}/pool/main/a/anycubicslicernext/AnycubicSlicerNext_linux-
 
 noextract=("${source[@]##*/}")
 
-sha256sums=('fe087a56014ed25cdfe4c3c293b517adaee0a9b2e1ded79f5e394b7968817c15'
+sha256sums=('fd6c63718b6dc8aee080562f5697e47570fb6b36db1bd703620a7ddae69713a2'
     'c9a70989678660eed9a1e904c74fa043da8bec8e2036856fc16e31ced79b04f8'
     '6abaa6c26f46ef17764c4a753e0e84de1cdadde5634fd2987621fdc617988d19'
     '70fd1e49504f375c6e0712c5feaa89fc719b4fd8d898b57628a6815db3de5530'
