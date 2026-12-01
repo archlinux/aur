@@ -1,7 +1,7 @@
 # Maintainer: Mario Finelli <mario at finel dot li>
 
 pkgname=foobar2000
-pkgver=2.26.2
+pkgver=2.26.3
 pkgrel=1
 pkgdesc="An advanced freeware audio player (uses Wine)"
 arch=(aarch64 i686 x86_64)
@@ -21,9 +21,9 @@ sha256sums=('134cf36d7631628bfa4a3830704aa6a9efb6e265660b31d5b487df97aaa32721'
             'e9d1f7a8dc182f780d0fb15818c2837ebe0b70abcbef1c849a4185da7c09be7c'
             '2031e952d1d1d6cb4c2ff2b879421149f3f0780ca5d3ac03bc9c23fcbbd053d6'
             '2b6134997e55ce5ef5014dc266cda71b763949ad683d321246a5143333dd1fa0')
-sha256sums_aarch64=('893de6f70e9bbc45b9b36c258ff6bc668c34f0aada5ad936182b1905e74f7fe0')
-sha256sums_i686=('f0368148e4da1f964d067a31057858ef26b5bb181732fcbdfb7b9824f6d76c37')
-sha256sums_x86_64=('ffa739f87d9c374cb030426a2ab4bfb37959d0dbb892fdc742654c14d127f795')
+sha256sums_aarch64=('9c7a518b169b34e378c9d526d371f2e7e059f1f65bb7a261d365e370a8065bd1')
+sha256sums_i686=('11fe2335ab56967de9c95c15afd4c0879a8d4728c5c233dc1c4a58a2af0fec70')
+sha256sums_x86_64=('b8a92891013d3af81ee7b51393e85e963dc099e7e4958f8cf392bfa252425183')
 
 package() {
   if [[ $CARCH == x86_64 ]]; then

@@ -1,6 +1,6 @@
 pkgbase = foobar2000
 	pkgdesc = An advanced freeware audio player (uses Wine)
-	pkgver = 2.26.2
+	pkgver = 2.26.3
 	pkgrel = 1
 	url = https://www.foobar2000.org
 	install = foobar2000.install
@@ -20,11 +20,11 @@ pkgbase = foobar2000
 	sha256sums = e9d1f7a8dc182f780d0fb15818c2837ebe0b70abcbef1c849a4185da7c09be7c
 	sha256sums = 2031e952d1d1d6cb4c2ff2b879421149f3f0780ca5d3ac03bc9c23fcbbd053d6
 	sha256sums = 2b6134997e55ce5ef5014dc266cda71b763949ad683d321246a5143333dd1fa0
-	source_aarch64 = foobar2000-arm64ec_v2.26.2.exe::https://www.foobar2000.org/downloads/foobar2000-arm64ec_v2.26.2.exe
-	sha256sums_aarch64 = 893de6f70e9bbc45b9b36c258ff6bc668c34f0aada5ad936182b1905e74f7fe0
-	source_i686 = foobar2000_v2.26.2.exe::https://www.foobar2000.org/downloads/foobar2000_v2.26.2.exe
-	sha256sums_i686 = f0368148e4da1f964d067a31057858ef26b5bb181732fcbdfb7b9824f6d76c37
-	source_x86_64 = foobar2000-x64_v2.26.2.exe::https://www.foobar2000.org/downloads/foobar2000-x64_v2.26.2.exe
-	sha256sums_x86_64 = ffa739f87d9c374cb030426a2ab4bfb37959d0dbb892fdc742654c14d127f795
+	source_aarch64 = foobar2000-arm64ec_v2.26.3.exe::https://www.foobar2000.org/downloads/foobar2000-arm64ec_v2.26.3.exe
+	sha256sums_aarch64 = 9c7a518b169b34e378c9d526d371f2e7e059f1f65bb7a261d365e370a8065bd1
+	source_i686 = foobar2000_v2.26.3.exe::https://www.foobar2000.org/downloads/foobar2000_v2.26.3.exe
+	sha256sums_i686 = 11fe2335ab56967de9c95c15afd4c0879a8d4728c5c233dc1c4a58a2af0fec70
+	source_x86_64 = foobar2000-x64_v2.26.3.exe::https://www.foobar2000.org/downloads/foobar2000-x64_v2.26.3.exe
+	sha256sums_x86_64 = b8a92891013d3af81ee7b51393e85e963dc099e7e4958f8cf392bfa252425183
 
 pkgname = foobar2000
