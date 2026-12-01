@@ -2,9 +2,9 @@
 _pkgname=linux
 _kernver=7.3.6
 _archver=arch1
-_pkgrel=1
+_pkgrel=2
 _pkgver="${_kernver}.${_archver}"
-_KERNNAME=7.3.6-arch1-1
+_KERNNAME=7.3.6-arch1-2
 pkgbase="${_pkgname}-versioned-bin"
 _versioned_pkgname="linux${_pkgver}-${_pkgrel}"
 pkgname=("${_pkgname}-versioned-bin"
@@ -21,9 +21,9 @@ arch=(x86_64)
 license=(GPL2)
 options=('!strip')
 
-_kernpkg=linux-7.3.6.arch1-1-x86_64.pkg.tar.zst
-_headerspkg=linux-headers-7.3.6.arch1-1-x86_64.pkg.tar.zst
-_docspkg=linux-docs-7.3.6.arch1-1-x86_64.pkg.tar.zst
+_kernpkg=linux-7.3.6.arch1-2-x86_64.pkg.tar.zst
+_headerspkg=linux-headers-7.3.6.arch1-2-x86_64.pkg.tar.zst
+_docspkg=linux-docs-7.3.6.arch1-2-x86_64.pkg.tar.zst
 
 source=("https://archive.archlinux.org/packages/.all/${_kernpkg}"
         "https://archive.archlinux.org/packages/.all/${_headerspkg}"
@@ -31,9 +31,9 @@ source=("https://archive.archlinux.org/packages/.all/${_kernpkg}"
 
 noextract=("${source[@]##*/}")
 
-sha256sums=('0c0afce21e0b0f974c2d85da8190d25e0ee468174098b970f5aaec7f6c83d8c2'
-            '69e943096413c7d2810ef9698e522f222f20c86eedca8bfded834971fc691998'
-            'a7717b1f1c5b1344c1336c6c048cd738377a7c77b4e367a552645db3dba0cf3e')
+sha256sums=('017990b5a354bb5955b9d9440e1686c4abac14d70f2b338622fb862eaef2df20'
+            'bf3d246164df0c3ca092929c4c219f43dcedc2f7e4ee95d51970836d7c17c7a8'
+            '90ede11c9acad688f79c220036921383373b807a40b0e315f2d0343b03f2a64e')
 
 package_linux-versioned-bin() {
   pkgdesc="Metapackage depending on ${_versioned_pkgname}-bin"  
@@ -51,7 +51,7 @@ package_linux-versioned-docs-bin() {
   depends=("${_versioned_pkgname}-docs-bin")
 }
 
-package_linux7.3.6.arch1-1-bin() {
+package_linux7.3.6.arch1-2-bin() {
   pkgdesc="The Linux kernel and modules, version ${_KERNNAME}"
   depends=(coreutils
            initramfs
@@ -72,7 +72,7 @@ package_linux7.3.6.arch1-1-bin() {
   sed -ic "s/${_pkgname}/${_KERNNAME}/" "${pkgdir}/usr/lib/modules/${_KERNNAME}/pkgbase"
 }
 
-package_linux7.3.6.arch1-1-headers-bin() {
+package_linux7.3.6.arch1-2-headers-bin() {
   pkgdesc="Headers and scripts for building modules for the Linux kernel ${_KERNNAME}"
   depends=(binutils
            glibc
@@ -90,7 +90,7 @@ package_linux7.3.6.arch1-1-headers-bin() {
   mv "${pkgdir}/usr/src/"{"${_pkgname}","${_versioned_pkgname}"}
 }
 
-package_linux7.3.6.arch1-1-docs-bin() {
+package_linux7.3.6.arch1-2-docs-bin() {
   pkgdesc="Documentation for the Linux kernel ${_KERNNAME}"
   conflicts=("${_pkgname}-docs")
   tar -xf "${_docspkg}" -C "${pkgdir}"
