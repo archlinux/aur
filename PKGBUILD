@@ -2,23 +2,38 @@
 
 _pkgname="docker-language-server"
 pkgname="${_pkgname}-bin"
-pkgver=0.20.1
+pkgver=0.20.2
 pkgrel=1
 pkgdesc="Language server for Dockerfiles, Compose files, and Bake files"
-arch=('aarch64' 'x86_64')
+arch=(
+  'aarch64'
+  'x86_64'
+)
 url="https://github.com/docker/${_pkgname}"
-license=('Apache-2.0')
-provides=("${_pkgname}")
-conflicts=("${_pkgname}")
+license=(
+  'Apache-2.0'
+)
+provides=(
+  "${_pkgname}"
+)
+conflicts=(
+  "${_pkgname}"
+)
 _pkgsrc="${pkgver}-${pkgver}"
-source=("${_pkgsrc}-README.md::${url}/raw/refs/tags/v${pkgver}/README.md"
-        "${_pkgsrc}-LICENSE::${url}/raw/refs/tags/v${pkgver}/LICENSE")
-source_aarch64=("${_pkgsrc}-aarch64::${url}/releases/download/v${pkgver}/${_pkgname}-linux-arm64-v${pkgver}")
-source_x86_64=("${_pkgsrc}-x86_64::${url}/releases/download/v${pkgver}/${_pkgname}-linux-amd64-v${pkgver}")
-sha256sums=('f3cfac035d392f415d911a3c3bddf24b50af06b0ee171ee4948f5b619a15f085'
+source=(
+  "${_pkgsrc}-README.md::${url}/raw/refs/tags/v${pkgver}/README.md"
+  "${_pkgsrc}-LICENSE::${url}/raw/refs/tags/v${pkgver}/LICENSE"
+)
+source_aarch64=(
+  "${_pkgsrc}-aarch64::${url}/releases/download/v${pkgver}/${_pkgname}-linux-arm64-v${pkgver}"
+)
+source_x86_64=(
+  "${_pkgsrc}-x86_64::${url}/releases/download/v${pkgver}/${_pkgname}-linux-amd64-v${pkgver}"
+)
+sha256sums=('e2b41a9e7cf6624bf5eb01bad18ce2b845ab6e5155fee64e66da213a4dfa784c'
             '7c87873291f289713ac5df48b1f2010eb6963752bbd6b530416ab99fc37914a8')
-sha256sums_aarch64=('bd56c7815e0a22cfb708669f3d5e817de91d9b54039ff7e52867142a132ad8d7')
-sha256sums_x86_64=('01907aa5b0eae11e44cffea0a993d08aa155542a9af570295dd1dff39e67692a')
+sha256sums_aarch64=('8c269140a4e347f7e9308b694ec74a455c49d97800e37c02cdcdcbe409bc13ae')
+sha256sums_x86_64=('62001a70c364b37c91ffc64483ef9da8a38abd23b7bcda1a91379006a018830d')
 
 package() {
   cd "${srcdir}"
