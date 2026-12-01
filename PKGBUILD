@@ -21,6 +21,7 @@ optdepends=(
 	'docker-compose: use docker compose with kiri'
 	'docker-buildx: use docker buildx with kiri'
 )
+provides=($pkgname=$pkgver)
 
 source=(
 	"$pkgname-$pkgver.tar.gz::https://github.com/libracoder/$_pkgname/archive/refs/tags/v$pkgver.tar.gz"
