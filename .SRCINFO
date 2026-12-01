@@ -1,0 +1,20 @@
+pkgbase = python-bd_materials
+	pkgdesc = An optionated set of materials for build123d
+	pkgver = 0.2.5
+	pkgrel = 1
+	url = https://github.com/bernhard-42/bd_materials
+	arch = x86_64
+	license = Apache-2.0
+	checkdepends = python-pytest
+	checkdepends = python-build123d
+	makedepends = git
+	makedepends = python-setuptools-scm
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	depends = python-build123d
+	depends = python-typing_extensions
+	source = git+https://github.com/bernhard-42/bd_materials#tag=v0.2.5
+	b2sums = c7935da2c75cbccede3ec5b6384eea811af0cbf1117d767956d60d428955b01d07d829c7c0d1169b1f327f5aa6eca7f657264ae6098574f8b8f7346197cd3122
+
+pkgname = python-bd_materials
