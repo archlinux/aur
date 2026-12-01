@@ -1,7 +1,7 @@
 # Maintainer: David Harrigan <dharrigan [@] gmail [dot] com>
 
 pkgname=clj-kondo-bin
-pkgver=2026.10.26
+pkgver=2026.12.01
 pkgrel=1
 pkgdesc='A minimal and opinionated linter for Clojure code that sparks joy.'
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ conflicts=("${pkgname%-bin}")
 source_aarch64=("${pkgname}-${pkgver}-linux-aarch64.zip::${url}/releases/download/v${pkgver}/${pkgname%-bin}-${pkgver}-linux-aarch64.zip")
 source_x86_64=("${pkgname}-${pkgver}-linux-static-amd64.zip::${url}/releases/download/v${pkgver}/${pkgname%-bin}-${pkgver}-linux-static-amd64.zip")
 
-sha256sums_x86_64=('cb56971158407311d469e2a639347efb19b9cc34f07ed9d9b3013fb975cba0a3')
-sha256sums_aarch64=('8825e6bcdc443d222dd86d0167fea7e59342446f31de591e089a04b029fbf352')
+sha256sums_x86_64=('c7649e7093a919ed793136dfee367cd295c55a9c93f6d4ee6ddc76be0ef65e50')
+sha256sums_aarch64=('9be8bcf0d5f9ee21816ecab372bedd9850b5b022b5612fc997bcf78030cf91c5')
 
 package() {
   install -Dm0755 -t "$pkgdir/usr/bin/" "${pkgname%-bin}"
