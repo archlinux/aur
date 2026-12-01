@@ -1,7 +1,7 @@
 pkgbase = nyxt-cef
 	pkgdesc = The hacker's web browser, built on Common Lisp and CEF (default renderer)
 	pkgver = 5.1.0
-	pkgrel = 3
+	pkgrel = 4
 	url = https://nyxt-browser.com
 	install = nyxt.install
 	arch = x86_64
@@ -33,9 +33,11 @@ pkgbase = nyxt-cef
 	source = cef_binary.tar.bz2::https://github.com/atlas-engineer/cef/releases/download/150.0.22%2Bgc1a097e%2Bchromium-150.0.7871.256/cef_binary_150.0.22+gc1a097e+chromium-150.0.7871.256_linux64_minimal.tar.bz2
 	source = nyxt.sh
 	source = nyxt.install
-	sha256sums = SKIP
-	sha256sums = SKIP
-	sha256sums = SKIP
-	sha256sums = SKIP
+	source = nyxt-cef-flags.lisp
+	sha256sums = c452362fe2c33117251bcd1c3ed89c38b39277f10622116691e1748f5e9c13a6
+	sha256sums = d63964452b43b1272c6a3a2884e1b6626894662b8a10dab76304bd9fe6d1dea8
+	sha256sums = 88d936258531f216c762b6d4a2e86d6d0fd3e5d396940395e03e4685c9e60b59
+	sha256sums = 5c2bd06549007e45270192ae88fcdfe3af26fb9c62c8864857018d420f9f84f9
+	sha256sums = b055a60ca66fa086d0ae0b9e8026c38f2b81a0a0a3260a49042507f70467f585
 
 pkgname = nyxt-cef
