@@ -202,7 +202,7 @@ post_install() {
         #ld_cmd='ldconfig -r'
         #ld_cmd="find ${search_dirs} -name \*libpcsclite\*"
         libpcsclite_checked='manually_set_path_to_libpcsclite.so'
-        for libpcsclite in `eval "${ld_cmd}" | grep '/libpcsclite.*so' | awk '{print $NF}' | xargs` ; do
+        for libpcsclite in `eval "${ld_cmd}" | grep '/libpcsclite.*so' | grep -v '/libpcsclite_real.so' | awk '{print $NF}' | xargs` ; do
             if check_libpcsclite_compatibility ; then
                 libpcsclite_checked="${libpcsclite}"
                 break
@@ -319,6 +319,7 @@ post_install() {
                         ccid_reg.sh -add $pList 0x24DC 0x100F "Aladdin R.D. JaCarta Flash - CP"
                         ccid_reg.sh -add $pList 0x0529 0x0620 "eToken PRO Java 72K OS755 - CP"
                         ccid_reg.sh -add $pList 0x2BB1 0xF8CF "MOPNIEI RUSToken-L1 - CP"
+                        ccid_reg.sh -add $pList 0x2BB1 0xF8CE "MOPNIEI CyberToken1 - CP"
                     done
                 fi
             fi
@@ -583,10 +584,10 @@ post_install() {
             cpconfig -ini '\config\apppath\backup' -add string libcurl.so "${libcurl_so_backup}"
         fi
         cpconfig -ini '\config\apppath' -add string libcurl.so /opt/cprocsp/lib/amd64/libcpcurl.so
-        query_status=`cpconfig -ini '\config\parameters\query_success' -view 2> /dev/null`
+        query_status=`cpconfig -ini '\dynamic\query_success' -view 2> /dev/null`
         status="$?"
         if test "${status}" -ne 0 || test "${query_status}" -ne "1"; then
-            cpconfig -ini '\config\parameters\query_time' -delparam 2> /dev/null
+            cpconfig -ini '\dynamic\query_time' -delparam 2> /dev/null
             cpinstance > /dev/null 2>&1
         fi
         krb5=`/sbin/ldconfig -p | grep libgssapi_krb5.so.2 | sed 's/.*=> //' | LANG=C sort | tail -n 1`
