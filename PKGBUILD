@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=igvR
-_pkgver=1.32.0
+_pkgver=1.34.0
 pkgname=r-${_pkgname,,}
-pkgver=1.32.0
+pkgver=1.34.0
 pkgrel=1
 pkgdesc='igvR: integrative genomics viewer'
 arch=('any')
@@ -30,7 +30,7 @@ optdepends=(
   r-seqlogo
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('7933dbae6da04043e1d701749566406b4fa0de3ec632650d554d5e1596fa25b1')
+sha256sums=('9b94748d7c86d22ae491553c9704ae5bb5be7c0763b88e0bba54dd735fee74e1')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"

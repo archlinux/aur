@@ -1,6 +1,6 @@
 pkgbase = r-igvr
 	pkgdesc = igvR: integrative genomics viewer
-	pkgver = 1.32.0
+	pkgver = 1.34.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/igvR
 	arch = any
@@ -21,7 +21,7 @@ pkgbase = r-igvr
 	optdepends = r-rmarkdown
 	optdepends = r-runit
 	optdepends = r-seqlogo
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/igvR_1.32.0.tar.gz
-	sha256sums = 7933dbae6da04043e1d701749566406b4fa0de3ec632650d554d5e1596fa25b1
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/igvR_1.34.0.tar.gz
+	sha256sums = 9b94748d7c86d22ae491553c9704ae5bb5be7c0763b88e0bba54dd735fee74e1
 
 pkgname = r-igvr
