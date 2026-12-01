@@ -6,7 +6,7 @@ _pkgname='Nuclear Player'
 _debname="com.${pkgname//-/}.Nuclear"
 pkgver=1.56.4
 _nodeversion=26
-pkgrel=2
+pkgrel=3
 pkgdesc="Streaming music player that finds free music for you."
 arch=('any')
 url="https://nuclearplayer.com/"
@@ -19,6 +19,8 @@ depends=(
 	'wavpack'
 	'gst-plugins-good'
 	'gst-plugins-base'
+	'sqlite'
+	'zstd'
 )
 makedepends=(
 	'pnpm'
@@ -31,6 +33,11 @@ optdepends=(
 	'gst-plugins-bad: Additional media codec support'
 	'gst-plugins-ugly: Patented codec support'
 	'gst-libav: FFmpeg-based codec support'
+)
+options=(
+	'!strip'
+	'!lto'
+	'!debug'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${_ghurl}/archive/refs/tags/player@${pkgver}.tar.gz")
 sha256sums=('71f27c2291655c34b3b497581baf67e642de9bfd3d5c1b1875d0f71837113df8')
@@ -122,6 +129,8 @@ build() {
 	_set_rust_build_env
 	_set_pnpm_build_env
 	export NODE_ENV=production
+	export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
+	export ZSTD_SYS_USE_PKG_CONFIG=1
 	for pkg in model website i18n themes hifi ui plugin-sdk storybook player; do
 		msg2 "Building ${pkg}..."
 		cd "$(_get_project_dir)/packages/${pkg}"
@@ -133,9 +142,9 @@ build() {
 }
 package() {
 	install -Dm755 "$(_get_app_dir)/${pkgname}" -t "${pkgdir}/usr/bin"
-	install -Dm755 "$(_get_project_dir)/packages/player/src-tauri/resources/${_debname}.desktop" \
+	install -Dm644 "$(_get_project_dir)/packages/player/src-tauri/resources/${_debname}.desktop" \
 		"${pkgdir}/usr/share/applications/${pkgname}.desktop"
-	install -Dm755 "$(_get_project_dir)/packages/player/src-tauri/resources/${_debname}.metainfo.xml" \
+	install -Dm644 "$(_get_project_dir)/packages/player/src-tauri/resources/${_debname}.metainfo.xml" \
 		"${pkgdir}/usr/share/metainfo/${pkgname}.metainfo.xml"
 	_icon_sizes=(32x32 64x64 128x128 256x256 512x512)
 	for _icons in "${_icon_sizes[@]}";do

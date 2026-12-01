@@ -1,7 +1,7 @@
 pkgbase = nuclear-player
 	pkgdesc = Streaming music player that finds free music for you.
 	pkgver = 1.56.4
-	pkgrel = 2
+	pkgrel = 3
 	url = https://nuclearplayer.com/
 	arch = any
 	license = AGPL-3.0-only
@@ -16,9 +16,14 @@ pkgbase = nuclear-player
 	depends = wavpack
 	depends = gst-plugins-good
 	depends = gst-plugins-base
+	depends = sqlite
+	depends = zstd
 	optdepends = gst-plugins-bad: Additional media codec support
 	optdepends = gst-plugins-ugly: Patented codec support
 	optdepends = gst-libav: FFmpeg-based codec support
+	options = !strip
+	options = !lto
+	options = !debug
 	source = nuclear-player-1.56.4.tar.gz::https://github.com/nukeop/nuclear/archive/refs/tags/player@1.56.4.tar.gz
 	sha256sums = 71f27c2291655c34b3b497581baf67e642de9bfd3d5c1b1875d0f71837113df8
 
