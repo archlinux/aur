@@ -1,4 +1,5 @@
 # Maintainer: Manish Khadka <manish.khadka@tutanota.com>
+# Keywords: aws bedrock bedrock-agentcore ai-agents
 
 pkgname=agentcore-cli-bin
 _pkgname=agentcore-cli
