@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=lific-bin
-pkgver=3.0.0
+pkgver=3.0.1
 pkgrel=1
 pkgdesc="Local-first, lightweight issue tracker"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/VoidNul
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/lific-linux-x86_64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/lific-linux-aarch64")
 sha256sums=('eea6648f7d5c389db3a7ed39a7d450a7b0a34749aeae9afab8e3471dcf8fde96')
-sha256sums_x86_64=('05a20d7b594f340093330b46de348e12ed25da71bf8211ac5aa3f0665248619b')
-sha256sums_aarch64=('5d08c05762cb74ec84d584d92637c35ac5c7f2a4fe081b413d94dc19c01eb5ec')
+sha256sums_x86_64=('db900a0d687384ecb9e089bb02e86ad97228de9c08a72c8840b68224645d6546')
+sha256sums_aarch64=('5c056f0d050da8a82c9df1d8f1ae9fdf52b951c8dc5b99e67d3ab3129f30e790')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/lific"
