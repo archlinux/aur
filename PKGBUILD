@@ -7,7 +7,7 @@
 # to the release, sha256sums to its files, and pkgrel.
 
 pkgname=scuffle-bin
-pkgver=0.3.3
+pkgver=0.3.4
 pkgrel=1
 pkgdesc='Install, update and launch the public World of Warcraft clients without Battle.net, prebuilt'
 arch=(x86_64)
@@ -56,7 +56,7 @@ source=(
   "Scuffle-$pkgver-x86_64.AppImage::$url/releases/download/v$pkgver/Scuffle-$pkgver-x86_64.AppImage"
   "LICENSE-$pkgver::https://raw.githubusercontent.com/nyrda/scuffle/v$pkgver/LICENSE"
 )
-sha256sums=('204eaa9769805c0dd783a1219824f9df360794b805a22c753ac1eab83f7b2113'
+sha256sums=('04bdd620f34c2205bb8af1cc4d830e42a4670bdb82f93da5dca5f3c2d3f4009f'
             '0b338958047a8d42649c764ea82411c99c366b5d935c90f2465732afef950156')
 
 prepare() {
