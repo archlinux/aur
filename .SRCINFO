@@ -1,7 +1,7 @@
 pkgbase = pixelmatch
 	pkgdesc = The smallest and fastest pixel-level image comparison library
 	pkgver = 8.0.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/mapbox/pixelmatch
 	arch = any
 	license = ISC
