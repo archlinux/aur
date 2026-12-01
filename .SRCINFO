@@ -1,6 +1,6 @@
 pkgbase = janus-gateway
 	pkgdesc = An open source, general purpose, WebRTC server
-	pkgver = 1.4.4
+	pkgver = 1.4.5
 	pkgrel = 1
 	url = https://janus.conf.meetecho.com
 	arch = x86_64
@@ -63,10 +63,10 @@ pkgbase = janus-gateway
 	backup = etc/janus/janus.transport.pfunix.jcfg
 	backup = etc/janus/janus.transport.rabbitmq.jcfg
 	backup = etc/janus/janus.transport.websockets.jcfg
-	source = https://github.com/meetecho/janus-gateway/archive/v1.4.4/janus-gateway-1.4.4.tar.gz
+	source = https://github.com/meetecho/janus-gateway/archive/v1.4.5/janus-gateway-1.4.5.tar.gz
 	source = janus.conf
 	source = janus.service
-	sha256sums = 5e4a2bbaef4bec0d7d8b6865114eeb320aab3cacc9e63521f51feb9537d3b582
+	sha256sums = cd4ef8bc243b427bcb663c24235ca82dc46b05533ac86ca9d39421a339bc6e88
 	sha256sums = bd6d7615e722adb64816fae3c5323f6aeb1b9561c39f1652568ed494ffdaa191
 	sha256sums = cf2b6c8fdcd60ccfa179c4cd207a23ee7edfee90588c2c3847aa6cda418bed7f
 
