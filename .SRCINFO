@@ -1,0 +1,20 @@
+pkgbase = nysm-bin
+	pkgdesc = Manage cloud secret manager secrets from the command line
+	pkgver = 0.3.1
+	pkgrel = 1
+	url = https://github.com/endoze/nysm
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	depends = zlib
+	provides = nysm
+	conflicts = nysm
+	options = !debug
+	source_x86_64 = nysm-bin-0.3.1-x86_64.tar.xz::https://github.com/endoze/nysm/releases/download/v0.3.1/nysm-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = bcce3d10a57518acf57f56101fa2165f2472c31ae38d99aae0b5f1ace95944c2
+	source_aarch64 = nysm-bin-0.3.1-aarch64.tar.xz::https://github.com/endoze/nysm/releases/download/v0.3.1/nysm-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = 8d8e90f8f4dedbee9a68fd97f4343d889d7cb569c0a8df035d884f1de2dc5897
+
+pkgname = nysm-bin
