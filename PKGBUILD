@@ -2,7 +2,7 @@
 # Contributor: Small_Fox <smallfox0305@gmail.com>
 
 pkgname=miacode
-pkgver=2.0.1
+pkgver=2.1.0
 pkgrel=1
 pkgdesc="A Simai editor built for professional chart creators"
 arch=('x86_64')
@@ -27,10 +27,12 @@ makedepends=(
 )
 source=("${pkgname}::git+${url}.git#tag=${pkgver}"
         'git+https://github.com/imakris/ScintillaQuick.git'
-        'disable-update-check.patch')
-sha256sums=('dcb6aee740d467175721d87ce8e3ae4610a727ea86848157c09d4d3d833d86e6'
+        'disable-update-check.patch'
+        'qt6.12-qvideoframe.patch')
+sha256sums=('f8c36f419c926888adf0722aa5d6f3bc0f9d650fa39023e6742554c724449d2f'
             'SKIP'
-            '14db8a53e29b67bda810d95f7e652b29cab535433c2ec840be4d7251831b13e4')
+            '14db8a53e29b67bda810d95f7e652b29cab535433c2ec840be4d7251831b13e4'
+            'c3a065ad4761c799591ae806bf5588cd28b7922a827ad99491a9a3fe39d343dd')
 
 prepare() {
     cd "${pkgname}"
@@ -38,6 +40,7 @@ prepare() {
     export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
 
     patch -Np1 -i "${srcdir}/disable-update-check.patch"
+    patch -Np1 -i "${srcdir}/qt6.12-qvideoframe.patch"
 
     git submodule init
     git config submodule.third_party/ScintillaQuick.url "${srcdir}/ScintillaQuick"
