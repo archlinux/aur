@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=gDNAx
-_pkgver=1.10.0
+_pkgver=1.12.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -45,8 +45,8 @@ optdepends=(
   r-txdb.hsapiens.ucsc.hg38.knowngene
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('f389988024826ab6c3b1268f634b5e39')
-b2sums=('0e37fa62a8b6fc6d920bcd4b91449c40c43a5dec503690fa4eebd89978ec8fd1a7f5cf4669c9f5d4441e5de463564476f515053c87e2dce641ce2e9a69172998')
+md5sums=('fd77b48e7d1c1433d6f9000284484cfa')
+b2sums=('4190be772a385619ea50e87d40a64b8825ef4c58b40734194d91cd72310c99cc8f06799cdab169aa84ffb010b538251b4589cedb93371f816af3d3df3a276816')
 
 build() {
   mkdir build
