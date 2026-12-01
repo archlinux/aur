@@ -1,6 +1,6 @@
 pkgbase = rayburst-bin
 	pkgdesc = Redefining the open-source download manager.
-	pkgver = 4.1.2
+	pkgver = 4.1.3
 	pkgrel = 1
 	url = https://rayburst.pages.dev/
 	arch = aarch64
@@ -12,13 +12,13 @@ pkgbase = rayburst-bin
 	depends = libayatana-appindicator
 	depends = libappindicator
 	depends = hicolor-icon-theme
-	provides = rayburst=4.1.2
+	provides = rayburst=4.1.3
 	conflicts = rayburst
-	source = LICENSE-4.1.2::https://raw.githubusercontent.com/AnInsomniacy/rayburst/v4.1.2/LICENSE
+	source = LICENSE-4.1.3::https://raw.githubusercontent.com/AnInsomniacy/rayburst/v4.1.3/LICENSE
 	sha256sums = 82e71190970399412c9e40fc3f4e2dc1cb070d56433ee7f25af7a4e67f401f0e
-	source_aarch64 = rayburst-4.1.2-aarch64.rpm::https://github.com/AnInsomniacy/rayburst/releases/download/v4.1.2/Rayburst-4.1.2-1.aarch64.rpm
-	sha256sums_aarch64 = dc88b99a10a7ad52f0841644f618b446f9f63b2a26e3e221dbe45beaa868c812
-	source_x86_64 = rayburst-4.1.2-x86_64.rpm::https://github.com/AnInsomniacy/rayburst/releases/download/v4.1.2/Rayburst-4.1.2-1.x86_64.rpm
-	sha256sums_x86_64 = 931469ca1464fee3382059235ad54f39df5c18c8c67766bb98be5f905576424a
+	source_aarch64 = rayburst-4.1.3-aarch64.deb::https://github.com/AnInsomniacy/rayburst/releases/download/v4.1.3/Rayburst_4.1.3_arm64.deb
+	sha256sums_aarch64 = 2f130055d04cbc795d50602666082537683d6fc78ca6c05919aadb38677480ae
+	source_x86_64 = rayburst-4.1.3-x86_64.deb::https://github.com/AnInsomniacy/rayburst/releases/download/v4.1.3/Rayburst_4.1.3_amd64.deb
+	sha256sums_x86_64 = d3d3fe4415ece90268f8e7174151c3a9592960f764a3b811f522a1941dbacf7e
 
 pkgname = rayburst-bin
