@@ -1,6 +1,6 @@
 pkgbase = omawarden-git
 	pkgdesc = High-performance Bitwarden CLI and resident daemon (VCS build from develop branch)
-	pkgver = 0.20.0.r272.g9ecce62
+	pkgver = 0.20.0.r273.gf6ad2b9
 	pkgrel = 1
 	url = https://github.com/omawarden/omawarden
 	install = omawarden-policy.install
