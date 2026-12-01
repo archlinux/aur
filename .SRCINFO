@@ -1,0 +1,20 @@
+pkgbase = zpad-bin
+	pkgdesc = Lightweight native text editor
+	pkgver = 0.8.1
+	pkgrel = 1
+	url = https://github.com/helloxz/zpad
+	arch = x86_64
+	license = AGPL-3.0-only
+	makedepends = libarchive
+	depends = glibc
+	depends = gcc-libs
+	depends = gtk3
+	provides = zpad
+	conflicts = zpad
+	noextract = zpad_0.8.1_amd64.deb
+	options = !strip
+	options = !debug
+	source = zpad_0.8.1_amd64.deb::https://github.com/helloxz/zpad/releases/download/v0.8.1/zpad_0.8.1_amd64.deb
+	sha256sums = 47026a95d69742ed33bbdf336dad1794ada1b3114fa40e88642714846ec2b346
+
+pkgname = zpad-bin
