@@ -1,6 +1,6 @@
 pkgbase = crum-bs
 	pkgdesc = Find and remove app leftovers, caches and system bloat
-	pkgver = 0.8.5
+	pkgver = 0.8.6
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/crumbs
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = crum-bs
 	conflicts = crumbs
 	conflicts = uq<0.3.41
 	options = !lto
-	source = https://github.com/asafelobotomy/crumbs/releases/download/v0.8.5/crumbs-0.8.5.tar.gz
-	sha256sums = fab5eed35b7f12f82cef1a983267d318e099f935143c7392131d8020fb15aae6
+	source = https://github.com/asafelobotomy/crumbs/releases/download/v0.8.6/crumbs-0.8.6.tar.gz
+	sha256sums = da334c8d3f1ebbef8d6d27c6dd390a5ae7c078acde07069fdf446c5579ca723d
 
 pkgname = crum-bs
