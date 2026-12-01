@@ -1,6 +1,6 @@
 pkgbase = r-clipper
 	pkgdesc = Gene Set Analysis Exploiting Pathway Topology
-	pkgver = 1.52.0
+	pkgver = 1.54.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/clipper
 	arch = any
@@ -22,7 +22,7 @@ pkgbase = r-clipper
 	optdepends = r-mass
 	optdepends = r-rcy3
 	optdepends = r-runit
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/clipper_1.52.0.tar.gz
-	sha256sums = 93912d8c23600cf73555863ee1269c17ad5893856c7302e715b6495d39de2b4e
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/clipper_1.54.0.tar.gz
+	sha256sums = 26d9dcfe33025b4720272ac2f9a4c9816cdd940f552582f8cbde5770c2424ddb
 
 pkgname = r-clipper
