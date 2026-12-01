@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=rutis-bin
-pkgver=0.25.0
+pkgver=0.25.1
 pkgrel=1
 pkgdesc="Plugin runtime where AI agents write and hot-reload their own plugins"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/rutis-host-${pkgver}-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/rutis-host-${pkgver}-aarch64-unknown-linux-musl.tar.gz")
-sha256sums_x86_64=('a20b0df245bdd8a6a364673688f339bd2e43d526e461c43004048d4939183be4')
-sha256sums_aarch64=('ebe96a169cde7508cb5aa62456025d8c659e8a555498708470d313a03a491221')
+sha256sums_x86_64=('1492b2ae6f857991547c67fc16c3cea1f150330d501dd76336f9b6d7856a2676')
+sha256sums_aarch64=('2df52247b8daa35f45e853221271915505d150a4e4a855a1d2485ce70188c173')
 
 package() {
   local _dir
