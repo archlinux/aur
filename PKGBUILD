@@ -1,6 +1,6 @@
 # Maintainer: Arthur Simin <arthursimao312@gmail.com>
 pkgname=vanta
-pkgver=1.6.0
+pkgver=1.7.0
 pkgrel=1
 pkgdesc="Linux game launcher with Wine, Proton and OnlineFix support"
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('AGPL-3.0-only')
 depends=('qt6-base' 'qt6-svg' 'zlib')
 makedepends=('cmake' 'ninja')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('f65aa8a6583cdd8f5b8d066bd7310ff486359285dd605e82c5645628c163e571')
+sha256sums=('22feb473ed6fc6801d1f8aa196ea0acee7568b396271642608894700a79a1494')
 
 build() {
     cd "Vanta-$pkgver"
