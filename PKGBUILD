@@ -2,56 +2,51 @@
 # Contributor: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=spicyR
-_pkgver=1.24.1
+_pkgver=1.99.56
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
-pkgdesc="Spatial analysis of in situ cytometry data"
-arch=(any)
+pkgdesc="Test Changes in the Co-Localisation of Cell Types Between Groups of Patients"
+arch=(x86_64)
 url="https://bioconductor.org/packages/$_pkgname"
 license=('GPL-2.0-or-later')
 depends=(
   r-biocparallel
-  r-classifyr
-  r-cli
-  r-concaveman
-  r-coxme
-  r-data.table
-  r-dplyr
-  r-ggforce
-  r-ggh4x
-  r-ggnewscale
   r-ggplot2
-  r-ggthemes
-  r-lifecycle
-  r-lmertest
-  r-magrittr
-  r-pheatmap
-  r-rlang
+  r-rcpp
+  r-rhpcblasctl
   r-s4vectors
-  r-scales
+)
+makedepends=(
+  r-rcppeigen
+)
+optdepends=(
+  r-biocstyle
+  r-clubsandwich
+  r-coxme
+  r-dbi
+  r-dplyr
+  r-duckdb
+  r-knitr
+  r-lme4
+  r-lmertest
+  r-mvtnorm
+  r-plotly
+  r-rarr
+  r-rmarkdown
   r-scam
-  r-simpleseg
   r-singlecellexperiment
+  r-spatialdatar
+  r-spatialdatasets
   r-spatialexperiment
   r-spatstat.explore
   r-spatstat.geom
   r-summarizedexperiment
-  r-tibble
-  r-tidyr
-)
-optdepends=(
-  r-biocstyle
-  r-imcrtools
-  r-knitr
-  r-pkgdown
-  r-rmarkdown
-  r-spatialdatasets
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('224da66c913abdcd63f6749010972079')
-b2sums=('2d33ba63febf07d6a39663660d1490624c34a8e05dfa2485e5a2f7c6f8c766116c1f445910d5b0791a5858fcdc197544aff79794762765270d9661140bd1546d')
+md5sums=('fa81ab1764fc79a98cf613b2eafc359f')
+b2sums=('6e8d6ade4b0528d8ad3cceff773b16fbbae543937a6d69e52536e1f8ac5414dec9193b04f0ccb583825578befeabca194271feae7a5c913ab52c7b57767f405d')
 
 build() {
   mkdir build
