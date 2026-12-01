@@ -1,0 +1,157 @@
+--- thorium-browser
++++ thorium-browser
+@@ -9,12 +9,6 @@
+ 
+ HERE="`dirname "$CHROME_WRAPPER"`"
+ 
+-# Use system xdg utilities. But first create mimeapps.list if it doesn't
+-# exist; some systems have bugs in xdg-mime that make it fail without it.
+-xdg_app_dir="${XDG_DATA_HOME:-$HOME/.local/share/applications}"
+-mkdir -p "$xdg_app_dir"
+-[ -f "$xdg_app_dir/mimeapps.list" ] || touch "$xdg_app_dir/mimeapps.list"
+-
+ # Always use our versions of ffmpeg libs.
+ # This also makes RPMs find the compatibly-named library symlinks.
+ if [[ -n "$LD_LIBRARY_PATH" ]]; then
+@@ -23,11 +17,6 @@
+   LD_LIBRARY_PATH="$HERE/lib"
+ fi
+ export LD_LIBRARY_PATH
+-
+-# Clean up old crash reports (see https://bugs.debian.org/1015931)
+-# after 30 days.
+-find "$HOME/.config/thorium/Crash Reports/pending/" -mtime +30 \
+-  \( -name "*.meta" -o -name "*.dmp" \) -exec rm \{\} \;
+ 
+ # APPNAME for GTK.
+ APPNAME=thorium
+@@ -48,9 +37,6 @@
+ # We don't want bug-buddy intercepting our crashes. http://crbug.com/41012584
+ export GNOME_DISABLE_CRASH_DIALOG=SET_BY_THORIUM
+ 
+-# Set config home.
+-XDG_CONFIG_HOME=${XDG_CONFIG_HOME:-~/.config}
+-
+ usage () {
+   echo "thorium-browser [-h|--help] [--temp-profile] [options] [URL]"
+   echo
+@@ -65,29 +51,53 @@
+ 
+ want_temp_profile=0
+ is_safe_mode=0
+-while [ $# -gt 0 ]; do
++browser_args=()
++while (( $# > 0 )); do
+   case "$1" in
+     -h | --h | -help | --help )
+       usage
+       exit 0 ;;
+     --temp-profile )
+-      want_temp_profile=1
+-      shift ;;
++      want_temp_profile=1 ;;
+     --safe-mode )
+-      is_safe_mode=1
+-      shift ;;
+-    -- ) # Stop option processing
+-      shift
++      is_safe_mode=1 ;;
++    -- )
+       break ;;
+-    * ) # Else
+-      break ;;
++    * )
++      browser_args+=("$1") ;;
+   esac
++  shift
+ done
+ 
++# XDG base directories must be absolute.
++if [[ ${XDG_CONFIG_HOME:-} != /* || ${XDG_DATA_HOME:-} != /* ]]; then
++  if [[ ${HOME:-} != /* ]]; then
++    printf 'An absolute HOME is required for default XDG directories.\n' >&2
++    exit 1
++  fi
++fi
++if [[ ${XDG_CONFIG_HOME:-} != /* ]]; then
++  XDG_CONFIG_HOME="${HOME}/.config"
++fi
++if [[ ${XDG_DATA_HOME:-} != /* ]]; then
++  XDG_DATA_HOME="${HOME}/.local/share"
++fi
++export XDG_CONFIG_HOME XDG_DATA_HOME
++
+ # Allow users to override command-line options with a file.
+-if [[ -f $XDG_CONFIG_HOME/thorium/thorium-flags.conf ]]; then
+-   CHROME_USER_FLAGS="$(cat $XDG_CONFIG_HOME/thorium/thorium-flags.conf)"
++if [[ -f "${XDG_CONFIG_HOME}/thorium/thorium-flags.conf" ]]; then
++  CHROME_USER_FLAGS=$(cat -- "${XDG_CONFIG_HOME}/thorium/thorium-flags.conf") || exit 1
+ fi
++
++# The legacy flags file uses whitespace-separated arguments, not shell syntax.
++user_flags=()
++IFS=$' \t\n' read -r -d '' -a user_flags <<< "${CHROME_USER_FLAGS:-}" || true
++for flag in "${user_flags[@]}"; do
++  if [[ ${flag} == -- ]]; then
++    printf 'The legacy Thorium flags must not contain an option terminator.\n' >&2
++    exit 1
++  fi
++done
+ 
+ # Sanitize std{in,out,err} because they'll be shared with untrusted child
+ # processes (http://crbug.com/40079595).
+@@ -95,26 +105,38 @@
+ exec > >(exec cat)
+ exec 2> >(exec cat >&2)
+ 
+-if [ $want_temp_profile -eq 1 ] ; then
+-  TEMP_PROFILE=`mktemp -d`
+-  echo "Using temporary profile: $TEMP_PROFILE"
+-  PROFILE="$TEMP_PROFILE"
+-  CACHE="$TEMP_PROFILE/cache"
+-  export PROFILE
+-  export CACHE
+-  CHROME_USER_FLAGS="$CHROME_USER_FLAGS --disk-cache-dir=$CACHE --user-data-dir=$TEMP_PROFILE"
++if (( want_temp_profile )); then
++  TEMP_PROFILE=$(mktemp -d) || exit 1
++  printf 'Using temporary profile: %s\n' "${TEMP_PROFILE}"
++  PROFILE="${TEMP_PROFILE}"
++  CACHE="${TEMP_PROFILE}/cache"
++  # Chromium uses the last occurrence of a switch. Keep these before any
++  # explicit option terminator and after all configured and supplied flags.
++  browser_args+=("--disk-cache-dir=${CACHE}" "--user-data-dir=${PROFILE}")
+ else
+-  PROFILE="$XDG_CONFIG_HOME/thorium"
+-  CACHE="$XDG_CONFIG_HOME/thorium"
+-  export PROFILE
+-  export CACHE
+-  CHROME_USER_FLAGS="$CHROME_USER_FLAGS"
++  PROFILE="${XDG_CONFIG_HOME}/thorium"
++  CACHE="${XDG_CONFIG_HOME}/thorium"
++  # Clean up old crash reports (see https://bugs.debian.org/1015931).
++  crash_pending="${PROFILE}/Crash Reports/pending"
++  if [[ -d ${crash_pending} ]]; then
++    find "${crash_pending}" -type f -mtime +30 \
++      \( -name "*.meta" -o -name "*.dmp" \) -exec rm -- {} +
++  fi
++fi
++export PROFILE CACHE
++
++if (( is_safe_mode )); then
++  browser_args+=(--no-experiments)
+ fi
+ 
+-if [ $is_safe_mode -eq 1 ] ; then
+-  CHROME_USER_FLAGS="$CHROME_USER_FLAGS --no-experiments"
++# Older xdg-mime implementations expect a user applications file.
++xdg_app_dir="${XDG_DATA_HOME}/applications"
++if mkdir -p -- "${xdg_app_dir}"; then
++  if [[ ! -e "${xdg_app_dir}/mimeapps.list" && ! -L "${xdg_app_dir}/mimeapps.list" ]]; then
++    touch -- "${xdg_app_dir}/mimeapps.list"
++  fi
+ fi
+ 
+ # Launch Thorium
+ # Note: exec -a below is a bashism.
+-exec -a "$0" "$HERE/thorium" $CHROME_USER_FLAGS "$@"
++exec -a "$0" "${HERE}/thorium" "${user_flags[@]}" "${browser_args[@]}" "$@"
