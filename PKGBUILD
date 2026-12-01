@@ -2,7 +2,7 @@
 
 _pkgname="vault-unseal"
 pkgname="${_pkgname}-bin"
-pkgver=1.0.1
+pkgver=1.0.3
 pkgrel=1
 pkgdesc="Auto-unseal utility for Hashicorp Vault"
 arch=(
@@ -34,11 +34,11 @@ source_armv7h=(
 source_x86_64=(
   "${_pkgsrc}-x86_64::${url}/releases/download/v${pkgver}/${_pkgname}_linux_amd64"
 )
-sha256sums=('1758cb7648e7462b1fa4ca92894f353e1b581c867586817fa9f3a9028151a2ec'
+sha256sums=('b4b63e4303bcd8ae19f6f81261ca3be9b4a292e4eb20c5dc756407841de9dea0'
             '22d93750efb7875342ea064b53b257af2ab534d304e3bf613e968edf018799eb')
-sha256sums_aarch64=('e9c689cf637525aabcb79f6d891f60efbb377038e95a2ffb7b84aa74bb80edae')
-sha256sums_armv7h=('a1a2ac33b57df4ac2cdc1301bbcb33370cbef2b585bb9a5d58b67525ddae93e7')
-sha256sums_x86_64=('1fea835ac69d34aa873dddfc3871099c916698cfe3d409b9bae7797c10808cad')
+sha256sums_aarch64=('ad3dfd33b372ee3ee781d6059929d752da921c6c98012a4d111b059f770ceea4')
+sha256sums_armv7h=('398c04a2e95201b08e789021b6234a83c81767bf71311085f0920ba23a2742e3')
+sha256sums_x86_64=('eb6f754057c94a506c82fdb179eab897352f8a6fee44a9e872954e1a1c05aca3')
 
 package() {
   cd "${srcdir}"
