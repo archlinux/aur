@@ -1,6 +1,6 @@
 # Maintainer: Kharec <sandro@cazzaniga.fr>
 pkgname=docker-language-server
-pkgver=0.20.1
+pkgver=0.20.2
 pkgrel=1
 pkgdesc="Language server for Dockerfiles, Compose and Bake files"
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -9,7 +9,7 @@ license=('Apache')
 depends=()
 makedepends=('go')
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('df94194ce63f0a1217944c72b941a842101aee7b7dd16018d71818d070d146a8')
+sha256sums=('f5dc558745a7a7324fd496a613f2ff3ada179f94499cbd3427d18f5c08d9d31f')
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"

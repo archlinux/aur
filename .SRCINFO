@@ -1,6 +1,6 @@
 pkgbase = docker-language-server
 	pkgdesc = Language server for Dockerfiles, Compose and Bake files
-	pkgver = 0.20.1
+	pkgver = 0.20.2
 	pkgrel = 1
 	url = https://github.com/docker/docker-language-server
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = docker-language-server
 	arch = armv7h
 	license = Apache
 	makedepends = go
-	source = https://github.com/docker/docker-language-server/archive/refs/tags/v0.20.1.tar.gz
-	sha256sums = df94194ce63f0a1217944c72b941a842101aee7b7dd16018d71818d070d146a8
+	source = https://github.com/docker/docker-language-server/archive/refs/tags/v0.20.2.tar.gz
+	sha256sums = f5dc558745a7a7324fd496a613f2ff3ada179f94499cbd3427d18f5c08d9d31f
 
 pkgname = docker-language-server
