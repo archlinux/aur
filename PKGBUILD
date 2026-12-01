@@ -1,16 +1,9 @@
 # Maintainer: Adrian <adrian@mxlinux.org>
 
-# PKGBUILD for building on the Open Build Service.
-#
-# OBS build VMs have no network, so every source has to be present in the
-# package's OBS sources before the build starts. This consumes the Debian
-# native tarball that release builds commit to debs/ - it carries the complete
-# source tree - instead of fetching a GitHub tarball the way aur/PKGBUILD does.
-#
-# Keep pkgver in step with debian/changelog: it names the tarball.
-
 pkgname=mx-packageinstaller
-pkgver=36.03.1
+pkgver=26.11.1
+# The AUR previously shipped 36.03.1.
+epoch=1
 pkgrel=1
 pkgdesc="MX Package Installer - a tool for managing packages and Flatpaks"
 arch=("x86_64")
@@ -19,12 +12,10 @@ license=("GPL3")
 depends=("qt6-base" "polkit" "flatpak")
 makedepends=("cmake" "ninja" "qt6-tools")
 optdepends=("paru: AUR helper for AUR tab operations and Snap setup (snapd is built from the AUR)")
-source=("https://github.com/MX-Linux/mx-packageinstaller/archive/refs/tags/36.03.1.tar.gz")
-sha256sums=('0f82787823f53019846e9e2ec79e474c26849b9097d10072599d2fa9b61b9d86')
+source=("${url}/archive/refs/tags/${pkgver}.tar.gz")
+sha256sums=('67c79fe63ef7b9adac8a8f764f6d1c4ddda1e17d7341ac67fe9bebd3d1af70c6')
 
-# dpkg-source packed this tarball from a directory called "src", so that - not
-# ${pkgname}-${pkgver} - is what it unpacks to.
-_srcdir="mx-packageinstaller-36.03.1"
+_srcdir="${pkgname}-${pkgver}"
 
 build() {
   cd "${srcdir}/${_srcdir}"
