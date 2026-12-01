@@ -1,0 +1,680 @@
+From c2792e9e527b9ad18b93de76bf3e06019ce8619c Mon Sep 17 00:00:00 2001
+From: claudecode <hockinglee@gmail.com>
+Date: Tue, 1 Dec 2026 23:59:24 +0800
+Subject: [PATCH 5/6] fix(crates/server): order clips by the order they were
+ copied in
+
+Clips were listed and evicted by their timestamps. A clock that runs
+ahead at boot, until it is synchronized, gives the clips recorded
+meanwhile timestamps in the future, so every clip copied after the clock
+was set back is listed below them and is the first to be evicted.
+
+Order clips by the order they were copied or used in instead, and keep
+timestamps as a record of when that happened. The manager numbers each
+clip as it is inserted or marked, and lists, exports and evicts clips by
+these numbers. The history file is appended in copy order, so loading
+and compacting it go by the position of its records, the last record of
+a clip being its latest copy; `load` returns the clips latest first and
+`save` takes them in that order.
+
+Schema 2 rewrote the history in an arbitrary order on exit, so a schema 2
+history is ordered once by timestamp, the best record it has, and stored
+as schema 3. Earlier releases refuse a schema 3 history.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ crates/server/src/history/driver/fs/mod.rs    | 144 +++++++++---
+ .../server/src/history/driver/fs/model/mod.rs |   1 +
+ .../server/src/history/driver/fs/model/v3.rs  |   8 +
+ crates/server/src/history/driver/mod.rs       |   4 +-
+ crates/server/src/manager/mod.rs              | 212 ++++++++++++++----
+ 5 files changed, 294 insertions(+), 75 deletions(-)
+ create mode 100644 crates/server/src/history/driver/fs/model/v3.rs
+
+diff --git a/crates/server/src/history/driver/fs/mod.rs b/crates/server/src/history/driver/fs/mod.rs
+index ca307e0..8cd93e5 100644
+--- a/crates/server/src/history/driver/fs/mod.rs
++++ b/crates/server/src/history/driver/fs/mod.rs
+@@ -19,7 +19,7 @@ use tokio::{
+ 
+ use crate::history::{Error, driver::Driver, error};
+ 
+-const CURRENT_SCHEMA: u64 = model::v2::FileHeader::SCHEMA_VERSION;
++const CURRENT_SCHEMA: u64 = model::v3::SCHEMA_VERSION;
+ 
+ // Reading the clips file goes through `bincode`, which issues one small read
+ // per field; without buffering that is a syscall per field.
+@@ -43,6 +43,7 @@ impl FileSystemDriver {
+         let file_path = file_path.as_ref().to_path_buf();
+         let header_file_path = header_file_path(&file_path);
+         let clips_file_path = clips_file_path(&file_path);
++        let mut is_in_copy_order = true;
+ 
+         tokio::fs::create_dir_all(&file_path)
+             .await
+@@ -76,6 +77,8 @@ impl FileSystemDriver {
+                     migrate::v2::migrate_to(&file_path, &header_file_path, &clips_file_path, clips)
+                         .await?;
+                 }
++
++                is_in_copy_order = schema >= CURRENT_SCHEMA;
+             }
+         }
+ 
+@@ -98,7 +101,16 @@ impl FileSystemDriver {
+             .await
+             .context(error::OpenFileSnafu { file_path: clips_file_path })?;
+ 
+-        Ok(Self { file_path, clips_file, header_file })
++        let mut driver = Self { file_path, clips_file, header_file };
++        if !is_in_copy_order {
++            // Earlier schemas leave the clips in an arbitrary order, so their
++            // timestamps are the best record of the order they were copied in.
++            tracing::info!("Order clip history by timestamp, to keep it in copy order from now on");
++            let mut records = driver.read_records().await?;
++            records.sort_by_key(|record| record.timestamp);
++            driver.compact(&records).await?;
++        }
++        Ok(driver)
+     }
+ 
+     async fn update_header(&mut self) -> Result<(), Error> {
+@@ -108,8 +120,8 @@ impl FileSystemDriver {
+             .context(error::TruncateFileSnafu { file_path: self.header_file_path() })?;
+         drop(self.header_file.seek(SeekFrom::Start(0)).await);
+ 
+-        let content = serde_json::to_string_pretty(&model::v2::FileHeader {
+-            schema: model::v2::FileHeader::SCHEMA_VERSION,
++        let content = serde_json::to_string_pretty(&model::v3::FileHeader {
++            schema: CURRENT_SCHEMA,
+             last_update: OffsetDateTime::now_utc(),
+         })
+         .context(error::SeriailizeHistoryHeaderSnafu)?;
+@@ -147,7 +159,7 @@ impl FileSystemDriver {
+             }
+         }
+ 
+-        let content = bincode::serialize(&model::v2::ClipboardValue::from(clip))
++        let content = bincode::serialize(&model::v3::ClipboardValue::from(clip))
+             .context(error::SeriailizeClipSnafu)?;
+         self.clips_file
+             .write_all(content.as_ref())
+@@ -158,7 +170,7 @@ impl FileSystemDriver {
+     /// Reads every record of the clips file. Image records only carry a digest,
+     /// so this stays cheap even when the store holds hundreds of megabytes
+     /// of images.
+-    async fn read_records(&self) -> Result<Vec<model::v2::ClipboardValue>, Error> {
++    async fn read_records(&self) -> Result<Vec<model::v3::ClipboardValue>, Error> {
+         let clips_file_path = self.clips_file_path();
+         let clips_file = OpenOptions::new()
+             .create(true)
+@@ -175,7 +187,7 @@ impl FileSystemDriver {
+             let mut reader = BufReader::with_capacity(READ_BUFFER_SIZE, clips_file);
+             let mut records = Vec::new();
+             while let Ok(record) =
+-                bincode::deserialize_from::<_, model::v2::ClipboardValue>(&mut reader)
++                bincode::deserialize_from::<_, model::v3::ClipboardValue>(&mut reader)
+             {
+                 records.push(record);
+             }
+@@ -187,7 +199,7 @@ impl FileSystemDriver {
+ 
+     /// Rewrites the clips file so that it holds exactly `records`, then drops
+     /// every image file that is no longer referenced.
+-    async fn compact(&mut self, records: &[model::v2::ClipboardValue]) -> Result<(), Error> {
++    async fn compact(&mut self, records: &[model::v3::ClipboardValue]) -> Result<(), Error> {
+         let clips_file_path = self.clips_file_path();
+         let staging_file_path = clips_file_path.with_extension("compacting");
+ 
+@@ -240,7 +252,7 @@ impl FileSystemDriver {
+     /// [`ImageStore`] when a clip is actually pasted or fetched.
+     async fn restore(
+         &self,
+-        records: Vec<model::v2::ClipboardValue>,
++        records: Vec<model::v3::ClipboardValue>,
+     ) -> Result<Vec<ClipEntry>, Error> {
+         if records.is_empty() {
+             return Ok(Vec::new());
+@@ -250,7 +262,7 @@ impl FileSystemDriver {
+         tokio::task::spawn_blocking(move || {
+             records
+                 .into_iter()
+-                .filter_map(|model::v2::ClipboardValue { timestamp, mime, data }| {
++                .filter_map(|model::v3::ClipboardValue { timestamp, mime, data }| {
+                     if mime.type_() == mime::IMAGE {
+                         let file_path = image_file_path_from_digest(&image_dir_path, &data);
+                         let byte_length = match std::fs::metadata(&file_path) {
+@@ -293,7 +305,8 @@ impl Driver for FileSystemDriver {
+             .set_len(0)
+             .await
+             .context(error::TruncateFileSnafu { file_path: self.clips_file_path() })?;
+-        for clip in clips {
++        // The clips file is in copy order, oldest first.
++        for clip in clips.iter().rev() {
+             self.store_file_content(clip.clone()).await?;
+         }
+ 
+@@ -318,7 +331,9 @@ impl Driver for FileSystemDriver {
+             self.compact(&records).await?;
+         }
+ 
+-        self.restore(records).await
++        let mut clips = self.restore(records).await?;
++        clips.reverse();
++        Ok(clips)
+     }
+ 
+     async fn clear(&mut self) -> Result<(), Error> {
+@@ -347,31 +362,29 @@ impl Driver for FileSystemDriver {
+     }
+ }
+ 
+-/// Keeps the newest `capacity` clips, dropping records that duplicate a clip
+-/// kept elsewhere.
++/// Keeps the `capacity` clips copied last, dropping records that duplicate a
++/// clip kept elsewhere.
+ ///
+-/// The clips file is append-only, so re-copying the same clip leaves several
+-/// records behind; they collapse into a single entry once imported, and keeping
+-/// them would make `capacity` under-count the clips that actually survive.
++/// The clips file is append-only and in copy order, so re-copying the same clip
++/// leaves several records behind, the last of which is the latest copy; they
++/// collapse into a single entry once imported, and keeping them would make
++/// `capacity` under-count the clips that actually survive. Timestamps play no
++/// part: the system clock may have been set back between two copies.
+ fn select_latest(
+-    records: Vec<model::v2::ClipboardValue>,
++    records: Vec<model::v3::ClipboardValue>,
+     capacity: usize,
+-) -> Vec<model::v2::ClipboardValue> {
++) -> Vec<model::v3::ClipboardValue> {
+     if capacity == 0 {
+         return Vec::new();
+     }
+ 
+-    let mut newest = HashMap::with_capacity(records.len());
++    let mut latest = HashMap::with_capacity(records.len());
+     for (index, record) in records.iter().enumerate() {
+-        let key = record_key(record);
+-        if newest.get(&key).is_none_or(|&other: &usize| records[other].timestamp < record.timestamp)
+-        {
+-            let _unused = newest.insert(key, index);
+-        }
++        let _unused = latest.insert(record_key(record), index);
+     }
+ 
+-    let mut selected = newest.into_values().collect::<Vec<_>>();
+-    selected.sort_unstable_by(|&lhs, &rhs| records[rhs].timestamp.cmp(&records[lhs].timestamp));
++    let mut selected = latest.into_values().collect::<Vec<_>>();
++    selected.sort_unstable_by(|lhs, rhs| rhs.cmp(lhs));
+     selected.truncate(capacity);
+ 
+     let selected = selected.into_iter().collect::<HashSet<_>>();
+@@ -382,7 +395,7 @@ fn select_latest(
+         .collect()
+ }
+ 
+-fn record_key(record: &model::v2::ClipboardValue) -> u64 {
++fn record_key(record: &model::v3::ClipboardValue) -> u64 {
+     let mut hasher = DefaultHasher::new();
+     record.mime.essence_str().hash(&mut hasher);
+     record.data.hash(&mut hasher);
+@@ -677,4 +690,79 @@ mod tests {
+         previews.sort();
+         assert_eq!(previews, vec!["clip-4", "clip-5"]);
+     }
++
++    fn texts(clips: &[ClipEntry]) -> Vec<String> {
++        clips.iter().map(ClipEntry::as_utf8_string).collect()
++    }
++
++    #[tokio::test]
++    async fn test_load_follows_copy_order_whatever_the_timestamps() {
++        let dir = TestDir::new("copy-order");
++        let mut driver = FileSystemDriver::new(dir.path()).await.unwrap();
++        // The clock ran 8 hours ahead for the first copy, then was set back.
++        driver.put(&text_clip("first", -8 * 3600)).await.unwrap();
++        driver.put(&text_clip("second", 0)).await.unwrap();
++        driver.put(&text_clip("third", 3600)).await.unwrap();
++
++        assert_eq!(texts(&driver.load(10).await.unwrap()), ["third", "second", "first"]);
++        assert_eq!(texts(&driver.load(2).await.unwrap()), ["third", "second"]);
++    }
++
++    #[tokio::test]
++    async fn test_copying_a_clip_again_makes_it_the_latest() {
++        let dir = TestDir::new("copy-again");
++        let mut driver = FileSystemDriver::new(dir.path()).await.unwrap();
++        driver.put(&text_clip("a", 30)).await.unwrap();
++        driver.put(&text_clip("b", 20)).await.unwrap();
++        driver.put(&text_clip("a", 3600)).await.unwrap();
++
++        assert_eq!(texts(&driver.load(2).await.unwrap()), ["a", "b"]);
++        assert_eq!(texts(&driver.load(1).await.unwrap()), ["a"]);
++    }
++
++    #[tokio::test]
++    async fn test_save_keeps_the_order_load_returns() {
++        let dir = TestDir::new("save-order");
++        let mut driver = FileSystemDriver::new(dir.path()).await.unwrap();
++        let clips = [text_clip("newest", 3600), text_clip("middle", -3600), text_clip("oldest", 0)];
++
++        driver.save(&clips).await.unwrap();
++        assert_eq!(texts(&driver.load(10).await.unwrap()), ["newest", "middle", "oldest"]);
++
++        driver.shrink_to(2).await.unwrap();
++        assert_eq!(texts(&driver.load(10).await.unwrap()), ["newest", "middle"]);
++    }
++
++    #[tokio::test]
++    async fn test_schema_2_history_is_ordered_by_timestamp_once() {
++        let dir = TestDir::new("schema-2");
++        {
++            let mut driver = FileSystemDriver::new(dir.path()).await.unwrap();
++            driver.put(&text_clip("middle", 20)).await.unwrap();
++            driver.put(&text_clip("newest", 10)).await.unwrap();
++            driver.put(&text_clip("oldest", 30)).await.unwrap();
++        }
++        let header = serde_json::to_string(&super::model::v2::FileHeader {
++            schema: 2,
++            last_update: OffsetDateTime::now_utc(),
++        })
++        .unwrap();
++        std::fs::write(dir.path().join("header.json"), header).unwrap();
++
++        let mut driver = FileSystemDriver::new(dir.path()).await.unwrap();
++        assert_eq!(texts(&driver.load(10).await.unwrap()), ["newest", "middle", "oldest"]);
++
++        let header = std::fs::read(dir.path().join("header.json")).unwrap();
++        let header = serde_json::from_slice::<super::model::v2::FileHeader>(&header).unwrap();
++        assert_eq!(header.schema, super::model::v3::SCHEMA_VERSION);
++
++        // From now on the order clips are copied in decides, not their
++        // timestamps.
++        driver.put(&text_clip("copied after the clock was set back", 3600)).await.unwrap();
++        let mut driver = FileSystemDriver::new(dir.path()).await.unwrap();
++        assert_eq!(
++            texts(&driver.load(10).await.unwrap()),
++            ["copied after the clock was set back", "newest", "middle", "oldest"]
++        );
++    }
+ }
+diff --git a/crates/server/src/history/driver/fs/model/mod.rs b/crates/server/src/history/driver/fs/model/mod.rs
+index ae6adc7..707349d 100644
+--- a/crates/server/src/history/driver/fs/model/mod.rs
++++ b/crates/server/src/history/driver/fs/model/mod.rs
+@@ -1,2 +1,3 @@
+ pub mod v1;
+ pub mod v2;
++pub mod v3;
+diff --git a/crates/server/src/history/driver/fs/model/v3.rs b/crates/server/src/history/driver/fs/model/v3.rs
+new file mode 100644
+index 0000000..4ecba3f
+--- /dev/null
++++ b/crates/server/src/history/driver/fs/model/v3.rs
+@@ -0,0 +1,8 @@
++//! Schema 3 stores the same records as schema 2, in the order the clips were
++//! copied: a record comes after every clip copied before it. Schema 2 wrote the
++//! whole history in an arbitrary order on exit, so its records are only ordered
++//! by their timestamps.
++
++pub use super::v2::{ClipboardValue, FileHeader};
++
++pub const SCHEMA_VERSION: u64 = 3;
+diff --git a/crates/server/src/history/driver/mod.rs b/crates/server/src/history/driver/mod.rs
+index 507a6af..209abdc 100644
+--- a/crates/server/src/history/driver/mod.rs
++++ b/crates/server/src/history/driver/mod.rs
+@@ -8,9 +8,11 @@ use crate::history::Error;
+ 
+ #[async_trait]
+ pub trait Driver: Send + Sync {
+-    /// Loads at most `capacity` clips, newest first.
++    /// Loads at most `capacity` clips, the one copied last first.
+     async fn load(&mut self, capacity: usize) -> Result<Vec<ClipEntry>, Error>;
+ 
++    /// Replaces the history with `clip_entry`, given in the order `load`
++    /// returns them.
+     async fn save(&mut self, clip_entry: &[ClipEntry]) -> Result<(), Error>;
+ 
+     async fn clear(&mut self) -> Result<(), Error>;
+diff --git a/crates/server/src/manager/mod.rs b/crates/server/src/manager/mod.rs
+index 91e1ce5..8f1dc3e 100644
+--- a/crates/server/src/manager/mod.rs
++++ b/crates/server/src/manager/mod.rs
+@@ -7,7 +7,6 @@ use std::{
+ 
+ use clipcat_base::{ClipEntry, ClipEntryMetadata, ClipboardKind};
+ use snafu::ResultExt;
+-use time::OffsetDateTime;
+ 
+ pub use self::error::Error;
+ use crate::{backend::ClipboardBackend, history::ImageStore, notification};
+@@ -31,8 +30,15 @@ pub struct ClipboardManager<Notification> {
+     // store current clip for each clipboard kind
+     current_clips: [Option<u64>; ClipboardKind::MAX_LENGTH],
+ 
+-    // use BTreeMap to store timestamps for remove the oldest clip
+-    timestamp_to_id: BTreeMap<OffsetDateTime, u64>,
++    // The order clips were copied or used in, from the sequence numbers given
++    // to them: a clip with a larger number was copied or used later. Clips
++    // are listed and removed in this order; their timestamps only record when
++    // that happened, as the system clock may be set back at any time.
++    sequence_to_id: BTreeMap<u64, u64>,
++
++    id_to_sequence: HashMap<u64, u64>,
++
++    next_sequence: u64,
+ 
+     snippet_ids: HashSet<u64>,
+ 
+@@ -57,7 +63,9 @@ where
+             capacity,
+             clips: HashMap::new(),
+             current_clips: [None; ClipboardKind::MAX_LENGTH],
+-            timestamp_to_id: BTreeMap::new(),
++            sequence_to_id: BTreeMap::new(),
++            id_to_sequence: HashMap::new(),
++            next_sequence: 0,
+             snippet_ids: HashSet::new(),
+             notification,
+         }
+@@ -78,17 +86,17 @@ where
+     #[inline]
+     pub const fn capacity(&self) -> usize { self.capacity }
+ 
++    /// Replaces the clips with `clips`, given newest first, as [`Self::export`]
++    /// returns them.
+     #[inline]
+-    pub fn import(&mut self, clips: &[ClipEntry]) { self.import_iter(clips.iter()); }
+-
+-    #[inline]
+-    pub fn import_iter<'a>(&'a mut self, clips_iter: impl Iterator<Item = &'a ClipEntry>) {
++    pub fn import(&mut self, clips: &[ClipEntry]) {
+         self.clips.clear();
+-        self.timestamp_to_id.clear();
+-        for clip in clips_iter {
+-            let (id, timestamp) = (clip.id(), clip.timestamp());
+-            let _ = self.timestamp_to_id.insert(timestamp, id);
++        self.sequence_to_id.clear();
++        self.id_to_sequence.clear();
++        for clip in clips.iter().rev() {
++            let id = clip.id();
+             drop(self.clips.insert(id, clip.clone()));
++            self.move_to_newest(id);
+         }
+ 
+         self.remove_oldest();
+@@ -96,9 +104,9 @@ where
+ 
+     pub fn insert_snippets(&mut self, snippets: &[ClipEntry]) {
+         for clip in snippets {
+-            let (id, timestamp) = (clip.id(), clip.timestamp());
+-            let _ = self.timestamp_to_id.insert(timestamp, id);
++            let id = clip.id();
+             drop(self.clips.insert(id, clip.clone()));
++            self.move_to_newest(id);
+             let _unused = self.snippet_ids.insert(id);
+         }
+ 
+@@ -121,8 +129,11 @@ where
+         self.iter().map(|entry| entry.metadata(Some(preview_length))).collect()
+     }
+ 
++    /// Iterates over the clips, the one copied or used last first.
+     #[inline]
+-    pub fn iter(&self) -> impl Iterator<Item = &ClipEntry> { self.clips.values() }
++    pub fn iter(&self) -> impl Iterator<Item = &ClipEntry> {
++        self.sequence_to_id.values().rev().filter_map(|id| self.clips.get(id))
++    }
+ 
+     /// Returns the clip with `id`, reading its image back from the history
+     /// store if the clip is an image that is not in memory.
+@@ -165,10 +176,8 @@ where
+                 let text = text.as_bytes();
+                 let current_text = current_text.as_bytes();
+                 let len = text.len().min(current_text.len());
+-                if text[..len] == current_text[..len]
+-                    && let Some(clip) = self.clips.remove(&id)
+-                {
+-                    let _id = self.timestamp_to_id.remove(&clip.timestamp());
++                if text[..len] == current_text[..len] && self.clips.remove(&id).is_some() {
++                    self.forget_order(id);
+                 }
+             }
+         } else {
+@@ -176,10 +185,10 @@ where
+             self.notification.on_image_fetched(entry.len(), width, height);
+         }
+ 
+-        let (id, timestamp) = (entry.id(), entry.timestamp());
++        let id = entry.id();
+         self.current_clips[usize::from(entry.kind())] = Some(id);
+         drop(self.clips.insert(id, entry));
+-        let _unused = self.timestamp_to_id.insert(timestamp, id);
++        self.move_to_newest(id);
+         self.remove_oldest();
+         id
+     }
+@@ -196,18 +205,16 @@ where
+         }
+ 
+         let snippet_count = self.snippet_ids.len();
+-        let now = OffsetDateTime::now_utc();
+ 
+         while self.clips.len() > self.capacity + snippet_count {
+-            if let Some((timestamp, id)) = self.timestamp_to_id.pop_first() {
+-                if self.snippet_ids.contains(&id) {
+-                    tracing::trace!("Retain snippet clip and update its timestamp (id: {id})");
+-                    let _ = self.timestamp_to_id.insert(now, id);
+-                    let _ = self.clips.get_mut(&id).map(|entry| entry.set_timestamp(now));
+-                } else {
+-                    tracing::trace!("Remove old clip (id: {id}, timestamp: {timestamp})");
+-                    drop(self.clips.remove(&id));
+-                }
++            let Some((_sequence, id)) = self.sequence_to_id.pop_first() else { break };
++            let _sequence = self.id_to_sequence.remove(&id);
++            if self.snippet_ids.contains(&id) {
++                tracing::trace!("Retain snippet clip and move it to the newest (id: {id})");
++                self.move_to_newest(id);
++            } else {
++                tracing::trace!("Remove old clip (id: {id})");
++                drop(self.clips.remove(&id));
+             }
+         }
+     }
+@@ -231,17 +238,15 @@ where
+             }
+         }
+ 
+-        if let Some(clip) = self.clips.remove(&id) {
+-            let _id = self.timestamp_to_id.remove(&clip.timestamp());
+-            Some(clip)
+-        } else {
+-            None
+-        }
++        let clip = self.clips.remove(&id)?;
++        self.forget_order(id);
++        Some(clip)
+     }
+ 
+     #[inline]
+     pub fn clear(&mut self) {
+-        self.timestamp_to_id.retain(|_, id| self.snippet_ids.contains(id));
++        self.sequence_to_id.retain(|_, id| self.snippet_ids.contains(id));
++        self.id_to_sequence.retain(|id, _| self.snippet_ids.contains(id));
+         self.current_clips = [None; ClipboardKind::MAX_LENGTH];
+         self.clips.retain(|id, _| self.snippet_ids.contains(id));
+         self.notification.on_history_cleared();
+@@ -260,6 +265,7 @@ where
+         let Some(clip) = self.clips.get_mut(&id) else { return Ok(()) };
+         clip.mark(clipboard_kind);
+         let clip = clip.clone();
++        self.move_to_newest(id);
+ 
+         let content =
+             self.loaded(clip).to_clipboard_content().context(error::LoadClipboardContentSnafu)?;
+@@ -268,6 +274,22 @@ where
+ 
+     #[inline]
+     fn is_snippet(&self, id: u64) -> bool { self.snippet_ids.contains(&id) }
++
++    /// Puts the clip with `id` ahead of every other clip.
++    fn move_to_newest(&mut self, id: u64) {
++        let sequence = self.next_sequence;
++        self.next_sequence += 1;
++        if let Some(previous) = self.id_to_sequence.insert(id, sequence) {
++            let _id = self.sequence_to_id.remove(&previous);
++        }
++        let _id = self.sequence_to_id.insert(sequence, id);
++    }
++
++    fn forget_order(&mut self, id: u64) {
++        if let Some(sequence) = self.id_to_sequence.remove(&id) {
++            let _id = self.sequence_to_id.remove(&sequence);
++        }
++    }
+ }
+ 
+ #[cfg(test)]
+@@ -275,6 +297,7 @@ mod tests {
+     use std::{collections::HashSet, sync::Arc, time::Duration};
+ 
+     use clipcat_base::{ClipEntry, ClipboardKind};
++    use time::OffsetDateTime;
+ 
+     use crate::{
+         backend::LocalClipboardBackend,
+@@ -348,19 +371,14 @@ mod tests {
+         assert_eq!(mgr.len(), cap);
+         assert_eq!(mgr.capacity(), cap);
+ 
++        // Newest first, as `import` takes them.
+         let n = 25;
+-        let clips = create_clips(n);
++        let clips = create_clips(n).into_iter().rev().collect::<Vec<_>>();
+         mgr.import(&clips);
+ 
+         assert_eq!(mgr.len(), cap);
+         assert_eq!(mgr.capacity(), cap);
+-
+-        let mut exported = mgr.export(false);
+-        exported.sort_unstable();
+-        let mut clips = clips[(n - mgr.capacity())..].to_vec();
+-        clips.sort_unstable();
+-        assert_eq!(exported.len(), clips.len());
+-        assert_eq!(exported, clips);
++        assert_eq!(mgr.export(false), clips[..cap]);
+     }
+ 
+     #[test]
+@@ -555,4 +573,106 @@ mod tests {
+         assert_eq!(mgr.len(), 0, "With capacity 0, clips should be immediately evicted");
+         assert!(mgr.export(false).is_empty());
+     }
++
++    fn text_clip(text: &str, timestamp: OffsetDateTime) -> ClipEntry {
++        ClipEntry::new(
++            text.as_bytes(),
++            &mime::TEXT_PLAIN_UTF_8,
++            ClipboardKind::Clipboard,
++            Some(timestamp),
++        )
++        .expect("text clip")
++    }
++
++    fn listed_texts<N: crate::notification::Notification>(
++        mgr: &ClipboardManager<N>,
++    ) -> Vec<String> {
++        mgr.iter().map(ClipEntry::as_utf8_string).collect()
++    }
++
++    fn manager(capacity: usize) -> ClipboardManager<DummyNotification> {
++        ClipboardManager::with_capacity(
++            Arc::new(LocalClipboardBackend::new()),
++            image_store(),
++            capacity,
++            time::Duration::milliseconds(0),
++            DummyNotification::default(),
++        )
++    }
++
++    #[test]
++    fn test_clips_are_listed_in_copy_order_whatever_their_timestamps() {
++        let mut mgr = manager(10);
++        let now = OffsetDateTime::now_utc();
++
++        // Recorded while the clock ran 8 hours ahead, then copied after it was
++        // set back.
++        let _ = mgr.insert(text_clip("first", now + time::Duration::hours(8)));
++        let _ = mgr.insert(text_clip("second", now));
++        let _ = mgr.insert(text_clip("third", now - time::Duration::hours(1)));
++
++        assert_eq!(listed_texts(&mgr), ["third", "second", "first"]);
++        let previews =
++            mgr.list(16).into_iter().map(|metadata| metadata.preview).collect::<Vec<_>>();
++        assert_eq!(previews, ["third", "second", "first"]);
++    }
++
++    #[test]
++    fn test_the_least_recently_copied_clip_is_removed_first() {
++        let mut mgr = manager(3);
++        let now = OffsetDateTime::now_utc();
++
++        let _ = mgr.insert(text_clip("a", now));
++        let _ = mgr.insert(text_clip("b", now - time::Duration::hours(1)));
++        let _ = mgr.insert(text_clip("c", now - time::Duration::hours(2)));
++        // Copying `a` again makes `b` the least recently copied clip.
++        let _ = mgr.insert(text_clip("a", now - time::Duration::hours(3)));
++        let _ = mgr.insert(text_clip("d", now - time::Duration::hours(4)));
++
++        assert_eq!(listed_texts(&mgr), ["d", "a", "c"]);
++    }
++
++    #[tokio::test]
++    async fn test_marked_clip_becomes_the_newest() {
++        let mut mgr = manager(10);
++        let now = OffsetDateTime::now_utc();
++
++        let first = mgr.insert(text_clip("first", now));
++        let _ = mgr.insert(text_clip("second", now + time::Duration::hours(8)));
++
++        mgr.mark(first, ClipboardKind::Clipboard).await.expect("mark");
++        assert_eq!(listed_texts(&mgr), ["first", "second"]);
++    }
++
++    #[test]
++    fn test_import_keeps_the_given_order() {
++        let mut mgr = manager(2);
++        let now = OffsetDateTime::now_utc();
++
++        // Newest first, as history loads them and `export` returns them.
++        let clips = [
++            text_clip("newest", now - time::Duration::hours(2)),
++            text_clip("middle", now + time::Duration::hours(8)),
++            text_clip("oldest", now),
++        ];
++        mgr.import(&clips);
++
++        assert_eq!(listed_texts(&mgr), ["newest", "middle"]);
++        assert_eq!(
++            mgr.export(false).iter().map(ClipEntry::as_utf8_string).collect::<Vec<_>>(),
++            ["newest", "middle"]
++        );
++    }
++
++    #[test]
++    fn test_removed_clip_leaves_no_order_behind() {
++        let mut mgr = manager(10);
++        let now = OffsetDateTime::now_utc();
++        let a = mgr.insert(text_clip("a", now));
++        let _ = mgr.insert(text_clip("b", now));
++
++        assert!(mgr.remove(a));
++        assert_eq!(mgr.sequence_to_id.len(), mgr.len());
++        assert_eq!(mgr.id_to_sequence.len(), mgr.len());
++    }
+ }
+-- 
+2.56.1
+

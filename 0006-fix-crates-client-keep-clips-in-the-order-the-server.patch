@@ -1,0 +1,48 @@
+From c99becc0c2827b5ee4aa475f8152584e489c60b8 Mon Sep 17 00:00:00 2001
+From: claudecode <hockinglee@gmail.com>
+Date: Tue, 1 Dec 2026 23:59:24 +0800
+Subject: [PATCH 6/6] fix(crates/client): keep clips in the order the server
+ lists them
+
+The server lists clips latest copied first; sorting them by timestamp
+again put clips recorded while the clock ran ahead above the ones copied
+after it was set back.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ crates/client/src/manager.rs | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/crates/client/src/manager.rs b/crates/client/src/manager.rs
+index 4bee290..2cca21c 100644
+--- a/crates/client/src/manager.rs
++++ b/crates/client/src/manager.rs
+@@ -46,6 +46,7 @@ pub trait Manager {
+ 
+     async fn length(&self) -> Result<usize, GetLengthError>;
+ 
++    /// Lists the clips, the one copied or used last first.
+     async fn list(&self, preview_length: usize) -> Result<Vec<ClipEntryMetadata>, ListClipError>;
+ 
+     async fn remove(&self, id: u64) -> Result<bool, RemoveClipError>;
+@@ -144,7 +145,8 @@ impl Manager for Client {
+     }
+ 
+     async fn list(&self, preview_length: usize) -> Result<Vec<ClipEntryMetadata>, ListClipError> {
+-        let mut list: Vec<_> =
++        // The server lists clips in the order they were copied, latest first.
++        let list =
+             proto::ManagerClient::with_interceptor(self.channel.clone(), self.interceptor.clone())
+                 .max_decoding_message_size(self.max_decoding_message_size)
+                 .list(Request::new(proto::ListRequest {
+@@ -157,7 +159,6 @@ impl Manager for Client {
+                 .into_iter()
+                 .map(ClipEntryMetadata::from)
+                 .collect();
+-        list.sort_unstable();
+         Ok(list)
+     }
+ 
+-- 
+2.56.1
+
