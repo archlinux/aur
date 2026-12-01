@@ -1,6 +1,6 @@
 pkgbase = r-autonomics
 	pkgdesc = Unified Statistical Modeling of Omics Data
-	pkgver = 1.20.0
+	pkgver = 1.21.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/autonomics
 	arch = any
@@ -84,8 +84,8 @@ pkgbase = r-autonomics
 	optdepends = r-uniprot.ws
 	optdepends = r-writexl
 	optdepends = r-xml
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/autonomics_1.20.0.tar.gz
-	md5sums = 0303dc9d33cacbe341bafb42e374c39e
-	b2sums = c97507fefbaf8ce20e3bfc0d76465f089e404a42ab46538e8e340295bbccf07e02adcddb5e4dd1f9635e66f238d31835197efabafb38b026ccb3468bbe92d6db
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/autonomics_1.21.0.tar.gz
+	md5sums = 0d371c64298d9508f09acc2a2ef4d594
+	b2sums = 72dd3c2c868386d5107fc6c5b505bdac7dc954901e2aa7c32ed16304fdff5a7c91807f7dbc2cc7cc0a0d943a918574cd31cf8211cb7be83077e8a2a0a96ccd96
 
 pkgname = r-autonomics

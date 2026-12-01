@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=autonomics
-_pkgver=1.20.0
+_pkgver=1.21.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -94,8 +94,8 @@ optdepends=(
   r-xml
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('0303dc9d33cacbe341bafb42e374c39e')
-b2sums=('c97507fefbaf8ce20e3bfc0d76465f089e404a42ab46538e8e340295bbccf07e02adcddb5e4dd1f9635e66f238d31835197efabafb38b026ccb3468bbe92d6db')
+md5sums=('0d371c64298d9508f09acc2a2ef4d594')
+b2sums=('72dd3c2c868386d5107fc6c5b505bdac7dc954901e2aa7c32ed16304fdff5a7c91807f7dbc2cc7cc0a0d943a918574cd31cf8211cb7be83077e8a2a0a96ccd96')
 
 build() {
   mkdir build
