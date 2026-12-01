@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=GOTHiC
-_pkgver=1.48.0
+_pkgver=1.50.0
 pkgname=r-${_pkgname,,}
-pkgver=1.48.0
+pkgver=1.50.0
 pkgrel=1
 pkgdesc='Binomial test for Hi-C data analysis'
 arch=('any')
@@ -30,7 +30,7 @@ optdepends=(
   r-parallel
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('c40aa885054dc81c1f496086fe0849f7bffc40b025ce9e592f716267c6bfa887')
+sha256sums=('a5ad609d94364c090fbfc30c6d37c4121d0e1959c0eafbb946743aee56a34f86')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
