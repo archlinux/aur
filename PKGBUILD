@@ -26,7 +26,7 @@ conflicts=("$_pkgname" "$_pkgname-bin")
 options=(!strip !debug)
 _appimage="$_pkgname-$pkgver.AppImage"
 source=(
-  "$_appimage::https://github.com/FrigadeHQ/yogurt/releases/download/v$pkgver/Yogurt-linux-x86_64.AppImage"
+  "$_appimage::https://github.com/FrigadeHQ/yogurt/releases/download/v$pkgver/Yogurt-linux-$CARCH.AppImage"
   "LICENSE-$pkgver::https://raw.githubusercontent.com/FrigadeHQ/yogurt/v$pkgver/LICENSE"
 )
 noextract=("$_appimage")
