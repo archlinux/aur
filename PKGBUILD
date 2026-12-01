@@ -10,7 +10,7 @@ declare -r _version_frequi="3.3.1"
 readonly _pkgname="freqtrade"
 
 pkgname="python-freqtrade"
-pkgver="2026.10"
+pkgver="2026.11"
 pkgrel="1"
 pkgdesc="Free, open source crypto trading bot."
 arch=("any")
@@ -23,7 +23,7 @@ checkdepends=(
 conflicts=("python-freqtrade-git")
 source=("${pkgname}-v${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz"
     "frequi-v${_version_frequi}.zip::https://github.com/freqtrade/frequi/releases/download/${_version_frequi}/freqUI.zip")
-sha512sums=("b6704728d471d04da44ec78e527369f7ca0e15158e7476f7c8ff52b70f7b94a665c371b9edce36996f0bac9d1beba3fa4f8108df142b0df136445a8d6b5f17f0"
+sha512sums=("6d3ae7b8186f5d3472cc3d8c252dab4ced14497465b0c0af6cd601965323e43d9cda5a97c9c0630604dcfa5bd56e1e12e3f3f3faef41de0af458ffd9671edd5c"
     "b2aca78bc632355e812201ed5332f613aa6ce3098b1d26d92ce822bb5bb920f89e02a72cfd22681ea48b314d76ce7c31d3041f2cf954408f3f0529efc1c77ec8")
 
 build()
