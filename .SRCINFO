@@ -1,0 +1,16 @@
+pkgbase = tiza-bin
+	pkgdesc = Draw on top of code in your terminal to explain, debug and teach
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/luiscarlosjayk/tiza
+	arch = x86_64
+	license = MIT OR Apache-2.0
+	depends = glibc
+	depends = libgcc
+	provides = tiza
+	conflicts = tiza
+	options = !debug
+	source_x86_64 = tiza-bin-0.3.0-x86_64.tar.gz::https://github.com/luiscarlosjayk/tiza/releases/download/v0.3.0/tiza-v0.3.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = d003fae13c178a986026f43c468404d5ad219fa144e70170a03d6ffe5f4f2698
+
+pkgname = tiza-bin
