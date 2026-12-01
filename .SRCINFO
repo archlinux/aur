@@ -1,6 +1,6 @@
 pkgbase = duckling-bin
 	pkgdesc = A fast viewer for CSV/Parquet files and databases such as DuckDB, SQLite, PostgreSQL, MySQL, Clickhouse, etc.
-	pkgver = 0.60.0
+	pkgver = 0.61.0
 	pkgrel = 1
 	url = https://github.com/l1xnan/duckling
 	arch = x86_64
@@ -8,11 +8,12 @@ pkgbase = duckling-bin
 	depends = gtk3
 	depends = gdk-pixbuf2
 	depends = webkit2gtk-4.1
-	provides = duckling=0.60.0
+	depends = openssl-3
+	provides = duckling=0.61.0
 	conflicts = duckling
-	source = duckling-0.60.0.rpm::https://github.com/l1xnan/duckling/releases/download/v0.60.0/Duckling-0.60.0-1.x86_64.rpm
-	source = LICENSE-0.60.0::https://raw.githubusercontent.com/l1xnan/duckling/v0.60.0/LICENSE
-	sha256sums = 341d7419743b901b910448620ce44015f70980695638f432bb6474cf92a3e92b
+	source = duckling-0.61.0.deb::https://github.com/l1xnan/duckling/releases/download/v0.61.0/Duckling_0.61.0_amd64.deb
+	source = LICENSE-0.61.0::https://raw.githubusercontent.com/l1xnan/duckling/v0.61.0/LICENSE
+	sha256sums = a1c10b9378e0973d9eb1b82a0efb0d2d491504163da1ed914f083a10784c3d70
 	sha256sums = a57ebfdf4a7893bc2ba09a6f572c55a9f4052bebe8e6f33940df766ef61a1bcd
 
 pkgname = duckling-bin
