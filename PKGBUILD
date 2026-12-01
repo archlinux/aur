@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=easylift
-_pkgver=1.10.0
+_pkgver=1.12.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -27,8 +27,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('452a62c94c882f655ae7bc9e76eb7092')
-b2sums=('50596eb8688573718bf56499309004494b413e58995f705904e6eb928e56f0cec680b050139cc1c669ee8a03d3522f3ad57b7508c644b94d3bbf87c2c7ee1078')
+md5sums=('36514abd8b506c7be7e82485fb0362f4')
+b2sums=('c6c08ccb79d7226b431f2740a94934f4d225414c0f8ee68e4fc5f3661213a4c5cc54bee77c7633c27a4c747166f7395336447bc6604925fde9f6b4cb3e529ce6')
 
 build() {
   mkdir build
