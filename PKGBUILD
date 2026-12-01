@@ -1,9 +1,9 @@
 # Maintainer: sukanka <su975853527@gmail.com>
 
 _pkgname=conflicted
-_pkgver=1.2.0
+_pkgver=1.2.1
 pkgname=r-${_pkgname,,}
-pkgver=1.2.0
+pkgver=1.2.1
 pkgrel=1
 pkgdesc='An Alternative Conflict Resolution Strategy'
 arch=('any')
@@ -26,7 +26,7 @@ optdepends=(
   r-withr
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('c99b86bb52da3e7d1f4d96d70c77304d0434db5bd906edd8d743e89ac9223088')
+sha256sums=('df683487b96d1b1683df2df75be85ff946d3e9cb75a9bf9e20aa63944deb4f25')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
