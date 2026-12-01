@@ -1,0 +1,16 @@
+pkgbase = np
+	pkgdesc = Interactive helper for publishing npm packages
+	pkgver = 12.1.1
+	pkgrel = 1
+	url = https://github.com/sindresorhus/np
+	arch = any
+	license = MIT
+	depends = git
+	depends = nodejs
+	depends = npm
+	optdepends = xsel: clipboard support on X11
+	noextract = np-12.1.1.tgz
+	source = np-12.1.1.tgz::https://registry.npmjs.org/np/-/np-12.1.1.tgz
+	sha256sums = d813fdf48fe61b9d44f0138db1b66479a14d408a0d03a4be4cb87d990a2eb239
+
+pkgname = np
