@@ -1,6 +1,6 @@
 pkgbase = r-gmoviz
 	pkgdesc = Seamless visualization of complex genomic variations in GMOs and edited cell lines
-	pkgver = 1.20.0
+	pkgver = 1.26.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/gmoviz
 	arch = any
@@ -27,7 +27,7 @@ pkgbase = r-gmoviz
 	optdepends = r-pasillabamsubset
 	optdepends = r-rmarkdown
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/gmoviz_1.20.0.tar.gz
-	sha256sums = 72fad00a212d6b137d7c4f484e20e367772388090b866ac220cf0417f5407c4d
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/gmoviz_1.26.0.tar.gz
+	sha256sums = 2862fdd10e28a3f4086e04a223ab0c7e7279d66fc0c2ce5877aa03133804833d
 
 pkgname = r-gmoviz

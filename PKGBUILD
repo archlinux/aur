@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=gmoviz
-_pkgver=1.20.0
+_pkgver=1.26.0
 pkgname=r-${_pkgname,,}
-pkgver=1.20.0
+pkgver=1.26.0
 pkgrel=1
 pkgdesc='Seamless visualization of complex genomic variations in GMOs and edited cell lines'
 arch=('any')
@@ -36,7 +36,7 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('72fad00a212d6b137d7c4f484e20e367772388090b866ac220cf0417f5407c4d')
+sha256sums=('2862fdd10e28a3f4086e04a223ab0c7e7279d66fc0c2ce5877aa03133804833d')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
