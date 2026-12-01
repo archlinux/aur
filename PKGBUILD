@@ -5,7 +5,7 @@
 # .SRCINFO; see docs/release.md.
 pkgname=lazybw-bin
 _pkgname=lazybw
-pkgver=1.2.2
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="A keyboard-first terminal UI for the Bitwarden vault (static binary)"
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ conflicts=("$_pkgname")
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-aarch64-unknown-linux-musl.tar.gz")
-sha256sums_x86_64=('fa396e8e9881678978343f0c26bb4a8cb7fdbd9c71bdc60184ac57cafc81300f')
-sha256sums_aarch64=('d3b9f83a4f92dde2eec84a2761dfa10118cad18bc74e013f8b59fa778469c0e2')
+sha256sums_x86_64=('8147c83c4f76c4006055c80880264f029a49cf74e645027d8007d47919f92913')
+sha256sums_aarch64=('c6cc9182071341fe98a0dbae69602a0efc37175dc55f695f23c1dadeb0a8c2db')
 
 package() {
   cd "$_pkgname-$pkgver-$CARCH-unknown-linux-musl"
