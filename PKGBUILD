@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=svaRetro
-_pkgver=1.18.0
+_pkgver=1.20.0
 pkgname=r-${_pkgname,,}
-pkgver=1.18.0
+pkgver=1.20.0
 pkgrel=1
 pkgdesc='Retrotransposed transcript detection from structural variants'
 arch=('any')
@@ -42,7 +42,7 @@ optdepends=(
   r-txdb.hsapiens.ucsc.hg19.knowngene
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('10e391a6860620e7cbde2af3c7240cc983b7c8a32be9509a17c8057dd6ca9577')
+sha256sums=('311002a25d580abc4cc4671df6dedc9132288f0e1a3427680acbe1a0b0a9e23c')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
