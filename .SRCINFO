@@ -1,0 +1,21 @@
+pkgbase = webbt-server-bin
+	pkgdesc = Native Web Bluetooth (BLE) support for Firefox and other Gecko-based browsers
+	pkgver = 0.6.0
+	pkgrel = 1
+	url = https://github.com/stevennyman/webbt
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = bluez
+	depends = gcc-libs
+	depends = glibc
+	optdepends = firefox-extension-webbt: Firefox extension that uses this host (also on AMO)
+	optdepends = firefox: Firefox browser using the WebBT extension
+	optdepends = librewolf: Gecko-based browser alternative
+	optdepends = thunderbird: Gecko-based mail client
+	options = !strip
+	options = !debug
+	source = webbt-server-bin-0.6.0.tar.gz::https://github.com/stevennyman/webbt/releases/download/0.6.0/WebBT-Server-for-Firefox-0.6.0-linux.tar.gz
+	sha256sums = 27ff02744b7325c6c72b0c3f50ae075481849456b7ddf4ba32cdba97b13c7387
+
+pkgname = webbt-server-bin
