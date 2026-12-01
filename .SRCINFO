@@ -1,6 +1,6 @@
 pkgbase = phpantom_lsp
 	pkgdesc = Fast PHP language server with deep type intelligence.
-	pkgver = 1.0.0
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://phpantom-dev.github.io/phpantom_lsp/
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = phpantom_lsp
 	depends = libgcc
 	depends = bzip2
 	options = !lto
-	source = phpantom_lsp-1.0.0.tar.gz::https://github.com/PHPantom-dev/phpantom_lsp/archive/refs/tags/1.0.0.tar.gz
-	b2sums = 4ee8cfdcd9a28aa8938d2c9abd7296a5e268957761a412dc7a76e1adf5382b7904caa924db766c81d43c027643d983ea303f91a0234a16ac4a04d9fe60f63af6
+	source = phpantom_lsp-1.1.0.tar.gz::https://github.com/PHPantom-dev/phpantom_lsp/archive/refs/tags/1.1.0.tar.gz
+	b2sums = 42de205322e66d3c888b4af2544ef293e36a613624b49eaf80f0c58389bd17064eb222c7f0a165f6855ce6db8ea2e3d4f7694aa87cad62cae73b80d1c00253d6
 
 pkgname = phpantom_lsp

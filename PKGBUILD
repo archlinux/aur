@@ -2,7 +2,7 @@
 # Maintained at: https://github.com/matt-h/aur-pkgbuilds or https://codeberg.org/matt/aur-pkgbuilds
 
 pkgname=phpantom_lsp
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Fast PHP language server with deep type intelligence."
 url="https://phpantom-dev.github.io/phpantom_lsp/"
@@ -17,7 +17,7 @@ depends=(
 makedepends=('cargo')
 options=(!lto)
 source=("$pkgname-$pkgver.tar.gz::https://github.com/PHPantom-dev/${pkgname}/archive/refs/tags/$pkgver.tar.gz")
-b2sums=('4ee8cfdcd9a28aa8938d2c9abd7296a5e268957761a412dc7a76e1adf5382b7904caa924db766c81d43c027643d983ea303f91a0234a16ac4a04d9fe60f63af6')
+b2sums=('42de205322e66d3c888b4af2544ef293e36a613624b49eaf80f0c58389bd17064eb222c7f0a165f6855ce6db8ea2e3d4f7694aa87cad62cae73b80d1c00253d6')
 
 prepare() {
   cd "${srcdir}/${pkgname}-$pkgver"
