@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=misa77
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="Fast LZ77 codec with high decompression throughput"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('gcc-libs' 'glibc')
 makedepends=('cmake')
 options=('!lto' 'staticlibs')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/welcome-to-the-sunny-side/misa77/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('95b1142743ee5e990fdec3208f0ef4be9a7ad83be56960cab8ae38459ba8c00d')
+sha256sums=('835e7192d47ba550a472dfe6e8446b8729bebfa650021a5cd05c7bd259e3c049')
 
 latestver() {
     gh api --paginate repos/welcome-to-the-sunny-side/misa77/tags --jq '.[].name' |
