@@ -1,6 +1,6 @@
 pkgbase = r-bsseq
 	pkgdesc = Analyze, manage and store bisulfite sequencing data
-	pkgver = 1.48.0
+	pkgver = 1.50.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/bsseq
 	arch = x86_64
@@ -41,7 +41,7 @@ pkgbase = r-bsseq
 	optdepends = r-rmarkdown
 	optdepends = r-rtracklayer
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/bsseq_1.48.0.tar.gz
-	sha256sums = 749014668ce1a756a1fa000f9c8c7ac4a707a60de5c92ee0aa67de1559f97de6
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/bsseq_1.50.0.tar.gz
+	sha256sums = bee2677372cdf2327736ce582995d21da32e016799a96271398148c61b752d4a
 
 pkgname = r-bsseq
