@@ -4,7 +4,7 @@
 _pkgname=quickshell
 pkgname=vgshell-quickshell
 pkgver=0.3.2.r7.g2b4501a
-pkgrel=6
+pkgrel=7
 pkgdesc='Flexible toolkit for making desktop shells with QtQuick'
 arch=(x86_64 aarch64)
 url='https://git.outfoxxed.me/quickshell/quickshell'
