@@ -1,6 +1,6 @@
 pkgbase = r-tcgautils
 	pkgdesc = TCGA utility functions for data management
-	pkgver = 1.32.2
+	pkgver = 1.34.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/TCGAutils
 	arch = any
@@ -43,7 +43,7 @@ pkgbase = r-tcgautils
 	optdepends = r-testthat
 	optdepends = r-txdb.hsapiens.ucsc.hg18.knowngene
 	optdepends = r-txdb.hsapiens.ucsc.hg19.knowngene
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/TCGAutils_1.32.2.tar.gz
-	sha256sums = add4141071c371d9a092a73f8f640b353cb0d9973ed310cf2f3f3994fd6ff0e6
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/TCGAutils_1.34.0.tar.gz
+	sha256sums = 1994fb56e42ef4ecbc6ea20f5bef1c5cb064ae6f7e55c599fe0bbd90c15b4403
 
 pkgname = r-tcgautils

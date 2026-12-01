@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=TCGAutils
-_pkgver=1.32.2
+_pkgver=1.34.0
 pkgname=r-${_pkgname,,}
-pkgver=1.32.2
+pkgver=1.34.0
 pkgrel=1
 pkgdesc='TCGA utility functions for data management'
 arch=('any')
@@ -52,7 +52,7 @@ optdepends=(
   r-txdb.hsapiens.ucsc.hg19.knowngene
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('add4141071c371d9a092a73f8f640b353cb0d9973ed310cf2f3f3994fd6ff0e6')
+sha256sums=('1994fb56e42ef4ecbc6ea20f5bef1c5cb064ae6f7e55c599fe0bbd90c15b4403')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
