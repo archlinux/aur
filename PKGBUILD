@@ -1,6 +1,6 @@
 # Maintainer: Dmitriy Q atsip-help <at> yandex <dot> ru
 pkgname=meshtastic-desktop-bin
-pkgver=2.8.4
+pkgver=2.8.5
 pkgrel=1
 pkgdesc="Meshtastic Desktop Application"
 arch=('any')
@@ -11,7 +11,7 @@ provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}")
 source=("${url}/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}_amd64.deb")
 #source=("${url}/releases/download/v${pkgver//beta*}-open.${pkgver#*beta}/${pkgname%-bin}_${pkgver//beta*}_amd64.deb")
-sha256sums=('859edfe0a8c76c358d9a37c2209a9f8a5ef8c74dbbfc5975450c38e87030c40b')
+sha256sums=('60807ae27a99c50cd6b85a73c950db166e2a23ba8a9c8e63046f283b3ceb7f52')
 
 package(){
 	bsdtar xzf data.tar.zst -C "${pkgdir}"
