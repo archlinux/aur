@@ -1,18 +1,24 @@
 # Maintainer: Monjaris <ziyanobruzlu750@gmail.com>
 pkgname=edex
-pkgver=0.1.1
-pkgrel=2
+pkgver=r28.9431c40
+pkgver() {
+    cd "$pkgname"
+    # Get the latest commit hash from main branch
+    # Format: r<commitcount>.<abbrevhash> for versioning
+    printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+pkgrel=1
 pkgdesc="Minimal and easy-to-use GUI text editor written in C++ with raylib"
 arch=('x86_64')
-url="https://github.com/Monjaris/Edex"
+url="https://github.com/monjaris/edex"
 license=('custom:unlicensed')
 depends=('raylib')
 makedepends=('gcc')
-source=("$pkgname-$pkgver.zip::$url/archive/refs/heads/main.zip")
-sha256sums=('4aa6cbef0dc459ddef2d6fb64604bba1b13f87833247629096af7fdb76ea1abc')
+source=("git+https://github.com/monjaris/edex.git")
+sha256sums=('SKIP')
 
 build() {
-    cd "Edex-main"
+    cd "$pkgname"
     mkdir -p bin
     g++ $(find src -name "*.cpp") -Iinclude -std=c++20 -O2 \
         -DEDEX_DEFAULT_BUFFER_FONT=\"/usr/share/edex/fonts/JetBrainsMono/JetBrainsMono-Regular.ttf\" \
@@ -22,7 +28,7 @@ build() {
 }
 
 package() {
-    cd "Edex-main"
+    cd "$pkgname"
     install -Dm755 "bin/main" "$pkgdir/usr/bin/edex-editor"
     install -dm755 "$pkgdir/usr/share/edex/fonts"
     cp -r assets/fonts/. "$pkgdir/usr/share/edex/fonts/"
