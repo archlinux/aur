@@ -1,0 +1,46 @@
+diff --git a/crates/pun-cli/tests/fixtures/exec.json b/crates/pun-cli/tests/fixtures/exec.json
+index 128bf85cb..c629bc75d 100644
+--- a/crates/pun-cli/tests/fixtures/exec.json
++++ b/crates/pun-cli/tests/fixtures/exec.json
+@@ -164,8 +164,8 @@
+    "stderr_tail": true,
+    "stdout": "",
+    "linux": {
+-    "exit": 127,
+-    "stderr": "sh: 1: tool: Permission denied\nScript tool handling the __exec_command event returned with error code 127\n"
++    "exit": 126,
++    "stderr": "sh: line 1: {dir}/vendor/bin/tool: Permission denied\nScript tool handling the __exec_command event returned with error code 126\n"
+    },
+    "macos": {
+     "exit": 126,
+@@ -1027,7 +1027,7 @@
+    "exit": 127,
+    "stdout": "",
+    "linux": {
+-    "stderr": "> mine y\nsh: 1: mine: not found\nScript mine y handling the go event returned with error code 127\n"
++    "stderr": "> mine y\nsh: line 1: mine: command not found\nScript mine y handling the go event returned with error code 127\n"
+    },
+    "macos": {
+     "stderr": "> mine y\nsh: mine: command not found\nScript mine y handling the go event returned with error code 127\n"
+diff --git a/crates/pun-phpstan/tests/fixtures/php.json b/crates/pun-phpstan/tests/fixtures/php.json
+index 93c52c50e..1b7ae8b0b 100644
+--- a/crates/pun-phpstan/tests/fixtures/php.json
++++ b/crates/pun-phpstan/tests/fixtures/php.json
+@@ -183,7 +183,7 @@
+         {
+             "pattern": "/a)/",
+             "subject": "a",
+-            "error": "Compilation failed: unmatched closing parenthesis at offset 1 in pattern: /a)/"
++            "error": "Compilation failed: unmatched closing parenthesis at offset 2 in pattern: /a)/"
+         },
+         {
+             "pattern": "/[a/",
+@@ -198,7 +198,7 @@
+         {
+             "pattern": "/(?<1a>x)/",
+             "subject": "x",
+-            "error": "Compilation failed: subpattern name must start with a non-digit at offset 3 in pattern: /(?<1a>x)/"
++            "error": "Compilation failed: subpattern name must start with a non-digit at offset 4 in pattern: /(?<1a>x)/"
+         },
+         {
+             "pattern": "/a/A",
