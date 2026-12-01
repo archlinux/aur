@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=multicrispr
-_pkgver=1.22.0
+_pkgver=1.23.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -45,8 +45,8 @@ optdepends=(
   r-txdb.mmusculus.ucsc.mm10.knowngene
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('fa7f0aafdc21f3b5d3c0c3f2a41c6d86')
-b2sums=('50a489a9df7718ebb478636f2136951e2fc156523e94fa5466c2d7af7c2dfe804815987eb36dbee0a6049fe29450c8dd3ae46dd30ee9b1db18128ebe7f85f49f')
+md5sums=('f03b33f6cfa707c64c53e15c26ee6c1a')
+b2sums=('b7a47eacd1c82895ea5fb8b1901bdecd1c0b86f29e713e40ca35600f7ebacb6a41cc784a9e069972264a5dee05d98aa76a084690e95866760194ff9d4498bca3')
 
 build() {
   mkdir build
