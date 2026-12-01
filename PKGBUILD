@@ -1,7 +1,7 @@
 # Maintainer: Niklas Schönberg <niklas@foonly.dev>
 
 pkgname=foondot
-pkgver=1.0.3
+pkgver=1.0.4
 pkgrel=1
 pkgdesc="A simple dotfile sync utility written in Go."
 url="https://github.com/foonly/${pkgname}"
@@ -13,7 +13,7 @@ makedepends=("go")
 optdepends=("git: for the sync command")
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
 options=(!debug !lto)
-sha256sums=('77bacf82bb40867f54ebecde8d4a17bf6f512295df6a5a9589b051174c703a9a')
+sha256sums=('d74c4711ee05c86c5879a387db077a4fce856497cb7827a0d81868e6c177a29b')
 
 build() {
 	cd "${srcdir}/${pkgname}-${pkgver}"
