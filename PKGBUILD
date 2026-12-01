@@ -198,6 +198,19 @@ build() {
 # with the font, and rgb-license.txt is the license of X.Org's color names.
 _package_console() {
   _make install DESTDIR="$pkgdir" PKGNAME="$pkgname"
+  # With split, vtium's drawing process runs as the account vtium, and in
+  # seat mode it takes its seat from seatd, whose socket it reaches only
+  # through the socket's group. Arch's seatd gives its socket the group seat,
+  # and each distribution names that group itself, so the line that adds
+  # vtium to it belongs to this package and not to the sysusers file vtium
+  # ships (ADR-1400 D4, "The accounts"). Without it, vtium runs as one
+  # process under seatd.
+  if [[ -f $pkgdir/usr/lib/sysusers.d/vtium-split.conf ]]; then
+    printf '%s\n' "# The account vtium joins seatd's group, seat, so that vtium's drawing" \
+      '# process can take its seat from seatd (ADR-1400 D4, "The accounts").' \
+      'm vtium seat' |
+      install -Dm644 /dev/stdin "$pkgdir/usr/lib/sysusers.d/vtium-seatd.conf"
+  fi
   install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" "$srcdir/vtium/COPYING" \
     "$srcdir/vtium/crates/vtium-font/data/OFL-1.1.txt" \
     "$srcdir/vtium/crates/vtium-term/gen-color-names/src/rgb-license.txt"
