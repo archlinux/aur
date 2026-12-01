@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=goSorensen
-_pkgver=1.14.0
+_pkgver=1.16.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -12,41 +12,43 @@ license=('GPL-3.0-only')
 depends=(
   r-clusterprofiler
   r-goprofiles
-  r-org.hs.eg.db
   r-stringr
+  r-withr
 )
 
 optdepends=(
-  r-biocstyle
-  r-knitr
-  r-rmarkdown
+  r-annotationdbi
   r-biocmanager
-  r-org.at.tair.db
+  r-biocstyle
+  r-dt
+  r-ggplot2
+  r-ggrepel
+  r-go.db
+  r-knitr
+  r-magick
   r-org.ag.eg.db
+  r-org.at.tair.db
   r-org.bt.eg.db
   r-org.ce.eg.db
   r-org.cf.eg.db
   r-org.dm.eg.db
   r-org.dr.eg.db
-  r-org.ecsakai.eg.db
   r-org.eck12.eg.db
+  r-org.ecsakai.eg.db
   r-org.gg.eg.db
+  r-org.hs.eg.db
   r-org.mm.eg.db
   r-org.mmu.eg.db
+  r-org.pt.eg.db
   r-org.rn.eg.db
   r-org.sc.sgd.db
   r-org.ss.eg.db
-  r-org.pt.eg.db
   r-org.xl.eg.db
-  r-dt
-  r-ggplot2
-  r-ggrepel
-  r-go.db
-  r-magick
+  r-rmarkdown
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('0db3f01975cc5c46cd233ea5f8beb362')
-b2sums=('e65e232417d86f9a029d8dc4736a15bb76d0d1c3dc8adeb6ebf7c1b38c220be752f191c2390518431b8f6067dd6e51b055cfd87f49223a50f0bae971426618a8')
+md5sums=('6e6b26cf5272c630fc96883f051d6fd6')
+b2sums=('69a20a5e7bcaef85b8613d4fb7eb35f14a76274e90c1d1868bd23b863fbd8cb6106eb0a861e7abdbf3212038a4d466e07ba86e94e29ec50d8f905f8fb130d304')
 
 build() {
   mkdir build
