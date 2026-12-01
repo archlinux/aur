@@ -6,7 +6,7 @@ arch=('any')
 url='https://www.paraview.org'
 license=('custom')
 depends=('mingw-w64-qt6-base' 'mingw-w64-qt6-tools' 'mingw-w64-qt6-svg' 'mingw-w64-qt6-5compat' 'mingw-w64-freetype2' 'mingw-w64-libxml2' 'mingw-w64-libtiff' 'mingw-w64-jsoncpp' 'mingw-w64-hdf5' 'mingw-w64-lz4' 'mingw-w64-proj' 'mingw-w64-cgns' 'mingw-w64-netcdf' 'mingw-w64-double-conversion' 'mingw-w64-protobuf' 'mingw-w64-libtheora' 'mingw-w64-pugixml' 'mingw-w64-gl2ps' 'mingw-w64-libharu' 'mingw-w64-verdict' 'mingw-w64-scnlib')
-makedepends=('mingw-w64-cmake' 'mingw-w64-wine' 'qt6-base' 'mingw-w64-boost' 'protobuf' 'git' 'ninja-makeflags')
+makedepends=('mingw-w64-cmake' 'mingw-w64-wine' 'qt6-base' 'mingw-w64-boost' 'protobuf' 'git')
 provides=('mingw-w64-paraview')
 conflicts=('mingw-w64-paraview')
 options=('!buildflags' '!strip' 'staticlibs')
@@ -46,8 +46,7 @@ prepare() {
 build() {
   cd "${srcdir}/paraview"
   for _arch in ${_architectures}; do
-    ${_arch}-cmake -G Ninja \
-      -DCMAKE_MAKE_PROGRAM=/usr/bin/ninja-makeflags \
+    ${_arch}-cmake \
       -DCMAKE_BUILD_TYPE=Release \
       -DPARAVIEW_BUILD_SHARED_LIBS=ON -UBUILD_SHARED_LIBS \
       -DPARAVIEW_USE_PYTHON=OFF \
