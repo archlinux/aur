@@ -1,18 +1,23 @@
 # Maintainer: Alexis Rossfelder <rossfelderalexis@gmail.com>
 pkgname=hermes-webui-desktop-appimage
 pkgver=0.7.0
-pkgrel=1
-pkgdesc="Cross-platform desktop shell for Hermes WebUI, the web interface for Hermes Agent (AppImage)"
+pkgrel=2
+pkgdesc="Desktop shell for the Hermes Agent web interface (AppImage)"
 arch=('x86_64')
 url="https://github.com/hermes-webui/hermes-desktop-rust"
 license=('MIT')
-depends=('fuse2' 'webkit2gtk-4.1' 'gtk3')
+depends=('e2fsprogs' 'expat' 'fontconfig' 'freetype2' 'fribidi' 'fuse2' 'gcc-libs' 'gmp'
+         'harfbuzz' 'libdrm' 'libglvnd' 'libgpg-error' 'libx11' 'libxcb' 'mesa' 'zlib')
 provides=('hermes-webui-desktop')
 conflicts=('hermes-webui-desktop')
 options=('!strip' '!debug')
 _appimage="hermes-webui-desktop-${pkgver}.AppImage"
-source=("${_appimage}::https://github.com/hermes-webui/hermes-desktop-rust/releases/download/v${pkgver}/Hermes.WebUI.Desktop_${pkgver}_lin_x86_64.AppImage")
-sha256sums=('b1b0c3b3cd56f8861ce701bb6f5f792ee271ed32648ff9b54545cc862c110c41')
+_gh="https://github.com/hermes-webui/hermes-desktop-rust"
+_dl="Hermes.WebUI.Desktop_${pkgver}_lin_x86_64.AppImage"
+source=("${_appimage}::$_gh/releases/download/v$pkgver/$_dl"
+        "$pkgname-LICENSE-$pkgver::$_gh/raw/v$pkgver/LICENSE")
+sha256sums=('b1b0c3b3cd56f8861ce701bb6f5f792ee271ed32648ff9b54545cc862c110c41'
+            'b01da3186f839cface22b6ad96d63c93a20d04d7f38188cf0fd027ca806f2477')
 noextract=("${_appimage}")
 
 prepare() {
@@ -31,6 +36,8 @@ package() {
 	find "$pkgdir/usr/share/icons" -type d -empty -delete
 	find "$pkgdir/usr/share/icons" -type d -exec chmod 755 {} \;
 	find "$pkgdir/usr/share/icons" -type f -exec chmod 644 {} \;
+
+	install -Dm644 "$srcdir/$pkgname-LICENSE-$pkgver" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 
 	install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/hermes-webui-desktop.desktop" <<DESKTOP
 [Desktop Entry]

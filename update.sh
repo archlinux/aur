@@ -34,17 +34,13 @@ echo "Updating $current_ver -> $latest_tag"
 workdir=$(mktemp -d)
 trap 'rm -rf "$workdir"' EXIT
 
-asset_url="https://github.com/$repo/releases/download/v${latest_tag}/Hermes.WebUI.Desktop_${latest_tag}_lin_x86_64.AppImage"
-
-curl -fsSL -o "$workdir/asset" "$asset_url"
-
-sha256=$(sha256sum "$workdir/asset" | cut -d' ' -f1)
-
 sed -i \
 	-e "s/^pkgver=.*/pkgver=${latest_tag}/" \
 	-e "s/^pkgrel=.*/pkgrel=1/" \
-	-e "s/^sha256sums=.*/sha256sums=('${sha256}')/" \
 	"$pkgbuild"
+
+# Downloads every source (the release asset and LICENSE) and rewrites the checksums.
+SRCDEST="$workdir" updpkgsums
 
 makepkg --printsrcinfo > .SRCINFO
 
