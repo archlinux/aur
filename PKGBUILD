@@ -8,7 +8,7 @@ pkgname=balena-cli-bin
 _pkgname="${pkgname%-bin}"
 provides=(${_pkgname})
 pkgdesc='balena.io command line interface'
-pkgver=25.2.44
+pkgver=25.2.46
 pkgrel=1
 arch=('x86_64')
 url='https://balena.io/'
@@ -26,7 +26,7 @@ optdepends_x86_64=('lib32-glibc: emulated builds')
 source=(https://github.com/balena-io/${_pkgname}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-linux-x64-standalone.tar.gz)
 options=(!strip)
 replaces=('resin-cli')
-sha256sums=('67ed0efd3fa499ef78f00f1411d7d71482053b14783e9aa5e49760b6986aec7d')
+sha256sums=('3cf846b631b4e931fbf7395f9db3fdde12178dea8d70d7b4218459649893fe1a')
 
 package() {
    install -dm755 "${pkgdir}/opt/"
