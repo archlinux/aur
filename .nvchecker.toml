@@ -1,0 +1,5 @@
+[dkms-boot-health]
+source = "github"
+github = "claui/dkms-boot-health"
+prefix = "v"
+use_latest_release = true

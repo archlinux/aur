@@ -1,0 +1,16 @@
+pkgbase = dkms-boot-health
+	pkgdesc = Runs after the DKMS pacman hook to check for build failures that might render the system unbootable
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/claui/dkms-boot-health
+	arch = any
+	license = Apache-2.0
+	makedepends = python-myst-parser
+	makedepends = python-sphinx
+	depends = bash
+	depends = mkinitcpio
+	options = !strip
+	source = dkms-boot-health-0.1.0.tar.gz::https://github.com/claui/dkms-boot-health/archive/v0.1.0.tar.gz
+	sha512sums = 8ba585dc340d9653e73bda9c91dace1014cd7e4e4b63e34628c52310597f9a10f9123979f5e9738100f8da0d6593ed0dcf3f58aa5252aeeede07efc8de9f300d
+
+pkgname = dkms-boot-health
