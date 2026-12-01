@@ -1,21 +1,21 @@
 # Maintainer: icyleaf <icyleaf.cn at gmail dot com>
 
 pkgname=omawarden-bin
-pkgver=0.12.2
+pkgver=0.20.0
 pkgrel=1
 pkgdesc="High-performance Bitwarden CLI and resident daemon (Designed for Omarchy)"
 arch=('x86_64' 'aarch64')
-url="https://github.com/icyleaf/omarchy-bitwarden"
+url="https://github.com/omawarden/omawarden"
 license=('MIT')
 depends=('libsecret' 'wl-clipboard')
 optdepends=('libfido2: WebAuthn / Passkey / FIDO2 security key support')
 provides=('omawarden')
 conflicts=('omawarden')
 install='omawarden-policy.install'
-source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/icyleaf/omarchy-bitwarden/releases/download/omawarden-0.12.2/omawarden-0.12.2-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('10778b08f647eb6ba32524503290d794acfd4109364b64b661aafda5221ec9d5')
-source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/icyleaf/omarchy-bitwarden/releases/download/omawarden-0.12.2/omawarden-0.12.2-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_aarch64=('1b3e6c4e9bc4dfe2d9db8c337eb5b90b97465651d8124f33200e36e6da1318d7')
+source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/omawarden/omawarden/releases/download/omawarden-0.20.0/omawarden-0.20.0-x86_64-unknown-linux-gnu.tar.gz")
+sha256sums_x86_64=('b8133de986a14d9d9fe6ebca278306abe320aea21519c7f56d83528a87c057bd')
+source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/omawarden/omawarden/releases/download/omawarden-0.20.0/omawarden-0.20.0-aarch64-unknown-linux-gnu.tar.gz")
+sha256sums_aarch64=('dbe0f816ecdb1e2ee2d88b3eddef4910f09de671585b7ca17858c43a1dedb2d6')
 source=("omawarden-policy.install")
 sha256sums=('SKIP')
 
