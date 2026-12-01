@@ -4,8 +4,8 @@
 # release workflow (scripts/linux-packages.ts pkgbuild); change the template there, not this copy.
 
 pkgname=atomic-agent-bin
-pkgver=0.10.0
-_version=0.10.0
+pkgver=0.11.0
+_version=0.11.0
 pkgrel=1
 pkgdesc='Local-first AI agent for the terminal: browses, edits files, runs approved commands, remembers (https://atomicagent.io)'
 arch=('x86_64' 'aarch64')
@@ -25,11 +25,11 @@ options=('!strip' '!debug')
 
 # The release archive of each architecture: the SEA binary and the directories the runtime resolves
 # next to it. The asset names carry no version, so the local name does (makepkg caches by it).
-_base='https://github.com/AtomicBot-ai/atomic-agent/releases/download/v0.10.0'
+_base='https://github.com/AtomicBot-ai/atomic-agent/releases/download/v0.11.0'
 source_x86_64=("atomic-agent-${_version}-linux-x64.tar.gz::${_base}/atomic-agent-linux-x64.tar.gz")
 source_aarch64=("atomic-agent-${_version}-linux-arm64.tar.gz::${_base}/atomic-agent-linux-arm64.tar.gz")
-sha256sums_x86_64=('22e0095fcf8b839f33f520f773edb95396ac0652dc0b302c00b77ceb93c2a68a')
-sha256sums_aarch64=('9dc15bc285c8842a899b8cde1253c97af6af95f6e995628e1dd7a51e32844f16')
+sha256sums_x86_64=('69c9d74b4613441a90a0c708df25fb1ef403705eb80f6812d6e09e9c07896352')
+sha256sums_aarch64=('a967ac3083f7c41b33be814ba3bcf3d3a62874e72a76caa722c5d9cb4403eb1e')
 
 package() {
   local slug
