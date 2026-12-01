@@ -1,6 +1,6 @@
 # Maintainer: HurricanePootis <hurricanepootis@protonmail.com>
 pkgname=sleepy-launcher
-pkgver=1.9.3
+pkgver=1.9.4
 pkgrel=1
 pkgdesc="Sleepy game launcher for Linux with telemetry disabling"
 arch=(x86_64)
@@ -15,7 +15,7 @@ optdepends=(
 	'gamescope: Micro-compositor'
 	'gamemode: CPU Scaling Control')
 source=("${pkgname}-${pkgver}.tar.gz::$url/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('b2102b61e9aa817e122fce1467e194f4545f71003c30f584f142d8b5ddc74b74')
+sha256sums=('f52dd6192e482ac7461b8f3f9055df0d7ed63f85eaab65be5e173731482c87e9')
 
 prepare() {
 	cd "$pkgname-$pkgver"
