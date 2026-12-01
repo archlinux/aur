@@ -1,6 +1,6 @@
 # Maintainer: HurricanePootis <hurricanepootis@protonmail.com>
 pkgname=libretro-azahar-bin
-pkgver=2127.0
+pkgver=2127.1
 pkgrel=1
 pkgdesc="An open-source 3DS emulator project based on Citra."
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('libgcc' 'libstdc++' 'glibc' 'libretro-core-info')
 provides=("${pkgname::-4}")
 conflicts=("${pkgname::-4}")
 source=("$url/releases/download/${pkgver}/azahar-libretro-linux-${arch}-${pkgver}.zip")
-sha256sums=('e92a12eb81eca1355e80d2758e0865324cf925859e3dd355207d058b369bb771')
+sha256sums=('8941efb306cf444c669d7a14e1d912403b34d4606b3985862ea27cd52c8bb4cf')
 
 package() {
 	cd "$srcdir"
