@@ -1,8 +1,8 @@
 pkgbase = kopuz
 	pkgdesc = A modern music player, with the kopuzd daemon it runs on
-	pkgver = 1.0.1
+	pkgver = 1.1.0
 	pkgrel = 1
-	url = https://github.com/Kopuz-org/kopuz
+	url = https://kopuz.moe
 	arch = x86_64
 	license = EUPL-1.2
 	makedepends = rustup
@@ -21,8 +21,9 @@ pkgbase = kopuz
 	depends = fontconfig
 	depends = freetype2
 	optdepends = ffmpeg: converting YouTube downloads to MP3, FLAC or WAV
+	provides = kopuzd
 	options = !lto
-	source = kopuz-1.0.1.tar.gz::https://github.com/Kopuz-org/kopuz/archive/refs/tags/v1.0.1.tar.gz
-	sha256sums = d6e991c21bbe5355bb71010a54ea0a36774907efe1ea48a69d94994df41e03d6
+	source = kopuz-1.1.0.tar.gz::https://github.com/Kopuz-org/kopuz/releases/download/v1.1.0/kopuz-1.1.0-src.tar.gz
+	sha256sums = 3189a8770ca25184e15cd2eac3e854d0d153ea979b3bc60880f3aa073446e780
 
 pkgname = kopuz
