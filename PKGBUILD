@@ -1,7 +1,7 @@
 # Maintainer: Sebastian Korotkiewicz <skorotkiewicz@gmail.com>
 pkgname=vectorcraft-bin
 _pkgname=${pkgname%-bin}
-pkgver=0.25.0
+pkgver=0.25.1
 pkgrel=1
 pkgdesc='Vector illustration and graphics editor (prebuilt binaries)'
 arch=('x86_64' 'aarch64')
@@ -35,8 +35,8 @@ sha256sums=('57640be7ae1e8b4ac713d8e5520e444e2a6d0411b41b968c35d35f7f6ea6cc18'
             '56af9b9c6715597e458284a474dc118a50a4150e9d547c70f7b4a33c3e6a9328'
             'c21d7293d87b6d7ab1d0229a2f55b77f33a7613a6a4e66f6693d68d7d8d09464'
             'b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57')
-sha256sums_x86_64=('0d7c5b6676363e6bde4f55d90e8ad22e229790e17b6ef0867c4ac31b207c40e0')
-sha256sums_aarch64=('fff37d3648f4d28a278adea7a536d85a8d9fa83e3b372d651279c5f43a54ac69')
+sha256sums_x86_64=('cb648713829a93ba2052110603d9e96f1f61041c39e21c555e3c18b60efe2df4')
+sha256sums_aarch64=('18f5d6533fa141bc18eba69b7005a9ca6e3535e14f14469bd4271317d1814000')
 
 package() {
   cd "$srcdir/$_pkgname-$pkgver-linux-$CARCH"
