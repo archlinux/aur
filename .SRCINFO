@@ -1,0 +1,13 @@
+pkgbase = firefox-extension-webbt
+	pkgdesc = Web Bluetooth API polyfill for Firefox (extension webbt@ff, system-wide install)
+	pkgver = 0.6.0
+	pkgrel = 1
+	url = https://github.com/stevennyman/webbt
+	arch = any
+	license = MIT
+	depends = firefox
+	depends = webbt-server-bin
+	source = webbt-0.6.0.xpi::https://github.com/stevennyman/webbt/releases/download/0.6.0/webbt-0.6.0.xpi
+	sha256sums = dbcef04489ca67b0d54d9601b8b639cb84f7a54a98b27e21668b65082a3ea166
+
+pkgname = firefox-extension-webbt
