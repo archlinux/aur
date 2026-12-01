@@ -1,6 +1,6 @@
 # Maintainer: remanifest
 pkgname=qamp
-pkgver=0.2.4
+pkgver=0.2.5
 pkgrel=1
 pkgdesc='A modernized Winamp style audio player with vector and classic skins'
 arch=(x86_64)
@@ -11,7 +11,7 @@ makedepends=(cmake ninja)
 optdepends=('xdg-utils: make qamp the default player for audio files from its menu')
 options=(!debug)
 source=("$pkgname-$pkgver-$pkgrel.tar.gz::$url/-/archive/v$pkgver/$pkgname-v$pkgver.tar.gz")
-sha256sums=('1257796bc9ad079d9b6a98c7e27423d0ed8af51db23d26204804b39fda98e17e')
+sha256sums=('f7bcf16f0d12389f8b91e0b56d4770d915ac3fade8354839041b2901c968bb92')
 
 build() {
     cmake -S "$pkgname-v$pkgver" -B build -G Ninja \
