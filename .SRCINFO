@@ -1,6 +1,6 @@
 pkgbase = r-genomicfiles
 	pkgdesc = Distributed computing by file or by range
-	pkgver = 1.48.0
+	pkgver = 1.50.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/GenomicFiles
 	arch = any
@@ -29,7 +29,7 @@ pkgbase = r-genomicfiles
 	optdepends = r-rnaseqdata.hnrnpc.bam.chr14
 	optdepends = r-runit
 	optdepends = r-snpstats
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/GenomicFiles_1.48.0.tar.gz
-	sha256sums = 30b4ce1c9ba49a948453386bf5269c38111c9ef258119ab67b50e8e515c9eb26
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/GenomicFiles_1.50.0.tar.gz
+	sha256sums = c943097093ac014c25a55df55359fda29d979d64404c726a689eb8acf49216a3
 
 pkgname = r-genomicfiles
