@@ -1,7 +1,7 @@
 # Maintainer: duanluan <duanluan@outlook.com>
 
 pkgname=mirasim
-pkgver=0.0.851
+pkgver=0.0.857
 pkgrel=1
 pkgdesc='Terminal, agent, model and tool orchestrator for shared team spaces'
 arch=('x86_64' 'aarch64')
@@ -54,10 +54,10 @@ noextract=(
   "Mirasim-${pkgver}-linux-arm64.deb"
 )
 sha256sums_x86_64=(
-  'c83f8a1835d02299c9b6a9c6cb0445cc2c65395f77d2cf75c5258dd2bc47a56c'
+  '08192cdce14f64c2693a780fd78d4cc9c6cd7f0c1cdde9a046aaf09e2bcff3c7'
 )
 sha256sums_aarch64=(
-  '57cd6c048a6076feda3207cfa6866f0d1b4490c80f5009c561fa6eef24b98f31'
+  '0f021fa17ffb7d213ae804e8ebd518d7244e8c1f7ecf5af63e47b80b153b943d'
 )
 
 package() {

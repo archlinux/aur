@@ -1,6 +1,6 @@
 pkgbase = mirasim
 	pkgdesc = Terminal, agent, model and tool orchestrator for shared team spaces
-	pkgver = 0.0.851
+	pkgver = 0.0.857
 	pkgrel = 1
 	url = https://mirasim.ai/
 	arch = x86_64
@@ -37,12 +37,12 @@ pkgbase = mirasim
 	depends = xdg-utils
 	optdepends = libappindicator-gtk3: system tray icon support
 	conflicts = mirasim-bin
-	noextract = Mirasim-0.0.851-linux-amd64.deb
-	noextract = Mirasim-0.0.851-linux-arm64.deb
+	noextract = Mirasim-0.0.857-linux-amd64.deb
+	noextract = Mirasim-0.0.857-linux-arm64.deb
 	options = !strip
-	source_x86_64 = Mirasim-0.0.851-linux-amd64.deb::https://cdn-assets.mirasim.ai/mirasim/releases/v0.0.851/Mirasim-0.0.851-linux-amd64.deb
-	sha256sums_x86_64 = c83f8a1835d02299c9b6a9c6cb0445cc2c65395f77d2cf75c5258dd2bc47a56c
-	source_aarch64 = Mirasim-0.0.851-linux-arm64.deb::https://cdn-assets.mirasim.ai/mirasim/releases/v0.0.851/Mirasim-0.0.851-linux-arm64.deb
-	sha256sums_aarch64 = 57cd6c048a6076feda3207cfa6866f0d1b4490c80f5009c561fa6eef24b98f31
+	source_x86_64 = Mirasim-0.0.857-linux-amd64.deb::https://cdn-assets.mirasim.ai/mirasim/releases/v0.0.857/Mirasim-0.0.857-linux-amd64.deb
+	sha256sums_x86_64 = 08192cdce14f64c2693a780fd78d4cc9c6cd7f0c1cdde9a046aaf09e2bcff3c7
+	source_aarch64 = Mirasim-0.0.857-linux-arm64.deb::https://cdn-assets.mirasim.ai/mirasim/releases/v0.0.857/Mirasim-0.0.857-linux-arm64.deb
+	sha256sums_aarch64 = 0f021fa17ffb7d213ae804e8ebd518d7244e8c1f7ecf5af63e47b80b153b943d
 
 pkgname = mirasim
