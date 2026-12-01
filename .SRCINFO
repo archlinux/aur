@@ -1,6 +1,6 @@
 pkgbase = r-segmentseq
 	pkgdesc = Methods for identifying small RNA loci from high-throughput sequencing data
-	pkgver = 2.46.0
+	pkgver = 2.48.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/segmentSeq
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = r-segmentseq
 	depends = r-shortread
 	optdepends = r-biocgenerics
 	optdepends = r-biocstyle
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/segmentSeq_2.46.0.tar.gz
-	sha256sums = 6757a8a1ceb2446aa07dc6297efee3498ab7cb6ab2fbffab3faef8cfa1400815
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/segmentSeq_2.48.0.tar.gz
+	sha256sums = e6dd3f2a73db52e6065fca04c89cc3802ba0483c9b405405760f34d107ad2323
 
 pkgname = r-segmentseq
