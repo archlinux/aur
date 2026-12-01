@@ -1,0 +1,20 @@
+# Sunshine Store: leave nothing behind but settings (and the programs the person installed through the store).
+# for every person's account, run a clean-up AS that account: what it deletes is limited to what the person could delete themselves,
+# so a link planted in a home folder can never make root remove something else
+_each_user() {
+  getent passwd | while IFS=: read -r name _ uid _ _ home shell; do
+    [ "$uid" -ge 1000 ] && [ "$uid" -lt 60000 ] && [ -d "$home" ] || continue
+    runuser -u "$name" -- env HOME="$home" /bin/sh -c "$1" >/dev/null 2>&1 || true
+  done
+}
+_drop_group() { getent group "$1" >/dev/null 2>&1 && groupdel "$1" >/dev/null 2>&1 || true; }
+post_remove() {
+  # Python writes caches next to the program when it runs; pacman does not know them
+  rm -rf /usr/lib/sunshine-store/__pycache__
+  rmdir /usr/lib/sunshine-store 2>/dev/null || true
+  _each_user 'rm -rf -- "$HOME/.cache/sunshine-store" "$HOME/.local/share/sunshine-store/icons"
+              rmdir -- "$HOME/.local/share/sunshine-store" 2>/dev/null'
+  _drop_group sunshine-store
+  echo "sunshine-store: removed. Kept: your settings in ~/.config, and anything you installed through the store"
+  echo "(AppImages in ~/Applications, Windows programs in ~/.local/share/sunshine-store/prefixes)."
+}

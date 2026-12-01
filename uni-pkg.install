@@ -1,0 +1,21 @@
+# UNI (the engine): leave nothing behind but settings.
+# for every person's account, run a clean-up AS that account: what it deletes is limited to what the person could delete themselves,
+# so a link planted in a home folder can never make root remove something else
+_each_user() {
+  getent passwd | while IFS=: read -r name _ uid _ _ home shell; do
+    [ "$uid" -ge 1000 ] && [ "$uid" -lt 60000 ] && [ -d "$home" ] || continue
+    runuser -u "$name" -- env HOME="$home" /bin/sh -c "$1" >/dev/null 2>&1 || true
+  done
+}
+_drop_group() { getent group "$1" >/dev/null 2>&1 && groupdel "$1" >/dev/null 2>&1 || true; }
+post_remove() {
+  # only Python caches and the folders that then are empty: another package may now own files of the same module (uni-pkg-git)
+  for d in /usr/lib/python3*/site-packages/uni /usr/lib/uni; do
+    [ -d "$d" ] || continue
+    find "$d" -depth -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null
+    find "$d" -depth -type d -empty -delete 2>/dev/null
+  done
+  _each_user 'rm -rf -- "$HOME/.cache/uni" "$HOME/.local/state/uni"
+              rm -f -- "$HOME/.config/systemd/user/timers.target.wants/uni-catalog.timer" "$HOME/.config/systemd/user/default.target.wants/uni-catalog.service"'
+  _drop_group uni
+}

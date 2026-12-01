@@ -2,19 +2,29 @@
 # Split package: UNI (the engine) is built first, Sunshine Store (its graphical front end) on top.
 pkgbase=sunshine-store
 pkgname=('uni-pkg' 'sunshine-store')
-pkgver=0.9.0
+pkgver=0.9.2
 pkgrel=1
 # The UNI release this version of the store is built on. A split package has one version, so
 # uni-pkg carries the store's version number and contains this UNI release.
-_univer=0.5.0
+_univer=0.5.1
+# The oldest engine the store accepts. tools/release-aur.py copies it from src/enginever.py (.SRCINFO has
+# to hold a plain value, because AUR helpers read it without building); prepare() refuses a stale copy.
+_unimin=0.5.0
 arch=('any')
 url="https://github.com/tak0dan/sunshine-store"
 license=('GPL-3.0-or-later')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 source=("sunshine-store-$pkgver.tar.gz::https://codeload.github.com/tak0dan/sunshine-store/tar.gz/refs/tags/v$pkgver"
         "uni-$_univer.tar.gz::https://codeload.github.com/tak0dan/UNI-pkg-manager/tar.gz/refs/tags/v$_univer")
-sha256sums=('c3a9f86e2aa0425f04171dead95ed3c752f2f4e3c3cf50957472711bd82e8107'
-            '00f2eb9f615cb44ccfad246c502777bbdb46894238ae6d730405adf4facb4305')
+sha256sums=('b8c2f51ded518a2c918b0c72121929fce5459e4b252e66ab0d17175f8ce3fbcc'
+            '14cc17efce037245941d75beb1b2ffe378dd209385f9cd2379c546fa9cb01269')
+
+prepare() {
+  local need
+  need=$(sed -n 's/^MINIMUM = "\([0-9][0-9.]*\)".*/\1/p' "sunshine-store-$pkgver/src/enginever.py")
+  [ "$need" = "$_unimin" ] || { echo "_unimin=$_unimin, but this store source needs UNI $need" >&2; return 1; }
+  [ "$(vercmp "$_univer" "$need")" -ge 0 ] || { echo "the bundled UNI $_univer is older than $need" >&2; return 1; }
+}
 
 build() {
   cd "UNI-pkg-manager-$_univer"
@@ -22,6 +32,7 @@ build() {
 }
 
 package_uni-pkg() {
+  install=uni-pkg.install
   pkgdesc="UNI: one engine for native package managers and extra sources, with a catalogue, add-ons, widgets and a terminal store"
   url="https://github.com/tak0dan/UNI-pkg-manager"
   depends=('python' 'python-rapidfuzz' 'python-textual' 'python-rich' 'polkit' 'libarchive' 'pacman')
@@ -45,15 +56,18 @@ package_uni-pkg() {
   install -Dm644 packaging/uni-catalog.timer "$pkgdir/usr/lib/systemd/user/uni-catalog.timer"
   ln -sf uni "$pkgdir/usr/bin/sunstore"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/uni-pkg/LICENSE"
+  chmod -R u=rwX,go=rX "$pkgdir"   # a default ACL on the build folder would leave files only root can read
 }
 
 package_sunshine-store() {
+  install=sunshine-store.install
   pkgdesc="Graphical app store on top of UNI: pacman, AUR, Flatpak, AppImage and Snap, with layouts, themes, add-ons and widgets"
-  depends=("uni-pkg=$pkgver-$pkgrel" 'python-pyqt6')
+  depends=("uni-pkg>=$_unimin" 'python-pyqt6')
   optdepends=('libjxl: icons of repository apps'
               'qt6-imageformats: extra image formats'
               'inter-font: interface font'
               'ttf-cormorant: heading font')
   cd "sunshine-store-$pkgver"
   make DESTDIR="$pkgdir" PREFIX=/usr install
+  chmod -R u=rwX,go=rX "$pkgdir"
 }
