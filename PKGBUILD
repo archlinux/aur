@@ -4,7 +4,7 @@
 
 pkgname=dusk-menu
 _pkgname=dusk
-pkgver=0.1.4
+pkgver=0.1.5
 pkgrel=1
 pkgdesc='A sleek, customizable logout and power menu for Hyprland, Sway and Niri'
 arch=(x86_64 aarch64)
@@ -25,7 +25,7 @@ optdepends=('libnotify: notifications when an action fails')
 conflicts=(dusk-menu-bin dusk-git)
 # The release's source archive carries every crate in vendor/, so the build needs no network.
 source=("$_pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-source.tar.gz")
-sha256sums=('dd007b39e6a0ee714636a8ba0b24cf608ec7c781351249db9de83906b8068b0c')
+sha256sums=('818b5678f7cc4098b8161a8f5167ad81d59ff50b583ca5bc8e43a00098dc1531')
 
 build() {
   cd "$_pkgname-$pkgver"
