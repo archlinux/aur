@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=mirrorproxy-bin
-pkgver=1.8.1
+pkgver=1.8.2
 pkgrel=1
 pkgdesc="Mirror and download accelerator for GitHub, Docker, npm, PyPI, Cargo and more"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/inbjo/M
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/mirrorproxy-client-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/mirrorproxy-client-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('d12faa744c2f445332aa3c981453269c10157d920bc433abfc9945f55b1454d8')
-sha256sums_x86_64=('e72d8355d779e5dcef222a3e98e2732a0c9f7b72c7f081b2fbf5c9a90aaf0edc')
-sha256sums_aarch64=('df18f547874377ea9893100a84c187bd6483558d5c581dbea68b4a3dcffdda2d')
+sha256sums_x86_64=('fed48d3f09a51ece5da72e2beecda558a802712d346d65a85bb84f2caae56bf6')
+sha256sums_aarch64=('ee14dd45371b03529d1e279c6dd325363a856d07916db68c304034f8073e5f74')
 
 package() {
   install -Dm755 "mirrorproxy" "${pkgdir}/usr/bin/mirrorproxy"
