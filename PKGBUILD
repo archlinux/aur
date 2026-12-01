@@ -1,7 +1,7 @@
 # Maintainer: Xavier Francisco <echo moc.liamg@ocsicnarf.n.reivax | rev>
 
 pkgname=jam-cli-bin
-pkgver=1.40.0
+pkgver=1.41.0
 pkgrel=1
 pkgdesc="CLI for reading and creating Jam bug reports (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -24,8 +24,8 @@ source=('LICENSE')
 source_x86_64=("$pkgname-$pkgver-x86_64::https://native.jam.dev/download/linux/x64?version=$pkgver")
 source_aarch64=("$pkgname-$pkgver-aarch64::https://native.jam.dev/download/linux/arm64?version=$pkgver")
 sha256sums=('e43a27568e11ed5a4f72ab661e3380e8a3366e023a7296874a71211ccc4a5af8')
-sha256sums_x86_64=('1420e2d66a6c67d0a006fbe5338c0cf3789569e9eecedbe5a7a24fb9617464c8')
-sha256sums_aarch64=('7498623d6b924bca86c525af1b33d182af5cd72fdf91af3aea94a79fd27e8b09')
+sha256sums_x86_64=('3f000871e75649890434d468181765cee59d674e78253e1a84ce839205716146')
+sha256sums_aarch64=('dd97c6ba11a9842f817e30ce508b39d32b2bdca45bf65c1ea5896bbaf8cefe85')
 
 package() {
   install -Dm755 "$pkgname-$pkgver-$CARCH" "$pkgdir/usr/bin/jam"
