@@ -1,6 +1,6 @@
 pkgbase = switchworks
 	pkgdesc = Control plane for coding agents across your machines (swk, tray icon, systemd units)
-	pkgver = 0.1.7
+	pkgver = 0.1.8
 	pkgrel = 1
 	url = https://github.com/jm2/switchworks
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = switchworks
 	depends = glibc
 	depends = hicolor-icon-theme
 	optdepends = gnome-shell-extension-appindicator: tray icon on GNOME
-	source = switchworks-0.1.7.tar.gz::https://github.com/jm2/switchworks/archive/refs/tags/v0.1.7.tar.gz
-	sha256sums = ef1ae092087341ee838d88904c5db0b000aa2d2668d380ddd7d6c30011ab1962
+	source = switchworks-0.1.8.tar.gz::https://github.com/jm2/switchworks/archive/refs/tags/v0.1.8.tar.gz
+	sha256sums = 7384b9c4916d8edcb2d54d0fad68830c37cad564ff26e4c3609a1a54b6ab51dc
 
 pkgname = switchworks

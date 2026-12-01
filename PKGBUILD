@@ -1,6 +1,6 @@
 # Maintainer: John-Michael Mulesa <jmulesa@gmail.com>
 pkgname=switchworks
-pkgver=0.1.7
+pkgver=0.1.8
 pkgrel=1
 pkgdesc="Control plane for coding agents across your machines (swk, tray icon, systemd units)"
 arch=('x86_64' 'aarch64')
@@ -10,10 +10,10 @@ depends=('glibc' 'hicolor-icon-theme')
 makedepends=('go')
 optdepends=('gnome-shell-extension-appindicator: tray icon on GNOME')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('ef1ae092087341ee838d88904c5db0b000aa2d2668d380ddd7d6c30011ab1962')
+sha256sums=('7384b9c4916d8edcb2d54d0fad68830c37cad564ff26e4c3609a1a54b6ab51dc')
 
 # Arch Go package guidelines: the repository's go, never a downloaded
-# toolchain (go.mod pins go1.27.3), modules fetched in prepare(), and a PIE
+# toolchain (go.mod pins go1.27.4), modules fetched in prepare(), and a PIE
 # build linked externally so makepkg's CFLAGS/LDFLAGS (RELRO, etc.) apply.
 _goenv() {
   export GOTOOLCHAIN=local
