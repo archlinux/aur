@@ -1,4 +1,7 @@
 # Expose the nvdriver RM and UVM nodes under NVIDIA userspace's standard paths.
-SUBSYSTEM=="misc", KERNEL=="nvidia-rs-rmapi-ctl", GROUP="video", MODE="0660", TAG+="uaccess", SYMLINK+="nvidiactl char/195:255"
-SUBSYSTEM=="misc", KERNEL=="nvidia-rs-rmapi-gpu[0-9]*", GROUP="video", MODE="0660", TAG+="uaccess", SYMLINK+="nvidia%n char/195:%n"
-SUBSYSTEM=="misc", KERNEL=="nvidia-rs-uvm", GROUP="video", MODE="0660", TAG+="uaccess", SYMLINK+="nvidia-uvm"
+# nvidia-modprobe/nvidia-persistenced may have mknod'ed a real /dev/nvidiactl before this
+# module loaded; udev cannot replace it with a symlink, so the RUN step removes the stale
+# character node and recreates the links.
+SUBSYSTEM=="misc", KERNEL=="nvidia-rs-rmapi-ctl", GROUP="video", MODE="0660", TAG+="uaccess", SYMLINK+="nvidiactl char/195:255", RUN+="/bin/sh -c 'if [ -c /dev/nvidiactl ]; then rm -f /dev/nvidiactl; ln -s nvidia-rs-rmapi-ctl /dev/nvidiactl; fi'"
+SUBSYSTEM=="misc", KERNEL=="nvidia-rs-rmapi-gpu[0-9]*", GROUP="video", MODE="0660", TAG+="uaccess", SYMLINK+="nvidia%n char/195:%n", RUN+="/bin/sh -c 'if [ -c /dev/nvidia%n ]; then rm -f /dev/nvidia%n; ln -s nvidia-rs-rmapi-gpu%n /dev/nvidia%n; fi'"
+SUBSYSTEM=="misc", KERNEL=="nvidia-rs-uvm", GROUP="video", MODE="0660", TAG+="uaccess", SYMLINK+="nvidia-uvm", RUN+="/bin/sh -c 'if [ -c /dev/nvidia-uvm ]; then rm -f /dev/nvidia-uvm; ln -s nvidia-rs-uvm /dev/nvidia-uvm; fi'"
