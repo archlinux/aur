@@ -1,0 +1,10 @@
+[agy-powertools-beta]
+source = "github"
+github = "WhiteBr1ck/agy-powertools"
+use_max_release = true
+include_prereleases = true
+include_regex = '^v[0-9]+\.[0-9]+\.[0-9]+-beta\.[0-9]+$'
+sort_version_key = "vercmp"
+prefix = "v"
+from_pattern = '^([0-9]+\.[0-9]+\.[0-9]+)-beta\.([0-9]+)$'
+to_pattern = '\1beta.\2'
