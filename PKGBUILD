@@ -1,7 +1,7 @@
 # Maintainer: w568w <w568w at outlook dot com>
 
 pkgname=qqtui-bin
-pkgver=0.1.5
+pkgver=0.1.6
 pkgrel=1
 pkgdesc='Terminal frontend using the native Linux QQ service'
 arch=('x86_64')
@@ -9,7 +9,7 @@ url='https://github.com/w568w/qqtui'
 license=('MPL-2.0')
 depends=('glibc' 'libgcc' 'sqlite>=3.51.2' 'systemd' 'dbus' 'xorg-server-xvfb'
          'xorg-xauth' 'xorg-xkbcomp' 'tigervnc' 'novnc'
-         'linuxqq=5:3.2.35_54395')
+         'linuxqq=5:3.2.36_55123')
 optdepends=('kitty: inline images and animations'
             'noto-fonts-cjk: Chinese text in the terminal and QQ login page'
             'firefox: browser for first login (other graphical browsers also work)'
@@ -20,7 +20,7 @@ provides=("qqtui=$pkgver")
 conflicts=('qqtui')
 options=('!strip')
 source=("$url/releases/download/v$pkgver/qqtui-$pkgver-linux-$CARCH.tar.gz")
-sha256sums=('1bdc59f91c3173eee53d700943b6e242dd67bf351c94250969114eac4d380547')
+sha256sums=('bb670e31ee94158df42ddc3b4803c950cfbc544ca787547434cedcb7b92a5c86')
 
 package() {
   cd "qqtui-$pkgver-linux-$CARCH"
