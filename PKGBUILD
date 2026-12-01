@@ -1,6 +1,6 @@
 # Maintainer: faywong
 pkgname=miloinput-bin
-pkgver=0.1.8
+pkgver=0.1.9
 pkgrel=1
 pkgdesc='Milo Chinese Pinyin input method for Fcitx5 (prebuilt)'
 arch=('x86_64')
@@ -15,9 +15,9 @@ optdepends=('fcitx5-configtool: Configure input methods'
 provides=('miloinput' 'fcitx5-miloinput')
 conflicts=('miloinput' 'fcitx5-miloinput')
 options=('!strip' '!debug')
-_archive=MiloInput-Linux-x64-v${pkgver}-arch_20261121_446ed425.zip
+_archive=MiloInput-Linux-x64-v${pkgver}-arch_20261201_08003de0.zip
 source=("https://miloinput.fay.wang/downloads/${_archive}")
-sha256sums=('e58f918786992faa0df0efea45d945b09d7b4176ca35b8b539d81ef8ceba6cc5')
+sha256sums=('b2cb91f3e9995e00572be67105a7301c12a145c3ab9930a0eaad4fc04086aa00')
 
 package() {
     cp -a usr "$pkgdir/"
