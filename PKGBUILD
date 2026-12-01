@@ -2,7 +2,7 @@
 
 pkgname=bodyslide
 _pkgname=BodySlide
-pkgver=6.1.0
+pkgver=6.2.0
 pkgrel=1
 pkgdesc='BodySlide and Outfit Studio, a tool to convert, create, and customize outfits and bodies for Bethesda games.'
 arch=('x86_64')
@@ -33,10 +33,9 @@ sha256sums=('SKIP'
             '4f7089a49204d8587284ba40ed78dd50512dd4345a7a421310481ed63ce40ada')
 
 prepare() {
-	ln -srf BodySlide-and-Outfit-Studio-${pkgver} ${pkgname}
+	rm -rf ${pkgname}
+	mv BodySlide-and-Outfit-Studio-${pkgver} ${pkgname}
 	ln -sf ${srcdir}/nifly/* ${pkgname}/lib/nifly
-	sed -i 's|"\\"%s\\\\%s\\" %s",|"%s/%s %s",|' \
-${pkgname}/src/program/BodySlideApp.cpp
 }
 
 build() {
