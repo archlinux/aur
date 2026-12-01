@@ -1,6 +1,6 @@
 # Maintainer: James H <james@jamesmcmahon.co.uk>
 pkgname=linear-electron-bin
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc='Unofficial Linear desktop app (linear-electron-bin)'
 arch=('x86_64' 'aarch64')
@@ -10,10 +10,10 @@ provides=("linear-electron=$pkgver")
 conflicts=(linear-electron linear-electron-git linear-electron-appimage )
 options=('!strip' '!debug')
 depends=('gtk3' 'nss' 'alsa-lib' 'libxss' 'libxtst' 'libxrandr' 'libxkbcommon' 'libdrm' 'mesa' 'libnotify' 'xdg-utils')
-source_x86_64=(https://github.com/hughesjs/linear-electron/releases/download/v0.2.0/linear-electron-x64-v0.2.0.tar.gz)
-sha256sums_x86_64=(074fc831699672cdd34126006cda580d84fe022e94dddc447ce1b71c4543b671)
-source_aarch64=(https://github.com/hughesjs/linear-electron/releases/download/v0.2.0/linear-electron-arm64-v0.2.0.tar.gz)
-sha256sums_aarch64=(f20b00b22cf5e5d80df849433f32ef5cede151c36f0ccea4679f941f30f629bb)
+source_x86_64=(https://github.com/hughesjs/linear-electron/releases/download/v0.2.1/linear-electron-x64-v0.2.1.tar.gz)
+sha256sums_x86_64=(b6ff264eb1110ed91d1259817be3c7e630fd514966e09c377dd9ec602d05d64d)
+source_aarch64=(https://github.com/hughesjs/linear-electron/releases/download/v0.2.1/linear-electron-arm64-v0.2.1.tar.gz)
+sha256sums_aarch64=(ecd9099e380692f3640cdcc9927213ff06708cdc4c0a0a9fa6fe5250df2fa9b4)
 
 package() {
   local bundle_arch=x64
