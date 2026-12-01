@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=ChIPpeakAnno
-_pkgver=3.46.1
+_pkgver=3.48.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -79,8 +79,8 @@ optdepends=(
   r-upsetr
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('8e21a93ef0d862ef3ab0a485e97306c0')
-b2sums=('22e28930abb2725c5eaa4ac73e55a489e4f1606f6755d979824e4e545525c9385257397aff77b2bab44d058ce51b07c1ac4647c7f33c64d0f9e33b140c076d85')
+md5sums=('44731d34507302085d4141079f84c797')
+b2sums=('f725b5c9717061f7377a8c9c2387e84f55b5623fb657c0c20e4191a6b2059bd85d3970173efd11c69ced821c422fbc43ab1e973611d213f16ea5f142cb30c65d')
 
 build() {
   mkdir build
