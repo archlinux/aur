@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=ensembldb
-_pkgver=2.36.1
+_pkgver=2.38.0
 pkgname=r-${_pkgname,,}
-pkgver=2.36.1
+pkgver=2.38.0
 pkgrel=1
 pkgdesc='Utilities to create and use Ensembl-based annotation databases'
 arch=('any')
@@ -42,7 +42,7 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('d6fa02bb4b78fd4e3d4b899ff62c7f9af086ba561e7bd455a6d265332732fde7')
+sha256sums=('8543733d1e4da5b12ab63471059f0b621774bd3fb87dd55f118207e9975538f0')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"

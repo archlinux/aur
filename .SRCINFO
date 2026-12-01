@@ -1,6 +1,6 @@
 pkgbase = r-ensembldb
 	pkgdesc = Utilities to create and use Ensembl-based annotation databases
-	pkgver = 2.36.1
+	pkgver = 2.38.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/ensembldb
 	arch = any
@@ -33,7 +33,7 @@ pkgbase = r-ensembldb
 	optdepends = r-rmarkdown
 	optdepends = r-shiny
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/ensembldb_2.36.1.tar.gz
-	sha256sums = d6fa02bb4b78fd4e3d4b899ff62c7f9af086ba561e7bd455a6d265332732fde7
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/ensembldb_2.38.0.tar.gz
+	sha256sums = 8543733d1e4da5b12ab63471059f0b621774bd3fb87dd55f118207e9975538f0
 
 pkgname = r-ensembldb
