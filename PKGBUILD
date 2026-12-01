@@ -1,0 +1,47 @@
+# Maintainer: Kaarel <github.com/kaareloun>
+# Builds lineup from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
+pkgname=soroi-lineup
+_app=lineup
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="A clean display manager for Hyprland: arrange screens, set modes and see what is plugged in"
+arch=('x86_64' 'aarch64')
+url="https://github.com/soroistack/soroi-desktop"
+license=('MIT')
+depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'hyprland')
+makedepends=('cargo')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
+sha256sums=('241f2bac77211b51adcdddfab0b21b11ba552d9f71966c64ad0b5c7468ebced5')
+
+prepare() {
+  cd "soroi-desktop-$_app-v$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+  cd "soroi-desktop-$_app-v$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo build --frozen --release -p "$_app"
+}
+
+check() {
+  cd "soroi-desktop-$_app-v$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo test --frozen -p "$_app"
+}
+
+package() {
+  cd "soroi-desktop-$_app-v$pkgver"
+  install -Dm755 target/release/lineup "$pkgdir/usr/bin/lineup"
+  install -Dm644 apps/lineup/assets/lineup.desktop "$pkgdir/usr/share/applications/lineup.desktop"
+  for s in 32 48 64 128 256 512; do
+    install -Dm644 "apps/lineup/assets/icons/lineup-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/lineup.png"
+  done
+  install -Dm644 apps/lineup/assets/icon.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/lineup.svg"
+  # Some launchers look in pixmaps only.
+  install -Dm644 apps/lineup/assets/icons/lineup-256.png "$pkgdir/usr/share/pixmaps/lineup.png"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 apps/lineup/README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}
