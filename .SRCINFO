@@ -16,7 +16,7 @@ pkgbase = regent
 	options = !lto
 	source = regent-0.9.2.tar.xz::https://gitea.kosmos.org/raucao/regent/releases/download/v0.9.2/regent-0.9.2.tar.xz
 	source = regent-0.9.2.tar.xz.asc::https://gitea.kosmos.org/raucao/regent/releases/download/v0.9.2/regent-0.9.2.tar.xz.asc
-	validpgpkeys = A180EE9789FA15E71B1C2F6BC4FC4AAA54ED62FF
+	validpgpkeys = 5306FC8F1361E469C2E4CF5637036C356E56CC51
 	sha256sums = 07da7d3186da477fbebaefb932713644b7b27a468650b5a4ea1c7e91ede9ec8c
 	sha256sums = SKIP
 
