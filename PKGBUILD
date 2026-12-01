@@ -9,7 +9,7 @@
 # you want a fully verifiable source build.
 
 pkgname=veshell-bin
-pkgver=0.2.8
+pkgver=0.2.9
 pkgrel=1
 pkgdesc="An innovative Not-Desktop environment for Linux built with Flutter and Rust"
 arch=('x86_64')
@@ -37,11 +37,11 @@ backup=('etc/pam.d/veshell' 'etc/pam.d/veshell-fingerprint')
 provides=('veshell' 'wayland-compositor')
 conflicts=('veshell' 'veshell-git')
 
-source=("veshell-0.2.8-x86_64.tar.zst::https://github.com/free-explorers/veshell-packaging/releases/download/v0.2.8/veshell-0.2.8-x86_64.tar.zst")
-sha256sums=('b283f6b8fbe6ff54bf774628fe66019fdf5aa76ce7661b39cfb428de015903d6')
+source=("veshell-0.2.9-x86_64.tar.zst::https://github.com/free-explorers/veshell-packaging/releases/download/v0.2.9/veshell-0.2.9-x86_64.tar.zst")
+sha256sums=('587efd61b636ab0d63e5b6422a2d2457cef2e7ba4ffc1e38fb0ecfe1832913ef')
 
 package() {
-  bsdtar -xf "$srcdir/veshell-0.2.8-x86_64.tar.zst" -C "$pkgdir"
+  bsdtar -xf "$srcdir/veshell-0.2.9-x86_64.tar.zst" -C "$pkgdir"
   install -Dm644 "$pkgdir/usr/share/licenses/veshell/LICENSE" \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE" 2>/dev/null || true
 }
