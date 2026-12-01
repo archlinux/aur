@@ -1,6 +1,6 @@
 pkgbase = lazybw
 	pkgdesc = A keyboard-first terminal UI for the Bitwarden vault
-	pkgver = 1.2.2
+	pkgver = 1.3.0
 	pkgrel = 1
 	url = https://github.com/SyscallBrain/lazybw
 	arch = x86_64
@@ -10,8 +10,8 @@ pkgbase = lazybw
 	depends = glibc
 	depends = libgcc
 	options = !debug
-	source = lazybw-1.2.2.tar.gz::https://github.com/SyscallBrain/lazybw/archive/v1.2.2.tar.gz
-	sha256sums = 639f2492273c79c139a8f7b90861321385de7156431f84601fb6f726b83b95ef
+	source = lazybw-1.3.0.tar.gz::https://github.com/SyscallBrain/lazybw/archive/v1.3.0.tar.gz
+	sha256sums = 86f94e3d371dbb33023aefda6e39ccc9e318386a546eafc2d0b748cf89a1f910
 	depends_x86_64 = bitwarden-cli
 	optdepends_aarch64 = bitwarden-cli: the Bitwarden CLI that lazybw drives (or npm i -g @bitwarden/cli)
 
