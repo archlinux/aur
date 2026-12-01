@@ -1,6 +1,6 @@
 pkgbase = kalliope-bin
 	pkgdesc = Type, and be heard in video calls: a local voice through a virtual microphone
-	pkgver = 0.8
+	pkgver = 0.9
 	pkgrel = 1
 	url = https://github.com/SANSEVIERIA-OU/kalliope
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = kalliope-bin
 	conflicts = kalliope
 	options = !strip
 	options = !debug
-	source = https://github.com/SANSEVIERIA-OU/kalliope/releases/download/v0.8/kalliope-0.8-linux-x86_64.tar.gz
-	sha256sums = 85c1e61cb24534b7fc95fdb53be5fd983cd6fa62f7da28b54328d199a524f1d6
+	source = https://github.com/SANSEVIERIA-OU/kalliope/releases/download/v0.9/kalliope-0.9-linux-x86_64.tar.gz
+	sha256sums = fe192f1e6da0a89745cab1495960b4cf7227c0f5798626696cd978aa9ec29ea8
 
 pkgname = kalliope-bin

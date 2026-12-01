@@ -6,7 +6,7 @@
 # and publishes it on AUR as kalliope-bin (.github/workflows/aur.yml). See docs/releasing.md.
 
 pkgname=kalliope-bin
-pkgver=0.8
+pkgver=0.9
 # A test of the release workflow, 0.0-test.N, is written 0.0_test.N here: pkgver cannot contain "-".
 _version=${pkgver//_/-}
 pkgrel=1
@@ -31,7 +31,7 @@ provides=('kalliope')
 conflicts=('kalliope')
 options=('!strip' '!debug')
 source=("$url/releases/download/v$_version/kalliope-$_version-linux-x86_64.tar.gz")
-sha256sums=('85c1e61cb24534b7fc95fdb53be5fd983cd6fa62f7da28b54328d199a524f1d6')
+sha256sums=('fe192f1e6da0a89745cab1495960b4cf7227c0f5798626696cd978aa9ec29ea8')
 
 package() {
   cd "kalliope-$_version-linux-x86_64"
