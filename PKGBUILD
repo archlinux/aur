@@ -6,8 +6,8 @@
 _pkgname='thorium-browser'
 pkgname="${_pkgname}-beta-avx-bin"
 pkgbase="${pkgname}"
-pkgver=156.0.8078.28
-pkgrel=2
+pkgver=158.0.8127.41
+pkgrel=1
 pkgdesc='AVX beta build of the Chromium fork focused on performance'
 url='https://github.com/gz83/thorium'
 license=(
@@ -86,36 +86,43 @@ source=(
 	"${_pkgname}.sh"
 	'thorium-cpu-check.sh'
 	'thorium-shell.sh'
+	'thorium-launcher.patch'
 	"${_license_filename}::${url}/raw/M${pkgver}/LICENSE.md"
 )
 source_x86_64=("${_dl_url}/${_dl_filename_x86_64}")
 b2sums=(
-	'038ce007f34bc9c519bcc1918ca472cf6596a1dade80b9b150021762a51cf28bc331bb82299110023593f569b9cf285c9ed60d695cfd2abf82d0bf9073ceeee5'
+	'c77d63b2461a711b01f6df27340eafa2e1d2f6c8f693d82f9a69d814cf4b9b841998e2dcfaa7657dc778d578f79d0cf8a020c1f01b7943ebcc0f1f3233567dc3'
 	'14321c58a945ba61ba635acb2806279db878c60aa23c7f1ff3e2be82c8b98db241227e4607b7d1c8642c47411ae3f1cafefd8cc150343adc7ba01db2eaad2b18'
 	'867bc169f526a530a79d1eef5cc463d1c386d380bb574228a46492c9c85fc5dcdaa8768e08282dbe5ed660458613b67da8e3f822a3c9d93866e2252f3332b672'
+	'e33db6fd3416341c232deab4b985397d9b2295767d9c366ec6c6b7de378104eafc2f6569f2ceeb1a9beb95f2ce2b59010af899a6ac4e0e6d3656fcc9d3b6693f'
 	'fe17f16ad6a8911dc9c49de3e45fa450a2a3ef59ec2f5400daed74b4401cfe2426e5b52e8e2e519bbc9f2b110112e616578eaf57705605a75cc5e8fa9d820060'
 )
-sha256sums_x86_64=('bfb6f38ae10543b601e295f5fee35fc847bd10a871cf5416eb98b708c8b681d2')
+sha256sums_x86_64=('c38ae81bcd051db655c36a0a4321fe6bc0477e5e0424ff69c3c76d35e48e16d3')
 
 prepare() {
 	CARCH="${CARCH}" bash "${srcdir}/thorium-cpu-check.sh" build
+
+	rm -f -- "${srcdir}/${_data_archive}"
+	bsdtar -C "${srcdir}" -xf "${srcdir}/${_dl_filename_x86_64}" "${_data_archive}"
+	bsdtar -xOf "${srcdir}/${_data_archive}" './opt/chromium.org/thorium/thorium-browser' \
+		> "${srcdir}/thorium-browser-upstream"
+	patch --batch --forward --fuzz=0 --no-backup-if-mismatch \
+		"${srcdir}/thorium-browser-upstream" "${srcdir}/thorium-launcher.patch"
 }
 
 package() {
 	printf '  -> Extracting the archive...\n'
-	rm -f -- "${srcdir}/${_data_archive}"
-	bsdtar -C "${srcdir}" -xf "${srcdir}/${_dl_filename_x86_64}" "${_data_archive}"
 	bsdtar -C "${pkgdir}/" -xJf "${srcdir}/${_data_archive}"
-	rm -f -- "${srcdir}/${_data_archive}"
 
 	printf '  -> Moving files in place...\n'
 	mv -- "${pkgdir}/opt/chromium.org/thorium" "${pkgdir}/opt/${_pkgname}"
 	unlink -- "${pkgdir}/usr/bin/thorium-browser"
-	unlink -- "${pkgdir}/usr/bin/pak"
+	rm -f -- "${pkgdir}/usr/bin/pak" "${pkgdir}/opt/${_pkgname}/pak"
 
 	# Upstream labels its beta packages as stable in the version dialog.
 	# Correct the channel without changing the CPU variant annotation.
 	local upstream_launcher="${pkgdir}/opt/${_pkgname}/${_pkgname}"
+	install -m755 -- "${srcdir}/thorium-browser-upstream" "${upstream_launcher}"
 	sed -E \
 		-e 's@^([[:space:]]*export CHROME_VERSION_EXTRA=")stable@\1beta@' \
 		-i -- "${upstream_launcher}"
@@ -139,12 +146,6 @@ package() {
 	install -Dm644 -- "${widevine_dir}/LICENSE" \
 		"${pkgdir}/usr/share/licenses/${pkgname}/Widevine-LICENSE"
 
-	# Fix upstream paths after moving Thorium out of /opt/chromium.org.
-	if [[ -f ${pkgdir}/opt/${_pkgname}/default-app-block ]]; then
-		sed -E \
-			-e "s@/opt/chromium.org/thorium/@/opt/${_pkgname}/@g" \
-			-i -- "${pkgdir}/opt/${_pkgname}/default-app-block"
-	fi
 
 	# Bring upstream AppStream metadata up to the current schema and path.
 	local metainfo_source="${pkgdir}/usr/share/appdata/thorium-browser.appdata.xml"
@@ -195,7 +196,7 @@ package() {
 
 	# thorium-browser.xml
 	sed -E \
-		-e "s@/opt/chromium.org/thorium/@/opt/${_pkgname}/@" \
+		-e "s@/opt/chromium[.]org/thorium/${_pkgname}@/usr/bin/${_pkgname}@g" \
 		-i -- "${pkgdir}/usr/share/gnome-control-center/default-apps/thorium-browser.xml"
 
 	# Icons
@@ -206,6 +207,8 @@ package() {
 
 	# Clean up upstream Debian packaging files.
 	rm -rf -- \
+		"${pkgdir}/opt/${_pkgname}/default-app-block" \
+		"${pkgdir}/opt/${_pkgname}/apparmor.d" \
 		"${pkgdir}/opt/chromium.org" \
 		"${pkgdir}/etc/cron.daily/" \
 		"${pkgdir}/usr/share/doc/" \

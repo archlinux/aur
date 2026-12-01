@@ -1,7 +1,7 @@
 pkgbase = thorium-browser-beta-avx-bin
 	pkgdesc = AVX beta build of the Chromium fork focused on performance
-	pkgver = 156.0.8078.28
-	pkgrel = 2
+	pkgver = 158.0.8127.41
+	pkgrel = 1
 	url = https://github.com/gz83/thorium
 	arch = x86_64
 	license = BSD-3-Clause
@@ -41,8 +41,8 @@ pkgbase = thorium-browser-beta-avx-bin
 	optdepends = qt5-base: Qt5 UI support
 	optdepends = qt6-base: Qt6 UI support
 	optdepends = upower: Battery Status API support
-	provides = thorium-browser=156.0.8078.28
-	provides = thorium-browser-beta=156.0.8078.28
+	provides = thorium-browser=158.0.8127.41
+	provides = thorium-browser-beta=158.0.8127.41
 	conflicts = thorium-browser
 	conflicts = thorium-browser-bin
 	conflicts = thorium-browser-sse3-bin
@@ -53,19 +53,21 @@ pkgbase = thorium-browser-beta-avx-bin
 	conflicts = thorium-browser-beta-sse4-bin
 	conflicts = thorium-browser-beta-avx2-bin
 	conflicts = thorium-browser-beta-avx512-bin
-	noextract = thorium-browser_156.0.8078.28_AVX.deb
+	noextract = thorium-browser_158.0.8127.41_AVX.deb
 	options = !emptydirs
 	options = !strip
 	options = !debug
 	source = thorium-browser.sh
 	source = thorium-cpu-check.sh
 	source = thorium-shell.sh
-	source = thorium-browser-156.0.8078.28-LICENSE.md::https://github.com/gz83/thorium/raw/M156.0.8078.28/LICENSE.md
-	b2sums = 038ce007f34bc9c519bcc1918ca472cf6596a1dade80b9b150021762a51cf28bc331bb82299110023593f569b9cf285c9ed60d695cfd2abf82d0bf9073ceeee5
+	source = thorium-launcher.patch
+	source = thorium-browser-158.0.8127.41-LICENSE.md::https://github.com/gz83/thorium/raw/M158.0.8127.41/LICENSE.md
+	b2sums = c77d63b2461a711b01f6df27340eafa2e1d2f6c8f693d82f9a69d814cf4b9b841998e2dcfaa7657dc778d578f79d0cf8a020c1f01b7943ebcc0f1f3233567dc3
 	b2sums = 14321c58a945ba61ba635acb2806279db878c60aa23c7f1ff3e2be82c8b98db241227e4607b7d1c8642c47411ae3f1cafefd8cc150343adc7ba01db2eaad2b18
 	b2sums = 867bc169f526a530a79d1eef5cc463d1c386d380bb574228a46492c9c85fc5dcdaa8768e08282dbe5ed660458613b67da8e3f822a3c9d93866e2252f3332b672
+	b2sums = e33db6fd3416341c232deab4b985397d9b2295767d9c366ec6c6b7de378104eafc2f6569f2ceeb1a9beb95f2ce2b59010af899a6ac4e0e6d3656fcc9d3b6693f
 	b2sums = fe17f16ad6a8911dc9c49de3e45fa450a2a3ef59ec2f5400daed74b4401cfe2426e5b52e8e2e519bbc9f2b110112e616578eaf57705605a75cc5e8fa9d820060
-	source_x86_64 = https://github.com/gz83/thorium/releases/download/M156.0.8078.28/thorium-browser_156.0.8078.28_AVX.deb
-	sha256sums_x86_64 = bfb6f38ae10543b601e295f5fee35fc847bd10a871cf5416eb98b708c8b681d2
+	source_x86_64 = https://github.com/gz83/thorium/releases/download/M158.0.8127.41/thorium-browser_158.0.8127.41_AVX.deb
+	sha256sums_x86_64 = c38ae81bcd051db655c36a0a4321fe6bc0477e5e0424ff69c3c76d35e48e16d3
 
 pkgname = thorium-browser-beta-avx-bin
