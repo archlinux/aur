@@ -7,7 +7,7 @@
 pkgname=miyu-agent
 pkgver=2026.11.0rc6
 pkgrel=1
-pkgdesc='Miyu, an AI assistant that runs on your own computer: the core with the terminal interface'
+pkgdesc='A lightweight, user-friendly and extensible TUI agent harness.'
 arch=('any')
 url='https://github.com/miyu-agent/miyu'
 license=('AGPL-3.0-or-later')
