@@ -1,6 +1,6 @@
 pkgbase = dogdns
 	pkgdesc = Command-line DNS client with colourful output, DoT, DoH and JSON
-	pkgver = 0.9.6
+	pkgver = 0.9.8
 	pkgrel = 1
 	url = https://github.com/l1a/dog
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = dogdns
 	provides = dog
 	conflicts = dog
 	options = !lto
-	source = dogdns-0.9.6.tar.gz::https://github.com/l1a/dog/archive/refs/tags/v0.9.6.tar.gz
-	sha256sums = 64d939339e6fe6ea2947b4c1e09c70a28193dbc8ac17aad8e69f6dd249c67953
+	source = dogdns-0.9.8.tar.gz::https://github.com/l1a/dog/archive/refs/tags/v0.9.8.tar.gz
+	sha256sums = 485d4160e8cfd0cd4c4791647dc96091cd48b42ef5c27c9cfbf5125a062c76ec
 
 pkgname = dogdns
