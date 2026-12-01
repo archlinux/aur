@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=lineagespot
-_pkgver=1.16.1
+_pkgver=1.18.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -27,8 +27,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('06f3e4b43b4b084d5dec738fd0bb22f1')
-b2sums=('deed6fd1fe0a76bfb25164c4f1c4aa2461cc580d5bd9b1b3340c92e5d0d2e3ca3e5a9e024f67a334f65ea1a1b3edadcf6edceb3f97fd668ca6d08d9a39f74e80')
+md5sums=('eeae602b466502b7922bf242b1db8922')
+b2sums=('fabb31c9675673f21f1daffc3e8c1fdce2b0fd03f84acd76abfb204249c01e27fc8f11c017cc95032136595d505906203aa0bd54e180d36aad9cf420c0ce3cd3')
 
 build() {
   mkdir build
