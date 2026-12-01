@@ -1,0 +1,19 @@
+pkgbase = pago-bin
+	pkgdesc = Command-line password manager
+	pkgver = 0.25.1
+	pkgrel = 1
+	url = https://github.com/dbohdan/pago
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = pago
+	conflicts = pago
+	options = !debug
+	source = pago-bin-0.25.1-LICENSE::https://raw.githubusercontent.com/dbohdan/pago/v0.25.1/LICENSE
+	sha256sums = 19f1be1ef513d5c33ef7b9eeecafcaf9e7dcd4a445e3025ce07b02c54ccb529d
+	source_x86_64 = pago-bin-0.25.1-x86_64.zip::https://github.com/dbohdan/pago/releases/download/v0.25.1/pago-v0.25.1-linux-amd64.zip
+	sha256sums_x86_64 = 764da4e50ee6ec6e61259475f636a44999a7a742a7f8c0511dca117b81b1ba6c
+	source_aarch64 = pago-bin-0.25.1-aarch64.zip::https://github.com/dbohdan/pago/releases/download/v0.25.1/pago-v0.25.1-linux-arm64.zip
+	sha256sums_aarch64 = 2dd593960fb24325febe9e692f7fe583cfb86f2578d98486f6aea42828ada8d7
+
+pkgname = pago-bin
