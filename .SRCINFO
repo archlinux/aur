@@ -1,6 +1,6 @@
 pkgbase = yesplaymusic
 	pkgdesc = Desktop music player with a plugin system
-	pkgver = 3.0.0
+	pkgver = 3.1.1
 	pkgrel = 1
 	url = https://github.com/qier222/YesPlayMusic
 	install = yesplaymusic.install
@@ -16,7 +16,7 @@ pkgbase = yesplaymusic
 	conflicts = yesplaymusic-git
 	options = !strip
 	options = !debug
-	source = YesPlayMusic-3.0.0-linux-x64.tar.gz::https://github.com/qier222/YesPlayMusic/releases/download/v3.0.0/YesPlayMusic-3.0.0-linux-x64.tar.gz
-	sha256sums = fab6f80713727b7009e475b8cb740117de58ae4350b8059e816cc09cb0381a03
+	source = YesPlayMusic-3.1.1-linux-x64.tar.gz::https://github.com/qier222/YesPlayMusic/releases/download/v3.1.1/YesPlayMusic-3.1.1-linux-x64.tar.gz
+	sha256sums = c22b46e276f0a776e8bd0f64da13500cbe3676cbc8ba965527b2ca66a554ddd5
 
 pkgname = yesplaymusic

@@ -1,7 +1,7 @@
 # Maintainer: Qingxu <me@linioi.com>
 
 pkgname=yesplaymusic
-pkgver=3.0.0
+pkgver=3.1.1
 pkgrel=1
 pkgdesc="Desktop music player with a plugin system"
 arch=('x86_64')
@@ -28,7 +28,7 @@ options=('!strip' '!debug')
 source=(
     "YesPlayMusic-${pkgver}-linux-x64.tar.gz::https://github.com/qier222/YesPlayMusic/releases/download/v${pkgver}/YesPlayMusic-${pkgver}-linux-x64.tar.gz"
 )
-sha256sums=('fab6f80713727b7009e475b8cb740117de58ae4350b8059e816cc09cb0381a03')
+sha256sums=('c22b46e276f0a776e8bd0f64da13500cbe3676cbc8ba965527b2ca66a554ddd5')
 
 package() {
     local _src="$srcdir/YesPlayMusic-${pkgver}-linux-x64"
