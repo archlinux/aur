@@ -1,7 +1,7 @@
 # shellcheck shell=bash disable=SC2034
 # Maintainer: LIghtJUNction <https://github.com/LIghtJUNction>
 pkgname=ztty
-pkgver=0.6.4
+pkgver=0.6.5
 pkgrel=1
 pkgdesc='Lightweight no_std Rust terminal emulator for X11, XWayland and native Wayland'
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('gcc-libs' 'glibc' 'libx11' 'libxft' 'libxrender' 'fontconfig' 'freetyp
 makedepends=('rustup' 'pkgconf' 'wayland-protocols')
 optdepends=('xdg-utils: open hyperlinks' 'ttf-dejavu: default monospace font')
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('35ba36c9dca1e1bf904e57528a713fd4c80630e80f2b4fee27d6cb8bbd0e5b72')
+sha256sums=('07bc32fafa9435f9131b241b9ce4e47406533ededb95a35805b844c754f51c46')
 
 prepare() {
     cd "$pkgname-$pkgver" || return
