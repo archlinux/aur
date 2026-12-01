@@ -1,6 +1,6 @@
 pkgbase = sqlalchemy-lsp
 	pkgdesc = Language server for SQLAlchemy and Alembic: diagnostics, completion, hover, navigation
-	pkgver = 0.2.4
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/alex-oleshkevich/sqlalchemy-lsp
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = sqlalchemy-lsp
 	license = MIT
 	provides = sqlalchemy-lsp
 	conflicts = sqlalchemy-lsp
-	source_x86_64 = sqlalchemy-lsp-linux-x86_64::https://github.com/alex-oleshkevich/sqlalchemy-lsp/releases/download/v0.2.4/sqlalchemy-lsp-linux-x86_64
-	sha256sums_x86_64 = cec51464cac19108819e8857903cdc5a41f476d3f7f23fa6f33a287991eda87b
-	source_aarch64 = sqlalchemy-lsp-linux-aarch64::https://github.com/alex-oleshkevich/sqlalchemy-lsp/releases/download/v0.2.4/sqlalchemy-lsp-linux-aarch64
-	sha256sums_aarch64 = e492dcaac61ca36d7eb4bfc711f03ec08dfd35bd6fcde1143d8abaea71808ae7
+	source_x86_64 = sqlalchemy-lsp-linux-x86_64::https://github.com/alex-oleshkevich/sqlalchemy-lsp/releases/download/v0.3.0/sqlalchemy-lsp-linux-x86_64
+	sha256sums_x86_64 = 13cc843092de3e68dbb33cf3d343a0cca2038d973966b5e03a87e30e56d44183
+	source_aarch64 = sqlalchemy-lsp-linux-aarch64::https://github.com/alex-oleshkevich/sqlalchemy-lsp/releases/download/v0.3.0/sqlalchemy-lsp-linux-aarch64
+	sha256sums_aarch64 = d15e61caedde0e2501d772c779941c04e9ff002e36ebb566e5937b8b5c4a7934
 
 pkgname = sqlalchemy-lsp
