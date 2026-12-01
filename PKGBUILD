@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=NetActivity
-_pkgver=1.14.0
+_pkgver=1.16.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -31,8 +31,8 @@ optdepends=(
   r-tidyverse
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('79dfa0f7962d71735e9bea2fe45e169c')
-b2sums=('3807f9e0e95b92712ce238d8c39f2d39c1cbed3236c9bcc3f62d429368062642ad9e37bed75a6b41b00d976272bc664fad362b0a91fd70b516a19e74a467245a')
+md5sums=('2a7403ea46ea99d26757da0ffaaa9420')
+b2sums=('0698255edbcd6e0f4f1822579e5f0e6b589f9aa17a8fe6726e9eb2bdca4fc1583d499b44db33d408ce2a367f85219414574b7d6360cc34335296619e847fb0f2')
 
 build() {
   mkdir build
