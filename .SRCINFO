@@ -1,6 +1,6 @@
 pkgbase = bo-music
 	pkgdesc = A modern Fluent-style music player
-	pkgver = 0.0.7
+	pkgver = 0.0.8
 	pkgrel = 1
 	url = https://github.com/lyj404/bo-music
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = bo-music
 	replaces = bo_music
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/lyj404/bo-music/releases/download/v0.0.7/bo-music_0.0.7_linux_x64.tar.gz
-	sha256sums_x86_64 = 29f70cd654526b701bed661b4a471b1d41b1ef6e25b97801471a61274bff35a3
+	source_x86_64 = https://github.com/lyj404/bo-music/releases/download/v0.0.8/bo-music_0.0.8_linux_x64.tar.gz
+	sha256sums_x86_64 = 18d9ea7fcb14fa3e2eaaabf50e5bed3ab889a7d49f2d4c40daeaa975e1eaa67c
 
 pkgname = bo-music
