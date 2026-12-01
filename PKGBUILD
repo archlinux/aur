@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=magpie
-_pkgver=1.12.0
+_pkgver=1.14.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -41,8 +41,8 @@ optdepends=(
   r-tbx20bamsubset
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('20902b05e3439eb9d71d5b03845b4a0b')
-b2sums=('0b957fb02a9112e8d5c90c22cea275399db56d36f3b9717b015707904ef2088be37bf69b10d85516d72513197e0a5e90fc6417c588d4a0629fb462e9395804ee')
+md5sums=('3952a4132e1e9dff4b44d481e15850de')
+b2sums=('40ae239f20fc74cc467515703c0993f8ed8b901ba908fe9b0f19be4af29af30c8283cd59263cd71c1e7caa122f1fe2bf3d0b92e3272afe48eec98231107d6f6e')
 
 build() {
   mkdir build
