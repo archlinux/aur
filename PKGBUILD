@@ -1,7 +1,7 @@
 # Maintainer: HorneroOS contributors <https://github.com/HorneroOS/shell>
 
 pkgname=hornero-shell
-pkgver=1.9.0
+pkgver=1.10.0
 pkgrel=2
 pkgdesc="Hornero OS desktop shell, built with Quickshell, QML and Qt for Wayland"
 arch=('x86_64')
@@ -58,7 +58,7 @@ optdepends=(
   'swappy: screenshot annotation'
   'wl-clipboard: clipboard integration via wl-copy'
 )
-source=("$pkgname::git+https://github.com/HorneroOS/shell.git#commit=66b4c7875534070a8d995b2fb2e029f31a6d4e01")
+source=("$pkgname::git+https://github.com/HorneroOS/shell.git#commit=8a3491fb87562e3cf4f0cc141ce4e316a214f04e")
 sha256sums=('SKIP')
 
 build() {
