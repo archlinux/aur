@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Mister Download Manager
+Comment=Download manager
+Exec=misterdownloadmanager %U
+Icon=misterdownloadmanager
+Terminal=false
+Categories=Network;FileTransfer;
+MimeType=x-scheme-handler/magnet;application/x-bittorrent;

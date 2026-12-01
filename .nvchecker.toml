@@ -1,0 +1,4 @@
+[misterdownloadmanager-git]
+source = "git"
+git = "https://github.com/anefzaoui/misterdownloadmanager.git"
+prefix = "v"

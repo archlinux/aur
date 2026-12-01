@@ -1,0 +1,20 @@
+note() {
+    printf "${_blue}==>${_yellow} NOTE:${_bold} %s${_all_off}\n" "$1"
+}
+
+_all_off="$(tput sgr0)"
+_bold="${_all_off}$(tput bold)"
+_blue="${_bold}$(tput setaf 4)"
+_yellow="${_bold}$(tput setaf 3)"
+
+post_install() {
+    if not [ -d /usr/share/misterdownloadmanager/extension-chromium ]; then
+        note 'This build has no browser extension files.' 
+        note 'Add it from the Chrome Web Store or addons.mozilla.org, or rebuild with:'
+        note "    BUILD_EXT=true or 1, but it's not signed."
+    fi
+}
+
+post_upgrade() {
+    post_install
+}
