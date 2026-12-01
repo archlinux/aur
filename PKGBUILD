@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=leafview-bin
 _pkgname=LeafView
-pkgver=4.5.6
+pkgver=4.5.7
 _electronversion=45
 pkgrel=1
 pkgdesc="A minimalist image viewer based on Leaflet.js and Electron."
@@ -19,7 +19,7 @@ source=(
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('4395f3f4161ad5ae2b7ff3c4031874fc017c2934854cbf2c24ab49d583f6595e'
+sha256sums=('d7768d63085f580d5c5708d6acc77c322706c1a9cfdfe053353db4c36afd694b'
             '162f34c5f15a8f5866ca60b5cc6c0468346556a403f084c40206fbeec1bd3e76'
             '4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
