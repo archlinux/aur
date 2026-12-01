@@ -1,7 +1,7 @@
 pkgname=python-wyoming
 _pkgname=wyoming
 pkgdesc="Peer-to-peer protocol for voice assistants"
-pkgver=1.11.0
+pkgver=1.12.0
 pkgrel=1
 arch=(any)
 url="https://github.com/OHF-Voice/wyoming"
@@ -15,7 +15,7 @@ optdepends=(
 	'python-swagger-ui-py: http'
 )
 source=("git+https://github.com/OHF-Voice/wyoming.git#tag=v${pkgver}")
-b2sums=('8a382631ae87dafe73aa4702e2aa769e64fffb13f7d7d4fb3b29d2ae3bc2bf7605db2b00b7c8e380368d43c125c156139d1307e5641bc91a3b533d1ca3185823')
+b2sums=('32f7cb7d2295210536679eecb7609a3f2a8146f55813e61ca0e4735ae53e0cfec8e47f8f14d264926f353591d15f934076c5ca8756e5c9cb11c3c8fc630af88e')
 
 build() {
   cd $_pkgname
