@@ -2,19 +2,19 @@
 # Co-maintainer: HurricanePootis <hurricanepootis@protonmail.com>
 
 pkgname=cloudflare-warp-minimal-bin
-pkgver=2026.8.2115
+pkgver=2026.9.3927
 pkgrel=1
 pkgdesc="Minimal Cloudflare WARP client"
 arch=('x86_64')
 url="https://developers.cloudflare.com/warp-client"
 license=('LicenseRef-Unknown')
 install=${pkgname}.install
-depends=('glibc' 'tpm2-tss' 'libgcc' 'nss' 'dbus' 'nftables')
+depends=('glibc' 'tpm2-tss' 'libgcc' 'nss' 'dbus' 'nftables' 'libstdc++')
 provides=('cloudflare-warp-bin' 'cloudflare-warp')
 conflicts=('cloudflare-warp-bin' 'cloudflare-warp')
 source=("https://pkg.cloudflareclient.com/pool/trixie/main/c/cloudflare-warp/cloudflare-warp_${pkgver}.0_amd64.deb")
 #Debian Package Index: https://pkg.cloudflareclient.com/dists/trixie/main/binary-amd64/Packages
-sha256sums=('9b0c913a7e6e90a2fa4f83bf23cefa5e4996993cbdf85dc249cc14c2cac5c9ab')
+sha256sums=('2e66954f1247c62227b331ab65651a6165bc5ac596ed23ce003a9199d298d0cd')
 
 prepare() {
     bsdtar -xzf data.tar.gz -C "$srcdir"

@@ -1,6 +1,6 @@
 pkgbase = cloudflare-warp-minimal-bin
 	pkgdesc = Minimal Cloudflare WARP client
-	pkgver = 2026.8.2115
+	pkgver = 2026.9.3927
 	pkgrel = 1
 	url = https://developers.cloudflare.com/warp-client
 	install = cloudflare-warp-minimal-bin.install
@@ -12,11 +12,12 @@ pkgbase = cloudflare-warp-minimal-bin
 	depends = nss
 	depends = dbus
 	depends = nftables
+	depends = libstdc++
 	provides = cloudflare-warp-bin
 	provides = cloudflare-warp
 	conflicts = cloudflare-warp-bin
 	conflicts = cloudflare-warp
-	source = https://pkg.cloudflareclient.com/pool/trixie/main/c/cloudflare-warp/cloudflare-warp_2026.8.2115.0_amd64.deb
-	sha256sums = 9b0c913a7e6e90a2fa4f83bf23cefa5e4996993cbdf85dc249cc14c2cac5c9ab
+	source = https://pkg.cloudflareclient.com/pool/trixie/main/c/cloudflare-warp/cloudflare-warp_2026.9.3927.0_amd64.deb
+	sha256sums = 2e66954f1247c62227b331ab65651a6165bc5ac596ed23ce003a9199d298d0cd
 
 pkgname = cloudflare-warp-minimal-bin
