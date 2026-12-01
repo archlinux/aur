@@ -2,7 +2,7 @@
 
 _pkgname=tde-ariadne
 pkgname=tde-ariadne-bin
-pkgver=0.3.4
+pkgver=0.3.5
 pkgrel=1
 pkgdesc='A Nautilus-style file manager built with Qt 6'
 arch=(x86_64)
@@ -40,7 +40,7 @@ conflicts=("$_pkgname")
 # Built by the release workflow of the sources' repository, from the tag.
 source=("$_pkgname-$pkgver-x86_64.tar.zst::$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64.tar.zst")
 noextract=("$_pkgname-$pkgver-x86_64.tar.zst")
-sha256sums=('42ddf7586be5ad6736647dad719f552befa1bc880e3bc107dc7f8effe1465887')
+sha256sums=('a80b4aadc87b2b9567d04b08b75bfae4be05ba8f8b3e844c1d2d8044d8447bad')
 
 package() {
   bsdtar -xf "$_pkgname-$pkgver-x86_64.tar.zst" -C "$pkgdir"
