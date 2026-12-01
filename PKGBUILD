@@ -1,6 +1,6 @@
 # Maintainer: sunnysab <i@sunnysab.cn>
 pkgname=intel-igsc
-pkgver=1.3.2
+pkgver=1.4.2
 pkgrel=1
 pkgdesc="Intel Graphics System Controller firmware update library"
 arch=('x86_64')
@@ -11,7 +11,7 @@ makedepends=('cmake')
 provides=("igsc=$pkgver" "libigsc.so=${pkgver%%.*}-64")
 conflicts=('igsc')
 source=("igsc-$pkgver.tar.gz::https://github.com/intel/igsc/archive/refs/tags/V$pkgver.tar.gz")
-sha256sums=('4b0c443ad3ce5037e844d9d3837538dae87f00ceb4c57222c662eec290b0be73')
+sha256sums=('61f6859a845d83f3d9175689cfb01c32421c371fde487eabdb086b22d66466e5')
 
 build() {
   cmake -B build -S "igsc-$pkgver" \
