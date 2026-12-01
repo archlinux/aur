@@ -5,8 +5,8 @@ arch=('x86_64')
 url="http://morfeusz.sgjp.pl/"
 license=('BSD')
 
-pkgver=1.99.15
-_pkgdate=20260607
+pkgver=1.99.16
+_pkgdate=20261115
 pkgrel=1
 epoch=0
 options=('!strip')
@@ -15,7 +15,7 @@ depends=('glibc')
 makedepends=()
 
 source_x86_64=("https://download.sgjp.pl/morfeusz/${_pkgdate}/Linux/manylinux_2_28/64/morfeusz2-${pkgver}.sgjp.${_pkgdate}-Linux-amd64.tar.gz")
-sha256sums_x86_64=('ff295460f1ae79b36fbed7032cfbf8e20c13738095b4575b6d3a763132404279')
+sha256sums_x86_64=('a7d77542b3743d544f48f835d5a24a50824956e93176af3454ba5afb85d2c0bc')
 
 package() {
     cd "${srcdir}/morfeusz2-${pkgver}.sgjp.${_pkgdate}-Linux-amd64/"
