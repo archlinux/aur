@@ -1,4 +1,5 @@
 # Maintainer: Manish Khadka <manish.khadka@tutanota.com>
+# Keywords: kicad pcb autorouter routing electronics
 
 pkgname=kicad-routing-tools
 _name=KiCadRoutingTools
