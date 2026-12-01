@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=tracedraw
-pkgver=0.54.0
+pkgver=0.55.1
 pkgrel=1
 url="https://$pkgname.github.io/$pkgname/"
 _url="https://github.com/$pkgname/$pkgname"
@@ -14,7 +14,7 @@ depends=(glibc # libc.so libm.so
 makedepends=(cargo)
 _archive="$pkgname-$pkgver"
 source=("$_url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('be2ca52f417b52ea4f45f65d7c4f34c6ea051c737df0bdc37a2f99930aa54fb8')
+sha256sums=('279278af71c4d25c9087f5ed1a621bce86a2fa77d5bdd929a52891fb926bd7dd')
 
 _srcenv() {
 	cd "$_archive"
