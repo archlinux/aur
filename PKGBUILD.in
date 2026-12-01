@@ -7,10 +7,8 @@ url="https://github.com/roflcoopter/viseron"
 license=('MIT')
 depends=(
     'ffmpeg'
-    'go2rtc'
     'postgresql-libs'
     'python'
-    'python-dlib'
     'python-gobject'
     'python-numpy'
     'python-pillow'
@@ -20,7 +18,6 @@ depends=(
     'python-scikit-learn'
     'python-torchvision'
     'python-yaml'
-    'cpulimit'
 )
 optdepends=(
     'libedgetpu: for USB Coral support'
@@ -60,6 +57,7 @@ prepare() {
   done
 
   sed -i 's/==/>=/' requirements.txt
+  sed -i '/^dlib[<=>]=/d' requirements.txt
 }
 
 build() {
@@ -79,6 +77,12 @@ build() {
 }
 
 package() {
+  depends+=(
+    'cpulimit'
+    'go2rtc'
+    'python-dlib'
+  )
+
   cd "$pkgname-$pkgver"
 
   install -Dm644 "$srcdir/viseron.service" "$pkgdir/usr/lib/systemd/system/viseron.service"
