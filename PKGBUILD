@@ -1,7 +1,7 @@
 # Maintainer: Alex Merry <dev@randomguy3.me.uk>
 
 pkgname=get_iplayer
-pkgver=3.36
+pkgver=3.37
 pkgrel=1
 pkgdesc="Allows you to download or stream any iPlayer programme from the BBC in H.264 (Quicktime/mp4) format, any radio programmes in MP3 or RealAudio format"
 arch=('any')
@@ -20,7 +20,7 @@ optdepends=(
     'perl-cgi: web PVR manager')
 install=get_iplayer.install
 source=(https://github.com/get-iplayer/get_iplayer/archive/refs/tags/v${pkgver}.tar.gz)
-sha256sums=('9a70383143b6e3f43ee079f551b7f5719037ada86eb48d9defc66e00e619d996')
+sha256sums=('8986ddb5317847c8c00735e0f688ae48a355aaa541ab3eb72bed7096becc3ccc')
 
 package() {
     cd "$srcdir/$pkgname-$pkgver"
