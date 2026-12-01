@@ -1,4 +1,5 @@
 # Maintainer: Manish Khadka <manish.khadka@tutanota.com>
+# Keywords: mcp nvidia gpu nvml monitoring ai-agents
 
 pkgname=gpu-mcp-server
 pkgver=0.2.0
