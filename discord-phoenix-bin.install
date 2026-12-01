@@ -1,4 +1,4 @@
 post_install() {
 	echo "Discord Phoenix is an unreleased alpha client. It only runs if your Discord account"
-	echo "has alpha channel access. Without it, use discord-phoenix-sunbird-bin instead."
+	echo "has alpha channel access. Without it, use discord-phoenix-sunbird instead."
 }

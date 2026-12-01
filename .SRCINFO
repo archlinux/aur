@@ -1,7 +1,7 @@
 pkgbase = discord-phoenix-bin
 	pkgdesc = Native Rust Discord client, alpha AppImage (needs Discord alpha channel access)
 	pkgver = 0.1.0.2334
-	pkgrel = 3
+	pkgrel = 4
 	url = https://sunbird.tools/
 	install = discord-phoenix-bin.install
 	arch = x86_64
@@ -29,7 +29,7 @@ pkgbase = discord-phoenix-bin
 	depends = nss
 	depends = pango
 	depends = systemd-libs
-	optdepends = discord-phoenix-sunbird-bin: Sunbird plugin runtime and access-gate loader
+	optdepends = discord-phoenix-sunbird: Sunbird plugin runtime and access-gate loader
 	provides = discord-phoenix
 	conflicts = discord-phoenix
 	noextract = discord-phoenix-0.1.0.2334.AppImage
