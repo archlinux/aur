@@ -1,6 +1,6 @@
 pkgbase = lumina-code-cef-bin
 	pkgdesc = A Tauri + React desktop GUI for OpenCode — CEF (Chromium) rendering variant, bundling its own pinned server binary
-	pkgver = 0.10.1
+	pkgver = 0.10.2
 	pkgrel = 1
 	url = https://github.com/iewnfod/lumina-code
 	arch = x86_64
@@ -9,14 +9,14 @@ pkgbase = lumina-code-cef-bin
 	depends = gtk4
 	depends = hicolor-icon-theme
 	optdepends = xdg-utils: open files/URLs from the app
-	provides = lumina-code-cef=0.10.1
+	provides = lumina-code-cef=0.10.2
 	conflicts = lumina-code-cef
-	noextract = lumina-code-cef-bin-0.10.1-*.deb
+	noextract = lumina-code-cef-bin-0.10.2-*.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = lumina-code-cef-bin-0.10.1-amd64.deb::https://github.com/iewnfod/lumina-code/releases/download/v0.10.1/Lumina.Code.CEF_0.10.1_amd64.deb
-	sha256sums_x86_64 = 986afced5b9067737189305c5e4a76af2339858d4475e425bcff3f803fea4baf
-	source_aarch64 = lumina-code-cef-bin-0.10.1-arm64.deb::https://github.com/iewnfod/lumina-code/releases/download/v0.10.1/Lumina.Code.CEF_0.10.1_arm64.deb
-	sha256sums_aarch64 = 707ce517138b5162623b25039861db278a5b1e8779ebd2eccb16e715dc5cef88
+	source_x86_64 = lumina-code-cef-bin-0.10.2-amd64.deb::https://github.com/iewnfod/lumina-code/releases/download/v0.10.2/Lumina.Code.CEF_0.10.2_amd64.deb
+	sha256sums_x86_64 = a0a7e39642a5c97e0efe9a407a104611400d1afba12c9501a76486299bac4249
+	source_aarch64 = lumina-code-cef-bin-0.10.2-arm64.deb::https://github.com/iewnfod/lumina-code/releases/download/v0.10.2/Lumina.Code.CEF_0.10.2_arm64.deb
+	sha256sums_aarch64 = c1f9e56b6e65d33e1a0ca3d974925638a26ae36980cfacb086a379f3b3995df1
 
 pkgname = lumina-code-cef-bin
