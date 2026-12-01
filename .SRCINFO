@@ -1,6 +1,6 @@
 pkgbase = comfy-desktop
 	pkgdesc = The desktop app for ComfyUI
-	pkgver = 1.2.2
+	pkgver = 1.2.3
 	pkgrel = 1
 	url = https://github.com/Comfy-Org/Comfy-Desktop
 	arch = x86_64
@@ -17,9 +17,9 @@ pkgbase = comfy-desktop
 	depends = libstdc++
 	depends = python
 	depends = python-pygit2
-	source = comfy-desktop-1.2.2.tar.gz::https://github.com/Comfy-Org/Comfy-Desktop/archive/v1.2.2.tar.gz
+	source = comfy-desktop-1.2.3.tar.gz::https://github.com/Comfy-Org/Comfy-Desktop/archive/v1.2.3.tar.gz
 	source = comfy-desktop.sh
-	sha256sums = 26e3dffb188276bc4e27cc6aa66c367f7b015b3e5d9e28416a768b187d767008
+	sha256sums = f4a4c90992d0ca1331ab702fa5d5a0b1403682380fa86a287f97df34fcab47cf
 	sha256sums = 392aa4a63d71a463dcf7345271eac74fb3ca867d57ae99bc47a3a90117805fdd
 
 pkgname = comfy-desktop
