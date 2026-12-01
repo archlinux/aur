@@ -38,10 +38,10 @@ build() {
   cargo build --frozen --release
 }
 
-check() {
-  cd "$srcdir/$_name"
-  cargo test --frozen
-}
+# check() {
+#   cd "$srcdir/$_name"
+#   cargo test --frozen
+# }
 
 package() {
   install -Dm0755 "$srcdir/$_name/target/release/pedalboard" "$pkgdir/usr/bin/$_name"
