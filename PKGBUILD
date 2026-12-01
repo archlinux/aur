@@ -1,6 +1,6 @@
 # Maintainer: John-Michael Mulesa <jmulesa@gmail.com>
 pkgname=tributary
-pkgver=0.7.4
+pkgver=0.7.5
 pkgrel=1
 pkgdesc="A high-performance, Rhythmbox-style media manager with unified local and remote backends"
 arch=('x86_64')
@@ -23,7 +23,7 @@ makedepends=(
   'pkg-config'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('e2b9642295ec6576f749e51137bcf08b80b208d6158a3b82a1adfdf4937d20be')
+sha256sums=('4833c8686d06a6aef2731b5dfb43773a3dac74019521b7c738dd176762782862')
 
 build() {
   cd "${pkgname}-${pkgver}"
