@@ -1,0 +1,4 @@
+[python-togglcli]
+source = "git"
+git = "https://github.com/auhau/toggl-cli.git"
+prefix = "v"
