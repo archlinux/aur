@@ -1,6 +1,6 @@
 pkgbase = kranz-bin
 	pkgdesc = Keyboard-first local service orchestrator with a focused terminal UI
-	pkgver = 0.19.1
+	pkgver = 0.20.0
 	pkgrel = 1
 	url = https://github.com/kranz-org/kranz
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = kranz-bin
 	provides = kranz
 	conflicts = kranz
 	options = !strip
-	source_x86_64 = kranz-x86_64-0.19.1.tgz::https://github.com/kranz-org/kranz/releases/download/v0.19.1/kranz_0.19.1_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = 8649fc3f4a47e3158276d9ddbf020434fd71687e374ed46ab8289f105c8723e1
-	source_aarch64 = kranz-aarch64-0.19.1.tgz::https://github.com/kranz-org/kranz/releases/download/v0.19.1/kranz_0.19.1_Linux_arm64.tar.gz
-	sha256sums_aarch64 = 7916b5025c8710ae2febb208f4f9646cbdc8d02429d4dc324471c1a0a44b7b2f
+	source_x86_64 = kranz-x86_64-0.20.0.tgz::https://github.com/kranz-org/kranz/releases/download/v0.20.0/kranz_0.20.0_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 38a2a91b33b6df5db77b0bbfbc50f02b224da03ad04957d4833bec6c634579e9
+	source_aarch64 = kranz-aarch64-0.20.0.tgz::https://github.com/kranz-org/kranz/releases/download/v0.20.0/kranz_0.20.0_Linux_arm64.tar.gz
+	sha256sums_aarch64 = 5c6b6c2f672f8d028f2756cd842fc2840b4a0f87df5a149fe88e223c6fa3a1c8
 
 pkgname = kranz-bin
