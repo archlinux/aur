@@ -1,6 +1,6 @@
 pkgbase = python-libpebble2
 	pkgdesc = Library for communicating with Pebble smartwatches over the Pebble protocol
-	pkgver = 0.0.32
+	pkgver = 0.0.36
 	pkgrel = 1
 	url = https://github.com/pebble-dev/libpebble2
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = python-libpebble2
 	depends = python-websocket-client
 	depends = python-pyserial
 	depends = python-six
-	source = https://files.pythonhosted.org/packages/2f/41/6cdcb83065c5ac3be1a5963fe1533905e6e8f0398213f10a03898d403764/libpebble2-0.0.32.tar.gz
-	sha256sums = 405f63341e34f43f7732bd6de5410312035076bbd1b397f0ead78df2f997bae0
+	source = https://files.pythonhosted.org/packages/fd/31/890ea7ce1ee905b2ee0934c520573ed94531462ec835ff3a9dae1ca202e8/libpebble2-0.0.36.tar.gz
+	sha256sums = 7aa5c7c52fe1ab06a60d1db048a8941291da4ea47c2d43d900d7fccbe84f4c15
 
 pkgname = python-libpebble2
