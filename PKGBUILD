@@ -3,7 +3,7 @@
 # AUR package built from the source of the release tag. scripts/aur.sh fills
 # in pkgver and the checksum and writes .SRCINFO; see docs/RELEASE.md.
 pkgname=ratclone
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="A keyboard-driven terminal UI for rclone"
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ makedepends=('cargo')
 # The release build has no debug info: a -debug package would be empty.
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('bd3bcd69d86bcdd7ff9751e08cc1dc86927d100afb2bee357de93ccc3d8f1a39')
+sha256sums=('be4958c93f638de25059294bc6a94f520df1b57a2d396acac974ebc574371b0d')
 
 prepare() {
   cd "$pkgname-$pkgver"
