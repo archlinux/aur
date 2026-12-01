@@ -1,6 +1,6 @@
 pkgbase = zensmu-git
 	pkgdesc = Rust CLI, live TUI, and unprivileged GUI for AMD Ryzen SMU control and telemetry
-	pkgver = 0.7.7.r0.g68d38c8
+	pkgver = 0.7.8.r1.g1562065
 	pkgrel = 1
 	url = https://github.com/brauliobo/zensmu
 	install = zensmu.install
