@@ -1,6 +1,6 @@
 pkgbase = r-enrichmentbrowser
 	pkgdesc = Seamless navigation through combined results of set-based and network-based enrichment analysis
-	pkgver = 2.42.0
+	pkgver = 2.44.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/EnrichmentBrowser
 	arch = any
@@ -37,7 +37,7 @@ pkgbase = r-enrichmentbrowser
 	optdepends = r-reportingtools
 	optdepends = r-rmarkdown
 	optdepends = r-statmod
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/EnrichmentBrowser_2.42.0.tar.gz
-	sha256sums = 5aa0ea797a6650dd17524db1360d59ba507e2cc27686c144de1abf43b64e441e
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/EnrichmentBrowser_2.44.0.tar.gz
+	sha256sums = be3e416680ed37c5292507a2f3c671e32a9e07ecb2a0e079dfa19b0cf093b768
 
 pkgname = r-enrichmentbrowser
