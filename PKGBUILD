@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=metabinR
-_pkgver=2.0.0
+_pkgver=2.2.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -38,8 +38,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('0e04c1dd0ec3a6beee43149f0ae51f14')
-b2sums=('c9beb14ee7d4d055ca0130669dc9e9bb6b988eb97a3b18d4deb3934eaff0c043a007dc020e0cfcba872cbfff2a6d1862febfbfee66ec581dd711c8b56197c4db')
+md5sums=('09ba0ea296287399d8af529d954fb581')
+b2sums=('03bc606d308fded1380cbb66c60f9a6a8b95f33f35a612e3ae5328737e23cb7ecd42da081375030bb18c27c60e6ad035e89f64d8b19f424f3e74cda0daee5048')
 
 build() {
   mkdir build
