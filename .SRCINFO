@@ -1,6 +1,6 @@
 pkgbase = r-pcatools
 	pkgdesc = PCAtools: Everything Principal Components Analysis
-	pkgver = 2.24.0
+	pkgver = 2.26.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/PCAtools
 	arch = x86_64
@@ -36,7 +36,7 @@ pkgbase = r-pcatools
 	optdepends = r-rmtstat
 	optdepends = r-scran
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/PCAtools_2.24.0.tar.gz
-	sha256sums = 0c7effae352b2490f0d11e3485a65e446555a46b61979791e858ac32169c5a9f
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/PCAtools_2.26.0.tar.gz
+	sha256sums = ddfb5a1f8df2ab5d2568ab5bf88271ffc141d75fcfe1d57a37d39d50c853972d
 
 pkgname = r-pcatools
