@@ -1,7 +1,7 @@
 pkgbase='python-muzlib'
 pkgname=('python-muzlib')
 _module='muzlib'
-pkgver=0.4.2
+pkgver=0.4.3
 pkgrel=1
 pkgdesc="Muzlib is a Python script that allows you to create your own music library."
 url="https://github.com/ezvezdov/muzlib"
@@ -21,7 +21,7 @@ makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel
 license=('GPL-3.0-or-later')
 arch=('any')
 source=("https://files.pythonhosted.org/packages/source/${_module::1}/$_module/$_module-$pkgver.tar.gz")
-sha256sums=('eab82555c8e9243ac0f4a4421874d530cce98905ee5b296d40d02156a9351875')
+sha256sums=('b6cb19e9b0f83acba93e593dccd563bdf8ff9a38571fc0fdf36758ace2a76cd7')
 
 build() {
     cd "${srcdir}/${_module}-${pkgver}"
