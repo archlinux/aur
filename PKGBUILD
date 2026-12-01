@@ -1,7 +1,7 @@
 # Maintainer: Charles Dong <chardon_cs@proton.me>
 
 pkgname=python-unicode-rbnf
-pkgver=2.4.1
+pkgver=2.5.2
 pkgrel=1
 epoch=
 pkgdesc="A pure Python implementation of ICU's rule-based number format engine"
@@ -28,7 +28,7 @@ install=
 changelog=
 source=("$pkgname-$pkgver::git+${url}.git#tag=v$pkgver")
 noextract=()
-sha256sums=('b3eba9ddec4f69109812c5f0f1fddf1b065f1eeb1c1fcf40f291546db724e625')
+sha256sums=('024a00dc9dd751d17423d9e91f8647702124ad802cd92b5cfc77a7ff8167ceec')
 validpgpkeys=()
 
 build() {
