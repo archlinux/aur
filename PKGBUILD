@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=sablier-bin
-pkgver=1.22.0
+pkgver=1.22.1
 pkgrel=1
 pkgdesc="Start your containers on demand, shut them down automatically when there's no activity"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/sablier-${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/sablier-${pkgver}-linux-arm64.tar.gz")
-sha256sums_x86_64=('20e0549598d4476738d9045c9238625bc88d0c3e670e96d41f82875f1d0bd276')
-sha256sums_aarch64=('4ad50f43355b191e23daece7ecf1ced0a1a9a288245c7d2b633c6050815735e4')
+sha256sums_x86_64=('572d32d7374b0a75cc8449dea93871349900d528f1e8cf49abedfecdae757632')
+sha256sums_aarch64=('e8918240f85bec7cbb230a941a8937e33c3641cf18e8bb24f4927788e2cbc842')
 
 package() {
   install -Dm755 "sablier" "${pkgdir}/usr/bin/sablier"
