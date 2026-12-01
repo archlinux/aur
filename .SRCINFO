@@ -1,6 +1,6 @@
 pkgbase = orca-ide-bin
 	pkgdesc = ADE for working with a fleet of parallel agents. Run any coding agent with your own subscription.
-	pkgver = 1.4.284
+	pkgver = 1.4.285
 	pkgrel = 1
 	url = https://onorca.dev
 	arch = aarch64
@@ -13,19 +13,19 @@ pkgbase = orca-ide-bin
 	depends = github-cli
 	depends = npm
 	depends = vulkan-icd-loader
-	provides = orca-ide=1.4.284
+	provides = orca-ide=1.4.285
 	conflicts = orca-ide
 	options = !emptydirs
 	options = !strip
-	source = LICENSE-1.4.284::https://raw.githubusercontent.com/stablyai/orca/v1.4.284/LICENSE
+	source = LICENSE-1.4.285::https://raw.githubusercontent.com/stablyai/orca/v1.4.285/LICENSE
 	source = orca-ide.js
 	source = orca-ide.sh
 	sha256sums = ff1b611f80580d49f4b97e93a97b24eb050b0671b26b8afe16341fab699112f3
 	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = orca-ide-1.4.284-aarch64.deb::https://github.com/stablyai/orca/releases/download/v1.4.284/orca-ide_1.4.284_arm64.deb
-	sha256sums_aarch64 = a4d460a9dc4b8db130ae0be9b71e14b0f6508b0c17603ad845a26bc8b410160a
-	source_x86_64 = orca-ide-1.4.284-x86_64.deb::https://github.com/stablyai/orca/releases/download/v1.4.284/orca-ide_1.4.284_amd64.deb
-	sha256sums_x86_64 = e3704a70510e1e48b4d21306d3fc359e6b593db9e1226a73fb2f5bc49b326c4d
+	source_aarch64 = orca-ide-1.4.285-aarch64.deb::https://github.com/stablyai/orca/releases/download/v1.4.285/orca-ide_1.4.285_arm64.deb
+	sha256sums_aarch64 = b68b289236b886c5a89f2b8a828861ee571f08bf4e3b79cb19a14c6cc2a06461
+	source_x86_64 = orca-ide-1.4.285-x86_64.deb::https://github.com/stablyai/orca/releases/download/v1.4.285/orca-ide_1.4.285_amd64.deb
+	sha256sums_x86_64 = 27552e3a2852c7663b7b174713e36a8a60d29d225e5b2b253b4c3aad394dcc4b
 
 pkgname = orca-ide-bin
