@@ -1,6 +1,6 @@
 pkgbase = r-circrnaprofiler
 	pkgdesc = circRNAprofiler: An R-Based Computational Framework for the Downstream Analysis of Circular RNAs
-	pkgver = 1.26.0
+	pkgver = 1.28.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/circRNAprofiler
 	arch = any
@@ -41,7 +41,7 @@ pkgbase = r-circrnaprofiler
 	optdepends = r-roxygen2
 	optdepends = r-testthat
 	optdepends = r-venndiagram
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/circRNAprofiler_1.26.0.tar.gz
-	sha256sums = d510b837d2564b7a079c0cfb7be7d7d5534833640030fee1480624bdf9535d4c
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/circRNAprofiler_1.28.0.tar.gz
+	sha256sums = f889834dcf0d36fd83fb5ab844f26114d6771cb116ce5daa473a44975757d631
 
 pkgname = r-circrnaprofiler
