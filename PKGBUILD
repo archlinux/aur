@@ -2,7 +2,7 @@
 # Source of truth for the AUR package; CI copies this folder into the AUR repo on every release.
 
 pkgname=monarch-panel
-pkgver=4.1.1
+pkgver=4.2.0
 pkgrel=1
 pkgdesc="Monarch panel: control panel for Monarch KVM hosts and any Linux server (formerly ControlCenter)"
 arch=('any')
@@ -26,6 +26,8 @@ build() {
   npm install
   npm run build
   npm prune --omit=dev
+  # Nuxt's build cache isn't needed at runtime (and records $srcdir paths).
+  rm -rf node_modules/.cache
 }
 
 package() {
