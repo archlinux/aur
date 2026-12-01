@@ -1,4 +1,5 @@
 # Maintainer: Manish Khadka <manish.khadka@tutanota.com>
+# Keywords: ai-agents claude-code token-compression llm
 
 pkgname=caveman-bin
 _pkgname=caveman
