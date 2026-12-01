@@ -1,0 +1,17 @@
+pkgbase = absmach-fluxmq
+	pkgdesc = High-performance scalable message broker for modern event-driven applications
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/absmach/fluxmq
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = go
+	provides = fluxmq
+	conflicts = fluxmq
+	conflicts = fluxmq-bin
+	conflicts = fluxmq-git
+	source = fluxmq-1.0.0.tar.gz::https://github.com/absmach/fluxmq/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = 15c2fc4c550286d4b8853723e9f810068ec15bf0a37339fa1d3862b337aa80de
+
+pkgname = absmach-fluxmq
