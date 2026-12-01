@@ -1,64 +1,53 @@
 # Maintainer: patcito
+# Builds from the release's prebuilt Exact tarball (the Exact app needs the
+# Exact toolchain, so it is not compiled here).
 pkgname=regina-app
-pkgver=0.1.29
+pkgver=0.1.30
 pkgrel=1
-pkgdesc="Regina desktop terminal and coding-agent workspace (herdr-app)"
-arch=('x86_64' 'aarch64')
+pkgdesc="Regina desktop terminal for herdr-core hosts (Exact build; replaces the herdr-app GPUI app, which is no longer packaged)"
+arch=('x86_64')
 url="https://github.com/patcito/regina"
 license=('Apache-2.0')
 depends=(
   'glibc'
-  'gcc-libs'
-  'libxcb'
-  'libxkbcommon'
-  'libxkbcommon-x11'
   'wayland'
+  'libxkbcommon'
   'vulkan-icd-loader'
-  'fontconfig'
-  'freetype2'
   'hicolor-icon-theme'
 )
-makedepends=('cargo' 'clang' 'git' 'pkgconf' 'zig')
 optdepends=(
+  'wl-clipboard: system clipboard copy and paste in the terminal'
+  'vulkan-swrast: software Vulkan for machines without a GPU driver'
   'regina-core: local persistent terminal daemon (herdr-core / rgn)'
 )
 provides=('herdr-app')
 conflicts=('herdr-app' 'regina-app-bin')
-options=('!lto')
+options=('!strip' '!debug')
 source=(
-  "regina::git+https://github.com/patcito/regina.git#tag=v0.1.29"
+  "regina-exact-linux-x86_64.tar.gz::https://github.com/patcito/regina/releases/download/v0.1.30/regina-exact-linux-x86_64.tar.gz"
   "regina.desktop"
 )
 sha256sums=(
-  'SKIP'
-  'ea6a12b581f84ec84fd1c271e665107d3638110db6c55231548adfd85de4684b'
+  'bef6830292738adc99beadaed2ed434c5b916138de113905eaca86716f8e175a'
+  '8614f1a2128351a49541f0988718dce84c449d27a7b40e93d4769a993c09b1f6'
 )
-
-prepare() {
-  cd "${srcdir}/regina"
-  git submodule update --init --depth 1 app/vendor/ghostty
-  cd app
-  export RUSTUP_TOOLCHAIN=stable
-  cargo fetch --locked --target "$(rustc --print host-tuple)"
-}
-
-build() {
-  cd "${srcdir}/regina/app"
-  export RUSTUP_TOOLCHAIN=stable
-  export CARGO_TARGET_DIR=target
-  HERDR_APP_RELEASE=1 cargo build --frozen --release
-}
+noextract=("regina-exact-linux-x86_64.tar.gz")
 
 package() {
-  cd "${srcdir}/regina/app"
-  install -Dm755 "target/release/herdr-app" "${pkgdir}/usr/bin/herdr-app"
-  # Icon theme name `regina`: the window's Wayland app_id and X11 WM_CLASS, so
-  # launchers, docks and alt-tab match it (sources: scripts/gen-icons.sh).
-  install -Dm644 "assets/icons/herdr-ui-icon-clean.svg" "${pkgdir}/usr/share/icons/hicolor/scalable/apps/regina.svg"
-  for s in 16 32 48 64 128 256 512; do
-    install -Dm644 "assets/icons/hicolor/${s}x${s}/herdr-app.png" "${pkgdir}/usr/share/icons/hicolor/${s}x${s}/apps/regina.png"
-  done
+  # Regina's desktop app is the Exact build (the herdr-app GPUI app is still in
+  # the repo under app/ but is no longer packaged). The release tarball has one
+  # top folder, regina-exact-linux-<sha8>.
+  bsdtar -xf "${srcdir}/regina-exact-linux-x86_64.tar.gz" -C "${srcdir}" --strip-components=1
+  cd "${srcdir}"
+  # The host opens libregina_gpu.so from beside itself, so the three stay together.
+  install -Dm755 bin/regina-linux "${pkgdir}/usr/lib/regina-app/regina-linux"
+  install -Dm755 bin/libregina_gpu.so "${pkgdir}/usr/lib/regina-app/libregina_gpu.so"
+  install -Dm755 bin/regina "${pkgdir}/usr/lib/regina-app/regina"
+  install -d "${pkgdir}/usr/bin"
+  ln -s /usr/lib/regina-app/regina "${pkgdir}/usr/bin/regina-app"
+  # The name the GPUI app installed under, so old scripts keep working.
+  ln -s regina-app "${pkgdir}/usr/bin/herdr-app"
+  install -Dm644 share/icons/hicolor/1024x1024/apps/com.patcito.regina.png \
+    "${pkgdir}/usr/share/icons/hicolor/1024x1024/apps/regina.png"
   install -Dm644 "${srcdir}/regina.desktop" "${pkgdir}/usr/share/applications/regina.desktop"
-  install -Dm644 "LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
-  install -Dm644 "THIRD-PARTY-NOTICES" "${pkgdir}/usr/share/licenses/${pkgname}/THIRD-PARTY-NOTICES"
 }

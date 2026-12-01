@@ -2,8 +2,8 @@
 Type=Application
 Name=Regina
 Comment=Terminals and coding agents that keep running
-Exec=/usr/bin/herdr-app
+Exec=/usr/bin/regina-app
 Icon=regina
 Terminal=false
-Categories=Development;
-StartupWMClass=regina
+Categories=Development;System;TerminalEmulator;
+StartupWMClass=com.patcito.regina
