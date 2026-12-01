@@ -4,7 +4,7 @@
 # Contributor: strawberry <strawberry@puppygock.gay>
 
 pkgname=conduit
-pkgver=0.10.17
+pkgver=0.10.18
 pkgrel=1
 pkgdesc='A simple, fast and reliable chat server powered by Matrix'
 arch=('arm' 'armv6h' 'armv7h' 'aarch64' 'i686' 'x86_64')
@@ -16,7 +16,7 @@ options=('!lto')
 backup=("etc/${pkgname}.toml")
 source=("${pkgname}::git+https://gitlab.com/famedly/${pkgname}.git#tag=v${pkgver}"
         "${pkgname}.service")
-b2sums=('8c4e4b293f2fba31994fd104645dd861bd65df013e978101ad62fb51b09bd4e3f15f56a953510e3523c36a0abd11ef322932982e2ab0bd3c49a2d3dd771c8ff2'
+b2sums=('3f2f766353a1a5c5e59f0aa470111567b3c50149220929c8042003016cb413d72fad739dc1fb860aba46dcf0477e780d946ef495d880c7b041fcba401fc469b3'
         '2fb72123f70b2521134a5cd92ff62d62f6122e2bae52ce02d821c3716f40bd92c59819bf82a84ebe80e4b9b066b98c7e6309359aeac734ae0f20d63b41906d56')
 
 prepare() {
