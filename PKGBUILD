@@ -1,7 +1,7 @@
 # Maintainer: w568w <w568w at outlook dot com>
 
 pkgname=qqtui-bin
-pkgver=0.1.6
+pkgver=0.1.7
 pkgrel=1
 pkgdesc='Terminal frontend using the native Linux QQ service'
 arch=('x86_64')
@@ -20,7 +20,7 @@ provides=("qqtui=$pkgver")
 conflicts=('qqtui')
 options=('!strip')
 source=("$url/releases/download/v$pkgver/qqtui-$pkgver-linux-$CARCH.tar.gz")
-sha256sums=('bb670e31ee94158df42ddc3b4803c950cfbc544ca787547434cedcb7b92a5c86')
+sha256sums=('8278d5e6908dfa11f996c56b228c7835497e41df409e844b1e0ccc5a6f60b155')
 
 package() {
   cd "qqtui-$pkgver-linux-$CARCH"
