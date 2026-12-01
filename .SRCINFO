@@ -9,7 +9,6 @@ pkgbase = mingw-w64-paraview-git
 	makedepends = mingw-w64-wine
 	makedepends = qt6-base
 	makedepends = mingw-w64-boost
-	makedepends = mingw-w64-nanoflann
 	makedepends = protobuf
 	makedepends = git
 	depends = mingw-w64-qt6-base
