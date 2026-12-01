@@ -1,8 +1,7 @@
 diff --git a/packages/desktop/src/daemon/package-paths.ts b/packages/desktop/src/daemon/package-paths.ts
-index 3652962..137a96b 100644
 --- a/packages/desktop/src/daemon/package-paths.ts
 +++ b/packages/desktop/src/daemon/package-paths.ts
-@@ -47,5 +47,5 @@ export function findPackageRootFromResolvedPath(input: {
+@@ -47,5 +47,5 @@
  }
  
  export function resolvePackagedAsarPath(): string {
@@ -10,10 +9,9 @@ index 3652962..137a96b 100644
 +  return "/usr/lib/paseo";
  }
 diff --git a/packages/desktop/src/daemon/runtime-paths.ts b/packages/desktop/src/daemon/runtime-paths.ts
-index 70c9840..385ef25 100644
 --- a/packages/desktop/src/daemon/runtime-paths.ts
 +++ b/packages/desktop/src/daemon/runtime-paths.ts
-@@ -28,13 +28,7 @@ function resolveServerPackageInfo(): PackageInfo {
+@@ -28,13 +28,7 @@
  }
  
  export function resolvePackagedNodeEntrypointRunnerPath(): string {
@@ -29,10 +27,9 @@ index 70c9840..385ef25 100644
  
  export function resolveDaemonRunnerEntrypoint(): NodeEntrypointSpec {
 diff --git a/packages/desktop/src/features/auto-updater.ts b/packages/desktop/src/features/auto-updater.ts
-index ef71dc2..cfec75b 100644
 --- a/packages/desktop/src/features/auto-updater.ts
 +++ b/packages/desktop/src/features/auto-updater.ts
-@@ -224,7 +224,8 @@ class ElectronAppUpdateRuntime implements AppUpdateRuntime {
+@@ -392,7 +392,8 @@
  
  const appUpdateService = createAppUpdateService({
    runtime: new ElectronAppUpdateRuntime(),
@@ -40,13 +37,12 @@ index ef71dc2..cfec75b 100644
 +  // Distro package: updates come from pacman, not electron-updater.
 +  isPackaged: () => false,
    now: () => Date.now(),
-   bucket: async () => bucketFromStagingUserId(await getStagingUserId()),
-   reportCheckError: (error) => {
+   bucket: async (version) => rolloutBucket(await getStagingUserId(), version),
+   pacing: appUpdatePacing,
 diff --git a/packages/desktop/src/features/editor-targets/runtime.ts b/packages/desktop/src/features/editor-targets/runtime.ts
-index dcd5b51..e5e7099 100644
 --- a/packages/desktop/src/features/editor-targets/runtime.ts
 +++ b/packages/desktop/src/features/editor-targets/runtime.ts
-@@ -113,7 +113,7 @@ function spawnProcess(command: string, args: string[], options: SpawnOptions): S
+@@ -139,7 +139,7 @@
  
  function iconPath(fileName: string): string {
    if (app.isPackaged) {
@@ -56,10 +52,9 @@ index dcd5b51..e5e7099 100644
    return path.resolve(__dirname, "../../../assets/editor-targets", fileName);
  }
 diff --git a/packages/desktop/src/integrations/cli-install/paths.ts b/packages/desktop/src/integrations/cli-install/paths.ts
-index 1f7bf98..7e8f53f 100644
 --- a/packages/desktop/src/integrations/cli-install/paths.ts
 +++ b/packages/desktop/src/integrations/cli-install/paths.ts
-@@ -14,6 +14,8 @@ export function getCliTargetPath(): string {
+@@ -14,6 +14,8 @@
  }
  
  export function getBundledCliShimPath(): string {
@@ -69,10 +64,9 @@ index 1f7bf98..7e8f53f 100644
      platform: process.platform,
      isPackaged: app.isPackaged,
 diff --git a/packages/desktop/src/main.ts b/packages/desktop/src/main.ts
-index 63ab832..44a7b4c 100644
 --- a/packages/desktop/src/main.ts
 +++ b/packages/desktop/src/main.ts
-@@ -574,7 +574,7 @@ function getBrowserKeyboardPreloadPath(): string {
+@@ -589,7 +589,7 @@
  
  function getAppDistDir(): string {
    if (app.isPackaged) {
@@ -81,7 +75,7 @@ index 63ab832..44a7b4c 100644
    }
  
    return path.resolve(__dirname, "../../app/dist");
-@@ -588,7 +588,7 @@ function getWindowIconCandidates(): string[] {
+@@ -603,7 +603,7 @@
          path.join(process.resourcesPath, "icon.png"),
        ];
      }

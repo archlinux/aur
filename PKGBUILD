@@ -1,7 +1,7 @@
 # Maintainer: jinzhongjia <mail@nvimer.org>
 
 pkgname=paseo
-pkgver=0.18.1
+pkgver=0.18.2
 pkgrel=1
 pkgdesc="One interface for all your Claude Code, Codex and OpenCode agents (built from source, runs on system Electron)"
 arch=('x86_64')
@@ -26,13 +26,13 @@ source=(
     'trace-desktop.mjs'
     'system-electron-paths.patch'
 )
-sha256sums=('694443acb74f74372b414a3e9dcb1dce698ab1c8b18948106d06233252288670'
+sha256sums=('0da701cbb5ba8a60ff582b6c6fa06ebdef5aaea601405589d9e4d7624636943d'
             'f9e194a879a87d87021ad06f489a9e4197ded629055a38e2da3557a423785de4'
             '8219842d8f7bb20e0608450f2574fa37d98e37ef410de459e0792651a78c1b47'
             'df0d01b98ac405c5c25edbb91d61bb9e05355a57e0e652e00823d6331618d686'
             '620279e619a4f42dcfb45991d679bc82e891d69cabc77a9512b77a47f4df59c2'
             '9ed8aeb2692ae8c51e9fb72f9b099e09358159bec5f7d3bdae1fbdf5940382f2'
-            '4111231339f8fcad31ec5fc139f9292c26182785838f22076d4c05f8c8463579')
+            '11983996f08c5b9c885fc0659a354e82c53065a4d4f6444d46bb21464652dfd5')
 
 # Repo-relative path of the installed node-pty. npm hoists it to the root
 # node_modules in some releases and nests it under packages/server in others
