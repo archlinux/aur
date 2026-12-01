@@ -1,0 +1,16 @@
+pkgbase = todotxt-tui-bin
+	pkgdesc = Terminal interface for Todo.txt
+	pkgver = 0.3.1
+	pkgrel = 1
+	url = https://github.com/fanteria/todotxt-tui
+	arch = x86_64
+	license = MIT
+	provides = todotxt-tui
+	conflicts = todotxt-tui
+	options = !debug
+	source = todotxt-tui-bin-0.3.1-LICENSE::https://raw.githubusercontent.com/fanteria/todotxt-tui/v0.3.1/LICENSE
+	sha256sums = 163c57cf1ea50092a0fd0d065174220f09753383147a61e583af19118cd485f0
+	source_x86_64 = todotxt-tui-bin-0.3.1-x86_64.tar.gz::https://github.com/fanteria/todotxt-tui/releases/download/v0.3.1/todotxt-tui-v0.3.1-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 5e5b8f7097004a7e0767bb9700b194a00e055afe9d50f3b1504200b82dff55c4
+
+pkgname = todotxt-tui-bin
