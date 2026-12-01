@@ -1,18 +1,21 @@
 pkgbase = netmount-bin
-	pkgdesc = Unified management and mounting of cloud storage facilities.(Prebuilt version)统一管理和挂载云存储设施
-	pkgver = 1.2.4
+	pkgdesc = Unified management and mounting of cloud storage facilities.统一管理和挂载云存储设施
+	pkgver = 1.2.7
 	pkgrel = 1
 	url = http://netmount.cn/
+	arch = aarch64
 	arch = x86_64
 	license = AGPL-3.0-or-later
 	depends = gtk3
 	depends = webkit2gtk-4.1
 	depends = rclone
-	depends = alist
-	provides = netmount=1.2.4
+	depends = openlist
+	provides = netmount=1.2.7
 	conflicts = netmount
 	options = !strip
-	source = netmount-1.2.4.rpm::https://github.com/VirtualHotBar/NetMount/releases/download/v1.2.4/NetMount-1.2.4-1.x86_64.rpm
-	sha256sums = 1e55ab2dc7cb5c6838bb97f34aa22699655757d105a33432f0a188693b485fd3
+	source_aarch64 = netmount-1.2.7-aarch64.deb::https://github.com/VirtualHotBar/NetMount/releases/download/v1.2.7/NetMount_1.2.7_arm64.deb
+	sha256sums_aarch64 = b537ddb0bd27107fa7e2f4e3f1fdc87cf81f1dec8b83beff3368ed6683bb2b78
+	source_x86_64 = netmount-1.2.7-x86_64.deb::https://github.com/VirtualHotBar/NetMount/releases/download/v1.2.7/NetMount_1.2.7_amd64.deb
+	sha256sums_x86_64 = 17d6219232d03f948c84d76495e1a5bd5eaade017d67d3dce0ef33085917c6a2
 
 pkgname = netmount-bin
