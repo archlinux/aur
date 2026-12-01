@@ -7,15 +7,17 @@
 export DEBUG_CFLAGS="-g1"
 export DEBUG_CXXFLAGS="-g1"
 
+# check for wallet-engine patch updates at
+# https://github.com/desktop-app/patches/commits/master/wallet-engine.patch
+: ${_wallet_engine_ver:=0.0.7}
+: ${_wallet_engine_patch_commit:=8a28b8433af70771c3d101c776ad837a94bd47ec}
+
 ## options
 : ${_use_sodeps:=false}
 
-: ${_wallet_engine_ver:=0.0.7}
-: ${_wallet_engine_patch_commit:=82ed0c85bc1a1399a66b75ca7a978799c507e2ba}
-
 _pkgname="forkgram"
 pkgname="$_pkgname"
-pkgver=7.4.4
+pkgver=7.4.7
 pkgrel=1
 pkgdesc="Fork of the Telegram Desktop messaging app"
 url="https://github.com/Forkgram/tdesktop"
@@ -91,10 +93,12 @@ source=(
   "$_pkgsrc_wallet_engine.$_pkgext"::"https://github.com/i582/wallet-engine/archive/refs/tags/v${_wallet_engine_ver}.$_pkgext"
   "$_wallet_engine_patch"::"https://github.com/desktop-app/patches/raw/$_wallet_engine_patch_commit/wallet-engine.patch"
 )
-sha256sums=('39c9b437d66412630bac36d9056bdb58cb613cbf275c4300e5faa4f5f5b3f201'
+sha256sums=(
+  '8db56b066ac949333b97b48ba115d61ee5ca349dddc262278843e084ed122e9e'
   'SKIP'
   '96600a6f393a27a0f84a41ad1d6d69f96014edc29e4d907c05e965666b0a66cf'
-  'b40aba82c39a42d0526a85ecfa40d613baa57b1a2d6600e601a42a1576b3b822')
+  '47dcde3477e056de86ba13c8cf55eadf4b1309d0e904bbe06ab0592f0fbe2cfe'
+)
 
 prepare() {
   # fix cmake patching for non-git sources
@@ -169,6 +173,7 @@ package() {
       'libheif.so'
       'libjpeg.so'
       'libjxl.so'
+      'libjxl_cms.so'
       'libjxl_threads.so'
       'liblz4.so'
       'libopenal.so'
@@ -183,6 +188,7 @@ package() {
       'libswresample.so'
       'libswscale.so'
       'libvpx.so'
+      'libwayland-server.so'
       'libxkbcommon.so'
       'libxxhash.so'
       'libz.so'
