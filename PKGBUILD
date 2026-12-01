@@ -2,7 +2,7 @@
 pkgname=kb-indicator-rs
 pkgver=0.1.3
 pkgrel=1
-pkgdesc="Индикатор раскладки клавиатуры в системном трее Wayland (LXQt/labwc)"
+pkgdesc="Keyboard layout indicator in the tray for Wayland (LXQt/labwc); индикатор раскладки клавиатуры в трее"
 arch=('x86_64' 'aarch64')
 url="https://github.com/JageloR/kb-indicator-rs"
 license=('MIT')
