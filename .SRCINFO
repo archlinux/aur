@@ -1,6 +1,6 @@
 pkgbase = r-diffhic
 	pkgdesc = Differential Analyis of Hi-C Data
-	pkgver = 1.44.0
+	pkgver = 1.46.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/diffHic
 	arch = x86_64
@@ -30,7 +30,7 @@ pkgbase = r-diffhic
 	optdepends = r-bsgenome.ecoli.ncbi.20080805
 	optdepends = r-matrix
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/diffHic_1.44.0.tar.gz
-	sha256sums = a276cf80181956187a1068b3801a96eae0497c69ae773441655434cdb7af5c91
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/diffHic_1.46.0.tar.gz
+	sha256sums = 14bfb778d76f80cd9077695933721895fe8b3aafca54abbc0a3d3d5804c429ef
 
 pkgname = r-diffhic
