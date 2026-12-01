@@ -1,6 +1,6 @@
 pkgbase = matebook-e-dsi-dkms
 	pkgdesc = i915 with the DSI fixes for the HUAWEI MateBook E 2023 (DRR-W56) dual link command mode panel
-	pkgver = 1.0.0
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://bbs.archlinux.org/viewtopic.php?id=303555
 	install = matebook-e-dsi-dkms.install
@@ -9,16 +9,18 @@ pkgbase = matebook-e-dsi-dkms
 	makedepends = libarchive
 	depends = dkms
 	optdepends = linux-headers: build against the stock kernel
-	noextract = linux-7.2.3.tar.xz
-	source = https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.2.3.tar.xz
+	noextract = linux-7.3.6.tar.xz
+	source = https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.6.tar.xz
 	source = matebook-e-dsi.patch
 	source = dkms.conf
 	source = Makefile
 	source = zz-matebook-e-dsi-initramfs.hook
-	sha256sums = 8ba259e8e7b13ec6ef0941c8a39ad90b24bd4a4d6c0010ba6bafb794550ecd03
+	source = postinstall.sh
+	sha256sums = 8183d475a76a0faffa92d6cd500af421f589dfd0300a0f1060bb875e11d45723
 	sha256sums = 882842e895d3c8f746d58e895a406519c666a06612d425b3f38cf4ca907e0b04
 	sha256sums = 9235910fe420c8a47588595ffaeba65cbfcf3c31e977c78177dc7b38c227d79b
 	sha256sums = 6ac1507b11f32ec557e27d81315dbc883ae58904cd00f789a7d2cdd13468a1b6
-	sha256sums = 6deef16bacc6bedb394b223d1fcadc35222143c5723fdbc9a251dedb3b50de9a
+	sha256sums = 5485cc8f0220d796fd6278c4fc6c21542f8f93a9e7b176f5ada6a6e8b3826457
+	sha256sums = f60dc44042845664d983bcb1c0720a30fe4e40c9a6d49765f5dd9ee24ba4bc6c
 
 pkgname = matebook-e-dsi-dkms

@@ -1,14 +1,14 @@
 # Maintainer: hocking <hockinglee@gmail.com>
 
 pkgname=matebook-e-dsi-dkms
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 
 # 内核源码版本。i915 是树内模块, 本包把它整个 vendored 出来做树外编译, 所以
 # 这份源码必须与你运行的内核足够接近 —— 同一个 x.y 系列基本没问题, 跨系列
 # (7.2 -> 7.3) 通常会编不过。Arch 升级内核系列时, 改这一行与 pkgver, 重新
 # 生成 .SRCINFO 即可。
-_kernelver=7.2.3
+_kernelver=7.3.6
 
 pkgdesc="i915 with the DSI fixes for the HUAWEI MateBook E 2023 (DRR-W56) dual link command mode panel"
 arch=(x86_64)
@@ -22,13 +22,15 @@ source=("https://cdn.kernel.org/pub/linux/kernel/v${_kernelver%%.*}.x/linux-$_ke
         matebook-e-dsi.patch
         dkms.conf
         Makefile
-        zz-matebook-e-dsi-initramfs.hook)
+        zz-matebook-e-dsi-initramfs.hook
+        postinstall.sh)
 noextract=("linux-$_kernelver.tar.xz")
-sha256sums=('8ba259e8e7b13ec6ef0941c8a39ad90b24bd4a4d6c0010ba6bafb794550ecd03'
+sha256sums=('8183d475a76a0faffa92d6cd500af421f589dfd0300a0f1060bb875e11d45723'
             '882842e895d3c8f746d58e895a406519c666a06612d425b3f38cf4ca907e0b04'
             '9235910fe420c8a47588595ffaeba65cbfcf3c31e977c78177dc7b38c227d79b'
             '6ac1507b11f32ec557e27d81315dbc883ae58904cd00f789a7d2cdd13468a1b6'
-            '6deef16bacc6bedb394b223d1fcadc35222143c5723fdbc9a251dedb3b50de9a')
+            '5485cc8f0220d796fd6278c4fc6c21542f8f93a9e7b176f5ada6a6e8b3826457'
+            'f60dc44042845664d983bcb1c0720a30fe4e40c9a6d49765f5dd9ee24ba4bc6c')
 
 _tree="$pkgname-$pkgver-tree"
 
@@ -64,4 +66,6 @@ package() {
 
 	install -Dm644 "$srcdir/zz-matebook-e-dsi-initramfs.hook" \
 		"$pkgdir/usr/share/libalpm/hooks/zz-matebook-e-dsi-initramfs.hook"
+	install -Dm755 "$srcdir/postinstall.sh" \
+		"$pkgdir/usr/share/matebook-e-dsi-dkms/postinstall.sh"
 }

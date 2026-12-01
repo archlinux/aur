@@ -20,6 +20,6 @@ Operation = Upgrade
 Target = usr/lib/modules/*/vmlinuz
 
 [Action]
-Description = Rebuilding initramfs so it picks up the patched i915...
+Description = Installing the patched i915 and rebuilding initramfs...
 When = PostTransaction
-Exec = /bin/sh -c 'if command -v mkinitcpio >/dev/null 2>&1; then exec mkinitcpio -P; elif command -v dracut-rebuild >/dev/null 2>&1; then exec dracut-rebuild; else echo "==> 未找到 mkinitcpio/dracut, 请手动重建 initramfs"; fi'
+Exec = /usr/share/matebook-e-dsi-dkms/postinstall.sh
