@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=standR
-_pkgver=1.16.0
+_pkgver=1.18.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -20,6 +20,7 @@ depends=(
   r-mclustcomp
   r-patchwork
   r-readr
+  r-rjson
   r-rlang
   r-ruv
   r-ruvseq
@@ -48,8 +49,8 @@ optdepends=(
   r-uwot
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('d46a413020179be1295adc6798b0a38d')
-b2sums=('177278e5b6cc38110745ace488b7434c4996151cf5a99ec12c3a3203d540b0de2cc5a8e516caef89bb14beaace233485b09c4289d146b8e70071066d9657d509')
+md5sums=('79a3e51f151c3c2a71530fd439a4e8a3')
+b2sums=('09feea393772f724e10d5b841b5f48522bc09df81058777d3f2d19338c738580ec4ba713386b567f4736290ed6715b90c76ac767cb38010795af8e2cf2748c51')
 
 build() {
   mkdir build
