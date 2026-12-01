@@ -1,11 +1,10 @@
 pkgbase = discord-phoenix-bin
 	pkgdesc = Discord Phoenix, the unreleased native Rust rewrite of the Discord client (alpha, prebuilt AppImage)
 	pkgver = 0.1.0.2334
-	pkgrel = 1
+	pkgrel = 2
 	url = https://sunbird.tools/
 	arch = x86_64
 	license = LicenseRef-custom
-	depends = fuse3
 	depends = alsa-lib
 	depends = at-spi2-core
 	depends = cairo
