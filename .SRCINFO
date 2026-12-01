@@ -1,6 +1,6 @@
 pkgbase = r-mmdiff2
 	pkgdesc = Statistical Testing for ChIP-Seq data sets
-	pkgver = 1.40.0
+	pkgver = 1.42.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/MMDiff2
 	arch = any
@@ -21,7 +21,7 @@ pkgbase = r-mmdiff2
 	optdepends = r-knitr
 	optdepends = r-mmdiffbamsubset
 	optdepends = r-motifdb
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/MMDiff2_1.40.0.tar.gz
-	sha256sums = 4ae5053a48e64d71e61d4898b25cb2bda820f1f67989a2a35a56fdd098ae461b
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/MMDiff2_1.42.0.tar.gz
+	sha256sums = 839378f4a3d1f3eca5dc550f101deb77bc77072b274481161e077d3f673fd2ff
 
 pkgname = r-mmdiff2
