@@ -1,13 +1,13 @@
 pkgbase = vend
 	pkgdesc = A simple Common Lisp dependency manager.
-	pkgver = 0.3.2
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/fosskers/vend
 	arch = x86_64
 	license = MPL-2.0
 	depends = ecl
 	options = !strip
-	source = https://github.com/fosskers/vend/archive/refs/tags/v0.3.2.tar.gz
-	sha256sums = a6ec2198b8375d08fb0b96e2428b9044e5050316079a49f06621b3855707f2f2
+	source = https://github.com/fosskers/vend/archive/refs/tags/v0.4.0.tar.gz
+	sha256sums = 1807c359e921fad63730e07663bfe51d80153cfda81523c1cbff3e0e5d0a3af3
 
 pkgname = vend

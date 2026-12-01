@@ -1,7 +1,7 @@
 # Contributor: Colin Woodbury <colin@fosskers.ca>
 
 pkgname=vend
-pkgver=0.3.2
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="A simple Common Lisp dependency manager."
 arch=('x86_64')
@@ -12,14 +12,14 @@ makedepends=()
 provides=()
 options=('!strip')
 source=("https://github.com/fosskers/vend/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('a6ec2198b8375d08fb0b96e2428b9044e5050316079a49f06621b3855707f2f2')
+sha256sums=('1807c359e921fad63730e07663bfe51d80153cfda81523c1cbff3e0e5d0a3af3')
 
 build() {
-    cd vend-$pkgver
-    ecl --load build.lisp
+	cd vend-$pkgver
+	ecl --load build.lisp
 }
 
 package() {
-    cd vend-$pkgver
-    install -Dm755 vend -t "$pkgdir/usr/bin"
+	cd vend-$pkgver
+	install -Dm755 vend -t "$pkgdir/usr/bin"
 }
