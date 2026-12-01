@@ -32,8 +32,11 @@ sha256sums=('29f5b702f532f345270e2f7bb8b01ea07dbc6892e34ec8c97a180002794684e3')
 
 prepare() {
   cd "${_pkgname}-${pkgver}"
+
   export GOPATH="${srcdir}"
   go mod download -modcacherw
+
+  mkdir -p build/
 }
 
 build() {
@@ -43,7 +46,7 @@ build() {
   export CGO_CXXFLAGS="${CXXFLAGS}"
   export CGO_LDFLAGS="${LDFLAGS}"
   export GOFLAGS="-buildmode=pie -trimpath -ldflags=-linkmode=external -mod=readonly -modcacherw"
-  go build -ldflags="-s -X main.version=${pkgver}-arch" -o build/ ./cmd/asdf
+  go build -ldflags="-s -X main.version=${pkgver}-arch" -o build ./cmd/asdf
 }
 
 check() {
