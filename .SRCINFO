@@ -1,7 +1,7 @@
 pkgbase = nuclear-player
 	pkgdesc = Streaming music player that finds free music for you.
 	pkgver = 1.56.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://nuclearplayer.com/
 	arch = any
 	license = AGPL-3.0-only
@@ -9,6 +9,7 @@ pkgbase = nuclear-player
 	makedepends = nvm
 	makedepends = rustup
 	makedepends = jq
+	makedepends = git
 	depends = webkit2gtk-4.1
 	depends = libsoup3
 	depends = gtk3
