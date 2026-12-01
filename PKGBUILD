@@ -1,5 +1,6 @@
-# Maintainer: qubeck <qubeck at disroot dot org>
+# Maintainer:
 # Contributor: Dennis Værum <archlinux@varum.dk>
+# Contributor: qubeck <qubeck at disroot dot org>
 
 pkgname=python-togglcli
 _name=${pkgname#python-}
