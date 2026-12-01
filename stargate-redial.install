@@ -1,0 +1,37 @@
+# shellcheck shell=bash
+post_install() {
+  cat <<'MSG'
+==> Stargate SG-1 The Alliance: Redial ist installiert. Start: stargate-redial (oder über das Menü).
+==> Beim ersten Start fragt das Programm nach den Epic Games Terms of Service
+==>   (https://legal.epicgames.com/en-US/epicgames/tos) und richtet
+==>   ~/.local/share/stargate-redial ein; umu lädt dabei Proton (Internet nötig).
+==> Die Spieldateien wurden aus deinen Downloads gebaut: nicht weitergeben oder hochladen.
+==> Sprache: Deutsch (Übersetzung von Gate Wanderers, seit Redial 0.1.8 dabei) oder Englisch:
+==>   stargate-redial --sprache de|en|fr, oder im Spiel unter Options -> Language
+==> Beim Start sucht es höchstens einmal am Tag nach einer neuen Version (signierte Liste auf
+==>   gatewanderers.de, ohne Kennung) und meldet sie nur; aus: stargate-redial --update-check off
+MSG
+}
+
+post_upgrade() {
+  echo '==> Stargate Redial: Spielerordner werden beim nächsten Start mit der neuen Version abgeglichen.'
+  echo '==> Deine Sprache, Grafik- und Toneinstellungen und eigene Spielpfade (z. B. HD-Texturen) bleiben;'
+  echo '==>   neu ab Redial 0.1.8: Options -> Language (Deutsch, Englisch, Französisch).'
+  # $2: die bisherige Version. Bis 0.1.7 gab es kein vorgebackenes Gras; jetzt ist es Vorgabe.
+  if [ -e /opt/stargate-redial/game/System/SGGrassBake.ini ] && [ "$(vercmp "${2:-0}" 0.1.8)" -lt 0 ]; then
+    cat <<'MSG'
+==> Neu: Das Gras in Mission 2 ist vorgebacken (wie bei Redials eigenem Installer). Das Spiel unter
+==>   /opt ist dadurch rund 2,4 GB größer und braucht bis zu 1,4 GB mehr Arbeitsspeicher. Ohne:
+==>   neu bauen mit STARGATE_REDIAL_NO_BAKED_GRASS=1 (z. B. STARGATE_REDIAL_NO_BAKED_GRASS=1 makepkg -si).
+MSG
+  fi
+}
+
+post_remove() {
+  cat <<'MSG'
+==> Stargate Redial ist entfernt. Deine Spielerdaten bleiben liegen:
+==>   ~/.local/share/stargate-redial (Spielstände, Einstellungen und die Wine/Proton-Prefixe,
+==>   zusammen oft mehrere hundert MB). Nicht mehr gebraucht? Von Hand löschen:
+==>   rm -rf ~/.local/share/stargate-redial
+MSG
+}
