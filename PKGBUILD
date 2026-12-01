@@ -3,7 +3,7 @@
 
 _gemname=net-sftp
 pkgname="ruby-${_gemname}"
-pkgver=4.0.0
+pkgver=4.2.1
 pkgrel=1
 pkgdesc="A pure Ruby implementation of the SFTP client protocol"
 arch=(any)
@@ -11,18 +11,19 @@ url=https://github.com/net-ssh/net-sftp
 license=(MIT)
 depends=(ruby ruby-net-ssh)
 checkdepends=(ruby-bundler ruby-minitest ruby-mocha ruby-rake)
-makedepends=(rubygems ruby-rdoc)
+makedepends=(git rubygems ruby-rdoc)
 options=(!emptydirs)
-source=(${url}/archive/v${pkgver}/$_gemname-$pkgver.tar.gz)
-sha256sums=('e4e695e4978f382ac8fd5ab953a09617dd3dd5507056b3a2fd866f31417891a2')
+source=("git+${url}.git#tag=v$pkgver" disable-changelogd.patch)
+sha256sums=('3ec90481ade9ef986b8a13e1024b7fb0a18963834253dc47bc8eb5f56431518e'
+            'd8443e057a73a7f8476ed5e213327329b885bad56a507c5380ddde6e562a308e')
 
 prepare() {
-  cd $_gemname-$pkgver
-  sed -i 's|git ls-files -z|find -print0|' ${_gemname}.gemspec
+  cd $_gemname
+  patch -p1 -N -i "$srcdir/disable-changelogd.patch"
 }
 
 build() {
-  cd "${_gemname}-${pkgver}"
+  cd $_gemname
 
   local _gemdir="$(gem env gemdir)"
 
@@ -65,13 +66,13 @@ build() {
 }
 
 check() {
-  cd $_gemname-$pkgver
+  cd $_gemname
   local _gemdir="$(gem env gemdir)"
   GEM_HOME="tmp_install/${_gemdir}" rake test
 }
 
 package() {
-  cd "${_gemname}-${pkgver}"
+  cd $_gemname
 
   cp --archive --verbose tmp_install/* "${pkgdir}"
 

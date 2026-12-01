@@ -1,6 +1,6 @@
 pkgbase = ruby-net-sftp
 	pkgdesc = A pure Ruby implementation of the SFTP client protocol
-	pkgver = 4.0.0
+	pkgver = 4.2.1
 	pkgrel = 1
 	url = https://github.com/net-ssh/net-sftp
 	arch = any
@@ -9,12 +9,15 @@ pkgbase = ruby-net-sftp
 	checkdepends = ruby-minitest
 	checkdepends = ruby-mocha
 	checkdepends = ruby-rake
+	makedepends = git
 	makedepends = rubygems
 	makedepends = ruby-rdoc
 	depends = ruby
 	depends = ruby-net-ssh
 	options = !emptydirs
-	source = https://github.com/net-ssh/net-sftp/archive/v4.0.0/net-sftp-4.0.0.tar.gz
-	sha256sums = e4e695e4978f382ac8fd5ab953a09617dd3dd5507056b3a2fd866f31417891a2
+	source = git+https://github.com/net-ssh/net-sftp.git#tag=v4.2.1
+	source = disable-changelogd.patch
+	sha256sums = 3ec90481ade9ef986b8a13e1024b7fb0a18963834253dc47bc8eb5f56431518e
+	sha256sums = d8443e057a73a7f8476ed5e213327329b885bad56a507c5380ddde6e562a308e
 
 pkgname = ruby-net-sftp

@@ -1,0 +1,21 @@
+diff --git a/Rakefile b/Rakefile
+index ee79866..91d5be9 100644
+--- a/Rakefile
++++ b/Rakefile
+@@ -19,16 +19,6 @@ name = "net-sftp"
+ require_relative "lib/net/sftp/version"
+ version = Net::SFTP::Version::CURRENT
+ 
+-begin
+-  require "changelogd/rake"
+-rescue LoadError
+-  # A git gem isn't on the load path under plain `rake`, as the release workflow runs it; bundler/setup could clash with the running rake.
+-  require "bundler"
+-  $LOAD_PATH.unshift(*Bundler.definition.specs["changelogd"].flat_map(&:full_require_paths))
+-  require "changelogd/rake"
+-end
+-Changelogd::RakeTasks.new(version_file: "lib/net/sftp/version.rb")
+-
+ namespace :cert do
+   desc "Update public cert from private - only run if public is expired"
+   task :update_public_when_expired do
