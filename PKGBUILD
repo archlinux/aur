@@ -1,8 +1,8 @@
 # Maintainer: Sam M <contact@s-mc.io>
 pkgname=nuvio-desktop-git
 _pkgname=nuvio-desktop
-pkgver=0.1.40_alpha
-pkgrel=2
+pkgver=0.1.41_alpha
+pkgrel=1
 pkgdesc="A modern media hub desktop application (built from git source)"
 arch=('x86_64')
 url="https://github.com/NuvioMedia/NuvioDesktop"
