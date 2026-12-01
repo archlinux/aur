@@ -1,6 +1,6 @@
 pkgbase = python-lancedb
 	pkgdesc = Serverless, low-latency vector database for AI applications
-	pkgver = 0.42.0
+	pkgver = 0.42.1
 	pkgrel = 1
 	url = https://github.com/lancedb/lancedb/tree/main/python
 	arch = x86_64
@@ -38,6 +38,8 @@ pkgbase = python-lancedb
 	depends = libgcc
 	depends = glibc
 	optdepends = python-pylance: pylance
+	optdepends = python-pandas: pandas DataFrame input and output
+	optdepends = python-polars: Polars DataFrame input and output
 	optdepends = python-opentelemetry-api: otel
 	optdepends = python-pytorch: clip
 	optdepends = python-pillow: clip
@@ -66,7 +68,7 @@ pkgbase = python-lancedb
 	optdepends = python-adlfs: azure
 	options = !debug
 	options = !lto
-	source = lancedb-0.42.0.tar.gz::https://github.com/lancedb/lancedb/archive/refs/tags/v0.42.0.tar.gz
-	sha256sums = 61815b0a7262caa6094f42043d64d0657a35a3ef453b595f5083ba8c854e139a
+	source = lancedb-0.42.1.tar.gz::https://github.com/lancedb/lancedb/archive/refs/tags/v0.42.1.tar.gz
+	sha256sums = 44fd290d433ac8c1adc33816e1d4b7e057ff09c229d051052d4101b57d14c639
 
 pkgname = python-lancedb

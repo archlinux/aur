@@ -3,7 +3,7 @@
 
 _name=lancedb
 pkgname=python-$_name
-pkgver=0.42.0
+pkgver=0.42.1
 pkgrel=1
 pkgdesc='Serverless, low-latency vector database for AI applications'
 arch=('x86_64' 'aarch64')
@@ -42,6 +42,8 @@ checkdepends=('python-aiohttp'
               'python-opentelemetry-api'
               'python-pillow')
 optdepends=('python-pylance: pylance'
+            'python-pandas: pandas DataFrame input and output'
+            'python-polars: Polars DataFrame input and output'
 
             'python-opentelemetry-api: otel'
 
@@ -75,7 +77,7 @@ optdepends=('python-pylance: pylance'
             'python-adlfs: azure')
 options=('!debug' '!lto')
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('61815b0a7262caa6094f42043d64d0657a35a3ef453b595f5083ba8c854e139a')
+sha256sums=('44fd290d433ac8c1adc33816e1d4b7e057ff09c229d051052d4101b57d14c639')
 
 prepare() {
   cd "$_name-$pkgver"
@@ -109,4 +111,7 @@ check() {
 package() {
   cd "$_name-$pkgver/python"
   python -m installer --destdir="$pkgdir" dist/*.whl
+  local site
+  site=$(python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
+  rm -- "$pkgdir$site/lancedb/conftest.py"
 }
