@@ -1,6 +1,6 @@
 pkgbase = r-karyoploter
 	pkgdesc = Plot customizable linear genomes displaying arbitrary data
-	pkgver = 1.38.0
+	pkgver = 1.40.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/karyoploteR
 	arch = any
@@ -34,7 +34,7 @@ pkgbase = r-karyoploter
 	optdepends = r-testthat
 	optdepends = r-txdb.hsapiens.ucsc.hg19.knowngene
 	optdepends = r-txdb.mmusculus.ucsc.mm10.knowngene
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/karyoploteR_1.38.0.tar.gz
-	sha256sums = 6385c93de23a6849ce9f065dba335b140b35de2b15501ffc87f32fc1f24581a2
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/karyoploteR_1.40.0.tar.gz
+	sha256sums = 34919dbcceb0c4d2d695e6a816e879512a6dd0009b7cd7494379d0ce99b0710f
 
 pkgname = r-karyoploter
