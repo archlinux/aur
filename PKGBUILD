@@ -2,7 +2,8 @@
 pkgname=kitsas-appimage
 _basename=kitsas
 _reponame=kitupiikki
-pkgver=5.11.1
+pkgver=5.12
+_repotag="v.${pkgver}"
 _repover="${pkgver//_/-}"
 _appimagefile="Kitsas-${_repover}-x86_64.AppImage"
 pkgrel=1
@@ -24,12 +25,12 @@ options=(!strip)
 install=
 changelog=
 source=(
-	"https://github.com/artoh/${_reponame}/releases/download/v${pkgver}/${_appimagefile}"
-	"https://github.com/artoh/${_reponame}/raw/v${pkgver}/${_basename}.desktop"
-	"https://github.com/artoh/${_reponame}/raw/v${pkgver}/${_basename}.png"
+	"https://github.com/artoh/${_reponame}/releases/download/${_repotag}/${_appimagefile}"
+	"https://github.com/artoh/${_reponame}/raw/${_repotag}/${_basename}.desktop"
+	"https://github.com/artoh/${_reponame}/raw/${_repotag}/${_basename}.png"
 )
 noextract=()
-sha256sums=('d8c484566aaea7566b57c9ad0ee935e12ee5fbc4266d77b1d74568bb48ca1f39'
+sha256sums=('e50804d6ad0250b67d527d1eeb88b5f2ab9541fadc903cdbb70cd19dbfce7959'
             'f015743e6b0f79b2f14d6af2a747a3839256288e006175c35ba6a449b4b1687c'
             'ec145dcce45fc98b9e50e0eb4b3ace45dbb5f62c8d678a300076d951ba80336e')
 
