@@ -1,7 +1,7 @@
 # Maintainer: SteamedFish <steamedfish@hotmail.com>
 
 pkgname=onair
-pkgver=4.8
+pkgver=4.9
 pkgrel=1
 pkgdesc="SDR receiver for digital TV (DVB-T/T2, DVB-S/S2, ATSC), DAB+, FM, DRM, ADS-B, GNSS and DMR"
 arch=('x86_64' 'aarch64')
@@ -26,6 +26,7 @@ optdepends=('codec2: FreeDV and M17 speech (dlopened at run time, searched in /u
             'zenity: file dialogs'
             'ardopcf-bin: external ARDOP TNC for Winlink and ARDOP HF sessions (run it separately; OnAir talks to its 8515/8516 ports)'
             'vara-hf: external VARA HF modem for Winlink HF sessions, run under Wine'
+            'speech-dispatcher: "Speak the interface" screen reader (libspeechd.so.2, dlopened at run time; needs a speech engine such as espeak-ng)'
             'soapyrtlsdr: RTL-SDR support through SoapySDR'
             'soapyairspy: Airspy support through SoapySDR'
             'soapysdrplay: SDRplay support through SoapySDR'
@@ -33,6 +34,7 @@ optdepends=('codec2: FreeDV and M17 speech (dlopened at run time, searched in /u
             'onair-avsplus: AVS+ (Guangdian) video for Chinese DTMB TV, decoded natively (dlopened at run time)'
             'faad2: HE-AAC SBR/PS decoding for DAB/DAB+ (dlopened at run time)'
             'libfdk-aac: xHE-AAC (USAC) decoding for DRM (dlopened at run time)'
+            'liblc3: Auracast (Bluetooth LE Audio broadcast) sound (dlopened at run time)'
             'wireshark-qt: View > Wireshark output (pcapng files and the onair-extcap live capture)'
             'wireshark-cli: tshark, the same Wireshark output without the GUI'
             'alsa-lib: ALSA audio output (dlopened at run time)'
@@ -48,10 +50,11 @@ optdepends=('codec2: FreeDV and M17 speech (dlopened at run time, searched in /u
             'libsdrplay: native SDRplay driver (dlopened at run time)'
             'limesuite: native LimeSDR / Lime radios driver (dlopened at run time)'
             'airspyhf-git: native Airspy HF+ driver (dlopened at run time; AUR only, no stable package)'
+            'libperseus-sdr-git: Microtelecom Perseus HF receiver (dlopened at run time; AUR only, no stable package)'
             'libsecret: store credentials for the plugin store (dlopened at run time)')
 conflicts=('onair-bin')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/adswill/OnAir/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('07f765784f59ebf2c6071b06f6bc827394e09532d6461aaef6bdcee8c26fbda6')
+sha256sums=('9bdd7f0c69d3001c47bbf2e5587f20725fdfd430d9959a558a95a9ac4f6bc63b')
 
 prepare() {
     # The udev-rule / blacklist fix-it hints tell the user to run
