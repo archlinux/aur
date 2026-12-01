@@ -1,0 +1,26 @@
+pkgbase = soroi-earshot-bin
+	pkgdesc = A clean volume control for PipeWire and PulseAudio, with Rosé Pine themes (prebuilt binary)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/soroistack/soroi-desktop
+	arch = x86_64
+	license = MIT
+	depends = gcc-libs
+	depends = glibc
+	depends = libglvnd
+	depends = libxkbcommon
+	depends = wayland
+	depends = libx11
+	depends = libxcursor
+	depends = libxi
+	depends = libxrandr
+	depends = libpulse
+	optdepends = pipewire-pulse: use it with PipeWire
+	provides = soroi-earshot
+	conflicts = soroi-earshot
+	conflicts = earshot
+	options = !debug
+	source_x86_64 = earshot-0.1.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/earshot-v0.1.0/earshot-v0.1.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 96dacdc63cccc69d015017e717d7752d611316bcffa1b27bd4e0aa244c669f19
+
+pkgname = soroi-earshot-bin
