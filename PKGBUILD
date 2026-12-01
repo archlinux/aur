@@ -1,6 +1,6 @@
 # Maintainer: Pranav Kannepalli <pranav.kannepalli@gmail.com>
 pkgname=archductor
-pkgver=0.17.7
+pkgver=0.17.8
 pkgrel=1
 pkgdesc="Archductor parallel coding-agent workflow tool built around Git worktrees"
 arch=('x86_64')
@@ -13,7 +13,7 @@ depends=('git' 'github-cli' 'openssh' 'sqlite'
 # rust/cargo build the sidecars; nodejs/pnpm build + bundle the Electron GUI.
 makedepends=('rust' 'cargo' 'pkgconf' 'nodejs' 'pnpm')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e6ac1fc40971444f4ea96cf2f864004f5d74502656f126635e729ec5136b9232')
+sha256sums=('996fe015030c8af51aa8c2d5b5bfe6e43e1b0fc28b06922c22ef51a135d36bf3')
 
 build() {
     cd "conductor-arch-$pkgver"
