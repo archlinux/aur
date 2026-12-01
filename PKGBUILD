@@ -2,7 +2,7 @@
 
 pkgname=python-garminconnect
 _name=garminconnect
-pkgver=0.2.38
+pkgver=0.3.21
 pkgrel=1
 pkgdesc="Python 3 API wrapper for Garmin Connect"
 url="https://github.com/cyberjunky/python-garminconnect"
@@ -10,8 +10,9 @@ license=('MIT')
 arch=('any')
 depends=('python' 'python-garth')
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-poetry-core')
+optdepends=('python-curl_cffi: Cloudflare bypass')
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/${_name}/${_name}-${pkgver}.tar.gz")
-sha256sums=('53f0d73e821dfa9e93731a6a1c81c34e689ce157c2751edd22dd462d4e4f9e04')
+sha256sums=('376582e43f1ba0acdcd4d5215c466b8dafbab2eb8467e2bbfcdfeab6cbe908a1')
 
 build() {
     cd "${_name}-${pkgver}"
