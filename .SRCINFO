@@ -1,6 +1,6 @@
 pkgbase = cursor-cli
 	pkgdesc = CLI tool for Cursor, the AI-first coding agent
-	pkgver = 2026.11.22.1.e9042b2
+	pkgver = 2026.12.01.1.2cce722
 	pkgrel = 1
 	epoch = 1
 	url = https://cursor.com/cli
@@ -16,9 +16,9 @@ pkgbase = cursor-cli
 	source = auto-update-block.patch
 	b2sums = f1dbf9263b11fa275baa3e192de3e29855262dd7d538aa3fd73d28a0e1e3c9b917ae1957e4b3a414e7492edc8f645255ad3df1fdbe83ad67a1c0d8913c141690
 	b2sums = 1928e04c713e13911ea607f84c3e4a2fed1f76af9795503811078f43d2b53c753e28b2233e553fc17e766831800fb0dbc272aad2a80b387f95ba6071d7d4116a
-	source_x86_64 = cursor-cli-2026.11.22-e9042b2-x86_64.tar.gz::https://downloads.cursor.com/lab/2026.11.22-e9042b2/linux/x64/agent-cli-package.tar.gz
-	b2sums_x86_64 = 8ac7350dd767e8cebeeb2b2d7bfef4650a0e45d401e346666b31fa8e31bfc2182b56045ec66a869daed5e9a1469482f55aa980599958a4d0308ca0249b8c5b94
-	source_aarch64 = cursor-cli-2026.11.22-e9042b2-aarch64.tar.gz::https://downloads.cursor.com/lab/2026.11.22-e9042b2/linux/arm64/agent-cli-package.tar.gz
-	b2sums_aarch64 = 68b9037ae69e72652b9a394df88431dbb5e1bd59095255e038015b6c35190d21618459f0dc1fc66a7f5d064ca1604a1d25e69316150e5a23aa2edc3675ec63ec
+	source_x86_64 = cursor-cli-2026.12.01-2cce722-x86_64.tar.gz::https://downloads.cursor.com/lab/2026.12.01-2cce722/linux/x64/agent-cli-package.tar.gz
+	b2sums_x86_64 = 92180e2724e139ef83d91ca90518c7a671bc9672710edba2c4cfb8fd09c312b8938893d4b4ef5e33cd73ae0b52f2e02449feedb138a0e1019e699b78e958ed39
+	source_aarch64 = cursor-cli-2026.12.01-2cce722-aarch64.tar.gz::https://downloads.cursor.com/lab/2026.12.01-2cce722/linux/arm64/agent-cli-package.tar.gz
+	b2sums_aarch64 = c1bdd58f042588132906bc41176ab5c3893d22cc06ad9ed004212acb74243550260f3b223d8f4a6c95fe4983ced7fa49e8a5bf62c6dac152e3b820bbb00c3cfc
 
 pkgname = cursor-cli
