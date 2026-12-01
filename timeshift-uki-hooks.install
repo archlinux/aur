@@ -1,11 +1,12 @@
+# shellcheck shell=bash
 pre_install() {
   rm -f /etc/timeshift/backup-hooks.d/90-backup-uki 2>/dev/null || true
   rm -f /etc/timeshift/restore-hooks.d/90-restore-uki 2>/dev/null || true
 }
 
 pre_upgrade() {
-  rm -f /etc/timeshift/backup-hooks.d/90-backup-uki 2>/dev/null || true
-  rm -f /etc/timeshift/restore-hooks.d/90-restore-uki 2>/dev/null || true
+  : # No-op: pacman reemplaza los hooks atómicamente durante la actualización,
+  # no es necesario (ni recomendable) eliminarlos manualmente aquí.
 }
 
 post_install() {

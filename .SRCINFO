@@ -1,6 +1,6 @@
 pkgbase = timeshift-uki-hooks-git
 	pkgdesc = Hooks inteligentes para Timeshift que sincronizan imágenes UKI (Unified Kernel Images) con snapshots Btrfs
-	pkgver = v3.11.4.r0.ge78aaa1
+	pkgver = v3.11.8.r0.ge786465
 	pkgrel = 1
 	url = https://github.com/jairogaleano/timeshift-uki-hooks
 	install = timeshift-uki-hooks.install
