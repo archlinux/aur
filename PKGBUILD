@@ -2,7 +2,7 @@
 
 _pkgname="scorecard"
 pkgname="${_pkgname}-bin"
-pkgver=5.6.0
+pkgver=5.7.0
 pkgrel=1
 pkgdesc="Security health metrics for Open Source"
 arch=(
@@ -33,9 +33,9 @@ source_aarch64=(
 source_x86_64=(
   "${_url}/releases/download/v${pkgver}/${_pkgsrc//-/_}_linux_amd64.tar.gz"
 )
-sha256sums=('3809c2eb615de4fcbb9dc68915082b80a6959085f246ee96fb7627cd2391a173')
-sha256sums_aarch64=('3eacaceb3fdee6d0ba5df6ede45d1ada73321949029921bb63633802e8ec5951')
-sha256sums_x86_64=('19bde07129450cb65a95c6e3b9f34e034341579e6f0e241546ec3ae6efb2dd9a')
+sha256sums=('48d23800c75ae60d68e6e081f1f91203253417e30c11b161766be1ccf9ac5dd6')
+sha256sums_aarch64=('4e1e472e629689aff5877ddf160e3df0d0bc9a94694342d91b17a5f3f83581e2')
+sha256sums_x86_64=('3b08ec0a8681806c3e744ec9210742a502c7d66f06f25523b70f7128738235d3')
 
 verify() {
   local source_array="source_${CARCH}[0]"
