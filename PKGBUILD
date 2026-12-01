@@ -1,7 +1,7 @@
 # Maintainer: HurricanePootis <hurricanepootis@protonmail.com>
 pkgname=libretro-azahar
-pkgver=2127.0
-pkgrel=2
+pkgver=2127.1
+pkgrel=1
 epoch=1
 pkgdesc="An open-source 3DS emulator project based on Citra."
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('crypto++' 'soundtouch' 'fmt' 'libstdc++' 'libgcc' 'glibc' 'glslang' 'o
 makedepends=('cmake' 'ninja' 'vulkan-headers' 'rapidjson' 'doxygen' 'graphviz' 'nlohmann-json' 'spirv-headers'
 	     'catch2' 'libinih' 'boost')
 source=("$url/releases/download/${pkgver}/azahar-unified-source-$pkgver.tar.xz")
-sha256sums=('c817b4cd96169413165e87809cd5e7135a54f858e327abf60bfa1e55b36f71e7')
+sha256sums=('09e50e7a9e4ed843cb3425cc484b65209d61e5ffd22d68577ce07707580adca5')
 # Azahar 2127.0 now requires ffmpeg 7.1, and there is no submodule or CPM
 # For users who know they want ffmpeg 7.1 functionality, please set _ffmpeg to ON.
 _ffmpeg=OFF
