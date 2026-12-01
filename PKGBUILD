@@ -1,7 +1,7 @@
 # Maintainer: Juliette Cordor
 pkgname=kiri
 pkgver=0.3.0
-pkgrel=2
+pkgrel=3
 pkgdesc='A small, fast container runtime for macOS, Windows and Linux with free Ngrok alternative'
 arch=('x86_64' 'aarch64')
 url='https://runkiri.com/'
@@ -48,7 +48,7 @@ build() {
 }
 
 check() {
-	cd "$srcdir/$_pkgname-$pkgver"
+	cd "$srcdir/$pkgname-$pkgver"
 
 	# for some reason that i cant fathom, this env var being set breaks the tests
 	unset OLDPWD
