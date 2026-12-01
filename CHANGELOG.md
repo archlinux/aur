@@ -9,6 +9,18 @@ If this project saves you or your company time, consider [sponsoring](https://gi
 
 <!-- ## [Unreleased] -->
 
+## [2.27.0] - 2026-12-01
+
+### Added
+- Can edit the Systemd Manger folloing items : Log Leveol, Log Target, and Environmental Variables
+
+### Changed
+- Polish translation
+
+### Fixed
+- When filter was loaded from user saved context, it wasn't displaying any units in some cases
+[Issue 85](https://github.com/plrigaux/sysd-manager/issues/85)
+
 ## [2.26.1] - 2026-11-26
 
 ### Changed
