@@ -1,6 +1,6 @@
 pkgbase = parula
 	pkgdesc = New full-featured desktop email, chat and video conference client.
-	pkgver = 0.9.42
+	pkgver = 0.9.43
 	pkgrel = 1
 	url = https://parula.app
 	arch = any
@@ -12,11 +12,11 @@ pkgbase = parula
 	makedepends = yarn
 	makedepends = jq
 	depends = electron41
-	source = parula-0.9.42.tar.gz::https://github.com/parula-app/parula/archive/refs/tags/v0.9.42.tar.gz
+	source = parula-0.9.43.tar.gz::https://github.com/parula-app/parula/archive/refs/tags/v0.9.43.tar.gz
 	source = parula.js
 	source = parula.sh
-	sha256sums = 4334414ba75bc09e754634444dd2c889a7b91a43e02deabe42fda0eae366ed03
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = d1e4e7e73d690e97039739dd1bf8f1eb046c2fd7e44305b15008ad842a503904
+	sha256sums = b26d94c7ee8fc55d98a0d47a16b2292fec8ddb19cea963bb7a07c6888f333dd6
+	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = parula
