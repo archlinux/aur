@@ -7,7 +7,7 @@ arch=('x86_64')
 url="https://github.com/TypoMustakes/hyprland-toggle-tiling"
 source=("git+https://github.com/TypoMustakes/hyprland-toggle-tiling.git")
 license=('GPL3')
-depends=('hyprland')
+depends=('hyprland' 'nlohmann-json')
 makedepends=('cmake' 'git')
 sha256sums=('SKIP')
 

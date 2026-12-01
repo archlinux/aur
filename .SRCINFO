@@ -8,6 +8,7 @@ pkgbase = hyprland-toggle-tiling-git
 	makedepends = cmake
 	makedepends = git
 	depends = hyprland
+	depends = nlohmann-json
 	source = git+https://github.com/TypoMustakes/hyprland-toggle-tiling.git
 	sha256sums = SKIP
 
