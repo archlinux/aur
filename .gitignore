@@ -1,7 +1,0 @@
-pkg/
-src/
-*.pkg.tar.*
-.cache/
-.codegraph
-.omo/
-deploy/
