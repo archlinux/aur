@@ -1,0 +1,23 @@
+pkgbase = tresor-bin
+	pkgdesc = Terminal interface for HashiCorp Vault and OpenBao
+	pkgver = 0.6.0
+	pkgrel = 1
+	url = https://github.com/tresortui/tresor
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0 OR MIT
+	depends = glibc
+	depends = libgcc
+	provides = tresor
+	conflicts = tresor
+	options = !debug
+	source = tresor-bin-0.6.0-LICENSE-APACHE::https://raw.githubusercontent.com/tresortui/tresor/v0.6.0/LICENSE-APACHE
+	source = tresor-bin-0.6.0-LICENSE-MIT::https://raw.githubusercontent.com/tresortui/tresor/v0.6.0/LICENSE-MIT
+	sha256sums = cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+	sha256sums = 2a55e180829b1ce6df32a09c0c6d6179f5e513b8dbd1e0dcc466a2724a409c34
+	source_x86_64 = tresor-bin-0.6.0-x86_64.tar.gz::https://github.com/tresortui/tresor/releases/download/v0.6.0/tresor-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 2c331fbe72f2f2f0d84a9c8a0f1c3f08cd295f6e912ffc34019e8828b0d8a5b4
+	source_aarch64 = tresor-bin-0.6.0-aarch64.tar.gz::https://github.com/tresortui/tresor/releases/download/v0.6.0/tresor-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 28a33688f7f94ceec593a04ffee1c75d49c5bbc3d0686ae204de47d8a81f2a00
+
+pkgname = tresor-bin
