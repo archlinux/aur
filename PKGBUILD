@@ -1,7 +1,7 @@
 # Maintainer: Federico Cerruti <cerruti.federico@gmail.com>
 
 pkgname=chelsea
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Discover and watch movies and series from your Stremio addons (libadwaita, built-in mpv player)'
 arch=('any')
@@ -37,24 +37,21 @@ optdepends=(
   'org.freedesktop.secrets: keep Stremio sign-in between sessions'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('d1138b96b44a84ec4f7dcf774ba1ac57e7a8d3f7fb2b4e43c9c3c47b1958ffe4')
+sha256sums=('0cd6e8997d0ae1d9111f5b77fe33fb470c00ac282c8189bfc8608d6557d23f33')
 
 prepare() {
   cd Chelsea-$pkgver
-  # Use the GL renderer for the mpv video widget, as the Flatpak does;
-  # it can still be overridden from the environment.
+  # Launcher defaults, all still overridable from the environment:
+  # - the GL renderer for the mpv video widget, as the Flatpak uses
+  # - the system jellyfin-server (and the jellyfin-ffmpeg it depends on) for
+  #   the Stash page, instead of the Flatpak's /app paths
   sed -i "/^sys.path.insert(1, pkgdatadir)/a\\
-os.environ.setdefault('GSK_RENDERER', 'gl')" src/chelsea.in
-  grep -q GSK_RENDERER src/chelsea.in
-
-  # The private Jellyfin server behind the Stash page is looked up at Flatpak
-  # paths; use the system jellyfin-server and the jellyfin-ffmpeg it depends on.
-  sed -i \
-    -e 's|^JELLYFIN = "/app/lib/jellyfin/jellyfin"$|JELLYFIN = "/usr/lib/jellyfin/jellyfin"|' \
-    -e 's|^FFMPEG = "/app/bin/ffmpeg"$|FFMPEG = "/usr/lib/jellyfin-ffmpeg/ffmpeg"|' \
-    src/integrations/jellyfin.py
-  grep -q '^JELLYFIN = "/usr/lib/jellyfin/jellyfin"$' src/integrations/jellyfin.py
-  grep -q '^FFMPEG = "/usr/lib/jellyfin-ffmpeg/ffmpeg"$' src/integrations/jellyfin.py
+os.environ.setdefault('GSK_RENDERER', 'gl')\\
+os.environ.setdefault('CHELSEA_JELLYFIN', '/usr/lib/jellyfin/jellyfin')\\
+os.environ.setdefault('CHELSEA_FFMPEG', '/usr/lib/jellyfin-ffmpeg/ffmpeg')" src/chelsea.in
+  grep -q CHELSEA_FFMPEG src/chelsea.in
+  grep -q 'os.environ.get("CHELSEA_JELLYFIN"' src/integrations/jellyfin.py
+  grep -q 'os.environ.get("CHELSEA_FFMPEG"' src/integrations/jellyfin.py
 }
 
 build() {
