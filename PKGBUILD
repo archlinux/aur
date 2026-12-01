@@ -3,7 +3,7 @@
 
 _pkgname="rbspy"
 pkgname="${_pkgname}-bin"
-pkgver=0.55.0
+pkgver=0.56.0
 pkgrel=1
 pkgdesc="Sampling profiler for Ruby"
 arch=(
@@ -39,8 +39,8 @@ source_x86_64=(
 )
 sha256sums=('efd80fe8f170fd99b66d575ee1c4de9b3914b2ceff6bb607c1156fe7c88a90d6'
             '5705baf37fec97f83ce5e9624118a3479c4b1ed15f56e168c7f020700331a5df')
-sha256sums_aarch64=('0c16ed9e60e882b5291c7ca8ef014f7354357c5449ee866506e935ce4b22f5ee')
-sha256sums_x86_64=('71b9a6ff5f3b53798a8c8132d6e305d7d340fd8a9c7a54bb3eee3e17a345e05e')
+sha256sums_aarch64=('6d44ace4054678a3070cb897ce096233554b9080dfbf9a2ffac593bfa2afb284')
+sha256sums_x86_64=('976623671e227d88b6d94c64f8fde5ad6f500202e098ab92296664fa06c5fd37')
 
 package() {
   local source_array="source_${CARCH}[0]"
