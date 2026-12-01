@@ -1,5 +1,5 @@
 pkgname=pane-bin
-pkgver=2.4.265
+pkgver=2.4.266
 pkgrel=1
 pkgdesc="Terminal-native AI agent manager — any provider, one unified interface"
 arch=(x86_64 aarch64)
@@ -12,8 +12,8 @@ conflicts=("pane")
 provides=(pane)
 
 _appimage="Pane-${pkgver}-linux-${arch}.AppImage"
-source=("${_appimage}::https://github.com/greenfield-inc/Pane/releases/download/v2.4.265/Pane-2.4.265-linux-x86_64.AppImage")
-sha256sums=('50e82c40df9d3bd09f2040bddbe4e6186d170b3a1abb680276c46d64a5576a0f')
+source=("${_appimage}::https://github.com/greenfield-inc/Pane/releases/download/v2.4.266/Pane-2.4.266-linux-x86_64.AppImage")
+sha256sums=('72c7d0cd5b669629e47be8e404b7faa89b89474e96e16ab51990c97dfd69f348')
 noextract=("${_appimage}")
 
 prepare() {
