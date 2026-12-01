@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=miRSM
-_pkgver=2.8.2
+_pkgver=2.10.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -45,8 +45,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('7ed193525a814f85ad2cd809a1b20a67')
-b2sums=('a03d2af12ad7637266087d167b29c0b711c4582df370c7b7ff686cee1150fc85dc36a2fb10cb6fb627530ef407489c227e72ea441e72539a829bb91c4a9d0963')
+md5sums=('0ab726018bd413d29c5f32fbb1470c4c')
+b2sums=('0c0057e097d445a18fb5b997ef68f6a32285867d1dbb2f4f06adcbf0a1fcee04791bc2f52baef04a90f642bf027b454d364a57219e19f60232144d9dab9383d1')
 
 build() {
   mkdir build
