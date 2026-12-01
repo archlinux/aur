@@ -1,0 +1,20 @@
+pkgbase = asmr-git
+	pkgdesc = Zero-server, self-hosted assembly package manager written in pure x86_64 assembly (git)
+	pkgver = 0.3.1.r0.gf35f342
+	pkgrel = 1
+	url = https://github.com/asmrsh/asmr
+	arch = x86_64
+	license = MIT
+	makedepends = git
+	makedepends = python
+	depends = binutils
+	depends = curl
+	depends = tar
+	provides = asmr
+	conflicts = asmr
+	options = !strip
+	options = !debug
+	source = git+https://github.com/asmrsh/asmr.git
+	sha256sums = SKIP
+
+pkgname = asmr-git
