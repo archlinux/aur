@@ -12,7 +12,7 @@ makedepends=('cargo')
 conflicts=('sax-git')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c792f533763abb2bf26899f6bc6c243da646304ba14b8e1a57cada2880fd1998')
+sha256sums=('0fef6a8d346c5704a8fa9a8cc72e89ddd01155ae7781e9704776ec3d28a1a274')
 
 prepare() {
   cd "$pkgname-$pkgver"
