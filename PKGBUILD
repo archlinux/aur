@@ -9,7 +9,7 @@ pkgname=(
   "${pkgbase}-common"
   "${_binname[@]}"
 )
-pkgver=2.33.0
+pkgver=2.34.0
 pkgrel=1
 pkgdesc="gRPC to JSON proxy generator following the gRPC HTTP spec"
 arch=(
@@ -28,7 +28,7 @@ _pkgsrc="${pkgbase}-${pkgver}"
 source=(
   "${_url}/archive/refs/tags/v${pkgver}/${_pkgsrc}.tar.gz"
 )
-sha256sums=('def13ecd860971cf79010ff6993b0fbca983ec10277477669aae5eb9b798cd35')
+sha256sums=('59fe2f2c366ee75af803a3d9044fa2363a026211cb6fa582d2b80289eebf1c8b')
 
 prepare() {
   export GOMODCACHE="${srcdir}/go-mod-cache"
