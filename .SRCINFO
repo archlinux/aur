@@ -14,7 +14,7 @@ pkgbase = python-amazon.ion
 	depends = python
 	source = git+https://github.com/amazon-ion/ion-python.git#tag=v0.16.0
 	source = git+https://github.com/amazon-ion/ion-c.git
-	b2sums = efa3b171f84632c765562223dacdc13486890c1c5c408f04428897835433ef8a4598ed6bf2d6e4fceb8614613e2778259d94e61f30acc5c0d5e9ef4a29a3ce17
+	b2sums = 5bab49739d6e62391aa9ff9c48a4a7689fc68d91a4086a01297f8261d90c811f64dae96c7dd149f2a6bdf2c1a6e835924dc5f3e2d801d121c906eddb253237e1
 	b2sums = SKIP
 
 pkgname = python-amazon.ion
