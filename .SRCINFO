@@ -1,15 +1,15 @@
 pkgbase = dockit-bin
 	pkgdesc = Agentic desktop GUI client for Elasticsearch, OpenSearch, DynamoDB, MongoDB & EasySearch. Natural language queries, visual management, and monitoring. Privacy-first. Open source.
-	pkgver = 2.0.4
+	pkgver = 2.0.5
 	pkgrel = 1
 	url = https://www.geekfun.club/products/dockit/
 	arch = x86_64
 	license = Apache-2.0
 	depends = gtk3
 	depends = webkit2gtk-4.1
-	provides = dockit=2.0.4
+	provides = dockit=2.0.5
 	conflicts = dockit
-	source = dockit-2.0.4.rpm::https://github.com/geek-fun/dockit/releases/download/v2.0.4/DocKit-2.0.4-1.x86_64.rpm
-	sha256sums = b58f5336844145cba647ebc9befce6c9f6973ad05453b2a89f4051b5f6820d77
+	source = dockit-2.0.5.deb::https://github.com/geek-fun/dockit/releases/download/v2.0.5/DocKit_2.0.5_amd64.deb
+	sha256sums = b2463b7e5645ac1c696a9c9b0bdb3961eed6e4fa6516208fdd14a8300b75e526
 
 pkgname = dockit-bin
