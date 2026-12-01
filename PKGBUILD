@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=INSPEcT
-_pkgver=1.42.0
+_pkgver=1.44.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -37,8 +37,8 @@ optdepends=(
   r-rmarkdown
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('34f40da4fee2563ed3cb5e696bbc3063')
-b2sums=('ff71748ebf1afd9283846721547aa82bdb2a7d4e8b57c05f2d0f9dba9dc02fca340ece94fa082596962499a477cd68662f1e43f820f69f6038307f8dd70c4b12')
+md5sums=('59b27f5591a89f2f297b07d7962369dc')
+b2sums=('b8363aacd9ec0f1749f83d71b626e7be120390e93ed29786d97f32a6df137dee59502d86547ee849ef39307ce595184b601db98476e396814802c03df515f227')
 
 build() {
   mkdir build
