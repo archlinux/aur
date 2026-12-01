@@ -1,6 +1,6 @@
 pkgbase = r-roxygen2
 	pkgdesc = In-Line Documentation for R
-	pkgver = 8.1.1
+	pkgver = 8.1.2
 	pkgrel = 1
 	url = https://cran.r-project.org/package=roxygen2
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = r-roxygen2
 	optdepends = r-s7
 	optdepends = r-testthat
 	optdepends = r-yaml
-	source = https://cran.r-project.org/src/contrib/roxygen2_8.1.1.tar.gz
-	sha256sums = 9647718fc8f1ff31f5aee8e8cc0648a28c65d14f2e4f69019fe5f4e43728ed21
+	source = https://cran.r-project.org/src/contrib/roxygen2_8.1.2.tar.gz
+	sha256sums = bb14988abbeb2732fa2f36ee70088ad38ea9fe3e2e0ebe5cf7cc14d598a55e42
 
 pkgname = r-roxygen2
