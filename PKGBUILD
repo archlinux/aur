@@ -3,7 +3,7 @@
 
 pkgname=media-crawler-git
 pkgver=r859.6b1f169
-pkgrel=7
+pkgrel=8
 # Commit pinned for reproducible builds; lilac moves it forward via
 # pre_build_script (see lilac.yaml). Source of truth: upstream main branch.
 _commit='6b1f1693af27026be53044c6f091859c158e7c7b'
@@ -60,6 +60,7 @@ source=(
   "mediacrawler::git+https://github.com/NanmiCoder/MediaCrawler.git#commit=$_commit"
   'arch-paths.patch'
   'arch-webui.patch'
+  'arch-cdp-fallback.patch'
   'media-crawler'
   'media-crawler.install'
   'media-crawler-web.service'
@@ -70,6 +71,7 @@ source=(
 sha512sums=('SKIP'
             'a08d5647cb06f2ae040244cc431fa5b50c086386d9a51932587e2a470ce56c8ddc790b02c07291b9c19d89fadb6c09a64525b15d78625a0de4415159f75c58cc'
             '7bad3acd06838f536150fb5dfdb21ca1b571b612bcf39dcdd70ee372d613d7fa5b7cd1fc08553af9ccd391a7c91c537a16fc7df3cf2aca97f6a098fe1492fc4b'
+            '3217e8f4abb9cc10824d913bc3d9817c1f592dc963becf11b61b03e9825181485c35e2a763504ba6b722d0f0697bcb082615b7b9e71f232a547eb0910c29aff7'
             '685d4532bf99ba4bd616dbb5a778249b80710e69032f21b37435902cd7c69e902f7a083432cd3743f0f0792ce20a4dcd32f5b21bc33d5d503a00d043a381d53c'
             'f092caa2d0eb03b432527e3ac3fb24de0d2fc0688f277f5c0945855b6882423f8e6521f238c4e7d393c26d1a4b808a7f6206f4a4b4770ae3e0802d510c327c33'
             '657da161597fdf457b7ee8c8438f7bad1f00d26b79fcb35bf857af22b51345ddeead828700f4aac158cd483c8fc292190bb26658c164708512eea12a484f3775'
@@ -86,6 +88,7 @@ prepare() {
   cd "$srcdir/mediacrawler"
   patch -p1 -i "$srcdir/arch-paths.patch"
   patch -p1 -i "$srcdir/arch-webui.patch"
+  patch -p1 -i "$srcdir/arch-cdp-fallback.patch"
   python -c 'from pathlib import Path; p = Path("webui/package-lock.json"); p.write_text(p.read_text().replace("https://registry.npmmirror.com/", "https://registry.npmjs.org/"))'
   rm -rf .github test tests node_modules
   rm -f .pre-commit-config.yaml package.json package-lock.json pyproject.toml \

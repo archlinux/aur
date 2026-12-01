@@ -1,7 +1,7 @@
 pkgbase = media-crawler-git
 	pkgdesc = Multi-platform social media crawler with a web interface, for non-commercial learning
 	pkgver = r859.6b1f169
-	pkgrel = 7
+	pkgrel = 8
 	url = https://github.com/NanmiCoder/MediaCrawler
 	install = media-crawler.install
 	arch = any
@@ -50,6 +50,7 @@ pkgbase = media-crawler-git
 	source = mediacrawler::git+https://github.com/NanmiCoder/MediaCrawler.git#commit=6b1f1693af27026be53044c6f091859c158e7c7b
 	source = arch-paths.patch
 	source = arch-webui.patch
+	source = arch-cdp-fallback.patch
 	source = media-crawler
 	source = media-crawler.install
 	source = media-crawler-web.service
@@ -59,6 +60,7 @@ pkgbase = media-crawler-git
 	sha512sums = SKIP
 	sha512sums = a08d5647cb06f2ae040244cc431fa5b50c086386d9a51932587e2a470ce56c8ddc790b02c07291b9c19d89fadb6c09a64525b15d78625a0de4415159f75c58cc
 	sha512sums = 7bad3acd06838f536150fb5dfdb21ca1b571b612bcf39dcdd70ee372d613d7fa5b7cd1fc08553af9ccd391a7c91c537a16fc7df3cf2aca97f6a098fe1492fc4b
+	sha512sums = 3217e8f4abb9cc10824d913bc3d9817c1f592dc963becf11b61b03e9825181485c35e2a763504ba6b722d0f0697bcb082615b7b9e71f232a547eb0910c29aff7
 	sha512sums = 685d4532bf99ba4bd616dbb5a778249b80710e69032f21b37435902cd7c69e902f7a083432cd3743f0f0792ce20a4dcd32f5b21bc33d5d503a00d043a381d53c
 	sha512sums = f092caa2d0eb03b432527e3ac3fb24de0d2fc0688f277f5c0945855b6882423f8e6521f238c4e7d393c26d1a4b808a7f6206f4a4b4770ae3e0802d510c327c33
 	sha512sums = 657da161597fdf457b7ee8c8438f7bad1f00d26b79fcb35bf857af22b51345ddeead828700f4aac158cd483c8fc292190bb26658c164708512eea12a484f3775

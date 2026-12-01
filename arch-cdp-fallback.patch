@@ -1,0 +1,63 @@
+--- a/tools/cdp_browser.py	2026-12-01 15:09:26.032285426 +0800
++++ b/tools/cdp_browser.py	2026-12-01 15:10:22.476519452 +0800
+@@ -108,7 +108,9 @@
+         try:
+             if config.CDP_CONNECT_EXISTING:
+                 # Connect to an existing browser that already has remote debugging enabled
+-                return await self._connect_existing_browser(playwright, playwright_proxy, user_agent)
++                return await self._connect_existing_browser(
++                    playwright, playwright_proxy, user_agent, headless=headless
++                )
+ 
+             # 1. Detect browser path
+             browser_path = await self._get_browser_path()
+@@ -143,6 +145,7 @@
+         playwright: Playwright,
+         playwright_proxy: Optional[Dict] = None,
+         user_agent: Optional[str] = None,
++        headless: bool = False,
+     ) -> BrowserContext:
+         """
+         Connect to an existing browser that already has remote debugging enabled.
+@@ -158,9 +161,10 @@
+             "chrome://inspect/#remote-debugging"
+         )
+ 
+-        # Wait for the browser's CDP port to become available
+-        # The user may need time to enable remote debugging or confirm the connection dialog
+-        timeout = config.BROWSER_LAUNCH_TIMEOUT
++        # Wait briefly for an already-running browser with remote debugging enabled.
++        # In headless / service contexts there is usually no such browser, so we
++        # fall back to launching our own browser instead of waiting 60s and failing.
++        timeout = min(config.BROWSER_LAUNCH_TIMEOUT, 5)
+         utils.logger.info(
+             f"[CDPBrowserManager] Waiting up to {timeout}s for browser CDP connection..."
+         )
+@@ -169,21 +173,16 @@
+             if await self._test_cdp_connection(self.debug_port):
+                 connected = True
+                 break
+-            if i % 5 == 0 and i > 0:
+-                utils.logger.info(
+-                    f"[CDPBrowserManager] Still waiting for browser... ({i}s elapsed) "
+-                    "Please enable remote debugging: chrome://inspect/#remote-debugging"
+-                )
+             await asyncio.sleep(1)
+ 
+         if not connected:
+-            raise RuntimeError(
+-                f"Cannot connect to existing browser on port {self.debug_port} "
+-                f"after waiting {timeout}s. Please ensure:\n"
+-                "  1. Your browser is running\n"
+-                "  2. Remote debugging is enabled (chrome://inspect/#remote-debugging)\n"
+-                f"  3. The debug port is {self.debug_port} (configure via CDP_DEBUG_PORT)"
++            utils.logger.info(
++                "[CDPBrowserManager] No existing CDP browser found; launching a new one"
+             )
++            browser_path = await self._get_browser_path()
++            self.debug_port = self.launcher.find_available_port(config.CDP_DEBUG_PORT)
++            await self._launch_browser(browser_path, headless)
++            self._register_cleanup_handlers()
+ 
+         # Connect via CDP (reuse existing method)
+         await self._connect_via_cdp(playwright)

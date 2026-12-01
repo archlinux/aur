@@ -29,6 +29,7 @@ SPDX-License-Identifier = "0BSD"
 path = [
     "arch-paths.patch",
     "arch-webui.patch",
+    "arch-cdp-fallback.patch",
 ]
 SPDX-FileCopyrightText = "lucas"
 SPDX-License-Identifier = "0BSD"
