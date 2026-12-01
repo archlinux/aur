@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=netcatty
 _pkgname=Netcatty
-pkgver=1.1.96
+pkgver=1.1.97
 _electronversion=45
 _nodeversion=24
 pkgrel=1
@@ -16,7 +16,6 @@ license=('GPL-3.0-or-later')
 depends=(
 	"electron${_electronversion}"
 	'nodejs'
-	'imagemagick'
 )
 makedepends=(
 	'npm'
@@ -24,15 +23,16 @@ makedepends=(
 	'git'
 	'gendesk'
 	'jq'
+	'imagemagick'
 )
 source=(
 	"${pkgname}-${pkgver}.tar.gz::${_ghurl}/archive/refs/tags/v${pkgver}.tar.gz"
 	"${pkgname}.js"
 	"${pkgname}.sh"
 )
-sha256sums=('37c261403aabc7ee184a65383b8bc61290531476a5585ff12d2f991b4e15f1d9'
-            '4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
-            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+sha256sums=('2d86293fb322250f59668abba79129b57ae019e12650c0012f49d97f6a99ce01'
+			'4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
+			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_project_dir() {
 	local _d _f _t _bt= _best= _bs=0
 	while IFS= read -r _d; do
@@ -95,12 +95,14 @@ _set_npm_build_env() {
 	mkdir -p "${HOME}" "${npm_config_cache}" "${COREPACK_HOME}"
 }
 _generate_icons() {
-	local _sizes=(16 24 32 48 64 96 128 256 512 1024) _src="$(_get_project_dir)/assets/icon.png" _s
+	local _src="$(_get_project_dir)/build/icons/512x512.png" _s _max _last=0 _sizes=()
+	_max=$(magick identify -format '%[fx:min(w,h)]' "${_src}") || return 1
+	for (( _s=16; _s<=_max; _s*=2 )); do
+		_sizes+=("$_s"); _last=$_s; (( _s<=64 && _s*3/2<=_max )) && { _sizes+=("$((_s*3/2))"); _last=$((_s*3/2)); }
+	done
+	(( _max > _last )) && _sizes+=("$_max")
 	for _s in "${_sizes[@]}"; do
-		install -d "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps"
-		magick "${_src}" -background none -filter Lanczos -resize "${_s}x${_s}" \
-			-strip -define png:compression-level=9 \
-			"${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/${pkgname}.png"
+		install -d "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps"; magick "${_src}" -background none -filter Lanczos -resize "${_s}x${_s}^" -gravity center -extent "${_s}x${_s}" -strip -define png:compression-level=9 "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/${pkgname%-git}.png"
 	done
 }
 prepare() {
@@ -120,6 +122,10 @@ prepare() {
 	_set_electron_build_env
 	_set_npm_build_env
 	jq --arg ver "${SYSTEM_ELECTRON_VERSION}" '.devDependencies.electron = $ver' package.json > package.json.tmp && mv package.json.tmp package.json
+	cat > noop-hook.cjs << 'EOF'
+module.exports = function() {};
+module.exports.default = module.exports;
+EOF
 	export NODE_ENV=development
 	npm install
 	npm add async-exit-hook
@@ -132,7 +138,9 @@ build() {
 	export NODE_ENV=production
 	export NODE_OPTIONS=--disable-warning=DEP0190
 	npm run build:preload
+	npm run prebuild
 	npm run build:plugin-packages
+	npm run build:plugin-runtime-deps
 	npx vite build
 	local _archbuild=$([[ "${CARCH}" == "aarch64" ]] && echo arm64 || echo x64)
 	npx electron-rebuild --force --arch "${_archbuild}" -w "node-pty,@serialport/bindings-cpp"
