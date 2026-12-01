@@ -1,0 +1,5 @@
+[artcraft-lightcraft-bin]
+source = "github"
+github = "storytold/lightcraft"
+prefix = "v"
+use_latest_release = true
