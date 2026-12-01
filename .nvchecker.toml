@@ -1,3 +1,7 @@
+[__config__]
+oldver = "oldver.json"
+newver = "newver.json"
+
 [codenomad-bin]
 source = "github"
 github = "NeuralNomadsAI/CodeNomad"
