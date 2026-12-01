@@ -1,0 +1,22 @@
+--- a/torch_einops_utils/stable.py
++++ b/torch_einops_utils/stable.py
+@@ -234,5 +234,19 @@
+ def soft_target_binary_cross_entropy(z_s, z_t, reduction = 'none'):
+     return _reduce(_SoftTargetBinaryCrossEntropy.apply(z_s, z_t), reduction)
+ 
++def kl_divergence(p, q):
++    """Use the stable kernels for Bernoulli and categorical distributions."""
++    from torch.distributions import Bernoulli, Categorical
++    from torch.distributions import kl_divergence as torch_kl_divergence
++
++    if type(p) is Bernoulli and type(q) is Bernoulli:
++        return bernoulli_kl(*torch.broadcast_tensors(p.logits, q.logits))
++
++    if (type(p) is Categorical and type(q) is Categorical
++            and p.logits.shape[-1] == q.logits.shape[-1]):
++        return categorical_kl(*torch.broadcast_tensors(p.logits, q.logits))
++
++    return torch_kl_divergence(p, q)
++
+ # Barron, Gnanapragasam & Tschannen. A Fix for Softmax and Cross-Entropy. 2026.
+ # https://jonbarron.info/softmaxfix/

@@ -28,9 +28,11 @@ checkdepends=(
     'python-setuptools'
 )
 source=("$pkgname-$_commit.tar.gz::$url/archive/$_commit.tar.gz"
-        "stable-$_stable_commit.py::https://raw.githubusercontent.com/lucidrains/torch-einops-utils/$_stable_commit/torch_einops_utils/stable_softmax.py")
+        "stable-$_stable_commit.py::https://raw.githubusercontent.com/lucidrains/torch-einops-utils/$_stable_commit/torch_einops_utils/stable_softmax.py"
+        "restore-stable-kl-dispatch.patch")
 sha256sums=('7465ea3d8710da3557e1f1ade666948f8f017aad86a3e0b11afd3cb212305ffb'
-            'dea44e66a42cdbc01637615facdcf450bdda9c456c5633d4ec69fefbe0b55224')
+            'dea44e66a42cdbc01637615facdcf450bdda9c456c5633d4ec69fefbe0b55224'
+            '49d4c0dc45bb7f52962e51453aeea4414ade039c49a32c37cec0e05cc25bf1bc')
 
 prepare() {
     cd "$_name-$_commit"
@@ -38,6 +40,7 @@ prepare() {
     # Restore the implementation from its immediate upstream parent.
     test ! -e torch_einops_utils/stable.py
     install -m644 "$srcdir/stable-$_stable_commit.py" torch_einops_utils/stable.py
+    patch -Np1 -i "$srcdir/restore-stable-kl-dispatch.patch"
 }
 
 build() {
