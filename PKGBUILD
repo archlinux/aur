@@ -1,7 +1,7 @@
 # Maintainer: byrdltd <byrdltd@users.noreply.github.com>
 
 pkgname=whysync
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="Live one-way folder mirror: waits for unplugged disks, holds mass deletions, keeps a trash"
 arch=('any')
@@ -12,7 +12,7 @@ optdepends=('libnotify: desktop notifications')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 install=whysync.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('8514c4fdbaf171c18a6e217e61af6a927e0316a8062c858d4ed2b8849bb8f3af')
+sha256sums=('f7d296768faa95dd07eed9cbe8ab57e4be2c1c8e6f3dee79ca30c4a47af9378a')
 
 _appid=com.github.byrdltd.whysync
 
