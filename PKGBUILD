@@ -1,7 +1,7 @@
 # Maintainer:  Cam Webb <cw@camwebb.info>
 # Contributor: Daniel Biehl <dbiehl@live.de>
 # Contributor: Daniël de Kok <me@danieldk.eu>
-# Contributor: Brendan Abolivier <brendan@cozycloud.cc>
+# Contributor: Brendan Abolivier <brendan@cozycloud.cc> 
 pkgname=xqilla
 pkgver=2.3.4
 pkgrel=5
