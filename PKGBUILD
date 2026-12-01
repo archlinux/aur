@@ -1,6 +1,6 @@
 # Maintainer: FrogSnot
 pkgname=fieldcraft-bin
-pkgver=0.9.0
+pkgver=0.9.1
 pkgrel=1
 pkgdesc='Open-source finite-element / CAE modeler: mesh, set up, solve and export decks (binary release)'
 arch=(x86_64)
@@ -19,7 +19,7 @@ options=(!strip !debug)
 provides=("fieldcraft=$pkgver")
 conflicts=(fieldcraft)
 source=("https://github.com/tangency-labs/fieldcraft/releases/download/v$pkgver/fieldcraft-$pkgver-linux-$CARCH.tar.gz")
-sha256sums=('f8b3b43436100e7c153410b88fbf70abb5e91f4b1881bb86f5755c64e0693dd7')
+sha256sums=('c3528df00129e095ce4cab5c6b31e848e66c44b1c685d142475cbd310ff90c7b')
 
 package() {
   cd "fieldcraft-$pkgver-linux-$CARCH"
