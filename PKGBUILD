@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=rGREAT
-_pkgver=2.10.0
+_pkgver=2.16.0
 pkgname=r-${_pkgname,,}
-pkgver=2.10.0
+pkgver=2.16.0
 pkgrel=1
 pkgdesc='Client for GREAT Analysis'
 arch=('any')
@@ -48,7 +48,7 @@ optdepends=(
   r-uniprotkeywords
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('33cd82411d149fc8d3200fb376e902908e89f9133f8bbab1026084d0fde40fba')
+sha256sums=('0aecaa57c776e934617b7119028a89f705ab4cd819fe32e27ac45bcd930b6276')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
