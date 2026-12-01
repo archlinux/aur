@@ -1,4 +1,5 @@
 # Maintainer: Manish Khadka <manish.khadka@tutanota.com>
+# Keywords: envoy envoy-proxy service-mesh tetrate
 
 pkgname=func-e
 pkgver=1.6.0
