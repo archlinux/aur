@@ -1,6 +1,6 @@
 # Maintainer: Kemel Zaidan <kemelzaidan@gmail.com>
 pkgname=gh-dash
-pkgver=4.26.3
+pkgver=4.27.0
 pkgrel=1
 pkgdesc="A beautiful CLI dashboard extension for GitHub to display pull requests and issues with filters you care about"
 arch=("i686" "x86_64" "armv6h" "aarch64")
@@ -11,7 +11,7 @@ optdepends=("ttf-font-nerd: icons support")
 depends=("glibc" "github-cli>=2.0.0")
 options=("strip" "buildflags")
 source=("${url}/archive/refs/tags/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('bed2fb9d856ba15c721d32a8c62f49aefe0ab869703e5941e447e287705c3a60')
+sha256sums=('d2271ac65fd2719d080560e1b5a86804f6095b903ec62beaf5fea213838ec156')
     
 prepare(){
     cd "${pkgname}-${pkgver}"
