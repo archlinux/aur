@@ -26,3 +26,23 @@ EOF
 post_upgrade() {
   post_install
 }
+
+post_remove() {
+  cat <<'EOF'
+
+MediaCrawler data was intentionally kept on removal:
+  service data:  /var/lib/media-crawler
+                 (sqlite_tables.db, data/, browser_data/ with login profiles)
+  config:        /etc/media-crawler/media-crawler.conf
+                 (a backup= file, so pacman left it as .pacsave)
+  CLI data:      the working directory you ran media-crawler from,
+                 e.g. ~/MediaCrawler (data/, browser_data/, sqlite_tables.db)
+  system user:   "media-crawler" (sysusers-managed; left in place)
+
+Remove them yourself if you no longer need them, e.g.:
+  sudo rm -rf /var/lib/media-crawler /etc/media-crawler
+  sudo userdel media-crawler
+  rm -rf ~/MediaCrawler
+
+EOF
+}
