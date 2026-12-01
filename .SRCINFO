@@ -1,0 +1,18 @@
+pkgbase = stoat-bin
+	pkgdesc = The database client for people who don't leave the terminal
+	pkgver = 0.14.7
+	pkgrel = 1
+	url = https://github.com/jxdones/stoat
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	provides = stoat
+	conflicts = stoat
+	options = !debug
+	source_x86_64 = stoat-bin-0.14.7-x86_64.tar.gz::https://github.com/jxdones/stoat/releases/download/v0.14.7/stoat_0.14.7_linux_amd64.tar.gz
+	sha256sums_x86_64 = 210c0901c2ce843b6b8045a0337be4b126c1029ac23f98692a1c9b1b87f8510d
+	source_aarch64 = stoat-bin-0.14.7-aarch64.tar.gz::https://github.com/jxdones/stoat/releases/download/v0.14.7/stoat_0.14.7_linux_arm64.tar.gz
+	sha256sums_aarch64 = 80ddc0993c33283f646a655ee6107a6b71fd77bd08f3ca7614e682453c9209b2
+
+pkgname = stoat-bin
