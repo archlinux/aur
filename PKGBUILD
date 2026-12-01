@@ -3,7 +3,7 @@
 # AUR package built from source. scripts/aur.sh fills in pkgver and the
 # checksum of the release tarball and writes .SRCINFO; see docs/RELEASE.md.
 pkgname=virsh-tui
-pkgver=0.3.1
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Keyboard-driven terminal UI for libvirt/virsh with vim keys and live graphs"
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ optdepends=('virt-install: the new domain wizard'
 # The release profile already strips the binary: a -debug package would be empty.
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('e6a1f1b4dc1fb55ec6a95e1b2fa457f990a90ced586f490941edb650fae403db')
+sha256sums=('79461ae83f3fa7ec205d8c66c026d41d09dc7005e184e876ca820fff9a30f63b')
 
 prepare() {
   cd "$pkgname-$pkgver"
