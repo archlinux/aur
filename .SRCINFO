@@ -1,6 +1,6 @@
 pkgbase = filen-desktop-bin
 	pkgdesc = Desktop client including Syncing, Virtual Drive mounting, S3, WebDAV, File Browsing, Chats, Notes, Contacts and more.
-	pkgver = 3.0.54
+	pkgver = 3.0.55
 	pkgrel = 1
 	url = https://filen.io/
 	arch = aarch64
@@ -8,17 +8,17 @@ pkgbase = filen-desktop-bin
 	license = AGPL-3.0-only
 	depends = electron43
 	depends = rclone
-	provides = filen-desktop-bin=3.0.54
+	provides = filen-desktop-bin=3.0.55
 	conflicts = filen-desktop
 	options = !strip
 	options = !emptydirs
 	source = filen-desktop.js
 	source = filen-desktop.sh
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = d1e4e7e73d690e97039739dd1bf8f1eb046c2fd7e44305b15008ad842a503904
-	source_aarch64 = filen-desktop-3.0.54-aarch64.deb::https://github.com/FilenCloudDienste/filen-desktop/releases/download/v3.0.54/Filen_linux_arm64.deb
-	sha256sums_aarch64 = 717a9c528ab3fb2e2ded586228f3874c2869c919ddc28cd47a62307132d95db2
-	source_x86_64 = filen-desktop-3.0.54-x86_64.deb::https://github.com/FilenCloudDienste/filen-desktop/releases/download/v3.0.54/Filen_linux_amd64.deb
-	sha256sums_x86_64 = 7cc53078e97cd4300aa9f1428ee9b73f53c1b01744a576b3a55570513b396226
+	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	source_aarch64 = filen-desktop-3.0.55-aarch64.deb::https://github.com/FilenCloudDienste/filen-desktop/releases/download/v3.0.55/Filen_linux_arm64.deb
+	sha256sums_aarch64 = 3c80c176bcc7d5526416a01be22554d0f10bf1ce01e8cc4e0b2e4ebcc50ba9b2
+	source_x86_64 = filen-desktop-3.0.55-x86_64.deb::https://github.com/FilenCloudDienste/filen-desktop/releases/download/v3.0.55/Filen_linux_amd64.deb
+	sha256sums_x86_64 = 3e12935b7467dbde6c5e6f7b1a2592ff8503969676a5940dac5dea1a78b512c7
 
 pkgname = filen-desktop-bin
