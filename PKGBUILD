@@ -1,7 +1,7 @@
 # Maintainer: Marek Mahut <marek@mahut.dev>
 
 pkgname=badfish
-pkgver=1.10.0
+pkgver=1.10.1
 pkgrel=1
 pkgdesc="Redfish-based API tool for managing bare-metal systems via out-of-band management"
 arch=('any')
@@ -25,7 +25,7 @@ makedepends=(
     'python-setuptools'
 )
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/quadsproject/badfish/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('1754ced50182d4e03c4001f0d0504bd2b2bae533f6b4cdc3e16921a8d9613d47')
+sha256sums=('2f14d48b19bac3d39a4902ed6726ff984e4a255b810746f91df8bf14323978bd')
 
 build() {
     cd "${pkgname}-${pkgver}"
