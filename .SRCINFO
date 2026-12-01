@@ -1,0 +1,27 @@
+pkgbase = scampi
+	pkgdesc = SSH/SFTP/RDP connection manager with a native Qt UI and Rust core
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/milkyicedtea/scampi
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = cargo
+	makedepends = rust
+	makedepends = pkgconf
+	makedepends = qcoro
+	depends = qt6-base
+	depends = qt6-svg
+	depends = dbus
+	depends = glibc
+	depends = hicolor-icon-theme
+	optdepends = freerdp: RDP sessions (xfreerdp)
+	optdepends = tmux: persistent remote terminal sessions
+	optdepends = bitwarden-cli: Bitwarden synchronization
+	optdepends = tailscale: Tailscale network status
+	options = !lto
+	source = scampi-0.1.0.tar.gz::https://github.com/milkyicedtea/scampi/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = 435b8131fc97bd385a93b52f04f558b46517d22aced5a1164e2ca5105198b236
+
+pkgname = scampi
