@@ -3,8 +3,8 @@
 
 pkgname=nsight-graphics
 # version and "code" from https://developer.nvidia.com/tools-downloads#?search=NVIDIA%20Nsight%20Graphics
-pkgver=2026.4.0
-_vercode=26300
+pkgver=2026.4.1
+_vercode=26327
 _pkgver=${pkgver//\./_}
 pkgrel=1
 pkgdesc="Standalone application for the debugging and profiling of graphics applications"
@@ -23,7 +23,7 @@ optdepends=(
 source=("NVIDIA_Nsight_Graphics_${pkgver}.run::https://developer.nvidia.com/downloads/assets/tools/secure/nsight-graphics/${_pkgver}/linux_x64/NVIDIA_Nsight_Graphics_${pkgver}.${_vercode}-linux_x64.run"
         "ngfx-ui.png::https://developer.download.nvidia.com/images/nvidia-nsight-graphics-icon-gbp-shaded-128.png"
         "${pkgname}.desktop")
-sha512sums=('1a2a121bc19bbcc81f4f6646aa5873f9aa7750ca86be7f53b89fb14289c69641ca81634693996d59c13413dbb46244842add3464fc0ce033a3b7d1e799537868'
+sha512sums=('52747e3d452afb73c3fa0404b9733855f1ce4504101537291e4f5cd5487bc9b3b3f4b9a07f28796027b60e67d26cdbaca62c733d9303a63c2a9004f8fcf8c9be'
             '81d9682fb9b190698418fd110d02f6f32776a9b013600152b3241b9811194a7ec18bb3d8e823b1f3f857e7ff12a4b3a1801b8cd886f7677f4adf451440e52639'
             '5db24d90129e9c9998c2246c0848c91f0ae64333f536d90533b724a6053c2f1efcb8c862d470fac946ed72855eb5086e543e611f6445c68c1d95105bbcdc0c96')
 options=('!debug')
