@@ -1,5 +1,5 @@
 pkgbase = agy-powertools-bin
-	pkgdesc = Interface enhancements and local usage telemetry for Google Antigravity (upstream release archive)
+	pkgdesc = UI enhancements and local usage telemetry for Google Antigravity
 	pkgver = 2.19.4
 	pkgrel = 1
 	url = https://github.com/WhiteBr1ck/agy-powertools
