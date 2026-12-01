@@ -2,7 +2,7 @@
 pkgname=novadeck-bin
 _pkgname=Novadeck
 _debname="dev.mzpk.${pkgname%-bin}"
-pkgver=1.16.28
+pkgver=1.16.36
 _electronversion=45
 pkgrel=1
 pkgdesc="Desktop terminal for running Claude Code, Codex and Antigravity side by side, with one Inbox for when they need you."
@@ -21,7 +21,7 @@ source=(
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('897296135128497eaf714f6bd9e3f98f95d67bbfb1f94c8e9084c59ece5b9259'
+sha256sums=('af5ed0b7126858e0b721443726e4595b725df844cc6b377fd844b11ac912434d'
 			'4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
 			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_app_dir() {
