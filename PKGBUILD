@@ -2,7 +2,7 @@
 
 _pkgname=babyobounce
 pkgname=${_pkgname}-git
-pkgver=r39.b444492
+pkgver=r43.8f53905
 pkgrel=1
 pkgdesc='A 3D remake of a QBasic game called Baby'
 arch=('x86_64')
@@ -22,10 +22,7 @@ pkgver() {
 
 build() {
   cd "${srcdir}/${pkgname}"
-  rm -f Dry
-  ln -s /opt/dry/ Dry
-  git apply ../../Resources.patch
-  qmake BabyOBounce.pro "DATADIR=/usr/share"
+  DRY_HOME=/opt/dry/ qmake BabyOBounce.pro "DATADIR=/usr/share"
   make
 }
 
