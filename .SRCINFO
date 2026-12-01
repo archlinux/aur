@@ -1,14 +1,13 @@
 pkgbase = kiri
 	pkgdesc = A small, fast container runtime for macOS, Windows and Linux with free Ngrok alternative
 	pkgver = 0.3.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://runkiri.com/
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
 	makedepends = cargo
-	makedepends = clang
-	depends = kiri-lite
+	depends = kiri-lite=0.3.0
 	depends = libwebkit2gtk-4.1.so=0-64
 	depends = libgtk-3.so=0-64
 	depends = libgdk-3.so=0-64

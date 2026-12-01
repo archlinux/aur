@@ -1,18 +1,17 @@
 # Maintainer: Juliette Cordor
 pkgname=kiri
 pkgver=0.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc='A small, fast container runtime for macOS, Windows and Linux with free Ngrok alternative'
 arch=('x86_64' 'aarch64')
 url='https://runkiri.com/'
 license=('Apache-2.0')
 makedepends=(
 	'cargo'
-	'clang'
 )
 depends=(
 	# provides the kiri cli, engine and daemon
-	'kiri-lite'
+	"kiri-lite=$pkgver"
 	'libwebkit2gtk-4.1.so=0-64'
 	'libgtk-3.so=0-64'
 	'libgdk-3.so=0-64'
@@ -44,20 +43,22 @@ build() {
 	cd "$srcdir/$pkgname-$pkgver"
 	export RUSTUP_TOOLCHAIN=stable
 	export CARGO_TARGET_DIR=target
-	export RUSTFLAGS="-Clinker=clang"
 
-	cargo build --frozen --release -p kiri --features kiri/window
+	cargo build --frozen --release -p $pkgname --features $pkgname/window
 }
 
 check() {
-	cd "$srcdir/$pkgname-$pkgver"
+	cd "$srcdir/$_pkgname-$pkgver"
+
+	# for some reason that i cant fathom, this env var being set breaks the tests
+	unset OLDPWD
 
 	export RUSTUP_TOOLCHAIN=stable
 	export CARGO_TARGET_DIR=target
-	export RUSTFLAGS="-Clinker=clang"
 
-	# tests currently failing
-	# cargo test --frozen -p kiri -p kiri-init
+	# running using multiple threads sometimes breaks a test that requires a file lock
+	# tests still failing though 🥲
+	# cargo test --workspace --frozen -j1
 }
 
 package() {
