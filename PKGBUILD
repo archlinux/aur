@@ -2,7 +2,7 @@
 # Contributor: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=SigsPack
-_pkgver=1.26.0
+_pkgver=1.28.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -29,8 +29,8 @@ optdepends=(
   r-rmarkdown
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('84e60df7ca5c0a5e9ac0d5ba1019ded9')
-b2sums=('94db89dbb73a6edf04023ba2d6a71d9ae5f832e86e060a21fe8be2606d46fa8dbf147b5dc34a2f2ed92c6383984647cadda39574fa9be5d9bc63b563f5d54c07')
+md5sums=('6b2327ceab79b5ac32f63852eb09bd27')
+b2sums=('b54b0c3615a1373dff3b26ade3d0449f0c9b33f6b58ada8fcf0f83338e0ed9c962fceba9788f2ab842ab4cae7e0740f8f461601c8ab8e3fa63243595f5706589')
 
 build() {
   mkdir build
