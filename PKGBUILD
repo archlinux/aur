@@ -2,9 +2,9 @@
 
 _pkgname=dwproton
 pkgname=${_pkgname}-bin
-_srcver=11.0-17
+_srcver=11.0-18
 pkgver=${_srcver//-/_}
-pkgrel=2
+pkgrel=1
 epoch=1
 pkgdesc="Proton builds with the latest Dawn Winery fixes for gacha games, based on Proton-CachyOS."
 arch=('x86_64')
@@ -14,7 +14,7 @@ options=(!strip emptydirs)
 provides=('proton' 'dwproton')
 _srcdir="${_pkgname}-${_srcver}-${CARCH}"
 source=("${url}/releases/download/${_pkgname}-${_srcver}/${_srcdir}.tar.xz")
-sha512sums=('4cba612f9e4ba0cf6c8bcc5349f319d07b19fdf4699180215c73d0ac8ffe59a0d0325713b74d1e5d43af1a52e0fd3f2be8bf404898b90a314847c113f46488a8')
+sha512sums=('0da303b774dcd1193419c548c02e3d6f45c2bb92a123768931465fe845fe89c61a373d775bd03f87b0b217800e747af31d314ad3bac74ced9017079bc9b72e9d')
 depends=(
   bash
   coreutils
@@ -96,9 +96,6 @@ optdepends=(
   plasma-foreground-booster
   hyprland-focused-booster
   niri-focused-booster
-)
-optdepends+=(
-  NTSYNC-MODULE
 )
 install=${pkgname}.install
 
