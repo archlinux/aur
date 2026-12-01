@@ -1,6 +1,6 @@
 # Maintainer: enesehs <enesehs@protonmail.com>
 pkgname=konvert
-pkgver=0.5.1
+pkgver=0.5.2
 pkgrel=1
 pkgdesc="Fast, lightweight, native right-click file converter and optimizer for Linux (Dolphin, Nautilus, Nemo, Thunar)"
 arch=('x86_64' 'aarch64')
@@ -21,7 +21,7 @@ optdepends=(
     'oxipng: Lossless PNG optimization'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e32ef7c54cd3618c5bc43457cce345d90cfb409a821f76a49b95636e47164e6d')
+sha256sums=('9db06ff862879737ad00d126b6b6079581a54f542fccac0ebaa983e5b0ab71e0')
 
 build() {
     cd "$srcdir/$pkgname-$pkgver"
