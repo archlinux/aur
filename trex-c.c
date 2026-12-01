@@ -1,14 +1,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
-#include <locale.h>
-#include <wchar.h>
 #include <termios.h>
 #include <errno.h>
 #include <sys/ioctl.h>
 #include <stdint.h>
 #include <string.h>
-#include <sys/time.h>
+#include <time.h>
 #include "game_objects.h"
 #include <math.h>
 #include <signal.h>
@@ -17,7 +15,12 @@
 struct termios saved_tio;
 struct winsize wnd;
 
-uint8_t running = 1;
+volatile sig_atomic_t running = 1;
+uint64_t frame_time;
+
+enum { NORMAL, ESCAPE, CSI, SS3 } parser = NORMAL;
+int plain = 1;
+uint64_t escape_stamp;
 
 struct {
     uint32_t h;
@@ -52,6 +55,7 @@ struct {
     int32_t dy;                // Vertical velocity
 
     uint64_t jump_stamp;       // Time jump_stamp for tracking jumps
+    uint64_t jump_boost;       // Extra elapsed jump time when ducking
     uint64_t crouch_stamp;     // Time jump_stamp for tracking crouchs
 
     uint64_t dn_new;           // Day-night transition flag
@@ -84,9 +88,8 @@ void term_sig(int signal) {
     (void)signal;
     running = 0;
 }
-int32_t inline term_init() {
+int32_t term_init() {
     struct termios t;
-    // setlocale(LC_CTYPE, "");
 
     signal(SIGINT, term_sig);
     signal(SIGTERM, term_sig);
@@ -100,13 +103,14 @@ int32_t inline term_init() {
      
     return 0;
 }
-void inline term_restore() {
+void term_restore() {
     tcsetattr(STDIN_FILENO, TCSANOW, &saved_tio);
 }
 
-void inline draw_scene() {
-    char *p = games.cout;
-    p += snprintf(p, 4, "\x1b[H");
+void draw_scene() {
+    uint8_t *p = games.cout;
+    memcpy(p, "\x1b[H", 3);
+    p += 3;
 
     for (int i = games.h; i-- > 0;) {
         uint8_t *raw = games.screen + i * games.w;
@@ -119,7 +123,7 @@ void inline draw_scene() {
         }
         if (i != 0) *p++ = '\n';
     }
-    fwrite(games.cout, 1, games.l, stdout);
+    fwrite(games.cout, 1, (size_t)(p - games.cout), stdout);
     fflush(stdout);
 }
 void drawing_back(int32_t x, int32_t y, int32_t w, int32_t h, const uint8_t *background) {
@@ -224,53 +228,56 @@ void drawing_objects(int32_t x, int32_t y, int32_t w, int32_t h, const uint8_t *
 }
 
 uint64_t get_time() {
-    struct timeval tv;
-    gettimeofday(&tv, NULL);
-    return tv.tv_sec * 1000 + tv.tv_usec / 1000;
+    struct timespec t;
+    clock_gettime(CLOCK_MONOTONIC, &t);
+    return (uint64_t)t.tv_sec * 1000 + t.tv_nsec / 1000000;
 }
 
-void inline handler_window() {
-    if (ioctl(STDOUT_FILENO, TIOCGWINSZ, &wnd) == -1) return;
-    if (wnd.ws_col == 0) return;
+int handler_window() {
+    if (ioctl(STDOUT_FILENO, TIOCGWINSZ, &wnd) == -1) return 0;
+    if (wnd.ws_col == 0 || wnd.ws_row == 0) return 0;
 
-    uint32_t _h = wnd.ws_row > 25 ? 25 : (wnd.ws_row < 6? 6 : wnd.ws_row);
-    uint32_t _w = wnd.ws_col < 16 ? 16 : wnd.ws_col;
+    uint32_t h = wnd.ws_row > 25 ? 25 : wnd.ws_row;
+    uint32_t w = wnd.ws_col;
 
-    if (_h == games.h && _w == games.w) goto end;
-    
-    system("clear");
-    games.h = _h;
-    games.w = _w;
-    
-
-    if (games.screen != NULL) free(games.screen);
-    if (games.cout != NULL) free(games.cout);
-    games.s = games.w * games.h;
-    games.l = games.h * (games.w * 3 + 1) + 2;
-    games.screen = malloc(games.s);
-    games.cout = malloc(games.l);
-
-    end:
-    memset(games.screen, 0x00, games.s);
+    if (h != games.h || w != games.w) {
+        size_t size = (size_t)w * h;
+        size_t length = size * 3 + h + 2;
+        uint8_t *screen = malloc(size);
+        uint8_t *cout = malloc(length);
+        if (!screen || !cout) {
+            free(screen);
+            free(cout);
+            running = 0;
+            return 0;
+        }
+        free(games.screen);
+        free(games.cout);
+        games.h = h;
+        games.w = w;
+        games.s = size;
+        games.l = length;
+        games.screen = screen;
+        games.cout = cout;
+        printf("\x1b[2J\x1b[H");
+    }
+    memset(games.screen, 0, games.s);
+    return 1;
 }
 
-void static inline handler_keyboard() {
+void handler_keyboard() {
     uint8_t space = 0;
     uint8_t crouch = 0;
-    // Preserve partial escape sequences across frames.
-    static enum { NORMAL, ESCAPE, CSI, SS3 } parser = NORMAL;
-    static int plain = 1;
-    static uint64_t escape_stamp;
     unsigned char buf[256];
     ssize_t n;
-    if (parser != NORMAL && get_time() - escape_stamp > 100)
+    if (parser != NORMAL && frame_time - escape_stamp > 100)
         parser = NORMAL;
     while ((n = read(STDIN_FILENO, buf, sizeof buf)) > 0) {
         for (ssize_t i = 0; i < n; ++i) {
             unsigned char c = buf[i];
             if (c == 27) {
                 parser = ESCAPE;
-                escape_stamp = get_time();
+                escape_stamp = frame_time;
                 continue;
             }
             if (parser == ESCAPE) {
@@ -292,7 +299,13 @@ void static inline handler_keyboard() {
             }
             switch (c) {
                 case '\n': case '\r': case ' ': space = 1; break;
-                case 'r': gamed.state = state_start; break;
+                case 'r': gamed.state = state_start;
+                          gamed.y = 0;
+                          gamed.jump_stamp = 0;
+                          gamed.crouch_stamp = 0;
+                          gamed.dn_new = 0;
+                          gamed.dn_mask = 0xFF;
+                          break;
                 default: break;
             }
         }
@@ -301,71 +314,81 @@ void static inline handler_keyboard() {
         running = 0;
     if (gamed.state != state_running && (space || crouch)) {
         gamed.state = state_running;
-        gamed.time_start = get_time();
-
-        const int32_t center_x = games.w - 1;
-        const int32_t center_y = games.h - 1;
-        gamed.day_night = (uint64_t) ((double) get_time() - sqrt(center_x * center_x + center_y * center_y) * 4);
+        gamed.time_start = frame_time;
+        gamed.day_night = frame_time;
         gamed.dn_new = 0;
         gamed.dn_mask = 0xFF;
-        for (int e = 0; e < ENEMY_COUNT; ++e)
-            gamed.enemies[e].e_type = 0;
+        gamed.y = 0;
+        gamed.jump_stamp = 0;
+        gamed.crouch_stamp = 0;
+        gamed.score = 0;
+        memset(gamed.enemies, 0, sizeof gamed.enemies);
     }
     gamed.space = space;
     gamed.crouch = crouch;
-    if (crouch) gamed.crouch_stamp = get_time();
+    if (crouch) gamed.crouch_stamp = frame_time;
 }
 
-void inline handler_movement() {
-    const uint64_t score = (get_time() - gamed.time_start) / 50;
-    double_t speed = 3.0 + (double_t) score / 600.0;
-    if (speed > 7) speed = 7;
-
-    if (gamed.state == state_start) speed = 3;
+void handler_movement() {
     if (gamed.state == state_death) {
-        gamed.score = 0;
         gamed.speed = 0;
         return;
     }
 
-    // Jump Calculations
-    if (gamed.jump_stamp != 0) {
-        double_t dt = (double_t) (score - gamed.jump_stamp) / 2.0;
-        dt = (-dt + 8) * dt;
-        gamed.y = dt > 0 ? dt : 0;
-        if (gamed.crouch) gamed.jump_stamp -= 2;
-    }
-
-    // Crouch Calculations
-    if (gamed.crouch_stamp && get_time() - gamed.crouch_stamp <= CROUCH_TIME)
+    if (gamed.crouch_stamp && frame_time - gamed.crouch_stamp <= CROUCH_TIME)
         gamed.crouch = 1;
     else gamed.crouch_stamp = 0;
 
-    if (gamed.y == 0) gamed.jump_stamp = gamed.space ? score - 2 : 0;
-    gamed.score = score;
-    gamed.speed = speed;
+    if (gamed.state == state_start) {
+        gamed.score = frame_time / 50; // Idle running animation
+        gamed.speed = 3;
+        gamed.y = 0;
+        gamed.jump_stamp = 0;
+        return;
+    }
+
+    gamed.score = (frame_time - gamed.time_start) / 50;
+    gamed.speed = 3.0 + (double)gamed.score / 600.0;
+    if (gamed.speed > 7) gamed.speed = 7;
+
+    if (!gamed.jump_stamp && gamed.space) {
+        gamed.jump_stamp = frame_time;
+        gamed.jump_boost = 0;
+    }
+    if (gamed.jump_stamp) {
+        double dt = (frame_time - gamed.jump_stamp + gamed.jump_boost + 100) / 100.0;
+        gamed.y = (8.0 - dt) * dt;
+        if (gamed.y <= 0) {
+            gamed.y = 0;
+            gamed.jump_stamp = 0;
+        } else if (gamed.crouch) {
+            gamed.jump_boost += 100;
+        }
+    }
 }
 
 void handler_enemy() {
     double_t mx = 0;
     for (int e = 0; e < ENEMY_COUNT; ++e)
-        if (mx < gamed.enemies[e].e_x) mx = gamed.enemies[e].e_x;
+        if (gamed.enemies[e].e_type && mx < gamed.enemies[e].e_x) mx = gamed.enemies[e].e_x;
 
     for (int e = 0; e < ENEMY_COUNT; ++e) {
         struct enemy_st *enemy = &gamed.enemies[e];
         if (enemy->e_type == 0) {
             const int32_t min_distance = (gamed.speed) * (ENEMY_MIN_DISTANCE + rand() % 25); // NOLINT(*-narrowing-conversions, *-msc50-cpp)
-            enemy->e_type = rand() % ENEMY_TYPES + 1;  // NOLINT(*-msc50-cpp)
+            enemy->e_type = rand() % (sizeof KINDS / sizeof KINDS[0]) + 1;  // NOLINT(*-msc50-cpp)
             enemy->e_x = games.w;
             if (enemy->e_x < min_distance + mx) enemy->e_x = min_distance + mx;
             if (mx < enemy->e_x) mx = enemy->e_x;
-            enemy->e_y = ((rand() & 1) && enemy->e_type == 0) ? 5 : 1;
+            enemy->e_y = ((rand() & 1) && enemy->e_type == 1) ? 5 : 1;
         }
-        if (enemy->e_type < 0 || enemy->e_type > ENEMY_TYPES) return;
-        Kind *en = KINDS + enemy->e_type;
+        if (!enemy->e_type || enemy->e_type > sizeof KINDS / sizeof KINDS[0]) continue;
+        Kind *en = KINDS + enemy->e_type - 1;
 
-        uint8_t *enemy_tile = en->spr[gamed.score & 2 >> 1];
-        if (enemy_tile == NULL) enemy_tile = en->spr[(gamed.score & 2 >> 1) ^ 1];
+        uint8_t frame = (gamed.score >> 1) & 1;
+        const uint8_t *enemy_tile = en->spr[frame];
+        if (!enemy_tile) enemy_tile = en->spr[frame ^ 1];
+        if (!enemy_tile) continue;
 
         drawing_objects(enemy->e_x, enemy->e_y, en->w, en->h, enemy_tile);
         enemy->e_x -= gamed.speed;
@@ -373,7 +396,7 @@ void handler_enemy() {
     }
 }
 void handler_death() {
-    if (gamed.state == state_start) return;
+    if (gamed.state != state_running) return;
 
     const uint8_t *tile_dino;
 
@@ -399,6 +422,7 @@ void handler_death() {
         for (uint32_t x = 0; x < w && x < games.w; ++x) {
             if (screen_raw[x] & dino_raw[x]) {
                 gamed.state = state_death;
+                gamed.speed = 0;
                 return;
             }
         }
@@ -406,9 +430,13 @@ void handler_death() {
 }
 void handler_ground() {
     const uint64_t size = games.w / 2 + (games.w % 2 != 0) + 1;
-    if (size > gamed.ground_size) {
+    if (size != gamed.ground_size) {
+        uint32_t *ground = malloc(GROUND_H * size * sizeof(uint32_t));
+        if (!ground) { running = 0; return; }
+        free(gamed.ground);
+        gamed.ground = ground;
         gamed.ground_size = size;
-        gamed.ground = malloc(GROUND_H * size * sizeof(uint32_t));
+        gamed.x = fmod(gamed.x, size * 4);
         memset(gamed.ground, 0, GROUND_H * size * sizeof(uint32_t));
         for (int y = 0; y < GROUND_H; ++y) {
             uint32_t *_ground_raw = &gamed.ground[y * size];
@@ -418,30 +446,42 @@ void handler_ground() {
         }
     }
 
-    for (int y = 0; y < GROUND_H; ++y) {
+    for (int y = 0; y < GROUND_H && y < games.h; ++y) {
         uint32_t *_ground_raw = &gamed.ground[y * size];
         const uint8_t *ground_raw = (uint8_t *)_ground_raw;
         uint8_t *screen_raw = games.screen + y * games.w;
 
-        for (int x = 0; x < size * 4 && x < games.w; ++x) {
-            screen_raw[x] |= ground_raw[(int32_t)(x + gamed.x) % (size * 4)];
+        uint64_t length = size * 4;
+        uint64_t offset = (uint64_t)gamed.x % length;
+        for (uint32_t x = 0; x < games.w; ++x) {
+            screen_raw[x] |= ground_raw[offset++];
+            if (offset == length) offset = 0;
         }
         _ground_raw[(int32_t)((double_t) size - 1 + gamed.x / 4) % size] = grounds[y][(rand() & 0x07) == 0x07 ? rand() & 1 : 2];  // NOLINT(*-msc50-cpp)
     }
-    gamed.x = (int32_t) ((int32_t)(gamed.x + gamed.speed) % (size * 4));
+    gamed.x = fmod(gamed.x + gamed.speed, size * 4);
 }
 void handler_moon() {
-    if (gamed.state == state_start) return;
-    if ((get_time() - gamed.day_night) / 4 > DAY_LIGHT_TIME) {
-        gamed.day_night = get_time();
+    const uint64_t elapsed = frame_time - gamed.day_night;
+
+    if (elapsed / 4 > DAY_LIGHT_TIME) {
+        gamed.day_night = frame_time;
         gamed.dn_new = 1;
     }
-    const uint32_t dx = games.w * (double_t)(get_time() - gamed.day_night) / DAY_LIGHT_TIME / 4;
+
+    const uint32_t dx = games.w * (double)
+        (frame_time - gamed.day_night) / DAY_LIGHT_TIME / 4;
 
     const uint8_t *phase = phase_4;
-    if (!gamed.dn_mask) phase = PHASES[gamed.moon_phase];
 
-    drawing_objects(games.w - dx, games.h - PHASE_H - 2, PHASE_W, PHASE_H, phase);
+    if (!gamed.dn_mask)
+        phase = PHASES[gamed.moon_phase];
+
+    drawing_objects(
+        (int32_t)games.w - (int32_t)dx,
+        (int32_t)games.h - PHASE_H - 2,
+        PHASE_W, PHASE_H, phase
+    );
 }
 void handler_clouds() {
     double_t mx = 0;
@@ -456,14 +496,16 @@ void handler_clouds() {
             cloud->c_x = (float_t) games.w;
             if (cloud->c_x < (float_t) min_distance + mx) cloud->c_x = (float_t) min_distance + mx;
             if (mx < cloud->c_x) mx = cloud->c_x;
-	    if (games.h - CLOUD_H - 10 == 0) cloud->c_y = 10; 
-            else cloud->c_y = 10 + rand() % (games.h - CLOUD_H - 10); // NOLINT(*-msc50-cpp)
+            int32_t top = (int32_t)games.h - CLOUD_H;
+            int32_t bottom = top < 10 ? top : 10;
+            if (bottom < 0) bottom = 0;
+            cloud->c_y = top > bottom ? bottom + rand() % (top - bottom + 1) : bottom;
             cloud->c_speed = 0.1 + rand() % 15 / 10.0; // NOLINT(*-msc50-cpp)
         }
         drawing_back(cloud->c_x, cloud->c_y, CLOUD_W, CLOUD_H, cloud_m);
         drawing_objects(cloud->c_x, cloud->c_y, CLOUD_W, CLOUD_H, cloud_b);
         cloud->c_x -= cloud->c_speed;
-        if (cloud->c_x + CLOUD_W * 4 < 1) cloud->c_type = 0;
+        if (cloud->c_x + CLOUD_W < 1) cloud->c_type = 0;
     }
 }
 void handler_player() {
@@ -484,43 +526,47 @@ void handler_player() {
 }
 void handler_score() {
     if (gamed.state == state_start) return;
-    int32_t score = gamed.score;
-    uint32_t X = games.w - 4;
-    while(score) {
-        drawing_objects(X, games.h - DIGIT_H, DIGIT_W, DIGIT_H, DIGITS[score % 10]);
+    uint64_t score = gamed.score;
+    int32_t X = (int32_t)games.w - DIGIT_W;
+    do {
+        drawing_objects(X, (int32_t)games.h - DIGIT_H, DIGIT_W, DIGIT_H, DIGITS[score % 10]);
         X -= DIGIT_W;
         score /= 10;
-    }
+    } while (score && X + DIGIT_W > 0);
 }
 void handler_sky() {
     if (!gamed.dn_new) return;
-    const uint32_t day_night = (get_time() - gamed.day_night) / 4;
+    const uint64_t r = (frame_time - gamed.day_night) / 4;
+    const int32_t cx = games.w - 1;
+    const int32_t cy = games.h - 1;
+    const uint64_t diagonal2 = (uint64_t)cx * cx + (uint64_t)cy * cy;
 
-    const int32_t center_x = games.w - 1;
-    const int32_t center_y = games.h - 1;
-
-    if (sqrt(center_x * center_x + center_y * center_y) < day_night) {
-        if (gamed.dn_new) gamed.dn_mask ^= 0xFF;
-        if (gamed.dn_new && !gamed.dn_mask) gamed.moon_phase = (gamed.moon_phase + 1) % MOON_PHASES;
+    if (r > (uint64_t)cx + cy || r * r >= diagonal2) {
+        gamed.dn_mask ^= 0xFF;
+        if (!gamed.dn_mask)
+            gamed.moon_phase = (gamed.moon_phase + 1) % MOON_PHASES;
         gamed.dn_new = 0;
         return;
     }
-
-    for (int32_t y = center_y; y >= 0; --y) {
-        const int32_t dy = (center_y - y) * (center_y - y);
-        uint8_t *screen_raw = games.screen + y * games.w;
-        for (int32_t x = center_x; x >= 0; --x) {
-            if (sqrt((center_x - x) * (center_x - x) + dy) > day_night) break;
-            screen_raw[x] ^= 0xFF;
-        }
+    const uint64_t r2 = r * r;
+    for (int32_t y = cy; y >= 0; --y) {
+        uint64_t dy = cy - y;
+        if (dy * dy > r2) break;
+        int32_t x = cx - (int32_t)sqrt((double)(r2 - dy * dy));
+        if (x < 0) x = 0;
+        uint8_t *raw = games.screen + y * games.w;
+        for (; x <= cx; ++x) raw[x] ^= 0xFF;
     }
 }
 
 void drawing_thread() {
     while (running) {
-        usleep(32000);
+        frame_time = get_time();
 
-        handler_window();
+        if (!handler_window()) {
+            usleep(32000);
+            continue;
+        }
         handler_keyboard();
         handler_movement();
         handler_enemy();
@@ -532,7 +578,11 @@ void drawing_thread() {
         handler_score();
         handler_sky();
 
+        if (!running) break;
         draw_scene();
+
+        uint64_t elapsed = get_time() - frame_time;
+        if (elapsed < 32) usleep((32 - elapsed) * 1000);
     }
 }
 
@@ -549,10 +599,12 @@ int main() {
 
     term_restore();
     
-    printf("\x1b[0m\x1b[?25h\n");
+    printf("\x1b[0m\x1b[?25h\x1b[2J\x1b[H");
     fflush(stdout);
 
-    system("clear");
+    free(games.screen);
+    free(games.cout);
+    free(gamed.ground);
     return 0;
 }
 

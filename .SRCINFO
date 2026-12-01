@@ -1,7 +1,7 @@
 pkgbase = trex-c
 	pkgdesc = A console game based on the Google T-Rex game
-	pkgver = 1.1
-	pkgrel = 2
+	pkgver = 1.2
+	pkgrel = 1
 	url = https://github.com/StiveMan1/T-RexC
 	arch = x86_64
 	license = GNU
@@ -9,7 +9,7 @@ pkgbase = trex-c
 	depends = glibc
 	source = trex-c.c
 	source = game_objects.h
-	md5sums = 8554e6e53feb23a3df94857fda0ab437
+	md5sums = acc31f3ad0f9426e9bcb08bc48dfd07a
 	md5sums = 8b728dac020cf731a2960db5efdeb1b4
 
 pkgname = trex-c
