@@ -1,6 +1,6 @@
 # Maintainer: LargeModGames <LargeModGames@gmail.com>
 pkgname=mavi
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 pkgdesc="MilkDrop presets for any music, drawn in your terminal"
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('alsa-lib' 'pipewire' 'vulkan-icd-loader' 'gcc-libs' 'glibc')
 makedepends=('cargo' 'clang')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('349f7b1f0b40c2568e64712b386741588590bd53f5aecc08fdaa68724e6892c5')
+sha256sums=('b8fa4081fd4adab863ba85517116e05946cf4c6f091486c4f12e3b6b1ff0fadb')
 
 prepare() {
   cd "$pkgname-$pkgver"
