@@ -1,6 +1,6 @@
 pkgbase = agentic-orchestrator-bin
 	pkgdesc = Turn a goal into a supervised AI agent run
-	pkgver = 0.162.0
+	pkgver = 0.163.0
 	pkgrel = 1
 	url = https://github.com/doordash-oss/agentic-orchestrator
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = agentic-orchestrator-bin
 	provides = agentic-orchestrator
 	conflicts = agentic-orchestrator
 	options = !debug
-	source_x86_64 = agentic-orchestrator-bin-0.162.0-x86_64.tar.gz::https://github.com/doordash-oss/agentic-orchestrator/releases/download/v0.162.0/agentic-orchestrator_0.162.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = ac6cf983d3471d6478154058e8cd15eca829e3468214aa24d363a142d9b6478c
-	source_aarch64 = agentic-orchestrator-bin-0.162.0-aarch64.tar.gz::https://github.com/doordash-oss/agentic-orchestrator/releases/download/v0.162.0/agentic-orchestrator_0.162.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 5364c1a51e7c35ac2d7094b1de7fa7737406acc48012eee08cf7850b29836364
+	source_x86_64 = agentic-orchestrator-bin-0.163.0-x86_64.tar.gz::https://github.com/doordash-oss/agentic-orchestrator/releases/download/v0.163.0/agentic-orchestrator_0.163.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = b8b02148057a7b472069db6d4503845c648b5ba5cc4fe5e4e8b1af6df9da3202
+	source_aarch64 = agentic-orchestrator-bin-0.163.0-aarch64.tar.gz::https://github.com/doordash-oss/agentic-orchestrator/releases/download/v0.163.0/agentic-orchestrator_0.163.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = f77cb4260d78dc4f9f13ce49a9d3a0d758bda3fbe7b440116d431064dafe9e88
 
 pkgname = agentic-orchestrator-bin
