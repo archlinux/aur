@@ -406,7 +406,7 @@ PYFORKREPORT
     python -m pytest -s -o addopts='' --basetemp="$pytest_tmp/deprecated-nats" \
       tests/test_deprecated_enable_nats.py || test_failure=1
   # Git stores an LFS pointer. Use the verified upstream clip for HTTP tests.
-  install -m644 "$srcdir/dynamo-2p_10-${_commit}.mp4" "lib/llm/tests/data/media/2p_10.mp4"
+  install -m644 "$srcdir/dynamo-2p_10-${_commit}.mp4" "$srcdir/dynamo/lib/llm/tests/data/media/2p_10.mp4"
   mkdir -p "$pytest_tmp"
   GRPC_PYTHON_DISABLE_ABSL_INIT_LOG=1 ENABLE_ISOLATED_ETCD_AND_NATS=0 \
   PYTHONPATH="$test_root$site_packages:${srcdir}/dynamo/components/src" \
