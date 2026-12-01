@@ -1,35 +1,42 @@
 # Maintainer: sitiyou <sitiyou7@gmail.com>
 
 pkgname=python-kara-templater
-pkgver=1.2.2
+pkgver=2.0.0
 pkgrel=1
-pkgdesc='Python karaoke effects engine for standard ASS subtitles and libplacebo shaders'
+pkgdesc='Python karaoke engine compiling declarative scenes into libplacebo Hooks'
 arch=('x86_64')
 url='https://github.com/sitiyou/python-kara-templater'
 license=('MIT')
 depends=(
   'python>=3.12'
-  'python-aggdraw'
-  'python-pillow'
+  'python-orjson>=3.11'
+  'python-orjson<4'
   'glibc'
   'libgcc'
-  'libstdc++'
-  'freetype2'
-  'harfbuzz'
-  'fribidi'
-  'fontconfig'
 )
 makedepends=(
   'python-build'
   'python-installer'
   'python-setuptools>=77'
   'cargo'
+  'rust-wasm'
 )
-checkdepends=('python-pytest' 'ttf-dejavu' 'noto-fonts-cjk')
+checkdepends=(
+  'python-pytest'
+  'python-fonttools'
+  'nodejs'
+  'ttf-dejavu'
+  'noto-fonts-cjk'
+)
 source=("https://files.pythonhosted.org/packages/source/k/kara-templater/kara_templater-$pkgver.tar.gz"
         "check-core.sh")
-sha256sums=('a658a2fe38056eb255a27b933d93b116280557730dfb82a221250aa11a578992'
-            '2c298a5d69011fab59a7233e695427b907f2d4cc1414038ad7ceb050e8b2693c')
+sha256sums=('feeb5f11687e08aa1a0fe8f271a035564aad44bc19a70bd9983e5260169ece4f'
+            '34a8526e90cb931061fb4df741b7e9738f9d5d8c9900dd5ba34c29b4ca82cb68')
+
+prepare() {
+  cd "kara_templater-$pkgver"
+  cargo fetch --locked --manifest-path native/core/Cargo.toml
+}
 
 build() {
   cd "kara_templater-$pkgver"
