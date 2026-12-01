@@ -1,7 +1,7 @@
 # Maintainer: badcast <lmecomposer@gmail.com>
 # Contributor: Artem Izmaylov <support@aimp.ru>
 
-_pkver=(6.00 3094)
+_pkver=(6.00 3098)
 pkgname=aimp
 pkgver=${_pkver[0]}.${_pkver[1]}
 pkgrel=1
@@ -16,11 +16,11 @@ optdepends=('libappindicator: extend app-menu support'
             'opus-tools: audio codec support'
             'aimp-skins: external skins')
 source=(
-   "https://aimp.ru/files/desktop/builds/aimp-${_pkver[0]}.${_pkver[1]}beta7-1-x86_64.pkg.tar.zst"
+   "https://aimp.ru/files/desktop/builds/aimp-${_pkver[0]}.${_pkver[1]}rc1-1-x86_64.pkg.tar.zst"
    "changelog"
 )
-sha256sums=('d23c8a0f565696129b119d538d7c6207e7347def81ce6eee65ebeffdd35d2c69'
-            '119a21b960b0f65998fe23c864118a2952736e67734b8aa00e83d7fac555eaf1')
+sha256sums=('74b9aa7190a35a176d3c35402d034aceb24bbcc624d530236b4f9cc77c924cc2'
+            '70550e419cbf649cd9c78816f307d7438b8b56c32aa7d827ab621fb02e3ed6c7')
 changelog=changelog
 
 package(){
