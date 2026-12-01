@@ -3,7 +3,7 @@
 # Contributor: Pang LAN <wopanglan@gmail.com>
 
 pkgname=opencommit
-pkgver=3.3.12
+pkgver=4.0.0
 pkgrel=1
 pkgdesc='Auto-generate meaningful commits in a second. Killing lame commits with AI'
 arch=(any)
@@ -12,7 +12,7 @@ license=(MIT)
 depends=(nodejs)
 makedepends=(jq npm)
 source=($url/archive/v$pkgver/$pkgname-$pkgver.tar.gz)
-b2sums=('5246bae8ebe1bec17a6b41a360595dcf29da7aa81dd22179ceb8013a3013c4da5e6939278746d3fbd256110811377bb9517ba5f4524abb9c7c056596ce6c6b1e')
+b2sums=('bd4a80e02bf224fada213142176065c2c4f335878ee136f48f255e2404e4f60687a8726f175735adf02aaa88e00099f33e8e217f5f82faeeb4da8bb1c3bb6939')
 
 prepare() {
     cd $pkgname-$pkgver
