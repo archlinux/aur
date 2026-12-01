@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=novelwriter-bin
 _pkgname=novelWriter
-pkgver=26.2.3
+pkgver=26.3
 pkgrel=1
 pkgdesc="A plain text editor designed for writing novels assembled from many smaller text documents."
 arch=('x86_64')
@@ -12,17 +12,17 @@ license=('GPL-3.0-only')
 provides=("${pkgname%-bin}=${pkgver}")
 conflicts=("${pkgname%-bin}")
 depends=(
-    'python'
-    'python-pyenchant'
-    'python-pyqt6'
-    'hicolor-icon-theme'
+	'python'
+	'python-pyenchant'
+	'python-pyqt6'
+	'hicolor-icon-theme'
 )
 source=(
-    "${pkgname%-bin}-${pkgver}.deb::${_dlurl}/${pkgname%-bin}_${pkgver}+ubuntu26.04.0/${pkgname%-bin}_${pkgver}+ubuntu26.04.0_all.deb"
+	"${pkgname%-bin}-${pkgver}.deb::${_dlurl}/${pkgname%-bin}_${pkgver}+ubuntu26.04.0/${pkgname%-bin}_${pkgver}+ubuntu26.04.0_all.deb"
 )
-sha256sums=('5f73ea61e8251bfa4920ac353b311aa43d41407271179fa40b7f1ab5200ab174')
+sha256sums=('f8f012a42e8b56813ee66af4927ce80d67376c3bb6372ec12de7a67e521ab1e8')
 _get_pyver() {
-    python -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')"
+	python -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')"
 }
 _install_icons() {
 	local _src="${1:-${srcdir}}" _name="${pkgname%-bin}" _icon _ext _size _dest
@@ -36,17 +36,16 @@ _install_icons() {
 	done < <(find "${_src}" \( -path '*/share/icons/*' -o -path '*/share/pixmaps/*' -o -path '*entries/icons/*' \) -type f \( -name '*.png' -o -name '*.svg' \) -print0 2>/dev/null)
 }
 prepare() {
-    bsdtar -xf "${srcdir}/data."*
-    [[ -d "${srcdir}/usr/lib/python3/dist-packages" ]] || return 1
+	bsdtar -xf "${srcdir}/data."*
+	[[ -d "${srcdir}/usr/lib/python3/dist-packages" ]] || return 1
 }
 package() {
-    local _pyver
-    _pyver="$(_get_pyver)"
-    msg "Using Python version: ${_pyver}"
-    install -Dm755 "${srcdir}/usr/bin/${pkgname%-bin}" -t "${pkgdir}/usr/bin"
-    install -Dm755 -d "${pkgdir}/usr/lib/python${_pyver}/site-packages"
-    cp -a "${srcdir}/usr/lib/python3/dist-packages/"* "${pkgdir}/usr/lib/python${_pyver}/site-packages"
-    _install_icons
-    install -Dm644 "${srcdir}/usr/share/applications/${pkgname%-bin}.desktop" -t "${pkgdir}/usr/share/applications"
-    install -Dm644 "${srcdir}/usr/share/doc/${pkgname%-bin}/"* -t "${pkgdir}/usr/share/doc/${pkgname%-bin}"
+	msg "Using Python version: $(_get_pyver)"
+	install -Dm755 "${srcdir}/usr/bin/${pkgname%-bin}" -t "${pkgdir}/usr/bin"
+	install -Dm755 -d "${pkgdir}/usr/lib/python$(_get_pyver)/site-packages"
+	cp -a "${srcdir}/usr/lib/python3/dist-packages/"* "${pkgdir}/usr/lib/python$(_get_pyver)/site-packages"
+	_install_icons
+	install -Dm644 "${srcdir}/usr/share/applications/${pkgname%-bin}.desktop" -t "${pkgdir}/usr/share/applications"
+	install -Dm644 "${srcdir}/usr/share/mime/packages/x-${pkgname%-bin}-project.xml" -t "${pkgdir}/usr/share/mime/packages"
+	install -Dm644 "${srcdir}/usr/share/doc/${pkgname%-bin}/"* -t "${pkgdir}/usr/share/doc/${pkgname%-bin}"
 }
