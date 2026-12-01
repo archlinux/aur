@@ -1,0 +1,3 @@
+# Security status
+
+Experimental, single-device beta based on an older libfprint 1.94.5 SIGFM fork. Functional tests are not a formal biometric security evaluation. False accepts, spoof resistance, old upstream security fixes, memory safety and ABI compatibility are not fully assessed. Keep password authentication; do not enable for privileged or production authentication. Stop using the driver if an unregistered finger is accepted. Report vulnerabilities through GitHub private vulnerability reporting if enabled; do not post biometric templates, raw captures or private logs. No guarantee of support or security updates is made.

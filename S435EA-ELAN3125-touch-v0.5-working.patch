@@ -1,0 +1,510 @@
+diff --git a/libfprint/drivers/elanspi.c b/libfprint/drivers/elanspi.c
+index 9338013..d937c1d 100644
+--- a/libfprint/drivers/elanspi.c
++++ b/libfprint/drivers/elanspi.c
+@@ -82,6 +82,8 @@ struct _FpiDeviceElanSpi
+   gint     finger_wait_debounce;
+ 
+   gboolean deactivating, capturing;
++  /* the capturer that currently owns the capturing/deactivating flags */
++  FpiSsm  *capture_ssm;
+ 
+   /* active SPI status info */
+   int spi_fd;
+@@ -1329,11 +1331,52 @@ elanspi_fp_assembling_get_pixel (struct fpi_frame_asmbl_ctx *ctx, struct fpi_fra
+   return frame->data[y * ctx->frame_width + x];
+ }
+ 
++/* Separable gaussian smoothing pass (sigma ~1.2, radius 3). Suppresses
++ * sensor-noise speckle that otherwise produces spurious, non-repeatable
++ * image features on the eFSA80SC. */
++static void
++elanspi_smooth_image (FpImage *img)
++{
++  /* gaussian kernel, sigma=1.2 */
++  static const guint kern[7] = { 34, 111, 218, 298, 218, 111, 34 };
++  guint w = img->width, h = img->height;
++  g_autofree guint8 *tmp = g_malloc (w * h);
++  guint8 *data = (guint8 *) img->data;
++
++  for (guint y = 0; y < h; y++)
++    for (guint x = 0; x < w; x++)
++      {
++        guint acc = 0, wsum = 0;
++        for (gint k = -3; k <= 3; k++)
++          {
++            gint xx = (gint) x + k;
++            if (xx < 0 || xx >= (gint) w)
++              continue;
++            acc += kern[k + 3] * data[y * w + xx];
++            wsum += kern[k + 3];
++          }
++        tmp[y * w + x] = acc / wsum;
++      }
++  for (guint y = 0; y < h; y++)
++    for (guint x = 0; x < w; x++)
++      {
++        guint acc = 0, wsum = 0;
++        for (gint k = -3; k <= 3; k++)
++          {
++            gint yy = (gint) y + k;
++            if (yy < 0 || yy >= (gint) h)
++              continue;
++            acc += kern[k + 3] * tmp[yy * w + x];
++            wsum += kern[k + 3];
++          }
++        data[y * w + x] = acc / wsum;
++      }
++}
++
+ static void
+ elanspi_fp_frame_stitch_and_submit (FpiDeviceElanSpi *self)
+ {
+   g_autoptr(FpImage) img = NULL;
+-  g_autoptr(FpImage) scaled = NULL;
+   struct fpi_frame_asmbl_ctx assembling_ctx = {
+     .image_width = (self->frame_width * 3) / 2,
+ 
+@@ -1348,12 +1391,17 @@ elanspi_fp_frame_stitch_and_submit (FpiDeviceElanSpi *self)
+ 
+   fpi_do_movement_estimation (&assembling_ctx, frame_start);
+   img = fpi_assemble_frames (&assembling_ctx, frame_start);
+-  scaled = fpi_image_resize (img, 2, 2);
+ 
+-  scaled->flags |= FPI_IMAGE_PARTIAL | FPI_IMAGE_COLORS_INVERTED;
++  /* The assembled image is used at native scale: its ~10px ridge period is
++   * already in the matcher's expected band, and a 2x upscale only starves
++   * feature extraction. FPI_IMAGE_PARTIAL is not set since on these narrow
++   * strips it would cull most minutiae as perimeter points. Light smoothing
++   * suppresses sensor noise that otherwise creates spurious features. */
++  elanspi_smooth_image (img);
++  img->flags |= FPI_IMAGE_COLORS_INVERTED;
+ 
+   /* submit image */
+-  fpi_image_device_image_captured (FP_IMAGE_DEVICE (self), g_steal_pointer (&scaled));
++  fpi_image_device_image_captured (FP_IMAGE_DEVICE (self), g_steal_pointer (&img));
+ 
+   /* clean out frame data */
+   g_slist_free_full (g_steal_pointer (&self->fp_frame_list), g_free);
+@@ -1436,6 +1484,33 @@ elanspi_fp_frame_handler (FpiSsm *ssm, FpiDeviceElanSpi *self)
+           goto finish_capture;
+         }
+ 
++      /* Experimental native touch capture */
++      if (self->sensor_id == 0xe &&
++          self->sensor_width == 80 &&
++          self->sensor_height == 80)
++        {
++          guint8 old_width = self->frame_width;
++          guint8 old_height = self->frame_height;
++          g_autoptr(FpImage) img = fp_image_new (80, 80);
++
++          self->frame_width = 80;
++          self->frame_height = 80;
++
++          elanspi_correct_with_bg (self, self->last_image);
++          elanspi_process_frame (self, self->last_image, img->data);
++
++          self->frame_width = old_width;
++          self->frame_height = old_height;
++
++          elanspi_smooth_image (img);
++          img->flags |= FPI_IMAGE_COLORS_INVERTED;
++
++          fp_dbg ("<touch> submitting native 80x80 image");
++          fpi_image_device_image_captured (FP_IMAGE_DEVICE (self),
++                                          g_steal_pointer (&img));
++          goto finish_capture;
++        }
++
+       /* append image */
+       this_frame = g_malloc0 (self->sensor_height * self->sensor_width + sizeof (struct fpi_frame));
+       elanspi_correct_with_bg (self, self->last_image);
+@@ -1627,6 +1702,18 @@ elanspi_fp_capture_finish (FpiSsm *ssm, FpDevice *dev, GError *error)
+   FpImageDevice *idev = FP_IMAGE_DEVICE (dev);
+   FpiDeviceElanSpi *self = FPI_DEVICE_ELANSPI (dev);
+ 
++  /* In enroll, WAITUP_PROCESS reports finger off before completing, which
++   * starts the next capturer first. Don't let the old one clear the new
++   * one's state, or deactivate completes while it is still using the fd. */
++  if (ssm != self->capture_ssm)
++    {
++      fp_dbg ("<capture> stale capturer finished");
++      if (error)
++        g_error_free (error);
++      return;
++    }
++
++  self->capture_ssm = NULL;
+   self->capturing = FALSE;
+ 
+   if (self->deactivating)
+@@ -1655,10 +1742,10 @@ elanspi_change_state (FpImageDevice *dev, FpiImageDeviceState state)
+ 
+       /* start capturer */
+       self->capturing = TRUE;
+-      fpi_ssm_start (fpi_ssm_new (FP_DEVICE (dev),
+-                                  elanspi_fp_capture_ssm_handler,
+-                                  ELANSPI_FPCAPT_NSTATES),
+-                     elanspi_fp_capture_finish);
++      self->capture_ssm = fpi_ssm_new (FP_DEVICE (dev),
++                                       elanspi_fp_capture_ssm_handler,
++                                       ELANSPI_FPCAPT_NSTATES);
++      fpi_ssm_start (self->capture_ssm, elanspi_fp_capture_finish);
+ 
+       fp_dbg ("<change_state> started capturer");
+     }
+@@ -1694,14 +1781,20 @@ fpi_device_elanspi_class_init (FpiDeviceElanSpiClass *klass)
+   FpDeviceClass *dev_class = FP_DEVICE_CLASS (klass);
+   FpImageDeviceClass *img_class = FP_IMAGE_DEVICE_CLASS (klass);
+ 
+-  dev_class->id = "elanspi";
++  dev_class->id = "elanspi-touch";
+   dev_class->full_name = "ElanTech Embedded Fingerprint Sensor";
+   dev_class->type = FP_DEVICE_TYPE_UDEV;
+   dev_class->id_table = elanspi_id_table;
+-  dev_class->scan_type = FP_SCAN_TYPE_SWIPE;
+-  dev_class->nr_enroll_stages = 7;       /* these sensors are very hit or miss, may as well record a few extras */
+-
+-  img_class->bz3_threshold = 24;
++  dev_class->scan_type = FP_SCAN_TYPE_PRESS;
++  dev_class->nr_enroll_stages = 20;       /* these sensors are very hit or miss, may as well record a few extras */
++
++  /* SIGFM (SIFT-based) matching: NBIS/bozorth3 cannot discriminate fingers
++   * on the narrow stitched strips these sensors produce (measured genuine
++   * and impostor score distributions fully overlap). SIGFM separates them
++   * by ~3 orders of magnitude. Threshold chosen from a measured corpus:
++   * impostor pairs scored <= 26, genuine pairs typically 10^3..10^7. */
++  img_class->algorithm = FPI_DEVICE_ALGO_SIGFM;
++  img_class->bz3_threshold = 100;
+   img_class->img_open = elanspi_open;
+   img_class->activate = elanspi_activate;
+   img_class->deactivate = elanspi_deactivate;
+diff --git a/libfprint/drivers/elanspi.h b/libfprint/drivers/elanspi.h
+index a8d7319..3561d3d 100644
+--- a/libfprint/drivers/elanspi.h
++++ b/libfprint/drivers/elanspi.h
+@@ -340,15 +340,8 @@ static const struct elanspi_regtable elanspi_calibration_table_new_page1 = {
+ 
+ // using checkargs ACPI:HIDPID
+ static const FpIdEntry elanspi_id_table[] = {
+-  {.udev_types = ELANSPI_UDEV_TYPES, .spi_acpi_id = "ELAN7001", .hid_id = {.vid = ELANSPI_TP_VID, .pid = 0x3057}, .driver_data = ELANSPI_180_ROTATE},
+-  {.udev_types = ELANSPI_UDEV_TYPES, .spi_acpi_id = "ELAN7001", .hid_id = {.vid = ELANSPI_TP_VID, .pid = 0x3087}, .driver_data = ELANSPI_180_ROTATE},
+-  {.udev_types = ELANSPI_UDEV_TYPES, .spi_acpi_id = "ELAN7001", .hid_id = {.vid = ELANSPI_TP_VID, .pid = 0x30c6}, .driver_data = ELANSPI_180_ROTATE},
+-  {.udev_types = ELANSPI_UDEV_TYPES, .spi_acpi_id = "ELAN70A1", .hid_id = {.vid = ELANSPI_TP_VID, .pid = 0x3134}, .driver_data = ELANSPI_90LEFT_ROTATE},
+-  {.udev_types = ELANSPI_UDEV_TYPES, .spi_acpi_id = "ELAN7001", .hid_id = {.vid = ELANSPI_TP_VID, .pid = 0x3148}, .driver_data = ELANSPI_180_ROTATE},
+-  {.udev_types = ELANSPI_UDEV_TYPES, .spi_acpi_id = "ELAN7001", .hid_id = {.vid = ELANSPI_TP_VID, .pid = 0x30b2}, .driver_data = ELANSPI_NO_ROTATE},
+-  {.udev_types = ELANSPI_UDEV_TYPES, .spi_acpi_id = "ELAN70A1", .hid_id = {.vid = ELANSPI_TP_VID, .pid = 0x30b2}, .driver_data = ELANSPI_NO_ROTATE},
+-  {.udev_types = ELANSPI_UDEV_TYPES, .spi_acpi_id = "ELAN7001", .hid_id = {.vid = ELANSPI_TP_VID, .pid = 0x309f}, .driver_data = ELANSPI_180_ROTATE},
+-  {.udev_types = ELANSPI_UDEV_TYPES, .spi_acpi_id = "ELAN7001", .hid_id = {.vid = ELANSPI_TP_VID, .pid = 0x241f}, .driver_data = ELANSPI_NO_ROTATE},
++  /* Only the tested S435EA hardware combination is enabled. */
++  {.udev_types = ELANSPI_UDEV_TYPES, .spi_acpi_id = "ELAN70A1", .hid_id = {.vid = ELANSPI_TP_VID, .pid = 0x3125}, .driver_data = ELANSPI_90LEFT_ROTATE},
+   {.udev_types = 0}
+ };
+ 
+diff --git a/libfprint/fp-image.c b/libfprint/fp-image.c
+index 2303f6a..51d2217 100644
+--- a/libfprint/fp-image.c
++++ b/libfprint/fp-image.c
+@@ -65,6 +65,7 @@ fp_image_finalize (GObject *object)
+   g_clear_pointer (&self->data, g_free);
+   g_clear_pointer (&self->binarized, g_free);
+   g_clear_pointer (&self->minutiae, g_ptr_array_unref);
++  g_clear_pointer (&self->sigfm_info, sigfm_free_info);
+ 
+   G_OBJECT_CLASS (fp_image_parent_class)->finalize (object);
+ }
+@@ -211,6 +212,7 @@ fp_image_sigfm_extract_cb (GObject * source_object, GAsyncResult * res,
+ 
+       g_clear_pointer (&image->data, g_free);
+       image->data = g_steal_pointer (&data->image);
++      g_clear_pointer (&image->sigfm_info, sigfm_free_info);
+       image->sigfm_info = g_steal_pointer (&data->sigfm_info);
+     }
+ 
+diff --git a/libfprint/fp-print.c b/libfprint/fp-print.c
+index cf1f7df..2c6f8c1 100644
+--- a/libfprint/fp-print.c
++++ b/libfprint/fp-print.c
+@@ -626,6 +626,23 @@ fp_print_equal (FpPrint *self, FpPrint *other)
+             return FALSE;
+         }
+ 
++      return TRUE;
++    }
++  else if (self->type == FPI_PRINT_SIGFM)
++    {
++      guint i;
++
++      if (!self->prints || !other->prints ||
++          self->prints->len != other->prints->len)
++        return FALSE;
++
++      for (i = 0; i < self->prints->len; i++)
++        {
++          if (!sigfm_info_equal (g_ptr_array_index (self->prints, i),
++                                 g_ptr_array_index (other->prints, i)))
++            return FALSE;
++        }
++
+       return TRUE;
+     }
+   else
+@@ -681,7 +698,7 @@ fp_print_serialize (FpPrint *print,
+   g_variant_builder_open (&builder, G_VARIANT_TYPE_VARDICT);
+   g_variant_builder_close (&builder);
+ 
+-  GPtrArray * to_free = g_ptr_array_new ();
++  g_autoptr(GPtrArray) to_free = g_ptr_array_new_with_free_func (g_free);
+ 
+   /* Insert NBIS print data for type NBIS, otherwise the GVariant directly */
+   if (print->type == FPI_PRINT_NBIS)
+@@ -765,7 +782,6 @@ fp_print_serialize (FpPrint *print,
+ 
+   g_variant_get_data (result);
+   g_variant_store (result, (*data) + 3);
+-  g_clear_object (&to_free);
+ 
+   return TRUE;
+ }
+diff --git a/libfprint/fpi-image-device.c b/libfprint/fpi-image-device.c
+index 57924df..915fa3c 100644
+--- a/libfprint/fpi-image-device.c
++++ b/libfprint/fpi-image-device.c
+@@ -320,7 +320,7 @@ fpi_image_device_minutiae_detected (GObject *source_object, GAsyncResult *res, g
+   else if (action == FPI_DEVICE_ACTION_VERIFY)
+     {
+       FpPrint *template;
+-      FpiMatchResult result;
++      FpiMatchResult result = FPI_MATCH_ERROR;
+ 
+       fpi_device_get_verify_data (device, &template);
+       if (print)
+diff --git a/libfprint/fpi-print.c b/libfprint/fpi-print.c
+index 4368b82..80996fb 100644
+--- a/libfprint/fpi-print.c
++++ b/libfprint/fpi-print.c
+@@ -202,7 +202,13 @@ fpi_print_add_from_image (FpPrint *print,
+   else if (print->type == FPI_PRINT_SIGFM)
+     {
+       SigfmImgInfo * info = fp_image_get_sigfm_info (image);
+-      g_ptr_array_add (print->prints, info);
++      if (!info)
++        {
++          g_set_error (error, G_IO_ERROR, G_IO_ERROR_INVALID_DATA,
++                       "No SIGFM information found in image!");
++          return FALSE;
++        }
++      g_ptr_array_add (print->prints, sigfm_copy_info (info));
+     }
+ 
+   g_clear_object (&print->image);
+diff --git a/libfprint/sigfm/binary.hpp b/libfprint/sigfm/binary.hpp
+index da9c740..08e8e0e 100644
+--- a/libfprint/sigfm/binary.hpp
++++ b/libfprint/sigfm/binary.hpp
+@@ -111,6 +111,9 @@ public:
+                          bool> = true>
+     constexpr stream& read(Iter&& begin, std::size_t dist)
+     {
++        if (dist > store_.size()) {
++            throw std::runtime_error{"tried to extract from too small stream"};
++        }
+         std::copy(store_.begin(), store_.begin() + dist, begin);
+         store_.erase(store_.begin(), store_.begin() + dist);
+         return *this;
+@@ -142,6 +145,14 @@ struct deserializer<cv::Mat> : public std::true_type {
+     {
+         int rows, cols, type;
+         in >> type >> rows >> cols;
++        if (rows <= 0 || cols <= 0 || type < 0 || type > CV_MAT_TYPE_MASK) {
++            throw std::runtime_error{"invalid matrix metadata"};
++        }
++        const std::size_t elem_size = CV_ELEM_SIZE(type);
++        if (elem_size == 0 ||
++            static_cast<std::size_t>(rows) > in.size() / elem_size / static_cast<std::size_t>(cols)) {
++            throw std::runtime_error{"matrix exceeds remaining stream"};
++        }
+         cv::Mat m;
+         m.create(rows, cols, type);
+         in.read(m.data, std::distance(m.datastart, m.dataend));
+@@ -202,6 +213,9 @@ struct deserializer<std::vector<T>> : public std::true_type {
+     {
+         std::size_t size;
+         in >> size;
++        if (size > in.size()) {
++            throw std::runtime_error{"vector exceeds remaining stream"};
++        }
+         std::vector<T> vs;
+         vs.reserve(size);
+         for (std::size_t n = 0; n != size; ++n) {
+diff --git a/libfprint/sigfm/meson.build b/libfprint/sigfm/meson.build
+index b04154d..ee025db 100644
+--- a/libfprint/sigfm/meson.build
++++ b/libfprint/sigfm/meson.build
+@@ -1,7 +1,7 @@
+ 
+ sigfm_sources = ['sigfm.cpp']
+ 
+-opencv = dependency('opencv4', required: true, version: '>=4.5.0')
++opencv = dependency('opencv5', required: true, version: '>=4.5.0')
+ doctest = dependency('doctest', required: true, version: ['>=2.0.0', '<3.0.0'])
+ 
+ libsigfm = static_library('sigfm',
+diff --git a/libfprint/sigfm/sigfm.cpp b/libfprint/sigfm/sigfm.cpp
+index 0781299..9179871 100644
+--- a/libfprint/sigfm/sigfm.cpp
++++ b/libfprint/sigfm/sigfm.cpp
+@@ -76,7 +76,7 @@ struct match {
+     bool operator<(const match& right) const
+     {
+         return (this->p1.y < right.p1.y) ||
+-               ((this->p1.y < right.p1.y) && this->p1.x < right.p1.x);
++               ((this->p1.y == right.p1.y) && this->p1.x < right.p1.x);
+     }
+ };
+ struct angle {
+@@ -93,6 +93,43 @@ struct angle {
+ SigfmImgInfo* sigfm_copy_info(SigfmImgInfo* info) { return new SigfmImgInfo{*info}; }
+ 
+ int sigfm_keypoints_count(SigfmImgInfo* info) { return info->keypoints.size(); }
++
++int sigfm_info_equal(const SigfmImgInfo* lhs, const SigfmImgInfo* rhs)
++{
++    if (!lhs || !rhs) {
++        return 0;
++    }
++    if (lhs == rhs) {
++        return 1;
++    }
++    if (lhs->keypoints.size() != rhs->keypoints.size()) {
++        return 0;
++    }
++    for (std::size_t i = 0; i < lhs->keypoints.size(); ++i) {
++        const auto& a = lhs->keypoints[i];
++        const auto& b = rhs->keypoints[i];
++        if (a.class_id != b.class_id || a.angle != b.angle ||
++            a.octave != b.octave || a.response != b.response ||
++            a.size != b.size || a.pt != b.pt) {
++            return 0;
++        }
++    }
++    const auto& a = lhs->descriptors;
++    const auto& b = rhs->descriptors;
++    if (a.rows != b.rows || a.cols != b.cols || a.type() != b.type()) {
++        return 0;
++    }
++    if (a.empty() || b.empty()) {
++        return a.empty() && b.empty();
++    }
++    const std::size_t row_bytes = static_cast<std::size_t>(a.cols) * a.elemSize();
++    for (int row = 0; row < a.rows; ++row) {
++        if (std::memcmp(a.ptr(row), b.ptr(row), row_bytes) != 0) {
++            return 0;
++        }
++    }
++    return 1;
++}
+ unsigned char* sigfm_serialize_binary(SigfmImgInfo* info, int* outlen)
+ {
+     bin::stream s;
+diff --git a/libfprint/sigfm/sigfm.hpp b/libfprint/sigfm/sigfm.hpp
+index 671a2b6..186fc3d 100644
+--- a/libfprint/sigfm/sigfm.hpp
++++ b/libfprint/sigfm/sigfm.hpp
+@@ -85,6 +85,9 @@ SigfmImgInfo* sigfm_deserialize_binary(const unsigned char* bytes, int len);
+ 
+ int sigfm_keypoints_count(SigfmImgInfo* info);
+ 
++/* Exact template equality, not biometric similarity. */
++int sigfm_info_equal(const SigfmImgInfo* lhs, const SigfmImgInfo* rhs);
++
+ /**
+  * @brief Copy an SigfmImgInfo
+  *
+diff --git a/libfprint/sigfm/tests.cpp b/libfprint/sigfm/tests.cpp
+index 1b7ae2f..d36cbe1 100644
+--- a/libfprint/sigfm/tests.cpp
++++ b/libfprint/sigfm/tests.cpp
+@@ -91,6 +91,26 @@ TEST_SUITE("binary")
+         CHECK(outputs == inputs);
+     }
+ 
++    TEST_CASE("truncated matrix is rejected")
++    {
++        bin::stream s;
++        s << CV_32FC1 << 2 << 128;
++        cv::Mat output;
++        CHECK_THROWS_AS(s >> output, std::runtime_error);
++    }
++    TEST_CASE("oversized vector count is rejected")
++    {
++        bin::stream s;
++        s << static_cast<std::size_t>(1000000);
++        std::vector<cv::KeyPoint> output;
++        CHECK_THROWS_AS(s >> output, std::runtime_error);
++    }
++    TEST_CASE("truncated raw read is rejected")
++    {
++        bin::stream s;
++        std::array<bin::byte, 2> output{};
++        CHECK_THROWS_AS(s.read(output.begin(), output.size()), std::runtime_error);
++    }
+     TEST_CASE("keypoints can be stored and restored")
+     {
+         cv::KeyPoint pt;
+@@ -126,6 +146,19 @@ TEST_SUITE("binary")
+         int slen2;
+         SigfmImgInfo* info2 = sigfm_deserialize_binary(bin_data, slen);
+         REQUIRE(info2);
++        CHECK(sigfm_info_equal(info, info2) == 1);
++        CHECK(sigfm_info_equal(info2, info) == 1);
++        CHECK(sigfm_info_equal(info, nullptr) == 0);
++        REQUIRE_FALSE(info2->keypoints.empty());
++        const auto original_x = info2->keypoints[0].pt.x;
++        info2->keypoints[0].pt.x += 1.0f;
++        CHECK(sigfm_info_equal(info, info2) == 0);
++        info2->keypoints[0].pt.x = original_x;
++        REQUIRE_FALSE(info2->descriptors.empty());
++        info2->descriptors.ptr(0)[0] ^= 1;
++        CHECK(sigfm_info_equal(info, info2) == 0);
++        info2->descriptors.ptr(0)[0] ^= 1;
++        CHECK(sigfm_info_equal(info, info2) == 1);
+         const auto bin_data2 = sigfm_serialize_binary(info2, &slen2);
+         CHECK(slen == slen2);
+         CHECK(std::equal(bin_data, bin_data + slen, bin_data2,
+@@ -135,7 +168,34 @@ TEST_SUITE("binary")
+         REQUIRE(std::equal(
+             info->descriptors.datastart, info->descriptors.dataend,
+             info2->descriptors.datastart, info2->descriptors.dataend));
++        std::free(bin_data);
++        std::free(bin_data2);
+         sigfm_free_info(info);
+         sigfm_free_info(info2);
+     }
+ }
++
++TEST_CASE("SIGFM preserves distinct points on the same row")
++{
++    // Synthetic feature correspondences test geometry, not biometric accuracy.
++    auto make_features = [](bool horizontal, int offset) {
++        SigfmImgInfo info;
++        info.descriptors = cv::Mat::zeros(6, 128, CV_32FC1);
++        for (int i = 0; i < 6; ++i) {
++            const float varying = static_cast<float>(10 + i * 5 + offset);
++            const float constant = static_cast<float>(10 + offset);
++            info.keypoints.emplace_back(horizontal ? varying : constant,
++                                        horizontal ? constant : varying, 3.0f);
++            info.descriptors.at<float>(i, i) = 1.0f;
++        }
++        return info;
++    };
++    auto h1 = make_features(true, 0);
++    auto h2 = make_features(true, 3);
++    auto v1 = make_features(false, 0);
++    auto v2 = make_features(false, 3);
++    const int horizontal_score = sigfm_match_score(&h1, &h2);
++    const int vertical_score = sigfm_match_score(&v1, &v2);
++    CHECK(horizontal_score > 0);
++    CHECK(horizontal_score == vertical_score);
++}
