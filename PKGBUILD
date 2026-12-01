@@ -2,7 +2,7 @@
 
 pkgname=owlnc-bin
 _pkgname=owlnc
-pkgver=0.1.5
+pkgver=0.1.6
 pkgrel=1
 pkgdesc='Wayland notification daemon: toasts, searchable history, a notification window, rules, chimes and an MCP server (prebuilt)'
 arch=(x86_64)
@@ -18,7 +18,7 @@ conflicts=("$_pkgname")
 # (.gitea/workflows/release.yml) copies this file into the AUR clone on each
 # tag, then sets pkgver, pkgrel and b2sums. Edit it here, never on the AUR.
 source=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-linux.tar.gz")
-b2sums=('4752ac9cb2ce656d0b9357001df3e4e529c6001dabd4a1f27daeb2b5cae7151f5df662922160e9ec7a4ee4c36986b882d6011592efe90ef3d3428f18156aeb5f')
+b2sums=('985a46fade566d6a41ebc8f0bfb270968387ad7556c954276f00465f57a027ac4364484e68a7923b2ef2dbb0f7ef233ef3f3cce500a69d4fd4396319e63e248e')
 
 package() {
   cd "$_pkgname-$pkgver-x86_64-linux"
@@ -28,6 +28,7 @@ package() {
   install -Dm644 owlnc.service "$pkgdir/usr/lib/systemd/user/owlnc.service"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 Apex-MIT.txt "$pkgdir/usr/share/licenses/$pkgname/Apex-MIT.txt"
+  install -Dm644 THIRD-PARTY-NOTICES.txt "$pkgdir/usr/share/licenses/$pkgname/THIRD-PARTY-NOTICES.txt"
   # owlkit's built-in themes, compiled in (THEMES.md says which is which).
   for f in Apache-2.0-TokyoNight.txt LGPL-2.1-or-later-Adwaita.txt THEMES.md; do
     install -Dm644 "$f" "$pkgdir/usr/share/licenses/$pkgname/$f"
