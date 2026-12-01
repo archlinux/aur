@@ -1,6 +1,6 @@
 pkgbase = phi-bin
 	pkgdesc = Fast coding agent with sub-agents and MCP support
-	pkgver = 0.30.2
+	pkgver = 0.30.3
 	pkgrel = 1
 	url = https://github.com/pulseaiclub/phi
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = phi-bin
 	provides = phi
 	conflicts = phi
 	options = !debug
-	source_x86_64 = phi-bin-0.30.2-x86_64.tar.gz::https://github.com/pulseaiclub/phi/releases/download/v0.30.2/phi_0.30.2_linux_amd64.tar.gz
-	sha256sums_x86_64 = 9cda65a0de4380ce67a943602293354dea6fc496908122447eb4a4cb736be0b9
-	source_aarch64 = phi-bin-0.30.2-aarch64.tar.gz::https://github.com/pulseaiclub/phi/releases/download/v0.30.2/phi_0.30.2_linux_arm64.tar.gz
-	sha256sums_aarch64 = d4722deb5fe02933119f6a1915e851f080f01b076021e8c10505b435935c5476
+	source_x86_64 = phi-bin-0.30.3-x86_64.tar.gz::https://github.com/pulseaiclub/phi/releases/download/v0.30.3/phi_0.30.3_linux_amd64.tar.gz
+	sha256sums_x86_64 = 85cd6e6de83d4cec30a3aeab6de1391fefcf394b3e00c98c590b00f4d1ed7065
+	source_aarch64 = phi-bin-0.30.3-aarch64.tar.gz::https://github.com/pulseaiclub/phi/releases/download/v0.30.3/phi_0.30.3_linux_arm64.tar.gz
+	sha256sums_aarch64 = b5c27860f33dbcdd33ae3e6bdd0e0f8b5352bf3e407dc565aae3bed9a7811602
 
 pkgname = phi-bin

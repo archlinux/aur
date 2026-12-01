@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=phi-bin
-pkgver=0.30.2
+pkgver=0.30.3
 pkgrel=1
 pkgdesc="Fast coding agent with sub-agents and MCP support"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/phi_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/phi_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('9cda65a0de4380ce67a943602293354dea6fc496908122447eb4a4cb736be0b9')
-sha256sums_aarch64=('d4722deb5fe02933119f6a1915e851f080f01b076021e8c10505b435935c5476')
+sha256sums_x86_64=('85cd6e6de83d4cec30a3aeab6de1391fefcf394b3e00c98c590b00f4d1ed7065')
+sha256sums_aarch64=('b5c27860f33dbcdd33ae3e6bdd0e0f8b5352bf3e407dc565aae3bed9a7811602')
 
 package() {
   install -Dm755 "phi" "${pkgdir}/usr/bin/phi"
