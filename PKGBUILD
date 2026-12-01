@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=holon-bin
-pkgver=0.62.0
+pkgver=0.63.0
 pkgrel=1
 pkgdesc="Local workbench for always-on AI agents"
 arch=('x86_64')
@@ -15,7 +15,7 @@ _dl="${url}/releases/download/v${pkgver}"
 source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/holon-run/holon/v${pkgver}/LICENSE")
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/holon-linux-amd64.tar.gz")
 sha256sums=('f7f222f158ee8777294fb46434f69658fcec61cf116c7614d2aaa0e6fe1d14de')
-sha256sums_x86_64=('fac38ef8d20b9ad309add5bcc2d06983fa68e06715c619eeb2824f2612cab795')
+sha256sums_x86_64=('44d1da751acb9edcef39cfa85b98520db44ddefb5a1768f4c37dd20a08d4f756')
 
 package() {
   install -Dm755 "holon" "${pkgdir}/usr/bin/holon"
