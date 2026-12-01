@@ -4,7 +4,7 @@ pkgname=quark-ide-git
 _pkgname=quark-ide
 _gitname=Quark
 pkgver=r37.ff32c1d
-pkgrel=1
+pkgrel=2
 pkgdesc='A batteries-included IDE written in Rust with Tauri, Leptos, and Tailwind CSS'
 arch=('x86_64' 'aarch64')
 url='https://github.com/JamesClarke7283/Quark'
@@ -32,8 +32,11 @@ makedepends=(
 )
 optdepends=(
   'bun: Running, testing, and debugging JavaScript and TypeScript'
+  'delve: Debugging Go programs'
   'gdb: Debugging Rust and native programs'
   'git: Source control network operations, commits, and stashes'
+  'go: Building, running, and testing Go projects'
+  'gopls: Go language intelligence, linting, and formatting'
   'lldb: Debugging Rust and native programs with lldb-dap'
   'nodejs: Running, testing, and debugging JavaScript and TypeScript'
   'ollama: Running local AI models for the assistant'
@@ -49,7 +52,7 @@ source=(
 )
 sha256sums=(
   'SKIP'
-  '9f0a651a45eacfd88d136b9c0b9fa99370c00292e920f9c5edb4ec0606a5f1ea'
+  '42f6eefd866856da6f98803ca585daa4d87841c4354b5425edfcf90f6d1b21f4'
 )
 
 pkgver() {

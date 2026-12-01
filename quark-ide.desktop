@@ -8,6 +8,6 @@ Icon=quark-ide
 Terminal=false
 Categories=Development;IDE;
 MimeType=text/plain;inode/directory;
-Keywords=ide;editor;code;rust;python;typescript;javascript;
+Keywords=ide;editor;code;rust;go;python;typescript;javascript;
 StartupNotify=true
 StartupWMClass=quark-ide
