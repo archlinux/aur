@@ -1,6 +1,6 @@
 pkgbase = r-motifbreakr
 	pkgdesc = A Package For Predicting The Disruptiveness Of Single Nucleotide Polymorphisms On Transcription Factor Binding Sites
-	pkgver = 2.26.1
+	pkgver = 2.28.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/motifbreakR
 	arch = any
@@ -37,7 +37,7 @@ pkgbase = r-motifbreakr
 	optdepends = r-knitr
 	optdepends = r-rmarkdown
 	optdepends = r-snplocs.hsapiens.dbsnp155.grch37
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/motifbreakR_2.26.1.tar.gz
-	sha256sums = f23bd86d748ae4e9f10b1904df80f0545a43da1d3d54f9b9f19650717b6a988c
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/motifbreakR_2.28.0.tar.gz
+	sha256sums = c5312d947fb5df922966b537163f826e616040e7b5656e48ff98da1976a6cdab
 
 pkgname = r-motifbreakr

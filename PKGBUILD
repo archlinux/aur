@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=motifbreakR
-_pkgver=2.26.1
+_pkgver=2.28.0
 pkgname=r-${_pkgname,,}
-pkgver=2.26.1
+pkgver=2.28.0
 pkgrel=1
 pkgdesc='A Package For Predicting The Disruptiveness Of Single Nucleotide Polymorphisms On Transcription Factor Binding Sites'
 arch=('any')
@@ -46,7 +46,7 @@ optdepends=(
   r-snplocs.hsapiens.dbsnp155.grch37
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('f23bd86d748ae4e9f10b1904df80f0545a43da1d3d54f9b9f19650717b6a988c')
+sha256sums=('c5312d947fb5df922966b537163f826e616040e7b5656e48ff98da1976a6cdab')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
