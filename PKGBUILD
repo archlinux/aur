@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=RESOLVE
-_pkgver=1.14.0
+_pkgver=1.16.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -37,8 +37,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('94db984b213da0a668ef1acc5b9c9dfb')
-b2sums=('755140fbf2edbeecc6bbd9a8ea9873d3e380aebf42c478b9da31876396557d838bad019ef4c6443ecbd2b646daff3d5a69484efe791600fa875ff6d0b0fb50fe')
+md5sums=('6c7517baeca82079b956802c553717f7')
+b2sums=('f547dc1f61d4ae996e218eb45a65e8c3b7871f850d954b8facc91bf69cbe4c6609de5f8a1912726bf36d97f8a0ed082bf8702182707a39f6e7a8888111eca2b6')
 
 build() {
   mkdir build
