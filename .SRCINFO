@@ -1,20 +1,20 @@
 pkgbase = leafview-bin
 	pkgdesc = A minimalist image viewer based on Leaflet.js and Electron.
-	pkgver = 4.5.5
+	pkgver = 4.5.6
 	pkgrel = 1
 	url = https://github.com/sprout2000/leafview
 	arch = x86_64
 	license = MIT
 	depends = electron45
-	provides = leafview=4.5.5
+	provides = leafview=4.5.6
 	conflicts = leafview
-	source = leafview-4.5.5.deb::https://github.com/sprout2000/leafview/releases/download/v4.5.5/LeafView-4.5.5-linux-amd64.deb
-	source = LICENSE-4.5.5.md::https://raw.githubusercontent.com/sprout2000/leafview/v4.5.5/LICENSE.md
+	source = leafview-4.5.6.deb::https://github.com/sprout2000/leafview/releases/download/v4.5.6/LeafView-4.5.6-linux-amd64.deb
+	source = LICENSE-4.5.6.md::https://raw.githubusercontent.com/sprout2000/leafview/v4.5.6/LICENSE.md
 	source = leafview.js
 	source = leafview.sh
-	sha256sums = ac2343864e6298b1bb8e229e12495d6cc8334f54a566fe9f3a306a4408b2d995
+	sha256sums = 4395f3f4161ad5ae2b7ff3c4031874fc017c2934854cbf2c24ab49d583f6595e
 	sha256sums = 162f34c5f15a8f5866ca60b5cc6c0468346556a403f084c40206fbeec1bd3e76
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = d1e4e7e73d690e97039739dd1bf8f1eb046c2fd7e44305b15008ad842a503904
+	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = leafview-bin
