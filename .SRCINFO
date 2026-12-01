@@ -1,8 +1,9 @@
 pkgbase = et-rs-bin
 	pkgdesc = Single telemetry-free EternalTerminal binary (Rust port)
-	pkgver = 0.0.47
+	pkgver = 0.0.48
 	pkgrel = 1
 	url = https://github.com/minpeter/et.rs
+	install = et-systemd.install
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
@@ -13,9 +14,9 @@ pkgbase = et-rs-bin
 	options = !strip
 	options = !debug
 	backup = etc/et.cfg
-	source_x86_64 = et-rs-bin-0.0.47-x86_64.tar.gz::https://github.com/minpeter/et.rs/releases/download/et@0.0.47/et-0.0.47-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 9ad647a2c07a3723976002cc688a147f0f5a31452e2d789fe87964bf945f8ecd
-	source_aarch64 = et-rs-bin-0.0.47-aarch64.tar.gz::https://github.com/minpeter/et.rs/releases/download/et@0.0.47/et-0.0.47-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 4516d456adc69dc6c53272efcb2a280b8e5b835fcbd6792714ab339dda72d6ae
+	source_x86_64 = et-rs-bin-0.0.48-x86_64.tar.gz::https://github.com/minpeter/et.rs/releases/download/et@0.0.48/et-0.0.48-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 5a044e01fba48f456ab8520d233ea788637bb7915ec1691ffdde5d803f58b7e6
+	source_aarch64 = et-rs-bin-0.0.48-aarch64.tar.gz::https://github.com/minpeter/et.rs/releases/download/et@0.0.48/et-0.0.48-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 0ee2ca15111b669647d5efec86315f00b1446f07d16164ae7430bc4b716559be
 
 pkgname = et-rs-bin

@@ -1,0 +1,7 @@
+post_upgrade() {
+  # The new etserver binary is on disk, but the running daemon is the
+  # previous process. A mismatched etterminal then corrupts the session
+  # (EternalTerminal #911/#912).
+  systemctl daemon-reload
+  systemctl try-restart et.service
+}
