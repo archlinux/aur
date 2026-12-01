@@ -1,7 +1,8 @@
-/*.pkg.tar.xz
-/*.pkg.tar.zst
-/*.tar.gz
-/pkg
-/src
-
-.*.swp
+/*
+!/*.patch
+!/.gitignore
+!/.SRCINFO
+!/LICENSE
+!/LICENSES
+!/PKGBUILD
+!/REUSE.toml
