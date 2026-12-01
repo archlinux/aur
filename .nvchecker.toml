@@ -1,0 +1,5 @@
+[artcraft-pdfcraft-bin]
+source = "github"
+github = "storytold/pdfcraft"
+prefix = "v"
+use_latest_release = true
