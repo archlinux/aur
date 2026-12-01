@@ -1,6 +1,6 @@
 pkgbase = python-transformers
 	pkgdesc = State-of-the-art pretrained models for inference and training
-	pkgver = 5.24.1
+	pkgver = 5.25.0
 	pkgrel = 1
 	url = https://github.com/huggingface/transformers
 	arch = any
@@ -27,7 +27,7 @@ pkgbase = python-transformers
 	optdepends = python-tf-keras: Support for models in Keras 2 (e.g. BART)
 	optdepends = python-tf2onnx: TensorFlow support
 	optdepends = python-hf-xet: xethub support
-	source = python-transformers-5.24.1.tar.gz::https://github.com/huggingface/transformers/archive/refs/tags/v5.24.1.tar.gz
-	sha256sums = ad7a5b4b3d408762bcdd467ee7e97b77dc85ab8aaa564a4105fcbb0044e901a5
+	source = python-transformers-5.25.0.tar.gz::https://github.com/huggingface/transformers/archive/refs/tags/v5.25.0.tar.gz
+	sha256sums = d52e5e967d71df17e62ad4f25784d7ae3e4ecb4b7a88dca2386aad2e268ce9da
 
 pkgname = python-transformers
