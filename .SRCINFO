@@ -1,0 +1,19 @@
+pkgbase = ratisui-bin
+	pkgdesc = Redis client for the terminal
+	pkgver = 0.6.3
+	pkgrel = 1
+	url = https://github.com/honhimw/ratisui
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	provides = ratisui
+	conflicts = ratisui
+	options = !debug
+	source_x86_64 = ratisui-bin-0.6.3-x86_64.tar.gz::https://github.com/honhimw/ratisui/releases/download/0.6.3/ratisui-linux-amd64.tar.gz
+	sha256sums_x86_64 = 407b3f50f7878e7fd7b51646129109efea05fab7055baafeec0a6bfa212ac092
+	source_aarch64 = ratisui-bin-0.6.3-aarch64.tar.gz::https://github.com/honhimw/ratisui/releases/download/0.6.3/ratisui-linux-aarch64.tar.gz
+	sha256sums_aarch64 = fdfb3093ae9e00e24aa7e5b720cb158a1dde1b5b538db3d381035759bd1f9e77
+
+pkgname = ratisui-bin
