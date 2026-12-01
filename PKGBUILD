@@ -1,4 +1,5 @@
 # Maintainer: Manish Khadka <manish.khadka@tutanota.com>
+# Keywords: prime-intellect ai-agents coding-agent rlm
 
 pkgname=prime-agent-bin
 _pkgname=prime-agent
