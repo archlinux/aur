@@ -1,6 +1,6 @@
 pkgbase = 360-media-viewer-bin
 	pkgdesc = Interactive 360° photo and video viewer for Linux, built with Electron and React.
-	pkgver = 3.12.0
+	pkgver = 3.12.1
 	pkgrel = 1
 	url = https://github.com/shturnev/ubuntu-360-player
 	arch = x86_64
@@ -8,13 +8,13 @@ pkgbase = 360-media-viewer-bin
 	depends = electron45
 	depends = perl
 	depends = ffmpeg
-	provides = 360-media-viewer=3.12.0
+	provides = 360-media-viewer=3.12.1
 	conflicts = 360-media-viewer
-	source = 360-media-viewer-3.12.0.deb::https://github.com/shturnev/ubuntu-360-player/releases/download/v3.12.0/360-media-viewer_3.12.0_amd64.deb
-	source = LICENSE-3.12.0::https://raw.githubusercontent.com/shturnev/ubuntu-360-player/v3.12.0/LICENSE
+	source = 360-media-viewer-3.12.1.deb::https://github.com/shturnev/ubuntu-360-player/releases/download/v3.12.1/360-media-viewer_3.12.1_amd64.deb
+	source = LICENSE-3.12.1::https://raw.githubusercontent.com/shturnev/ubuntu-360-player/v3.12.1/LICENSE
 	source = 360-media-viewer.js
 	source = 360-media-viewer.sh
-	sha256sums = 91d0e21c7b0bb560016ec87d3ec4ca70dbffd352fa836131aff9263ecdea2611
+	sha256sums = d8951547e1b1de80f1a0d465dc3a069876b77dd0f508870b3f2860f32e858371
 	sha256sums = d476de0c3e43caf225fe3b36a65d38a9ee0841c196f6f985966de32435eef7db
 	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97

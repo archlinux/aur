@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=360-media-viewer-bin
 _pkgname='360 Media Viewer'
-pkgver=3.12.0
+pkgver=3.12.1
 _electronversion=45
 pkgrel=1
 pkgdesc="Interactive 360° photo and video viewer for Linux, built with Electron and React."
@@ -21,10 +21,10 @@ source=(
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('91d0e21c7b0bb560016ec87d3ec4ca70dbffd352fa836131aff9263ecdea2611'
-            'd476de0c3e43caf225fe3b36a65d38a9ee0841c196f6f985966de32435eef7db'
-            '4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
-            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+sha256sums=('d8951547e1b1de80f1a0d465dc3a069876b77dd0f508870b3f2860f32e858371'
+			'd476de0c3e43caf225fe3b36a65d38a9ee0841c196f6f985966de32435eef7db'
+			'4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
+			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_app_dir() {
 	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
