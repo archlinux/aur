@@ -1,6 +1,6 @@
 pkgbase = r-graphite
 	pkgdesc = GRAPH Interaction from pathway Topological Environment
-	pkgver = 1.58.0
+	pkgver = 1.60.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/graphite
 	arch = any
@@ -30,7 +30,7 @@ pkgbase = r-graphite
 	optdepends = r-spia
 	optdepends = r-testthat
 	optdepends = r-topologygsa
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/graphite_1.58.0.tar.gz
-	sha256sums = 6b7534e6f5dfb9839c8e27a20b56f4af1a23676ac1b376d1ab06d62a366d2130
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/graphite_1.60.0.tar.gz
+	sha256sums = 4f611065e1ca9d4d0e0d6761e5141625fd2b9a5c00eddf276c2bff918096bc27
 
 pkgname = r-graphite
