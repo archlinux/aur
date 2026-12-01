@@ -1,0 +1,5 @@
+[artcraft-photocraft-bin]
+source = "github"
+github = "storytold/photocraft"
+prefix = "v"
+use_latest_release = true
