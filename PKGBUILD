@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=ai-rulez-bin
-pkgver=5.15.0
+pkgver=5.16.0
 pkgrel=1
 pkgdesc="Author, generate and validate AI agent rules, skills and MCP configuration across coding assistants"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/ai-rulez_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/ai-rulez_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('3977af9b086d8258a7c52f5f1b47f9295a0f12ca4087ffc7767c0b07b5857469')
-sha256sums_aarch64=('b08b051bfff07d3afe2e11ec6b1919e8424283aacdb33f91317bc9b2c994d0f2')
+sha256sums_x86_64=('514f483e5a50c75ba9705361236c8e5e979a0f51be2a8dfb5bb49ef22bb5d68d')
+sha256sums_aarch64=('f0792ef944e6274493a958f69baa14213a2c6060b140a3d62a26e8ff31de08b2')
 
 package() {
   install -Dm755 "ai-rulez" "${pkgdir}/usr/bin/ai-rulez"
