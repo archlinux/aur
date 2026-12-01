@@ -184,7 +184,7 @@ if lazy + call not in text:
     assert text.count(eager) == text.count(call) == 1
     path.write_text(text.replace(eager, "", 1).replace(call, lazy + call, 1))
 PYLAZY
-  local planner_patch="$startdir/lazy-ais-planner.patch"
+  local planner_patch="$srcdir/lazy-ais-planner.patch"
   if ! git -C "$srcdir/dynamo" apply --reverse --check "$planner_patch" >/dev/null 2>&1; then
     patch -d "$srcdir/dynamo" -Np1 --fuzz=0 -i "$planner_patch"
   fi
