@@ -1,6 +1,6 @@
 pkgbase = r-branchpointer
 	pkgdesc = Prediction of intronic splicing branchpoints
-	pkgver = 1.38.0
+	pkgver = 1.40.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/branchpointer
 	arch = any
@@ -24,7 +24,7 @@ pkgbase = r-branchpointer
 	depends = r-stringr
 	optdepends = r-biocstyle
 	optdepends = r-knitr
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/branchpointer_1.38.0.tar.gz
-	sha256sums = 60cbe70236fe1bd978f47f93534b64952b973fa179ba25a4835c6597a94af144
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/branchpointer_1.40.0.tar.gz
+	sha256sums = 749bcf64b81c99054f877b453288fc789b613a7674080084cf964306375a6b78
 
 pkgname = r-branchpointer
