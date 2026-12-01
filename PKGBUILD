@@ -1,6 +1,6 @@
 # Maintainer: NickeyGod <niklass.schaeffer@gmail.com>
 pkgname=dbpro-appimage
-pkgver=2.10.2
+pkgver=2.11.0
 pkgrel=1
 pkgdesc="Database management tool - MySQL, PostgreSQL, SQLite, MongoDB, Redis, and more"
 arch=(x86_64)
@@ -16,7 +16,7 @@ options=(!strip !debug)
 source_x86_64=(
   "https://releases.dbpro.app/linux-x64/DB%20Pro-${pkgver}-x86_64.AppImage"
 )
-sha256sums_x86_64=('758ab4b78387fe640411e22fe73cb84da53bbdb653718903580d5886b90ce31c')
+sha256sums_x86_64=('daef0adc261edb63a19dc7aa27e6578aad4699dab12d3f54bba6cc2e106fdcec')
 noextract=("${source_x86_64[0]##*/}")
 
 package() {
