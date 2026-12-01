@@ -1,0 +1,16 @@
+pkgbase = octotype
+	pkgdesc = Customizable typing trainer for the terminal
+	pkgver = 0.8.0
+	pkgrel = 1
+	url = https://github.com/mahlquistj/octotype
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	options = !lto
+	source = octotype-0.8.0.tar.gz::https://github.com/mahlquistj/octotype/archive/refs/tags/v0.8.0.tar.gz
+	sha256sums = 5015c5e9a53609ce5554f98c814b37f6dde0e3b3c515b453bfc1e7999d6a66bc
+
+pkgname = octotype
