@@ -31,6 +31,7 @@ pkgbase = python-ai-dynamo-runtime
 	checkdepends = python-pytest-benchmark
 	checkdepends = python-pytest-forked
 	checkdepends = python-pytest-timeout
+	checkdepends = python-pytest-xdist
 	checkdepends = python-requests
 	checkdepends = python-scikit-learn>=1.7.2
 	checkdepends = python-scikit-learn<2.0.0
@@ -54,6 +55,7 @@ pkgbase = python-ai-dynamo-runtime
 	depends = python-uvloop>=0.21.0
 	depends = nixl
 	depends = openucx
+	depends = ffmpeg
 	optdepends = python-aisim=0.14.0b1: AIS mocker performance modeling (currently unavailable in Arch/AUR)
 	optdepends = python-nixl: Python NIXL connector support (also supplies NumPy and PyTorch)
 	optdepends = python-transformers: logits-processing examples

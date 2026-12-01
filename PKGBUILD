@@ -21,6 +21,7 @@ depends=(
   'python-uvloop>=0.21.0'
   'nixl'
   'openucx'
+  'ffmpeg'
 )
 optdepends=(
   # Upstream requires AISimulate only on Python <3.14; it has no Arch/AUR provider.
@@ -68,6 +69,7 @@ checkdepends=(
   'python-pytest-benchmark'
   'python-pytest-forked'
   'python-pytest-timeout'
+  'python-pytest-xdist'
   'python-requests'
   'python-scikit-learn>=1.7.2'
   'python-scikit-learn<2.0.0'
@@ -117,7 +119,7 @@ text = path.read_text(encoding="utf-8")
 anchor = "[tool.maturin]\n"
 assert text.count(anchor) == 1
 path.write_text(
-    text.replace(anchor, anchor + 'features = ["kv-indexer", "slot-tracker", "select-service", "mm-routing", "ais-forward-pass", "request-trace-s3", "nvtx"]\n'),
+    text.replace(anchor, anchor + 'features = ["kv-indexer", "slot-tracker", "select-service", "mm-routing", "media-ffmpeg", "ais-forward-pass", "request-trace-s3", "nvtx"]\n'),
     encoding="utf-8",
 )
 PY
@@ -160,7 +162,7 @@ check() {
 
   # This crate is an upstream sub-workspace.  Run the same complete Rust test
   # surfaces as upstream CI, including doctests and every target.
-  cargo test --locked --features 'kv-indexer,slot-tracker,select-service,mm-routing,ais-forward-pass,request-trace-s3,nvtx' --doc
+  cargo test --locked --features 'kv-indexer,slot-tracker,select-service,mm-routing,media-ffmpeg,ais-forward-pass,request-trace-s3,nvtx' --doc
   # PyO3's extension-module feature correctly leaves Python symbols unresolved
   # in the wheel: the importing interpreter supplies them. The standalone Rust
   # test executable has no such host, and production features retain Python
@@ -197,7 +199,7 @@ PY
   # The lifecycle test enters Python::with_gil(). Unlike an imported extension,
   # this standalone executable must also initialize its interpreter. Enable
   # PyO3's embedding initialization only for tests, after building the wheel.
-  PATH="$test_linker:$PATH" cargo test --locked --features 'kv-indexer,slot-tracker,select-service,mm-routing,ais-forward-pass,request-trace-s3,nvtx,pyo3/auto-initialize' --all-targets
+  PATH="$test_linker:$PATH" cargo test --locked --features 'kv-indexer,slot-tracker,select-service,mm-routing,media-ffmpeg,ais-forward-pass,request-trace-s3,nvtx,pyo3/auto-initialize' --all-targets
 
   local site_packages
   local test_root="${srcdir}/test-install"
