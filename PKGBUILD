@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=amplican
-_pkgver=1.34.0
+_pkgver=1.35.6
 pkgname=r-${_pkgname,,}
-pkgver=1.34.0
+pkgver=1.35.6
 pkgrel=1
 pkgdesc='Automated analysis of CRISPR experiments'
 arch=('x86_64')
@@ -38,7 +38,7 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('731397ed6adce3c540ef3cc8ed0f29a3902b10541b1748172c8ade354cafb33f')
+sha256sums=('e73b76065b6e00bda606fc5a8c2e10a476ee562c8f8de13925ff3d62c7915f26')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
