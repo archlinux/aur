@@ -1,11 +1,11 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=escape
-_pkgver=2.8.0
+_pkgver=2.10.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
-pkgdesc="Easy single cell analysis platform for enrichment"
+pkgdesc="Easy single-cell analysis platform for enrichment"
 arch=(any)
 url="https://bioconductor.org/packages/$_pkgname"
 license=('MIT')
@@ -33,20 +33,23 @@ optdepends=(
   r-knitr
   r-msigdb
   r-patchwork
+  r-plaid
   r-rlang
   r-rmarkdown
+  r-s4vectors
   r-scran
   r-seurat
   r-seuratobject
   r-singlecellexperiment
+  r-spatialexperiment
   r-spelling
   r-stringr
   r-testthat
   r-ucell
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('d6d019d875ac99da0568be20c87c4b53')
-b2sums=('cf13de1883ff28f6ea69dd7b11a5b1907dbe6c1074fb667a9f0cd72c1b7fbc03596701297583d0525efa253ed8657b1777415ae7646922f9ed9e652095fdcfac')
+md5sums=('3255af9ec597458ab45086486b75c416')
+b2sums=('8bb86cd449b53237f102e95808743eb959dfe650ca1cafaeb047b0553bf4f0219ee93395dcd313d96caaf43c638cfc3c6b8461bd051f8313505a6cfbfe925fa6')
 
 build() {
   mkdir build
