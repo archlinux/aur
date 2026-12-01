@@ -154,6 +154,20 @@ build() {
 
 check() {
   cd dynamo/lib/bindings/python
+
+  # Non-AIS planner replay must import without the optional AISimulate package.
+  python - "$srcdir/dynamo/components/src/dynamo/replay/config.py" <<'PYLAZY'
+from pathlib import Path
+import sys
+path = Path(sys.argv[1])
+text = path.read_text()
+eager = "from aisimulate.runner import canonical_performance_config\n\n"
+call = "    return canonical_performance_config(config, worker_type=worker_type)"
+lazy = "    from aisimulate.runner import canonical_performance_config\n\n"
+if lazy + call not in text:
+    assert text.count(eager) == text.count(call) == 1
+    path.write_text(text.replace(eager, "", 1).replace(call, lazy + call, 1))
+PYLAZY
   export CARGO_HOME="${srcdir}/cargo" CARGO_NET_OFFLINE=true
   unset CARGO_ENCODED_RUSTFLAGS
   export RUSTFLAGS="--cfg tokio_unstable${RUSTFLAGS:+ $RUSTFLAGS}"
