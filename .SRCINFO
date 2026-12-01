@@ -1,6 +1,6 @@
 pkgbase = scuffle
 	pkgdesc = Install, update and launch the public World of Warcraft clients without Battle.net
-	pkgver = 0.3.2
+	pkgver = 0.3.3
 	pkgrel = 1
 	url = https://github.com/nyrda/scuffle
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = scuffle
 	optdepends = gamescope: Gamescope wrapper
 	optdepends = mangohud: MangoHud overlay
 	optdepends = steam: Proton builds and Steam shortcuts
-	source = scuffle-0.3.2.tar.gz::https://github.com/nyrda/scuffle/archive/refs/tags/v0.3.2.tar.gz
-	sha256sums = e8a816605ddc02a0abbc1d30af8873242a9307f87c31cd1b0824b6d9729ca6c8
+	source = scuffle-0.3.3.tar.gz::https://github.com/nyrda/scuffle/archive/refs/tags/v0.3.3.tar.gz
+	sha256sums = 3e51b9d51bc9795fadc503f8805cb706e115c85d520d94fe8b725d2e1db16130
 
 pkgname = scuffle

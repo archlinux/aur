@@ -6,7 +6,7 @@
 # to the release, sha256sums to its archive, and pkgrel.
 
 pkgname=scuffle
-pkgver=0.3.2
+pkgver=0.3.3
 pkgrel=1
 pkgdesc='Install, update and launch the public World of Warcraft clients without Battle.net'
 arch=(x86_64)
@@ -21,7 +21,7 @@ optdepends=(
 )
 makedepends=(mingw-w64-gcc python-build python-installer python-setuptools python-wheel)
 source=("scuffle-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e8a816605ddc02a0abbc1d30af8873242a9307f87c31cd1b0824b6d9729ca6c8')
+sha256sums=('3e51b9d51bc9795fadc503f8805cb706e115c85d520d94fe8b725d2e1db16130')
 
 build() {
   cd "scuffle-$pkgver"
