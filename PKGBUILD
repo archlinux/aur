@@ -2,7 +2,7 @@
 
 pkgname=photoqt-extensions-bin
 _pkgname=photoqt-extensions
-pkgver=5.4.1
+pkgver=5.5
 pkgrel=1
 pkgdesc="Extensions for PhotoQt image viewer"
 arch=('x86_64')
@@ -11,8 +11,8 @@ license=('GPL2')
 conflicts=('photoqt-extensions' 'photoqt-extensions-debug')
 provides=('photoqt-extensions-bin-debug')
 depends=('exiv2')
-source=(https://photoqt.org/downloads/bin/$_pkgname-$pkgver.tar.gz)
-sha256sums=('8ab43ea745e1f36ed549a14acbff084cf20de84220fa1e628b492f87a0eb28d1')
+source=(https://photoqt.org/downloads/bin/$_pkgname-$pkgver-$pkgrel.tar.gz)
+sha256sums=('e39adf8e5ca2ad7ec4508de0f7613951d50810a5493bbd6440da4d77c1cf8882')
 
   # Extensions configured with:
   #
