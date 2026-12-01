@@ -1,4 +1,16 @@
 [thorium-browser-beta-bin]
-source = "regex"
+source = "jq"
 url = "https://api.github.com/repos/gz83/thorium/releases?per_page=100"
-regex = '(?is)"tag_name"\s*:\s*"M([0-9.]+)"(?=(?:(?!"tag_name").)*"name"\s*:\s*"[^"]*Beta[^"]*")(?!(?:(?!"tag_name").)*"name"\s*:\s*"[^"]*Alpha)(?=(?:(?!"tag_name").)*"draft"\s*:\s*false)(?=(?:(?!"tag_name").)*thorium-browser_\1_i386[.]deb)(?=(?:(?!"tag_name").)*thorium-browser_\1_arm64[.]deb)(?=(?:(?!"tag_name").)*thorium-browser_\1_SSE3[.]deb)'
+filter = '''
+  [ .[]
+    | select(.draft == false)
+    | select(.name | type == "string")
+    | select(.name | test("beta"; "i") and (test("alpha"; "i") | not))
+    | select(.tag_name | type == "string")
+    | select(.tag_name | test("^M[0-9]+(\\.[0-9]+)+$"))
+    | (.tag_name | ltrimstr("M")) as $version
+    | [.assets[]? | select(.state == "uploaded") | .name] as $assets
+    | select((["thorium-browser_" + $version + "_i386.deb", "thorium-browser_" + $version + "_arm64.deb", "thorium-browser_" + $version + "_SSE3.deb"] - $assets) | length == 0)
+    | $version
+  ] | sort_by(split(".") | map(tonumber)) | last
+'''
