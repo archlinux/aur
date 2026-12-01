@@ -1,7 +1,7 @@
 pkgbase = jev-axi
 	pkgdesc = Agent-ergonomic CLI for TypeSafe's Jev: calibrated judgments (pick, rate, check, rank, triage, guard) from the shell
 	pkgver = 0.7.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/shiftynick/jev-axi
 	arch = any
 	license = MIT
