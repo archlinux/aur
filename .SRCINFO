@@ -1,0 +1,19 @@
+pkgbase = python-pwclient
+	pkgdesc = The command-line client for the Patchwork patch tracking tool
+	pkgver = 2.11.0
+	pkgrel = 1
+	url = https://github.com/getpatchwork/pwclient
+	arch = any
+	license = GPL-2.0-or-later
+	checkdepends = python-pytest
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-pbr
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	source = python-pwclient::git+https://github.com/getpatchwork/pwclient.git#tag=2.11.0
+	sha256sums = d198ed9bd16112427cf373626684de7b0adc9b5681641f7db691ac350e01fe9d
+
+pkgname = python-pwclient
