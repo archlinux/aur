@@ -1,6 +1,6 @@
 # Maintainer: Valentin Lukyanets <valikluks95@gmail.com>
 pkgname=sppy-server
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="Server for sppy, synchronized video watching with friends (headless room server)"
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('gcc-libs' 'glibc')
 makedepends=('cargo')
 options=('!lto' '!debug')
 source=("sppy-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('82157a258bfa3fc4d83f000385b4e27f2f3673da7ee772652418fd50472e52d3')
+sha256sums=('49ae358490aab7f0f25429fc99fb220ec9413da686ce35048532a2294be9b1d6')
 
 prepare() {
   cd "sppy-$pkgver"
@@ -29,6 +29,9 @@ build() {
 package() {
   cd "sppy-$pkgver"
   install -Dm755 target/dist/sppy-server -t "$pkgdir/usr/bin/"
-  install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname/"
+  # Run at boot as user sppy: systemctl enable --now sppy-server (README: As a service).
+  install -Dm644 contrib/systemd/sppy-server.service -t "$pkgdir/usr/lib/systemd/system/"
+  install -Dm644 contrib/systemd/sppy-server.sysusers "$pkgdir/usr/lib/sysusers.d/sppy-server.conf"
+  install -Dm644 README.md server.toml.example -t "$pkgdir/usr/share/doc/$pkgname/"
   install -Dm644 LICENSE-MIT LICENSE-APACHE -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
