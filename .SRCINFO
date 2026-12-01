@@ -1,6 +1,6 @@
 pkgbase = python-ultralytics
 	pkgdesc = Object detection, multi-object tracking, instance segmentation, pose estimation and image classification.
-	pkgver = 8.3.237
+	pkgver = 8.4.224
 	pkgrel = 1
 	url = https://github.com/ultralytics/ultralytics
 	arch = any
@@ -8,8 +8,13 @@ pkgbase = python-ultralytics
 	checkdepends = ipython
 	makedepends = python-build
 	makedepends = python-installer
+	makedepends = python-setuptools
 	makedepends = python-wheel
 	depends = python
+	depends = python-numpy>=1.23
+	depends = python-polars>=0.20
+	depends = python-nvidia-ml-py>=12
+	depends = python-ultralytics-platform>=0.1.102
 	depends = python-matplotlib
 	depends = python-opencv
 	depends = python-pillow
@@ -20,20 +25,24 @@ pkgbase = python-ultralytics
 	depends = python-tqdm
 	depends = python-psutil
 	depends = python-py-cpuinfo
-	depends = python-thop
+	depends = python-ultralytics-thop>=2.2.4
 	depends = python-pandas
 	depends = python-seaborn
-	depends = python-lapx
+	depends = python-lap>=0.5.12
 	depends = python-sentry_sdk
 	depends = python-flatbuffers
 	depends = yt-dlp
 	depends = python-onnx
 	depends = python-tensorflow
-	source = python-ultralytics-8.3.237.tar.gz::https://github.com/ultralytics/ultralytics/archive/refs/tags/v8.3.237.tar.gz
-	sha256sums = 07f28aa6f14b4edce749ae350330c65b4c086d15f524541ee6490738cc3e4ee7
+	source = python-ultralytics-8.4.224.tar.gz::https://github.com/ultralytics/ultralytics/archive/refs/tags/v8.4.224.tar.gz
+	sha256sums = c28298cdc8125f980f51ecea19e0af40b332fd22c4b3b759c6927598f2c1b35f
 
 pkgname = python-ultralytics
 	depends = python
+	depends = python-numpy>=1.23
+	depends = python-polars>=0.20
+	depends = python-nvidia-ml-py>=12
+	depends = python-ultralytics-platform>=0.1.102
 	depends = python-matplotlib
 	depends = python-opencv
 	depends = python-pillow
@@ -44,10 +53,10 @@ pkgname = python-ultralytics
 	depends = python-tqdm
 	depends = python-psutil
 	depends = python-py-cpuinfo
-	depends = python-thop
+	depends = python-ultralytics-thop>=2.2.4
 	depends = python-pandas
 	depends = python-seaborn
-	depends = python-lapx
+	depends = python-lap>=0.5.12
 	depends = python-sentry_sdk
 	depends = python-flatbuffers
 	depends = yt-dlp
