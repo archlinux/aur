@@ -3,7 +3,7 @@
 pkgname=certora-tac-optimizer
 _repo=CertoraProver
 _bin=tac_optimizer
-pkgver=8.20.3
+pkgver=8.21.0
 pkgrel=1
 pkgdesc="Term-rewriting optimizer the Certora Prover shells out to while verifying rules"
 arch=('x86_64')
@@ -12,7 +12,7 @@ license=('GPL-3.0-only')
 depends=('glibc' 'libgcc')
 makedepends=('cargo' 'git')
 source=("${_repo}-${pkgver}.tar.gz::https://github.com/Certora/${_repo}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('8cdafa5f3d6425c84f23939c10544009cdd922afe42fa61c88b0d08e12a2b032')
+sha256sums=('e4310b392b1219b9f7d5ef0acd174d0751075eaf6d5f678d35cc8749678d0bb5')
 
 latestver() {
     gh api --paginate "repos/Certora/${_repo}/releases" --jq \
