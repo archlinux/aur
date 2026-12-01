@@ -1,6 +1,6 @@
 pkgbase = pdfcraft-private-bin
 	pkgdesc = 自用维护：开源 clean-room 版 Adobe Acrobat 替代（PDF 阅读整理保护），上游 storytold/pdfcraft
-	pkgver = 0.23.0
+	pkgver = 0.23.1
 	pkgrel = 4
 	url = https://getartcraft.com/apps/pdfcraft
 	arch = x86_64
@@ -25,12 +25,12 @@ pkgbase = pdfcraft-private-bin
 	optdepends = vulkan-driver: GPU rendering through Vulkan
 	optdepends = xdg-desktop-portal: native desktop integration and file dialogs
 	optdepends = cups: printing support
-	provides = pdfcraft=0.23.0
+	provides = pdfcraft=0.23.1
 	conflicts = pdfcraft
 	conflicts = pdfcraft-bin
 	conflicts = pdfcraft-git
 	conflicts = ai.storyteller.pdfcraft
-	source = https://ghfast.top/https://github.com/storytold/pdfcraft/releases/download/v0.23.0/pdfcraft-0.23.0-linux-x86_64.pkg.tar.zst
-	sha256sums = ae9c625e6d392df79b0a1d1a161b36e03d27de78b4fec414ede888794df1ed07
+	source = https://ghfast.top/https://github.com/storytold/pdfcraft/releases/download/v0.23.1/pdfcraft-0.23.1-linux-x86_64.pkg.tar.zst
+	sha256sums = b119ffd515790d58463dd64130f58b495749eaa4fe053bf1cccdc4c44202c1f5
 
 pkgname = pdfcraft-private-bin
