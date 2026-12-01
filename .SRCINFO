@@ -1,6 +1,6 @@
 pkgbase = straumr-bin
 	pkgdesc = CLI tool for managing, saving, and sending HTTP requests across workspaces
-	pkgver = 2026.11.27.48
+	pkgver = 2026.12.1.49
 	pkgrel = 1
 	url = https://github.com/albinalm/Straumr
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = straumr-bin
 	provides = straumr
 	conflicts = straumr
 	options = !debug
-	source = straumr-bin-2026.11.27.48.tar.gz::https://github.com/albinalm/Straumr/releases/download/v2026.11.27.48/straumr-2026.11.27.48-linux-x64.tar.gz
-	sha256sums = 6fcc95e859beac54f7621c0a8567095e2a69e7f3564833ab0e0ec3592043fb71
+	source = straumr-bin-2026.12.1.49.tar.gz::https://github.com/albinalm/Straumr/releases/download/v2026.12.1.49/straumr-2026.12.1.49-linux-x64.tar.gz
+	sha256sums = 216878a970488566232c3c8f05efc1201548211846fadc9ca6655cccaac7f33a
 
 pkgname = straumr-bin
