@@ -1,6 +1,6 @@
 pkgbase = codegraph-bin
 	pkgdesc = Pre-indexed code knowledge graph for AI coding assistants — fewer tokens, fewer tool calls, 100% local
-	pkgver = 1.6.6
+	pkgver = 1.6.7
 	pkgrel = 1
 	url = https://github.com/colbymchenry/codegraph
 	arch = x86_64
@@ -13,11 +13,11 @@ pkgbase = codegraph-bin
 	provides = codegraph
 	conflicts = codegraph
 	options = !debug
-	source = LICENSE-1.6.6::https://raw.githubusercontent.com/colbymchenry/codegraph/v1.6.6/LICENSE
+	source = LICENSE-1.6.7::https://raw.githubusercontent.com/colbymchenry/codegraph/v1.6.7/LICENSE
 	sha256sums = e6d98f98c666bebe065ac2492a0a19232cc318d4d67bac3ca42ffb77bacc8809
-	source_x86_64 = codegraph-bin-1.6.6-x86_64.tar.gz::https://github.com/colbymchenry/codegraph/releases/download/v1.6.6/codegraph-linux-x64.tar.gz
-	sha256sums_x86_64 = 1741f00de6c6a5a6664b6ae19b1f58a6d4582008d52ebd2535cb2d7384109bb7
-	source_aarch64 = codegraph-bin-1.6.6-aarch64.tar.gz::https://github.com/colbymchenry/codegraph/releases/download/v1.6.6/codegraph-linux-arm64.tar.gz
-	sha256sums_aarch64 = a6836291249f9a48def214169c12f827af0e0b6898d5a802e1697ff6099da1b1
+	source_x86_64 = codegraph-bin-1.6.7-x86_64.tar.gz::https://github.com/colbymchenry/codegraph/releases/download/v1.6.7/codegraph-linux-x64.tar.gz
+	sha256sums_x86_64 = 55910bef8053997c5ffd0224e87d6543a498f0ad7ac320458fb33df662217a16
+	source_aarch64 = codegraph-bin-1.6.7-aarch64.tar.gz::https://github.com/colbymchenry/codegraph/releases/download/v1.6.7/codegraph-linux-arm64.tar.gz
+	sha256sums_aarch64 = bc1628a1c1aed58db08976fcbf7f297c9a166b6a112c09ca08c588549c4e4dec
 
 pkgname = codegraph-bin

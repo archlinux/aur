@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=codegraph-bin
-pkgver=1.6.6
+pkgver=1.6.7
 pkgrel=1
 pkgdesc="Pre-indexed code knowledge graph for AI coding assistants — fewer tokens, fewer tool calls, 100% local"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/colbymchenry/codeg
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_urlbase}/codegraph-linux-x64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_urlbase}/codegraph-linux-arm64.tar.gz")
 sha256sums=('e6d98f98c666bebe065ac2492a0a19232cc318d4d67bac3ca42ffb77bacc8809')
-sha256sums_x86_64=('1741f00de6c6a5a6664b6ae19b1f58a6d4582008d52ebd2535cb2d7384109bb7')
-sha256sums_aarch64=('a6836291249f9a48def214169c12f827af0e0b6898d5a802e1697ff6099da1b1')
+sha256sums_x86_64=('55910bef8053997c5ffd0224e87d6543a498f0ad7ac320458fb33df662217a16')
+sha256sums_aarch64=('bc1628a1c1aed58db08976fcbf7f297c9a166b6a112c09ca08c588549c4e4dec')
 
 latestver() {
     curl -fsSL "https://api.github.com/repos/colbymchenry/codegraph/releases/latest" |
