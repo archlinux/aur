@@ -180,7 +180,10 @@ if lazy + call not in text:
     assert text.count(eager) == text.count(call) == 1
     path.write_text(text.replace(eager, "", 1).replace(call, lazy + call, 1))
 PYLAZY
-  patch -d "$srcdir/dynamo" -Np1 --fuzz=0 -i "$srcdir/lazy-ais-planner.patch"
+  local planner_patch="$startdir/lazy-ais-planner.patch"
+  if ! patch -d "$srcdir/dynamo" -Rp1 --dry-run --fuzz=0 -i "$planner_patch" >/dev/null 2>&1; then
+    patch -d "$srcdir/dynamo" -Np1 --fuzz=0 -i "$planner_patch"
+  fi
   export CARGO_HOME="${srcdir}/cargo" CARGO_NET_OFFLINE=true
   # The CMake builder keeps AWS-LC jitterentropy compiled at -O0.
   export AWS_LC_SYS_CMAKE_BUILDER=1
@@ -398,6 +401,20 @@ PYFORKREPORT
   PYTHONPATH="$test_root$site_packages:${srcdir}/dynamo/components/src" \
     python -m pytest -s -o addopts='' --basetemp="$pytest_tmp/deprecated-nats" \
       tests/test_deprecated_enable_nats.py || test_failure=1
+  # Run the same mock worker's decoder without the HTTP error envelope.
+  PYTHONPATH="$test_root$site_packages:${srcdir}/dynamo/components/src" python - <<'PYMEDIA' || test_failure=1
+import asyncio
+import runpy
+
+fixture = runpy.run_path("tests/test_http_server.py")
+decode = fixture["_decode_request_videos"]
+model = "test_model"
+def parts(url):
+    return fixture["_video_request"](model, url, False)["messages"][0]["content"]
+
+asyncio.run(decode(parts(fixture["_valid_clip_data_url"]())))
+print("Direct VP9 fixture decoding: PASS", flush=True)
+PYMEDIA
   # Keep the video assertions and surface the Python cause of opaque HTTP errors.
   python - tests/test_http_server.py <<'PYVIDEO'
 from pathlib import Path
