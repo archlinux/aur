@@ -3,15 +3,13 @@
  viseron/__main__.py |    1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/viseron/__main__.py b/viseron/__main__.py
-index 8dd27c3..54282c2 100644
 --- a/viseron/__main__.py
 +++ b/viseron/__main__.py
-@@ -16,6 +16,7 @@ LOGGER = logging.getLogger("viseron.main")
+@@ -32,6 +32,7 @@ def _reload_config_safe(vis: Viseron) ->
  
- 
- def main():
-+    mp.set_start_method("fork")
+ def main() -> int:
      """Start Viseron."""
++    mp.set_start_method("fork")
      viseron: Viseron | None = None
      shutdown_thread: threading.Thread | None = None
+     reload_thread: threading.Thread | None = None

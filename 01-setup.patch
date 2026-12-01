@@ -3,8 +3,6 @@
  setup.py |    6 ++++--
  1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/setup.py b/setup.py
-index f2a39d7..098c66a 100644
 --- a/setup.py
 +++ b/setup.py
 @@ -1,5 +1,5 @@
