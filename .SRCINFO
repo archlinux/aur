@@ -1,6 +1,6 @@
 pkgbase = agentcore-cli-bin
 	pkgdesc = Create, develop and deploy agents to Amazon Bedrock AgentCore from the terminal
-	pkgver = 1.4.0
+	pkgver = 1.5.0
 	pkgrel = 1
 	url = https://github.com/aws/agentcore-cli
 	arch = x86_64
@@ -13,11 +13,11 @@ pkgbase = agentcore-cli-bin
 	conflicts = agentcore
 	options = !strip
 	options = !debug
-	source = LICENSE-1.4.0::https://raw.githubusercontent.com/aws/agentcore-cli/v1.4.0/LICENSE
+	source = LICENSE-1.5.0::https://raw.githubusercontent.com/aws/agentcore-cli/v1.5.0/LICENSE
 	sha256sums = 09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b
-	source_x86_64 = agentcore-1.4.0-x86_64::https://github.com/aws/agentcore-cli/releases/download/v1.4.0/agentcore-linux-x64
-	sha256sums_x86_64 = da2c06449930ed6659c0f2714c7ecc28b80eae35673dff1e63ebb5cdb0b60cd9
-	source_aarch64 = agentcore-1.4.0-aarch64::https://github.com/aws/agentcore-cli/releases/download/v1.4.0/agentcore-linux-arm64
-	sha256sums_aarch64 = 2f7afe9d542856302cd7d166963d83b9e3c8a704b6bf05bab65fa83b6904e9d4
+	source_x86_64 = agentcore-1.5.0-x86_64::https://github.com/aws/agentcore-cli/releases/download/v1.5.0/agentcore-linux-x64
+	sha256sums_x86_64 = 06a21aa2748113951d0f836b9dec2eb19a117d48ca1085faeec41966cee03550
+	source_aarch64 = agentcore-1.5.0-aarch64::https://github.com/aws/agentcore-cli/releases/download/v1.5.0/agentcore-linux-arm64
+	sha256sums_aarch64 = 51ffe0be21aebb6db436d86062de3d7a79e9854c8339c8e707706161d8354638
 
 pkgname = agentcore-cli-bin
