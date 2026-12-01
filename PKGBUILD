@@ -5,7 +5,7 @@ _pkgname=snapmaker-orca
 _Pkgname=Snapmaker_Orca
 
 pkgname="${_pkgname}"-appimage
-pkgver=2.4.1
+pkgver=2.4.2
 pkgrel=1
 pkgdesc="G-code generator for 3D printers (Bambu, Prusa, Voron, VzBot, RatRig, Creality, etc.)"
 arch=('x86_64')
@@ -17,11 +17,11 @@ makedepends=('unzip')
 provides=('snapmaker-orca')
 
 _appimage="${pkgname}-${pkgver}.AppImage"
-source_x86_64=("${_appimage}::https://github.com/Snapmaker/OrcaSlicer/releases/download/v${pkgver}/Snapmaker_Orca_Linux_AppImage_Ubuntu2404_V${pkgver}.AppImage"
+source_x86_64=("${_appimage}::https://github.com/Snapmaker/OrcaSlicer/releases/download/v${pkgver}/Snapmaker_Orca_Linux_ubuntu_2404_V${pkgver}.AppImage"
                "LICENSE::https://raw.githubusercontent.com/Snapmaker/OrcaSlicer/refs/heads/main/LICENSE.txt"
               )
 noextract=("${_appimage}")
-sha256sums_x86_64=('2b5117e22d04a3a27bcdfc5a873c55d28ff3b7ce9721946de1f134fa97d2cc06'
+sha256sums_x86_64=('aa0a0fd603f8070911edd6346dafc388daf75e1d3fe08cff8f8c910e36f07b58'
                    '57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6'
                   )
 
@@ -33,7 +33,7 @@ prepare() {
 build() {
     # Adjust .desktop so it will work outside of AppImage container
     sed -i -E "s|Exec=AppRun|Exec=env DESKTOPINTEGRATION=false /usr/bin/${_pkgname}|"\
-        "squashfs-root/io.github.Snapmaker.Snapmaker_Orca.desktop"
+        "squashfs-root/Snapmaker_Orca.desktop"
     # Fix permissions; .AppImage permissions are 700 for all directories
     chmod -R a-x+rX squashfs-root/usr
 }
@@ -44,8 +44,8 @@ package() {
     install -Dm644 "${srcdir}/LICENSE" "${pkgdir}/opt/${pkgname}/LICENSE"
 
     # Desktop file
-    install -Dm644 "${srcdir}/squashfs-root/io.github.Snapmaker.Snapmaker_Orca.desktop"\
-            "${pkgdir}/usr/share/applications/io.github.Snapmaker.Snapmaker_Orca.desktop"
+    install -Dm644 "${srcdir}/squashfs-root/Snapmaker_Orca.desktop"\
+            "${pkgdir}/usr/share/applications/Snapmaker_Orca.desktop"
 
     # Icon images
     install -dm755 "${pkgdir}/usr/share/"
