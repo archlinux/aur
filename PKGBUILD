@@ -7,14 +7,13 @@
 #
 # 上游产物是 electron-builder 的 tar.gz，目录布局固定为：
 #   weQ-<ver>-linux-<arch>/
-#     @weqdesktop            ← 可执行文件（electron-builder 用 @weq/desktop 的
-#                               sanitizedName 作 Linux 可执行名，改不了也不该改）
+#     weq                    ← electron-builder 显式指定的 Linux 可执行文件
 #     resources/             ← app.asar + 打包的 resources/ + node_modules
 #     native/linux/<arch>/   ← nt_helper.node 与授权助手
 # 三者必须保持兄弟关系：主进程按 execPath 相对定位 resources/ 和 native/。
 
 pkgname=weq-bin
-pkgver=2.7.5
+pkgver=2.8.0
 pkgrel=1
 pkgdesc="QQ NT 本地聊天记录解密、导出、查看与年度报告"
 arch=('x86_64' 'aarch64')
@@ -57,8 +56,8 @@ source_aarch64=(
 )
 # sha256（GitHub Release API 的 digest），由 publish-aur.mjs 填入；
 # 本地两个辅助文件的哈希由脚本一并算好。
-sha256sums_x86_64=('b66be34d74960406bd3aae57c9972e89a10ccb88c9c717db5269e9dff0132230' 'e9df74452c972f4ba963fb5b3108cfa37646d62405fe73f8ec25782cd79a87f5' '9b167f4525b45cee821435bbb6b5d2b0002ad5e227b0299febd443ff8599b552')
-sha256sums_aarch64=('b66be34d74960406bd3aae57c9972e89a10ccb88c9c717db5269e9dff0132230' 'e9df74452c972f4ba963fb5b3108cfa37646d62405fe73f8ec25782cd79a87f5' 'ef5bdacaa7b9284927f45f1a7e79ac86cebb5320849d12657eee893293fa962a')
+sha256sums_x86_64=('a8ca7825519d594dad299cd6422a98a9060ac8f91872d8d9155e215e7e2d3c19' 'e9df74452c972f4ba963fb5b3108cfa37646d62405fe73f8ec25782cd79a87f5' '6cfe7f7edea6cdf07b56ba5aa6a62547615e3504e0864cf994c69020d673e586')
+sha256sums_aarch64=('a8ca7825519d594dad299cd6422a98a9060ac8f91872d8d9155e215e7e2d3c19' 'e9df74452c972f4ba963fb5b3108cfa37646d62405fe73f8ec25782cd79a87f5' '9f3a2a6fc22e47e1aa16195e656ac287fd8408bf9cd7b181a7179791e92a9d38')
 
 package() {
   # 上游按 x86_64 / arm64 命名 tarball，这里把 Arch 的 CARCH 映射过去。
@@ -85,7 +84,7 @@ package() {
 
   install -Dm644 "${srcdir}/weq.desktop" "${pkgdir}/usr/share/applications/weq.desktop"
 
-  # 直接执行 /opt/weq/@weqdesktop（绕过包装脚本）时的托管标记：应用据此把
+  # 直接执行 /opt/weq/weq（绕过包装脚本）时的托管标记：应用据此把
   # 应用内更新换成「请用 paru -Syu」的提示，而不是下载失败。
   : >"${pkgdir}${_root}/.weq-package-managed"
 
