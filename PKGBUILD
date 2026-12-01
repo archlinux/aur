@@ -17,17 +17,18 @@ conflicts=("$_pkgname")
 options=(!strip !debug)
 # The release's file names carry no version, so name them per version to keep makepkg's source cache apart.
 source=(clacks.service)
-source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-linux-amd64.tar.gz")
-source_aarch64=("$_pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-linux-arm64.tar.gz")
+source_x86_64=("$_pkgname-$pkgver-amd64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-linux-amd64.tar.gz")
+source_aarch64=("$_pkgname-$pkgver-arm64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-linux-arm64.tar.gz")
 sha256sums=('f40acb644896600724a249e5d6b261ff38bcd3adffd70cc9034961f17681999f')
 sha256sums_x86_64=('b7d8ddef8667bb83f08359b9dc70547f2bfdadfc6a0aa9662a4479ca9129764b')
 sha256sums_aarch64=('dc0a40465db4fdeb78cb57cfa2dddb719aa68605430973e34bdc8716a6a56215')
 
 package() {
   local goarch
+  # arch=(x86_64 aarch64), so the default covers x86_64.
   case "$CARCH" in
-    x86_64) goarch=amd64 ;;
     aarch64) goarch=arm64 ;;
+    *) goarch=amd64 ;;
   esac
   install -Dm755 "$_pkgname-linux-$goarch" "$pkgdir/usr/bin/$_pkgname"
 

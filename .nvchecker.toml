@@ -1,0 +1,5 @@
+[clacks-bin]
+source = "github"
+github = "rodneyosodo/clacks"
+prefix = "v"
+use_latest_release = true
