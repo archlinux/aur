@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=SPLINTER
-_pkgver=1.34.0
+_pkgver=1.39.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -13,7 +13,6 @@ depends=(
   r-biomart
   r-biostrings
   r-bsgenome.mmusculus.ucsc.mm9
-  r-genomeinfodb
   r-genomicalignments
   r-genomicfeatures
   r-genomicranges
@@ -24,6 +23,7 @@ depends=(
   r-plyr
   r-pwalign
   r-s4vectors
+  r-seqinfo
   r-seqlogo
   r-stringr
 )
@@ -34,8 +34,8 @@ optdepends=(
   r-txdbmaker
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('e6912939c7cacb7ebb69facd462b0379')
-b2sums=('75f3d5fe7a780f78ab52009b1de1677913365e510bf6aa9aa9b00058c23cc4aa0e1fae8bd22218d9c84d763389fe9cf0951e7e9a8cfb26a26d44419d29d84ad0')
+md5sums=('7399eac9aada5166916ee770e16a1e66')
+b2sums=('758277c5ed26b2db0a0891fe1bf06422e827c586641afc685a8fc19111769ce26890deb80c9452311d791760d36fab44b955ac56d7848995acc928a19e0e765f')
 
 build() {
   mkdir build
