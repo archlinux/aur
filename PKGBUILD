@@ -1,7 +1,7 @@
 # Maintainer: Thomas Wearmouth <tomwmth@pm.me>
 
 pkgname='pelican-wings'
-pkgver='1.0.0_rc.3'
+pkgver='1.0.0_rc.4'
 pkgrel=1
 pkgdesc="Pelican's server control daemon"
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ source=(
   "$pkgname.service"
 )
 sha256sums=(
-  'f527acbae9d650a959ef8ef831f9d99de19725199836a258a45e22a40ed45c49'
+  'dfdb1c5c98f90cf7b4c2648bef75abe2ab1a881664d4c4062ba096d6bc6ee228'
   'f1755e5ae48f8275ff3ff50bcae363f22a4010fa408d69f43625e3cc261a894b'
 )
 
