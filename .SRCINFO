@@ -1,6 +1,6 @@
 pkgbase = zensmu-git
 	pkgdesc = Safety-first Rust CLI, live TUI, and unprivileged GUI for AMD Ryzen SMU control and telemetry
-	pkgver = 0.6.2.r0.g2804c20
+	pkgver = 0.7.0.r0.g9342379
 	pkgrel = 1
 	url = https://github.com/brauliobo/zensmu
 	install = zensmu.install
@@ -22,7 +22,7 @@ pkgbase = zensmu-git
 	conflicts = zensmu
 	conflicts = zensmu-bin
 	source = zensmu-git::git+https://github.com/brauliobo/zensmu.git
-	source = ryzen_smu::git+https://github.com/amkillam/ryzen_smu.git
+	source = ryzen_smu::git+https://github.com/brauliobo/ryzen_smu.git
 	sha256sums = SKIP
 	sha256sums = SKIP
 

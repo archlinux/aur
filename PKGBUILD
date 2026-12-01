@@ -1,7 +1,7 @@
 # Maintainer: Braulio Oliveira <brauliobo@gmail.com>
 
 pkgname=zensmu-git
-pkgver=0.6.2.r0.g2804c20
+pkgver=0.7.0.r0.g9342379
 pkgrel=1
 pkgdesc="Safety-first Rust CLI, live TUI, and unprivileged GUI for AMD Ryzen SMU control and telemetry"
 arch=('x86_64')
@@ -30,7 +30,7 @@ conflicts=('zensmu' 'zensmu-bin')
 install=zensmu.install
 source=(
     "${pkgname}::git+https://github.com/brauliobo/zensmu.git"
-    "ryzen_smu::git+https://github.com/amkillam/ryzen_smu.git"
+    "ryzen_smu::git+https://github.com/brauliobo/ryzen_smu.git"
 )
 sha256sums=('SKIP' 'SKIP')
 
@@ -105,10 +105,12 @@ package() {
 
     # Bundled ryzen_smu DKMS sources (auto-built/removed by zensmu.install unless external ryzen_smu exists)
     if [[ -d "${srcdir}/ryzen_smu" ]]; then
-        local smu_rev smu_sha smu_ver
+        local smu_base smu_rev smu_sha smu_ver
+        smu_base="$(awk -F':=' '/^VERSION[[:space:]]*:=/{gsub(/[[:space:]]/, "", $2); print $2; exit}' "${srcdir}/ryzen_smu/Makefile")"
+        smu_base="${smu_base:-0.2.0}"
         smu_rev="$(git -C "${srcdir}/ryzen_smu" rev-list --count HEAD)"
         smu_sha="$(git -C "${srcdir}/ryzen_smu" rev-parse --short=7 HEAD)"
-        smu_ver="0.1.7.r${smu_rev}.g${smu_sha}"
+        smu_ver="${smu_base}.r${smu_rev}.g${smu_sha}"
         install -dm755 "${pkgdir}/usr/share/zensmu/ryzen_smu-dkms"
         for f in drv.c smu.c smu.h Makefile LICENSE; do
             install -Dm644 "${srcdir}/ryzen_smu/${f}" \
