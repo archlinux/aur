@@ -1,0 +1,23 @@
+[Unit]
+Description=Monarch daemon
+Documentation=https://code.weexnes.dev/monarch/daemon
+After=network-online.target libvirtd.service virtqemud.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/monarch-daemon run
+Restart=always
+RestartSec=5
+# Root is required: it manages VMs, packages, users and services.
+User=root
+LimitNOFILE=65536
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectClock=yes
+RestrictRealtime=yes
+LockPersonality=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

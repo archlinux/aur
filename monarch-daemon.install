@@ -1,0 +1,28 @@
+# Monarch.daemon was called controlcenter-daemon before 3.0. pacman replaces the old package; the
+# daemon itself moves /etc/controlcenter to /etc/monarch-daemon on its first start, so the node keeps
+# its identity and stays joined to its panel.
+_cleanup_legacy() {
+  rm -f /etc/systemd/system/multi-user.target.wants/controlcenter-daemon.service
+  rm -rf /etc/systemd/system/controlcenter-daemon.service.d
+  systemctl daemon-reload
+}
+
+post_install() {
+  _cleanup_legacy
+  systemctl enable --now monarch-daemon.service 2>/dev/null || true
+  echo
+  echo "If the Monarch panel runs on this machine, the daemon joins it automatically."
+  echo "For a panel elsewhere, run the join command from Settings -> Nodes -> Add node."
+  [ -f /etc/controlcenter/daemon.json ] && echo "The controlcenter-daemon enrollment is moved to /etc/monarch-daemon on start."
+  true
+}
+
+post_upgrade() {
+  _cleanup_legacy
+  systemctl try-restart monarch-daemon.service 2>/dev/null || true
+}
+
+post_remove() {
+  rm -rf /etc/systemd/system/monarch-daemon.service.d
+  systemctl daemon-reload
+}
