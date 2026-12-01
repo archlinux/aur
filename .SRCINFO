@@ -1,6 +1,6 @@
 pkgbase = mandara-bin
 	pkgdesc = GPU-accelerated, design-first Wayland desktop shell for MangoWM, Niri and Hyprland (binary release)
-	pkgver = 0.44.3
+	pkgver = 0.45.0
 	pkgrel = 1
 	url = https://github.com/theHamdiz/mandara
 	arch = x86_64
@@ -32,9 +32,9 @@ pkgbase = mandara-bin
 	options = !strip
 	options = !debug
 	backup = etc/pam.d/mandara-lock
-	source_x86_64 = https://github.com/theHamdiz/mandara/releases/download/v0.44.3/mandara-0.44.3-x86_64-linux-gnu.tar.gz
-	sha256sums_x86_64 = 590ffa0ec592051cca475698ea77093a6fd3e1039c2470601b77f2cca55ad660
-	source_aarch64 = https://github.com/theHamdiz/mandara/releases/download/v0.44.3/mandara-0.44.3-aarch64-linux-gnu.tar.gz
-	sha256sums_aarch64 = a653444cb5516309b39da079550bc35e8a7a23d0a34c96c892db07cea1d0b22c
+	source_x86_64 = https://github.com/theHamdiz/mandara/releases/download/v0.45.0/mandara-0.45.0-x86_64-linux-gnu.tar.gz
+	sha256sums_x86_64 = 2e82be1a4167c0f6ebb76efee0b91955e94d453b478d16e9de86d24fa8b32f22
+	source_aarch64 = https://github.com/theHamdiz/mandara/releases/download/v0.45.0/mandara-0.45.0-aarch64-linux-gnu.tar.gz
+	sha256sums_aarch64 = 91b6df8c40bfa78599d52bf73b14c43a9ac8ca7950c1edc22bf62c9609211c45
 
 pkgname = mandara-bin
