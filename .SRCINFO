@@ -1,5 +1,5 @@
 pkgbase = miyu-agent-desktop
-	pkgdesc = A lightweight, user-friendly and extensible agent harness.
+	pkgdesc = An agent harness that's user-friendly, RAM-efficient, good-looking and extensible.
 	pkgver = 2026.11.0rc6
 	pkgrel = 1
 	url = https://github.com/miyu-agent/miyu
