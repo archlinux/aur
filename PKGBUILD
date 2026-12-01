@@ -2,7 +2,7 @@
 # Public source by default. tools/build-arch.sh builds a committed local checkout.
 pkgbase=at1ass-shell-git
 pkgname=(at1ass-shell-git at1ass-shell-plugins-git at1ass-shell-greeter-git)
-pkgver=0.1.0.r23.gb63bb5b1
+pkgver=0.1.0.r25.g6f3670bf
 pkgrel=1
 pkgdesc='Config-first Quickshell desktop shell for Hyprland'
 arch=(x86_64)
@@ -44,7 +44,9 @@ build() {
 package_at1ass-shell-git() {
     pkgdesc='Config-first desktop shell for Hyprland'
     arch=(any)
-    depends=("at1ass-shell-plugins-git=${pkgver}" 'quickshell>=0.3.2' 'hyprland>=0.56'
+    # quickshell-git provides the unversioned package name; see README for the
+    # supported engine version.
+    depends=("at1ass-shell-plugins-git=${pkgver}" quickshell 'hyprland>=0.56'
              'qt6-base>=6.10' 'qt6-declarative>=6.10' qt6-wayland qt6-svg app2unit xdg-terminal-exec
              bash coreutils findutils gawk grep sed glib2 systemd pam util-linux which hicolor-icon-theme
              ttf-roboto ttf-dejavu ttf-material-symbols-variable)
@@ -110,7 +112,7 @@ package_at1ass-shell-plugins-git() {
 package_at1ass-shell-greeter-git() {
     arch=(any)
     pkgdesc='Optional greetd greeter for the at1ass desktop shell'
-    depends=("at1ass-shell-plugins-git=${pkgver}" 'quickshell>=0.3.2' 'hyprland>=0.57'
+    depends=("at1ass-shell-plugins-git=${pkgver}" quickshell 'hyprland>=0.57'
              greetd bash 'qt6-base>=6.10' 'qt6-declarative>=6.10' qt6-wayland qt6-svg systemd
              ttf-roboto ttf-dejavu ttf-material-symbols-variable)
     optdepends=('accountsservice: selected-user avatar from the system account service'
