@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=GenomicInteractionNodes
-_pkgver=1.16.0
+_pkgver=1.18.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -36,8 +36,8 @@ optdepends=(
   r-txdb.hsapiens.ucsc.hg19.knowngene
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('4dbe58cd747b660c511a7ba244401f5a')
-b2sums=('cd4e4db2c33b3bd80e40d58a7ef137f04a9c5e294e742b68b11b5808b51ddcbbde46bcaa8949a1e0207e889638c80f805194bcac7b77cf224d30eb92e2f96c4a')
+md5sums=('fc68bf0136156157f77290f949bba44b')
+b2sums=('9f753dcfc629e53849bc3fd9ab5791451e24c3c5f89342cdd2a32b27257d4e87cde31d610ede010ad415af01ec85dfb602fa50892b41b7ea2a38b471246c7b83')
 
 build() {
   mkdir build
