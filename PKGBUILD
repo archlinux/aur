@@ -5,7 +5,7 @@
 # Caleb Maclennan <caleb@alerque.com>
 pkgname=electron46-bin
 _mainver=46.0.0
-_betaver=alpha.14
+_betaver=alpha.15
 pkgver="${_mainver}${_betaver//./}"
 pkgrel=1
 pkgdesc="Build cross platform desktop apps with web technologies — prebuilt"
@@ -50,10 +50,10 @@ source_x86_64=(
 	"${pkgname%-bin}-${pkgver}-x86_64.zip::${_ghurl}/releases/download/v${_mainver}-${_betaver}/electron-v${_mainver}-${_betaver}-linux-x64.zip"
 )
 sha256sums=('3721240f57668b7ed7970b7fc2dcb9a548acf4956a5b1406d0193af296b8ffad')
-sha256sums_aarch64=('8e9d32493d623fbb37354d6c27c1ec3c0dfc4ecad0e6fe6d3651a32bb9d79daf'
-                    'f4dac993583f1d85225648212647d6580b0c20de1e7234de83d47874dcbf27ce')
-sha256sums_x86_64=('34790567fbfe8472b4f8c80ce0ecf3645cb9da5a33987a343ac9ed8fa4d01330'
-                   'a2055c370b1444c3e491fd40753f90cae9777fd4f06f78772cff0368754530cf')
+sha256sums_aarch64=('9c38255028b2a4683038904bbdad1a9fc41223d485a901d9fae7a2ca75fe9444'
+                    '18c089d898a086b3348daeca5c72115977f913e232585a2e7be6d726231ca43f')
+sha256sums_x86_64=('8d841ce8777c1d1cf868937161428375bf2b22792cbfc0b2c15653a5136ce9b8'
+                   'a4a29ec03f0fec7fcaadb9690dff050db2c5702ae8bbdffd54032a83442fd439')
 prepare() {
 	sed -i "s/@ELECTRON@/${pkgname%-bin}/g" "${srcdir}/${pkgname%-bin}.sh"
 	install -Dm755 -d "${srcdir}/${pkgname%-bin}"
