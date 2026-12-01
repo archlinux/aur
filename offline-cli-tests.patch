@@ -1,0 +1,41 @@
+--- a/tests/cli/test_train_handler.py
++++ b/tests/cli/test_train_handler.py
+@@ -77,11 +77,14 @@
+         self.assertEqual(result["project"], "my-project")
+         self.assertEqual(result["version"], 1)
+ 
++    @patch("roboflow.adapters.rfapi.get_version")
+     @patch("roboflow.adapters.rfapi.start_version_training")
+-    def test_start_with_all_options(self, mock_train: MagicMock) -> None:
+-        from roboflow.cli.handlers.train import _start
++    def test_start_with_all_options(self, mock_train: MagicMock, mock_get_version: MagicMock) -> None:
++        from roboflow.cli.handlers.train import _start
++        from roboflow.util.versions import get_model_format
+ 
+         mock_train.return_value = True
++        mock_get_version.return_value = {"version": {"exports": [get_model_format("yolov8n")]}}
+ 
+         args = self._make_args(
+             json=True,
+--- a/tests/cli/test_video_handler.py
++++ b/tests/cli/test_video_handler.py
+@@ -270,15 +270,16 @@
+             (["-f", absent], 1, "Video file not found"),
+             # Bad bounds are usage errors; they must fail before the upload stores bytes it cannot report.
+             # CI forces Rich color, which splits option names with ANSI codes, so match the range text.
+-            (["-f", self.video_path, "--poll-interval", "0"], 2, "is not in the range x>=0.1"),
+-            (["-f", self.video_path, "--poll-timeout", "-1"], 2, "is not in the range x>=0."),
++            (["-f", self.video_path, "--poll-interval", "0"], 2, r"(?:is not in the range x>=|Input should be greater than or equal to )0\.1"),
++            (["-f", self.video_path, "--poll-timeout", "-1"], 2, r"(?:is not in the range x>=|Input should be greater than or equal to )0\b"),
+         ]
+         for flags, exit_code, message in cases:
+             with self.subTest(flags=flags):
+                 result = runner.invoke(app, ["video", "upload", "-p", self.project_ref, *flags])
+ 
+                 self.assertEqual(result.exit_code, exit_code)
+-                self.assertIn(message, result.output)
++                output = " ".join(result.output.replace("│", " ").split())
++                self.assertRegex(output, message)
+         mock_upload.assert_not_called()
+         self.mock_get_project.assert_not_called()
+ 

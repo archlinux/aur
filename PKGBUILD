@@ -2,7 +2,7 @@
 
 pkgname=python-roboflow
 _pkgname=roboflow
-pkgver=1.7.3
+pkgver=1.7.4
 pkgrel=1
 pkgdesc="Official Python package for working with the Roboflow API"
 arch=('any')
@@ -31,7 +31,7 @@ depends=(
   'python-requests-toolbelt'
   'python-filetype'
   'python-typer>=0.12.0'
-  'python-typer<0.28'
+  'python-typer<0.30'
   'python-click>=8.0'
   'python-rich'
   'python-pillow-avif-plugin<2'
@@ -52,13 +52,15 @@ source=(
   'typer-0.26.patch'
   'exclude-tests-package.patch'
   'offline-version-validation.patch'
+  'offline-cli-tests.patch'
 )
 sha256sums=(
-  '85d9b7b17a000fce3fc4076931f1817d00ec4b00b0890b2f85c77688ef95a8d0'
-  'c87994f60859a4567300a7e3f5904e03ea6fcc5ab3c1cbaed4f431e59e4ad04b'
+  'fad7f6b6fe8430b6b054c2f5de0babbea77f9023db618b1a66b634abafd537cc'
+  '52b7c9e38aeaaf4fe9985f3ced6711cddd2a4f47ad94aac215ec316638946ce0'
   'b6db43e463780e15788b24cf3fae6bc573e02480c1996a672b6653244c55255e'
   '164f9cde4212275c3a4b6255d5b2750d337f61abd1014d2d17c0cbef481a5076'
   '7245b12ff6dceb2906d8bf5635a95ce272ec3f41daea97ccbcdb1380b76f4cf2'
+  '5b2740540857827dbc9832d533c47a6be499c0812ff69699eed783ad8474c497'
 )
 
 prepare() {
@@ -66,7 +68,7 @@ prepare() {
 
   # The upstream caps are for its pinned PyPI environment (and NumPy's
   # Python-3.10 mypy run), not runtime API incompatibilities. The complete
-  # suite validates Arch's NumPy 2.5, OpenCV 5 and Typer 0.27 stack.
+  # suite validates Arch's NumPy 2.5, OpenCV 5 and Typer 0.29 stack.
   patch -Np1 -i "$srcdir/relax-system-dependencies.patch"
   patch -Np1 -i "$srcdir/typer-0.26.patch"
 
@@ -78,6 +80,7 @@ prepare() {
   # probes the live API while constructing Version. Preserve all assertions
   # and make only that incidental probe deterministic and offline.
   patch -Np1 -i "$srcdir/offline-version-validation.patch"
+  patch -Np1 -i "$srcdir/offline-cli-tests.patch"
 }
 
 build() {
