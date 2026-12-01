@@ -4,7 +4,7 @@
 # After tagging v$pkgver: updpkgsums && makepkg -s && namcap ... && makepkg --printsrcinfo > .SRCINFO
 
 pkgname=chkntfs
-pkgver=0.10.0
+pkgver=0.12.0
 pkgrel=1
 pkgdesc="Linux-native NTFS checker, repair, and read-only recovery tool"
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ optdepends=(
 )
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('bdef24ef4098601ddc8dc6371040c7d48c9fd25f73b33e8649fdd28b70ace631')
+sha256sums=('e9140b23e6397d9c6a089727b2008f04af81a765e523c3670a22c1cece5e1900')
 
 prepare() {
   cd "$pkgname-$pkgver"
