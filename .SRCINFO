@@ -1,6 +1,6 @@
 pkgbase = r-mungesumstats
 	pkgdesc = Standardise summary statistics from GWAS
-	pkgver = 1.20.2
+	pkgver = 1.22.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/MungeSumstats
 	arch = any
@@ -39,7 +39,7 @@ pkgbase = r-mungesumstats
 	optdepends = r-snplocs.hsapiens.dbsnp155.grch38
 	optdepends = r-testthat
 	optdepends = r-upsetr
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/MungeSumstats_1.20.2.tar.gz
-	sha256sums = cbdee70b76642e517a6983d616fac83151a1f59e29613c5c4c5e819b9e050d3d
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/MungeSumstats_1.22.0.tar.gz
+	sha256sums = c8f928da6cf7aae070275d3fbeb7da2fc8a738d1ac537cf0b998838a4c921d52
 
 pkgname = r-mungesumstats
