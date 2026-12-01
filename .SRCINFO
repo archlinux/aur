@@ -1,6 +1,6 @@
 pkgbase = r-yeastexpdata
 	pkgdesc = Yeast Experimental Data
-	pkgver = 0.58.0
+	pkgver = 0.60.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/yeastExpData
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = r-yeastexpdata
 	optdepends = r-go.db
 	optdepends = r-org.sc.sgd.db
 	optdepends = r-rbgl
-	source = https://bioconductor.org/packages/release/data/experiment/src/contrib/yeastExpData_0.58.0.tar.gz
-	sha256sums = 629c5d10422c8adc2bcefb587f08a958206803c91754de600824031300fb679b
+	source = https://bioconductor.org/packages/release/data/experiment/src/contrib/yeastExpData_0.60.0.tar.gz
+	sha256sums = 91771390954018c84dd93be47af1524ce81eb06283e35ec76ec6635d81538b70
 
 pkgname = r-yeastexpdata
