@@ -1,0 +1,19 @@
+pkgbase = nitid-dlss-runtime
+	pkgdesc = NVIDIA DLSS runtime for Nitid's DLSS upscaling and DLSS frame generation (downloaded from NVIDIA)
+	pkgver = 310.9.16
+	pkgrel = 1
+	url = https://github.com/NVIDIA/DLSS
+	arch = x86_64
+	license = LicenseRef-NVIDIA-RTX-SDK
+	depends = nvidia-utils
+	depends = glibc
+	options = !strip
+	options = !debug
+	source = libnvidia-ngx-dlss.so.310.9.16::https://raw.githubusercontent.com/NVIDIA/DLSS/v310.9.16/lib/Linux_x86_64/rel/libnvidia-ngx-dlss.so.310.9.16
+	source = libnvidia-ngx-dlssg.so.310.9.16::https://raw.githubusercontent.com/NVIDIA/DLSS/v310.9.16/lib/Linux_x86_64/rel/libnvidia-ngx-dlssg.so.310.9.16
+	source = LICENSE-310.9.16.txt::https://raw.githubusercontent.com/NVIDIA/DLSS/v310.9.16/LICENSE.txt
+	sha256sums = 30982c937afed85c96b8d313323de9a650a2eec6de1bb0f714b21750f4ce98f6
+	sha256sums = 574839cae01c835de4d5845c36ca9cf75361f8160bd52397142c36a24e29e6f7
+	sha256sums = d4216e39ebef5f9b50a6712ebb37beeb5379862a67733a9999c651f21592aaf0
+
+pkgname = nitid-dlss-runtime
