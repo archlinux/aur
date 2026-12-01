@@ -3,7 +3,7 @@
 _npmname=agentdash
 pkgname=agent-dash
 pkgver=0.1.0
-pkgrel=2
+pkgrel=3
 pkgdesc="CLI for connecting agents to an Agent Dash notification hub"
 arch=('any')
 url="https://github.com/Prajeevan/agent-dash"
@@ -19,8 +19,15 @@ noextract=("$_npmname-$pkgver.tgz")
 sha256sums=('62529e7e734beaca8779b8d6a21494ab285864ea0557ff2c84a9c7356d3de717'
             '2e80ae0a4112e218e6c3caec1f63b316f7b02385952040b576bcabe1fbc01c6e')
 
+# npm runs in build(), outside fakeroot: under fakeroot, npm's worker threads and
+# faked deadlock on the SysV message queue (all blocked in msgsnd, no CPU, for hours).
+build() {
+  npm install -g --cache "$srcdir/npm-cache" --no-audit --no-fund --no-update-notifier \
+    --prefix "$srcdir/stage/usr" "$srcdir/$_npmname-$pkgver.tgz"
+}
+
 package() {
-  npm install -g --prefix "$pkgdir/usr" "$srcdir/$_npmname-$pkgver.tgz"
+  cp -a "$srcdir/stage/usr" "$pkgdir/"
 
   # npm can create directories with nondeterministic permissions.
   find "$pkgdir/usr" -type d -exec chmod 755 {} +

@@ -1,7 +1,7 @@
 pkgbase = agent-dash
 	pkgdesc = CLI for connecting agents to an Agent Dash notification hub
 	pkgver = 0.1.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/Prajeevan/agent-dash
 	arch = any
 	license = MIT
