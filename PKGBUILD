@@ -4,7 +4,7 @@ _pkgname=agy-powertools
 pkgname=agy-powertools-git
 pkgver=2.19.4.r1.g35b1fa3
 pkgrel=1
-pkgdesc='Interface enhancements and local usage telemetry for Google Antigravity (Git version)'
+pkgdesc='UI enhancements and local usage telemetry for Google Antigravity'
 arch=('any')
 url='https://github.com/WhiteBr1ck/agy-powertools'
 license=('MIT')
@@ -22,9 +22,15 @@ sha256sums=('SKIP'
             '0db3336be1d50c18d8d0f844a996cdddaf66a018dbdee58ab94933c1c6ffc2e9')
 
 pkgver() {
-  cd "${_pkgname}"
-  git describe --long --tags --match 'v[0-9]*' |
-    sed -E 's/^v//; s/^([0-9]+\.[0-9]+\.[0-9]+)-([[:alpha:]])/\1\2/; s/-/./g; s/\.([0-9]+)\.(g[0-9a-f]+)$/.r\1.\2/'
+  cd "${_pkgname}" || return
+
+  local _description
+  _description=$(git describe --long --tags --match 'v[0-9]*') || return
+  sed -E \
+    -e 's/^v//' \
+    -e 's/^([0-9]+\.[0-9]+\.[0-9]+)-([[:alpha:]])/\1\2/' \
+    -e 's/-/./g' \
+    -e 's/\.([0-9]+)\.(g[0-9a-f]+)$/.r\1.\2/' <<< "$_description"
 }
 
 build() {
