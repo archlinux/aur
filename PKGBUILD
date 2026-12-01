@@ -1,7 +1,7 @@
 # Maintainer: sukanka <su975853527@gmail.com>
 
 _pkgname=ECOSolveR
-_pkgver=0.6.2
+_pkgver=0.7.1
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -20,8 +20,8 @@ optdepends=(
   r-testthat
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('ba49d6523d1a49089f87e252cd8486d5')
-b2sums=('6400988f6231e7b6b1791942bb2e1797bf6b858d499f50619f91897b524b55822f04be4e310b92234878425a44dda3fad5fb7ecac2cc866139e0c8349b825c0e')
+md5sums=('6cbf205850ad0951508c4516dec039dc')
+b2sums=('d53174b66a098bcffe1ee95b583b7d157bbaea0c0ccaf04db300355f73964e2d7856f5893fbe20fc58fe36ca9f82edc0d590a22b021af1dce70023d9f47e6636')
 
 build() {
   mkdir build
