@@ -4,17 +4,17 @@
 
 _pkgname=x-transformers
 pkgname=python-x-transformers
-pkgver=2.32.1
+pkgver=2.33.1
 pkgrel=1
-# Upstream does not tag releases. Pin the commit that set version 2.32.1.
-_commit=2619e6f38ffa68e7f390574936e29c10ba63c896
+# Upstream does not tag releases. Pin the commit that set version 2.33.1.
+_commit=24f57e4e76eaf34c29810a4c663e1f648365d55e
 pkgdesc="A concise but complete full-attention transformer with a set of promising experimental features from various papers"
 arch=('any')
 url="https://github.com/lucidrains/x-transformers"
 license=('MIT')
 depends=(
     'python'
-    'python-assoc-scan>=0.0.6'
+    'python-assoc-scan>=0.1.0'
     'python-einops>=0.8.0'
     'python-einx>=0.3.0'
     'python-loguru'
@@ -33,7 +33,7 @@ optdepends=(
     'python-setuptools: TorchInductor compilation used by UniversalPretrainWrapper'
 )
 source=("$pkgname-$_commit.tar.gz::$url/archive/$_commit.tar.gz")
-sha256sums=('6e287c28a174e5e43f9440a39c328e3e09e1a328b0bba1988c71af1503881cba')
+sha256sums=('95e32c2f2704810469891ec6e3a88030490726d5b8579fd53994850bdb59a220')
 
 build() {
     cd "$_pkgname-$_commit"

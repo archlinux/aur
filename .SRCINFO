@@ -1,6 +1,6 @@
 pkgbase = python-x-transformers
 	pkgdesc = A concise but complete full-attention transformer with a set of promising experimental features from various papers
-	pkgver = 2.32.1
+	pkgver = 2.33.1
 	pkgrel = 1
 	url = https://github.com/lucidrains/x-transformers
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = python-x-transformers
 	makedepends = python-hatchling
 	makedepends = python-installer
 	depends = python
-	depends = python-assoc-scan>=0.0.6
+	depends = python-assoc-scan>=0.1.0
 	depends = python-einops>=0.8.0
 	depends = python-einx>=0.3.0
 	depends = python-loguru
@@ -21,7 +21,7 @@ pkgbase = python-x-transformers
 	optdepends = gcc: TorchInductor compilation used by UniversalPretrainWrapper
 	optdepends = python-flash-attn: packed variable-length sequences with FlashAttention
 	optdepends = python-setuptools: TorchInductor compilation used by UniversalPretrainWrapper
-	source = python-x-transformers-2619e6f38ffa68e7f390574936e29c10ba63c896.tar.gz::https://github.com/lucidrains/x-transformers/archive/2619e6f38ffa68e7f390574936e29c10ba63c896.tar.gz
-	sha256sums = 6e287c28a174e5e43f9440a39c328e3e09e1a328b0bba1988c71af1503881cba
+	source = python-x-transformers-24f57e4e76eaf34c29810a4c663e1f648365d55e.tar.gz::https://github.com/lucidrains/x-transformers/archive/24f57e4e76eaf34c29810a4c663e1f648365d55e.tar.gz
+	sha256sums = 95e32c2f2704810469891ec6e3a88030490726d5b8579fd53994850bdb59a220
 
 pkgname = python-x-transformers
