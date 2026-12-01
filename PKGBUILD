@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=mogsa
-_pkgver=1.46.0
+_pkgver=1.48.0
 pkgname=r-${_pkgname,,}
-pkgver=1.46.0
+pkgver=1.48.0
 pkgrel=1
 pkgdesc='Multiple omics data integrative clustering and gene set analysis'
 arch=('any')
@@ -26,7 +26,7 @@ optdepends=(
   r-org.hs.eg.db
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('67c6e01900811a34f05771ed479d62d98030b938ca05b940f12c4dd7e09f1b5a')
+sha256sums=('2ffe340ce37c26337014b6c7f01dbe0e785343cdaae701ebfae511c89d52b84e')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
