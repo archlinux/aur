@@ -1,0 +1,40 @@
+<svg width="512" height="512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e293b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0f172a;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="areaGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#22c55e;stop-opacity:0.45" />
+      <stop offset="100%" style="stop-color:#22c55e;stop-opacity:0.05" />
+    </linearGradient>
+  </defs>
+
+  <rect x="16" y="16" width="480" height="480" rx="100" ry="100" fill="url(#bgGradient)"/>
+  <rect x="16" y="16" width="480" height="480" rx="100" ry="100"
+        fill="none" stroke="#334155" stroke-width="2"/>
+
+  <!-- grid -->
+  <g stroke="#334155" stroke-width="4">
+    <line x1="120" y1="140" x2="400" y2="140"/>
+    <line x1="120" y1="220" x2="400" y2="220"/>
+    <line x1="120" y1="300" x2="400" y2="300"/>
+    <line x1="190" y1="110" x2="190" y2="380"/>
+    <line x1="260" y1="110" x2="260" y2="380"/>
+    <line x1="330" y1="110" x2="330" y2="380"/>
+  </g>
+
+  <!-- discharge curve -->
+  <path d="M 120 150 C 160 170, 220 185, 280 200 S 350 230, 372 360 L 372 380 L 120 380 Z"
+        fill="url(#areaGradient)"/>
+  <path d="M 120 150 C 160 170, 220 185, 280 200 S 350 230, 372 360"
+        fill="none" stroke="#22c55e" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- axes -->
+  <path d="M 110 100 L 110 390 L 410 390" fill="none" stroke="#94a3b8"
+        stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- small lightning bolt badge (shared with Test Bench icon) -->
+  <path d="M 410 60 L 382 138 L 413 138 L 394 200 L 428 122 L 402 122 Z"
+        fill="#fbbf24" stroke="#f59e0b" stroke-width="3"/>
+</svg>

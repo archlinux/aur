@@ -1,7 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=aTorch DL24P Test Bench
+Name=DL24P Bench
+GenericName=Electronic Load Test Bench
 Comment=Control and data logging for the aTorch DL24P electronic load
+Keywords=aTorch;DL24P;load;battery;test;bench;logging;
 Exec=atorch-dl24p
 Icon=atorch-dl24p
 Categories=Utility;Electronics;

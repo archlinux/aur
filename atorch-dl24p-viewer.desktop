@@ -1,7 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=aTorch DL24P Test Viewer
+Name=DL24P Viewer
+GenericName=Load Test Data Viewer
 Comment=Offline analysis of aTorch DL24P test data
+Keywords=aTorch;DL24P;load;battery;test;viewer;chart;analysis;
 Exec=atorch-dl24p-viewer
-Icon=atorch-dl24p
+Icon=atorch-dl24p-viewer
 Categories=Utility;Electronics;
