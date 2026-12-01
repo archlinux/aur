@@ -4,6 +4,7 @@ pkgbase = sysmon-tui
 	pkgrel = 1
 	url = https://github.com/Lightcode-Dev/sysmon
 	arch = x86_64
+	arch = i686
 	license = GPL-3.0-or-later
 	makedepends = gcc
 	makedepends = make
