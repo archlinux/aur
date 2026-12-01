@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Hearth
+GenericName=Internet Messenger
+Comment=Hearth is a custom Discord desktop app
+Exec=/opt/Hearth/hearth %U
+Icon=hearth
+Terminal=false
+Type=Application
+Categories=Network;InstantMessaging;Chat;
+Keywords=discord;vencord;hearth;electron;chat;
+MimeType=x-scheme-handler/discord;
+StartupWMClass=hearth
