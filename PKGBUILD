@@ -1,75 +1,56 @@
 # Maintainer: Peter Justin <peter.justin@outlook.com>
 pkgname=d2rloader-git
-_pkgname=d2rloader
-pkgver=v1.4.0.r0.g21d9e4e
+pkgver=2.0.0.r189.g882fb72
 pkgrel=1
-pkgdesc="Cross-platform Diablo 2 Resurrected Loader written in Python/Qt "
-arch=('any')
-url="https://github.com/sh4nks/d2rloader"
+pkgdesc='Launch and manage several Diablo II: Resurrected accounts'
+arch=('x86_64')
+url='https://github.com/sh4nks/d2rloader'
 license=('MIT')
 depends=(
-  'git'
-  'pyside6'
-  'python-psutil'
-  'python-pydantic'
-  'python-unidecode'
-  'python-loguru'
-  'python-pluggy'
-  'umu-launcher'
-  'wmctrl'
+  gcc-libs
+  glibc
+  hicolor-icon-theme
+  kcolorscheme
+  kconfig
+  kcoreaddons
+  ki18n
+  kiconthemes
+  kirigami
+  kirigami-addons
+  knotifications
+  libxcb
+  qqc2-desktop-style
+  qt6-base
+  qt6-declarative
 )
+makedepends=(extra-cmake-modules git)
 optdepends=(
-  'gamemode: use gamemode to run D2R instances'
+  'umu-launcher: run the game through Proton'
+  'steam: launch Steam accounts'
+  'gamemode: run the game with GameMode'
+  'breeze: Breeze widget style'
 )
-provides=("${pkgname%-git}=$pkgver")
+provides=("${pkgname%-git}")
 conflicts=("${pkgname%-git}")
-
-makedepends=('python-hatch' 'python-installer')
-
-source=(
-  "${_pkgname}::git+https://github.com/sh4nks/d2rloader.git"
-)
+source=("${pkgname%-git}::git+https://github.com/sh4nks/d2rloader.git")
 sha256sums=('SKIP')
 
 pkgver() {
-  cd "$_pkgname"
-  git describe --long --tags --abbrev=7 | sed 's/\([^-]*-g\)/r\1/;s/-/./g'
-}
-
-prepare() {
-  cd "$_pkgname"
-  wheels=$(ls dist/*.whl 2> /dev/null | wc -l)
-  if [ "$wheels" != "0" ]; then
-    rm dist/*.whl;
-  fi
+  cd "${pkgname%-git}"
+  local version
+  version=$(sed -n 's/^set(RELEASE_SERVICE_VERSION_\(MAJOR\|MINOR\|MICRO\) "\([0-9]*\)")$/\2/p' CMakeLists.txt | paste -sd.)
+  printf '%s.r%s.g%s' "$version" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
 build() {
-  cd "$_pkgname"
-  hatch build
-}
-
-check() {
-  cd "$_pkgname"
-
-  desktop-file-validate resources/*.desktop
-  #appstream-util validate-relax --nonet share/metainfo/*.appdata.xml
-  appstreamcli validate --no-net resources/*.appdata.xml ||:
+  cmake -B build -S "${pkgname%-git}" \
+    -DCMAKE_BUILD_TYPE=None \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DBUILD_TESTING=OFF
+  cmake --build build
 }
 
 package() {
-  cd "$_pkgname"
-  python -m installer --destdir="$pkgdir" dist/*.whl
-
-  # link app icons to system folder
-  for res in 256x256 128x128 64x64 48x48 32x32 16x16; do
-    install -dm755 "${pkgdir}"/usr/share/icons/hicolor/${res}/apps
-    install -Dm644 "./resources/icons/${res}/d2rloader.png" "${pkgdir}"/usr/share/icons/hicolor/${res}/apps/d2rloader.png
-  done
-
-  install -dm755 "$pkgdir/usr/share/applications"
-  install -Dm644 './resources/d2rloader.desktop' "$pkgdir/usr/share/applications/d2rloader.desktop"
-
-  install -dm755 "$pkgdir/usr/bin"
-  install -Dm755 "./resources/bin/d2rloader" "$pkgdir/usr/bin/d2rloader"
+  DESTDIR="$pkgdir" cmake --install build
+  install -Dm644 "${pkgname%-git}/LICENSE" -t "$pkgdir/usr/share/licenses/$pkgname"
 }
