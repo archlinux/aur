@@ -2,16 +2,16 @@
 
 _pkgname=libloot
 pkgname="python-${_pkgname}"
-pkgver=0.29.7
+pkgver=0.29.8
 pkgrel=1
 pkgdesc='An experimental Python wrapper around libloot'
-arch=('x86_64')
+arch=('any')
 url="https://loot.github.io"
 license=('GPL-3.0-only')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/loot/${_pkgname}/archive/${pkgver}.tar.gz")
 depends=('python>=3.8')
 makedepends=('cargo' 'maturin' 'python-installer')
-sha256sums=('ed168a13ba42b353e6bb863f0b85f14295a951ec210b19ae8893b27c4681c7a6')
+sha256sums=('34c17c7606200b69df242f05fc4ea9446dc4c34ef813f84ae0c76c21cf631b7d')
 
 prepare() {
     cd "${_pkgname}-${pkgver}/python"
