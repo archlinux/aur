@@ -1,0 +1,17 @@
+pkgbase = shoulder-bin
+	pkgdesc = TUI showing what AI coding agents are doing
+	pkgver = 0.3.2
+	pkgrel = 1
+	url = https://github.com/bjarneo/shoulder
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = shoulder
+	conflicts = shoulder
+	options = !debug
+	source_x86_64 = shoulder-bin-0.3.2-x86_64.tar.gz::https://github.com/bjarneo/shoulder/releases/download/v0.3.2/shoulder-linux-amd64.tar.gz
+	sha256sums_x86_64 = 6b618af27abdc72b3c54f1ecc34687beed87902ccd8039bd74955ff7d8793d58
+	source_aarch64 = shoulder-bin-0.3.2-aarch64.tar.gz::https://github.com/bjarneo/shoulder/releases/download/v0.3.2/shoulder-linux-arm64.tar.gz
+	sha256sums_aarch64 = 8931234663756dc249d9ffe8093a09f1e7908fb5c2f0d37c3b41bc04db1ede98
+
+pkgname = shoulder-bin
