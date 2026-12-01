@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=regionalpcs
-_pkgver=1.10.0
+_pkgver=1.12.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -10,10 +10,9 @@ arch=(any)
 url="https://bioconductor.org/packages/$_pkgname"
 license=('MIT')
 depends=(
-  r-dplyr
   r-genomicranges
   r-pcatools
-  r-tibble
+  r-rmtstat
 )
 checkdepends=(
   r-rmtstat
@@ -21,18 +20,21 @@ checkdepends=(
 )
 optdepends=(
   r-biocstyle
+  r-dplyr
+  r-genomicfeatures
   r-iranges
   r-knitr
+  r-minfi
   r-minfidata
   r-rmarkdown
-  r-rmtstat
   r-testthat
+  r-tibble
   r-tidyr
   r-txdb.hsapiens.ucsc.hg19.knowngene
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('e1daed1ec430f094541ed14959327fd9')
-b2sums=('8356412de6bc9a45888a086469118f39cde2149958d421a477c8eeec219d33904d78d6b26ff6bbf9f72f291a29067665405841a74595b964427f6b2e254a27fa')
+md5sums=('fbd48cc3513aa1f6b5b2a455149b5d35')
+b2sums=('5aed949435bea8bc8fb4241c66d757f8aaa89a1092e7820fae1f250676f6329fa6df0adeb793aa35d52b59dec16d17e961fd53a7a1e35c668924591b0dc445fb')
 
 build() {
   mkdir build
