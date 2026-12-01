@@ -1,6 +1,6 @@
 pkgbase = r-motif2site
 	pkgdesc = Detect binding sites from motifs and ChIP-seq experiments, and compare binding sites across conditions
-	pkgver = 1.16.0
+	pkgver = 1.18.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/Motif2Site
 	arch = any
@@ -22,8 +22,8 @@ pkgbase = r-motif2site
 	optdepends = r-bsgenome.scerevisiae.ucsc.saccer3
 	optdepends = r-knitr
 	optdepends = r-rmarkdown
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/Motif2Site_1.16.0.tar.gz
-	md5sums = a8e9dd25e270c7e940092767e36c668e
-	b2sums = 887715938dd89483ae010a65a507487e53289c4357fc88e007674ac4ef7613016e5bc32d4cd6ef56dc9b555438af7e1b08bd4de722a91821d0bdc263308490ef
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/Motif2Site_1.18.0.tar.gz
+	md5sums = 5d78135977b40b6e6d736495d4d1fbe1
+	b2sums = 02831c8dec0c804ebd3ed3bfd0226c5213f1c1b4ec9044c155ff597cbce4e348bd94018ae9f037b477be506b3536445985270904516cf6c656c24302eb01090b
 
 pkgname = r-motif2site

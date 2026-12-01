@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=Motif2Site
-_pkgver=1.16.0
+_pkgver=1.18.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -31,8 +31,8 @@ optdepends=(
   r-rmarkdown
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('a8e9dd25e270c7e940092767e36c668e')
-b2sums=('887715938dd89483ae010a65a507487e53289c4357fc88e007674ac4ef7613016e5bc32d4cd6ef56dc9b555438af7e1b08bd4de722a91821d0bdc263308490ef')
+md5sums=('5d78135977b40b6e6d736495d4d1fbe1')
+b2sums=('02831c8dec0c804ebd3ed3bfd0226c5213f1c1b4ec9044c155ff597cbce4e348bd94018ae9f037b477be506b3536445985270904516cf6c656c24302eb01090b')
 
 build() {
   mkdir build
