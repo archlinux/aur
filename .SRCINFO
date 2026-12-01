@@ -1,0 +1,20 @@
+pkgbase = gomuks-desktop-bin
+	pkgdesc = Desktop client for a Matrix client written in Go.
+	pkgver = 26.11.1
+	pkgrel = 1
+	url = https://github.com/gomuks/gomuks
+	arch = x86_64
+	license = AGPL-3.0-only
+	provides = gomuks-desktop
+	conflicts = gomuks-desktop
+	options = !debug
+	source = gomuks-desktop.sh
+	source = gomuks-desktop.desktop
+	source = https://update.gomuks.app/desktop-stable/linux/x64/gomuks-desktop-linux-x64-26.11.1.zip
+	source = https://github.com/gomuks/gomuks/raw/refs/tags/v0.2611.1/desktop/icon.png
+	sha256sums = 53788d18c3c0d384e15cb49afdeb1c236a7bc88c367032d7b4b80e2687bf5742
+	sha256sums = 74496aa03a006a5e7e83089f2a01964408ac43eb545d312392c2a800adcfc86b
+	sha256sums = 394d837ebffdcda5aa2eb608fc5f2504ed6d8ba67c837d22337513385360bf56
+	sha256sums = 83927c4e09b56ff5415ece47e5227ebd6d0e6167d951a588d0c1aaec12ff8490
+
+pkgname = gomuks-desktop-bin

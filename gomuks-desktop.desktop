@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Gomuks Desktop
+Exec=/usr/bin/gomuks-desktop %U
+Terminal=false
+Type=Application
+Icon=gomuks-desktop
+StartupWMClass=gomuks-desktop
+GenericName=Internet Messenger
+Categories=Network;
+Keywords=matrix;gomuks;electron;chat;
+Comment=Desktop client for a Matrix client written in Go.
