@@ -2,12 +2,13 @@
 pkgname=subview-bin
 provides=('subview')
 conflicts=('subview')
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Display a subtitle stream from stdin as a desktop overlay"
 arch=('x86_64' 'aarch64')
 url="https://github.com/someoneonsmile/subview"
 license=('MIT')
+options=('!strip' '!debug')
 
 _source_base="${url}/releases/download/v${pkgver}"
 
