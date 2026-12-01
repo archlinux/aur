@@ -1,6 +1,6 @@
 pkgbase = r-gwascat
 	pkgdesc = representing and modeling data in the EMBL-EBI GWAS catalog
-	pkgver = 2.44.0
+	pkgver = 2.46.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/gwascat
 	arch = any
@@ -37,7 +37,7 @@ pkgbase = r-gwascat
 	optdepends = r-rtracklayer
 	optdepends = r-testthat
 	optdepends = r-txdb.hsapiens.ucsc.hg19.knowngene
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/gwascat_2.44.0.tar.gz
-	sha256sums = baa9c1c019520d30fdefdca0d5505c44898a646acbfe588ad5ec79598156faf6
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/gwascat_2.46.0.tar.gz
+	sha256sums = ea787ed95a26e4670b508ae34e7395e0fa8fe3c6f7e78baccf71cfda2d0d71ad
 
 pkgname = r-gwascat
