@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: 0BSD
+
+post_install() {
+  printf '%s\n' 'Open Antigravity once before registering the plugin.' \
+    'Run agy-powertools install as your desktop user, then reopen Antigravity.'
+}
+
+post_upgrade() {
+  post_install
+}
