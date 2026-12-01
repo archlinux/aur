@@ -5,7 +5,7 @@
 
 pkgname=dusk-menu-bin
 _pkgname=dusk
-pkgver=0.1.4
+pkgver=0.1.5
 pkgrel=1
 pkgdesc='A sleek, customizable logout and power menu for Hyprland, Sway and Niri (prebuilt)'
 arch=(x86_64 aarch64)
@@ -27,8 +27,8 @@ conflicts=(dusk-menu dusk-git)
 options=(!debug)
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('4b5f8915fecf3f489ce3755c7768b11aa62ee561c3928f242f03a7f96a9f0aa4')
-sha256sums_aarch64=('57c7588b9915124c4b07d5375203d77518900b01d3478f93143ceabcbc16d015')
+sha256sums_x86_64=('8d40bcb81254b086a947e583b855a6f7378041dd329b005388e64d8a67f9625f')
+sha256sums_aarch64=('3766ea2e9fb8bf040cab8fe85d66b5dd116d481654914c61efcb0e1909ddabd0')
 
 package() {
   cd "$_pkgname-$pkgver-$CARCH-unknown-linux-gnu"

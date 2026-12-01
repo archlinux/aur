@@ -1,6 +1,6 @@
 pkgbase = dusk-menu-bin
 	pkgdesc = A sleek, customizable logout and power menu for Hyprland, Sway and Niri (prebuilt)
-	pkgver = 0.1.4
+	pkgver = 0.1.5
 	pkgrel = 1
 	url = https://github.com/rodneyosodo/dusk
 	arch = x86_64
@@ -19,9 +19,9 @@ pkgbase = dusk-menu-bin
 	conflicts = dusk-menu
 	conflicts = dusk-git
 	options = !debug
-	source_x86_64 = https://github.com/rodneyosodo/dusk/releases/download/v0.1.4/dusk-0.1.4-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 4b5f8915fecf3f489ce3755c7768b11aa62ee561c3928f242f03a7f96a9f0aa4
-	source_aarch64 = https://github.com/rodneyosodo/dusk/releases/download/v0.1.4/dusk-0.1.4-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 57c7588b9915124c4b07d5375203d77518900b01d3478f93143ceabcbc16d015
+	source_x86_64 = https://github.com/rodneyosodo/dusk/releases/download/v0.1.5/dusk-0.1.5-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 8d40bcb81254b086a947e583b855a6f7378041dd329b005388e64d8a67f9625f
+	source_aarch64 = https://github.com/rodneyosodo/dusk/releases/download/v0.1.5/dusk-0.1.5-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 3766ea2e9fb8bf040cab8fe85d66b5dd116d481654914c61efcb0e1909ddabd0
 
 pkgname = dusk-menu-bin
