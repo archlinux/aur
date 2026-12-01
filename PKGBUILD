@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=HiContacts
-_pkgver=1.14.0
+_pkgver=1.15.3
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -53,8 +53,8 @@ optdepends=(
   r-wgcna
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('b2f0b879e1442e86902648997ee9cd96')
-b2sums=('77006b94479cf489b9b0d49411adc1a9a2cab06e197f70460c52b0185d4fbbca7a0448105c338f8367012a2cc5de67999c7cec6e2b962a78c0d2fb6093f541b9')
+md5sums=('957e76c8d6572e860236d326e7c52528')
+b2sums=('fb984716968215d69be4fef02406457862389ea9fd3e82f721f11b56aeaad8d619e44b86e1398d24d9815f7477bca68cedb8d691f9b0f23b64dab679bd640cfb')
 
 build() {
   mkdir build
