@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=ATACseqTFEA
-_pkgver=1.14.0
+_pkgver=1.16.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -11,6 +11,7 @@ url="https://bioconductor.org/packages/$_pkgname"
 license=('GPL-3.0-only')
 depends=(
   r-biocgenerics
+  r-cigarillo
   r-dplyr
   r-genomicalignments
   r-genomicranges
@@ -36,8 +37,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('043d9e4b57e436f4cc47587f6cd758ae')
-b2sums=('af35d1ef1f589c0c700da7e08f4abff0ff69e81560af31c8c1136d1a4ba264450c8643a0d7f31fef20513cae8180bed144cfe5fca0410ba47f24cbdec064d0bd')
+md5sums=('5f1d677f6765c1001ef271e058ce11db')
+b2sums=('e0141ef0164ef369086102f3b626ee6f896ba689d586ea5e39bde51937753cf85e2b961084ca2be5e19cc374db803fae21c3d0fe9d71dc364ae2801836282eb2')
 
 build() {
   mkdir build
