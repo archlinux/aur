@@ -1,0 +1,20 @@
+pkgbase = lazyfile-bin
+	pkgdesc = Terminal UI for browsing cloud storage through rclone
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://github.com/ErickJ3/lazyfile
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	depends = openssl-3
+	depends = rclone
+	provides = lazyfile
+	conflicts = lazyfile
+	options = !debug
+	source = lazyfile-bin-0.1.1-LICENSE::https://raw.githubusercontent.com/ErickJ3/lazyfile/v0.1.1/LICENSE
+	sha256sums = 8a8b9321cb7a16b8f2a00f7efce07b72241144cea666267b9ab9b84e3d789cae
+	source_x86_64 = lazyfile-bin-0.1.1-x86_64.tar.gz::https://github.com/ErickJ3/lazyfile/releases/download/v0.1.1/lazyfile-ubuntu-x86_64.tar.gz
+	sha256sums_x86_64 = 42fe52ec8ec2e4e86db6c568ea641ab294deb820c23036ba67cc64848c22b95f
+
+pkgname = lazyfile-bin
