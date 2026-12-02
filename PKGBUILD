@@ -2,7 +2,7 @@
 
 pkgname=paseo
 pkgver=0.18.2
-pkgrel=1
+pkgrel=2
 pkgdesc="One interface for all your Claude Code, Codex and OpenCode agents (built from source, runs on system Electron)"
 arch=('x86_64')
 url="https://paseo.sh"
@@ -28,9 +28,9 @@ source=(
 )
 sha256sums=('0da701cbb5ba8a60ff582b6c6fa06ebdef5aaea601405589d9e4d7624636943d'
             'f9e194a879a87d87021ad06f489a9e4197ded629055a38e2da3557a423785de4'
-            '8219842d8f7bb20e0608450f2574fa37d98e37ef410de459e0792651a78c1b47'
+            '2408b40f5551c3a090947aaeb2749a2784a0d3bded661a4ca28191cb17913af8'
             'df0d01b98ac405c5c25edbb91d61bb9e05355a57e0e652e00823d6331618d686'
-            '620279e619a4f42dcfb45991d679bc82e891d69cabc77a9512b77a47f4df59c2'
+            '05cf812c4b2653910ef2903ce38b0ebf375db7ae1e64d60a03e6cd542cf2b65d'
             '9ed8aeb2692ae8c51e9fb72f9b099e09358159bec5f7d3bdae1fbdf5940382f2'
             '11983996f08c5b9c885fc0659a354e82c53065a4d4f6444d46bb21464652dfd5')
 
@@ -196,8 +196,16 @@ package() {
 
     # Launcher tracks _electron_pkg so an Electron bump is a one-line change.
     install -d "${pkgdir}/usr/bin"
-    sed "s/@ELECTRON@/${_electron_pkg}/g" "${srcdir}/paseo.sh" > "${pkgdir}/usr/bin/paseo"
-    chmod 755 "${pkgdir}/usr/bin/paseo"
+    sed "s/@ELECTRON@/${_electron_pkg}/g" "${srcdir}/paseo.sh" > "${pkgdir}/usr/bin/paseo-desktop"
+    chmod 755 "${pkgdir}/usr/bin/paseo-desktop"
+
+    # /usr/bin/paseo is the CLI (a Node script), as in upstream's .deb/RPM
+    # builds. Starting the Electron app for CLI calls made its single-instance
+    # handler swallow commands whose argument is an existing directory
+    # (`paseo plugin add <dir>` exited 0 without doing anything). The desktop
+    # app also hands this path to the daemon as PASEO_CLI
+    # (system-electron-paths.patch, cli-install/paths.ts).
+    ln -s ../lib/paseo/packages/cli/bin/paseo "${pkgdir}/usr/bin/paseo"
 
     install -Dm644 "${srcdir}/paseo.desktop" \
         "${pkgdir}/usr/share/applications/paseo.desktop"
@@ -223,6 +231,7 @@ package() {
     # build instead of surfacing as a runtime error after install.
     local _required=(
         usr/bin/paseo
+        usr/bin/paseo-desktop
         usr/bin/paseo-daemon-session
         usr/lib/paseo/package.json
         usr/lib/paseo/packages/cli/bin/paseo

@@ -25,6 +25,13 @@ EOF
 }
 
 post_upgrade() {
+    if [ "$(vercmp "$2" 0.18.2-2)" -lt 0 ]; then
+        cat <<'EOF'
+==> /usr/bin/paseo is now the Paseo CLI (as in upstream's .deb/RPM builds).
+    Start the desktop app from the menu or with `paseo-desktop`.
+EOF
+    fi
+
     # Earlier releases shipped paseo.service with WantedBy=default.target and
     # told users to `systemctl --user enable` it. The unit is now static
     # (started via XDG autostart instead), so a leftover enable symlink is both
