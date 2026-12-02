@@ -2,7 +2,7 @@
 
 pkgname=qt6-mpvqml
 _projname=mpvqml
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=1
 pkgdesc="Qt6 QML video player element backed by libmpv"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('qt6-base' 'qt6-declarative' 'mpv')
 makedepends=('cmake')
 conflicts=('qt6-mpvqml-git')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('6c6e05c0bbdbe557b83791c83fc6c8a216153e31772b92cd593a7d414ad9859a')
+sha256sums=('e2fedfd669747807100ec44fb7fbd6c98daf1093a82f267479843759b723fe19')
 
 build() {
     cmake -B build -S "${srcdir}/${_projname}-${pkgver}" \
