@@ -1,5 +1,5 @@
 pkgname=homepage
-pkgver=2.9.0
+pkgver=2.9.1
 pkgrel=1
 pkgdesc="A highly customizable homepage (or startpage / application dashboard) with Docker and service API integrations."
 arch=('any')
@@ -13,7 +13,7 @@ source=("https://github.com/gethomepage/homepage/archive/v${pkgver}.tar.gz"
         'homepage.service'
         'homepage.sysusers'
         'homepage.tmpfiles')
-sha256sums=('644904ec46655a9033119e569252cecc2d8686d13abcb49a4e0bca6060bb194d'
+sha256sums=('1eec5ec1dafed8a36a2300b816c2cde0c1e8da43616d712a1b91cd9aa867677a'
             'ad7cf62a095823b9f7597d1c28c5ca6f6b424af1db0be0e813c5df87eab35dd6'
             'b35b3df75248f5dd1298cb1a13921cb40b66998608eae3a8bf0c36562d43d278'
             'e10cf0af4417326d32acffddd7104ce5e033dfbbf06f7f8f71bc92a1d6c37165')
