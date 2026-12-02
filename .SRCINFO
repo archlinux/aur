@@ -1,6 +1,6 @@
 pkgbase = ostt-cuda-bin
 	pkgdesc = Open Speech-to-Text: terminal app for recording and transcribing audio (prebuilt binary, NVIDIA CUDA 13 build)
-	pkgver = 0.0.36
+	pkgver = 0.0.37
 	pkgrel = 1
 	url = https://github.com/kristoferlund/ostt
 	arch = x86_64
@@ -15,17 +15,18 @@ pkgbase = ostt-cuda-bin
 	optdepends = wl-clipboard: clipboard support on Wayland
 	optdepends = xclip: clipboard support on X11
 	optdepends = mpv: better audio playback for `ostt replay`
-	provides = ostt=0.0.36
+	provides = ostt=0.0.37
 	conflicts = ostt
-	source = ostt-0.0.36-cuda13.tar.gz::https://github.com/kristoferlund/ostt/releases/download/v0.0.36/ostt-0.0.36-x86_64-unknown-linux-gnu-cuda13.tar.gz
+	options = !debug
+	source = ostt-0.0.37-cuda13.tar.gz::https://github.com/kristoferlund/ostt/releases/download/v0.0.37/ostt-0.0.37-x86_64-unknown-linux-gnu-cuda13.tar.gz
 	source = LICENSE
 	source = ostt.bash
 	source = _ostt
 	source = ostt.fish
-	sha256sums = 2f15a9090c7525b8978e0faddb464d6519afd9934b851bc3d3eeb260d0cf6f3d
+	sha256sums = cc36ebf4407ed37de90ae7fcd3de456e37d0eeeaa471479ae4408db3abd3c101
 	sha256sums = 8bcb6bd9c06c2cce21a54db8e1455c1aa154275667828f772dd74d03272e65bd
-	sha256sums = de2a36070c295498fcffb293778e5c9b3983e7197d894005226c676918703061
-	sha256sums = f0758cba99f876f371448d14b7ac77043204b798a07063cfa77bfedbbb4abeb6
-	sha256sums = 086d92b388ff2d510eaef7941cde20682a151cd6f564ac6d942f8d4be73d841d
+	sha256sums = 8ef4733fbdeff4dfbcb176ee5b2975beb054916447e598b2d19ae2e04f37cc14
+	sha256sums = c7c9c737c3b74b260b7e90b83a2bba0c4439fb2b8220069dcd23513bb06eab95
+	sha256sums = 43c18893d7913b08c78eda92aeff17835426e39bcc6f908d8def49991ca1b606
 
 pkgname = ostt-cuda-bin
