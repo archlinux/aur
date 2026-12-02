@@ -6,7 +6,7 @@
 _name=azure-identity
 pkgname=python-$_name
 pkgver=1.27.1
-pkgrel=1
+pkgrel=2
 _proxyver=1.0.0-dev.20260521.2
 _assetstag=61e626a4a0
 pkgdesc='Microsoft Azure Identity Client Library for Python'
@@ -44,7 +44,7 @@ source_x86_64=("test-proxy-$_proxyver-x86_64.tar.gz::https://github.com/Azure/az
 source_aarch64=("test-proxy-$_proxyver-aarch64.tar.gz::https://github.com/Azure/azure-sdk-tools/releases/download/Azure.Sdk.Tools.TestProxy_$_proxyver/test-proxy-standalone-linux-arm64.tar.gz")
 noextract=("test-proxy-$_proxyver-x86_64.tar.gz"
            "test-proxy-$_proxyver-aarch64.tar.gz")
-sha256sums=('6403af054fdc84aa73a1b992046ad81295f6ce9ff5a084f1a21b3719b2c022a5'
+sha256sums=('dd87c9553d3b075868ccff84aa8f0c0f43ca9cd3a90f74dabecece3123ca752d'
             '48ec0eec49e0b3312614e0faff19e1315b627466064255d13ca6bcc72a8cbd75')
 sha256sums_x86_64=('ea0aa71e50fc279e511ba245d3457a9e9c8b5cce60bd58080b3e6ff48bb4cbcd')
 sha256sums_aarch64=('edaf248684072b7d84c426ea5b6d20a3df96aa649280fc31452c1c2bb7effb3b')

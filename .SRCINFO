@@ -1,7 +1,7 @@
 pkgbase = python-azure-identity
 	pkgdesc = Microsoft Azure Identity Client Library for Python
 	pkgver = 1.27.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/identity/azure-identity
 	arch = any
 	license = MIT
@@ -33,7 +33,7 @@ pkgbase = python-azure-identity
 	noextract = test-proxy-1.0.0-dev.20260521.2-aarch64.tar.gz
 	source = azure-identity-1.27.1.tar.gz::https://github.com/Azure/azure-sdk-for-python/archive/refs/tags/azure-identity_1.27.1.tar.gz
 	source = azure-identity-recordings-61e626a4a0.tar.gz::https://github.com/Azure/azure-sdk-assets/archive/refs/tags/python/identity/azure-identity_61e626a4a0.tar.gz
-	sha256sums = 6403af054fdc84aa73a1b992046ad81295f6ce9ff5a084f1a21b3719b2c022a5
+	sha256sums = dd87c9553d3b075868ccff84aa8f0c0f43ca9cd3a90f74dabecece3123ca752d
 	sha256sums = 48ec0eec49e0b3312614e0faff19e1315b627466064255d13ca6bcc72a8cbd75
 
 pkgname = python-azure-identity
