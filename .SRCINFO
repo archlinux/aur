@@ -1,6 +1,6 @@
 pkgbase = gt4-revisited-bin
 	pkgdesc = Native reimplementation of Gran Turismo 4 using your own disc image
-	pkgver = 0.1.2
+	pkgver = 0.1.3
 	pkgrel = 1
 	url = https://github.com/matt-pulsipher/GT4-revisited
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = gt4-revisited-bin
 	conflicts = gt4-revisited
 	options = !strip
 	options = !debug
-	source = gt4-revisited-bin-0.1.2-x86_64.tar.gz::https://github.com/matt-pulsipher/GT4-revisited/releases/download/v0.1.2/gt4r-linux-x86_64.tar.gz
-	sha256sums = f390149b6c111025613838b96c3af836edc0bee1437c14288c6887c382adb1d5
+	source = gt4-revisited-bin-0.1.3-x86_64.tar.gz::https://github.com/matt-pulsipher/GT4-revisited/releases/download/v0.1.3/gt4r-linux-x86_64.tar.gz
+	sha256sums = 0d494bab5284cb73f33558bb2fcfb1d0b996f7967bea90184165f7a7216e273f
 
 pkgname = gt4-revisited-bin

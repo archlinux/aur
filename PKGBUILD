@@ -1,5 +1,5 @@
 pkgname=gt4-revisited-bin
-pkgver=0.1.2
+pkgver=0.1.3
 pkgrel=1
 pkgdesc='Native reimplementation of Gran Turismo 4 using your own disc image'
 arch=('x86_64')
@@ -18,7 +18,7 @@ provides=('gt4-revisited')
 conflicts=('gt4-revisited')
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}-${arch[0]}.tar.gz::${url}/releases/download/v${pkgver}/gt4r-linux-${arch[0]}.tar.gz")
-sha256sums=('f390149b6c111025613838b96c3af836edc0bee1437c14288c6887c382adb1d5')
+sha256sums=('0d494bab5284cb73f33558bb2fcfb1d0b996f7967bea90184165f7a7216e273f')
 
 package() {
   cd "${srcdir}/gt4r-v${pkgver}-linux-${arch[0]}"
