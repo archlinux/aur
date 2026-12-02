@@ -3,7 +3,7 @@
 _pkgauthor=jdx
 _pkgname=pitchfork
 pkgname=${_pkgname}-bin
-pkgver=2.36.0
+pkgver=2.37.0
 _pkgvername=v${pkgver}
 pkgrel=1
 pkgdesc="Daemons with DX"
@@ -23,8 +23,8 @@ source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tar.gz::${url}/releases/downloa
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tar.gz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_barch[1]}-unknown-linux-gnu.tar.gz")
 sha256sums=('5ba5d69f83674602525196efe44114e546cf3440d363603961076e52b9647a5a'
             '1efc32f14e38eb6b4968cb87de1e34e4d686b27db966584ff1d0725294e0f1d1')
-sha256sums_x86_64=('55e12b9467d86d9aeda468e586d603a2107962de0305dc92c9fe84b7a3b35a17')
-sha256sums_aarch64=('02cabdcf64dfd91d638364d961fa92cfe1005f12038c11ef56352d63781748c5')
+sha256sums_x86_64=('23d37cd1d64ec790ff0f4eb76891016337964b09cede5640980af558ab33d455')
+sha256sums_aarch64=('485ba152a23827e294b71823f82c569671106c88f922cf36a120cef62b8d3213')
 
 
 package() {
