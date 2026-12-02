@@ -2,7 +2,7 @@
 
 pkgname=viber-appimage
 pkgver=29.7.0.15
-pkgrel=1
+pkgrel=2
 pkgdesc="Cross-platform VoIP and instant messaging application (official AppImage)"
 arch=('x86_64')
 url="https://www.viber.com/"
@@ -12,18 +12,19 @@ provides=('viber')
 conflicts=('viber')
 options=('!strip' '!debug')
 
-# Rolling: always fetch the latest official AppImage from Viber's CDN.
-source=("viber.AppImage::https://download.cdn.viber.com/desktop/Linux/viber.AppImage")
-noextract=('viber.AppImage')
+# Versioned local filename so AUR helpers (yay/paru) never reuse a stale cached AppImage on pkgver bumps.
+source=("viber-${pkgver}.AppImage::https://download.cdn.viber.com/desktop/Linux/viber.AppImage")
+noextract=("viber-${pkgver}.AppImage")
 sha256sums=('SKIP')
 
 # Derive pkgver from the AppImage's bundled desktop metadata so the package
 # version tracks upstream releases; makepkg re-runs this on every build.
 pkgver() {
   cd "$srcdir"
-  chmod +x viber.AppImage
+  local appimg="viber-${pkgver}.AppImage"
+  chmod +x "$appimg"
   rm -rf squashfs-root
-  ./viber.AppImage --appimage-extract com.viber.Viber.desktop >/dev/null 2>&1 || true
+  "./$appimg" --appimage-extract com.viber.Viber.desktop >/dev/null 2>&1 || true
 
   local ver=""
   if [[ -f squashfs-root/com.viber.Viber.desktop ]]; then
@@ -39,14 +40,15 @@ pkgver() {
 }
 
 package() {
-  install -Dm755 "$srcdir/viber.AppImage" \
+  local appimg="$srcdir/viber-${pkgver}.AppImage"
+  install -Dm755 "$appimg" \
     "$pkgdir/opt/viber/viber.AppImage"
 
   cd "$srcdir"
-  chmod +x viber.AppImage
+  chmod +x "$appimg"
   rm -rf squashfs-root
-  ./viber.AppImage --appimage-extract com.viber.Viber.desktop >/dev/null 2>&1 || true
-  ./viber.AppImage --appimage-extract usr/share/icons/hicolor/256x256/apps/viber.png >/dev/null 2>&1 || true
+  "$appimg" --appimage-extract com.viber.Viber.desktop >/dev/null 2>&1 || true
+  "$appimg" --appimage-extract usr/share/icons/hicolor/256x256/apps/viber.png >/dev/null 2>&1 || true
 
   install -Dm755 /dev/stdin "$pkgdir/usr/bin/viber" <<'EOF'
 #!/bin/sh
