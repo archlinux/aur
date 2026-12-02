@@ -7,7 +7,7 @@ _execname=(${_appname} ${_appname//lite/nano} ${_appname//lite/note})
 pkgname=${_appname}-bin
 pkgdesc="Fast, Powerful, Lightweight Editor"
 
-pkgver=2.17.0
+pkgver=2.18.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,9 +30,9 @@ options=('!strip')
 source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[0]}.tar.gz")
-sha256sums=('5033ffa6312c26ed35ccaefdaad373168d3db16a6b7052a60194b5e327cc5297'
+sha256sums=('b17a16cb3317a3fb57696ed6dd27ff0eb49bcf5a6f9da065e159922ae15a323e'
             '070760e7befa3976f7cde1cecd118cd37a03ce8407bb8ca8aff58b1856daa97a')
-sha256sums_x86_64=('73a644ff4c23981256dfec9e8e9b9473a9e67b7ba7b3c5f5c83b5f4660451f20')
+sha256sums_x86_64=('dd37d9e2d01ca612ca35b90001587921de06f98882f6b88af9878a06d1e46ec0')
 
 
 case ${CARCH} in
