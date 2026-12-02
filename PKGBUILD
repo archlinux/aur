@@ -13,7 +13,7 @@ source=(
     "$pkgname-$pkgver.tar.gz::https://github.com/tristanisham/zvm/archive/refs/tags/v$pkgver.tar.gz"
 )
 
-md5sums=('2981f66bf607b26983b7444278f561cb')
+md5sums=('052b3bd2364ab401dedd96f550a2cdc2')
 
 build() {
     cd $pkgname-$pkgver
