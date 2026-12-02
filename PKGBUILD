@@ -1,9 +1,9 @@
 # Maintainer: Hans Gaiser <hansg91@email.com>
 
 pkgname=moonshine-bin
-pkgver=0.20.0
+pkgver=0.21.0
 pkgrel=1
-_ferriscope_ver=0.2.2
+_ferriscope_ver=0.4.0
 pkgdesc="Streaming server for Moonlight clients, written in Rust."
 arch=('x86_64')
 url="https://github.com/hgaiser/moonshine"
@@ -32,8 +32,8 @@ source=(
 	# Only for the ferriscope license texts; the layer itself is prebuilt.
 	"ferriscope-$_ferriscope_ver.tar.gz::https://github.com/hgaiser/ferriscope/archive/refs/tags/v$_ferriscope_ver.tar.gz"
 )
-sha256sums=('281e1f4548b32285c759e3902104b346d2dcb250930c32eab27a3e1391aeb69c'
-            '8fbfcce2c117e558da8955e32d7d1cba5f21863040e324b36e0dcfabc3dc1ef5')
+sha256sums=('edc15555450c8e3e41086ba7d3c370ac1ebc99774c2efe9443993de01e8fe851'
+            '4913d655bb00151fea18935b8e0207bb726cee1df12bbdb1404450397c040295')
 
 package() {
 	cd "$srcdir/moonshine"
