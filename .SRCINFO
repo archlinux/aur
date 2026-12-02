@@ -1,6 +1,6 @@
 pkgbase = oysterav
 	pkgdesc = Linux security orchestrator: oyst-cli backend + oysterAV GTK4 GUI
-	pkgver = 0.7.0
+	pkgver = 0.7.1
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/oysterAV
 	arch = any
@@ -27,7 +27,7 @@ pkgbase = oysterav
 	optdepends = ufw: firewall tab (or firewalld)
 	optdepends = uq: security tile and Settings page in the uQ desktop
 	conflicts = uq<0.3.41
-	source = oysterav-0.7.0.tar.gz::https://github.com/asafelobotomy/oysterAV/archive/refs/tags/v0.7.0.tar.gz
-	sha256sums = d537f033afd24294e9f8264584be3cc582236a188e0843eccf8cce10e210fccb
+	source = oysterav-0.7.1.tar.gz::https://github.com/asafelobotomy/oysterAV/archive/refs/tags/v0.7.1.tar.gz
+	sha256sums = 81215c4f35f788e5a503b39e40186045f3f66d53659c8447e1e93971cc2b76d4
 
 pkgname = oysterav
