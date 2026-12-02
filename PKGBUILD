@@ -2,7 +2,7 @@
 # Contributor: Damglador <vse.stopchanskyi@gmail.com>
 # Modified from <https://aur.archlinux.org/packages/vscodium-xdg-dir-patch>, which released under the GPL-3.0-only license.
 pkgname=code-xdg-dir-patch
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Patch for Code to store data in ~/.local/share/"
 arch=(any)

@@ -1,6 +1,6 @@
 pkgbase = code-xdg-dir-patch
 	pkgdesc = Patch for Code to store data in ~/.local/share/
-	pkgver = 1.0.0
+	pkgver = 1.0.1
 	pkgrel = 1
 	install = post.install
 	arch = any

@@ -2,7 +2,7 @@
 
 list=(
     /usr/lib/code/product.json                          # code
-    /opt/visual-studio-code/resources/app/product.json  # visual-studio-code-bin
+    /usr/share/code/resources/app/product.json          # visual-studio-code-bin
 )
 
 for f in "${list[@]}"; do
