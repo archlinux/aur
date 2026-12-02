@@ -179,7 +179,17 @@ package() {
         fi
     done
     # Always materialize a real entrypoint file (never preserve a dangling link).
-    install -Dm755 openclaw.mjs "$pkgdir/usr/lib/openclaw/openclaw.mjs"
+    # openclaw.mjs imports sibling launchers that stay in the repo root
+    # (cli-invocation.mjs, node-sqlite.mjs, runtime-process-scripts.generated.mjs, …).
+    # They are not emitted into dist/, so a package that only ships openclaw.mjs
+    # dies at startup with ERR_MODULE_NOT_FOUND.
+    for launcher in *.mjs; do
+        if [[ "$launcher" == openclaw.mjs ]]; then
+            install -Dm755 "$launcher" "$pkgdir/usr/lib/openclaw/$launcher"
+        else
+            install -Dm644 "$launcher" "$pkgdir/usr/lib/openclaw/$launcher"
+        fi
+    done
     install -Dm644 package.json "$pkgdir/usr/lib/openclaw/package.json"
     install -Dm644 AGENTS.md "$pkgdir/usr/lib/openclaw/AGENTS.md"
 
