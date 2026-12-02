@@ -1,0 +1,53 @@
+pkgbase = lhdc4linux
+	pkgdesc = Enhanced LHDC v5 Bluetooth audio and bitrate controller for PipeWire
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/username227/LHDC4Linux
+	install = lhdc4linux.install
+	arch = x86_64
+	license = GPL-3.0-or-later
+	license = MIT
+	license = Apache-2.0
+	makedepends = git
+	makedepends = rust
+	makedepends = meson
+	makedepends = ninja
+	makedepends = patchelf
+	makedepends = pkgconf
+	makedepends = alsa-lib
+	makedepends = libdrm
+	makedepends = ncurses
+	makedepends = sbc
+	makedepends = liblc3
+	makedepends = gettext
+	makedepends = glib2-devel
+	depends = pipewire=1:1.6.12-1
+	depends = pipewire-audio=1:1.6.12-1
+	depends = libpipewire=1:1.6.12-1
+	depends = pipewire-pulse=1:1.6.12-1
+	depends = wireplumber>=0.5
+	depends = bluez
+	depends = bluez-libs
+	depends = dbus
+	depends = glib2
+	depends = glibc
+	depends = libusb
+	depends = libgcc
+	depends = python
+	depends = libpulse
+	depends = python-gobject
+	depends = gtk3
+	depends = libayatana-appindicator
+	optdepends = gnome-shell-extension-appindicator: System tray support for GNOME Shell (enable the extension)
+	conflicts = pipewire-bluez5-lhdc-git
+	conflicts = wireplumber-lhdc-config
+	conflicts = pipewire-lhdc-meta
+	options = !lto
+	source = LHDC4Linux::git+https://github.com/username227/LHDC4Linux.git#tag=v0.1.0
+	source = encoder::git+https://github.com/DBeidachazi/liblhdcv5.git#commit=0df76b08196dc26e460404189279b17a7101af74
+	source = pipewire-stock::git+https://github.com/PipeWire/pipewire.git#tag=1.6.12
+	sha256sums = 1cbcf996b332db70f2b977b863bc83e14350d5a2099ee6314f5358c9dec6227f
+	sha256sums = 188e84651f80555f2da518e67a4bf98f91615fd1dfe8abec55d937968aa343bf
+	sha256sums = 80b4aa48433e2f40c0219b50f26284084e755f0d7eccc40285b4c5946993594f
+
+pkgname = lhdc4linux
