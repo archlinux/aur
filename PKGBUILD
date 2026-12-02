@@ -1,7 +1,7 @@
 # This file is rendered by the release workflow. Do not publish it directly;
 # the AUR repository receives the rendered PKGBUILD and .SRCINFO.
 pkgname=sniplab-bin
-pkgver=0.6.4
+pkgver=0.7.0
 pkgrel=1
 pkgdesc='Filesystem-native snippet library and terminal CLI (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source_x86_64=(
 source_aarch64=(
   "snip-aarch64-unknown-linux-gnu.tar.gz::https://github.com/gitkeniwo/snip/releases/download/v$pkgver/snip-aarch64-unknown-linux-gnu.tar.gz"
 )
-sha256sums_x86_64=('d41c3cab85b2c3fb7c53032fd82b5d7f4269df1ac2dfb722a392c0af260ca041')
-sha256sums_aarch64=('81f3f1b8b83e8a1e845508dffa75d2563a6b58cb76632b8ac239a7d24176798d')
+sha256sums_x86_64=('69e6c3a8b755ec2012939f77a1483ddfa2fe17e91466c76eadf4b723793dc28a')
+sha256sums_aarch64=('dbddcfa8929cdd23e5a85a02f7b95fb4e35a13c807f8482a918ce5bae0dae7c9')
 
 package() {
   install -Dm755 snip "$pkgdir/usr/bin/snip"
