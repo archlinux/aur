@@ -2,7 +2,7 @@
 # Created with assistance from Hy4 flash Free.
 # Desktop GUI is WPF and Windows-only; the release ships a self-contained CLI for Linux.
 pkgname=discimagestudio-bin
-pkgver=1.7.0
+pkgver=1.8.0
 pkgrel=1
 pkgdesc='Disc Image Studio CLI: generate and burn visible image-mapped CD, DVD and BD-R discs (prebuilt Linux CLI, GUI is Windows-only)'
 arch=('x86_64' 'aarch64')
@@ -14,9 +14,9 @@ conflicts=('discimagestudio')
 options=('!strip' '!debug')
 
 source_x86_64=("DiscImageStudio-CLI-${pkgver}-linux-x64.tar.gz::$url/releases/download/v$pkgver/DiscImageStudio-CLI-v$pkgver-linux-x64.tar.gz")
-sha256sums_x86_64=('ae5ed37b1219febeab7eaba8b38c47a77b7988ab3ea42caf7ab762419885e9b3')
+sha256sums_x86_64=('7add066eae46e96485b970cdc4fd67692fa2e60b3e5cbaa07d42c74bb4789c1d')
 source_aarch64=("DiscImageStudio-CLI-${pkgver}-linux-arm64.tar.gz::$url/releases/download/v$pkgver/DiscImageStudio-CLI-v$pkgver-linux-arm64.tar.gz")
-sha256sums_aarch64=('fbe9663af50d05b19a642d59c614ceff79f9a650c07f8d4b1fa77ad39d182b49')
+sha256sums_aarch64=('fec58d4a38d0e57a212c2dcd9e1cbbd7c2a4aa4ad888000b452aecfe136f319d')
 
 build() {
     # The release tarball has no top-level directory: files land in $srcdir.
