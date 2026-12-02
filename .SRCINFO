@@ -1,10 +1,11 @@
 pkgbase = synergy4-dragon-beta-bin
 	pkgdesc = Synergy 4 Dragon Beta shares one keyboard and mouse across computers.
-	pkgver = 4.0.0
+	pkgver = 4.1.0
 	pkgrel = 1
 	url = https://symless.com/synergy
+	install = synergy-dragon.install
 	arch = x86_64
-	license = unknown
+	license = custom:Proprietary
 	depends = gdk-pixbuf2
 	depends = glib2
 	depends = glibc
@@ -26,8 +27,9 @@ pkgbase = synergy4-dragon-beta-bin
 	depends = webkit2gtk-4.1
 	conflicts = synergy4-dragon-beta-bin
 	conflicts = synergy-dragon-alpha-bin
+	noextract = synergy-dragon-4.1.0-linux-arch-x86_64.pkg.tar.zst
 	options = !strip
-	source=("page.html::https://email.mg.symless.com/c/eJxMjj1PwzAUAH-Ns1HZ7zn-GDw0gggJECBRqXSzXqw2JbEj2xTCr0d0Yry75QYHPgjTBCe0EdAqbXRzcgSDIkNGWC-EFzRwoFaRJm81tzo0owMOiisB3CJyvbHEEbHVEAhRKmSSz8dNWecplLKhNDeTO9W6FIZbBj2D_l-7Ugz5uDLo_TIy6If0Fafkhz9BFEph2Nf0ESLDW3l4PEO8ed6_bA_nRcLr2hHa9odqd6fu3_P-8-nte_fQiXbXZHcJMWWDRgKT3Gdf8xivQxcHvwEAAP__hk5M-A")
-	sha256sums=('SKIP')
+	source = symless://download/synergy-dragon-4.1.0-linux-arch-x86_64.pkg.tar.zst
+	sha256sums = 6aceec4dfb47ee4b68707d5c5dbe748e37e0f77c30746e07b15ed9e94f6a18e1
 
 pkgname = synergy4-dragon-beta-bin
