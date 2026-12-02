@@ -6,7 +6,7 @@ _appname=gos
 pkgname=${_gitname}-bin
 pkgdesc="The Gossamer programming language and tooling"
 
-pkgver=0.87.0
+pkgver=0.87.2
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,8 +29,8 @@ options=('!strip' 'staticlibs')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('86b22bbf662a0ff835880c59e93a70dd3e1f4205c4254350ccedc5a8ba827133')
-sha256sums_aarch64=('f76f5037cd34d5e5bd3880cfd4f27e7fca5c354627305c2c955b4f9aa7127d6f')
+sha256sums_x86_64=('e18096b315023b6015407a5d7fe834edd8462bd82c31ffc603b5c79bbf7512f5')
+sha256sums_aarch64=('a1ad56de770374f86042170a3a232318e503c25905d7848ffde4b0f8eb3d3f45')
 
 
 case ${CARCH} in
@@ -46,7 +46,7 @@ esac
 prepare() {
 	cd "${srcdir}/" || exit
 
-	rm -rf git && git clone -n --depth=1 --filter=tree:0 "${_ghurl}" git
+	rm -rf git && git clone -q -n --depth=1 --filter=tree:0 --branch "${_gitversion}" "${_ghurl}" git
 
 	cd git && git sparse-checkout set --no-cone /examples /example-external-libraries && git checkout
 
