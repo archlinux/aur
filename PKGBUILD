@@ -5,7 +5,7 @@
 pkgname=motrix
 _pkgname=Motrix
 pkgver=2.5.1
-pkgrel=1
+pkgrel=2
 pkgdesc="A full-featured download manager"
 arch=('x86_64')
 url="https://github.com/agalwood/Motrix"
@@ -30,6 +30,8 @@ makedepends=(
 optdepends=(
     'libayatana-appindicator: system tray integration'
     'libnotify: desktop notifications'
+    'yt-dlp: video page previews and downloads'
+    'ffmpeg: merge separate video and audio tracks'
 )
 provides=('motrix')
 conflicts=('motrix-bin' 'motrix-git' 'motrix-beta-bin')

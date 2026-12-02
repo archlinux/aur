@@ -1,7 +1,7 @@
 pkgbase = motrix
 	pkgdesc = A full-featured download manager
 	pkgver = 2.5.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/agalwood/Motrix
 	arch = x86_64
 	license = MIT
@@ -17,6 +17,8 @@ pkgbase = motrix
 	depends = xdg-utils
 	optdepends = libayatana-appindicator: system tray integration
 	optdepends = libnotify: desktop notifications
+	optdepends = yt-dlp: video page previews and downloads
+	optdepends = ffmpeg: merge separate video and audio tracks
 	provides = motrix
 	conflicts = motrix-bin
 	conflicts = motrix-git
