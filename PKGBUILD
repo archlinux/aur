@@ -2,7 +2,7 @@
 
 pkgname=dosbox-x-sdl2
 _pkgname=dosbox-x
-pkgver=2026.10.01
+pkgver=2026.12.01
 pkgrel=1
 pkgdesc="x86 emulator with builtin DOS, with patches and more features"
 arch=(i686 x86_64 aarch64)
@@ -13,7 +13,7 @@ makedepends=(glu)
 optdepends=('openglide-git: Third-party 3dfx Glide API support')
 conflicts=('dosbox-x-git' 'dosbox-x' 'dosbox-x-sdl2-git')
 source=(https://github.com/joncampbell123/dosbox-x/archive/dosbox-x-v${pkgver}.tar.gz)
-sha256sums=('df023a6c0e4a139dcbd60befff5947e0db2cc68e4e79db463670f581a4044ed4')
+sha256sums=('992444184a171980e7d9b729a6446bacd1ad42003f0314c18587c1fabf6007fe')
 install=dosbox-x.install
 options=(!debug)
 
