@@ -2,20 +2,20 @@
 
 pkgname=caido-mcp-server-bin
 pkgver=4.7.0
-pkgrel=3
+pkgrel=4
 pkgdesc="MCP server for interacting with the Caido web proxy"
 arch=('x86_64' 'aarch64')
 url="https://github.com/c0tton-fluff/caido-mcp-server"
 license=('MIT')
 provides=("${pkgname%-bin}=${pkgver}")
 conflicts=("${pkgname%-bin}")
-optdepends=('caido-desktop: local Caido instance for the MCP server'
-            'caido-cli: headless local Caido instance, an alternative to caido-desktop'
+optdepends=('caido-cli: headless local Caido instance for the MCP server'
             'xdg-utils: opens the browser automatically when running "caido-mcp-server login"')
+# caido-desktop is x86_64-only on AUR, although upstream also publishes an aarch64 AppImage.
+optdepends_x86_64=('caido-desktop: local Caido instance for the MCP server')
 install="${pkgname}.install"
-# The release binaries are already stripped; running makepkg's strip over them
-# only rewrites the ELF container and breaks the match with upstream's published
-# SHA256SUMS, which is what a -bin package exists to preserve.
+# The release binaries are already stripped; stripping them again only rewrites
+# the ELF container and breaks the match with upstream's published SHA256SUMS.
 options=('!strip' '!debug')
 
 source=("LICENSE::${url}/raw/v${pkgver}/LICENSE")
