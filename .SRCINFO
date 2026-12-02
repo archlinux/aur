@@ -1,0 +1,18 @@
+pkgbase = tdl-next-bin
+	pkgdesc = Resumable Telegram downloader, uploader and exporter with a CLI and full-screen TUI
+	pkgver = 0.1.6
+	pkgrel = 1
+	url = https://github.com/beautifulrem/tdl-next
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-only
+	depends = glibc
+	provides = tdl-next
+	conflicts = tdl-next
+	options = !debug
+	source_x86_64 = tdl-next-bin-0.1.6-x86_64.tar.gz::https://github.com/beautifulrem/tdl-next/releases/download/v0.1.6/tdln_Linux_64bit.tar.gz
+	sha256sums_x86_64 = 85d5d708980f010aef6e8b66d7f670d362e11a928ae2fa5116bb84cddfe1a39e
+	source_aarch64 = tdl-next-bin-0.1.6-aarch64.tar.gz::https://github.com/beautifulrem/tdl-next/releases/download/v0.1.6/tdln_Linux_arm64.tar.gz
+	sha256sums_aarch64 = 27473a8e5993dac2ab74b1174a8220d838411dd9e19e35aa63940139b62b0b45
+
+pkgname = tdl-next-bin
