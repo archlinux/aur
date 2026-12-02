@@ -2,7 +2,7 @@
 
 pkgname=dsh-tauri-desktop-bin
 # 跟随上游稳定版升级，打包发行号从 1 重新开始。
-pkgver=0.34.0
+pkgver=0.34.1
 pkgrel=1
 pkgdesc='Native desktop application for DeepSeek Harness (official binary)'
 arch=('x86_64')
@@ -66,7 +66,7 @@ sha256sums=(
 )
 source_x86_64=("${url}/releases/download/v${pkgver}/Deepseek.Harness.Desktop_${pkgver}_amd64.deb")
 # 使用当前 GitHub 发布资产公布的 SHA-256 校验预编译包。
-sha256sums_x86_64=('ccffe901afbe08d9da5029823c697a7d715cd4d29041b5798f9a55dde617d059')
+sha256sums_x86_64=('31ee74aafa00e2b1ec3eeb87c10b788ec4b7ba51df919247d795c35da2d82fc5')
 
 # 安装官方 deb 的完整资源树，补全协议入口并收录上游许可。
 package() {
