@@ -1,6 +1,6 @@
 pkgbase = openclaw-git
 	pkgdesc = Personal AI assistant that runs on your own devices (Bun build, highly optimized)
-	pkgver = 2026.9.6.r100068.gf80fef13
+	pkgver = 2026.11.12.r135509.g6ad075887aa7
 	pkgrel = 1
 	url = https://github.com/openclaw/openclaw
 	arch = x86_64
