@@ -1,8 +1,8 @@
 # Maintainer: xaque <xaque at duck dot com>
 
-_stablever=2605.0
+_stablever=2610.0
 _engver=2.7.0
-_builddate="20260531"
+_builddate="20261201"
 _debname="o3de_latest.deb"
 _binname="o3de-nightly"
 
@@ -13,9 +13,8 @@ pkgdesc='Open 3D Engine - An open-source, real-time 3D development engine (Night
 arch=('x86_64')
 license=('APACHE' "MIT")
 url='https://o3de.org/'
-depends=('clang' 'cmake' 'curl' 'fontconfig' 'gcc-libs' 'glibc' 'glu' 'libglvnd' 'libxau' 'libx11' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11' 'libunwind' 'mesa' 'openexr' 'openssl' 'qt5-base' 'sdl2' 'zlib')
+depends=('clang' 'cmake' 'fontconfig' 'harfbuzz' 'gcc-libs' 'glu' 'libx11' 'libxkbcommon-x11' 'libunwind' 'mesa' 'openexr' 'openssl' 'qt6-base' 'sdl2' 'zstd')
 optdepends=('ninja: Support for multiple build configurations per project')
-makedepends=('icoutils')
 options=('!strip')
 provides=("${_binname}")
 install="o3de.install"
@@ -66,15 +65,8 @@ package() {
     mkdir -p "${pkgdir}/usr/bin"
     ln -s "/opt/O3DE/${_engver}/bin/Linux/profile/Default/o3de" "${pkgdir}/usr/bin/${_binname}"
 
-    # Extract .ico and install icons
-    icotool -x "${pkgdir}"/opt/O3DE/${_engver}/cmake/Platform/Windows/Packaging/product_icon.ico -o .
-    install -Dm644 "product_icon_1_256x256x64.png" "${pkgdir}/usr/share/icons/hicolor/256x256/apps/${_binname}.png"
-    iter=2
-    for size in 128 64 48 32 16; do
-        install -Dm644 "product_icon_${iter}_${size}x${size}x32.png" \
-            "${pkgdir}/usr/share/icons/hicolor/${size}x${size}/apps/${_binname}.png"
-        ((iter++))
-    done
+    # Install icons
+    install -Dm644 "${pkgdir}"/opt/O3DE/${_engver}/o3de_desktop.svg "${pkgdir}/usr/share/icons/hicolor/scalable/apps/${_binname}.svg"
 
     # Install desktop file
     install -Dm644 open-3d-engine-nightly.desktop "${pkgdir}"/usr/share/applications/open-3d-engine-nightly.desktop
