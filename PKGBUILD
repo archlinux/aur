@@ -3,8 +3,8 @@
 # Gemini uses the system Electron runtime. The upstream application stays proprietary.
 pkgname=gemini-desktop-linux
 pkgver=1.24.6
-pkgrel=1
-_commit=57615b8bee75eb5516b29b19f329c3860960d3b2
+pkgrel=3
+_commit=97de29e3054395cc60f25fde08b012bb3d859635
 pkgdesc='Google Gemini desktop client for Linux with system Electron, Rust native integration, and Go local task connector'
 arch=('x86_64')
 url='https://github.com/xxnuo/gemini-desktop-linux'
@@ -26,7 +26,7 @@ source=(
 )
 noextract=("Gemini-${pkgver}.crx3")
 sha256sums=('4c98bb35aa3514d93b97f2fd32f8a5b19d9e60de95afe676d40016919076034b'
-            'cb1ecf47c811e42dc2ba1eb96f0c109b5647159d7a8076c132d1570fa6758c5a')
+            '6be9e5bc230561d9755ec92dce96d4f57b85b47507343171477a9810f1694feb')
 
 prepare() {
   local _src="${srcdir}/gemini-desktop-linux-${_commit}/gemini-desktop-bin"
