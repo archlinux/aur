@@ -4,7 +4,7 @@
 
 pkgname=roxybrowser-bin
 _pkgname=roxybrowser
-pkgver=4.1.3
+pkgver=4.1.4
 pkgrel=1
 pkgdesc="Premier Antidetect Browser - Streamline Your Workflow Effortlessly (Unofficial Community Package)"
 arch=('x86_64')
@@ -15,8 +15,8 @@ optdepends=('libappindicator-gtk3: for system tray icon support')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 options=(!strip)
-source_x86_64=("roxybrowser-4.1.3.deb::https://dl.roxybrowser.com/app-download/Linux-64-latest")
-sha256sums_x86_64=('87582cc7fe0bbfb3b064ed1bce277a924445a89c533f7535c11020d35d2472d1')
+source_x86_64=("roxybrowser-4.1.4.deb::https://dl.roxybrowser.com/app-download/Linux-64-latest")
+sha256sums_x86_64=('e9791cf854fcadecd9831167b44503c277d460cc07da72de8682e8be98c423ac')
 
 package() {
 	# Extract the official deb package downloaded from roxybrowser.com
