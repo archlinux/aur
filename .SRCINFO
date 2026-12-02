@@ -1,6 +1,6 @@
 pkgbase = rift-home
 	pkgdesc = A VR desktop for the Oculus Rift CV1 on RiftLinux: your apps as windows in a room around you
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/AIIX/RiftHome
 	arch = x86_64
@@ -30,6 +30,7 @@ pkgbase = rift-home
 	depends = glib2
 	depends = dbus
 	depends = xorg-xwayland
+	depends = zlib
 	depends = gcc-libs
 	depends = glibc
 	depends = hicolor-icon-theme
@@ -42,7 +43,8 @@ pkgbase = rift-home
 	optdepends = libnotify: messages from the desktop menu entry
 	optdepends = kde-cli-tools: keeps the desktop awake while Rift Home runs from the desktop
 	optdepends = steam: games and SteamVR apps
-	source = rift-home-0.1.1.tar.gz::https://github.com/AIIX/RiftHome/releases/download/v0.1.1/rift-home-0.1.1.tar.gz
-	sha256sums = ad15e26b80556f6af290ac638eba44720e3325f60e90c533ae77f626121a2bac
+	optdepends = onnxruntime-cuda: 3D video made from 2D on an NVIDIA card (TensorRT 11 works too)
+	source = rift-home-0.1.2.tar.gz::https://github.com/AIIX/RiftHome/releases/download/v0.1.2/rift-home-0.1.2.tar.gz
+	sha256sums = eba74a0f984131d1435ea9282164182d9b8773bcb55a53db85791b359dead2a8
 
 pkgname = rift-home
