@@ -1,6 +1,6 @@
 # Maintainer: rugbedbugg <yes.par781@gmail.com>
 pkgname=ly-lock
-pkgver=0.2.1
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Wayland lock screen that looks and behaves like the ly display manager"
 arch=('any')
@@ -29,7 +29,7 @@ optdepends=(
 )
 backup=('etc/pam.d/ly-lock')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('7ab66b5b5b4351cef19e78d3784b34dd1015134fa0f8dc5cd6d6c0da40be278c')
+sha256sums=('4751450e787693351c116fd9f491d337ba85cdef18cb2b2bae20a92aa075856f')
 
 build() {
   cd "$pkgname-$pkgver"
