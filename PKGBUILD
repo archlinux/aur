@@ -2,22 +2,22 @@
 # Split package: UNI (the engine) is built first, Sunshine Store (its graphical front end) on top.
 pkgbase=sunshine-store
 pkgname=('uni-pkg' 'sunshine-store')
-pkgver=0.9.2
+pkgver=0.10.0
 pkgrel=1
 # The UNI release this version of the store is built on. A split package has one version, so
 # uni-pkg carries the store's version number and contains this UNI release.
-_univer=0.5.1
+_univer=0.6.0
 # The oldest engine the store accepts. tools/release-aur.py copies it from src/enginever.py (.SRCINFO has
 # to hold a plain value, because AUR helpers read it without building); prepare() refuses a stale copy.
-_unimin=0.5.0
+_unimin=0.6.0
 arch=('any')
 url="https://github.com/tak0dan/sunshine-store"
 license=('GPL-3.0-or-later')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 source=("sunshine-store-$pkgver.tar.gz::https://codeload.github.com/tak0dan/sunshine-store/tar.gz/refs/tags/v$pkgver"
         "uni-$_univer.tar.gz::https://codeload.github.com/tak0dan/UNI-pkg-manager/tar.gz/refs/tags/v$_univer")
-sha256sums=('b8c2f51ded518a2c918b0c72121929fce5459e4b252e66ab0d17175f8ce3fbcc'
-            '14cc17efce037245941d75beb1b2ffe378dd209385f9cd2379c546fa9cb01269')
+sha256sums=('8e884bb57043965ea4b519418b004f9a02e4c27cf6d62856920455997e183668'
+            '5161235084d4c9ff2e10a665162e14b89393f3c504474b87b14d5b58f360a497')
 
 prepare() {
   local need
@@ -33,9 +33,9 @@ build() {
 
 package_uni-pkg() {
   install=uni-pkg.install
-  pkgdesc="UNI: one engine for native package managers and extra sources, with a catalogue, add-ons, widgets and a terminal store"
+  pkgdesc="UNI: one engine for native package managers and extra sources, with a command line, a catalogue, add-ons and widgets"
   url="https://github.com/tak0dan/UNI-pkg-manager"
-  depends=('python' 'python-rapidfuzz' 'python-textual' 'python-rich' 'polkit' 'libarchive' 'pacman')
+  depends=('python' 'python-rapidfuzz' 'python-rich' 'polkit' 'libarchive' 'pacman')
   conflicts=('uni-pkg-git')
   optdepends=('paru: install AUR packages'
               'yay: install AUR packages (alternative to paru)'
@@ -61,8 +61,9 @@ package_uni-pkg() {
 
 package_sunshine-store() {
   install=sunshine-store.install
-  pkgdesc="Graphical app store on top of UNI: pacman, AUR, Flatpak, AppImage and Snap, with layouts, themes, add-ons and widgets"
-  depends=("uni-pkg>=$_unimin" 'python-pyqt6')
+  license=('GPL-3.0-or-later' 'LicenseRef-SunshineOS-Images')   # the images are not under the GPL
+  pkgdesc="App store on top of UNI, as a window and in the terminal: pacman, AUR, Flatpak, AppImage and Snap, with themes, add-ons and widgets"
+  depends=("uni-pkg>=$_unimin" 'python-pyqt6' 'python-textual' 'python-rich')
   optdepends=('libjxl: icons of repository apps'
               'qt6-imageformats: extra image formats'
               'inter-font: interface font'
