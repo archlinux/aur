@@ -6,8 +6,8 @@ pkgname=${_pkgname}-bin
 pkgdesc="Terminal dashboard for Docker"
 
 pkgver=0.11.4
-_pkgvername=v${pkgver}
 pkgrel=1
+_pkgvername=v${pkgver}
 
 license=('MIT')
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -37,6 +37,10 @@ case ${CARCH} in
 
 	${arch[1]})
 		_CARCH=${_barch[1]}
+	;;
+
+	${arch[2]})
+		_CARCH=${_barch[2]}
 	;;
 esac
 
