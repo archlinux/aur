@@ -1,0 +1,16 @@
+pkgbase = rsc8-bin
+	pkgdesc = CHIP-8 emulator for the terminal
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/jerryshell/rsc8
+	arch = x86_64
+	license = MIT
+	provides = rsc8
+	conflicts = rsc8
+	options = !debug
+	source = rsc8-bin-0.2.0-LICENSE::https://raw.githubusercontent.com/jerryshell/rsc8/v0.2.0/LICENSE
+	sha256sums = 1773a60967d264903ca1be56b5aba7a51971655f6d4d7068c16da323060a2103
+	source_x86_64 = rsc8-bin-0.2.0-x86_64.tar.gz::https://github.com/jerryshell/rsc8/releases/download/v0.2.0/rsc8_tui-Linux-musl-x86_64.tar.gz
+	sha256sums_x86_64 = 28d0642337dc317e4a409564ed26840acae3fd4dea4d573e901216029ccba0b9
+
+pkgname = rsc8-bin
