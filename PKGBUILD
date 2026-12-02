@@ -1,7 +1,7 @@
 # rootapp-bin
 pkgname=rootapp-bin
 pkgver=0.9.167
-pkgrel=5
+pkgrel=6
 pkgdesc="Root App is a new Discord alternative, designed for gaming communities and large online groups"
 arch=('x86_64')
 url="https://www.rootapp.com"
@@ -98,6 +98,7 @@ source=("Root-${pkgver}-x86_64.AppImage::https://installer.rootapp.com/installer
 sha256sums=('90069e784079a903640985f41113ba208a410f30aec6dad5237d58a62d4cbcd8')
 prepare() {
     chmod +x "${srcdir}/Root-${pkgver}-x86_64.AppImage"
+    rm -rf "${srcdir}/squashfs-root"
     "${srcdir}/Root-${pkgver}-x86_64.AppImage" --appimage-extract
     chmod go-w squashfs-root
 
@@ -111,7 +112,6 @@ prepare() {
 package() {
     install -dm755 "${pkgdir}/opt/${pkgname}"
     cp -a "${srcdir}/squashfs-root/." "${pkgdir}/opt/${pkgname}/"
-    chmod 755 "${pkgdir}/opt/${pkgname}/AppRun"
 
     rm -f "${pkgdir}/opt/${pkgname}/usr/bin/Root.dbg"
     rm -f "${pkgdir}/opt/${pkgname}/usr/bin/UpdateNix"
