@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=rilua
-pkgver=0.1.27
+pkgver=0.1.30
 pkgrel=1
 pkgdesc='A zero-dependency Rust port of Lua 5.1.1'
 arch=(x86_64 i686)
@@ -12,7 +12,7 @@ depends=(glibc # libc.so libm.so
 makedepends=(cargo)
 _archive="$pkgname-$pkgver"
 source=("$url/archive/v$pkgver/$_archive.tar.gz")
-sha256sums=('86831099c6fd7f4a842c885d875415a2b2adbdfb7823fb298128dd1112f58bbf')
+sha256sums=('86659f9d77e8e6ffd68e03efcc1919b5e4c7ce8c0d7cde743a31ae965e4a5a0b')
 
 _srcenv() {
 	cd "$_archive"

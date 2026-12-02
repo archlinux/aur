@@ -1,6 +1,6 @@
 pkgbase = rilua
 	pkgdesc = A zero-dependency Rust port of Lua 5.1.1
-	pkgver = 0.1.27
+	pkgver = 0.1.30
 	pkgrel = 1
 	url = https://github.com/wowemulation-dev/rilua
 	arch = x86_64
@@ -10,8 +10,8 @@ pkgbase = rilua
 	makedepends = cargo
 	depends = glibc
 	depends = libgcc
-	source = https://github.com/wowemulation-dev/rilua/archive/v0.1.27/rilua-0.1.27.tar.gz
-	sha256sums = 86831099c6fd7f4a842c885d875415a2b2adbdfb7823fb298128dd1112f58bbf
+	source = https://github.com/wowemulation-dev/rilua/archive/v0.1.30/rilua-0.1.30.tar.gz
+	sha256sums = 86659f9d77e8e6ffd68e03efcc1919b5e4c7ce8c0d7cde743a31ae965e4a5a0b
 
 pkgname = rilua
 	depends = glibc
