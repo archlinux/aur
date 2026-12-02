@@ -1,4 +1,4 @@
-# Maintainer: EduHoff <ehcs.business@proton.me>
+# Maintainer: EduHoff <ehcs.business@tutamail.com>
 pkgname=linuxtask-aur
 pkgver=r5229a74
 pkgrel=1
