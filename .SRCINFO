@@ -1,6 +1,6 @@
 pkgbase = davinci-resolve-studio-aacfix
 	pkgdesc = Professional A/V post-production software suite from Blackmagic Design. Studio edition with AAC audio decode restored (resolve-aacfix), requires license key or license dongle.
-	pkgver = 21.2
+	pkgver = 21.2.1
 	pkgrel = 2
 	url = https://www.blackmagicdesign.com/support/family/davinci-resolve-and-fusion
 	install = davinci-resolve-studio-aacfix.install
@@ -37,7 +37,7 @@ pkgbase = davinci-resolve-studio-aacfix
 	depends = luajit
 	depends = libc++
 	depends = libc++abi
-	provides = davinci-resolve-studio=21.2
+	provides = davinci-resolve-studio=21.2.1
 	conflicts = davinci-resolve
 	conflicts = davinci-resolve-beta
 	conflicts = davinci-resolve-studio
@@ -46,7 +46,7 @@ pkgbase = davinci-resolve-studio-aacfix
 	options = !strip
 	options = !debug
 	options = !lto
-	source = DaVinci_Resolve_Studio_21.2_Linux.zip::bmd://fff76b4e83b746cbbfaf743a4750261c
+	source = DaVinci_Resolve_Studio_21.2.1_Linux.zip::bmd://17d8525146cd4ec882787510c5199859
 	source = davinci-control-panels-setup.sh
 	source = resolve-aacfix-0.1.1.tar.gz::https://github.com/josephg/resolve-aacfix/archive/refs/tags/v0.1.1.tar.gz
 	source = e9patch::git+https://github.com/GJDuck/e9patch.git#commit=682ab1f7f0480aa45edf1fd94457e5ee2dd01043
@@ -55,7 +55,7 @@ pkgbase = davinci-resolve-studio-aacfix
 	source = resolve-aacfix-gate1-register.patch
 	source = davinci-resolve-studio-download.sh
 	validpgpkeys = FCF986EA15E6E293A5644F10B4322F04D67658D8
-	sha256sums = 6f90643d81c9db57f248d910ce1ec55247779f3e07123e719bafd84dec6c4a2d
+	sha256sums = e2c35f53e9987f9d5271da7c1d10ab4a4ff3693ad3f2b44476dee7474465b795
 	sha256sums = f17236fd68cead727c647bc31404e402922cdd491df5526f4b62364cbef9d3b8
 	sha256sums = d09e4d046d964c80ba58b51e8fc253f1102af229dd3bd28d83197736e505d981
 	sha256sums = 1384cf1df809ae4429cf42ce55cefc081766a6baa5c51537dd9ef083ccebbe13
