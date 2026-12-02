@@ -1,8 +1,8 @@
 # Maintainer: mensylisir <710080675@qq.com>
 
 pkgname=minimax-code-cn-bin
-pkgver=3.1.19
-pkgrel=2
+pkgver=3.1.21
+pkgrel=1
 _electron=42.11.16
 pkgdesc='MiniMax Code 桌面应用（国内版），非官方 Linux 移植'
 arch=('x86_64')
@@ -32,9 +32,8 @@ source=(
   'node-addon-api-7.1.1.tgz::https://registry.npmjs.org/node-addon-api/-/node-addon-api-7.1.1.tgz'
   'better-sqlite3-v12.11.1-electron-v146-linux-x64.tar.gz::https://github.com/WiseLibs/better-sqlite3/releases/download/v12.11.1/better-sqlite3-v12.11.1-electron-v146-linux-x64.tar.gz'
   'vscode-ripgrep-linux-x64-1.18.0.tgz::https://registry.npmjs.org/@vscode/ripgrep-linux-x64/-/ripgrep-linux-x64-1.18.0.tgz'
-  'trycua-cua-driver-linux-x64-gnu-0.34.1.tgz::https://registry.npmjs.org/@trycua/cua-driver-linux-x64-gnu/-/cua-driver-linux-x64-gnu-0.34.1.tgz'
+  'trycua-cua-driver-linux-x64-gnu-0.47.9.tgz::https://registry.npmjs.org/@trycua/cua-driver-linux-x64-gnu/-/cua-driver-linux-x64-gnu-0.47.9.tgz'
   'ubjs-node-linux-x64-gnu-0.31.0-3.tgz::https://registry.npmjs.org/@ubjs/node-linux-x64-gnu/-/node-linux-x64-gnu-0.31.0-3.tgz'
-  'node-screenshots-linux-x64-gnu-0.2.8.tgz::https://registry.npmjs.org/node-screenshots-linux-x64-gnu/-/node-screenshots-linux-x64-gnu-0.2.8.tgz'
   'patch-region.js'
   'repack-asar.js'
   'minimax-code-cn.sh'
@@ -49,16 +48,15 @@ source=(
   'minimax-code-cn-512.png'
 )
 sha256sums=(
-  '21a735a030bdedd894e057658382007505c79aafd831fd546672df5f203f7789'
+  'cb133734e6ec5cfbe92c523ccc60e5ee0c9ec56ec252c9edc35e43f7c3fdff07'
   'e27e9ec78d12edc83c817a1454b706530c000eedd217f65aed2a5d9657ec1be0'
   '4cad5a9290c681202d92bd9e991dc1708b69df4c9c3bdcfd67a9ba1e0bdb2646'
   'c7517f19083ddcb05f276904680eb2b11a6b5ecab778b8e4e5685a6d645b3f60'
   'b10455d15a977c0cd17a1cb0eb679e03d939f8ef8d4302eb33e1f78dacc71f82'
   'e2021aeed80de4f15212525e30565756aaae790e68e3229df6d1345f43803221'
   '8cc06e25e29f9c258ee9a09eecd7707c1ea2e99d9e76151e53dbe39f8d6b4a09'
-  '45a2df04cccab5567483d557a14c655cb8c4e31305de6159bf05fd070ddcea00'
+  'a7eb8773af875c30047d8df4c2e63840965ab1a17b173771f07eb65944696ee1'
   '08e05d837c6b3faefdd3e77ac3155c2654392a62d241961bcccc221f3783170a'
-  '7d8c1a7c78fdf013bddd4e9dd20578467d63f18c2f81ba1819b11c5ce4c06f6f'
   'dd61dd1df6e71abd7e35b0fb2b474ecf413407b7764d327320c40249ad98dfde'
   'ef50b80ae1d55a5f48c94db21cf74c3543723af4e89f85eb9d80c0900b1efdf1'
   'd825e277c4ae5591d66c59bd62159667de1a301f48c88de27423029aeb82d86a'
@@ -81,9 +79,8 @@ noextract=(
   'node-addon-api-7.1.1.tgz'
   'better-sqlite3-v12.11.1-electron-v146-linux-x64.tar.gz'
   'vscode-ripgrep-linux-x64-1.18.0.tgz'
-  'trycua-cua-driver-linux-x64-gnu-0.34.1.tgz'
+  'trycua-cua-driver-linux-x64-gnu-0.47.9.tgz'
   'ubjs-node-linux-x64-gnu-0.31.0-3.tgz'
-  'node-screenshots-linux-x64-gnu-0.2.8.tgz'
 )
 
 pkg_extract() {
@@ -134,9 +131,8 @@ build() {
 
   # Linux replacements for the unpacked native modules.
   pkg_extract "$srcdir/vscode-ripgrep-linux-x64-1.18.0.tgz" "$nm/@vscode/ripgrep-linux-x64"
-  pkg_extract "$srcdir/trycua-cua-driver-linux-x64-gnu-0.34.1.tgz" "$nm/@trycua/cua-driver-linux-x64-gnu"
+  pkg_extract "$srcdir/trycua-cua-driver-linux-x64-gnu-0.47.9.tgz" "$nm/@trycua/cua-driver-linux-x64-gnu"
   pkg_extract "$srcdir/ubjs-node-linux-x64-gnu-0.31.0-3.tgz" "$nm/@ubjs/node-linux-x64-gnu"
-  pkg_extract "$srcdir/node-screenshots-linux-x64-gnu-0.2.8.tgz" "$nm/node-screenshots-linux-x64-gnu"
 
   mkdir -p "$srcdir/bs3"
   tar -xzf "$srcdir/better-sqlite3-v12.11.1-electron-v146-linux-x64.tar.gz" -C "$srcdir/bs3"
