@@ -30,7 +30,7 @@ pkgbase = pdfcraft-private-bin
 	conflicts = pdfcraft-bin
 	conflicts = pdfcraft-git
 	conflicts = ai.storyteller.pdfcraft
-	source = https://ghfast.top/https://github.com/storytold/pdfcraft/releases/download/v0.23.1/pdfcraft-0.23.1-linux-x86_64.pkg.tar.zst
+	source = https://github.com/storytold/pdfcraft/releases/download/v0.23.1/pdfcraft-0.23.1-linux-x86_64.pkg.tar.zst
 	sha256sums = b119ffd515790d58463dd64130f58b495749eaa4fe053bf1cccdc4c44202c1f5
 
 pkgname = pdfcraft-private-bin
