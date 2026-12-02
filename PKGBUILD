@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=evernote2md
-pkgver=0.23.0
+pkgver=0.23.1
 pkgrel=1
 pkgdesc='Convert Evernote .enex export files to Markdown'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('glibc')
 makedepends=('go')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('14615324b12362e6ee15bf5354cf2db8ea6ce37016fb409126cf334062ab36ee')
+sha256sums=('803313cf37aaec8adcbd714128ffb9242796173b849de7a51ded3e6220ff895c')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
