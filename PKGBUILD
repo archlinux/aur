@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_gitname}-bin
 pkgdesc="CLI tool for JOSE (JSON Object Signing and Encryption)"
 
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,9 +29,9 @@ _pkgsrc="${_gitname}-${pkgver}"
 source=("${_pkgsrc}-checksums.txt::${url}/releases/download/${_gitversion}/checksums.txt")
 source_x86_64=("${_pkgsrc}-${arch[0]}.tgz::${url}/releases/download/${_gitversion}/${_pkgsrc//-/_}_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgsrc}-${arch[1]}.tgz::${url}/releases/download/${_gitversion}/${_pkgsrc//-/_}_${_barch[1]}.tar.gz")
-sha256sums=('49be20741ba2986bfac7ca4377d70802ee937b19ffd6950400fbfc72b8fcf410')
-sha256sums_x86_64=('c05d70e64b3c0edcfd67d34b7884625295d69a1124f2bd5ee67b32a85c2a7ebe')
-sha256sums_aarch64=('1f765bdd505bcf637f44e1001704a6eecfceda476c965add1b0335ced53b58a2')
+sha256sums=('eb540bab3bdd5c7125d44f40e620c8f542d6ea17e7b982924a3f7da59af7eead')
+sha256sums_x86_64=('bd8e918f69d7864771b7a03a2fa9c6be5688ac180c5f48794dfb42454108e130')
+sha256sums_aarch64=('7b4d209523d64bda6ec47e4db4994239dc56fdacc07fdb1fcc083568e6ff6bb7')
 
 
 verify() {
