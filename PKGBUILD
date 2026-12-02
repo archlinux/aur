@@ -1,9 +1,9 @@
 # Maintainer: Remco Stoeten <remcostoeten@hotmail.com>
 
 pkgname=kuizer
-pkgver=0.1.3
+pkgver=0.3.0
 pkgrel=1
-pkgdesc='Keyboard-driven disk cleanup for developers, with a terminal UI and a desktop app'
+pkgdesc='Keyboard-driven PC cleaner with deep cleanup of developer files, terminal UI and desktop app'
 arch=('x86_64' 'aarch64')
 url='https://kuizer.app'
 license=('MIT')
@@ -27,7 +27,7 @@ optdepends=(
 )
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/remcostoeten/kuizer/archive/v$pkgver.tar.gz")
-sha256sums=('38b3a3d0e487a4f43cd2c37fa61169d962d5bbd6279461fe1195c334d4d7a623')
+sha256sums=('738dffedc4709c63e4ff0245d3322ea3ec9ce445997559e16bb7a8c4f855dbe5')
 
 _generate() {
   local exe=$1
@@ -71,6 +71,10 @@ package() {
   install -Dm755 target/release/kuizer-gui "$pkgdir/usr/bin/kuizer-gui"
   install -Dm644 packaging/kuizer-gui.desktop "$pkgdir/usr/share/applications/kuizer-gui.desktop"
   install -Dm644 packaging/kuizer-gui.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/kuizer-gui.svg"
+  if [[ -f packaging/icons/com.remcostoeten.kuizer-symbolic.svg ]]; then
+    install -Dm644 packaging/icons/com.remcostoeten.kuizer-symbolic.svg \
+      "$pkgdir/usr/share/icons/hicolor/symbolic/apps/kuizer-gui-symbolic.svg"
+  fi
   for size in 32 128 256 512; do
     install -Dm644 "packaging/icons/${size}x${size}.png" \
       "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/kuizer-gui.png"
