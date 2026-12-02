@@ -1,5 +1,5 @@
 pkgname=pane-bin
-pkgver=2.4.266
+pkgver=2.4.268
 pkgrel=1
 pkgdesc="Terminal-native AI agent manager — any provider, one unified interface"
 arch=(x86_64 aarch64)
@@ -11,9 +11,16 @@ options=(!strip !debug)
 conflicts=("pane")
 provides=(pane)
 
-_appimage="Pane-${pkgver}-linux-${arch}.AppImage"
-source=("${_appimage}::https://github.com/greenfield-inc/Pane/releases/download/v2.4.266/Pane-2.4.266-linux-x86_64.AppImage")
-sha256sums=('72c7d0cd5b669629e47be8e404b7faa89b89474e96e16ab51990c97dfd69f348')
+_appimage_x86_64="Pane-${pkgver}-linux-x86_64.AppImage"
+source_x86_64=("${_appimage_x86_64}::https://github.com/greenfield-inc/Pane/releases/download/v2.4.268/Pane-2.4.268-linux-x86_64.AppImage")
+sha256sums_x86_64=('18c24ba965e80fc421dad5d2294374f8dbf2180b01f773fceb87f6177c6b5089')
+_appimage_aarch64="Pane-${pkgver}-linux-arm64.AppImage"
+source_aarch64=("${_appimage_aarch64}::https://github.com/greenfield-inc/Pane/releases/download/v2.4.268/Pane-2.4.268-linux-arm64.AppImage")
+sha256sums_aarch64=('59fd326a1c9f4fd3fd33558fb017bed4dd149566df2533755639da431c18e820')
+case "${CARCH}" in
+    x86_64) _appimage="${_appimage_x86_64}" ;;
+    aarch64) _appimage="${_appimage_aarch64}" ;;
+esac
 noextract=("${_appimage}")
 
 prepare() {
@@ -34,9 +41,11 @@ package() {
     find . -maxdepth 1 -name '*.desktop' -exec \
         install -Dm644 {} "${pkgdir}/usr/share/applications/pane.desktop" \;
 
-    sed -i "s|Exec=.*|Exec=pane %U|" \
+    # Only the first Exec=/Icon= belong to the launcher entry; desktop actions further
+    # down keep their own commands (e.g. `Exec=app --big-picture`).
+    sed -i '0,/^Exec=/s|^Exec=.*|Exec=pane %U|' \
         "${pkgdir}/usr/share/applications/pane.desktop"
-    sed -i "s|Icon=.*|Icon=pane|" \
+    sed -i '0,/^Icon=/s|^Icon=.*|Icon=pane|' \
         "${pkgdir}/usr/share/applications/pane.desktop"
     if [ -d usr/share/icons ]; then
         cp -r usr/share/icons "${pkgdir}/usr/share/"
