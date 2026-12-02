@@ -2,12 +2,13 @@
 pkgname=stow-cm-bin
 conflicts=('stow-cm')
 provides=('stow-cm')
-pkgver=0.29.0
+pkgver=0.30.0
 pkgrel=1
 pkgdesc="Config manager (gnu-stow like)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/someoneonsmile/stow-cm"
 license=('GPL2')
+options=('!strip' '!debug')
 
 _source_base="${url}/releases/download/v${pkgver}"
 
