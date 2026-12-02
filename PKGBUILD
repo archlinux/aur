@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=ofdrw
-pkgver=2.5.1
+pkgver=2.5.3
 pkgrel=1
 pkgdesc="Open Fixed layout Document Reader And Writer Libary(OFD-RW) provider developers to generate ofd document and edit it."
 arch=(any)
@@ -24,7 +24,7 @@ backup=()
 # options=()
 # install=${pkgname}.install
 source=("${pkgname}::git+${url}.git#tag=${pkgver}")
-sha256sums=('df8c0f65a290dbcfec89f9a6df5d076bd824360582b5912e94f5771e26921ae3')
+sha256sums=('b4f7b3461ce0fd4713c87ad79168e5a79f9f2ca0c8c75424a6fd7ccee9bbb762')
 
 prepare() {
     git -C "${srcdir}/${pkgname}" clean -dfx
