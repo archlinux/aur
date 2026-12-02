@@ -2,7 +2,7 @@
 # shellcheck disable=SC2034
 # Maintainer:  Chmouel Boudjnah <chmouel@chmouel.com>
 pkgname=openai-codex-bin
-pkgver=0.172.0
+pkgver=0.173.0
 pkgrel=1
 pkgdesc="Arch Linux package for OpenAI's Codex CLI - Auto Updated"
 arch=('x86_64' 'aarch64')
@@ -24,8 +24,8 @@ options=('!strip' '!debug')
 source_x86_64=(
   "codex-package-${pkgver}-x86_64.tar.gz::https://github.com/openai/codex/releases/download/rust-v${pkgver}/codex-package-x86_64-unknown-linux-musl.tar.gz"
 )
-sha256sums_x86_64=('63e3b00065ed7f62166d0522e17f663cb866a31d80d03e63365482ed34a1d991')
-sha256sums_aarch64=('faf17b8071927f33346a805dc8cb45de4e08c0d75cf0e5e68cecddca28b8861e')
+sha256sums_x86_64=('9ea3669c8878de6578d8ad86653362d9f06b2bc285247a15857a7f845ce13dec')
+sha256sums_aarch64=('607daed39194a57a0ce487e8dd201004c7648e2a07e7bda7d03a275f03e1a24c')
 
 source_aarch64=(
   "codex-package-${pkgver}-aarch64.tar.gz::https://github.com/openai/codex/releases/download/rust-v${pkgver}/codex-package-aarch64-unknown-linux-musl.tar.gz"
