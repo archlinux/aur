@@ -2,7 +2,7 @@
 
 pkgname=openmw-physics-git
 pkgver=0.51.0.r37915.gca83967300
-pkgrel=1
+pkgrel=2
 pkgdesc="OpenMW 0.51 with cloth and character physics"
 arch=('x86_64' 'aarch64')
 url="https://github.com/lukerb52/openmw"
