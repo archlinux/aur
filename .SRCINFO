@@ -1,6 +1,6 @@
 pkgbase = mujoco-bin
 	pkgdesc = Multi-Joint dynamics with Contact. A general purpose physics simulator.
-	pkgver = 4.0.1
+	pkgver = 4.1.0
 	pkgrel = 1
 	url = https://www.mujoco.org
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = mujoco-bin
 	depends = glfw
 	provides = mujoco
 	conflicts = mujoco
-	source_x86_64 = https://github.com/deepmind/mujoco/releases/download/4.0.1/mujoco-4.0.1-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 8df1308b2900a4ed6c18717ebbc9d66d53ab3fe7a4da860a7d5b21f94607299d
-	source_aarch64 = https://github.com/deepmind/mujoco/releases/download/4.0.1/mujoco-4.0.1-linux-aarch64.tar.gz
-	sha256sums_aarch64 = e16dc0ed24d31279bce674bd03b9f8ef75f209d1189befe67b7c3b366978a6b3
+	source_x86_64 = https://github.com/deepmind/mujoco/releases/download/4.1.0/mujoco-4.1.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 37ccefc17bbd880239337c1a51622140b19287769130acb619ceccf921eae8a7
+	source_aarch64 = https://github.com/deepmind/mujoco/releases/download/4.1.0/mujoco-4.1.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 622b605b48805efc24ddc536d5e4bddcd555840290823f96e0ae5070c213b2af
 
 pkgname = mujoco-bin
