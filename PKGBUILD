@@ -7,16 +7,17 @@
 # Bitwarden (PM and SM), Proton Pass, KeePassXC, GNOME Keyring, and custom WASM plugins. It includes
 # an SSH agent with FUSE-mounted key files and PAM auto-unlock support.
 #
-# The AUR publishing workflow renders this file by substituting 0.0.41.
+# The AUR publishing workflow renders this file by substituting 0.1.0.
 # At build time, pkgver() overrides the static version with the actual
 # git-derived version.
 
 pkgname=rosec-git
-pkgver=0.0.41
+pkgver=0.1.0
 pkgrel=1
 pkgdesc="Multi-provider Secret Service daemon with SSH agent, FUSE mount, and PAM unlock (git)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/jmylchreest/rosec"
+backup=('etc/pam.d/rosec-enroll')
 license=('MIT' 'GPL-3.0-or-later')
 # Disable GCC LTO: makepkg appends -flto=auto to CFLAGS which produces
 # GCC LTO IR in vendored C static libs (zstd, ittapi, wasmtime helpers).
@@ -193,7 +194,7 @@ package() {
     install -Dm755 contrib/pam/pam_rosec.so \
         "${pkgdir}/usr/lib/security/pam_rosec.so"
 
-    make -C contrib/pam DESTDIR="${pkgdir}" install-identity
+    make -C contrib/pam DESTDIR="${pkgdir}" install-identity install-enrollment
 
     # PAM config snippet (include from /etc/pam.d/system-local-login or screen locker)
     install -Dm644 contrib/pam/rosec \
