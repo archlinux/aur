@@ -1,6 +1,6 @@
 pkgbase = rustel-bin
 	pkgdesc = A native Rust engine for the Strudel pattern language
-	pkgver = 0.1.11
+	pkgver = 0.1.12
 	pkgrel = 1
 	url = https://github.com/tzfm/rustel
 	arch = x86_64
@@ -14,11 +14,11 @@ pkgbase = rustel-bin
 	provides = rustel
 	conflicts = rustel
 	options = !strip
-	source = README-0.1.11.md::https://raw.githubusercontent.com/tzfm/rustel/v0.1.11/README.md
+	source = README-0.1.12.md::https://raw.githubusercontent.com/tzfm/rustel/v0.1.12/README.md
 	sha256sums = 0810ccc0bc6c9265809e187517930f4495f3ae804867d5b9ab0e13222a1df160
-	source_x86_64 = rustel-x86_64-0.1.11.tgz::https://github.com/tzfm/rustel/releases/download/v0.1.11/rustel_v0.1.11_linux_amd64.tar.gz
-	sha256sums_x86_64 = 36e3583164ad92eacaeb7fbf808123a9d830a16651e0c7fbd15e2bc249c5bdb0
-	source_aarch64 = rustel-aarch64-0.1.11.tgz::https://github.com/tzfm/rustel/releases/download/v0.1.11/rustel_v0.1.11_linux_arm64.tar.gz
-	sha256sums_aarch64 = f8ffe364e22dde9c93941ddbe85f6c7601a78153e3f1525850d07d062fc9b293
+	source_x86_64 = rustel-x86_64-0.1.12.tgz::https://github.com/tzfm/rustel/releases/download/v0.1.12/rustel_v0.1.12_linux_amd64.tar.gz
+	sha256sums_x86_64 = d46a40112c462b7f7eb1a5b7bfc15b95c83da492271cfab27ca17e7ab869719d
+	source_aarch64 = rustel-aarch64-0.1.12.tgz::https://github.com/tzfm/rustel/releases/download/v0.1.12/rustel_v0.1.12_linux_arm64.tar.gz
+	sha256sums_aarch64 = 5fec48196c8a41cedf3ee67dc893307f91750cd42f0b0b7442e58de3bd8540ab
 
 pkgname = rustel-bin
