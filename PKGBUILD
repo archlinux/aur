@@ -2,7 +2,7 @@
 # Builds from the release's prebuilt Exact tarball (the Exact app needs the
 # Exact toolchain, so it is not compiled here).
 pkgname=regina-app
-pkgver=0.1.33
+pkgver=0.1.34
 pkgrel=1
 pkgdesc="Regina desktop terminal for herdr-core hosts (Exact build; replaces the herdr-app GPUI app, which is no longer packaged)"
 arch=('x86_64')
@@ -24,12 +24,12 @@ provides=('herdr-app')
 conflicts=('herdr-app' 'regina-app-bin')
 options=('!strip' '!debug')
 source=(
-  "regina-exact-linux-x86_64.tar.gz::https://github.com/patcito/regina/releases/download/v0.1.33/regina-exact-linux-x86_64.tar.gz"
+  "regina-exact-linux-x86_64.tar.gz::https://github.com/patcito/regina/releases/download/v0.1.34/regina-exact-linux-x86_64.tar.gz"
   "regina.desktop"
 )
 sha256sums=(
-  '62e9abc6c6e64c3418b6dcd97d2b62004e3d1d58e4e1f8414b8cb1e9635ce32e'
-  '8614f1a2128351a49541f0988718dce84c449d27a7b40e93d4769a993c09b1f6'
+  '8fae3d30c852e783b637d74a67eb17f69abc48b62f27461ea5114f903b496df4'
+  '34f4fd9a63bf66de42c79030efd8a02938a839b62e388cf39c2531eb865f1bfc'
 )
 noextract=("regina-exact-linux-x86_64.tar.gz")
 
@@ -46,9 +46,11 @@ package() {
   install -d "${pkgdir}/usr/lib/regina-app/assets"
   cp -R bin/assets/. "${pkgdir}/usr/lib/regina-app/assets/"
   install -d "${pkgdir}/usr/bin"
-  ln -s /usr/lib/regina-app/regina "${pkgdir}/usr/bin/regina-app"
+  ln -s /usr/lib/regina-app/regina "${pkgdir}/usr/bin/regina"
+  # The command line (regina-app do, ls, commands, status, check) is its own binary.
+  install -Dm755 bin/regina-app "${pkgdir}/usr/bin/regina-app"
   # The name the GPUI app installed under, so old scripts keep working.
-  ln -s regina-app "${pkgdir}/usr/bin/herdr-app"
+  ln -s regina "${pkgdir}/usr/bin/herdr-app"
   install -Dm644 share/icons/hicolor/1024x1024/apps/com.patcito.regina.png \
     "${pkgdir}/usr/share/icons/hicolor/1024x1024/apps/regina.png"
   install -Dm644 "${srcdir}/regina.desktop" "${pkgdir}/usr/share/applications/regina.desktop"
