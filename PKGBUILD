@@ -5,7 +5,7 @@ pkgname=openclaw-git
 # Fallback base version only if package.json is unreadable (history rewrites make
 # git-describe tags unreliable; see pkgver()).
 _pkgver=2026.7.2
-pkgver=2026.9.6.r100853.gd9bc2066b623
+pkgver=2026.11.12.r135509.g6ad075887aa7
 pkgrel=1
 pkgdesc="Personal AI assistant that runs on your own devices (Bun build, highly optimized)"
 arch=('x86_64')
@@ -130,6 +130,12 @@ build() {
     # finishes writing root dist/ (zod CJS .d.cts storm). Runtime only needs JS;
     # package() already strips *.d.ts from the payload.
     export OPENCLAW_RUN_NODE_SKIP_DTS_BUILD=1
+    # prepare() deletes pnpm-lock.yaml so bun can resolve workspaces. The sealed
+    # worker-deploy bundle then tries to pin Darwin @openclaw/fs-safe natives from
+    # that lock and dies with "Cannot read properties of null (reading 'packages')".
+    # Upstream's runtime-only opt-out skips that bundle; local CLI/gateway do not
+    # need it (only remote worker packaging looks for dist/worker).
+    export OPENCLAW_BUILD_WORKER_DEPLOY_BUNDLE=0
 
     if [[ ! -f node_modules/tsdown/dist/run.mjs ]]; then
         echo "error: tsdown is not installed (node_modules/tsdown/dist/run.mjs missing)." >&2
