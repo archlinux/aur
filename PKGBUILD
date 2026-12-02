@@ -6,7 +6,7 @@ _appname=gos
 pkgname=${_gitname}-bin
 pkgdesc="The Gossamer programming language and tooling"
 
-pkgver=0.86.3
+pkgver=0.87.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,8 +29,8 @@ options=('!strip' 'staticlibs')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('4f259bfea766ef7afb0028cae603a66f84eba5db7a7aa7ef21bc8c7a6f9e7c7a')
-sha256sums_aarch64=('bb1fa85364af39ab6b21af637e40a733850f5f48cf12398258ccefb36c4d593f')
+sha256sums_x86_64=('86b22bbf662a0ff835880c59e93a70dd3e1f4205c4254350ccedc5a8ba827133')
+sha256sums_aarch64=('f76f5037cd34d5e5bd3880cfd4f27e7fca5c354627305c2c955b4f9aa7127d6f')
 
 
 case ${CARCH} in
