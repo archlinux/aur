@@ -9,7 +9,7 @@
 # extensions.gnome.org.
 
 pkgname=laccy
-pkgver=0.1.8
+pkgver=0.1.9
 pkgrel=1
 pkgdesc='Lightweight, keyboard-first clipboard manager for Wayland'
 arch=(x86_64 aarch64)
@@ -22,7 +22,7 @@ makedepends=(cargo)
 # release profile strips the binaries, so a debug package would be empty.
 options=(!lto !debug)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('ab174324397cf4a4d77c6a67952830e199349466d37843c9fcfb52f6ffdec5e8')
+sha256sums=('a95bce2b210a629110beef06a94e7e66908e90441ce04587ea50fbd2a8aad279')
 
 prepare() {
   cd "$pkgname-$pkgver"
