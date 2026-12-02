@@ -1,7 +1,7 @@
 # Maintainer: Fabian Hartmann <worldwidefab+arch gmail com>
 _pkgname='Ambermoon.net'
 pkgname=ambermoon-net
-pkgver=1.15.1
+pkgver=1.16.1
 pkgrel=1
 epoch=
 pkgdesc="C# rewrite of the 1993 Amiga RPG Ambermoon"
@@ -18,7 +18,7 @@ provides=("ambermoon-net=${pkgver}")
 conflicts=("ambermoon-net-bin")
 options=('!strip')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('471506f8333a4355369eb35d4b2a3c783eb975c0cd084b111a75d3d0975305f0')
+sha256sums=('79254992a39ae23ba58c76c85af58688b8f6ba48d8b76dc797ad198a9cfafae5')
 
 build() {
 	cd "${_pkgname}-${pkgver}"
