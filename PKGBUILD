@@ -3,7 +3,7 @@
 # Maintainer: l5yth <aur@l5y.tech>
 
 pkgname=psn-git
-pkgver=0.1.5.r1.g6db2039
+pkgver=0.1.7.r0.gb7e6f4d
 pkgrel=1
 pkgdesc="Terminal UI for process status navigation and control"
 arch=('x86_64' 'aarch64' 'armv6h' 'armv7h')
