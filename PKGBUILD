@@ -14,7 +14,7 @@ provides=('soroi-earshot')
 conflicts=('soroi-earshot' 'earshot')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('255c0f95660e2a37667fb3732c89dcc9ceebc3f65c08bb400d668504e5cdbc3a')
+sha256sums_x86_64=('8c72d3e48b0a7a76e8011e87306f7a116af40dd22d64ae54e1550dfa26e67705')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
