@@ -1,6 +1,6 @@
 # Maintainer: Maxr1998 <aur@maxr1998.de>
 pkgname=finamp
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc="An open source Jellyfin music player"
 arch=("x86_64" "aarch64")
@@ -10,7 +10,7 @@ depends=('gtk3' 'pango' 'libmpv.so')
 makedepends=('git' 'clang' 'cmake' 'ninja' 'xz')
 optdepends=('fvm' 'flutter-tool' 'flutter-target-linux')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/${pkgver//_/-}.tar.gz")
-b2sums=('10f913d5fca895ae4f7a8d9c16e7f6d208e3355bdf6e27fb86e57c6ed4657702809dc01d223b54a11bcfc2010a976b8ac1cc5f597999ebbe9971bb0c839480b1')
+b2sums=('fb4735d16a3c36f18f55f34af644a06aa881d06558f60f0055c48cfd911d735cf51ef5dbf16e06e2a18c2d1e625b8f1e332d1ff952f72116fa1f36eb7a617dbe')
 
 prepare() {
     cd "$pkgname-${pkgver//_/-}"
