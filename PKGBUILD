@@ -1,7 +1,7 @@
 # Maintainer: Boris Brock <gabrielborisbrock@gmail.com>
 pkgname=hivemind-ai
 _appname=Hivemind
-pkgver=1.1.0
+pkgver=1.1.1
 pkgrel=1
 pkgdesc='Kanban board for running AI coding agents (Claude Code, OpenCode) across projects'
 arch=('x86_64' 'aarch64')
@@ -18,7 +18,7 @@ optdepends=('claude-code: Claude Code agent'
 conflicts=('hivemind<=1.0.1' 'hivemind-git')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('592efc58e4c8d41411b15a0fc0e15db93a46ac8c1460cc0fc9d3c3a6d0281e62')
+sha256sums=('eab5693fab7bbcf2471f3afbfa474acd6a092a0f9bd555d48e59536918fa6293')
 
 prepare() {
   cd "$_appname-$pkgver"
