@@ -1,6 +1,6 @@
 pkgbase = termicam-bin
 	pkgdesc = A real-time ASCII camera for your terminal
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://github.com/Megge06/TermiCam
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = termicam-bin
 	provides = termicam
 	conflicts = termicam
 	options = !strip
-	source_x86_64 = termicam-x86_64-0.3.0.tgz::https://github.com/Megge06/TermiCam/releases/download/v0.3.0/termicam_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = b2cc3d1a8f42cf97b687e87d20392d81a89f093ba86a99e40c80a3123eb97a21
-	source_aarch64 = termicam-aarch64-0.3.0.tgz::https://github.com/Megge06/TermiCam/releases/download/v0.3.0/termicam_Linux_arm64.tar.gz
-	sha256sums_aarch64 = 9bcbdedea1953e6a4d6d5846acb308fd8971c7bd1694b43208c88c49fe2a40b8
+	source_x86_64 = termicam-x86_64-0.3.1.tgz::https://github.com/Megge06/TermiCam/releases/download/v0.3.1/termicam_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 0287e8553d6ceccddbd6ec0b046febb5a9c841b16b5124a77f2018688d50c675
+	source_aarch64 = termicam-aarch64-0.3.1.tgz::https://github.com/Megge06/TermiCam/releases/download/v0.3.1/termicam_Linux_arm64.tar.gz
+	sha256sums_aarch64 = 081ba91106fef3f6c83317f5d6b845a2d7cc18550d87c422b2d9cc603632489c
 
 pkgname = termicam-bin
