@@ -1,6 +1,6 @@
 pkgbase = stax
 	pkgdesc = The fastest stacked-branch workflow for Git
-	pkgver = 0.122.0
+	pkgver = 0.123.0
 	pkgrel = 1
 	url = https://github.com/cesarferreira/stax
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = stax
 	provides = stax
 	provides = st
 	conflicts = stax
-	source = stax-0.122.0.crate::https://crates.io/api/v1/crates/stax/0.122.0/download
-	sha256sums = 2f6c4e7b9aaca3d924d7668bac643c222a74e4b9e698391bfb40fd9aaeef6b48
+	source = stax-0.123.0.crate::https://crates.io/api/v1/crates/stax/0.123.0/download
+	sha256sums = 7417950ec78d20663b217a0e233b817cc20b03eb7d888fc1de82ea43d1f262bc
 
 pkgname = stax
