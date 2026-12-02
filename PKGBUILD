@@ -1,7 +1,7 @@
-# Maintainer: Konsonanz <maximilian.lehmann@protonmail.com>
+# Maintainer: daanjo3 <mail+aur@daanmeijers.nl.com>
 pkgname=bitburner
-pkgver=2.8.1
-pkgrel=4
+pkgver=3.0.2
+pkgrel=1
 pkgdesc="Bitburner is a programming-based incremental game"
 arch=('x86_64')
 url="https://github.com/bitburner-official/bitburner-src"
@@ -13,7 +13,7 @@ optdepends=('steam: achievement support'
 source=("git+$url#tag=v$pkgver"
         "bitburner.desktop")
 sha256sums=('SKIP'
-            '67afcadd5c5d826303611ad579f7dbbad9446d7ca684ee647ec2242402b361f3')
+            '93cc42b58559df3fa6c3a009230e585218301ba72b0067eabbb12df9d0b6c539')
 
 build() {
     cd "bitburner-src"

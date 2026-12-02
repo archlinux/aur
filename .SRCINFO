@@ -1,7 +1,7 @@
 pkgbase = bitburner
 	pkgdesc = Bitburner is a programming-based incremental game
-	pkgver = 2.8.1
-	pkgrel = 4
+	pkgver = 3.0.2
+	pkgrel = 1
 	url = https://github.com/bitburner-official/bitburner-src
 	arch = x86_64
 	license = Apache
@@ -10,9 +10,9 @@ pkgbase = bitburner
 	depends = electron
 	optdepends = steam: achievement support
 	optdepends = steam-native-runtime: achievement support
-	source = git+https://github.com/bitburner-official/bitburner-src#tag=v2.8.1
+	source = git+https://github.com/bitburner-official/bitburner-src#tag=v3.0.2
 	source = bitburner.desktop
 	sha256sums = SKIP
-	sha256sums = 67afcadd5c5d826303611ad579f7dbbad9446d7ca684ee647ec2242402b361f3
+	sha256sums = 93cc42b58559df3fa6c3a009230e585218301ba72b0067eabbb12df9d0b6c539
 
 pkgname = bitburner
