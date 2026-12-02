@@ -1,7 +1,7 @@
 # Maintainer: Liam Doan <not.lamdn@gmail.com>
 
 pkgname=surfshark-client
-pkgver=3.14.0
+pkgver=3.15.2
 pkgrel=1
 pkgdesc="Official Surfshark VPN client"
 arch=('x86_64')
@@ -21,7 +21,7 @@ optdepends=(
 options=('!strip' '!emptydirs')
 install=${pkgname}.install
 source=("https://ocean.surfshark.com/debian/pool/main/s/surfshark_${pkgver}_amd64.deb")
-sha256sums=('61e20cf567da917a038f40dc6e4a3cb0006a32cac3e212a62f8cb7fe349540b6')
+sha256sums=('11ac2cd2efed733dd6323836c14ecae16bafb77cf40792e3cee9b9822669eaf2')
 
 prepare() {
     tar xf data.tar.xz
