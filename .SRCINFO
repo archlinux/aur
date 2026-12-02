@@ -1,6 +1,6 @@
 pkgbase = coderview-bin
 	pkgdesc = Desktop coding assistant with private screen capture and bring-your-own-key AI
-	pkgver = 1.2.0
+	pkgver = 1.3.0
 	pkgrel = 1
 	url = https://coderview.app
 	arch = x86_64
@@ -38,7 +38,7 @@ pkgbase = coderview-bin
 	conflicts = coderview
 	options = !strip
 	options = !debug
-	source = CoderView-1.2.0-linux-x64.deb::https://coderview.app/download/v1.2.0/linux-x64-deb
-	sha256sums = 604ed05eb05c72b6ff9e18af9456bbb5b8cf686a6af9ee0543ed323f50039bf6
+	source = CoderView-1.3.0-linux-x64.deb::https://coderview.app/download/v1.3.0/linux-x64-deb
+	sha256sums = b49f4782028bb9c0c95d84b766b37196b58c2fdba332c8fab8e776479a749e99
 
 pkgname = coderview-bin
