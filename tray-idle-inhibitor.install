@@ -22,10 +22,11 @@ _restore_system_config() {
 
 post_install() {
   cat <<'MSG'
-Autostart is installed: /etc/xdg/autostart/tray-idle-inhibitor.desktop (--auto).
-Manual start: tray-idle-inhibitor --auto
-Optional: playerctl for --auto; config example in
-/etc/xdg/tray-idle-inhibitor/config.toml.example. Details: README.md / README.ru.md.
+Autostart is installed: /etc/xdg/autostart/tray-idle-inhibitor.desktop.
+Media auto mode is on by default; disable it with --no-auto or noauto = true.
+Manual start: tray-idle-inhibitor
+Config example: /etc/xdg/tray-idle-inhibitor/config.toml.example
+Details: README.md / README.ru.md.
 MSG
 }
 

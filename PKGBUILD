@@ -1,17 +1,16 @@
 # Maintainer: JageloR <jagelor@yandex.ru>
 pkgname=tray-idle-inhibitor
-pkgver=0.1.4
-pkgrel=3
+pkgver=0.1.5
+pkgrel=1
 pkgdesc="Tray applet: idle inhibitor (wayland + logind) for Wayland (labwc/LXQt)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/JageloR/tray-idle-inhibitor"
 license=('MIT')
 depends=('gcc-libs')
-optdepends=('playerctl: автовключение инхибитора при воспроизведении медиа (--auto)')
 makedepends=('cargo')
 install="${pkgname}.install"
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('3310f11607e0d511c3d419787d96efc1f1e053b18d80f82d592c18108e8bd8e0')
+sha256sums=('55ec12adf40c9185cb7cec9b7754dfdd8e543f38a29bf015a6f2ec9c01d61ce6')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
