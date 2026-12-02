@@ -1,54 +1,78 @@
 # Maintainer: Joe Pizzimenti <joe.pizzimenti2@gmail.com>
 
 _pkgname=eglantine
-pkgname=eglantine-daily-pgo-bin
+pkgname="eglantine-daily-pgo-bin"
 pkgver=20261201
-pkgrel=1
-pkgdesc="The Eglantine Nintendo Switch 2 emulator AppImage (PGO build)."
+_tag="daily-${pkgver}"
+pkgrel=2
+pkgdesc="The Eglantine Nintendo Switch 2 emulator binary (daily PGO build)."
 arch=('x86_64')
-url="https://github.com/Djihads80/Eglantine"
+url="https://github.com/Eglantine-Community/Eglantine"
 license=('GPL-3.0-or-later')
-depends=('fuse2' 'hicolor-icon-theme')
+depends=(
+  'alsa-lib'
+  'hicolor-icon-theme'
+  'libdrm'
+  'libpulse'
+  'libusb'
+  'libva'
+  'libvdpau'
+  'libxkbcommon'
+  'libx11'
+  'opus'
+  'qt6-base'
+  'qt6-charts'
+  'vulkan-icd-loader'
+  'xcb-util-cursor'
+  'xcb-util-image'
+  'xcb-util-keysyms'
+  'xcb-util-renderutil'
+  'xcb-util-wm'
+)
+makedepends=('patchelf')
 conflicts=('eglantine' 'eglantine-bin' 'eglantine-pgo-bin' 'eglantine-git')
 provides=('eglantine')
 options=('!strip' '!debug')
 
-_appimage="${pkgname}-${pkgver}.AppImage"
-source_x86_64=(
-  "${_appimage}::${url}/releases/download/daily-${pkgver}/eglantine-linux-x86_64-pgo.AppImage"
+_archive="${_pkgname}-linux-x86_64-pgo.tar.gz"
+source=(
+  "${_archive}::${url}/releases/download/${_tag}/${_archive}"
+  "dev.eglantine.eglantine.desktop::https://raw.githubusercontent.com/Eglantine-Community/Eglantine/nx2/dist/dev.eglantine.eglantine.desktop"
+  "dev.eden_emu.eden.svg::https://raw.githubusercontent.com/Eglantine-Community/Eglantine/nx2/dist/dev.eden_emu.eden.svg"
 )
-sha256sums_x86_64=('SKIP')
-
-prepare() {
-  chmod +x "${_appimage}"
-  rm -rf squashfs-root
-  ./"${_appimage}" --appimage-extract
-}
+sha256sums=(
+  'SKIP'
+  'SKIP'
+  'SKIP'
+)
 
 package() {
-  install -Dm755 "${_appimage}" "${pkgdir}/opt/${pkgname}/${pkgname}.AppImage"
-
-  local _desktop _icon _ext
-  _desktop=$(find squashfs-root -maxdepth 1 -name "*.desktop" -print -quit)
-  if [[ -n "$_desktop" ]]; then
-    sed -i \
-      -e "s|^Exec=.*|Exec=/usr/bin/eglantine|" \
-      -e "s|^Icon=.*|Icon=eglantine|" \
-      -e "s|^TryExec=.*|TryExec=eglantine|" \
-      "$_desktop"
-    install -Dm644 "$_desktop" "${pkgdir}/usr/share/applications/eglantine.desktop"
-  fi
-
-  _icon=$(find squashfs-root -maxdepth 1 \( -name "*.svg" -o -name "*.png" \) -print -quit)
-  if [[ -n "$_icon" ]]; then
-    _ext="${_icon##*.}"
-    if [[ "$_ext" == "svg" ]]; then
-      install -Dm644 "$_icon" "${pkgdir}/usr/share/icons/hicolor/scalable/apps/eglantine.svg"
-    else
-      install -Dm644 "$_icon" "${pkgdir}/usr/share/icons/hicolor/256x256/apps/eglantine.png"
-    fi
-  fi
-
+  install -dm755 "${pkgdir}/opt/${pkgname}"
   install -dm755 "${pkgdir}/usr/bin"
-  ln -s "/opt/${pkgname}/${pkgname}.AppImage" "${pkgdir}/usr/bin/eglantine"
+  install -dm755 "${pkgdir}/usr/share/applications"
+  install -dm755 "${pkgdir}/usr/share/icons/hicolor/scalable/apps"
+
+  install -Dm755 "${srcdir}/eglantine" "${pkgdir}/opt/${pkgname}/eglantine"
+  if [[ -f "${srcdir}/eden-cli" ]]; then
+    install -Dm755 "${srcdir}/eden-cli" "${pkgdir}/opt/${pkgname}/eden-cli"
+  fi
+
+  # Fix upstream hardcoded runner RPATH so binaries resolve system libraries
+  if command -v patchelf &>/dev/null; then
+    patchelf --set-rpath '/usr/lib' "${pkgdir}/opt/${pkgname}/eglantine"
+    [[ -f "${pkgdir}/opt/${pkgname}/eden-cli" ]] && \
+      patchelf --set-rpath '/usr/lib' "${pkgdir}/opt/${pkgname}/eden-cli"
+  fi
+
+  ln -s "/opt/${pkgname}/eglantine" "${pkgdir}/usr/bin/${_pkgname}"
+
+  install -Dm644 "${srcdir}/dev.eglantine.eglantine.desktop" \
+    "${pkgdir}/usr/share/applications/${_pkgname}.desktop"
+  sed -i \
+    -e "s|^Exec=.*|Exec=/usr/bin/${_pkgname} %U|" \
+    -e "s|^Icon=.*|Icon=dev.eglantine.eglantine|" \
+    "${pkgdir}/usr/share/applications/${_pkgname}.desktop"
+
+  install -Dm644 "${srcdir}/dev.eden_emu.eden.svg" \
+    "${pkgdir}/usr/share/icons/hicolor/scalable/apps/dev.eglantine.eglantine.svg"
 }
