@@ -1,0 +1,12 @@
+pkgbase = librepdf-bin
+	pkgdesc = LibrePDF Studio — Private Desktop PDF Suite
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/PDFCraftTool/LibrePDF
+	arch = x86_64
+	license = Apache-2.0
+	depends = python-pymupdf
+	source_x86_64 = https://github.com/PDFCraftTool/LibrePDF/releases/download/v0.2.0/LibrePDF.Studio-0.2.0-linux-amd64.deb
+	b2sums_x86_64 = 883de9b1712d047640d4bd3c98bce9a69180ceb14a234a684f7b47e119a01db2472fdaed33f12f1f08d761ff7dc7cad564e5074fbf61093bd1006bf3293d1c94
+
+pkgname = librepdf-bin
