@@ -3,7 +3,7 @@
 pkgname=codepilot-bin
 _pkgname=codepilot
 _appname=CodePilot
-pkgver=0.69.0
+pkgver=0.70.0
 pkgrel=1
 pkgdesc='Multi-model AI agent desktop client (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -51,8 +51,8 @@ source_x86_64=("${_appname}-${pkgver}-amd64.deb::https://github.com/op7418/CodeP
 source_aarch64=("${_appname}-${pkgver}-arm64.deb::https://github.com/op7418/CodePilot/releases/download/v${pkgver}/${_appname}-${pkgver}-arm64.deb")
 noextract=("${_appname}-${pkgver}-amd64.deb" "${_appname}-${pkgver}-arm64.deb")
 sha256sums=('e77188ca224977d67c57d8c9cfe595b2bfb4146423cb2c016f8502dd15f8b6cf')
-sha256sums_x86_64=('d1922e59c80e12c32f47e24a99c33daf380356b7f0660af87c5836d36321a420')
-sha256sums_aarch64=('640a6337692cff50196084b5d01ca253991aacabf9e8b2e4bf660c6cde6a232c')
+sha256sums_x86_64=('37703e20f604334939d0fabdc49afe4085a0ac5127671c121864fd831c505208')
+sha256sums_aarch64=('31e36b890c1aea52f8c7b70552cfe9e2c563882b1c129b9dc0588e76ea1992c2')
 
 package() {
   local deb_arch
