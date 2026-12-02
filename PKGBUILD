@@ -1,6 +1,6 @@
 # Maintainer: SHORiN <shorin@users.noreply.github.com>
 #
-# Miyu 的桌面版（施工 RL-9，打包施工单 v2 第四节）：核心、网页、托盘装在一个包里，写明「提供」三个零件，并且和它们互斥、替换它们。
+# Miyu 的桌面版：核心、网页、托盘装在一个包里，写明「提供」三个零件，并且和它们互斥、替换它们。
 # 先装了终端版（miyu-core、miyu-tui、miyu-agent）再装它，pacman 问要不要删掉 miyu-core，答「是」以后终端由它提供的核心满足，
 # 机器上只有一份核心。三个零件必须和它同一版。
 # 这个文件是模板（AUR 和 Release 里的 pacman 包共用一份），由 `cargo xtask packaging` 或者 `cargo xtask linux-packages` 填好版本、
@@ -10,9 +10,9 @@
 # /usr/share/miyu/packages/webui/；托盘照 /usr 摆好的整层拷进 /usr。`replaces` 只有 `pacman -Syu` 读同步库时用，-U 和 AUR 不用。
 
 pkgname=miyu-agent-desktop
-_version=2026.11.0-rc.6
-_web=2026.11.0-rc.6
-pkgver=2026.11.0rc6
+_version=2026.11.0-rc.7
+_web=2026.11.0-rc.7
+pkgver=2026.11.0rc7
 pkgrel=1
 pkgdesc="An agent harness that's user-friendly, RAM-efficient, good-looking and extensible."
 arch=('x86_64' 'aarch64')
@@ -30,12 +30,12 @@ source_x86_64=("miyu-core-${_version}-linux-x86_64.tar.gz::${_release}/miyu-core
 source_aarch64=("miyu-core-${_version}-linux-aarch64.tar.gz::${_release}/miyu-core-${_version}-linux-aarch64.tar.gz"
                 "miyu-webui-${_web}-linux-aarch64.tar.gz::${_release}/webui-${_web}-linux-aarch64.tar.gz"
                 "miyu-applet-${_version}-linux-aarch64.tar.gz::${_release}/miyu-applet-${_version}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('3e163c13a14a184b0dc2e9b42533888f858992b56d3090e77d6113a0e22d23d9'
-                   '33de242d8a4cd2c1782543e8a40c8da119358a065e932badebfcce5af39bb66d'
-                   '0b94e96092569000d0aff86aa3d8d4d8fbe61c95d43088794d49cbf97c1f61b1')
-sha256sums_aarch64=('3e759597cc380c79591862e4acc701c2a76c79dfa41d71d6998c2c075eaf2896'
-                    'bc97bfec520656253d645e4b67b5cf59c9b9900743c6b5696876c67fc7ecafd9'
-                    'c346e24bdae86e4f209ba15929aee0169b203b6a8558469a9d9aec2be90ed1fb')
+sha256sums_x86_64=('977f89e24cac2ebcddb3396b90e0c07d9947dd83c3426e6ea526ddaaae2c69cc'
+                   'f2b9314cd321a21154bedfee8845000a67933296b9ed74290f2d5b74aa50398e'
+                   'a387adcba2e360e4c7a13c4f9b208e5fda0aea7e2943e30709bf1647bae7fb1a')
+sha256sums_aarch64=('af9e7bf9e729a21daae89043eb7727f43ff116d7a714469677ed00ea2dc215d8'
+                    '1318b9ccd3edb56fbffa39d918475723d1ecfe2f6fe883c6482efb68f8d5120e'
+                    '0632a95102897bbf941bc9a1e4043eedc12a2daad91fa597523c6f7a3272dac7')
 
 package() {
   local core="miyu-core-${_version}-linux-${CARCH}"
