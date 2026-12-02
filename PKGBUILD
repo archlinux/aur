@@ -17,6 +17,9 @@ conflicts=("vellum-annotate" 'vellum')
 
 # the release tarball already carries LICENSE, README.md, default-config.toml,
 # the manual and the shell completions, so no separate download is needed
+source=("vellum.service")
+sha256sums=("26b34cdea49f98d028b8ada6d0386edbcc58bc54d041ec40fed3bdffc0cb86a5")
+
 source_x86_64=("vellum-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::${url}/releases/download/v${pkgver}/vellum-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 sha256sums_x86_64=("44896ced462c0294f06062ffed5cb5de56069c0bcb9f4229baf834eef3e5db5f")
 
@@ -32,6 +35,7 @@ package() {
 	local dir="$srcdir/vellum-v${pkgver}-${triple}"
 
 	install -Dm0755 "$dir/vellum" "$pkgdir/usr/bin/vellum"
+	install -Dm644 "$srcdir/vellum.service" "$pkgdir/usr/lib/systemd/user/vellum.service"
 
 	install -Dm644 "$dir/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 	install -Dm644 "$dir/README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
