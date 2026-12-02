@@ -1,6 +1,6 @@
 pkgbase = tad-bin
 	pkgdesc = Desktop application for viewing and analyzing tabular data such as CSV files
-	pkgver = 0.14.0
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://www.tadviewer.com/
 	arch = x86_64
@@ -12,10 +12,10 @@ pkgbase = tad-bin
 	depends = libxtst
 	depends = xdg-utils
 	depends = at-spi2-core
-	source = https://github.com/antonycourtney/tad/releases/download/v0.14.0/tad_0.14.0_amd64.deb
+	source = https://github.com/antonycourtney/tad/releases/download/v1.0.0/tadviewer_1.0.0_amd64.deb
 	source = tad
 	source = LICENSE
-	sha256sums = 27f1db8ff566ad92c8b3e1eb458908ecb7f1b66003091ec65fbba1c095caf7cb
+	sha256sums = 254055b209505a66f621745ddcd84a173efceec2042992f056bade450f481e2c
 	sha256sums = 49bcc24cee42880c79e6a0809b0831ab5453edc4517477853974961ffd033294
 	sha256sums = a242ac627b07bec45c06620e20a5d046b6b31433cdf0a8011da35760b9a54b0e
 
