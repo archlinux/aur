@@ -2,7 +2,7 @@
 
 pkgname=openvaala
 pkgver=0.8.7
-pkgrel=1
+pkgrel=2
 pkgdesc='Self-hostable agent runtime with desktop, WebView, terminal, ACP and Codex clients'
 arch=('x86_64' 'aarch64')
 url='https://github.com/VaalaCat/openvaala'
@@ -55,8 +55,17 @@ package() {
 
   install -Dm755 "${_stage}/openvaala" "${pkgdir}/usr/bin/openvaala"
   install -Dm644 "${_stage}/openvaala.desktop" "${pkgdir}/usr/share/applications/openvaala.desktop"
-  install -Dm644 "${_stage}/openvaala.png" \
-    "${pkgdir}/usr/share/icons/hicolor/1024x1024/apps/openvaala.png"
+  install -Dm644 "${_stage}/icon.svg" \
+    "${pkgdir}/usr/share/icons/hicolor/scalable/apps/openvaala.svg"
+
+  # hicolor 不索引 1024 尺寸；256/512 图标从 mygo 生成的 .deb 里取出，免装图像工具。
+  local _size
+  for _size in 256 512; do
+    install -d "${pkgdir}/usr/share/icons/hicolor/${_size}x${_size}/apps"
+    bsdtar xOf "${_stage}/openvaala_${pkgver}_${_goarch}.deb" data.tar.gz |
+      bsdtar xOf - "usr/share/icons/hicolor/${_size}x${_size}/apps/openvaala.png" \
+        > "${pkgdir}/usr/share/icons/hicolor/${_size}x${_size}/apps/openvaala.png"
+  done
 
   install -d "${pkgdir}/usr/share/licenses/${pkgname}"
   install -m644 LICENSE www/THIRD_PARTY_NOTICES.md \

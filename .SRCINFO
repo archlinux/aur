@@ -1,7 +1,7 @@
 pkgbase = openvaala
 	pkgdesc = Self-hostable agent runtime with desktop, WebView, terminal, ACP and Codex clients
 	pkgver = 0.8.7
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/VaalaCat/openvaala
 	arch = x86_64
 	arch = aarch64
