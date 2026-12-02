@@ -2,8 +2,8 @@
 
 _pkgname='zvm'
 pkgname="$_pkgname-bin"
-pkgver='0.9.5'
-pkgrel='3'
+pkgver='0.9.6'
+pkgrel='1'
 pkgdesc='Version manager for Zig compilers (binary version)'
 provides=("$_pkgname")
 conflicts=("$_pkgname")
@@ -33,10 +33,10 @@ source_powerpc64le=(
 sha256sums=('0749f1e161cdf25dde3de06d35610453dbf94fc24a60e13e8c5cd7b3f460c277'
             '08cd47b1b748b3b5a6b29bd012a9d09bbd70717180debe7edcf2a2d230b2089d'
             '66da3559a9c3083f4e9dcbc288891974dac57bc4c2ed27bd4d434131ca6f65d2')
-sha256sums_x86_64=('6816dbb67db44e90c8ed733c4f3ed9454d694eb4cbb5e46d790383891e7851eb')
-sha256sums_aarch64=('a5c8fa8511e13a631681d269cb58331efc8d69e3d06220f151d3b5f080ceed26')
-sha256sums_loong64=('0d43ef76efd666869c4c50cfc5d5276a388f3c040fd50e4bdb856c6a9e9ea21e')
-sha256sums_powerpc64le=('cddc2450da1f9a0345b303df2611482fe862fd4e7bde262a234b29e5cb2a8faf')
+sha256sums_x86_64=('1a70e46fa3ffb86bced47854f13e870d015b4be205ca39596a12d885c67f4238')
+sha256sums_aarch64=('37903d46f88f958cf52ff0ee000abaf8fe2cea51fea6eaa586abd4b4d45d939f')
+sha256sums_loong64=('6abd6c38db4638afa66f9d534cdb9c42e2b4fa918323628e0f7e21baa3c80b56')
+sha256sums_powerpc64le=('b2b131d7d8c15fde484a6a9ca8b44e472a63e8c2c759e37f9f50f6257bbaad8b')
 
 package() {
   install -Dm644 "LICENSE-$pkgver" "$pkgdir/usr/share/licenses/$_pkgname/LICENSE"
