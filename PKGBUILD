@@ -2,7 +2,7 @@
 # Maintainer: rsteube <rsteube@users.noreply.github.com>
 
 pkgname='carapace-man-bin'
-pkgver=0.0.12
+pkgver=0.1.0
 pkgrel=1
 pkgdesc='A multi-shell completion man companion'
 url='https://github.com/carapace-sh/carapace-man'
@@ -12,13 +12,13 @@ provides=('carapace-man')
 conflicts=('carapace-man')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/carapace-sh/carapace-man/releases/download/v${pkgver}/carapace-man_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('cfd159162c532e142db3d11867868617f76e0bf83e434ad5379daa085c7d4993')
+sha256sums_aarch64=('1f088ff0be5733cdf2e9855848bad0dde1ed8c4bda2f53eedb9dbbcc3f32befe')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/carapace-sh/carapace-man/releases/download/v${pkgver}/carapace-man_${pkgver}_linux_386.tar.gz")
-sha256sums_i686=('c672018e8376bb2a4797114aff4543a935b6a850eb3dba4f5d849d34ac9f459a')
+sha256sums_i686=('79d1bc55dd736e4e33c0e3f9e918066a6b721c1755a01792946a6b90a6c7cb87')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/carapace-sh/carapace-man/releases/download/v${pkgver}/carapace-man_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('198df28850a88fc91fea8a48604a33417638dc09f43da271649b3d1f2c635dc0')
+sha256sums_x86_64=('c7ee11af527000ab10100ba17575f2e9c289f44fd7ee7953614240920cec256f')
 
 package() {
   install -Dm755 "./carapace-man" "${pkgdir}/usr/bin/carapace-man"

@@ -1,19 +1,19 @@
 pkgbase = carapace-man-bin
 	pkgdesc = A multi-shell completion man companion
-	pkgver = 0.0.12
+	pkgver = 0.1.0
 	pkgrel = 1
 	url = https://github.com/carapace-sh/carapace-man
 	license = MIT
 	conflicts = carapace-man
 	provides = carapace-man
 	arch = aarch64
-	source_aarch64 = carapace-man-bin_0.0.12_aarch64.tar.gz::https://github.com/carapace-sh/carapace-man/releases/download/v0.0.12/carapace-man_0.0.12_linux_arm64.tar.gz
-	sha256sums_aarch64 = cfd159162c532e142db3d11867868617f76e0bf83e434ad5379daa085c7d4993
+	source_aarch64 = carapace-man-bin_0.1.0_aarch64.tar.gz::https://github.com/carapace-sh/carapace-man/releases/download/v0.1.0/carapace-man_0.1.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 1f088ff0be5733cdf2e9855848bad0dde1ed8c4bda2f53eedb9dbbcc3f32befe
 	arch = i686
-	source_i686 = carapace-man-bin_0.0.12_i686.tar.gz::https://github.com/carapace-sh/carapace-man/releases/download/v0.0.12/carapace-man_0.0.12_linux_386.tar.gz
-	sha256sums_i686 = c672018e8376bb2a4797114aff4543a935b6a850eb3dba4f5d849d34ac9f459a
+	source_i686 = carapace-man-bin_0.1.0_i686.tar.gz::https://github.com/carapace-sh/carapace-man/releases/download/v0.1.0/carapace-man_0.1.0_linux_386.tar.gz
+	sha256sums_i686 = 79d1bc55dd736e4e33c0e3f9e918066a6b721c1755a01792946a6b90a6c7cb87
 	arch = x86_64
-	source_x86_64 = carapace-man-bin_0.0.12_x86_64.tar.gz::https://github.com/carapace-sh/carapace-man/releases/download/v0.0.12/carapace-man_0.0.12_linux_amd64.tar.gz
-	sha256sums_x86_64 = 198df28850a88fc91fea8a48604a33417638dc09f43da271649b3d1f2c635dc0
+	source_x86_64 = carapace-man-bin_0.1.0_x86_64.tar.gz::https://github.com/carapace-sh/carapace-man/releases/download/v0.1.0/carapace-man_0.1.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = c7ee11af527000ab10100ba17575f2e9c289f44fd7ee7953614240920cec256f
 	
 pkgname = carapace-man-bin
