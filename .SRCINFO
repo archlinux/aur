@@ -1,14 +1,15 @@
 pkgbase = caido-mcp-server-bin
 	pkgdesc = MCP server for interacting with the Caido web proxy
 	pkgver = 4.7.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/c0tton-fluff/caido-mcp-server
 	install = caido-mcp-server-bin.install
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	optdepends = caido-desktop: local Caido instance for the MCP server
-	provides = caido-mcp-server
+	optdepends = xdg-utils: opens the browser automatically when running "caido-mcp-server login"
+	provides = caido-mcp-server=4.7.0
 	conflicts = caido-mcp-server
 	options = !strip
 	options = !debug
