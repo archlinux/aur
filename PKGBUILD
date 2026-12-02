@@ -1,7 +1,7 @@
 # Maintainer: jackssrt <jack at jackssrt dot com>
 pkgname="vellum-annotate-git"
 pkgver=1.0.0.r10.g535647d
-pkgrel=2
+pkgrel=3
 epoch=
 pkgdesc="Live screen annotation overlay for Wayland"
 arch=("any")
@@ -31,7 +31,7 @@ pkgver() {
 
 build() {
 	cd "$pkgname"
-	cargo build --release --locked
+	CARGO_TARGET_DIR="$srcdir/vellum-$pkgver/target" CARGO_BUILD_TARGET_DIR="$srcdir/vellum-$pkgver/target" cargo build --release --locked
 }
 
 package() {
