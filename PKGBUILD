@@ -3,16 +3,13 @@
 #   源码由 aur-auto-update CI 用 cachyos-v3 编译出 .pkg.tar.zst 发到本仓库
 #   GitHub Release（tag: oplus-connect-latest），这里只做解包重装，版本随
 #   上游 git rev-count 单调递增（1.0.0.r<N>.g<sha>）。
-#   sha256 锁构建时产物，source 走 gh-proxy 加速。
+#   sha256 锁构建时产物，source 直连 GitHub。
 pkgname=oplus-connect-private-bin
 pkgver=1.0.0.r31.g4a8b48c
 pkgrel=1
 pkgdesc='Linux client for OPPO and OnePlus device connectivity（自用维护，CI 自编译重打包版）'
 arch=('x86_64')
 url='https://github.com/YuKongA/oplus-connect'
-# GitHub 下载加速镜像；换镜像可 makepkg GH_MIRROR=https://另一镜像/
-_gh_mirror="${GH_MIRROR:-https://ghfast.top/}"
-_gh_mirror="${_gh_mirror%/}/"
 license=('MIT')
 depends=(
   'glibc' 'gcc-libs' 'glib2' 'fontconfig' 'freetype2' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11'
@@ -27,7 +24,7 @@ optdepends=(
 )
 provides=("oplus-connect=$pkgver")
 conflicts=('oplus-connect' 'oplus-connect-git')
-source=("${pkgname}-${pkgver}.pkg.tar.zst::${_gh_mirror}https://github.com/Become-ILLUSORY/aur-auto-update/releases/download/oplus-connect-latest/oplus-connect-${pkgver}-1-x86_64.pkg.tar.zst")
+source=("${pkgname}-${pkgver}.pkg.tar.zst::https://github.com/Become-ILLUSORY/aur-auto-update/releases/download/oplus-connect-latest/oplus-connect-${pkgver}-1-x86_64.pkg.tar.zst")
 sha256sums=('b3f0999f3ec07d653d510c0ec95e1b2a72e76732723f9b4280db28c2c099fb6d')
 
 package() {
