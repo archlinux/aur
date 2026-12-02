@@ -5,12 +5,12 @@ _gitname="advanced-weather-widget"
 pkgname="plasma6-applets-advanced-weather-widget"
 _id="org.kde.plasma.${_gitname}"
 pkgdesc="Modern weather widget for KDE Plasma 6"
-pkgver=1.9.0
+pkgver=1.9.1
 pkgrel=1
 arch=('any')
 url="https://github.com/pnedyalkov91/advanced-weather-widget"
-source=("${url}/archive/refs/tags/1.9.0.tar.gz")
-sha256sums=('c35792670853b312343a69b7cca678d53bda74164ef24c6fe49f60e2247336cf')
+source=("${url}/archive/refs/tags/1.9.1.tar.gz")
+sha256sums=('4c2d911eaa97ca64db57a6ed655e229f26c9abc8ac2f5b6710d91dd9b9235b86')
 
 depends=(
     qt6-location
@@ -23,7 +23,7 @@ optdepends=(pipewire-audio)
 
 package() {
     _pkgdir="$pkgdir/usr/share/plasma/plasmoids/$_id"
-    cd "$_gitname-1.9.0"
+    cd "$_gitname-1.9.1"
     mkdir -p "$_pkgdir"
     cp -r contents metadata.json "$_pkgdir"
     install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
