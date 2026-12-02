@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=rust-mcp-filesystem-bin
-pkgver=0.4.5
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="Fast asynchronous MCP server for filesystem operations"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/rust-mcp-filesystem-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/rust-mcp-filesystem-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('4c6a7fd06f1e55bd2928610b0b6ecb6e8589ca816fb7ea17b6a2b2f36a30e00c')
-sha256sums_aarch64=('79f0022e86532b74a6ef02e3b5745d90bc50852dd6d1c47414e0a6a292f6a310')
+sha256sums_x86_64=('cd206c97619187b6736d262490fdfdbf0dd90c13db728db0be5e5ded0768cd65')
+sha256sums_aarch64=('9f2b775cd13e7d172d0c7d6306fab3d35958462d1e9bb17c6b5c96c3df49eb43')
 
 package() {
   local _dir
