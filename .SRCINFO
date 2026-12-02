@@ -1,6 +1,6 @@
 pkgbase = hearth-git
 	pkgdesc = Custom Discord desktop app with Vencord preinstalled, forked from Vesktop
-	pkgver = 1.0.0.r67.g6093291
+	pkgver = 1.0.0.r69.g3ba1c4f
 	pkgrel = 1
 	url = https://github.com/hearthdesktop/hearth
 	arch = x86_64

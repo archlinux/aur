@@ -2,7 +2,7 @@
 
 _pkgname=hearth
 pkgname=hearth-git
-pkgver=1.0.0.r67.g6093291
+pkgver=1.0.0.r69.g3ba1c4f
 pkgrel=1
 pkgdesc="Custom Discord desktop app with Vencord preinstalled, forked from Vesktop"
 arch=('x86_64' 'aarch64')
