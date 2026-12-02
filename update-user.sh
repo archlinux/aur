@@ -22,7 +22,7 @@ SRC="$TMP/gambiarra-infinite-$V"
 [ -f "$SRC/main.js" ] || { echo "pacote de atualização inválido" >&2; exit 1; }
 
 mkdir -p "$DEST"
-cp -a "$SRC"/. "$DEST"/
+cp -a --remove-destination "$SRC"/. "$DEST"/
 
 curl -fsSL "$BASE/gambiarra-infinite-cli-linux-x64.zst" -o "$TMP/cli.zst"
 zstd -dc "$TMP/cli.zst" > "$DEST/opencode-cli.new"

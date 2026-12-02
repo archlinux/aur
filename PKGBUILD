@@ -1,6 +1,6 @@
 # Maintainer: Arthur Simão <arthursimao312@gmail.com>
 pkgname=gambiarra-infinite-bin
-pkgver=5.0.1
+pkgver=5.0.2
 pkgrel=1
 pkgdesc="GambiarraInfinite V5 - AI coding desktop app (Linux port of LarpCode/OpenCode)"
 arch=('x86_64')
@@ -51,14 +51,14 @@ source=(
 noextract=("${_cliasset}")
 makedepends=('zstd')
 sha256sums=('625f0f619133f89bbbb2abe37369613dfa1885eba1e50d02170deb62bb42cb6b'
-            '7f0b9eb95b9928030be23cdcdd46ad7c6a8c0122c331c775017c73a232683dc0'
+            '4f4c01fd906fadfb093399a32cb1dad830a84b731876dab77937305874a6a217'
             'be07e048e1e599ad46341c8d2a135645097a538221678b7acdd1b1919c6e1b21'
             '84fc7a4be4ebe4d336235de47550c421c86b6bbf61f8f585be6c24b573731f6d'
             '311832c0227a943982e42f09087ef50597506c0fdc8f57f94c254712bac6cc44'
             '2d33eb19a29250f9ba0f8c8effdcc40c25001996dd8f4f4a9697e1369a34994a'
-            'ae09afd35ff38f41d91ff1aed4c74853f78dafafba70202d2b40e0e80eaf49be'
-            'd87cddd12a2903155d815b45cd606188ef6e78e267d8f04b2b43a0023e78bcca'
-            '98e736da5b4295048863ee73b35b6191cb21077cc8984feffd03ac29601bfa4f'
+            'e40edeb07276d5fcb2baf357955decc1b1c42f62f4d3b03bde0cfe337d2e6123'
+            'aec2b990008860fef44c2e7408a32206908a4ef22656367c0f9bd6d417a500a2'
+            '6167d38f4732eaffe6ee5d99cf23e3bfcbccc94ee91965708a6892f7ce61161b'
             'ce35477327b84f564523d83ea25a39a03a9feb7c1ff4b52da4d6b7b077c37fc5'
             'a73cade7b3f5b327687add6f4cc6b3190695ce548ef60c9396e2246fdf56cd4a'
             '8af807b2f4be0d7321dad0829c8bf10e883b2b1b6ef9adb153495d999b8d160b'
