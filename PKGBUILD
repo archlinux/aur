@@ -1,7 +1,7 @@
 # Maintainer: mfat <https://github.com/mfat>
 
 pkgname=sshtune
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Edit, inspect and test OpenSSH client configuration'
 url='https://github.com/mfat/sshtune'
@@ -23,7 +23,7 @@ _ghostty_vt=1.0.0
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         "https://release.files.ghostty.org/libghostty-vt/${_ghostty_vt}/libghostty-vt-${_ghostty_vt}.tar.gz"
         "https://release.files.ghostty.org/libghostty-vt/${_ghostty_vt}/libghostty-vt-${_ghostty_vt}-deps.tar.gz")
-sha256sums=('a7dd186e6c6156d21e4832a4d991221a5f927f546f5e6bc036c3bd0b47e05d6a'
+sha256sums=('92fc0b618a9c5b6d6280df4daf4a1b8c00f8e9949190c269090a2a468afc9ca8'
             '4a6ef758be721923e1969e7b81b443dcc92d8dd3fb5a39600c03a8817a753676'
             '4d5ea5e448e4c7ea8fb55ccbaa8668f2a97d44f438cee831e2b7ecd162d85c29')
 
