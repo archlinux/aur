@@ -1,6 +1,6 @@
 pkgbase = gitcomet-bin
 	pkgdesc = Fast, resource-efficient Git GUI written in Rust
-	pkgver = 0.3.5
+	pkgver = 0.3.6
 	pkgrel = 1
 	url = https://gitcomet.dev/
 	arch = x86_64
@@ -25,15 +25,15 @@ pkgbase = gitcomet-bin
 	optdepends = xdg-desktop-portal: file pickers and desktop settings
 	optdepends = noto-fonts-cjk: CJK font coverage
 	optdepends = noto-fonts-emoji: emoji font coverage
-	provides = gitcomet=0.3.5
+	provides = gitcomet=0.3.6
 	conflicts = gitcomet
 	options = !strip
 	options = !debug
-	source = gitcomet-source-v0.3.5.tar.gz::https://github.com/Auto-Explore/GitComet/archive/refs/tags/v0.3.5.tar.gz
-	sha256sums = c19597e64177b412f848e983bde704e0070fc10135e688a27658eabf0514ef48
-	source_x86_64 = https://github.com/Auto-Explore/GitComet/releases/download/v0.3.5/gitcomet-v0.3.5-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 575b46d85c93f1cd2feedfb2e2f8ea4189ee604bf9ffad5f39bcc9f678a69395
-	source_aarch64 = https://github.com/Auto-Explore/GitComet/releases/download/v0.3.5/gitcomet-v0.3.5-linux-arm64.tar.gz
-	sha256sums_aarch64 = 689461da1dcf030c917d566453fdd53cbfc7ad98e8b1234899c0ba1254e69778
+	source = gitcomet-source-v0.3.6.tar.gz::https://github.com/Auto-Explore/GitComet/archive/refs/tags/v0.3.6.tar.gz
+	sha256sums = 9513473aa5473f3f844b4c7eb718dde64f75dd3bf034d4b355825d05ef8d85b8
+	source_x86_64 = https://github.com/Auto-Explore/GitComet/releases/download/v0.3.6/gitcomet-v0.3.6-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 6ffbce54a85b98290916c08cff1d06f73cdec019c264dade98578becaf0009f8
+	source_aarch64 = https://github.com/Auto-Explore/GitComet/releases/download/v0.3.6/gitcomet-v0.3.6-linux-arm64.tar.gz
+	sha256sums_aarch64 = 77f65fc0e3d6d992f96982f9b33e734eecc23d04e342a39b6668c3b6857b8430
 
 pkgname = gitcomet-bin
