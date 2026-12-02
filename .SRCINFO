@@ -1,0 +1,19 @@
+pkgbase = tmpmail-cli-bin
+	pkgdesc = Disposable email addresses from the terminal, with verification code extraction
+	pkgver = 0.3.7
+	pkgrel = 1
+	url = https://github.com/qorvyx/tmpmail
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	provides = tmpmail-cli
+	conflicts = tmpmail-cli
+	conflicts = tmpmail
+	conflicts = tmpmail-git
+	options = !debug
+	source_x86_64 = tmpmail-cli-bin-0.3.7-x86_64.tar.gz::https://github.com/qorvyx/tmpmail/releases/download/v0.3.7/tmpmail-0.3.7-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = d3dcde25b874bb8358a8b72f7aa020bc7150df8473a85bdab95cd4f8f2a7ca16
+	source_aarch64 = tmpmail-cli-bin-0.3.7-aarch64.tar.gz::https://github.com/qorvyx/tmpmail/releases/download/v0.3.7/tmpmail-0.3.7-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = b90ab084b2f56fc1ac2273c1dc46c427f5be5868ff61d1c875bd473ac5a5d1ed
+
+pkgname = tmpmail-cli-bin
