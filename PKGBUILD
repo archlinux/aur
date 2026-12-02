@@ -1,10 +1,10 @@
 # Maintainer: Bernardo Pinto Gomes <bernardopgomes@hotmail.com>
 pkgname=streamworks-bin
-pkgver=1.15.0
+pkgver=1.20.0
 pkgrel=1
 pkgdesc='Streaming Hub local-first para desktop, web e operações'
 arch=('x86_64')
-url='https://gitlab.com/bernardopg/streamworks-releases'
+url='https://github.com/bernardopg/streamworks'
 license=('MIT')
 depends=(
   'alsa-lib'
@@ -25,15 +25,15 @@ provides=("streamworks=${pkgver}" "streamworks-hub=${pkgver}")
 conflicts=('streamworks' 'streamworks-hub')
 options=('!strip' '!debug')
 
-_release_base='https://gitlab.com/bernardopg/streamworks-releases/-/releases'
+_release_base='https://github.com/bernardopg/streamworks/releases'
 # Every size below is declared in the hicolor index.theme. Shipping a single
 # size leaves the launcher upscaling one bitmap; shipping a size outside the
 # theme index makes the lookup fail and fall back to a generic icon.
 _icon_sizes=(16 22 24 32 48 64 72 96 128 192 256 512)
 validpgpkeys=('BAA02ADB0110F341143B612200142FAC7F3B52D9') # StreamWorks Release
 source=(
-  "streamworks-${pkgver}.AppImage::${_release_base}/v${pkgver}/downloads/StreamWorks-Hub-${pkgver}-${CARCH}.AppImage"
-  "streamworks-${pkgver}.AppImage.asc::${_release_base}/v${pkgver}/downloads/StreamWorks-Hub-${pkgver}-${CARCH}.AppImage.asc"
+  "streamworks-${pkgver}.AppImage::${_release_base}/download/v${pkgver}/StreamWorks-Hub-${pkgver}-${CARCH}.AppImage"
+  "streamworks-${pkgver}.AppImage.asc::${_release_base}/download/v${pkgver}/StreamWorks-Hub-${pkgver}-${CARCH}.AppImage.asc"
   'streamworks.desktop'
   'LICENSE'
   'streamworks-16.png'
@@ -50,22 +50,22 @@ source=(
   'streamworks-512.png'
 )
 sha256sums=(
-  'c6de435fedd3bff1bc4992910f7207623aa7ef6d05fc5ee60d6ce98acec70d47'
+  '29f61b2c999537b3a6513117019e1d013221a46e0a16e78dbe362ee2c01fc9dc'
   'SKIP'
   'acc50f91fb906893da66db639a7be7b6eb16869f4a72bedcff4be5c3f507dc15'
   'adb5560313a4503a634ac61dc73d397be6b3fa39603bc51ed0151dc36fdad943'
-  '6c255f25cf7756399b0e8b1911ed9315c47d35f9ab367688bb58aa900e15a08a'
-  'e5ecb57bb29e572621e00c6fa2478f0d88055dcb2521059be3731e52fa5848bc'
-  'e8f6b24280e47dfdf5bce7e97577ae8c1e7ad2017b35a485f2c6ae48f743d352'
-  '22f871ed71f566e5f3cd0fd3a507ce3c31217207c6251a8a7e64d2aa9db5c30a'
-  'c5ced1571d3e78a046ae9f48a183020bd7083afa4d1b51d40ba3205dae806dad'
-  '0e65146883bc3ade7e79fb0ce9f329cac86b193034b6223dcdda4ec84c98f289'
-  '16b69cfb892e69a03c8903386445371f18b25cdb85cebe6a204400fd0a895e79'
-  'afbec1e744e0b21147f100cd15ff131a51ed8403923178b17e3b6f87642695ee'
-  '31651ccdc061ac7116db2c04f06326b0a66235b54e81402cb0601cba6c632d28'
-  'a1bb90a8dc52cf23b4a03c5fd6bcb37afdde9aada042ae0e00f5f3be8fe72b84'
-  '76aa047aa76802f7fb7e33b19c66bce73f8d292893cea7261135fe7513794ec1'
-  '85ef88a84b6cfac9832324d32e6c1c9aa3adf930bbf7072783e57e459ebedf1a'
+  'acbbc16cec389b5433140c058284ced9c4d4a2aff3685d36fc4549c376da17d9'
+  '0e87a05a5f6c4dbf127ad026e3b01b9799f1fff3a0dac2099e46325ef71ce9b0'
+  '9d0325af080af6f91046030a671244437b5a9726d2f5cfd12d454cb7f8c73274'
+  '7eefc8daf7d5d09df606b2aa66033074f2a30b6408430601ecb9e9631a8b4936'
+  '863feb7c91611cab41e121efe132a4b3661c2737a385aca8eaee11ef714f65d9'
+  '9f0ca4bfd34f1d49033bcb1de76faabf1e291efb973eb89a94fb7fe1fa69ebbe'
+  '02fa245b3ee41c873fe56df1839a82b2e4b73ae4d7b177fbbc9e188591070aec'
+  '21fa9b6515a37864fec4247c20b398bce68bed518535f29788293fe73e862cfc'
+  'f6a02f3113efe59bc9a49e761b9c229e22648068513ce83d507ae2722700d211'
+  'e54a38278b265fac9b6cb99aab46b6b4ce8cfc1d0592ec146554d4a4312c31ca'
+  'b180d5b91d628ee627b081bbe1d08aef578c34689fce0bb7eab376d449faa521'
+  '52df7bf21686d888ef737256b345b3fbd89357a3322faf689e2b545a66c18214'
 )
 
 package() {
