@@ -1,0 +1,86 @@
+# Maintainer: xxnuo <alexcheery5@gmail.com>
+# Contributor: w
+# Gemini uses the system Electron runtime. The upstream application stays proprietary.
+pkgname=gemini-desktop-linux
+pkgver=1.24.6
+pkgrel=1
+_commit=57615b8bee75eb5516b29b19f329c3860960d3b2
+pkgdesc='Google Gemini desktop client for Linux with system Electron, Rust native integration, and Go local task connector'
+arch=('x86_64')
+url='https://github.com/xxnuo/gemini-desktop-linux'
+license=('LicenseRef-proprietary' 'MIT')
+depends=('electron44' 'at-spi2-core' 'glib2' 'glibc' 'libgcc' 'bash' 'xdg-utils' 'hicolor-icon-theme')
+makedepends=('7zip' 'asar' 'ast-grep' 'cargo' 'go' 'nodejs')
+optdepends=(
+  'bubblewrap: sandboxed local command execution'
+  'xdg-desktop-portal: global shortcuts and screen sharing on Wayland'
+  'pipewire: screen sharing on Wayland'
+  'libappindicator: tray icon support'
+)
+provides=('gemini-desktop')
+conflicts=('gemini-desktop' 'gemini-desktop-bin')
+options=('!lto')
+source=(
+  "Gemini-${pkgver}.crx3::https://dl.google.com/release2/Google%20DeepMind/f6oz2c6addzl53e373mbktcori_${pkgver}/-533dd80c-942a-4464-b6a9-2e59428d784e-_${pkgver}_all_det7yib6oliknyncglnvdnmqty.crx3"
+  "${pkgname}-${_commit}.tar.gz::https://github.com/xxnuo/gemini-desktop-linux/archive/${_commit}.tar.gz"
+)
+noextract=("Gemini-${pkgver}.crx3")
+sha256sums=('4c98bb35aa3514d93b97f2fd32f8a5b19d9e60de95afe676d40016919076034b'
+            'cb1ecf47c811e42dc2ba1eb96f0c109b5647159d7a8076c132d1570fa6758c5a')
+
+prepare() {
+  local _src="${srcdir}/gemini-desktop-linux-${_commit}/gemini-desktop-bin"
+
+  7z x -y "${srcdir}/Gemini-${pkgver}.crx3" "-o${srcdir}/installer" \
+    "GeminiSetup-teamfood-${pkgver}_uncompressed.exe" >/dev/null
+  7z x -y "${srcdir}/installer/GeminiSetup-teamfood-${pkgver}_uncompressed.exe" "-o${srcdir}/payload" \
+    "app-${pkgver}/resources/*" "app-${pkgver}/GEMINI_BUILD_INFO.txt" >/dev/null
+  asar extract "${srcdir}/payload/app-${pkgver}/resources/app.asar" "${srcdir}/app"
+  rm -f "${srcdir}/app/src/gemini_native.node" "${srcdir}/app/assets/icon.ico"
+
+  GEMINI_PKGVER="${pkgver}" node "${_src}/prepare.cjs" "${srcdir}/app" "${_src}/linux-patches.json"
+  install -Dm644 "${_src}/linux.cjs" "${srcdir}/app/src/linux.cjs"
+
+  cargo fetch --locked --manifest-path "${_src}/Cargo.toml" --target "${CARCH}-unknown-linux-gnu"
+}
+
+build() {
+  local _src="${srcdir}/gemini-desktop-linux-${_commit}/gemini-desktop-bin"
+
+  cargo build --release --locked --offline \
+    --manifest-path "${_src}/Cargo.toml" \
+    --target "${CARCH}-unknown-linux-gnu" \
+    --target-dir "${srcdir}/target"
+  install -Dm755 "${srcdir}/target/${CARCH}-unknown-linux-gnu/release/libgemini_native.so" \
+    "${srcdir}/app/src/gemini_native.node"
+
+  (
+    cd "${_src}/connector"
+    CGO_ENABLED=0 GOPROXY=off GOCACHE="${srcdir}/go-cache" \
+      go build -trimpath -ldflags="-s -w" -o "${srcdir}/app/gemini-connector" ./cmd/gemini-connector
+  )
+}
+
+check() {
+  local _src="${srcdir}/gemini-desktop-linux-${_commit}/gemini-desktop-bin"
+
+  node --check "${srcdir}/app/src/main.js"
+  node --check "${srcdir}/app/src/linux.cjs"
+  (
+    cd "${_src}/connector"
+    CGO_ENABLED=0 GOPROXY=off GOCACHE="${srcdir}/go-cache" go test ./...
+  )
+}
+
+package() {
+  local _src="${srcdir}/gemini-desktop-linux-${_commit}/gemini-desktop-bin"
+
+  install -d "${pkgdir}/usr/lib/gemini-desktop"
+  cp -a "${srcdir}/app/." "${pkgdir}/usr/lib/gemini-desktop/"
+  install -Dm755 "${_src}/gemini-desktop" "${pkgdir}/usr/bin/gemini-desktop"
+  install -Dm644 "${_src}/com.google.Gemini.desktop" "${pkgdir}/usr/share/applications/com.google.Gemini.desktop"
+  install -Dm644 "${srcdir}/app/assets/icon.png" "${pkgdir}/usr/share/icons/hicolor/256x256/apps/gemini-desktop.png"
+  install -Dm644 "${_src}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm644 "${_src}/UPSTREAM-NOTICE" "${pkgdir}/usr/share/licenses/${pkgname}/UPSTREAM-NOTICE"
+  install -Dm644 "${_src}/README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+}
