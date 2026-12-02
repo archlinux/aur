@@ -1,7 +1,7 @@
 # Maintainer: Eli Fereira <eli@fereira.net>
 
 pkgname=colibri-social-bin
-pkgver=0.7.5
+pkgver=0.7.6
 pkgrel=1
 pkgdesc="Call, chat, and hang out on a platform built for you!"
 url="https://github.com/colibri-social/colibri.social"
@@ -24,18 +24,12 @@ depends=(
   'nss'
   'alsa-lib'
 )
-makedepends=(
-  'nodejs'
-  'pnpm'
-  'rust'
-  'cargo'
-)
 source=(
   "${pkgname}-${pkgver//_/-}.tar.gz::${url}/releases/download/v${pkgver//_/-}/Colibri.Social_${pkgver//_/-}_amd64.deb"
   "LICENSE_$pkgver::$_rawurl/LICENSE"
 )
 sha256sums=(
-  'faa60e07123a8f47e8ac0a3bbd3f137d9f3d39edf9e10b008b75529ca8be1d7f'
+  '9604ce11570f9ddbfbf1907b13b35efac7bbad56aaff1c39272daa2e37849de1'
   'SKIP'
 )
 
