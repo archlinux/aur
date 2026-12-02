@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+post_install() {
+  echo 'To activate the Bluetooth audio changes, run as your desktop user:'
+  echo '  systemctl --user daemon-reload'
+  echo '  systemctl --user restart wireplumber'
+  echo 'Disconnect and reconnect Bluetooth headphones if necessary.'
+}
+
+post_upgrade() {
+  post_install
+}
+
+post_remove() {
+  echo 'To restore the native Bluetooth audio backend, run as your desktop user:'
+  echo '  systemctl --user daemon-reload'
+  echo '  systemctl --user restart wireplumber'
+  echo 'Disconnect and reconnect Bluetooth headphones if necessary.'
+}
