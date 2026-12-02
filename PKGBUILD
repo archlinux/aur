@@ -1,6 +1,6 @@
 # Maintainer: robertfoster
 pkgname=reposync-zextras
-pkgver=0.14.0 # renovate: datasource=github-tags depName=Zextras/reposync
+pkgver=0.14.1 # renovate: datasource=github-tags depName=Zextras/reposync
 pkgrel=1
 pkgdesc="Mirrors Debian and RedHat repositories to an AWS S3 bucket (with Cloudfront support) or a local directory"
 arch=('x86_64')
@@ -24,4 +24,4 @@ package() {
     "${pkgdir}/usr/bin/reposync"
 }
 
-sha256sums=('bb14e7a023eae18413e4001dae9a22d972a456bab9e4b43a0e8c0f3325449542')
+sha256sums=('4caab8cf4e44ddc9e28ddabb4aa93f64eb29c0756df8c5ae660eeeec09da9d02')

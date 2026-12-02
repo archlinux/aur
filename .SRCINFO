@@ -1,12 +1,12 @@
 pkgbase = reposync-zextras
 	pkgdesc = Mirrors Debian and RedHat repositories to an AWS S3 bucket (with Cloudfront support) or a local directory
-	pkgver = 0.14.0
+	pkgver = 0.14.1
 	pkgrel = 1
 	url = https://github.com/Zextras/reposync
 	arch = x86_64
 	license = AGPL-3.0-or-later
 	makedepends = cargo
-	source = https://github.com/Zextras/reposync/archive/refs/tags/0.14.0.tar.gz
-	sha256sums = bb14e7a023eae18413e4001dae9a22d972a456bab9e4b43a0e8c0f3325449542
+	source = https://github.com/Zextras/reposync/archive/refs/tags/0.14.1.tar.gz
+	sha256sums = 4caab8cf4e44ddc9e28ddabb4aa93f64eb29c0756df8c5ae660eeeec09da9d02
 
 pkgname = reposync-zextras
