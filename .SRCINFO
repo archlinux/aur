@@ -1,14 +1,14 @@
 pkgbase = ttf-lxgw-neo-zhisong
 	pkgdesc = 霞鹜新致宋。一款衍生于「IPAmj明朝」的中文宋体字型。A Chinese serif font derived from IPAmj Mincho.
 	pkgver = 1.071
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/lxgw/LxgwNeoZhiSong
 	changelog = changelog.txt
 	arch = any
 	license = custom:IPA
 	conflicts = ttf-lxgw-neo-zhisong
-	source = ttf-lxgw-neo-zhisong-1.071-1.ttf::https://github.com/lxgw/LxgwNeoZhiSong/releases/download/v1.071/LXGWNeoZhiSong.ttf
-	source = ttf-lxgw-neo-zhisong-plus-1.071-1.ttf::https://github.com/lxgw/LxgwNeoZhiSong/releases/download/v1.071/LXGWNeoZhiSongPlus.ttf
+	source = ttf-lxgw-neo-zhisong-1.071-2.ttf::https://github.com/lxgw/LxgwNeoZhiSong/releases/download/v1.071/LXGWNeoZhiSong.ttf
+	source = ttf-lxgw-neo-zhisong-plus-1.071-2.ttf::https://github.com/lxgw/LxgwNeoZhiSong/releases/download/v1.071/LXGWNeoZhiSongPlus.ttf
 	source = LICENSE.md
 	source = LICENSE_CHS.md
 	sha256sums = fd5856f9e43513ab1ed6e50abd057b37b50f15faae1ff292c028049f168cb44f
