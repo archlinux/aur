@@ -6,9 +6,6 @@ pkgrel=4
 pkgdesc='自用维护：开源 clean-room 版 Adobe Substance Painter 替代（PBR 3D 纹理），上游 storytold/texturecraft'
 arch=('x86_64')
 url='https://getartcraft.com/apps/texturecraft'
-# GitHub 下载加速镜像；换镜像可 makepkg GH_MIRROR=https://另一镜像/
-_gh_mirror="${GH_MIRROR:-https://ghfast.top/}"
-_gh_mirror="${_gh_mirror%/}/"
 license=('MIT' 'Apache')
 provides=("texturecraft=$pkgver")
 conflicts=('texturecraft' 'texturecraft-bin' 'texturecraft-git' 'ai.storyteller.texturecraft')
@@ -26,7 +23,7 @@ optdepends=('alsa-lib: sound support'
             'vulkan-driver: GPU rendering through Vulkan'
             'xdg-desktop-portal: native desktop integration and file dialogs'
             'cups: printing support')
-source=("${_gh_mirror}https://github.com/storytold/texturecraft/releases/download/v${pkgver}/texturecraft-${pkgver}-linux-x86_64.pkg.tar.zst")
+source=("https://github.com/storytold/texturecraft/releases/download/v${pkgver}/texturecraft-${pkgver}-linux-x86_64.pkg.tar.zst")
 sha256sums=('e67d2c661d1e6c7c82a2a59ee9a9757bf62db998749ccd3f40a5423d895feb61')
 
 package() {
