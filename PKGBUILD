@@ -15,17 +15,20 @@ provides=('fushi')
 makedepends=('clang' 'cmake' 'ninja' 'pkg-config' 'unzip' 'libwpe' 'wpebackend-fdo')
 optdepends=('qbittorrent: fallback torrent engine when the bundled libtorrent is unavailable')
 source=('https://github.com/hajisensai/Fushi/archive/refs/tags/v3.4.0-beta.33024.tar.gz#/fushi-3.4.0beta33024.tar.gz'
-        'https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.0-stable.tar.xz'
+        'https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.1-stable.tar.xz'
         'wpe-inappwebview-linux.patch'
         'fushi.desktop')
 sha256sums=('ee1fa5f8d3e07f1b8f8f75970e20dc5d6cb5727a39da1d0f8a089c44f0f79bcc'
-            '6ea2d806fd57269ae783e6788e2a81fc26eaad782f1e0d0ff38623bb765ff9f5'
+            '4ad17fc8462fbcef2ba19ff4a78c0a16b7147fde1add8578e267ea62cdb92678'
             '4cb2b70a7d64cd5514980fea295a4b5b0a76736750287deec985d5a58af9729e'
             'c96cbc90cca94c8e7d661003e65b9206ae6f060a29f409e509f1f5b6393dc3ec')
 
 prepare() {
   cd "${srcdir}/Fushi-3.4.0-beta.33024"
   patch -p1 -i "${srcdir}/wpe-inappwebview-linux.patch"
+  if [ -d ci/patches/flutter-sdk/3.50.0 ] && [ ! -d ci/patches/flutter-sdk/3.50.1 ]; then
+    mv ci/patches/flutter-sdk/3.50.0 ci/patches/flutter-sdk/3.50.1
+  fi
 }
 
 build() {
