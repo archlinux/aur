@@ -1,6 +1,6 @@
 pkgname=zhongtaiko_filter_py
 pkgver=1.0.0
-pkgrel=1
+pkgrel=4
 pkgdesc="Filters ghost key events from ZhongTaiko [Pro] drum controllers using a root-run systemd service"
 arch=('any')
 url="https://github.com/zDEFz/${pkgname}"
@@ -8,7 +8,7 @@ license=('MIT')
 depends=('python' 'python-evdev')
 makedepends=('git')
 install="${pkgname}.install"
-source=("git+https://github.com/zDEFz/${pkgname}.git")
+source=("git+https://github.com/zDEFz/${pkgname}.git#commit=4cd3b6a065788468b5ac9612d5c2d965f6b55106")
 sha256sums=('SKIP')
 
 package() {
