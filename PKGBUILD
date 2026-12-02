@@ -24,5 +24,7 @@ check() {
 
 package() {
     cd "${srcdir}/pacmate"
-    make DESTDIR="${pkgdir}" install
+    install -Dm755 bin/pacmate "${pkgdir}/usr/bin/pacmate"
+    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+    install -Dm644 -t "${pkgdir}/usr/share/doc/${pkgname}" README.md CHANGELOG.md
 }
