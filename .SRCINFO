@@ -1,6 +1,6 @@
 pkgbase = kotsasmin-toolkit-git
 	pkgdesc = A collection of system optimization (incl. Raspberry Pi), security, and media scripts by Kotsasmin
-	pkgver = r27.cceeda6
+	pkgver = r28.bebdea5
 	pkgrel = 1
 	url = https://github.com/Kotsasmin/toolkit
 	arch = any
