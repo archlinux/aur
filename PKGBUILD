@@ -4,7 +4,7 @@
 pkgname=java-openjdk-ea-bin
 
 _majorver=28
-_buildver=25
+_buildver=26
 pkgver=${_majorver}b${_buildver}
 pkgrel=1
 
@@ -37,9 +37,9 @@ source=("https://download.java.net/java/early_access/jdk${_majorver}/${_buildver
 
 
 if [[ $_JARCH == "x64" ]]; then
-sha256sums=('153fe277dec09662d3975480a3010bac00cccec05be2271d719aa194a7df04e0')
+sha256sums=('6f8e6ab917f233ae3a880a6b6cb8a68489fcbce4778f322682b590871304147d')
 else
-sha256sums=('5c26dd3de67c06540b654e750ada428a05d92feb6c5fff9a32a06ff9dd000912')
+sha256sums=('fa7e3ae733d48156fb94880a17731b3799b845961f371da75817b2a9d42ad63a')
 fi
 
 
