@@ -1,9 +1,9 @@
 # Maintainer: zotan <aur@zotan.email>
 
-_pkgver=v2026.1.3-beta
+_pkgver=v2026.1.4-beta
 
 pkgname=iceshrimp.net
-pkgver=2026.1.3.beta
+pkgver=2026.1.4.beta
 pkgrel=1
 pkgdesc="Decentralized and federated social networking service, implementing the ActivityPub standard"
 arch=(x86_64 aarch64)
@@ -29,7 +29,7 @@ source=(
   "iceshrimp.net.hook"
 )
 
-sha512sums=('5e68ac526dcfe90a7aa69a8df1808a1a2dd73bba259c00808b9e2e1e26f7d2f7436dac4170d2dc019bcfd9fa2dda28b472a8c7d56d3fe383fc524a8e7c74cd70'
+sha512sums=('5312aa02f618213beeb41ffa17a6542268cb95b9e7187bc5516c3a4a83a597acd97f9b0e2723fb834779763a78b28385cb5a760909812272bc337bf5ab04406b'
             'cfb7adf7e9f0d9d05ab89b2237ddf1ef4135ed9dde463e96c7cd94e03e497a85c77a795ac20c09214a2364e675c88e65ac119f6de82a08f5c2d64d657c4b3fc0'
             '9adf1781842ae7ff2779ca561f06ab2b6fb93e206698084283986627aba69b0fd4482ccbed3daebb2517e5966c326604e1cc57618589f331a966fee2db63815d'
             '0665aa7af2b2aa4405289ce9119439ddcc6b9e6c81dc8e3b9ed5d8ecdc4a39d49c950d41d3098ce99fe294ce51a2dee55ec7248c1756783b0e9aad0bde4654fa'
