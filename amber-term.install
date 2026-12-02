@@ -1,6 +1,8 @@
 post_install() {
     echo ">>> To allow non-root freeze/thaw with CRIU, run:"
     echo ">>>   sudo setcap cap_checkpoint_restore,cap_sys_ptrace+eip /usr/bin/criu"
+    echo ">>> To freeze Node.js / libuv apps (e.g. copilot) that use io_uring:"
+    echo ">>>   sudo sysctl -w kernel.io_uring_disabled=2"
 }
 
 post_upgrade() {

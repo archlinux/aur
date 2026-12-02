@@ -1,6 +1,6 @@
 pkgbase = amber-term
 	pkgdesc = Single-slot terminal hibernation capsule in pure x86_64 assembly (CRIU-backed)
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/asmrsh/amber
 	install = amber-term.install
@@ -11,7 +11,7 @@ pkgbase = amber-term
 	depends = criu
 	provides = amber
 	conflicts = amber
-	source = amber-0.1.1.tar.gz::https://github.com/asmrsh/amber/archive/v0.1.1.tar.gz
-	sha256sums = 2c362cf63ab8a10608f4da851e70b6228049e424621efc480b23a7c611a05fe1
+	source = amber-0.1.2.tar.gz::https://github.com/asmrsh/amber/archive/v0.1.2.tar.gz
+	sha256sums = 28bd340c27fc24323b72bfad6e7cae4c2538e9345410ff1dc14a299308a1aad2
 
 pkgname = amber-term

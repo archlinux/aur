@@ -1,6 +1,6 @@
 # Maintainer: LIghtJUNction <lightjunction@users.noreply.github.com>
 pkgname=amber-term
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Single-slot terminal hibernation capsule in pure x86_64 assembly (CRIU-backed)"
 arch=('x86_64')
@@ -12,7 +12,7 @@ provides=('amber')
 conflicts=('amber')
 install=amber-term.install
 source=("amber-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('2c362cf63ab8a10608f4da851e70b6228049e424621efc480b23a7c611a05fe1')
+sha256sums=('28bd340c27fc24323b72bfad6e7cae4c2538e9345410ff1dc14a299308a1aad2')
 
 build() {
     cd "$srcdir/amber-$pkgver"
