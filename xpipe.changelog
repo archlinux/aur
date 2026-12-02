@@ -1,6 +1,4 @@
-- Fix the webtop deployment generator dialog using the PTB image instead of the stable one
-- Fix generating the public key of a passphrase-protected private key failing
-- Fix Konsole sessions not starting in the home directory
-- Fix the XPIPE_API_SERVER environment variable for the webtop not being respected
-- Fix Homebrew installations not being detected on Intel Macs
-- Fix the AUR desktop entry not being associated with the app window and icons being broken
+- Fix Netbird integration not working for latest Netbird version v0.84
+- Fix the selected storage in the Proxmox webtop deployment dialog not being applied
+
+This is scheduled to be last release for v24. If you are interested in trying out the many new features of v25, check out [https://github.com/xpipe-io/xpipe-ptb](https://github.com/xpipe-io/xpipe-ptb).
