@@ -1,6 +1,6 @@
 pkgbase = mtp-mount-git
 	pkgdesc = Mount MTP devices as local filesystems via FUSE (git version)
-	pkgver = r82.7dd0821
+	pkgver = r84.62a3662
 	pkgrel = 1
 	url = https://github.com/vdavid/mtp-mount
 	arch = x86_64
