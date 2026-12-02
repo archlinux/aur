@@ -8,7 +8,7 @@
 
 pkgname=minimax-code-bin
 _pkgname='@minimax-ai/code'
-pkgver=0.8.0
+pkgver=0.8.1
 pkgrel=1
 # upstream optionalDependencies pin
 _better_sqlite3_ver=12.11.1
@@ -36,8 +36,8 @@ source_x86_64=(
   'ripgrep-linux-x64-1.18.0.tgz::https://registry.npmjs.org/@vscode/ripgrep-linux-x64/-/ripgrep-linux-x64-1.18.0.tgz'
   'clipboard-0.3.9.tgz::https://registry.npmjs.org/@mariozechner/clipboard/-/clipboard-0.3.9.tgz'
   'clipboard-linux-x64-gnu-0.3.9.tgz::https://registry.npmjs.org/@mariozechner/clipboard-linux-x64-gnu/-/clipboard-linux-x64-gnu-0.3.9.tgz'
-  'cua-driver-0.34.1.tgz::https://registry.npmjs.org/@trycua/cua-driver/-/cua-driver-0.34.1.tgz'
-  'cua-driver-linux-x64-gnu-0.34.1.tgz::https://registry.npmjs.org/@trycua/cua-driver-linux-x64-gnu/-/cua-driver-linux-x64-gnu-0.34.1.tgz'
+  'cua-driver-0.47.9.tgz::https://registry.npmjs.org/@trycua/cua-driver/-/cua-driver-0.47.9.tgz'
+  'cua-driver-linux-x64-gnu-0.47.9.tgz::https://registry.npmjs.org/@trycua/cua-driver-linux-x64-gnu/-/cua-driver-linux-x64-gnu-0.47.9.tgz'
   'ubjs-core-0.31.0-3.tgz::https://registry.npmjs.org/@ubjs/core/-/core-0.31.0-3.tgz'
   'ubjs-node-0.31.0-3.tgz::https://registry.npmjs.org/@ubjs/node/-/node-0.31.0-3.tgz'
   'ubjs-node-linux-x64-gnu-0.31.0-3.tgz::https://registry.npmjs.org/@ubjs/node-linux-x64-gnu/-/node-linux-x64-gnu-0.31.0-3.tgz'
@@ -47,13 +47,13 @@ source_x86_64=(
   "better-sqlite3-node-${_better_sqlite3_ver}-linux-x64.tar.gz::https://github.com/WiseLibs/better-sqlite3/releases/download/v${_better_sqlite3_ver}/better-sqlite3-v${_better_sqlite3_ver}-node-v147-linux-x64.tar.gz"
 )
 sha256sums_x86_64=(
-  'fbc48d5e138ce8f43f11627b7378a209772a522c1125da7b9dbf2157ae8e9365'
+  'aef999301c919cd1d36b7bd56cb21880457b2734c2e1bf5c29e8016fe057d57d'
   '6d12c8978be61caa15721b226583b52d1a0397a3a1745296f7c7cfa387249069'
   '8cc06e25e29f9c258ee9a09eecd7707c1ea2e99d9e76151e53dbe39f8d6b4a09'
   '25986ebeecaffadf3d1dd5f9199869057e4b64c37d7069c7f31c231dd86b5639'
   '106b4f4a9218991056912937dfc6b7a2311d5ddf360c9692a765559656beb05e'
-  '5f867773b5eb3658df1e39a5675edcba60fd22dd061b99cb3a9523cc99018a3b'
-  '45a2df04cccab5567483d557a14c655cb8c4e31305de6159bf05fd070ddcea00'
+  '3d6de01630da9ea68ba82d13deea355871f874dd5cefad9f51c9ab51c8d7251c'
+  'a7eb8773af875c30047d8df4c2e63840965ab1a17b173771f07eb65944696ee1'
   '74d7950698bdc74569a8e754b2d5dc055a43afdd0647c0171595f9b77e8c7151'
   'e5c18f3cfc46d072f9aa23439644c9c18fac62729e6385aadcc937e458507a09'
   '08e05d837c6b3faefdd3e77ac3155c2654392a62d241961bcccc221f3783170a'
@@ -80,8 +80,8 @@ prepare() {
   _prepare_npm 'ripgrep-linux-x64-1.18.0.tgz' "${_nm}/@vscode/ripgrep-linux-x64"
   _prepare_npm 'clipboard-0.3.9.tgz' "${_nm}/@mariozechner/clipboard"
   _prepare_npm 'clipboard-linux-x64-gnu-0.3.9.tgz' "${_nm}/@mariozechner/clipboard-linux-x64-gnu"
-  _prepare_npm 'cua-driver-0.34.1.tgz' "${_nm}/@trycua/cua-driver"
-  _prepare_npm 'cua-driver-linux-x64-gnu-0.34.1.tgz' "${_nm}/@trycua/cua-driver-linux-x64-gnu"
+  _prepare_npm 'cua-driver-0.47.9.tgz' "${_nm}/@trycua/cua-driver"
+  _prepare_npm 'cua-driver-linux-x64-gnu-0.47.9.tgz' "${_nm}/@trycua/cua-driver-linux-x64-gnu"
   _prepare_npm 'ubjs-core-0.31.0-3.tgz' "${_nm}/@ubjs/core"
   _prepare_npm 'ubjs-node-0.31.0-3.tgz' "${_nm}/@ubjs/node"
   _prepare_npm 'ubjs-node-linux-x64-gnu-0.31.0-3.tgz' "${_nm}/@ubjs/node-linux-x64-gnu"
@@ -99,10 +99,10 @@ prepare() {
   # Non-Linux platform payloads are dead weight on this package's only arch.
   rm -rf "${_nm}/${_pkgname}/native/darwin" \
     "${_nm}/${_pkgname}/native/win32" \
-    "${_nm}/${_pkgname}/embedded/computer-use/0.34.1/win32-x64" \
-    "${_nm}/${_pkgname}/embedded/computer-use/0.34.1/win32-arm64" \
-    "${_nm}/${_pkgname}/embedded/computer-use/0.34.1/darwin-x64" \
-    "${_nm}/${_pkgname}/embedded/computer-use/0.34.1/darwin-arm64"
+    "${_nm}/${_pkgname}/embedded/computer-use/0.47.9/win32-x64" \
+    "${_nm}/${_pkgname}/embedded/computer-use/0.47.9/win32-arm64" \
+    "${_nm}/${_pkgname}/embedded/computer-use/0.47.9/darwin-x64" \
+    "${_nm}/${_pkgname}/embedded/computer-use/0.47.9/darwin-arm64"
   # mcode-tools' manifest.json enumerates its win32 registry.node files;
   # removing them makes the manifest integrity check fail, so keep them.
   rm -f "${_nm}/${_pkgname}/internal-bin/mcode-tools.cmd"
