@@ -21,8 +21,10 @@ PYTHON
 # helpers (e.g. python-uharfbuzz) loaded by other tests cannot pollute it.
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 "$python_bin" -I -m pytest -q -p no:cacheprovider \
   "$source_dir/tests/test_fonts.py" -k test_linux_process_loads_zero_c_font_libraries
+# Expose the preview test helpers while keeping the wheel as the library under test.
+ln -s "$source_dir/tools" "$source_dir/examples" .
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 "$python_bin" -I -m pytest -q -p no:cacheprovider \
-  "$source_dir/tests" -k "not test_linux_process_loads_zero_c_font_libraries"
+  -o "pythonpath=$PWD" "$source_dir/tests" -k "not test_linux_process_loads_zero_c_font_libraries"
 
 venv/bin/kara-templater "$source_dir/examples/karaoke.ass" output.hook
 grep -q '^//!HOOK MAIN' output.hook
