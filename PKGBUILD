@@ -3,14 +3,14 @@
 
 pkgname=flclashx-bin
 _pkgname=FlClashX
-pkgver=0.5.9
+pkgver=0.5.10
 pkgrel=1
 pkgdesc="Fork of FlClash | A multi-platform proxy client based on ClashMeta, simple and easy to use, open-source and ad-free."
 arch=(
     'aarch64'
     'x86_64'
 )
-url="https://github.com/pluralplay/FlClashX"
+url="https://github.com/flclashx/FlClashX"
 license=('GPL-3.0')
 conflicts=("${pkgname%-bin}" "flclash-bin" "flclash" "flclashx")
 provides=("${pkgname%-bin}=${pkgver}")
@@ -25,8 +25,8 @@ source=("${pkgname%-bin}.sh")
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${url}/releases/download/v${pkgver}/${_pkgname}-linux-arm64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${url}/releases/download/v${pkgver}/${_pkgname}-linux-amd64.deb")
 sha256sums=('3b8311438e88f47eb507322a43c7a4156bfebb8c0f6e7b7436ef70842fb4c745')
-sha256sums_aarch64=('dddacfdb0e30c1ddae9bf2e1ccf7aea55e056a694e6b7f28780156d032aaf187')
-sha256sums_x86_64=('da96d6f0e7f01ea6dd7d9bf584b348776137f4383dce66b3d9eab109fca81a91')
+sha256sums_aarch64=('b214ed0ba4bae0703eb69674d65c843baa712f955525dbeb12b18e98fa784001')
+sha256sums_x86_64=('2dae71997e98e1b7f265837a6af2550f81c24d56cb5daa1730b1a81c1dd0c28d')
 
 prepare() {
     sed -i -e "

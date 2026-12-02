@@ -1,14 +1,14 @@
 pkgbase = flclashx-bin
 	pkgdesc = Fork of FlClash | A multi-platform proxy client based on ClashMeta, simple and easy to use, open-source and ad-free.
-	pkgver = 0.5.9
+	pkgver = 0.5.10
 	pkgrel = 1
-	url = https://github.com/pluralplay/FlClashX
+	url = https://github.com/flclashx/FlClashX
 	arch = aarch64
 	arch = x86_64
 	license = GPL-3.0
 	depends = libayatana-appindicator
 	depends = libkeybinder3
-	provides = flclashx=0.5.9
+	provides = flclashx=0.5.10
 	conflicts = flclashx
 	conflicts = flclash-bin
 	conflicts = flclash
@@ -17,9 +17,9 @@ pkgbase = flclashx-bin
 	options = !debug
 	source = flclashx.sh
 	sha256sums = 3b8311438e88f47eb507322a43c7a4156bfebb8c0f6e7b7436ef70842fb4c745
-	source_aarch64 = flclashx-0.5.9-aarch64.deb::https://github.com/pluralplay/FlClashX/releases/download/v0.5.9/FlClashX-linux-arm64.deb
-	sha256sums_aarch64 = dddacfdb0e30c1ddae9bf2e1ccf7aea55e056a694e6b7f28780156d032aaf187
-	source_x86_64 = flclashx-0.5.9-x86_64.deb::https://github.com/pluralplay/FlClashX/releases/download/v0.5.9/FlClashX-linux-amd64.deb
-	sha256sums_x86_64 = da96d6f0e7f01ea6dd7d9bf584b348776137f4383dce66b3d9eab109fca81a91
+	source_aarch64 = flclashx-0.5.10-aarch64.deb::https://github.com/flclashx/FlClashX/releases/download/v0.5.10/FlClashX-linux-arm64.deb
+	sha256sums_aarch64 = b214ed0ba4bae0703eb69674d65c843baa712f955525dbeb12b18e98fa784001
+	source_x86_64 = flclashx-0.5.10-x86_64.deb::https://github.com/flclashx/FlClashX/releases/download/v0.5.10/FlClashX-linux-amd64.deb
+	sha256sums_x86_64 = 2dae71997e98e1b7f265837a6af2550f81c24d56cb5daa1730b1a81c1dd0c28d
 
 pkgname = flclashx-bin
