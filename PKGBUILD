@@ -1,7 +1,7 @@
 # Maintainer : MorsMortium <mors.mortium.8@protonmail.com>
 
 pkgname=rapidocrlite
-pkgver=5.0.0a16
+pkgver=5.0.0a17
 pkgrel=1
 pkgdesc="The lightweight, fast edition of RapidOCR"
 arch=('x86_64')
@@ -9,7 +9,7 @@ url="https://github.com/RapidAI/RapidOCRLite"
 license=('Apache-2.0')
 makedepends=('git' 'cmake')
 source=("${pkgname}.tar.gz::https://codeload.github.com/RapidAI/RapidOCRLite/tar.gz/refs/tags/v$pkgver")
-sha512sums=('40d03d3e712a803fd41da237a67415a5dbbac740e2681e89a3f8fcee617c86b0b62ba335d21ddd9a0f105d69795d5df9e44f9809728902fc7e5064a3f2096984')
+sha512sums=('8dce14d6e3bce86c9679c867182ea9b976582b195287d8bcfdfab6b5b1583a4d5c9fa014e607c461910a2508b8bdbd935a536c0b34c048f0415e2299827adff5')
 options=('staticlibs')
 
 build() {
