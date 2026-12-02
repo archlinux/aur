@@ -1,0 +1,20 @@
+pkgbase = nibble-rs-git
+	pkgdesc = Small inline TUI prompts for shell scripts
+	pkgver = r40.09ce6c9
+	pkgrel = 1
+	url = https://github.com/Vaishnav-Sabari-Girish/nibble
+	arch = x86_64
+	arch = aarch64
+	license = MIT OR Apache-2.0
+	makedepends = cargo
+	makedepends = git
+	depends = glibc
+	depends = libgcc
+	provides = nibble-rs
+	conflicts = nibble-rs
+	conflicts = nibble-bin
+	options = !lto
+	source = nibble-rs::git+https://github.com/Vaishnav-Sabari-Girish/nibble.git
+	sha256sums = SKIP
+
+pkgname = nibble-rs-git
