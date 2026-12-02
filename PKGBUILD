@@ -8,7 +8,7 @@
 # publishing starts.
 
 # pacman sorts a prerelease such as 0.3.0rc.1 before 0.3.0 only without the `-`.
-_version=0.35.0
+_version=0.36.0-beta.1
 # The beta channel's wikistow-cli-beta-bin is this package, renamed
 # (docs/releasing.md).
 _channel=beta
@@ -38,8 +38,8 @@ source=("LICENSE-$_version::$_download/LICENSE")
 source_x86_64=("wikistow-$_version-x86_64::$_download/wikistow-linux-x64")
 source_aarch64=("wikistow-$_version-aarch64::$_download/wikistow-linux-arm64")
 sha256sums=('49e9b16003c5e96891265ca2f912087102de955704eda32482dfe2c4b8fbafd6')
-sha256sums_x86_64=('81269e65096d548937a5132908d815f85d7ba438e419c6cce82e51b02308d07f')
-sha256sums_aarch64=('b55babc54ff8cdd0a020dffb50aa2e52e08c1e705320dc94e9899cee0e0fb215')
+sha256sums_x86_64=('8d0a7c3e3cc09a5a5fb2b34c030312a8373550382bb59393e73d7bd0ef305833')
+sha256sums_aarch64=('04b854bbf5a98f3d8057be4808437b7d9cd7fb0dbfc05a227717651a1512a1b7')
 
 package() {
     install -Dm755 "wikistow-$_version-$CARCH" "$pkgdir/usr/bin/$_app"
