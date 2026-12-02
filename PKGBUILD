@@ -3,7 +3,7 @@
 
 pkgname=archon-cli-bin
 _pkgname=archon-cli
-pkgver=0.17.2
+pkgver=0.18.0
 pkgrel=1
 pkgdesc='Harness builder for AI coding: deterministic, repeatable agent workflows (CLI)'
 arch=('x86_64' 'aarch64')
@@ -23,8 +23,8 @@ source=("LICENSE-$pkgver::https://raw.githubusercontent.com/coleam00/Archon/v$pk
 source_x86_64=("archon-$pkgver-x86_64::$url/releases/download/v$pkgver/archon-linux-x64")
 source_aarch64=("archon-$pkgver-aarch64::$url/releases/download/v$pkgver/archon-linux-arm64")
 sha256sums=('be39e59fb1d5f09c831ab6d8d38cba6d07812afb27eed300520dc493580cc7f6')
-sha256sums_x86_64=('27d9407438ae16061e3367e31b84ec5a48fdfdaf3cab4908b911a371352f68b3')
-sha256sums_aarch64=('6308789dd028b94c3ef2f64af98663ac90727b56927754db9b3d3523a7c5fc96')
+sha256sums_x86_64=('42981268f7e1a1bcc5709a56b49fe7a537f0dfa6fd205a77c5c360fdf02479aa')
+sha256sums_aarch64=('0ed98b83756df9b16f792301ca1afd56f74e327f7a717df2d14bfca9bc0f8c42')
 
 package() {
     install -Dm755 "archon-$pkgver-$CARCH" "$pkgdir/usr/bin/archon"
