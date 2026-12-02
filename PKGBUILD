@@ -8,7 +8,7 @@
 
 pkgname=metamorph-bin
 _name=metamorph
-pkgver=0.1.25
+pkgver=0.1.26
 pkgrel=1
 pkgdesc="Gym workout tracker (desktop app)"
 arch=('x86_64')
@@ -21,7 +21,7 @@ options=('!debug')
 source=("$_name-$pkgver.deb::$url/releases/download/v$pkgver/Metamorph-$pkgver-linux-amd64.deb"
         "$_name-$pkgver-LICENSE::https://raw.githubusercontent.com/swarnimcodes/metamorph/v$pkgver/LICENSE")
 # Replaced with real checksums by `updpkgsums` in the release workflow.
-sha256sums=('5a35c88556852e8a6c57194ef3c7c8869e252dde5bc81a7e894dd71799478c65'
+sha256sums=('085b8f5d0d1f2f421240f22a7eb3287fe550b009b2f6a79ae4f1f70963d22273'
             'fca9b3ecac64f6a5f5c9f38de72e5d0974f1ef1a50782120d09f96e1ad0db2be')
 
 package() {
