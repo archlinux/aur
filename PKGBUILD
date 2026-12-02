@@ -1,6 +1,6 @@
 # Maintainer: RiverOnVenus <aur@zhui.dev>
 pkgname=shisa
-pkgver=0.1.8
+pkgver=0.1.12
 pkgrel=1
 pkgdesc='App lock for KDE Plasma 6 on Wayland: hides private windows and gates launches via fanotify'
 arch=('x86_64')
@@ -10,10 +10,11 @@ depends=('polkit' 'dbus' 'webkit2gtk-4.1' 'gtk3' 'hicolor-icon-theme')
 makedepends=('cargo' 'nodejs' 'npm')
 optdepends=(
     'noto-fonts-cjk: Chinese UI font'
+    'kconfig: hide the notifications of locked apps (kwriteconfig6)'
 )
 install=shisa.install
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('b16555ef3fb6cb72a48779455935e416b7d3166d23a5a34b03b9eb56c55868af')
+sha256sums=('2dab3dd97507b65895071c195691c6dd57190949a1add79fa9cd281bae74decb')
 
 prepare() {
     cd "$pkgname-$pkgver"

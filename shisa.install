@@ -47,6 +47,8 @@ EOT
 
 pre_remove() {
     cat <<'EOT'
+Before removing Shisa, open General → File changes and choose "Undo changes".
+
 You can stop the services before removing:
 
   sudo systemctl disable --now shisad.service
