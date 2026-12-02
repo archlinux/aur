@@ -3,8 +3,8 @@
 
 _pkgname=openssl
 pkgname="$_pkgname-aegis"
-pkgver=3.6.2
-pkgrel=2
+pkgver=4.1.1
+pkgrel=1
 pkgdesc='OpenSSL with AEGIS cipher support added'
 arch=('x86_64')
 url="https://github.com/aegis-aead/$_pkgname"
@@ -18,7 +18,7 @@ conflicts=('openssl')
 backup=('etc/ssl/openssl.cnf')
 source=("$url/archive/refs/heads/$_pkgname-$pkgver-aegis.zip"
         'ca-dir.patch')
-sha256sums=('e631961789f5a148d31d4f4e23c8d11acb1d9ad54c61de49dca30a4e999b7562'
+sha256sums=('0458cfa20277ee25c9bd254f73da97a7df03f9fbfce269bc9c6b7aec81799a61'
             '0a32d9ca68e8d985ce0bfef6a4c20b46675e06178cc2d0bf6d91bd6865d648b7')
 validpgpkeys=('EFC0A467D613CB83C7ED6D30D894E2CE8B3D79F5'
               'BA5473A2B0587B07FB27CF2D216094DFD0CB81EF')
