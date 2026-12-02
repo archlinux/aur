@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ai.larpcode.desktop.dev</id>
+
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+
+  <name>GambiarraInfinite V5</name>
+  <summary>AI coding desktop app with the GambiarraAPI Marketplace</summary>
+
+  <description>
+    <p>
+      GambiarraInfinite V5 is a Linux desktop port of the GambiarraInfinite AI
+      coding app. It bundles the Gambiarra fork of the OpenCode CLI, including
+      the GambiarraAPI Marketplace, jailbreaks, image studio, free-route and
+      Tor/WARP integration.
+    </p>
+  </description>
+
+  <launchable type="desktop-id">gambiarra-infinite.desktop</launchable>
+
+  <content_rating type="oars-1.1" />
+
+  <url type="homepage">https://github.com/ArthurSimin/GambiarraInfinite</url>
+  <url type="bugtracker">https://github.com/ArthurSimin/GambiarraInfinite/issues</url>
+
+  <releases>
+    <release version="5.0.0" date="2026-12-02" />
+  </releases>
+</component>
