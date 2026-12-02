@@ -1,25 +1,24 @@
 # Maintainer: qubeck <qubeck [AT] disroot [DOT] org>
 
 pkgname=libpdfium
-pkgver=158.0.8127.88
-pkgrel=2
+pkgver=158.0.8127.107
+pkgrel=1
 pkgdesc='PDF rendering and manipulation library'
 arch=(x86_64)
 url='https://pdfium.googlesource.com/pdfium/'
 license=(Apache-2.0)
 depends=(
+  freetype2
   glibc
+  harfbuzz
   highway
-  libfreetype.so
-  libgcc_s.so
-  libharfbuzz-subset.so
-  libharfbuzz.so
-  libicuuc.so
-  libjpeg.so
-  liblcms2.so
-  libstdc++.so
-  libz.so
+  icu
+  lcms2
+  libgcc
+  libjpeg-turbo
+  libstdc++
   openjpeg2
+  zlib
 )
 makedepends=(
   clang
@@ -29,14 +28,13 @@ makedepends=(
   gn
   ninja
   patchelf
-  pkgconf
   python
 )
 provides=(${pkgname}.so)
 options=(!lto)
 
 # PDFium revision pinned by the current Chromium release
-_pdfium_commit=b23fee3ac22360878efaa8aa533dac892fe777ab
+_pdfium_commit=65a1784fbce7c80d4e3e226f69d56e28de06425b
 
 # Pinned by PDFium's DEPS at the revision above
 _build_commit=ebdaeefa62db7c40f27cacb0eb034db3a5cdb849
@@ -59,7 +57,7 @@ source=(
   'pdfium-shared-library.patch'
   'pdfium-system-lcms2.patch'
 )
-sha256sums=('a3982bf9e230682b29e74db47167fcbdc80d8e1021d3a307f0a94e39dd83ee84'
+sha256sums=('abe9c932db10632ec4abcebd4a2f7bd519618f869581490a86e44c01e90d5da1'
             '1a26b007c9afd9f065843509a8535063dee92f43c3852dffceecf1358f44f3fc'
             '042464a0dbe2060f40fe678d3bfb6a7307497fcd0f89c952ce844e0a8da17a0f'
             '81139ae7644b634486ea9cf144360e317adeb67e25f57aa03caac9e56610e829'

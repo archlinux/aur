@@ -1,7 +1,7 @@
 pkgbase = libpdfium
 	pkgdesc = PDF rendering and manipulation library
-	pkgver = 158.0.8127.88
-	pkgrel = 2
+	pkgver = 158.0.8127.107
+	pkgrel = 1
 	url = https://pdfium.googlesource.com/pdfium/
 	arch = x86_64
 	license = Apache-2.0
@@ -12,35 +12,33 @@ pkgbase = libpdfium
 	makedepends = gn
 	makedepends = ninja
 	makedepends = patchelf
-	makedepends = pkgconf
 	makedepends = python
+	depends = freetype2
 	depends = glibc
+	depends = harfbuzz
 	depends = highway
-	depends = libfreetype.so
-	depends = libgcc_s.so
-	depends = libharfbuzz-subset.so
-	depends = libharfbuzz.so
-	depends = libicuuc.so
-	depends = libjpeg.so
-	depends = liblcms2.so
-	depends = libstdc++.so
-	depends = libz.so
+	depends = icu
+	depends = lcms2
+	depends = libgcc
+	depends = libjpeg-turbo
+	depends = libstdc++
 	depends = openjpeg2
+	depends = zlib
 	provides = libpdfium.so
 	options = !lto
-	source = pdfium::git+https://pdfium.googlesource.com/pdfium.git#commit=b23fee3ac22360878efaa8aa533dac892fe777ab
+	source = pdfium::git+https://pdfium.googlesource.com/pdfium.git#commit=65a1784fbce7c80d4e3e226f69d56e28de06425b
 	source = build::git+https://chromium.googlesource.com/chromium/src/build.git#commit=ebdaeefa62db7c40f27cacb0eb034db3a5cdb849
 	source = buildtools::git+https://chromium.googlesource.com/chromium/src/buildtools.git#commit=64e87f9fbdaf6f53f6cff8f15e4b06f17cead514
 	source = abseil-cpp::git+https://chromium.googlesource.com/chromium/src/third_party/abseil-cpp.git#commit=a00d74bb55b38f213a3c6110b4bcab5bb565bd56
 	source = dragonbox::git+https://chromium.googlesource.com/external/github.com/jk-jeon/dragonbox.git#commit=beeeef91cf6fef89a4d4ba5e95d47ca64ccb3a44
-	source = generate_shim_headers.py::https://cdn.jsdelivr.net/gh/chromium/chromium@158.0.8127.88/tools/generate_shim_headers/generate_shim_headers.py
+	source = generate_shim_headers.py::https://cdn.jsdelivr.net/gh/chromium/chromium@158.0.8127.107/tools/generate_shim_headers/generate_shim_headers.py
 	source = compiler-rt-adjust-paths.patch
 	source = hermetic-python.patch
 	source = increase-fortify-level.patch
 	source = pdfium-installed-headers.patch
 	source = pdfium-shared-library.patch
 	source = pdfium-system-lcms2.patch
-	sha256sums = a3982bf9e230682b29e74db47167fcbdc80d8e1021d3a307f0a94e39dd83ee84
+	sha256sums = abe9c932db10632ec4abcebd4a2f7bd519618f869581490a86e44c01e90d5da1
 	sha256sums = 1a26b007c9afd9f065843509a8535063dee92f43c3852dffceecf1358f44f3fc
 	sha256sums = 042464a0dbe2060f40fe678d3bfb6a7307497fcd0f89c952ce844e0a8da17a0f
 	sha256sums = 81139ae7644b634486ea9cf144360e317adeb67e25f57aa03caac9e56610e829
