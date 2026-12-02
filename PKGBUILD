@@ -1,7 +1,7 @@
 # Maintainer: Robin Trioux <robin@trioux.eu>
 
 pkgname=mistral-vibe-bin
-pkgver=3.1.5
+pkgver=3.2.0
 pkgrel=1
 pkgdesc='Minimal CLI coding agent by Mistral (binary release)'
 arch=('x86_64' 'aarch64')
@@ -40,7 +40,7 @@ depends=(
     "python-rfc8785"
     "python-sentry_sdk"
     "python-setproctitle"
-    "python-tomli-w"
+    "python-tomlkit"
     "python-tree-sitter"
     "python-tree-sitter-bash"
     "python-truststore"
@@ -52,10 +52,10 @@ makedepends=("python-installer")
 # Use the official manylinux_2_28 wheels: they bundle the prebuilt Rust
 # artifacts (vibe/_bin/vibe-rs TUI and the mistralai_vibe_local_harness
 # native extension) and only need glibc >= 2.28.
-source_x86_64=("https://files.pythonhosted.org/packages/c8/d2/31f6a4d2c1ae98046a27659c92b4690bfd344ef020eee68e6b08cee96199/mistral_vibe-${pkgver}-cp312-abi3-manylinux_2_28_x86_64.whl")
-source_aarch64=("https://files.pythonhosted.org/packages/cf/35/aef44eb7c3b1a69a4c552b881177bad3e92e09942429f2bb7517be109c7d/mistral_vibe-${pkgver}-cp312-abi3-manylinux_2_28_aarch64.whl")
-sha256sums_x86_64=('ff9237c3457ef74341fd99f1847649d769d976f3f93bba2a31f950369303e7ca')
-sha256sums_aarch64=('3d84b4e4c809fec8800c8d3f7bf677453f5fb5a729a7b5b83ceaef706f9945f2')
+source_x86_64=("https://files.pythonhosted.org/packages/39/79/9707f4ccb7326655f37d166024284024ea6ff187cc59c3b488b623a158c0/mistral_vibe-${pkgver}-cp312-abi3-manylinux_2_28_x86_64.whl")
+source_aarch64=("https://files.pythonhosted.org/packages/ab/8c/ba2ac79c78cc1c638107f0aa21de6e27d671124b15d3415b2f96e3cc7e40/mistral_vibe-${pkgver}-cp312-abi3-manylinux_2_28_aarch64.whl")
+sha256sums_x86_64=('9dcc7cce94405869af50c3f8ea2f7026ef71425000314379f9d01119ba6f1bb8')
+sha256sums_aarch64=('5691e64f872c5a5573182422631449d632cdfc26dcd362bba33076d68b63d488')
 noextract=("mistral_vibe-${pkgver}-cp312-abi3-manylinux_2_28_x86_64.whl"
            "mistral_vibe-${pkgver}-cp312-abi3-manylinux_2_28_aarch64.whl")
 
