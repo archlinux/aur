@@ -1,6 +1,6 @@
 --- a/apps/desktop/electron/main.ts
 +++ b/apps/desktop/electron/main.ts
-@@ -727,6 +727,9 @@
+@@ -793,6 +793,9 @@
  
  const DEV_SERVER = process.env.HERMES_DESKTOP_DEV_SERVER
  const IS_PACKAGED = app.isPackaged || Boolean(process.env.HERMES_DESKTOP_IS_PACKAGED)
@@ -10,7 +10,7 @@
  const IS_MAC = process.platform === 'darwin'
  const IS_WINDOWS = process.platform === 'win32'
  const IS_WSL = isWslEnvironment()
-@@ -3651,6 +3654,10 @@
+@@ -3580,6 +3583,10 @@
   * production path to the checkout arms.
   */
  function resolveCheckoutUpdateStrategy(): CheckoutStrategy {
@@ -21,7 +21,7 @@
    return createCheckoutStrategy({
      hermesHome: HERMES_HOME,
      isWindows: IS_WINDOWS,
-@@ -4397,6 +4404,14 @@
+@@ -4326,6 +4333,14 @@
  // Detection (checkUpdates / commit changelog / "N behind") stays in the UI;
  // only this apply action changed.
  async function applyUpdates(): Promise<UpdaterApplyResultWire> {
@@ -36,10 +36,10 @@
    return updateOperation.apply(async (): Promise<UpdaterApplyResultWire> => {
      updateInFlight = true
      let handedOff: boolean = false
-@@ -5137,6 +5152,17 @@
-   }
+@@ -5043,6 +5058,17 @@
  
    if (backend.kind === 'bootstrap-needed') {
+     getFirstRunSetupGate().refuseReinstallAfterReady(backend, bootstrapRepairRequested)
 +    if (PACKAGE_MANAGED_RUNTIME) {
 +      rememberLog('[bootstrap] REFUSING installer: package-managed runtime uses hermes-agent; will not write an agent tree')
 +      const packagedError: Error & { isBootstrapFailure?: boolean } = new Error(
@@ -54,7 +54,7 @@
      rememberLog('[bootstrap] no Hermes install found; starting first-launch bootstrap')
  
      if (await handOffWindowsBootstrapRecovery('bootstrap-needed')) {
-@@ -17232,14 +17258,24 @@
+@@ -16628,14 +16654,24 @@
  
  ipcMain.handle(
    'hermes:updates:check',
@@ -81,7 +81,7 @@
  )
  
  ipcMain.handle('hermes:updates:apply', async (_event, payload) =>
-@@ -17252,6 +17288,10 @@
+@@ -16648,6 +16684,10 @@
  
  // About ▸ Updates channel selector; source checkouts only (packages bake their channel).
  ipcMain.handle('hermes:updates:channel:set', async (_event, name: unknown): Promise<UpdaterStatusWire> => {
