@@ -2,7 +2,7 @@
 # Contributor: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=optparse
-_pkgver=1.8.2
+_pkgver=1.9.1
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -22,10 +22,11 @@ optdepends=(
   r-rmarkdown
   r-stringr
   r-testthat
+  r-withr
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('b22bd49a9cfb0a880695359ad94c7f43')
-b2sums=('96ce16504c274cb56d53791ba3af0283554fc6a13611237602327825299d9baa4812bba2ebd2dddcb6dcc8c983a0d78d79d68a77a77f9bda42acdf85e8a214b2')
+md5sums=('378def0d44f0f2a84f1c2923216e24ed')
+b2sums=('8f10feecb6de085e0e660820be8e61e928a0ed9cbc892eaa09ec31e373dbc8f17774d7ef4a60527db4279ea7052ecf4f85ad4db3da99bf3316222c8c8c9f2e21')
 
 build() {
   mkdir build
