@@ -17,7 +17,7 @@ optdepends=(
   'kitty: page preview graphics'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/faris0x/muT/archive/v$pkgver.tar.gz")
-sha256sums=('448f55027a8d0ca48051cc499ba65f08e0a276e3c06b515b828179798d2c5e2b')
+sha256sums=('d4e7b5b2e89fd905c4194572f6d4d5477df647d1ea2e3c338dc329a1abe35f14')
 
 build() {
   cd "$srcdir/muT-$pkgver"
