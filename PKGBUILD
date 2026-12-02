@@ -4,57 +4,59 @@
 DLAGENTS=('https::/usr/bin/curl -qgb "" -fLC - --retry 3 --user-agent Mozilla --retry-delay 3 -o %o %u')
 
 pkgname=passmark-performancetest-bin
-pkgver=v11.0.1004
+pkgver=12.0.17545
 pkgrel=1
 pkgdesc="PassMark PerformanceTest Linux - Fast, easy to use, Linux system speed testing and benchmarking."
-arch=('x86_64' 'aarch64' 'armv7h')
+arch=('x86_64')
 url="https://www.passmark.com/products/pt_linux/"
-license=('custom')
-depends=('ncurses5-compat-libs' 'curl')
-changelog=CHANGELOG
-source_x86_64=("pt_linux_x64_$pkgver.zip::https://www.passmark.com/downloads/PerformanceTest_Linux_x86-64.zip")
-source_aarch64=("pt_linux_arm64_$pkgver.zip::https://www.passmark.com/downloads/PerformanceTest_Linux_ARM64.zip")
-source_armv7h=("pt_linux_arm32_$pkgver.zip::https://www.passmark.com/downloads/PerformanceTest_Linux_ARM32.zip")
-sha256sums_x86_64=('dab991f957373a5cfaa1e1b212a882bbb4d0fb85abaa22fc7694e8bd9dc070ad')
-sha256sums_aarch64=('968d247170df1a060e798ce0e9c033c83c8e018fafbd2930d4db666c7d435021')
-sha256sums_armv7h=('c521a068015c551d4ace1ccc229828699fd3b5fac099016aaec0ad6167e42d6f')
+license=('LicenseRef-PassMark')
+depends=('curl' 'dbus' 'fontconfig' 'freetype2' 'glib2' 'glibc' 'glibmm-2.68'
+	'gtk4' 'gtkmm-4.0' 'libgcc' 'libpng' 'libsigc++-3.0' 'libstdc++' 'libx11'
+	'libxcb' 'libxext' 'libxfixes' 'libxrender' 'pango' 'pixman'
+	'util-linux-libs' 'vulkan-icd-loader' 'wayland' 'webkitgtk-6.0' 'zlib')
+optdepends=('dmidecode: memory module details'
+	'libva: video benchmark hardware decoding'
+	'libvdpau: video benchmark hardware decoding'
+	'ocl-icd: OpenCL benchmarks'
+	'pciutils: GPU details fallback')
+source=("$pkgname-$pkgver.deb::https://www.passmark.com/downloads/PerformanceTest_Linux_x86-64.deb"
+	'passmark-performancetest.sh'
+	'passmark-performancetest.tmpfiles'
+	'webkit-fixes.c')
+sha256sums=('51d1c6774228f81cf9d9dba0c0a90d7756f3059cd5567e1f185d92ee6b226001'
+            'e575686fad679956f08cf6e17ba88357aa65efb558db65c1749b4d658c7df0cd'
+            '530ad9a730d4a0903ad9e4e358f8c333a22aca851ac703764deb4a6c77adea0f'
+            'c65ff211e70508d5b652c972ee3a471d8df57c0088deeb7ac510089c8f11038b')
 
 prepare() {
-	cd "PerformanceTest" || exit
+	bsdtar -xf data.tar.gz
+}
 
-	# abort packaging if license changed
-	if [ "3a5466cf822921ff49ac704aedde345ea46b8b4efe465b137b2c1377bc1597c4  -" = "$(head -n7 readme.txt | sha256sum)" ]; then
-		echo "licence doesn't match expected checksum"
-		exit 1
-	fi
-
-	# extract license
-	head -n4 readme.txt >LICENSE
+build() {
+	gcc $CPPFLAGS $CFLAGS $LDFLAGS -shared -fPIC -o webkit-fixes.so webkit-fixes.c \
+		$(pkg-config --cflags --libs webkitgtk-6.0)
 }
 
 package() {
-	cd "PerformanceTest" || exit
+	local _app="$pkgdir/opt/passmark-performancetest"
 
-	install -D LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+	# Read-only install; user data goes to the XDG dirs
+	install -d "$_app"
+	cp -r --no-preserve=ownership usr/local/share/PerformanceTest_V12/. "$_app/"
+	install -Dm755 -t "$_app" webkit-fixes.so
+	install -Dm644 -t "$_app" var/lib/PassMark/PerformanceTest12/userinfo12.dat
 
-	case $CARCH in
+	install -Dm755 passmark-performancetest.sh "$pkgdir/usr/bin/passmark-performancetest"
+	install -Dm644 passmark-performancetest.tmpfiles "$pkgdir/usr/lib/tmpfiles.d/$pkgname.conf"
 
-	x86_64)
-		install -D PerformanceTest_Linux_x86-64 "$pkgdir/usr/bin/passmark-performancetest"
-		;;
+	sed -i -e 's|^Name=.*|Name=PassMark PerformanceTest|' \
+		-e 's|^Exec=.*|Exec=/usr/bin/passmark-performancetest %u|' \
+		usr/share/applications/com.passmark.performancetest.desktop
+	install -Dm644 -t "$pkgdir/usr/share/applications" usr/share/applications/com.passmark.performancetest.desktop
 
-	aarch64)
-		install -D PerformanceTest_Linux_arm64 "$pkgdir/usr/bin/passmark-performancetest"
-		;;
-
-	armv7h)
-		install -D PerformanceTest_Linux_arm32 "$pkgdir/usr/bin/passmark-performancetest"
-		;;
-
-	*)
-		echo "unsupported CARCH, bailing"
-		exit 1
-		;;
-
-	esac
+	local _s
+	for _s in 16 24 32 48 64 96 128 256; do
+		install -Dm644 "$_app"/Icons_and_Artwork_v1/Windows/*/${_s}x${_s}_Icon.png \
+			"$pkgdir/usr/share/icons/hicolor/${_s}x${_s}/apps/com.passmark.performancetest.png"
+	done
 }

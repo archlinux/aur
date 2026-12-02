@@ -1,0 +1,6 @@
+# Shared data for all users: registration and percentile cache
+d /var/lib/PassMark 0755 root root -
+d /var/lib/PassMark/PerformanceTest12 2775 root users -
+d /var/lib/PassMark/PerformanceTest12/PercentileCache 2775 root users -
+C /var/lib/PassMark/PerformanceTest12/userinfo12.dat - - - - /opt/passmark-performancetest/userinfo12.dat
+z /var/lib/PassMark/PerformanceTest12/userinfo12.dat 0664 root users -
