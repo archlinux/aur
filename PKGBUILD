@@ -24,7 +24,7 @@
 #   The directory name comes from the mygo application name ZPad, not from the com.xiaoz.zpad identifier.
 #   The log is rotated to zpad.log.1 at 1 MiB; setting ZPAD_LOG=off disables file logging.
 pkgname='zpad-bin'
-pkgver='0.8.1'
+pkgver='0.9.0'
 pkgrel=1
 pkgdesc='Lightweight native text editor'
 arch=('x86_64')
@@ -38,9 +38,9 @@ conflicts=('zpad')
 replaces=()
 options=('!strip' '!debug')
 backup=()
-source=('zpad_0.8.1_amd64.deb::https://github.com/helloxz/zpad/releases/download/v0.8.1/zpad_0.8.1_amd64.deb')
-sha256sums=('47026a95d69742ed33bbdf336dad1794ada1b3114fa40e88642714846ec2b346')
-noextract=('zpad_0.8.1_amd64.deb')
+source=('zpad_0.9.0_amd64.deb::https://github.com/helloxz/zpad/releases/download/v0.9.0/zpad_0.9.0_amd64.deb')
+sha256sums=('5cbc65e9e23017f7b074478919bc7be61144272a2cc3970edbfd4d42b22f589e')
+noextract=('zpad_0.9.0_amd64.deb')
 
 prepare() {
 cd "$srcdir"
