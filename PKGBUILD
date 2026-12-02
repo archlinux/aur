@@ -1,6 +1,6 @@
 # Maintainer: Guru <anjanaya@gmail.com>
 pkgname=epinio-bin
-pkgver=1.14.3
+pkgver=1.14.4
 pkgrel=1
 pkgdesc="Opinionated platform that runs on Kubernetes that takes you from App to URL in one step"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ source_x86_64=("${pkgname}-${pkgver}-x86_64::https://github.com/epinio/epinio/re
 source_aarch64=("${pkgname}-${pkgver}-aarch64::https://github.com/epinio/epinio/releases/download/v${pkgver}/epinio-linux-arm64")
 noextract=("${pkgname}-${pkgver}-x86_64" "${pkgname}-${pkgver}-aarch64")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('db57055009b5cc6bca6b6a6735ad6c47b3278161b56959d019a763bd480d26dc')
-sha256sums_aarch64=('81fda9194dba588fdf7df449cd85fb63b205327faaaa2beb2a08d76eb7df882d')
+sha256sums_x86_64=('37342fed4bccbee10e5c1df7be91062d194418ec0e6377a70d36cfc667380e66')
+sha256sums_aarch64=('b4bec2ddda3afa0ae2e5af44308f90c3872490834e9bfe58d9400590c4c91a9c')
 
 package() {
     install -Dm755 "${srcdir}/${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/epinio"
