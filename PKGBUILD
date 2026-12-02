@@ -2,7 +2,7 @@
 
 pkgname=sindricad-beta
 _pkgname=sindricad
-pkgver=0.1.298
+pkgver=0.1.305
 pkgrel=1
 pkgdesc="Parametric CAD for 3D printing (rolling beta, official binary)"
 arch=('x86_64')
@@ -16,7 +16,7 @@ provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 install=${pkgname}.install
 source=("${pkgname}-${pkgver}.deb::${url}/releases/download/beta/SindriCAD_${pkgver}_amd64.deb")
-sha256sums=('0f736adcbd6e3d26ddf8e3ab9ad7dd796184e76cae9a3592ef46bd71479e56a8')
+sha256sums=('04de9d1158a7907fe2f582924d9f2a956ada10dc618e343d765cee128f815acb')
 
 package() {
   bsdtar -xf data.tar.* -C "${pkgdir}/"
