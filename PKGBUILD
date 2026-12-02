@@ -3,8 +3,8 @@
 # CI sets pkgver, _tag and the checksum for each stable release
 # (.github/scripts/aur-build.sh); what is here is only a starting point.
 pkgname=subtitld
-pkgver=26.11.18.0034
-_tag=v26.11
+pkgver=26.12.02.1638
+_tag=v26.12
 pkgrel=1
 pkgdesc="Professional subtitle editor and dubbing application"
 arch=('any')
@@ -19,20 +19,16 @@ depends=(
     'portaudio'
     'pyside6'
     'python'
-    'python-beautifulsoup4'
     'python-certifi'
     'python-chardet'
     'python-docx'
     'python-edge-tts'
     'python-gtts'
-    'python-i18n'
     'python-lxml'
     'python-numpy'
     'python-opencv'
-    'python-platformdirs'
     'python-pysidesix-frameless-window'
-    'python-pysubs2'
-    'python-scipy'
+    'python-pyphen'
     'python-sounddevice'
     'python-soundfile'
     # Optional for pyside6 on Arch, but the app needs them: QtWebEngine
@@ -43,9 +39,6 @@ depends=(
     'qt6-websockets'
     'hicolor-icon-theme'
 )
-optdepends=(
-    'python-mediapipe: speaker face and mouth detection'
-)
 makedepends=(
     'python-build'
     'python-installer'
@@ -53,7 +46,7 @@ makedepends=(
     'python-wheel'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Subtitld/subtitld/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('333a7c299ad840a57dd9d66fad832e42b36d9c5685cdfcbe7cf3b56233664b3f')
+sha256sums=('824dd23f4a77229d61d76877ae786070aaa3b6647eb9bfd6768708205934cf58')
 
 # GitHub drops the tag's leading "v" from the archive's top directory.
 _dir="$pkgname-${_tag#v}"
