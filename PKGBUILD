@@ -1,7 +1,7 @@
 # Maintainer: Eray AYDIN <https://era.yayd.in>
 
 pkgname=homekeeper-bin
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Catches the litterbugs dumping junk in your home folder (release build)"
 arch=('x86_64')
@@ -28,8 +28,8 @@ source=(
 )
 noextract=("$pkgname-$pkgver.deb")
 options=('!strip' '!debug')
-sha256sums=('0807f879a863a98ac2c72d7cce09cfdbb7898a2afcf1a37b545c48e55468e9b3'
-            '291a9cd2dbae32c95d84ec8c1e154f54207da906415eeaec02403f43e3978706'
+sha256sums=('c225d26951a832c971e8f2514d7e91e10534a5c2f4ff3103492ac8eda078d79b'
+            '0d41d4bbf4b30dd4775d40c3c98154a87b7375be6b4e3e3112b27605814b0e4b'
             'b323b4eb15bc1123c875beed1bcb78736e227880d29e9a35c49e8a27415c6711')
 
 prepare() {
