@@ -26,7 +26,7 @@
 #   alembic      -> python-alembic
 #   defusedxml   -> python-defusedxml
 pkgname=sysmanage-agent
-pkgver=3.15.0.32
+pkgver=3.15.0.33
 pkgrel=1
 pkgdesc="Cross-platform system management agent for SysManage"
 arch=('any')
@@ -56,7 +56,7 @@ makedepends=('python-setuptools')
 options=('!strip' '!debug')
 backup=('etc/sysmanage-agent.yaml')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/bceverly/sysmanage-agent/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('26ec7831103771656c017008fd7755df510c84e418fc2a7d577f19fce04fbe59')
+sha256sums=('af458bee7f5ae3c4469596368779eaf223e501ff6c68a1a18327972877e9d409')
 
 package() {
     cd "${srcdir}/${pkgname}-${pkgver}"
@@ -96,6 +96,9 @@ LAUNCH_EOF
     # /usr/sbin/sysmanage-malware-scan (Arch's /usr/sbin is /usr/bin)
     install -Dm 0755 installer/common/malware-scan \
         "${pkgdir}/usr/bin/sysmanage-malware-scan"
+    # The restore drill allow-list helper (/usr/sbin is /usr/bin on Arch).
+    install -Dm 0755 installer/common/drill-firewall \
+        "${pkgdir}/usr/bin/sysmanage-drill-firewall"
 
     # Example config -- package owns this path via the ``backup=()`` entry
     # so pacman keeps user edits on upgrade.
