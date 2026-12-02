@@ -1,7 +1,7 @@
 # Maintainer: Karthik Jayakumar <valliyilkarthik@gmail.com>
 
 pkgname=qsc-cli
-pkgver=1.32.1
+pkgver=1.34.0
 pkgrel=1
 pkgdesc="Qualcomm Software Center CLI, with QIK and the QSC desktop app"
 arch=('x86_64')
@@ -20,7 +20,7 @@ depends=(
   'libsasl'
   'libstdc++'
   'libxcrypt-compat'
-  'openssl'
+  'openssl-3'
   'polkit'
   'sqlite'
   'sudo'
@@ -49,6 +49,7 @@ depends=(
   'nss'
   'pango'
   'systemd-libs'
+  # Not libsecret: keytar.node links it, but QSC only loads keytar on Windows
 )
 makedepends=('patchelf' 'perl')
 # Upstream's dependencies_installer.sh apt-installs these for chip-software
@@ -64,7 +65,7 @@ source=("$pkgname-$pkgver.deb::https://softwarecenter.qualcomm.com/api/download/
         LICENSE.Qualcomm
         $pkgname.tmpfiles)
 noextract=("$pkgname-$pkgver.deb")
-sha256sums=('eb74ccc4bf1978d8c888db3b94bc48dafd3d20050bb3b5748aff673f94422d3a'
+sha256sums=('a99c7736c43cd4d2c55ab7f422a16320838a022ee5a7f753f42c5d3aa91e809f'
             '5a3947b37a2f86749407785914abca3d1befcecb3a45d3767e2e41cdcb33af8c'
             'deb6336a82682c896075aa383ba0cb7bd99c3318624c96ad9eaf67f4ce38295b')
 
@@ -157,7 +158,7 @@ package() {
 
   install -d "$pkgdir/opt/qcom"
   cp -a --no-preserve=ownership "$_deb/opt/qcom/softwarecenter" "$pkgdir/opt/qcom/"
-  # OpenSSL 3.0.0 copy that nothing loads; everything uses the system libcrypto
+  # OpenSSL 3.0.0 copy that nothing loads; everything uses openssl-3
   rm "$pkgdir$_bin"/qik/lib{ssl,crypto}.so.3
 
   # Libraries for tools that QSC installs, which look in either directory.
