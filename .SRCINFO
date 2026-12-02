@@ -1,0 +1,21 @@
+pkgbase = redis-rover-bin
+	pkgdesc = Terminal UI for browsing and editing Redis databases
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/danik-tro/redis-rover
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	provides = redis-rover
+	conflicts = redis-rover
+	options = !debug
+	source = redis-rover-bin-0.1.0-LICENSE::https://raw.githubusercontent.com/danik-tro/redis-rover/v0.1.0/LICENSE
+	sha256sums = 47964123fc932cc9e8a33291ffcbda489b162f5be6475c4bc2b0abc784dc08c7
+	source_x86_64 = redis-rover-bin-0.1.0-x86_64.tar.gz::https://github.com/danik-tro/redis-rover/releases/download/v0.1.0/rrover-v0.1.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = fc01eb57905a057cb4e16d851373ff137bff97dc353d35c7d3f63cad9d908846
+	source_aarch64 = redis-rover-bin-0.1.0-aarch64.tar.gz::https://github.com/danik-tro/redis-rover/releases/download/v0.1.0/rrover-v0.1.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = cb5f2bc01017fba38743d4712f7ef04a399ace82c1b7343153c8055659f9671e
+
+pkgname = redis-rover-bin
