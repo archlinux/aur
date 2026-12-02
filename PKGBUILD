@@ -1,7 +1,7 @@
 # Maintainer: Kainoa Kanter <kainoa@t1c.dev>
 
 pkgname=eigenwallet-bin
-_pkgver="5.0.4"
+_pkgver="5.0.6"
 pkgver=${_pkgver/-beta./.}
 pkgrel=1
 epoch=
@@ -19,7 +19,7 @@ optdepends=(
 	'eigenwallet-developertools-bin: developer & maker tools for eigenwallet'
 )
 source=("https://github.com/EigenWallet/core/releases/download/${_pkgver}/eigenwallet_${_pkgver}_amd64.deb")
-sha256sums=('b31febbd199beaf952cc8d2f7774f71251c404c6f4eca581f49ac376f8165075')
+sha256sums=('aa1645664cdc35012fdc51673d858bfa3d91739927bddcc73b9de624bf2083a4')
 validpgpkeys=()
 
 package() {
