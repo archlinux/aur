@@ -20,8 +20,16 @@ const fs = require("node:fs")
 const os = require("node:os")
 const path = require("node:path")
 
-const VERSION = "5.0.0"
+const VERSION = app.getVersion() || "5.0.1"
 const APP_TITLE = "GambiarraInfinite V5"
+const UPDATE_REPO = "ArthurSimin/GambiarraInfinite"
+const UPDATE_API =
+  process.env.GAMBIARRA_UPDATE_API ||
+  `https://api.github.com/repos/${UPDATE_REPO}/releases/latest`
+const RELEASE_BASE =
+  process.env.GAMBIARRA_RELEASE_BASE ||
+  `https://github.com/${UPDATE_REPO}/releases/download`
+const USER_APP = path.join(os.homedir(), ".local", "share", "gambiarra-infinite", "app")
 
 const APP_DIR = __dirname
 const ENGINE =
@@ -204,11 +212,180 @@ async function saveFile(params = {}) {
   return true
 }
 
+function parseVersion(value) {
+  return String(value || "")
+    .replace(/^v/, "")
+    .split(/[.+-]/)
+    .map((part) => parseInt(part, 10) || 0)
+}
+
+function isNewer(candidate, current) {
+  const a = parseVersion(candidate)
+  const b = parseVersion(current)
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    const x = a[i] || 0
+    const y = b[i] || 0
+    if (x !== y) return x > y
+  }
+  return false
+}
+
+let releaseCache = { at: 0, data: null }
+
+async function latestRelease(force = false) {
+  const now = Date.now()
+  if (!force && releaseCache.data && now - releaseCache.at < 5 * 60 * 1000) {
+    return releaseCache.data
+  }
+  const response = await fetch(UPDATE_API, {
+    headers: {
+      "User-Agent": "GambiarraInfinite-Linux",
+      Accept: "application/vnd.github+json",
+    },
+  })
+  if (!response.ok) throw new Error(`GitHub respondeu HTTP ${response.status}`)
+  const json = await response.json()
+  const version = String(json.tag_name || "").replace(/^v/, "")
+  const data = {
+    version,
+    tag: json.tag_name,
+    assets: (json.assets || []).map((asset) => ({
+      name: asset.name,
+      url: asset.browser_download_url,
+      size: asset.size,
+    })),
+  }
+  releaseCache = { at: now, data }
+  return data
+}
+
+function isSystemInstall() {
+  return APP_DIR === "/usr/lib/gambiarra-infinite" || APP_DIR.startsWith("/usr/lib/")
+}
+
+function hasPkexec() {
+  for (const dir of (process.env.PATH || "").split(":")) {
+    if (dir && fs.existsSync(path.join(dir, "pkexec"))) return true
+  }
+  return false
+}
+
+function updateCommand(version) {
+  const tag = String(version || "").replace(/^v/, "")
+  if (isSystemInstall() && hasPkexec()) {
+    return `pkexec ${path.join(APP_DIR, "update-system.sh")} ${tag}`
+  }
+  return `${path.join(APP_DIR, "update-user.sh")} ${tag}`
+}
+
+function runCommand(argv, extraEnv = {}) {
+  return new Promise((resolve) => {
+    let child
+    try {
+      child = spawn(argv[0], argv.slice(1), {
+        env: { ...process.env, ...extraEnv },
+        stdio: ["ignore", "pipe", "pipe"],
+      })
+    } catch (err) {
+      resolve({ ok: false, code: -1, out: "", err: String(err) })
+      return
+    }
+    let out = ""
+    let err = ""
+    child.stdout.on("data", (d) => (out += d.toString()))
+    child.stderr.on("data", (d) => (err += d.toString()))
+    child.on("error", (e) => resolve({ ok: false, code: -1, out, err: String(e) }))
+    child.on("close", (code) => resolve({ ok: code === 0, code, out, err }))
+    setTimeout(() => {
+      try {
+        child.kill("SIGTERM")
+      } catch {}
+    }, 15 * 60 * 1000).unref()
+  })
+}
+
+async function updateStatus() {
+  try {
+    const release = await latestRelease()
+    if (!release.version || !isNewer(release.version, VERSION)) {
+      return { ready: false, version: VERSION }
+    }
+    return {
+      ready: true,
+      version: release.version,
+      command: updateCommand(release.version),
+    }
+  } catch (err) {
+    return { ready: false, error: String(err.message || err) }
+  }
+}
+
+async function confirmUpdate(params = {}) {
+  let version = String(params.version || "").replace(/^v/, "")
+  if (!version) {
+    try {
+      version = (await latestRelease()).version
+    } catch {}
+  }
+  const command = updateCommand(version)
+  const message =
+    `Atualizar para v${version}?\n\n` +
+    `Comando:\n${command}\n\n` +
+    "O app vai fechar e reabrir. Suas sessões são preservadas."
+  const result = await dialog.showMessageBox(win, {
+    type: "question",
+    buttons: ["Cancelar", "Atualizar"],
+    defaultId: 1,
+    cancelId: 0,
+    title: APP_TITLE,
+    message,
+  })
+  return { ok: result.response === 1 }
+}
+
+function relaunchWith(directory) {
+  app.relaunch({ args: ["--class=gambiarra-infinite", directory] })
+  app.exit(0)
+}
+
+async function installUpdate() {
+  let version
+  try {
+    version = (await latestRelease(true)).version
+  } catch (err) {
+    return { ok: false, message: String(err.message || err) }
+  }
+
+  const system = isSystemInstall() && hasPkexec()
+  const script = path.join(APP_DIR, system ? "update-system.sh" : "update-user.sh")
+  if (!fs.existsSync(script)) {
+    return { ok: false, message: `script de atualização ausente: ${script}` }
+  }
+
+  const argv = system ? ["pkexec", script, version] : [script, version]
+  const result = await runCommand(argv)
+  if (!result.ok) {
+    return {
+      ok: false,
+      message: (result.err || result.out || `código ${result.code}`).slice(0, 2000),
+    }
+  }
+
+  setTimeout(() => relaunchWith(system ? APP_DIR : USER_APP), 1200)
+  return { ok: true, message: `Atualizando para v${version}...` }
+}
+
 function registerIpc() {
   ipcMain.handle("gambiarra:invoke", async (_event, method, params = {}) => {
     switch (method) {
       case "appVersion":
         return VERSION
+      case "updateStatus":
+        return updateStatus()
+      case "confirmUpdate":
+        return confirmUpdate(params)
+      case "installUpdate":
+        return installUpdate()
       case "themeGet":
         return { theme: nativeTheme.shouldUseDarkColors ? "dark" : "light" }
       case "themeSet": {
@@ -241,6 +418,14 @@ function registerIpc() {
         if (!params.path) return false
         const error = await shell.openPath(String(params.path))
         return !error
+      }
+      case "readFile": {
+        const target = String(params.path || "")
+        if (!target) throw new Error("readFile: caminho ausente")
+        const stat = fs.statSync(target)
+        if (!stat.isFile()) throw new Error("readFile: não é um arquivo")
+        if (stat.size > 25 * 1024 * 1024) throw new Error("readFile: arquivo grande demais")
+        return fs.readFileSync(target, "utf8")
       }
       case "revealPath": {
         if (!params.path) return false

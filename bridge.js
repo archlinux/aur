@@ -54,6 +54,17 @@
     revealPath: (path) => invoke("revealPath", { path }),
     pickDirectory: (opts) => invoke("pickDirectory", opts || {}),
     pickFiles: (opts) => invoke("pickFiles", opts || {}),
+    readFile: (path) => invoke("readFile", { path }),
+    pickAttachment: async (opts, cb) => {
+      const paths = await invoke("pickFiles", { ...(opts || {}), multiple: false })
+      if (!paths || paths.length === 0) return
+      const text = await invoke("readFile", { path: paths[0] })
+      cb?.(
+        new File([text], String(paths[0]).split("/").pop() || "session.json", {
+          type: "application/json",
+        }),
+      )
+    },
     saveFile: (opts, content) => invoke("saveFile", { ...(opts || {}), content }),
     restart: () => invoke("restart", {}),
   };

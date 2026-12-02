@@ -1,12 +1,12 @@
 # Maintainer: Arthur Simão <arthursimao312@gmail.com>
 pkgname=gambiarra-infinite-bin
-pkgver=5.0.0
+pkgver=5.0.1
 pkgrel=1
 pkgdesc="GambiarraInfinite V5 - AI coding desktop app (Linux port of LarpCode/OpenCode)"
 arch=('x86_64')
 url="https://github.com/ArthurSimin/GambiarraInfinite"
 license=('MIT')
-depends=('electron44' 'ripgrep')
+depends=('electron44' 'ripgrep' 'tor' 'curl-impersonate' 'whisper-cpp' 'zstd')
 provides=('gambiarra-infinite')
 conflicts=('gambiarra-infinite')
 install=gambiarra-infinite.install
@@ -19,23 +19,24 @@ options=('!strip' '!debug')
 # API — GambiarraAPI Marketplace, jailbreaks, images, free-route, Tor — plus the
 # `serve` web UI the desktop shell opens.
 #
-# It is *not* the stock upstream CLI: that one has no /_larpcode routes, so the
-# Marketplace POST hits the SPA fallback and returns HTTP 405.
-#
 # V5 replaced the Electron desktop with Tauri. The Linux port keeps a thin
 # Electron shell (main.js/preload.js/bridge.js) around the web UI served by the
-# CLI; these files are shipped from the AUR repo so shell fixes do not require a
-# new binary payload.
+# CLI. Tor/curl-impersonate/whisper come from the system packages and are
+# exposed to the CLI through deps/ symlinks.
 _cliver=5.0.0
 _cliasset=gambiarra-infinite-cli-linux-x64.zst
+_model=ggml-tiny.bin
 
 source=(
   "LICENSE"
   "${_cliasset}::${url}/releases/download/v${pkgver}/${_cliasset}"
+  "${_model}::https://huggingface.co/ggerganov/whisper.cpp/resolve/main/${_model}"
   "main.js"
   "preload.js"
   "bridge.js"
   "package.json"
+  "update-user.sh"
+  "update-system.sh"
   "icon.png"
   "icon-32.png"
   "icon-64.png"
@@ -49,13 +50,15 @@ source=(
 # auto-extraction and unpack it by hand in package().
 noextract=("${_cliasset}")
 makedepends=('zstd')
-# LICENSE
 sha256sums=('625f0f619133f89bbbb2abe37369613dfa1885eba1e50d02170deb62bb42cb6b'
-            'eef46239caea88135c9d4738714c7d37cf32292b5515f97b287fe22dd0321e39'
-            'ca3a1b65e950d24ed13ca8bf3cb647ab683a9ad794735752d58622f46cc3b778'
-            'a0b3560f094edc67523a73d797fccfb608fbdb0fa3761f0dd813e836a001f68c'
-            '08d6709f87fd2c96088d3e85bfe7ac49eab0a707bd899781853d89ee708d4f48'
-            'abe079583315353341a59f090eca1e33b6328bedec9255657299344b89b45e23'
+            '7f0b9eb95b9928030be23cdcdd46ad7c6a8c0122c331c775017c73a232683dc0'
+            'be07e048e1e599ad46341c8d2a135645097a538221678b7acdd1b1919c6e1b21'
+            '84fc7a4be4ebe4d336235de47550c421c86b6bbf61f8f585be6c24b573731f6d'
+            '311832c0227a943982e42f09087ef50597506c0fdc8f57f94c254712bac6cc44'
+            '2d33eb19a29250f9ba0f8c8effdcc40c25001996dd8f4f4a9697e1369a34994a'
+            'ae09afd35ff38f41d91ff1aed4c74853f78dafafba70202d2b40e0e80eaf49be'
+            'd87cddd12a2903155d815b45cd606188ef6e78e267d8f04b2b43a0023e78bcca'
+            '98e736da5b4295048863ee73b35b6191cb21077cc8984feffd03ac29601bfa4f'
             'ce35477327b84f564523d83ea25a39a03a9feb7c1ff4b52da4d6b7b077c37fc5'
             'a73cade7b3f5b327687add6f4cc6b3190695ce548ef60c9396e2246fdf56cd4a'
             '8af807b2f4be0d7321dad0829c8bf10e883b2b1b6ef9adb153495d999b8d160b'
@@ -70,21 +73,32 @@ package() {
   install -d "${_appdir}"
 
   # --- GambiarraInfinite CLI (Bun standalone, raw zstd stream) -------------
-  # makepkg links sources into $srcdir and zstd refuses to read symlinks, so
-  # resolve the real path first.
   zstd -dc -- "$(readlink -f "${srcdir}/${_cliasset}")" > "${_appdir}/opencode-cli"
   chmod 755 "${_appdir}/opencode-cli"
   printf '%s' "${_cliver}" > "${_appdir}/opencode-cli.version"
 
   # --- Linux desktop shell (Electron) -------------------------------------
-  install -Dm644 "${srcdir}/main.js"      "${_appdir}/main.js"
-  install -Dm644 "${srcdir}/preload.js"   "${_appdir}/preload.js"
-  install -Dm644 "${srcdir}/bridge.js"    "${_appdir}/bridge.js"
-  install -Dm644 "${srcdir}/package.json" "${_appdir}/package.json"
-  install -Dm644 "${srcdir}/icon.png"     "${_appdir}/icon.png"
+  install -Dm644 "${srcdir}/main.js"         "${_appdir}/main.js"
+  install -Dm644 "${srcdir}/preload.js"      "${_appdir}/preload.js"
+  install -Dm644 "${srcdir}/bridge.js"       "${_appdir}/bridge.js"
+  install -Dm644 "${srcdir}/package.json"    "${_appdir}/package.json"
+  install -Dm644 "${srcdir}/icon.png"        "${_appdir}/icon.png"
+  install -Dm755 "${srcdir}/update-user.sh"  "${_appdir}/update-user.sh"
+  install -Dm755 "${srcdir}/update-system.sh" "${_appdir}/update-system.sh"
+
+  # --- dependencies exposed to the CLI ------------------------------------
+  # The CLI looks for deps/<name>/<binary> next to its executable. Use the
+  # distro packages instead of shipping duplicate binaries.
+  install -d "${_appdir}/deps/tor" "${_appdir}/deps/impersonate" "${_appdir}/deps/whisper"
+  ln -sf /usr/bin/tor "${_appdir}/deps/tor/tor"
+  ln -sf /usr/share/tor/geoip "${_appdir}/deps/tor/geoip"
+  ln -sf /usr/share/tor/geoip6 "${_appdir}/deps/tor/geoip6"
+  ln -sf /usr/bin/curl-impersonate "${_appdir}/deps/impersonate/curl-impersonate"
+  ln -sf /usr/bin/whisper-cli "${_appdir}/deps/whisper/whisper-cli.exe"
+  ln -sf /usr/bin/whisper-server "${_appdir}/deps/whisper/whisper-server.exe"
+  install -Dm644 "${srcdir}/${_model}" "${_appdir}/deps/whisper/${_model}"
 
   # --- native Cloudflare WARP installer -----------------------------------
-  # The CLI runs it relative to its own executable.
   install -Dm755 "${srcdir}/warp-install.sh" "${_appdir}/warp-install.sh"
 
   # --- AppStream metadata --------------------------------------------------
@@ -92,9 +106,15 @@ package() {
     "${pkgdir}/usr/share/metainfo/ai.larpcode.desktop.dev.metainfo.xml"
 
   # --- launcher ------------------------------------------------------------
+  # Prefer a user-level update installed under ~/.local/share. This lets the
+  # in-app updater work without root when pkexec is unavailable.
   install -Dm755 /dev/stdin "${pkgdir}/usr/bin/gambiarra-infinite" <<'EOF'
 #!/bin/bash
 APPDIR="${GAMBIARRA_APPDIR:-/usr/lib/gambiarra-infinite}"
+USER_APP="$HOME/.local/share/gambiarra-infinite/app"
+if [[ -f "$USER_APP/main.js" ]]; then
+  APPDIR="$USER_APP"
+fi
 XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 flags=()
 if [[ -f "$XDG_CONFIG_HOME/gambiarra-infinite-flags.conf" ]]; then

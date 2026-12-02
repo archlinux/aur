@@ -5,10 +5,45 @@
 // The bridge is inlined instead of eval'd from bridge.js: the UI ships a CSP
 // without 'unsafe-eval', and preload eval is evaluated in the page context.
 const { ipcRenderer } = require("electron")
+const { randomUUID } = require("node:crypto")
 
 window.__GAMBIARRA_APP_VERSION__ = process.env.GAMBIARRA_VERSION || "5.0.0"
 window.__gambiarraInvoke = (method, params) =>
   ipcRenderer.invoke("gambiarra:invoke", method, params || {})
+
+// Imported sessions must become copies: the export carries the original
+// ses_/msg_ IDs, and re-importing on the same machine returns 409/500. Rewrite
+// those IDs (consistently, including references) before the request leaves.
+const nativeFetch = window.fetch.bind(window)
+window.fetch = async (input, init = {}) => {
+  try {
+    const url = typeof input === "string" ? input : input?.url || ""
+    const method = String(
+      init.method || (typeof input !== "string" && input?.method) || "GET",
+    ).toUpperCase()
+    if (
+      method === "POST" &&
+      /\/api\/experimental\/session\/import(?:\?|$)/.test(url) &&
+      typeof init.body === "string"
+    ) {
+      const seen = new Map()
+      const body = JSON.stringify(JSON.parse(init.body)).replace(
+        /"(ses|msg)_[A-Za-z0-9]+"/g,
+        (token, prefix) => {
+          if (!seen.has(token)) {
+            seen.set(
+              token,
+              `"${prefix}_${randomUUID().replace(/-/g, "").slice(0, 24)}"`,
+            )
+          }
+          return seen.get(token)
+        },
+      )
+      init = { ...init, body }
+    }
+  } catch {}
+  return nativeFetch(input, init)
+}
 
 ;(function () {
   if (window.__GAMBIARRA_RUST_INSTALLED__) return
@@ -53,6 +88,17 @@ window.__gambiarraInvoke = (method, params) =>
     revealPath: (path) => invoke("revealPath", { path }),
     pickDirectory: (opts) => invoke("pickDirectory", opts || {}),
     pickFiles: (opts) => invoke("pickFiles", opts || {}),
+    readFile: (path) => invoke("readFile", { path }),
+    pickAttachment: async (opts, cb) => {
+      const paths = await invoke("pickFiles", { ...(opts || {}), multiple: false })
+      if (!paths || paths.length === 0) return
+      const text = await invoke("readFile", { path: paths[0] })
+      cb?.(
+        new File([text], String(paths[0]).split("/").pop() || "session.json", {
+          type: "application/json",
+        }),
+      )
+    },
     saveFile: (opts, content) => invoke("saveFile", { ...(opts || {}), content }),
     restart: () => invoke("restart", {}),
   }
@@ -62,13 +108,9 @@ window.__gambiarraInvoke = (method, params) =>
     themeGet: () => invoke("themeGet", {}),
     themeSet: (id) => invoke("themeSet", { id }),
     backdropLuminance: () => Promise.resolve(0.06),
-    updateStatus: () => Promise.resolve({ ready: false }),
-    installUpdate: () => Promise.resolve({ ok: false }),
-    confirmUpdate: (info) =>
-      invoke("confirmDialog", {
-        title: "GambiarraInfinite V5",
-        message: "Atualizar para v" + (info && info.version ? info.version : "") + "?",
-      }),
+    updateStatus: () => invoke("updateStatus", {}),
+    installUpdate: () => invoke("installUpdate", {}),
+    confirmUpdate: (info) => invoke("confirmUpdate", info || {}),
     onUpdateReady: () => () => {},
     appVersion: () => Promise.resolve(appVersion),
     openWebsite: () =>
