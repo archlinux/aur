@@ -1,6 +1,6 @@
 # Maintainer: vcup <me@vcup.moe>
 pkgname=ani-rss
-pkgver=3.2.62
+pkgver=3.3.3
 pkgrel=1
 pkgdesc="自动追番、订阅、下载 蜜柑RSS动漫"
 arch=('any')
@@ -14,7 +14,7 @@ source=(
   'ani-rss.service'
   'LICENSE'
 )
-sha512sums=('9bb12ec88f4b1685db70391161398fccc73963109e83f2811243c0ed5d07960eef1282a061a53950bb539810a8d851501f7b148b3b365b1b14bf78eda9181502'
+sha512sums=('27e15619c9084cfbb37e00a8aac2e3e43788bb07b5eb8e3c8a741520de8f18763410c754156c518df48812f454714a31179310601bdae07abe5f15ae6d9d7669'
             '68b316811e619a1970993c98326f4a0c7296c323ec4d881077d060da1ce81bd255d06db1eccbfae6f936dc9e9bc7b0c6b7dd9256c6d9fa96911e7bdcf694cdeb'
             'aee80b1f9f7f4a8a00dcf6e6ce6c41988dcaedc4de19d9d04460cbfb05d99829ffe8f9d038468eabbfba4d65b38e8dbef5ecf5eb8a1b891d9839cda6c48ee957')
 
