@@ -1,4 +1,4 @@
-# Maintainer: EduHoff <ehcs.business@proton.me>
+# Maintainer: EduHoff <ehcs.business@tutamail.com>
 pkgname=battle-cats-normal-rolls-git
 _pkgname=battle-cats-normal-rolls
 pkgver=r38.0b3b9dd
