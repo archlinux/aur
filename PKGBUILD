@@ -1,18 +1,19 @@
 # lito.lock
-_wavsen_commit=a93fbd8f61a8dcaccbd817bcffc38db2ddf3d119
-_vrento_commit=ecf0509f10ce61f124e787777f87b026ab5b6d43
-_vectext_commit=4b371daf184a8067327d95ceee5a46efdd1f3f72
-_vui_commit=8dc96c204bf0554476063974fa66b6cba6abd19c
+_wavsen_commit=2a810450ab10ff44945e0d8643643950517fcfd4
+_vrento_commit=ff275e2a8b837ef15d80486fb3534b0cfda2c857
+_vectext_commit=99e9ebf81f39199c979c61c2201beb991292e5bf
+_vui_commit=9ff6133b5f0bf128b2eca1738c85e3b7c562b8b1
 
 pkgname=open-wallpaper-engine
-pkgver=0.4.1
-pkgrel=2
+pkgver=0.4.2
+pkgrel=1
 pkgdesc="Open source scene renderer, mostly for linux."
 arch=(x86_64)
 url=https://github.com/waywallen/open-wallpaper-engine
 license=(GPL-2.0-only)
 depends=(libgcc libstdc++ glibc lz4 freetype2 ffmpeg vulkan-icd-loader libglvnd
-         "waywallen>=0.6.1" cef glslang fontconfig quickjs-ng glfw wayland)
+         "waywallen>=0.6.1" cef glslang fontconfig quickjs-ng glfw wayland
+         harfbuzz)
 makedepends=(lito "cmake>4.3.1" ninja git "clang>=22" lld llvm eigen vulkan-headers
              waywallen-display openal)
 optdepends=('openal: For Scene spatial audio')
@@ -23,11 +24,11 @@ source=("git+https://github.com/waywallen/open-wallpaper-engine.git#tag=v$pkgver
         "git+https://github.com/vecren/vectext.git#commit=$_vectext_commit"
         "git+https://github.com/vecren/vui.git#commit=$_vui_commit"
         "0001-lito-Use-system-cef.patch")
-sha256sums=('6e67bf67a730a3e09be07de5de3f2e9c1ad5be74f9d5858c9d5809f5b13a07c0'
-            '9d6a8347f623fd1eac1b527585a5344305084cdb266f54af4e9da61b5108f5e3'
-            '4c46799da28f2ad621d35eee7587fd2574ec3c50721e83f389474d0f98c45cbc'
-            '46fba7fef15a04a607c4eb09ec5d6586c1f6ebdd91f7dc6c3e43417e1401c7a5'
-            '22ce25a06faa0d756e54883329576aceb23c71ac69fa051276b9e74291fc884c'
+sha256sums=('49446ca620a3d99d4910106bbe8cd35f297064d57a1eaa31a57e84422e8495e5'
+            '00afbef15bcb188c33d1c1758f7b8b3d018e3b8e8dc2336407e36f0915b805c0'
+            'e387b135703bd610326653e1d2c3f53a89be152b6f9cf52c999b44b8051065b2'
+            '030b1336fe97995e7284d3b325ef0f14d508ff6fb1dd48202e9bf5afa02e6f1b'
+            'b4c5241c6b3c74fd4dd084c93917f405501aaad3362f9db0dac2dbbf5d3b2d8d'
             'd2670b5679973ce492adccbd3761066da6a147fb0d162c004cfb3f0b93210f91')
 
 prepare() {
