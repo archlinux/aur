@@ -12,7 +12,7 @@ license=('MIT')
 depends=(
   gcc-libs
   glibc
-  openssl
+  hicolor-icon-theme
   gtk3
 )
 makedepends=(
