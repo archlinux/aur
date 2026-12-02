@@ -1,7 +1,7 @@
 # Maintainer: kazu0617 <archlinux at kazu0617 dot net>
 
 pkgname=vrcx-0
-pkgver=2.35.0
+pkgver=2.36.0
 pkgrel=1
 pkgdesc='Fast, lightweight VRCX implementation built with Tauri and Rust'
 arch=('x86_64')
@@ -28,7 +28,7 @@ makedepends=(
 source=(
   "VRCX-0-${pkgver}.tar.gz::https://github.com/Map1en/VRCX-0/archive/refs/tags/v${pkgver}.tar.gz"
 )
-sha256sums=('90b7d71010833317ecf4658ab1616e82cc87e109e9bd755304fd5a201693f340')
+sha256sums=('9404c694633850828daa6918d66134820fa43c75cc647ebed0e36072d241adf6')
 
 prepare() {
   cd "VRCX-0-${pkgver}"
