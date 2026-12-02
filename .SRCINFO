@@ -1,0 +1,21 @@
+pkgbase = ipatool-rs-bin
+	pkgdesc = TUI and CLI for searching and downloading iOS App Store IPA files, including older versions
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/Kosthi/ipatool-rs
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	provides = ipatool-rs
+	conflicts = ipatool-rs
+	conflicts = ipatool
+	conflicts = ipatool-bin
+	options = !debug
+	source_x86_64 = ipatool-rs-bin-0.2.0-x86_64.tar.xz::https://github.com/Kosthi/ipatool-rs/releases/download/v0.2.0/ipatool-rs-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 0594ee1eb9a5b8c81603e5d75cfaf213a08b12605d9feb1c7992a222fd3a0153
+	source_aarch64 = ipatool-rs-bin-0.2.0-aarch64.tar.xz::https://github.com/Kosthi/ipatool-rs/releases/download/v0.2.0/ipatool-rs-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = 7a3196b51522e055ef96f67f29247b25f07b69683c6c5e91d7ded27e7466b215
+
+pkgname = ipatool-rs-bin
