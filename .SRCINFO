@@ -1,6 +1,6 @@
 pkgbase = fluxa-desktop-bin
 	pkgdesc = Cross-platform media center for streaming and managing your media library
-	pkgver = 0.3.17
+	pkgver = 0.3.18
 	pkgrel = 1
 	url = https://github.com/FluxaMedia/fluxa
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = fluxa-desktop-bin
 	provides = fluxa-desktop
 	conflicts = fluxa-desktop
 	options = !strip
-	source = fluxa-desktop-0.3.17.deb::https://github.com/FluxaMedia/fluxa/releases/download/v0.3.17/fluxa-0.3.17-linux-amd64.deb
-	sha256sums = 614f3f401ab1a067c2541963461c6f8ad13b07ca0244e1a4a89ed9f00ae139be
+	source = fluxa-desktop-0.3.18.deb::https://github.com/FluxaMedia/fluxa/releases/download/v0.3.18/fluxa-0.3.18-linux-amd64.deb
+	sha256sums = 9cdc8d129b199759681e435658bee665362517a084c2c53009e4dde6a557cc90
 
 pkgname = fluxa-desktop-bin

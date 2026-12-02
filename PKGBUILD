@@ -1,6 +1,6 @@
 # Maintainer: KhooLy <seslikitapicinkhooly@gmail.com>
 pkgname=fluxa-desktop-bin
-pkgver=0.3.17
+pkgver=0.3.18
 pkgrel=1
 pkgdesc="Cross-platform media center for streaming and managing your media library"
 arch=('x86_64')
@@ -11,7 +11,7 @@ provides=('fluxa-desktop')
 conflicts=('fluxa-desktop')
 options=('!strip')
 source=("fluxa-desktop-${pkgver}.deb::${url}/releases/download/v${pkgver}/fluxa-${pkgver}-linux-amd64.deb")
-sha256sums=('614f3f401ab1a067c2541963461c6f8ad13b07ca0244e1a4a89ed9f00ae139be')
+sha256sums=('9cdc8d129b199759681e435658bee665362517a084c2c53009e4dde6a557cc90')
 
 package() {
   bsdtar -xf data.tar.gz -C "$pkgdir"
