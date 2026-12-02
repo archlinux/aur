@@ -4,6 +4,7 @@ pkgbase = enzo-bin
 	pkgrel = 1
 	url = https://github.com/MiguelRegueiro/enzo
 	arch = x86_64
+	arch = aarch64
 	license = MIT AND LGPL-2.1-or-later AND BSD-2-Clause
 	depends = freetype2
 	depends = fribidi
@@ -17,7 +18,9 @@ pkgbase = enzo-bin
 	depends = zlib
 	provides = enzo=1.3.0
 	conflicts = enzo
-	source = enzo-1.3.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/MiguelRegueiro/enzo/releases/download/v1.3.0/enzo-1.3.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums = 48086322795eb84de49a4e0d8b01ccf1bf6b84a56dd87a3de92991afa8977985
+	source_x86_64 = https://github.com/MiguelRegueiro/enzo/releases/download/v1.3.0/enzo-1.3.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 48086322795eb84de49a4e0d8b01ccf1bf6b84a56dd87a3de92991afa8977985
+	source_aarch64 = https://github.com/MiguelRegueiro/enzo/releases/download/v1.3.0/enzo-1.3.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = a55717fdcda0051c6c2c025d7d33a52ac0b59d77fce9dcd4b8f4df66d26a2909
 
 pkgname = enzo-bin

@@ -5,7 +5,7 @@ _pkgname=enzo
 pkgver=1.3.0
 pkgrel=1
 pkgdesc='Terminal video player with a graphical interface (prebuilt portable binary)'
-arch=('x86_64')
+arch=('x86_64' 'aarch64')
 url='https://github.com/MiguelRegueiro/enzo'
 license=('MIT AND LGPL-2.1-or-later AND BSD-2-Clause')
 depends=(
@@ -22,8 +22,11 @@ depends=(
 )
 provides=("${_pkgname}=${pkgver}")
 conflicts=('enzo')
-source=("${_pkgname}-${pkgver}-${CARCH}-unknown-linux-gnu.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-${CARCH}-unknown-linux-gnu.tar.gz")
-sha256sums=('48086322795eb84de49a4e0d8b01ccf1bf6b84a56dd87a3de92991afa8977985')
+_release_url="${url}/releases/download/v${pkgver}"
+source_x86_64=("${_release_url}/${_pkgname}-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
+source_aarch64=("${_release_url}/${_pkgname}-${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
+sha256sums_x86_64=('48086322795eb84de49a4e0d8b01ccf1bf6b84a56dd87a3de92991afa8977985')
+sha256sums_aarch64=('a55717fdcda0051c6c2c025d7d33a52ac0b59d77fce9dcd4b8f4df66d26a2909')
 
 package() {
   cd "${_pkgname}-${pkgver}-${CARCH}-unknown-linux-gnu"
