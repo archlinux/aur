@@ -19,7 +19,7 @@
 
 _pkgname=resolve
 pkgname=davinci-resolve-studio-aacfix
-pkgver=21.2
+pkgver=21.2.1
 pkgrel=2
 pkgdesc='Professional A/V post-production software suite from Blackmagic Design. Studio edition with AAC audio decode restored (resolve-aacfix), requires license key or license dongle.'
 arch=('x86_64')
@@ -49,7 +49,7 @@ _ffmpeg_ver=6.0.1
 # Blackmagic download id, to bump with pkgver:
 #   curl -s https://www.blackmagicdesign.com/api/support/latest-stable-version/davinci-resolve-studio/linux \
 #     | jq -r '.linux | "\(.major).\(.minor).\(.releaseNum) \(.downloadId)"'
-_downloadid=fff76b4e83b746cbbfaf743a4750261c
+_downloadid=17d8525146cd4ec882787510c5199859
 source=("DaVinci_Resolve_Studio_${pkgver}_Linux.zip::bmd://${_downloadid}"
         "davinci-control-panels-setup.sh"
         "resolve-aacfix-${_aacfix_ver}.tar.gz::https://github.com/josephg/resolve-aacfix/archive/refs/tags/v${_aacfix_ver}.tar.gz"
@@ -58,7 +58,7 @@ source=("DaVinci_Resolve_Studio_${pkgver}_Linux.zip::bmd://${_downloadid}"
         "resolve-aacfix-gate1-register.patch"
         "davinci-resolve-studio-download.sh")
 # The ffmpeg tarball sum below is a placeholder: run `updpkgsums` once.
-sha256sums=('6f90643d81c9db57f248d910ce1ec55247779f3e07123e719bafd84dec6c4a2d'
+sha256sums=('e2c35f53e9987f9d5271da7c1d10ab4a4ff3693ad3f2b44476dee7474465b795'
             'f17236fd68cead727c647bc31404e402922cdd491df5526f4b62364cbef9d3b8'
             'd09e4d046d964c80ba58b51e8fc253f1102af229dd3bd28d83197736e505d981'
             '1384cf1df809ae4429cf42ce55cefc081766a6baa5c51537dd9ef083ccebbe13'
