@@ -1,7 +1,7 @@
 # Maintainer: jackssrt <jack at jackssrt dot com>
 pkgname="vellum-annotate"
 pkgver=1.0.0
-pkgrel=3
+pkgrel=4
 epoch=
 pkgdesc="Live screen annotation overlay for Wayland"
 arch=("any")
@@ -28,7 +28,6 @@ build() {
 
 package() {
 	cd "$srcdir/vellum-$pkgver"
-	fish
 
 	install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/vellum"
 	install -Dm644 "$srcdir/vellum.service" "$pkgdir/usr/lib/systemd/user/vellum.service"
