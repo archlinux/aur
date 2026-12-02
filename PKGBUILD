@@ -1,6 +1,6 @@
 # Maintainer: Wind-DeterMinati <bugsoc@qq.com>
 pkgname=xenon-mdt
-pkgver=2.2.1
+pkgver=2.2.2
 pkgrel=1
 pkgdesc="A Mindustry Launcher built on the HMCL UI - supports 5 client variants, mods, saves, servers and ScriptAgent"
 arch=('x86_64')
@@ -11,7 +11,7 @@ optdepends=(
     'xdg-utils: for opening URLs and files'
 )
 source=("${pkgname}-${pkgver}.jar::${url}/releases/download/v${pkgver}/Xenon-${pkgver}.jar")
-sha256sums=('a4533d134d32c4e72244187aa3e7561398ba8e3f25423bcd45a8d17eff4121bd')
+sha256sums=('d8c7e3888ba57fd319c91f37ea57fa44e59e8652513b25bdf8ffb2f4c875c563')
 
 pkgver() {
     echo "${pkgver}"
