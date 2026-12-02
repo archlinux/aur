@@ -3,7 +3,7 @@
 # container on any distribution, which a build with the host's toolchain would not guarantee.
 pkgname=riftlinux-bin
 _pkgname=riftlinux
-pkgver=0.1.6
+pkgver=0.1.7
 pkgrel=1
 pkgdesc="Oculus Rift CV1 driver for Linux (SteamVR and OpenXR): tracking, Touch, Auto-HDR, motion smoothing"
 arch=('x86_64')
@@ -18,7 +18,7 @@ conflicts=("$_pkgname")
 install=riftlinux.install
 options=('!strip' '!debug')
 source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64.tar.gz")
-sha256sums_x86_64=('1bdf64961b6e72d8102910731093bc91cbf2ca5bf6f5c420a90af7ef6c8d259f')
+sha256sums_x86_64=('1f42d3ba7ccaccdf53b6cb9bb0608e573de957b54dba912da04aa62b1f46da67')
 
 package() {
 	# Not cp -a: the extracted files belong to the building user, the package's must belong to root.

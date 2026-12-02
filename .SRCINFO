@@ -1,6 +1,6 @@
 pkgbase = riftlinux-bin
 	pkgdesc = Oculus Rift CV1 driver for Linux (SteamVR and OpenXR): tracking, Touch, Auto-HDR, motion smoothing
-	pkgver = 0.1.6
+	pkgver = 0.1.7
 	pkgrel = 1
 	url = https://github.com/AIIX/RiftLinux
 	install = riftlinux.install
@@ -27,11 +27,11 @@ pkgbase = riftlinux-bin
 	depends = hicolor-icon-theme
 	optdepends = steam: SteamVR runs the driver
 	optdepends = libnotify: notifications from the RiftLinux Runtime app entry
-	provides = riftlinux=0.1.6
+	provides = riftlinux=0.1.7
 	conflicts = riftlinux
 	options = !strip
 	options = !debug
-	source_x86_64 = riftlinux-0.1.6-x86_64.tar.gz::https://github.com/AIIX/RiftLinux/releases/download/v0.1.6/riftlinux-0.1.6-x86_64.tar.gz
-	sha256sums_x86_64 = 1bdf64961b6e72d8102910731093bc91cbf2ca5bf6f5c420a90af7ef6c8d259f
+	source_x86_64 = riftlinux-0.1.7-x86_64.tar.gz::https://github.com/AIIX/RiftLinux/releases/download/v0.1.7/riftlinux-0.1.7-x86_64.tar.gz
+	sha256sums_x86_64 = 1f42d3ba7ccaccdf53b6cb9bb0608e573de957b54dba912da04aa62b1f46da67
 
 pkgname = riftlinux-bin
