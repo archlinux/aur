@@ -7,7 +7,7 @@ _appname=(bsky msky mstdn nstr)
 pkgname=${_appbase}-bin
 pkgdesc="Bluesky, Misskey, Mastodon and Nostr clients for the terminal, with pictures and videos inline"
 
-pkgver=0.20.1
+pkgver=0.21.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -36,17 +36,17 @@ source_aarch64=("${_appname[0]}-${pkgver}-${arch[1]}.tgz::${_ghurl}/releases/dow
 				"${_appname[1]}-${pkgver}-${arch[1]}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname[1]}-${_gitversion}-${_barch[1]}.tar.gz"
 				"${_appname[2]}-${pkgver}-${arch[1]}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname[2]}-${_gitversion}-${_barch[1]}.tar.gz"
 				"${_appname[3]}-${pkgver}-${arch[1]}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname[3]}-${_gitversion}-${_barch[1]}.tar.gz")
-sha256sums=('225da5b2c6c3cccbb2c785518a5d051a09fdc6afddb25a1263dda830f96618b7'
+sha256sums=('2437b4803350f803245c0aa203cda09c4f12ed152b10460b207c9444f99b8ae9'
             'cb7d1814f32f7d2e9bbec13563f87ade19b92d6a43a62c6f69ccac359cc1bbd9'
             '192d385e901927e0e4f6c16540c61525f334a732020f010d04e462fae0f8104d')
-sha256sums_x86_64=('1f1a97cd8612822ca95029bcdae183d9aef1bcdcf99b16bf8eb616b76deb0b4a'
-                   '35ff0fb42b66361bb664b3aeb655520a400ae7155fa453586455e5c2cc8844f2'
-                   '747c9aa4d700282687feac0ed975987d2f5ade0ee356fe09e5c14a770dc30d40'
-                   '8e454b2051906c9d0398038126be1b2092e40fc84d847bfc6f2fe64b2d095183')
-sha256sums_aarch64=('b0588bbe1d33739c8a33074c2c1358467d7ce5c751f0f4e0bf2ae4a6d24df89f'
-                    '25884817c40fb8f72ff7c48c46efaf6e20b933b098c29f3b75c9859f9486ffbd'
-                    '3bf9d2342a406b482eb301ae0efaf571a73554ffdf726e7c8f8fa8c7621626a8'
-                    '54e05320eb903ec26e4fd51cc4d80057ae7e9b97343a19992b13f69e6add1746')
+sha256sums_x86_64=('cf9245d321f51571a0687e07d598d9272219a40f7403c245783d916fec4d6573'
+                   '4d785491abeae11a7da04f42e86e0b37a4eaeaeb45121921c36cae7fbd71802c'
+                   'c145a17eaa044bfd8d5f57ddb59967cc4ea93310e8c769008bf9a3818e5cb72c'
+                   '78f71cbc29692b023738f40efbfe0c92120cec9a06dd2397e01db9991db2e5ed')
+sha256sums_aarch64=('631bc0cff605eaf5c9bccdc60e466578394067e67f5298d062d3f32a12027f60'
+                    '678ec3b0571f2cdeb0db33bb88490bcb5ece86f7564f55919f2ccc11635f2d05'
+                    '5572d192f0b0c31b71186af410cedbdc43c3782194b236c096063baebd2235d7'
+                    'd31fd2faa3ab0ca7b5010e440b7dddc3e13e519a8c476321b6a911c2a86be270')
 
 
 verify() {
