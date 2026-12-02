@@ -1,6 +1,6 @@
 pkgbase = data2g
 	pkgdesc = HF data modem on the SSTVAE OFDM waveform (VARA-compatible host ports, KISS): host, GUI and tools
-	pkgver = 0.5.3
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/arodland/Data2G
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = data2g
 	depends = qt6-websockets
 	depends = zlib
 	optdepends = rtkit: real-time priority for the audio threads without extra permissions
-	source = data2g-0.5.3.tar.gz::https://github.com/arodland/Data2G/archive/refs/tags/v0.5.3.tar.gz
-	sha256sums = 53e4beeac762f547de079796c7f0e7518d04974f4ab21a51f459f68f6c1f862f
+	source = data2g-0.6.0.tar.gz::https://github.com/arodland/Data2G/archive/refs/tags/v0.6.0.tar.gz
+	sha256sums = 3afc0b8453f9db80b347b177763b7de0a72f7bb87c8de12bcd85adffa12cab37
 
 pkgname = data2g
