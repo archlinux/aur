@@ -10,6 +10,7 @@ pkgbase = dbml-ui-git
 	depends = gcc-libs
 	depends = glibc
 	depends = openssl
+	depends = gtk3
 	provides = dbml-ui
 	conflicts = dbml-ui
 	options = !lto

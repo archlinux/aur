@@ -13,6 +13,7 @@ depends=(
   gcc-libs
   glibc
   openssl
+  gtk3
 )
 makedepends=(
   git
