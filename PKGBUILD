@@ -7,13 +7,16 @@
 # at package-build time. The build-from-source recipe is the sibling `lamboot`
 # package; per AUR convention the prebuilt one carries the -bin suffix.
 pkgname=lamboot-bin
-pkgver=0.16.5
-pkgrel=2
+pkgver=0.17.0
+pkgrel=1
 pkgdesc="Memory-safe Rust UEFI bootloader with native BLS, multiboot-aware menu, TPM measurements, and JSON-typed installer protocol (prebuilt signed)"
 # aarch64 to be added once the aarch64 -bin artifact ships (release.toml arches).
 arch=('x86_64')
 url="https://lamco.ai/products/lamboot/"
-license=('MIT OR Apache-2.0')
+# LamBoot's own code is MIT OR Apache-2.0. The EFI binaries also link Rust
+# crates under MIT, Apache-2.0, MPL-2.0 and MIT-0 (THIRD_PARTY_NOTICES.md). No
+# third-party filesystem drivers ship from 0.17.0 on.
+license=('MIT OR Apache-2.0' 'MIT' 'Apache-2.0' 'MPL-2.0' 'MIT-0')
 # efibootmgr: lamboot-install registers the UEFI boot entry. python: lamboot-inspect
 # and lamboot-monitor.py are python3. Both are runtime needs of the staged tools.
 depends=('efibootmgr' 'python')
@@ -43,12 +46,14 @@ source=(
 # packaging-only revision never has to carry a committed hash. The .hook is
 # local and version-stable, so it can keep a real sum.
 sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP')
-b2sums=('59be1503f8c8636b7b81222ef3f5302518e5fc93a5e1b4a2a95a8d2a660b45f77d3d8771ca362c19b4649c399a4ac2751c6ebed639f7b29f5e1c2c6348746424' 'SKIP' 'SKIP' 'SKIP')
+b2sums=('896e45043fbce13c7b3b3bf0de81edba125af7d587337d1b05618cda42f46320d1d95084d58c65919a10ae69109154affe042066e481c04c0b939e27219d9eeb' 'SKIP' 'SKIP' 'SKIP')
 
-# OpenPGP signing key for the detached .asc (Lamco release key). Uncomment and
-# fill the fingerprint when the key is published; until then the .asc is fetched
-# but not enforced by makepkg.
-# validpgpkeys=('0000000000000000000000000000000000000000')
+# OpenPGP key of the detached .asc: the Lamco release key, on
+# keyserver.ubuntu.com. makepkg checks the signature once the key is imported
+# (gpg --recv-keys); without this line it refused the build as untrusted.
+validpgpkeys=('CA11F781516743D5D9A1A12F17B95B68A50CD3A7')
+
+install=lamboot-bin.install
 
 package() {
     local src="$srcdir/lamboot-${pkgver}"
@@ -73,6 +78,14 @@ package() {
     cp -a "$src/sign-unlock"         "$stage/"
     cp -a "$src/sign-lock"           "$stage/"
     cp -a "$src/lamboot-kernel-hook" "$stage/"
+    # Present from 0.17.0; an older tarball doesn't have them.
+    [ -f "$src/lamboot-trust-rotate" ] && cp -a "$src/lamboot-trust-rotate" "$stage/"
+    [ -f "$src/lamboot-inspect-alternative" ] && cp -a "$src/lamboot-inspect-alternative" "$stage/"
+    # lamboot-install looks for the BootOrder guard here; without it every
+    # kernel-upgrade --update reports a packaging defect and exits partial.
+    # pacman-hooks/ isn't staged: The package installs 95-lamboot.hook itself
+    # (below), and lamboot-install leaves a package-owned hook alone.
+    cp -a "$src/lamboot-bootorder-guard" "$stage/"
     cp -a "$src/lamboot-monitor.py"  "$stage/"
     cp -a "$src/lamboot-host-sampler" "$stage/"
     cp -a "$src/lamboot-signing.der" "$stage/"
@@ -95,6 +108,7 @@ package() {
         "$stage/sign-unlock" \
         "$stage/sign-lock" \
         "$stage/lamboot-kernel-hook" \
+        "$stage/lamboot-bootorder-guard" \
         "$stage/lamboot-monitor.py" \
         "$stage/lamboot-host-sampler" \
         "$stage/build-ovmf-vars.sh"
@@ -108,7 +122,8 @@ package() {
     #    /usr/sbin) is required.
     install -d "$pkgdir/usr/bin"
     ln -s ../share/lamboot/lamboot-install "$pkgdir/usr/bin/lamboot-install"
-    ln -s ../share/lamboot/lamboot-inspect "$pkgdir/usr/bin/lamboot-inspect"
+    # /usr/bin/lamboot-inspect and its man page are made by lamboot-bin.install:
+    # lamboot-tools installs the same tool, and two packages can't own one path.
     ln -s ../share/lamboot/sign-lamboot.sh "$pkgdir/usr/bin/lamboot-sign"
 
     # 4. esp-deploy.sh at the literal canonical path lamboot-install checks first.
@@ -128,8 +143,14 @@ package() {
         "$stage/aur/95-lamboot.hook"
 
     # 6. Man page + shell completions to the standard discovery paths.
-    install -Dm0644 "$src/man/man1/lamboot-inspect.1" \
-        "$pkgdir/usr/share/man/man1/lamboot-inspect.1"
+    install -d "$stage/man"
+    gzip -9n -c "$src/man/man1/lamboot-inspect.1" > "$stage/man/lamboot-inspect.1.gz"
+    chmod 0644 "$stage/man/lamboot-inspect.1.gz"
+    # Present from 0.17.0; an older tarball doesn't have them.
+    [ -f "$src/man/man1/lamboot-sign.1" ] && install -Dm0644 "$src/man/man1/lamboot-sign.1" \
+        "$pkgdir/usr/share/man/man1/lamboot-sign.1"
+    [ -f "$src/man/man8/lamboot-install.8" ] && install -Dm0644 "$src/man/man8/lamboot-install.8" \
+        "$pkgdir/usr/share/man/man8/lamboot-install.8"
     install -Dm0644 "$src/completions/lamboot-inspect.bash" \
         "$pkgdir/usr/share/bash-completion/completions/lamboot-inspect"
     install -Dm0644 "$src/completions/_lamboot-inspect" \
@@ -147,11 +168,12 @@ package() {
     install -Dm0644 "$src/CHANGELOG.md" "$pkgdir/usr/share/doc/lamboot/CHANGELOG.md"
     install -Dm0644 "$src/SECURITY.md"  "$pkgdir/usr/share/doc/lamboot/SECURITY.md"
 
-    # 8. Licenses to the Arch discovery path. Both files for the dual license.
-    install -Dm0644 "$src/LICENSE-MIT" \
-        "$pkgdir/usr/share/licenses/$pkgname/LICENSE-MIT"
-    install -Dm0644 "$src/LICENSE-APACHE" \
-        "$pkgdir/usr/share/licenses/$pkgname/LICENSE-APACHE"
+    # 8. Licenses to the Arch discovery path: the dual license and the notices
+    #    of the crates linked into the binaries.
+    local lic
+    for lic in LICENSE LICENSE-MIT LICENSE-APACHE THIRD_PARTY_NOTICES.md; do
+        install -Dm0644 "$src/$lic" "$pkgdir/usr/share/licenses/$pkgname/$lic"
+    done
 }
 
 # vim: set ts=4 sw=4 et:
