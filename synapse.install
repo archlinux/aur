@@ -1,0 +1,41 @@
+#!/bin/bash
+
+# arg 1:  the new package version
+post_install() {
+	if [[ ! -e /etc/synapse/homeserver.yaml ]]; then
+		cat <<-EOF
+		==> A configuration file needs to be generated before you can start
+		    Synaxis, and you should make sure that it's readable by the
+		    synapse user.
+
+		    cd /var/lib/synapse
+		    sudo -u synapse python -m synapse.app.homeserver \\
+		      --server-name my.domain.name \\
+		      --config-path /etc/synapse/homeserver.yaml \\
+		      --generate-config \\
+		      --report-stats=yes
+		EOF
+	else
+		# Most likely switching from Arch's matrix-synapse package
+		cat <<-EOF
+		==> Synaxis uses your existing configuration, database and media as they
+		    are. Restart to run it:
+
+		      systemctl restart synapse.service
+		      systemctl restart 'synapse-worker@*.service'   # if you run workers
+
+		    On first start it adds two tables (per-user upload and download size
+		    limits); stock Synapse ignores them.
+		EOF
+	fi
+
+	if [[ -e /etc/synapse/log_config.yaml.pacsave ]]; then
+		cat <<-EOF
+		==> /etc/synapse/log_config.yaml.pacsave exists. If it is the logging
+		    configuration you edited (pacman saved it when matrix-synapse was
+		    removed), put it back before restarting:
+
+		      mv /etc/synapse/log_config.yaml.pacsave /etc/synapse/log_config.yaml
+		EOF
+	fi
+}
