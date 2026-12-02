@@ -1,6 +1,6 @@
 pkgbase = miyu-core
 	pkgdesc = Miyu, an AI assistant that runs on your own computer: the core and the command line
-	pkgver = 2026.11.0rc6
+	pkgver = 2026.11.0rc7
 	pkgrel = 1
 	url = https://github.com/miyu-agent/miyu
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = miyu-core
 	conflicts = miyu<2026
 	options = !strip
 	options = !debug
-	source_x86_64 = miyu-core-2026.11.0-rc.6-linux-x86_64.tar.gz::https://github.com/miyu-agent/miyu/releases/download/v2026.11.0-rc.6/miyu-core-2026.11.0-rc.6-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 3e163c13a14a184b0dc2e9b42533888f858992b56d3090e77d6113a0e22d23d9
-	source_aarch64 = miyu-core-2026.11.0-rc.6-linux-aarch64.tar.gz::https://github.com/miyu-agent/miyu/releases/download/v2026.11.0-rc.6/miyu-core-2026.11.0-rc.6-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 3e759597cc380c79591862e4acc701c2a76c79dfa41d71d6998c2c075eaf2896
+	source_x86_64 = miyu-core-2026.11.0-rc.7-linux-x86_64.tar.gz::https://github.com/miyu-agent/miyu/releases/download/v2026.11.0-rc.7/miyu-core-2026.11.0-rc.7-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 977f89e24cac2ebcddb3396b90e0c07d9947dd83c3426e6ea526ddaaae2c69cc
+	source_aarch64 = miyu-core-2026.11.0-rc.7-linux-aarch64.tar.gz::https://github.com/miyu-agent/miyu/releases/download/v2026.11.0-rc.7/miyu-core-2026.11.0-rc.7-linux-aarch64.tar.gz
+	sha256sums_aarch64 = af9e7bf9e729a21daae89043eb7727f43ff116d7a714469677ed00ea2dc215d8
 
 pkgname = miyu-core
