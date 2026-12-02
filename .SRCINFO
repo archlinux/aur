@@ -1,6 +1,6 @@
 pkgbase = diskpush-bin
 	pkgdesc = Push files fast. Sync only what changed.
-	pkgver = 0.17.1
+	pkgver = 0.18.0
 	pkgrel = 1
 	url = https://github.com/profullstack/diskpush
 	arch = x86_64
@@ -35,11 +35,11 @@ pkgbase = diskpush-bin
 	provides = diskpush
 	conflicts = diskpush
 	options = !strip
-	source = README-0.17.1.md::https://raw.githubusercontent.com/profullstack/diskpush/v0.17.1/README.md
-	source = LICENSE-0.17.1::https://raw.githubusercontent.com/profullstack/diskpush/v0.17.1/LICENSE
-	sha256sums = f7f0d5a12f8209b5445d1e948f73ade0a227901d6b35900a88fd7559b9b69751
+	source = README-0.18.0.md::https://raw.githubusercontent.com/profullstack/diskpush/v0.18.0/README.md
+	source = LICENSE-0.18.0::https://raw.githubusercontent.com/profullstack/diskpush/v0.18.0/LICENSE
+	sha256sums = 31acb0f3c2ea6401049a4ffa8c50bf55bac62772ce7c7c21f1ce554b7e99a6cd
 	sha256sums = de1b680e8cf8ebf3641646e14f5c0730f726da2d9d6d211d498032c20d0d9e2c
-	source_x86_64 = diskpush-x86_64-0.17.1.deb::https://github.com/profullstack/diskpush/releases/download/v0.17.1/diskpush-0.17.1-linux-amd64.deb
-	sha256sums_x86_64 = 698db0de9d197203c04b5e6cc12da18bd187e0eae4c783c9de288a5c48b1a9c7
+	source_x86_64 = diskpush-x86_64-0.18.0.deb::https://github.com/profullstack/diskpush/releases/download/v0.18.0/diskpush-0.18.0-linux-amd64.deb
+	sha256sums_x86_64 = 4419d90c36185b58842e6fab7a3af2ea53811e40aaa546fd56803da0dd2c734b
 
 pkgname = diskpush-bin
