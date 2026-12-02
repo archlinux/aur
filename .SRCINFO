@@ -1,7 +1,7 @@
 pkgbase = sumi-bin
 	pkgdesc = Paint, draw and sketch: the Sumi desktop app (prebuilt binary)
 	pkgver = 0.1.7
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/mafuzyk/sumi
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -29,6 +29,6 @@ pkgbase = sumi-bin
 	conflicts = sumi
 	options = !strip
 	source = sumi-bin-0.1.7-linux-x86_64.tar.gz::https://github.com/mafuzyk/sumi/releases/download/v0.1.7/sumi-0.1.7-linux-x86_64.tar.gz
-	sha256sums = 566a15cecec3c25e8488b0ef1553ff7b2633a768c482546dc46b0cf498472308
+	sha256sums = 6f3c9cc5312437423f4805d8e78d1fee88946841902e3b77c2faa916d5c2f288
 
 pkgname = sumi-bin
