@@ -24,9 +24,9 @@ pkgbase = biopass-bin
 	conflicts = biopass
 	options = !strip
 	options = !debug
-	source_x86_64 = biopass_2.0.0_amd64.deb::https://github.com/phucvinh57/biopass/releases/download/2.0.0/biopass_2.0.0_amd64.deb
+	source_x86_64 = biopass_2.0.0_amd64.deb::https://packages.phucvinh57.dev/biopass/apt/pool/main/b/biopass/896334427c8283fe5628cc6d652ecb899d0225b20016de9220edc86f77f39051/biopass_2.0.0_amd64.deb
 	sha256sums_x86_64 = 896334427c8283fe5628cc6d652ecb899d0225b20016de9220edc86f77f39051
-	source_aarch64 = biopass_2.0.0_arm64.deb::https://github.com/phucvinh57/biopass/releases/download/2.0.0/biopass_2.0.0_arm64.deb
+	source_aarch64 = biopass_2.0.0_arm64.deb::https://packages.phucvinh57.dev/biopass/apt/pool/main/b/biopass/61c2ac68daa80111979d59f3aa0a801de3671fee4a7093cd3c453e4847183f06/biopass_2.0.0_arm64.deb
 	sha256sums_aarch64 = 61c2ac68daa80111979d59f3aa0a801de3671fee4a7093cd3c453e4847183f06
 
 pkgname = biopass-bin

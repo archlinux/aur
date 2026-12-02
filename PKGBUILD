@@ -10,10 +10,11 @@ depends=('fprintd' 'webkit2gtk-4.1' 'gtk3' 'hicolor-icon-theme' 'gst-plugins-goo
 makedepends=('patchelf')
 provides=('biopass')
 conflicts=('biopass')
-source_x86_64=("biopass_${pkgver}_amd64.deb::https://github.com/phucvinh57/biopass/releases/download/${pkgver}/biopass_${pkgver}_amd64.deb")
-source_aarch64=("biopass_${pkgver}_arm64.deb::https://github.com/phucvinh57/biopass/releases/download/${pkgver}/biopass_${pkgver}_arm64.deb")
 sha256sums_x86_64=('896334427c8283fe5628cc6d652ecb899d0225b20016de9220edc86f77f39051')
 sha256sums_aarch64=('61c2ac68daa80111979d59f3aa0a801de3671fee4a7093cd3c453e4847183f06')
+_apt_pool="https://packages.phucvinh57.dev/biopass/apt/pool/main/b/biopass"
+source_x86_64=("biopass_${pkgver}_amd64.deb::${_apt_pool}/${sha256sums_x86_64[0]}/biopass_${pkgver}_amd64.deb")
+source_aarch64=("biopass_${pkgver}_arm64.deb::${_apt_pool}/${sha256sums_aarch64[0]}/biopass_${pkgver}_arm64.deb")
 options=(!strip !debug)
 install=biopass-bin.install
 
