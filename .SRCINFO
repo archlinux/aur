@@ -1,13 +1,13 @@
 pkgbase = pacman-mirrorup
 	pkgdesc = A program to retrieve the best and latest Pacman mirror list based on user's geography
-	pkgver = 1.1.2
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://github.com/bpetlert/pacman-mirrorup
 	arch = x86_64
 	license = GPL-3.0-or-later
 	makedepends = cargo
 	options = !lto
-	source = pacman-mirrorup-1.1.2.tar.gz::https://github.com/bpetlert/pacman-mirrorup/archive/1.1.2.tar.gz
-	b2sums = 35e4414adf0a9f0b1d113539a18ebfd9ada3f7fbfa0c813e96f0a19b0ad15f5de0948ec43c18c905ea3a15b97f12d18cfa0981f18ab1f9cd4f9a2eddbe64c16d
+	source = pacman-mirrorup-1.2.0.tar.gz::https://github.com/bpetlert/pacman-mirrorup/archive/1.2.0.tar.gz
+	b2sums = 96c89f4677927d3f3468463dee0a59689eddddddebaade0f481bfccb2a27c5730dbc2f9e2dfd49ef1ebfed2c138c08790d43175a7a7fb5cd446bb4cd136f1cfd
 
 pkgname = pacman-mirrorup

@@ -1,6 +1,6 @@
 # Maintainer: Bhanupong Petchlert <bpetlert@gmail.com>
 pkgname=pacman-mirrorup
-pkgver=1.1.2
+pkgver=1.2.0
 pkgrel=1
 pkgdesc="A program to retrieve the best and latest Pacman mirror list based on user's geography"
 arch=('x86_64')
@@ -11,7 +11,7 @@ makedepends=(cargo)
 options=(!lto)
 
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/bpetlert/${pkgname}/archive/${pkgver}.tar.gz")
-b2sums=('35e4414adf0a9f0b1d113539a18ebfd9ada3f7fbfa0c813e96f0a19b0ad15f5de0948ec43c18c905ea3a15b97f12d18cfa0981f18ab1f9cd4f9a2eddbe64c16d')
+b2sums=('96c89f4677927d3f3468463dee0a59689eddddddebaade0f481bfccb2a27c5730dbc2f9e2dfd49ef1ebfed2c138c08790d43175a7a7fb5cd446bb4cd136f1cfd')
 
 prepare() {
     cd "${pkgname}-${pkgver}"
@@ -31,5 +31,5 @@ package() {
     install -vDm755 -t "${pkgdir}/usr/bin" target/release/pacman-mirrorup
     install -vDm644 -t "${pkgdir}/usr/lib/systemd/system" pacman-mirrorup.service
     install -vDm644 -t "${pkgdir}/usr/lib/systemd/system" pacman-mirrorup.timer
-    install -vDm644 -t "${pkgdir}/usr/share/doc/${pkgname}" README.adoc
+    install -vDm644 -t "${pkgdir}/usr/share/doc/${pkgname}" README.md
 }
