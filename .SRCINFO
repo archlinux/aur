@@ -1,0 +1,20 @@
+pkgbase = omenctl-git
+	pkgdesc = Fans and power for HP OMEN laptops (fan control verified on 88D2; power/monitoring portable)
+	pkgver = r14.c3253df
+	pkgrel = 1
+	url = https://github.com/ismail-bahloul/omenctl
+	install = omenctl-git.install
+	arch = any
+	license = MIT
+	depends = python
+	optdepends = ryzenadj: CPU power limits
+	optdepends = ryzen_smu-dkms: SMU PM table
+	optdepends = nvidia-utils: dGPU clock lock
+	optdepends = iw: WiFi power save
+	provides = omenctl
+	conflicts = omenctl
+	conflicts = omenctl-bin
+	source = omenctl-git::git+https://github.com/ismail-bahloul/omenctl.git
+	sha256sums = SKIP
+
+pkgname = omenctl-git
