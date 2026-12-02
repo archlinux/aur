@@ -1,6 +1,6 @@
 pkgbase = frzr
 	pkgdesc = A deployment and update system for read-only btrfs subvolume based operating systems
-	pkgver = 0.16.0
+	pkgver = 0.17.0
 	pkgrel = 1
 	url = https://github.com/chimeraos/frzr
 	arch = any
@@ -13,7 +13,8 @@ pkgbase = frzr
 	depends = util-linux
 	depends = expect
 	depends = oras
-	source = frzr-0.16.0.tar.gz::https://github.com/chimeraos/frzr/archive/0.16.0.tar.gz
-	md5sums = acfadc3b0b635d90fee3ea39ac2dcbe1
+	depends = pv
+	source = frzr-0.17.0.tar.gz::https://github.com/chimeraos/frzr/archive/0.17.0.tar.gz
+	md5sums = e0aa0eefdaa5a153dacc414220f387a3
 
 pkgname = frzr
