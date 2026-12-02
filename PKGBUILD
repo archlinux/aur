@@ -41,7 +41,7 @@ sha256sums_aarch64=('6c611afcd05409112a29e347d526af9ec86dfcc4cb93d2a2d63643a03bd
 prepare() {
 	cd "${srcdir}/" || exit
 
-	rm -rf git && git clone -n --depth=1 --filter=tree:0 --branch "${_pkgvername}" "${_ghurl}" git && cd git
+	rm -rf git && git clone -q -n --depth=1 --filter=tree:0 --branch "${_pkgvername}" "${_ghurl}" git && cd git
 
 	git sparse-checkout set --no-cone /tests/wasm && git checkout
 
