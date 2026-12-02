@@ -3,7 +3,7 @@
 
 _pkgname="amitools"
 pkgname="$_pkgname"
-pkgver=0.10.0
+pkgver=0.10.1
 pkgrel=1
 pkgdesc="Various tools for using AmigaOS programs on other platforms"
 url="https://github.com/cnvogelg/amitools"
@@ -29,7 +29,7 @@ _module="amitools"
 _pkgsrc="$_module-$pkgver"
 _pkgext="tar.gz"
 source=("$_pkgsrc.$_pkgext"::"https://files.pythonhosted.org/packages/source/${_module::1}/$_module/$_module-$pkgver.$_pkgext")
-sha256sums=('0d78cf7c7ddda3991fbedef9850641a595f22d3ce9c88d856bbaa33edc7f67dd')
+sha256sums=('defc9ae80d512fffa9ce0669c594446ff372a15039d74c8aee423bbf94af51f8')
 
 build() {
   cd "$_pkgsrc"
