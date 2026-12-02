@@ -1,7 +1,7 @@
 # Maintainer: Juniper <trixelit.alias@gmail.com>
 
 pkgname=rox-player
-pkgver=1.36.3
+pkgver=1.36.4
 pkgrel=1
 pkgdesc="Fast, composable music player written in rust (foobar2000 for the current year)"
 arch=('x86_64')
@@ -31,7 +31,7 @@ conflicts=('rox-player-git')
 # symbol comes back undefined at the final link.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('a168522877287b76c737a28c6502062df38cb00fdaf2059b9343c458bc14b590')
+sha256sums=('602ea9100587043b10fc9c4462a5b81121b50a67f1745c808b94c56f62cf5feb')
 
 prepare() {
   cd "rox-$pkgver"
