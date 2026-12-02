@@ -2,7 +2,7 @@
 pkgbase=robotraconteur-companion
 pkgname=(librobotraconteur-companion0.4 librobotraconteur-companion-devel)
 pkgver=0.4.4
-pkgrel=1
+pkgrel=2
 pkgdesc="Robot Raconteur C++ Companion Library"
 arch=('x86_64' 'aarch64')
 url="https://github.com/robotraconteur/robotraconteur_companion"
@@ -18,7 +18,7 @@ makedepends=(
   'base-devel'
   'yaml-cpp'
   'eigen'
-  'librobotraconteur-devel'
+  'librobotraconteur-devel>=1.3.2'
   'robotraconteurgen'
 )
 _libdepends=()

@@ -1,7 +1,7 @@
 pkgbase = robotraconteur-companion
 	pkgdesc = Robot Raconteur C++ Companion Library
 	pkgver = 0.4.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/robotraconteur/robotraconteur_companion
 	arch = x86_64
 	arch = aarch64
@@ -14,7 +14,7 @@ pkgbase = robotraconteur-companion
 	makedepends = base-devel
 	makedepends = yaml-cpp
 	makedepends = eigen
-	makedepends = librobotraconteur-devel
+	makedepends = librobotraconteur-devel>=1.3.2
 	makedepends = robotraconteurgen
 	source = https://github.com/robotraconteur/robotraconteur_companion/releases/download/v0.4.4/RobotRaconteurCompanion-0.4.4-Source.tar.gz
 	sha256sums = e63ed75155973f39ec639c0247073a66329b5536d1f57ee9a8911091d8b6fa9a
