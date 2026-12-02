@@ -2,7 +2,7 @@
 # Previous maintainer: gardenapple <mailbox@appl.garden>
 
 pkgname=chromium-extension-adnauseam
-pkgver=3.29.2
+pkgver=3.29.4
 _pkgver="$pkgver"
 pkgrel=1
 epoch=1
@@ -25,5 +25,5 @@ package() {
    mkdir -p "$pkgdir/usr/share/$pkgname"
    cp -dr --no-preserve=ownership $srcdir/adnauseam.chromium/* "$pkgdir/usr/share/$pkgname/"
 }
-sha256sums=('2c7241dbd1ec71b16f2f8883830595b74e2603896f3f283ad500b070edbc9ac1')
-b2sums=('d1f1507db66ee641b71fee14401126e8a41522a4a9928d5d4928a79b298697162d881ec39d8051b0b620e9d6a66010c8ff3ffd3c9fd7434b883dd6014d0416b4')
+sha256sums=('03bf3529f133311d86edc03af6efb61f2d3393a529216d9cba756c5f3fcb50f6')
+b2sums=('08218e57c618d03430298861c353217f36a24ef3c5c63f8d62aa04eab0be1fd1f51f69a1ba8ebe42b0018085e5a5f7aa7181f0642b3c317eec33490ee1eb59d4')
