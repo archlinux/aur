@@ -1,0 +1,7 @@
+post_install() {
+  echo "V77 Remote: start it as your user with"
+  echo "    systemctl --user enable --now v77-remote"
+  echo "then pair your phone with"
+  echo "    v77-remote pair"
+  echo "Tailscale is required (optdepend 'tailscale'). If the Pairlet daemon also runs, use other ports."
+}

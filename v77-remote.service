@@ -1,0 +1,12 @@
+[Unit]
+Description=V77 Remote daemon
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/v77-remote-daemon run
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
