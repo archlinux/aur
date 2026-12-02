@@ -2,7 +2,7 @@
 # https://github.com/TD-Sky/PKGBUILDs
 
 pkgname=jj-bond
-pkgver=0.1.10
+pkgver=0.1.11
 pkgrel=1
 pkgdesc="jujutsu TUI"
 arch=('any')
@@ -13,7 +13,7 @@ conflicts=("${pkgname}-bin")
 depends=('jujutsu')
 makedepends=('cargo')
 source=("${pkgname}-${pkgver}.tar.gz::$url/archive/v${pkgver}.tar.gz")
-sha256sums=('806cacf9f760e7672cdca6e46a9cb596794ce3aae27d11eef7d66044c201908e')
+sha256sums=('59e10f25f881a6809c1673ddf9b9e699df2210a31718c2eb19510ace45351020')
 options=(!strip !lto !debug)
 
 prepare() {
