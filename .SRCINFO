@@ -1,6 +1,6 @@
 pkgbase = trae-cn-ide
 	pkgdesc = AI-powered IDE by ByteDance (Chinese Domestic Version)
-	pkgver = 2.3.108162
+	pkgver = 2.3.110868
 	pkgrel = 1
 	url = https://www.trae.cn/
 	install = trae-cn-ide.install
@@ -28,9 +28,9 @@ pkgbase = trae-cn-ide
 	source = trae-cn.desktop
 	b2sums = b16bf7b4e9a60d3f2d04fda6b7c6f2ca224009daffeae4e2b82a2b0f2f95d8821ebb45a6a2c394357b6a55b25c801181a3200f25a373202adb0c2637b7b9d5b0
 	b2sums = 9e0d6934891325eeea1e83c4d79db3f80cc91a2507302601c10763f08cfd55dfbcb456d3b64540e44229b821786d445cfc2d7a5424446c2a233a742c69e55450
-	source_x86_64 = Trae_CN-linux-x64-2.3.108162-1.tar.gz::https://lf-cdn.trae.com.cn/obj/trae-com-cn/pkg/app/releases/stable/2.3.108162/linux/TRAE_CN-linux-x64.tar.gz
-	b2sums_x86_64 = 66555ff256bdf63824817f8106db193c5a34336c9ecab15d3b303211a9b8224d487b19184e48ef98192ad527125049350575623b6f791ad1026bdef6a14a6a5f
-	source_aarch64 = Trae_CN-linux-arm64-2.3.108162-1.tar.gz::https://lf-cdn.trae.com.cn/obj/trae-com-cn/pkg/app/releases/stable/2.3.108162/linux/TRAE_CN-linux-arm64.tar.gz
-	b2sums_aarch64 = 0f39b1dd6cdb4c7127d3162431768a7272340e082972aed273b90fd03e93b083027cafd29c25741be95b9d0c44005c968e0d00fbd72f9fe5e37d1714e1b05e71
+	source_x86_64 = Trae_CN-linux-x64-2.3.110868-1.tar.gz::https://lf-cdn.trae.com.cn/obj/trae-com-cn/pkg/app/releases/stable/2.3.110868/linux/TRAE_CN-linux-x64.tar.gz
+	b2sums_x86_64 = c9e750003b413857ba859cb46b7f89cc14365cacfd02382aa66dd1756ef9f3239085f2c4402f634b0f67730271d12d316e26f5dd873df5da4ac55e8aa66f6290
+	source_aarch64 = Trae_CN-linux-arm64-2.3.110868-1.tar.gz::https://lf-cdn.trae.com.cn/obj/trae-com-cn/pkg/app/releases/stable/2.3.110868/linux/TRAE_CN-linux-arm64.tar.gz
+	b2sums_aarch64 = bb5f5cec19d144679c4a286002c648e3d2d9f3b7f772c80d0bc1a77e9eee088bf0da1132d05437e9c544501f0301c9af889777bacc4137c4b3db4ebb2d5a6dec
 
 pkgname = trae-cn-ide
