@@ -2,7 +2,7 @@
 # Maintainer: Pierre-Luc Rigaux 
 # Contributor: Pierre-Luc Rigaux 
 pkgname=sysd-manager
-pkgver=2.27.0
+pkgver=2.27.1
 pkgrel=1
 pkgdesc="A systemd GUI to manage service, timer, socket and other units."
 arch=("x86_64" "aarch64")
@@ -11,10 +11,10 @@ license=("GPL-3.0-or-later")
 depends=("glib2" "gtk4" "libadwaita" "systemd-libs" "gtksourceview5" "gettext")
 makedepends=("glib2" "cargo" "git")
 changelog=CHANGELOG.md
-_commit=433d3c273710d9a6a0e9f996eb73ffcda74c07b0
+_commit=ebe84e9b2526286a4ffe567a2c1e61a4f19b35f9
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/plrigaux/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
 _pkgsrcdir=$pkgname-$pkgver
-sha256sums=('5f0596a55256624de513bb41d7146ec063cbb0c303edccecc121acd51b3479dd')
+sha256sums=('02f5f57109e0c9bd7dde0109887fadd568e91bbec74ebb9ba056ac4122ec1e28')
 install=$pkgname.install
 
 prepare() {

@@ -9,6 +9,21 @@ If this project saves you or your company time, consider [sponsoring](https://gi
 
 <!-- ## [Unreleased] -->
 
+## [2.27.1] - 2026-12-02
+
+### Added
+- Include update metadata for appimage [Issue 90](https://github.com/plrigaux/sysd-manager/issues/90)
+- Add a proxy switch for updating Systemd Manager properties
+
+### Changed
+- Polish translation
+- French translation
+
+### Fixed
+- Fixed the issue where Appimage fails to open when it has a space in the file name
+[Issue 89](https://github.com/plrigaux/sysd-manager/issues/89)
+- Typos
+
 ## [2.27.0] - 2026-12-01
 
 ### Added
@@ -408,7 +423,7 @@ when switching Color Scheme Mode (Light and Dark)
 
 ### Fixed
 
-- Deamon reload on proxy
+- Daemon reload on proxy
 - Create drop-in UX
 
 ## [2.14.4] - 2026-03-11
