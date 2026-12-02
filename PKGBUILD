@@ -3,7 +3,7 @@
 pkgname=lowlat
 _commit=870350cb453a621ba44b6a94158477c257cde01d
 pkgver=0.1.0pre1.20261128
-pkgrel=1
+pkgrel=2
 pkgdesc='Ultra-low-latency Linux remote desktop host speaking the Parsec protocol'
 arch=('x86_64')
 url='https://github.com/nomi-san/lowlat'
@@ -34,12 +34,15 @@ install="${pkgname}.install"
 source=(
   "${pkgname}-${_commit}.tar.gz::https://github.com/nomi-san/lowlat/archive/${_commit}.tar.gz"
   'lowlat.modules-load.conf'
+  '0001-fix-vulkan-dcc-import-and-seat-pulse.patch'
 )
 sha256sums=('a9419d1082f3558bf73b012ecf2fa43c3909dc270d2569c0a5f6c930c7d1e720'
-            '6d4f276026477346cc0303ce4a75a4d67744b22bdea3b1c584842fcfcd1e985e')
+            '6d4f276026477346cc0303ce4a75a4d67744b22bdea3b1c584842fcfcd1e985e'
+            '4420cb07fff2a80e7cfdf75b39f3a366c183556380dc1cf0e5b2f5a2559270cb')
 
 prepare() {
   cd "${srcdir}/${pkgname}-${_commit}"
+  patch -Np1 -i "${srcdir}/0001-fix-vulkan-dcc-import-and-seat-pulse.patch"
   export RUSTUP_TOOLCHAIN=stable
   cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 }

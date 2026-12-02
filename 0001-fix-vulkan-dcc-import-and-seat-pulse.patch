@@ -1,0 +1,89 @@
+--- a/crates/capture/src/vulkan.rs
++++ b/crates/capture/src/vulkan.rs
+@@ -1037,7 +1037,11 @@
+         let acquire = vk::ImageMemoryBarrier::default()
+             .src_access_mask(vk::AccessFlags::empty())
+             .dst_access_mask(vk::AccessFlags::TRANSFER_READ)
+-            .old_layout(vk::ImageLayout::UNDEFINED)
++            .old_layout(if imported.foreign {
++                vk::ImageLayout::GENERAL
++            } else {
++                vk::ImageLayout::TRANSFER_DST_OPTIMAL
++            })
+             .new_layout(vk::ImageLayout::TRANSFER_SRC_OPTIMAL)
+             .src_queue_family_index(vk::QUEUE_FAMILY_FOREIGN_EXT)
+             .dst_queue_family_index(self.queue_family)
+--- a/crates/capture/src/convert.rs
++++ b/crates/capture/src/convert.rs
+@@ -2092,7 +2092,11 @@
+         // contents legible.
+         let acquire = vk::ImageMemoryBarrier::default()
+             .dst_access_mask(vk::AccessFlags::SHADER_READ)
+-            .old_layout(vk::ImageLayout::UNDEFINED)
++            .old_layout(if source.foreign {
++                vk::ImageLayout::GENERAL
++            } else {
++                vk::ImageLayout::TRANSFER_DST_OPTIMAL
++            })
+             .new_layout(vk::ImageLayout::SHADER_READ_ONLY_OPTIMAL)
+             .src_queue_family_index(if source.foreign {
+                 vk::QUEUE_FAMILY_FOREIGN_EXT
+--- a/crates/audio/src/capture/linux.rs
++++ b/crates/audio/src/capture/linux.rs
+@@ -471,6 +471,45 @@
+     context: *mut pulse::Context,
+ }
+ 
++/// Discover the active seat user's PulseAudio / PipeWire-Pulse socket when the
++/// service runs outside the desktop session without `PULSE_SERVER` configured.
++fn default_seat_pulse_server() -> Option<String> {
++    if std::env::var_os("PULSE_SERVER").is_some() {
++        return None;
++    }
++    type SeatGetActive = unsafe extern "C" fn(
++        *const core::ffi::c_char,
++        *mut *mut core::ffi::c_char,
++        *mut u32,
++    ) -> c_int;
++    if let Some(lib) = lowlat_common::dynlib::Library::open(c"libsystemd.so.0") {
++        // SAFETY: matches `sd_seat_get_active` in `<systemd/sd-login.h>`.
++        if let Some(sym) = unsafe { lib.symbol::<SeatGetActive>(c"sd_seat_get_active") } {
++            let mut uid: u32 = 0;
++            // SAFETY: null session pointer asks only for the active uid.
++            if unsafe { sym(c"seat0".as_ptr(), std::ptr::null_mut(), &raw mut uid) } >= 0 {
++                let socket = format!("/run/user/{uid}/pulse/native");
++                if std::path::Path::new(&socket).exists() {
++                    return Some(format!("unix:{socket}"));
++                }
++            }
++        }
++    }
++    let entries = std::fs::read_dir("/run/user").ok()?;
++    for entry in entries.flatten() {
++        let Ok(uid) = entry.file_name().to_string_lossy().parse::<u32>() else {
++            continue;
++        };
++        if uid >= 1000 {
++            let socket = entry.path().join("pulse/native");
++            if socket.exists() {
++                return Some(format!("unix:{}", socket.display()));
++            }
++        }
++    }
++    None
++}
++
+ impl Session {
+     fn open<S: FnMut(&[u8])>(config: &Settings, opaque: *mut c_void) -> Result<Self, Error> {
+         let pulse = pulse().ok_or(Error::Unavailable)?;
+@@ -478,7 +517,9 @@
+             .server
+             .as_ref()
+             .filter(|named| !named.is_empty())
+-            .and_then(|named| CString::new(named.as_str()).ok());
++            .cloned()
++            .or_else(default_seat_pulse_server)
++            .and_then(|named| CString::new(named).ok());
+         // SAFETY: the loop and the context are created here and freed in
+         // `Drop`; the server string outlives the connect call, which copies it.
+         unsafe {

@@ -1,7 +1,7 @@
 pkgbase = lowlat
 	pkgdesc = Ultra-low-latency Linux remote desktop host speaking the Parsec protocol
 	pkgver = 0.1.0pre1.20261128
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/nomi-san/lowlat
 	install = lowlat.install
 	arch = x86_64
@@ -27,7 +27,9 @@ pkgbase = lowlat
 	backup = etc/lowlat/lowlatd.env
 	source = lowlat-870350cb453a621ba44b6a94158477c257cde01d.tar.gz::https://github.com/nomi-san/lowlat/archive/870350cb453a621ba44b6a94158477c257cde01d.tar.gz
 	source = lowlat.modules-load.conf
+	source = 0001-fix-vulkan-dcc-import-and-seat-pulse.patch
 	sha256sums = a9419d1082f3558bf73b012ecf2fa43c3909dc270d2569c0a5f6c930c7d1e720
 	sha256sums = 6d4f276026477346cc0303ce4a75a4d67744b22bdea3b1c584842fcfcd1e985e
+	sha256sums = 4420cb07fff2a80e7cfdf75b39f3a366c183556380dc1cf0e5b2f5a2559270cb
 
 pkgname = lowlat
