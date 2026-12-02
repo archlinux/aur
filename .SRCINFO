@@ -1,0 +1,21 @@
+pkgbase = mingw-w64-coin-or-shot
+	pkgdesc = Supporting Hyperplane Optimization Toolkit for mixed-integer nonlinear optimization (mingw-w64)
+	pkgver = 2.0.0
+	pkgrel = 1
+	url = https://shotsolver.dev/
+	arch = x86_64
+	groups = coin-or
+	license = EPL-2.0
+	makedepends = mingw-w64-cmake
+	makedepends = git
+	makedepends = pkgconf
+	depends = mingw-w64-coin-or-cbc
+	depends = mingw-w64-coin-or-ipopt
+	depends = mingw-w64-highs
+	options = !strip
+	options = !buildflags
+	options = staticlibs
+	source = git+https://github.com/coin-or/SHOT.git#tag=v2.0.0
+	sha256sums = SKIP
+
+pkgname = mingw-w64-coin-or-shot
