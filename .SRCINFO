@@ -1,6 +1,6 @@
 pkgbase = iwe-bin
 	pkgdesc = Markdown knowledge graph – CLI, LSP and MCP servers for notes
-	pkgver = 0.36.1
+	pkgver = 0.37.0
 	pkgrel = 1
 	url = https://github.com/iwe-org/iwe
 	arch = x86_64
@@ -8,18 +8,18 @@ pkgbase = iwe-bin
 	license = Apache-2.0
 	depends = gcc-libs
 	depends = glibc
-	provides = iwe=0.36.1
-	provides = iwes=0.36.1
-	provides = iwec=0.36.1
+	provides = iwe=0.37.0
+	provides = iwes=0.37.0
+	provides = iwec=0.37.0
 	conflicts = iwe
 	conflicts = iwes
 	conflicts = iwec
 	options = !debug
-	source = LICENSE-APACHE::https://raw.githubusercontent.com/iwe-org/iwe/iwe-v0.36.1/LICENSE-APACHE
+	source = LICENSE-APACHE::https://raw.githubusercontent.com/iwe-org/iwe/iwe-v0.37.0/LICENSE-APACHE
 	sha256sums = cbf05ab61c79f63823ae7ce980ed10d70408a754f2a02982f615f09b3d5e3ebd
-	source_x86_64 = https://github.com/iwe-org/iwe/releases/download/iwe-v0.36.1/iwe-v0.36.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 431acdd2698c764960fcdfc63f1be8690c7553a5e3594959e76b6898356b27a1
-	source_aarch64 = https://github.com/iwe-org/iwe/releases/download/iwe-v0.36.1/iwe-v0.36.1-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 1982c31324979ec1cd2c8707c4534493b90c664d18c39b3f2676b49fc461cc89
+	source_x86_64 = https://github.com/iwe-org/iwe/releases/download/iwe-v0.37.0/iwe-v0.37.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 94e9ed99d268320efeab208e1707f1e8582b398a30425cec31c240c561f5cfea
+	source_aarch64 = https://github.com/iwe-org/iwe/releases/download/iwe-v0.37.0/iwe-v0.37.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 87e9021f6d4fd7679c48b749c7f5545df7cb51986b7f2550997d893919ffd0cd
 
 pkgname = iwe-bin
