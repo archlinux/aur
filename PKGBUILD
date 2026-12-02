@@ -1,6 +1,6 @@
 # Maintainer: Clément Le Goffic <legoffic.clement@gmail.com>
 pkgname=baremetal-compiler-rt
-pkgver=22.1.3
+pkgver=23.1.5
 pkgrel=1
 pkgdesc="compiler-rt builtins for bare-metal ARM Cortex-M targets (armv7m, armv7em, armv8m.main, armv8.1m.main)"
 arch=('x86_64')
@@ -13,7 +13,7 @@ source=(
   "https://github.com/llvm/llvm-project/releases/download/llvmorg-${pkgver}/llvm-project-${pkgver}.src.tar.xz"
 )
 
-sha256sums=('2488c33a959eafba1c44f253e5bbe7ac958eb53fa626298a3a5f4b87373767cd')
+sha256sums=('fb50b1eac93ddeb3aa8dab4cfe324dff74f4a9c2bdee6160c9e36188f8d06a6e')
 
 build() {
   local _sysroot=/usr/arm-none-eabi
