@@ -1,6 +1,6 @@
 pkgbase = gw2api-bin
 	pkgdesc = Reverse Google Gemini web protocol into OpenAI-compatible API. Single binary with built-in admin dashboard.
-	pkgver = 4.33.0
+	pkgver = 4.33.1
 	pkgrel = 1
 	url = https://github.com/zexadev/gemini-web2api-go
 	install = gw2api-bin.install
@@ -8,12 +8,12 @@ pkgbase = gw2api-bin
 	arch = aarch64
 	license = MIT
 	depends = glibc
-	provides = gw2api=4.33.0
+	provides = gw2api=4.33.1
 	conflicts = gw2api
 	backup = etc/gw2api/gw2api.conf
-	source_x86_64 = https://github.com/zexadev/gemini-web2api-go/releases/download/v4.33.0/gemini-web2api-go_v4.33.0_linux_amd64
-	sha256sums_x86_64 = f951a441e8c0988721a006fd4a648776ad587a97139b7cc62c345bc8b7909216
-	source_aarch64 = https://github.com/zexadev/gemini-web2api-go/releases/download/v4.33.0/gemini-web2api-go_v4.33.0_linux_arm64
-	sha256sums_aarch64 = 60d193930c503bd7dd6d9338e35310f60a729361905d9da2f7b7e3d48869f18b
+	source_x86_64 = https://github.com/zexadev/gemini-web2api-go/releases/download/v4.33.1/gemini-web2api-go_v4.33.1_linux_amd64
+	sha256sums_x86_64 = 62b783fd8bc20b8cb23710746369d00414cab4f869104dd18103249cb65b0c9d
+	source_aarch64 = https://github.com/zexadev/gemini-web2api-go/releases/download/v4.33.1/gemini-web2api-go_v4.33.1_linux_arm64
+	sha256sums_aarch64 = c55cc4419045ecba9178ab8bd61a25cef55a830a481aeded34fae8f9badc751b
 
 pkgname = gw2api-bin
