@@ -1,6 +1,6 @@
 pkgbase = vi-mongo-bin
 	pkgdesc = MongoDB TUI manager designed to simplify data visualization and quick manipulation
-	pkgver = 0.3.2
+	pkgver = 0.3.3
 	pkgrel = 1
 	url = https://github.com/kopecmaciej/vi-mongo
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = vi-mongo-bin
 	provides = vi-mongo
 	conflicts = vi-mongo
 	options = !strip
-	source_x86_64 = vi-mongo-x86_64-0.3.2.tgz::https://github.com/kopecmaciej/vi-mongo/releases/download/v0.3.2/vi-mongo_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = aeedb914189a631ef110473348a31fc4aaee80eac0dc3b3ffa163e25abe8f1f1
-	source_aarch64 = vi-mongo-aarch64-0.3.2.tgz::https://github.com/kopecmaciej/vi-mongo/releases/download/v0.3.2/vi-mongo_Linux_arm64.tar.gz
-	sha256sums_aarch64 = dacf1f4c59967c409d64420bea4a88af335ef1e8712d87a74db047521a4be677
+	source_x86_64 = vi-mongo-x86_64-0.3.3.tgz::https://github.com/kopecmaciej/vi-mongo/releases/download/v0.3.3/vi-mongo_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 865fadcbb60b3588a7ca096cad7ced87ee1f8af25ce103a5913161c38be8d684
+	source_aarch64 = vi-mongo-aarch64-0.3.3.tgz::https://github.com/kopecmaciej/vi-mongo/releases/download/v0.3.3/vi-mongo_Linux_arm64.tar.gz
+	sha256sums_aarch64 = a329c1400353bee8e58a9821a62c1865514e41f21e841f250a2dfa87a05efe37
 
 pkgname = vi-mongo-bin
