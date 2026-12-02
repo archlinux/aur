@@ -1,6 +1,6 @@
 pkgbase = wish-agent-bin
 	pkgdesc = Self-hosted AI agent server and web app: long-lived sessions, shell tools and many model providers
-	pkgver = 0.2.11
+	pkgver = 0.2.12
 	pkgrel = 1
 	url = https://github.com/WindustH/wish-core
 	arch = x86_64
@@ -16,9 +16,9 @@ pkgbase = wish-agent-bin
 	options = !debug
 	source = wish-agent.service
 	sha256sums = 932ff80ab90865dbeb39168c36293738af32ec5f197c7630930d0a54c2bac0d0
-	source_x86_64 = wish-agent-0.2.11-x86_64-unknown-linux-gnu.tar.gz::https://github.com/WindustH/wish-core/releases/download/v0.2.11/wish-agent-0.2.11-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 0c212225c560af068d4bd59c1568428cfd26782374e7ec3fd931b05dd2b98728
-	source_aarch64 = wish-agent-0.2.11-aarch64-unknown-linux-gnu.tar.gz::https://github.com/WindustH/wish-core/releases/download/v0.2.11/wish-agent-0.2.11-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = d430addf8ff9a7d72c92f823f14140ef2a53012ad4bb5c9f1c43d212780e389c
+	source_x86_64 = wish-agent-0.2.12-x86_64-unknown-linux-gnu.tar.gz::https://github.com/WindustH/wish-core/releases/download/v0.2.12/wish-agent-0.2.12-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 7671d9c34317b293c891262486dceaecd1b9acb49590bf0224c499c8ab10a26d
+	source_aarch64 = wish-agent-0.2.12-aarch64-unknown-linux-gnu.tar.gz::https://github.com/WindustH/wish-core/releases/download/v0.2.12/wish-agent-0.2.12-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = f9ca836e1c2f679e43194d507ebdb58f0e32a780edbc0f249c196b1ebe2684db
 
 pkgname = wish-agent-bin
