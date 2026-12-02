@@ -1,7 +1,7 @@
 # Maintainer: ThatOneCalculator (Kainoa Kanter) <kainoa@t1c.dev>
 _pkgname="dune-cli"
 pkgname="${_pkgname}-bin"
-pkgver=0.1.23
+pkgver=0.1.27
 pkgrel=1
 pkgdesc="Dune Analytics CLI"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ conflicts=(
 source_x86_64=("${_pkgname}_${pkgver}_linux_amd64.tar.gz::https://github.com/duneanalytics/cli/releases/download/v${pkgver}/${_pkgname}_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${_pkgname}_${pkgver}_linux_arm64.tar.gz::https://github.com/duneanalytics/cli/releases/download/v${pkgver}/${_pkgname}_${pkgver}_linux_arm64.tar.gz")
 
-sha256sums_x86_64=('de3274dddbd31cdb020a955c9ac3ad388208f29b357e07fb2077c9a24c6b436c')
-sha256sums_aarch64=('5069345fb7da5da5992dbea3265248c8f1b477a303c13783b148d73962d90fd7')
+sha256sums_x86_64=('0896dba5a4448257b7455753dd77c6cc65671688b9c77888d98798c8b05bc133')
+sha256sums_aarch64=('6ab097b90e091b2f5133761ca12fe3ec081dbc67ba623bc7214b7bc6a2e961fc')
 
 package() {
     install -Dm755 "dune" "${pkgdir}/usr/bin/dune"
