@@ -19,7 +19,7 @@
 # and run one end-to-end live-ISO archinstall boot test (v0.16.5).
 
 pkgname=lamboot-archinstall
-pkgver=0.16.5
+pkgver=0.17.0
 pkgrel=1
 pkgdesc="archinstall plugin: offer LamBoot as a bootloader in the Arch Linux guided installer"
 arch=('x86_64')
@@ -34,8 +34,8 @@ depends=('python' 'archinstall' 'lamboot-bin')
 source=("https://github.com/lamco-admin/lamboot/releases/download/v${pkgver}/lamboot-${pkgver}-${CARCH}.tar.gz"
         "https://github.com/lamco-admin/lamboot/releases/download/v${pkgver}/lamboot-${pkgver}-${CARCH}.tar.gz.asc")
 sha256sums=('SKIP' 'SKIP')
-b2sums=('59be1503f8c8636b7b81222ef3f5302518e5fc93a5e1b4a2a95a8d2a660b45f77d3d8771ca362c19b4649c399a4ac2751c6ebed639f7b29f5e1c2c6348746424' 'SKIP')
-# validpgpkeys=('CA11F781516743D5D9A1A12F17B95B68A50CD3A7')  # release signing key; enable once published to a keyserver
+b2sums=('896e45043fbce13c7b3b3bf0de81edba125af7d587337d1b05618cda42f46320d1d95084d58c65919a10ae69109154affe042066e481c04c0b939e27219d9eeb' 'SKIP')
+validpgpkeys=('CA11F781516743D5D9A1A12F17B95B68A50CD3A7')
 
 package() {
     local plugdir="${srcdir}/lamboot-${pkgver}/packaging/installers/archinstall"
