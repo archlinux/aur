@@ -20,9 +20,9 @@
 # QoderWake service (https://qoder.cn/).
 
 pkgname=qoderwake-cn-bin
-_upstreamver=1.2.27-cn
-pkgver=1.2.27_cn
-pkgrel=2
+_upstreamver=1.2.28-cn
+pkgver=1.2.28_cn
+pkgrel=1
 pkgdesc="QoderWake 国内版 local CLI and daemon (official prebuilt Linux runtime)"
 arch=('x86_64' 'aarch64')
 url='https://qoder.cn/'
@@ -40,8 +40,8 @@ source_x86_64=(
 source_aarch64=(
   "qoderwake-cn-${_upstreamver}-linux-arm64.tar.gz::https://ide.qoder.com.cn/qoderwake-cn/releases/${_upstreamver}/qoderwake-cn_${_upstreamver}_linux_arm64.tar.gz"
 )
-sha256sums_x86_64=('36e9f26329dbb96b252b4dbf766d137b483ec2c5ae0e920ac20b02c09c743617')
-sha256sums_aarch64=('3360e21e7f389197ff8b4db4e870a2003979c04a7829f277451df3e48ae3dd57')
+sha256sums_x86_64=('ed683c8c7534f913a76b34245f5ca76c76af02ebbe864fdcdab111c3ecae996c')
+sha256sums_aarch64=('452b03ead3927bcc8fc5d01e2794a15caea7842250d1e082eb38df3a0ce4db5c')
 
 # 上游两版包内的位图 logo 相同；国内版右下角合成 CN 角标以便区分（console
 # 页面本身已使用 qoderwake-icon-cn.svg）。
