@@ -7,9 +7,9 @@
 # Contributor : Geoffrey Teale <tealeg@googlemail.com>
 
 pkgname=google-breakpad
-pkgver=v2024.02.16
+pkgver=v2026.07.24
 pkgrel=2
-_lssver=v2024.02.01
+_lssver=v2025.10.02
 pkgdesc="An open-source multi-platform crash reporting system"
 arch=('i686' 'x86_64' 'armv7h')
 url="https://chromium.googlesource.com/breakpad/breakpad/"
