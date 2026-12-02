@@ -1,6 +1,6 @@
 pkgbase = ente-cli
 	pkgdesc = A Command Line Utility for exporting data from Ente.
-	pkgver = 0.4.6
+	pkgver = 0.4.7
 	pkgrel = 1
 	url = https://ente.com
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = ente-cli
 	depends = openssl
 	depends = sqlcipher
 	depends = sqlite
-	source = https://github.com/ente/ente/archive/refs/tags/ente-cli-v0.4.6.tar.gz
-	sha256sums = 88b272e8da8b92a4c3bf1ae743c66955f368783ffc419d278b9061d96f61a013
+	source = https://github.com/ente/ente/archive/refs/tags/ente-cli-v0.4.7.tar.gz
+	sha256sums = 4da3cae5b1625f3d44af4acf31fdd6611e6c0613dee99712ab91094231a4994a
 
 pkgname = ente-cli
