@@ -3,7 +3,7 @@
 
 pkgauthor=keshavbhatt
 pkgname=whatsie
-pkgver=6.2.0
+pkgver=6.3.0
 pkgrel=1
 pkgdesc="Fast Light weight WhatsApp Client based on Qt's WebEngine, With lots of settings and packed goodies"
 
@@ -17,7 +17,7 @@ depends=('qt6-base' 'qt6-declarative' 'qt6-location' 'qt6-svg' 'qt6-webchannel' 
 provides=("${pkgname}")
 
 source=("${pkgname}::git+${url}#tag=v${pkgver}")
-sha256sums=('da5dac640a6d2c4368fb48bde15679d7e8d9950e32bccbe001d40160efbe4bc2')
+sha256sums=('a6fc94c290cd75f4b3098e9108c6912de5a9530eda3ec7ca6dc8ea63faf8b694')
 
 
 prepare() {
