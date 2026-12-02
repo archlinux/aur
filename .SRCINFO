@@ -1,8 +1,8 @@
 pkgbase = brother-mfc-l3760cdw
 	pkgdesc = LPR and CUPS drivers for the Brother MFC-L3760CDW
-	pkgver = 3.5.1
-	pkgrel = 2
-	url = http://support.brother.com/g/s/id/linux/en/index.html
+	pkgver = 3.5.2
+	pkgrel = 0
+	url = https://support.brother.com/g/b/downloadtop.aspx?c=us&lang=en&prod=mfcl3765cdw_us
 	install = brother-mfc-l3760cdw.install
 	arch = i686
 	arch = x86_64
@@ -14,7 +14,11 @@ pkgbase = brother-mfc-l3760cdw
 	depends = lib32-expat
 	depends = lib32-gcc-libs
 	options = !debug
-	source = https://download.brother.com/welcome/dlf105762/mfcl3760cdwpdrv-3.5.1-1.i386.deb
-	md5sums = a5fb3394dc1b7f0b9aec16ffdbaf5100
+	source = https://download.brother.com/welcome/dlf105762/mfcl3760cdwpdrv-3.5.2-0.i386.deb
+	source = cupswrappermfcl3760cdw.patch
+	source = setupPrintcapij.patch
+	md5sums = 112c46ef48cc4461b79a776cf560e1b2
+	md5sums = 3d2a40564ba52979a45610707a0df431
+	md5sums = 2533f089d2152fdda3712b82a4330d00
 
 pkgname = brother-mfc-l3760cdw
