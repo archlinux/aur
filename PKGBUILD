@@ -12,7 +12,7 @@ pkgname=agildodock
 _githubuser=juglesbass
 _repo=AgildoDockCpp_Wayland # pasta ao extrair: ${_repo}-${pkgver}
 
-pkgver=2.1.3
+pkgver=2.2.0
 pkgrel=1
 
 pkgdesc="Liquid Glass dock and integrated macOS-style top bar for Wayland (KDE Plasma / Hyprland)"
@@ -59,7 +59,7 @@ validpgpkeys=()
 _source_file="${_repo}-${pkgver}.tar.gz"
 # ATENÇÃO: não envies SKIP ao servidor AUR com tarball estático — corre «updpkgsums» aqui primeiro.
 source=("${_source_file}::https://github.com/${_githubuser}/${_repo}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('dbe81ce17a82168aae38555c56bb8610b3c1a6750896b8fe62fc3cf3047205d2')
+sha256sums=('132f57c293293079b47d2a39aec40db0e8d4964e2d62e959014c4411d3f9020e')
 
 build() {
   cd "${srcdir}/${_repo}-${pkgver}"
