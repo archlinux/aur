@@ -2,7 +2,7 @@
 
 pkgname=rtl8821ce-dkms-git
 _pkgbase=rtl8821ce
-pkgver=r193.g884b755
+pkgver=1.0.5.r193.g884b755
 pkgrel=1
 pkgdesc="rtl8821CE Wi-Fi driver"
 arch=('i686' 'x86_64')
@@ -18,7 +18,7 @@ options=('!debug')
 
 pkgver() {
     cd ${srcdir}/rtl8821ce
-    printf 'r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+	printf '%s.r%s.g%s' '1.0.5' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
 package() {

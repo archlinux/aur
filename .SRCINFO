@@ -1,6 +1,6 @@
 pkgbase = rtl8821ce-dkms-git
 	pkgdesc = rtl8821CE Wi-Fi driver
-	pkgver = r193.g884b755
+	pkgver = 1.0.5.r193.g884b755
 	pkgrel = 1
 	url = https://github.com/sewaustav/rtl8821ce
 	arch = i686
