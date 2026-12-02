@@ -1,8 +1,8 @@
 # Maintainer: mafuzyk <mafuzyk@gmail.com>
 
 pkgname=koral-bin-nightly
-_tag=2.0.0-alpha.2
-pkgver=2.0.0alpha2
+_tag=2.0.0-alpha.5
+pkgver=2.0.0alpha5
 pkgrel=1
 pkgdesc="A GPU-accelerated Rust terminal emulator (2.0 alpha / nightly pre-release)"
 arch=('x86_64')
@@ -32,7 +32,7 @@ provides=('koral')
 conflicts=('koral' 'koral-bin')
 options=('!debug')
 source=("koral-${_tag}.tar.gz::${url}/releases/download/v${_tag}/koral-x86_64-linux.tar.gz")
-sha256sums=('aa0a1d311af48af7291d1dd12b6f67ff1743ccb766892c33a274f4b81d667163')
+sha256sums=('1ef705f96b6484d00ec5208c8ed589f31c63ccd7e051f11a7e9dd33b183bb3b4')
 
 package() {
   install -Dm755 koral "$pkgdir/usr/bin/koral"
