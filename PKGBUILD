@@ -6,26 +6,23 @@
 # Contributor: dpeukert
 
 pkgname=marktext
-pkgver=0.23.0
+pkgver=0.24.0
 pkgrel=1
 pkgdesc="A simple and elegant open-source markdown editor that focused on speed and usability"
 arch=('x86_64' 'aarch64')
 url="https://marktext.me/"
 license=('MIT')
-_electron=electron42
+_electron=electron45
 depends=('bash' "${_electron}" 'glib2' 'glibc' 'libgcc' 'libsecret' 'libstdc++' 'libx11' 'libxkbfile')
 makedepends=('nodejs' 'pnpm')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/marktext/marktext/archive/v${pkgver}.tar.gz"
-        "${pkgname}-arg-handling.patch"
         "${pkgname}.sh")
-sha256sums=('47bb35ec6dfea331fe116e28d3b03dfeac06106e78c935820f7edd07ce580751'
-            '3f7b433eb1e2e9c70bcd9b4c02bb6d92d77f39e5c0790677f43ae9615091e53d'
+sha256sums=('5e9cb5e98fea8b3e961555b63d3211e4fb2c19aa3a8fe4579fbbcefe1963e9af'
             '0f1ce8eb888caada8e7774cbc89d81f2b62eb143fe3d185d009d42584cbe501b')
 
 prepare() {
     cd "${pkgname}-${pkgver}"
-    patch -Np1 -i "${srcdir}/${pkgname}-arg-handling.patch"
-    sed -i "s/process.resourcesPath/path.dirname(app.getAppPath())/g" \
+    sed -i "s|process.resourcesPath|'/usr/lib/${pkgname}'|g" \
         packages/desktop/src/main/globalSetting.ts \
         packages/desktop/src/main/ipc/bootInfo.ts
     sed -i "s/@ELECTRON@/${_electron}/" "${srcdir}/${pkgname}.sh"
