@@ -53,68 +53,42 @@ archive.
 
 
 .SH EXAMPLES
+.TP
 Create an archive:
-
-.EX
 zarc create backup.zar documents/
-.EE
 
-.PP
+.TP
 Add files later:
-
-.EX
 zarc add backup.zar new-file.txt
-.EE
 
-.PP
+.TP
 List contents:
-
-.EX
 zarc list backup.zar
-.EE
 
-.PP
+.TP
 Extract all files:
-
-.EX
 zarc extract backup.zar
-.EE
 
-.PP
+.TP
 Extract only text files:
-
-.EX
 zarc extract backup.zar --include '*.txt'
-.EE
 
-.PP
+.TP
 View history:
-
-.EX
 zarc info backup.zar
-.EE
 
-.PP
+.TP
 Open the GUI:
-
-.EX
 zarg backup.zar
-.EE
 
-.PP
+.TP
 Mount as a read-only FUSE filesystem:
-
-.EX
 mkdir /mnt/zarmount
+.br
 zarmount backup.zar /mnt/zarmount
-.EE
 
 
 .SH DOCUMENTATION
-Full documentation: 
-\[la]https://nsh.dev/docs/zar\[ra]
-
-.PP
 CLI guide: 
 \[la]https://github.com/brmmm3/zar\-rs/tree/master/zarlib\-cli\[ra]
 
