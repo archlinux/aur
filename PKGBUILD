@@ -8,7 +8,7 @@ pkgrel=1
 pkgdesc='Database schema diagram editor using DBML'
 arch=(x86_64)
 url='https://github.com/BoilingSoup/DBML-UI'
-license=('GPL-3.0-or-later')
+license=('MIT')
 depends=(
   gcc-libs
   glibc
