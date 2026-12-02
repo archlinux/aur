@@ -2,7 +2,7 @@
 
 pkgname=mebtty
 _pkgname=mebtty
-pkgver=0.3.7
+pkgver=0.3.8
 pkgrel=1
 pkgdesc='Self-hosted web terminal that brings server shells to the browser'
 arch=('x86_64')
@@ -23,7 +23,7 @@ sha256sums=(
   'SKIP'
 )
 sha256sums_x86_64=(
-  'ac3ab83ba205c8544e6c0739655e10ea276705bbedf9cdb3c300c2b5e24a3847'
+  'c021f6876d9e300ba9671c62aa25404c6ff5aa78d9f7aa11b04032cec7a262bf'
   '4468b525021bc27e7bcfbbbd414378e593ef2c70381f3eed434228e82937b855'
   'aeeb73fc1446b76daaf4b9735e56dec39185df9cc944bf38b9ab3b80a116fc1f')
 
