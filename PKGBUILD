@@ -1,6 +1,6 @@
 # Maintainer: cantosun <privat at cantosun dot de>
 pkgname=llama.cpp-sycl
-pkgver=b12900
+pkgver=b12927
 pkgrel=1
 pkgdesc="llama.cpp with Intel Arc GPU acceleration via SYCL/oneAPI. Please read the README on Codeberg before use."
 arch=('x86_64')
