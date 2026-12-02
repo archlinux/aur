@@ -19,7 +19,7 @@
 # and /usr/bin/zcode would otherwise clash with the packaged entry.
 
 pkgname=zcode-zai-cn-bin
-pkgver=4.0.0_10870
+pkgver=4.1.2_11125
 pkgrel=1
 pkgdesc='ZCode — agentic development environment for GLM (official Linux build, Z.ai China login only)'
 arch=('x86_64' 'aarch64')
@@ -47,13 +47,13 @@ conflicts=('zcode-zai-cn' 'z-code-bin' 'zcode-bin' 'zcode-desktop-bin')
 provides=('zcode-zai-cn')
 options=('!strip')
 source=("${pkgname}.sh" 'patch.cjs')
-source_x86_64=("ZCode-4.0.0-linux-x64.deb::https://cdn-zcode.z.ai/zcode/electron/releases/4.0.0/linux-x64/ZCode-4.0.0-linux-x64.deb")
-source_aarch64=("ZCode-4.0.0-linux-arm64.deb::https://cdn-zcode.z.ai/zcode/electron/releases/4.0.0/linux-arm64/ZCode-4.0.0-linux-arm64.deb")
-noextract=('ZCode-4.0.0-linux-x64.deb' 'ZCode-4.0.0-linux-arm64.deb')
+source_x86_64=("ZCode-4.1.2-linux-x64.deb::https://cdn-zcode.z.ai/zcode/electron/releases/4.1.2/linux-x64/ZCode-4.1.2-linux-x64.deb")
+source_aarch64=("ZCode-4.1.2-linux-arm64.deb::https://cdn-zcode.z.ai/zcode/electron/releases/4.1.2/linux-arm64/ZCode-4.1.2-linux-arm64.deb")
+noextract=('ZCode-4.1.2-linux-x64.deb' 'ZCode-4.1.2-linux-arm64.deb')
 sha256sums=('ec3663a6c8ad530eb144f56c1ecbe5a51afc48d9adf5aa021ef37247f7682f96'
             'fce42a4e7a25700b43c8c4407ce3a205458dbe5f9c52f6de38c07b0c65579b43')
-sha256sums_x86_64=('402f0eea0e3dfa23e3176525ae08d0f4101ced64ddbbe77c88ade87c53ab256a')
-sha256sums_aarch64=('961a872c505473b03649faf5f4eff8055b214dd017d5a79da532fabbca17de25')
+sha256sums_x86_64=('6499bd8d26ea87ca9372b3e68fd512f0fd51fd210e3eef979a60e5c9c55c9f34')
+sha256sums_aarch64=('d149b53dcb5af44c8b65975bc703b305396898fc84a7fd6f810c2f35900c6f97')
 
 # 上游同一份包里只有一张 zcode.png；Z.ai 中国版图标右下角合成 ZCN 角标，
 # 与 BigModel 版的 CN、国际版的 INTL 区分。
@@ -87,7 +87,7 @@ package() {
     *) echo "unsupported architecture: ${CARCH}" >&2; return 1 ;;
   esac
 
-  bsdtar -C "${_extractdir}" -xf "${srcdir}/ZCode-4.0.0-linux-${_arch}.deb"
+  bsdtar -C "${_extractdir}" -xf "${srcdir}/ZCode-4.1.2-linux-${_arch}.deb"
   _data="$(find "${_extractdir}" -maxdepth 1 -name 'data.tar.*' -print)"
   [[ -n "${_data}" ]] || { echo 'no data.tar.* in deb' >&2; return 1; }
   bsdtar -C "${_extractdir}" -xf "${_data}"
