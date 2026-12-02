@@ -1,6 +1,6 @@
 pkgbase = hyperbox-bin
 	pkgdesc = Open-source mail, calendar and booking for Linux
-	pkgver = 0.1.14
+	pkgver = 0.1.15
 	pkgrel = 1
 	url = https://hyperbox.email
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = hyperbox-bin
 	conflicts = hyperbox
 	options = !debug
 	options = !strip
-	source_x86_64 = https://github.com/daedlock/hyperbox/releases/download/v0.1.14/hyperbox-0.1.14-x86_64.tar.gz
-	sha256sums_x86_64 = 6bdcc3290e1580a325896e37e016706c9ae7892bfaf9df99b46264c1b79d8a35
+	source_x86_64 = https://github.com/daedlock/hyperbox/releases/download/v0.1.15/hyperbox-0.1.15-x86_64.tar.gz
+	sha256sums_x86_64 = 033f6f869176ee8b3c1edc12de97905b1529f02e88a0d47b47cd7fcc25fb84ed
 
 pkgname = hyperbox-bin
