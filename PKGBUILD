@@ -1,5 +1,5 @@
 pkgname=stalker-gamma-server-bin
-pkgver=1.47.0
+pkgver=1.48.0
 pkgrel=1
 pkgdesc="companion server for stalker-gamma-cli (appimage)"
 arch=('x86_64' 'aarch64')
@@ -9,8 +9,8 @@ options=(!strip)
 depends=('fuse2')
 source_x86_64=("stalker-gamma-server+linux.x64-${pkgver}.AppImage::https://github.com/FaithBeam/stalker-gamma-cli/releases/download/${pkgver}/stalker-gamma-server+linux.x64.AppImage")
 source_aarch64=("stalker-gamma-server+linux.arm64-${pkgver}.AppImage::https://github.com/FaithBeam/stalker-gamma-cli/releases/download/${pkgver}/stalker-gamma-server+linux.arm64.AppImage")
-sha256sums_x86_64=('36ab1fe6f810427a6383d44e8bc068b06a1a271b05869357d6968a53e8d81a7b')
-sha256sums_aarch64=('40e575390fc445d02dfa498d6760c6f681ba875e5ec70e15d5fbb122cac5112d')
+sha256sums_x86_64=('5ce1e4d3ef1d992cfdb9be7d09675874a00fedffba0908f641042300504197d2')
+sha256sums_aarch64=('d79262c8a4f279fd430a4c4733f0a4500fe772bc0363c12d7d01e438b5e20d2c')
 
 package() {
   install -Dm755 stalker-gamma-server+linux.*.AppImage "${pkgdir}/usr/bin/stalker-gamma-server"
