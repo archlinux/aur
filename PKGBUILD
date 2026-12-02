@@ -3,7 +3,7 @@
 _name=allo
 pkgbase=${_name}
 pkgname=(otf-${_name} woff2-${_name} ttf-${_name})
-pkgver=1.2.1
+pkgver=1.2.2
 pkgrel=1
 pkgdesc='A friendly, free, and open source font family'
 arch=(any)
@@ -11,7 +11,7 @@ url="https://github.com/joshpuckett/${_name}"
 license=(OFL-1.1)
 _archive=Allo-$pkgver
 source=("$url/releases/download/v$pkgver/$_archive.zip")
-sha256sums=('b17119acf374a8fca761feb0f2a48461913a166bd360f7253c544663c93507b1')
+sha256sums=('bf23bdfefccabc4cbab68c8c7108a6687597cc44aff9bf096632b1ba1428656f')
 
 package_otf-allo() {
 	cd "$_archive"
