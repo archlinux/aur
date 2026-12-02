@@ -1,19 +1,26 @@
 # Maintainer: Snoopey <thomas.h.f.wright@gmail.com>
-# Based on the upstream Anarlog packaging recipe.
+# Stable DEBs from the signed Anarlog update feed.
 pkgname=anarlog-bin
-pkgver=1.4.36
+pkgver=2.0.6
 pkgrel=1
 pkgdesc="AI notepad for meetings — local-first, E2EE desktop note-taking app"
 arch=('x86_64' 'aarch64')
 url="https://anarlog.so"
 license=('MIT')
 depends=(
-  'webkit2gtk-4.1'
   'gtk3'
+  'libayatana-appindicator'
+  'libxkbcommon'
+  'libxkbcommon-x11'
+  'wayland'
+  'libx11'
+  'libxcb'
+  'fontconfig'
+  'freetype2'
   'libpipewire'
   'libpulse'
   'alsa-lib'
-  'openssl'
+  'openssl-3'
   'gcc-libs'
   'ca-certificates'
   'desktop-file-utils'
@@ -21,7 +28,6 @@ depends=(
   'hicolor-icon-theme'
 )
 optdepends=(
-  'libayatana-appindicator: tray icon support'
   'pipewire: audio capture at runtime'
 )
 provides=('anarlog')
@@ -29,14 +35,16 @@ conflicts=('anarlog')
 options=('!strip')
 _release="desktop_v${pkgver}"
 source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/fastrepl/anarlog/${_release}/LICENSE")
-source_x86_64=("anarlog-${pkgver}-x86_64.deb::https://github.com/fastrepl/anarlog/releases/download/${_release}/anarlog-linux-x86_64.deb")
-source_aarch64=("anarlog-${pkgver}-aarch64.deb::https://github.com/fastrepl/anarlog/releases/download/${_release}/anarlog-linux-aarch64.deb")
+_asset_x86_64=01M8SPJ81VYQPYFVKD5DC8AZHT
+source_x86_64=("anarlog-${pkgver}-x86_64.deb::https://cdn.crabnebula.app/asset/${_asset_x86_64}")
+_asset_aarch64=01M8SPJNW3ENHN0XAV6KSP1W4C
+source_aarch64=("anarlog-${pkgver}-aarch64.deb::https://cdn.crabnebula.app/asset/${_asset_aarch64}")
 sha256sums=('ba9cc3a7e074c5cfe3985d6956f24c9f7575592a0483e314c9fcb4f72ee1b615')
-sha256sums_x86_64=('a50c716efaec4d9184075e41683af2a082bc7e6516cc85db369a3b1e3bcc9b8f')
-sha256sums_aarch64=('db739fd0fc9fae2d6ac93241d5d34dba805bb5e62a786129c8d8499f63461b09')
+sha256sums_x86_64=('98beecd954a4f34bf1e2a7e2b5bc60366f16f852acd20ce8956b2dd0870946fb')
+sha256sums_aarch64=('bb9826ab52cb086641dd70084adc04d6eb634d3751baf1ec8dee44fb4315db4f')
 
 package() {
-  tar -xzf data.tar.gz -C "$pkgdir"
+  bsdtar -xf data.tar.zst -C "$pkgdir"
   chmod -R u+rwX,go+rX,go-w "$pkgdir/usr"
   install -Dm644 "LICENSE-${pkgver}" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
