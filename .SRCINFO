@@ -1,6 +1,6 @@
 pkgbase = homekeeper
 	pkgdesc = Catches the litterbugs dumping junk in your home folder
-	pkgver = 0.1.1
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/erayaydin/homekeeper
 	arch = x86_64
@@ -21,7 +21,8 @@ pkgbase = homekeeper
 	depends = libsoup3
 	depends = webkit2gtk-4.1
 	conflicts = homekeeper-bin
-	source = homekeeper-0.1.1.tar.gz::https://github.com/erayaydin/homekeeper/archive/refs/tags/v0.1.1.tar.gz
-	sha256sums = SKIP
+	options = !lto
+	source = homekeeper-0.2.0.tar.gz::https://github.com/erayaydin/homekeeper/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = 0749e63d56aa3fd448b051bb5930d2850c68ec5076c6b3b78e816a606bc16553
 
 pkgname = homekeeper

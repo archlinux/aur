@@ -1,7 +1,7 @@
 # Maintainer: Eray AYDIN <https://era.yayd.in>
 
 pkgname=homekeeper
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Catches the litterbugs dumping junk in your home folder"
 arch=('x86_64' 'aarch64')
@@ -21,8 +21,11 @@ depends=(
 )
 makedepends=('cargo' 'nodejs' 'pnpm' 'librsvg')
 conflicts=('homekeeper-bin')
+# ring, which the updater uses, fails to link when its C code is built with
+# GCC's -flto.
+options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('0749e63d56aa3fd448b051bb5930d2850c68ec5076c6b3b78e816a606bc16553')
 
 prepare() {
   cd "$pkgname-$pkgver"
