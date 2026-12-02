@@ -4,7 +4,7 @@
 # pkgver is the Cargo.toml version with '-rc.N' written 'rcN' (pacman forbids '-');
 # scripts/bump-version.sh keeps them in step.
 pkgname=uq
-pkgver=0.3.57
+pkgver=0.3.59
 pkgrel=1
 _tag=${pkgver/rc/-rc.}
 # The uq-hyprland-pin this release's config/hypr/base.lua is tested with: equal to
@@ -18,7 +18,7 @@ license=(MIT)
 depends=("uq-hyprland-pin>=$_pin" dbus glib2 shared-mime-info qt6ct gcc-libs 'quickshell>=0.3.1' 'quickshell<0.4' upower systemd noto-fonts-emoji gnome-keyring
   kirigami qqc2-desktop-style qt6-declarative kvantum polkit kcolorscheme kconfig
   plasma-integration papirus-icon-theme adw-gtk-theme inter-font ttf-jetbrains-mono
-  xdg-desktop-portal-gtk libnotify hyprsunset libxkbcommon xkeyboard-config)
+  xdg-desktop-portal-gtk xdg-desktop-portal-hyprland libnotify hyprsunset libxkbcommon xkeyboard-config)
 install=uq.install
 makedepends=(cargo qt6-base qt6-declarative kcolorscheme kconfig)
 checkdepends=(lua qt6-declarative)
@@ -42,6 +42,7 @@ optdepends=(
   'xzram: the Memory and swap page in Settings'
   'scale_tail: the Tailscale page and quick-settings tile'
   'reelo: the default media player, themed like uQ, with the Media player page'
+  'uqportal: uQ-themed file picker and Open with dialog for Firefox, Brave, Electron and Flatpak apps'
   'greetd: the uQ login screen (run0 uqctl greeter enable)'
   'networkmanager-openvpn: OpenVPN connections on the Network settings page'
   'sound-theme-freedesktop: the test sound on the Sound settings page'
@@ -52,8 +53,8 @@ optdepends=(
   'wf-recorder: screen recording where gpu-screen-recorder is not installed'
   'ffmpeg: a still of each screen recording in its preview'
   'wl-clipboard: copy screenshots to the clipboard (Copy in the preview)'
-  'uqview: Mark up and Open in the screenshot preview; the image viewer'
-  'kate: KWrite, a plain text editor'
+  'uqview: Mark up and Open in the screenshot preview; the image and PDF viewer'
+  'uqword: the text editor and notes, themed like uQ, with the Text editor page'
 )
 # Keep !lto: rustc links with lld, and makepkg's LTO flags make the cxx-qt C++ objects unreadable to it.
 options=(!lto)
@@ -62,7 +63,7 @@ backup=(etc/pam.d/uq-greetd etc/pam.d/uq-greeter etc/pam.d/uq-lock etc/pam.d/uq-
 # (so its checksum) can change. The release workflow uploads exactly this file and prints its sum.
 source=("$pkgname-$_tag.tar.gz::$url/releases/download/v$_tag/$pkgname-$_tag.tar.gz")
 # The release asset's sha256 for this tag; update it with pkgver at each release (docs/releasing.md).
-sha256sums=('719e9cb6c8b8cdcf21cc73010af8c0f110d7f20b38db8a88861bd47c6148b471')
+sha256sums=('7ad109f96ebb1f2b67ba86b522d34ac5f59aaa78f8081f29854c24fa3a5b0ef9')
 
 conflicts+=('bindle<0.1.47' 'kyko<1.3.3' 'oysterav<0.5.0' 'uqbit<0.6.1' 'uqview<0.1.6')  # uq-compat: from uQ's compat/family.toml
 
