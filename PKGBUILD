@@ -5,8 +5,15 @@
 
 # Synaxis from the Arch Linux package attached to each GitHub release, built
 # there by packaging/arch. Lives in the Synaxis repo as packaging/arch-bin.
-# The release package is built for one Python version: it needs a new release
-# (or pkgrel) when Arch moves to a new Python.
+#
+# When a release is published, the "Synaxis AUR release" workflow fills in
+# _synaxisver, _synapsever, _relpkgrel (the release package's pkgrel), _python
+# (the Python it was built for), pkgrel (= _relpkgrel) and sha256sums from the
+# release's own files, and pushes the result to the AUR. The values here are
+# those of the latest release.
+#
+# The release package is built for one Python version: it needs a rebuilt
+# release when Arch moves to a new Python.
 
 pkgname=synaxis-bin
 _synaxisver=0.1.0
@@ -14,7 +21,7 @@ _synapsever=1.166.0
 _relpkgrel=2
 _python=3.14
 pkgver=${_synaxisver}+synapse.${_synapsever}
-pkgrel=1
+pkgrel=2
 pkgdesc="Matrix homeserver serving several server names from one deployment, a fork of Synapse (prebuilt)"
 url="https://github.com/Haven-Organization/synaxis"
 provides=("synaxis=$pkgver" "matrix-synapse=$_synapsever")

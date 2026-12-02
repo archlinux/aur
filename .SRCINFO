@@ -1,7 +1,7 @@
 pkgbase = synaxis-bin
 	pkgdesc = Matrix homeserver serving several server names from one deployment, a fork of Synapse (prebuilt)
 	pkgver = 0.1.0+synapse.1.166.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Haven-Organization/synaxis
 	install = synapse.install
 	arch = x86_64
