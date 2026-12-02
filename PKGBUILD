@@ -5,7 +5,7 @@
 # this file and on ../vgshell/PKGBUILD. makepkg rewrites pkgver from pkgver().
 
 pkgname=vgshell-git
-pkgver=0.1.4.r778.g5074f7b
+pkgver=0.1.4.r874.ga92d3b8
 pkgrel=1
 pkgdesc='Desktop shell for Hyprland, built on Quickshell (development version)'
 arch=('any')
@@ -82,6 +82,8 @@ optdepends=(
   'upower: reads battery state and controls charging limits in the Power plugin'
   'power-profiles-daemon: switches the power profile in the Power plugin'
   'hdparm: lets idle hard disks stop spinning in the Power plugin'
+  'iw: checks whether the Wi-Fi card can run a hotspot in the Network plugin'
+  'dnsmasq: gives devices on the hotspot an address in the Network plugin'
   'bandwhich: See all network traffic in the Network Traffic plugin'
   'libcap: check and allow traffic capture in the Network Traffic plugin'
   'btop: all processes and system readings from the System monitor panel'
