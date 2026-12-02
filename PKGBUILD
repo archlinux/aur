@@ -27,14 +27,22 @@ sha256sums=('a165ca406286e5cbba4c34e0edd7510d854e753bf1458e0385784b30d7564f19'
             '03cb79cddc04a0303be6d60ba2e7801106b6d4405d33953a2c508c5825c66a7c')
 
 latestver() {
-  gh api --paginate repos/n8n-io/n8n/releases --jq \
-    '.[] | select(.prerelease == false and .draft == false) | .tag_name' |
-    sed -nE 's/^n8n@([0-9]+(\.[0-9]+)*)$/\1/p' | sort -V | tail -1
+  # npm's `latest` tag, not the GitHub release flags: upstream keeps three
+  # release streams and only this one has a published artifact. The v3 line and
+  # the 2.50 beta line are prerelease releases with no npm version at all
+  # (`n8n` has no 3.x there), so a release that escapes the prerelease flag
+  # resolves to a 404 — one did, and npm then rejected the 21-byte error body
+  # the download wrote as a broken archive.
+  curl -fsSL "https://registry.npmjs.org/-/package/${pkgname}/dist-tags" |
+    sed -nE 's/.*"latest":"([^"]+)".*/\1/p'
 }
 
 build() {
-  # Download the correct version after pkgver() has run
-  curl -L -o "${srcdir}/${pkgname}-${pkgver}.tgz" "https://registry.npmjs.org/${pkgname}/-/${pkgname}-${pkgver}.tgz"
+  # Download the correct version after pkgver() has run. Without --fail a
+  # missing version writes the registry's error body into the .tgz, and the
+  # failure only surfaces later as npm's TAR_BAD_ARCHIVE, with no HTTP status
+  # in it.
+  curl -fsSL -o "${srcdir}/${pkgname}-${pkgver}.tgz" "https://registry.npmjs.org/${pkgname}/-/${pkgname}-${pkgver}.tgz"
 }
 
 package() {
