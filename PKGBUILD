@@ -1,6 +1,6 @@
 # Maintainer: Ron Brand <ronb1964@gmail.com>
 pkgname=tuxtalk-appimage
-pkgver=0.25.0
+pkgver=0.26.0
 pkgrel=1
 pkgdesc="Voice dictation for Linux: hold a key, talk, and your words are typed for you"
 arch=('x86_64')
@@ -16,6 +16,7 @@ depends=('fuse2' 'wl-clipboard' 'libayatana-appindicator')
 optdepends=(
     'pipewire-pulse: PipeWire audio support'
     'pulseaudio: PulseAudio support'
+    'xorg-setxkbmap: type for the right keyboard layout on X11'
 )
 # Called TalkType (talktype-appimage) until 0.15.0. replaces= lets pacman and
 # AUR helpers swap the old package for this one; the AUR merge request moves
@@ -28,7 +29,7 @@ options=('!strip')
 install=tuxtalk-appimage.install
 source=("TuxTalk-v${pkgver}-x86_64.AppImage::https://github.com/ronb1964/TuxTalk/releases/download/v${pkgver}/TuxTalk-v${pkgver}-x86_64.AppImage"
         "tuxtalk.desktop")
-sha256sums=('64520124681a07dd0df0cc75b4ab464c2095e6f98ae6912f0c0ee4186ba62f80'
+sha256sums=('6a40d78f9371ccb0b1783b56d5507266f0cdf949da92b2eb92c46eb3fd837f2a'
             'SKIP')
 noextract=("TuxTalk-v${pkgver}-x86_64.AppImage")
 
