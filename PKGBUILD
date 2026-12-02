@@ -1,6 +1,6 @@
 pkgname=simplelogin-server
 pkgver=4.83.5
-pkgrel=1
+pkgrel=2
 pkgdesc='Self-hosted SimpleLogin email alias server'
 arch=('x86_64')
 url='https://github.com/simple-login/app'
@@ -111,6 +111,7 @@ source=(
   'bcrypt5-compat.patch'
   'webauthn3-compat.patch'
   'werkzeug-user-agent-compat.patch'
+  'sentry-sdk3-tracing.patch'
   'arch-compat-tests.patch'
   'simplelogin.service'
   'simplelogin-email.service'
@@ -137,6 +138,7 @@ sha256sums=('f734532ccc165ed642740eaf6f4d1e1b4bb9c663ec5c9cb9871a584e8f78559d'
             'bd3c35b89dfd1151050da2c8f693b1e7ab5a87870b29f9fae9208cb4676de20b'
             'a1ac5e01215fa5b23bcf0082b2b2157fdceb4299070ed0c9ea32cd23680551cc'
             '67f4d8355ace39cd7babbf36866e3f52c086b8102638fed0c692963b6ee336cf'
+            '02f9260d874d23cfac0aa025acfd1920d3f7d83143687299d27555ef2378048d'
             '5c11dc74b6e94cedbcaac38e9b87b5415aa906a369b701c8743acc542fa0c423'
             '8e5f5fe52d6c72eda036bbc195ccc71140efb7829df7bae11e7667bf772b0061'
             'e6e594c7ca5d46fae0bfec33551741b1e3efe1515c444d7e33395d73bafae65e'
@@ -163,6 +165,7 @@ prepare() {
   patch --no-backup-if-mismatch -Np1 -i "$srcdir/bcrypt5-compat.patch"
   patch --no-backup-if-mismatch -Np1 -i "$srcdir/webauthn3-compat.patch"
   patch --no-backup-if-mismatch -Np1 -i "$srcdir/werkzeug-user-agent-compat.patch"
+  patch --no-backup-if-mismatch -Np1 -i "$srcdir/sentry-sdk3-tracing.patch"
   patch --no-backup-if-mismatch -Np1 -i "$srcdir/arch-compat-tests.patch"
 }
 

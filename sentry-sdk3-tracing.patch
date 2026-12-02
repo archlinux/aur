@@ -1,0 +1,12 @@
+--- a/email_handler.py
++++ b/email_handler.py
+@@ -2470,7 +2470,10 @@ class EmailHandler:
+ 
+         send_version_event("email_handler")
+         with create_light_app().app_context():
+-            with sentry_sdk.start_transaction(op="email-handler", name="Process email"):
++            with sentry_sdk.start_span(
++                name="Process email",
++                attributes={"sentry.op": "email-handler"},
++            ):
+                 return_status = handle(envelope, msg)
