@@ -9,7 +9,7 @@
 
 pkgname=vicinae-private
 _appname=vicinae
-pkgver=0.30.1
+pkgver=0.31.0
 _numenver=0.8.1
 _glazever=7.2.0
 pkgrel=1
@@ -48,7 +48,7 @@ source=(
   'disable-background-networking.patch'
   'vicinae.hook'
 )
-sha256sums=('cbbf86706e36b038ebfd69fda68fa3e0081d520e44cf8663ba05cc122e51ab8a'
+sha256sums=('66c4391b4206ab176de5ad2b9c4925ea847e1a9af1a35a94e8dfa8ea1e5a39ed'
             'fc74be7a04ab5387ae13b5618099e1cbdff51c4cbc6a9ff8e570b55248a217ee'
             '17dba19ae63ae48f94994f00d49d5cb3c8f1306db1046c534c4828662490b7d4'
             'cd0bb0a99f408951cc48abb091391908bee4d1b166db27786110bb681e9d0db6'
