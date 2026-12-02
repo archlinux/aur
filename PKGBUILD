@@ -1,6 +1,6 @@
 # Maintainer: TheMrAhmad <https://github.com/AtomicError>
 pkgname=whisper-desktop-bin
-pkgver=3.0.1
+pkgver=3.1.0
 pkgrel=1
 pkgdesc="High-performance native desktop studio for local speech-to-text, subtitle translation, and video hardsubbing"
 arch=('x86_64' 'aarch64')
@@ -20,17 +20,17 @@ optdepends=(
   'ffmpeg: System FFmpeg utilities (if configured to use system binary)'
 )
 provides=('whisper-desktop')
-conflicts=('whisper-desktop')
+conflicts=('whisper-desktop' 'whisper-desktop-cuda' 'whisper-desktop-lite')
 options=('!strip')
 
 source=("LICENSE-v${pkgver}::https://raw.githubusercontent.com/AtomicError/whisper-desktop/v${pkgver}/LICENSE")
 sha256sums=('37f60e97a2677fe8cc2ad83fd4576decb90675c0fe189598450677bf5820e53a')
 
 source_x86_64=("https://github.com/AtomicError/whisper-desktop/releases/download/v${pkgver}/WhisperDesktop_${pkgver}_amd64.deb")
-sha256sums_x86_64=('cdbe4018e47a61443cfcdd6800722191fa7e17aba479d4d17d0788e36ffe70d0')
+sha256sums_x86_64=('8e0b039d1d5d003fe459826a1806383cb30cac2bef5957975c2e3bf43516e431')
 
 source_aarch64=("https://github.com/AtomicError/whisper-desktop/releases/download/v${pkgver}/WhisperDesktop_${pkgver}_arm64.deb")
-sha256sums_aarch64=('4d5aa981d41c0879184b385580cdfb55f2abebcd6690b3e5016441bf728c1c3f')
+sha256sums_aarch64=('ffddda58a084ba1cbddb452ddc074dd141d180462ce6e463de74309777fa81d3')
 
 package() {
   cd "$srcdir"
