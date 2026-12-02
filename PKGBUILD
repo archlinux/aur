@@ -1,6 +1,6 @@
 # Maintainer: Kristofer Lund <kristoferlund@users.noreply.github.com>
 pkgname=ostt
-pkgver=0.0.36
+pkgver=0.0.37
 pkgrel=1
 pkgdesc="Open Speech-to-Text: Terminal application for recording and transcribing audio"
 arch=('x86_64' 'aarch64')
@@ -16,9 +16,9 @@ optdepends=(
     'xclip: Clipboard support on X11'
 )
 makedepends=('cargo' 'rust' 'git' 'pkgconf' 'cmake')
-options=('!lto')
+options=('!lto' '!debug')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/kristoferlund/ostt/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('a659b2daccc1a0eeb278d5e471cf22c1d4a2359c0427604c0626a37caa55344c')
+sha256sums=('a67036b4b51898d85415fa355ecc3b5401c0e242c608fb120f8afd29072f4920')
 
 prepare() {
     cd "ostt-${pkgver}"

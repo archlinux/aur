@@ -1,6 +1,6 @@
 pkgbase = ostt
 	pkgdesc = Open Speech-to-Text: Terminal application for recording and transcribing audio
-	pkgver = 0.0.36
+	pkgver = 0.0.37
 	pkgrel = 1
 	url = https://github.com/kristoferlund/ostt
 	arch = x86_64
@@ -17,7 +17,8 @@ pkgbase = ostt
 	optdepends = wl-clipboard: Clipboard support on Wayland
 	optdepends = xclip: Clipboard support on X11
 	options = !lto
-	source = ostt-0.0.36.tar.gz::https://github.com/kristoferlund/ostt/archive/refs/tags/v0.0.36.tar.gz
-	sha256sums = a659b2daccc1a0eeb278d5e471cf22c1d4a2359c0427604c0626a37caa55344c
+	options = !debug
+	source = ostt-0.0.37.tar.gz::https://github.com/kristoferlund/ostt/archive/refs/tags/v0.0.37.tar.gz
+	sha256sums = a67036b4b51898d85415fa355ecc3b5401c0e242c608fb120f8afd29072f4920
 
 pkgname = ostt
