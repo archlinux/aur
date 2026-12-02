@@ -1,0 +1,17 @@
+pkgbase = openvaala
+	pkgdesc = Self-hostable agent runtime with desktop, WebView, terminal, ACP and Codex clients
+	pkgver = 0.8.7
+	pkgrel = 1
+	url = https://github.com/VaalaCat/openvaala
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = go>=1.27.3
+	depends = gtk3
+	depends = webkit2gtk-4.1
+	options = !strip
+	options = !debug
+	source = openvaala-0.8.7.tar.gz::https://github.com/VaalaCat/openvaala/archive/refs/tags/v0.8.7.tar.gz
+	sha256sums = d2060f3f15ff4d1bb228559eb45288ca73e49f641a4af2b4d5092be4f7b76143
+
+pkgname = openvaala
