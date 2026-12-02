@@ -10,8 +10,8 @@
 # Contributor: Praekon <praekon@googlemail.com>
 
 pkgname=plex-media-server
-pkgver=1.43.5.11079
-_pkgsum=b3b13e506
+pkgver=1.43.6.11212
+_pkgsum=fa660d0cd
 pkgrel=1
 pkgdesc='The back-end media server component of Plex.'
 arch=('x86_64' 'i686' 'armv7h' 'aarch64')
@@ -39,10 +39,10 @@ sha256sums=('398ba7958598609453f5289b3d5f2389d2756158b340cf28e83c39d9ed60280b'
             'c597bee0bcbb59ed791651555a904e5f7e9d2e82f6c6986b6352e5fc38e5b557'
             'b7ff6525a3c7a8be885edc85bb523095f8e25ddb38873127e2a4e97b28f2c7ad'
             'dbfb5a9a7146a975863c0932f1a68c4b040ec5d7e693361f39ddfbf60885e631')
-sha256sums_x86_64=('3c1939e0225b2a4774a2eda7102f90d2af3caf8a470cc91730e21670865b4562')
-sha256sums_i686=('4a6b5fe0f9b0e4a1e361984218918210eaf7812ce10c559195e5d28ffe373fbc')
-sha256sums_armv7h=('73d1cbca351c47db93d75f996c9ea91257ae04da1d0a3c2dd37ad826f7c87747')
-sha256sums_aarch64=('8af36b17f886e344140a8b47e4e2ef653f31c786d2eaa7387442f5b606200717')
+sha256sums_x86_64=('0a9965f28de2c5e95ca9fa85fe62292fea8720cd59f2d7a0088e78549e119867')
+sha256sums_i686=('f659fc05166a71214133079105a33bcb431da6e651ec17c7fcd3ec0484a3b570')
+sha256sums_armv7h=('d455a22ffb4dbbd40c07a594d3fead8bc661031c6d98a0a0d4b8e30d7a3feef5')
+sha256sums_aarch64=('5ca03664e917a21b36a50d0737662a3153d0ad38adfc248c5a1ddcc5130dd870')
 
 prepare() {
   if [[ $CARCH = armv7h ]] || [[ $CARCH = aarch64 ]]; then
