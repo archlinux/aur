@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Keyboard-first local service orchestrator with a focused terminal UI"
 
-pkgver=0.20.0
+pkgver=0.20.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,8 +26,8 @@ options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('38a2a91b33b6df5db77b0bbfbc50f02b224da03ad04957d4833bec6c634579e9')
-sha256sums_aarch64=('5c6b6c2f672f8d028f2756cd842fc2840b4a0f87df5a149fe88e223c6fa3a1c8')
+sha256sums_x86_64=('af2f554a456d41d328a2c0ff437b68074ad86efcc8814955c7be746b42270dd0')
+sha256sums_aarch64=('abd6c684604fd0682010f97451ac43e7407a8d8b1d8b7e8e6d2c714d01e810e7')
 
 
 package() {
