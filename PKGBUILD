@@ -1,7 +1,7 @@
 # Maintainer: Twilight0 <twilight0@vivaldi.net>
 
 pkgname=viber-appimage
-pkgver=29.4.0.7
+pkgver=29.7.0.15
 pkgrel=1
 pkgdesc="Cross-platform VoIP and instant messaging application (official AppImage)"
 arch=('x86_64')
