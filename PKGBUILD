@@ -3,7 +3,7 @@
 # Contributor: Jonas Heinrich <onny@project-insanity.org>
 
 pkgname=nextcloud-app-cospend
-pkgver=4.3.0
+pkgver=4.4.0
 pkgrel=1
 pkgdesc="Shared budget manager Nextcloud app"
 arch=('any')
@@ -13,7 +13,7 @@ makedepends=('npm' 'nodejs' 'rsync' 'yq' 'composer')
 options=('!strip')
 groups=('nextcloud-apps')
 source=("cospend-nc-v$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha512sums=('56e2d857a885723668811ef1e0e78ac1eb2650188042abec3693a1cb20613190aeeb75d44a508faf73b09689e20557776cf1729e9e4ca7d2fdd461f5d22fcd38')
+sha512sums=('bfe2583adaa34c8188f23d41788c55f2fdf0f29e7750d6211cad523377f0b2cca6f812aed5be2fcd5f935b95722585219f38de88778d2a1083b3df396942b918')
 _releasename=cospend-nc
 _appname=cospend
 
