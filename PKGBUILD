@@ -1,7 +1,7 @@
 # Maintainer: Federico Paolini <nightranger7@gmail.com>
 
 pkgname=wallcycle-git
-pkgver=0.4.4.r47.9b75cc8
+pkgver=0.4.6.r52.5184d96
 pkgrel=1
 pkgdesc="Cross-platform wallpaper slideshow with real-time clock overlay and BT.709 luminance filter (Lazarus/FPC)"
 arch=('x86_64' 'aarch64')
@@ -49,4 +49,10 @@ package() {
   install -Dm644 "wallcycle.desktop" "$pkgdir/usr/share/applications/wallcycle.desktop"
   install -Dm644 "wallcycle.png" "$pkgdir/usr/share/icons/hicolor/512x512/apps/wallcycle.png"
   install -Dm644 "README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 gnome-extension/wallcycle@nightranger73.github.io/metadata.json \
+    "$pkgdir/usr/share/gnome-shell/extensions/wallcycle@nightranger73.github.io/metadata.json"
+  install -Dm644 gnome-extension/wallcycle@nightranger73.github.io/extension.js \
+    "$pkgdir/usr/share/gnome-shell/extensions/wallcycle@nightranger73.github.io/extension.js"
 }
+
+install=wallcycle-git.install
