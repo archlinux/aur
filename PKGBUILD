@@ -3,7 +3,7 @@
 pkgname=python-alibabacloud-esa20240910
 _name=${pkgname#python-}
 _name=${_name//-/_}
-pkgver=3.17.1
+pkgver=3.18.0
 pkgrel=1
 epoch=
 pkgdesc="Alibaba Cloud ESA (20240910) SDK Library for Python"
@@ -28,7 +28,7 @@ makedepends=(
 options=('!strip' '!debug')
 source=("${_name}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
 noextract=()
-sha256sums=('554ab28300310c8e19ec3fa6922081a96008e237c88ab1ac878cbde8f5f8bc9f')
+sha256sums=('adde05b61bca165fb4bac7df8bb400ccf9bfa0beba9dc8b41364db0c43bbbe0f')
 
 build() {
     cd "${srcdir}/${_name}-${pkgver}"
