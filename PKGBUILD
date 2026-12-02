@@ -1,6 +1,6 @@
 # Maintainer: illusory <becomeillusory@gmail.com>
 pkgname=kcxy-wifi-bin
-pkgver=1.0.6
+pkgver=1.0.7
 pkgrel=1
 pkgdesc="河南开封科技传媒学院校园网（锐捷 RG-SAM+ eportal）自动认证与掉线重连（预编译）"
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -20,9 +20,9 @@ source_x86_64=("$_gh/$_asset_amd64")
 source_aarch64=("$_gh/$_asset_arm64")
 source_armv7h=("$_gh/$_asset_armv7")
 
-sha256sums_x86_64=('ce4949469f8f492ad72148c4af4b4e02f6d0da61411ab40eec61fe383556d233')
-sha256sums_aarch64=('6f5e110acfe125eb10a87c1c6e7105ce1ad696a917dab31a64e068c8f5e72e13')
-sha256sums_armv7h=('a6f318522a8ab4628f8a54d3f80d6c498df97c0f12e519dc222c826f70519c60')
+sha256sums_x86_64=('1852f9612e9f6f07092297b021e2a71739d903589a7f09d86ab6697307e02a1f')
+sha256sums_aarch64=('51073e410bde47004e8c0939de7ba12e0336b95daec0b524dee876c590bd73d0')
+sha256sums_armv7h=('8dee4176878cf11295f6542ee632ebcf881df2d68fa6c662aa99f8f295496a79')
 
 package() {
   case "$CARCH" in
