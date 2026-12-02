@@ -3,9 +3,9 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=retoswap-bin
-pkgver=1.13.0
+pkgver=1.14.0
 pkgrel=1
-_tag="v1.13.0-reto"
+_tag="v1.14.0-reto-release"
 pkgdesc="Decentralised P2P exchange built on Monero and Tor, unofficial Reto network (upstream binary)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/retoaccess1/haveno-reto"
@@ -22,8 +22,8 @@ options=('!strip' '!debug')
 source_x86_64=("${pkgname}-${pkgver}-x86_64.deb::${url}/releases/download/${_tag}/haveno-v${pkgver}-linux-x86_64-installer.deb")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.deb::${url}/releases/download/${_tag}/haveno-v${pkgver}-linux-aarch64-installer.deb")
 noextract=("${pkgname}-${pkgver}-x86_64.deb" "${pkgname}-${pkgver}-aarch64.deb")
-sha256sums_x86_64=('b28b7861bdd5c3cd24ed9b7613dea959e18a333161a471182993f7e75815be99')
-sha256sums_aarch64=('9c8792619e75f734a20e53d5b949254e9c232243c1f976bb1fb98a48cd0a1f64')
+sha256sums_x86_64=('3b9ca29e8bd50a7b842b2e66b5c47892a76d132a46338b2ab6431d64505bff8a')
+sha256sums_aarch64=('d97128d4dfca592bc15837f7c8b23066c2151d241c961679a4c53ea7c2a43e0d')
 
 package() {
   install -d "$pkgdir/opt"
