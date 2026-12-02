@@ -2,7 +2,7 @@
 # Contributor: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=tidytree
-_pkgver=0.4.9
+_pkgver=0.5.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -30,8 +30,8 @@ optdepends=(
   r-testthat
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('dd9494f1627d9484c5e1010cbc232769')
-b2sums=('f39fc44e51be2e7f1820991cea43dda2f4285ced59a040d4ce3c21f1e64e71bd52569fbd223458168041ce4117cee318b4a1502bde5c29def9cacbc7c172c527')
+md5sums=('072c279c3e214a6282d450e24bf717af')
+b2sums=('4d98816ed5c3ac4b3692030ba790d965fc3f64c24f44bfe8f645203e27e3ee10bec1e43fda7fa7e7ee6c028eee57b7d114760a6d13001e24a0ddc002d19aecb9')
 
 build() {
   mkdir build
