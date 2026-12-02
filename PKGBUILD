@@ -1,6 +1,6 @@
 # Maintainer: Phil Kulak <phil@kulak.us>
 pkgname=matui
-pkgver=2.0.0
+pkgver=2.1.0
 pkgrel=1
 pkgdesc="An opinionated Matrix TUI client."
 makedepends=('cargo')
@@ -10,7 +10,7 @@ arch=('x86_64')
 url="https://github.com/pkulak/matui"
 license=('GPL2')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/pkulak/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('16a606b8305bb0d9fe429140f95a3d888822dac21b6c6d2925386219ba6b91a5f5f11a5de8aae0704a4a68f8e5ee1f98716ce4a8bb11e400b52e30e1e372b7ee')
+b2sums=('483655695578832566cdc1975e91c22b1857dd8135729adf2bbf9bb60b72013ba588731d083636d4fd341e24df98a9434458f7d6bcf262ef0c688d9aacee9716')
 
 build() {
     cd "$pkgname-$pkgver"
