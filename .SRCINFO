@@ -1,0 +1,19 @@
+pkgbase = nautilus-iec-units
+	pkgdesc = Nautilus extension that shows file sizes in IEC units (KiB, MiB, GiB)
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/TheWeirdDev/nautilus-iec-units
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	checkdepends = python
+	makedepends = meson
+	makedepends = libnautilus-extension
+	depends = glib2>=2.80
+	depends = glibc
+	depends = libgcc
+	depends = nautilus
+	source = https://github.com/TheWeirdDev/nautilus-iec-units/releases/download/v1.0.0/nautilus-iec-units-1.0.0.tar.gz
+	sha256sums = a32fb48b0ebb720c37c6ecd8c39b386acafe6fedb500b9163b86815f831151b3
+
+pkgname = nautilus-iec-units
