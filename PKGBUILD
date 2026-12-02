@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=gortex-bin
-pkgver=0.64.11
-pkgrel=2
+pkgver=0.64.12
+pkgrel=1
 pkgdesc="High-performance code-intelligence engine for AI agents and IDEs, indexing repositories into a knowledge graph"
 arch=('x86_64' 'aarch64')
 url="https://gortex.dev"
@@ -12,8 +12,8 @@ conflicts=('gortex')
 options=('!strip' '!debug')
 source_x86_64=("gortex_linux_amd64.deb::https://github.com/zzet/gortex/releases/download/v${pkgver}/gortex_linux_amd64.deb")
 source_aarch64=("gortex_linux_arm64.deb::https://github.com/zzet/gortex/releases/download/v${pkgver}/gortex_linux_arm64.deb")
-sha256sums_x86_64=('4f1e73aa11153dd3a9b73dda5cd3f5190d95608176333671594cbbdf79308ce4')
-sha256sums_aarch64=('475bd94649e14d9aa16f8707a5e3339867b42a0803bf0453969e5553fb9490c7')
+sha256sums_x86_64=('314c3c1fd6b7c30254aa350a5ef6a9cd38efeda263f90a4578482662c03b27e6')
+sha256sums_aarch64=('da64da42d6bf564e1523addf28b29266847c8974680d218c92609220c2d922c3')
 
 package() {
     local _deb_x86_64="gortex_linux_amd64.deb"
