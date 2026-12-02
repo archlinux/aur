@@ -1,7 +1,7 @@
 # Maintainer: Frederick Zhang <frederick888@tsundere.moe>
 
 pkgname=gup
-pkgver=1.10.5
+pkgver=1.12.0
 pkgrel=1
 pkgdesc='Update binaries installed by "go install" with goroutines'
 arch=('x86_64' 'aarch64' 'armv7h' 'armv7l')
@@ -11,8 +11,8 @@ depends=()
 makedepends=('go')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/nao1215/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
-sha512sums=('39c03764e1cc0e5cb67245995fbd3aa65a47c17e16ac5486af86bf078388a8f81107c78c7f1d9af5dbba6f05e11510b759dc3db42e98a2208e1b5804dcdf6415')
-b2sums=('48c466af070d6b90b542af461f5455b7d4e74f92517080674eb631452d4f6bca7a2bbe9c2e11e911699cfef72d07846925f154fe192a4303144ec2f6f92f8ff9')
+sha512sums=('728c384f7bf65232b3550e6925495ace98c537a13052ca475dd3bd535f1008a4faf5742915d9ec15f001ad7a5eabfb65c51f4139490707f906ccb26e0d8d70a9')
+b2sums=('000dec5a50f995288a9d55d43ffc1e96807e8d6d5547e2651b8222be761aff1f68887312f2814659d3ae44f5589975799891f6ddb1c88aeff174c10bf5e8ba33')
 
 build() {
   cd "${pkgname}-${pkgver}"
