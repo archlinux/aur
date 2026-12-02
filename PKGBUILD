@@ -5,7 +5,7 @@ _pkgname=psn
 pkgname=${_pkgname}-bin
 pkgdesc="A Rust terminal UI for viewing process status and sending signals"
 
-pkgver=0.1.6
+pkgver=0.1.7
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -23,9 +23,9 @@ depends=('glibc' 'libgcc')
 source=("README-${pkgver}.md::${_urlraw}/README.md"
 		"LICENSE-${pkgver}::${_urlraw}/LICENSE")
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}::${url}/releases/download/${_pkgvername}/${_pkgname}")
-sha256sums=('a446b0021c71319341afb5fac9333c51e20a4e8545ca88842cc4275af1ea5db0'
+sha256sums=('2e8ed23dbf9465283532c5790719711b5746a52fd161418647aac74a0fa58abf'
             '151eccbd6510c963ab990ab2989c8d3cebde6fb05a6e5a9b0090ba414092f7d8')
-sha256sums_x86_64=('d00ad4f619443816bcf06bed638827d0373b4afadd55549dc5fc194d249aec81')
+sha256sums_x86_64=('178ad00829dac7216986b0787ea1abe66ee8db9d3eca00915f7d25ddfa595708')
 
 
 package() {
