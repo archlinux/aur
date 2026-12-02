@@ -1,0 +1,26 @@
+pkgbase = uqportal
+	pkgdesc = uQ's file picker and Open with dialog: an xdg-desktop-portal backend in the uQ theme
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/asafelobotomy/uqportal
+	install = uqportal.install
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = qt6-tools
+	depends = xdg-desktop-portal
+	depends = qt6-base
+	depends = qt6-declarative
+	depends = qt6-svg
+	depends = glibc
+	depends = gcc-libs
+	depends = hicolor-icon-theme
+	optdepends = qt6-wayland: run natively on Wayland
+	optdepends = papirus-icon-theme: the icons uQ uses
+	optdepends = uq: File picker page in uQ Settings
+	source = uqportal-0.1.0.tar.gz::https://github.com/asafelobotomy/uqportal/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = 593fcff264bd431b155ab92d887238914694db14a7d35ec05eef13dd97a46522
+
+pkgname = uqportal

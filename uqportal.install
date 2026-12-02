@@ -1,0 +1,4 @@
+post_install() {
+  echo "uqportal is installed. Each user turns it on with \`uqportal enable\`"
+  echo "(Bindle and uQ Settings' File picker page do this for you)."
+}
