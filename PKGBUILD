@@ -1,6 +1,6 @@
 pkgname=buzz-appimage
 pkgver=0.5.30
-pkgrel=2
+pkgrel=3
 pkgdesc="Self-hostable workspace where humans and AI agents build together, on a relay you own"
 arch=(x86_64)
 url="https://github.com/block/buzz"
@@ -33,9 +33,11 @@ package() {
     find . -maxdepth 1 -name '*.desktop' -exec \
         install -Dm644 {} "${pkgdir}/usr/share/applications/buzz.desktop" \;
 
-    sed -i "s|Exec=.*|Exec=buzz %U|" \
+    # Only the first Exec=/Icon= belong to the launcher entry; desktop actions further
+    # down keep their own commands (e.g. `Exec=app --big-picture`).
+    sed -i '0,/^Exec=/s|^Exec=.*|Exec=buzz %U|' \
         "${pkgdir}/usr/share/applications/buzz.desktop"
-    sed -i "s|Icon=.*|Icon=buzz|" \
+    sed -i '0,/^Icon=/s|^Icon=.*|Icon=buzz|' \
         "${pkgdir}/usr/share/applications/buzz.desktop"
     if [ -d usr/share/icons ]; then
         cp -r usr/share/icons "${pkgdir}/usr/share/"
