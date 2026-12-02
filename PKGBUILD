@@ -6,12 +6,12 @@
 # remove it first with: pacman -Rdd hyperscan
 
 pkgname=suricata
-pkgver=8.0.7
+pkgver=8.0.8
 pkgrel=1
 pkgdesc="A high performance Network IDS, IPS and Network Security Monitoring engine, Vectorscan instead of hyperscan"
 arch=('x86_64')
 url="https://suricata.io/"
-license=('GPL2')
+license=('GPL-2.0-only')
 makedepends=('rust' 'clang' 'cbindgen' 'llvm' 'pkgconf')
 depends=('vectorscan' 'jansson' 'libcap-ng' 'libmagic.so' 'libmaxminddb' 'libnet' 'libpcap' 'libyaml' 'pcre' 'python-yaml' 'libunwind' 'libbpf')
 optdepends=('geoipupdate: GeoIP2 databases')
@@ -24,7 +24,7 @@ backup=('etc/suricata/suricata.yaml'
         'etc/suricata/threshold.config')
 source=(https://www.openinfosecfoundation.org/download/${pkgname}-${pkgver}.tar.gz{,.sig}
         suricata-update.{service,timer})
-sha256sums=('a9d46a9c8f40e81f8a6df3ecc2c5a9a8e8da985876299108d92da547c013ba8c'
+sha256sums=('bb56bbaeb4da81b4c90e61148f93b789ea924412207388bc9cba0a7ac6a24a8f'
             'SKIP'
             '57505c464d30623c9d6611ca4b5d08a580c0116b20a4280f39c3720a3f369a92'
             '330c93e72a02f4f80972ab1641ee550b32cfdc2f40c78331294bcc009af06d71')
@@ -49,7 +49,7 @@ build() {
   # Locate the static liblua.a produced by the suricata-lua-sys crate.
   # Static libs are unaffected by -Wl,--as-needed so this reliably links.
   local _lua_a
-  _lua_a=$(find "$(pwd)/rust/target/release/build" -path '*/suricata-lua-sys-*/out/lua/liblua.a' 2>/dev/null | head -1)
+  _lua_a=$(find "$(pwd)/rust/target/release/build" -path '*/suricata-lua-sys*/out/lua/liblua.a' 2>/dev/null | head -1)
   [[ -n "${_lua_a}" ]] || { echo "ERROR: vendored liblua.a not found"; return 1; }
 
   # Patch src/Makefile in-place so that every subsequent make call
