@@ -20,6 +20,8 @@ makedepends=(
   python-wheel
 )
 checkdepends=(python-pytest)
+provides=(python-jdcal)
+conflicts=(python-jdcal)
 source=("git+$url.git")
 sha256sums=(SKIP)
 pkgver() {

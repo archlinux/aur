@@ -12,6 +12,8 @@ pkgbase = python-jdcal-git
 	makedepends = python-setuptools
 	makedepends = python-wheel
 	depends = python
+	provides = python-jdcal
+	conflicts = python-jdcal
 	source = git+https://github.com/phn/jdcal.git
 	sha256sums = SKIP
 
