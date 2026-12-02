@@ -1,7 +1,7 @@
 # Maintainer: lzsnyy <710080675@qq.com>
 pkgname=qoder-cn-agent
 _pkgname=Qoder-CN
-pkgver=0.5.21
+pkgver=0.6.1
 _electronversion=43
 pkgrel=1
 pkgdesc="Qoder 全新形态，以编程智能体为核心引擎，从想法到实现，轻松搞定。"
@@ -32,7 +32,7 @@ source=(
     "qoder-cn.js"
     "qoder-cn.sh"
 )
-sha256sums=('57c00ab87b7b1ae295dc2f350eef6a870f8a351f3bcd20412a3b618ccfd866ef'
+sha256sums=('bd675bcb5d5ecd4b809855ab09b83f8cf7fe03cf13c13f0bd399e9599841dca4'
             '64a79bddff14167a290d3547d7b4bd00cf693be6d11fb6b7018bca9d9d778ab4'
             '40b6fe2dac644f8052fedf84edc90f973942c4cf7d3ab7579d036e6d49c125fe'
             '9417ba033cfc980d6723978dc5fca100cbec6da78e5494f9e64960e4efec8c21')
@@ -63,8 +63,22 @@ prepare() {
     _desktop="${srcdir}/usr/share/applications/qoder-cn.desktop"
     _mime="$(sed -n 's/^MimeType=//p' "${_desktop}" | tr ';' '\n' | awk 'NF && !seen[$0]++' | paste -sd';')"
     sed -i "s|^MimeType=.*|MimeType=${_mime};|" "${_desktop}"
+    # The launcher we ship lives in /usr/bin, so the rewritten Exec must not keep
+    # the upstream /opt prefix.
+    if ! grep -qE '^Exec=qoder-cn([[:space:]]|$)' "${_desktop}"; then
+        echo "ERROR: ${_desktop}: Exec does not point at the packaged launcher" >&2
+        return 1
+    fi
     ( cd "${srcdir}" && asar ef "$(_get_app_dir)/resources/app.asar" package.json )
     grep -oP '"version":\s*"\K[^"]+' "${srcdir}/package.json" > "${srcdir}/.pkgver"
+    if [[ ! -s "${srcdir}/.pkgver" ]]; then
+        echo "ERROR: could not extract the application version from package.json" >&2
+        return 1
+    fi
+    if [[ "$(<"${srcdir}/.pkgver")" != "${pkgver}" ]]; then
+        echo "ERROR: package.json version '$(<"${srcdir}/.pkgver")' != pkgver ${pkgver}" >&2
+        return 1
+    fi
 }
 package() {
     install -Dm755 "${srcdir}/qoder-cn.sh" "${pkgdir}/usr/bin/qoder-cn"
