@@ -1,6 +1,6 @@
 pkgname=superset-bin
 pkgver=2.0.13
-pkgrel=1
+pkgrel=2
 pkgdesc="Code Editor for the AI Agents Era - Run an army of Claude Code, Codex, etc. on your machine"
 arch=(x86_64)
 url="https://superset.sh"
@@ -34,9 +34,11 @@ package() {
     find . -maxdepth 1 -name '*.desktop' -exec \
         install -Dm644 {} "${pkgdir}/usr/share/applications/superset-desktop.desktop" \;
 
-    sed -i "s|Exec=.*|Exec=superset-desktop %U|" \
+    # Only the first Exec=/Icon= belong to the launcher entry; desktop actions further
+    # down keep their own commands (e.g. `Exec=app --big-picture`).
+    sed -i '0,/^Exec=/s|^Exec=.*|Exec=superset-desktop %U|' \
         "${pkgdir}/usr/share/applications/superset-desktop.desktop"
-    sed -i "s|Icon=.*|Icon=superset-desktop|" \
+    sed -i '0,/^Icon=/s|^Icon=.*|Icon=superset-desktop|' \
         "${pkgdir}/usr/share/applications/superset-desktop.desktop"
     if [ -d usr/share/icons ]; then
         cp -r usr/share/icons "${pkgdir}/usr/share/"
