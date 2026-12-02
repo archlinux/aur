@@ -1,10 +1,10 @@
 pkgbase = synergy3-bin
 	pkgdesc = Share a single mouse and keyboard between multiple computers
 	pkgver = 3.9.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://symless.com/synergy
 	arch = x86_64
-	license = unknown
+	license = custom:Proprietary
 	depends = openssl
 	depends = alsa-lib
 	depends = libei
@@ -23,8 +23,9 @@ pkgbase = synergy3-bin
 	conflicts = synergy2-bin
 	conflicts = synergy3-bin
 	conflicts = synergy3-beta-bin
+	noextract = synergy-3.9.1-linux-resolute-x86_64.pkg.tar.zst
 	options = !strip
-	source=("page.html::https://email.mg.symless.com/c/eJxMjj1PwzAUAH-Ns1HZ7zn-GDw0gggJECBRqXSzXqw2JbEj2xTCr0d0Yry75QYHPgjTBCe0EdAqbXRzcgSDIkNGWC-EFzRwoFaRJm81tzo0owMOiisB3CJyvbHEEbHVEAhRKmSSz8dNWecplLKhNDeTO9W6FIZbBj2D_l-7Ugz5uDLo_TIy6If0Fafkhz9BFEph2Nf0ESLDW3l4PEO8ed6_bA_nRcLr2hHa9odqd6fu3_P-8-nte_fQiXbXZHcJMWWDRgKT3Gdf8xivQxcHvwEAAP__hk5M-A")
-	sha256sums=('SKIP')
+	source = symless://download/synergy-3.9.1-linux-resolute-x86_64.pkg.tar.zst
+	sha256sums = f9cb54e024dae7d9e284163f14f057ddd75b97c7fc8d7e44755ea4b8d9bd847f
 
 pkgname = synergy3-bin
