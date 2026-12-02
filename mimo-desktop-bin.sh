@@ -1,7 +1,7 @@
 #!/bin/bash
-# Launch the official binary with the environment guard that keeps upstream's
-# oversized MIMOCODE_CONFIG_CONTENT out of child-process environments (see
-# envguard.c). Only the browser process keeps the variable.
+# Launch the official binary with the fallback environment guard (see
+# envguard.c): it keeps an oversized MIMOCODE_CONFIG_CONTENT out of child
+# process environments, and only the browser process keeps the variable.
 _guard='/usr/lib/mimo-desktop-bin/envguard.so'
 
 export LD_PRELOAD="${_guard}${LD_PRELOAD:+:${LD_PRELOAD}}"

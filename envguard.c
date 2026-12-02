@@ -1,17 +1,25 @@
 /*
  * SPDX-License-Identifier: MIT
  *
- * Workaround for an upstream Linux-only E2BIG bug in Xiaomi MiMo Desktop.
+ * Fallback workaround for an upstream Linux-only E2BIG bug in Xiaomi MiMo
+ * Desktop.
  *
- * The app serialises its built-in agent prompts (four copies of a ~37 KiB
- * system prompt) plus provider settings into the environment variable
- * MIMOCODE_CONFIG_CONTENT, ~155 KiB in total. Linux caps a single argv/envp
- * string at MAX_ARG_STRLEN (32 pages = 131072 bytes, including the NUL), so
- * from the moment that variable is set every execve() issued by the process
- * fails with E2BIG. Chromium then loses its renderers (exit code 127 =
- * render-process-gone abnormal-exit 32512) and the app reports the sign-in
+ * Background: the app serialises its built-in agent prompts plus provider
+ * settings into the environment variable MIMOCODE_CONFIG_CONTENT, which used to
+ * be ~155 KiB (four copies of a ~37 KiB system prompt). Linux caps a single
+ * argv/envp string at MAX_ARG_STRLEN (32 pages = 131072 bytes, including the
+ * NUL), so from the moment that variable was set every execve() issued by the
+ * process failed with E2BIG. Chromium then lost its renderers (exit code 127 =
+ * render-process-gone abnormal-exit 32512) and the app reported the sign-in
  * page as a network failure; node-machine-id's `cat /var/lib/dbus/machine-id`
- * shell-out fails for the same reason.
+ * shell-out failed for the same reason.
+ *
+ * In 26.1201 upstream writes each agent prompt to its own file under the
+ * engine's prompt-content directory and leaves only a "{file:...}" reference in
+ * MIMOCODE_CONFIG_CONTENT (hosting bundle, o$()), so a stock install keeps the
+ * value well below the limit and this guard is no longer needed for it. The
+ * logic stays as a fallback: user-supplied config, an older runtime pulled by
+ * the built-in runtime updater, or a future re-inlining would still exceed it.
  *
  * Filtering by string length instead of by variable name keeps this working
  * if upstream renames the variable or moves the payload to another oversized

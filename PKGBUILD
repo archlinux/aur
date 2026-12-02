@@ -1,18 +1,26 @@
 # Maintainer: lzsnyy <710080675@qq.com>
 #
 # Repack of the official Linux build published on the MiMo CDN. The download
-# page currently exposes only Windows and macOS, and the CDN object used here
-# is the one the app's resources/app-update.yml points at; the versioned file
-# and the versionless "latest" file are byte-identical (same ETag), so pinning
-# the version keeps builds reproducible. Upstream only ships x86_64 for Linux.
+# page currently exposes only Windows and macOS, but the CDN publishes a Linux
+# manifest at
+#   https://mimocode-cdn.xiaomimimo.com/mimocode/mimodesktop/manifest.json
+# whose platforms["linux-x64-deb"] entry names the deb used here. That URL is
+# upstream's own download link for this platform, so take pkgver, _srcver and
+# _debbuild from that entry whenever it changes. Upstream also publishes an
+# arm64 deb; this package ships the x86_64 build only.
 
 pkgname=mimo-desktop-bin
 # Version from the deb control archive. A Debian revision is part of the
 # upstream release when present ("26.1107.70703-211"); Arch spells "-" as "_".
-pkgver=26.1120.201429
+pkgver=26.1201.11135
 pkgrel=1
-# CDN file names omit the Debian revision.
-_srcver=26.1120.201429
+# CDN file names omit the Debian revision but append the build number:
+# ".../XiaomiMiMo-${_srcver}-x64.${_debbuild}.deb". Both values come from the
+# manifest entry named above, and the file name without the build number does
+# not exist (HTTP 404), so always copy them from there.
+_srcver=26.1201.11135
+_debbuild=10001
+_debfile="XiaomiMiMo-${_srcver}-x64.${_debbuild}.deb"
 _appdir='Xiaomi MiMo'
 pkgdesc='Xiaomi MiMo desktop client with built-in AI assistant (official Linux build)'
 arch=('x86_64')
@@ -40,21 +48,24 @@ conflicts=('mimo-desktop')
 provides=("mimo-desktop=${pkgver}")
 options=('!strip')
 source=('envguard.c' 'mimo-desktop-bin.sh')
-source_x86_64=("XiaomiMiMo-${_srcver}-x64.deb::https://mimocode-cdn.xiaomimimo.com/mimocode/mimodesktop/XiaomiMiMo-${_srcver}-x64.deb")
-noextract=("XiaomiMiMo-${_srcver}-x64.deb")
-sha256sums=('f5bd330f1ba5e2f17c2a1a0cbaeff95e9b279b92a0b0b55013b1e4290b5294d4'
-            'e05c5d8eb276bb322f6134699c5c6eb5f43f2156953d1f9c704a109cd1c366a6')
-sha256sums_x86_64=('fd02640cdecbad9b56c9e81aebee8807453f82233bcae1ea9c44ea272b23a4b4')
+source_x86_64=("${_debfile}::https://mimocode-cdn.xiaomimimo.com/mimocode/mimodesktop/${_debfile}")
+noextract=("${_debfile}")
+sha256sums=('2b780d88d12f498a1f1b1531699e297dbda1c18116d01f365f04944e8e1d5828'
+            'e053fc7730dddc15497bfe29f5e94afa98ab2d4b96ded7ce4036a21cebb4181c')
+sha256sums_x86_64=('2385bb4e9963727fbb97abdbab5bb6683d9e7c55cc8d58c34b812a29b0302ab6')
 
 build() {
-  # Upstream serialises its built-in agent prompts (four ~37 KiB copies) plus
-  # provider settings into MIMOCODE_CONFIG_CONTENT, ~155 KiB in total. Linux
-  # caps a single environment string at MAX_ARG_STRLEN (128 KiB), so every
-  # execve() after that variable is set fails with E2BIG: renderers die with
-  # exit 127 (render-process-gone abnormal-exit 32512) and the app reports the
-  # sign-in page as a network failure. envguard.so drops any oversized string
-  # from child-process environments; the browser process keeps the value it
-  # reads in-process, exactly as the app's own child-environment helper does.
+  # Older builds serialised the built-in agent prompts (four ~37 KiB copies)
+  # plus provider settings into MIMOCODE_CONFIG_CONTENT, ~155 KiB in total.
+  # Linux caps a single environment string at MAX_ARG_STRLEN (128 KiB), so every
+  # execve() after that variable was set failed with E2BIG: renderers died with
+  # exit 127 (render-process-gone abnormal-exit 32512) and the app reported the
+  # sign-in page as a network failure. 26.1201 writes each prompt to a file and
+  # keeps only a "{file:...}" reference in the variable, so a stock install
+  # stays far below the limit and envguard.so is now a fallback: it drops any
+  # oversized string from child-process environments while the browser process
+  # keeps the value it reads in-process, exactly as the app's own
+  # child-environment helper does.
   "${CC:-cc}" ${CFLAGS} -fPIC ${LDFLAGS} -shared -o "${srcdir}/envguard.so" \
     "${srcdir}/envguard.c"
 }
@@ -82,11 +93,39 @@ _badge_icon() {
 }
 
 package() {
-  local _extractdir _icon _size
+  local _extractdir _icon _size _debver _missing=() _path
   _extractdir="$(mktemp -d)"
 
-  bsdtar -C "${_extractdir}" -xf "${srcdir}/XiaomiMiMo-${_srcver}-x64.deb"
+  bsdtar -C "${_extractdir}" -xf "${srcdir}/${_debfile}"
+  bsdtar -C "${_extractdir}" -xf "${_extractdir}/control.tar.xz"
   bsdtar -C "${_extractdir}" -xf "${_extractdir}/data.tar.xz"
+
+  # The deb's control Version is the upstream release; a mismatch means the
+  # package would report a version it does not contain. Debian spells a
+  # revision with "-", Arch with "_" (see the note next to pkgver).
+  _debver="$(sed -n 's/^Version:[[:space:]]*//p' "${_extractdir}/control")"
+  [[ "${_debver//-/_}" == "${pkgver}" ]] || {
+    printf 'error: deb control Version "%s" does not match pkgver "%s"\n' \
+      "${_debver}" "${pkgver}" >&2
+    return 1
+  }
+
+  # Everything below addresses these paths; fail here with the names instead of
+  # dying in cp/sed/install further down if upstream reshuffles the payload.
+  for _path in \
+    "opt/${_appdir}/xiaomi-mimo-desktop" \
+    "opt/${_appdir}/chrome-sandbox" \
+    "opt/${_appdir}/resources/app.asar" \
+    "opt/${_appdir}/resources/apparmor-profile" \
+    'usr/share/applications/xiaomi-mimo.desktop' \
+    'usr/share/icons/hicolor/512x512/apps/xiaomi-mimo-desktop.png'; do
+    [[ -e "${_extractdir}/${_path}" ]] || _missing+=("${_path}")
+  done
+  if (( ${#_missing[@]} )); then
+    printf 'error: deb payload lacks expected path(s): %s\n' \
+      "${_missing[*]}" >&2
+    return 1
+  fi
 
   install -dm755 \
     "${pkgdir}/opt" \
