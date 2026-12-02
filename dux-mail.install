@@ -1,3 +1,11 @@
+post_install() {
+  echo ':: Enable the Dux Mail user daemon:'
+  echo '::   systemctl --user enable --now dmail'
+  echo ':: Dux Mail is registered for mailto: links (Default Apps -> Mail).'
+  echo ':: To set it as your default mail app from the terminal:'
+  echo '::   dmail default-mail set'
+}
+
 post_upgrade() {
   echo ':: Dux Mail updated — restart the daemon to pick up the new binary:'
   echo ':: systemctl --user restart dmail  (or: dmail restart)'

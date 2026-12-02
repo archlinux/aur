@@ -1,12 +1,12 @@
 # Maintainer: arqueon <arqueonautis@gmail.com>
 pkgname=dux-mail-git
 pkgver=r126.edb1e01
-pkgrel=3
+pkgrel=4
 pkgdesc="Multi-account Linux mail app (Gmail, Graph, IMAP/SMTP) with Go daemon, Quickshell UI, rich composer, and MCP server (git)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/arqueon/dux-mail"
 license=('GPL-3.0-or-later')
-depends=('quickshell' 'xdg-utils')
+depends=('quickshell' 'xdg-utils' 'desktop-file-utils')
 makedepends=('go' 'git')
 optdepends=('gnome-keyring: Secret Service storage for tokens and passwords')
 provides=('dux-mail' 'dankmail')
