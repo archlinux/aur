@@ -17,14 +17,18 @@ _architectures=${MINGW_W64_ARCHS:-x86_64-w64-mingw32}
 prepare() {
   cd SHOT
   git submodule update --init -- ThirdParty/spdlog ThirdParty/CppAD ThirdParty/eigen
+
+  # SHOT/src/Model/NonlinearExpressions.h:981:30: error: 'M_PI' was not declared in this scope
+  curl -L https://github.com/coin-or/SHOT/pull/357.patch | patch -p1
+
+  # drop workaround for an old mingw bug
+  curl -L https://github.com/ampl/mp/pull/294.patch | patch -p1 -d ThirdParty/ampl
 }
 
 build() {
   cd SHOT
   for _arch in ${_architectures}; do
-    # SHOT/ThirdParty/ampl/include/mp/posix.h:30: error: unable to find numeric literal operator 'operator""Q'
-    # SHOT/src/Model/NonlinearExpressions.h:981:30: error: 'M_PI' was not declared in this scope
-    CXXFLAGS="-fext-numeric-literals -D_GNU_SOURCE" ${_arch}-cmake \
+    ${_arch}-cmake \
       -DCMAKE_CXX_EXTENSIONS=ON \
       -DUSE_EXTERNAL_HIGHS=ON \
       -DHIGHS_EXTERNAL_DIR=/usr/${_arch} \
