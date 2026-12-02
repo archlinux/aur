@@ -70,6 +70,9 @@ _ostt() {
             ostt,p)
                 cmd="ostt__process"
                 ;;
+            ostt,paste)
+                cmd="ostt__paste"
+                ;;
             ostt,process)
                 cmd="ostt__process"
                 ;;
@@ -255,6 +258,9 @@ _ostt() {
                 ;;
             ostt__help,model)
                 cmd="ostt__help__model"
+                ;;
+            ostt__help,paste)
+                cmd="ostt__help__paste"
                 ;;
             ostt__help,process)
                 cmd="ostt__help__process"
@@ -500,7 +506,7 @@ _ostt() {
 
     case "${cmd}" in
         ostt)
-            opts="-c -o -p -m -h -V --clipboard --paste --output --process --attach --model --param --help --version record r retry transcribe t replay rp auth a model history h keyword k replace agent config c logs process p launch l completions daemon d help"
+            opts="-c -o -p -m -h -V --clipboard --paste --output --process --attach --model --param --help --version record r retry transcribe t replay rp auth a model history h keyword k replace agent config c logs process p launch l completions paste daemon d help"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 1 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
@@ -1304,7 +1310,7 @@ _ostt() {
             return 0
             ;;
         ostt__help)
-            opts="record retry transcribe replay auth model history keyword replace agent config logs process launch completions daemon help"
+            opts="record retry transcribe replay auth model history keyword replace agent config logs process launch completions paste daemon help"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
@@ -1905,6 +1911,20 @@ _ostt() {
             COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
             return 0
             ;;
+        ostt__help__paste)
+            opts=""
+            if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
+                COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+                return 0
+            fi
+            case "${prev}" in
+                *)
+                    COMPREPLY=()
+                    ;;
+            esac
+            COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+            return 0
+            ;;
         ostt__help__process)
             opts=""
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
@@ -2432,12 +2452,16 @@ _ostt() {
             return 0
             ;;
         ostt__model__current)
-            opts="-h --param --help"
+            opts="-h --format --param --help"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
             fi
             case "${prev}" in
+                --format)
+                    COMPREPLY=($(compgen -W "table json" -- "${cur}"))
+                    return 0
+                    ;;
                 --param)
                     COMPREPLY=($(compgen -f "${cur}"))
                     return 0
@@ -2736,6 +2760,24 @@ _ostt() {
         ostt__model__select)
             opts="-h --param --help <PROVIDER/MODEL>"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
+                COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+                return 0
+            fi
+            case "${prev}" in
+                --param)
+                    COMPREPLY=($(compgen -f "${cur}"))
+                    return 0
+                    ;;
+                *)
+                    COMPREPLY=()
+                    ;;
+            esac
+            COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+            return 0
+            ;;
+        ostt__paste)
+            opts="-h --param --help"
+            if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
             fi
