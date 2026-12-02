@@ -1,0 +1,23 @@
+pkgbase = atomcode-bin
+	pkgdesc = Open-source terminal AI coding agent: connect any LLM, edit code, run commands, verify changes (official prebuilt build)
+	pkgver = 5.2.10
+	pkgrel = 1
+	url = https://atomcode.atomgit.com/
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	optdepends = git: git features and /review on git diffs
+	optdepends = openssh: git operations over SSH
+	noextract = atomcode-v5.2.10-linux-x64.tar.gz
+	noextract = atomcode-v5.2.10-linux-arm64.tar.gz
+	options = !strip
+	options = !debug
+	source = LICENSE-5.2.10::https://raw.atomgit.com/atomgit_atomcode/atomcode/raw/v5.2.10/LICENSE
+	sha256sums = ed8e99eaee0e2c00b0a8802c7235ec792181f54e9d7b157feeafa631b4e93dd8
+	source_x86_64 = atomcode-v5.2.10-linux-x64.tar.gz::https://atomgit.com/atomgit_atomcode/atomcode/releases/download/v5.2.10/atomcode-v5.2.10-linux-x64.tar.gz
+	sha256sums_x86_64 = 666b49ea4e950f6cd93a6f2ab15ba6273aab0500cbef65e439fe10d651c833aa
+	source_aarch64 = atomcode-v5.2.10-linux-arm64.tar.gz::https://atomgit.com/atomgit_atomcode/atomcode/releases/download/v5.2.10/atomcode-v5.2.10-linux-arm64.tar.gz
+	sha256sums_aarch64 = faf34eb8210a03e108fbae19150fe60a34083a930314e02f60675c0961d982b5
+
+pkgname = atomcode-bin
