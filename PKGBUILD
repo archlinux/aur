@@ -4,7 +4,7 @@
 # Auto-updated by GitHub Actions (see .github/workflows/devin-desktop.yml)
 
 pkgname=devin-desktop
-pkgver=3.15.14
+pkgver=3.16.11
 pkgrel=1
 pkgdesc="A team of agents for every engineer — Devin Desktop"
 arch=('x86_64')
@@ -50,7 +50,7 @@ source=(
 )
 
 sha256sums=(
-    '74a70c939d1d4f43ade7b73ceafb0bf94ac18ded3b3865367a492e4bfa041141'
+    'ae8866ea6724ee6c5b527b1a7ecd3f212de651c5f59c6b6c2254eb356056e675'
     '74b6568385dbcbb8c0f118bd81c526ab019f91726dd7b7b15742c1ac0228cd13'
     '9fffea94a75faca248102cd830508932a674f469c1b42d48e2387db45b81cb33'
     'a6d17d4f506181b3061dbdc882e258ca494a5f84636694bba1742c3a8c7f1c5e'
