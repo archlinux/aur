@@ -2,7 +2,7 @@
 # Maintainer: Puru <east5330021@gmail.com>
 # Contributor: Puru <east5330021@gmail.com>
 pkgname=cubic-bin
-pkgver=2026.08.108
+pkgver=2026.09.110
 pkgrel=1
 pkgdesc="Wizard to create a customized Ubuntu Live ISO image. Cubic (Custom Ubuntu ISO Creator) is a GUI wizard to create a customized Live ISO image for Ubuntu and Debian based distributions."
 arch=('any')
@@ -11,10 +11,10 @@ license=('GPL-3.0-or-later')
 depends=('bash-completion' 'binwalk>=2.1.1' 'cdrtools' 'gtksourceview3' 'gtksourceview4' 'hicolor-icon-theme' 'mkinitcpio' 'libisoburn>=1.4.8' 'polkit>=124' 'python>=3.6.' 'python-gobject' 'python-magic>=0.4.15' 'python-packaging>=17.1' 'python-pydbus>=0.6.0' 'python-pyicu>=1.9.8' 'qemu-audio-jack' 'rsync' 'squashfs-tools' 'syslinux>=6.03' 'python-argcomplete' 'python-pexpect' 'python-psutil' 'python-pyinotify' 'python-yaml' 'vte3' 'dpkg')
 options=('!strip' '!emptydirs')
 install=cubic-bin.install
-source=("cubic_2026.08.108-release~202608210008~ubuntu22.04.1_all.deb"
+source=("cubic_2026.09.110-release~202609120048~ubuntu22.04.1_all.deb"
 cubic_wizard.patch)
-sha512sums=('c1ea54e3b000264ab9d1a85af0ff535e0b89f3bb7b4560310061da9fe144f465607b2cecdfe310c17e26ecc2ee8c440b6cb9ec6705b0d04f0517cba160e81825'
-            'cec84fa3efaec5523d33d6b16f6fe68e7ed8a69ed157bec2fbe6eac9388c3f8c629d3ad243944911283a07423b04a8dc20db7c97174bd8d477361da95e62abc1')
+sha512sums=('64a1abf64001055404bd811db218a7e59d7aae65c52d419a71f7dacbcf8172ca0a0c7e19c28804890081dadf98aa45019ad37f43ebf40eb0dcf7b82eeb6774da'
+            'c6b41568430104826df38e2fb53fb1579356aea0f045652d371e91a7632df0b4255bea6804e8b5a8babc9223a2c5e46b930d97064d99b99b304aceaf1a204faa')
 
 package(){
 

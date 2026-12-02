@@ -1,15 +1,13 @@
---- cubic_wizard.py	2026-08-21 02:08:16.000000000 +0200
-+++ cubic_wizard_patched.py	2026-08-23 23:55:17.273198854 +0200
-@@ -129,10 +129,8 @@
-     # Get the user's home directory.
-     model.application.user_home = os.path.expanduser('~')
+--- cubic_wizard.py	2026-09-12 02:48:15.000000000 +0200
++++ cubic_wizard_patched.py	2026-12-02 22:50:18.107435246 +0100
+@@ -131,8 +131,8 @@
  
--    # Get the running Cubic version.
--    model.application.cubic_version = constructor.get_package_version('cubic')
+     # Get the running Cubic version.
+     model.application.cubic_version = constructor.get_package_version('cubic')
 -    ### TODO: FOR TESTING ONLY
 -    # model.application.cubic_version = '2026.08.108-release~202608201745~ubuntu26.04'
 +    ### Lazy Band-aid fix
-+    model.application.cubic_version = '2026.08.108-release~202608210008~ubuntu22.04.1'
++    model.application.cubic_version = '2026.09.110-release~202609120048~ubuntu22.04.1'
  
      # Get the running kernel version.
      model.application.kernel_version = constructor.get_kernel_version()

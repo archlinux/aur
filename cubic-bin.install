@@ -9,7 +9,9 @@ post_install() {
 	fi
 
 	update-desktop-database -q
-	ln -s /usr/bin/lsinitcpio /usr/bin/lsinitramfs
+	if [[ ! -f /usr/bin/lsinitramfs ]]; then
+		ln -s /usr/bin/lsinitcpio /usr/bin/lsinitramfs
+	fi
 }
 
 post_upgrade() {
