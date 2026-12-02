@@ -1,6 +1,6 @@
 pkgbase = mistral-vibe
 	pkgdesc = Minimal CLI coding agent by Mistral
-	pkgver = 3.1.5
+	pkgver = 3.2.0
 	pkgrel = 1
 	url = https://github.com/mistralai/mistral-vibe
 	arch = x86_64
@@ -44,7 +44,7 @@ pkgbase = mistral-vibe
 	depends = python-sentry_sdk
 	depends = python-setproctitle
 	depends = python-socksio
-	depends = python-tomli-w
+	depends = python-tomlkit
 	depends = python-tree-sitter
 	depends = python-tree-sitter-bash
 	depends = python-truststore
@@ -53,7 +53,9 @@ pkgbase = mistral-vibe
 	depends = python-watchfiles
 	depends = python-websockets
 	depends = python-yaml
-	source = git+https://github.com/mistralai/mistral-vibe.git#tag=v3.1.5
-	sha256sums = 090bfe6fe9c3001fc026b6c968edb3e5da1d04a8f9da277d88633261b650da1c
+	optdepends = alsa-lib: voice dictation and read-aloud (ALSA)
+	optdepends = libpulse: voice dictation and read-aloud (PulseAudio)
+	source = git+https://github.com/mistralai/mistral-vibe.git#tag=v3.2.0
+	sha256sums = e0276590e3aa07bd155c25b4e2342ab0828869b09835e887d89421c404cd303a
 
 pkgname = mistral-vibe

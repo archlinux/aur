@@ -2,7 +2,7 @@
 # Maintainer: Rubin Simons <me@rubin55.org>
 
 pkgname=mistral-vibe
-pkgver=3.1.5
+pkgver=3.2.0
 pkgrel=1
 pkgdesc='Minimal CLI coding agent by Mistral'
 arch=('x86_64')
@@ -43,7 +43,7 @@ depends=(
     "python-sentry_sdk"
     "python-setproctitle"
     "python-socksio"
-    "python-tomli-w"
+    "python-tomlkit"
     "python-tree-sitter"
     "python-tree-sitter-bash"
     "python-truststore"
@@ -52,6 +52,14 @@ depends=(
     "python-watchfiles"
     "python-websockets"
     "python-yaml"
+)
+# Since 3.2.0 the Rust TUI ships the voice feature on Linux: the vendored
+# miniaudio (compiled by vibe/cli-rust/build.rs) dlopens libasound or
+# libpulse at runtime, so both are optional at run time and none is needed
+# at build time.
+optdepends=(
+    "alsa-lib: voice dictation and read-aloud (ALSA)"
+    "libpulse: voice dictation and read-aloud (PulseAudio)"
 )
 # Upstream switched from hatchling to a custom maturin-based build backend in
 # v2.25.8: building the wheel now also compiles the Rust harness extension and
@@ -68,15 +76,19 @@ checkdepends=(
     "uv"
 )
 source=("git+${url}.git#tag=v${pkgver}")
-sha256sums=('090bfe6fe9c3001fc026b6c968edb3e5da1d04a8f9da277d88633261b650da1c')
+sha256sums=('e0276590e3aa07bd155c25b4e2342ab0828869b09835e887d89421c404cd303a')
 
 build() {
     cd "$pkgname"
-    # Match the official Linux wheels from upstream release.yml: the voice
-    # feature (cpal -> ALSA) is disabled there. CARGO_BUILD_FLAGS is read by
-    # the upstream build backend (build_backend/maturin_backend.py,
-    # _stage_rust_cli) and forwarded to cargo.
-    export CARGO_BUILD_FLAGS="--no-default-features"
+    # Match the official Linux wheels from upstream release.yml: since 3.2.0
+    # they are built with the default cargo features, so voice is compiled
+    # in. The voice feature no longer links ALSA at build time (cpal was
+    # replaced by the vendored miniaudio, compiled by vibe/cli-rust/build.rs
+    # through the cc crate) and dlopens libasound/libpulse at runtime (see
+    # optdepends), so no audio packages are needed to build. CARGO_BUILD_FLAGS
+    # is still read by the upstream build backend (build_backend/
+    # maturin_backend.py, _stage_rust_cli) and forwarded to cargo, but
+    # upstream no longer sets it for Linux wheels and neither do we.
 
     # The native C archives built by onig_sys / aws-lc-sys get linked into
     # vibe-rs. Two user-environment things break that final link with
@@ -101,7 +113,8 @@ build() {
     export CARGO_HOME="${srcdir}/cargo-home"
     mkdir -p "$CARGO_HOME"
     # Sanitize the makepkg toolchain flags for the C compilers the build
-    # drives (the onig_sys / aws-lc-sys build scripts of vibe-rs). -flto
+    # drives (the onig_sys / aws-lc-sys build scripts of vibe-rs, and since
+    # 3.2.0 the vendored miniaudio.c of the voice feature). -flto
     # leaves native archives the final link cannot use (see the RUSTFLAGS
     # note above). Since v3.0 the vibe-rs build links through the zig cc
     # shim (clang), which rejects the GCC-ism -mtune=generic with "unknown
