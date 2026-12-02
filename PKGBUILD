@@ -1,6 +1,6 @@
 # Maintainer: sprobie <sprobie1@gmail.com>
 pkgname=mkbrr
-pkgver=1.28.0
+pkgver=1.30.0
 pkgrel=1
 pkgdesc='A tool to create, modify and inspect torrent files'
 arch=('x86_64' 'aarch64' 'armv')
@@ -10,7 +10,7 @@ makedepends=('go')
 provides=('mkbrr')
 conflicts=('mkbrr')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/autobrr/mkbrr/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c25a6fe919eff6d21237489da26ab986bade544219dd5c9a47b6038f3f782d1e')
+sha256sums=('da0749fb88753bd65750f9ddbca6d3894c191b8fba7526833cf81b17f04c08f8')
 
 build() {
     export CGO_CPPFLAGS="${CPPFLAGS}"
