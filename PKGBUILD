@@ -2,18 +2,18 @@
 # Maintainer: Nicholas W. Heyer <nick at heyer dot app>
 
 pkgname='icebath'
-pkgver=1.2.1
+pkgver=2.0.2
 pkgrel=1
-pkgdesc='Tiling agentic harness and netrunner toolkit'
+pkgdesc='A tiling agentic harness and netrunner toolkit'
 url='https://icebath.app'
 arch=('aarch64' 'x86_64')
 license=('MIT')
 provides=('icebath')
 conflicts=('icebath-bin')
-depends=('glibc')
+depends=('glibc' 'ca-certificates')
 makedepends=('go')
 source=("${pkgname}_${pkgver}.tar.gz::https://github.com/nickheyer/icebath/releases/download/v${pkgver}/icebath-${pkgver}.tar.gz")
-sha256sums=('a261dd923aaa32f2e67db81ce449ac231f5e2ff8b8e517b33cda64794e00c827')
+sha256sums=('0f3024bba04f86ae32f95436ab1b26f94c5ec64ff78c58e05c29c7b98aa8faed')
 prepare() {
   go mod download
 }
@@ -23,15 +23,12 @@ build() {
   export CGO_CXXFLAGS="${CXXFLAGS}"
   export CGO_LDFLAGS="${LDFLAGS}"
   export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
-  go build -tags goolm -o icebath -ldflags="-linkmode=external -X main.version=v${pkgver}" ./cmd/icebath
+  go build -tags goolm -o icebath -ldflags="-linkmode=external -X github.com/nickheyer/icebath/v2/internal/install.built=icebath-build,v${pkgver},968eb8ec6fa170b1986d5e583a9a5fc36ccecef6,2026-12-02T08:21:24Z," ./cmd/icebath
 }
 package() {
   install -Dm755 ./icebath "${pkgdir}/usr/lib/icebath/icebath"
-  printf 'pacman\n' | install -Dm644 /dev/stdin "${pkgdir}/usr/lib/icebath/.install_method"
-  install -Dm644 ./cli-config.yaml.example "${pkgdir}/usr/lib/icebath/cli-config.yaml.example"
-  install -Dm644 ./.env.example "${pkgdir}/usr/lib/icebath/.env.example"
+  printf 'method=pacman\npackage=icebath\nrepository=https://github.com/nickheyer/icebath\n' | install -Dm644 /dev/stdin "${pkgdir}/usr/lib/icebath/.icebath-install"
   install -dm755 "${pkgdir}/usr/bin"
   ln -s /usr/lib/icebath/icebath "${pkgdir}/usr/bin/icebath"
   install -Dm644 ./LICENSE "${pkgdir}/usr/share/licenses/icebath/LICENSE"
-  install -Dm644 ./THIRD_PARTY_NOTICES "${pkgdir}/usr/share/licenses/icebath/THIRD_PARTY_NOTICES"
 }
