@@ -1,6 +1,6 @@
 pkgbase = thruk
 	pkgdesc = Multibackend monitoring webinterface for Naemon, Nagios, Icinga and Shinken
-	pkgver = 3.32
+	pkgver = 3.34
 	pkgrel = 1
 	url = http://thruk.org
 	install = thruk.install
@@ -35,7 +35,7 @@ pkgbase = thruk
 	backup = etc/httpd/conf/extra/thruk.conf
 	backup = etc/thruk/thruk_local.conf
 	backup = etc/logrotate.d/thruk-base
-	source = http://download.thruk.org/pkg/v3.32/src/thruk-3.32.tar.gz
-	md5sums = 0f15539499d249df242a706c201902e2
+	source = http://download.thruk.org/pkg/v3.34/src/thruk-3.34.tar.gz
+	md5sums = 26fd72c469e3a442b2f0f02741d01f5a
 
 pkgname = thruk
