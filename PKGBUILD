@@ -3,9 +3,9 @@
 
 pkgname=xfce-classiclooks
 epoch=1
-pkgver=1.0.3
+pkgver=1.0.4
 pkgrel=1
-pkgdesc="ClassicLooks GTK2/3/4, Qt4/5/6, GNOME Shell 45-49, and XFCE4 dark panel classic theme"
+pkgdesc="ClassicLooks GTK2/3/4, Qt4/5/6, GNOME Shell 51, and XFCE4 dark panel classic theme"
 arch=('any')
 url="https://github.com/JSkier21/xfce-classiclooks"
 license=('GPL-2.0-only')
@@ -19,10 +19,11 @@ optdepends=(
     'nemo: recommended file manager'
     'noto-fonts: recommended fonts'
     'elementary-xfce-icons: recommended icon set'
+    'python: regenerate the GNOME Shell themes (TOOLS/GNOME-SHELL/gen-gnome-shell.py)'
 )
 install=$pkgname.install
 source=("$pkgname-$pkgver.tar.gz::https://github.com/JSkier21/xfce-classiclooks/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('5660e196d643ba33e75756007a96ca53f480bd87e948015f953649aefc533d7d')
+sha256sums=('de50e0217e07b359293843b5a733ca3cfdb6525dd15076ce1d3ccf1cac1bf65a')
 
 package() {
     cd "$srcdir/xfce-classiclooks-$pkgver"
