@@ -7,12 +7,15 @@ pkgname=vesktop-bin
 _pkgname=vesktop
 _appname=vencord-desktop
 pkgver=1.7.2
-pkgrel=1
+pkgrel=2
 pkgdesc="A cross platform electron-based desktop app aiming to give you a snappier Discord experience with Vencord pre-installed."
 arch=(
     'aarch64'
     'x86_64'
 )
+# With this enabled, makepkg will generate a vesktop-bin-debug package with the debug symbols, which conflicts with
+# other Electron packages.
+options=(!strip)
 url="https://vesktop.dev/"
 _ghurl="https://github.com/Vencord/Vesktop"
 license=('GPL-3.0-or-later')

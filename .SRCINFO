@@ -1,7 +1,7 @@
 pkgbase = vesktop-bin
 	pkgdesc = A cross platform electron-based desktop app aiming to give you a snappier Discord experience with Vencord pre-installed.
 	pkgver = 1.7.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://vesktop.dev/
 	arch = aarch64
 	arch = x86_64
@@ -18,6 +18,7 @@ pkgbase = vesktop-bin
 	conflicts = vencord-desktop
 	noextract = vesktop-1.7.2.tar.gz
 	noextract = vesktop-1.7.2-arm64.tar.gz
+	options = !strip
 	source = vesktop.sh
 	source = vesktop.desktop
 	source = https://github.com/Vencord/Vesktop/raw/refs/tags/v1.7.2/build/icon.svg
