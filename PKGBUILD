@@ -1,7 +1,7 @@
 # Maintainer: Nathan Chere <aur@nathanchere.com.au>
 pkgname=neo-writing
 _appname=neo
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=1
 pkgdesc="A distraction-free word processor for authors"
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('electron43')
 makedepends=('git' 'npm')
 source=("${_appname}::git+${url}.git#tag=v${pkgver}")
-sha256sums=('ad6f5a845c9634c27a37939c2de6e8038d27dd8de5147e6dff63229e6f422132')
+sha256sums=('2ec79a3c66fbbf4b003721b7fe385be73100a31b099247573683ba68c415d260')
 options=('!strip')
 
 build() {
