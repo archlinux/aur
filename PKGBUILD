@@ -2,7 +2,7 @@
 
 pkgname=openscad-bosl2
 _pkgname=BOSL2
-pkgver=2.0.788
+pkgver=2.0.790
 pkgrel=1
 pkgdesc="The Belfry OpenSCAD Library v2.0"
 arch=('any')
@@ -10,7 +10,7 @@ url="https://github.com/BelfrySCAD/BOSL2"
 license=('BSD-2-Clause')
 depends=('openscad')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('745bef5117bfcc197f4230c5196103777ee0f238966acb2f35daab07783cc89f')
+sha256sums=('b9c91664833ef87b76a7d850869dd1d688c8cd7f1a52eae8a24606502d58b3a8')
 
 package() {
   cd "${_pkgname}-${pkgver}"
