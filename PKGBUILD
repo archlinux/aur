@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=netcatty
 _pkgname=Netcatty
-pkgver=1.1.98
+pkgver=1.1.99
 _electronversion=45
 _nodeversion=24
 pkgrel=1
@@ -36,7 +36,7 @@ source=(
 	"${pkgname}.js"
 	"${pkgname}.sh"
 )
-sha256sums=('3285690325d9850bf0046e5ecda5f037d366e9f39533ccdb47907cb6079418a6'
+sha256sums=('4635ae1b9ca774dcf2b4095fca9c0f33a03cce581b333cd4830146638ca6c2ba'
 			'4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
 			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_project_dir() {
@@ -103,7 +103,7 @@ _set_npm_build_env() {
 	export COREPACK_HOME="${HOME}/.corepack"
 	export npm_config_audit=false
 	export npm_config_registry="${NPM_CONFIG_REGISTRY:-${npm_config_registry:-https://registry.npmjs.org}}"
-	mkdir -p "${HOME}" "${npm_config_cache}" "${COREPACK_HOME}"
+	mkdir -p "${npm_config_cache}" "${COREPACK_HOME}"
 }
 _generate_icons() {
 	local _src="$(_get_project_dir)/build/icons/512x512.png" _s _max _last=0 _sizes=()
@@ -162,11 +162,7 @@ package() {
 	install -Dm755 "${srcdir}/${pkgname}.sh" "${pkgdir}/usr/bin/${pkgname}"
 	install -Dm644 "${srcdir}/${pkgname}.js" -t "${pkgdir}/usr/lib/${pkgname}"
 	cp -a "$(_get_app_dir)/resources/." "${pkgdir}/usr/lib/${pkgname}/"
-	_icon_sizes=(16x16 32x32 48x48 64x64 128x128 256x256 512x512)
-	for _icons in "${_icon_sizes[@]}";do
-		install -Dm644 "$(_get_project_dir)/build/icons/${_icons}.png" \
-			"${pkgdir}/usr/share/icons/hicolor/${_icons}/apps/${pkgname%-git}.png"
-	done
+	_generate_icons
 	install -Dm644 "$(_get_project_dir)/${pkgname%-git}.desktop" -t "${pkgdir}/usr/share/applications"
 	install -Dm644 "$(_get_project_dir)/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }
