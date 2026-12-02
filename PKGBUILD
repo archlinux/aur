@@ -1,5 +1,5 @@
 pkgname=dashbeam
-pkgver=0.7.2
+pkgver=0.7.3
 pkgrel=1
 pkgdesc="Peer-to-peer file and folder transfer app without cloud storage"
 arch=('x86_64' 'aarch64')
@@ -51,7 +51,7 @@ source=(
 )
 
 sha256sums=(
-  'c6bbb2100127ea7b8c6ba3bfda3ca7573c71764ff46522a92dd3b05361f14141'
+  '4a8a0a8acf9287bb3d2b3d4689bbce4fe5d23d3aaf6c3e9a61453fea519d28ed'
 )
 
 prepare() {
