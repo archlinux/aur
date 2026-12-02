@@ -1,6 +1,6 @@
 pkgbase = laneway-git
 	pkgdesc = A terminal board for Jira
-	pkgver = 0.24.1.r0.gfda0cd6
+	pkgver = 0.25.0.r0.g823c402
 	pkgrel = 1
 	url = https://github.com/cornedor/laneway
 	arch = x86_64
