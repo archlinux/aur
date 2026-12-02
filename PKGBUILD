@@ -10,8 +10,8 @@
 # der Starter meldet eine neue Version nur (signierte Liste, höchstens einmal am Tag, abschaltbar).
 
 pkgname=stargate-redial
-pkgver=0.1.8
-pkgrel=2
+pkgver=0.1.9
+pkgrel=1
 _patchtag=3374-rc3
 _patchzip=OldUnreal-UT2004Patch3374-Windows-d906d39a.zip
 _sga=Stargate_SG-1_-_The_Alliance-2005-12-15.7z
@@ -35,8 +35,8 @@ optdepends=(
   'wine: zweiter Weg zum Starten (stargate-redial --wine), wine-cachyos stellt es auch bereit'
   'gamemode: Leistungsprofil während des Spielens'
   'mangohud: Leistungsanzeige (stargate-redial --mangohud)'
-  'zenity: Abfrage der Nutzungsbedingungen beim ersten Start aus dem Menü'
-  'kdialog: Abfrage der Nutzungsbedingungen beim ersten Start aus dem Menü (KDE)'
+  'zenity: Abfrage der Nutzungsbedingungen beim ersten Start aus dem Menü, Fortschritt der HD-Texturen'
+  'kdialog: Abfrage der Nutzungsbedingungen beim ersten Start aus dem Menü, Fortschritt der HD-Texturen (KDE)'
   'libnotify: Hinweise beim Start aus dem Menü (auch: neue Version verfügbar)'
 )
 makedepends=('wine' 'unshield' '7zip' 'libarchive' 'openssl' 'xorg-server-xvfb')
@@ -64,12 +64,12 @@ noextract=(
 )
 sha256sums=('43e9182ae20bcbc0f6f4588fee6c1b336c261f1465403118a1973b09b1a22541'
             '16bd65fcf736163e1f00fbb9404a492489bea6869d87496dcd15c2fed4d96dd2'
-            '84bbcab1ce05c8ad348bd9e545ef00e8ba51a5ee95f9163fd51b8ae56ef19fa2'
-            '163b5b0a909acfe3515386e827b506f01211a43f368ef67b1f82b89b61a2ec5d'
+            '8ea662f721de3919fa39f7f0ad5e6a459125ca8674ac7e0e6c057d951e97f7a8'
+            'a77b748bd80d2f800f401cfac26bc9416d58750e2274d151721ccc457b09817b'
             'd70e15d5ceb479bb8443f2c0bcf2d8884f913a02033d7d8a8e33f80e622d47f4'
             '500ddf7957c8a132ab577b37e98256f5d1baa129c562da880de025c1fbca1633'
             'e80db2dad715a6c5adabe292d31ed54e11f4e9b99ca349827b50573b175891bc'
-            '07801e28c4f6934c0b6bb268b1bdfc50cfd6f40c6a3e29a6228c2fb06017e0b4')
+            '8ae29b026eec5290d5493474b99468fa8d1741d74def17f09ed39d9d0bca88cd')
 
 prepare() {
   bash "$srcdir/$_scripts/stargate-redial-build" verify-sig \
@@ -104,6 +104,7 @@ package() {
   install -Dm755 stargate-redial "$pkgdir/usr/bin/stargate-redial"
   install -Dm755 stargate-redial-build "$pkgdir/usr/lib/$pkgname/stargate-redial-build"
   install -Dm755 stargate-redial-update "$pkgdir/usr/lib/$pkgname/stargate-redial-update"
+  install -Dm755 stargate-redial-textures "$pkgdir/usr/lib/$pkgname/stargate-redial-textures"
   install -Dm644 stargate-redial.desktop "$pkgdir/usr/share/applications/stargate-redial.desktop"
   install -Dm644 stargate-redial.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/stargate-redial.svg"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
