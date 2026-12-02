@@ -2,8 +2,8 @@
 
 pkgname=gulchce-bin
 _pkgname=gulchce
-pkgver=782
-_commit=b1e2807edbad5921f6cd008e09c6ab344360cdb7
+pkgver=819
+_commit=302286d8a1ecda3a97a73fdaa7fd55accdb2af86
 pkgrel=1
 pkgdesc='OpenCE fork with experimental features such as Halo MCC custom maps (needs your own Xbox disc image)'
 arch=('x86_64')
@@ -36,9 +36,9 @@ source=("halo-linux-release-$pkgver.zip::$url/releases/download/build-$pkgver/ha
         "icon-512-$pkgver.png::$_raw/port/assets/icon/opence-icon.png"
         'gulchce.sh'
         'gulchce.desktop')
-sha256sums=('7f456a915df5688cb7ea952671aa6600d2d7055efeee771ced51901432e7701e'
-            'e3adf7ce919925b47a1aa071f39dce1c0a08a746194344d6910979bc266f9a2d'
-            '6beccb8c3b3164d3254191fdfabce0c33ea0d55568e746ba4aca1a7b9b3d4c6c'
+sha256sums=('20e805065c222591f5e12692cd07b42a52433ad3d2fafda4e40dc1605f380830'
+            'f4c4102db2b14d816655d9bfa84c4b925b065e2f15184ccd049e3f7af76b89b4'
+            '866613e96df1d103338b575ef729f258c9cd794b1eb68ff22f5690b2c114e71c'
             '800572a2fdb7ad2521522b2a0a11d31f13f8dd9183a4314ff0849209f8732509'
             '4bfa804c3d8ee9d382cf05d5446d2fc6b01b40d2a047b1b76d897c96f9a8c74d'
             '38858896b99ec6870cef42a0fbf70ec8e9818591e21a079552172301d6412f4b'
