@@ -1,0 +1,49 @@
+[Unit]
+Description=HuntDeck bug bounty scope tracker
+Documentation=https://github.com/mdpsec/huntdeck/tree/main/docs
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=huntdeck
+Group=huntdeck
+StateDirectory=huntdeck
+StateDirectoryMode=0700
+Environment=HUNTDECK_DATA_DIR=/var/lib/huntdeck
+Environment=HUNTDECK_LISTEN=127.0.0.1:8080
+EnvironmentFile=-/etc/huntdeck/huntdeck.env
+ExecStart=/usr/bin/huntdeck serve
+Restart=on-failure
+RestartSec=5s
+
+# HuntDeck keeps the database, the platform sessions and the browser profile in
+# its state directory; the only other thing it writes is the browser's cache,
+# in /tmp (private to this service).
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectProc=invisible
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+UMask=0077
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+# Deliberately left alone, because the login browser is a sandboxed Chromium:
+# - NoNewPrivileges, MemoryDenyWriteExecute: Chromium needs a sandbox (user
+#   namespaces or its setuid helper) and writable executable memory for its
+#   JIT.
+# - RestrictNamespaces, SystemCallFilter, PrivateDevices: it creates
+#   namespaces, and it wants /dev/shm and a display.
+# - PrivateUsers: it remaps the service to root, above which Chromium's own
+#   user namespace has nothing left to map.
+
+[Install]
+WantedBy=multi-user.target
