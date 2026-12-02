@@ -2,7 +2,7 @@
 
 _pkgname=kube-bench
 pkgname=$_pkgname-bin
-pkgver=0.16.0 # renovate: datasource=github-releases depName=aquasecurity/kube-bench
+pkgver=0.17.0 # renovate: datasource=github-releases depName=aquasecurity/kube-bench
 pkgrel=1
 pkgdesc="Checks whether Kubernetes is deployed according to security best practices as defined in the CIS Kubernetes Benchmark"
 url="https://github.com/aquasecurity/$_pkgname"
@@ -12,8 +12,8 @@ source=(
   "https://raw.githubusercontent.com/aquasecurity/kube-bench/v$pkgver/cfg/config.yaml"
 )
 arch=('x86_64')
-sha512sums=('a7cef26fc131f64ba2c147e4e5723248e26eea5d6e2500a72a0d8a2d5e696a0b79f8ce86d4443bf94cc56eba94b6b7662fe9939005bf58d0c4072e60f2b1f8c9'
-            'f7649312685889eb8be60743367a00d41b993588005080223cfb9866ee05e803c1d3a3226406130de7c324f1d93cc24a05aecabbd1e06a2da067324b7e59f6ae')
+sha512sums=('6e42527ec845ddc2938f50bb62e340198c3cd8df6a23aac6b8fce07219968b18b2f63f77739eaafbebe6b1418362ce2d7e6a55c24cddd5862a2216d669df9d95'
+            '93780a205d82c882bd596326c4212235a993c9a01dcfdd2a803c31d4e12a34d653915c600f26e2e3a31fe660c3043dc3dc56c12c11e2cbdaf3a8f098602c13d3')
 conflicts=("$_pkgname" "${_pkgname}-git")
 
 package() {
