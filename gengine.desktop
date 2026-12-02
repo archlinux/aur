@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Gabriel Knight 3 (G-Engine)
+Comment=Open-source engine for Gabriel Knight 3: Blood of the Sacred, Blood of the Damned
+Exec=gengine
+Icon=gengine
+Terminal=false
+Categories=Game;AdventureGame;
