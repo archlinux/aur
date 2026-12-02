@@ -2,7 +2,7 @@
 
 pkgname=caido-mcp-server-bin
 pkgver=4.7.0
-pkgrel=2
+pkgrel=3
 pkgdesc="MCP server for interacting with the Caido web proxy"
 arch=('x86_64' 'aarch64')
 url="https://github.com/c0tton-fluff/caido-mcp-server"
@@ -10,6 +10,7 @@ license=('MIT')
 provides=("${pkgname%-bin}=${pkgver}")
 conflicts=("${pkgname%-bin}")
 optdepends=('caido-desktop: local Caido instance for the MCP server'
+            'caido-cli: headless local Caido instance, an alternative to caido-desktop'
             'xdg-utils: opens the browser automatically when running "caido-mcp-server login"')
 install="${pkgname}.install"
 # The release binaries are already stripped; running makepkg's strip over them
