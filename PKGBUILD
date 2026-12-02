@@ -2,7 +2,7 @@
 # the AUR repository receives the rendered PKGBUILD and .SRCINFO.
 pkgname=sniplab
 _pkgname=snip
-pkgver=0.6.4
+pkgver=0.7.0
 pkgrel=1
 pkgdesc='Filesystem-native snippet library and terminal CLI'
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ source=(
   "$pkgname-$pkgver.tar.gz::https://github.com/gitkeniwo/snip/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz"
   "$pkgname-$pkgver.tar.gz.asc::https://github.com/gitkeniwo/snip/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz.asc"
 )
-sha256sums=('eef829c0fdd228b14f049f966b650a9fbf26f6e503a3d1ca66361ae1471556fc' 'SKIP')
+sha256sums=('368bc4c2b72d40d23d8f2d8838e404f0c31df6013c66a7c691f1508295d0a3a7' 'SKIP')
 validpgpkeys=('F5B9349D9BDA6EA3327F30BE1DB2F97660CA8B2D')
 
 build() {
