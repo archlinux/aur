@@ -1,0 +1,17 @@
+pkgbase = cretopass-bin
+	pkgdesc = Terminal password manager that keeps a tree of secrets in one age-encrypted file
+	pkgver = 1.1.2
+	pkgrel = 1
+	url = https://github.com/dmitrytuk/cretopass
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = cretopass
+	conflicts = cretopass
+	options = !debug
+	source_x86_64 = cretopass-bin-1.1.2-x86_64.tar.gz::https://github.com/dmitrytuk/cretopass/releases/download/v1.1.2/cretopass-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 8cdf477f761f800bbbd4d0f3e59bed037664fd34efe23137b2438958fd03646a
+	source_aarch64 = cretopass-bin-1.1.2-aarch64.tar.gz::https://github.com/dmitrytuk/cretopass/releases/download/v1.1.2/cretopass-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = 3ca00ef91d56a8d48724422037e5042ee179d35baf9053f0ec4e7c6dbfbc5a6f
+
+pkgname = cretopass-bin
