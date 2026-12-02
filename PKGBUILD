@@ -1,7 +1,7 @@
 # Maintainer: Rubin Simons <me@rubin55.org>
 
 pkgname=wibu-codemeter
-pkgver=9.10.8178.501
+pkgver=9.10.8197.502
 pkgrel=1
 pkgdesc="Wibu-Systems CodeMeter runtime, the license server for CodeMeter protected software"
 url="https://www.wibu.com/support/user/user-software.html"
@@ -37,11 +37,11 @@ backup=(
 # Wibu binaries are protected; do not modify them.
 options=(!strip)
 install=$pkgname.install
-_id=18348
+_id=18675
 _hash=8dba7ab094dec6267346f04fce2a2bcd
 source=("codemeter_${pkgver}_amd64.deb::https://www.wibu.com/support/user/user-software/file/download/$_id.html?tx_wibudownloads_downloadlist%5BdirectDownload%5D=directDownload&tx_wibudownloads_downloadlist%5BuseAwsS3%5D=0&cHash=$_hash"
         $pkgname.tmpfiles)
-sha256sums=('7cfb89652cca1f414d1e32d0585b1aea795c4d8d07d4141a535069f4cc008844'
+sha256sums=('187f011493bac26e18c657a5e9cc42f7dc6fbca39f5e67309fc54515243e6c96'
             'ba6133a11e73880c3a24b4a1b2ddccea76b9f41007f1bb56ab890502a96fca44')
 
 package() {
