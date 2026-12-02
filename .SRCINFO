@@ -1,14 +1,14 @@
 pkgbase = ttf-lxgw-zhisong
 	pkgdesc = 霞鶩緻宋。一款衍生於「IPAex 明朝」的舊字形寫法中文字型。A Chinese font derived from IPAex Mincho.
 	pkgver = 1.003
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/lxgw/LxgwZhiSong
 	changelog = changelog.txt
 	arch = any
 	license = custom:IPA
 	conflicts = ttf-lxgw-zhisong
-	source = ttf-lxgw-zhisong-1.003-CL-1.ttf::https://github.com/lxgw/LxgwZhiSong/releases/download/v1.003/LXGWZhiSongCL.ttf
-	source = ttf-lxgw-zhisong-1.003-MN-1.ttf::https://github.com/lxgw/LxgwZhiSong/releases/download/v1.003/LXGWZhiSongMN.ttf
+	source = ttf-lxgw-zhisong-1.003-CL-2.ttf::https://github.com/lxgw/LxgwZhiSong/releases/download/v1.003/LXGWZhiSongCL.ttf
+	source = ttf-lxgw-zhisong-1.003-MN-2.ttf::https://github.com/lxgw/LxgwZhiSong/releases/download/v1.003/LXGWZhiSongMN.ttf
 	source = LICENSE.md
 	source = LICENSE_CHT.md
 	sha256sums = 94e07344c2ca1cdd44a8a78fd93a270444f32dd7ebfc637a87261f3355ddd288
