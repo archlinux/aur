@@ -1,6 +1,6 @@
 pkgbase = vtplay
 	pkgdesc = Terminal video player in Rust & FFmpeg with Kitty, Sixel, Sextant, SRT subtitles, and .cube 3D LUT support
-	pkgver = 0.3.11
+	pkgver = 0.3.12
 	pkgrel = 1
 	url = https://github.com/VariousTrick/vtplay
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = vtplay
 	depends = libpulse
 	depends = gcc-libs
 	depends = glibc
-	source = vtplay-0.3.11.tar.gz::https://github.com/VariousTrick/vtplay/archive/refs/tags/v0.3.11.tar.gz
-	sha256sums = b1475410c623e124217c964143c1a2d34f1131f7208c0c19ed7cf21cbec7edc1
+	source = vtplay-0.3.12.tar.gz::https://github.com/VariousTrick/vtplay/archive/refs/tags/v0.3.12.tar.gz
+	sha256sums = ee7dd41eea5bc6ad8a3328bfadf88e400c8c06faa55c73151c0e2adbfff60aea
 
 pkgname = vtplay

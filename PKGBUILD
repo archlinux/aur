@@ -1,7 +1,7 @@
 # Maintainer: VariousTrick <wangfan00987@gmail.com>
 
 pkgname=vtplay
-pkgver=0.3.11
+pkgver=0.3.12
 pkgrel=1
 pkgdesc="Terminal video player in Rust & FFmpeg with Kitty, Sixel, Sextant, SRT subtitles, and .cube 3D LUT support"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('ffmpeg' 'alsa-lib' 'libpulse' 'gcc-libs' 'glibc')
 makedepends=('cargo' 'clang')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/VariousTrick/vtplay/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('b1475410c623e124217c964143c1a2d34f1131f7208c0c19ed7cf21cbec7edc1')
+sha256sums=('ee7dd41eea5bc6ad8a3328bfadf88e400c8c06faa55c73151c0e2adbfff60aea')
 
 prepare() {
     cd "$pkgname-$pkgver"
