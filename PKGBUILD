@@ -6,9 +6,6 @@ pkgrel=4
 pkgdesc='自用维护：开源 clean-room 版 Microsoft Excel 替代（电子表格），上游 storytold/gridcraft'
 arch=('x86_64')
 url='https://getartcraft.com/apps/gridcraft'
-# GitHub 下载加速镜像；换镜像可 makepkg GH_MIRROR=https://另一镜像/
-_gh_mirror="${GH_MIRROR:-https://ghfast.top/}"
-_gh_mirror="${_gh_mirror%/}/"
 license=('MIT' 'Apache')
 provides=("gridcraft=$pkgver")
 conflicts=('gridcraft' 'gridcraft-bin' 'gridcraft-git' 'ai.storyteller.gridcraft')
@@ -26,7 +23,7 @@ optdepends=('alsa-lib: sound support'
             'vulkan-driver: GPU rendering through Vulkan'
             'xdg-desktop-portal: native desktop integration and file dialogs'
             'cups: printing support')
-source=("${_gh_mirror}https://github.com/storytold/gridcraft/releases/download/v${pkgver}/gridcraft-${pkgver}-linux-x86_64.pkg.tar.zst")
+source=("https://github.com/storytold/gridcraft/releases/download/v${pkgver}/gridcraft-${pkgver}-linux-x86_64.pkg.tar.zst")
 sha256sums=('08622ad815deaa6559b8d0db7b8dc5d014544daf944fb1a9d03af79aa73d597d')
 
 package() {
