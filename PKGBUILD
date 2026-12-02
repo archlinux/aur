@@ -1,7 +1,7 @@
 # Maintainer: Kainoa Kanter <kainoa@t1c.dev>
 
 pkgname=eigenwallet-developertools-bin
-_pkgver="5.0.4"
+_pkgver="5.0.6"
 pkgver=${_pkgver/-beta./.}
 pkgrel=1
 epoch=
@@ -26,11 +26,11 @@ source=(
 	"https://github.com/eigenwallet/core/releases/download/${_pkgver}/orchestrator_${_pkgver}_Linux_x86_64.tar"
 	"https://github.com/eigenwallet/core/releases/download/${_pkgver}/rendezvous-node_${_pkgver}_Linux_x86_64.tar"
 )
-sha256sums=('7dc9d78e7bb309b488d13e456eca44cba63c97dc3f065dbba5e9c48b090fe92f'
-            'ce649ca0f98ceb84b52763d01ef968a30e542149eb659901164a0ca380417563'
-            'e126c4f2c78ffca420c9a62e002a8a26b5638b49a1a18e22228bff0909e0c9ac'
-            '096497b3ab85cc75bfb9581151595b1f921fd8632cd44406bf017c02de966481'
-            '941f83071922f0c2b24c871cc14e57e205c9face5cb240f85e95eae388545c44')
+sha256sums=('52fdb109d8ba897afb2910bade51fdd2294bc75513ad40d21a5895cdab96e7a2'
+            '1e3a380bff3ad237018748354888416910564108a0af7c2e1f7cee201f39a034'
+            '6ecf3155ffd15d5dfd5a91dd2dca756abade4782ea12c636201c699560fe4174'
+            'be589d193f6ad649cd2d86e2f6751b6540de8c4c3b407b06c63da68b3f32da0b'
+            'af54d5a13f8d72f37a3a694971ade10d9955b2eb55aaf60842ae6709de7298e5')
 validpgpkeys=()
 install="$pkgname.install"
 
