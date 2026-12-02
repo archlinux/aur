@@ -1,7 +1,7 @@
 # Maintainer: Jon Tsiros <jon@brightblock.ai>
 
 pkgname=hyprlayer-desktop-bin
-pkgver=0.9.1
+pkgver=0.9.2
 pkgrel=1
 pkgdesc="Native desktop app for spec-driven development with coding agents"
 arch=('x86_64')
@@ -18,7 +18,7 @@ options=('!strip' '!debug' '!emptydirs')
 _deb="Hyprlayer_${pkgver}_amd64.deb"
 source=("${_deb}::https://github.com/BrightBlock/hyprlayer-app/releases/download/v${pkgver}/${_deb}"
         "hyprlayer-server.service")
-sha256sums=('eb4062684a65740499e39769142cd1798a090cf82cef2d01b06274bdd4d95ae1'
+sha256sums=('03aefb1992f6cd7b7046a5b414e57801f68befc27b0acdc7af661f542acc4838'
             'e578119d5152948b1ba56576c36825d63bce9ad1266e1c8ac661365cd597adae')
 noextract=("${_deb}")
 
