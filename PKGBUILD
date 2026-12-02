@@ -22,11 +22,15 @@ optdepends=('dmidecode: memory module details'
 source=("$pkgname-$pkgver.deb::https://www.passmark.com/downloads/PerformanceTest_Linux_x86-64.deb"
 	'passmark-performancetest.sh'
 	'passmark-performancetest.tmpfiles'
-	'webkit-fixes.c')
+	'passmark-lsblk.sh'
+	'webkit-fixes.c'
+	'font-fix.c')
 sha256sums=('51d1c6774228f81cf9d9dba0c0a90d7756f3059cd5567e1f185d92ee6b226001'
-            'e575686fad679956f08cf6e17ba88357aa65efb558db65c1749b4d658c7df0cd'
-            '530ad9a730d4a0903ad9e4e358f8c333a22aca851ac703764deb4a6c77adea0f'
-            'c65ff211e70508d5b652c972ee3a471d8df57c0088deeb7ac510089c8f11038b')
+            '011f353c78bc64c461404e3b87b49c639e8cadf6cbc7affb60248558c8e0839d'
+            'c38c3b67f0ddad80be18e7d0ba18732dc6331f61be88d686211752486a17ddaf'
+            '78116b58bc2bbbca45e70b6a28fb92f026fc548d96f014688c0cf742f2ba40b7'
+            'e759c0f4844c06a2b8aba9efe32c4d4aa367d6278ee2b812e3912f55a01e124c'
+            'a58f39c4a6d56563a38d8ca5f030eec758a601c4fb543fa4de62fb48ffabf42d')
 
 prepare() {
 	bsdtar -xf data.tar.gz
@@ -35,16 +39,26 @@ prepare() {
 build() {
 	gcc $CPPFLAGS $CFLAGS $LDFLAGS -shared -fPIC -o webkit-fixes.so webkit-fixes.c \
 		$(pkg-config --cflags --libs webkitgtk-6.0)
+	gcc $CPPFLAGS $CFLAGS $LDFLAGS -shared -fPIC -o font-fix.so font-fix.c \
+		$(pkg-config --cflags --libs fontconfig freetype2)
 }
 
 package() {
 	local _app="$pkgdir/opt/passmark-performancetest"
+	local _lib="$pkgdir/usr/lib/passmark-performancetest"
 
 	# Read-only install; user data goes to the XDG dirs
 	install -d "$_app"
 	cp -r --no-preserve=ownership usr/local/share/PerformanceTest_V12/. "$_app/"
-	install -Dm755 -t "$_app" webkit-fixes.so
 	install -Dm644 -t "$_app" var/lib/PassMark/PerformanceTest12/userinfo12.dat
+
+	# Space Battle writes its result beside itself; keep it in /var/lib
+	ln -s /var/lib/PassMark/PerformanceTest12/PT_SpaceBattleResults.txt \
+		"$_app/BinaryPackages/00000242_PT_Unity_x86-64_linux/PT_SpaceBattleResults.txt"
+
+	# Our fixes; /usr is also visible inside the WebKit sandbox
+	install -Dm755 -t "$_lib" webkit-fixes.so font-fix.so
+	install -Dm755 passmark-lsblk.sh "$_lib/bin/lsblk"
 
 	install -Dm755 passmark-performancetest.sh "$pkgdir/usr/bin/passmark-performancetest"
 	install -Dm644 passmark-performancetest.tmpfiles "$pkgdir/usr/lib/tmpfiles.d/$pkgname.conf"

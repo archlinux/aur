@@ -38,10 +38,14 @@ pkgbase = passmark-performancetest-bin
 	source = passmark-performancetest-bin-12.0.17545.deb::https://www.passmark.com/downloads/PerformanceTest_Linux_x86-64.deb
 	source = passmark-performancetest.sh
 	source = passmark-performancetest.tmpfiles
+	source = passmark-lsblk.sh
 	source = webkit-fixes.c
+	source = font-fix.c
 	sha256sums = 51d1c6774228f81cf9d9dba0c0a90d7756f3059cd5567e1f185d92ee6b226001
-	sha256sums = e575686fad679956f08cf6e17ba88357aa65efb558db65c1749b4d658c7df0cd
-	sha256sums = 530ad9a730d4a0903ad9e4e358f8c333a22aca851ac703764deb4a6c77adea0f
-	sha256sums = c65ff211e70508d5b652c972ee3a471d8df57c0088deeb7ac510089c8f11038b
+	sha256sums = 011f353c78bc64c461404e3b87b49c639e8cadf6cbc7affb60248558c8e0839d
+	sha256sums = c38c3b67f0ddad80be18e7d0ba18732dc6331f61be88d686211752486a17ddaf
+	sha256sums = 78116b58bc2bbbca45e70b6a28fb92f026fc548d96f014688c0cf742f2ba40b7
+	sha256sums = e759c0f4844c06a2b8aba9efe32c4d4aa367d6278ee2b812e3912f55a01e124c
+	sha256sums = a58f39c4a6d56563a38d8ca5f030eec758a601c4fb543fa4de62fb48ffabf42d
 
 pkgname = passmark-performancetest-bin

@@ -7,10 +7,17 @@
 
 static const char *var = "WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS";
 
-// Do not preload into child processes
+// The launcher lists this library first; preload only the rest into
+// child processes
 __attribute__((constructor)) static void init(void)
 {
-    unsetenv("LD_PRELOAD");
+    const char *list = getenv("LD_PRELOAD");
+    const char *rest = list ? strchr(list, ' ') : NULL;
+
+    if (rest)
+        setenv("LD_PRELOAD", rest + 1, 1);
+    else
+        unsetenv("LD_PRELOAD");
     unsetenv(var);
 }
 
