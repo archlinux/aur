@@ -1,6 +1,6 @@
 pkgbase = ostt-bin
 	pkgdesc = Open Speech-to-Text: terminal app for recording and transcribing audio (prebuilt CPU binary)
-	pkgver = 0.0.36
+	pkgver = 0.0.37
 	pkgrel = 1
 	url = https://github.com/kristoferlund/ostt
 	arch = x86_64
@@ -14,17 +14,18 @@ pkgbase = ostt-bin
 	optdepends = wl-clipboard: clipboard support on Wayland
 	optdepends = xclip: clipboard support on X11
 	optdepends = mpv: better audio playback for `ostt replay`
-	provides = ostt=0.0.36
+	provides = ostt=0.0.37
 	conflicts = ostt
+	options = !debug
 	source = ostt.bash
 	source = _ostt
 	source = ostt.fish
-	sha256sums = de2a36070c295498fcffb293778e5c9b3983e7197d894005226c676918703061
-	sha256sums = f0758cba99f876f371448d14b7ac77043204b798a07063cfa77bfedbbb4abeb6
-	sha256sums = 086d92b388ff2d510eaef7941cde20682a151cd6f564ac6d942f8d4be73d841d
-	source_x86_64 = ostt-0.0.36-x86_64.tar.gz::https://github.com/kristoferlund/ostt/releases/download/v0.0.36/ostt-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = f8b42120375974b0344e2c2de3529aee744d9f41632265769bb7a6c1c777aebf
-	source_aarch64 = ostt-0.0.36-aarch64.tar.gz::https://github.com/kristoferlund/ostt/releases/download/v0.0.36/ostt-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = e9a98fedf96a81e3eb32ed0c13e041015adcba85342c9e6daddc368e7deab510
+	sha256sums = 8ef4733fbdeff4dfbcb176ee5b2975beb054916447e598b2d19ae2e04f37cc14
+	sha256sums = c7c9c737c3b74b260b7e90b83a2bba0c4439fb2b8220069dcd23513bb06eab95
+	sha256sums = 43c18893d7913b08c78eda92aeff17835426e39bcc6f908d8def49991ca1b606
+	source_x86_64 = ostt-0.0.37-x86_64.tar.gz::https://github.com/kristoferlund/ostt/releases/download/v0.0.37/ostt-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 479207a59aa77e79b5673137087010df19cdb5a9b1318d9923bebbe641e6b852
+	source_aarch64 = ostt-0.0.37-aarch64.tar.gz::https://github.com/kristoferlund/ostt/releases/download/v0.0.37/ostt-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = e64deded293f45bbd7ca48b1e0bc2dc94223c3e4d3fadcf783a07bab96767a79
 
 pkgname = ostt-bin
