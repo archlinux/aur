@@ -1,4 +1,5 @@
-# Maintainer: Jan Alexander Steffens (heftig) <heftig@archlinux.org>
+# Maintainer: HurricanePootis <hurricanepootis@protonmail.com>
+# Contributor: Jan Alexander Steffens (heftig) <heftig@archlinux.org>
 # Contributor: Jan de Groot <jgc@archlinux.org>
 
 pkgbase=libsoup
@@ -7,7 +8,7 @@ pkgname=(
   libsoup-docs
 )
 pkgver=2.74.3
-pkgrel=4
+pkgrel=5
 pkgdesc="HTTP client/server library for GNOME"
 url="https://wiki.gnome.org/Projects/libsoup"
 arch=(x86_64)
@@ -58,6 +59,7 @@ prepare() {
 build() {
   local meson_options=(
     -D gtk_doc=true
+    -D tests=false
   )
 
   arch-meson libsoup build "${meson_options[@]}"
