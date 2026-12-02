@@ -1,7 +1,7 @@
 # Maintainer: Syed Amer Gilani <syed.amer@gilani.eu>
 
 pkgname=truenas-mcp
-pkgver=1.0.0
+pkgver=1.0.2
 pkgrel=1
 pkgdesc='Model Context Protocol (MCP) server for TrueNAS'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('GPL-3.0-only')
 depends=('glibc')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('100e70f8ad9fe98524a7de3eb602f8a882bbce9aa5c3ea58f3852bf85dff4f5c')
+sha256sums=('c5c964bd44437a260b97ff9e246d310d9aee432454f9be490162ee3658d829eb')
 
 # cgo is left enabled so name resolution goes through glibc and `.local`
 # (mDNS) host names work, which the static upstream release binary cannot do.
