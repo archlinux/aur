@@ -1,14 +1,14 @@
 # Maintainer: asafelobotomy
 # Source build of a tagged release. The release workflow's `aur` job fills pkgver and the checksum.
 pkgname=uqview
-pkgver=0.1.6
+pkgver=0.2.0
 pkgrel=1
-pkgdesc='Fast image viewer for uQ: view, mark up and set as wallpaper'
+pkgdesc='Fast image and PDF viewer for uQ: view, mark up and set as wallpaper'
 arch=('x86_64' 'aarch64')
 url='https://github.com/asafelobotomy/uqview'
 license=('GPL-3.0-or-later')
-depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'qt6-imageformats' 'kimageformats' 'xdg-utils' 'gcc-libs' 'glibc')
-makedepends=('cargo' 'clang')
+depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'qt6-imageformats' 'kimageformats' 'poppler-qt6' 'xdg-utils' 'gcc-libs' 'glibc')
+makedepends=('cargo' 'clang' 'pkgconf')
 optdepends=('uq: Set as wallpaper, the uQ theme and the uQview page in uQ Settings'
             'qt6-wayland: native Wayland window'
             'glib2: move pictures on other drives to their trash (gio)')
@@ -16,7 +16,9 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # Keep !lto: makepkg's LTO flags make the cxx-qt C++ objects unreadable to the linker
 # (undefined reference to cxx_qt_init_crate_*), as in uq's PKGBUILD.
 options=(!lto)
-sha256sums=('ee3de5d3e5c4e1018f47b1c0a73e47eae340428e70d45970d0a7f6e742c8804e')
+sha256sums=('7746e4b26ddb8de7edc01007de68117658e4e4ec7b8ee4815a9a1f5ce30c6664')
+
+conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
 prepare() {
   cd "$pkgname-$pkgver"
