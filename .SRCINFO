@@ -1,6 +1,6 @@
 pkgbase = open-webui-desktop-bin
 	pkgdesc = User-friendly AI chat interface supports Ollama, OpenAI API (desktop client)
-	pkgver = 0.0.20
+	pkgver = 0.1.4
 	pkgrel = 1
 	url = https://github.com/open-webui/desktop
 	arch = x86_64
@@ -12,12 +12,12 @@ pkgbase = open-webui-desktop-bin
 	optdepends = xdg-desktop-portal: system theme detection via D-Bus portal
 	provides = open-webui
 	conflicts = open-webui
-	noextract = open-webui-bin_0.0.20_amd64.deb
+	noextract = open-webui-bin_0.1.4_amd64.deb
 	options = !strip
 	options = !debug
 	source = open-webui.sh
 	sha512sums = b0e3e1cf3645b1edbb9090c0a7463995312e876c05e3699d2625c6c055797fa6272e48fbe3904d3173b098be1242b5fb21c37ccc399166fd0db8e16f3c4a541e
-	source_x86_64 = open-webui-bin_0.0.20_amd64.deb::https://github.com/open-webui/desktop/releases/download/v0.0.20/open-webui_amd64.deb
-	sha512sums_x86_64 = 21d1454859cebbc7b7aeb75ed15e37828764cb7b66a3569859f297baaf5ec8448487bc9c5fc65cb82b56105772d90f0a4899d727882aa09bed0f8a86451a8534
+	source_x86_64 = open-webui-bin_0.1.4_amd64.deb::https://github.com/open-webui/desktop/releases/download/v0.1.4/open-webui_amd64.deb
+	sha512sums_x86_64 = e10103faf1d49afa0aa18014e1f734c9da15afed237b86d43e7c985e65d085539fc0616d4e5a47c3dd50f4e7d912e9a26081eea5684e6e68b5ce04eccab96f8a
 
 pkgname = open-webui-desktop-bin
