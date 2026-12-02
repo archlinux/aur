@@ -2,7 +2,7 @@
 _appname=qoder
 pkgname="${_appname}-ide"
 _pkgname='Qoder IDE'
-pkgver=1.42.1
+pkgver=1.42.2
 _electronversion=42
 pkgrel=1
 pkgdesc="AI native IDE for real-world software development."
@@ -32,7 +32,7 @@ source=(
     "qoder-ide.sh"
     "qoder-ide-512.png"
 )
-sha256sums=('be4cacee3e151e4bbfe216948c11a3d30706274ce5d515f7a68c37364882e13b'
+sha256sums=('e7ea55e1ee762c960c8006bd0724f3579cfae6b93f37c391ed21f8d1df8376ff'
             'd93359b3ca57aec94960975eec23b6412dc8fc0c5b5fcbce57bee0931e01ec61'
             '89bde062376feddc8a297d4a825eb1f1b230bc11643f3f94447ad2287ef51260'
             '9417ba033cfc980d6723978dc5fca100cbec6da78e5494f9e64960e4efec8c21'
@@ -54,13 +54,36 @@ _check_electron_version() {
 }
 prepare() {
     _check_electron_version
-    grep '"version":' "$(_get_app_dir)/resources/app/featureFlags.json" | awk -F'"version": "' '{print $2}' | awk -F',' '{print $1}' | tr -d '"' > "${srcdir}/.pkgver"
+    _flags="$(_get_app_dir)/resources/app/featureFlags.json"
+    # Upstream ships exactly one "version" entry here; the extraction below turns
+    # into garbage as soon as that changes, so fail loudly instead.
+    if [[ "$(grep -c '"version":' "${_flags}")" -ne 1 ]]; then
+        echo "ERROR: ${_flags}: expected exactly one version entry" >&2
+        return 1
+    fi
+    grep '"version":' "${_flags}" | awk -F'"version": "' '{print $2}' | awk -F',' '{print $1}' | tr -d '"' > "${srcdir}/.pkgver"
+    if [[ ! -s "${srcdir}/.pkgver" ]]; then
+        echo "ERROR: could not extract the application version from featureFlags.json" >&2
+        return 1
+    fi
+    if [[ "$(<"${srcdir}/.pkgver")" != "${pkgver}" ]]; then
+        echo "ERROR: featureFlags.json version '$(<"${srcdir}/.pkgver")' != pkgver ${pkgver}" >&2
+        return 1
+    fi
     sed -i -e "
         s/@electronversion@/${_electronversion}/g
         s/@appname@/qoder-ide/g
         s/@runname@/qoder-ide.js/g
     " "${srcdir}/qoder-ide.sh" "${srcdir}/qoder-ide.js"
     sed -i "s/\/usr\/share\/qoder-ide\///g" "${srcdir}/usr/share/applications/qoder-ide"*.desktop
+    # The launcher we ship lives in /usr/bin, so the rewritten Exec must not keep
+    # the upstream /usr/share prefix.
+    for _desktop in "${srcdir}/usr/share/applications/qoder-ide"*.desktop; do
+        if ! grep -qE '^Exec=qoder-ide([[:space:]]|$)' "${_desktop}"; then
+            echo "ERROR: ${_desktop}: Exec does not point at the packaged launcher" >&2
+            return 1
+        fi
+    done
     find "$(_get_app_dir)/resources/app" -type d \( -name "*win32*" -o -name "*darwin*" -o -name "*arm64*" \) -exec rm -rf {} +
 }
 package() {
