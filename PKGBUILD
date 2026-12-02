@@ -1,7 +1,7 @@
 # Maintainer: stsg
 
 pkgname=express
-pkgver=3.76.74
+pkgver=3.78.62
 pkgrel=1
 pkgdesc="Official Express App for Linux"
 arch=('x86_64')
@@ -23,7 +23,7 @@ optdepends=(
 )
 options=('!strip')
 source=("https://updates.express.ms/desktop/eXpress_${pkgver}_amd64.deb")
-sha256sums=('3f7491b1f1b4f0c67111b8113f7e6d4c347cc5d7600dafe23c14db0794a9a178')
+sha256sums=('c5dab4f3006b18ca7aa1f16594c0269df2a95c8d4e7d43c4b5716adc1efe2687')
 
 package() {
   tar -xf data.tar.xz --directory "${pkgdir}"
