@@ -2,7 +2,7 @@
 
 pkgname=easyeffects-bundy01-presets
 _origin=EasyEffects-Presets
-pkgver=3.1
+pkgver=3.2
 pkgrel=1
 pkgdesc="Community Presets for Easyeffects: Bose, Music, Serie&Film, Sony and TV&Docu"
 arch=('any')
@@ -15,7 +15,7 @@ depends=(
 	mda.lv2
 )
 source=("${_origin}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('a5962a7864786338ca9a313ff5523e8b6feaaf1f45aec486c808323e3d91625d')
+sha256sums=('51e50a9bad791d059f351c1f58f33d493c41fd5e1c4862594b7b39e755726098')
 
 package()
 {

@@ -1,6 +1,6 @@
 pkgbase = easyeffects-bundy01-presets
 	pkgdesc = Community Presets for Easyeffects: Bose, Music, Serie&Film, Sony and TV&Docu
-	pkgver = 3.1
+	pkgver = 3.2
 	pkgrel = 1
 	url = https://github.com/Bundy01/EasyEffects-Presets
 	arch = any
@@ -9,7 +9,7 @@ pkgbase = easyeffects-bundy01-presets
 	depends = easyeffects
 	depends = lsp-plugins-lv2
 	depends = mda.lv2
-	source = EasyEffects-Presets-3.1.tar.gz::https://github.com/Bundy01/EasyEffects-Presets/archive/refs/tags/3.1.tar.gz
-	sha256sums = a5962a7864786338ca9a313ff5523e8b6feaaf1f45aec486c808323e3d91625d
+	source = EasyEffects-Presets-3.2.tar.gz::https://github.com/Bundy01/EasyEffects-Presets/archive/refs/tags/3.2.tar.gz
+	sha256sums = 51e50a9bad791d059f351c1f58f33d493c41fd5e1c4862594b7b39e755726098
 
 pkgname = easyeffects-bundy01-presets
