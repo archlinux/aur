@@ -1,6 +1,6 @@
 pkgbase = glint-shot
 	pkgdesc = Fast screenshots for KDE Plasma Wayland, straight through KWin ScreenShot2
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/guitaripod/glint
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = glint-shot
 	depends = gtk4
 	depends = wl-clipboard
 	depends = libnotify
-	source = glint-shot-0.2.1.tar.gz::https://github.com/guitaripod/glint/archive/refs/tags/v0.2.1.tar.gz
-	sha256sums = 3ef400a28a2068d2ad5229ae87c42c924594605380a0761c393661a310c9a1c0
+	source = glint-shot-0.2.2.tar.gz::https://github.com/guitaripod/glint/archive/refs/tags/v0.2.2.tar.gz
+	sha256sums = 75e1c30aeb21c04849c9b4e7a6b04d472ca6621df42135e3b4ceb8d703b35731
 
 pkgname = glint-shot
