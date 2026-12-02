@@ -6,8 +6,8 @@ _appname=${_gitname}
 pkgname=${_appname}
 pkgdesc="A very fast find-and-replace utility"
 
-pkgver=1.0
-pkgrel=2
+pkgver=1.1
+pkgrel=1
 _gitversion=v${pkgver}
 
 arch=('x86_64')
@@ -25,7 +25,7 @@ makedepends=('anyzig')
 options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/archive/${_gitversion}.tar.gz")
-sha256sums_x86_64=('3952689b90e8e825befc757ec72a0a5e7884a7912e494402f9cda0796f1a13dd')
+sha256sums_x86_64=('765e0164dc2bc399d519befbf46c75398ce5df70e798a387094d94b8384e875f')
 
 
 _zig_build_command='anyzig 0.16.0'
