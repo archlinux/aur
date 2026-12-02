@@ -1,6 +1,6 @@
 pkgbase = stow-cm-nightly-bin
 	pkgdesc = Config manager (gnu-stow like) — nightly build
-	pkgver = 0.29.0+nightly+20261114+2+g493acb39
+	pkgver = 0.30.0+nightly+20261202+1+g353c6fd4
 	pkgrel = 1
 	url = https://github.com/someoneonsmile/stow-cm
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = stow-cm-nightly-bin
 	conflicts = stow-cm-bin
 	options = !strip
 	options = !debug
-	source_x86_64 = stow-cm-0.29.0+nightly+20261114+2+g493acb39-x86_64-linux-gnu.tar.gz::https://github.com/someoneonsmile/stow-cm/releases/download/nightly/stow-cm-x86_64-linux-gnu.tar.gz
+	source_x86_64 = stow-cm-0.30.0+nightly+20261202+1+g353c6fd4-x86_64-linux-gnu.tar.gz::https://github.com/someoneonsmile/stow-cm/releases/download/nightly/stow-cm-x86_64-linux-gnu.tar.gz
 	sha256sums_x86_64 = SKIP
-	source_aarch64 = stow-cm-0.29.0+nightly+20261114+2+g493acb39-aarch64-linux-gnu.tar.gz::https://github.com/someoneonsmile/stow-cm/releases/download/nightly/stow-cm-aarch64-linux-gnu.tar.gz
+	source_aarch64 = stow-cm-0.30.0+nightly+20261202+1+g353c6fd4-aarch64-linux-gnu.tar.gz::https://github.com/someoneonsmile/stow-cm/releases/download/nightly/stow-cm-aarch64-linux-gnu.tar.gz
 	sha256sums_aarch64 = SKIP
 
 pkgname = stow-cm-nightly-bin
