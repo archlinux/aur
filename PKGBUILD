@@ -2,7 +2,7 @@
 # Builds pinhole from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-pinhole
 _app=pinhole
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="A fast image viewer: zoom, filmstrip, photo details and slideshows"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcu
 optdepends=('wl-clipboard: copy images' 'glib2: move images to the trash' 'xdg-utils: show the folder and open map links')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('ae299221836fb6e2c329ee5c60c352bb59668c77ce441154a5485293861005c4')
+sha256sums=('82530a4c06f06879a9dc2cb62b7ecd1fe299919a6ba110b17c9adddb40bf5460')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
