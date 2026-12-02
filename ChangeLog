@@ -1,11 +1,197 @@
+Grafana Pyroscope 2.5.0 improves dataset lookup, compaction memory management, and time series queries. It adds tenant-scoped dataset deletion, temporary capture of incoming profiles, and object storage support for profile replay. This release also removes experimental server-side symbolization and changes how V2 compaction handles duplicate profiles.
+
+Notable changes are listed below. For the full diff, see the [2.5.0 changelog](https://github.com/grafana/pyroscope/compare/v2.4.0...v2.5.0).
+
+## Breaking changes
+
+* Removed experimental server-side symbolization, which was disabled by default. Before upgrading, remove the `symbolizer:` configuration block, the `symbolizer` target, and the `-symbolizer.enabled`, `-symbolizer.debuginfod-url`, `-symbolizer.max-debuginfod-concurrency`, and `-valdation.symbolizer.max-symbol-size-bytes` flags. Remove `symbolizer:` from per-tenant overrides as well. Retaining these settings prevents startup or runtime configuration reload. Debug-info upload and `profilecli debuginfo` remain available ([#5978](https://github.com/grafana/pyroscope/pull/5978)).
+* V2 compaction no longer deduplicates profile rows. Profiles submitted more than once are retained more than once. The `pyroscope_compaction_worker_duplicate_profile_rows_dropped_total` metric was removed. V1 compaction is unchanged ([#6097](https://github.com/grafana/pyroscope/pull/6097)).
+
+## Features and enhancements
+
+* Resolve datasets through each block's dataset index by default, including queries with a strict `service_name` matcher. The per-tenant flags remain available to restore the previous behavior ([#5986](https://github.com/grafana/pyroscope/pull/5986), [#5997](https://github.com/grafana/pyroscope/pull/5997), [#5998](https://github.com/grafana/pyroscope/pull/5998), [#6163](https://github.com/grafana/pyroscope/pull/6163)).
+* Add an optional memory budget for concurrent compaction jobs with `-compaction-worker.job-byte-capacity`. The budget is disabled by default ([#5988](https://github.com/grafana/pyroscope/pull/5988)).
+* Read compaction source block metadata from object storage. The `-compaction-worker.metadata-source` setting is now a deprecated no-op ([#6053](https://github.com/grafana/pyroscope/pull/6053), [#6098](https://github.com/grafana/pyroscope/pull/6098)).
+* Allow administrators to delete a service's datasets from compacted V2 blocks without deleting unrelated tenant data ([#5837](https://github.com/grafana/pyroscope/pull/5837)).
+* Add temporary, opt-in capture of incoming Connect pprof profiles in V2 storage deployments, with expiry, sampling, size limits, and `profilecli admin profile-dumps` commands to inspect and extract captures ([#5689](https://github.com/grafana/pyroscope/pull/5689)).
+* Add object storage input and output to `profilecli replay`, and allow replayed profiles to receive additional labels ([#6133](https://github.com/grafana/pyroscope/pull/6133)).
+* Add time series anomaly analysis for spikes, drops, and sustained changes, and prioritize anomalies by total resource usage ([#5787](https://github.com/grafana/pyroscope/pull/5787), [#5820](https://github.com/grafana/pyroscope/pull/5820)).
+* Add a separate experimental query-backend timeout for asynchronous queries, defaulting to two minutes ([#6000](https://github.com/grafana/pyroscope/pull/6000)).
+* Reduce allocations and row scanning during time series and span heatmap queries ([#6138](https://github.com/grafana/pyroscope/pull/6138), [#6139](https://github.com/grafana/pyroscope/pull/6139), [#6140](https://github.com/grafana/pyroscope/pull/6140), [#6148](https://github.com/grafana/pyroscope/pull/6148), [#6151](https://github.com/grafana/pyroscope/pull/6151)).
+* Reduce object storage reads for block metadata and limit retained index buffers and label snapshots during compaction ([#5985](https://github.com/grafana/pyroscope/pull/5985), [#5984](https://github.com/grafana/pyroscope/pull/5984), [#5983](https://github.com/grafana/pyroscope/pull/5983)).
+* Add query planning and processing diagnostics, including backend work estimates and in-flight estimated bytes ([#5796](https://github.com/grafana/pyroscope/pull/5796), [#5846](https://github.com/grafana/pyroscope/pull/5846), [#6072](https://github.com/grafana/pyroscope/pull/6072)).
+
+## Bug fixes
+
+* Accept valid OTLP profiles while reporting malformed profiles through `partial_success` ([#5924](https://github.com/grafana/pyroscope/pull/5924)).
+* Decode resource and scope attributes stored in the OpenTelemetry profiles dictionary ([#5857](https://github.com/grafana/pyroscope/pull/5857)).
+* Make metastore block registration idempotent and honor `SkipPrefix` on an iterator's initial seek ([#6054](https://github.com/grafana/pyroscope/pull/6054), [#5836](https://github.com/grafana/pyroscope/pull/5836)).
+* Preserve source symbol lines during merging and clear pooled tree selector state before reuse ([#6081](https://github.com/grafana/pyroscope/pull/6081), [#6080](https://github.com/grafana/pyroscope/pull/6080)).
+* Refresh query-backend DNS discovery without reconnecting existing clients ([#5864](https://github.com/grafana/pyroscope/pull/5864)).
+* Include the final shard when falling back through a segment-writer parent ring ([#5757](https://github.com/grafana/pyroscope/pull/5757)).
+* Preserve full profiles in asynchronous `profilecli` queries and report profile upload file-read errors ([#5956](https://github.com/grafana/pyroscope/pull/5956), [#6067](https://github.com/grafana/pyroscope/pull/6067)).
+* Reject non-finite time series steps, recycle query iterator results consistently, and deduplicate time series annotations to bound response size ([#5794](https://github.com/grafana/pyroscope/pull/5794), [#6146](https://github.com/grafana/pyroscope/pull/6146), [#5816](https://github.com/grafana/pyroscope/pull/5816)).
+* Display UTF-8 label names correctly in the query bar ([#5839](https://github.com/grafana/pyroscope/pull/5839)).
+* Validate the tenant parameter used by query diagnostics and avoid including string contents in invalid UTF-8 errors ([#6112](https://github.com/grafana/pyroscope/pull/6112), [#5834](https://github.com/grafana/pyroscope/pull/5834)).
+* Handle Helm `extraCustomEnvVars` as a list ([#6135](https://github.com/grafana/pyroscope/pull/6135)).
+
+## Security updates
+
+* Update the build toolchain to Go 1.26.11 and `golang.org/x/crypto` to v0.59.0 ([#6170](https://github.com/grafana/pyroscope/pull/6170), [#6091](https://github.com/grafana/pyroscope/pull/6091)).
+* Update `github.com/klauspost/compress`, `github.com/go-jose/go-jose/v4`, `golang.org/x/net`, `github.com/andybalholm/brotli`, and `github.com/getkin/kin-openapi` for security fixes ([#6055](https://github.com/grafana/pyroscope/pull/6055), [#5961](https://github.com/grafana/pyroscope/pull/5961), [#5969](https://github.com/grafana/pyroscope/pull/5969), [#6015](https://github.com/grafana/pyroscope/pull/6015), [#5931](https://github.com/grafana/pyroscope/pull/5931), [#5831](https://github.com/grafana/pyroscope/pull/5831)).
+* Update UI Undici and Vite dependencies and refresh container certificate trust images ([#6035](https://github.com/grafana/pyroscope/pull/6035), [#5872](https://github.com/grafana/pyroscope/pull/5872), [#5989](https://github.com/grafana/pyroscope/pull/5989)).
+
+## Documentation updates
+
+* Clarify legacy V1 guidance and V2 storage paths, including V2 microservices deployment with Helm ([#5812](https://github.com/grafana/pyroscope/pull/5812), [#6117](https://github.com/grafana/pyroscope/pull/6117)).
+* Expand .NET and Rust SDK guidance and explain namespace labels for profile correlation ([#6002](https://github.com/grafana/pyroscope/pull/6002), [#6096](https://github.com/grafana/pyroscope/pull/6096)).
+* Correct Alloy pod sampling labels, clarify Helm `extraArgs`, and repair documentation links ([#5813](https://github.com/grafana/pyroscope/pull/5813), [#5786](https://github.com/grafana/pyroscope/pull/5786), [#5992](https://github.com/grafana/pyroscope/pull/5992)).
+
 ## Changelog
-* 4896fecbd05d21892fcbac13e4cb76d970cd394d chore(deps): lock file maintenance (#6108)
-* 13ad1de0422b6eb86ef0c9da7ba599273d00ef67 chore(release): prepare v2.4.4 (#6116)
-* 8438da5fb70e394ad24a2309e65839d358c2af29 fix(deps): update OpenTelemetry to v1.47.0 (release/v2.4) (#6102)
-* 421384f080909623abaeba8563c40b9416261693 fix(security/unknown/): update module github.com/klauspost/compress to v1.20.2 [security] (#6056)
-* f4063745e41e31e9270806f49d151abb82f939ef fix(security/unknown/): update module golang.org/x/crypto to v0.59.0 [security] (#6093)
-* f5d28fdee2fa348af621d2255bc8e31622a05050 fix(security/unknown/api): update go toolchain directive to v1.26.11 [security] (#6085)
-* fdb6a9c6aa3f0134ef251a9f87bcfc729416674f fix(security/unknown/lidia): update go toolchain directive to v1.26.11 [security] (#6086)
+* 8819294c84e18e4a09bd0864a83a2c531880279a  model: index the children of wide nodes in StacktraceTree (#5759)
+* 9fd22405bb330c6c600d0d2e5ed4806102516636 Deduplicate time series annotations to bound response size (#5816)
+* 86dbe096b30a4b39f5759029c7fc58edac99184f Limit pooled index buffer capacity (#5984)
+* 161eb4d64e72e74e1fb8d987297f84950efc364b Refresh query-backend DNS discovery without reconnects (#5864)
+* 7f2603f41c8c8896ca6cd42d71c0bdaa315064ff Remove server-side symbolization (#5978)
+* 7a7ebf9478e8f7f786cffc25854ab7d9c013bd7a Update golang version to 1.26.10 (#5885)
+* ddfc99b460bb87775ab376f90a3c2ffe91be29f4 [Docs] Update SDK docs for .NET and Rust as well as Profile types (#6002)
+* 1751dc41190249f24ded056e9d76eea734ada66a build: reduce dependencies compiled by clean builds (#6042)
+* 2190046c59e3693db3ece25f0782b06584021353 chore(deps): bump github.com/andybalholm/brotli from v1.1.1 to v1.2.7 (#5931)
+* 1c2d4d6b22cd88984232460fd966465ae7ac11d6 chore(deps): lock file maintenance (#5632)
+* 5425510d404cbeb24be76181fa1d3fb5bae2b591 chore(deps): pin dependencies (#5821)
+* 764963dc2d95d19455b8f26d6732d5354b204622 chore(deps): update actions/checkout digest to 11d5960 (#5822)
+* b8a0f7e443d08611391c3c1481b162c109fa3e00 chore(deps): update actions/download-artifact action to v8.0.2 (#5828)
+* 222c1720ac4cbcd3f2678204add6f277c9527a84 chore(deps): update actions/setup-go digest to 924ae3a (#5823)
+* 458e9335cd4706eae92154d05df3d7e5af7a6532 chore(deps): update actions/upload-artifact action to v7.0.2 (#5829)
+* 6a8d999c53fb88a6775ab18e6d3fdb777b148290 chore(deps): update azure/setup-helm action to v5.0.1 (#5830)
+* 11af8bce87c1c7f5b281334409a6bbe2e02bbccf chore(deps): update ca trust base images [security] (#5911)
+* 1199287077052ea533652a7851d5cc9e90a83d14 chore(deps): update ca trust base images [security] (#5946)
+* d1129f97b785d2856a65184b286456fdfc2e8c9b chore(deps): update ca trust base images [security] (#5989)
+* aa5ba7f19c8a9a2921a8aa35b1baf65c36214ddc chore(deps): update dependency @vitejs/plugin-react to ^6.1.0 (#5852)
+* d0c7e20ade3c342f9b29bb1afa85918bf7c63ab6 chore(deps): update distroless runtime images (#5886)
+* c475c9c1da6ae51857b070887a48bc314eafff3b chore(deps): update github.com/coreos/pkg digest to bbd7aa9 (#5824)
+* 9420f617321539398b36196688266766237c8552 chore(deps): update github.com/prometheus/client_golang/exp digest to 2b01b52 (#5844)
+* 77e1dc599d920a9f6691537e4352993d9aff3eb0 chore(deps): update go-openapi packages (#5990)
+* 7d2fb02bef81715dfb8b7bd54bf1660272563b6e chore(deps): update google.golang.org/genproto digest to 2ffab32 (#6018)
+* cc09568bf0c791da40e3078332a2cbecee353c8f chore(deps): update google.golang.org/genproto digest to 4341edf (#5845)
+* 7859b55887a6a4016ab2e484b815227042cecfa0 chore(deps): update google.golang.org/genproto/googleapis/rpc digest to 2ffab32 (#6019)
+* b48d4b0b15a4fcb2d2fed474088f26355fbdb8b9 chore(deps): update google.golang.org/genproto/googleapis/rpc digest to 4341edf (#5847)
+* 0cf6bbf1798ccb20b3f71af462d0d56e70cffedd chore(deps): update module github.com/knadh/koanf/providers/confmap to v1.0.1 (#5957)
+* 860667b6e37f0f31dba595bc38ee5b6870c594e8 chore(deps): update module github.com/mattn/go-colorable to v0.1.16 (#5958)
+* 6e6950b983233fd8488836e5ac77ae8996d8f6cf chore(deps): update module github.com/mattn/go-runewidth to v0.0.31 (#5960)
+* a6ebb1f2fa98fa0bfeccceb6728277476d317ac4 chore(deps): update module github.com/oasdiff/yaml3 to v0.0.16 (#5991)
+* b04ce8f04dc943709168f53ed9fc08d868ca0947 chore(deps): update module github.com/pb33f/ordered-map/v2 to v2.3.2 (#5965)
+* eeb93ee4cb49bf7e6f401e0a0c7054cc27f85284 chore(deps): update module github.com/philhofer/fwd to v1.2.1 (#5971)
+* 3ac98f34a4c4bb8dd398ed35b7017cf269d8a83f chore(deps): update module github.com/pierrec/lz4/v4 to v4.1.33 (#5972)
+* ffcae19fa96f270f67a9fa4bb540a4c9f3a91388 chore(deps): update sigs.k8s.io/json digest to 11ed52e (#5826)
+* b4a6820936c6b8861279706f6d595a25540b6647 chore(deps): update ubuntu:26.04 docker digest to 6a06111 (#6020)
+* 2290832d649f9ce34bbd690be6e4c58afb160720 chore(deps): upgrade dskit, raft, raft-wal, memberlist, and serf (#5982)
+* 3f325c57fecd54cea65c1536e0e4d0d4f61ae426 chore(examples): update examples (#5807)
+* 43c6020b952cffafd3cbe6461c903fcdef3822f2 chore(examples): update examples (#5818)
+* 7fdf81908ba47976483ca63897abaa3eccd85bfc chore(examples): update examples (#5901)
+* 747b56a61849e8125f5ac1692a7caa1c8b77f6ed chore(examples): update examples (#5918)
+* 1f6ee3f7f22043ed403a436ccd9efd12181b0438 chore(examples): update examples (#5928)
+* 4d2d1e0df1a801a6d5bddd4647cb4907c87641e7 chore(examples): update examples (#5981)
+* 066ceb2e1150d11a77449942f54d9ce9335f55ea chore(examples): update examples (#6014)
+* eb5762b604ef0dd30561c8d80857cb52dd8267ff chore(examples): update examples (#6052)
+* 91d06ccdf18533dbf344220feae2f157a806f4f0 chore(examples): update examples (#6064)
+* 85b997986bfee2b848f7f63fb9e497285967c800 chore(examples): update examples (#6078)
+* d239b3908c381cab1b63b0bcd80ee025b0f14f63 chore(examples): update examples (#6136)
+* 6f7bb2c9953900c6fb68c258601d3b6bfa5d3060 chore(examples): update examples (#6161)
+* d80443fc3faa1c1f28ccf2e3d26ed8f5a7f9d8fc chore(examples): update examples (#6166)
+* 2988a37b8abb2b6a830c9e21ce0e1ceee191e213 chore(helm): release chart 2.4.0 (#5801)
+* 8f3e69acc5465f2ac9f8365a46df69c2e9fdb36d chore(helm): release chart 2.4.4 (#6122)
+* 4ba0467a9810bf5a5248e06ff8b7ef79fa8fb1da chore(helm): release chart and app version 2.4.2 (#5939)
+* 3ab0bc0d101cfe4fd7ad64de520a8b5db1a8f70a chore(helm): release chart and app version 2.4.3 (#6041)
+* 71f519dc1e45d751096ae147980c967fd5ab9c62 chore(release): prepare v2.5.0 (#6167)
+* 448bda4865330f8e57afba5520956ede66732c1f chore: publish patch release notes and Helm chart 2.4.1 (#5899)
+* 4f81f45d1ec50cf2ff7619d016fbe2284fbe726c chore: remove frontend Corepack dependency and use Node.js 26 in workflows (#5940)
+* 470760f6b44295b793086105ab9a494a2257db76 chore: update Renovate release branches for v2.4 (#5797)
+* fb80d7a29b24d4dc2d0a478472478e69b54ff78a chore: update build image and Ruby profiling examples (#5945)
+* 5b8600b60cc0a247f34c52b13e4bb797bf3983bc chore: update frontend Docker image to Node.js 26.12.1 (#5934)
+* 970ede2630f7b66fd688f66d3b69bea523310fea chore: update parquet-go to v0.32.0 (#5953)
+* 6eaddfaf40334c9e16d45d7fcc944d6b685f6cba chore: use golangci-lint fmt in make fmt (#5853)
+* 77492a1c3bff8caa68d3fdddb1744adc97f38498 compaction: stop deduplicating profile rows in v2 (#6097)
+* 7bc8629bc3294bb1afb0336221cfd924fd7575e1 compactionworker: budget concurrent jobs by estimated memory usage (#5988)
+* eb6700fd5fcd50f1d2feac1356de9eccd02f2f59 docs(dotnet): mark .NET Framework 4.7, 4.8 and IIS as supported on Windows (#5868)
+* cd1cd7d68406f6aba49dbeb0f8f3ada652a3c189 docs(helm): clarify extraArgs configuration (#5786)
+* aff155940e2e02e795e29bdef5a59ec14b1ea449 docs(helm): deploy v2 components in microservices mode (#6117)
+* ec64d30b1ec58b49b8d8ad0af06cd56124829e32 docs: add release notes for v2.3.4 and v2.4.2 (#5935)
+* 6c206113614e7fd8b5a0b0a36ca613cca1f907f8 docs: add v2.3.5 and v2.4.3 release notes (#6040)
+* 30c686eb7ed9e3fbadb8e1ae8a259240dd14caf4 docs: add v2.3.6 and v2.4.4 release notes (#6121)
+* 2ab9a5c1881fde1fd96c02fcc79c9b5f34c1a9a6 docs: add v2.4 release notes (#5799)
+* 065c94da7366e975a914d777534b737ca5a2e609 docs: distinguish legacy v1 guidance from v2 storage paths (#5812)
+* 789fac62c43b259f334a887eb09c548b639d1bc2 docs: explain namespace labels for profile correlation in SDK guides (#6096)
+* 2ae96276ceb51fe9e6303578ec4d1640e8e186a9 docs: fix dead links in docs, examples and Helm chart (#5992)
+* cac706ccc769e8d76b8532fe6fafa94ae3c60596 docs: make Alloy pod sampling use Kubernetes discovery labels (#5813)
+* 99626c0d8049cb27ee68cc79eb391c682ba05c66 docs: note that main, weekly and release branches require a PR (#6034)
+* fea6810d03f621b7cfef7358ba34739c4beb5503 docs: updates the list of contributors in README (#6007)
+* fb6bebcffb6bd99381794941ccbcd94b60185eac docs: updates the list of contributors in README (#6164)
+* d5d482400dfcdae16e1d720ff70228f446d2c5d2 expose compaction metric for duplicated dropped profile rows (#5996)
+* 2ee5aca84b0f046e65dbfc7dc80cecb2ec59897c feat(compaction): always read block metadata from object storage (#6098)
+* 25eb272bfff8c158923f2156623bc7bfed07d2d5 feat(compaction): read block metadata from object storage by default (#6053)
+* c08b465deffd48cd8bb87b6cea2cf8643dfc21bd feat(frontend): add per-tenant flag to always use the dataset index (#5986)
+* 646087a6f6923f14573d3b67f02b964ae019f4ac feat(frontend): resolve datasets from the dataset index by default (#6163)
+* a6f1e6c5af27d76207b4932e2ce3eef3acf1edc4 feat(metastore): add tenant-scoped dataset deletion (#5837)
+* c98dd6faa589dad2e68746d8b7130d7df9cfeffc feat(metastore): prune shards by service_name for dataset index lookups (#5997)
+* f796dfbc350ac982042af65a9f8b8ec4caf3a9e0 feat(profilecli): replay dumps in object storage and extra labels on replay push (#6133)
+* ab8b3f6f50c60e0e72632ca9dcffeafc219ee470 feat(query-frontend): emit planned backend work metrics (#5796)
+* 12ec299dcf1e549b875d5d014b8aebb4779fd8dc feat(querybackend): Allow a separate query-backend timeout for async queries (#6000)
+* dc607c741c48dea1799a5404671bfdf86d58e1e4 feat(querybackend): resolve service_name datasets from block metadata (#5998)
+* 4922dee89f39cfafe0e1a001fd50d196aecbbba6 feat(queryfrontend): track backend processing, backoff and unaccounted time (#5846)
+* 054fc87f23de5304713579052b5ad74780cba522 feat: add inflight profile dumping for Connect pprof (#5689)
+* 2a9c06f4049f386243c3ff08b00699f6a89b75da feat: analyze time series anomalies (#5787)
+* 6ec11a590912a4ff03b7e243bb4bd939387027ab feat: prioritize time series anomalies by total resource usage (#5820)
+* 0e01e3e853565a1fb248a5cbc86d71f295b0dcfd feat: record client capabilities as span attributes (#5810)
+* 1341b503894c5678ab40b61a46346fad5c6a6ce0 fix(ci): reuse the open examples update PR (#6047)
+* c35f01d2e0864a0a69013bdf9ff24b9399ce3296 fix(compaction): bound retained label snapshots to each series (#5983)
+* caccd82228914a801e05bb6c0e8480df902701af fix(compactor): adjust pyroscope_compaction_size_bytes histogram buckets (#6043)
+* 0be75caf82ea927823ac98f9892345fa3bd0da63 fix(deps): update github.com/google/pprof digest to dbd0ed3 (#6021)
+* c8d802f9cb7dc2ee41a79910d828728987bdcff5 fix(deps): update golang.org/x/exp digest to f0251eb (#5850)
+* 702b5cbcf9c7f4246ae97695a44ca6e2b99ab86f fix(deps): update google.golang.org/genproto/googleapis/api digest to 4341edf (#5851)
+* a4057ba8512ba3eb601521b05526d0b504edbba7 fix(deps): update undici to 8.12.3 (#6035)
+* d243f9aa96382106aa303eb40808e888e393760e fix(examples): build real server binary in Rust rideshare image (#6120)
+* 8df1a8e2cf234f6a9c77c15c4edb4b5d7e28a22d fix(examples): match ruby/X.Y.Z tags in the examples updater (#5809)
+* a18e8b6ebaa4bf7df647706eccf5a719283e1eef fix(examples): pin to Alloy dev build (#5871)
+* ec0a6586896a0d69a494efd57334fcbd07097fc6 fix(examples): revert to grafana/alloy:latest (#6119)
+* 0ccde2f95a7536fe6e7cd625da92696312905247 fix(helm): handle extraCustomEnvVars as list instead of map (#6135)
+* cb1b516580b6d734cb42f39ce63843e19b215016 fix(metastore): honor SkipPrefix on initial Seek in CursorIterator (#5836)
+* 4494587bdbee6d25c290f84866c71a1f670e3d2f fix(metastore): make block registration idempotent (#6054)
+* fbccbb243daef92e50eb1bfd15ea84086895b6e2 fix(otlp): ingest valid profiles and report malformed ones via partial_success (#5924)
+* cd207ad44455631ef2888a14abbb4d56a6a54354 fix(phlaredb): close test RPC streams before server shutdown (#5838)
+* 943cc1dc733f3abc9ca4a2d39c695e5ab557a06d fix(profilecli): preserve full profiles in async queries (#5956)
+* 3a326fa0f6e84909e9b5a0d1fa63b6cd35e8ebb1 fix(profilecli): report profile upload file read errors (#6067)
+* 118b207a9a74115fbe91122065b19b9437b9b0b8 fix(query): recycle iterator results consistently (#6146)
+* 0b3f1da8c9e4d723c1682271441096564d39e62b fix(query-diagnostics): validate the tenant query parameter (#6112)
+* e10581661a50948c0eb0502327d6a53c83b3ddad fix(querybackend): use small repeated-row batches for span heatmaps (#6139)
+* 8551b4c8ee8853542fdfddae6e55691b4c425c36 fix(queryfrontend): correct estimation accuracy ratio help text (#5805)
+* cbbf2a6053734ae00c640e16cf254808f1e5ef84 fix(queryfrontend): reject non-finite SelectSeries steps (#5794)
+* 324bd6df5b469da61e4ed427bb08537b6b364c38 fix(security): update golang.org/x/net to v0.62.0 in api module (#6015)
+* 0cb40c5fb35174a4f9f23fbd63f5dc7f040d6101 fix(security/high/): update module github.com/getkin/kin-openapi to v0.149.0 [security] (#5831)
+* d5f6c25e8e3495e89c9d5c71f3787da970faed2e fix(security/high/): update module github.com/go-jose/go-jose/v4 to v4.1.6 [security] (#5961)
+* 5bf809eeebdffc2d38a03c2c25b273e53f13c532 fix(security/high/ui): update dependency vite to v8.2.4 [security] (#5872)
+* 67058695000a93a23303ff48b830b5f1ef45a653 fix(security/unknown/): update module github.com/klauspost/compress to v1.20.2 [security] (#6055)
+* 5525df76835507afff1285d4cad85be62daf1cff fix(security/unknown/): update module golang.org/x/crypto to v0.59.0 [security] (#6091)
+* a92b8e47871f74a7755ad877e0dcbe25f8fc0b67 fix(security/unknown/): update module golang.org/x/net to v0.62.0 [security] (#5969)
+* d90f37a3fa982e5aab210e9195ecb74a60f19a5d fix(security/unknown/api): update go toolchain directive to v1.26.11 [security] (#6082)
+* 88c6d288c1048902e69b9f183d9a95e25ed9e13c fix(security/unknown/lidia): update go toolchain directive to v1.26.11 [security] (#6083)
+* bb1e30977ac4413170c86b3934d514e9db27105d fix(segmentwriter): visit the last shard of a parent ring in the fallback iterator (#5757)
+* 10c3d6bce8bae05ff2d80a215937a990b4ddde0f fix(symdb): clear pooled tree selector state (#6080)
+* 1756ad83adf9879c02db5d93291c6c376a84d652 fix(symdb): preserve source symbol lines during merging (#6081)
+* 1df994c495301ee8766ec60a05580fb8fd1ffbaa fix(ui): show UTF-8 label names in the query bar (#5839)
+* 929d0ce6bf053358cf89c68d5dc46c5e11c2f7de fix(validation): do not include string content in invalid utf8 error (#5834)
+* dc35421866615cefb34059de100f1f8865cc236a fix: resource and scope attributes encoded through the profiles dictionary (#5857)
+* ad4f173a0934ee4eaecb133ad6752f064c9d3cfa fix: return no series when every requested label name is filtered (#5840)
+* a921e9e49a77a50725497a2dbd5acab3d8ccbc82 fix: update Go to 1.26.11 for security fixes (#6170)
+* 73d39aaa9d321afa1ad3e4ebd7dea0e6df04cf27 perf(block): read block metadata in a single range read (#5985)
+* 855af8c7559b38324f4d4a0658cb5d555a311e19 perf(query): avoid boxing rows when extracting row numbers (#6151)
+* d097518242df8e982fb9ae5c429d9fca8a2ea530 perf(querybackend): bucket time series before building dataset reports (#6138)
+* 137dd5620dad55e64af3285cda7e0bd81fecc962 perf(querybackend): skip spanless row groups in span heatmaps (#6140)
+* 5c52f6fc4e54034d960119df2ba9bb2ff177254f perf(timeseries): reuse Value during range bucketing (#6148)
+* abe2bcf09a071a0c8e45863cddd7c9161ee7363a perf: dictionary encode profile annotations (#6153)
+* 2cfc858b99c135c90a764a09e69a8be58aab15d5 querybackend: track in-flight estimated bytes (#6072)
+* 4f91bcaf9d9df45f48f142d68119024f105c4aec test(delayhandler): freeze clock in TestGRPCHandler to fix flake (#5819)
+* d64993ec375fb7f9f728b1afdcc6cdf7f80ab063 tools: update otel-ebpf example images (#5920)
 
 As always, feedback is more than welcome, feel free to open issues/discussions.
 You can reach out to the team using:
@@ -20,7 +206,7 @@ You can reach out to the team using:
 - [grafana/pyroscope](https://hub.docker.com/r/grafana/pyroscope/tags)
 
 ```bash
-  docker pull grafana/pyroscope:2.4.4
+  docker pull grafana/pyroscope:2.5.0
 ```
 
 
