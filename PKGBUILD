@@ -1,6 +1,6 @@
 pkgname=bedrock-on-linux-bin
 pkgver=2.3.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Run Minecraft Bedrock for Windows on Linux with native Microsoft identity and multiplayer"
 arch=(x86_64)
 url="https://github.com/Wyze3306/BedrockOnLinux"
@@ -36,9 +36,11 @@ package() {
     find . -maxdepth 1 -name '*.desktop' -exec \
         install -Dm644 {} "${pkgdir}/usr/share/applications/bedrock-on-linux.desktop" \;
 
-    sed -i "s|Exec=.*|Exec=bedrock-on-linux %U|" \
+    # Only the first Exec=/Icon= belong to the launcher entry; desktop actions further
+    # down keep their own commands (e.g. `Exec=app --big-picture`).
+    sed -i '0,/^Exec=/s|^Exec=.*|Exec=bedrock-on-linux %U|' \
         "${pkgdir}/usr/share/applications/bedrock-on-linux.desktop"
-    sed -i "s|Icon=.*|Icon=bedrock-on-linux|" \
+    sed -i '0,/^Icon=/s|^Icon=.*|Icon=bedrock-on-linux|' \
         "${pkgdir}/usr/share/applications/bedrock-on-linux.desktop"
     if [ -d usr/share/icons ]; then
         cp -r usr/share/icons "${pkgdir}/usr/share/"
