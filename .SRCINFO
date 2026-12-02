@@ -1,12 +1,12 @@
 pkgbase = ansible-collection-community-general
 	pkgdesc = Ansible Galaxy Community General Collection
-	pkgver = 14.0.1
+	pkgver = 14.1.0
 	pkgrel = 1
 	url = https://github.com/ansible-collections/community.general
 	arch = any
 	license = GPL3
 	depends = ansible-core
-	source = https://github.com/ansible-collections/community.general/archive/14.0.1/community.general-14.0.1.tar.gz
-	sha256sums = 5ff096a67a7b10ad022672d50099266816457bbc05d5e6a251abb474143c582e
+	source = https://github.com/ansible-collections/community.general/archive/14.1.0/community.general-14.1.0.tar.gz
+	sha256sums = b44f3e6f86255d4f94f0e630e60d1d7c2cfe72e9d3575d93fa610f9131718e43
 
 pkgname = ansible-collection-community-general
