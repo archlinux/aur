@@ -1,7 +1,7 @@
 # Maintainer: vii <coderdayton14 at gmail dot com>
 
 pkgname=nightcap-bin
-pkgver=0.5.5
+pkgver=0.5.6
 pkgrel=1
 pkgdesc='Android x86-64 Roblox compatibility runtime for Linux (prebuilt)'
 arch=('x86_64')
@@ -45,7 +45,7 @@ _archive="nightcap-${pkgver}-1-${CARCH}.pkg.tar.zst"
 source=("${_archive}::https://github.com/CoderDayton/nightcap/releases/download/v${pkgver}/${_archive}")
 noextract=("${_archive}")
 # Replace with the checksum published beside the release asset.
-sha256sums=('1cb2b79724b845041de49e3d74a14b32097541faa9109b220223f8076292f86e')
+sha256sums=('e66427c09d70abaab340caf46e4c61677ea51e9042a28008f998d674d8c3587c')
 
 package() {
   bsdtar -xf "${srcdir}/${_archive}" -C "${pkgdir}" usr
