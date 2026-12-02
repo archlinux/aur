@@ -1,6 +1,6 @@
 # Maintainer: Ron Brand <ronb1964@gmail.com>
 pkgname=tuxtalk
-pkgver=0.25.0
+pkgver=0.26.0
 pkgrel=1
 pkgdesc="Voice dictation for Linux: hold a key, talk, and your words are typed for you"
 arch=('any')
@@ -25,6 +25,7 @@ optdepends=(
     'pipewire-pulse: turn other sound down and set the mic volume, on PipeWire (pactl, paplay)'
     'pulseaudio: turn other sound down and set the mic volume, on PulseAudio (pactl, paplay)'
     'vulkan-icd-loader: run speech models on the graphics card (Vulkan)'
+    'xorg-setxkbmap: type for the right keyboard layout on X11'
 )
 # The AppImage package and the older TalkType ones install the same command.
 conflicts=('tuxtalk-appimage' 'talktype-appimage' 'talktype')
@@ -34,7 +35,7 @@ install=tuxtalk.install
 source=("tuxtalk-${pkgver}.tar.gz::https://github.com/ronb1964/TuxTalk/archive/refs/tags/v${pkgver}.tar.gz")
 # Set from the tagged archive once the release's tag exists (makepkg -g);
 # the tag doesn't exist when pkgver is bumped.
-sha256sums=('e6e54e5188a2012b6d55d827a1332670ccf4064342cab4943dba3ddfe7404234')
+sha256sums=('6d341c3ea122120f7a8ffa34ac430c2767cd39313d4584814ab87cecf1b9fb53')
 
 build() {
     cd "TuxTalk-${pkgver}"

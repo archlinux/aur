@@ -1,6 +1,6 @@
 pkgbase = tuxtalk
 	pkgdesc = Voice dictation for Linux: hold a key, talk, and your words are typed for you
-	pkgver = 0.25.0
+	pkgver = 0.26.0
 	pkgrel = 1
 	url = https://tuxtalk.app/
 	install = tuxtalk.install
@@ -33,10 +33,11 @@ pkgbase = tuxtalk
 	optdepends = pipewire-pulse: turn other sound down and set the mic volume, on PipeWire (pactl, paplay)
 	optdepends = pulseaudio: turn other sound down and set the mic volume, on PulseAudio (pactl, paplay)
 	optdepends = vulkan-icd-loader: run speech models on the graphics card (Vulkan)
+	optdepends = xorg-setxkbmap: type for the right keyboard layout on X11
 	conflicts = tuxtalk-appimage
 	conflicts = talktype-appimage
 	conflicts = talktype
-	source = tuxtalk-0.25.0.tar.gz::https://github.com/ronb1964/TuxTalk/archive/refs/tags/v0.25.0.tar.gz
-	sha256sums = e6e54e5188a2012b6d55d827a1332670ccf4064342cab4943dba3ddfe7404234
+	source = tuxtalk-0.26.0.tar.gz::https://github.com/ronb1964/TuxTalk/archive/refs/tags/v0.26.0.tar.gz
+	sha256sums = 6d341c3ea122120f7a8ffa34ac430c2767cd39313d4584814ab87cecf1b9fb53
 
 pkgname = tuxtalk
