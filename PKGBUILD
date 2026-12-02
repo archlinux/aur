@@ -4,7 +4,7 @@
 #
 # shellcheck disable=SC2034,SC2154
 pkgname=cloudflare-dynamic-dns
-pkgver=4.5.16
+pkgver=4.5.17
 pkgrel=1
 pkgdesc='Updates AAAA records at Cloudflare according to the current IPv6 address'
 url='https://github.com/zebradil/cloudflare-dynamic-dns'
@@ -13,7 +13,7 @@ license=(MIT)
 install=''
 makedepends=(go)
 provides=(cloudflare-dynamic-dns)
-source=(cloudflare-dynamic-dns-4.5.16::https://github.com/zebradil/cloudflare-dynamic-dns/archive/4.5.16.tar.gz)
+source=(cloudflare-dynamic-dns-4.5.17::https://github.com/zebradil/cloudflare-dynamic-dns/archive/4.5.17.tar.gz)
 prepare () 
 { 
     cd "$pkgname-$pkgver" || exit 1;
@@ -39,4 +39,4 @@ package ()
     install -Dm644 systemd/* -t "$pkgdir/usr/lib/systemd/system";
     install -m700 -d "$pkgdir/etc/$pkgname/config.d"
 }
-sha256sums=('121f5b61f6ef15e69b1ae3bdbb215ef69b87277e2e2bfb2877ebdccd719f8c79')
+sha256sums=('f57ce8190dc64cb459f2658efde61019afcfe650de43ded62d6f790ad04ae4ca')
