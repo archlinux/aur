@@ -3,7 +3,7 @@
 # Previous maintainer: Dråfølin <derg@drafolin.ch>
 
 pkgname=high-tide
-pkgver=1.12.0
+pkgver=1.13.0
 pkgrel=1
 pkgdesc="Linux client for TIDAL streaming service"
 url="https://github.com/Nokse22/high-tide"
@@ -14,6 +14,7 @@ depends=(
   glib2
   gst-plugins-base
   gst-plugins-good
+  gst-plugin-gtk4
   gstreamer
   gtk4
   hicolor-icon-theme
@@ -38,8 +39,8 @@ makedepends=(
 )
 
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Nokse22/high-tide/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('c2d20e516b9a6cc5b4a0bf5e6f8f352d043fd11f3216c365aa7e5f9804a69b13')
-b2sums=('33b84d5b7e1d13849ee5f3cbd6c59bffc8ca60408fe90a762ea3614ad1be9aed47714e3fd1ec94dfd32c44f6b42085226a7cad324b276dc7c3f66f6135a33798')
+sha256sums=('730bbe856c0571b12b73e1cba83e150aa1b781e67c2acb7fc51be63c960ed920')
+b2sums=('a3386ddffe60f35260a2d4a40e81955b927ffd4396973d383bf228b4f6d9cc99d5d447df3fa038430a5a325cb11ee5d6691c3c237378c364ceb476f8c07e21ec')
 
 build() {
   arch-meson "${pkgname}-${pkgver}" build
