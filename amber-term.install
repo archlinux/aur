@@ -1,0 +1,8 @@
+post_install() {
+    echo ">>> To allow non-root freeze/thaw with CRIU, run:"
+    echo ">>>   sudo setcap cap_checkpoint_restore,cap_sys_ptrace+eip /usr/bin/criu"
+}
+
+post_upgrade() {
+    post_install
+}
