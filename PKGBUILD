@@ -3,7 +3,7 @@
 # Maintainer: Patrick Münch <patrick@mondoo.com>
 #
 pkgname=cnspec
-originalVersion="14.16.0"
+originalVersion="14.17.0"
 pkgver="${originalVersion/-/_}"
 pkgrel=1
 pkgdesc="Cloud-Native Security and Policy Framework "
@@ -15,7 +15,7 @@ arch=('x86_64')
 depends=('mql')
 conflicts=('cnquery')
 replaces=('cnquery')
-sha256sums=('332b7afd7b9316836f523cad56ddcdaf0a63e38a9d05f9accab56c3530668a6a'
+sha256sums=('867652891984016d78943dad1b4afbbf509e5539448e7b8b0b4707db08390e98'
             )
 
 
