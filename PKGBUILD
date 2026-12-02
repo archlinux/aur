@@ -1,6 +1,6 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=comfy-desktop-bin
-pkgver=1.2.2
+pkgver=1.2.3
 pkgrel=1
 pkgdesc='Official desktop application for ComfyUI — install, run, and manage ComfyUI with GPU-ready environments'
 arch=('x86_64' 'aarch64')
@@ -45,8 +45,8 @@ source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/Comfy-Org/Comfy-De
 source_x86_64=("${pkgname}-${pkgver}-x86_64.deb::${_dl_base}/versions/${pkgver}/linux/deb/x64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.deb::${_dl_base}/versions/${pkgver}/linux/deb/arm64")
 sha256sums=('0cea5d109b4d245ea1110c205df0f825a1088c9e45e257514c1661c7c14f7bc3')
-sha256sums_x86_64=('1f46d11b89467427a58fac7df97a22c165492085cf70cca28223e5fc699ebd6b')
-sha256sums_aarch64=('35a1bf9718c38d8673792ded27fbb52084bff9b256868001148f924fb5f75055')
+sha256sums_x86_64=('76f2f622944b56eb56e0b59ddb2172df6a917180f48d278fe5cd6d7699cdea52')
+sha256sums_aarch64=('588813b2c5fc21fd0b3035b46268ea09c6165d9275d56f782d66eac813bb9ae4')
 
 latestver() {
     # electron-builder update feed — the authoritative published Linux version.
