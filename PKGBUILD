@@ -6,7 +6,7 @@
 # Contributor: Philippe.seraphin <philippe(dot)seraphin(at)spn109(dot)fr>
 _pkgname=pk_web
 pkgname=${_pkgname}-git
-pkgver=0.3.3
+pkgver=0.3.4
 pkgrel=1
 pkgdesc="Web UI for plakar backup tool"
 arch=(any)
@@ -48,6 +48,7 @@ Type=simple
 Restart=always
 RestartSec=1
 SetLoginEnvironment=True
+Environment="PLAKAR_INSECURE_PLAINTEXT=1"
 WorkingDirectory=/usr/share/pk_web
 ExecStart=/usr/bin/gunicorn app:app
 
