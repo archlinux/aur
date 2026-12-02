@@ -1,11 +1,11 @@
 pkgbase = miyu-agent
 	pkgdesc = A TUI agent harness that's user-friendly, RAM-efficient, good-looking and extensible.
-	pkgver = 2026.11.0rc8
+	pkgver = 2026.11.0rc9
 	pkgrel = 1
 	url = https://github.com/miyu-agent/miyu
 	arch = any
 	license = AGPL-3.0-or-later
-	depends = miyu-core=2026.11.0rc8
-	depends = miyu-tui=2026.11.0rc8
+	depends = miyu-core=2026.11.0rc9
+	depends = miyu-tui=2026.11.0rc9
 
 pkgname = miyu-agent
