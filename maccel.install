@@ -1,0 +1,9 @@
+post_install() {
+  echo 'Add yourself to the maccel group and load the module:'
+  echo '  usermod -aG maccel $USER'
+  echo '  modprobe maccel'
+}
+
+post_upgrade() {
+  echo 'Reload the module: rmmod maccel && modprobe maccel'
+}

@@ -1,0 +1,22 @@
+pkgbase = maccel-dkms
+	pkgdesc = Mouse acceleration kernel module (DKMS) with a CLI and TUI to tune it
+	pkgver = 0.6.0
+	pkgrel = 1
+	url = https://github.com/Gnarus-G/maccel
+	install = maccel.install
+	arch = x86_64
+	license = GPL-2.0-or-later
+	makedepends = cargo
+	depends = dkms
+	depends = glibc
+	depends = libgcc
+	provides = maccel
+	conflicts = maccel
+	options = !debug
+	options = !lto
+	source = maccel-0.6.0.tar.gz::https://github.com/Gnarus-G/maccel/archive/refs/tags/v0.6.0.tar.gz
+	source = maccel.install
+	sha256sums = 79d4189df71cc2c9750732c500fe75838d746e77b26e383a656c78e017b260dc
+	sha256sums = 1841dc4e840b1f59338e485081c68d9a3316909fc0ea43bb0374997481cd5ca5
+
+pkgname = maccel-dkms
