@@ -6,9 +6,6 @@ pkgrel=4
 pkgdesc='自用维护：开源 clean-room 版 Adobe Illustrator 替代（矢量插画），上游 storytold/vectorcraft'
 arch=('x86_64')
 url='https://getartcraft.com/apps/vectorcraft'
-# GitHub 下载加速镜像；换镜像可 makepkg GH_MIRROR=https://另一镜像/
-_gh_mirror="${GH_MIRROR:-https://ghfast.top/}"
-_gh_mirror="${_gh_mirror%/}/"
 license=('MIT' 'Apache')
 provides=("vectorcraft=$pkgver")
 conflicts=('vectorcraft' 'vectorcraft-bin' 'vectorcraft-git' 'ai.storyteller.vectorcraft')
@@ -26,7 +23,7 @@ optdepends=('alsa-lib: sound support'
             'vulkan-driver: GPU rendering through Vulkan'
             'xdg-desktop-portal: native desktop integration and file dialogs'
             'cups: printing support')
-source=("${_gh_mirror}https://github.com/storytold/vectorcraft/releases/download/v${pkgver}/vectorcraft-${pkgver}-linux-x86_64.pkg.tar.zst")
+source=("https://github.com/storytold/vectorcraft/releases/download/v${pkgver}/vectorcraft-${pkgver}-linux-x86_64.pkg.tar.zst")
 sha256sums=('9cbe1ea97c004fbf221125ef7c08420003b0e2bf41221412626a55b0a8841d21')
 
 package() {

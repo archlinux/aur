@@ -30,7 +30,7 @@ pkgbase = vectorcraft-private-bin
 	conflicts = vectorcraft-bin
 	conflicts = vectorcraft-git
 	conflicts = ai.storyteller.vectorcraft
-	source = https://ghfast.top/https://github.com/storytold/vectorcraft/releases/download/v0.25.1/vectorcraft-0.25.1-linux-x86_64.pkg.tar.zst
+	source = https://github.com/storytold/vectorcraft/releases/download/v0.25.1/vectorcraft-0.25.1-linux-x86_64.pkg.tar.zst
 	sha256sums = 9cbe1ea97c004fbf221125ef7c08420003b0e2bf41221412626a55b0a8841d21
 
 pkgname = vectorcraft-private-bin
