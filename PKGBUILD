@@ -2,7 +2,7 @@
 
 _name=langgraph-cli
 pkgname=python-$_name
-pkgver=0.4.44
+pkgver=0.4.45
 pkgrel=1
 pkgdesc='CLI for interacting with LangGraph API.'
 arch=('any')
@@ -26,7 +26,7 @@ checkdepends=('python-pytest'
 optdepends=('python-langgraph-api: inmem'
             'python-langgraph-runtime-inmem: inmem')
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/cli==$pkgver.tar.gz")
-sha256sums=('143cdc251205ddaf820fbc997f39a8778b3458d216cdeb132889b7e904423dc0')
+sha256sums=('75c57bc8af01fbec772fa30719c0d1486f40de02bc411409d09a11038cbc47b3')
 
 build() {
   cd "langgraph-cli-$pkgver/libs/cli"
