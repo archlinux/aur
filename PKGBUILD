@@ -6,9 +6,6 @@ pkgrel=4
 pkgdesc='自用维护：开源 clean-room 版 PowerPoint 替代（演示文稿），上游 storytold/deckcraft'
 arch=('x86_64')
 url='https://getartcraft.com/apps/deckcraft'
-# GitHub 下载加速镜像；换镜像可 makepkg GH_MIRROR=https://另一镜像/
-_gh_mirror="${GH_MIRROR:-https://ghfast.top/}"
-_gh_mirror="${_gh_mirror%/}/"
 license=('MIT' 'Apache')
 provides=("deckcraft=$pkgver")
 conflicts=('deckcraft' 'deckcraft-bin' 'deckcraft-git' 'ai.storyteller.deckcraft')
@@ -26,7 +23,7 @@ optdepends=('alsa-lib: sound support'
             'vulkan-driver: GPU rendering through Vulkan'
             'xdg-desktop-portal: native desktop integration and file dialogs'
             'cups: printing support')
-source=("${_gh_mirror}https://github.com/storytold/deckcraft/releases/download/v${pkgver}/deckcraft-${pkgver}-linux-x86_64.pkg.tar.zst")
+source=("https://github.com/storytold/deckcraft/releases/download/v${pkgver}/deckcraft-${pkgver}-linux-x86_64.pkg.tar.zst")
 sha256sums=('7ea716982332429fb721644b8ecc724b111569c5ea6de54c193941b100250178')
 
 package() {
