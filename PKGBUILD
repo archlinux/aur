@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=celldex
-_pkgver=1.23.0
+_pkgver=1.24.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -36,8 +36,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/data/experiment/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('0d66e36da68884a223dc3553bf5763f9')
-b2sums=('1317a45ff728ea23e19a0d3ac972b7d9d296bb947963b596be73751acfa2757d54259e13a42f3fdd9ab9ccff08a257cb9277376f140db99aeac62d5e7b7370e5')
+md5sums=('b653585c14294ff8d273862cfca9e313')
+b2sums=('47deae99dca084e70d67f5c40ae1f4613a355c3cd505a5a6ce9687d7213f28eccc5a63e71be925cf71434b657de8f270bea23d1cb141c49c4351668e6d33f879')
 
 build() {
   mkdir build
