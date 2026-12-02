@@ -1,6 +1,6 @@
 pkgbase = python-pymobiledevice3
 	pkgdesc = Pure python3 implementation for working with iDevices
-	pkgver = 11.68.0
+	pkgver = 11.69.0
 	pkgrel = 1
 	url = https://github.com/doronz88/pymobiledevice3
 	arch = any
@@ -62,7 +62,7 @@ pkgbase = python-pymobiledevice3
 	depends = python-traitlets
 	depends = uvicorn
 	depends = asgi-webdav
-	source = python-pymobiledevice3::git+https://github.com/doronz88/pymobiledevice3.git#tag=v11.68.0
-	sha256sums = 2b7e471d7f6f6a9baaa2e0520e51744920f9f86046c5a2591758e8eb60e449bd
+	source = python-pymobiledevice3::git+https://github.com/doronz88/pymobiledevice3.git#tag=v11.69.0
+	sha256sums = 27d437da0557652169999237e2e0b9f45fe3185396e6f04795d0a8c62c4505d6
 
 pkgname = python-pymobiledevice3
