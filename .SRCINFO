@@ -1,6 +1,6 @@
 pkgbase = cfspeedtest
 	pkgdesc = Unofficial CLI for speed.cloudflare.com
-	pkgver = 2.3.0
+	pkgver = 2.3.1
 	pkgrel = 1
 	url = https://github.com/code-inflation/cfspeedtest
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = cfspeedtest
 	makedepends = cargo
 	depends = glibc
 	depends = libgcc
-	source = https://github.com/code-inflation/cfspeedtest/archive/refs/tags/v2.3.0.tar.gz
-	sha256sums = 615be78f1031102ea4bba72edc2d01c88d6b8e4c54d571297e53d3c73e7cf89c
+	source = https://github.com/code-inflation/cfspeedtest/archive/refs/tags/v2.3.1.tar.gz
+	sha256sums = 338bc19bab0c6a535c42ae077ff8f4b5efb4be4566dbc513e8d83bbd2ba05ffb
 
 pkgname = cfspeedtest
