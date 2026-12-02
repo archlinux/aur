@@ -1,0 +1,18 @@
+pkgbase = tvk
+	pkgdesc = Terminal virtual keyboard that highlights keys as you press them
+	pkgver = 0.10.0
+	pkgrel = 1
+	url = https://github.com/Arcelyth/TerminalVirtualKeyboard
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	depends = libx11
+	depends = libxtst
+	options = !lto
+	source = tvk-0.10.0.tar.gz::https://github.com/Arcelyth/TerminalVirtualKeyboard/archive/refs/tags/v0.10.0.tar.gz
+	sha256sums = 8adbb6bf9ca01e8dc7a4cfdc0ea9a592052576f094088e6c9d7a9b51f77ee9f3
+
+pkgname = tvk
