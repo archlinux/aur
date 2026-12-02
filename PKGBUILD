@@ -1,14 +1,14 @@
 # Maintainer: John Wason <wason@wasontech.com>
 pkgbase=robotraconteur
 pkgname=(librobotraconteurcore1 librobotraconteur-devel python-robotraconteur robotraconteurgen)
-pkgver=1.3.0
+pkgver=1.3.2
 pkgrel=1
 pkgdesc="Robot Raconteur is a communication framework for Robotics and Automation"
 arch=('x86_64' 'aarch64')
 url="https://github.com/robotraconteur/robotraconteur"
 license=('Apache-2.0')
 source=("https://github.com/robotraconteur/robotraconteur/releases/download/v${pkgver}/RobotRaconteur-${pkgver}-Source.tar.gz")
-sha256sums=('47d7b9860a2a9f6e1c2e0b33ef8439d6fc033762c288df1d09bed45ee8424c71')
+sha256sums=('f8d545cd0df5c946758529a39e51c6acb5388ace38fae798c1eee1f00916de9c')
 makedepends=(
   'cmake>=3.5.1'
   'boost>=1.58.0'
