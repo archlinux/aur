@@ -1,0 +1,19 @@
+pkgbase = o4t-git
+	pkgdesc = Typing game for the terminal
+	pkgver = r104.2c587f7
+	pkgrel = 1
+	url = https://github.com/darrenburns/o4t
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = cargo
+	makedepends = git
+	depends = glibc
+	depends = libgcc
+	provides = o4t
+	conflicts = o4t
+	options = !lto
+	source = o4t::git+https://github.com/darrenburns/o4t.git
+	sha256sums = SKIP
+
+pkgname = o4t-git
