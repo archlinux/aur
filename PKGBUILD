@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=sockudo-bin
-pkgver=5.2.0
+pkgver=5.3.0
 pkgrel=1
 pkgdesc="Fast Pusher-compatible WebSocket server"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/sockudo
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tgz::${_dl}/sockudo-v${pkgver}-x86_64-unknown-linux-gnu.tgz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tgz::${_dl}/sockudo-v${pkgver}-aarch64-unknown-linux-gnu.tgz")
 sha256sums=('45fbb4f517d9620757e1dbd9c3398556ddb07c5607f3b0ca86f472f3ce83f0eb')
-sha256sums_x86_64=('b52cbdca5eb60a38847ee56eb85eb6e7098c90f8af01a400a05d511cb31a0573')
-sha256sums_aarch64=('0d45719e46c6756cd54726c1b5c1ae3aaf1398500111bf149c3338e8e78e7639')
+sha256sums_x86_64=('cf815ea065659b352f09532a8e4049cda19089202a8ff7ae996558d7d965e9e5')
+sha256sums_aarch64=('7158a41b9401974e4e21977a1b30a1d3535128bee66298793344ad0011a17aec')
 
 package() {
   install -Dm755 "sockudo" "${pkgdir}/usr/bin/sockudo"
