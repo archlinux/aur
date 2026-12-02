@@ -1,6 +1,6 @@
 # Maintainer: syst3mctl <support@usectl.com>
 pkgname=usectl
-pkgver=2.17.0
+pkgver=2.18.0
 pkgrel=1
 pkgdesc="CLI for the usectl deployment platform"
 arch=('x86_64' 'aarch64')
@@ -9,8 +9,8 @@ license=('MIT')
 depends=('glibc')
 source_x86_64=("${url}/releases/download/v${pkgver}/usectl_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${url}/releases/download/v${pkgver}/usectl_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('81b2c873c8f5ceb843b645282a23ac866c259c37c471a79868b3344f1bcfa5de')
-sha256sums_aarch64=('2dacb7fa4c59308ae26387887f4c6a938c56da5a18a816cff129adc11cb28b3d')
+sha256sums_x86_64=('3ae2dce52075f74cc525c59b3358e38333eaf33d987af311834d05eb7975b882')
+sha256sums_aarch64=('1138389119341f08ac669a5b474d18457a0bfb32981f9f4d24d3263d06003247')
 package() {
   install -Dm755 usectl "$pkgdir/usr/bin/usectl"
 }
