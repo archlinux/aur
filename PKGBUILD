@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: 0BSD
 
 pkgname=qrcode-barcode-scanner-bin
-pkgver=0.12.2
+pkgver=0.12.3
 pkgrel=1
 pkgdesc='Command-line QR code and barcode scanner with QR quality diagnostics'
 arch=('x86_64')
@@ -16,7 +16,7 @@ options=('!strip' '!debug')
 
 _archive="qrcode-barcode-scanner-cli-$pkgver-x86_64-unknown-linux-gnu"
 source=("$url/releases/download/v$pkgver/$_archive.tar.gz")
-sha256sums=('320e13c0ffd87953b9b2002dbe9a5cd23cb534c12dbd8206f0aa7e88640435f6')
+sha256sums=('c4d8126e84bb295b895f14b9050de6a1a670a6623cc1bd8fd62199647a7c9a03')
 
 package() {
   cd "$srcdir/$_archive" || return
