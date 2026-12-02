@@ -1,0 +1,19 @@
+pkgbase = ypm-bin
+	pkgdesc = Terminal player for NetEase Cloud Music with cover art, lyrics and a spectrum view
+	pkgver = 0.14.0
+	pkgrel = 1
+	url = https://github.com/nagi-studio/Yokaze
+	arch = x86_64
+	license = MIT
+	depends = alsa-lib
+	depends = glibc
+	depends = libgcc
+	provides = ypm
+	conflicts = ypm
+	options = !debug
+	source = ypm-bin-0.14.0-LICENSE::https://raw.githubusercontent.com/nagi-studio/Yokaze/v0.14.0/LICENSE
+	sha256sums = 39dc6dd193027581b582051b88b243ace45a793286c4f48b1fff070ab1f21191
+	source_x86_64 = ypm-bin-0.14.0-x86_64::https://github.com/nagi-studio/Yokaze/releases/download/v0.14.0/ypm-linux-x64
+	sha256sums_x86_64 = 76ad51a0090cbf4bc5917d1e6b1471114172afd0f8991d7c9c6488cd4ccd423b
+
+pkgname = ypm-bin
