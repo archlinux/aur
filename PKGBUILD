@@ -20,11 +20,11 @@
 : ${_install_path:=usr/lib}
 : ${_wmclass:=floorp}
 
-: ${_runtime_commit:=8965ffc346d426ccdf919bd18585e4d4a0c21654} # daily-1179
+: ${_runtime_commit:=2f9b407d6b51011f5bfd94e258dd5274d3114a70} # daily-1189
 
 _pkgname="floorp"
 pkgname="$_pkgname"
-pkgver=12.21.1
+pkgver=12.21.4
 pkgrel=1
 pkgdesc="Firefox-based web browser focused on performance and customizability"
 url="https://github.com/Floorp-Projects/Floorp"
@@ -122,35 +122,18 @@ source=(
   "$_pkgname.desktop"
 )
 sha256sums=(
-  '772d6cad2a72a6e70c5df2475022f4f9a3f3e5c11e243c304fcc24c131a1bc0a' # cksum
+  '8836148ccd942043ad848a94670789687873ef801be5c4d402a1f730722da288' # cksum
   'SKIP'
   'SKIP'
   '8b38d000950cddd5fa0e1598540590af21f1aae1d30212fb11197c8526662604'
 )
 
 _deno() {
+  export CI=true
   export DENO_DIR="$srcdir/.deno"
   pushd "$srcdir/$_pkgsrc_runtime/noraneko" > /dev/null || return
   deno "$@"
   popd > /dev/null || return
-}
-
-_dereference_symlinks() {
-  local dir="$1"
-  local tmp="${dir}-$RANDOM"
-
-  rsync -aL "$dir/" "$tmp/" || {
-      rm -rf "$tmp"
-      return 1
-  }
-
-  if [ ! -e "${dir}_old" ]; then
-    mv "$dir" "${dir}_old" || return 1
-  else
-    rm -rf "$dir"
-  fi
-
-  mv "$tmp" "$dir"
 }
 
 _calc_parallel_jobs() {
@@ -454,8 +437,7 @@ END
   # missing on install
   cp noraneko/_dist/buildid2 obj-artifact-build-output/dist/bin/browser
 
-  _dereference_symlinks obj-artifact-build-output
-
+  # floorp post-mach
   _deno task feles-build build --phase after-mach
 
   # floorp patches 3/3
