@@ -1,0 +1,27 @@
+pkgbase = homekeeper
+	pkgdesc = Catches the litterbugs dumping junk in your home folder
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://github.com/erayaydin/homekeeper
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	makedepends = nodejs
+	makedepends = pnpm
+	makedepends = librsvg
+	depends = cairo
+	depends = dbus
+	depends = gcc-libs
+	depends = gdk-pixbuf2
+	depends = glib2
+	depends = glibc
+	depends = gtk3
+	depends = libappindicator-gtk3
+	depends = libsoup3
+	depends = webkit2gtk-4.1
+	conflicts = homekeeper-bin
+	source = homekeeper-0.1.1.tar.gz::https://github.com/erayaydin/homekeeper/archive/refs/tags/v0.1.1.tar.gz
+	sha256sums = SKIP
+
+pkgname = homekeeper
