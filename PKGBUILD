@@ -1,20 +1,19 @@
 # Maintainer: Mahmoud Al Nagar <mnwhisperer@gmail.com>
 
 pkgname=nectarlink-bin
-pkgver=0.1.5
+pkgver=0.1.6
 pkgrel=1
 pkgdesc="A cross-platform client for Nectar"
 arch=('x86_64')
 url="https://github.com/thtbee/nectarlink"
-license=('MIT') # (تقدر تعدلها لو رخصة المشروع مختلفة)
+license=('MIT')
 depends=('gtk3' 'nss' 'alsa-lib')
 provides=('nectarlink')
 conflicts=('nectarlink')
 
 source=("nectarlink_${pkgver}_amd64.deb::https://github.com/thtbee/nectarlink/releases/download/v${pkgver}/nectarlink_${pkgver}_amd64.deb")
-sha256sums=('c516907e76e61fa5ad18048e93836a289974a46e7f2a8ff6fade79234ea9be6d')
+sha256sums=('f734f3460d8fe70c494ea1e5095c148ca53e15b565bca0014b4a254c7a2fa760')
 
 package() {
-    # فك ضغط مجلد الداتا من ملف الـ deb ونقله لمسار التثبيت مباشرة
     tar xf "${srcdir}"/data.tar.* -C "${pkgdir}"
 }

@@ -1,6 +1,6 @@
 pkgbase = nectarlink-bin
 	pkgdesc = A cross-platform client for Nectar
-	pkgver = 0.1.5
+	pkgver = 0.1.6
 	pkgrel = 1
 	url = https://github.com/thtbee/nectarlink
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = nectarlink-bin
 	depends = alsa-lib
 	provides = nectarlink
 	conflicts = nectarlink
-	source = nectarlink_0.1.5_amd64.deb::https://github.com/thtbee/nectarlink/releases/download/v0.1.5/nectarlink_0.1.5_amd64.deb
-	sha256sums = c516907e76e61fa5ad18048e93836a289974a46e7f2a8ff6fade79234ea9be6d
+	source = nectarlink_0.1.6_amd64.deb::https://github.com/thtbee/nectarlink/releases/download/v0.1.6/nectarlink_0.1.6_amd64.deb
+	sha256sums = f734f3460d8fe70c494ea1e5095c148ca53e15b565bca0014b4a254c7a2fa760
 
 pkgname = nectarlink-bin
