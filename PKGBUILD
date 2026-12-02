@@ -14,7 +14,7 @@
 
 pkgname=salt-onedir
 provides=('salt')
-pkgver=3008.5
+pkgver=3008.6
 pkgrel=1
 pkgdesc="Central system and configuration manager (onedir installation +[${SALT_ADDITIONAL_PIP_PACKAGES}])"
 arch=('x86_64' 'aarch64')
@@ -30,16 +30,16 @@ backup=('etc/logrotate.d/salt'
         'etc/salt/minion')
 
 source_x86_64=("https://github.com/saltstack/salt/releases/download/v${pkgver}/salt-${pkgver}-onedir-linux-x86_64.tar.xz")
-sha256sums_x86_64=('3bbc89d18ff1cef340bfe662d0e973db8387c9affbb0633df1645725bb63786e')
+sha256sums_x86_64=('358fafbd598eee4854848068bd56dc718a1a955f8d6f56b983831bcaa3b82eda')
 
 source_aarch64=("https://github.com/saltstack/salt/releases/download/v${pkgver}/salt-${pkgver}-onedir-linux-arm64.tar.xz")
-sha256sums_aarch64=('5d8bd57c89e91a9ff5d367b023cb62e147113dd446ff31f8d6917eeda3071445')
+sha256sums_aarch64=('67c5629567b63a27c57be9f4086fbf123a77425b89e3e9ac966c231954ef4888')
 
 # The source tarball is downloaded because we need various files from pkg/common that are not included in the onedir tarball
 source=("https://github.com/saltstack/salt/releases/download/v${pkgver}/salt-${pkgver}.tar.gz"
         salt.logrotate
         0000-services.patch)
-sha256sums=('0259deafd601d783721e5aa8ed10677d8c4d6cc12f5de17499af71590d593315'
+sha256sums=('3b26016f30403f2f9cd6b79f67983e908cba8958e7ecca1c037fde1299e6f26f'
             'abecc3c1be124c4afffaaeb3ba32b60dfee8ba6dc32189edfa2ad154ecb7a215'
             '6eb7d8840c40da7070167d3c742e7337c45f80d639fb7ef72f196fcaa2843469')
 
