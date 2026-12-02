@@ -228,6 +228,6 @@ for _p in "${pkgname[@]}"; do
     _package${_p#$pkgbase}
   }"
 done
-sha256sums=('7edf4d86e95dd22e0ec2993125fbb6d9b845b67a6f5f8a10a7cf8d7758a874a3'
+sha256sums=('42c7e0350b645cafe94aa1b94090483b2f509da5a8a447643c1e96e84b9d5c0d'
             'd9e0f9b5aee1f1a707f9b09bac9222a21ab34afebf10eedbbb1554ed69d970ed')
 sha256sums_x86_64=('75366b057ddfafeb2c02a902aebdcbeb36ddcd56de74c82b1eadf4fac308555a')
