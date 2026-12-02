@@ -1,0 +1,40 @@
+# Maintainer: asafelobotomy <213836723+asafelobotomy@users.noreply.github.com>
+#
+# The AUR package: uqtasks built from a tagged release's source. The release workflow writes the
+# published copy (version and checksum filled in, plus .SRCINFO) into its `aur` artifact.
+
+pkgname=uqtasks
+pkgver=0.2.0
+pkgrel=1
+pkgdesc="uQ's task manager: apps and processes grouped by app, with CPU, memory and GPU use, scdr priorities and End task"
+arch=('x86_64' 'aarch64')
+url='https://github.com/asafelobotomy/uqtasks'
+license=('GPL-3.0-or-later')
+depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'glibc' 'gcc-libs' 'hicolor-icon-theme' 'polkit')
+makedepends=('cmake' 'ninja' 'qt6-tools')
+optdepends=('qt6-wayland: run natively on Wayland'
+            'uq: Task manager page in uQ Settings'
+            'scdr: see and set app priorities')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('cc275a3b7792d69979fff2273658485b0362f3a9ac65189973c8da39c870c1bb')
+
+conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
+
+build() {
+  cmake -S "$pkgname-$pkgver" -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=None -DCMAKE_INSTALL_PREFIX=/usr -DUQTASKS_TESTS=ON
+  cmake --build build
+}
+
+check() {
+  # Every release's tests passed in CI before it was tagged. Running them again while the
+  # package installs only makes setup longer, and a test that needs a terminal or a
+  # session can fail in a clean build. UQ_CHECK=1 runs them.
+  [ -n "${UQ_CHECK:-}" ] || { msg2 'skipping tests (CI runs them; set UQ_CHECK=1 to run)'; return 0; }
+  ctest --test-dir build --output-on-failure
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+  install -Dm644 "$pkgname-$pkgver/LICENSE" -t "$pkgdir/usr/share/licenses/$pkgname/"
+}
