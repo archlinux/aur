@@ -52,7 +52,7 @@ options=(!strip !buildflags)
 source=(
     "llama.cpp-${pkgver}.tar.gz::https://github.com/ggml-org/llama.cpp/archive/refs/tags/${pkgver}.tar.gz"
 )
-sha256sums=('8ed8e242573341e68007cbe24d739c9c7ae208133abcde90c6e23ba3a4f065e9')
+sha256sums=('36fb470c31e45e267eca07fca47079bfdfd72736998ecdcb4c335de51c0ce1a7')
 
 prepare() {
     # GitHub tarballs extract to <repo>-<sanitized ref>, and the leading 'v' is
