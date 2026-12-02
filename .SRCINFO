@@ -1,11 +1,11 @@
 pkgbase = huntclaw
 	pkgdesc = A very fast find-and-replace utility
 	pkgver = 1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/tigerlang/huntclaw
 	arch = x86_64
 	license = Apache-2.0
-	makedepends = zig0.16
+	makedepends = anyzig
 	provides = huntclaw
 	options = !strip
 	source_x86_64 = huntclaw-x86_64-1.0::https://github.com/tigerlang/huntclaw/archive/v1.0.tar.gz

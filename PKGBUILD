@@ -7,7 +7,7 @@ pkgname=${_appname}
 pkgdesc="A very fast find-and-replace utility"
 
 pkgver=1.0
-pkgrel=1
+pkgrel=2
 _gitversion=v${pkgver}
 
 arch=('x86_64')
@@ -20,7 +20,7 @@ license=('Apache-2.0')
 
 provides=("${_appname}")
 
-makedepends=('zig0.16')
+makedepends=('anyzig')
 
 options=('!strip')
 
@@ -28,10 +28,12 @@ source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/archive/${_gitversio
 sha256sums_x86_64=('3952689b90e8e825befc757ec72a0a5e7884a7912e494402f9cda0796f1a13dd')
 
 
+_zig_build_command='anyzig 0.16.0'
+
 build() {
 	cd "${srcdir}/${_appname}-${pkgver}" || exit
 
-	zig-0.16 build --release=fast --prefix "outputs" --cache-dir "zig-cache"
+	${_zig_build_command} build --release=fast --prefix "outputs" --cache-dir "zig-cache"
 }
 
 package() {
