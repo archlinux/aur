@@ -1,6 +1,6 @@
 pkgbase = soroi-tailor
 	pkgdesc = Settings and appearance hub for Hyprland: themes, fonts, cursor, keyboard, touchpad, brightness, night light and default apps
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = soroi-tailor
 	optdepends = kvantum: Kvantum themes for Qt apps
 	optdepends = ddcutil: brightness of external screens
 	conflicts = tailor
-	source = soroi-tailor-0.1.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/tailor-v0.1.0.tar.gz
-	sha256sums = f798ea3f33a2b55703a71250efd297b965260ba835e07905c95e8933a4c0db76
+	source = soroi-tailor-0.1.1.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/tailor-v0.1.1.tar.gz
+	sha256sums = d7140be8c62ec066ac6a9869d98f8e317431b75fca12e830731b86e7c56861a7
 
 pkgname = soroi-tailor
