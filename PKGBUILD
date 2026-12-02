@@ -2,7 +2,7 @@
 
 pkgname=python-lxmf
 _name=${pkgname#python-}
-pkgver=1.3.1
+pkgver=1.3.2
 pkgrel=1
 pkgdesc="Lightweight Extensible Message Format for Reticulum"
 arch=('any')
@@ -11,7 +11,7 @@ makedepends=('python-setuptools')
 url="https://reticulum.network/"
 license=('custom:reticulum')
 source=($pkgname-$pkgver::https://files.pythonhosted.org/packages/source/${_name::1}/${_name//-/_}/${_name//-/_}-$pkgver.tar.gz)
-sha256sums=('f74e728197a9599a1f694cb057b82f6c896bf20ded8613eeb1b167df02bb199f')
+sha256sums=('d7e3c252b9be24b08af9239955ebbbf17e00ac421e19e993afe22aff22ed33bb')
 
 build() {
   cd "$srcdir/$_name-$pkgver"
