@@ -1,14 +1,14 @@
 pkgbase = ecspresso-bin
 	pkgdesc = ecspresso is a deployment tool for Amazon ECS
-	pkgver = 3.0.0
+	pkgver = 3.0.1
 	pkgrel = 1
 	url = https://github.com/kayac/ecspresso
 	arch = aarch64
 	arch = x86_64
 	license = MIT
-	source_aarch64 = https://github.com/kayac/ecspresso/releases/download/v3.0.0/ecspresso_3.0.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = f264358d016768ff05ce9df1ed746533fa224266a81f63c2791bdeca40d94153
-	source_x86_64 = https://github.com/kayac/ecspresso/releases/download/v3.0.0/ecspresso_3.0.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 7a66f09f72bbd3cb581763a7b22825438137ad8ee56d596321609ee364dd6b42
+	source_aarch64 = https://github.com/kayac/ecspresso/releases/download/v3.0.1/ecspresso_3.0.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = 3559d9e03dc6412b550219c2f76144135637000bddda53205aaef03e5de31fa3
+	source_x86_64 = https://github.com/kayac/ecspresso/releases/download/v3.0.1/ecspresso_3.0.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = 7ab90ec65e71e0197d0d54d0f95dd0c6b7a454f8b772cc2b51ff81b1ded59f74
 
 pkgname = ecspresso-bin
