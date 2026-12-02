@@ -2,7 +2,7 @@
 
 pkgname="bzfs"
 _name="bzfs"
-pkgver=1.26.1
+pkgver=1.27.0
 pkgrel=1
 pkgdesc="ZFS dataset replication tool."
 url='https://github.com/whoschek/bzfs'
@@ -25,7 +25,7 @@ makedepends=(
   'python-uv-build'
 )
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/${_name//-/_}/${_name//-/_}-$pkgver.tar.gz")
-sha256sums=('ebda7ebf1831c9600648aacbb37f13ac7af84c4147dc529dbd0bddeb7e0a895e')
+sha256sums=('e72da7f0b54a5801dfc830425237784ec7e136de85dd65a38fbd62b234f25f31')
 
 build(){
   cd "${pkgname}-${pkgver}"

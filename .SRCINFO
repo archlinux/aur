@@ -1,6 +1,6 @@
 pkgbase = bzfs
 	pkgdesc = ZFS dataset replication tool.
-	pkgver = 1.26.1
+	pkgver = 1.27.0
 	pkgrel = 1
 	url = https://github.com/whoschek/bzfs
 	arch = any
@@ -15,7 +15,7 @@ pkgbase = bzfs
 	optdepends = pv: progress bars
 	optdepends = mbuffer: stream buffering
 	optdepends = python-tenacity: auxiliary test microbenchmark
-	source = https://files.pythonhosted.org/packages/source/b/bzfs/bzfs-1.26.1.tar.gz
-	sha256sums = ebda7ebf1831c9600648aacbb37f13ac7af84c4147dc529dbd0bddeb7e0a895e
+	source = https://files.pythonhosted.org/packages/source/b/bzfs/bzfs-1.27.0.tar.gz
+	sha256sums = e72da7f0b54a5801dfc830425237784ec7e136de85dd65a38fbd62b234f25f31
 
 pkgname = bzfs
