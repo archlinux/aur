@@ -2,7 +2,7 @@
 
 pkgname=mujoco
 pkgver=4.1.0
-pkgrel=2
+pkgrel=5
 pkgdesc="Multi-Joint dynamics with Contact. A general purpose physics simulator."
 arch=($CARCH)
 url="https://www.mujoco.org"
@@ -22,7 +22,7 @@ makedepends=(
   'ninja'
   'mold'
 )
-source=("${pkgname}::git+https://github.com/deepmind/mujoco.git#tag=$pkgver")
+source=("${pkgname}::git+https://github.com/google-deepmind/mujoco.git#tag=$pkgver")
 sha256sums=('01ca008f860d000e925526429089e02641e74c4792c107d2886543fcbf7b69e6')
 
 build() {
