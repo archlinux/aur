@@ -1,0 +1,18 @@
+pkgbase = spoify
+	pkgdesc = Spotify client for the terminal (playback needs Spotify Premium)
+	pkgver = 0.2.10
+	pkgrel = 1
+	url = https://github.com/slyeet03/spoify
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	makedepends = pkgconf
+	depends = glibc
+	depends = libgcc
+	depends = openssl-3
+	options = !lto
+	source = spoify-0.2.10.tar.gz::https://github.com/slyeet03/spoify/archive/refs/tags/v0.2.10.tar.gz
+	sha256sums = f5b6e8e452af967c2bf5a779b7b56e8db577a7b44618f70b770f6db2fe4c12e9
+
+pkgname = spoify
