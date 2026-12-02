@@ -1,0 +1,95 @@
+# Maintainer: xxnuo <alexcheery5@gmail.com>
+# Contributor: w
+# Gemini uses the system Electron runtime. The upstream application stays proprietary.
+pkgname=gemini-desktop-linux-git
+_pkgname=gemini-desktop-linux
+_upstream_ver=1.24.6
+pkgver=1.24.6.7.r1.gfb0b83b
+pkgrel=1
+pkgdesc='Google Gemini desktop client for Linux with system Electron, Rust native integration, and Go local task connector (git version)'
+arch=('x86_64')
+url='https://github.com/xxnuo/gemini-desktop-linux'
+license=('LicenseRef-proprietary' 'MIT')
+depends=('electron44' 'at-spi2-core' 'glib2' 'glibc' 'libgcc' 'bash' 'xdg-utils' 'hicolor-icon-theme')
+makedepends=('7zip' 'asar' 'ast-grep' 'cargo' 'git' 'go' 'nodejs')
+optdepends=(
+  'bubblewrap: sandboxed local command execution'
+  'xdg-desktop-portal: global shortcuts and screen sharing on Wayland'
+  'pipewire: screen sharing on Wayland'
+  'libappindicator: tray icon support'
+)
+provides=('gemini-desktop-linux' 'gemini-desktop')
+conflicts=('gemini-desktop-linux' 'gemini-desktop' 'gemini-desktop-bin')
+options=('!lto')
+source=(
+  "Gemini-${_upstream_ver}.crx3::https://dl.google.com/release2/Google%20DeepMind/f6oz2c6addzl53e373mbktcori_${_upstream_ver}/-533dd80c-942a-4464-b6a9-2e59428d784e-_${_upstream_ver}_all_det7yib6oliknyncglnvdnmqty.crx3"
+  "${_pkgname}::git+https://github.com/xxnuo/gemini-desktop-linux.git"
+)
+noextract=("Gemini-${_upstream_ver}.crx3")
+sha256sums=('4c98bb35aa3514d93b97f2fd32f8a5b19d9e60de95afe676d40016919076034b'
+            'SKIP')
+
+pkgver() {
+  cd "${srcdir}/${_pkgname}"
+  git describe --long --tags --abbrev=7 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+}
+
+prepare() {
+  local _src="${srcdir}/${_pkgname}/gemini-desktop-bin"
+
+  rm -rf "${srcdir}/installer" "${srcdir}/payload" "${srcdir}/app"
+  7z x -y "${srcdir}/Gemini-${_upstream_ver}.crx3" "-o${srcdir}/installer" \
+    "GeminiSetup-teamfood-${_upstream_ver}_uncompressed.exe" >/dev/null
+  7z x -y "${srcdir}/installer/GeminiSetup-teamfood-${_upstream_ver}_uncompressed.exe" "-o${srcdir}/payload" \
+    "app-${_upstream_ver}/resources/*" "app-${_upstream_ver}/GEMINI_BUILD_INFO.txt" >/dev/null
+  asar extract "${srcdir}/payload/app-${_upstream_ver}/resources/app.asar" "${srcdir}/app"
+  rm -f "${srcdir}/app/src/gemini_native.node" "${srcdir}/app/assets/icon.ico"
+
+  GEMINI_PKGVER="${_upstream_ver}" node "${_src}/prepare.cjs" "${srcdir}/app" "${_src}/linux-patches.json"
+  install -Dm644 "${_src}/linux.cjs" "${srcdir}/app/src/linux.cjs"
+  install -Dm644 "${_src}/linux-auth.cjs" "${srcdir}/app/src/linux-auth.cjs"
+
+  cargo fetch --locked --manifest-path "${_src}/Cargo.toml" --target "${CARCH}-unknown-linux-gnu"
+}
+
+build() {
+  local _src="${srcdir}/${_pkgname}/gemini-desktop-bin"
+
+  cargo build --release --locked --offline \
+    --manifest-path "${_src}/Cargo.toml" \
+    --target "${CARCH}-unknown-linux-gnu" \
+    --target-dir "${srcdir}/target"
+  install -Dm755 "${srcdir}/target/${CARCH}-unknown-linux-gnu/release/libgemini_native.so" \
+    "${srcdir}/app/src/gemini_native.node"
+
+  (
+    cd "${_src}/connector"
+    CGO_ENABLED=0 GOPROXY=off GOCACHE="${srcdir}/go-cache" \
+      go build -trimpath -ldflags="-s -w" -o "${srcdir}/app/gemini-connector" ./cmd/gemini-connector
+  )
+}
+
+check() {
+  local _src="${srcdir}/${_pkgname}/gemini-desktop-bin"
+
+  node --check "${srcdir}/app/src/main.js"
+  node --check "${srcdir}/app/src/linux.cjs"
+  node --check "${srcdir}/app/src/linux-auth.cjs"
+  (
+    cd "${_src}/connector"
+    CGO_ENABLED=0 GOPROXY=off GOCACHE="${srcdir}/go-cache" go test ./...
+  )
+}
+
+package() {
+  local _src="${srcdir}/${_pkgname}/gemini-desktop-bin"
+
+  install -d "${pkgdir}/usr/lib/gemini-desktop"
+  cp -a "${srcdir}/app/." "${pkgdir}/usr/lib/gemini-desktop/"
+  install -Dm755 "${_src}/gemini-desktop" "${pkgdir}/usr/bin/gemini-desktop"
+  install -Dm644 "${_src}/com.google.Gemini.desktop" "${pkgdir}/usr/share/applications/com.google.Gemini.desktop"
+  install -Dm644 "${srcdir}/app/assets/icon.png" "${pkgdir}/usr/share/icons/hicolor/256x256/apps/gemini-desktop.png"
+  install -Dm644 "${_src}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm644 "${_src}/UPSTREAM-NOTICE" "${pkgdir}/usr/share/licenses/${pkgname}/UPSTREAM-NOTICE"
+  install -Dm644 "${srcdir}/${_pkgname}/README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+}
