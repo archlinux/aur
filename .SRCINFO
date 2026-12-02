@@ -1,0 +1,24 @@
+pkgbase = orbit-music
+	pkgdesc = Terminal music player with cover art and yt-dlp downloads
+	pkgver = 0.3.7
+	pkgrel = 1
+	url = https://github.com/sihooleebd/orbit
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	makedepends = pkgconf
+	depends = glibc
+	depends = libgcc
+	depends = alsa-lib
+	depends = dbus
+	optdepends = yt-dlp: download tracks
+	optdepends = ffmpeg: play more audio formats
+	conflicts = orbit
+	conflicts = orbit-bin
+	conflicts = orbit-tui-bin
+	options = !lto
+	source = orbit-music-0.3.7.tar.gz::https://github.com/sihooleebd/orbit/archive/refs/tags/v0.3.7.tar.gz
+	sha256sums = 3101d559c43cfe45c10f88aaa41436edbfd6a6d16953994599d8fc8aced4b07b
+
+pkgname = orbit-music
