@@ -2,7 +2,7 @@
 # Old Maintainer: David Runge <dvzrv@archlinux.org>
 
 pkgname=jfrog-cli
-pkgver=2.134.0
+pkgver=2.135.0
 pkgrel=1
 pkgdesc="Simple interface to Artifactory, Bintray and Mission Control"
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=('jfrog-cli-go')
 replaces=('jfrog-cli-go')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/jfrog/${pkgname}/archive/v${pkgver}.tar.gz")
-sha512sums=('fa3c31d4f92cc48f03c8039c2dbaba4ddb520d0d11075e43811dce80573e8f294516052160a97e8c0e51eddafa0e5ecc38bb98320e2452a1b066ad78574cc474')
+sha512sums=('74b3a14c7f7293b28a2b55c4403d5daf9e855637e7149eca5ccf9506bd898de55c5e726b4dbaa2b387c6472bcac720271c074665315a2c5d7df6387f318650bf')
 
 prepare() {
 	cd "${pkgname}-${pkgver}"

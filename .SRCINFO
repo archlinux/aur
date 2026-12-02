@@ -1,6 +1,6 @@
 pkgbase = jfrog-cli
 	pkgdesc = Simple interface to Artifactory, Bintray and Mission Control
-	pkgver = 2.134.0
+	pkgver = 2.135.0
 	pkgrel = 1
 	url = https://github.com/jfrog/jfrog-cli
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = jfrog-cli
 	depends = glibc
 	conflicts = jfrog-cli-go
 	replaces = jfrog-cli-go
-	source = jfrog-cli-2.134.0.tar.gz::https://github.com/jfrog/jfrog-cli/archive/v2.134.0.tar.gz
-	sha512sums = fa3c31d4f92cc48f03c8039c2dbaba4ddb520d0d11075e43811dce80573e8f294516052160a97e8c0e51eddafa0e5ecc38bb98320e2452a1b066ad78574cc474
+	source = jfrog-cli-2.135.0.tar.gz::https://github.com/jfrog/jfrog-cli/archive/v2.135.0.tar.gz
+	sha512sums = 74b3a14c7f7293b28a2b55c4403d5daf9e855637e7149eca5ccf9506bd898de55c5e726b4dbaa2b387c6472bcac720271c074665315a2c5d7df6387f318650bf
 
 pkgname = jfrog-cli
