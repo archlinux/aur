@@ -25,6 +25,13 @@ EOF
 }
 
 post_upgrade() {
+    if [ "$(vercmp "$2" 0.18.2-2)" -lt 0 ]; then
+        cat <<'EOF'
+==> /usr/bin/paseo is now the Paseo CLI (as in upstream's .deb/RPM builds).
+    Start the desktop app from the menu, with `paseo-desktop`, or `paseo open`.
+EOF
+    fi
+
     # Releases between the first service-shipping version and this one shipped no
     # user unit (and told enable'd users to disable it). The unit is back, now
     # static (started via XDG autostart, not enabled), so a leftover enable

@@ -2,7 +2,7 @@
 
 pkgname=paseo-bin
 pkgver=0.18.2
-pkgrel=1
+pkgrel=2
 pkgdesc="One interface for all your Claude Code, Codex and OpenCode agents (Electron desktop app)"
 arch=('x86_64')
 url="https://paseo.sh"
@@ -48,10 +48,10 @@ source=(
 )
 sha256sums=('3c51d6125a0df5a3e86322c1b1e77d7905541e9c6c31709dd0a3855bd6759acb'
             '79d5aedce6aa0adc547336dc1bd34c5cc9308ba110fac7079ed97515ee573ad3'
-            '8219842d8f7bb20e0608450f2574fa37d98e37ef410de459e0792651a78c1b47'
+            '2408b40f5551c3a090947aaeb2749a2784a0d3bded661a4ca28191cb17913af8'
             '635acff5ec0bcce1b9dd5aa373cb1d043b29022bb6918325f8db7304c8828af9'
             'df0d01b98ac405c5c25edbb91d61bb9e05355a57e0e652e00823d6331618d686'
-            'a22e46869e051f68444179d6542408b97cccbd85d95538307e92ae0b59311e03')
+            'd13f85ef7dd5640e56717b5e6fbd0a6f73fdac9e62dc9c6560ef57638a5af217')
 
 package() {
     local _src="${srcdir}/Paseo-${pkgver}-x64"
@@ -61,7 +61,14 @@ package() {
     # Keep the bundled Chromium sandbox usable without --no-sandbox.
     chmod 4755 "${pkgdir}/opt/Paseo/chrome-sandbox"
 
-    install -Dm755 "${srcdir}/paseo.sh" "${pkgdir}/usr/bin/paseo"
+    # /usr/bin/paseo is the CLI, as in upstream's .deb/RPM/tarball installs:
+    # the bundled shim runs the app binary as Node. Starting the Electron app
+    # for CLI calls made its single-instance handler swallow commands whose
+    # argument is an existing directory (`paseo plugin add <dir>` exited 0
+    # without doing anything). The GUI gets its own launcher.
+    install -d "${pkgdir}/usr/bin"
+    ln -s ../../opt/Paseo/resources/bin/paseo "${pkgdir}/usr/bin/paseo"
+    install -Dm755 "${srcdir}/paseo.sh" "${pkgdir}/usr/bin/paseo-desktop"
 
     install -Dm644 "${srcdir}/paseo.desktop" \
         "${pkgdir}/usr/share/applications/paseo.desktop"

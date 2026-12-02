@@ -7,9 +7,9 @@
 #
 # Entry point: the bundled CLI launcher at /opt/Paseo/resources/bin/paseo runs
 # the app binary as plain Node (ELECTRON_RUN_AS_NODE=1) via the node-entrypoint
-# runner, so it spawns the daemon supervisor correctly. Do NOT use /usr/bin/paseo
-# here — that is the Electron GUI wrapper and cannot start the node-mode
-# supervisor.
+# runner, so it spawns the daemon supervisor correctly. /usr/bin/paseo is a
+# symlink to it; the bundle path is used directly so the unit does not depend
+# on that link.
 #
 # Wrap in the interactive login shell (-ilc) so the daemon and its agents get
 # the full PATH (git, node, ~/.local/bin CLIs). `daemon run` keeps this process
