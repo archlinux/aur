@@ -2,8 +2,8 @@
 pkgname=tpdf
 _reponame=TermPDF
 _executable=termpdf
-pkgver=0.5.0
-pkgrel=0
+pkgver=0.5.1
+pkgrel=1
 pkgdesc="A terminal PDF viewer written in Rust, with vim key-bindings and watch mode."
 arch=('x86_64' 'aarch64')
 url="https://www.github.com/NiJingzhe/${_reponame}"
@@ -12,7 +12,7 @@ depends=('libpdfium')
 makedepends=('git' 'cargo')
 conflicts=('tpdf-git' 'tpdf-bin')
 source=("git+${url}.git#tag=v${pkgver}")
-sha256sums=('d9809722564688b56cd61cd3d17a6f28a88d571ad323b352a9d3a60112a36d26')
+sha256sums=('5620ee90fffda36e5e0b104ce3435fd0763e2054aa0beed09f302ce31f536dbb')
 
 prepare() {
     cd "${srcdir}/${_reponame}"
