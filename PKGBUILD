@@ -1,6 +1,6 @@
 # Maintainer: Rizzzi Git <rizzzigit@gmail.com>
 
-tmlver="2026.09.3.1"
+tmlver="2026.10.3.1"
 terrariaver="1.4.4.9"
 pkgrel=1
 epoch=0
@@ -15,11 +15,11 @@ depends=('unzip>=6.0')
 
 source=(
   "tml-$tmlver.zip::https://github.com/tModLoader/tModLoader/releases/download/v$tmlver/tModLoader.zip"
-  "tml-$tmlver-LICENSE"::"https://raw.githubusercontent.com/tModLoader/tModLoader/c9545cf27d56c456321e1896274c02adf67d0140/LICENSE"
+  "tml-$tmlver-LICENSE"::"https://raw.githubusercontent.com/tModLoader/tModLoader/34c42cdbe34c8f7c4eff72d318710768acd31928/LICENSE"
 )
 
 sha256sums=(
-  "5aaed81b245044286c3ade200f8bac9162ef932ee8ff11a31e05da49a186c07b"
+  "dea9c28d015997e2f6f4222f29112cf62d456d3be183b088421ef00bf30fd7d4"
   "472279759f98a8e7c220321257ffdd181c99072e46a36ad673cd82e776636066"
 )
 
