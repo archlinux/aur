@@ -1,6 +1,6 @@
 pkgbase = xytz-bin
 	pkgdesc = a beautiful TUI YouTube Downloader/Player. Pre compiled.
-	pkgver = 0.9.3
+	pkgver = 0.9.4
 	pkgrel = 1
 	url = https://github.com/xdagiz/xytz
 	license = MIT
@@ -10,10 +10,10 @@ pkgbase = xytz-bin
 	conflicts = xytz
 	provides = xytz
 	arch = aarch64
-	source_aarch64 = https://github.com/xdagiz/xytz/releases/download/v0.9.3/xytz-v0.9.3-linux-arm64.tar.gz
-	sha256sums_aarch64 = 370411e3c03846e27d628b0e32c0afd3385caacea9d2531772a5a94af2f4e806
+	source_aarch64 = xytz-bin_0.9.4_aarch64.tar.gz::https://github.com/xdagiz/xytz/releases/download/v0.9.4/xytz-v0.9.4-linux-arm64.tar.gz
+	sha256sums_aarch64 = dae16f653b16101fe31c70dcf9d3bcc288f89d4e5a6d27b6c8952de93d476c16
 	arch = x86_64
-	source_x86_64 = https://github.com/xdagiz/xytz/releases/download/v0.9.3/xytz-v0.9.3-linux-amd64.tar.gz
-	sha256sums_x86_64 = 3bf644e077147eee4c4d91f45f7a70b55377ce061c7e999595188d23d2a972c3
+	source_x86_64 = xytz-bin_0.9.4_x86_64.tar.gz::https://github.com/xdagiz/xytz/releases/download/v0.9.4/xytz-v0.9.4-linux-amd64.tar.gz
+	sha256sums_x86_64 = 313d7aa7011525dc7071c2e522c21d0fb92b79cb6772e6c38d89c943846e43ed
 	
 pkgname = xytz-bin

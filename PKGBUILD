@@ -3,7 +3,7 @@
 # Contributor: Dagmawi Ali <xdagiz at protonmail dot com>
 
 pkgname='xytz-bin'
-pkgver=0.9.3
+pkgver=0.9.4
 pkgrel=1
 pkgdesc='a beautiful TUI YouTube Downloader/Player. Pre compiled.'
 url='https://github.com/xdagiz/xytz'
@@ -15,10 +15,10 @@ depends=('yt-dlp' 'ffmpeg')
 optdepends=('mpv: for playing videos')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/xdagiz/xytz/releases/download/v${pkgver}/xytz-v${pkgver}-linux-arm64.tar.gz")
-sha256sums_aarch64=('370411e3c03846e27d628b0e32c0afd3385caacea9d2531772a5a94af2f4e806')
+sha256sums_aarch64=('dae16f653b16101fe31c70dcf9d3bcc288f89d4e5a6d27b6c8952de93d476c16')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/xdagiz/xytz/releases/download/v${pkgver}/xytz-v${pkgver}-linux-amd64.tar.gz")
-sha256sums_x86_64=('3bf644e077147eee4c4d91f45f7a70b55377ce061c7e999595188d23d2a972c3')
+sha256sums_x86_64=('313d7aa7011525dc7071c2e522c21d0fb92b79cb6772e6c38d89c943846e43ed')
 
 package() {
   install -Dm755 ./xytz "${pkgdir}/usr/bin/xytz"
