@@ -2,16 +2,13 @@
 # 自用维护：非官方 UU 远程 Linux 被控端 + 实验性控制端（网易 UU 远程）。
 #   上游 VallierDev/uu-remote-linux（非官方，GPL-3.0），tarball 便携版重打包。
 #   布局镜像官方 .deb：libs → /usr/lib/uu-remote-linux，二进制 → /usr/bin。
-#   sha256 锁上游伴随 .sha256 文件，source 走 gh-proxy.com 加速（大陆直连 GitHub 慢）。
+#   sha256 锁上游伴随 .sha256 文件。
 pkgname=uu-remote-linux-private-bin
 pkgver=0.2.72
 pkgrel=6
 pkgdesc='自用维护：非官方 UU 远程 Linux 被控端 + 实验性控制端（网易 UU 远程），上游 VallierDev/uu-remote-linux'
 arch=('x86_64' 'aarch64')
 url='https://github.com/VallierDev/uu-remote-linux'
-# GitHub 下载加速镜像；换镜像可 makepkg GH_MIRROR=https://另一镜像/
-_gh_mirror="${GH_MIRROR:-https://ghfast.top/}"
-_gh_mirror="${_gh_mirror%/}/"
 license=('GPL3')
 depends=('gtk3' 'gdk-pixbuf2' 'cairo' 'glib2' 'pango' 'gcc-libs'
          'libx11' 'libxext' 'libxfixes' 'libxtst' 'ffmpeg')
@@ -26,8 +23,8 @@ optdepends=('sdl2: 控制端画面渲染'
             'wl-clipboard: Wayland 剪贴板同步')
 provides=("uu-remote-linux=$pkgver")
 conflicts=('uu-remote-linux')
-source_x86_64=("${_gh_mirror}https://github.com/VallierDev/uu-remote-linux/releases/download/v${pkgver}/uu-remote-linux-v${pkgver}-x86_64-linux.tar.gz")
-source_aarch64=("${_gh_mirror}https://github.com/VallierDev/uu-remote-linux/releases/download/v${pkgver}/uu-remote-linux-v${pkgver}-aarch64-linux.tar.gz")
+source_x86_64=("https://github.com/VallierDev/uu-remote-linux/releases/download/v${pkgver}/uu-remote-linux-v${pkgver}-x86_64-linux.tar.gz")
+source_aarch64=("https://github.com/VallierDev/uu-remote-linux/releases/download/v${pkgver}/uu-remote-linux-v${pkgver}-aarch64-linux.tar.gz")
 sha256sums_x86_64=('f3098aa1e340204ce4f7a7fa4a3f47c7819cced1ef180e65b3ba649933def626')
 sha256sums_aarch64=('523e613a48bcb21edf04b4382451ec5457e64464575f91e08df4d99bd18317ec')
 
