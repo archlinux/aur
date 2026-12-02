@@ -1,6 +1,6 @@
 _gitname="haikei"
 pkgname="${_gitname}-git"
-pkgver="7e80e9b"
+pkgver="7e80e9b1"
 pkgrel="1"
 pkgdesc="Ultra-lightweight X11 animated wallpaper engine written in C (fork of xwinwrap)"
 arch=("x86_64")
