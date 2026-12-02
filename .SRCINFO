@@ -1,6 +1,6 @@
 pkgbase = manis-pocket-bin
 	pkgdesc = Manis Pocket clipboard manager and P2P sync client (GPUI)
-	pkgver = 2.7.158
+	pkgver = 2.7.159
 	pkgrel = 1
 	url = https://github.com/kaigedong/Manis-Pocket
 	arch = x86_64
@@ -15,13 +15,13 @@ pkgbase = manis-pocket-bin
 	depends = freetype2
 	depends = fontconfig
 	depends = vulkan-icd-loader
-	provides = manis-pocket=2.7.158
+	provides = manis-pocket=2.7.159
 	conflicts = manis-pocket
 	conflicts = manis-pocket-wayland
 	conflicts = manis-pocket-wayland-git
 	options = !debug
 	options = !strip
-	source_x86_64 = manis-pocket-2.7.158-1-x86_64.pkg.tar.zst::https://github.com/kaigedong/Manis-Pocket/releases/download/build-2.7.158/manis-pocket-2.7.158-1-x86_64.pkg.tar.zst
-	sha256sums_x86_64 = 5a7640a8b8478e1c376269ddee8aa869ba60e2108ec48af70c543e5278879dee
+	source_x86_64 = manis-pocket-2.7.159-1-x86_64.pkg.tar.zst::https://github.com/kaigedong/Manis-Pocket/releases/download/build-2.7.159/manis-pocket-2.7.159-1-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = a44c47cfac062dadb69a87c9830d98d6856a528e319988203231a1257369ebc5
 
 pkgname = manis-pocket-bin
