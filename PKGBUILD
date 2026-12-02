@@ -3,8 +3,8 @@
 # Installs into /opt/gost-rdp next to the system freerdp; launcher /usr/bin/gost-rdp.
 
 pkgname=gost-rdp
-pkgver=0.3.0
-pkgrel=2
+pkgver=0.3.1
+pkgrel=1
 _freerdpver=3.34.1
 _gostcommit=af2b7e69e855572202420ffc36bae06ccd70796b  # gost-engine v3.0.5-2
 _libprovcommit=d5d381f71c90fe0c91f861784b715b189554f1f2  # its libprov submodule
@@ -73,7 +73,7 @@ source=(
   "gost-engine::git+https://github.com/gost-engine/engine.git#commit=$_gostcommit"
   "libprov::git+https://github.com/provider-corner/libprov.git#commit=$_libprovcommit"
 )
-sha256sums=('6b28f7eff86029231092a60862c23df2c9ff460fa3005776479581d8bab7d164'
+sha256sums=('3dcf94d9502774c4af8b36611e62d0b76a0d63db6a9936158d9271a301d442a9'
             'baacfe9ca56d4354e4c9421b7bfe9ec9210588676b9a52f2ca9ba45740bd530c'
             '1ebb4522a72190d611cfdae13255e4ac48efbc1a935e17efa6c5513e7f7cddf9'
             '8a76442a96a14c63dca8b3dbf7557ddda6a715559a88bfc1e8a8830cc5ffb791')
