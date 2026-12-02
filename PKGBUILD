@@ -18,6 +18,7 @@ optdepends=('libcups: File > Print'
 provides=(mitcad)
 conflicts=(mitcad mitcad-git)
 options=(!strip !debug)
+install=$pkgname.install
 
 # GitHub is slow or unreachable in some networks. The published source keeps
 # the official URL; for a local build, download through a mirror instead:
@@ -68,22 +69,4 @@ package() {
   ln -s /opt/mitcad/AppRun "$pkgdir/usr/bin/mitcad"
   ln -s /opt/mitcad/usr/bin/mitcad-cli "$pkgdir/usr/bin/mitcad-cli"
   ln -s /opt/mitcad/usr/bin/mitcad-thumbnailer "$pkgdir/usr/bin/mitcad-thumbnailer"
-}
-
-post_install() {
-  _update_caches
-}
-
-post_upgrade() {
-  _update_caches
-}
-
-post_remove() {
-  _update_caches
-}
-
-_update_caches() {
-  update-mime-database usr/share/mime || true
-  update-desktop-database -q usr/share/applications || true
-  gtk-update-icon-cache -q -t -f usr/share/icons/hicolor || true
 }

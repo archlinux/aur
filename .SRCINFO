@@ -3,6 +3,7 @@ pkgbase = mitcad-bin
 	pkgver = 0.79.0
 	pkgrel = 1
 	url = https://github.com/mitcad/Mitcad
+	install = mitcad-bin.install
 	arch = x86_64
 	license = MIT
 	depends = glibc
