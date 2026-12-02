@@ -1,6 +1,6 @@
 pkgbase = lat.md
 	pkgdesc = A knowledge graph for your codebase, written in markdown
-	pkgver = 0.13.13
+	pkgver = 0.13.14
 	pkgrel = 1
 	url = https://github.com/1st1/lat.md
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = lat.md
 	makedepends = npm
 	makedepends = jq
 	depends = nodejs
-	noextract = lat.md-0.13.13.tgz
+	noextract = lat.md-0.13.14.tgz
 	options = !debug
-	source = lat.md-0.13.13.tgz::https://registry.npmjs.org/lat.md/-/lat.md-0.13.13.tgz
-	sha256sums = c5d8304d200c72410db096f09a250306892d75236018a8326b46abae46679d92
+	source = lat.md-0.13.14.tgz::https://registry.npmjs.org/lat.md/-/lat.md-0.13.14.tgz
+	sha256sums = eb10fc18eb2856a49738b834e005346cfb9c908f5b17c86f8dbdb45b5c8bed25
 
 pkgname = lat.md
