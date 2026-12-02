@@ -1,0 +1,50 @@
+diff --git a/linux/src/main.cpp b/linux/src/main.cpp
+index 022922f..a615bc4 100644
+--- a/linux/src/main.cpp
++++ b/linux/src/main.cpp
+@@ -2769,29 +2769,6 @@ static void showPopupMenu(LinuxApp& app, GdkEventButton* evt) {
+             showChangelogDialog();
+         }));
+     }
+-    if (!app.availableUpdateVersion.empty()) {
+-        std::string lbl = app.isUpdating
+-            ? (std::string(tr("⏳ 正在下载更新 ", "⏳ Downloading update ", "⏳ Загрузка обновления ")) + app.availableUpdateVersion + "...")
+-            : (std::string(tr("🆕 发现新版本 ", "🆕 Update Available ", "🆕 Доступно обновление ")) + app.availableUpdateVersion);
+-        if (app.isUpdating) {
+-            GtkWidget* item = gtk_menu_item_new_with_label(lbl.c_str());
+-            gtk_widget_set_sensitive(item, FALSE);
+-            gtk_menu_shell_append(GTK_MENU_SHELL(menu), item);
+-        } else {
+-            addAction(lbl.c_str(), G_CALLBACK(+[](GtkMenuItem*, gpointer) {
+-                startInAppUpdate();
+-            }));
+-        }
+-    } else if (app.isCheckingUpdates) {
+-        GtkWidget* item = gtk_menu_item_new_with_label(tr("⏳ 正在检查更新...", "⏳ Checking for Updates...", "⏳ Проверка обновлений..."));
+-        gtk_widget_set_sensitive(item, FALSE);
+-        gtk_menu_shell_append(GTK_MENU_SHELL(menu), item);
+-    } else {
+-        std::string lbl = std::string(tr("检查更新 (当前 v", "Check for Updates (v", "Проверить обновления (v")) + APP_VERSION + ")";
+-        addAction(lbl.c_str(), G_CALLBACK(+[](GtkMenuItem*, gpointer) {
+-            startAsyncUpdateCheck(true, 0);
+-        }));
+-    }
+     addSep();
+     addAction(tr("退出 KuroCat", "Quit KuroCat", "Выйти из KuroCat"), G_CALLBACK(+[](GtkMenuItem*, gpointer) {
+         releaseSingleInstance();
+@@ -3677,7 +3654,6 @@ int main(int argc, char** argv) {
+         std::printf("KuroCat %s\n", APP_VERSION);
+         return 0;
+     }
+-    if (!std::getenv("KUROCAT_NO_REDIRECT")) redirectToNewestInstalledCopy(argv);
+     unsetenv("KUROCAT_NO_REDIRECT");
+ 
+     // The XInput2 reader runs on its own thread with its own Display. libX11 < 1.8 (统信 UOS 20,
+@@ -3824,7 +3800,6 @@ int main(int argc, char** argv) {
+             return G_SOURCE_REMOVE;
+         }, nullptr);
+     }
+-    startAsyncUpdateCheck(false, 2500);
+ 
+     gtk_main();
+     stopMusicPoller();
