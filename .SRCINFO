@@ -1,0 +1,25 @@
+pkgbase = git-xargs-bin
+	pkgdesc = git-xargs is a command-line tool (CLI) for making updates across multiple Github repositories with a single command.
+	pkgver = 0.1.19
+	pkgrel = 1
+	url = https://github.com/gruntwork-io/git-xargs
+	arch = x86_64
+	arch = i686
+	arch = aarch64
+	license = Apache-2.0
+	depends = git
+	provides = git-xargs
+	conflicts = git-xargs
+	options = !strip
+	source = README-0.1.19.md::https://raw.githubusercontent.com/gruntwork-io/git-xargs/v0.1.19/README.md
+	source = LICENSE-0.1.19::https://raw.githubusercontent.com/gruntwork-io/git-xargs/v0.1.19/LICENSE.txt
+	sha256sums = 0c4f27391688bb4ea7018c1acfc6920e4f794306050f4a96cdc23cf6f88be847
+	sha256sums = 5a0f7871ec1c34d4d90e2d1ab4d5dd55651f6318b2cb5650e1e0c4c5403ab447
+	source_x86_64 = git-xargs-x86_64-0.1.19::https://github.com/gruntwork-io/git-xargs/releases/download/v0.1.19/git-xargs_linux_amd64
+	sha256sums_x86_64 = e026dcb972f8b8da041cc9c2a577257bf017fe611db650349a0e617d6491cabe
+	source_i686 = git-xargs-i686-0.1.19::https://github.com/gruntwork-io/git-xargs/releases/download/v0.1.19/git-xargs_linux_386
+	sha256sums_i686 = a88e8a83b04ba01663606aef6d445226437f09da0897d67b6b46696703887ba7
+	source_aarch64 = git-xargs-aarch64-0.1.19::https://github.com/gruntwork-io/git-xargs/releases/download/v0.1.19/git-xargs_linux_arm64
+	sha256sums_aarch64 = 56c229f58ce1dc4ea1fb99583ceb575584d60dbfb1241878d9534606613533ad
+
+pkgname = git-xargs-bin

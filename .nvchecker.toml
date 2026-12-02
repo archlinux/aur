@@ -1,0 +1,5 @@
+[git-xargs-bin]
+source = "github"
+github = "gruntwork-io/git-xargs"
+use_latest_release = true
+prefix = "v"
