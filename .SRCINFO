@@ -1,6 +1,6 @@
 pkgbase = fleng
 	pkgdesc = A low level concurrent logic programming language descended from Prolog
-	pkgver = 20
+	pkgver = 23
 	pkgrel = 1
 	url = http://www.call-with-current-continuation.org/fleng/fleng.html
 	arch = x86_64
@@ -12,7 +12,9 @@ pkgbase = fleng
 	depends = sdl2_mixer
 	depends = sdl2_ttf
 	options = !strip
-	source = http://www.call-with-current-continuation.org/fleng/fleng-20.tgz
-	sha256sums = 924a2e0cd6dd54613bbec926bbc908480fd11c819e779bcb63f721e2a81ec378
+	options = !lto
+	options = !debug
+	source = http://www.call-with-current-continuation.org/fleng/fleng-23.tgz
+	sha256sums = 23c92ccb75006a1fcb4efb4daf38e1c39bcd50ce796daf348afa384bfaf9c878
 
 pkgname = fleng
