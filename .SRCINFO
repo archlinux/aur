@@ -1,0 +1,20 @@
+pkgbase = brandish4-en
+	pkgdesc = Installer and launcher for the Brandish 4 (Falcom, 1998) English fan translation - needs your own game disc
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://github.com/eugenesflanagin-spec/brandish4-en
+	arch = any
+	license = GPL-3.0-or-later
+	license = CC-BY-NC-4.0
+	depends = python
+	depends = wine
+	optdepends = gamescope: sharp integer scaling, full screen (used by default when installed)
+	optdepends = zenity: dialogs when started from the menu
+	optdepends = kdialog: dialogs when started from the menu (KDE)
+	optdepends = libnotify: notifications when started from the menu without zenity, kdialog or a terminal
+	optdepends = otf-ipafont: Japanese font (monospaced IPAGothic) for the text that is still Japanese
+	optdepends = noto-fonts-cjk: Japanese font for the text that is still Japanese
+	source = brandish4-en-0.1.1.tar.gz::https://github.com/eugenesflanagin-spec/brandish4-en/archive/refs/tags/v0.1.1.tar.gz
+	sha256sums = d3bf45f94900252c07fdedc7d8b0e26880b3d3aca80483e1358f3ec9ee9f8d37
+
+pkgname = brandish4-en
