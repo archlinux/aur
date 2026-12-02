@@ -2,7 +2,7 @@
 # Maintained at: https://github.com/matt-h/aur-pkgbuilds or https://codeberg.org/matt/aur-pkgbuilds
 
 pkgname=xadi
-pkgver=0.4.1
+pkgver=0.4.2
 pkgrel=1
 pkgdesc="CoreADI wrapper based on libprovision "
 arch=('x86_64')
@@ -18,7 +18,7 @@ makedepends=(
 source=(
   "${pkgname}-${pkgver}.tar.gz::https://github.com/xtool-org/xadi/archive/refs/tags/source-${pkgver}.tar.gz"
 )
-b2sums=('9d1e7366d8fef7b80cdeb2c5153b2c67858b5488924fb7acaadb24f6f76afe8494f233e6fda305e748475c773e401cb3a04b9c3ad672b4eda62484e644e337e8')
+b2sums=('bc0dd3b257d33d8d912355b92db9c48da0de57bfe2718e280b1f53259f8554426ad58ef96f43eef560bb5acb385e02463ffed1d6226e370807724fda5d877884')
 
 build() {
   cd "$pkgname-source-$pkgver"
