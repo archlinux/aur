@@ -1,0 +1,21 @@
+pkgbase = writui-bin
+	pkgdesc = Markdown writing app for the terminal with local, encrypted storage
+	pkgver = 0.21.0
+	pkgrel = 1
+	url = https://github.com/aakashns/writui
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	provides = writui
+	conflicts = writui
+	options = !debug
+	source = writui-bin-0.21.0-LICENSE::https://raw.githubusercontent.com/aakashns/writui/v0.21.0/LICENSE.txt
+	sha256sums = 961f447c67e147312cbe18969f1e2aa143e447337d8e7c0e934263b06acb4fd7
+	source_x86_64 = writui-bin-0.21.0-x86_64::https://github.com/aakashns/writui/releases/download/v0.21.0/writui-linux-x86_64
+	sha256sums_x86_64 = 4b4482371467422d3435c188c120493884ca5da774e629a3b68cd4aa41e76508
+	source_aarch64 = writui-bin-0.21.0-aarch64::https://github.com/aakashns/writui/releases/download/v0.21.0/writui-linux-arm64
+	sha256sums_aarch64 = bffab09a22c60fde3cbb71b9e3d2db4e03f2c5c1d2d2baa142324b61629791dc
+
+pkgname = writui-bin
