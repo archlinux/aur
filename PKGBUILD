@@ -4,7 +4,7 @@
 # pkgver is the Cargo.toml version with '-rc.N' written 'rcN' (pacman forbids '-');
 # scripts/bump-version.sh keeps them in step.
 pkgname=kyko
-pkgver=1.3.4
+pkgver=1.3.5
 pkgrel=1
 _tag=${pkgver/rc/-rc.}
 pkgdesc="Drop-down terminal for uQ and other Wayland desktops"
@@ -25,7 +25,7 @@ options=(!lto)
 source=("$pkgname-$_tag.tar.gz::$url/releases/download/v$_tag/$pkgname-$_tag.tar.gz")
 # The release asset's sha256 for this tag; SKIP until the first release, then update it with
 # pkgver at each release.
-sha256sums=('0b6c2c0b5ee8929445d644b209c8a83024f616ae48d622d6189db6c756693fee')
+sha256sums=('2861e40d60c8b921f52bba1ba7fa74c6f7adb98469bcdb10c34eafff686d5093')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
@@ -64,6 +64,8 @@ package() {
   # `kyko toggle` and the first Run start the drop-down through D-Bus activation.
   install -Dm644 packaging/org.kyko.Terminal1.service "$pkgdir/usr/share/dbus-1/services/org.kyko.Terminal1.service"
   install -Dm644 packaging/org.kyko.Kyko.desktop "$pkgdir/usr/share/applications/org.kyko.Kyko.desktop"
+  # Dolphin's "Open in kyko" on folders.
+  install -Dm644 packaging/kyko-open-here.desktop "$pkgdir/usr/share/kio/servicemenus/kyko-open-here.desktop"
   install -Dm644 packaging/org.kyko.Kyko.metainfo.xml "$pkgdir/usr/share/metainfo/org.kyko.Kyko.metainfo.xml"
   install -Dm644 packaging/org.kyko.Kyko.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/org.kyko.Kyko.svg"
   # uQ's Spotlight lists kyko's open tabs.
