@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}
 pkgdesc="A very fast find-and-replace utility"
 
-pkgver=0.9
+pkgver=1.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -25,7 +25,7 @@ makedepends=('zig')
 options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/archive/${_gitversion}.tar.gz")
-sha256sums_x86_64=('0da7361d6b8a33b2afa008c227cce9cf56782eea713a70b82bed28ab844cd109')
+sha256sums_x86_64=('3952689b90e8e825befc757ec72a0a5e7884a7912e494402f9cda0796f1a13dd')
 
 
 build() {

@@ -1,6 +1,6 @@
 pkgbase = huntclaw
 	pkgdesc = A very fast find-and-replace utility
-	pkgver = 0.9
+	pkgver = 1.0
 	pkgrel = 1
 	url = https://github.com/tigerlang/huntclaw
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = huntclaw
 	makedepends = zig
 	provides = huntclaw
 	options = !strip
-	source_x86_64 = huntclaw-x86_64-0.9::https://github.com/tigerlang/huntclaw/archive/v0.9.tar.gz
-	sha256sums_x86_64 = 0da7361d6b8a33b2afa008c227cce9cf56782eea713a70b82bed28ab844cd109
+	source_x86_64 = huntclaw-x86_64-1.0::https://github.com/tigerlang/huntclaw/archive/v1.0.tar.gz
+	sha256sums_x86_64 = 3952689b90e8e825befc757ec72a0a5e7884a7912e494402f9cda0796f1a13dd
 
 pkgname = huntclaw
