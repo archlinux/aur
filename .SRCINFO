@@ -1,6 +1,6 @@
 pkgbase = blue-messages
 	pkgdesc = iMessage, SMS and RCS from your iPhone over Bluetooth (Qt 6 desktop app)
-	pkgver = 0.2.6
+	pkgver = 0.2.7
 	pkgrel = 1
 	url = https://github.com/maxberggren/blue
 	install = blue-messages.install
@@ -14,7 +14,7 @@ pkgbase = blue-messages
 	depends = bluez
 	depends = bluez-obex
 	depends = sqlite
-	source = blue-messages-0.2.6.tar.gz::https://github.com/maxberggren/blue/archive/refs/tags/v0.2.6.tar.gz
-	sha256sums = 8098079c0ea3a8bb31f03cce9450b9041a7d9a995a87e5dd2838ee3649ee2f29
+	source = blue-messages-0.2.7.tar.gz::https://github.com/maxberggren/blue/archive/refs/tags/v0.2.7.tar.gz
+	sha256sums = 9af4b69aa53ca48e36f867a14200aed1c16fec3766c2334f3e09925d4086c8a0
 
 pkgname = blue-messages
