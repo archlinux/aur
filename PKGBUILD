@@ -4,7 +4,7 @@
 # shellcheck shell=bash disable=SC2034,SC2154,SC2164
 
 pkgname=hornero-config
-pkgver=0.12.0
+pkgver=0.13.0
 pkgrel=1
 pkgdesc="HorneroOS curated desktop defaults: Hornero Signal themes, compositor, terminal, GTK/Qt, fonts, XDG handlers"
 arch=('any')
@@ -71,7 +71,7 @@ optdepends=(
 # AUR chroot builds identical to local packaging/ builds.
 install=hornero-config.install
 backup=('etc/wireplumber/wireplumber.conf.d/51-hornero-bluetooth.conf')
-source=("config::git+https://github.com/HorneroOS/config.git#commit=e36d192151c5ef913dc923c64a9305a96199d7bc")
+source=("config::git+https://github.com/HorneroOS/config.git#commit=ddaf91a65da51a95f28c165886c780008da3d5c2")
 sha256sums=('SKIP')
 
 # Locate the checkout root both when building from a local clone
@@ -321,6 +321,16 @@ package() {
   fi
   install -dm755 "$pkgdir/usr/share/hornero/shell-presets"
   install -m644 "$presets_dir"/*.json "$pkgdir/usr/share/hornero/shell-presets/"
+
+  # Hornero Nests (data-only composition presets, schema v1) ship alongside
+  # themes and layout presets under /usr/share/hornero/nests.
+  local nests_dir="$stage/.local/share/hornero/nests"
+  if [[ ! -d "$nests_dir" || ! -f "$nests_dir/nest.schema.json" ]]; then
+    echo "error: staged Hornero nests catalogue is missing" >&2
+    return 1
+  fi
+  install -dm755 "$pkgdir/usr/share/hornero/nests"
+  install -m644 "$nests_dir"/*.json "$pkgdir/usr/share/hornero/nests/"
 
   # Brand identity (vector sources only, never binaries). This block owns
   # /usr/share/hornero/brand exclusively. Coordination: config-gtk work owns
