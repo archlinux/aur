@@ -1,0 +1,20 @@
+pkgbase = nanopi-bin
+	pkgdesc = Small statically linked terminal coding agent for low-resource Linux machines
+	pkgver = 0.17.3
+	pkgrel = 1
+	url = https://github.com/ChrisZhangJin/nanopi
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = nanopi
+	conflicts = nanopi
+	options = !debug
+	options = !strip
+	source = nanopi-bin-0.17.3-LICENSE::https://raw.githubusercontent.com/ChrisZhangJin/nanopi/v0.17.3/LICENSE
+	sha256sums = 42d10bc678d75ffc9fdbd50b6c41df997a2af487e68831812c15161eb28763e2
+	source_x86_64 = nanopi-bin-0.17.3-x86_64::https://github.com/ChrisZhangJin/nanopi/releases/download/v0.17.3/nanopi-v0.17.3-linux-x86_64
+	sha256sums_x86_64 = 6d421f402b5dd94f679edde6069be4c8e0abe85feeaf5bb7bf0108a9bfc6e97e
+	source_aarch64 = nanopi-bin-0.17.3-aarch64::https://github.com/ChrisZhangJin/nanopi/releases/download/v0.17.3/nanopi-v0.17.3-linux-aarch64-musl
+	sha256sums_aarch64 = 6e4794f1cf921de833418939fec6abf828d8bc635df452051ef1b37f7b23a493
+
+pkgname = nanopi-bin
