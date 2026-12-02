@@ -1,0 +1,21 @@
+pkgbase = miga-messenger-bin
+	pkgdesc = End-to-end encrypted messenger with no account (prebuilt binary)
+	pkgver = 0.9.9
+	pkgrel = 1
+	url = https://miga.vniverse77.com
+	arch = x86_64
+	license = AGPL-3.0-or-later
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	depends = libsoup3
+	depends = libayatana-appindicator
+	provides = miga-messenger
+	conflicts = miga-messenger
+	noextract = MIGA_0.9.9_amd64.deb
+	options = !strip
+	source = MIGA_0.9.9_amd64.deb::https://github.com/Vniverse77/MIGA/releases/download/v0.9.9/MIGA_0.9.9_amd64.deb
+	source = LICENSE-0.9.9::https://raw.githubusercontent.com/Vniverse77/MIGA/v0.9.9/LICENSE
+	sha256sums = 177675be3ba9e24cfce300504bc8bc7beedfa8d59e8553b359b3129bd4cd4f9a
+	sha256sums = 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
+
+pkgname = miga-messenger-bin
