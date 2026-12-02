@@ -1,6 +1,6 @@
 pkgbase = databricks-cli-bin
 	pkgdesc = Databricks CLI
-	pkgver = 1.28.0
+	pkgver = 1.29.0
 	pkgrel = 1
 	url = https://github.com/databricks/cli
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = databricks-cli-bin
 	provides = databricks-cli
 	conflicts = python-databricks-cli
 	conflicts = python-dbx
-	source_x86_64 = https://github.com/databricks/cli/releases/download/v1.28.0/databricks_cli_1.28.0_linux_amd64.zip
-	sha256sums_x86_64 = 39da99295fb9e848f3fe10873c42df5736089a877a22faf06897ca26093a2cd7
-	source_aarch64 = https://github.com/databricks/cli/releases/download/v1.28.0/databricks_cli_1.28.0_linux_arm64.zip
-	sha256sums_aarch64 = ebada2988bbf7396879b30e17001d5b0ed7673cf1c7013f4ce27ccb80710fa76
+	source_x86_64 = https://github.com/databricks/cli/releases/download/v1.29.0/databricks_cli_1.29.0_linux_amd64.zip
+	sha256sums_x86_64 = 6e1c28bfd07f5a6c826f3bc48af9a30a1cbcedc580f71d22c40da619364a0fe6
+	source_aarch64 = https://github.com/databricks/cli/releases/download/v1.29.0/databricks_cli_1.29.0_linux_arm64.zip
+	sha256sums_aarch64 = 873933feee4a5d49da86bdb253fcc72b95d11b897c16b5adba0491eb8716a8f3
 
 pkgname = databricks-cli-bin
