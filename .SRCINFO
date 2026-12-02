@@ -1,7 +1,7 @@
 pkgbase = animecix-desktop
 	pkgdesc = Animecix Desktop Application
-	pkgver = 0.1.35
-	pkgrel = 3
+	pkgver = 0.1.36
+	pkgrel = 1
 	url = https://github.com/CaptainSP/animecix-desktop-2
 	arch = x86_64
 	license = MIT
@@ -14,9 +14,9 @@ pkgbase = animecix-desktop
 	depends = nss
 	depends = libxss
 	depends = libnotify
-	provides = animecix-desktop=0.1.35
+	provides = animecix-desktop=0.1.36
 	conflicts = animecix-desktop
-	source = animecix-0.1.35.deb::https://github.com/CaptainSP/animecix-desktop-2/releases/download/v0.1.35/animecix_0.1.35_amd64.deb
-	sha256sums = 76974da0d1713cbc93ca421132c2e11874fd3860dfd54419ae2eb9bd87d11aeb
+	source = animecix-0.1.36.deb::https://github.com/CaptainSP/animecix-desktop-2/releases/download/v0.1.36/animecix_0.1.36_amd64.deb
+	sha256sums = c0f313b7130e2724bd9794aa026e2282b4fc9fe2d165a1e9fbe8142d9bd3fcef
 
 pkgname = animecix-desktop
