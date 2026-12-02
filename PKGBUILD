@@ -2,7 +2,7 @@
 pkgname=ez2lazer-git
 url='https://github.com/SK-la/Ez2Lazer'
 pkgrel=2
-pkgver=2026.1023.0.ez2lazer.r4.gb4124d6a21
+pkgver=2026.1122.0.ez2lazer.r81.g9987a1885d
 pkgdesc='Ez to Lazer(Pursue the Ez2Ac style in the lazer)做一个炫酷的客户端'
 arch=("x86_64")
 license=("MIT")
@@ -11,7 +11,8 @@ depends=(
   'ffmpeg4.4'
   'lttng-ust2.12')
 makedepends=(
-  'dotnet-sdk-10.0'
+  'dotnet-sdk-bin<=12.0.0' # here is a sdk without dotnet version desc，it will be denger，but now is no more select
+  'dotnet-sdk-bin>=11.0.0'
   'git'
   'python')
 source=(
@@ -43,15 +44,20 @@ build() {
   chmod +x $srcdir/osu/publish-linux.py
 
   if ! $srcdir/osu/publish-linux.py --no-zip --outroot $srcdir; then
-    echo "An ERROR happend in publish,you can report it on AUR"
+    echo -e "\e[31mAn ERROR happend in publish,you can report it on AUR\e[0m"
+    echo -e "\e[31mDON'T ONLY REPORT THE ERROR OF CP COMMOND IN PACKAGE STAGE(WILL SHOW BELOW),IT IS NO USE FOR YOUR ISSUE!!!!!!\e[0m"
     exit 1
   fi
 
 }
 
 package() {
+  if [ ! -d "$srcdir/artifacts/Ez2Lazer_release_linux_x64/*" ]; then
+    exit 1
+  fi
+
   mkdir -p "$pkgdir"/opt/osu-ez2lazer
-  cp -dr --no-preserve=ownership "$srcdir"/artifacts/Ez2Lazer_release_linux_x64/* "$pkgdir"/opt/osu-ez2lazer
+  cp -dr --no-preserve=ownership "$srcdir"/artifacts/Ez2Lazer_release_linux_x64/*"$pkgdir"/opt/osu-ez2lazer
   install -D -m755 osu-ez2lazer "$pkgdir"/usr/bin/osu-ez2lazer
 
   install -D -m644 osu-ez2lazer.desktop "$pkgdir"/usr/share/applications/osu-ez2lazer.desktop
