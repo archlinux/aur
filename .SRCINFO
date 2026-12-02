@@ -1,6 +1,6 @@
 pkgbase = fish-pure-prompt
 	pkgdesc = Pretty, minimal, and fast prompt for Fish
-	pkgver = 4.19.3
+	pkgver = 4.19.4
 	pkgrel = 1
 	url = https://github.com/pure-fish/pure
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = fish-pure-prompt
 	license = MIT
 	depends = fish
 	provides = fish-prompt
-	source = fish-pure-prompt-4.19.3.tar.gz::https://github.com/pure-fish/pure/archive/v4.19.3.tar.gz
-	sha256sums = 707701f1a851844c5780737de90807eedaad48bc25d4d76eadc69ad0dbc7c88b
+	source = fish-pure-prompt-4.19.4.tar.gz::https://github.com/pure-fish/pure/archive/v4.19.4.tar.gz
+	sha256sums = fce40e8fef9fc90dfd1cb8e9195453e8c2b4d66cf75e180791946f6b7e9f4711
 
 pkgname = fish-pure-prompt
