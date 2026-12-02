@@ -1,7 +1,7 @@
 # Maintainer: novica <nnovica@gmail.com>
 
 pkgname=baler
-pkgver=0.2.1 # renovate: datasource=github-releases depName=baler-dev/baler
+pkgver=0.3.0 # renovate: datasource=github-releases depName=baler-dev/baler
 pkgrel=1
 pkgdesc="A Cargo-style package manager for {box} modules"
 url="https://github.com/baler-dev/baler"
@@ -34,4 +34,4 @@ package() {
   install -Dm755 "${srcdir}/baler-${pkgver}/target/release/baler"  "${pkgdir}/usr/bin/baler"
   install -Dm644 "${srcdir}/baler-${pkgver}/LICENSE.md" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
-sha256sums=('370d29bf2857106e1731fffa8f4f2ea24a41b322475ef904c8811fc7444fa2a7')
+sha256sums=('ac3fd517e58b37a6b8b0bdc1c2d034f4302acb59ce134aad1aa68cdabee6345c')

@@ -1,6 +1,6 @@
 pkgbase = baler
 	pkgdesc = A Cargo-style package manager for {box} modules
-	pkgver = 0.2.1
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/baler-dev/baler
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = baler
 	conflicts = baler-bin
 	options = !lto
 	options = !debug
-	source = baler-0.2.1.tar.gz::https://github.com/baler-dev/baler/archive/v0.2.1.tar.gz
-	sha256sums = 370d29bf2857106e1731fffa8f4f2ea24a41b322475ef904c8811fc7444fa2a7
+	source = baler-0.3.0.tar.gz::https://github.com/baler-dev/baler/archive/v0.3.0.tar.gz
+	sha256sums = ac3fd517e58b37a6b8b0bdc1c2d034f4302acb59ce134aad1aa68cdabee6345c
 
 pkgname = baler
