@@ -1,6 +1,6 @@
 pkgbase = locally-uncensored-bin
 	pkgdesc = Plug-and-play local AI studio — uncensored chat, image & video generation, and a coding agent
-	pkgver = 3.1.3
+	pkgver = 3.1.5
 	pkgrel = 1
 	url = https://github.com/PurpleDoubleD/locally-uncensored
 	arch = x86_64
@@ -20,12 +20,12 @@ pkgbase = locally-uncensored-bin
 	depends = wayland
 	depends = webkit2gtk-4.1
 	optdepends = python312: ComfyUI / speech-to-text backends (LU needs Python 3.10-3.12; run "python3.12 -m ensurepip --user" once to give it pip)
-	provides = locally-uncensored=3.1.3
+	provides = locally-uncensored=3.1.5
 	conflicts = locally-uncensored
 	options = !debug
-	source = locally-uncensored-bin-3.1.3.deb::https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.3/Locally.Uncensored_3.1.3_amd64.deb
-	source = LICENSE-3.1.3::https://raw.githubusercontent.com/PurpleDoubleD/locally-uncensored/v3.1.3/LICENSE
-	sha256sums = 0d60eed4269722a83c74ce4d01a4cf32cd470404f3c7cb34011b5f29a9883275
+	source = locally-uncensored-bin-3.1.5.deb::https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.5/Locally.Uncensored_3.1.5_amd64.deb
+	source = LICENSE-3.1.5::https://raw.githubusercontent.com/PurpleDoubleD/locally-uncensored/v3.1.5/LICENSE
+	sha256sums = 8769915e155d5ac733374c36d6e150f397f9bea4df5f598ca1fa9ec04d4da9ec
 	sha256sums = 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
 
 pkgname = locally-uncensored-bin
