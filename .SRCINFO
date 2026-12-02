@@ -1,0 +1,22 @@
+pkgbase = xboxctl-bin
+	pkgdesc = Inspect and update Xbox controller firmware from Linux
+	pkgver = 0.9.0
+	pkgrel = 1
+	url = https://github.com/bb441db/xboxctl
+	arch = x86_64
+	arch = aarch64
+	license = 0BSD
+	provides = xboxctl
+	conflicts = xboxctl
+	noextract = xboxctl-linux-x86_64
+	noextract = xboxctl-linux-aarch64
+	source = LICENSE::https://raw.githubusercontent.com/bb441db/xboxctl/0.9.0/LICENSE
+	source = 70-xboxctl.rules
+	sha256sums = baa67eb77534c4ce0b27788877a9cb47ddb71fc398d51120697b9055110e0da8
+	sha256sums = 812623d9be1b0c26d2166eca634c9edb9ab108c31be875edeecd063b7edd4d7a
+	source_x86_64 = xboxctl-linux-x86_64::https://github.com/bb441db/xboxctl/releases/download/0.9.0/xboxctl-linux-x86_64
+	sha256sums_x86_64 = c528f0f20d14fee08407e36fdd24bc1c5987858a6cd8bb26dade1bbfdb02e38b
+	source_aarch64 = xboxctl-linux-aarch64::https://github.com/bb441db/xboxctl/releases/download/0.9.0/xboxctl-linux-aarch64
+	sha256sums_aarch64 = b82334ceab9bbc22c881bc8bfeb77ed35da1068ff960c49e6e2452403dda0f62
+
+pkgname = xboxctl-bin
