@@ -5,12 +5,13 @@ pkgbase = baremetal-compiler-rt
 	url = https://github.com/llvm/llvm-project
 	arch = x86_64
 	license = Apache-2.0 WITH LLVM-exception
-	makedepends = clang
 	makedepends = llvm
 	makedepends = cmake
 	makedepends = ninja
 	makedepends = python
 	makedepends = arm-none-eabi-newlib
+	depends = clang>=23
+	depends = clang<24
 	options = !strip
 	options = !debug
 	source = https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.5/llvm-project-23.1.5.src.tar.xz
