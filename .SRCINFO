@@ -1,6 +1,6 @@
 pkgbase = cfspeedtest-bin
 	pkgdesc = Unofficial CLI for speed.cloudflare.com
-	pkgver = 2.3.0
+	pkgver = 2.3.1
 	pkgrel = 1
 	url = https://github.com/code-inflation/cfspeedtest/
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = cfspeedtest-bin
 	depends = libgcc
 	provides = cfspeedtest
 	conflicts = cfspeedtest
-	source = https://github.com/code-inflation/cfspeedtest//archive/refs/tags/v2.3.0.tar.gz
-	sha256sums = 615be78f1031102ea4bba72edc2d01c88d6b8e4c54d571297e53d3c73e7cf89c
-	source_x86_64 = https://github.com/code-inflation/cfspeedtest//releases/download/v2.3.0/cfspeedtest-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 717b1c50164c0292ba6bc3992a457aeea6c2fc3aa7d2dfe0fc29c1bbd0cd6d8b
-	source_aarch64 = https://github.com/code-inflation/cfspeedtest//releases/download/v2.3.0/cfspeedtest-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = c5a956f0d0df9fa44e7fe25ceb619205a7cb1b70e69fd7cd4cdbfc2117023528
+	source = https://github.com/code-inflation/cfspeedtest//archive/refs/tags/v2.3.1.tar.gz
+	sha256sums = 338bc19bab0c6a535c42ae077ff8f4b5efb4be4566dbc513e8d83bbd2ba05ffb
+	source_x86_64 = https://github.com/code-inflation/cfspeedtest//releases/download/v2.3.1/cfspeedtest-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = be5b2b893285d6412fb916eb127e664bccb4392322593d1a2a09c508ad7ed0a2
+	source_aarch64 = https://github.com/code-inflation/cfspeedtest//releases/download/v2.3.1/cfspeedtest-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 6a0d7213d045b843a66206a9decf4e764fb4fa21c35a057f1cd7bd5b3ca90d17
 
 pkgname = cfspeedtest-bin
