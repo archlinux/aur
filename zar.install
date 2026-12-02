@@ -1,0 +1,35 @@
+post_install() {
+  cat <<EOF
+
+Quick start with ZAR:
+
+  # Create an archive
+  zarc create backup.zar documents/
+
+  # Add files later
+  zarc add backup.zar new-file.txt
+
+  # List contents
+  zarc list backup.zar
+
+  # Extract all files
+  zarc extract backup.zar
+
+  # Extract a specific file
+  zarc extract backup.zar --include '*.txt'
+
+  # View history
+  zarc info backup.zar
+
+  # Open GUI
+  zarg backup.zar
+
+  # Mount as read-only FUSE filesystem
+  mkdir /mnt/zarmount
+  zarmount backup.zar /mnt/zarmount
+
+Documentation: https://nsh.dev/docs/zar
+CLI guide:     https://github.com/brmmm3/zar-rs/tree/master/zarlib-cli
+
+EOF
+}

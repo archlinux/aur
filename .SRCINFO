@@ -1,8 +1,9 @@
 pkgbase = zar
 	pkgdesc = Modern archive format with fast parallel compression, history, and FUSE mounting (prebuilt binaries)
 	pkgver = 0.18.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/brmmm3/zar-rs
+	install = zar.install
 	arch = x86_64
 	arch = aarch64
 	license = MIT

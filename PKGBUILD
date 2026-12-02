@@ -1,13 +1,14 @@
 # Maintainer: Sebastian Korotkiewicz <skorotkiewicz@gmail.com>
 pkgname=zar
 pkgver=0.18.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Modern archive format with fast parallel compression, history, and FUSE mounting (prebuilt binaries)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/brmmm3/zar-rs'
 license=('MIT' 'Apache-2.0')
 depends=('gcc-libs' 'glibc' 'libxcb')
 options=(!strip !debug)
+install=zar.install
 
 _tag="$pkgver"
 _release="$url/releases/download/$_tag"
