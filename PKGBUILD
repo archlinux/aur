@@ -1,6 +1,6 @@
 pkgname=husky-git
 _realpkg=husky
-pkgver=r3410.d18b6911
+pkgver=r3415.11ae243e
 pkgrel=1
 arch=('x86_64')
 license=('GPL')
@@ -12,7 +12,7 @@ provides=("husky-tosser-git" "husky-msged-git")
 conflicts=("husky-tosser-git" "husky-msged-git")
 
 source=(
-  'bsopack.cmake' 'bsopack.patch'
+  'bsopack.cmake'
   'hpt::git+https://github.com/huskyproject/hpt.git'
   'huskylib::git+https://github.com/huskyproject/huskylib.git'
   'fidoconf::git+https://github.com/huskyproject/fidoconf.git'
@@ -59,7 +59,8 @@ build() {
     cmake  -Bbuild-archlinux \
         -DBUILD_SHARED_LIBS=${_bld_shared} \
         -DCMAKE_INSTALL_PREFIX:PATH=${_prefix} \
-        -DCMAKE_FIND_ROOT_PATH=../
+        -DCMAKE_FIND_ROOT_PATH=../ \
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
     cmake --build build-archlinux
     popd
 
@@ -73,7 +74,8 @@ build() {
         -Bbuild-archlinux -DBUILD_SHARED_LIBS=${_bld_shared} \
         -Dhusky_LIB="../huskylib/build-archlinux" \
         -DCMAKE_INSTALL_PREFIX:PATH=${_prefix} \
-        -DCMAKE_INCLUDE_PATH:PATH=../huskylib
+        -DCMAKE_INCLUDE_PATH:PATH=../huskylib \
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
     cmake --build build-archlinux
     popd
 
@@ -89,7 +91,8 @@ build() {
         -DBUILD_SHARED_LIBS=${_bld_shared} \
         -Dhusky_LIB="../huskylib/build-archlinux/libhusky${_bld_lib}" \
         -Dsmapi_LIB="../smapi/build-archlinux/libsmapi${_bld_lib}" \
-        -DCMAKE_INSTALL_PREFIX:PATH=${_prefix}
+        -DCMAKE_INSTALL_PREFIX:PATH=${_prefix} \
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
     cmake --build build-archlinux
     popd
 
@@ -107,7 +110,8 @@ build() {
         -Dhusky_LIB="../huskylib/huskylib" \
         -Dsmapi_LIB="../smapi/smapi" \
         -Dfidoconfig_LIB="../fidoconf/fidoconf" \
-        -DCMAKE_INSTALL_PREFIX:PATH=${_prefix}
+        -DCMAKE_INSTALL_PREFIX:PATH=${_prefix} \
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
     cmake --build build-archlinux
     popd
 
@@ -121,7 +125,8 @@ build() {
         -DCMAKE_INSTALL_PREFIX:PATH=${_prefix} \
         -Bbuild-archlinux \
         -DBUILD_SHARED_LIBS=${_bld_shared} \
-        -Dhusky_LIB="../huskylib/build-archlinux/libhusky${_bld_lib}"
+        -Dhusky_LIB="../huskylib/build-archlinux/libhusky${_bld_lib}" \
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
     cmake --build build-archlinux
     popd
 
@@ -143,7 +148,8 @@ build() {
         -Dsmapi_LIB="../smapi/build-archlinux/libsmapi${_bld_lib}" \
         -Dfidoconfig_LIB="../fidoconf/build-archlinux/libfidoconfig${_bld_lib}" \
         -Dareafix_LIB="../areafix/build-archlinux/libareafix${_bld_lib}" \
-        -DCMAKE_INSTALL_PREFIX:PATH=${_prefix}
+        -DCMAKE_INSTALL_PREFIX:PATH=${_prefix} \
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
     cmake --build build-archlinux
     popd
 
@@ -162,7 +168,8 @@ build() {
         -DBUILD_SHARED_LIBS=${_bld_shared} \
         -Dhusky_LIB="../huskylib/build-archlinux/libhusky${_bld_lib}" \
         -Dsmapi_LIB="../smapi/build-archlinux/libsmapi${_bld_lib}" \
-        -DCMAKE_INSTALL_PREFIX:PATH=${_prefix}
+        -DCMAKE_INSTALL_PREFIX:PATH=${_prefix} \
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
     cmake --build build-archlinux
     popd
 
@@ -182,7 +189,8 @@ build() {
         -Dhusky_LIB="../huskylib/build-archlinux/libhusky${_bld_lib}" \
         -Dfidoconfig_LIB="../fidoconf/build-archlinux/libfidoconfig${_bld_lib}" \
         -Dsmapi_LIB="../smapi/build-archlinux/libsmapi${_bld_lib}" \
-        -DCMAKE_INSTALL_PREFIX:PATH=${_prefix}
+        -DCMAKE_INSTALL_PREFIX:PATH=${_prefix} \
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
     cmake --build build-archlinux
     popd
 
@@ -204,7 +212,8 @@ build() {
         -Dfidoconfig_LIB="../fidoconf/build-archlinux/libfidoconfig${_bld_lib}" \
         -Dsmapi_LIB="../smapi/build-archlinux/libsmapi${_bld_lib}" \
         -Dareafix_LIB="../areafix/build-archlinux/libareafix${_bld_lib}" \
-        -DCMAKE_INSTALL_PREFIX:PATH=${_prefix}
+        -DCMAKE_INSTALL_PREFIX:PATH=${_prefix} \
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
     cmake --build build-archlinux
     popd
 
@@ -224,7 +233,8 @@ build() {
         -Dhusky_LIB="../huskylib/build-archlinux/libhusky${_bld_lib}" \
         -Dfidoconfig_LIB="../fidoconf/build-archlinux/libfidoconfig${_bld_lib}" \
         -Dsmapi_LIB="../smapi/build-archlinux/libsmapi${_bld_lib}" \
-        -DCMAKE_INSTALL_PREFIX:PATH=${_prefix}
+        -DCMAKE_INSTALL_PREFIX:PATH=${_prefix} \
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
     cmake --build build-archlinux
     popd
 
@@ -246,7 +256,8 @@ build() {
         -Dhusky_LIB="../huskylib/build-archlinux/libhusky${_bld_lib}" \
         -Dfidoconfig_LIB="../fidoconf/build-archlinux/libfidoconfig${_bld_lib}" \
         -Dsmapi_LIB="../smapi/build-archlinux/libsmapi${_bld_lib}" \
-        -DCMAKE_INSTALL_PREFIX:PATH=${_prefix}
+        -DCMAKE_INSTALL_PREFIX:PATH=${_prefix} \
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
     cmake --build build-archlinux
     popd
 
@@ -266,7 +277,8 @@ build() {
         -Dhusky_LIB="../huskylib/build-archlinux/libhusky${_bld_lib}" \
         -Dfidoconfig_LIB="../fidoconf/build-archlinux/libfidoconfig${_bld_lib}" \
         -Dsmapi_LIB="../smapi/build-archlinux/libsmapi${_bld_lib}" \
-        -DCMAKE_INSTALL_PREFIX:PATH=${_prefix}
+        -DCMAKE_INSTALL_PREFIX:PATH=${_prefix} \
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
     cmake --build build-archlinux
     popd
 
@@ -274,7 +286,6 @@ build() {
     echo "BUILDING bsopack"
     cp bsopack.cmake bsopack/CMakeLists.txt
     pushd bsopack
-    patch -p1 -i ../bsopack.patch
     cp ../cvsdate.h ./
     rm -rf build-archlinux
     cmake \
@@ -283,7 +294,8 @@ build() {
         -Dhusky_LIB="../huskylib/build-archlinux/libhusky${_bld_lib}" \
         -Dfidoconfig_LIB="../fidoconf/build-archlinux/libfidoconfig${_bld_lib}" \
         -Dsmapi_LIB="../smapi/build-archlinux/libsmapi${_bld_lib}" \
-        -DCMAKE_INSTALL_PREFIX:PATH=${_prefix}
+        -DCMAKE_INSTALL_PREFIX:PATH=${_prefix} \
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
     cmake --build build-archlinux
     popd
 
@@ -305,7 +317,8 @@ build() {
         -Dhusky_LIB="../huskylib/build-archlinux/libhusky${_bld_lib}" \
         -Dfidoconfig_LIB="../fidoconf/build-archlinux/libfidoconfig${_bld_lib}" \
         -Dsmapi_LIB="../smapi/build-archlinux/libsmapi${_bld_lib}" \
-        -DCMAKE_INSTALL_PREFIX:PATH=${_prefix}
+        -DCMAKE_INSTALL_PREFIX:PATH=${_prefix} \
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
     cmake --build build-archlinux
     popd
 
@@ -326,7 +339,8 @@ build() {
         -Dhusky_LIB="../huskylib/build-archlinux/libhusky${_bld_lib}" \
         -Dfidoconfig_LIB="../fidoconf/build-archlinux/libfidoconfig${_bld_lib}" \
         -Dsmapi_LIB="../smapi/build-archlinux/libsmapi${_bld_lib}" \
-        -DCMAKE_INSTALL_PREFIX:PATH=${_prefix}
+        -DCMAKE_INSTALL_PREFIX:PATH=${_prefix} \
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
     cmake --build build-archlinux
     popd
 
@@ -346,7 +360,6 @@ package() {
     patchelf --set-rpath "${RPATH_FOR_PERL}" "${pkgdir}/usr/bin/hpt"
 }
 sha256sums=('73a603d930e184a1d094f53311916b4f8dcd8f7c31ea3373e236e797a3341a15'
-            'c5bb6b91f34b23cb1d2f9cff5d8d0956ce372cca3b602ada87ff3b4375498ea7'
             'SKIP'
             'SKIP'
             'SKIP'
