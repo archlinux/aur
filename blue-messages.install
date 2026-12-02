@@ -1,0 +1,8 @@
+post_install() {
+  echo "==> Blue: run 'blue-messages doctor' to check Bluetooth is set up for your iPhone."
+  echo "    It prints the exact command for anything missing (e.g. /etc/bluetooth/main.conf)."
+}
+
+post_upgrade() {
+  post_install
+}
