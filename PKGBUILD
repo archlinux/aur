@@ -1,7 +1,7 @@
 # Maintainer: Braulio Oliveira <brauliobo@gmail.com>
 
 pkgname=zensmu-git
-pkgver=0.7.8.r1.g1562065
+pkgver=0.8.0.r1.g5e8d749
 pkgrel=1
 pkgdesc="Rust CLI, live TUI, and unprivileged GUI for AMD Ryzen SMU control and telemetry"
 arch=('x86_64')
@@ -103,28 +103,18 @@ package() {
     install -dm755 "${pkgdir}/usr/share/man/man1"
     "${pkgdir}/usr/bin/zensmu" manpage > "${pkgdir}/usr/share/man/man1/zensmu.1"
 
-    # Bundled ryzen_smu DKMS sources (auto-built/removed by zensmu.install unless external ryzen_smu exists)
+    # Bundled ryzen_smu DKMS sources (staged by ryzen_smu's canonical `make dkms-stage`)
     if [[ -d "${srcdir}/ryzen_smu" ]]; then
         local smu_base smu_rev smu_sha smu_ver
         smu_base="$(awk -F':=' '/^VERSION[[:space:]]*:=/{gsub(/[[:space:]]/, "", $2); print $2; exit}' "${srcdir}/ryzen_smu/Makefile")"
-        smu_base="${smu_base:-0.2.0}"
+        smu_base="${smu_base:-0.3.0}"
         smu_rev="$(git -C "${srcdir}/ryzen_smu" rev-list --count HEAD)"
         smu_sha="$(git -C "${srcdir}/ryzen_smu" rev-parse --short=7 HEAD)"
         smu_ver="${smu_base}.r${smu_rev}.g${smu_sha}"
-        install -dm755 "${pkgdir}/usr/share/zensmu/ryzen_smu-dkms"
-        for f in drv.c smu.c smu.h Makefile LICENSE; do
-            install -Dm644 "${srcdir}/ryzen_smu/${f}" \
-                "${pkgdir}/usr/share/zensmu/ryzen_smu-dkms/${f}"
-        done
-        printf '%s\n' "${smu_ver}" > "${pkgdir}/usr/share/zensmu/ryzen_smu-dkms/VERSION"
-        cat > "${pkgdir}/usr/share/zensmu/ryzen_smu-dkms/dkms.conf" <<EOF
-PACKAGE_NAME="ryzen_smu"
-PACKAGE_VERSION="${smu_ver}"
-MAKE[0]="make -C \$kernel_source_dir M=\$dkms_tree/\$PACKAGE_NAME/\$PACKAGE_VERSION/build modules"
-BUILT_MODULE_NAME[0]="ryzen_smu"
-DEST_MODULE_LOCATION[0]="/kernel/drivers/ryzen_smu"
-AUTOINSTALL="yes"
-EOF
+        make -C "${srcdir}/ryzen_smu" dkms-stage \
+            DKMS_STAGE_DIR="${pkgdir}/usr/share/zensmu/ryzen_smu-dkms" \
+            VERSION="${smu_ver}"
+        chmod 0644 "${pkgdir}/usr/share/zensmu/ryzen_smu-dkms/"*
     fi
 
     # Documentation & License
