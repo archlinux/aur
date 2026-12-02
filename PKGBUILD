@@ -1,30 +1,29 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=yapfast
-pkgver=0.4.1
-pkgrel=2
+pkgver=0.5.0
+pkgrel=1
 _id=io.github.yapfast.Yapfast
-# The prebuilt native parts nix/native.nix pins for this release: LiveKit's libwebrtc, and the Skia
-# archive Cargo.toml's skia-safe pins. Both are x86_64 Linux only. prepare() refuses to build when
-# they disagree with the release, because an archive from another release links a different Skia.
+# The native library nix/native.nix pins for this release: LiveKit's libwebrtc (x86_64 archive).
+# prepare() refuses to build when the release pins a different one, so the binary cannot claim to
+# be a release built against another voice stack.
 _webrtc=webrtc-51ef663
-_skia_ver=0.157.0
-_skia=skia-binaries-30669978c3f39a73e8a7-x86_64-unknown-linux-gnu-ftembed-ganesh-gl-jpegd-jpege-pdf-textlayout.tar.gz
 pkgdesc='Native Discord client that stays light on memory'
 arch=(x86_64)
 url='https://yapfast.com'
-license=(GPL-3.0-or-later OFL-1.1)
-# Atkinson Hyperlegible Next, the UI typeface, is embedded in the binary from ui/fonts (OFL-1.1).
-# DT_NEEDED carries only glibc, fontconfig, glib2, libgcc, libglvnd, libpulse, libstdc++ and the
-# Wayland and X11 client libraries; the rest is opened with dlopen, which is why namcap calls each of
-# them unneeded. libglvnd is Skia's GL entry point (its GPU renderer), alsa-lib is libwebrtc's audio,
-# and the X11 libraries are loaded on an X11 session even when Wayland is present.
+license=(GPL-3.0-or-later OFL-1.1 CC-BY-4.0 ISC MIT Apache-2.0)
+# The built-in fonts, icons, themes and Twemoji artwork are in the binary; their upstream notices
+# are installed under /usr/share/licenses/yapfast. fontconfig's fc-match supplies fonts for scripts
+# the built-in faces lack. DT_NEEDED carries glibc, glib2, libgcc, libpulse, libstdc++ and the
+# Wayland and X11 client libraries; ALSA and the rest are loaded at runtime, which is why namcap
+# calls them unneeded. The GPU renderer uses Vulkan, falling back to OpenGL where Vulkan is absent.
 depends=(
-  alsa-lib fontconfig glib2 glibc hicolor-icon-theme libgcc libglvnd libpulse libstdc++
+  alsa-lib fontconfig glib2 glibc hicolor-icon-theme libgcc libpulse libstdc++
   libx11 libxcb libxcursor libxi libxkbcommon libxkbcommon-x11 wayland
 )
 optdepends=(
-  'noto-fonts-emoji: colour emoji'
+  'vulkan-icd-loader: drawing with the GPU (Settings, Render with the GPU)'
+  'libglvnd: drawing with the GPU through OpenGL, where there is no Vulkan'
   'pipewire: screen sharing through the desktop portal'
   'libdrm: screen sharing through the desktop portal'
   'mesa: screen sharing through the desktop portal (libgbm)'
@@ -36,43 +35,24 @@ optdepends=(
   'libxfixes: screen sharing on X11'
   'libxrandr: screen sharing on X11'
 )
-makedepends=(rust clang cmake curl llvm21 nasm pkgconf protobuf python)
+makedepends=(rust clang cmake llvm21 nasm pkgconf protobuf)
 # webrtc-sys compiles C++ with clang while rustc links with its own LLVM; LTO objects are not
 # interchangeable between them.
 options=(!lto)
 source=(
   "$pkgname-$pkgver.tar.gz::https://github.com/yapfast/yapfast/archive/refs/tags/v$pkgver.tar.gz"
   "$_webrtc-linux-x64-release.zip::https://github.com/livekit/rust-sdks/releases/download/$_webrtc/webrtc-linux-x64-release.zip"
-  "https://github.com/rust-skia/skia-binaries/releases/download/$_skia_ver/$_skia"
 )
-# skia-safe reads the archive itself, as SKIA_BINARIES_URL; extracting it only litters $srcdir.
-noextract=("$_skia")
-sha256sums=('8f6d98294a7669a94094ba5d23adadac10650d3f29fc9e358264ad6f33d6d5b1'
-            'dce9d9414cd8e2cc9a471c054481851b257ad2a879112ce5be56369b4fefdaed'
-            'd5ea4666b67f4ff74a2c9dccf9cbb069fc991552caa9ed26fd4379572ddfe3b1')
+sha256sums=('5440b8c016b8e013bcb9c1ba82b27e757511cf88dcce19942f1d315e9700e24f'
+            'dce9d9414cd8e2cc9a471c054481851b257ad2a879112ce5be56369b4fefdaed')
 
 prepare() {
   cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
-  # The native pins belong to one release: a stale Skia archive or libwebrtc builds a binary whose
-  # version does not describe it. Each message names the release's own value to set.
+  # The native pin belongs to one release: a stale libwebrtc builds a binary whose version does not
+  # describe the voice stack it links. Name the release's own value in the error.
   local _pin
-  _pin=$(sed -nE 's/^skia-safe = \{ version = "=([^"]+)".*/\1/p' Cargo.toml)
-  [[ $_pin == "$_skia_ver" ]] || {
-    echo "Cargo.toml pins skia-safe $_pin, but _skia_ver is $_skia_ver and _skia names the archive for $_skia_ver. Set _skia_ver=$_pin and _skia to the x86_64-unknown-linux-gnu archive of skia-binaries release $_pin, as nix/native.nix names it." >&2
-    return 1
-  }
-  _pin=$(sed -nE 's|.*/skia-binaries/releases/download/([^/]+)/.*|\1|p' nix/native.nix)
-  [[ $_pin == "$_skia_ver" ]] || {
-    echo "nix/native.nix pins skia-binaries $_pin, but _skia_ver is $_skia_ver. Set _skia_ver=$_pin." >&2
-    return 1
-  }
-  _pin=$(sed -nE 's|.*skiaPackage = "([^"]+)".*|\1|p' nix/native.nix)
-  [[ $_pin == "$_skia" ]] || {
-    echo "nix/native.nix names the Skia archive $_pin, but _skia is $_skia. Set _skia=$_pin." >&2
-    return 1
-  }
-  _pin=$(sed -nE 's|.*/rust-sdks/releases/download/([^/]+)/webrtc-linux-x64-release.zip.*|\1|p' nix/native.nix)
+  _pin=$(sed -nE 's|.*/rust-sdks/releases/download/([^/]+)/webrtc-linux-.*|\1|p' nix/native.nix)
   [[ $_pin == "$_webrtc" ]] || {
     echo "nix/native.nix pins libwebrtc $_pin, but _webrtc is $_webrtc. Set _webrtc=$_pin." >&2
     return 1
@@ -80,12 +60,6 @@ prepare() {
   # Cargo.lock's crates.io and git dependencies cannot be declared in source=(); fetch them here so
   # the build itself runs offline.
   cargo fetch --locked --target host-tuple
-  # Skia's prebuilt archive defines the same libjpeg symbols as libwebrtc's, and the two land in one
-  # binary: nix/prepare-skia-native.py renames the table to one Skia owns, then proves byte for byte
-  # that nothing but that symbol name moved.
-  YAPFAST_SKIA_SOURCE="$srcdir/$_skia" YAPFAST_SKIA_OUTPUT="$srcdir/skia" \
-    YAPFAST_SKIA_OBJCOPY=/usr/lib/llvm21/bin/llvm-objcopy YAPFAST_SKIA_NM=/usr/lib/llvm21/bin/llvm-nm \
-    python nix/prepare-skia-native.py
 }
 
 build() {
@@ -93,10 +67,9 @@ build() {
   export RUSTUP_TOOLCHAIN=stable CC=clang CXX=clang++ PROTOC=/usr/bin/protoc
   # Without it build_info.rs reports a development build, whatever CARGO_PKG_VERSION says.
   export YAPFAST_RELEASE=1
-  # The prebuilt native stacks the build links against, instead of the network ones their build
-  # scripts would fetch.
+  # The prebuilt native library the build links against, instead of the network one its build
+  # script would fetch.
   export LK_CUSTOM_WEBRTC="$srcdir/linux-x64-release"
-  export SKIA_BINARIES_URL="file://$srcdir/skia/$_skia"
   # Rust's panic locations and C/C++'s __FILE__ would otherwise name the builder's directories.
   export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$srcdir=/usr/src/debug/$pkgname"
   export CFLAGS="${CFLAGS:-} -ffile-prefix-map=$srcdir=/usr/src/debug/$pkgname"
@@ -110,14 +83,14 @@ build() {
     RUSTFLAGS=$(sed -E 's/(^| )-C ?debuginfo=[^ ]*//g' <<<"$RUSTFLAGS")
     export CARGO_PROFILE_RELEASE_DEBUG=line-tables-only CARGO_PROFILE_RELEASE_STRIP=false
     local _crate
-    for _crate in yapfast yapfast-core yapfast-discord yapfast-ui; do
+    for _crate in yapfast yapfast-core yapfast-discord yapfast-iced yapfast-iced-kit; do
       _debug+=(--config "profile.release.package.$_crate.debug=\"full\"")
     done
   fi
   # The Discord-only feature set the releases ship.
   cargo build --frozen "${_debug[@]}" --release --no-default-features --features desktop,discord
-  # Slint's generated source, which yapfast-debug ships, includes the UI's icons and fonts by absolute
-  # path, and no remap flag reaches file contents. The binary holds the bytes, not the paths.
+  # yapfast-debug copies the crates' sources with their modes, and some crates ship files readable
+  # by their owner only.
   chmod -R a+rX "${CARGO_HOME:-$HOME/.cargo}/registry/src"
 }
 
@@ -126,15 +99,17 @@ build() {
 package() {
   cd "$pkgname-$pkgver"
   install -Dm755 target/release/yapfast "$pkgdir/usr/bin/yapfast"
-  install -Dm644 packaging/icon.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/$_id.svg"
+  install -Dm644 assets/icons/app/icon.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/$_id.svg"
   install -Dm644 "packaging/linux/$_id.desktop" "$pkgdir/usr/share/applications/$_id.desktop"
   install -Dm644 "packaging/linux/$_id.metainfo.xml" "$pkgdir/usr/share/metainfo/$_id.metainfo.xml"
-  # The UI's typefaces are embedded in the binary, so their licences ship with it; they are not one
-  # file, and each covers different faces.
+  # The fonts, icons, themes and Twemoji artwork are embedded in the binary; ship the notices that
+  # came with them, including the attributions their licences require.
   install -d "$pkgdir/usr/share/licenses/$pkgname"
   local _licence
-  for _licence in ui/fonts/LICENSE*; do
-    install -Dm644 "$_licence" "$pkgdir/usr/share/licenses/$pkgname/${_licence#ui/fonts/}"
+  for _licence in assets/licenses/fonts/*/LICENSE* assets/licenses/icons/LICENSE \
+                  assets/licenses/LICENSE-*.txt assets/licenses/twemoji/LICENSE-GRAPHICS \
+                  docs/third-party/fonts.md docs/third-party/icons.md docs/third-party/twemoji.md; do
+    install -Dm644 "$_licence" "$pkgdir/usr/share/licenses/$pkgname/${_licence#assets/licenses/}"
   done
 }
 
