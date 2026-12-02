@@ -1,19 +1,19 @@
 # Maintainer: nizne <nizne at outlook dot com>
 # SPDX-License-Identifier: 0BSD
 pkgname=agy-powertools
-pkgver=2.19.4
+pkgver=2.19.8
 pkgrel=1
-pkgdesc='Interface enhancements and local usage telemetry for Google Antigravity'
+pkgdesc='UI enhancements and local usage telemetry for Google Antigravity'
 arch=('any')
 url='https://github.com/WhiteBr1ck/agy-powertools'
-license=('MIT' '0BSD')
+license=('MIT')
 depends=('antigravity>=2.33' 'nodejs>=22.13' 'sh')
 optdepends=('libsecret: Secret Service integration for multiple accounts')
 install=agy-powertools.install
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         'agy-powertools.sh'
         'LICENSE')
-sha256sums=('e52323b083d041bbd99b9d4a36baaa7b9201b73a59de4420811edd2be9666db1'
+sha256sums=('743206a351acacc98d3d85d64f26ecea5a3e68d5583dc43eed092cf29331d44d'
             '56a8f8511e416a93ed6a08f260c9be3a0332513ca41624151ff460aca1cf0ef5'
             '0db3336be1d50c18d8d0f844a996cdddaf66a018dbdee58ab94933c1c6ffc2e9')
 
