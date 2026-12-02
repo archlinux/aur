@@ -4,7 +4,7 @@
 # pkgver is the Cargo.toml version with '-rc.N' written 'rcN' (pacman forbids '-');
 # scripts/bump-version.sh keeps them in step.
 pkgname=uq
-pkgver=0.3.54
+pkgver=0.3.55
 pkgrel=1
 _tag=${pkgver/rc/-rc.}
 # The uq-hyprland-pin this release's config/hypr/base.lua is tested with: equal to
@@ -61,7 +61,7 @@ backup=(etc/pam.d/uq-greetd etc/pam.d/uq-greeter etc/pam.d/uq-lock etc/pam.d/uq-
 # (so its checksum) can change. The release workflow uploads exactly this file and prints its sum.
 source=("$pkgname-$_tag.tar.gz::$url/releases/download/v$_tag/$pkgname-$_tag.tar.gz")
 # The release asset's sha256 for this tag; update it with pkgver at each release (docs/releasing.md).
-sha256sums=('000ba3ddc9692ddcc46e9a815334f93db53c45254aef36427eefdd036e029610')
+sha256sums=('1410b9105f51803bb86955bb9d0b8f099b2d210e62e13d8a91f9789f7f6fe811')
 
 conflicts+=('bindle<0.1.47' 'kyko<1.3.3' 'oysterav<0.5.0' 'uqbit<0.6.1' 'uqview<0.1.6')  # uq-compat: from uQ's compat/family.toml
 
@@ -108,6 +108,8 @@ package() {
   install -Dm755 packaging/uq-session "$pkgdir/usr/bin/uq-session"
   install -Dm755 packaging/uq-screenshot "$pkgdir/usr/bin/uq-screenshot"
   install -Dm644 packaging/org.uq.Screenshot.desktop "$pkgdir/usr/share/applications/org.uq.Screenshot.desktop"
+  # Dolphin's "Set as wallpaper" on pictures (kyko, oysterAV and crumbs ship their own entries).
+  install -Dm644 packaging/kio/uq-set-wallpaper.desktop "$pkgdir/usr/share/kio/servicemenus/uq-set-wallpaper.desktop"
   install -Dm644 packaging/uq.desktop "$pkgdir/usr/share/wayland-sessions/uq.desktop"
   install -Dm644 config/hypr/base.lua "$pkgdir/usr/share/uq/hypr/base.lua"
   install -dm755 "$pkgdir/usr/share/uq"
