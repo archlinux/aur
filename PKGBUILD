@@ -2,7 +2,7 @@
 
 pkgname=pattn
 _name=PattN
-pkgver=8.0.2.P44
+pkgver=8.0.2.P45
 pkgrel=1
 pkgdesc="A GUI client for Windows, Linux and macOS, support Xray and sing-box and others"
 arch=('x86_64')
@@ -13,13 +13,13 @@ makedepends=('dotnet-sdk=10.0' 'gendesk' 'git')
 source=("git+${url}#tag=${pkgver//.P/-P}"
         "git+https://github.com/2dust/GlobalHotKeys.git"
         "git+https://github.com/Chocolate4U/Iran-sing-box-rules.git#branch=rule-set"
-        "git+https://github.com/Chocolate4U/Iran-v2ray-rules.git#branch=release"
+        "git+https://github.com/FDeghy/Iran-v2ray-rules.git#branch=release"
         "git+https://github.com/Loyalsoldier/geoip.git#branch=release"
         "git+https://github.com/MetaCubeX/meta-rules-dat.git#branch=release"
         "sing-box-rules-geoip::git+https://github.com/2dust/sing-box-rules.git#branch=rule-set-geoip"
         "sing-box-rules-geosite::git+https://github.com/2dust/sing-box-rules.git#branch=rule-set-geosite"
         "${pkgname}.sh")
-sha256sums=('9eacb226abea190e66b9e514479b036f764dc5cfbb227fe3e53acaa79b54726c'
+sha256sums=('766794703d9a27a381a887af880ab1eb1981c3acff7fa972c7f67bcb4ea4379f'
             'SKIP'
             'SKIP'
             'SKIP'

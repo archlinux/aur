@@ -1,6 +1,6 @@
 pkgbase = pattn
 	pkgdesc = A GUI client for Windows, Linux and macOS, support Xray and sing-box and others
-	pkgver = 8.0.2.P44
+	pkgver = 8.0.2.P45
 	pkgrel = 1
 	url = https://github.com/patterniha/PattN
 	arch = x86_64
@@ -15,16 +15,16 @@ pkgbase = pattn
 	depends = libgcc
 	depends = libstdc++
 	depends = xray
-	source = git+https://github.com/patterniha/PattN#tag=8.0.2-P44
+	source = git+https://github.com/patterniha/PattN#tag=8.0.2-P45
 	source = git+https://github.com/2dust/GlobalHotKeys.git
 	source = git+https://github.com/Chocolate4U/Iran-sing-box-rules.git#branch=rule-set
-	source = git+https://github.com/Chocolate4U/Iran-v2ray-rules.git#branch=release
+	source = git+https://github.com/FDeghy/Iran-v2ray-rules.git#branch=release
 	source = git+https://github.com/Loyalsoldier/geoip.git#branch=release
 	source = git+https://github.com/MetaCubeX/meta-rules-dat.git#branch=release
 	source = sing-box-rules-geoip::git+https://github.com/2dust/sing-box-rules.git#branch=rule-set-geoip
 	source = sing-box-rules-geosite::git+https://github.com/2dust/sing-box-rules.git#branch=rule-set-geosite
 	source = pattn.sh
-	sha256sums = 9eacb226abea190e66b9e514479b036f764dc5cfbb227fe3e53acaa79b54726c
+	sha256sums = 766794703d9a27a381a887af880ab1eb1981c3acff7fa972c7f67bcb4ea4379f
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
