@@ -3,7 +3,7 @@
 # Submit by pushing this (plus the generated .SRCINFO) to ssh://aur@aur.archlinux.org/mailbox-bin.git
 #   makepkg --printsrcinfo > .SRCINFO
 pkgname=mailbox-bin
-pkgver=0.7.1
+pkgver=0.7.2
 pkgrel=1
 pkgdesc="Desktop mail client with a ribbon, calendar peek and reading pane (POP3, IMAP, SMTP)"
 arch=('x86_64' 'aarch64')
@@ -33,34 +33,41 @@ options=('!strip')   # self-contained .NET bundle — stripping breaks it
 # asset's name is not the array's suffix and the two cannot be folded into one line.
 source_x86_64=("$url/releases/download/v$pkgver/Mailbox-$pkgver-linux-x64.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/Mailbox-$pkgver-linux-arm64.tar.gz")
-sha256sums_x86_64=('0f2a28d04ac02cb412ae7052953ba170abdf0b7511813c1eb97d2ad7e5cdf3ed')
+sha256sums_x86_64=('c4b5a6902f38371c1134ccd57b08f8630d06852804aa8d056af669b425eca674')
 # Filled from the release's own aarch64 tarball, the same step as the line above it. Until an
 # aarch64 asset is published there is nothing to hash, and a hash that is merely plausible is
 # worse than one makepkg refuses.
 sha256sums_aarch64=('SKIP')
+# Unpacked in package() into a folder of its own rather than by makepkg into srcdir: makepkg
+# keeps srcdir between builds, so an upgrade built where the last version was built found the
+# previous version's files and tarball link there and shipped them.
+noextract=("Mailbox-$pkgver-linux-x64.tar.gz" "Mailbox-$pkgver-linux-arm64.tar.gz")
 
 package() {
+    local stage="$srcdir/stage"
+    rm -rf "$stage"
+    mkdir -p "$stage"
+    case "$CARCH" in
+        x86_64) bsdtar -xf "$srcdir/Mailbox-$pkgver-linux-x64.tar.gz" -C "$stage" ;;
+        aarch64) bsdtar -xf "$srcdir/Mailbox-$pkgver-linux-arm64.tar.gz" -C "$stage" ;;
+    esac
+
     install -dm755 "$pkgdir/usr/lib/mailbox" "$pkgdir/usr/bin" "$pkgdir/usr/share/doc/mailbox"
-    cp -a "$srcdir"/. "$pkgdir/usr/lib/mailbox/"
+    cp -a "$stage"/. "$pkgdir/usr/lib/mailbox/"
 
-    # makepkg links every source file into srcdir, and the copy above would ship that link as
-    # a dangling symlink in every install. Globbed over the architecture: srcdir holds whichever
-    # of the two tarballs this machine's build downloaded.
-    rm -f "$pkgdir/usr/lib/mailbox/Mailbox-$pkgver-linux-"*.tar.gz
-
-    # The tarball carries the desktop files and licences for a reader who unpacks it by hand;
+    # The tarball carries the desktop files and licenses for a reader who unpacks it by hand;
     # here they go where a package puts them.
-    DESTDIR="$pkgdir" PREFIX=/usr bash "$srcdir/packaging/install-desktop-files.sh" > /dev/null
+    DESTDIR="$pkgdir" PREFIX=/usr bash "$stage/packaging/install-desktop-files.sh" > /dev/null
     rm -rf "$pkgdir/usr/lib/mailbox/packaging" "$pkgdir/usr/lib/mailbox/assets"
     for f in LICENSE NOTICES.txt Selawik-LICENSE.txt; do
-        install -Dm644 "$srcdir/$f" "$pkgdir/usr/share/doc/mailbox/$f"
+        install -Dm644 "$stage/$f" "$pkgdir/usr/share/doc/mailbox/$f"
         rm -f "$pkgdir/usr/lib/mailbox/$f"
     done
-    install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 "$stage/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 
     # The launcher confines the application in a hardened transient systemd user unit; it
     # execs the binary directly where there is no user manager to ask.
-    sed 's|@LIB@|/usr/lib/mailbox|' "$srcdir/packaging/mailbox-launcher.sh" \
+    sed 's|@LIB@|/usr/lib/mailbox|' "$stage/packaging/mailbox-launcher.sh" \
         > "$pkgdir/usr/bin/mailbox"
     chmod 755 "$pkgdir/usr/bin/mailbox"
 }
