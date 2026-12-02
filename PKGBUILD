@@ -2,7 +2,7 @@
 # Builds lineup from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-lineup
 _app=lineup
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="A clean display manager for Hyprland: arrange screens, set modes and see what is plugged in"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ license=('MIT')
 depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'hyprland')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('241f2bac77211b51adcdddfab0b21b11ba552d9f71966c64ad0b5c7468ebced5')
+sha256sums=('d58ee327077a7e56de7d3ac3f988acb133ca105a7ff9a3f924aefdb998c1d2a8')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
