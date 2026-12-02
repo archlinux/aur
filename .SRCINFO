@@ -1,6 +1,6 @@
 pkgbase = keshiki-git
 	pkgdesc = Animated wallpaper manager for X11
-	pkgver = 99f9e9f
+	pkgver = 99f9e9fa
 	pkgrel = 1
 	url = https://github.com/Konqi0139/Keshiki.git
 	arch = x86_64

@@ -1,6 +1,6 @@
 _gitname="keshiki"
 pkgname="${_gitname}-git"
-pkgver="99f9e9f"
+pkgver="99f9e9fa"
 pkgrel="1"
 pkgdesc="Animated wallpaper manager for X11"
 arch=("x86_64")
