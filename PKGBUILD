@@ -4,7 +4,7 @@
 pkgname=gemini-desktop-linux
 pkgver=1.24.6
 pkgrel=7
-pkgdesc='Google Gemini desktop client for Linux with system Electron, Rust native integration, and Go local task connector'
+pkgdesc='Unofficial Google Gemini desktop client for Linux with system Electron, Rust native integration, and Go local task connector'
 arch=('x86_64')
 url='https://github.com/xxnuo/gemini-desktop-linux'
 license=('LicenseRef-proprietary' 'MIT')
