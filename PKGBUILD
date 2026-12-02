@@ -5,7 +5,7 @@ _pkgname=lsu
 pkgname=${_pkgname}-bin
 pkgdesc="A Rust terminal UI for viewing systemd service units and their journal"
 
-pkgver=0.1.2
+pkgver=0.1.3
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -23,9 +23,9 @@ depends=('glibc' 'libgcc')
 source=("README-${pkgver}.md::${_urlraw}/README.md"
 		"LICENSE-${pkgver}::${_urlraw}/LICENSE")
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}::${url}/releases/download/${_pkgvername}/${_pkgname}")
-sha256sums=('eecb49888eb1ecda7f58057b5eef30b98ebc6a7f8809b5697b088c3ad99d4755'
+sha256sums=('0361cd96362cec6aea7d448820cbcbd7ab0f87ed8cc2828b48c82f8361b7d9dc'
             '151eccbd6510c963ab990ab2989c8d3cebde6fb05a6e5a9b0090ba414092f7d8')
-sha256sums_x86_64=('7641c58c2d9994ba6882556f156e8b011d70b4d049f46fb4cc4722ef976523ec')
+sha256sums_x86_64=('b36a1cd0d9acbb1c94c424019facdc362819294294c095084ff80025634cf444')
 
 
 package() {
