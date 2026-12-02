@@ -43,7 +43,7 @@ sha256sums_aarch64=('dd409775894f4d12871c250c2c16e03e3c2aae682885d9c430e17e2ee88
 prepare() {
 	cd "${srcdir}/" || exit
 
-	rm -rf git && git clone -n --depth=1 --filter=tree:0 "${_ghurl}" git
+	rm -rf git && git clone -q -n --depth=1 --filter=tree:0 --branch "${_gitversion}" "${_ghurl}" git
 
 	cd git && git sparse-checkout set --no-cone /packaging && git checkout
 
