@@ -1,6 +1,6 @@
 # Maintainer: Benigno B. Junior <benignobjunior@gmail.com>
 pkgname=ampscan
-pkgver=1.5.8
+pkgver=1.5.9
 pkgrel=1
 pkgdesc='Audit IPv4/IPv6 networks for ports exploitable in DDoS amplification attacks'
 arch=('x86_64')
@@ -11,7 +11,7 @@ makedepends=('cargo')
 conflicts=('ampscan-bin')
 options=(!lto)
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('22a6758fd624909eab5cd57180338eae26ccedf73280193ad630e1ff946d4444')
+sha256sums=('bee6196c4cb57640937ddf64f9603f616cfa979dd217be6d414aee5e2e7ac077')
 
 prepare() {
     cd "${pkgname}-${pkgver}"
