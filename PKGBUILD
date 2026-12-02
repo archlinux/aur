@@ -3,14 +3,13 @@
 # Gemini uses the system Electron runtime. The upstream application stays proprietary.
 pkgname=gemini-desktop-linux
 pkgver=1.24.6
-pkgrel=3
-_commit=97de29e3054395cc60f25fde08b012bb3d859635
+pkgrel=5
 pkgdesc='Google Gemini desktop client for Linux with system Electron, Rust native integration, and Go local task connector'
 arch=('x86_64')
 url='https://github.com/xxnuo/gemini-desktop-linux'
 license=('LicenseRef-proprietary' 'MIT')
 depends=('electron44' 'at-spi2-core' 'glib2' 'glibc' 'libgcc' 'bash' 'xdg-utils' 'hicolor-icon-theme')
-makedepends=('7zip' 'asar' 'ast-grep' 'cargo' 'go' 'nodejs')
+makedepends=('7zip' 'asar' 'ast-grep' 'cargo' 'git' 'go' 'nodejs')
 optdepends=(
   'bubblewrap: sandboxed local command execution'
   'xdg-desktop-portal: global shortcuts and screen sharing on Wayland'
@@ -22,14 +21,14 @@ conflicts=('gemini-desktop' 'gemini-desktop-bin')
 options=('!lto')
 source=(
   "Gemini-${pkgver}.crx3::https://dl.google.com/release2/Google%20DeepMind/f6oz2c6addzl53e373mbktcori_${pkgver}/-533dd80c-942a-4464-b6a9-2e59428d784e-_${pkgver}_all_det7yib6oliknyncglnvdnmqty.crx3"
-  "${pkgname}-${_commit}.tar.gz::https://github.com/xxnuo/gemini-desktop-linux/archive/${_commit}.tar.gz"
+  "${pkgname}::git+https://github.com/xxnuo/gemini-desktop-linux.git#tag=v${pkgver}-${pkgrel}"
 )
 noextract=("Gemini-${pkgver}.crx3")
 sha256sums=('4c98bb35aa3514d93b97f2fd32f8a5b19d9e60de95afe676d40016919076034b'
-            '6be9e5bc230561d9755ec92dce96d4f57b85b47507343171477a9810f1694feb')
+            'SKIP')
 
 prepare() {
-  local _src="${srcdir}/gemini-desktop-linux-${_commit}/gemini-desktop-bin"
+  local _src="${srcdir}/${pkgname}/gemini-desktop-bin"
 
   7z x -y "${srcdir}/Gemini-${pkgver}.crx3" "-o${srcdir}/installer" \
     "GeminiSetup-teamfood-${pkgver}_uncompressed.exe" >/dev/null
@@ -45,7 +44,7 @@ prepare() {
 }
 
 build() {
-  local _src="${srcdir}/gemini-desktop-linux-${_commit}/gemini-desktop-bin"
+  local _src="${srcdir}/${pkgname}/gemini-desktop-bin"
 
   cargo build --release --locked --offline \
     --manifest-path "${_src}/Cargo.toml" \
@@ -62,7 +61,7 @@ build() {
 }
 
 check() {
-  local _src="${srcdir}/gemini-desktop-linux-${_commit}/gemini-desktop-bin"
+  local _src="${srcdir}/${pkgname}/gemini-desktop-bin"
 
   node --check "${srcdir}/app/src/main.js"
   node --check "${srcdir}/app/src/linux.cjs"
@@ -73,7 +72,7 @@ check() {
 }
 
 package() {
-  local _src="${srcdir}/gemini-desktop-linux-${_commit}/gemini-desktop-bin"
+  local _src="${srcdir}/${pkgname}/gemini-desktop-bin"
 
   install -d "${pkgdir}/usr/lib/gemini-desktop"
   cp -a "${srcdir}/app/." "${pkgdir}/usr/lib/gemini-desktop/"
@@ -82,5 +81,5 @@ package() {
   install -Dm644 "${srcdir}/app/assets/icon.png" "${pkgdir}/usr/share/icons/hicolor/256x256/apps/gemini-desktop.png"
   install -Dm644 "${_src}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
   install -Dm644 "${_src}/UPSTREAM-NOTICE" "${pkgdir}/usr/share/licenses/${pkgname}/UPSTREAM-NOTICE"
-  install -Dm644 "${_src}/README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+  install -Dm644 "${srcdir}/${pkgname}/README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
 }
