@@ -1,6 +1,6 @@
 # Maintainer: sodahub-org <https://github.com/sodahub-org/sodam>
 pkgname=sodam-bin
-pkgver=0.4.1
+pkgver=0.4.2
 pkgrel=1
 pkgdesc='Native Qishui Music desktop client built with GPUI (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -10,10 +10,10 @@ depends=('alsa-lib' 'dbus' 'fontconfig' 'freetype2' 'hicolor-icon-theme' 'libxkb
 provides=('sodam')
 conflicts=('sodam')
 options=('!strip' '!debug')
-source_x86_64=("https://github.com/sodahub-org/sodam/releases/download/v0.4.1/sodam-0.4.1-1-x86_64.pkg.tar.zst")
-source_aarch64=("https://github.com/sodahub-org/sodam/releases/download/v0.4.1/sodam-0.4.1-1-aarch64.pkg.tar.zst")
-sha256sums_x86_64=('a756655eec943975cddff65d5e57c231d79d608cd02cbaa8441d2949673e7259')
-sha256sums_aarch64=('272e64f4f2cbaabd44a96b9d553e9465395bff3171784cda565626ded214d979')
+source_x86_64=("https://github.com/sodahub-org/sodam/releases/download/v0.4.2/sodam-0.4.2-1-x86_64.pkg.tar.zst")
+source_aarch64=("https://github.com/sodahub-org/sodam/releases/download/v0.4.2/sodam-0.4.2-1-aarch64.pkg.tar.zst")
+sha256sums_x86_64=('444ecd18688dcf6e4043d91eece42fa0dc8be529b43ea683581670642a9a8d8d')
+sha256sums_aarch64=('c44b04fcb1b447ffcefdd1503413203efb0ff6f831f1a9e01c11375d36a2cc19')
 
 package() {
   bsdtar -xf "$srcdir/sodam-${pkgver}-1-${CARCH}.pkg.tar.zst" -C "$pkgdir" usr
