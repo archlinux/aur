@@ -2,9 +2,9 @@
 
 pkgname=kuizer-bin
 _pkgname=kuizer
-pkgver=0.1.3
+pkgver=0.3.0
 pkgrel=1
-pkgdesc='Keyboard-driven disk cleanup for developers, with a terminal UI and a desktop app (release binaries)'
+pkgdesc='Keyboard-driven PC cleaner with deep cleanup of developer files, terminal UI and desktop app (release binaries)'
 arch=('x86_64' 'aarch64')
 url='https://kuizer.app'
 license=('MIT')
@@ -47,10 +47,10 @@ sha256sums=('3aad078d1410bb022af434e89ec635561e858fc4a534dcd6efc502f40f987652'
             '201c3c26500ff9973bb1e2ea59b4746b1794249dd4142e9ed8c334d1d3a5c715'
             '66a7473a18ef95497c01907615eac1004b6114ee1d7e8fb49e9a899d4df94998'
             '7224e267d37d831ad4a4431b2ef5f1fa0364f6237b07024767ff8f1125094dee')
-sha256sums_x86_64=('5d9152648418e24964e93bff3e2641f9c9d4b2bb30b3f2e7a7b18526062ee9d6'
-                   'a7d018b707d3e44bc7995b5984898f61f065b27b3e8ad04a303af667b7dbb043')
-sha256sums_aarch64=('9cbf9bb1c8073c73a4179d094c2079f9ec1f7fc076a3bb2084788dd15bbf2165'
-                    '3260d7cc13944fa940d13e9fae131c7e6dd4e797c13abd0b91621ebf0ad1816a')
+sha256sums_x86_64=('9420e1148bb14e2c3ec987d04559c3816b57fb83e979042820a4eb9203aa889b'
+                   '089d4387ba7dde0f12e370cfb9fc6d3641f7d2731c81e4121b273eae34bfcf04')
+sha256sums_aarch64=('10cc09b8dcf3a9d62fb183ddc5dc8d7cd7d71ed76ca27c5a0aece159e9f47c7f'
+                    '7eacbe6c4227243a8250c131679d75d4bfeb61e14e94c62d562a69c2ca8b81d9')
 
 _generate() {
   local exe=$1
@@ -86,6 +86,10 @@ package() {
   install -Dm755 "$gui/kuizer-gui" "$pkgdir/usr/bin/kuizer-gui"
   install -Dm644 "$gui/kuizer-gui.desktop" "$pkgdir/usr/share/applications/kuizer-gui.desktop"
   install -Dm644 "$gui/kuizer-gui.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/kuizer-gui.svg"
+  if [[ -f $gui/com.remcostoeten.kuizer-symbolic.svg ]]; then
+    install -Dm644 "$gui/com.remcostoeten.kuizer-symbolic.svg" \
+      "$pkgdir/usr/share/icons/hicolor/symbolic/apps/kuizer-gui-symbolic.svg"
+  fi
   for size in 32 128 256 512; do
     install -Dm644 "$_pkgname-gui-${size}x${size}-$pkgver.png" \
       "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/kuizer-gui.png"
