@@ -1,7 +1,7 @@
 pkgbase = synergy1-bin
 	pkgdesc = Keyboard and mouse sharing solution. Synergy allows you to share one mouse and keyboard between multiple computers. Work seamlessly across Windows, macOS and Linux.
 	pkgver = 1.22.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://symless.com/synergy
 	arch = x86_64
 	license = custom:Proprietary
@@ -25,7 +25,10 @@ pkgbase = synergy1-bin
 	conflicts = synergy2-bin
 	conflicts = synergy3-bin
 	conflicts = synergy3-beta-bin
+	noextract = synergy_1.22.4_arch-linux_x86_64.pkg.tar.zst
 	options = !strip
 	options = !emptydirs
+	source = symless://download/synergy_1.22.4_arch-linux_x86_64.pkg.tar.zst
+	sha256sums = e4375b986495620f695f16a6ec7fe58bcac4af08a50bd673b58c5ea99c534f1a
 
 pkgname = synergy1-bin
