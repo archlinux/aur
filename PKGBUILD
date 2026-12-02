@@ -1,6 +1,6 @@
 # Maintainer: Siiire <siiire@pm.me>
 pkgname=jellium-desktop-bin
-pkgver=0.r1221.194d646
+pkgver=0.r1223.7921b98
 pkgrel=1
 epoch=1
 pkgdesc="An unofficial desktop client for Jellyfin"
