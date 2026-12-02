@@ -2,7 +2,7 @@
 # Contributor: Greg White <gwhite@kupulau.com>
 
 pkgname=brave-nightly-bin
-pkgver=1.102.46
+pkgver=1.102.58
 pkgrel=1
 pkgdesc='Web browser that blocks ads and trackers by default (nightly binary release).'
 arch=(x86_64 aarch64)
@@ -21,8 +21,8 @@ source_x86_64=("https://github.com/brave/brave-browser/releases/download/v${pkgv
 source_aarch64=("https://github.com/brave/brave-browser/releases/download/v${pkgver}/brave-browser-nightly_${pkgver}_arm64.deb")
 sha512sums=('191500db5dd9692d362745e0055f9ac570c7ca2043edcf3e2eb9dcf8039615022f3459c909ed29d89410886481723d2d439086f1938249674ea32654819190c4')
 
-sha512sums_x86_64=('966159b1728205ef1f82d2751c8aed86ae4d61706d2e4067293367e3c2afe1dedc30bb95cf4696fd1e5f9786f4b5b368f41ef3cd78d8ec777832c2c201579bad')
-sha512sums_aarch64=('63dbfb24846a4fdf7845c851b2bc2a175ba5565c6917134d02bc3f2c2077300320f2f1adaf0d075ba5a0c68339b98522f4828d053edf5a3c3e18c52f285fa158')
+sha512sums_x86_64=('dfe416793fbc5b3ee24ddfd1d1716c5574651cb654c2931347a8be883a884e85703f9c0939a9a64c4c6699d4f3920e960e3d3bfeb7201c021e18413590092920')
+sha512sums_aarch64=('eb389f1dcf471417a1a1cc60829f01809e6e031a7cdaaaf4376b00acaa17df7e03a88c8bbfee97bae01eb90968b77b1c9a4006db51b97f47b7cd553c34812f7d')
 
 prepare() {
   mkdir -p brave
