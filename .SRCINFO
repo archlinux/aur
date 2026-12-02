@@ -1,0 +1,26 @@
+pkgbase = areyoulowbattery
+	pkgdesc = Battery monitor & system tray for wireless gaming peripherals
+	pkgver = 0.7.0
+	pkgrel = 1
+	url = https://github.com/ryan-mant/AreYouLowBattery
+	install = areyoulowbattery.install
+	arch = x86_64
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-setuptools
+	makedepends = git
+	depends = python
+	depends = python-yaml
+	depends = pyside6
+	depends = python-hidapi
+	depends = python-certifi
+	depends = python-dbus
+	depends = hicolor-icon-theme
+	source = areyoulowbattery::git+https://github.com/ryan-mant/AreYouLowBattery.git#tag=v0.7.0
+	source = pyproject.patch
+	sha256sums = SKIP
+	sha256sums = 3a56d6797306c58af254bff6db33e28e8774f935f88908c7c419b50cdbe22bcc
+
+pkgname = areyoulowbattery

@@ -1,0 +1,22 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index 4a5eee6..dd805c4 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -7,7 +7,7 @@ name = "areyoulowbattery"
+ version = "0.7.0"
+ description = "Lightweight battery monitor for wireless mice, keyboards and headsets on Linux (KDE, Waybar, Polybar)."
+ readme = "README.md"
+-authors = [{ name = "Ryan", email = "developer@local" }]
++authors = [{ name = "Ryan" }]
+ license = { text = "MIT" }
+ requires-python = ">=3.10"
+ dependencies = [
+@@ -18,7 +18,7 @@ dependencies = [
+ dev = ["pytest>=8"]
+ 
+ [project.scripts]
+-areyoulowbattery = "cli:main"
++areyoulowbattery = "areyoulowbattery.cli:main"
+ 
+ [tool.setuptools.packages.find]
+ where = ["."]
