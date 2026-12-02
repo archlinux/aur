@@ -6,9 +6,6 @@ pkgrel=4
 pkgdesc='自用维护：开源 clean-room 版 Adobe After Effects 替代（动效合成），上游 storytold/effectcraft'
 arch=('x86_64')
 url='https://getartcraft.com/apps/effectcraft'
-# GitHub 下载加速镜像；换镜像可 makepkg GH_MIRROR=https://另一镜像/
-_gh_mirror="${GH_MIRROR:-https://ghfast.top/}"
-_gh_mirror="${_gh_mirror%/}/"
 license=('MIT' 'Apache')
 provides=("effectcraft=$pkgver")
 conflicts=('effectcraft' 'effectcraft-bin' 'effectcraft-git' 'ai.storyteller.effectcraft')
@@ -26,7 +23,7 @@ optdepends=('alsa-lib: sound support'
             'vulkan-driver: GPU rendering through Vulkan'
             'xdg-desktop-portal: native desktop integration and file dialogs'
             'cups: printing support')
-source=("${_gh_mirror}https://github.com/storytold/effectcraft/releases/download/v${pkgver}/effectcraft-${pkgver}-linux-x86_64.pkg.tar.zst")
+source=("https://github.com/storytold/effectcraft/releases/download/v${pkgver}/effectcraft-${pkgver}-linux-x86_64.pkg.tar.zst")
 sha256sums=('0bfd3f72e4a58f612a7fc9ed0139d25e7c044acacd0b728def816704751b71a3')
 
 package() {
