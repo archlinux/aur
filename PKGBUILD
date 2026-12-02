@@ -1,11 +1,11 @@
 pkgname=vleer-nightly-bin
-pkgver=0.3.0_nightly.20261202.460
+pkgver=0.2.1_nightly.20261202.462
 pkgrel=1
 pkgdesc='Music, but without the subscription (nightly build)'
 arch=('x86_64' 'aarch64')
 url='https://vleer.app'
 license=('AGPL-3.0-only')
-depends=('alsa-lib' 'fontconfig' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11' 'vulkan-icd-loader')
+depends=('alsa-lib' 'libpipewire' 'fontconfig' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11' 'vulkan-icd-loader')
 makedepends=('minisign')
 optdepends=('wayland: Wayland support')
 provides=('vleer')
@@ -18,9 +18,9 @@ source_x86_64=("https://cdn.vleer.app/nightly/Vleer-${_ver}-x86_64.tar.gz"
                "https://cdn.vleer.app/nightly/Vleer-${_ver}-x86_64.tar.gz.minisig")
 source_aarch64=("https://cdn.vleer.app/nightly/Vleer-${_ver}-aarch64.tar.gz"
                 "https://cdn.vleer.app/nightly/Vleer-${_ver}-aarch64.tar.gz.minisig")
-sha256sums_x86_64=('c33b13b20dfa7fecc25e850d3dfdf8df4161b18fec4e1d34f1a0fadb561a68dd'
+sha256sums_x86_64=('b4bab80e7fd880a3cd2d0e5ea523f861d40d42579924e018d7ad4f316ad25e56'
                    'SKIP')
-sha256sums_aarch64=('ea8b66a0aa1a9d250f0002e0ab0de5aa37e9bd22a1243f72b3c8eee27dd5422b'
+sha256sums_aarch64=('55af0e926e545316d4bb46c627c05d7f2cb62d3a05b2930c125a72c523ae8527'
                     'SKIP')
 
 prepare() {
