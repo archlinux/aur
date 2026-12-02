@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=disc-image-studio
-pkgver=1.7.0
+pkgver=1.8.0
 pkgrel=1
 pkgdesc='Generate CD, DVD and Blu-ray images that show a picture on the burned disc'
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('dotnet-runtime-10.0' 'glibc' 'libgcc' 'libstdc++')
 makedepends=('dotnet-sdk-10.0')
 options=('!debug')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('f95ed6f61b84858c15c585a57d86ae43082351ba31a95d3de95cf9a2c0562d0b')
+sha256sums=('74e021d1619e007547b2385877cf2d1a8481b67febd1c4e00c89096d6ae37151')
 
 _project=src/DiscImageStudio.Cli/DiscImageStudio.Cli.csproj
 
