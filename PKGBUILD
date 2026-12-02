@@ -32,7 +32,7 @@
 #   Configuration, cache, and recording-recovery paths use the io.yuxino.kiri application identifier.
 #   Wayland capture requires a running xdg-desktop-portal backend and PipeWire.
 pkgname='kiri-screenshot-bin'
-pkgver='1.6.45'
+pkgver='1.7.0'
 pkgrel=1
 pkgdesc='Screenshot, annotation, OCR and screen recording workspace'
 arch=('x86_64')
@@ -46,9 +46,9 @@ conflicts=('kiri' 'kiri-bin' 'kiri-desktop-bin' 'kiri-git')
 replaces=()
 options=('!strip')
 backup=()
-source=('kiri_1.6.45_amd64.deb::https://github.com/yuxino/Kiri/releases/download/v1.6.45/kiri_1.6.45_amd64.deb')
-sha256sums=('d310897c94c4e10739837898813062f2a1baed93ae45918cc650a30c68f0b4cc')
-noextract=('kiri_1.6.45_amd64.deb')
+source=('kiri_1.7.0_amd64.deb::https://github.com/yuxino/Kiri/releases/download/v1.7.0/kiri_1.7.0_amd64.deb')
+sha256sums=('ef213826a90434e5cbba45db6b7e01548432715a3383778f78335329ad2f2a0f')
+noextract=('kiri_1.7.0_amd64.deb')
 
 prepare() {
 cd "$srcdir"
