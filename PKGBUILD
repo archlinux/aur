@@ -4,9 +4,9 @@ _appname=nuclear
 pkgname="${_appname}-player"
 _pkgname='Nuclear Player'
 _debname="com.${pkgname//-/}.Nuclear"
-pkgver=1.56.4
+pkgver=1.57.0
 _nodeversion=26
-pkgrel=3
+pkgrel=1
 pkgdesc="Streaming music player that finds free music for you."
 arch=('any')
 url="https://nuclearplayer.com/"
@@ -40,7 +40,7 @@ options=(
 	'!debug'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${_ghurl}/archive/refs/tags/player@${pkgver}.tar.gz")
-sha256sums=('71f27c2291655c34b3b497581baf67e642de9bfd3d5c1b1875d0f71837113df8')
+sha256sums=('937159390766a4d4c5ed34fd46ba447109517f4bfcb28ee948aa2d94b7fb162a')
 _ensure_local_nvm() {
 	local NVM_DIR="${srcdir}/.nvm"
 	source /usr/share/nvm/init-nvm.sh || [[ $? != 1 ]]
@@ -58,40 +58,34 @@ _get_app_dir() {
 		-exec sh -c 'for f in "$1"/*; do [ -f "$f" ] && [ -x "$f" ] && exit 0; done; exit 1' _ {} \; \
 		-print -quit 2>/dev/null
 }
-_set_pnpm_build_env() {
+_set_build_cache() {
 	export HOME="${srcdir}/.home"
 	export XDG_CACHE_HOME="${HOME}/.cache"
 	export XDG_CONFIG_HOME="${HOME}/.config"
 	export XDG_DATA_HOME="${HOME}/.local/share"
 	export XDG_STATE_HOME="${HOME}/.local/state"
-	export PNPM_HOME="${HOME}/.pnpm/bin"
-	export pnpm_config_cache_dir="${HOME}/.pnpm_cache"
-	export pnpm_config_store_dir="${HOME}/.pnpm_store"
-	export pnpm_config_global_dir="${HOME}/.pnpm/global"
-	export pnpm_config_state_dir="${HOME}/.pnpm/state"
-	export pnpm_config_node_linker=hoisted
-	export pnpm_config_minimum_release_age=0
-	export pnpm_config_update_notifier=false
+	mkdir -p "${HOME}" "${XDG_CACHE_HOME}" "${XDG_CONFIG_HOME}" "${XDG_DATA_HOME}" "${XDG_STATE_HOME}"
+}
+_set_pnpm_build_env() {
+	_set_build_cache
+		export PNPM_HOME="${HOME}/.pnpm/bin" pnpm_config_cache_dir="${HOME}/.pnpm_cache" \
+		pnpm_config_store_dir="${HOME}/.pnpm_store" pnpm_config_global_dir="${HOME}/.pnpm/global" \
+		pnpm_config_state_dir="${HOME}/.pnpm/state" pnpm_config_node_linker=hoisted \
+		pnpm_config_minimum_release_age=0 pnpm_config_update_notifier=false \
+		pnpm_config_block_exotic_subdeps=false pnpm_config_strict_dep_builds=false \
+		COREPACK_HOME="${HOME}/.corepack" npm_config_cache="${HOME}/.npm_cache"
 	export COREPACK_NPM_REGISTRY="${COREPACK_NPM_REGISTRY:-${NPM_CONFIG_REGISTRY:-https://registry.npmjs.org}}"
-	export COREPACK_HOME="${HOME}/.corepack"
-	mkdir -p "${HOME}" "${PNPM_HOME}" "${pnpm_config_cache_dir}" "${pnpm_config_store_dir}" "${pnpm_config_global_dir}" "${pnpm_config_state_dir}" "${COREPACK_HOME}"
+	export npm_config_registry="${COREPACK_NPM_REGISTRY}"
+	mkdir -p "${PNPM_HOME}" "${pnpm_config_cache_dir}" "${pnpm_config_store_dir}" "${pnpm_config_global_dir}" "${pnpm_config_state_dir}" "${COREPACK_HOME}" "${npm_config_cache}"
 	export PATH="${PNPM_HOME}:${PATH}"
-	local _detected=""
-	local _pkgjson="$(_get_project_dir)/package.json"
-	if [ -f "${_pkgjson}" ]; then
-		_detected="$(grep -o '"packageManager"[^,]*' "${_pkgjson}" 2>/dev/null | grep -oE 'pnpm@[^"+]+' | head -n1 | sed 's/^pnpm@//')"
-		if [ -z "${_detected}" ]; then
-			_detected="$(grep -oE '"pnpm"[[:space:]]*:[[:space:]]*"[^"]+"' "${_pkgjson}" 2>/dev/null | grep -oE '[0-9][0-9.]*' | head -n1)"
-		fi
-	fi
-	local _ver="${_pnpmver:-${_detected}}"
-	if [ -n "${_ver}" ]; then
-		npm install -g "pnpm@${_ver}" --prefix "${HOME}/.pnpm" \
-			--registry "${COREPACK_NPM_REGISTRY}"
-	fi
+	local _pkgjson="$(_get_project_dir)/package.json" _ver
+	_ver="${_pnpmver:-$(grep -o '"packageManager"[^,]*' "${_pkgjson}" 2>/dev/null | grep -oE 'pnpm@[^"+]+' | head -n1 | sed 's/^pnpm@//')}"
+	[ -n "${_ver}" ] || _ver="$(grep -oE '"pnpm"[[:space:]]*:[[:space:]]*"[^"]+"' "${_pkgjson}" 2>/dev/null | grep -oE '[0-9][0-9.]*' | head -n1)"
+	[ -n "${_ver}" ] && npm install -g "pnpm@${_ver}" --prefix "${HOME}/.pnpm" --registry "${COREPACK_NPM_REGISTRY}" || :
 }
 _set_rust_build_env() {
-	export HOME="${srcdir}/.home"
+	_set_build_cache
+	export RUSTUP_HOME="${HOME}/.rustup"
 	export CARGO_HOME="${HOME}/.cargo"
 	export CARGO_NET_GIT_FETCH_WITH_CLI=true
 	export CARGO_NET_RETRY=5
@@ -99,7 +93,17 @@ _set_rust_build_env() {
 	export CARGO_INCREMENTAL=0
 	export CARGO_TERM_COLOR=never
 	export CARGO_PROFILE_RELEASE_STRIP=symbols
-	mkdir -p "${HOME}" "${CARGO_HOME}"
+	mkdir -p "${RUSTUP_HOME}" "${CARGO_HOME}"
+}
+_generate_icons() {
+	local _src="$(_get_project_dir)/packages/player/src-tauri/icons/icon.png" _s _max _last=0 _sizes=()
+	_max=$(magick identify -format '%[fx:min(w,h)]' "${_src}") || return 1
+	for (( _s=16; _s<=_max; _s*=2 )); do
+		_sizes+=("$_s"); _last=$_s; (( _s<=64 && _s*3/2<=_max )) && { _sizes+=("$((_s*3/2))"); _last=$((_s*3/2)); }
+	done
+	for _s in "${_sizes[@]}"; do
+		install -d "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps"; magick "${_src}" -background none -filter Lanczos -resize "${_s}x${_s}^" -gravity center -extent "${_s}x${_s}" -strip -define png:compression-level=9 "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/${pkgname}.png"
+	done
 }
 prepare() {
 	cd "$(_get_project_dir)"
@@ -142,13 +146,9 @@ build() {
 }
 package() {
 	install -Dm755 "$(_get_app_dir)/${pkgname}" -t "${pkgdir}/usr/bin"
+	_generate_icons
 	install -Dm644 "$(_get_project_dir)/packages/player/src-tauri/resources/${_debname}.desktop" \
 		"${pkgdir}/usr/share/applications/${pkgname}.desktop"
 	install -Dm644 "$(_get_project_dir)/packages/player/src-tauri/resources/${_debname}.metainfo.xml" \
 		"${pkgdir}/usr/share/metainfo/${pkgname}.metainfo.xml"
-	_icon_sizes=(32x32 64x64 128x128 256x256 512x512)
-	for _icons in "${_icon_sizes[@]}";do
-		install -Dm644 "$(_get_project_dir)/flatpak/icons/${_icons}.png" \
-			"${pkgdir}/usr/share/icons/hicolor/${_icons}/apps/${pkgname%-git}.png"
-	done
 }
