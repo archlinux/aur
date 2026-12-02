@@ -1,5 +1,5 @@
 pkgname=strength-coach-for-garmin
-pkgver=5.7.1
+pkgver=5.7.2
 pkgrel=1
 pkgdesc='Sync your devices and track your strength training'
 arch=('x86_64')
@@ -14,7 +14,7 @@ sha256sums=(
 )
 
 depends=('libnotify' 'sudo' 'webkit2gtk-4.1' 'xdg-utils' 'zlib-ng-compat')
-makedepends=('mold' 'npm' 'pnpm' 'python-toml' 'python-yaml' 'rust>=1:1.95' 'sccache')
+makedepends=('mold' 'npm' 'pnpm' 'python-toml' 'python-yaml' 'rust>=1:1.100' 'sccache')
 
 conflicts=('garmin-tracker-rs' 'strength-tracker-rs')
 replaces=('garmin-tracker-rs' 'strength-tracker-rs')
@@ -40,6 +40,6 @@ package() {
   cd "$srcdir/${pkgname}/src-tauri/target/release/bundle/deb"
   cp -a Strength\ Coach\ for\ Garmin_${pkgver}_*/data/* "${pkgdir}"
 
-  cd "$srcdir/${pkgname}/resources"
+  cd "$srcdir/${pkgname}/resources/linux"
   install -Dm555 strength-coach-for-garmin-launcher.sh "$pkgdir/usr/share/strength-coach-for-garmin/strength-coach-for-garmin-launcher.sh"
 }
