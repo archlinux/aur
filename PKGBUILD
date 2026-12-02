@@ -1,8 +1,8 @@
 # Maintainer: xaque <xaque at duck dot com>
 
 _stablever=2610.0
-_engver=2.7.0
-_builddate="20261201"
+_engver=2.8.0
+_builddate="20261124"
 _debname="o3de_latest.deb"
 _binname="o3de-nightly"
 
