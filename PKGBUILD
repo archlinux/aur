@@ -7,7 +7,7 @@
 # release workflow (ticket 14) publishes a `cargo aur` tarball, this file's
 # fields already match cargo-aur's output layout.
 pkgname=voisu-bin
-pkgver=1.5.2
+pkgver=1.5.4
 pkgrel=1
 pkgdesc="Voice dictation for Linux desktops (prebuilt binaries)"
 arch=('x86_64')
@@ -57,7 +57,7 @@ install="$pkgname.install"
 # ring's tree must keep those UPSTREAM names and paths so the cross-references
 # inside ring's own LICENSE manifest resolve once installed.
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Anuraj-Dev/voisu/releases/download/v$pkgver/voisu-$pkgver-${CARCH}.tar.gz")
-sha256sums=('2a7830cefae021c68a82e4199f5a29ccbd49680538ad0795107931627edfe2b7')
+sha256sums=('0aa4ce0c8651f0970fa83260cc03ea06cb11a0a186b71d1e39619f21594a639e')
 
 package() {
     install -Dm755 voisu "$pkgdir/usr/bin/voisu"
