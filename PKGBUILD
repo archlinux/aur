@@ -2,7 +2,7 @@
 
 pkgname=python-kicad
 _name=${pkgname#python-}
-pkgver=0.9.2
+pkgver=0.9.3
 pkgrel=1
 pkgdesc="KiCad API Python Bindings"
 provides=(${pkgname} kicad-python)
@@ -41,7 +41,7 @@ source=(
     "${pkgname}::git+${url}.git#tag=$pkgver"
     "kicad::git+https://gitlab.com/kicad/code/kicad.git"
 )
-sha256sums=('5a69b986d5356b25ee3f443b93f76e4b5b1251050aca26e990bf333cdffa503c'
+sha256sums=('261af7ccb5a069532b035a1c739566a34b5e6a74f05ed31ad822f2da1501cc02'
             'SKIP')
 
 prepare() {
