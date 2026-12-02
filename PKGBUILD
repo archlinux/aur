@@ -1,7 +1,7 @@
 # Maintainer: Dirk Wilden <dirk.wilden@device-insight.com>
 
 pkgname=kafkactl
-pkgver=5.21.0
+pkgver=5.22.0
 pkgrel=1
 pkgdesc="Command Line Tool for managing Apache Kafka"
 url="https://github.com/deviceinsight/kafkactl/"
@@ -16,7 +16,7 @@ source=(
   "${pkgname}-${pkgver}.tar.gz::https://github.com/deviceinsight/kafkactl/archive/v${pkgver}.tar.gz"
 )
 sha256sums=(
-  31baacbaab41a9b3f945a894440b11647b99e1dd49744ccfa750aa082fb4632e
+  3937e7ca40e42435238ae5ec7fb3eb7b7a3e7a2ec8be79305d26b0593962ce25
 )
 
 build() {
