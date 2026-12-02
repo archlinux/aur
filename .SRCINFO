@@ -1,0 +1,19 @@
+pkgbase = pando-cli-bin
+	pkgdesc = Git worktree manager that gives each branch its own worktree, dev server and database
+	pkgver = 0.11.2
+	pkgrel = 1
+	url = https://github.com/mertkaradayi/pando
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-only
+	provides = pando-cli
+	conflicts = pando-cli
+	conflicts = pando
+	conflicts = pando-bin
+	options = !debug
+	source_x86_64 = pando-cli-bin-0.11.2-x86_64.tar.xz::https://github.com/mertkaradayi/pando/releases/download/v0.11.2/pando-cli-x86_64-unknown-linux-musl.tar.xz
+	sha256sums_x86_64 = 4398c21837ddcfe087f1426391fbd905262b845af323c9817bd1f6cd010cca7d
+	source_aarch64 = pando-cli-bin-0.11.2-aarch64.tar.xz::https://github.com/mertkaradayi/pando/releases/download/v0.11.2/pando-cli-aarch64-unknown-linux-musl.tar.xz
+	sha256sums_aarch64 = e5b2c9a4bfeb99f5b1f9d89226d3a7e5d7d0043a9b7b17ad63513849dc17619a
+
+pkgname = pando-cli-bin
