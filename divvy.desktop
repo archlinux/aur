@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Divvy
+Comment=Path of Exile 2 price-check overlay
+Exec=divvy
+Icon=divvy
+Terminal=false
+Categories=Utility;
+StartupWMClass=divvy
