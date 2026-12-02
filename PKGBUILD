@@ -4,8 +4,9 @@
 # Contributor: Ivan Shapovalov <intelfx@intelfx.name>
 
 # Synaxis Arch Linux package, built from a Synaxis release tag. Adapted from
-# Arch Linux's matrix-synapse PKGBUILD (0BSD, see LICENSE). Published on
-# the AUR as "synaxis"; the AUR copy adds its maintainer line above.
+# Arch Linux's matrix-synapse PKGBUILD (0BSD, see LICENSE-0BSD). Published on
+# the AUR as "synaxis", with synaxis-bin and synaxis-git next to it
+# (packaging/arch-bin, packaging/arch-git).
 #
 # Version: our own number, then the Synapse release it is based on (SYNAXIS.md,
 # "Versioning"). Bump both with every release; the build checks that they match
