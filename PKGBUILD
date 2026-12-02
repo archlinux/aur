@@ -1,0 +1,52 @@
+# Maintainer: jackssrt <jack at jackssrt dot com>
+pkgname="vellum-annotate"
+pkgver=1.0.0
+pkgrel=1
+epoch=
+pkgdesc="Live screen annotation overlay for Wayland"
+arch=("any")
+url="https://github.com/greyxp1/vellum"
+license=("MIT" "ISC")
+depends=('wayland' 'libxkbcommon' 'fontconfig' 'vulkan-icd-loader' 'gcc-libs')
+makedepends=('rust' 'pkgconf')
+checkdepends=()
+optdepends=()
+# the unrelated AUR package "vellum" ships its own /usr/bin/vellum
+conflicts=('vellum')
+
+source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=("fe998b3592e0f234ab666bfe367698b2d390a5cd5481665dce4e622952d2c2a7")
+
+build() {
+	# the tag archive extracts to vellum-$pkgver, which is neither the package
+	# name nor the crate name
+	cd "$srcdir/vellum-$pkgver"
+	cargo build --release --locked
+}
+
+package() {
+	cd "$srcdir/vellum-$pkgver"
+
+	install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/vellum"
+	install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+	install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+	install -Dm644 default-config.toml "${pkgdir}/usr/share/doc/${pkgname}/default-config.toml"
+
+	# build.rs writes the manual and the shell completions into OUT_DIR
+	local docs=()
+	mapfile -t docs < <(find "target/release/build" -maxdepth 2 -type d -path '*/vellum-*/out' \
+		-exec test -f '{}/completions/vellum.bash' ';' -print)
+	if (( ${#docs[@]} != 1 )); then
+		echo "expected exactly one Vellum documentation directory, found ${#docs[@]}" >&2
+		return 1
+	fi
+	local out="${docs[0]}"
+
+	mkdir -p "$pkgdir/usr/share/man/man1"
+	install -Dm644 "$out"/man/*.1 "$pkgdir/usr/share/man/man1/"
+	install -Dm644 "$out/completions/vellum.bash" "$pkgdir/usr/share/bash-completion/completions/vellum"
+	install -Dm644 "$out/completions/_vellum" "$pkgdir/usr/share/zsh/site-functions/_vellum"
+	install -Dm644 "$out/completions/vellum.fish" "$pkgdir/usr/share/fish/vendor_completions.d/vellum.fish"
+	install -Dm644 "$out/completions/vellum.nu" "$pkgdir/usr/share/nushell/vendor/autoload/vellum.nu"
+	install -Dm644 "$out/completions/vellum.elv" "$pkgdir/usr/share/elvish/lib/vellum.elv"
+}
