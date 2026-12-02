@@ -1,0 +1,20 @@
+pkgbase = g1c-bin
+	pkgdesc = Terminal UI for managing Google Cloud instances, in the style of k9s
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/nlamirault/g1c
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	depends = glibc
+	provides = g1c
+	conflicts = g1c
+	options = !debug
+	source = g1c-bin-0.2.0-LICENSE::https://raw.githubusercontent.com/nlamirault/g1c/v0.2.0/LICENSE
+	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+	source_x86_64 = g1c-bin-0.2.0-x86_64::https://github.com/nlamirault/g1c/releases/download/v0.2.0/g1c_linux_amd64_v0.2.0
+	sha256sums_x86_64 = c858ece948b7abbf7b200e66343fe09dbf1771893503e7f8077f581de1f689eb
+	source_aarch64 = g1c-bin-0.2.0-aarch64::https://github.com/nlamirault/g1c/releases/download/v0.2.0/g1c_linux_arm64_v0.2.0
+	sha256sums_aarch64 = 4dc80d9f35e1bb57147d908eb0b5210115f8ff06d89e2d155de6e22fd28e91e6
+
+pkgname = g1c-bin
