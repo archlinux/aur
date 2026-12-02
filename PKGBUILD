@@ -3,7 +3,7 @@
 # Desktop GUI is WPF and Windows-only; on Linux the upstream ships the CLI only.
 # This package builds the CLI from source, framework-dependent on the system .NET runtime.
 pkgname=discimagestudio
-pkgver=1.7.0
+pkgver=1.8.0
 pkgrel=1
 pkgdesc='Disc Image Studio CLI: generate and burn visible image-mapped CD, DVD and BD-R discs (Linux CLI, GUI is Windows-only)'
 arch=('x86_64')
@@ -14,7 +14,7 @@ makedepends=('dotnet-sdk>=10')
 options=('!debug')
 
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('f95ed6f61b84858c15c585a57d86ae43082351ba31a95d3de95cf9a2c0562d0b')
+sha256sums=('74e021d1619e007547b2385877cf2d1a8481b67febd1c4e00c89096d6ae37151')
 
 build() {
     cd "DiscImageStudio-$pkgver"
