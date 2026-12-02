@@ -1,7 +1,7 @@
 pkgbase = warp-ai-terminal-bin
 	pkgdesc = Blazingly fast, AI-powered terminal with modern UX
 	pkgver = 0.2026.11.18.08.17.stable_06
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.warp.dev
 	arch = x86_64
 	arch = aarch64
@@ -10,7 +10,9 @@ pkgbase = warp-ai-terminal-bin
 	noextract = Warp-x86_64.AppImage
 	options = !strip
 	options = !debug
-	source = Warp-x86_64.AppImage::https://releases.warp.dev/stable/v0.2026.11.18.08.17.stable_06/Warp-x86_64.AppImage
-	sha256sums = a2023e8277a44b71533e845c02d75181c78e0c566f4f403b8c2a9ba665fb919b
+	source_x86_64 = Warp-x86_64.AppImage::https://releases.warp.dev/stable/v0.2026.11.18.08.17.stable_06/Warp-x86_64.AppImage
+	sha256sums_x86_64 = a2023e8277a44b71533e845c02d75181c78e0c566f4f403b8c2a9ba665fb919b
+	source_aarch64 = Warp-aarch64.AppImage::https://releases.warp.dev/stable/v0.2026.11.18.08.17.stable_06/Warp-aarch64.AppImage
+	sha256sums_aarch64 = 30bd5dae8873fc723c2dfa65f30549ab4fabcb1669413d4f3575670c73cb436c
 
 pkgname = warp-ai-terminal-bin

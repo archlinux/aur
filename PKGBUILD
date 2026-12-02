@@ -1,6 +1,6 @@
 pkgname=warp-ai-terminal-bin
 pkgver=0.2026.11.18.08.17.stable_06
-pkgrel=1
+pkgrel=2
 pkgdesc="Blazingly fast, AI-powered terminal with modern UX"
 arch=(x86_64 aarch64)
 url="https://www.warp.dev"
@@ -9,9 +9,16 @@ license=(AGPL)
 depends=("fuse2")
 options=(!strip !debug)
 
-_appimage="Warp-x86_64.AppImage"
-source=("${_appimage}::https://releases.warp.dev/stable/v0.2026.11.18.08.17.stable_06/Warp-x86_64.AppImage")
-sha256sums=('a2023e8277a44b71533e845c02d75181c78e0c566f4f403b8c2a9ba665fb919b')
+_appimage_x86_64="Warp-x86_64.AppImage"
+source_x86_64=("${_appimage_x86_64}::https://releases.warp.dev/stable/v0.2026.11.18.08.17.stable_06/Warp-x86_64.AppImage")
+sha256sums_x86_64=('a2023e8277a44b71533e845c02d75181c78e0c566f4f403b8c2a9ba665fb919b')
+_appimage_aarch64="Warp-aarch64.AppImage"
+source_aarch64=("${_appimage_aarch64}::https://releases.warp.dev/stable/v0.2026.11.18.08.17.stable_06/Warp-aarch64.AppImage")
+sha256sums_aarch64=('30bd5dae8873fc723c2dfa65f30549ab4fabcb1669413d4f3575670c73cb436c')
+case "${CARCH}" in
+    x86_64) _appimage="${_appimage_x86_64}" ;;
+    aarch64) _appimage="${_appimage_aarch64}" ;;
+esac
 noextract=("${_appimage}")
 
 prepare() {
@@ -32,9 +39,11 @@ package() {
     find . -maxdepth 1 -name '*.desktop' -exec \
         install -Dm644 {} "${pkgdir}/usr/share/applications/warp.desktop" \;
 
-    sed -i "s|Exec=.*|Exec=warp %U|" \
+    # Only the first Exec=/Icon= belong to the launcher entry; desktop actions further
+    # down keep their own commands (e.g. `Exec=app --big-picture`).
+    sed -i '0,/^Exec=/s|^Exec=.*|Exec=warp %U|' \
         "${pkgdir}/usr/share/applications/warp.desktop"
-    sed -i "s|Icon=.*|Icon=warp|" \
+    sed -i '0,/^Icon=/s|^Icon=.*|Icon=warp|' \
         "${pkgdir}/usr/share/applications/warp.desktop"
     if [ -d usr/share/icons ]; then
         cp -r usr/share/icons "${pkgdir}/usr/share/"
