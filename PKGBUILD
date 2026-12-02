@@ -1,17 +1,17 @@
 _java=25
 _suffix=-ce
 pkgname=spotube
-pkgver=6.0.0
+pkgver=6.1.0
 pkgrel=1
 pkgdesc="Open source music client! Available for both desktop & mobile!"
 arch=("x86_64" "aarch64")
-url="https://spotube.cc/"
+url="https://spotube.org/"
 license=("AGPL-3.0-or-later")
 depends=("libstdc++" "glibc" "webkit2gtk-4.1" "libsoup3" "gtk3" "cairo" "libvlc" "vlc-plugins-base"
          "alsa-lib" "libglvnd" "libxtst" "libxi" "libxrender" "fontconfig" "freetype2" "zlib"
          "libxext" "libx11")
 # It does not provide jdk$_java-gravvalvm
-makedepends=("git" "cargo" "patchelf" "jdk$_java-graalvm$_suffix-bin" "git-cliff")
+makedepends=("git" "rustup" "patchelf" "jdk$_java-graalvm$_suffix-bin" "git-cliff")
 options=(!lto)
 source=("git+https://github.com/team-spotube/spotube.git#tag=v${pkgver/.beta/-beta}"
         # Check .github/workflows/spotube-release-binary.yml for commit
@@ -19,7 +19,7 @@ source=("git+https://github.com/team-spotube/spotube.git#tag=v${pkgver/.beta/-be
         0001-remove-compose-webview-non-linux.diff
         0002-remove-spotube-non-linux.diff
         0003-apply-build-flags.diff)
-sha256sums=('7823cdecc12ebdb0427efd646bf72deba99974af4c4e24156be17a2ed6d3fed3'
+sha256sums=('b45e684e6a47e1340f99d7a7bff5a74f315ac76d75e8fd058785131dd12a70bd'
             'b930c38a9bf078e6af72e06c282663f4f1513cd93f1c768828dac5d478d4abf1'
             '829f8f0e774654399c2d33741eee95bceaa7dae771860a27720d01293b858dec'
             '5d22e66b0c70f4a5b709635e686755fcbe9afe7a2f9b9b588c8eaed78a16c458'
@@ -32,6 +32,10 @@ prepare() {
     ln -s ../ComposeNativeWebview compose-webview
     patch -Np1 -i ../0002-remove-spotube-non-linux.diff
     patch -Np1 -i ../0003-apply-build-flags.diff
+    # https://github.com/gobley/gobley/issues/298
+    export RUSTUP_TOOLCHAIN=1.99.0
+    export RUSTUP_HOME="$srcdir/rustup"
+    rustup toolchain install
 }
 
 build() {
