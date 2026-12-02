@@ -1,6 +1,6 @@
 pkgbase = psysonic-bin-rc
 	pkgdesc = Desktop music player for Subsonic API-compatible servers - release candidate (pre-built binary)
-	pkgver = 1.57.0.rc.1
+	pkgver = 1.57.0.rc.2
 	pkgrel = 1
 	url = https://github.com/Psychotoxical/psysonic
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = psysonic-bin-rc
 	depends = at-spi2-core
 	depends = libxtst
 	depends = xorg-xwayland
-	source = https://github.com/Psychotoxical/psysonic/releases/download/app-v1.57.0-rc.1/Psysonic_1.57.0-rc.1_amd64.deb
-	sha256sums = 79be40a4cb4e0c453b81fdf014ae89543eedacbafab42c36c5bcfd873fc3c1c5
+	source = https://github.com/Psychotoxical/psysonic/releases/download/app-v1.57.0-rc.2/Psysonic_1.57.0-rc.2_amd64.deb
+	sha256sums = c0ce609aa10a9b60d4aaca00db4ce4f271dc15d3975027fe58cbb89141be3b4b
 
 pkgname = psysonic-bin-rc
