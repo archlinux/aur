@@ -1,6 +1,6 @@
 pkgbase = fzf-git
 	pkgdesc = Command-line fuzzy finder
-	pkgver = v0.75.0.r9.ged173e7
+	pkgver = v0.75.0.r10.g4ed1e6e
 	pkgrel = 1
 	epoch = 2
 	url = https://github.com/junegunn/fzf
