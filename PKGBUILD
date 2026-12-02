@@ -1,7 +1,7 @@
 # Maintainer: pacmanics <pacman@altbox.de>
 
 pkgname=pentest-ghostwriter
-pkgver=7.3.3
+pkgver=7.3.6
 pkgrel=1
 pkgdesc='Local-first Arch Linux port of Ghostwriter for single-user offensive security workflows'
 arch=('x86_64')
@@ -46,7 +46,7 @@ source=(
   'stop-ghostwriter.desktop'
   'README.native-port.md'
 )
-sha256sums=('2153f65aff79e74f29108647e8436131c169f46300a4f326ce65d3310d3d9d57'
+sha256sums=('cddc0a181a59d2988099b981683fe2178a133db776d5e9037d4738a08dea9806'
             '0dc916398fc88639481ec7156435b00864d2eb0d66154fe9a7a6fa63b8c452b0'
             '41e334ee463f79bab5bcff7a8aeb3239165b218f83077d6c1c962a8264f6abb6'
             'fae92ab2a78fabd39afe125f2ce348fa477a2b9900e66bd245bdf6850b38251e'
