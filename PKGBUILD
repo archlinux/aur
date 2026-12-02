@@ -12,7 +12,7 @@
 # version, so bump pkgver with theirs. Change it in
 # packaging/arch/omdrop-owl-bin in https://github.com/t4t5/owly.
 pkgname=omdrop-owl-bin
-pkgver=0.4.3
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="AirDrop radio backend for Omdrop on non-Broadcom Wi-Fi, on Owly (prebuilt)"
 arch=('x86_64')
@@ -34,7 +34,7 @@ install="${pkgname}.install"
 _tarball="omdrop-owl-${pkgver}-x86_64.tar.gz"
 source_x86_64=("${url}/releases/download/v${pkgver}/${_tarball}")
 noextract=("${_tarball}")
-sha256sums_x86_64=('5a26a0ef5b59c27d34215c61426e8222f33b514b906063dfe175b8ce2c83aebc')
+sha256sums_x86_64=('b2c36ab58ef9fe000c5b5a2d34e2a21d53ebd2883bb07f044446dd13254ae249')
 
 # Unpacked here rather than by makepkg, so that the files are root's, as
 # the tarball has them, and not the builder's.
