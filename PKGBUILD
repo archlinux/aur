@@ -1,6 +1,6 @@
 # Maintainer: JageloR <jagelor@yandex.ru>
 pkgname=kb-indicator-rs
-pkgver=0.1.3
+pkgver=0.1.4
 pkgrel=1
 pkgdesc="Keyboard layout indicator in the tray for Wayland (LXQt/labwc); индикатор раскладки клавиатуры в трее"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ optdepends=('ttf-dejavu: шрифт по умолчанию для иконки 
 makedepends=('cargo')
 install="${pkgname}.install"
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('7e4346a740094b4c327f5af2e0f26d7bb07f71f55161b73af0fd27728109f096')
+sha256sums=('c3812a3082756d4079f38c5a7cf964402afba31fce975de8605cd32f59e8a50b')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
@@ -39,4 +39,5 @@ package() {
   install -Dm644 README.ru.md "${pkgdir}/usr/share/doc/${pkgname}/README.ru.md"
   install -Dm644 CHANGELOG.md "${pkgdir}/usr/share/doc/${pkgname}/CHANGELOG.md"
   install -Dm644 CHANGELOG.ru.md "${pkgdir}/usr/share/doc/${pkgname}/CHANGELOG.ru.md"
+  install -Dm644 docs/DESIGN.md "${pkgdir}/usr/share/doc/${pkgname}/DESIGN.md"
 }
