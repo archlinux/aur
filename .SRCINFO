@@ -1,0 +1,14 @@
+pkgbase = openmono-kinky
+	pkgver = 1.001
+	pkgrel = 1
+	url = https://github.com/anomalyco/openmono
+	arch = any
+	license = OFL-1.1
+	source = OpenMonoKinky-1.001.zip::https://github.com/anomalyco/openmono/releases/download/v1.001/OpenMonoKinky-1.001.zip
+	sha256sums = b054472f69770da0dc687c1cf8f7cffefff57025dc11235cfee365725578a796
+
+pkgname = ttf-openmono-kinky
+	pkgdesc = OpenMono monospace family with eleven alternate letter shapes as defaults
+
+pkgname = woff2-openmono-kinky
+	pkgdesc = OpenMono monospace family with eleven alternate letter shapes as defaults (WOFF2 format, for the web)
