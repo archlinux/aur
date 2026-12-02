@@ -2,9 +2,9 @@
 
 _pkgbase=rssguard
 pkgbase="$_pkgbase-git"
-pkgname=($_pkgbase-{,nowebengine-}git)
-pkgver=5.1.2.r80.g537232ebf
-pkgrel=2
+pkgname=($_pkgbase{,-lite}-git)
+pkgver=5.3.0.r72.g733d39e1f
+pkgrel=1
 pkgdesc='Simple, lightweight and easy-to-use RSS/ATOM feed aggregator developed using Qt'
 arch=('i686' 'x86_64' 'aarch64')
 url='https://github.com/martinrotter/rssguard'
@@ -36,13 +36,13 @@ prepare() {
 }
 
 build() {
-  rm -Rf build* && mkdir build{,-nowebengine}
+  rm -Rf build* && mkdir build{,-lite}
   cd "${srcdir}"/build
   cmake "${srcdir}"/${_pkgbase}/ \
         -DCMAKE_INSTALL_PREFIX=/usr \
         -DBUILD_XMPP_PLUGIN=ON
   make
-  cd "${srcdir}"/build-nowebengine
+  cd "${srcdir}"/build-lite
   cmake "${srcdir}"/$_pkgbase/ \
         -DCMAKE_INSTALL_PREFIX=/usr \
         -DBUILD_XMPP_PLUGIN=ON \
@@ -52,17 +52,17 @@ build() {
 
 package_rssguard-git() {
   depends=(qt6-webengine qt6-multimedia qxmpp mpv)
-  provides=($_pkgbase)
-  conflicts=($_pkgbase{,-nowebengine-git})
+  provides=("${_pkgbase}")
+  conflicts=("${_pkgbase}"{,-{lite,nowebengine}} "${_pkgbase}"-{nowebengine,lite}-git)
   cd build
   make DESTDIR="${pkgdir}" install
 }
 
-package_rssguard-nowebengine-git() {
+package_rssguard-lite-git() {
   pkgdesc+='. Variant without Qt WebEngine support.'
   depends=(qt6-multimedia qxmpp mpv)
-  provides=($_pkgbase-nowebengine)
-  conflicts=($_pkgbase{,-git})
-  cd build-nowebengine
+  provides=("${_pkgbase}"-lite)
+  conflicts=("${_pkgbase}"{,-{lite,nowebengine}} "${_pkgbase}"{-nowebengine,}-git)
+  cd build-lite
   make DESTDIR="${pkgdir}" install
 }
