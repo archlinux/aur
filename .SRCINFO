@@ -1,6 +1,6 @@
 pkgbase = augustus-bin
 	pkgdesc = LLM security testing framework for detecting prompt injection, jailbreaks, and adversarial attacks with 190+ probes and 28 providers
-	pkgver = 0.14.60
+	pkgver = 0.14.64
 	pkgrel = 1
 	url = https://github.com/praetorian-inc/augustus
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = augustus-bin
 	provides = augustus
 	conflicts = augustus
 	options = !strip
-	source_x86_64 = augustus-x86_64-0.14.60.tgz::https://github.com/praetorian-inc/augustus/releases/download/v0.14.60/augustus_0.14.60_linux_amd64.tar.gz
-	sha256sums_x86_64 = a074a9a35cb20dbb192fe0fc25e39ece0e44fe72743b34a5004e3d4cd821523b
-	source_aarch64 = augustus-aarch64-0.14.60.tgz::https://github.com/praetorian-inc/augustus/releases/download/v0.14.60/augustus_0.14.60_linux_arm64.tar.gz
-	sha256sums_aarch64 = e71b3df4cb614054708b9bc854a48308e19b6feec5709ddea447b7b778bd7825
+	source_x86_64 = augustus-x86_64-0.14.64.tgz::https://github.com/praetorian-inc/augustus/releases/download/v0.14.64/augustus_0.14.64_linux_amd64.tar.gz
+	sha256sums_x86_64 = d5ae9b2ae8b2b4ba5317250d64ff87176bf57db13dde7ce29cd42e2cf32cce19
+	source_aarch64 = augustus-aarch64-0.14.64.tgz::https://github.com/praetorian-inc/augustus/releases/download/v0.14.64/augustus_0.14.64_linux_arm64.tar.gz
+	sha256sums_aarch64 = e53a79f98feb7e5336f313613910be5aa31bf0314bc11651787828a0e6d57cb3
 
 pkgname = augustus-bin
