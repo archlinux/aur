@@ -3,7 +3,7 @@
 # Contributor: Dagmawi Ali <xdagiz at protonmail dot com>
 
 pkgname='xytz'
-pkgver=0.9.3
+pkgver=0.9.4
 pkgrel=1
 pkgdesc='a beautiful TUI YouTube Downloader'
 url='https://github.com/xdagiz/xytz'
@@ -15,7 +15,7 @@ depends=('yt-dlp' 'ffmpeg')
 makedepends=('go' 'git')
 optdepends=('mpv: for playing videos')
 source=("${pkgname}_${pkgver}.tar.gz::https://github.com/xdagiz/xytz/releases/download/v${pkgver}/xytz_${pkgver}.tar.gz")
-sha256sums=('2afd673574ba21d62e9b2a25c813bc6d859f44aebcdbdbf8398f9f83ab16b257')
+sha256sums=('f2f4b462d160bba4c27cb136a1796149fc92aeaec308d2792d75c5a9f317c8ff')
 build() {
   export CGO_CPPFLAGS="${CPPFLAGS}"
   export CGO_CFLAGS="${CFLAGS}"
