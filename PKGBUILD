@@ -2,7 +2,7 @@
 
 pkgname="concurrently"
 pkgdesc="Run multiple commands concurrently"
-pkgver=10.0.7
+pkgver=10.1.0
 pkgrel=1
 arch=("x86_64")
 url="https://github.com/open-cli-tools/concurrently"
@@ -22,7 +22,7 @@ options=(!strip emptydirs staticlibs zipman)
 noextract=("${pkgname}-${pkgver}.tgz")
 
 source=("${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${_npmname}/-/${_npmname}-${_npmver}.tgz")
-b2sums=('b1be779c34db0dce98220efacc208ad4bff8dbb0d2601045a28d2957975656043600ab170658678b08b681565acb5a5771d86148e05909762b0f52b89f1cf9a5')
+b2sums=('37ec319f0a5643d350b6ee4bdf62da4fc9d36219392e1e9c8a662ca20dbf98bbc184e857c5c97a7ddb415f8e459c72191a01a6d56998fa3ed6279b89a12374ab')
 
 # Document: https://wiki.archlinux.org/title/Node.js_package_guidelines
 package() {
