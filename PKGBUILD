@@ -2,7 +2,7 @@
 
 pkgname=python-rns
 _name=${pkgname#python-}
-pkgver=1.6.1
+pkgver=1.6.2
 pkgrel=1
 pkgdesc="Self-configuring, encrypted and resilient mesh networking stack"
 arch=('any')
@@ -18,7 +18,7 @@ source=(
     $pkgname-$pkgver::https://files.pythonhosted.org/packages/source/${_name::1}/${_name//-/_}/${_name//-/_}-$pkgver.tar.gz
     python-rns-license::https://raw.githubusercontent.com/markqvist/Reticulum/refs/heads/master/LICENSE
 )
-sha256sums=('7f07563a8b87dd750a5f2f310f837e42ffbeb5818469b22956fe2c60c70efb00'
+sha256sums=('598c4f521f934b97a21d856357a8e34063625c15c8010486ec54798d7e8e5f70'
             '00d736d22a942ba144a5914d05877f0532288024dc189c1aadd1930ee9b4b295')
 
 build() {
