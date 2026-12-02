@@ -3,7 +3,7 @@
 # Maintainer: l5yth <aur@l5y.tech>
 
 pkgname=lsu-git
-pkgver=0.1.2.r0.g4d736ad
+pkgver=0.1.3.r0.gb936757
 pkgrel=1
 pkgdesc="Terminal UI for systemd services and latest journal lines"
 arch=('x86_64' 'aarch64' 'armv7h' 'armv6l')
