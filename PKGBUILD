@@ -3,7 +3,7 @@
 
 pkgname='zvm'
 pkgver='0.9.6'
-pkgrel='1'
+pkgrel='2'
 pkgdesc='Version manager for Zig compilers'
 arch=('x86_64' 'armv7h')
 url='https://github.com/tristanisham/zvm'
@@ -22,6 +22,12 @@ build() {
 
 package() {
     cd $pkgname-$pkgver
-    mkdir -p "$pkgdir/usr/bin"
-    cp zvm "$pkgdir/usr/bin"
+    install -Dm755 "${pkgname}" -t "${pkgdir}/usr/bin/"
+    install -d "${pkgdir}/usr/share/bash-completion/completions" \
+             "${pkgdir}/usr/share/zsh/site-functions" \
+             "${pkgdir}/usr/share/fish/vendor_completions.d"
+
+  "${pkgdir}/usr/bin/zvm" completion bash > "${pkgdir}/usr/share/bash-completion/completions/zvm"
+  "${pkgdir}/usr/bin/zvm" completion zsh > "${pkgdir}/usr/share/zsh/site-functions/_zvm"
+  "${pkgdir}/usr/bin/zvm" completion fish > "${pkgdir}/usr/share/fish/vendor_completions.d/zvm.fish"
 }
