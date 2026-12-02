@@ -15,6 +15,8 @@ pkgbase = vellum-annotate
 	depends = gcc-libs
 	conflicts = vellum
 	source = vellum-annotate-1.0.0.tar.gz::https://github.com/greyxp1/vellum/archive/refs/tags/v1.0.0.tar.gz
+	source = vellum.service
 	sha256sums = fe998b3592e0f234ab666bfe367698b2d390a5cd5481665dce4e622952d2c2a7
+	sha256sums = 26b34cdea49f98d028b8ada6d0386edbcc58bc54d041ec40fed3bdffc0cb86a5
 
 pkgname = vellum-annotate

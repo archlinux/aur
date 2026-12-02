@@ -14,8 +14,10 @@ optdepends=()
 # the unrelated AUR package "vellum" ships its own /usr/bin/vellum
 conflicts=('vellum')
 
-source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=("fe998b3592e0f234ab666bfe367698b2d390a5cd5481665dce4e622952d2c2a7")
+source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/v$pkgver.tar.gz"
+        "vellum.service")
+sha256sums=("fe998b3592e0f234ab666bfe367698b2d390a5cd5481665dce4e622952d2c2a7"
+            "26b34cdea49f98d028b8ada6d0386edbcc58bc54d041ec40fed3bdffc0cb86a5")
 
 build() {
 	# the tag archive extracts to vellum-$pkgver, which is neither the package
@@ -28,6 +30,7 @@ package() {
 	cd "$srcdir/vellum-$pkgver"
 
 	install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/vellum"
+	install -Dm644 "$srcdir/vellum.service" "$pkgdir/usr/lib/systemd/user/vellum.service"
 	install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 	install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
 	install -Dm644 default-config.toml "${pkgdir}/usr/share/doc/${pkgname}/default-config.toml"
