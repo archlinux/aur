@@ -1,6 +1,6 @@
 pkgbase = laneway
 	pkgdesc = A terminal board for Jira
-	pkgver = 0.24.1
+	pkgver = 0.25.0
 	pkgrel = 1
 	url = https://github.com/cornedor/laneway
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = laneway
 	makedepends = go
 	depends = glibc
 	options = !lto
-	source = laneway-0.24.1.tar.gz::https://github.com/cornedor/laneway/archive/refs/tags/v0.24.1.tar.gz
-	b2sums = c1c45662e02a5de14c423e0a1b1bd7ae04176d99d882ea6eea1103e5f7f84fde0668ef1b63038c1594d99feec7f75d4ffea4fc360fdb280e09431ac819e5425c
+	source = laneway-0.25.0.tar.gz::https://github.com/cornedor/laneway/archive/refs/tags/v0.25.0.tar.gz
+	b2sums = b59fdc879b5f0db54bd5c3f2a830d26f0907272f5cb9501b88943fc13ca1597e297b63c5dc147d22185d1c50ba4d5500a912600371c00e60b5ce7acde272f0c8
 
 pkgname = laneway
