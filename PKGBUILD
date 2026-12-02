@@ -8,14 +8,14 @@
 # same files as in hermes-agent-bin, whose CI builds this PKGBUILD under that
 # name (https://github.com/jabla/hermes-agent-bin).
 pkgname=hermes-agent
-_pkgver_tag=v0.23.5
-_commit=a428f5344f777ccafe389c79d5b09384abef1437
+_pkgver_tag=v0.23.6
+_commit=a6d60eda2aa6d0bf59189a79647ca8e35600a141
 _tagver=${_pkgver_tag#v}           # tag without the leading v — GitHub strips it from the archive dir
 _optname=hermes-agent              # fixed install dir (pkgname-independent, matches source pkg)
 _pyver=3.14                        # Arch's python minor; keep depends=() in step
 _uvmin=0.13.5                      # pm's uv pin (pm/lock.json); check() stops when it moves
 _pnpmver=12.15.0                   # pm's pnpm pin (pm/lock.json); prepare() stops when it moves
-pkgver=0.23.5
+pkgver=0.23.6
 pkgrel=1
 pkgdesc="Locally-run AI agent with tool use, web browsing, and automation"
 arch=('x86_64')
@@ -35,7 +35,7 @@ optdepends=(
   'google-chrome: system browser for browser_exec (browser.executable_path, AUR)'
   'brave-bin: system browser for browser_exec (browser.executable_path, AUR)'
 )
-makedepends=('rsync' 'cmake')   # cmake: python-olm (matrix extra)
+makedepends=('rsync' 'cmake')   # cmake: python-olm (matrix-e2ee extra)
 conflicts=('hermes-agent-bin')
 options=('!debug' '!strip')   # package() strips the native libraries itself
 source=(
@@ -46,7 +46,7 @@ source=(
   'system-tools.py'
   'hermes_agent_env.py'
 )
-sha256sums=('4475ee948e831245b11a339fa08811ab471bd487ee503c7b31bc3200493820b8'
+sha256sums=('bca0f1f0b7a240ae11d0ccda09187701dbd2dab25df52fb8cf20b5cc815b306c'
             'f6824d0250926db151b0a06043a8385a642d83048e2b73967625362076b7d818'
             '0d7ba134037ee7565f40091262eee82b18d089a63238a6bdca7c88d7f5eb324d'
             '196ba6f200257073a5f02bab284a11594e67bfe1e10470a83ab0fc9437ef777b'
@@ -151,20 +151,20 @@ build() {
     --python "/usr/bin/python${_pyver}" \
     --relocatable \
     venv
-  # Lazy installs are off for the root-owned venv, so the extras users commonly
-  # hit ship here: anthropic (Anthropic provider), edge-tts (default TTS), ddgs
-  # (free web search), doc-extract, keychain (`hermes vault key migrate --to
-  # keychain`) and the gateways beyond messaging. The documents extras stay
-  # out: skills build their own side environment (`hermes pm environment
-  # documents`). python-olm (matrix) builds a vendored libolm whose
-  # cmake_minimum_required CMake >= 4 rejects unless the policy minimum is
-  # raised.
+  # Lazy installs are off for the root-owned venv, so the extras users
+  # commonly hit ship here: anthropic (Anthropic provider), edge-tts (default
+  # TTS), ddgs (free web search), doc-extract, keychain (`hermes vault key
+  # migrate --to keychain`), matrix-e2ee (Matrix encryption) and the gateways
+  # beyond messaging. The documents extras stay out: skills build their own
+  # side environment (`hermes pm environment documents`). python-olm
+  # (matrix-e2ee) builds a vendored libolm whose cmake_minimum_required CMake
+  # >= 4 rejects unless the policy minimum is raised.
   CMAKE_POLICY_VERSION_MINIMUM=3.5 \
   UV_PYTHON_DOWNLOADS=never \
     UV_PROJECT_ENVIRONMENT="$PWD/venv" \
     uv sync --locked --no-dev --no-install-project \
       --extra all,messaging,anthropic,edge-tts,ddgs,doc-extract,keychain \
-      --extra feishu,matrix,dingtalk,wecom,teams,google-chat
+      --extra feishu,matrix,matrix-e2ee,teams,google-chat
 }
 
 check() {
@@ -174,7 +174,7 @@ check() {
   test -s ui-tui/dist/entry.js
   test -s apps/desktop/dist-webapp/index.html
   PYTHONPATH="$PWD" venv/bin/python -c \
-    'import hermes_cli.main, anthropic, edge_tts, ddgs, keyring, lark_oapi, mautrix, dingtalk_stream, defusedxml'
+    'import hermes_cli.main, anthropic, edge_tts, ddgs, keyring, lark_oapi, mautrix, olm'
 
   # pm runs the system uv from the system-tools store. Plugins with Python
   # dependencies make it re-resolve uv.lock, which an older uv than pm's pin
