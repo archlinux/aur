@@ -2,9 +2,9 @@
 # Maintainer: Dominic Meiser [git at msrd0 dot de]
 
 _crate="cargo-readme"
-_cratever="3.4.1"
+_cratever="3.4.2"
 pkgname="cargo-readme"
-pkgver=3.4.1
+pkgver=3.4.2
 pkgrel=1
 pkgdesc='A cargo subcommand to generate README.md content from doc comments'
 url='https://crates.io/crates/cargo-readme'
@@ -13,8 +13,8 @@ license=('Apache-2.0' 'MIT')
 depends=('libgcc')
 makedepends=('cargo' 'cargo-auditable')
 
-source=("$_crate-$_cratever.tar.gz::https://static.crates.io/crates/cargo-readme/3.4.1/download")
-sha512sums=('c3706631042fe7a23982f314a0ab35e3d72c10ba4a2ec4a6a26b73def53da3d95f0d1aa65ee1541a016dae483a27038fefb27041efdd0947d41f114f846a2a19')
+source=("$_crate-$_cratever.tar.gz::https://static.crates.io/crates/cargo-readme/3.4.2/download")
+sha512sums=('a1188dc94c8a1a7764fcde65e0015de06bf9127945da4415caa655b8245243faec2ad47d933f4afe39ba2b0efe01fa72a9fff9f5f842aafe85e7403099668bc9')
 
 # Tier 1 architectures supported by Rust (https://doc.rust-lang.org/nightly/rustc/platform-support.html#tier-1)
 arch=('aarch64' 'i686' 'x86_64')
