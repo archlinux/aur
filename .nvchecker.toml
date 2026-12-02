@@ -1,0 +1,4 @@
+[dbml-ui-bin]
+source = "git"
+git = "https://github.com/BoilingSoup/DBML-UI.git"
+prefix = "v"
