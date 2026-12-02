@@ -1,0 +1,15 @@
+pkgbase = kala-paint-appimage
+	pkgdesc = Painting program built by painters for painters
+	pkgver = 0.1.36
+	pkgrel = 1
+	url = https://kalapaint.app
+	arch = x86_64
+	license = custom:kala-paint
+	depends = zlib
+	depends = fuse2
+	noextract = KalaPaint-0.1.36-x86_64.AppImage
+	options = !strip
+	source_x86_64 = https://cooldogstudios.com/kalapaint/downloads/KalaPaint-0.1.36-x86_64.AppImage
+	sha256sums_x86_64 = a822ea48db94750b201c7e2103ccb055b44add7ad09e7e71dd9cb5b8dc76b863
+
+pkgname = kala-paint-appimage
