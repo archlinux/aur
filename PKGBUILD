@@ -1,7 +1,7 @@
 # Maintainer: Conrad Hoffmann <ch@bitfehler.net>
 
 pkgname=hare-json
-pkgver=0.26.0.0
+pkgver=0.26.3.0
 pkgrel=1
 pkgdesc='JSON support for Hare'
 arch=('any')
@@ -9,7 +9,7 @@ url='https://git.sr.ht/~sircmpwn/hare-json'
 license=('MPL-2.0')
 depends=('hare')
 source=("$pkgname-$pkgver.tar.gz::https://git.sr.ht/~sircmpwn/${pkgname}/archive/${pkgver}.tar.gz")
-b2sums=('f58bd0fa8fd263fc941b7348b03c21f465fd40596f5a6348efd375fd69270521b58675511cb26c376a0d26b99c8072b5e5b1ee78add39792abe241c68531ff6b')
+b2sums=('7c6ab385d62015c25fb277adc45f57f161d2564f2f6346a970000a2334945a4313ccb82ae47bdec289a40ea68af668f212c55f306a95b88ba803c296a633b533')
 
 check() {
   cd "$pkgname-$pkgver"
