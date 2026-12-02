@@ -1,0 +1,18 @@
+pkgbase = clgrade
+	pkgdesc = Terminal tool for color grading images
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/Cladamos/clgrade
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	makedepends = pkgconf
+	depends = glibc
+	depends = libgcc
+	depends = chafa
+	options = !lto
+	source = clgrade-0.3.0.tar.gz::https://github.com/Cladamos/clgrade/archive/refs/tags/v0.3.0.tar.gz
+	sha256sums = 02d2f53fdac6e93ff890688b19eed3e8c33824db1e3d76e1f0201cf80829405c
+
+pkgname = clgrade
