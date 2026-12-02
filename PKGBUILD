@@ -1,6 +1,6 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=sunrise-bin
-pkgver=1.3.11
+pkgver=1.4.0
 pkgrel=1
 pkgdesc='Minecraft Java Edition client and launcher rewritten in Rust'
 arch=('x86_64')
@@ -21,7 +21,7 @@ options=('!strip' '!debug')
 source=("sunrise-launcher-${pkgver}-linux-x86_64.tar.gz::https://github.com/sunrise-org/sunrise/releases/download/launcher@${pkgver}/sunrise-launcher-linux-x86_64.tar.gz"
         "sunrise-${pkgver}.svg::https://raw.githubusercontent.com/sunrise-org/sunrise/launcher@${pkgver}/packaging/icons/hicolor/scalable/apps/sunrise.svg"
         'sunrise-launcher.desktop')
-sha256sums=('2e224ad6d0b548068b9188c48ca77d8ecc362e025c8669e70bd2c3056ef56e16'
+sha256sums=('7f96f79b5072f80dd2dedac62579d2ef1c856e76ddc6f2c42d711584035fca8b'
             'd791ddcfe2cf077865bd6d50e44db9921a89fe836237b3d6f0d76f83feda71bb'
             'feda817746110c8e4a04aeb018f2ee2a698d3e9f7189cec12d8e318860db2e85')
 
