@@ -1,7 +1,7 @@
 # Maintainer: Burkhard Pauli <burkhard at pauli dot tech>
 pkgname=zwift-bootstrap-bin
-pkgver=0.6.0
-pkgrel=2
+pkgver=0.6.1
+pkgrel=1
 pkgdesc="Unofficial native Linux launcher for Zwift that installs, updates and starts the game with Wine"
 arch=('x86_64')
 url="https://github.com/bpauli/zwift-bootstrap"
@@ -14,7 +14,7 @@ provides=('zwift-bootstrap')
 conflicts=('zwift-bootstrap')
 install=zwift-bootstrap-bin.install
 source=("${url}/releases/download/v${pkgver}/zwift-bootstrap_${pkgver}_linux_amd64.tar.gz")
-sha256sums=('4b6401488c0ee3229188bf1cb2759fbbfd9f562b05e4422c8c462ef14a37fb5f')
+sha256sums=('c01ccb0d1d52309e6367cd72e14e0137a66aaa0394793363e586f1a0552bce04')
 
 package() {
     install -Dm755 zwift-bootstrap "${pkgdir}/usr/bin/zwift-bootstrap"
