@@ -1,6 +1,6 @@
 pkgbase = nowledge-mem-bin
 	pkgdesc = 你的智能体、AI 助手、代码工具，共享一套记忆
-	pkgver = 0.10.126
+	pkgver = 0.10.127
 	pkgrel = 1
 	url = https://mem.nowledge.co
 	arch = x86_64
@@ -10,13 +10,13 @@ pkgbase = nowledge-mem-bin
 	depends = libayatana-appindicator
 	optdepends = gnome-keyring: for credential storage
 	optdepends = xdg-utils: for opening links and nowledgemem:// URLs
-	provides = nowledge-mem=0.10.126
-	provides = nmem-cli=0.10.126
+	provides = nowledge-mem=0.10.127
+	provides = nmem-cli=0.10.127
 	conflicts = nowledge-mem
 	conflicts = nmem-cli
 	options = !debug
 	options = !strip
-	source_x86_64 = nowledge-mem-0.10.126.deb::https://download-mem.nowledge.co/app/0.10.126/x86_64-unknown-linux-gnu.deb
-	sha256sums_x86_64 = 816ac94ead82df2e9798f822bbc09023f666b5f5fb1752d8d582e8cf0dbdd0f5
+	source_x86_64 = nowledge-mem-0.10.127.deb::https://download-mem.nowledge.co/app/0.10.127/x86_64-unknown-linux-gnu.deb
+	sha256sums_x86_64 = 4091b8496719696ebaa0000c55a4578c36e8167ae141cd84b82c333da84221ad
 
 pkgname = nowledge-mem-bin
