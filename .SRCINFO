@@ -1,0 +1,21 @@
+pkgbase = ambermoon-net-bin
+	pkgdesc = C# rewrite of the 1993 Amiga RPG Ambermoon (prebuilt binary)
+	pkgver = 1.16.1
+	pkgrel = 1
+	url = https://github.com/Pyrdacor/Ambermoon.net
+	arch = x86_64
+	license = GPL-3.0-only
+	depends = glibc
+	depends = gcc-libs
+	depends = libxkbcommon
+	depends = libglvnd
+	depends = openal
+	depends = hicolor-icon-theme
+	provides = ambermoon-net=1.16.1
+	conflicts = ambermoon-net
+	options = !strip
+	options = !debug
+	source = ambermoon-net-bin-1.16.1.tar.gz::https://github.com/Pyrdacor/Ambermoon.net/releases/download/v1.16.1/Ambermoon.net-Linux.tar.gz
+	sha256sums = 51f643438e356637da2fea598c0e5fbf60fe5c3f6b2f3483e437486331537d8b
+
+pkgname = ambermoon-net-bin
