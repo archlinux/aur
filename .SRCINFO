@@ -18,6 +18,8 @@ pkgbase = vellum-annotate-git
 	conflicts = vellum-annotate
 	conflicts = vellum
 	source = vellum-annotate-git::git+https://github.com/greyxp1/vellum.git
+	source = vellum.service
 	sha256sums = SKIP
+	sha256sums = 26b34cdea49f98d028b8ada6d0386edbcc58bc54d041ec40fed3bdffc0cb86a5
 
 pkgname = vellum-annotate-git

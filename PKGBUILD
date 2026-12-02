@@ -15,8 +15,10 @@ provides=("vellum-annotate")
 # the unrelated AUR package "vellum" ships its own /usr/bin/vellum
 conflicts=("vellum-annotate" 'vellum')
 
-source=("$pkgname::git+${url}.git")
-sha256sums=("SKIP")
+source=("$pkgname::git+${url}.git"
+        "vellum.service")
+sha256sums=("SKIP"
+            "26b34cdea49f98d028b8ada6d0386edbcc58bc54d041ec40fed3bdffc0cb86a5")
 
 pkgver() {
 	cd "$pkgname"
@@ -36,6 +38,7 @@ package() {
 	cd "$pkgname"
 
 	install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/vellum"
+	install -Dm644 "$srcdir/vellum.service" "$pkgdir/usr/lib/systemd/user/vellum.service"
 	install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 	install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
 	install -Dm644 default-config.toml "${pkgdir}/usr/share/doc/${pkgname}/default-config.toml"
