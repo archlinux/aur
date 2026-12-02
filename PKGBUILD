@@ -4,7 +4,7 @@
 pkgname=gemini-desktop-linux-git
 _pkgname=gemini-desktop-linux
 _upstream_ver=1.24.6
-pkgver=1.24.6.8.r0.gd0d6d5a
+pkgver=1.24.6.9.r0.g042f694
 pkgrel=1
 pkgdesc='Unofficial Google Gemini desktop client for Linux with system Electron, Rust native integration, and Go local task connector (git version)'
 arch=('x86_64')
@@ -50,6 +50,11 @@ prepare() {
   install -Dm644 "${_src}/linux-auth.cjs" "${srcdir}/app/src/linux-auth.cjs"
 
   cargo fetch --locked --manifest-path "${_src}/Cargo.toml" --target "${CARCH}-unknown-linux-gnu"
+
+  (
+    cd "${_src}/connector"
+    GOMODCACHE="${srcdir}/go-mod" go mod download
+  )
 }
 
 build() {
@@ -64,7 +69,7 @@ build() {
 
   (
     cd "${_src}/connector"
-    CGO_ENABLED=0 GOPROXY=off GOCACHE="${srcdir}/go-cache" \
+    CGO_ENABLED=0 GOPROXY=off GOCACHE="${srcdir}/go-cache" GOMODCACHE="${srcdir}/go-mod" \
       go build -trimpath -ldflags="-s -w" -o "${srcdir}/app/gemini-connector" ./cmd/gemini-connector
   )
 }
@@ -77,7 +82,7 @@ check() {
   node --check "${srcdir}/app/src/linux-auth.cjs"
   (
     cd "${_src}/connector"
-    CGO_ENABLED=0 GOPROXY=off GOCACHE="${srcdir}/go-cache" go test ./...
+    CGO_ENABLED=0 GOPROXY=off GOCACHE="${srcdir}/go-cache" GOMODCACHE="${srcdir}/go-mod" go test ./...
   )
 }
 

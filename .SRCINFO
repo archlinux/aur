@@ -1,6 +1,6 @@
 pkgbase = gemini-desktop-linux-git
 	pkgdesc = Unofficial Google Gemini desktop client for Linux with system Electron, Rust native integration, and Go local task connector (git version)
-	pkgver = 1.24.6.8.r0.gd0d6d5a
+	pkgver = 1.24.6.9.r0.g042f694
 	pkgrel = 1
 	url = https://github.com/xxnuo/gemini-desktop-linux
 	arch = x86_64
