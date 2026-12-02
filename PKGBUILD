@@ -9,7 +9,7 @@
 
 pkgbase=nitid
 pkgname=(libnitid nitid nitid-qt nitid-cli)
-pkgver=0.12.1
+pkgver=0.12.2
 pkgrel=1
 pkgdesc='Video player that sharpens and smooths video on NVIDIA RTX: AI upscaling, frame generation, DLSS'
 arch=(x86_64)
@@ -21,7 +21,7 @@ makedepends=(
   # everything the packages depend on
   nvidia-utils vulkan-icd-loader ffmpeg libass soundtouch fontconfig libpipewire dbus
   sdl3 qt6-base qt6-declarative qt6-wayland
-  nitid-vfx-runtime       # libnitid needs it at run time (pacman checks a split package's dependencies here)
+  nitid-vfx-runtime nitid-dlss-runtime  # libnitid needs them at run time (pacman checks a split package's dependencies here)
 )
 
 # NVIDIA's SDK files the build needs (pinned like packaging/linux/versions.env), fetched from NVIDIA's GitHub one by
@@ -51,7 +51,7 @@ for _f in "${_dlss_files[@]}"; do
   source+=("dlss-${_dlss_commit::12}-${_f//\//_}::https://raw.githubusercontent.com/NVIDIA/DLSS/$_dlss_commit/$_f")
 done
 noextract=("dlss-${_dlss_commit::12}-lib_Linux_x86_64_libnvsdk_ngx.a")
-sha256sums=('14ce430d2f10c0bb2f05d895007dbf4b616272579c8955528e01967eb48468cf'
+sha256sums=('cb665e1f33cfb14b042b9bdb47cf0c384f6293a1854e05eefa23e512c164baba'
             'f7bf6bc76e5d79d40d751096663e6c5d18daf08129dd52e7f7b09e4251c8eeee'
             'ee3049816378ca612ad1b26044b7eaa202340d8c881c9ed5dde46050229650de'
             '3ca630f750f87aac6775abceeb1e9854d20341f7d03cf866f9e932af14d91197'
@@ -131,9 +131,8 @@ package_libnitid() {
   pkgdesc='Nitid video enhancement engine (NVIDIA RTX): AI upscaling, frame generation, DLSS, subtitles; with the NVIDIA runtime setup scripts'
   # libpipewire, dbus: loaded at run time (screen capture, the screen-capture portal), so namcap can't see them
   depends=(nvidia-utils vulkan-icd-loader ffmpeg libass soundtouch fontconfig libpipewire dbus libgcc libstdc++ glibc bash
-           nitid-vfx-runtime)
-  optdepends=('nitid-dlss-runtime: DLSS upscaling and DLSS frame generation'
-              'v4l2loopback-dkms: the virtual camera (Nitid as a webcam)'
+           nitid-vfx-runtime nitid-dlss-runtime)
+  optdepends=('v4l2loopback-dkms: the virtual camera (Nitid as a webcam)'
               'v4l2loopback-utils: add a "Nitid Camera" device without reloading the driver'
               'polkit: password prompt to set up the virtual camera'
               'xdg-desktop-portal: enhancing a screen or window (screen capture)'
