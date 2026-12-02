@@ -8,7 +8,7 @@ pkgname=revng-bin
 # version carries them: a pacman-comparable timestamp first, the build id after.
 # The source URL is derived from the build id, so one variable identifies the
 # payload and a published version can never resolve to a different archive.
-pkgver=0.1.1795438381.g7361e00740573e8990d13651cedd5314e89e5adc
+pkgver=0.1.1796124871.ge1895c07ce6884b469036df7a8fe84b596ec0f1b
 pkgrel=1
 pkgdesc="Binary analysis framework and decompiler based on LLVM and QEMU"
 arch=('x86_64')
@@ -43,7 +43,7 @@ latestver() {
 }
 
 source=("revng-${pkgver}.tar.xz::https://rev.ng/downloads/revng-distributable/none_${pkgver##*.g}.tar.xz")
-sha256sums=('f19060db47165388df24343c6c7abc824742ac9063beeb614d474f3c6b764238')
+sha256sums=('a4457a207c1d42d9c93afd7fd2774ab4b65fb99fc7302ef024e27f92b62472a7')
 
 prepare() {
     local tree="${srcdir}/revng-public-demo"
@@ -139,21 +139,32 @@ check() {
     local rev
     rev=$(sed -n 's|.*linux-x86-64/revng/optimized/\([0-9a-f]\{40\}\)_.*|\1|p' \
         "$tree/root/share/orchestra/revng.json")
-    [[ -n $rev ]] || exit 1
-    "$tree/revng" --version | grep -q "${rev:0:7}" || exit 1
+    [[ -n $rev ]] \
+        || { printf 'error: %s names no revision\n' "$tree/root/share/orchestra/revng.json" >&2; exit 1; }
+    local reported
+    reported=$("$tree/revng" --version) \
+        || { printf 'error: %s --version failed\n' "$tree/revng" >&2; exit 1; }
+    [[ $reported == *"${rev:0:7}"* ]] \
+        || { printf 'error: the tree reports "%s", its manifest names %s\n' \
+                "$reported" "$rev" >&2; exit 1; }
 
     # End-to-end: decompile the static binary upstream ships for its own tests.
     # This is the only check that exercises the pipeline, and it runs on the
     # extracted archive, keeping all state on the build filesystem rather than in
-    # whatever /tmp happens to be.
+    # whatever /tmp happens to be. The C goes to a file instead of into grep:
+    # grep -q exits at its first match, leaving revng writing megabytes into a
+    # closed pipe, and that write error fails the gate intermittently and
+    # invisibly. A failed run keeps $work for inspection; a passing one removes it.
     local work="${srcdir}/check-work"
     rm -rf "$work" && mkdir -p "$work" || exit 1
     cp "$tree/root/share/revng/calc-x86-64-static" "${work}/calc" || exit 1
-    ( set -o pipefail
-      cd "$work" || exit 1
+    ( cd "$work" || exit 1
       export XDG_CACHE_HOME="${work}/cache"
       "$tree/revng" project init ./calc >/dev/null || exit 1
-      "$tree/revng" project artifact emit-c | grep -q 'c\.function' ) || exit 1
+      "$tree/revng" project artifact emit-c > "${work}/calc.c" ) \
+        || { printf 'error: revng did not decompile %s\n' "${work}/calc" >&2; exit 1; }
+    grep -q 'c\.function' "${work}/calc.c" \
+        || { printf 'error: %s carries no C function scope\n' "${work}/calc.c" >&2; exit 1; }
     rm -rf "$work"
 
     # Nothing may record the build path: makepkg only warns about it, and a
