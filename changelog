@@ -1,3 +1,15 @@
+2026-11-29 Gilrain <gilrain+libre.arch A_T castelmo DOT_ re>
+  * 7.0.0.11-1:
+    Adapted init scripts for docker and systemd to new .NET 11 requirements (@JustArchi).
+    Added support for fallback mechanism of resolving GitHub-based updates for ASF and plugins (@JustArchi #3634).
+    Improved ItemsMatcher active matching code, it should find slightly more matches on usual basis now (@JustArchi).
+    Fixed various task-related regressions introduced in V6.3.11.5, causing e.g. disconnect issues (@JustArchi).
+    Fixed ASF_UID in init scripts not being respected when given uid did not exist on target machine (@JustArchi).
+    Fixed ASF not returning plugin's WebPath in GET /Api/Plugins ASF API call (@JustArchi #3631).
+    Latest ASF-ui with new features, improvements and bugfixes (@MrBurrBurr).
+    Updated localization provided by our community (@JustArchi-ArchiBot).
+    Usual amount of other core improvements, optimizations and bugfixes (@JustArchi).
+    pkg: lock asf user account
 2026-10-26 Gilrain <gilrain+libre.arch A_T castelmo DOT_ re>
   * 6.3.11.7-1:
     Added support for steam://run format in selected commands that already accepted steam://launch before (@JustArchi #3627).

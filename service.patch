@@ -1,21 +1,24 @@
---- ArchiSteamFarm@.service.org	2024-04-17 15:49:34.947548475 +0200
-+++ ArchiSteamFarm@.service	2024-04-17 15:50:37.368629989 +0200
-@@ -3,7 +3,7 @@
- 
- [Service]
+--- ArchiSteamFarm@.service.org	2026-11-17 09:39:13.683658507 +0100
++++ ArchiSteamFarm@.service	2026-11-17 09:46:47.952292901 +0100
+@@ -6,10 +6,11 @@
+ Environment="DOTNET_EnableDiagnostics=0"
+ Environment="DOTNET_NOLOGO=true"
  EnvironmentFile=-/etc/asf/%i
 -ExecStart=/home/%i/ArchiSteamFarm/ArchiSteamFarm --no-restart --service --system-required
 +ExecStart=/usr/bin/dotnet /usr/lib/asf/ArchiSteamFarm.dll --no-restart --service --system-required
  Restart=on-success
  RestartSec=1s
+ RuntimeDirectory=asf-%i
++StateDirectory=%i
  SyslogIdentifier=asf-%i
-@@ -28,7 +28,8 @@
+ User=%i
+ 
+@@ -32,7 +33,7 @@
  ProtectKernelTunables=yes
  ProtectProc=invisible
  ProtectSystem=strict
--ReadWritePaths=/home/%i/ArchiSteamFarm /tmp
+-ReadWritePaths=/home/%i /tmp
 +ReadWritePaths=%h /tmp
-+StateDirectory=%i
  RemoveIPC=yes
  RestrictAddressFamilies=AF_INET AF_INET6 AF_NETLINK AF_UNIX
  RestrictNamespaces=yes

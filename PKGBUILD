@@ -9,12 +9,12 @@ pkgname=('asf-plugin-steamtokendumper'
          'asf-plugin-periodicgc'
          'asf-plugin-signinwithsteam'
          'asf')
-pkgver="6.3.11.7"
+pkgver="7.0.0.11"
 pkgrel=1
 arch=('x86_64' 'armv7h' 'aarch64')
 url="https://github.com/JustArchiNET/ArchiSteamFarm"
 license=('Apache-2.0')
-makedepends=('git' 'dotnet-sdk-bin>=10' 'aspnet-runtime-bin>=10')
+makedepends=('git' 'dotnet-sdk>=11' 'aspnet-runtime-bin>=11' 'aspnet-targeting-pack>=11')
 changelog=changelog
 install=asf.install
 source=("asf::git+https://github.com/JustArchiNET/ArchiSteamFarm.git#tag=${pkgver}?signed"
@@ -23,31 +23,48 @@ source=("asf::git+https://github.com/JustArchiNET/ArchiSteamFarm.git#tag=${pkgve
         "ASF.json"
         "NLog.config")
 validpgpkeys=('1268A81616AFDC20C55779ED6B138B4C64555AEA')
-sha256sums=('2180171bbcaffb84f3adea03e92eb919048c641486964411539bcbd0fdc5058d'
-            '1728ccf7d02974b779ec794df400fec57b9a98869d319bea7f98d6c1ce4a9d3e'
+sha256sums=('3404b5147d6237593b664076c429729491961a08033e5b3d5a05b2644aec4f48'
+            'd9feae1da6f2cf22f477070351f3761b240cf60f26be6699e20963295630a001'
             'ec82f54a9b362e2305a775eb1473522636ab724f18d846828410c39344801db4'
             'c300c5ce63c0237d7558b5b303159b8e2a8e5323f581cc8435dd2a6f1ead5332'
             '3f84136fda8fb2def850f2aca1fd4535f85488273dd8b0737e60fd6febb41b00')
 
+case ${CARCH} in
+  x86_64) _CARCH='x64' ;;
+  aarch64) _CARCH='arm64' ;;
+  armv7h) _CARCH='arm' ;;
+esac
+
+_framework='net11.0'
+_runtime="linux-${_CARCH}"
+DOTNET_FLAGS="--configuration Release -p:UseAppHost=false --nologo --no-restore"
+PUBLISH_FLAGS="--framework "${_framework}" --runtime "${_runtime}" --no-self-contained"
+
 prepare() {
+    # disable dotnet telemetry
+    export DOTNET_CLI_TELEMETRY_OPTOUT=1
+    export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
+    export DOTNET_EnableDiagnostics=0
+    export DOTNET_NOLOGO=1
+    dotnet new globaljson --sdk-version 11.0.0 --roll-forward latestFeature
+
+    # Prepare backend
+    dotnet restore "${srcdir}/asf/ArchiSteamFarm.slnx" \
+      -p:NuGetAudit=false \
+      --runtime "${_runtime}" \
+      --locked-mode
+
     cd ${srcdir}/asf/ArchiSteamFarm/overlay/variant-base/linux
     patch --forward --input="${srcdir}/service.patch"
 }
 
 build() {
     cd asf
-
     # disable dotnet telemetry
     export DOTNET_CLI_TELEMETRY_OPTOUT=1
     export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
     export DOTNET_EnableDiagnostics=0
     export DOTNET_NOLOGO=1
-
-    [[ "$CARCH" == "x86_64" ]] && architecture="x64"
-    [[ "$CARCH" == "armv7h" ]] && architecture="arm"
-    [[ "$CARCH" == "aarch64" ]] && architecture="arm64"
-    export DOTNET_FLAGS="--configuration Release -p:UseAppHost=false --nologo"
-    export PUBLISH_FLAGS="--runtime linux-"${architecture}" --no-self-contained"
     dotnet publish "ArchiSteamFarm" -o "out/result" $DOTNET_FLAGS $PUBLISH_FLAGS
     dotnet publish "ArchiSteamFarm.OfficialPlugins.ItemsMatcher" -o "out/result/plugins/ArchiSteamFarm.OfficialPlugins.ItemsMatcher" $DOTNET_FLAGS $PUBLISH_FLAGS
     dotnet publish "ArchiSteamFarm.OfficialPlugins.SteamTokenDumper" -o "out/result/plugins/ArchiSteamFarm.OfficialPlugins.SteamTokenDumper" $DOTNET_FLAGS $PUBLISH_FLAGS
@@ -117,7 +134,7 @@ package_asf-plugin-signinwithsteam() {
 
 package_asf() {
     pkgdesc="Steam cards farmer."
-    depends=('aspnet-runtime>=10')
+    depends=('aspnet-runtime>=11')
     optdepends=('asf-ui: standalone web interface for ASF'
                 'asf-plugin-itemsmatcher'
                 'asf-plugin-mobileauthenticator'
@@ -141,7 +158,7 @@ package_asf() {
     install -D -m644 "${srcdir}/asf/ArchiSteamFarm/overlay/variant-base/linux/ArchiSteamFarm@.service" "${pkgdir}/usr/lib/systemd/system/ArchiSteamFarm@.service"
 
     # Setup system user and group
-    echo 'u asf - "ArchiSteamFarm" /var/lib/asf' |
+    echo 'u! asf - "ArchiSteamFarm" /var/lib/asf' |
       install -Dm644 /dev/stdin "${pkgdir}"/usr/lib/sysusers.d/${pkgname}.conf
     echo -e 'd /var/lib/asf 0750 asf asf -\nd /tmp/ASF 0777 asf asf -' |
       install -Dm644 /dev/stdin "${pkgdir}"/usr/lib/tmpfiles.d/${pkgname}.conf
