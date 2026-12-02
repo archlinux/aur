@@ -1,6 +1,6 @@
 pkgbase = mebtty
 	pkgdesc = Self-hosted web terminal that brings server shells to the browser
-	pkgver = 0.3.9
+	pkgver = 0.3.10
 	pkgrel = 1
 	url = https://github.com/mill413/mebtty
 	install = mebtty.install
@@ -13,10 +13,10 @@ pkgbase = mebtty
 	options = !debug
 	source = mebtty.tmpfiles
 	sha256sums = SKIP
-	source_x86_64 = mebtty-0.3.9-linux-amd64::https://github.com/mill413/mebtty/releases/download/v0.3.9/mebtty-0.3.9-linux-amd64
-	source_x86_64 = mebtty-0.3.9.service::https://github.com/mill413/mebtty/raw/v0.3.9/mebtty.service
-	source_x86_64 = mebtty-0.3.9.LICENSE::https://github.com/mill413/mebtty/raw/v0.3.9/LICENSE
-	sha256sums_x86_64 = c3614d69e5b2f44a6af0eebf59536f26a4b018e8046637d30a14b13a129346f9
+	source_x86_64 = mebtty-0.3.10-linux-amd64::https://github.com/mill413/mebtty/releases/download/v0.3.10/mebtty-0.3.10-linux-amd64
+	source_x86_64 = mebtty-0.3.10.service::https://github.com/mill413/mebtty/raw/v0.3.10/mebtty.service
+	source_x86_64 = mebtty-0.3.10.LICENSE::https://github.com/mill413/mebtty/raw/v0.3.10/LICENSE
+	sha256sums_x86_64 = 985b5ba7a6b8a5cb556a498f7e66c8ee2afef958bb6178e554728ebe3fae1ecf
 	sha256sums_x86_64 = 4468b525021bc27e7bcfbbbd414378e593ef2c70381f3eed434228e82937b855
 	sha256sums_x86_64 = aeeb73fc1446b76daaf4b9735e56dec39185df9cc944bf38b9ab3b80a116fc1f
 
