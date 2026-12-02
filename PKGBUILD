@@ -3,8 +3,8 @@
 # Repository: https://github.com/minpeter/aur-epic-games-launcher-bin
 
 pkgname=epic-games-launcher-bin
-pkgver=0.123.0
-_commit=gee1223b
+pkgver=0.125.0
+_commit=g9b596b0
 pkgrel=1
 pkgdesc="Official Epic Games Store launcher (Preview)"
 arch=('x86_64')
@@ -36,7 +36,7 @@ options=('!debug' '!strip')
 _deb="EpicGamesLauncher-${pkgver}-${_commit}-x86_64.deb"
 source=("${_deb}::https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/${pkgver}%2B${_commit}/Linux/EpicGamesLauncher-x86_64.deb")
 noextract=("${_deb}")
-sha256sums=('1f786394caf8c2f694e781f71ff34b17bc7e9f9de78e510362cb536a006c8307')
+sha256sums=('14b15551d03371d70b3a90de1eb53b7d8a1447003dac6a93bff57b11a2784c72')
 
 prepare() {
   rm -rf "${srcdir}/deb"
@@ -68,12 +68,15 @@ EOF
   install -Dm644 usr/share/applications/epic-games-launcher.desktop \
     "${pkgdir}/usr/share/applications/epic-games-launcher.desktop"
 
-  install -Dm644 usr/share/icons/hicolor/32x32/apps/EpicGamesLauncher.png \
-    "${pkgdir}/usr/share/icons/hicolor/32x32/apps/EpicGamesLauncher.png"
-  install -Dm644 usr/share/icons/hicolor/128x128/apps/EpicGamesLauncher.png \
-    "${pkgdir}/usr/share/icons/hicolor/128x128/apps/EpicGamesLauncher.png"
-  install -Dm644 usr/share/icons/hicolor/256x256@2/apps/EpicGamesLauncher.png \
-    "${pkgdir}/usr/share/icons/hicolor/256x256@2/apps/EpicGamesLauncher.png"
+  local icons=(usr/share/icons/hicolor/*/apps/EpicGamesLauncher.*)
+  if (( ${#icons[@]} == 0 )) || [[ ! -f "${icons[0]}" ]]; then
+    echo "No EpicGamesLauncher hicolor icons found in deb" >&2
+    return 1
+  fi
+  local icon
+  for icon in "${icons[@]}"; do
+    install -Dm644 "${icon}" "${pkgdir}/${icon}"
+  done
 
   install -Dm644 usr/lib/epic-games-launcher/resources/ThirdPartyNotices.txt \
     "${pkgdir}/usr/share/licenses/${pkgname}/ThirdPartyNotices.txt"
