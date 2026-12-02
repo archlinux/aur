@@ -1,6 +1,6 @@
 pkgbase = nisaba-bin
 	pkgdesc = Local-first Markdown knowledge base with real-time collaboration
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/NickMarcha/Nisaba
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = nisaba-bin
 	conflicts = nisaba
 	options = !strip
 	options = !debug
-	source = nisaba-0.1.1.deb::https://github.com/NickMarcha/Nisaba/releases/download/v0.1.1/Nisaba_0.1.1_amd64.deb
-	sha256sums = 27f5426242930ac88420740f154580ebe32a068a65ba24f7a85ea16d83b56b09
+	source = nisaba-0.1.2.deb::https://github.com/NickMarcha/Nisaba/releases/download/v0.1.2/Nisaba_0.1.2_amd64.deb
+	sha256sums = a5473a82ec70496fb1e63e4ac7d051cc6514f9a99eb534ea37070d0f56be817d
 
 pkgname = nisaba-bin
