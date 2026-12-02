@@ -1,0 +1,22 @@
+pkgbase = localcast-bin
+	pkgdesc = LocalSend-inspired zero-internet Linux (Wayland/PipeWire) to Android TV screen mirroring
+	pkgver = 1.0.1
+	pkgrel = 1
+	url = https://github.com/oguzkaganeren/linux-local-cast
+	arch = x86_64
+	license = MIT
+	depends = gstreamer
+	depends = gst-plugins-base
+	depends = gst-plugins-good
+	depends = gst-plugins-bad
+	depends = gst-plugins-ugly
+	depends = gst-plugin-pipewire
+	depends = xdg-desktop-portal
+	depends = libpulse
+	optdepends = android-tools: Install Android TV APK over network via ADB
+	provides = localcast
+	conflicts = localcast
+	source = https://github.com/oguzkaganeren/linux-local-cast/releases/download/v1.0.1/localcast-v1.0.1-linux-x86_64.tar.gz
+	sha256sums = ec0aa00faee9db9bfaf18c813eb2135aacdbe8cf813d473796ed36d8df535028
+
+pkgname = localcast-bin
