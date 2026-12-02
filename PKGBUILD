@@ -1,7 +1,7 @@
 # Maintainer: Byeonghoon Yoo <bhyoo@bhyoo.com>
 
 pkgname=stably-orca
-pkgver=1.4.286
+pkgver=1.4.287
 pkgrel=1
 pkgdesc='Stably AI Orca agentic coding IDE and headless runtime (built from source)'
 arch=('x86_64' 'aarch64')
@@ -63,7 +63,7 @@ _electronmajor=45
 # changes the payload, so pin the peeled commit of tag v$pkgver instead.
 # Version bumps must resolve `git ls-remote $url "refs/tags/v<ver>^{}"` and
 # update _commit together with pkgver and the source checksum.
-_commit=761f5274edab678710c2a97e797de6f827b9e301
+_commit=2b532cbb78828706c43415fb5052adddca152c19
 source=(
   "$pkgname-$pkgver-$_commit.tar.gz::$url/archive/$_commit.tar.gz"
   "pnpm-$_pnpmver.tgz::https://registry.npmjs.org/pnpm/-/pnpm-$_pnpmver.tgz"
@@ -84,7 +84,7 @@ source_aarch64=(
   "pnpm-exe-linux-arm64-$_pnpmver.tgz::https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-$_pnpmver.tgz"
 )
 sha256sums=(
-  '9489511be48d7ca31429e793ba70caa4e6182bd470dfba27035f427813842268'
+  '1154b6a466ad35477757a43aadc665b34234d964decd35463193c780b6ad327a'
   '29d1d7d99bf6ec6d0a3dbb0ec5656f0d16e997e8be676ca45c581d11cb71f753'
   '44631efb6f8fbe5356304c93437c33d008dd94653222732234ad41efb23c52a4'
   '408f13e3c31e84cd268be94241954e25ca06d6fafa1fe563d06f68485ca5b281'
@@ -208,7 +208,24 @@ replacements = [
         "          platform: context.electronPlatformName,\n"
         "          optional: true\n"
         "        })\n"
-        "      })\n"
+        "      }),\n"
+        "      import('./scripts/native-build/build-orca-terminal-host.mjs').then(\n"
+        "        ({ buildOrcaTerminalHost }) => {\n"
+        "          const binName =\n"
+        "            context.electronPlatformName === 'win32'\n"
+        "              ? 'orca-terminal-host.exe'\n"
+        "              : 'orca-terminal-host'\n"
+        "          const arch = normalizeElectronArchitecture(context.arch)\n"
+        "          buildOrcaTerminalHost(\n"
+        "            join(__dirname, '..', orcaTerminalHostBuildDir, arch, binName),\n"
+        "            arch,\n"
+        "            {\n"
+        "              platform: context.electronPlatformName,\n"
+        "              optional: true\n"
+        "            }\n"
+        "          )\n"
+        "        }\n"
+        "      )\n"
         "    ])\n",
         "",
     ),
@@ -358,6 +375,10 @@ build() {
     --manifest-path native/orca-sidecar/Cargo.toml
   install -Dm755 native/orca-sidecar/target/release/orca-sidecar \
     "native/orca-sidecar/.build/$journal_arch/orca-sidecar"
+  CARGO_HOME="$srcdir/.cargo" cargo build --locked --release \
+    --manifest-path native/orca-terminal-host/Cargo.toml
+  install -Dm755 native/orca-terminal-host/target/release/orca-terminal-host \
+    "native/orca-terminal-host/.build/$journal_arch/orca-terminal-host"
 
   "${pnpm[@]}" install --frozen-lockfile --ignore-scripts \
     --cpu=current,x64,arm64
@@ -552,6 +573,10 @@ package() {
   }
   [[ -x "$pkgdir/usr/lib/$pkgname/bin/orca-sidecar" ]] || {
     printf 'ERROR: packaged Orca file watcher is missing\n' >&2
+    return 1
+  }
+  [[ -x "$pkgdir/usr/lib/$pkgname/bin/orca-terminal-host" ]] || {
+    printf 'ERROR: packaged Orca terminal host is missing\n' >&2
     return 1
   }
   [[ -x "$pkgdir/usr/lib/$pkgname/bin/orca-wayland-clipboard" ]] || {
