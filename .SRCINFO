@@ -1,7 +1,7 @@
 pkgbase = mut
 	pkgdesc = Terminal LaTeX studio with an embedded engine and Shelf file packs
 	pkgver = 2.0.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/faris0x/muT
 	arch = x86_64
 	license = AGPL-3.0-only
@@ -11,6 +11,7 @@ pkgbase = mut
 	depends = gcc-libs
 	optdepends = git: project checks and version control
 	optdepends = kitty: page preview graphics
+	options = !lto
 	source = mut-2.0.0.tar.gz::https://github.com/faris0x/muT/archive/v2.0.0.tar.gz
 	sha256sums = d4e7b5b2e89fd905c4194572f6d4d5477df647d1ea2e3c338dc329a1abe35f14
 

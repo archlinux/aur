@@ -5,9 +5,13 @@
 
 pkgname=mut
 pkgver=2.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Terminal LaTeX studio with an embedded engine and Shelf file packs"
 arch=('x86_64')
+# makepkg adds -flto to CFLAGS when LTO is enabled, and ring's C sources then
+# become GCC LTO objects that rustc's link step cannot read. Rust does its own
+# LTO from the release profile, so the C side does not need it.
+options=('!lto')
 url="https://github.com/faris0x/muT"
 license=('AGPL-3.0-only')
 depends=('gcc-libs')
