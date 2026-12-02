@@ -2,7 +2,7 @@
 ##If you spot any issues, please don't hesitate to email me.
 ##Email: pony at just-a-pony dot net
 pkgname=yukigram-desktop-clang
-pkgver=7.4.4.1
+pkgver=7.4.7.0
 pkgrel=1
 pkgdesc='yukigram-desktop,build much faster&less memory requirment with clang'
 arch=('x86_64')
@@ -16,7 +16,6 @@ options=(!lto !debug !ccache strip)
 
 depends=(
   'abseil-cpp'
-  'ada'
   'cairo'
   'ffmpeg'
   'fontconfig'
@@ -26,6 +25,7 @@ depends=(
   'hunspell'
   'kcoreaddons'
   'libavif'
+  'libdispatch'
   'libfido2'
   'libgcc'
   'libheif'
@@ -52,6 +52,7 @@ depends=(
   'opus'
   'pango'
   'pipewire'
+  'qrcodegencpp-cmake'
   'qt6-base'
   'qt6-declarative'
   'qt6-imageformats'
@@ -59,6 +60,7 @@ depends=(
   'qt6-wayland'
   'rnnoise'
   'tlottie'
+  'ttf-opensans'
   'xxhash'
   'zlib'
     )
@@ -85,14 +87,15 @@ makedepends=(
 )
 optdepends=(
   'geoclue: geoinformation support'
+  'enchant: system spellcheck dictionaries support'
   'crow-translate: translation provider'
   'webkit2gtk-4.1: embedded browser features provided by webkit2gtk-4.1 (gtk3)'
   'webkitgtk-6.0: embedded browser features provided by webkitgtk-6.0 (gtk4)'
   'xdg-desktop-portal: desktop integration'
 )
 
-_td_commit=c15d3f5a5de6e3ba5839822c451152e5e18bb700
-_wallet_engine_patch_commit=23d349a3ff09dbc1fa8127ce39ba9223de0edf21
+_td_commit=e7ac61dd69409c31b3c8c7367b33b07eecce701f
+_wallet_engine_patch_commit=8a28b8433af70771c3d101c776ad837a94bd47ec
 _wallet_engine_ver=0.0.7
 source=(
   "https://github.com/telegramdesktop/tdesktop/releases/download/v${pkgver%.*}/tdesktop-${pkgver%.*}-full.tar.gz"
@@ -103,11 +106,11 @@ source=(
   "0000-Fix-Pony-fix-lang-res-file-loc.patch"
 )
 
-sha512sums=('fc597cf9a04edd6228fc06503ca11a37590f4bc423612137ea1a953206c01da33cc8fa8177956f5175922ce848939f64166f4a12a9e07a3824731906549088de'
-            'dd4741b3621c5e76ba7c9eee44ffd41b1e6b6c24fdb19988efd780d307aff79a9dcfd710be9ad63db6857cbbd71c273c54d82be524a5326fc22f1233d9eb6ca2'
+sha512sums=('63e1649120de004530961b9fae6a3a0cb015af8ad24d2aba60bf2187e442a7a2cad02a876682a3b1bd8e6526de0c8b1457890caad6be0f18d935a3e832fe3702'
+            'b77517cefa298b6420890a060fc917fb0d95ebf7b2c2a60fc491203859da3296fe33229ea03f53032642ed0eb14ef118916f9099ed0f0ba7c643dcb684d1d891'
             'f1a38de20459c5b780c98aaab037fdf34357980e7f3b93c4b523636d016ca4ffc9d9679c2ee4a246b138ef0474b8190d2db1874b204c006b0f30b3c950c62ff6'
-            '0d12c848d60e3de68942435fd371507592bad35808977f57d41d9303d0a797309a349c28c29a77ef1c4e52891f1d850cc3c9b6e8db1753880fe745b340128831'
-            '71c9b0aacef42e87febee042d251c2835e3d30b8000f9b00afb48d74a7e7aba93a36530c1ef0d6da69bb4d115e7a852a8888f1bcf868d1bd60d9e3f55a024088'
+            '0e17974dec76273360820f8f3b5326c382100e1904ffe6f821b03dbd6719f0bf745947987bea1608e709228cfb3d217be504fc967fe0c90dcf4f3b0e19d21a74'
+            '02a56630652d9fbf80a78a4aba46d64a6a32cc9768dab8465a5ede75686895d10716b9ade03957eefdbec50abb4d93788352bf507f782a7e9b9f890ff2eca91d'
             '392c4ca2a7b6dc276a49f5281949ec4f96707c881113441c1c717e5fd6cc689a85634a49bbd6f55150d09340be298cb25bf2b5d54b1a2fe87b5baa87f1c0ea72')
 
 
@@ -171,10 +174,12 @@ build() {
   cmake -B build -S tdesktop-${pkgver%.*}-full -G Ninja \
     -DCMAKE_VERBOSE_MAKEFILE=ON \
     -DCMAKE_INSTALL_PREFIX="/usr" \
+    -DCMAKE_INSTALL_LIBEXECDIR=lib \
     -Dtde2e_DIR="$PWD/td/install/lib/cmake/tde2e" \
     -DCMAKE_PREFIX_PATH="$PWD/wallet-engine-${_wallet_engine_ver}/install" \
     -DCMAKE_LINKER_TYPE=MOLD \
     -DCMAKE_BUILD_TYPE=Release \
+    -DDESKTOP_APP_USE_PACKAGED_FONTS=ON \
     -DTDESKTOP_API_ID=611335 \
     -DCMAKE_PCH_INSTANTIATE_TEMPLATES=ON \
     -DTDESKTOP_API_HASH=d524b414d21f4d37f08684c1df41ac9c \
