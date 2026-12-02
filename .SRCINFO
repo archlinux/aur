@@ -1,7 +1,7 @@
 pkgbase = luciole-git
 	pkgdesc = A smooth, native Wayland file manager with fast previews, tabs, split view and Miller columns
 	pkgver = 0.1.0.r0.g000000000
-	pkgrel = 5
+	pkgrel = 6
 	url = https://github.com/noctalia-dev/luciole
 	arch = x86_64
 	arch = aarch64
@@ -44,6 +44,7 @@ pkgbase = luciole-git
 	optdepends = ffmpegthumbnailer: filmstrip edges on video thumbnails
 	optdepends = poppler: PDF thumbnails and metadata
 	optdepends = bat: syntax highlighting in text previews
+	optdepends = bubblewrap: sandbox for installed .thumbnailer helpers
 	optdepends = 7zip: encrypted 7z archives
 	optdepends = gvfs-smb: SMB network locations
 	optdepends = gvfs-dnssd: WebDAV and DNS-SD network discovery
