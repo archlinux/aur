@@ -1,7 +1,7 @@
 # Maintainer: Braulio Oliveira <brauliobo@gmail.com>
 
 pkgname=zensmu-bin
-pkgver=0.7.8
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="Rust CLI, live TUI, and unprivileged GUI for AMD Ryzen SMU control and telemetry (prebuilt binary)"
 arch=('x86_64')
@@ -25,7 +25,7 @@ conflicts=('zensmu' 'zensmu-git')
 install=zensmu.install
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/brauliobo/zensmu/releases/download/v${pkgver}/zensmu-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=('d5ece3b6f2ba4a8d266f03db9248254b78878e72b3d79c539d12233de27c1603')
+sha256sums=('6ed3286a790ced230dcbd63a9f5a63ec1002456181a4abbdb51210ed39e2f976')
 
 package() {
     local root="${srcdir}/zensmu-v${pkgver}-x86_64-unknown-linux-gnu"
@@ -79,14 +79,13 @@ package() {
     install -dm755 "${pkgdir}/usr/share/man/man1"
     "${pkgdir}/usr/bin/zensmu" manpage > "${pkgdir}/usr/share/man/man1/zensmu.1"
 
-    # Bundled ryzen_smu DKMS sources (auto-built/removed by zensmu.install unless external ryzen_smu exists)
+    # Bundled ryzen_smu DKMS sources (auto-synced/removed by zensmu.install via `zensmu driver`)
     if [[ -d "${root}/packaging/ryzen_smu-dkms" ]]; then
         install -dm755 "${pkgdir}/usr/share/zensmu/ryzen_smu-dkms"
-        for f in drv.c smu.c smu.h Makefile LICENSE dkms.conf VERSION; do
-            if [[ -f "${root}/packaging/ryzen_smu-dkms/${f}" ]]; then
-                install -Dm644 "${root}/packaging/ryzen_smu-dkms/${f}" \
-                    "${pkgdir}/usr/share/zensmu/ryzen_smu-dkms/${f}"
-            fi
+        local f
+        for f in "${root}/packaging/ryzen_smu-dkms/"*; do
+            [[ -f "${f}" ]] || continue
+            install -Dm644 "${f}" "${pkgdir}/usr/share/zensmu/ryzen_smu-dkms/$(basename "${f}")"
         done
     fi
 
