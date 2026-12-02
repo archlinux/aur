@@ -1,0 +1,23 @@
+pkgbase = drift-review-bin
+	pkgdesc = Review uncommitted changes like a pull request in the terminal, with GitHub and GitLab PR review
+	pkgver = 0.31.0
+	pkgrel = 1
+	url = https://github.com/tothalex/drift
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	provides = drift-review
+	conflicts = drift-review
+	conflicts = drift-bin
+	conflicts = drift-git
+	conflicts = drift-tui-bin
+	options = !debug
+	source = drift-review-bin-0.31.0-LICENSE::https://raw.githubusercontent.com/tothalex/drift/v0.31.0/LICENSE
+	sha256sums = 28dc68e7fb1e0a666a92b69d6889c660268806fafe46a0a0fbd32cd56358559c
+	source_x86_64 = drift-review-bin-0.31.0-x86_64.tar.gz::https://github.com/tothalex/drift/releases/download/v0.31.0/drift-linux-x86_64.tar.gz
+	sha256sums_x86_64 = ec49b88c841b35eecd2088374fa4980cc805c1c4ebcdc317855f74e7efa16e36
+	source_aarch64 = drift-review-bin-0.31.0-aarch64.tar.gz::https://github.com/tothalex/drift/releases/download/v0.31.0/drift-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 8528b0151e22a231dbb2abe232cfc191b84b5a73ababc6fbe4dedba7d69bd945
+
+pkgname = drift-review-bin
