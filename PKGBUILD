@@ -21,7 +21,8 @@ build() {
 }
 
 check() {
-	ctest --test-dir build --output-on-failure
+	QT_QPA_PLATFORM=offscreen QT_QPA_PLATFORMTHEME= \
+		ctest --test-dir build --output-on-failure
 }
 
 package() {
