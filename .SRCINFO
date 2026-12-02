@@ -1,6 +1,6 @@
 pkgbase = proton-pass-cli-bin
 	pkgdesc = A command-line interface for managing your Proton Pass vaults, items, and secrets.
-	pkgver = 2.7.1
+	pkgver = 2.8.0
 	pkgrel = 1
 	url = https://protonpass.github.io/pass-cli/
 	arch = aarch64
@@ -10,9 +10,9 @@ pkgbase = proton-pass-cli-bin
 	depends = libgcc
 	provides = proton-pass-cli
 	conflicts = proton-pass-cli
-	source_aarch64 = pass-cli-aarch64-2.7.1::https://github.com/protonpass/pass-cli/releases/download/2.7.1/pass-cli-linux-aarch64
-	sha256sums_aarch64 = 43616b8c38b44dae702679b376726889a1f9dc767cf86932b29b03d89a93b283
-	source_x86_64 = pass-cli-x86_64-2.7.1::https://github.com/protonpass/pass-cli/releases/download/2.7.1/pass-cli-linux-x86_64
-	sha256sums_x86_64 = 3e9520fe79ab4698e03905c8bf0fff4889b3028975e832a5f801a9c82008b612
+	source_aarch64 = pass-cli-aarch64-2.8.0::https://github.com/protonpass/pass-cli/releases/download/2.8.0/pass-cli-linux-aarch64
+	sha256sums_aarch64 = f58e879d9c5d8dae2357958e8184c2b3c462b8cdae3828a44c30294947d169ca
+	source_x86_64 = pass-cli-x86_64-2.8.0::https://github.com/protonpass/pass-cli/releases/download/2.8.0/pass-cli-linux-x86_64
+	sha256sums_x86_64 = 8219088a3cb3ec75f2e3001aff18b92939b0f5f957603109c65c09910f4cd0a6
 
 pkgname = proton-pass-cli-bin
