@@ -1,3 +1,0 @@
-# State of cachyos-recovery-build: a subvolume on Btrfs, so snapshots of the
-# root file system leave the recovery image out
-v /var/lib/cachyos-recovery 0755 root root -

@@ -1,9 +1,0 @@
-[Trigger]
-Type = Package
-Operation = Remove
-Target = cachyos-recovery
-
-[Action]
-Description = Removing the generated recovery image...
-When = PreTransaction
-Exec = /usr/bin/rm -rf /var/lib/cachyos-recovery

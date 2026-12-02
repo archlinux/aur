@@ -1,0 +1,17 @@
+# An upgrade from a version with the recovery removes it as uninstalling
+# that version does: image, addon and firmware entry, then the state
+pre_upgrade() {
+  installer=/usr/share/libalpm/scripts/cachyos-recovery-installer
+  [ -x "$installer" ] || return 0
+  echo "Removing the recovery of cachyos-recovery $2..."
+  "$installer" remove
+  rm -rf /var/lib/cachyos-recovery
+}
+
+post_install() {
+  echo "cachyos-recovery is discontinued. Its successor is arch-recovery."
+}
+
+post_upgrade() {
+  post_install
+}
