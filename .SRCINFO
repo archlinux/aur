@@ -1,6 +1,6 @@
 pkgbase = soroi-notes
 	pkgdesc = Notes: pages, links, tasks and images saved on this computer, with optional Soroi sync
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = soroi-notes
 	optdepends = xdg-utils: open links and the Soroi sign-in in the browser
 	optdepends = zenity: pick images with the image button
 	optdepends = soroi-dayglass: show dated pages in the calendar and send reminders
-	source = soroi-notes-0.1.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/soroi-notes-v0.1.0.tar.gz
-	sha256sums = f3c2575ace18055b1b9b3e5d58d9fc669699fca54c2ec6c08d285db970a97ee2
+	source = soroi-notes-0.2.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/soroi-notes-v0.2.0.tar.gz
+	sha256sums = 26f2c2ba957382178e1d8efff8cf7e3656db398a919685d74044cb6fc3cb3c7c
 
 pkgname = soroi-notes
