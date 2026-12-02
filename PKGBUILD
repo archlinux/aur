@@ -1,7 +1,7 @@
 # Maintainer: Conrad Hoffmann <ch@bitfehler.net>
 
 pkgname=hare-http
-pkgver=0.25.2.0
+pkgver=0.26.0.1
 pkgrel=1
 pkgdesc='HTTP support for Hare'
 arch=('any')
@@ -9,7 +9,7 @@ url='https://git.sr.ht/~sircmpwn/hare-http'
 license=('MPL-2.0')
 depends=('hare' 'hare-ev')
 source=("$pkgname-$pkgver.tar.gz::https://git.sr.ht/~sircmpwn/${pkgname}/archive/${pkgver}.tar.gz")
-b2sums=('fab598499f7ad029730a888a52415c305484160f7edc2fb5bd6b3406d1361a37a6180dbdf3aa5651417acb4c194382608d393764c31445320bec63060d3a36de')
+b2sums=('e5ecdbef6f70810f7e8aba3f1100902cd9146a4b32f447265a56813abc7a92a0ff5bd72eb591e3c855360adfc97626fa650dccca31ca2e536e47ae9d8cec2d80')
 
 check() {
   cd "$pkgname-$pkgver"
