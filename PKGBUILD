@@ -1,5 +1,5 @@
 pkgname=mbelib-neo
-pkgver=2.6.13
+pkgver=2.6.14
 pkgrel=1
 pkgdesc="IMBE, AMBE and AMBE+2 vocoder library with TETRA ACELP decoding. Supports P25 Phase 1/2, DMR, NXDN, D-STAR, YSF, dPMR, X2-TDMA, ProVoice and TETRA."
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ makedepends=('cmake')
 conflicts=('mbelib-neo-git')
 options=('staticlibs')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('6a44dda933bae1af96b6889500a770c0290be773c73c87d4ffe28b85011c559f')
+sha256sums=('335995eb84507d8c9e348bd8a24d10259184e7d473ca52c940ef1019b64cf6af')
 
 # BEGIN pinned PFFFT (tools/update_aur_pffft.py)
 _pffft_sha=fd97fd6368c3fbf392b27671140aee0c95d9f587
