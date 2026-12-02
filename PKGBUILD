@@ -2,7 +2,7 @@
 # Contributor: Andreas Radke <andyrtr@archlinux.org>
 
 pkgbase=linux-lts515
-pkgver=5.15.226
+pkgver=5.15.227
 pkgrel=1
 pkgdesc='LTS Linux 5.15.x'
 url="https://www.kernel.org/"
@@ -35,9 +35,9 @@ validpgpkeys=(
   '647F28654894E3BD457199BE38DBBDC86092693E'  # Greg Kroah-Hartman
 )
 # https://www.kernel.org/pub/linux/kernel/v5.x/sha256sums.asc
-sha256sums=('18b909e36ec2949b5928a1dc4da101699a5db007529311de4a740b8e09299e1b'
+sha256sums=('e866c524090e8d268eb49431f747ed561ef7fa27030073f40c4bf2e6bc9bd5fe'
             'SKIP'
-            '1e1fa2f518d39d1c942bb39d8f5c50c4f9a51b6c130cdcff0bc21b6c07c20df0'
+            '6ff0b961c5fac6f8382bc86c9df60d0f03daf9f80ae21a1549621371e3074f20'
             '3b5cfc9ca9cf778ea2c4b619b933cda26519969df2d764b5a687f63cf59974cd'
             '2af9be5ea71054b709974a8455b65e3ae2de48cd3cf75d2ff7ed4f0ad3c90431'
             '8357f000b2b622e73dcfd41c2bad42b5e99fffe8f7ee64f774aa771f86cef43c'
@@ -256,10 +256,10 @@ if [ "${CARCH}" = "i486" -o  "${CARCH}" = "i686" -o "${CARCH}" = "pentium4" ]; t
   source_i486=('config.i486')
   # fail if upstream's .config changes
   for ((i=0; i<${#sha256sums[@]}; i++)); do
-    if [ "${sha256sums[${i}]}" = '1e1fa2f518d39d1c942bb39d8f5c50c4f9a51b6c130cdcff0bc21b6c07c20df0' ]; then
-      sha256sums_pentium4=('cbe74491c45990d19c5ece5d6fc810cb1a505d508e33931079889b1ac16df13d')
-      sha256sums_i686=('d0d7ec3d84e46d4a4a61eb5cd1fc0f6ee25f16f91ae05ecd1a8ef2f8c9b1fc49')
-      sha256sums_i486=('c8f3961b18429b428592bc7301dc3f0ddc177de5975fd98b4c1b183ae5beef60')
+    if [ "${sha256sums[${i}]}" = '6ff0b961c5fac6f8382bc86c9df60d0f03daf9f80ae21a1549621371e3074f20' ]; then
+      sha256sums_pentium4=('9c56b672a2fe053d275317c089188b2e51221c5bb1fc12202ad6f071aa00f283')
+      sha256sums_i686=('4cb15e5716c46a9970064ba5b54ff1c6a8be471d3ee8b02009d3fc8bd78485fc')
+      sha256sums_i486=('27eb5a6c5192924f95f4390794859fc7db1726320a7ab16fc8c0d10ec23b2752')
     fi
   done
 
