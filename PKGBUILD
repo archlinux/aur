@@ -1,7 +1,7 @@
 # Maintainer: jackssrt <jack at jackssrt dot com>
 pkgname="vellum-annotate"
 pkgver=1.0.0
-pkgrel=1
+pkgrel=2
 epoch=
 pkgdesc="Live screen annotation overlay for Wayland"
 arch=("any")
