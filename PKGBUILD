@@ -8,11 +8,11 @@ pkgname=(
 )
 # OBS's PKGBUILD parser keeps trailing comments in values: keep these above
 # renovate: datasource=github-tags depName=multikernel/linux
-_mkver=7.0-mk5
+_mkver=7.0.14-mk6
 # renovate: datasource=github-tags depName=multikernel/daxfs
 _daxfsver=0.1.0
 pkgver=${_mkver//-/.}
-pkgrel=3
+pkgrel=1
 pkgdesc='Linux with Multikernel support'
 url='https://multikernel.io'
 arch=(x86_64)
