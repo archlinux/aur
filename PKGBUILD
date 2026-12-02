@@ -21,7 +21,7 @@
 
 pkgname=jennifer-git
 _realname=jennifer
-pkgver=0.28.0.r33.g7a5d637
+pkgver=0.28.0.r91.g5c5112b
 pkgrel=1
 pkgdesc='Jennifer programming language interpreter (built from source)'
 arch=('x86_64' 'aarch64')
