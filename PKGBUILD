@@ -1,7 +1,7 @@
 # Maintainer: Stephen Greenham <sg at solarisfire dot com>
 
 pkgname=aks-desktop-bin
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=1
 pkgdesc="Application-focused desktop experience for Azure Kubernetes Service"
 arch=('x86_64')
@@ -40,11 +40,9 @@ source=(
   "aks-desktop.png::https://raw.githubusercontent.com/Azure/aks-desktop/v${pkgver}/build/icons/aks-desktop.png"
   'aks-desktop.desktop'
 )
-sha256sums=(
-  'a6d578964574d1d65accec5729c30e84bb58fa690a61bc1db027428dc976dc34'
-  '8cab5c7d8b916bf4121585fbd92c566ec5479895d00342f2c8ae1d70c47a6e34'
-  '6edafd8695f60f10f5c721fa4030cda7e2c26287ac35848f95f7e01266a31b9e'
-)
+sha256sums=('9bbbe6206e51786344ce5dbdacfa513e79d8384e006ab2aac88e7ce4ca73cc98'
+            '8cab5c7d8b916bf4121585fbd92c566ec5479895d00342f2c8ae1d70c47a6e34'
+            '6edafd8695f60f10f5c721fa4030cda7e2c26287ac35848f95f7e01266a31b9e')
 
 package() {
   install -d "${pkgdir}/opt/aks-desktop"
