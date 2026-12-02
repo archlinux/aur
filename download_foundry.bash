@@ -14,7 +14,7 @@
 #
 #     DLAGENTS+=("foundryvtt::./download_foundry.bash --save-credentials")
 
-script_name="$(basename "$0")"
+script_name=$(basename "$0")
 if [ ! -t 0 ]; then
 	printf '%s must be run interactively.\n' "$script_name" 1>&2
 	exit 1
@@ -23,7 +23,7 @@ fi
 # Any unique attribute and value will do
 secret_id=(uuid c1ddcf0c-8f4d-4d2b-8475-e4602b04bce3)
 
-case "${1:-}" in
+case "$1" in
 	-s | --save-credentials )
 		shift 1
 		if which secret-tool >/dev/null 2>&1; then
@@ -42,7 +42,7 @@ case "${1:-}" in
 		;;
 esac
 
-if [ ${#*} -lt 1 ]; then
+if [ "$#" -lt 1 ]; then
 	printf 'usage: %s <version|package_name|foundryvtt:://package_name>\n' "$0" 1>&2
 	printf '   or: %s --save-credentials <version|package_name|foundryvtt:://package_name>\n' "$0" 1>&2
 	printf '   or: %s --clear-credentials\n' "$0" 1>&2
@@ -73,11 +73,11 @@ if ! [ "$username" -a "$password" ]; then
 fi
 
 # foundryvtt.com requires csrftoken cookie and csrfmiddlewaretoken in POST requests to prevent CSRF
-cookie_jar="$(mktemp)"
+cookie_jar=$(mktemp)
 csrfmiddlewaretoken_pat='s/.*<input type="hidden" name="csrfmiddlewaretoken" value="([^"]+)">.*/\1/p'
-csrfmiddlewaretoken="$(curl 'https://foundryvtt.com/' --no-progress-meter --cookie-jar "$cookie_jar" \
+csrfmiddlewaretoken=$(curl 'https://foundryvtt.com/' --no-progress-meter --cookie-jar "$cookie_jar" \
 	| sed --quiet --regexp-extended "$csrfmiddlewaretoken_pat" \
-	| head --lines=1)"
+	| head --lines=1)
 http_code=$(curl 'https://foundryvtt.com/auth/login/' \
 	--cookie "$cookie_jar" \
 	--cookie-jar "$cookie_jar" \
