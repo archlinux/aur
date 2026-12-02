@@ -2,7 +2,7 @@
 
 _pkgname=MangoHud
 pkgname=mangohud-git
-pkgver=0.8.4.r272.g199227b
+pkgver=0.8.5.r21.g7eba69b
 pkgrel=1
 pkgdesc="A Vulkan overlay layer for monitoring FPS, temperatures, CPU/GPU load and more"
 url='https://github.com/flightlessmango/MangoHud'
@@ -13,6 +13,7 @@ makedepends=(
     'cmocka'
     'dbus'
     'git'
+    'gperf'
     'glslang'
     'libxnvctrl'
     'libxrandr'
@@ -30,6 +31,7 @@ depends=(
     'libglvnd'
     'libstdc++'
     'libx11'
+    'libxcb'
     'libxi'
     'libxkbcommon'
     'mesa'
@@ -37,13 +39,12 @@ depends=(
     'python-matplotlib'
     'python-numpy'
     'sh'
-    'systemd-libs'
     'vulkan-icd-loader'
     'wayland'
     'yaml-cpp'
 )
 optdepends=(
-    'dbus: mangohudctl'
+    'dbus: media player info (MPRIS)'
     'libxnvctrl: NVIDIA GPU metrics on older GPUs'
 )
 provides=('mangohud' 'mangoapp')
@@ -61,13 +62,16 @@ build() {
     arch-meson "$_pkgname" build \
         -Dmangoapp=true \
         -Dmangohudctl=true \
+        -Dbasu:libcap=disabled \
+        -Dbasu:audit=disabled \
         --wrap-mode=default
 
     meson compile -C build
 }
 
 package() {
-    meson install -C build --destdir "$pkgdir"
+    # basu would install a busctl helper and dev files that are not part of MangoHud
+    meson install -C build --skip-subprojects basu --destdir "$pkgdir"
 
     install -Dm 0644 "$_pkgname/LICENSE" -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
