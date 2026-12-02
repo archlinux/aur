@@ -1,4 +1,4 @@
-# Maintainer: Snoopey <thomas.h.f.wright@gmail.com>
+# Maintainer: Snoopey <thomas dot h dot f dot wright at gmail dot com>
 # Stable DEBs from the signed Anarlog update feed.
 pkgname=anarlog-bin
 pkgver=2.0.6
