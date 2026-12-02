@@ -6,9 +6,6 @@ pkgrel=4
 pkgdesc='自用维护：开源 clean-room 版 Pro Tools 替代（DAW 音频），上游 storytold/soundcraft'
 arch=('x86_64')
 url='https://getartcraft.com/apps/soundcraft'
-# GitHub 下载加速镜像；换镜像可 makepkg GH_MIRROR=https://另一镜像/
-_gh_mirror="${GH_MIRROR:-https://ghfast.top/}"
-_gh_mirror="${_gh_mirror%/}/"
 license=('MIT' 'Apache')
 provides=("soundcraft=$pkgver")
 conflicts=('soundcraft' 'soundcraft-bin' 'soundcraft-git' 'ai.storyteller.soundcraft')
@@ -26,7 +23,7 @@ optdepends=('alsa-lib: sound support'
             'vulkan-driver: GPU rendering through Vulkan'
             'xdg-desktop-portal: native desktop integration and file dialogs'
             'cups: printing support')
-source=("${_gh_mirror}https://github.com/storytold/soundcraft/releases/download/v${pkgver}/soundcraft-${pkgver}-linux-x86_64.pkg.tar.zst")
+source=("https://github.com/storytold/soundcraft/releases/download/v${pkgver}/soundcraft-${pkgver}-linux-x86_64.pkg.tar.zst")
 sha256sums=('13732168c810e3294de1dc1ba5ad78e85fbafa9f8eb558aea8d4226912b7b30d')
 
 package() {
