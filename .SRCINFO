@@ -1,7 +1,7 @@
 pkgbase = fushi
 	pkgdesc = Immersion language-learning suite: EPUB reader, video subtitle lookup, audiobook sync, and one-tap Anki mining
 	pkgver = 3.4.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/hajisensai/Fushi
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -18,11 +18,11 @@ pkgbase = fushi
 	depends = wpewebkit
 	optdepends = qbittorrent: fallback torrent engine when the bundled libtorrent is unavailable
 	source = https://github.com/hajisensai/Fushi/archive/refs/tags/v3.4.2.tar.gz#/fushi-3.4.2.tar.gz
-	source = https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.0-stable.tar.xz
+	source = https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.1-stable.tar.xz
 	source = wpe-inappwebview-linux.patch
 	source = fushi.desktop
 	sha256sums = 0331cbda60eacac3d3ac6952da4efea6597dfb624779ecee9156c1a6d6c5c731
-	sha256sums = 6ea2d806fd57269ae783e6788e2a81fc26eaad782f1e0d0ff38623bb765ff9f5
+	sha256sums = 4ad17fc8462fbcef2ba19ff4a78c0a16b7147fde1add8578e267ea62cdb92678
 	sha256sums = 4cb2b70a7d64cd5514980fea295a4b5b0a76736750287deec985d5a58af9729e
 	sha256sums = c96cbc90cca94c8e7d661003e65b9206ae6f060a29f409e509f1f5b6393dc3ec
 

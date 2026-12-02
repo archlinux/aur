@@ -2,7 +2,7 @@
 
 pkgname=fushi
 pkgver=3.4.2
-pkgrel=1
+pkgrel=2
 pkgdesc='Immersion language-learning suite: EPUB reader, video subtitle lookup, audiobook sync, and one-tap Anki mining'
 arch=('x86_64')
 url='https://github.com/hajisensai/Fushi'
@@ -11,20 +11,25 @@ depends=('gtk3' 'libkeybinder3' 'mpv' 'wpewebkit')
 makedepends=('clang' 'cmake' 'ninja' 'pkg-config' 'unzip' 'libwpe' 'wpebackend-fdo')
 optdepends=('qbittorrent: fallback torrent engine when the bundled libtorrent is unavailable')
 source=("https://github.com/hajisensai/Fushi/archive/refs/tags/v3.4.2.tar.gz#/fushi-3.4.2.tar.gz"
-        'https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.0-stable.tar.xz'
+        'https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.1-stable.tar.xz'
         'wpe-inappwebview-linux.patch'
         'fushi.desktop')
 sha256sums=('0331cbda60eacac3d3ac6952da4efea6597dfb624779ecee9156c1a6d6c5c731'
-            '6ea2d806fd57269ae783e6788e2a81fc26eaad782f1e0d0ff38623bb765ff9f5'
+            '4ad17fc8462fbcef2ba19ff4a78c0a16b7147fde1add8578e267ea62cdb92678'
             '4cb2b70a7d64cd5514980fea295a4b5b0a76736750287deec985d5a58af9729e'
             'c96cbc90cca94c8e7d661003e65b9206ae6f060a29f409e509f1f5b6393dc3ec')
 
 prepare() {
   cd "${srcdir}/Fushi-${pkgver}"
   patch -p1 -i "${srcdir}/wpe-inappwebview-linux.patch"
+  # Flutter 3.50.0 has Linux Issue #195885 (quarter-screen offset); 3.50.1 fixes
+  # it and carries identical Dart/semantics patch compatibility.
+  if [ -d ci/patches/flutter-sdk/3.50.0 ] && [ ! -d ci/patches/flutter-sdk/3.50.1 ]; then
+    mv ci/patches/flutter-sdk/3.50.0 ci/patches/flutter-sdk/3.50.1
+  fi
 }
 
-# Project is locked to Flutter 3.50.0 (the AUR flutter package is a different,
+# Project is locked to Flutter 3.50.1 (the AUR flutter package is a different,
 # older release), so the pinned SDK tarball is carried as a source. Dart SDK is
 # bundled in that tarball; everything else resolves via pub.
 #
