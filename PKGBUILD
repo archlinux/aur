@@ -1,5 +1,5 @@
 pkgname=dsd-neo-git
-pkgver=2.13.0.r43.gf5ad0cc
+pkgver=2.13.0.r45.g139ec08
 pkgrel=1
 pkgdesc="Modular C/C++ digital voice decoder with SDR support and trunking. Supports DMR, P25 Phase 1/2, NXDN, D-STAR, YSF, M17, dPMR, X2-TDMA, EDACS/ProVoice and TETRA."
 arch=('x86_64' 'aarch64')
@@ -42,9 +42,9 @@ pkgver() {
 }
 
 # BEGIN pinned PFFFT (tools/update_aur_pffft.py)
-_pffft_sha=0a3abd82194444e6475efac08cfc620f299f3124
+_pffft_sha=fd97fd6368c3fbf392b27671140aee0c95d9f587
 source+=("pffft-neo-$_pffft_sha.tar.gz::https://codeload.github.com/arancormonk/pffft-neo/tar.gz/$_pffft_sha")
-sha256sums+=('0aa884b8443a902f8071b2efc921a5c4082a83ca9d626a94509afab489b787cc')
+sha256sums+=('1bc556eba591b0d69c177e502c94eed0a9604c21fe5702d21e6c93726a6e4221')
 # END pinned PFFFT
 
 # BEGIN pinned TETRA_crypto (tools/update_aur_tetra_crypto.py)

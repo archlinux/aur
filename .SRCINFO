@@ -1,6 +1,6 @@
 pkgbase = dsd-neo-git
 	pkgdesc = Modular C/C++ digital voice decoder with SDR support and trunking. Supports DMR, P25 Phase 1/2, NXDN, D-STAR, YSF, M17, dPMR, X2-TDMA, EDACS/ProVoice and TETRA.
-	pkgver = 2.13.0.r43.gf5ad0cc
+	pkgver = 2.13.0.r45.g139ec08
 	pkgrel = 1
 	url = https://github.com/arancormonk/dsd-neo
 	arch = x86_64
@@ -26,10 +26,10 @@ pkgbase = dsd-neo-git
 	provides = dsd-neo
 	conflicts = dsd-neo
 	source = dsd-neo-git::git+https://github.com/arancormonk/dsd-neo.git#branch=main
-	source = pffft-neo-0a3abd82194444e6475efac08cfc620f299f3124.tar.gz::https://codeload.github.com/arancormonk/pffft-neo/tar.gz/0a3abd82194444e6475efac08cfc620f299f3124
+	source = pffft-neo-fd97fd6368c3fbf392b27671140aee0c95d9f587.tar.gz::https://codeload.github.com/arancormonk/pffft-neo/tar.gz/fd97fd6368c3fbf392b27671140aee0c95d9f587
 	source = TETRA_crypto-defed030f6155ac70ff5d8bea97b348cb92ee1f6.tar.gz::https://codeload.github.com/MidnightBlueLabs/TETRA_crypto/tar.gz/defed030f6155ac70ff5d8bea97b348cb92ee1f6
 	sha256sums = SKIP
-	sha256sums = 0aa884b8443a902f8071b2efc921a5c4082a83ca9d626a94509afab489b787cc
+	sha256sums = 1bc556eba591b0d69c177e502c94eed0a9604c21fe5702d21e6c93726a6e4221
 	sha256sums = 41043b60890297f87b5cfc9d3b2d06eec57fe89022ce676fe1ca393e00b814c0
 
 pkgname = dsd-neo-git
