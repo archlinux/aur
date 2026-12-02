@@ -1,17 +1,22 @@
 pkgbase = xfce-classiclooks
-	pkgdesc = The Xfce Evolution theme attempts to rid the Xfce desktop of visual distractions by providing a more consistent look (buttons, scrollbars, menus, etc) across older and newer applications.
-	pkgver = 2.2.0
-	pkgrel = 2
-	url = https://sourceforge.net/projects/classiclooks/
+	pkgdesc = ClassicLooks GTK2/3/4, Qt4/5/6, GNOME Shell 45-49, and XFCE4 dark panel classic theme
+	pkgver = 1.0.3
+	pkgrel = 1
+	epoch = 1
+	url = https://github.com/JSkier21/xfce-classiclooks
+	install = xfce-classiclooks.install
 	arch = any
-	license = GPLv2
+	license = GPL-2.0-only
 	depends = gtk-engine-murrine
-	optdepends = lib32-gtk-engine-murrine
-	optdepends = qt5-styleplugins
-	optdepends = noto-fonts
-	optdepends = elementary-xfce-icons
-	optdepends = nemo
-	source = xfce-classiclooks-2.2.0.tar.gz::https://github.com/JSkier21/xfce-classiclooks/archive/v2.2.0.tar.gz
-	sha512sums = b0ba8631303a338c33b34963a0e6b991514ac6012829ce968d5c0d22ad3d3ebbefbf965258fbe2070ba1b0d39f73843ff656c411ff7cec5602f348215c89cb18
+	optdepends = qt5-styleplugins: Qt4/5 theming (set QT_QPA_PLATFORMTHEME=gtk2)
+	optdepends = qt6ct: Qt6 theming (set QT_QPA_PLATFORMTHEME=qt6ct)
+	optdepends = gnome-shell: GNOME Shell theming (requires User Themes extension)
+	optdepends = gnome-shell-extension-user-themes: apply GNOME Shell theme without root
+	optdepends = lib32-gtk-engine-murrine: theming for 32-bit GTK2 applications
+	optdepends = nemo: recommended file manager
+	optdepends = noto-fonts: recommended fonts
+	optdepends = elementary-xfce-icons: recommended icon set
+	source = xfce-classiclooks-1.0.3.tar.gz::https://github.com/JSkier21/xfce-classiclooks/archive/refs/tags/v1.0.3.tar.gz
+	sha256sums = 5660e196d643ba33e75756007a96ca53f480bd87e948015f953649aefc533d7d
 
 pkgname = xfce-classiclooks

@@ -1,25 +1,45 @@
 # Maintainer: Jeremy MountainJohnson <jskier@gmail.com>
-# Contributor: Jeremy MountainJohnson <jskier@gmail.com>
+# Contributor: Virgil Mager <vvmager@gmail.com> (original author)
 
 pkgname=xfce-classiclooks
-pkgver=2.2.0
-pkgrel=2
-pkgdesc="The Xfce Evolution theme attempts to rid the Xfce desktop of visual distractions by providing a more consistent look (buttons, scrollbars, menus, etc) across older and newer applications."
+epoch=1
+pkgver=1.0.3
+pkgrel=1
+pkgdesc="ClassicLooks GTK2/3/4, Qt4/5/6, GNOME Shell 45-49, and XFCE4 dark panel classic theme"
 arch=('any')
-url="https://sourceforge.net/projects/classiclooks/"
-license=(GPLv2)
-depends=(gtk-engine-murrine)
-optdepends=(lib32-gtk-engine-murrine qt5-styleplugins noto-fonts elementary-xfce-icons nemo)
-source=("$pkgname-$pkgver.tar.gz"::"https://github.com/JSkier21/$pkgname/archive/v$pkgver.tar.gz")
-sha512sums=('b0ba8631303a338c33b34963a0e6b991514ac6012829ce968d5c0d22ad3d3ebbefbf965258fbe2070ba1b0d39f73843ff656c411ff7cec5602f348215c89cb18')
+url="https://github.com/JSkier21/xfce-classiclooks"
+license=('GPL-2.0-only')
+depends=('gtk-engine-murrine')
+optdepends=(
+    'qt5-styleplugins: Qt4/5 theming (set QT_QPA_PLATFORMTHEME=gtk2)'
+    'qt6ct: Qt6 theming (set QT_QPA_PLATFORMTHEME=qt6ct)'
+    'gnome-shell: GNOME Shell theming (requires User Themes extension)'
+    'gnome-shell-extension-user-themes: apply GNOME Shell theme without root'
+    'lib32-gtk-engine-murrine: theming for 32-bit GTK2 applications'
+    'nemo: recommended file manager'
+    'noto-fonts: recommended fonts'
+    'elementary-xfce-icons: recommended icon set'
+)
+install=$pkgname.install
+source=("$pkgname-$pkgver.tar.gz::https://github.com/JSkier21/xfce-classiclooks/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('5660e196d643ba33e75756007a96ca53f480bd87e948015f953649aefc533d7d')
 
 package() {
-    # Prepare all theme directories for package
-    for i in ${srcdir}/xfce-classiclooks-$pkgver/ClassicLooks*; do
-	    if [ -d "$i" ]; then
-		    echo $i
-		    install -dm 755 "$pkgdir/usr/share/themes/${i##*/}"
-    		    cp -rp "$i" "$pkgdir/usr/share/themes/"
-	    fi
+    cd "$srcdir/xfce-classiclooks-$pkgver"
+
+    # Install all ClassicLooks theme directories to /usr/share/themes
+    install -d "$pkgdir/usr/share/themes"
+    for dir in ClassicLooks*/; do
+        cp -r "${dir%/}" "$pkgdir/usr/share/themes/"
     done
+
+    # Qt6 QSS stylesheet for qt6ct
+    install -Dm644 "ClassicLooks/TOOLS/QT/classiclooks-qt6.qss" \
+        "$pkgdir/usr/share/qt6ct/qss/classiclooks-qt6.qss"
+
+    # Qt5 font fix for fontconfig (opt-in, see post_install message)
+    install -Dm644 "ClassicLooks/TOOLS/SETUP/lib/90-classiclooks_qt5fontfix.conf" \
+        "$pkgdir/usr/share/fontconfig/conf.avail/90-classiclooks_qt5fontfix.conf"
+
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

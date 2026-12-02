@@ -1,0 +1,24 @@
+post_install() {
+    echo ""
+    echo "ClassicLooks theme installed to /usr/share/themes/"
+    echo ""
+    echo "To apply the theme:"
+    echo "  XFCE:  Settings -> Appearance -> Themes -> select a ClassicLooks variant"
+    echo "  GNOME: Install 'gnome-shell-extension-user-themes', then use GNOME Tweaks"
+    echo ""
+    echo "For Qt4/5 theming, add to your shell profile:"
+    echo "  export QT_QPA_PLATFORMTHEME=gtk2"
+    echo ""
+    echo "For Qt6 theming:"
+    echo "  1. Run: qt6ct"
+    echo "  2. Set Style to 'Fusion' and add classiclooks-qt6.qss as a stylesheet"
+    echo "  3. Add to your shell profile: export QT_QPA_PLATFORMTHEME=qt6ct"
+    echo ""
+    echo "To enable the Qt5 font fix:"
+    echo "  ln -s /usr/share/fontconfig/conf.avail/90-classiclooks_qt5fontfix.conf \\"
+    echo "        /etc/fonts/conf.d/"
+}
+
+post_upgrade() {
+    post_install
+}
