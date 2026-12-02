@@ -1,6 +1,6 @@
 pkgbase = trealla
 	pkgdesc = A compact, efficient Prolog interpreter with ISO compliant aspirations.
-	pkgver = 2.61.23
+	pkgver = 3.15.62
 	pkgrel = 1
 	url = https://github.com/trealla-prolog/trealla
 	arch = i686
@@ -12,7 +12,7 @@ pkgbase = trealla
 	depends = readline
 	depends = vim
 	depends = openssl
-	source = trealla-2.61.23.tar.gz::https://github.com/trealla-prolog/trealla/archive/v2.61.23.tar.gz
-	sha256sums = 1ef12968387bf4ee6254c9e5a50b008ddcabac3ce40726c881e6714966577661
+	source = trealla-3.15.62.tar.gz::https://github.com/trealla-prolog/trealla/archive/v3.15.62.tar.gz
+	sha256sums = 303e6d6bf7dbbe192ea05a051690248a8702cd7d1e969f27a6aad39bbc9c7341
 
 pkgname = trealla
