@@ -1,12 +1,12 @@
-# Maintainer: Twooey Rhone twooey@rhone.dev	
+# Maintainer: Twooey Rhone twooey@rhone.dev
 
 pkgname=quiver-launcher-bin
-pkgver=3.5.1
+pkgver=4.0.0
 pkgrel=1
 pkgdesc='Launcher for downloading, installing, and running apps from GitHub and GitLab releases (prebuilt AppImage)'
 arch=('x86_64')
 url='https://github.com/tgeorgiadis/quiver-launcher'
-license=('MIT')
+license=('BUSL-1.1')
 depends=('fuse2')
 optdepends=(
   'flatpak: install and manage direct Flatpak release bundles'
@@ -15,21 +15,21 @@ optdepends=(
 )
 provides=('quiver-launcher')
 conflicts=('quiver-launcher')
-options=('!strip')
+options=('!strip' '!debug')
 source=(
-  "${pkgname}-${pkgver}.AppImage::https://github.com/tgeorgiadis/quiver-launcher/releases/download/v${pkgver}/QuiverLauncher-linux-x64.AppImage"
+  "${pkgname}-${pkgver}.AppImage::https://github.com/tgeorgiadis/quiver-launcher/releases/download/v${pkgver}/QuiverLauncher_${pkgver}_amd64.AppImage"
   "LICENSE-${pkgver}::https://raw.githubusercontent.com/tgeorgiadis/quiver-launcher/v${pkgver}/LICENSE"
 )
 sha256sums=(
-  'a8cd5398b6dae924bcec09ece1781c03cbfd73298675476f26fc1c072d3c629b'
-  'd3748a36713acedb9c393e793eee575b1a4905f603a24c0e72b687870b7efe6e'
+  'fc312a069742fd615545f684b773e8bcb7dbe017474c813f59a9587fef89ae88'
+  'ee5e4a96b0458b3f9402bd2e967d54b36135211795c24ee606951422a7dde09a'
 )
 
 prepare() {
   chmod +x "${srcdir}/${pkgname}-${pkgver}.AppImage"
 
   cd "${srcdir}"
-  rm -rf squashfs-root
+  rm -rf squashfs-root AppDir
   "./${pkgname}-${pkgver}.AppImage" --appimage-extract >/dev/null
 }
 
@@ -44,7 +44,7 @@ package() {
   cat > "${pkgdir}/usr/bin/quiver-launcher" <<'WRAPPER'
 #!/bin/sh
 # Package updates are handled by pacman/AUR helpers, not Quiver's self-updater.
-export QuiverLauncher_SKIP_UPDATES=1
+export QUIVER_SKIP_UPDATES=1
 exec /opt/quiver-launcher/QuiverLauncher.AppImage "$@"
 WRAPPER
   chmod 755 "${pkgdir}/usr/bin/quiver-launcher"
@@ -55,11 +55,13 @@ WRAPPER
 Type=Application
 Name=Quiver Launcher
 Comment=Download, install, and run apps from GitHub and GitLab releases
-Exec=quiver-launcher
+Exec=quiver-launcher %u
 Icon=quiver-launcher
 Terminal=false
-Categories=Game;Utility;
+Categories=Game;
 StartupNotify=true
+StartupWMClass=quiver-launcher
+MimeType=x-scheme-handler/quiverlauncher;
 DESKTOP
 
   install -Dm644 "${srcdir}/squashfs-root/.DirIcon" "${pkgdir}/usr/share/pixmaps/quiver-launcher.png"
