@@ -3,7 +3,7 @@
 # pipeline overwrites this file on every release.
 
 pkgname=pollis
-pkgver=1.19.23
+pkgver=1.19.24
 pkgrel=1
 pkgdesc="End-to-end encrypted messaging"
 arch=('x86_64')
@@ -22,7 +22,7 @@ optdepends=(
   'noto-fonts: Indic, Arabic-script and Ethiopic text'
 )
 source=("https://cdn.pollis.com/releases/v${pkgver}/pollis-v${pkgver}-linux.deb")
-sha256sums=('faa0e43258b48c6fe554407cd68a66c3c0cd692e2be00993eeeafc362801be5c')
+sha256sums=('e2223b880467560456d1f71701653d18377b533baf84a41ab46834435677ee38')
 
 package() {
   # The Tauri .deb already lays the app out under /usr (binary at
