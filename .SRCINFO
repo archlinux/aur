@@ -10,6 +10,7 @@ pkgbase = openmw-physics-git
 	license = custom
 	makedepends = git
 	makedepends = cmake
+	makedepends = ninja
 	makedepends = boost
 	makedepends = debugedit
 	depends = openal

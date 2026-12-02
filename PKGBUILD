@@ -8,7 +8,7 @@ arch=('x86_64' 'aarch64')
 url="https://github.com/lukerb52/openmw"
 license=('GPL-3.0-or-later' 'MIT' 'custom')
 depends=('openal' 'openscenegraph' 'mygui' 'bullet-dp' 'qt6-base' 'qt6-svg' 'qt6-tools' 'qt6-declarative' 'ffmpeg' 'sdl2' 'unshield' 'libxt' 'boost-libs' 'luajit' 'recastnavigation' 'yaml-cpp' 'sqlite')
-makedepends=('git' 'cmake' 'boost' 'debugedit')
+makedepends=('git' 'cmake' 'ninja' 'boost' 'debugedit')
 conflicts=('openmw' 'openmw-git' 'openmw-physics')
 provides=('openmw' 'openmw-physics')
 source=("openmw-physics::git+https://github.com/lukerb52/openmw.git#branch=openmw-0.51-physics")
@@ -24,6 +24,7 @@ pkgver() {
 
 build() {
   cmake \
+    -G Ninja \
     -B _build \
     -S "${srcdir}/openmw-physics" \
     -D CMAKE_INSTALL_PREFIX=/usr \
@@ -33,7 +34,7 @@ build() {
     -D OPENMW_LTO_BUILD=OFF \
     -D LICDIR=/usr/share/licenses/${pkgname}
 
-  cmake --build _build --parallel
+  ninja -C _build -j6
 }
 
 package() {
