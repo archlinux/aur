@@ -4,7 +4,7 @@
 # MIT license. See LICENSE.packaging.
 
 pkgname=openshell-bin
-pkgver=0.1.10
+pkgver=0.1.11
 pkgrel=1
 pkgdesc='The safe, private runtime for autonomous AI agents.'
 arch=('x86_64' 'aarch64')
@@ -55,14 +55,14 @@ sha256sums=('d07c0367e2861e7fe70fa1b679f879f4fa2f9138ade4457d44ecf8b2e135bb45'
             '4fcc915b245f4813d72ee5afea54b32fa668fa8f3e470f7f9bc97f96e3e169b6'
             '707c93399d6af66b8f4479e5c9a4e1958958f883324f033aa7eae8d2708b8c13'
             'b21382e3e0ce1f394e66eca7ef8903c36214c9c267c5784d1ad58d96a1e6b95a')
-sha256sums_x86_64=('2467a09d839bb9af43bf1d649d72e77e596578cbd8e567b6e55a0c504c222f5f'
-                   '2d609a3fa586aacdd29834f66379bb6ec565549a6dc572285115d2c129d078ac'
-                   '4ee38fbf38a9d3f383f958f868f1eefabb31f1e095d4e08f44a1394ab0a0b95c'
-                   '0518338eb001ea8592c2700d657a2bdd73b2849e9f1ef63ca211b2e205585e67')
-sha256sums_aarch64=('a6ad4833ca22a077d844e8405eae4092b32c9ae1e53b1b2151d77374117ff4c0'
-                    'd8ec5fd2646e482856d64fdac36940c7345314ada1ffd752b67aed3e440b2c5d'
-                    'dcdded7d582ac004e552196958c39dbb8360b802ae3b062e6325c1b90ac83ebe'
-                    'dc48a397fd73fe894af87e0127a543e837793dbad903644634d52797faa45ca5')
+sha256sums_x86_64=('2e967c253b3dcd1a2e8a46d1fba87204e47959c3afa4bea5bd53d48e57481c00'
+                   'c8b298875cbcdaaf35227e081194db21ad65944e5da2814f31c1583d563a9b2a'
+                   '74205a8435b64313ccb9aae22822d2536763f6d4ff894a712c40a3c79e915279'
+                   '397a9b6dacec67be66b4397017e4d7eed71f3e6e5887be3cc7635d49b3b6e28d')
+sha256sums_aarch64=('d1aa7dc4c729ca40eece0491405120c545bc3e23150623a76c53ac3711e007b8'
+                    '924892e157eda4a886b1eacb5587872218f1118d9fb8ff1aee38b88edaa7fca1'
+                    'add9c6de47a099e9b963a8bfd4a467e03dd0528d393d27d34beca62f81770d56'
+                    'e1a04b78645c1fbd7b8c18cf2767ad339f770f423b242309761ee1ee44322c40')
 
 build() {
   pandoc -s -t man "$srcdir/openshell-$pkgver.1.md" -o "$srcdir/openshell.1"
