@@ -1,7 +1,7 @@
 # Maintainer: novica <nnovica@gmail.com>
 
 pkgname=q2-bin
-pkgver=0.48.0 # renovate: datasource=github-releases depName=quarto-dev/q2
+pkgver=2.0.49 # renovate: datasource=github-releases depName=quarto-dev/q2
 pkgrel=1
 pkgdesc="Quarto 2 [experimental]"
 arch=('x86_64')
@@ -23,5 +23,5 @@ package() {
     install -Dm644 "LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
 
-sha256sums_x86_64=('42127859954f185d1f62a1a280cbfac3dbdaa7e8c76f5c58230409fc3777b228'
+sha256sums_x86_64=('d07de3b5f7f60b4b7a6dec59837df1e448e47cdcd809d38629dcf7a7a3556541'
                    'ea2890b709b444613cf7ae578b3ba6d4ca03a31899207ed5936ebbc532e433b9')
