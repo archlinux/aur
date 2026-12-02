@@ -1,0 +1,24 @@
+pkgbase = rustman-bin
+	pkgdesc = Native, lightweight, open-source API testing desktop client built in Rust
+	pkgver = 0.4.0dev52
+	pkgrel = 1
+	url = https://github.com/rust-man-org/rustman
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = gcc-libs
+	depends = zlib
+	depends = hicolor-icon-theme
+	provides = rustman
+	conflicts = rustman
+	options = !strip
+	options = !debug
+	source = rustman-bin-0.4.0dev52-LICENSE::https://raw.githubusercontent.com/rust-man-org/rustman/v0.4.0-dev.52/LICENSE
+	sha256sums = db76917f96986f1af108c96de2a8512c569ced7c743551d5abf8748890a3d593
+	source_x86_64 = rustman-bin-0.4.0dev52-x86_64.tar.gz::https://github.com/rust-man-org/rustman/releases/download/v0.4.0-dev.52/rustman-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 4253d08894fe60760d626839c2fd63ca0e97796d57fc97fd35806887fb404ca1
+	source_aarch64 = rustman-bin-0.4.0dev52-aarch64.tar.gz::https://github.com/rust-man-org/rustman/releases/download/v0.4.0-dev.52/rustman-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 9991bfb5234ed3ab8836983052ed5507224babb0bcb4a7f2c00f8c917d4f5426
+
+pkgname = rustman-bin
