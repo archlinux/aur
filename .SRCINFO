@@ -1,0 +1,22 @@
+pkgbase = absmach-coap-cli-bin
+	pkgdesc = CLI client for CoAP
+	pkgver = 0.4.1
+	pkgrel = 1
+	url = https://github.com/absmach/coap-cli
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	provides = coap-cli
+	conflicts = coap-cli
+	conflicts = coap-cli-bin
+	conflicts = coap-cli-git
+	options = !strip
+	options = !debug
+	source = coap-cli-0.4.1-LICENSE::https://raw.githubusercontent.com/absmach/coap-cli/v0.4.1/LICENSE
+	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+	source_x86_64 = coap-cli-0.4.1-linux-amd64::https://github.com/absmach/coap-cli/releases/download/v0.4.1/coap-cli-linux-amd64
+	sha256sums_x86_64 = ae2b723f44de6aa9d2ae6ac88920b41cc1cef35c97a0dd114ec3b2c4ad270ee3
+	source_aarch64 = coap-cli-0.4.1-linux-arm64::https://github.com/absmach/coap-cli/releases/download/v0.4.1/coap-cli-linux-arm64
+	sha256sums_aarch64 = 46f600ae736cf4e9510036abcada7315f5393381f2b9f5b8f26d479ad312a642
+
+pkgname = absmach-coap-cli-bin

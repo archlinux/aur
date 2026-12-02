@@ -1,0 +1,5 @@
+[absmach-coap-cli-bin]
+source = "github"
+github = "absmach/coap-cli"
+prefix = "v"
+use_latest_release = true
