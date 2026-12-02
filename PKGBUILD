@@ -2,29 +2,26 @@
 # Maintainer: Nicholas W. Heyer <nick at heyer dot app>
 
 pkgname='icebath-bin'
-pkgver=1.2.1
+pkgver=2.0.2
 pkgrel=1
-pkgdesc='Tiling agentic harness and netrunner toolkit'
+pkgdesc='A tiling agentic harness and netrunner toolkit'
 url='https://icebath.app'
 arch=('aarch64' 'x86_64')
 license=('MIT')
 provides=('icebath')
 conflicts=('icebath')
-depends=('glibc')
+depends=('glibc' 'ca-certificates')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/nickheyer/icebath/releases/download/v${pkgver}/icebath_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('fb8f1c77a262551940ba6bc0831c9896a611143bf01ca79476a01c2957b864ce')
+sha256sums_aarch64=('7e9e26ea42ab95eed3a21ecfac8ccf3f15138cdaee5d0e72bcd27ec9ecff55e1')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/nickheyer/icebath/releases/download/v${pkgver}/icebath_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('e03b38d184d2501e1d0f6b4dc38502f5c7bdf9aa2d3892549fddff2cf987dd68')
+sha256sums_x86_64=('0c271a9f4095a4ad51a5ec289290861187fceca56ae664cf7f4d009c85a5651f')
 
 package() {
   install -Dm755 ./icebath "${pkgdir}/usr/lib/icebath/icebath"
-  printf 'pacman\n' | install -Dm644 /dev/stdin "${pkgdir}/usr/lib/icebath/.install_method"
-  install -Dm644 ./cli-config.yaml.example "${pkgdir}/usr/lib/icebath/cli-config.yaml.example"
-  install -Dm644 ./.env.example "${pkgdir}/usr/lib/icebath/.env.example"
+  printf 'method=pacman\npackage=icebath-bin\nrepository=https://github.com/nickheyer/icebath\n' | install -Dm644 /dev/stdin "${pkgdir}/usr/lib/icebath/.icebath-install"
   install -dm755 "${pkgdir}/usr/bin"
   ln -s /usr/lib/icebath/icebath "${pkgdir}/usr/bin/icebath"
   install -Dm644 ./LICENSE "${pkgdir}/usr/share/licenses/icebath/LICENSE"
-  install -Dm644 ./THIRD_PARTY_NOTICES "${pkgdir}/usr/share/licenses/icebath/THIRD_PARTY_NOTICES"
 }

@@ -1,17 +1,18 @@
 pkgbase = icebath-bin
-	pkgdesc = Tiling agentic harness and netrunner toolkit
-	pkgver = 1.2.1
+	pkgdesc = A tiling agentic harness and netrunner toolkit
+	pkgver = 2.0.2
 	pkgrel = 1
 	url = https://icebath.app
 	license = MIT
 	depends = glibc
+	depends = ca-certificates
 	conflicts = icebath
 	provides = icebath
 	arch = aarch64
-	source_aarch64 = icebath-bin_1.2.1_aarch64.tar.gz::https://github.com/nickheyer/icebath/releases/download/v1.2.1/icebath_1.2.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = fb8f1c77a262551940ba6bc0831c9896a611143bf01ca79476a01c2957b864ce
+	source_aarch64 = icebath-bin_2.0.2_aarch64.tar.gz::https://github.com/nickheyer/icebath/releases/download/v2.0.2/icebath_2.0.2_linux_arm64.tar.gz
+	sha256sums_aarch64 = 7e9e26ea42ab95eed3a21ecfac8ccf3f15138cdaee5d0e72bcd27ec9ecff55e1
 	arch = x86_64
-	source_x86_64 = icebath-bin_1.2.1_x86_64.tar.gz::https://github.com/nickheyer/icebath/releases/download/v1.2.1/icebath_1.2.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = e03b38d184d2501e1d0f6b4dc38502f5c7bdf9aa2d3892549fddff2cf987dd68
+	source_x86_64 = icebath-bin_2.0.2_x86_64.tar.gz::https://github.com/nickheyer/icebath/releases/download/v2.0.2/icebath_2.0.2_linux_amd64.tar.gz
+	sha256sums_x86_64 = 0c271a9f4095a4ad51a5ec289290861187fceca56ae664cf7f4d009c85a5651f
 	
 pkgname = icebath-bin
