@@ -8,7 +8,7 @@
 
 pkgname=google-breakpad
 pkgver=v2026.07.24
-pkgrel=2
+pkgrel=1
 _lssver=v2025.10.02
 pkgdesc="An open-source multi-platform crash reporting system"
 arch=('i686' 'x86_64' 'armv7h')
