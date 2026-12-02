@@ -23,7 +23,7 @@ source=(
   "${pkgname}-${pkgver}.tar.gz::https://github.com/signalapp/${_pkgname}/archive/refs/tags/v$pkgver.tar.gz"
 )
 
-sha256sums=('7e4a30c300ed7fe92df22147e3de300f3d7bfc8d1eab1d3c4653e7bda10b0284')
+sha256sums=('9287efdd196eb4ebb0f9b41e0e232ec1b7202e7b40a2f5b8846097cf1865b5be')
 
 prepare() {
   cd "${srcdir}/${_pkgname}-${pkgver}"
