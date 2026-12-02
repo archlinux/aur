@@ -2,7 +2,7 @@
 
 pkgname=leandoc-bin
 _pkgname=leandoc
-pkgver=0.4.1
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="A focused, read-only offline viewer for Word documents"
 arch=('x86_64')
@@ -21,7 +21,7 @@ depends=(
 provides=("$_pkgname")
 conflicts=("$_pkgname")
 source=("https://github.com/abooodbah/leandoc/releases/download/v${pkgver}/LeanDoc-v${pkgver}-linux-x86_64.deb")
-sha256sums=('937715cbb05fe093bf0f6dcc56fca1dbc5ee7f5381694a364fd425309acb7183')
+sha256sums=('a8868ad292cbbc5658e19f6278e0a6aceb8dc1404554cf7e0ef8a859e49fdac5')
 
 package() {
   # makepkg already unpacked the .deb into control.tar.gz and data.tar.gz

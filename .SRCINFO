@@ -1,6 +1,6 @@
 pkgbase = leandoc-bin
 	pkgdesc = A focused, read-only offline viewer for Word documents
-	pkgver = 0.4.1
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://abooodbah.github.io/leandoc/
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = leandoc-bin
 	depends = hicolor-icon-theme
 	provides = leandoc
 	conflicts = leandoc
-	source = https://github.com/abooodbah/leandoc/releases/download/v0.4.1/LeanDoc-v0.4.1-linux-x86_64.deb
-	sha256sums = 937715cbb05fe093bf0f6dcc56fca1dbc5ee7f5381694a364fd425309acb7183
+	source = https://github.com/abooodbah/leandoc/releases/download/v0.5.0/LeanDoc-v0.5.0-linux-x86_64.deb
+	sha256sums = a8868ad292cbbc5658e19f6278e0a6aceb8dc1404554cf7e0ef8a859e49fdac5
 
 pkgname = leandoc-bin
