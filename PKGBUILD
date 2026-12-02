@@ -1,7 +1,7 @@
 # AUR package for Blue (`blue` on the AUR is an unrelated tool).
 # Update with: bin/aur-update <version>
 pkgname=blue-messages
-pkgver=0.2.11
+pkgver=0.2.12
 pkgrel=1
 pkgdesc='iMessage, SMS and RCS from your iPhone over Bluetooth (Qt 6 desktop app)'
 arch=('x86_64' 'aarch64')
@@ -9,7 +9,7 @@ url='https://github.com/maxberggren/blue'
 license=('MIT')
 depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'qt6-wayland' 'bluez' 'bluez-obex' 'sqlite')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/maxberggren/blue/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('dd2639323071c69d016d0c3f7dd41cedbce4e244bec4a0290ea3be81be18a055')
+sha256sums=('26a114ef63afb1b4557f086ebb3d2ded698964385cf2b7443be69b36b8ec2e10')
 install=blue-messages.install
 
 build() {
