@@ -1,0 +1,17 @@
+pkgbase = lyra-rpc-git
+	pkgdesc = Discord rich presence for the Lyra music server
+	pkgver = 0.0.1.r2.gf470bc8
+	pkgrel = 1
+	url = https://github.com/lyra-org/lyra-rpc
+	arch = x86_64
+	arch = aarch64
+	license = LicenseRef-LYPL-1.0
+	makedepends = git
+	makedepends = zig>=0.17.1
+	makedepends = zig<0.18
+	provides = lyra-rpc
+	conflicts = lyra-rpc
+	source = lyra-rpc::git+https://github.com/lyra-org/lyra-rpc.git
+	sha256sums = SKIP
+
+pkgname = lyra-rpc-git
