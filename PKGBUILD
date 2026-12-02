@@ -1,7 +1,7 @@
 # Maintainer: Sebastian Korotkiewicz <skorotkiewicz@gmail.com>
 pkgname=zar
 pkgver=0.19.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Modern archive format with fast parallel compression, history, and FUSE mounting (prebuilt binaries)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/brmmm3/zar-rs'
@@ -14,11 +14,13 @@ install=zar.install
 _tag="$pkgver"
 _release="$url/releases/download/$_tag"
 source=("zar-LICENSE-APACHE-$pkgver::https://raw.githubusercontent.com/brmmm3/zar-rs/master/LICENSE-APACHE"
-        "zar-LICENSE-MIT-$pkgver::https://raw.githubusercontent.com/brmmm3/zar-rs/master/LICENSE-MIT")
+        "zar-LICENSE-MIT-$pkgver::https://raw.githubusercontent.com/brmmm3/zar-rs/master/LICENSE-MIT"
+        "zar.1")
 source_x86_64=("zar-rs-$pkgver-x86_64.tar.gz::$_release/zar-rs-linux-x86_64.tar.gz")
 source_aarch64=("zar-rs-$pkgver-aarch64.tar.gz::$_release/zar-rs-linux-aarch64.tar.gz")
 sha256sums=('cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'
-            'aa1b8e2f356b68e07ff390cdfc9c7312c9d5490070b38e186a4458726a4b2a50')
+            'aa1b8e2f356b68e07ff390cdfc9c7312c9d5490070b38e186a4458726a4b2a50'
+            '846a7af4fd669867ff05cf24662cb5cd3ca868cd13965fc6f5bb61f1bc5f0b11')
 sha256sums_x86_64=('5eac441ab15d4911c047e050baf6f4bae35127c22e6468e50310e5309b671230')
 sha256sums_aarch64=('f692f0c815daa92edd0479c462d9ddb7076d8e38a2034f24bb108277d003b4a6')
 
@@ -31,6 +33,9 @@ package() {
     help2man -N --no-discard-stderr --version-string="$pkgver" -n "ZAR archive tool" -o "$bin.1" ./$bin
     install -Dm644 "$bin.1" "$pkgdir/usr/share/man/man1/$bin.1"
   done
+
+  # Install main zar man page with quick start
+  install -Dm644 "$srcdir/zar.1" "$pkgdir/usr/share/man/man1/zar.1"
 
   install -Dm644 "$srcdir/zar-LICENSE-APACHE-$pkgver" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-APACHE"
   install -Dm644 "$srcdir/zar-LICENSE-MIT-$pkgver" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-MIT"
