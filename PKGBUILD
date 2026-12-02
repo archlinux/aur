@@ -3,10 +3,10 @@
 
 _pkgname=pano-scrobbler
 pkgname=pano-scrobbler-bin
-_pkgver=447
-pkgver=4.47
+_pkgver=448
+pkgver=4.48
 pkgrel=1
-pkgdesc="Feature rich scrobbler. Supports Last.fm, ListenBrainz, Libre.fm & Pleroma. With regex edits, charts & Discord Rich Presence on PC."
+pkgdesc="Feature rich scrobbler. Supports Last.fm, ListenBrainz, Libre.fm, Teal.fm & Pleroma. With regex edits, charts & Discord Rich Presence."
 arch=('x86_64' 'aarch64')
 url="https://github.com/kawaiiDango/pano-scrobbler"
 license=('GPL-3.0-or-later')
@@ -16,8 +16,8 @@ conflicts=("${_pkgname}")
 options=(!strip)
 source_x86_64=("pano-scrobbler-${_pkgver}-linux-x64.tar.zst::${url}/releases/download/${_pkgver}/pano-scrobbler-linux-x64.tar.zst")
 source_aarch64=("pano-scrobbler-${_pkgver}-linux-arm64.tar.zst::${url}/releases/download/${_pkgver}/pano-scrobbler-linux-arm64.tar.zst")
-sha256sums_x86_64=('3ed2387e6c3490b529ca769293e8c3e0b0b4b6c68c9bc1e53e42a9aa3a925c73')
-sha256sums_aarch64=('0f17a06efc6de70810e2950ebd1a067574b576af9448796477509f6a77840280')
+sha256sums_x86_64=('11f6f2f659bc93dfe6a9eb57deaf995d73958f90fa778de747452fe1834b71ed')
+sha256sums_aarch64=('c162dc3ab9ca2645cb7632b9ab85ec0bdd9dd3a2482a35e665b6868803ad336a')
 
 package() {
     # Main executable
