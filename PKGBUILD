@@ -3,7 +3,7 @@
 
 _pkgname=beaver-notes
 pkgname=$_pkgname-bin
-pkgver=5.0.0
+pkgver=5.0.1
 pkgrel=1
 #pkgdesc="Your Personal Note-Taking Haven for Privacy and Efficiency (binary release)"
 pkgdesc="Open-source, local-first workspace for notes, projects, and meetings"
@@ -17,8 +17,8 @@ source=("$url/raw/v$pkgver/LICENSE")
 source_aarch64=("$url/releases/download/v$pkgver/Beaver-notes-$pkgver-aarch64.tar.gz")
 source_x86_64=("$url/releases/download/v$pkgver/Beaver-notes-$pkgver-x86_64.tar.gz")
 sha256sums=('593ed481f41652b46705e544226e0b58ffc046138f6a34777a0092e8d1f54b1d')
-sha256sums_x86_64=('4ad18e487d3a87a93a04ee9627bb8aac21733a12d96ca7230f888032a077501b')
-sha256sums_aarch64=('0d728a083c44dabb86ed9c53f783a63ee25f90abdf0461457987a129f15605ac')
+sha256sums_x86_64=('287ab3281165e9ff99750b177a86b45f0956ec0eefd5d3e71c2cc36f587b2bd0')
+sha256sums_aarch64=('c92d10afa9c3691c0eae2a1feea688123761d1299c521e989e46cd434f18e0f7')
 noextract=("Beaver-notes-$pkgver-aarch64.tar.gz" "Beaver-notes-$pkgver-x86_64.tar.gz")
 
 prepare() {
