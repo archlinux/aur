@@ -1,5 +1,5 @@
 pkgname=swaygx-git
-pkgver=0.6.1.r7.g7ebcee14
+pkgver=0.6.1.r7.g2b0afe89
 pkgrel=1
 pkgdesc='SwayGX: Swayfx, but with more eye candy!'
 arch=('x86_64' 'aarch64')

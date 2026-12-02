@@ -1,6 +1,6 @@
 pkgbase = swaygx-git
-	pkgdesc = Sway, but with eye candy (swayfx fork)
-	pkgver = 0.6.1.r7.g7ebcee14
+	pkgdesc = SwayGX: Swayfx, but with more eye candy!
+	pkgver = 0.6.1.r7.g2b0afe89
 	pkgrel = 1
 	url = https://github.com/7r1n1t3/swaygx
 	arch = x86_64
