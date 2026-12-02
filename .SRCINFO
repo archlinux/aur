@@ -1,6 +1,6 @@
 pkgbase = sshtune
 	pkgdesc = Edit, inspect and test OpenSSH client configuration
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/mfat/sshtune
 	arch = x86_64
@@ -19,10 +19,10 @@ pkgbase = sshtune
 	depends = python
 	depends = gtk4
 	optdepends = gtksourceview5: highlighting in the Raw view
-	source = sshtune-0.2.0.tar.gz::https://github.com/mfat/sshtune/archive/refs/tags/v0.2.0.tar.gz
+	source = sshtune-0.2.1.tar.gz::https://github.com/mfat/sshtune/archive/refs/tags/v0.2.1.tar.gz
 	source = https://release.files.ghostty.org/libghostty-vt/1.0.0/libghostty-vt-1.0.0.tar.gz
 	source = https://release.files.ghostty.org/libghostty-vt/1.0.0/libghostty-vt-1.0.0-deps.tar.gz
-	sha256sums = 92fc0b618a9c5b6d6280df4daf4a1b8c00f8e9949190c269090a2a468afc9ca8
+	sha256sums = ba286cad9d7bc540b27bfd2a5ba17b100a465b569614dbefbfb78262912997dd
 	sha256sums = 4a6ef758be721923e1969e7b81b443dcc92d8dd3fb5a39600c03a8817a753676
 	sha256sums = 4d5ea5e448e4c7ea8fb55ccbaa8668f2a97d44f438cee831e2b7ecd162d85c29
 
