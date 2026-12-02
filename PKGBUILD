@@ -2,7 +2,7 @@
 
 _pkgname=MangoHud
 pkgname=lib32-mangohud-git
-pkgver=0.8.4.r272.g199227b
+pkgver=0.8.5.r21.g7eba69b
 pkgrel=1
 pkgdesc="32-bit libraries for MangoHud and MangoApp"
 url='https://github.com/flightlessmango/MangoHud'
@@ -13,6 +13,7 @@ makedepends=(
     'git'
     'glfw'
     'glslang'
+    'gperf'
     'lib32-cmocka'
     'lib32-libxrandr'
     'libxnvctrl'
@@ -26,10 +27,13 @@ depends=(
     'lib32-gcc-libs'
     'lib32-glibc'
     'lib32-libglvnd'
+    'lib32-libxcb'
     'lib32-libxkbcommon'
-    'lib32-systemd'
     'lib32-vulkan-icd-loader'
     'lib32-wayland'
+)
+optdepends=(
+    'lib32-dbus: media player info (MPRIS)'
 )
 provides=('lib32-mangohud' 'lib32-mangoapp')
 conflicts=('lib32-mangohud' 'lib32-mangoapp')
@@ -50,6 +54,8 @@ build() {
     arch-meson "$_pkgname" build \
         -Dmangoplot=disabled \
         -Dwith_server=false \
+        -Dbasu:libcap=disabled \
+        -Dbasu:audit=disabled \
         --libdir lib32 \
         --wrap-mode=default
 
@@ -57,7 +63,8 @@ build() {
 }
 
 package() {
-    meson install -C build --tags runtime --destdir "$pkgdir"
+    # basu would install a 32-bit busctl helper that is not part of MangoHud
+    meson install -C build --tags runtime --skip-subprojects basu --destdir "$pkgdir"
 
     install -Dm 0644 "$_pkgname/LICENSE" -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
