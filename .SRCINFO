@@ -1,0 +1,23 @@
+pkgbase = savesync-desktop
+	pkgdesc = Cloud saves for Steam, Switch emulators, recomps and repacks, with a history on your own SaveSync server
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/savesync-app/savesync-desktop
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	depends = gcc-libs
+	depends = glibc
+	depends = fontconfig
+	depends = hicolor-icon-theme
+	depends = libxkbcommon
+	depends = vulkan-driver
+	depends = vulkan-icd-loader
+	depends = wayland
+	optdepends = polkit: install the SaveSync plugin for Decky Loader from the app
+	options = !debug
+	options = !lto
+	source = savesync-desktop-0.1.0.tar.gz::https://github.com/savesync-app/savesync-desktop/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = a13a0591baa168b5d1c01cab7ccc5308042b0f785e7c0fe872b378f688d5e149
+
+pkgname = savesync-desktop
