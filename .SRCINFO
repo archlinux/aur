@@ -1,0 +1,19 @@
+pkgbase = nufmt-bin
+	pkgdesc = AST-based formatter for Nushell scripts, built on Nushell's own parser
+	pkgver = 0.1.6
+	pkgrel = 1
+	url = https://github.com/nushell/nufmt
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = libgcc
+	provides = nufmt=0.1.6
+	conflicts = nufmt
+	conflicts = nufmt-git
+	options = !debug
+	source_x86_64 = nufmt-0.1.6-x86_64.tar.xz::https://github.com/nushell/nufmt/releases/download/v0.1.6/nufmt-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = c572171305370f766917aa03795032d52202cd11ebc82e0a3324bbe23892f64e
+	source_aarch64 = nufmt-0.1.6-aarch64.tar.xz::https://github.com/nushell/nufmt/releases/download/v0.1.6/nufmt-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = 58d5ea818351001a2423d465c7fedb2624bd6ed15b655f86c832f0cd7c3bcd81
+
+pkgname = nufmt-bin
