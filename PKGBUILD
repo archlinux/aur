@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=evernote2md-bin
-pkgver=0.23.0
+pkgver=0.23.1
 pkgrel=1
 pkgdesc='Convert Evernote .enex export files to Markdown (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ source=("evernote2md-${pkgver}-LICENCE::https://raw.githubusercontent.com/wormi4
 source_x86_64=("${_release}/evernote2md_${pkgver}_Linux_amd64.tar.gz")
 source_aarch64=("${_release}/evernote2md_${pkgver}_Linux_arm64.tar.gz")
 sha256sums=('a32aff4094dbc9bc1eb15452b5312032f28490e3a0ed1310f199583b80ebfbc0')
-sha256sums_x86_64=('e23e9bdf60f9f5e4bc3fe66121acb94d2c678d75d7f6f55e6e5e9985054b26fd')
-sha256sums_aarch64=('5b449e894dab4559fc0546b324c3e08172293c53e537b17f7b6c2fcb53f00170')
+sha256sums_x86_64=('2bb02c4df5d6911ffd728e001fbdc8049e0093c8ffe4478e159bd1bce248328f')
+sha256sums_aarch64=('f030700f76603da153f21fd9510085f1181de2f0ac69862b51e15c3810e1d908')
 
 package() {
   install -Dm755 evernote2md -t "${pkgdir}/usr/bin"
