@@ -3,7 +3,7 @@
 
 pkgname=xfce-classiclooks
 epoch=1
-pkgver=1.0.4
+pkgver=1.0.5
 pkgrel=1
 pkgdesc="ClassicLooks GTK2/3/4, Qt4/5/6, GNOME Shell 51, and XFCE4 dark panel classic theme"
 arch=('any')
@@ -23,7 +23,7 @@ optdepends=(
 )
 install=$pkgname.install
 source=("$pkgname-$pkgver.tar.gz::https://github.com/JSkier21/xfce-classiclooks/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('de50e0217e07b359293843b5a733ca3cfdb6525dd15076ce1d3ccf1cac1bf65a')
+sha256sums=('f90a2356100e407b70a1ab52286df80eb967f8551e0de9ecac3ef8b775a39e8c')
 
 package() {
     cd "$srcdir/xfce-classiclooks-$pkgver"
