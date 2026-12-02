@@ -10,7 +10,7 @@
 
 pkgname=grok-bot-cursor
 pkgver=1.6.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Grok Bot desktop agent'
 arch=('x86_64')
 url='https://cursor.com'
@@ -37,7 +37,6 @@ optdepends=(
 )
 provides=('grok-bot' 'sand')
 conflicts=('grok-bot' 'grok-bot-bin' 'sand' 'grokbot-linux-port' 'grokbot-linux-port-bin')
-replaces=('grok-bot' 'grok-bot-bin')
 options=('!strip' '!debug')
 _commit=ac942b3e91e8891c45b496c5a401c5be5ca37abd
 source=(

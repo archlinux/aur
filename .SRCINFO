@@ -1,7 +1,7 @@
 pkgbase = grok-bot-cursor
 	pkgdesc = Grok Bot desktop agent
 	pkgver = 1.6.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://cursor.com
 	arch = x86_64
 	license = LicenseRef-Proprietary
@@ -28,8 +28,6 @@ pkgbase = grok-bot-cursor
 	conflicts = sand
 	conflicts = grokbot-linux-port
 	conflicts = grokbot-linux-port-bin
-	replaces = grok-bot
-	replaces = grok-bot-bin
 	noextract = grok-bot_1.6.0_amd64.deb
 	options = !strip
 	options = !debug
