@@ -1,0 +1,57 @@
+#!/usr/bin/bash
+# zar - unified entry point for ZAR tools
+# Dispatches to zarc, zarg, zarmount, zarmcp, zcopy
+
+set -euo pipefail
+
+cmd=${1-}
+shift || true
+
+case $cmd in
+  create|add|remove|rename|join|remove-commits|convert|meta|encrypt|decrypt|check|info|references|list|grep|extract|commit-details)
+    exec zarc "$cmd" "$@"
+    ;;
+  zarg|gui)
+    exec zarg "$@"
+    ;;
+  mount|zarmount)
+    exec zarmount "$@"
+    ;;
+  mcp|zarmcp)
+    exec zarmcp "$@"
+    ;;
+  copy|zcopy)
+    exec zcopy "$@"
+    ;;
+  ""|--help|-h)
+    cat <<'EOF'
+zar - ZAR archive tool
+
+Usage: zar <command> [options]
+
+Commands:
+  # zarc (archive operations)
+  create, add, remove, rename, join, remove-commits, convert,
+  meta, encrypt, decrypt, check, info, references, list, grep, extract, commit-details
+
+  # zarg (GUI)
+  zarg, gui
+
+  # zarmount (FUSE)
+  mount, zarmount
+
+  # zarmcp (MCP server)
+  mcp, zarmcp
+
+  # zcopy (network copy)
+  copy, zcopy
+
+Run 'zar <command> --help' for command-specific help.
+EOF
+    ;;
+  *)
+    echo "zar: unknown command '$cmd'" >&2
+    echo "Run 'zar --help' for usage." >&2
+    exit 1
+    ;;
+esac
