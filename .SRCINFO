@@ -1,6 +1,6 @@
 pkgbase = python-giturlparse
 	pkgdesc = A Git URL parsing module (supports parsing and rewriting)
-	pkgver = 0.16.0
+	pkgver = 0.17.0
 	pkgrel = 1
 	url = https://github.com/nephila/giturlparse
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = python-giturlparse
 	makedepends = python-wheel
 	makedepends = python-setuptools
 	depends = python
-	source = https://github.com/nephila/giturlparse/archive/refs/tags/0.16.0/giturlparse-0.16.0.tar.gz
-	sha256sums = d28f878732f3abfb6ffe8490d6c9c9b80c4381a89b7e52a1ac802232c1e08ca5
+	source = https://github.com/nephila/giturlparse/archive/refs/tags/0.17.0/giturlparse-0.17.0.tar.gz
+	sha256sums = 643b532dc78e39a96815fb89a45af85b39d054bf57b78accb85c2f794af71516
 
 pkgname = python-giturlparse

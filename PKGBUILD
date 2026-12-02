@@ -3,7 +3,7 @@
 
 pkgname=python-giturlparse
 _pyname=giturlparse
-pkgver=0.16.0
+pkgver=0.17.0
 pkgrel=1
 pkgdesc='A Git URL parsing module (supports parsing and rewriting)'
 url="https://github.com/nephila/$_pyname"
@@ -14,7 +14,7 @@ makedepends=(python-{build,installer,wheel}
              python-setuptools)
 _archive="$_pyname-$pkgver"
 source=("$url/archive/refs/tags/$pkgver/$_archive.tar.gz")
-sha256sums=('d28f878732f3abfb6ffe8490d6c9c9b80c4381a89b7e52a1ac802232c1e08ca5')
+sha256sums=('643b532dc78e39a96815fb89a45af85b39d054bf57b78accb85c2f794af71516')
 
 build() {
 	cd "$_archive"
