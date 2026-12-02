@@ -1,5 +1,5 @@
 pkgname=bitchord-desktop-bin
-pkgver=1.10.2beta1
+pkgver=1.10.2rc1
 pkgrel=1
 pkgdesc="Aesthetic YouTube Music desktop player with lossless audio, lyrics, and spectrum inspector"
 arch=('x86_64')
@@ -23,12 +23,12 @@ provides=('bitchord')
 conflicts=('bitchord')
 options=('!strip')
 source_x86_64=(
-    "BitChord-1.10.2-beta.1-linux-x64.tar.gz::https://github.com/efzynx/BitChord-Desktop/releases/download/v1.10.2-beta.1/BitChord-1.10.2-beta.1-linux-x64.tar.gz"
+    "BitChord-1.10.2-rc.1-linux-x64.tar.gz::https://github.com/efzynx/BitChord-Desktop/releases/download/v1.10.2-rc.1/BitChord-1.10.2-rc.1-linux-x64.tar.gz"
     "bitchord.desktop"
     "bitchord.png"
 )
 sha256sums_x86_64=(
-    '0bf34a95e2d99e36594ce1f9beb83396dc362294dbc89483dd9769a1742fe15d'
+    '1c7476a871a4442757ebdc24fdbefe68f37a940ab627307c0a60f5f190d2ee31'
     '49260a7602c56d6eed99819fcc69409b66c7cd30065bab552659c1fe89ba9fb6'
     '9b158be1d5a6f9350a922e8fe7a1ddccf870f36605897160cf51b3d184f1c4cf'
 )
@@ -36,6 +36,11 @@ sha256sums_x86_64=(
 package() {
     install -dm755 "${pkgdir}/opt/bitchord"
     cp -a "${srcdir}/BitChord/." "${pkgdir}/opt/bitchord/"
+    CFG_FILE="${pkgdir}/opt/bitchord/lib/app/BitChord.cfg"
+    if [ -f "$CFG_FILE" ]; then
+        grep -Ev '^java-options=(-Xms|-Xmx|-XX:\+UseG1GC|-XX:\+UseStringDeduplication|-XX:G1PeriodicGC|-XX:MaxGCPauseMillis|-XX:SoftRefLRUPolicyMSPerMB|-Xshare:)' "$CFG_FILE" > "${CFG_FILE}.tmp"
+        mv "${CFG_FILE}.tmp" "$CFG_FILE"
+    fi
 
     chmod 755 "${pkgdir}/opt/bitchord/bin/BitChord"
     if [ -f "${pkgdir}/opt/bitchord/bin/party-server" ]; then
@@ -47,7 +52,21 @@ package() {
     fi
 
     install -dm755 "${pkgdir}/usr/bin"
-    ln -s /opt/bitchord/bin/BitChord "${pkgdir}/usr/bin/bitchord"
+    cat > "${pkgdir}/usr/bin/bitchord" <<'WRAPPER'
+#!/bin/sh
+PROFILE_FILE="${XDG_DATA_HOME:-$HOME/.local/share}/bitchord/jvm-profile.flags"
+DEFAULT_JVM_FLAGS="-Xms64m -Xmx768m -XX:+UseG1GC -XX:MaxGCPauseMillis=25 -Xshare:auto"
+JVM_PROFILE_FLAGS="$DEFAULT_JVM_FLAGS"
+if [ -f "$PROFILE_FILE" ]; then
+    CUSTOM_FLAGS="$(cat "$PROFILE_FILE" 2>/dev/null || true)"
+    if [ -n "$CUSTOM_FLAGS" ]; then
+        JVM_PROFILE_FLAGS="$CUSTOM_FLAGS"
+    fi
+fi
+export JAVA_TOOL_OPTIONS="$JVM_PROFILE_FLAGS ${JAVA_TOOL_OPTIONS:-}"
+exec /opt/bitchord/bin/BitChord "$@"
+WRAPPER
+    chmod 755 "${pkgdir}/usr/bin/bitchord"
 
     install -Dm644 "${srcdir}/bitchord.desktop" "${pkgdir}/usr/share/applications/bitchord.desktop"
     install -Dm644 "${srcdir}/bitchord.png" "${pkgdir}/usr/share/icons/hicolor/512x512/apps/bitchord.png"
