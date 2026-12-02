@@ -1,6 +1,6 @@
 pkgbase = pipdeptree
 	pkgdesc = Command line utility to show dependency tree of Python packages
-	pkgver = 4.2.16
+	pkgver = 4.2.18
 	pkgrel = 1
 	url = https://github.com/tox-dev/pipdeptree
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = pipdeptree
 	depends = python-nab
 	depends = python-nab-index
 	depends = python-nab-project
-	source = pipdeptree-4.2.16.tar.gz::https://github.com/tox-dev/pipdeptree/archive/refs/tags/4.2.16.tar.gz
-	sha256sums = ee5234e8292988b556b36d111028f912808a4e6cd9783ead3fe93cca0a4dfba1
+	source = pipdeptree-4.2.18.tar.gz::https://github.com/tox-dev/pipdeptree/archive/refs/tags/4.2.18.tar.gz
+	sha256sums = d670951838cf084cf582876b8a55663cee14f7b23552dfbea0386f29f553bcb3
 
 pkgname = pipdeptree
