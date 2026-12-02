@@ -1,6 +1,6 @@
 pkgbase = deltoids-bin
 	pkgdesc = Tools for reviewing code in the agentic era
-	pkgver = 0.20.0
+	pkgver = 0.21.0
 	pkgrel = 1
 	url = https://github.com/juanibiapina/deltoids
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = deltoids-bin
 	provides = deltoids
 	conflicts = deltoids
 	options = !strip
-	source_x86_64 = deltoids-x86_64-0.20.0.tgz::https://github.com/juanibiapina/deltoids/releases/download/v0.20.0/deltoids-cli-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 544cdfe8fb75071748da0ab92aa0bd9bf278243dcf2e0b01a72ff6940cb8f148
-	source_aarch64 = deltoids-aarch64-0.20.0.tgz::https://github.com/juanibiapina/deltoids/releases/download/v0.20.0/deltoids-cli-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 219065a627de3e001b5a63d72ffaec3bbf9eaeebc3a945d903c666513db3d226
+	source_x86_64 = deltoids-x86_64-0.21.0.tgz::https://github.com/juanibiapina/deltoids/releases/download/v0.21.0/deltoids-cli-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 5896fee035175e31032d62af20fa86ed76b97e826346440a4959e4481ee0f116
+	source_aarch64 = deltoids-aarch64-0.21.0.tgz::https://github.com/juanibiapina/deltoids/releases/download/v0.21.0/deltoids-cli-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 2a743110e233527f933a5f18db79cf89e1f3daefa2c19959f5844e69a3832e66
 
 pkgname = deltoids-bin
