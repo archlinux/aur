@@ -1,0 +1,25 @@
+pkgbase = pairfree-bin
+	pkgdesc = Control settings of wireless earbuds and headphones (noise control, equalizer, touch controls) from many brands
+	pkgver = 0.23.0
+	pkgrel = 1
+	url = https://github.com/Omega-Destroyer/PairFree
+	arch = x86_64
+	license = GPL-3.0-only
+	depends = bluez
+	depends = bluez-libs
+	depends = cairo
+	depends = glib2
+	depends = gtk4
+	optdepends = libpulse: pactl, required for the hearing and seal tests, and paplay for test tones
+	optdepends = pipewire: pw-play for test tones
+	optdepends = alsa-utils: aplay for test tones
+	optdepends = zenity: import and export equalizer profiles (GTK)
+	optdepends = kdialog: import and export equalizer profiles (KDE)
+	provides = pairfree
+	conflicts = pairfree
+	options = !strip
+	options = !debug
+	source = pairfree-bin-0.23.0.tar.gz::https://github.com/Omega-Destroyer/PairFree/releases/download/v0.23.0/PairFree-0.23.0-linux-x86_64.tar.gz
+	sha256sums = 575da0ed37782962fe5ee8ce4046719c3e63536e14eaa01ed561a6b1aa139f52
+
+pkgname = pairfree-bin
