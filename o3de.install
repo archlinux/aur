@@ -1,4 +1,4 @@
-_engver=26.05
+_engver=26.10
 
 o3de_python_install() {
     # Try to get local user
