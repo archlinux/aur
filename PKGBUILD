@@ -8,7 +8,7 @@
 # nitid-cli).
 
 pkgname=nitid-bin
-pkgver=0.12.1
+pkgver=0.12.2
 pkgrel=1
 pkgdesc='Video player that sharpens and smooths video on NVIDIA RTX: AI upscaling, frame generation, DLSS (prebuilt: nitid, nitid-qt, nitid-cli)'
 arch=(x86_64)
@@ -17,9 +17,8 @@ license=(MIT LGPL-2.1-or-later LGPL-3.0-only LicenseRef-NVIDIA-RTX-SDK)  # Nitid
 # What the tarball takes from the system (packaging/linux/check-deps.sh); the rest is bundled
 depends=(nvidia-utils vulkan-icd-loader glibc libgcc libstdc++ bash zlib fontconfig freetype2 libxkbcommon wayland
          libxcb xcb-util-cursor xcb-util-image xcb-util-keysyms xcb-util-renderutil xcb-util-wm libxkbcommon-x11 libx11
-         hicolor-icon-theme nitid-vfx-runtime)
-optdepends=('nitid-dlss-runtime: DLSS upscaling and DLSS frame generation'
-            'v4l2loopback-dkms: the virtual camera (Nitid as a webcam)'
+         hicolor-icon-theme nitid-vfx-runtime nitid-dlss-runtime)
+optdepends=('v4l2loopback-dkms: the virtual camera (Nitid as a webcam)'
             'v4l2loopback-utils: add a "Nitid Camera" device without reloading the driver'
             'polkit: password prompt to set up the virtual camera'
             'xdg-desktop-portal: enhancing a screen or window (screen capture)'
@@ -28,7 +27,7 @@ provides=("nitid=$pkgver" "nitid-qt=$pkgver" "nitid-cli=$pkgver")
 conflicts=(libnitid nitid nitid-qt nitid-cli)
 options=(!strip !debug)  # the libraries stay exactly as released and tested
 source=("https://github.com/GearHead87/Nitid/releases/download/v$pkgver/nitid-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('2dc83c5cf42c3666d0b6e7837bdd5580687f204630bea75b9d4f86d2f5ac2d4a')
+sha256sums=('dc23b25a05db4f67ef0001ceee51d757b215f1be5a2cdb47efd9a21dfe131c63')
 
 package() {
   local top="nitid-$pkgver-linux-x86_64"
