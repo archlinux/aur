@@ -6,9 +6,6 @@ pkgrel=4
 pkgdesc='自用维护：开源 clean-room 版 Figma 替代（界面设计），上游 storytold/figcraft'
 arch=('x86_64')
 url='https://getartcraft.com/apps/figcraft'
-# GitHub 下载加速镜像；换镜像可 makepkg GH_MIRROR=https://另一镜像/
-_gh_mirror="${GH_MIRROR:-https://ghfast.top/}"
-_gh_mirror="${_gh_mirror%/}/"
 license=('MIT' 'Apache')
 provides=("figcraft=$pkgver")
 conflicts=('figcraft' 'figcraft-bin' 'figcraft-git' 'ai.storyteller.figcraft')
@@ -26,7 +23,7 @@ optdepends=('alsa-lib: sound support'
             'vulkan-driver: GPU rendering through Vulkan'
             'xdg-desktop-portal: native desktop integration and file dialogs'
             'cups: printing support')
-source=("${_gh_mirror}https://github.com/storytold/figcraft/releases/download/v${pkgver}/figcraft-${pkgver}-linux-x86_64.pkg.tar.zst")
+source=("https://github.com/storytold/figcraft/releases/download/v${pkgver}/figcraft-${pkgver}-linux-x86_64.pkg.tar.zst")
 sha256sums=('4424c2862834e1904fa8ac8212e11d881a1d57d0b8551b14b4cd0cde8973e695')
 
 package() {
