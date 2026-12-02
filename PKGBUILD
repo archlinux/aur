@@ -37,7 +37,7 @@ sha256sums_x86_64=('4419d90c36185b58842e6fab7a3af2ea53811e40aaa546fd56803da0dd2c
 prepare() {
 	cd "${srcdir}/" || exit
 
-	rm -rf git && git clone -n --depth=1 --filter=tree:0 "${_ghurl}" git
+	rm -rf git && git clone -q -n --depth=1 --filter=tree:0 --branch "${_gitversion}" "${_ghurl}" git
 
 	cd git && git sparse-checkout set --no-cone /docs && git checkout
 
