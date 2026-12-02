@@ -1,0 +1,24 @@
+pkgbase = zar
+	pkgdesc = Modern archive format with fast parallel compression, history, and FUSE mounting (prebuilt binaries)
+	pkgver = 0.18.0
+	pkgrel = 1
+	url = https://github.com/brmmm3/zar-rs
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	license = Apache-2.0
+	depends = gcc-libs
+	depends = glibc
+	depends = libxcb
+	options = !strip
+	options = !debug
+	source = zar-LICENSE-APACHE-0.18.0::https://raw.githubusercontent.com/brmmm3/zar-rs/master/LICENSE-APACHE
+	source = zar-LICENSE-MIT-0.18.0::https://raw.githubusercontent.com/brmmm3/zar-rs/master/LICENSE-MIT
+	sha256sums = cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+	sha256sums = aa1b8e2f356b68e07ff390cdfc9c7312c9d5490070b38e186a4458726a4b2a50
+	source_x86_64 = zar-rs-0.18.0-x86_64.tar.gz::https://github.com/brmmm3/zar-rs/releases/download/0.18.0/zar-rs-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 5741561472e61d9782fe22c6b04d20a4ce8fa032910cfdccb16ca42227f8ccfe
+	source_aarch64 = zar-rs-0.18.0-aarch64.tar.gz::https://github.com/brmmm3/zar-rs/releases/download/0.18.0/zar-rs-linux-aarch64.tar.gz
+	sha256sums_aarch64 = b68fc6293242951cdf14d4ff758f48000918f3a7586f6f397befa3974a79e033
+
+pkgname = zar

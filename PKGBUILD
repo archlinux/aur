@@ -1,0 +1,33 @@
+# Maintainer: Sebastian Korotkiewicz <skorotkiewicz@gmail.com>
+pkgname=zar
+pkgver=0.18.0
+pkgrel=1
+pkgdesc='Modern archive format with fast parallel compression, history, and FUSE mounting (prebuilt binaries)'
+arch=('x86_64' 'aarch64')
+url='https://github.com/brmmm3/zar-rs'
+license=('MIT' 'Apache-2.0')
+depends=('gcc-libs' 'glibc' 'libxcb')
+options=(!strip !debug)
+
+_tag="$pkgver"
+_release="$url/releases/download/$_tag"
+source=("zar-LICENSE-APACHE-$pkgver::https://raw.githubusercontent.com/brmmm3/zar-rs/master/LICENSE-APACHE"
+        "zar-LICENSE-MIT-$pkgver::https://raw.githubusercontent.com/brmmm3/zar-rs/master/LICENSE-MIT")
+source_x86_64=("zar-rs-$pkgver-x86_64.tar.gz::$_release/zar-rs-linux-x86_64.tar.gz")
+source_aarch64=("zar-rs-$pkgver-aarch64.tar.gz::$_release/zar-rs-linux-aarch64.tar.gz")
+sha256sums=('cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'
+            'aa1b8e2f356b68e07ff390cdfc9c7312c9d5490070b38e186a4458726a4b2a50')
+sha256sums_x86_64=('5741561472e61d9782fe22c6b04d20a4ce8fa032910cfdccb16ca42227f8ccfe')
+sha256sums_aarch64=('b68fc6293242951cdf14d4ff758f48000918f3a7586f6f397befa3974a79e033')
+
+package() {
+  cd "$srcdir/zar-rs-linux-$CARCH"
+
+  local binaries=(zarc zarg zarmount zarmcp zcopy)
+  for bin in "${binaries[@]}"; do
+    install -Dm755 "$bin" "$pkgdir/usr/bin/$bin"
+  done
+
+  install -Dm644 "$srcdir/zar-LICENSE-APACHE-$pkgver" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-APACHE"
+  install -Dm644 "$srcdir/zar-LICENSE-MIT-$pkgver" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-MIT"
+}
