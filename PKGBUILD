@@ -20,7 +20,7 @@ license=('Apache-2.0')
 
 provides=("${_appname}")
 
-makedepends=('zig')
+makedepends=('zig0.16')
 
 options=('!strip')
 
@@ -31,7 +31,7 @@ sha256sums_x86_64=('3952689b90e8e825befc757ec72a0a5e7884a7912e494402f9cda0796f1a
 build() {
 	cd "${srcdir}/${_appname}-${pkgver}" || exit
 
-	zig build --release=fast --prefix "outputs" --cache-dir "zig-cache" --global-cache-dir "zig-global-cache"
+	zig-0.16 build --release=fast --prefix "outputs" --cache-dir "zig-cache"
 }
 
 package() {
