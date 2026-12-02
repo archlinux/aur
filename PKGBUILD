@@ -1,7 +1,7 @@
 # Maintainer: Joël Müller <mail@joelmueller.ch>
 
 pkgname=dopeiptv
-pkgver=1.7.0
+pkgver=1.7.2
 pkgrel=1
 pkgdesc='Linux IPTV player with Xtream Codes, M3U, EPG, timeshift, recording and multiview'
 arch=('any')
@@ -41,7 +41,7 @@ source=(
     "dopeIPTV::git+https://github.com/slimture/dopeIPTV.git#tag=v${pkgver}"
 )
 
-sha256sums=('ff716f53aca67c3b6424c2f6ec226ef958bc2990089fa68b1064d4d9938c4415')
+sha256sums=('177f114604549f174ee1f3557acae03e0b7a983b24f8362e0cbe8da3a5e9fff2')
 
 build() {
     cd "${srcdir}/dopeIPTV"
