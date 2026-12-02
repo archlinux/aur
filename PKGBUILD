@@ -3,7 +3,7 @@
 # Contributor: Alexander F. Rødseth <xyproto@archlinux.org>
 
 pkgname=python-pyxel
-pkgver=3.0.3
+pkgver=3.0.5
 pkgrel=1
 pkgdesc='Retro game development environment'
 arch=('i686' 'x86_64')
@@ -13,7 +13,7 @@ depends=('gcc-libs' 'glibc' 'python' 'sdl2')
 optdepends=('pyinstaller')
 makedepends=('cargo-nightly' 'clang' 'patchelf' 'python-installer' 'python-maturin')
 source=("pyxel-$pkgver.tar.gz::https://github.com/kitao/pyxel/archive/v$pkgver.tar.gz")
-sha256sums=('c630905c5c971650b8a69aa000939f0fe9c6edfd3d01cb77092e7bd7baff74a7')
+sha256sums=('87d9777f1b2a058f1b38bdc98d5cdb4a2a3cdf4cae574b43d7e54b44fb2d3363')
 
 options=('!debug')
 
