@@ -1,7 +1,7 @@
 # Maintainer: Conrad Hoffmann <ch@bitfehler.net>
 
 pkgname=hare-ev
-pkgver=0.26.0.0
+pkgver=0.26.3.0
 pkgrel=1
 pkgdesc='Event loop for Hare'
 arch=('any')
@@ -9,7 +9,7 @@ url='https://git.sr.ht/~sircmpwn/hare-ev'
 license=('MPL-2.0')
 depends=('hare')
 source=("$pkgname-$pkgver.tar.gz::https://git.sr.ht/~sircmpwn/${pkgname}/archive/${pkgver}.tar.gz")
-b2sums=('295c9888ef73abaaa2ac1fe2a6134b78b2aa391e5a4b719b029984d2edd63cfd9b10364a5bfac910ca226fa83f91c3dfdf374e7f8db8dda7ada864b15e6f8c1e')
+b2sums=('eb32c9d6ed2b1a4ff38450fc96bdc7378cbc6affa3038e5edb9e0d7c58f22a9dbaabfd4fff91bfda13217e7b4f2acccd6bca4a34f2d5a5b212566e193333aad2')
 
 check() {
   cd "$pkgname-$pkgver"
