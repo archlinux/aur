@@ -1,7 +1,7 @@
 # Maintainer: illusory <becomeillusory@gmail.com>
 # 自用维护：仅信任官方 GitHub release 资产，sha256 锁定官方 SHA256SUMS.txt。
 pkgname=pdfcraft-private-bin
-pkgver=0.23.1
+pkgver=0.23.2
 pkgrel=4
 pkgdesc='自用维护：开源 clean-room 版 Adobe Acrobat 替代（PDF 阅读整理保护），上游 storytold/pdfcraft'
 arch=('x86_64')
@@ -24,7 +24,7 @@ optdepends=('alsa-lib: sound support'
             'xdg-desktop-portal: native desktop integration and file dialogs'
             'cups: printing support')
 source=("https://github.com/storytold/pdfcraft/releases/download/v${pkgver}/pdfcraft-${pkgver}-linux-x86_64.pkg.tar.zst")
-sha256sums=('b119ffd515790d58463dd64130f58b495749eaa4fe053bf1cccdc4c44202c1f5')
+sha256sums=('35c6894c9231c74b60a124ef5e88faff36b89b2a1355cb62bbeff8104f881706')
 
 package() {
   bsdtar -xf "$srcdir/pdfcraft-$pkgver-linux-x86_64.pkg.tar.zst" \
