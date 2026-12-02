@@ -45,7 +45,14 @@ check() {
   # writes_backup_once_and_restores_bytes is racy: backups are named with a
   # one-second timestamp (src/kanshi/config.rs), so its two writes get two
   # backups whenever slow fsyncs push them across a second boundary.
-  cargo test --frozen -- --skip kanshi::config::tests::writes_backup_once_and_restores_bytes
+  # The kanshi_* tests pick up the user's running kanshi daemon when its
+  # /proc/<pid>/environ is unreadable (src/kanshi/ctl.rs), e.g. because
+  # apparmor.d's makepkg profile denies ptrace read.
+  cargo test --frozen -- \
+    --skip kanshi::config::tests::writes_backup_once_and_restores_bytes \
+    --skip kanshi_engine_applies_the_generated_profile_and_keeps_it \
+    --skip kanshi_engine_turns_a_dark_head_on_before_reloading \
+    --skip kanshi_reload_failure_restores_the_previous_config
 }
 
 package() {
