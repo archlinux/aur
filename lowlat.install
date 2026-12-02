@@ -1,0 +1,32 @@
+post_install() {
+    cat <<'EOF'
+==> lowlat (Parsec 协议 Linux 被控端) 初始化步骤：
+  1. 登录 Parsec 账号并写入 /etc/lowlat/lowlatd.env（自动重启 lowlatd）：
+       sudo systemctl enable lowlatd.service
+       sudo lowlat-login --install
+  2. 在当前桌面用户下启用会话辅助与系统托盘服务（提供多屏布局、改分辨率、剪贴板与防息屏）：
+       systemctl --user enable --now lowlat-session.service lowlat-tray.service
+
+  提示：若需在 SDDM 登录界面即支持被控，可参考：
+       /usr/share/doc/lowlat/sddm-10-wayland.conf.example
+EOF
+}
+
+post_upgrade() {
+    cat <<'EOF'
+==> lowlat 已更新。为避免中断正在进行的远控会话，服务未自动重启。
+    请在方便时执行：
+      sudo systemctl try-restart lowlatd.service
+      systemctl --user try-restart lowlat-session.service lowlat-tray.service
+EOF
+}
+
+pre_remove() {
+    if [[ -d /run/systemd/system ]]; then
+        systemctl disable --now lowlatd.service 2>/dev/null || true
+    fi
+}
+
+post_remove() {
+    echo "==> 登录凭证如未清理，仍保留于 /etc/lowlat/lowlatd.env(.pacsave)；卸载前可通过 sudo lowlat-login --logout 吊销。"
+}
