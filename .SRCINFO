@@ -1,6 +1,6 @@
 pkgbase = omdrop-owl
 	pkgdesc = AirDrop radio backend for Omdrop on non-Broadcom Wi-Fi, on Owly
-	pkgver = 0.4.3
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/t4t5/owly
 	install = omdrop-owl.install
@@ -25,10 +25,10 @@ pkgbase = omdrop-owl
 	depends = python-pillow
 	depends = python-zeroconf
 	conflicts = brcmfmac-awdl-dkms
-	noextract = omdrop-owl-0.4.3.tar.gz
+	noextract = omdrop-owl-0.5.0.tar.gz
 	options = !lto
 	options = !debug
-	source = omdrop-owl-0.4.3.tar.gz::https://github.com/t4t5/owly/archive/refs/tags/v0.4.3.tar.gz
-	sha256sums = ee356a3b392f5e804f65eb06b576647284a4304fc4a0b03a647071d7d1c3bcf0
+	source = omdrop-owl-0.5.0.tar.gz::https://github.com/t4t5/owly/archive/refs/tags/v0.5.0.tar.gz
+	sha256sums = 899fa4c8a59781c07c3b9b992a2464564265c6e89abd61145a074eeb70f4fa7d
 
 pkgname = omdrop-owl
