@@ -15,7 +15,7 @@ depends=('unzip>=6.0')
 
 source=(
   "tml-$tmlver.zip::https://github.com/tModLoader/tModLoader/releases/download/v$tmlver/tModLoader.zip"
-  "tml-$tmlver-LICENSE"::"https://raw.githubusercontent.com/tModLoader/tModLoader/34c42cdbe34c8f7c4eff72d318710768acd31928/LICENSE"
+  "tml-$tmlver-LICENSE::https://raw.githubusercontent.com/tModLoader/tModLoader/34c42cdbe34c8f7c4eff72d318710768acd31928/LICENSE"
 )
 
 sha256sums=(
