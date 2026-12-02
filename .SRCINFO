@@ -1,6 +1,6 @@
 pkgbase = rox-player-bin
 	pkgdesc = Fast, composable music player written in rust (foobar2000 for the current year) (prebuilt binary)
-	pkgver = 1.36.3
+	pkgver = 1.36.4
 	pkgrel = 1
 	url = https://github.com/zealsprince/rox
 	arch = x86_64
@@ -21,13 +21,13 @@ pkgbase = rox-player-bin
 	optdepends = nvidia-utils: Vulkan support for Nvidia graphics
 	optdepends = libglvnd: OpenGL/EGL for the Milkdrop visualizer
 	optdepends = noto-fonts-cjk: fast drawing of Japanese, Chinese and Korean text
-	provides = rox-player=1.36.3
+	provides = rox-player=1.36.4
 	provides = rox
 	conflicts = rox-player
 	conflicts = rox-player-git
 	options = !strip
 	options = !debug
-	source = rox-player-bin-1.36.3.tar.gz::https://github.com/zealsprince/rox/releases/download/v1.36.3/rox-v1.36.3-linux-x86_64.tar.gz
-	sha256sums = 4e9130a3438550dbb836a250f17f8d9700a6633b42f2bf56df990579cbfd4382
+	source = rox-player-bin-1.36.4.tar.gz::https://github.com/zealsprince/rox/releases/download/v1.36.4/rox-v1.36.4-linux-x86_64.tar.gz
+	sha256sums = 54011a811ece45ac6f45e5f56ebc1e116eec4885dc124c9fd1aa5cea23b6b270
 
 pkgname = rox-player-bin
