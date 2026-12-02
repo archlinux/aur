@@ -10,9 +10,9 @@
 # /usr/share/miyu/packages/webui/；托盘照 /usr 摆好的整层拷进 /usr。`replaces` 只有 `pacman -Syu` 读同步库时用，-U 和 AUR 不用。
 
 pkgname=miyu-agent-desktop
-_version=2026.11.0-rc.8
-_web=2026.11.0-rc.8
-pkgver=2026.11.0rc8
+_version=2026.11.0-rc.9
+_web=2026.11.0-rc.9
+pkgver=2026.11.0rc9
 pkgrel=1
 pkgdesc="An agent harness that's user-friendly, RAM-efficient, good-looking and extensible."
 arch=('x86_64' 'aarch64')
@@ -30,12 +30,12 @@ source_x86_64=("miyu-core-${_version}-linux-x86_64.tar.gz::${_release}/miyu-core
 source_aarch64=("miyu-core-${_version}-linux-aarch64.tar.gz::${_release}/miyu-core-${_version}-linux-aarch64.tar.gz"
                 "miyu-webui-${_web}-linux-aarch64.tar.gz::${_release}/webui-${_web}-linux-aarch64.tar.gz"
                 "miyu-applet-${_version}-linux-aarch64.tar.gz::${_release}/miyu-applet-${_version}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('2eb6abe4e2f073134eb58e11d373c45ed770555876ad14d6d2ec72c5c612394e'
-                   '15a48b28bb170235e96b2d7b1ce4de4d9958e5597841f42142fe50f8da1ac428'
-                   '0e1870268064ff3902bd8d185ec4ea2f77b8c827323963c6e80e20de724ff199')
-sha256sums_aarch64=('5d45a6c53e6004d567f8b8746c86c20e4222cf0bd6521017f5e1affa7d32dd26'
-                    'd52f6d9fb6afab9171a4c50963520e7cf7c7084773de2bcff37355fc6109ca6b'
-                    '3903274a475aadb5a366a16ec649eefacd93d7a3698fce0bf2a04ade3bd7aa32')
+sha256sums_x86_64=('50424edc6563ca1d8b67e1505d902f04f0bf15467b6d3b057834de54cf7ab976'
+                   '0e1c1c2e41cd3bf07c31ddf5284b57cb8c8dd8acf2100d63871412712a117b99'
+                   '79462f9994345febeb2e62ac76467fc2c9b71b6ef0ef4578e188b9477e05a312')
+sha256sums_aarch64=('6a75a6ed22d617f7a495232c9b1c3ff113653f91b41e5841c41df29767234df6'
+                    'cc6a6075d50357a72ae9e73bad17104a66ce922ed2e6292aaad4fe59d5e12557'
+                    '43adc161d574dded9d308085512b09485a47a26bd90739a8c486e38d44b0b8c0')
 
 package() {
   local core="miyu-core-${_version}-linux-${CARCH}"
