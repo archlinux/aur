@@ -3,7 +3,7 @@
 # Gemini uses the system Electron runtime. The upstream application stays proprietary.
 pkgname=gemini-desktop-linux
 pkgver=1.24.6
-pkgrel=6
+pkgrel=7
 pkgdesc='Google Gemini desktop client for Linux with system Electron, Rust native integration, and Go local task connector'
 arch=('x86_64')
 url='https://github.com/xxnuo/gemini-desktop-linux'
@@ -39,6 +39,7 @@ prepare() {
 
   GEMINI_PKGVER="${pkgver}" node "${_src}/prepare.cjs" "${srcdir}/app" "${_src}/linux-patches.json"
   install -Dm644 "${_src}/linux.cjs" "${srcdir}/app/src/linux.cjs"
+  install -Dm644 "${_src}/linux-auth.cjs" "${srcdir}/app/src/linux-auth.cjs"
 
   cargo fetch --locked --manifest-path "${_src}/Cargo.toml" --target "${CARCH}-unknown-linux-gnu"
 }
@@ -65,6 +66,7 @@ check() {
 
   node --check "${srcdir}/app/src/main.js"
   node --check "${srcdir}/app/src/linux.cjs"
+  node --check "${srcdir}/app/src/linux-auth.cjs"
   (
     cd "${_src}/connector"
     CGO_ENABLED=0 GOPROXY=off GOCACHE="${srcdir}/go-cache" go test ./...
