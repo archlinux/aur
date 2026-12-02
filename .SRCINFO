@@ -1,6 +1,6 @@
 pkgbase = modelstudio-cli-bin
 	pkgdesc = Official Model Studio CLI for AI agent frameworks, exposing models, search, multimodal, and workflows as tool calls
-	pkgver = 2.14.1
+	pkgver = 2.15.0
 	pkgrel = 1
 	url = https://github.com/modelstudioai/cli
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = modelstudio-cli-bin
 	conflicts = modelstudio-cli-git
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/modelstudioai/cli/releases/download/v2.14.1/bl-2.14.1-linux-x64.tar.gz
-	sha256sums_x86_64 = 571e77a1cd68c3ee9ece40f1ef8e11882e6af6828705b0cee7a428ed53e2dc49
+	source_x86_64 = https://github.com/modelstudioai/cli/releases/download/v2.15.0/bl-2.15.0-linux-x64.tar.gz
+	sha256sums_x86_64 = 928c5adbfbfed8c37c9e73b2b72dad0dee93d372a02c636fdeee8bd8d19f8557
 
 pkgname = modelstudio-cli-bin
