@@ -2,7 +2,7 @@
 
 pkgname=grit-cli
 _pkgname=${pkgname%-cli}
-pkgver=0.5.1
+pkgver=0.5.33
 pkgrel=1
 pkgdesc='LLM coded port of git to Rust'
 url='https://grit-scm.com'
@@ -17,7 +17,7 @@ options=(!lto)
 conflicts=($_pkgname)
 _archive="$_pkgname-$pkgver"
 source=("$_archive.tar.gz::$_url/archive/v$pkgver.tar.gz")
-sha256sums=('3fc26f7e2e482d290f782b14c5f18c7842013317caf785ba84e9ff3d2a1c3eb8')
+sha256sums=('6bd4a60a797db60915a746e9ee79b7f58a393da3b123a842b2e765582815355d')
 
 _grit="target/release/$_pkgname"
 
