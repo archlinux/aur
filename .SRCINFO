@@ -1,25 +1,25 @@
 pkgbase = hledger-bin
 	pkgdesc = Easy-to-use command-line/curses/web plaintext accounting tool
-	pkgver = 1.52.4
+	pkgver = 2.0
 	pkgrel = 1
 	url = http://hledger.org
 	arch = x86_64
 	license = GPL-3.0-or-later
 	optdepends = asciinema: hledger demo support
-	source = hledger-1.52.4.1.tar.gz::https://github.com/simonmichael/hledger/releases/download/1.52.4/hledger-linux-x64.tar.gz
-	sha256sums = f76a2e4088e162b7658e43077502569d5a6fdacd219b19bfb9aab6588b69643a
+	source = hledger-2.0.1.tar.gz::https://github.com/simonmichael/hledger/releases/download/2.0/hledger-linux-x64.tar.gz
+	sha256sums = 59863ba8f20c9db697b152472a4f962322b62f368751a7ef9ba305ef77cffc70
 
 pkgname = hledger-bin
 	pkgdesc = Command-line interface for the hledger accounting system
-	provides = hledger=1.52.4
+	provides = hledger=2.0
 	conflicts = hledger
 
 pkgname = hledger-ui-bin
 	pkgdesc = Curses-style terminal interface for the hledger accounting system
-	provides = hledger-ui=1.52.4
+	provides = hledger-ui=2.0
 	conflicts = hledger-ui
 
 pkgname = hledger-web-bin
 	pkgdesc = Web-based user interface for the hledger accounting system
-	provides = hledger-web=1.52.4
+	provides = hledger-web=2.0
 	conflicts = hledger-web

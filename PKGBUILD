@@ -6,7 +6,7 @@ pkgname=(hledger-bin hledger-ui-bin hledger-web-bin)
 # patch release instead so as to avoid collisions in pacman's source cache.
 # However, I'm leaving the pkgver in place to avoid miscommunications with
 # upstream
-pkgver=1.52.4
+pkgver=2.0
 _pkgver="$pkgver".1
 pkgrel=1
 pkgdesc='Easy-to-use command-line/curses/web plaintext accounting tool'
@@ -18,7 +18,7 @@ _url=https://github.com/simonmichael/hledger
 source=(
     hledger-${_pkgver}.tar.gz::$_url/releases/download/${pkgver}/hledger-linux-x64.tar.gz
 )
-sha256sums=('f76a2e4088e162b7658e43077502569d5a6fdacd219b19bfb9aab6588b69643a')
+sha256sums=('59863ba8f20c9db697b152472a4f962322b62f368751a7ef9ba305ef77cffc70')
 
 _common_package() {
     _pkgname="$1"
@@ -30,7 +30,7 @@ _common_package() {
 }
 
 check() {
-    ./hledger test
+    ./hledger --test
 }
 
 package_hledger-bin() {
