@@ -4,7 +4,7 @@
 # pkgver is the Cargo.toml version with '-rc.N' written 'rcN' (pacman forbids '-');
 # scripts/bump-version.sh keeps them in step.
 pkgname=uq
-pkgver=0.3.56
+pkgver=0.3.57
 pkgrel=1
 _tag=${pkgver/rc/-rc.}
 # The uq-hyprland-pin this release's config/hypr/base.lua is tested with: equal to
@@ -15,7 +15,7 @@ pkgdesc="Themeable Hyprland desktop: shell, theme and layout daemon, CLI and bas
 arch=(x86_64)
 url="https://github.com/asafelobotomy/uq"
 license=(MIT)
-depends=("uq-hyprland-pin>=$_pin" dbus glib2 shared-mime-info qt6ct gcc-libs 'quickshell>=0.3.1' 'quickshell<0.4' brightnessctl upower systemd noto-fonts-emoji gnome-keyring
+depends=("uq-hyprland-pin>=$_pin" dbus glib2 shared-mime-info qt6ct gcc-libs 'quickshell>=0.3.1' 'quickshell<0.4' upower systemd noto-fonts-emoji gnome-keyring
   kirigami qqc2-desktop-style qt6-declarative kvantum polkit kcolorscheme kconfig
   plasma-integration papirus-icon-theme adw-gtk-theme inter-font ttf-jetbrains-mono
   xdg-desktop-portal-gtk libnotify hyprsunset libxkbcommon xkeyboard-config)
@@ -29,7 +29,6 @@ optdepends=(
   'kitty: terminal used where kyko is not installed'
   'bibata-cursor-theme: cursor theme used by every uQ theme'
   'wireplumber: volume keys and the Sound settings page'
-  'playerctl: media keys'
   'networkmanager: network status in the shell and the Network settings page'
   'scdr: CPU priorities for the focused app and builds (enable scdr-session; uQ starts it)'
   'tailscale: exit-node and VPN status in the shell'
@@ -44,7 +43,6 @@ optdepends=(
   'scale_tail: the Tailscale page and quick-settings tile'
   'reelo: the default media player, themed like uQ, with the Media player page'
   'greetd: the uQ login screen (run0 uqctl greeter enable)'
-  'kwallet-pam: unlock KDE Wallet at the uQ login screen'
   'networkmanager-openvpn: OpenVPN connections on the Network settings page'
   'sound-theme-freedesktop: the test sound on the Sound settings page'
   'xorg-xrandr: tells X11 apps which display is the main one'
@@ -64,7 +62,7 @@ backup=(etc/pam.d/uq-greetd etc/pam.d/uq-greeter etc/pam.d/uq-lock etc/pam.d/uq-
 # (so its checksum) can change. The release workflow uploads exactly this file and prints its sum.
 source=("$pkgname-$_tag.tar.gz::$url/releases/download/v$_tag/$pkgname-$_tag.tar.gz")
 # The release asset's sha256 for this tag; update it with pkgver at each release (docs/releasing.md).
-sha256sums=('54b080dd6cff17821de55a0c4ab3e78986bdaf497eb2d390f41fbe4995f5567e')
+sha256sums=('719e9cb6c8b8cdcf21cc73010af8c0f110d7f20b38db8a88861bd47c6148b471')
 
 conflicts+=('bindle<0.1.47' 'kyko<1.3.3' 'oysterav<0.5.0' 'uqbit<0.6.1' 'uqview<0.1.6')  # uq-compat: from uQ's compat/family.toml
 
