@@ -2,8 +2,8 @@
 # Contributor: Felix Yan <felixonmars@archlinux.org>
 
 pkgname=qt5-nemo-qml-plugin-configuration
-pkgver=0.2.10
-pkgrel=2
+pkgver=0.2.11
+pkgrel=1
 pkgdesc="Configuration plugin for Nemo Mobile (Qt5 version)"
 arch=('x86_64')
 url="https://github.com/sailfishos/nemo-qml-plugin-configuration"
@@ -11,7 +11,7 @@ license=('BSD-3-Clause')
 depends=('qt5-mlite' 'qt5-declarative')
 makedepends=('git')
 source=("git+https://github.com/sailfishos/nemo-qml-plugin-configuration.git#tag=$pkgver")
-sha512sums=('a485793282b8f50b284e347a02b0ffbab42210573bd1bb61b68d0146d7e7277447bd74b311835a2633d2e98a6f8ead823c7d8330eb5318837b2280840609fda3')
+sha512sums=('883415f751e688ed29c8fb04dec1d328ce5acaa14d6b7be440672261c100892a24b40daecb298065ea574760b423487a8d103d946fb1c24bd792d078065cfcef')
 
 build() {
   cd nemo-qml-plugin-configuration
