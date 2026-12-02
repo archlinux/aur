@@ -1,17 +1,22 @@
 # Maintainer: Johan Brandhorst <johan.brandhorst at gmail dot com>
 pkgname=tinygo-bin
 pkgver=0.45.0
-pkgrel=1
+pkgrel=2
 epoch=
 pkgdesc='TinyGo - Go for small spaces'
 arch=('x86_64')
 url='https://tinygo.org'
 license=('BSD-3-Clause AND Apache-2.0 WITH LLVM-exception')
-depends=('go>=1.25.0')
-optdepends=('avr-gcc: Arduino Uno support'
-            'avrdude: Arduino Uno support'
-            'openocd: BBC Micro:bit support'
-            'arm-none-eabi-gdb: tinygo gdb support'
+depends=('go>=2:1.26.0')
+optdepends=('avrdude: flashing AVR/Arduino boards'
+            'openocd: flashing and debugging embedded targets'
+            'arm-none-eabi-gdb: tinygo gdb support for ARM targets'
+            'avr-gdb: tinygo gdb support for AVR targets'
+            'gdb: tinygo gdb support'
+            'lldb: tinygo lldb support'
+            'dfu-util: flashing DFU-based boards'
+            'probe-rs: flashing and debugging probe-rs targets'
+            'wasmtime: running and testing WASI WebAssembly binaries'
 )
 provides=('tinygo')
 conflicts=('tinygo')
