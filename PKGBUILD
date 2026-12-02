@@ -6,9 +6,6 @@ pkgrel=4
 pkgdesc='自用维护：开源 clean-room 版 Adobe Lightroom 替代（照片管理与 raw），上游 storytold/lightcraft'
 arch=('x86_64')
 url='https://getartcraft.com/apps/lightcraft'
-# GitHub 下载加速镜像；换镜像可 makepkg GH_MIRROR=https://另一镜像/
-_gh_mirror="${GH_MIRROR:-https://ghfast.top/}"
-_gh_mirror="${_gh_mirror%/}/"
 license=('MIT' 'Apache')
 provides=("lightcraft=$pkgver")
 conflicts=('lightcraft' 'lightcraft-bin' 'lightcraft-git' 'ai.storyteller.lightcraft')
@@ -26,7 +23,7 @@ optdepends=('alsa-lib: sound support'
             'vulkan-driver: GPU rendering through Vulkan'
             'xdg-desktop-portal: native desktop integration and file dialogs'
             'cups: printing support')
-source=("${_gh_mirror}https://github.com/storytold/lightcraft/releases/download/v${pkgver}/lightcraft-${pkgver}-linux-x86_64.pkg.tar.zst")
+source=("https://github.com/storytold/lightcraft/releases/download/v${pkgver}/lightcraft-${pkgver}-linux-x86_64.pkg.tar.zst")
 sha256sums=('71693a5116b454946cf1e5a215bfad1fbfef146754e1e84088e0b63129de63c8')
 
 package() {
