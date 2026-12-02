@@ -1,6 +1,6 @@
 # Maintainer: Matt Pharoah <mtpharoah@gmail.com>
 pkgname=parallel-launcher
-pkgver=9.0.6
+pkgver=9.1.0
 pkgrel=1
 epoch=
 pkgdesc='Modern N64 Emulator'
@@ -25,6 +25,7 @@ depends=(
 	'fuse'
 	'noto-fonts'
 	'udisks2'
+	'wayland'
 	'zlib'
 )
 makedepends=(
@@ -42,9 +43,9 @@ backup=()
 options=()
 install='parallel-launcher.install'
 changelog='parallel-launcher.changelog'
-source=('https://gitlab.com/-/project/22150690/uploads/6792e1ad9696716848435abdb7a75b4e/parallel-launcher-9.0.6.tar.gz')
+source=('https://gitlab.com/-/project/22150690/uploads/f88c2fba53c5f486e9fb1bd921ebb481/parallel-launcher-9.1.0.tar.gz')
 noextract=()
-sha256sums=('2c181e7a772669f0e722aebbdf427bf4def6f47c05210e5aa1a010f1fed28283')
+sha256sums=('c7b0eb2bdd50d60e7b84143bdf6ca70d23b2593b26aa20d6b9f155c7a5ffd22b')
 validpgpkeys=()
 
 build() {
