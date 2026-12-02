@@ -1,15 +1,16 @@
 # Maintainer: Daniel Kurdoghlian <daniel@pushingpixels.at>
 #
 # Built from source. CUDA comes from the system (packages cuda and nvidia-utils) and is never part of this package.
+# Builds both whisper.cpp (CUDA, default engine) and Parakeet TDT v3 (ONNX Runtime on CPU via onnxruntime-cpu).
 # whisper.cpp is compiled with the GPU architectures it picks by default: makepkg sets SOURCE_DATE_EPOCH, which turns
 # GGML_NATIVE off, so the build needs no GPU and runs on Turing (RTX 20xx) and newer. Every CMAKE_* and GGML_*
 # variable in the environment reaches whisper.cpp, for example CMAKE_CUDA_ARCHITECTURES=86 to build only for an
 # RTX 30xx, which is faster.
 
 pkgname=dictate
-pkgver=0.1.0
+pkgver=0.2.1
 pkgrel=1
-pkgdesc='Local live dictation for niri on Wayland (whisper.cpp, CUDA)'
+pkgdesc='Local live dictation for niri on Wayland (whisper.cpp CUDA, Parakeet ONNX)'
 arch=('x86_64')
 url='https://github.com/derblub/dictate'
 license=('GPL-3.0-or-later')
@@ -31,6 +32,7 @@ depends=(
   'libxkbcommon'
   'niri'
   'nvidia-utils'
+  'onnxruntime-cpu'
   'pango'
   'wayland'
 )
@@ -47,10 +49,12 @@ optdepends=(
   'tailscale: Tailscale probe in the Linux diagnosis'
   'lm_sensors: temperature probe in the Linux diagnosis'
 )
+conflicts=('dictate-cpu')
 install=dictate.install
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('f90ea1d31479265289f62a22323132aa649bbe3a3d97e4fd6d875bc3a5f4994d')
+# Updated by updpkgsums when tagging the release
+sha256sums=('eeb4dbf1b97f67f3e4e3ae9fba08eb3fd8dd20568306fa658304a40574dcb1ef')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -80,14 +84,14 @@ _build_env() {
 build() {
   cd "$pkgname-$pkgver"
   _build_env
-  cargo build --frozen --release
+  cargo build --frozen --release --features onnx
 }
 
 check() {
   cd "$pkgname-$pkgver"
   _build_env
   # Mock tests only; no test outside --ignored touches the GPU, the audio server or the running session
-  cargo test --frozen --release
+  cargo test --frozen --release --features onnx
 }
 
 package() {
@@ -114,6 +118,7 @@ package() {
   install -Dm644 noctalia/dictate.json.tmpl "$pkgdir/usr/share/dictate/dictate.json.tmpl"
 
   install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname" README.md CHANGELOG.md
+  install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname/docs" docs/systemd-hardening.md
 
   # License, third-party notices and the additional permission for NVIDIA CUDA (the header of every source file)
   install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE THIRD-PARTY-LICENSES.txt
