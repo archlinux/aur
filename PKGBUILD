@@ -2,7 +2,7 @@
 
 pkgname=nomadnet
 _name=${pkgname#python-}
-pkgver=1.5.1
+pkgver=1.5.2
 pkgrel=1
 pkgdesc="Off-grid, resilient mesh communication with strong encryption"
 arch=('any')
@@ -11,7 +11,7 @@ makedepends=('python-setuptools')
 url="https://reticulum.network/"
 license=('MIT')
 source=($pkgname-$pkgver::https://files.pythonhosted.org/packages/source/${_name::1}/${_name//-/_}/${_name//-/_}-$pkgver.tar.gz)
-sha256sums=('fc340de0f14b313ebfe81f07ac1c836a84077766308b73f2df358134b71deed6')
+sha256sums=('01cdd09d6db61bd01032637647f252762cb7b35f029682e8f0aa6d987a23cbd0')
 
 build() {
   cd "$srcdir/$_name-$pkgver"
