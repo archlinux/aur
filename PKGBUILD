@@ -1,6 +1,6 @@
 # Maintainer: juddisjudd <juddisjudd at users dot noreply dot github dot com>
 pkgname=bawkterm-bin
-pkgver=0.9.9
+pkgver=0.9.10
 pkgrel=1
 pkgdesc='SSH, SFTP, Docker and Remote Desktop client with an encrypted vault'
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('bawkterm')
 conflicts=('bawkterm')
 options=('!strip' '!debug')
 source=("bawkterm-${pkgver}.tar.gz::https://github.com/juddisjudd/bawkterm/releases/download/v${pkgver}/bawkterm-${pkgver}.tar.gz")
-sha256sums=('2ea2bf607c280fdafa8ff704457548f5b509211acd8cdb0e686f18e730732fdb')
+sha256sums=('6bd26787bcf41572b5bb15d9d0ab2a1d7a79cdc081fadce809767adc23c20f1d')
 
 package() {
   install -dm755 "${pkgdir}/opt/bawkterm"
