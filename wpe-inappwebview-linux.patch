@@ -1,6 +1,6 @@
 diff -ruN a/packages/flutter_inappwebview_linux/linux/in_app_webview/custom_platform_view.cc b/packages/flutter_inappwebview_linux/linux/in_app_webview/custom_platform_view.cc
---- a/packages/flutter_inappwebview_linux/linux/in_app_webview/custom_platform_view.cc	2026-10-22 00:40:49.000000000 +0800
-+++ b/packages/flutter_inappwebview_linux/linux/in_app_webview/custom_platform_view.cc	2026-10-22 03:27:18.100383050 +0800
+--- a/packages/flutter_inappwebview_linux/linux/in_app_webview/custom_platform_view.cc	2026-11-29 01:57:12.000000000 +0800
++++ b/packages/flutter_inappwebview_linux/linux/in_app_webview/custom_platform_view.cc	2026-12-02 19:26:52.626314692 +0800
 @@ -6,6 +6,7 @@
  
  #include "../utils/flutter.h"
@@ -9,19 +9,18 @@ diff -ruN a/packages/flutter_inappwebview_linux/linux/in_app_webview/custom_plat
  #include "inappwebview_egl_texture.h"
  #include "inappwebview_texture.h"
  
-@@ -75,6 +76,9 @@
-   if (!UseGLTextureEnvOverride()) {
-     return false;
-   }
-+  if (ShouldUseSoftwareRendering()) {
-+    return false;
-+  }
-   return IsOpenGLAvailable();
+@@ -81,7 +82,7 @@
+   // legacy FDO path keeps its existing EGL sharing behavior.
+   return false;
+ #else
+-  return UseGLTextureEnvOverride() && IsOpenGLAvailable();
++  return UseGLTextureEnvOverride() && !ShouldUseSoftwareRendering() && IsOpenGLAvailable();
+ #endif
  }
  }  // namespace
 diff -ruN a/packages/flutter_inappwebview_linux/linux/in_app_webview/in_app_webview_settings.cc b/packages/flutter_inappwebview_linux/linux/in_app_webview/in_app_webview_settings.cc
---- a/packages/flutter_inappwebview_linux/linux/in_app_webview/in_app_webview_settings.cc	2026-10-22 00:40:49.000000000 +0800
-+++ b/packages/flutter_inappwebview_linux/linux/in_app_webview/in_app_webview_settings.cc	2026-10-22 03:27:33.698838512 +0800
+--- a/packages/flutter_inappwebview_linux/linux/in_app_webview/in_app_webview_settings.cc	2026-11-29 01:57:12.000000000 +0800
++++ b/packages/flutter_inappwebview_linux/linux/in_app_webview/in_app_webview_settings.cc	2026-12-02 19:26:53.661411143 +0800
 @@ -401,11 +401,13 @@
    }
  
@@ -37,8 +36,8 @@ diff -ruN a/packages/flutter_inappwebview_linux/linux/in_app_webview/in_app_webv
    // Apply font antialias setting
    if (fontAntialias.has_value()) {
 diff -ruN a/packages/flutter_inappwebview_linux/linux/utils/software_rendering.cc b/packages/flutter_inappwebview_linux/linux/utils/software_rendering.cc
---- a/packages/flutter_inappwebview_linux/linux/utils/software_rendering.cc	2026-10-22 00:40:49.000000000 +0800
-+++ b/packages/flutter_inappwebview_linux/linux/utils/software_rendering.cc	2026-10-22 03:27:02.941968647 +0800
+--- a/packages/flutter_inappwebview_linux/linux/utils/software_rendering.cc	2026-11-29 01:57:12.000000000 +0800
++++ b/packages/flutter_inappwebview_linux/linux/utils/software_rendering.cc	2026-12-02 19:26:54.645502841 +0800
 @@ -1,5 +1,5 @@
  // Utility to detect if software rendering should be used
 -// This checks for VM environments where DMA-BUF/GPU acceleration may not work properly
@@ -125,3 +124,14 @@ diff -ruN a/packages/flutter_inappwebview_linux/linux/utils/software_rendering.c
    }
    
    return false;
+diff -ruN a/fushi/linux/runner/floating_lyric_window.cc b/fushi/linux/runner/floating_lyric_window.cc
+--- a/fushi/linux/runner/floating_lyric_window.cc	2026-11-29 01:57:12.000000000 +0800
++++ b/fushi/linux/runner/floating_lyric_window.cc	2026-12-02 19:53:07.766068633 +0800
+@@ -2,6 +2,7 @@
+ 
+ #include <dlfcn.h>
+ #include <fontconfig/fontconfig.h>
++#include <fontconfig/fcfreetype.h>
+ 
+ #ifdef GDK_WINDOWING_X11
+ #include <gdk/gdkx.h>

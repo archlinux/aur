@@ -11,23 +11,20 @@ depends=('gtk3' 'libkeybinder3' 'mpv' 'wpewebkit')
 makedepends=('clang' 'cmake' 'ninja' 'pkg-config' 'unzip' 'libwpe' 'wpebackend-fdo')
 optdepends=('qbittorrent: fallback torrent engine when the bundled libtorrent is unavailable')
 source=("https://github.com/hajisensai/Fushi/archive/refs/tags/v3.4.2.tar.gz#/fushi-3.4.2.tar.gz"
-        'https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.47.6-stable.tar.xz'
-        'fix-fushidicts-cstdint.patch'
+        'https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.0-stable.tar.xz'
         'wpe-inappwebview-linux.patch'
         'fushi.desktop')
 sha256sums=('0331cbda60eacac3d3ac6952da4efea6597dfb624779ecee9156c1a6d6c5c731'
-            'f1631b9c2c8b3529323db412b0d1beacf4a748f8783b0d7cf599a8fd5f461675'
-            '8334fd0a75f8cfdfff0873b3c9ae9f0d19acfffdf59c07d4cb4d95b1e3ed2391'
-            '6e4f78055d6279642240691b743f381ae855e1b241c9e4bc60d9ebb8b41845c8'
+            '6ea2d806fd57269ae783e6788e2a81fc26eaad782f1e0d0ff38623bb765ff9f5'
+            '4cb2b70a7d64cd5514980fea295a4b5b0a76736750287deec985d5a58af9729e'
             'c96cbc90cca94c8e7d661003e65b9206ae6f060a29f409e509f1f5b6393dc3ec')
 
 prepare() {
   cd "${srcdir}/Fushi-${pkgver}"
-  patch -p1 -i "${srcdir}/fix-fushidicts-cstdint.patch"
   patch -p1 -i "${srcdir}/wpe-inappwebview-linux.patch"
 }
 
-# Project is locked to Flutter 3.47.6 (the AUR flutter package is a different,
+# Project is locked to Flutter 3.50.0 (the AUR flutter package is a different,
 # older release), so the pinned SDK tarball is carried as a source. Dart SDK is
 # bundled in that tarball; everything else resolves via pub.
 #
