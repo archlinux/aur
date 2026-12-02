@@ -3,7 +3,7 @@
 # CI sets pkgver, _tag and the checksum for each stable release
 # (.github/scripts/aur-build.sh); what is here is only a starting point.
 pkgname=subtitld
-pkgver=26.12.02.1638
+pkgver=26.12.02.1703
 _tag=v26.12
 pkgrel=1
 pkgdesc="Professional subtitle editor and dubbing application"

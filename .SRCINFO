@@ -1,6 +1,6 @@
 pkgbase = subtitld
 	pkgdesc = Professional subtitle editor and dubbing application
-	pkgver = 26.12.02.1638
+	pkgver = 26.12.02.1703
 	pkgrel = 1
 	url = https://subtitld.org
 	arch = any
@@ -32,7 +32,7 @@ pkgbase = subtitld
 	depends = qt6-webengine
 	depends = qt6-websockets
 	depends = hicolor-icon-theme
-	source = subtitld-26.12.02.1638.tar.gz::https://github.com/Subtitld/subtitld/archive/refs/tags/v26.12.tar.gz
+	source = subtitld-26.12.02.1703.tar.gz::https://github.com/Subtitld/subtitld/archive/refs/tags/v26.12.tar.gz
 	sha256sums = 824dd23f4a77229d61d76877ae786070aaa3b6647eb9bfd6768708205934cf58
 
 pkgname = subtitld
