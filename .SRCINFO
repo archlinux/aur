@@ -1,6 +1,6 @@
 pkgbase = dbflux
 	pkgdesc = A fast, keyboard-first database client
-	pkgver = 0.11.1
+	pkgver = 0.12.0
 	pkgrel = 1
 	url = https://dbflux.dev
 	arch = x86_64
@@ -31,13 +31,13 @@ pkgbase = dbflux
 	depends = tree-sitter
 	depends = hicolor-icon-theme
 	validpgpkeys = B39EB98E8860DAFB05670073A614B7D25134987A
-	source_x86_64 = https://github.com/0xErwin1/dbflux/releases/download/v0.11.1/dbflux-linux-amd64.tar.gz
-	source_x86_64 = https://github.com/0xErwin1/dbflux/releases/download/v0.11.1/dbflux-linux-amd64.tar.gz.asc
-	sha256sums_x86_64 = ddf6bd82693c9971e64ce9bb89c8db71480f89f65d264ebfb24711e39cca5aef
+	source_x86_64 = https://github.com/0xErwin1/dbflux/releases/download/v0.12.0/dbflux-linux-amd64.tar.gz
+	source_x86_64 = https://github.com/0xErwin1/dbflux/releases/download/v0.12.0/dbflux-linux-amd64.tar.gz.asc
+	sha256sums_x86_64 = 38552065b94e226bef76a2ea889625ad44daf943de620a8c06df79d5caa5cac2
 	sha256sums_x86_64 = SKIP
-	source_aarch64 = https://github.com/0xErwin1/dbflux/releases/download/v0.11.1/dbflux-linux-arm64.tar.gz
-	source_aarch64 = https://github.com/0xErwin1/dbflux/releases/download/v0.11.1/dbflux-linux-arm64.tar.gz.asc
-	sha256sums_aarch64 = 6d6d6ff6d33fd4e7285796a5b0ac6a9fa91a7a595cf7a1ed029dffaa3530267f
+	source_aarch64 = https://github.com/0xErwin1/dbflux/releases/download/v0.12.0/dbflux-linux-arm64.tar.gz
+	source_aarch64 = https://github.com/0xErwin1/dbflux/releases/download/v0.12.0/dbflux-linux-arm64.tar.gz.asc
+	sha256sums_aarch64 = f46c5bee9765ac32f3d8e35f82afae83483c91ce058c12df020fadbe701414c2
 	sha256sums_aarch64 = SKIP
 
 pkgname = dbflux
