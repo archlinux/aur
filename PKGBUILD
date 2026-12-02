@@ -2,7 +2,7 @@
 # Builds soroi-setup from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-setup
 _app=soroi-setup
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="First-run setup for Soroi Desktop: installs the apps, writes the Hyprland autostart and binds, and sets one theme"
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ optdepends=('paru: install the apps from the AUR'
             'hyprland: autostart, binds and window rules')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('b1834b7791725281642cc9ddeeab56ab05d3f573037406747a11ae8846bb23ea')
+sha256sums=('fb54064e40cdd7190c3f417939db32ccd0b9cefb885fb6711d326090b739905f')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
