@@ -1,6 +1,6 @@
 # Maintainer: Shreyan Parajuli <shreyanparajuli@sysnefo.com>
 pkgname=vsrustium-bin
-pkgver=1.148.0
+pkgver=1.148.0.1
 pkgrel=1
 pkgdesc="Native Rust-based VS Code alternative"
 arch=('x86_64')
@@ -29,7 +29,7 @@ source=(
 )
 
 sha256sums=(
-    'c1787fb34bd8caedbef3b175df33bf610ec0781bd9a03075892222cb1eeaed60'
+    '1be27a8bcfcae8d69e559da9fd546f350fdb35f273ad663742fdd36f353b725f'
 )
 
 package() {
