@@ -3,7 +3,7 @@
 _pkgauthor=Lifailon
 _pkgname=lazyjournal
 pkgname=${_pkgname}-bin
-pkgver=0.8.7
+pkgver=0.8.8
 pkgrel=1
 pkgdesc='TUI for journalctl, file system logs, as well Docker and Podman containers for quick viewing and filtering with fuzzy find and regex support'
 
@@ -24,9 +24,9 @@ source=("LICENSE-${pkgver}::${_urlraw}/LICENSE"
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}::${url}/releases/download/${pkgver}/${_pkgname}-${pkgver}-${_barch[0]}")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}::${url}/releases/download/${pkgver}/${_pkgname}-${pkgver}-${_barch[1]}")
 sha256sums=('003691f02cd7daac075ce43b0934ee248498ad462a22c38a2e7eb1a0ff48393b'
-            '9c80212f0d9eff6f195bc9fb7282eece6aab0c9f7981c64e5d305bee051a18e4')
-sha256sums_x86_64=('e6f322d764450386ee24581965e9e3c4aad12b3fe926a9fcdc070619bc8d5b2b')
-sha256sums_aarch64=('45ac79b7c74bf5de19682f9dc1a769bdb136185f1cc9031de8c924a7d75ec83f')
+            '8d2d7e3b1d3bffd638a657eb63050d8f816e21da7b96f9e11eea9b290fa7830e')
+sha256sums_x86_64=('1b369a6359089c824137f68a5c8e2ab0222bad4d06950a5789593b67571d0f26')
+sha256sums_aarch64=('09f4c1d64ecfed2aeaf45af90a8b276a858a517ef8cff46a008cc610157e35e7')
 
 package() {
 	cd "${srcdir}/" || exit
