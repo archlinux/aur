@@ -1,7 +1,7 @@
 # Maintainer: Alex Oleshkevich <techsupport@investerra.ch>
 pkgbase=fastapi-lsp
 pkgname=fastapi-lsp
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="Language server for FastAPI and Starlette"
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ conflicts=('fastapi-lsp')
 
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/fastapi-lsp-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${url}/releases/download/v${pkgver}/fastapi-lsp-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('b7e7d0ecd2fcec5b3e77291409ed3e8e7b9bb93c8e1a5a4dd8bf73091ab0f7be')
-sha256sums_aarch64=('f6b8674ed103f11cccd7e2b50f134e6e91b9d6925b8d93ad66c6ee3d423a829d')
+sha256sums_x86_64=('8c3ac1a0787bb13d436a7a8d7af9ea476d972f9e3080bbfdcb543088c607c972')
+sha256sums_aarch64=('c7817d6f18b47a38d96b01ff215e5fa87585fe163d077339518511291b682dc2')
 
 package() {
     install -Dm755 "${srcdir}/fastapi-lsp" "${pkgdir}/usr/bin/fastapi-lsp"

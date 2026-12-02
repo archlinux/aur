@@ -1,6 +1,6 @@
 pkgbase = fastapi-lsp
 	pkgdesc = Language server for FastAPI and Starlette
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/alex-oleshkevich/fastapi-lsp
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = fastapi-lsp
 	license = MIT
 	provides = fastapi-lsp
 	conflicts = fastapi-lsp
-	source_x86_64 = fastapi-lsp-0.2.1-x86_64.tar.gz::https://github.com/alex-oleshkevich/fastapi-lsp/releases/download/v0.2.1/fastapi-lsp-v0.2.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = b7e7d0ecd2fcec5b3e77291409ed3e8e7b9bb93c8e1a5a4dd8bf73091ab0f7be
-	source_aarch64 = fastapi-lsp-0.2.1-aarch64.tar.gz::https://github.com/alex-oleshkevich/fastapi-lsp/releases/download/v0.2.1/fastapi-lsp-v0.2.1-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = f6b8674ed103f11cccd7e2b50f134e6e91b9d6925b8d93ad66c6ee3d423a829d
+	source_x86_64 = fastapi-lsp-0.2.2-x86_64.tar.gz::https://github.com/alex-oleshkevich/fastapi-lsp/releases/download/v0.2.2/fastapi-lsp-v0.2.2-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 8c3ac1a0787bb13d436a7a8d7af9ea476d972f9e3080bbfdcb543088c607c972
+	source_aarch64 = fastapi-lsp-0.2.2-aarch64.tar.gz::https://github.com/alex-oleshkevich/fastapi-lsp/releases/download/v0.2.2/fastapi-lsp-v0.2.2-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = c7817d6f18b47a38d96b01ff215e5fa87585fe163d077339518511291b682dc2
 
 pkgname = fastapi-lsp
