@@ -1,7 +1,7 @@
 # Maintainer: novica <nnovica@gmail.com>
 
 pkgname=ry
-pkgver=0.12.0 # renovate: datasource=github-releases depName=sims1253/ry
+pkgver=0.13.0 # renovate: datasource=github-releases depName=sims1253/ry
 pkgrel=1
 pkgdesc="A fast static checker for the R language, written in Rust"
 url="https://github.com/sims1253/ry"
@@ -33,4 +33,4 @@ package() {
   install -Dm644 "${srcdir}/${pkgname}-${pkgver}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
 
-sha512sums=('5a0b091b776944bb6b7352d082907f0248aa92f053ab108039be1f88805da2110883cdee44acf6c318957ad99fdae365adbde0be1f232681d1af109149ced3e0')
+sha512sums=('3178b3de5f3aff7546904d2a9ec9a5c72d6d856d03130e328dce3d9d358c070df0b2c4a5dabc4f20d633e2efaeca8c0f64a271a6769f4dfa6d5bf49dbaff8f3f')

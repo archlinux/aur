@@ -1,6 +1,6 @@
 pkgbase = ry
 	pkgdesc = A fast static checker for the R language, written in Rust
-	pkgver = 0.12.0
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://github.com/sims1253/ry
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = ry
 	conflicts = ry-bin
 	options = !lto
 	options = !debug
-	source = ry-0.12.0.tar.gz::https://github.com/sims1253/ry/archive/v0.12.0.tar.gz
-	sha512sums = 5a0b091b776944bb6b7352d082907f0248aa92f053ab108039be1f88805da2110883cdee44acf6c318957ad99fdae365adbde0be1f232681d1af109149ced3e0
+	source = ry-0.13.0.tar.gz::https://github.com/sims1253/ry/archive/v0.13.0.tar.gz
+	sha512sums = 3178b3de5f3aff7546904d2a9ec9a5c72d6d856d03130e328dce3d9d358c070df0b2c4a5dabc4f20d633e2efaeca8c0f64a271a6769f4dfa6d5bf49dbaff8f3f
 
 pkgname = ry
