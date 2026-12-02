@@ -1,6 +1,6 @@
 # Maintainer: zevaryx <zevaryx@gmail.com>
 pkgname=rettui-desktop-bin
-pkgver=2.1.0
+pkgver=2.1.1
 pkgrel=1
 pkgdesc="Reticulum client in a window of its own (rettui's web UI): LXMF messaging, NomadNet browsing and hosting, and RRC chat"
 arch=('x86_64' 'aarch64')
@@ -11,8 +11,8 @@ provides=('rettui-desktop')
 conflicts=('rettui-desktop')
 source_x86_64=("https://github.com/rettui-dev/rettui/releases/download/v${pkgver}/rettui-desktop-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("https://github.com/rettui-dev/rettui/releases/download/v${pkgver}/rettui-desktop-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('5ddb034ad0f81d5ec22626410b70441ceed3a30f4684e73ed328d03953244ee1')
-sha256sums_aarch64=('c9146d6d0ba8fe6aad32dbe28b02419f79027aa388a3c2ae347a559c8c2b6502')
+sha256sums_x86_64=('8184ded79ffbcfa82043e25df24f1c9d9d976c9316411c674737cdf5758b8368')
+sha256sums_aarch64=('dff076e37935e3bba921fc83e9a4207f4bfa40a8b5a8d7c4d31b886c02a395a0')
 
 package() {
   cd "rettui-desktop-v${pkgver}-${CARCH}-unknown-linux-gnu"
