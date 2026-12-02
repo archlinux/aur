@@ -2,7 +2,7 @@
 # Co-Maintainer: Leon Möller <jkhsjdhjs at totally dot rip>
 
 pkgname="nzbhydra2-nojava-bin"
-pkgver=9.3.4
+pkgver=9.4.0
 pkgrel=1
 pkgdesc="Search aggregator for newznab and torznab indexers."
 arch=('x86_64' 'aarch64')
@@ -25,8 +25,8 @@ sha256sums=('2fae64a1c5979d9f7b508f1e15d0f013b7cca1f2bbbdae56f546f4c362146b68'
             'a9ceeed2b50d55c5e554c0d4c615e855fe4d3889eb118e37908fa04ffb7cb003'
             '8f91eb4f98f7f5c11590b29b1394dfa7ca62ad115feeac4f402c9ac094fb925a'
             'd1c40c40c1ec75d37e8dec0b250179f6a88fedb49ad335ae53625e159a730019')
-sha256sums_x86_64=('39c98bffb2b56180cf6dd44461502c7307d4adaa09001637a13df2892d0abd6f')
-sha256sums_aarch64=('7c5934e2986eed36c4f4161e0d380548ca0d75f8c37fca2f171e4e836bc4c6d9')
+sha256sums_x86_64=('f2b267e0a6dcd05d3ed08b1b5b882eeeb438128998603c8afa0f9646e92d6ae6')
+sha256sums_aarch64=('1ca9b3e47445eda31496d01b75625862f2260e2c3fba0eb72a55e049a55eb1bd')
 
 package() {
     install -D -m 755 "${srcdir}/nzbhydra2.sh" "${pkgdir}/usr/bin/nzbhydra2"

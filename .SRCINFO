@@ -1,6 +1,6 @@
 pkgbase = nzbhydra2-nojava-bin
 	pkgdesc = Search aggregator for newznab and torznab indexers.
-	pkgver = 9.3.4
+	pkgver = 9.4.0
 	pkgrel = 1
 	url = https://github.com/theotherp/nzbhydra2
 	arch = x86_64
@@ -19,9 +19,9 @@ pkgbase = nzbhydra2-nojava-bin
 	sha256sums = a9ceeed2b50d55c5e554c0d4c615e855fe4d3889eb118e37908fa04ffb7cb003
 	sha256sums = 8f91eb4f98f7f5c11590b29b1394dfa7ca62ad115feeac4f402c9ac094fb925a
 	sha256sums = d1c40c40c1ec75d37e8dec0b250179f6a88fedb49ad335ae53625e159a730019
-	source_x86_64 = https://github.com/theotherp/nzbhydra2/releases/download/v9.3.4/nzbhydra2-9.3.4-amd64-linux.zip
-	sha256sums_x86_64 = 39c98bffb2b56180cf6dd44461502c7307d4adaa09001637a13df2892d0abd6f
-	source_aarch64 = https://github.com/theotherp/nzbhydra2/releases/download/v9.3.4/nzbhydra2-9.3.4-arm64-linux.zip
-	sha256sums_aarch64 = 7c5934e2986eed36c4f4161e0d380548ca0d75f8c37fca2f171e4e836bc4c6d9
+	source_x86_64 = https://github.com/theotherp/nzbhydra2/releases/download/v9.4.0/nzbhydra2-9.4.0-amd64-linux.zip
+	sha256sums_x86_64 = f2b267e0a6dcd05d3ed08b1b5b882eeeb438128998603c8afa0f9646e92d6ae6
+	source_aarch64 = https://github.com/theotherp/nzbhydra2/releases/download/v9.4.0/nzbhydra2-9.4.0-arm64-linux.zip
+	sha256sums_aarch64 = 1ca9b3e47445eda31496d01b75625862f2260e2c3fba0eb72a55e049a55eb1bd
 
 pkgname = nzbhydra2-nojava-bin
