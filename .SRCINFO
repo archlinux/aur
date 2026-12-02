@@ -1,7 +1,7 @@
 pkgbase = mujoco
 	pkgdesc = Multi-Joint dynamics with Contact. A general purpose physics simulator.
 	pkgver = 4.1.0
-	pkgrel = 5
+	pkgrel = 6
 	url = https://www.mujoco.org
 	arch = x86_64
 	license = Apache-2.0
