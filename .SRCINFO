@@ -1,6 +1,6 @@
 pkgbase = declutter-diff-bin
 	pkgdesc = A diff viewer for reviewing AI-written code that hides comments, tests, imports, logging
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/NikolajMosbaek/declutter-diff
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = declutter-diff-bin
 	provides = declutter-diff
 	conflicts = declutter-diff
 	options = !debug
-	source_x86_64 = declutter-diff-bin-0.2.0-x86_64.tar.xz::https://github.com/NikolajMosbaek/declutter-diff/releases/download/v0.2.0/declutter-diff-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = e208e20f5526223f54dedbda9871d838861cfa4cfc5dadbef388e3977419dbfd
-	source_aarch64 = declutter-diff-bin-0.2.0-aarch64.tar.xz::https://github.com/NikolajMosbaek/declutter-diff/releases/download/v0.2.0/declutter-diff-aarch64-unknown-linux-gnu.tar.xz
-	sha256sums_aarch64 = e806ba93aaed499d6c20af36a323f334f7e0759c66fbdb7e21cf4db57c638484
+	source_x86_64 = declutter-diff-bin-0.2.1-x86_64.tar.xz::https://github.com/NikolajMosbaek/declutter-diff/releases/download/v0.2.1/declutter-diff-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 9d5eeea09e0b77c27c72a30c6a727add927f23f704f4fc1d31fac704a4a6dd59
+	source_aarch64 = declutter-diff-bin-0.2.1-aarch64.tar.xz::https://github.com/NikolajMosbaek/declutter-diff/releases/download/v0.2.1/declutter-diff-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = a7c274e82d5ecbbf59b2e05e5f2610b4d6c036fe5c0811b094550013ee451613
 
 pkgname = declutter-diff-bin
