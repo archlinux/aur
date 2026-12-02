@@ -1,5 +1,5 @@
 #!/bin/sh
-# MiMo Desktop serialises its agent configuration into an oversized
-# environment string; see envguard.c for why every execve() then fails.
+# Launch through the fallback environment guard; see envguard.c for the
+# oversized configuration string it protects against.
 exec env LD_PRELOAD=/usr/lib/mimo-desktop-intl-bin/envguard.so \
   "/opt/Xiaomi MiMo AI/xiaomi-mimo-desktop-ai" "$@"
