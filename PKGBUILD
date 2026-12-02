@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=fastreeR
-_pkgver=2.4.0
+_pkgver=2.4.1
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -31,8 +31,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('bc9fe588a49fd31eb46e9de9ca74798b')
-b2sums=('e10309330be348c79d1946778c69364b71e1945415e230dd81041fdd3fb4be97478cb5dacc2f505ce8ea9b84814b24e0b09f9108098b13bca970e2a1cd3f3d55')
+md5sums=('50afeb2aa8bb436f8b3a77de6f91d9fe')
+b2sums=('2d1376ba240479eef5b67b36e30b527f77a302ee99732b35ea1382dcd0773a92d74eb8b0637b2b42da1383f5403accc3d3efe4ecdbdf28e6dce95e81cfc8de0d')
 
 build() {
   mkdir build
