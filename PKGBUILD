@@ -1,7 +1,7 @@
 # Maintainer: npil <npil>
 # Contributor: fossdd <fossdd@pwned.life>
 pkgname=lyrebird-proxy
-pkgver=0.10.0
+pkgver=0.10.1
 pkgrel=1
 pkgdesc="pluggable transport proxy for Tor, implementing obfs4"
 url="https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/lyrebird"
