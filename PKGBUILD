@@ -1,10 +1,10 @@
 # Maintainer: user827 <user827@users.noreply.github.com>
 
 pkgname=xaskpass
-pkgdesc="A lightweight passphrase dialog"
+pkgdesc="A lightweight passphrase dialog for Wayland and X11"
 url="https://github.com/user827/xaskpass.git"
-pkgver=2.6.0
-pkgrel=2
+pkgver=3.0.0
+pkgrel=1
 arch=('x86_64')
 license=('Apache-2.0')
 makedepends=('git' 'cargo' 'clang')
