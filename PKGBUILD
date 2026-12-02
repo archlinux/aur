@@ -1,7 +1,7 @@
 # Maintainer: jackssrt <jack at jackssrt dot com>
 pkgname="vellum-annotate"
 pkgver=1.0.0
-pkgrel=2
+pkgrel=3
 epoch=
 pkgdesc="Live screen annotation overlay for Wayland"
 arch=("any")
@@ -15,19 +15,20 @@ optdepends=()
 conflicts=('vellum')
 
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/v$pkgver.tar.gz"
-        "vellum.service")
+	"vellum.service")
 sha256sums=("fe998b3592e0f234ab666bfe367698b2d390a5cd5481665dce4e622952d2c2a7"
-            "26b34cdea49f98d028b8ada6d0386edbcc58bc54d041ec40fed3bdffc0cb86a5")
+	"26b34cdea49f98d028b8ada6d0386edbcc58bc54d041ec40fed3bdffc0cb86a5")
 
 build() {
 	# the tag archive extracts to vellum-$pkgver, which is neither the package
 	# name nor the crate name
 	cd "$srcdir/vellum-$pkgver"
-	cargo build --release --locked
+	CARGO_TARGET_DIR="$srcdir/vellum-$pkgver/target" CARGO_BUILD_TARGET_DIR="$srcdir/vellum-$pkgver/target" cargo build --release --locked
 }
 
 package() {
 	cd "$srcdir/vellum-$pkgver"
+	fish
 
 	install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/vellum"
 	install -Dm644 "$srcdir/vellum.service" "$pkgdir/usr/lib/systemd/user/vellum.service"
@@ -39,7 +40,7 @@ package() {
 	local docs=()
 	mapfile -t docs < <(find "target/release/build" -maxdepth 2 -type d -path '*/vellum-*/out' \
 		-exec test -f '{}/completions/vellum.bash' ';' -print)
-	if (( ${#docs[@]} != 1 )); then
+	if ((${#docs[@]} != 1)); then
 		echo "expected exactly one Vellum documentation directory, found ${#docs[@]}" >&2
 		return 1
 	fi

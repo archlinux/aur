@@ -1,7 +1,7 @@
 pkgbase = vellum-annotate
 	pkgdesc = Live screen annotation overlay for Wayland
 	pkgver = 1.0.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/greyxp1/vellum
 	arch = any
 	license = MIT
