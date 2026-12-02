@@ -1,6 +1,6 @@
 pkgbase = kanshi-gtk4-git
 	pkgdesc = Arrange displays on Wayland and save the layout as a kanshi profile
-	pkgver = 0.5.0.r0.g557b20b
+	pkgver = 0.6.0.r0.gbaef8b4
 	pkgrel = 1
 	url = https://github.com/grigio/kanshi-gtk4
 	arch = x86_64

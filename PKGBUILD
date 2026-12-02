@@ -3,7 +3,7 @@
 
 pkgname=kanshi-gtk4-git
 _pkgname=kanshi-gtk4
-pkgver=0.5.0.r0.g557b20b
+pkgver=0.6.0.r0.gbaef8b4
 pkgrel=1
 pkgdesc="Arrange displays on Wayland and save the layout as a kanshi profile"
 arch=('x86_64')
