@@ -1,6 +1,6 @@
 # Maintainer: Carsten König <carstenkoenig92@gmail.com>
 pkgname=elasticvue-bin
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=1
 pkgdesc="A free and open source gui for elasticsearch"
 arch=('x86_64')
@@ -14,7 +14,7 @@ source=("elasticvue-${pkgver}::https://github.com/cars10/elasticvue/releases/dow
         "elasticvue.desktop"
         "blue_96.png::https://raw.githubusercontent.com/cars10/elasticvue/master/src/assets/images/logo/blue_96.png")
 
-sha256sums=('d37f27b9adfc5f690830079b3b90b3c3c02ca97ff247ff05def64c08e00df30b'
+sha256sums=('84d3af1d1fae07cb81b7fff6a189a33e4a712b3846a483b6b678dac0d6088a56'
             'd5a7e0fed82f18ee51dac0258ba5070f145a18c4aa3235c0803afe1351043352'
             '81ea0848c8e3acaa6d1a45725494c3a9117517fda69dac3cda2e80a6e8af0e71')
 
