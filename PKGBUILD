@@ -1,8 +1,8 @@
 # Maintainer: Kewl <xrjy@nygb.rh.bet(rot13)>
 # Contributor: Emil Bay <archlinux@tixz.dk>
 pkgname=nethermind-ethereum-bin
-pkgver=2.2.2
-_commit=be201120
+pkgver=2.3.0
+_commit=8b187c8c
 pkgrel=1
 pkgdesc='A robust execution client for Ethereum node operators'
 arch=('x86_64' 'aarch64')
@@ -23,8 +23,8 @@ source_aarch64=(
   "https://github.com/NethermindEth/nethermind/releases/download/${pkgver}/nethermind-${pkgver}-${_commit}-linux-arm64.zip"
 )
 sha256sums=('e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118')
-sha256sums_x86_64=('ab37ee6900ca86db4209e8f44409897a32587b29084c19274cc54cf8b8e23d59')
-sha256sums_aarch64=('e7fe1dc3a104ef4ba4656a803802598d60c33490f6104cea53900d5a8bcde496')
+sha256sums_x86_64=('be8eb5b61df7f2fa9d8768ce8f412de9c12afb24f3484a44ff824ed9d3c4bfe1')
+sha256sums_aarch64=('5cfa46422d9cb351a1c07663fda9993998e20d7b2bd5c07eecef5088775f5ea0')
 
 prepare() {
   bsdtar -xf nethermind-${pkgver}-${_commit}-linux-*.zip
@@ -37,7 +37,6 @@ package() {
   find Data -type f -exec install -Dm644 {} "$pkgdir/usr/share/nethermind/{}" \;
   ln -s ../../share/nethermind/Data "$pkgdir/usr/lib/nethermind/Data"
   install -Dm644 NLog.config "$pkgdir/etc/nethermind/NLog.config"
-  install -Dm644 configs/* -t "$pkgdir/etc/nethermind/configs"
   install -Dm755 "$startdir/nethermind.sh" "$pkgdir/usr/bin/nethermind"
   ln -s nethermind "$pkgdir/usr/bin/Nethermind.Runner"
   install -Dm644 LICENSE-LGPL "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
