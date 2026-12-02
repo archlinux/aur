@@ -2,7 +2,7 @@
 
 pkgname=qt6-configqml
 _projname=configqml
-pkgver=0.5.6
+pkgver=0.5.7
 pkgrel=1
 pkgdesc="Layered configuration for Qt and QML"
 arch=('x86_64')
@@ -13,7 +13,7 @@ makedepends=('cmake')
 provides=("qt6-configqml=${pkgver}")
 conflicts=('qt6-configqml-git')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('9138579c904652c040f049f10320e2e6c0fab6ab3ee9babde3dfba3da233d2d6')
+sha256sums=('0610e21071c42dff649bfda1efb3d8e1d0e529483b6dcf1b27045c4d30aa511f')
 
 build() {
     cmake -B build -S "${srcdir}/${_projname}-${pkgver}" -G "Unix Makefiles" \

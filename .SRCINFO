@@ -1,6 +1,6 @@
 pkgbase = qt6-configqml
 	pkgdesc = Layered configuration for Qt and QML
-	pkgver = 0.5.6
+	pkgver = 0.5.7
 	pkgrel = 1
 	url = https://github.com/alexindigo/configqml
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = qt6-configqml
 	depends = libgcc
 	depends = libstdc++
 	depends = glibc
-	provides = qt6-configqml=0.5.6
+	provides = qt6-configqml=0.5.7
 	conflicts = qt6-configqml-git
-	source = qt6-configqml-0.5.6.tar.gz::https://github.com/alexindigo/configqml/archive/refs/tags/v0.5.6.tar.gz
-	sha256sums = 9138579c904652c040f049f10320e2e6c0fab6ab3ee9babde3dfba3da233d2d6
+	source = qt6-configqml-0.5.7.tar.gz::https://github.com/alexindigo/configqml/archive/refs/tags/v0.5.7.tar.gz
+	sha256sums = 0610e21071c42dff649bfda1efb3d8e1d0e529483b6dcf1b27045c4d30aa511f
 
 pkgname = qt6-configqml
