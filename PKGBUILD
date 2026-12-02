@@ -1,6 +1,6 @@
 # Maintainer: w568w <w568w at outlook dot com>
 pkgname=opencode-claude-auth
-pkgver=3.0.0
+pkgver=3.0.1
 pkgrel=1
 pkgdesc="Claude Code credential bridge plugin for opencode"
 arch=('any')
@@ -14,7 +14,7 @@ conflicts=("${pkgname}-debug")
 install=$pkgname.install
 
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('ce3e3d55a15ec0f01122453a4205be0e9fd95a9cc2b9ce855ff0092b144d5427')
+sha256sums=('96f80f7ff5a1c2e233d0a7b27c72864e7e578d6b37c462d6d88ab322fda1af25')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
