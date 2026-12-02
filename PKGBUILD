@@ -1,4 +1,4 @@
-# Maintainer: Snoopey <thomas@wrightconsulting.uk>
+# Maintainer: Snoopey <thomas at wrightconsulting dot uk>
 pkgname=omnigent-cli
 pkgver=0.23.0
 pkgrel=3
