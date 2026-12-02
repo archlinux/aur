@@ -1,8 +1,8 @@
 # Maintainer: Yusuf Aktepe <yusuf@yusufaktepe.com>
 
 pkgname=leaf-reader-bin
-pkgver=0.20.0
-pkgrel=2
+pkgver=0.20.1
+pkgrel=1
 pkgdesc="Read PDFs, markdown files and web articles in the terminal"
 arch=('x86_64' 'aarch64')
 url="https://github.com/DeepanshuMishraa/leaf"
@@ -24,10 +24,10 @@ source_aarch64=(
     "$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/leaf-aarch64-unknown-linux-gnu.tar.gz"
 )
 
-sha256sums=('f83ffeffbccda233267f83a3f2a56164d6ee7ba9f7f12f2d76190de053d4777b'
-            '3fa82485cf820a0efbfeacabd5c42a2399f760209a4113fe9c77f2c7d6e40bbf')
-sha256sums_x86_64=('b91d991e480c352de1ac43393e017909fcf8f1e46dcd1673c2197fc62149f59a')
-sha256sums_aarch64=('70281155aca2b00cb1e04655259fd5d0b8278ac21b6bc571beddc473be0a4c31')
+sha256sums=('c8f6f807fdadf5e5e834ccd1f36caa89d5d4535a2f28e42ae9012a2ed7c76a90'
+            '961a5587ac3f9906fda42a428d85327bf3ec5ea0b910a2dc17e25150cfdde21b')
+sha256sums_x86_64=('69e6e6527e87e80471b8b1bffdfc7e0d689b66e2e775793e46be5e64c908dbcd')
+sha256sums_aarch64=('57ebfac6acad7606eb56402c6c3093b1739e0f4546120c33c98e7608fa646cf5')
 
 package() {
     install -Dm755 "$srcdir/leaf" "$pkgdir/usr/bin/leaf"
