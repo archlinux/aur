@@ -2,7 +2,7 @@
 
 pkgname=viber-appimage
 pkgver=29.7.0.15
-pkgrel=2
+pkgrel=3
 pkgdesc="Cross-platform VoIP and instant messaging application (official AppImage)"
 arch=('x86_64')
 url="https://www.viber.com/"
@@ -15,7 +15,7 @@ options=('!strip' '!debug')
 # Versioned local filename so AUR helpers (yay/paru) never reuse a stale cached AppImage on pkgver bumps.
 source=("viber-${pkgver}.AppImage::https://download.cdn.viber.com/desktop/Linux/viber.AppImage")
 noextract=("viber-${pkgver}.AppImage")
-sha256sums=('SKIP')
+sha256sums=('a82bc7d8bc818918c20b5a4dc6d9d94433c8d75a2f0fa4637665e02b38462a48')
 
 # Derive pkgver from the AppImage's bundled desktop metadata so the package
 # version tracks upstream releases; makepkg re-runs this on every build.
