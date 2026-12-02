@@ -1,7 +1,7 @@
 # Maintainer: Aikawa Yataro <aikawayataro at protonmail dot com>
 
 pkgname=sourcegit
-pkgver=2026.24
+pkgver=2026.25
 pkgrel=1
 pkgdesc="GUI client for GIT users"
 arch=('x86_64')
@@ -13,7 +13,7 @@ makedepends=('dotnet-sdk-10.0' 'desktop-file-utils')
 
 source=("git+https://github.com/sourcegit-scm/$pkgname.git#tag=v$pkgver"
         "git+https://github.com/love-linger/AvaloniaEdit.git")
-sha256sums=('5b02ad8d8097d63341110fda01deffb17f83ba3e12f6c561cf98597e95419d5d'
+sha256sums=('2e1bc4dc7283dc88638987e4094b41652840c5dbb983a3af12580529de8a72e2'
             'SKIP')
 
 prepare() {
