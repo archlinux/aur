@@ -1,7 +1,7 @@
 # Maintainer: Victor Coscrato <vcoscrato@users.noreply.github.com>
 
 pkgname=speshell-git
-pkgver=r29.gf6acf4e
+pkgver=r31.gc4dbbc8
 pkgrel=1
 pkgdesc="A desktop shell built with Quickshell: a bar and its panels, a launcher, and animated themes"
 arch=('any')
@@ -11,6 +11,7 @@ depends=(
   'bash'
   'bluez'
   'coreutils'
+  'curl'
   'jq'
   'libnotify'
   'networkmanager'
@@ -73,9 +74,7 @@ build() {
 package() {
   cd speshell
 
-  # The shell as Quickshell loads it, with the themes and effects it ships; each
-  # effect reaches effects/common through a relative symlink. Its two commands find
-  # the shell through their links.
+  # Speshell's two commands find the shell through their links.
   install -d "$pkgdir/usr/share/speshell" "$pkgdir/usr/bin"
   cp -r shell/. "$pkgdir/usr/share/speshell/"
   ln -s ../share/speshell/speshell "$pkgdir/usr/bin/speshell"
@@ -86,15 +85,15 @@ package() {
   install -Dm644 shell/icons/tabler/LICENSE \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE.tabler-icons"
 
-  # The desktop entry; the user unit that runs Speshell and restarts it if it crashes;
-  # the units that copy a user's theme for the login screen, with the generator that
-  # finds their home; and the login screen's account and directories under
-  # /var/lib/speshell.
   install -Dm644 packaging/speshell.desktop "$pkgdir/usr/share/applications/speshell.desktop"
   install -Dm644 packaging/speshell.service "$pkgdir/usr/lib/systemd/user/speshell.service"
   install -Dm644 -t "$pkgdir/usr/lib/systemd/system" packaging/speshell-greeter-theme@.{path,service}
   install -Dm755 packaging/speshell-greeter-theme.generator \
     "$pkgdir/usr/lib/systemd/system-generators/speshell-greeter-theme"
-  install -Dm644 packaging/sysusers.conf "$pkgdir/usr/lib/sysusers.d/speshell.conf"
-  install -Dm644 packaging/tmpfiles.conf "$pkgdir/usr/lib/tmpfiles.d/speshell.conf"
+
+  # The login screen's account, declared as greetd declares it so that it exists before
+  # greetd is installed, and its one writable directory, owned by it.
+  install -d "$pkgdir"/usr/lib/{sysusers,tmpfiles}.d
+  echo 'u greeter - "greetd greeter user" - /bin/bash' >"$pkgdir/usr/lib/sysusers.d/speshell.conf"
+  echo 'd /var/lib/speshell/greeter 0755 greeter greeter -' >"$pkgdir/usr/lib/tmpfiles.d/speshell.conf"
 }

@@ -1,6 +1,6 @@
 pkgbase = speshell-git
 	pkgdesc = A desktop shell built with Quickshell: a bar and its panels, a launcher, and animated themes
-	pkgver = r29.gf6acf4e
+	pkgver = r31.gc4dbbc8
 	pkgrel = 1
 	url = https://github.com/vcoscrato/speshell
 	arch = any
@@ -11,6 +11,7 @@ pkgbase = speshell-git
 	depends = bash
 	depends = bluez
 	depends = coreutils
+	depends = curl
 	depends = jq
 	depends = libnotify
 	depends = networkmanager
