@@ -1,6 +1,6 @@
 pkgbase = allot
 	pkgdesc = Each project's share of your Claude plan, with a budget Claude Code respects
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://github.com/KazW/allot
 	install = allot.install
@@ -12,7 +12,7 @@ pkgbase = allot
 	depends = qt6-wayland
 	depends = libnotify
 	optdepends = claude-code: the sessions allot measures and budgets
-	source = allot-0.3.0.tar.gz::https://github.com/KazW/allot/archive/refs/tags/v0.3.0.tar.gz
-	sha256sums = 5f1403b5dd2cbd0db4017e39db1b42ad498cf97843cdc3f2e692ec8ffecbf037
+	source = allot-0.3.1.tar.gz::https://github.com/KazW/allot/archive/refs/tags/v0.3.1.tar.gz
+	sha256sums = 8ad3adbdf2d3761bb7df7b8cb20c853ea4a2458382bdae34a650258dd800a64f
 
 pkgname = allot
