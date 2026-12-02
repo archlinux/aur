@@ -1,5 +1,5 @@
 pkgname=mingw-w64-hdf5
-pkgver=2.2.0
+pkgver=2.3.0
 pkgrel=1
 arch=('any')
 pkgdesc="General purpose library and file format for storing scientific data (mingw-w64)"
@@ -9,7 +9,7 @@ depends=('mingw-w64-crt' 'mingw-w64-zlib' 'mingw-w64-libaec')
 makedepends=('mingw-w64-cmake' 'mingw-w64-wine')
 options=('!strip' '!buildflags' 'staticlibs')
 source=(https://github.com/HDFGroup/hdf5/releases/download/${pkgver}/hdf5-${pkgver}.tar.gz)
-sha256sums=('1a1ab8209b35586fbc1aa279ba76d102130b95badcb20ca329587219112d8c16')
+sha256sums=('cd462ef0578927ae75f9e010a806b0dd28f19152db2abf6919cb94f9d5b9b8b0')
 
 _architectures=${MINGW_W64_ARCHS:-x86_64-w64-mingw32}
 
@@ -34,14 +34,14 @@ build() {
       -DHDF5_BUILD_UTILS=OFF \
       -DH5_HAVE_VASPRINTF=0 \
       .
-    make -C build-${_arch}
+    cmake --build build-${_arch}
   done
 }
 
 package() {
+  cd "$srcdir/hdf5-${pkgver}"
   for _arch in $_architectures; do
-    cd "$srcdir/hdf5-${pkgver}/build-${_arch}"
-    make DESTDIR="${pkgdir}" install
+    DESTDIR="${pkgdir}" cmake --build build-${_arch} --target install
     rm -r "$pkgdir"/usr/${_arch}/share/
     ${_arch}-strip --strip-unneeded "$pkgdir"/usr/${_arch}/bin/*.dll
     ${_arch}-strip -g "$pkgdir"/usr/${_arch}/lib/*.a
