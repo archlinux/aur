@@ -1,7 +1,7 @@
 # Maintainer: Aki-nyan <aur@catgirl.link>
 
 pkgname=nextpnr-machxo2-nightly
-pkgver=20261201_nextpnr_0.11.1_138_g188bf1ca
+pkgver=20261202_nextpnr_0.11.1_144_g2b232794
 pkgrel=1
 epoch=1
 pkgdesc="nextpnr portable FPGA place and route tool - for machxo2"
@@ -26,7 +26,7 @@ conflicts=(
 replaces=()
 provides=("nextpnr-machxo2=$(cut -d _ -f 3 <<< "${pkgver}")")
 source=(
-	"nextpnr::git+https://github.com/YosysHQ/nextpnr.git#commit=188bf1ca"
+	"nextpnr::git+https://github.com/YosysHQ/nextpnr.git#commit=2b232794"
 )
 sha256sums=(
 	"SKIP"
