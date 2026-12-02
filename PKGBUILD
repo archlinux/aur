@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=dim-agent-bin
-pkgver=0.9.73
+pkgver=0.10.0
 pkgrel=1
 pkgdesc='Agent runtime for desktop, terminal, scripts, and editors'
 arch=('x86_64')
@@ -26,7 +26,7 @@ provides=('dimagent')
 conflicts=('dimagent')
 source=("DimAgent-${pkgver}.deb::https://dimcode.echooai.com/updates/stable/linux/x64/DimAgent-${pkgver}.deb")
 noextract=("DimAgent-${pkgver}.deb")
-sha256sums=('82fc181578a7359ce0b69fd223a04d57e6cc509e8056585ee2e7c3c79dc0786f')
+sha256sums=('5ed71e9bf875c0a6736c1bceb81939ae6a91894b04f3145bae9ff175b47f50a4')
 
 package() {
   local data_member
