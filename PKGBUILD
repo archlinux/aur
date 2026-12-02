@@ -1,7 +1,7 @@
 # Maintainer: Mike Cuche <mike@cuche.cc>
 
 pkgname=dosbox-x
-pkgver=2026.10.01
+pkgver=2026.12.01
 pkgrel=1
 pkgdesc="x86 emulator with builtin DOS, with patches with more features"
 arch=(i686 x86_64 aarch64)
@@ -24,4 +24,4 @@ package() {
   cd $srcdir/dosbox-x-dosbox-x-v${pkgver}
   make DESTDIR="${pkgdir}" install
 }
-sha256sums=('df023a6c0e4a139dcbd60befff5947e0db2cc68e4e79db463670f581a4044ed4')
+sha256sums=('992444184a171980e7d9b729a6446bacd1ad42003f0314c18587c1fabf6007fe')
