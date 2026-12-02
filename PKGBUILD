@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_gitname}-bin
 pkgdesc="Update binaries installed by \"go install\" with goroutines"
 
-pkgver=1.11.0
+pkgver=1.12.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -32,9 +32,9 @@ source_x86_64=("${_pkgsrc}-${arch[0]}.tgz::${_ghurl}/releases/download/${_gitver
 source_aarch64=("${_pkgsrc}-${arch[1]}.tgz::${_ghurl}/releases/download/${_gitversion}/${_pkgsrc//-/_}_${_barch[1]}.tar.gz")
 sha256sums=('66436c4c4f7c5ed068a56eef8ef81fcba7bdf2ace0db1bedd00873ad41399852'
             '9342d2ca1f93313e4f2a06e19db82e4a94462fab17c82eda907226631bd62079'
-            '4dab4063c72c60f5f2900c852e0566f12d662c264d5ceda33b797b69346f456f')
-sha256sums_x86_64=('cf4083e9495e781b836d5c27f3a33b1fc003f6f54a546b4351c4974adbdf92ca')
-sha256sums_aarch64=('e07daa0edd3980c3e1ec4272a2d51d7ce9947721c22f9602c0a1bb348c0bd325')
+            '62a0bf1cf2092ad90dca8b0a0064e867e0fd23b3917693c2ecc0ca9458c8c559')
+sha256sums_x86_64=('c2915a374565379bb5c425a9686715e440fd7336432f7bbd41df6f42ee6be5af')
+sha256sums_aarch64=('8417ff75de343a360cbc7e5a5ed7f031f07363037000617472be17c6cfa42f6e')
 
 
 verify() {
