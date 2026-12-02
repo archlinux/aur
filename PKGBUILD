@@ -1,7 +1,7 @@
 # Maintainer: Rubin Simons <me@rubin55.org>
 
 pkgname=momw-tools-pack-bin
-pkgver=1.59
+pkgver=1.60
 pkgrel=1
 pkgdesc="All the tools needed to automatically install and configure Modding-OpenMW.com mod lists"
 arch=('x86_64')
@@ -32,7 +32,7 @@ conflicts=("${provides[@]}")
 options=('!strip' '!debug')
 source=("momw-tools-pack-$pkgver-linux.tar.gz::https://gitlab.com/api/v4/projects/modding-openmw%2Fmomw-tools-pack/packages/generic/momw-tools-pack/$pkgver/momw-tools-pack-linux.tar.gz"
         'momw-tools-pack.sh')
-sha256sums=('63f9c4a7f86dec4149a048dc8170c311491e4d9903b916f364c2184de6f9851b'
+sha256sums=('2a1aca2be3c2d0300de3dc8d95c4c209cebe14de8b1de9d365107eff1933660a'
             '4c9efca76d76130f3159d2ec5e3fc610d11c68ee3c6211a099b4f951f253bf37')
 
 package() {
