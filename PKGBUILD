@@ -2,7 +2,7 @@
 
 _pkgname=u3logicanalyzer
 pkgname=${_pkgname}-git
-pkgver=0.2.0.0.r2.g41b2564
+pkgver=0.2.1.0.r0.gb590039
 pkgrel=1
 pkgdesc='Sigrok/PulseView based acquisition software for the WeAct Studio CH32H417 logic analyzer'
 arch=('x86_64' 'aarch64')
@@ -25,8 +25,10 @@ depends=(
     'qt6-svg'
 )
 makedepends=(
+    'boost'
     'cmake'
     'git'
+    'librsvg'
     'ninja'
     'patchelf'
     'qt6-tools'
@@ -40,22 +42,22 @@ source=(
 )
 sha256sums=(
     'SKIP'
-    '7354ea6c071850ff39dae5a78afa6886c405041ea2593e00c9abbc26e4d16197'
+    '29ba2ef56098e81883863d84e0838de83e1797330a935d498a8474073deb8bec'
     '505293edf7a4051f75ce08bbfcc3b9fa462ed6ed8db99f14f63c37b3c927abe8'
 )
 
 pkgver() {
     cd "$pkgname"
-    if git describe --long --tags --abbrev=7 >/dev/null 2>&1; then
-        git describe --long --tags --abbrev=7 |
-            sed 's/^v//; s/\([^-]*-g\)/r\1/; s/-/./g'
-    else
-        echo "r$(git rev-list --count HEAD).$(git rev-parse --short=7 HEAD)"
-    fi
+    git describe --long --tags --abbrev=7 | sed 's/^v//; s/\([^-]*-g\)/r\1/; s/-/./g'
 }
 
 build() {
     cd "$pkgname"
+
+    # Keep the build directory out of the binaries: __FILE__ strings and debug
+    # info would otherwise leak it.
+    export CFLAGS="${CFLAGS} -ffile-prefix-map=$srcdir/$pkgname=/usr/src/debug/$pkgname"
+    export CXXFLAGS="${CXXFLAGS} -ffile-prefix-map=$srcdir/$pkgname=/usr/src/debug/$pkgname"
 
     local _prefix="$srcdir/stage"
     local _cmake=(cmake -G Ninja -DCMAKE_BUILD_TYPE=None
@@ -79,7 +81,17 @@ build() {
     cmake --build build/libsigrokdecode --parallel
     cmake --install build/libsigrokdecode
 
-    # Step 4: the application itself.  Not installed: the binary is copied
+    # Step 4: the command line front end, linked against the libraries above
+    # through pkg-config.
+    "${_cmake[@]}" -S cli -B build/cli
+    cmake --build build/cli --parallel
+
+    # Step 5: the MCP server. It only drives the CLI, so it has no library
+    # dependencies of its own.
+    "${_cmake[@]}" -S mcp_server -B build/mcp_server
+    cmake --build build/mcp_server --parallel
+
+    # Step 6: the application itself.  Not installed: the binaries are copied
     # into /opt in package() together with the libraries above.
     "${_cmake[@]}" -S pulseview -B build/pulseview \
         -DSTATIC_PKGDEPS_LIBS=OFF \
@@ -96,13 +108,18 @@ package() {
 
     local _optdir="$pkgdir/opt/U3LogicAnalyzer"
 
-    # Binary and its private sigrok libraries, side by side: the RUNPATH is
-    # $ORIGIN.  patchelf drops the build-time prefix that CMake added.
+    # Binaries and their private sigrok libraries, side by side: the RUNPATH
+    # is $ORIGIN.  patchelf drops the build-time prefix that CMake added.
     install -Dm755 build/pulseview/U3LogicAnalyzer "$_optdir/U3LogicAnalyzer"
+    install -Dm755 build/cli/u3logicanalyzer-cli "$_optdir/u3logicanalyzer-cli"
+    install -Dm755 build/mcp_server/u3logicanalyzer_mcp_server \
+        "$_optdir/u3logicanalyzer-mcp-server"
+
     cp -a "$srcdir/stage/lib"/libsigrok.so* \
           "$srcdir/stage/lib"/libsigrokcxx.so* \
           "$srcdir/stage/lib"/libsigrokdecode.so* "$_optdir/"
     patchelf --set-rpath '$ORIGIN' "$_optdir/U3LogicAnalyzer"
+    patchelf --set-rpath '$ORIGIN' "$_optdir/u3logicanalyzer-cli"
 
     # Protocol decoders and the firmware the fx2lafw driver uploads; the
     # application points SIGROKDECODE_DIR/SIGROK_FIRMWARE_DIR at them.
@@ -110,23 +127,42 @@ package() {
     cp -a "$srcdir/stage/share/libsigrokdecode" "$_optdir/share/"
     cp -a "$srcdir/stage/share/sigrok-firmware" "$_optdir/share/"
 
+    # The application looks for it in <executable dir>/doc,
+    # so link that to the packaged directory.
+    install -d "$pkgdir/usr/share/doc/$pkgname"
+    install -m644 doc/U3LogicAnalyzer-UsageGuide.pdf \
+        doc/U3LogicAnalyzer-UsageGuide.zh_CN.pdf \
+        "$pkgdir/usr/share/doc/$pkgname/"
+    ln -s "../../usr/share/doc/$pkgname" "$_optdir/doc"
+
+    # Launchers for the three executables in /opt.
     install -d "$pkgdir/usr/bin"
     ln -s /opt/U3LogicAnalyzer/U3LogicAnalyzer "$pkgdir/usr/bin/U3LogicAnalyzer"
+    ln -s /opt/U3LogicAnalyzer/u3logicanalyzer-cli \
+        "$pkgdir/usr/bin/u3logicanalyzer-cli"
+    ln -s /opt/U3LogicAnalyzer/u3logicanalyzer-mcp-server \
+        "$pkgdir/usr/bin/u3logicanalyzer-mcp-server"
 
     install -Dm644 "$srcdir/U3LogicAnalyzer.desktop" \
         "$pkgdir/usr/share/applications/U3LogicAnalyzer.desktop"
     install -Dm644 "$srcdir/U3LogicAnalyzer.metainfo.xml" \
         "$pkgdir/usr/share/metainfo/U3LogicAnalyzer.metainfo.xml"
-    install -Dm644 pulseview/icons/pulseview.png \
-        "$pkgdir/usr/share/icons/hicolor/256x256/apps/U3LogicAnalyzer.png"
+
+
+    install -d "$pkgdir/usr/share/icons/hicolor/48x48/apps" \
+               "$pkgdir/usr/share/icons/hicolor/256x256/apps"
+    rsvg-convert -w 48 -h 48 pulseview/icons/pulseview.svg \
+        -o "$pkgdir/usr/share/icons/hicolor/48x48/apps/U3LogicAnalyzer.png"
+    rsvg-convert -w 256 -h 256 pulseview/icons/pulseview.svg \
+        -o "$pkgdir/usr/share/icons/hicolor/256x256/apps/U3LogicAnalyzer.png"
     install -Dm644 pulseview/icons/pulseview.svg \
         "$pkgdir/usr/share/icons/hicolor/scalable/apps/U3LogicAnalyzer.svg"
+    install -Dm644 pulseview/icons/pulseview.png \
+        "$pkgdir/usr/share/pixmaps/U3LogicAnalyzer.png"
 
     # 1a86:5537 (runtime), 1a86:fe17 (IAP), 1d50:608c/608d (fx2lafw).
     install -Dm644 99-weact-ch32h417.rules \
         "$pkgdir/usr/lib/udev/rules.d/99-weact-ch32h417.rules"
     install -Dm644 99-fx2lafw.rules \
         "$pkgdir/usr/lib/udev/rules.d/99-fx2lafw.rules"
-
-    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

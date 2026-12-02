@@ -2,6 +2,10 @@
 Version=1.0
 Type=Application
 Name=U3LogicAnalyzer
+Name[zh_CN]=WeAct Studio U3 逻辑分析仪
+Name[de]=WeAct Studio U3 Logikanalysator
+Name[es]=WeAct Studio U3 Analizador lógico
+Name[ru]=WeAct Studio U3 Логический анализатор
 Comment=CH32H417 Logic Analyzer (WeAct Studio)
 Exec=U3LogicAnalyzer %f
 Icon=U3LogicAnalyzer

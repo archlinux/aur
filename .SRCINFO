@@ -1,13 +1,15 @@
 pkgbase = u3logicanalyzer-git
 	pkgdesc = Sigrok/PulseView based acquisition software for the WeAct Studio CH32H417 logic analyzer
-	pkgver = 0.2.0.0.r2.g41b2564
+	pkgver = 0.2.1.0.r0.gb590039
 	pkgrel = 1
 	url = https://github.com/WeActStudio/WeActStudio.U3LogicAnalyzer
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0-or-later
+	makedepends = boost
 	makedepends = cmake
 	makedepends = git
+	makedepends = librsvg
 	makedepends = ninja
 	makedepends = patchelf
 	makedepends = qt6-tools
@@ -31,7 +33,7 @@ pkgbase = u3logicanalyzer-git
 	source = U3LogicAnalyzer.desktop
 	source = U3LogicAnalyzer.metainfo.xml
 	sha256sums = SKIP
-	sha256sums = 7354ea6c071850ff39dae5a78afa6886c405041ea2593e00c9abbc26e4d16197
+	sha256sums = 29ba2ef56098e81883863d84e0838de83e1797330a935d498a8474073deb8bec
 	sha256sums = 505293edf7a4051f75ce08bbfcc3b9fa462ed6ed8db99f14f63c37b3c927abe8
 
 pkgname = u3logicanalyzer-git
