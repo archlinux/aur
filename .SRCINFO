@@ -1,6 +1,6 @@
 pkgbase = pila-git
 	pkgdesc = A stacking Wayland compositor built on Smithay
-	pkgver = 0.10.1.r1058.g0fd28ff
+	pkgver = 0.10.2.r1095.g9167f4c
 	pkgrel = 1
 	url = https://github.com/igalmarino/pila
 	arch = x86_64
