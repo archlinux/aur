@@ -1,6 +1,6 @@
 pkgbase = haj
 	pkgdesc = the beautiful, cross-distro package manager and tui.
-	pkgver = 0.3.5
+	pkgver = 0.3.6
 	pkgrel = 1
 	url = https://github.com/asitos/haj
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = haj
 	depends = pacman
 	depends = libalpm.so
 	optdepends = display3d: 3d spinning shark animation in tui
-	optdepends = pacman-contrib: checkupdates preview and paccache -k retention
+	optdepends = pacman-contrib: paccache -k cache retention
 	options = !lto
-	source = haj-0.3.5.tar.gz::https://github.com/asitos/haj/archive/refs/tags/v0.3.5.tar.gz
-	sha256sums = eabd83ea089792b48879e01f3d8eea994f83f1bfcefdbb7b485ddecd40b2d450
+	source = haj-0.3.6.tar.gz::https://github.com/asitos/haj/archive/refs/tags/v0.3.6.tar.gz
+	sha256sums = 6626ad68133ce3fb9577943f7a6a7851a7ffa550c2dc0b176abc6b0fd6cfb22f
 
 pkgname = haj

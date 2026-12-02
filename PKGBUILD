@@ -1,7 +1,7 @@
 # maintainer: asitos @ https://github.com/asitos
 # PKGBUILD
 pkgname=haj
-pkgver=0.3.5
+pkgver=0.3.6
 pkgrel=1
 pkgdesc="the beautiful, cross-distro package manager and tui."
 arch=('x86_64')
@@ -10,12 +10,12 @@ license=('GPL-3.0-or-later')
 depends=('pacman' 'libalpm.so')
 optdepends=(
   'display3d: 3d spinning shark animation in tui'
-  'pacman-contrib: checkupdates preview and paccache -k retention'
+  'pacman-contrib: paccache -k cache retention'
 )
 makedepends=('cargo')
 options=(!lto)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('eabd83ea089792b48879e01f3d8eea994f83f1bfcefdbb7b485ddecd40b2d450')
+sha256sums=('6626ad68133ce3fb9577943f7a6a7851a7ffa550c2dc0b176abc6b0fd6cfb22f')
 
 build() {
   cd "$pkgname-$pkgver"
