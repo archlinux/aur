@@ -2,7 +2,7 @@
 
 _pkgname=polo
 pkgname=${_pkgname}-git
-pkgver=1.1.0.r0.g0d3a3d8
+pkgver=1.2.0.r1.g1d2c217
 pkgrel=1
 pkgdesc="Window manager, compositor, and session authority for the MATE Wayland desktop"
 arch=('x86_64')
@@ -10,7 +10,8 @@ url="https://github.com/KeremSoke/polo"
 license=('GPL-3.0-or-later')
 depends=('gtk3' 'gtk-layer-shell' 'wayland' 'libxkbcommon' 'libinput' 'libevdev'
          'seatd' 'systemd' 'libdisplay-info' 'lcms2' 'libcanberra' 'libsm' 'libice'
-         'mate-desktop' 'libpulse' 'json-glib' 'xdg-desktop-portal-gtk')
+         'mate-desktop>=1.29.4' 'mate-session-manager>=1.29.0' 'libpulse' 'python-xlib'
+         'python-pyyaml' 'json-glib' 'xdg-desktop-portal-gtk')
 makedepends=('git' 'vala' 'meson' 'wayland-protocols')
 # The only python files are tests; I think we can skip these
 # makedepends+=('python-xlib' 'python-pyyaml')
@@ -35,6 +36,7 @@ pkgver() {
 build() {
   local meson_options=(
     -D tests=false
+    -D mate-session-manager-session=true
   )
   arch-meson "${_pkgname}" build "${meson_options[@]}"
   meson compile -C build
