@@ -1,14 +1,15 @@
 # Maintainer: lakejason0 <lakesarchive@outlook.com>
 pkgname='ttf-lxgw-xihei'
 pkgver=1.003
-pkgrel=1
+pkgrel=2
 pkgdesc="霞鶩晰黑。一款衍生於「IPAex ゴシック」的舊字形寫法中文字型。A Chinese font derived from IPAex Gothic."
 arch=('any')
 url="https://github.com/lxgw/LxgwXiHei"
 license=('custom:IPA')
 source=("$pkgname-$pkgver-CL-$pkgrel.ttf::$url/releases/download/v$pkgver/LXGWXiHeiCL.ttf"
         "$pkgname-$pkgver-MN-$pkgrel.ttf::$url/releases/download/v$pkgver/LXGWXiHeiMN.ttf"
-        *.md)
+        "LICENSE.md"
+        "LICENSE_CHT.md")
 changelog='changelog.txt'
 conflicts=('ttf-lxgw-xihei')
 sha256sums=('3c0e8401dac908551d272aae1ee30891759dac642d0d2a854aa305ded374bfe1'

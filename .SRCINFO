@@ -1,14 +1,14 @@
 pkgbase = ttf-lxgw-xihei
 	pkgdesc = 霞鶩晰黑。一款衍生於「IPAex ゴシック」的舊字形寫法中文字型。A Chinese font derived from IPAex Gothic.
 	pkgver = 1.003
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/lxgw/LxgwXiHei
 	changelog = changelog.txt
 	arch = any
 	license = custom:IPA
 	conflicts = ttf-lxgw-xihei
-	source = ttf-lxgw-xihei-1.003-CL-1.ttf::https://github.com/lxgw/LxgwXiHei/releases/download/v1.003/LXGWXiHeiCL.ttf
-	source = ttf-lxgw-xihei-1.003-MN-1.ttf::https://github.com/lxgw/LxgwXiHei/releases/download/v1.003/LXGWXiHeiMN.ttf
+	source = ttf-lxgw-xihei-1.003-CL-2.ttf::https://github.com/lxgw/LxgwXiHei/releases/download/v1.003/LXGWXiHeiCL.ttf
+	source = ttf-lxgw-xihei-1.003-MN-2.ttf::https://github.com/lxgw/LxgwXiHei/releases/download/v1.003/LXGWXiHeiMN.ttf
 	source = LICENSE.md
 	source = LICENSE_CHT.md
 	sha256sums = 3c0e8401dac908551d272aae1ee30891759dac642d0d2a854aa305ded374bfe1
