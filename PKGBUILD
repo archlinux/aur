@@ -1,40 +1,53 @@
 # Maintainer: LIghtJUNction <lightjunction.me@gmail.com>
 # SPDX-License-Identifier: 0BSD
 pkgname=nvdriver-git
-pkgver=0.1.3.ad107.r87.g132b7b7541
+pkgver=0.1.3.ad107.r267.gad6e09f9e6
 pkgrel=1
 pkgdesc='Experimental Rust NVIDIA kernel modules for the Arch Linux kernel (development snapshot)'
 arch=('x86_64')
 url='https://github.com/LIghtJUNction/nvdriver'
 license=('LicenseRef-Unspecified' 'LicenseRef-NVIDIA-Driver-License-Agreement' 'MIT')
-depends=('linux' 'nvidia-utils=620.73.04')
+depends=('linux' 'nvidia-580xx-utils=580.196.07')
 makedepends=('git' 'linux-headers' 'python' 'rustup' 'kmod' 'zstd')
 provides=('nvdriver')
 conflicts=('nvdriver' 'NVIDIA-MODULE' 'nvidia' 'nvidia-dkms' 'nvidia-lts' 'nvidia-340xx')
 options=('!strip' '!debug')
 backup=('etc/mkinitcpio.conf.d/50-nvdriver.conf')
-_gsp_version=620.70.06
-_gsp_archive="nvdriver-gsp-$_gsp_version.tar.zst"
-_ucodes_archive="nvdriver-ucodes-$_gsp_version.tar.zst"
-_ada_boot_archive="nvdriver-ada-boot-$_gsp_version.tar.zst"
-_ada_scrubber_archive="nvdriver-ada-scrubber-$_gsp_version.tar.zst"
+_gsp_version=580.178.04
+_nvidia_repo=https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64
+_stock_source="nvidia-kernel-source-580-open_${_gsp_version}-1ubuntu1_amd64.deb"
+_stock_firmware="nvidia-firmware-580_${_gsp_version}-1ubuntu1_amd64.deb"
 source=("nvdriver::git+$url.git#branch=master"
-        "https://github.com/LIghtJUNction/nvdriver-firmware/releases/download/v$_gsp_version/$_gsp_archive"
-        "https://github.com/LIghtJUNction/nvdriver-firmware/releases/download/v$_gsp_version/$_ucodes_archive"
-        "https://github.com/LIghtJUNction/nvdriver-firmware/releases/download/v$_gsp_version-ada-boot/$_ada_boot_archive"
-        "https://github.com/LIghtJUNction/nvdriver-firmware/releases/download/v$_gsp_version-ada-scrubber/$_ada_scrubber_archive"
+        "$_nvidia_repo/$_stock_source"
+        "$_nvidia_repo/$_stock_firmware"
         'nvdriver.modprobe.conf'
         'nvdriver.service'
         '61-nvdriver.rules')
-noextract=("$_gsp_archive" "$_ucodes_archive" "$_ada_boot_archive" "$_ada_scrubber_archive")
+noextract=("$_stock_source" "$_stock_firmware")
 sha256sums=('SKIP'
-            'fb24dee2f0ecd9515df054975d7409660b123b7db202fdde6bf72d282506132f'
-            '95baab9dfc36f753067013bf867865605347cf996ddb561d42577681c3420ffd'
-            '70ae095a14ace35d04cc43b180065fe3631bad2712f07601055428b963e98abd'
-            'a8f31aee9d3b6883dba4c51a390d436da85896a7afdab50765df782d04ac5f44'
-            'c233a70ab36550a1f3e0c6ac2dbafc1cc4157ec91c34623c7ed00ef0bf08b2e6'
+            'c9ee5284527b3e9bcdbfaa3c71e6c5e31c7be12df50ca5ab010527db4b8601a6'
+            'b8f0a99f6f1e9f4ff91e1b30f6109509cb72fc2b6ac6cec76e9d050ef98e24b3'
+            '1ce6a55da384c7d057d82a239bb1ecf53c9932731f1214cf7a791328f4d73bc5'
             '3dd604ebd212d4d51286bd7525bc6ca5082a84c3aa859ed26e43ed6da8b3ce73'
             '3fb67c7565a250ad5cae23140eb21c76f2a715c0daf932d8b3a67dde5677dbab')
+
+prepare() {
+    local staging="$srcdir/r580-firmware"
+    local nvidia="$staging/nvidia"
+    local fw_archive="./lib/firmware/nvidia/$_gsp_version"
+    install -d "$staging" "$nvidia/$_gsp_version"
+    ar p "$srcdir/$_stock_source" data.tar.xz |
+        bsdtar -xOf - "./usr/src/nvidia-$_gsp_version/nvidia/nv-kernel.o_binary" > "$staging/nv-kernel.o_binary"
+    ar p "$srcdir/$_stock_source" data.tar.xz |
+        bsdtar -xOf - ./usr/share/doc/nvidia-kernel-source-580-open/copyright > "$staging/BOOT-UCODE-LICENSE"
+    ar p "$srcdir/$_stock_firmware" data.tar.xz |
+        bsdtar -xOf - ./usr/share/doc/nvidia-firmware-580/copyright > "$staging/NVIDIA-FIRMWARE-LICENSE"
+    ar p "$srcdir/$_stock_firmware" data.tar.xz |
+        bsdtar -xf - -C "$staging" "$fw_archive/gsp_ga10x.bin" "$fw_archive/gsp_tu10x.bin"
+    install -m644 -t "$nvidia/$_gsp_version" "$staging/${fw_archive#./}"/*.bin
+    python3 "$srcdir/nvdriver/tools/extract_gsp_boot_ucode.py" \
+        --rm-object "$staging/nv-kernel.o_binary" --chip all --out-dir "$nvidia"
+}
 
 pkgver() {
     cd nvdriver
@@ -66,25 +79,13 @@ package() {
 
     install -Dm644 "$srcdir/61-nvdriver.rules" "$pkgdir/usr/lib/udev/rules.d/61-nvdriver.rules"
 
-    local firmware_dir="$pkgdir/usr/lib/firmware/updates/nvidia/$_gsp_version"
+    local firmware_dir="$pkgdir/usr/lib/firmware/updates/nvidia"
     install -d "$firmware_dir"
-    bsdtar -xf "$srcdir/$_gsp_archive" -C "$firmware_dir" gsp_ga10x.bin gsp_tu10x.bin
-    bsdtar -xf "$srcdir/$_ucodes_archive" -C "$firmware_dir" ucodes_ga10x.bin ucodes_tu10x.bin
-    bsdtar -xf "$srcdir/$_ada_boot_archive" -C "$firmware_dir" \
-        ./gsp_ad102_boot.bin ./gsp_ad102_boot.desc \
-        ./gsp_ad102_sec2_load.bin ./gsp_ad102_sec2_load.desc ./gsp_ad102_sec2_load.sig \
-        ./gsp_ad102_sec2_unload.bin ./gsp_ad102_sec2_unload.desc ./gsp_ad102_sec2_unload.sig
-    bsdtar -xf "$srcdir/$_ada_scrubber_archive" -C "$firmware_dir" \
-        gsp_ad102_sec2_scrub.bin gsp_ad102_sec2_scrub.desc gsp_ad102_sec2_scrub.sig
+    cp -R "$srcdir/r580-firmware/nvidia/." "$firmware_dir/"
 
     install -Dm644 NOTICE.txt "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
     install -Dm644 supported-gpus.txt "$pkgdir/usr/share/licenses/$pkgname/supported-gpus.txt"
-    bsdtar -xOf "$srcdir/$_gsp_archive" NVIDIA-FIRMWARE-LICENSE > "$pkgdir/usr/share/licenses/$pkgname/NVIDIA-FIRMWARE-LICENSE"
-    [[ -s "$pkgdir/usr/share/licenses/$pkgname/NVIDIA-FIRMWARE-LICENSE" ]] || return 1
-    bsdtar -xOf "$srcdir/$_ucodes_archive" NVIDIA-FIRMWARE-LICENSE > "$pkgdir/usr/share/licenses/$pkgname/NVIDIA-UCODES-LICENSE"
-    [[ -s "$pkgdir/usr/share/licenses/$pkgname/NVIDIA-UCODES-LICENSE" ]] || return 1
-    bsdtar -xOf "$srcdir/$_ada_boot_archive" ./NVIDIA-ADA-BOOT-LICENSE > "$pkgdir/usr/share/licenses/$pkgname/NVIDIA-ADA-BOOT-LICENSE"
-    [[ -s "$pkgdir/usr/share/licenses/$pkgname/NVIDIA-ADA-BOOT-LICENSE" ]] || return 1
-    bsdtar -xOf "$srcdir/$_ada_scrubber_archive" NVIDIA-ADA-SCRUBBER-LICENSE > "$pkgdir/usr/share/licenses/$pkgname/NVIDIA-ADA-SCRUBBER-LICENSE"
-    [[ -s "$pkgdir/usr/share/licenses/$pkgname/NVIDIA-ADA-SCRUBBER-LICENSE" ]]
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" \
+        "$srcdir/r580-firmware/BOOT-UCODE-LICENSE" \
+        "$srcdir/r580-firmware/NVIDIA-FIRMWARE-LICENSE"
 }
