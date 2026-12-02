@@ -1,6 +1,6 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=codebuff-bin
-pkgver=1.0.688
+pkgver=1.0.689
 pkgrel=1
 pkgdesc='AI coding agent for the terminal'
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ conflicts=('codebuff')
 options=('!strip' '!debug')
 
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://codebuff.com/api/releases/download/${pkgver}/codebuff-linux-x64.tar.gz")
-sha256sums_x86_64=('2f3935a3b26915094292460ec4981051be5bfad8b961932ece863af66f1b6536')
-sha256sums_aarch64=('06ca1cfe7596b7eb7f865b911a9a0e3b332e77f3a5940424f6427df5811b9a60')
+sha256sums_x86_64=('2a152ddaf5901906422fef0ef365c636e6a44079fe9fae26d3d6561efba8f287')
+sha256sums_aarch64=('3e43b75bfad6a8e0daef5ca99be315f9c0d16cf6730cdb05dec08f3d60037970')
 
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://codebuff.com/api/releases/download/${pkgver}/codebuff-linux-arm64.tar.gz")
 
