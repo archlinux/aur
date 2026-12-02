@@ -1,0 +1,18 @@
+pkgbase = plasma-shortcuts-cheatsheet-git
+	pkgdesc = Plasma 6 widget that lists configured global keyboard shortcuts
+	pkgver = 0.1.r6.g797a7d6
+	pkgrel = 1
+	url = https://github.com/lubdhak7414/plasma6-shortcuts-cheatsheet
+	arch = any
+	license = GPL-3.0-or-later
+	makedepends = git
+	depends = plasma-workspace
+	depends = plasma5support
+	depends = kglobalacceld
+	depends = systemd
+	depends = kirigami
+	depends = qt6-declarative
+	source = plasma-shortcuts-cheatsheet::git+https://github.com/lubdhak7414/plasma6-shortcuts-cheatsheet.git#branch=main
+	sha256sums = SKIP
+
+pkgname = plasma-shortcuts-cheatsheet-git
