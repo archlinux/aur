@@ -1,7 +1,7 @@
 # Maintainer: Kurobac <rkurobac at gmail dot com>
 
 pkgname=edgemap
-pkgver=1.5.0
+pkgver=1.6.0
 pkgrel=1
 pkgdesc="DualSense UHID proxy — remap, combo, macro, profile auto-switching"
 arch=('x86_64')
@@ -14,7 +14,7 @@ optdepends=('opus: experimental Bluetooth speaker audio'
     'python-pyqt6: GUI config editor (edgemap-gui)'
     'pipewire-audio: Bluetooth HD haptics and experimental speaker audio (pw-cat)')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Kurobac/edgemap/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('263ee91679881a70acd1e96b170b4567323d53276e5fb0442e8d757dce6ff613')
+sha256sums=('a659092c4877c3641c931af19fc64403bcb08bae2369b6a34a220ecacc842eb4')
 install=edgemap.install
 
 prepare() {
