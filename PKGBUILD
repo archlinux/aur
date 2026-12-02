@@ -1,7 +1,7 @@
 # Maintainer: Michael Rydén (zynex(at)zoik.se)
 
 pkgname=avbroot
-pkgver=3.39.1
+pkgver=3.41.0
 pkgrel=1
 pkgdesc="Application for patching Android A/B-style OTA images for root access"
 arch=('x86_64')
@@ -12,7 +12,7 @@ makedepends=('rust' 'gcc' 'git')
 options=('!debug')
 
 source=("https://github.com/chenxiaolong/avbroot/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('74b66005021336048bf610cefc87a8d9224beffd41de48103872f056589fb3a1')
+sha256sums=('1cf07b5380b5a61846c27b29c4b7904dec3a86f30e5a1d0f3ad08648234c5e91')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
