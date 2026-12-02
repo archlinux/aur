@@ -2,12 +2,12 @@
 
 pkgname=openshell
 pkgver=0.1.11 # renovate: datasource=github-releases depName=ai-openshell/openshell
-pkgrel=1
+pkgrel=2
 pkgdesc="The safe, private runtime for autonomous AI agents."
 arch=('x86_64' 'aarch64')
 url='https://github.com/ai-openshell/openshell'
 license=('Apache-2.0')
-install=openshell.install
+install="$pkgname.install"
 depends=('z3' 'sqlite' 'git')
 makedepends=(
 	'cargo'
@@ -27,7 +27,7 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 b2sums=('07904a0360aec554f14b15ea455cb06ef7788806d9e041396b3139f6ab4325e7942ac8b443002c1a94fa14a11fb8ca4b993a964451b21c3d94577d186e0e0b9d')
 
 prepare() {
-	cd "openshell-$pkgver"
+	cd "$pkgname-$pkgver"
 	export RUSTC_WRAPPER=
 
 	# stamp pkgver like openshell.spec; sync lock for --frozen
@@ -42,7 +42,7 @@ prepare() {
 }
 
 build() {
-	cd "openshell-$pkgver"
+	cd "$pkgname-$pkgver"
 	export CARGO_TARGET_DIR=target
 	export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
 	export OPENSHELL_GIT_VERSION="$pkgver"
@@ -57,7 +57,9 @@ build() {
 
 	cargo build --frozen --release --no-default-features \
 		-p openshell-cli \
-		-p openshell-prover-cli
+		-p openshell-prover-cli \
+		-p openshell-driver-docker \
+		-p openshell-driver-podman
 
 	# man pages (markdown -> roff)
 	pandoc -s -t man deploy/man/openshell.1.md -o openshell.1
@@ -70,7 +72,7 @@ build() {
 }
 
 check() {
-	cd "openshell-$pkgver"
+	cd "$pkgname-$pkgver"
 	export CARGO_TARGET_DIR=target
 	export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
 	export OPENSHELL_GIT_VERSION="$pkgver"
@@ -88,10 +90,15 @@ check() {
 }
 
 package() {
-	cd "openshell-$pkgver"
+	cd "$pkgname-$pkgver"
 	install -Dm0755 target/release/openshell -t "$pkgdir/usr/bin/"
-	install -Dm0755 target/release/openshell-gateway -t "$pkgdir/usr/bin/"
 	install -Dm0755 target/release/openshell-prover -t "$pkgdir/usr/bin/"
+
+	# the gateway finds its drivers next to its own executable
+	install -Dm0755 target/release/openshell-gateway -t "$pkgdir/usr/lib/$pkgname/"
+	install -Dm0755 target/release/openshell-driver-docker -t "$pkgdir/usr/lib/$pkgname/"
+	install -Dm0755 target/release/openshell-driver-podman -t "$pkgdir/usr/lib/$pkgname/"
+	ln -s ../lib/$pkgname/openshell-gateway "$pkgdir/usr/bin/openshell-gateway"
 
 	install -Dm0644 deploy/deb/openshell-gateway.service \
 		"$pkgdir/usr/lib/systemd/user/openshell-gateway.service"
@@ -113,5 +120,5 @@ package() {
 	install -Dm0644 _openshell "$pkgdir/usr/share/zsh/site-functions/_openshell"
 	install -Dm0644 openshell.fish "$pkgdir/usr/share/fish/vendor_completions.d/openshell.fish"
 
-	install -Dm0644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+	install -Dm0644 LICENSE THIRD-PARTY-NOTICES -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
