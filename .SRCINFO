@@ -1,6 +1,6 @@
 pkgbase = ee-bin
 	pkgdesc = A quick simple editor for your needs. Aims to be smooth like butter when opening large files.
-	pkgver = 0.11.19
+	pkgver = 0.11.20
 	pkgrel = 1
 	url = https://github.com/ffimnsr/ee
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = ee-bin
 	provides = ee
 	conflicts = ee
 	options = !strip
-	source_x86_64 = ee-x86_64-0.11.19.tgz::https://github.com/ffimnsr/ee/releases/download/v0.11.19/ee-0.11.19-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = 2a4e608585b75a5a43032de1d40e1addb8997c4ecd66125b3c7dbd6897fd9969
+	source_x86_64 = ee-x86_64-0.11.20.tgz::https://github.com/ffimnsr/ee/releases/download/v0.11.20/ee-0.11.20-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = cbfdd911e19c8b53151cd162827df94cc29010f069305305b149fbb77be0741b
 
 pkgname = ee-bin

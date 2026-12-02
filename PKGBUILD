@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A quick simple editor for your needs. Aims to be smooth like butter when opening large files."
 
-pkgver=0.11.19
+pkgver=0.11.20
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,7 +26,7 @@ depends=('glibc' 'libgcc')
 options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[0]}.tar.gz")
-sha256sums_x86_64=('2a4e608585b75a5a43032de1d40e1addb8997c4ecd66125b3c7dbd6897fd9969')
+sha256sums_x86_64=('cbfdd911e19c8b53151cd162827df94cc29010f069305305b149fbb77be0741b')
 
 
 case ${CARCH} in
