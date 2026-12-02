@@ -26,7 +26,7 @@ You can still use the MCP features with your own custom MCP client as before as 
 
 ## Wireguard integration
 
-There is now support for managing your local wireguard interfaces from within XPipe. Any locally available interfaces and their configured peers are automatically listed, and you can add new interfaces or edit the config file of existing ones:
+There is now support for managing your local wireguard interfaces from within XPipe. You can add your interfaces by their config files and edit the config file of existing ones. The configured peers of each interface are then automatically listed:
 
 ![](https://xpipe.io/assets/images/BlogPage/wireguard.png)
 
