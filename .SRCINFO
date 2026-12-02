@@ -1,0 +1,19 @@
+pkgbase = tit-bin
+	pkgdesc = Developer toolbox TUI and CLI for encoding, hashing, JWT, regex, cron, UUIDs and more
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/Giladx/tit
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	provides = tit
+	conflicts = tit
+	options = !debug
+	source_x86_64 = tit-bin-0.2.0-x86_64.tar.gz::https://github.com/Giladx/tit/releases/download/v0.2.0/tit-v0.2.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 735d66646cc8a8f4749f83c5f57c22eb63be5ebfa2ebbb12a4fcb6439df0d26a
+	source_aarch64 = tit-bin-0.2.0-aarch64.tar.gz::https://github.com/Giladx/tit/releases/download/v0.2.0/tit-v0.2.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 64bb7fd9e8f1bb7c3570f5e1818ba46df3db19c012f4420a49810db67ec18cf6
+
+pkgname = tit-bin
