@@ -1,0 +1,5 @@
+[ripplerx]
+source = "github"
+github = "tiagolr/ripplerx"
+use_max_tag = true
+prefix = "v"
