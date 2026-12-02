@@ -15,19 +15,16 @@ provides=('fushi')
 makedepends=('clang' 'cmake' 'ninja' 'pkg-config' 'unzip' 'libwpe' 'wpebackend-fdo')
 optdepends=('qbittorrent: fallback torrent engine when the bundled libtorrent is unavailable')
 source=('https://github.com/hajisensai/Fushi/archive/refs/tags/v3.4.0-beta.33024.tar.gz#/fushi-3.4.0beta33024.tar.gz'
-        'https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.44.0-stable.tar.xz'
-        'fix-fushidicts-cstdint.patch'
+        'https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.0-stable.tar.xz'
         'wpe-inappwebview-linux.patch'
         'fushi.desktop')
 sha256sums=('ee1fa5f8d3e07f1b8f8f75970e20dc5d6cb5727a39da1d0f8a089c44f0f79bcc'
-            'e1ec95e6c550458a34de93580cb85dac24da0e9bedb9bb42811f050ac5a0c7d5'
-            '8334fd0a75f8cfdfff0873b3c9ae9f0d19acfffdf59c07d4cb4d95b1e3ed2391'
-            'e610eb1629f86bb8812402681bd68503ca038423a684cb5fb037b4914450d83e'
+            '6ea2d806fd57269ae783e6788e2a81fc26eaad782f1e0d0ff38623bb765ff9f5'
+            '4cb2b70a7d64cd5514980fea295a4b5b0a76736750287deec985d5a58af9729e'
             'c96cbc90cca94c8e7d661003e65b9206ae6f060a29f409e509f1f5b6393dc3ec')
 
 prepare() {
   cd "${srcdir}/Fushi-3.4.0-beta.33024"
-  patch -p1 -i "${srcdir}/fix-fushidicts-cstdint.patch"
   patch -p1 -i "${srcdir}/wpe-inappwebview-linux.patch"
 }
 
