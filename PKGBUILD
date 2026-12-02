@@ -3,7 +3,7 @@
 
 pkgname=zsh-antidote
 _pkgname=antidote
-pkgver=2.3.0
+pkgver=2.4.0
 pkgrel=1
 pkgdesc="the cure to slow zsh plugin management"
 arch=(any)
@@ -14,7 +14,7 @@ install=zsh-antidote.install
 source=(
 	"$_pkgname-$pkgver.tar.gz::https://github.com/mattmc3/$_pkgname/archive/refs/tags/v$pkgver.tar.gz"
 )
-sha256sums=('c8b4f85d01c8c8715f279a8fed075a1e03e755e914bf1fd98688f24156fc110e')
+sha256sums=('c35f87c063211ffb4b39de4f152b7846e3df6335aa8f4fe6edd19ea0dae3046b')
 
 package() {
 	cd "${srcdir}/${_pkgname}-${pkgver}"
