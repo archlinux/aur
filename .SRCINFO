@@ -1,7 +1,7 @@
 pkgbase = barrier
 	pkgdesc = Open-source KVM software based on Synergy
 	pkgver = 2.4.0
-	pkgrel = 5
+	pkgrel = 6
 	url = https://github.com/debauchee/barrier
 	changelog = CHANGELOG.rst
 	arch = x86_64
@@ -37,7 +37,7 @@ pkgbase = barrier
 
 pkgname = barrier
 	pkgdesc = Open-source KVM software based on Synergy (GUI)
-	depends = barrier-headless=2.4.0-5
+	depends = barrier-headless=2.4.0-6
 	depends = qt5-base
 	depends = hicolor-icon-theme
 

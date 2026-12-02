@@ -1,9 +1,10 @@
-# Maintainer: Morten Linderud <foxboron@archlinux.org>
+# Maintainer: Andreas Baumann <mail@andreasbaumann.cc>
+# Contributor: Morten Linderud <foxboron@archlinux.org>
 # Contributor: Tilman BLUMENBACH <tilman+aur AT ax86 DOT net>
 
 pkgname=(barrier barrier-headless)
 pkgver=2.4.0
-pkgrel=5
+pkgrel=6
 pkgdesc="Open-source KVM software based on Synergy"
 arch=(x86_64)
 url="https://github.com/debauchee/barrier"
