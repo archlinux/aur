@@ -5,7 +5,7 @@
 # tagged v$pkgver (for example v160.0.1). Do not compile the browser here.
 
 pkgname=mercury-browser-v3-bin
-pkgver=160.0.1
+pkgver=161.0
 pkgrel=1
 pkgdesc="Privacy-focused Firefox fork with compiler optimizations (binary release; requires AVX2 / x86-64-v3)"
 arch=('x86_64')
@@ -49,7 +49,7 @@ source=(
   "mercury-browser.desktop"
 )
 sha256sums=(
-  '29e4eb37f404c6a4d470f2d28d2387874f4969720fa3b21221c81fc0c1693d8a'
+  '3d2ec81de3ec9f45f5e390f495df2f5d4da8d12920fa62e5415770780965b760'
   '277c3f2fcf97a354e3a8b31d8414277e4538492e85595731dc2b85784ba23677'
   'e2e5bea954b0ca456c069aa9f8e89fae5ba474426c46df6e47e6930962459771'
 )
