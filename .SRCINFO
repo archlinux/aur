@@ -1,6 +1,6 @@
 pkgbase = immich-desktop
 	pkgdesc = Unofficial native Qt desktop client for Immich
-	pkgver = 0.2.4
+	pkgver = 0.2.5
 	pkgrel = 1
 	url = https://github.com/hdmain/immich-desktop
 	arch = x86_64
@@ -8,12 +8,14 @@ pkgbase = immich-desktop
 	checkdepends = python
 	makedepends = cmake
 	makedepends = ninja
+	makedepends = pkgconf
 	makedepends = qt6-tools
 	depends = hicolor-icon-theme
+	depends = libjxl
 	depends = qt6-imageformats
 	depends = qt6-multimedia
 	depends = qt6-svg
-	source = immich-desktop-0.2.4.tar.gz::https://github.com/hdmain/immich-desktop/archive/refs/tags/v0.2.4.tar.gz
-	sha256sums = c3d5d8749ba78885c2760decd35a910539c53ed5f8d197aaac8dd823bf07b0db
+	source = immich-desktop-0.2.5.tar.gz::https://github.com/hdmain/immich-desktop/archive/refs/tags/v0.2.5.tar.gz
+	sha256sums = 0a7d0ecb66be80ea4efa1ac905bd80718c9c500aab140a54d6473dbf94ef5011
 
 pkgname = immich-desktop
