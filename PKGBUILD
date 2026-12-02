@@ -1,7 +1,7 @@
 # Maintainer: Victor Coscrato <vcoscrato@users.noreply.github.com>
 
 pkgname=speshell-git
-pkgver=r31.gc4dbbc8
+pkgver=r33.g042a13f
 pkgrel=1
 pkgdesc="A desktop shell built with Quickshell: a bar and its panels, a launcher, and animated themes"
 arch=('any')
@@ -12,6 +12,7 @@ depends=(
   'bluez'
   'coreutils'
   'curl'
+  'diffutils'
   'jq'
   'libnotify'
   'networkmanager'
