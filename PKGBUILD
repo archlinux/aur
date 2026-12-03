@@ -3,7 +3,7 @@
 
 pkgname=recompia-bin
 pkgver=0.22.5 # renovate: datasource=github-releases depName=Dittobyte/Recompia versioning=semver-coerced
-pkgrel=1
+pkgrel=2
 pkgdesc="Pokopia recompilation launcher with multiplayer support (requires game files)"
 arch=('x86_64')
 url="https://github.com/Dittobyte/Recompia"
@@ -33,7 +33,7 @@ package() {
   printf '%s\n' "${pkgver}-${pkgrel}" > "${pkgdir}/opt/recompia/.package-version"
   install -Dm755 "${srcdir}/recompia" "${pkgdir}/usr/bin/recompia"
   install -Dm644 "${srcdir}/recompia.desktop" "${pkgdir}/usr/share/applications/recompia.desktop"
-  install -Dm644 "${srcdir}/squashfs-root/PokopiaLauncher.png" "${pkgdir}/usr/share/icons/hicolor/256x256/apps/recompia.png"
+  install -Dm644 "${srcdir}/squashfs-root/.DirIcon" "${pkgdir}/usr/share/icons/hicolor/128x128/apps/recompia.png"
   install -Dm644 "${srcdir}/PokopiaRecomp-${pkgver}/LICENSE.txt" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
   cp -r "${srcdir}/PokopiaRecomp-${pkgver}/licenses/." "${pkgdir}/usr/share/licenses/${pkgname}/"
   install -Dm644 "${srcdir}/PokopiaRecomp-${pkgver}/assets/prompts/LICENSE-Kenney-InputPrompts.txt" \

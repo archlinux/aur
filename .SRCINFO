@@ -1,7 +1,7 @@
 pkgbase = recompia-bin
 	pkgdesc = Pokopia recompilation launcher with multiplayer support (requires game files)
 	pkgver = 0.22.5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Dittobyte/Recompia
 	arch = x86_64
 	license = GPL-3.0-only
