@@ -2,7 +2,7 @@
 
 _name=spitch
 pkgname=python-$_name
-pkgver=1.53.0
+pkgver=1.54.0
 pkgrel=1
 pkgdesc='The official Python library for the spitch API.'
 arch=('any')
@@ -25,13 +25,12 @@ checkdepends=('python-respx'
               'python-pytest-xdist'
               'python-time-machine'
               'python-dirty-equals'
-              'python-rich'
               'python-httpx-aiohttp'
               'python-aiohttp')
 optdepends=('python-aiohttp: aiohttp'
             'python-httpx-aiohttp: aiohttp')
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('bffd0fec59fa1125a4f00e754379f1870e2c53a6c12e94fb68d6be3411241cfe')
+sha256sums=('3bd6a6f388e432a8a09e28b1d913e4a598911b9a7d32c9ec56d31fd6fbb4afdb')
 
 prepare() {
   cd "$_name-python-$pkgver"
