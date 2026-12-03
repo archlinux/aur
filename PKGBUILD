@@ -3,14 +3,17 @@
 pkgname=fluxzy-bin
 _pkgname=fluxzy
 pkgver=1.39.52.38106
-pkgrel=1
+pkgrel=2
 pkgdesc="Fully streamed MITM proxy to intercept, record and alter HTTP/1.1, H2, WebSocket and gRPC traffic (prebuilt)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/haga-rak/fluxzy.core"
 license=('GPL-3.0-only')
 # Self-contained .NET 10 publish: the runtime is bundled, but it still dlopens
 # ICU (the process aborts at startup without it), OpenSSL and libstdc++.
-depends=('glibc' 'icu' 'libgcc' 'libstdc++' 'openssl')
+# Its OpenSSL shim tries libssl.so.3 and older sonames only, never .so.4
+# ("No usable version of libssl was found"), so it depends on the 3.x sonames:
+# openssl-3 on Arch, openssl where that is still 3.x.
+depends=('glibc' 'icu' 'libgcc' 'libstdc++' 'libcrypto.so=3-64' 'libssl.so=3-64')
 optdepends=('libpcap: raw packet capture (-c/--include-dump, pcapng export)'
             'polkit: pkexec prompt used to elevate the fluxzynetcap capture helper'
             'libcap: getpcaps, used to detect already-granted capture capabilities')
