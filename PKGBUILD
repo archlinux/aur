@@ -2,7 +2,7 @@
 # Contributor: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=Prostar
-_pkgver=1.44.0
+_pkgver=1.46.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -52,8 +52,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('3d2c872936c08cc8fe46e84d1e1f470f')
-b2sums=('6e5f306a2d7660f907f033ca87335a84fbdd193b74686cd8185bfa44b439b9da24a473eb3c020cce6d4a6757ed1d5e6053349ed03f05373258f1f0c3518f99cb')
+md5sums=('a27e58feefcfa8ed4c5f223dcd00d64d')
+b2sums=('9f5718f78266103848c03bf1b3da8e623c6da994e9a50b6c55b0593ee38aefef8e044a30e21f49647280ff249ba403d94e6291ad2b4cd6db8036d78617c510ba')
 
 build() {
   mkdir build
