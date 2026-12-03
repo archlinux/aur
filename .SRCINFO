@@ -1,0 +1,22 @@
+pkgbase = synkopa-bin
+	pkgdesc = Pattern-based digital audio workstation with channel rack, piano roll and vocal tuning
+	pkgver = 0.9.45
+	pkgrel = 1
+	url = https://github.com/miskibin/synkopa
+	arch = x86_64
+	license = AGPL-3.0-only
+	depends = alsa-lib
+	depends = gtk3
+	depends = webkit2gtk-4.1
+	optdepends = lilv: LV2 plugin support
+	provides = synkopa
+	conflicts = synkopa
+	noextract = synkopa-0.9.45-x86_64.deb
+	options = !strip
+	options = !debug
+	source = synkopa-0.9.45-LICENSE::https://raw.githubusercontent.com/miskibin/synkopa/v0.9.45/LICENSE
+	sha256sums = 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
+	source_x86_64 = synkopa-0.9.45-x86_64.deb::https://github.com/miskibin/synkopa/releases/download/v0.9.45/Synkopa_0.9.45_amd64.deb
+	sha256sums_x86_64 = 5f868b6d2bfec946045a7a026b502c42667650285b6319c76343869066c258f3
+
+pkgname = synkopa-bin
