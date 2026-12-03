@@ -1,6 +1,6 @@
 pkgbase = jfdbg-bin
 	pkgdesc = Rust/GPUI Java debugger with JDI backend, bytecode disassembly, and native JIT inspection (prebuilt binary)
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/qwlp/jf
 	arch = x86_64
@@ -17,15 +17,15 @@ pkgbase = jfdbg-bin
 	optdepends = java-environment: JDK 17+ for Java debugging (JDK 24+ for native JIT mode)
 	optdepends = gcc: C compiler for building the native JIT JVMTI agent
 	optdepends = xdg-desktop-portal: desktop file chooser integration
-	provides = jfdbg=0.2.0
+	provides = jfdbg=0.3.0
 	conflicts = jfdbg
 	conflicts = jf
-	noextract = jf-0.2.0-x86_64
+	noextract = jf-0.3.0-x86_64
 	options = !strip
 	options = !debug
-	source = jf-0.2.0.tar.gz::https://github.com/qwlp/jf/archive/refs/tags/v0.2.0.tar.gz
-	sha256sums = 317b93531d539134c5616feef2b9d51c3bf8c190d20f51c1c90dbaafd9aa5d7e
-	source_x86_64 = jf-0.2.0-x86_64::https://github.com/qwlp/jf/releases/download/v0.2.0/jf-linux-x86_64
-	sha256sums_x86_64 = d28c0cacb6909bf43df4fe2152378bfdb6134071fb4524551a7eff21af283133
+	source = jf-0.3.0.tar.gz::https://github.com/qwlp/jf/archive/refs/tags/v0.3.0.tar.gz
+	sha256sums = 07f684e57f0b665e2409300b442b29b866ae4e7cf61d31f1d2cba86ea9ab2fdf
+	source_x86_64 = jf-0.3.0-x86_64::https://github.com/qwlp/jf/releases/download/v0.3.0/jf-linux-x86_64
+	sha256sums_x86_64 = aabb5c5e14fbb331852859539ccdbbb160e0bc495d9809e46c1429b8707eb975
 
 pkgname = jfdbg-bin

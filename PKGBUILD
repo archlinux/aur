@@ -1,6 +1,6 @@
 # Maintainer: qwlp <https://github.com/qwlp>
 pkgname=jfdbg-bin
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Rust/GPUI Java debugger with JDI backend, bytecode disassembly, and native JIT inspection (prebuilt binary)'
 arch=('x86_64')
@@ -16,9 +16,9 @@ provides=("jfdbg=$pkgver")
 conflicts=('jfdbg' 'jf')
 options=('!strip' '!debug')
 source=("jf-${pkgver}.tar.gz::$url/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('317b93531d539134c5616feef2b9d51c3bf8c190d20f51c1c90dbaafd9aa5d7e')
+sha256sums=('07f684e57f0b665e2409300b442b29b866ae4e7cf61d31f1d2cba86ea9ab2fdf')
 source_x86_64=("jf-${pkgver}-x86_64::$url/releases/download/v${pkgver}/jf-linux-x86_64")
-sha256sums_x86_64=('d28c0cacb6909bf43df4fe2152378bfdb6134071fb4524551a7eff21af283133')
+sha256sums_x86_64=('aabb5c5e14fbb331852859539ccdbbb160e0bc495d9809e46c1429b8707eb975')
 noextract=("jf-${pkgver}-x86_64")
 
 package() {
