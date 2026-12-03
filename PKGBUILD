@@ -9,25 +9,25 @@ arch=('x86_64')
 license=('Apache-2.0')
 makedepends=('git' 'cargo' 'clang')
 depends=(libxcb pango cairo libxkbcommon libxkbcommon-x11 fontconfig glib2)
-source=("$pkgname::git+$url#tag=v${pkgver}")
+source=("$pkgname-$pkgver::git+$url#tag=v${pkgver}")
 sha256sums=('0d6589b1703ffd237bbdac64a30a65a55dbf1a49cc89af7eba1b017b90a8e094')
 options=(strip)
 
 prepare() {
-  cd "$pkgname"
+  cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
   cargo fetch --locked --target  "$CARCH-unknown-linux-gnu"
 }
 
 build() {
-  cd "$pkgname"
+  cd "$pkgname-$pkgver"
   [ -d manout ] || mkdir manout
   export RUSTUP_TOOLCHAIN=stable
   XASKPASS_BUILDDIR=manout cargo build --release --locked --target-dir target --frozen
 }
 
 check() {
-  cd "$pkgname"
+  cd "$pkgname-$pkgver"
 
   local version
   version=$(./target/release/xaskpass --version)
@@ -38,7 +38,7 @@ check() {
 }
 
 package() {
-  cd "$pkgname"
+  cd "$pkgname-$pkgver"
   local outdir=manout
   install -D -m755 target/release/xaskpass "$pkgdir"/usr/bin/xaskpass
   install -D -m644 xaskpass.default.toml "$pkgdir/etc/xdg/xaskpass/xaskpass.default.toml"
