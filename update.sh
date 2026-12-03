@@ -16,7 +16,12 @@ fi
 current_ver=$(awk -F= '/^pkgver=/{print $2}' "$pkgbuild")
 
 release_json=$(curl -fsSL "https://api.github.com/repos/$repo/releases/latest")
-latest_tag=$(printf '%s' "$release_json" | grep -m1 '"tag_name"' | sed -E 's/.*"tag_name":\s*"v?([^"]+)".*/\1/')
+# Match in-shell: piping the large JSON into `grep -m1` lets grep exit early,
+# printf then dies of SIGPIPE, and pipefail + set -e abort the script silently.
+latest_tag=""
+if [[ $release_json =~ \"tag_name\":[[:space:]]*\"v?([^\"]+)\" ]]; then
+	latest_tag="${BASH_REMATCH[1]}"
+fi
 
 if [[ -z "$latest_tag" ]]; then
 	echo "Could not determine latest release tag" >&2
