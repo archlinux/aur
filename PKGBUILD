@@ -2,7 +2,7 @@
 # Packaging repository: https://github.com/JasonLandbridge/Arch-Linux-AUR-Packages-Updater/tree/main/chrome-for-testing-bin
 
 pkgname=chrome-for-testing-bin
-pkgver=158.0.8127.91 # renovate: datasource=custom.chrome-for-testing depName=chrome-for-testing versioning=loose
+pkgver=158.0.8127.107 # renovate: datasource=custom.chrome-for-testing depName=chrome-for-testing versioning=loose
 pkgrel=1
 pkgdesc="Official Google Chrome for Testing browser"
 arch=('x86_64')
