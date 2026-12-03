@@ -1,6 +1,6 @@
 pkgbase = tastytrade
 	pkgdesc = One of the fastest, most reliable, and most secure trading platforms in the world.
-	pkgver = 20261203
+	pkgver = 2.20261203
 	pkgrel = 1
 	url = https://tastytrade.com/
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = tastytrade
 	optdepends = xdg-utils: open links in the default browser
 	conflicts = tastytrade-bin
 	options = !strip
-	source = tastytrade-20261203.tar.xz::https://download.tastytrade.com/desktop-2.0/tastytrade-linux-x64-latest.pacman
+	source = tastytrade-2.20261203.tar.xz::https://download.tastytrade.com/desktop-2.0/tastytrade-linux-x64-latest.pacman
 	sha512sums = 354b261319888c8fd8c124283eae240c461c5d8102439980edff942b9126fb3d8b19d994bbaaef7e24e4e6f6ae1f9735facad927168e932e951d03c43de24fcd
 
 pkgname = tastytrade

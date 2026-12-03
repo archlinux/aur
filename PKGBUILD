@@ -1,8 +1,9 @@
 # Maintainer: Ahmed W. <oneofone@gmail.com>
 # old maintainer:   M.Reynolds <blackboxnetworkproject@gmail.com>
+# shellcheck disable=SC2034,SC2154
 
 pkgname=tastytrade
-pkgver=20261203
+pkgver=2.20261203
 pkgrel=1
 pkgdesc="One of the fastest, most reliable, and most secure trading platforms in the world."
 arch=('x86_64')
