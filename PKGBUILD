@@ -1,6 +1,6 @@
 # Maintainer: Daniel Caixinha <2683004+dcaixinha@users.noreply.github.com>
 pkgname=agent-session-status
-pkgver=0.1.3
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Show coding-agent session status in desktop status bars'
 arch=('x86_64')
@@ -22,7 +22,7 @@ optdepends=(
   'openai-codex-bin: local Codex session events'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c820a48557cdc110df5e15d3ac49757a0f2bd73514ef7c3084340d51d9da40b7')
+sha256sums=('cd08741761004013937b22f9bddada45160f76356e69d664db2119df657d6821')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -56,8 +56,9 @@ package() {
     assets/agent-complete.wav \
     assets/LICENSE.OpenCode
 
-  install -Dm0644 integrations/opencode/agent-session-status.ts \
-    "$pkgdir/usr/share/$pkgname/integrations/opencode/agent-session-status.ts"
+  install -Dm0644 -t "$pkgdir/usr/share/$pkgname/integrations/opencode/agent-session-status/" \
+    integrations/opencode/agent-session-status/index.ts \
+    integrations/opencode/agent-session-status/tui.ts
   install -Dm0644 integrations/claude/settings.json \
     "$pkgdir/usr/share/$pkgname/integrations/claude/settings.json"
   install -Dm0644 integrations/codex/hooks.json \
