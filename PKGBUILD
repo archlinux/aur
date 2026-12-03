@@ -1,7 +1,7 @@
 # Maintainer: novica <nnovica@gmail.com>
 
 pkgname=baler-bin
-pkgver=0.3.0 # renovate: datasource=github-releases depName=baler-dev/baler
+pkgver=0.3.1 # renovate: datasource=github-releases depName=baler-dev/baler
 pkgrel=1
 pkgdesc="A Cargo-style package manager for {box} modules"
 arch=('x86_64' 'aarch64')
@@ -23,7 +23,7 @@ package() {
     install -Dm755 baler "$pkgdir/usr/bin/baler"
     install -Dm644 "$srcdir/LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
-sha256sums_x86_64=('81f8bf59ccdea9933f476f054c9be2e70676e38629178cdcdb896f6ab15f3fc8'
+sha256sums_x86_64=('21d420fe85934d41b62673fceaa56d6667a6e0338968031d2ab6b23dbf7f9ae3'
                    'ec04d5f03c96b3c4bd5afec05f4f73536ae26765323747e5969a0760809cdc93')
-sha256sums_aarch64=('a6dc720564be9a3883dec207ce8bf13431658e8ea5b33023f14d27513936fda8'
+sha256sums_aarch64=('a830c9f0233e3d4d0de658660c6d20ad7d8878cee1bd602b10ea8ff53671c206'
                     'ec04d5f03c96b3c4bd5afec05f4f73536ae26765323747e5969a0760809cdc93')

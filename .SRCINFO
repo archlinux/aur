@@ -1,6 +1,6 @@
 pkgbase = baler-bin
 	pkgdesc = A Cargo-style package manager for {box} modules
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://github.com/baler-dev/baler
 	arch = x86_64
@@ -10,15 +10,15 @@ pkgbase = baler-bin
 	depends = libgcc
 	conflicts = baler
 	options = !debug
-	source_x86_64 = baler-bin-0.3.0-x86_64.tar.gz::https://github.com/baler-dev/baler/releases/download/v0.3.0/baler-x86_64-unknown-linux-gnu.tar.gz
-	source_x86_64 = LICENSE-0.3.0::https://raw.githubusercontent.com/baler-dev/baler/refs/tags/v0.3.0/LICENSE.md
-	provides_x86_64 = baler=0.3.0
-	sha256sums_x86_64 = 81f8bf59ccdea9933f476f054c9be2e70676e38629178cdcdb896f6ab15f3fc8
+	source_x86_64 = baler-bin-0.3.1-x86_64.tar.gz::https://github.com/baler-dev/baler/releases/download/v0.3.1/baler-x86_64-unknown-linux-gnu.tar.gz
+	source_x86_64 = LICENSE-0.3.1::https://raw.githubusercontent.com/baler-dev/baler/refs/tags/v0.3.1/LICENSE.md
+	provides_x86_64 = baler=0.3.1
+	sha256sums_x86_64 = 21d420fe85934d41b62673fceaa56d6667a6e0338968031d2ab6b23dbf7f9ae3
 	sha256sums_x86_64 = ec04d5f03c96b3c4bd5afec05f4f73536ae26765323747e5969a0760809cdc93
-	source_aarch64 = baler-bin-0.3.0-aarch64.tar.gz::https://github.com/baler-dev/baler/releases/download/v0.3.0/baler-aarch64-unknown-linux-gnu.tar.gz
-	source_aarch64 = LICENSE-0.3.0::https://raw.githubusercontent.com/baler-dev/baler/refs/tags/v0.3.0/LICENSE.md
-	provides_aarch64 = baler=0.3.0
-	sha256sums_aarch64 = a6dc720564be9a3883dec207ce8bf13431658e8ea5b33023f14d27513936fda8
+	source_aarch64 = baler-bin-0.3.1-aarch64.tar.gz::https://github.com/baler-dev/baler/releases/download/v0.3.1/baler-aarch64-unknown-linux-gnu.tar.gz
+	source_aarch64 = LICENSE-0.3.1::https://raw.githubusercontent.com/baler-dev/baler/refs/tags/v0.3.1/LICENSE.md
+	provides_aarch64 = baler=0.3.1
+	sha256sums_aarch64 = a830c9f0233e3d4d0de658660c6d20ad7d8878cee1bd602b10ea8ff53671c206
 	sha256sums_aarch64 = ec04d5f03c96b3c4bd5afec05f4f73536ae26765323747e5969a0760809cdc93
 
 pkgname = baler-bin
