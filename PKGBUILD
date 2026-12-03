@@ -1,20 +1,22 @@
 # Maintainer: Nico <d3sox at protonmail dot com>
 pkgname=tunnelto-bin
-_gitname=${pkgname%-bin}
-pkgver=0.1.18
+_pkgname=${pkgname%-bin}
+pkgver=0.2.1
 pkgrel=1
-pkgdesc="Expose your local web server to the internet with a public URL."
-arch=('any')
+pkgdesc="Expose your local web server to the internet with a public URL"
+arch=('x86_64' 'aarch64')
 url="https://tunnelto.dev/"
 license=('MIT')
-conflicts=('tunnelto')
-provides=('tunnelto')
-source=("tunnelto-linux-$pkgver.tar.gz::https://github.com/agrinman/$_gitname/releases/download/$pkgver/tunnelto-linux.tar.gz" "https://raw.githubusercontent.com/agrinman/$_gitname/$pkgver/LICENSE")
-sha256sums=('84a0a90cde73607684db0142f2d9cd8e636f089514eba57835ec10806d8f5f4b' '4cebbaca47e31d07a63c35507d43daf85daaf0e34408263c433dff6022415ba2')
+depends=('gcc-libs' 'glibc')
+provides=("$_pkgname=$pkgver")
+conflicts=("$_pkgname")
+_url="https://github.com/tunneltodev/$_pkgname/releases/download/$pkgver"
+source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::$_url/Linux-x86_64.tar.gz")
+source_aarch64=("$_pkgname-$pkgver-aarch64.tar.gz::$_url/Linux-aarch64.tar.gz")
+sha256sums_x86_64=('a3c489f644772dd3a6442e928e8be1ae7ef0cc7339c27465532359be38ba8e39')
+sha256sums_aarch64=('7a7a55a1d42f8a71cfb475b5d3f61628d863218264a14189ac80cf0b15d1c904')
 
 package() {
-  # install binary
-  install -Dm 755 "${srcdir}/tunnelto" -t "${pkgdir}/usr/bin"
-  # install license
-  install -Dm 644 "${srcdir}/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
+  # tunn is the new command name, tunnelto is kept upstream as an alias
+  install -Dm755 app/tunn app/tunnelto -t "$pkgdir/usr/bin"
 }

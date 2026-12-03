@@ -1,15 +1,18 @@
 pkgbase = tunnelto-bin
-	pkgdesc = Expose your local web server to the internet with a public URL.
-	pkgver = 0.1.18
+	pkgdesc = Expose your local web server to the internet with a public URL
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://tunnelto.dev/
-	arch = any
+	arch = x86_64
+	arch = aarch64
 	license = MIT
-	provides = tunnelto
+	depends = gcc-libs
+	depends = glibc
+	provides = tunnelto=0.2.1
 	conflicts = tunnelto
-	source = tunnelto-linux-0.1.18.tar.gz::https://github.com/agrinman/tunnelto/releases/download/0.1.18/tunnelto-linux.tar.gz
-	source = https://raw.githubusercontent.com/agrinman/tunnelto/0.1.18/LICENSE
-	sha256sums = 84a0a90cde73607684db0142f2d9cd8e636f089514eba57835ec10806d8f5f4b
-	sha256sums = 4cebbaca47e31d07a63c35507d43daf85daaf0e34408263c433dff6022415ba2
+	source_x86_64 = tunnelto-0.2.1-x86_64.tar.gz::https://github.com/tunneltodev/tunnelto/releases/download/0.2.1/Linux-x86_64.tar.gz
+	sha256sums_x86_64 = a3c489f644772dd3a6442e928e8be1ae7ef0cc7339c27465532359be38ba8e39
+	source_aarch64 = tunnelto-0.2.1-aarch64.tar.gz::https://github.com/tunneltodev/tunnelto/releases/download/0.2.1/Linux-aarch64.tar.gz
+	sha256sums_aarch64 = 7a7a55a1d42f8a71cfb475b5d3f61628d863218264a14189ac80cf0b15d1c904
 
 pkgname = tunnelto-bin
