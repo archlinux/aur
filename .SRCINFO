@@ -1,6 +1,6 @@
 pkgbase = dir2opds-bin
 	pkgdesc = Self-hosted OPDS ebook server for any folder
-	pkgver = 1.12.3
+	pkgver = 1.12.4
 	pkgrel = 1
 	url = https://github.com/dubyte/dir2opds
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = dir2opds-bin
 	provides = dir2opds
 	conflicts = dir2opds
 	options = !debug
-	source_x86_64 = dir2opds-bin-1.12.3-x86_64.tar.gz::https://github.com/dubyte/dir2opds/releases/download/v1.12.3/dir2opds_1.12.3_linux_amd64.tar.gz
-	sha256sums_x86_64 = 7e7e86ca86f525d44c105276db8939e462ea0ebcca0473ab4f682caac98ab455
-	source_aarch64 = dir2opds-bin-1.12.3-aarch64.tar.gz::https://github.com/dubyte/dir2opds/releases/download/v1.12.3/dir2opds_1.12.3_linux_arm64.tar.gz
-	sha256sums_aarch64 = f4c6693349aa4fd2c4ee74f9e47ca523236e23cbebc20f8c885f54b66afc3c06
+	source_x86_64 = dir2opds-bin-1.12.4-x86_64.tar.gz::https://github.com/dubyte/dir2opds/releases/download/v1.12.4/dir2opds_1.12.4_linux_amd64.tar.gz
+	sha256sums_x86_64 = 72af7b1c77401b2cf12bdee2fcdddde1c8f0cbde81da46ece3b402a4377b5119
+	source_aarch64 = dir2opds-bin-1.12.4-aarch64.tar.gz::https://github.com/dubyte/dir2opds/releases/download/v1.12.4/dir2opds_1.12.4_linux_arm64.tar.gz
+	sha256sums_aarch64 = a96bc516292e2d12d282a9818ec6f3bc6f52a0171aa63553897a8ac12e770952
 
 pkgname = dir2opds-bin
