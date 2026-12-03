@@ -2,7 +2,7 @@
 
 pkgname=python-roboflow
 _pkgname=roboflow
-pkgver=1.7.4
+pkgver=1.7.5
 pkgrel=1
 pkgdesc="Official Python package for working with the Roboflow API"
 arch=('any')
@@ -55,7 +55,7 @@ source=(
   'offline-cli-tests.patch'
 )
 sha256sums=(
-  'fad7f6b6fe8430b6b054c2f5de0babbea77f9023db618b1a66b634abafd537cc'
+  '2ef0d626ccc2fc14727a9560b39e8df94cfdced1d3e5d1c11c30ee9ddfd9f603'
   '52b7c9e38aeaaf4fe9985f3ced6711cddd2a4f47ad94aac215ec316638946ce0'
   'b6db43e463780e15788b24cf3fae6bc573e02480c1996a672b6653244c55255e'
   '164f9cde4212275c3a4b6255d5b2750d337f61abd1014d2d17c0cbef481a5076'
