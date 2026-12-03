@@ -1,6 +1,6 @@
 pkgbase = xalgorix-bin
 	pkgdesc = AI penetration testing agent that exploit-verifies every finding
-	pkgver = 4.6.218
+	pkgver = 4.6.223
 	pkgrel = 1
 	url = https://github.com/xalgorix/xalgorix
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = xalgorix-bin
 	provides = xalgorix
 	conflicts = xalgorix
 	options = !debug
-	source = xalgorix-bin-4.6.218-LICENSE::https://raw.githubusercontent.com/xalgorix/xalgorix/v4.6.218/LICENSE
+	source = xalgorix-bin-4.6.223-LICENSE::https://raw.githubusercontent.com/xalgorix/xalgorix/v4.6.223/LICENSE
 	sha256sums = d93b22599cc72433177e2abee8d77d80bca664120af7c6a70a5d4ae2a12bbd44
-	source_x86_64 = xalgorix-bin-4.6.218-x86_64::https://github.com/xalgorix/xalgorix/releases/download/v4.6.218/xalgorix-linux-amd64
-	sha256sums_x86_64 = 5f3107e7f4c85ab09240dbc155de7b9ed19cb1b7544dbc1ad57622e4e9483d1e
-	source_aarch64 = xalgorix-bin-4.6.218-aarch64::https://github.com/xalgorix/xalgorix/releases/download/v4.6.218/xalgorix-linux-arm64
-	sha256sums_aarch64 = 2e83c1120a71da0c253e533bca5d81fc0be15e7d77d4256d52435057784770d1
+	source_x86_64 = xalgorix-bin-4.6.223-x86_64::https://github.com/xalgorix/xalgorix/releases/download/v4.6.223/xalgorix-linux-amd64
+	sha256sums_x86_64 = c6bb4702ff2d3b570d0b110f246bfcb53170ef75c885f04cbb8602696526d7ee
+	source_aarch64 = xalgorix-bin-4.6.223-aarch64::https://github.com/xalgorix/xalgorix/releases/download/v4.6.223/xalgorix-linux-arm64
+	sha256sums_aarch64 = ceba02f111a7b44fc4a1897d1f4775083d4635a1c27bad97cc424844a073ba57
 
 pkgname = xalgorix-bin
