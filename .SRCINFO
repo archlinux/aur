@@ -1,6 +1,6 @@
 pkgbase = nautilus-flash
 	pkgdesc = Windows-style copy progress dialog and faster copy engine for Nautilus
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/TheWeirdDev/nautilus-flash
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = nautilus-flash
 	depends = python-gobject
 	depends = python-nautilus
 	options = !debug
-	source = https://github.com/TheWeirdDev/nautilus-flash/releases/download/v0.1.0/nautilus-flash-0.1.0.tar.gz
-	sha256sums = 32ff884ce74fadc8420db2458c6da87401ae14f41303815e6d334abe991f3848
+	source = https://github.com/TheWeirdDev/nautilus-flash/releases/download/v0.1.1/nautilus-flash-0.1.1.tar.gz
+	sha256sums = d4d449569c1bbd27f8dcdcb0643bcfdf33817f22225e45433a0388175727ed3b
 
 pkgname = nautilus-flash
