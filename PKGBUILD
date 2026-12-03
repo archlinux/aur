@@ -2,8 +2,8 @@
 
 pkgname=python-opentelemetry-exporter-prometheus
 _distname=opentelemetry-exporter-prometheus
-_release=1.45.2
-pkgver=0.66b2
+_release=1.45.3
+pkgver=0.66b3
 pkgrel=1
 pkgdesc='Prometheus metric exporter for OpenTelemetry'
 arch=('any')
@@ -11,7 +11,7 @@ url='https://github.com/open-telemetry/opentelemetry-python'
 license=('Apache-2.0')
 depends=(
   'python-opentelemetry-api'
-  'python-opentelemetry-sdk>=1.45.2'
+  'python-opentelemetry-sdk>=1.45.3'
   'python-prometheus_client')
 makedepends=(
   'python-build'
@@ -24,7 +24,7 @@ checkdepends=(
   'python-pytest'
   'python-wrapt')
 source=("$pkgname-$_release.tar.gz::$url/archive/refs/tags/v$_release.tar.gz")
-sha256sums=('6ce748d196e7cfbf2df5a31a88395b944321506bfec3af5351336e0ed2238f35')
+sha256sums=('3692be8f37d83a6ecdc0ac1692a3db40e96529f5a5203f37cf3987b78bef6589')
 
 build() {
   cd "opentelemetry-python-$_release/exporter/$_distname"
