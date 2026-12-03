@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=boxen-bin
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Package network operating systems into containers"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/boxen_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/boxen_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('3abe708b6acb0c5dd49f68b223a24fbaddb6efbeb2693f8ea40f84266f74b4c9')
-sha256sums_aarch64=('7f846907c06ae5592b56c3d6f84142ae1f2038315291277ffaa387d223cff942')
+sha256sums_x86_64=('5cabf91d901748d0f2df7b706154d0fac2f5fe8371d28c5db04fde34c543d3f5')
+sha256sums_aarch64=('a20624250e89934743a11df8e031472ebb8df1d9bc0b2b62e3b257df33ae6379')
 
 package() {
   install -Dm755 "boxen" "${pkgdir}/usr/bin/boxen"
