@@ -1,7 +1,7 @@
 # Maintainer: hosua <joshortiga777@gmail.com>
 pkgname=terraprism-git
 _pkgname=terraprism
-pkgver=0.13.0.r0.g8acf2ff
+pkgver=0.14.0.r0.gcc716f3
 pkgrel=1
 pkgdesc="Terminal UI for viewing Terraform and OpenTofu plans (git version)"
 arch=('x86_64' 'aarch64')
