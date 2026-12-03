@@ -30,7 +30,8 @@ def main():
     sys.path.insert(0, str(args.driver / 'tools'))
     import extract_gsp_boot_ucode as firmware
 
-    for chip, prefixes in firmware.CHIPS.items():
+    for chip in ("ga102", "ad102"):
+        prefixes = firmware.CHIPS[chip]
         destination = args.output / chip / 'gsp'
         destination.mkdir(parents=True, exist_ok=True)
         for kind, prefix in prefixes.items():
