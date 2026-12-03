@@ -9,7 +9,6 @@ pkgbase = dupster
 	makedepends = python-wheel
 	makedepends = python-build
 	makedepends = python-installer
-	makedepends = python-hatchling
 	depends = python
 	depends = python-rich
 	depends = python-textual
