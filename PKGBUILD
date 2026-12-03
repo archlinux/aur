@@ -1,6 +1,6 @@
 # Maintainer: temidaradev <temidaradev@proton.me>
 pkgname=kopuz
-pkgver=1.1.0
+pkgver=1.1.1
 pkgrel=1
 pkgdesc="A modern music player, with the kopuzd daemon it runs on"
 arch=('x86_64')
@@ -30,7 +30,7 @@ options=('!lto')
 # The release's own source tarball: GitHub's tag archive leaves out the frontend submodules.
 source=("kopuz-$pkgver.tar.gz::https://github.com/Kopuz-org/kopuz/releases/download/v$pkgver/kopuz-$pkgver-src.tar.gz")
 # Filled in at publish time from the tag's source tarball.
-sha256sums=('3189a8770ca25184e15cd2eac3e854d0d153ea979b3bc60880f3aa073446e780')
+sha256sums=('88a71f695e1f8a93a90d9f27b4c8029eb206d2239d364cccbf932e70a874f4ec')
 
 prepare() {
     cd "kopuz-$pkgver"
@@ -57,8 +57,8 @@ package() {
         "$pkgdir/usr/share/applications/moe.kopuz.kopuz.desktop"
     install -Dm644 data/moe.kopuz.kopuz.metainfo.xml \
         "$pkgdir/usr/share/metainfo/moe.kopuz.kopuz.metainfo.xml"
-    install -Dm644 apps/kopuz/assets/logo.png \
-        "$pkgdir/usr/share/icons/hicolor/256x256/apps/moe.kopuz.kopuz.png"
+    install -Dm644 apps/kopuz/assets/logo.svg \
+        "$pkgdir/usr/share/icons/hicolor/scalable/apps/moe.kopuz.kopuz.svg"
     install -Dm644 packaging/systemd/kopuzd.service \
         "$pkgdir/usr/lib/systemd/user/kopuzd.service"
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
