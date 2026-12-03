@@ -1,10 +1,10 @@
 # Maintainer: Will Handley <wh260@cam.ac.uk> (aur.archlinux.org/account/wjhandley)
 pkgbase=python-class
 pkgname=("python-class")  
-pkgver=3.3.4
+pkgver=3.4.4
 pkgrel=1
 pkgdesc="CLASS: Cosmic Linear Anisotropy Solving System"
-arch=(any)
+arch=(x86_64)
 url="https://github.com/lesgourg/class_public"
 license=()
 groups=()
@@ -16,7 +16,7 @@ depends=(cython)
 options=(!emptydirs)
 install=
 source=("${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('35f2599f0eaa680d2f8198ddb7f70099df7c00a6c04f239c142cd8f3c420545c')
+sha256sums=('e4d91f2c8a09432d7b95be90fed4c97d44bb5ff4f49e6833ef90f5c9842cddb2')
 
 package() {
   cd "$srcdir/class_public-${pkgver}/"
