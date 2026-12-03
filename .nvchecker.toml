@@ -1,0 +1,7 @@
+# Deliberately pinned: 4.4.0 is kept for Python 2 SWIG codegen (obexftp).
+# A static pin reports OK instead of "?", without flagging 4.5.x as an update.
+# NOTE: the quotes around the key are required -- a bare [swig4.4] parses as a
+# nested TOML table and nvchecker fails with "no source specified".
+["swig4.4"]
+source = "manual"
+manual = "4.4.0"
