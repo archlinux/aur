@@ -1,17 +1,15 @@
 pkgbase = g15-cli
 	pkgdesc = Keyboard backlight, fan and power control for Dell G15 laptops (AW-ELC 187c:0550)
-	pkgver = 0.3.1
-	pkgrel = 2
+	pkgver = 0.4.0
+	pkgrel = 1
 	url = https://github.com/andeen171/g15-cli
 	arch = x86_64
 	license = MIT
 	makedepends = cargo
 	depends = gcc-libs
-	optdepends = acpi_call-dkms: fan boost and power mode control (rebuilds for every installed kernel)
-	optdepends = acpi_call: same, prebuilt for the stock linux kernel only
 	optdepends = hyprpicker: pick colors from the screen in the TUI and the bar plugin
 	optdepends = polkit: password prompt for the power and fan controls in the bar plugin
-	source = g15-cli-0.3.1.tar.gz::https://github.com/andeen171/g15-cli/archive/v0.3.1.tar.gz
-	sha256sums = 117922611f966816a1edc6dcc2bcb2ff43bfb1866574b89056b9bf1436cbf275
+	source = g15-cli-0.4.0.tar.gz::https://github.com/andeen171/g15-cli/archive/v0.4.0.tar.gz
+	sha256sums = dc45ca46163a7c67ae69ee74b3287c87fa8efdc4391e0605d4d50f6a5ef2617e
 
 pkgname = g15-cli
