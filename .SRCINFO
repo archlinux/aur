@@ -1,6 +1,6 @@
 pkgbase = duckstation-git
 	pkgdesc = A Sony PlayStation (PSX) emulator, focusing on playability, speed, and long-term maintainability (git version)
-	pkgver = 0.1.r11607.g42bf523e8
+	pkgver = 0.1.r13041.gdb436e102
 	pkgrel = 1
 	url = https://github.com/stenzek/duckstation
 	arch = x86_64
@@ -62,7 +62,7 @@ pkgbase = duckstation-git
 	noextract = patches.zip
 	options = lto
 	source = git+https://github.com/stenzek/duckstation.git
-	source = shaderc::git+https://github.com/stenzek/shaderc.git#commit=d72697bfc353b547efc58421ad54ac0345441bf4
+	source = shaderc::git+https://github.com/stenzek/shaderc.git#commit=4984f691acbbb22d5b11b786330c4b6e6c4a9820
 	source = https://downloads.sourceforge.net/project/libpng/libpng16/1.6.58/libpng-1.6.58.tar.gz
 	source = libpng-apng.patch::https://raw.githubusercontent.com/stenzek/duckstation/19b618d44b08f8b2239de060bd022de374795252/scripts/deps/libpng-1.6.54-apng.patch
 	source = https://github.com/duckstation/chtdb/releases/download/latest/cheats.zip
@@ -71,13 +71,13 @@ pkgbase = duckstation-git
 	source = duckstation-qt.sh
 	source = DuckStationSystemDependencies.cmake
 	sha256sums = SKIP
-	sha256sums = 580a5fffc1a8469361efecccf4d67a809426f4a739e70dc6780a25317bf91b4a
+	sha256sums = db1118358fe4fe893f79b7b289e53a5ae8b0cdb66556533aea44bb4e27c1097c
 	sha256sums = 8c9b05b675ca7301a458df2c2e46f26e1d41ff36b8863f8c33530bc58c2e6225
 	sha256sums = 6eb79c8b12b1c9961c9f05a11b66a5fd020d66d5f540f27c11f91b542a97a7ca
 	sha256sums = e14a1cbb0a0ece736b9df2da138f6e33653562a37a41a625ff4ade37a6056910
 	sha256sums = c1d2b3565a42adaab60a9f56fc722aa98781ddb2b79793d5679568966d643f27
 	sha256sums = ec2d7358f81598390a8ceca2d1974be3e5f7c45602b550c89a1e9323ab45474b
 	sha256sums = 3541462e5988551f1a618fb167c50054184871cd0c7a583a7f2388d195e1cd7e
-	sha256sums = c8eb4a1d692b93a6ab283f8e03e842f1d02a191b5589c1812221a28c1250a6e3
+	sha256sums = 06da9ae39a1d89c118043bba41d99d048f6a8dc1b42baf9d4dc349b5f8ace6dd
 
 pkgname = duckstation-git

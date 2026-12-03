@@ -31,6 +31,7 @@ if(NOT TARGET libjpeg-turbo::jpeg)
 endif()
 
 find_package(Freetype 2.14.3 REQUIRED)
+add_library(freetype ALIAS Freetype::Freetype)
 find_package(harfbuzz CONFIG REQUIRED)
 
 import_shared_library(SQLite3::sqlite3-shared sqlite3.h sqlite3)
@@ -39,6 +40,9 @@ import_shared_library(SQLite3::sqlite3-shared sqlite3.h sqlite3)
 # with dlopen() at runtime, so it needs no CMake package or import target here;
 # its header is found on the default system include path.
 find_package(plutosvg 0.0.7 CONFIG REQUIRED)
+# Header-only consumers do not inherit PlutoVG's includes through link targets.
+get_target_property(_plutovg_includes plutovg::plutovg INTERFACE_INCLUDE_DIRECTORIES)
+set_property(TARGET plutosvg::plutosvg APPEND PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${_plutovg_includes}")
 
 import_shared_library(cpuinfo::cpuinfo cpuinfo.h cpuinfo)
 
@@ -68,7 +72,7 @@ set_target_properties(SoundTouch::SoundTouchDLL PROPERTIES
   INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_SOURCE_DIR}/dep/soundtouchdll")
 find_package(libzip 1.11.4 CONFIG REQUIRED)
 
-find_package(Shaderc 2026.1 CONFIG REQUIRED)
+find_package(Shaderc 2026.3 CONFIG REQUIRED)
 find_path(SPIRV_CROSS_INCLUDE_DIR NAMES spirv_cross_c.h PATH_SUFFIXES spirv_cross REQUIRED)
 find_library(SPIRV_CROSS_LIBRARY NAMES spirv-cross-c-shared REQUIRED)
 add_library(spirv-cross-c-shared SHARED IMPORTED)

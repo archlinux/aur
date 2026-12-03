@@ -2,7 +2,7 @@
 
 pkgname=duckstation-git
 _pkgname=duckstation
-pkgver=0.1.r11607.g42bf523e8
+pkgver=0.1.r13041.gdb436e102
 pkgdesc='A Sony PlayStation (PSX) emulator, focusing on playability, speed, and long-term maintainability (git version)'
 pkgrel=1
 arch=(x86_64 aarch64)
@@ -67,7 +67,7 @@ provides=(duckstation)
 conflicts=(duckstation)
 source=(
     git+"$url".git
-    shaderc::git+https://github.com/stenzek/shaderc.git#commit=d72697bfc353b547efc58421ad54ac0345441bf4
+    shaderc::git+https://github.com/stenzek/shaderc.git#commit=4984f691acbbb22d5b11b786330c4b6e6c4a9820
     https://downloads.sourceforge.net/project/libpng/libpng16/1.6.58/libpng-1.6.58.tar.gz
     libpng-apng.patch::https://raw.githubusercontent.com/stenzek/duckstation/19b618d44b08f8b2239de060bd022de374795252/scripts/deps/libpng-1.6.54-apng.patch
     https://github.com/duckstation/chtdb/releases/download/latest/cheats.zip
@@ -76,14 +76,14 @@ source=(
     duckstation-qt.sh
     DuckStationSystemDependencies.cmake)
 sha256sums=('SKIP'
-            '580a5fffc1a8469361efecccf4d67a809426f4a739e70dc6780a25317bf91b4a'
+            'db1118358fe4fe893f79b7b289e53a5ae8b0cdb66556533aea44bb4e27c1097c'
             '8c9b05b675ca7301a458df2c2e46f26e1d41ff36b8863f8c33530bc58c2e6225'
             '6eb79c8b12b1c9961c9f05a11b66a5fd020d66d5f540f27c11f91b542a97a7ca'
             'e14a1cbb0a0ece736b9df2da138f6e33653562a37a41a625ff4ade37a6056910'
             'c1d2b3565a42adaab60a9f56fc722aa98781ddb2b79793d5679568966d643f27'
             'ec2d7358f81598390a8ceca2d1974be3e5f7c45602b550c89a1e9323ab45474b'
             '3541462e5988551f1a618fb167c50054184871cd0c7a583a7f2388d195e1cd7e'
-            'c8eb4a1d692b93a6ab283f8e03e842f1d02a191b5589c1812221a28c1250a6e3')
+            '06da9ae39a1d89c118043bba41d99d048f6a8dc1b42baf9d4dc349b5f8ace6dd')
 noextract=(
     cheats.zip
     patches.zip
@@ -105,30 +105,28 @@ prepare() {
     cp "$srcdir/DuckStationSystemDependencies.cmake" \
         "$srcdir/duckstation/CMakeModules/DuckStationDependencies.cmake"
 
-    # These libraries are loaded at runtime. Pass only their SONAME to dlopen()
-    # instead of forcing a lookup beside the DuckStation executable.
-    sed -i 's/bundle_libraries(${target} spirv-cross-c-shared Shaderc::shaderc_shared SQLite3::sqlite3-shared)/bundle_libraries(${target} Shaderc::shaderc_shared)/' \
+    # Upstream now loads system libraries by SONAME; only our private libraries
+    # need extra runtime search paths.
+    sed -i '/add_runtime_libraries(${target} spirv-cross-c-shared/,/WebP::libwebpmux)/c\  add_runtime_libraries(${target} Shaderc::shaderc_shared PNG::png_shared)' \
         "$srcdir/duckstation/src/util/CMakeLists.txt"
-    sed -i '/GetBundledLibraryPath("spirv-cross-c-shared", SPVC_C_API_VERSION_MAJOR)/s/GetBundledLibraryPath/GetVersionedFilename/' \
-        "$srcdir/duckstation/src/util/gpu_device.cpp"
-    sed -i '/GetBundledLibraryPath("sqlite3", lib_major_version)/s/GetBundledLibraryPath/GetVersionedFilename/' \
-        "$srcdir/duckstation/src/util/sqlite_helpers.cpp"
 
     # DuckStation needs APNG support (animated memory-card icons), which Arch's
-    # libpng lacks. Build libpng (with the APNG patch) as a static library and
-    # link it into the executable; point util at the static target. build()
-    # localizes its symbols (--exclude-libs) so the APNG-patched png_struct
-    # can't clash with the stock system libpng pulled in by Qt/FreeType/plutosvg.
-    sed -i 's/PNG::png_shared/PNG::png_static/' \
-        "$srcdir/duckstation/src/util/CMakeLists.txt"
+    # libpng lacks. Give the dynamically loaded APNG library a private SONAME
+    # and bind its internal calls locally so Qt keeps using system libpng.
+    sed -i 's/set(PNG_SHARED_OUTPUT_NAME "png${PNGLIB_ABI_VERSION}")/set(PNG_SHARED_OUTPUT_NAME "duckstation-png${PNGLIB_ABI_VERSION}")/' \
+        "$srcdir/libpng-1.6.58/CMakeLists.txt"
+    sed -i 's/LoadDynLib("libpng16",/LoadDynLib("duckstation-png16",/' \
+        "$srcdir/duckstation/src/util/dyn_libs.cpp"
+
+    # Arch's libjpeg-turbo uses ABI 8, matching the system headers we compile with.
+    sed -i '/bool DynLibJPEG::Open/,/^}/s/major_version = 62/major_version = 8/' \
+        "$srcdir/duckstation/src/util/dyn_libs.cpp"
 
     # discord-rpc is provided by the system package instead of upstream's fork.
     # It's dlopen()'d at runtime: resolve it by SONAME (libdiscord-rpc.so) via
     # the system loader rather than looking for a copy beside the executable,
     # and drop the step that would bundle it into the package.
-    sed -i 's/GetBundledLibraryPath("discord-rpc")/GetVersionedFilename("discord-rpc")/' \
-        "$srcdir/duckstation/src/core/discord_presence.cpp"
-    sed -i '/bundle_libraries(${target} DiscordRPC::discord-rpc)/d' \
+    sed -i '/add_runtime_libraries(${target} DiscordRPC::discord-rpc)/d' \
         "$srcdir/duckstation/src/core/CMakeLists.txt"
 
     # Arch's soundtouch package builds only the C++ SoundTouch library, not the
@@ -172,6 +170,14 @@ static inline void soundtouch_setSetting(void* h, int settingId, int value)
 {
   static_cast<soundtouch::SoundTouch*>(h)->setSetting(settingId, value);
 }
+static inline int soundtouch_getSetting(void* h, int settingId)
+{
+  return static_cast<soundtouch::SoundTouch*>(h)->getSetting(settingId);
+}
+static inline unsigned int soundtouch_numSamples(void* h)
+{
+  return static_cast<soundtouch::SoundTouch*>(h)->numSamples();
+}
 static inline void soundtouch_putSamples(void* h, const float* samples, unsigned int numSamples)
 {
   static_cast<soundtouch::SoundTouch*>(h)->putSamples(samples, numSamples);
@@ -203,6 +209,11 @@ EOF
     # guard and let it run from /usr/lib/duckstation.
     sed -i 's#if (std::memcmp(EmuFolders::AppRoot.data(), "/usr/", 5) == 0)#if (false)#' \
         "$srcdir/duckstation/src/core/core.cpp"
+
+    # Report the actual data directory when creation fails (e.g. a broken
+    # user-data symlink), rather than misleadingly blaming /usr/lib/duckstation.
+    sed -i '/"Failed to create data directory at path:/,/return false;/s/EmuFolders::AppRoot/EmuFolders::DataRoot/' \
+        "$srcdir/duckstation/src/core/core.cpp"
 }
 
 build() {
@@ -222,9 +233,10 @@ build() {
     cmake -B build-libpng -S libpng-1.6.58 \
         "${common_cmake_options[@]}" \
         -DPNG_TESTS=OFF \
-        -DPNG_STATIC=ON \
-        -DPNG_SHARED=OFF \
+        -DPNG_STATIC=OFF \
+        -DPNG_SHARED=ON \
         -DPNG_TOOLS=OFF \
+        -DCMAKE_SHARED_LINKER_FLAGS="-fuse-ld=lld -Wl,-Bsymbolic-functions" \
         -DCMAKE_POSITION_INDEPENDENT_CODE=ON
     ninja -C build-libpng
     DESTDIR="$srcdir/deps" ninja -C build-libpng install
@@ -249,7 +261,7 @@ build() {
         -DCMAKE_CXX_COMPILER=clang++ \
         -DCMAKE_C_FLAGS="$CFLAGS -Wno-error=format-security" \
         -DCMAKE_CXX_FLAGS="$CXXFLAGS -Wno-error=format-security" \
-        -DCMAKE_EXE_LINKER_FLAGS_INIT="-fuse-ld=lld -Wl,--exclude-libs,libpng16.a" \
+        -DCMAKE_EXE_LINKER_FLAGS_INIT="-fuse-ld=lld" \
         -DCMAKE_MODULE_LINKER_FLAGS_INIT="-fuse-ld=lld" \
         -DCMAKE_SHARED_LINKER_FLAGS_INIT="-fuse-ld=lld" \
         -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON \
