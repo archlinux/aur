@@ -1,7 +1,7 @@
 # Maintainer: Edmundo Sanchez <zomundo at gmail dot com>
 pkgname=taskade
 pkgbase=taskade-appimage
-pkgver=4.7.3
+pkgver=4.7.4
 pkgrel=1.1
 pkgdesc='Get things done with task lists, workflow automation, and real-time collaboration.'
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('gtk3' 'libxss' 'libindicator-gtk2' 'nss' 'dbus-glib' 'libdbusmenu-gtk2
 source=(
     "https://apps.taskade.com/updates/Taskade_${pkgver}_x86_64.AppImage"
 )
-sha256sums=('2de52ae7204f38824d91d5dfc76869a5a3801db8de5632ba6f2066ccf8e068cb')
+sha256sums=('96aa7970d47d230c960d6efd394212b5cc43c6187c525e9dd3532fba99eb2770')
 
 prepare() {
     chmod u+x ./Taskade_${pkgver}_x86_64.AppImage
