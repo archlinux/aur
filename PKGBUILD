@@ -21,7 +21,7 @@ options=(!lto)
 # CXX-Qt's CMake helper is pinned to the commit CMakeLists.txt asks for; Corrosion comes from the repositories
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         'cxx-qt-cmake::git+https://github.com/KDAB/cxx-qt-cmake.git#commit=64e63f560737b3b7f85ef8267c5918e4b8176d5a')
-sha256sums=('SKIP'
+sha256sums=('f57c3fdc9a3e5cf06b4667ea6892da27c9b57c44ebe7e8350e3692e41cfdd792'
             'SKIP')
 
 prepare() {
