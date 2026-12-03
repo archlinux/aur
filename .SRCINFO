@@ -7,14 +7,16 @@ pkgbase = aaru-git
 	arch = armv7h
 	arch = aarch64
 	license = GPL
-	makedepends = dotnet-sdk>=10.0.0
+	makedepends = dotnet-sdk>=10.0
 	makedepends = git
+	depends = ca-certificates
+	depends = glibc
 	depends = icu
 	depends = krb5
-	depends = libcurl.so
-	depends = libunwind
+	depends = libgcc
+	depends = libstdc++
 	depends = openssl
-	depends = zlib
+	depends = tzdata
 	provides = aaru
 	conflicts = aaru
 	options = !strip
