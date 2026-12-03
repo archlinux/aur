@@ -1,7 +1,7 @@
 # Maintainer: MrRedstonia <contact@mrredstonia.com>
 # Installs the ready-made Linux build from the GitHub release (it carries its own Qt).
 pkgname=easyboard-app-bin
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=1
 pkgdesc='Cross-platform soundboard with a virtual microphone input (prebuilt binary)'
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('easyboard-app')
 conflicts=('easyboard' 'easyboard-app')
 options=('!strip')
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/EasyBoard-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('39994349b47c2217b3cdaa46e3b6f55d895a6a95f57c0d24139a970d78fd100c')
+sha256sums=('b51ce5bd9bb53685439592381efad15d9a217a97d335b847a13c28542c17dcf2')
 
 package() {
   install -d "$pkgdir/opt/easyboard-app" "$pkgdir/usr/bin"
