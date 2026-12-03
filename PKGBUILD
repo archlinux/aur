@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=vitess
-pkgver=24.0.5
+pkgver=24.0.6
 pkgrel=1
 pkgdesc='Database clustering system for horizontal scaling of MySQL'
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('glibc' 'bash')
 optdepends=('etcd: topology server of the bundled examples')
 makedepends=('go')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('1979489971e3422437ead3906e9c25af553f5c211d5e53b2a34ae89299b9612d')
+sha256sums=('8f56ef4b9985256b19fae34a2533a11353971fc571eb446acec9f0af806fbcca')
 
 _programs=(mysqlctl mysqlctld topo2topo vtaclcheck vtadmin vtbackup vtbench vtclient vtcombo vtctl
            vtctlclient vtctld vtctldclient vtexplain vtgate vtorc vttablet vttestserver zk zkctl zkctld)
