@@ -1,7 +1,7 @@
 pkgbase = lceda-pro-bin
 	pkgdesc = 免费、专业、强大的国产PCB设计工具
-	pkgver = 4.1.117
-	pkgrel = 2
+	pkgver = 4.1.123
+	pkgrel = 1
 	url = https://pro.lceda.cn/
 	install = lceda-pro-bin.install
 	arch = x86_64
@@ -18,9 +18,9 @@ pkgbase = lceda-pro-bin
 	options = !strip
 	source = lceda-pro-bin.install
 	sha256sums = afba3c6712227a37c08783b3cc1a97ae71e90dc2f575409213d2773372220697
-	source_x86_64 = lceda-pro-x86_64-4.1.117.zip::https://image.lceda.cn/files/lceda-pro-linux-x64-4.1.117.zip
-	sha256sums_x86_64 = 1338a821b71f4f92246b87e5f470a3ff53d960a714e1d83fb8600df6d5548bdb
-	source_aarch64 = lceda-pro-aarch64-4.1.117.zip::https://image.lceda.cn/files/lceda-pro-linux-arm64-4.1.117.zip
-	sha256sums_aarch64 = 6a3790ee635083e1e22bfcdb05101ad0db645b8b8d7bed787b49574fb56b7fed
+	source_x86_64 = lceda-pro-x86_64-4.1.123.zip::https://image.lceda.cn/files/lceda-pro-linux-x64-4.1.123.zip
+	sha256sums_x86_64 = 8528e56cec0ad2462c1d09811237a5722de74d47b3a96f1a5f0410367f57eabe
+	source_aarch64 = lceda-pro-aarch64-4.1.123.zip::https://image.lceda.cn/files/lceda-pro-linux-arm64-4.1.123.zip
+	sha256sums_aarch64 = 021dd9496c0e6f672c469beedeb9eb0b898a48b2c541bee037ad2d766c9e0c51
 
 pkgname = lceda-pro-bin
