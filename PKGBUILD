@@ -1,6 +1,6 @@
 # Maintainer: Valentin Batz <valentin.batz+archlinux@posteo.de>
 pkgname=mdns-browser-bin
-pkgver=2.10.0
+pkgver=2.10.1
 pkgrel=1
 pkgdesc="A cross platform mDNS browsing app written in Rust using tauri and svelte "
 arch=('x86_64')
@@ -9,8 +9,8 @@ license=('MIT' 'OFL-1.1')
 depends=('cairo' 'desktop-file-utils' 'gdk-pixbuf2' 'glib2' 'gtk3' 'hicolor-icon-theme' 'libsoup3' 'pango' 'webkit2gtk-4.1')
 options=('!strip' '!emptydirs')
 conflicts=('mdns-browser')
-source_x86_64=("https://github.com/hrzlgnm/mdns-browser/releases/download/v2.10.0/mdns-browser_${pkgver}_amd64.deb" "https://github.com/hrzlgnm/mdns-browser/releases/download/v2.10.0/mdns-browser_linux_x64")
-sha256sums_x86_64=('b8d9df70411689cf67f6f7af3c5d6ddeba55bddb67dc4f3388ba76ff6158d009' '126929a2c27bae2e9c7a2fa71eecbfc0202ac6fd89b5a09f8c111390c5fd31d2')
+source_x86_64=("https://github.com/hrzlgnm/mdns-browser/releases/download/v2.10.1/mdns-browser_${pkgver}_amd64.deb" "https://github.com/hrzlgnm/mdns-browser/releases/download/v2.10.1/mdns-browser_linux_x64")
+sha256sums_x86_64=('d198e9df37f628d6b40f6af99baff58d7d29639dc7acd74a75ec08236a8e8aa0' '9607fd1303f2a4ead75eedbc94177b4c4c499384c4ad286f65b4fc3fb95a59e9')
 package() {
     # The .deb contains the icons, .desktop file and other files installed to shared.
     tar -xz -f data.tar.gz -C "${pkgdir}"

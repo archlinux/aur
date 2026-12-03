@@ -1,6 +1,6 @@
 pkgbase = mdns-browser-bin
 	pkgdesc = A cross platform mDNS browsing app written in Rust using tauri and svelte
-	pkgver = 2.10.0
+	pkgver = 2.10.1
 	pkgrel = 1
 	url = https://github.com/hrzlgnm/mdns-browser
 	arch = x86_64
@@ -18,9 +18,9 @@ pkgbase = mdns-browser-bin
 	conflicts = mdns-browser
 	options = !strip
 	options = !emptydirs
-	source_x86_64 = https://github.com/hrzlgnm/mdns-browser/releases/download/v2.10.0/mdns-browser_2.10.0_amd64.deb
-	source_x86_64 = https://github.com/hrzlgnm/mdns-browser/releases/download/v2.10.0/mdns-browser_linux_x64
-	sha256sums_x86_64 = b8d9df70411689cf67f6f7af3c5d6ddeba55bddb67dc4f3388ba76ff6158d009
-	sha256sums_x86_64 = 126929a2c27bae2e9c7a2fa71eecbfc0202ac6fd89b5a09f8c111390c5fd31d2
+	source_x86_64 = https://github.com/hrzlgnm/mdns-browser/releases/download/v2.10.1/mdns-browser_2.10.1_amd64.deb
+	source_x86_64 = https://github.com/hrzlgnm/mdns-browser/releases/download/v2.10.1/mdns-browser_linux_x64
+	sha256sums_x86_64 = d198e9df37f628d6b40f6af99baff58d7d29639dc7acd74a75ec08236a8e8aa0
+	sha256sums_x86_64 = 9607fd1303f2a4ead75eedbc94177b4c4c499384c4ad286f65b4fc3fb95a59e9
 
 pkgname = mdns-browser-bin
