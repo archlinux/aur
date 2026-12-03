@@ -1,5 +1,5 @@
 pkgbase = backplane-git
-	pkgdesc = Agentic hardware development workspace with live KiCad viewers
+	pkgdesc = Agentic hardware development workspace with live KiCad viewers (git version)
 	pkgver = 0.16.5.r261.gcb3c029
 	pkgrel = 1
 	url = https://github.com/BackplaneWorks/Backplane
