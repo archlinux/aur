@@ -2,8 +2,8 @@
 
 pkgname=ankama-launcher
 epoch=1
-pkgver=0.16.0
-pkgrel=2
+pkgver=0.16.1
+pkgrel=1
 pkgdesc='A multi-game portal for all Ankama games.'
 url='https://www.ankama.com/en/launcher'
 
@@ -18,8 +18,8 @@ options=('!strip' '!debug')
 _source_url='https://launcher2-prod.cdn.ankama.com/installers/production/linux/Ankama_Launcher_production'
 source_x86_64=("${pkgname}-${pkgver}-x86_64.deb::${_source_url}_amd64.deb")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.deb::${_source_url}_arm64.deb")
-sha512sums_x86_64=('f17bab118d5a9278e1ceb2ee410e645c60aadba56ea6eb723e50773d152cf70e9fe80e96c4da914568169cf80941f653fc3dd6aec4786d2e509d02141c1dc31c')
-sha512sums_aarch64=('cf695d1d4f29e42f482c86939c70fbdedb66505f0a646039fc267410c7d5e25624e1acb0da5624e50f1fe9a23481e09e9b3b3d0348ab3888290b6f68b38b73df')
+sha512sums_x86_64=('2cd09fae16629dd38248d66450d84d506ccb538fd129884450ead40a071c466322db048cf2dae377b047ff3ab3989f84bf916caabc1be1f53a1805fb9a9ad278')
+sha512sums_aarch64=('da9f91fd3e169ad91fe48a1013c1d1d2a80df94dcd12317bec44631a4af9e06e1fb8a291f9e130ec0668fb439fb495ff8620b7325852ccc1feffc3b4fbccd74d')
 
 package() {
     bsdtar -xf data.tar.* -C "${pkgdir}" --no-same-permissions --exclude './usr/share/doc'
