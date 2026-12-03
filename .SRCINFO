@@ -1,6 +1,6 @@
 pkgbase = neferwl-bin
 	pkgdesc = A Wayland compositor that spends its frames on your apps, not on itself
-	pkgver = 0.17.1
+	pkgver = 0.18.0
 	pkgrel = 1
 	url = https://git.bnema.dev/neferwl
 	install = neferwl.install
@@ -27,9 +27,9 @@ pkgbase = neferwl-bin
 	provides = neferwl
 	conflicts = neferwl
 	conflicts = neferwl-git
-	source_aarch64 = neferwl-bin_0.17.1_aarch64.tar.gz::https://git.bnema.dev/neferwl/releases/download/v0.17.1/neferwl_0.17.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = 80b203eec8012a1028927448a4c8bc95d1054225d6a0c0458898f0e1a6cc2a10
-	source_x86_64 = neferwl-bin_0.17.1_x86_64.tar.gz::https://git.bnema.dev/neferwl/releases/download/v0.17.1/neferwl_0.17.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = bba5cbdbe750cbb0cb5fd7f79b5e5afc2707157dbf2d8ca005e183d1399ad4f4
+	source_aarch64 = neferwl-bin_0.18.0_aarch64.tar.gz::https://git.bnema.dev/neferwl/releases/download/v0.18.0/neferwl_0.18.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 97c69625b422e6c39b9fe84326caa51ec569b365a182ce11bfcbea78d27b47b3
+	source_x86_64 = neferwl-bin_0.18.0_x86_64.tar.gz::https://git.bnema.dev/neferwl/releases/download/v0.18.0/neferwl_0.18.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 749e2b225390a5947bb033ff8a819238f8ef78e3ba9a32033f8f1f317f57e22a
 
 pkgname = neferwl-bin
