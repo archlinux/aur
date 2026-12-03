@@ -11,7 +11,7 @@ _gitname=tidesi
 _plasmoid=org.muddyblack.tidesi
 
 pkgname=plasma6-applets-ai-usage
-pkgver=4.1.2
+pkgver=4.1.3
 pkgrel=1
 pkgdesc="tideSI (formerly AI Usage Widget) - KDE Plasma 6 panel widget tracking AI usage quotas across multiple providers"
 arch=('any')
@@ -30,7 +30,7 @@ optdepends=(
 )
 install="${pkgname}.install"
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('29b8545b49c1db6be5eab4e811d8c4a9bcb06444da46998dbaa56d5b41b625e7')
+sha256sums=('5e8a2df75b95c3602874bb2cfc891c8da7a55d42b5eeec844af39e445da02def')
 
 build() {
     cd "${_gitname}-${pkgver}"
