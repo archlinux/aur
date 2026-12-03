@@ -2,7 +2,7 @@
 # Contributor: Florian Hülsmann <fh@cbix.de>
 
 pkgname=faustlive
-pkgver=2.5.19
+pkgver=2.5.22
 pkgrel=1
 pkgdesc='Faust prototyping environment'
 arch=(aarch64 x86_64)
@@ -12,13 +12,15 @@ groups=(pro-audio)
 depends=(hicolor-icon-theme qt6-base)
 makedepends=(alsa-lib cmake faust jack libmicrohttpd libsndfile)
 source=("$pkgname-$pkgver.tar.gz::https://github.com/grame-cncm/$pkgname/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('11d5c57fd0e646d8e21415f5450df75a83cdc67f89f8fc8acb532ce849ee26ec')
+sha256sums=('a69c795c6a9bb6a4533bd965fc2b3a2da4ef0684a496ef67ddc52fb850bd7b8b')
 
 prepare() {
   # use libraries from faust package instead of submodule
   cd $pkgname-$pkgver
   rm -r Resources/Libs
   ln -s /usr/share/faust Resources/Libs
+  # rebuild vendored tree from flattened libs
+  make -C Resources application.qrc
 }
 
 build() {

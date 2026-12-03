@@ -1,6 +1,6 @@
 pkgbase = faustlive
 	pkgdesc = Faust prototyping environment
-	pkgver = 2.5.19
+	pkgver = 2.5.22
 	pkgrel = 1
 	url = https://github.com/grame-cncm/faustlive
 	arch = aarch64
@@ -15,8 +15,8 @@ pkgbase = faustlive
 	makedepends = libsndfile
 	depends = hicolor-icon-theme
 	depends = qt6-base
-	source = faustlive-2.5.19.tar.gz::https://github.com/grame-cncm/faustlive/archive/refs/tags/2.5.19.tar.gz
-	sha256sums = 11d5c57fd0e646d8e21415f5450df75a83cdc67f89f8fc8acb532ce849ee26ec
+	source = faustlive-2.5.22.tar.gz::https://github.com/grame-cncm/faustlive/archive/refs/tags/2.5.22.tar.gz
+	sha256sums = a69c795c6a9bb6a4533bd965fc2b3a2da4ef0684a496ef67ddc52fb850bd7b8b
 
 pkgname = faustlive
 	depends = hicolor-icon-theme
