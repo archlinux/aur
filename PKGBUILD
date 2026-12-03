@@ -4,7 +4,7 @@
 # pkgver is the Cargo.toml version with '-rc.N' written 'rcN' (pacman forbids '-');
 # scripts/bump-version.sh keeps them in step.
 pkgname=uq
-pkgver=0.3.62
+pkgver=0.3.63
 pkgrel=1
 _tag=${pkgver/rc/-rc.}
 # The uq-hyprland-pin this release's config/hypr/base.lua is tested with: equal to
@@ -64,7 +64,7 @@ backup=(etc/pam.d/uq-greetd etc/pam.d/uq-greeter etc/pam.d/uq-lock etc/pam.d/uq-
 # (so its checksum) can change. The release workflow uploads exactly this file and prints its sum.
 source=("$pkgname-$_tag.tar.gz::$url/releases/download/v$_tag/$pkgname-$_tag.tar.gz")
 # The release asset's sha256 for this tag; update it with pkgver at each release (docs/releasing.md).
-sha256sums=('39baa79b908e924d33ac47521152e9a8e57d521233e7c9064fa068e915371abb')
+sha256sums=('f6a6b006348f78e0c2b6d2d0405d2e22dc8b11bbfc29992f9a0dedcd00261357')
 
 conflicts+=('bindle<0.1.47' 'kyko<1.3.3' 'oysterav<0.5.0' 'uqbit<0.6.1' 'uqview<0.1.6')  # uq-compat: from uQ's compat/family.toml
 
@@ -143,6 +143,8 @@ package() {
   install -Dm644 packaging/greeter/greeter.toml "$pkgdir/etc/uq/greeter.toml"
   install -Dm644 packaging/greeter/greetd-uq.conf "$pkgdir/usr/lib/systemd/system/greetd.service.d/uq.conf"
   install -Dm644 packaging/tmpfiles/uq-greeter.conf "$pkgdir/usr/lib/tmpfiles.d/uq-greeter.conf"
+  # The user that folder belongs to, for a system without greetd (which makes the same user).
+  install -Dm644 packaging/sysusers/uq-greeter.conf "$pkgdir/usr/lib/sysusers.d/uq-greeter.conf"
   # The greeter user gets no PipeWire, WirePlumber or portals (it plays no sound and opens no files).
   for u in pipewire.socket pipewire.service pipewire-pulse.socket pipewire-pulse.service \
       wireplumber.service xdg-desktop-portal.service xdg-desktop-portal-gtk.service \
