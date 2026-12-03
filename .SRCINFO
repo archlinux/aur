@@ -1,6 +1,6 @@
 pkgbase = vedi
 	pkgdesc = Pager for colored text; select with the keyboard and copy
-	pkgver = 2.12.0
+	pkgver = 2.13.0
 	pkgrel = 1
 	url = https://github.com/dlh/vedi
 	arch = aarch64
@@ -12,7 +12,7 @@ pkgbase = vedi
 	conflicts = vedi
 	provides = vedi
 	
-	source = vedi_2.12.0.tar.gz::https://github.com/dlh/vedi/releases/download/v2.12.0/vedi-2.12.0.tar.gz
-	sha256sums = 6b9aa8eca030ce96f2c5f75f08f8fea079e9c7dbe1aee2931869bcce0e9b3eb1
+	source = vedi_2.13.0.tar.gz::https://github.com/dlh/vedi/releases/download/v2.13.0/vedi-2.13.0.tar.gz
+	sha256sums = 382716b64bb63c8fc8ca918b9e6150587bf728e66457de8d3fe14feee38985a6
 	
 pkgname = vedi
