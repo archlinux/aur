@@ -1,6 +1,6 @@
 pkgbase = regent
-	pkgdesc = Remote signer for Nostr (NIP-46)
-	pkgver = 0.9.3
+	pkgdesc = Nostr signer for Linux
+	pkgver = 0.9.4
 	pkgrel = 1
 	url = https://gitea.kosmos.org/raucao/regent
 	arch = x86_64
@@ -14,10 +14,10 @@ pkgbase = regent
 	depends = glibc
 	depends = gcc-libs
 	options = !lto
-	source = regent-0.9.3.tar.xz::https://gitea.kosmos.org/raucao/regent/releases/download/v0.9.3/regent-0.9.3.tar.xz
-	source = regent-0.9.3.tar.xz.asc::https://gitea.kosmos.org/raucao/regent/releases/download/v0.9.3/regent-0.9.3.tar.xz.asc
+	source = regent-0.9.4.tar.xz::https://gitea.kosmos.org/raucao/regent/releases/download/v0.9.4/regent-0.9.4.tar.xz
+	source = regent-0.9.4.tar.xz.asc::https://gitea.kosmos.org/raucao/regent/releases/download/v0.9.4/regent-0.9.4.tar.xz.asc
 	validpgpkeys = 5306FC8F1361E469C2E4CF5637036C356E56CC51
-	sha256sums = a26aeb114dd7ab505af23ca8103357e861f07aa8320de9061dafc151f7b78720
+	sha256sums = 024dc6539a379087c71aff313be5dfa6e4f4f8e28fb87340fe71d7aed914f2f2
 	sha256sums = SKIP
 
 pkgname = regent
