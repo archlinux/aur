@@ -1,7 +1,7 @@
 # Maintainer: TJ Smith <tj@jarvispro.io>
 
 pkgname='anodizer'
-pkgver='0.31.0'
+pkgver='0.31.1'
 pkgrel=1
 pkgdesc='A Rust-native release automation tool'
 arch=('aarch64' 'x86_64')
@@ -12,7 +12,7 @@ makedepends=('rust' 'cargo')
 conflicts=('anodizer')
 provides=('anodizer')
 source=("${pkgname}_${pkgver}.tar.gz::https://github.com/tj-smith47/anodizer/releases/download/v${pkgver}/anodizer-${pkgver}-source.tar.gz")
-sha256sums=('3925336821b3701dfdb5e480c62a0b05d9dd7c1e8738598ebaea3e9001c337e7')
+sha256sums=('b1b7ecf7e952a3f08afc25c673b92221f6e597ed8b80d5aea3a70fe058d24ac0')
 
 build() {
   cd "$srcdir/anodizer-${pkgver}"
