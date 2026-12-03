@@ -1,6 +1,6 @@
 pkgbase = kwin-effect-snow
 	pkgdesc = Native KWin effect that renders falling snow on windows and panels
-	pkgver = 0.4.0
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/joepadmiraal/kwin-snow
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = kwin-effect-snow
 	depends = ki18n
 	depends = kcmutils
 	depends = libepoxy
-	source = https://github.com/joepadmiraal/kwin-snow/archive/refs/tags/v0.4.0.tar.gz
-	sha256sums = e279bc328e6b2ff92718291ab8ff1a159f37f1a29e86de91c42496d0954c164d
+	source = https://github.com/joepadmiraal/kwin-snow/archive/refs/tags/v0.5.0.tar.gz
+	sha256sums = 9578dccdf46e764b1331724dc7baa06e48604b258cb3645bc2e627662e44042e
 
 pkgname = kwin-effect-snow

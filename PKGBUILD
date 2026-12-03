@@ -12,7 +12,7 @@
 # needed.
 
 pkgname=kwin-effect-snow
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='Native KWin effect that renders falling snow on windows and panels'
 arch=('x86_64')
@@ -37,7 +37,7 @@ makedepends=(
 source=(
     "https://github.com/joepadmiraal/kwin-snow/archive/refs/tags/v${pkgver}.tar.gz"
 )
-sha256sums=('e279bc328e6b2ff92718291ab8ff1a159f37f1a29e86de91c42496d0954c164d')
+sha256sums=('9578dccdf46e764b1331724dc7baa06e48604b258cb3645bc2e627662e44042e')
 
 build() {
     cmake -B "${srcdir}/build" \
