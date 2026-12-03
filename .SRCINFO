@@ -1,0 +1,14 @@
+pkgbase = del-cli
+	pkgdesc = Delete files and directories with glob patterns
+	pkgver = 8.0.1
+	pkgrel = 1
+	url = https://github.com/sindresorhus/del-cli
+	arch = any
+	license = MIT
+	makedepends = npm
+	depends = nodejs
+	noextract = del-cli-8.0.1.tgz
+	source = del-cli-8.0.1.tgz::https://registry.npmjs.org/del-cli/-/del-cli-8.0.1.tgz
+	sha256sums = 1c0853c25ad793601497e8d9aeb7e00985f25415968af5b27bc3e5fab03a553f
+
+pkgname = del-cli
