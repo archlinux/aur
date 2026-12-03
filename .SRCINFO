@@ -1,0 +1,19 @@
+pkgbase = python-resvg-py
+	pkgdesc = High level Python wrapper of resvg for SVG rasterisation
+	pkgver = 0.5.0
+	pkgrel = 1
+	url = https://github.com/baseplate-admin/resvg_py
+	arch = x86_64
+	license = MIT
+	makedepends = python-installer
+	makedepends = python-wheel
+	depends = python
+	depends = glibc
+	depends = gcc-libs
+	provides = python-resvg_py
+	conflicts = python-resvg_py
+	replaces = python-resvg_py
+	source = https://files.pythonhosted.org/packages/9e/08/217f2289ceb16a4eafd9c9c6f69aa3221ef047a6abe4ff1ce5c8d6be87d8/resvg_py-0.5.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+	sha512sums = 191bd1cc305978c1b08be582a8e0435190433d30ab88f003662a897181836cfc0063703d785b745159e5af0e1ca2b6343224bd171a56504ba2f32495b8faf5f8
+
+pkgname = python-resvg-py
