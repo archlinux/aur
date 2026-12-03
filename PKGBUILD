@@ -3,7 +3,7 @@
 # Contributor: axiom <hello@axiom.co>
 
 pkgname='axiom-bin'
-pkgver=0.23.0
+pkgver=0.24.0
 pkgrel=1
 pkgdesc='Powerful log analytics from the comfort of your command-line'
 url='https://axiom.co'
@@ -13,16 +13,16 @@ provides=('axiom-bin')
 conflicts=('axiom-bin' 'axiom-git')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/axiomhq/cli/releases/download/v${pkgver}/axiom_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('b09f211d0260b8fd827ced4a2e0156b92ddd57dce86499c023a8a8de92749766')
+sha256sums_aarch64=('d4abeb56a4b9db6450467b21e8e68aa51416c65c9a78635e817c6ec52e724c95')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/axiomhq/cli/releases/download/v${pkgver}/axiom_${pkgver}_linux_armv7.tar.gz")
-sha256sums_armv7h=('9871cbe7494deb9d63b0edbb412bfbc69a9f2287f21bfa4f1151801d6b0a0dc5')
+sha256sums_armv7h=('06c7f8d0c3425fc55fb9b85ae9c2ce383cc6b1b33137ba739727620d4d8a7867')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/axiomhq/cli/releases/download/v${pkgver}/axiom_${pkgver}_linux_386.tar.gz")
-sha256sums_i686=('5e899545cdff31b51d54a714aaa3c2d0d28915f429563ec48c3262ab62992180')
+sha256sums_i686=('4861d5bda7bf533da68a3a48a1d4a7c6cf203b9562e9003f27aa0a4f92df55d0')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/axiomhq/cli/releases/download/v${pkgver}/axiom_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('9acaa769d99100823cef605946e98f9b35d9dbdf34dc57db1552d421e4851497')
+sha256sums_x86_64=('06a464972607f82b582a0db86b499a432e5ac49b3823a9357951e4a5ae05fd7c')
 
 package() {
   case "$CARCH" in
