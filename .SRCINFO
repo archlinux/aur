@@ -1,6 +1,6 @@
 pkgbase = oysterav
 	pkgdesc = Linux security orchestrator: oyst-cli backend + oysterAV GTK4 GUI
-	pkgver = 0.9.0
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/oysterAV
 	arch = any
@@ -29,7 +29,7 @@ pkgbase = oysterav
 	optdepends = pacman-contrib: checks waiting updates against the package servers
 	optdepends = uq: security tile and Settings page in the uQ desktop
 	conflicts = uq<0.3.41
-	source = oysterav-0.9.0.tar.gz::https://github.com/asafelobotomy/oysterAV/archive/refs/tags/v0.9.0.tar.gz
-	sha256sums = fb7051e937e2c3413903c8ab86a23b1935cfb7405be532674d1242dd43e660a4
+	source = oysterav-0.10.0.tar.gz::https://github.com/asafelobotomy/oysterAV/archive/refs/tags/v0.10.0.tar.gz
+	sha256sums = dcb8aea11de41c8a701234e2cb344f6db21084ff56b445e9d7537adfc162c441
 
 pkgname = oysterav
