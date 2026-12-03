@@ -49,11 +49,23 @@ package() {
         done
     fi
 
+    # koffi 按解释器名判 libc（startsWith("ld-musl-") ? musl : glibc），Arch 只有 glibc
+    case "${CARCH}" in
+        x86_64)  _musl='musl_x64' ;;
+        aarch64) _musl='musl_arm64' ;;
+    esac
+    rm -rf "${pkgdir}/opt/Orca/resources/node_modules/@koromix/"*"/${_musl}"
+
     # 上游 postinst 为无 unprivileged user namespace 的主机设置 SUID
     chmod 4755 "${pkgdir}/opt/Orca/chrome-sandbox"
 
     install -d "${pkgdir}/usr/bin"
     ln -s "/opt/Orca/resources/bin/orca-ide" "${pkgdir}/usr/bin/orca-ide"
+
+    # 上游 .desktop 的 Exec 直指 Electron 主程序；按打包规范改走 /usr/bin 启动器，
+    # 避免菜单入口与命令行入口分叉
+    sed -i 's|^Exec=.*|Exec=/usr/bin/orca-ide %U|' \
+        "${pkgdir}/usr/share/applications/orca-ide.desktop"
 
     install -Dm644 "LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 
