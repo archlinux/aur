@@ -1,7 +1,7 @@
 # Maintainer: robertfoster
 
 pkgname=python-epitran
-pkgver=1.35.3 # renovate: datasource=github-tags depName=dmort27/epitran
+pkgver=1.36.0 # renovate: datasource=github-tags depName=dmort27/epitran
 pkgrel=1
 pkgdesc="A library and tool for transliterating orthographic text as IPA (International Phonetic Alphabet)."
 arch=('any')
@@ -18,4 +18,4 @@ package() {
   python setup.py install --root="$pkgdir" --optimize=1
 }
 
-sha256sums=('02ba79dc44ed3828673052d6a600ac61b8375b91b8e22c46ec9ebdab9efd3c8e')
+sha256sums=('46f3f04e81d6cab5b0daf4bdb8f82f4ada90415bf4b9fa19f4e5dd4b71892a6e')
