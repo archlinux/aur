@@ -1,17 +1,17 @@
 # Maintainer: kevku <kevku@gmx.com>
 pkgname=qdigidoc4
-pkgver=4.12.0.0+aeaca6c
+pkgver=4.12.0.0.r52.ge372090
 _rls_tag=v4.11.2
 pkgrel=1
 pkgdesc="DigiDoc4 Client is an application for digitally signing and encrypting documents; the software includes functionality to manage Estonian ID-card - change pin codes, update certificates etc."
 arch=('x86_64')
 url="https://www.id.ee/"
 license=('LGPL-2.1-or-later')
-depends=('zlib' 'openssl' 'libdigidocpp>=4.5.0' 'libldap' 'pcsclite' 'opensc' 'qt6-base' 'qt6-svg' 'hicolor-icon-theme')
+depends=('zlib' 'openssl' 'libdigidocpp>=4.6.0' 'libldap' 'pcsclite' 'opensc' 'qt6-base' 'qt6-svg' 'hicolor-icon-theme')
 makedepends=('git' 'cmake' 'gettext' 'flatbuffers' 'qt6-tools' 'qt6-translations')
 optdepends=('ccid: Smart Card support'
             'python-nautilus: Nautilus Extension')
-source=("$pkgname-$pkgver::git+https://github.com/open-eid/DigiDoc4-Client.git?#commit=aeaca6c"
+source=("$pkgname-$pkgver::git+https://github.com/open-eid/DigiDoc4-Client.git?#commit=e372090"
         "open-eid-common::git+https://github.com/open-eid/qt-common.git"
         "open-eid-libcdoc::git+https://github.com/open-eid/libcdoc.git"
         "eu-lotl.xml-$pkgver::https://ec.europa.eu/tools/lotl/eu-lotl.xml"
@@ -19,7 +19,7 @@ source=("$pkgname-$pkgver::git+https://github.com/open-eid/DigiDoc4-Client.git?#
         "config.json-$pkgver::https://id.eesti.ee/config.json"
         "config.rsa-$pkgver::https://id.eesti.ee/config.rsa"
         "config.pub-$pkgver::https://id.eesti.ee/config.pub")
-sha256sums=('c0dd90e382159628d3c6aa7aeff7e6e3e3f7387f460bf6d2d6e7e79a08430b42'
+sha256sums=('47ab67de755f770180b7ea661c8f00f655fed47952bf006822715fae5a5bbcf3'
             'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 validpgpkeys=(
     'D1EBC666EFCBFBD3CFC2EBAA90C0B5E75C3B195D'  # Raul Metsma https://github.com/metsma.gpg
