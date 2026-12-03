@@ -1,7 +1,7 @@
 pkgbase = dupster
 	pkgdesc = Fast duplicate file finder with interactive TUI
-	pkgver = 0.1.0
-	pkgrel = 1
+	pkgver = 0.2.0
+	pkgrel = 2
 	url = https://github.com/karimz1/dupster
 	arch = any
 	license = Apache-2.0
@@ -16,7 +16,7 @@ pkgbase = dupster
 	depends = python-typer
 	provides = dupster
 	conflicts = python-dupster
-	source = dupster-0.1.0.tar.gz::https://github.com/karimz1/dupster/archive/refs/tags/v0.1.0.tar.gz
-	sha256sums = c4e6746b712ce8e76dcb711beeed85e41cdeffa0cdee41bd61c27e0a4d95ffbc
+	source = dupster-0.2.0.tar.gz::https://github.com/karimz1/dupster/archive/refs/tags/v0.2.0-rc.2.tar.gz
+	sha256sums = 3d8fe0df99cb822016815336acf280b16db4b00edc43c5d34d7574610f844687
 
 pkgname = dupster
