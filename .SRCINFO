@@ -1,6 +1,6 @@
 pkgbase = uq-bin
 	pkgdesc = Themeable Hyprland desktop: shell, theme and layout daemon, CLI and base config (prebuilt)
-	pkgver = 0.3.60
+	pkgver = 0.3.62
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uq
 	install = uq-bin.install
@@ -10,7 +10,6 @@ pkgbase = uq-bin
 	depends = dbus
 	depends = glib2
 	depends = shared-mime-info
-	depends = qt6ct
 	depends = gcc-libs
 	depends = quickshell>=0.3.1
 	depends = quickshell<0.4
@@ -37,8 +36,7 @@ pkgbase = uq-bin
 	depends = libxkbcommon
 	depends = xkeyboard-config
 	depends = kio-admin
-	optdepends = plasma5-integration: Qt 5 apps follow the uQ theme (with kvantum-qt5)
-	optdepends = kvantum-qt5: the uQ widget style for Qt 5 apps
+	optdepends = qt6ct: Qt apps follow the uQ theme where plasma-integration is not installed
 	optdepends = kyko: default terminal (SUPER+Return)
 	optdepends = kitty: terminal used where kyko is not installed
 	optdepends = bibata-cursor-theme: cursor theme used by every uQ theme
@@ -70,14 +68,14 @@ pkgbase = uq-bin
 	optdepends = uqview: Mark up and Open in the screenshot preview; the image and PDF viewer
 	optdepends = uqword: the text editor and notes, themed like uQ, with the Text editor page
 	optdepends = uqtasks: the task manager the system monitor opens, with the Task manager page
-	provides = uq=0.3.60
+	provides = uq=0.3.62
 	conflicts = uq
 	conflicts = bindle<0.1.47
 	conflicts = kyko<1.3.3
 	conflicts = oysterav<0.5.0
 	conflicts = uqbit<0.6.1
 	conflicts = uqview<0.1.6
-	noextract = uq-0.3.60-1-x86_64.pkg.tar.zst
+	noextract = uq-0.3.62-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
 	backup = etc/pam.d/uq-greetd
@@ -86,7 +84,7 @@ pkgbase = uq-bin
 	backup = etc/pam.d/uq-lock-fingerprint
 	backup = etc/uq/greetd.toml
 	backup = etc/uq/greeter.toml
-	source = uq-0.3.60-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uq/releases/download/v0.3.60/uq-0.3.60-1-x86_64.pkg.tar.zst
-	sha256sums = 2303534771e56000948284f12e0c710fc04f8f05e349838e10e3cc25b6e1fbdc
+	source = uq-0.3.62-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uq/releases/download/v0.3.62/uq-0.3.62-1-x86_64.pkg.tar.zst
+	sha256sums = 1a4d86574686769cb414a713a880245bb89bb7026e9d83e6a99dc627294140f8
 
 pkgname = uq-bin
