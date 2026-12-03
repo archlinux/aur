@@ -1,0 +1,161 @@
+diff --git a/src/nouveau/compiler/nak/from_nir.rs b/src/nouveau/compiler/nak/from_nir.rs
+--- a/src/nouveau/compiler/nak/from_nir.rs	2026-12-01 20:05:12.465973947 +0200
++++ b/src/nouveau/compiler/nak/from_nir.rs	2026-12-01 20:05:12.467093149 +0200
+@@ -2652,7 +2652,12 @@
+             | nir_intrinsic_image_atomic_swap
+             | nir_intrinsic_bindless_image_atomic
+             | nir_intrinsic_bindless_image_atomic_swap => {
+-                let dim = self.get_image_dim(intrin);
++                let raw_dim = self.get_image_dim(intrin);
++                let dim = if b.sm() < 30 && raw_dim == ImageDim::_3D {
++                    ImageDim::_2D
++                } else {
++                    raw_dim
++                };
+                 let coord = self.get_image_coord(intrin, dim);
+                 // let sample = self.get_src(&srcs[2]);
+                 let atom_type = self.get_atomic_type(intrin);
+@@ -2937,7 +2942,12 @@
+                 } else {
+                     self.get_src(&srcs[0])
+                 };
+-                let dim = self.get_image_dim(intrin);
++                let raw_dim = self.get_image_dim(intrin);
++                let dim = if b.sm() < 30 && raw_dim == ImageDim::_3D {
++                    ImageDim::_2D
++                } else {
++                    raw_dim
++                };
+                 let mut coord = self.get_image_coord(intrin, dim);
+                 let (sm20_mt, sm20_shift) = match intrin.format() {
+                     PIPE_FORMAT_R8_UINT
+@@ -3101,7 +3111,12 @@
+                 } else {
+                     self.get_src(&srcs[0])
+                 };
+-                let dim = self.get_image_dim(intrin);
++                let raw_dim = self.get_image_dim(intrin);
++                let dim = if b.sm() < 30 && raw_dim == ImageDim::_3D {
++                    ImageDim::_2D
++                } else {
++                    raw_dim
++                };
+                 let coord = self.get_image_coord(intrin, dim);
+                 // let sample = self.get_src(&srcs[2]);
+                 let data = self.get_src(&srcs[3]);
+diff --git a/src/nouveau/vulkan/nvk_descriptor_types.h b/src/nouveau/vulkan/nvk_descriptor_types.h
+--- a/src/nouveau/vulkan/nvk_descriptor_types.h	2026-12-01 20:05:12.452014244 +0200
++++ b/src/nouveau/vulkan/nvk_descriptor_types.h	2026-12-01 20:05:12.453046670 +0200
+@@ -34,7 +34,7 @@
+    uint32_t format;
+    uint32_t tile_mode;
+    uint32_t array_stride_256B;
+-   uint32_t _pad;
++   uint32_t z_tiling;
+ };
+ 
+ union nvk_image_descriptor {
+diff --git a/src/nouveau/vulkan/nvk_image_view.c b/src/nouveau/vulkan/nvk_image_view.c
+--- a/src/nouveau/vulkan/nvk_image_view.c	2026-12-01 20:05:12.456740475 +0200
++++ b/src/nouveau/vulkan/nvk_image_view.c	2026-12-01 20:05:12.457721825 +0200
+@@ -235,14 +235,33 @@
+             uint32_t w = u_minify(nil_image.extent_px.width, nil_view.base_level);
+             uint32_t h = u_minify(nil_image.extent_px.height, nil_view.base_level);
+             uint8_t rt_fmt = nil_format_to_color_target(nil_view.format.p_format);
++            uint32_t su_w = w;
++            uint32_t su_h = h | (is_tiled ? 0 : (1u << 20));
++            uint32_t array_stride_256B = (uint32_t)(nil_image.array_stride_B >> 8);
++            uint32_t z_tiling = 0;
++
++            if (nil_image.dim == NIL_IMAGE_DIM_3D && is_tiled) {
++               uint32_t d = u_minify(nil_image.extent_px.depth, nil_view.base_level);
++               uint32_t el_size_B = util_format_get_blocksize(nil_view.format.p_format);
++               uint32_t shift_x_px = 6 + lvl->tiling.x_log2 - util_logbase2(el_size_B);
++               uint32_t shift_y_px = 3 + lvl->tiling.y_log2;
++               uint32_t z_log2 = lvl->tiling.z_log2;
++
++               su_w = align(w, 1u << shift_x_px) << z_log2;
++               su_h = (align(h, 1u << shift_y_px) * align(d, 1u << z_log2)) >> z_log2;
++               array_stride_256B = w | (h << 16);
++               z_tiling = shift_x_px | (shift_y_px << 4) | (z_log2 << 8) | (d << 12);
++            }
++
+             view->planes[view_plane].storage.desc.fermi_su = (struct nvk_fermi_su_descriptor) {
+                .addr_hi = addr >> 32,
+                .addr_lo = (uint32_t)addr,
+-               .width = w,
+-               .height = h | (is_tiled ? 0 : (1u << 20)),
++               .width = su_w,
++               .height = su_h,
+                .format = ((uint32_t)rt_fmt << 4) | (0x14u << 12),
+                .tile_mode = is_tiled ? ((uint32_t)lvl->tiling.y_log2 << 4) : 0,
+-               .array_stride_256B = (uint32_t)(nil_image.array_stride_B >> 8),
++               .array_stride_256B = array_stride_256B,
++               .z_tiling = z_tiling,
+             };
+          }
+       }
+diff --git a/src/nouveau/vulkan/nvk_nir_lower_descriptors.c b/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
+--- a/src/nouveau/vulkan/nvk_nir_lower_descriptors.c	2026-12-01 20:05:12.461315336 +0200
++++ b/src/nouveau/vulkan/nvk_nir_lower_descriptors.c	2026-12-01 20:05:12.462293213 +0200
+@@ -1147,6 +1147,60 @@
+          nir_def *w = coord->num_components > 3
+             ? nir_channel(b, coord, 3) : nir_imm_int(b, 0);
+          nir_src_rewrite(&intrin->src[1], nir_vec4(b, x, y, z, w));
++      } else if (dim == GLSL_SAMPLER_DIM_3D) {
++         nir_def *wh = load_resource_deref_desc(
++            b, 1, 32, deref,
++            offsetof(struct nvk_kepler_storage_image_descriptor,
++                     fermi_su.array_stride_256B),
++            ctx);
++         nir_def *zt = load_resource_deref_desc(
++            b, 1, 32, deref,
++            offsetof(struct nvk_kepler_storage_image_descriptor,
++                     fermi_su.z_tiling),
++            ctx);
++         nir_def *orig_w = nir_iand_imm(b, wh, 0xffff);
++         nir_def *orig_h = nir_ushr_imm(b, wh, 16);
++         nir_def *shift_x = nir_iand_imm(b, zt, 0xf);
++         nir_def *shift_y = nir_iand_imm(b, nir_ushr_imm(b, zt, 4), 0xf);
++         nir_def *shift_z = nir_iand_imm(b, nir_ushr_imm(b, zt, 8), 0xf);
++         nir_def *orig_d = nir_iand_imm(b, nir_ushr_imm(b, zt, 12), 0xfff);
++
++         nir_def *coord = intrin->src[1].ssa;
++         nir_def *x = nir_channel(b, coord, 0);
++         nir_def *y = nir_channel(b, coord, 1);
++         nir_def *z = nir_channel(b, coord, 2);
++
++         nir_def *mask_x = nir_iadd_imm(b, nir_ishl(b, nir_imm_int(b, 1), shift_x), -1);
++         nir_def *mask_y = nir_iadd_imm(b, nir_ishl(b, nir_imm_int(b, 1), shift_y), -1);
++         nir_def *mask_z = nir_iadd_imm(b, nir_ishl(b, nir_imm_int(b, 1), shift_z), -1);
++
++         nir_def *y_aligned = nir_iand(b, nir_iadd(b, orig_h, mask_y), nir_inot(b, mask_y));
++
++         nir_def *in_tile_x = nir_iand(b, x, mask_x);
++         nir_def *in_tile_y = nir_iand(b, y, mask_y);
++         nir_def *in_tile_z = nir_iand(b, z, mask_z);
++
++         nir_def *tile_x = nir_ushr(b, x, shift_x);
++         nir_def *tile_y = nir_ushr(b, y, shift_y);
++         nir_def *tile_z = nir_ushr(b, z, shift_z);
++
++         nir_def *adj_x = nir_iadd(b,
++            nir_iadd(b, in_tile_x, nir_ishl(b, tile_x, nir_iadd(b, shift_x, shift_z))),
++            nir_ishl(b, in_tile_z, shift_x));
++         nir_def *adj_y = nir_iadd(b,
++            nir_imul(b, tile_z, y_aligned),
++            nir_iadd(b, in_tile_y, nir_ishl(b, tile_y, shift_y)));
++
++         nir_def *in_bounds = nir_iand(b,
++            nir_iand(b, nir_ult(b, x, orig_w), nir_ult(b, y, orig_h)),
++            nir_ult(b, z, orig_d));
++         adj_x = nir_bcsel(b, in_bounds, adj_x, nir_imm_int(b, 0x7fffffff));
++         adj_y = nir_bcsel(b, in_bounds, adj_y, nir_imm_int(b, 0x7fffffff));
++
++         nir_def *w_comp = coord->num_components > 3
++            ? nir_channel(b, coord, 3) : nir_imm_int(b, 0);
++         nir_src_rewrite(&intrin->src[1],
++                         nir_vec4(b, adj_x, adj_y, nir_imm_int(b, 0), w_comp));
+       }
+ 
+       uint32_t set, binding;

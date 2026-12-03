@@ -1,0 +1,16 @@
+diff --git a/src/nouveau/vulkan/nvk_physical_device.c b/src/nouveau/vulkan/nvk_physical_device.c
+--- a/src/nouveau/vulkan/nvk_physical_device.c	2026-12-01 20:37:03.141416594 +0200
++++ b/src/nouveau/vulkan/nvk_physical_device.c	2026-12-01 20:37:03.142634754 +0200
+@@ -1570,7 +1570,12 @@
+       goto fail_nvkmd;
+    }
+ 
++   /* Allow Fermi+ discrete GPUs without requiring NVK_I_WANT_A_BROKEN_VULKAN_DRIVER=1,
++    * while keeping vk_warn_non_conformant_implementation() and conformanceVersion 0.0.0.0.
++    */
+    if (!nvk_is_conformant(&nvkmd->dev_info) &&
++       !(nvkmd->dev_info.type == NV_DEVICE_TYPE_DIS &&
++         nvkmd->dev_info.cls_eng3d >= FERMI_A) &&
+        !debug_get_bool_option("NVK_I_WANT_A_BROKEN_VULKAN_DRIVER", false)) {
+ #ifdef NDEBUG
+       result = VK_ERROR_INCOMPATIBLE_DRIVER;

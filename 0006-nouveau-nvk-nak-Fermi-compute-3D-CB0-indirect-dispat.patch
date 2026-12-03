@@ -1,0 +1,467 @@
+--- a/src/nouveau/vulkan/nvk_cmd_dispatch.c
++++ b/src/nouveau/vulkan/nvk_cmd_dispatch.c
+@@ -17,6 +17,8 @@
+ #include "clc5c0.h"
+ #include "clcbc0.h"
+ #include "clcdc0.h"
++#include "mme_builder.h"
++#include "nv_push_cl9039.h"
+ #include "nv_push_cl90c0.h"
+ #include "nv_push_cl9097.h"
+ #include "nv_push_cla0c0.h"
+@@ -28,6 +30,42 @@
+ #include "nv_push_clc7c0.h"
+ #include "nv_push_clc86f.h"
+ 
++void
++nvk_mme_launch_grid_indirect(struct mme_builder *b)
++{
++   if (b->devinfo->cls_compute >= KEPLER_COMPUTE_A)
++      return;
++
++   struct mme_value x = mme_load(b);
++   struct mme_value y = mme_load(b);
++   struct mme_value z = mme_load(b);
++   struct mme_value any_zero = mme_mov(b, mme_zero());
++   mme_if(b, ieq, x, mme_zero()) {
++      mme_mov_to(b, any_zero, mme_imm(1));
++   }
++   mme_if(b, ieq, y, mme_zero()) {
++      mme_mov_to(b, any_zero, mme_imm(1));
++   }
++   mme_if(b, ieq, z, mme_zero()) {
++      mme_mov_to(b, any_zero, mme_imm(1));
++   }
++   mme_if(b, ieq, any_zero, mme_zero()) {
++      mme_mthd(b, NV90C0_SET_CTA_RASTER_SIZE_A);
++      mme_emit(b, mme_merge(b, x, y, 16, 16, 0));
++      mme_emit(b, z);
++      mme_mthd(b, NV90C0_BEGIN_GRID);
++      mme_emit(b, mme_zero());
++      mme_mthd(b, NV90C0_SET_LAUNCH_SIZE);
++      mme_emit(b, mme_zero());
++      mme_mthd(b, 0x0368);
++      mme_emit(b, mme_imm(0x1000));
++      mme_mthd(b, NV90C0_END_GRID);
++      mme_emit(b, mme_zero());
++      mme_mthd(b, NV90C0_WAIT_REF_COUNT);
++      mme_emit(b, mme_imm(1));
++   }
++}
++
+ VkResult
+ nvk_push_dispatch_state_init(struct nvk_queue *queue, struct nv_push *p)
+ {
+@@ -340,37 +378,19 @@
+    mme_free_reg64(b, accum);
+ }
+ 
+-static VkResult
+-nvk_cmd_dispatch_fermi(struct nvk_cmd_buffer *cmd,
+-                       struct nvk_shader *shader,
+-                       const struct nvk_descriptor_state *desc,
+-                       const void *root,
+-                       size_t root_size,
+-                       const uint32_t group_count[3])
++static void
++nvk_cmd_dispatch_fermi_setup(struct nvk_cmd_buffer *cmd,
++                             struct nvk_shader *shader,
++                             const struct nvk_descriptor_state *desc,
++                             uint64_t root_desc_addr,
++                             size_t root_size)
+ {
+    struct nvk_device *dev = nvk_cmd_buffer_device(cmd);
+    const struct nvk_physical_device *pdev = nvk_device_physical(dev);
+    const uint32_t min_cbuf_alignment = nvk_min_cbuf_alignment(&pdev->info);
+ 
+-   uint64_t root_desc_addr = 0;
+-   if (root_size > 0) {
+-      VkResult result = nvk_cmd_buffer_upload_data(cmd, root, root_size,
+-                                                   min_cbuf_alignment,
+-                                                   &root_desc_addr);
+-      if (result != VK_SUCCESS)
+-         return result;
+-   }
+-
+-   if (shader != NULL) {
+-      nvk_device_ensure_slm(dev, shader->info.slm_size,
+-                                 shader->info.crs_size);
+-   }
+-
+-   if (group_count[0] == 0 || group_count[1] == 0 || group_count[2] == 0)
+-      return VK_SUCCESS;
+-
+    struct nv_push *p =
+-      nvk_cmd_buffer_push(cmd, 8 * shader->cbuf_map.cbuf_count + 40);
++      nvk_cmd_buffer_push(cmd, 8 * shader->cbuf_map.cbuf_count + 64);
+ 
+    for (uint32_t c = 0; c < shader->cbuf_map.cbuf_count; c++) {
+       const struct nvk_cbuf *cbuf = &shader->cbuf_map.cbufs[c];
+@@ -449,7 +469,40 @@
+       .d1 = local_size[1],
+    });
+    P_NV90C0_SET_CTA_THREAD_DIMENSION_B(p, local_size[2]);
++}
+ 
++static VkResult
++nvk_cmd_dispatch_fermi(struct nvk_cmd_buffer *cmd,
++                       struct nvk_shader *shader,
++                       const struct nvk_descriptor_state *desc,
++                       const void *root,
++                       size_t root_size,
++                       const uint32_t group_count[3])
++{
++   struct nvk_device *dev = nvk_cmd_buffer_device(cmd);
++   const struct nvk_physical_device *pdev = nvk_device_physical(dev);
++   const uint32_t min_cbuf_alignment = nvk_min_cbuf_alignment(&pdev->info);
++
++   uint64_t root_desc_addr = 0;
++   if (root_size > 0) {
++      VkResult result = nvk_cmd_buffer_upload_data(cmd, root, root_size,
++                                                   min_cbuf_alignment,
++                                                   &root_desc_addr);
++      if (result != VK_SUCCESS)
++         return result;
++   }
++
++   if (shader != NULL) {
++      nvk_device_ensure_slm(dev, shader->info.slm_size,
++                                 shader->info.crs_size);
++   }
++
++   if (group_count[0] == 0 || group_count[1] == 0 || group_count[2] == 0)
++      return VK_SUCCESS;
++
++   nvk_cmd_dispatch_fermi_setup(cmd, shader, desc, root_desc_addr, root_size);
++
++   struct nv_push *p = nvk_cmd_buffer_push(cmd, 11);
+    P_MTHD(p, NV90C0, SET_CTA_RASTER_SIZE_A);
+    P_NV90C0_SET_CTA_RASTER_SIZE_A(p, {
+       .width = group_count[0],
+@@ -465,20 +518,28 @@
+    P_MTHD(p, NV90C0, WAIT_REF_COUNT);
+    P_INLINE_DATA(p, 1);
+ 
+-   /* Restore CONSTANT_BUFFER_SELECTOR and 3D CB0 bindings */
+    if (nvk_cmd_buffer_queue_flags(cmd) & VK_QUEUE_GRAPHICS_BIT) {
+-      __push_immd(p, SUBC_NV9097, 0x0110, 0); /* WFI before 3D state restore */
+-      P_1INC(p, NV9097, CALL_MME_MACRO(NVK_MME_SELECT_CB0));
+-      P_INLINE_DATA(p, 0);
++      struct nvk_device *dev = nvk_cmd_buffer_device(cmd);
++      struct nv_push *p2 = nvk_cmd_buffer_push(cmd, 14);
++      P_IMMD(p2, NV9097, WAIT_FOR_IDLE, 0);
++      P_IMMD(p2, NV9097, SET_MME_SHADOW_RAM_CONTROL, MODE_METHOD_TRACK);
++      P_MTHD(p2, NV9097, SET_CONSTANT_BUFFER_SELECTOR_A);
++      P_NV9097_SET_CONSTANT_BUFFER_SELECTOR_A(p2, 0x10000);
++      P_NV9097_SET_CONSTANT_BUFFER_SELECTOR_B(p2, dev->fermi_cb0_addr >> 32);
++      P_NV9097_SET_CONSTANT_BUFFER_SELECTOR_C(p2, dev->fermi_cb0_addr);
+       for (uint32_t g = 0; g < 5; g++) {
+-         P_IMMD(p, NV9097, BIND_GROUP_CONSTANT_BUFFER(g), {
+-            .valid = VALID_TRUE,
++         P_IMMD(p2, NV9097, BIND_GROUP_CONSTANT_BUFFER(g), {
++            .valid = true,
+             .shader_slot = 0,
+          });
+       }
+-      P_IMMD(p, NV9097, INVALIDATE_SHADER_CACHES, {
+-         .data = DATA_TRUE,
+-         .constant = CONSTANT_TRUE,
++      P_IMMD(p2, NV9097, SET_MME_SHADOW_RAM_CONTROL, MODE_METHOD_TRACK_WITH_FILTER);
++      P_IMMD(p2, NV9097, INVALIDATE_CONSTANT_BUFFER_CACHE, THRU_L2_TRUE);
++      P_IMMD(p2, NV9097, INVALIDATE_SHADER_CACHES, {
++         .instruction = true,
++         .data = true,
++         .constant = true,
++         .flush_data = true,
+       });
+    }
+ 
+@@ -673,6 +734,79 @@
+    uint32_t global_size[3] = { 0, 0, 0 };
+    nvk_flush_compute_state(cmd, base_workgroup, global_size);
+ 
++   if (nvk_cmd_buffer_compute_cls(cmd) < KEPLER_COMPUTE_A) {
++      struct nvk_shader *shader = cmd->state.cs.shader;
++      const uint32_t min_cbuf_alignment = nvk_min_cbuf_alignment(&pdev->info);
++      uint64_t root_desc_addr = 0;
++      VkResult result = nvk_cmd_buffer_upload_data(
++         cmd, cmd->state.cs.descriptors.root,
++         sizeof(struct nvk_root_descriptor_table),
++         min_cbuf_alignment, &root_desc_addr);
++      if (result != VK_SUCCESS) {
++         vk_command_buffer_set_error(&cmd->vk, result);
++         return;
++      }
++
++      if (shader != NULL) {
++         nvk_device_ensure_slm(dev, shader->info.slm_size,
++                                    shader->info.crs_size);
++      }
++
++      const uint64_t dst = root_desc_addr +
++         offsetof(struct nvk_root_descriptor_table, cs.group_count);
++      struct nv_push *cp = nvk_cmd_buffer_push(cmd, 11);
++      P_MTHD(cp, NV9039, OFFSET_OUT_UPPER);
++      P_NV9039_OFFSET_OUT_UPPER(cp, dst >> 32);
++      P_NV9039_OFFSET_OUT(cp, dst);
++      P_MTHD(cp, NV9039, OFFSET_IN_UPPER);
++      P_NV9039_OFFSET_IN_UPPER(cp, dispatch_addr >> 32);
++      P_NV9039_OFFSET_IN(cp, dispatch_addr);
++      P_NV9039_PITCH_IN(cp, 12);
++      P_NV9039_PITCH_OUT(cp, 12);
++      P_NV9039_LINE_LENGTH_IN(cp, 12);
++      P_NV9039_LINE_COUNT(cp, 1);
++      P_IMMD(cp, NV9039, LAUNCH_DMA, {
++         .src_memory_layout = SRC_MEMORY_LAYOUT_PITCH,
++         .dst_memory_layout = DST_MEMORY_LAYOUT_PITCH,
++         .completion_type = COMPLETION_TYPE_FLUSH_ONLY,
++      });
++
++      nvk_cmd_dispatch_fermi_setup(cmd, shader, &cmd->state.cs.descriptors,
++                                   root_desc_addr,
++                                   sizeof(struct nvk_root_descriptor_table));
++
++      struct nv_push *p = nvk_cmd_buffer_push(cmd, 1);
++      P_1INC(p, NV90C0, CALL_MME_MACRO(NVK_MME_LAUNCH_GRID_INDIRECT));
++      nv_push_update_count(p, 3);
++      nvk_cmd_buffer_push_indirect(cmd, dispatch_addr,
++                                   sizeof(VkDispatchIndirectCommand));
++
++      if (nvk_cmd_buffer_queue_flags(cmd) & VK_QUEUE_GRAPHICS_BIT) {
++         struct nv_push *p2 = nvk_cmd_buffer_push(cmd, 14);
++         P_IMMD(p2, NV9097, WAIT_FOR_IDLE, 0);
++         P_IMMD(p2, NV9097, SET_MME_SHADOW_RAM_CONTROL, MODE_METHOD_TRACK);
++         P_MTHD(p2, NV9097, SET_CONSTANT_BUFFER_SELECTOR_A);
++         P_NV9097_SET_CONSTANT_BUFFER_SELECTOR_A(p2, 0x10000);
++         P_NV9097_SET_CONSTANT_BUFFER_SELECTOR_B(p2, dev->fermi_cb0_addr >> 32);
++         P_NV9097_SET_CONSTANT_BUFFER_SELECTOR_C(p2, dev->fermi_cb0_addr);
++         for (uint32_t g = 0; g < 5; g++) {
++            P_IMMD(p2, NV9097, BIND_GROUP_CONSTANT_BUFFER(g), {
++               .valid = true,
++               .shader_slot = 0,
++            });
++         }
++         P_IMMD(p2, NV9097, SET_MME_SHADOW_RAM_CONTROL, MODE_METHOD_TRACK_WITH_FILTER);
++         P_IMMD(p2, NV9097, INVALIDATE_CONSTANT_BUFFER_CACHE, THRU_L2_TRUE);
++         P_IMMD(p2, NV9097, INVALIDATE_SHADER_CACHES, {
++            .instruction = true,
++            .data = true,
++            .constant = true,
++            .flush_data = true,
++         });
++      }
++      return;
++   }
++
+    uint64_t qmd_addr = 0, root_desc_addr = 0;
+    VkResult result = nvk_cmd_flush_cs_qmd(cmd, &cmd->state, global_size,
+                                           &qmd_addr, &root_desc_addr);
+--- a/src/nouveau/vulkan/nvk_cmd_draw.c
++++ b/src/nouveau/vulkan/nvk_cmd_draw.c
+@@ -668,6 +668,7 @@
+ 
+    /* Store the address to CB0 in a pair of state registers */
+    uint64_t cb0_addr = queue->draw_cb0->va->addr;
++   dev->fermi_cb0_addr = cb0_addr;
+    P_MTHD(p, NV9097, SET_MME_SHADOW_SCRATCH(NVK_MME_SCRATCH_CB0_ADDR_HI));
+    P_NV9097_SET_MME_SHADOW_SCRATCH(p, NVK_MME_SCRATCH_CB0_ADDR_HI, cb0_addr >> 32);
+    P_NV9097_SET_MME_SHADOW_SCRATCH(p, NVK_MME_SCRATCH_CB0_ADDR_LO, cb0_addr);
+--- a/src/nouveau/vulkan/nvk_device.h
++++ b/src/nouveau/vulkan/nvk_device.h
+@@ -59,6 +59,7 @@
+    struct nvk_heap event_heap;
+    struct nvk_heap qmd_heap;
+    struct nvk_slm_area slm;
++   uint64_t fermi_cb0_addr;
+    struct nvkmd_mem *vab_memory;
+ 
+    struct u_printf_ctx printf;
+--- a/src/nouveau/vulkan/nvk_mme.h
++++ b/src/nouveau/vulkan/nvk_mme.h
+@@ -44,6 +44,7 @@
+    NVK_MME_DRAW_MESH,
+    NVK_MME_DRAW_MESH_INDIRECT,
+    NVK_MME_DRAW_MESH_INDIRECT_COUNT,
++   NVK_MME_LAUNCH_GRID_INDIRECT,
+ 
+    NVK_MME_COUNT,
+ };
+@@ -259,6 +260,7 @@
+ void nvk_mme_draw_mesh(struct mme_builder *b);
+ void nvk_mme_draw_mesh_indirect(struct mme_builder *b);
+ void nvk_mme_draw_mesh_indirect_count(struct mme_builder *b);
++void nvk_mme_launch_grid_indirect(struct mme_builder *b);
+ 
+ uint32_t nvk_mme_tess_params(mesa_shader_stage stage,
+                              enum nak_ts_domain domain,
+--- a/src/nouveau/vulkan/nvk_mme.c
++++ b/src/nouveau/vulkan/nvk_mme.c
+@@ -40,6 +40,7 @@
+    [NVK_MME_DRAW_MESH]                     = nvk_mme_draw_mesh,
+    [NVK_MME_DRAW_MESH_INDIRECT]            = nvk_mme_draw_mesh_indirect,
+    [NVK_MME_DRAW_MESH_INDIRECT_COUNT]      = nvk_mme_draw_mesh_indirect_count,
++   [NVK_MME_LAUNCH_GRID_INDIRECT]          = nvk_mme_launch_grid_indirect,
+ };
+ 
+ static const struct nvk_mme_test_case *mme_tests[NVK_MME_COUNT] = {
+--- a/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
++++ b/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
+@@ -1066,6 +1066,50 @@
+    return true;
+ }
+ 
++static void
++emit_fermi_su_waterfall(nir_builder *b, nir_intrinsic_instr *intrin,
++                        nir_def *idx, const uint32_t *slots, uint32_t count)
++{
++   assert(count >= 1);
++   if (count == 1) {
++      nir_rewrite_image_intrinsic(intrin, nir_imm_int(b, slots[0]),
++                                  nir_image_intrinsic_type_default);
++      return;
++   }
++
++   const bool has_def = nir_intrinsic_infos[intrin->intrinsic].has_dest;
++   nir_def *results[NVK_MAX_BOUND_SU];
++   for (uint32_t i = 0; i < count - 1; i++) {
++      nir_push_if(b, nir_ieq_imm(b, idx, i));
++      nir_intrinsic_instr *clone =
++         nir_instr_as_intrinsic(nir_instr_clone(b->shader, &intrin->instr));
++      nir_builder_instr_insert(b, &clone->instr);
++      nir_rewrite_image_intrinsic(clone, nir_imm_int(b, slots[i]),
++                                  nir_image_intrinsic_type_default);
++      if (has_def)
++         results[i] = &clone->def;
++      nir_push_else(b, NULL);
++   }
++
++   nir_intrinsic_instr *last =
++      nir_instr_as_intrinsic(nir_instr_clone(b->shader, &intrin->instr));
++   nir_builder_instr_insert(b, &last->instr);
++   nir_rewrite_image_intrinsic(last, nir_imm_int(b, slots[count - 1]),
++                               nir_image_intrinsic_type_default);
++   nir_def *res = has_def ? &last->def : NULL;
++
++   for (int i = (int)count - 2; i >= 0; i--) {
++      nir_pop_if(b, NULL);
++      if (has_def)
++         res = nir_if_phi(b, results[i], res);
++   }
++
++   if (has_def)
++      nir_def_replace(&intrin->def, res);
++   else
++      nir_instr_remove(&intrin->instr);
++}
++
+ static bool
+ lower_image_intrin(nir_builder *b, nir_intrinsic_instr *intrin,
+                    const struct lower_descriptors_ctx *ctx)
+@@ -1104,6 +1148,24 @@
+                                         nir_image_intrinsic_type_default);
+             return true;
+          }
++      } else if (layout->array_size > 0 &&
++                 layout->array_size <= NVK_MAX_BOUND_SU) {
++         uint32_t slots[NVK_MAX_BOUND_SU];
++         bool ok = true;
++         for (uint32_t i = 0; i < layout->array_size; i++) {
++            struct nvk_bound_su entry = {
++               .set = set,
++               .desc_offset = layout->offset + i * layout->stride,
++            };
++            if (!try_add_bound_su(ctx->bound_su_map, &entry, &slots[i])) {
++               ok = false;
++               break;
++            }
++         }
++         if (ok) {
++            emit_fermi_su_waterfall(b, intrin, index, slots, layout->array_size);
++            return true;
++         }
+       }
+    }
+ 
+--- a/src/nouveau/compiler/nak/sm20.rs
++++ b/src/nouveau/compiler/nak/sm20.rs
+@@ -2475,12 +2475,17 @@
+     }
+ 
+     fn encode(&self, e: &mut SM20Encoder<'_>) {
+-        e.set_opcode(SM20Unit::Mem, 0x2a);
++        if e.sm.sm() < 30 {
++            e.set_opcode(SM20Unit::Mem, 0x31);
++            e.set_pred_dst(50..53, &self.locked);
++        } else {
++            e.set_opcode(SM20Unit::Mem, 0x2a);
++            e.set_pred_dst2(8..10, 58..59, &self.locked);
++        }
+         e.set_mem_type(5..8, self.mem_type);
+         e.set_dst(14..20, &self.dst);
+         e.set_reg_src(20..26, &self.addr);
+         e.set_field(26..50, self.offset);
+-        e.set_pred_dst2(8..10, 58..59, &self.locked);
+     }
+ }
+ 
+@@ -2521,12 +2526,16 @@
+     }
+ 
+     fn encode(&self, e: &mut SM20Encoder<'_>) {
+-        e.set_opcode(SM20Unit::Mem, 0x2e);
++        if e.sm.sm() < 30 {
++            e.set_opcode(SM20Unit::Mem, 0x33);
++        } else {
++            e.set_opcode(SM20Unit::Mem, 0x2e);
++            e.set_pred_dst2(8..10, 58..59, &self.locked);
++        }
+         e.set_mem_type(5..8, self.mem_type);
+         e.set_reg_src(14..20, &self.data);
+         e.set_reg_src(20..26, &self.addr);
+         e.set_field(26..50, self.offset);
+-        e.set_pred_dst2(8..10, 58..59, &self.locked);
+     }
+ }
+ 
+--- a/src/nouveau/compiler/nak/from_nir.rs
++++ b/src/nouveau/compiler/nak/from_nir.rs
+@@ -4008,17 +4008,29 @@
+                 let mem_type = MemType::from_size(size_B, false);
+ 
+                 let addr = self.get_src(&srcs[1]);
+-                let locked = b.alloc_ssa(RegFile::Pred);
++                if self.sm.sm() < 30 {
++                    b.push_op(OpStSCheckUnlock {
++                        locked: Dst::None,
++                        addr,
++                        data,
++                        offset: intrin.base(),
++                        mem_type,
++                    });
++                    let locked_gpr = b.copy(1.into());
++                    self.set_dst(intrin.def.as_def(), locked_gpr.into());
++                } else {
++                    let locked = b.alloc_ssa(RegFile::Pred);
+ 
+-                b.push_op(OpStSCheckUnlock {
+-                    locked: locked.into(),
+-                    addr,
+-                    data,
+-                    offset: intrin.base(),
+-                    mem_type,
+-                });
+-                let locked_gpr = b.sel(locked.into(), 1.into(), 0.into());
+-                self.set_dst(intrin.def.as_def(), locked_gpr.into());
++                    b.push_op(OpStSCheckUnlock {
++                        locked: locked.into(),
++                        addr,
++                        data,
++                        offset: intrin.base(),
++                        mem_type,
++                    });
++                    let locked_gpr = b.sel(locked.into(), 1.into(), 0.into());
++                    self.set_dst(intrin.def.as_def(), locked_gpr.into());
++                }
+             }
+             nir_intrinsic_emit_vertex_nv | nir_intrinsic_end_primitive_nv => {
+                 assert!(intrin.def.bit_size() == 32);

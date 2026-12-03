@@ -1,0 +1,1675 @@
+diff --git a/src/nouveau/compiler/nak/from_nir.rs b/src/nouveau/compiler/nak/from_nir.rs
+--- a/src/nouveau/compiler/nak/from_nir.rs	2026-11-30 11:34:18.118626020 +0200
++++ b/src/nouveau/compiler/nak/from_nir.rs	2026-11-30 11:34:18.120734844 +0200
+@@ -2237,9 +2237,13 @@
+         intrin: &nir_intrinsic_instr,
+         dim: ImageDim,
+     ) -> Src {
++        let comps = if self.sm.sm() < 30 && dim == ImageDim::_1DArray {
++            3
++        } else {
++            usize::from(dim.coord_comps())
++        };
+         let vec = self.get_ssa(intrin.get_src(1).as_def());
+         // let sample = self.get_src(&srcs[2]);
+-        let comps = usize::from(dim.coord_comps());
+         SSARef::try_from(&vec[0..comps]).unwrap().into()
+     }
+ 
+@@ -2347,17 +2351,21 @@
+                 }
+             }
+             nir_intrinsic_as_uniform => {
+-                let src = self.get_ssa(srcs[0].as_def());
+-                let mut dst = Vec::new();
+-                for comp in src {
+-                    let u = b.alloc_ssa(comp.file().to_uniform().unwrap());
+-                    b.push_op(OpR2UR {
+-                        src: [*comp].into(),
+-                        dst: u.into(),
+-                    });
+-                    dst.push(u);
++                let src = self.get_ssa(srcs[0].as_def()).to_vec();
++                if self.sm.num_regs(RegFile::UGPR) > 0 && !DEBUG.no_ugpr() {
++                    let mut dst = Vec::new();
++                    for comp in src {
++                        let u = b.alloc_ssa(comp.file().to_uniform().unwrap());
++                        b.push_op(OpR2UR {
++                            src: [comp].into(),
++                            dst: u.into(),
++                        });
++                        dst.push(u);
++                    }
++                    self.set_ssa(&intrin.def, dst);
++                } else {
++                    self.set_ssa(&intrin.def, src);
+                 }
+-                self.set_ssa(&intrin.def, dst);
+             }
+             nir_intrinsic_convert_alu_types => {
+                 let src_base_type = intrin.src_type().base_type();
+@@ -2575,7 +2583,7 @@
+ 
+                 self.set_dst(&intrin.def, dst.into());
+             }
+-            nir_intrinsic_ballot => {
++            nir_intrinsic_ballot | nir_intrinsic_ballot_relaxed => {
+                 assert!(srcs[0].bit_size() == 1);
+                 let src = self.get_src(&srcs[0]);
+ 
+@@ -2640,9 +2648,10 @@
+                     });
+                 }
+             }
+-            nir_intrinsic_bindless_image_atomic
++            nir_intrinsic_image_atomic
++            | nir_intrinsic_image_atomic_swap
++            | nir_intrinsic_bindless_image_atomic
+             | nir_intrinsic_bindless_image_atomic_swap => {
+-                let handle = self.get_src(&srcs[0]);
+                 let dim = self.get_image_dim(intrin);
+                 let coord = self.get_image_coord(intrin, dim);
+                 // let sample = self.get_src(&srcs[2]);
+@@ -2653,9 +2662,10 @@
+                 assert!(bits % 32 == 0);
+                 let dst = b.alloc_ssa_vec(RegFile::GPR, (bits / 32) as u8);
+ 
+-                let data = if intrin.intrinsic
++                let is_swap = intrin.intrinsic
+                     == nir_intrinsic_bindless_image_atomic_swap
+-                {
++                    || intrin.intrinsic == nir_intrinsic_image_atomic_swap;
++                let data = if is_swap {
+                     if intrin.def.bit_size() == 64 {
+                         SSARef::from([
+                             self.get_ssa(srcs[3].as_def())[0],
+@@ -2678,24 +2688,81 @@
+                 let is_reduction =
+                     atom_op.is_reduction() && intrin.def.components_read() == 0;
+ 
+-                b.push_op(OpSuAtom {
+-                    dst: if self.sm.sm() >= 70 && is_reduction {
+-                        Dst::None
++                if self.sm.sm() < 30 {
++                    let su_slot = srcs[0]
++                        .as_uint()
++                        .expect("SM20 image handle must be constant slot")
++                        as u8;
++                    let shift = (bits / 8).ilog2();
++                    let coord = if shift > 0 {
++                        let mut c: Vec<SSAValue> =
++                            coord.as_ssa().unwrap().to_vec();
++                        c[0] = b.shl(c[0].into(), shift.into());
++                        SSARef::try_from(c).unwrap().into()
+                     } else {
+-                        dst.clone().into()
+-                    },
+-                    fault: Dst::None,
+-                    handle: handle,
+-                    coord: coord,
+-                    data: data,
+-                    atom_op: atom_op,
+-                    atom_type: atom_type,
+-                    image_dim: dim,
+-                    mem_order: MemOrder::Strong(MemScope::GPU),
+-                    mem_eviction_priority: self
+-                        .get_eviction_priority(intrin.access()),
+-                });
+-                self.set_dst(&intrin.def, dst);
++                        coord
++                    };
++                    let addr = b.alloc_ssa_vec(RegFile::GPR, 2);
++                    let oob = b.alloc_ssa(RegFile::Pred);
++                    b.push_op(OpSuLea {
++                        dst: addr.clone().into(),
++                        oob: oob.into(),
++                        su_slot,
++                        image_dim: dim,
++                        coord,
++                        mem_type: MemType::from_size(bits / 8, false),
++                    });
++                    let mut instr = Instr::new(OpAtom {
++                        dst: dst.clone().into(),
++                        addr: addr.into(),
++                        uniform_address: 0.into(),
++                        cmpr: 0.into(),
++                        data,
++                        atom_op,
++                        atom_type,
++                        addr_offset: 0,
++                        addr_stride: OffsetStride::X1,
++                        mem_space: MemSpace::Global(MemAddrType::A64),
++                        mem_order: MemOrder::Strong(MemScope::GPU),
++                        mem_eviction_priority: self
++                            .get_eviction_priority(intrin.access()),
++                    });
++                    instr.pred = Pred {
++                        pred_ref: oob.into(),
++                        pred_inv: true,
++                    };
++                    b.push_instr(instr);
++
++                    let mut final_dst = Vec::new();
++                    for i in 0..dst.len() {
++                        final_dst.push(b.sel(
++                            oob.into(),
++                            0.into(),
++                            dst[i].into(),
++                        ));
++                    }
++                    self.set_ssa(&intrin.def, final_dst);
++                } else {
++                    let handle = self.get_src(&srcs[0]);
++                    b.push_op(OpSuAtom {
++                        dst: if self.sm.sm() >= 70 && is_reduction {
++                            Dst::None
++                        } else {
++                            dst.clone().into()
++                        },
++                        fault: Dst::None,
++                        handle: handle,
++                        coord: coord,
++                        data: data,
++                        atom_op: atom_op,
++                        atom_type: atom_type,
++                        image_dim: dim,
++                        mem_order: MemOrder::Strong(MemScope::GPU),
++                        mem_eviction_priority: self
++                            .get_eviction_priority(intrin.access()),
++                    });
++                    self.set_dst(&intrin.def, dst);
++                }
+             }
+             nir_intrinsic_suclamp_nv => {
+                 let coords = self.get_src(&srcs[0]);
+diff --git a/src/nouveau/compiler/nak/ir.rs b/src/nouveau/compiler/nak/ir.rs
+--- a/src/nouveau/compiler/nak/ir.rs	2026-11-30 11:34:18.124740316 +0200
++++ b/src/nouveau/compiler/nak/ir.rs	2026-11-30 11:34:18.126021247 +0200
+@@ -5697,6 +5697,31 @@
+ 
+ #[repr(C)]
+ #[derive(SrcsAsSlice, DstsAsSlice)]
++pub struct OpSuLea {
++    pub dst: Dst,
++    pub oob: Dst,
++
++    pub image_dim: ImageDim,
++    pub mem_type: MemType,
++    pub su_slot: u8,
++
++    #[src_type(SSA)]
++    pub coord: Src,
++}
++
++impl DisplayOp for OpSuLea {
++    fn fmt_op(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
++        write!(
++            f,
++            "sulea.{} su{} [{}]",
++            self.image_dim, self.su_slot, self.coord
++        )
++    }
++}
++impl_display_for_op!(OpSuLea);
++
++#[repr(C)]
++#[derive(SrcsAsSlice, DstsAsSlice)]
+ pub struct OpSuSt {
+     pub image_access: ImageAccess,
+     pub image_dim: ImageDim,
+@@ -8153,6 +8178,7 @@
+     Txd(Box<OpTxd>),
+     Txq(Box<OpTxq>),
+     SuLd(Box<OpSuLd>),
++    SuLea(Box<OpSuLea>),
+     SuSt(Box<OpSuSt>),
+     SuAtom(Box<OpSuAtom>),
+     SuClamp(Box<OpSuClamp>),
+@@ -8332,6 +8358,7 @@
+ 
+             // Surface ops
+             Op::SuLd(_)
++            | Op::SuLea(_)
+             | Op::SuSt(_)
+             | Op::SuAtom(_)
+             | Op::SuLdGa(_)
+@@ -8520,6 +8547,7 @@
+ 
+             // Surface ops
+             Op::SuLd(_)
++            | Op::SuLea(_)
+             | Op::SuSt(_)
+             | Op::SuAtom(_)
+             | Op::SuLdGa(_)
+@@ -8919,6 +8947,7 @@
+             Op::St(op) => op.access.space != MemSpace::Local,
+             Op::SuAtom(_)
+             | Op::SuLd(_)
++            | Op::SuLea(_)
+             | Op::SuSt(_)
+             | Op::SuLdGa(_)
+             | Op::SuStGa(_) => true,
+@@ -9065,6 +9094,7 @@
+             | Op::Txd(_)
+             | Op::Txq(_)
+             | Op::SuLd(_)
++            | Op::SuLea(_)
+             | Op::SuSt(_)
+             | Op::SuAtom(_)
+             | Op::SuClamp(_)
+diff --git a/src/nouveau/compiler/nak/opt_instr_sched_common.rs b/src/nouveau/compiler/nak/opt_instr_sched_common.rs
+--- a/src/nouveau/compiler/nak/opt_instr_sched_common.rs	2026-11-30 11:34:18.130248156 +0200
++++ b/src/nouveau/compiler/nak/opt_instr_sched_common.rs	2026-11-30 11:34:18.131288124 +0200
+@@ -164,6 +164,7 @@
+ 
+         // Surface ops
+         Op::SuLd(_)
++        | Op::SuLea(_)
+         | Op::SuSt(_)
+         | Op::SuAtom(_)
+         | Op::SuLdGa(_)
+@@ -294,6 +295,7 @@
+ 
+         // Surface ops
+         Op::SuLd(_)
++        | Op::SuLea(_)
+         | Op::SuSt(_)
+         | Op::SuAtom(_)
+         | Op::SuLdGa(_)
+diff --git a/src/nouveau/compiler/nak/sm20.rs b/src/nouveau/compiler/nak/sm20.rs
+--- a/src/nouveau/compiler/nak/sm20.rs	2026-11-30 11:34:18.134921933 +0200
++++ b/src/nouveau/compiler/nak/sm20.rs	2026-11-30 11:34:18.136052977 +0200
+@@ -1620,39 +1620,8 @@
+         self.reduce_lane_c_imm();
+     }
+ 
+-    fn encode(&self, e: &mut SM20Encoder<'_>) {
+-        e.set_opcode(SM20Unit::Mem, 0x22);
+-        e.set_pred_dst2(8..10, 58..59, &self.in_bounds);
+-        e.set_dst(14..20, &self.dst);
+-        e.set_reg_src(20..26, &self.src);
+-
+-        assert!(self.lane.src_mod.is_none());
+-        if let Some(u) = self.lane.src_ref.as_u32() {
+-            e.set_field(26..32, u);
+-            e.set_bit(5, true);
+-        } else {
+-            e.set_reg_src(26..32, &self.lane);
+-            e.set_bit(5, false);
+-        }
+-
+-        assert!(self.c.src_mod.is_none());
+-        if let Some(u) = self.c.src_ref.as_u32() {
+-            e.set_field(42..55, u);
+-            e.set_bit(6, true);
+-        } else {
+-            e.set_reg_src(49..55, &self.c);
+-            e.set_bit(6, false);
+-        }
+-
+-        e.set_field(
+-            55..57,
+-            match self.op {
+-                ShflOp::Idx => 0_u8,
+-                ShflOp::Up => 1_u8,
+-                ShflOp::Down => 2_u8,
+-                ShflOp::Bfly => 3_u8,
+-            },
+-        );
++    fn encode(&self, _e: &mut SM20Encoder<'_>) {
++        panic!("OpShfl is not supported on SM20");
+     }
+ }
+ 
+@@ -2311,8 +2280,7 @@
+         let dim_bits: u8 = match self.image_dim {
+             ImageDim::_1D | ImageDim::_1DBuffer => 0,
+             ImageDim::_2D => 1,
+-            ImageDim::_3D => 2,
+-            ImageDim::_1DArray | ImageDim::_2DArray => 3,
++            ImageDim::_3D | ImageDim::_1DArray | ImageDim::_2DArray => 3,
+         };
+         e.set_field(44..46, dim_bits);
+         e.set_bit(46, true);
+@@ -2320,6 +2288,33 @@
+     }
+ }
+ 
++impl SM20Op for OpSuLea {
++    fn legalize(&mut self, b: &mut LegalizeBuilder) {
++        use RegFile::GPR;
++        b.copy_alu_src_if_not_reg(&mut self.coord, GPR, SrcType::GPR);
++    }
++
++    fn encode(&self, e: &mut SM20Encoder<'_>) {
++        assert!(e.sm.sm() < 30);
++        let slot = self.su_slot as u32;
++        assert!(slot < 8);
++
++        e.set_opcode(SM20Unit::Mem, 0x3c);
++        e.set_mem_type(5..8, self.mem_type);
++        e.set_dst(14..20, &self.dst);
++        e.set_reg_src(20..26, &self.coord);
++        e.set_field(26..32, slot);
++        let dim_bits: u8 = match self.image_dim {
++            ImageDim::_1D | ImageDim::_1DBuffer => 0,
++            ImageDim::_2D => 1,
++            ImageDim::_3D | ImageDim::_1DArray | ImageDim::_2DArray => 3,
++        };
++        e.set_field(44..46, dim_bits);
++        e.set_bit(46, true);
++        e.set_pred_dst(54..57, &self.oob);
++    }
++}
++
+ impl SM20Op for OpSuSt {
+     fn legalize(&mut self, b: &mut LegalizeBuilder) {
+         use RegFile::GPR;
+@@ -2348,8 +2343,7 @@
+         let dim_bits: u8 = match self.image_dim {
+             ImageDim::_1D | ImageDim::_1DBuffer => 0,
+             ImageDim::_2D => 1,
+-            ImageDim::_3D => 2,
+-            ImageDim::_1DArray | ImageDim::_2DArray => 3,
++            ImageDim::_3D | ImageDim::_1DArray | ImageDim::_2DArray => 3,
+         };
+         e.set_field(44..46, dim_bits);
+         e.set_bit(46, true);
+@@ -3127,6 +3121,7 @@
+             Op::SuEau($x) => $y,
+             Op::IMadSp($x) => $y,
+             Op::SuLd($x) => $y,
++            Op::SuLea($x) => $y,
+             Op::SuSt($x) => $y,
+             Op::SuLdGa($x) => $y,
+             Op::SuStGa($x) => $y,
+diff --git a/src/nouveau/compiler/nak_nir.c b/src/nouveau/compiler/nak_nir.c
+--- a/src/nouveau/compiler/nak_nir.c	2026-11-30 11:34:18.139823196 +0200
++++ b/src/nouveau/compiler/nak_nir.c	2026-11-30 11:34:18.140799620 +0200
+@@ -1576,6 +1576,65 @@
+    return progress;
+ }
+ 
++static nir_def *
++build_sm20_shuffle_scalar(nir_builder *b, nir_def *val, nir_def *id)
++{
++   assert(val->num_components == 1);
++
++   if (val->bit_size == 1) {
++      nir_def *bal = nir_ballot(b, 1, 32, val);
++      return nir_test_mask(b, nir_ushr(b, bal, id), 1);
++   }
++
++   if (val->bit_size == 64) {
++      nir_def *lo = build_sm20_shuffle_scalar(b, nir_unpack_64_2x32_split_x(b, val), id);
++      nir_def *hi = build_sm20_shuffle_scalar(b, nir_unpack_64_2x32_split_y(b, val), id);
++      return nir_pack_64_2x32_split(b, lo, hi);
++   }
++
++   const unsigned orig_bits = val->bit_size;
++   if (orig_bits < 32)
++      val = nir_u2u32(b, val);
++   assert(val->bit_size == 32);
++
++   nir_def *res = nir_imm_int(b, 0);
++   for (unsigned bit = 0; bit < orig_bits; bit++) {
++      nir_def *set = nir_test_mask(b, val, 1u << bit);
++      nir_def *bal = nir_ballot(b, 1, 32, set);
++      nir_def *bit_val = nir_iand_imm(b, nir_ushr(b, bal, id), 1u);
++      res = nir_ior(b, res, nir_ishl_imm(b, bit_val, bit));
++   }
++
++   return orig_bits < 32 ? nir_u2uN(b, res, orig_bits) : res;
++}
++
++static bool
++nak_nir_lower_sm20_shuffle_instr(nir_builder *b, nir_intrinsic_instr *intrin,
++                                 UNUSED void *cb_data)
++{
++   if (intrin->intrinsic != nir_intrinsic_shuffle &&
++       intrin->intrinsic != nir_intrinsic_read_invocation)
++      return false;
++
++   b->cursor = nir_before_instr(&intrin->instr);
++
++   nir_def *val = intrin->src[0].ssa;
++   nir_def *id = intrin->src[1].ssa;
++   nir_def *comps[NIR_MAX_VEC_COMPONENTS];
++   for (unsigned c = 0; c < intrin->num_components; c++)
++      comps[c] = build_sm20_shuffle_scalar(b, nir_channel(b, val, c), id);
++
++   nir_def_replace(&intrin->def, nir_vec(b, comps, intrin->num_components));
++   return true;
++}
++
++static bool
++nak_nir_lower_sm20_shuffle(nir_shader *nir)
++{
++   return nir_shader_intrinsics_pass(nir, nak_nir_lower_sm20_shuffle_instr,
++                                     nir_metadata_control_flow, NULL);
++}
++
+ void
+ nak_lower_nir_before_linking(nir_shader *nir, const struct nak_compiler *nak)
+ {
+@@ -1658,7 +1717,11 @@
+       .lower_elect = true,
+       .lower_quad_vote = true,
+       .lower_inverse_ballot = true,
+-      .lower_rotate_to_shuffle = true
++      .lower_rotate_to_shuffle = true,
++      .lower_boolean_shuffle = nak->sm < 30,
++      .lower_relative_shuffle = nak->sm < 30,
++      .lower_quad = nak->sm < 30,
++      .lower_shuffle_to_32bit = nak->sm < 30,
+    };
+    OPT(nir, nir_opt_uniform_subgroup, &subgroups_options);
+    OPT(nir, nir_lower_subgroups, &subgroups_options);
+@@ -1715,6 +1778,10 @@
+    }
+ 
+    OPT(nir, nak_nir_lower_scan_reduce, nak);
++   if (nak->sm < 30) {
++      OPT(nir, nir_lower_subgroups, &subgroups_options);
++      OPT(nir, nak_nir_lower_sm20_shuffle);
++   }
+ 
+    nak_optimize_nir(nir, nak);
+ 
+diff --git a/src/nouveau/compiler/nak_nir_lower_tex.c b/src/nouveau/compiler/nak_nir_lower_tex.c
+--- a/src/nouveau/compiler/nak_nir_lower_tex.c	2026-11-30 11:34:18.144516491 +0200
++++ b/src/nouveau/compiler/nak_nir_lower_tex.c	2026-11-30 11:34:18.146041219 +0200
+@@ -396,7 +396,7 @@
+          nir_tex_instr_add_src(tex, nir_tex_src_backend2,
+                                nir_vec(b, src1, src1_comps));
+       }
+-   } else if (nak->sm >= 20) {
++   } else if (nak->sm >= 30) {
+       nir_def *src[8] = { NULL, };
+       unsigned src_comps = 0;
+ 
+@@ -451,6 +451,57 @@
+          nir_tex_instr_add_src(tex, nir_tex_src_backend2,
+                                nir_vec(b, src + 4, 4));
+       }
++   } else if (nak->sm >= 20) {
++      nir_def *src0[4] = { NULL, };
++      nir_def *src1[4] = { NULL, };
++      unsigned src0_comps = 0, src1_comps = 0;
++
++      /* On Fermi (SM20), TEX splits array/coords (and TXD offsets) into src0,
++       * and sample/lod/bias/offsets/z_cmpr/ddx/ddy into src1.
++       */
++      if (tex_h != NULL)
++         PUSH(src0, tex_h);
++      if (arr_idx != NULL)
++         PUSH(src0, arr_idx);
++
++      for (uint32_t i = 0; i < coord_components; i++)
++         PUSH(src0, nir_channel(b, coord, i));
++
++      if (tex->op == nir_texop_txd &&
++          offset_mode == NAK_NIR_OFFSET_MODE_AOFFI)
++         PUSH(src0, offset);
++
++      if (ms_idx != NULL)
++         PUSH(src1, ms_idx);
++      if (lod != NULL)
++         PUSH(src1, lod);
++
++      if (tex->op != nir_texop_txd) {
++         if (offset_mode == NAK_NIR_OFFSET_MODE_AOFFI) {
++            PUSH(src1, offset);
++         } else if (offset_mode == NAK_NIR_OFFSET_MODE_PER_PX) {
++            PUSH(src1, nir_channel(b, offset, 0));
++            PUSH(src1, nir_channel(b, offset, 1));
++         }
++      }
++
++      if (z_cmpr != NULL)
++         PUSH(src1, z_cmpr);
++
++      if (tex->op == nir_texop_txd) {
++         assert(ddx->num_components == coord_components);
++         for (uint32_t i = 0; i < coord_components; i++) {
++            PUSH(src1, nir_channel(b, ddx, i));
++            PUSH(src1, nir_channel(b, ddy, i));
++         }
++      }
++
++      nir_tex_instr_add_src(tex, nir_tex_src_backend1,
++                            nir_vec(b, src0, src0_comps));
++      if (src1_comps > 0) {
++         nir_tex_instr_add_src(tex, nir_tex_src_backend2,
++                               nir_vec(b, src1, src1_comps));
++      }
+    } else {
+       UNREACHABLE("Unsupported shader model");
+    }
+@@ -883,6 +934,60 @@
+    return true;
+ }
+ 
++static enum pipe_format
++sm20_raw_format_for_bits(unsigned bits)
++{
++   switch (bits) {
++   case 8:   return PIPE_FORMAT_R8_UINT;
++   case 16:  return PIPE_FORMAT_R16_UINT;
++   case 32:  return PIPE_FORMAT_R32_UINT;
++   case 64:  return PIPE_FORMAT_R32G32_UINT;
++   case 128: return PIPE_FORMAT_R32G32B32A32_UINT;
++   default: UNREACHABLE("Unknown number of image format bits");
++   }
++}
++
++static bool
++lower_sm20_image_load(nir_builder *b, nir_intrinsic_instr *intrin)
++{
++   enum pipe_format format = nir_intrinsic_format(intrin);
++   if (format == PIPE_FORMAT_NONE)
++      return false;
++
++   unsigned bits = util_format_get_blocksizebits(format);
++   enum pipe_format raw_format = sm20_raw_format_for_bits(bits);
++   unsigned num_raw_components = DIV_ROUND_UP(bits, 32);
++   unsigned old_comps = intrin->def.num_components;
++
++   if (format == raw_format && old_comps == num_raw_components &&
++       intrin->def.bit_size == 32)
++      return false;
++
++   intrin->num_components = num_raw_components;
++   intrin->def.num_components = num_raw_components;
++   intrin->def.bit_size = 32;
++   nir_intrinsic_set_format(intrin, raw_format);
++
++   b->cursor = nir_after_instr(&intrin->instr);
++   nir_def *rgba = NULL;
++   switch (format) {
++   case PIPE_FORMAT_R64_UINT:
++   case PIPE_FORMAT_R64_SINT:
++      rgba = nir_vec4(b, nir_pack_64_2x32(b, &intrin->def),
++                         nir_imm_int64(b, 0),
++                         nir_imm_int64(b, 0),
++                         nir_imm_int64(b, 1));
++      break;
++   default:
++      rgba = nir_format_unpack_rgba(b, &intrin->def, format);
++      break;
++   }
++
++   nir_def *res = nir_trim_vector(b, rgba, old_comps);
++   nir_def_rewrite_uses_after(&intrin->def, res);
++   return true;
++}
++
+ static bool
+ lower_tex_instr(nir_builder *b, nir_instr *instr, void *_data)
+ {
+@@ -912,12 +1017,20 @@
+    case nir_instr_type_intrinsic: {
+       nir_intrinsic_instr *intrin = nir_instr_as_intrinsic(instr);
+       switch (intrin->intrinsic) {
++      case nir_intrinsic_image_load:
++         if (nak->sm < 30)
++            return lower_sm20_image_load(b, intrin);
++         return false;
++
+       case nir_intrinsic_bindless_image_load:
+       case nir_intrinsic_bindless_image_sparse_load: {
+          bool progress = false;
+          if (nir_intrinsic_image_dim(intrin) == GLSL_SAMPLER_DIM_MS)
+             progress |= lower_msaa_image_access(b, intrin, nak);
+-         progress |= shrink_image_load(b, intrin, nak);
++         if (nak->sm < 30 && intrin->intrinsic == nir_intrinsic_bindless_image_load)
++            progress |= lower_sm20_image_load(b, intrin);
++         else
++            progress |= shrink_image_load(b, intrin, nak);
+          return progress;
+       }
+ 
+diff --git a/src/nouveau/vulkan/nvk_buffer_view.c b/src/nouveau/vulkan/nvk_buffer_view.c
+--- a/src/nouveau/vulkan/nvk_buffer_view.c	2026-11-30 11:34:18.149642487 +0200
++++ b/src/nouveau/vulkan/nvk_buffer_view.c	2026-11-30 11:34:18.150835570 +0200
+@@ -97,10 +97,11 @@
+                                                       view->vk.elements);
+          } else {
+             uint8_t rt_fmt = nil_format_to_color_target(format);
++            uint32_t pitch = align(view->vk.elements * util_format_get_blocksize(format), 0x100);
+             view->fermi_su = (struct nvk_fermi_su_descriptor) {
+                .addr_hi = addr >> 32,
+                .addr_lo = (uint32_t)addr,
+-               .width = view->vk.elements,
++               .width = pitch,
+                .height = 1u | (1u << 20),
+                .format = ((uint32_t)rt_fmt << 4) | (0x14u << 12),
+                .tile_mode = 0,
+diff --git a/src/nouveau/vulkan/nvk_cmd_buffer.c b/src/nouveau/vulkan/nvk_cmd_buffer.c
+--- a/src/nouveau/vulkan/nvk_cmd_buffer.c	2026-11-30 11:34:18.154419479 +0200
++++ b/src/nouveau/vulkan/nvk_cmd_buffer.c	2026-11-30 11:34:18.155395546 +0200
+@@ -29,6 +29,7 @@
+ #include "nv_push_cla16f.h"
+ #include "nv_push_cl9097.h"
+ #include "nv_push_cl90b5.h"
++#include "nv_push_cl90c0.h"
+ #include "nv_push_cla097.h"
+ #include "nv_push_cla0c0.h"
+ #include "nv_push_clb06f.h"
+@@ -475,6 +476,7 @@
+    NVK_BARRIER_INVALIDATE_RASTER_CACHE    = 1 << 7,
+    NVK_BARRIER_HOST_WFI_INVALIDATE_SYSMEM = 1 << 8,
+    NVK_BARRIER_HOST_WFI_FLUSH_SYSMEM      = 1 << 9,
++   NVK_BARRIER_INVALIDATE_DA_DMA_CACHE    = 1 << 10,
+ };
+ 
+ static enum nvk_barrier
+@@ -550,6 +552,10 @@
+    if (access & VK_ACCESS_2_FRAGMENT_SHADING_RATE_ATTACHMENT_READ_BIT_KHR)
+       barriers |= NVK_BARRIER_INVALIDATE_RASTER_CACHE;
+ 
++   if (access & (VK_ACCESS_2_INDEX_READ_BIT |
++                 VK_ACCESS_2_VERTEX_ATTRIBUTE_READ_BIT))
++      barriers |= NVK_BARRIER_INVALIDATE_DA_DMA_CACHE;
++
+    if (access & (VK_ACCESS_2_HOST_READ_BIT | VK_ACCESS_2_HOST_WRITE_BIT))
+       barriers |= NVK_BARRIER_HOST_WFI_FLUSH_SYSMEM;
+ 
+@@ -671,6 +677,9 @@
+          if (nvk_cmd_buffer_queue_flags(cmd) & VK_QUEUE_VIDEO_DECODE_BIT_KHR) {
+             struct nv_push *p = nvk_cmd_buffer_push(cmd, 2);
+             __push_immd(p, SUBC_NV90B5, NVA16F_WFI, 0);
++         } else if (pdev->info.cls_copy == GF100_DMA_COPY) {
++            struct nv_push *p = nvk_cmd_buffer_push(cmd, 2);
++            __push_immd(p, SUBC_NV90B5, 0x0304, 0); /* gf100.fuc3 WRCACHE_FLUSH */
+          } else {
+             struct nv_push *p = nvk_cmd_buffer_push(cmd, 5);
+             P_MTHD(p, NV90B5, LINE_LENGTH_IN);
+@@ -778,7 +787,8 @@
+                     NVK_BARRIER_INVALIDATE_RASTER_CACHE |
+                     NVK_BARRIER_INVALIDATE_SHADER_DATA |
+                     NVK_BARRIER_INVALIDATE_CONSTANT |
+-                    NVK_BARRIER_INVALIDATE_MME_DATA);
++                    NVK_BARRIER_INVALIDATE_MME_DATA |
++                    NVK_BARRIER_INVALIDATE_DA_DMA_CACHE);
+ 
+    if (!(engines & NVKMD_ENGINE_COMPUTE))
+       barriers &= ~NVK_BARRIER_INVALIDATE_QMD_DATA;
+@@ -840,6 +850,11 @@
+             .global_data = (barriers & NVK_BARRIER_INVALIDATE_SHADER_DATA) != 0,
+             .constant = (barriers & NVK_BARRIER_INVALIDATE_CONSTANT) != 0,
+          });
++      } else if (nvk_cmd_buffer_last_subchannel(cmd) == SUBC_NV90C0) {
++         P_IMMD(p, NV90C0, INVALIDATE_SHADER_CACHES, {
++            .data = (barriers & NVK_BARRIER_INVALIDATE_SHADER_DATA) != 0,
++            .constant = (barriers & NVK_BARRIER_INVALIDATE_CONSTANT) != 0,
++         });
+       }
+    }
+ 
+@@ -875,6 +890,10 @@
+       }
+    }
+ 
++   if ((barriers & NVK_BARRIER_INVALIDATE_DA_DMA_CACHE) &&
++       pdev->info.cls_eng3d < MAXWELL_A)
++      P_IMMD(p, NV9097, INVALIDATE_DA_DMA_CACHE, 0);
++
+    if ((barriers & NVK_BARRIER_INVALIDATE_QMD_DATA) &&
+        pdev->info.cls_compute >= MAXWELL_COMPUTE_B)
+       P_IMMD(p, NVB1C0, INVALIDATE_SKED_CACHES, 0);
+diff --git a/src/nouveau/vulkan/nvk_cmd_buffer.h b/src/nouveau/vulkan/nvk_cmd_buffer.h
+--- a/src/nouveau/vulkan/nvk_cmd_buffer.h	2026-11-30 11:34:18.159090204 +0200
++++ b/src/nouveau/vulkan/nvk_cmd_buffer.h	2026-11-30 11:34:18.160141511 +0200
+@@ -213,6 +213,9 @@
+    /* Used for meta save/restore */
+    VkDeviceAddressRangeKHR vb0;
+ 
++   /* Fermi NV9097/NV90C0 share HW constant buffer selector state */
++   bool fermi_cb0_dirty;
++
+    /* Needed by vk_command_buffer::dynamic_graphics_state */
+    struct vk_vertex_input_state _dynamic_vi;
+    struct vk_sample_locations_state _dynamic_sl;
+diff --git a/src/nouveau/vulkan/nvk_cmd_copy.c b/src/nouveau/vulkan/nvk_cmd_copy.c
+--- a/src/nouveau/vulkan/nvk_cmd_copy.c	2026-11-30 11:34:18.163934973 +0200
++++ b/src/nouveau/vulkan/nvk_cmd_copy.c	2026-11-30 11:34:18.164937914 +0200
+@@ -307,14 +307,133 @@
+ }
+ 
+ static void
++nouveau_copy_rect_fermi_ce(struct nvk_cmd_buffer *cmd,
++                           struct nouveau_copy *copy)
++{
++   /* Nouveau's open-source Fermi CE Falcon firmware (gf100.fuc3, class 0x90b5)
++    * uses its own method offsets (0x0200..0x0238, 0x0300..0x0340) rather than
++    * NVIDIA's cl90b5.h offsets (0x0400, 0x0708, 0x0728).
++    */
++   uint32_t src_bw, dst_bw;
++   uint32_t exec_base = 0;
++
++   if (copy->remap.comp_size > 0) {
++      assert(copy->src.bpp % copy->remap.comp_size == 0);
++      assert(copy->dst.bpp % copy->remap.comp_size == 0);
++      uint32_t num_src_comps = copy->src.bpp / copy->remap.comp_size;
++      uint32_t num_dst_comps = copy->dst.bpp / copy->remap.comp_size;
++
++      src_bw = dst_bw = 1;
++      exec_base |= 0x0001; /* FORMAT */
++
++      uint32_t fmt =
++         ((uint32_t)(copy->remap.dst[0] & 0xf) << 0) |
++         ((uint32_t)(copy->remap.dst[1] & 0xf) << 4) |
++         ((uint32_t)(copy->remap.dst[2] & 0xf) << 8) |
++         ((uint32_t)(copy->remap.dst[3] & 0xf) << 12) |
++         ((uint32_t)(copy->remap.comp_size - 1) << 16) |
++         ((uint32_t)(num_src_comps - 1) << 20) |
++         ((uint32_t)(num_dst_comps - 1) << 24);
++
++      struct nv_push *p = nvk_cmd_buffer_push(cmd, 2);
++      __push_mthd(p, SUBC_NV90B5, 0x032c); /* ctx_format */
++      P_INLINE_DATA(p, fmt);
++   } else {
++      assert(copy->src.bpp == copy->dst.bpp);
++      src_bw = copy->src.bpp;
++      dst_bw = copy->dst.bpp;
++   }
++
++   assert(copy->extent_el.depth == 1 || copy->extent_el.array_len == 1);
++   uint32_t layers = MAX2(copy->extent_el.depth, copy->extent_el.array_len);
++   for (unsigned z = 0; z < layers; z++) {
++      VkDeviceSize src_addr = copy->src.base_addr;
++      VkDeviceSize dst_addr = copy->dst.base_addr;
++
++      if (copy->src.image_type != VK_IMAGE_TYPE_3D)
++         src_addr += (z + copy->src.offset_el.a) * copy->src.array_stride;
++
++      if (copy->dst.image_type != VK_IMAGE_TYPE_3D)
++         dst_addr += (z + copy->dst.offset_el.a) * copy->dst.array_stride;
++
++      if (copy->src.tiling.gob_type == NIL_GOB_TYPE_LINEAR) {
++         src_addr += copy->src.offset_el.x * copy->src.bpp +
++                     copy->src.offset_el.y * copy->src.row_stride;
++      }
++
++      if (copy->dst.tiling.gob_type == NIL_GOB_TYPE_LINEAR) {
++         dst_addr += copy->dst.offset_el.x * copy->dst.bpp +
++                     copy->dst.offset_el.y * copy->dst.row_stride;
++      }
++
++      struct nv_push *p = nvk_cmd_buffer_push(cmd, 32);
++      uint32_t exec = exec_base;
++
++      if (copy->src.tiling.gob_type != NIL_GOB_TYPE_LINEAR) {
++         assert(nil_gob_type_height(copy->src.tiling.gob_type) == 8);
++         uint32_t src_stride_el = copy->src.row_stride / copy->src.bpp;
++         __push_mthd(p, SUBC_NV90B5, 0x0200); /* SRC_TILE */
++         P_INLINE_DATA(p, ((uint32_t)copy->src.tiling.z_log2 << 8) |
++                          ((uint32_t)copy->src.tiling.y_log2 << 4));
++         P_INLINE_DATA(p, src_stride_el * src_bw);
++         P_INLINE_DATA(p, copy->src.extent_el.height);
++         P_INLINE_DATA(p, copy->src.extent_el.depth);
++         P_INLINE_DATA(p, copy->src.image_type == VK_IMAGE_TYPE_3D
++                             ? (z + copy->src.offset_el.z) : 0);
++         P_INLINE_DATA(p, copy->src.offset_el.x * src_bw);
++         P_INLINE_DATA(p, copy->src.offset_el.y);
++      } else {
++         exec |= 0x0010; /* SRC_LINEAR */
++      }
++
++      if (copy->dst.tiling.gob_type != NIL_GOB_TYPE_LINEAR) {
++         assert(nil_gob_type_height(copy->dst.tiling.gob_type) == 8);
++         uint32_t dst_stride_el = copy->dst.row_stride / copy->dst.bpp;
++         __push_mthd(p, SUBC_NV90B5, 0x0220); /* DST_TILE */
++         P_INLINE_DATA(p, ((uint32_t)copy->dst.tiling.z_log2 << 8) |
++                          ((uint32_t)copy->dst.tiling.y_log2 << 4));
++         P_INLINE_DATA(p, dst_stride_el * dst_bw);
++         P_INLINE_DATA(p, copy->dst.extent_el.height);
++         P_INLINE_DATA(p, copy->dst.extent_el.depth);
++         P_INLINE_DATA(p, copy->dst.image_type == VK_IMAGE_TYPE_3D
++                             ? (z + copy->dst.offset_el.z) : 0);
++         P_INLINE_DATA(p, copy->dst.offset_el.x * dst_bw);
++         P_INLINE_DATA(p, copy->dst.offset_el.y);
++      } else {
++         exec |= 0x0100; /* DST_LINEAR */
++      }
++
++      __push_mthd(p, SUBC_NV90B5, 0x030c); /* SRC/DST addr, pitch, xcnt, ycnt */
++      P_INLINE_DATA(p, src_addr >> 32);
++      P_INLINE_DATA(p, src_addr & 0xffffffff);
++      P_INLINE_DATA(p, dst_addr >> 32);
++      P_INLINE_DATA(p, dst_addr & 0xffffffff);
++      P_INLINE_DATA(p, copy->src.row_stride);
++      P_INLINE_DATA(p, copy->dst.row_stride);
++      P_INLINE_DATA(p, copy->extent_el.width * src_bw);
++      P_INLINE_DATA(p, copy->extent_el.height);
++
++      __push_immd(p, SUBC_NV90B5, 0x0300, exec); /* EXEC */
++      __push_immd(p, SUBC_NV90B5, 0x0304, 0);    /* WRCACHE_FLUSH */
++   }
++}
++
++static void
+ nouveau_copy_rect(struct nvk_cmd_buffer *cmd,
+                   struct nouveau_copy *copy,
+                   uint8_t data_transfer_type)
+ {
+-   if (nvk_device_physical(nvk_cmd_buffer_device(cmd))->info.cls_eng3d < KEPLER_A &&
+-       nouveau_copy_remap_is_identity(copy)) {
+-      nouveau_copy_rect_m2mf(cmd, copy);
+-      return;
++   const struct nvk_physical_device *pdev =
++      nvk_device_physical(nvk_cmd_buffer_device(cmd));
++   if (pdev->info.cls_eng3d < KEPLER_A) {
++      if (nouveau_copy_remap_is_identity(copy)) {
++         nouveau_copy_rect_m2mf(cmd, copy);
++         return;
++      }
++      if (pdev->info.cls_copy == GF100_DMA_COPY) {
++         nouveau_copy_rect_fermi_ce(cmd, copy);
++         return;
++      }
+    }
+    uint32_t src_bw, dst_bw;
+    if (copy->remap.comp_size > 0) {
+@@ -1030,7 +1149,7 @@
+    P_IMMD(p, NV9039, LAUNCH_DMA, {
+       .src_memory_layout = SRC_MEMORY_LAYOUT_PITCH,
+       .dst_memory_layout = DST_MEMORY_LAYOUT_PITCH,
+-      .completion_type = COMPLETION_TYPE_FLUSH_DISABLE,
++      .completion_type = COMPLETION_TYPE_FLUSH_ONLY,
+       .interrupt_type = INTERRUPT_TYPE_NONE,
+       .semaphore_struct_size = SEMAPHORE_STRUCT_SIZE_ONE_WORD,
+    });
+diff --git a/src/nouveau/vulkan/nvk_cmd_dispatch.c b/src/nouveau/vulkan/nvk_cmd_dispatch.c
+--- a/src/nouveau/vulkan/nvk_cmd_dispatch.c	2026-11-30 11:34:18.168668651 +0200
++++ b/src/nouveau/vulkan/nvk_cmd_dispatch.c	2026-11-30 11:34:18.169619653 +0200
+@@ -392,6 +392,9 @@
+    struct nv_push *p =
+       nvk_cmd_buffer_push(cmd, 8 * shader->cbuf_map.cbuf_count + 64);
+ 
++   if (nvk_cmd_buffer_queue_flags(cmd) & VK_QUEUE_GRAPHICS_BIT)
++      P_IMMD(p, NV9097, WAIT_FOR_IDLE, 0);
++
+    for (uint32_t c = 0; c < shader->cbuf_map.cbuf_count; c++) {
+       const struct nvk_cbuf *cbuf = &shader->cbuf_map.cbufs[c];
+       struct nvk_buffer_address ba = { .size = 0 };
+@@ -456,11 +459,14 @@
+    P_IMMD(p, NV90C0, SET_GRID_PARAM, 1);
+    P_IMMD(p, NV90C0, SET_LAUNCH_ID, 0);
+ 
+-   P_IMMD(p, NV90C0, INVALIDATE_SHADER_CACHES_NO_WFI, {
++   P_IMMD(p, NV90C0, WAIT_FOR_IDLE, 0);
++   P_IMMD(p, NV90C0, INVALIDATE_CONSTANT_BUFFER_CACHE, THRU_L2_TRUE);
++   P_IMMD(p, NV90C0, INVALIDATE_SHADER_CACHES, {
+       .instruction = INSTRUCTION_TRUE,
+-      .global_data = GLOBAL_DATA_TRUE,
++      .data = DATA_TRUE,
+       .uniform = UNIFORM_TRUE,
+       .constant = CONSTANT_TRUE,
++      .flush_data = FLUSH_DATA_TRUE,
+    });
+ 
+    P_MTHD(p, NV90C0, SET_CTA_THREAD_DIMENSION_A);
+@@ -518,30 +524,8 @@
+    P_MTHD(p, NV90C0, WAIT_REF_COUNT);
+    P_INLINE_DATA(p, 1);
+ 
+-   if (nvk_cmd_buffer_queue_flags(cmd) & VK_QUEUE_GRAPHICS_BIT) {
+-      struct nvk_device *dev = nvk_cmd_buffer_device(cmd);
+-      struct nv_push *p2 = nvk_cmd_buffer_push(cmd, 14);
+-      P_IMMD(p2, NV9097, WAIT_FOR_IDLE, 0);
+-      P_IMMD(p2, NV9097, SET_MME_SHADOW_RAM_CONTROL, MODE_METHOD_TRACK);
+-      P_MTHD(p2, NV9097, SET_CONSTANT_BUFFER_SELECTOR_A);
+-      P_NV9097_SET_CONSTANT_BUFFER_SELECTOR_A(p2, 0x10000);
+-      P_NV9097_SET_CONSTANT_BUFFER_SELECTOR_B(p2, dev->fermi_cb0_addr >> 32);
+-      P_NV9097_SET_CONSTANT_BUFFER_SELECTOR_C(p2, dev->fermi_cb0_addr);
+-      for (uint32_t g = 0; g < 5; g++) {
+-         P_IMMD(p2, NV9097, BIND_GROUP_CONSTANT_BUFFER(g), {
+-            .valid = true,
+-            .shader_slot = 0,
+-         });
+-      }
+-      P_IMMD(p2, NV9097, SET_MME_SHADOW_RAM_CONTROL, MODE_METHOD_TRACK_WITH_FILTER);
+-      P_IMMD(p2, NV9097, INVALIDATE_CONSTANT_BUFFER_CACHE, THRU_L2_TRUE);
+-      P_IMMD(p2, NV9097, INVALIDATE_SHADER_CACHES, {
+-         .instruction = true,
+-         .data = true,
+-         .constant = true,
+-         .flush_data = true,
+-      });
+-   }
++   if (nvk_cmd_buffer_queue_flags(cmd) & VK_QUEUE_GRAPHICS_BIT)
++      cmd->state.gfx.fermi_cb0_dirty = true;
+ 
+    return VK_SUCCESS;
+ }
+@@ -781,29 +765,6 @@
+       nvk_cmd_buffer_push_indirect(cmd, dispatch_addr,
+                                    sizeof(VkDispatchIndirectCommand));
+ 
+-      if (nvk_cmd_buffer_queue_flags(cmd) & VK_QUEUE_GRAPHICS_BIT) {
+-         struct nv_push *p2 = nvk_cmd_buffer_push(cmd, 14);
+-         P_IMMD(p2, NV9097, WAIT_FOR_IDLE, 0);
+-         P_IMMD(p2, NV9097, SET_MME_SHADOW_RAM_CONTROL, MODE_METHOD_TRACK);
+-         P_MTHD(p2, NV9097, SET_CONSTANT_BUFFER_SELECTOR_A);
+-         P_NV9097_SET_CONSTANT_BUFFER_SELECTOR_A(p2, 0x10000);
+-         P_NV9097_SET_CONSTANT_BUFFER_SELECTOR_B(p2, dev->fermi_cb0_addr >> 32);
+-         P_NV9097_SET_CONSTANT_BUFFER_SELECTOR_C(p2, dev->fermi_cb0_addr);
+-         for (uint32_t g = 0; g < 5; g++) {
+-            P_IMMD(p2, NV9097, BIND_GROUP_CONSTANT_BUFFER(g), {
+-               .valid = true,
+-               .shader_slot = 0,
+-            });
+-         }
+-         P_IMMD(p2, NV9097, SET_MME_SHADOW_RAM_CONTROL, MODE_METHOD_TRACK_WITH_FILTER);
+-         P_IMMD(p2, NV9097, INVALIDATE_CONSTANT_BUFFER_CACHE, THRU_L2_TRUE);
+-         P_IMMD(p2, NV9097, INVALIDATE_SHADER_CACHES, {
+-            .instruction = true,
+-            .data = true,
+-            .constant = true,
+-            .flush_data = true,
+-         });
+-      }
+       return;
+    }
+ 
+diff --git a/src/nouveau/vulkan/nvk_cmd_draw.c b/src/nouveau/vulkan/nvk_cmd_draw.c
+--- a/src/nouveau/vulkan/nvk_cmd_draw.c	2026-11-30 11:34:18.173062260 +0200
++++ b/src/nouveau/vulkan/nvk_cmd_draw.c	2026-11-30 11:34:18.174171914 +0200
+@@ -20,6 +20,7 @@
+ #include "vk_standard_sample_locations.h"
+ 
+ #include "nv_push_cl902d.h"
++#include "nv_push_cl906f.h"
+ #include "nv_push_cl9097.h"
+ #include "nv_push_cl9297.h"
+ #include "nv_push_cl90b5.h"
+@@ -740,6 +741,40 @@
+ }
+ 
+ static void
++nvk_cmd_restore_fermi_cb0(struct nvk_cmd_buffer *cmd)
++{
++   const struct nvk_device *dev = nvk_cmd_buffer_device(cmd);
++   assert(nvk_cmd_buffer_3d_cls(cmd) < KEPLER_A);
++
++   struct nv_push *p = nvk_cmd_buffer_push(cmd, 20);
++   P_IMMD(p, NV9097, WAIT_FOR_IDLE, 0);
++   P_IMMD(p, NV9097, SET_MME_SHADOW_RAM_CONTROL, MODE_METHOD_TRACK);
++   P_MTHD(p, NV9097, SET_MME_SHADOW_SCRATCH(NVK_MME_SCRATCH_CB0_ADDR_HI));
++   P_NV9097_SET_MME_SHADOW_SCRATCH(p, NVK_MME_SCRATCH_CB0_ADDR_HI,
++                                   dev->fermi_cb0_addr >> 32);
++   P_NV9097_SET_MME_SHADOW_SCRATCH(p, NVK_MME_SCRATCH_CB0_ADDR_LO,
++                                   dev->fermi_cb0_addr);
++   P_NV9097_SET_MME_SHADOW_SCRATCH(p, NVK_MME_SCRATCH_ZERO_ADDR_HI,
++                                   dev->zero_page->va->addr >> 32);
++   P_NV9097_SET_MME_SHADOW_SCRATCH(p, NVK_MME_SCRATCH_ZERO_ADDR_LO,
++                                   dev->zero_page->va->addr);
++   P_MTHD(p, NV9097, SET_CONSTANT_BUFFER_SELECTOR_A);
++   P_NV9097_SET_CONSTANT_BUFFER_SELECTOR_A(p, 0x10000);
++   P_NV9097_SET_CONSTANT_BUFFER_SELECTOR_B(p, dev->fermi_cb0_addr >> 32);
++   P_NV9097_SET_CONSTANT_BUFFER_SELECTOR_C(p, dev->fermi_cb0_addr);
++   for (uint32_t g = 0; g < 5; g++) {
++      P_IMMD(p, NV9097, BIND_GROUP_CONSTANT_BUFFER(g), {
++         .valid = VALID_TRUE,
++         .shader_slot = 0,
++      });
++   }
++   P_IMMD(p, NV9097, SET_MME_SHADOW_RAM_CONTROL,
++          MODE_METHOD_TRACK_WITH_FILTER);
++
++   cmd->state.gfx.fermi_cb0_dirty = false;
++}
++
++static void
+ nvk_cmd_flush_gfx_root_desc(struct nvk_cmd_buffer *cmd,
+                             struct nvk_descriptor_state *desc,
+                             size_t offset, size_t size)
+@@ -775,6 +810,9 @@
+          P_INLINE_ARRAY(p, &root_dw[start_dw_table + table * TABLE_SIZE_DW], len_dw_table);
+       }
+    } else {
++      if (pdev->info.cls_eng3d < KEPLER_A && cmd->state.gfx.fermi_cb0_dirty)
++         nvk_cmd_restore_fermi_cb0(cmd);
++
+       const uint32_t len_dw = end_dw - start_dw;
+ 
+       struct nv_push *p = nvk_cmd_buffer_push(cmd, 2 + len_dw);
+@@ -802,8 +840,11 @@
+ 
+       if (nvk_device_physical(dev)->info.cls_eng3d < KEPLER_A) {
+          P_IMMD(p, NV9097, INVALIDATE_SHADER_CACHES, {
++            .instruction = INSTRUCTION_TRUE,
++            .data = DATA_TRUE,
+             .constant = CONSTANT_TRUE,
+          });
++         nvk_cmd_restore_fermi_cb0(cmd);
+       } else {
+          P_IMMD(p, NVA097, INVALIDATE_SHADER_CACHES_NO_WFI, {
+             .constant = CONSTANT_TRUE,
+@@ -886,8 +927,10 @@
+     * We need to reset everything EXCEPT the render pass state.
+     */
+    struct nvk_rendering_state render_save = cmd->state.gfx.render;
++   bool fermi_cb0_dirty_save = cmd->state.gfx.fermi_cb0_dirty;
+    memset(&cmd->state.gfx, 0, sizeof(cmd->state.gfx));
+    cmd->state.gfx.render = render_save;
++   cmd->state.gfx.fermi_cb0_dirty = fermi_cb0_dirty_save;
+ 
+    /* We need to keep the flush_root callback */
+    cmd->state.gfx.descriptors.flush_root = nvk_cmd_flush_gfx_root_desc;
+@@ -1502,7 +1545,8 @@
+ 
+    /* TODO: zcull for depth-stencil */
+    struct nvk_zcull_plane *zcull_plane = nvk_get_zcull_plane(render);
+-   bool use_zcull = pdev->info.has_zcull_info &&
++   bool use_zcull = pdev->info.cls_eng3d >= FERMI_C &&
++      pdev->info.has_zcull_info &&
+       pRenderingInfo->pDepthAttachment != NULL &&
+       pRenderingInfo->pDepthAttachment->imageView != VK_NULL_HANDLE &&
+       pRenderingInfo->pDepthAttachment->loadOp != VK_ATTACHMENT_LOAD_OP_NONE &&
+@@ -4397,7 +4441,7 @@
+     * parameters and similar MME root table updates always hit the root
+     * descriptor table and not some random UBO.
+     */
+-   if (bound_any_cbuf) {
++   if (bound_any_cbuf || nvk_cmd_buffer_3d_cls(cmd) < KEPLER_A) {
+       struct nv_push *p = nvk_cmd_buffer_push(cmd, 2);
+       P_1INC(p, NV9097, CALL_MME_MACRO(NVK_MME_SELECT_CB0));
+       P_INLINE_DATA(p, 0);
+@@ -4434,6 +4478,9 @@
+ static void
+ nvk_cmd_flush_gfx_state(struct nvk_cmd_buffer *cmd)
+ {
++   if (nvk_cmd_buffer_3d_cls(cmd) < KEPLER_A && cmd->state.gfx.fermi_cb0_dirty)
++      nvk_cmd_restore_fermi_cb0(cmd);
++
+    nvk_cmd_buffer_flush_push_descriptors(cmd, &cmd->state.gfx.descriptors);
+    nvk_cmd_flush_gfx_dynamic_state(cmd);
+    nvk_cmd_flush_gfx_shaders(cmd);
+@@ -6028,27 +6075,41 @@
+    /* Frustratingly, the u64s are not packed together */
+    const uint64_t operand_a_addr = tmp_addr + 0;
+ 
+-   struct nv_push *p = nvk_cmd_buffer_push(cmd, 15);
++   struct nv_push *p = nvk_cmd_buffer_push(cmd, 16);
+ 
+    /* Copy value into operand A */
+-   P_MTHD(p, NV90B5, OFFSET_IN_UPPER);
+-   P_NV90B5_OFFSET_IN_UPPER(p, addr >> 32);
+-   P_NV90B5_OFFSET_IN_LOWER(p, addr & 0xffffffff);
+-   P_NV90B5_OFFSET_OUT_UPPER(p, operand_a_addr >> 32);
+-   P_NV90B5_OFFSET_OUT_LOWER(p, operand_a_addr & 0xffffffff);
+-   P_NV90B5_PITCH_IN(p, 1);
+-   P_NV90B5_PITCH_OUT(p, 1);
+-   P_NV90B5_LINE_LENGTH_IN(p, 4);
+-   P_NV90B5_LINE_COUNT(p, 1);
+-
+-   P_IMMD(p, NV90B5, LAUNCH_DMA, {
+-      .data_transfer_type = DATA_TRANSFER_TYPE_PIPELINED,
+-      .multi_line_enable = MULTI_LINE_ENABLE_FALSE,
+-      .flush_enable = FLUSH_ENABLE_TRUE,
+-      .src_memory_layout = SRC_MEMORY_LAYOUT_PITCH,
+-      .dst_memory_layout = DST_MEMORY_LAYOUT_PITCH,
+-      .remap_enable = REMAP_ENABLE_FALSE,
+-   });
++   if (nvk_device_physical(nvk_cmd_buffer_device(cmd))->info.cls_copy == GF100_DMA_COPY) {
++      __push_mthd(p, SUBC_NV90B5, 0x030c); /* gf100.fuc3 linear copy */
++      P_INLINE_DATA(p, addr >> 32);
++      P_INLINE_DATA(p, addr & 0xffffffff);
++      P_INLINE_DATA(p, operand_a_addr >> 32);
++      P_INLINE_DATA(p, operand_a_addr & 0xffffffff);
++      P_INLINE_DATA(p, 4);
++      P_INLINE_DATA(p, 4);
++      P_INLINE_DATA(p, 4);
++      P_INLINE_DATA(p, 1);
++      __push_immd(p, SUBC_NV90B5, 0x0300, 0x0110); /* DST_LINEAR | SRC_LINEAR */
++      __push_immd(p, SUBC_NV90B5, 0x0304, 0);      /* WRCACHE_FLUSH */
++   } else {
++      P_MTHD(p, NV90B5, OFFSET_IN_UPPER);
++      P_NV90B5_OFFSET_IN_UPPER(p, addr >> 32);
++      P_NV90B5_OFFSET_IN_LOWER(p, addr & 0xffffffff);
++      P_NV90B5_OFFSET_OUT_UPPER(p, operand_a_addr >> 32);
++      P_NV90B5_OFFSET_OUT_LOWER(p, operand_a_addr & 0xffffffff);
++      P_NV90B5_PITCH_IN(p, 1);
++      P_NV90B5_PITCH_OUT(p, 1);
++      P_NV90B5_LINE_LENGTH_IN(p, 4);
++      P_NV90B5_LINE_COUNT(p, 1);
++
++      P_IMMD(p, NV90B5, LAUNCH_DMA, {
++         .data_transfer_type = DATA_TRANSFER_TYPE_PIPELINED,
++         .multi_line_enable = MULTI_LINE_ENABLE_FALSE,
++         .flush_enable = FLUSH_ENABLE_TRUE,
++         .src_memory_layout = SRC_MEMORY_LAYOUT_PITCH,
++         .dst_memory_layout = DST_MEMORY_LAYOUT_PITCH,
++         .remap_enable = REMAP_ENABLE_FALSE,
++      });
++   }
+ 
+    /* Compare the operands */
+    if (nvk_cmd_buffer_last_subchannel(cmd) == SUBC_NV9097) {
+diff --git a/src/nouveau/vulkan/nvk_descriptor_types.h b/src/nouveau/vulkan/nvk_descriptor_types.h
+--- a/src/nouveau/vulkan/nvk_descriptor_types.h	2026-11-30 11:34:18.178235152 +0200
++++ b/src/nouveau/vulkan/nvk_descriptor_types.h	2026-11-30 11:34:18.179354869 +0200
+@@ -33,7 +33,8 @@
+    uint32_t height;
+    uint32_t format;
+    uint32_t tile_mode;
+-   uint32_t _pad[2];
++   uint32_t array_stride_256B;
++   uint32_t _pad;
+ };
+ 
+ union nvk_image_descriptor {
+diff --git a/src/nouveau/vulkan/nvk_event.c b/src/nouveau/vulkan/nvk_event.c
+--- a/src/nouveau/vulkan/nvk_event.c	2026-11-30 11:34:18.183273984 +0200
++++ b/src/nouveau/vulkan/nvk_event.c	2026-11-30 11:34:18.184318047 +0200
+@@ -9,6 +9,7 @@
+ #include "nvk_device.h"
+ #include "nvk_entrypoints.h"
+ #include "nvk_mme.h"
++#include "nvk_physical_device.h"
+ 
+ #include "vk_synchronization.h"
+ 
+@@ -217,6 +218,22 @@
+       });
+    } else {
+       assert(subc == SUBC_NV90B5);
++      const struct nvk_physical_device *pdev =
++         nvk_device_physical(nvk_cmd_buffer_device(cmd));
++      if (pdev->info.cls_copy == GF100_DMA_COPY) {
++         struct nv_push *p = nvk_cmd_buffer_push(cmd, 11);
++         __push_immd(p, SUBC_NV90B5, 0x0304, 0); /* WRCACHE_FLUSH */
++         __push_mthd(p, SUBC_NV90B5, 0x0324);    /* XCNT, YCNT */
++         P_INLINE_DATA(p, 0);
++         P_INLINE_DATA(p, 0);
++         __push_mthd(p, SUBC_NV90B5, 0x0338);    /* QUERY_ADDRESS + COUNTER */
++         P_INLINE_DATA(p, addr >> 32);
++         P_INLINE_DATA(p, addr & 0xffffffff);
++         P_INLINE_DATA(p, value);
++         __push_mthd(p, SUBC_NV90B5, 0x0300);    /* EXEC: QUERY_SHORT | QUERY | DST_LINEAR | SRC_LINEAR */
++         P_INLINE_DATA(p, 0x3110);
++         return;
++      }
+       struct nv_push *p = nvk_cmd_buffer_push(cmd, 6);
+ 
+       P_MTHD(p, NV90B5, SET_SEMAPHORE_A);
+diff --git a/src/nouveau/vulkan/nvk_image.c b/src/nouveau/vulkan/nvk_image.c
+--- a/src/nouveau/vulkan/nvk_image.c	2026-11-30 11:34:18.187945391 +0200
++++ b/src/nouveau/vulkan/nvk_image.c	2026-11-30 11:34:18.188991248 +0200
+@@ -19,6 +19,7 @@
+ #include "nil.h"
+ #include "vk_enum_defines.h"
+ 
++#include "cla097.h"
+ #include "clb097.h"
+ #include "clb197.h"
+ #include "clc197.h"
+@@ -92,15 +93,17 @@
+       features |= VK_FORMAT_FEATURE_2_BLIT_DST_BIT;
+    }
+ 
+-   if (nvk_format_supports_storage(pdev, p_format)) {
+-      features |= VK_FORMAT_FEATURE_2_STORAGE_IMAGE_BIT |
+-                  VK_FORMAT_FEATURE_2_STORAGE_WRITE_WITHOUT_FORMAT_BIT;
+-      if (pdev->info.cls_eng3d >= MAXWELL_A)
+-         features |= VK_FORMAT_FEATURE_2_STORAGE_READ_WITHOUT_FORMAT_BIT;
+-   }
++   if (!(pdev->info.cls_eng3d < KEPLER_A && tiling == VK_IMAGE_TILING_LINEAR)) {
++      if (nvk_format_supports_storage(pdev, p_format)) {
++         features |= VK_FORMAT_FEATURE_2_STORAGE_IMAGE_BIT |
++                     VK_FORMAT_FEATURE_2_STORAGE_WRITE_WITHOUT_FORMAT_BIT;
++         if (pdev->info.cls_eng3d >= MAXWELL_A)
++            features |= VK_FORMAT_FEATURE_2_STORAGE_READ_WITHOUT_FORMAT_BIT;
++      }
+ 
+-   if (nvk_format_supports_atomics(pdev, p_format))
+-      features |= VK_FORMAT_FEATURE_2_STORAGE_IMAGE_ATOMIC_BIT;
++      if (nvk_format_supports_atomics(pdev, p_format))
++         features |= VK_FORMAT_FEATURE_2_STORAGE_IMAGE_ATOMIC_BIT;
++   }
+ 
+    if (p_format == PIPE_FORMAT_R8_UINT && tiling == VK_IMAGE_TILING_OPTIMAL)
+       features |= VK_FORMAT_FEATURE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR;
+diff --git a/src/nouveau/vulkan/nvk_image_view.c b/src/nouveau/vulkan/nvk_image_view.c
+--- a/src/nouveau/vulkan/nvk_image_view.c	2026-11-30 11:34:18.192856651 +0200
++++ b/src/nouveau/vulkan/nvk_image_view.c	2026-11-30 11:34:18.194513438 +0200
+@@ -242,6 +242,7 @@
+                .height = h | (is_tiled ? 0 : (1u << 20)),
+                .format = ((uint32_t)rt_fmt << 4) | (0x14u << 12),
+                .tile_mode = is_tiled ? ((uint32_t)lvl->tiling.y_log2 << 4) : 0,
++               .array_stride_256B = (uint32_t)(nil_image.array_stride_B >> 8),
+             };
+          }
+       }
+diff --git a/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_dev.c b/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_dev.c
+--- a/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_dev.c	2026-11-30 11:34:18.198170199 +0200
++++ b/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_dev.c	2026-11-30 11:34:18.199146623 +0200
+@@ -57,6 +57,13 @@
+       NVKMD_NOUVEAU_REPLAY_HEAP_START,
+       NVKMD_NOUVEAU_REPLAY_HEAP_END - NVKMD_NOUVEAU_REPLAY_HEAP_START);
+ 
++   if (pdev->base.dev_info.chipset < 0xe0) {
++      /* gf100.fuc3 linear CE transfers truncate VAs >= 4 GiB; allocate < 4 GiB first */
++      dev->heap.alloc_high = false;
++      dev->va_quarantine = calloc(NVKMD_NOUVEAU_FERMI_VA_QUARANTINE_LEN,
++                                  sizeof(*dev->va_quarantine));
++   }
++
+    *dev_out = &dev->base;
+ 
+    return VK_SUCCESS;
+@@ -67,6 +74,7 @@
+ {
+    struct nvkmd_nouveau_dev *dev = nvkmd_nouveau_dev(_dev);
+ 
++   free(dev->va_quarantine);
+    util_vma_heap_finish(&dev->heap);
+    util_vma_heap_finish(&dev->replay_heap);
+ 
+diff --git a/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau.h b/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau.h
+--- a/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau.h	2026-11-30 11:34:18.202670329 +0200
++++ b/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau.h	2026-11-30 11:34:18.203673690 +0200
+@@ -43,6 +43,13 @@
+ #define NVKMD_NOUVEAU_REPLAY_HEAP_END \
+    ((uint64_t)NOUVEAU_WS_DEVICE_KERNEL_RESERVATION_START)
+ 
++#define NVKMD_NOUVEAU_FERMI_VA_QUARANTINE_LEN 512
++
++struct nvkmd_nouveau_va_quarantine_entry {
++   uint64_t addr;
++   uint64_t size_B;
++};
++
+ struct nvkmd_nouveau_dev {
+    struct nvkmd_dev base;
+ 
+@@ -51,6 +58,10 @@
+    simple_mtx_t heap_mutex;
+    struct util_vma_heap heap;
+    struct util_vma_heap replay_heap;
++
++   struct nvkmd_nouveau_va_quarantine_entry *va_quarantine;
++   uint32_t va_quarantine_head;
++   uint32_t va_quarantine_count;
+ };
+ 
+ NVKMD_DECL_SUBCLASS(dev, nouveau);
+diff --git a/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_va.c b/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_va.c
+--- a/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_va.c	2026-11-30 11:34:18.207166060 +0200
++++ b/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_va.c	2026-11-30 11:34:18.208111064 +0200
+@@ -48,7 +48,11 @@
+          return vk_errorf(log_obj, VK_ERROR_OUT_OF_DEVICE_MEMORY,
+                           "Failed to allocate virtual address range");
+    } else {
++      const bool prev_alloc_high = dev->heap.alloc_high;
++      if (flags & NVKMD_VA_ALLOC_HIGH)
++         dev->heap.alloc_high = true;
+       *addr_out = util_vma_heap_alloc(&dev->heap, size_B, align_B);
++      dev->heap.alloc_high = prev_alloc_high;
+       if (*addr_out == 0)
+          return vk_errorf(log_obj, VK_ERROR_OUT_OF_DEVICE_MEMORY,
+                           "Failed to allocate virtual address range");
+@@ -89,7 +93,32 @@
+       assert(addr <= NVKMD_NOUVEAU_HEAP_END);
+       assert(addr + size_B <= NVKMD_NOUVEAU_HEAP_END);
+ 
+-      util_vma_heap_free(&dev->heap, addr, size_B);
++      if (dev->va_quarantine != NULL) {
++         if (dev->va_quarantine_count == NVKMD_NOUVEAU_FERMI_VA_QUARANTINE_LEN) {
++            struct nvkmd_nouveau_va_quarantine_entry old =
++               dev->va_quarantine[dev->va_quarantine_head];
++            util_vma_heap_free(&dev->heap, old.addr, old.size_B);
++            dev->va_quarantine[dev->va_quarantine_head] =
++               (struct nvkmd_nouveau_va_quarantine_entry){
++                  .addr = addr,
++                  .size_B = size_B,
++               };
++            dev->va_quarantine_head =
++               (dev->va_quarantine_head + 1) % NVKMD_NOUVEAU_FERMI_VA_QUARANTINE_LEN;
++         } else {
++            uint32_t idx =
++               (dev->va_quarantine_head + dev->va_quarantine_count) %
++               NVKMD_NOUVEAU_FERMI_VA_QUARANTINE_LEN;
++            dev->va_quarantine[idx] =
++               (struct nvkmd_nouveau_va_quarantine_entry){
++                  .addr = addr,
++                  .size_B = size_B,
++               };
++            dev->va_quarantine_count++;
++         }
++      } else {
++         util_vma_heap_free(&dev->heap, addr, size_B);
++      }
+    }
+    simple_mtx_unlock(&dev->heap_mutex);
+ }
+diff --git a/src/nouveau/vulkan/nvkmd/nvkmd.h b/src/nouveau/vulkan/nvkmd/nvkmd.h
+--- a/src/nouveau/vulkan/nvkmd/nvkmd.h	2026-11-30 11:34:18.211715687 +0200
++++ b/src/nouveau/vulkan/nvkmd/nvkmd.h	2026-11-30 11:34:18.212603134 +0200
+@@ -93,6 +93,9 @@
+     * Alignment requirements for GART-only are lower.
+     */
+    NVKMD_VA_GART = 1 << 3,
++
++   /** Prefer high virtual addresses for large contiguous VA reservations */
++   NVKMD_VA_ALLOC_HIGH = 1 << 4,
+ };
+ 
+ enum nvkmd_engines {
+diff --git a/src/nouveau/vulkan/nvk_mem_arena.c b/src/nouveau/vulkan/nvk_mem_arena.c
+--- a/src/nouveau/vulkan/nvk_mem_arena.c	2026-11-30 11:34:18.216016365 +0200
++++ b/src/nouveau/vulkan/nvk_mem_arena.c	2026-11-30 11:34:18.216933173 +0200
+@@ -32,7 +32,7 @@
+ 
+    if (contiguous) {
+       result = nvkmd_dev_alloc_va(dev->nvkmd, &dev->vk.base,
+-                                  0 /* va_flags */, 0 /* pte_kind */,
++                                  NVKMD_VA_ALLOC_HIGH, 0 /* pte_kind */,
+                                   max_size_B, 0 /* align_B */,
+                                   0 /* fixed_addr */,
+                                   &arena->contig_va);
+diff --git a/src/nouveau/vulkan/nvk_nir_lower_descriptors.c b/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
+--- a/src/nouveau/vulkan/nvk_nir_lower_descriptors.c	2026-11-30 11:34:18.220472534 +0200
++++ b/src/nouveau/vulkan/nvk_nir_lower_descriptors.c	2026-11-30 11:34:18.222033776 +0200
+@@ -1125,7 +1125,30 @@
+ 
+    if (ctx->dev_info->cls_eng3d < KEPLER_A && ctx->bound_su_map != NULL &&
+        (intrin->intrinsic == nir_intrinsic_image_deref_load ||
+-        intrin->intrinsic == nir_intrinsic_image_deref_store)) {
++        intrin->intrinsic == nir_intrinsic_image_deref_store ||
++        intrin->intrinsic == nir_intrinsic_image_deref_atomic ||
++        intrin->intrinsic == nir_intrinsic_image_deref_atomic_swap)) {
++      enum glsl_sampler_dim dim = nir_intrinsic_image_dim(intrin);
++      if ((nir_intrinsic_image_array(intrin) &&
++           (dim == GLSL_SAMPLER_DIM_1D || dim == GLSL_SAMPLER_DIM_2D)) ||
++          dim == GLSL_SAMPLER_DIM_CUBE) {
++         nir_def *stride_256 = load_resource_deref_desc(
++            b, 1, 32, deref,
++            offsetof(struct nvk_kepler_storage_image_descriptor,
++                     fermi_su.array_stride_256B),
++            ctx);
++         nir_def *coord = intrin->src[1].ssa;
++         nir_def *x = nir_channel(b, coord, 0);
++         nir_def *y = dim == GLSL_SAMPLER_DIM_1D
++            ? nir_imm_int(b, 0) : nir_channel(b, coord, 1);
++         nir_def *layer = nir_channel(b, coord,
++            dim == GLSL_SAMPLER_DIM_1D ? 1 : 2);
++         nir_def *z = nir_imul(b, layer, stride_256);
++         nir_def *w = coord->num_components > 3
++            ? nir_channel(b, coord, 3) : nir_imm_int(b, 0);
++         nir_src_rewrite(&intrin->src[1], nir_vec4(b, x, y, z, w));
++      }
++
+       uint32_t set, binding;
+       nir_def *index;
+       get_resource_deref_binding(b, deref, &set, &binding, &index);
+diff --git a/src/nouveau/vulkan/nvk_physical_device.c b/src/nouveau/vulkan/nvk_physical_device.c
+--- a/src/nouveau/vulkan/nvk_physical_device.c	2026-11-30 11:34:18.225559505 +0200
++++ b/src/nouveau/vulkan/nvk_physical_device.c	2026-11-30 11:34:18.227243991 +0200
+@@ -130,7 +130,7 @@
+       .KHR_compute_shader_derivatives = info->cls_eng3d >= TURING_A,
+       .KHR_cooperative_matrix = info->cls_eng3d >= TURING_A,
+       .KHR_copy_commands2 = true,
+-      .KHR_copy_memory_indirect = true,
++      .KHR_copy_memory_indirect = info->cls_eng3d >= KEPLER_A,
+       .KHR_create_renderpass2 = true,
+       .KHR_dedicated_allocation = true,
+       .KHR_depth_clamp_zero_one = true,
+@@ -267,7 +267,7 @@
+       .EXT_image_2d_view_of_3d = true,
+       .EXT_image_robustness = true,
+       .EXT_image_sliced_view_of_3d = true,
+-      .EXT_image_view_min_lod = true,
++      .EXT_image_view_min_lod = info->cls_eng3d >= MAXWELL_A,
+       .EXT_index_type_uint8 = true,
+       .EXT_inline_uniform_block = true,
+       .EXT_legacy_vertex_attributes = true,
+@@ -508,7 +508,7 @@
+       .pushDescriptor = true,
+ 
+       /* VK_KHR_copy_memory_indirect */
+-      .indirectMemoryCopy = true,
++      .indirectMemoryCopy = info->cls_eng3d >= KEPLER_A,
+ 
+       /* VK_KHR_cooperative_matrix */
+       /* TU11X can run coop matrix but the performances are abysal */
+@@ -721,7 +721,7 @@
+ #endif
+ 
+       /* VK_EXT_image_view_min_lod */
+-      .minLod = true,
++      .minLod = info->cls_eng3d >= MAXWELL_A,
+ 
+       /* VK_EXT_legacy_vertex_attributes */
+       .legacyVertexAttributes = true,
+@@ -777,16 +777,16 @@
+       /* VK_EXT_shader_atomic_float */
+       .shaderBufferFloat32Atomics = true,
+       .shaderBufferFloat32AtomicAdd = true,
+-      .shaderBufferFloat64Atomics = true,
+-      .shaderBufferFloat64AtomicAdd = true,
++      .shaderBufferFloat64Atomics = info->cls_eng3d >= KEPLER_A,
++      .shaderBufferFloat64AtomicAdd = info->cls_eng3d >= KEPLER_A,
+       .shaderSharedFloat32Atomics = true,
+       .shaderSharedFloat32AtomicAdd = true,
+-      .shaderSharedFloat64Atomics = true,
+-      .shaderSharedFloat64AtomicAdd = true,
+-      .shaderImageFloat32Atomics = true,
+-      .shaderImageFloat32AtomicAdd = true,
+-      .sparseImageFloat32Atomics = true,
+-      .sparseImageFloat32AtomicAdd = true,
++      .shaderSharedFloat64Atomics = info->cls_eng3d >= KEPLER_A,
++      .shaderSharedFloat64AtomicAdd = info->cls_eng3d >= KEPLER_A,
++      .shaderImageFloat32Atomics = info->cls_eng3d >= KEPLER_A,
++      .shaderImageFloat32AtomicAdd = info->cls_eng3d >= KEPLER_A,
++      .sparseImageFloat32Atomics = info->cls_eng3d >= KEPLER_A,
++      .sparseImageFloat32AtomicAdd = info->cls_eng3d >= KEPLER_A,
+ 
+       /* VK_EXT_shader_image_atomic_int64 */
+       .shaderImageInt64Atomics = info->cls_eng3d >= KEPLER_B,
+@@ -900,21 +900,29 @@
+       .bufferImageGranularity = info->cls_eng3d >= MAXWELL_B ? 0x400 : 0x10000,
+       .sparseAddressSpaceSize = NVK_SPARSE_ADDR_SPACE_SIZE,
+       .maxBoundDescriptorSets = NVK_MAX_SETS,
+-      .maxPerStageDescriptorSamplers = NVK_MAX_DESCRIPTORS,
++      .maxPerStageDescriptorSamplers =
++         info->cls_eng3d < KEPLER_A ? NVK_MAX_BOUND_TEX : NVK_MAX_DESCRIPTORS,
+       .maxPerStageDescriptorUniformBuffers = NVK_MAX_DESCRIPTORS,
+       .maxPerStageDescriptorStorageBuffers = NVK_MAX_DESCRIPTORS,
+-      .maxPerStageDescriptorSampledImages = NVK_MAX_DESCRIPTORS,
+-      .maxPerStageDescriptorStorageImages = NVK_MAX_DESCRIPTORS,
+-      .maxPerStageDescriptorInputAttachments = NVK_MAX_DESCRIPTORS,
++      .maxPerStageDescriptorSampledImages =
++         info->cls_eng3d < KEPLER_A ? NVK_MAX_BOUND_TEX : NVK_MAX_DESCRIPTORS,
++      .maxPerStageDescriptorStorageImages =
++         info->cls_eng3d < KEPLER_A ? NVK_MAX_BOUND_SU : NVK_MAX_DESCRIPTORS,
++      .maxPerStageDescriptorInputAttachments =
++         info->cls_eng3d < KEPLER_A ? NVK_MAX_BOUND_TEX : NVK_MAX_DESCRIPTORS,
+       .maxPerStageResources = UINT32_MAX,
+-      .maxDescriptorSetSamplers = NVK_MAX_DESCRIPTORS,
++      .maxDescriptorSetSamplers =
++         info->cls_eng3d < KEPLER_A ? NVK_MAX_BOUND_TEX : NVK_MAX_DESCRIPTORS,
+       .maxDescriptorSetUniformBuffers = NVK_MAX_DESCRIPTORS,
+       .maxDescriptorSetUniformBuffersDynamic = NVK_MAX_DYNAMIC_BUFFERS / 2,
+       .maxDescriptorSetStorageBuffers = NVK_MAX_DESCRIPTORS,
+       .maxDescriptorSetStorageBuffersDynamic = NVK_MAX_DYNAMIC_BUFFERS / 2,
+-      .maxDescriptorSetSampledImages = NVK_MAX_DESCRIPTORS,
+-      .maxDescriptorSetStorageImages = NVK_MAX_DESCRIPTORS,
+-      .maxDescriptorSetInputAttachments = NVK_MAX_DESCRIPTORS,
++      .maxDescriptorSetSampledImages =
++         info->cls_eng3d < KEPLER_A ? NVK_MAX_BOUND_TEX : NVK_MAX_DESCRIPTORS,
++      .maxDescriptorSetStorageImages =
++         info->cls_eng3d < KEPLER_A ? NVK_MAX_BOUND_SU : NVK_MAX_DESCRIPTORS,
++      .maxDescriptorSetInputAttachments =
++         info->cls_eng3d < KEPLER_A ? NVK_MAX_BOUND_TEX : NVK_MAX_DESCRIPTORS,
+       .maxVertexInputAttributes = 32,
+       .maxVertexInputBindings = 32,
+       .maxVertexInputAttributeOffset = 2047,
+@@ -959,7 +967,8 @@
+       .viewportBoundsRange = { -65536, 65536 },
+       .viewportSubPixelBits = 8,
+       .minMemoryMapAlignment = os_page_size,
+-      .minTexelBufferOffsetAlignment = NVK_MIN_TEXEL_BUFFER_ALIGNMENT,
++      .minTexelBufferOffsetAlignment =
++         info->cls_eng3d < KEPLER_A ? 256 : NVK_MIN_TEXEL_BUFFER_ALIGNMENT,
+       .minUniformBufferOffsetAlignment = nvk_min_cbuf_alignment(info),
+       .minStorageBufferOffsetAlignment = nvk_min_ssbo_alignment(instance),
+       .minTexelOffset = -8,
+@@ -1067,21 +1076,29 @@
+       .shaderInputAttachmentArrayNonUniformIndexingNative = false,
+       .robustBufferAccessUpdateAfterBind = true,
+       .quadDivergentImplicitLod = info->cls_eng3d >= TURING_A,
+-      .maxPerStageDescriptorUpdateAfterBindSamplers = NVK_MAX_DESCRIPTORS,
++      .maxPerStageDescriptorUpdateAfterBindSamplers =
++         info->cls_eng3d < KEPLER_A ? NVK_MAX_BOUND_TEX : NVK_MAX_DESCRIPTORS,
+       .maxPerStageDescriptorUpdateAfterBindUniformBuffers = NVK_MAX_DESCRIPTORS,
+       .maxPerStageDescriptorUpdateAfterBindStorageBuffers = NVK_MAX_DESCRIPTORS,
+-      .maxPerStageDescriptorUpdateAfterBindSampledImages = NVK_MAX_DESCRIPTORS,
+-      .maxPerStageDescriptorUpdateAfterBindStorageImages = NVK_MAX_DESCRIPTORS,
+-      .maxPerStageDescriptorUpdateAfterBindInputAttachments = NVK_MAX_DESCRIPTORS,
++      .maxPerStageDescriptorUpdateAfterBindSampledImages =
++         info->cls_eng3d < KEPLER_A ? NVK_MAX_BOUND_TEX : NVK_MAX_DESCRIPTORS,
++      .maxPerStageDescriptorUpdateAfterBindStorageImages =
++         info->cls_eng3d < KEPLER_A ? NVK_MAX_BOUND_SU : NVK_MAX_DESCRIPTORS,
++      .maxPerStageDescriptorUpdateAfterBindInputAttachments =
++         info->cls_eng3d < KEPLER_A ? NVK_MAX_BOUND_TEX : NVK_MAX_DESCRIPTORS,
+       .maxPerStageUpdateAfterBindResources = UINT32_MAX,
+-      .maxDescriptorSetUpdateAfterBindSamplers = NVK_MAX_DESCRIPTORS,
++      .maxDescriptorSetUpdateAfterBindSamplers =
++         info->cls_eng3d < KEPLER_A ? NVK_MAX_BOUND_TEX : NVK_MAX_DESCRIPTORS,
+       .maxDescriptorSetUpdateAfterBindUniformBuffers = NVK_MAX_DESCRIPTORS,
+       .maxDescriptorSetUpdateAfterBindUniformBuffersDynamic = NVK_MAX_DYNAMIC_BUFFERS / 2,
+       .maxDescriptorSetUpdateAfterBindStorageBuffers = NVK_MAX_DESCRIPTORS,
+       .maxDescriptorSetUpdateAfterBindStorageBuffersDynamic = NVK_MAX_DYNAMIC_BUFFERS / 2,
+-      .maxDescriptorSetUpdateAfterBindSampledImages = NVK_MAX_DESCRIPTORS,
+-      .maxDescriptorSetUpdateAfterBindStorageImages = NVK_MAX_DESCRIPTORS,
+-      .maxDescriptorSetUpdateAfterBindInputAttachments = NVK_MAX_DESCRIPTORS,
++      .maxDescriptorSetUpdateAfterBindSampledImages =
++         info->cls_eng3d < KEPLER_A ? NVK_MAX_BOUND_TEX : NVK_MAX_DESCRIPTORS,
++      .maxDescriptorSetUpdateAfterBindStorageImages =
++         info->cls_eng3d < KEPLER_A ? NVK_MAX_BOUND_SU : NVK_MAX_DESCRIPTORS,
++      .maxDescriptorSetUpdateAfterBindInputAttachments =
++         info->cls_eng3d < KEPLER_A ? NVK_MAX_BOUND_TEX : NVK_MAX_DESCRIPTORS,
+       .filterMinmaxSingleComponentFormats = info->cls_eng3d >= MAXWELL_B,
+       .filterMinmaxImageComponentMapping = info->cls_eng3d >= MAXWELL_B,
+       .maxTimelineSemaphoreValueDifference = UINT64_MAX,
+@@ -1104,10 +1121,14 @@
+          = info->cls_eng3d >= VOLTA_A,
+       .integerDotProduct4x8BitPackedMixedSignednessAccelerated
+          = info->cls_eng3d >= VOLTA_A,
+-      .storageTexelBufferOffsetAlignmentBytes = NVK_MIN_TEXEL_BUFFER_ALIGNMENT,
+-      .storageTexelBufferOffsetSingleTexelAlignment = true,
+-      .uniformTexelBufferOffsetAlignmentBytes = NVK_MIN_TEXEL_BUFFER_ALIGNMENT,
+-      .uniformTexelBufferOffsetSingleTexelAlignment = true,
++      .storageTexelBufferOffsetAlignmentBytes =
++         info->cls_eng3d < KEPLER_A ? 256 : NVK_MIN_TEXEL_BUFFER_ALIGNMENT,
++      .storageTexelBufferOffsetSingleTexelAlignment =
++         info->cls_eng3d >= KEPLER_A,
++      .uniformTexelBufferOffsetAlignmentBytes =
++         info->cls_eng3d < KEPLER_A ? 256 : NVK_MIN_TEXEL_BUFFER_ALIGNMENT,
++      .uniformTexelBufferOffsetSingleTexelAlignment =
++         info->cls_eng3d >= KEPLER_A,
+       .maxBufferSize = NVK_MAX_BUFFER_SIZE,
+ 
+       /* Vulkan 1.4 properties */
+diff --git a/src/nouveau/vulkan/nvk_query_pool.c b/src/nouveau/vulkan/nvk_query_pool.c
+--- a/src/nouveau/vulkan/nvk_query_pool.c	2026-11-30 11:34:18.231573388 +0200
++++ b/src/nouveau/vulkan/nvk_query_pool.c	2026-11-30 11:34:18.232718514 +0200
+@@ -453,32 +453,46 @@
+       });
+    } else {
+       assert(subc == SUBC_NV90B5);
++      const struct nvk_physical_device *pdev =
++         nvk_device_physical(nvk_cmd_buffer_device(cmd));
++      if (pdev->info.cls_copy == GF100_DMA_COPY) {
++         struct nv_push *p = nvk_cmd_buffer_push(cmd, 10);
++         __push_immd(p, SUBC_NV90B5, 0x0304, 0); /* WRCACHE_FLUSH */
++         __push_mthd(p, SUBC_NV90B5, 0x0324);    /* XCNT, YCNT */
++         P_INLINE_DATA(p, 0);
++         P_INLINE_DATA(p, 0);
++         __push_mthd(p, SUBC_NV90B5, 0x0338);    /* QUERY_ADDRESS + COUNTER */
++         P_INLINE_DATA(p, report_addr >> 32);
++         P_INLINE_DATA(p, report_addr & 0xffffffff);
++         P_INLINE_DATA(p, 1);
++         __push_immd(p, SUBC_NV90B5, 0x0300, 0x1110); /* QUERY (4-word) | DST_LINEAR | SRC_LINEAR */
++      } else {
++         /* It is unclear if DATA_TRANSFER_TYPE_NONE will wait for previous
++          * operation here. Let's emit a DMA WFI and release the semaphore if we
++          * need to wait on DMA.
++          */
++         bool wfi = vk_expand_src_stage_flags2(stage) & VK_PIPELINE_STAGE_2_COPY_BIT;
+ 
+-      /* It is unclear if DATA_TRANSFER_TYPE_NONE will wait for previous
+-       * operation here. Let's emit a DMA WFI and release the semaphore if we
+-       * need to wait on DMA.
+-       */
+-      bool wfi = vk_expand_src_stage_flags2(stage) & VK_PIPELINE_STAGE_2_COPY_BIT;
++         struct nv_push *p = nvk_cmd_buffer_push(cmd, 6 + 3 * wfi);
++         P_MTHD(p, NV90B5, SET_SEMAPHORE_A);
++         P_NV90B5_SET_SEMAPHORE_A(p, report_addr >> 32);
++         P_NV90B5_SET_SEMAPHORE_B(p, report_addr);
++         P_NV90B5_SET_SEMAPHORE_PAYLOAD(p, 1);
+ 
+-      struct nv_push *p = nvk_cmd_buffer_push(cmd, 6 + 3 * wfi);
+-      P_MTHD(p, NV90B5, SET_SEMAPHORE_A);
+-      P_NV90B5_SET_SEMAPHORE_A(p, report_addr >> 32);
+-      P_NV90B5_SET_SEMAPHORE_B(p, report_addr);
+-      P_NV90B5_SET_SEMAPHORE_PAYLOAD(p, 1);
++         if (wfi) {
++            P_MTHD(p, NV90B5, LINE_LENGTH_IN);
++            P_NV90B5_LINE_LENGTH_IN(p, 0);
++            P_NV90B5_LINE_COUNT(p, 0);
++         }
+ 
+-      if (wfi) {
+-         P_MTHD(p, NV90B5, LINE_LENGTH_IN);
+-         P_NV90B5_LINE_LENGTH_IN(p, 0);
+-         P_NV90B5_LINE_COUNT(p, 0);
++         P_IMMD(p, NV90B5, LAUNCH_DMA, {
++            .data_transfer_type = wfi ? DATA_TRANSFER_TYPE_NON_PIPELINED
++                                      : DATA_TRANSFER_TYPE_NONE,
++            .semaphore_type = SEMAPHORE_TYPE_RELEASE_FOUR_WORD_SEMAPHORE,
++            .flush_enable = FLUSH_ENABLE_TRUE,
++            /* Note: FLUSH_TYPE=SYS implicitly for NVC3B5+ */
++         });
+       }
+-
+-      P_IMMD(p, NV90B5, LAUNCH_DMA, {
+-         .data_transfer_type = wfi ? DATA_TRANSFER_TYPE_NON_PIPELINED
+-                                   : DATA_TRANSFER_TYPE_NONE,
+-         .semaphore_type = SEMAPHORE_TYPE_RELEASE_FOUR_WORD_SEMAPHORE,
+-         .flush_enable = FLUSH_ENABLE_TRUE,
+-         /* Note: FLUSH_TYPE=SYS implicitly for NVC3B5+ */
+-      });
+    }
+ 
+    /* From the Vulkan spec:
+diff --git a/src/nouveau/vulkan/nvk_upload_queue.c b/src/nouveau/vulkan/nvk_upload_queue.c
+--- a/src/nouveau/vulkan/nvk_upload_queue.c	2026-11-30 11:34:18.236678308 +0200
++++ b/src/nouveau/vulkan/nvk_upload_queue.c	2026-11-30 11:34:18.237679042 +0200
+@@ -257,6 +257,22 @@
+    assert(dst_addr % 4 == 0);
+    assert(size % 4 == 0);
+ 
++   if (nvk_device_physical(dev)->info.cls_eng3d < KEPLER_A) {
++      uint32_t pat[1024];
++      size_t pat_bytes = MIN2(size, sizeof(pat)) & ~3u;
++      for (size_t i = 0; i < pat_bytes / 4; i++)
++         pat[i] = data;
++      while (size > 0) {
++         size_t chunk = MIN2(size, pat_bytes);
++         result = nvk_upload_queue_upload_locked(dev, queue, dst_addr, pat, chunk);
++         if (result != VK_SUCCESS)
++            return result;
++         dst_addr += chunk;
++         size -= chunk;
++      }
++      return VK_SUCCESS;
++   }
++
+    while (size > 0) {
+       const uint32_t cmd_size_dw = 14;
+       if (queue->push.end + cmd_size_dw > queue->push.limit) {
