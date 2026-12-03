@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=pRolocdata
-_pkgver=1.50.0
+_pkgver=1.52.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -23,8 +23,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/data/experiment/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('36e3214506de387e74994e278da475da')
-b2sums=('4273d9acf87d0e9cfda23577af803e5f72ef648c0b27f2c8c4df1b2ec7d871bccb6a3462c821d88f7ee536bced0ee1a7386033b90ea06e56ee8d1528a3418cb4')
+md5sums=('8ddb641082a502a110739729081629d6')
+b2sums=('74e35ad6647515a19338b9a8e15cf146eb02f6e505b280be9946f8b9746c62259fef682019019ce2d43881b192d3cb8d1a3bec07a1744506c2437c6a4dc8258b')
 
 build() {
   mkdir build
