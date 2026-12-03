@@ -1,0 +1,21 @@
+pkgbase = switchshuttle-bin
+	pkgdesc = Tray app that runs predefined commands in your terminal emulator
+	pkgver = 2.3.1
+	pkgrel = 1
+	url = https://github.com/s00d/switchshuttle
+	arch = x86_64
+	license = MIT
+	depends = gtk3
+	depends = webkit2gtk-4.1
+	depends = libayatana-appindicator
+	provides = switchshuttle
+	conflicts = switchshuttle
+	noextract = switchshuttle-2.3.1-x86_64.deb
+	options = !strip
+	options = !debug
+	source = switchshuttle-2.3.1-LICENSE::https://raw.githubusercontent.com/s00d/switchshuttle/app-v2.3.1/LICENSE
+	sha256sums = a49d27386610a55c788522a1a4e7c542b421204b28d71d7393ff27f858b713c0
+	source_x86_64 = switchshuttle-2.3.1-x86_64.deb::https://github.com/s00d/switchshuttle/releases/download/app-v2.3.1/switch-shuttle_2.3.1_amd64.deb
+	sha256sums_x86_64 = c6a41d1d908cb4d90eaab379cdbb1643414cc0972185d8036c92a21c4e576970
+
+pkgname = switchshuttle-bin
