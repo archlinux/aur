@@ -1,6 +1,6 @@
 # Maintainer: Viraaj Basi <viraajbasi@gmail.com>
 pkgname=ps3-disc-dumper-bin
-pkgver=4.5.2
+pkgver=4.6.0
 pkgrel=1
 pkgdesc="A handy utility to make decrypted PS3 disc dumps"
 arch=('x86_64')
@@ -15,8 +15,8 @@ source=(
 	"https://github.com/13xforever/${pkgname/-bin/}/archive/refs/tags/v${pkgver}.tar.gz"
 	"ps3-disc-dumper.desktop"
 )
-b2sums=('7bb62e67278ceb493a8f1dcb50c513df2547086d5d1bccbb7559d3fa7c8d8f8d810fa5ee1a31dc8867a55eb27bf3226476c12d54ce664891578e71ad28b63280'
-        '8a1ecdaadb46580962e4d8803f5c2eca17162595cfb5ec72088abd85d6c8c2d9e5e2c80f4fda9a3c7e44bebe77f964f0e33b07c376705d80b5d5c0c9ac20cc25'
+b2sums=('16eea2110a7ea242e3ddd0fc94d26d0633f1dab90b8d4a7d3f21dbc611af1fe42ec8e9ef2ec3f2f8ed4b1268aaa8809cb9146188f2877ec95ed3ad28c5270419'
+        'fede47353798d88d313167782f5230852ec49d915a8ff2df62adb1f4bcd1cacadecd979c70945e257e63ead77aabe31b67ea9004e836ead86202fe0043f7dba0'
         '06b17f6705cd3e82e3d6cade872e25464346c00624fce88f1f5a3d3ebc1d163a4a5d0f73ba1fe07e0f5f372c7510f054976bd416bcb1088fb4b05487fcaba0d7')
 
 package() {
