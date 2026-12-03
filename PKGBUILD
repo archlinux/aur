@@ -4,7 +4,7 @@
 pkgname=gemini-desktop-linux-bin
 _pkgname=gemini-desktop-linux
 pkgver=1.24.6
-pkgrel=9
+pkgrel=10
 pkgdesc='Unofficial Google Gemini desktop client for Linux with system Electron, Rust native integration, and Go local task connector (prebuilt binary)'
 arch=('x86_64')
 url='https://github.com/xxnuo/gemini-desktop-linux'
@@ -23,7 +23,7 @@ source=(
   "${_pkgname}-${pkgver}-${pkgrel}-${CARCH}.pkg.tar.zst::${url}/releases/download/v${pkgver}-${pkgrel}/${_pkgname}-${pkgver}-${pkgrel}-${CARCH}.pkg.tar.zst"
 )
 noextract=("${_pkgname}-${pkgver}-${pkgrel}-${CARCH}.pkg.tar.zst")
-sha256sums=('34bd29c3e3acd92f98042149a299919e3ab9bbd7ff96ed5b3465f5deb24dce09')
+sha256sums=('f75861e6a90d025a6cdbc1744c3c2c3214ff5f682f048146e158eacaab0d4473')
 
 package() {
   bsdtar --no-same-owner -xf "${srcdir}/${_pkgname}-${pkgver}-${pkgrel}-${CARCH}.pkg.tar.zst" -C "${pkgdir}" usr
