@@ -5,7 +5,7 @@ pkgrel=1
 pkgdesc="Algorithms for long timescales and PES exploration (EON)"
 arch=('x86_64')
 url='https://github.com/TheochemUI/EON'
-license=('GPL-3.0-or-later')
+license=('BSD-3-Clause')
 depends=('gcc-libs' 'glibc' 'blas' 'cblas' 'lapack' 'python' 'python-numpy' 'python-yaml')
 makedepends=(
   'meson' 'ninja' 'cmake' 'pkgconf' 'gfortran' 'git' 'rust' 'cargo'
@@ -66,6 +66,7 @@ EPC
 package() {
   cd "$srcdir"
   meson install -C build --destdir "$pkgdir"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   # drop subproject install artifacts; use standalone readcon-core package
   rm -f "$pkgdir/usr/include/readcon-core.h" \
         "$pkgdir/usr/share/pkgconfig/meson-readcon-core.pc" \
