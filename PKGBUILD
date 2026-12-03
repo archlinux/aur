@@ -5,7 +5,7 @@ _srcname="nethlink"
 _srcmntr="NethServer"
 
 pkgname="${_pkgname}-appimage"
-pkgver="1.6.1"
+pkgver="1.7.0"
 pkgrel="1"
 pkgdesc="A tool designed to link NethServer systems and provide remote access tools."
 url="https://github.com/${_srcmntr}/${_srcname}"
@@ -23,7 +23,7 @@ conflicts=("nethlink")
 provides=("nethlink")
 
 sha256sums=(
-  "4fcae9795dc3f0cef601d67879b1d14622f876628c96443d1802c1c72abb5426"
+  "77f77f061c014606be7452a782eb4aeae71b3192cc2cde076c5fb1f8b77f8333"
   "1c5d66ad8406cb12645f26e51d5fdac5ff6ad2a90d392dd852ab027d6783aa54"
   "360ba441787829ab27c306cd0cdb8606d501c210e6d100bc767e2842fde2dc02"
 )
