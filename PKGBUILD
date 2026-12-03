@@ -1,7 +1,7 @@
 # Maintainer: Petrov Vlad <petrov.vlad@ya.ru>
 
 pkgname=freelib-dev-git
-pkgver=6.2.44
+pkgver=6.2.48
 pkgrel=1
 pkgdesc="Book library manager"
 arch=(x86_64)
