@@ -1,8 +1,8 @@
 # Maintainer: ictye <northgreen2006 at qq dot com>
 pkgname=ez2lazer-git
 url='https://github.com/SK-la/Ez2Lazer'
-pkgrel=2
-pkgver=2026.1122.0.ez2lazer.r81.g9987a1885d
+pkgrel=1
+pkgver=2026.1122.0.ez2lazer.r108.g39d5aa2317
 pkgdesc='Ez to Lazer(Pursue the Ez2Ac style in the lazer)做一个炫酷的客户端'
 arch=("x86_64")
 license=("MIT")
@@ -52,12 +52,12 @@ build() {
 }
 
 package() {
-  if [ ! -d "$srcdir/artifacts/Ez2Lazer_release_linux_x64/*" ]; then
+  if [ ! -d "$srcdir/artifacts/Ez2Lazer_release_linux_x64/" ]; then
     exit 1
   fi
 
   mkdir -p "$pkgdir"/opt/osu-ez2lazer
-  cp -dr --no-preserve=ownership "$srcdir"/artifacts/Ez2Lazer_release_linux_x64/*"$pkgdir"/opt/osu-ez2lazer
+  cp -dr --no-preserve=ownership "$srcdir"/artifacts/Ez2Lazer_release_linux_x64/* "$pkgdir"/opt/osu-ez2lazer
   install -D -m755 osu-ez2lazer "$pkgdir"/usr/bin/osu-ez2lazer
 
   install -D -m644 osu-ez2lazer.desktop "$pkgdir"/usr/share/applications/osu-ez2lazer.desktop
