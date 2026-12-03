@@ -1,6 +1,6 @@
 pkgbase = lomi-bin
 	pkgdesc = A workspace for terminal-driven development
-	pkgver = 0.6.1
+	pkgver = 0.8.3
 	pkgrel = 1
 	url = https://github.com/lomi-dev/lomi
 	arch = x86_64
@@ -8,13 +8,15 @@ pkgbase = lomi-bin
 	depends = gtk3
 	depends = webkit2gtk-4.1
 	depends = hicolor-icon-theme
+	depends = alsa-lib
 	optdepends = git: source control and repository history
 	optdepends = org.freedesktop.secrets: remember account sessions and securely store AI API keys
+	optdepends = gtk-layer-shell: show the dictation voice bar as an overlay on Wayland
 	provides = lomi
 	conflicts = lomi
 	options = !strip
 	options = !debug
-	source_x86_64 = Lomi_0.6.1_amd64.deb::https://github.com/lomi-dev/lomi/releases/download/v0.6.1/Lomi_0.6.1_amd64.deb
-	sha256sums_x86_64 = f134dca75dd5499354630437bb9d2d43cfa1c1553815033f14fda59a5dc4ee3d
+	source_x86_64 = Lomi_0.8.3_amd64.deb::https://github.com/lomi-dev/lomi/releases/download/v0.8.3/Lomi_0.8.3_amd64.deb
+	sha256sums_x86_64 = 650df67cec274955dd32b2543550002968f967f7828f33d52d53c6f768035b24
 
 pkgname = lomi-bin
