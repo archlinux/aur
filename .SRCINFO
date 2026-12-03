@@ -1,0 +1,17 @@
+pkgbase = python-mineru-magika
+	pkgdesc = Magika 1.0.3 fork with caller-managed ONNX Runtime (MinerU dependency)
+	pkgver = 1.0.3
+	pkgrel = 1
+	url = https://github.com/opendatalab/magika
+	arch = any
+	license = Apache-2.0
+	makedepends = python-installer
+	makedepends = python-wheel
+	depends = python
+	depends = python-click
+	depends = python-onnxruntime-rocm
+	conflicts = python-magika
+	source = https://files.pythonhosted.org/packages/5e/b6/8edeeeb341087fd3ae3483ba70deb87121f59261ce738786eee5bf312b89/mineru_magika-1.0.3-py3-none-any.whl
+	sha512sums = d1c766c90d1e731e2ca68a0f1421e0a8d0d36db468676f8e8eaf63cbf6730315a4bbe442da479dd21acb8b422601dfdaae751a55a3109497af57e65cda8a5338
+
+pkgname = python-mineru-magika
