@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=bladebro-bin
-pkgver=4.9.0
+pkgver=4.9.1
 pkgrel=1
 pkgdesc='Agentic browser driver for AI: five MCP tools over a real Chromium session'
 arch=('x86_64' 'aarch64')
@@ -22,8 +22,8 @@ options=('!strip' '!debug')
 
 source=("LICENSE-${pkgver}::${url}/raw/v${pkgver}/LICENSE")
 sha256sums=('cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30')
-sha256sums_x86_64=('333a8e82961cd64bac9054b3cd1575fc40e1fcbe49b8e18fc7e51cdee513b820')
-sha256sums_aarch64=('feb9721a8ee2d2cd1c2e2060fb840cbc0fb8f8f62a62a8546e8eeca9cb9eb936')
+sha256sums_x86_64=('f01a4f9b987f53b8c4a92e129fadd626b01bc1b16edb79d324f0a1ba83ba9a6a')
+sha256sums_aarch64=('ebff3f91728a9f0e79bcc80d2c734fd57b0577cf515b4794c4b189ea8156059f')
 
 # spelled out per architecture rather than with $CARCH: .SRCINFO records what the build host
 # expanded, so $CARCH would write the x86_64 filename into source_aarch64
