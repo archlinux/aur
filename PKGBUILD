@@ -51,6 +51,7 @@ prepare() {
     -B build \
     -S ladybird \
     -DBUILD_SHARED_LIBS=OFF \
+    -DBUILD_TESTING=OFF \
     -DCMAKE_BUILD_TYPE=Release \
     -DLADYBIRD_VERSION="${pkgver}" \
     $use_linker \
