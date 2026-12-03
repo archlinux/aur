@@ -1,0 +1,13 @@
+[Unit]
+Description=Caldera Music Player
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/lib/caldera-music/bin/caldera-music --config %E/caldera-music
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

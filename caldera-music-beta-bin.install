@@ -1,0 +1,10 @@
+post_install() {
+    cat <<'EOF'
+==> Caldera Music runs as a systemd user service. As your user:
+      caldera-music --login --player-name <NAME>
+      systemctl --user enable --now caldera-music
+    To keep it running while you are logged out:
+      loginctl enable-linger $USER
+    Self-updating is not available in this package; upgrade with pacman.
+EOF
+}
