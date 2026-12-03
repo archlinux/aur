@@ -1,5 +1,5 @@
 pkgname=bitchord-desktop-bin
-pkgver=1.10.2rc2
+pkgver=1.10.2
 pkgrel=1
 pkgdesc="Aesthetic YouTube Music desktop player with lossless audio, lyrics, and spectrum inspector"
 arch=('x86_64')
@@ -23,12 +23,12 @@ provides=('bitchord')
 conflicts=('bitchord')
 options=('!strip')
 source_x86_64=(
-    "BitChord-1.10.2-rc.2-linux-x64.tar.gz::https://github.com/efzynx/BitChord-Desktop/releases/download/v1.10.2-rc.2/BitChord-1.10.2-rc.2-linux-x64.tar.gz"
+    "BitChord-1.10.2-linux-x64.tar.gz::https://github.com/efzynx/BitChord-Desktop/releases/download/v1.10.2/BitChord-1.10.2-linux-x64.tar.gz"
     "bitchord.desktop"
     "bitchord.png"
 )
 sha256sums_x86_64=(
-    '4947f31a2b1354c97b06b9942aad3e032b7785220d623548afa63246a0648d42'
+    '8542bb174ad54e5f39e95cac42ad539ab6d79e3cbd2bb48257bdce369ebb9ba9'
     '49260a7602c56d6eed99819fcc69409b66c7cd30065bab552659c1fe89ba9fb6'
     '9b158be1d5a6f9350a922e8fe7a1ddccf870f36605897160cf51b3d184f1c4cf'
 )
@@ -55,7 +55,7 @@ package() {
     cat > "${pkgdir}/usr/bin/bitchord" <<'WRAPPER'
 #!/bin/sh
 PROFILE_FILE="${XDG_DATA_HOME:-$HOME/.local/share}/bitchord/jvm-profile.flags"
-DEFAULT_JVM_FLAGS="-Xms64m -Xmx768m -XX:+UseG1GC -XX:MaxGCPauseMillis=25 -Xshare:auto"
+DEFAULT_JVM_FLAGS="-Xms64m -Xmx512m -XX:+UseG1GC -XX:MaxGCPauseMillis=25 -Xshare:auto"
 JVM_PROFILE_FLAGS="$DEFAULT_JVM_FLAGS"
 if [ -f "$PROFILE_FILE" ]; then
     CUSTOM_FLAGS="$(cat "$PROFILE_FILE" 2>/dev/null || true)"
