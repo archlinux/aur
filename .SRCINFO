@@ -1,0 +1,18 @@
+pkgbase = python-pypptx-with-oxml
+	pkgdesc = Create, read and update PowerPoint 2007+ (.pptx) files (OOXML fork)
+	pkgver = 1.0.3
+	pkgrel = 1
+	url = https://github.com/opendatalab/pypptx-with-oxml
+	arch = any
+	license = MIT
+	makedepends = python-installer
+	makedepends = python-wheel
+	depends = python
+	depends = python-pillow
+	depends = python-xlsxwriter
+	depends = python-lxml
+	depends = python-typing_extensions
+	source = https://files.pythonhosted.org/packages/fb/d8/940fcaa6a1f3763d72751b6bc8054f40beeacd6e9e5b19069c6c73dab5af/pypptx_with_oxml-1.0.3-py3-none-any.whl
+	sha512sums = 0d56de50f3c4695c4086ff4e338458340ea2ba88e91d8ad17e728ab68c854339c7aeef2e1e1624aea2584bbce52583b2e1978a7b411e3bbd5fd3fe1942bfe096
+
+pkgname = python-pypptx-with-oxml
