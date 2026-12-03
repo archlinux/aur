@@ -1,6 +1,6 @@
 pkgbase = quarry-sql-bin
 	pkgdesc = A fast SQL client and TUI for PostgreSQL, MySQL / MariaDB and SQLite (prebuilt)
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/mah3uz/quarry
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = quarry-sql-bin
 	conflicts = quarry
 	options = !strip
 	options = !debug
-	source = https://github.com/mah3uz/quarry/releases/download/v0.2.0/quarry-0.2.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums = 4ad6a9021e9c54aa0a6344b6356d97a883a380c4d98d49402b13e6aad37d11de
+	source = https://github.com/mah3uz/quarry/releases/download/v0.3.0/quarry-0.3.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = 458d5e53b5b5843ccffc7cb17b0a86412ca93783de873548ab55cacaea1da3d2
 
 pkgname = quarry-sql-bin
