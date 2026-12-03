@@ -3,7 +3,7 @@
 
 pkgname=open-quickshare-bin
 _pkgname="${pkgname%-bin}"
-pkgver=0.17.0
+pkgver=0.18.0
 pkgrel=1
 pkgdesc="Complete Quick Share implementation for Linux with Bluetooth LE and Wi-Fi Direct"
 arch=('x86_64')
@@ -12,7 +12,13 @@ license=('GPL-3.0-only')
 
 depends=(
   'gtk3'
-  'libayatana-appindicator'
+  'libgcc'
+  'dbus'
+  'glib2'
+  'gdk-pixbuf2'
+  'hicolor-icon-theme'
+  'cairo'
+  'glibc'
   'libsoup3'
   'webkit2gtk-4.1'
   'bluez'
@@ -32,16 +38,24 @@ provides=(
 
 conflicts=(
   "$_pkgname"
-  'r-quick-share'
-  'rquickshare'
 )
 
 options=('!debug')
 
 source=("$url/releases/download/v$pkgver/${_pkgname}_${pkgver}_x86_64.deb")
 
-sha256sums=('4f4697fdcf3718ad07e31aafa3ebc4336cc59972ed2a308706ffeca5f8bce18f')
+sha256sums=('5b55c6299cfd4827432ee456091fd88ba60574f94a109cf1a93f122fb73a0c9d')
 
 package() {
   bsdtar -xf data.tar.* -C "$pkgdir/"
+  #Fix icon handling on Wayland. Binary, desktop file, and icons need to be the same name when using tauri.
+  mv "${pkgdir}/usr/bin/rquickshare" "${pkgdir}/usr/bin/open-quickshare"
+  cd "${pkgdir}/usr/share/icons/hicolor"
+  for _size in {32,128,256}
+  do
+	  _size2=${_size}
+	  [[ "256" = "${_size}" ]] && _size2="${_size}@2"
+	  mv ${_size}x${_size2}/apps/rquickshare.png ${_size}x${_size2}/apps/open-quickshare.png
+  done
+  sed -i 's/rquickshare/open-quickshare/g' "$pkgdir/usr/share/applications/${_pkgname}.desktop"
 }
