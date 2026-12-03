@@ -1,6 +1,6 @@
 pkgbase = azion-cli
 	pkgdesc = Efficient creation and management of applications on Azion Edge Platform
-	pkgver = 4.27.0
+	pkgver = 4.28.0
 	pkgrel = 1
 	url = https://github.com/aziontech/azion
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = azion-cli
 	license = MIT
 	makedepends = go
 	depends = glibc
-	source = azion-cli-4.27.0.tar.gz::https://github.com/aziontech/azion/archive/4.27.0.tar.gz
-	sha256sums = 8ce06c9c5e63677bb7b3e0ba0b71d2e24b3caa64b0e113f9942a0bf0aabc1f50
+	source = azion-cli-4.28.0.tar.gz::https://github.com/aziontech/azion/archive/4.28.0.tar.gz
+	sha256sums = b9b8a8b85e09a6ae91642fc3f243c1b7556e695bedc47ca09393edab87fbf503
 
 pkgname = azion-cli
