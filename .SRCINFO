@@ -1,6 +1,6 @@
 pkgbase = agy-powertools-beta
 	pkgdesc = UI enhancements and local usage telemetry for Google Antigravity
-	pkgver = 2.20.0beta.7
+	pkgver = 2.20.0beta.12
 	pkgrel = 1
 	url = https://github.com/WhiteBr1ck/agy-powertools
 	install = agy-powertools.install
@@ -10,14 +10,14 @@ pkgbase = agy-powertools-beta
 	depends = nodejs>=22.13
 	depends = sh
 	optdepends = libsecret: Secret Service integration for multiple accounts
-	provides = agy-powertools=2.20.0beta.7
+	provides = agy-powertools=2.20.0beta.12
 	conflicts = agy-powertools
 	conflicts = agy-powertools-git
 	conflicts = agy-powertools-bin
-	source = agy-powertools-2.20.0-beta.7.tar.gz::https://github.com/WhiteBr1ck/agy-powertools/archive/refs/tags/v2.20.0-beta.7.tar.gz
+	source = agy-powertools-2.20.0-beta.12.tar.gz::https://github.com/WhiteBr1ck/agy-powertools/archive/refs/tags/v2.20.0-beta.12.tar.gz
 	source = agy-powertools.sh
 	source = LICENSE
-	sha256sums = 3352774414f2ffff79c263830b0e5c60bd181198713a49f256d1fdfd976fb2e5
+	sha256sums = 97919bdc0286bb93706a4592b6bbe205952bb8a930a13a9b09e1601b110ce860
 	sha256sums = 56a8f8511e416a93ed6a08f260c9be3a0332513ca41624151ff460aca1cf0ef5
 	sha256sums = 0db3336be1d50c18d8d0f844a996cdddaf66a018dbdee58ab94933c1c6ffc2e9
 
