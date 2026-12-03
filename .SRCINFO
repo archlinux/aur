@@ -14,6 +14,6 @@ pkgbase = v2rs-bin
 	provides = v2rs=1.0.0
 	conflicts = v2rs
 	source_x86_64 = v2rs-bin-1.0.0-x86_64.tar.gz::https://git.igorek.dev/igorechek06/v2rs/releases/download/v1.0.0/linux-x86-64.tar.gz
-	sha256sums_x86_64 = 3082d3d241bd75ee2047745299d0b815f51079dc9dcc19916f13d6bb7809443f
+	sha256sums_x86_64 = 8567540b6ac9edd5b7fe18855a023bf7e4ed75f91b99b5f6a254386f468e5c3e
 
 pkgname = v2rs-bin

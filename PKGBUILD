@@ -15,7 +15,7 @@ provides=("v2rs=$pkgver")
 conflicts=('v2rs')
 install=v2rs.install
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/linux-x86-64.tar.gz")
-sha256sums_x86_64=('3082d3d241bd75ee2047745299d0b815f51079dc9dcc19916f13d6bb7809443f')
+sha256sums_x86_64=('8567540b6ac9edd5b7fe18855a023bf7e4ed75f91b99b5f6a254386f468e5c3e')
 
 package() {
 	install -Dm755 "$srcdir/v2rs" "$pkgdir/usr/bin/v2rs"
