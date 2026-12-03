@@ -1,6 +1,6 @@
 pkgbase = r-proloc
 	pkgdesc = A unifying bioinformatics framework for spatial proteomics
-	pkgver = 1.52.0
+	pkgver = 1.54.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/pRoloc
 	arch = x86_64
@@ -54,7 +54,7 @@ pkgbase = r-proloc
 	optdepends = r-umap
 	optdepends = r-vegan
 	optdepends = r-xtable
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/pRoloc_1.52.0.tar.gz
-	sha256sums = b09e42b0ed0f4c4ccfd24b5cd18cdcde4ea395a7efe2bd5528a557699584e6f1
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/pRoloc_1.54.0.tar.gz
+	sha256sums = 43f7f1b159ef2e53dccda5dbb6a76d5a5000e57c4f646c4d590e51704019c933
 
 pkgname = r-proloc
