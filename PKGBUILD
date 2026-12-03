@@ -6,11 +6,8 @@ pkgrel=1
 pkgdesc="SVG icon theme suitable for every desktop environment (dark and light versions, HiDPI support)"
 arch=("any")
 url="https://github.com/bikass/kora"
-license=("GPL3")
+license=("GPL-3.0-or-later")
 depends=("gtk-update-icon-cache")
-provides=("kora-icon-theme" "korla-icon-theme")
-conflicts=("kora-icon-theme" "korla-icon-theme")
-replaces=("korla-icon-theme")
 options=('!strip')
 optdepends=(
     "hicolor-icon-theme: fallback Freedesktop.org Hicolor icon theme"
