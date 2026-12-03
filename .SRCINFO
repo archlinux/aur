@@ -1,14 +1,14 @@
 pkgbase = enzyme
 	pkgdesc = High-performance automatic differentiation of LLVM and MLIR.
-	pkgver = 0.0.292
+	pkgver = 0.0.312
 	pkgrel = 1
 	url = https://enzyme.mit.edu
-	arch = any
-	license = Apache
+	arch = x86_64
+	license = Apache-2.0 WITH LLVM-exception
 	makedepends = cmake
 	depends = llvm
 	depends = clang
-	source = https://github.com/EnzymeAD/Enzyme/archive/v0.0.292.tar.gz
-	sha256sums = 1974c7430eaab3161c4f2eb36db98296aeab73568651b83f2a8212521e1faf4b
+	source = https://github.com/EnzymeAD/Enzyme/archive/v0.0.312.tar.gz
+	sha256sums = a7453c8f5312b2d661983983dc33f158242f3083e2cecbb8703000583b1d62a9
 
 pkgname = enzyme
