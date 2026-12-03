@@ -1,7 +1,7 @@
 # Maintainer: Will Handley <wh260@cam.ac.uk>
 pkgname=python-pyannote.metrics
 _pyname=pyannote_metrics
-pkgver=4.1
+pkgver=4.3.0
 pkgrel=1
 pkgdesc='Evaluation metrics for speaker diarisation, segmentation and detection (pyannote.metrics)'
 arch=('any')
@@ -16,13 +16,14 @@ depends=(
     'python-scikit-learn'
     'python-scipy'
 )
-makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools')
+makedepends=('python-build' 'python-installer' 'python-hatchling' 'python-hatch-vcs')
 source=("https://files.pythonhosted.org/packages/source/${_pyname:0:1}/$_pyname/$_pyname-$pkgver.tar.gz")
-sha256sums=('afe24c54ee0799e8cfbe8ee85fa517793c3450bb7eae8fedd1a77ccec0343f7e')
+sha256sums=('f7ce663ef99740d89430d1e114357d8070255e278cd345c55d215fa884bc26a5')
 
 build() {
     cd "$_pyname-$pkgver"
-    python -m build --wheel --no-isolation
+    # upstream pins hatchling==1.32.0 exactly; Arch ships a newer 1.32.x
+    python -m build --wheel --no-isolation --skip-dependency-check
 }
 
 package() {

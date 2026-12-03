@@ -1,14 +1,14 @@
 pkgbase = python-pyannote.metrics
 	pkgdesc = Evaluation metrics for speaker diarisation, segmentation and detection (pyannote.metrics)
-	pkgver = 4.1
+	pkgver = 4.3.0
 	pkgrel = 1
 	url = https://github.com/pyannote/pyannote-metrics
 	arch = any
 	license = MIT
 	makedepends = python-build
 	makedepends = python-installer
-	makedepends = python-wheel
-	makedepends = python-setuptools
+	makedepends = python-hatchling
+	makedepends = python-hatch-vcs
 	depends = python>=3.10
 	depends = python-numpy
 	depends = python-pandas
@@ -16,7 +16,7 @@ pkgbase = python-pyannote.metrics
 	depends = python-pyannote.database
 	depends = python-scikit-learn
 	depends = python-scipy
-	source = https://files.pythonhosted.org/packages/source/p/pyannote_metrics/pyannote_metrics-4.1.tar.gz
-	sha256sums = afe24c54ee0799e8cfbe8ee85fa517793c3450bb7eae8fedd1a77ccec0343f7e
+	source = https://files.pythonhosted.org/packages/source/p/pyannote_metrics/pyannote_metrics-4.3.0.tar.gz
+	sha256sums = f7ce663ef99740d89430d1e114357d8070255e278cd345c55d215fa884bc26a5
 
 pkgname = python-pyannote.metrics
