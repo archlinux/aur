@@ -1,6 +1,6 @@
 pkgbase = lesana-git
 	pkgdesc = Manage collection inventories throught yaml files, develop version
-	pkgver = v0.10.1.r0.gad2b595
+	pkgver = v0.11.0.r4.gb12a9e1
 	pkgrel = 1
 	url = https://lesana.trueelena.org/
 	arch = any
@@ -21,7 +21,7 @@ pkgbase = lesana-git
 	optdepends = git: git integration
 	optdepends = sh: git integration
 	optdepends = python-gitpython: git integration
-	provides = lesana=v0.10.1.r0.gad2b595
+	provides = lesana=v0.11.0.r4.gb12a9e1
 	conflicts = lesana
 	source = git+https://git.sr.ht/~valhalla/lesana
 	md5sums = SKIP

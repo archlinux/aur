@@ -1,7 +1,7 @@
 # Maintainer: Fabrix Xm <fabrix.xm@gmail.com>
 _pkgname=lesana
 pkgname=lesana-git
-pkgver=v0.10.1.r0.gad2b595
+pkgver=v0.11.0.r4.gb12a9e1
 pkgrel=1
 pkgdesc="Manage collection inventories throught yaml files, develop version"
 arch=('any')
