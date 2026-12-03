@@ -1,0 +1,25 @@
+pkgbase = strata-rocm-gfx90a-git
+	pkgdesc = Strata inference engine (OpenAI/Anthropic-compatible API), experimental gfx90a (MI210) HIP build
+	pkgver = 0.2.17.r3.3142b66b9
+	pkgrel = 1
+	url = https://github.com/wujian47/strata-gfx90a
+	arch = x86_64
+	license = MIT
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = git
+	makedepends = patchelf
+	depends = rocm-hip-runtime
+	depends = hipblas
+	depends = glibc
+	depends = gcc-libs
+	source = strata-engine::git+https://github.com/Niko1221/Strata.git#commit=3142b66b96e9c0e775e30f620b11b191a1427c2a
+	source = strata-gfx90a::git+https://github.com/wujian47/strata-gfx90a.git#commit=255163519413a29ca7a4f372d71e5112e490adef
+	source = strata-gcc16-noinline.patch
+	source = strata-gfx90a-usage.md
+	sha512sums = SKIP
+	sha512sums = SKIP
+	sha512sums = 60616148308fbee1dfa19c9c2fb81733c556dbaa0873896e9a0d23797a78ca98d41de84a7a91c44b2eff5c2b1189d6ac955ab95a8b33e9d634bcda7186939425
+	sha512sums = 7537eca9d2a939e39293886625170a6fad2a7dc8b0d34e532d5927301648c214e5f7badf511c138e79499eea3708a4e497c26c30de6f34ff7b3ed8739a193e42
+
+pkgname = strata-rocm-gfx90a-git
