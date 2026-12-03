@@ -17,7 +17,7 @@ def read_archive(root, prefix):
         data.extend(image)
     if not symbols:
         raise ValueError(f'No published firmware components found for {prefix}')
-    return bytes(data), 0, symbols
+    return bytes(data), 0, len(data), symbols
 
 
 def main():
