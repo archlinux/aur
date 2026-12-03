@@ -1,7 +1,7 @@
 # Maintainer: blueperil at blueperil dot de
 
 pkgname=meshmonitor
-pkgver=4.18.0
+pkgver=4.18.1
 pkgrel=1
 pkgdesc='Web dashboard for monitoring Meshtastic, MeshCore and MQTT mesh networks'
 arch=('x86_64' 'armv7h' 'aarch64')
@@ -15,7 +15,7 @@ source=("git+${url}.git#tag=v${pkgver/rc/-rc}"
         "${pkgname}.service"
         "${pkgname}.sysusers"
         "${pkgname}.tmpfiles")
-sha256sums=('ae47d27efb7e66b14d5760007a68b9282ce1b9c7e3b00623d7cdec6a8658a3d6'
+sha256sums=('ed353cbfad575a0049ec78278e4b2ae7da9bdda72a1e96a55ab923a1ccf468f0'
             '996e15ae1f2cc6bc7fb3103d13e502031d415dbb64f1b26872c35424890a50b2'
             '7ed7cf20001e8fd44b48b0af4af68ff95c1618ee1a5e4c279ba4faaf40b7ecab'
             '8189cf6775ae2c3975da7d2f557eb881f4badc581637661627e2924a07fc9395')
@@ -35,14 +35,6 @@ build() {
     export NODE_OPTIONS="--max-old-space-size=6144"
     export RE2_DOWNLOAD_FORCE_BUILD=1
 
-    npm ci --allow-git=all --legacy-peer-deps
-    npm audit fix || echo "Nothing to fix"
-
-    local _mod
-    for _mod in esbuild @scarf/scarf @serialport/bindings-cpp bcrypt \
-                better-sqlite3 puppeteer re2 zstd-napi; do
-        npm install-scripts approve "${_mod}"
-    done
     npm install --allow-git=all --legacy-peer-deps --prefer-offline
 
     (
