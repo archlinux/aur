@@ -1,0 +1,31 @@
+post_install() {
+    cat <<'MSG'
+
+  CamillaDSP installed as /usr/bin/camilladsp, run as a systemd *user* service:
+
+      systemctl --user enable --now camilladsp.service
+
+  Config:  ~/.config/camilladsp/{configs,coeffs}
+  State:   ~/.local/state/camilladsp/
+
+  Notes:
+   - The websocket (port 1234) listens on 127.0.0.1 only; it has no auth.
+   - User services start at login. To start at boot:
+         loginctl enable-linger $USER
+   - USB audio interface? It may appear after boot and camilladsp does not
+     retry; see examples/wait-for-card.conf.
+   - For realtime scheduling install 'realtime-privileges' and see
+     examples/realtime.conf.
+
+  Docs and examples: /usr/share/doc/camilladsp-bin/
+
+MSG
+}
+
+post_upgrade() {
+    cat <<'MSG'
+
+  Restart to pick up the new binary:  systemctl --user restart camilladsp
+
+MSG
+}

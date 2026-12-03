@@ -1,0 +1,25 @@
+[Unit]
+Description=CamillaDSP audio processing engine
+Documentation=file:///usr/share/doc/camilladsp-bin/README.md
+After=pipewire.service
+StartLimitIntervalSec=10
+StartLimitBurst=10
+
+[Service]
+Type=simple
+# User manager: these resolve to $XDG_CONFIG_HOME/camilladsp/{configs,coeffs}
+# and $XDG_STATE_HOME/camilladsp (default ~/.config and ~/.local/state).
+ConfigurationDirectory=camilladsp/configs camilladsp/coeffs
+StateDirectory=camilladsp
+# Websocket control port is bound to 127.0.0.1 (camilladsp's default). Widen it
+# with `-a ADDRESS` via a drop-in only if you really need to.
+ExecStart=/usr/bin/camilladsp -w -p 1234 \
+    -s %S/camilladsp/statefile.yml \
+    -o %S/camilladsp/camilladsp.log \
+    --log_rotate_size 10485760 --log_keep_nbr 3
+Restart=always
+RestartSec=1
+SyslogIdentifier=camilladsp
+
+[Install]
+WantedBy=default.target
