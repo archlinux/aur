@@ -3,7 +3,7 @@
 
 pkgname=zed-preview
 _pkgname=${pkgname%-preview}
-pkgver=1.31.0
+pkgver=1.32.0
 pkgrel=1
 pkgdesc='A high-performance, multiplayer code editor from the creators of Atom and Tree-sitter'
 arch=(x86_64)
@@ -44,7 +44,7 @@ provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname")
 _archive="zed-$pkgver-pre"
 source=("$_url/archive/v$pkgver-pre/$_archive.tar.gz")
-sha256sums=('bc56f20348490aa9e49593ec4947a8778714274b3a728db54e3e3f995efe4849')
+sha256sums=('ea4d2a9d77ef89226ee68f8e6e1507f28a40352a94e4964ab64369c47a112a66')
 
 _binname=zeditor
 _appid=dev.zed.Zed-Preview
