@@ -1,7 +1,7 @@
 # Maintainer: Vniverse77
 pkgname=v77-remote-bin
 _pkgname=v77-remote
-pkgver=0.2.2
+pkgver=0.3.2
 pkgrel=1
 pkgdesc="Control Claude Code from your phone over Tailscale (prebuilt daemon with bundled Java runtime)"
 arch=('x86_64')
@@ -18,7 +18,7 @@ source=("$_pkgname-daemon-v$pkgver-linux-x86_64.tar.gz::$url/releases/download/v
         "LICENSE-$pkgver::https://raw.githubusercontent.com/Vniverse77/$_pkgname/v$pkgver/LICENSE"
         "$_pkgname.service")
 noextract=("$_pkgname-daemon-v$pkgver-linux-x86_64.tar.gz")
-sha256sums=('c5fa474b15f62cadd2652a817d7e03954d9bb29e646660a524e31e6756b6af3d'
+sha256sums=('e7901770bb24a1f6d8a1d63abfe6eb55b8b61ea0e0cc29ca6c379d3ff3eaef21'
             '9ba121ce0fa96978f81738716b59bf942a45c0cb45546d8fca9f1916a29dc315'
             '40802d4d32cb0722e97572160a608700a177bf62cdf44a536da9a324d0185348')
 
