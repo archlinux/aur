@@ -1,8 +1,10 @@
 # Maintainer: Nico <d3sox at protonmail dot com>
 _gitname=ohmyzsh
 pkgname=zsh-fzf-plugin-git
-pkgver=r102605958
-pkgrel=2
+pkgver=r32.a8a747e18
+pkgrel=1
+# the old pkgver was a commit hash, which does not sort
+epoch=1
 pkgdesc='Zsh plugin to enable fzf history search (sourced from Oh My Zsh, for use without it)'
 arch=('any')
 url="https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/fzf"
@@ -17,8 +19,8 @@ conflicts=('zsh-fzf-plugin')
 pkgver() {
   cd "$srcdir/$_gitname"
 
-  # Get the version number.
-  printf "r%s" "$(git rev-parse --short $(git hash-object plugins/fzf/fzf.plugin.zsh))"
+  # only count commits that touch the plugin
+  printf "r%s.%s" "$(git rev-list --count HEAD -- plugins/fzf)" "$(git log -1 --format=%h -- plugins/fzf)"
 }
 
 package() {

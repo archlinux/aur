@@ -1,7 +1,8 @@
 pkgbase = zsh-fzf-plugin-git
 	pkgdesc = Zsh plugin to enable fzf history search (sourced from Oh My Zsh, for use without it)
-	pkgver = r102605958
-	pkgrel = 2
+	pkgver = r32.a8a747e18
+	pkgrel = 1
+	epoch = 1
 	url = https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/fzf
 	arch = any
 	license = MIT
