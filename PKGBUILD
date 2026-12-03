@@ -1,6 +1,6 @@
 # Maintainer: Emiliopg91 <ojosdeserbio@gmail.com>
 pkgname=rog-perf-tuner-git
-pkgver=5.0.0.r4
+pkgver=5.1.0.r0
 pkgrel=1
 pkgdesc="An utility to manage Asus Rog laptop performance and RGB lighting"
 arch=(
@@ -13,7 +13,7 @@ license=(
   'BSD-3-Clause'
 )
 source=(
-  "git+$url.git#commit=2c5027a6"
+  "git+$url.git#commit=dc2e5fad"
 )
 sha256sums=(
   'SKIP'
