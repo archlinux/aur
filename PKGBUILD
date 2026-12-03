@@ -3,7 +3,7 @@
 
 _name=spsdk
 pkgname=python-spsdk
-pkgver=3.14.0
+pkgver=3.14.1
 pkgrel=1
 pkgdesc="Open Source Secure Provisioning SDK for NXP MCU/MPU"
 arch=(any)
@@ -68,7 +68,7 @@ checkdepends=(
 )
 optdepends=()
 source=("${_name}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
-sha512sums=('6d8413aa977fef0bb023d57b692a1ae74bb71d14981634489266a08fa472ed79b3a1782e0443c31d89b513df10e89229c2a72d4b09997efec27c3ad7fab1ebb3')
+sha512sums=('572222a77e69066f70e15e2ad67a1e62d007fb7674deb85749886a2f0f974ca9a12e3d4456a4e35a6861ca1c46cc42b552219d457f38aed317f3c2255547e63d')
 
 prepare() {
   cd $_name-$pkgver
