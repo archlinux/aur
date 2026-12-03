@@ -1,6 +1,6 @@
 pkgbase = keepassxc-unlock
 	pkgdesc = Passwordless unlocking of KeePassXC after login and screen unlock
-	pkgver = 1.2.0
+	pkgver = 1.2.1
 	pkgrel = 1
 	url = https://github.com/sumwale/keepassxc-unlock
 	install = keepassxc-unlock.install
@@ -11,7 +11,7 @@ pkgbase = keepassxc-unlock
 	makedepends = m4
 	depends = glib2
 	depends = readline
-	source = keepassxc-unlock-1.2.0.tar.gz::https://github.com/sumwale/keepassxc-unlock/archive/refs/tags/v1.2.0.tar.gz
-	sha256sums = 4fe4d8c2e8d3dc103cb3e025ab4f5a167f5575f01f50d67c2915521181ebefb5
+	source = keepassxc-unlock-1.2.1.tar.gz::https://github.com/sumwale/keepassxc-unlock/archive/refs/tags/v1.2.1.tar.gz
+	sha256sums = c827e9dfe0d36087f6bbad7a99045c545774ef91a6f3942830c49c86cddf281c
 
 pkgname = keepassxc-unlock

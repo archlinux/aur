@@ -3,7 +3,7 @@
 # TODO: Create package for chipass-unlock (I'll do it whenever I get around to switching)
 
 pkgname=keepassxc-unlock
-pkgver=1.2.0
+pkgver=1.2.1
 pkgrel=1
 pkgdesc='Passwordless unlocking of KeePassXC after login and screen unlock'
 arch=('x86_64')
@@ -12,7 +12,7 @@ license=('MIT')
 depends=(glib2 readline)
 makedepends=(gcc make m4)
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('4fe4d8c2e8d3dc103cb3e025ab4f5a167f5575f01f50d67c2915521181ebefb5')
+sha256sums=('c827e9dfe0d36087f6bbad7a99045c545774ef91a6f3942830c49c86cddf281c')
 install=keepassxc-unlock.install
 
 build() {
