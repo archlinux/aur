@@ -1,0 +1,19 @@
+pkgbase = agent-loom-bin
+	pkgdesc = Manage rules, Skills, and MCP servers for AI coding agents
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/leychan/agent-loom
+	arch = x86_64
+	license = LicenseRef-Unspecified
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	depends = libayatana-appindicator
+	depends = hicolor-icon-theme
+	provides = agent-loom
+	conflicts = agent-loom
+	options = !strip
+	options = !debug
+	source = https://github.com/leychan/agent-loom/releases/download/v0.2.0/agent-loom-0.2.0-linux-x86_64-arch.tar.gz
+	sha256sums = 05cccb0a5aef30e4aac5bb0e10b3fd6ea3358f29463340520997d646b08a7afc
+
+pkgname = agent-loom-bin
