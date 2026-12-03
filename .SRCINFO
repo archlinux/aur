@@ -1,0 +1,11 @@
+pkgbase = cheatgear
+	pkgdesc = Game memory editing and reverse-engineering toolkit (meta package)
+	pkgver = 1.8.0
+	pkgrel = 1
+	url = https://cheatgear.com
+	arch = any
+	license = custom:Proprietary
+	depends = cheatgear-bin
+	options = !strip
+
+pkgname = cheatgear
