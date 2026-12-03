@@ -1,6 +1,6 @@
 pkgbase = hindsight-cli
 	pkgdesc = Command-line client for a semantic memory server for AI agents
-	pkgver = 1.3.0
+	pkgver = 1.3.1
 	pkgrel = 1
 	url = https://github.com/vectorize-io/hindsight
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = hindsight-cli
 	depends = openssl
 	optdepends = npm: launch the web control plane with hindsight ui
 	options = !lto
-	source = hindsight-cli-1.3.0.tar.gz::https://github.com/vectorize-io/hindsight/archive/refs/tags/v1.3.0.tar.gz
-	sha256sums = 9da37c0180d0ad86bbb457f981ec8a82e7ae535f1affc6068319e63889b145f1
+	source = hindsight-cli-1.3.1.tar.gz::https://github.com/vectorize-io/hindsight/archive/refs/tags/v1.3.1.tar.gz
+	sha256sums = acf91dea9cea4fca3a6324f5031873848d88929e601cb7d87225cc56ee7dfe63
 
 pkgname = hindsight-cli
