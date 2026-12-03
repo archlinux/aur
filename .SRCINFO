@@ -1,6 +1,6 @@
 pkgbase = python-databricks-sdk
 	pkgdesc = Databricks SDK for Python (Beta).
-	pkgver = 0.171.0
+	pkgver = 0.172.0
 	pkgrel = 1
 	url = https://github.com/databricks/databricks-sdk-py
 	arch = any
@@ -30,7 +30,7 @@ pkgbase = python-databricks-sdk
 	optdepends = python-httpx: openai
 	optdepends = python-protobuf: sandbox
 	optdepends = python-grpcio: sandbox
-	source = databricks-sdk-0.171.0.tar.gz::https://github.com/databricks/databricks-sdk-py/archive/refs/tags/v0.171.0.tar.gz
-	sha256sums = 7ab38c4555ea591499f8bd7ba1fa2974e032c195e93cbaa9bffd302c00d24c56
+	source = databricks-sdk-0.172.0.tar.gz::https://github.com/databricks/databricks-sdk-py/archive/refs/tags/v0.172.0.tar.gz
+	sha256sums = 08b702eb81aa3466ec91f26d126cc8d7ffc09bf44001b7ce4d5eb282fffd99ea
 
 pkgname = python-databricks-sdk
