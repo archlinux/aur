@@ -2,7 +2,7 @@
 # Maintainer: German Lashevich <german.lashevich@gmail.com>
 
 pkgname='cloudflare-dynamic-dns-bin'
-pkgver=4.5.17
+pkgver=4.5.18
 pkgrel=1
 pkgdesc='Dynamic DNS client for Cloudflare with IPv6/IPv4 support'
 url='https://github.com/zebradil/cloudflare-dynamic-dns'
@@ -12,16 +12,16 @@ provides=('cloudflare-dynamic-dns')
 conflicts=('cloudflare-dynamic-dns')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/Zebradil/cloudflare-dynamic-dns/releases/download/${pkgver}/cloudflare-dynamic-dns_linux_arm64.tar.gz")
-sha256sums_aarch64=('ad41281faecc048e083066964b25e42feb9a70ed2fca981549742f474b33678e')
+sha256sums_aarch64=('8860799f1748c2e7df8412a714716671e24362e0fb2d6672f3a376beb952cc9b')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/Zebradil/cloudflare-dynamic-dns/releases/download/${pkgver}/cloudflare-dynamic-dns_linux_armv7.tar.gz")
-sha256sums_armv7h=('2ac15d5a55f36d1fbc1da508e62b198f623909eca007a7d9604ae89310c9ea54')
+sha256sums_armv7h=('23e1e4ee1a57742388adfb8dd355afc9297f55912bc0da5a2a7ea09b01cf1565')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/Zebradil/cloudflare-dynamic-dns/releases/download/${pkgver}/cloudflare-dynamic-dns_linux_386.tar.gz")
-sha256sums_i686=('3c42de91e5345abc41d6db2fe619fb8ad7f90f5b0f8c8a320f247d6baf084716')
+sha256sums_i686=('247be1dcba2845682cdb495ffe8e9911f2a7a8b339bd387458d69eec8fcec6fb')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/Zebradil/cloudflare-dynamic-dns/releases/download/${pkgver}/cloudflare-dynamic-dns_linux_amd64.tar.gz")
-sha256sums_x86_64=('e434003b8c0006ea0eeb967e0d4ca5727434b917effcef0dcfe4b2bee999610d')
+sha256sums_x86_64=('d1cb0aff77d29b7908fb17fd8ef7ee37b849c327a1b8df417f6ba448e8b2a689')
 
 package() {
   BIN=cloudflare-dynamic-dns
