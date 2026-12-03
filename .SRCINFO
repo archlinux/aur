@@ -1,6 +1,6 @@
 pkgbase = speedcrunch-git
 	pkgdesc = Simple, high precision and powerful calculator.
-	pkgver = 1.0.0.r2.g2acd0f7b
+	pkgver = 1.2.0.r59.gba70116e
 	pkgrel = 1
 	url = https://www.speedcrunch.org/
 	arch = i686

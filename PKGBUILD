@@ -3,7 +3,7 @@
 
 _pkgname=speedcrunch
 pkgname="${_pkgname}"-git
-pkgver=1.0.0.r2.g2acd0f7b
+pkgver=1.2.0.r59.gba70116e
 pkgrel=1
 pkgdesc="Simple, high precision and powerful calculator."
 arch=('i686' 'x86_64' 'aarch64')
@@ -18,7 +18,7 @@ sha256sums=('SKIP')
 
 pkgver() {
     cd "${_pkgname}"
-    git describe --always | sed 's/^v//;s/-/.r/;s/-/./'
+    git describe --always --tags | sed 's/^v//;s/-/.r/;s/-/./'
 }
 
 prepare() {
