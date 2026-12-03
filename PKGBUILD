@@ -1,5 +1,5 @@
 pkgname=audiomuse-ai-worker
-pkgver=3.7.2
+pkgver=3.8.0
 pkgrel=1
 pkgdesc='AudioMuse-AI analysis and task queue worker'
 arch=('x86_64')
@@ -51,6 +51,7 @@ depends=(
 optdepends=(
   'audiomuse-ai-whisper-model: tested Whisper-small ONNX export for lyrics transcription; alternatively configure LYRICS_WHISPER_MODEL_DIR to another compatible export'
   'audiomuse-ai-neural-fingerprint: neural fingerprints and Search by Recording'
+  'audiomuse-ai-beat-this-model: Beat This! model for Smart Fade Advanced beat grids'
   'postgresql: local PostgreSQL server; not required when using a remote database'
   'python-google-genai: Gemini AI provider'
   'python-mistralai: Mistral AI provider'
@@ -89,7 +90,7 @@ source=(
   'worker.env'
 )
 
-sha256sums=('13c2562b62ab978d8f07e449275393225020b13a5f0621b072816a153e6a754d'
+sha256sums=('20da66547fdf6059c014c5b3a6e390f205482246a52b610be8a6ca970f90e2c3'
             'a48ad887950a557aefbb4dcddf58ad4802213ff5fc6fb51eda3507cd797bb9b0'
             '0d4e78dd43c610aec88c099e41f4a8969797da5ac2612ea6ca21faa9e1a428f3'
             '17860403f8fc90aff8ac0632a0741eb5e58d8c0b0ad2fce5ced967274b0ea971'
@@ -98,12 +99,12 @@ sha256sums=('13c2562b62ab978d8f07e449275393225020b13a5f0621b072816a153e6a754d'
             '7aea2aeb6bec2e1a97b778c09190f787b7466a3b041306765b6812edef1817cd'
             '773c336c3fbdc1ed74ea1f7a23d7c518e8071517789a47d4e8dc7ff7ee543622'
             '31f18db3e5ad6729f990234ab9ba904c349c28db23ae1b6bf22411f425fba8fc'
-            '2c00bea3125ff5577c1f8d90806adc798489ed2fe54ee8e5bd78b39d00534400'
+            '018fd47e65d84de4b47e1d8f451fe66bf55cd8583765d43cb509861d938b1e94'
             '24744c8f628b6aadaef63b928d57446db5e80f55ae0312e2aafc75fefaac0a36'
             'cc4b4f32e7b7f1f5a4fc7fa4b949ab603f7a863ec8183dc339aefa0272da9228'
             '1b6dac9d5528b4eeb16008bc5e988492a80b9d35ceb4640247bdb3331b1d191a'
             '7e036273d925175f889a972fe6c18120d4bdc57251090aa4022b120361ca302c'
-            '09e6eb1f58a51a6daeca68ff8309c1dbee6e03e72101258100b81137da2256f6')
+            'ca7fa3154681d1a22ca91d77ea0631314c799de0b34f47b6476a75bccda45296')
 
 prepare() {
   cd "AudioMuse-AI-$pkgver"
