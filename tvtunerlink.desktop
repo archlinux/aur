@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=tvtunerlink
+GenericName=TV Tuner Viewer
+Comment=Watch live TV from an HDHomeRun network tuner
+Exec=tvtunerlink
+Icon=video-television
+Terminal=false
+Categories=AudioVideo;Video;TV;Player;
+Keywords=tv;tuner;hdhomerun;atsc;antenna;live;
