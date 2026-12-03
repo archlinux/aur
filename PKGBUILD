@@ -4,7 +4,7 @@
 # Contributor: relrel <relrelbachar@gmail.com>
 _pkgname=chromedriver
 pkgname=${_pkgname}-beta
-pkgver=159.0.8154.33
+pkgver=160.0.8195.7
 pkgrel=1
 pkgdesc="Standalone server that implements the W3C WebDriver standard (for google-chrome-beta)"
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=(google-chrome-beta)
 provides=(${_pkgname})
 conflicts=(chromium ${_pkgname})
 source=("${_pkgname}_${pkgver}_linux64.zip::https://storage.googleapis.com/chrome-for-testing-public/${pkgver}/linux64/${_pkgname}-linux64.zip")
-sha512sums=('9aa02d4b51cedf13976ef3d2088371ded1f73182c6b17623bd6c7a0b5d8475fe4a1f649402aa312619318b44b077c3903f39c9cfb39eae08e6d7912289fead4d')
+sha512sums=('24eba8c577394c0d4a2f9002c7876a87ebcdd0ffc127b9fc798a2c40944d22795c198016f685e6beaaec7770b0544872ca1996a0a08b188c82e6977a7a41b38a')
 
 package() {
     install -Dm755 -t "$pkgdir/usr/bin/" "$srcdir/${_pkgname}-linux64/${_pkgname}"
