@@ -7,7 +7,7 @@
 # Contributor: Jakub Schmidtke
 
 pkgname=android-platform
-_apilevel=37.0
+_apilevel=37.2
 _rev=r02
 pkgver=${_apilevel}_${_rev}
 pkgrel=1
@@ -20,8 +20,8 @@ conflicts=("${pkgname}-${_apilevel}")
 options=('!strip' '!debug')
 source=("https://dl.google.com/android/repository/platform-${_apilevel}_${_rev}.zip"
          "package.xml")
-sha256sums=('840b23e827f96e64aea4c89a1194aac3dc5f6bad37edb231c5c795d890330e8d'
-            'cf8d623db9b8fb3112f2a15c6e1d246a85f300e04742c86f51819b998b77a499')
+sha256sums=('17af98ec1427a1fed9ea278184aba71e53b87eca103655602f9fc64ef11ea4d3'
+            '1fe02fb638ae8485df42df28c0a30a25bedbd040977bd0a1aac22c31c397a7a0')
 
 package() {
   depends=('android-sdk' 'android-sdk-platform-tools')
