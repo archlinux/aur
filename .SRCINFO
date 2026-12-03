@@ -1,7 +1,7 @@
 pkgbase = vrpn
 	pkgdesc = Virtual Reality Peripheral Network library and tools
-	pkgver = 7.36
-	pkgrel = 1
+	pkgver = 7.40
+	pkgrel = 0
 	url = https://vrpn.github.io/
 	arch = x86_64
 	license = Boost
@@ -11,7 +11,7 @@ pkgbase = vrpn
 	depends = libusb
 	provides = vrpn
 	conflicts = vrpn-git
-	source = https://github.com/vrpn/vrpn/archive/refs/tags/v07.36.zip
-	sha512sums = b3531e30b18baff9429685de0df2ebefdd3831e42a3a904be9757e20ca3e92f5a2e0169f9f2ee68f9c75f91102baac5d23d1f350c6733b103b53a69009f05692
+	source = https://github.com/vrpn/vrpn/releases/download/version_07.40/vrpn_07_40.zip
+	sha512sums = 78a07d179c10052abdd8f05bb49c74cecd9650a7f1205ccbe891154fe6ccecaf6c0b8cb98d711675b4a96f68040da22b7d0f65fa8be750a330f94294da19895f
 
 pkgname = vrpn

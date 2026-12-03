@@ -2,9 +2,11 @@
 # based on vrpn-git: David Runge <dave@sleepmap.de>
 
 pkgname=vrpn
-pkgver=7.36
-pkgrel=1
+pkgver=7.40
+pkgrel=0
+
 _pkg=${pkgname}
+_pkg_tag=${pkgver/./_}
 
 pkgdesc='Virtual Reality Peripheral Network library and tools'
 arch=('x86_64')
@@ -15,27 +17,27 @@ provides=("vrpn")
 conflicts=("vrpn-git")
 makedepends=('cmake')
 
-# tag source
-source=("https://github.com/vrpn/vrpn/archive/refs/tags/v0${pkgver}.zip")
+# starting from 07.40 use the release
+source=("https://github.com/vrpn/vrpn/releases/download/version_0${pkgver}/vrpn_0${_pkg_tag}.zip")
 
-sha512sums=('b3531e30b18baff9429685de0df2ebefdd3831e42a3a904be9757e20ca3e92f5a2e0169f9f2ee68f9c75f91102baac5d23d1f350c6733b103b53a69009f05692')
+# checksum assigned manual
+sha512sums=('78a07d179c10052abdd8f05bb49c74cecd9650a7f1205ccbe891154fe6ccecaf6c0b8cb98d711675b4a96f68040da22b7d0f65fa8be750a330f94294da19895f')
 
 build(){
     export CFLAGS+=" ${CPPFLAGS}"
     export CXXFLAGS+=" ${CPPFLAGS}"
 
-  # vrpn requires an out-of-source build
-  # cd "${srcdir}/vrpn"
-  # mkdir -p build && cd build
+    rm --recursive --force build
 
   #
   # Configure
   #
-  cmake -B build \
-    -S "${_pkg}-0${pkgver}/" \
+  cmake \
+    -B "build" \
+    -S "vrpn/" \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.12 \
     -DCMAKE_INSTALL_PREFIX='/usr' \
-    -DCMAKE_BUILD_TYPE='None' \
+    -DCMAKE_BUILD_TYPE='Release' \
     -DBUILD_TESTING=OFF \
     -DVRPN_BUILD_CLIENTS=ON \
     -DVRPN_BUILD_CLIENT_LIBRARY=ON \
