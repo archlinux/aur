@@ -2,7 +2,7 @@
 
 pkgname=hackman3d-control-deck
 pkgbase=hackman3d-control-deck
-pkgver=1.6.7.r7
+pkgver=1.6.8.r7
 pkgrel=1
 pkgdesc="HackMan3D Control Deck (HCD) is a family of programmable desktop controllers."
 arch=('x86_64')
@@ -11,8 +11,8 @@ license=('Creative Commons (4.0 International License)')
 provides=("hackman3d-control-deck")
 conflicts=("hackman3d-control-deck")
 options=(!strip !zipman !debug)
-source=("${pkgname}-${pkgver}.AppImage::https://github.com/HackMan3D/Hackman3D-Control-Deck/releases/download/v1.6.7/HackMan3D-Control-Deck-Linux-x86_64-1.6.7-r7.AppImage")
-sha256sums=('711c55f601800438d1b3c74c9f629197e02de45e5cb3302fc99ec96791833533')
+source=("${pkgname}-${pkgver}.AppImage::https://github.com/HackMan3D/Hackman3D-Control-Deck/releases/download/v1.6.8/HackMan3D-Control-Deck-Linux-x86_64-1.6.8-r7.AppImage")
+sha256sums=('72fb754999c9f135b456ff568f9045717d9e8ded17b96276ba0004fe1078795b')
 
 prepare() {
     chmod +x ${pkgname}-${pkgver}.AppImage
