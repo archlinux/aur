@@ -2,7 +2,7 @@
 
 pkgname=lundukevideo
 pkgver=1.1.0
-pkgrel=1
+pkgrel=2
 # upstream tags a Debian-style packaging revision on top of the 1.1.0 release
 _rev=12
 pkgdesc="Simple GTK3 video and audio player for the Lunduke Computer Operating System (LCOS)"
