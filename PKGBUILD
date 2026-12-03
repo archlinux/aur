@@ -1,7 +1,7 @@
 # Maintainer: Trumpetrespas <email [at] trumpetrespas [dot] com>
 _name=zapp
 pkgname=zsa-$_name
-pkgver=1.0.2
+pkgver=1.2.0
 pkgrel=1
 epoch=
 pkgdesc="Flash ZSA keyboards from your terminal."
@@ -16,7 +16,7 @@ depends=(
 	'systemd-libs')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/zsa/$_name/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('bb11f5efcb240bbe9a97a2dde7121c548405527ffaf4a94d078b382268730bf6')
+sha256sums=('46f7414f8407ad9e4d63b44d2a80e508cbcc36253c77e50c447e3f48d25759a0')
 
 prepare() {
 	cd "$_name-$pkgver"

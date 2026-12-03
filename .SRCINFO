@@ -1,6 +1,6 @@
 pkgbase = zsa-zapp
 	pkgdesc = Flash ZSA keyboards from your terminal.
-	pkgver = 1.0.2
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://github.com/zsa/zapp
 	arch = x86_64
@@ -10,8 +10,8 @@ pkgbase = zsa-zapp
 	depends = glibc
 	depends = libgcc
 	depends = systemd-libs
-	source = zsa-zapp-1.0.2.tar.gz::https://github.com/zsa/zapp/archive/refs/tags/v1.0.2.tar.gz
-	sha256sums = bb11f5efcb240bbe9a97a2dde7121c548405527ffaf4a94d078b382268730bf6
+	source = zsa-zapp-1.2.0.tar.gz::https://github.com/zsa/zapp/archive/refs/tags/v1.2.0.tar.gz
+	sha256sums = 46f7414f8407ad9e4d63b44d2a80e508cbcc36253c77e50c447e3f48d25759a0
 
 pkgname = zsa-zapp
 	depends = glibc
