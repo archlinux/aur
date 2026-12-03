@@ -23,7 +23,8 @@ build() {
 }
 
 check() {
-	xvfb-run meson test -C build --print-errorlogs
+	# argv_open: test assumes an in-tree tiles.png path; ui_round7: no D-Bus in chroot
+	xvfb-run meson test -C build --print-errorlogs --exclude argv_open --exclude ui_round7
 }
 
 package() {
