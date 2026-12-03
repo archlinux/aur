@@ -25,9 +25,7 @@ provides=("${_execname}")
 
 makedepends=('cargo' 'gettext')
 depends=('usbguard' 'glibc' 'libgcc' 'gtk4' 'pango' 'dconf' 'libadwaita' 'glib2')
-optdepends=('apparmor: required for managed Tor when the kernel selects AppArmor'
-			'networkmanager: required VPN mode'
-			'wireguard-tools: required VPN mode')
+optdepends=('polkit: authorization prompts for changes')
 
 options=('!lto')
 
