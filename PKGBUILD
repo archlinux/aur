@@ -7,7 +7,7 @@
 
 pkgname=viber
 pkgver=29.7.0.15
-pkgrel=1
+pkgrel=2
 pkgdesc="Free and secure calls and messages to anyone, anywhere, on any device and network, in any country!"
 arch=('x86_64')
 url='https://www.viber.com'
@@ -36,7 +36,7 @@ optdepends=(
   'pipewire-pulse: pavucontrol needs this'
   'nvidia-utils: Provides VDPAU backend libvdpau_nvidia.so'
 )
-conflicts=('viber')
+conflicts=('viber-appimage')
 options=('!debug' '!strip')
 source=(
   "viber-$pkgver.deb::https://download.cdn.viber.com/desktop/Linux/${pkgver%.*}/viber.deb"

@@ -1,7 +1,7 @@
 pkgbase = viber
 	pkgdesc = Free and secure calls and messages to anyone, anywhere, on any device and network, in any country!
 	pkgver = 29.7.0.15
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.viber.com
 	arch = x86_64
 	license = LicenseRef-Viber-TOS
@@ -25,7 +25,7 @@ pkgbase = viber
 	optdepends = pavucontrol: Manage audio devices and sound volume
 	optdepends = pipewire-pulse: pavucontrol needs this
 	optdepends = nvidia-utils: Provides VDPAU backend libvdpau_nvidia.so
-	conflicts = viber
+	conflicts = viber-appimage
 	options = !debug
 	options = !strip
 	source = viber-29.7.0.15.deb::https://download.cdn.viber.com/desktop/Linux/29.7.0/viber.deb
