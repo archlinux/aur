@@ -1,6 +1,6 @@
 pkgbase = nvrlink-bin
 	pkgdesc = Desktop client for Reolink-compatible NVRs: live view, playback and alerts (not affiliated with Reolink)
-	pkgver = 0.5.0
+	pkgver = 0.5.1
 	pkgrel = 1
 	url = https://github.com/mruiz42/nvrlink
 	arch = x86_64
@@ -24,9 +24,9 @@ pkgbase = nvrlink-bin
 	conflicts = nvrlink
 	options = !strip
 	options = !debug
-	source = https://github.com/mruiz42/nvrlink/releases/download/v0.5.0/nvrlink-0.5.0-linux-x86_64.tar.gz
+	source = https://github.com/mruiz42/nvrlink/releases/download/v0.5.1/nvrlink-0.5.1-linux-x86_64.tar.gz
 	source = nvrlink.desktop
-	sha256sums = 8f4b427c9a6eb8b09c27d710c2d852b2236447042f0e4d67b2fb70146fed3901
+	sha256sums = 544ae6e1b7d6d05a7b5fa563b98a0ccffa38acdf1bf8a62b5e9551681f4b3694
 	sha256sums = 73eab597f824af658b0651c755fee8eebd1d31e6e9d3672ce4f046f364f3a9e5
 
 pkgname = nvrlink-bin
