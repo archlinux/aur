@@ -1,17 +1,17 @@
 pkgbase = deja-vu-bin
 	pkgdesc = Shared local memory, cross-agent handoff and code recovery for coding agents (prebuilt)
-	pkgver = 0.25.2
+	pkgver = 0.25.3
 	pkgrel = 1
 	url = https://github.com/vshulcz/deja-vu
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	provides = deja-vu=0.25.2
+	provides = deja-vu=0.25.3
 	conflicts = deja-vu
 	conflicts = deja
-	source_x86_64 = https://github.com/vshulcz/deja-vu/releases/download/v0.25.2/deja-vu_0.25.2_linux_amd64.tar.gz
-	sha256sums_x86_64 = dc984dddb712e96cbd3f7baf0aa9f6752034a04bea37ff77ad1bca0709fa0b80
-	source_aarch64 = https://github.com/vshulcz/deja-vu/releases/download/v0.25.2/deja-vu_0.25.2_linux_arm64.tar.gz
-	sha256sums_aarch64 = f13ef54a3f9548963ab1e16bb6873c2c2b3ff46fa3063ab884a50ab51f60e98b
+	source_x86_64 = https://github.com/vshulcz/deja-vu/releases/download/v0.25.3/deja-vu_0.25.3_linux_amd64.tar.gz
+	sha256sums_x86_64 = 2b6ae6254a7ebc1b8ec99d97804de12794c823f11684d2b8d61f3e42ee5dae37
+	source_aarch64 = https://github.com/vshulcz/deja-vu/releases/download/v0.25.3/deja-vu_0.25.3_linux_arm64.tar.gz
+	sha256sums_aarch64 = 02f5813844bdfcfd1453554a8d552e51b9fab88d915dfc793ce588cdf538c1b1
 
 pkgname = deja-vu-bin
