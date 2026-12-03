@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=ggtreeDendro
-_pkgver=1.16.0
+_pkgver=1.16.1
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -19,6 +19,7 @@ checkdepends=(
 )
 optdepends=(
   r-aplot
+  r-ggdendro
   r-knitr
   r-mdendro
   r-prettydoc
@@ -29,8 +30,8 @@ optdepends=(
   r-yulab.utils
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('136e584f0081bc59ceaf530fa6a6ef13')
-b2sums=('cd7285376d5575239a7a143c4ec3919717764e5fd07df21788ca31403a750e2b861aac0398d246f60d33c1a6f35c6b1cb5606ef63f611f569e1195f96c6d2f54')
+md5sums=('4f2db6535165657948dcc8ba33444caa')
+b2sums=('884ed4312df0d54908291732c9f8138a6fc9977e9d28224bbb20ef8c6b21bcfaa6a131b8d5d11c1fdf57ebe95d81a276a2292d82f31aee0d75447d8017f60ad0')
 
 build() {
   mkdir build
