@@ -2,7 +2,7 @@
 # Contributor: Dilant <dilant@qq.com>
 
 pkgname=celemod
-pkgver=1.2.2
+pkgver=1.4.0
 pkgrel=1
 pkgdesc="An alternative mod manager for Celeste"
 arch=('x86_64')
@@ -30,16 +30,16 @@ source=(
   'CeleMod.desktop'
   'disable-self-update.patch'
 )
-sha256sums=('4947b095f0ae9a55d975500271df1ac206f8279170c8e12bd50fe9189de99de4'
+sha256sums=('ad443cb460a4141e057398af67c5683576240a1c3631e43a65bd2d0f1072a384'
             '683c5ab3017cb560d715576e0eb0342833f22b52ad17d9594499dfd2a7655c42'
-            '808ef279cf059a2fcdf25dd4b040a41866670aa27161b1d532ff67fc65cef303')
+            '259c13b178443e0b9787ca1641e59fc44f359b1905a9e8a368c81de5008eda1a')
 
 prepare() {
   cd "$srcdir/CeleMod-$pkgver"
   export RUSTUP_TOOLCHAIN=nightly
   patch -p1 -i "$srcdir/disable-self-update.patch"
   cargo fetch --locked --target x86_64-unknown-linux-gnu
-  pnpm install --dir src/celemod-ui --frozen-lockfile
+  pnpm install --frozen-lockfile
 }
 
 build() {
@@ -48,7 +48,7 @@ build() {
   export CARGO_TARGET_DIR="$srcdir/CeleMod-$pkgver/target"
   export CARGO_NET_OFFLINE=true
   export CMAKE_POLICY_VERSION_MINIMUM=3.5
-  pnpm --dir src/celemod-ui tauri build --bundles deb
+  pnpm tauri build --bundles deb
 }
 
 package() {

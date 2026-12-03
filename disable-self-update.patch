@@ -1,22 +1,22 @@
---- a/src/celemod-ui/src/components/SelfUpdate.tsx
-+++ b/src/celemod-ui/src/components/SelfUpdate.tsx
-@@ -11,6 +11,8 @@
- } from "../api/updateInfo";
+--- a/src/components/SelfUpdate.tsx
++++ b/src/components/SelfUpdate.tsx
+@@ -13,6 +13,8 @@
+ import { rpc } from "../rpc";
  
  export const checkUpdate = async (forceRefresh = false) => {
 +  // Self-update is disabled in the AUR package; update via your package manager.
 +  return;
    // The desktop updater downloads executables, not APK updates.
    if (detectDesktopPlatform() === "android") return;
-   const currentVersion = (await callRemote<string>("celemod_version"))
+   const currentVersion = (await (rpc.invoke("celemod_version") as Promise<string>))
 --- a/src-tauri/src/backend.rs
 +++ b/src-tauri/src/backend.rs
-@@ -5802,69 +5802,16 @@
+@@ -7838,70 +7838,17 @@
  }
  
  #[tauri::command]
--fn do_self_update(url: String, on_event: Channel<IpcEvent>) {
--    std::thread::spawn(move || {
+-async fn do_self_update(url: String, on_event: Channel<IpcEvent>) -> Result<(), String> {
+-    run_blocking(move || {
 -        let tmp = std::env::temp_dir().join(if cfg!(windows) {
 -            "cele-mod.exe"
 -        } else {
@@ -77,8 +77,9 @@
 -                );
 -            }
 -        }
--    });
-+fn do_self_update(_url: String, on_event: Channel<IpcEvent>) {
+-    })
+-    .await
++async fn do_self_update(_url: String, on_event: Channel<IpcEvent>) -> Result<(), String> {
 +    send_event(
 +        &on_event,
 +        vec![
@@ -88,6 +89,7 @@
 +            ),
 +        ],
 +    );
++    Ok(())
  }
  #[cfg(test)]
  mod miaonet_oauth_tests {
