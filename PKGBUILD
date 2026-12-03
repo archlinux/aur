@@ -3,7 +3,7 @@
 # .github/workflows/release.yml. For a source build see the -git variant.
 _pkgname=aoostar-lcd
 pkgname=${_pkgname}-bin
-pkgver=1.1.1
+pkgver=1.1.2
 pkgrel=1
 pkgdesc='Glanceable front-panel status display for the AOOSTAR WTR MAX home server'
 arch=('x86_64')
@@ -21,7 +21,7 @@ backup=('etc/aoostar-lcd.toml')
 # makepkg cache. Checksum below must be updated from the release's
 # SHA256SUMS.txt asset (or `updpkgsums`) on every version bump.
 source=("${_pkgname}-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=('e387968010c1d7ac87340ca36ac3651d1dc465bd7699c7ba4a667cb798e97786')
+sha256sums=('7162c1246ac9b0f89f126b2afbea9505a1fbe56a7ac4bf75f1372c03c20d052d')
 
 # No build(): nothing to compile, no makedepends. The tarball carries a
 # top-level dir that makepkg extracts into $srcdir automatically.

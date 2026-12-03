@@ -1,6 +1,6 @@
 pkgbase = aoostar-lcd-bin
 	pkgdesc = Glanceable front-panel status display for the AOOSTAR WTR MAX home server
-	pkgver = 1.1.1
+	pkgver = 1.1.2
 	pkgrel = 1
 	url = https://github.com/nietonchique/aoostar-lcd
 	arch = x86_64
@@ -13,10 +13,10 @@ pkgbase = aoostar-lcd-bin
 	optdepends = zfs-utils: ZFS pool usage page
 	optdepends = nvidia-utils: GPU telemetry via nvidia-smi
 	optdepends = docker: container CPU/RAM statistics
-	provides = aoostar-lcd=1.1.1
+	provides = aoostar-lcd=1.1.2
 	conflicts = aoostar-lcd
 	backup = etc/aoostar-lcd.toml
-	source = aoostar-lcd-v1.1.1-x86_64-unknown-linux-gnu.tar.gz::https://github.com/nietonchique/aoostar-lcd/releases/download/v1.1.1/aoostar-lcd-v1.1.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums = e387968010c1d7ac87340ca36ac3651d1dc465bd7699c7ba4a667cb798e97786
+	source = aoostar-lcd-v1.1.2-x86_64-unknown-linux-gnu.tar.gz::https://github.com/nietonchique/aoostar-lcd/releases/download/v1.1.2/aoostar-lcd-v1.1.2-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = 7162c1246ac9b0f89f126b2afbea9505a1fbe56a7ac4bf75f1372c03c20d052d
 
 pkgname = aoostar-lcd-bin
