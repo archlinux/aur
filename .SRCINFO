@@ -1,12 +1,12 @@
 pkgbase = traccar-bin
 	pkgdesc = Open source GPS tracking system
-	pkgver = 6.18.0
+	pkgver = 6.18.1
 	pkgrel = 1
 	url = http://www.traccar.org/
 	arch = x86_64
 	license = Apache-2.0
 	backup = opt/traccar/conf/traccar.xml
-	source = https://github.com/tananaev/traccar/releases/download/v6.18.0/traccar-linux-64-6.18.0.zip
-	sha256sums = d1e4ca4d6895325199303f63dde22a8b81c290d148c8d869c46281bf96ba4f70
+	source = https://github.com/tananaev/traccar/releases/download/v6.18.1/traccar-linux-64-6.18.1.zip
+	sha256sums = bc525d08ccf7484177e8110dedb4a9862f836dd29686b7cc40f342cea44b5025
 
 pkgname = traccar-bin
