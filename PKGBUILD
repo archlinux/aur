@@ -1,8 +1,8 @@
 # Maintainer: Dominik Csapak <dominik.csapak@gmail.com>
 # Maintainer: Thomas Lamprecht <thomas@lamprecht.org>
 pkgname=proxmox-backup-client
-pkgver=4.2.10
-pkgrel=2
+pkgver=4.2.15
+pkgrel=1
 pkgdesc="Client for Proxmox Backup Server"
 arch=('x86_64' 'aarch64')
 url="https://pbs.proxmox.com"
@@ -17,7 +17,7 @@ makedepends=('cargo' 'clang' 'git' 'llvm' 'patchelf' 'python-docutils' 'python-s
 options=(!lto)
 source=(
     "$pkgname-$pkgver::git+https://git.proxmox.com/git/proxmox-backup.git#tag=v$pkgver"
-    "proxmox::git+https://git.proxmox.com/git/proxmox.git#commit=17d7f43dbca69d622bee07a93626ae1e741f7109"
+    "proxmox::git+https://git.proxmox.com/git/proxmox.git#commit=52479338e220e004e132984b75b5b3f79a3fe859"
     "proxmox-fuse::git+https://git.proxmox.com/git/proxmox-fuse.git"
     "pxar::git+https://git.proxmox.com/git/pxar.git"
     "pathpatterns::git+https://git.proxmox.com/git/pathpatterns.git"

@@ -5,11 +5,11 @@ Subject: [PATCH] re-route dependencies not available on crates.io to git repos
 
 Signed-off-by: Thomas Lamprecht <thomas@lamprecht.org>
 ---
- Cargo.toml         | 163 +++++++++++------------------------------------------
- 2 files changed, 32 insertions(+), 139 deletions(-)
+ Cargo.toml | 169 +++++++++++++------------------------------------------------
+ 1 file changed, 34 insertions(+), 135 deletions(-)
 
 diff --git a/Cargo.toml b/Cargo.toml
-index 0d822b9d5..184ded276 100644
+index fe5d46eec..cf6408c6a 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
 @@ -41,8 +41,6 @@ members = [
@@ -21,7 +21,7 @@ index 0d822b9d5..184ded276 100644
  
      "pxar-bin",
  ]
-@@ -170,162 +168,65 @@ zstd = "0.13"
+@@ -174,169 +172,70 @@ zstd = "0.13"
  zstd-safe = "7"
  
  [dependencies]
@@ -66,14 +66,17 @@ index 0d822b9d5..184ded276 100644
  #valgrind_request = { git = "https://github.com/edef1c/libvalgrind_request", version = "1.1.0", optional = true }
  
 -# proxmox workspace
+-proxmox-access-log.workspace = true
 -proxmox-apt.workspace = true
 -proxmox-apt-api-types.workspace = true
+-proxmox-apt-history.workspace = true
 -proxmox-async.workspace = true
 -proxmox-auth-api = { workspace = true, features = [ "api", "pam-authenticator" ] }
 -proxmox-base64.workspace = true
 -proxmox-compression.workspace = true
 -proxmox-config-digest.workspace = true
 -proxmox-daemon.workspace = true
+-proxmox-deb-changelog.workspace = true
 -proxmox-docgen.workspace = true
 -proxmox-http = { workspace = true, features = [ "body", "client-trait", "proxmox-async", "rate-limited-stream" ] } # pbs-client doesn't use these
 -proxmox-human-byte.workspace = true
@@ -84,7 +87,7 @@ index 0d822b9d5..184ded276 100644
 -proxmox-metrics.workspace = true
 -proxmox-network-api = { workspace = true, features = [ "impl" ] }
 -proxmox-network-types.workspace = true
--proxmox-notify = { workspace = true, features = [ "pbs-context", "legacy-matchers" ] }
+-proxmox-notify = { workspace = true, features = [ "pbs-context", "legacy-matchers", "api-impl", "send-impl", "api-types", "queue-submitter", "queue-worker" ] }
 -proxmox-openid.workspace = true
 -proxmox-product-config.workspace = true
 -proxmox-parallel-handler.workspace = true
@@ -124,17 +127,19 @@ index 0d822b9d5..184ded276 100644
 -pbs-tools.workspace = true
 -proxmox-rrd.workspace = true
 -proxmox-rrd-api-types.workspace = true
--
+ 
  # Local path overrides
  # NOTE: You must run `cargo update` after changing this for it to take effect!
  [patch.crates-io]
 -#pbs-api-types = { path = "../proxmox/pbs-api-types" }
 +pbs-api-types = { path = "../proxmox/pbs-api-types" }
+ #proxmox-access-log = { path = "../proxmox/proxmox-access-log" }
  #proxmox-acme = { path = "../proxmox/proxmox-acme" }
  #proxmox-acme-api = { path = "../proxmox/proxmox-acme-api" }
  #proxmox-api-macro = { path = "../proxmox/proxmox-api-macro" }
  #proxmox-apt = { path = "../proxmox/proxmox-apt" }
 -#proxmox-apt-api-types = { path = "../proxmox/proxmox-apt-api-types" }
+-#proxmox-apt-history = { path = "../proxmox/proxmox-apt-history" }
 -#proxmox-async = { path = "../proxmox/proxmox-async" }
 -#proxmox-auth-api = { path = "../proxmox/proxmox-auth-api" }
 -#proxmox-base64 = { path = "../proxmox/proxmox-base64" }
@@ -142,6 +147,7 @@ index 0d822b9d5..184ded276 100644
 -#proxmox-compression = { path = "../proxmox/proxmox-compression" }
 -#proxmox-config-digest = { path = "../proxmox/proxmox-config-digest" }
 +proxmox-apt-api-types = { path = "../proxmox/proxmox-apt-api-types" }
++proxmox-apt-history = { path = "../proxmox/proxmox-apt-history" }
 +proxmox-async = { path = "../proxmox/proxmox-async" }
 +proxmox-auth-api = { path = "../proxmox/proxmox-auth-api" }
 +proxmox-base64 = { path = "../proxmox/proxmox-base64" }
@@ -149,6 +155,7 @@ index 0d822b9d5..184ded276 100644
 +proxmox-compression = { path = "../proxmox/proxmox-compression" }
 +proxmox-config-digest = { path = "../proxmox/proxmox-config-digest" }
  #proxmox-daemon = { path = "../proxmox/proxmox-daemon" }
+ #proxmox-deb-changelog = { path = "../proxmox/proxmox-deb-changelog" }
  #proxmox-docgen = { path = "../proxmox/proxmox-docgen" }
 -#proxmox-http = { path = "../proxmox/proxmox-http" }
 -#proxmox-http-error = { path = "../proxmox/proxmox-http-error" }
@@ -190,8 +197,10 @@ index 0d822b9d5..184ded276 100644
 +proxmox-serde = { path = "../proxmox/proxmox-serde" }
  #proxmox-shared-cache = { path = "../proxmox/proxmox-shared-cache" }
 -#proxmox-shared-memory = { path = "../proxmox/proxmox-shared-memory" }
+-#proxmox-simple-config = { path = "../proxmox/proxmox-simple-config" }
 -#proxmox-sortable-macro = { path = "../proxmox/proxmox-sortable-macro" }
 +proxmox-shared-memory = { path = "../proxmox/proxmox-shared-memory" }
++proxmox-simple-config = { path = "../proxmox/proxmox-simple-config" }
 +proxmox-sortable-macro = { path = "../proxmox/proxmox-sortable-macro" }
  #proxmox-subscription = { path = "../proxmox/proxmox-subscription" }
 -#proxmox-sys = { path = "../proxmox/proxmox-sys" }
