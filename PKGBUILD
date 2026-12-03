@@ -3,7 +3,7 @@
 # release (pkgver + checksums refreshed, then pushed to the AUR). It installs
 # the official prebuilt, statically linked musl binary from GitHub Releases.
 pkgname=kache-bin
-pkgver=2.4.0
+pkgver=2.5.0
 pkgrel=1
 pkgdesc='Content-addressed zero-copy build cache for Rust, C/C++ and more (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ provides=('kache')
 conflicts=('kache')
 source_x86_64=("kache-$pkgver-x86_64.tar.gz::https://github.com/kunobi-ninja/kache/releases/download/v$pkgver/kache-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("kache-$pkgver-aarch64.tar.gz::https://github.com/kunobi-ninja/kache/releases/download/v$pkgver/kache-aarch64-unknown-linux-musl.tar.gz")
-sha256sums_x86_64=('6dc5feb2fdcc982538869bc0d0f63ad0da2c8f1a2c22649e7707ff4eb4dbaab7')
-sha256sums_aarch64=('061e02232ba1b5f64a0bb3b8e1cdb97cd2dff12932a1522666e32671f8182aae')
+sha256sums_x86_64=('483ddab1e0453cdf2c28285383e4ca16551fcd58ac6faed88c112edc44d3dca3')
+sha256sums_aarch64=('c785a59884b10ce3d5f0468f697456effc70e2657bcad615933ddcbf508c65c0')
 
 package() {
   cd "$srcdir"
@@ -41,13 +41,14 @@ package() {
   install -Dm0644 kache.elvish "$pkgdir/usr/share/elvish/lib/kache.elv"
 
   # Compiler-name farm (ccache's /usr/lib/ccache). Keep in sync with
-  # compiler::shim::SHIM_NAMES. Symlink target is the installed path, not
-  # the extracted srcdir binary.
+  # kache_shims::farm::SHIM_NAMES (scripts/test-aur-install.py
+  # checks). Symlink target is the installed path, not the extracted srcdir
+  # binary.
   install -d "$pkgdir/usr/lib/kache"
-  for name in cc c++ gcc g++ clang clang++ cargo; do
+  for name in cc c++ gcc g++ clang clang++ cargo rustdoc; do
     ln -s /usr/bin/kache "$pkgdir/usr/lib/kache/$name"
   done
   # Marks the farm so another kache on PATH skips it (see
-  # compiler::shim::SHIM_DIR_MARKER).
+  # kache_shims::farm::MARKER).
   install -Dm0644 /dev/null "$pkgdir/usr/lib/kache/.kache-shims"
 }
