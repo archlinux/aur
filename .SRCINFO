@@ -1,0 +1,17 @@
+pkgbase = lundukecity2
+	pkgdesc = SDL3 city-builder for the Lunduke Computer Operating System (LCOS), successor to Lunduke City
+	pkgver = 2.0.0
+	pkgrel = 1
+	url = https://github.com/BryanLunduke/lundukecity2
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = meson
+	makedepends = ninja
+	depends = sdl3
+	depends = cairo
+	depends = pango
+	depends = fontconfig
+	source = lundukecity2-2.0.0-1.tar.gz::https://github.com/BryanLunduke/lundukecity2/archive/refs/tags/v2.0.0-1.tar.gz
+	sha256sums = 6f8ac80f6c9100896aca117165c2df761551d6449602238f867d8c18181808e2
+
+pkgname = lundukecity2
