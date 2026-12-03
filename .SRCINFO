@@ -1,6 +1,6 @@
 pkgbase = lupa-git
 	pkgdesc = A minimalist launcher built on gtk4-layer-shell.
-	pkgver = r82.adb91da
+	pkgver = r83.a25a4cd
 	pkgrel = 1
 	url = https://github.com/Azakidev/lupa
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = lupa-git
 	depends = xdg-utils
 	depends = localsearch
 	depends = luajit
-	provides = lupa=r82.adb91da
+	provides = lupa=r83.a25a4cd
 	conflicts = lupa
 	options = !debug
 	options = !lto
