@@ -2,7 +2,7 @@
 
 pkgname=beluga-git
 _pkgname=beluga
-pkgver=1.4.0_r1_g81ddfbe
+pkgver=1.4.1_r1_g73a7ed3
 pkgrel=1
 pkgdesc='File manager written with plain GTK 4, a rewrite of KDE Dolphin without Qt or KDE Frameworks (git version)'
 arch=('x86_64' 'aarch64')
