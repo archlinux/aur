@@ -1,7 +1,7 @@
 # Maintainer: Chris Werner Rau <aur@cwrau.io>
 
 pkgname=capi-shell-mcp
-pkgver=3.0.2 # renovate: datasource=github-releases depName=cwrau/capi-shell-mcp
+pkgver=3.1.0 # renovate: datasource=github-releases depName=cwrau/capi-shell-mcp
 pkgrel=1
 pkgdesc="MCP provider for capi-shell — exec into cluster-api workload clusters"
 url="https://github.com/cwrau/$pkgname"
@@ -16,8 +16,8 @@ replaces=('capo-shell-mcp')
 # source archive needed.
 source_x86_64=("$pkgname-linux-amd64.tar.gz::$url/releases/download/v$pkgver/$pkgname-linux-amd64.tar.gz")
 source_aarch64=("$pkgname-linux-arm64.tar.gz::$url/releases/download/v$pkgver/$pkgname-linux-arm64.tar.gz")
-sha256sums_x86_64=('904917d0dbaada5e7889b0fc6a91c4a67dd440284c9ed6a14d2e8931b2473144')
-sha256sums_aarch64=('9f2d35ea8d3edfde07b6abe714eafadf984eb155c5a8827dd8ef154fd56620e6')
+sha256sums_x86_64=('f977b9c7bf4d219137ef0a6bb6ec5225f0d25051c3dc641a3ddb9f17e2228837')
+sha256sums_aarch64=('81c50191d5739e7ee149b572ea34975d0702ebb2c09335b067bca312ae33aad6')
 
 package() {
   install -Dm755 "$srcdir/$pkgname" "$pkgdir/usr/bin/$pkgname"
