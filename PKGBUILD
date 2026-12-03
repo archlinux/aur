@@ -8,11 +8,11 @@
 # Contributor: Joel Pedraza <joel@joelpedraza.com>
 # Contributor: Jakub Schmidtke <sjakub-at-gmail-dot-com>
 
-_rev=r02
-_sdkint=37.0
+_rev=r01
+_sdkint=37.2
 pkgname="android-sources"
 pkgver="${_sdkint}_${_rev}"
-pkgrel=5
+pkgrel=1
 pkgdesc="Android SDK Sources, latest API"
 arch=('any')
 url="https://developer.android.com/studio/index.html"
@@ -22,8 +22,8 @@ conflicts=("android-sources-${_sdkint}")
 options=('!strip' '!debug')
 source=("https://dl.google.com/android/repository/source-${_sdkint}_${_rev}.zip"
         "package.xml")
-sha256sums=('a853f452b8ba94933eb56ed4e0f622991f9d6de6e0ac19923aa47414d79b9129'
-            'e7dad9312dca38886b38d58ac37cdfaece57b15a14b94f8a1f276ea7c9a52d09')
+sha256sums=('9d637c3af6654a2f1b696b3d19c54bb77e38df2b0106116934703f314b3d4e84'
+            'f6e722f7ad3ec20af494188c89686a3c2413fa5509a0f809851268504aaf01aa')
 
 package() {
     # Install files

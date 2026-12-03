@@ -1,17 +1,17 @@
 pkgbase = android-sources
 	pkgdesc = Android SDK Sources, latest API
-	pkgver = 37.0_r02
-	pkgrel = 5
+	pkgver = 37.2_r01
+	pkgrel = 1
 	url = https://developer.android.com/studio/index.html
 	arch = any
 	license = LicenseRef-custom
-	provides = android-sources-37.0
-	conflicts = android-sources-37.0
+	provides = android-sources-37.2
+	conflicts = android-sources-37.2
 	options = !strip
 	options = !debug
-	source = https://dl.google.com/android/repository/source-37.0_r02.zip
+	source = https://dl.google.com/android/repository/source-37.2_r01.zip
 	source = package.xml
-	sha256sums = a853f452b8ba94933eb56ed4e0f622991f9d6de6e0ac19923aa47414d79b9129
-	sha256sums = e7dad9312dca38886b38d58ac37cdfaece57b15a14b94f8a1f276ea7c9a52d09
+	sha256sums = 9d637c3af6654a2f1b696b3d19c54bb77e38df2b0106116934703f314b3d4e84
+	sha256sums = f6e722f7ad3ec20af494188c89686a3c2413fa5509a0f809851268504aaf01aa
 
 pkgname = android-sources
