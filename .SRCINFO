@@ -1,0 +1,21 @@
+pkgbase = msvc-cl-git
+	pkgdesc = MSVC-compatible C/C++ toolchain for MSBuild on Linux
+	pkgver = r6.g3164bbc
+	pkgrel = 1
+	url = https://github.com/ChenPi11/msvc-cl
+	arch = any
+	license = Unlicense
+	makedepends = git
+	depends = clang
+	depends = binutils
+	optdepends = mono-msbuild: mono msbuild support
+	optdepends = dotnet-sdk: dotnet msbuild support
+	optdepends = cmd-git: Windows cmd.exe interpreter for build events
+	optdepends = g++: C++ standard library and headers for C++ projects
+	provides = msvc-cl
+	conflicts = msvc-cl
+	options = !strip
+	source = git+https://github.com/ChenPi11/msvc-cl.git
+	sha256sums = SKIP
+
+pkgname = msvc-cl-git
