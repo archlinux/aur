@@ -4,9 +4,9 @@
 pkgname=gemini-desktop-linux-git
 _pkgname=gemini-desktop-linux
 _upstream_ver=1.24.6
-pkgver=1.24.6.10.r0.gc5a3044
+pkgver=1.24.6.11.r0.g21fb820
 pkgrel=1
-pkgdesc='Unofficial Google Gemini desktop client for Linux with system Electron, Rust native integration, and Go local task connector (git version)'
+pkgdesc='Unofficial Linux port of the official Google Gemini desktop app (git version)'
 arch=('x86_64')
 url='https://github.com/xxnuo/gemini-desktop-linux'
 license=('LicenseRef-proprietary' 'MIT')
