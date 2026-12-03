@@ -2,7 +2,7 @@
 
 pkgname=ktextaddons5
 _pkgname=ktextaddons
-pkgver=1.5.2
+pkgver=1.5.4
 pkgrel=1
 pkgdesc='Various text handling addons (Qt5)'
 arch=(x86_64)
@@ -28,7 +28,7 @@ optdepends=('languagetool: Grammar checking'
             'grammalecte: French grammar checking'
             'libreoffice: Use autocorrection data from LibreOffice')
 source=(https://download.kde.org/stable/$_pkgname/$_pkgname-$pkgver.tar.xz)
-sha256sums=('288bbb1cefb1e8b570a383c792eba5fca291c46dd0155dbc2531f0a36684a7db')
+sha256sums=('64b80602e84b25e9164620af3f6341fa865b85e826ab8f5e02061ae24a277b20')
 
 build() {
   cmake -B build -S $_pkgname-$pkgver \
