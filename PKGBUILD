@@ -2,7 +2,7 @@
 # Builds kache from the latest `main`. pkgver() derives the version from git,
 # so this tracks unreleased/dev code — rebuild to update.
 pkgname=kache-git
-pkgver=2.4.0.r1472.gb64f9a4
+pkgver=2.5.0.r1506.g5a78a0c
 pkgrel=1
 pkgdesc='Content-addressed zero-copy build cache for Rust, C/C++ and more (latest git main)'
 arch=('x86_64' 'aarch64')
@@ -56,13 +56,14 @@ package() {
   install -Dm0644 kache.elvish "$pkgdir/usr/share/elvish/lib/kache.elv"
 
   # Compiler-name farm (ccache's /usr/lib/ccache). Keep in sync with
-  # compiler::shim::SHIM_NAMES.
+  # kache_shims::farm::SHIM_NAMES (scripts/test-aur-install.py
+  # checks).
   install -d "$pkgdir/usr/lib/kache"
-  for name in cc c++ gcc g++ clang clang++ cargo; do
+  for name in cc c++ gcc g++ clang clang++ cargo rustdoc; do
     ln -s /usr/bin/kache "$pkgdir/usr/lib/kache/$name"
   done
   # Marks the farm so another kache on PATH skips it (see
-  # compiler::shim::SHIM_DIR_MARKER).
+  # kache_shims::farm::MARKER).
   install -Dm0644 /dev/null "$pkgdir/usr/lib/kache/.kache-shims"
 
   install -Dm0644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
