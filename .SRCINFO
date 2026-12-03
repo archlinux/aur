@@ -1,6 +1,6 @@
 pkgbase = cc-code-bin
 	pkgdesc = Fast, lightweight Claude Code alternative built in Rust with Ratatui TUI, ACP protocol support
-	pkgver = 0.6.303
+	pkgver = 0.6.312
 	pkgrel = 1
 	url = https://github.com/cc-claws/cc-code
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = cc-code-bin
 	provides = cc-code
 	conflicts = cc-code
 	options = !debug
-	source = cc-code-bin-0.6.303-LICENSE::https://raw.githubusercontent.com/cc-claws/cc-code/npm-v0.6.303/LICENSE
+	source = cc-code-bin-0.6.312-LICENSE::https://raw.githubusercontent.com/cc-claws/cc-code/npm-v0.6.312/LICENSE
 	sha256sums = c408d05766b1622a522880f05e98f54feb738686113a9427ac7bdbf39c0b5144
-	source_x86_64 = cc-code-bin-0.6.303-x86_64.tar.gz::https://github.com/cc-claws/cc-code/releases/download/npm-v0.6.303/cc-code-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 3a6fa090443bcbdea48f2450d6b3753610064dea2a2063f0657c9a312b176c77
-	source_aarch64 = cc-code-bin-0.6.303-aarch64.tar.gz::https://github.com/cc-claws/cc-code/releases/download/npm-v0.6.303/cc-code-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 389303fb2a5e3f12549a63914cd02062e5560f403b6fee872d1d4ed8e7484667
+	source_x86_64 = cc-code-bin-0.6.312-x86_64.tar.gz::https://github.com/cc-claws/cc-code/releases/download/npm-v0.6.312/cc-code-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 7a0c29253ecc922fda01e372e4929f9ec719370aa36928bee1455835f9548faa
+	source_aarch64 = cc-code-bin-0.6.312-aarch64.tar.gz::https://github.com/cc-claws/cc-code/releases/download/npm-v0.6.312/cc-code-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 7e56edc21e90eb15fa15656381678a22f6aad6334449476961617afaade912e2
 
 pkgname = cc-code-bin
