@@ -1,17 +1,16 @@
 pkgbase = xara
-	pkgdesc = A VARA-compatible HF/FM sound modem for Linux with a web UI
-	pkgver = 0.1.3
+	pkgdesc = A VARA-compatible HF/FM/SAT sound modem for Linux with a web UI (streisand fork)
+	pkgver = 0.2.0
 	pkgrel = 1
-	url = https://github.com/x0rro/xara
+	url = https://github.com/Tom-Neverwinter/xara-streisand
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	makedepends = alsa-lib
 	makedepends = cargo
 	makedepends = pkgconf
 	depends = alsa-lib
 	depends = libpulse
-	source = xara-0.1.3.tar.gz::https://github.com/x0rro/xara/archive/refs/tags/v0.1.3.tar.gz
-	sha256sums = a490afb1bb404d60d2ef0d071aa2c106511cfc2c5e99247b1b9347d8af53a54c
+	source = xara-0.2.0.tar.gz::https://github.com/Tom-Neverwinter/xara-streisand/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = 04660d16aea7ac4e595262be2c24f44ed99dd86b7d45d71007645b13bcba12dd
 
 pkgname = xara
