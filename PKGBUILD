@@ -2,14 +2,14 @@
 # Contributor: Xwang <xwaang1976@gmail.com>
 
 pkgname=openmodelica-git
-pkgver=r39600.aed153efac
+pkgver=r40556.52bdbf2baf
 pkgrel=1
 pkgdesc="Open-source Modelica-based modeling and simulation environment (git)"
 arch=('x86_64')
 url="https://www.openmodelica.org"
 license=('OSMC-PL')
 depends=('glibc' 'libgcc' 'libstdc++' 'libgomp' 'libgfortran' 'readline' 'curl' 'blas' 'lapack' 'util-linux-libs' 'boost-libs' 'libffi' 'libglvnd' 'icu' 'openscenegraph' 'qt6-base' 'qt6-httpserver' 'qt6-webengine' 'qt6-svg' 'qt6-5compat' 'qt6-quick3d' 'zip')
-makedepends=('gcc-fortran' 'cmake' 'boost' 'java-environment' 'qt6-tools' 'git' 'rust')
+makedepends=('gcc-fortran' 'cmake' 'boost' 'java-environment' 'qt6-tools' 'git' 'rust' 'wasi-compiler-rt')
 provides=('openmodelica' 'openmodelica-omc')
 conflicts=('openmodelica')
 options=('!lto')
@@ -43,4 +43,5 @@ package() {
   rm -r "${pkgdir}"/usr/include/cminpack-1
   rm -r "${pkgdir}"/usr/share/cmake
   rm -r "${pkgdir}"/usr/include/{FMI*,JM}
+  rm -r "${pkgdir}"/home
 }
