@@ -1,30 +1,27 @@
 # Maintainer: klpod221 <klpod221@gmail.com>
-
-_pkgauthor=klpod221
+pkgname=kerminal-bin
 _pkgname=kerminal
-appname=Kerminal
-pkgname=${_pkgname}-bin
-pkgver=2.7.3
-_pkgvername=v${pkgver}
+pkgver=3.0.0
 pkgrel=1
-pkgdesc="Modern Terminal Emulator & SSH Manager"
-arch=('x86_64')
-_barch=('amd64')
-url="https://github.com/${_pkgauthor}/${_pkgname}"
-_urlraw="https://raw.githubusercontent.com/${_pkgauthor}/${_pkgname}/${_pkgvername}"
-license=('MIT')
-
-depends=('glibc' 'gcc-libs' 'glib2' 'gtk3' 'cairo' 'webkit2gtk-4.1' 'libsoup3' 'gdk-pixbuf2' 'hicolor-icon-theme')
-provides=("${_pkgname}")
-conflicts=("${_pkgname}")
-
-install="${pkgname}.install"
-source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.deb::${url}/releases/download/${_pkgvername}/${appname}_${pkgver}_${_barch[0]}.deb")
-sha256sums_x86_64=('a204e7cd00d431626c34486875cea964ae12dccb9b3ce14a33ff06fa01e18e9b')
+pkgdesc="GPU-accelerated terminal emulator and SSH manager with multi-device sync (prebuilt binary)"
+arch=('x86_64' 'aarch64')
+url="https://github.com/klpod221/kerminal"
+license=('GPL-3.0-or-later')
+depends=('gcc-libs' 'glibc' 'openssl' 'fontconfig' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11'
+         'wayland' 'vulkan-icd-loader')
+optdepends=('ttf-firacode-nerd: recommended default terminal font')
+provides=('kerminal')
+conflicts=('kerminal')
+options=('!strip')
+source_x86_64=("$_pkgname-$pkgver-linux-x86_64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
+source_aarch64=("$_pkgname-$pkgver-linux-aarch64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-aarch64.tar.gz")
+source=("$_pkgname-$pkgver-LICENSE::https://raw.githubusercontent.com/klpod221/kerminal/v$pkgver/LICENSE")
+sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
+sha256sums_x86_64=('d1ff4c3c6151c41e4f39d00b600114e7651a9ad82352d03e406f3f2ae730fcae')
+sha256sums_aarch64=('06a3c05787431644f662de54198741d5d6a904b8b6a1c5d884e4ed282979846b')
 
 package() {
-    cd "${pkgdir}"
-
-    # this extracts all into the pkgdir
-    tar -xf "${srcdir}/data.tar.gz"
+    install -Dm755 "$srcdir/kerminal" "$pkgdir/usr/bin/kerminal"
+    cp -r "$srcdir/share" "$pkgdir/usr/share"
+    install -Dm644 "$srcdir/$_pkgname-$pkgver-LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
