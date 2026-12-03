@@ -1,0 +1,8 @@
+[munin-libvirt-plugins]
+source = "git"
+git = "https://github.com/agx/munin-libvirt-plugins.git"
+use_max_tag = true
+# upstream only tags Debian-style: debian/0.0.7-1
+include_regex = 'debian/[0-9.]+-[0-9.a-z+]+'
+from_pattern = 'debian/([0-9.]+)-.*'
+to_pattern = '\1'
