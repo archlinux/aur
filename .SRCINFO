@@ -1,6 +1,6 @@
 pkgbase = ymusic-cli
 	pkgdesc = Terminal client for Yandex Music: My Wave, likes, stations (TUI)
-	pkgver = 3.14.0
+	pkgver = 3.15.0
 	pkgrel = 1
 	url = https://github.com/iodnoorov/ymusic
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = ymusic-cli
 	optdepends = pipewire-pulse: share the sound card with other programs (without a sound server sound goes straight to ALSA)
 	optdepends = pulseaudio: the same with PulseAudio instead of PipeWire
 	options = !lto
-	source = ymusic-cli-3.14.0.tar.gz::https://github.com/iodnoorov/ymusic/archive/refs/tags/v3.14.0.tar.gz
-	sha256sums = 68f4cdd79ed1b7534043976a52bd08738dd92aefc7cb34585fb99665f355f0b9
+	source = ymusic-cli-3.15.0.tar.gz::https://github.com/iodnoorov/ymusic/archive/refs/tags/v3.15.0.tar.gz
+	sha256sums = 4bfb634c9c436e8a33d51c4bdc0abde811d62f9204b6ec8862d4b8d661394d46
 
 pkgname = ymusic-cli
