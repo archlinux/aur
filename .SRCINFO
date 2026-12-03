@@ -1,6 +1,6 @@
 pkgbase = android-messages-desktop-bin
 	pkgdesc = Android Messages as a cross-platform desktop app
-	pkgver = 6.1.1
+	pkgver = 7.0.0
 	pkgrel = 1
 	url = https://github.com/OrangeDrangon/android-messages-desktop
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = android-messages-desktop-bin
 	depends = nss
 	provides = android-messages-desktop
 	conflicts = android-messages-desktop
-	source = https://github.com/OrangeDrangon/android-messages-desktop/releases/download/v6.1.1/Android-Messages-v6.1.1-linux-x64.pacman
-	source = LICENSE-upstream::https://github.com/OrangeDrangon/android-messages-desktop/raw/v6.1.1/LICENSE
-	sha256sums = 29945dc85af9b6bf7b21c100c142eb8d2898fc38850a2796fb3d5e457d830ca3
+	source = https://github.com/OrangeDrangon/android-messages-desktop/releases/download/v7.0.0/Android-Messages-v7.0.0-linux-x64.pacman
+	source = LICENSE-upstream::https://github.com/OrangeDrangon/android-messages-desktop/raw/v7.0.0/LICENSE
+	sha256sums = c8fd18a2546768bbd30f354d3b8c7a6f23172fa35bb6b9d372d7b017b700c5e4
 	sha256sums = 3ad8e115711a8eca0050f768179efdca0f978b195a9c4f856a9d805628d3886c
 
 pkgname = android-messages-desktop-bin
