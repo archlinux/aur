@@ -1,9 +1,9 @@
-# Maintainer: Karlach-xd <zarieltiefling@protonmail.com>
+# Maintainer: Karlach-xd <zarieltiefling at protonmail dot com>
 
 pkgname=ante-bin
-pkgver=0.4.0
+pkgver=0.4.2
 pkgrel=1
-pkgdesc="Ante — A self-contained coding agent."
+pkgdesc="Ante - A self-contained coding agent."
 arch=('x86_64' 'aarch64')
 url="https://ante.run"
 license=('LicenseRef-ante-binary-preview')
@@ -19,11 +19,19 @@ source_x86_64=("ante-v${pkgver}-linux-x86_64-musl.tar.gz::${_baseurl}/ante-v${pk
 source_aarch64=("ante-v${pkgver}-linux-arm64-musl.tar.gz::${_baseurl}/ante-v${pkgver}-linux-arm64-musl.tar.gz")
 
 sha256sums=('8704fc36dc5f6f29d1764aa26058c70452f9d75687bb815b0efe7cb01ce46dac')
-sha256sums_x86_64=('04c78f6ca2e5f043dcc70dc07cd7e09ae89845dd5b55847f711dffe2c19f3ceb')
-sha256sums_aarch64=('b99ebae501222d5168e33e9f6263dcc3a5147aa74c950bd492a658bebce59419')
+sha256sums_x86_64=('2352e9d9903f28ebfe5142e4600e8e4c042d4a6f956715654a74af2d745a9989')
+sha256sums_aarch64=('7e6a852a1e1de52a1cc9f812b9e8475a4072fd8ee006416216ee57af881f642a')
 
 package() {
-    install -Dm755 "$srcdir/ante" "$pkgdir/usr/bin/ante"
+    install -Dm755 "$srcdir/ante" "$pkgdir/usr/lib/ante/ante"
+
+    install -Dm755 /dev/stdin "$pkgdir/usr/bin/ante" <<'EOF'
+#!/bin/sh
+# Updates are handled by the package manager.
+export ANTE_DISABLE_UPDATE=1
+exec /usr/lib/ante/ante "$@"
+EOF
+
     install -Dm644 "$srcdir/BINARY-TERMS.md" \
         "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
