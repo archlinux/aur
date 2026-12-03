@@ -2,7 +2,7 @@
 # Maintainer: HurricanePootis <hurricanepootis@protonmail.com>
 
 pkgname=open-quickshare
-pkgver=0.17.0
+pkgver=0.18.0
 pkgrel=1
 pkgdesc="Complete Quick Share implementation for Linux with Bluetooth LE and Wi-Fi Direct"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,13 @@ license=('GPL-3.0-only')
 
 depends=(
   'gtk3'
-  'libayatana-appindicator'
+  'cairo'
+  'glib2'
+  'hicolor-icon-theme'
+  'libgcc'
+  'dbus'
+  'glibc'
+  'gdk-pixbuf2'
   'libsoup3'
   'webkit2gtk-4.1'
   'bluez'
@@ -35,28 +41,38 @@ provides=(
   'rquickshare'
 )
 
-conflicts=(
-  'r-quick-share'
-  'rquickshare'
-)
-
 options=('!lto')
 
 source=("${pkgname}-${pkgver}.tar.gz::$url/archive/refs/tags/v${pkgver}.tar.gz")
 
-sha256sums=('ad2096dcb933e60b5315caed5c017666ce65cb93f3af757a6484b2ebaeef5abb')
+sha256sums=('8e0a01ac5ee4d34dac1c560eeef2755972617cc7584909864762f56f0966db63')
 
 prepare() {
   cd "${pkgname}-$pkgver/app/main"
+  export RUSTUP_TOOLCHAIN=stable
+  #Don't write files to home directory
+  pnpm c --location project set store-dir "${srcdir}/pnpm-store"
+  pnpm c --location project set cacheDir "${srcdir}/pnpm-cache"
   pnpm install --frozen-lockfile
 }
 
 build() {
   cd "${pkgname}-$pkgver/app/main"
+  export RUSTUP_TOOLCHAIN=stable
   pnpm tauri build -b deb
 }
 
 package() {
   cd "${pkgname}-$pkgver/app/main"
   cp -a src-tauri/target/release/bundle/deb/${pkgname}_${pkgver}_*/data/* "${pkgdir}"
+  # Application desktop file name, binary name, and icons needs to match to get working icons on Wayland. This means this project no longer conflicts with rquickshare. This
+  mv "${pkgdir}/usr/bin/rquickshare" "${pkgdir}/usr/bin/open-quickshare"
+  cd "${pkgdir}/usr/share/icons/hicolor"
+  for _size in {32,128,256}
+  do
+	  _size2=${_size}
+	  [[ "256" = "${_size}" ]] && _size2="${_size}@2"
+	  mv ${_size}x${_size2}/apps/rquickshare.png ${_size}x${_size2}/apps/open-quickshare.png
+  done
+  sed -i 's/rquickshare/open-quickshare/g' "$pkgdir/usr/share/applications/${pkgname}.desktop"
 }
