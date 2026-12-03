@@ -2,7 +2,7 @@
 # Prebuilt MIGA desktop from the upstream release .deb. Source build: miga-messenger.
 pkgname=miga-messenger-bin
 _pkgname=miga-messenger
-pkgver=0.9.9
+pkgver=0.10.2
 pkgrel=1
 pkgdesc="End-to-end encrypted messenger with no account (prebuilt binary)"
 arch=('x86_64')
@@ -15,7 +15,7 @@ options=('!strip')
 source=("MIGA_${pkgver}_amd64.deb::https://github.com/Vniverse77/MIGA/releases/download/v$pkgver/MIGA_${pkgver}_amd64.deb"
         "LICENSE-$pkgver::https://raw.githubusercontent.com/Vniverse77/MIGA/v$pkgver/LICENSE")
 noextract=("MIGA_${pkgver}_amd64.deb")
-sha256sums=('177675be3ba9e24cfce300504bc8bc7beedfa8d59e8553b359b3129bd4cd4f9a'
+sha256sums=('2e4011e8ec289a622b9467b86d929daf7ba2f5060107cb8af28a863565388916'
             '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0')
 
 prepare() {
