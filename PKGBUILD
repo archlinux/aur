@@ -1,7 +1,7 @@
 # Maintainer: Pol Rivero <aur at polrivero dot com>
 pkgname=omasnap-bin
 _pkgname=omasnap
-pkgver=1.26.3
+pkgver=1.27.0
 pkgrel=1
 pkgdesc="Native Wayland screenshot and annotation editor for Hyprland (prebuilt binary)"
 arch=('x86_64')
@@ -31,7 +31,7 @@ source=(
   "LICENSE-${pkgver}::https://raw.githubusercontent.com/tobi/omasnap/v${pkgver}/LICENSE"
 )
 
-sha256sums=('1c52ee5d153b6a33850251d92a2c56cf0567125bd10137e16a6b5eb1834f9f9f'
+sha256sums=('28259488aa9e8f11cf79dede364c03986e5ced5574efb25fe41299bae7363353'
             'SKIP')
 
 package() {
