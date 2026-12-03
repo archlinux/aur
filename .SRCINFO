@@ -1,6 +1,6 @@
 pkgbase = axiom
 	pkgdesc = Powerful log analytics from the comfort of your command-line
-	pkgver = 0.23.0
+	pkgver = 0.24.0
 	pkgrel = 1
 	url = https://github.com/axiomhq/cli
 	arch = x86_64
@@ -10,8 +10,8 @@ pkgbase = axiom
 	license = MIT
 	makedepends = go
 	depends = glibc
-	source = axiom-0.23.0-1f082448697e7215efb892645910a7ba488504d7.tar.gz::https://github.com/axiomhq/cli/archive/1f082448697e7215efb892645910a7ba488504d7.tar.gz
-	sha256sums = d1aed734b66b19dc2187d5023c802fa31cafad50119620392a8296e3ba6948ae
+	source = axiom-0.24.0-332be7ccb3b28b7900314d0d7019867487c23873.tar.gz::https://github.com/axiomhq/cli/archive/332be7ccb3b28b7900314d0d7019867487c23873.tar.gz
+	sha256sums = e23fd715a2398173378920dbd76b6019551981fafd46243357f293e564fd2aea
 	depends_armv7h = libgcc
 
 pkgname = axiom

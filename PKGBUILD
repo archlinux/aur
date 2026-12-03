@@ -1,9 +1,9 @@
 # Maintainer: Byeonghoon Yoo <bhyoo@bhyoo.com>
 
 pkgname=axiom
-pkgver=0.23.0
+pkgver=0.24.0
 pkgrel=1
-_commit=1f082448697e7215efb892645910a7ba488504d7
+_commit=332be7ccb3b28b7900314d0d7019867487c23873
 pkgdesc="Powerful log analytics from the comfort of your command-line"
 arch=('x86_64' 'aarch64' 'armv7h' 'i686')
 url="https://github.com/axiomhq/cli"
@@ -12,7 +12,7 @@ depends=('glibc')
 depends_armv7h=('libgcc')
 makedepends=('go')
 source=("$pkgname-$pkgver-${_commit}.tar.gz::https://github.com/axiomhq/cli/archive/${_commit}.tar.gz")
-sha256sums=('d1aed734b66b19dc2187d5023c802fa31cafad50119620392a8296e3ba6948ae')
+sha256sums=('e23fd715a2398173378920dbd76b6019551981fafd46243357f293e564fd2aea')
 
 prepare() {
   cd "cli-${_commit}"
