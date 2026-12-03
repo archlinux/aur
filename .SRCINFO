@@ -1,6 +1,6 @@
 pkgbase = vsrustium-bin
 	pkgdesc = Native Rust-based VS Code alternative
-	pkgver = 1.148.0.1
+	pkgver = 1.148.0.2
 	pkgrel = 1
 	url = https://github.com/rokartur/vsrustium
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = vsrustium-bin
 	conflicts = vsrustium
 	conflicts = vsrustium-git
 	options = !strip
-	source = vsrustium.tar.gz::https://github.com/rokartur/vsrustium/releases/download/v1.148.0.1-insider/VSRustium-1.148.0.1-insider-linux-x64.tar.gz
+	source = vsrustium.tar.gz::https://github.com/rokartur/vsrustium/releases/download/v1.148.0.2-insider/VSRustium-1.148.0.2-insider-linux-x64.tar.gz
 	sha256sums = 1be27a8bcfcae8d69e559da9fd546f350fdb35f273ad663742fdd36f353b725f
 
 pkgname = vsrustium-bin
