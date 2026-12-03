@@ -1,6 +1,6 @@
 pkgbase = docker-sbx
 	pkgdesc = Docker sandboxes - run AI coding agents in isolated microVM sandboxes
-	pkgver = 0.54.0
+	pkgver = 0.55.0
 	pkgrel = 1
 	url = https://docs.docker.com/ai/sandboxes/
 	arch = x86_64
@@ -17,9 +17,9 @@ pkgbase = docker-sbx
 	provides = sbx
 	conflicts = sbx
 	options = !debug
-	source_x86_64 = docker-sbx-0.54.0-x86_64.tar.gz::https://github.com/docker/sbx-releases/releases/download/v0.54.0/DockerSandboxes-linux-amd64.tar.gz
-	sha256sums_x86_64 = eded29017121a857c98d4a91cad593f6a9e00f4010e830679bd385f4a5edba4d
-	source_aarch64 = docker-sbx-0.54.0-aarch64.tar.gz::https://github.com/docker/sbx-releases/releases/download/v0.54.0/DockerSandboxes-linux-arm64.tar.gz
-	sha256sums_aarch64 = 40498341fd6b7f67d8f6ff4b1a17c73f516811fc6184a3bd554f9b3442a91115
+	source_x86_64 = docker-sbx-0.55.0-x86_64.tar.gz::https://github.com/docker/sbx-releases/releases/download/v0.55.0/DockerSandboxes-linux-amd64.tar.gz
+	sha256sums_x86_64 = 82ba500e0da1c139bcef077f16a31840e04b19a0e29e32de50b0fc8e55fcec04
+	source_aarch64 = docker-sbx-0.55.0-aarch64.tar.gz::https://github.com/docker/sbx-releases/releases/download/v0.55.0/DockerSandboxes-linux-arm64.tar.gz
+	sha256sums_aarch64 = ac105f946256bc9cf3ae321962c403e120ae3d1840468d504f26d522961cd1ae
 
 pkgname = docker-sbx
