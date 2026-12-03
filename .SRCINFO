@@ -1,7 +1,7 @@
 pkgbase = android-sdk-cmdline-tools-latest
 	pkgdesc = Android SDK Command-line Tools (latest)
-	pkgver = 23.0
-	pkgrel = 2
+	pkgver = 24.0
+	pkgrel = 1
 	url = https://developer.android.com/studio
 	install = android-sdk-cmdline-tools-latest.install
 	arch = x86_64
@@ -12,13 +12,13 @@ pkgbase = android-sdk-cmdline-tools-latest
 	optdepends = android-sdk-platform-tools: adb, aapt, aidl, dexdump and dx
 	optdepends = android-udev: udev rules for Android devices
 	provides = android-sdk
-	source = https://dl.google.com/android/repository/commandlinetools-linux-16111833_latest.zip
+	source = https://dl.google.com/android/repository/commandlinetools-linux-17093898_latest.zip
 	source = android-sdk-cmdline-tools-latest.sh
 	source = android-sdk-cmdline-tools-latest.csh
 	source = package.xml
-	sha1sums = e025545c62a8e64c7559119566a569fb1dec5f60
+	sha1sums = 004febf4fc1c08a429c3a8bb9811ce5b48c69652
 	sha1sums = 0687a19fc6b62fbc52207e4674bd2a99a44ff45a
 	sha1sums = f71b94781633743850c760322dc3b370bc63fcaa
-	sha1sums = ab8ba18b0815bda3000c57e63e99b841aed2739b
+	sha1sums = 4b9a805738bab805a2dba1675dc365c815f5c979
 
 pkgname = android-sdk-cmdline-tools-latest
