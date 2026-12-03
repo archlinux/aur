@@ -1,7 +1,7 @@
 # Maintainer: raindropqwq <raindropqwq@outlook.com>
 
 pkgname=lobehub-desktop-bin
-_pkgver=2.3.6
+_pkgver=2.3.7
 pkgver=${_pkgver}
 pkgrel=1
 pkgdesc="Desktop version of lobe-chat, an open-source, modern design AI chat framework."
@@ -16,7 +16,7 @@ provides=('lobehub-desktop')
 source=("lobehub-desktop_${_pkgver}_amd64.deb::https://github.com/lobehub/lobehub/releases/download/v${_pkgver}/lobehub-desktop_${_pkgver}_amd64.deb"
   "LICENSE::https://raw.githubusercontent.com/lobehub/lobehub/main/LICENSE"
   "lobehub-desktop.png::https://raw.githubusercontent.com/lobehub/lobehub/main/apps/desktop/resources/tray.png")
-sha256sums=('1795e30c74d388a641b37c80ee9d3e16b4646c2ae1aed23a53743f4d710d7b38'
+sha256sums=('e8518e2f3d851dc2493233b96ff3712373fcf8ae0d0da26dbc6386382f2c2f70'
   '790a8c42f10beb4f5e9122e05a8e65d5522de49f89ac69cd31063c0f2be93ea4'
   '38e5a907edee6a2188c7f49d6c56688c8c7e110a0dc2ccd6172129372f21efaf')
 
