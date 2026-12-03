@@ -5,8 +5,8 @@
 
 pkgname=advanced-ssh-config
 _name=assh
-pkgver=2.17.3
-_vcsref=071ef8e
+pkgver=2.17.4
+_vcsref=119d095
 pkgrel=1
 pkgdesc='ssh wrapper using ProxyCommand that adds regex, aliases, gateways, includes, dynamic hostnames to SSH and ssh-config'
 arch=('x86_64')
@@ -22,7 +22,7 @@ optdepends=(
 )
 conflicts=('assh' 'assh-bin' 'assh-git')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/moul/assh/archive/v${pkgver}.tar.gz")
-sha256sums=('531cb10be20c86f464637428cc216525bb33e4651dc8aa801c09034521497172')
+sha256sums=('8fb62ecf5dbc3369cca56cebe9298c84791c688b05f98d155dc58ac208f541f2')
 
 prepare() {
   cd "$_name-$pkgver"
