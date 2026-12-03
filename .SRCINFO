@@ -1,15 +1,14 @@
 pkgbase = pathaction
 	pkgdesc = A file execution router that uses YAML rules to determine which commands to execute on files and directories
 	pkgver = 1.1.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/jamescherti/pathaction
 	arch = any
 	license = GPL-3.0-only
+	checkdepends = python-pytest
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-setuptools
-	makedepends = python-pytest
-	makedepends = python-pytest-cov
 	depends = python
 	depends = python-colorama
 	depends = python-jinja
