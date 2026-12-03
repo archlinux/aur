@@ -1,6 +1,6 @@
 pkgbase = ghostty-tray
 	pkgdesc = KDE Plasma system tray launcher for Ghostty with profiles and quick terminal toggle
-	pkgver = 0.1.4
+	pkgver = 0.1.5
 	pkgrel = 1
 	url = https://github.com/Natetronn/ghostty-tray
 	install = ghostty-tray.install
@@ -11,7 +11,7 @@ pkgbase = ghostty-tray
 	depends = python-dbus
 	depends = python-pyqt6
 	optdepends = breeze-icons: monochrome tray icon that follows the panel colors
-	source = ghostty-tray-0.1.4.tar.gz::https://github.com/Natetronn/ghostty-tray/archive/refs/tags/v0.1.4.tar.gz
-	sha256sums = 85931b98124d191c1083ff0f13b941e176222a02f9e0afd5081cd2f41cf54610
+	source = ghostty-tray-0.1.5.tar.gz::https://github.com/Natetronn/ghostty-tray/archive/refs/tags/v0.1.5.tar.gz
+	sha256sums = b7bffdd1c43a90e7da60ccedadcf1f18bf968b8a7fca5359a7b0e3691ca7c502
 
 pkgname = ghostty-tray
