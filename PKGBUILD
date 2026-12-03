@@ -1,24 +1,20 @@
 # rootapp-bin
 pkgname=rootapp-bin
-pkgver=0.9.167
-pkgrel=6
+pkgver=0.9.170
+pkgrel=1
 pkgdesc="Root App is a new Discord alternative, designed for gaming communities and large online groups"
 arch=('x86_64')
 url="https://www.rootapp.com"
 license=('LicenseRef-proprietary')
+# depends: re-derived from 0.9.170 payload DT_NEEDED union + payload .so string refs, 2026-12-03
 depends=('alsa-lib'
-         'at-spi2-core'
          'ca-certificates-mozilla'
-         'cairo'
          'dbus'
-         'expat'
          'fontconfig'
-         'gdk-pixbuf2'
          'glib2'
          'gtk3'
          'hicolor-icon-theme'
          'krb5'
-         'libcups'
          'libgcc'
          'libglvnd'
          'libice'
@@ -28,10 +24,8 @@ depends=('alsa-lib'
          'libstdc++'
          'libva'
          'libx11'
-         'libxcb'
          'libxcomposite'
          'libxcursor'
-         'libxdamage'
          'libxext'
          'libxfixes'
          'libxi'
@@ -41,19 +35,13 @@ depends=('alsa-lib'
          'libxss'
          'libxt'
          'libxtst'
-         'mesa'
-         'nspr'
-         'nss'
          'openssl-3'
-         'pango'
-         'pciutils'
-         'systemd-libs'
          'vulkan-icd-loader'
          'wayland'
          'xdg-utils')
 provides=('rootapp')
 conflicts=('rootapp')
-optdepends=('bluez: org.bluez Bluetooth service (bluetooth.service) for Web Bluetooth peripherals'
+optdepends=('bluez: Bluetooth service for Web Bluetooth peripherals'
             'xdg-desktop-portal: file-picker and screen-share dialogs'
             'xdg-desktop-portal-gnome: file-picker, settings and screen-share backend on GNOME'
             'xdg-desktop-portal-gtk: file-picker and settings backend on GTK desktops'
@@ -72,13 +60,13 @@ optdepends=('bluez: org.bluez Bluetooth service (bluetooth.service) for Web Blue
             'pipewire-pulse: PulseAudio-compatible server for voice and audio devices'
             'pipewire-alsa: ALSA client bridge to the PipeWire audio server for voice and audio devices'
             'dunst: org.freedesktop.Notifications daemon for sessions without one'
-            'upower: org.freedesktop.UPower service for the Chromium battery-status API (org.freedesktop.UPower.Device IsPresent/Percentage)'
-            'gnome-keyring: org.freedesktop.secrets service for session-token and password storage on GNOME and GTK desktops'
+            'upower: power status service for battery information'
+            'gnome-keyring: secret storage for session tokens and passwords on GNOME and GTK desktops'
             'gnome-shell-extension-appindicator: org.kde.StatusNotifierItem tray host on GNOME'
-            'plasma-desktop: org.kde.StatusNotifierWatcher tray host on KDE Plasma'
+            'plasma-desktop: org.kde.StatusNotifierItem tray host on KDE Plasma'
             'kwallet: Plasma 6 secret storage (ksecretd) and kwalletd6 wallet for session-token and password storage on KDE Plasma'
             'snixembed: StatusNotifierItem-to-XEmbed bridge for trays on minimal X11 sessions'
-            'waybar: org.kde.StatusNotifierWatcher tray host on wlroots compositors'
+            'waybar: org.kde.StatusNotifierItem tray host on wlroots compositors'
             'speech-dispatcher: text-to-speech service for the Chromium libspeechd.so.2 probe (pulls libspeechd)'
             'libvlc: LibVLC runtime for the Root player (P/Invoke module libvlc, resolved through /usr/lib/libvlc.so)'
             'vlc-plugin-ffmpeg: video and stream codecs for LibVLC playback (pulls libvlc)'
@@ -95,7 +83,7 @@ optdepends=('bluez: org.bluez Bluetooth service (bluetooth.service) for Web Blue
 options=('!strip' '!debug')
 
 source=("Root-${pkgver}-x86_64.AppImage::https://installer.rootapp.com/installer/Linux/X64/Root.AppImage")
-sha256sums=('90069e784079a903640985f41113ba208a410f30aec6dad5237d58a62d4cbcd8')
+sha256sums=('b8cc06ae272283596766264d7a86937fa74dcedc68281fc7a85fc7fe5d531f62')
 prepare() {
     chmod +x "${srcdir}/Root-${pkgver}-x86_64.AppImage"
     rm -rf "${srcdir}/squashfs-root"
