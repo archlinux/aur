@@ -1,4 +1,4 @@
-pkgbase = jff-settings-git
+pkgbase = jff-settings
 	pkgdesc = GTK4 / libadwaita settings app for the jff Wayland compositor
 	pkgver = 0.1.0.r8.g5859714
 	pkgrel = 1
