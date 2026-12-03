@@ -1,16 +1,16 @@
 pkgbase = nctl-bin
 	pkgdesc = A CLI tool to interact with Nine API resources.
-	pkgver = 1.23.0
+	pkgver = 1.24.0
 	pkgrel = 1
 	url = https://github.com/ninech/nctl
 	license = Apache 2.0
 	conflicts = nctl
 	provides = nctl
 	arch = aarch64
-	source_aarch64 = nctl-bin_1.23.0_aarch64.tar.gz::https://github.com/ninech/nctl/releases/download/v1.23.0/nctl_1.23.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 14b81c8cd9efeae50a8b6c83c34a947671e502b99005b0250994bf47bf2afa96
+	source_aarch64 = nctl-bin_1.24.0_aarch64.tar.gz::https://github.com/ninech/nctl/releases/download/v1.24.0/nctl_1.24.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = da2d09ec716e7a1cd9ec3f2f8792ec54185019b08495c858ab2b00328d6a09df
 	arch = x86_64
-	source_x86_64 = nctl-bin_1.23.0_x86_64.tar.gz::https://github.com/ninech/nctl/releases/download/v1.23.0/nctl_1.23.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = a1db02e494c749baad0ef492fcbeda4139c93230aa14d42d296ffbfd6292c2be
+	source_x86_64 = nctl-bin_1.24.0_x86_64.tar.gz::https://github.com/ninech/nctl/releases/download/v1.24.0/nctl_1.24.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 305fc0c1590bb1a57fe354f43c9237a2cb996737190f9799e84372ee7ab1539f
 	
 pkgname = nctl-bin
