@@ -1,6 +1,6 @@
 # Maintainer: xscriptor xscriptordev x@xscriptor.com
 pkgname=xfetch-core-bin
-pkgver=1.0.4
+pkgver=1.0.5
 pkgrel=1
 pkgdesc="Custom system information tool for X (Rust) - precompiled binary"
 arch=('x86_64' 'aarch64')
@@ -11,8 +11,8 @@ provides=('xfetch')
 conflicts=('xfetch' 'xfetch-git')
 source_x86_64=("https://github.com/xfetch-cli/xfetch/releases/download/v${pkgver}/xfetch-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("https://github.com/xfetch-cli/xfetch/releases/download/v${pkgver}/xfetch-${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('788dba9b36be886ebab49c3a6cfcbba4e8dcde28d9aa61cf2ada9b5559c01755')
-sha256sums_aarch64=('a3963448541b802240a8f193ebc7154f780f1d18e82a58faa8c813abae8da0c7')
+sha256sums_x86_64=('597421b0584de1bd8d12fd61af80e7a3b756afb6cdea8b3b3e367c236f048884')
+sha256sums_aarch64=('75818ab6e27cb7803943d29cc043336f36a4592dc6d88a04e5daa37755b8839d')
 
 package() {
   cd "$srcdir"
