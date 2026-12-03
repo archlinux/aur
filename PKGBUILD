@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: 0BSD
 _pkgname=agy-powertools
 pkgname=agy-powertools-bin
-pkgver=2.19.8
+pkgver=2.19.14
 pkgrel=1
 pkgdesc='UI enhancements and local usage telemetry for Google Antigravity'
 arch=('any')
@@ -16,7 +16,7 @@ install=agy-powertools.install
 source=("${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}.zip"
         'agy-powertools.sh'
         'LICENSE')
-sha256sums=('c43eacd78577543b9170a1320bed89d6af6925e98d5f74982fb20bac1d7a9853'
+sha256sums=('1b1c3d2133f6fc77081d99d62d815f32b0b3f6d3d1c5b0290d0661f1c04a3691'
             '56a8f8511e416a93ed6a08f260c9be3a0332513ca41624151ff460aca1cf0ef5'
             '0db3336be1d50c18d8d0f844a996cdddaf66a018dbdee58ab94933c1c6ffc2e9')
 
