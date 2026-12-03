@@ -5,7 +5,7 @@
 
 pkgname=python-extra-platforms
 _name=${pkgname#python-}
-pkgver=14.0.1
+pkgver=15.0.0
 pkgrel=1
 pkgdesc='Detect platforms and group them by family'
 url='https://github.com/kdeldycke/extra-platforms'
@@ -15,7 +15,7 @@ checkdepends=(python-pytest)
 license=('Apache-2.0')
 arch=('any')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/kdeldycke/${_name}/archive/refs/tags/v${pkgver}.tar.gz")
-sha512sums=('d347746f49dd1edaa0082f411259ccea4af788cf4005f503e0b184fc664c89fe2684b43cb0d2fdb47010e944015d13d3ed23f789439921ae9c2212c6d399b084')
+sha512sums=('83614c32ceabda11ebac00eeb94fa03bee277a22f83489fb5917ac004af33e34b5325f6659e97db307f36e2e95819c1b18f356d3d776335aa2542900567a32cc')
 
 build() {
     cd "$srcdir/$_name-$pkgver"
