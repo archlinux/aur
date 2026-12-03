@@ -1,6 +1,6 @@
 pkgbase = over
 	pkgdesc = A git-based file overlay manager (dotfiles as overlays)
-	pkgver = 0.11.0
+	pkgver = 0.11.1
 	pkgrel = 1
 	url = https://github.com/noirbizarre/over
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = over
 	conflicts = over-bin
 	options = !lto
 	options = !debug
-	source = over-0.11.0.tar.gz::https://github.com/noirbizarre/over/archive/0.11.0.tar.gz
-	sha256sums = 3a2a1e63bda5f5da90730d6b4f8b85327fc9ef3960d21b0c6341aa5372a2b939
+	source = over-0.11.1.tar.gz::https://github.com/noirbizarre/over/archive/0.11.1.tar.gz
+	sha256sums = a10fb79c971e6655c7eeb1808d852ab87146ef73d04147140835a6f3628ef735
 
 pkgname = over
