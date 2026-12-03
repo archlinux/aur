@@ -2,7 +2,7 @@
 
 pkgname=python-repomatic
 _name=${pkgname#python-}
-pkgver=8.5.0
+pkgver=8.6.0
 pkgrel=1
 pkgdesc='Automate repository maintenance, releases, and CI/CD workflows'
 url='https://repomatic.net'
@@ -19,7 +19,7 @@ depends=(python
 license=('GPL-2.0-or-later')
 arch=('any')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/kdeldycke/${_name}/archive/refs/tags/v${pkgver}.tar.gz")
-sha512sums=('9e0326da858da0cba5c85d195039565562b05749f67e7cd11c9bd27a5a77e032cd7afb9d1a8167857a5a3e9c030f780423f502e66c40e6dc37032c0cef069b89')
+sha512sums=('f2ee92fb77d3f14f6658ff7a1fa2821674ae136e1bcac3ca489c40b1f11a2d3914db954df976415e15c103c3dcdb0533700e991567279abd17b124bf4339d6f7')
 
 build() {
     cd "$srcdir/$_name-$pkgver"
