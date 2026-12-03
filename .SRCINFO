@@ -1,12 +1,12 @@
 pkgbase = soundux-git
 	pkgdesc = A cross-platform soundboard - unstable development version
 	pkgver = 0.2.7.r141.ge028452
-	pkgrel = 1
+	pkgrel = 2
 	epoch = 1
 	url = https://soundux.rocks
 	install = soundux.install
-	arch = any
-	license = GPL3
+	arch = x86_64
+	license = GPL-3.0-or-later
 	makedepends = git
 	makedepends = pkgconf
 	makedepends = cmake
