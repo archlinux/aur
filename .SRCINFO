@@ -1,0 +1,22 @@
+pkgbase = ape-dts-bin
+	pkgdesc = Data migration and replication between MySQL, PostgreSQL, Redis, MongoDB, Kafka and more
+	pkgver = 2.0.26.1
+	pkgrel = 1
+	url = https://github.com/apecloud/ape-dts
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-only
+	depends = glibc
+	depends = libgcc
+	provides = ape-dts
+	conflicts = ape-dts
+	options = !strip
+	options = !debug
+	source = ape-dts-2.0.26.1-LICENSE::https://raw.githubusercontent.com/apecloud/ape-dts/v2.0.26.1/LICENSE
+	sha256sums = 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
+	source_x86_64 = ape-dts-2.0.26.1-x86_64.tar.gz::https://github.com/apecloud/ape-dts/releases/download/v2.0.26.1/ape-dts-v2.0.26.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 8b4700fd42f10732e87cb2e49793bf8c4a37513319aa1c0d71c9e1af0e2187c7
+	source_aarch64 = ape-dts-2.0.26.1-aarch64.tar.gz::https://github.com/apecloud/ape-dts/releases/download/v2.0.26.1/ape-dts-v2.0.26.1-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 3ade548e8cfc206d06cb0d1e96c1fae409d1aae4a205e0daa23a6b70af63f603
+
+pkgname = ape-dts-bin
