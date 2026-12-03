@@ -11,7 +11,7 @@ url="https://github.com/esimov/caire"
 license=('MIT')
 provides=("${pkgname}")
 depends=('libxcursor' 'libxfixes' 'libxkbcommon' 'glibc' 'wayland' 'libxkbcommon-x11' 'libx11' 'libxcb' 'libglvnd')
-makedepends=('go')
+makedepends=('go' 'vulkan-headers')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/esimov/$pkgname/archive/v$pkgver.tar.gz")
 sha256sums=('caad6520cc42a17216d5cd95f18cb778d42844468cfb1405e5bee71d36f023c6')
 
