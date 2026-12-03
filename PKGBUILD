@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=mcp-gitee-ent
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=1
 pkgdesc="Gitee Enterprise MCP Server is a Model Context Protocol (MCP) server implementation for Gitee Enterprise."
 arch=($CARCH)
@@ -23,7 +23,7 @@ backup=()
 options=('!strip' '!debug')
 #install=${pkgname}.install
 source=("${pkgname}::git+${url}.git#tag=v${pkgver}")
-sha256sums=('4734f2db7c23db3bdc60b07240799a5ca1acc8bf28f6b13fa4b0aa7571804e42')
+sha256sums=('f02d50011e15b533d8b39a87a5d1b17503a9546bf205bce9fbd3694b237cd3d2')
 
 prepare() {
     git -C "${srcdir}/${pkgname}" clean -dfx

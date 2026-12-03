@@ -1,6 +1,6 @@
 pkgbase = mcp-gitee-ent
 	pkgdesc = Gitee Enterprise MCP Server is a Model Context Protocol (MCP) server implementation for Gitee Enterprise.
-	pkgver = 0.3.1
+	pkgver = 0.3.2
 	pkgrel = 1
 	url = https://github.com/oschina/mcp-gitee-ent
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = mcp-gitee-ent
 	conflicts = mcp-gitee-ent
 	options = !strip
 	options = !debug
-	source = mcp-gitee-ent::git+https://github.com/oschina/mcp-gitee-ent.git#tag=v0.3.1
-	sha256sums = 4734f2db7c23db3bdc60b07240799a5ca1acc8bf28f6b13fa4b0aa7571804e42
+	source = mcp-gitee-ent::git+https://github.com/oschina/mcp-gitee-ent.git#tag=v0.3.2
+	sha256sums = f02d50011e15b533d8b39a87a5d1b17503a9546bf205bce9fbd3694b237cd3d2
 
 pkgname = mcp-gitee-ent
