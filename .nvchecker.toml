@@ -1,0 +1,4 @@
+[zsa-zapp]
+source = "git"
+git = "https://github.com/zsa/zapp.git"
+prefix = "v"
