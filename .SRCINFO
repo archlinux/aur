@@ -1,0 +1,22 @@
+pkgbase = huginn-proxy-bin
+	pkgdesc = Reverse proxy that forwards TLS (JA4) and HTTP/2 client fingerprints to backends
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/biandratti/huginn-proxy
+	arch = x86_64
+	arch = aarch64
+	license = MIT OR Apache-2.0
+	provides = huginn-proxy
+	conflicts = huginn-proxy
+	options = !strip
+	options = !debug
+	source = huginn-proxy-0.2.0-LICENSE-MIT::https://raw.githubusercontent.com/biandratti/huginn-proxy/0.2.0/LICENSE-MIT
+	source = huginn-proxy-0.2.0-LICENSE-APACHE::https://raw.githubusercontent.com/biandratti/huginn-proxy/0.2.0/LICENSE-APACHE
+	sha256sums = ac5022d69486e5596d2739734ac93e8cff808018d56ef76e51726be9f868d035
+	sha256sums = c64e17156c73151e04dd3490f2a94cc5ef59ca256a54e63a9235dd03394aa844
+	source_x86_64 = huginn-proxy-0.2.0-x86_64::https://github.com/biandratti/huginn-proxy/releases/download/0.2.0/huginn-proxy-0.2.0-x86_64-unknown-linux-musl
+	sha256sums_x86_64 = 95cf4d05df3a75fd6942cf4e1add7b4efbbf0c1ed23ce2a9b2fbb6bc7225091b
+	source_aarch64 = huginn-proxy-0.2.0-aarch64::https://github.com/biandratti/huginn-proxy/releases/download/0.2.0/huginn-proxy-0.2.0-aarch64-unknown-linux-musl
+	sha256sums_aarch64 = 93312d3ac875d6cf11b7542a11c7fc95e031e6c1ad94e9902b7a78a709d82157
+
+pkgname = huginn-proxy-bin
