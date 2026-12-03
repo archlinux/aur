@@ -1,14 +1,14 @@
 # Maintainer: Yoann Laissus <yoann.laissus@gmail.com>
 _pkgname=musescore
 pkgname=musescore-bin
-pkgver=4.7.7
+pkgver=4.7.8
 pkgrel=1
 pkgdesc='Create, play and print beautiful sheet music / AppImage version'
 arch=(x86_64)
 url=https://musescore.org/
 license=(GPL)
 groups=(pro-audio)
-_appimage="MuseScore-Studio-${pkgver}.261109195-x86_64.AppImage"
+_appimage="MuseScore-Studio-${pkgver}.261202124-x86_64.AppImage"
 noextract=("${_appimage}")
 depends=(zlib fuse2)
 optdepends=(
@@ -24,7 +24,7 @@ source=(
     "${_appimage}::https://github.com/musescore/MuseScore/releases/download/v${pkgver}/${_appimage}"
     "mscore.sh"
 )
-sha256sums=('8597105814359676483807ce4c4051eaf439bd723ebccaa9160632f56c05a02d'
+sha256sums=('afd44bd4917225b6ec6e7030ed2e9085250ac5f33e5ff617d7f9cdab7b4d5979'
             '9c6008b24bf15e0ef9d0af2feb2216125b6beeed04a555c8bff501d2cc630b48')
 appname="mscore"
 
