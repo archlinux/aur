@@ -10,7 +10,7 @@
 
 pkgname=nono-ai-bin
 _pkgname=nono
-pkgver=0.82.0
+pkgver=0.83.0
 pkgrel=1
 pkgdesc='Secure, kernel-enforced sandbox for AI agents, MCP servers and LLM workloads using Landlock (pre-built binary)'
 arch=('x86_64' 'aarch64')
@@ -36,8 +36,8 @@ source_x86_64=("${_pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/nolabs-a
 source_aarch64=("${_pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/nolabs-ai/nono/releases/download/v${pkgver}/nono-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('7310e9389f298b89bb2f90ac4b6081ed5b6a1c4a7b8547df5d52966a57cb0929'
             '2dbc355b4d9a378d9de9909c108899f92497242e024fa4a5dc00d56c286225ff')
-sha256sums_x86_64=('81d7a5616622dcf68ca0ed2b7e6b3af08c1216fb0c42dc6d7ecfbd2bbf2d3f50')
-sha256sums_aarch64=('de16b663f1941b4ff8500f75f34d10a497ef1d1934281573888fb9e808dab53e')
+sha256sums_x86_64=('e3e659589a8cfc7676d228c7e0657288f86c8cee83dce3947c7debeccce45aab')
+sha256sums_aarch64=('32916356a4c3a4d73a0ebe49586fddab0e8bd9d09652add359785ea02da5bed2')
 
 package() {
   install -Dm755 "${srcdir}/${_pkgname}" "${pkgdir}/usr/bin/${_pkgname}"
