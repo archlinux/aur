@@ -15,8 +15,11 @@
 # ffmpeg) through a RUNPATH that points at the upstream build tree and ends in
 # an empty entry, i.e. the current directory. It is rewritten to $ORIGIN/../lib.
 #
-# This tracks the beta lane. Upstream publishes no checksums, so the sums below
-# are pinned from the downloaded tarballs.
+# This tracks the beta lane only. There is no stable caldera-music-bin yet:
+# stable (1.1.0) still ships the older layout (wrapper script, upgrade.sh, no
+# share/ web app, no calderactl). A stable package will follow once it matches
+# beta. Upstream publishes no checksums, so the sums below are pinned from the
+# downloaded tarballs.
 #
 # To bump:
 #   curl -fsSL https://releases.caldera.homes/music/headless/beta/latest/latest.json
