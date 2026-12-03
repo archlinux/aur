@@ -2,7 +2,7 @@
 
 pkgname=beluga-bin
 _pkgname=beluga
-pkgver=1.4.0
+pkgver=1.4.1
 pkgrel=1
 pkgdesc='File manager written with plain GTK 4, a rewrite of KDE Dolphin without Qt or KDE Frameworks (prebuilt)'
 arch=('x86_64')
@@ -20,7 +20,7 @@ conflicts=('beluga')
 options=('!debug' '!strip')
 # Release tags have no "v" prefix. Run updpkgsums after the release is published.
 source_x86_64=("$url/releases/download/$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
-sha256sums_x86_64=('b6faa554dd12b588b33fe90a1a4d6e5428ad78d7c268307d14520dcccf0a1372')
+sha256sums_x86_64=('05274e73ddc3a5aebf88cc49b5f587e8794ccb59b889ebcbb9e433e5e807ead1')
 
 package() {
   cd "$_pkgname-$pkgver-linux-$CARCH"
