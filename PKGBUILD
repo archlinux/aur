@@ -2,7 +2,7 @@
 _pkgname=futo-notes
 pkgname=${_pkgname}-bin
 pkgver=2.0.5
-pkgrel=1
+pkgrel=2
 pkgdesc="Fast, private, local-first notes"
 arch=('x86_64')
 url="https://notes.futo.tech"
@@ -21,6 +21,8 @@ sha256sums_x86_64=('a3c94f0e93ad0451fdcb2786baa64009e70ba2e24efc3222af6d1fd9d44f
 prepare() {
   chmod +x "${_appimage}"
   "./${_appimage}" --appimage-extract
+  # AppImage ships 700 dirs and 666 files; normalize to 755/644
+  chmod -R u=rwX,go=rX squashfs-root
 }
 
 package() {
