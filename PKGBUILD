@@ -1,7 +1,7 @@
 # Maintainer: Lucas Schwiderski <lucas@lschwiderski.de>
 _pkgname=sesh
 pkgname=${_pkgname}-bin
-pkgver=2.34.0
+pkgver=2.35.0
 pkgrel=1
 pkgdesc="Smart session manager for the terminal"
 arch=("x86_64" "aarch64" "i686")
@@ -13,9 +13,9 @@ conflicts=('sesh')
 source_x86_64=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_x86_64.tar.gz")
 source_i686=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_i386.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_arm64.tar.gz")
-sha256sums_x86_64=('ca5742e47ee31b3181c4cb4fa0b6486bf357982600f313a2a5794303cb2063f2')
-sha256sums_aarch64=('ca5742e47ee31b3181c4cb4fa0b6486bf357982600f313a2a5794303cb2063f2')
-sha256sums_i686=('ca5742e47ee31b3181c4cb4fa0b6486bf357982600f313a2a5794303cb2063f2')
+sha256sums_x86_64=('8ec92a47d0314e801af8408a70a80345af401997edd4b6d564a4f9bd709891f1')
+sha256sums_aarch64=('8ec92a47d0314e801af8408a70a80345af401997edd4b6d564a4f9bd709891f1')
+sha256sums_i686=('8ec92a47d0314e801af8408a70a80345af401997edd4b6d564a4f9bd709891f1')
 
 package() {
     install -Dm755 $_pkgname "$pkgdir/usr/bin/$_pkgname"
