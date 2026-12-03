@@ -1,0 +1,20 @@
+pkgbase = mingw-w64-unosolver
+	pkgdesc = Unifying Nonlinear Optimization: composable framework for nonlinearly constrained optimization (mingw-w64)
+	pkgver = 2.9.3
+	pkgrel = 1
+	url = https://github.com/cvanaret/Uno
+	arch = any
+	license = MIT
+	makedepends = mingw-w64-cmake
+	depends = mingw-w64-blas
+	depends = mingw-w64-lapack
+	depends = mingw-w64-highs
+	optdepends = metis: METIS support
+	optdepends = mumps-seq: MUMPS linear solver support (sequential)
+	options = !strip
+	options = !buildflags
+	options = staticlibs
+	source = Uno-2.9.3.tar.gz::https://github.com/cvanaret/Uno/archive/refs/tags/v2.9.3.tar.gz
+	sha256sums = abe9f63c1c1c82623aa56b76e8319bfee800d3a03cf75ced4fc05ac5619c8699
+
+pkgname = mingw-w64-unosolver
