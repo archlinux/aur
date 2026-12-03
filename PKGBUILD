@@ -4,14 +4,15 @@
 pkgname=cheatgear-bin
 _pkgname=cheatgear
 pkgver=1.8.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Game memory editing and reverse-engineering toolkit"
 arch=('x86_64')
 url="https://cheatgear.com"
 license=('custom:Proprietary')
 depends=('glibc' 'libstdc++' 'libgcc' 'libcap')
 provides=('cheatgear')
-conflicts=('cheatgear')
+# The `cheatgear` meta package owns the plain name and depends on this one; a conflict here would
+# make the meta package uninstallable.
 options=('!strip' '!debug')
 install=cheatgear-bin.install
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/CheatGear/cg/releases/download/v1.8.0/cheatgear-v1.8.0-x86_64-unknown-linux-gnu.tar.gz")
