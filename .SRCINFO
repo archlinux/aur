@@ -1,6 +1,6 @@
 pkgbase = vela-desktop-bin
 	pkgdesc = Passwordless, zero-knowledge vault desktop app (prebuilt binary)
-	pkgver = 0.1.1023
+	pkgver = 0.1.1028
 	pkgrel = 1
 	url = https://github.com/lucannez64/VELA
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = vela-desktop-bin
 	conflicts = vela-desktop
 	options = !strip
 	options = !debug
-	source_x86_64 = VELA_0.1.1023_amd64.deb::https://github.com/lucannez64/VELA/releases/download/desktop-v0.1.1023/VELA_0.1.1023_amd64.deb
-	sha256sums_x86_64 = 1d4a36467f69e0fcbf522769819a1a75d090d0cc5744bb99b6eaa2753cb7a271
+	source_x86_64 = VELA_0.1.1028_amd64.deb::https://github.com/lucannez64/VELA/releases/download/desktop-v0.1.1028/VELA_0.1.1028_amd64.deb
+	sha256sums_x86_64 = 334829a38b54ea9a43e5d8720adda1593d87749013c0e2fd69778b76657de88d
 
 pkgname = vela-desktop-bin
