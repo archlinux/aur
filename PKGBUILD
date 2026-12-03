@@ -2,7 +2,7 @@
 # Maintainer: Dylan Harkleroad <deehark87@gmail.com>
 
 pkgname=gt3-revisited-bin
-pkgver=0.9.2
+pkgver=0.9.3
 pkgrel=1
 pkgdesc="Open reimplementation of the Gran Turismo 3 A-Spec engine"
 arch=('x86_64')
@@ -16,7 +16,7 @@ optdepends=(
 provides=('gt3-revisited')
 conflicts=('gt3-revisited')
 source=("$url/releases/download/v${pkgver}/gt3r-linux-$CARCH.tar.gz")
-sha256sums=('300cc7cb79d9ec7547b3394cae0ba66cee0de700dd93f84e0ed80cbfa948e220')
+sha256sums=('54e390dc79208e770625a3882ccd34f8852e01512fe280a11010aee1d553d922')
 
 package() {
   cd "$srcdir/gt3r-v${pkgver}-linux-$CARCH"
