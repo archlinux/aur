@@ -1,6 +1,6 @@
 pkgbase = whoisthat-bin
 	pkgdesc = Modern terminal-based VPN client with Xray-core backend (prebuilt binaries)
-	pkgver = 0.19.8
+	pkgver = 0.19.9
 	pkgrel = 1
 	url = https://github.com/kvunoff/whoisthat
 	install = whoisthat-bin.install
@@ -18,9 +18,9 @@ pkgbase = whoisthat-bin
 	conflicts = whoisthat
 	options = !strip
 	options = !debug
-	source_x86_64 = whoisthat-0.19.8-linux-amd64.tar.gz::https://github.com/kvunoff/whoisthat/releases/download/v0.19.8/whoisthat-linux-amd64.tar.gz
-	source_aarch64 = whoisthat-0.19.8-linux-arm64.tar.gz::https://github.com/kvunoff/whoisthat/releases/download/v0.19.8/whoisthat-linux-arm64.tar.gz
-	sha256sums_x86_64 = f8522d0bd7c6fc6dea8611774cc492372fa5b0d6679a6b81c4b6e5c9ee7e3bf5
-	sha256sums_aarch64 = 447a7990b719c2b1ef1e269a1344244e0a900ef2423e3989daba2c6d6723ee06
+	source_x86_64 = whoisthat-0.19.9-linux-amd64.tar.gz::https://github.com/kvunoff/whoisthat/releases/download/v0.19.9/whoisthat-linux-amd64.tar.gz
+	source_aarch64 = whoisthat-0.19.9-linux-arm64.tar.gz::https://github.com/kvunoff/whoisthat/releases/download/v0.19.9/whoisthat-linux-arm64.tar.gz
+	sha256sums_x86_64 = 30cc2d1759671fdfd4a329ca2b619d6300ad5e3f51bee48c6df755c6ef6edfe0
+	sha256sums_aarch64 = 78fd3fe0580849d9e07cd873af3f1a09bd6d661e437d8030e850a6c0b5ebc338
 
 pkgname = whoisthat-bin
