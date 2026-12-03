@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=agent-console-tui-bin
-pkgver=0.3.8
+pkgver=0.3.9
 pkgrel=1
 pkgdesc="A local dashboard for Codex and Claude Code"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/buhuipa
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/agent-console-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/agent-console-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('159e4fccea4a5c0615203a34e1425f12c29647e974d3242abe1ec2aff90b8998')
-sha256sums_x86_64=('40b159809295e74cdedbfb764bdb1d748cb9e8fff5f2b53d956563eaf0a89df0')
-sha256sums_aarch64=('c8cd1af1557e8a5922210df41ff3732fa24a38bcbe182088d9e12089919dbea7')
+sha256sums_x86_64=('f65131e2724430c3d1e1022e9340ba5d1458a8b0f790e1f6bdc516aa6881bbcc')
+sha256sums_aarch64=('adc89ae82e401371c4a4c29acb11234cb175aa9c7083f37e2ff9df5093788467')
 
 package() {
   local _dir
