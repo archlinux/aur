@@ -1,6 +1,6 @@
 pkgbase = python-ollama
 	pkgdesc = Ollama Python library
-	pkgver = 0.6.4
+	pkgver = 0.6.5
 	pkgrel = 1
 	url = https://github.com/ollama/ollama-python
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = python-ollama
 	depends = python-typing_extensions
 	depends = python-pydantic
 	depends = python-anyio
-	source = https://files.pythonhosted.org/packages/source/o/ollama/ollama-0.6.4.tar.gz
-	sha256sums = 7ebaf0f33155fb8386a08706e9ff24b0d05a31084300e57a8cc6f96f1e0cf0b6
+	source = https://files.pythonhosted.org/packages/source/o/ollama/ollama-0.6.5.tar.gz
+	sha256sums = 0d1eb35e5ed7ab98c87a08b2f9012abb491ce96cedfcc06ee3985f384d5284cd
 
 pkgname = python-ollama

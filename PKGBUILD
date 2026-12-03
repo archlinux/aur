@@ -3,7 +3,7 @@
 
 pkgname="python-ollama"
 pkgdesc="Ollama Python library"
-pkgver=0.6.4
+pkgver=0.6.5
 pkgrel=1
 
 arch=('any')
@@ -17,7 +17,7 @@ depends=('ollama' 'python' 'python-httpx' 'python-typing_extensions' 'python-pyd
 makedepends=('python-setuptools' 'python-wheel' 'python-build' 'python-installer' 'python-hatch-vcs')
 
 source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
-sha256sums=('7ebaf0f33155fb8386a08706e9ff24b0d05a31084300e57a8cc6f96f1e0cf0b6')
+sha256sums=('0d1eb35e5ed7ab98c87a08b2f9012abb491ce96cedfcc06ee3985f384d5284cd')
 
 build() {
     cd "${srcdir}/${_pypi_package//-/_}-${_pypi_version}/"
