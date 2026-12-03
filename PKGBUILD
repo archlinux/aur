@@ -4,7 +4,7 @@
 #   ssh://aur@aur.archlinux.org/emudos-bin.git
 #   makepkg --printsrcinfo > .SRCINFO
 pkgname=emudos-bin
-pkgver=0.5.5
+pkgver=0.5.6
 pkgrel=1
 pkgdesc="A beautiful frontend for your classic DOS games (DOSBox Pure libretro)"
 arch=('x86_64')
@@ -29,7 +29,7 @@ source=("$url/releases/download/v$pkgver/EmuDOS-$pkgver-linux-x64.tar.gz"
         "$url/raw/v$pkgver/LICENSE"
         "emudos-linux.png::$url/raw/v$pkgver/src/EmuDOS/Assets/emudos-linux.png"
         "io.github.codingncaffeine.EmuDOS.metainfo.xml::$url/raw/v$pkgver/packaging/io.github.codingncaffeine.EmuDOS.metainfo.xml")
-sha256sums=('ac7b847af251af98936767a5db8c40d7b4e1151dc5c31d9fc42d78499ff373fc'
+sha256sums=('81e55f425b4775c76262a9d846551a45f154d1d55c9af6149c0de03134a202cf'
             'SKIP'
             'SKIP'
             'SKIP')
