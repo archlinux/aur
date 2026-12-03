@@ -2,8 +2,8 @@
 # Maintainer: Koolaid <hasoy678 at gmail dot com>
 
 pkgname=telescope-webcam-bin
-pkgver=5.2.0
-pkgrel=2
+pkgver=5.1.4
+pkgrel=1
 pkgdesc="Use your Android phone as a webcam on Linux"
 arch=('x86_64')
 url="https://github.com/LunarKittyy/Telescope"
@@ -28,7 +28,7 @@ source=(
 noextract=("${_appimage}")
 
 sha256sums=(
-  '5458b4c1f967897fe75076e1c9be20e73c72e974113f115fb5b04951828f229c'
+  'c39003c08fa78bec14e44322a975f7667842a97c4abaeea5dfeaec068f14a5c1'
   '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0'
   '46d6f8b33572053efb5be34db75de58a2b70f319c02b7fc020439b0228b957dc'
   '0a074aa7031985103d0e29e6d0be7aa7320b654c1cdbd5c99c0c98bce23cabc6'
