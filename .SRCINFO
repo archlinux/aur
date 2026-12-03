@@ -1,6 +1,6 @@
 pkgbase = keeper
 	pkgdesc = Agent-first cleanup for Arch: stale worktrees, AUR clones, caches and agent leftovers
-	pkgver = 0.9.6
+	pkgver = 0.9.7
 	pkgrel = 1
 	url = https://github.com/cjber/keeper
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = keeper
 	provides = keeper
 	conflicts = keeper-bin
 	options = !strip
-	source = keeper-0.9.6.tar.gz::https://github.com/cjber/keeper/archive/refs/tags/v0.9.6.tar.gz
-	sha256sums = 6c675d29c9c9ed900a7684aec7172513dce587b6df3c8049f0021777a529009e
+	source = keeper-0.9.7.tar.gz::https://github.com/cjber/keeper/archive/refs/tags/v0.9.7.tar.gz
+	sha256sums = 9274edeb9facb8d7ed3dbda701cea6bf0c08ce42372fe055ba2ba89645e2e0ad
 
 pkgname = keeper
