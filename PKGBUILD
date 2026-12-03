@@ -2,8 +2,8 @@
 
 _name=codex-proxy
 pkgname=codex-proxy
-pkgver=2.0.76
-pkgrel=2
+pkgver=2.1.26
+pkgrel=1
 pkgdesc="Local headless proxy exposing ChatGPT Codex Responses API as OpenAI/Anthropic/Gemini-compatible endpoints"
 arch=('x86_64')
 url="https://github.com/icebear0828/codex-proxy"
@@ -13,17 +13,11 @@ makedepends=('npm' 'rust')
 backup=()
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "codex-proxy.sh"
-        "codex-proxy.service"
-        "non-stream-backfill-missing-output.patch")
-sha256sums=('e79a414e8142b0a8eef8a6d184196193b96f5a2618008a50aed88685c1923149'
-            'SKIP'
-            'SKIP'
-            'SKIP')
+        "codex-proxy.service")
+sha256sums=('5dda0ee935224de08e4cbc5ca9e416ec47a85a43d674cbd95a1e3a58de58256a'
+            '9a97e0e98d889bc4820bff23c3c57d48037226c8ca577a187286a108a084b90e'
+            '19a107c75d08274c0a08d0a82059f8044a5896e23984dcf33db36bfb3e4d0ac0')
 
-prepare() {
-    cd "$srcdir/$_name-$pkgver"
-    patch -p1 < "$srcdir/non-stream-backfill-missing-output.patch"
-}
 
 build() {
     cd "$srcdir/$_name-$pkgver"
