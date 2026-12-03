@@ -1,0 +1,17 @@
+pkgbase = px0
+	pkgdesc = Review workbench and speed-first IDE built for AI-generated code
+	pkgver = 0.1.21
+	pkgrel = 1
+	url = https://github.com/px0-ai/px0
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	checkdepends = git
+	makedepends = go
+	makedepends = npm
+	depends = glibc
+	conflicts = px0-bin
+	source = px0-0.1.21.tar.gz::https://github.com/px0-ai/px0/archive/refs/tags/v0.1.21.tar.gz
+	b2sums = 644153ed7097a9389bec6c7399fc01d75f277a09ce4f3c8706ce7446ae27f26ad59185d34414223975bfcade23d243b20064f3216acbb44543bf0564f8da84a6
+
+pkgname = px0
