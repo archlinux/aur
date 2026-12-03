@@ -15,7 +15,7 @@
 # binary version of this package (-bin): github.com/noahvogt/ungoogled-chromium-xdg-bin-aur
 
 pkgname=ungoogled-chromium-xdg
-pkgver=158.0.8127.88
+pkgver=158.0.8127.107
 pkgrel=1
 _launcher_ver=8
 _manual_clone=0
@@ -121,9 +121,9 @@ source=(https://commondatastorage.googleapis.com/chromium-browser-official/chrom
         glibc-2.42-baud-rate-fix.patch
         # ungoogled-chromium-xdg patches
         no-omnibox-suggestion-autocomplete.patch)
-sha256sums=('76f5aa94996e31a59b9aa01944c5bdc181043ff58553aff572f9d5750acd326d'
+sha256sums=('660ab903396da3b8fbcbf3a19cc14843ba50925aeb4a2ec9d7d0885cfa94d6a6'
             '6f60a697f75ca68cdcfa91c82f40d5975370ee1633b2b6b845c21578e3f83f14'
-            'c02190304095cd790c729d6069ecf9a43b48123efe5d93ae46489ef71459da57'
+            'e69fbb3e10a989a8f30aba9c1f204994843bda9457fe985ef78210b97e2cf51c'
             '213e50f48b67feb4441078d50b0fd431df34323be15be97c55302d3fdac4483a'
             '11a96ffa21448ec4c63dd5c8d6795a1998d8e5cd5a689d91aea4d2bdd13fb06e'
             '4fc040a0656a0a524dd8ad090cd129fc5b6cb21adcc66be82080165789e8c13e'
