@@ -4,7 +4,7 @@ _pkgname=bounce
 # Tracks the newest published release artifact, which is not necessarily the
 # newest tag: this repackages the .deb from the GitHub release, so it can only
 # move once `make linux-debian-release` has been run and uploaded.
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="A metadata-protecting distributed group chat application"
 arch=('x86_64')
@@ -37,7 +37,7 @@ options=(!debug !strip)
 # it if that file ever changes.
 source=("${_pkgname}-${pkgver}.deb::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}.deb"
         "LICENSE")
-sha256sums=('04ccced97fb8c844ce46da45b4f127281cdf0b27bf7456ec0d4d3c1d08653c15'
+sha256sums=('e16db4202305672ba53541087bcaaa04758f087f6ad88f185f4fd721391eb37d'
             'e52465d21d1b91e02357470ae262725b8f73d7ecc271a8d1ed7ff2e49f3bc6dc')
 # makepkg recognises .deb and unpacks the outer ar archive itself, which just
 # leaves control.tar/data.tar lying in $srcdir for prepare() to unpack again.
