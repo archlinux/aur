@@ -1,7 +1,7 @@
 # Maintainer: Hao Long <aur@esd.cc>
 
 pkgname=naabu
-pkgver=2.7.0
+pkgver=2.8.0
 pkgrel=2
 pkgdesc="A fast port scanner written in go with focus on reliability and simplicity"
 arch=("x86_64" "i686")
@@ -10,7 +10,7 @@ license=("MIT")
 depends=("libpcap")
 makedepends=("go")
 source=("$pkgname-$pkgver.tar.gz::https://github.com/projectdiscovery/naabu/archive/v${pkgver}.tar.gz")
-b2sums=('d45d37ab270d203415c4b4b5c7a0927f712bb1ba4bbd9064c51df198f991fb64da79726d5d35b1250b0a6e15b74505ecfa08649edb65ed83838bcc096cb34f12')
+b2sums=('88da43251dcb4008ab7379e5f2e499683ede56ce72633698cb0a8bf1097dfa3f30515002c287275945af6b86c19193b71b5a3044a8e63d1bff285dd84c30940f')
 
 build() {
   cd ${pkgname}-${pkgver}/cmd/${pkgname}
