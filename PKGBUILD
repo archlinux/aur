@@ -1,11 +1,11 @@
 # Maintainer: Chris Billington <chrisjbillington@gmail.com>
 _pkgname=linux-hardened
-_pkgver=7.3.6.hardened1
-_kernver=7.3.6
+_pkgver=7.3.7.hardened1
+_kernver=7.3.7
 _hardenedver=hardened1
-_pkgrel=2
+_pkgrel=1
 pkgbase="${_pkgname}-versioned-bin"
-_KERNNAME=7.3.6-hardened1-2-hardened
+_KERNNAME=7.3.7-hardened1-1-hardened
 _versioned_pkgname="linux${_pkgver}-${_pkgrel}-hardened"
 pkgname=("${_pkgname}-versioned-bin"
          "${_pkgname}-versioned-headers-bin"
@@ -21,9 +21,9 @@ arch=(x86_64)
 license=(GPL2)
 options=('!strip')
 
-_kernpkg=linux-hardened-7.3.6.hardened1-2-x86_64.pkg.tar.zst
-_headerspkg=linux-hardened-headers-7.3.6.hardened1-2-x86_64.pkg.tar.zst
-_docspkg=linux-hardened-docs-7.3.6.hardened1-2-x86_64.pkg.tar.zst
+_kernpkg=linux-hardened-7.3.7.hardened1-1-x86_64.pkg.tar.zst
+_headerspkg=linux-hardened-headers-7.3.7.hardened1-1-x86_64.pkg.tar.zst
+_docspkg=linux-hardened-docs-7.3.7.hardened1-1-x86_64.pkg.tar.zst
 
 source=("https://archive.archlinux.org/packages/.all/${_kernpkg}"
         "https://archive.archlinux.org/packages/.all/${_headerspkg}"
@@ -31,9 +31,9 @@ source=("https://archive.archlinux.org/packages/.all/${_kernpkg}"
 
 noextract=("${source[@]##*/}")
 
-sha256sums=('6adfc4558c8a5a98b08dfadcc0c4343533056068bc71f19398dcc7b7e6985fd3'
-            'a630f59c8816076b71422fce9d794253712b6b12622cd542884b204b2e207b37'
-            '2efec607e7a1073d9df1f993527fbfed6cfffa78f542fb574ccaeb8c726b307a')
+sha256sums=('8661c589f320851c8dd4bb3cdb6597007c304fd08a7aeb9c82e99aaabf828190'
+            '7fc49cd87815bd711c17856dee0959f60b6dd10a7d325c66ab98e11152a615fa'
+            '5f14897d2e8a6c2a73c5f8f8544eeb5c7ec1157f38806cc2fce030dca8158c55')
 
 package_linux-hardened-versioned-bin() {
   pkgdesc="Metapackage depending on ${_versioned_pkgname}-bin"  
@@ -51,7 +51,7 @@ package_linux-hardened-versioned-docs-bin() {
   depends=("${_versioned_pkgname}-docs-bin")
 }
 
-package_linux7.3.6.hardened1-2-hardened-bin() {
+package_linux7.3.7.hardened1-1-hardened-bin() {
   pkgdesc="The Security-Hardened Linux kernel and modules, version ${_KERNNAME}"
   depends=(coreutils
            initramfs
@@ -71,7 +71,7 @@ package_linux7.3.6.hardened1-2-hardened-bin() {
   sed -ic "s/${_pkgname}/${_KERNNAME}/" "${pkgdir}/usr/lib/modules/${_KERNNAME}/pkgbase"
 }
 
-package_linux7.3.6.hardened1-2-hardened-headers-bin() {
+package_linux7.3.7.hardened1-1-hardened-headers-bin() {
   pkgdesc="Headers and scripts for building modules for the Security-Hardened Linux kernel ${_KERNNAME}"
   depends=(binutils
            glibc
@@ -89,7 +89,7 @@ package_linux7.3.6.hardened1-2-hardened-headers-bin() {
   mv "${pkgdir}/usr/src/"{"${_pkgname}","${_versioned_pkgname}"}
 }
 
-package_linux7.3.6.hardened1-2-hardened-docs-bin() {
+package_linux7.3.7.hardened1-1-hardened-docs-bin() {
   pkgdesc="Documentation for the Security-Hardened Linux kernel ${_KERNNAME}"
   conflicts=("${_pkgname}-docs")
   tar -xf "${_docspkg}" -C "${pkgdir}"

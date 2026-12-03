@@ -1,36 +1,36 @@
 pkgbase = linux-hardened-versioned-bin
 	pkgdesc = The Security-Hardened Linux kernel and modules | repackaged with a unique package name for each version
-	pkgver = 7.3.6.hardened1
-	pkgrel = 2
+	pkgver = 7.3.7.hardened1
+	pkgrel = 1
 	url = https://github.com/anthraxx/linux-hardened
 	arch = x86_64
 	license = GPL2
-	noextract = linux-hardened-7.3.6.hardened1-2-x86_64.pkg.tar.zst
-	noextract = linux-hardened-headers-7.3.6.hardened1-2-x86_64.pkg.tar.zst
-	noextract = linux-hardened-docs-7.3.6.hardened1-2-x86_64.pkg.tar.zst
+	noextract = linux-hardened-7.3.7.hardened1-1-x86_64.pkg.tar.zst
+	noextract = linux-hardened-headers-7.3.7.hardened1-1-x86_64.pkg.tar.zst
+	noextract = linux-hardened-docs-7.3.7.hardened1-1-x86_64.pkg.tar.zst
 	options = !strip
-	source = https://archive.archlinux.org/packages/.all/linux-hardened-7.3.6.hardened1-2-x86_64.pkg.tar.zst
-	source = https://archive.archlinux.org/packages/.all/linux-hardened-headers-7.3.6.hardened1-2-x86_64.pkg.tar.zst
-	source = https://archive.archlinux.org/packages/.all/linux-hardened-docs-7.3.6.hardened1-2-x86_64.pkg.tar.zst
-	sha256sums = 6adfc4558c8a5a98b08dfadcc0c4343533056068bc71f19398dcc7b7e6985fd3
-	sha256sums = a630f59c8816076b71422fce9d794253712b6b12622cd542884b204b2e207b37
-	sha256sums = 2efec607e7a1073d9df1f993527fbfed6cfffa78f542fb574ccaeb8c726b307a
+	source = https://archive.archlinux.org/packages/.all/linux-hardened-7.3.7.hardened1-1-x86_64.pkg.tar.zst
+	source = https://archive.archlinux.org/packages/.all/linux-hardened-headers-7.3.7.hardened1-1-x86_64.pkg.tar.zst
+	source = https://archive.archlinux.org/packages/.all/linux-hardened-docs-7.3.7.hardened1-1-x86_64.pkg.tar.zst
+	sha256sums = 8661c589f320851c8dd4bb3cdb6597007c304fd08a7aeb9c82e99aaabf828190
+	sha256sums = 7fc49cd87815bd711c17856dee0959f60b6dd10a7d325c66ab98e11152a615fa
+	sha256sums = 5f14897d2e8a6c2a73c5f8f8544eeb5c7ec1157f38806cc2fce030dca8158c55
 
 pkgname = linux-hardened-versioned-bin
-	pkgdesc = Metapackage depending on linux7.3.6.hardened1-2-hardened-bin
-	depends = linux7.3.6.hardened1-2-hardened-bin
+	pkgdesc = Metapackage depending on linux7.3.7.hardened1-1-hardened-bin
+	depends = linux7.3.7.hardened1-1-hardened-bin
 	optdepends = grub-hook: to run grub-mkconfig when kernels are added/removed
 
 pkgname = linux-hardened-versioned-headers-bin
-	pkgdesc = Metapackage depending on linux7.3.6.hardened1-2-hardened-headers-bin
-	depends = linux7.3.6.hardened1-2-hardened-headers-bin
+	pkgdesc = Metapackage depending on linux7.3.7.hardened1-1-hardened-headers-bin
+	depends = linux7.3.7.hardened1-1-hardened-headers-bin
 
 pkgname = linux-hardened-versioned-docs-bin
-	pkgdesc = Metapackage depending on linux7.3.6.hardened1-2-hardened-docs-bin
-	depends = linux7.3.6.hardened1-2-hardened-docs-bin
+	pkgdesc = Metapackage depending on linux7.3.7.hardened1-1-hardened-docs-bin
+	depends = linux7.3.7.hardened1-1-hardened-docs-bin
 
-pkgname = linux7.3.6.hardened1-2-hardened-bin
-	pkgdesc = The Security-Hardened Linux kernel and modules, version 7.3.6-hardened1-2-hardened
+pkgname = linux7.3.7.hardened1-1-hardened-bin
+	pkgdesc = The Security-Hardened Linux kernel and modules, version 7.3.7-hardened1-1-hardened
 	depends = coreutils
 	depends = initramfs
 	depends = kmod
@@ -45,8 +45,8 @@ pkgname = linux7.3.6.hardened1-2-hardened-bin
 	provides = WIREGUARD-MODULE
 	conflicts = linux-hardened
 
-pkgname = linux7.3.6.hardened1-2-hardened-headers-bin
-	pkgdesc = Headers and scripts for building modules for the Security-Hardened Linux kernel 7.3.6-hardened1-2-hardened
+pkgname = linux7.3.7.hardened1-1-hardened-headers-bin
+	pkgdesc = Headers and scripts for building modules for the Security-Hardened Linux kernel 7.3.7-hardened1-1-hardened
 	depends = binutils
 	depends = glibc
 	depends = libelf
@@ -59,6 +59,6 @@ pkgname = linux7.3.6.hardened1-2-hardened-headers-bin
 	provides = LINUX-HEADERS
 	conflicts = linux-hardened-headers
 
-pkgname = linux7.3.6.hardened1-2-hardened-docs-bin
-	pkgdesc = Documentation for the Security-Hardened Linux kernel 7.3.6-hardened1-2-hardened
+pkgname = linux7.3.7.hardened1-1-hardened-docs-bin
+	pkgdesc = Documentation for the Security-Hardened Linux kernel 7.3.7-hardened1-1-hardened
 	conflicts = linux-hardened-docs
