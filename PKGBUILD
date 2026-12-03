@@ -3,7 +3,7 @@
 
 _arch=x86_64
 pkgname=android-google-apis-${_arch/_/-}-system-image
-pkgver=37.0_r06
+pkgver=37.0_r08
 pkgrel=1
 pkgdesc="Android with Google APIs ${_arch} Atom System Image, latest API"
 arch=('any')
@@ -14,8 +14,8 @@ conflicts=("${pkgname}-${pkgver/_*/}")
 options=('!strip' '!debug')
 source=("https://dl.google.com/android/repository/sys-img/google_apis/${_arch}-${pkgver}.zip"
         "package.xml")
-sha256sums=('43f1d4eadf9117a505bbd815704ac5d9aaf4c7ce61c9d99f66305245ce00a191'
-            'b43c39e789485027540a18777884a64adbb1b18a2756803a40b96ec1d1f8c745')
+sha256sums=('75ed072b88f9bb7edde0e3d22427deddbdad8be168b058a79269b55de40f6f25'
+            'eaa32c775da3293e3c995bb98819b9bddaad7787ff3c3708911cea745ea72724')
 
 prepare() {
   # Fix permissions
