@@ -1,7 +1,7 @@
 # Maintainer: Sync1211 <dpf12110@gmail.com>
 pkgname=owovrc-cli
 pkgver=beta8
-pkgrel=1
+pkgrel=2
 pkgdesc="Yet another VRChat integration for the OWO Skin haptic vest."
 arch=('x86_64')
 url="https://github.com/sync1211/owoskin-vrc"
@@ -12,7 +12,7 @@ makedepends=('git' 'dotnet-sdk-10.0')
 provides=('OWOVRC.CLI')
 conflicts=('owovrc-cli-bin')
 source=(
-  "git+$url.git#tag=V1.0-beta7"
+  "git+$url.git#tag=V1.0-beta8"
   'owovrc-cli.desktop'
   'owovrc-256x256.png'
   'owovrc-128x128.png'
