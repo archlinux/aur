@@ -1,6 +1,6 @@
 pkgbase = titus-bin
 	pkgdesc = High-performance secrets scanner with 400+ detection rules with live credential validation
-	pkgver = 1.3.0
+	pkgver = 1.3.1
 	pkgrel = 1
 	url = https://github.com/praetorian-inc/titus
 	arch = x86_64
@@ -9,13 +9,13 @@ pkgbase = titus-bin
 	provides = titus
 	conflicts = titus
 	options = !strip
-	source = README-1.3.0.md::https://raw.githubusercontent.com/praetorian-inc/titus/v1.3.0/README.md
-	source = LICENSE-1.3.0::https://raw.githubusercontent.com/praetorian-inc/titus/v1.3.0/LICENSE
+	source = README-1.3.1.md::https://raw.githubusercontent.com/praetorian-inc/titus/v1.3.1/README.md
+	source = LICENSE-1.3.1::https://raw.githubusercontent.com/praetorian-inc/titus/v1.3.1/LICENSE
 	sha256sums = 598440ff277db5c5aa2f16a51defb18871ce44bb0b219186ff8a026edf804f69
 	sha256sums = c79772859956ceea1389d4f13fc6791d66cf67057cdfda13e137f7e4fe1e5b08
-	source_x86_64 = titus-x86_64-1.3.0::https://github.com/praetorian-inc/titus/releases/download/v1.3.0/titus-linux-amd64
-	sha256sums_x86_64 = 74c665b8222501793e9399052c4c4b6ffb3ecee1cd83a78950c759b2112fdabc
-	source_aarch64 = titus-aarch64-1.3.0::https://github.com/praetorian-inc/titus/releases/download/v1.3.0/titus-linux-arm64
-	sha256sums_aarch64 = 12edf39b68d2e22c35c4931837a3c08fc95d2d626281d84b1fcbdd1c5429ca21
+	source_x86_64 = titus-x86_64-1.3.1::https://github.com/praetorian-inc/titus/releases/download/v1.3.1/titus-linux-amd64
+	sha256sums_x86_64 = 7c4a99b11cd94a02cf730711e82d69af3e6028a1a6fe3cc165ec7c93bf170792
+	source_aarch64 = titus-aarch64-1.3.1::https://github.com/praetorian-inc/titus/releases/download/v1.3.1/titus-linux-arm64
+	sha256sums_aarch64 = 75ae586061152cbcb38b164258194aba3400f8f4461d99c9e9604f5296db5b7f
 
 pkgname = titus-bin
