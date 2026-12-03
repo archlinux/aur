@@ -1,8 +1,8 @@
 # Maintainer: Braulio Oliveira <brauliobo@gmail.com>
 pkgname=pg_search
-pkgver=0.26.8
+pkgver=0.27.1
 pkgrel=1
-_pgrxver=0.19.3
+_pgrxver=0.20.1
 pkgdesc='ParadeDB full-text search and BM25 ranking extension for PostgreSQL, powered by Tantivy'
 arch=('x86_64')
 url='https://github.com/paradedb/paradedb'
@@ -12,8 +12,8 @@ makedepends=('rust' 'clang' 'llvm' 'lld')
 options=('!lto' '!debug')
 source=("paradedb-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "cargo-pgrx-$_pgrxver.crate::https://static.crates.io/crates/cargo-pgrx/cargo-pgrx-$_pgrxver.crate")
-sha256sums=('0dbcdb37c3f5940520c2e737106f0b9c5b6604aa9e88fd8915d3fe21b5d3955f'
-            '63418c536503020a9e79c20fd8a33c1b84814fbcb262f684d1b11b9adc7e628a')
+sha256sums=('321c185a3c9e1327350f5027da7718a8a76647761b2c202b1b2d082725bc9aa6'
+            '7824ce76094cd2dbc015e15b87d50c319c703e924a88ee3575dc963f41c53016')
 
 _env() {
   export CARGO_HOME="$srcdir/cargo-home" PGRX_HOME="$srcdir/pgrx-home" RUSTUP_TOOLCHAIN=stable CARGO_BUILD_JOBS=4
