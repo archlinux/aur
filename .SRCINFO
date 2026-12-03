@@ -1,7 +1,7 @@
 pkgbase = sarbs-dotfiles-git
-	pkgdesc = Sergi's Dotfiles als /etc/skel-Vorlage für neue Nutzer (Teil von SARBS)
-	pkgver = 2026.08.31.r199.g4db1c1c
-	pkgrel = 2
+	pkgdesc = Sergi's Dotfiles als (Teil von SARBS)
+	pkgver = 2026.09.06.r200.gd4c4b9d
+	pkgrel = 1
 	url = https://codeberg.org/Sergius/dotfiles
 	install = sarbs-dotfiles-git.install
 	arch = any

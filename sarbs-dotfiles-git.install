@@ -1,12 +1,18 @@
-## 2026-09-06  SARBS
+## 2026-09-11  SARBS
 
 post_install() {
-  printf ':: sarbs-dotfiles-git: Die Dotfiles liegen in /usr/share/sarbs-dotfiles.\n'
-  printf ':: Bei Bedarf können sie mit dem Skript „dotfiles-sarbs" aufgespielt werden.\n'
+  printf ':: sarbs-dotfiles-git: Die Dotfiles liegen als Vorlage in /etc/skel.\n'
+  printf ':: Neue Nutzer (z. B. „useradd -m“) erhalten sie automatisch ins\n'
+  printf ':: Home-Verzeichnis kopiert.\n'
 }
 
 post_upgrade() {
-  printf ':: sarbs-dotfiles-git: Die Dotfiles wurden aktualisiert.\n'
-  printf ':: Bei Bedarf als Nutzer „dotfiles-sarbs" ausführen, um die neuen\n'
-  printf ':: Dotfiles aufzuspielen.\n'
+  printf ':: sarbs-dotfiles-git: Die Dotfiles in /etc/skel wurden aktualisiert.\n'
+  printf ':: Bestehende Home-Verzeichnisse bleiben unverändert; nur neu\n'
+  printf ':: angelegte Nutzer erhalten den aktuellen Stand.\n'
+}
+
+post_remove() {
+  printf ':: sarbs-dotfiles-git: /etc/skel wurde wieder bereinigt.\n'
+  printf ':: Bestehende Home-Verzeichnisse bleiben unverändert.\n'
 }
