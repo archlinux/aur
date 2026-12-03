@@ -1,17 +1,21 @@
 pkgbase = powerjoular
-	pkgdesc = PowerJoular allows monitoring power consumption of multiple platforms and processes
-	pkgver = latest
+	pkgdesc = Monitor the power consumption of platforms, processes and applications
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://github.com/joular/powerjoular
-	arch = any
+	arch = x86_64
+	arch = aarch64
+	arch = armv7h
 	license = GPL-3.0-only
-	depends = git
-	depends = gcc-ada
-	depends = gprbuild
-	depends = xmlada
-	depends = libgpr
-	provides = powerjoular
-	source = git+https://github.com/joular/powerjoular
+	makedepends = gcc-ada
+	makedepends = gprbuild
+	makedepends = git
+	depends = glibc
+	source = powerjoular::git+https://github.com/joular/powerjoular.git#tag=2.0.0
+	source = joularcore::git+https://github.com/joular/joularcore.git#tag=0.1.1
+	source = cpuload::git+https://github.com/joular/cpuload.git#tag=0.1.0
+	sha256sums = SKIP
+	sha256sums = SKIP
 	sha256sums = SKIP
 
 pkgname = powerjoular
