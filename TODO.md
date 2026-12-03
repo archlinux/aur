@@ -1,0 +1,3 @@
+- [ ] install message. Extract from source justfile?
+- [ ] config file handling. Path: `~/.config/cosmic/io.github.nwxnw.cosmic-ext-connected`
+- [ ] "-bin" subpackage
