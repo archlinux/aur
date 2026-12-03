@@ -1,6 +1,6 @@
 pkgbase = thermalright-trcc
 	pkgdesc = Thermalright LCD/LED Control Center for Linux (unofficial AUR package)
-	pkgver = 9.12.4
+	pkgver = 9.12.7
 	pkgrel = 1
 	url = https://github.com/Lexonight1/thermalright-trcc-linux
 	arch = any
@@ -39,7 +39,7 @@ pkgbase = thermalright-trcc
 	optdepends = ffmpeg: Video playback and audio capture
 	optdepends = smartmontools: Disk health sensors
 	conflicts = thermalright-trcc-git
-	source = thermalright-trcc-linux-9.12.4.tar.gz::https://github.com/Lexonight1/thermalright-trcc-linux/archive/refs/tags/v9.12.4.tar.gz
-	sha256sums = 6bf0828b1adf02120e4390da601178963fc7386bbbc931595e7940dd5a5c1ce9
+	source = thermalright-trcc-linux-9.12.7.tar.gz::https://github.com/Lexonight1/thermalright-trcc-linux/archive/refs/tags/v9.12.7.tar.gz
+	sha256sums = d457bd42fc138b3420c32ffb480e0f2083c79fde2cc765fb1483fd1ae56a3b22
 
 pkgname = thermalright-trcc
