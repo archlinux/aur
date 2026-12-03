@@ -26,7 +26,7 @@ _source_name="${pkgname}_${pkgver}_amd64"
 source=(
   "${_source_name}.deb::https://github.com/Andrew-AI-JR/Desktop-Releases/releases/download/v${pkgver}/${_source_name}.deb"
 )
-sha256sums=('540a79bfdc559d5656140faba12aa52d893f19e99418d3f6434b269c95112053')
+sha256sums=('77aa3d09ee557146c843391e35e484cf83405987f289d5b22b93557e7b87c28d')
 
 prepare() {
   bsdtar -xf "${_source_name}.deb"
