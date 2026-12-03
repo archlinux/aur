@@ -1,7 +1,7 @@
 # Maintainer: prankstr <prankstr@users.noreply.github.com>
 # Keep depends/optdepends/options in sync across vibepanel, vibepanel-bin, and vibepanel-git.
 pkgname=vibepanel
-pkgver=0.17.2
+pkgver=0.18.0
 pkgrel=1
 pkgdesc="A GTK4 panel for Wayland with notifications, OSD, and quick settings"
 arch=('x86_64' 'aarch64')
@@ -18,7 +18,7 @@ optdepends=('power-profiles-daemon: power profile switching in battery popover'
 options=(!lto !debug)
 conflicts=('vibepanel-bin' 'vibepanel-git')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/prankstr/vibepanel/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('999375815359fe984447e0a1129a13ecf2d45031e06194f47f8e885424abb96b')
+sha256sums=('cfed06702174c9346be12c9d640f1a8fd65b8c2947f83f2696462a1e6fb9d579')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
