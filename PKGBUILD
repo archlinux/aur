@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=frontier-bin
-pkgver=0.122.1
+pkgver=0.122.2
 pkgrel=1
 pkgdesc="User management platform for identity, access and billing"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/frontier_Linux_x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/frontier_Linux_arm64.tar.gz")
-sha256sums_x86_64=('4a5b38143116757e50b3a20d1ba499d04760db3fceb5bb5da3bdae392e142e26')
-sha256sums_aarch64=('b1cb761604912926f996af0aa6d5954ec733acc9e1b7c10e0c1fcf8613735afe')
+sha256sums_x86_64=('7f83518b27401fc2352ed331a3a46b74d357549dcf7d1c0277c2e09b8e9bec0e')
+sha256sums_aarch64=('3e21a07b5c2b25c1e930ce99b7eed7065318180bccfa3479793a2c8490f920c9')
 
 package() {
   install -Dm755 "frontier" "${pkgdir}/usr/bin/frontier"
