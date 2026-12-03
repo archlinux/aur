@@ -1,5 +1,5 @@
 pkgname=strength-coach-for-garmin
-pkgver=5.7.3
+pkgver=5.7.4
 pkgrel=1
 pkgdesc='Sync your devices and track your strength training'
 arch=('x86_64')
