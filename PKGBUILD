@@ -2,7 +2,7 @@
 
 pkgname="network-sandbox-engine"
 pkgver=2.8.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A Linux engine for deterministic nftables firewall testing inside isolated network namespaces"
 
 _git_author="onyks-os"
@@ -23,8 +23,8 @@ url="${_url_github}"
 
 provides=("${_execname}")
 
-makedepends=('python-setuptools' 'python-build' 'python-installer' 'python-wheel' 'python-hatchling')
-depends=('nftables' 'python' 'python-typing_extensions' 'python-pydantic' 'python-yaml' 'python-scapy')
+makedepends=('python-setuptools' 'python-build' 'python-installer')
+depends=('nftables' 'iproute2' 'util-linux' 'python' 'python-typing_extensions' 'python-pydantic' 'python-yaml' 'python-scapy')
 optdepends=()
 
 source=("git+${_url_github}.git#tag=${_git_version}")
@@ -47,7 +47,7 @@ package() {
 	# cd "${srcdir}/${_pypi_package}-${_pypi_version}/" || exit
 	# cd "${srcdir}/${_git_name}-${_git_version#v}/" || exit
 
-	# Use python-installer to extract the wheel built in the previous step and place its contents (the Python code and the 'ttp' executable command) into $pkgdir.
+	# Use python-installer to extract the wheel built in the previous step and place its contents (the Python code and the 'nse-runner' executable command) into $pkgdir.
 	python -m installer --destdir="${pkgdir}" dist/*.whl
 
 	# Install some examples.
