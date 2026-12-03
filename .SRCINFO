@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-bin
 	pkgdesc = Fast, Private & Safe Web Browser from Mozilla — Nightly Build (en-US)
-	pkgver = 163.0a1.20261202.095609
+	pkgver = 163.0a1.20261203.124804
 	pkgrel = 1
 	url = https://www.mozilla.org/en-US/firefox/nightly
 	arch = x86_64
@@ -29,13 +29,13 @@ pkgbase = firefox-nightly-bin
 	validpgpkeys = 14F26682D0916CDD81E37B6D61B7B526D98F0353
 	sha512sums = 320659477fc3319db4b73492aa6ce39c3a5dbc4ab8adc27440cb1e7ab69dad2cea83a57d7cd77eebfe833fb8a48c7e021bdca851f1be4840fae292afdba96664
 	sha512sums = 5ed67bde39175d4d10d50ba5b12063961e725e94948eadb354c0588b30d3f97d2178b66c1af466a6e7bd208ab694227a1391c4141f88d3da1a1178454eba5308
-	source_x86_64 = 20261202-095609-firefox-163.0a1.en-US.linux-x86_64.tar.xz::https://ftp.mozilla.org/pub/firefox/nightly/2026/12/2026-12-02-09-56-09-mozilla-central/firefox-163.0a1.en-US.linux-x86_64.tar.xz
-	source_x86_64 = 20261202-095609-firefox-163.0a1.en-US.linux-x86_64.tar.xz.asc::https://ftp.mozilla.org/pub/firefox/nightly/2026/12/2026-12-02-09-56-09-mozilla-central/firefox-163.0a1.en-US.linux-x86_64.tar.xz.asc
-	sha512sums_x86_64 = d3f67f5d85c2d525dc28edd84f8ad5366cbfd9662d56cb22639ecdda7ad905ecce90c9c3d2d14fe8a972800418de0051a552a5e7d8fb3b997b6edc429dec453e
+	source_x86_64 = 20261203-124804-firefox-163.0a1.en-US.linux-x86_64.tar.xz::https://ftp.mozilla.org/pub/firefox/nightly/2026/12/2026-12-03-12-48-04-mozilla-central/firefox-163.0a1.en-US.linux-x86_64.tar.xz
+	source_x86_64 = 20261203-124804-firefox-163.0a1.en-US.linux-x86_64.tar.xz.asc::https://ftp.mozilla.org/pub/firefox/nightly/2026/12/2026-12-03-12-48-04-mozilla-central/firefox-163.0a1.en-US.linux-x86_64.tar.xz.asc
+	sha512sums_x86_64 = f172b6015b2bfc882c9b4a6a2ed527eddd761f18c8caaf0aacc77865992e7793930d9169ca506d7913cc2c6edd2f25815e1f9ece4bf7f0c187e57bb8bd6e14b6
 	sha512sums_x86_64 = SKIP
-	source_aarch64 = 20261202-095609-firefox-163.0a1.en-US.linux-aarch64.tar.xz::https://ftp.mozilla.org/pub/firefox/nightly/2026/12/2026-12-02-09-56-09-mozilla-central/firefox-163.0a1.en-US.linux-aarch64.tar.xz
-	source_aarch64 = 20261202-095609-firefox-163.0a1.en-US.linux-aarch64.tar.xz.asc::https://ftp.mozilla.org/pub/firefox/nightly/2026/12/2026-12-02-09-56-09-mozilla-central/firefox-163.0a1.en-US.linux-aarch64.tar.xz.asc
-	sha512sums_aarch64 = 0bcd00e8d603fdfd14754d017ee802c793451e2de7cd965cf41fb0cd114becc7f4906a18c656832b38a328d40ebfe404b7d1aca2d8425b6f014b9ac9a74a5deb
+	source_aarch64 = 20261203-124804-firefox-163.0a1.en-US.linux-aarch64.tar.xz::https://ftp.mozilla.org/pub/firefox/nightly/2026/12/2026-12-03-12-48-04-mozilla-central/firefox-163.0a1.en-US.linux-aarch64.tar.xz
+	source_aarch64 = 20261203-124804-firefox-163.0a1.en-US.linux-aarch64.tar.xz.asc::https://ftp.mozilla.org/pub/firefox/nightly/2026/12/2026-12-03-12-48-04-mozilla-central/firefox-163.0a1.en-US.linux-aarch64.tar.xz.asc
+	sha512sums_aarch64 = 57b0c5a0dc799de52b9ffcdac40c9b7139fd00ef9e7b4a5f4098c307c078157a8c63b950e0d55ae5403f6ea14553880400098e2645bc56a55e8fcc3c983495e3
 	sha512sums_aarch64 = SKIP
 
 pkgname = firefox-nightly-bin
