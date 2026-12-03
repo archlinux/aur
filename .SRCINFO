@@ -1,0 +1,23 @@
+pkgbase = risingwave-bin
+	pkgdesc = Postgres-compatible streaming database for real-time event processing
+	pkgver = 3.1.2
+	pkgrel = 1
+	url = https://github.com/risingwavelabs/risingwave
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	provides = risingwave
+	conflicts = risingwave
+	options = !strip
+	options = !debug
+	source = risingwave-3.1.2-LICENSE::https://raw.githubusercontent.com/risingwavelabs/risingwave/v3.1.2/LICENSE
+	sha256sums = 43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1
+	source_x86_64 = risingwave-3.1.2-x86_64.tar.gz::https://github.com/risingwavelabs/risingwave/releases/download/v3.1.2/risingwave-v3.1.2-x86_64-unknown-linux.tar.gz
+	sha256sums_x86_64 = a0a41b9d048b12ed9342af38986eb0aca9fbf3538140a225288dbf29946d5ad6
+	source_aarch64 = risingwave-3.1.2-aarch64.tar.gz::https://github.com/risingwavelabs/risingwave/releases/download/v3.1.2/risingwave-v3.1.2-aarch64-unknown-linux.tar.gz
+	sha256sums_aarch64 = 7e9e64b30671bcfdd311b4192d78589fbb1b97b9280b127bf4859c121d30ca32
+
+pkgname = risingwave-bin
