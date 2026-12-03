@@ -1,7 +1,7 @@
 pkgbase = nemo-speech-vulkan-bin
 	pkgdesc = Native speech recognition, synthesis, and translation with Vulkan support
-	pkgver = 0.3.0
-	pkgrel = 3
+	pkgver = 0.3.1
+	pkgrel = 1
 	url = https://github.com/NVIDIA/NeMo-Speech.cpp
 	arch = x86_64
 	arch = aarch64
@@ -19,13 +19,13 @@ pkgbase = nemo-speech-vulkan-bin
 	optdepends = alsa-lib: microphone capture through ALSA
 	optdepends = libpulse: microphone capture through PulseAudio
 	optdepends = jack: microphone capture through JACK
-	provides = nemo-speech=0.3.0
+	provides = nemo-speech=0.3.1
 	conflicts = nemo-speech
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/NVIDIA/NeMo-Speech.cpp/releases/download/v0.3.0/nemo-speech-0.3.0-linux-x86_64-vulkan.tar.gz
-	sha256sums_x86_64 = 2a8b2ca4610b6ea5d659ba10794526f6e5a77fb1623d52c35272a9fd1f74abac
-	source_aarch64 = https://github.com/NVIDIA/NeMo-Speech.cpp/releases/download/v0.3.0/nemo-speech-0.3.0-linux-aarch64-vulkan.tar.gz
-	sha256sums_aarch64 = 0de233655dd579117f8f0cfd6c9dc77fe53bf11673cc44b5c42017a1fb2b8140
+	source_x86_64 = https://github.com/NVIDIA/NeMo-Speech.cpp/releases/download/v0.3.1/nemo-speech-0.3.1-linux-x86_64-vulkan.tar.gz
+	sha256sums_x86_64 = 8a115b509211dddd23d1fea56cb01c1cb6a869d1f4e198ba67bc8ac3d547d0d6
+	source_aarch64 = https://github.com/NVIDIA/NeMo-Speech.cpp/releases/download/v0.3.1/nemo-speech-0.3.1-linux-aarch64-vulkan.tar.gz
+	sha256sums_aarch64 = 7427945a496e7879c9e1f8d459311f4a9fccdd6a4730d28e7288476dd7133550
 
 pkgname = nemo-speech-vulkan-bin
