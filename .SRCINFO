@@ -1,0 +1,20 @@
+pkgbase = x86-simd-sort-git
+	pkgdesc = C++ template library for high performance SIMD based sorting algorithms
+	pkgver = 8.0.r0.ga96a61d
+	pkgrel = 1
+	url = https://github.com/numpy/x86-simd-sort
+	arch = i686
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = git
+	makedepends = meson
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	provides = x86-simd-sort=8.0.r0.ga96a61d
+	provides = libx86simdsortcpp.so
+	conflicts = x86-simd-sort
+	source = git+https://github.com/numpy/x86-simd-sort.git
+	sha256sums = SKIP
+
+pkgname = x86-simd-sort-git
