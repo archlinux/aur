@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=samyama-graph-bin
-pkgver=1.17.0
+pkgver=1.18.0
 pkgrel=1
 pkgdesc="Graph and vector database with OpenCypher and vector search"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/samyama-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/samyama-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('6dec8f9f705cfb47098101bb81e7ea0d2a6ec3945a96e203983422e0601b9ac1')
-sha256sums_aarch64=('90ac723ac7040b2469806bfaf00725997da22f0faab47c60f4db248048a153a7')
+sha256sums_x86_64=('e40c183c1ce3e1471685730ba901851163af363b2b3aa7a197082866a5962bf4')
+sha256sums_aarch64=('b1dddc1a13f4cc98a8d942d10172e36a136ee2783fea40272dde66b7c6fb6228')
 
 package() {
   local _dir
