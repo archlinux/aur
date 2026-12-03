@@ -1,0 +1,20 @@
+pkgbase = xbox-cli-bin
+	pkgdesc = Official Xbox CLI to build, release and operate Xbox games from the terminal
+	pkgver = 0.6.1
+	pkgrel = 1
+	url = https://github.com/xbox/cli
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = icu
+	depends = libgcc
+	depends = libstdc++
+	depends = openssl
+	provides = xbox-cli
+	conflicts = xbox-cli
+	options = !strip
+	options = !debug
+	source_x86_64 = xbox-cli-0.6.1-x86_64.zip::https://github.com/xbox/cli/releases/download/v0.6.1/xbox-linux-x64.zip
+	sha256sums_x86_64 = 060564ba608c7b59edbe8ea443232d11e1cec060ac0d3b6e88f421db7b500d14
+
+pkgname = xbox-cli-bin
