@@ -1,0 +1,19 @@
+pkgbase = trout-bin
+	pkgdesc = mIRC-style terminal IRC client that can set up and run its own soju bouncer
+	pkgver = 0.5.8
+	pkgrel = 1
+	url = https://github.com/maxrenaud/trout
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	license = AGPL-3.0-only
+	provides = trout
+	conflicts = trout
+	options = !strip
+	options = !debug
+	source_x86_64 = trout-0.5.8-x86_64.tar.gz::https://github.com/maxrenaud/trout/releases/download/v0.5.8/trout_0.5.8_linux_amd64.tar.gz
+	sha256sums_x86_64 = 28f27590e44ec53d0dab62cf99311c2e927c447a574184eff8782eacafe41af8
+	source_aarch64 = trout-0.5.8-aarch64.tar.gz::https://github.com/maxrenaud/trout/releases/download/v0.5.8/trout_0.5.8_linux_arm64.tar.gz
+	sha256sums_aarch64 = 3f0014f24d03d91f9dc37acf522f8f322e2a3099c4ae3ff147886a2557526eb1
+
+pkgname = trout-bin
