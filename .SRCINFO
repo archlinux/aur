@@ -1,7 +1,7 @@
 pkgbase = caldera-music-beta-bin
 	pkgdesc = Caldera Music headless Plex player daemon (beta channel, prebuilt)
 	pkgver = 1.2.0beta31
-	pkgrel = 1
+	pkgrel = 2
 	url = https://caldera.homes/music/headless/
 	install = caldera-music-beta-bin.install
 	arch = x86_64

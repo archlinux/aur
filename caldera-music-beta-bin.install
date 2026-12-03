@@ -6,5 +6,8 @@ post_install() {
     To keep it running while you are logged out:
       loginctl enable-linger $USER
     Self-updating is not available in this package; upgrade with pacman.
+
+==> The Plexamp web UI is at http://127.0.0.1:32500/
+    (port set by companion.port; see: caldera-music --prefs).
 EOF
 }
