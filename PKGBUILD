@@ -4,7 +4,7 @@
 # build needs an authenticated GitHub Packages token for a private npm dependency,
 # which a clean makepkg chroot has no way to provide.
 pkgname=driftleaf-bin
-pkgver=0.8.4
+pkgver=0.8.5
 pkgrel=1
 pkgdesc="A local-first encrypted notes, graph, and database app"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ source_x86_64=("https://github.com/AetherAssembly/Driftleaf/releases/download/v$
 source_aarch64=("https://github.com/AetherAssembly/Driftleaf/releases/download/v${pkgver}/Driftleaf_${pkgver}_arm64.deb")
 source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/AetherAssembly/Driftleaf/v${pkgver}/LICENSE")
 sha256sums=('8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef')
-sha256sums_x86_64=('1d9e44fba5d8142bcda7a18f1842527fb6787403fa21b548329a777841c54dc7')
-sha256sums_aarch64=('2efe77e75e427fbff6c2c470483443477dc47be4e521a9dcaf8fa2f138d20158')
+sha256sums_x86_64=('b3f1fd2a5a23cea2c019f549e1a691fcd906c96b1846b32fb40567e022fc5baa')
+sha256sums_aarch64=('5d98e87ea678327cda8663c30be6fac534559255222ee857a78c0c7157148a2d')
 
 package() {
   bsdtar -xOf "${srcdir}"/Driftleaf_*.deb data.tar.gz | bsdtar -xf - -C "${pkgdir}"
