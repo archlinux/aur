@@ -8,6 +8,8 @@ pkgdesc="Navicat Premium is a multi-connection database development tool. (Chine
 arch=('x86_64' 'aarch64')
 url='https://www.navicat.com.cn/products/navicat-premium'
 license=('LicenseRef-Navicat')
+# systemd-libs：AppImage 内 libQt6Core/libglib 经 dlopen 加载 libudev，ldd 不显示
+# 但运行时缺失会报 'Failed to load libudev'
 depends=('fontconfig' 'freetype2' 'hicolor-icon-theme' 'systemd-libs')
 conflicts=('navicat' 'navicat-premium' 'navicat17-premium')
 provides=("navicat=$pkgver")
