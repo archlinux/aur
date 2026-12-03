@@ -1,7 +1,7 @@
 pkgbase = kt5-bin
 	pkgdesc = Программа для управления калибраторами температуры серии КТ-5 производства ООО ИзТех
 	pkgver = 2.0.43
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.iztech.ru
 	arch = x86_64
 	license = custom
@@ -14,6 +14,6 @@ pkgbase = kt5-bin
 	options = strip
 	options = !debug
 	source = https://www.iztech.ru/content/files/app/kt5-bin-linux-x86_64.tar.gz
-	md5sums = 6a461b2846cb0972e00b8a4c5d9b561a
+	md5sums = e73d2fdab7dc08de2984598da0f7e59e
 
 pkgname = kt5-bin
