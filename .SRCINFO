@@ -1,0 +1,15 @@
+pkgbase = czg
+	pkgdesc = Interactive Commitizen CLI for writing conventional commit messages
+	pkgver = 1.14.1
+	pkgrel = 1
+	url = https://github.com/Zhengqbbb/cz-git
+	arch = any
+	license = MIT
+	makedepends = npm
+	depends = git
+	depends = nodejs
+	noextract = czg-1.14.1.tgz
+	source = czg-1.14.1.tgz::https://registry.npmjs.org/czg/-/czg-1.14.1.tgz
+	sha256sums = 13eb12d5e454426e61d56920c75a537c9510a9eb20e8d6ecb41c757883d28d62
+
+pkgname = czg
