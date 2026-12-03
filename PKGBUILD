@@ -1,6 +1,6 @@
 # Maintainer: Orion-zhen <https://github.com/Orion-zhen>
 pkgname=opencode-dynamic-context-pruning
-pkgver=3.2.1
+pkgver=3.2.2
 pkgrel=1
 pkgdesc="Dynamic context pruning plugin for OpenCode - intelligently manages conversation context to optimize token usage ."
 arch=('any')
@@ -13,7 +13,7 @@ conflicts=("${pkgname}-debug")
 install=$pkgname.install
 
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('08e14967d71678b48a0f28a4491b2df3f56252c603e85fb3d298eb3164158e6f')
+sha256sums=('412b1814aa3cc239135de3e7af2f3f128066fcaa63144ef03caa23b64d15d6c7')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"

@@ -1,6 +1,6 @@
 pkgbase = opencode-dynamic-context-pruning
 	pkgdesc = Dynamic context pruning plugin for OpenCode - intelligently manages conversation context to optimize token usage .
-	pkgver = 3.2.1
+	pkgver = 3.2.2
 	pkgrel = 1
 	url = https://github.com/Opencode-DCP/opencode-dynamic-context-pruning
 	install = opencode-dynamic-context-pruning.install
@@ -11,7 +11,7 @@ pkgbase = opencode-dynamic-context-pruning
 	conflicts = opencode-dynamic-context-pruning-debug
 	options = !strip
 	options = !debug
-	source = opencode-dynamic-context-pruning-3.2.1.tar.gz::https://github.com/Opencode-DCP/opencode-dynamic-context-pruning/archive/refs/tags/v3.2.1.tar.gz
-	sha256sums = 08e14967d71678b48a0f28a4491b2df3f56252c603e85fb3d298eb3164158e6f
+	source = opencode-dynamic-context-pruning-3.2.2.tar.gz::https://github.com/Opencode-DCP/opencode-dynamic-context-pruning/archive/refs/tags/v3.2.2.tar.gz
+	sha256sums = 412b1814aa3cc239135de3e7af2f3f128066fcaa63144ef03caa23b64d15d6c7
 
 pkgname = opencode-dynamic-context-pruning
