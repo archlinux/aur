@@ -6,7 +6,7 @@
 # The package is published on AUR as panasonic-posture-manager.
 
 pkgname=panasonic-posture-manager
-pkgver=3.1.2
+pkgver=3.2.0
 pkgrel=1
 pkgdesc='Posture management and screen orientation for convertible Linux 2-in-1 laptops'
 arch=('x86_64')
@@ -40,7 +40,7 @@ install="${pkgname}.install"
 
 # This is a VCS source, so SKIP is the correct checksum entry. The version tag
 # pins normal builds; release exports substitute the verified build commit.
-source=("${pkgname}::git+https://github.com/adogecheems/${pkgname}.git#commit=e4a00683d928c8b1dff68eb1c83fb956f50485f5")
+source=("${pkgname}::git+https://github.com/adogecheems/${pkgname}.git#commit=c3f2c9b4dcb8cb19375886c7a4a08cf1447db8b3")
 sha256sums=('SKIP')
 
 build() {
@@ -68,13 +68,21 @@ package() {
 
   local libdir="${pkgdir}/usr/lib/panasonic-posture-manager"
   local datadir="${pkgdir}/usr/share/panasonic-posture-manager"
-  local file wheel
+  local purelib file wheel entry
 
-  # Python package, console scripts and metadata come from the wheel; the
-  # installed file list is decided by python-installer (do not hard-code the
-  # site-packages path or the Python version).
+  # The prebuilt archive can outlive the build interpreter's minor version.
+  # Move the pure Python package and metadata together to the application's
+  # private directory. System PyGObject still comes from the active Python.
+  purelib=$(python3 -c 'import sysconfig; print(sysconfig.get_path("purelib", vars={"base": "/usr"}))')
   for wheel in dist/*.whl; do
-    python3 -m installer --destdir="${pkgdir}" "${wheel}"
+    python3 -m installer --prefix /usr --destdir="${pkgdir}" --no-compile-bytecode "${wheel}"
+  done
+  install -d "${libdir}/python"
+  mv "${pkgdir}${purelib}/panasonic_posture" \
+    "${pkgdir}${purelib}"/panasonic_posture_manager-*.dist-info "${libdir}/python/"
+  for entry in panasonic-posture-manager panasonic-posture-manager-probe; do
+    sed -i '1a import sys\nsys.path.insert(0, "/usr/lib/panasonic-posture-manager/python")' \
+      "${pkgdir}/usr/bin/${entry}"
   done
 
   # Posture illustrations and model profiles: data-only files

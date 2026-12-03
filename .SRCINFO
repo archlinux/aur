@@ -1,6 +1,6 @@
 pkgbase = panasonic-posture-manager
 	pkgdesc = Posture management and screen orientation for convertible Linux 2-in-1 laptops
-	pkgver = 3.1.2
+	pkgver = 3.2.0
 	pkgrel = 1
 	url = https://github.com/adogecheems/panasonic-posture-manager
 	install = panasonic-posture-manager.install
@@ -27,7 +27,7 @@ pkgbase = panasonic-posture-manager
 	optdepends = gnome-settings-daemon: touchscreen orientation-lock GSettings schema on GNOME
 	optdepends = kscreen: display rotation and auto-rotate policy on Plasma 6.8+ (kscreenctl)
 	optdepends = libkscreen: display rotation and auto-rotate policy on Plasma 6.0-6.7 (kscreen-doctor)
-	source = panasonic-posture-manager::git+https://github.com/adogecheems/panasonic-posture-manager.git#commit=e4a00683d928c8b1dff68eb1c83fb956f50485f5
+	source = panasonic-posture-manager::git+https://github.com/adogecheems/panasonic-posture-manager.git#commit=c3f2c9b4dcb8cb19375886c7a4a08cf1447db8b3
 	sha256sums = SKIP
 
 pkgname = panasonic-posture-manager
