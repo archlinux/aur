@@ -1,0 +1,22 @@
+pkgbase = pydns-scanner-bin
+	pkgdesc = DNS resolver scanner with a terminal UI
+	pkgver = 2.0.5
+	pkgrel = 1
+	url = https://github.com/xullexer/pydns-scanner
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = zlib
+	provides = pydns-scanner
+	conflicts = pydns-scanner
+	options = !strip
+	options = !debug
+	source = pydns-scanner-2.0.5-LICENSE::https://raw.githubusercontent.com/xullexer/pydns-scanner/v2.0.5/LICENSE
+	sha256sums = c11d92c5a0493fad3205dc7f6bf17b826d79887db6e0ab2ce8750faad7f072a2
+	source_x86_64 = pydns-scanner-2.0.5-x86_64::https://github.com/xullexer/pydns-scanner/releases/download/v2.0.5/pydns-scanner-linux
+	sha256sums_x86_64 = 2199fe41c8d0219d7fecca4f5ecaa006bc31bd44d284d6b9b697bac3301cde77
+	source_aarch64 = pydns-scanner-2.0.5-aarch64::https://github.com/xullexer/pydns-scanner/releases/download/v2.0.5/pydns-scanner-linux-aarch64
+	sha256sums_aarch64 = 48bbb08557dfc6083f805c8d9a0e7d611b7cd3733372488458cd0a5d35c8a3a4
+
+pkgname = pydns-scanner-bin
