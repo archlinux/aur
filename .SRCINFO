@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-uk
 	pkgdesc = Ukrainian language pack for Firefox Nightly
-	pkgver = 163.0a1.20261202.095609
+	pkgver = 163.0a1.20261203.124804
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-uk
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-uk-163.0a1.20261202.095609.xpi
-	source = firefox-nightly-i18n-uk-163.0a1.20261202.095609.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-163.0a1.uk.langpack.xpi
-	sha256sums = a7ba7ef10d4ba74c5778ef0639c14491517ee4f20148ad931d146543934506ab
+	noextract = firefox-nightly-i18n-uk-163.0a1.20261203.124804.xpi
+	source = firefox-nightly-i18n-uk-163.0a1.20261203.124804.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-163.0a1.uk.langpack.xpi
+	sha256sums = ca050f383023aaa8f5f384f4e5dafd391e6e9e8e9747c391bb11eb45c2109c33
 
 pkgname = firefox-nightly-i18n-uk
