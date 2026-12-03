@@ -1,0 +1,17 @@
+pkgbase = otf-mlmodern
+	pkgdesc = Darker Computer Modern serif, sans-serif, monospace and math fonts
+	pkgver = 2.0a
+	pkgrel = 1
+	url = https://ctan.org/pkg/mlmodern
+	arch = any
+	license = LPPL-1.3c
+	license = LicenseRef-GFL
+	provides = ttf-font
+	provides = otf-mlmodern-math=2.0a
+	conflicts = otf-mlmodern-math
+	source = mlmodern-2.0a.zip::https://mirrors.ctan.org/fonts/mlmodern.zip
+	source = GUST-FONT-LICENSE-1.0.txt::https://tug.org/fonts/licenses/GUST-FONT-LICENSE.txt
+	sha256sums = 4ff532770f4a07a105986a0d09725b569af6348f48decc23c6505351fec0493a
+	sha256sums = 49ea6cb9257bbee0a3979c48a774cd221550ac1c20c95549efe45fc99cc18050
+
+pkgname = otf-mlmodern
