@@ -1,0 +1,19 @@
+post_install() {
+    cat <<'MSG'
+==> synaspi: first-time setup (see /usr/share/doc/synaspi/README.md)
+    1. sudo synaspi-pair                                  pair this computer with the sensor
+    2. sudo systemctl mask fprintd.service                the stock fprintd must not take its D-Bus name
+    3. sudo systemctl enable --now synaspi-fprintd.service
+    4. enroll a finger in System Settings or with: fprintd-enroll
+MSG
+}
+
+post_upgrade() {
+    systemctl try-restart synaspi-fprintd.service 2>/dev/null || true
+}
+
+pre_remove() {
+    systemctl disable --now synaspi-fprintd.service 2>/dev/null || true
+    echo "==> synaspi: run 'sudo systemctl unmask fprintd.service' to restore the stock fprintd."
+    echo "    Pairing data and fingerprints are kept in /var/lib/synaspi (delete it to remove them)."
+}
