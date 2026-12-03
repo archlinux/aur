@@ -1,6 +1,6 @@
 pkgbase = faynosync-bin
 	pkgdesc = Self-hosted update server for desktop apps
-	pkgver = 2.10.1
+	pkgver = 2.10.2
 	pkgrel = 1
 	url = https://github.com/ku9nov/faynoSync
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = faynosync-bin
 	provides = faynosync
 	conflicts = faynosync
 	options = !debug
-	source_x86_64 = faynosync-bin-2.10.1-x86_64.tar.gz::https://github.com/ku9nov/faynoSync/releases/download/v2.10.1/faynoSync_v2.10.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = 3e68f17fb69ebf141522a01f8220d50dfa18a9db951f412cfbc0f25101c23946
-	source_aarch64 = faynosync-bin-2.10.1-aarch64.tar.gz::https://github.com/ku9nov/faynoSync/releases/download/v2.10.1/faynoSync_v2.10.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = e6caad167a50696bac8aa219ddfe055c230d287fa1bf2a2628a15992cd100b72
+	source_x86_64 = faynosync-bin-2.10.2-x86_64.tar.gz::https://github.com/ku9nov/faynoSync/releases/download/v2.10.2/faynoSync_v2.10.2_linux_amd64.tar.gz
+	sha256sums_x86_64 = 71c2a5275f0ee745c4271d2cb2bdb91fbdc6c36c673de7acfdeb98d0b0cd5e95
+	source_aarch64 = faynosync-bin-2.10.2-aarch64.tar.gz::https://github.com/ku9nov/faynoSync/releases/download/v2.10.2/faynoSync_v2.10.2_linux_arm64.tar.gz
+	sha256sums_aarch64 = cf16d9a519ddefa76a5300d7d6c95890743fc6c3e09f46867d15526b719117be
 
 pkgname = faynosync-bin
