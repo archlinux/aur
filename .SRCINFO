@@ -1,0 +1,21 @@
+pkgbase = lundukevideo
+	pkgdesc = Simple GTK3 video and audio player for the Lunduke Computer Operating System (LCOS)
+	pkgver = 1.1.0
+	pkgrel = 1
+	url = https://github.com/BryanLunduke/LundukeVideo
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = meson
+	makedepends = ninja
+	depends = gtkmm3
+	depends = gtk3
+	depends = glibmm
+	depends = glib2
+	depends = mpv
+	depends = libepoxy
+	depends = libx11
+	depends = librsvg
+	source = lundukevideo-1.1.0-12.tar.gz::https://github.com/BryanLunduke/LundukeVideo/archive/refs/tags/v1.1.0-12.tar.gz
+	sha256sums = a445ead064205ae309fdb512d725df62a05a4b4b9979c03e38781270db12180a
+
+pkgname = lundukevideo
