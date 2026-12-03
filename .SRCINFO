@@ -1,10 +1,10 @@
 pkgbase = swig-cli
 	pkgdesc = An easy to use git config manager
 	pkgver = 3.0.0
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/AlexanderDotH/Swig
-	arch = any
-	license = custom
+	arch = x86_64
+	license = CC-BY-NC-ND-4.0
 	makedepends = dotnet-host
 	makedepends = dotnet-sdk
 	depends = git

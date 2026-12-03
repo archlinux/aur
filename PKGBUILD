@@ -3,11 +3,11 @@
 _reponame=Swig
 pkgname=swig-cli
 pkgver=3.0.0
-pkgrel=3
+pkgrel=4
 pkgdesc="An easy to use git config manager"
-arch=(any)
+arch=(x86_64)
 url="https://github.com/AlexanderDotH/$_reponame"
-license=(custom)
+license=(CC-BY-NC-ND-4.0)
 depends=(git xdg-utils)
 makedepends=(dotnet-host dotnet-sdk)
 options=(!strip !debug)
