@@ -2,12 +2,12 @@
 
 pkgname=huncrow
 pkgver=0.1.0
-pkgrel=4
+pkgrel=5
 pkgdesc="A fast, lightweight code editor rendered in native Go, with built-in LSP, Git graph, Markdown preview and terminal"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Licoy/huncrow"
 license=('AGPL-3.0-only')
-depends=('gtk3' 'hicolor-icon-theme')
+depends=('gtk3')
 _install_path="/opt/huncrow"
 
 source=("LICENSE::https://raw.githubusercontent.com/Licoy/huncrow/v${pkgver}/LICENSE")
