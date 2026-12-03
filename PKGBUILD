@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=rp6502-bin
-pkgver=0.44
+pkgver=0.45
 pkgrel=1
 pkgdesc="Emulator for the RP6502 Picocomputer"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/picocom
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/rp6502-${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/rp6502-${pkgver}-linux-aarch64.tar.gz")
 sha256sums=('b81e26bbde4758d5c7d2c15bb25028fcc7d04504c4769da267f10d6ba1b1989b')
-sha256sums_x86_64=('ac1ec9c5653721e630e00238b311fe791c05a5bc8ee6ca3d904b951de45e3680')
-sha256sums_aarch64=('c25883a5137ea1bc9611cddb6b4cd3b2a94ded49f013de23c7fc1dc35a664643')
+sha256sums_x86_64=('4baa6be2fdb3f2e83913df820e5e946c3a229e6385016a780248db8a681729ac')
+sha256sums_aarch64=('79a9f37fa9718189cfb5bacd7b7fed48d371c2801db4dabd228d2c4d40377c43')
 
 package() {
   install -Dm755 "rp6502-emu" "${pkgdir}/usr/bin/rp6502-emu"
