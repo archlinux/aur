@@ -2,7 +2,7 @@
 
 pkgname=python-nncf
 _pkgname=nncf
-pkgver=3.4.0
+pkgver=3.5.0
 pkgrel=1
 pkgdesc="Neural Network Compression Framework for OpenVINO (quantization, pruning, sparsity)"
 arch=('any')
@@ -13,18 +13,17 @@ depends=(
     'python-networkx'
     'ninja'
     'python-numpy'
-    'python-numpy<3'
+    'python-numpy<2.6'
     'python-openvino-telemetry'
     'python-packaging'
     'python-psutil'
     'python-pydot'
-    'python-pydot<5'
+    'python-pydot<=4.0.1'
     'python-rich'
     'python-safetensors'
     'python-scikit-learn'
     'python-scipy'
     'python-setuptools'
-    'python-tabulate'
 )
 makedepends=(
     'python-build'
@@ -49,24 +48,18 @@ optdepends=(
 )
 source=(
     "$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
-    'python-3.14-runtime-numpy-alias.patch'
     'arch-glog-export.patch'
     'nncf-pytorch-workflow.py'
 )
 sha256sums=(
-    'f768389e989c0d96391fb4245401d8fbc1272571c6ccff33362bffeebde5cba6'
-    'a4dc19737d646a1f6291ffa25d051b8f9201a4ff211f618daaef158cccbbd8d4'
+    '7a980eb3b5b816b2ca4c5e105570f853a8088b71d7104ed556cc2ee26b97ba6c'
     'cfd639b7a26812d4451a491165aeebed8666316638be9a462113fb1b3701b803'
     '185741858254a1138d778614301e93054a3cafb2471c1fb53fd91f87916f4bec'
 )
 
 prepare() {
     cd "$_pkgname-$pkgver"
-    patch -Np1 -i "$srcdir/python-3.14-runtime-numpy-alias.patch"
     patch -Np1 -i "$srcdir/arch-glog-export.patch"
-    # Validate Arch's NumPy 2.5 and pydot 4 APIs with the suites below.
-    sed -i -e 's/numpy>=1.24.0, <2.5.0/numpy>=1.24.0, <3/' \
-        -e 's/pydot>=1.4.1, <=3.0.4/pydot>=1.4.1, <5/' pyproject.toml
 }
 
 build() {
