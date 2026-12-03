@@ -1,6 +1,6 @@
 pkgbase = recast
 	pkgdesc = Qt front end for FFmpeg: convert, trim, make GIFs, extract audio, merge and subtitle media
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/luftwafflezz/recast
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = recast
 	depends = libstdc++
 	depends = qt6-base
 	depends = qt6-svg
-	source = recast-0.1.0.tar.gz::https://github.com/luftwafflezz/recast/archive/refs/tags/v0.1.0.tar.gz
-	sha256sums = 60dfd0bf4beced6c96b63b4b84f60804349df6b0cf09e52d3c4748aa6d43b0e5
+	source = recast-0.1.1.tar.gz::https://github.com/luftwafflezz/recast/archive/refs/tags/v0.1.1.tar.gz
+	sha256sums = 42e7988f8e49a38e6efef3dddf975a7a77b25ea444b2da5a2c4dc1fae93e2c28
 
 pkgname = recast
