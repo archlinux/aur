@@ -3,7 +3,7 @@
 # This package has been renamed to huncrow-bin; this repository is kept as a redirect.
 pkgname=huncrow
 pkgver=0.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A fast, lightweight code editor rendered in native Go, with built-in LSP, Git graph, Markdown preview and terminal"
 arch=('any')
 url="https://github.com/Licoy/huncrow"
