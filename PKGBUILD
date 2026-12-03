@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=2ms
-pkgver=5.4.0
+pkgver=5.5.0
 pkgrel=1
 pkgdesc='Finds secrets in files and on systems like CMS, chats and git'
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('glibc')
 makedepends=('go')
 optdepends=('git: scan git repositories')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('392938f0a55a0fcb30c537700d1b0ba37659d09bd52fac045d49e78248e17868')
+sha256sums=('bad23605777320752dc96b73ea914dffa6cbe968ddcf4518287a5c4b35e75ed8')
 
 _go_env() {
   export HOME="${srcdir}/home"
