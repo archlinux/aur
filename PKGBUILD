@@ -2,7 +2,7 @@
 # Maintainer: Anyshift Engineering <engineering@anyshift.io>
 
 pkgname='anyshift-annie-bin'
-pkgver=0.9.36
+pkgver=0.9.37
 pkgrel=1
 pkgdesc='AI-powered infrastructure observability CLI'
 url='https://anyshift.io'
@@ -13,10 +13,10 @@ conflicts=('annie')
 depends=('glibc')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://annie-cli.anyshift.io/releases/${pkgver}/annie-${pkgver}-linux-arm64.tar.gz")
-sha256sums_aarch64=('cad3532c2a5781a9a2ed00751f557488fa8e3fb452fa9dc23070cd63c81c211d')
+sha256sums_aarch64=('287b123121b94de81c063152f30ab1ee8209df24534f6d5dbfdfca2583ef3b20')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://annie-cli.anyshift.io/releases/${pkgver}/annie-${pkgver}-linux-amd64.tar.gz")
-sha256sums_x86_64=('dd2b37b3500df9c2ea548acf1e2bdf3f6448c1eb360476f50caa4cf71c5e4718')
+sha256sums_x86_64=('5700d0ec6a3fad793eb0516d1172a645cf3dc5863abd5a11c0682165002359bb')
 
 package() {
   install -Dm755 "./annie" "${pkgdir}/usr/bin/annie"
