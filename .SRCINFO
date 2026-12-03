@@ -1,7 +1,7 @@
 pkgbase = gemini-desktop-linux-bin
-	pkgdesc = Unofficial Google Gemini desktop client for Linux with system Electron, Rust native integration, and Go local task connector (prebuilt binary)
+	pkgdesc = Unofficial Linux port of the official Google Gemini desktop app (prebuilt binary)
 	pkgver = 1.24.6
-	pkgrel = 10
+	pkgrel = 11
 	url = https://github.com/xxnuo/gemini-desktop-linux
 	arch = x86_64
 	license = LicenseRef-proprietary
@@ -23,10 +23,10 @@ pkgbase = gemini-desktop-linux-bin
 	conflicts = gemini-desktop-linux
 	conflicts = gemini-desktop
 	conflicts = gemini-desktop-bin
-	noextract = gemini-desktop-linux-1.24.6-10-x86_64.pkg.tar.zst
+	noextract = gemini-desktop-linux-1.24.6-11-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = gemini-desktop-linux-1.24.6-10-x86_64.pkg.tar.zst::https://github.com/xxnuo/gemini-desktop-linux/releases/download/v1.24.6-10/gemini-desktop-linux-1.24.6-10-x86_64.pkg.tar.zst
-	sha256sums = f75861e6a90d025a6cdbc1744c3c2c3214ff5f682f048146e158eacaab0d4473
+	source = gemini-desktop-linux-1.24.6-11-x86_64.pkg.tar.zst::https://github.com/xxnuo/gemini-desktop-linux/releases/download/v1.24.6-11/gemini-desktop-linux-1.24.6-11-x86_64.pkg.tar.zst
+	sha256sums = 0c64f247d7642ddb8c5971785cb6b302b57a2ccbc33a65c80d24d1539ba40005
 
 pkgname = gemini-desktop-linux-bin
