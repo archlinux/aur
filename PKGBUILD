@@ -1,7 +1,7 @@
 # Maintainer: WaylandShot contributors <https://github.com/vanlueckn/WaylandShot>
 # Updated automatically by the release workflow (.github/workflows/release.yml).
 pkgname=waylandshot
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc='ShareX-style screenshot, screen recording and upload tool for Wayland'
 arch=('x86_64' 'aarch64')
@@ -24,7 +24,7 @@ optdepends=('grim: capture on wlroots compositors (Hyprland, Sway, niri)'
             'wl-clipboard: clipboard fallback'
             'libcanberra: capture sound')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('6897695ae485e0823309c6ec79d150071034baecad509c11a7ea2d862101a7d9')
+sha256sums=('3b7f14402ea4fe7ecc26fd108c3dfd2b68999cdcae9c72fb379020070bed4d0c')
 _src=WaylandShot-$pkgver
 _id=io.github.vanlueckn.WaylandShot
 

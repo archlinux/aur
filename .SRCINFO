@@ -1,6 +1,6 @@
 pkgbase = waylandshot
 	pkgdesc = ShareX-style screenshot, screen recording and upload tool for Wayland
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/vanlueckn/WaylandShot
 	arch = x86_64
@@ -35,7 +35,7 @@ pkgbase = waylandshot
 	optdepends = wl-clipboard: clipboard fallback
 	optdepends = libcanberra: capture sound
 	options = !lto
-	source = waylandshot-0.1.1.tar.gz::https://github.com/vanlueckn/WaylandShot/archive/refs/tags/v0.1.1.tar.gz
-	sha256sums = 6897695ae485e0823309c6ec79d150071034baecad509c11a7ea2d862101a7d9
+	source = waylandshot-0.1.2.tar.gz::https://github.com/vanlueckn/WaylandShot/archive/refs/tags/v0.1.2.tar.gz
+	sha256sums = 3b7f14402ea4fe7ecc26fd108c3dfd2b68999cdcae9c72fb379020070bed4d0c
 
 pkgname = waylandshot
