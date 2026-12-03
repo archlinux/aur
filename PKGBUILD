@@ -3,7 +3,7 @@
 # `markview-bin` packages the prebuilt archive from the same release. Both
 # install the same files, so they conflict with each other.
 pkgname=markview
-pkgver=0.6.1
+pkgver=0.6.2
 pkgrel=1
 pkgdesc='A fast, native Markdown reader with publication-quality typography.'
 arch=('x86_64')
@@ -36,7 +36,7 @@ source=(
 	'markview.mime.xml'
 )
 sha256sums=(
-	'91f5ca78b97ed028de653f3150263e9d66eb5ad09f1162d5ecb53e7d87d4aba8'
+	'6951da2635c87d9b83686c2a9ffdd5d6c19bf5b239a882faa15f4fffbf358411'
 	'c2b54efc155e407495127927cabafb92b369a4ead7e1a04d8246f9939bf280b0'
 )
 
