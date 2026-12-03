@@ -2,7 +2,7 @@
 # Maintainer: Shane Stone <shanewstone gmail>
 _pkgname=cmcrameri
 pkgname=python-"${_pkgname}"
-pkgver=1.10
+pkgver=2.0.2
 pkgrel=1
 pkgdesc="A wrapper around Fabio Crameris perceptually uniform colourmaps for geosciences."
 arch=('any')
@@ -11,7 +11,7 @@ license=('MIT')
 makedepends=('python-setuptools' 'python-setuptools-scm' 'python-build' 'python-wheel' 'python-installer')
 depends=('python-numpy' 'python-matplotlib' 'python-packaging')
 source=("${pkgname}-${pkgver}::https://github.com/callumrollo/cmcrameri/archive/refs/tags/v${pkgver}.tar.gz")
-sha512sums=('e8077ffc59aed96f0fcbd684dd9b624ce724a165e3537992672fa5db0ee274b6ded7df0a60ab2fedc7cf9d82924e8a72f005a406863c0199c19dcd981fdae113')
+sha512sums=('fbfc70de6266c9629686e85afa9048343d20dcf5fafde05037083b2e483068105d4bc58a37f953312ecf0c89c8a9ef1c10237faee443b0aa7b8954220f79cd7f')
 
 build() {
 
