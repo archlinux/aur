@@ -8,7 +8,7 @@
 # RTX 30xx, which is faster.
 
 pkgname=dictate
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Local live dictation for niri on Wayland (whisper.cpp CUDA, Parakeet ONNX)'
 arch=('x86_64')
@@ -54,7 +54,7 @@ install=dictate.install
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # Updated by updpkgsums when tagging the release
-sha256sums=('eeb4dbf1b97f67f3e4e3ae9fba08eb3fd8dd20568306fa658304a40574dcb1ef')
+sha256sums=('52670988858d90355432a133ad439542c0a2f32d561721e5ba202972bb997c4a')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -98,6 +98,10 @@ package() {
   cd "$pkgname-$pkgver"
 
   install -Dm755 -t "$pkgdir/usr/bin" target/release/dictate target/release/dictate-ui target/release/dictate-settings
+  # The currently pinned release predates the new recording binding client.
+  if [[ -f src/bin/dictate-hotkey.rs ]]; then
+    install -Dm755 target/release/dictate-hotkey "$pkgdir/usr/bin/dictate-hotkey"
+  fi
 
   # The unit files in the repository start the binaries from ~/.cargo/bin (cargo install)
   local unit
