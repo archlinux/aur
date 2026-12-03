@@ -1,6 +1,6 @@
 pkgbase = paseo-cli-edge
 	pkgdesc = Command-line interface for controlling Paseo AI coding agents (edge - latest upstream release, beta or stable)
-	pkgver = 0.19.0_beta.1
+	pkgver = 0.19.0
 	pkgrel = 1
 	url = https://github.com/getpaseo/paseo/tree/main/packages/cli
 	arch = x86_64
@@ -22,11 +22,11 @@ pkgbase = paseo-cli-edge
 	conflicts = paseo-desktop-bin-edge
 	conflicts = paseo-desktop-git
 	conflicts = paseo-desktop-git-bin
-	noextract = cli-0.19.0_beta.1.tgz
+	noextract = cli-0.19.0.tgz
 	options = !strip
-	source = cli-0.19.0_beta.1.tgz::https://registry.npmjs.org/@getpaseo/cli/-/cli-0.19.0-beta.1.tgz
-	source = LICENSE-0.19.0_beta.1::https://raw.githubusercontent.com/getpaseo/paseo/v0.19.0-beta.1/LICENSE
-	sha256sums = b6c6f574189ae841dba115ffcc100cd8f9252c10cf3ecd878e57756e75da94c7
+	source = cli-0.19.0.tgz::https://registry.npmjs.org/@getpaseo/cli/-/cli-0.19.0.tgz
+	source = LICENSE-0.19.0::https://raw.githubusercontent.com/getpaseo/paseo/v0.19.0/LICENSE
+	sha256sums = 17702e2707d0be98160e3f9e1e39b770f1ba310ded8aa1400c52d1e4293e5884
 	sha256sums = 79d5aedce6aa0adc547336dc1bd34c5cc9308ba110fac7079ed97515ee573ad3
 
 pkgname = paseo-cli-edge
