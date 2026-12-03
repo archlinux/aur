@@ -2,7 +2,7 @@
 
 _pkgname=kiri
 pkgname=kwin-kiri
-pkgver=1.2
+pkgver=1.3
 pkgrel=1
 pkgdesc='Scrollable tiling KWin script in the style of niri (Karousel fork)'
 arch=(x86_64 i686 aarch64 armv7h)
@@ -15,7 +15,7 @@ makedepends=('cmake' 'extra-cmake-modules' 'git' 'vulkan-headers')
 
 _pkgver="${pkgver/./_}"
 source=("$_pkgname-$pkgver.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('b3dc15ce8fe5a0f48250bb08f63ab5d5bc25925864c1e7db3e5d93bb0f3b7c3c')
+sha256sums=('9f9214e60873b9bd29643751923b8b21cecd3bca4aced6d5b1c88d629edfd129')
 
 build() {
     cmake -S "$srcdir/${_pkgname}_${_pkgver}/effect-cpp" \
@@ -35,4 +35,7 @@ package() {
 
     install -D -o root -m 755 -t "$pkgdir/usr/bin" kiri-mode
     install -D -o root -m 755 niri2kiri.py "$pkgdir/usr/bin/niri2kiri"
+
+    install -D -o root -m 755 -t "$pkgdir/usr/share/man/man1" man/kiri-mode.1
+    install -D -o root -m 755 -t "$pkgdir/usr/share/man/man1" man/niri2kiri.1
 }
