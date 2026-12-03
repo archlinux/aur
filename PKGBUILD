@@ -2,7 +2,7 @@
 # Maintainer: Joshua Winkler <josh@bemoty.dev>
 
 pkgname='clip-bin'
-pkgver=0.5.3
+pkgver=0.5.4
 pkgrel=1
 pkgdesc='Upload your clipboard for sharing'
 url='https://github.com/bemoty/clip'
@@ -12,10 +12,10 @@ provides=('clip')
 conflicts=('clip')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/bemoty/clip/releases/download/v${pkgver}/clip_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('8dd80328579a0296d5ab39ae926ab95fe6b3fe0795a84011f5bc9c7ada04f378')
+sha256sums_aarch64=('94223c47125289e02756938c6bb02dbe03756bd856203ec09f4be96ff6338bbd')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/bemoty/clip/releases/download/v${pkgver}/clip_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('47a37dfb57b5655159773644c78ecbf5e5876d32181ff075771ea3373a22d345')
+sha256sums_x86_64=('3e25bebc16241adb05eaaa21e9d39a57538897b9d977a3a39fe5349f298595c2')
 
 package() {
   install -Dm755 "./clip" "${pkgdir}/usr/bin/clip"
