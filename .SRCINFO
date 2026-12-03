@@ -1,6 +1,6 @@
 pkgbase = discord-ptb
 	pkgdesc = All-in-one voice and text chat for gamers - public test build
-	pkgver = 1.0.230
+	pkgver = 1.0.231
 	pkgrel = 1
 	url = https://discord.com
 	arch = x86_64
@@ -10,10 +10,10 @@ pkgbase = discord-ptb
 	optdepends = xdg-utils: For opening URLs and files
 	options = !debug
 	options = !strip
-	source = https://dl-ptb.discordapp.net/apps/linux/1.0.230/discord-ptb-1.0.230.tar.gz
-	source = LICENSE-1.0.230.html::https://discordapp.com/terms
-	source = OSS-LICENSES-1.0.230.html::https://discordapp.com/licenses
-	sha512sums = d1347c60ccd3705eed7e911298475019aef2fd78078217306e65a403d836f5bbdd9c7ee3ed663817029b36d0d5b8eef07eae785793bf6e9d5ae45d2ef9399c53
+	source = https://dl-ptb.discordapp.net/apps/linux/1.0.231/discord-ptb-1.0.231.tar.gz
+	source = LICENSE-1.0.231.html::https://discordapp.com/terms
+	source = OSS-LICENSES-1.0.231.html::https://discordapp.com/licenses
+	sha512sums = 7dd2f7b3652e63ee269d5849727373582f5ce22d5cbb85078a836070d5cfd698bbe11ec12bcdfb17c3d8305b1654ddd0df0c71506ec47b2506b6cbef73bc2272
 	sha512sums = SKIP
 	sha512sums = SKIP
 
