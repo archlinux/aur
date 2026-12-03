@@ -1,0 +1,6 @@
+pkg/
+src/
+*.pkg.tar.*
+# makepkg fetches these into $startdir; they are not part of the AUR repo
+*.deb
+/LICENSE
