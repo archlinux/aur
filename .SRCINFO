@@ -1,7 +1,7 @@
 pkgbase = orca-ide
 	pkgdesc = Next-gen IDE for parallel agentic development
 	pkgver = 1.4.287
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/stablyai/orca
 	arch = x86_64
 	arch = aarch64
@@ -25,6 +25,7 @@ pkgbase = orca-ide
 	depends = xorg-server-xvfb
 	optdepends = libappindicator-gtk3: system tray indicator support
 	conflicts = orca-ide-bin
+	conflicts = orca-ade-bin
 	conflicts = onorca-bin
 	conflicts = stably-orca
 	conflicts = stably-orca-bin
