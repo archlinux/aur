@@ -1,6 +1,6 @@
 pkgbase = rash-bin
 	pkgdesc = Declarative shell scripting using Rust native bindings
-	pkgver = 3.0.0
+	pkgver = 3.1.1
 	pkgrel = 1
 	url = https://rash-sh.github.io
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = rash-bin
 	depends = gcc-libs
 	provides = rash
 	conflicts = rash
-	source = https://github.com/rash-sh/rash/releases/download/v3.0.0/rash-3.0.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums = 27cbe2030f4336d49fbc6277cef332d5efa7faef7c0664d35de74a931a515e40
+	source = https://github.com/rash-sh/rash/releases/download/v3.1.1/rash-3.1.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = b10ea86821016920d2997e84cc8166e9523e0b4ccca7e4c5dbac5ed68e9233e7
 
 pkgname = rash-bin
