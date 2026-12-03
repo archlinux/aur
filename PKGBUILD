@@ -1,6 +1,6 @@
 # Maintainer: LIghtJUNction (https://github.com/LIghtJUNction)
 pkgname=ssmcp
-pkgver=0.12.1
+pkgver=0.12.3
 pkgrel=1
 pkgdesc='Mount and forward local MCP services over HTTPS'
 arch=('x86_64' 'aarch64')
@@ -8,10 +8,12 @@ url='https://github.com/LIghtJUNction/ssmcp'
 license=('MIT')
 depends=('glibc' 'libgcc_s.so')
 makedepends=('cargo')
+optdepends=('systemd: system and user service management'
+            'polkit: system service and configuration authorization in Omarchy')
 # Cargo applies Rust LTO. Avoid applying makepkg's C LTO to ring.
 options=('!debug' '!lto')
 source=("$url/releases/download/v$pkgver/ssmcp-$pkgver-source.tar.gz")
-sha256sums=('daeb86dd622ffed9508273794cea462fbe2fa419c5a9dc1d9d48b8d71cda2fdb')
+sha256sums=('432c9c96c253fd4d05cdb7e6ccf4579b065dab33c1f761d51c561283e8e43e1d')
 
 prepare() {
   cd "$srcdir/ssmcp-$pkgver"
@@ -32,6 +34,9 @@ package() {
   cd "$srcdir/ssmcp-$pkgver"
   install -Dm755 target/release/ssmcp "$pkgdir/usr/bin/ssmcp"
   install -Dm755 target/release/ssmcpd "$pkgdir/usr/bin/ssmcpd"
+  make install-systemd PREFIX=/usr DESTDIR="$pkgdir"
+  install -Dm644 -t "$pkgdir/usr/share/ssmcp/omarchy" packaging/omarchy/*.{qml,js,json}
+  install -Dm644 -t "$pkgdir/usr/share/ssmcp/omarchy/i18n" packaging/omarchy/i18n/*.json
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 -t "$pkgdir/usr/share/doc/ssmcp" README.md README.zh-CN.md
 }

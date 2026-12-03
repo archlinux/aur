@@ -1,6 +1,6 @@
 pkgbase = ssmcp
 	pkgdesc = Mount and forward local MCP services over HTTPS
-	pkgver = 0.12.1
+	pkgver = 0.12.3
 	pkgrel = 1
 	url = https://github.com/LIghtJUNction/ssmcp
 	arch = x86_64
@@ -9,9 +9,11 @@ pkgbase = ssmcp
 	makedepends = cargo
 	depends = glibc
 	depends = libgcc_s.so
+	optdepends = systemd: system and user service management
+	optdepends = polkit: system service and configuration authorization in Omarchy
 	options = !debug
 	options = !lto
-	source = https://github.com/LIghtJUNction/ssmcp/releases/download/v0.12.1/ssmcp-0.12.1-source.tar.gz
-	sha256sums = daeb86dd622ffed9508273794cea462fbe2fa419c5a9dc1d9d48b8d71cda2fdb
+	source = https://github.com/LIghtJUNction/ssmcp/releases/download/v0.12.3/ssmcp-0.12.3-source.tar.gz
+	sha256sums = 432c9c96c253fd4d05cdb7e6ccf4579b065dab33c1f761d51c561283e8e43e1d
 
 pkgname = ssmcp
