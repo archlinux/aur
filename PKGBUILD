@@ -10,10 +10,10 @@ depends=('libnotify' 'libxtst' 'nss' 'xdg-utils' 'libxss')
 options=('!strip' '!emptydirs')
 provides=('signal-desktop-beta')
 conflicts=('signal-desktop-beta')
-_pkgver=8.37.0-beta.1
+_pkgver=8.38.0-beta.1
 pkgver=${_pkgver/-/}
 source=("https://updates.signal.org/desktop/apt/pool/s/signal-desktop-beta/signal-desktop-beta_${_pkgver}_amd64.deb")
-sha256sums=('ed4f6fd68b43311d38f481c10c39cb53ff7955978d25d3eec24c89559f685ed3')
+sha256sums=('645bff9622a4a37066f3709ae9d9cfa0e2f7cbeaeccb31b1a39bd9fc68d6d26e')
 
 package(){
   # Extract package data
