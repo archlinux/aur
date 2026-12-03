@@ -3,7 +3,7 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=uqword-bin
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/uqword'
@@ -11,14 +11,14 @@ pkgdesc='uQ'\''s text editor: notes, plain text and code in a Qt Quick window th
 license=('GPL-3.0-or-later')
 depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'syntax-highlighting' 'glibc' 'gcc-libs' 'hicolor-icon-theme')
 optdepends=('qt6-wayland: run natively on Wayland' 'uq: Text editor page in uQ Settings, notes and recent files in the launcher' 'polkit: edit system files as administrator')
-provides=('uqword=0.1.0')
+provides=('uqword=0.1.1')
 conflicts=('uqword' 'uq<0.3.41')
 options=('!strip' '!debug')
-source=('uqword-0.1.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqword/releases/download/v0.1.0/uqword-0.1.0-1-x86_64.pkg.tar.zst')
-noextract=('uqword-0.1.0-1-x86_64.pkg.tar.zst')
-sha256sums=('3002d3a534a4eeb4d5e824798834465285001c995108c90a94c4008fd2ae82bc')
+source=('uqword-0.1.1-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqword/releases/download/v0.1.1/uqword-0.1.1-1-x86_64.pkg.tar.zst')
+noextract=('uqword-0.1.1-1-x86_64.pkg.tar.zst')
+sha256sums=('dbe3da10eef4819a62e5889bbdd89f44b4a8b24cab0d0376e8c6a4add5ba9e02')
 
 package() {
-    bsdtar -xpf "$srcdir/uqword-0.1.0-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
+    bsdtar -xpf "$srcdir/uqword-0.1.1-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
         --exclude .MTREE --exclude .INSTALL --exclude .CHANGELOG
 }
