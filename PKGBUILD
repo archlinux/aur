@@ -2,8 +2,8 @@
 # Maintainer: SoftExpert <softexpert at gmail dot com>
 
 pkgname=klogg-bin-git
-pkgver=26.10.28.1348
-pkgrel=3
+pkgver=26.11.25.1362
+pkgrel=1
 pkgdesc="A multi-platform GUI application that helps browse and search through long and complex log files. It is designed with programmers and system administrators in mind and can be seen as a graphical, interactive combination of grep, less, and tail"
 arch=('x86_64')
 url='https://klogg.filimonov.dev'
@@ -28,7 +28,7 @@ depends=(
 
 # source=("klogg_bin_${_klogg_version}.tar.gz::https://github.com/variar/klogg/releases/download/continuous-linux/klogg-${_klogg_version}-bin.tar.gz")
 source=("${pkgname%-git}-${pkgver}.deb::${_activefork}/releases/download/continuous/klogg-${pkgver}-noble-vs-gen.deb")
-sha256sums=('a4482758401ac4e05aebdd910000262107dfe2a2dd6c9d854fce89efc6743138')
+sha256sums=('73797b814789b60aeaa361168a6525f7cfcd44f9a4333b9b74161c46bbc9d1f6')
 
 prepare() {
     ar x "${srcdir}/${pkgname%-git}-${pkgver}.deb"
