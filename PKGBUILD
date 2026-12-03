@@ -1,17 +1,23 @@
 # Maintainer: Nico <d3sox at protonmail dot com>
 pkgname=uxplay-git
 _gitname=UxPlay
-pkgver=r1432.099da8c
-pkgrel=2
+pkgver=r1568.dcbeb07
+pkgrel=1
 pkgdesc="AirPlay Unix mirroring server"
-arch=('any')
+arch=('x86_64' 'aarch64')
 url="https://github.com/FDH2/$_gitname"
-license=('GPL-3.0-or-later')
-depends=('openssl' 'libplist' 'avahi' 'gst-plugins-base' 'gst-plugins-good' 'gst-plugins-bad' 'gst-libav')
-optdepends=('gstreamer-vaapi: GStreamer plugin required for certain GPUs')
+license=('GPL-3.0-or-later' 'LGPL-2.1-or-later' 'MIT')
+depends=('glibc' 'gcc-libs' 'glib2' 'openssl' 'libplist' 'avahi' 'libx11' 'dbus' 'gstreamer' 'gst-plugins-base' 'gst-plugins-base-libs'
+         'gst-plugins-good' 'gst-plugins-bad' 'gst-libav')
+optdepends=('gst-plugin-va: VA-API hardware video decoding'
+            'python-gobject: Bluetooth LE beacon (uxplay-beacon.py)'
+            'python-psutil: Bluetooth LE beacon (uxplay-beacon.py)'
+            'python-dbus: Bluetooth LE beacon with BlueZ'
+            'python-pyserial: Bluetooth LE beacon with a BleuIO dongle')
 makedepends=('cmake' 'git')
 conflicts=('uxplay')
 provides=('uxplay')
+install=uxplay.install
 source=("git+$url.git" "uxplay.desktop")
 sha256sums=('SKIP'
             '6b43385942508d8c360e8360be52719cbf3899868f3560b245731d866fb245a3')
@@ -24,35 +30,22 @@ pkgver() {
 }
 
 build() {
-  cd "$srcdir/$_gitname"
-  mkdir -p build
-  cd build
-  cmake .. -DZOOMFIX=1
-  cmake --build . --config Release
+  cmake -B build -S "$_gitname" -W no-dev \
+    -D CMAKE_BUILD_TYPE=None \
+    -D CMAKE_INSTALL_PREFIX=/usr
+  cmake --build build
 }
 
 package() {
-  # install binary
-  install -Dm 755 "$srcdir/$_gitname/build/uxplay" "$pkgdir/usr/bin/uxplay"
-  # install desktop file
-  install -Dm 644 "$srcdir/uxplay.desktop" "$pkgdir/usr/share/applications/uxplay.desktop"
+  DESTDIR="$pkgdir" cmake --install build
 
-  printf "%b" "\e[1;33m==> WARNING: \e[0mIn order for UxPlay to work, the avahi systemd service has to be running. Enable it with: systemctl enable --now avahi-daemon\n"
-  # install manpage
-  install -Dm 644 "$srcdir/$_gitname/uxplay.1" "$pkgdir/usr/share/man/man1/uxplay.1"
-  # install doc
-  install -d "$pkgdir/usr/share/doc/uxplay"
-  install -Dm 644 "$srcdir/$_gitname"/README.* "$pkgdir/usr/share/doc/uxplay"
-  # install license
-  install -Dm 644 "$srcdir/$_gitname/LICENSE" "$pkgdir/usr/share/licenses/uxplay/LICENSE"
+  # keep the beacon's Python modules out of PATH, Python follows the symlink to find them
+  install -d "$pkgdir/usr/lib/uxplay"
+  mv "$pkgdir/usr/bin/uxplay-beacon.py" "$pkgdir"/usr/bin/uxplay_beacon_module_*.py "$pkgdir/usr/lib/uxplay/"
+  ln -s /usr/lib/uxplay/uxplay-beacon.py "$pkgdir/usr/bin/uxplay-beacon.py"
 
-  # install systemd service
-  install -Dm 644 "$srcdir/$_gitname/uxplay.service" "$pkgdir/usr/lib/systemd/user/uxplay.service"
-  # install BlueToothLE beacon script
-  install -Dm 644 "$srcdir/$_gitname/Bluetooth_LE_beacon/uxplay_beacon_module_BlueZ.py" "$pkgdir/usr/bin/uxplay_beacon_module_BlueZ.py"
-  install -Dm 644 "$srcdir/$_gitname/Bluetooth_LE_beacon/uxplay_beacon_module_BleuIO.py" "$pkgdir/usr/bin/uxplay_beacon_module_BleuIO.py"
-  install -Dm 644 "$srcdir/$_gitname/Bluetooth_LE_beacon/uxplay_beacon_module_HCI.py" "$pkgdir/usr/bin/uxplay_beacon_module_HCI.py"
-  # install beacon script manpage
-  install -Dm 644 "$srcdir/$_gitname/Bluetooth_LE_beacon/uxplay-beacon.1" "$pkgdir/usr/share/man/man1/uxplay-beacon.1"
-
+  # upstream installs the user service only as documentation
+  install -Dm644 "$pkgdir/usr/share/doc/uxplay/systemd/uxplay.service" -t "$pkgdir/usr/lib/systemd/user"
+  install -Dm644 "$_gitname"/lib/llhttp/LICENSE-MIT "$pkgdir/usr/share/licenses/$pkgname/llhttp-LICENSE-MIT"
+  install -Dm644 uxplay.desktop -t "$pkgdir/usr/share/applications"
 }
