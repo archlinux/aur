@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=msmsEDA
-_pkgver=1.50.0
+_pkgver=1.52.0
 pkgname=r-${_pkgname,,}
-pkgver=1.50.0
+pkgver=1.52.0
 pkgrel=1
 pkgdesc='Exploratory Data Analysis of LC-MS/MS data by spectral counts'
 arch=('any')
@@ -16,7 +16,7 @@ depends=(
   r-rcolorbrewer
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('8fc344f340a37d0ef45bc4e8c725ea60d0712090003ff0945c6677254ac7e43d')
+sha256sums=('08acfd9a736afc3e9073be7d94950a27cca1e413dc7e2589ed0fc1fde086e3c5')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
