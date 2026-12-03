@@ -7,7 +7,7 @@ pkgver=2.8.0
 pkgrel=1
 arch=('x86_64')
 license=('Apache-2.0')
-source=("$pkgname::git+$url.git#tag=v${pkgver}")
+source=("$pkgname-$pkgver::git+$url.git#tag=v${pkgver}")
 # the scripts use rsync, flock from util-linux and systemd-cat
 depends=(gcc-libs glibc sqlite bash coreutils findutils rsync util-linux systemd)
 optdepends=('transmission-cli: the daemon, when it runs on this host'
@@ -22,19 +22,19 @@ backup=(
 )
 
 prepare() {
-  cd "$pkgname"
+  cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
   cargo fetch --locked --target "$CARCH-unknown-linux-gnu"
 }
 
 build() {
-  cd "$pkgname"
+  cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
   mold -run cargo build --frozen --release --target-dir target
 }
 
 check() {
-  cd "$pkgname"
+  cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
 
   local version
@@ -45,7 +45,7 @@ check() {
 }
 
 package() {
-  cd "$pkgname"
+  cd "$pkgname-$pkgver"
   install -D -m644 configs/sysusers.conf "$pkgdir"/usr/lib/sysusers.d/"$pkgname".conf
   install -D -m644 configs/tmpfiles.conf "$pkgdir"/usr/lib/tmpfiles.d/"$pkgname".conf
   install -D -m644 configs/trmv.desktop "$pkgdir"/usr/share/applications/trmv.desktop

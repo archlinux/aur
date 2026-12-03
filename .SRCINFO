@@ -22,7 +22,7 @@ pkgbase = trctl
 	options = strip
 	backup = etc/trctl/completed.toml
 	backup = etc/trctl/completed.conf
-	source = trctl::git+https://github.com/routakone/trctl.git#tag=v2.8.0
+	source = trctl-2.8.0::git+https://github.com/routakone/trctl.git#tag=v2.8.0
 	sha256sums = 7be61debf6681ae21f810f469aa6136f1fd7be9e77599b39d6585d2cb648160d
 
 pkgname = trctl
