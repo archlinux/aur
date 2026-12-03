@@ -1,0 +1,32 @@
+pkgbase = openmouse-desktop-git
+	pkgdesc = Native desktop app for configuring gaming mice and keyboards (GPUI/Rust, git version)
+	pkgver = 1.1.3.r127.ga88cd7a
+	pkgrel = 1
+	url = https://github.com/OpenMouse-Project/Desktop
+	arch = x86_64
+	license = AGPL-3.0-or-later
+	makedepends = cargo
+	makedepends = git
+	makedepends = nodejs
+	makedepends = npm
+	makedepends = pkgconf
+	depends = gcc-libs
+	depends = glibc
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = systemd-libs
+	depends = vulkan-icd-loader
+	depends = wayland
+	optdepends = vulkan-driver: Vulkan GPU driver, required to draw the window (vulkan-radeon, vulkan-intel, nvidia-utils, ...)
+	optdepends = curl: update checks
+	optdepends = polkit: "Fix permissions" button for hidraw access (not needed with the bundled udev rule)
+	provides = openmouse-desktop=1.1.3
+	conflicts = openmouse-desktop
+	conflicts = openmouse-desktop-bin
+	options = !lto
+	options = !debug
+	source = OpenMouse-Desktop::git+https://github.com/OpenMouse-Project/Desktop.git#branch=main
+	sha256sums = SKIP
+
+pkgname = openmouse-desktop-git
