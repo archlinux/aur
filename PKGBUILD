@@ -1,6 +1,6 @@
 pkgbase=libaaruformat
 pkgname=(libaaruformat aaruformattool)
-_pkgver=1.0.0-beta.3.2
+_pkgver=1.0.0-beta.4
 pkgver=${_pkgver/-/.}
 pkgrel=1
 pkgdesc="Library for reading and writing AaruFormat disk images"
@@ -9,7 +9,7 @@ url="https://github.com/aaru-dps/libaaruformat"
 license=('LGPL-2.1-only')
 makedepends=('cmake' 'git' 'ninja' 'argtable3' 'icu')
 source=("libaaruformat::git+${url}.git#tag=v${_pkgver}")
-sha256sums=('934f307ada5175ac2ab90bf8c38b655031699d4e849d2c0701ad4a6e26bbf61c')
+b2sums=('5f2d1c100b7c8db30e67998300d38d329a0f22aae6335d4ccba2c3533ccd3f7211f45169b19e62fcf37b2a9dbb887e1eac0ca70933bb1d8989fe81556b85aeb1')
 
 prepare() {
 	cd "$srcdir/${pkgbase}"

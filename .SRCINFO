@@ -1,6 +1,6 @@
 pkgbase = libaaruformat
 	pkgdesc = Library for reading and writing AaruFormat disk images
-	pkgver = 1.0.0.beta.3.2
+	pkgver = 1.0.0.beta.4
 	pkgrel = 1
 	url = https://github.com/aaru-dps/libaaruformat
 	arch = x86_64
@@ -10,8 +10,8 @@ pkgbase = libaaruformat
 	makedepends = ninja
 	makedepends = argtable3
 	makedepends = icu
-	source = libaaruformat::git+https://github.com/aaru-dps/libaaruformat.git#tag=v1.0.0-beta.3.2
-	sha256sums = 934f307ada5175ac2ab90bf8c38b655031699d4e849d2c0701ad4a6e26bbf61c
+	source = libaaruformat::git+https://github.com/aaru-dps/libaaruformat.git#tag=v1.0.0-beta.4
+	b2sums = 5f2d1c100b7c8db30e67998300d38d329a0f22aae6335d4ccba2c3533ccd3f7211f45169b19e62fcf37b2a9dbb887e1eac0ca70933bb1d8989fe81556b85aeb1
 
 pkgname = libaaruformat
 	depends = 
