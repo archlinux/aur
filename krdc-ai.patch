@@ -8,7 +8,7 @@ index f9dc289d..93448f99 100644
  .cache
 +devplugins/krdc/*.so
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 9784ce59..77e2be79 100644
+index ad6b2f6b..62221692 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -91,6 +91,8 @@ option(WITH_RDP "Enable RDP support using FreeRDP" ON)
@@ -20,7 +20,7 @@ index 9784ce59..77e2be79 100644
  
  ecm_set_disabled_deprecation_versions(QT 6.8
       KF 6.12
-@@ -216,6 +218,33 @@ ecm_qt_declare_logging_category(krdc
+@@ -215,6 +217,33 @@ ecm_qt_declare_logging_category(krdc
      EXPORT KRDC
  )
  
@@ -4370,7 +4370,7 @@ index f47b05ee..3bf1318c 100644
  
  install(FILES ${krdccore_HDRS} DESTINATION ${KDE_INSTALL_INCLUDEDIR}/krdc COMPONENT Devel)
 diff --git a/core/krdc.kcfg b/core/krdc.kcfg
-index 22ac5121..f802e82c 100644
+index 6d724684..1c5097e1 100644
 --- a/core/krdc.kcfg
 +++ b/core/krdc.kcfg
 @@ -46,6 +46,9 @@
@@ -4383,7 +4383,7 @@ index 22ac5121..f802e82c 100644
      <entry name="BackgroundColor" type="Color">
        <default>#00417F</default>
      </entry>
-@@ -206,6 +209,10 @@
+@@ -210,6 +213,10 @@
      <entry name="UseDefaultKerberosRealm" type="Bool">
        <default>false</default>
      </entry>
@@ -4395,10 +4395,10 @@ index 22ac5121..f802e82c 100644
    <group name="NX">
      <entry name="NxWidth" type="Int">
 diff --git a/core/remoteview.cpp b/core/remoteview.cpp
-index 9ae8fb5a..ddc108b3 100644
+index 91f6c2d2..ff879b83 100644
 --- a/core/remoteview.cpp
 +++ b/core/remoteview.cpp
-@@ -330,7 +330,7 @@ void RemoteView::setViewOnly(bool viewOnly)
+@@ -485,7 +485,7 @@ void RemoteView::setViewOnly(bool viewOnly)
  
  bool RemoteView::keyboardCaptured() const
  {
@@ -4407,7 +4407,7 @@ index 9ae8fb5a..ddc108b3 100644
  }
  
  bool RemoteView::keyboardReleased() const
-@@ -463,6 +463,73 @@ bool RemoteView::acceptPasswordDialog(const KPasswordDialog &dialog)
+@@ -621,6 +621,72 @@ bool RemoteView::acceptPasswordDialog(const KPasswordDialog &dialog)
      return dialog.keepPassword();
  }
  
@@ -4459,7 +4459,6 @@ index 9ae8fb5a..ddc108b3 100644
 +        return;
 +    }
 +    m_keyboardGrabSuspended = suspended;
-+
 +    // Let the keys reach whatever widget outside the remote view now has the
 +    // focus, without touching the user's shortcut settings: while suspended
 +    // keyboardCaptured() is false, and resuming lets updateKeyboardGrab()
@@ -4481,7 +4480,7 @@ index 9ae8fb5a..ddc108b3 100644
  QString RemoteView::readWalletPassword(bool fromUserNameOnly)
  {
      return readWalletPasswordForKey(fromUserNameOnly ? m_url.userName() : m_url.toDisplayString(QUrl::StripTrailingSlash));
-@@ -626,6 +693,14 @@ bool RemoteView::event(QEvent *event)
+@@ -786,6 +852,14 @@ bool RemoteView::event(QEvent *event)
      case QEvent::MouseButtonPress:
      case QEvent::MouseButtonRelease:
      case QEvent::MouseMove:
@@ -4497,10 +4496,10 @@ index 9ae8fb5a..ddc108b3 100644
          return true;
          break;
 diff --git a/core/remoteview.h b/core/remoteview.h
-index 5ed91661..a4e75216 100644
+index bd46c878..bd31a25c 100644
 --- a/core/remoteview.h
 +++ b/core/remoteview.h
-@@ -313,6 +313,88 @@ public:
+@@ -339,6 +339,88 @@ public:
       */
      QUrl url();
  
@@ -4589,14 +4588,14 @@ index 5ed91661..a4e75216 100644
  public Q_SLOTS:
      /**
       * Called to enable or disable scaling.
-@@ -522,6 +604,7 @@ protected:
+@@ -563,6 +645,7 @@ protected:
      int m_port;
      bool m_canceledByUser = false;
      bool m_viewOnly;
 +    bool m_keyboardGrabSuspended = false;
      bool m_scale;
      QUrl m_url;
-     qreal m_factor;
+     qreal m_zoom;
 diff --git a/core/smartinvert.cpp b/core/smartinvert.cpp
 new file mode 100644
 index 00000000..bf36689b
@@ -5314,10 +5313,10 @@ index 00000000..74adf254
 +KRDCCORE_EXPORT void apply(QImage &image);
 +}
 diff --git a/krdcui.rc b/krdcui.rc
-index 196843a5..0e8e7811 100644
+index f8857a5b..407a3742 100644
 --- a/krdcui.rc
 +++ b/krdcui.rc
-@@ -17,6 +17,8 @@
+@@ -24,6 +24,8 @@
      <Action name="bookmark" />
      <Menu name="settings">
          <Action name="remote_desktop_dockwidget" />
@@ -5327,7 +5326,7 @@ index 196843a5..0e8e7811 100644
  </MenuBar>
  <ToolBar fullWidth="false" name="krdc_remote_view_toolbar" newline="false"><text>Remote View Toolbar</text>
 diff --git a/mainwindow.cpp b/mainwindow.cpp
-index 9c7f2a65..18b0a9cc 100644
+index 6a6007f4..04c69b27 100644
 --- a/mainwindow.cpp
 +++ b/mainwindow.cpp
 @@ -7,6 +7,9 @@
@@ -5341,16 +5340,16 @@ index 9c7f2a65..18b0a9cc 100644
  #include "config/preferencesdialog.h"
  #include "connectiondelegate.h"
 @@ -34,6 +37,9 @@
- #include <KToolBar>
  
  #include <QAbstractItemView>
+ #include <QActionGroup>
 +#include <QCoreApplication>
 +#include <QDir>
 +#include <QFileInfo>
  #include <QClipboard>
+ #include <QContextMenuEvent>
  #include <QDockWidget>
- #include <QFontMetrics>
-@@ -116,6 +122,42 @@ MainWindow::MainWindow(QWidget *parent)
+@@ -204,6 +210,42 @@ MainWindow::MainWindow(QWidget *parent)
  
      createDockWidget();
  
@@ -5392,8 +5391,8 @@ index 9c7f2a65..18b0a9cc 100644
 +
      setupGUI(ToolBar | Keys | Save | Create);
  
-     connect(m_tabWidget, &QTabWidget::currentChanged, this, &MainWindow::tabChanged);
-@@ -234,6 +276,22 @@ void MainWindow::setupActions()
+     qApp->installEventFilter(new ShortcutToolTips(this));
+@@ -426,6 +468,22 @@ void MainWindow::setupActions()
  
  void MainWindow::loadAllPlugins()
  {
@@ -5416,7 +5415,7 @@ index 9c7f2a65..18b0a9cc 100644
      const QVector<KPluginMetaData> offers = KPluginMetaData::findPlugins(QStringLiteral("krdc"));
      const KConfigGroup conf = KSharedConfig::openConfig()->group(QStringLiteral("Plugins"));
  
-@@ -475,6 +533,7 @@ void MainWindow::openConnection(const QUrl &newUrl,
+@@ -680,6 +738,7 @@ void MainWindow::openConnection(const QUrl &newUrl,
      m_tabWidget->setTabToolTip(newIndex, Qt::convertFromPlainText(tabTitle));
      m_tabWidget->setCurrentIndex(newIndex);
      m_remoteViewMap.insert(m_tabWidget->widget(newIndex), view);
@@ -5424,7 +5423,7 @@ index 9c7f2a65..18b0a9cc 100644
      tabChanged(newIndex); // force to update m_currentRemoteView (tabChanged is not emitted when start page has been disabled)
  
      view->start();
-@@ -669,6 +728,11 @@ void MainWindow::applyFullscreenState(bool fullscreen)
+@@ -877,6 +936,11 @@ void MainWindow::applyFullscreenState(bool fullscreen)
          }
  
          m_remoteDesktopsDockWidget->setVisible(m_guiItemsState.dockWidget);
@@ -5436,7 +5435,7 @@ index 9c7f2a65..18b0a9cc 100644
          menuBar()->setVisible(m_guiItemsState.menuBar);
          statusBar()->setVisible(m_guiItemsState.statusBar);
          toolBars().first()->setVisible(m_guiItemsState.toolBar);
-@@ -702,7 +766,12 @@ void MainWindow::applyFullscreenState(bool fullscreen)
+@@ -905,7 +969,12 @@ void MainWindow::applyFullscreenState(bool fullscreen)
          m_guiItemsState = {.dockWidget = !m_remoteDesktopsDockWidget->isHidden(),
                             .menuBar = !menuBar()->isHidden(),
                             .statusBar = !statusBar()->isHidden(),
@@ -5450,7 +5449,7 @@ index 9c7f2a65..18b0a9cc 100644
  
          // Keep the group while autosaving is disabled: autoSaveConfigGroup()
          // returns an invalid group until autosaving is enabled again.
-@@ -713,6 +782,9 @@ void MainWindow::applyFullscreenState(bool fullscreen)
+@@ -916,6 +985,9 @@ void MainWindow::applyFullscreenState(bool fullscreen)
          }
  
          m_remoteDesktopsDockWidget->setVisible(false);
@@ -5460,17 +5459,19 @@ index 9c7f2a65..18b0a9cc 100644
          menuBar()->setVisible(false);
          statusBar()->setVisible(false);
          toolBars().first()->setVisible(false);
-@@ -862,6 +934,9 @@ void MainWindow::closeTab(int index)
-     if (!isNewConnectionPage) {
-         RemoteView *view = m_remoteViewMap.take(widget);
-         if (view) {
-+#ifdef BUILD_AI_ASSISTANT
-+            m_aiPanel->removeConnection(view->connectionKey());
-+#endif
-             view->startQuitting();
-         } else if (!qobject_cast<RemoteViewScrollArea *>(widget)) {
+@@ -1082,6 +1154,11 @@ void MainWindow::closeTab(int index)
              return;
-@@ -1429,6 +1504,12 @@ void MainWindow::tabChanged(int index)
+         }
+         // else: an error tab whose view is gone
++#ifdef BUILD_AI_ASSISTANT
++        if (view) {
++            m_aiPanel->removeConnection(view->connectionKey());
++        }
++#endif
+         widget->deleteLater();
+     }
+ 
+@@ -1871,6 +1948,12 @@ void MainWindow::tabChanged(int index)
      const QString tabTitle = m_tabWidget->tabText(index).remove(QLatin1Char('&'));
      setCaption(tabTitle == i18n("New Connection") ? QString() : tabTitle);
  
@@ -5484,7 +5485,7 @@ index 9c7f2a65..18b0a9cc 100644
      updateKeyboardHint();
  }
 diff --git a/mainwindow.h b/mainwindow.h
-index e6d1b7d6..b1e7ffcc 100644
+index 7ec0d77c..9353873c 100644
 --- a/mainwindow.h
 +++ b/mainwindow.h
 @@ -31,6 +31,9 @@ class RemoteDesktopsModel;
@@ -5497,7 +5498,7 @@ index e6d1b7d6..b1e7ffcc 100644
  
  class QDockWidget;
  class QScrollArea;
-@@ -138,12 +141,18 @@ private:
+@@ -149,12 +152,18 @@ private:
      RemoteDesktopsModel *m_remoteDesktopsModel;
      QWidget *m_newConnectionWidget;
      QDockWidget *m_remoteDesktopsDockWidget;
@@ -5805,7 +5806,7 @@ index 2459ea2e..a47e8df2 100644
         </item>
         <item row="1" column="0">
 diff --git a/rdp/rdpsession.cpp b/rdp/rdpsession.cpp
-index 4f24ac56..cdcbd026 100644
+index d7a205d8..ae4282cc 100644
 --- a/rdp/rdpsession.cpp
 +++ b/rdp/rdpsession.cpp
 @@ -4,10 +4,12 @@
@@ -5821,7 +5822,7 @@ index 4f24ac56..cdcbd026 100644
  #include "sharedfolderfield.h"
  #include "smartcardreaderfield.h"
  #ifdef HAVE_RDPDR_HOTPLUG
-@@ -702,6 +704,37 @@ int RdpSession::clientContextStart(rdpContext *context)
+@@ -711,6 +713,37 @@ int RdpSession::clientContextStart(rdpContext *context)
      if (!freerdp_settings_set_bool(settings, FreeRDP_FrameMarkerCommandEnabled, true)) {
          return -1;
      }
@@ -5859,7 +5860,7 @@ index 4f24ac56..cdcbd026 100644
      if (!freerdp_settings_set_bool(settings, FreeRDP_SupportDynamicChannels, true)) {
          return -1;
      }
-@@ -809,6 +842,15 @@ int RdpSession::clientContextStart(rdpContext *context)
+@@ -818,6 +851,15 @@ int RdpSession::clientContextStart(rdpContext *context)
          break;
      }
  
@@ -5875,7 +5876,7 @@ index 4f24ac56..cdcbd026 100644
      if (!freerdp_settings_set_bool(settings, FreeRDP_NlaSecurity, preferences->securityNLA())) {
          return -1;
      }
-@@ -1408,6 +1450,7 @@ RdpSession::RdpSession(RdpView *view)
+@@ -1420,6 +1462,7 @@ RdpSession::RdpSession(RdpView *view)
      : QObject(nullptr)
      , m_view(view)
      , m_firstPasswordTry(true)
@@ -5883,7 +5884,7 @@ index 4f24ac56..cdcbd026 100644
  {
      auto entry = RdpClientEntry();
      m_context.rdp = freerdp_client_context_new(&entry);
-@@ -1747,6 +1790,304 @@ bool RdpSession::onAuthenticateGateway(char **username, char **password, char **
+@@ -1782,6 +1825,304 @@ bool RdpSession::onAuthenticateGateway(char **username, char **password, char **
      return true;
  }
  
@@ -6189,11 +6190,11 @@ index 4f24ac56..cdcbd026 100644
  {
      Q_UNUSED(domain);
 diff --git a/rdp/rdpsession.h b/rdp/rdpsession.h
-index 2a9ff838..f210afa9 100644
+index 353b4a0c..76d1430a 100644
 --- a/rdp/rdpsession.h
 +++ b/rdp/rdpsession.h
-@@ -147,6 +147,44 @@ public:
-     bool sendEvent(QEvent *event, QWidget *source, const QRect &remoteRect);
+@@ -152,6 +152,44 @@ public:
+     bool sendUnicodeCharacter(char32_t character);
      bool syncKeyState();
  
 +    // ------------------------------------------------------------------
@@ -6237,7 +6238,7 @@ index 2a9ff838..f210afa9 100644
      void initializeClipboard(RdpContext *krdp, CliprdrClientContext *cliprdr);
      void initializeDisplay(RdpContext *krdp, DispClientContext *disp);
      void destroyClipboard();
-@@ -265,6 +303,7 @@ private:
+@@ -270,6 +308,7 @@ private:
      bool m_gatewayLoginEntered = false;
      bool m_ignoreSavedGatewayPassword = false;
      QString m_savedGatewayPassword;
@@ -6246,7 +6247,7 @@ index 2a9ff838..f210afa9 100644
  
      std::thread m_thread;
 diff --git a/rdp/rdpview.cpp b/rdp/rdpview.cpp
-index d4d163cd..e347e795 100644
+index 196d6cc4..961cfbf0 100644
 --- a/rdp/rdpview.cpp
 +++ b/rdp/rdpview.cpp
 @@ -10,8 +10,10 @@
@@ -6311,7 +6312,7 @@ index d4d163cd..e347e795 100644
  }
  
  RdpView::~RdpView()
-@@ -649,6 +681,64 @@ QPixmap RdpView::takeScreenshot()
+@@ -650,6 +682,64 @@ QPixmap RdpView::takeScreenshot()
      return QPixmap{};
  }
  
@@ -6376,7 +6377,7 @@ index d4d163cd..e347e795 100644
  bool RdpView::supportsScaling() const
  {
      return true;
-@@ -813,16 +903,23 @@ void RdpView::paintEvent(QPaintEvent *event)
+@@ -833,10 +923,17 @@ void RdpView::paintEvent(QPaintEvent *event)
  
      const auto &image = *m_session->videoBuffer();
  
@@ -6396,14 +6397,18 @@ index d4d163cd..e347e795 100644
          }
          painter.end();
          return;
+@@ -845,15 +942,82 @@ void RdpView::paintEvent(QPaintEvent *event)
+     if (m_hostPreferences->scaleToSize() || !qFuzzyCompare(m_zoom, 1.0)) {
+         // Scale while drawing, so only the repainted area is processed
+         painter.setRenderHint(QPainter::SmoothPixmapTransform);
+-        painter.drawImage(QRectF(rect()), image, QRectF(image.rect()));
++        painter.drawImage(QRectF(rect()), *source, QRectF(source->rect()));
+     } else {
+-        auto unscaledImage = image;
++        auto unscaledImage = *source;
+         unscaledImage.setDevicePixelRatio(m_session->outputScale());
+         painter.drawImage(QPoint{0, 0}, unscaledImage);
      }
- 
--    auto scaledImage = image;
-+    auto scaledImage = *source;
-     const qreal outputScale = m_session->outputScale();
-     scaledImage.setDevicePixelRatio(outputScale);
- 
-@@ -834,6 +931,73 @@ void RdpView::paintEvent(QPaintEvent *event)
      painter.end();
  }
  
@@ -6477,7 +6482,7 @@ index d4d163cd..e347e795 100644
  void RdpView::handleKeyEvent(QKeyEvent *event)
  {
      if (m_session) {
-@@ -865,6 +1029,7 @@ void RdpView::handleWheelEvent(QWheelEvent *event)
+@@ -885,6 +1049,7 @@ void RdpView::handleWheelEvent(QWheelEvent *event)
  
  void RdpView::onRectangleUpdated(const QRect &remoteRect, const QSize &remoteSize)
  {
@@ -6486,7 +6491,7 @@ index d4d163cd..e347e795 100644
          const QRect intersection = remoteRect.intersected(m_fullscreenMonitorRect);
          if (intersection.isEmpty()) {
 diff --git a/rdp/rdpview.h b/rdp/rdpview.h
-index cf17b9f5..5ae954f5 100644
+index 2c921b40..113e47ed 100644
 --- a/rdp/rdpview.h
 +++ b/rdp/rdpview.h
 @@ -17,6 +17,7 @@
@@ -6497,7 +6502,7 @@ index cf17b9f5..5ae954f5 100644
  #include <QUrl>
  
  #define TCP_PORT_RDP 3389
-@@ -60,6 +61,16 @@ public:
+@@ -61,6 +62,15 @@ public:
  
      QPixmap takeScreenshot() override;
  
@@ -6508,13 +6513,12 @@ index cf17b9f5..5ae954f5 100644
 +    void aiKeyPress(int key, Qt::KeyboardModifiers modifiers, bool pressed) override;
 +    bool aiTypeText(const QString &text) override;
 +    bool aiSetClipboard(const QString &text) override;
-+
 +    void setDarkModeFilter(bool enabled) override;
 +
  public Q_SLOTS:
      void scaleResize(int w, int h) override;
      void onAuthRequested();
-@@ -90,6 +101,23 @@ private:
+@@ -92,6 +102,23 @@ private:
      void handleError(unsigned int error);
      void updateRemoteCursor();
  
