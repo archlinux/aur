@@ -1,6 +1,6 @@
 pkgbase = pg_textsearch
 	pkgdesc = Modern ranked full-text search for PostgreSQL (BM25)
-	pkgver = 1.5.1
+	pkgver = 1.6.0
 	pkgrel = 1
 	url = https://github.com/timescale/pg_textsearch
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = pg_textsearch
 	makedepends = clang
 	makedepends = llvm
 	depends = postgresql
-	source = pg_textsearch-1.5.1.tar.gz::https://github.com/timescale/pg_textsearch/archive/refs/tags/v1.5.1.tar.gz
-	sha256sums = 2e7fb76ed96176afc6d16cc5d095ced2cb233ff27fbeaa8c7bfffc82e02f7498
+	source = pg_textsearch-1.6.0.tar.gz::https://github.com/timescale/pg_textsearch/archive/refs/tags/v1.6.0.tar.gz
+	sha256sums = 83e455d462304bea03afc25fd92925c8e67551936e378903d9245d932d9a05b0
 
 pkgname = pg_textsearch
