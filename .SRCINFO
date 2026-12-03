@@ -1,6 +1,6 @@
 pkgbase = rustgrid-bin
 	pkgdesc = Native database GUI for SQL and Redis, built in Rust without WebView
-	pkgver = 0.1.20
+	pkgver = 0.1.21
 	pkgrel = 1
 	url = https://github.com/yisier/rustgrid
 	arch = x86_64
@@ -19,9 +19,9 @@ pkgbase = rustgrid-bin
 	options = !debug
 	source = rustgrid-icon.png::https://raw.githubusercontent.com/yisier/rustgrid/v0.1.6/crates/rustgrid-app/assets/logo.png
 	sha256sums = e8c73449133ba38031be6d0b6c56b18f7333293794f9853000fba295eda67d34
-	source_x86_64 = RustGrid-0.1.20-linux-x64.tar.gz::https://github.com/yisier/rustgrid/releases/download/v0.1.20/RustGrid-0.1.20-linux-x64.tar.gz
-	sha256sums_x86_64 = c5d6b945ef5eab4f163309e194774e8597d0c754a1a9559596d8ce4e9aa64ff7
-	source_aarch64 = RustGrid-0.1.20-linux-arm64.tar.gz::https://github.com/yisier/rustgrid/releases/download/v0.1.20/RustGrid-0.1.20-linux-arm64.tar.gz
-	sha256sums_aarch64 = 284c7713e1b03e9540636f6ddef768280a7bdaa16f8abfc856507cd2bfbe7cce
+	source_x86_64 = RustGrid-0.1.21-linux-x64.tar.gz::https://github.com/yisier/rustgrid/releases/download/v0.1.21/RustGrid-0.1.21-linux-x64.tar.gz
+	sha256sums_x86_64 = 362e3c10f89efbb610f8359235816bc63e3d700d894e5872f8d138b329890a3b
+	source_aarch64 = RustGrid-0.1.21-linux-arm64.tar.gz::https://github.com/yisier/rustgrid/releases/download/v0.1.21/RustGrid-0.1.21-linux-arm64.tar.gz
+	sha256sums_aarch64 = 02783f8b2a2d30d6c92cc13e11ae117da268595965aba4034ebcadd388cd327e
 
 pkgname = rustgrid-bin
