@@ -2,7 +2,7 @@
 # Maintainer: coolapso <c4s@coolapso.sh>
 
 pkgname='notekpr-cli-bin'
-pkgver=1.0.2
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='Command-line client for notekpr, end-to-end encrypted Markdown notes'
 url='https://notekpr.md'
@@ -13,10 +13,10 @@ conflicts=('notekpr-cli')
 depends=('glibc')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/coolapso/notekpr/releases/download/v${pkgver}/notekpr-cli_linux_arm64.tar.gz")
-sha256sums_aarch64=('62e23f919ac2a4a9efe2af9bc4f0d175a82665b33674234fc99c2f51747461cf')
+sha256sums_aarch64=('05cd07ee2ee5bf8bfbde02d12298cc33e325fe453b7890a742fcd9b9615f3d24')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/coolapso/notekpr/releases/download/v${pkgver}/notekpr-cli_linux_amd64.tar.gz")
-sha256sums_x86_64=('d10a0471a79f03018f7a4e4046c22c5aeade3ae8a1284d4981308d648cff2b97')
+sha256sums_x86_64=('42ef7593b8fd149a237de99e8d9ec8c3c84227ee6a370332919dcca5bf5319a1')
 
 package() {
   install -Dm755 notekpr "$pkgdir/usr/bin/notekpr"
