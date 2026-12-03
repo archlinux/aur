@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=kimchi-bin
-pkgver=1.44.0
+pkgver=1.45.0
 pkgrel=1
 pkgdesc="Terminal coding agent powered by Kimchi's multi-model orchestration"
 arch=('x86_64' 'aarch64')
