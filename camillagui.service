@@ -1,0 +1,19 @@
+[Unit]
+Description=CamillaDSP web interface (camillagui backend)
+Documentation=file:///usr/share/doc/camillagui-bin/README.md
+Wants=camilladsp.service
+After=camilladsp.service
+
+[Service]
+Type=simple
+# The backend refuses to start if these directories are missing. Same dirs as
+# camilladsp.service ($XDG_CONFIG_HOME/camilladsp/..., $XDG_STATE_HOME/camilladsp).
+ConfigurationDirectory=camilladsp/configs camilladsp/coeffs
+StateDirectory=camilladsp
+ExecStart=/usr/bin/camillagui-backend --config /etc/camillagui/camillagui.yml
+Restart=on-failure
+RestartSec=2
+SyslogIdentifier=camillagui
+
+[Install]
+WantedBy=default.target

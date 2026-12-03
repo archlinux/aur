@@ -1,0 +1,30 @@
+post_install() {
+    cat <<'MSG'
+
+  camillagui backend installed, run as a systemd *user* service:
+
+      systemctl --user enable --now camillagui.service
+
+  Web UI: http://127.0.0.1:5005
+
+  Notes:
+   - It listens on localhost only. The GUI has NO authentication and can
+     change the active DSP config, so to expose it set bind_address in
+     /etc/camillagui/camillagui.yml and put auth in front of it.
+   - If ~/.config/camilladsp is a symlink (e.g. into dotfiles), set
+     config_dir and coeff_dir in /etc/camillagui/camillagui.yml to the
+     real paths, or the GUI shows no active config.
+   - To start at boot: loginctl enable-linger $USER
+
+  Docs: /usr/share/doc/camillagui-bin/README.md
+
+MSG
+}
+
+post_upgrade() {
+    cat <<'MSG'
+
+  Restart to pick up the new version:  systemctl --user restart camillagui
+
+MSG
+}

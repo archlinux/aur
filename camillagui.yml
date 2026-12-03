@@ -1,0 +1,38 @@
+# camillagui-bin backend configuration (shared by all users; ~ is expanded per
+# user, so paths below resolve under the account running the user service).
+#
+# This is a pacman-managed backup file: local edits survive upgrades (a
+# .pacnew is written when upstream defaults change).
+
+camilla_host: "127.0.0.1"
+camilla_port: 1234
+
+# The GUI has no authentication and can upload files and change the active
+# config, so it listens on localhost only by default.
+# To reach it from another machine (e.g. behind a reverse proxy on a trusted
+# network) set bind_address to "0.0.0.0" or a specific interface address, then
+# `systemctl --user restart camillagui`. Put authentication in front of it.
+bind_address: "127.0.0.1"
+port: 5005
+ssl_certificate: null
+ssl_private_key: null
+
+gui_config_file: "/etc/camillagui/gui-config.yml"
+
+# Must match the paths used by camilladsp.service (camilladsp-bin).
+# NOTE: if ~/.config/camilladsp (or configs/coeffs) is a symlink, set these to
+# the *real* directories (`readlink -f`). The backend resolves symlinks on the
+# active config file but not on config_dir, so it reports "not in the config
+# dir" and the GUI shows no active config.
+config_dir: "~/.config/camilladsp/configs"
+coeff_dir: "~/.config/camilladsp/coeffs"
+default_config: "~/.config/camilladsp/default_config.yml"
+statefile_path: "~/.local/state/camilladsp/statefile.yml"
+# camilladsp.service enables log rotation, so the live file is the
+# "_rCURRENT" variant of the --logfile name (see camilladsp-bin).
+log_file: "~/.local/state/camilladsp/camilladsp_rCURRENT.log"
+
+on_set_active_config: null
+on_get_active_config: null
+supported_capture_types: null
+supported_playback_types: null
