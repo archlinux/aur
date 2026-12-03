@@ -1,5 +1,5 @@
 pkgname=last
-pkgver=1652
+pkgver=1655
 pkgrel=1
 pkgdesc=" Genomic aligner for short reads \
 	 https://doi.org/10.1093/nar/gkq010"
@@ -8,7 +8,7 @@ license=('GPL-3.0-only')
 depends=('zlib' 'bash' 'python')
 url="https://gitlab.com/mcfrith/$pkgname"
 source=("https://gitlab.com/mcfrith/$pkgname/-/archive/$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('cd21b0124e9d1594ac13b7e5a7325e23bd48009ed36dca34493b583e4d46f060')
+sha256sums=('68b46846901b49be02fa7f80fc6a6b25194a6b6a3a03700dd87f90a2a7e7ae38')
 build() {
   cd $srcdir/$pkgname-$pkgver
   make all
