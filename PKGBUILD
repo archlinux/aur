@@ -75,7 +75,7 @@ package() {
 	install -Dm644 "data/icons/hicolor/symbolic/apps/${id}-symbolic.svg" "${pkgdir}/usr/share/icons/hicolor/symbolic/apps/${id}-symbolic.svg"
 
 	# Shipped inert: installing it is the administrator's decision.
-	install -Dm644 "packaging/70-usbguard-gui.rules.example" "${pkgdir}/usr/share/doc/${pkgname}/examples/70-usbguard-gui.rules.example"
+	install -Dm644 "packaging/70-usbguard-gui.rules.example" "${pkgdir}/usr/share/doc/${pkgname}/70-usbguard-gui.rules.example"
 
 	install -Dm644 "README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
 
