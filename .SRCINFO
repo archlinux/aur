@@ -1,20 +1,17 @@
 pkgbase = apk-preview
-	pkgdesc = A graphical user interface to see APK file details & icon (and install apk to phone)
-	pkgver = 1.3.2
-	pkgrel = 3
-	url = https://github.com/alireza6677/apk-preview
-	install = apk-preview.install
-	arch = x86_64
-	license = GPL3
-	makedepends = git
+	pkgdesc = GTK4/libadwaita inspector for Android APK packages: overview, permissions, contents, ADB install and thumbnails
+	pkgver = 2.0
+	pkgrel = 1
+	url = https://github.com/TheWeirdDev/apk-preview
+	arch = any
+	license = MIT
+	depends = gtk4
+	depends = libadwaita
 	depends = python
 	depends = python-gobject
-	depends = unzip
-	depends = android-tools
-	depends = android-sdk-build-tools
-	provides = apk-preview
-	source = apk-preview::git+https://github.com/alireza6677/apk-preview.git
-	md5sums = SKIP
+	depends = python-pyaxmlparser
+	optdepends = android-tools: install packages on connected phones (ADB)
+	source = apk-preview-2.0.tar.gz::https://github.com/TheWeirdDev/apk-preview/archive/refs/tags/v2.0.tar.gz
+	sha256sums = a65489cfdf0bf9ea7be4be902cd357b9580444815f987d923576a29b95b0a18a
 
 pkgname = apk-preview
-

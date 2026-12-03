@@ -1,33 +1,63 @@
-pkgname='apk-preview'
-pkgver=1.3.2
-pkgrel=3
-pkgdesc="A graphical user interface to see APK file details & icon (and install apk to phone)"
-arch=('x86_64')
-url='https://github.com/alireza6677/apk-preview'
-license=('GPL3')
-depends=( 'python' 'python-gobject' 'unzip' 'android-tools' 'android-sdk-build-tools')
-makedepends=('git')
-provides=("apk-preview")
-source=("${pkgname}::git+https://github.com/alireza6677/apk-preview.git")
-md5sums=('SKIP')
-install=${pkgname}.install
+# Maintainer: TheWeirdDev
+pkgname=apk-preview
+pkgver=2.0
+pkgrel=1
+pkgdesc="GTK4/libadwaita inspector for Android APK packages: overview, permissions, contents, ADB install and thumbnails"
+arch=('any')
+url='https://github.com/TheWeirdDev/apk-preview'
+license=('MIT')
+depends=(
+  'gtk4'
+  'libadwaita'
+  'python'
+  'python-gobject'
+  'python-pyaxmlparser'
+)
+optdepends=(
+  'android-tools: install packages on connected phones (ADB)'
+)
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('a65489cfdf0bf9ea7be4be902cd357b9580444815f987d923576a29b95b0a18a')
 
-prepare() {
-    cd "${srcdir}/${pkgname}"
-
+check() {
+  cd "$pkgname-$pkgver"
+  python3 -I test_apkpreview.py
 }
+
 package() {
-	cd "${srcdir}/${pkgname}" 
-        install -d ${pkgdir}/usr/bin
-        install -d ${pkgdir}/usr/share/apk-preview
-	install -d ${pkgdir}/usr/share/icons/hicolor/scalable/apps/
-        install -d ${pkgdir}/usr/share/applications/
+  cd "$pkgname-$pkgver"
 
-        cp -a ./apk-preview ./apk-details ${pkgdir}/usr/bin/
-        cp -a ./apk-preview-ui.glade ${pkgdir}/usr/share/apk-preview/
-        cp -a ./apk-preview.svg ${pkgdir}/usr/share/icons/hicolor/scalable/apps/
-        cp -a ./apk_preview.desktop ${pkgdir}/usr/share/applications/
-        cp -a ./device-chooser.glade ${pkgdir}/usr/share/apk-preview/
-        cp -a ./process_runner.py ${pkgdir}/usr/share/apk-preview/
+  # Both executables import the shared utils module from their own
+  # directory, so the Python files live in a private module dir and
+  # /usr/bin only gets thin wrappers.
+  local libdir="$pkgdir/usr/share/apk-preview"
+  install -Dm644 apk_preview.py  "$libdir/apk_preview.py"
+  install -Dm644 utils.py        "$libdir/utils.py"
+  install -Dm755 apk-thumbnailer "$libdir/apk-thumbnailer"
+
+  install -d "$pkgdir/usr/bin"
+  cat > "$pkgdir/usr/bin/apk-preview" <<'EOF'
+#!/bin/sh
+exec python3 -I /usr/share/apk-preview/apk_preview.py "$@"
+EOF
+  cat > "$pkgdir/usr/bin/apk-thumbnailer" <<'EOF'
+#!/bin/sh
+exec python3 -I /usr/share/apk-preview/apk-thumbnailer "$@"
+EOF
+  chmod 755 "$pkgdir/usr/bin/apk-preview" "$pkgdir/usr/bin/apk-thumbnailer"
+
+  install -Dm644 data/io.github.apkpreview.desktop \
+    "$pkgdir/usr/share/applications/io.github.apkpreview.desktop"
+  install -Dm644 data/io.github.apkpreview.metainfo.xml \
+    "$pkgdir/usr/share/metainfo/io.github.apkpreview.metainfo.xml"
+  install -Dm644 data/io.github.apkpreview.svg \
+    "$pkgdir/usr/share/icons/hicolor/scalable/apps/io.github.apkpreview.svg"
+  install -Dm644 data/apk.thumbnailer \
+    "$pkgdir/usr/share/thumbnailers/apk.thumbnailer"
+  install -Dm644 data/man/apk-preview.1 \
+    "$pkgdir/usr/share/man/man1/apk-preview.1"
+  install -Dm644 data/man/apk-thumbnailer.1 \
+    "$pkgdir/usr/share/man/man1/apk-thumbnailer.1"
+
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
-
