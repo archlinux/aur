@@ -1,6 +1,6 @@
 pkgbase = atlassian-tui-bin
 	pkgdesc = Jira and Confluence in the terminal with a TUI, CLI, HTTP API and read-only MCP mode
-	pkgver = 0.10.2
+	pkgver = 0.10.8
 	pkgrel = 1
 	url = https://github.com/BiteFoundry/atlassian
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = atlassian-tui-bin
 	provides = atlassian-tui
 	conflicts = atlassian-tui
 	options = !debug
-	source_x86_64 = atlassian-tui-bin-0.10.2-x86_64.tar.gz::https://github.com/BiteFoundry/atlassian/releases/download/v0.10.2/atlassian-0.10.2-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 6c1688644efc81318c8f6822e43592d13aaf5dc295028f62d4cd639f341071d0
-	source_aarch64 = atlassian-tui-bin-0.10.2-aarch64.tar.gz::https://github.com/BiteFoundry/atlassian/releases/download/v0.10.2/atlassian-0.10.2-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = fa59d90d1e73d6e849757d0c2efc1b9425811986b9022a70bdef151f7a430173
+	source_x86_64 = atlassian-tui-bin-0.10.8-x86_64.tar.gz::https://github.com/BiteFoundry/atlassian/releases/download/v0.10.8/atlassian-0.10.8-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 2863cf7e2cdc9df6a0182f98769455fd706e681409105a01eaab445684cee81c
+	source_aarch64 = atlassian-tui-bin-0.10.8-aarch64.tar.gz::https://github.com/BiteFoundry/atlassian/releases/download/v0.10.8/atlassian-0.10.8-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 95eb8af6e3ccbce83429282f075072ba366930b7c1fc33be6bdaf1e3324fa397
 
 pkgname = atlassian-tui-bin
