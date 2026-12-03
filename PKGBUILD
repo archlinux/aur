@@ -1,6 +1,6 @@
 # Maintainer: Johan Larsson <johan@jolars.co>
 pkgname=badness-bin
-pkgver=0.31.0
+pkgver=0.32.0
 pkgrel=1
 pkgdesc="A language server, formatter, and linter for LaTeX"
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ conflicts=('badness')
 options=(!strip)
 source_x86_64=("badness-$pkgver-x86_64-unknown-linux-gnu.tar.gz::$url/releases/download/v$pkgver/badness-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("badness-$pkgver-aarch64-unknown-linux-gnu.tar.gz::$url/releases/download/v$pkgver/badness-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('4d3ec39f80fafb8f87a194b6d4af27c174ae69d06dbbde2d9136595151c6260e')
-sha256sums_aarch64=('b59de8f108cfe0e229ead765867e6851be8ef39746b47f897f583a26ec23543d')
+sha256sums_x86_64=('81316a99c313330fa83f0b1fe0d6388de49c3ba8ee56e2af174ae454d68f45e0')
+sha256sums_aarch64=('10eec200e81e43cc8d976ad717087969b16766db6e86d3f48ebfbd9a51bf86b0')
 
 package() {
     install -Dm755 badness "$pkgdir/usr/bin/badness"
