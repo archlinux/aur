@@ -1,6 +1,6 @@
 pkgbase = ivar-bin
 	pkgdesc = Multi-repo worktrees for coding agents: one feature across repos, on one branch, one PR per repo (prebuilt binary)
-	pkgver = 0.21.0
+	pkgver = 0.22.0
 	pkgrel = 1
 	url = https://github.com/mnzsss/ivar
 	arch = x86_64
@@ -10,17 +10,17 @@ pkgbase = ivar-bin
 	depends = glibc
 	depends = git
 	optdepends = github-cli: authentication and pull requests without exporting a token
-	provides = ivar=0.21.0
+	provides = ivar=0.22.0
 	conflicts = ivar
 	options = !strip
 	options = !debug
-	source = ivar-0.21.0-LICENSE::https://raw.githubusercontent.com/mnzsss/ivar/v0.21.0/LICENSE
-	source = ivar-0.21.0-NOTICE::https://raw.githubusercontent.com/mnzsss/ivar/v0.21.0/NOTICE
+	source = ivar-0.22.0-LICENSE::https://raw.githubusercontent.com/mnzsss/ivar/v0.22.0/LICENSE
+	source = ivar-0.22.0-NOTICE::https://raw.githubusercontent.com/mnzsss/ivar/v0.22.0/NOTICE
 	sha256sums = cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
 	sha256sums = 1e7b87100a718e00eddad62c6b0f28b1d6c7fe59421b62f7e504e956981947ec
-	source_x86_64 = ivar-0.21.0-x86_64::https://github.com/mnzsss/ivar/releases/download/v0.21.0/ivar-linux-x86_64
-	sha256sums_x86_64 = 44d272e6b65f6c52c2bfaf8d46c36a2ad1ab93b71e19d46cb60fc11adc171ca3
-	source_aarch64 = ivar-0.21.0-aarch64::https://github.com/mnzsss/ivar/releases/download/v0.21.0/ivar-linux-aarch64
-	sha256sums_aarch64 = b923bbd4372007a0dbc20925ec4fb4185ba4b355d39b42c7cd65647a7dceb96f
+	source_x86_64 = ivar-0.22.0-x86_64::https://github.com/mnzsss/ivar/releases/download/v0.22.0/ivar-linux-x86_64
+	sha256sums_x86_64 = b514ec8322ad01610c776d4ef909715a0dcd1b576a55b9618aa38e16dd96eb25
+	source_aarch64 = ivar-0.22.0-aarch64::https://github.com/mnzsss/ivar/releases/download/v0.22.0/ivar-linux-aarch64
+	sha256sums_aarch64 = 6b9d94c5b9119fbd3b3fe10e971eed69f903ea1891bec26943ffa8924b34bada
 
 pkgname = ivar-bin
