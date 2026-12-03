@@ -7,7 +7,7 @@
 # (credit to aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=open-webui-desktop-bin for the directions):
 pkgname=radiance-inference
 pkgver=2.4.1
-pkgrel=1
+pkgrel=2
 pkgdesc="C++20 LLM inference server for AMD GPUs (primarily gfx1201) with OpenAI-compatible HTTP API (release)"
 arch=('x86_64')
 url="https://codeberg.org/StillDeadcode/radiance"
@@ -33,7 +33,7 @@ source=("https://codeberg.org/StillDeadcode/radiance/archive/v${pkgver}.tar.gz"
 sha256sums=('89439a4bc3b6f336dbec5776d9da05f0c8f386ad5792ffb162719573483ccf2a'
             'c903669f221faea09545b70525f780001d73648c66cfc472ac9b23df23956400'
             'f03e9c85f9540527b2d1a756238fb3dd25c1e4718c78b48eb0e0ef8b3313c9e5'
-            'a0310c047f107a493c275e5e92b896785238f8dbcc5319efca86ac537885c3ac'
+            'b688df0cef638cb046daa901c0d1861441fa9f23a0932a51a816977c0d5e5fd5'
             'fa0eca1c4cb8be25bac75aeef973abf44e333df08c58054f36eaa8de2109e951')
 # Upstream builds with -Wall -Wextra only; Arch's makepkg.conf CFLAGS add
 # -Werror=format-security, which is fatal on inkling2.cpp's nm.f(names[s]).
@@ -71,13 +71,13 @@ package() {
 
   install -Dm644 "${srcdir}/radiance.service" "${pkgdir}/usr/lib/systemd/system/radiance.service"
   # 2.0.0: the server reads all settings from radiance.yaml (CLI flags are refused).
-  # The YAML ships 0644 - with server.api-key-env it carries no secret. radiance.env
-  # is the single 0600 EnvironmentFile: the API key plus the optional engine knobs,
-  # so it ships root-only: 0644 would leak the key to every local user. The unit has
-  # no User= and PID 1 reads EnvironmentFile as root, so 0600 costs nothing. -D would
-  # create /etc/radiance 0755; create it first at 0750 so the directory is not
-  # traversable either.
-  install -d -m750 "${pkgdir}/etc/radiance"
+  # The YAML ships 0644 - with server.api-key-env it carries no secret - and the
+  # directory ships 0755 so local users can actually read it. radiance.env is the
+  # single 0600 EnvironmentFile: the API key plus the optional engine knobs, so it
+  # ships root-only: 0644 would leak the key to every local user. The unit has no
+  # User= and PID 1 reads EnvironmentFile as root, so 0600 costs nothing; the env
+  # file's protection comes from its own mode, not from the directory.
+  install -d -m755 "${pkgdir}/etc/radiance"
   install -Dm644 "${srcdir}/radiance.yaml"    "${pkgdir}/etc/radiance/radiance.yaml"
   install -Dm600 "${srcdir}/radiance.env"     "${pkgdir}/etc/radiance/radiance.env"
   # /srv/models/rad: our server.download-dir and upstream's model dir (README:77).

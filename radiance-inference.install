@@ -1,17 +1,19 @@
-# Tightens /etc/radiance and its EnvironmentFile to root-only. pacman keeps the
+# Keeps /etc/radiance at 0755 - so the 0644 radiance.yaml is readable by local
+# users - and tightens its EnvironmentFile to root-only. pacman keeps the
 # user's copy of a backup= file *with its mode*, so a world-readable env file from
 # an older package survives the upgrade, and it holds RADIANCE_API_KEY when auth
 # is enabled. Clears the group/other bits only; the owner's mode and the file's
 # ownership are left alone. (radiance.yaml ships 0644 by design: with
-# server.api-key-env the YAML carries no secret. radiance.env ships 0600: it is
-# the secret store.)
+# server.api-key-env the YAML carries no secret. radiance.env ships 0600 root:root
+# and stays that way: it is the secret store, protected by its own mode, not by
+# the directory.)
 _lockdown_conf() {
   local dir=/etc/radiance f
   # find -perm /BITS matches when any of BITS is set; -printf x makes that testable. The
-  # dir is shipped 0750, so only group-write and every world bit count as too open; the
+  # dir is shipped 0755, so only group-write and world-write count as too open; the
   # key-carrying file is shipped 0600, so any group/other bit counts.
-  [[ -d $dir ]] && [[ -n "$(find "$dir" -maxdepth 0 -perm /0027 -printf x 2>/dev/null)" ]] &&
-    chmod 750 "$dir" && echo "==> ${dir} is now 0750 root:root"
+  [[ -d $dir ]] && [[ -n "$(find "$dir" -maxdepth 0 -perm /0022 -printf x 2>/dev/null)" ]] &&
+    chmod 755 "$dir" && echo "==> ${dir} is now 0755 root:root"
   for f in radiance.env; do
     [[ -f "$dir/$f" ]] && [[ -n "$(find "$dir/$f" -maxdepth 0 -perm /077 -printf x 2>/dev/null)" ]] &&
       chmod go= "$dir/$f" &&
