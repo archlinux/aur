@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=rawmakase
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=1
 url="https://$pkgname.com/"
 _url="https://github.com/pch/$pkgname"
@@ -15,7 +15,7 @@ makedepends=(cargo)
 options=(!lto)
 _archive="$pkgname-$pkgver"
 source=("$_url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('97124553f335e0774f17795e26c5f292b8f0b9e2850451ba12c37866111241af')
+sha256sums=('f311ef218ae7e00b9988558526361758794d80b925d3d38cfe0b2eae1714790c')
 
 _srcenv() {
 	cd "$_archive"
