@@ -1,7 +1,7 @@
 # Maintainer: oysterAV contributors
 # shellcheck disable=SC2034
 pkgname=oysterav
-pkgver=0.12.0
+pkgver=0.12.1
 pkgrel=1
 pkgdesc="Linux security orchestrator: oyst-cli backend + oysterAV GTK4 GUI"
 arch=('any')
@@ -32,7 +32,7 @@ optdepends=(
   'uq: security tile and Settings page in the uQ desktop'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('edf87cc0af6c773b41707d94c60cd59023248bda3105a5f59b1ebf592f6b7f03')
+sha256sums=('48be32a012b1af221042e8d624086938a7d0372fefb6a3c7b663bccc0cf13750')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
@@ -58,7 +58,7 @@ EOF
   # Dolphin's "Scan with oysterAV" on files and folders.
   install -Dm644 packaging/oysterav/oysterav-scan.desktop \
     "$pkgdir/usr/share/kio/servicemenus/oysterav-scan.desktop"
-  install -Dm644 packaging/oysterav/flatpak/io.github.asafelobotomy.OysterAV.metainfo.xml \
+  install -Dm644 packaging/oysterav/io.github.asafelobotomy.OysterAV.metainfo.xml \
     "$pkgdir/usr/share/metainfo/io.github.asafelobotomy.OysterAV.metainfo.xml"
   install -Dm644 packaging/polkit/io.github.asafelobotomy.policy \
     "$pkgdir/usr/share/polkit-1/actions/io.github.asafelobotomy.policy"
