@@ -4,19 +4,15 @@ pkgver=r732.9da8a802
 pkgrel=2
 pkgdesc="A lightweight GUI for managing MySQL, PostgreSQL, Microsoft SQL and SQLite databases (Qt6)"
 arch=(x86_64)
-url="http://www.heidisql.com/"
+url="https://www.heidisql.com/"
 license=('GPL-2.0-or-later')
-makedepends=(lazarus make fpc gettext binutils qt6pas git python)
+makedepends=(lazarus make fpc gettext binutils qt6pas git)
 depends=(qt6pas heidisql mariadb-clients postgresql-libs sqlite freetds)
 provides=("${pkgname%-git}" heidisql-client)
 conflicts=("${pkgname%-git}")
 
-source=(
-  "${pkgname}::git+https://github.com/HeidiSQL/HeidiSQL.git#branch=lazarus"
-  "lazarus-packages.py"
-)
-sha256sums=('SKIP'
-            'ab24851adc733798ac05c22b9385e141bd5b654316426b92b3883384b2864a47')
+source=("${pkgname}::git+https://github.com/HeidiSQL/HeidiSQL.git#branch=lazarus")
+sha256sums=('SKIP')
 
 pkgver() {
   cd "${srcdir}/${pkgname}"
