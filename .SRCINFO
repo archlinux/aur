@@ -1,6 +1,6 @@
 pkgbase = festival-bin
 	pkgdesc = Festival Methodology CLI suite (fest, camp, and festival) - AI-native project planning
-	pkgver = 0.3.41
+	pkgver = 0.3.42
 	pkgrel = 1
 	url = https://fest.build
 	license = Apache-2.0
@@ -11,10 +11,10 @@ pkgbase = festival-bin
 	provides = camp
 	install = festival.install
 	arch = aarch64
-	source_aarch64 = festival-bin_0.3.41_aarch64.tar.gz::https://github.com/Obedience-Corp/festival/releases/download/v0.3.41/festival-0.3.41-linux-arm64.tar.gz
-	sha256sums_aarch64 = 6cfd2c5322e7da347a34db9ba1199cf1b8473281da20fa3bf3effee2da69edc6
+	source_aarch64 = festival-bin_0.3.42_aarch64.tar.gz::https://github.com/Obedience-Corp/festival/releases/download/v0.3.42/festival-0.3.42-linux-arm64.tar.gz
+	sha256sums_aarch64 = 501c7d71719daeb698f12a34c3ef8f94d77cd60c3ebc5b31dfa545b69c7b6446
 	arch = x86_64
-	source_x86_64 = festival-bin_0.3.41_x86_64.tar.gz::https://github.com/Obedience-Corp/festival/releases/download/v0.3.41/festival-0.3.41-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 38fe24d38e12691f942003b688a8362c8768d1a7428f3803ed85445e090f81e7
+	source_x86_64 = festival-bin_0.3.42_x86_64.tar.gz::https://github.com/Obedience-Corp/festival/releases/download/v0.3.42/festival-0.3.42-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 6a3099ff4eaedcd7752903a975cbe39568d9c275f59f7cc0728604c67d6bbbbc
 	
 pkgname = festival-bin
