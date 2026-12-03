@@ -1,13 +1,13 @@
 pkgbase = agentics
 	pkgdesc = Agentics - the voice-driven AI platform launcher, the desktop front door for the entire Agentics ecosystem
-	pkgver = 0.1.117
+	pkgver = 0.1.122
 	pkgrel = 1
 	url = https://agentics.co.za
 	arch = x86_64
 	license = custom
 	options = !strip
 	options = !debug
-	source = agentics-0.1.117-x86_64::https://repo.agentics.co.za/x86_64/agentics-0.1.117-x86_64
-	sha512sums = 85336b3916b6039bf23095c3a4c5db428dde62bccfbcce692620529d57cb38f5d6a857af672e7305e6514cb5aaae0239d8331bf2a391adbf72b29c71951bc17f
+	source = agentics-0.1.122-x86_64::https://repo.agentics.co.za/x86_64/agentics-0.1.122-x86_64
+	sha512sums = b80b4587a455da7a909870c479519a76cbe85d2ef910291b887d00c5ecd66cad0f8f2bcfcd991fff66ee729581977cdef20bf3e4b94d882f95f0871cb7a58a6f
 
 pkgname = agentics
