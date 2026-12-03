@@ -1,7 +1,7 @@
 pkgbase = whisper-desktop-bin
 	pkgdesc = High-performance native desktop studio for local speech-to-text, subtitle translation, and video hardsubbing
 	pkgver = 3.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/AtomicError/whisper-desktop
 	arch = x86_64
 	arch = aarch64

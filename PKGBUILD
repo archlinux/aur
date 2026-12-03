@@ -1,7 +1,7 @@
 # Maintainer: TheMrAhmad <https://github.com/AtomicError>
 pkgname=whisper-desktop-bin
 pkgver=3.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="High-performance native desktop studio for local speech-to-text, subtitle translation, and video hardsubbing"
 arch=('x86_64' 'aarch64')
 url="https://github.com/AtomicError/whisper-desktop"
@@ -51,9 +51,10 @@ package() {
     bsdtar -xf data.tar.* -C "$pkgdir/"
   fi
 
-  # FreeDesktop desktop file compatibility symlink
+  # Normalize FreeDesktop Desktop File ID to match GTK/Wayland app_id (com.whisper.desktop)
   if [ -f "$pkgdir/usr/share/applications/Whisper Desktop.desktop" ]; then
-    ln -s "Whisper Desktop.desktop" "$pkgdir/usr/share/applications/whisper-desktop.desktop"
+    mv "$pkgdir/usr/share/applications/Whisper Desktop.desktop" \
+       "$pkgdir/usr/share/applications/com.whisper.desktop.desktop"
   fi
 
   # Ensure correct execution permissions on binaries and dynamic libraries
