@@ -17,7 +17,7 @@ export DEBUG_CXXFLAGS="-g1"
 
 _pkgname="forkgram"
 pkgname="$_pkgname"
-pkgver=7.4.7
+pkgver=7.5.0
 pkgrel=1
 pkgdesc="Fork of the Telegram Desktop messaging app"
 url="https://github.com/Forkgram/tdesktop"
@@ -93,12 +93,10 @@ source=(
   "$_pkgsrc_wallet_engine.$_pkgext"::"https://github.com/i582/wallet-engine/archive/refs/tags/v${_wallet_engine_ver}.$_pkgext"
   "$_wallet_engine_patch"::"https://github.com/desktop-app/patches/raw/$_wallet_engine_patch_commit/wallet-engine.patch"
 )
-sha256sums=(
-  '8db56b066ac949333b97b48ba115d61ee5ca349dddc262278843e084ed122e9e'
+sha256sums=('e701d7193b7bc7e347ec6de74b2369081a6ba892f50b296b882d337ef6458c1a'
   'SKIP'
   '96600a6f393a27a0f84a41ad1d6d69f96014edc29e4d907c05e965666b0a66cf'
-  '47dcde3477e056de86ba13c8cf55eadf4b1309d0e904bbe06ab0592f0fbe2cfe'
-)
+  '47dcde3477e056de86ba13c8cf55eadf4b1309d0e904bbe06ab0592f0fbe2cfe')
 
 prepare() {
   # fix cmake patching for non-git sources
