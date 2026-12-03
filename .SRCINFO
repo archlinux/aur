@@ -1,6 +1,6 @@
 pkgbase = uzumaki
 	pkgdesc = Native desktop client for Apple Music, GPU-rendered in Rust (needs a subscription)
-	pkgver = 0.4.7
+	pkgver = 0.4.8
 	pkgrel = 1
 	url = https://getuzumaki.app
 	arch = x86_64
@@ -44,7 +44,7 @@ pkgbase = uzumaki
 	optdepends = libsecret: Chromium can store its cookies encrypted with the keyring
 	optdepends = ffmpeg: animated album artwork (without it the covers stay still)
 	options = !lto
-	source = uzumaki-0.4.7.tar.gz::https://github.com/hanami117/uzumaki/releases/download/v0.4.7/uzumaki-0.4.7.tar.gz
+	source = uzumaki-0.4.8.tar.gz::https://github.com/hanami117/uzumaki/releases/download/v0.4.8/uzumaki-0.4.8.tar.gz
 	source = airplay-cli::git+https://github.com/music-assistant/airplay-cli.git#tag=v0.5.10
 	source = libraop::git+https://github.com/philippe44/libraop.git
 	source = crosstools::git+https://github.com/philippe44/crosstools.git
@@ -52,7 +52,7 @@ pkgbase = uzumaki
 	source = libcodecs::git+https://github.com/philippe44/libcodecs.git
 	source = libmdns::git+https://github.com/philippe44/libmdns.git
 	source = libopenssl::git+https://github.com/philippe44/libopenssl.git
-	sha256sums = 1cc1c036e0d266e6988f0ea9f5e1f1f9eadbfb02c574d3015c7f7a9ea5acba47
+	sha256sums = eb02d5dcc672b78960b634666b59ce845d2d18dcd0cd569dec2d1da880b53970
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
