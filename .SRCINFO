@@ -1,6 +1,6 @@
 pkgbase = nevi
 	pkgdesc = Fast terminal editor inspired by Neovim and Zed, written in Rust
-	pkgver = 0.3.0
+	pkgver = 0.4.1
 	pkgrel = 1
 	url = https://github.com/anthonyamaro15/nevi
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = nevi
 	depends = libx11
 	depends = libxcb
 	options = !lto
-	source = nevi-0.3.0.tar.gz::https://github.com/anthonyamaro15/nevi/archive/v0.3.0.tar.gz
-	sha256sums = ce57794e1ccf7e24757186d92c1e0a60cc9acde6c415b32744dd6589f830f4fc
+	source = nevi-0.4.1.tar.gz::https://github.com/anthonyamaro15/nevi/archive/v0.4.1.tar.gz
+	sha256sums = 850617c494461d741a2f9ba440028c6952da572246fd534f67744657e928a6fe
 
 pkgname = nevi

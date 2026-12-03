@@ -1,7 +1,7 @@
 # Maintainer: Vee Satayamas <veerpub@pm.me>
 
 pkgname=nevi
-pkgver=0.3.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc='Fast terminal editor inspired by Neovim and Zed, written in Rust'
 arch=(x86_64)
@@ -23,7 +23,7 @@ makedepends=(
   rust
 )
 source=(${pkgname}-${pkgver}.tar.gz::$url/archive/v${pkgver}.tar.gz)
-sha256sums=(ce57794e1ccf7e24757186d92c1e0a60cc9acde6c415b32744dd6589f830f4fc)
+sha256sums=(850617c494461d741a2f9ba440028c6952da572246fd534f67744657e928a6fe)
 options=('!lto')
 
 prepare() {
