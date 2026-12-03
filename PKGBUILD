@@ -1,21 +1,21 @@
 # Maintainer: Kostiantyn Kushnir <chpock@gmail.com>
 
 pkgname=repowise
-pkgver=0.62.0
+pkgver=0.63.0
 pkgrel=1
 pkgdesc='Codebase intelligence, CLI, MCP server and web dashboard for AI coding agents'
 arch=('x86_64')
 url='https://github.com/repowise-dev/repowise'
 license=('AGPL-3.0-or-later')
 depends=('python' 'git' 'sqlite' 'nodejs>=20' 'glibc' 'gcc-libs')
-makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel' 'uv' 'npm' 'patchelf')
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel' 'uv' 'npm')
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         'system-install.patch'
         'numpy-override.txt'
         'collect-web-licenses.py')
-sha256sums=('71772c638c69c01f935e1aea50e4d8c107f6bb5d19eb743a0e82498cde904e71'
-            '50bd9e4b119d0842a85e23009ab160b41eef5bb96b2f84c49b768a00ef6463ca'
+sha256sums=('ff69593d99d878f4b26768782570298664681e8a13854452f0647885476f2842'
+            'ddc2feed0c39447a0e4c1de544c14778af50fd087b8d3740f296454c683ff2cd'
             '38d150a56e1f1c4d011b91f167656e2093e872123d1dbb44ce6795bd985f2f74'
             'b8eb4bfabc15976ccac077c97a7d3be8b03edc52ff7636c8c6fd13d10d03deda')
 
@@ -65,7 +65,6 @@ check() {
   uv pip check --python "${srcdir}/runtime/bin/python"
   PYTHONDONTWRITEBYTECODE=1 "${srcdir}/runtime/bin/python" - <<'PY'
 import numpy
-import scipy
 from tree_sitter import Language, Parser, Query, QueryCursor
 import tree_sitter_cpp
 
@@ -82,17 +81,9 @@ package() {
   cd "${pkgname}-${pkgver}"
   install -d "${pkgdir}/usr/lib" "${pkgdir}/usr/bin"
   cp -a "${srcdir}/runtime" "${pkgdir}/usr/lib/repowise"
-  # SciPy 1.17.1's wheel retains an unused RUNPATH into its build interpreter.
-  # Remove only that exact path; other changes must still pass namcap. Drop this
-  # fix when upstream wheels stop carrying it.
-  local extension runpath
-  for extension in "${pkgdir}"/usr/lib/repowise/lib/python*/site-packages/scipy/special/cython_special*.so; do
-    [[ -f "$extension" ]] || continue
-    runpath=$(patchelf --print-rpath "$extension")
-    if [[ "$runpath" == /opt/_internal/cpython-3.14.0rc1/lib/python3.14/site-packages/scipy_openblas32/lib ]]; then
-      patchelf --remove-rpath "$extension"
-    fi
-  done
+  # uv uses .lock to serialize installs into the venv. It is not runtime state:
+  # uv creates it on demand, so omit it from the package without touching the build venv.
+  rm -f -- "${pkgdir}/usr/lib/repowise/.lock"
   # The native installer writes final interpreter paths without recording the
   # temporary wheel location as an installation source.
   python - "${pkgdir}" dist/*.whl <<'PY'

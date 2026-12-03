@@ -13,45 +13,44 @@ index 14e4640..d039908 100644
  - **No API key for the configured provider** → show the exact `export` for the
    provider in `.repowise/config.yaml`. This is not fatal for `init`, which falls
    back to the template wiki. Only an explicitly named `--provider` errors out.
-diff --git a/packages/cli/src/repowise/cli/commands/reindex_cmd.py b/packages/cli/src/repowise/cli/commands/reindex_cmd.py
-index 19a63e7..d02c7a5 100644
---- a/packages/cli/src/repowise/cli/commands/reindex_cmd.py
-+++ b/packages/cli/src/repowise/cli/commands/reindex_cmd.py
-@@ -87,7 +87,7 @@ async def _reindex(repo_path, embedder_name: str, batch_size: int) -> None:
-     try:
-         from repowise.core.persistence.vector_store import LanceDBVectorStore
-     except ImportError:
--        console.print("[red]lancedb not installed. Run: uv pip install lancedb[/red]")
-+        console.print("[red]lancedb is missing. Reinstall the repowise AUR package.[/red]")
-         raise click.Abort() from None
- 
-     lance_dir.mkdir(parents=True, exist_ok=True)
 diff --git a/packages/cli/src/repowise/cli/commands/serve_cmd/_frontend.py b/packages/cli/src/repowise/cli/commands/serve_cmd/_frontend.py
-index 3c37daa..80428c5 100644
+index 3c37daa..989164e 100644
 --- a/packages/cli/src/repowise/cli/commands/serve_cmd/_frontend.py
 +++ b/packages/cli/src/repowise/cli/commands/serve_cmd/_frontend.py
-@@ -3,16 +3,15 @@
+@@ -3,11 +3,10 @@
  from __future__ import annotations
  
  import os
 -import shutil
  import subprocess
++import sys
  from pathlib import Path
  
 -from repowise.cli import __version__
  from repowise.cli.helpers import console
  
  from . import _web_assets
- 
- _DOCKER_RUN = "  docker run -p 7337:7337 -p 3000:3000 -v .repowise:/data repowise[/dim]"
-+_SYSTEM_WEB_DIR = Path("/usr/lib/repowise/web")
- 
- 
- def _node_is_usable(node: str | None) -> bool:
-@@ -60,18 +59,13 @@ def _rebuild_stale_local_web(local_web: Path) -> bool:
+@@ -43,37 +42,6 @@ def _node_is_usable(node: str | None) -> bool:
+     return False
  
  
- def _resolve_web_bundle(refresh_ui: bool) -> tuple[bool, Path | None]:
+-def _rebuild_stale_local_web(local_web: Path) -> bool:
+-    """Rebuild a local bundle that is behind its source; False means fall back."""
+-    npm = _web_assets._npm_available()
+-    if not npm:
+-        console.print(
+-            "[yellow]Local web bundle is stale and npm was not found, "
+-            "using the released bundle instead.[/yellow]"
+-        )
+-        return False
+-    console.print("[dim]Local web bundle is older than its source, rebuilding...[/dim]")
+-    if _web_assets._build_local_web(local_web, npm):
+-        return True
+-    console.print("[yellow]Local rebuild failed, using the released bundle instead.[/yellow]")
+-    return False
+-
+-
+-def _resolve_web_bundle(refresh_ui: bool) -> tuple[bool, Path | None]:
 -    """Return (ready, local_web): a fresh local build, else the cache, else a download.
 -
 -    ``--refresh-ui`` skips both the local build and the cache.
@@ -64,21 +63,19 @@ index 3c37daa..80428c5 100644
 -    if not refresh_ui and _web_assets._web_is_cached(__version__):
 -        return True, None
 -    return _web_assets._download_web(__version__), None
-+    """Use the pacman-owned dashboard without downloading executable code into HOME."""
-+    if refresh_ui:
-+        console.print(
-+            "[yellow]The web UI is managed by pacman; update the repowise AUR package "
-+            "to refresh it.[/yellow]"
-+        )
-+    return (_SYSTEM_WEB_DIR / "server.js").is_file(), None
- 
- 
+-
+-
  def _launch_web_ui(
-@@ -84,14 +78,9 @@ def _launch_web_ui(
+     host: str, api_port: int, ui_port: int, *, refresh_ui: bool
+ ) -> subprocess.Popen | None:
+@@ -82,27 +50,21 @@ def _launch_web_ui(
+     if not _node_is_usable(node):
+         return None
  
-     ready, local_web = _resolve_web_bundle(refresh_ui)
-     if not ready:
+-    ready, local_web = _resolve_web_bundle(refresh_ui)
+-    if not ready:
 -        # The download or build error is printed just above this line.
++    if refresh_ui:
          console.print(
 -            f"[yellow]Could not get the web UI for v{__version__}, "
 -            "starting the API server only.[/yellow]\n"
@@ -86,39 +83,50 @@ index 3c37daa..80428c5 100644
 -            "or use Docker:\n"
 -            f"  docker build -t repowise https://github.com/{_web_assets._GITHUB_REPO}.git\n"
 -            f"{_DOCKER_RUN}"
++            "[yellow]The web UI is managed by pacman; update the repowise AUR package "
++            "to refresh it.[/yellow]"
+         )
+-        return None
+-
+-    proc = _start_frontend(node, api_port, ui_port, local_web=local_web, host=host)
+-    if proc:
+-        console.print(f"[green]Web UI starting on http://localhost:{ui_port}[/green]")
+-    else:
++    web_dir = Path(sys.prefix) / "web"
++    if not (web_dir / "server.js").is_file():
+         console.print(
+-            "[yellow]Could not start the web UI, running the API server only.[/yellow]\n"
+-            "[dim]Retry with repowise serve --refresh-ui to download it again.[/dim]"
 +            "[yellow]The packaged web UI is missing; reinstall the repowise AUR package. "
 +            "Starting the API server only.[/yellow]"
          )
-         return None
- 
-@@ -101,7 +90,7 @@ def _launch_web_ui(
-     else:
-         console.print(
-             "[yellow]Could not start the web UI, running the API server only.[/yellow]\n"
--            "[dim]Retry with repowise serve --refresh-ui to download it again.[/dim]"
-+            "[dim]Check the repowise package installation and Node.js runtime.[/dim]"
-         )
++        return None
++
++    proc = _start_frontend(node, api_port, ui_port, web_dir=web_dir, host=host)
++    console.print(f"[green]Web UI starting on http://localhost:{ui_port}[/green]")
      return proc
  
-@@ -113,53 +102,16 @@ def _start_frontend(
-     local_web: Path | None = None,
+ 
+@@ -110,14 +72,11 @@ def _start_frontend(
+     node: str,
+     backend_port: int,
+     frontend_port: int,
+-    local_web: Path | None = None,
++    *,
++    web_dir: Path,
      host: str = "127.0.0.1",
- ) -> subprocess.Popen | None:
+-) -> subprocess.Popen | None:
 -    """Start the Next.js frontend server. Returns the process or None.
 -
 -    If ``local_web`` is provided, the local monorepo build is used as Option 1.
 -    Pass ``None`` to skip the local build (e.g. when it's stale or refresh was
 -    forced) and use only the cached tarball at ``~/.repowise/web``.
--
--    ``host`` is the API's bind address, and the UI takes the same one. The UI
--    rewrites ``/api/*`` to the API on loopback (packages/web/src/middleware.ts),
--    so a UI on the wildcard while the API is loopback-only handed the whole API
--    to the network through the proxy, with every request looking local.
--    """
-+    """Start the immutable system dashboard; its API proxy follows the API bind address."""
-     env = {
-         **os.environ,
-         "REPOWISE_API_URL": f"http://localhost:{backend_port}",
++) -> subprocess.Popen:
++    """Start the Next.js frontend from the packaged bundle.
+ 
+     ``host`` is the API's bind address, and the UI takes the same one. The UI
+     rewrites ``/api/*`` to the API on loopback (packages/web/src/middleware.ts),
+@@ -130,36 +89,8 @@ def _start_frontend(
          "HOSTNAME": host,
          "PORT": str(frontend_port),
      }
@@ -155,14 +163,13 @@ index 3c37daa..80428c5 100644
 -        )
 -
 -    return None
-+    # Keep the system payload separate from upstream's mutable HOME download cache.
 +    return subprocess.Popen(
-+        [node, str(_SYSTEM_WEB_DIR / "server.js")],
-+        cwd=str(_SYSTEM_WEB_DIR),
++        [node, str(web_dir / "server.js")],
++        cwd=str(web_dir),
 +        env=env,
 +    )
 diff --git a/packages/cli/src/repowise/cli/commands/serve_cmd/command.py b/packages/cli/src/repowise/cli/commands/serve_cmd/command.py
-index c141ea2..2805b17 100644
+index 97a49a1..7be446d 100644
 --- a/packages/cli/src/repowise/cli/commands/serve_cmd/command.py
 +++ b/packages/cli/src/repowise/cli/commands/serve_cmd/command.py
 @@ -21,7 +21,7 @@ def _import_uvicorn() -> ModuleType:
@@ -174,7 +181,7 @@ index c141ea2..2805b17 100644
          raise SystemExit(1) from None
      return uvicorn
  
-@@ -136,7 +136,7 @@ def _maybe_open_browser(
+@@ -141,7 +141,7 @@ def _maybe_open_browser(
  @click.option(
      "--refresh-ui",
      is_flag=True,
@@ -183,7 +190,7 @@ index c141ea2..2805b17 100644
  )
  def serve_command(
      port: int,
-@@ -150,7 +150,7 @@ def serve_command(
+@@ -155,7 +155,7 @@ def serve_command(
      """Start the repowise server with the web UI.
  
      Starts the API backend and automatically launches the web frontend.
@@ -192,24 +199,11 @@ index c141ea2..2805b17 100644
  
      In an interactive terminal the web UI opens in your browser once it
      answers. Use --no-open to skip that, --no-ui to start only the API server.
-diff --git a/packages/cli/src/repowise/cli/providers/vector_store.py b/packages/cli/src/repowise/cli/providers/vector_store.py
-index 1513692..291307d 100644
---- a/packages/cli/src/repowise/cli/providers/vector_store.py
-+++ b/packages/cli/src/repowise/cli/providers/vector_store.py
-@@ -78,7 +78,7 @@ def embed_failure_message(embedder: str | None, embed_failed_pages: int) -> str
-         f"Embedding failed for {embed_failed_pages} page(s), so semantic search is "
-         "unavailable (full-text search still works). Fix the cause in the warning "
-         "above, then run: repowise reindex. Only when that warning names LanceDB "
--        "as missing or broken: pip install --force-reinstall lancedb"
-+        "as missing or broken: reinstall the repowise AUR package"
-     )
-
-
 diff --git a/packages/cli/src/repowise/cli/uninstall/inventory.py b/packages/cli/src/repowise/cli/uninstall/inventory.py
-index 447d22a..b1a947f 100644
+index d07dac7..8235486 100644
 --- a/packages/cli/src/repowise/cli/uninstall/inventory.py
 +++ b/packages/cli/src/repowise/cli/uninstall/inventory.py
-@@ -526,6 +526,8 @@ def _package_uninstall_hint() -> str:
+@@ -508,6 +508,8 @@ def _package_uninstall_hint() -> str:
      """
      import sys
  
@@ -218,32 +212,17 @@ index 447d22a..b1a947f 100644
      executable = Path(sys.executable).resolve()
      parts = {part.lower() for part in executable.parts}
      if "pipx" in parts:
-diff --git a/packages/cli/src/repowise/cli/update_check.py b/packages/cli/src/repowise/cli/update_check.py
-index f419ec0..63c8656 100644
---- a/packages/cli/src/repowise/cli/update_check.py
-+++ b/packages/cli/src/repowise/cli/update_check.py
-@@ -71,6 +71,8 @@ def suggest_update_command(executable: str | None, python: str) -> tuple[str, st
+diff --git a/packages/core/src/repowise/core/upgrade/release.py b/packages/core/src/repowise/core/upgrade/release.py
+index 477e58e..9bce0c4 100644
+--- a/packages/core/src/repowise/core/upgrade/release.py
++++ b/packages/core/src/repowise/core/upgrade/release.py
+@@ -113,6 +113,9 @@ def suggest_update_command(executable: str | None, python: str) -> tuple[str, st
+     ``(command, hint)``. When the install method is unknown, falls back to a
+     safe ``<python> -m pip install -U repowise``.
      """
++    if sys.prefix == "/usr/lib/repowise":
++        return ("Rebuild/update the repowise AUR package", "pacman / AUR")
++
      path = (executable or "").replace("\\", "/").lower()
  
-+    if path.startswith("/usr/lib/repowise/") or path == "/usr/bin/repowise" or python.startswith("/usr/lib/repowise/"):
-+        return ("Rebuild/update the repowise AUR package", "pacman / AUR")
      if "pipx" in path:
-         return ("pipx upgrade repowise", "pipx")
-     # uv tool installs live under a uv data dir, e.g.
-diff --git a/packages/server/src/repowise/server/routers/meta.py b/packages/server/src/repowise/server/routers/meta.py
-index 699dec5..30c806c 100644
---- a/packages/server/src/repowise/server/routers/meta.py
-+++ b/packages/server/src/repowise/server/routers/meta.py
-@@ -40,9 +40,8 @@ from repowise.server.schemas import (
- 
- router = APIRouter(prefix="/api/meta", tags=["meta"], dependencies=[Depends(verify_api_key)])
- 
--#: Generic, install-method-agnostic upgrade hint for the web (the server can't
--#: know how the user installed the CLI). The CLI itself shows a tailored command.
--_UPGRADE_COMMAND = "pip install -U repowise"
-+#: The distribution package and its private libraries must be updated together.
-+_UPGRADE_COMMAND = "Rebuild/update the repowise AUR package"
- 
- 
- @router.get("/version", response_model=VersionResponse)
