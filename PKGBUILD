@@ -2,7 +2,7 @@
 pkgname=openmouse-desktop-bin
 _pkgname=openmouse-desktop
 pkgver=1.1.3
-pkgrel=1
+pkgrel=2
 pkgdesc='Native desktop app for configuring gaming mice and keyboards (GPUI/Rust, prebuilt)'
 arch=('x86_64')
 url='https://github.com/OpenMouse-Project/Desktop'
@@ -14,11 +14,11 @@ depends=(
 	'libxkbcommon'
 	'libxkbcommon-x11'
 	'systemd-libs'
-	'vulkan-driver'
 	'vulkan-icd-loader'
 	'wayland'
 )
 optdepends=(
+	'vulkan-driver: Vulkan GPU driver, required to draw the window (vulkan-radeon, vulkan-intel, nvidia-utils, ...)'
 	'curl: update checks'
 	'polkit: "Fix permissions" button for hidraw access (not needed with the bundled udev rule)'
 )
