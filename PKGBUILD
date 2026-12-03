@@ -1,4 +1,4 @@
-# Maintainer: routakone <routakone@users.noreply.github.com>
+# Maintainer: routakone <19749055+routakone@users.noreply.github.com>
 
 pkgname=xaskpass
 pkgdesc="A lightweight passphrase dialog for Wayland and X11"
