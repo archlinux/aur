@@ -1,0 +1,19 @@
+pkgbase = miao-bin
+	pkgdesc = Terminal AI coding agent that works with your own model providers
+	pkgver = 0.5.29
+	pkgrel = 1
+	url = https://github.com/mttydev/miao
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	provides = miao
+	conflicts = miao
+	options = !strip
+	options = !debug
+	source_x86_64 = miao-0.5.29-x86_64.tar.gz::https://github.com/mttydev/miao/releases/download/v0.5.29/miao-linux-x64.tar.gz
+	sha256sums_x86_64 = 288d230daabce146e77488a2533f7c9d6060837a8cdd8b1b31467d0dbde1abee
+	source_aarch64 = miao-0.5.29-aarch64.tar.gz::https://github.com/mttydev/miao/releases/download/v0.5.29/miao-linux-arm64.tar.gz
+	sha256sums_aarch64 = 05d3f9a5b903ac732d8e15e9727cf077ddfd2995d58e3509ef054a3ccdbe6d33
+
+pkgname = miao-bin
