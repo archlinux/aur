@@ -1,6 +1,6 @@
 pkgbase = dictate-cpu
 	pkgdesc = Local live dictation for niri on Wayland without CUDA (Parakeet ONNX, whisper.cpp CPU)
-	pkgver = 0.2.1
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/derblub/dictate
 	install = dictate-cpu.install
@@ -34,7 +34,7 @@ pkgbase = dictate-cpu
 	provides = dictate
 	conflicts = dictate
 	options = !lto
-	source = dictate-0.2.1.tar.gz::https://github.com/derblub/dictate/archive/refs/tags/v0.2.1.tar.gz
-	sha256sums = eeb4dbf1b97f67f3e4e3ae9fba08eb3fd8dd20568306fa658304a40574dcb1ef
+	source = dictate-0.3.0.tar.gz::https://github.com/derblub/dictate/archive/refs/tags/v0.3.0.tar.gz
+	sha256sums = 52670988858d90355432a133ad439542c0a2f32d561721e5ba202972bb997c4a
 
 pkgname = dictate-cpu
