@@ -10,7 +10,7 @@
 
 pkgname=caddy-he
 _pkgname=caddy
-pkgver=2.11.4
+pkgver=2.11.7
 pkgrel=1
 pkgdesc="Fast web server with automatic HTTPS (with Hurricane Electric DNS module)"
 provides=(caddy)
@@ -40,8 +40,8 @@ source=(
   import-he-module.patch
   "$_pkgname-disable-executable-altering-commands.patch::https://src.fedoraproject.org/rpms/caddy/raw/rawhide/f/0001-Disable-commands-that-can-alter-the-binary.patch"
 )
-sha512sums=('43f5f0a48ec97be1a4ab7a1f0beca32c373134066611d2caacb935dd6865f3c367b0092a90021ca8d6c6629baab5b3d7c21898a6772573e30c52621310ba586c'
-            '053b0a8d5311c8e0c6e40786b87e73e2e1205757cff3aa8aff6d22fad8cceb4f9acff7b66e5a29ab1ea624085dd41140c92693b887fd9a890e97a479e1f846fb'
+sha512sums=('404e85345f80ee55812cbe35f3eb8f732d366b1651a604ee7be91dc2ea74e2b6b75c77698781dd4daf0696557afac2731dafa1934e75f45cdb1c86275f293132'
+            '7ef4174308aef67b19e57dbc812f49689e5f5f47c6cd7bd436e808b666d24d0ba8acfc9691b1ee7cc58cc165d83b06d2b11d975c0cade1d63ea38b08b67551a7'
             'e6cdf5f81af01d0a6290ef9503d0bd90244684a6305e5638f079c234b2bc6454688daea3ea9d1b6a6f00eeba0375e9c4372e64c5cb49b5d1206384d2a7201273'
             '6c9d5dce22f1f0f4e222d4adeccd93c486b3be2ac221a7f8a58933b22ce91fe3da8ad38e6db7212846e4ab6336ebc058df16215a43636b965dfed469b3aaa2f6'
             '55ee8d3f8b14f9adddc7a1026addcea4f85b4bae4cd512fd4da2a5e8adaae4b6fd0f486d2e3847f75518f4710a897b4fca84e48ee15700b968bad762125c4742'
@@ -94,7 +94,13 @@ build() {
 
 check() {
   cd ${_pkgname}
-  go test -short ./...
+  # integration tests start servers on fixed ports
+  local unit_tests=$(
+    go list ./... \
+      | grep -v github.com/caddyserver/caddy/v2/caddytest/integration
+  )
+  # shellcheck disable=SC2086
+  go test -short $unit_tests
   version=$(./build/caddy version)
   echo "Caddy version: ${version}"
   if [[ $version != v$pkgver ]]; then
