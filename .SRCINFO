@@ -1,6 +1,6 @@
 pkgbase = cloudflare-wrangler
 	pkgdesc = Command-line interface for building and deploying Cloudflare Workers
-	pkgver = 4.170.0
+	pkgver = 4.171.0
 	pkgrel = 1
 	url = https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler
 	arch = x86_64
@@ -12,15 +12,15 @@ pkgbase = cloudflare-wrangler
 	depends = glibc
 	depends = gcc-libs
 	optdepends = git: required by `wrangler init` and template scaffolding
-	provides = wrangler2=4.170.0
+	provides = wrangler2=4.171.0
 	conflicts = wrangler
-	noextract = wrangler-4.170.0.tgz
+	noextract = wrangler-4.171.0.tgz
 	options = !strip
 	options = !debug
-	source = wrangler-4.170.0.tgz::https://registry.npmjs.org/wrangler/-/wrangler-4.170.0.tgz
-	source = LICENSE-APACHE-4.170.0::https://raw.githubusercontent.com/cloudflare/workers-sdk/b1e0183c6755fc52e9a09739ddf768d582cd4e99/LICENSE-APACHE
-	source = LICENSE-MIT-4.170.0::https://raw.githubusercontent.com/cloudflare/workers-sdk/b1e0183c6755fc52e9a09739ddf768d582cd4e99/LICENSE-MIT
-	sha256sums = 9b2b6c2db57390b1793d0a70512601a1a24746ca44069283e3c85641c9cd23b1
+	source = wrangler-4.171.0.tgz::https://registry.npmjs.org/wrangler/-/wrangler-4.171.0.tgz
+	source = LICENSE-APACHE-4.171.0::https://raw.githubusercontent.com/cloudflare/workers-sdk/c7e9f2586e3f30cdcca9d575d9b18d5f7157577b/LICENSE-APACHE
+	source = LICENSE-MIT-4.171.0::https://raw.githubusercontent.com/cloudflare/workers-sdk/c7e9f2586e3f30cdcca9d575d9b18d5f7157577b/LICENSE-MIT
+	sha256sums = 46a4bb495bde814b0fdd6ee0c3d725311c00a147b38ba7948f8098cedb71311c
 	sha256sums = 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a
 	sha256sums = 9bb3b077cc8628334bab25961223dd8207252c8a56aa054195be38f1c042aaf4
 
