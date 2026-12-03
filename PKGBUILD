@@ -2,7 +2,7 @@
 # Contributor: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=DAPAR
-_pkgver=1.44.0
+_pkgver=1.46.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -64,8 +64,8 @@ optdepends=(
   r-vsn
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('d3b8d1a3142534f962242b2d31cbab6b')
-b2sums=('588685201a32d2f159b8b8e7a82a50c60533a8a439c5b00626ff537c3b7a29e8557d21e440a2bfe348f3898da78b24cfe6c571b9df92eeb5d8984f1b2596eaf6')
+md5sums=('24acc4911a18d94cdde4fc0f154f369d')
+b2sums=('c67da513f97234aedf701d211921320603e3c8e57a5d3f8b1f5058b1e628c713f48ac68f54c97c9a418109484ce275fc72bb27626fc794437e10fe297ae2ab92')
 
 build() {
   mkdir build
