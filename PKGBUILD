@@ -1,4 +1,4 @@
-# Maintainer : Nikolai Rodionov <allanger@badhouseplants.net>
+# Maintainer : Leon M. Busch-George <leon@georgemail.de>
 
 _real_name=helm-git
 pkgname=${_real_name}-plug
