@@ -1,0 +1,18 @@
+pkgbase = sarbs-st-terminal-git
+	pkgdesc = Sergi's build of st (Kitty) teil von SARBS
+	pkgver = 1
+	pkgrel = 1
+	url = https://codeberg.org/Sergius/st-terminal
+	arch = x86_64
+	license = MIT
+	makedepends = git
+	depends = libx11
+	depends = libxft
+	depends = fontconfig
+	depends = libxrender
+	provides = st
+	conflicts = st
+	source = git+https://codeberg.org/Sergius/st-terminal.git
+	sha256sums = SKIP
+
+pkgname = sarbs-st-terminal-git
