@@ -8,7 +8,6 @@ arch=('x86_64')
 url="https://github.com/xarblu/kwin-effects-better-blur-dx"
 license=(GPL-3.0-or-later)
 depends=(kio knotifications kcrash kglobalaccel kcmutils libepoxy kwin-x11)
-conflicts=("kwin-effects-forceblur")
 makedepends=(cmake extra-cmake-modules qt6-tools kwin-x11)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 install="$pkgname.install"
