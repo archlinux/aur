@@ -1,0 +1,16 @@
+pkgbase = thunderbird-mcp
+	pkgdesc = MCP server for Thunderbird - lets AI assistants access email, contacts and calendars
+	pkgver = 0.11.0
+	pkgrel = 1
+	url = https://github.com/TKasperczyk/thunderbird-mcp
+	arch = any
+	license = MIT
+	depends = thunderbird>=128
+	depends = nodejs
+	noextract = thunderbird-mcp-0.11.0.xpi
+	source = thunderbird-mcp-0.11.0.xpi::https://github.com/TKasperczyk/thunderbird-mcp/releases/download/v0.11.0/thunderbird-mcp-v0.11.0.xpi
+	source = thunderbird-mcp-0.11.0.tar.gz::https://github.com/TKasperczyk/thunderbird-mcp/archive/refs/tags/v0.11.0.tar.gz
+	sha256sums = 5a0d3798bd811096dbba959beaae18f738d916c5a4a5c73e36fa754c9a13629a
+	sha256sums = f2a244a3ea7eec46676582463b59e422ecb135d4a8a977165cbed614170d8555
+
+pkgname = thunderbird-mcp
