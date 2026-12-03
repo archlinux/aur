@@ -3,7 +3,7 @@
 # Generated blocks are rewritten by packaging/sync-pkgbuild.py; do not edit them by hand.
 
 pkgname=qtgmc-6ui
-pkgver=0.4.1
+pkgver=0.4.2
 pkgrel=1
 pkgdesc="QTGMC deinterlacer for archival video (VapourSynth) with a Qt6 GUI"
 arch=(x86_64)
@@ -17,7 +17,7 @@ _extra_licenses=('zimg-1ad1895d5ff0bbe69c61243f9996aede713d1b5f.tar.gz|COPYING|r
                  'vapoursynth-zig-344caabeae1f4168b69ea6975d6ef244583e7c63.tar.gz|LICENSE|zsmooth/vapoursynth-zig-LICENSE'
                  'adworacz-fftw-579b516e6b39a2a96200d248fc3c96d1ad7d9841.tar.gz|LICENSE|zsmooth/fftw-zig-LICENSE'
                  'fftw-3.3.11.tar.gz|COPYRIGHT|zsmooth/fftw-COPYRIGHT'
-                 'vapoursynth_dfttest2_cpu-11.1.0.tar.gz|vs-dfttest2/cpu_source/vectorclass/LICENSE|dfttest2/vectorclass-LICENSE')
+                 'vapoursynth_dfttest2_cpu-11.2.0.tar.gz|vs-dfttest2/cpu_source/vectorclass/LICENSE|dfttest2/vectorclass-LICENSE')
 # END generated: licenses
 
 # BEGIN generated: plugin-deps (packaging/sync-pkgbuild.py from packaging/plugins/plugins.json)
@@ -67,7 +67,7 @@ else
   source=("$_srcname.tar.gz::$url/archive/v$pkgver.tar.gz")
 fi
 # set by sync-pkgbuild.py --project-sha256 (never updpkgsums)
-_project_sha256='157c948403ad8e71f892f3c9b7954becd154f946e54c5a607db4749a5b64c4d1'
+_project_sha256='3d8e3c51d2e11a8090a1bfb4c9529e2c33110c51d6190c9a27c27c57d8474d23'
 sha256sums=("$_project_sha256")
 
 # BEGIN generated: plugin-sources (packaging/sync-pkgbuild.py from packaging/plugins/plugins.json)
@@ -95,9 +95,9 @@ noextract+=('graphengine-7bb77a5c062c610e7f44df6a59155cc3ab3e452a.tar.gz')
 source+=('vsxx-11eb026af5517d69e1d3d6258d1b2c2040c508e7.tar.gz::https://github.com/sekrit-twc/vsxx/archive/11eb026af5517d69e1d3d6258d1b2c2040c508e7.tar.gz')  # znedi3
 sha256sums+=('2f0a453543b62386ef6050d56d12a991507d733f15aae0b5e1930ac4bcb2f0e7')
 noextract+=('vsxx-11eb026af5517d69e1d3d6258d1b2c2040c508e7.tar.gz')
-source+=('zsmooth-0.20.0.tar.gz::https://github.com/adworacz/zsmooth/archive/refs/tags/0.20.0.tar.gz')  # zsmooth
-sha256sums+=('218d141fe0b0e1cac2c6a16f2d653dd2fb4ea6f0b8d0792232dbbe2107469600')
-noextract+=('zsmooth-0.20.0.tar.gz')
+source+=('zsmooth-0.20.1.tar.gz::https://github.com/adworacz/zsmooth/archive/refs/tags/0.20.1.tar.gz')  # zsmooth
+sha256sums+=('7049b85bcce770713034879141fdf29c89832e8c1d90d844789b8c6659197684')
+noextract+=('zsmooth-0.20.1.tar.gz')
 source+=('vapoursynth-zig-344caabeae1f4168b69ea6975d6ef244583e7c63.tar.gz::https://github.com/dnjulek/vapoursynth-zig/archive/344caabeae1f4168b69ea6975d6ef244583e7c63.tar.gz')  # zsmooth
 sha256sums+=('385dd211a8e98d0cfd78199d5e1cb93ff442558d4fec789aef247310ca974689')
 noextract+=('vapoursynth-zig-344caabeae1f4168b69ea6975d6ef244583e7c63.tar.gz')
@@ -110,21 +110,21 @@ noextract+=('fftw-3.3.11.tar.gz')
 source+=('zig-x86_64-linux-0.16.0.tar.xz::https://ziglang.org/download/0.16.0/zig-x86_64-linux-0.16.0.tar.xz')  # zsmooth
 sha256sums+=('70e49664a74374b48b51e6f3fdfbf437f6395d42509050588bd49abe52ba3d00')
 noextract+=('zig-x86_64-linux-0.16.0.tar.xz')
-source+=('vapoursynth_dfttest2_cpu-11.1.0.tar.gz::https://files.pythonhosted.org/packages/13/a6/ab2b5ff13a13584fd46133711747646a525e80fea7703b1c4a4021870976/vapoursynth_dfttest2_cpu-11.1.0.tar.gz')  # dfttest2
-sha256sums+=('656b91c77b097ac521de89d216be34cea94164c2c7cb51c6baad149981859c49')
-noextract+=('vapoursynth_dfttest2_cpu-11.1.0.tar.gz')
-source+=('dfttest2-11.0.0-py3-none-any.whl::https://files.pythonhosted.org/packages/cc/97/861b986073c4a44d32d045878c762f13cad76609b6bef8b336faeed688de/dfttest2-11.0.0-py3-none-any.whl')  # dfttest2
-sha256sums+=('869067bb309a8ffb4f5c5b8fe6a96cca164ac59879502ef4cb029505f8b7e4cc')
-noextract+=('dfttest2-11.0.0-py3-none-any.whl')
+source+=('vapoursynth_dfttest2_cpu-11.2.0.tar.gz::https://files.pythonhosted.org/packages/9a/26/951dfe9ccc9d892d669f2ba28470fe34e3fe0a1a92ba58c5f06d46ed9eb0/vapoursynth_dfttest2_cpu-11.2.0.tar.gz')  # dfttest2
+sha256sums+=('642f7012eb5c2595efcb0a97016495bfff965ba65cbedaecce212346e8f80927')
+noextract+=('vapoursynth_dfttest2_cpu-11.2.0.tar.gz')
+source+=('dfttest2-11.1.1-py3-none-any.whl::https://files.pythonhosted.org/packages/46/fb/d3f82eb02bf372890596156381c2b03bce17abe329508ad5231b34d18a8e/dfttest2-11.1.1-py3-none-any.whl')  # dfttest2
+sha256sums+=('e89f40a20a32ad439e7ecee5aa314f2b3c996695c8d2482eb450524b1fb1dcf2')
+noextract+=('dfttest2-11.1.1-py3-none-any.whl')
 # END generated: plugin-sources
 
 # BEGIN generated: python (packaging/sync-pkgbuild.py from uv.lock)
-source+=('jetpytools-3.1.2-py3-none-any.whl::https://files.pythonhosted.org/packages/2f/f5/501254ac5e0c01e3755b480e9d0c96bd654c6fc408ec8adcd950da4b728d/jetpytools-3.1.2-py3-none-any.whl')  # jetpytools 3.1.2
-sha256sums+=('7a7f2cfb89615269e28451b17effd9ae81c01135de70ef463093b9916a368008')
-noextract+=('jetpytools-3.1.2-py3-none-any.whl')
-source+=('vsjetpack-2.2.6-py3-none-any.whl::https://files.pythonhosted.org/packages/50/32/9359de2b97f25528a62c666f21eaf80893787db468658f3c4bcb52b5aa4f/vsjetpack-2.2.6-py3-none-any.whl')  # vsjetpack 2.2.6
-sha256sums+=('5835d0a4011555ea29bbba15055fbf605d5668b8bd6832f36866ef0c56e0e335')
-noextract+=('vsjetpack-2.2.6-py3-none-any.whl')
+source+=('jetpytools-3.2.0-py3-none-any.whl::https://files.pythonhosted.org/packages/c3/13/c0241774de10eddb51c7b7c92b9c21d6af130989ffa36d7bdb63dd290f87/jetpytools-3.2.0-py3-none-any.whl')  # jetpytools 3.2.0
+sha256sums+=('848594ca3eba0e8d1fd3a87ade3a05956c056172cbc0ac914e0920aa1befbe85')
+noextract+=('jetpytools-3.2.0-py3-none-any.whl')
+source+=('vsjetpack-2.2.7-py3-none-any.whl::https://files.pythonhosted.org/packages/4e/e7/63b370224de373056584873285b07ac1cffe2d6bb72a212255d4a2edfa81/vsjetpack-2.2.7-py3-none-any.whl')  # vsjetpack 2.2.7
+sha256sums+=('2ec71bc8ddacf9daaf724c2ce3b3ae609de3785404901c1cff6df334956374f7')
+noextract+=('vsjetpack-2.2.7-py3-none-any.whl')
 # END generated: python
 
 build() {
