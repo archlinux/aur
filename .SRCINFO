@@ -1,6 +1,6 @@
 pkgbase = ghidra-extension-kuna-bin
 	pkgdesc = Ghidra extension running kuna as the native decompiler core behind the stock Ghidra GUI
-	pkgver = 1.1013
+	pkgver = 1.1014
 	pkgrel = 1
 	url = https://github.com/Noelo-Lab/kuna
 	arch = x86_64
@@ -12,10 +12,10 @@ pkgbase = ghidra-extension-kuna-bin
 	provides = ghidra-extension-kuna
 	conflicts = ghidra-extension-kuna
 	options = !strip
-	source = https://github.com/Noelo-Lab/kuna/releases/download/v1.1013/kuna-v1.1013-KunaDecompiler-ghidra_12.1.2.zip
-	source = kuna-1.1013-LICENSE::https://github.com/Noelo-Lab/kuna/raw/v1.1013/LICENSE
-	source = kuna-1.1013-NOTICE::https://github.com/Noelo-Lab/kuna/raw/v1.1013/NOTICE
-	sha256sums = e33ed7fd3fea27e22800769e4cdccb0926dbc0b6659753a8552981b3bc1a8816
+	source = https://github.com/Noelo-Lab/kuna/releases/download/v1.1014/kuna-v1.1014-KunaDecompiler-ghidra_12.1.2.zip
+	source = kuna-1.1014-LICENSE::https://github.com/Noelo-Lab/kuna/raw/v1.1014/LICENSE
+	source = kuna-1.1014-NOTICE::https://github.com/Noelo-Lab/kuna/raw/v1.1014/NOTICE
+	sha256sums = fd6a7b2e0be65c3f0c5d6b0b28c296bb6be9caa6b6a8deb8f73cdc51de2beb37
 	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
 	sha256sums = 620cd3aad307d732bac4a10a07abef6ccd63de94fe63cd01421a61ae3fa0f7b0
 
