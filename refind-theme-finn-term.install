@@ -1,0 +1,15 @@
+_msg() {
+  echo "==> finn-term is in /usr/share/refind/themes/finn-term"
+  echo "==> to put it on your ESP and enable it in refind.conf, run:"
+  echo "      sudo /usr/share/refind/themes/finn-term/install.sh"
+  echo "    (add --windows for the dual boot variant)"
+}
+
+post_install() {
+  _msg
+}
+
+post_upgrade() {
+  echo "==> finn-term updated. pacman does not touch your ESP, run install.sh again to copy the new files:"
+  echo "      sudo /usr/share/refind/themes/finn-term/install.sh"
+}
