@@ -1,19 +1,19 @@
 pkgbase = heidisql
 	pkgdesc = HeidiSQL Shared files: wrapper script, locale/ini files, documentation (install a provider of your choice for heidisql-client to use it)
 	pkgver = 12.22
-	pkgrel = 1
+	pkgrel = 2
 	epoch = 1
-	url = http://www.heidisql.com/
+	url = https://www.heidisql.com/
 	install = heidisql.install
-	arch = x86_64
+	arch = any
 	license = GPL-2.0-or-later
-	makedepends = curl
-	makedepends = unzip
 	optdepends = heidisql-qt6: Qt6 variant
 	optdepends = heidisql-gtk2: GTK2 variant
 	source = https://github.com/HeidiSQL/HeidiSQL/archive/v12.22.tar.gz
+	source = heidisql_12.22_amd64.deb::https://github.com/HeidiSQL/HeidiSQL/releases/download/v12.22/heidisql_12.22_amd64.deb
 	source = heidisql
 	sha256sums = aeb335ee7a1090a27b82c4eb94a91c972cd40d1bd5c5be2c23a8736f32277b3d
-	sha256sums = cb084209a5ce3270a2888bf93c8a5adb6f714eda487ad13a50512ac538b3fc87
+	sha256sums = d4519c1576b12ef9a5e7d524cf5a430289a8b0e1f75ee5876228dc887e5e2e15
+	sha256sums = fd0cdbd8e0c1b2724c5cfe9f47bfdcd1ceac2e8ddf9a2986263a632abdc8fa57
 
 pkgname = heidisql

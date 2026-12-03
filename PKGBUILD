@@ -3,45 +3,35 @@
 pkgname=heidisql
 epoch=1
 pkgver=12.22
-pkgrel=1
+pkgrel=2
 pkgdesc="HeidiSQL Shared files: wrapper script, locale/ini files, documentation (install a provider of your choice for heidisql-client to use it)"
-arch=(x86_64)
-url="http://www.heidisql.com/"
+arch=(any)
+url="https://www.heidisql.com/"
 license=('GPL-2.0-or-later')
 optdepends=('heidisql-qt6: Qt6 variant'
             'heidisql-gtk2: GTK2 variant')
-makedepends=(curl unzip)
 install=heidisql.install
 
 source=(
   "https://github.com/HeidiSQL/HeidiSQL/archive/v${pkgver}.tar.gz"
+  # compiled translations matching this release
+  "heidisql_${pkgver}_amd64.deb::https://github.com/HeidiSQL/HeidiSQL/releases/download/v${pkgver}/heidisql_${pkgver}_amd64.deb"
   heidisql
 )
 sha256sums=('aeb335ee7a1090a27b82c4eb94a91c972cd40d1bd5c5be2c23a8736f32277b3d'
-            'cb084209a5ce3270a2888bf93c8a5adb6f714eda487ad13a50512ac538b3fc87')
+            'd4519c1576b12ef9a5e7d524cf5a430289a8b0e1f75ee5876228dc887e5e2e15'
+            'fd0cdbd8e0c1b2724c5cfe9f47bfdcd1ceac2e8ddf9a2986263a632abdc8fa57')
 
 prepare() {
-  cd "${srcdir}/HeidiSQL-${pkgver}"
-
-  # Fetch compiled translations from the daily Transifex snapshots served by heidisql.com
-  local locale_zip="HeidiSQL-locale.zip"
-  local locale_dir="${srcdir}/HeidiSQL-${pkgver}/extra/locale"
-  mkdir -p "${locale_dir}"
-  curl -fsSL "https://www.heidisql.com/downloads/locale/${locale_zip}" -o "/tmp/${locale_zip}" || exit 1
-  unzip -o -j "/tmp/${locale_zip}" -d "${locale_dir}"
-  rm -f "/tmp/${locale_zip}"
+  mkdir -p deb
+  bsdtar -xf data.tar.gz -C deb ./usr/share/heidisql/locale
 }
 
 package() {
   cd "${srcdir}/HeidiSQL-${pkgver}"
   
   # Install shared locale files
-  if [ -d "extra/locale" ]; then
-    mkdir -p "${pkgdir}/usr/share/heidisql/locale"
-    for mo_file in extra/locale/*.mo; do
-      [ -f "$mo_file" ] && install -Dm644 "$mo_file" "${pkgdir}/usr/share/heidisql/locale/$(basename "$mo_file")"
-    done
-  fi
+  install -Dm644 -t "${pkgdir}/usr/share/heidisql/locale" "${srcdir}"/deb/usr/share/heidisql/locale/*.mo
   
   # Install shared ini files
   mkdir -p "${pkgdir}/usr/share/heidisql"

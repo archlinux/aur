@@ -1,13 +1,13 @@
-#!/bin/sh
+#!/bin/bash
 
 HS_DIR=/usr/share/heidisql
 export HS_DIR
 
 EXEC="$HS_DIR/heidisql"
 FORCE_VARIANT=""
-ARGS=""
-while [ "$#" -gt 0 ]; do
-	case "$1" in
+ARGS=()
+for arg in "$@"; do
+	case "$arg" in
 		--gtk2)
 			FORCE_VARIANT="gtk2"
 			;;
@@ -15,10 +15,9 @@ while [ "$#" -gt 0 ]; do
 			FORCE_VARIANT="qt6"
 			;;
 		*)
-			ARGS=$ARGS" \"$1\""
+			ARGS+=("$arg")
 			;;
 	esac
-	shift 1
 done
 
 # Prefer GTK2 (because the LCL implementation has existed for longer and therefore likely more stable), fallback to Qt6
@@ -45,12 +44,7 @@ elif [ ! -x "$EXEC" ]; then
 	exit 1
 fi
 
-if [ -n "$LD_LIBRARY_PATH" ]; then
-export LD_LIBRARY_PATH="$HS_DIR:$LD_LIBRARY_PATH"
-else
-export LD_LIBRARY_PATH="$HS_DIR"
-fi
+export LD_LIBRARY_PATH="$HS_DIR${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 
 # execute the program
-/bin/bash -c "exec -a $0 $EXEC $ARGS" "$0"
-
+exec -a "$0" "$EXEC" "${ARGS[@]}"
