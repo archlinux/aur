@@ -1,0 +1,26 @@
+pkgbase = openecraft-bin
+	pkgdesc = Electrical CAE editor for schematics, reports and 3D panel layout
+	pkgver = 0.1.4
+	pkgrel = 1
+	url = https://github.com/nilres/openecraft
+	arch = x86_64
+	license = MIT OR Apache-2.0
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libglvnd
+	depends = libx11
+	depends = libxcb
+	depends = libxcursor
+	depends = libxi
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = wayland
+	provides = openecraft
+	conflicts = openecraft
+	options = !strip
+	options = !debug
+	source_x86_64 = openecraft-0.1.4-x86_64.tar.gz::https://github.com/nilres/openecraft/releases/download/v0.1.4/OpenECraft-0.1.4-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 66002530a07bc7975748e14c7018db1b1bd70799e50ffe532aa983201098d019
+
+pkgname = openecraft-bin
