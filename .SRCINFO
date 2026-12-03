@@ -1,6 +1,6 @@
 pkgbase = limusic-bin-prerelease
 	pkgdesc = Feature rich, native desktop, YouTube Music client (prerelease channel). Tauri + Rust + SvelteKit, ad-free playback through libmpv, Last.fm scrobbling and Discord Rich Presence, no Electron.
-	pkgver = 1.5.0rc.5
+	pkgver = 1.5.0
 	pkgrel = 1
 	url = https://github.com/SimoHypers/limusic
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = limusic-bin-prerelease
 	conflicts = limusic-bin
 	options = !strip
 	options = !buildflags
-	source = limusic_1.5.0-rc.5_amd64.AppImage::https://github.com/SimoHypers/limusic/releases/download/v1.5.0-rc.5/limusic_1.5.0-rc.5_amd64.AppImage
-	sha256sums = 58235fb17d851d26221728fc1f82bb84c7a615e808057ce79eb36ae6d00de916
+	source = limusic_1.5.0_amd64.AppImage::https://github.com/SimoHypers/limusic/releases/download/v1.5.0/limusic_1.5.0_amd64.AppImage
+	sha256sums = 46eb6f1d59f303a6f347d982b3ff291e572d1c5bdbc571185c68e9d2d2255ed4
 
 pkgname = limusic-bin-prerelease
