@@ -12,7 +12,7 @@
 # After changing this file: `makepkg --printsrcinfo > .SRCINFO`.
 
 pkgname=bose-connect-gui
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="Control Bose Bluetooth headphones and speakers (GTK 4 window)"
 arch=('x86_64' 'aarch64')
@@ -32,7 +32,7 @@ optdepends=(
     'wireplumber: 44.1 kHz for Bluetooth speakers in party mode'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('115c6625bfd74c48cf889b30fd268a6fffc511a2eb09ccce7c45cc7d5da0e430')
+sha256sums=('ba41a89af32e244097818eecfc1848b7a3dd0e55bd943f32897a725a6aa390d1')
 
 _srcdir="bose-connect-app-linux-${pkgver}"
 
