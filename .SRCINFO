@@ -1,6 +1,6 @@
 pkgbase = r-prince
 	pkgdesc = Predicting Interactomes from Co-Elution
-	pkgver = 1.28.0
+	pkgver = 1.30.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/PrInCE
 	arch = any
@@ -25,7 +25,7 @@ pkgbase = r-prince
 	optdepends = r-biocstyle
 	optdepends = r-knitr
 	optdepends = r-rmarkdown
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/PrInCE_1.28.0.tar.gz
-	sha256sums = c4a255a07a789844cb009817fee2b56470280b9578277334e980a8c59e9e90d3
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/PrInCE_1.30.0.tar.gz
+	sha256sums = 73fcdfe74d12dec42508b028cc7dde2a8d355143dd6ef3989a83e64534dca47e
 
 pkgname = r-prince
