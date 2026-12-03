@@ -11,16 +11,6 @@ path = [
 SPDX-FileCopyrightText = "Arch Linux contributors"
 SPDX-License-Identifier = "0BSD"
 
-# Changes to the agent, from upstream pull requests
-[[annotations]]
-path = [
-    "fix-agent-version.patch",
-    "fix-ip-address.patch",
-    "fix-os-release.patch",
-]
-SPDX-FileCopyrightText = "OCS Inventory contributors"
-SPDX-License-Identifier = "GPL-3.0-or-later"
-
 # Exports of the "Linux (Debian based)" and "Linux Extended (Debian
 # based)" templates of the OCS Inventory server, whose backend is
 # GPL-3.0, with pacman commands in two sections

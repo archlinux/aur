@@ -26,29 +26,16 @@ options=('!strip' '!debug')
 install=$pkgname.install
 backup=('etc/ocsinventory-agent/config.json')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz"
-        'fix-agent-version.patch'
-        'fix-os-release.patch'
-        'fix-ip-address.patch'
         'config.json'
         'linux-arch-template.json'
         'linux-arch-extended-template.json')
 sha256sums=('704d641fc523902f88c05aa665e68d614cf5a3a26ce1f69e5fd3610fc4725365'
-            '212f04b36efccf976251226ce1fc09f333ce7dafe3b50634b5199f81bdf1a9d3'
-            'd474fb83581dd17d282ea03558c9e3d9fc826e2d426e93e93ffd3179a4ad1b31'
-            'b504d7ce0480966bb044d28703ec1df9ef3ac5e52afbd03c21a1cc248cba0923'
             '3d1a7939a86f46a01efc14de561371ca63ad5228256585c37139b0032f603027'
             '7918b3fdb1d1c6751cab7c3ba66b1b4bb0b34568ca839e3e32596595a311e60a'
             '097ba2e2892b5ace03c77d7e33f3d46ea8afd0a3ee886cdf02b91e70cdf68445')
 
 prepare() {
   cd OCSInventory-Agent-Rework-$pkgver
-
-  # Merged after 3.0.0: https://github.com/OCSInventory-NG/OCSInventory-Agent-Rework/pull/168
-  patch -Np1 -i ../fix-agent-version.patch
-  # https://github.com/OCSInventory-NG/OCSInventory-Agent-Rework/pull/173
-  patch -Np1 -i ../fix-os-release.patch
-  # https://github.com/OCSInventory-NG/OCSInventory-Agent-Rework/pull/172
-  patch -Np1 -i ../fix-ip-address.patch
 
   sed -i '/^PIDFile=/d' setup/linux/ocsinventory-agent.service
 
