@@ -2,7 +2,7 @@
 
 pkgname=python-airportsdata
 _pkgname=airportsdata
-pkgver=20260905
+pkgver=20261126
 pkgrel=1
 pkgdesc="Extensive database of location and timezone data for nearly every airport and landing strip in the world"
 arch=(any)
@@ -16,7 +16,7 @@ makedepends=(
   python-wheel
 )
 source=("https://files.pythonhosted.org/packages/source/${_pkgname::1}/${_pkgname}/${_pkgname}-${pkgver}.tar.gz")
-sha256sums=('a7e17469458ca356a5ca9971f49864b934a559d43e1587e19219cb981d364c45')
+sha256sums=('bffb15311f0b0de3612d991fd4ed1153c6216bced46970428b89caf00a44c3e8')
 
 build() {
   cd "${_pkgname}-${pkgver}"
