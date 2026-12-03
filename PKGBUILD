@@ -3,8 +3,8 @@
 # Gemini uses the system Electron runtime. The upstream application stays proprietary.
 pkgname=gemini-desktop-linux
 pkgver=1.24.6
-pkgrel=10
-pkgdesc='Unofficial Google Gemini desktop client for Linux with system Electron, Rust native integration, and Go local task connector'
+pkgrel=11
+pkgdesc='Unofficial Linux port of the official Google Gemini desktop app'
 arch=('x86_64')
 url='https://github.com/xxnuo/gemini-desktop-linux'
 license=('LicenseRef-proprietary' 'MIT')
