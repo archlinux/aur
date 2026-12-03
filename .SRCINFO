@@ -1,0 +1,20 @@
+pkgbase = simple-audio-recorder
+	pkgdesc = Minimal microphone and system audio recorder with MP3/OGG export
+	pkgver = 1.2.12
+	pkgrel = 1
+	url = https://github.com/sgrue/simple-audio-recorder
+	arch = any
+	license = GPL-3.0-or-later
+	depends = python
+	depends = python-gobject
+	depends = pyside6
+	depends = gstreamer
+	depends = gst-plugins-base
+	depends = gst-plugins-good
+	depends = libpulse
+	source = simple-audio-recorder-1.2.12.tar.gz::https://github.com/sgrue/simple-audio-recorder/archive/refs/tags/v1.2.12.tar.gz
+	source = simple-audio-recorder.desktop
+	sha256sums = 49e2e7e46985b943e4a0fc9dccd70419a0c76823c361cff9e24656d2da7b903b
+	sha256sums = aa8b2af72bc044f5d6d29e332ab4965130e10bb57dc928f6e0216220d359b28a
+
+pkgname = simple-audio-recorder

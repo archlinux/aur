@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Simple Audio Recorder
+GenericName=Audio Recorder
+Comment=Record microphone and system audio to MP3 or OGG
+Exec=simple-audio-recorder
+TryExec=simple-audio-recorder
+Icon=simple-audio-recorder
+Terminal=false
+Categories=AudioVideo;Audio;Recorder;
+Keywords=Audio;Record;Recording;MP3;OGG;Microphone;
+StartupNotify=true
