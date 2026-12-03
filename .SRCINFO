@@ -1,6 +1,6 @@
 pkgbase = gyroflow-ofx-bin
 	pkgdesc = Gyroflow OpenFX plugin
-	pkgver = 3.0.0
+	pkgver = 3.0.1
 	pkgrel = 1
 	url = https://github.com/gyroflow/gyroflow-plugins
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = gyroflow-ofx-bin
 	depends = libglvnd
 	optdepends = gyroflow: Export gyroflow project file for the plugin to use.
 	options = !debug
-	source = gyroflow-ofx-bin-3.0.0.zip::https://github.com/gyroflow/gyroflow-plugins/releases/download/v3.0.0/Gyroflow-OpenFX-linux.zip
-	sha512sums = e1d41873252bc4a9e2f92e2224ad393ce85ca777477580f1ffd957c698aaad14a845d20dd67a228e173122807dfe8ecc65125000627c95b45568f00e164ad0bb
+	source = gyroflow-ofx-bin-3.0.1.zip::https://github.com/gyroflow/gyroflow-plugins/releases/download/v3.0.1/Gyroflow-OpenFX-linux.zip
+	sha512sums = cab599ce23b733c65ce3341c5a203e3435c136da0b24d1f07be06e9a854f8596f57fca288277e5c457607e520a16d79b0d2413335d192b85969d16b343f40360
 
 pkgname = gyroflow-ofx-bin

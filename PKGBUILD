@@ -1,7 +1,7 @@
 # Maintainer: Xu Che <chrisxuche (at) gmail (dot) com>
 
 pkgname=gyroflow-ofx-bin
-pkgver=3.0.0
+pkgver=3.0.1
 pkgrel=1
 arch=('x86_64')
 pkgdesc="Gyroflow OpenFX plugin"
@@ -13,7 +13,7 @@ optdepends=('gyroflow: Export gyroflow project file for the plugin to use.')
 options=('!debug')
 
 source=("${pkgname}-${pkgver}.zip::${url}/releases/download/v${pkgver}/Gyroflow-OpenFX-linux.zip")
-sha512sums=('e1d41873252bc4a9e2f92e2224ad393ce85ca777477580f1ffd957c698aaad14a845d20dd67a228e173122807dfe8ecc65125000627c95b45568f00e164ad0bb')
+sha512sums=('cab599ce23b733c65ce3341c5a203e3435c136da0b24d1f07be06e9a854f8596f57fca288277e5c457607e520a16d79b0d2413335d192b85969d16b343f40360')
 
 
 package() {
