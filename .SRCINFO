@@ -1,6 +1,6 @@
 pkgbase = ovrport-bin
 	pkgdesc = Patch Quest games to run on Pico and other VR headsets
-	pkgver = 1.2.2
+	pkgver = 1.2.3
 	pkgrel = 1
 	url = https://github.com/ovrport/app
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = ovrport-bin
 	provides = overport
 	conflicts = ovrport
 	conflicts = overport
-	source = ovrport-bin-1.2.2.zip::https://github.com/ovrport/app/releases/download/v1.2.2/desktop-linux.zip
+	source = ovrport-bin-1.2.3.zip::https://github.com/ovrport/app/releases/download/1.2.3/desktop-linux.zip
 	source = ovrport.desktop
-	sha256sums = ff9007afc365007e246c2b070528f7f5ccfb68598b100c43627e3ef60b7f3528
+	sha256sums = 497e2ca913de02a4c70763421401199313b2e782040f673e81b4f4da0239dbc7
 	sha256sums = 84aeba61906e77d69a15e90ef09624fa37589d9c87a77f1811e3633cfa00c38a
 
 pkgname = ovrport-bin
