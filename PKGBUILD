@@ -4,7 +4,7 @@
 
 pkgname=('python-ultralytics')
 _pkgname='ultralytics'
-pkgver=8.4.224
+pkgver=8.4.226
 _pkgdir=${_pkgname}-${pkgver}
 pkgrel=1
 pkgdesc="Object detection, multi-object tracking, instance segmentation, pose estimation and image classification."
@@ -40,13 +40,7 @@ optdepends=('ipython: notebook output for environment checks')
 license=('AGPL-3.0-or-later')
 arch=('any')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/ultralytics/ultralytics/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('c28298cdc8125f980f51ecea19e0af40b332fd22c4b3b759c6927598f2c1b35f')
-
-prepare() {
-  cd "$_pkgdir"
-  # Arch ships setuptools 84.2. Validate the wheel with that minor release.
-  sed -i 's/setuptools>=70.0.0,<=84.0.0/setuptools>=70.0.0,<85/' pyproject.toml
-}
+sha256sums=('74a04b7aad21463a196b989a6fddb5d07a8662812784e1078c3dd362da71c6ca')
 
 build() {
   cd "${_pkgdir}"

@@ -1,6 +1,6 @@
 pkgbase = python-ultralytics
 	pkgdesc = Object detection, multi-object tracking, instance segmentation, pose estimation and image classification.
-	pkgver = 8.4.224
+	pkgver = 8.4.226
 	pkgrel = 1
 	url = https://github.com/ultralytics/ultralytics
 	arch = any
@@ -35,7 +35,7 @@ pkgbase = python-ultralytics
 	depends = python-onnx
 	depends = python-tensorflow
 	optdepends = ipython: notebook output for environment checks
-	source = python-ultralytics-8.4.224.tar.gz::https://github.com/ultralytics/ultralytics/archive/refs/tags/v8.4.224.tar.gz
-	sha256sums = c28298cdc8125f980f51ecea19e0af40b332fd22c4b3b759c6927598f2c1b35f
+	source = python-ultralytics-8.4.226.tar.gz::https://github.com/ultralytics/ultralytics/archive/refs/tags/v8.4.226.tar.gz
+	sha256sums = 74a04b7aad21463a196b989a6fddb5d07a8662812784e1078c3dd362da71c6ca
 
 pkgname = python-ultralytics
