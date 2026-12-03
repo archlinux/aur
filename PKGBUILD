@@ -1,6 +1,6 @@
 # Maintainer: Cornelius Hoffmann <coding@volucra.de>
 pkgname=prometheus-opnsense-exporter
-pkgver=0.0.20
+pkgver=0.0.22
 pkgrel=1
 
 pkgdesc="OPNsense Exporter for Prometheus"
@@ -15,7 +15,7 @@ makedepends=('go' 'git')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/AthennaMind/opnsense-exporter/archive/refs/tags/v$pkgver.tar.gz"
         "prometheus-opnsense-exporter.conf"
         "prometheus-opnsense-exporter@.service")
-sha256sums=('ed7c8198ccfd1c0c8de429cc18b9252ea6f167309f3f7a4d3627f5cce328cdf8'
+sha256sums=('3029c50bae80c326335d20730d7142e69c4273fb5faeb1e2f65c297baf1e0a6b'
             'c5b527fe6a6a8c9aec49a4a84093fa29c978cbce8378dd9dd16cf4223adb8683'
             '20b4e2f14955549f29f53eff5b58a3d8d5613b93cce27ee1e6ef7354d6da06d1')
 
