@@ -3,7 +3,7 @@
 
 pkgname=xbae
 pkgver=4.60.4
-pkgrel=2
+pkgrel=3
 pkgdesc="A Motif widget set containing the XbaeMatrix, XbaeCaption, and XbaeInput extensions"
 arch=('i686' 'x86_64')
 url="http://xbae.sourceforge.net/"
@@ -17,12 +17,12 @@ build() {
   ./configure --prefix=/usr --mandir=/usr/share/man
   sed -i -e "s|xbaeEventToRowColumn(mw|xbaeEventToRowColumn((Widget)mw|g" src/Methods.c
   sed -i -e "s|1000|(XtPointer)1000|g" examples/tests/leak2.c
-  make
+  make CFLAGS="-std=gnu17 -Wno-implicit-function-declaration"
 }
 
 package() {
   cd "$srcdir/$pkgname-$pkgver"
-  make DESTDIR="$pkgdir/" install
+  make CFLAGS="-std=gnu17 -Wno-implicit-function-declaration" DESTDIR="$pkgdir/" install
   install -Dm644 COPYING "$pkgdir/usr/share/licenses/$pkgname/COPYING"
 }
 
