@@ -1,6 +1,6 @@
 # Maintainer: IAP-IT <info at iap-it dot de>
 pkgname=franzfon-bin
-pkgver=1.11.2
+pkgver=1.11.3
 pkgrel=1
 pkgdesc="FRANZFON VoIP Softphone (prebuilt binary from vendor)"
 arch=('x86_64')
@@ -23,7 +23,7 @@ optdepends=(
 )
 options=('!strip' '!emptydirs')
 source=("FRANZFON-${pkgver}-amd64.deb::${url}/updates/linux/FRANZFON-${pkgver}-amd64.deb")
-sha512sums=('f33c02e6d31ebaf568de1a8d96ec0ea49caa2d4635fd708334d3cfdc505f79be228a52313ab3bb8310593dbf608c6688127250b8583e534731bee3574610cf49')
+sha512sums=('0d1d1fc0b7fbe42124cdc14fd0df48a74702b0aa966dccc91f99cb2457d843f6f624a49b13c8e5909e22e9f808432621e2c0b9c79e2c37f35f0bae26e2d6e8d1')
 
 package() {
   cd "$srcdir"
