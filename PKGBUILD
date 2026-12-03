@@ -3,7 +3,7 @@
 
 _pkgname=loop
 pkgname=${_pkgname}-bin
-pkgver=0.36.0_beta
+pkgver=0.36.1_beta
 _pkgver="${pkgver//_/-}"
 pkgrel=1
 pkgdesc="Lightning Loop is a non-custodial service offered by Lightning Labs that makes it easy to move bitcoin into and out of the Lightning Network."
@@ -20,9 +20,9 @@ manifest-v${_pkgver}.txt.sig::"${url}/releases/download/v${_pkgver}/manifest-v${
 "${url}/releases/download/v${_pkgver}/manifest-v${_pkgver}.txt"
 )
 
-sha256sums=('e917a3ff66a0ad9c219c1e9ddd45bacbfb0652bace7142bf1c2c487176444b16'
+sha256sums=('0b374f270ad9d74d8f7888910435d15156bdd88ff2dde2b3638524290a313575'
             'SKIP'
-            'a738dcb1d0ae36a4d02f7ee987a13db3c29c56896639cd394f049369c5733b82')
+            '4d44e0482f4f78a6cc7e280e5a81e728296d2866f1c60fc142221edea6a22930')
 
 validpgpkeys=(
     'DE23E73BFA8A0AD5587D2FCDE80D2F3F311FD87E'
