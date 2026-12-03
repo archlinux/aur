@@ -1,0 +1,16 @@
+pkgbase = mingw-w64-cppad
+	pkgdesc = A C++ Algorithmic Differentiation Package (mingw-w64)
+	pkgver = 20260000.0
+	pkgrel = 1
+	url = https://github.com/coin-or/CppAD
+	arch = any
+	license = GPL2
+	makedepends = mingw-w64-cmake
+	depends = mingw-w64-crt
+	options = !strip
+	options = !buildflags
+	options = staticlibs
+	source = https://github.com/coin-or/CppAD/archive/20260000.0.tar.gz
+	sha256sums = 41ec617bb1e4163da381aaa5083a152e033631e9b5e135ccdc3466aaa1dc9001
+
+pkgname = mingw-w64-cppad
