@@ -1,7 +1,7 @@
 # Maintainer: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
 
 pkgname="python-kajson"
-pkgver=0.9.1
+pkgver=0.10.0
 pkgrel=1
 pkgdesc="Powerful universal JSON encoder/decoder for Python objects"
 
@@ -16,7 +16,7 @@ depends=('python' 'python-pydantic' 'python-typing_extensions')
 makedepends=('python-setuptools' 'python-wheel' 'python-build' 'python-installer')
 
 source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
-sha256sums=('40a6f97383552b7c6e9cdf34612ef4e7423dc105c592c878237c005083283d2a')
+sha256sums=('0d3f1db360cb7143ae59767f8069bfa30f641296e370b0d12e1215e7608295b4')
 
 
 build() {

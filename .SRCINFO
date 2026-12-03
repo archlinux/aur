@@ -1,6 +1,6 @@
 pkgbase = python-kajson
 	pkgdesc = Powerful universal JSON encoder/decoder for Python objects
-	pkgver = 0.9.1
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/Pipelex/kajson
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = python-kajson
 	depends = python
 	depends = python-pydantic
 	depends = python-typing_extensions
-	source = https://files.pythonhosted.org/packages/source/k/kajson/kajson-0.9.1.tar.gz
-	sha256sums = 40a6f97383552b7c6e9cdf34612ef4e7423dc105c592c878237c005083283d2a
+	source = https://files.pythonhosted.org/packages/source/k/kajson/kajson-0.10.0.tar.gz
+	sha256sums = 0d3f1db360cb7143ae59767f8069bfa30f641296e370b0d12e1215e7608295b4
 
 pkgname = python-kajson
