@@ -1,6 +1,6 @@
 pkgbase = omapdf-bin
 	pkgdesc = Native Wayland and X11 PDF and EPUB reader built with GPUI and MuPDF (portable binary)
-	pkgver = 0.0.12
+	pkgver = 0.0.13
 	pkgrel = 1
 	url = https://github.com/qwlp/omapdf
 	arch = x86_64
@@ -14,17 +14,17 @@ pkgbase = omapdf-bin
 	depends = vulkan-icd-loader
 	depends = fontconfig
 	optdepends = xdg-desktop-portal: desktop file chooser integration
-	provides = omapdf=0.0.12
+	provides = omapdf=0.0.13
 	conflicts = omapdf
-	noextract = omapdf-0.0.12-x86_64
-	noextract = omapdf-0.0.12-aarch64
+	noextract = omapdf-0.0.13-x86_64
+	noextract = omapdf-0.0.13-aarch64
 	options = !strip
 	options = !debug
-	source = omapdf-0.0.12.tar.gz::https://github.com/qwlp/omapdf/archive/refs/tags/v0.0.12.tar.gz
-	sha256sums = cacc4e4c368e0ecfa1696e61b6dbf788e3c42fa92919fbb5856ac9b3096cd56d
-	source_x86_64 = omapdf-0.0.12-x86_64::https://github.com/qwlp/omapdf/releases/download/v0.0.12/omapdf-linux-x86_64
-	sha256sums_x86_64 = 9338e88ccef8b773c05a24983fa1a71c7de2e91adc79f3d6ff7edcdeb59b6ca9
-	source_aarch64 = omapdf-0.0.12-aarch64::https://github.com/qwlp/omapdf/releases/download/v0.0.12/omapdf-linux-aarch64
-	sha256sums_aarch64 = 18c788f7defb0764f25e74734b3d409904fb87a05e72aed25b6b54e107598e92
+	source = omapdf-0.0.13.tar.gz::https://github.com/qwlp/omapdf/archive/refs/tags/v0.0.13.tar.gz
+	sha256sums = 30e669d8afba944bf4828d8bd30613bdd112f74bb98b646d6ee977cce0fe6944
+	source_x86_64 = omapdf-0.0.13-x86_64::https://github.com/qwlp/omapdf/releases/download/v0.0.13/omapdf-linux-x86_64
+	sha256sums_x86_64 = f4e593e984416a0cc2d512cfcaea83ff68397182a04a66d41d92ad3cbf5b3ef6
+	source_aarch64 = omapdf-0.0.13-aarch64::https://github.com/qwlp/omapdf/releases/download/v0.0.13/omapdf-linux-aarch64
+	sha256sums_aarch64 = f692e36ba50573cff378537c020bbbcc00af2408561933c37714dfa30ac8502f
 
 pkgname = omapdf-bin
