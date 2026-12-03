@@ -1,17 +1,19 @@
 # Maintainer: Nico <d3sox at protonmail dot com>
 pkgname=fluent-reader
-pkgver=1.3.1
-pkgrel=3
+pkgver=1.3.2
+pkgrel=1
 _pkgname="${pkgname}-${pkgver}"
 pkgdesc='Modern desktop RSS reader built with Electron, React, and Fluent UI'
-arch=('any')
+arch=('x86_64')
 url='https://hyliu.me/fluent-reader/'
-license=('BSD')
-depends=('hicolor-icon-theme')
+license=('BSD-3-Clause')
+depends=('alsa-lib' 'at-spi2-core' 'cairo' 'dbus' 'expat' 'gcc-libs' 'glib2' 'glibc' 'gtk3'
+         'hicolor-icon-theme' 'libcups' 'libx11' 'libxcb' 'libxcomposite' 'libxdamage' 'libxext'
+         'libxfixes' 'libxkbcommon' 'libxrandr' 'mesa' 'nspr' 'nss' 'pango' 'systemd-libs' 'xdg-utils')
 makedepends=('nodejs' 'node-gyp' 'npm')
 source=("https://github.com/yang991178/fluent-reader/archive/v${pkgver}.tar.gz"
         'fluent-reader.desktop')
-sha256sums=('8769ea045406dc733fccda99596962b4dda8a39cb53402a6602b9ac55a9e1236'
+sha256sums=('d9c30f1d2d063c525030afe191d9e78e92d8cb4ff6f0827e105d5574840cd75f'
             '8094dd526fcb3bd67913a20224fa8c167068d58b8e0ba51b74e8b74c23f73026')
 
 prepare() {
@@ -97,6 +99,6 @@ package() {
   install -Dm644 -t "$pkgdir/usr/share/applications" "$srcdir/$pkgname.desktop"
   
   install -Dm644 "build/icons/512x512.png" "$pkgdir/usr/share/icons/hicolor/512x512/apps/$pkgname.png"
-  install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname/LICENSE" LICENSE
+  install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE
 }
  
