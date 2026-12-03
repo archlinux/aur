@@ -1,0 +1,48 @@
+pkgbase = scdr-bin
+	pkgdesc = Process scheduling and priority daemon for EEVDF and sched_ext kernels (prebuilt)
+	pkgver = 0.6.1
+	pkgrel = 1
+	url = https://github.com/asafelobotomy/scdr
+	arch = x86_64
+	license = MPL-2.0
+	noextract = scdr-0.6.1-1-x86_64.pkg.tar.zst
+	noextract = scx-devbox-0.6.1-1-x86_64.pkg.tar.zst
+	options = !strip
+	options = !debug
+	source = scdr-0.6.1-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scdr/releases/download/v0.6.1/scdr-0.6.1-1-x86_64.pkg.tar.zst
+	source = scx-devbox-0.6.1-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scdr/releases/download/v0.6.1/scx-devbox-0.6.1-1-x86_64.pkg.tar.zst
+	sha256sums = 20e9483a645776b1c190ed7bee0c0cfcfc8c651c7daba834a15413e88684a117
+	sha256sums = 583c7679b754539684a50aa68906ad31cae5b88e42a7788a0a2ec9190ee1cb03
+
+pkgname = scdr-bin
+	pkgdesc = Process scheduling and priority daemon for EEVDF and sched_ext kernels (prebuilt)
+	install = scdr-bin.install
+	license = MPL-2.0
+	depends = libgcc
+	depends = glibc
+	depends = dbus
+	depends = systemd
+	optdepends = scx-scheds: sched_ext schedulers ([sched_ext])
+	optdepends = scx-tools: scx_loader, which scdr drives ([sched_ext])
+	optdepends = scx-devbox: sched_ext scheduler that follows scdr profiles
+	optdepends = pipewire: audio-client role (pw-dump)
+	optdepends = gamemode: game role
+	optdepends = power-profiles-daemon: per-power-profile roles
+	optdepends = uq: the Scheduling page and bar widget in uQ
+	optdepends = plasma-workspace: the SCDR panel widget in KDE Plasma
+	optdepends = kquickcharts: live graphs in the Plasma panel widget
+	optdepends = kcmutils: settings pages of the Plasma panel widget
+	provides = scdr=0.6.1
+	conflicts = scdr
+	conflicts = uq<0.3.41
+
+pkgname = scx-devbox-bin
+	pkgdesc = sched_ext scheduler for low-end machines doing development with LLM agent apps (prebuilt)
+	install = scx-devbox-bin.install
+	license = GPL-2.0-only
+	depends = glibc
+	depends = libbpf
+	optdepends = scdr: per-process hints (batch builds, latency slices, nice) and focus hints
+	provides = scx-devbox=0.6.1
+	conflicts = scx-devbox
+	conflicts = uq<0.3.41
