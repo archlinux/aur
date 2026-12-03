@@ -6,7 +6,7 @@ _execname=cjsh
 pkgname=${_execname}-bin
 pkgdesc="POSIX shell scripting meets Modern Shell Features"
 
-pkgver=1.5.13
+pkgver=1.5.14
 pkgrel=1
 _appversion=v${pkgver}
 
@@ -37,16 +37,16 @@ source=("WHAT-TO-KNOW-${pkgver}.md::${_ghurlraw}/docs/getting-started/what-to-kn
         "LANGUAGE-COMPATIBILITY-${pkgver}.md::${_ghurlraw}/docs/reference/language-compatibility.md")
 source_x86_64=("${_execname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_appversion}/${_execname}-${_appversion}-${_barch[0]}.tar.gz")
 source_aarch64=("${_execname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_appversion}/${_execname}-${_appversion}-${_barch[1]}.tar.gz")
-sha256sums=('83bf7a41fe45471798fa9db47090a5e62de0b0935a6392ef3db23411c20b5728'
+sha256sums=('1538a0b8551078d1212338f5424c949a0080677140dd6abac3380c60c3707a14'
             '366afd8fe2cfeb98b00e8964de4b23bf333d0a309fc8b9c8563c305aede1f1b9'
-            '3bdd35f9b43f90d6902af5dd435addb3d23d3138445e9a559d9011cf5a4910f0'
-            '9af6d3cb12414e5722af7b69273ced507cf0a4c7a5da80fb2235ba391c1e20f7'
-            '98c99d803dd90456592d0edf884b5f3426cb8daaf47cef2af2cf15eb08fdb4a7'
-            '9350242d058d08f89d5153b6461ab20a62d1019590a595f0618e96bf2b60e88a'
-            'eda9c39b6f7bb47be6cf10b0a1446f8fcd5705847ef10f3d602af0b1a30e1103'
-            '191c2c32842f9d28a525ec9b7aefcafb985a5731c0abe1a156e090fe943ab54b')
-sha256sums_x86_64=('00943a4ca849771ea6c9baf2a1549e3b537ec117398928eb1c12d705af0692b2')
-sha256sums_aarch64=('7bd42b284fd5e84f99618b34ad0238b74bc28441342a7cf8583d78e722c8c330')
+            'e41d29ee0e1ead8fe58ca7afd9e7e887671d62d3fddeaabe509cedb6e04f279d'
+            'c6b62f3dcc252e5b66a0f030ffbef88d89a849c1bed3d8bcfb927a0fd688343e'
+            'a085b259fac48f4bf80e425f268304d6815a0b3a9b76cf4eb85d363c6583676f'
+            '04f996eefdf841fbeee159c7efe3a014dbaa464d1882c7d44c98d3b8c79521f8'
+            'b218fa0a1cdab482dee9465208d976e25032616e87447a9c96f9bdb04d4e62f2'
+            '12de553496f14c3b32f1794022c9ea40017ae5c5529036023826006f101edba2')
+sha256sums_x86_64=('ca95067ff5517d2a4954bc74602a4fb8de58cedd71778fa2a68f2032a821c483')
+sha256sums_aarch64=('9a8ed69afc0730dda422d053dafbbf70f13a5ecd3382d5fd8beea3e5fa9b4ecb')
 
 
 case ${CARCH} in
