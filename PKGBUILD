@@ -1,6 +1,6 @@
 pkgname=audiomuse-ai-web
 pkgver=3.8.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Web interface and API for AudioMuse-AI'
 arch=('x86_64')
 url='https://github.com/NeptuneHub/AudioMuse-AI'
