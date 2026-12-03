@@ -1,6 +1,6 @@
 pkgbase = paintfe
 	pkgdesc = Fast, GPU-accelerated raster image editor
-	pkgver = 1.5.7
+	pkgver = 1.5.8
 	pkgrel = 1
 	url = https://github.com/kylejckson/PaintFE
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = paintfe
 	optdepends = vulkan-icd-loader: hardware-accelerated GPU rendering (recommended)
 	optdepends = mesa: software/OpenGL fallback rendering
 	options = !strip
-	source = paintfe-1.5.7.tar.gz::https://github.com/kylejckson/PaintFE/archive/refs/tags/v1.5.7.tar.gz
-	sha256sums = ec3b60a1c1946354328f0673087ef704e27b06ed969e41903358ed2706a482e7
+	source = paintfe-1.5.8.tar.gz::https://github.com/kylejckson/PaintFE/archive/refs/tags/v1.5.8.tar.gz
+	sha256sums = 59a500e1a8e1adbb90385cdae95e9e4728a2e838e5ff96bed427341eada05b37
 
 pkgname = paintfe
