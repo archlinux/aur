@@ -1,6 +1,6 @@
 pkgbase = mayoi-bin
 	pkgdesc = A small, fast code editor written in Go with a native GPU-drawn UI (no webview, no Electron)
-	pkgver = 0.23.8
+	pkgver = 0.23.9
 	pkgrel = 1
 	url = https://github.com/sorrycc/Mayoi
 	arch = x86_64
@@ -10,13 +10,13 @@ pkgbase = mayoi-bin
 	depends = webkit2gtk-4.1
 	depends = libsecret
 	optdepends = gtk-layer-shell: native Wayland layer-shell support
-	source_x86_64 = https://github.com/sorrycc/Mayoi/releases/download/v0.23.8/mayoi-0.23.8-linux-amd64.tar.gz
-	source_x86_64 = https://raw.githubusercontent.com/sorrycc/Mayoi/v0.23.8/LICENSE
-	sha256sums_x86_64 = 4a23dcfa3eb1dc9487f9c923af43869153bb53730f71d0cbf53da4d4b27a899d
+	source_x86_64 = https://github.com/sorrycc/Mayoi/releases/download/v0.23.9/mayoi-0.23.9-linux-amd64.tar.gz
+	source_x86_64 = https://raw.githubusercontent.com/sorrycc/Mayoi/v0.23.9/LICENSE
+	sha256sums_x86_64 = a0fa25139236452707bd88c7fb2ac4164a863796e56fabe6171c4c76d86a96d0
 	sha256sums_x86_64 = d0ab3d39f23b23a30fdfff2039f533588c766cc7624ce6a8ac414975e76652e1
-	source_aarch64 = https://github.com/sorrycc/Mayoi/releases/download/v0.23.8/mayoi-0.23.8-linux-arm64.tar.gz
-	source_aarch64 = https://raw.githubusercontent.com/sorrycc/Mayoi/v0.23.8/LICENSE
-	sha256sums_aarch64 = bd205353c78e8263bd1d32a8b63d2948da60048d74d8d0cdda2a11b17a7e9423
+	source_aarch64 = https://github.com/sorrycc/Mayoi/releases/download/v0.23.9/mayoi-0.23.9-linux-arm64.tar.gz
+	source_aarch64 = https://raw.githubusercontent.com/sorrycc/Mayoi/v0.23.9/LICENSE
+	sha256sums_aarch64 = 2fc3a9b6cb665e5609b22dc728c7fc2cafcc9957acd7086a8e44c23bd850d4cd
 	sha256sums_aarch64 = d0ab3d39f23b23a30fdfff2039f533588c766cc7624ce6a8ac414975e76652e1
 
 pkgname = mayoi-bin
