@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=lig-bin
-pkgver=1.4.5
+pkgver=1.4.6
 pkgrel=1
 pkgdesc="Fig-style IDE autocomplete for your terminal: subcommands, options, branches and paths in a popup (zsh, bash, fish)"
 arch=('x86_64' 'aarch64')
@@ -25,8 +25,8 @@ _deb_aarch64="lig_${pkgver}_arm64.deb"
 source_x86_64=("${_deb_x86_64}::https://github.com/KevenGoncalves/lig/releases/download/v${pkgver}/${_deb_x86_64}")
 source_aarch64=("${_deb_aarch64}::https://github.com/KevenGoncalves/lig/releases/download/v${pkgver}/${_deb_aarch64}")
 noextract=("${_deb_x86_64}" "${_deb_aarch64}")
-sha256sums_x86_64=('bb13d371017c73a0ff97dac265abcd610a5a7252fd0af59832e538c62e8fc35f')
-sha256sums_aarch64=('043e48208b8921775a1289583e86dfe25fa2b536f850991873356bfc84b722b0')
+sha256sums_x86_64=('5b46eaf71a9b1c3b92c5f7062b35752df51cf4ec0a9171a80d05193ba549b899')
+sha256sums_aarch64=('a735910cf0db469501c88de8a8e67b43081a766c3c240a94acd8e9d0d4906639')
 
 package() {
   local deb_var="_deb_${CARCH}"
