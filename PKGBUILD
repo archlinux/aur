@@ -2,7 +2,7 @@
 
 _name=kokkos
 pkgname=kokkos-cuda
-pkgver=5.3.0
+pkgver=5.3.1
 pkgrel=1
 pkgdesc="C++ performance portability programming ecosystem (with CUDA)"
 arch=('x86_64')
@@ -20,7 +20,7 @@ provides=("kokkos=$pkgver")
 conflicts=('kokkos')
 options=('!lto')
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('71590c348be05d83b12b3b21ccac36072be0006e23ada3ff4cb91f018cfbb042')
+sha256sums=('65eee92984a3ea04358a5f3ee8d6c9bde2218319573ce162fc4cf34164d97374')
 
 prepare() {
   cd "$_name-$pkgver"
