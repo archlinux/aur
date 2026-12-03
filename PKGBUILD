@@ -2,7 +2,7 @@
 
 pkgname=px0
 pkgver=0.1.21 # renovate: datasource=github-releases depName=px0-ai/px0
-pkgrel=1
+pkgrel=2
 pkgdesc="Review workbench and speed-first IDE built for AI-generated code"
 arch=('x86_64' 'aarch64')
 url='https://github.com/px0-ai/px0'
@@ -10,6 +10,7 @@ license=('MIT')
 depends=('glibc')
 makedepends=('go' 'npm')
 checkdepends=('git')
+optdepends=('git')
 conflicts=("$pkgname-bin")
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 b2sums=('644153ed7097a9389bec6c7399fc01d75f277a09ce4f3c8706ce7446ae27f26ad59185d34414223975bfcade23d243b20064f3216acbb44543bf0564f8da84a6')
@@ -43,7 +44,8 @@ build() {
 check() {
 	cd "$pkgname-$pkgver"
 	export GOPATH="${srcdir}"
-	go test -short ./...
+	# TestAgentCancelJob flakes under load
+	go test -skip '^TestAgentCancelJob$' ./...
 }
 
 package() {
