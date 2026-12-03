@@ -2,7 +2,7 @@
 
 pkgbase=linux-mnt-reform-bin
 pkgname=('linux-mnt-reform-bin' 'linux-mnt-reform-bin-headers')
-pkgver=7.3.6.reform1
+pkgver=7.3.7.reform1
 pkgrel=1
 _base_kernel_version="${pkgver%%.reform*}"
 _kernver="${pkgver/.reform/-reform}"
@@ -17,26 +17,26 @@ source=(
   'mnt-reform-initramfs.sh'
 )
 source_aarch64=(
-  "kernel-${pkgver}-aarch64.tar.gz::https://github.com/cetola/mnt-build/releases/download/${pkgver}-aarch64/kernel-${pkgver}.tar.gz"
-  "headers-${pkgver}-aarch64.tar.gz::https://github.com/cetola/mnt-build/releases/download/${pkgver}-aarch64/headers-${pkgver}.tar.gz"
+  "https://github.com/cetola/mnt-build/releases/download/${pkgver}-aarch64/kernel-${pkgver}-aarch64.tar.gz"
+  "https://github.com/cetola/mnt-build/releases/download/${pkgver}-aarch64/headers-${pkgver}-aarch64.tar.gz"
 )
 source_x86_64=(
-  "kernel-${pkgver}-x86_64.tar.gz::https://github.com/cetola/mnt-build/releases/download/${pkgver}-x86_64/kernel-${pkgver}.tar.gz"
-  "headers-${pkgver}-x86_64.tar.gz::https://github.com/cetola/mnt-build/releases/download/${pkgver}-x86_64/headers-${pkgver}.tar.gz"
+  "https://github.com/cetola/mnt-build/releases/download/${pkgver}-x86_64/kernel-${pkgver}-x86_64.tar.gz"
+  "https://github.com/cetola/mnt-build/releases/download/${pkgver}-x86_64/headers-${pkgver}-x86_64.tar.gz"
 )
 sha256sums=(
   '19f4c4f1606daa548e5b8b9f007f76f11b57a205f6fb8217540858eafe132ee7'
-  '34d06d36aed47a5248b3242dfcd71b4519dd47ea968f7e0b29497d9b092a7baa'
+  'ba1fd240b95d315889012729d29614530fd1d5ae75495b6a6cb0693b656f5d6d'
   '24e36fc74f7aa27fe699e5eac923c14ae80c7bc85038cfab3d8cd93148d7cb3e'
-  'fb849248ee61565933dc8f96611a54c451160f7f789b1aadd58e93c2e04bd95e'
+  '4e43725579da491b32c5b7908c034eb2f62335b4187f9af084db342a6b1a8481'
 )
 sha256sums_aarch64=(
-  '1e88777492e23fafc5e619cd00490ccd419fd12f7814073e879d22e634889786'
-  '244a48177125fea1b11ec83577570dce0071ec27564852c98209813d15464c17'
+  '9a2c84dab7c3b624d8aa5fb210e5bf296d12f7137200f727db279373ae11d40e'
+  '8fc6b999e8d6de5b8c153cf4025588f45b3276858cec765db563454e0642c080'
 )
 sha256sums_x86_64=(
-  '5c02f183fea3870996996ddc05bbc075ce0dfcff613764fe427340977dc3fd2c'
-  '6063dc4bfd6d282ea865fff6c38b1999cb2500bccba5063a96fb582777d0c83d'
+  '9b52073c7089eca1b280485f785e10d632a3d3830253ceb63d0077457d26be37'
+  '80fadf5247f6192cca57a035c025397ff1f3ec1f2ee0edabb358483ef7a20fea'
 )
 
 build() {
