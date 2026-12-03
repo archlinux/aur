@@ -1,6 +1,6 @@
 pkgbase = hornero-shell
 	pkgdesc = Hornero OS desktop shell, built with Quickshell, QML and Qt for Wayland
-	pkgver = 2.1.1
+	pkgver = 2.1.2
 	pkgrel = 2
 	url = https://github.com/HorneroOS/shell
 	arch = x86_64
@@ -35,7 +35,7 @@ pkgbase = hornero-shell
 	optdepends = qt6-imageformats: Hornero Chromatic colours from WebP, AVIF, TIFF and more wallpaper formats
 	optdepends = swappy: screenshot annotation
 	optdepends = wl-clipboard: clipboard integration via wl-copy
-	source = hornero-shell::git+https://github.com/HorneroOS/shell.git#commit=48683226aca69cd4142544ac2bf8119d9b64a3c1
+	source = hornero-shell::git+https://github.com/HorneroOS/shell.git#commit=55c4eb62b62f6cc7777f275b9709f50534d293e8
 	sha256sums = SKIP
 
 pkgname = hornero-shell
