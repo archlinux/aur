@@ -1,7 +1,7 @@
 # Maintainer: micros24 <jasperjano.ph at protonmail dot com>
-# Contributor: Joan Figueras <ffigue at gmail dot com>
+# Maintainer: Joan Figueras <ffigue at gmail dot com>
 # Contributor: Torge Matthies <openglfreak at googlemail dot com>
-# Contributor: Jan Alexander Steffens (heftig) <jan.steffens@gmail.com>
+# Contributor: Jan Alexander Steffens (heftig) <heftig@archlinux.org>
 
 ##
 ## The following variables can be customized at build time. Use env or export to change at your wish
@@ -11,47 +11,47 @@
 ## Look inside 'choose-gcc-optimization.sh' to choose your microarchitecture
 ## Valid numbers between: 0 to 99
 ## Default is: 0 => generic
-## Good option if your package is for one machine: 98 (Intel native) or 99 (AMD native)
-if [ -z ${_microarchitecture+x} ]; then
+## Good option if your package is for one machine: 99 (Native optimizations autodetected by GCC)
+if [[ -z "$_microarchitecture" ]]; then
   _microarchitecture=0
 fi
 
 ## Disable NUMA since most users do not have multiple processors. Breaks CUDA/NvEnc.
 ## Archlinux and Xanmod enable it by default.
-## Set variable "_use_numa" to: n to disable (possibly increase performance)
+## Set variable "use_numa" to: n to disable (possibly increase performance)
 ##                             y to enable  (stock default)
-if [ -z ${_use_numa+x} ]; then
-  _use_numa=n
+if [[ -z "$use_numa" ]]; then
+  use_numa=n
 fi
 
 ## Since upstream disabled CONFIG_STACK_TRACER (limits debugging and analyzing of the kernel)
 ## you can enable them setting this option. Caution, because they have an impact in performance.
-## Stock Archlinux has this enabled. 
-## Set variable "_use_tracers" to: n to disable (possibly increase performance, XanMod default)
+## Stock Archlinux has this enabled.
+## Set variable "use_tracers" to: n to disable (possibly increase performance, XanMod default)
 ##                                y to enable  (Archlinux default)
-if [ -z ${_use_tracers+x} ]; then
-  _use_tracers=y
+if [[ -z "$use_tracers" ]]; then
+  use_tracers=n
 fi
 
 # Unique compiler supported upstream is GCC
 ## Choose between GCC and CLANG config (default is CLANG)
-## Use the environment variable "_compiler=clang" if you wanted to use CLANG compiler
+## Use the environment variable "_compiler=gcc"
 ## Remove the below line if you wanted to use GCC
 _compiler=clang
-if [ "${_compiler}" = "clang" ]; then
+if [[ "$_compiler" == clang ]]; then
   _compiler_flags="CC=clang HOSTCC=clang LLVM=1 LLVM_IAS=1"
 fi
 
-# Choose between the 3 main configs for stable branch. Default x86-64-v1 which use CONFIG_GENERIC_CPU2:
-# Possible values: config_x86-64-v2 (default) / config_x86-64-v3 / config_x86-64-v4
+# Choose between the 4 main configs for stable branch. Default x86-64-v1 which use CONFIG_GENERIC_CPU2:
+# Possible values: config_x86-64-v1 / config_x86-64-v2 (default) / config_x86-64-v3
 # This will be overwritten by selecting any option in microarchitecture script
-# Source files: https://github.com/xanmod/linux/tree/5.17/CONFIGS/xanmod/gcc
-#if [ -z ${_config+x} ]; then
+# Source files: https://gitlab.com/xanmod/linux/-/tree/6.12/CONFIGS/xanmod/gcc?ref_type=heads
+#if [[ -z "$_config" ]]; then
   _config=config
 #fi
 
 # Compress modules with ZSTD (to save disk space)
-if [ -z ${_compress_modules+x} ]; then
+if [[ -z "$_compress_modules" ]]; then
   _compress_modules=n
 fi
 
@@ -63,72 +63,79 @@ fi
 # This PKGBUILD read the database kept if it exists
 #
 # More at this wiki page ---> https://wiki.archlinux.org/index.php/Modprobed-db
-if [ -z ${_localmodcfg} ]; then
+if [[ -z "$_localmodcfg" ]]; then
   _localmodcfg=n
 fi
 
 # Set the hertz of the tickrate (1000, 500, 300, 100)
-if [ -z ${_tickrate_HZ+x} ]; then
+if [[ -z "$_tickrate_HZ+x" ]]; then
   _tickrate_HZ=500
 fi
 
 # Set the tickrate handling between (tickless, idle, constant)
-if [ -z ${_tickrate+x} ]; then
+if [[ -z "$_tickrate+x" ]]; then
   _tickrate=tickless
 fi
 
 # Set the preemption model (preemptible, voluntary, server)
-if [ -z ${_preemptmodel+x} ]; then
+if [[ -z "$_preemptmodel+x" ]]; then
   _preemptmodel=preemptible
 fi
 
 # Use O3 (y, n)
-if [ -z ${_use_O3+x} ]; then
+if [[ -z "$_use_O3+x" ]]; then
   _use_O3=y
 fi
 
 # Tweak kernel options prior to a build via nconfig
-if [ -z ${_makenconfig} ]; then
+if [[ -z "$_makenconfig" ]]; then
   _makenconfig=n
 fi
 
 ### IMPORTANT: Do no edit below this line unless you know what you're doing
 pkgbase=linux-xanmod-bore
 _major=7.3
-pkgver=${_major}.3
+pkgver=${_major}.7
 _branch=7.x
 xanmod=1
 _revision=
 _sf_branch=main
 pkgrel=${xanmod}
-pkgdesc='Linux Xanmod (Stable) with BORE CPU scheduler and tickrate customizations'
+pkgdesc='Linux Xanmod - Stable Mainline [MAIN] with BORE CPU scheduler and tickrate customizations'
 url="http://www.xanmod.org/"
-arch=('x86_64')
-license=(GPL2)
+arch=(x86_64)
+license=(GPL-2.0-only)
 makedepends=(
   bc
+  binutils
   cpio
   gettext
+  glibc
   libelf
+  libgcc
+  openssl
   pahole
   perl
   python
+  rust
+  rust-bindgen
+  rust-src
   tar
+  xxhash
   xz
 )
-if [ "${_compiler}" = "clang" ]; then
-  makedepends+=(clang llvm lld)
-fi
+[[ "${_compiler}" == clang ]] && makedepends+=(clang llvm lld)
+
 options=('!strip')
 _srcname="linux-${pkgver}-xanmod${xanmod}"
+
 source=("https://cdn.kernel.org/pub/linux/kernel/v${_branch}/linux-${_major}.tar."{xz,sign}
-        "patch-${pkgver}-xanmod${xanmod}${_revision}.xz::https://sourceforge.net/projects/xanmod/files/releases/${_sf_branch}/${pkgver}-xanmod${xanmod}${_revision}/patch-${pkgver}-xanmod${xanmod}.xz"
-        choose-gcc-optimization.sh
-        "https://raw.githubusercontent.com/micros24/linux-xanmod-bore/${_major}/0001-bore.patch"
+        "patch-${pkgver}-xanmod${xanmod}${_revision}.xz::https://sourceforge.net/projects/xanmod/files/releases/${_sf_branch}/${pkgver}-xanmod${xanmod}/patch-${pkgver}-xanmod${xanmod}.xz/download"
+                "https://raw.githubusercontent.com/micros24/linux-xanmod-bore/${_major}/0001-bore.patch"
         "https://raw.githubusercontent.com/micros24/linux-xanmod-bore/${_major}/0002-glitched-cfs.patch"
         "https://raw.githubusercontent.com/micros24/linux-xanmod-bore/${_major}/0003-glitched-eevdf-additions.patch"
         "https://raw.githubusercontent.com/micros24/linux-xanmod-bore/${_major}/0004-o3-optimization.patch"
-)
+        choose-gcc-optimization.sh)
 validpgpkeys=(
     'ABAF11C65A2970B130ABE3C479BE3E4300411886' # Linux Torvalds
     '647F28654894E3BD457199BE38DBBDC86092693E' # Greg Kroah-Hartman
@@ -137,17 +144,18 @@ validpgpkeys=(
 # Archlinux patches
 _commit="ec9e9a4219fe221dec93fa16fddbe44a34933d8d"
 _patches=()
-for _patch in ${_patches[@]}; do
+for _patch in "${_patches[@]}"; do
     source+=("${_patch}::https://raw.githubusercontent.com/archlinux/svntogit-packages/${_commit}/trunk/${_patch}")
 done
+
 sha256sums=('87363c24f10e06321eb362765521094e94471f6bff8bce2d6b3e40f39f004953' # kernel
             'SKIP'                                                             # kernel signature
-            'a8996c759ae6e239028449f11cf369bf7818f38bb4dc8486915684c51f7e54c9' # xanmod patch
-            'a8b38eb482eb685944757182c4886404abc12703e5e56ec39c7d61298d17d71f' # choose-gcc-optimization.sh
-            '1fcb92a0f4fe3dffacb84cfda422470d2eb4ffde0abea4a50ce0f89fd0eb31b3' # 0001-bore.patch
+            '7a398b1282d4b769d6ae31347dd40b844a37d4a4f748a6a74f5b9096fe81676f' # xanmod patch
+            '23fef50e7faefb3e3082ca601b8178114c31b37720684f84213d65d6d3617353' # 0001-bore.patch
             '1f3258ce1842156fcc35ca4775f6ba50f08f8f339b8cfbc3395949bb0e368872' # 0002-glitched-cfs.patch
             'f573f1812642aa1b944a1d133dd4555427dbe558d012d985a02c364ce7f92299' # 0003-glitched-eevdf-additions.patch
-            '0513b8dfc09396fe57dbaf5687f3acf21b7fd0bf439a52568d2963425b5db9d2' # 0004-o3-optimization.patch
+            'f6fc6fba4d30351c307725a7c485ee269fecbb278636358964657bc6ceb6159b' # 0004-o3-optimization.patch
+            'a8b38eb482eb685944757182c4886404abc12703e5e56ec39c7d61298d17d71f' # choose-gcc-optimization.sh
 )
 
 export KBUILD_BUILD_HOST=${KBUILD_BUILD_HOST:-archlinux}
@@ -158,9 +166,9 @@ prepare() {
   cd linux-${_major}
 
   # Apply Xanmod patch
-  patch -Np1 -i ../patch-${pkgver}-xanmod${xanmod}${_revision}
+  patch -Np1 -i ../"patch-${pkgver}-xanmod${xanmod}${_revision}"
 
-  echo "Setting version..."
+  msg2 "Setting version..."
   echo "-$pkgrel" > localversion.10-pkgrel
   echo "${pkgbase#linux-xanmod}" > localversion.20-pkgname
 
@@ -169,18 +177,20 @@ prepare() {
   for src in "${source[@]}"; do
     src="${src%%::*}"
     src="${src##*/}"
-    src="${src##*/}"
-    [[ $src = *.patch ]] || continue
-    echo "Applying patch $src..."
+    src="${src%.zst}"
+    [[ $src == *.patch ]] || continue
+    msg2 "Applying patch $src..."
     patch -Np1 < "../$src"
   done
 
+  # Address bug https://gitlab.com/xanmod/linux/-/issues/446
+  sed -i '/^[[:space:]]*default "6" if / s/MEMERALDRAPIDS/MEMERALDRAPIDS || X86_NATIVE_CPU/' arch/x86/Kconfig.cpu
+
   # Applying configuration
   cp -vf CONFIGS/x86_64/${_config} .config
-
   # enable LTO_CLANG_THIN
   echo "Enabling LTO_CLANG_THIN..."
-  if [ "${_compiler}" = "clang" ]; then
+  if [[ "$_compiler" == clang ]]; then
     scripts/config --disable LTO_CLANG_FULL \
                    --disable LTO_NONE \
                    --enable LTO \
@@ -280,27 +290,29 @@ prepare() {
   fi
 
   # CONFIG_STACK_VALIDATION gives better stack traces. Also is enabled in all official kernel packages by Archlinux team
-  scripts/config --enable STACK_VALIDATION
+  scripts/config --enable CONFIG_STACK_VALIDATION
 
   # Enable IKCONFIG following Arch's philosophy
-  scripts/config --enable IKCONFIG \
-                 --enable IKCONFIG_PROC
+  scripts/config --enable CONFIG_IKCONFIG \
+                 --enable CONFIG_IKCONFIG_PROC
 
   # Requested by Alexandre Frade to fix issues in python-gbinder
-  scripts/config --enable ANDROID_BINDERFS
-  scripts/config --enable ANDROID_BINDER_IPC
+  scripts/config --enable CONFIG_ANDROID_BINDERFS
+  scripts/config --enable CONFIG_ANDROID_BINDER_IPC
 
   # User set. See at the top of this file
-  if [ "$_use_tracers" = "y" ]; then
-    echo "Enabling CONFIG_FTRACE..."
-    scripts/config --enable FTRACE \
-                   --enable FUNCTION_TRACER \
-                   --enable STACK_TRACER
+  if [[ "$use_tracers" == "y" ]]; then
+    msg2 "Enabling CONFIG_FTRACE only if we are not compiling with clang..."
+    if [[ "$_compiler" == gcc || -z "$_compiler" ]]; then
+      scripts/config --enable CONFIG_FTRACE \
+                     --enable CONFIG_FUNCTION_TRACER \
+                     --enable CONFIG_STACK_TRACER
+    fi
   fi
 
-  # Disabling NUMA
-  if [ "$_use_numa" = "n" ]; then
-    echo "Disabling NUMA..."
+# Disabling NUMA
+  if [[ "$use_numa" == n ]]; then
+    msg2 "Disabling NUMA..."
     scripts/config --disable NUMA \
                    --disable AMD_NUMA \
                    --disable X86_64_ACPI_NUMA \
@@ -317,19 +329,21 @@ prepare() {
   fi
 
   # Compress modules by default (following Arch's kernel)
-  if [ "$_compress_modules" = "y" ]; then
+  if [[ "$_compress_modules" == y ]]; then
+    msg2 "Compressing modues with ZSTD..."
+    scripts/config --enable CONFIG_MODULE_COMPRESS
     scripts/config --enable CONFIG_MODULE_COMPRESS_ZSTD
   fi
 
-## Use Arch Wiki TOMOYO configuration: https://wiki.archlinux.org/title/TOMOYO_Linux#Installation_2
-msg2 "Replacing Debian TOMOYO configuration with upstream Arch Linux..."
-scripts/config --set-str CONFIG_SECURITY_TOMOYO_POLICY_LOADER      "/usr/bin/tomoyo-init"
-scripts/config --set-str CONFIG_SECURITY_TOMOYO_ACTIVATION_TRIGGER "/usr/lib/systemd/systemd"
+  ## Use Arch Wiki TOMOYO configuration: https://wiki.archlinux.org/title/TOMOYO_Linux#Installation_2
+  msg2 "Replacing Debian TOMOYO configuration with upstream Arch Linux..."
+  scripts/config --set-str CONFIG_SECURITY_TOMOYO_POLICY_LOADER      "/usr/bin/tomoyo-init"
+  scripts/config --set-str CONFIG_SECURITY_TOMOYO_ACTIVATION_TRIGGER "/usr/lib/systemd/systemd"
 
   # Let's user choose microarchitecture optimization in GCC
   # Use default microarchitecture only if we have not choosen another microarchitecture
-  if [ "$_microarchitecture" -ne "0" ]; then
-    ../choose-gcc-optimization.sh $_microarchitecture
+  if (( _microarchitecture != 0 )); then
+    ../choose-gcc-optimization.sh "$_microarchitecture"
   fi
 
   # This is intended for the people that want to build this package with their own config
@@ -337,14 +351,14 @@ scripts/config --set-str CONFIG_SECURITY_TOMOYO_ACTIVATION_TRIGGER "/usr/lib/sys
   # If we detect partial file with scripts/config commands, we execute as a script
   # If not, it's a full config, will be replaced
   for _myconfig in "${SRCDEST}/myconfig" "${HOME}/.config/linux-xanmod/myconfig" "${XDG_CONFIG_HOME}/linux-xanmod/myconfig" ; do
-    if [ -f "${_myconfig}" ] && [ "$(wc -l <"${_myconfig}")" -gt "0" ]; then
+    if [[ -f "$_myconfig" && "$(wc -l <"${_myconfig}")" -gt 0 ]]; then
       if grep -q 'scripts/config' "${_myconfig}"; then
         # myconfig is a partial file. Executing as a script
-        echo "Applying myconfig..."
+        msg2 "Applying myconfig..."
         bash -x "${_myconfig}"
       else
         # myconfig is a full config file. Replacing default .config
-        echo "Using user CUSTOM config..."
+        msg2 "Using user CUSTOM config..."
         cp -f "${_myconfig}" .config
       fi
       echo
@@ -354,22 +368,25 @@ scripts/config --set-str CONFIG_SECURITY_TOMOYO_ACTIVATION_TRIGGER "/usr/lib/sys
 
   ### Optionally load needed modules for the make localmodconfig
   # See https://aur.archlinux.org/packages/modprobed-db
-  if [ "$_localmodcfg" = "y" ]; then
-    if [ -f $HOME/.local/share/modprobed-db/modprobed.db ]; then
-      echo "Running Steven Rostedt's make localmodconfig now"
-      make ${_compiler_flags} LSMOD=$HOME/.local/share/modprobed-db/modprobed.db localmodconfig
+  if [[ "$_localmodcfg" == "y" ]]; then
+    [[ -f $HOME/.config/modprobed.db ]] && local _modprobedpath="$HOME/.config/modprobed.db"
+    [[ -f ${XDG_DATA_HOME:-$HOME/.local/share}/modprobed-db/modprobed.db ]] && local _modprobedpath="${XDG_DATA_HOME:-$HOME/.local/share}/modprobed-db/modprobed.db"
+    if [[ -n "$_modprobedpath" ]]; then
+      msg2 "Running Steven Rostedt's make localmodconfig now"
+      yes "" | make ${_compiler_flags} LSMOD="$_modprobedpath" localmodconfig
     else
-      echo "No modprobed.db data found"
+      msg2 "No modprobed.db data found"
       exit 1
     fi
   fi
 
+  msg2 "make ${_compiler_flags} olddefconfig"
   make ${_compiler_flags} olddefconfig
 
   make -s kernelrelease > version
-  echo "Prepared %s version %s" "$pkgbase" "$(<version)"
+  msg2 "Prepared %s version %s" "$pkgbase" "$(<version)"
 
-  if [ "$_makenconfig" = "y" ]; then
+  if [[ "$_makenconfig" == "y" ]]; then
     make ${_compiler_flags} nconfig
   fi
 
@@ -378,24 +395,27 @@ scripts/config --set-str CONFIG_SECURITY_TOMOYO_ACTIVATION_TRIGGER "/usr/lib/sys
 }
 
 build() {
-  cd linux-${_major}
-  make ${_compiler_flags} -j$(nproc) all
+  cd "linux-${_major}"
+  make ${_compiler_flags} all
+  make -C tools/bpf/bpftool vmlinux.h feature-clang-bpf-co-re=1
 }
 
 _package() {
-  pkgdesc="Linux Xanmod (Stable) with BORE CPU scheduler and tickrate customizations"
+  pkgdesc="The Linux kernel and modules with Xanmod patches and BORE CPU scheduler and tickrate customizations"
   depends=(
     coreutils
     initramfs
     kmod
   )
   optdepends=(
+    "$pkgbase-headers: headers and scripts for building modules"
     'linux-firmware: firmware images needed for some devices'
     'scx-scheds: to use sched-ext schedulers'
     'wireless-regdb: to set the correct wireless channels of your country'
   )
   provides=(
     KSMBD-MODULE
+    NTSYNC-MODULE
     VIRTUALBOX-GUEST-MODULES
     WIREGUARD-MODULE
     NTFS3-MODULE
@@ -405,10 +425,10 @@ _package() {
     wireguard-arch
   )
 
-  cd linux-${_major}
+  cd "linux-${_major}"
   local modulesdir="$pkgdir/usr/lib/modules/$(<version)"
 
-  echo "Installing boot image..."
+  msg2 "Installing boot image..."
   # systemd expects to find the kernel here to allow hibernation
   # https://github.com/systemd/systemd/commit/edda44605f06a41fb86b7ab8128dcf99161d2344
   install -Dm644 "$(make -s image_name)" "$modulesdir/vmlinuz"
@@ -416,7 +436,7 @@ _package() {
   # Used by mkinitcpio to name the kernel
   echo "$pkgbase" | install -Dm644 /dev/stdin "$modulesdir/pkgbase"
 
-  echo "Installing modules..."
+  msg2 "Installing modules..."
   ZSTD_CLEVEL=19 make INSTALL_MOD_PATH="$pkgdir/usr" INSTALL_MOD_STRIP=1 \
     DEPMOD=/doesnt/exist modules_install  # Suppress depmod
 
@@ -426,29 +446,47 @@ _package() {
 
 _package-headers() {
   pkgdesc="Headers and scripts for building modules for the $pkgdesc kernel"
-  depends=(pahole)
+  depends=(
+    binutils
+    glibc
+    libelf
+    libgcc
+    openssl
+    pahole
+    xxhash
+    zlib
+    zstd
+  )
 
-  cd linux-${_major}
+  cd "linux-${_major}"
   local builddir="$pkgdir/usr/lib/modules/$(<version)/build"
 
-  echo "Installing build files..."
+  local karch
+  case "$CARCH" in
+    x86_64) karch=x86 ;;
+    *) echo "Unknown CARCH $CARCH"; exit 1 ;;
+  esac
+
+  msg2 "Installing build files..."
   install -Dt "$builddir" -m644 .config Makefile Module.symvers System.map \
-    localversion.* version vmlinux
+    localversion.* version vmlinux tools/bpf/bpftool/vmlinux.h
   install -Dt "$builddir/kernel" -m644 kernel/Makefile
-  install -Dt "$builddir/arch/x86" -m644 arch/x86/Makefile
+  install -Dt "$builddir/arch/$karch" -m644 arch/$karch/Makefile
   cp -t "$builddir" -a scripts
   ln -srt "$builddir" "$builddir/scripts/gdb/vmlinux-gdb.py"
 
-  # required when STACK_VALIDATION is enabled
-  install -Dt "$builddir/tools/objtool" tools/objtool/objtool
+  if [[ $(scripts/config -s CONFIG_HAVE_STACK_VALIDATION) == y ]]; then
+    install -Dt "$builddir/tools/objtool" tools/objtool/objtool
+  fi
 
-  # required when DEBUG_INFO_BTF_MODULES is enabled
-  if [ -f "tools/bpf/resolve_btfids/resolve_btfids" ]; then install -Dt "$builddir/tools/bpf/resolve_btfids" tools/bpf/resolve_btfids/resolve_btfids ; fi
+  if [[ $(scripts/config -s CONFIG_DEBUG_INFO_BTF_MODULES) == y ]]; then
+    install -Dt "$builddir/tools/bpf/resolve_btfids" tools/bpf/resolve_btfids/resolve_btfids
+  fi
 
-  echo "Installing headers..."
+  msg2 "Installing headers..."
   cp -t "$builddir" -a include
-  cp -t "$builddir/arch/x86" -a arch/x86/include
-  install -Dt "$builddir/arch/x86/kernel" -m644 arch/x86/kernel/asm-offsets.s
+  cp -t "$builddir/arch/$karch" -a arch/$karch/include
+  install -Dt "$builddir/arch/$karch/kernel" -m644 arch/$karch/kernel/asm-offsets.s
 
   install -Dt "$builddir/drivers/md" -m644 drivers/md/*.h
   install -Dt "$builddir/net/mac80211" -m644 net/mac80211/*.h
@@ -467,24 +505,34 @@ _package-headers() {
   echo "Installing KConfig files..."
   find . -name 'Kconfig*' -exec install -Dm644 {} "$builddir/{}" \;
 
-  echo "Removing unneeded architectures..."
+  if [[ $(scripts/config -s CONFIG_RUST) == y ]]; then
+    echo "Installing Rust files..."
+    install -Dt "$builddir/rust" -m644 rust/*.rmeta
+    install -Dt "$builddir/rust" rust/*.so
+  fi
+
+  msg2 "Installing unstripped VDSO..."
+  make INSTALL_MOD_PATH="$pkgdir/usr" vdso_install \
+    link=  # Suppress build-id symlinks
+
+  msg2 "Removing unneeded architectures..."
   local arch
   for arch in "$builddir"/arch/*/; do
-    [[ $arch = */x86/ ]] && continue
+    [[ $arch == */$karch/ ]] && continue
     echo "Removing $(basename "$arch")"
     rm -r "$arch"
   done
 
-  echo "Removing documentation..."
+  msg2 "Removing documentation..."
   rm -r "$builddir/Documentation"
 
-  echo "Removing broken symlinks..."
+  msg2 "Removing broken symlinks..."
   find -L "$builddir" -type l -printf 'Removing %P\n' -delete
 
-  echo "Removing loose objects..."
+  msg2 "Removing loose objects..."
   find "$builddir" -type f -name '*.o' -printf 'Removing %P\n' -delete
 
-  echo "Stripping build tools..."
+  msg2 "Stripping build tools..."
   local file
   while read -rd '' file; do
     case "$(file -Sib "$file")" in
@@ -499,10 +547,10 @@ _package-headers() {
     esac
   done < <(find "$builddir" -type f -perm -u+x ! -name vmlinux -print0)
 
-  echo "Stripping vmlinux..."
+  msg2 "Stripping vmlinux..."
   strip -v $STRIP_STATIC "$builddir/vmlinux"
 
-  echo "Adding symlink..."
+  msg2 "Adding symlink..."
   mkdir -p "$pkgdir/usr/src"
   ln -sr "$builddir" "$pkgdir/usr/src/$pkgbase"
 }
@@ -516,4 +564,3 @@ for _p in "${pkgname[@]}"; do
 done
 
 # vim:set ts=8 sts=2 sw=2 et:
-
