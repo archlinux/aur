@@ -11,8 +11,8 @@
 # Contributor: KokaKiwi <kokakiwi+aur@kokakiwi.net>
 
 pkgname=gitkraken-standalone
-pkgrel=2
-pkgver=12.7.0
+pkgrel=1
+pkgver=12.7.1
 pkgdesc="The intuitive, fast, and beautiful cross-platform Git client. Serverless version (requires license file)."
 url="https://help.gitkraken.com/gitkraken-desktop/serverless/"
 provides=('gitkraken')
@@ -39,8 +39,8 @@ source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://api.gitkraken.dev/
 sha256sums=('078fa2cdf6826d956bf73387fb2ef147b1aca5f4a7a3cb4be8c71e6105fc9c6c'
             '5b7b39b331bc32a606e1e79c695df4519c9b220225be00fb34ef368c3af319a6'
             '6e6c6ac37287e1ec5d5266689a49d18899488be901b21f5cb9749f545453626f')
-sha256sums_x86_64=('5f22c65b95d7520b12f98df072906d8576f8b6d23d53af1c26ba3aee2885ec63')
-sha256sums_aarch64=('e3d682eb32e8b0e2541ea0fac6b9ecf846d2119f2f37913f3d71599028a11dfb')
+sha256sums_x86_64=('fa12293718d6fd7d5fc6b57c717920b1b960843fb1a7ebc686118e2887ec908f')
+sha256sums_aarch64=('4a7d920da87ff879690941bf6050058eebab2d0e72a0f78be421a95f211d3091')
 
 package() {
     install -d "$pkgdir"/opt
