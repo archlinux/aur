@@ -1,7 +1,7 @@
 # Maintainer: galister <galister-dev at pm dot me>
 
 pkgname=wayvr
-pkgver=26.8.0
+pkgver=26.12.0
 pkgrel=1
 pkgdesc="Your way to enjoy VR on Linux! Access your Wayland/X11 desktop from SteamVR/Monado (OpenVR+OpenXR support)"
 url="https://github.com/wayvr-org/wayvr"
@@ -37,7 +37,7 @@ replaces=("wlx-overlay-s")
 conflicts=("$pkgname")
 provides=("$pkgname")
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=("8db6d52b8be462b132d05c119b526094bef9fbe4b8b605dec44e5979f41256ef")
+sha256sums=("934df197f9b4a4410da0db1e5a64b71502ef20625f113ac66d611c58fed9c1c9")
 options=(!lto)
 
 # Use debug
