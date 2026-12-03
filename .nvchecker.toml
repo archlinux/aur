@@ -1,0 +1,6 @@
+[kdecoration5]
+source = "git"
+git = "https://invent.kde.org/plasma/kdecoration.git"
+prefix = "v"
+use_max_tag = true
+include_regex = 'v5\.27\.([0-9]|1[0-9])'
