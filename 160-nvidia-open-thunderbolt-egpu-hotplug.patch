@@ -735,7 +735,7 @@ index b9b77007..2618f130 100644
  }
  
 diff --git a/kernel-open/nvidia-uvm/uvm_gpu_access_counters.c b/kernel-open/nvidia-uvm/uvm_gpu_access_counters.c
-index 371b999a..9f08e06b 100644
+index 3530a163..35458ba6 100644
 --- a/kernel-open/nvidia-uvm/uvm_gpu_access_counters.c
 +++ b/kernel-open/nvidia-uvm/uvm_gpu_access_counters.c
 @@ -25,6 +25,7 @@
@@ -1265,7 +1265,7 @@ index a0f61ed2..4da6bfca 100644
      {
          return 0;
 diff --git a/kernel-open/nvidia/nv-pci.c b/kernel-open/nvidia/nv-pci.c
-index 5aee2347..85bf9ef3 100644
+index ccc2bcf5..e120eaf1 100644
 --- a/kernel-open/nvidia/nv-pci.c
 +++ b/kernel-open/nvidia/nv-pci.c
 @@ -29,6 +29,7 @@
@@ -1276,7 +1276,7 @@ index 5aee2347..85bf9ef3 100644
  
  #define NV_TDISP_AER_DVSEC0_OFFSET          0x0af8U
  #define NV_TDISP_AER_TDI_STATE_SHIFT        30U
-@@ -1808,20 +1809,33 @@ static void nv_pci_remove_helper(struct pci_dev *pci_dev, bool block_if_gpu_in_u
+@@ -1716,20 +1717,33 @@ static void nv_pci_remove_helper(struct pci_dev *pci_dev, bool block_if_gpu_in_u
      /*
       * Sanity check: A removed device shouldn't have a non-zero usage_count.
       * For eGPU, fall off the bus along with clients active is a valid scenario.
@@ -1316,7 +1316,7 @@ index 5aee2347..85bf9ef3 100644
          {
              /*
               * While waiting, release the locks so that other threads can make
-@@ -1831,6 +1845,7 @@ static void nv_pci_remove_helper(struct pci_dev *pci_dev, bool block_if_gpu_in_u
+@@ -1739,6 +1753,7 @@ static void nv_pci_remove_helper(struct pci_dev *pci_dev, bool block_if_gpu_in_u
              UNLOCK_NV_LINUX_DEVICES();
  
              os_delay(500);
@@ -1324,7 +1324,7 @@ index 5aee2347..85bf9ef3 100644
  
              /* Re-acquire the locks before checking again */
              LOCK_NV_LINUX_DEVICES();
-@@ -1849,10 +1864,32 @@ static void nv_pci_remove_helper(struct pci_dev *pci_dev, bool block_if_gpu_in_u
+@@ -1757,10 +1772,32 @@ static void nv_pci_remove_helper(struct pci_dev *pci_dev, bool block_if_gpu_in_u
              down(&nvl->ldata_lock);
          }
  
@@ -1434,10 +1434,10 @@ index cc0e1a2e..c1cadefb 100644
                          int (*get_relaxed_ordering_mode)(int *mode, void *data),
                          void (*put_relaxed_ordering_mode)(int mode, void *data),
 diff --git a/kernel-open/nvidia/nv.c b/kernel-open/nvidia/nv.c
-index 03bc901c..9c12f303 100644
+index 4a656762..0321e4bc 100644
 --- a/kernel-open/nvidia/nv.c
 +++ b/kernel-open/nvidia/nv.c
-@@ -2409,14 +2409,49 @@ nvidia_close_callback(
+@@ -2408,14 +2408,49 @@ nvidia_close_callback(
  static void nvidia_close_deferred(void *data)
  {
      nv_linux_file_private_t *nvlfp = data;
@@ -1489,7 +1489,7 @@ index 03bc901c..9c12f303 100644
  }
  
  int
-@@ -2427,6 +2462,9 @@ nvidia_close(
+@@ -2426,6 +2461,9 @@ nvidia_close(
  {
      int rc;
      nv_linux_file_private_t *nvlfp = NV_GET_LINUX_FILE_PRIVATE(file);
@@ -1499,7 +1499,7 @@ index 03bc901c..9c12f303 100644
  
      nv_printf(NV_DBG_INFO,
                "NVRM: nvidia_close on GPU with minor number %d\n",
-@@ -2439,10 +2477,44 @@ nvidia_close(
+@@ -2438,10 +2476,44 @@ nvidia_close(
  
      NV_SET_FILE_PRIVATE(file, NULL);
  
@@ -2000,7 +2000,7 @@ index 508d12da..5679314d 100644
          // Get the hotplug state.
          if ((ret = nvRmApiControl(
 diff --git a/src/nvidia-modeset/src/nvkms-evo.c b/src/nvidia-modeset/src/nvkms-evo.c
-index 2e12839c..a69cd539 100644
+index 6a66e4e5..aca24082 100644
 --- a/src/nvidia-modeset/src/nvkms-evo.c
 +++ b/src/nvidia-modeset/src/nvkms-evo.c
 @@ -8786,7 +8786,33 @@ NvBool nvFreeDevEvo(NVDevEvoPtr pDevEvo)
@@ -2563,7 +2563,7 @@ index 51c3f092..74740710 100644
      NV_EXIT_RM_RUNTIME(sp,fp);
  }
 diff --git a/src/nvidia/arch/nvalloc/unix/src/osinit.c b/src/nvidia/arch/nvalloc/unix/src/osinit.c
-index 19d59be5..21bf0829 100644
+index 04d0b137..b7f3ea57 100644
 --- a/src/nvidia/arch/nvalloc/unix/src/osinit.c
 +++ b/src/nvidia/arch/nvalloc/unix/src/osinit.c
 @@ -391,6 +391,8 @@ osHandleGpuLost
@@ -2600,7 +2600,7 @@ index 19d59be5..21bf0829 100644
  
          if (pGpu->boardInfo != NULL && pGpu->boardInfo->serialNumber[0] != '\0')
          {
-@@ -2555,7 +2564,15 @@ void RmShutdownAdapter(
+@@ -2558,7 +2567,15 @@ void RmShutdownAdapter(
                  if (nvp->flags & NV_INIT_FLAG_GPU_STATE_LOAD)
                  {
                      rmStatus = gpuStateUnload(pGpu, GPU_STATE_DEFAULT);
@@ -2617,7 +2617,7 @@ index 19d59be5..21bf0829 100644
                  }
                  else
                  {
-@@ -2576,7 +2593,14 @@ void RmShutdownAdapter(
+@@ -2579,7 +2596,14 @@ void RmShutdownAdapter(
                  if (nvp->flags & NV_INIT_FLAG_GPU_STATE)
                  {
                      rmStatus = gpuStateDestroy(pGpu);
@@ -2633,7 +2633,7 @@ index 19d59be5..21bf0829 100644
                  }
  
                  if (IS_DCE_CLIENT(pGpu))
-@@ -2733,7 +2757,14 @@ void RmDisableAdapter(
+@@ -2736,7 +2760,14 @@ void RmDisableAdapter(
              if (nvp->flags & NV_INIT_FLAG_GPU_STATE_LOAD)
              {
                  rmStatus = gpuStateUnload(pGpu, GPU_STATE_DEFAULT);
@@ -2706,7 +2706,7 @@ index 44a3c4c7..23993054 100644
          prbEncNestedStart(pPrbEnc, NVDEBUG_NVDUMP_GPU_INFO));
  
 diff --git a/src/nvidia/src/kernel/gpu/disp/kern_disp.c b/src/nvidia/src/kernel/gpu/disp/kern_disp.c
-index 88de10de..217ee439 100644
+index 444498fd..dec32cf0 100644
 --- a/src/nvidia/src/kernel/gpu/disp/kern_disp.c
 +++ b/src/nvidia/src/kernel/gpu/disp/kern_disp.c
 @@ -419,7 +419,7 @@ kdispDestroyCommonHandle_IMPL
@@ -2739,7 +2739,7 @@ index a704ec65..c2eeba5d 100644
      kflcnSwitchToFalcon_HAL(pGpu, pKernelFlcn);
      kflcnRegWrite_HAL(pGpu, pKernelFlcn, NV_PFALCON_FALCON_RM,
 diff --git a/src/nvidia/src/kernel/gpu/gpu.c b/src/nvidia/src/kernel/gpu/gpu.c
-index 04c04fb9..a4390a0d 100644
+index d1473ae3..61c7a170 100644
 --- a/src/nvidia/src/kernel/gpu/gpu.c
 +++ b/src/nvidia/src/kernel/gpu/gpu.c
 @@ -5529,6 +5529,17 @@ gpuSetDisconnectedProperties_IMPL
@@ -2921,7 +2921,7 @@ index 058c0f95..6bcb64f3 100644
      status = kgspExecuteBooterUnloadIfNeeded_HAL(pGpu, pKernelGsp,
                                                   _kgspGetBooterUnloadArgs(pKernelGsp, unloadMode));
 diff --git a/src/nvidia/src/kernel/gpu/gsp/kernel_gsp.c b/src/nvidia/src/kernel/gpu/gsp/kernel_gsp.c
-index 5a10cf83..15381019 100644
+index 3868e689..4518b24b 100644
 --- a/src/nvidia/src/kernel/gpu/gsp/kernel_gsp.c
 +++ b/src/nvidia/src/kernel/gpu/gsp/kernel_gsp.c
 @@ -219,6 +219,8 @@ static NV_STATUS _kgspRpcDrainEvents(OBJGPU *, KernelGsp *, NvU32, NvU32, Kernel
@@ -3015,7 +3015,7 @@ index 5a10cf83..15381019 100644
      NV_ASSERT(expectedFunc == pHistoryEntry->function);
  
      NV_ASSERT(ts_end > pHistoryEntry->ts_start);
-@@ -8774,10 +8818,12 @@ _kgspInitGpuProperties(OBJGPU *pGpu)
+@@ -8811,10 +8855,12 @@ _kgspInitGpuProperties(OBJGPU *pGpu)
  {
      GspStaticConfigInfo *pGSCI = GPU_GET_GSP_STATIC_INFO(pGpu);
  
@@ -3265,7 +3265,7 @@ index 84048fc3..d6148386 100644
      if (status != NV_OK)
      {
 diff --git a/src/nvidia/src/libraries/resserv/src/rs_client.c b/src/nvidia/src/libraries/resserv/src/rs_client.c
-index b863ab1b..f705e877 100644
+index 5b8e4f8a..4c023eb2 100644
 --- a/src/nvidia/src/libraries/resserv/src/rs_client.c
 +++ b/src/nvidia/src/libraries/resserv/src/rs_client.c
 @@ -859,7 +859,7 @@ clientFreeResource_IMPL

@@ -11,7 +11,7 @@ pkgbase=nvidia-open-egpu
 pkgname=(
     'nvidia-open-egpu'
     'nvidia-open-egpu-dkms')
-pkgver=620.73.04
+pkgver=620.85.02
 pkgrel=1
 epoch=1
 pkgdesc='NVIDIA open kernel modules with thunderbolt 4 force egpu and hotplug patches'
@@ -35,16 +35,16 @@ source=("https://download.nvidia.com/XFree86/NVIDIA-kernel-module-source/NVIDIA-
         '220-nvidia-open-procfs-external-gpu.patch'
         'nvidia-egpu-hotplug.rules'
         'nvidia-egpu-hotplug.sh')
-sha256sums=('3a107b31b22d6f5c8da34e5e22a66e38ccdb7a92ee23266d0e064d3b9635c93f'
+sha256sums=('536c6c2d7c85c18b6c763f35a4e8070713b39b45cd5d0c911613b1985f9bd9b8'
             '70a13159e43b78df1fb03601cd594d9c39893e8351b0318daa7a3cf1fd692738'
             'b0f62a78f749ff3a104197c12b6d885352adcf35fb5ecf00c4cd4c51b4195e45'
             '607fa6d1cc79a6cee76dcbd2035078269b33d3a2db943ab4e0981cd4acd5da15'
             'ea282df2d5dcc85a402c084aba90e60b78df2af0be922d75ee068bf437c13f91'
-            '0e9a89b484b6b38548a2e207308e28b6c27477d9b8f2a92c3a33e3541697a4af'
+            'ad30cb0d31c86bcf4b4525e7882906caacf1df3769ac5203bd2747b343c109c1'
             'd507ad460af2f97a82ddea29ce28e03dab16ef997cbdf53a0a890c344ce05096'
             '3bfd672d6d38956d35a0673234704eb3cdf28ff345b0463c15aab0a21c147bcf'
             '6dc2f757334e4aed649087aa2dd345e1c5d768fe38a6fa1dda8ff4cd0cdc7ee3'
-            'b050581e401adcb826c47e8ced7bcc9a7d6e01e351e06ae4c27f3ecd5a726764'
+            'a63d525ddae117c4fb1e3e860e508dcf2cd178583e280bfc5bf50c924bccbdb6'
             '85c9dd29bca475e4d8d816191bb36d4a8c67f76a074c67c2928a0683ca3fef42'
             '5a2ef1ba7b4bd4c2d066c03a1d0956c4f65f434ac854ce735eb1a62ef02ca476'
             '570f66dd11212511193ddadf606dcda611a72584b3bf86c6e55273a6b7945567'
