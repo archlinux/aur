@@ -1,7 +1,7 @@
 pkgbase = lundukecity2
 	pkgdesc = SDL3 city-builder for the Lunduke Computer Operating System (LCOS), successor to Lunduke City
 	pkgver = 2.0.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/BryanLunduke/lundukecity2
 	arch = x86_64
 	license = GPL-3.0-or-later

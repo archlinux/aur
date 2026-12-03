@@ -2,7 +2,7 @@
 
 pkgname=lundukecity2
 pkgver=2.0.0
-pkgrel=1
+pkgrel=2
 # upstream tags a Debian-style packaging revision on top of the 2.0.0 release
 _rev=1
 pkgdesc="SDL3 city-builder for the Lunduke Computer Operating System (LCOS), successor to Lunduke City"
