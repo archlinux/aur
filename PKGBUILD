@@ -1,7 +1,7 @@
 # Maintainer: Brice Vissière <dev at pystash dot me>
 pkgname=mdatp-bin
 _actual_pkgname=mdatp
-pkgver=101.26101.0000
+pkgver=101.26102.0001
 pkgrel=0
 pkgdesc='Microsoft Defender Advanced Threat Protection for Endpoints'
 arch=('x86_64')
@@ -18,7 +18,7 @@ source=(
 )
 
 sha256sums=(
-  'f2f8e1507499c9c3d36ad7e6eea439eb2ffccd46e2f1c9f6486dd898c177cfe9'
+  '455df6f4f38b89c1b443c4153d55532a7e4c5a6b4138729a808b42b7633f2e3e'
   'd516a208a443dd35716250f9a9ef9b12f7e752ba91a213c70cb4592ab8c0435c')
 
 prepare() {
