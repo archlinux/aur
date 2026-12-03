@@ -1,0 +1,9 @@
+# Upstream tags a Debian-style revision on top of the release (v<ver>-<rev>);
+# include_regex skips non-release tags, and vercmp ignores the -<rev> against
+# a bare pkgver, so this reads OK until the version itself moves.
+[lunduke-paint]
+source = "github"
+github = "BryanLunduke/lunduke-paint"
+prefix = "v"
+use_max_tag = true
+include_regex = 'v[0-9.]+-[0-9]+'

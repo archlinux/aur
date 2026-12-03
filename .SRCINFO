@@ -1,0 +1,21 @@
+pkgbase = lunduke-paint
+	pkgdesc = Traditional Linux X11 paint program (GTK3/gtkmm), classic MS Paint + KolourPaint feel
+	pkgver = 1.1.0
+	pkgrel = 1
+	url = https://github.com/BryanLunduke/lunduke-paint
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = meson
+	makedepends = ninja
+	depends = gtkmm3
+	depends = cairomm
+	depends = gdk-pixbuf2
+	depends = glib2
+	depends = libarchive
+	depends = pugixml
+	depends = zlib
+	depends = pango
+	source = lunduke-paint-1.1.0-2.tar.gz::https://github.com/BryanLunduke/lunduke-paint/archive/refs/tags/v1.1.0-2.tar.gz
+	sha256sums = 6bba62fe4233903807cc4a1f0d0a5cbb75454840facd3b9cd16d9c287a0af0c3
+
+pkgname = lunduke-paint
