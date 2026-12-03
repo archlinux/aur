@@ -1,13 +1,16 @@
 # Maintainer: mapleafgo <mapleafgo at 163 dot com>
 
-pkgname=huncrow
+pkgname=huncrow-bin
 pkgver=0.1.0
-pkgrel=5
+pkgrel=1
 pkgdesc="A fast, lightweight code editor rendered in native Go, with built-in LSP, Git graph, Markdown preview and terminal"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Licoy/huncrow"
 license=('AGPL-3.0-only')
 depends=('gtk3')
+conflicts=('huncrow')
+provides=('huncrow')
+options=('!strip' '!debug')
 _install_path="/opt/huncrow"
 
 source=("LICENSE::https://raw.githubusercontent.com/Licoy/huncrow/v${pkgver}/LICENSE")
