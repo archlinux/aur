@@ -11,7 +11,7 @@
 
 pkgname=ty-bin
 _pkgname=ty
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='Extremely fast Python type checker and language server (prebuilt binary)'
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -30,9 +30,9 @@ source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_base}/ty-aarch64-unknow
 source_armv7h=("${pkgname}-${pkgver}-armv7h.tar.gz::${_base}/ty-armv7-unknown-linux-gnueabihf.tar.gz")
 
 sha256sums=('860e3d7a86b84e6a7012c7a635fc64df475cebc6cce34dfeb73a5982ec58176c')
-sha256sums_x86_64=('ad58868bf4a0bf9655d21a310f9e5970f92cb22ba3d3202cd63f2de61a3046b2')
-sha256sums_aarch64=('a3e860f226e423b5dcb2f44683cd11af965731cd520b27021949d1fb7d79889d')
-sha256sums_armv7h=('47439da865df2f8b9f166416facbb6f1bc0adaf517b7486535ce2579b3e488dc')
+sha256sums_x86_64=('097a284d737e32e26cd7eed8b2677516edaa960a91a9dc961356af5cbc7bc4c1')
+sha256sums_aarch64=('ebd8c491a0eb784df65fe1d43fb0c1d111ea4d112e780c15b96bbe1edcc7a655')
+sha256sums_armv7h=('06ca1658b29c695cc583fd85418e5ec1e27d9ddc498a01a85eacb460d9dc9655')
 
 # Map Arch CARCH -> upstream target triple subdir inside the tarball.
 _target_x86_64='x86_64-unknown-linux-gnu'
