@@ -1,6 +1,6 @@
 pkgbase = docker-secrets-engine-shim
 	pkgdesc = Unofficial Docker Secrets Engine implementation, via docker-credential-helpers
-	pkgver = 0.4.0
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/chadsr/docker-secrets-engine-shim
 	install = docker-secrets-engine-shim.install
@@ -15,7 +15,7 @@ pkgbase = docker-secrets-engine-shim
 	provides = docker-secrets-engine
 	conflicts = docker-secrets-engine
 	conflicts = docker-secrets-engine-bin
-	source = docker-secrets-engine-shim-0.4.0.tar.gz::https://github.com/chadsr/docker-secrets-engine-shim/archive/refs/tags/v0.4.0.tar.gz
-	b2sums = 0f925901d5b8722045ef34e24218f19bdc78bfb06403ff1d6584f480f86a9ead73fdea41cd5f01e9200e9b57a760a608e1a214360eb9d94ee5cd8fa615f2984a
+	source = docker-secrets-engine-shim-0.5.0.tar.gz::https://github.com/chadsr/docker-secrets-engine-shim/archive/refs/tags/v0.5.0.tar.gz
+	b2sums = 23b4e1c38881f9a20e5d8a1d2c1c6306ccccd543cdf63852064d6cf09336cb863fa5238532c17e60bc32d2becd94a407dd65e38eb95096b36b49248801e20aaf
 
 pkgname = docker-secrets-engine-shim
