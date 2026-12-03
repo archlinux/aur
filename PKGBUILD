@@ -5,7 +5,7 @@
 # rerun packaging/linux/scripts/generate-aur-bin.sh instead.
 
 pkgname=panasonic-posture-manager-bin
-pkgver=3.1.2
+pkgver=3.2.0
 pkgrel=1
 pkgdesc='Prebuilt posture management and screen orientation for convertible Linux 2-in-1 laptops'
 arch=('x86_64')
@@ -36,8 +36,12 @@ install="${pkgname}.install"
 
 _archive="panasonic-posture-manager-${pkgver}-1-x86_64.pkg.tar.zst"
 source=("${_archive}::https://github.com/adogecheems/panasonic-posture-manager/releases/download/v${pkgver}/${_archive}")
-sha256sums=('02fb49d68f1ec381ed6fcdc8325499330ad9cfb6235ea25ebfa0ff295926ebf3')
+sha256sums=('dae73209209a43f08da16ef1e79d0aa087347e4d11fa8b884e38a0597aaeb158')
 
 package() {
-  bsdtar -xf "${srcdir}/${_archive}" -C "${pkgdir}" usr
+  bsdtar --no-same-owner -xf "${srcdir}/${_archive}" -C "${pkgdir}" usr
+  if [[ ! -f ${pkgdir}/usr/lib/panasonic-posture-manager/python/panasonic_posture/__init__.py ]]; then
+    echo 'error: release archive lacks the version-independent Python payload; rebuild it from source' >&2
+    return 1
+  fi
 }
