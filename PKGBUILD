@@ -3,7 +3,7 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=bindle-bin
-pkgver=0.1.71
+pkgver=0.1.74
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/bindle'
@@ -11,14 +11,14 @@ pkgdesc='Fresh-install setup wizard and system updater (bindleUP) for Arch Linux
 license=('GPL-3.0-or-later')
 depends=('libgcc' 'libstdc++' 'glibc' 'pacman' 'polkit' 'curl' 'gnupg' 'systemd' 'qt6-base' 'qt6-declarative' 'kirigami' 'hicolor-icon-theme')
 optdepends=('snapper: a snapshot before each apply or update, and undo' 'libnotify: the daily update-check notification' 'uq: Bindle'\''s page in uQ Settings (setup, updates, history)')
-provides=('bindle=0.1.71')
+provides=('bindle=0.1.74')
 conflicts=('bindle' 'uq<0.3.41')
 options=('!strip' '!debug')
-source=('bindle-0.1.71-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/bindle/releases/download/v0.1.71/bindle-0.1.71-1-x86_64.pkg.tar.zst')
-noextract=('bindle-0.1.71-1-x86_64.pkg.tar.zst')
-sha256sums=('983642828b33722599bf7c72af69a7547a10c3e2358f3a17bc076965b63a3bf6')
+source=('bindle-0.1.74-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/bindle/releases/download/v0.1.74/bindle-0.1.74-1-x86_64.pkg.tar.zst')
+noextract=('bindle-0.1.74-1-x86_64.pkg.tar.zst')
+sha256sums=('eef70097a82ac3acc95298f5c233234c03184ea5a330135e20f50a316e6c23fe')
 
 package() {
-    bsdtar -xpf "$srcdir/bindle-0.1.71-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
+    bsdtar -xpf "$srcdir/bindle-0.1.74-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
         --exclude .MTREE --exclude .INSTALL --exclude .CHANGELOG
 }
