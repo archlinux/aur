@@ -5,7 +5,7 @@
 # The upstream .deb already bundles a trimmed Java runtime.
 
 pkgname=easypostman-bin
-pkgver=6.3.4
+pkgver=6.3.7
 pkgrel=1
 pkgdesc='An open-source API debugging and stress testing tool inspired by Postman and JMeter'
 arch=('x86_64')
@@ -39,7 +39,7 @@ source=(
   "LICENSE::${url}/raw/v${pkgver}/LICENSE"
 )
 sha256sums=(
-  'dcc8c6c19236d63dc58e5e9ded290849a131bcd07a63a1747b8a505b4bdc6e3c'
+  '5ec445584a922e53a513f5565d5d95ef1a8d0026c0b13d599a4c3a0d91ab78c4'
   'c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4'
 )
 
