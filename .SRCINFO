@@ -1,7 +1,7 @@
 pkgbase = nvdriver-git
 	pkgdesc = Experimental Rust NVIDIA kernel modules for the Arch Linux kernel (development snapshot)
 	pkgver = 0.1.3.ad107.r314.g85f84d31e2
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/LIghtJUNction/nvdriver
 	arch = x86_64
 	license = LicenseRef-Unspecified
@@ -26,7 +26,7 @@ pkgbase = nvdriver-git
 	options = !debug
 	backup = etc/mkinitcpio.conf.d/50-nvdriver.conf
 	source = nvdriver::git+https://github.com/LIghtJUNction/nvdriver.git#branch=master
-	source = https://github.com/LIghtJUNction/nvdriver-firmware/releases/download/linux-v580.178.04/nvidia-linux-x86_64-580.178.04-firmware.tar.zst
+	source = https://github.com/QuixiAI/nvdriver-firmware/releases/download/linux-v580.178.04/nvidia-linux-x86_64-580.178.04-firmware.tar.zst
 	source = pack-gsp-runtime.py
 	source = nvdriver.modprobe.conf
 	source = nvdriver.service

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: 0BSD
 pkgname=nvdriver-git
 pkgver=0.1.3.ad107.r314.g85f84d31e2
-pkgrel=3
+pkgrel=4
 pkgdesc='Experimental Rust NVIDIA kernel modules for the Arch Linux kernel (development snapshot)'
 arch=('x86_64')
 url='https://github.com/LIghtJUNction/nvdriver'
@@ -16,7 +16,7 @@ backup=('etc/mkinitcpio.conf.d/50-nvdriver.conf')
 _gsp_version=580.178.04
 _firmware_archive="nvidia-linux-$CARCH-$_gsp_version-firmware.tar.zst"
 source=("nvdriver::git+$url.git#branch=master"
-        "https://github.com/LIghtJUNction/nvdriver-firmware/releases/download/linux-v$_gsp_version/$_firmware_archive"
+        "https://github.com/QuixiAI/nvdriver-firmware/releases/download/linux-v$_gsp_version/$_firmware_archive"
         'pack-gsp-runtime.py'
         'nvdriver.modprobe.conf'
         'nvdriver.service'
