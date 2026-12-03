@@ -27,6 +27,18 @@ def fetch_latest_version():
 
         data = json.loads(result.stdout)
         version = data.get("tag_name", "").lstrip("v")
+        if version:
+            return version
+
+        # 未认证 API 限流时回退到 gh（已认证）
+        result = subprocess.run(
+            ["gh", "api", "repos/mapleafgo/singcast/releases/latest", "--jq", ".tag_name"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True
+        )
+        if result.returncode == 0:
+            version = result.stdout.strip().lstrip("v")
         return version
     except Exception as e:
         print(f"Unexpected error fetching latest version: {e}")
