@@ -1,7 +1,7 @@
 # Maintainer: Mikko Tuomikoski <me AT snoozyman DOT eu>
 
 pkgname=kastio
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Cast the desktop screen and sound to an LG webOS TV, and receive casts from an Android phone"
 arch=('x86_64')
@@ -29,7 +29,7 @@ optdepends=(
 )
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('7f3ac887d1f2fd68d2bdbcb4eb5484d12a82267e359fd29f8c0b62e7d356f656')
+sha256sums=('1e5d4f58dff1aba6680ec388827b1081fe6ac8fa88b64a7fadf286b3a8d65c2e')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
@@ -62,15 +62,6 @@ package() {
   install -Dm644 LICENSE-MIT LICENSE-APACHE TRADEMARKS.md \
     -t "${pkgdir}/usr/share/licenses/${pkgname}/"
 
-  install -d "${pkgdir}/usr/share/applications"
-  cat > "${pkgdir}/usr/share/applications/kastio.desktop" <<EOF
-[Desktop Entry]
-Name=Kastio
-Comment=Cast the screen and sound to a TV
-Exec=/usr/bin/kastio
-Icon=kastio
-Type=Application
-Categories=AudioVideo;Video;Network;
-Keywords=cast;tv;screen;mirror;webos;
-EOF
+  install -Dm644 apps/desktop/linux/kastio.desktop \
+    "${pkgdir}/usr/share/applications/kastio.desktop"
 }
