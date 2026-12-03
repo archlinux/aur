@@ -1,6 +1,6 @@
 # Maintainer: Emiliopg91 <ojosdeserbio@gmail.com>
 pkgname=rog-perf-tuner
-pkgver=5.0.0
+pkgver=5.1.0
 pkgrel=1
 pkgdesc="An utility to manage Asus Rog laptop performance and RGB lighting"
 arch=(
@@ -9,7 +9,8 @@ arch=(
 url="https://github.com/Emiliopg91/RogPerfTuner"
 packager="Emiliopg91 <ojosdeserbio@gmail.com>"
 license=(
-  'GPL2'
+  'GPL-3.0-or-later'
+  'BSD-3-Clause'
 )
 source=(
   "git+$url.git#tag=$pkgver"
@@ -29,21 +30,16 @@ depends=(
   'coreutils'
   'curl'
   'hicolor-icon-theme'
-  'hidapi'
   'konsole'
-  'libusb'
   'power-profiles-daemon'
   'psmisc'
-  'qt6-base'
   'util-linux'
   'webkit2gtk-4.1'
 )
 makedepends=(
   'base-devel'
   'clang'
-  'cmake'
   'git'
-  'ninja'
   'npm'
   'pkgconf'
   'pnpm'
@@ -88,9 +84,11 @@ package() {
     install -d "$pkgdir/usr/share/rog-perf-tuner"
     cp -r build/assets/* "$pkgdir/usr/share/rog-perf-tuner/"
     chmod -R 755 "$pkgdir/usr/share/rog-perf-tuner/"
-    install -Dm644 "$pkgdir/usr/share/rog-perf-tuner/OpenRGB/60-openrgb.rules" "$pkgdir/usr/lib/udev/rules.d/60-rog-perf-tuner.rules"
-    rm "$pkgdir/usr/share/rog-perf-tuner/OpenRGB/60-openrgb.rules"
+    install -Dm644 rog-rgb/udev/60-rog-rgb.rules "$pkgdir/usr/lib/udev/rules.d/60-rog-perf-tuner.rules"
     rm "$pkgdir/usr/share/rog-perf-tuner/suggestions.yaml"
+
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname/" LICENSE build/THIRD-PARTY-LICENSES
+    install -Dm644 submodules/RccDeckyCompanion/LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE.RccDeckyCompanion"
 
     install -Dm755 resources/RogPerfTuner.desktop "$pkgdir/usr/share/applications/rog-perf-tuner.desktop"
 
