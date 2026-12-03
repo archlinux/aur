@@ -1,6 +1,6 @@
 pkgbase = bindaru
 	pkgdesc = pacman and AUR package store for uQ, with a visible AUR review gate
-	pkgver = 0.1.14
+	pkgver = 0.1.15
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/bindaru
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = bindaru
 	conflicts = oysterav<0.5.0
 	conflicts = uq<0.3.41
 	options = !lto
-	source = bindaru-0.1.14.tar.gz::https://github.com/asafelobotomy/bindaru/archive/refs/tags/v0.1.14.tar.gz
-	sha256sums = 50d479739980bca9b1f579319eb39c6b9f18297727e3402f9a0f7618c30e4d26
+	source = bindaru-0.1.15.tar.gz::https://github.com/asafelobotomy/bindaru/archive/refs/tags/v0.1.15.tar.gz
+	sha256sums = 46528b05f5e960279166c42fc93f9acdcf5c8b48a35ef6da02cf692346d75dd8
 
 pkgname = bindaru
