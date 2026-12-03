@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=pdfcraft
-pkgver=0.23.1
+pkgver=0.23.2
 pkgrel=1
 url="https://getartcraft.com/apps/$pkgname"
 _url="https://github.com/storytold/$pkgname"
@@ -17,7 +17,7 @@ conflicts=(printcraft)
 replaces=(printcraft)
 _archive="$pkgname-$pkgver"
 source=("$_url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('34e3c696760da5945b96a1397bf3b920546deff10880ee33e09efd465620017a')
+sha256sums=('d2ddfe2f5329de2fe09cb729a03de80aa3765b89b81c132903b9851c72407541')
 
 _srcenv() {
 	cd "$_archive"

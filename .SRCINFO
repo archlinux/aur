@@ -1,6 +1,6 @@
 pkgbase = pdfcraft
 	pkgdesc = vibe coded clean-room reimplementation of Adobe Acrobat
-	pkgver = 0.23.1
+	pkgver = 0.23.2
 	pkgrel = 1
 	url = https://getartcraft.com/apps/pdfcraft
 	arch = x86_64
@@ -13,8 +13,8 @@ pkgbase = pdfcraft
 	provides = printcraft
 	conflicts = printcraft
 	replaces = printcraft
-	source = https://github.com/storytold/pdfcraft/archive/refs/tags/v0.23.1/pdfcraft-0.23.1.tar.gz
-	sha256sums = 34e3c696760da5945b96a1397bf3b920546deff10880ee33e09efd465620017a
+	source = https://github.com/storytold/pdfcraft/archive/refs/tags/v0.23.2/pdfcraft-0.23.2.tar.gz
+	sha256sums = d2ddfe2f5329de2fe09cb729a03de80aa3765b89b81c132903b9851c72407541
 
 pkgname = pdfcraft
 	depends = glibc
