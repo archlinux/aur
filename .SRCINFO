@@ -1,14 +1,16 @@
 pkgbase = tunnelto
-	pkgdesc = Expose your local web server to the internet with a public URL.
-	pkgver = 0.1.18
+	pkgdesc = Expose your local web server to the internet with a public URL
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://tunnelto.dev/
-	arch = any
+	arch = x86_64
+	arch = aarch64
 	license = MIT
 	makedepends = cargo
-	makedepends = git
-	source = git+https://github.com/agrinman/tunnelto#tag=0.1.18
-	sha256sums = SKIP
+	depends = gcc-libs
+	depends = glibc
+	options = !lto
+	source = tunnelto-0.2.1.tar.gz::https://static.crates.io/crates/tunnelto/tunnelto-0.2.1.crate
+	sha256sums = 01700d10b2f77011535a53fba4628fd815aff77287f42e99f02fbb1aa10991ca
 
 pkgname = tunnelto
-
