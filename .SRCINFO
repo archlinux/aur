@@ -1,6 +1,6 @@
 pkgbase = gritty-bin
 	pkgdesc = CPU-rendered terminal emulator for tmux on Linux and macOS
-	pkgver = 2026.12.3.3
+	pkgver = 2026.12.3.4
 	pkgrel = 1
 	url = https://github.com/levinion/gritty
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = gritty-bin
 	depends = libxkbcommon
 	depends = fontconfig
 	conflicts = gritty-git
-	source = gritty-2026.12.3.3.tar.gz::https://github.com/levinion/gritty/archive/refs/tags/v2026.12.3.3.tar.gz
-	sha256sums = 39f2e0e1f7de3fad1896c0b1c377bfbdee46fd5755d623cb73e2e8f000f9499c
+	source = gritty-2026.12.3.4.tar.gz::https://github.com/levinion/gritty/archive/refs/tags/v2026.12.3.4.tar.gz
+	sha256sums = 7dc80355372d0fbfd50ea934dccea9178a446f174743eaf7c656c08b221f2846
 
 pkgname = gritty-bin
