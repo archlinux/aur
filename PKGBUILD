@@ -8,7 +8,7 @@ url='https://github.com/Megaguy32/m3ga-panopticon'
 license=(GPL-3.0-or-later)
 depends=(
   qt6-base qt6-declarative qt6-svg
-  kirigami kdeclarative qqc2-desktop-style breeze-icons
+  kirigami kdeclarative qqc2-desktop-style breeze-icons hicolor-icon-theme
   kio kxmlgui kconfig kcoreaddons kiconthemes kcompletion kwidgetsaddons kjobwidgets
 )
 optdepends=(
