@@ -1,6 +1,6 @@
 pkgbase = koral-bin
 	pkgdesc = A Rust terminal with native sharky shell support
-	pkgver = 1.2.1
+	pkgver = 1.2.2
 	pkgrel = 1
 	url = https://github.com/mafuzyk/koral
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = koral-bin
 	provides = koral
 	conflicts = koral
 	options = !debug
-	source = koral-1.2.0.tar.gz::https://github.com/mafuzyk/koral/releases/download/v1.2.0/koral-x86_64-linux.tar.gz
-	sha256sums = 4ddd22db7ebb4fd05c3b25f9401fef00cc908e5be1d4e2fa886c4bb1cd7a0787
+	source = koral-1.2.2.tar.gz::https://github.com/mafuzyk/koral/releases/download/v1.2.2/koral-x86_64-linux.tar.gz
+	sha256sums = c191fa4f2f424831388448c9c4db88093bfc00443d9b0d59dbb92055d7a59fe3
 
 pkgname = koral-bin
