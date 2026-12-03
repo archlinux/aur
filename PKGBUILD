@@ -1,16 +1,21 @@
 # Maintainer: Igor Tolmachev <me@igorek.dev>
 pkgname=v2rs
-pkgver=0.7.0
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="A small CLI for managing xray proxy"
 arch=('x86_64')
 url="https://git.igorek.dev/igorechek06/v2rs"
 license=('GPL-3.0-or-later')
-depends=('xray' 'iproute2')
+depends=('systemd' 'gcc-libs' 'glibc')
+optdepends=(
+	'xray: system xray and geo files (v2rs xray sync system, v2rs geo sync system)'
+	'openresolv: resolvconf dns provider without systemd-resolved'
+)
 makedepends=('cargo')
 options=('!lto')
+install=v2rs.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('2979f85e0a154b53c634dc5570bf6a6e4d83ddbde1b35c960266623235d10eba')
+sha256sums=('e5d9d5fd944186b90e7503972399945852e006a1f5183a9192719087ece8d3a1')
 
 prepare() {
 	cd "$pkgname"
