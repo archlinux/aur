@@ -1,7 +1,7 @@
 # Maintainer: Viktor Danov <orangeleaf12@gmail.com>
 # SPDX-License-Identifier: 0BSD
 pkgname=uah-bin
-pkgver=1.19.0
+pkgver=1.20.0
 pkgrel=1
 pkgdesc='Terminal coding agent that works like Codex, built on unreal-agent'
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ options=('!strip' '!debug')
 _archive="uah-${pkgver}-${CARCH}-unknown-linux-gnu"
 source_x86_64=("${url}/releases/download/v${pkgver}/uah-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${url}/releases/download/v${pkgver}/uah-${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('b3f7bb45bf9deadb0917c968aecd5d6c7f09efb4f644c8dea2bd6863438d86c9')
-sha256sums_aarch64=('3fee38fe9c739730e887acfee1050af069f9de6d1f68d534870e38031584b810')
+sha256sums_x86_64=('fd7cc43f70bb613df3a3f5af2a137f2b07a03ee8a729f837ae4e122ad8e67211')
+sha256sums_aarch64=('8b38d655a4f1d6a10be476356e90e278258eb2c39331d13629393ad8ba8d0b3c')
 
 build() {
   cd "${_archive}"
