@@ -1,4 +1,4 @@
-# Maintainer: Ben Alex <ben.alex@acegi.com.au>
+# Maintainer: BP Alex <https://aur.archlinux.org/account/bpa>
 # Contributor: Jon Wiersma <archaur@jonw.org>
 # Contributor: bgh <aur at bgh dot io>
 
