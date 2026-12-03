@@ -1,7 +1,7 @@
 pkgbase = ankama-launcher
 	pkgdesc = A multi-game portal for all Ankama games.
 	pkgver = 0.16.1
-	pkgrel = 1
+	pkgrel = 2
 	epoch = 1
 	url = https://www.ankama.com/en/launcher
 	install = ankama-launcher.install
@@ -21,7 +21,6 @@ pkgbase = ankama-launcher
 	depends = xdg-utils
 	optdepends = libappindicator-gtk3: tray icon
 	optdepends = xdotool: game window focus shortcuts on X11
-	optdepends = java-runtime: to play Wakfu
 	options = !strip
 	options = !debug
 	source_x86_64 = ankama-launcher-0.16.1-x86_64.deb::https://launcher2-prod.cdn.ankama.com/installers/production/linux/Ankama_Launcher_production_amd64.deb
