@@ -1,7 +1,7 @@
 # Maintainer: Thiago Lucio <thiago.dev.lucio@gmail.com>
 
 pkgname=jff-settings-git
-pkgbase=jff-settings-git
+pkgbase=jff-settings
 _pkgname=jff-settings
 pkgver=0.1.0.r8.g5859714
 pkgrel=1
