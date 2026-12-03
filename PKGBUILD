@@ -12,7 +12,7 @@ makedepends=( )
 optdepends=('gyroflow: Export gyroflow project file for the plugin to use.')
 options=('!debug')
 
-source=("${url}/releases/download/v${pkgver}/Gyroflow-OpenFX-linux.zip")
+source=("${pkgname}-${pkgver}.zip::${url}/releases/download/v${pkgver}/Gyroflow-OpenFX-linux.zip")
 sha512sums=('e1d41873252bc4a9e2f92e2224ad393ce85ca777477580f1ffd957c698aaad14a845d20dd67a228e173122807dfe8ecc65125000627c95b45568f00e164ad0bb')
 
 
