@@ -1,7 +1,7 @@
 # Maintainer: George Hu <integral@archlinux.org>
 
 pkgname=tbox
-pkgver=1.8.1
+pkgver=1.8.3
 pkgrel=1
 pkgdesc="A glib-like multi-platform C library"
 arch=('x86_64' 'aarch64' 'riscv64')
@@ -10,7 +10,7 @@ license=('Apache-2.0')
 depends=('glibc')
 provides=('libtbox.so')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('48284c1f1f6e4e74ce1b4d2447c3141fdfdd3a20ef1cb30fc2f1021149227fdb')
+sha256sums=('5c9789729047e80e90b221f9f511004b8647d993793cfb5943550ecd19a2ff23')
 
 build() {
 	cd "${pkgname}-${pkgver}/"
