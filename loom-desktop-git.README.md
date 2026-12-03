@@ -36,10 +36,12 @@ To install only selected components:
 paru -S loom-niri loom-shot loom-settings
 ```
 
-`loom-niri` conflicts with `niri`, `niri-git` and `niri-elite-git` because all
-of them install `/usr/bin/niri`, `/usr/bin/niri-session` and the same session
-files. Remove the other package first or let your AUR helper resolve the
-conflict. The companion packages have no such conflict.
+`loom-niri-replace` conflicts with `niri`, `niri-git`, `niri-better` and
+`niri-elite-git` because all of them install `/usr/bin/niri`,
+`/usr/bin/niri-session` and the same session files. Remove the other package
+first or let your AUR helper resolve the conflict. `loom-niri` installs its own
+`loom-niri` names and coexists with them; the companion packages have no such
+conflict.
 
 ## Post-install
 

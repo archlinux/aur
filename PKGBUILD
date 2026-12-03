@@ -135,6 +135,7 @@ _install_compositor_docs() {
   local pkg=$1
   install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkg}/README.md"
   install -Dm644 docs/HDR.md "${pkgdir}/usr/share/doc/${pkg}/HDR.md"
+  install -Dm644 docs/PACKAGING.md "${pkgdir}/usr/share/doc/${pkg}/PACKAGING.md"
   install -Dm644 resources/default-config.kdl \
     "${pkgdir}/usr/share/doc/${pkg}/default-config.kdl"
   _install_license "$pkg"
@@ -230,7 +231,7 @@ package_loom-niri-replace-git() {
   depends=("${_compositor_depends[@]}")
   optdepends=("${_compositor_optdepends[@]}")
   provides=("niri=$pkgver" "loom-niri-replace=$pkgver" wayland-compositor xdg-desktop-portal-impl)
-  conflicts=(niri niri-git)
+  conflicts=(niri niri-git niri-better niri-elite-git)
   options=(!strip)
 
   cd "${_pkgname}"
@@ -343,6 +344,10 @@ package_loom-shot-git() {
   optdepends=(
     'satty: interactive annotation for loom-shot --annotate'
     'wl-clipboard: wl-copy/wl-paste for loom-shot --copy'
+    'wf-recorder: native wlr-screencopy screen recording backend'
+    'gstreamer: xdg-desktop-portal ScreenCast recording via gst-launch-1.0'
+    'tesseract: OCR for loom-shot ocr/--ocr'
+    'xdg-desktop-portal: portal ScreenCast backend for loom-shot record --backend=portal'
   )
 
   cd "${_pkgname}"
@@ -354,10 +359,11 @@ package_loom-shot-git() {
 package_loom-wallpaper-git() {
   _install_completions loom-wallpaper
   pkgdesc="Per-workspace wallpaper scenes for Loom"
-  depends=(gcc-libs glibc wayland)
+  depends=(gcc-libs glibc lcms2 wayland)
   optdepends=(
     'swaybg: default wallpaper command for the command backend'
     'swww: alternative wallpaper daemon for the command backend'
+    'ffmpeg: video wallpapers (ffmpeg decodes frames; ffprobe detects HDR)'
   )
 
   cd "${_pkgname}"
@@ -404,6 +410,7 @@ package_loom-audio-git() {
 
 package_loom-sidepanels-git() {
   _install_completions loom-sidepanels
+  _install_completions loom-sidepanels-stack
   pkgdesc="Layer-shell panels with exclusive zones for Loom"
   depends=(cairo gcc-libs glib2 glibc wayland)
   optdepends=(
@@ -488,6 +495,7 @@ package_loom-desktop-git() {
     'systemd: systemctl, loginctl and busctl integration'
   )
   install=loom-desktop-git.install
+  _install_completions loom
 
   install -Dm755 "${srcdir}/target/release/loom" "${pkgdir}/usr/bin/loom"
   install -Dm644 "${srcdir}/loom-desktop-git.README.md" \
