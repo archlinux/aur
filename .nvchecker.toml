@@ -1,0 +1,6 @@
+[akonadi-notes]
+source = "git"
+git = "https://invent.kde.org/pim/akonadi-notes.git"
+prefix = "v"
+use_max_tag = true
+include_regex = 'v24\.08\.[0-9]+'
