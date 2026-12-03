@@ -2,7 +2,7 @@
 
 pkgname="transparent-tor-proxy"
 pkgver=0.5.1
-pkgrel=2
+pkgrel=3
 pkgdesc="A Linux CLI tool that transparently routes all system traffic through the Tor network using nftables"
 
 _git_author="onyks-os"
@@ -24,7 +24,7 @@ url="${_url_github}"
 provides=("${_execname}")
 
 makedepends=('python-setuptools' 'python-build' 'python-installer' 'python-wheel' 'python-hatchling')
-depends=('tor' 'nftables' 'python' 'python-stem' 'python-typer' 'python-rich' 'python-transitions')
+depends=('tor' 'nftables' 'polkit' 'python' 'python-stem' 'python-typer' 'python-rich' 'python-transitions')
 optdepends=('apparmor: required for managed Tor when the kernel selects AppArmor'
 			'networkmanager: required VPN mode'
 			'wireguard-tools: required VPN mode')

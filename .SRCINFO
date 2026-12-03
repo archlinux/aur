@@ -1,7 +1,7 @@
 pkgbase = transparent-tor-proxy
 	pkgdesc = A Linux CLI tool that transparently routes all system traffic through the Tor network using nftables
 	pkgver = 0.5.1
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/onyks-os/TransparentTorProxy
 	arch = any
 	license = MIT
@@ -12,6 +12,7 @@ pkgbase = transparent-tor-proxy
 	makedepends = python-hatchling
 	depends = tor
 	depends = nftables
+	depends = polkit
 	depends = python
 	depends = python-stem
 	depends = python-typer
