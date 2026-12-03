@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=railpack-bin
-pkgver=0.44.0
+pkgver=0.45.0
 pkgrel=1
 pkgdesc="Zero-config builder that turns application code into container images"
 arch=('x86_64')
@@ -12,7 +12,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/railpack-v${pkgver}-x86_64-unknown-linux-musl.tar.gz")
-sha256sums_x86_64=('50b55b6762321c4eb2a2b8850ea0ffcb70b3250f1a2b15519b4901b17ce09411')
+sha256sums_x86_64=('532518acd96b20b2589c91f64e55864a2db1920731b92baa78db3f23e5055fa2')
 
 package() {
   install -Dm755 "railpack" "${pkgdir}/usr/bin/railpack"
