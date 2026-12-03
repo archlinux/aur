@@ -3,7 +3,7 @@
 pkgname="avalonia86"
 pkgdesc="A cross-platform configuration manager for the 86Box emulator"
 
-pkgver=1.5.3
+pkgver=1.5.4
 pkgrel=1
 
 arch=(aarch64 x86_64)
@@ -16,7 +16,7 @@ makedepends=('dotnet-sdk>=10.0' gendesk)
 optdepends=('86box>=2.0: emulator used with this configuration manager')
 
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-md5sums=(f1496428b487d2af6a943cdc1efdc4ca)
+md5sums=(30a9773b712565c5bfc05b669cdfbfe9)
 
 prepare() {
 	# move to source directory
@@ -59,7 +59,8 @@ package() {
 	chmod +x "${pkgdir}/usr/share/${pkgname}/Avalonia86"
 
 	# create symlink for executable
-	mkdir -p "${pkgdir}/usr/bin" && ln -s "/usr/share/${pkgname}/Avalonia86" "${pkgdir}/usr/bin/${pkgname}"
+	mkdir -p "${pkgdir}/usr/bin"
+	ln -s "/usr/share/${pkgname}/Avalonia86" "${pkgdir}/usr/bin/${pkgname}"
 
 	# copy desktop entry and icon
 	install -Dm644 ../'Avalonia 86.desktop' "${pkgdir}/usr/share/applications/${pkgname}.desktop"
