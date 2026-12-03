@@ -1,0 +1,9 @@
+post_install() {
+    if ! sh /usr/lib/nvdriver/dev_mode.sh migrate; then
+        echo 'Review the local nvdriver udev override before changing development mode.' >&2
+    fi
+}
+
+post_upgrade() {
+    post_install
+}

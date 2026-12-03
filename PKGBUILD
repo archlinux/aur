@@ -1,7 +1,7 @@
 # Maintainer: LIghtJUNction <lightjunction.me@gmail.com>
 # SPDX-License-Identifier: 0BSD
 pkgname=nvdriver-git
-pkgver=0.1.3.ad107.r1007.g2eb046717b
+pkgver=0.1.3.ad107.r1025.g9abd80758b
 pkgrel=1
 pkgdesc='Experimental Rust NVIDIA kernel modules for the Arch Linux kernel (development snapshot)'
 arch=('x86_64')
@@ -12,6 +12,7 @@ makedepends=('git' 'linux-headers' 'python' 'rustup' 'kmod' 'zstd')
 provides=('nvdriver')
 conflicts=('nvdriver' 'NVIDIA-MODULE' 'nvidia' 'nvidia-dkms' 'nvidia-lts' 'nvidia-340xx')
 options=('!strip' '!debug')
+install=nvdriver.install
 backup=('etc/mkinitcpio.conf.d/50-nvdriver.conf')
 _gsp_version=580.178.04
 _firmware_archive="nvidia-linux-$CARCH-$_gsp_version-firmware.tar.zst"
