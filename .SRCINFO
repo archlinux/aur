@@ -1,19 +1,20 @@
 pkgbase = av-morning-star
 	pkgdesc = Video and audio downloader for YouTube, Odysee and 1000+ sites (a yt-dlp front end)
-	pkgver = 0.4.6
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/AV-Morning-Star
 	arch = any
 	license = MIT
 	depends = python
-	depends = python-pyqt5
+	depends = python-pyqt6
 	depends = yt-dlp
 	depends = python-mutagen
 	depends = ffmpeg
 	optdepends = deno: YouTube proof-of-origin tokens (recommended by yt-dlp)
 	optdepends = nodejs: YouTube proof-of-origin tokens, if deno is not installed
 	optdepends = python-syncedlyrics: more lyrics sources when LRCLIB has none
-	source = av-morning-star-0.4.6.tar.gz::https://github.com/asafelobotomy/AV-Morning-Star/archive/refs/tags/v0.4.6.tar.gz
-	sha256sums = f6b45cba14aac4bba4da9c9c08fcc266824a1dcbcc08b856e7809f74cc92a13e
+	conflicts = uq<0.3.41
+	source = av-morning-star-0.5.0.tar.gz::https://github.com/asafelobotomy/AV-Morning-Star/archive/refs/tags/v0.5.0.tar.gz
+	sha256sums = 72aa7b26a46d7287756b1162a51794d13cb9d43824d3562b27dd4bdd29177f7a
 
 pkgname = av-morning-star
