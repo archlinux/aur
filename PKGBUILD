@@ -1,33 +1,19 @@
 # Maintainer: mapleafgo <mapleafgo at 163 dot com>
-
+# 该包已更名为 huncrow-bin��本仓库仅作保留。
+# This package has been renamed to huncrow-bin; this repository is kept as a redirect.
 pkgname=huncrow
 pkgver=0.1.0
 pkgrel=5
 pkgdesc="A fast, lightweight code editor rendered in native Go, with built-in LSP, Git graph, Markdown preview and terminal"
-arch=('x86_64' 'aarch64')
+arch=('any')
 url="https://github.com/Licoy/huncrow"
 license=('AGPL-3.0-only')
-depends=('gtk3')
-_install_path="/opt/huncrow"
-
-source=("LICENSE::https://raw.githubusercontent.com/Licoy/huncrow/v${pkgver}/LICENSE")
-source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/Licoy/huncrow/releases/download/v${pkgver}/huncrow-${pkgver}-linux-amd64.tar.gz")
-source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/Licoy/huncrow/releases/download/v${pkgver}/huncrow-${pkgver}-linux-arm64.tar.gz")
+depends=('huncrow-bin')
 
 package() {
-  install -dm755 "${pkgdir}${_install_path}"
-
-  cp -a huncrow libghostty-vt.so icon.png licenses "${pkgdir}${_install_path}/"
-
-  install -dm755 "${pkgdir}/usr/bin"
-  ln -s ../../opt/huncrow/huncrow "${pkgdir}/usr/bin/huncrow"
-
-  install -Dm644 huncrow.desktop "${pkgdir}/usr/share/applications/huncrow.desktop"
-  install -Dm644 huncrow.xml "${pkgdir}/usr/share/mime/packages/huncrow.xml"
-  install -Dm644 huncrow.png "${pkgdir}/usr/share/icons/hicolor/512x512/apps/huncrow.png"
-  install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  # huncrow-bin 提供 huncrow，本包只作为过渡重定向，不含任何文件。
+  # huncrow-bin provides huncrow; this package is an empty redirect.
+  :
 }
 
-sha256sums=('8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef')
-sha256sums_x86_64=('c72dc31b367e8f312768938d50284ba709af775ac9f7901baec63719bac1ce5e')
-sha256sums_aarch64=('bc5239bb4919a41fa93958a1f76a8ff3559f05c3d2f3f8d9876e903ed0ec0735')
+sha256sums=()
