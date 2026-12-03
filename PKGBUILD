@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=kw1281test-bin
-pkgver=1.0.10
+pkgver=1.0.11
 pkgrel=1
 pkgdesc="Test tool for the VW KW1281 diagnostic protocol"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/gmenoun
 source_x86_64=("${pkgname}-${pkgver}-x86_64.zip::${_dl}/kw1281test_${pkgver}_Linux-x64.zip")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.zip::${_dl}/kw1281test_${pkgver}_Linux-Arm64.zip")
 sha256sums=('6643da0f8a3756988ad9505e8ad972376bc4a86acc570bdee6eb9cd0ad6a90cf')
-sha256sums_x86_64=('ec44cb01244ee585d7dd822d6c47d442f8bd1796df4b37c7a3878c7041705e0b')
-sha256sums_aarch64=('c8262a930efd1db4deca3c11741cdd0f635a53a3778fcad184917d1fbb339464')
+sha256sums_x86_64=('6dfbd300bbf264094903fc1f9d3e457117e8e292218c1fe5193575cfc6f87081')
+sha256sums_aarch64=('16db3125b8beecf2a37fee9e3120fefe4f0a93116527bcf1f97a3a7b1e9da41b')
 
 package() {
   install -Dm755 "kw1281test" "${pkgdir}/usr/bin/kw1281test"
