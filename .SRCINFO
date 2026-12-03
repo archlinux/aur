@@ -24,8 +24,8 @@ pkgbase = gritty-git
 	depends = wayland
 	depends = libxkbcommon
 	depends = fontconfig
-	provides = gritty
-	conflicts = gritty
+	provides = gritty-bin
+	conflicts = gritty-bin
 	source = git+https://github.com/levinion/gritty.git
 	sha256sums = SKIP
 

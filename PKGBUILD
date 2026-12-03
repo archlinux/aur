@@ -6,8 +6,8 @@ pkgdesc="CPU-rendered terminal emulator for tmux on Linux and macOS (development
 arch=('x86_64' 'aarch64')
 url='https://github.com/levinion/gritty'
 license=('GPL-3.0-only')
-provides=('gritty')
-conflicts=('gritty')
+provides=('gritty-bin')
+conflicts=('gritty-bin')
 depends=(
   'pixman'
   'freetype2'
