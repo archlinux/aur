@@ -7,14 +7,13 @@ pkgver=2.8.0
 pkgrel=1
 arch=('x86_64')
 license=('Apache-2.0')
-source=("$pkgname::git+$url.git#tag=v${pkgver}?signed")
+source=("$pkgname::git+$url.git#tag=v${pkgver}")
 # the scripts use rsync, flock from util-linux and systemd-cat
 depends=(gcc-libs glibc sqlite bash coreutils findutils rsync util-linux systemd)
 optdepends=('transmission-cli: the daemon, when it runs on this host'
             's-nail: mail when a torrent has completed')
 makedepends=(cargo git mold)
-sha256sums=(SKIP)
-validpgpkeys=(D47AF080A89B17BA083053B68DFE60B7327D52D6) # routakone
+sha256sums=('7be61debf6681ae21f810f469aa6136f1fd7be9e77599b39d6585d2cb648160d')
 options=(strip)
 
 backup=(
