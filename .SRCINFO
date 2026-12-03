@@ -1,6 +1,6 @@
 pkgbase = r-fella
 	pkgdesc = Interpretation and enrichment for metabolomics data
-	pkgver = 1.33.0
+	pkgver = 1.34.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/FELLA
 	arch = any
@@ -22,7 +22,7 @@ pkgbase = r-fella
 	optdepends = r-shiny
 	optdepends = r-testthat
 	optdepends = r-visnetwork
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/FELLA_1.33.0.tar.gz
-	sha256sums = c43f319f44e1688da63c717f0f73185715892918cd167f40660d6b4ddf259feb
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/FELLA_1.34.0.tar.gz
+	sha256sums = 41c15bbc398f9385ad324fa047124071b6feefe243e9c9d48374fda1fdef0fea
 
 pkgname = r-fella
