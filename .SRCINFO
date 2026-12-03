@@ -1,6 +1,6 @@
 pkgbase = futo-notes-bin
 	pkgdesc = Fast, private, local-first notes
-	pkgver = 2.0.3
+	pkgver = 2.0.5
 	pkgrel = 1
 	url = https://notes.futo.tech
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = futo-notes-bin
 	depends = desktop-file-utils
 	provides = futo-notes
 	conflicts = futo-notes
-	noextract = futo-notes-bin-2.0.3-x86_64.AppImage
+	noextract = futo-notes-bin-2.0.5-x86_64.AppImage
 	options = !strip
-	source = LICENSE.md::https://gitlab.futo.org/futo-notes/futo-notes/-/raw/v2.0.3/LICENSE.md
+	source = LICENSE.md::https://gitlab.futo.org/futo-notes/futo-notes/-/raw/v2.0.5/LICENSE.md
 	sha256sums = 808950f8388f37b47a07217fbb90ef2e3512fd60abd492f1abe4ea1507857a8a
-	source_x86_64 = futo-notes-bin-2.0.3-x86_64.AppImage::https://gitlab.futo.org/api/v4/projects/488/packages/generic/futo-notes/v2.0.3/FUTO-Notes-2.0.3-x86_64.AppImage
-	sha256sums_x86_64 = 17a27288ea0820da3c141a91f0a756fba59105f09ab6b556dd348fea7c0a44ab
+	source_x86_64 = futo-notes-bin-2.0.5-x86_64.AppImage::https://gitlab.futo.org/api/v4/projects/488/packages/generic/futo-notes/v2.0.5/FUTO-Notes-2.0.5-x86_64.AppImage
+	sha256sums_x86_64 = a3c94f0e93ad0451fdcb2786baa64009e70ba2e24efc3222af6d1fd9d44f7f1f
 
 pkgname = futo-notes-bin
