@@ -1,0 +1,26 @@
+pkgbase = reelo-bin
+	pkgdesc = uQ's media player: mpv's engine in a Qt Quick window that follows the uQ theme, with MPRIS (prebuilt)
+	pkgver = 0.1.5
+	pkgrel = 1
+	url = https://github.com/asafelobotomy/reelo
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = mpv
+	depends = qt6-base
+	depends = qt6-declarative
+	depends = qt6-svg
+	depends = glibc
+	depends = gcc-libs
+	depends = hicolor-icon-theme
+	optdepends = yt-dlp: play video pages (YouTube and the like) from an address
+	optdepends = qt6-wayland: run natively on Wayland
+	optdepends = uq: Media player page in uQ Settings
+	provides = reelo=0.1.5
+	conflicts = reelo
+	noextract = reelo-0.1.5-1-x86_64.pkg.tar.zst
+	options = !strip
+	options = !debug
+	source = reelo-0.1.5-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/reelo/releases/download/v0.1.5/reelo-0.1.5-1-x86_64.pkg.tar.zst
+	sha256sums = 60af32b9eefc332e092f43a10ad72b86c4350dca364cd55853960db73f0815fe
+
+pkgname = reelo-bin
