@@ -1,6 +1,6 @@
 pkgbase = over-bin
 	pkgdesc = A git-based file overlay manager (dotfiles as overlays) (prebuilt binary)
-	pkgver = 0.11.0
+	pkgver = 0.11.1
 	pkgrel = 1
 	url = https://github.com/noirbizarre/over
 	arch = x86_64
@@ -10,15 +10,15 @@ pkgbase = over-bin
 	depends = git
 	depends = glibc
 	depends = zlib
-	provides = over=0.11.0
+	provides = over=0.11.1
 	conflicts = over
 	options = !strip
 	options = !debug
-	source = LICENSE-0.11.0::https://github.com/noirbizarre/over/raw/0.11.0/LICENSE
+	source = LICENSE-0.11.1::https://github.com/noirbizarre/over/raw/0.11.1/LICENSE
 	sha256sums = 579ef5ffa922ce743ad6dd7ec4538389c7f66a2b945b7d6284e5b3ec04da156e
-	source_x86_64 = over-bin-0.11.0-x86_64.tar.gz::https://github.com/noirbizarre/over/releases/download/0.11.0/over_0.11.0_linux-amd64.tar.gz
-	sha256sums_x86_64 = 3d7fdba3003842b5d08adf25be55aaaa41e61ab50f00c0a0ce6e2eb6894c71e4
-	source_aarch64 = over-bin-0.11.0-aarch64.tar.gz::https://github.com/noirbizarre/over/releases/download/0.11.0/over_0.11.0_linux-arm64.tar.gz
-	sha256sums_aarch64 = 11dfcffe56a3cb3d8371168a00ab4333e0e51771393a227a7861d850f32c03b7
+	source_x86_64 = over-bin-0.11.1-x86_64.tar.gz::https://github.com/noirbizarre/over/releases/download/0.11.1/over_0.11.1_linux-amd64.tar.gz
+	sha256sums_x86_64 = 165a4d748a7059931c591409473bc3be1cdf66459faef74f1620e46c802412b7
+	source_aarch64 = over-bin-0.11.1-aarch64.tar.gz::https://github.com/noirbizarre/over/releases/download/0.11.1/over_0.11.1_linux-arm64.tar.gz
+	sha256sums_aarch64 = 15efffb63f28f79288110159dcb9ee427d813946045f1d6333edbff9343eb188
 
 pkgname = over-bin
