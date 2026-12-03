@@ -6,7 +6,7 @@
 # checkout instead.
 
 pkgname=hauler
-pkgver=0.2.5
+pkgver=0.2.6
 pkgrel=1
 pkgdesc='Fast, resumable download manager: segmented engine, systemd daemon and Kirigami app'
 arch=('x86_64')
@@ -14,12 +14,14 @@ url='https://github.com/asafelobotomy/hauler'
 license=('GPL-3.0-or-later' 'MIT OR Apache-2.0')
 depends=('libgcc' 'libstdc++' 'glibc' 'qt6-base' 'qt6-declarative'
          'kirigami' 'kitemmodels' 'qqc2-desktop-style')
-makedepends=('cargo' 'cmake')
+makedepends=('cargo')
 optdepends=('uq: Downloads widget in the bar, "Download with hauler" in look=see>do_ and the Downloads page in Settings')
 # Rust links its own LTO; makepkg's C/C++ LTO flags break the cxx-qt objects.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('ace80d980d0c7cc654c2e1b22e21f52034a791d4b397f2828748a43765124453')
+sha256sums=('21299c47df2415f92f6f36e3cecf91cb32d69ca9df334000c35b262c5e36bbee')
+
+conflicts+=('oysterav<0.5.0' 'uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
 prepare() {
   cd "$pkgname-$pkgver"
