@@ -1,6 +1,6 @@
 pkgbase = spoofdpi-bin
 	pkgdesc = A simple and fast anti-censorship tool written in Go
-	pkgver = 1.6.0
+	pkgver = 1.6.1
 	pkgrel = 1
 	url = https://github.com/xvzc/SpoofDPI
 	arch = x86_64
@@ -12,11 +12,11 @@ pkgbase = spoofdpi-bin
 	options = !debug
 	source = spoofdpi.service
 	sha256sums = 8a61496c8621adbbc7b986388f9b2107e4c080d0d6e4d5a8dcb31a992dbc6ffc
-	source_x86_64 = https://github.com/xvzc/SpoofDPI/releases/download/v1.6.0/spoofdpi_1.6.0_linux_x86_64.tar.gz
-	sha256sums_x86_64 = ee2a4bdb5f9f13e96d952896bf501cad0a75d80bed0a498dc21d44e36b8e8aa1
-	source_armv7h = https://github.com/xvzc/SpoofDPI/releases/download/v1.6.0/spoofdpi_1.6.0_linux_arm.tar.gz
-	sha256sums_armv7h = ea123d8e8fdbd3209bd7f160bd03fcc90d516dc96719016ef0014775054a42ac
-	source_aarch64 = https://github.com/xvzc/SpoofDPI/releases/download/v1.6.0/spoofdpi_1.6.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 0153239b7ab2b195c136d0646d519ec23f510ba38d37573a1363d23e1d5e5b33
+	source_x86_64 = https://github.com/xvzc/SpoofDPI/releases/download/v1.6.1/spoofdpi_1.6.1_linux_x86_64.tar.gz
+	sha256sums_x86_64 = c0d89f7dc906fa64c3a9acc3ed522fcc16ce701ee631b3e9372c7e09be4f740b
+	source_armv7h = https://github.com/xvzc/SpoofDPI/releases/download/v1.6.1/spoofdpi_1.6.1_linux_arm.tar.gz
+	sha256sums_armv7h = 09c89ecc19963a920df37b95c3198fb75173db7300b71b250bb2a326db9c880d
+	source_aarch64 = https://github.com/xvzc/SpoofDPI/releases/download/v1.6.1/spoofdpi_1.6.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = 64b47cad3837201a43f6d039334e46852e0712c87cd35d2c688b59ef7167716c
 
 pkgname = spoofdpi-bin
