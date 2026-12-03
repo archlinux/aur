@@ -7,7 +7,7 @@ pkgname=${_appname}-bin
 pkgdesc="WhatsApp, Telegram, Slack and Instagram in one terminal app"
 # pkgdesc="All your networks in one terminal app: WhatsApp, Telegram, Slack and Instagram."
 
-pkgver=0.1.7
+pkgver=0.1.8
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,8 +27,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}_${_gitversion}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}_${_gitversion}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('3c374488930202cbfaf25eecabf107de9e79cd028a996ec3784987454fa9e216')
-sha256sums_aarch64=('479b4a4775027e654e76a8a9c5edc6ebc2695707eb2c6c8332d7abcde5110313')
+sha256sums_x86_64=('553d387e060918271232d5651fee89bc9c288a15198d6616ab3aa0ba2ea2fd6e')
+sha256sums_aarch64=('6ca815f0d6b72f8a4164d59c752b4efbe747d687317b97fa9591310a36e61f07')
 
 
 case ${CARCH} in
