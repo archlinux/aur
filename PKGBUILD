@@ -2,22 +2,22 @@
 # Split package: UNI (the engine) is built first, Sunshine Store (its graphical front end) on top.
 pkgbase=sunshine-store
 pkgname=('uni-pkg' 'sunshine-store')
-pkgver=0.10.0
+pkgver=0.11.2
 pkgrel=1
 # The UNI release this version of the store is built on. A split package has one version, so
 # uni-pkg carries the store's version number and contains this UNI release.
-_univer=0.6.0
+_univer=0.7.1
 # The oldest engine the store accepts. tools/release-aur.py copies it from src/enginever.py (.SRCINFO has
 # to hold a plain value, because AUR helpers read it without building); prepare() refuses a stale copy.
-_unimin=0.6.0
+_unimin=0.7.1
 arch=('any')
 url="https://github.com/tak0dan/sunshine-store"
 license=('GPL-3.0-or-later')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 source=("sunshine-store-$pkgver.tar.gz::https://codeload.github.com/tak0dan/sunshine-store/tar.gz/refs/tags/v$pkgver"
         "uni-$_univer.tar.gz::https://codeload.github.com/tak0dan/UNI-pkg-manager/tar.gz/refs/tags/v$_univer")
-sha256sums=('8e884bb57043965ea4b519418b004f9a02e4c27cf6d62856920455997e183668'
-            '5161235084d4c9ff2e10a665162e14b89393f3c504474b87b14d5b58f360a497')
+sha256sums=('7331cd68b6f62627bdd38e0868cdfd882e6cf5fd9743544a31352922a1f34478'
+            'a1f46819da7c36d53fccf316fd039c9a275ebe2436f91b5d1bb4f2cc933de5ea')
 
 prepare() {
   local need
