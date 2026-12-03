@@ -1,0 +1,22 @@
+pkgbase = another-bin
+	pkgdesc = Mirror and control Android phones from the desktop, with a CLI and an MCP server
+	pkgver = 1.0.1
+	pkgrel = 1
+	url = https://github.com/zfinix/another
+	arch = x86_64
+	license = MIT
+	depends = alsa-lib
+	depends = android-tools
+	depends = gtk3
+	depends = webkit2gtk-4.1
+	provides = another
+	conflicts = another
+	noextract = another-1.0.1-x86_64.deb
+	options = !strip
+	options = !debug
+	source = another-1.0.1-LICENSE::https://raw.githubusercontent.com/zfinix/another/v1.0.1/LICENSE
+	sha256sums = a4e7ee481d42fd4e46eaaec7b5ca7b369e8bf08dff7718561fc4949da6b8d685
+	source_x86_64 = another-1.0.1-x86_64.deb::https://github.com/zfinix/another/releases/download/v1.0.1/Another_1.0.1_amd64.deb
+	sha256sums_x86_64 = 4a3024f045f15941f06c8e14528bc889fe4eea3635005805fd45fcac4a0d50a3
+
+pkgname = another-bin
