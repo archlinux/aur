@@ -1,6 +1,6 @@
 pkgbase = crush
 	pkgdesc = A powerful terminal-based AI assistant for developers, providing intelligent coding assistance directly in your terminal.
-	pkgver = 0.104.0
+	pkgver = 0.105.0
 	pkgrel = 1
 	url = https://charm.sh/crush
 	arch = aarch64
@@ -11,7 +11,7 @@ pkgbase = crush
 	conflicts = crush
 	provides = crush
 	
-	source = crush_0.104.0.tar.gz::https://github.com/charmbracelet/crush/releases/download/v0.104.0/crush-0.104.0.tar.gz
-	sha256sums = 93e390195f3a6b86039b1e7b69ea03244f7d6fd4f10d7cfe975774693e814049
+	source = crush_0.105.0.tar.gz::https://github.com/charmbracelet/crush/releases/download/v0.105.0/crush-0.105.0.tar.gz
+	sha256sums = d2650d1459e01d76fdbbc0e0cb680eac38616087ca0a87739bb3238d82755154
 	
 pkgname = crush
