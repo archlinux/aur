@@ -2,7 +2,7 @@
 
 pkgname=quarry-sql
 _pkgname=quarry
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='A fast SQL client and TUI for PostgreSQL, MySQL / MariaDB and SQLite'
 arch=('x86_64')
@@ -19,7 +19,7 @@ conflicts=('quarry')
 # makepkg's -flto turns the bundled C code (SQLite, aws-lc) into GCC LTO objects the Rust link can't resolve.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('8807b4193053bad2104d54212715ef37b95abcf85e8a15b29ad005a62e602550')
+sha256sums=('5eb46d370e9235ffa8249fc1575ac8d89fb86bbdde359548f2cf3964ff343423')
 
 prepare() {
   cd "$_pkgname-$pkgver"
