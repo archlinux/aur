@@ -1,6 +1,6 @@
 # Maintainer: coffee <catheadcoffee@gmail.com>
 pkgname=markitdown-bin
-pkgver=0.1.9
+pkgver=0.1.10
 pkgrel=1
 pkgdesc="Utility tool for converting various files to Markdown (uv-based venv, all extras included)"
 arch=('any')
@@ -9,8 +9,8 @@ license=('MIT')
 depends=('python>=3.10')
 makedepends=('python-uv' 'curl')
 conflicts=('python-markitdown')
-source=("markitdown-0.1.9-py3-none-any.whl::https://files.pythonhosted.org/packages/b3/ce/027c1e647909447fa29a5d3eb87d5e98013d49dc0b568602b129a9d06751/markitdown-0.1.9-py3-none-any.whl")
-sha256sums=('52f59c48bea9cf887224c56247f648d68beb7aa7af5a12d414748210c83c20ea')
+source=("markitdown-0.1.10-py3-none-any.whl::https://files.pythonhosted.org/packages/ef/53/0e0c4f23f99cc0562858e1f66616c56f2e17ed0b77868418d05fa9ad6fce/markitdown-0.1.10-py3-none-any.whl")
+sha256sums=('06972598b8181beac613fb4187625516f88f9c541a62db667a53f0b7edba7a1d')
 
 package() {
     _optdir="${pkgdir}/opt/${pkgname}"
