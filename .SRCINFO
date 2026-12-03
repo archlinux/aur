@@ -1,6 +1,6 @@
 pkgbase = chatwithwork-desktop-bin
 	pkgdesc = Chat with Work Desktop: the desktop app, terminal interface and background agent
-	pkgver = 0.20.1
+	pkgver = 0.20.2
 	pkgrel = 1
 	url = https://github.com/crmne/chatwithwork-desktop
 	install = chatwithwork-desktop-bin.install
@@ -33,9 +33,9 @@ pkgbase = chatwithwork-desktop-bin
 	conflicts = chatwithwork-desktop-git
 	options = !debug
 	options = !strip
-	source_x86_64 = https://github.com/crmne/chatwithwork-desktop/releases/download/v0.20.1/Chat-with-Work-Desktop-0.20.1-Linux-x86_64.tar.gz
-	sha256sums_x86_64 = 158e4bf746c3802a25f019577a1154e910d5df079899d286a94a2fe211a15acb
-	source_aarch64 = https://github.com/crmne/chatwithwork-desktop/releases/download/v0.20.1/Chat-with-Work-Desktop-0.20.1-Linux-aarch64.tar.gz
-	sha256sums_aarch64 = 742c2c370dec133fefb4e7124873b1707f2d338380a8311cc43462e629cf6e56
+	source_x86_64 = https://github.com/crmne/chatwithwork-desktop/releases/download/v0.20.2/Chat-with-Work-Desktop-0.20.2-Linux-x86_64.tar.gz
+	sha256sums_x86_64 = 0a5eb63c121ca61c016228fcef0f62b084e6dcfe0d1bee954fc80725e885ecf4
+	source_aarch64 = https://github.com/crmne/chatwithwork-desktop/releases/download/v0.20.2/Chat-with-Work-Desktop-0.20.2-Linux-aarch64.tar.gz
+	sha256sums_aarch64 = 6fd20a0485b26a00162fe196bd67e2fe8699382c7aec33568ea0ce3e7f2bba48
 
 pkgname = chatwithwork-desktop-bin
