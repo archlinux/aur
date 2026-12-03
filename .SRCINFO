@@ -1,0 +1,26 @@
+pkgbase = hyprwindowshade-gui-bin
+	pkgdesc = Qt Quick front end for the HyprWindowShade Hyprland plugin
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://github.com/ManofJELLO/HyprWindowShade-GUI
+	arch = x86_64
+	license = MIT
+	depends = qt6-base
+	depends = qt6-declarative
+	depends = glibc
+	depends = libstdc++
+	depends = libgcc
+	optdepends = hyprland: the compositor this configures
+	optdepends = hyprwindowshade: the plugin this configures
+	optdepends = hyprpm: the Plugin page, which installs and reloads the plugin
+	optdepends = grim: the shader preview, which reads frames out of a nested compositor
+	optdepends = swaybg: your wallpaper behind the shader preview
+	optdepends = kitty: a terminal for the preview window and "Run in a terminal" (foot, alacritty, ghostty, wezterm, konsole or xterm will do as well)
+	provides = hyprwindowshade-gui
+	conflicts = hyprwindowshade-gui
+	options = !strip
+	options = !debug
+	source = hyprwindowshade-gui-0.1.1-x86_64.tar.gz::https://github.com/ManofJELLO/HyprWindowShade-GUI/releases/download/v0.1.1/hyprwindowshade-gui-0.1.1-x86_64.tar.gz
+	sha256sums = 51c24e7f6d03f36d39ee65f2d37671024ffe852e631d617c1c37912868778ccc
+
+pkgname = hyprwindowshade-gui-bin
