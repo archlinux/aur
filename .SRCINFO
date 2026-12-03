@@ -1,6 +1,6 @@
 pkgbase = spaceship-prompt
 	pkgdesc = A Zsh prompt for Astronauts
-	pkgver = 4.22.6
+	pkgver = 4.22.7
 	pkgrel = 1
 	url = https://spaceship-prompt.sh/
 	install = spaceship-prompt.install
@@ -10,9 +10,9 @@ pkgbase = spaceship-prompt
 	depends = zsh
 	provides = spaceship-zsh-theme
 	provides = spaceship-prompt
-	source = spaceship-prompt-4.22.6.tar.gz::https://github.com/spaceship-prompt/spaceship-prompt/archive/v4.22.6.tar.gz
+	source = spaceship-prompt-4.22.7.tar.gz::https://github.com/spaceship-prompt/spaceship-prompt/archive/v4.22.7.tar.gz
 	source = spaceship-prompt.install
-	sha256sums = 02da1413520241668141041f82284410dad5d3b4379a4d21b346ee206ee5f2be
+	sha256sums = e95d059da22c0bcf0f9543acb0077c361b70d43aceba0df5773681523461de87
 	sha256sums = 9fb9218c6498c040461d8d7aa416b2eb9241317b5606e74d1ec1caed0709aaf4
 
 pkgname = spaceship-prompt
