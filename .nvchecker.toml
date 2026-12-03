@@ -1,0 +1,5 @@
+[usbguard-gui]
+source = "github"
+github = "onyks-os/USBGuardGUI"
+use_latest_release = true
+prefix = "v"

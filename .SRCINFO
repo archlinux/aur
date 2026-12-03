@@ -1,0 +1,27 @@
+pkgbase = usbguard-gui
+	pkgdesc = Desktop interface for USBGuard: see and control which USB devices may connect
+	pkgver = 0.2.1
+	pkgrel = 1
+	url = https://github.com/onyks-os/USBGuardGUI
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	makedepends = gettext
+	depends = usbguard
+	depends = glibc
+	depends = libgcc
+	depends = gtk4
+	depends = pango
+	depends = dconf
+	depends = libadwaita
+	depends = glib2
+	optdepends = apparmor: required for managed Tor when the kernel selects AppArmor
+	optdepends = networkmanager: required VPN mode
+	optdepends = wireguard-tools: required VPN mode
+	provides = usbguard-gui
+	options = !lto
+	source = usbguard-gui-0.2.1.tgz::https://github.com/onyks-os/USBGuardGUI/archive/v0.2.1.tar.gz
+	sha256sums = 80225441e45924f39a7570566af3e590f605dd4746fc5581b401b85fb215fa18
+
+pkgname = usbguard-gui
