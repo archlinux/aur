@@ -2,9 +2,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=RMassBank
-_pkgver=3.22.0
+_pkgver=3.23.0
 pkgname=r-${_pkgname,,}
-pkgver=3.22.0
+pkgver=3.23.0
 pkgrel=1
 pkgdesc='Workflow to process tandem MS files and build MassBank records'
 arch=('any')
@@ -52,7 +52,7 @@ optdepends=(
   r-xcms
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('073dec085fd7ece176ae524c54d3a5b7b70950665deb3c19af6b97ab5d3a6044')
+sha256sums=('44f65321529c16373498aa3de49d2eb2de78248925f52335d74bfea32b518cb8')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"

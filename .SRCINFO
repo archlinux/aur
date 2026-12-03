@@ -1,6 +1,6 @@
 pkgbase = r-rmassbank
 	pkgdesc = Workflow to process tandem MS files and build MassBank records
-	pkgver = 3.22.0
+	pkgver = 3.23.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/RMassBank
 	arch = any
@@ -42,7 +42,7 @@ pkgbase = r-rmassbank
 	optdepends = r-rmassbankdata
 	optdepends = r-runit
 	optdepends = r-xcms
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/RMassBank_3.22.0.tar.gz
-	sha256sums = 073dec085fd7ece176ae524c54d3a5b7b70950665deb3c19af6b97ab5d3a6044
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/RMassBank_3.23.0.tar.gz
+	sha256sums = 44f65321529c16373498aa3de49d2eb2de78248925f52335d74bfea32b518cb8
 
 pkgname = r-rmassbank
