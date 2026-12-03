@@ -1,5 +1,7 @@
 *
+!/LICENSE
 !/PKGBUILD
+!/REUSE.toml
 !/.SRCINFO
 !/.gitignore
 !/.nvchecker.toml
