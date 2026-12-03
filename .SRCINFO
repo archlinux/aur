@@ -1,11 +1,12 @@
 pkgbase = ytm-rs-bin
 	pkgdesc = Native YouTube Music client
-	pkgver = 0.4.0
+	pkgver = 0.4.1
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/grapedjuice/ytm-rs
 	arch = x86_64
 	license = GPL-3.0-only
+	license = Apache-2.0
 	depends = alsa-lib
 	depends = cairo
 	depends = dbus
@@ -18,16 +19,15 @@ pkgbase = ytm-rs-bin
 	depends = libgcc
 	depends = libsoup3
 	depends = libstdc++
-	depends = libcrypto.so=4-64
-	depends = libssl.so=4-64
+	depends = libxkbcommon-x11
 	depends = webkit2gtk-4.1
 	optdepends = libpulse: song recognition via parec
-	provides = ytm-rs=1:0.4.0
+	provides = ytm-rs=1:0.4.1
 	conflicts = ytm-rs
-	noextract = ytm-rs-0.4.0-1-x86_64.pkg.tar.zst
+	noextract = ytm-rs-0.4.1-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = https://github.com/grapedjuice/ytm-rs/releases/download/v0.4.0/ytm-rs-0.4.0-1-x86_64.pkg.tar.zst
-	sha256sums = a11c5f979c1ed038b7e8311787587c3a65d764557b0fc046d9b7634714ccca11
+	source = https://github.com/grapedjuice/ytm-rs/releases/download/v0.4.1/ytm-rs-0.4.1-1-x86_64.pkg.tar.zst
+	sha256sums = 7f03d6458ab3fa2caa10970d5e58e155da66b66e0b8ae46920e0986e3476df3a
 
 pkgname = ytm-rs-bin
