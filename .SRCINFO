@@ -1,6 +1,6 @@
 pkgbase = ase-explorer
 	pkgdesc = ASE Hierarchical Project Explorer with NerdFont Icons
-	pkgver = 00.00.38
+	pkgver = 00.00.43
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/antarien/ase-client-explorer
@@ -52,8 +52,8 @@ pkgbase = ase-explorer
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = 8fac6707a0097a250d7778bf50c6bf04ce2b9b5e187a08bf2c07bc62093f8253
-	sha256sums = 42c7784710b279a40d676c9004191225864d8aa8a90f8181cb7bb26bb04cd723
-	sha256sums = 7abb163dbcbe301c7a5ab4040ef67432166ed893e7a04815c85e0a9c02adbff1
-	sha256sums = bcbbfe2526a753445e42f40a72bffd3075a538999a8efe17295f7dc2ffd3584e
+	sha256sums = d12d1668461358c6d82560b3d90687a76482e3fa4419bb5ceea9ff54f657326f
+	sha256sums = c74a70394cc1bc90fcd253a4c79bae8d4d1d4219576b796f270c88dbad3c1f07
+	sha256sums = d601125cfa047ff3020656f5751ca0b3a54752f2597b3ba310dc9055fa01bdaa
 
 pkgname = ase-explorer

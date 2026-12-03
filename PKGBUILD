@@ -1,4 +1,4 @@
-# Maintainer: Antarien <dev@antarien.com>
+# Maintainer: azzuriel <azzuriel@antarien.com>
 pkgname=ase-explorer
 # epoch, weil die veroeffentlichte 00.00.35 nie aus der SSOT stammte: die Wurzel-VERSION zaehlt
 # Commits OHNE die reinen VERSION-Schriebe (update_version_from_git.sh:173,
@@ -7,11 +7,11 @@ pkgname=ase-explorer
 # (`vercmp 00.00.29-1 00.00.35-1` = -1). Mit epoch gilt wieder die SSOT allein
 # (`vercmp 1:00.00.29-1 00.00.35-1` = 1) — ab hier laufen Paket und Katalog gleich.
 epoch=1
-# 00.00.38 ist der Stand der VERSION-SSOT (ASE_CLIENT_EXPLORER) am 2026-11-18 und traegt die
-# nachgeholte SHA-Auslieferung (siehe die vier Header in source=). DIE QUELLEN KOMMEN VON HEAD,
-# nicht von einem Tag — deshalb ist die Version die EINZIGE Stelle, die ueber das Anbieten
-# entscheidet.
-pkgver=00.00.38
+# 00.00.43 ist der Stand der VERSION-SSOT (ASE_CLIENT_EXPLORER) am 2026-12-03 und traegt die
+# SHA-Header aus dem SHA-Bau desselben Tages (siehe die vier Header in source=). DIE QUELLEN
+# KOMMEN VON HEAD, nicht von einem Tag — deshalb ist die Version die EINZIGE Stelle, die ueber
+# das Anbieten entscheidet.
+pkgver=00.00.43
 pkgrel=1
 pkgdesc='ASE Hierarchical Project Explorer with NerdFont Icons'
 arch=('x86_64')
@@ -117,9 +117,9 @@ sha256sums=('SKIP'
             'SKIP'
             'SKIP'
             '8fac6707a0097a250d7778bf50c6bf04ce2b9b5e187a08bf2c07bc62093f8253'
-            '42c7784710b279a40d676c9004191225864d8aa8a90f8181cb7bb26bb04cd723'
-            '7abb163dbcbe301c7a5ab4040ef67432166ed893e7a04815c85e0a9c02adbff1'
-            'bcbbfe2526a753445e42f40a72bffd3075a538999a8efe17295f7dc2ffd3584e')
+            'd12d1668461358c6d82560b3d90687a76482e3fa4419bb5ceea9ff54f657326f'
+            'c74a70394cc1bc90fcd253a4c79bae8d4d1d4219576b796f270c88dbad3c1f07'
+            'd601125cfa047ff3020656f5751ca0b3a54752f2597b3ba310dc9055fa01bdaa')
 
 prepare() {
     # Reconstruct monorepo layout expected by CMakeLists.txt

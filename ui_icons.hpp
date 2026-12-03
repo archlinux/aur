@@ -434,6 +434,19 @@ constexpr char32_t ICON_SIDEREAL = U'\xF0467';  // Sidereal rotation
 constexpr char32_t ICON_PHASE = U'\xF0150';  // Time phase
 constexpr char32_t ICON_CONSTELLATION = U'\xF0AE2';  // Star constellation
 constexpr char32_t ICON_MANAGER = U'\xF0493';  // Manager/settings
+constexpr char32_t ICON_SUNUP = U'\xF059C';  // Sunrise on the sky arc
+constexpr char32_t ICON_SUNDN = U'\xF059B';  // Sunset on the sky arc
+constexpr char32_t ICON_MOONFULL = U'\xF0F62';  // Full moon, lunar eclipse ground
+constexpr char32_t ICON_MOONNEW = U'\xF0F64';  // New moon, lunar eclipse
+constexpr char32_t ICON_ORBIT = U'\xF0018';  // Conjunction of moons
+constexpr char32_t ICON_SNAKE = U'\xF150E';  // VENATRIX, the hunt of the night
+constexpr char32_t ICON_PULSE = U'\xF05F6';  // Antares, the pulsing star
+constexpr char32_t ICON_SPROUT = U'\xF0E66';  // The next growth stage
+constexpr char32_t ICON_BEZIER = U'\xEE24';  // Curves of the tree generator (PLAN_ASE_VIVARIUM_TREEGEN_REF)
+constexpr char32_t ICON_BOX_ARCHIVE = U'\xF187';  // Build and publish (WRFL_ASE_BUILD_PUBLISH)
+constexpr char32_t ICON_FLOPPY = U'\xF0C7';  // Saved state (PLAN_ASE_VIVARIUM_RSM_REF)
+constexpr char32_t ICON_HASHTAG = U'\xF292';  // Numbered identifiers (PLAN_ASE_VIVARIUM_TREEGEN_REF)
+constexpr char32_t ICON_WATER = U'\xEF30';  // Water (CAUSA_ASE_HYDRO)
 
 // -- ASE Terrain Icons (Material Design) --
 constexpr char32_t ICON_TERRAIN = U'\xF02F5';  // Terrain category (mountain)
