@@ -1,0 +1,5 @@
+[cymbal-bin]
+source = "github"
+github = "1broseidon/cymbal"
+use_latest_release = true
+prefix = "v"
