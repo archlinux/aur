@@ -1,6 +1,6 @@
 pkgbase = buildprof
 	pkgdesc = Records every process and file access in a build and shows it as an interactive timeline
-	pkgver = 0.2.7
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://buildprof.lalitm.com
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = buildprof
 	depends = gcc-libs
 	depends = zstd
 	options = !debug
-	source = buildprof-0.2.7.tar.gz::https://github.com/LalitMaganti/buildprof/releases/download/v0.2.7/source.tar.gz
-	sha256sums = f1c5961f0719c0f25b35ae9dd45fa7cda002f14590817ed78f3ac9712411bce6
+	source = buildprof-0.3.0.tar.gz::https://github.com/LalitMaganti/buildprof/releases/download/v0.3.0/source.tar.gz
+	sha256sums = 7cfd77c83f8ad5f7a6dd28c1b81128b12c464ecf3b8fc67b583376b2b0d57189
 
 pkgname = buildprof

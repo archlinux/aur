@@ -1,6 +1,6 @@
 # Maintainer: Jakob Hellermann <jakob.hellermann@protonmail.com>
 pkgname=buildprof
-pkgver=0.2.7
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Records every process and file access in a build and shows it as an interactive timeline"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ depends=('gcc-libs' 'zstd')
 makedepends=('cargo')
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/LalitMaganti/buildprof/releases/download/v${pkgver}/source.tar.gz")
-sha256sums=('f1c5961f0719c0f25b35ae9dd45fa7cda002f14590817ed78f3ac9712411bce6')
+sha256sums=('7cfd77c83f8ad5f7a6dd28c1b81128b12c464ecf3b8fc67b583376b2b0d57189')
 
 prepare() {
     cd "$pkgname-$pkgver"
