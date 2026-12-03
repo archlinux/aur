@@ -1,7 +1,7 @@
 # Maintainer: Will Handley <wh260@cam.ac.uk>
 pkgname=python-pyannote.database
 _pyname=pyannote_database
-pkgver=6.1.1
+pkgver=6.3.0
 pkgrel=1
 pkgdesc='Reproducible experimental protocols for audio databases (pyannote.database)'
 arch=('any')
@@ -13,13 +13,14 @@ depends=(
     'python-pyannote.core'   # AUR (ours)
     'python-yaml'
 )
-makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools')
+makedepends=('python-build' 'python-installer' 'python-hatchling' 'python-hatch-vcs')
 source=("https://files.pythonhosted.org/packages/source/${_pyname:0:1}/$_pyname/$_pyname-$pkgver.tar.gz")
-sha256sums=('bbe76da738257a9e64061123d9694ad7e949c4f171d91a9269606d873528cd10')
+sha256sums=('56ba5e9c3262753ccd49344afb3fb91ecd84c3facb9a5af747d18ee6c70827e6')
 
 build() {
     cd "$_pyname-$pkgver"
-    python -m build --wheel --no-isolation
+    # upstream pins hatchling==1.32.0 exactly; Arch ships a newer 1.32.x
+    python -m build --wheel --no-isolation --skip-dependency-check
 }
 
 package() {
