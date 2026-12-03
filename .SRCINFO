@@ -1,6 +1,6 @@
 pkgbase = koral-bin-nightly
 	pkgdesc = A GPU-accelerated Rust terminal emulator (2.0 alpha / nightly pre-release)
-	pkgver = 2.0.0alpha5
+	pkgver = 2.0.0alpha6
 	pkgrel = 1
 	url = https://github.com/mafuzyk/koral
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = koral-bin-nightly
 	conflicts = koral
 	conflicts = koral-bin
 	options = !debug
-	source = koral-2.0.0-alpha.5.tar.gz::https://github.com/mafuzyk/koral/releases/download/v2.0.0-alpha.5/koral-x86_64-linux.tar.gz
-	sha256sums = 1ef705f96b6484d00ec5208c8ed589f31c63ccd7e051f11a7e9dd33b183bb3b4
+	source = koral-2.0.0-alpha.6.tar.gz::https://github.com/mafuzyk/koral/releases/download/v2.0.0-alpha.6/koral-x86_64-linux.tar.gz
+	sha256sums = 18f774ffdd6f11feeea0e18b0df70521e1cbe2deea1d24be792c09f1a0f303ec
 
 pkgname = koral-bin-nightly
