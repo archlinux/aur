@@ -1,5 +1,5 @@
 pkgname=audiomuse-ai-web
-pkgver=3.7.2
+pkgver=3.8.0
 pkgrel=1
 pkgdesc='Web interface and API for AudioMuse-AI'
 arch=('x86_64')
@@ -53,6 +53,7 @@ depends=(
 
 optdepends=(
   'audiomuse-ai-neural-fingerprint: enable Search by Recording'
+  'audiomuse-ai-beat-this-model: Beat This! model for Smart Fade beat-matched transitions'
   'postgresql: local PostgreSQL server; unnecessary when using a remote PostgreSQL server'
   'python-google-genai: Gemini AI provider'
   'python-mistralai: Mistral AI provider'
@@ -84,18 +85,18 @@ source=(
   'web.env'
 )
 
-sha256sums=('13c2562b62ab978d8f07e449275393225020b13a5f0621b072816a153e6a754d'
+sha256sums=('20da66547fdf6059c014c5b3a6e390f205482246a52b610be8a6ca970f90e2c3'
             'd81723cc7d14566057e8b199f2bc4ea3ea1e2ca7a79529a40f3fcd5399f976f6'
             '7b16ee06c79810664aea026e2b6d29b65db68d756d87bee88a855a1e2cffcbf6'
             'eefb4cee2ece6c81b0b37969462929156b035a66071faaafc1fcf9626dcc4b21'
             '7aea2aeb6bec2e1a97b778c09190f787b7466a3b041306765b6812edef1817cd'
             '510505a82e94521b23959a4c67b1772517958edf01842c5a0e62e6475cf29d51'
             '31f18db3e5ad6729f990234ab9ba904c349c28db23ae1b6bf22411f425fba8fc'
-            '6c3f7cb9bdf072525086df217b63e9f0c193a9d2a9ac84e7bf29b4b9d56450cd'
+            '29335dff1064c9037db296e7bd228a3cf5fa47ba7ab765ade2d0b6e58d860bc4'
             '564e265c56cb8991eb31a698257584d6ca7eff60214e69a13570ed8bd289968a'
             '9344589685639d833e4c405013172119f4e1929ed78d9a223886e55b3d96a676'
             'f2a4370ba7ced81b39a583a583684b8623e083eb0943f9b1b604a5913dc16f24'
-            'd9fd871d1ee0582a0a347512bc701d570af5aa822329d6caeee20cc06980e78b')
+            '4fb101e4ebbe2fc30284b92c5ab7807862d850dcba4b4a9a3f260b52b90108d5')
 
 prepare() {
   cd "AudioMuse-AI-$pkgver"
