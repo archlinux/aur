@@ -2,7 +2,7 @@
 
 pkgname=lunduke-term
 pkgver=1.1.0
-pkgrel=1
+pkgrel=2
 # upstream tags a Debian-style packaging revision on top of the 1.1.0 release
 _rev=3
 # VT engine, statically linked -- pinned by third_party/ghostty-vt.pins
