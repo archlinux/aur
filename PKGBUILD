@@ -1,7 +1,7 @@
 # Maintainer: Jag_k <30597878+jag-k@users.noreply.github.com>
 
 pkgname=clipboard-transformer
-pkgver=0.1.7
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Rule-based clipboard transformer (built from source)'
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=(
 )
 conflicts=('clipboard-transformer-bin')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('2441fb8c75ba96d65bbe31cb46c5f23297820c9f6dc5bc4c0fed411020883e44')
+sha256sums=('26191627357f22fdcca72cf5a9ffbe4097c95ba79743b8353df90764c284424a')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
