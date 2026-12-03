@@ -1,6 +1,6 @@
 pkgbase = zoi
 	pkgdesc = Advanced Package Manager & Environment Orchestrator
-	pkgver = 1.29.32
+	pkgver = 1.29.33
 	pkgrel = 1
 	url = https://gitlab.com/zillowe/zillwen/zusty/zoi
 	arch = x86_64
@@ -16,14 +16,14 @@ pkgbase = zoi
 	optdepends = bubblewrap: for running contained apps
 	provides = zoi
 	conflicts = zoi
-	source = https://gitlab.com/zillowe/zillwen/zusty/zoi/-/archive/Prod-Release-/Zoi-Prod-Release-1.29.32.tar.gz
+	source = https://gitlab.com/zillowe/zillwen/zusty/zoi/-/archive/Prod-Release-/Zoi-Prod-Release-1.29.33.tar.gz
 	source = LICENSE::https://gitlab.com/zillowe/zillwen/zusty/zoi/-/releases/Prod-Release-/downloads/LICENSE
 	source = zoi.1::https://gitlab.com/zillowe/zillwen/zusty/zoi/-/releases/Prod-Release-/downloads/zoi.1
 	source = zoi-rs.3::https://gitlab.com/zillowe/zillwen/zusty/zoi/-/releases/Prod-Release-/downloads/zoi-rs.3
 	source = zoi-lua.5::https://gitlab.com/zillowe/zillwen/zusty/zoi/-/releases/Prod-Release-/downloads/zoi-lua.5
-	sha512sums = 4c713c63fd3a13aae60715cd2684ed6aa2b742b5325c10d494a6cd2df832367fbd02d1fc09da7ab0eec0c2b52a00646ca9e52c9fddc64518e1fd632a41520516
+	sha512sums = fa2d4fe190c4e1381985d10469babbed8e787f7c1f3714f1e078ed3a87e0619f1cf3d68d7f35f842543f5326767477925b89b42707931dff43bf515892baa8dd
 	sha512sums = e2cca3fc757382874694b00e85372aa114ef6f6196d767ba445b4499f170ef6589e3aab60d41615bdc1a74596a1f0f6b148a934b19b69e639de1fddf6dd2b2ea
-	sha512sums = 4458d46585bd6a719a47af72dd4b6b5980a65ae7bba3f9f6f9991e39c4b4361464cc4255d8e5702936216df225bcf66af5a713d730892caf2ef2b005866fdaa6
+	sha512sums = 26d3841e9c0fcf45883d9b455eff3cb6068c1b350825737cd5cf38069504be5b1722c795fe674832c867cadde89d6c344a8ee2946fc8a28a9da168d4a9fcf2cd
 	sha512sums = f383a323fb8a8bd163559b3d098d61eb3ab856b414c9b5dcb77eaf665ad985a45e0e5d8811633530fc0bdcad05cc830fe5da198633c6052756e10bf6e4c0bbef
 	sha512sums = 2dff3b8576979cb623e437e37e74d93cae8f0c39e42bc2c7799d1bc500dcabd73a442eeb332c5a21ed559c249b1e95e43f4d6d2bde35796d2e60ce711e3e6ca9
 
