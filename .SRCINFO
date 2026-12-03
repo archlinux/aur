@@ -1,6 +1,6 @@
 pkgbase = keeper-bin
 	pkgdesc = Agent-first cleanup for Arch: stale worktrees, AUR clones, caches and agent leftovers
-	pkgver = 0.9.8
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/cjber/keeper
 	arch = x86_64
@@ -15,11 +15,11 @@ pkgbase = keeper-bin
 	provides = keeper
 	conflicts = keeper
 	options = !strip
-	source = keeper-0.9.8.tar.gz::https://github.com/cjber/keeper/archive/refs/tags/v0.9.8.tar.gz
-	sha256sums = 2c99fe2abd66bf372a56fbe06587219dfb4bc5e6be6a802ebd46b5b1ee2e7ca5
-	source_x86_64 = keeper-linux-x64-0.9.8::https://github.com/cjber/keeper/releases/download/v0.9.8/keeper-linux-x64
-	sha256sums_x86_64 = 17c51b0f172c815a50327f83dee439ef63313c2bb822adee2a0c5e0a3b8fa837
-	source_aarch64 = keeper-linux-arm64-0.9.8::https://github.com/cjber/keeper/releases/download/v0.9.8/keeper-linux-arm64
-	sha256sums_aarch64 = 2c4d388a07749239de3ab79a22432f961584be1d59aa3ba375f05585e521c6ca
+	source = keeper-0.10.0.tar.gz::https://github.com/cjber/keeper/archive/refs/tags/v0.10.0.tar.gz
+	sha256sums = fe67693eb8bfaa2229a1a238975457c101e729229110e5626f9e6666d20fb541
+	source_x86_64 = keeper-linux-x64-0.10.0::https://github.com/cjber/keeper/releases/download/v0.10.0/keeper-linux-x64
+	sha256sums_x86_64 = ace495ba476cacdbe4ad4a51151f06cbf7804b3946336aa96e78f4968dac9372
+	source_aarch64 = keeper-linux-arm64-0.10.0::https://github.com/cjber/keeper/releases/download/v0.10.0/keeper-linux-arm64
+	sha256sums_aarch64 = 46ae0cc632049764423efdac69fdc21115b254b4fddc966f66c51345817b81c2
 
 pkgname = keeper-bin
