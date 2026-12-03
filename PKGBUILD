@@ -2,7 +2,7 @@
 
 pkgname=nvrlink-git
 _pkgname=nvrlink
-pkgver=0.5.0.r19.gcdc5863
+pkgver=0.5.1.r0.g85b801d
 pkgrel=1
 pkgdesc='Desktop client for Reolink-compatible NVRs: live view, playback and alerts (not affiliated with Reolink; development version)'
 arch=('x86_64' 'aarch64')
