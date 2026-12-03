@@ -1,0 +1,7 @@
+[kquickimageeditor5]
+source = "git"
+git = "https://invent.kde.org/libraries/kquickimageeditor.git"
+prefix = "v"
+use_max_tag = true
+# 0.4.0 already requires Qt6 (checked upstream CMakeLists), so Qt5 ends at 0.3.x
+include_regex = 'v0\.3\.[0-9]+'
