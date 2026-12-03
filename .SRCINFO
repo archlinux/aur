@@ -1,6 +1,6 @@
 pkgbase = python-todoist-api-python
 	pkgdesc = This is the official Python API client for the Todoist REST API.
-	pkgver = 4.0.0
+	pkgver = 4.0.1
 	pkgrel = 1
 	url = https://github.com/Doist/todoist-api-python
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = python-todoist-api-python
 	depends = python-dataclass-wizard
 	depends = python-annotated-types
 	options = !emptydirs
-	source = https://files.pythonhosted.org/packages/source/t/todoist_api_python/todoist_api_python-4.0.0.tar.gz
-	sha256sums = 2e8acbaa4ea7aae05a640bd24690ca020ef8044610b0dcf4df85b8a788a43872
+	source = https://files.pythonhosted.org/packages/source/t/todoist_api_python/todoist_api_python-4.0.1.tar.gz
+	sha256sums = caec9fdb04b571188e442035d7fbe75c859589c7eefa4ea65ac8a9cbbfe1f95f
 
 pkgname = python-todoist-api-python
