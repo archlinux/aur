@@ -2,7 +2,7 @@
 # https://github.com/orhun/pkgbuilds
 
 pkgname=memex
-pkgver=0.36.0
+pkgver=0.37.0
 pkgrel=1
 pkgdesc="Claude Code & Codex CLI transcript search for both humans & agents"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('gcc-libs' 'openssl' 'onnxruntime')
 makedepends=('cargo')
 checkdepends=('git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('32b4e15fab4a8639163b2fa5cc5cdff576780d21ab632c807d2a65ff17245159')
+sha256sums=('18dfc58c943012641aa8de5cbbaecf603f11f7cf793b11e180f8ca099b6a20dd')
 options=('!lto')
 
 prepare() {
