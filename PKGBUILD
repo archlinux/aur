@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=helix-db
-pkgver=3.8.0
+pkgver=3.9.0
 pkgrel=1
 pkgdesc='CLI for an OLTP graph database with vector and full-text search'
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ optdepends=('docker: run local instances'
 options=('!lto')
 install=helix-db.install
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('8a4a326ad335e1f17d263487f1bf8437988eadb564ea6ce8fc6f66fdd7a7b362')
+sha256sums=('deda936f64300ffa1f2d8c3b2fb5a713ca46704e37ea42c2fda092a7f918e66a')
 
 _helix_env() {
   export HELIX_HOME="${srcdir}/helix-home"
