@@ -1,7 +1,7 @@
 # Maintainer: AlphaLynx <alphalynx at alphalynx dot dev>
 
 pkgname=kiro-cli
-pkgver=3.8.0
+pkgver=3.8.1
 pkgrel=1
 pkgdesc='Prompt to code to deployment in your terminal'
 arch=(aarch64 x86_64)
@@ -18,11 +18,11 @@ source=(Kiro-LICENSE.txt)
 source_x86_64=($pkgname-$pkgver-x86_64.tar.zst::https://prod.download.cli.kiro.dev/stable/$pkgver/kirocli-x86_64-linux.tar.zst)
 source_aarch64=($pkgname-$pkgver-aarch64.tar.zst::https://prod.download.cli.kiro.dev/stable/$pkgver/kirocli-aarch64-linux.tar.zst)
 sha256sums=('1840298f83a857294aa3f5adfc85835127499df54c557d8c3df76f04a56acf55')
-sha256sums_aarch64=('deb7fc40845a868130dccf37c399ce74c85ddde80006c3553d0d6560df86813f')
-sha256sums_x86_64=('e6ddbedb968e1a956657d96056b815de1c50b88704385183bbae88d65801d8fa')
+sha256sums_aarch64=('1f7a028197c3aee8de9bd0fc0d285384ae2f84e52920623738cece203552a66e')
+sha256sums_x86_64=('ba9005e362961fe1a6beb6c0d88e257f7c4ef852370c2a97b9057e3ea6563199')
 b2sums=('67ddcca288e9f92ee33d5f1e56dd66164542f4f85421a0c6004f55ff94b961b8db6908b249dea65c68c048925acf11c82d0f6c24f7da3948249ecf2aa4ce3880')
-b2sums_aarch64=('5be53ad33a07a135d8e8f9bfdc7a474e28d3ca314aaaea0126a8574a1de2bd2782a39c243d971c52f9a9fe4ba35acc6b7d7a7be2157049ffb60a4237f985095c')
-b2sums_x86_64=('da4ce406b117b543bbc9985f7b9645dbf7ed52d8820ad454b420df9a9c66dbebb6802fc225a6b69f89cf96c4c63ce1b2db3ddd819fbd1e9cec4c69259ddcfa2e')
+b2sums_aarch64=('3e72946152a7a0b8a53091390801dcc74f8c820a070fdcce9ed24f4143f3fe9089c91b2f694c823326ebe9ec317d294fab067ea3a2b0b046a462f12895f72bc2')
+b2sums_x86_64=('cfb2114a4424750a52357079bec02a40aa631cbf72784f008bc3bb43a99476ffb19fcb2db32dfcefb1bcf361771c0dcf0a35b09e25316a12884e2d2bd61c06e3')
 
 build() {
     cd kirocli
