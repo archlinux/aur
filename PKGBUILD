@@ -1,16 +1,16 @@
 # Maintainer: Bartek Kryza <bkryza at gmail dot com>
 
 pkgname=clang-uml
-pkgver=0.6.2
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Customizable automatic UML diagram generator for C++ based on Clang."
 url="https://github.com/bkryza/clang-uml"
 license=('Apache-2.0')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/bkryza/${pkgname}/archive/refs/tags/${pkgver}.tar.gz")
-sha512sums=('cd55114749d3fa274a70fa58a896c44d2777b66df9c0c69e7c8d6069dd640117cf920251a87d77bbd0dc751145ab74ddaa34dc028b9f0363a9797b80e6c0f1d9')
+sha512sums=('537f758f8eba3b7b13befead8594f4cdff099ff07888edead41f2c84cea26df50a49676601bf8f6d103e7566ed4f139c2680475dbe70634660786cfaf10f8d70')
 arch=('x86_64')
-depends=("clang<22.0" gcc-libs glibc "llvm-libs<22.0" yaml-cpp)
-makedepends=("cmake" "llvm<22.0" "ninja")
+depends=("clang<24.0" gcc-libs glibc "llvm-libs<24.0" yaml-cpp)
+makedepends=("cmake" "llvm<24.0" "ninja")
 
 build() {
   rm -rf build
