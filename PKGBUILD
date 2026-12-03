@@ -3,7 +3,7 @@
 # Gemini uses the system Electron runtime. The upstream application stays proprietary.
 pkgname=gemini-desktop-linux
 pkgver=1.25.1
-pkgrel=2
+pkgrel=3
 pkgdesc='Unofficial Linux port of the official Google Gemini desktop app'
 arch=('x86_64')
 url='https://github.com/xxnuo/gemini-desktop-linux'
@@ -40,6 +40,12 @@ prepare() {
   GEMINI_PKGVER="${pkgver}" node "${_src}/prepare.cjs" "${srcdir}/app" "${_src}/linux-patches.json"
   install -Dm644 "${_src}/linux.cjs" "${srcdir}/app/src/linux.cjs"
   install -Dm644 "${_src}/linux-auth.cjs" "${srcdir}/app/src/linux-auth.cjs"
+  install -Dm644 "${_src}/linux-userscripts.cjs" "${srcdir}/app/src/linux-userscripts.cjs"
+  install -Dm644 "${_src}/linux-settings-userscripts.js" "${srcdir}/app/src/settings/linux-settings-userscripts.js"
+  for _builtin in "${srcdir}/${pkgname}/userscripts/"*.js; do
+    [[ -f "$_builtin" ]] || continue
+    install -Dm644 "$_builtin" "${srcdir}/app/userscripts/$(basename "$_builtin")"
+  done
 
   cargo fetch --locked --manifest-path "${_src}/Cargo.toml" --target "${CARCH}-unknown-linux-gnu"
 
@@ -72,6 +78,12 @@ check() {
   node --check "${srcdir}/app/src/main.js"
   node --check "${srcdir}/app/src/linux.cjs"
   node --check "${srcdir}/app/src/linux-auth.cjs"
+  node --check "${srcdir}/app/src/linux-userscripts.cjs"
+  node --check "${srcdir}/app/src/settings/linux-settings-userscripts.js"
+  for _builtin in "${srcdir}/app/userscripts/"*.js; do
+    [[ -f "$_builtin" ]] || continue
+    node --check "$_builtin"
+  done
   (
     cd "${_src}/connector"
     CGO_ENABLED=0 GOPROXY=off GOCACHE="${srcdir}/go-cache" GOMODCACHE="${srcdir}/go-mod" go test ./...
