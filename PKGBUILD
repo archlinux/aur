@@ -4,7 +4,7 @@
 
 _pkgname=github-mcp-server
 pkgname=${_pkgname}-bin
-pkgver=2.2.0 # renovate: datasource=github-releases depName=github/github-mcp-server versioning=semver-coerced
+pkgver=2.3.0 # renovate: datasource=github-releases depName=github/github-mcp-server versioning=semver-coerced
 pkgrel=1
 pkgdesc="GitHub's official MCP server which connects AI tools directly to GitHub's platform"
 arch=('aarch64' 'i686' 'x86_64')
@@ -21,9 +21,9 @@ source_i686=(
 source_x86_64=(
   "${_pkgname}_${pkgver}_Linux_x86_64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_x86_64.tar.gz"
 )
-sha256sums_aarch64=('d21e4fca8603b59d99380f1c332aaea36d73033d52b389867adf2124ee150983')
-sha256sums_i686=('6525a290cc6925ee3254221f3fd4dd4d151eaa1243494b54345756581588397d')
-sha256sums_x86_64=('157c5664b273e5070126d414f88cbab765630acde588f75dafdf9998c2235c51')
+sha256sums_aarch64=('6f79d97406ab6ac5a19f418f25ad5eca2a739f8d651d3b59595cbb90c0b8b648')
+sha256sums_i686=('322dd3f37edc776b6c5c35da4dc997051694166b83503606c57814ebebcf6137')
+sha256sums_x86_64=('c420926e6a59bf29b18eb80c36f0f48fafb733c3c008bb1d487c294f4d3c6fd7')
 
 prepare() {
   chmod +x "${srcdir}/${_pkgname}"
