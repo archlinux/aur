@@ -1,6 +1,6 @@
 pkgbase = mapache
 	pkgdesc = A desktop OpenStreetMap editor.
-	pkgver = 2026.12.2
+	pkgver = 2026.12.3
 	pkgrel = 1
 	url = https://github.com/oxcar/mapache/
 	arch = aarch64
@@ -12,7 +12,7 @@ pkgbase = mapache
 	depends = glibc
 	provides = mapache
 	conflicts = mapache-git
-	source = https://github.com/oxcar/mapache/archive/refs/tags/v2026.12.2.tar.gz
-	sha256sums = 62da07552ade235597bb4717f297b5157cae8190379c6886edf413754f946a30
+	source = https://github.com/oxcar/mapache/archive/refs/tags/v2026.12.3.tar.gz
+	sha256sums = a037ad3491486283f54f5efc11a7568439ae23f0e2b2d0a675f9f05e151c0845
 
 pkgname = mapache
