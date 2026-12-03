@@ -1,7 +1,7 @@
 # Maintainer: G-grbz <gkhn.gurbuz@hotmail.com>
 
 pkgname=g-tmce
-pkgver=2.3.0
+pkgver=2.3.1
 pkgrel=1
 pkgdesc="PySide6 app for creating and extracting MKV files with TMDB metadata"
 arch=('any')
@@ -11,10 +11,10 @@ depends=(
   'hicolor-icon-theme'
   'python'
   'pyside6>=6.12.0'
-  'python-certifi>=2026.10.23'
+  'python-certifi>=2026.11.20'
   'python-pillow>=13.0.0'
   'python-faster-whisper>=1.2.1'
-  'python-ctranslate2-bin>=4.9.0'
+  'python-ctranslate2>=4.9.1'
   'python-sentencepiece>=0.2.3'
   'python-numpy'
   'python-huggingface-hub'
@@ -26,7 +26,7 @@ optdepends=(
 # Keep the cached source filename unique for each package revision. This avoids
 # checksum failures when an upstream tag is ever rebuilt.
 source=("${pkgname}-${pkgver}-${pkgrel}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('b104c958fc8fde733fd583b8cfbeb48927fb6f8e186718a4395ebfb565a3cc70')
+sha256sums=('c0e84d9306df7ba8465e1948cc9a920b0de7453dc78016d0086ba551eb67daec')
 
 package() {
   cd "G-TMCE-${pkgver}"
