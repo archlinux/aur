@@ -12,18 +12,12 @@ license=('GPL-3.0-only')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 _pkgsrc="${_pkgname}-${pkgver}"
-case "${CARCH}" in
-  aarch64)
-    source=("${_pkgsrc}-aarch64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_arm64.tar.gz")
-sha256sums=('fdc69a250b07f60033e0454d920fbcdc585231ade97072dc8a94b2aa26f49ca3')
-    ;;
-  i686)
-    source=("${_pkgsrc}-i686.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_i386.tar.gz")
-    ;;
-  x86_64)
-    source=("${_pkgsrc}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_x86_64.tar.gz")
-    ;;
-esac
+source_aarch64=("${_pkgsrc}-aarch64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_arm64.tar.gz")
+source_i686=("${_pkgsrc}-i686.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_i386.tar.gz")
+source_x86_64=("${_pkgsrc}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_x86_64.tar.gz")
+sha256sums_aarch64=('2b472315553a0f20c737a1405bd25d5316d8dedcd6babd4fade6a2cbb7dde025')
+sha256sums_i686=('1db07fcd8f9e8bf052008c94d3ad15e5f14b9c7ae6e1a1b5ab696aecd3c173ee')
+sha256sums_x86_64=('fdc69a250b07f60033e0454d920fbcdc585231ade97072dc8a94b2aa26f49ca3')
 
 package() {
   cd "${srcdir}"

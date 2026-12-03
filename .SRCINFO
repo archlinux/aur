@@ -1,6 +1,6 @@
 pkgbase = slackdump-bin
 	pkgdesc = Save your private and public Slack messages, threads, files, and users locally
-	pkgver = 4.4.5
+	pkgver = 4.5.5
 	pkgrel = 1
 	url = https://github.com/rusq/slackdump
 	arch = aarch64
@@ -9,7 +9,11 @@ pkgbase = slackdump-bin
 	license = GPL-3.0-only
 	provides = slackdump
 	conflicts = slackdump
-	source = slackdump-4.4.5-x86_64.tar.gz::https://github.com/rusq/slackdump/releases/download/v4.4.5/slackdump_Linux_x86_64.tar.gz
-	sha256sums = 27056c717d7d0142a3e5bc95cf49d13a60c84b3da0d9af9f89715d26dd59a272
+	source_aarch64 = slackdump-4.5.5-aarch64.tar.gz::https://github.com/rusq/slackdump/releases/download/v4.5.5/slackdump_Linux_arm64.tar.gz
+	sha256sums_aarch64 = 2b472315553a0f20c737a1405bd25d5316d8dedcd6babd4fade6a2cbb7dde025
+	source_i686 = slackdump-4.5.5-i686.tar.gz::https://github.com/rusq/slackdump/releases/download/v4.5.5/slackdump_Linux_i386.tar.gz
+	sha256sums_i686 = 1db07fcd8f9e8bf052008c94d3ad15e5f14b9c7ae6e1a1b5ab696aecd3c173ee
+	source_x86_64 = slackdump-4.5.5-x86_64.tar.gz::https://github.com/rusq/slackdump/releases/download/v4.5.5/slackdump_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = fdc69a250b07f60033e0454d920fbcdc585231ade97072dc8a94b2aa26f49ca3
 
 pkgname = slackdump-bin
