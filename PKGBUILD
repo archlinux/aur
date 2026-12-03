@@ -25,7 +25,7 @@
 _pkgname="floorp"
 pkgname="$_pkgname"
 pkgver=12.21.4
-pkgrel=1
+pkgrel=2
 pkgdesc="Firefox-based web browser focused on performance and customizability"
 url="https://github.com/Floorp-Projects/Floorp"
 license=('MPL-2.0')
@@ -134,6 +134,24 @@ _deno() {
   pushd "$srcdir/$_pkgsrc_runtime/noraneko" > /dev/null || return
   deno "$@"
   popd > /dev/null || return
+}
+
+_dereference_symlinks() {
+  local dir="$1"
+  local tmp="${dir}-$RANDOM"
+
+  rsync -aL "$dir/" "$tmp/" || {
+    rm -rf "$tmp"
+    return 1
+  }
+
+  if [ ! -e "${dir}_old" ]; then
+    mv "$dir" "${dir}_old" || return 1
+  else
+    rm -rf "$dir"
+  fi
+
+  mv "$tmp" "$dir"
 }
 
 _calc_parallel_jobs() {
@@ -439,6 +457,9 @@ END
 
   # floorp post-mach
   _deno task feles-build build --phase after-mach
+
+  # floorp not fully installed without dereference step
+  _dereference_symlinks obj-artifact-build-output
 
   # floorp patches 3/3
   for i in noraneko/tools/patches/*.patch; do
