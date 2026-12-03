@@ -1,6 +1,6 @@
 # Maintainer: Dreamink0 <Dream_ink@qq.com>
 pkgname=vrcs-bin
-pkgver=0.4.4
+pkgver=0.4.7
 pkgrel=1
 pkgdesc="Real-time caption, translation, learning and AI tool for VRChat"
 arch=('x86_64')
@@ -36,7 +36,7 @@ options=('!strip' '!debug')
 _deb="VRCS-${pkgver}-linux-x86_64.deb"
 noextract=("${_deb}")
 source=("${_deb}::${url}/releases/download/${pkgver}/${_deb}")
-sha256sums=('31e1c1718811378314f561d64244b7c0d133779b9578eba7129dfa1aab98cbe2')
+sha256sums=('6bb03bb3f3064f5d06e80b18c3cfbd0ac3d40edc69eb1c7a3acea55993abf4cc')
 
 package() {
   local data_tar
@@ -54,12 +54,15 @@ package() {
   fi
   chmod 0644 "${pkgdir}/usr/share/polkit-1/actions/app.vrcs.network-capture.policy"
 
-  if [[ -f "${pkgdir}/usr/lib/VRCS/LICENSE" ]]; then
-    install -Dm644 "${pkgdir}/usr/lib/VRCS/LICENSE" \
-      "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
-  fi
-  if [[ -f "${pkgdir}/usr/lib/VRCS/THIRD_PARTY_NOTICES.md" ]]; then
-    install -Dm644 "${pkgdir}/usr/lib/VRCS/THIRD_PARTY_NOTICES.md" \
-      "${pkgdir}/usr/share/licenses/${pkgname}/THIRD_PARTY_NOTICES.md"
-  fi
+  local license_dir="${pkgdir}/usr/share/licenses/${pkgname}"
+  local f
+  for f in LICENSE THIRD_PARTY_NOTICES.md; do
+    if [[ -f "${pkgdir}/usr/share/licenses/vrcs/${f}" ]]; then
+      install -Dm644 "${pkgdir}/usr/share/licenses/vrcs/${f}" "${license_dir}/${f}"
+      rm -f "${pkgdir}/usr/share/licenses/vrcs/${f}"
+    elif [[ -f "${pkgdir}/usr/lib/VRCS/${f}" ]]; then
+      install -Dm644 "${pkgdir}/usr/lib/VRCS/${f}" "${license_dir}/${f}"
+    fi
+  done
+  rmdir --ignore-fail-on-non-empty "${pkgdir}/usr/share/licenses/vrcs" 2>/dev/null || true
 }
