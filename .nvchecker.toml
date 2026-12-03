@@ -1,0 +1,7 @@
+[ktextaddons5]
+source = "git"
+git = "https://invent.kde.org/libraries/ktextaddons.git"
+prefix = "v"
+use_max_tag = true
+# 1.6.0 already requires Qt6 (checked upstream CMakeLists), so Qt5 ends at 1.5.x
+include_regex = 'v1\.5\.[0-9]+'
