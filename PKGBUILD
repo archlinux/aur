@@ -9,10 +9,10 @@ pkgrel=1
 pkgdesc="Free SFTP, SCP and FTP client for Wine"
 arch=('any')
 url="https://winscp.net/"
-license=('GPL2')
+license=('GPL-3.0-or-later')
 depends=('wine' 'hicolor-icon-theme')
 makedepends=(unzip)
-source=("http://downloads.sourceforge.net/project/winscp/WinSCP/${pkgver}/WinSCP-${pkgver}-Portable.zip"
+source=("https://downloads.sourceforge.net/project/winscp/WinSCP/${pkgver}/WinSCP-${pkgver}-Portable.zip"
         "${pkgname}"
         "${pkgname}.desktop"
         "${pkgname}-16.png"
