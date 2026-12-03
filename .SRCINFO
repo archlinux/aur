@@ -1,6 +1,6 @@
 pkgbase = soroi-setup-bin
 	pkgdesc = First-run setup for Soroi Desktop: installs the apps, writes the Hyprland autostart and binds, and sets one theme (prebuilt binary)
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = soroi-setup-bin
 	provides = soroi-setup
 	conflicts = soroi-setup
 	options = !debug
-	source_x86_64 = soroi-setup-0.3.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/soroi-setup-v0.3.0/soroi-setup-v0.3.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 45539ba275dbbc2bf5fb6f2aee427b94d2b88d52cf468e31af62974a4c7c6384
+	source_x86_64 = soroi-setup-0.4.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/soroi-setup-v0.4.0/soroi-setup-v0.4.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = d082124ac850e9f79f0a4bcd900670bbd8ef20afd21ec1b2fe95d24593651742
 
 pkgname = soroi-setup-bin
