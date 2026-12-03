@@ -1,0 +1,22 @@
+post_install() {
+    TUTORIAL='https://onyks-os.github.io/usbguard-gui/tutorials/quickstart/#2-start-usbguard-safely'
+
+    BLUE=$(tput setaf 4)
+    UNDERLINE=$(tput smul)
+    BOLD=$(tput bold)
+    YELLOW=$(tput setaf 3)
+    CODE_BG=$(tput setab 0; tput setaf 7)
+    RESET=$(tput sgr0)
+
+    printf "\n%s%sWARN:%s\tUSBGuard started without a policy %sblocks%s every USB device, including your keyboard and mouse.\n" "$BOLD" "$YELLOW" "$RESET" "$BOLD" "$RESET"
+    printf "\tAlways generate a policy that allows what is connected right now first.\n"
+
+    printf "\n%s\tsudo sh -c 'umask 077; usbguard generate-policy > /etc/usbguard/rules.conf'%s\n" "$CODE_BG" "$RESET"
+    printf "%s\tsudo systemctl enable --now usbguard.service usbguard-dbus.service%s\n" "$CODE_BG" "$RESET"
+
+    printf '\n\t\e]8;;%s\e\\%s%s%s%s\e]8;;\e\\\n\n' "${TUTORIAL}" "$BLUE" "$UNDERLINE" "${TUTORIAL}" "$RESET"
+}
+
+post_upgrade() {
+    post_install "$1"
+}

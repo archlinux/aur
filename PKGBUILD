@@ -23,6 +23,8 @@ url="${_url_github}"
 
 provides=("${_execname}")
 
+install="${pkgname}.install"
+
 makedepends=('cargo' 'gettext')
 depends=('usbguard' 'glibc' 'libgcc' 'gtk4' 'pango' 'dconf' 'libadwaita' 'glib2')
 optdepends=('polkit: authorization prompts for changes')
