@@ -1,16 +1,16 @@
 pkgbase = updatecli-bin
 	pkgdesc = A declarative update policy engine.
-	pkgver = 0.125.0
+	pkgver = 0.126.0
 	pkgrel = 1
 	url = https://www.updatecli.io
 	license = Apache
 	conflicts = updatecli
 	provides = updatecli
 	arch = aarch64
-	source_aarch64 = updatecli-bin_0.125.0_aarch64.tar.gz::https://github.com/updatecli/updatecli/releases/download/v0.125.0/updatecli_Linux_arm64.tar.gz
-	sha256sums_aarch64 = ede4d4057d09efb3f6ed0515ca6e67e0ce785f2608fcffae6d9f9313d6565ef7
+	source_aarch64 = updatecli-bin_0.126.0_aarch64.tar.gz::https://github.com/updatecli/updatecli/releases/download/v0.126.0/updatecli_Linux_arm64.tar.gz
+	sha256sums_aarch64 = 3f4fd7982e24ecc42a225364e6a83b425f5ee2f29618d66d80d1c7f1c360c7a5
 	arch = x86_64
-	source_x86_64 = updatecli-bin_0.125.0_x86_64.tar.gz::https://github.com/updatecli/updatecli/releases/download/v0.125.0/updatecli_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = b3282d94ae3f54f3307356a647b91914d7bddfd96f900d137c105349dceabe08
+	source_x86_64 = updatecli-bin_0.126.0_x86_64.tar.gz::https://github.com/updatecli/updatecli/releases/download/v0.126.0/updatecli_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 2f3f3fc8452b1d27ff7d98836781cd02c01148175251ad50555cda58c809fe53
 	
 pkgname = updatecli-bin

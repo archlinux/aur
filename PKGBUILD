@@ -3,7 +3,7 @@
 # Maintainer: Jonathan Neidel <aur at jneidel dot com>
 
 pkgname='updatecli-bin'
-pkgver=0.125.0
+pkgver=0.126.0
 pkgrel=1
 pkgdesc='A declarative update policy engine.'
 url='https://www.updatecli.io'
@@ -13,10 +13,10 @@ provides=('updatecli')
 conflicts=('updatecli')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/updatecli/updatecli/releases/download/v${pkgver}/updatecli_Linux_arm64.tar.gz")
-sha256sums_aarch64=('ede4d4057d09efb3f6ed0515ca6e67e0ce785f2608fcffae6d9f9313d6565ef7')
+sha256sums_aarch64=('3f4fd7982e24ecc42a225364e6a83b425f5ee2f29618d66d80d1c7f1c360c7a5')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/updatecli/updatecli/releases/download/v${pkgver}/updatecli_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('b3282d94ae3f54f3307356a647b91914d7bddfd96f900d137c105349dceabe08')
+sha256sums_x86_64=('2f3f3fc8452b1d27ff7d98836781cd02c01148175251ad50555cda58c809fe53')
 
 package() {
   # bin
