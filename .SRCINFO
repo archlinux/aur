@@ -1,7 +1,7 @@
 pkgbase = lundukevideo
 	pkgdesc = Simple GTK3 video and audio player for the Lunduke Computer Operating System (LCOS)
 	pkgver = 1.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/BryanLunduke/LundukeVideo
 	arch = x86_64
 	license = GPL-3.0-or-later
