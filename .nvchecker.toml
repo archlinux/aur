@@ -1,0 +1,6 @@
+[php-smbclient]
+source = "git"
+git = "https://github.com/eduardok/libsmbclient-php.git"
+use_max_tag = true
+# unprefixed tags; skip the 1.2.0dev pre-release
+include_regex = '[0-9]+\.[0-9]+\.[0-9]+'
