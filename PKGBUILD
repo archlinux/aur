@@ -4,7 +4,7 @@
 pkgname=libarchive-static
 _pkgname=libarchive
 pkgver=3.8.11
-pkgrel=5
+pkgrel=6
 _attrver=2.5.2
 _aclver=2.3.2
 _sslver=4.1.1
@@ -282,8 +282,8 @@ package() {
         fi
     done
     
-    # remove some temporary stuff
-    rm -rf "${pkgdir}"/data
+    # the bundled deps install into $srcdir/temp, which DESTDIR leaks in
+    rm -rf "${pkgdir}${srcdir}"
 
     install -Dm0644 COPYING "$pkgdir/usr/share/licenses/$pkgname/COPYING"
 }
