@@ -1,0 +1,6 @@
+# Ignore makepkg working directories and build artifacts
+AUR-wrapper/
+ckb-n-git/
+src/
+pkg/
+*.pkg.tar.zst
