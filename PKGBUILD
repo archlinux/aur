@@ -2,7 +2,7 @@
 # AUR history recovery: aur-maintainer backs up and removes oversized legacy blobs before publishing.
 pkgname=vega-cli-bin
 _pkgname=vega
-pkgver=1.4.9
+pkgver=1.4.10
 pkgrel=1
 pkgdesc="Amazon Vega CLI (KeplerVersionManager) — installs and manages the Vega SDK in \$HOME/vega"
 arch=('x86_64')
@@ -18,9 +18,9 @@ optdepends=(
 provides=('vega' 'kepler' 'vvman')
 conflicts=('vega' 'kepler' 'vvman')
 options=(!strip !debug)
-_sha256=75a0be4eb62ca49c77d309de0678f0049e898c9689f7d2e468655f22fd7e9f85
-source=("vega-1.4.9-linux-x86_64.tar.gz::https://kepler-static-artifacts.kepler.labcollab.net/75/75a0be4eb62ca49c77d309de0678f0049e898c9689f7d2e468655f22fd7e9f85")
-sha256sums=('75a0be4eb62ca49c77d309de0678f0049e898c9689f7d2e468655f22fd7e9f85')
+_sha256=e90583f76d9e6cbebc785d678ce09b3281aa84ee58fff41c72145fc30585c8fa
+source=("vega-1.4.10-linux-x86_64.tar.gz::https://kepler-static-artifacts.kepler.labcollab.net/e9/e90583f76d9e6cbebc785d678ce09b3281aa84ee58fff41c72145fc30585c8fa")
+sha256sums=('e90583f76d9e6cbebc785d678ce09b3281aa84ee58fff41c72145fc30585c8fa')
 install="${pkgname}.install"
 
 package() {
