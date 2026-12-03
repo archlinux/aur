@@ -11,6 +11,8 @@ pkgbase = python-pyfiglet-git
 	makedepends = python-setuptools
 	makedepends = python-wheel
 	depends = python
+	provides = python-pyfiglet
+	conflicts = python-pyfiglet
 	source = git+https://github.com/pwaller/pyfiglet.git
 	sha256sums = SKIP
 

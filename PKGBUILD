@@ -13,6 +13,8 @@ url=https://github.com/pwaller/pyfiglet
 license=(MIT)
 arch=(any)
 depends=(python)
+provides=($_pkgname)
+conflicts=($_pkgname)
 makedepends=(
 	git
 	python-build
@@ -29,7 +31,7 @@ pkgver() {
 }
 build() {
 	cd "$_name"
-	mkdir pyfiglet/fonts
+	mkdir -p pyfiglet/fonts
 	cp pyfiglet/fonts-standard/* pyfiglet/fonts
 	cp pyfiglet/fonts-contrib/* pyfiglet/fonts
 	python -m build --wheel --skip-dependency-check --no-isolation
