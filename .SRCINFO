@@ -1,6 +1,6 @@
 pkgbase = xaskpass
 	pkgdesc = A lightweight passphrase dialog for Wayland and X11
-	pkgver = 3.0.0
+	pkgver = 3.0.1
 	pkgrel = 1
 	url = https://github.com/routakone/xaskpass.git
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = xaskpass
 	depends = fontconfig
 	depends = glib2
 	options = strip
-	source = xaskpass-3.0.0::git+https://github.com/routakone/xaskpass.git#tag=v3.0.0
-	sha256sums = 0d6589b1703ffd237bbdac64a30a65a55dbf1a49cc89af7eba1b017b90a8e094
+	source = xaskpass-3.0.1::git+https://github.com/routakone/xaskpass.git#tag=v3.0.1
+	sha256sums = 3d94c5e13dd5b9df3317d6d6f0ec248626d96e4449799b7b6e191de580c23b4c
 
 pkgname = xaskpass

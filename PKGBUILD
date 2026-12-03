@@ -3,14 +3,14 @@
 pkgname=xaskpass
 pkgdesc="A lightweight passphrase dialog for Wayland and X11"
 url="https://github.com/routakone/xaskpass.git"
-pkgver=3.0.0
+pkgver=3.0.1
 pkgrel=1
 arch=('x86_64')
 license=('Apache-2.0')
 makedepends=('git' 'cargo' 'clang')
 depends=(libxcb pango cairo libxkbcommon libxkbcommon-x11 fontconfig glib2)
 source=("$pkgname-$pkgver::git+$url#tag=v${pkgver}")
-sha256sums=('0d6589b1703ffd237bbdac64a30a65a55dbf1a49cc89af7eba1b017b90a8e094')
+sha256sums=('3d94c5e13dd5b9df3317d6d6f0ec248626d96e4449799b7b6e191de580c23b4c')
 options=(strip)
 
 prepare() {
