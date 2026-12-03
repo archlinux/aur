@@ -1,6 +1,6 @@
 pkgbase = dbine-bin
 	pkgdesc = DBine - desktop manager for 130+ SQL and NoSQL databases with notebooks, schema compare and AI assistant
-	pkgver = 1.7.2
+	pkgver = 1.8.0
 	pkgrel = 1
 	url = https://dbine.com
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = dbine-bin
 	conflicts = dbine
 	options = !strip
 	options = !debug
-	source_x86_64 = DBine_1.7.2_amd64.deb::https://github.com/addlayer-io/dbine/releases/download/v1.7.2/DBine_1.7.2_amd64.deb
-	sha256sums_x86_64 = 332d38073aab3902ca5082f3ace7b942f57d9f8d58d3713a999f3c09af60c7a4
+	source_x86_64 = DBine_1.8.0_amd64.deb::https://github.com/addlayer-io/dbine/releases/download/v1.8.0/DBine_1.8.0_amd64.deb
+	sha256sums_x86_64 = 0a40f3c333b20d2840899254241234ba188897c033b74c4fcd8f9408600becb3
 
 pkgname = dbine-bin
