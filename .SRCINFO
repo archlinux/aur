@@ -1,7 +1,7 @@
 pkgbase = mcp-gitee-git
 	pkgdesc = Gitee MCP Server is a Model Context Protocol (MCP) server implementation for Gitee.
-	pkgver = 1.0.0.r15.g150246f
-	pkgrel = 3
+	pkgver = 1.0.0.r17.g96218d1
+	pkgrel = 1
 	url = https://github.com/oschina/mcp-gitee
 	arch = x86_64
 	license = MIT
