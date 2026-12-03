@@ -1,7 +1,7 @@
 # Maintainer: devcxl <64475363+devcxl@users.noreply.github.com>
 
 pkgname=fcitx5-voice-input
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 # 上游不再随 release 提供源码压缩包，改用 tag 归档；归档不含 git 子模块，
 # 故单独拉取 Silero VAD 模型与 sherpa-onnx 源码，并在 prepare() 中回填。
@@ -65,7 +65,7 @@ source=(
     'simple-sentencepiece-0.7.tar.gz::https://github.com/pkufool/simple-sentencepiece/archive/refs/tags/v0.7.tar.gz'
 )
 sha256sums=(
-    'c6f5b6d89b17c48d27aff16130049b8d9bc2f992f5464977a57080e63e78198f'
+    'fd2ea08e68f346c9f85820cd8ae5a0ac2a685c01ed2e9289045a4c6fc040b6d9'
     '1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3'
     '094bf07c11717793561b9417ca2271c59d1cc77f133b5ef2801dab5562e5530e'
     'e9c326dc8c05cd1e044c71f30f1b2e34a6161a3b6ecf445d56b53ff1669e3dec'
