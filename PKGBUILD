@@ -1,7 +1,7 @@
 # Maintainer: mapleafgo <mapleafgo at 163 dot com>
 
 pkgname=huncrow-bin
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="A fast, lightweight code editor rendered in native Go, with built-in LSP, Git graph, Markdown preview and terminal"
 arch=('x86_64' 'aarch64')
@@ -32,5 +32,5 @@ package() {
 }
 
 sha256sums=('8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef')
-sha256sums_x86_64=('c72dc31b367e8f312768938d50284ba709af775ac9f7901baec63719bac1ce5e')
-sha256sums_aarch64=('bc5239bb4919a41fa93958a1f76a8ff3559f05c3d2f3f8d9876e903ed0ec0735')
+sha256sums_x86_64=('2c2c927d537074fde62d961c1e082be356fb1feeb06e1c30de477c205d928dce')
+sha256sums_aarch64=('b80fb92ae0b750bcad8513d9baad3419bddddb1b9ef200082440abab1cbc7f16')
