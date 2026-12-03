@@ -1,6 +1,6 @@
 # Maintainer: patcito
 pkgname=regina-core-bin
-pkgver=0.1.35
+pkgver=0.1.36
 pkgrel=1
 pkgdesc="Regina persistent terminal daemon and CLI (herdr-core / rgn, hc kept as an alias, prebuilt binary)"
 arch=('x86_64')
@@ -11,8 +11,8 @@ provides=('regina-core' 'herdr-core')
 conflicts=('regina-core' 'herdr-core')
 
 _asset="regina-core-${pkgver}-1-x86_64.pkg.tar.zst"
-source=("https://github.com/patcito/regina/releases/download/v0.1.35/${_asset}")
-sha256sums=('b91a9f54f0e887b7ddb775dd053eee199c40076cd50188f77dbd24daba8d3d47')
+source=("https://github.com/patcito/regina/releases/download/v0.1.36/${_asset}")
+sha256sums=('f648f591ac9e97d79eeaa59fa80c72c0a4f2ec6f6c82eb211adbc88b5b661bef')
 noextract=("${_asset}")
 
 package() {
