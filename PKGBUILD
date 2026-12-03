@@ -6,7 +6,7 @@
 #
 # See docs/knowledgebase/concepts/releases.md for the release workflow.
 pkgname=tower-bin
-pkgver=0.9.0
+pkgver=0.10.0
 pkgrel=1
 pkgdesc="Control and visibility for herds of coding agents"
 arch=("aarch64" "x86_64")
@@ -20,11 +20,11 @@ conflicts=("tower" "tower-git")
 # same name from SRCDEST or the helper's cache, so a bare name makes the next
 # upgrade fail the checksum with "One or more files did not pass the validity
 # check!".
-source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/geoffjay/tower/releases/download/v0.9.0/tower-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_aarch64=('f25ab79c85411da5fe9ee71876b928bb42852f3e317f1a8f8bd9937d58bdf92d')
+source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/geoffjay/tower/releases/download/v0.10.0/tower-aarch64-unknown-linux-gnu.tar.gz")
+sha256sums_aarch64=('f1c7fbf1cdeaf7244966b242e18da5c7942e957e7b7cea903e873a5ff47a697e')
 
-source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/geoffjay/tower/releases/download/v0.9.0/tower-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('c630a71a831e9788c28fab07f75464fb6b21ebd988832abea4887a6e8df19247')
+source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/geoffjay/tower/releases/download/v0.10.0/tower-x86_64-unknown-linux-gnu.tar.gz")
+sha256sums_x86_64=('87d9d594aaefbaf66bd06e8e813cab45e635e5a3d5016e4dc096509f6d7f8612')
 
 package() {
     install -Dm755 "tower" "${pkgdir}/usr/bin/tower"
