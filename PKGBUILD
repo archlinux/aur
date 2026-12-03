@@ -1,6 +1,6 @@
 # Maintainer: tee < teeaur at duck dot com >
 pkgname=eidos-lite-bin
-pkgver=0.41.0
+pkgver=0.42.0
 pkgrel=1
 pkgdesc="A single-file relational spreadsheet for you and your agent, built on standard SQLite"
 arch=(x86_64)
@@ -9,7 +9,7 @@ license=('AGPL-3.0-or-later')
 depends=('glib2' 'cairo' 'gtk3' 'hicolor-icon-theme')
 _src="https://github.com/mayneyao/eidos"
 source=("$_src/releases/download/lite-v$pkgver/Eidos.Lite-$pkgver-linux-amd64.deb")
-b2sums=('b2b70f9a77e56e4001b38183d9d16493e2cee47d9cf49aec4314d2e1be42f0ecdf2658bfbf78cb2d3d5f3a4712530eee32472803e86f6f914f12c5ee3312daa5')
+b2sums=('8adab226f34ac8e556b6d3649d4e597b744bb7ff1ec8e78c1ed6a96615d827fe2620e8dcf1968124c961dc0a80fdfe7121e45aa9820b94764764fb666a93a7c1')
 
 package(){
   tar -xf data.tar.xz -C "$pkgdir"
