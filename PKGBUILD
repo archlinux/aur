@@ -4,7 +4,7 @@
 pkgname=gemini-desktop-linux-bin
 _pkgname=gemini-desktop-linux
 pkgver=1.25.1
-pkgrel=3
+pkgrel=4
 pkgdesc='Unofficial Linux port of the official Google Gemini desktop app (prebuilt binary)'
 arch=('x86_64')
 url='https://github.com/xxnuo/gemini-desktop-linux'
@@ -23,7 +23,7 @@ source=(
   "${_pkgname}-${pkgver}-${pkgrel}-${CARCH}.pkg.tar.zst::${url}/releases/download/v${pkgver}-${pkgrel}/${_pkgname}-${pkgver}-${pkgrel}-${CARCH}.pkg.tar.zst"
 )
 noextract=("${_pkgname}-${pkgver}-${pkgrel}-${CARCH}.pkg.tar.zst")
-sha256sums=('65b0e2759adcc4ec61450d08800bcef8cdfa845e2ab3af98ac2156556e53b208')
+sha256sums=('1ff6a5422b297ae992b12ef77f2706de01c57686927fbaefb108bd1bd66915dc')
 
 package() {
   bsdtar --no-same-owner -xf "${srcdir}/${_pkgname}-${pkgver}-${pkgrel}-${CARCH}.pkg.tar.zst" -C "${pkgdir}" usr
