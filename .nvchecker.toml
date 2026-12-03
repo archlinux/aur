@@ -1,0 +1,8 @@
+[kchmviewer]
+source = "git"
+git = "https://github.com/gyunaev/kchmviewer.git"
+use_max_tag = true
+# upstream's current scheme is RELEASE_8_0; older tags use release-7.4 / v7.7-release
+include_regex = 'RELEASE_[0-9]+_[0-9]+'
+from_pattern = 'RELEASE_([0-9]+)_([0-9]+)'
+to_pattern = '\1.\2'
