@@ -1,6 +1,6 @@
 pkgbase = loaf-fm-bin
 	pkgdesc = Material 3 Expressive File Manager built with Qt6 Quick and Rust
-	pkgver = 0.5.0
+	pkgver = 0.5.1
 	pkgrel = 1
 	url = https://github.com/m-uvex/loaf-fm
 	arch = x86_64
@@ -21,9 +21,9 @@ pkgbase = loaf-fm-bin
 	optdepends = polkit: Open as Administrator
 	provides = loaf
 	conflicts = loaf-fm
-	noextract = loaf-x86_64-0.5.0.tzst
+	noextract = loaf-x86_64-0.5.1.tzst
 	options = !strip
-	source_x86_64 = loaf-x86_64-0.5.0.tzst::https://github.com/m-uvex/loaf-fm/releases/download/v0.5.0/loaf-0.5.0-1-x86_64.pkg.tar.zst
-	sha256sums_x86_64 = e25ace09e344f0ac38a7b1aa5226f3ab30718e90fba5772ebcac9d8efd0c55cb
+	source_x86_64 = loaf-x86_64-0.5.1.tzst::https://github.com/m-uvex/loaf-fm/releases/download/v0.5.1/loaf-0.5.1-1-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = 93ada48c8ca0e824591b6e535726f95cbce08c9fb564ce8a050f65482f1d47a2
 
 pkgname = loaf-fm-bin
