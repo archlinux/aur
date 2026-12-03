@@ -1,7 +1,7 @@
 pkgbase = friday-git
-	pkgdesc = FRIDAY: press a key, ask about what's on screen or selected, get an answer
+	pkgdesc = FRIDAY (latest development build): press a key, ask about what's on screen or selected, get an answer
 	pkgver = 0.19.0.r3105.g916883f
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/sreevarshan-xenoz/project-friday
 	install = friday.install
 	arch = x86_64
