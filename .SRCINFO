@@ -1,17 +1,17 @@
 pkgbase = mcp-grafana-bin
 	pkgdesc = MCP server for Grafana (prebuilt)
-	pkgver = 2.4.0
+	pkgver = 2.5.0
 	pkgrel = 1
 	url = https://github.com/grafana/mcp-grafana
 	install = mcp-grafana.install
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
-	provides = mcp-grafana=2.4.0
+	provides = mcp-grafana=2.5.0
 	conflicts = mcp-grafana
-	source_x86_64 = mcp-grafana-2.4.0-x86_64.tar.gz::https://github.com/grafana/mcp-grafana/releases/download/v2.4.0/mcp-grafana_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = 6758ec29de0c300f662a4c74682048e7ab34722515296095928dd0d9c9bfc01f
-	source_aarch64 = mcp-grafana-2.4.0-aarch64.tar.gz::https://github.com/grafana/mcp-grafana/releases/download/v2.4.0/mcp-grafana_Linux_arm64.tar.gz
-	sha256sums_aarch64 = 94923a8d83c373f62117a430d372433cd2c92da99587657d7520e4c627e4dba3
+	source_x86_64 = mcp-grafana-2.5.0-x86_64.tar.gz::https://github.com/grafana/mcp-grafana/releases/download/v2.5.0/mcp-grafana_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 2bea698df95be43c5e2210db3f4d085e71a1a4446f3482cbe67e0bc5cc6b1af6
+	source_aarch64 = mcp-grafana-2.5.0-aarch64.tar.gz::https://github.com/grafana/mcp-grafana/releases/download/v2.5.0/mcp-grafana_Linux_arm64.tar.gz
+	sha256sums_aarch64 = 2a511da7c2dd27ee734b4d65aae86b13551dbbdc2507554575cc6a4b8fe0643c
 
 pkgname = mcp-grafana-bin
