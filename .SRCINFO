@@ -1,6 +1,6 @@
 pkgbase = uah-bin
 	pkgdesc = Terminal coding agent that works like Codex, built on unreal-agent
-	pkgver = 1.18.0
+	pkgver = 1.18.1
 	pkgrel = 1
 	url = https://github.com/viktordanov/uah
 	arch = x86_64
@@ -10,13 +10,13 @@ pkgbase = uah-bin
 	optdepends = wl-clipboard: paste images on Wayland
 	optdepends = xclip: paste images on X11
 	optdepends = git: repository context for the agent
-	provides = uah=1.18.0
+	provides = uah=1.18.1
 	conflicts = uah
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/viktordanov/uah/releases/download/v1.18.0/uah-1.18.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 5c16481127fb5da92d292534cd413ea745fbed6cd1b117d37682a8f0888c738e
-	source_aarch64 = https://github.com/viktordanov/uah/releases/download/v1.18.0/uah-1.18.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = e9b6d394745b97edbcf65bea820717b8153ef356359ca5d8e8c9ebff0496221f
+	source_x86_64 = https://github.com/viktordanov/uah/releases/download/v1.18.1/uah-1.18.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = d02cbeea9c070ec214bb8486d8bf386d8110725c7368c169083bc62c1405cdf1
+	source_aarch64 = https://github.com/viktordanov/uah/releases/download/v1.18.1/uah-1.18.1-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 577b0ca8f8d3680a8003c0d7ddf496a904c50d8d751ea123eca0239c97966924
 
 pkgname = uah-bin
