@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=AnnotationForge
-_pkgver=1.56.0
+_pkgver=1.56.1
 pkgname=r-${_pkgname,,}
-pkgver=1.56.0
+pkgver=1.56.1
 pkgrel=1
 pkgdesc='Tools for building SQLite-based annotation data packages'
 arch=('any')
@@ -39,7 +39,7 @@ optdepends=(
   r-runit
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('edfe90bcb69c0eb899efc1eb44828732313eab67fe0f981db30e6a75e1c0d5cd')
+sha256sums=('78acdee2026252b975627793fa4490f0b29bee6670e2c85b620efbf018d5773b')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
