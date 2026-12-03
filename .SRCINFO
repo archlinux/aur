@@ -1,0 +1,16 @@
+pkgbase = lundukecity
+	pkgdesc = A windowed city-building game (Micropolis engine) for the Lunduke Computer Operating System (LCOS)
+	pkgver = 1.1.0
+	pkgrel = 1
+	url = https://github.com/BryanLunduke/LundukeCity
+	arch = x86_64
+	license = GPL-3.0-or-later
+	checkdepends = xorg-server-xvfb
+	makedepends = meson
+	makedepends = ninja
+	depends = gtkmm3
+	optdepends = libpulse: sound effects
+	source = lundukecity-1.1.0-1.tar.gz::https://github.com/BryanLunduke/LundukeCity/archive/refs/tags/v1.1.0-1.tar.gz
+	sha256sums = a45c5e8e98d7a75326bd8625577247077783cc67f7fc03b0fc1b2606ea0c821e
+
+pkgname = lundukecity
