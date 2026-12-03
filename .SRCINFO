@@ -1,0 +1,31 @@
+pkgbase = m3ga-panopticon-bin
+	pkgdesc = Recursive photo overview and pixel-exact viewer for KDE Plasma (prebuilt)
+	pkgver = 0.0.1
+	pkgrel = 1
+	url = https://github.com/Megaguy32/m3ga-panopticon
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = qt6-base
+	depends = qt6-declarative
+	depends = qt6-svg
+	depends = kirigami
+	depends = kdeclarative
+	depends = qqc2-desktop-style
+	depends = breeze-icons
+	depends = hicolor-icon-theme
+	depends = kio
+	depends = kxmlgui
+	depends = kconfig
+	depends = kcoreaddons
+	depends = kiconthemes
+	depends = kcompletion
+	depends = kwidgetsaddons
+	depends = kjobwidgets
+	optdepends = qt6-imageformats: WebP, TIFF and more image formats
+	optdepends = kimageformats: AVIF, HEIF, JPEG XL, PSD, RAW and more image formats
+	provides = m3ga-panopticon=0.0.1
+	conflicts = m3ga-panopticon
+	source = m3ga-panopticon-0.0.1-x86_64.tar.zst::https://github.com/Megaguy32/m3ga-panopticon/releases/download/v0.0.1/m3ga-panopticon-0.0.1-x86_64.tar.zst
+	sha256sums = SKIP
+
+pkgname = m3ga-panopticon-bin
