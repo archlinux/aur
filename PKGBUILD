@@ -1,6 +1,6 @@
 # Maintainer: Jesse Hills <3060199+jesserockz@users.noreply.github.com>
 pkgname=esphome-desktop-bin
-pkgver=1.2.0
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="ESPHome Device Builder desktop app (pre-built binary)"
 arch=('x86_64')
@@ -23,7 +23,7 @@ depends=(
 )
 conflicts=('esphome-desktop')
 source=("$pkgname-$pkgver.deb::$url/releases/download/v${pkgver}/ESPHome.Device.Builder_${pkgver}_amd64.deb")
-sha256sums=('0034cc4b1b5b41f603ee2ba8a300b17c731de727cecc22b11a640ffcc9fa1915')
+sha256sums=('ddb8401662a11eea97f2a771594b1d4f2d834afcae96aa19012ce5eb0e2bd654')
 options=('!strip')
 
 package() {
