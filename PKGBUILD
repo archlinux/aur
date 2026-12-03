@@ -1,7 +1,7 @@
 # Maintainer: Will Handley <wh260@cam.ac.uk> (aur.archlinux.org/account/wjhandley)
 pkgname=python-camb  
 _name=${pkgname#python-}
-pkgver=2.0.4
+pkgver=2.0.5
 pkgrel=1
 pkgdesc="Code for Anisotropies in the Microwave Background"
 arch=(any)
@@ -16,7 +16,7 @@ backup=()
 options=(!emptydirs)
 install=
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
-sha256sums=('2f1f5f3b3964a3746693dc88a54218dca4ea049a04726f8177664c11d2d2616e')
+sha256sums=('9faae0e22d35f7b9e8cd93364ea238681a86e643bc68deb720a3745680e515a5')
 build() {
     cd "$srcdir/$_name-$pkgver"
     export MAKEFLAGS="-j1"
@@ -25,6 +25,6 @@ build() {
 
 package() {
     cd "$srcdir/$_name-$pkgver"
-    install -D -m644 $srcdir/../LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE" 
+    install -D -m644 LICENCE.txt "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
     python -m installer --destdir="$pkgdir" dist/*.whl
 }
