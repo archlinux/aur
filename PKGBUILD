@@ -2,7 +2,7 @@
 
 _name=openinference-semantic-conventions
 pkgname=python-$_name
-pkgver=0.1.47
+pkgver=0.1.48
 pkgrel=1
 pkgdesc="OpenInference Semantic Conventions."
 arch=('any')
@@ -15,7 +15,7 @@ makedepends=('python-hatchling'
              'python-installer')
 checkdepends=('python-pytest')
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/$pkgname-v$pkgver.tar.gz")
-sha256sums=('8696315d76ef3fa8983dbd2bd71e0da1ea173feebabb922a1a56eae72137f189')
+sha256sums=('393496ef32a7f576099cbef0443907a08372535a611612ad760d825eb9f7d60c')
 
 build() {
   cd "${_name%%-*}-$pkgname-v$pkgver/${pkgname/-//}"
