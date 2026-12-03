@@ -6,7 +6,7 @@
 pkgname=regent-git
 pkgver=r0.0.0
 pkgrel=1
-pkgdesc="Remote signer for Nostr (NIP-46) — development build"
+pkgdesc="Nostr signer for Linux — development build"
 arch=('x86_64')
 url="https://gitea.kosmos.org/raucao/regent"
 license=('Unlicense')
