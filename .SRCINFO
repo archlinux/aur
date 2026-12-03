@@ -1,0 +1,60 @@
+pkgbase = python-pytorch-rocm-gfx90a-bin
+	pkgdesc = AMD prebuilt PyTorch 2.15.0 + ROCm 10.2 with gfx90a (MI210) kernels
+	pkgver = 2.15.0
+	pkgrel = 1
+	url = https://repo.amd.com/rocm/
+	arch = x86_64
+	license = BSD-3-Clause
+	license = MIT
+	makedepends = python-installer
+	makedepends = python-wheel
+	depends = python>=3.14
+	depends = rocm-gfx90a-bin>=10.2
+	depends = python-filelock
+	depends = python-typing_extensions
+	depends = python-setuptools
+	depends = python-sympy>=1.13.3
+	depends = python-networkx>=2.5.1
+	depends = python-jinja
+	depends = python-fsspec>=0.8.5
+	depends = python-numpy
+	depends = python-pillow
+	depends = python-yaml
+	depends = python-psutil
+	depends = python-click
+	depends = python-aiofiles
+	optdepends = python-tqdm: progress bars in torch.hub / ONNX export
+	optdepends = python-tabulate: distributed / fx table printing
+	optdepends = python-rich: distributed tensor debug visualisation
+	optdepends = python-safetensors: safetensors checkpoint support
+	optdepends = python-aiohttp: distributed RPC / elastic
+	optdepends = python-redis: distributed elastic rendezvous
+	optdepends = python-hypothesis: property-based tests
+	optdepends = python-pytest: torch.testing
+	provides = python-pytorch=2.15.0
+	provides = python-torchvision=0.29.2
+	provides = python-torchaudio=2.11.1
+	provides = python-triton=3.9.0
+	conflicts = python-pytorch
+	conflicts = python-torchvision
+	conflicts = python-torchaudio
+	conflicts = python-triton
+	conflicts = python-pytorch-rocm
+	conflicts = python-pytorch-opt-rocm
+	options = !strip
+	source = torch-2.15.0+rocm10.2.0-cp314-cp314-linux_x86_64.whl::https://stable.repo.amd.com/rocm/whl-next/torch/torch-2.15.0%2Brocm10.2.0-cp314-cp314-linux_x86_64.whl
+	source = amd_torch_device_gfx90a-2.15.0+rocm10.2.0-cp314-cp314-linux_x86_64.whl::https://stable.repo.amd.com/rocm/whl-next/amd-torch-device-gfx90a/amd_torch_device_gfx90a-2.15.0%2Brocm10.2.0-cp314-cp314-linux_x86_64.whl
+	source = torchvision-0.29.2+rocm10.2.0-py3-none-linux_x86_64.whl::https://stable.repo.amd.com/rocm/whl-next/torchvision/torchvision-0.29.2%2Brocm10.2.0-py3-none-linux_x86_64.whl
+	source = amd_torchvision_device_gfx90a-0.29.2+rocm10.2.0-py3-none-linux_x86_64.whl::https://stable.repo.amd.com/rocm/whl-next/amd-torchvision-device-gfx90a/amd_torchvision_device_gfx90a-0.29.2%2Brocm10.2.0-py3-none-linux_x86_64.whl
+	source = torchaudio-2.11.1+rocm10.2.0-py3-none-linux_x86_64.whl::https://stable.repo.amd.com/rocm/whl-next/torchaudio/torchaudio-2.11.1%2Brocm10.2.0-py3-none-linux_x86_64.whl
+	source = triton-3.9.0+git0a6e13e6.rocm10.2.0-cp314-cp314-linux_x86_64.whl::https://stable.repo.amd.com/rocm/whl-next/triton/triton-3.9.0%2Bgit0a6e13e6.rocm10.2.0-cp314-cp314-linux_x86_64.whl
+	source = rocm_sdk.py
+	sha512sums = 1c7feb72b62bf243617359b3ed9e7f318d87d542bcc25b8dae93ad090a3bc5e02df229ad4bd19a65d2cb2712c014b01530c4aca0430abf977db418f1f8bd0447
+	sha512sums = dd0e64fe090f26e872cc1007ae480148cc67bca6cfc340bf2d249057a7a2994fdc21a7d48bdf165797e8b52995f730e5ae6bcb65ef7cb15156effd5f4463f78f
+	sha512sums = 8ad626f6a8a551e7ae23af047e2d224e03af1797d2feb32c1592b80482b5f1fbd61ea9ba2d04fbab4d2ff97015637861fe2789b4cc5ae3e67253a86eae313571
+	sha512sums = 4348dc04075ef5e6c851ff1bd86e745cdef4e924a15bc52d86a5706e05cefaf4b3eac4fa55af8d33fdc96494db617071b0d939fbee4526f11b4ad14f8f9d8fd0
+	sha512sums = 70a9932acc402c810bcf34c6209051da0169ed64e387591bbd97a7903cf5c6ad37c9dcc2d387c4a084f8fbd7be32283d4c7b21209d702f428690d9ad0002d859
+	sha512sums = 02851132b233b41a7c2e06d795b79ae845029fd5ae7f3f48d3a68c332ee4faf70892ce3aebe3d91936bd3dc7227fe57c029655076bcc88239dbc1ec7a1e1a43a
+	sha512sums = SKIP
+
+pkgname = python-pytorch-rocm-gfx90a-bin
