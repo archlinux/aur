@@ -1,22 +1,116 @@
 #!/usr/bin/env bash
 set -euo pipefail
+cd /usr/share/legion
+export PYTHONPATH=/usr/share/legion/vendor
 
-USER_NAME="$(id -un 2>/dev/null || whoami)"
-USER_HOME="${HOME:-$(getent passwd "$USER_NAME" | cut -d: -f6 2>/dev/null || true)}"
-if test -z "$USER_HOME"; then
-  USER_HOME="/home/$USER_NAME"
+umask 077
+
+if [[ -z "${LEGION_TMPDIR:-}" ]]; then
+    runtime="${XDG_RUNTIME_DIR:-/tmp}"
+    [[ -d "$runtime" && -w "$runtime" && -O "$runtime" ]] || runtime=/tmp
+    LEGION_TMPDIR="$(mktemp -d "$runtime/legion.XXXXXXXX")"
 fi
-UID_NUM="$(id -u 2>/dev/null || echo 1000)"
 
-DISPLAY_VAL="${DISPLAY:-:0}"
-XAUTH_VAL="${XAUTHORITY:-$USER_HOME/.Xauthority}"
-XDG_VAL="${XDG_RUNTIME_DIR:-/run/user/$UID_NUM}"
-DBUS_VAL="${DBUS_SESSION_BUS_ADDRESS:-}"
+export LEGION_TMPDIR
 
-exec pkexec env \
-  HOME="$USER_HOME" USER="$USER_NAME" LOGNAME="$USER_NAME" \
-  DISPLAY="$DISPLAY_VAL" XAUTHORITY="$XAUTH_VAL" \
-  XDG_RUNTIME_DIR="$XDG_VAL" DBUS_SESSION_BUS_ADDRESS="$DBUS_VAL" \
-  XDG_CONFIG_HOME="$USER_HOME/.config" XDG_DATA_HOME="$USER_HOME/.local/share" \
-  QT_QPA_PLATFORMTHEME="" QT_STYLE_OVERRIDE=Fusion \
-  bash -lc "cd /usr/share/legion && exec python3 ./legion.py"
+if (( $# > 0 )); then
+    exec /usr/bin/python3 legion.py "$@"
+fi
+
+exec /usr/bin/python3 - <<'LEGION_DESKTOP'
+
+import http.client
+import signal
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+
+def stop(process, sig):
+    if process is None or process.poll() is not None:
+        return
+
+    process.send_signal(sig)
+
+    try:
+        process.wait(timeout=10)
+    except subprocess.TimeoutExpired:
+        process.terminate()
+        process.wait(timeout=5)
+
+def ready(port):
+    connection = http.client.HTTPConnection(
+        "127.0.0.1", port, timeout=1
+    )
+    try:
+        connection.request("GET", "/")
+        return connection.getresponse().status in (
+            200, 302, 303, 307, 308, 401, 403
+        )
+    except OSError:
+        return False
+    finally:
+        connection.close()
+
+def main():
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        port = sock.getsockname()[1]
+
+    url = f"http://127.0.0.1:{port}/"
+
+    server = subprocess.Popen(
+        [sys.executable, "legion.py", "--web",
+         "--web-port", str(port)],
+        start_new_session=True
+    )
+
+    browser = None
+
+    try:
+        for _ in range(120):
+            if server.poll() is not None:
+                raise RuntimeError("Legion server stopped unexpectedly")
+            if ready(port):
+                break
+            time.sleep(0.25)
+        else:
+            raise RuntimeError("Legion startup timed out")
+
+        with tempfile.TemporaryDirectory(
+            prefix="legion-browser-",
+            ignore_cleanup_errors=True
+        ) as profile:
+            browser = subprocess.Popen([
+                "/usr/bin/chromium",
+                f"--app={url}",
+                f"--user-data-dir={profile}",
+                "--no-first-run",
+                "--no-default-browser-check",
+                "--disable-background-mode",
+            ], start_new_session=True)
+
+            print("Legion desktop window started:", url, flush=True)
+
+            try:
+                while browser.poll() is None:
+                    if server.poll() is not None:
+                        raise RuntimeError("Legion server stopped")
+                    time.sleep(0.5)
+            finally:
+                stop(browser, signal.SIGTERM)
+
+    except KeyboardInterrupt:
+        pass
+    finally:
+        stop(server, signal.SIGINT)
+        print("Legion server stopped", flush=True)
+
+def interrupt(*args):
+    raise KeyboardInterrupt
+
+signal.signal(signal.SIGTERM, interrupt)
+main()
+
+LEGION_DESKTOP
