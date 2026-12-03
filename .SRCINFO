@@ -1,6 +1,6 @@
 pkgbase = promptfoo
 	pkgdesc = Test and evaluate LLM outputs - AI red teaming, pentesting, and vulnerability scanning
-	pkgver = 0.126.0
+	pkgver = 0.127.0
 	pkgrel = 1
 	url = https://github.com/promptfoo/promptfoo
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = promptfoo
 	depends = nodejs
 	optdepends = python: for Python providers
 	optdepends = ollama: for local Ollama models
-	noextract = promptfoo-0.126.0.tgz
+	noextract = promptfoo-0.127.0.tgz
 	options = !strip
-	source = https://registry.npmjs.org/promptfoo/-/promptfoo-0.126.0.tgz
-	sha256sums = 2dac1d087ced6e44e753c666952bdb2df9b456688bdc5a8fbfe6c1acf4159272
+	source = https://registry.npmjs.org/promptfoo/-/promptfoo-0.127.0.tgz
+	sha256sums = 369d1f9d06583e2763c8df8604a78110b5699c6f569859a995129bebdb45f7d9
 
 pkgname = promptfoo
