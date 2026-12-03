@@ -1,7 +1,7 @@
 pkgname=fdroidserver
-pkgver=2.4.5
+pkgver=2.4.6
 epoch=1
-pkgrel=2
+pkgrel=1
 pkgdesc="F-Droid repository management tools"
 url="https://gitlab.com/fdroid/$pkgname"
 license=('AGPL-3.0-only')
@@ -28,7 +28,7 @@ optdepends=(
 arch=('any')
 options=(!emptydirs)
 source=("$pkgname-$pkgver.tar.gz::https://gitlab.com/fdroid/fdroidserver/-/archive/${pkgver}/fdroidserver-${pkgver}.tar.gz")
-sha256sums=('d118e5b837fd535d4e335851dbda61490b651f6f5de5c724beec9327c85885ab')
+sha256sums=('b855b8b22aa3bd8acf67df0ba77412409a8c521a4cbcbed35e26491c6d6e725d')
 
 package() {
     cd "${srcdir}/${pkgname}-${pkgver}"

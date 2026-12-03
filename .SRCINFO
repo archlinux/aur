@@ -1,7 +1,7 @@
 pkgbase = fdroidserver
 	pkgdesc = F-Droid repository management tools
-	pkgver = 2.4.5
-	pkgrel = 2
+	pkgver = 2.4.6
+	pkgrel = 1
 	epoch = 1
 	url = https://gitlab.com/fdroid/fdroidserver
 	arch = any
@@ -40,7 +40,7 @@ pkgbase = fdroidserver
 	optdepends = virtualbox: Buildserver virtual machine support
 	optdepends = wordpress: Web repository plugin
 	options = !emptydirs
-	source = fdroidserver-2.4.5.tar.gz::https://gitlab.com/fdroid/fdroidserver/-/archive/2.4.5/fdroidserver-2.4.5.tar.gz
-	sha256sums = d118e5b837fd535d4e335851dbda61490b651f6f5de5c724beec9327c85885ab
+	source = fdroidserver-2.4.6.tar.gz::https://gitlab.com/fdroid/fdroidserver/-/archive/2.4.6/fdroidserver-2.4.6.tar.gz
+	sha256sums = b855b8b22aa3bd8acf67df0ba77412409a8c521a4cbcbed35e26491c6d6e725d
 
 pkgname = fdroidserver
