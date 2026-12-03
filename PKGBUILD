@@ -10,7 +10,7 @@ pkgrel=1
 pkgdesc="A cross-platform GUI app for saving SHSH blobs using tsschecker"
 arch=('x86_64')
 url='https://github.com/airsquared/blobsaver'
-license=('GPL3')
+license=('GPL-3.0-or-later')
 depends=('bash'
          'zlib'
          )
