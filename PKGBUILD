@@ -1,9 +1,9 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=android-messages-desktop
-pkgver=6.1.1
+pkgver=7.0.0
 pkgrel=1
 _nodeversion=24
-_electronversion=41
+_electronversion=45
 pkgdesc="Android Messages as a cross-platform desktop app"
 arch=('x86_64')
 url="https://github.com/OrangeDrangon/android-messages-desktop"
@@ -17,7 +17,7 @@ makedepends=(
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
         "$pkgname.sh"
         "$pkgname.desktop")
-sha256sums=('f8809c0d7cfcd79c2f8b1803dba7850e865e37f43abb84dc75545e4eb4ba961f'
+sha256sums=('4e02dbed4351d6fbe030e3c36abe917f9e6666647b55156cbea6ed807178446b'
             'e8b021832cbf8a6759f7808f5e667c91dbb6d8d1f973ea0bc6578c2c52674bcb'
             '5424bdbff21eae2161c072707ef2d5adb54a040c0aad9df13fb3576a74f02217')
 
@@ -33,10 +33,10 @@ _ensure_local_nvm() {
 }
 
 prepare() {
-  cd "$pkgname-$pkgver"
   _ensure_local_nvm
   nvm install "${_nodeversion}"
 
+  cd "$pkgname-$pkgver"
   export PNPM_HOME="$srcdir/pnpm-home"
   pnpm install --frozen-lockfile
 
