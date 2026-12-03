@@ -4,7 +4,7 @@
 # shellcheck disable=SC2034,SC2164
 
 pkgname=xiu
-pkgver=0.14.0
+pkgver=0.15.0
 pkgrel=1
 pkgdesc='Simple, fast and secure live media server in pure Rust'
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ depends=('gcc-libs' 'opus')
 makedepends=('cargo' 'mold')
 conflicts=("${pkgname}-bin" "${pkgname}-git")
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('556a22760b37c761180ed530a11c80bebe6118aae7963354f124a40f1d42baa7')
+sha256sums=('518453e7f2dbc3ebb61982c1dec272f24f153697a6b19123c3f302a85a7080c1')
 
 prepare() {
   cd "$pkgname-$pkgver"
