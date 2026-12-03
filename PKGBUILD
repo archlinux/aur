@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=bruin-bin
-pkgver=0.11.842
+pkgver=0.11.843
 pkgrel=1
 pkgdesc="Build data pipelines with SQL and Python, ingest data from different sources, add quality checks, and build end-to-end flows"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/bruin_Linux_x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/bruin_Linux_arm64.tar.gz")
-sha256sums_x86_64=('431e31cb2f863658c3fdc9d8e3cad0833e281bf4436678a64f912184511eb5a5')
-sha256sums_aarch64=('598b7b869e90c65d243b6d091a2a89f3d7348ba3e3b0af7a4c1e5c8e6649d1ae')
+sha256sums_x86_64=('c1e11b31644f7a6b9589a16d19c1251ef3498bbd6fc36fe55af009a16fe0617d')
+sha256sums_aarch64=('8bc0c49e726cb8f76368b9836e94760f3111d4e57d6ffc7623d72dfb754cfa38')
 
 package() {
   install -Dm755 "bruin" "${pkgdir}/usr/bin/bruin"
