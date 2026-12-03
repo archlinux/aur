@@ -1,0 +1,91 @@
+# Maintainer: lucas007 <lucaszhou007@163.com>
+
+# MinerU is a pure-Python document parser. This -git package builds from the
+# pinned upstream release tag; the tag determines the commit, so no separate
+# _commit variable is needed. GPU acceleration is deliberately NOT baked into
+# mineru itself: use an external vLLM server (see GFX90A-USAGE.md).
+pkgname=mineru-rocm-gfx90a-git
+_pkgname=MinerU
+_tag=mineru-4.2.3-released
+pkgver=4.2.3
+pkgrel=1
+pkgdesc='Practical document parsing tool (PDF/OFD/EPUB/HTML/images to Markdown/JSON), gfx90a ROCm stack'
+arch=('any')
+url='https://github.com/opendatalab/MinerU'
+license=('LicenseRef-MinerU-Open-Source-License')
+depends=(
+  'python>=3.11'
+  'python-docvortex'
+  'python-mineru-vl-utils'
+  'python-json-repair'
+  'python-fastapi-offline'
+  'python-click'
+  'python-loguru'
+  'python-numpy'
+  'python-tqdm'
+  'python-requests'
+  'python-httpx'
+  'python-pillow'
+  'python-pypdfium2'
+  'python-yaml'
+  'python-packaging'
+  'python-modelscope'
+  'python-huggingface-hub'
+  'python-filelock'
+  'python-openai'
+  'python-beautifulsoup4'
+  'python-tinycss2'
+  'python-aiosqlite'
+  'python-watchfiles'
+  'python-fastapi'
+  'python-multipart'
+  'uvicorn'
+  'python-pydantic'
+  'python-typing_extensions'
+  'python-typer'
+  'python-rich'
+  'python-jieba'
+  'python-onnx'
+  'python-onnxruntime-rocm'
+  'python-ftfy'
+  'python-shapely'
+  'python-pyclipper'
+  'python-tokenizers'
+  # Directly imported by MinerU's local small-model / OCR paths. Use the
+  # gfx90a build (AMD prebuilt torch 2.15 + MI210 kernels); it Provides
+  # python-pytorch and conflicts with the generic ROCm/CPU torch builds.
+  'python-pytorch-rocm-gfx90a-bin'
+  'python-lxml'
+  'python-sympy'
+  'python-psutil'
+  'python-safetensors'
+)
+optdepends=(
+  'python-vllm-rocm-aiter-gfx90a-git: gfx90a-patched vLLM from source, local VLM engine'
+)
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel' 'git')
+source=(
+  "mineru-${pkgver}.tar.gz::https://github.com/opendatalab/MinerU/archive/refs/tags/${_tag}.tar.gz"
+  GFX90A-USAGE.md
+)
+sha512sums=(
+  'e2f0354b5247481af8dc49aafaa5e592fe10f3e1155d9199dbf394eb31742e065bd911f9dc76f80fe9afb24d5273855f40c0816263b1c66ced80fb5bc3e79f5c'
+  'SKIP'
+)
+
+build() {
+  cd "${_pkgname}-${_tag}"
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  cd "${_pkgname}-${_tag}"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+
+  # MinerU's custom license (Apache-2.0 + additional terms).
+  install -Dm644 LICENSE.md "$pkgdir/usr/share/licenses/$pkgname/LICENSE.md"
+
+  # gfx90a usage notes (install, local vLLM, version-compat warning).
+  install -Dm644 "$srcdir/GFX90A-USAGE.md" \
+    "$pkgdir/usr/share/doc/$pkgname/GFX90A-USAGE.md"
+}
