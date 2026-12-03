@@ -1,0 +1,22 @@
+pkgbase = blacksmith-cli-bin
+	pkgdesc = Blacksmith CLI for running and debugging GitHub Actions jobs in Testbox
+	pkgver = 0.7.68
+	pkgrel = 1
+	url = https://www.blacksmith.sh/
+	arch = x86_64
+	arch = aarch64
+	license = LicenseRef-Proprietary
+	depends = sh
+	depends = rsync
+	depends = ca-certificates
+	optdepends = github-cli: enhanced Testbox status reporting
+	provides = blacksmith=0.7.68
+	conflicts = blacksmith
+	options = !strip
+	options = !debug
+	source_x86_64 = blacksmith-0.7.68-x86_64::https://clireleases.blacksmith.sh/cli/v0.7.68/linux/amd64/blacksmith
+	sha256sums_x86_64 = dccf83825e64a2ae0aea39e144c9c9b0a8b87830212e37256dbaabbc64291555
+	source_aarch64 = blacksmith-0.7.68-aarch64::https://clireleases.blacksmith.sh/cli/v0.7.68/linux/arm64/blacksmith
+	sha256sums_aarch64 = 43c1c2e172f9ab3eb58911977e0462585555ae989de4e7e0b2122c8cab7e1a6e
+
+pkgname = blacksmith-cli-bin
