@@ -4,7 +4,7 @@
 pkgname=gemini-desktop-linux-git
 _pkgname=gemini-desktop-linux
 _upstream_ver=1.25.1
-pkgver=1.25.1.2.r0.g966b3d7
+pkgver=1.25.1.3.r0.gf393f09
 pkgrel=1
 pkgdesc='Unofficial Linux port of the official Google Gemini desktop app (git version)'
 arch=('x86_64')
@@ -48,6 +48,12 @@ prepare() {
   GEMINI_PKGVER="${_upstream_ver}" node "${_src}/prepare.cjs" "${srcdir}/app" "${_src}/linux-patches.json"
   install -Dm644 "${_src}/linux.cjs" "${srcdir}/app/src/linux.cjs"
   install -Dm644 "${_src}/linux-auth.cjs" "${srcdir}/app/src/linux-auth.cjs"
+  install -Dm644 "${_src}/linux-userscripts.cjs" "${srcdir}/app/src/linux-userscripts.cjs"
+  install -Dm644 "${_src}/linux-settings-userscripts.js" "${srcdir}/app/src/settings/linux-settings-userscripts.js"
+  for _builtin in "${srcdir}/${_pkgname}/userscripts/"*.js; do
+    [[ -f "$_builtin" ]] || continue
+    install -Dm644 "$_builtin" "${srcdir}/app/userscripts/$(basename "$_builtin")"
+  done
 
   cargo fetch --locked --manifest-path "${_src}/Cargo.toml" --target "${CARCH}-unknown-linux-gnu"
 
@@ -80,6 +86,12 @@ check() {
   node --check "${srcdir}/app/src/main.js"
   node --check "${srcdir}/app/src/linux.cjs"
   node --check "${srcdir}/app/src/linux-auth.cjs"
+  node --check "${srcdir}/app/src/linux-userscripts.cjs"
+  node --check "${srcdir}/app/src/settings/linux-settings-userscripts.js"
+  for _builtin in "${srcdir}/app/userscripts/"*.js; do
+    [[ -f "$_builtin" ]] || continue
+    node --check "$_builtin"
+  done
   (
     cd "${_src}/connector"
     CGO_ENABLED=0 GOPROXY=off GOCACHE="${srcdir}/go-cache" GOMODCACHE="${srcdir}/go-mod" go test ./...
