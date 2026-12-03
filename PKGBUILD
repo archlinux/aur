@@ -2,7 +2,7 @@
 # Packaging repository: https://github.com/JasonLandbridge/Arch-Linux-AUR-Packages-Updater/tree/main/mcpproxy-bin
 
 pkgname=mcpproxy-bin
-pkgver=0.75.0 # renovate: datasource=github-tags depName=smart-mcp-proxy/mcpproxy-go versioning=semver-coerced extractVersion=^v?(?<version>.*)$
+pkgver=0.76.0 # renovate: datasource=github-tags depName=smart-mcp-proxy/mcpproxy-go versioning=semver-coerced extractVersion=^v?(?<version>.*)$
 pkgrel=1
 pkgdesc="Smart proxy for AI agents using the Model Context Protocol"
 arch=('x86_64' 'aarch64')
@@ -29,8 +29,8 @@ sha256sums=('f07d24f77cf4e69feec20282ff443fe1f83607495b1d03d0306342b00ddb1a61'
             '897cd80d344a5570fcd3526834fffdb0b9bd8087632455dd393f5f2d43c94d47'
             '47220bfb076e34a1d349307679b7d4707fbe1426f1355049e69bced26568fea0'
             '0dbb8e1a0431cffe8d739fee40f73e237ed9be37887e285d7524d1a02afa1ce4')
-sha256sums_x86_64=('b2fcb5aa0879c363e2a2469f7d44506e3e4bd9ceca5be429553f2c82528395f7')
-sha256sums_aarch64=('7365ef33d05a4d72fec25afdff761019c8efab3881286ffd14446e17c1bd0829')
+sha256sums_x86_64=('f872424981c5e0a1b2d1e7e7447478ab4ee3726ffd8701bb12462af2ac63892e')
+sha256sums_aarch64=('e1c085709fb3afb675ba7b9d1eff434e62057f44814921ae4d1f4e359e972f71')
 
 package() {
   install -Dm755 "$srcdir/mcpproxy" \
