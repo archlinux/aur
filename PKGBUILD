@@ -2,7 +2,7 @@
 # Maintainer: Captain Kill Switch Team <support@captainkillswitch.com>
 # -bin package: repacks the released Debian package (static musl binary, no deps).
 pkgname=captain-kill-switch-bin
-pkgver=0.4.18
+pkgver=0.4.19
 pkgrel=1
 pkgdesc="Close every running application in one click from the system tray"
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=('captain-kill-switch')
 depends=('hicolor-icon-theme')
 options=('!strip')
 source=("https://captainkillswitch.com/releases/v${pkgver}/captain-kill-switch-${pkgver}-linux-amd64.deb")
-sha256sums=('df65e4043a6c428ebcb8adb8c8a3f8072d15d88d24084e4601a5d34d414bf1dd')
+sha256sums=('b4a59d940f81e5ed560b47eccaba639c5d8348bb42ed7076715d9dfd7283ec1c')
 
 package() {
   # makepkg auto-extracts the .deb (ar archive) into srcdir; the payload lives
