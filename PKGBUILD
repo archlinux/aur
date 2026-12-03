@@ -2,16 +2,16 @@
 appname=kt5
 pkgname=$appname-bin
 orgname=Iztech
-pkgver=2.0.42
+pkgver=2.0.43
 pkgrel=1
 pkgdesc="Программа для управления калибраторами температуры серии КТ-5 производства ООО ИзТех"
 url="https://www.iztech.ru"
 license=(custom)
-depends=("qt5-base" "qt5-multimedia" "qt5-svg" "qt5-serialport" "qwt" "sqlite")
+depends=("qt5-base" "qt5-multimedia" "qt5-svg" "qt5-serialport" "qwt-qt5" "sqlite")
 arch=("x86_64")
 options=("strip" "!debug")
 source=("$url/content/files/app/$pkgname-linux-x86_64.tar.gz")
-md5sums=("df5d73bd2f6e5690c3ffe1ac3c337aee")
+md5sums=("6a461b2846cb0972e00b8a4c5d9b561a")
 
 package() {
 	install -Dm755 "$srcdir/kt5" "$pkgdir/usr/bin/$appname"
