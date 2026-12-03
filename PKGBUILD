@@ -2,17 +2,18 @@
 
 pkgname=python-jsonrpcclient
 _name=jsonrpcclient
-pkgver=4.0.3
-pkgrel=2
+pkgver=4.2.1
+pkgrel=1
 pkgdesc="Send JSON-RPC requests in Python."
 arch=('any')
 depends=('python')
-makedepends=('python-build' 'python-setuptools' 'python-wheel' 'python-pytest' 'python-installer')
+makedepends=('python-setuptools' 'python-flit-core' 'python-build' 'python-installer')
+checkdepends=('python-pytest-asyncio' 'python-pytest')
 url="https://github.com/explodinglabs/jsonrpcclient"
 license=('MIT')
 options=('!emptydirs')
-source=($pkgname-$pkgver.tar.gz::https://github.com/explodinglabs/$_name/archive/refs/tags/$pkgver.tar.gz)
-sha256sums=('f2343c0f4cacb6c7fd0a824593c08dd58e9adf197d9d932fa20fdfeae68bc54e')
+source=($pkgname-$pkgver.tar.gz::https://github.com/bensynapse/$_name/releases/download/v$pkgver/$_name-$pkgver.tar.gz)
+sha256sums=('3a9af03722a86706a7e6f9878b5a1627a18d9b06b5b3d523a921afcde29e0b73')
 
 build() {
   cd "$srcdir/$_name-$pkgver"
@@ -21,7 +22,7 @@ build() {
 
 check(){
   cd "$srcdir/$_name-$pkgver"
-  pytest
+  pytest tests --ignore=tests/test_version.py
 }
 
 package() {

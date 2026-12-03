@@ -1,18 +1,19 @@
 pkgbase = python-jsonrpcclient
 	pkgdesc = Send JSON-RPC requests in Python.
-	pkgver = 4.0.3
-	pkgrel = 2
+	pkgver = 4.2.1
+	pkgrel = 1
 	url = https://github.com/explodinglabs/jsonrpcclient
 	arch = any
 	license = MIT
-	makedepends = python-build
+	checkdepends = python-pytest-asyncio
+	checkdepends = python-pytest
 	makedepends = python-setuptools
-	makedepends = python-wheel
-	makedepends = python-pytest
+	makedepends = python-flit-core
+	makedepends = python-build
 	makedepends = python-installer
 	depends = python
 	options = !emptydirs
-	source = python-jsonrpcclient-4.0.3.tar.gz::https://github.com/explodinglabs/jsonrpcclient/archive/refs/tags/4.0.3.tar.gz
-	sha256sums = f2343c0f4cacb6c7fd0a824593c08dd58e9adf197d9d932fa20fdfeae68bc54e
+	source = python-jsonrpcclient-4.2.1.tar.gz::https://github.com/bensynapse/jsonrpcclient/releases/download/v4.2.1/jsonrpcclient-4.2.1.tar.gz
+	sha256sums = 3a9af03722a86706a7e6f9878b5a1627a18d9b06b5b3d523a921afcde29e0b73
 
 pkgname = python-jsonrpcclient
