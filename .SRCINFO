@@ -1,0 +1,22 @@
+pkgbase = sqlkit-bin
+	pkgdesc = SQL client and database GUI for PostgreSQL, MySQL, SQLite, DuckDB and many more
+	pkgver = 1.0.5
+	pkgrel = 1
+	url = https://github.com/geek-fun/sqlkit
+	arch = x86_64
+	license = Apache-2.0
+	depends = gtk3
+	depends = webkit2gtk-4.1
+	optdepends = libayatana-appindicator: tray icon
+	optdepends = java-runtime: JDBC bridge for databases without a native driver
+	provides = sqlkit
+	conflicts = sqlkit
+	noextract = sqlkit-1.0.5-x86_64.deb
+	options = !strip
+	options = !debug
+	source = sqlkit-1.0.5-LICENSE::https://raw.githubusercontent.com/geek-fun/sqlkit/v1.0.5/LICENSE
+	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+	source_x86_64 = sqlkit-1.0.5-x86_64.deb::https://github.com/geek-fun/sqlkit/releases/download/v1.0.5/SqlKit_1.0.5_amd64.deb
+	sha256sums_x86_64 = bbe9556576b7b33b4e4377e69c309cd3d9f5b833d56720e868a8bbff0f39ea08
+
+pkgname = sqlkit-bin
