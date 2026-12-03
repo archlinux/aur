@@ -4,7 +4,7 @@
 # Contributor: Jerome Gravel-Niquet <jeromegn@gmail.com>
 
 pkgname="flyctl-bin"
-pkgver="0.5.25"
+pkgver="0.5.26"
 pkgrel="1"
 pkgdesc="Command line tools for fly.io services"
 arch=("x86_64")
@@ -16,7 +16,7 @@ replaces=('flyctl')
 provides=('flyctl')
 options=(!strip)
 source=("$pkgname-$pkgver-x86_64.tgz::$url/releases/download/v${pkgver}/flyctl_${pkgver}_Linux_x86_64.tar.gz")
-b2sums=('db2889beb9f2a83ad189ddb654919f1cc487541c644164bf7a5879c87e595dacca5c63e57f86f1afccc7eb1f41a7c8c8df5599be8eb4fca5d67dc21789559848')
+b2sums=('f3b267e824c27d484befc35923285d2a69c243dd1d9c09b5d875495dbee6b3ca0a26ccafc5ffd45ec4fa8f73aff65615a15855c0cec0afcbab80e652abe6fb36')
 
 package() {
   install -Dm755 flyctl -t "$pkgdir/usr/bin/"
