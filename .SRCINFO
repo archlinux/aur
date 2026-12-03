@@ -1,6 +1,6 @@
 pkgbase = chrome-for-testing-bin
 	pkgdesc = Official Google Chrome for Testing browser
-	pkgver = 158.0.8127.36
+	pkgver = 158.0.8127.91
 	pkgrel = 1
 	url = https://googlechromelabs.github.io/chrome-for-testing/
 	arch = x86_64
@@ -33,7 +33,7 @@ pkgbase = chrome-for-testing-bin
 	depends = xdg-utils
 	options = !emptydirs
 	options = !strip
-	source = chrome-for-testing-158.0.8127.36-linux64.zip::https://storage.googleapis.com/chrome-for-testing-public/158.0.8127.36/linux64/chrome-linux64.zip
-	sha256sums = dba9cc838e1ce269c33ea68170881127bd15d078fc3ca5891c90802819a4d7c7
+	source = chrome-for-testing-158.0.8127.91-linux64.zip::https://storage.googleapis.com/chrome-for-testing-public/158.0.8127.91/linux64/chrome-linux64.zip
+	sha256sums = 698ca3c5923b1e35eb5dbcb2e7a698b9fb3d68a8dc7cc8d76ad8ca68d652391a
 
 pkgname = chrome-for-testing-bin
