@@ -1,7 +1,7 @@
 pkgbase = cheatgear-bin
 	pkgdesc = Game memory editing and reverse-engineering toolkit
 	pkgver = 1.8.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://cheatgear.com
 	install = cheatgear-bin.install
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = cheatgear-bin
 	conflicts = cheatgear
 	options = !strip
 	options = !debug
-	source = cheatgear-bin-1.8.0.tar.gz::https://github.com/CheatGear/cg/releases/download/v1.8.0/cheatgear_1.8.0_x86_64.tar.gz
+	source = cheatgear-bin-1.8.0.tar.gz::https://github.com/CheatGear/cg/releases/download/v1.8.0/cheatgear-v1.8.0-x86_64-unknown-linux-gnu.tar.gz
 	sha256sums = f3a5703042c0896020bd842e0975dc4b1eb496e177acf18be486c92e5763f69c
 
 pkgname = cheatgear-bin
