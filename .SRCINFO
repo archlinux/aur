@@ -1,6 +1,6 @@
 pkgbase = nodejs-paperclipai
 	pkgdesc = Paperclip CLI — orchestrate AI agent teams to run a business
-	pkgver = 2026.1117.0
+	pkgver = 2026.1202.0
 	pkgrel = 1
 	url = https://github.com/paperclipai/paperclip
 	arch = x86_64
@@ -9,8 +9,8 @@ pkgbase = nodejs-paperclipai
 	makedepends = python
 	makedepends = nodejs-addon-api
 	depends = nodejs
-	noextract = paperclipai-2026.1117.0.tgz
-	source = https://registry.npmjs.org/paperclipai/-/paperclipai-2026.1117.0.tgz
-	sha512sums = eae6f413a7993c8bbbe526bc2d3f67bc2a079d85f59ed32ee517ef658ff01f0cf4614513dee3b13333bf97f1c8ca51b0be3f1a821df862b301d2a83744f8516b
+	noextract = paperclipai-2026.1202.0.tgz
+	source = https://registry.npmjs.org/paperclipai/-/paperclipai-2026.1202.0.tgz
+	sha512sums = c0a46fc61a7e58c233ccb71412e4d915220a324a6b011a281fc05b217fd00b7c4e67a8442a53ca22e4c57bce4f72c7b15303f892a016525c05155a94f8359c5b
 
 pkgname = nodejs-paperclipai
