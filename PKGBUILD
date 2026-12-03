@@ -1,7 +1,7 @@
 # Maintainer: sphekes <sphekes@qq.com>
 
 pkgname=openidea-appimage
-pkgver=0.1.56
+pkgver=0.1.57
 pkgrel=1
 pkgdesc='Open-source IntelliJ IDEA-style IDE rebuilt in Rust (AppImage)'
 arch=('x86_64' 'aarch64')
@@ -46,14 +46,14 @@ source=(
 sha256sums=('164afa76e861e7be17ec716f60e1d8a81f749cd130c3787515d6fbe07c9521a4'
             '0e6e92b1c9bb5fdf32f6073ad79ac9828462974a75e6609abf9d74512634e16a'
             'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'
-            '682a1ac37ab5a629459e66f21e5eb9f392ea74c886e09d6f5042fc1d49194bda'
-            'a946694e8ae93df19954c9802a6123fd433f97e16ec314aaff8f1b83ae6c6a70'
+            'a8b1e455afa14ce149ce8a839ce1c793beadbf01cb3d853783e9b5395d1d9026'
+            '38a7e6a0355a506fe80f6445cf45c82bafe1aa0bd3a2bf447f63ad23c56e985a'
             '250b9253554760a7e003fc360d452b407f00d8993c76d96c9ff9397607be4aeb'
             '2a7e8d8ae9e8facc84818546ae2a8d83aec5e9c80a675ff789acd1c338b53b3d'
             '6245ecd81789d113a600fa0e4f5f503e6d1b4f425860f6047dc945560dfcf13c'
             '05c6130cda97e7600ca91427a41e8a065efcf82365fc0293e7de80faec494c07')
-sha256sums_x86_64=('1831d47c9f49e620065ace481a48053e03005e236f9adb0dc911b04299dc6665')
-sha256sums_aarch64=('810c7e5d468fbca613cd6a918261fb7dc9931d0f6c402d933798f5bbbb48277a')
+sha256sums_x86_64=('ee166c2e1dfdcd7febccc1b829c3118bd12ce91991cbd7bd46ca7ff7c5fbd534')
+sha256sums_aarch64=('b424dc5a68bbc234ecdd3c3c496ee0899c62205b393beed4e2e794b0c469bc48')
 source_x86_64=("${url}/releases/download/v${pkgver}/OpenIDEA_${pkgver}_amd64.AppImage")
 source_aarch64=("${url}/releases/download/v${pkgver}/OpenIDEA_${pkgver}_aarch64.AppImage")
 noextract=("OpenIDEA_${pkgver}_amd64.AppImage" "OpenIDEA_${pkgver}_aarch64.AppImage")
