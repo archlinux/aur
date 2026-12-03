@@ -1,6 +1,6 @@
 pkgbase = libredesk-bin
 	pkgdesc = Open-source, self-hosted customer support desk in a single binary
-	pkgver = 2.9.2
+	pkgver = 2.10.0
 	pkgrel = 1
 	url = https://github.com/abhinavxd/libredesk
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = libredesk-bin
 	provides = libredesk
 	conflicts = libredesk
 	options = !debug
-	source_x86_64 = libredesk-bin-2.9.2-x86_64.tar.gz::https://github.com/abhinavxd/libredesk/releases/download/v2.9.2/libredesk_2.9.2_linux_amd64.tar.gz
-	sha256sums_x86_64 = aabc2ce549920e4002900104eecb62bda74fbb01420b16593f50354b829b4c6c
-	source_aarch64 = libredesk-bin-2.9.2-aarch64.tar.gz::https://github.com/abhinavxd/libredesk/releases/download/v2.9.2/libredesk_2.9.2_linux_arm64.tar.gz
-	sha256sums_aarch64 = 266a03a03e2cff4f5946a002bb78dd6295eeeeb6cde3f5aa92b6d733a57e6b1e
+	source_x86_64 = libredesk-bin-2.10.0-x86_64.tar.gz::https://github.com/abhinavxd/libredesk/releases/download/v2.10.0/libredesk_2.10.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = aa4a4416ac55d780b44d72c3a845a508cea79fa3c4a3b67ffbc663a30b4f4e2a
+	source_aarch64 = libredesk-bin-2.10.0-aarch64.tar.gz::https://github.com/abhinavxd/libredesk/releases/download/v2.10.0/libredesk_2.10.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = f0baa4065d569b500191a34090caaf65224a4255d5820c8ddfce77b5f3efd48a
 
 pkgname = libredesk-bin
