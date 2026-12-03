@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A terminal user interface (TUI) tool for viewing and analyzing X.509 certificate chains"
 
-pkgver=1.17.0
+pkgver=1.18.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,8 +26,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('130de8633cbf8cb9799625030a6f20a8b302260316649ba0fc5d3085c030ef91')
-sha256sums_aarch64=('d013712222194e0a6a8e839aef64f23f57c3b8d3ddd59d1b1c0aeebed68cafd7')
+sha256sums_x86_64=('60b589b141c7d68047c314f0e000af089c62970af44104c7657cc266c0d5888b')
+sha256sums_aarch64=('bb59466da49723d38e54270e5b33f0e5b7595beb25948dacf5e8ce7eec809420')
 
 
 package() {

@@ -1,6 +1,6 @@
 pkgbase = y509-bin
 	pkgdesc = A terminal user interface (TUI) tool for viewing and analyzing X.509 certificate chains
-	pkgver = 1.17.0
+	pkgver = 1.18.0
 	pkgrel = 1
 	url = https://github.com/kanywst/y509
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = y509-bin
 	provides = y509
 	conflicts = y509
 	options = !strip
-	source_x86_64 = y509-x86_64-1.17.0.tgz::https://github.com/kanywst/y509/releases/download/v1.17.0/y509-1.17.0-linux-amd64.tar.gz
-	sha256sums_x86_64 = 130de8633cbf8cb9799625030a6f20a8b302260316649ba0fc5d3085c030ef91
-	source_aarch64 = y509-aarch64-1.17.0.tgz::https://github.com/kanywst/y509/releases/download/v1.17.0/y509-1.17.0-linux-arm64.tar.gz
-	sha256sums_aarch64 = d013712222194e0a6a8e839aef64f23f57c3b8d3ddd59d1b1c0aeebed68cafd7
+	source_x86_64 = y509-x86_64-1.18.0.tgz::https://github.com/kanywst/y509/releases/download/v1.18.0/y509-1.18.0-linux-amd64.tar.gz
+	sha256sums_x86_64 = 60b589b141c7d68047c314f0e000af089c62970af44104c7657cc266c0d5888b
+	source_aarch64 = y509-aarch64-1.18.0.tgz::https://github.com/kanywst/y509/releases/download/v1.18.0/y509-1.18.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = bb59466da49723d38e54270e5b33f0e5b7595beb25948dacf5e8ce7eec809420
 
 pkgname = y509-bin
