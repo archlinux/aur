@@ -1,6 +1,6 @@
 # Maintainer: Vendetta1871 <conqueror.v.v.v.v.v@gmail.com>
 pkgname=nvtray
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc="NVIDIA GPU activity tray icon (StatusNotifierItem), like the classic Windows GPU Activity icon"
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('nvidia-utils' 'polkit' 'psmisc' 'kmod')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "nvtray.desktop")
-sha256sums=('0a4239dbc6b51022118db5153f7708fa3ba916ab9abef189946140333b7c970a'
+sha256sums=('e5600fa27eb0d7f7d34796f102616ba83e703d1f278c526f9fcc9a057b089d2a'
             '7427c232b00876f6b5eb8ca5d26e4c2e2b7e4c09f5c8c4c66837836c85335dcd')
 
 prepare() {

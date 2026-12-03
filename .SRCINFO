@@ -1,6 +1,6 @@
 pkgbase = nvtray
 	pkgdesc = NVIDIA GPU activity tray icon (StatusNotifierItem), like the classic Windows GPU Activity icon
-	pkgver = 0.4.0
+	pkgver = 0.4.1
 	pkgrel = 1
 	url = https://github.com/Vendetta1871/nvtray
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = nvtray
 	depends = polkit
 	depends = psmisc
 	depends = kmod
-	source = nvtray-0.4.0.tar.gz::https://github.com/Vendetta1871/nvtray/archive/refs/tags/v0.4.0.tar.gz
+	source = nvtray-0.4.1.tar.gz::https://github.com/Vendetta1871/nvtray/archive/refs/tags/v0.4.1.tar.gz
 	source = nvtray.desktop
-	sha256sums = 0a4239dbc6b51022118db5153f7708fa3ba916ab9abef189946140333b7c970a
+	sha256sums = e5600fa27eb0d7f7d34796f102616ba83e703d1f278c526f9fcc9a057b089d2a
 	sha256sums = 7427c232b00876f6b5eb8ca5d26e4c2e2b7e4c09f5c8c4c66837836c85335dcd
 
 pkgname = nvtray
