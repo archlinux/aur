@@ -1,6 +1,6 @@
 pkgbase = python-petl
 	pkgdesc = Python Extract Transform and Load Tables of Data
-	pkgver = 1.8.0
+	pkgver = 1.8.1
 	pkgrel = 1
 	url = https://pypi.org/pypi/petl
 	arch = any
@@ -30,7 +30,7 @@ pkgbase = python-petl
 	optdepends = python-openpyxl: xlsx files
 	optdepends = python-lxml: XPath
 	options = !strip
-	source = https://files.pythonhosted.org/packages/source/p/petl/petl-1.8.0.tar.gz
-	b2sums = 57a0a7fac742a7dbbecf6d3080a8634bb518a99a77f3aa80acdcc08bae4b3c7d7327d22bf321a3238001bb55e6ce719118eebd40645600dac4228474a760bcb6
+	source = https://files.pythonhosted.org/packages/source/p/petl/petl-1.8.1.tar.gz
+	b2sums = 171898d95afa892dd97fad675e9a3a4731e7ea14139e428c02d574fdc9f39b399675420fd48e5cf19ecbbbde590a2a5589ec5b4b02a45a9b5d7c96a8d76252b7
 
 pkgname = python-petl
