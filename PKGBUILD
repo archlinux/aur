@@ -15,11 +15,14 @@ optdepends=(
   'qt6-imageformats: WebP, TIFF and more image formats'
   'kimageformats: AVIF, HEIF, JPEG XL, PSD, RAW and more image formats'
 )
-makedepends=(cargo cmake ninja extra-cmake-modules git)
+makedepends=(cargo cmake ninja extra-cmake-modules git corrosion)
 # The Rust core is a static library; makepkg's default LTO flags do not apply to it
 options=(!lto)
-source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP')
+# CXX-Qt's CMake helper is pinned to the commit CMakeLists.txt asks for; Corrosion comes from the repositories
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
+        'cxx-qt-cmake::git+https://github.com/KDAB/cxx-qt-cmake.git#commit=64e63f560737b3b7f85ef8267c5918e4b8176d5a')
+sha256sums=('SKIP'
+            'SKIP')
 
 prepare() {
   # Rust dependencies (a pinned CXX-Qt commit) are fetched once, into the build folder
@@ -30,10 +33,14 @@ prepare() {
 
 build() {
   export CARGO_HOME="$srcdir/cargo-home"
+  # Rust embeds source paths in panic messages: keep the build folder out of the package
+  export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$srcdir=/build --remap-path-prefix=$CARGO_HOME=/cargo"
   # Release explicitly: the Rust core is built with Cargo's release profile only for Release
   cmake -S "$pkgname-$pkgver" -B build -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
-    -DCMAKE_INSTALL_PREFIX=/usr
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DFETCHCONTENT_SOURCE_DIR_CXXQT="$srcdir/cxx-qt-cmake" \
+    -DFETCHCONTENT_FULLY_DISCONNECTED=ON
   cmake --build build
 }
 
