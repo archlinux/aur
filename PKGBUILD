@@ -1,10 +1,10 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=paletteer
-_pkgver=1.7.0
+_pkgver=1.7.1
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
-pkgrel=3
+pkgrel=1
 pkgdesc="Comprehensive Collection of Color Palettes"
 arch=(any)
 url="https://cran.r-project.org/package=$_pkgname"
@@ -44,8 +44,8 @@ optdepends=(
   r-viridislite
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('59f9ff864c7a4f38d7a79c1719403eb9')
-b2sums=('f2a4439d465f65da44f008d63f60bd34bf243b5f7cc31c5f40aff4e7b65a9698fe465c7ce27185104297c99446d76c65de1c6749ba6f07ae57d9f54229e60f40')
+md5sums=('b49cd9e689742394399e33bb363ceaae')
+b2sums=('2f93d16fdc88a938288d1f43faee3c53862104f8c5f4c74f0af39a448e6267c7e4b4334a1fd1958f237fa7c26d1ae9efd9b97e6e52feaea877d087d7586ab563')
 
 build() {
   mkdir build
