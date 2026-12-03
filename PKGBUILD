@@ -2,7 +2,7 @@
 # Maintainer: pzl <alsoelp at gmail dot com>
 
 pkgname=jlink-software-and-documentation
-pkgver=9.98
+pkgver=10.10
 pkgrel=1
 epoch=66
 pkgdesc="Segger JLink software & documentation pack for Linux"
@@ -35,8 +35,8 @@ desktops=(
 )
 source+=(${desktops[@]})
 
-md5sums_x86_64=('5a5f1cf07e5df5e1b5940812aca53f08')
-md5sums_aarch64=('a798727aed4ce2f8fa9e4af4b4d7c92f')
+md5sums_x86_64=('6f8de809baf47b16762823d28beccbd3')
+md5sums_aarch64=('b78cd3a59e490e72ce50e2009c28738c')
 
 md5sums=("a57d93b791581c1f36e4c672303bb85d"
          "02c4941650a2bd345b03dd958313d4c5"
