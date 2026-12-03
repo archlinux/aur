@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=akena-watch-bin
-pkgver=1.3.0
+pkgver=1.5.0
 pkgrel=1
 pkgdesc="Uptime monitor in a single static binary without Docker"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/xic17/a
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/akena-watch-linux-amd64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/akena-watch-linux-arm64")
 sha256sums=('940b6b2941857176e66d2bb8baac0fc9aa8a1f6c1c3c11232d1bc9f6ef6a183b')
-sha256sums_x86_64=('88066141d2ad57d7fe4a2b705fb68ca17a4856e0e6189876690922b09c86bcb5')
-sha256sums_aarch64=('6f763eba74c02417f7247cec29bc927805a0402e2326f27fb4ff88da72b0f78d')
+sha256sums_x86_64=('189dcad16ae4009ed4dd27e4ab20245efa62a94a084956e030e9da8488316397')
+sha256sums_aarch64=('ea1dec4c4b4cb882ea34189a9b8dce0f80190e1933ecdab6b2d274b0d5bb6e17')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/akena-watch"
