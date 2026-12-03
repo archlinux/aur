@@ -14,7 +14,7 @@
 # scripts/generate-inputs.sh, then re-render this recipe.
 
 pkgname=veshell
-pkgver=0.2.9
+pkgver=0.2.10
 pkgrel=1
 pkgdesc="An innovative Not-Desktop environment for Linux built with Flutter and Rust"
 arch=('x86_64')
@@ -58,10 +58,10 @@ conflicts=('veshell-git')
 options=('!lto')
 
 # --- pinned inputs ----------------------------------------------------------
-_veshell_commit=f9fdbea6944fce16fb94febd58e313e0f46f8bf6
+_veshell_commit=a120c5c5693a572624424013549b4bbc433ca236
 _flutter_version=3.50.1
 _flutter_engine_revision=4d35714800b9266b6693a58e1225ecd7e9e45ed7
-_input_mirror="${VESHELL_INPUT_MIRROR:-https://github.com/free-explorers/veshell-packaging/releases/download/packaging-inputs-v0.2.9}"
+_input_mirror="${VESHELL_INPUT_MIRROR:-https://github.com/free-explorers/veshell-packaging/releases/download/packaging-inputs-v0.2.10}"
 
 source=(
   "veshell::git+https://github.com/free-explorers/veshell.git#commit=$_veshell_commit"
@@ -74,8 +74,8 @@ source=(
   "linux-x64-profile_flutter-gtk.zip::https://storage.googleapis.com/flutter_infra_release/flutter/4d35714800b9266b6693a58e1225ecd7e9e45ed7/linux-x64-profile/linux-x64-flutter-gtk.zip"
   "linux-x64-release_flutter-gtk.zip::https://storage.googleapis.com/flutter_infra_release/flutter/4d35714800b9266b6693a58e1225ecd7e9e45ed7/linux-x64-release/linux-x64-flutter-gtk.zip"
   "linux-engine-sdk-release-x86_64-${_flutter_engine_revision}.tar.gz::https://github.com/free-explorers/flutter-engine/releases/download/linux-engine-sdk-release-x86_64-4d35714800b9266b6693a58e1225ecd7e9e45ed7-veshell.2/linux-engine-sdk-release-x86_64-4d35714800b9266b6693a58e1225ecd7e9e45ed7-veshell.2.tar.gz"
-  "veshell-cargo-vendor-0.2.9.tar.zst::$_input_mirror/veshell-cargo-vendor-0.2.9.tar.zst"
-  "veshell-pubcache-0.2.9.tar.zst::$_input_mirror/veshell-pubcache-0.2.9.tar.zst"
+  "veshell-cargo-vendor-0.2.10.tar.zst::$_input_mirror/veshell-cargo-vendor-0.2.10.tar.zst"
+  "veshell-pubcache-0.2.10.tar.zst::$_input_mirror/veshell-pubcache-0.2.10.tar.zst"
 )
 sha256sums=(
   'SKIP'  # pinned git commit
@@ -89,7 +89,7 @@ sha256sums=(
   'aac268d6421af245e9ce03f371e846ad2e6b6aa8a91333a2f9a78a8c119ac54d'  # linux-x64 release gtk
   'd1860d06a4cdbab158dbe3fc5bb6b0aef4eb84729bb966e1ed75b3f2d3b24984'  # embedder engine
   '071b2acc0d31b1cb9ce0e1a29fd57b847fdd615ab928c6cf314ceb54442c00ec'  # cargo vendor
-  '8e4440f302b99ca3a4bc2e8969158b963c926a6e1dde6f85d93bc0b4547fc6c4'  # pub cache
+  '343ae8d570f942e81cc3e631dcbd8a7a3ed958ffc63ac904aa3a72ae0d21ff25'  # pub cache
 )
 
 # The helper extracts every archive itself (into deterministic locations);
@@ -103,8 +103,8 @@ noextract=(
   "linux-x64-profile_flutter-gtk.zip"
   "linux-x64-release_flutter-gtk.zip"
   "linux-engine-sdk-release-x86_64-${_flutter_engine_revision}.tar.gz"
-  "veshell-cargo-vendor-0.2.9.tar.zst"
-  "veshell-pubcache-0.2.9.tar.zst"
+  "veshell-cargo-vendor-0.2.10.tar.zst"
+  "veshell-pubcache-0.2.10.tar.zst"
 )
 
 prepare() {
@@ -112,8 +112,8 @@ prepare() {
   mkdir -p "$srcdir/flutter-sdk" "$srcdir/cargo-vendor" "$srcdir/pubcache"
   tar -xJf "$srcdir/flutter_linux_${_flutter_version}-stable.tar.xz" \
     -C "$srcdir/flutter-sdk" --strip-components=1
-  tar -xf "$srcdir/veshell-cargo-vendor-0.2.9.tar.zst" -C "$srcdir/cargo-vendor"
-  tar -xf "$srcdir/veshell-pubcache-0.2.9.tar.zst" -C "$srcdir/pubcache"
+  tar -xf "$srcdir/veshell-cargo-vendor-0.2.10.tar.zst" -C "$srcdir/cargo-vendor"
+  tar -xf "$srcdir/veshell-pubcache-0.2.10.tar.zst" -C "$srcdir/pubcache"
 }
 
 build() {
