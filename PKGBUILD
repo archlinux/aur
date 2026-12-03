@@ -3,14 +3,16 @@
 
 pkgname=debmirror
 pkgver=2.49
-pkgrel=1
+pkgrel=2
 pkgdesc='Debian partial mirror script, with ftp and package pool support'
 url="https://salsa.debian.org/debian/${pkgname}"
 arch=('any')
 license=('GPL-2.0-or-later')
-depends=('bzip2' 'perl-crypt-ssleay' 'perl-libwww' 'perl-lockfile-simple' 'rsync' 'xz')
-optdepends=('ed' 'gnupg' 'patch')
-source=("https://salsa.debian.org/debian/${pkgname}/-/archive/debian/1%25${pkgver}/${pkgname}-debian-1%25${pkgver}.tar.bz2")
+depends=('perl' 'perl-lwp-protocol-https' 'perl-libwww' 'perl-lockfile-simple' 'rsync' 'xz')
+optdepends=('ed: for --diff mode (absent: falls back to --diff=none)'
+            'gnupg: provides gpgv for Release signature verification'
+            'patch: for --diff mode (absent: falls back to --diff=none)')
+source=("${pkgname}-${pkgver}.tar.bz2::https://salsa.debian.org/debian/${pkgname}/-/archive/debian/1%25${pkgver}/${pkgname}-debian-1%25${pkgver}.tar.bz2")
 sha256sums=('ddd1d4a5de5bf5c826cb4c4dad80062fdb52bf1ff5a4544e0da955946b9a289c')
 
 build() {
