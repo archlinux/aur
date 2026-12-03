@@ -4,7 +4,7 @@
 # shellcheck shell=bash disable=SC2034,SC2154,SC2164
 
 pkgname=hornero-config
-pkgver=0.13.1
+pkgver=0.13.2
 pkgrel=1
 pkgdesc="HorneroOS curated desktop defaults: Hornero Signal themes, compositor, terminal, GTK/Qt, fonts, XDG handlers"
 arch=('any')
@@ -71,7 +71,7 @@ optdepends=(
 # AUR chroot builds identical to local packaging/ builds.
 install=hornero-config.install
 backup=('etc/wireplumber/wireplumber.conf.d/51-hornero-bluetooth.conf')
-source=("config::git+https://github.com/HorneroOS/config.git#commit=f72acacbbf2e2143f55dfff142f6cb9d878141c3")
+source=("config::git+https://github.com/HorneroOS/config.git#commit=d0894a6ca116abb2d283bc49f5dae479ab2eedcd")
 sha256sums=('SKIP')
 
 # Locate the checkout root both when building from a local clone
