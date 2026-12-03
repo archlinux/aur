@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=ecschedule-bin
-pkgver=0.21.1
+pkgver=0.21.3
 pkgrel=1
 pkgdesc="Manage Amazon ECS scheduled tasks"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/ecschedule_v${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/ecschedule_v${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('ced802aa69a1be2a2510d59db679bbfbca7647f97d19e23247ba508b86746e8d')
-sha256sums_aarch64=('a1aafeb8ae4dcf9adc89443d230c0eca22556ed8549ee6c7554df9bdd105f554')
+sha256sums_x86_64=('6e50c1dae9b8d6ffe5487778c76012b93ab34394e61633a2321c33b0427fce10')
+sha256sums_aarch64=('b56cc15d95d3c8a2bb26f815987af681bf347ff1d88ff39293fccee19ee34ba4')
 
 package() {
   local _dir
