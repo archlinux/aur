@@ -1,0 +1,14 @@
+pkgbase = topcoat-cli
+	pkgdesc = A batteries-included framework for building web apps
+	pkgver = 0.12.1
+	pkgrel = 1
+	url = https://github.com/tokio-rs/topcoat
+	arch = x86_64
+	license = MIT
+	makedepends = rust
+	depends = libgcc
+	depends = glibc
+	source = topcoat-cli-0.12.1.tar.gz::https://github.com/tokio-rs/topcoat/archive/refs/tags/v0.12.1.tar.gz
+	sha512sums = 92009e8f37da9709f5611073a7feb04817ee3e5739f9ffcd95d514e5372f5e14ea7c8de18f3fb01bed5c68befb267b05803bee1e90fe4b13787d6cc2686d8877
+
+pkgname = topcoat-cli
