@@ -1,6 +1,6 @@
 pkgbase = clickup-cli-bin
 	pkgdesc = A CLI for the ClickUp API, optimized for AI agents
-	pkgver = 0.20.0
+	pkgver = 0.21.0
 	pkgrel = 1
 	url = https://github.com/nicholasbester/clickup-cli
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = clickup-cli-bin
 	license = Apache-2.0
 	provides = clickup-cli
 	conflicts = clickup-cli
-	source_x86_64 = clickup-cli-0.20.0-x86_64.tar.gz::https://github.com/nicholasbester/clickup-cli/releases/download/v0.20.0/clickup-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 8609485eeca22d9a53e82f11f5e8743e6497242252fb3cf996b69a86dba28e0b
-	source_aarch64 = clickup-cli-0.20.0-aarch64.tar.gz::https://github.com/nicholasbester/clickup-cli/releases/download/v0.20.0/clickup-linux-arm64.tar.gz
-	sha256sums_aarch64 = bfe0f3ce0d32c0624595275667d873b67f92342ed6ff653c19d54d4024c287d1
+	source_x86_64 = clickup-cli-0.21.0-x86_64.tar.gz::https://github.com/nicholasbester/clickup-cli/releases/download/v0.21.0/clickup-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 3e8253041dffa9ad2b8fc26779230b52f417b9a98aa12e152572f6b2c529876c
+	source_aarch64 = clickup-cli-0.21.0-aarch64.tar.gz::https://github.com/nicholasbester/clickup-cli/releases/download/v0.21.0/clickup-linux-arm64.tar.gz
+	sha256sums_aarch64 = e2134f5a459eb4c18d910a5b796377245811d74a6c0a7ee7cbf5872e6ef397c3
 
 pkgname = clickup-cli-bin
