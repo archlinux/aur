@@ -15,7 +15,7 @@ makedepends=('cargo')
 options=('!lto')
 install=v2rs.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('e5d9d5fd944186b90e7503972399945852e006a1f5183a9192719087ece8d3a1')
+sha256sums=('0a7e461be51382cf5a63d776b060acb4e81c991800d9616f14ca5680be26da98')
 
 prepare() {
 	cd "$pkgname"
