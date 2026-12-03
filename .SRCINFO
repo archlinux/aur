@@ -1,7 +1,7 @@
 pkgbase = paru-static
 	pkgdesc = Feature packed AUR helper
 	pkgver = 2.2.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Morganamilo/paru
 	arch = i686
 	arch = pentium4
@@ -20,7 +20,7 @@ pkgbase = paru-static
 	makedepends = pacman-static>=7.1
 	optdepends = bat: colored pkgbuild printing
 	optdepends = devtools: build in chroot and downloading pkgbuilds
-	source = git+https://github.com/Morganamilo/paru.git?commit=7a8a0b9e3666d620a774907706a609288d33d73b
-	sha256sums = SKIP
+	source = git+https://github.com/Morganamilo/paru.git#commit=b44976b96941b9ae034838fb279ed126128cb042
+	sha256sums = 4a86924e24f3516c2d380fd7d3e6da8270a8013564aa2902913c10939c047914
 
 pkgname = paru-static

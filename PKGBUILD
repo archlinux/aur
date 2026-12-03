@@ -4,15 +4,15 @@
 
 #_ver_pacman_static=7.1.0.r9.g54d9411-18
 
-_commit=7a8a0b9e3666d620a774907706a609288d33d73b
+_commit=b44976b96941b9ae034838fb279ed126128cb042
 
 pkgname=paru-static
 _pkgname=paru
 pkgver=2.2.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Feature packed AUR helper'
 url='https://github.com/Morganamilo/paru'
-source=(git+https://github.com/Morganamilo/paru.git?commit=$_commit
+source=(git+https://github.com/Morganamilo/paru.git#commit=$_commit
         # Pacman Static
         #git+https://aur.archlinux.org/pacman-static.git
 )
@@ -23,7 +23,7 @@ makedepends=('rustup' 'musl' 'kernel-headers-musl' 'lld' 'git' 'pacman-static>=7
 #conflicts=('paru')
 #replaces=('paru')
 optdepends=('bat: colored pkgbuild printing' 'devtools: build in chroot and downloading pkgbuilds')
-sha256sums=('SKIP')
+sha256sums=('4a86924e24f3516c2d380fd7d3e6da8270a8013564aa2902913c10939c047914')
 #options=('!lto')
 #options=('lto')
 
