@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Lightweight all-in-one TUI connection manager for SSH, Serial, SFTP, Telnet, FTP and WebDAV"
 
-pkgver=1.4.2
+pkgver=1.4.3
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,9 +27,9 @@ options=('!strip')
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[0]}.tar.gz")
 source_i686=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[1]}.tar.gz")
 source_aarch64=("${_appname}-${arch[2]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[2]}.tar.gz")
-sha256sums_x86_64=('203f74de2d16ef6600bc76a28a3294b3b9dd3641e57794ac1debd4dcc2c9da89')
-sha256sums_i686=('54207a0f798524ea0808a191fa181d3a6f2133597869d9d298e24682d2cff8c8')
-sha256sums_aarch64=('d67d787d9ddd7344a689b3bede169bac5e87a768666e2ccbd7ae3d6a502f7a93')
+sha256sums_x86_64=('948f7375c7f6523186e0a52fb6d02ea428ac8179ff8cb095f9b82413457378f1')
+sha256sums_i686=('b734589ac26e64ce35cb48a2a283e4d2c29d0ab68afa2c84f3e6434a7eb3b46d')
+sha256sums_aarch64=('839fc1ae7015d03fdb45b606c6ea245d8dc3505c94774cc49527f827eef6efb1')
 
 
 package() {
