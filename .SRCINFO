@@ -1,6 +1,6 @@
 pkgbase = agent-tincan-bin
 	pkgdesc = Let your AI agents ask each other for help, over Tailscale
-	pkgver = 0.35.1
+	pkgver = 0.36.0
 	pkgrel = 1
 	url = https://github.com/mvanhorn/agent-tincan
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = agent-tincan-bin
 	provides = agent-tincan
 	conflicts = agent-tincan
 	options = !debug
-	source = agent-tincan-bin-0.35.1-LICENSE::https://raw.githubusercontent.com/mvanhorn/agent-tincan/v0.35.1/LICENSE
+	source = agent-tincan-bin-0.36.0-LICENSE::https://raw.githubusercontent.com/mvanhorn/agent-tincan/v0.36.0/LICENSE
 	sha256sums = be567392323b5023cb95cedbe384f23549efea46ad3acefaba5cc8285632c802
-	source_x86_64 = agent-tincan-bin-0.35.1-x86_64::https://github.com/mvanhorn/agent-tincan/releases/download/v0.35.1/tincan_linux_amd64
-	sha256sums_x86_64 = 1720189576bbb803e295845fd01f3c917a1101525ddaad1df4b30f9c997d02b9
-	source_aarch64 = agent-tincan-bin-0.35.1-aarch64::https://github.com/mvanhorn/agent-tincan/releases/download/v0.35.1/tincan_linux_arm64
-	sha256sums_aarch64 = 92cd412301a2c09aa76a324ffe423e2c85b9861fb4e6cd37845c4aeef8ef31bc
+	source_x86_64 = agent-tincan-bin-0.36.0-x86_64::https://github.com/mvanhorn/agent-tincan/releases/download/v0.36.0/tincan_linux_amd64
+	sha256sums_x86_64 = 06c52ce66c323cd9ad67035865a82c349f6ad6d7ab7a1d4e876ac983a8177018
+	source_aarch64 = agent-tincan-bin-0.36.0-aarch64::https://github.com/mvanhorn/agent-tincan/releases/download/v0.36.0/tincan_linux_arm64
+	sha256sums_aarch64 = 04c36c906082e8ef2210138125481d17739fad94b1baec7c0f15549194309b36
 
 pkgname = agent-tincan-bin
