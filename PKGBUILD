@@ -1,6 +1,6 @@
 # Maintainer: n0yd <deehark87@gmail.com>
 pkgname=re-amped2
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc='Installer for RE-Amped2, a native PC port of Amped 2'
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=(
 options=('!debug')
 _archive="RE-Amped2-${pkgver}-linux"
 source=("${url}/releases/download/v${pkgver}/${_archive}.tar.gz")
-sha256sums=('545981be57dc0322c8f9c2067eb800d7b8c5e0ab01200e08092c7631bda55bd1')
+sha256sums=('5e27d2446449cf606136c20394fa4b6e8052762bbd3905a781997f7ae8747380')
 
 package() {
   cd "$srcdir/$_archive"
