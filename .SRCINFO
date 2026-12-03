@@ -1,6 +1,6 @@
 pkgbase = opencode-notifier
 	pkgdesc = OpenCode plugin for desktop notifications and sounds on permission, completion, and error events.
-	pkgver = 1.2.0
+	pkgver = 1.3.1
 	pkgrel = 1
 	url = https://github.com/mohak34/opencode-notifier
 	install = opencode-notifier.install
@@ -12,7 +12,7 @@ pkgbase = opencode-notifier
 	conflicts = opencode-notifier-debug
 	options = !strip
 	options = !debug
-	source = opencode-notifier-1.2.0.tar.gz::https://github.com/mohak34/opencode-notifier/archive/refs/tags/v1.2.0.tar.gz
-	sha256sums = 51b4d7de6965cd07545972b5ab1b2ac578b19bf152aebfa20cd2b758acfd8594
+	source = opencode-notifier-1.3.1.tar.gz::https://github.com/mohak34/opencode-notifier/archive/refs/tags/v1.3.1.tar.gz
+	sha256sums = 979467e159639880ad9977fe325b3f70a4be35d9cb2d3d0e88188f6e816efaac
 
 pkgname = opencode-notifier
