@@ -4,20 +4,23 @@
 # published copy (version and checksum filled in, plus .SRCINFO) into its `aur` artifact.
 
 pkgname=uqportal
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="uQ's file picker and Open with dialog: an xdg-desktop-portal backend in the uQ theme"
 arch=('x86_64' 'aarch64')
 url='https://github.com/asafelobotomy/uqportal'
 license=('GPL-3.0-or-later')
-depends=('xdg-desktop-portal' 'qt6-base' 'qt6-declarative' 'qt6-svg' 'glibc' 'gcc-libs' 'hicolor-icon-theme')
+depends=('xdg-desktop-portal' 'qt6-base>=6.9' 'qt6-declarative>=6.9' 'qt6-svg' 'glibc' 'gcc-libs' 'hicolor-icon-theme')
 makedepends=('cmake' 'ninja' 'qt6-tools')
 optdepends=('qt6-wayland: run natively on Wayland'
             'papirus-icon-theme: the icons uQ uses'
+            'ffmpegthumbnailer: thumbnails of videos'
             'uq: File picker page in uQ Settings')
 install=uqportal.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('593fcff264bd431b155ab92d887238914694db14a7d35ec05eef13dd97a46522')
+sha256sums=('b01b144bafdb59b793b6cf43c441e2f50bb8a875d1a3791e6edb2d5c23e1b696')
+
+conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
 build() {
   cmake -S "$pkgname-$pkgver" -B build -G Ninja \
