@@ -1,12 +1,11 @@
 pkgbase = futo-notes-bin
 	pkgdesc = Fast, private, local-first notes
 	pkgver = 2.0.5
-	pkgrel = 2
+	pkgrel = 3
 	url = https://notes.futo.tech
 	arch = x86_64
 	license = LicenseRef-SourceFirst-1.1
 	depends = hicolor-icon-theme
-	depends = desktop-file-utils
 	provides = futo-notes
 	conflicts = futo-notes
 	noextract = futo-notes-bin-2.0.5-x86_64.AppImage
