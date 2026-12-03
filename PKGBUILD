@@ -2,7 +2,7 @@
 
 pkgname=nomm
 pkgver=0.16.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Modern Linux-first mod manager'
 arch=('any')
 url='https://github.com/NOMM-Team/nomm-app'
@@ -38,7 +38,7 @@ makedepends=(
 checkdepends=('python-pytest')
 optdepends=('webp-pixbuf-loader: show game art and mod images in WebP format')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('9db9568cb4a595c04e444593e4c9f7b2962bc5e8c9f9bb106ec055fe94490e1e')
+sha256sums=('5787c17fe3e02d0036a5fddd7bd9b237e7c33ad29a01bd879fa7566ed373ae7f')
 
 _home() {
   export HOME="${srcdir}/home"
