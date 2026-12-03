@@ -1,0 +1,7 @@
+src/
+pkg/
+dmenu/
+*.pkg.tar.zst
+*.log
+AGENTS.md
+.AGENTS.md
