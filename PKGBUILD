@@ -5,7 +5,7 @@ pkgname=openclaw-git
 # Fallback base version only if package.json is unreadable (history rewrites make
 # git-describe tags unreliable; see pkgver()).
 _pkgver=2026.7.2
-pkgver=2026.11.12.r135509.g6ad075887aa7
+pkgver=2026.12.1.r136047.g7f2bb7f9646e
 pkgrel=1
 pkgdesc="Personal AI assistant that runs on your own devices (Bun build, highly optimized)"
 arch=('x86_64')
@@ -289,9 +289,130 @@ package() {
     find node_modules -type d -iname '*musl*' \
       -exec rm -rf {} + 2>/dev/null || true
 
-    # Nested node_modules duplicates that hoisting didn't eliminate
-    find node_modules -path '*/node_modules/*/node_modules' -type d -prune \
-      -exec rm -rf {} + 2>/dev/null || true
+    # Nested node_modules are duplicates only when an ancestor already has the
+    # same package version. htmlparser2 10 needs entities 7; the hoisted copy
+    # is entities 9, which does not export EntityDecoder. Deleting the nested
+    # copy makes doctor fail while importing the managed-service inspector.
+    #
+    # Only look at package/node_modules. Walking every dist/, docs/, and locale
+    # directory readdirs the whole install tree and made this step take
+    # ~12 minutes. Package ids are cached per node_modules directory.
+    node <<'DEDUP_NESTED'
+const fs = require("fs");
+const path = require("path");
+
+const root = path.resolve("node_modules");
+const idCache = new Map();
+
+function readId(dir) {
+  try {
+    const pkg = JSON.parse(fs.readFileSync(path.join(dir, "package.json"), "utf8"));
+    if (!pkg.name || !pkg.version) return null;
+    return `${pkg.name}@${pkg.version}`;
+  } catch {
+    return null;
+  }
+}
+
+function skip(name) {
+  return name === ".bin" || name === ".pnpm" || name === ".cache";
+}
+
+function listPackages(nodeModulesDir) {
+  const out = [];
+  let ents;
+  try {
+    ents = fs.readdirSync(nodeModulesDir, { withFileTypes: true });
+  } catch {
+    return out;
+  }
+  for (const ent of ents) {
+    if (skip(ent.name)) continue;
+    const full = path.join(nodeModulesDir, ent.name);
+    if (ent.name.startsWith("@")) {
+      let scoped;
+      try {
+        scoped = fs.readdirSync(full, { withFileTypes: true });
+      } catch {
+        continue;
+      }
+      for (const inner of scoped) {
+        if (skip(inner.name) || inner.name === "node_modules") continue;
+        out.push(path.join(full, inner.name));
+      }
+      continue;
+    }
+    out.push(full);
+  }
+  return out;
+}
+
+function idsIn(nodeModulesDir) {
+  let ids = idCache.get(nodeModulesDir);
+  if (ids) return ids;
+  ids = new Set();
+  for (const pkgDir of listPackages(nodeModulesDir)) {
+    const id = readId(pkgDir);
+    if (id) ids.add(id);
+  }
+  idCache.set(nodeModulesDir, ids);
+  return ids;
+}
+
+const nested = [];
+function walkPackage(pkgDir) {
+  const nm = path.join(pkgDir, "node_modules");
+  let st;
+  try {
+    st = fs.lstatSync(nm);
+  } catch {
+    return;
+  }
+  if (!st.isDirectory() && !st.isSymbolicLink()) return;
+  let resolved;
+  try {
+    resolved = fs.realpathSync(nm);
+  } catch {
+    return;
+  }
+  if (resolved === root || path.basename(resolved) === ".pnpm") return;
+  for (const child of listPackages(nm)) {
+    const id = readId(child);
+    if (id) nested.push({ pkgDir: child, id, nodeModulesDir: nm });
+    walkPackage(child);
+  }
+}
+
+for (const pkgDir of listPackages(root)) walkPackage(pkgDir);
+
+function ancestorHas(nodeModulesDir, id) {
+  let dir = path.dirname(nodeModulesDir);
+  while (true) {
+    const parent = path.dirname(dir);
+    if (parent === dir) return false;
+    const ancestorNm = path.join(parent, "node_modules");
+    if (idsIn(ancestorNm).has(id)) return true;
+    if (path.resolve(parent) === path.dirname(root)) return false;
+    dir = parent;
+  }
+}
+
+nested.sort((left, right) => right.pkgDir.length - left.pkgDir.length);
+let removed = 0;
+let kept = 0;
+for (const item of nested) {
+  if (!fs.existsSync(item.pkgDir)) continue;
+  if (!ancestorHas(item.nodeModulesDir, item.id)) {
+    kept++;
+    continue;
+  }
+  fs.rmSync(item.pkgDir, { recursive: true, force: true });
+  removed++;
+}
+console.log(
+  `nested node_modules: removed ${removed} same-version duplicates; kept ${kept} version-specific copies`,
+);
+DEDUP_NESTED
 
     # Various editor / VCS / cache noise that sometimes appears
     find node_modules -name ".git*" -o -name ".editorconfig" -o -name ".prettierrc*" \
@@ -693,6 +814,97 @@ PRUNE_REFS
     # One more pass to clean any symlinks that became broken during the above
     find node_modules -xtype l -delete 2>/dev/null || true
     find node_modules -type d -empty -delete 2>/dev/null || true
+
+    # Bun's hoisted linker puts many registry packages only at
+    # node_modules/<name>. A second copy exists under node_modules/.pnpm for
+    # some of them (fs-safe, proc-safe, undici) and not for others (proxyline,
+    # openai, express). The symlink sweep drops the top-level entry. Relink
+    # from .pnpm when that copy exists; otherwise copy the hoisted directory
+    # back out of the build tree. dist/ imports these as externals.
+    export OPENCLAW_HOIST_FROM="$srcdir/openclaw/node_modules"
+    node <<'HOIST_DEPS'
+const fs = require("fs");
+const path = require("path");
+
+const rootPkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+const pnpmDir = "node_modules/.pnpm";
+const storeNames = fs.existsSync(pnpmDir) ? fs.readdirSync(pnpmDir) : [];
+const buildTree = process.env.OPENCLAW_HOIST_FROM || "";
+
+const buildOnly = new Set([
+  "@typescript", "tsdown", "@rolldown", "rolldown", "@oxlint", "oxlint",
+  "@oxlint-tsgolint", "oxlint-tsgolint", "@oxfmt", "oxfmt", "esbuild",
+  "@esbuild", "vitest", "@vitest", "jscpd", "madge", "vite", "unrun",
+]);
+const required = new Set(["@openclaw/fs-safe", "@openclaw/proc-safe", "@openclaw/proxyline"]);
+
+function storeDir(name, version) {
+  const base = (name.startsWith("@") ? name.replace("/", "+") : name) + "@" + version;
+  const folder = storeNames.find((entry) => entry === base || entry.startsWith(base + "_") || entry.startsWith(base + "("));
+  if (!folder) return null;
+  return path.join(pnpmDir, folder, "node_modules", name);
+}
+
+function linkOptionalNatives(pkgJsonPath) {
+  let pkg = {};
+  try {
+    pkg = JSON.parse(fs.readFileSync(pkgJsonPath, "utf8"));
+  } catch {
+    return;
+  }
+  for (const [dep, depVersion] of Object.entries(pkg.optionalDependencies || {})) {
+    if (typeof depVersion !== "string" || !dep.endsWith("-linux-x64-gnu")) continue;
+    linkPackage(dep, depVersion, true);
+  }
+}
+
+function restoreFromBuildTree(name) {
+  if (!buildTree) return false;
+  const src = path.join(buildTree, name);
+  if (!fs.existsSync(path.join(src, "package.json"))) return false;
+  const destDir = path.join("node_modules", name);
+  fs.rmSync(destDir, { recursive: true, force: true });
+  fs.mkdirSync(path.dirname(destDir), { recursive: true });
+  fs.cpSync(src, destDir, { recursive: true });
+  console.log(`restored ${name} from build tree`);
+  linkOptionalNatives(path.join(destDir, "package.json"));
+  return true;
+}
+
+function linkPackage(name, version, mustExist) {
+  if (buildOnly.has(name)) return;
+  const destDir = path.join("node_modules", name);
+  if (fs.existsSync(destDir)) return;
+  const target = storeDir(name, version);
+  if (target && fs.existsSync(path.join(target, "package.json"))) {
+    fs.mkdirSync(path.dirname(destDir), { recursive: true });
+    const rel = path.relative(path.dirname(destDir), target);
+    fs.symlinkSync(rel, destDir);
+    console.log(`linked ${name}@${version}`);
+    linkOptionalNatives(path.join(target, "package.json"));
+    return;
+  }
+  if (restoreFromBuildTree(name)) return;
+  const line = `${name}@${version} is not in node_modules/.pnpm or the build tree`;
+  if (mustExist) {
+    console.error(`error: ${line}`);
+    process.exitCode = 1;
+  } else {
+    console.warn(`warning: ${line}`);
+  }
+}
+
+for (const [name, version] of Object.entries(rootPkg.dependencies || {})) {
+  if (typeof version !== "string" || !/^\d+\.\d+\.\d+/.test(version)) continue;
+  linkPackage(name, version, required.has(name));
+}
+if (process.exitCode) process.exit(process.exitCode);
+HOIST_DEPS
+
+    if [[ ! -f node_modules/@openclaw/fs-safe/package.json || ! -f node_modules/@openclaw/proc-safe/package.json || ! -f node_modules/@openclaw/proxyline/package.json ]]; then
+        echo "error: @openclaw/fs-safe, proc-safe, or proxyline is not resolvable after packaging" >&2
+        return 1
+    fi
 
     # Final guard: entrypoint must be a regular file, not a symlink.
     if [ -L openclaw.mjs ] || [ ! -f openclaw.mjs ]; then
