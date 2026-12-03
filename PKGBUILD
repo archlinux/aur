@@ -1,7 +1,7 @@
 # Maintainer: Ait contributors <https://github.com/ait-app/ait>
 
 pkgname=aitd-bin
-pkgver=0.3.3
+pkgver=0.3.4
 pkgrel=1
 pkgdesc='Ait headless daemon (prebuilt release)'
 arch=('x86_64')
@@ -17,7 +17,7 @@ source=(
   'aitd.service'
 )
 sha256sums=(
-  'fc370d446cb32d6cd3f5672c9e99e96d61a98e8eb0e2a1ff2e77a26408849e27'
+  '55cad8ee462314683f98bfb55b0d22fa1b21c2e22ef9ca5ba54b888de0d348db'
   '8d4f2659b311dab569bfcd10542ea74bdc2d482ef1b36dca143e5edc2b493699'
 )
 
