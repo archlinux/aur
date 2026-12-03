@@ -1,7 +1,7 @@
 # Maintainer: Agil <your-email@example.com>
 
 pkgname=neonctl
-pkgver=9.11.2
+pkgver=9.12.4
 pkgrel=1
 pkgdesc='Neon CLI: manage Neon serverless Postgres from the terminal (provides neon and neonctl)'
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ optdepends=('postgresql: native psql client for the --psql flag (an embedded fal
             'libsecret: system keyring access for stored credentials')
 noextract=("$pkgname-$pkgver.tgz")
 source=("https://registry.npmjs.org/$pkgname/-/$pkgname-$pkgver.tgz")
-sha256sums=('10566ba10f02b22133eea01152e7d4c408e539b9c86d1497e9f67e779fce37bf')
+sha256sums=('17746c1a00a8aa4b59b0add325f3937d9905fead1f30ed066cd585f18e8e7ad3')
 
 package() {
   npm install -g \
