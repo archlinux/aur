@@ -1,6 +1,6 @@
 pkgbase = osticket
 	pkgdesc = A widely-used open source support ticket system.
-	pkgver = 1.18.4
+	pkgver = 1.18.5
 	pkgrel = 1
 	url = http://www.osticket.com/
 	install = osticket.install
@@ -10,7 +10,7 @@ pkgbase = osticket
 	depends = php
 	depends = php-apache
 	depends = mariadb
-	source = https://github.com/osTicket/osTicket/releases/download/v1.18.4/osTicket-v1.18.4.zip
-	sha256sums = a4187df5f52dd41625e6b61b322245853542e12b5969a45f0a6d81f7ab8151a7
+	source = https://github.com/osTicket/osTicket/releases/download/v1.18.5/osTicket-v1.18.5.zip
+	sha256sums = f4babd1a60e83710a3e5b78ac2c53ab48b5d84ff1a0b73722a20269ede89f27b
 
 pkgname = osticket
