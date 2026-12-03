@@ -1,6 +1,6 @@
 pkgbase = rat-commander
 	pkgdesc = A self-contained 2-panel terminal file manager with modern amenities like truecolor support and many built-in system tools for viewing images, managing disks, networks and synchronizing and editing files.
-	pkgver = 1.9.10
+	pkgver = 1.10.0
 	pkgrel = 1
 	url = https://github.com/dividebysandwich/rat-commander
 	arch = x86_64
@@ -11,10 +11,11 @@ pkgbase = rat-commander
 	depends = gcc-libs
 	depends = glibc
 	depends = xz
+	optdepends = alsa-lib: audio playback in the viewer and Details view
 	provides = rc
 	provides = rcedit
 	options = !lto
-	source = rat-commander-1.9.10.tar.gz::https://github.com/dividebysandwich/rat-commander/archive/refs/tags/v1.9.10.tar.gz
-	sha256sums = fff7e1fa54265ae6b224bace956d813ce3fe3a2f8825729a1ec66b203252be29
+	source = rat-commander-1.10.0.tar.gz::https://github.com/dividebysandwich/rat-commander/archive/refs/tags/v1.10.0.tar.gz
+	sha256sums = 420ef5fdcb8884d262652766282acd597854e50b797bb6d86a9086a46b69aa4b
 
 pkgname = rat-commander
