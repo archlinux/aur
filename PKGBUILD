@@ -1,8 +1,8 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=dlss-updater
 _app_id="io.github.recol.$pkgname"
-pkgver=5.2.0
-pkgrel=2
+pkgver=5.2.1
+pkgrel=1
 pkgdesc="DLSS, XeSS, DirectStorage, FSR, and Streamline DLL updater for games"
 arch=('any')
 url="https://github.com/Recol/DLSS-Updater"
@@ -40,11 +40,11 @@ optdepends=('python-nvidia-ml-py: NVML GPU detection')
 
 # Use commit of what tag should be
 # until upstream fixes CI pipeline
-_commit=73cf72210cc6c98dd373264999ebd426f60dfeac
+_commit=1f8920f1e35bd6cffb567f37b7f030178ca2bd7f
 
 source=("git+https://github.com/Recol/DLSS-Updater.git#commit=${_commit}"
         "$pkgname.sh")
-sha256sums=('43b782cc06be298f1456043fb6e49ef57ec43fc6826ceb88eb9ccb3871b6da83'
+sha256sums=('ad902ef2acf6c87342fea169b39cf90a47c05553494af68b5170c4dda8cf59fa'
             'aa0987dad55ebd75d146dac0790e5028a3fb2ba2b065eebbe13ca07cad00c49a')
 
 prepare() {
