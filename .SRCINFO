@@ -1,17 +1,15 @@
 pkgbase = anich
 	pkgdesc = 一个支持超分辨率的在线动漫弹幕APP。多平台，多番剧源，多弹幕，高清无广告。追番看番必备软件。
-	pkgver = 1.5.28
+	pkgver = 1.5.29
 	pkgrel = 1
 	url = https://github.com/Sle2p/AniCh
 	arch = x86_64
 	license = unknown
-	depends = gtk3
-	depends = mpv
 	optdepends = libappindicator-gtk3: tray icon support
 	conflicts = anich-bin
 	conflicts = anich-app-bin
 	options = !strip
-	source = anich-1.5.28.zip::https://github.com/Sle2p/AniCh/releases/download/1.5.28/anich-linux-1.5.28.zip
-	sha256sums = 166bde36745771e04b9c7b62c71cf9c4a3562a2434378e59c209e7d0af1a1cb0
+	source = anich-1.5.29.zip::https://github.com/Sle2p/AniCh/releases/download/1.5.29/anich-linux-1.5.29.zip
+	sha256sums = a7f7e5d23d52e6c40fc461d3d4fe19dea1407cd4d9900a6d5d5e3954e43dc2da
 
 pkgname = anich
