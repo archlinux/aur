@@ -1,6 +1,6 @@
 pkgbase = gnotes-gtk
 	pkgdesc = Native GNOME client for Gnotes, self-hosted Markdown notes with live shared editing
-	pkgver = 1.10.0
+	pkgver = 1.12.0
 	pkgrel = 1
 	url = https://github.com/justinmdickey/gnotes
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = gnotes-gtk
 	depends = libgcc
 	depends = pango
 	options = !lto
-	source = gnotes-1.10.0.tar.gz::https://github.com/justinmdickey/gnotes/archive/v1.10.0.tar.gz
-	sha256sums = 4d9bef75685af82b5931028ca9a91d81be375df1726c071ffb62752309378632
+	source = gnotes-1.12.0.tar.gz::https://github.com/justinmdickey/gnotes/archive/v1.12.0.tar.gz
+	sha256sums = eb6b1d0863fbffa0be5994da51b676fe585de33d7cecc5f5c9a70e06176b0dcf
 
 pkgname = gnotes-gtk

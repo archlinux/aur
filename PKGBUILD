@@ -2,7 +2,7 @@
 
 pkgname=gnotes-gtk
 _appid=com.erisdor.Gnotes
-pkgver=1.10.0
+pkgver=1.12.0
 pkgrel=1
 pkgdesc="Native GNOME client for Gnotes, self-hosted Markdown notes with live shared editing"
 arch=('x86_64')
@@ -13,7 +13,7 @@ depends=('glib2' 'glibc' 'graphene' 'gst-plugins-base' 'gst-plugins-base-libs' '
 makedepends=('cargo')
 options=(!lto)
 source=("gnotes-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('4d9bef75685af82b5931028ca9a91d81be375df1726c071ffb62752309378632')
+sha256sums=('eb6b1d0863fbffa0be5994da51b676fe585de33d7cecc5f5c9a70e06176b0dcf')
 
 prepare() {
   cd "gnotes-$pkgver"
