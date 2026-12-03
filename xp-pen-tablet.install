@@ -1,99 +1,30 @@
-#! /bin/bash
-get_valid_users() {
-	_l="/etc/login.defs"
-	_p="/etc/passwd"
-
-	## get min and max UID limit ##
-	l=$(grep "^UID_MIN" "$_l")
-	l1=$(grep "^UID_MAX" "$_l")
-
-	## use awk to print if UID >= $MIN and UID <= $MAX and shell is not /sbin/nologin ##
-	awk -F':' -v "min=${l##UID_MIN}" -v "max=${l1##UID_MAX}" '{
-        if ($3 >= min && $3 <= max && $7 != "/sbin/nologin") print $0
-    }' "$_p" | cut -d: -f1
-}
-
-disable_user_service() {
-	users=$(get_valid_users)
-	for i in $users; do
-		echo "Disabling xppentablet.service for user '$i'"
-		sudo systemctl --machine "$i"@ disable --now --user xppentablet.service
-	done
-}
-
-pre_install() {
-	AppName=PenTablet
-	pid=$(ps -e | grep $AppName)
-	if [ -n "$pid" ]; then
-		echo $pid
-		arr=()
-		while read -r line; do
-			arr+=("$line")
-		done <<<"$pid"
-		for val in "${arr[@]}"; do
-			appid=$(echo $val | awk '{print $1}')
-			name=$(echo $val | awk '{print $4}')
-			echo "ID:"$appid
-			echo "Name:"$name
-			if [ "$name" = "$AppName" ]; then
-				echo "close $AppName"
-				kill -15 $appid
-			fi
-		done
-	fi
-}
-
 post_install() {
-	RuleDir="/usr/lib/udev/rules.d"
-	ruleName="10-xp-pen.rules"
+    cat <<'MESSAGE'
+To start XP-Pen automatically at login:
+    systemctl --user enable --now xppentablet.service
 
-	# Checking and applying the udev rule
-	if [ -f "$RuleDir/$ruleName" ]; then
-		udevadm control --reload-rules && udevadm trigger
-	fi
+Saving settings requires write access to /usr/lib/pentablet/conf/xppen.
+If your account is not in the users group, run:
+    sudo gpasswd -a "$USER" users
+Then log out and back in.
 
-	#Removing autostart scripts as the systemd service is now used.
-	if [ -f "/etc/xdg/autostart/pentablet.desktop" ] || [ -f "/etc/xdg/autostart/xppentablet.desktop" ]; then
-		rm -f /etc/xdg/autostart/ugee-pentablet.desktop
-		rm -f /etc/xdg/autostart/pentablet.desktop
-		rm -f /etc/xdg/autostart/xppentablet.desktop
-	fi
-
-	#Reload daemon
-	systemctl daemon-reload
-
-	cat <<EOF
-
-********************
-installation successful!
-
-to restart the xp-pen driver, please run:
-systemctl --user restart xppentablet.service
-
-if you want the driver to autostart, please run:
-systemctl --user enable xppentablet.service
-
-note: if settings are not saved, ensure your user is in the 'users' group:
-  groups \$USER          # check current membership
-  sudo gpasswd -a \$USER users && newgrp users
-
-********************
-
-EOF
+If KDE restores an old PenTablet instance at login, exclude
+/usr/lib/pentablet/PenTablet from Plasma's session restoration.
+MESSAGE
 }
 
-pre_upgrade() {
-	pre_install
-}
 post_upgrade() {
-	post_install
-}
-pre_remove() {
-	pre_install
-	#Remove service
-	disable_user_service
+    cat <<'MESSAGE'
+Restart the running XP-Pen driver to load the upgrade:
+    systemctl --user restart xppentablet.service
+For a driver launched from the menu, quit and reopen the application.
+
+Pacman preserves existing settings. Review any .pacnew files in
+/usr/lib/pentablet/conf/xppen for updated device profiles and defaults.
+MESSAGE
 }
 
-post_remove() {
-	echo "Uninstall succeeded."
+pre_remove() {
+    printf '%s\n' 'If you enabled XP-Pen autostart, clean up your user service with:' \
+        '    systemctl --user disable --now xppentablet.service'
 }
