@@ -1,0 +1,16 @@
+[Unit]
+Description=Qingjian input method server
+Documentation=https://qingjian.app
+After=graphical-session.target
+# 登录界面这类系统账户的会话不需要输入法引擎，起了只会空载词库与模型
+ConditionUser=!@system
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/qingjian-linux-server
+# 引擎停掉用户就打不出字；组句状态本来就是一次性的，崩了直接重起
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
