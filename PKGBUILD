@@ -8,7 +8,7 @@ arch=("any")
 makedepends=('git')
 provides=('whitesur-cursor-theme')
 url="https://github.com/vinceliuice/${_gitname}"
-license=('GPL3')
+license=('GPL-3.0-or-later')
 source=("git+${url}.git")
 sha256sums=('SKIP')
 
