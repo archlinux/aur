@@ -61,7 +61,6 @@ build() {
     --sbindir=/usr/bin      \
     --mandir=/usr/share/man \
     --sysconfdir=/etc       \
-    --with-debug \
     --with-zlib  \
     --with-bzip2 \
     --with-proxy \
