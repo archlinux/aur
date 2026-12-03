@@ -1,0 +1,26 @@
+pkgbase = jff-settings-git
+	pkgdesc = GTK4 / libadwaita settings app for the jff Wayland compositor
+	pkgver = 0.1.0.r8.g5859714
+	pkgrel = 1
+	url = https://github.com/JFF-WM/jff-settings
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	makedepends = git
+	makedepends = pkgconf
+	depends = gcc-libs
+	depends = glibc
+	depends = glib2
+	depends = gtk4
+	depends = libadwaita
+	depends = xkeyboard-config
+	optdepends = jff: validates every save with `jff check-config` and talks to the running compositor
+	optdepends = wlr-randr: list the display modes of each monitor
+	provides = jff-settings
+	conflicts = jff-settings
+	options = !lto
+	source = jff-settings::git+https://github.com/JFF-WM/jff-settings.git
+	sha256sums = SKIP
+
+pkgname = jff-settings-git
