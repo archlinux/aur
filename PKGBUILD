@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=sfp-master
-pkgver=1.1.1
+pkgver=1.1.2
 pkgrel=1
 pkgdesc="SFP-module programmer for CH341a devices"
 arch=($CARCH)
@@ -10,8 +10,8 @@ license=('GPL-3.0-or-later AND LGPL-2.1-or-later')
 provides=(${pkgname})
 conflicts=(${pkgname})
 depends=(
-  gcc-libs
-  glibc
+  libgcc
+  libstdc++
   libusb
   qt6-base
 )
@@ -26,7 +26,7 @@ optdepends=(
   "imsprog: MSProg - software for CH341A-based programmers to work with I2C, SPI and MicroWire EEPROM/Flash chips"
 )
 source=("${pkgname}::git+${url}.git#tag=v${pkgver}")
-sha256sums=('52e5367785234530036d952ca05a11c91ab9075a8ee120f7795ffd05d1d2da79')
+sha256sums=('7a04316358e378b63589ea8da36e8000aed2eb1baea5e5f1e2ace4a9196d3840')
 
 prepare() {
   git -C "${srcdir}/${pkgname}" clean -dfx
@@ -40,7 +40,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -B build \
     -G Ninja \
-    -Wno-dev
+    -Wno-author
 
   ninja -C build
 }
