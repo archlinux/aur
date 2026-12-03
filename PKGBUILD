@@ -1,6 +1,6 @@
 pkgbase=eim-bin
 pkgname=('eim-cli' 'eim-gui')
-pkgver=0.23.1
+pkgver=0.23.2
 pkgrel=1
 arch=('x86_64' 'aarch64' 'armv7h')
 url="https://github.com/espressif/idf-im-ui"
@@ -13,13 +13,13 @@ _icon_url="https://raw.githubusercontent.com/espressif/idf-im-ui/master/src-taur
 
 source=("eim-gui.desktop")
 sha256sums=('eb574ade90f636523bb00078df0b92dfd8e289c31f136af257953e689ac84d69')
-sha256sums_x86_64=('641b6166f72637f0f0b85839b3f203868f86eb1c3ef15d2313a6f8261567f060'
-                   'd321122a05361fda416a2aa61f1f29997749127a78420e005e3f35f36f171710'
+sha256sums_x86_64=('fcc851d857e981cc2f28c0116bdc194f47130edb1c5d73f94c3cfb3b92526a77'
+                   'fa0b54485eca9a7979da81ba8401843dd5c57503625f69dc99f2e8b6a125b01b'
                    '780e992f87e6622361a1cb54681d4d215d8b2c0232e96f55aaa682b0ee51bc41')
-sha256sums_aarch64=('3314813dcf86b8e6d38c4e5782cbd3858c52396688faa6871ae37639b349691c'
-                    '51718efff2ca180a1251723397c341c427a7de92527202aa0a9aa4f5f7acd482'
+sha256sums_aarch64=('ec184bce8953e72bda900fbaa3211aebf3e8c4ec2bfe12dae3fa611a730e2c89'
+                    '242787d24163cee38fe9b6042c6e84bb7f77aa14d3177cced5fb9800010f2843'
                     '780e992f87e6622361a1cb54681d4d215d8b2c0232e96f55aaa682b0ee51bc41')
-sha256sums_armv7h=('0899713fd5a9f23231fddb282055a4fb94c06714eaa775f018581e2d31f1f0b6')
+sha256sums_armv7h=('c7429bdfe2b693c5cfb4a1920be925d7c27c16c896a6af1080914dbb61ec95c2')
 
 source_x86_64+=("cli-${pkgver}-x64.zip::${url}/releases/download/v${pkgver}/eim-cli-linux-x64.zip"
                 "gui-${pkgver}-x64.zip::${url}/releases/download/v${pkgver}/eim-gui-linux-x64.zip"
