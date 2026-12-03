@@ -1,2 +1,6 @@
 [kio5-extras]
-source = "manual"
+source = "git"
+git = "https://invent.kde.org/network/kio-extras.git"
+prefix = "v"
+use_max_tag = true
+include_regex = 'v24\.02\.[0-9]+'
