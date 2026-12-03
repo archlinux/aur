@@ -1,7 +1,7 @@
 # Maintainer: gaou-piou <i.am.piou@gmail.com>
 pkgname=gnome-shell-extension-squircle-corners
 _uuid=squircle-corners@gaou-piou
-pkgver=2
+pkgver=3
 pkgrel=1
 pkgdesc="Squircle window corners with a shadow in the same shape for every app, compatible with wobbly windows"
 arch=('any')
