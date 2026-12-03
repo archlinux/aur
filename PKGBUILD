@@ -53,14 +53,27 @@ prepare() {
   echo "-$pkgrel" > localversion.10-pkgrel
   echo "${pkgbase#linux}" > localversion.20-pkgname
 
-  # The in-tree fs/daxfs reads image format v1; kerf writes the v8 format of
-  # standalone daxfs. Swap in its sources, built in so spawned kernels can
+  # Upstream dropped in-tree fs/daxfs in mk6; kerf writes the image format of
+  # standalone daxfs. Import its sources, built in so spawned kernels can
   # mount rootfstype=daxfs without an initrd.
   echo "Importing daxfs $_daxfsver..."
-  rm fs/daxfs/*.[ch]
+  mkdir fs/daxfs
   cp ../daxfs-$_daxfsver/daxfs/*.[ch] ../daxfs-$_daxfsver/include/*.h fs/daxfs/
-  sed -i 's/^daxfs-y :=.*/daxfs-y := super.o inode.o dir.o file.o dax_mem.o validate.o pcache.o overlay.o/' \
-    fs/daxfs/Makefile
+  cat > fs/daxfs/Kconfig <<'EOF'
+config DAXFS
+	tristate "DAX-based filesystem for shared memory"
+	select DMA_SHARED_BUFFER
+	help
+	  Read-only filesystem stored in shared physical memory, backed by a
+	  dma-buf or a raw phys/size region (multikernel container images).
+EOF
+  cat > fs/daxfs/Makefile <<'EOF'
+# SPDX-License-Identifier: GPL-2.0
+obj-$(CONFIG_DAXFS) += daxfs.o
+daxfs-y := super.o inode.o dir.o file.o dax_mem.o validate.o pcache.o overlay.o
+EOF
+  sed -i '/^source "fs\/cramfs\/Kconfig"/a source "fs/daxfs/Kconfig"' fs/Kconfig
+  echo 'obj-$(CONFIG_DAXFS)		+= daxfs/' >> fs/Makefile
 
   echo "Setting config..."
   cp ../config.$CARCH .config
