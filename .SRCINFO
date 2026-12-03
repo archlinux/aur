@@ -1,6 +1,6 @@
 pkgbase = openrun-bin
 	pkgdesc = Deployment platform for internal tools
-	pkgver = 1.2611.300
+	pkgver = 1.2612.31
 	pkgrel = 1
 	url = https://github.com/openrundev/openrun
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = openrun-bin
 	provides = openrun
 	conflicts = openrun
 	options = !debug
-	source_x86_64 = openrun-bin-1.2611.300-x86_64.zip::https://github.com/openrundev/openrun/releases/download/v1.2611.300/openrun-v1.2611.300-linux-amd64.zip
-	sha256sums_x86_64 = 3e51cf3810242c80b14081a665607881cd1c76b89681657fb2d537d9a35ccc3e
-	source_aarch64 = openrun-bin-1.2611.300-aarch64.zip::https://github.com/openrundev/openrun/releases/download/v1.2611.300/openrun-v1.2611.300-linux-arm64.zip
-	sha256sums_aarch64 = 3e42380f7bfc1e8cc6cb5da1033b9e5f1f9c0daf9652fcc82ab081f90f5b15c6
+	source_x86_64 = openrun-bin-1.2612.31-x86_64.zip::https://github.com/openrundev/openrun/releases/download/v1.2612.31/openrun-v1.2612.31-linux-amd64.zip
+	sha256sums_x86_64 = 8a99931fc9c538987c8a267cc4482264e552d10ad724240ce927d6c0c7768a82
+	source_aarch64 = openrun-bin-1.2612.31-aarch64.zip::https://github.com/openrundev/openrun/releases/download/v1.2612.31/openrun-v1.2612.31-linux-arm64.zip
+	sha256sums_aarch64 = ba903e96749a4d6801ca346a54e1a5d0c62a8128a6ba6f0618db82d10fc2bf05
 
 pkgname = openrun-bin
