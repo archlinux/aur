@@ -1,9 +1,9 @@
 # Maintainer: sukanka <su975853527@gmail.com>
 
 _pkgname=spatstat.model
-_pkgver=3.7-2
+_pkgver=3.7-3
 pkgname=r-${_pkgname,,}
-pkgver=3.7.2
+pkgver=3.7.3
 pkgrel=1
 pkgdesc="Parametric Statistical Modelling for the 'spatstat' Family"
 arch=('x86_64')
@@ -33,7 +33,7 @@ optdepends=(
   r-spatstat.linnet
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('e615dff1725c68d87742f567caf90027e417c0ef4197fdc74c96b9d4c034eef6')
+sha256sums=('19aa4f0fcb5415f5ee73976fea24c5880d7d3cb5b3e81d2bd82d9e4479d8a6ac')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"

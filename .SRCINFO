@@ -1,6 +1,6 @@
 pkgbase = r-spatstat.model
 	pkgdesc = Parametric Statistical Modelling for the 'spatstat' Family
-	pkgver = 3.7.2
+	pkgver = 3.7.3
 	pkgrel = 1
 	url = https://cran.r-project.org/package=spatstat.model
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = r-spatstat.model
 	optdepends = r-spatial
 	optdepends = r-spatstat
 	optdepends = r-spatstat.linnet
-	source = https://cran.r-project.org/src/contrib/spatstat.model_3.7-2.tar.gz
-	sha256sums = e615dff1725c68d87742f567caf90027e417c0ef4197fdc74c96b9d4c034eef6
+	source = https://cran.r-project.org/src/contrib/spatstat.model_3.7-3.tar.gz
+	sha256sums = 19aa4f0fcb5415f5ee73976fea24c5880d7d3cb5b3e81d2bd82d9e4479d8a6ac
 
 pkgname = r-spatstat.model
