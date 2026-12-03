@@ -4,7 +4,7 @@
 # crumBS as /usr/bin/crumbs, so it conflicts with that one.
 pkgname=crum-bs
 _pkgname=crumbs
-pkgver=0.8.7
+pkgver=0.8.8
 pkgrel=1
 pkgdesc="Find and remove app leftovers, caches and system bloat"
 arch=('x86_64')
@@ -18,7 +18,7 @@ conflicts=('crumbs')
 options=('!lto')
 # The release uploads this tarball (git archive of the tag).
 source=("$url/releases/download/v$pkgver/$_pkgname-$pkgver.tar.gz")
-sha256sums=('d65e85b4a9b6d7367ed89a2f0eac75140ce84213891b08c2dea2286ea78ac4bf')
+sha256sums=('75c6fe54059e13c3886eb8c9fbff23223e01849d1291e12b76aedf725a468aa9') # filled in by scripts/release.sh
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
