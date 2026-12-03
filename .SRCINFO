@@ -1,6 +1,6 @@
 pkgbase = lampbean-bin
 	pkgdesc = Personal ebook library and reader with local and server libraries
-	pkgver = 0.6.6
+	pkgver = 0.7.1
 	pkgrel = 1
 	url = https://github.com/ca-x/Lampbean
 	arch = x86_64
@@ -21,12 +21,12 @@ pkgbase = lampbean-bin
 	optdepends = xdg-desktop-portal: keyboard shortcuts that work while another program has the focus
 	provides = lampbean
 	conflicts = lampbean
-	noextract = Lampbean-0.6.6-linux-x86_64.tar.gz
+	noextract = Lampbean-0.7.1-linux-x86_64.tar.gz
 	options = !strip
 	options = !debug
-	source = Lampbean-0.6.6-linux-x86_64.tar.gz::https://github.com/ca-x/Lampbean/releases/download/v0.6.6/Lampbean-0.6.6-linux-x86_64.tar.gz
-	source = LICENSE-0.6.6::https://raw.githubusercontent.com/ca-x/Lampbean/v0.6.6/LICENSE
-	sha256sums = e8dbb7d2e9e0bc08bb7f23cbe8f9a0b05024140e973f9d28e0bc161be6aa83d7
+	source = Lampbean-0.7.1-linux-x86_64.tar.gz::https://github.com/ca-x/Lampbean/releases/download/v0.7.1/Lampbean-0.7.1-linux-x86_64.tar.gz
+	source = LICENSE-0.7.1::https://raw.githubusercontent.com/ca-x/Lampbean/v0.7.1/LICENSE
+	sha256sums = 0f05f036f9a5e4490583b83bb9777b4c3eca366ee072f15c59132e46fa276f5e
 	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
 
 pkgname = lampbean-bin
