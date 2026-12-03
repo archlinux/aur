@@ -3,7 +3,7 @@
 
 pkgname=stremio-service
 pkgver=0.1.22
-pkgrel=1
+pkgrel=2
 pkgdesc="The companion app of Stremio Web"
 arch=('x86_64')
 url='https://github.com/Stremio/stremio-service'
@@ -18,9 +18,9 @@ depends=(
   'glibc'
   'gtk3'
   'libayatana-appindicator'
+  'openssl'
 )
 makedepends=(
-  'openssl'
   'pkgconf'
   'rust'
 )
@@ -30,6 +30,13 @@ source=(
 )
 sha256sums=('fe24619250c4a854d7e7b5ef978fc8cf908cbc535be4f8de5155ebdb82c66855'
             '567a397bb11b788571bf1750fd05dd78927f97bec0c9ddeaa6d9cc1eccee3922')
+
+prepare() {
+  cd "$srcdir/$pkgname-$pkgver"
+
+  # Update the release lockfile for Arch's OpenSSL 4.
+  cargo update -p openssl --precise 0.10.82
+}
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
