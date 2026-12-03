@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-km
 	pkgdesc = Khmer language pack for Firefox Nightly
-	pkgver = 163.0a1.20261202.095609
+	pkgver = 163.0a1.20261203.124804
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-km
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-km-163.0a1.20261202.095609.xpi
-	source = firefox-nightly-i18n-km-163.0a1.20261202.095609.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-163.0a1.km.langpack.xpi
-	sha256sums = e7c317f51cd096e7845314b6de275d6f72882e0569be06333a09b53084796da3
+	noextract = firefox-nightly-i18n-km-163.0a1.20261203.124804.xpi
+	source = firefox-nightly-i18n-km-163.0a1.20261203.124804.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-163.0a1.km.langpack.xpi
+	sha256sums = 0109731fbf274fc26c260e6b5679481eaf58cf57b4816e1ba98e9e736893422b
 
 pkgname = firefox-nightly-i18n-km
