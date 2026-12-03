@@ -2,7 +2,7 @@
 
 _pkgname=crain
 pkgname="${_pkgname}-git"
-pkgver=r30.004bcb1
+pkgver=r35.a7a919a
 pkgrel=1
 pkgdesc="the worst storm this side of the silicon (terminal-based rain)"
 url="https://codeberg.org/mazylol/crain"
