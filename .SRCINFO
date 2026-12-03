@@ -1,0 +1,24 @@
+pkgbase = ellipsus-bin
+	pkgdesc = The Ellipsus writer as a desktop app
+	pkgver = 0.1.12
+	pkgrel = 1
+	url = https://ellipsus.com
+	arch = any
+	license = LicenseRef-Ellipsus
+	depends = electron45
+	depends = hicolor-icon-theme
+	depends = libnotify
+	depends = libsecret
+	depends = xdg-utils
+	optdepends = gnome-keyring: a Secret Service to keep the session in
+	provides = ellipsus
+	conflicts = ellipsus
+	noextract = ellipsus_0.1.12_amd64.deb
+	source = https://apt.ellipsus.com/pool/main/ellipsus_0.1.12_amd64.deb
+	source = ellipsus.sh
+	source = terms-of-service.txt
+	sha256sums = 88cb06e7d1f4e6fcf8c5445a7deee38baaf76f257b503f441b63fe993473a7e8
+	sha256sums = 991c2e7aca178ad65c0d4b6f88adcc938410a9b20ba7b4e6098d82d408d9f969
+	sha256sums = f79d63fa6be411cb07016ffd1120ae93f1ac7f0db17ad648bb3414e5f21a47c0
+
+pkgname = ellipsus-bin
