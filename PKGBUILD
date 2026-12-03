@@ -2,7 +2,7 @@
 pkgname=agentty-bin
 _pkgname=agentty
 # pkgver is rewritten from CMakeLists.txt (project VERSION) by scripts/release.sh.
-pkgver=0.9.69
+pkgver=0.9.71
 pkgrel=1
 pkgdesc="Blazing-fast Claude in your terminal — 8.8 MB static binary, sandboxed by default, one-command SSH airgap. C++26 alternative to claude-code."
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ source_aarch64=("${_pkgname}-${pkgver}-aarch64::${url}/releases/download/v${pkgv
 
 # Placeholders — release.sh runs `updpkgsums` and rewrites these from the
 # published SHA256SUMS before tagging the AUR commit.
-sha256sums_x86_64=('546bc4d5305693b12bc8a8d53f248311ea77061ea35ac5b213e49ee06a8243e5')
-sha256sums_aarch64=('480b3e53fef77f195789ed746878d13344406f32ef1228ae74b956e779d4461a')
+sha256sums_x86_64=('1e7128380f02e5ec2ef9625b453b76bc2b23ae0d986a64edae2b94a1f1307118')
+sha256sums_aarch64=('77817e27fec73181dcc3e90e0c2ef14775855d3f4e2454efb54c5e543ced7937')
 
 package() {
     install -Dm755 "${srcdir}/${_pkgname}-${pkgver}-${CARCH}" \
