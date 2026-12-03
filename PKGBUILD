@@ -5,7 +5,7 @@ _pkgname=dekit
 pkgname=${_pkgname}-bin
 pkgdesc="Run multiple commands in parallel"
 
-pkgver=0.10.3
+pkgver=0.11.0
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -27,10 +27,10 @@ source=("CHANGELOG-${pkgver}.md::${_urlraw}/CHANGELOG.md"
 		"README-${pkgver}.md::${_urlraw}/README.md")
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_barch[1]}.tar.gz")
-sha256sums=('079d85cd05001bea28a3b583b2ecb19ffccb77cf7087c2926436ecc61984eaed'
+sha256sums=('0262222f0da9e89c8aef65b8aa0be8016b8d22e98d19be5e370c45d4adcc7f95'
             'c0a2a5b8ab8e2faa72f2838bcda75b8ee228fe5429d408b8e32d8a4db7847c3f')
-sha256sums_x86_64=('12c93546af4f35258610785d557519caa5a4780563bf845d4bd0b8010c7741d5')
-sha256sums_aarch64=('1024d2b04c99550001d6d7da4a762417a72fb9a3f544f4fa6f407f4d39d809e0')
+sha256sums_x86_64=('93a4489d1205eb4186c1e973635fdb78dac2fd85315d26c2d3f2fb51fa5090c1')
+sha256sums_aarch64=('dd04dea6a55244480ffe9c2c74f5fb644933a3edacbdc2ca1979dcffa9227db0')
 
 
 build() {
