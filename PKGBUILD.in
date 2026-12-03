@@ -1,12 +1,12 @@
 define(`GIT_NAME', `pvr.hts')dnl
-define(`GIT_VERSION', `branch=Omega')dnl
+define(`GIT_VERSION', `branch=Piers')dnl
 define(`HTS_VERSION', `patsubst(include(`.version'), `-.*')')dnl
 pkgname=kodi-addon-pvr-hts
 pkgbase=${pkgname}
 _gitname=GIT_NAME
 pkgver=HTS_VERSION`'dnl
 _gitver=GIT_VERSION
-pkgrel=4
+pkgrel=1
 pkgdesc='Tvheadend HTSP PVR client addon for Kodi'
 arch=('i686' 'x86_64' 'armv6h' 'armv7h' 'aarch64')
 url="https://github.com/kodi-pvr/$_gitname"

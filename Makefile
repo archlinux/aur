@@ -3,7 +3,7 @@ branch_remote := master
 remote := aur
 
 upstream := https://github.com/kodi-pvr/pvr.hts
-version_regexp := .*-Omega
+version_regexp := .*-Piers
 update_check = git ls-remote --tags --refs $(upstream) | grep -Po '.*refs/tags/\K$(version_regexp)' | sort -V | tail -n1
 
 .PHONY: upload commit update_version
