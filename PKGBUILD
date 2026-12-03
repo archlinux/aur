@@ -1,8 +1,8 @@
 # Maintainer: amitpadhan525 <amitpadhan525@gmail.com>
 
 pkgname=quickshare-cli
-pkgver=1.0.0
-_tagver=1.0.0
+pkgver=1.1.0
+_tagver=1.1.0
 pkgrel=1
 pkgdesc="Cross-platform Quick Share CLI compatible with Android, Windows 11, and Linux"
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ makedepends=('cargo' 'protobuf' 'pkgconf')
 provides=('quickshare')
 conflicts=('quickshare')
 source=("${pkgname}-${_tagver}.tar.gz::${url}/archive/refs/tags/v${_tagver}.tar.gz")
-sha256sums=('f2361f0e4bae36f7345d2b72263d794ac9b8b591618e6fdfcae310588471b00f')
+sha256sums=('97eeee71b6353a00ac5c23a352e271275d76e38c3e395a476d2635e7491b1f91')
 
 prepare() {
   cd "${pkgname}-${_tagver}"
