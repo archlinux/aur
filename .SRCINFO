@@ -1,6 +1,6 @@
 pkgbase = switch-frame-tap
 	pkgdesc = PC viewer for Switch Frame Tap: watch and record your Nintendo Switch streamed over USB or network
-	pkgver = 0.7.24
+	pkgver = 0.7.25
 	pkgrel = 1
 	url = https://github.com/TomasUribe/switch-frame-tap
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = switch-frame-tap
 	optdepends = libva-mesa-driver: VAAPI decoding on AMD
 	optdepends = intel-media-driver: VAAPI decoding on Intel
 	optdepends = nvidia-utils: NVDEC decoding on NVIDIA
-	source = switch-frame-tap-0.7.24.tar.gz::https://github.com/TomasUribe/switch-frame-tap/archive/refs/tags/v0.7.24.tar.gz
-	sha256sums = 61ad2e598d4e723a815bd0856e4f315c7a8382a9d6aa08772ba8ce6c4cb277d8
+	source = switch-frame-tap-0.7.25.tar.gz::https://github.com/TomasUribe/switch-frame-tap/archive/refs/tags/v0.7.25.tar.gz
+	sha256sums = cfd0fb5587c9f37d4e5ce4093632fa7f4f10af3bfa03ed090f770d6ef0ce121f
 
 pkgname = switch-frame-tap

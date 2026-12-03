@@ -1,6 +1,6 @@
 # Maintainer: Gabantax <ve20@web.de>
 pkgname=switch-frame-tap
-pkgver=0.7.24
+pkgver=0.7.25
 pkgrel=1
 pkgdesc='PC viewer for Switch Frame Tap: watch and record your Nintendo Switch streamed over USB or network'
 arch=('x86_64')
@@ -11,7 +11,7 @@ optdepends=('libva-mesa-driver: VAAPI decoding on AMD'
             'intel-media-driver: VAAPI decoding on Intel'
             'nvidia-utils: NVDEC decoding on NVIDIA')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('61ad2e598d4e723a815bd0856e4f315c7a8382a9d6aa08772ba8ce6c4cb277d8')
+sha256sums=('cfd0fb5587c9f37d4e5ce4093632fa7f4f10af3bfa03ed090f770d6ef0ce121f')
 
 build() {
   cd "$pkgname-$pkgver"
