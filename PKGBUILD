@@ -1,16 +1,16 @@
 # Maintainer: Jakob Hellermann <jakob.hellermann@protonmail.com>
 
 pkgname=obs-pwvideo
-pkgver=0.2.3
+pkgver=0.2.4
 pkgrel=1
 pkgdesc="OBS Plugin for generic PipeWire video sources"
 arch=('x86_64')
 url="https://github.com/hoshinolina/obs-pwvideo"
 license=('GPL-2.0-or-later')
 depends=('libpipewire' 'obs-studio' 'glibc')
-makedepends=('cmake')
+makedepends=('cmake' 'simde')
 source=("$pkgname::https://github.com/hoshinolina/$pkgname/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('27b81ade7dd3ec74ae7aca4b22e0c9f552eba663ff54f91f2dada57a371f37f4')
+sha256sums=('7239d08601b458b963c6e8b7be6f8a4f37a8b91506a81a873e98ef536ff3b18c')
 
 build() {
 	local cmake_options=(
