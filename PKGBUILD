@@ -6,10 +6,8 @@ _fontver=15
 pkgdesc="Monospaced variant of San Francisco. Sourced directly from Apple, patched with the Nerd Fonts Patcher"
 arch=('any')
 url='https://developer.apple.com/fonts/'
-license=('custom')
-makedepends=('git' 'p7zip' 'python' 'fontforge' 'subversion' 'parallel')
-conflicts=('nerd-fonts-sf-mono')
-provides=('nerd-fonts-sf-mono')
+license=('LicenseRef-Apple-SF-Mono')
+makedepends=('p7zip' 'python' 'fontforge' 'parallel')
 source=("SF-Mono-$_fontver.dmg::https://developer.apple.com/design/downloads/SF-Mono.dmg" "font-patcher-$pkgver::https://github.com/ryanoasis/nerd-fonts/releases/download/v$pkgver/FontPatcher.zip")
 sha256sums=('6d4a0b78e3aacd06f913f642cead1c7db4af34ed48856d7171a2e0b55d9a7945'
             '42bcb32145499a35732274c7fc48deb434ad0d2e0e118f98527c1479c6fa251a')
@@ -33,4 +31,5 @@ package() {
   # install fonts
   install -d "$pkgdir/usr/share/fonts/apple"
   install -m644 "patched"/*.otf "$pkgdir/usr/share/fonts/apple/"
+  install -Dm644 Resources/English.lproj/License.rtf "$pkgdir/usr/share/licenses/$pkgname/LICENSE.rtf"
 }
