@@ -1,6 +1,6 @@
 pkgbase = dependency-validator-bin
 	pkgdesc = Check whether the versions of specified libraries are up to date
-	pkgver = 1.2.1
+	pkgver = 1.3.0
 	pkgrel = 1
 	url = https://github.com/Cadeusept/dependency-validator
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = dependency-validator-bin
 	provides = dependency-validator
 	conflicts = dependency-validator
 	options = !debug
-	source_x86_64 = dependency-validator-bin-1.2.1-x86_64.tar.gz::https://github.com/Cadeusept/dependency-validator/releases/download/v1.2.1/dependency-validator-linux-amd64.tar.gz
-	sha256sums_x86_64 = 77cc7c170e6c9ad405440cda41b42cb24dfe5a14f475ff26d2345e7d896d6b7c
-	source_aarch64 = dependency-validator-bin-1.2.1-aarch64.tar.gz::https://github.com/Cadeusept/dependency-validator/releases/download/v1.2.1/dependency-validator-linux-arm64.tar.gz
-	sha256sums_aarch64 = baef8369128a5a5434307a7bc02d9eefc18e84353c3582468a72ab65f5241633
+	source_x86_64 = dependency-validator-bin-1.3.0-x86_64.tar.gz::https://github.com/Cadeusept/dependency-validator/releases/download/v1.3.0/dependency-validator-linux-amd64.tar.gz
+	sha256sums_x86_64 = cd38190ed99505566f6c1f1505f3d5c2e25aa7b8d8996b2326eda53d62746a9a
+	source_aarch64 = dependency-validator-bin-1.3.0-aarch64.tar.gz::https://github.com/Cadeusept/dependency-validator/releases/download/v1.3.0/dependency-validator-linux-arm64.tar.gz
+	sha256sums_aarch64 = a3614b0b4e96d0b833d392bcc7a59790c3261eb9f9d9071757bf02b256d4cb75
 
 pkgname = dependency-validator-bin
