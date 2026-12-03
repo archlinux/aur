@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=gograph-bin
-pkgver=1.7.31
+pkgver=1.7.33
 pkgrel=1
 pkgdesc="Go static analysis and call-graph CLI with an MCP server"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/gograph_Linux_x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/gograph_Linux_arm64.tar.gz")
-sha256sums_x86_64=('e5a75fdf0663e67a6a5b749bb5c9ed6fdf3eb65cc7aa55d71b5af1ba5ae07cc1')
-sha256sums_aarch64=('c1ff6329859f2073b081fff55fdaf9b6e2cbc3db9b2e7e5bc1afd2de51d7888e')
+sha256sums_x86_64=('e88bfed68e5e82d8018801defa651bb1a92ffd76cf0df06db3267e0ab7531299')
+sha256sums_aarch64=('e9821807f1cfcd07abf29ecdc31e4c7f8a0720af0158d40b81632df443c97a6e')
 
 package() {
   install -Dm755 "gograph" "${pkgdir}/usr/bin/gograph"
