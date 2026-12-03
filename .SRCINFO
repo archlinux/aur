@@ -1,18 +1,18 @@
 pkgbase = entire-cli-bin
 	pkgdesc = Git-native AI agent session tracking
-	pkgver = 0.13.5
+	pkgver = 0.13.6
 	pkgrel = 1
 	url = https://github.com/entireio/cli
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	depends = git
-	provides = entire-cli=0.13.5
+	provides = entire-cli=0.13.6
 	conflicts = entire-cli
 	options = !debug
-	source_x86_64 = entire-0.13.5-x86_64.tar.gz::https://github.com/entireio/cli/releases/download/v0.13.5/entire_linux_amd64.tar.gz
-	sha256sums_x86_64 = b32753f75e2b9deab57b501d790cec74878fca9df687acd3eded8e1248ba8b9f
-	source_aarch64 = entire-0.13.5-aarch64.tar.gz::https://github.com/entireio/cli/releases/download/v0.13.5/entire_linux_arm64.tar.gz
-	sha256sums_aarch64 = 25f9ef3bf5ddd6d5ac0bb89410d0f60dba94239c63b0e046c60b8823203a6b49
+	source_x86_64 = entire-0.13.6-x86_64.tar.gz::https://github.com/entireio/cli/releases/download/v0.13.6/entire_linux_amd64.tar.gz
+	sha256sums_x86_64 = 178013ed7df8e9784a12cef33b3f8927f1d79948ac566adc77b3cf177870863d
+	source_aarch64 = entire-0.13.6-aarch64.tar.gz::https://github.com/entireio/cli/releases/download/v0.13.6/entire_linux_arm64.tar.gz
+	sha256sums_aarch64 = 5201fbbfccd23efbfd9381aef487b979432d4f4a6c1e663568424b22df3ab9ec
 
 pkgname = entire-cli-bin
