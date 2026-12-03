@@ -1,6 +1,6 @@
 pkgbase = livekit-cli-bin
 	pkgdesc = LiveKit CLI: command line utilities that interacts with LiveKit
-	pkgver = 2.19.4
+	pkgver = 2.20.2
 	pkgrel = 1
 	url = https://livekit.io/
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = livekit-cli-bin
 	license = Apache
 	makedepends = go
 	options = !debug
-	source_x86_64 = https://github.com/livekit/livekit-cli/releases/download/v2.19.4/lk_2.19.4_linux_amd64.tar.gz
-	sha256sums_x86_64 = cb0f769201faa13956a3999bee078ec63fd5f22b855a79c09d648283e50debae
-	source_aarch64 = https://github.com/livekit/livekit-cli/releases/download/v2.19.4/lk_2.19.4_linux_arm64.tar.gz
-	sha256sums_aarch64 = 368b12e35fff71ff14867800f747da3714ec2a56b61b855d552c3d79ef4a9586
+	source_x86_64 = https://github.com/livekit/livekit-cli/releases/download/v2.20.2/lk_2.20.2_linux_amd64.tar.gz
+	sha256sums_x86_64 = 41c390c706c4423d02c514918bcbcad2da0d1336d06ac7d62f74e04392925c0b
+	source_aarch64 = https://github.com/livekit/livekit-cli/releases/download/v2.20.2/lk_2.20.2_linux_arm64.tar.gz
+	sha256sums_aarch64 = 89a7db39ba371bb64808c8961f892895953ddf0fcd3f514c750d367ec92dfc39
 
 pkgname = livekit-cli-bin
