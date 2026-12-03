@@ -1,5 +1,5 @@
 pkgbase = plexamp-beta-appimage
-	pkgdesc = Modern music client for Plex BETA with new backend
+	pkgdesc = Modern music client for Plex with new backend on the Stable channel
 	pkgver = 4.50.20
 	pkgrel = 1
 	url = https://plexamp.com
@@ -8,6 +8,7 @@ pkgbase = plexamp-beta-appimage
 	depends = fuse2
 	provides = plexamp
 	conflicts = plexamp
+	conflicts = plexamp-bin
 	conflicts = plexamp-appimage
 	options = !strip
 	source_x86_64 = https://plexamp.plex.tv/desktop/Plexamp-4.50.20-x86_64.AppImage
