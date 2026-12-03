@@ -10,7 +10,7 @@
 # Keep pkgver in step with debian/changelog: it names the tarball.
 
 pkgname=mx-snapshot
-pkgver=26.11.2
+pkgver=26.12
 pkgrel=1
 pkgdesc="A tool for creating live ISO images from running systems"
 arch=('x86_64' 'i686')
@@ -31,12 +31,12 @@ provides=('mx-remaster-live-files=1.0.0')
 # /etc/mx-snapshot.conf and the exclude list are meant to be user-edited;
 # without this, pacman would overwrite local changes on every upgrade.
 backup=('etc/mx-snapshot.conf' 'etc/mx-snapshot-exclude.list')
-source=("https://github.com/MX-Linux/mx-snapshot/archive/refs/tags/26.11.2.tar.gz")
-sha256sums=('0e489ea85dbba2b236b259fc35bbdd6351ac1817fe4b082a3d925139fc09b652')
+source=("https://github.com/MX-Linux/mx-snapshot/archive/refs/tags/26.12.tar.gz")
+sha256sums=('8e17916809dbd833279ec1817d230b3eb6f3bd5d4de44196335ee77636487385')
 
 # dpkg-source packed this tarball from a directory called "src", so that - not
 # ${pkgname}-${pkgver} - is what it unpacks to.
-_srcdir="mx-snapshot-26.11.2"
+_srcdir="mx-snapshot-26.12"
 
 build() {
     cd "${srcdir}/${_srcdir}"
