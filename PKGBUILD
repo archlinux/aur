@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=nonograph-bin
-pkgver=0.5.7
+pkgver=0.5.8
 pkgrel=1
 pkgdesc="Minimalist anonymous publishing tool"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/nonograph-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/nonograph-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('1c6770dd96f9564e3e64aeb09477a60dd3315fab6489c691cc7069abc2532aa9')
-sha256sums_aarch64=('c50f18fdc1a4db52ac142a42b15708885a026f73f8bc2be4425d7c775d592b90')
+sha256sums_x86_64=('d700567aa03743f21b8ecb5c8ed6dd7c58404c603e34247f2d67a418d944f491')
+sha256sums_aarch64=('ea763efef53577a9e71dfa1797bd9db5932f9f4c2ed2fa357fa0049dc7c22b3d')
 
 package() {
   install -Dm755 "./nonograph" "${pkgdir}/usr/bin/nonograph"
