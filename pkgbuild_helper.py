@@ -10,9 +10,34 @@ import argparse
 PKGBUILD_FILE = "PKGBUILD"
 SRCINFO_FILE = ".SRCINFO"
 GITHUB_API_URL = "https://api.github.com/repos/mapleafgo/singcast/releases/latest"
+GITHUB_RELEASES_URL = "https://api.github.com/repos/mapleafgo/singcast/releases?per_page=20"
+
+def fetch_latest_tag():
+    """从 releases 列表中取最新（含预发布）的 tag"""
+    try:
+        result = subprocess.run(
+            ["curl", "-s", GITHUB_RELEASES_URL],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True
+        )
+
+        if result.returncode != 0:
+            print(f"Error fetching releases: {result.stderr}")
+            return None
+
+        releases = [r for r in json.loads(result.stdout) if isinstance(r, dict) and r.get("tag_name")]
+        if not releases:
+            return None
+
+        releases.sort(key=lambda r: r.get("created_at") or r.get("published_at") or "", reverse=True)
+        return releases[0]["tag_name"].lstrip("v")
+    except Exception as e:
+        print(f"Unexpected error fetching releases: {e}")
+        return None
 
 def fetch_latest_version():
-    """获取 GitHub 最新版本号"""
+    """获取 GitHub 最新版本号；/latest 不含预发布，取不到时回退到 releases 列表"""
     try:
         result = subprocess.run(
             ["curl", "-s", GITHUB_API_URL],
@@ -26,20 +51,11 @@ def fetch_latest_version():
             return None
 
         data = json.loads(result.stdout)
-        version = data.get("tag_name", "").lstrip("v")
+        version = data.get("tag_name", "").lstrip("v")  # 去除可能的 "v" 前缀
         if version:
             return version
 
-        # 未认证 API 限流时回退到 gh（已认证）
-        result = subprocess.run(
-            ["gh", "api", "repos/mapleafgo/singcast/releases/latest", "--jq", ".tag_name"],
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True
-        )
-        if result.returncode == 0:
-            version = result.stdout.strip().lstrip("v")
-        return version
+        return fetch_latest_tag()
     except Exception as e:
         print(f"Unexpected error fetching latest version: {e}")
         return None
