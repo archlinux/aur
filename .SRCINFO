@@ -1,6 +1,6 @@
 pkgbase = synaspi-git
 	pkgdesc = fprintd-compatible service for the Synaptics SYNA8007 SPI fingerprint reader (runs the Windows driver)
-	pkgver = r30.1dbff44
+	pkgver = r32.cdd2985
 	pkgrel = 1
 	url = https://github.com/NGM89/synaspi
 	install = synaspi.install

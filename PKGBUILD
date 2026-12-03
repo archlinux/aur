@@ -1,6 +1,6 @@
 # Maintainer: NGM89 <11584600+NGM89@users.noreply.github.com>
 pkgname=synaspi-git
-pkgver=r30.1dbff44
+pkgver=r32.cdd2985
 pkgrel=1
 pkgdesc="fprintd-compatible service for the Synaptics SYNA8007 SPI fingerprint reader (runs the Windows driver)"
 arch=('x86_64')
