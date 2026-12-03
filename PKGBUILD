@@ -1,7 +1,7 @@
 # Maintainer: Thomas Mashos <thomas at mashos dot com>
 # Maintainer: devolutionsinfra https://devolutions.net/
 pkgname=remote-desktop-manager
-pkgver=2026.3.3.2
+pkgver=2026.3.3.3
 pkgrel=1
 pkgdesc="Devolutions Remote Desktop Manager centralizes all remote connections on a single platform that is securely shared between users and across the entire team."
 arch=('x86_64')
@@ -19,7 +19,7 @@ optdepends=('fuse3: for copying files from an RDP connection'
 options=(!strip)
 install=${pkgname}.install
 source=("RemoteDesktopManager_${pkgver}_amd64.deb::https://cdn.devolutions.net/download/Linux/RDM/${pkgver}/RemoteDesktopManager_${pkgver}_amd64.deb")
-sha256sums=('787926518CAC0EEAB83EEDEC6D173ED0790D6E3DBEBC42E8D9BDA28ACF251AD5')
+sha256sums=('3442844FC99E0D853B5044918F8BC7896CA6E0712EA748631F45AF34C5E8EF64')
 
 prepare() {
   tar -xf ${srcdir}/data.tar.xz
