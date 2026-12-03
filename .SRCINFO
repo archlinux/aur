@@ -1,6 +1,6 @@
 pkgbase = kandev-bin
 	pkgdesc = Orchestrate AI coding agents in a Kanban workspace (prebuilt CLI)
-	pkgver = 0.105.0
+	pkgver = 0.106.0
 	pkgrel = 1
 	url = https://github.com/kdlbs/kandev
 	arch = x86_64
@@ -12,13 +12,13 @@ pkgbase = kandev-bin
 	optdepends = docker: run agents in containers
 	optdepends = openssh: run agents on remote hosts
 	optdepends = xdg-utils: open the web interface in a browser
-	provides = kandev=0.105.0
+	provides = kandev=0.106.0
 	conflicts = kandev
 	options = !strip
 	options = !debug
-	source_x86_64 = kandev-0.105.0-linux-x64-full.tar.gz::https://github.com/kdlbs/kandev/releases/download/v0.105.0/kandev-linux-x64-full.tar.gz
-	sha256sums_x86_64 = 92b169b31acc1e3b5d611f3c4b7ff246c7d2404ee23740ad38b3eae46960e17a
-	source_aarch64 = kandev-0.105.0-linux-arm64-full.tar.gz::https://github.com/kdlbs/kandev/releases/download/v0.105.0/kandev-linux-arm64-full.tar.gz
-	sha256sums_aarch64 = 2c23e6c7ee7b57b38dd759656aaa269649c039b98f6624c21e72bc15d8bc187f
+	source_x86_64 = kandev-0.106.0-linux-x64-full.tar.gz::https://github.com/kdlbs/kandev/releases/download/v0.106.0/kandev-linux-x64-full.tar.gz
+	sha256sums_x86_64 = a09d29bc1a09f82a33cdc8f95a1956459ac37226dba2d8ff693afed30242925b
+	source_aarch64 = kandev-0.106.0-linux-arm64-full.tar.gz::https://github.com/kdlbs/kandev/releases/download/v0.106.0/kandev-linux-arm64-full.tar.gz
+	sha256sums_aarch64 = b75f8096d8c9f6225a1225131b9de3cd7ab3213ac02d7cfcc8721041dd6550d0
 
 pkgname = kandev-bin
