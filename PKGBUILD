@@ -4,7 +4,7 @@
 
 pkgname=ib-tws
 pkgver=10.53.1b
-pkgrel=1
+pkgrel=2
 epoch=1
 pkgdesc='Electronic trading platform from discount brokerage firm Interactive Brokers (IBKR)'
 arch=('x86_64')
@@ -24,10 +24,10 @@ source=('LICENSE'
 	'ib-gw.desktop'
 	"tws-${pkgver}-standalone-linux-x64.sh"::'https://download2.interactivebrokers.com/installers/tws/latest-standalone/tws-latest-standalone-linux-x64.sh')
 sha256sums=('4b65b33dc88d77fef6e7ba1bdc1ae88b149296d3e1eb87db251bfcdf119a1f22'
-            'a04249976b99b9446fa666872be251ea5532beab9655c2801841de1af2bcab99'
+            'c55d87d80de620a9bc97de3b5e36cb28203338c78345c2b6a5496c0f0e60e85e'
             'b359c8b5ccc7d884316ba9c88395450ff3a5dfd6af376741f091f837a5db7c26'
             '3a45eb7d43c0b7be2babc3fb0c83d723db2676eb1b608ecefc2f1415be8d7a62'
-            '467980a76c604f0e5932c234ff7b81d3e71f5d7ba3ace5e0a8740e2579b6d1f6'
+            '7ace18d6e3e6c8050ea8efd9933331708313e122742e5074aa1d83ce7bc4e6ef'
             '21070fa89c9053dff06ba799b6f9838bfd5ff209fd8dd710c5a97c3fc684af44'
             '9f74a204c45d47f551861cb231de89f2536f9966942da41f95d8f0ce5bcd13a4'
             '8f20fca1037d15e0d31804d417336778973101f9950af773922aa16cacb9f693')
@@ -71,6 +71,14 @@ build() {
     exit 1
   fi
 
+  # module and system flags from IB's own launcher, so they track each release
+  grep '^\$INSTALL4J_JAVA_PREFIX exec' ${srcdir}/target/tws | tail -n 1 | grep -o '"[^"]*"' | tr -d '"' \
+    | grep -E '^(--(enable-native-access|add-opens|add-exports)=|-Djdk\.xml\.|-DjxBrowserKey=)' > ${srcdir}/jvm.args
+  if ! grep -q -e '^--add-opens=' ${srcdir}/jvm.args; then
+    echo "Could not extract JVM flags from the official launcher; unable to proceed"
+    exit 1
+  fi
+
   # copy the bundled JRE (do not move it as other install4j applications may be sharing it)
   cp -r "${BUNDLED_JRE_LOCATION}"/* ${srcdir}/jre
   mv ${srcdir}/target/jars/*.jar ${srcdir}
@@ -89,6 +97,7 @@ package() {
   install -Dm644 LICENSE ${pkgdir}/usr/share/licenses/${pkgname}/LICENSE
   install -Dm755 ${pkgname} ${pkgdir}/usr/bin/${pkgname}
   install -Dm755 ib-gw ${pkgdir}/usr/bin/ib-gw
+  install -Dm644 jvm.args ${pkgdir}/usr/share/${pkgname}/jvm.args
   install -Dm644 ${pkgname}.conf ${pkgdir}/etc/$pkgname.conf
   install -Dm644 ib-gw.conf ${pkgdir}/etc/ib-gw.conf
   install -Dm644 ${pkgname}.desktop ${pkgdir}/usr/share/applications/${pkgname}.desktop
