@@ -1,10 +1,11 @@
-# Maintainer: scrouthtv <scrouthtv 0x40 gmail 0x2e com>
+# Maintainer: Nico <d3sox at protonmail dot com>
+# Contributor: scrouthtv <scrouthtv 0x40 gmail 0x2e com>
 # Contributor: Francois Boulogne <fboulogne at april dot org>
 
 pkgname=pdf2htmlex
 _p2hname=pdf2htmlEX
 pkgver=0.18.8.rc1
-pkgrel=4
+pkgrel=5
 _popplerver=0.89.0
 _popplerurl="https://poppler.freedesktop.org/poppler"
 _popplerdataver=0.4.9
@@ -14,7 +15,7 @@ _fontforgeurl="https://github.com/fontforge/fontforge/archive"
 pkgdesc="Convert PDF to HTML without losing text or format."
 arch=('x86_64')
 url="https://github.com/pdf2htmlEX/pdf2htmlEX"
-license=('GPL3')
+license=('GPL-3.0-or-later')
 depends=('fontconfig' 'freetype2' 'libjpeg-turbo' 'cairo' 'python3' 'libxml2' 'libiconv')
 # gnu-libiconv-dev libpng-dev glib-dev libxml2-dev
 makedepends=('cmake' 'git' 'glib2-devel')
@@ -49,7 +50,6 @@ prepare() {
 	mv "../poppler-data-$_popplerdataver/" "poppler-data/"
 	mv "../fontforge-$_fontforgever/" "fontforge/"
 	rm -rf "pdf2htmlEX/build"
-	mkdir "poppler/build/" "fontforge/build/" "pdf2htmlEX/build"
 
     rm -f fontforge/po/fr.po fontforge/po/it.po
     sed -i '/fr/d;/it/d' fontforge/po/LINGUAS
@@ -60,32 +60,27 @@ prepare() {
 }
 
 build() {
-	cd "$_p2hname-$pkgver/poppler/build/"
+	cd "$_p2hname-$pkgver"
 	# ignore the commented flags using grep
-	cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 $(grep -v "^#" ${srcdir}/popplerFlags) ..
-	make
-	cd ../../
+	cmake -S poppler -B poppler/build -DCMAKE_POLICY_VERSION_MINIMUM=3.5 $(grep -v "^#" "${srcdir}/popplerFlags")
+	cmake --build poppler/build
 
-	cd "fontforge/build/"
-	cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 $(grep -v "^#" ${srcdir}/fontforgeFlags) ..
-	make
-	cd ../../
+	cmake -S fontforge -B fontforge/build -DCMAKE_POLICY_VERSION_MINIMUM=3.5 $(grep -v "^#" "${srcdir}/fontforgeFlags")
+	cmake --build fontforge/build
 
-	cd "pdf2htmlEX/build/"
 	local glib_cflags
 	glib_cflags=$(pkg-config --cflags glib-2.0 gio-2.0)
-	cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+	# upstream reads the version shown by --version from the environment
+	PDF2HTMLEX_VERSION="$pkgver" cmake -S pdf2htmlEX -B pdf2htmlEX/build -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
 		-DCMAKE_BUILD_TYPE=Release \
 		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DCMAKE_C_FLAGS="${CFLAGS} ${glib_cflags}" \
-		-DCMAKE_CXX_FLAGS="${CXXFLAGS} ${glib_cflags}" \
-		..
-	make
+		-DCMAKE_CXX_FLAGS="${CXXFLAGS} ${glib_cflags}"
+	cmake --build pdf2htmlEX/build
 }
 
 package() {
-  cd "$srcdir/pdf2htmlEX-${pkgver}/pdf2htmlEX/build/"
-  make DESTDIR="${pkgdir}/" install
-  #install -Dm0644 LICENSE "${pkgdir}/usr/share/licenses/${_p2hname}/LICENSE"
-  # don't need the license as it's bundled with the common licenses package
+	cd "$_p2hname-$pkgver"
+	DESTDIR="${pkgdir}" cmake --install pdf2htmlEX/build
+	# GPL is in the common licenses package, so no license file is installed
 }

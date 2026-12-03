@@ -1,10 +1,10 @@
 pkgbase = pdf2htmlex
 	pkgdesc = Convert PDF to HTML without losing text or format.
 	pkgver = 0.18.8.rc1
-	pkgrel = 4
+	pkgrel = 5
 	url = https://github.com/pdf2htmlEX/pdf2htmlEX
 	arch = x86_64
-	license = GPL3
+	license = GPL-3.0-or-later
 	makedepends = cmake
 	makedepends = git
 	makedepends = glib2-devel
