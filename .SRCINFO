@@ -1,13 +1,13 @@
 pkgbase = gardenlogin-bin
 	pkgdesc = gardenlogin is kubectl credential plugin for Gardener K8s shoot cluster admin authentication.
-	pkgver = 0.11.0
+	pkgver = 0.12.0
 	pkgrel = 1
 	url = https://github.com/gardener/gardenlogin
 	arch = x86_64
 	license = Apache-2.0
 	provides = gardenlogin
 	conflicts = gardenlogin
-	source = gardenlogin::https://github.com/gardener/gardenlogin/releases/download/v0.11.0/gardenlogin_linux_amd64
-	sha256sums = 0d41150a4b7e119eea7954cc538faa8e453a8e076cc31bc446ea61bceea9339c
+	source = gardenlogin::https://github.com/gardener/gardenlogin/releases/download/v0.12.0/gardenlogin_linux_amd64
+	sha256sums = e718db60ff808d66289c8d972edf5a4231c2412bd48eb2011ededda8d79cf739
 
 pkgname = gardenlogin-bin
