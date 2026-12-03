@@ -1,6 +1,6 @@
 pkgbase = bluepill
 	pkgdesc = BluePill — Native Linux/Wayland Qt6/QML desktop & CLI client for iMessage, RCS, and SMS
-	pkgver = 1.2.20
+	pkgver = 1.2.21
 	pkgrel = 1
 	url = https://github.com/nertwork/bluepill
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = bluepill
 	conflicts = imsg
 	replaces = imsg
 	options = !debug
-	source = bluepill-1.2.20.tar.gz::https://github.com/nertwork/bluepill/archive/refs/tags/v1.2.20.tar.gz
-	sha256sums = 7809d3fe2a867f72e4556fafae936a9720487d09d029024b7ffd6754e3962862
+	source = bluepill-1.2.21.tar.gz::https://github.com/nertwork/bluepill/archive/refs/tags/v1.2.21.tar.gz
+	sha256sums = 5bc2a5802e5b15000765f08a3aa0705302fba3706bb5c702380e0325f4d2e15c
 
 pkgname = bluepill
