@@ -4,7 +4,7 @@
 # shellcheck shell=bash disable=SC2034,SC2154,SC2164
 
 pkgname=hornero-config
-pkgver=0.13.2
+pkgver=0.14.0
 pkgrel=1
 pkgdesc="HorneroOS curated desktop defaults: Hornero Signal themes, compositor, terminal, GTK/Qt, fonts, XDG handlers"
 arch=('any')
@@ -25,7 +25,17 @@ makedepends=('librsvg')
 optdepends=(
   'polkit-gnome: fallback Polkit authentication agent when Hornero Shell is not running'
   'hyprland: compositor defaults under /etc/xdg/hypr'
+  'hyprlock: lockscreen defaults under /etc/xdg/hypr/hyprlock.conf'
+  'hypridle: idle daemon defaults under /etc/xdg/hypr/hypridle.conf'
   'xdg-desktop-portal-hyprland: portal backend for Hyprland sessions'
+  'grim: Wayland screenshot capture used by Hornero capture shortcuts'
+  'slurp: Wayland region selector used by Hornero capture shortcuts'
+  'wl-clipboard: Wayland clipboard utilities used by clipboard fallback'
+  'cliphist: clipboard history store used when QuickShell clipboard is absent'
+  'swappy: screenshot annotation editor used by Hornero capture workflow'
+  'brightnessctl: backlight control used by compositor media keybindings'
+  'pamixer: PulseAudio/PipeWire volume control used by compositor media keybindings'
+  'playerctl: MPRIS media control used by compositor media keybindings'
   'niri: compositor defaults in /etc/niri (fallback) and ~/.config/niri'
   'xdg-desktop-portal-gtk: default fallback portal and file chooser for Niri sessions'
   'xdg-desktop-portal-gnome: screencasting portal for Niri sessions'
@@ -65,13 +75,15 @@ optdepends=(
   'ffmpegthumbnailer: video thumbnails for Thunar via tumbler'
   'thunar-volman: removable-media handling for Thunar'
   'nm-connection-editor: NetworkManager connection editor'
+  'scx-scheds: optional sched_ext BPF CPU schedulers for Hornero performance profiles'
+  'scx-tools: optional scx_loader D-Bus scheduler manager for Hornero performance profiles'
 )
 # Named "config" (not "$pkgname") so the checkout lands at
 # "${srcdir}/config", matching _hornero_repo_root() below and keeping
 # AUR chroot builds identical to local packaging/ builds.
 install=hornero-config.install
 backup=('etc/wireplumber/wireplumber.conf.d/51-hornero-bluetooth.conf')
-source=("config::git+https://github.com/HorneroOS/config.git#commit=d0894a6ca116abb2d283bc49f5dae479ab2eedcd")
+source=("config::git+https://github.com/HorneroOS/config.git#commit=8942bc3b10916bbb53c6e99e3c99a34acfce6837")
 sha256sums=('SKIP')
 
 # Locate the checkout root both when building from a local clone
@@ -247,6 +259,20 @@ package() {
   install -Dm644 "$repo_root/system/systemd-preset/90-hornero-workstation.preset" \
     "$pkgdir/usr/lib/systemd/system-preset/90-hornero-workstation.preset"
 
+  # Workstation systemd user-slice cgroup accounting drop-in.
+  install -Dm644 "$repo_root/system/systemd-slice/user-.slice.d/10-hornero-workstation.conf" \
+    "$pkgdir/usr/lib/systemd/system/user-.slice.d/10-hornero-workstation.conf"
+
+  # Declarative sched-ext (SCX) profile catalogue & scx_loader reference template.
+  install -dm755 "$pkgdir/usr/share/hornero/scx"
+  install -m644 "$repo_root/system/scx"/*.toml "$pkgdir/usr/share/hornero/scx/"
+
+  # Declarative 3-level CachyOS pacman repository policy & drop-in templates.
+  install -dm755 "$pkgdir/usr/share/hornero/pacman"
+  install -m644 "$repo_root/system/pacman/cachyos-policy.toml" \
+    "$repo_root/system/pacman"/cachyos-level*.conf \
+    "$pkgdir/usr/share/hornero/pacman/"
+
   # Alacritty's documented system fallback uses /etc/alacritty. The user
   # config from materialize.sh stays XDG-aware for chezmoi installs.
   for file in alacritty.toml hornero-signal-night.toml hornero-signal-day.toml hornero-colors.toml; do
@@ -263,9 +289,15 @@ package() {
     "$pkgdir/usr/share/ghostty/themes/Hornero Dynamic"
 
   # Thunar ships /etc/xdg/Thunar/uca.xml itself. Packaging the staged user
-  # custom actions there causes a pacman ownership conflict on Arch. The
-  # same curated file remains in materialize.sh for per-user dotfile installs.
+  # custom actions there causes a pacman ownership conflict on Arch. Keep the
+  # curated file available under /etc/skel and /usr/share/hornero/thunar so
+  # seed-user.sh can seed ~/.config/Thunar/uca.xml missing-only, while
+  # materialize.sh stages it for per-user dotfile installs.
   rm -f "$pkgdir/etc/xdg/Thunar/uca.xml"
+  install -Dm644 "$stage/.config/Thunar/uca.xml" \
+    "$pkgdir/etc/skel/.config/Thunar/uca.xml"
+  install -Dm644 "$stage/.config/Thunar/uca.xml" \
+    "$pkgdir/usr/share/hornero/thunar/uca.xml"
 
   # GTK 2 skeleton (per-user ~/.gtkrc-2.0 upstream, system default here).
   install -Dm644 "$stage/.gtkrc-2.0" "$pkgdir/etc/xdg/gtkrc-2.0"
@@ -396,6 +428,7 @@ package() {
   find "$pkgdir/etc/xdg" "$pkgdir/etc/alacritty" "$pkgdir/etc/skel" \
     "$pkgdir/etc/systemd/user" "$pkgdir/etc/wireplumber" \
     "$pkgdir/usr/lib/systemd/system-preset" \
+    "$pkgdir/usr/lib/systemd/system" \
     "$pkgdir/usr/lib/sysctl.d" \
     "$pkgdir/usr/share/hornero" "$pkgdir/usr/share/themes" \
     "$pkgdir/usr/share/ghostty/themes" "$pkgdir/usr/share/applications" \
@@ -403,6 +436,7 @@ package() {
   find "$pkgdir/etc/xdg" "$pkgdir/etc/alacritty" "$pkgdir/etc/skel" \
     "$pkgdir/etc/systemd/user" "$pkgdir/etc/wireplumber" \
     "$pkgdir/usr/lib/systemd/system-preset" \
+    "$pkgdir/usr/lib/systemd/system" \
     "$pkgdir/usr/lib/sysctl.d" \
     "$pkgdir/usr/share/hornero" "$pkgdir/usr/share/themes" \
     "$pkgdir/usr/share/ghostty/themes" "$pkgdir/usr/share/applications" \

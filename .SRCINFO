@@ -1,6 +1,6 @@
 pkgbase = hornero-config
 	pkgdesc = HorneroOS curated desktop defaults: Hornero Signal themes, compositor, terminal, GTK/Qt, fonts, XDG handlers
-	pkgver = 0.13.2
+	pkgver = 0.14.0
 	pkgrel = 1
 	url = https://github.com/HorneroOS/config
 	install = hornero-config.install
@@ -15,7 +15,17 @@ pkgbase = hornero-config
 	depends = ttf-ibm-plex
 	optdepends = polkit-gnome: fallback Polkit authentication agent when Hornero Shell is not running
 	optdepends = hyprland: compositor defaults under /etc/xdg/hypr
+	optdepends = hyprlock: lockscreen defaults under /etc/xdg/hypr/hyprlock.conf
+	optdepends = hypridle: idle daemon defaults under /etc/xdg/hypr/hypridle.conf
 	optdepends = xdg-desktop-portal-hyprland: portal backend for Hyprland sessions
+	optdepends = grim: Wayland screenshot capture used by Hornero capture shortcuts
+	optdepends = slurp: Wayland region selector used by Hornero capture shortcuts
+	optdepends = wl-clipboard: Wayland clipboard utilities used by clipboard fallback
+	optdepends = cliphist: clipboard history store used when QuickShell clipboard is absent
+	optdepends = swappy: screenshot annotation editor used by Hornero capture workflow
+	optdepends = brightnessctl: backlight control used by compositor media keybindings
+	optdepends = pamixer: PulseAudio/PipeWire volume control used by compositor media keybindings
+	optdepends = playerctl: MPRIS media control used by compositor media keybindings
 	optdepends = niri: compositor defaults in /etc/niri (fallback) and ~/.config/niri
 	optdepends = xdg-desktop-portal-gtk: default fallback portal and file chooser for Niri sessions
 	optdepends = xdg-desktop-portal-gnome: screencasting portal for Niri sessions
@@ -55,8 +65,10 @@ pkgbase = hornero-config
 	optdepends = ffmpegthumbnailer: video thumbnails for Thunar via tumbler
 	optdepends = thunar-volman: removable-media handling for Thunar
 	optdepends = nm-connection-editor: NetworkManager connection editor
+	optdepends = scx-scheds: optional sched_ext BPF CPU schedulers for Hornero performance profiles
+	optdepends = scx-tools: optional scx_loader D-Bus scheduler manager for Hornero performance profiles
 	backup = etc/wireplumber/wireplumber.conf.d/51-hornero-bluetooth.conf
-	source = config::git+https://github.com/HorneroOS/config.git#commit=d0894a6ca116abb2d283bc49f5dae479ab2eedcd
+	source = config::git+https://github.com/HorneroOS/config.git#commit=8942bc3b10916bbb53c6e99e3c99a34acfce6837
 	sha256sums = SKIP
 
 pkgname = hornero-config
