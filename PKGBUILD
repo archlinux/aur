@@ -1,9 +1,9 @@
 # Maintainer: Luis Martinez <luis dot martinez at disroot dot org>
 
 pkgname=gitmun
-pkgver=0.15.0
+pkgver=0.15.1
 pkgrel=1
-_commit=db91df4
+_commit=1abbc93
 pkgdesc="A cross-platform Git GUI built with Tauri"
 arch=(x86_64)
 url="https://github.com/cst8t/gitmun"
@@ -26,7 +26,7 @@ depends=(
 makedepends=(npm cargo-tauri)
 options=(!lto)
 source=("$pkgname::git+$url#commit=$_commit")
-sha256sums=('f105b74390584614d31a1c5d310b65f25e64229a446e7a5c655e6149ca981e41')
+sha256sums=('302bd443ea9755878507f7af5830176c0acd28d3f3e79300560c0752536a832b')
 
 prepare() {
     export RUSTUP_TOOLCHAIN=stable
