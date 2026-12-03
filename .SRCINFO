@@ -1,0 +1,16 @@
+pkgbase = lundukespace
+	pkgdesc = One-player vector arcade space shooter for the Lunduke Computer Operating System (LCOS)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/BryanLunduke/LundukeSpace
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = meson
+	makedepends = ninja
+	makedepends = python
+	depends = sdl3
+	depends = cairo
+	source = lundukespace-0.1.0-1.tar.gz::https://github.com/BryanLunduke/LundukeSpace/archive/refs/tags/v0.1.0-1.tar.gz
+	sha256sums = 305f87b40a0c17aa35a4106c968b492394b2442ff04050b1aff3e53d569b535d
+
+pkgname = lundukespace
