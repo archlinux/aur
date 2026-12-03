@@ -2,32 +2,25 @@
 
 _pkgname=eglantine
 pkgname="eglantine-daily-pgo-bin"
-pkgver=20261201
+pkgver=20261202
 _tag="daily-${pkgver}"
-pkgrel=2
+pkgrel=1
 pkgdesc="The Eglantine Nintendo Switch 2 emulator binary (daily PGO build)."
 arch=('x86_64')
 url="https://github.com/Eglantine-Community/Eglantine"
 license=('GPL-3.0-or-later')
 depends=(
-  'alsa-lib'
+  'brotli'
   'hicolor-icon-theme'
   'libdrm'
-  'libpulse'
+  'libglvnd'
   'libusb'
   'libva'
   'libvdpau'
-  'libxkbcommon'
   'libx11'
-  'opus'
+  'lz4'
   'qt6-base'
   'qt6-charts'
-  'vulkan-icd-loader'
-  'xcb-util-cursor'
-  'xcb-util-image'
-  'xcb-util-keysyms'
-  'xcb-util-renderutil'
-  'xcb-util-wm'
 )
 makedepends=('patchelf')
 conflicts=('eglantine' 'eglantine-bin' 'eglantine-pgo-bin' 'eglantine-git')
@@ -40,11 +33,9 @@ source=(
   "dev.eglantine.eglantine.desktop::https://raw.githubusercontent.com/Eglantine-Community/Eglantine/nx2/dist/dev.eglantine.eglantine.desktop"
   "dev.eden_emu.eden.svg::https://raw.githubusercontent.com/Eglantine-Community/Eglantine/nx2/dist/dev.eden_emu.eden.svg"
 )
-sha256sums=(
-  'SKIP'
-  'SKIP'
-  'SKIP'
-)
+sha256sums=('a374f6cfc6f446ed483182965478ec9089f7655fa16623cf34a1019b0fafb7a4'
+            'fc112e7ab1d405045c72ea8ea748c781ab570c82016a733fbd9ccaebf43214b7'
+            'cfb13fb470acc7b45bc8708ff2839c9ff85dbf711166b3009d1c3d716b3f8c5a')
 
 package() {
   install -dm755 "${pkgdir}/opt/${pkgname}"
