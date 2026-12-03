@@ -3,7 +3,7 @@
 # Contributor: HurricanePootis <hurricanepootis@protonmail.com>
 
 pkgname=antigravity-ide
-pkgver=2.8.0
+pkgver=2.9.0
 pkgrel=1
 pkgdesc='An agentic development platform from Google, evolving the IDE into the agent-first era'
 arch=(aarch64 x86_64)
@@ -52,7 +52,7 @@ source=(antigravity-ide.sh
 # Workaround: upstream bundles @parcel/watcher 2.5.1 which triggers SIGTRAP/coredump on exit.
 # Official prebuilt 2.5.6 from npm fixes the teardown race condition (parcel-bundler/watcher#216).
 _watcher_ver=2.5.6
-_build=6733682917113856
+_build=4671306730438656
 source_x86_64=($pkgname-$pkgver-x86_64.tar.gz::https://dl.google.com/release2/j0qc3/antigravity/stable/$pkgver-$_build/linux-x64/Antigravity%20IDE.tar.gz
                watcher-x64-$_watcher_ver.tgz::https://registry.npmjs.org/@parcel/watcher-linux-x64-glibc/-/watcher-linux-x64-glibc-$_watcher_ver.tgz)
 source_aarch64=($pkgname-$pkgver-aarch64.tar.gz::https://dl.google.com/release2/j0qc3/antigravity/stable/$pkgver-$_build/linux-arm/Antigravity%20IDE.tar.gz
@@ -62,9 +62,9 @@ b2sums=('20a33a75e654ffb6535cd415d52b06559cb681da84eace78702fea50d5362ad23b478c8
         'ccd8e86e6acc9e542428377b3fadc743b8b2e7d59e6aa96c9aa21a8b743af9532aefdfdab062bb296515bdf0752e2b3208b888869bae4a55b4ddd07652d5f37f'
         '8d082784596cfe67fe48e409d780ae03f6e6c9aa999412d9b2a47bfcdb6357a08a5abf9c4fd90e2c49df5ecbd98c179c43a6bcc38e477aace24f4ba23a481a6c'
         'f6ed182fbf1463a24dc5545c71d7924b1e9b7c9832d25bfe09974a63c72385dfecbe0b609a492717348178ba6b61601f4ccea53d3f2942dd330567da40be6e95')
-b2sums_aarch64=('34aadabcd4e924ae7472d879b51d8ca4befd040730421a2dfb27f32cf1cf3744b8b123a2fda69df672f0e2f186c91d744077ee2ca85b7bc4c001cde75444dd95'
+b2sums_aarch64=('d3b9801208a26b6d2dabf7f9b0346e4dd6728bc7d9bf46b6d73f29854e7bfa214a35d28205103da14c23ec36f57787d1409b8b790bd41abc3cc6b86f6faac79f'
                 '7c646a9085006c79f346b56f04e68be3708a878625aac8bf948c7bc5dccee6c7231206230be351fb2d4e6e9c58e9abcab55dd474a135484f4732738948e7a8d5')
-b2sums_x86_64=('d3f1c4e13a32f49f2df5817965ead570c4ec282e2516555b8f9e28a8f9ae1b1559585dfa7ca3ed663a4d538666b7298ae1618fd50d122f1dc609495f6edca3fe'
+b2sums_x86_64=('a5590db006a2c645d140a2a8cff976e6b4ff26470068f6a4932f621aeb3fb8d3f38925db5cf1efe1854b2e3733a10e9924fd02782be60f89a8981ced9d1b574b'
                '8a1b93db2872a1eb1dc095cd913c44c52a29adb5bd9f1c608e3baa2d5504c4fd0e72e9f429cbf931fb101f325d53f6b66d954ed40219a9f3099513924891d5fe')
 
 package() {
