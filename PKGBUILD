@@ -3,7 +3,7 @@
 _pkgname=nyxt
 pkgname="${_pkgname}-cef"
 pkgver=5.1.0
-pkgrel=4
+pkgrel=5
 pkgdesc="The hacker's web browser, built on Common Lisp and CEF (default renderer)"
 arch=('x86_64')
 url="https://nyxt-browser.com"
@@ -51,8 +51,8 @@ source=(
 sha256sums=('c452362fe2c33117251bcd1c3ed89c38b39277f10622116691e1748f5e9c13a6'
             'd63964452b43b1272c6a3a2884e1b6626894662b8a10dab76304bd9fe6d1dea8'
             '88d936258531f216c762b6d4a2e86d6d0fd3e5d396940395e03e4685c9e60b59'
-            '5c2bd06549007e45270192ae88fcdfe3af26fb9c62c8864857018d420f9f84f9'
-            'b055a60ca66fa086d0ae0b9e8026c38f2b81a0a0a3260a49042507f70467f585')
+            '7ee2be1965fe1652fe6c317c27d731a4d79056623b43ae56a5bf554e4d80972a'
+            '4a9da922783f366c488f7f1f3d92fa5d02b68f45e253e1b96bfdd4c2b3971866')
 
 prepare() {
   cd "${_pkgname}-${pkgver}"
