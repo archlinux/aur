@@ -1,4 +1,4 @@
---- a/src/gallium/drivers/nouveau/nvc0/nvc0_screen.c	2026-11-18 17:56:09.000000000 +0200
+--- a/src/gallium/drivers/nouveau/nvc0/nvc0_screen.c	2026-12-03 18:59:05.107579873 +0200
 +++ b/src/gallium/drivers/nouveau/nvc0/nvc0_screen.c	2026-12-03 18:31:46.103259782 +0200
 @@ -99,6 +99,18 @@
        }
@@ -19,48 +19,3 @@
     if (bindings & PIPE_BIND_INDEX_BUFFER) {
        if (format != PIPE_FORMAT_R8_UINT &&
            format != PIPE_FORMAT_R16_UINT &&
-@@ -202,8 +214,8 @@
-    caps->min_texture_gather_offset = -32;
-    caps->max_texture_gather_offset = 31;
-    caps->max_texel_buffer_elements = 128 * 1024 * 1024;
--   caps->glsl_feature_level = 430;
--   caps->glsl_feature_level_compatibility = 430;
-+   caps->glsl_feature_level = 460;
-+   caps->glsl_feature_level_compatibility = 460;
-    caps->max_render_targets = 8;
-    caps->max_dual_source_render_targets = 1;
-    caps->viewport_subpixel_bits =
-@@ -443,6 +455,19 @@
-       FREE(screen->pm.prog);
-    }
- 
-+   if (screen->fence.bo)
-+      nouveau_bo_wait(screen->fence.bo, NOUVEAU_BO_RDWR, screen->base.client);
-+
-+   nouveau_pushbuf_destroy(&screen->base.pushbuf);
-+   nouveau_object_del(&screen->base.channel);
-+
-+   nouveau_object_del(&screen->eng3d);
-+   nouveau_object_del(&screen->eng2d);
-+   nouveau_object_del(&screen->m2mf);
-+   nouveau_object_del(&screen->copy);
-+   nouveau_object_del(&screen->compute);
-+   nouveau_object_del(&screen->nvsw);
-+
-    nouveau_bo_ref(NULL, &screen->text);
-    nouveau_bo_ref(NULL, &screen->uniform_bo);
-    nouveau_bo_ref(NULL, &screen->tls);
-@@ -455,13 +480,6 @@
- 
-    FREE(screen->tic.entries);
- 
--   nouveau_object_del(&screen->eng3d);
--   nouveau_object_del(&screen->eng2d);
--   nouveau_object_del(&screen->m2mf);
--   nouveau_object_del(&screen->copy);
--   nouveau_object_del(&screen->compute);
--   nouveau_object_del(&screen->nvsw);
--
-    nouveau_screen_fini(&screen->base);
-    simple_mtx_destroy(&screen->state_lock);
- 
