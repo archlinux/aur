@@ -1,3 +1,32 @@
+diff --git a/kernel-open/common/inc/nv-linux.h b/kernel-open/common/inc/nv-linux.h
+index 27669f8d..ce33b6bf 100644
+--- a/kernel-open/common/inc/nv-linux.h
++++ b/kernel-open/common/inc/nv-linux.h
+@@ -1267,6 +1267,11 @@ typedef struct nv_linux_state_s {
+     NvU32 minor_num;
+     struct nv_linux_state_s *next;
+ 
++    /* Lookup-based references, protected by ldata_lock. */
++    unsigned int gpu_id_refs;
++    unsigned int gpu_uuid_refs;
++    NvBool pci_removal_pending;
++
+     /* DRM private information */
+     struct drm_device *drm;
+ 
+diff --git a/kernel-open/common/inc/nv-proto.h b/kernel-open/common/inc/nv-proto.h
+index 0bb19c0b..3a063d5f 100644
+--- a/kernel-open/common/inc/nv-proto.h
++++ b/kernel-open/common/inc/nv-proto.h
+@@ -102,6 +102,8 @@ void          nv_linux_add_device_locked(nv_linux_state_t *);
+ int           nv_linux_assign_minor_locked(nv_linux_state_t *);
+ void          nv_linux_remove_minor_locked(nv_linux_state_t *);
+ void          nv_linux_remove_device_locked(nv_linux_state_t *);
++void          nv_linux_track_gpu_removal_locked(nv_linux_state_t *);
++void          nv_linux_untrack_gpu_removal_locked(nv_linux_state_t *);
+ NvBool        nv_acpi_power_resource_method_present(struct pci_dev *);
+ 
+ void          nv_pm_init_dynamic(nvidia_stack_t *, struct pci_dev *);
 diff --git a/kernel-open/common/inc/nvkms-kapi.h b/kernel-open/common/inc/nvkms-kapi.h
 index 736e0353..210b0c5d 100644
 --- a/kernel-open/common/inc/nvkms-kapi.h
@@ -67,10 +96,10 @@ index f4841c69..d3e12b8e 100644
      }
  
 diff --git a/kernel-open/nvidia-drm/nvidia-drm-drv.c b/kernel-open/nvidia-drm/nvidia-drm-drv.c
-index 486731ea..b7922428 100644
+index 486731ea..3d485856 100644
 --- a/kernel-open/nvidia-drm/nvidia-drm-drv.c
 +++ b/kernel-open/nvidia-drm/nvidia-drm-drv.c
-@@ -1046,6 +1046,56 @@ static void nv_drm_dev_unload(struct drm_device *dev)
+@@ -1046,6 +1046,58 @@ static void nv_drm_dev_unload(struct drm_device *dev)
          return;
      }
  
@@ -98,36 +127,38 @@ index 486731ea..b7922428 100644
 +        /* Wake up any processes waiting on flip events */
 +        wake_up_all(&nv_dev->flip_event_wq);
 +
-+        cancel_delayed_work_sync(&nv_dev->hotplug_event_work);
 +        mutex_lock(&nv_dev->lock);
-+
 +        atomic_set(&nv_dev->enable_event_handling, false);
++        mutex_unlock(&nv_dev->lock);
++
++        cancel_delayed_work_sync(&nv_dev->hotplug_event_work);
++        cancel_delayed_work_sync(&nv_dev->content_protection_event_work);
++        if (nv_drm_vblank_module_param && nv_dev->vblank_worker.q.q_kthread) {
++            nv_drm_workthread_shutdown(&nv_dev->vblank_worker);
++        }
++
++        mutex_lock(&nv_dev->lock);
 +        drm_kms_helper_poll_fini(dev);
-+        drm_mode_config_cleanup(dev);
 +
 +        pDevice = READ_ONCE(nv_dev->pDevice);
 +        WRITE_ONCE(nv_dev->pDevice, NULL);
 +
 +        mutex_unlock(&nv_dev->lock);
 +
-+        /*
-+         * Use freeDeviceForSurpriseRemoval instead of freeDevice.
-+         * This skips KmsFreeDevice() and RmFreeDevice() which would try
-+         * to access GPU hardware via ioctls/RM API calls and cause
-+         * page faults since the GPU memory is unmapped.
-+         * It only calls nvkms_close_gpu() to release the GPU reference
-+         * count, allowing the eGPU to be re-initialized when reconnected.
-+         */
++        /* Stop NVKMS callbacks and release its references to the lost GPU. */
 +        if (pDevice != NULL) {
 +            nvKms->freeDeviceForSurpriseRemoval(pDevice);
 +        }
++
++        /* NVKMS has stopped dispatching vblank callbacks into these CRTCs. */
++        drm_mode_config_cleanup(dev);
 +        return;
 +    }
 +
      /* Release modeset ownership if fbdev is enabled */
  
  #if defined(NV_DRM_FBDEV_AVAILABLE)
-@@ -1092,8 +1142,8 @@ static void nv_drm_dev_unload(struct drm_device *dev)
+@@ -1092,8 +1144,8 @@ static void nv_drm_dev_unload(struct drm_device *dev)
  
      /* Unset NvKmsKapiDevice */
  
@@ -138,7 +169,7 @@ index 486731ea..b7922428 100644
  
      mutex_unlock(&nv_dev->lock);
  
-@@ -2049,6 +2099,8 @@ static const struct drm_ioctl_desc nv_drm_ioctls[] = {
+@@ -2049,6 +2101,8 @@ static const struct drm_ioctl_desc nv_drm_ioctls[] = {
                        DRM_UNLOCKED|DRM_MASTER),
  };
  
@@ -147,7 +178,7 @@ index 486731ea..b7922428 100644
  static struct drm_driver nv_drm_driver = {
  
      .driver_features        =
-@@ -2121,6 +2173,7 @@ static struct drm_driver nv_drm_driver = {
+@@ -2121,6 +2175,7 @@ static struct drm_driver nv_drm_driver = {
  #endif
  
      .load                   = nv_drm_load_noop,
@@ -155,7 +186,7 @@ index 486731ea..b7922428 100644
  
      .postclose              = nv_drm_postclose,
      .open                   = nv_drm_open,
-@@ -2313,10 +2366,13 @@ failed_drm_register:
+@@ -2313,10 +2368,13 @@ failed_drm_register:
  failed_drm_load:
  
      drm_dev_put(dev);
@@ -170,7 +201,7 @@ index 486731ea..b7922428 100644
  }
  
  /*
-@@ -2388,7 +2444,44 @@ static void nv_drm_dev_destroy(struct nv_drm_device *nv_dev)
+@@ -2388,7 +2446,44 @@ static void nv_drm_dev_destroy(struct nv_drm_device *nv_dev)
  
      nv_drm_dev_unload(dev);
      drm_dev_put(dev);
@@ -216,7 +247,7 @@ index 486731ea..b7922428 100644
  }
  
  /*
-@@ -2399,7 +2492,42 @@ void nv_drm_remove(NvU32 gpuId)
+@@ -2399,7 +2494,42 @@ void nv_drm_remove(NvU32 gpuId)
      struct nv_drm_device *nv_dev = nv_drm_find_and_remove_device(gpuId);
  
      if (nv_dev) {
@@ -522,61 +553,21 @@ index 61204017..8a72bc4e 100644
      struct drm_property *nv_input_colorspace_property;
      struct drm_property *nv_hdcp_level_property;
 diff --git a/kernel-open/nvidia-modeset/nvidia-modeset-linux.c b/kernel-open/nvidia-modeset/nvidia-modeset-linux.c
-index 69f853fe..01387b36 100644
+index 69f853fe..9b53fad7 100644
 --- a/kernel-open/nvidia-modeset/nvidia-modeset-linux.c
 +++ b/kernel-open/nvidia-modeset/nvidia-modeset-linux.c
-@@ -552,6 +552,9 @@ NvBool nvkms_syncpt_op(
- 
- static struct semaphore nvkms_lock;
- 
-+/* Set while surprise-removal teardown owns nvkms_lock. */
-+static NvBool nvkms_gpu_loss_lock_held;
-+
- /*************************************************************************
-  * User clients of NVKMS may need to be synchronized with suspend/resume
-  * operations.  This depends on the state of the system when the NVKMS
-@@ -1262,16 +1265,46 @@ NvBool nvkms_open_gpu(NvU32 gpuId, NvBool reset_aware)
- void nvkms_close_gpu(NvU32 gpuId, NvBool reset_aware)
- {
-     nvidia_modeset_stack_ptr stack = NULL;
-+    const NvBool gpu_loss_lock_held = READ_ONCE(nvkms_gpu_loss_lock_held);
- 
-     if (__rm_ops.alloc_stack(&stack) != 0) {
-+        if (gpu_loss_lock_held) {
-+            WRITE_ONCE(nvkms_gpu_loss_lock_held, NV_FALSE);
-+            up(&nvkms_lock);
-+        }
-         return;
-     }
- 
-     __rm_ops.close_gpu(gpuId, stack, reset_aware);
- 
-+    if (gpu_loss_lock_held) {
-+        WRITE_ONCE(nvkms_gpu_loss_lock_held, NV_FALSE);
-+        up(&nvkms_lock);
-+    }
-+
+@@ -1272,6 +1272,16 @@ void nvkms_close_gpu(NvU32 gpuId, NvBool reset_aware)
      __rm_ops.free_stack(stack);
  }
  
 +void nvkms_gpu_lost(NvU32 gpuId)
 +{
-+    /*
-+     * Mark the GPU as lost in NVKMS. This prevents hardware access
-+     * and cancels pending timers that might try to access the removed GPU.
-+     *
-+     * Take nvkms_lock before changing the state. This drains any ioctl that
-+     * is already using the device and keeps the lock held until the matching
-+     * nvkms_close_gpu() has released the final device reference.
-+     */
 +    down(&nvkms_lock);
 +    nvKmsGpuLost(gpuId);
++    up(&nvkms_lock);
 +
-+    /* Make the matching nvkms_close_gpu() release this lock. */
-+    WRITE_ONCE(nvkms_gpu_loss_lock_held, NV_TRUE);
-+
-+    /* Ensure gpuLost write is visible to other CPUs */
-+    smp_wmb();
++    /* Event producers have been disabled. Queued callbacks may take nvkms_lock. */
++    nv_kthread_q_flush(&nvkms_kthread_q);
 +}
 +
  NvU32 nvkms_enumerate_gpus(nv_gpu_info_t *gpu_info)
@@ -1265,7 +1256,7 @@ index a0f61ed2..4da6bfca 100644
      {
          return 0;
 diff --git a/kernel-open/nvidia/nv-pci.c b/kernel-open/nvidia/nv-pci.c
-index ccc2bcf5..e120eaf1 100644
+index ccc2bcf5..ea37d65d 100644
 --- a/kernel-open/nvidia/nv-pci.c
 +++ b/kernel-open/nvidia/nv-pci.c
 @@ -29,6 +29,7 @@
@@ -1276,7 +1267,15 @@ index ccc2bcf5..e120eaf1 100644
  
  #define NV_TDISP_AER_DVSEC0_OFFSET          0x0af8U
  #define NV_TDISP_AER_TDI_STATE_SHIFT        30U
-@@ -1716,20 +1717,33 @@ static void nv_pci_remove_helper(struct pci_dev *pci_dev, bool block_if_gpu_in_u
+@@ -1711,25 +1712,41 @@ static void nv_pci_remove_helper(struct pci_dev *pci_dev, bool block_if_gpu_in_u
+ 
+     nv_linux_remove_device_locked(nvl);
+ 
++    if (nv->is_external_gpu && atomic64_read(&nvl->usage_count) != 0)
++        nv_linux_track_gpu_removal_locked(nvl);
++
+     rm_notify_gpu_removal(sp, nv);
+ 
      /*
       * Sanity check: A removed device shouldn't have a non-zero usage_count.
       * For eGPU, fall off the bus along with clients active is a valid scenario.
@@ -1316,7 +1315,7 @@ index ccc2bcf5..e120eaf1 100644
          {
              /*
               * While waiting, release the locks so that other threads can make
-@@ -1739,6 +1753,7 @@ static void nv_pci_remove_helper(struct pci_dev *pci_dev, bool block_if_gpu_in_u
+@@ -1739,6 +1756,7 @@ static void nv_pci_remove_helper(struct pci_dev *pci_dev, bool block_if_gpu_in_u
              UNLOCK_NV_LINUX_DEVICES();
  
              os_delay(500);
@@ -1324,7 +1323,7 @@ index ccc2bcf5..e120eaf1 100644
  
              /* Re-acquire the locks before checking again */
              LOCK_NV_LINUX_DEVICES();
-@@ -1757,10 +1772,32 @@ static void nv_pci_remove_helper(struct pci_dev *pci_dev, bool block_if_gpu_in_u
+@@ -1757,10 +1775,32 @@ static void nv_pci_remove_helper(struct pci_dev *pci_dev, bool block_if_gpu_in_u
              down(&nvl->ldata_lock);
          }
  
@@ -1361,6 +1360,25 @@ index ccc2bcf5..e120eaf1 100644
      }
  
      nvl->coherent_link_info.gpu_mem_info_discovery_attempted = NV_FALSE;
+@@ -1783,6 +1823,9 @@ static void nv_pci_remove_helper(struct pci_dev *pci_dev, bool block_if_gpu_in_u
+     nv_linux_remove_minor_locked(nvl);
+     nv->removed = NV_TRUE;
+ 
++    if (nvl->pci_removal_pending && atomic64_read(&nvl->usage_count) == 0)
++        nv_linux_untrack_gpu_removal_locked(nvl);
++
+     UNLOCK_NV_LINUX_DEVICES();
+ 
+     pm_vt_switch_unregister(&pci_dev->dev);
+@@ -1831,6 +1874,8 @@ static void nv_pci_remove_helper(struct pci_dev *pci_dev, bool block_if_gpu_in_u
+     if (atomic64_read(&nvl->usage_count) == 0)
+     {
+         NV_PCI_DISABLE_DEVICE(pci_dev);
++        if (nvl->pci_removal_pending)
++            put_device(nvl->dev);
+         NV_KFREE(nvl, sizeof(nv_linux_state_t));
+     }
+     else
 diff --git a/kernel-open/nvidia/nv-rsync.c b/kernel-open/nvidia/nv-rsync.c
 index 88863dab..f98c52c8 100644
 --- a/kernel-open/nvidia/nv-rsync.c
@@ -1434,10 +1452,204 @@ index cc0e1a2e..c1cadefb 100644
                          int (*get_relaxed_ordering_mode)(int *mode, void *data),
                          void (*put_relaxed_ordering_mode)(int mode, void *data),
 diff --git a/kernel-open/nvidia/nv.c b/kernel-open/nvidia/nv.c
-index 4a656762..0321e4bc 100644
+index 4a656762..1fda31c1 100644
 --- a/kernel-open/nvidia/nv.c
 +++ b/kernel-open/nvidia/nv.c
-@@ -2408,14 +2408,49 @@ nvidia_close_callback(
+@@ -167,10 +167,12 @@ atomic_t num_probed_nv_devices = ATOMIC_INIT(0);
+  *       are protected by nv_linux_devices_lock
+  */
+ nv_linux_state_t *nv_linux_devices;
++static nv_linux_state_t *nv_linux_removing_devices;
+ static DECLARE_BITMAP(nv_linux_minor_bitmap, NV_MINOR_DEVICE_NUMBER_REGULAR_MAX + 1);
+ 
+ // Global state for the control device
+ nv_linux_state_t nv_ctl_device = { { 0 } };
++static NvBool nv_ctl_device_allow_no_gpu;
+ 
+ // cdev covering the region of regular (non-control) devices
+ static struct cdev nv_linux_devices_cdev;
+@@ -1075,6 +1077,7 @@ static int __init nvidia_init_module(void)
+         goto drivers_exit;
+     }
+ 
++    nv_ctl_device_allow_no_gpu = is_nvswitch_present;
+     rc = nv_register_chrdev(NV_MINOR_DEVICE_NUMBER_CONTROL_DEVICE, 1,
+             &nv_linux_control_device_cdev, "nvidiactl", &nvidia_fops);
+     if (rc < 0)
+@@ -1247,50 +1250,70 @@ static nv_linux_state_t *find_minor(NvU32 minor)
+ }
+ 
+ /*
+- * Search the global list of nv devices for the one with the given gpu_id.
+- * If found, nvl is returned with nvl->ldata_lock taken.
++ * Find a detached device that still has references under this key.
++ * The devices lock protects list membership. The counts can only decrease
++ * after detachment and must be rechecked under ldata_lock by the put path.
+  */
+-static nv_linux_state_t *find_gpu_id(NvU32 gpu_id)
++static nv_linux_state_t *find_removing_gpu_locked(NvU32 gpu_id, const NvU8 *uuid)
+ {
+     nv_linux_state_t *nvl;
+ 
+-    LOCK_NV_LINUX_DEVICES();
+-    nvl = nv_linux_devices;
+-    while (nvl != NULL)
++    for (nvl = nv_linux_removing_devices; nvl != NULL; nvl = nvl->next)
+     {
+         nv_state_t *nv = NV_STATE_PTR(nvl);
+-        if (nv->gpu_id == gpu_id)
++
++        if (uuid != NULL)
+         {
+-            down(&nvl->ldata_lock);
+-            break;
++            const NvU8 *dev_uuid = nv_get_cached_uuid(nv);
++
++            if (READ_ONCE(nvl->gpu_uuid_refs) != 0 && dev_uuid != NULL &&
++                memcmp(dev_uuid, uuid, GPU_UUID_LEN) == 0)
++                return nvl;
++        }
++        else if (READ_ONCE(nvl->gpu_id_refs) != 0 && nv->gpu_id == gpu_id)
++        {
++            return nvl;
+         }
+-        nvl = nvl->next;
+     }
+ 
+-    UNLOCK_NV_LINUX_DEVICES();
+-    return nvl;
++    return NULL;
+ }
+ 
+ /*
+- * Search the global list of nv devices for the one with the given UUID. Devices
+- * with missing UUID information are ignored. If found, nvl is returned with
+- * nvl->ldata_lock taken.
++ * Puts must reach the old device while a reference to its ID or UUID remains.
++ * Other lookups of that key can resume when those references reach zero.
++ * If found, nvl is returned with nvl->ldata_lock taken.
+  */
+-nv_linux_state_t *find_uuid(const NvU8 *uuid)
++static nv_linux_state_t *find_gpu_by_key(NvU32 gpu_id, const NvU8 *uuid, NvBool for_put)
+ {
+-    nv_linux_state_t *nvl = NULL;
+-    nv_state_t *nv;
+-    const NvU8 *dev_uuid;
++    nv_linux_state_t *nvl;
+ 
+     LOCK_NV_LINUX_DEVICES();
++    nvl = find_removing_gpu_locked(gpu_id, uuid);
++    if (nvl != NULL)
++    {
++        if (for_put)
++            down(&nvl->ldata_lock);
++        else
++            nvl = NULL;
++        goto out;
++    }
+ 
+     for (nvl = nv_linux_devices; nvl; nvl = nvl->next)
+     {
+-        nv = NV_STATE_PTR(nvl);
++        nv_state_t *nv = NV_STATE_PTR(nvl);
++        const NvU8 *dev_uuid;
++
++        if (uuid == NULL && nv->gpu_id != gpu_id)
++            continue;
++
+         down(&nvl->ldata_lock);
++        if (uuid == NULL)
++            break;
++
+         dev_uuid = nv_get_cached_uuid(nv);
+         if (dev_uuid && memcmp(dev_uuid, uuid, GPU_UUID_LEN) == 0)
+-            goto out;
++            break;
+         up(&nvl->ldata_lock);
+     }
+ 
+@@ -1299,6 +1322,16 @@ out:
+     return nvl;
+ }
+ 
++static nv_linux_state_t *find_gpu_id(NvU32 gpu_id)
++{
++    return find_gpu_by_key(gpu_id, NULL, NV_FALSE);
++}
++
++nv_linux_state_t *find_uuid(const NvU8 *uuid)
++{
++    return find_gpu_by_key(0, uuid, NV_FALSE);
++}
++
+ /*
+  * Search the global list of nv devices. The search logic is:
+  *
+@@ -1325,6 +1358,9 @@ static nv_linux_state_t *find_uuid_candidate(const NvU8 *uuid)
+ 
+     LOCK_NV_LINUX_DEVICES();
+ 
++    if (find_removing_gpu_locked(0, uuid) != NULL)
++        goto out;
++
+     /*
+      * Take two passes through the list. The first pass just looks for the UUID.
+      * The second looks for the target or missing UUIDs. It would be nice if
+@@ -2322,11 +2358,32 @@ static void nv_close_device(nv_state_t *nv, nvidia_stack_t *sp)
+ 
+     if (atomic64_dec_and_test(&nvl->usage_count))
+     {
+-        if (!nvl->init_on_probe)
++        if (!nvl->init_on_probe && !nvl->pci_removal_pending && !nv->removed)
+             nv_stop_device(nv, sp);
+     }
+ }
+ 
++/* Called under ldata_lock after the last reference to a removed device drops. */
++static void nv_free_removed_device(nv_linux_state_t *nvl, nvidia_stack_t *sp)
++{
++    nv_state_t *nv = NV_STATE_PTR(nvl);
++
++    if (nvl->pci_removal_pending)
++    {
++        /* Keep the list's lock order. No get can reach this device. */
++        up(&nvl->ldata_lock);
++        LOCK_NV_LINUX_DEVICES();
++        down(&nvl->ldata_lock);
++        nv_linux_untrack_gpu_removal_locked(nvl);
++        UNLOCK_NV_LINUX_DEVICES();
++    }
++
++    nv_lock_destroy_locks(sp, nv);
++    if (nvl->pci_removal_pending)
++        put_device(nvl->dev);
++    NV_KFREE(nvl, sizeof(nv_linux_state_t));
++}
++
+ /*
+ ** nvidia_close
+ **
+@@ -2367,7 +2424,8 @@ nvidia_close_callback(
+     down(&nvl->ldata_lock);
+     nv_close_device(nv, sp);
+ 
+-    bRemove = (!NV_IS_DEVICE_INACCESSIBLE(nv)) &&
++    bRemove = !nvl->pci_removal_pending &&
++              (!NV_IS_DEVICE_INACCESSIBLE(nv)) &&
+               (atomic64_read(&nvl->usage_count) == 0) &&
+               rm_get_device_remove_flag(sp, nv->gpu_id);
+ 
+@@ -2389,8 +2447,7 @@ nvidia_close_callback(
+      */
+     if ((atomic64_read(&nvl->usage_count) == 0) && nv->removed)
+     {
+-        nv_lock_destroy_locks(sp, nv);
+-        NV_KFREE(nvl, sizeof(nv_linux_state_t));
++        nv_free_removed_device(nvl, sp);
+     }
+     else
+     {
+@@ -2408,14 +2465,49 @@ nvidia_close_callback(
  static void nvidia_close_deferred(void *data)
  {
      nv_linux_file_private_t *nvlfp = data;
@@ -1489,7 +1701,7 @@ index 4a656762..0321e4bc 100644
  }
  
  int
-@@ -2426,6 +2461,9 @@ nvidia_close(
+@@ -2426,6 +2518,9 @@ nvidia_close(
  {
      int rc;
      nv_linux_file_private_t *nvlfp = NV_GET_LINUX_FILE_PRIVATE(file);
@@ -1499,7 +1711,7 @@ index 4a656762..0321e4bc 100644
  
      nv_printf(NV_DBG_INFO,
                "NVRM: nvidia_close on GPU with minor number %d\n",
-@@ -2438,10 +2476,44 @@ nvidia_close(
+@@ -2438,10 +2533,44 @@ nvidia_close(
  
      NV_SET_FILE_PRIVATE(file, NULL);
  
@@ -1545,6 +1757,155 @@ index 4a656762..0321e4bc 100644
      }
  
      if (rc == 0)
+@@ -3319,9 +3448,26 @@ nvidia_ctl_open(
+     nv_linux_state_t *nvl = &nv_ctl_device;
+     nv_state_t *nv = NV_STATE_PTR(nvl);
+     nv_linux_file_private_t *nvlfp = NV_GET_LINUX_FILE_PRIVATE(file);
++    nv_linux_state_t *gpu_nvl;
+ 
+     nv_printf(NV_DBG_INFO, "NVRM: nvidia_ctl_open\n");
+ 
++    /* Serialize new control references with GPU removal and registration. */
++    LOCK_NV_LINUX_DEVICES();
++    for (gpu_nvl = nv_linux_devices; gpu_nvl != NULL; gpu_nvl = gpu_nvl->next)
++    {
++        nv_state_t *gpu_nv = NV_STATE_PTR(gpu_nvl);
++
++        if (!(READ_ONCE(gpu_nv->flags) & NV_FLAG_IN_SURPRISE_REMOVAL))
++            break;
++    }
++
++    if (gpu_nvl == NULL && !nv_ctl_device_allow_no_gpu)
++    {
++        UNLOCK_NV_LINUX_DEVICES();
++        return -ENODEV;
++    }
++
+     down(&nvl->ldata_lock);
+ 
+     /* save the nv away in file->private_data */
+@@ -3334,6 +3480,7 @@ nvidia_ctl_open(
+ 
+     atomic64_inc(&nvl->usage_count);
+     up(&nvl->ldata_lock);
++    UNLOCK_NV_LINUX_DEVICES();
+ 
+     return 0;
+ }
+@@ -5543,9 +5690,11 @@ int nvidia_dev_get(NvU32 gpu_id, nvidia_stack_t *sp, NvBool reset_aware)
+ 
+     rc = nv_open_device(NV_STATE_PTR(nvl), sp);
+ 
+-    if (rc == 0 && !reset_aware)
++    if (rc == 0)
+     {
+-        WARN_ON(rm_set_external_kernel_client_count(sp, NV_STATE_PTR(nvl), NV_TRUE) != NV_OK);
++        WRITE_ONCE(nvl->gpu_id_refs, nvl->gpu_id_refs + 1);
++        if (!reset_aware)
++            WARN_ON(rm_set_external_kernel_client_count(sp, NV_STATE_PTR(nvl), NV_TRUE) != NV_OK);
+     }
+ 
+     up(&nvl->ldata_lock);
+@@ -5557,23 +5706,34 @@ int nvidia_dev_get(NvU32 gpu_id, nvidia_stack_t *sp, NvBool reset_aware)
+  * kernel modules. This decrements the ref count of the device with
+  * the given gpu_id, potentially tearing it down.
+  */
+-void nvidia_dev_put(NvU32 gpu_id, nvidia_stack_t *sp, NvBool reset_aware)
++static void nv_put_lookup_ref(nv_linux_state_t *nvl, nvidia_stack_t *sp,
++                              NvBool reset_aware, unsigned int *refs)
+ {
+-    nv_linux_state_t *nvl;
++    nv_state_t *nv = NV_STATE_PTR(nvl);
+ 
+-    /* Takes nvl->ldata_lock */
+-    nvl = find_gpu_id(gpu_id);
+-    if (!nvl)
++    if (WARN_ON(*refs == 0))
++    {
++        up(&nvl->ldata_lock);
+         return;
++    }
+ 
+-    nv_close_device(NV_STATE_PTR(nvl), sp);
++    WRITE_ONCE(*refs, *refs - 1);
++    nv_close_device(nv, sp);
++    if (!reset_aware && !nv->removed)
++        WARN_ON(rm_set_external_kernel_client_count(sp, nv, NV_FALSE) != NV_OK);
+ 
+-    if (!reset_aware)
+-    {
+-        WARN_ON(rm_set_external_kernel_client_count(sp, NV_STATE_PTR(nvl), NV_FALSE) != NV_OK);
+-    }
++    if (nv->removed && atomic64_read(&nvl->usage_count) == 0)
++        nv_free_removed_device(nvl, sp);
++    else
++        up(&nvl->ldata_lock);
++}
+ 
+-    up(&nvl->ldata_lock);
++void nvidia_dev_put(NvU32 gpu_id, nvidia_stack_t *sp, NvBool reset_aware)
++{
++    nv_linux_state_t *nvl = find_gpu_by_key(gpu_id, NULL, NV_TRUE);
++
++    if (nvl != NULL)
++        nv_put_lookup_ref(nvl, sp, reset_aware, &nvl->gpu_id_refs);
+ }
+ 
+ /*
+@@ -5620,6 +5780,7 @@ int nvidia_dev_get_uuid(const NvU8 *uuid, nvidia_stack_t *sp)
+     if (nvl)
+     {
+         rc = 0;
++        WRITE_ONCE(nvl->gpu_uuid_refs, nvl->gpu_uuid_refs + 1);
+         WARN_ON(rm_set_external_kernel_client_count(sp, NV_STATE_PTR(nvl), NV_TRUE) != NV_OK);
+     }
+     else
+@@ -5641,15 +5802,11 @@ void nvidia_dev_put_uuid(const NvU8 *uuid, nvidia_stack_t *sp)
+     /* Callers must already have called nvidia_dev_get_uuid() */
+ 
+     /* Takes nvl->ldata_lock */
+-    nvl = find_uuid(uuid);
++    nvl = find_gpu_by_key(0, uuid, NV_TRUE);
+     if (!nvl)
+         return;
+ 
+-    nv_close_device(NV_STATE_PTR(nvl), sp);
+-
+-    WARN_ON(rm_set_external_kernel_client_count(sp, NV_STATE_PTR(nvl), NV_FALSE) != NV_OK);
+-
+-    up(&nvl->ldata_lock);
++    nv_put_lookup_ref(nvl, sp, NV_FALSE, &nvl->gpu_uuid_refs);
+ }
+ 
+ int nvidia_dev_block_gc6(const NvU8 *uuid, nvidia_stack_t *sp)
+@@ -5855,6 +6012,27 @@ void nv_linux_remove_device_locked(nv_linux_state_t *nvl)
+     }
+ }
+ 
++/* Called after removal from nv_linux_devices, with both device locks held. */
++void nv_linux_track_gpu_removal_locked(nv_linux_state_t *nvl)
++{
++    nvl->pci_removal_pending = NV_TRUE;
++    get_device(nvl->dev);
++    nvl->next = nv_linux_removing_devices;
++    nv_linux_removing_devices = nvl;
++}
++
++/* Called with the devices lock held and no remaining usage references. */
++void nv_linux_untrack_gpu_removal_locked(nv_linux_state_t *nvl)
++{
++    nv_linux_state_t **link;
++
++    for (link = &nv_linux_removing_devices; *link != nvl; link = &(*link)->next)
++        ;
++
++    *link = nvl->next;
++    nvl->next = NULL;
++}
++
+ int nv_linux_init_open_q(nv_linux_state_t *nvl)
+ {
+     int rc;
 diff --git a/src/nvidia-modeset/exports_link_command.txt b/src/nvidia-modeset/exports_link_command.txt
 index 76064078..4929a370 100644
 --- a/src/nvidia-modeset/exports_link_command.txt
@@ -2146,7 +2507,7 @@ index a8dd83c2..058baa94 100644
          NVEvoUpdateState updateState = { };
          NvBool update = FALSE;
 diff --git a/src/nvidia-modeset/src/nvkms-rm.c b/src/nvidia-modeset/src/nvkms-rm.c
-index 9c67bffa..ad14da09 100644
+index 9c67bffa..39dbe847 100644
 --- a/src/nvidia-modeset/src/nvkms-rm.c
 +++ b/src/nvidia-modeset/src/nvkms-rm.c
 @@ -2587,6 +2587,11 @@ NVDpyIdList nvRmGetConnectedDpys(const NVDispEvoRec *pDispEvo,
@@ -2177,6 +2538,30 @@ index 9c67bffa..ad14da09 100644
      if (pChannel) {
          NvU32 sd;
  
+@@ -4535,6 +4549,11 @@ void nvRmFreeDeviceEvo(NVDevEvoPtr pDevEvo)
+ {
+     NvU32 sd;
+ 
++    if (pDevEvo->gpuLost) {
++        CloseDevice(pDevEvo);
++        return;
++    }
++
+     nvFreeNvPushDevice(pDevEvo);
+ 
+     FreeGpuVASpace(pDevEvo);
+@@ -5415,6 +5434,11 @@ static void RgVBlankDeferredWork(void *dataPtr, NvU32 dataU32)
+     NvU64 vblankTimestamp;
+     NVRgInterruptCallbackRec *pCallbackRec;
+ 
++    /* The DRM objects behind these callbacks are going away. */
++    if (pDispEvo->pDevEvo->gpuLost) {
++        return;
++    }
++
+     if (notifiedRgSem != NVKMS_VBLANK_INTR_SEMAPHORE_INDEX) {
+         return;
+     }
 diff --git a/src/nvidia-modeset/src/nvkms-vblank-sem-control.c b/src/nvidia-modeset/src/nvkms-vblank-sem-control.c
 index 6c521518..4021f5c1 100644
 --- a/src/nvidia-modeset/src/nvkms-vblank-sem-control.c
@@ -2199,7 +2584,7 @@ index 6c521518..4021f5c1 100644
  
      DisableVblankSemControl(pDispEvo, pVblankSemControl);
 diff --git a/src/nvidia-modeset/src/nvkms.c b/src/nvidia-modeset/src/nvkms.c
-index b40637cc..2f8d0cef 100644
+index b40637cc..f3df4702 100644
 --- a/src/nvidia-modeset/src/nvkms.c
 +++ b/src/nvidia-modeset/src/nvkms.c
 @@ -290,7 +290,9 @@ static NVDispEvoPtr GetDispEvo(
@@ -2418,7 +2803,7 @@ index b40637cc..2f8d0cef 100644
      if (pDevEvo->modesetOwner == NULL && pDevEvo->handleConsoleHotplugs) {
          pDevEvo->skipConsoleRestore = FALSE;
          nvEvoRestoreConsole(pDevEvo, TRUE /* allowMST */);
-@@ -6878,6 +6996,43 @@ void nvKmsResume(NvU32 gpuId)
+@@ -6878,6 +6996,55 @@ void nvKmsResume(NvU32 gpuId)
      }
  }
  
@@ -2432,6 +2817,7 @@ index b40637cc..2f8d0cef 100644
 +void nvKmsGpuLost(NvU32 gpuId)
 +{
 +    NVDevEvoPtr pDevEvo;
++    struct NvKmsPerOpen *pOpen;
 +    NvU32 i;
 +
 +    FOR_ALL_EVO_DEVS(pDevEvo) {
@@ -2443,6 +2829,14 @@ index b40637cc..2f8d0cef 100644
 +                /* Mark device as lost to prevent hardware access */
 +                pDevEvo->gpuLost = TRUE;
 +
++                /* Stop enqueueing events that would call back into KAPI. */
++                nvListForEachEntry(pOpen, &perOpenIoctlList, perOpenIoctlListEntry) {
++                    if (pOpen->clientType == NVKMS_CLIENT_KERNEL_SPACE &&
++                        DevEvoToOpenDev(pOpen, pDevEvo) != NULL) {
++                        pOpen->ioctl.eventInterestMask = 0;
++                    }
++                }
++
 +                /* Cancel timers that might try to access hardware */
 +                nvkms_free_timer(pDevEvo->consoleRestoreTimer);
 +                pDevEvo->consoleRestoreTimer = NULL;
@@ -2453,7 +2847,10 @@ index b40637cc..2f8d0cef 100644
 +                nvkms_free_timer(pDevEvo->lowerDispBandwidthTimer);
 +                pDevEvo->lowerDispBandwidthTimer = NULL;
 +
-+                return;
++                /* Drop the EVO GPU references while KAPI still holds its own. */
++                nvRmFreeDeviceEvo(pDevEvo);
++
++                break;
 +            }
 +        }
 +    }
@@ -2463,7 +2860,7 @@ index b40637cc..2f8d0cef 100644
      NVDevEvoPtr pDevEvo,
      NVDeferredRequestFifoRec *pDeferredRequestFifo)
 diff --git a/src/nvidia/arch/nvalloc/unix/src/osapi.c b/src/nvidia/arch/nvalloc/unix/src/osapi.c
-index 51c3f092..74740710 100644
+index 51c3f092..66fbe668 100644
 --- a/src/nvidia/arch/nvalloc/unix/src/osapi.c
 +++ b/src/nvidia/arch/nvalloc/unix/src/osapi.c
 @@ -457,6 +457,17 @@ void
@@ -2523,7 +2920,20 @@ index 51c3f092..74740710 100644
      if (rmStatus != NV_OK)
      {
          NV_PRINTF(LEVEL_ERROR,
-@@ -5656,7 +5691,30 @@ void NV_API_CALL rm_acpi_nvpcf_notify(
+@@ -5083,6 +5118,12 @@ NV_STATUS NV_API_CALL rm_set_external_kernel_client_count(
+             rmStatus = gpuSetExternalKernelClientCount(pGpu, bIncr);
+             rmDeviceGpuLocksRelease(pGpu, GPUS_LOCK_FLAGS_NONE, NULL);
+         }
++        else if (!bIncr && rmStatus == NV_ERR_INVALID_DEVICE && pNv->is_external_gpu &&
++                 (pNv->flags & NV_FLAG_IN_SURPRISE_REMOVAL))
++        {
++            // The detached GPU has no reset accounting. Linux still drops its reference.
++            rmStatus = NV_OK;
++        }
+     }
+ 
+     threadStateFree(&threadState, THREAD_STATE_FLAGS_NONE);
+@@ -5656,7 +5697,30 @@ void NV_API_CALL rm_acpi_nvpcf_notify(
          OBJGPU *pGpu = gpumgrGetGpu(0);
          if (pGpu != NULL)
          {
@@ -2554,7 +2964,7 @@ index 51c3f092..74740710 100644
              if ((rmStatus = os_ref_dynamic_power(nv, NV_DYNAMIC_PM_FINE)) ==
                                                                           NV_OK)
              {
-@@ -5668,6 +5726,7 @@ void NV_API_CALL rm_acpi_nvpcf_notify(
+@@ -5668,6 +5732,7 @@ void NV_API_CALL rm_acpi_nvpcf_notify(
          rmapiLockRelease();
      }
  
@@ -2649,6 +3059,26 @@ index 04d0b137..b7f3ea57 100644
                  nvp->flags &= ~NV_INIT_FLAG_GPU_STATE_LOAD;
              }
  
+diff --git a/src/nvidia/inc/kernel/gpu/gpu.h b/src/nvidia/inc/kernel/gpu/gpu.h
+index 29fdb189..8417b35a 100644
+--- a/src/nvidia/inc/kernel/gpu/gpu.h
++++ b/src/nvidia/inc/kernel/gpu/gpu.h
+@@ -1,3 +1,15 @@
++#ifndef NV_KERNEL_GPU_H
++#define NV_KERNEL_GPU_H
+ 
+ #include "g_gpu_nvoc.h"
+ 
++// True after RM confirms loss of an external GPU.
++static inline NvBool
++gpuIsExternalGpuSurpriseRemoval(OBJGPU *pGpu)
++{
++    return pGpu->getProperty(pGpu, PDB_PROP_GPU_IS_EXTERNAL_GPU) &&
++           pGpu->getProperty(pGpu, PDB_PROP_GPU_IS_LOST);
++}
++
++#endif
++
 diff --git a/src/nvidia/src/kernel/core/thread_state.c b/src/nvidia/src/kernel/core/thread_state.c
 index 07ec7aef..07ed1728 100644
 --- a/src/nvidia/src/kernel/core/thread_state.c
@@ -2705,6 +3135,44 @@ index 44a3c4c7..23993054 100644
      NV_CHECK_OK_OR_RETURN(LEVEL_ERROR,
          prbEncNestedStart(pPrbEnc, NVDEBUG_NVDUMP_GPU_INFO));
  
+diff --git a/src/nvidia/src/kernel/gpu/bus/kern_bus_vbar2.c b/src/nvidia/src/kernel/gpu/bus/kern_bus_vbar2.c
+index f4582871..7a5a965c 100644
+--- a/src/nvidia/src/kernel/gpu/bus/kern_bus_vbar2.c
++++ b/src/nvidia/src/kernel/gpu/bus/kern_bus_vbar2.c
+@@ -487,7 +487,8 @@ _freeRmApertureMap_VBAR2
+ 
+     listRemove(&pKernelBus->virtualBar2[GPU_GFID_PF].cachedMapList, pMap);
+ 
+-    if (pKernelBus->virtualBar2[GPU_GFID_PF].pCpuMapping)
++    if (pKernelBus->virtualBar2[GPU_GFID_PF].pCpuMapping &&
++        !gpuIsExternalGpuSurpriseRemoval(pGpu))
+     {
+         pBlockFree = pVASpaceHeap->eheapGetBlock(pVASpaceHeap, pMap->vAddr, NV_FALSE);
+ 
+@@ -542,6 +543,9 @@ kbusMapBar2ApertureCached_VBAR2
+     NvBool                 bEvictNeeded = NV_FALSE;
+     VirtualBar2MapListIter it;
+ 
++    if (gpuIsExternalGpuSurpriseRemoval(pGpu))
++        return NULL;
++
+     NV_ASSERT(pMemDesc->pGpu == pGpu);
+ 
+ #if NV_PRINTF_ENABLED
+diff --git a/src/nvidia/src/kernel/gpu/disp/inst_mem/disp_inst_mem.c b/src/nvidia/src/kernel/gpu/disp/inst_mem/disp_inst_mem.c
+index 4b309b31..bf26eabb 100644
+--- a/src/nvidia/src/kernel/gpu/disp/inst_mem/disp_inst_mem.c
++++ b/src/nvidia/src/kernel/gpu/disp/inst_mem/disp_inst_mem.c
+@@ -552,6 +552,9 @@ _instmemClearHashEntry
+     pInstMem->pHashTable[htEntry].pContextDma = NULL;
+     pInstMem->pHashTable[htEntry].pDispChannel = NULL;
+ 
++    if (gpuIsExternalGpuSurpriseRemoval(pGpu))
++        return;
++
+     //
+     // If we found the entry, clear the inst mem copy of the entry
+     // Start with offset of base of inst mem
 diff --git a/src/nvidia/src/kernel/gpu/disp/kern_disp.c b/src/nvidia/src/kernel/gpu/disp/kern_disp.c
 index 444498fd..dec32cf0 100644
 --- a/src/nvidia/src/kernel/gpu/disp/kern_disp.c
@@ -2739,7 +3207,7 @@ index a704ec65..c2eeba5d 100644
      kflcnSwitchToFalcon_HAL(pGpu, pKernelFlcn);
      kflcnRegWrite_HAL(pGpu, pKernelFlcn, NV_PFALCON_FALCON_RM,
 diff --git a/src/nvidia/src/kernel/gpu/gpu.c b/src/nvidia/src/kernel/gpu/gpu.c
-index d1473ae3..61c7a170 100644
+index d1473ae3..75a0ccc1 100644
 --- a/src/nvidia/src/kernel/gpu/gpu.c
 +++ b/src/nvidia/src/kernel/gpu/gpu.c
 @@ -5529,6 +5529,17 @@ gpuSetDisconnectedProperties_IMPL
@@ -2760,11 +3228,44 @@ index d1473ae3..61c7a170 100644
      pGpu->setProperty(pGpu, PDB_PROP_GPU_IS_LOST, NV_TRUE);
      pGpu->setProperty(pGpu, PDB_PROP_GPU_IS_CONNECTED, NV_FALSE);
      pGpu->setProperty(pGpu, PDB_PROP_GPU_IN_PM_CODEPATH, NV_FALSE);
+@@ -8055,6 +8066,10 @@ gpuSendGmcRpc_KERNEL
+ {
+     NvU32 unused;
+     NV_ASSERT_OR_RETURN(rmGpuGroupLockIsOwner(pGpu->gpuInstance, GPU_LOCK_GRP_SUBDEVICE, &unused), NV_ERR_INVALID_STATE);
++
++    if (gpuIsExternalGpuSurpriseRemoval(pGpu))
++        return NV_ERR_GPU_IS_LOST;
++
+     NvBool bSync = !(pCtx->flags & GMCAPI_FLAGS_FIRE_AND_FORGET);
+ 
+     OBJRPC *pRpc = gpuGetRpc(pGpu);
+@@ -8090,7 +8105,10 @@ gpuSendGmcRpc_KERNEL
+         NV_ASSERT_OR_RETURN(pKernelGsp != NULL, NV_ERR_GMCAPI_INTERNAL_RM_ERROR);
+ 
+         const NvU32 fullRpcSize = (NvU32)(pCtx->inParamSize + sizeof(*pRpcHdr));
+-        NV_ASSERT_OK_OR_RETURN(kgspSendRpc(pGpu, pKernelGsp, NVDM_TYPE_GMCAPI, fullRpcSize, bSync));
++        NV_STATUS status = kgspSendRpc(pGpu, pKernelGsp, NVDM_TYPE_GMCAPI, fullRpcSize, bSync);
++        if (status == NV_ERR_GPU_IS_LOST && gpuIsExternalGpuSurpriseRemoval(pGpu))
++            return status;
++        NV_ASSERT_OK_OR_RETURN(status);
+     }
+     else if (IS_DCE_CLIENT(pGpu))
+     {
 diff --git a/src/nvidia/src/kernel/gpu/gpu_user_shared_data.c b/src/nvidia/src/kernel/gpu/gpu_user_shared_data.c
-index 3be538f0..83d5f914 100644
+index 3be538f0..bce2a5ad 100644
 --- a/src/nvidia/src/kernel/gpu/gpu_user_shared_data.c
 +++ b/src/nvidia/src/kernel/gpu/gpu_user_shared_data.c
-@@ -281,12 +281,15 @@ _gpushareddataDestroyGsp
+@@ -185,7 +185,8 @@ gpushareddataDestruct_IMPL(GpuUserSharedData *pData)
+     // On object destruction, reset to default and re-trigger polling param calculation.
+     pData->polledDataMask = 0U;
+     pData->pollingIntervalMs = pGpu->userSharedData.defaultPollingIntervalMs;
+-    NV_CHECK(LEVEL_ERROR, _handlePollMaskHelper(pGpu, NV_FALSE, NV_TRUE) == NV_OK);
++    if (!gpuIsExternalGpuSurpriseRemoval(pGpu))
++        NV_CHECK(LEVEL_ERROR, _handlePollMaskHelper(pGpu, NV_FALSE, NV_TRUE) == NV_OK);
+ 
+     memdescRemoveRef(pGpu->userSharedData.pMemDesc);
+     memDestructCommon(pMemory);
+@@ -281,12 +282,15 @@ _gpushareddataDestroyGsp
  
      params.bInit = NV_FALSE;
  
@@ -2786,7 +3287,7 @@ index 3be538f0..83d5f914 100644
  }
  
  NV_STATUS
-@@ -555,9 +558,9 @@ _gpushareddataSendDataPollRpc
+@@ -555,9 +559,9 @@ _gpushareddataSendDataPollRpc
                               NV2080_CTRL_CMD_INTERNAL_USER_SHARED_DATA_SET_DATA_POLL,
                               &params, sizeof(params));
      NV_CHECK_OR_RETURN(LEVEL_ERROR,
@@ -2798,6 +3299,15 @@ index 3be538f0..83d5f914 100644
          return status;
      pGpu->userSharedData.lastPolledDataMask = polledDataMask;
      pGpu->userSharedData.pollingIntervalMs = pollingIntervalMs;
+@@ -715,7 +719,7 @@ _gpuRusdRequestPermanentDataPollCallback
+ {
+     OBJGPU *pGpu = gpumgrGetGpu(gpuInstance);
+     
+-    if (pGpu == NULL)
++    if (pGpu == NULL || gpuIsExternalGpuSurpriseRemoval(pGpu))
+         return;
+ 
+     NV_CHECK(LEVEL_ERROR, _handlePollMaskHelper(pGpu, NV_TRUE, NV_FALSE) == NV_OK);
 diff --git a/src/nvidia/src/kernel/gpu/gr/fecs_event_list.c b/src/nvidia/src/kernel/gpu/gr/fecs_event_list.c
 index 0755fa37..06b1aad1 100644
 --- a/src/nvidia/src/kernel/gpu/gr/fecs_event_list.c
@@ -3166,7 +3676,7 @@ index 616b3874..97c16ba2 100644
      do
      {
 diff --git a/src/nvidia/src/kernel/gpu/mem_mgr/ce_utils.c b/src/nvidia/src/kernel/gpu/mem_mgr/ce_utils.c
-index f13232cd..e16735e1 100644
+index f13232cd..fb2e6260 100644
 --- a/src/nvidia/src/kernel/gpu/mem_mgr/ce_utils.c
 +++ b/src/nvidia/src/kernel/gpu/mem_mgr/ce_utils.c
 @@ -434,10 +434,17 @@ ceutilsDestruct_IMPL
@@ -3189,6 +3699,210 @@ index f13232cd..e16735e1 100644
  
      if ((pChannel->bClientUserd) && (pChannel->pControlGPFifo != NULL))
      {
+@@ -488,7 +495,13 @@ ceutilsDestruct_IMPL
+     pRmApi->Free(pRmApi, pChannel->hClient, pChannel->hClient);
+     portMemFree(pChannel);
+ 
+-    // only destroy the callbacks infra once the event is destroyed
++    // Free any callbacks left by the disconnected GPU after destroying the event.
++    CeUtilsCallback *pCallbackEntry;
++    while ((pCallbackEntry = listHead(&pCeUtils->completionCallbacks)) != NULL)
++    {
++        listRemove(&pCeUtils->completionCallbacks, pCallbackEntry);
++        portMemFree(pCallbackEntry);
++    }
+     listDestroy(&pCeUtils->completionCallbacks);
+     portSyncSpinlockDestroy(pCeUtils->pCallbackLock);
+ }
+@@ -923,6 +936,9 @@ ceutilsUpdateProgress_IMPL
+     NvU32 hwCurrentCompletedPayload = 0;
+     NvU64 swLastCompletedPayload = pCeUtils->lastCompletedPayload;
+ 
++    if (gpuIsExternalGpuSurpriseRemoval(pCeUtils->pGpu))
++        return swLastCompletedPayload;
++
+     //
+     // CeUtils uses 64 bit index to track the work submitted. But HW supports
+     // only 32 bit semaphore. The current completed Id is calculated here, based
+diff --git a/src/nvidia/src/kernel/gpu/mem_mgr/channel_utils.c b/src/nvidia/src/kernel/gpu/mem_mgr/channel_utils.c
+index c569b8c8..3d7f2028 100644
+--- a/src/nvidia/src/kernel/gpu/mem_mgr/channel_utils.c
++++ b/src/nvidia/src/kernel/gpu/mem_mgr/channel_utils.c
+@@ -353,6 +353,9 @@ channelWaitForFinishPayload
+     gpuSetTimeout(pGpu, GPU_TIMEOUT_DEFAULT, &timeout, GPU_TIMEOUT_FLAGS_BYPASS_THREAD_STATE);
+     while (1)
+     {
++        if (gpuIsExternalGpuSurpriseRemoval(pGpu))
++            return NV_ERR_GPU_IS_LOST;
++
+         if (READ_CHANNEL_PAYLOAD_SEMA(pChannel) >= targetPayload)
+         {
+             break;
+@@ -405,6 +408,9 @@ channelWaitForFreeEntry
+     gpuSetTimeout(pGpu, GPU_TIMEOUT_DEFAULT, &timeout, GPU_TIMEOUT_FLAGS_BYPASS_THREAD_STATE);
+     do
+     {
++        if (gpuIsExternalGpuSurpriseRemoval(pGpu))
++            return NV_ERR_GPU_IS_LOST;
++
+         getIndex = READ_CHANNEL_PB_SEMA(pChannel);
+ 
+         NV_PRINTF(LEVEL_INFO, "Get Index: %x, PayloadIndex: %x\n", getIndex,
+diff --git a/src/nvidia/src/kernel/gpu/mem_mgr/mem_scrub.c b/src/nvidia/src/kernel/gpu/mem_mgr/mem_scrub.c
+index 8f94e72f..55dbdb3e 100644
+--- a/src/nvidia/src/kernel/gpu/mem_mgr/mem_scrub.c
++++ b/src/nvidia/src/kernel/gpu/mem_mgr/mem_scrub.c
+@@ -275,7 +275,7 @@ scrubberDestruct
+         RMTIMEOUT     timeout;
+         gpuSetTimeout(pGpu, GPU_TIMEOUT_DEFAULT, &timeout, 0);
+ 
+-        while (_isScrubWorkPending(pScrubber))
++        while (!gpuIsExternalGpuSurpriseRemoval(pGpu) && _isScrubWorkPending(pScrubber))
+         {
+            // just wait till it finishes
+            // Since the default RM Timeout is violated by this, added this for FMODEL
+@@ -292,12 +292,13 @@ scrubberDestruct
+         }
+     }
+ 
+-    // check for the completed scrub work items
+-    NV_ASSERT_OK_OR_CAPTURE_FIRST_ERROR(status, _scrubCheckLocked(pScrubber, &pPmaScrubList, &count));
+-
+-    // Make sure all scrubbed pages are returned to PMA
+-    if (count > 0)
+-        pmaClearScrubbedPages(pPma, pPmaScrubList, count);
++    if (!gpuIsExternalGpuSurpriseRemoval(pGpu))
++    {
++        // Make sure all scrubbed pages are returned to PMA.
++        NV_ASSERT_OK_OR_CAPTURE_FIRST_ERROR(status, _scrubCheckLocked(pScrubber, &pPmaScrubList, &count));
++        if (count > 0)
++            pmaClearScrubbedPages(pPma, pPmaScrubList, count);
++    }
+ 
+     portMemFree(pPmaScrubList);
+ 
+@@ -398,7 +399,8 @@ scrubCheck
+  * @param[out] ppList     SCRUB_NODE double pointer to hand off the list
+  * @param[out] pSize      NvU64 pointer to store the size
+  *
+- * @returns NV_OK on success, NV_ERR_GENERIC on HW Failure
++ * @returns NV_OK on success, NV_ERR_GENERIC on HW failure,
++ *          NV_ERR_GPU_IS_LOST after external GPU disconnect
+  */
+ NV_STATUS
+ scrubSubmitPages
+@@ -426,7 +428,13 @@ scrubSubmitPages
+ 
+     portSyncMutexAcquire(pScrubber->pScrubberMutex);
+     *pSize  = 0;
+-    *ppList = pScrubList;
++    *ppList = NULL;
++
++    if (gpuIsExternalGpuSurpriseRemoval(pScrubber->pGpu))
++    {
++        status = NV_ERR_GPU_IS_LOST;
++        goto cleanup;
++    }
+ 
+     NV_CHECK_OR_GOTO(LEVEL_INFO, pageCount > 0, cleanup);
+ 
+@@ -455,7 +463,8 @@ scrubSubmitPages
+             goto cleanup;
+         }
+ 
+-        while (freeEntriesInList < scrubListSize)
++        while (freeEntriesInList < scrubListSize &&
++               !gpuIsExternalGpuSurpriseRemoval(pScrubber->pGpu))
+         {
+             if (scrubListSize > MAX_SCRUB_ITEMS)
+             {
+@@ -479,27 +488,37 @@ scrubSubmitPages
+             totalSubmitted    += numFinished;
+             freeEntriesInList  = _scrubGetFreeEntries(pScrubber);
+         }
+-
+-        *ppList = pScrubListCopy;
+-        *pSize  = curPagesSaved;
+     }
+     else
+     {
+         totalSubmitted = _scrubCheckAndSubmit(pScrubber, scrubListSize,
+                                               pScrubList, NULL, 0, flags);
+-        *ppList = NULL;
+-        *pSize  = 0;
+     }
+ 
++    if (gpuIsExternalGpuSurpriseRemoval(pScrubber->pGpu))
++    {
++        status = NV_ERR_GPU_IS_LOST;
++        goto cleanup;
++    }
++
++    *ppList = pScrubListCopy;
++    *pSize  = curPagesSaved;
++    pScrubListCopy = NULL;
++
+ cleanup:
+     portSyncMutexRelease(pScrubber->pScrubberMutex);
+ 
++    portMemFree(pScrubListCopy);
++
+     if (pScrubList != NULL)
+     {
+         portMemFree(pScrubList);
+         pScrubList = NULL;
+     }
+ 
++    if (status == NV_ERR_GPU_IS_LOST)
++        return status;
++
+     NV_CHECK_OK_OR_RETURN(LEVEL_INFO, status);
+ 
+     if (totalSubmitted == numPagesToScrub)
+@@ -738,15 +757,17 @@ _scrubCheckAndSubmit
+         goto exit;
+     }
+ 
+-    NV_CHECK_OK_OR_GOTO(status,
+-                        LEVEL_ERROR,
+-                        _scrubWaitAndSave(pScrubber,
+-                                          pScrubListCopy,
+-                                          pagesToScrubCheck),
+-                        exit);
++    status = _scrubWaitAndSave(pScrubber, pScrubListCopy, pagesToScrubCheck);
++    if (status == NV_ERR_GPU_IS_LOST)
++        return 0;
++
++    NV_CHECK_OK_OR_GOTO(status, LEVEL_ERROR, status, exit);
+ 
+     for (iter = 0; iter < pageCount; iter++)
+     {
++        if (gpuIsExternalGpuSurpriseRemoval(pScrubber->pGpu))
++            break;
++
+         newId    = pScrubber->lastSubmittedWorkId + 1;
+ 
+         NV_PRINTF(LEVEL_INFO,
+@@ -872,7 +893,8 @@ _scrubWaitAndSave
+ 
+     gpuSetTimeout(pGpu, GPU_TIMEOUT_DEFAULT, &timeout, 0);
+ 
+-    while (_scrubCheckProgress(pScrubber) < (pScrubber->lastSeenIdByClient + itemsToSave))
++    while (!gpuIsExternalGpuSurpriseRemoval(pGpu) &&
++           _scrubCheckProgress(pScrubber) < (pScrubber->lastSeenIdByClient + itemsToSave))
+     {
+         _serviceInterrupts(pScrubber);
+ 
+@@ -894,6 +916,9 @@ _scrubWaitAndSave
+         }
+     }
+ 
++    if (gpuIsExternalGpuSurpriseRemoval(pGpu))
++        return NV_ERR_GPU_IS_LOST;
++
+     _scrubCopyListItems(pScrubber, pList, itemsToSave);
+ 
+ done:
 diff --git a/src/nvidia/src/kernel/gpu/mem_mgr/vaspace_api.c b/src/nvidia/src/kernel/gpu/mem_mgr/vaspace_api.c
 index fed7a64b..ffe78432 100644
 --- a/src/nvidia/src/kernel/gpu/mem_mgr/vaspace_api.c
@@ -3202,8 +3916,117 @@ index fed7a64b..ffe78432 100644
      }
  
      NV_PRINTF(LEVEL_INFO,
+diff --git a/src/nvidia/src/kernel/gpu/mmu/gmmu_walk.c b/src/nvidia/src/kernel/gpu/mmu/gmmu_walk.c
+index 75c5784f..830f43b3 100644
+--- a/src/nvidia/src/kernel/gpu/mmu/gmmu_walk.c
++++ b/src/nvidia/src/kernel/gpu/mmu/gmmu_walk.c
+@@ -660,6 +660,9 @@ _gmmuWalkCBUpdatePde
+     const GMMU_FMT_PDE_MULTI  *pPdeMulti     = pFmt->pPdeMulti;
+     NvU32                      transferFlags = TRANSFER_FLAGS_NONE;
+ 
++    if (gpuIsExternalGpuSurpriseRemoval(pGpu))
++        return NV_TRUE;
++
+     // FABRIC_VASPACE object of pGpu.
+     FABRIC_VASPACE *pFabricVAS = (pGpu->pFabricVAS != NULL) ? (dynamicCast(pGpu->pFabricVAS, FABRIC_VASPACE)) : NULL;
+ 
+@@ -803,6 +806,13 @@ _gmmuWalkCBFillEntries
+     NvU8              *pEntries;
+     NvU32              transferFlags = TRANSFER_FLAGS_SHADOW_ALLOC;
+ 
++    // The walker must still release entries and page tables in software.
++    if (gpuIsExternalGpuSurpriseRemoval(pGpu))
++    {
++        *pProgress = entryIndexHi - entryIndexLo + 1;
++        return;
++    }
++
+     pMemDesc[GMMU_USER_PAGE_DIR_INDEX] = (MEMORY_DESCRIPTOR*)pLevelMem;
+ 
+     // FABRIC_VASPACE object of pGpu.
+@@ -839,6 +849,11 @@ _gmmuWalkCBFillEntries
+         //
+         pEntries = memmgrMemBeginTransfer(pMemoryManager, &dest, sizeOfEntries,
+                                           transferFlags);
++        if (pEntries == NULL && gpuIsExternalGpuSurpriseRemoval(pGpu))
++        {
++            *pProgress = entryIndexHi - entryIndexLo + 1;
++            return;
++        }
+         NV_ASSERT_OR_RETURN_VOID(pEntries != NULL);
+ 
+ #if NV_PRINTF_STRINGS_ALLOWED
+diff --git a/src/nvidia/src/kernel/mem_mgr/gpu_vaspace.c b/src/nvidia/src/kernel/mem_mgr/gpu_vaspace.c
+index a594caf0..a5508193 100644
+--- a/src/nvidia/src/kernel/mem_mgr/gpu_vaspace.c
++++ b/src/nvidia/src/kernel/mem_mgr/gpu_vaspace.c
+@@ -1128,6 +1128,9 @@ gvaspaceAlloc_IMPL
+     NvU64       origRangeLo = pHeap->rangeLo;
+     NvU64       origRangeHi = pHeap->rangeHi;
+ 
++    if (pGpu != NULL && gpuIsExternalGpuSurpriseRemoval(pGpu))
++        return NV_ERR_GPU_IS_LOST;
++
+     if (pGVAS->bIsExternallyOwned)
+     {
+         NV_PRINTF(LEVEL_ERROR,
+@@ -1780,6 +1783,9 @@ gvaspaceMap_IMPL
+     NvU64             pageSize  = mmuFmtLevelPageSize(pTarget->pLevelFmt);
+     MMU_WALK_USER_CTX userCtx   = {0};
+ 
++    if (gpuIsExternalGpuSurpriseRemoval(pGpu))
++        return NV_ERR_GPU_IS_LOST;
++
+     // Check VA alignment.
+     NV_ASSERT_OR_RETURN(0 == (vaLo       & (pageSize - 1)), NV_ERR_INVALID_ARGUMENT);
+     NV_ASSERT_OR_RETURN(0 == ((vaHi + 1) & (pageSize - 1)), NV_ERR_INVALID_ARGUMENT);
+@@ -1814,6 +1820,13 @@ gvaspaceMap_IMPL
+     gvaspaceWalkUserCtxRelease(pGVAS, &userCtx);
+     NV_ASSERT_OR_GOTO(NV_OK == status, catch);
+ 
++    if (gpuIsExternalGpuSurpriseRemoval(pGpu))
++    {
++        if (!flags.bRemap)
++            gvaspaceUnmap(pGVAS, pGpu, vaLo, vaHi);
++        return NV_ERR_GPU_IS_LOST;
++    }
++
+ catch:
+     if (NV_OK != status && (!flags.bRemap))
+     {
+@@ -1873,6 +1886,10 @@ gvaspaceInvalidateTlb_IMPL
+ 
+     NV_ASSERT_OR_RETURN(pVAS->pGpu == pGpu, NV_ERR_INVALID_ARGUMENT);
+ 
++    // An unplugged GPU no longer uses this address space.
++    if (gpuIsExternalGpuSurpriseRemoval(pGpu))
++        return NV_OK;
++
+     GVAS_GPU_STATE    *pGpuState = gvaspaceGetGpuState(pGVAS, pGpu);
+     MEMORY_DESCRIPTOR *pRootMem  = NULL;
+     NvU32              rootSize  = 0;
+@@ -1899,11 +1916,14 @@ gvaspaceInvalidateTlb_IMPL
+     if (pRootMem != NULL)
+     {
+         KernelGmmu *pKernelGmmu = GPU_GET_KERNEL_GMMU(pGpu);
+-        return kgmmuInvalidateTlb_HAL(pGpu, pKernelGmmu, pRootMem,
+-                                      pGVAS->flags,
+-                                      update_type, gfid,
+-                                      invalidation_scope,
+-                                      NV_FALSE);
++        NV_STATUS status = kgmmuInvalidateTlb_HAL(pGpu, pKernelGmmu, pRootMem,
++                                                 pGVAS->flags, update_type, gfid,
++                                                 invalidation_scope, NV_FALSE);
++
++        if (status == NV_ERR_GPU_IS_LOST && gpuIsExternalGpuSurpriseRemoval(pGpu))
++            return NV_OK;
++
++        return status;
+     }
+ 
+     return NV_OK;
 diff --git a/src/nvidia/src/kernel/mem_mgr/mem.c b/src/nvidia/src/kernel/mem_mgr/mem.c
-index b37af57b..725dd4a5 100644
+index b37af57b..22528994 100644
 --- a/src/nvidia/src/kernel/mem_mgr/mem.c
 +++ b/src/nvidia/src/kernel/mem_mgr/mem.c
 @@ -169,7 +169,7 @@ memDestruct_IMPL
@@ -3215,6 +4038,55 @@ index b37af57b..725dd4a5 100644
      }
  }
  
+@@ -549,13 +549,17 @@ _memUnregisterFromGsp
+         return;
+     }
+ 
+-    NV_RM_RPC_FREE(pMemory->pGpu,
+-                   pClient->hClient,
+-                   hParent,
+-                   hMemory,
+-                   status);
++    if (!gpuIsExternalGpuSurpriseRemoval(pMemory->pGpu))
++    {
++        NV_RM_RPC_FREE(pMemory->pGpu,
++                       pClient->hClient,
++                       hParent,
++                       hMemory,
++                       status);
++    }
+ 
+-    if (status == NV_OK)
++    if (status == NV_OK ||
++        (status == NV_ERR_GPU_IS_LOST && gpuIsExternalGpuSurpriseRemoval(pMemory->pGpu)))
+     {
+         // Mark memory as not registered in GSP
+         pMemory->bRegisteredWithGsp = NV_FALSE;
+diff --git a/src/nvidia/src/kernel/rmapi/alloc_free.c b/src/nvidia/src/kernel/rmapi/alloc_free.c
+index 76c81b72..9a64a6b5 100644
+--- a/src/nvidia/src/kernel/rmapi/alloc_free.c
++++ b/src/nvidia/src/kernel/rmapi/alloc_free.c
+@@ -31,6 +31,7 @@
+ #include "resource_desc.h"
+ #include "gpu/disp/disp_objs.h"
+ #include "gpu/disp/disp_channel.h"
++#include "gpu/gpu.h"
+ #include "nvsecurityinfo.h"
+ #include "virtualization/hypervisor/hypervisor.h"
+ #include "gpu_mgr/gpu_mgr.h"
+@@ -815,6 +816,12 @@ serverAllocResourceUnderLock
+             SLI_LOOP_START(SLI_LOOP_FLAGS_BC_ONLY |
+                            SLI_LOOP_FLAGS_IGNORE_REENTRANCY)
+             {
++                if (gpuIsExternalGpuSurpriseRemoval(pGpu))
++                {
++                    status = NV_ERR_GPU_IS_LOST;
++                    SLI_LOOP_GOTO(done);
++                }
++
+                 if (pGpu->getProperty(pGpu, PDB_PROP_GPU_IN_FATAL_ERROR))
+                 {
+                     KernelRc *pKernelRc = GPU_GET_KERNEL_RC(pGpu);
 diff --git a/src/nvidia/src/kernel/rmapi/nv_gpu_ops.c b/src/nvidia/src/kernel/rmapi/nv_gpu_ops.c
 index 5c217c45..2ca03b33 100644
 --- a/src/nvidia/src/kernel/rmapi/nv_gpu_ops.c
@@ -3244,10 +4116,18 @@ index 5c217c45..2ca03b33 100644
      // freeing session will free everything under it
      pRmApi->Free(pRmApi, session->handle, session->handle);
 diff --git a/src/nvidia/src/kernel/vgpu/rpc.c b/src/nvidia/src/kernel/vgpu/rpc.c
-index 84048fc3..d6148386 100644
+index 84048fc3..367b9580 100644
 --- a/src/nvidia/src/kernel/vgpu/rpc.c
 +++ b/src/nvidia/src/kernel/vgpu/rpc.c
-@@ -2144,6 +2144,16 @@ static NV_STATUS _issueRpcAndWait(OBJGPU *pGpu, OBJRPC *pRpc)
+@@ -89,6 +89,7 @@
+ #include "ctrl/ctrl0000/ctrl0000gpuacct.h"
+ #include "ctrl/ctrl0000/ctrl0000gpu.h"
+ #include "ctrl/ctrl0000/ctrl0000system.h"
++#include "ctrl/ctrl0080/ctrl0080internal.h"
+ #include "ctrl/ctrl83de.h"
+ #include "ctrl/ctrla0bc.h"
+ #include "ctrl/ctrla0bd.h"
+@@ -2144,6 +2145,16 @@ static NV_STATUS _issueRpcAndWait(OBJGPU *pGpu, OBJRPC *pRpc)
      NvU32 expectedFunc = pVgpuRpcHeader->function;
      NvU32 expectedSequence = 0;
  
@@ -3264,6 +4144,25 @@ index 84048fc3..d6148386 100644
      status = rpcSendMessage(pGpu, pRpc, &expectedSequence);
      if (status != NV_OK)
      {
+@@ -11500,6 +11511,18 @@ NV_STATUS rpcRmApiControl_GSP
+         resCtrlFlags = pCallContext->pControlParams->flags;
+     }
+ 
++    // The host has released its ZBC reference. Skip the firmware update after unplug.
++    if (cmd == NV0080_CTRL_CMD_INTERNAL_MEMSYS_SET_ZBC_REFERENCED &&
++        !(resCtrlFlags & NVOS54_FLAGS_FINN_SERIALIZED) &&
++        paramsSize == sizeof(NV0080_CTRL_INTERNAL_MEMSYS_SET_ZBC_REFERENCED_PARAMS) &&
++        pParamStructPtr != NULL &&
++        !((const NV0080_CTRL_INTERNAL_MEMSYS_SET_ZBC_REFERENCED_PARAMS *)pParamStructPtr)->bZbcSurfacesExist &&
++        gpuIsExternalGpuSurpriseRemoval(pGpu))
++    {
++        status = NV_OK;
++        goto done;
++    }
++
+     if (resCtrlFlags & NVOS54_FLAGS_FINN_SERIALIZED)
+     {
+         bPreSerialized = NV_TRUE;
 diff --git a/src/nvidia/src/libraries/resserv/src/rs_client.c b/src/nvidia/src/libraries/resserv/src/rs_client.c
 index 5b8e4f8a..4c023eb2 100644
 --- a/src/nvidia/src/libraries/resserv/src/rs_client.c

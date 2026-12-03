@@ -12,7 +12,7 @@ pkgname=(
     'nvidia-open-egpu'
     'nvidia-open-egpu-dkms')
 pkgver=620.85.02
-pkgrel=1
+pkgrel=2
 epoch=1
 pkgdesc='NVIDIA open kernel modules with thunderbolt 4 force egpu and hotplug patches'
 arch=('x86_64')
@@ -40,7 +40,7 @@ sha256sums=('536c6c2d7c85c18b6c763f35a4e8070713b39b45cd5d0c911613b1985f9bd9b8'
             'b0f62a78f749ff3a104197c12b6d885352adcf35fb5ecf00c4cd4c51b4195e45'
             '607fa6d1cc79a6cee76dcbd2035078269b33d3a2db943ab4e0981cd4acd5da15'
             'ea282df2d5dcc85a402c084aba90e60b78df2af0be922d75ee068bf437c13f91'
-            'ad30cb0d31c86bcf4b4525e7882906caacf1df3769ac5203bd2747b343c109c1'
+            'fcf835dd697f53dc9458172a085fb2025ea720af5031052c54c9489b3bde21c1'
             'd507ad460af2f97a82ddea29ce28e03dab16ef997cbdf53a0a890c344ce05096'
             '3bfd672d6d38956d35a0673234704eb3cdf28ff345b0463c15aab0a21c147bcf'
             '6dc2f757334e4aed649087aa2dd345e1c5d768fe38a6fa1dda8ff4cd0cdc7ee3'
