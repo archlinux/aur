@@ -1,7 +1,7 @@
 # Maintainer: IO-ZetZor <swag100iq111@gmail.com>
 
 pkgname=visor
-pkgver=1.6.2
+pkgver=1.6.3
 pkgrel=1
 pkgdesc="A minimal, fast, graphical UEFI boot manager"
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,7 @@ optdepends=('sbctl: Secure Boot signing with sbctl'
             'python-numpy: VBG backgrounds (visor convert --vbg)')
 install=visor.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('338010a8d43ef4fb4cad8e47354f6382728fa98bda2913ffbd3fcda10a2e6802')
+sha256sums=('84a3070c96185acbdc020a96b683625c41c643a2cabd38c2032831c2071be54b')
 
 _dir="Visor-BootManager-$pkgver"
 
