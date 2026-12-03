@@ -1,0 +1,14 @@
+--- a/src/util/00-mesa-defaults.conf	2026-11-18 17:56:09.000000000 +0200
++++ b/src/util/00-mesa-defaults.conf	2026-12-03 18:31:46.103259782 +0200
+@@ -756,4 +756,11 @@
+             <option name="default_glsl_version" value="150" />
+         </application>
+     </device>
++
++    <device driver="nouveau">
++        <application name="Default">
++            <option name="mesa_glthread_driver" value="false" />
++            <option name="mesa_glthread_app_profile" value="0" />
++        </application>
++    </device>
+ </driconf>

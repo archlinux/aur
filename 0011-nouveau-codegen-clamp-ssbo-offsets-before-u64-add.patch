@@ -1,0 +1,120 @@
+--- a/src/gallium/drivers/nouveau/codegen/nv50_ir_lowering_nvc0.h	2026-11-18 17:56:09.000000000 +0200
++++ b/src/gallium/drivers/nouveau/codegen/nv50_ir_lowering_nvc0.h	2026-12-03 18:29:12.138105506 +0200
+@@ -149,6 +149,7 @@
+    void handleSharedATOM(Instruction *);
+    void handleSharedATOMNVE4(Instruction *);
+    void handleLDST(Instruction *);
++   void lowerMemoryBufferOp(Instruction *, Value *ind, Value *ptrOffset);
+    bool handleBUFQ(Instruction *);
+    void handlePIXLD(Instruction *);
+ 
+--- a/src/gallium/drivers/nouveau/codegen/nv50_ir_lowering_nvc0.cpp	2026-11-18 17:56:09.000000000 +0200
++++ b/src/gallium/drivers/nouveau/codegen/nv50_ir_lowering_nvc0.cpp	2026-12-03 18:29:14.558124689 +0200
+@@ -1685,32 +1685,7 @@
+       return true;
+    default:
+       assert(atom->src(0).getFile() == FILE_MEMORY_BUFFER);
+-      base = loadBufInfo64(ind, atom->getSrc(0)->reg.fileIndex * 16);
+-      assert(base->reg.size == 8);
+-      if (ptr)
+-         base = bld.mkOp2v(OP_ADD, TYPE_U64, base, base, ptr);
+-      assert(base->reg.size == 8);
+-      atom->setIndirect(0, 0, base);
+-      atom->getSrc(0)->reg.file = FILE_MEMORY_GLOBAL;
+-
+-      // Harden against out-of-bounds accesses
+-      Value *offset = bld.loadImm(NULL, atom->getSrc(0)->reg.data.offset + typeSizeof(atom->sType));
+-      Value *length = loadBufLength32(ind, atom->getSrc(0)->reg.fileIndex * 16);
+-      Value *pred = new_LValue(func, FILE_PREDICATE);
+-      if (ptr)
+-         bld.mkOp2(OP_ADD, TYPE_U32, offset, offset, ptr);
+-      bld.mkCmp(OP_SET, CC_GT, TYPE_U32, pred, TYPE_U32, offset, length);
+-      atom->setPredicate(CC_NOT_P, pred);
+-      if (atom->defExists(0)) {
+-         Value *zero, *dst = atom->getDef(0);
+-         atom->setDef(0, bld.getSSA());
+-
+-         bld.setPosition(atom, true);
+-         bld.mkMov((zero = bld.getSSA()), bld.mkImm(0))
+-            ->setPredicate(CC_P, pred);
+-         bld.mkOp2(OP_UNION, TYPE_U32, dst, atom->getDef(0), zero);
+-      }
+-
++      lowerMemoryBufferOp(atom, ind, ptr);
+       return true;
+    }
+    base =
+@@ -2879,33 +2854,47 @@
+       assert(prog->getType() == Program::TYPE_TESSELLATION_CONTROL);
+       i->op = OP_VFETCH;
+    } else if (i->src(0).getFile() == FILE_MEMORY_BUFFER) {
+-      Value *ind = i->getIndirect(0, 1);
+-      Value *ptr = loadBufInfo64(ind, i->getSrc(0)->reg.fileIndex * 16);
+-      // XXX come up with a way not to do this for EVERY little access but
+-      // rather to batch these up somehow. Unfortunately we've lost the
+-      // information about the field width by the time we get here.
+-      Value *offset = bld.loadImm(NULL, i->getSrc(0)->reg.data.offset + typeSizeof(i->sType));
+-      Value *length = loadBufLength32(ind, i->getSrc(0)->reg.fileIndex * 16);
+-      Value *pred = new_LValue(func, FILE_PREDICATE);
+-      if (i->src(0).isIndirect(0)) {
+-         bld.mkOp2(OP_ADD, TYPE_U64, ptr, ptr, i->getIndirect(0, 0));
+-         bld.mkOp2(OP_ADD, TYPE_U32, offset, offset, i->getIndirect(0, 0));
+-      }
+-      i->setIndirect(0, 1, NULL);
+-      i->setIndirect(0, 0, ptr);
+-      i->getSrc(0)->reg.file = FILE_MEMORY_GLOBAL;
+-      bld.mkCmp(OP_SET, CC_GT, TYPE_U32, pred, TYPE_U32, offset, length);
+-      i->setPredicate(CC_NOT_P, pred);
+-      if (i->defExists(0)) {
+-         Value *zero, *dst = i->getDef(0);
+-         uint8_t size = dst->reg.size;
+-         i->setDef(0, bld.getSSA(size));
++      lowerMemoryBufferOp(i, i->getIndirect(0, 1), i->getIndirect(0, 0));
++   }
++}
+ 
+-         bld.setPosition(i, true);
+-         bld.mkMov((zero = bld.getSSA(size)), bld.mkImm(0), i->dType)
+-            ->setPredicate(CC_P, pred);
+-         bld.mkOp2(OP_UNION, i->dType, dst, i->getDef(0), zero);
+-      }
++/* Clamp dynamic SSBO offsets without 32-bit wrap-around before forming the
++ * 64-bit global pointer so out-of-bounds accesses never trigger OOR_ADDR traps.
++ */
++void
++NVC0LoweringPass::lowerMemoryBufferOp(Instruction *i, Value *ind,
++                                      Value *ptrOffset)
++{
++   Value *ptr = loadBufInfo64(ind, i->getSrc(0)->reg.fileIndex * 16);
++   Value *length = loadBufLength32(ind, i->getSrc(0)->reg.fileIndex * 16);
++   Value *end = bld.loadImm(NULL, (uint32_t)i->getSrc(0)->reg.data.offset +
++                                     typeSizeof(i->sType));
++   Value *pred = new_LValue(func, FILE_PREDICATE);
++
++   bld.mkCmp(OP_SET, CC_LT, TYPE_U32, pred, TYPE_U32, length, end);
++   if (ptrOffset) {
++      Value *maxOff = bld.mkOp2v(OP_SUB, TYPE_U32, bld.getSSA(), length, end);
++      bld.mkCmp(OP_SET_OR, CC_GT, TYPE_U32, pred, TYPE_U32,
++                ptrOffset, maxOff, pred);
++      Value *clampedOff =
++         bld.mkOp2v(OP_MIN, TYPE_U32, bld.getSSA(), ptrOffset, maxOff);
++      ptr = bld.mkOp2v(OP_ADD, TYPE_U64, ptr, ptr, clampedOff);
++   }
++
++   i->setIndirect(0, 1, NULL);
++   i->setIndirect(0, 0, ptr);
++   i->getSrc(0)->reg.file = FILE_MEMORY_GLOBAL;
++   i->setPredicate(CC_NOT_P, pred);
++
++   if (i->defExists(0)) {
++      Value *zero, *dst = i->getDef(0);
++      uint8_t size = dst->reg.size;
++      i->setDef(0, bld.getSSA(size));
++
++      bld.setPosition(i, true);
++      bld.mkMov((zero = bld.getSSA(size)), bld.mkImm(0), i->dType)
++         ->setPredicate(CC_P, pred);
++      bld.mkOp2(OP_UNION, i->dType, dst, i->getDef(0), zero);
+    }
+ }
+ 
