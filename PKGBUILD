@@ -5,8 +5,8 @@ pkgname=dupster
 pkgdesc="Fast duplicate file finder with interactive TUI"
 
 pkgver=0.2.0
-pkgrel=2
-_pkgvername=v${pkgver}-rc.${pkgrel}
+pkgrel=3
+_pkgvername=v${pkgver}
 
 license=('Apache-2.0')
 arch=('any')
@@ -20,16 +20,16 @@ makedepends=('python-setuptools' 'python-wheel' 'python-build' 'python-installer
 depends=('python' 'python-rich' 'python-textual' 'python-typer')
 
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${_pkgvername}.tar.gz")
-sha256sums=('3d8fe0df99cb822016815336acf280b16db4b00edc43c5d34d7574610f844687')
+sha256sums=('b280a27d4965d331b819af35a444cdff9b562d372cf460f4b556e940c5c6c833')
 
 build() {
-    cd ${srcdir}/${pkgname}-${pkgver}*/
+    cd "${srcdir}/${pkgname}-${pkgver}/"
 
     python -m build --wheel --no-isolation
 }
 
 package() {
-    cd ${srcdir}/${pkgname}-${pkgver}*/
+    cd "${srcdir}/${pkgname}-${pkgver}/"
 
     python -m installer --destdir="${pkgdir}" dist/*.whl
 
