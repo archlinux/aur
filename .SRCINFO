@@ -1,6 +1,6 @@
 pkgbase = vleer-nightly-bin
 	pkgdesc = Music, but without the subscription (nightly build)
-	pkgver = 0.3.0_nightly.20261203.465
+	pkgver = 0.2.1_nightly.20261203.466
 	pkgrel = 1
 	url = https://vleer.app
 	arch = x86_64
@@ -21,13 +21,13 @@ pkgbase = vleer-nightly-bin
 	conflicts = vleer-git
 	options = !strip
 	options = !debug
-	source_x86_64 = https://cdn.vleer.app/nightly/Vleer-0.3.0-nightly.20261203.465-x86_64.tar.gz
-	source_x86_64 = https://cdn.vleer.app/nightly/Vleer-0.3.0-nightly.20261203.465-x86_64.tar.gz.minisig
-	sha256sums_x86_64 = b1ffc18dddab942bca051ff276044bf3abdc169b5c6bf91791266dce98bc209b
+	source_x86_64 = https://cdn.vleer.app/nightly/Vleer-0.2.1-nightly.20261203.466-x86_64.tar.gz
+	source_x86_64 = https://cdn.vleer.app/nightly/Vleer-0.2.1-nightly.20261203.466-x86_64.tar.gz.minisig
+	sha256sums_x86_64 = adf5a8ebcf03e0f5e9451712fe07d79e7d219b862ccbfd5738cf4433a794c0be
 	sha256sums_x86_64 = SKIP
-	source_aarch64 = https://cdn.vleer.app/nightly/Vleer-0.3.0-nightly.20261203.465-aarch64.tar.gz
-	source_aarch64 = https://cdn.vleer.app/nightly/Vleer-0.3.0-nightly.20261203.465-aarch64.tar.gz.minisig
-	sha256sums_aarch64 = 0f4ad64aef65cb20ddf6c91b58ec90bbd75f54a2bbc1ae8e29d52b1a233546f9
+	source_aarch64 = https://cdn.vleer.app/nightly/Vleer-0.2.1-nightly.20261203.466-aarch64.tar.gz
+	source_aarch64 = https://cdn.vleer.app/nightly/Vleer-0.2.1-nightly.20261203.466-aarch64.tar.gz.minisig
+	sha256sums_aarch64 = 67f03dad3348928d01edaffc27e301b267552c43ecaf6af5398358f6c0783e30
 	sha256sums_aarch64 = SKIP
 
 pkgname = vleer-nightly-bin
