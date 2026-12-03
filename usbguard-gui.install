@@ -9,9 +9,9 @@ post_install() {
     RESET=$(tput sgr0)
 
     printf "\n%s%sWARN:%s\tUSBGuard started without a policy %sblocks%s every USB device, including your keyboard and mouse.\n" "$BOLD" "$YELLOW" "$RESET" "$BOLD" "$RESET"
-    printf "\tAlways generate a policy that allows what is connected right now first.\n"
+    printf "\tAlways generate a policy that allows what is connected right now first.\n\n"
 
-    printf "\n%s\tsudo sh -c 'umask 077; usbguard generate-policy > /etc/usbguard/rules.conf'%s\n" "$CODE_BG" "$RESET"
+    printf "%s\tsudo sh -c 'umask 077; usbguard generate-policy > /etc/usbguard/rules.conf'%s\n" "$CODE_BG" "$RESET"
     printf "%s\tsudo systemctl enable --now usbguard.service usbguard-dbus.service%s\n" "$CODE_BG" "$RESET"
 
     printf '\n\t\e]8;;%s\e\\%s%s%s%s\e]8;;\e\\\n\n' "${TUTORIAL}" "$BLUE" "$UNDERLINE" "${TUTORIAL}" "$RESET"
