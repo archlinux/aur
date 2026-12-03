@@ -17,6 +17,8 @@ optdepends=(
   'vulkan-icd-loader: Vulkan GPU hardware acceleration'
   'intel-compute-runtime: Intel Iris Xe / Arc GPU OpenVINO acceleration'
   'libayatana-appindicator: System tray indicator support'
+  'xdg-desktop-portal: Native desktop portal file and folder picker dialogs'
+  'zenity: Fallback file and folder picker dialogs when xdg-desktop-portal is unavailable'
   'ffmpeg: System FFmpeg utilities (if configured to use system binary)'
 )
 provides=('whisper-desktop')
