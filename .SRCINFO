@@ -1,0 +1,23 @@
+pkgbase = granit
+	pkgdesc = Terminal-based Markdown knowledge manager
+	pkgver = 2026.09.22
+	pkgrel = 1
+	url = https://github.com/Artaeon/granit
+	arch = x86_64
+	license = MIT
+	makedepends = git
+	makedepends = go
+	depends = glibc
+	optdepends = aspell: spell checking
+	optdepends = git: vault history and synchronization
+	optdepends = hunspell: alternative spell checker
+	optdepends = ollama: local AI provider
+	optdepends = pandoc: document export
+	optdepends = wl-clipboard: clipboard integration on Wayland
+	optdepends = xclip: clipboard integration on X11
+	optdepends = xdg-utils: open external files and links
+	optdepends = xsel: alternative clipboard integration on X11
+	source = git+https://github.com/Artaeon/granit.git#tag=v2026.09.22
+	sha256sums = 70aa17efa7c3fe25180d10a82602a01a34f0165a3b1e47c4f486b2419fa0f042
+
+pkgname = granit
