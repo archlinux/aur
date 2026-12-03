@@ -3,7 +3,7 @@
 # Contributor: Igor Moura <hi@igor.mp>
 
 pkgname=freecad-appimage
-pkgver=1.1.4
+pkgver=26.3
 pkgrel=1
 pkgdesc="A general purpose 3D CAD modeler (AppImage version)"
 arch=('x86_64')
@@ -14,10 +14,10 @@ provides=('freecad')
 conflicts=('freecad')
 options=('!strip')
 noextract=("freecad-${pkgver}.AppImage")
-source=("freecad-${pkgver}.AppImage::https://github.com/FreeCAD/FreeCAD/releases/download/${pkgver}/FreeCAD_${pkgver}-Linux-x86_64-py311.AppImage"
+source=("freecad-${pkgver}.AppImage::https://github.com/FreeCAD/FreeCAD/releases/download/${pkgver}/FreeCAD_${pkgver}-Linux-x86_64.AppImage"
         "freecad.sh"
         "freecad-desktop.patch")
-sha256sums=('f6dc6ba676e5ac96a565ebc8d657232f94c6158e85b4352141bd1a46f6b43434'
+sha256sums=('e2028091b1e4168ce75f62f49e9a6694932f7865911a712efed1368ee96c39b2'
             '0c5e634ad825f6eba37151fd1a12e496772874caad587fb009aa391984b87674'
             'cf10eea11569a6799da888de9484d6e24021d805c8344075504a07d8f8331dfe')
 
