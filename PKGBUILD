@@ -2,7 +2,7 @@
 # Maintainer: Eric Lee <well dot dragonfly dot aaww at mask dot me>
 
 pkgname=grok-build-bin
-pkgver=1.0.98
+pkgver=1.0.100
 pkgrel=1
 pkgdesc="SpaceXAI's coding agent harness and TUI. Fullscreen, mouse interactive, extensible."
 arch=(
@@ -24,12 +24,10 @@ source=(
   "requirements.toml"
 )
 
-b2sums_x86_64=('cd130746ef1b49b0cdf898474673ba71f6e201faffc73d541bd12f1ebc679abceb122914304dc35664ecdd53161857bf76f1678b7829762531aaf1ae65f5bebc')
-b2sums_aarch64=('b7cdb867869a76349d172ff09d85f703f50bca9dc7c2bac7afa3935df615321e751f36315a6255006d7503534fcbbd65ea0e65a07b81b6bfc0a77490b9e04d17')
-b2sums=(
-  'd71170807c24118616aa2c4a1c2927bd4408ed6a7694bb02ad007aa5fad8939d42f586d576c1fd3d4e505e0eeb715443cdadcf268750807c860eb28c23ba53fa'
-  '37b586af90c67f7a8cfb778d3408d60c87f81cd5aff6c52ed8e091c741446543f5aaecf773160f4cf29005bded1c653f2e62868b851e9470914dded3e585c58e'
-)
+b2sums=('d71170807c24118616aa2c4a1c2927bd4408ed6a7694bb02ad007aa5fad8939d42f586d576c1fd3d4e505e0eeb715443cdadcf268750807c860eb28c23ba53fa'
+        '37b586af90c67f7a8cfb778d3408d60c87f81cd5aff6c52ed8e091c741446543f5aaecf773160f4cf29005bded1c653f2e62868b851e9470914dded3e585c58e')
+b2sums_x86_64=('2b863b2c101ac31d1ab3671806650f1a6e10c05f1d1f065d30e21fb1057f850fef9df38d34e805fa5ad3da6f255bd2c8b0b6a657a1ac2334a42cb9fd4fac1034')
+b2sums_aarch64=('42c43255effe2e48ce8a192870df5d142e027810f0a8110bbacf3c061d4a581de86d98662a9d8aae327cf6f0c845472ccb9c2e77f2b6d1be23b960bde98845b4')
 
 # TODO default "ultra" sandbox -> https://docs.x.ai/build/features/sandbox
 # TODO restrict with explicit local grok user
