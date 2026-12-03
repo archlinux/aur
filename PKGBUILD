@@ -1,6 +1,6 @@
 # Maintainer: Huipeng <cheng.huipeng@outlook.com>
 pkgname=qodercli-bin
-pkgver=1.1.102
+pkgver=1.1.105
 pkgrel=1
 pkgdesc="Qoder Agentic CLI - Advanced AI coding agent from Alibaba"
 arch=('x86_64' 'aarch64')
@@ -20,30 +20,36 @@ source=(
 
 # Binary tarballs from manifest
 # https://download.qoder.com/qodercli/channels/manifest.json
-# We include a local LICENSE file (from https://qoder.com/product-service)
+# Keep the packaged terms separate from the licenses in the release archives.
 source_x86_64=(
-  "qodercli_1.1.102_linux_amd64.tar.gz::https://qoder-ide.oss-accelerate.aliyuncs.com/qodercli/releases/1.1.102/qodercli-linux-x64.tar.gz"
+  "qodercli_1.1.105_linux_amd64.tar.gz::https://qoder-ide.oss-accelerate.aliyuncs.com/qodercli/releases/1.1.105/qodercli-linux-x64.tar.gz"
 )
 source_aarch64=(
-  "qodercli_1.1.102_linux_arm64.tar.gz::https://qoder-ide.oss-accelerate.aliyuncs.com/qodercli/releases/1.1.102/qodercli-linux-arm64.tar.gz"
+  "qodercli_1.1.105_linux_arm64.tar.gz::https://qoder-ide.oss-accelerate.aliyuncs.com/qodercli/releases/1.1.105/qodercli-linux-arm64.tar.gz"
 )
 
-sha256sums=('0a87256ec40856b51e86da0a60fb3c33039847d63d402ba141c5f2a217958ef0'
-             'SKIP'
-             'SKIP'
-             'SKIP')
-sha256sums_x86_64=('dc3c3c24acd6af1d3e4e7c3665cdc5ed87821635267bba9abf80e95dfc9047d1')
-sha256sums_aarch64=('b5e2ab9536455b9a5638e6826f1a016900fa485481c9db77aba089dd99feaa13')
+sha256sums=('2fc59a5c9be4074cb665ea28ce8a5c860e993d2be7ce481e69e53f6d6b21d715'
+             '05b097294908488635eff0341aed7a407dd93cf203ad6998958f28e6662b26f8'
+             '505cca9ba52739c92cc387f427e02ca38a24f56f0b30e230ccae12493b7bd842'
+             '5d48e4a87858cc4e7a18e8396fbd7a1f03d3f043a532f301662ebba54d74af86')
+sha256sums_x86_64=('b54ec5ae2d25cb07d1b0f3b99617cb9a091e91616c206ea391cec8a7dbd6454d')
+sha256sums_aarch64=('3da5edfd873a1dfcc546167efe0223d7cc876ae73aa9ec8063552b6c018943dd')
+
+noextract=("${source_x86_64[0]%%::*}" "${source_aarch64[0]%%::*}")
+
+prepare() {
+  local -n sources="source_${CARCH}"
+  mkdir -p "$srcdir/release"
+  tar -xzf "$srcdir/${sources[0]%%::*}" -C "$srcdir/release" \
+    ./qodercli ./LICENSE ./NOTICE ./THIRD-PARTY-LICENSES ./PDF-THIRD-PARTY-NOTICES.txt
+}
 
 package() {
-  # Find the extracted qodercli binary and install
-  local bin
-  bin="$(find "$srcdir" -type f -name qodercli -print -quit)"
-  install -Dm755 "$bin" "$pkgdir/usr/bin/qodercli"
-
-  # Install the LICENSE we downloaded
-  install -Dm644 "$srcdir/LICENSE" \
-    "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  local licenses="$pkgdir/usr/share/licenses/$pkgname"
+  install -Dm755 "$srcdir/release/qodercli" "$pkgdir/usr/bin/qodercli"
+  install -Dm644 "$srcdir/LICENSE" "$licenses/LICENSE"
+  install -m644 "$srcdir/release/LICENSE" "$licenses/LICENSE.upstream"
+  install -m644 -t "$licenses" "$srcdir/release/"{NOTICE,THIRD-PARTY-LICENSES,PDF-THIRD-PARTY-NOTICES.txt}
 
   # Install shell completions
   install -Dm644 "$srcdir/qodercli.bash" \
