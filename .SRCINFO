@@ -1,6 +1,6 @@
 pkgbase = truehdd-bin
 	pkgdesc = Inspect and decode Dolby TrueHD bitstreams
-	pkgver = 0.7.0
+	pkgver = 0.7.1
 	pkgrel = 1
 	url = https://github.com/truehdd/truehdd
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = truehdd-bin
 	provides = truehdd
 	conflicts = truehdd
 	options = !debug
-	source_x86_64 = truehdd-bin-0.7.0-x86_64.tar.gz::https://github.com/truehdd/truehdd/releases/download/0.7.0/truehdd-0.7.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 3fe43a0b917f636c70fe9e96bcffa45ca09a68243c9d38c34728606c20dee487
-	source_aarch64 = truehdd-bin-0.7.0-aarch64.tar.gz::https://github.com/truehdd/truehdd/releases/download/0.7.0/truehdd-0.7.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 11a6e771a9b5bcfc560149623cd9d909e2c0963aa7853697858dae0d6cddb722
+	source_x86_64 = truehdd-bin-0.7.1-x86_64.tar.gz::https://github.com/truehdd/truehdd/releases/download/0.7.1/truehdd-0.7.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = f342f42b506657da56462854ad5ae827b850084c66dd49bb1d737571f109e112
+	source_aarch64 = truehdd-bin-0.7.1-aarch64.tar.gz::https://github.com/truehdd/truehdd/releases/download/0.7.1/truehdd-0.7.1-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = eabf4a204d001ee11b62bec22dee4a19e662cba34a690e4a3ef4fca83657f3e8
 
 pkgname = truehdd-bin
