@@ -1,11 +1,18 @@
 -------------------------------------------------------
  Changelog    : ssl-mgr
- Tags         : 8.0.1 ➙ 8.2.0
-              : 2026-09-06 ➙ 2026-12-02
+ Tags         : 8.0.1 ➙ 8.3.0
+              : 2026-09-06 ➙ 2026-12-03
               : 6 tags. See Docs for full changelog
 -------------------------------------------------------
 
- 2026-12-02   : 8.2.0
+ 2026-12-03   : 8.3.0
+              - **8.3.0 : No More Diffie-Hellman**
+                * sslm-dhparm has been removed as it is no longer needed.
+            
+                  - Finite Field Diffie Hellman (which replaced earlier DH) as is now also deprecated.
+                  - See `RFC 10015 <https://www.rfc-editor.org/info/rfc10015/>`_
+
+ 2026-12-02   : 8.2.0, origin/master
               - **8.2.0**
                 * Drop support for legacy DSA. New versions of cryptography are deprecating it.
                   This was only being used to parse legacy certs.
@@ -15,7 +22,7 @@
                   CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release.
                   Use a more modern signature algorithm.
 
- 2026-10-07   : 8.0.2, origin/master
+ 2026-10-07   : 8.0.2
               - **8.0.2**
                 * Documentation available on readthedocs https://ssl-mgr.readthedocs.io
 
