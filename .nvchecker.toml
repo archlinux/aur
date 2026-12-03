@@ -1,0 +1,6 @@
+[grantleetheme5]
+source = "git"
+git = "https://invent.kde.org/pim/grantleetheme.git"
+prefix = "v"
+use_max_tag = true
+include_regex = 'v23\.08\.[0-9]+'
