@@ -1,7 +1,7 @@
 # Maintainer: Raphael Nestler (rnestler) <raphael.nestler@gmail.com>
 
 pkgname=nctl
-pkgver=1.23.0
+pkgver=1.24.0
 pkgrel=1
 pkgdesc="A CLI tool to interact with Nine API resources."
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('Apache-2.0')
 makedepends=('go')
 
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/ninech/nctl/archive/v${pkgver}.tar.gz")
-sha256sums=('97bf6bcdb4a2589d259656fe1e057efc62b0dfd650aaa7b7962d85a05b83f9d4')
+sha256sums=('f04d3a06332fab2869a42bd66c200147679397b50287c825c9ba5c8a9dddff8d')
 
 prepare() {
   cd "$pkgname-$pkgver"
