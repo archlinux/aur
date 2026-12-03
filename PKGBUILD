@@ -4,13 +4,13 @@
 # package is the PKGBUILD at the repo root; this one exists so Arch users get updates
 # through pacman without rebuilding electron.
 #
-# pkgver and both hashes are rewritten from the published assets by
-# packaging/ci-arch-prepare.sh, so all three stay placeholders here. This file is never built
-# as committed, only after CI has filled it in. To build it by hand: set pkgver, run `updpkgsums`.
+# pkgver and both hashes are rewritten by packaging/ci-arch-prepare.sh, so all three stay
+# placeholders here. This file is never built as committed, only after CI has filled it in. To
+# build it by hand: copy the root frenfoil.desktop beside it, set pkgver, run `updpkgsums`.
 
 pkgname=frenfoil-bin
 _pkgname=frenfoil
-pkgver=0.63.10
+pkgver=0.63.12
 pkgrel=1
 pkgdesc='e2e-only messenger on its own protocol, post-quantum'
 arch=('x86_64')
@@ -23,15 +23,15 @@ conflicts=("$_pkgname")
 options=('!strip' '!debug')
 
 _relbase="${url}/releases/download/v${pkgver}"
-_rawbase="${url}/raw/tag/v${pkgver}"
 
-# The .desktop file is fetched from the tag rather than embedded here so it stays a single
-# source of truth with the root PKGBUILD's copy.
+# The .desktop file ships beside this PKGBUILD (and with it to the AUR), copied from the root one
+# by ci-arch-prepare.sh so that stays the single source of truth. It used to be fetched from the
+# tag's raw URL, which an anonymous client gets a login page from (#2667).
 source=("${_pkgname}-${pkgver}-linux-x64.zip::${_relbase}/${_pkgname}-${pkgver}-linux-x64.zip"
-        "${_pkgname}-${pkgver}.desktop::${_rawbase}/${_pkgname}.desktop")
+        "${_pkgname}.desktop")
 # Placeholders, not SKIP: an unverified download is worse than a build that refuses to start.
 # CI substitutes the real hashes; building this dir by hand fails until `updpkgsums` is run.
-sha256sums=('77b4bbbfb840ffc782ecdde0b8e35f9249184fa0e61e822389da966bf651645f' '8142a5f1117c646af8dd0fb4affc02e8cfca023f53fe1c4b91b5c68fa47b1013')
+sha256sums=('a9a85e84adbacc33e65f9899ce1d9e4fe321233067701989a9701929a9a4754b' '8142a5f1117c646af8dd0fb4affc02e8cfca023f53fe1c4b91b5c68fa47b1013')
 
 package() {
 	install -dm755 "$pkgdir/opt/$_pkgname"
@@ -43,7 +43,7 @@ package() {
 	install -dm755 "$pkgdir/usr/bin"
 	ln -s "/opt/$_pkgname/$_pkgname" "$pkgdir/usr/bin/$_pkgname"
 
-	install -Dm644 "${_pkgname}-${pkgver}.desktop" \
+	install -Dm644 "${_pkgname}.desktop" \
 		"$pkgdir/usr/share/applications/$_pkgname.desktop"
 	install -Dm644 "$pkgdir/opt/$_pkgname/resources/app/LICENSE" \
 		"$pkgdir/usr/share/licenses/$pkgname/LICENSE"

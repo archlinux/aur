@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Frenly
+GenericName=Instant Messenger
+Comment=e2e-only messenger on its own protocol, post-quantum
+Exec=frenfoil
+Icon=frenfoil
+Type=Application
+Categories=Network;InstantMessaging;
