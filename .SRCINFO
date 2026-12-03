@@ -1,6 +1,6 @@
 pkgbase = anirust-bin
 	pkgdesc = Desktop client for Anixart with an mpv player (prebuilt)
-	pkgver = 1.1.6
+	pkgver = 1.1.7
 	pkgrel = 1
 	url = https://github.com/mrFrok/AniRust
 	arch = x86_64
@@ -20,17 +20,17 @@ pkgbase = anirust-bin
 	optdepends = xdg-desktop-portal: desktop file chooser
 	optdepends = gnome-keyring: store the Anixart session token
 	optdepends = vapoursynth: frame generation on x86_64
-	provides = anirust=1.1.6
+	provides = anirust=1.1.7
 	conflicts = anirust
 	options = !strip
 	options = !debug
-	source = anirust-bin-1.1.6.desktop::https://raw.githubusercontent.com/mrFrok/AniRust/v1.1.6/packaging/linux/io.github.mrfrok.AniRust.desktop
-	source = anirust-bin-1.1.6.metainfo.xml::https://raw.githubusercontent.com/mrFrok/AniRust/v1.1.6/packaging/linux/io.github.mrfrok.AniRust.metainfo.xml
+	source = anirust-bin-1.1.7.desktop::https://raw.githubusercontent.com/mrFrok/AniRust/v1.1.7/packaging/linux/io.github.mrfrok.AniRust.desktop
+	source = anirust-bin-1.1.7.metainfo.xml::https://raw.githubusercontent.com/mrFrok/AniRust/v1.1.7/packaging/linux/io.github.mrfrok.AniRust.metainfo.xml
 	sha256sums = 5ec162600363123a4fa2b624308b4ef6baa7e6e5457671daa7d844c6360d1f1c
-	sha256sums = defe64517d5f67d2649d1cd2432d014fc49ffa67329af0fc868d4a3d255f19b3
-	source_x86_64 = https://github.com/mrFrok/AniRust/releases/download/v1.1.6/anirust-1.1.6-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 81b8be2dd3435126e1e9a7c96fb0e1ba181f5ba43b7461061b3dd8f0752eadf5
-	source_aarch64 = https://github.com/mrFrok/AniRust/releases/download/v1.1.6/anirust-1.1.6-linux-aarch64.tar.gz
-	sha256sums_aarch64 = f13d15836d16d1b73a23dad278a1435f2d5e3e12ba77bc4591d126cc3aa8c023
+	sha256sums = d31607e995a5194f71664e91f8be122f92cec1cba264ebc2285b33b8c61e0bc4
+	source_x86_64 = https://github.com/mrFrok/AniRust/releases/download/v1.1.7/anirust-1.1.7-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 96b8d3d4d45269c315624c0d2ece023d6e0ba8a75a6b398a6d3fca9e7e6327cb
+	source_aarch64 = https://github.com/mrFrok/AniRust/releases/download/v1.1.7/anirust-1.1.7-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 8c0e3cc9f7b47c997efb502e6b0726d160d09cc9eca68948c72bc25f24400431
 
 pkgname = anirust-bin
