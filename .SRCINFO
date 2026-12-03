@@ -1,6 +1,6 @@
 pkgbase = btmux-bin
 	pkgdesc = A browser-based terminal manager with tmux-inspired UI
-	pkgver = 0.0.230
+	pkgver = 0.0.233
 	pkgrel = 1
 	url = https://github.com/buntec/btmux
 	arch = x86_64
@@ -12,13 +12,13 @@ pkgbase = btmux-bin
 	provides = btmux
 	conflicts = btmux
 	options = !strip
-	source = README-0.0.230.md::https://raw.githubusercontent.com/buntec/btmux/v0.0.230/README.md
-	source = LICENSE-0.0.230::https://raw.githubusercontent.com/buntec/btmux/v0.0.230/LICENSE
+	source = README-0.0.233.md::https://raw.githubusercontent.com/buntec/btmux/v0.0.233/README.md
+	source = LICENSE-0.0.233::https://raw.githubusercontent.com/buntec/btmux/v0.0.233/LICENSE
 	sha256sums = e2e06eed814de72abc4ba245aa8a8d7e6d505c5382ee69ad967a9b46fd9d6560
 	sha256sums = 6767451d6f8834c148d0403d2a55fde5d5b70984059d28fe1c614ec8f08a3250
-	source_x86_64 = btmux-x86_64-0.0.230::https://github.com/buntec/btmux/releases/download/v0.0.230/btmux-x86_64-unknown-linux-gnu
-	sha256sums_x86_64 = ed0c6eb9c86058334a47b4c7066203e27be8c742351d598494a08bc948197f67
-	source_aarch64 = btmux-aarch64-0.0.230::https://github.com/buntec/btmux/releases/download/v0.0.230/btmux-aarch64-unknown-linux-gnu
-	sha256sums_aarch64 = 2bbba3a5b20d53a49d3bef4bca737712781bd1aa46530d0b72a8b38c47d3182d
+	source_x86_64 = btmux-x86_64-0.0.233::https://github.com/buntec/btmux/releases/download/v0.0.233/btmux-x86_64-unknown-linux-gnu
+	sha256sums_x86_64 = e6e677e563fe1152b295ca6238ba2306b19619c9b97efa943d8b69690849c56a
+	source_aarch64 = btmux-aarch64-0.0.233::https://github.com/buntec/btmux/releases/download/v0.0.233/btmux-aarch64-unknown-linux-gnu
+	sha256sums_aarch64 = dcfc0860bdf2d46593c7ff92fb6eddec1b3feef6d826876f5c31a9aa5780675e
 
 pkgname = btmux-bin
