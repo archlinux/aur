@@ -1,7 +1,7 @@
 pkgbase = cronopete-bin
 	pkgdesc = A graphical backup utility based on Apple Time Machine idea.
 	pkgver = 5.2.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.rastersoft.com/programas/cronopete.html
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -13,6 +13,7 @@ pkgbase = cronopete-bin
 	depends = libgee
 	depends = libnotify
 	depends = rsync
+	depends = sshpass
 	depends = udisks2
 	provides = cronopete
 	conflicts = cronopete
