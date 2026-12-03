@@ -1,7 +1,7 @@
 # Maintainer: Remco Stoeten <remcostoeten@hotmail.com>
 
 pkgname=kuizer
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc='Keyboard-driven PC cleaner with deep cleanup of developer files, terminal UI and desktop app'
 arch=('x86_64' 'aarch64')
@@ -27,7 +27,7 @@ optdepends=(
 )
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/remcostoeten/kuizer/archive/v$pkgver.tar.gz")
-sha256sums=('738dffedc4709c63e4ff0245d3322ea3ec9ce445997559e16bb7a8c4f855dbe5')
+sha256sums=('4d8a98c927695ab34ae1969812bb6670a5d00b0664539dd33faea02014d88e08')
 
 _generate() {
   local exe=$1
