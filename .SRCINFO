@@ -20,7 +20,6 @@ pkgbase = kwin-effects-better-blur-dx-x11-git
 	depends = kwin-x11
 	provides = kwin-effects-better-blur-dx-x11
 	conflicts = kwin-effects-better-blur-dx-x11
-	conflicts = kwin-effects-forceblur
 	source = kwin-effects-better-blur-dx-x11-git::git+https://github.com/xarblu/kwin-effects-better-blur-dx.git
 	sha256sums = SKIP
 

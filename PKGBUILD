@@ -8,7 +8,7 @@ arch=('x86_64')
 url="https://github.com/xarblu/kwin-effects-better-blur-dx"
 license=(GPL-3.0-or-later)
 depends=(kio knotifications kcrash kglobalaccel kcmutils libepoxy kwin-x11)
-conflicts=("${pkgname%-git}" "kwin-effects-forceblur")
+conflicts=("${pkgname%-git}")
 provides=("${pkgname%-git}")
 makedepends=(cmake git extra-cmake-modules qt6-tools kwin-x11)
 source=("$pkgname::git+${url}.git")
@@ -29,7 +29,7 @@ build() {
         -W no-dev
         -D CMAKE_BUILD_TYPE=None
         -D CMAKE_INSTALL_PREFIX=/usr
-        -D BETTERBLUR_X11=ON
+        -D BBDX_X11=ON
     )
 
     cmake "${_cmake_args[@]}"
