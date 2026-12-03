@@ -1,6 +1,6 @@
 pkgbase = manis-bin
 	pkgdesc = GPUI desktop workbench for policy-based proxy routing
-	pkgver = 0.1.245
+	pkgver = 0.1.246
 	pkgrel = 1
 	url = https://github.com/kaigedong/Manis
 	install = manis.install
@@ -21,11 +21,11 @@ pkgbase = manis-bin
 	depends = polkit
 	depends = vulkan-icd-loader
 	depends = wayland
-	provides = manis=0.1.245
+	provides = manis=0.1.246
 	conflicts = manis
 	options = !debug
 	options = !strip
-	source_x86_64 = manis-0.1.245-1-x86_64.pkg.tar.zst::https://github.com/kaigedong/Manis/releases/download/build-0.1.245/manis-0.1.245-1-x86_64.pkg.tar.zst
-	sha256sums_x86_64 = c2278b0bc8d1fb48879cf34dd9357aa6723c63f36da9e72d0c91397e4dd37f8c
+	source_x86_64 = manis-0.1.246-1-x86_64.pkg.tar.zst::https://github.com/kaigedong/Manis/releases/download/build-0.1.246/manis-0.1.246-1-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = 16bcd93845a5e402e40212ad0f71f2020706c67e8b6da143d5ffe4683c52de77
 
 pkgname = manis-bin
