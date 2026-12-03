@@ -2,7 +2,7 @@
 
 _pkgname=vite-plus
 pkgname=${_pkgname}
-pkgver=1.8.0
+pkgver=1.9.0
 pkgrel=1
 pkgdesc="The Unified Toolchain for the Web"
 arch=("x86_64" "aarch64")
@@ -21,8 +21,8 @@ source=(
   "${pkgname}-${pkgver}.tar.gz::https://github.com/voidzero-dev/vite-plus/archive/refs/tags/v${pkgver}.tar.gz"
   "vite-plus-js-${pkgver}.tgz::https://registry.npmjs.org/vite-plus/-/vite-plus-${pkgver}.tgz"
 )
-sha256sums=('f4ed3acae98b31d2be0bd29f2ccfd61e24dfeb1f03166be22946f48d72c904ce'
-            '1c6ad8b822df0a17f8d606b2fb58f8afff93a3f11d85fe0c84ec6ca5ec81dd72')
+sha256sums=('238a181c6fd13a076c209e0ed670f8f083d5dbd109fe6f53a675ea4f2bc1ad61'
+            'd43dfb13778915267628a0ebb9d248a285c9bc8561b22fcb2f6cb5c2cca95b55')
 
 install=vite-plus.install
 
