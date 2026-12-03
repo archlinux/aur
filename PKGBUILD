@@ -5,7 +5,7 @@
 # Contributor: hexchain <i@hexchain.org>
 
 pkgname=mercurygram-desktop-git
-pkgver=7.3.2.1.r0.g3b099de
+pkgver=7.4.7.1.r0.g5bb3809
 pkgrel=1
 pkgdesc='Privacy-focused Telegram Desktop fork'
 arch=('x86_64')
