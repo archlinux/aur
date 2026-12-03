@@ -1,7 +1,7 @@
 # Maintainer: Hao Long <aur@esd.cc>
 
 pkgname=terminal-to-html
-pkgver=3.17.3
+pkgver=3.18.0
 pkgrel=1
 pkgdesc="Converts arbitrary shell output (with ANSI) into beautifully rendered HTML"
 arch=("x86_64" "i686")
@@ -12,7 +12,7 @@ conflicts=('terminal-to-html')
 depends=('glibc')
 makedepends=('go')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-b2sums=('1a7c93ddff2923ef84463f22bf82438e39d230760e75321394baa5d813ca241a19d33439206681f578a1bf4ab20e3b789850feda45db9137764722fcd02c4f17')
+b2sums=('386b283d6c046108a5026c8efb8e79e3be5b6ef9725bc7a44200ee5b0e1fe77a7cf60f02d73f7c06e29f438b25c115db18605e3c5cca8fd78ea1e77c39d40ada')
 
 build() {
   cd ${pkgname}-${pkgver}
