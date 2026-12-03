@@ -9,9 +9,8 @@ arch=('x86_64')
 license=('Apache-2.0')
 makedepends=('git' 'cargo' 'clang')
 depends=(libxcb pango cairo libxkbcommon libxkbcommon-x11 fontconfig glib2)
-source=("$pkgname::git+$url#tag=v${pkgver}?signed")
-sha256sums=(SKIP)
-validpgpkeys=(D47AF080A89B17BA083053B68DFE60B7327D52D6) # routakone
+source=("$pkgname::git+$url#tag=v${pkgver}")
+sha256sums=('0d6589b1703ffd237bbdac64a30a65a55dbf1a49cc89af7eba1b017b90a8e094')
 options=(strip)
 
 prepare() {
