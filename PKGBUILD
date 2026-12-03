@@ -1,7 +1,7 @@
 # Maintainer: pparaxan <xxdr@duck.com>
 pkgname="dawn-bin"
-pkgver=20261130.202036
-_revision=0f88ff9bbaa18dd32720943eb31cbc91d5f8df0b
+pkgver=20261201.210833
+_revision=55d0e94a63fa660f155e43702e4671d2e625346d
 pkgrel=1
 pkgdesc="Google's open-source and native cross-platform implementation of WebGPU."
 arch=("x86_64")
@@ -11,7 +11,7 @@ provides=("dawn" "tint")
 conflicts=("tint")
 options=("staticlibs")
 source=("Dawn-${_revision}-ubuntu-latest-Release.tar.gz::https://github.com/google/dawn/releases/download/v${pkgver}/Dawn-${_revision}-ubuntu-latest-Release.tar.gz")
-sha256sums=('1ac835de93649667edd5acf00e3c9fb288a84c39a85a45b66b16cb1cbfb2a6e6')
+sha256sums=('9cd2faa062de115b73229b708979f8d0334c682898f9d13779f72f5c0b3a99c0')
 
 package() {
   local pkgsrc="${srcdir}/Dawn-${_revision}-ubuntu-latest-Release"
