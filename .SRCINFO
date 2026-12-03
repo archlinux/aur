@@ -1,0 +1,17 @@
+pkgbase = python-pyfiglet-git
+	pkgdesc = Pure-python FIGlet implementation
+	pkgver = v1.0.4.r4.g255827e
+	pkgrel = 1
+	url = https://github.com/pwaller/pyfiglet
+	arch = any
+	license = MIT
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	source = git+https://github.com/pwaller/pyfiglet.git
+	sha256sums = SKIP
+
+pkgname = python-pyfiglet-git
