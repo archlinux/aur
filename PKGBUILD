@@ -2,31 +2,27 @@
 # old maintainer:   M.Reynolds <blackboxnetworkproject@gmail.com>
 
 pkgname=tastytrade
-pkgver=0.73.0
-pkgrel=2
-epoch=1
+pkgver=20261203
+pkgrel=1
 pkgdesc="One of the fastest, most reliable, and most secure trading platforms in the world."
 arch=('x86_64')
 url='https://tastytrade.com/'
 license=('custom:commercial')
-depends=('alsa-lib' 'at-spi2-core' 'cairo' 'dbus' 'expat' 'glib2' 'glibc' 'gtk3' 'libcups' 'libgcc'
-	'libx11' 'libxcb' 'libxcomposite' 'libxdamage' 'libxext' 'libxfixes' 'libxkbcommon' 'libxrandr'
-	'mesa' 'nspr' 'nss' 'pango' 'systemd-libs')
+depends=('gtk3' 'libnotify' 'nss' 'libxss' 'libxtst' 'xdg-utils' 'at-spi2-core' 'util-linux-libs' 'libsecret' 'alsa-lib' 'mesa' 'tar')
 optdepends=('libappindicator-gtk3: tray icon'
 	'libnotify: desktop notifications'
 	'libsecret: store credentials in the system keyring'
 	'xdg-utils: open links in the default browser')
 conflicts=('tastytrade-bin')
 options=('!strip')
-source=("${pkgname}-${pkgver}.deb::https://download.tastytrade.com/desktop-2.0/tastytrade-linux-amd64-${pkgver}.deb")
-sha512sums=('c68cce4f132834b3140b016aca0ec2ad8ab3cc31185537859f9d2b96ec0ee2df9ab0f65ea2b1e095fcf52565d47a91491275944c18182e200059f82e966cf94b')
+source=("${pkgname}-${pkgver}.tar.xz::https://download.tastytrade.com/desktop-2.0/tastytrade-linux-x64-latest.pacman")
+sha512sums=('354b261319888c8fd8c124283eae240c461c5d8102439980edff942b9126fb3d8b19d994bbaaef7e24e4e6f6ae1f9735facad927168e932e951d03c43de24fcd')
 
 prepare() {
-	bsdtar -xf data.tar.xz
-
 	DF="usr/share/applications/tastytrade.desktop"
 	sed -i 's|^Name=tastytrade 2.0|Name=TastyTrade|' "$DF"
 	sed -i 's|^Exec="/opt/tastytrade 2.0/tastytrade"|Exec=/usr/bin/tastytrade|' "$DF"
+	rm .PKGINFO .INSTALL .MTREE
 }
 
 package() {

@@ -1,5 +1,6 @@
-*.deb
+*.pacman
 *.zst
+.lastsum
 pkg/
 src/
 update.sh
