@@ -7,12 +7,12 @@ _disname=wechat
 _version=4.1.13
 _image_url_x86_64=https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.AppImage
 _image_url_aarch64=https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_arm64.AppImage
-_last_modified_x86_64=1795157608
+_last_modified_x86_64=1796256000
 _last_modified_aarch64=1795157594
 
 pkgname="${_pkgname}"-appimage
 pkgver="${_version}"
-pkgrel=6
+pkgrel=7
 pkgdesc="Wechat for Linux (Unpacked from AppImage without privileged AppRun)"
 arch=('x86_64' 'aarch64')
 url="https://qq.com"
