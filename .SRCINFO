@@ -1,6 +1,6 @@
 pkgbase = r-topdownr
 	pkgdesc = Investigation of Fragmentation Conditions in Top-Down Proteomics
-	pkgver = 1.34.0
+	pkgver = 1.36.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/topdownr
 	arch = any
@@ -22,7 +22,7 @@ pkgbase = r-topdownr
 	optdepends = r-testthat
 	optdepends = r-topdownrdata
 	optdepends = r-xml2
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/topdownr_1.34.0.tar.gz
-	sha256sums = b6c3534d0179ab036ac6905b1547843786fefb5889143bf087d28135943abe2e
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/topdownr_1.36.0.tar.gz
+	sha256sums = 4939da7a7eaba09849ea9337bfee03a5e26909524fc1ef89531df78575456d70
 
 pkgname = r-topdownr
