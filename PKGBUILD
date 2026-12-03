@@ -6,7 +6,7 @@
 # Fork de ckb-next avec le support du Corsair K55 Core (PR 1336 en amont).
 
 pkgname=ckb-n-git
-pkgver=0.6.2.r167.ge00f3b85
+pkgver=0.6.2.r168.g34df24b5
 pkgrel=1
 epoch=1
 pkgdesc="Corsair Keyboard and Mouse Input Driver with K55 Core support (ckb-next fork), git master branch"

@@ -1,6 +1,6 @@
 pkgbase = ckb-n-git
 	pkgdesc = Corsair Keyboard and Mouse Input Driver with K55 Core support (ckb-next fork), git master branch
-	pkgver = 0.6.2.r167.ge00f3b8
+	pkgver = 0.6.2.r168.g34df24b5
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/berturion/ckb-next
