@@ -1,6 +1,6 @@
 pkgbase = kanban4ai-bin
 	pkgdesc = Native kanban board CLI and TUI driven by AI coding agents (prebuilt binary)
-	pkgver = 0.8.33
+	pkgver = 0.8.34
 	pkgrel = 1
 	url = https://github.com/sougstron/kanban4ai
 	arch = x86_64
@@ -13,12 +13,12 @@ pkgbase = kanban4ai-bin
 	optdepends = libnotify: desktop notifications through notify-send
 	optdepends = wl-clipboard: paste images under Wayland
 	optdepends = xclip: paste images under X11
-	provides = kanban4ai=0.8.33
+	provides = kanban4ai=0.8.34
 	conflicts = kanban4ai
 	options = !strip
-	source_x86_64 = kanban4ai-bin-0.8.33-x86_64.tar.gz::https://github.com/sougstron/kanban4ai/releases/download/v0.8.33/kanban4ai-v0.8.33-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 0516e8e0471444b9ecb680a6bf5bbeadf3c8a9d8e792d9ea0cbcc9d00aa6e5d4
-	source_aarch64 = kanban4ai-bin-0.8.33-aarch64.tar.gz::https://github.com/sougstron/kanban4ai/releases/download/v0.8.33/kanban4ai-v0.8.33-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 4a81cb0d29de0fd7c6a07b46927184a1678e552264be63709999ce66ad7e1a22
+	source_x86_64 = kanban4ai-bin-0.8.34-x86_64.tar.gz::https://github.com/sougstron/kanban4ai/releases/download/v0.8.34/kanban4ai-v0.8.34-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 0b3cd1e462c43ebb0dd21c233a82f18f78980fefc02fa4e6b67683a0c0ac310a
+	source_aarch64 = kanban4ai-bin-0.8.34-aarch64.tar.gz::https://github.com/sougstron/kanban4ai/releases/download/v0.8.34/kanban4ai-v0.8.34-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = be8c2eb34006de01d0e1161cc6fc3672862afc2196e3cfb96919d63733083b26
 
 pkgname = kanban4ai-bin
