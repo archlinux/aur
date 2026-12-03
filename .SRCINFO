@@ -1,7 +1,7 @@
 pkgbase = mesh-client-bin
 	pkgdesc = Electron desktop client for Meshtastic, MeshCore and Reticulum with BLE, USB serial, TCP and MQTT transports
 	pkgver = 6.14.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Colorado-Mesh/mesh-client
 	arch = x86_64
 	arch = aarch64

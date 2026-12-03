@@ -2,7 +2,7 @@
 pkgname=mesh-client-bin
 _pkgname="${pkgname%-bin}"
 pkgver=6.14.0 # renovate: datasource=github-releases depName=Colorado-Mesh/mesh-client
-pkgrel=1
+pkgrel=2
 pkgdesc="Electron desktop client for Meshtastic, MeshCore and Reticulum with BLE, USB serial, TCP and MQTT transports"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Colorado-Mesh/mesh-client"
@@ -25,12 +25,16 @@ prepare() {
 }
 
 package() {
-  install -d "${pkgdir}/usr/lib" "${pkgdir}/usr/bin"
-  cp -a "${srcdir}/opt/Mesh-client" "${pkgdir}/usr/lib/${_pkgname}"
-  ln -s "/usr/lib/${_pkgname}/${_pkgname}" "${pkgdir}/usr/bin/${_pkgname}"
+  # prebuilt Electron runtime: the whole distribution goes to /opt
+  install -d "${pkgdir}/opt" "${pkgdir}/usr/bin"
+  cp -a "${srcdir}/opt/Mesh-client" "${pkgdir}/opt/${_pkgname}"
+  ln -s "/opt/${_pkgname}/${_pkgname}" "${pkgdir}/usr/bin/${_pkgname}"
 
-  # Electron's SUID sandbox helper; without the bit the app refuses to start
-  chmod 4755 "${pkgdir}/usr/lib/${_pkgname}/chrome-sandbox"
+  # Chromium sandboxes with unprivileged user namespaces and only falls back
+  # to this setuid helper where they are disabled (e.g. linux-hardened).
+  # Kept setuid like Arch's chromium and electron* packages: an install-time
+  # probe runs as root, which bypasses unprivileged_userns_clone=0.
+  chmod 4755 "${pkgdir}/opt/${_pkgname}/chrome-sandbox"
 
   install -Dm644 "${srcdir}/usr/share/applications/${_pkgname}.desktop" \
     "${pkgdir}/usr/share/applications/${_pkgname}.desktop"
