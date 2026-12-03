@@ -1,6 +1,6 @@
 pkgbase = dearsql
 	pkgdesc = Cross-platform SQL database client
-	pkgver = 0.8.1
+	pkgver = 0.8.3
 	pkgrel = 1
 	url = https://github.com/dunkbing/dearsql
 	arch = x86_64
@@ -28,10 +28,10 @@ pkgbase = dearsql
 	depends = libx11
 	options = !lto
 	options = !debug
-	source = dearsql::git+https://github.com/dunkbing/dearsql.git#commit=22dc848fdea6e15b42b6a76a94597fe85b9ae5cf
+	source = dearsql::git+https://github.com/dunkbing/dearsql.git#commit=f47fdbe16810f92db26d6311a16a865e814b1b10
 	source = vcpkg-77df67cfff9c12ccfdb52284e07c87c75092f723.tar.gz::https://github.com/microsoft/vcpkg/archive/77df67cfff9c12ccfdb52284e07c87c75092f723.tar.gz
 	source = mongo-cmake-4.4.patch::https://raw.githubusercontent.com/microsoft/vcpkg/bd93b56711a393a3c498991e023f94b7542832bb/ports/mongo-c-driver/cmake-4.4.patch
-	sha256sums = e685ec8956f3e0b9a5e8005e5295c1269afc0ad57f14ce2356261d4f22a8d60b
+	sha256sums = c6fb7a6d4aabe48be9f35eba97915fda2df8f1fce223b7fcfb7676ac11189eb6
 	sha256sums = 0edebdc4f04b88ec608b1a35bff67132d4686e4059bb06a528c2664a5436937e
 	sha256sums = 138092b6f9a01ea46325fa55813350578719cf901c56e69166d7466ef2d03d84
 
