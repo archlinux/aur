@@ -1,0 +1,17 @@
+pkgbase = awawausb-server-bin
+	pkgdesc = WebUSB native-messaging host for Firefox
+	pkgver = 0.2
+	pkgrel = 1
+	url = https://github.com/ArcaneNibble/awawausb
+	install = awawausb-server-bin.install
+	arch = x86_64
+	arch = aarch64
+	license = 0BSD
+	options = !strip
+	options = !debug
+	source = awawausb-server-bin-0.2.zip::https://github.com/ArcaneNibble/awawausb/releases/download/v0.2/awawausb-native-stub-dist.zip
+	source = LICENSE::https://raw.githubusercontent.com/ArcaneNibble/awawausb/v0.2/LICENSE
+	sha256sums = c21d09537eba3fc4a2437ce8ae08b183d7d5d3dc3ed22882fbbb3f99fdfdd75c
+	sha256sums = f40316e9024f9bfb3f03bf39673e81cb77861aa998b45b109407ede67735515d
+
+pkgname = awawausb-server-bin

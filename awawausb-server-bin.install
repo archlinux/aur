@@ -1,0 +1,12 @@
+post_install() {
+  cat <<EOM
+==> WebUSB device access is controlled by permissions on /dev/bus/usb nodes.
+    If pages cannot access your device, grant access via udev, e.g. create
+    /etc/udev/rules.d/50-<your-device>.rules with:
+      ACTION!="remove", SUBSYSTEMS=="usb", ATTRS{idVendor}=="1234", TAG+="uaccess"
+    (udev 'uaccess' is the recommended approach; alternatively use MODE=/GROUP=.)
+==> The native stub is spawned by Firefox via native messaging when the
+    extension connects; there is no service to start. Hotplug detection
+    requires systemd-udev (present by default on Arch).
+EOM
+}
