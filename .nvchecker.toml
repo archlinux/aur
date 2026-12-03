@@ -1,0 +1,7 @@
+[boost-65-compat]
+source = "git"
+git = "https://github.com/boostorg/boost.git"
+prefix = "boost-"
+use_max_tag = true
+# compat package deliberately frozen on the 1.65 series
+include_regex = 'boost-1\.65\.[0-9]+'
