@@ -1,6 +1,6 @@
 pkgbase = clifton-bin
 	pkgdesc = SSH connection manager for Isambard-AI that retrieves signed SSH certificates
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/isambard-sc/clifton
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = clifton-bin
 	license = MIT
 	provides = clifton
 	conflicts = clifton
-	source_x86_64 = https://github.com/isambard-sc/clifton/releases/download/0.3.0/clifton-linux-x86_64
-	sha256sums_x86_64 = 0053a16db9e6f1bcb17ed1b3f7402c8cbb68db50c250bb1c6ee3a0f187f83000
-	source_aarch64 = https://github.com/isambard-sc/clifton/releases/download/0.3.0/clifton-linux-aarch64
-	sha256sums_aarch64 = d1d59611cf3c89e2d98485281091711918eb2a177a27522283f5149e7dd4263b
+	source_x86_64 = https://github.com/isambard-sc/clifton/releases/download/0.4.0/clifton-linux-x86_64
+	sha256sums_x86_64 = 0001211d9aa430b870cd8ed103c72e05cff00baa13474c823064afd9be0b7e6d
+	source_aarch64 = https://github.com/isambard-sc/clifton/releases/download/0.4.0/clifton-linux-aarch64
+	sha256sums_aarch64 = f1328ba452a369f8464c256acfd8a9efb66ab2b2748a20329713eb1ef8b56929
 
 pkgname = clifton-bin

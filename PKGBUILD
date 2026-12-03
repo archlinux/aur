@@ -1,6 +1,6 @@
 # Maintainer: Will Handley <wh260@cam.ac.uk>
 pkgname=clifton-bin
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='SSH connection manager for Isambard-AI that retrieves signed SSH certificates'
 arch=('x86_64' 'aarch64')
@@ -11,8 +11,8 @@ conflicts=('clifton')
 
 source_x86_64=("${url}/releases/download/${pkgver}/clifton-linux-x86_64")
 source_aarch64=("${url}/releases/download/${pkgver}/clifton-linux-aarch64")
-sha256sums_x86_64=('0053a16db9e6f1bcb17ed1b3f7402c8cbb68db50c250bb1c6ee3a0f187f83000')
-sha256sums_aarch64=('d1d59611cf3c89e2d98485281091711918eb2a177a27522283f5149e7dd4263b')
+sha256sums_x86_64=('0001211d9aa430b870cd8ed103c72e05cff00baa13474c823064afd9be0b7e6d')
+sha256sums_aarch64=('f1328ba452a369f8464c256acfd8a9efb66ab2b2748a20329713eb1ef8b56929')
 
 package() {
     install -Dm755 clifton-linux-* "${pkgdir}/usr/bin/clifton"
