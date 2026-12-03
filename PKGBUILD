@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=bandle
-_pkgver=1.16.0
+_pkgver=1.18.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -53,8 +53,8 @@ optdepends=(
   r-viridis
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('1930934a956a53a438268f91196717b9')
-b2sums=('cf54645c35ee51271685e6459d79e7f1145a54ad7183fd5458885d4a8b26f5a354bab7c31d5dacc3d188bb03fed6d685bbfe35d5b89ebdb86fcf806674e94560')
+md5sums=('7fd1708d5b8f65564e7816c44381be88')
+b2sums=('1516b1aa43613d8d3cc04c02cc2b9cb1431d233eb2cedeb1cadde95af4a8974c133cf37173e23d3ae7af4c461ba1ee23971fb65d6ce9123dcd2b956f3b39f35e')
 
 build() {
   mkdir build
