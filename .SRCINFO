@@ -1,19 +1,19 @@
 pkgbase = python-pyannote.core
 	pkgdesc = Advanced data structures for handling temporal segments with attached labels (pyannote.core)
-	pkgver = 6.0.1
+	pkgver = 6.1.0
 	pkgrel = 1
 	url = https://github.com/pyannote/pyannote-core
 	arch = any
 	license = MIT
 	makedepends = python-build
 	makedepends = python-installer
-	makedepends = python-wheel
-	makedepends = python-setuptools
+	makedepends = python-hatchling
+	makedepends = python-hatch-vcs
 	depends = python>=3.10
 	depends = python-numpy
 	depends = python-pandas
 	depends = python-sortedcontainers
-	source = https://files.pythonhosted.org/packages/source/p/pyannote_core/pyannote_core-6.0.1.tar.gz
-	sha256sums = 4b4ada3276f6df4e073fa79166636e3597d0dcb5a0fe26014a3477867cc033fb
+	source = https://files.pythonhosted.org/packages/source/p/pyannote_core/pyannote_core-6.1.0.tar.gz
+	sha256sums = c2933aeb406d7d9ac2e182343ac995bec08e4bba83f8b7e46db2b38b03ecca22
 
 pkgname = python-pyannote.core
