@@ -1,7 +1,7 @@
 pkgbase = ez2lazer-git
 	pkgdesc = Ez to Lazer(Pursue the Ez2Ac style in the lazer)做一个炫酷的客户端
-	pkgver = 2026.1122.0.ez2lazer.r81.g9987a1885d
-	pkgrel = 2
+	pkgver = 2026.1122.0.ez2lazer.r108.g39d5aa2317
+	pkgrel = 1
 	url = https://github.com/SK-la/Ez2Lazer
 	arch = x86_64
 	license = MIT
