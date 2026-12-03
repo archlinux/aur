@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=open-max-bin
-pkgver=2026.11.7
+pkgver=2026.12.8
 pkgrel=1
 pkgdesc="Minimal Rust terminal harness for coding agents, small, fast and self-extensible"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.xz::${_dl}/openmax-x86_64-unknown-linux-gnu.tar.xz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.xz::${_dl}/openmax-aarch64-unknown-linux-gnu.tar.xz")
-sha256sums_x86_64=('dac7fa0c008a7460c34f9bff48680da3346f4971ff37559cdfbc50c06b116fad')
-sha256sums_aarch64=('5a494386714752f793d7a74c311bc4777f96fe5e59dc78635e38d0b26e593a20')
+sha256sums_x86_64=('e8f7636b4ba012b7ec583972c5b983735d66c45db40e81fc3f33a09e7e932112')
+sha256sums_aarch64=('f22c0074c0e4896de8ce95115abfe63d82f6988f4301ca62be844a1b125f3f08')
 
 package() {
   cd "openmax-${CARCH}-unknown-linux-gnu"
