@@ -1,0 +1,19 @@
+pkgbase = hubtui-bin
+	pkgdesc = Browse Docker Hub from your terminal
+	pkgver = 0.4.0
+	pkgrel = 1
+	url = https://github.com/davidhfrankelcodes/hubtui
+	arch = x86_64
+	arch = aarch64
+	license = Unlicense
+	provides = hubtui
+	conflicts = hubtui
+	options = !strip
+	source = README-0.4.0.md::https://raw.githubusercontent.com/davidhfrankelcodes/hubtui/v0.4.0/README.md
+	sha256sums = 6c7ef88093c333ed63c5068435edfce417aab57edec5072f38a8cd6d3319e183
+	source_x86_64 = hubtui-x86_64-0.4.0.tgz::https://github.com/davidhfrankelcodes/hubtui/releases/download/v0.4.0/hubtui_v0.4.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 3e13117271af1ecffed9e3e0714880815a0313c454979fda9bf7b12aabb25f00
+	source_aarch64 = hubtui-aarch64-0.4.0.tgz::https://github.com/davidhfrankelcodes/hubtui/releases/download/v0.4.0/hubtui_v0.4.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 32fb0bdb32c62f06d653847752396fcea009372529cd8f40d2e709e9b7157890
+
+pkgname = hubtui-bin
