@@ -1,0 +1,28 @@
+--- a/tools/build-libghostty-vt.sh
++++ b/tools/build-libghostty-vt.sh
+@@ -40,14 +40,22 @@
+ 
+ fetch "$LIBGHOSTTY_URL" "$CACHE/libghostty-vt-$LIBGHOSTTY_VERSION.tar.gz" "$LIBGHOSTTY_SHA256"
+ fetch "$LIBGHOSTTY_DEPS_URL" "$CACHE/libghostty-vt-$LIBGHOSTTY_VERSION-deps.tar.gz" "$LIBGHOSTTY_DEPS_SHA256"
+-fetch "$ZIG_URL" "$CACHE/$(basename "$ZIG_URL")" "$ZIG_SHA"
++# A distro build can point LTERM_ZIG at its own Zig 0.17.x instead of downloading the
++# pinned toolchain tarball. Unset, this is exactly the old behaviour.
++if [[ -z ${LTERM_ZIG:-} ]]; then
++    fetch "$ZIG_URL" "$CACHE/$(basename "$ZIG_URL")" "$ZIG_SHA"
++fi
+ 
+ work=$(mktemp -d)
+ trap 'rm -rf "$work"' EXIT
+ tar -xzf "$CACHE/libghostty-vt-$LIBGHOSTTY_VERSION.tar.gz" -C "$work"
+ tar -xzf "$CACHE/libghostty-vt-$LIBGHOSTTY_VERSION-deps.tar.gz" -C "$work"
+-tar -xJf "$CACHE/$(basename "$ZIG_URL")" -C "$work"
+-zig=$work/$ZIG_DIR/zig
++if [[ -n ${LTERM_ZIG:-} ]]; then
++    zig=$LTERM_ZIG
++else
++    tar -xJf "$CACHE/$(basename "$ZIG_URL")" -C "$work"
++    zig=$work/$ZIG_DIR/zig
++fi
+ src=$work/libghostty-vt-$LIBGHOSTTY_VERSION
+ deps=$work/libghostty-vt-$LIBGHOSTTY_VERSION-deps
+ # Zig 0.17 crashes if the global cache already holds a package archive.
