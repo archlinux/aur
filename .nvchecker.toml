@@ -1,0 +1,5 @@
+[nethawk-bin]
+source = "github"
+github = "Flowtriq/nethawk"
+use_latest_release = true
+prefix = "v"

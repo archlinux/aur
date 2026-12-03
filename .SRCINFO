@@ -1,0 +1,20 @@
+pkgbase = nethawk-bin
+	pkgdesc = Terminal UI network traffic monitor and packet analyzer built on libpcap
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Flowtriq/nethawk
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = libpcap
+	provides = nethawk
+	conflicts = nethawk
+	options = !strip
+	source = README-0.1.0.md::https://raw.githubusercontent.com/Flowtriq/nethawk/v0.1.0/README.md
+	source = LICENSE-0.1.0::https://raw.githubusercontent.com/Flowtriq/nethawk/v0.1.0/LICENSE
+	sha256sums = 936dc2e330ad4c3fd06cebb30423c77ff3b1edf5d4fd54831d8158f6c3f001e0
+	sha256sums = fb23ea71fab461e2c3e83765ed0a93f93014db8f3cb7c096ded0742c3c4f6ed2
+	source_x86_64 = nethawk-x86_64-0.1.0::https://github.com/Flowtriq/nethawk/releases/download/v0.1.0/nethawk-linux-amd64
+	sha256sums_x86_64 = 368e354c18b2f5c1302d283ad0959bf2fd458b3d31fbea8e93eb2fee2f010462
+
+pkgname = nethawk-bin
