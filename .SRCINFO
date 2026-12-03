@@ -1,13 +1,13 @@
 pkgbase = stackit-cli
 	pkgdesc = a command-line interface for the STACKIT services
-	pkgver = 0.76.0
+	pkgver = 0.78.1
 	pkgrel = 1
 	url = https://github.com/stackitcloud/stackit-cli
 	arch = x86_64
 	arch = arm64
 	license = Apache2
 	makedepends = go
-	source = https://github.com/stackitcloud/stackit-cli/archive/refs/tags/v0.76.0.tar.gz
-	sha256sums = cdb23de42849ac676d1e5b2cae2484bc06dcce896f2be64a798d0274dca26801
+	source = https://github.com/stackitcloud/stackit-cli/archive/refs/tags/v0.78.1.tar.gz
+	sha256sums = eea11475b7372475c93a89ac02e3106f757656ceb7d3fb13ca4e498c55e06514
 
 pkgname = stackit-cli

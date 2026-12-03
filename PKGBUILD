@@ -1,7 +1,7 @@
 # Maintainer: Mattias Cockburn <mattias.cockburn@iits-consulting.de>
 # Maintainer: Michael Eischer <michael.eischer@inovex.de>
 pkgname=stackit-cli
-_pkgver=0.76.0
+_pkgver=0.78.1
 pkgver=$(tr -d '-' <<<${_pkgver})
 pkgrel=1
 epoch=
@@ -39,4 +39,4 @@ package() {
   ./stackit completion fish | install -Dm644 /dev/stdin "${pkgdir}/usr/share/fish/vendor_completions.d/stackit.fish"
 }
 
-sha256sums=('cdb23de42849ac676d1e5b2cae2484bc06dcce896f2be64a798d0274dca26801')
+sha256sums=('eea11475b7372475c93a89ac02e3106f757656ceb7d3fb13ca4e498c55e06514')
