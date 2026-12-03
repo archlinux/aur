@@ -6,7 +6,7 @@
 # scripts/aur-files.sh vX.Y.Z in an Arch container, or makepkg from a copy.
 
 pkgname=emobie
-pkgver=0.10.1
+pkgver=0.11.0
 pkgrel=1
 pkgdesc="Compact emoji palette with macros and optional text expansion"
 arch=('x86_64')
@@ -29,7 +29,7 @@ optdepends=(
   'noto-fonts: characters for every font style (script, fraktur, circled and the rest)'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('85d8e44e5110efb8d5d5be0ac1db40d241c4bb71b56da2e343505a81901de6c5')
+sha256sums=('98e3921be40cc3881bc811d75c8ccdc5de84deca8222a493b82b6dbb64b4e0e8')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
@@ -75,7 +75,7 @@ package() {
     "$pkgdir/usr/share/polkit-1/actions/io.github.asafelobotomy.emobie.inputd.policy"
   install -Dm644 packaging/selinux/emobie-inputd.te \
     "$pkgdir/usr/share/emobie/selinux/emobie-inputd.te"
-  install -Dm644 flatpak/io.github.asafelobotomy.emobie.desktop \
+  install -Dm644 packaging/io.github.asafelobotomy.emobie.desktop \
     "$pkgdir/usr/share/applications/io.github.asafelobotomy.emobie.desktop"
   ln -s io.github.asafelobotomy.emobie.desktop \
     "$pkgdir/usr/share/applications/emobie.desktop"
@@ -88,7 +88,7 @@ package() {
     install -Dm644 "src-tauri/icons/$file" \
       "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/io.github.asafelobotomy.emobie.png"
   done
-  install -Dm644 flatpak/io.github.asafelobotomy.emobie.metainfo.xml \
+  install -Dm644 packaging/io.github.asafelobotomy.emobie.metainfo.xml \
     "$pkgdir/usr/share/metainfo/io.github.asafelobotomy.emobie.metainfo.xml"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
