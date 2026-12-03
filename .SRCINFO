@@ -1,15 +1,15 @@
 pkgbase = gnulib-git
 	pkgdesc = GNU Portability Library
-	pkgver = v1.0.3108.g0e4d6259e0
+	pkgver = v1.0.3498.geedf47b2d4
 	pkgrel = 1
 	url = http://www.gnu.org/software/gnulib
 	arch = any
 	license = custom
 	makedepends = git
 	makedepends = texinfo
-	provides = gnulib=v1.0.3108.g0e4d6259e0
+	provides = gnulib=v1.0.3498.geedf47b2d4
 	conflicts = gnulib
-	replaces = gnulib<=v1.0.3108.g0e4d6259e0
+	replaces = gnulib<=v1.0.3498.geedf47b2d4
 	source = git+https://github.com/coreutils/gnulib
 	md5sums = SKIP
 
