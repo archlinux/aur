@@ -13,11 +13,11 @@ source=("https://files.pythonhosted.org/packages/source/s/smooth-py/smooth_py-${
 sha256sums=('39e9d47282fa5e28f50c583223b906a0baaa4a7f2395afda85210fef831ad7ec')
 
 build() {
-    cd "smooth-py-${pkgver}"
+    cd "smooth_py-${pkgver}"
     python -m build --wheel --no-isolation
 }
 
 package() {
-    cd "smooth-py-${pkgver}"
+    cd "smooth_py-${pkgver}"
     python -m installer --destdir="$pkgdir" dist/*.whl
 }
