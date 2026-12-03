@@ -3,10 +3,10 @@
 
 pkgname=vocalinux
 # AUR pkgver cannot contain hyphens (v0.14.0-beta -> 0.14.0beta).
-pkgver=0.18.6
-_tag=0.18.6
+pkgver=0.19.0
+_tag=0.19.0
 # PEP 440-normalized sdist version may differ from a prerelease tag.
-_version=0.18.6
+_version=0.19.0
 pkgrel=1
 pkgdesc="Free, offline voice dictation for Linux"
 arch=('any')
@@ -62,7 +62,7 @@ conflicts=('vocalinux-git')
 source=("${pkgname}-${_version}.tar.gz::https://github.com/VocaHQ/vocalinux/releases/download/v${_tag}/${pkgname}-${_version}.tar.gz")
 # Canonical release sdist, also published on PyPI. prepare_aur_source.py verifies
 # its checksum/provenance before pinning the next version; publication never rehashes.
-sha256sums=('8f87b5280af924df6ce699a4cca6c7d0e6e39f666c77766d7792aaa27d93a8e0')
+sha256sums=('ab89b32b6f83beda3d75ba378ae18703ddb7ec05320775553aa3d516c2893b6f')
 
 build() {
   cd "${pkgname}-${_version}"
