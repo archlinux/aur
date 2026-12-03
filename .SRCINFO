@@ -1,6 +1,6 @@
 pkgbase = python-fiddle
 	pkgdesc = Python-first configuration library (Google)
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://github.com/google/fiddle
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = python-fiddle
 	depends = python-graphviz
 	depends = python-libcst
 	depends = python-typing_extensions
-	source = https://files.pythonhosted.org/packages/source/f/fiddle/fiddle-0.3.0.tar.gz
-	sha256sums = 5d083d3299a479868345513385a6c5546141bd92086c15d3dcbf8008a90075d3
+	source = https://files.pythonhosted.org/packages/source/f/fiddle/fiddle-0.3.1.tar.gz
+	sha256sums = 0bcdab35975375dd21a9ec8aaa4e27006cb5737bef082d46ad3a8ff219e73456
 
 pkgname = python-fiddle
