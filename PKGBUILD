@@ -2,8 +2,8 @@
 
 pkgbase=bitwuzla
 pkgname=("${pkgbase}" "${pkgbase}-docs")
-pkgver=0.10.0
-pkgrel=2
+pkgver=0.11.1
+pkgrel=1
 pkgdesc='SMT solver for the theories of fixed-size bit-vectors, floating-point arithmetic, arrays and uninterpreted functions and their combinations'
 arch=('x86_64')
 url='https://bitwuzla.github.io'
@@ -40,13 +40,8 @@ optdepends=(
 #    'cadical: CaDiCaL support'
     'python>=3.7: Python bindings'
 )
-provides=(
-    'libbitwuzlabv.so'
-    'libbitwuzlabb.so'
-    'libbitwuzlals.so'
-    'libbitwuzla.so'
-)
-b2sums=('065f768bdfa9299ef6f1bb6f8da2cc3d7b2b145583a9d656ad7dad91d5be48bfdc0bdb5caa83c2929dbff9508f86dfe038bd998896bf3bac8b69c5c952e99cdf')
+provides=('libbitwuzla.so')
+b2sums=('2d2436be41ddc4bc5a398eb20c84479cda76f15443f498ef5c9c1c4c8ac8b0afa29fef7f328052a008a5b6090cc4bbd4d02000f151d954248443f803a1a2d5ad')
 options=('!lto')
 
 prepare() {
