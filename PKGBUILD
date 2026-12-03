@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=MSnbase
-_pkgver=2.38.1
+_pkgver=2.40.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -39,9 +39,10 @@ optdepends=(
   r-gridextra
   r-imputelcmd
   r-knitr
+  r-magick
   r-magrittr
   r-microbenchmark
-  r-msdata
+  r-msdatahub
   r-norm
   r-proloc
   r-prolocdata
@@ -51,17 +52,15 @@ optdepends=(
   r-roxygen2
   r-rpx
   r-shiny
+  r-spectra
   r-summarizedexperiment
   r-testthat
   r-xml
   r-zoo
-  r-magick
-  r-spectra
-  r-msdatahub
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('c4ec626bd1d0af5c32c9dbe141a04def')
-b2sums=('7f1f7c9d3e8c8a959791fbbbff6829258eb6904c4b82b859a9a0fae71887dea7165d78a1d9dbb2200a6774b0d5cbd19b572d35da5f0f904f4ce23ffcbb0d4734')
+md5sums=('f26b8b3adca45c65d5e40283ef1ca966')
+b2sums=('6c48f3784a8f62a97051fb1f72e33dcd7aea5cabebdaaefa8f8194c24e006dc85ea21240d82f0edffd9375e0a53d5bd4f4a00eb320fb3bc3f1df1c23f6683b99')
 
 build() {
   mkdir build
