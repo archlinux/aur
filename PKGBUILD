@@ -1,26 +1,64 @@
 # Maintainer: Rikka <ayasa0520@gmail.com>
 pkgname=waydroid-helper
-pkgver=0.2.9
+pkgver=0.3.0
 pkgrel=1
-pkgdesc="A GUI application for Waydroid configuration and extension installation"
-arch=('any')
-url="https://github.com/ayasa520/waydroid-helper"
-license=('GPL-3.0-or-later')
-depends=('python' 'fakeroot' 'python-bidict' 'python-httpx' 'python-gobject>=3.50.0' 'python-yaml' 'python-pywayland' 'python-cairo' 'gtk4' 'libadwaita' 'python-aiofiles' 'python-dbus' 'android-tools' 'vte4')
-makedepends=('git' 'python-setuptools' 'meson' 'ninja')
+pkgdesc="GUI for Waydroid configuration, extensions, embedded windows and gamepad mapping"
+arch=('x86_64' 'aarch64')
+_upstream=https://github.com/waydroid-helper
+url="$_upstream/$pkgname"
+license=('GPL-3.0-or-later' 'LGPL-2.1-only' 'LGPL-2.1-or-later' 'Apache-2.0' 'Zlib' 'LicenseRef-Valve-Controller-Artwork')
+depends=(
+  'android-tools' 'fakeroot' 'waydroid'
+  'python' 'python-aiofiles' 'python-cairo' 'python-dbus' 'python-gobject>=3.50.0'
+  'python-httpx' 'python-pywayland' 'python-yaml'
+  'gtk4>=1:4.24' 'libadwaita' 'librsvg' 'libshumate' 'vte4'
+  'cairo' 'glib2' 'glibc' 'graphene' 'hidapi' 'libdrm' 'libevdev' 'libgcc' 'libgudev' 'libx11'
+  'libxkbcommon' 'libxkbcommon-x11' 'pixman' 'wayland' 'wlroots0.20'
+)
+makedepends=(
+  'dbus' 'desktop-file-utils' 'gettext' 'glib2-devel' 'gobject-introspection'
+  'meson>=1.8' 'ninja' 'systemd' 'wayland-protocols'
+)
 optdepends=('bindfs: shared folders support')
-provides=("${pkgname}")
-conflicts=("${pkgname}")
-source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('ec4ab70337938038a386a56872c24fc9d1ac13b0e28003b3d530854b9c77171c')
+
+# Keep these revisions in sync with the Meson wraps in the release archive.
+_casilda=46e8dd89264a9f5fa9568646c0c0748bb136c8ae
+_libmanette=f04d4ebaac8043dc54570769f441ef421ba7042a
+source=(
+  "$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
+  "casilda-$_casilda.tar.gz::$_upstream/casilda/archive/$_casilda.tar.gz"
+  "libmanette-$_libmanette.tar.gz::$_upstream/libmanette/archive/$_libmanette.tar.gz"
+)
+sha256sums=(
+  '467c2cc5534e14bba54fe24603b75dbc29f913f11748fe6cae0e2893df7c3024'
+  '765e76a1168ebbb5d34604c7abdcd8a845058d485cad3a8dda88f2f1e56ac328'
+  '909afc1a9d6a7ebfda13fd9ded30ddaebdd494433859ac1e6504b42433294384'
+)
+
+prepare() {
+  # Populate the wrap directories before arch-meson configures the build offline.
+  cd "$srcdir/$pkgname-$pkgver/subprojects"
+  cp -aT "$srcdir/casilda-$_casilda" casilda
+  cp -aT "$srcdir/libmanette-$_libmanette" libmanette
+}
 
 build() {
-  cd "$srcdir/${pkgname}-${pkgver}"
-  meson setup --prefix /usr build
-  ninja -C build
+  arch-meson "$pkgname-$pkgver" build --libdir=lib \
+    -Dembedded_window=enabled -Dgamepad=enabled
+  meson compile -C build
 }
 
 package() {
-  cd "$srcdir/${pkgname}-${pkgver}"
-  DESTDIR="$pkgdir" ninja -C build install
+  meson install -C build --destdir "$pkgdir" --no-rebuild
+  cd "$srcdir/$pkgname-$pkgver"
+
+  # The launcher loads Casilda from its private directory. Relocate the fork's
+  # library and typelib together so the system Casilda can coexist with it.
+  sh packaging/obs/install-private-casilda.sh "$pkgdir" /usr/lib
+  local project
+  for project in casilda libmanette; do
+    install -Dm644 "subprojects/$project/COPYING" "$pkgdir/usr/share/licenses/$pkgname/$project-COPYING"
+  done
+  install -Dm644 COPYING "$pkgdir/usr/share/licenses/$pkgname/COPYING"
+  install -Dm644 data/gamepads/NOTICE.txt "$pkgdir/usr/share/licenses/$pkgname/gamepads-NOTICE.txt"
 }
