@@ -2,7 +2,7 @@
 
 pkgname=nono-ai
 _pkgname=nono
-pkgver=0.82.0
+pkgver=0.83.0
 pkgrel=1
 pkgdesc='Secure, kernel-enforced sandbox for AI agents, MCP servers and LLM workloads using Landlock'
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,7 @@ provides=("${_pkgname}=${pkgver}")
 conflicts=('nono' 'nono-ai-bin')
 options=(!lto)
 source=("${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('7a2db3faa14a6218d336d62ed14e0447a9876c3a26478dab25854929774cd680')
+sha256sums=('d9b86a4d0228b0a9810480ee09fe5344a623c6698eb48439102d21bf903f8551')
 
 export RUSTUP_TOOLCHAIN=stable
 export CARGO_TARGET_DIR=target
