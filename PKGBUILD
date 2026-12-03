@@ -1,6 +1,6 @@
 # Maintainer: Torleif Skår <torleif.skaar AT gmail DOT com>
 pkgname=klayout-pex
-pkgver=0.12.0
+pkgver=0.13.0
 pkgrel=1
 pkgdesc="Parasitic Extraction (PEX) tool for KLayout"
 arch=("any")
@@ -42,7 +42,7 @@ optdepends=(
 )
 options=()
 source=("${pkgname}::git+${_git_url}#tag=v${pkgver}")
-b2sums=('cd54c358e6c138c302eeac2c1580d35f15ea8597a9442d583f061b0e2d22587dbefc86298366dcc964e4d16c29a8184073849e311355234d4748982aa3917700')
+b2sums=('18455391b13caca9cb7f2c129c8186f339061f2e4162601192da8b9ee60f4babca997a2c9700a9ca490d15ed700c793ddb526952077a2014bfb61c5301bacdbb')
 
 build() {
 	cd ${pkgname}
@@ -100,6 +100,7 @@ check() {
 		"fastercap/physical_input_test.py"
 		"fastercap/execution_lifecycle_test.py"
 		"fastercap/numerical_report_test.py"
+		"fastercap/exported_surface_regression_test.py"
 		# Netlist
 		"netlist/coupling_test.py"
 		"netlist/grounding_test.py"
@@ -116,6 +117,8 @@ check() {
 		"rcx25/coupling_cli_test.py"
 		"rcx25/coupling_test.py"
 		"rcx25/rcx25_coupling_test.py"
+		# PEX25D
+		"pex25d/conformal_band_validation_test.py"
 		# General
 		"resistance_corner_data_test.py"
 		"resistance_corner_data_test.py"
@@ -133,6 +136,7 @@ check() {
 		"calibration/prepare_test.py"
 		"calibration/solve_collect_test.py"
 		"calibration/targets_test.py"
+		"calibration/length_fit_test.py"
 	)
 
 	# Make the string for pytest
