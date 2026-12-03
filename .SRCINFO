@@ -1,0 +1,27 @@
+pkgbase = fastmark
+	pkgdesc = Lightweight KDE Markdown editor with live preview and native math layout
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/itachi114514/fastmark
+	arch = x86_64
+	license = MIT
+	license = OFL-1.1
+	makedepends = cargo
+	makedepends = cmake
+	makedepends = python
+	makedepends = desktop-file-utils
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = qt6-base
+	depends = jkqtplotter
+	depends = qt6-svg
+	depends = kxmlgui
+	depends = syntax-highlighting
+	depends = hicolor-icon-theme
+	options = !lto
+	options = !debug
+	source = fastmark-0.1.0.tar.gz::https://github.com/itachi114514/fastmark/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = e77a286c0f58174b4590a1cbbfb232afa6ed131c27bb28a25082fca35b235812
+
+pkgname = fastmark
