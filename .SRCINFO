@@ -1,6 +1,6 @@
 pkgbase = ojo
 	pkgdesc = Security scanner for dependencies, secrets, misconfiguration, and code
-	pkgver = 0.5.0
+	pkgver = 0.5.1
 	pkgrel = 1
 	url = https://github.com/colibrisec/ojo
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = ojo
 	makedepends = go
 	provides = ojo
 	conflicts = ojo-bin
-	source = ojo-0.5.0.tar.gz::https://github.com/colibrisec/ojo/archive/refs/tags/v0.5.0.tar.gz
-	sha256sums = a8392848bfd151f1c72db2f012371e37d8f2894e5092e8f142844b72d96015e3
+	source = ojo-0.5.1.tar.gz::https://github.com/colibrisec/ojo/archive/refs/tags/v0.5.1.tar.gz
+	sha256sums = 42de2dfdb77348f7b28b4e1af7508019c9d836db94739df2a47aaed9f28280ec
 
 pkgname = ojo
