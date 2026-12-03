@@ -1,6 +1,6 @@
 pkgbase = kangentic-bin
 	pkgdesc = Desktop Kanban board for orchestrating AI coding agents
-	pkgver = 0.67.0
+	pkgver = 0.68.0
 	pkgrel = 1
 	url = https://github.com/Kangentic/kangentic
 	arch = x86_64
@@ -16,8 +16,8 @@ pkgbase = kangentic-bin
 	optdepends = libappindicator-gtk3: tray/status indicator support
 	provides = kangentic
 	conflicts = kangentic
-	noextract = kangentic_0.67.0_amd64.deb
-	source = https://github.com/Kangentic/kangentic/releases/download/v0.67.0/kangentic_0.67.0_amd64.deb
-	sha256sums = eec973ce5bfac41b339e96d43dd7f9ef9eb65598c4502c2b0a1bbc687cd92afe
+	noextract = kangentic_0.68.0_amd64.deb
+	source = https://github.com/Kangentic/kangentic/releases/download/v0.68.0/kangentic_0.68.0_amd64.deb
+	sha256sums = 130fae0d534350c2d413849f7d9f88df829cfbfe26a314f644a92383536b9ff6
 
 pkgname = kangentic-bin
