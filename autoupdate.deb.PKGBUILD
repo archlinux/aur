@@ -1,7 +1,5 @@
 # Maintainer: Moses Narrow <moe_narrow@use.startmail.com>
 source PKGBUILD
-# autoupdate-only rebuild: skywire-update checksum-mismatch fix (a99eda3)
-pkgrel=2
 pkgname=skywire-autoupdate
 _pkgname=${pkgname}
 pkgdesc="Skywire auto-updater: installs the latest develop binary daily (or builds from source) - debian package"

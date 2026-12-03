@@ -1,7 +1,5 @@
 # Maintainer: Moses Narrow <moe_narrow@use.startmail.com>
 source PKGBUILD
-# autoupdate-only rebuild: skywire-update checksum-mismatch fix (a99eda3)
-pkgrel=2
 # Clear inherited arch-specific sources/checksums and build function
 unset source_x86_64 source_i686 source_aarch64 source_armv8 source_arm source_armv7 source_armv7l source_armv7h source_riscv64
 unset sha256sums_x86_64 sha256sums_i686 sha256sums_aarch64 sha256sums_armv8 sha256sums_arm sha256sums_armv7 sha256sums_armv7l sha256sums_armv7h
