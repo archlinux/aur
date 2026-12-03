@@ -1,6 +1,6 @@
 pkgbase = nemo-speech-cuda13-bin
 	pkgdesc = Native speech recognition, synthesis, and translation with CUDA 13 support
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://github.com/NVIDIA/NeMo-Speech.cpp
 	arch = aarch64
@@ -15,11 +15,11 @@ pkgbase = nemo-speech-cuda13-bin
 	optdepends = alsa-lib: microphone capture through ALSA
 	optdepends = libpulse: microphone capture through PulseAudio
 	optdepends = jack: microphone capture through JACK
-	provides = nemo-speech=0.3.0
+	provides = nemo-speech=0.3.1
 	conflicts = nemo-speech
 	options = !strip
 	options = !debug
-	source_aarch64 = https://github.com/NVIDIA/NeMo-Speech.cpp/releases/download/v0.3.0/nemo-speech-0.3.0-linux-aarch64-cuda13.tar.gz
-	sha256sums_aarch64 = 5d8e55d5d14902a5845fb5129478446db5578fd470a80e3b621da001d7f0a971
+	source_aarch64 = https://github.com/NVIDIA/NeMo-Speech.cpp/releases/download/v0.3.1/nemo-speech-0.3.1-linux-aarch64-cuda13.tar.gz
+	sha256sums_aarch64 = c54682d2d92ddf1214d2cab676eec69f57b668e38d7aae57d9284d86e8079fba
 
 pkgname = nemo-speech-cuda13-bin
