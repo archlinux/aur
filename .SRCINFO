@@ -1,6 +1,6 @@
 pkgbase = kiro-ide
 	pkgdesc = An agentic AI IDE with spec-driven development from prototype to production
-	pkgver = 1.6.8
+	pkgver = 1.6.32
 	pkgrel = 1
 	epoch = 2
 	url = https://kiro.dev/
@@ -41,12 +41,12 @@ pkgbase = kiro-ide
 	conflicts = kiro
 	options = !debug
 	options = !strip
-	source = kiro-ide-1.6.8.deb::https://prod.download.desktop.kiro.dev/releases/stable/linux-x64/signed/1.6.8/deb/kiro-ide-1.6.8-stable-linux-x64.deb
-	source = kiro-ide-1.6.8-deb-signature.bin::https://prod.download.desktop.kiro.dev/releases/stable/linux-x64/signed/1.6.8/deb/signature.bin
-	source = kiro-ide-1.6.8-certificate.pem::https://prod.download.desktop.kiro.dev/releases/stable/linux-x64/signed/1.6.8/deb/certificate.pem
+	source = kiro-ide-1.6.32.deb::https://prod.download.desktop.kiro.dev/releases/stable/linux-x64/signed/1.6.32/deb/kiro-ide-1.6.32-stable-linux-x64.deb
+	source = kiro-ide-1.6.32-deb-signature.bin::https://prod.download.desktop.kiro.dev/releases/stable/linux-x64/signed/1.6.32/deb/signature.bin
+	source = kiro-ide-1.6.32-certificate.pem::https://prod.download.desktop.kiro.dev/releases/stable/linux-x64/signed/1.6.32/deb/certificate.pem
 	source = Kiro-LICENSE.txt
-	b2sums = 769ef806669601aeabb750fb1d55392cf5ca3228196e590ee666c128ebdc9054553f3d14f4d63f05216382773ca6cb3e78735ae8f4a7f38f7d1bd9cc18a451fe
-	b2sums = 47f8a2a2408d62a7571d5a4e72f78f692be3f69926aafcb678973001e53f116af5e058a62577aca783be1f2f6dd0846211f531ed0425ea0c5d188b3244866b59
+	b2sums = 01af21d2e53196ea0a24ebef3e25d32103a9abb9b9ea2d5bee0942d193a57f350cbc529c8d96c69e4d13a8f37b281de25d3ce978ecdc0dc8fe7e136428ab356a
+	b2sums = 15df4e8826daed222f82c7c6f4975c95ddb2a00a78b282c882759ff375d2bf68d395840752e045c43221558992a66089d8d33c1356f193d6e4fb6be886523361
 	b2sums = 4cba4d51523a883653b28e04abc4a0e444d7672636153be9c99058b4469137ab2c591466d9452c5471e1577c6ce9a54edca28f14c01e6d66b36b72eb53f92bc8
 	b2sums = 4fee11387ffa92e8fba85ca53dcd51906efb5aa0d581002510a66e63916e439c836539de374db5e5b5a4470a1790b6dc0348e7ceb555a8de4dd5210b6c0f7a01
 
