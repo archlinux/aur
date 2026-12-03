@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=sivtr-bin
-pkgver=0.10.0
+pkgver=0.12.0
 pkgrel=1
 pkgdesc="Shared memory workspace for humans and AI agents"
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/sivtr-v${pkgver}-linux-x64.tar.gz")
-sha256sums_x86_64=('54128c4d03deb07e12cf89d672dcf08221f8ed69642aea5643c67b623ee4b395')
+sha256sums_x86_64=('fd22d076467055366783eb5cfbf1fded02ed31e393bae3bab49fcde957fa49ba')
 
 package() {
   install -Dm755 "sivtr-v${pkgver}-linux-x64/sivtr" "${pkgdir}/usr/bin/sivtr"
