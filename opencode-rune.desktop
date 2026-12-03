@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=OpenCode (Rune)
+Exec=env OPENCODE_FLAGS=full_codemode opencode-rune %u
+Icon=opencode-rune
+StartupWMClass=opencode-rune
+Categories=Development;
+Terminal=false
+MimeType=x-scheme-handler/opencode-rune-dev;

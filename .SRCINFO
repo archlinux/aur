@@ -1,0 +1,32 @@
+pkgbase = opencode-rune-git
+	pkgdesc = OpenCode (Rune) desktop client (dev branch)
+	pkgver = 0.0.0.dev.r3567.g3c423e8
+	pkgrel = 1
+	url = https://github.com/anomalyco/opencode-rune
+	arch = x86_64
+	license = MIT
+	makedepends = git
+	makedepends = rust
+	makedepends = clang
+	makedepends = cmake
+	makedepends = nasm
+	makedepends = pkgconf
+	makedepends = wayland-protocols
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = opencode
+	optdepends = wl-clipboard: clipboard support on Wayland
+	optdepends = xclip: clipboard support on X11
+	provides = opencode-rune
+	conflicts = opencode-rune-bin
+	options = !debug
+	options = !lto
+	source = opencode-rune-git::git+https://github.com/anomalyco/opencode-rune.git#branch=dev
+	source = opencode-rune.desktop
+	source = opencode-rune.apparmor
+	sha256sums = SKIP
+	sha256sums = 3b86d38cb23717f7e617aab66bb77fbef4041001b66320fc79e87eed76d90825
+	sha256sums = 9989092e81835215a7bb9ed1a000c7e634869a8498504f8e8e39b636101d8027
+
+pkgname = opencode-rune-git
