@@ -1,6 +1,6 @@
 pkgbase = anodizer
 	pkgdesc = A Rust-native release automation tool
-	pkgver = 0.30.0
+	pkgver = 0.31.0
 	pkgrel = 1
 	url = https://github.com/tj-smith47/anodizer
 	arch = aarch64
@@ -12,7 +12,7 @@ pkgbase = anodizer
 	depends = glibc
 	conflicts = anodizer
 	provides = anodizer
-	source = anodizer_0.30.0.tar.gz::https://github.com/tj-smith47/anodizer/releases/download/v0.30.0/anodizer-0.30.0-source.tar.gz
-	sha256sums = 94fabbf2f63af50e5a7df0afd7ae25ebe69298c21b43b0118d996cfee8f44758
+	source = anodizer_0.31.0.tar.gz::https://github.com/tj-smith47/anodizer/releases/download/v0.31.0/anodizer-0.31.0-source.tar.gz
+	sha256sums = 3925336821b3701dfdb5e480c62a0b05d9dd7c1e8738598ebaea3e9001c337e7
 
 pkgname = anodizer
