@@ -1,6 +1,6 @@
 pkgbase = kotora
 	pkgdesc = Anime and manga tracker for MyAnimeList and AniList: recognises the episode in your player and asks before it records it
-	pkgver = 0.5.2
+	pkgver = 0.5.3
 	pkgrel = 1
 	url = https://kotora.moe
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = kotora
 	optdepends = vlc: a supported player
 	optdepends = mpc-qt: a supported player
 	options = !lto
-	source = kotora-0.5.2.tar.gz::https://github.com/hanami117/kotora/releases/download/v0.5.2/kotora-0.5.2.tar.gz
-	sha256sums = c601952788ee5c6021f8728a9c16c24e9bb5be81021ba55acc0af5f8c9938536
+	source = kotora-0.5.3.tar.gz::https://github.com/hanami117/kotora/releases/download/v0.5.3/kotora-0.5.3.tar.gz
+	sha256sums = 463cecb055b270c75fe15868b035cda5f8b476a1388c1e9888bc82829058f138
 
 pkgname = kotora
