@@ -2,7 +2,7 @@
 
 pkgname=zeitgeist-dependencies
 _name=zeitgeist
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=1
 pkgdesc="The language-agnostic dependency checker"
 arch=("x86_64")
@@ -10,7 +10,7 @@ url="https://github.com/kubernetes-sigs/zeitgeist"
 license=("Apache")
 makedepends=("go")
 source=("$_name-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=("bd2d248ef5c4f8cd1d16ccf9a7fb7c56f5ddc574a8e354cb074bb7ca23597374")
+sha256sums=("6b31a3109afac309555cce1f10a01643eea2d17ed41a17b1648c4a1fcb6ce6f6")
 options=(!lto)
 
 build() {
