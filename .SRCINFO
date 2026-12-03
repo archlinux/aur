@@ -1,6 +1,6 @@
 pkgbase = razer-blade-control-bin
 	pkgdesc = BladeControl: daemon, CLI and Synapse-style settings app for Razer laptops (prebuilt release)
-	pkgver = 1.0.2
+	pkgver = 1.0.3
 	pkgrel = 1
 	url = https://github.com/yorukai/razer-laptop-control-rust
 	install = razer-blade-control.install
@@ -15,15 +15,15 @@ pkgbase = razer-blade-control-bin
 	depends = systemd-libs
 	depends = vulkan-icd-loader
 	depends = wayland
-	provides = razer-blade-control=1.0.2
+	provides = razer-blade-control=1.0.3
 	provides = razer-laptop-control
 	conflicts = razer-blade-control
 	conflicts = razer-laptop-control
 	options = !strip
 	options = !debug
-	source = razer-laptop-control-rust-1.0.2-x86_64-linux-1.tar.gz::https://github.com/yorukai/razer-laptop-control-rust/releases/download/v1.0.2/razer-laptop-control-rust-1.0.2-x86_64-linux.tar.gz
+	source = razer-laptop-control-rust-1.0.3-x86_64-linux-1.tar.gz::https://github.com/yorukai/razer-laptop-control-rust/releases/download/v1.0.3/razer-laptop-control-rust-1.0.3-x86_64-linux.tar.gz
 	source = razer-blade-control.install
-	sha256sums = 632978e24f80c70420f76a40278e808533c47b4fd9aefb10a6b24ef144c87f16
+	sha256sums = 9efff043ee7d392017b9264deab018bef6e544426180e640492921fee4f74549
 	sha256sums = SKIP
 
 pkgname = razer-blade-control-bin
