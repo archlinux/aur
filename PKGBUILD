@@ -2,7 +2,7 @@
 # Maintainer: Andrej Mihajlov <andrej@nymtech.net>
 
 pkgname=nym-vpnc
-pkgver=2026.16.0
+pkgver=2026.17.0
 pkgrel=1
 pkgdesc='NymVPN command-line client'
 arch=('x86_64' 'aarch64')
@@ -13,9 +13,9 @@ makedepends=('rust' 'cargo' 'protobuf')
 provides=('nym-vpnc')
 conflicts=('nym-vpnc')
 options=(!debug)
-source=("$url/archive/refs/tags/nym-vpn-v2026.16.0.tar.gz")
-sha256sums=(dc8f9c877248ee48cc91a391afb6eab615f324df3cb5aedd9d6d61d2049aaebb)
-_srcdir="nym-vpn-client-nym-vpn-v2026.16.0"
+source=("$url/archive/refs/tags/nym-vpn-v2026.17.0.tar.gz")
+sha256sums=(56e4c057e3fd9f27781f784b1aee8b06f67d6ef5ddc65ceb31fead85d0c9fa12)
+_srcdir="nym-vpn-client-nym-vpn-v2026.17.0"
 
 prepare() {
   pushd "$_srcdir"

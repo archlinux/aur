@@ -1,6 +1,6 @@
 pkgbase = nym-vpnc
 	pkgdesc = NymVPN command-line client
-	pkgver = 2026.16.0
+	pkgver = 2026.17.0
 	pkgrel = 1
 	url = https://github.com/nymtech/nym-vpn-client
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = nym-vpnc
 	provides = nym-vpnc
 	conflicts = nym-vpnc
 	options = !debug
-	source = https://github.com/nymtech/nym-vpn-client/archive/refs/tags/nym-vpn-v2026.16.0.tar.gz
-	sha256sums = dc8f9c877248ee48cc91a391afb6eab615f324df3cb5aedd9d6d61d2049aaebb
+	source = https://github.com/nymtech/nym-vpn-client/archive/refs/tags/nym-vpn-v2026.17.0.tar.gz
+	sha256sums = 56e4c057e3fd9f27781f784b1aee8b06f67d6ef5ddc65ceb31fead85d0c9fa12
 
 pkgname = nym-vpnc
