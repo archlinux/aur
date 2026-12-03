@@ -1,7 +1,7 @@
 # Maintainer: Marco Ziliani (rylos)
 pkgname=ryfile-git
 _pkgname=ryfile
-pkgver=0.8.0.r1.g7c0e4fd
+pkgver=0.8.1.r0.g305ffd2
 pkgrel=1
 pkgdesc='Fast file manager for the Linux desktop in pure Rust: tabs, dual pane, SMB, SFTP and MTP, archives as folders, eza icons (development version)'
 arch=(x86_64 aarch64)
@@ -22,6 +22,7 @@ optdepends=(
   'unrar: extract RAR archives'
   '7zip: extract 7z archives and protected ones'
   'libnotify: desktop notifications when long transfers end'
+  'fuse3: a local folder for each connection (F4 and opening files on servers)'
 )
 provides=(ryfile)
 conflicts=(ryfile ryfile-bin)
