@@ -2,14 +2,14 @@
 # Builds noti-fi from the release's source archive against the Qt installed on your machine. Use:   cd packaging && makepkg -si
 # (the panel runs on any Qt 6 since 0.8.2; building it here simply avoids the prebuilt binaries).
 pkgname=noti-fi
-pkgver=0.25.0
+pkgver=0.25.1
 pkgrel=1
 pkgdesc="Notification daemon (notifd), command line (notify) and control panel for KDE Plasma and Hyprland on Wayland"
 arch=('x86_64')
 url="https://github.com/asafelobotomy/noti-fi"
 license=('MIT')
-# dbus: `notify serve` runs Quickshell on a private dbus-daemon; pipewire (pw-dump) and python: screen-share detection
-depends=('quickshell' 'qt6-base' 'qt6-declarative' 'kirigami' 'qqc2-desktop-style' 'sqlite' 'dbus' 'pipewire' 'python')
+# dbus: `notify serve` runs Quickshell on a private dbus-daemon; pipewire (pw-dump): screen-share detection
+depends=('quickshell' 'qt6-base' 'qt6-declarative' 'kirigami' 'qqc2-desktop-style' 'sqlite' 'dbus' 'pipewire')
 makedepends=('cargo')
 # The panel links cxx-qt's C++ objects into a Rust binary, and rustc links with lld by default. Under
 # makepkg's default `lto`, those objects are GCC LTO bytecode that lld can't read (undefined cxxbridge
@@ -19,7 +19,7 @@ optdepends=('qt6-multimedia: audio and video players in popups' 'flatpak: per-ap
 # The source archive the release workflow uploads (git archive of the tag). The release's `aur` artifact holds this
 # PKGBUILD with its real checksum and a .SRCINFO, ready to push to the AUR; here it stays SKIP between releases.
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('669ca42128cab3b5decb8c7a65d44369f4775c84957352e79354f6816b40de48')
+sha256sums=('4b515573cead36e197255d57049b1d5e9c5862a0f9fc91cbc18d0adf948d83df')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
