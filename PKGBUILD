@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=kimchi-bin
-pkgver=1.43.4
+pkgver=1.44.0
 pkgrel=1
 pkgdesc="Terminal coding agent powered by Kimchi's multi-model orchestration"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/getkimc
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/kimchi_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/kimchi_linux_arm64.tar.gz")
 sha256sums=('f1d4bccc8cbd1beb2adee81b287ea2631c368c6c930e080b113fcd22638ca700')
-sha256sums_x86_64=('85f4bf308f565711e96dfb64f801c9d4ca3bfe45a5e17d703d7cd41ff1146e43')
-sha256sums_aarch64=('369c38ca6e68f51c58ca622f0eafe534b4b3fd35c106c942339fe2654ea950a6')
+sha256sums_x86_64=('0dcc7ca956a550b066e4622a393fb2bde8f87a0daf7c21a76d496151531e43d9')
+sha256sums_aarch64=('0aad6ec9f05e9471923e05848428eca9644cf56740ca619b0b0d3c5ae6cdf30d')
 
 package() {
   install -Dm755 "bin/kimchi" "${pkgdir}/usr/bin/kimchi"
