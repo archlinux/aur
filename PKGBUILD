@@ -5,18 +5,18 @@
 
 pkgname=ladybird
 epoch=1
-pkgver=2026.48.2
+pkgver=2026.49.0
 pkgrel=1
 pkgdesc='Truly independent web browser'
 arch=(x86_64)
 url='https://github.com/LadybirdBrowser/ladybird'
 license=(BSD-2-Clause)
-depends=(ffmpeg fontconfig glib2 libdrm libgl libpulse libxcb ncurses qt6-base qt6-multimedia qt6-positioning ttf-liberation vulkan-icd-loader wayland xcb-util-wm)
+depends=(ffmpeg fontconfig glib2 libdrm libgl libpipewire libpulse libxcb ncurses qt6-base qt6-multimedia qt6-positioning ttf-liberation vulkan-icd-loader wayland xcb-util-wm)
 makedepends=(autoconf-archive automake cmake git libtool lld make nasm ninja patch pkg-config python rustup tar unzip vulkan-headers zip)
 options=('!lto' '!debug' '!buildflags' '!staticlibs' '!emptydirs')
 source=(
   "git+$url#tag=${pkgver}"
-  "git+https://github.com/microsoft/vcpkg.git#commit=8f363bdc11359ede4bc51e5eb32a2617538049c8" # vcpkg.json:builtin-baseline
+  "git+https://github.com/microsoft/vcpkg.git#commit=944dee83774536dd280cf459f41989584b9ef86a" # vcpkg.json:builtin-baseline
   "hb-fc-whole-archive.patch"
   "gcc-build.patch"
 )
