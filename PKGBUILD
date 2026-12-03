@@ -1,13 +1,13 @@
 # Maintainer: Rongbo <wurongbo2012@hotmail.com>
 
 pkgname=workbuddy
-pkgver=5.11.6.44396970_0f347fd9
+pkgver=5.11.8.45417984_2cb2a2cb
 pkgrel=1
 pkgdesc="腾讯云代码助手推出的 AI Agent 办公工具"
 arch=('x86_64' 'aarch64')
 url="https://www.workbuddy.cn/app"
 license=('custom')
-depends=('electron')
+#depends=('electron')
 makedepends=('asar'
 )
 checkdepends=()
