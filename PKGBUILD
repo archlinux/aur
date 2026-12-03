@@ -2,7 +2,7 @@
 
 pkgname=lundukespace
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 # upstream tags a Debian-style packaging revision on top of the 0.1.0 release
 _rev=1
 pkgdesc="One-player vector arcade space shooter for the Lunduke Computer Operating System (LCOS)"
