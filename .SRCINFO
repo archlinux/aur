@@ -1,6 +1,6 @@
 pkgbase = materialious
 	pkgdesc = Modern material design for Invidious.
-	pkgver = 1.19.1
+	pkgver = 1.19.5
 	pkgrel = 1
 	url = https://materialio.us
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = materialious
 	makedepends = nvm
 	makedepends = python
 	depends = electron45
-	source = Materialious-1.19.1.tar.gz::https://github.com/Materialious/Materialious/archive/refs/tags/1.19.1.tar.gz
+	source = Materialious-1.19.5.tar.gz::https://github.com/Materialious/Materialious/archive/refs/tags/1.19.5.tar.gz
 	source = materialious.sh
-	sha256sums = 6735f9349e599f1e77c0fc4df5ea61aa572adf3bb15e039129aed5a2282163d6
+	sha256sums = ec4394decaf795533be96d5299f655b6280d47663b3c2c820a150c7950ea100f
 	sha256sums = ae23af6865ab1638d46df5158fa09d41357f57068f1676af86e1a0e6e00459ed
 
 pkgname = materialious
