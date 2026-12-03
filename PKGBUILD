@@ -2,7 +2,6 @@ pkgname=kodi-addon-pvr-hts
 pkgbase=${pkgname}
 _gitname=pvr.hts
 pkgver=21.2.6
-
 _gitver=branch=Omega
 pkgrel=4
 pkgdesc='Tvheadend HTSP PVR client addon for Kodi'
