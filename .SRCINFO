@@ -1,6 +1,6 @@
 pkgbase = nym-vpnc-bin
 	pkgdesc = NymVPN command-line client
-	pkgver = 2026.16.0
+	pkgver = 2026.17.0
 	pkgrel = 1
 	url = https://github.com/nymtech/nym-vpn-client
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = nym-vpnc-bin
 	provides = nym-vpnc
 	conflicts = nym-vpnc
 	options = !debug
-	source_x86_64 = https://github.com/nymtech/nym-vpn-client/releases/download/nym-vpn-v2026.16.0/nym-vpn-core-v2026.16.0_linux_x86_64.tar.gz
-	sha256sums_x86_64 = 9cf6c288e5b7dd2d6437d3c3d2a953caa320da8a9c606d34a4ab8ecf96d6c7ce
-	source_aarch64 = https://github.com/nymtech/nym-vpn-client/releases/download/nym-vpn-v2026.16.0/nym-vpn-core-v2026.16.0_linux_aarch64.tar.gz
-	sha256sums_aarch64 = d43a28ae1dd1ed896dc09303d4d0ae33c23817e8cc05cb72bf23ee927e15b2ce
+	source_x86_64 = https://github.com/nymtech/nym-vpn-client/releases/download/nym-vpn-v2026.17.0/nym-vpn-core-v2026.17.0_linux_x86_64.tar.gz
+	sha256sums_x86_64 = 2312c08bde366f34b18892f2b31554c7fff14f4b8fd59c2a436bbb1a003b9238
+	source_aarch64 = https://github.com/nymtech/nym-vpn-client/releases/download/nym-vpn-v2026.17.0/nym-vpn-core-v2026.17.0_linux_aarch64.tar.gz
+	sha256sums_aarch64 = 674aac1e948bc436081b61ee11f1973fc4e7434426061abb4e2aa8de28de9c1a
 
 pkgname = nym-vpnc-bin
