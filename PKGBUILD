@@ -1,6 +1,6 @@
 # Maintainer: Benigno B. Junior <benignobjunior@gmail.com>
 pkgname=ampscan-bin
-pkgver=1.6.1
+pkgver=1.6.2
 pkgrel=1
 pkgdesc='Audit IPv4/IPv6 networks for ports exploitable in DDoS amplification attacks'
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${url}/releases/download/v${pkgver}/ampscan-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('3bd347f9782829bce897537456978103ed0d29f95e56e5b76a34edfaedc01604'
             'd5cd9fe0211b0b49b8d7cc139a513167d0f7158fab1a3873d7110d2e52d28218')
-sha256sums_x86_64=('efd7f243e5d56273c05a05e93accd8cbe7e482096d0b9b6df1b111bf2dc1ef47')
-sha256sums_aarch64=('f3a153ebe3bb3aec3266e87d0c1974492055703272f9cd0594aafb973e193caf')
+sha256sums_x86_64=('3cbb2d67d26fbae2ae7e52e2d45913e940ecd842eff6d9945f4121da8b3c769e')
+sha256sums_aarch64=('0ca13c10b746755557b1c9a8d87474cdfb2e177003fc7ef23ecf4a990faee5aa')
 
 package() {
     install -Dm755 ampscan -t "${pkgdir}/usr/bin/"
