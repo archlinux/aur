@@ -21,7 +21,7 @@ optdepends=(
 provides=("$_name=$pkgver")
 conflicts=("$_name")
 source=("$_name-$pkgver-x86_64.tar.zst::$url/releases/download/v$pkgver/$_name-$pkgver-x86_64.tar.zst")
-sha256sums=('SKIP')
+sha256sums=('21b1ee72611ad142a0c9cb18c6c596c4a7c17c847b8e46a14dfa83043375fba1')
 
 package() {
   # The tarball holds the install tree (usr/...) and the license
