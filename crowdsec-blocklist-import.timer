@@ -1,0 +1,10 @@
+[Unit]
+Description=Fetch crowdsec blocklists updates
+
+[Timer]
+OnCalendar=daily
+RandomizedOffsetSec=2hours
+Persistent=yes
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,44 @@
+[Unit]
+Description=Update crowdsec blocklists
+Documentation=https://github.com/wolffcatskyy/crowdsec-blocklist-import/
+# Enable when crowdsec is running on the same machine
+#Wants=crowdsec.service crowdsec-firewall-bouncer.service
+#After=crowdsec.service crowdsec-firewall-bouncer.service
+After=nss-lookup.target
+
+[Service]
+EnvironmentFile=/etc/conf.d/crowdsec-blocklist-import
+ExecStart=/usr/bin/crowdsec-blocklist-import
+
+DynamicUser=yes
+
+CapabilityBoundingSet=
+MemoryDenyWriteExecute=yes
+NoNewPrivileges=yes
+
+PrivateBPF=yes
+PrivateDevices=yes
+PrivateIPC=yes
+PrivateMounts=yes
+PrivateTmp=yes
+
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHome=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectProc=invisible
+ProcSubset=pid
+ProtectSystem=strict
+
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+
+LockPersonality=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged

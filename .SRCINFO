@@ -1,0 +1,26 @@
+pkgbase = crowdsec-blocklist-import
+	pkgdesc = Blocklists for CrowdSec bouncers.
+	pkgver = 3.9.0
+	pkgrel = 1
+	url = https://github.com/wolffcatskyy/crowdsec-blocklist-import
+	arch = any
+	license = MIT
+	checkdepends = python-pytest
+	checkdepends = python-requests-mock
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	makedepends = python-prometheus_client<1.0.0
+	depends = python-requests<3.0.0
+	depends = python-dotenv<2.0.0
+	optdepends = python-prometheus_client<1.0.0
+	backup = etc/conf.d/crowdsec-blocklist-import
+	source = crowdsec-blocklist-import-3.9.0.tar.gz::https://github.com/wolffcatskyy/crowdsec-blocklist-import/archive/refs/tags/v3.9.0.tar.gz
+	source = crowdsec-blocklist-import.service
+	source = crowdsec-blocklist-import.timer
+	sha256sums = 78dd317231834fd7e22263188422db9afd6714be79e36bcf7acea73625d61a86
+	sha256sums = 1d4dde062ff9ebc5428a63914e5e5d8151d24696db014ceff34d7536317d5044
+	sha256sums = 9b7d5f48e29db7b35e292cbfa9f53b7ae2ad203037b25ffa774d6ba63a949fad
+
+pkgname = crowdsec-blocklist-import
