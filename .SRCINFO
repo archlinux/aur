@@ -1,15 +1,13 @@
 pkgbase = php-inotify
-	pkgdesc = Inotify bindings for PHP 5 and PHP 7.
-	pkgver = 3.0.0
+	pkgdesc = Inotify bindings for PHP 7+.
+	pkgver = 3.0.1
 	pkgrel = 1
-	url = http://pecl.php.net/package/inotify
-	arch = i686
+	url = https://github.com/arnaud-lb/php-inotify
 	arch = x86_64
 	license = PHP
 	depends = php
 	backup = etc/php/conf.d/inotify.ini
-	source = http://pecl.php.net/get/inotify-3.0.0.tgz
-	sha256sums = c71b78644c0115579cc794f58e78441441751d78040b9d9d1a223d3e9c2d723d
+	source = php-inotify-3.0.1-1.tar.gz::https://github.com/arnaud-lb/php-inotify/archive/3.0.1.tar.gz
+	sha256sums = 4f3fccd9d793f4f84dd489b719b1a04dc4526c51035336cc6d23c5b04343dce4
 
 pkgname = php-inotify
-

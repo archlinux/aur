@@ -1,17 +1,19 @@
+# Maintainer: Donald Webster <fryfrog@gmail.com>
+
 pkgname=php-inotify
-pkgver=3.0.0
+pkgver=3.0.1
 pkgrel=1
-pkgdesc="Inotify bindings for PHP 5 and PHP 7."
-arch=('i686' 'x86_64')
-url="http://pecl.php.net/package/inotify"
+pkgdesc="Inotify bindings for PHP 7+."
+arch=('x86_64')
+url="https://github.com/arnaud-lb/php-inotify "
 license=('PHP')
 depends=('php')
 backup=('etc/php/conf.d/inotify.ini')
-source=(http://pecl.php.net/get/inotify-$pkgver.tgz)
-sha256sums=('c71b78644c0115579cc794f58e78441441751d78040b9d9d1a223d3e9c2d723d')
+source=("${pkgname}-${pkgver}-${pkgrel}.tar.gz::https://github.com/arnaud-lb/php-inotify/archive/$pkgver.tar.gz")
+sha256sums=('4f3fccd9d793f4f84dd489b719b1a04dc4526c51035336cc6d23c5b04343dce4')
 
 build() {
-  cd "$srcdir/inotify-$pkgver"
+  cd "$srcdir/php-inotify-$pkgver"
 
   phpize
   ./configure --prefix=/usr
@@ -19,7 +21,7 @@ build() {
 }
 
 package() {
-  cd "$srcdir/inotify-$pkgver"
+  cd "$srcdir/php-inotify-$pkgver"
 
   make INSTALL_ROOT="$pkgdir" install
   echo ';extension=inotify.so' > inotify.ini
