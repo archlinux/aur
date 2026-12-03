@@ -1,6 +1,6 @@
 pkgbase = sarbs-st-terminal-git
 	pkgdesc = Sergi's build of st (Kitty) teil von SARBS
-	pkgver = 1
+	pkgver = 2026.12.02.r13.g430c55e
 	pkgrel = 1
 	url = https://codeberg.org/Sergius/st-terminal
 	arch = x86_64
