@@ -1,8 +1,8 @@
 # Maintainer: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
 
 pkgname="transparent-tor-proxy"
-pkgver=0.5.1
-pkgrel=3
+pkgver=0.5.2
+pkgrel=1
 pkgdesc="A Linux CLI tool that transparently routes all system traffic through the Tor network using nftables"
 
 _git_author="onyks-os"
@@ -24,7 +24,7 @@ url="${_url_github}"
 provides=("${_execname}")
 
 makedepends=('python-setuptools' 'python-build' 'python-installer' 'python-wheel' 'python-hatchling')
-depends=('tor' 'nftables' 'polkit' 'python' 'python-stem' 'python-typer' 'python-rich' 'python-transitions')
+depends=('tor' 'nftables' 'polkit' 'python' 'python-stem' 'python-typer' 'python-rich')
 optdepends=('apparmor: required for managed Tor when the kernel selects AppArmor'
 			'networkmanager: required VPN mode'
 			'wireguard-tools: required VPN mode')
@@ -34,7 +34,7 @@ backup=("etc/${_execname}/${_execname}.conf")
 source=("git+${_url_github}.git#tag=${_git_version}")
 # source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
 # source=("${_pypi_package}-${_pypi_version}.tar.gz::${_url_github}/archive/refs/tags/${_git_version}.tar.gz")
-sha256sums=('21c7c748a5e8b7827a7ede3d20deba4295c980c654a76e85959a8ebf2bbfe549')
+sha256sums=('e4401f32228ac3bfaacde792f71447777cc1519674293cb30c5d7ddeee7e488b')
 
 build() {
 	cd "${srcdir}/${_git_name}/" || exit
@@ -64,6 +64,9 @@ package() {
 
 	# Optional: `systemctl enable --now ttp` to start a session at boot.
 	install -Dm644 "packaging/${_execname}.service" "${pkgdir}/usr/lib/systemd/system/${_execname}.service"
+
+	# Manpage
+	install -Dm644 "packaging/${_execname}.1" "${pkgdir}/usr/share/man/man1/${_execname}.1"
 
 	# Install some documentation.
 	install -Dm644 "README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
