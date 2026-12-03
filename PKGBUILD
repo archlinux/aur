@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=calepin-bin
-pkgver=0.0.63
+pkgver=0.0.64
 pkgrel=1
 pkgdesc="Computational notebooks in Typst"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.xz::${_dl}/calepin-x86_64-unknown-linux-gnu.tar.xz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.xz::${_dl}/calepin-aarch64-unknown-linux-gnu.tar.xz")
-sha256sums_x86_64=('17011bef797d844790bc910cfabc013bab344a2a45f9bd12b2a56ebc23f57a35')
-sha256sums_aarch64=('c49a7b7343bed8cf94f8acdab983c8392ef815f111a4382971b4aa7b7afb2b34')
+sha256sums_x86_64=('251aa5c18487f160fdb5a2059255f5f307704d88dfad531e0f96178ebe8f8aa4')
+sha256sums_aarch64=('d2b62ca9024198e0b774846f30333ddc089fec5c60039f42544093318cf194d7')
 
 package() {
   local _dir
