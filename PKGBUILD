@@ -3,7 +3,7 @@
 pkgname=trctl
 pkgdesc="A transmission daemon CLI"
 url="https://github.com/routakone/trctl"
-pkgver=2.8.0
+pkgver=2.8.1
 pkgrel=1
 arch=('x86_64')
 license=('Apache-2.0')
@@ -13,7 +13,7 @@ depends=(gcc-libs glibc sqlite bash coreutils findutils rsync util-linux systemd
 optdepends=('transmission-cli: the daemon, when it runs on this host'
             's-nail: mail when a torrent has completed')
 makedepends=(cargo git mold)
-sha256sums=('7be61debf6681ae21f810f469aa6136f1fd7be9e77599b39d6585d2cb648160d')
+sha256sums=('1825be203e2d5ac4f1f65f5b5cc1253718b68b0a48533510a9a57e0e93de7638')
 options=(strip)
 
 backup=(
