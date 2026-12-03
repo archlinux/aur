@@ -1,6 +1,6 @@
 pkgbase = zigzag-bin
 	pkgdesc = Embroidery editor: turn SVG artwork into machine embroidery files (PES, DST, JEF, VP3 and more), adjust the stitches visually, and drive a Brother Skitch over Bluetooth
-	pkgver = 0.1.16
+	pkgver = 0.1.17
 	pkgrel = 1
 	url = https://github.com/simpsoka/zigzag
 	arch = x86_64
@@ -27,9 +27,9 @@ pkgbase = zigzag-bin
 	conflicts = zigzag-git
 	options = !strip
 	options = !debug
-	source = zigzag.svg::https://raw.githubusercontent.com/simpsoka/zigzag/v0.1.16/packaging/macos/AppIcon.svg
+	source = zigzag.svg::https://raw.githubusercontent.com/simpsoka/zigzag/v0.1.17/packaging/macos/AppIcon.svg
 	sha256sums = d1f149d732148e59075e27e1ba292bb28226d5814233d44fc6363df753481982
-	source_x86_64 = ZigZag-0.1.16-x86_64-linux.tar.gz::https://github.com/simpsoka/zigzag/releases/download/v0.1.16/ZigZag-0.1.16-x86_64-linux.tar.gz
-	sha256sums_x86_64 = 2d34aa158961c864b304cf09e4391be4956a3d8ef58202d6bedd8887cb157c09
+	source_x86_64 = ZigZag-0.1.17-x86_64-linux.tar.gz::https://github.com/simpsoka/zigzag/releases/download/v0.1.17/ZigZag-0.1.17-x86_64-linux.tar.gz
+	sha256sums_x86_64 = 1f980662b169bdddca92ae88c00f2822b928a07c4c0262c47cd27120e025d78b
 
 pkgname = zigzag-bin
