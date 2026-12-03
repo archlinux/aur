@@ -1,19 +1,19 @@
 pkgbase = clang-uml
 	pkgdesc = Customizable automatic UML diagram generator for C++ based on Clang.
-	pkgver = 0.6.2
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/bkryza/clang-uml
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = cmake
-	makedepends = llvm<22.0
+	makedepends = llvm<24.0
 	makedepends = ninja
-	depends = clang<22.0
+	depends = clang<24.0
 	depends = gcc-libs
 	depends = glibc
-	depends = llvm-libs<22.0
+	depends = llvm-libs<24.0
 	depends = yaml-cpp
-	source = clang-uml-0.6.2.tar.gz::https://github.com/bkryza/clang-uml/archive/refs/tags/0.6.2.tar.gz
-	sha512sums = cd55114749d3fa274a70fa58a896c44d2777b66df9c0c69e7c8d6069dd640117cf920251a87d77bbd0dc751145ab74ddaa34dc028b9f0363a9797b80e6c0f1d9
+	source = clang-uml-0.7.0.tar.gz::https://github.com/bkryza/clang-uml/archive/refs/tags/0.7.0.tar.gz
+	sha512sums = 537f758f8eba3b7b13befead8594f4cdff099ff07888edead41f2c84cea26df50a49676601bf8f6d103e7566ed4f139c2680475dbe70634660786cfaf10f8d70
 
 pkgname = clang-uml
