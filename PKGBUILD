@@ -1,6 +1,6 @@
 # Maintainer: HorneroOS contributors <https://github.com/HorneroOS/greeter>
 pkgname=hornero-greeter
-pkgver=1.5.0
+pkgver=1.6.0
 pkgrel=1
 pkgdesc='HorneroOS SDDM greeter theme on Hornero Signal (generative horizon, offline)'
 arch=('any')
@@ -21,7 +21,7 @@ optdepends=('qt6-multimedia: play an opt-in video background'
 # Named "$pkgname" so the checkout lands at "${srcdir}/$pkgname";
 # package() below only ever reads from there, so AUR chroot builds
 # behave exactly like local packaging/ builds.
-source=("$pkgname::git+https://github.com/HorneroOS/greeter.git#commit=6d389e8757610d556803b9972ff00945cf50b826")
+source=("$pkgname::git+https://github.com/HorneroOS/greeter.git#commit=ba7ac5f5a6eb93b7620d2fba9550a5bcaae85c4e")
 sha256sums=('SKIP')
 
 package() {
