@@ -18,7 +18,7 @@
 # when asked (TensorRT-RTX, OpenVINO) or come from ROCm (MIGraphX).
 
 pkgname=anirust
-pkgver=1.1.6
+pkgver=1.1.7
 pkgrel=1
 _mpv=0.41.0
 _nvh=n13.0.19.0
@@ -109,7 +109,7 @@ package() {
     "$pkgdir/usr/share/icons/hicolor/scalable/apps/io.github.mrfrok.AniRust.svg"
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 }
-sha256sums=('c8ac6e071fa858510879e3351872e0894c1f082fa133a5554bb86d86f9ed500c'
+sha256sums=('96c7d9dbfa35a1fc5908ac7d172678a4734f67311c64d731736966b05c9f8934'
             'ee21092a5ee427353392360929dc64645c54479aefdb5babc5cfbb5fad626209'
             '86d15d1a7c0ac73a0eafdfc57bebfeba7da8264595bf531cf4d8db1c22940116')
 sha256sums_x86_64=('18a00a5e3ac90a5dfcfdf85fdb81d977381a5a2560a4c45dbe9a469d007b1886'
@@ -119,4 +119,4 @@ sha256sums_x86_64=('18a00a5e3ac90a5dfcfdf85fdb81d977381a5a2560a4c45dbe9a469d007b
                    '94d58e30b75d7c7609cfa6f3bdad524deddd14f5f75e85c36d2f827ef5c64731'
                    'd37437f9a9276c5b5f966a4a314c8b08128b06d3fa5b7b5716b8db489dc4136a'
                    '7932fb49341512b959b1744a6d9cbb39e5a1ec89da438a34d0454d5d8df9fecd'
-                   'a9d71d7c338608f9d2f93fbad07fe2822c67e4fcbfe40660812b1b70118f62d9')
+                   'a19579220783348590da4ab09f93d77429c7ebdcde2a943521663e846f8870eb')
