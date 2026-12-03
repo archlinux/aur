@@ -1,7 +1,7 @@
 pkgbase = python-pytorch-rocm-gfx90a-bin
 	pkgdesc = AMD prebuilt PyTorch 2.15.0 + ROCm 10.2 with gfx90a (MI210) kernels
 	pkgver = 2.15.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://repo.amd.com/rocm/
 	arch = x86_64
 	license = BSD-3-Clause
@@ -9,7 +9,7 @@ pkgbase = python-pytorch-rocm-gfx90a-bin
 	makedepends = python-installer
 	makedepends = python-wheel
 	depends = python>=3.14
-	depends = rocm-gfx90a-bin>=10.2
+	depends = rocm-hip-sdk>=10.2
 	depends = python-filelock
 	depends = python-typing_extensions
 	depends = python-setuptools
@@ -55,6 +55,6 @@ pkgbase = python-pytorch-rocm-gfx90a-bin
 	sha512sums = 4348dc04075ef5e6c851ff1bd86e745cdef4e924a15bc52d86a5706e05cefaf4b3eac4fa55af8d33fdc96494db617071b0d939fbee4526f11b4ad14f8f9d8fd0
 	sha512sums = 70a9932acc402c810bcf34c6209051da0169ed64e387591bbd97a7903cf5c6ad37c9dcc2d387c4a084f8fbd7be32283d4c7b21209d702f428690d9ad0002d859
 	sha512sums = 02851132b233b41a7c2e06d795b79ae845029fd5ae7f3f48d3a68c332ee4faf70892ce3aebe3d91936bd3dc7227fe57c029655076bcc88239dbc1ec7a1e1a43a
-	sha512sums = SKIP
+	sha512sums = aa791dafff1c196bacabb454bda2be7dd414da90dbe4db2a24dd5283e5af84002d951a57f1da4ec6eb4d5de1daf4ecdc3ced63b051353e56fea4bb77bd4b05f4
 
 pkgname = python-pytorch-rocm-gfx90a-bin
