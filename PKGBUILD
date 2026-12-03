@@ -1,7 +1,7 @@
 # Maintainer: n0yd
 
 pkgname=overbright-bin
-pkgver=0.7.1
+pkgver=0.8.0
 pkgrel=1
 pkgdesc='Native reimplementation of Need for Speed: Underground 2 in Rust and wgpu (requires original PC game files)'
 arch=('x86_64')
@@ -27,7 +27,7 @@ conflicts=('overbright')
 options=('!strip' '!debug')
 _archive="overbright-${pkgver}-linux-${CARCH}"
 source=("${url}/releases/download/v${pkgver}/${_archive}.tar.gz")
-sha256sums=('da691de3b4abc055b37aba93dc77423e2482e635de5b9fdae9fbd7e58fe53bc5')
+sha256sums=('a02250ae768f075790d19f20e5d964d26179dfbf9786ed0125df53b299516257')
 
 package() {
   cd "${srcdir}/${_archive}"
