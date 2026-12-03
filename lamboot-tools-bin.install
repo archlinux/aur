@@ -1,0 +1,14 @@
+# lamboot-inspect also comes with LamBoot's own package, so neither owns
+# /usr/bin/lamboot-inspect. Each registers its copy and the newer one runs.
+post_install() {
+    /usr/lib/lamboot-tools/lamboot-inspect-alternative register /usr/lib/lamboot-tools
+}
+
+post_upgrade() {
+    post_install
+}
+
+pre_remove() {
+    /usr/lib/lamboot-tools/lamboot-inspect-alternative unregister /usr/lib/lamboot-tools
+    find /usr/lib/lamboot-tools -type d -name __pycache__ -prune -exec rm -rf {} + 2>/dev/null || true
+}
