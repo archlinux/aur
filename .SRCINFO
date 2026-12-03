@@ -1,6 +1,6 @@
 pkgbase = wsml-bin
 	pkgdesc = Subsystem for macOS on Linux: run Mac apps in their own Wayland windows (KVM + GPU-accelerated macOS VM)
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://github.com/akitaonrails/WSM-Linux
 	arch = x86_64
@@ -48,10 +48,10 @@ pkgbase = wsml-bin
 	depends = systemd-libs
 	provides = wsml
 	conflicts = wsml
-	noextract = WSML-0.3.0-x86_64.AppImage
+	noextract = WSML-0.3.1-x86_64.AppImage
 	options = !strip
 	options = !debug
-	source = WSML-0.3.0-x86_64.AppImage::https://github.com/akitaonrails/WSM-Linux/releases/download/v0.3.0/WSML-x86_64.AppImage
-	sha256sums = d4e1d8a993275c68462ca624b9f2946ac32c8f731facf3729e5543487b897b46
+	source = WSML-0.3.1-x86_64.AppImage::https://github.com/akitaonrails/WSM-Linux/releases/download/v0.3.1/WSML-x86_64.AppImage
+	sha256sums = 86f76001cda356c6a205728efb2c6492843a1914cdcaf8e18ec3b1c25909b4df
 
 pkgname = wsml-bin

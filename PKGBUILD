@@ -2,7 +2,7 @@
 # Source of truth: packaging/aur/wsml-bin/PKGBUILD in https://github.com/akitaonrails/WSM-Linux
 # (packaging/aur/publish.sh sets pkgver and the checksum on each release).
 pkgname=wsml-bin
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="Subsystem for macOS on Linux: run Mac apps in their own Wayland windows (KVM + GPU-accelerated macOS VM)"
 arch=('x86_64')
@@ -15,7 +15,7 @@ options=('!strip' '!debug')
 _appimage="WSML-${pkgver}-x86_64.AppImage"
 source=("${_appimage}::${url}/releases/download/v${pkgver}/WSML-x86_64.AppImage")
 noextract=("${_appimage}")
-sha256sums=('d4e1d8a993275c68462ca624b9f2946ac32c8f731facf3729e5543487b897b46')
+sha256sums=('86f76001cda356c6a205728efb2c6492843a1914cdcaf8e18ec3b1c25909b4df')
 
 prepare() {
   chmod +x "${_appimage}"
