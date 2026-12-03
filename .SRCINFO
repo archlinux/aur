@@ -1,7 +1,7 @@
 pkgbase = viseron
 	pkgdesc = Self-hosted, local only NVR with object detection
 	pkgver = 3.7.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/roflcoopter/viseron
 	arch = x86_64
 	license = MIT
