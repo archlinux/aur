@@ -1,6 +1,6 @@
 pkgbase = super-paste-bin
 	pkgdesc = Native GPUI clipboard manager with OCR and settings synchronization (upstream binary)
-	pkgver = 1.0.4
+	pkgver = 1.0.5
 	pkgrel = 1
 	url = https://github.com/Teddy-Zhu/super_paste_app
 	arch = x86_64
@@ -27,13 +27,13 @@ pkgbase = super-paste-bin
 	provides = super-paste
 	conflicts = super-paste
 	conflicts = super-paste-rs
-	noextract = super-paste_1.0.4_x86_64-unknown-linux-gnu.deb
+	noextract = super-paste_1.0.5_x86_64-unknown-linux-gnu.deb
 	options = !strip
 	options = !debug
 	options = !lto
-	source = super-paste_1.0.4_x86_64-unknown-linux-gnu.deb::https://github.com/Teddy-Zhu/super_paste_app/releases/download/v1.0.4/super-paste_1.0.4_x86_64-unknown-linux-gnu.deb
-	source = LICENSE::https://raw.githubusercontent.com/Teddy-Zhu/super_paste_app/v1.0.4/LICENSE
-	sha256sums = e1f73fb9b3d1e716894fa7029304d7c75da7d6cf84d7e26fc862485087b86f59
+	source = super-paste_1.0.5_x86_64-unknown-linux-gnu.deb::https://github.com/Teddy-Zhu/super_paste_app/releases/download/v1.0.5/super-paste_1.0.5_x86_64-unknown-linux-gnu.deb
+	source = LICENSE::https://raw.githubusercontent.com/Teddy-Zhu/super_paste_app/v1.0.5/LICENSE
+	sha256sums = a71b9a8a3f1eed53ada1334c25c9d7333ee92f61cd12f34dfedc3992b3c6bdb6
 	sha256sums = a8f796fa5f04306af3584fd06051cc72673585b80ed604843df1fd385bc12971
 
 pkgname = super-paste-bin
