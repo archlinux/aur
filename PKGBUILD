@@ -1,11 +1,11 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=GSVA
-_pkgver=3.0.3
+_pkgver=3.0.4
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
-pkgdesc="Gene Set Variation Analysis for Microarray and RNA-Seq Data"
+pkgdesc="Gene Set Variation Analysis for Bulk, Single-Cell and Spatially-Resolved Omics Data"
 arch=(x86_64)
 url="https://bioconductor.org/packages/$_pkgname"
 license=('Artistic-2.0')
@@ -71,8 +71,8 @@ optdepends=(
   r-tenxvisiumdata
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('4c0f62c65b6a4076f566f5c5534ae1e3')
-b2sums=('b4b342aaea638602841892638315aebf1780132617e8bfa3cd2a784e6f19ca708a6f1a781f8731c44c91756725a094ad4d7f274f4023da2d65d4d60214906ea4')
+md5sums=('2b9be3a7d698b6f0bcb915ac6a53a5f8')
+b2sums=('1dfcf4dce09f4e330d4969a30f05a71185ca5e626033a4d896ffdbb6c6a65282912d0e4ba045e9384b948016b17f55d3259d0b6db924ecee317445525f5e3e25')
 
 build() {
   mkdir build
