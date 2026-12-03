@@ -4,20 +4,21 @@
 # After tagging v$pkgver: updpkgsums && makepkg -s && namcap ... && makepkg --printsrcinfo > .SRCINFO
 
 pkgname=chkntfs
-pkgver=0.18.0
+pkgver=0.20.0
 pkgrel=1
 pkgdesc="Linux-native NTFS checker, repair, and read-only recovery tool"
 arch=('x86_64' 'aarch64')
 url="https://github.com/aperkins81/chkntfs"
 license=('MIT')
-depends=('gcc-libs')
+depends=('glibc' 'libgcc')
 optdepends=(
   'ntfs-3g: mount/probe the volume after repair; userspace NTFS utilities'
   'smartmontools: optional SMART health in info/check/rescue'
 )
 makedepends=('cargo')
+checkdepends=('ntfs-3g')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('5ca7c0ac7791bd12846c880e6105a27dbc0932654941357180b4ecebe83cd8dd')
+sha256sums=('b12eff045a3d3a2d4ce844b6036e4052a531b588a2a9003235588c1bc6338a92')
 
 prepare() {
   cd "$pkgname-$pkgver"
