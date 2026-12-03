@@ -1,0 +1,5 @@
+[ketch-bin]
+source = "github"
+github = "1broseidon/ketch"
+use_latest_release = true
+prefix = "v"
