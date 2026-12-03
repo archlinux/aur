@@ -3,7 +3,7 @@
 _pkgname=celestia
 pkgname=${_pkgname}-bin
 pkgver=1.7.0
-pkgrel=47
+pkgrel=48
 pkgdesc="Real-time space simulation"
 arch=('x86_64')
 url="https://celestiaproject.space/"
@@ -19,8 +19,8 @@ _archive_extension="pkg.tar.zst"
 _celestia_ui="qt6"
 
 _version_cspice="67-8.1"
-_version_celestia_app="git20261125+451d4af-1.1"
-_version_celestia_data="git20261124+1bbbf41-1.1"
+_version_celestia_app="git20261202+636587f-1.1"
+_version_celestia_data="git20261203+b1242ed-1.1"
 
 source=(
 	"$_download_url/celestia-data-${pkgver}~${_version_celestia_data}-any.${_archive_extension}"
@@ -35,13 +35,13 @@ source_x86_64=(
 
 	"$_download_url/cspice-${_version_cspice}-${arch[0]}.${_archive_extension}"
 )
-sha256sums=('a1b769de7cb337201651f04a55d53e18101c1afa9e0d83477eb15879ef438e8d'
-            '4d37e2a0175c8aa4ba8da4422f354b2ae9cdce80c4188da0ec8f3cd29916e146'
-            '4c1ad3ce9ff88e79bb261d276975a8d69174f3da59757ae44330556ad074ebc8'
-            '7c84627cab538fc15b38fc8875da042a2df550ebe009be10bf7d9a006feb8aec')
-sha256sums_x86_64=('1215829d00db2f8af91244806b3fee2591125da3edf28a76289a015094d2c716'
-                   '395ad86c1628a5b299132c7e34ae655ad9881e119397fa30017398e530bc6f95'
-                   'd269bc393c4ed15a6972451ae7cbb8614f3dd7234653bc44790f276cf9c5e0ba'
+sha256sums=('00277aa20e21fcabf0d7984a0f31b1bd6763f825c8287fdaf7a1c0ce1e204580'
+            '8ab9174f0f29050ccd5afd0efeb82c3043b4b7a110611830da3c7a97fdf159b0'
+            'cfb4a99114dde2c20f134f1c9add390164489a08c3d3da73f52c5c01da3ff146'
+            '33c097c24b4444cfe43f83173039ac4446be7785074afa97b82939dc33b31a33')
+sha256sums_x86_64=('cd9a2a55f66f565eb361e502129ba0ab122ace8ee696f7dc783868b200a5556c'
+                   'bda49827d8e019a7a4905e194275584e39f3efc1b402554fbc8c64a3338602ae'
+                   'da57c37b15add27531de699c8ce770ec3dbea82bd939eb53bd0f6556a431b57e'
                    'e3eb5183d0d37f169567f3f7e1a2b1c8a2c5d31d1878bfc9eb356420345c0eaa')
 
 
