@@ -1,8 +1,8 @@
-# Maintainer: user827 <user827@users.noreply.github.com>
+# Maintainer: routakone <routakone@users.noreply.github.com>
 
 pkgname=xaskpass
 pkgdesc="A lightweight passphrase dialog for Wayland and X11"
-url="https://github.com/user827/xaskpass.git"
+url="https://github.com/routakone/xaskpass.git"
 pkgver=3.0.0
 pkgrel=1
 arch=('x86_64')
@@ -12,7 +12,7 @@ depends=(libxcb pango cairo libxkbcommon libxkbcommon-x11 fontconfig glib2)
 source=("$pkgname::git+$url#tag=v${pkgver}")
 sha256sums=(SKIP)
 # Needs maintenance
-#validpgpkeys=(D47AF080A89B17BA083053B68DFE60B7327D52D6) # user827
+#validpgpkeys=(D47AF080A89B17BA083053B68DFE60B7327D52D6) # routakone
 options=(strip)
 
 prepare() {
