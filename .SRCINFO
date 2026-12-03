@@ -1,6 +1,6 @@
 pkgbase = uq
 	pkgdesc = Themeable Hyprland desktop: shell, theme and layout daemon, CLI and base config
-	pkgver = 0.3.60
+	pkgver = 0.3.62
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uq
 	install = uq.install
@@ -17,7 +17,6 @@ pkgbase = uq
 	depends = dbus
 	depends = glib2
 	depends = shared-mime-info
-	depends = qt6ct
 	depends = gcc-libs
 	depends = quickshell>=0.3.1
 	depends = quickshell<0.4
@@ -44,8 +43,7 @@ pkgbase = uq
 	depends = libxkbcommon
 	depends = xkeyboard-config
 	depends = kio-admin
-	optdepends = plasma5-integration: Qt 5 apps follow the uQ theme (with kvantum-qt5)
-	optdepends = kvantum-qt5: the uQ widget style for Qt 5 apps
+	optdepends = qt6ct: Qt apps follow the uQ theme where plasma-integration is not installed
 	optdepends = kyko: default terminal (SUPER+Return)
 	optdepends = kitty: terminal used where kyko is not installed
 	optdepends = bibata-cursor-theme: cursor theme used by every uQ theme
@@ -89,7 +87,7 @@ pkgbase = uq
 	backup = etc/pam.d/uq-lock-fingerprint
 	backup = etc/uq/greetd.toml
 	backup = etc/uq/greeter.toml
-	source = uq-0.3.60.tar.gz::https://github.com/asafelobotomy/uq/releases/download/v0.3.60/uq-0.3.60.tar.gz
-	sha256sums = 2efe2f49d1856a95e2c041ee0d63689eca1c19c4674b053e7180dce06d9c9e36
+	source = uq-0.3.62.tar.gz::https://github.com/asafelobotomy/uq/releases/download/v0.3.62/uq-0.3.62.tar.gz
+	sha256sums = 39baa79b908e924d33ac47521152e9a8e57d521233e7c9064fa068e915371abb
 
 pkgname = uq
