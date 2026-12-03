@@ -1,0 +1,5 @@
+[backplane]
+source = "github"
+github = "BackplaneWorks/Backplane"
+use_latest_release = true
+prefix = "v"
