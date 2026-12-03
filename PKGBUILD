@@ -6,7 +6,7 @@ _appname=${_gitname,,}
 pkgname=${_appname}-bin
 pkgdesc="A real-time ASCII camera for your terminal"
 
-pkgver=0.3.1
+pkgver=0.4.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,8 +26,8 @@ options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('0287e8553d6ceccddbd6ec0b046febb5a9c841b16b5124a77f2018688d50c675')
-sha256sums_aarch64=('081ba91106fef3f6c83317f5d6b845a2d7cc18550d87c422b2d9cc603632489c')
+sha256sums_x86_64=('da263eef48e0da1abce369aca59a062ea9a650f19a8b1748da3191c0999b648d')
+sha256sums_aarch64=('9d0fd45438280ce519f166febb6058c78bb44b72e8fc02bf63f6d4bbcd6df0d4')
 
 
 package() {
