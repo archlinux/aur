@@ -2,7 +2,7 @@
 # This file is rendered by .github/workflows/release.yml — pkgver and
 # sha256sums are substituted there before the package is pushed to the AUR.
 pkgname=rsusage
-pkgver=0.2.4
+pkgver=0.2.5
 pkgrel=1
 pkgdesc="Blazing fast usage reports for coding agents - a Rust rewrite of ccusage"
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ conflicts=('rsusage-bin')
 # (mimalloc/sqlite) that rust-lld cannot read -> undefined mi_* symbols
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('08bbcbe6a5eb3199f07465e3818760b3e195700825da82d0daf6e10a3c66b098')
+sha256sums=('c2f65fcb02b7f280561f036d9e712e107def0594212d6b031c9060570b8e8cf0')
 
 build() {
     cd "$pkgname-$pkgver"
