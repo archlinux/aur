@@ -3,7 +3,7 @@
 
 pkgname=intel-sgx-psw-bin
 pkgdesc='Intel® Software Guard Extensions Platform Software for Linux* OS'
-pkgver=2.30.1
+pkgver=2.31
 pkgrel=1
 url='https://github.com/intel/confidential-computing.sgx'
 arch=(x86_64)
@@ -19,7 +19,7 @@ backup=(
 )
 source=("sgx_${pkgver}_debian_local_repo.tgz::https://download.01.org/intel-sgx/sgx-linux/${pkgver}/distro/Debian13/sgx_debian_local_repo.tgz"
        'intel-sgx-sysusers.conf')
-b2sums=('93bb0d60a1312adc66388cbe4dc250929eb29c10622833f83e371d279a6337bf77d0a9923852f87a612362bad34aab33a2287a414693e57514ebcd22b49e2445'
+b2sums=('5dc8ae77ea2f35dc186efff8ec12948fbf15f530418dfb1e082392e1b8fcc8f04f53bd03f6c1bb88a7d1ec552088021ef37aed1bac61920a953c339ad4e9256b'
         'f0a1415f8e88ffe2fe189c56a701a9756f74947375f142aa3965679129d3182f1b380beea02d70e07cbe7c9443461b8cbb674193ae07f71d543d13a10ecaf7ff')
 
 # Move files to standard Arch Linux folders (namcap rule: directoryname).
