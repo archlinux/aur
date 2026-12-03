@@ -1,9 +1,9 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=ofdgo-git
-pkgver=1.0.2+r2+g3912678
+pkgver=1.0.2+r5+g2464529
 pkgrel=1
-pkgdesc="Native cross-platform pure-Go OFD / PDF rendering and viewing tool"
+pkgdesc="Native cross-platform pure-Go OFD / PDF / XPS rendering and viewing tool"
 arch=($CARCH)
 url="https://github.com/xiaoqidun/ofdgo"
 license=('Apache-2.0')
@@ -64,16 +64,16 @@ Type=Application
 Version=1.0
 Name=ofdgo
 Name[zh_CN]=ofdgo
-GenericName=OFD / PDF Document Viewer
-GenericName[zh_CN]=OFD / PDF 文档阅读器
-Comment=Native cross-platform pure-Go OFD / PDF rendering and viewing tool
-Comment[zh_CN]=原生跨平台纯 Go 语言 OFD / PDF 渲染与阅读工具
+GenericName=OFD / PDF / XPS Document Viewer
+GenericName[zh_CN]=OFD / PDF / XPS 文档阅读器
+Comment=Native cross-platform pure-Go OFD / PDF / XPS rendering and viewing tool
+Comment[zh_CN]=原生跨平台纯 Go 语言 OFD / PDF / XPS 渲染与阅读工具
 Exec=ofdgo %F
 Icon=ofdgo
 Terminal=false
 StartupNotify=true
 Categories=Office;Viewer;
-MimeType=application/ofd;application/pdf;
+MimeType=application/ofd;application/pdf;application/vnd.ms-xpsdocument;application/oxps;
 EOF
     install -vDm0644 /dev/stdin ${pkgdir}/usr/share/mime/packages/${pkgname%-git}.xml <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
@@ -82,6 +82,16 @@ EOF
     <comment>Open Fixed-layout Document</comment>
     <comment xml:lang="zh_CN">OFD 文档</comment>
     <glob pattern="*.ofd"/>
+  </mime-type>
+  <mime-type type="application/vnd.ms-xpsdocument">
+    <comment>XML Paper Specification Document</comment>
+    <comment xml:lang="zh_CN">XPS 文档</comment>
+    <glob pattern="*.xps"/>
+  </mime-type>
+  <mime-type type="application/oxps">
+    <comment>Open XML Paper Specification Document</comment>
+    <comment xml:lang="zh_CN">OpenXPS 文档</comment>
+    <glob pattern="*.oxps"/>
   </mime-type>
 </mime-info>
 EOF
