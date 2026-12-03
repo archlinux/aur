@@ -1,8 +1,8 @@
-# Maintainer: user827 <user827@users.noreply.github.com>
+# Maintainer: routakone <routakone@users.noreply.github.com>
 
 pkgname=trctl
 pkgdesc="A transmission daemon CLI"
-url="https://github.com/user827/trctl"
+url="https://github.com/routakone/trctl"
 pkgver=2.8.0
 pkgrel=1
 arch=('x86_64')
@@ -14,7 +14,7 @@ optdepends=('transmission-cli: the daemon, when it runs on this host'
             's-nail: mail when a torrent has completed')
 makedepends=(cargo git mold)
 sha256sums=(SKIP)
-validpgpkeys=(D47AF080A89B17BA083053B68DFE60B7327D52D6) # user827
+validpgpkeys=(D47AF080A89B17BA083053B68DFE60B7327D52D6) # routakone
 options=(strip)
 
 backup=(

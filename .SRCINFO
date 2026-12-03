@@ -2,7 +2,7 @@ pkgbase = trctl
 	pkgdesc = A transmission daemon CLI
 	pkgver = 2.8.0
 	pkgrel = 1
-	url = https://github.com/user827/trctl
+	url = https://github.com/routakone/trctl
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = cargo
@@ -22,7 +22,7 @@ pkgbase = trctl
 	options = strip
 	backup = etc/trctl/completed.toml
 	backup = etc/trctl/completed.conf
-	source = trctl::git+https://github.com/user827/trctl.git#tag=v2.8.0?signed
+	source = trctl::git+https://github.com/routakone/trctl.git#tag=v2.8.0?signed
 	validpgpkeys = D47AF080A89B17BA083053B68DFE60B7327D52D6
 	sha256sums = SKIP
 
