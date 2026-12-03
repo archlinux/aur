@@ -1,6 +1,6 @@
 # Maintainer: HorneroOS contributors <https://github.com/HorneroOS/greeter>
 pkgname=hornero-greeter-greetd
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='HorneroOS graphical greeter for greetd on Hornero Signal (Qt6/QML, cage)'
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ depends=('greetd' 'cage' 'qt6-base' 'qt6-declarative' 'qt6-wayland' 'ttf-ibm-ple
 makedepends=('cmake' 'git' 'ninja' 'qt6-tools')
 # Named "$pkgname" so the checkout lands at "${srcdir}/$pkgname", like
 # the SDDM theme package; build functions only read from there.
-source=("$pkgname::git+https://github.com/HorneroOS/greeter.git#commit=6d389e8757610d556803b9972ff00945cf50b826")
+source=("$pkgname::git+https://github.com/HorneroOS/greeter.git#commit=ba7ac5f5a6eb93b7620d2fba9550a5bcaae85c4e")
 sha256sums=('SKIP')
 install=hornero-greeter-greetd.install
 

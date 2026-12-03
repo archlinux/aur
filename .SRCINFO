@@ -1,6 +1,6 @@
 pkgbase = hornero-greeter-greetd
 	pkgdesc = HorneroOS graphical greeter for greetd on Hornero Signal (Qt6/QML, cage)
-	pkgver = 0.4.0
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/HorneroOS/greeter
 	install = hornero-greeter-greetd.install
@@ -17,7 +17,7 @@ pkgbase = hornero-greeter-greetd
 	depends = qt6-declarative
 	depends = qt6-wayland
 	depends = ttf-ibm-plex
-	source = hornero-greeter-greetd::git+https://github.com/HorneroOS/greeter.git#commit=6d389e8757610d556803b9972ff00945cf50b826
+	source = hornero-greeter-greetd::git+https://github.com/HorneroOS/greeter.git#commit=ba7ac5f5a6eb93b7620d2fba9550a5bcaae85c4e
 	sha256sums = SKIP
 
 pkgname = hornero-greeter-greetd
