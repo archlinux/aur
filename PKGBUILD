@@ -1,6 +1,6 @@
 # Maintainer: Anas Elgarhy <anas.elgarhy.dev@gmail.com>
 pkgname=toaster
-pkgver=0.5.1
+pkgver=0.5.12
 pkgrel=1
 pkgdesc='Hears whatever is playing and writes it out as live Strudel code, with visuals'
 arch=(
@@ -24,10 +24,10 @@ source=(
     '0002-chore-npm-update-the-packages.patch'
 )
 sha256sums=(
-    '658f19165cee95cb75ad764d7a050138a3065d4a2729c40c524a4dce207cb13b'
+    '328a22b8db6ca866d03a1fa6a7b70810aa6e5a6e46a9be8d5b50959f752282be'
     'd8716162035147616f5702802e039456968fa2d594c070d4a6ede66845caa01c'
-    '7794f95b44910fd10e412dddea883530bf4b8514eccd1599f4509aca485b8367'
-    'c6c7c28db13796d23ef53d6092942863cf3de4224f68d8d5bd0c3b76cf9b65e4'
+    '075ee8f60919019407cd3de45c71d5c60429e768c4012900a637209a30035799'
+    '497a4ea3addfa20c3a1bc4fb922e4a38217ce8fe2cc6678c731ec49b3fac5478'
 )
 
 prepare() {

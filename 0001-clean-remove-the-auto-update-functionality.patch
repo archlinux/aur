@@ -1,4 +1,4 @@
-From 2c4844148e56e59a5c5da8642a9b87ce174da390 Mon Sep 17 00:00:00 2001
+From 6d0d54655031941e3d809f53c6a76c5222cfc04f Mon Sep 17 00:00:00 2001
 From: Anas Elgarhy <anas.elgarhy.dev@gmail.com>
 Date: Wed, 28 Oct 2026 19:26:07 +0300
 Subject: [PATCH 1/3] clean: remove the auto update functionality
@@ -13,7 +13,7 @@ Subject: [PATCH 1/3] clean: remove the auto update functionality
  delete mode 100644 update.js
 
 diff --git a/main.js b/main.js
-index 8a689ed..18e2078 100644
+index 33df0ea..856aa70 100644
 --- a/main.js
 +++ b/main.js
 @@ -5,7 +5,6 @@ const path = require('node:path');
@@ -24,7 +24,7 @@ index 8a689ed..18e2078 100644
  // The header's star button: the project's page, and its star count on GitHub, asked at most once every
  // ten minutes (null when it can't be had). (Kept out of update.js: a change there only shows at the next
  // update.)
-@@ -623,16 +622,7 @@ function setUpIpc() {
+@@ -656,16 +655,7 @@ function setUpIpc() {
      return on;
    });
    ipcMain.handle('app:version', () => app.getVersion());
@@ -43,10 +43,10 @@ index 8a689ed..18e2078 100644
    ipcMain.handle('repo:stars', () => repoStars().catch(() => null));
    ipcMain.handle('repo:open', () => shell.openExternal(REPO_PAGE));
 diff --git a/preload.js b/preload.js
-index 00fa3bd..9bb7dbe 100644
+index 2cf31f5..108446a 100644
 --- a/preload.js
 +++ b/preload.js
-@@ -46,12 +46,7 @@ contextBridge.exposeInMainWorld('nc', {
+@@ -51,12 +51,7 @@ contextBridge.exposeInMainWorld('nc', {
    onTakeFailed: (fn) => ipcRenderer.on('take:failed', (_e, why) => fn(why)),
    // Drop clips (J): a finished clip, whole, into Videos\Toaster.
    saveClip: (buf, ext) => ipcRenderer.invoke('clip:save', buf, ext),
@@ -60,10 +60,10 @@ index 00fa3bd..9bb7dbe 100644
    stars: () => ipcRenderer.invoke('repo:stars'),
    openRepo: () => ipcRenderer.invoke('repo:open'),
 diff --git a/renderer/app.js b/renderer/app.js
-index aa8a3df..4f14901 100644
+index deb14bb..85afd2b 100644
 --- a/renderer/app.js
 +++ b/renderer/app.js
-@@ -202,7 +202,6 @@ const state = {
+@@ -223,7 +223,6 @@ const state = {
    earthTour: true,
    earthClip: 'aurora', // the Earth's view (A while it's on): EARTH_CLIPS
    calm: false, // fewer flashes (the help's setting; on at first if Windows' animations are off)
@@ -71,16 +71,16 @@ index aa8a3df..4f14901 100644
    mirror: true, // the camera mirrored, as a selfie view is; off, as the camera sees it (the help's setting; see camview.js)
    playerBar: true, // the player bar along the bottom (the help's setting; see player.js)
    playerRec: false, // and in a recording, which leaves it out unless this is on (the help's setting too)
-@@ -228,7 +227,7 @@ let col = { bg: [5, 29, 181], fg: [255, 255, 255], ink: [2, 11, 69] };
+@@ -249,7 +248,7 @@ let col = { bg: [5, 29, 181], fg: [255, 255, 255], ink: [2, 11, 69] };
  
  // The look you picked (background and its strength, blocks, orb, card, glass, theme, drop effect)
  // is remembered between launches. The camera always starts off.
--const SAVED = ['perfectCopy', 'stagedTypos', 'hintsDone', 'keys', 'codeHidden', 'beatHidden', 'crt', 'look', 'strength', 'blocks', 'blockLook', 'gameScreens', 'orb', 'card', 'cardV', 'cardBig', 'glass', 'theme', 'drop', 'syncTrim', 'camFx', 'calm', 'updates', 'mirror', 'playerBar', 'playerRec', 'worldLook', 'chromeCollage', 'spectroTheme', 'sceneryTheme', 'sceneryScene', 'spaghettiKind', 'radio', 'seenVersion', 'userScenes', 'radioStations', 'spotifyLinks', 'queueRepeat', 'queueShuffle', 'libCover', 'queueResume', 'recentAlbums', 'glassPlates', 'earthClip', 'patternKick', 'earthTour'];
-+const SAVED = ['perfectCopy', 'stagedTypos', 'hintsDone', 'keys', 'codeHidden', 'beatHidden', 'crt', 'look', 'strength', 'blocks', 'blockLook', 'gameScreens', 'orb', 'card', 'cardV', 'cardBig', 'glass', 'theme', 'drop', 'syncTrim', 'camFx', 'calm', 'mirror', 'playerBar', 'playerRec', 'worldLook', 'chromeCollage', 'spectroTheme', 'sceneryTheme', 'sceneryScene', 'spaghettiKind', 'radio', 'seenVersion', 'userScenes', 'radioStations', 'spotifyLinks', 'queueRepeat', 'queueShuffle', 'libCover', 'queueResume', 'recentAlbums', 'glassPlates', 'earthClip', 'patternKick', 'earthTour'];
+-const SAVED = ['handPoints', 'perfectCopy', 'stagedTypos', 'hintsDone', 'keys', 'codeHidden', 'beatHidden', 'crt', 'look', 'strength', 'blocks', 'blockLook', 'gameScreens', 'orb', 'card', 'cardV', 'cardBig', 'glass', 'glassHands', 'theme', 'drop', 'syncTrim', 'camFx', 'calm', 'updates', 'mirror', 'playerBar', 'playerRec', 'worldLook', 'chromeCollage', 'spectroTheme', 'sceneryTheme', 'sceneryScene', 'spaghettiKind', 'radio', 'seenVersion', 'userScenes', 'radioStations', 'spotifyLinks', 'queueRepeat', 'queueShuffle', 'libCover', 'queueResume', 'recentAlbums', 'glassPlates', 'earthClip', 'patternKick', 'earthTour'];
++const SAVED = ['handPoints', 'perfectCopy', 'stagedTypos', 'hintsDone', 'keys', 'codeHidden', 'beatHidden', 'crt', 'look', 'strength', 'blocks', 'blockLook', 'gameScreens', 'orb', 'card', 'cardV', 'cardBig', 'glass', 'glassHands', 'theme', 'drop', 'syncTrim', 'camFx', 'calm', 'mirror', 'playerBar', 'playerRec', 'worldLook', 'chromeCollage', 'spectroTheme', 'sceneryTheme', 'sceneryScene', 'spaghettiKind', 'radio', 'seenVersion', 'userScenes', 'radioStations', 'spotifyLinks', 'queueRepeat', 'queueShuffle', 'libCover', 'queueResume', 'recentAlbums', 'glassPlates', 'earthClip', 'patternKick', 'earthTour'];
  function sceneDomains() {
    return { visual: VISUALS, theme: THEMES, blockLook: BLOCK_LOOKS, gameScreens: GAME_SCREENS,
      sceneryScene: ['auto', ...scenery.scenes], blocks: true, vertical: true, orb: true, libCover: ['chars', 'photo'],
-@@ -1362,19 +1361,6 @@ function setCalm(on) {
+@@ -1416,19 +1415,6 @@ function setCalm(on) {
  }
  $('calm').addEventListener('change', (e) => setCalm(e.target.checked));
  
@@ -100,7 +100,7 @@ index aa8a3df..4f14901 100644
  // Mirror the camera: the help's checkbox, and Ctrl+K's "camera: mirrored" and "camera: not mirrored". On
  // (as it always was), the camera is shown as a mirror shows you; off, as the camera sees it, for pointing
  // it at your gear. The camera layer, the ASCII camera, the dots, the voxels, big eyes, the cut-out, the
-@@ -1404,56 +1390,6 @@ function setPlayerRec(on) {
+@@ -1458,56 +1444,6 @@ function setPlayerRec(on) {
  }
  $('playerbar').addEventListener('change', (e) => setPlayerBar(e.target.checked));
  $('playerrec').addEventListener('change', (e) => setPlayerRec(e.target.checked));
@@ -157,7 +157,7 @@ index aa8a3df..4f14901 100644
  
  // What's new (news.js): after an update, once, a box with what came in since the version last
  // opened, each with its key (the first time Toaster opens, the welcome note instead); "Show in
-@@ -3108,7 +3044,6 @@ setGlassPlates(state.glassPlates, false);
+@@ -3539,7 +3475,6 @@ setGlassPlates(state.glassPlates, false);
  const looksReady = loadLooks();
  setCalm(state.calm);
  setStagedTypos(state.stagedTypos);
@@ -166,12 +166,12 @@ index aa8a3df..4f14901 100644
  setPlayerBar(state.playerBar);
  setPlayerRec(state.playerRec);
 diff --git a/renderer/index.html b/renderer/index.html
-index 912770e..91d9315 100644
+index 0e7a43c..00866f1 100644
 --- a/renderer/index.html
 +++ b/renderer/index.html
-@@ -125,7 +125,6 @@
-   <p>Toaster listens to whatever your <span class="os-win">PC</span><span class="os-mac">Mac</span> plays and writes it out as Strudel code, live: the drums on a 16-step grid, the tempo, bass, chords, key and lead line. A new song starts a fresh page. It's a reconstruction for show, not an exact transcription; steady beats work best.</p>
-   <p>When the kick comes back after a break, the backgrounds answer the drop, and the drop effect, if you've picked one with <kbd data-k="dropfx">B</kbd>, takes over the screen. The camera features run on this <span class="os-win">PC</span><span class="os-mac">Mac</span>; nothing is uploaded. Your picks are remembered, except the camera, which always starts off.</p>
+@@ -128,7 +128,6 @@
+   <p class="t-how">Toaster listens to whatever your <span class="os-win">PC</span><span class="os-mac">Mac</span> plays and writes it out as Strudel code, live: the drums on a 16-step grid, the tempo, bass, chords, key and lead line. A new song starts a fresh page. It's a reconstruction for show, not an exact transcription; steady beats work best.</p>
+   <p class="t-how">When the kick comes back after a break, the backgrounds answer the drop, and the drop effect, if you've picked one with <kbd data-k="dropfx">B</kbd>, takes over the screen. The camera features run on this <span class="os-win">PC</span><span class="os-mac">Mac</span>; nothing is uploaded. Your picks are remembered, except the camera, which always starts off.</p>
    <label class="calm"><input type="checkbox" id="calm" /><span><b>Fewer flashes</b>: no full-screen flashes, hard cuts or colour flashes. On from the start if <span class="os-win">Windows' "Show animations" is off</span><span class="os-mac">the Mac's Reduce motion setting is on</span>.</span></label>
 -  <label class="calm"><input type="checkbox" id="updates" /><span><b>Updates</b>: when it starts, Toaster asks GitHub whether there's a newer version, and offers it if there is. Nothing else is sent.</span></label>
    <label class="calm"><input type="checkbox" id="mirror" /><span><b>Mirror the camera</b>: on, as a mirror shows you; off, as the camera sees it, for pointing it at your gear.</span></label>
