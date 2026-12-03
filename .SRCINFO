@@ -1,6 +1,6 @@
 pkgbase = kanban4ai
 	pkgdesc = Native kanban board CLI and TUI driven by AI coding agents
-	pkgver = 0.8.33
+	pkgver = 0.8.34
 	pkgrel = 1
 	url = https://github.com/sougstron/kanban4ai
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = kanban4ai
 	optdepends = libnotify: desktop notifications through notify-send
 	optdepends = wl-clipboard: paste images under Wayland
 	optdepends = xclip: paste images under X11
-	source = kanban4ai-0.8.33.tar.gz::https://github.com/sougstron/kanban4ai/archive/refs/tags/v0.8.33.tar.gz
-	sha256sums = ff8bb5a91a21e81e1ae0030fd54e926592051f0840a2251eb7fe3096b931e093
+	source = kanban4ai-0.8.34.tar.gz::https://github.com/sougstron/kanban4ai/archive/refs/tags/v0.8.34.tar.gz
+	sha256sums = 1785345fbc229d079ecc6cb11d4f29c7ab9a69ea8fc29f51c23140ad8e57f287
 
 pkgname = kanban4ai
