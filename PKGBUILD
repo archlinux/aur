@@ -6,7 +6,7 @@
 # scripts/aur-files.sh vX.Y.Z in an Arch container, or makepkg from a copy.
 
 pkgname=emobie
-pkgver=0.11.1
+pkgver=0.11.2
 pkgrel=1
 pkgdesc="Compact emoji palette with macros and optional text expansion"
 arch=('x86_64')
@@ -29,7 +29,7 @@ optdepends=(
   'noto-fonts: characters for every font style (script, fraktur, circled and the rest)'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('26bc026ccaf9b813d850bfd0ca25b9f866bf83ce56ef7864f7b39fe0ca649ecc')
+sha256sums=('3dae96e580b103c0e6c517c3802accc2330a79861afdcfd997082021cbde52d0')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
@@ -77,8 +77,6 @@ package() {
     "$pkgdir/usr/share/emobie/selinux/emobie-inputd.te"
   install -Dm644 packaging/io.github.asafelobotomy.emobie.desktop \
     "$pkgdir/usr/share/applications/io.github.asafelobotomy.emobie.desktop"
-  ln -s io.github.asafelobotomy.emobie.desktop \
-    "$pkgdir/usr/share/applications/emobie.desktop"
   for pair in \
     "16:16x16.png" "22:22x22.png" "24:24x24.png" "32:32x32.png" \
     "48:48x48.png" "64:64x64.png" "128:128x128.png" "256:256x256.png" \
