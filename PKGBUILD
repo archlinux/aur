@@ -1,6 +1,6 @@
 # Maintainer: Nick Humrich <nick@humrich.us>
 pkgname=bridge-bin
-pkgver=0.14.0
+pkgver=0.15.0
 pkgrel=1
 pkgdesc="Global, dependency-aware task list that persists across repos and AI sessions"
 arch=('x86_64' 'aarch64')
@@ -10,8 +10,8 @@ provides=('bridge')
 conflicts=('bridge')
 source_x86_64=("br-${pkgver}-linux-amd64::${url}/releases/download/v${pkgver}/br-linux-amd64")
 source_aarch64=("br-${pkgver}-linux-arm64::${url}/releases/download/v${pkgver}/br-linux-arm64")
-sha256sums_x86_64=('847b68e5dc741d23178531f166a97a8b2c873076af3c63ef4efb4e76ae46f8ed')
-sha256sums_aarch64=('266fbcd326147310bf75db50408d14d3bb8ac75d57e72bd65ae1036b42ae88b7')
+sha256sums_x86_64=('c969add0738cfc3d5101eb8b6a354adf93556a254116dc2bbb77bd598b6d9781')
+sha256sums_aarch64=('26b11f0e11c46e18f199e19f05cf09457e73392afd145f7ea03ab32e08bc789f')
 
 package() {
   install -Dm755 "${srcdir}/br-${pkgver}-linux-amd64" "${pkgdir}/usr/bin/br" 2>/dev/null \

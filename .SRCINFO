@@ -1,6 +1,6 @@
 pkgbase = bridge-bin
 	pkgdesc = Global, dependency-aware task list that persists across repos and AI sessions
-	pkgver = 0.14.0
+	pkgver = 0.15.0
 	pkgrel = 1
 	url = https://github.com/nhumrich/bridge
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = bridge-bin
 	license = MIT
 	provides = bridge
 	conflicts = bridge
-	source_x86_64 = br-0.14.0-linux-amd64::https://github.com/nhumrich/bridge/releases/download/v0.14.0/br-linux-amd64
-	sha256sums_x86_64 = 847b68e5dc741d23178531f166a97a8b2c873076af3c63ef4efb4e76ae46f8ed
-	source_aarch64 = br-0.14.0-linux-arm64::https://github.com/nhumrich/bridge/releases/download/v0.14.0/br-linux-arm64
-	sha256sums_aarch64 = 266fbcd326147310bf75db50408d14d3bb8ac75d57e72bd65ae1036b42ae88b7
+	source_x86_64 = br-0.15.0-linux-amd64::https://github.com/nhumrich/bridge/releases/download/v0.15.0/br-linux-amd64
+	sha256sums_x86_64 = c969add0738cfc3d5101eb8b6a354adf93556a254116dc2bbb77bd598b6d9781
+	source_aarch64 = br-0.15.0-linux-arm64::https://github.com/nhumrich/bridge/releases/download/v0.15.0/br-linux-arm64
+	sha256sums_aarch64 = 26b11f0e11c46e18f199e19f05cf09457e73392afd145f7ea03ab32e08bc789f
 
 pkgname = bridge-bin
