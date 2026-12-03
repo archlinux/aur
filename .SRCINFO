@@ -1,0 +1,15 @@
+pkgbase = firefox-extension-awawausb
+	pkgdesc = WebUSB API for Firefox via a native-messaging host
+	pkgver = 0.2
+	pkgrel = 1
+	url = https://github.com/ArcaneNibble/awawausb
+	arch = any
+	license = 0BSD
+	depends = firefox
+	depends = awawausb-server-bin
+	source = firefox-extension-awawausb-0.2.xpi::https://github.com/ArcaneNibble/awawausb/releases/download/v0.2/awawausb-signed-0.2.xpi
+	source = LICENSE::https://raw.githubusercontent.com/ArcaneNibble/awawausb/v0.2/LICENSE
+	sha256sums = 59d0e0648c16dd01d972ebeaac6854fd300b41b2dd5f15f4cd9bacbac4649950
+	sha256sums = f40316e9024f9bfb3f03bf39673e81cb77861aa998b45b109407ede67735515d
+
+pkgname = firefox-extension-awawausb
