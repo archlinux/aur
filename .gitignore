@@ -1,0 +1,7 @@
+# 默认忽略全部内容，再逐项排除（白名单）
+*
+!.gitignore
+!PKGBUILD
+!.SRCINFO
+!funasr-gfx90a-example.md
+!funasr-lazy-kaldiio.patch

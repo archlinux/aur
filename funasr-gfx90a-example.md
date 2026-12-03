@@ -1,0 +1,101 @@
+# funasr-rocm-gfx90a-git 使用说明（MI210 / gfx90a）
+
+FunASR 是阿里达摩院开源的语音识别工具箱（50+ 语言、说话人分离、VAD）。
+本包把 FunASR 接到 gfx90a 专用 ROCm 栈上，主打 **`funasr` 命令行**——
+输入音频文件，stdout 输出结构化结果，面向脚本与 agent 调用设计。
+
+## 1. 栈链条
+
+| 包 | 作用 |
+|---|---|
+| `rocm-gfx90a-bin` | 系统 ROCm 10.2 用户态（/opt/rocm） |
+| `python-pytorch-rocm-gfx90a-bin` | AMD 预编译 torch 2.15 + MI210 内核，提供 python-pytorch / python-torchaudio |
+| `funasr-rocm-gfx90a-git`（本包） | FunASR 本体，从 GitHub 钉定的 commit 构建 |
+
+不要与通用 `python-pytorch`（CPU/CUDA 构建）混装——gfx90a 栈已 conflicts 它们。
+
+## 2. 快速开始
+
+```bash
+# 最简：自动下载 SenseVoiceSmall（默认模型，~1GB，缓存在 ~/.cache/modelscope）
+funasr 录音.wav
+
+# JSON 输出（agent 解析推荐）
+funasr 录音.wav -f json
+
+# 字幕 / 纯时间戳 TSV
+funasr 录音.wav -f srt -o ./subs/
+funasr 录音.wav -f tsv
+
+# 说话人分离 + 词级时间戳
+funasr 会议.wav --spk --timestamps -f json
+
+# 指定模型与语言
+funasr 录音.wav --model paraformer --language zh
+funasr 讲座.wav --model fun-asr-nano --hub hf      # 需要 optdepends python-transformers
+```
+
+内置四个模型 preset：`sensevoice`（默认）、`paraformer`、`paraformer-en`、
+`fun-asr-nano`。设备默认自动：`torch.cuda.is_available()` 为真时用 `cuda:0`
+（gfx90a 上即 HIP GPU），否则回落 CPU；可用 `--device` 强制。
+
+## 3. Agent 集成要点
+
+- **stdout 只有结果**：模型加载、计时等进度信息一律走 stderr；
+  加 `--verbose` 可看加载耗时明细。管道/重定向不需要过滤。
+- **退出码**：0 成功；1 输入文件不存在等致命错误。
+- **已知杂音**：Arch 的 `python-omegaconf` 与 `python-antlr4` 版本错配会在
+  stdout 打两行 `ANTLR runtime and generated code versions disagree`
+  （系统级打包问题，与 FunASR 无关）。agent 解析建议取最后一个 JSON 对象，
+  或用 `-o` 把结果落盘后读文件。
+- **`-f json` 的 schema**：
+
+```json
+{
+  "text": "识别文本",
+  "segments": [ {"start": 940, "end": 4900, "text": "分句",
+                 "timestamp": [[940, 1200], ...], "speaker": 0} ],
+  "timestamps": [[940, 1200], ...],
+  "file": "asr_example_zh.wav",
+  "model": "sensevoice",
+  "language": "auto",
+  "audio_duration_s": 5.547,
+  "processing_s": 7.188
+}
+```
+
+  时间戳单位为毫秒；`segments` 仅在有分句信息（srt/tsv/spk 或模型输出）时出现；
+  `speaker` 仅在 `--spk` 时出现。
+- **多文件**：位置参数可给多个音频，逐一转写；`-o` 时按输入文件名写同扩展名文件。
+- **`funasr --version`** 打印版本（如 `funasr 1.4.29`）。
+
+## 4. GPU 自检
+
+```bash
+python -c 'import torch; print(torch.__version__, torch.version.hip,
+           torch.cuda.is_available(), torch.cuda.get_device_name(0))'
+# 期望：2.15.0+rocm10.2.0 7.x... True AMD Instinct MI210
+```
+
+## 5. 模型缓存与离线
+
+- ModelScope（默认 `--hub ms`）：`~/.cache/modelscope/models/`
+- HuggingFace（`--hub hf`）：`~/.cache/huggingface/hub/`
+
+提前 `funasr xxx.wav --verbose` 跑一次即可完成下载；之后离线可用。
+
+## 6. 可选依赖与已知边界
+
+| 缺什么 | 影响 |
+|---|---|
+| `python-transformers`（optdepends） | `--model fun-asr-nano` 及 Qwen/LLM 系列模型不可用，其余四模型无感 |
+| `python-vllm-rocm-aiter-gfx90a-git`（optdepends） | FunASR JEV 模型的本地 vLLM 加速引擎 |
+| `python-hydra-core`（optdepends） | `funasr-train` / `funasr-hydra` / `funasr-export` 入口不可用 |
+| `python-umap-learn`（optdepends） | cam++ 说话人日志的 UMAP 聚类后端 |
+
+`import funasr` 对缺失的可选模块是容错的（记录在
+`funasr.get_import_errors()`，不中断）；只有真正调用到对应模型/入口才会报错。
+
+## 7. 机制与维护
+
+版本追踪、lilac 自动化、chroot 构建约束见本仓库 README.md / LILAC.md。

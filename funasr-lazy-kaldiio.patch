@@ -1,0 +1,29 @@
+Make kaldiio a lazy import.
+
+funasr.utils.load_utils imported kaldiio at module level, so the whole
+SenseVoice/paraformer inference path failed to register without it; it is
+only needed to read kaldi scp/ark archives (the CLI sound-file path never
+touches it). Import it lazily where kaldi_ark data is actually requested.
+--- a/funasr/utils/load_utils.py
++++ b/funasr/utils/load_utils.py
+@@ -4,7 +4,6 @@
+ from io import BytesIO
+ import torch.distributed as dist
+ import numpy as np
+-import kaldiio
+ import librosa
+ try:
+     import torchaudio
+@@ -164,6 +163,12 @@
+             data_or_path_or_list = data_or_path_or_list.astype(np.float32) / 32768.0
+         data_or_path_or_list = torch.from_numpy(data_or_path_or_list)  # .squeeze()  # [n_samples,]
+     elif isinstance(data_or_path_or_list, str) and data_type == "kaldi_ark":
++        try:
++            import kaldiio
++        except ImportError as e:
++            raise ImportError(
++                "Loading kaldi_ark data requires the optional kaldiio module"
++            ) from e
+         data_mat = kaldiio.load_mat(data_or_path_or_list)
+         if isinstance(data_mat, tuple):
+             audio_fs, mat = data_mat
