@@ -16,7 +16,8 @@ pkgbase = xaskpass
 	depends = fontconfig
 	depends = glib2
 	options = strip
-	source = xaskpass::git+https://github.com/routakone/xaskpass.git#tag=v3.0.0
+	source = xaskpass::git+https://github.com/routakone/xaskpass.git#tag=v3.0.0?signed
+	validpgpkeys = D47AF080A89B17BA083053B68DFE60B7327D52D6
 	sha256sums = SKIP
 
 pkgname = xaskpass
