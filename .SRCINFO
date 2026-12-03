@@ -1,4 +1,4 @@
-pkgbase = jff-git
+pkgbase = jff-wm
 	pkgdesc = A hybrid floating-and-tiling Wayland compositor built for daily desktop ergonomics and low-latency gaming
 	pkgver = 0.0.1
 	pkgrel = 1

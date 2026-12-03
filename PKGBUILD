@@ -1,6 +1,7 @@
 # Maintainer: Thiago Lucio <thiago.dev.lucio@gmail.com>
 
 pkgname=jff-git
+pkgbase=jff-wm
 _pkgname=jff
 pkgver=0.0.1
 pkgrel=1
