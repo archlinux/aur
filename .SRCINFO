@@ -1,6 +1,6 @@
 pkgbase = python-google-ai-generativelanguage
 	pkgdesc = Google Ai Generativelanguage API client library
-	pkgver = 0.12.0
+	pkgver = 0.12.1
 	pkgrel = 1
 	url = https://github.com/googleapis/google-cloud-python/tree/main/packages/google-ai-generativelanguage
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = python-google-ai-generativelanguage
 	depends = python-proto-plus
 	depends = python-protobuf
 	options = !emptydirs
-	source = https://files.pythonhosted.org/packages/source/g/google_ai_generativelanguage/google_ai_generativelanguage-0.12.0.tar.gz
-	sha256sums = d82f35ade52887476d4586e3cd22fb95492edac47505370e0cb71148168dd94b
+	source = https://files.pythonhosted.org/packages/source/g/google_ai_generativelanguage/google_ai_generativelanguage-0.12.1.tar.gz
+	sha256sums = 1a210b7f284465d6e13c4153d58c6ede639e67fec84b85ab984bb74ed4269fb5
 
 pkgname = python-google-ai-generativelanguage
