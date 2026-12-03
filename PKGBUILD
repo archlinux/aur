@@ -8,6 +8,7 @@ license=('GPL-3.0-or-later')
 depends=('glibc')
 makedepends=(
   'go'
+  'nodejs'
   'pnpm'
 )
 source=(
