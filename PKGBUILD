@@ -1,7 +1,7 @@
 # Maintainer: Will Handley <wh260@cam.ac.uk> (aur.archlinux.org/account/wjhandley)
 pkgname=python-xai-sdk
 _name=${pkgname#python-}
-pkgver=1.19.0
+pkgver=1.21.0
 pkgrel=1
 pkgdesc="The official Python SDK for xAI's APIs"
 arch=(any)
@@ -18,7 +18,7 @@ backup=()
 options=(!emptydirs)
 install=
 source=("https://files.pythonhosted.org/packages/source/x/xai_sdk/xai_sdk-$pkgver.tar.gz")
-sha256sums=('65733bfb83826b10872b8c8af58003104cbd33ce69f0fdfc0d52bb670de7b0e7')
+sha256sums=('1c85e8c2c55b64da95bf9e5b0620ce683062c13a971e508b72ebf1025750d1d1')
 
 build() {
     cd "$srcdir/xai_sdk-$pkgver"
