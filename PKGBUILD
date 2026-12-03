@@ -27,7 +27,7 @@ prepare() {
 	rm -rf squashfs-root
 	chmod +x $_filename
 	./$_filename --appimage-extract
-	sed -i -e "s|Exec=.\+|Exec=/usr/bin/Plexamp.AppImage %u|" squashfs-root/${_desktop_name}
+	sed -i -e "s|Exec=.\+|Exec=env LD_PRELOAD=/usr/lib/libwayland-client.so /usr/bin/Plexamp.AppImage %u|" squashfs-root/${_desktop_name}
 }
 
 package() {
