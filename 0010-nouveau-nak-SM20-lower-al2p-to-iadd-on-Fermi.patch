@@ -1,0 +1,30 @@
+--- a/src/nouveau/compiler/nak/from_nir.rs
++++ b/src/nouveau/compiler/nak/from_nir.rs
+@@ -2264,14 +2264,19 @@
+ 
+                 assert!(!flags.patch());
+ 
+-                let dst = b.alloc_ssa(RegFile::GPR);
+-                b.push_op(OpAL2P {
+-                    dst: dst.into(),
+-                    offset,
+-                    addr,
+-                    output: flags.output(),
+-                    comps: 1,
+-                });
++                let dst = if self.sm.sm() < 30 {
++                    b.iadd(offset, u32::from(addr).into(), 0.into())
++                } else {
++                    let dst = b.alloc_ssa(RegFile::GPR);
++                    b.push_op(OpAL2P {
++                        dst: dst.into(),
++                        offset,
++                        addr,
++                        output: flags.output(),
++                        comps: 1,
++                    });
++                    dst
++                };
+                 self.set_dst(&intrin.def, dst.into());
+             }
+             nir_intrinsic_ald_nv | nir_intrinsic_ast_nv => {
