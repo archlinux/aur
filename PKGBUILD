@@ -2,14 +2,14 @@
 
 pkgname=perl-alien-sqlite
 _dist=Alien-sqlite
-pkgver=1.09
+pkgver=1.10
 pkgrel=1
 pkgdesc='Compile the Sqlite library'
 
 url="https://metacpan.org/dist/$_dist"
 _author=SLAFFAN
 source=("$pkgname-$pkgver.tar.gz::https://cpan.metacpan.org/authors/id/${_author:0:1}/${_author:0:2}/$_author/$_dist-$pkgver.tar.gz")
-sha256sums=('f0a3cbf26d900aadcf16c5bf5071703a03117b57e6a650a20d153e9ca73ae47a')
+sha256sums=('227b04224a02ffa8f1323a7a6472af0a90a7b70e336b279f6c7c2793dfa507f6')
 
 arch=(any)
 license=('Artistic-1.0-Perl OR GPL-1.0-or-later')
