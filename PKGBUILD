@@ -1,5 +1,5 @@
 # Maintainer: mapleafgo <mapleafgo at 163 dot com>
-# 该包已更名为 huncrow-bin��本仓库仅作保留。
+# 该包已更名为 huncrow-bin，本仓库仅作保留。
 # This package has been renamed to huncrow-bin; this repository is kept as a redirect.
 pkgname=huncrow
 pkgver=0.1.0
