@@ -3,7 +3,7 @@
 _name=razer-blade-control
 _repo=razer-laptop-control-rust
 pkgname="${_name}-git"
-pkgver=1.0.3.r1.g0f73413
+pkgver=1.1.0.r0.geae069f
 pkgrel=1
 pkgdesc='BladeControl: daemon, CLI and Synapse-style settings app for Razer laptops (git version)'
 arch=('x86_64')
