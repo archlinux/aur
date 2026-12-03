@@ -12,7 +12,6 @@ url="https://github.com/HeidiSQL/HeidiSQL"
 license=('GPL-2.0-or-later')
 conflicts=("${_basename}" heidisql-client)
 provides=("${_basename}")
-replaces=("heidisql-bin")
 depends=('gtk2' 'mariadb-clients' 'postgresql-libs' 'sqlite' 'freetds')
 source=("${_basename}_${pkgver}_${arch[0]}.deb::${url}/releases/download/v${pkgver}/${_basename}_${pkgver}_${_barch[0]}.deb"
 	"build-gtk2-v${pkgver}.tgz::${url}/releases/download/v${pkgver}/build-gtk2-v${pkgver}.tgz")

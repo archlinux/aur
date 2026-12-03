@@ -13,7 +13,6 @@ pkgbase = heidisql-gtk2-bin
 	provides = heidisql
 	conflicts = heidisql
 	conflicts = heidisql-client
-	replaces = heidisql-bin
 	noextract = build-gtk2-v12.22.tgz
 	source = heidisql_12.22_x86_64.deb::https://github.com/HeidiSQL/HeidiSQL/releases/download/v12.22/heidisql_12.22_amd64.deb
 	source = build-gtk2-v12.22.tgz::https://github.com/HeidiSQL/HeidiSQL/releases/download/v12.22/build-gtk2-v12.22.tgz
