@@ -1,0 +1,22 @@
+pkgbase = insv-studio
+	pkgdesc = View, cut and export Insta360 .insv 360° video
+	pkgver = 0.0.4
+	pkgrel = 1
+	url = https://github.com/dimkouv/insv-studio/
+	arch = x86_64
+	arch = i686
+	license = GPL-3.0-only
+	makedepends = cargo
+	makedepends = clang
+	depends = alsa-lib
+	depends = clang-libs
+	depends = ffmpeg
+	depends = gcc-libs
+	depends = glibc
+	options = !lto
+	source = insv-studio-0.0.4.tar.gz::https://github.com/dimkouv/insv-studio//archive/refs/tags/v0.0.4.tar.gz
+	b2sums = 957a7c13f44761ad9df5863a561002ba003edadb4337cad83f3dc8ee11622e13a35ae8a3c53d951b624ad1f4696f98850a657f6e6ea0ab2ba2d545f61169039e
+
+pkgname = insv
+
+pkgname = insv-studio
