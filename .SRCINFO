@@ -4,8 +4,7 @@ pkgbase = lazpaint-bin
 	pkgrel = 2
 	url = https://lazpaint.github.io/
 	arch = x86_64
-	arch = i686
-	license = GPL3
+	license = GPL-3.0-or-later
 	depends = qt5pas
 	depends = libx11
 	optdepends = python: run scripts
@@ -13,7 +12,5 @@ pkgbase = lazpaint-bin
 	conflicts = lazpaint
 	source_x86_64 = https://github.com/bgrabitmap/lazpaint/releases/download/v7.3/lazpaint7.3_linux64_qt5.deb
 	sha256sums_x86_64 = 603dbc27e2379e40cc69456cc105e09272c461e8a7419f88ab54593e0af48027
-	source_i686 = https://github.com/bgrabitmap/lazpaint/releases/download/v7.3/lazpaint7.3_linux32_qt5.deb
-	sha256sums_i686 = f3282c2c16048e5c1a010b720e68c37b15756468a853b13c66d21393fd0c57ef
 
 pkgname = lazpaint-bin
