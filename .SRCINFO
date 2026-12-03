@@ -1,0 +1,17 @@
+pkgbase = lunduke-edit
+	pkgdesc = A light plain-text editor for the Lunduke Computer Operating System (LCOS)
+	pkgver = 1.1.0
+	pkgrel = 1
+	url = https://github.com/BryanLunduke/lunduke-edit
+	arch = x86_64
+	license = GPL-3.0-or-later
+	checkdepends = xorg-server-xvfb
+	makedepends = meson
+	makedepends = ninja
+	depends = gtkmm3
+	depends = gtksourceviewmm3
+	depends = libx11
+	source = lunduke-edit-1.1.0-1.tar.gz::https://github.com/BryanLunduke/lunduke-edit/archive/refs/tags/v1.1.0-1.tar.gz
+	sha256sums = 4dc36d2fee537813d63e44acb1057007a7b5e900a618edf942a1b819e946a327
+
+pkgname = lunduke-edit
