@@ -1,5 +1,5 @@
 pkgname=glimpse-desktop-bin
-pkgver=0.19.0
+pkgver=0.19.1
 pkgrel=1
 pkgdesc="Desktop shell suite for Wayland compositors: panel, wallpaper, lock screen and night light"
 arch=('x86_64')
@@ -33,7 +33,7 @@ backup=(
 provides=('glimpse-desktop')
 conflicts=('glimpse-desktop')
 source_x86_64=("glimpse-$pkgver-x86_64.tar.zst::$url/releases/download/v$pkgver/glimpse-$pkgver-x86_64.tar.zst")
-b2sums_x86_64=('55627ee4d737f8e537d851c959c8a102926c9f82f3484759ad3e97eeb0fd3f356f6fd5dab2e9820c3a2d6b5524f476c304419ae43196f304b947a3321c95c50c')
+b2sums_x86_64=('3529eb3d17802a4c4d848cb72de1a9262b4e913790b5c6ef4c8dad0c40b8eba5e28db562a13dfa4df33b35dd26bf5419d73804965e43805931dbc9eca47127dd')
 
 package() {
     cp -a "$srcdir/usr" "$pkgdir/"
