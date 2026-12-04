@@ -1,6 +1,6 @@
 pkgbase = datarig-bin
 	pkgdesc = A full-featured database client that lives in your terminal: light, fast, and safe by default
-	pkgver = 0.47.2
+	pkgver = 0.47.3
 	pkgrel = 1
 	url = https://github.com/DokaDev/datarig
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = datarig-bin
 	provides = datarig
 	conflicts = datarig
 	options = !strip
-	source_x86_64 = datarig-x86_64-0.47.2.tgz::https://github.com/DokaDev/datarig/releases/download/v0.47.2/datarig-v0.47.2-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = f31e73e3bcece6a1bd8505e94511bac3168506a1f142c203d94ab55c59c14c67
-	source_aarch64 = datarig-aarch64-0.47.2.tgz::https://github.com/DokaDev/datarig/releases/download/v0.47.2/datarig-v0.47.2-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = ca1a7a857b486a393e7118e486e4fa83ada7a05006663c2328651c9f760e2533
+	source_x86_64 = datarig-x86_64-0.47.3.tgz::https://github.com/DokaDev/datarig/releases/download/v0.47.3/datarig-v0.47.3-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 5c886c8776bf24ad3260c0e6a944077ce0a9e27d0848c2c8a62694c8bf8fc8d8
+	source_aarch64 = datarig-aarch64-0.47.3.tgz::https://github.com/DokaDev/datarig/releases/download/v0.47.3/datarig-v0.47.3-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 04d774c8c69162be77b50fbd48ae5acfa61c4810d0327b1a5ae3a89b221647b5
 
 pkgname = datarig-bin
