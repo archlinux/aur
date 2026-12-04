@@ -1,6 +1,6 @@
 pkgbase = repo-notes-git
 	pkgdesc = Standalone CLI and MCP server for repo-scoped Markdown notes (git version)
-	pkgver = 1.1.0.r217.gb2e16af
+	pkgver = 1.1.0.r219.ge9d9167
 	pkgrel = 1
 	epoch = 2
 	url = https://github.com/timmo001/notes
