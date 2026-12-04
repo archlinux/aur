@@ -47,6 +47,17 @@ depends=(
   'python-partial-json-parser'
   'python-filelock'
   'numactl'
+  # Full runtime requires (from the wheel's Requires-Dist). Official-repo ones:
+  'python-cbor2'
+  'python-watchfiles'
+  'python-json-logger'
+  'python-ijson'
+  'python-setproctitle'
+  'python-opencv'
+  'python-pyzmq'
+  'python-protobuf'
+  'python-uvloop'
+  'python-loguru'
   # amdsmi / rocblas / hipblas are provided by rocm-gfx90a-bin (injected via
   # torch's repo_depends); listing the generic names risks pacman dropping
   # the injected packages when rocm-gfx90a-bin conflicts with them.
