@@ -1,6 +1,6 @@
 pkgbase = hope-agent-bin
 	pkgdesc = Local-first AI assistant desktop app — cross-device sessions, IM channel routing
-	pkgver = 0.77.0
+	pkgver = 0.78.0
 	pkgrel = 1
 	url = https://github.com/shiwenwen/hope-agent
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = hope-agent-bin
 	conflicts = hope-agent
 	options = !strip
 	options = !debug
-	source_x86_64 = hope-agent-0.77.0-x86_64.deb::https://github.com/shiwenwen/hope-agent/releases/download/v0.77.0/Hope.Agent_0.77.0_amd64.deb
-	sha256sums_x86_64 = 4a2f9d7bfc9883255f2bd2dd9f7fdbfb0f4902c03439044f32a05e4ee7a16891
-	source_aarch64 = hope-agent-0.77.0-aarch64.deb::https://github.com/shiwenwen/hope-agent/releases/download/v0.77.0/Hope.Agent_0.77.0_arm64.deb
-	sha256sums_aarch64 = 7a7812ce0d22102a4b094464c7b8bc8e9ad447d8518b58cbb804b1da8712f4d2
+	source_x86_64 = hope-agent-0.78.0-x86_64.deb::https://github.com/shiwenwen/hope-agent/releases/download/v0.78.0/Hope.Agent_0.78.0_amd64.deb
+	sha256sums_x86_64 = 316f7ca23b9c85357aa191dc9e3a190ef1698dc87010acbd373e0e11fd7e52c1
+	source_aarch64 = hope-agent-0.78.0-aarch64.deb::https://github.com/shiwenwen/hope-agent/releases/download/v0.78.0/Hope.Agent_0.78.0_arm64.deb
+	sha256sums_aarch64 = 03d91075257ebceffa83a0ff8a5f1e0f6be20cd7a29ba31e6b10ad69384bac4b
 
 pkgname = hope-agent-bin
