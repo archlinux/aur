@@ -1,6 +1,6 @@
 pkgbase = python-cantools
 	pkgdesc = Python CAN bus tools in Python 3
-	pkgver = 45.3.0
+	pkgver = 45.3.1
 	pkgrel = 1
 	url = https://github.com/eerimoq/cantools
 	arch = any
@@ -25,7 +25,7 @@ pkgbase = python-cantools
 	optdepends = python-tox
 	provides = python-cantools
 	conflicts = python-cantools
-	source = git+https://github.com/eerimoq/cantools.git#tag=45.3.0
-	sha256sums = 8bcbe78afe9cbd954f54d9861a01c6f386a2d367864c2da8c05b559683d0a34d
+	source = git+https://github.com/eerimoq/cantools.git#tag=45.3.1
+	sha256sums = acd5eb8b0bdd2a79abf96df4e7c6a5b478480657ab6ab2332983b12c4aa619a9
 
 pkgname = python-cantools
