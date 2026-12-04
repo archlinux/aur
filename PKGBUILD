@@ -2,7 +2,7 @@
 # Maintainer: Maas Lalani <maas@charm.sh>
 
 pkgname='vhs-bin'
-pkgver=0.12.1
+pkgver=2.0.0
 pkgrel=1
 pkgdesc='A tool for recording terminal GIFs'
 url='https://charm.land/'
@@ -10,19 +10,19 @@ arch=('aarch64' 'armv7h' 'i686' 'x86_64')
 license=('MIT')
 provides=('vhs')
 conflicts=('vhs')
-depends=('ffmpeg' 'ttyd')
+depends=('ffmpeg')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/charmbracelet/vhs/releases/download/v${pkgver}/vhs_${pkgver}_Linux_arm64.tar.gz")
-sha256sums_aarch64=('0b27029809fcc2ca2c381cceb854cbe03479a0f229b963e9bc3a2f2c36ffd3e7')
+sha256sums_aarch64=('ff115c662a7e725ad8d28680fab8a0a2d88a84d632d080b3aed8291b7c8f7c04')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/charmbracelet/vhs/releases/download/v${pkgver}/vhs_${pkgver}_Linux_arm.tar.gz")
-sha256sums_armv7h=('38dd2a97f01c274c9b9dcbb8cfa357e5896ab26fe02a1273ce39b04f2ac5a50f')
+sha256sums_armv7h=('0e04b4deb79fe625427cea0537dfb104c92f67cb597e0c8f7821bb900581c465')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/charmbracelet/vhs/releases/download/v${pkgver}/vhs_${pkgver}_Linux_i386.tar.gz")
-sha256sums_i686=('f8fee8d63d7c03e624edb4827a3fe760a504db54ecd4e069d8c4eb63270abfba')
+sha256sums_i686=('990a22cad4bb2d7a4679d02dc6c558955a2d99aa0c90d154530ac95dfbbd01e9')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/charmbracelet/vhs/releases/download/v${pkgver}/vhs_${pkgver}_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('eb33787a5b1cebf91fe0b18bd231e2d71d36c1ff4babd99ddac1a6ab411efd10')
+sha256sums_x86_64=('d6c9a967824f4e324194c042f40bc692dc8441c0d60028d38ec8cb6f4924293b')
 
 package() {
   cd "${srcdir}/vhs_${pkgver}_Linux_${CARCH}"
