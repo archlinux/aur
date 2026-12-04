@@ -4,7 +4,7 @@
 # workflow sets pkgver and the checksum.
 
 pkgname=herakleo-bin
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc='Desktop IPTV player for M3U lists and Xtream Codes (prebuilt)'
 arch=('x86_64')
@@ -20,7 +20,7 @@ optdepends=(
 provides=('herakleo')
 conflicts=('herakleo' 'herakleo-wails')
 source=("$url/releases/download/v$pkgver/herakleo-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('06069342c6fc46b9d74426feedec4c23673d7866898bb86c57fdaa649666c8f5')
+sha256sums=('0f63ed128de5345bb3029cea66545df8d3eabc55a43ff39257cdf61db679d970')
 
 package() {
   cd "herakleo-$pkgver-linux-x86_64"
