@@ -241,8 +241,32 @@ EOF
   return 0
 }
 
+# The resources the new version ships and the one before did not, such as
+# a new shader, added to /etc/vtium/batch.conf by vtium-config
+# activate-shipped, with what it said, indented and wrapped to fit 78
+# columns, under a heading; or nothing. The command writes nothing when no
+# batch.conf exists, since vtium then uses every resource it ships, and
+# prints nothing when nothing is new. It keeps the earlier file as
+# batch.conf.bak, and a resource root deactivated stays inactive (vtium's
+# ADR-1205 D4). A vtium-config without the command, from a release before
+# it, changes nothing, and neither does one that fails: the upgrade goes on.
+_vtium_activate_shipped() {
+  local said status=0
+  vtium-config --help activate-shipped >/dev/null 2>&1 || return 0
+  said=$(vtium-config activate-shipped 2>&1) || status=$?
+  [ -n "$said" ] || return 0
+  if [ "$status" = 0 ]; then
+    printf '%s\n' "==> vtium activated the resources this version newly ships:"
+  else
+    printf '%s\n' "==> vtium could not activate the resources this version newly ships:"
+  fi
+  printf '%s\n' "$said" | fold -s -w 72 | sed -e 's/ *$//' -e 's/^/      /'
+  return 0
+}
+
 # An upgrade changes no VT. It names each vtium that still runs the old
-# build, and the VTs that vtium holds but does not start at boot on.
+# build, and the VTs that vtium holds but does not start at boot on, and
+# activates the resources the new version newly ships.
 post_upgrade() {
   cat <<'EOF'
 ==> vtium was upgraded, and no running vtium was restarted: a restart ends
@@ -253,6 +277,7 @@ post_upgrade() {
 EOF
   _vtium_still_running
   _vtium_boot_note
+  _vtium_activate_shipped
   return 0
 }
 
