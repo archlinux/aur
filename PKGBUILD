@@ -3,7 +3,7 @@
 
 
 pkgname=intellij-idea-ultimate-edition
-pkgver=2026.3.0.1
+pkgver=2026.3.1
 pkgrel=1
 jbr_ver=25.0.3
 jbr_build=aarch64-b508
@@ -21,8 +21,8 @@ source_aarch64=("https://download.jetbrains.com/idea/ideaIU-$pkgver-aarch64.tar.
                 "https://cache-redirector.jetbrains.com/intellij-jbr/jbr-$jbr_ver-linux-$jbr_build.$jbr_minor.tar.gz"
                  "fsnotifier-${pkgver}::https://github.com/JetBrains/intellij-community/raw/master/bin/linux/aarch64/fsnotifier")
 sha256sums=('83af2ba8f9f14275a6684e79d6d4bd9b48cd852c047dacfc81324588fa2ff92b')
-sha256sums_x86_64=('def869cc0109273f5a144ac669c739029e9bd5178d137213b8d15298c0055858')
-sha256sums_aarch64=('72cd5618cece2d06e4cfa6fb4b692fcdc7e6d59aaf811e67e9ba4871e02495b6'
+sha256sums_x86_64=('4c7d26bd9241e188f6a419c22d22ce08510fd0a769489573626987bed15ea4f5')
+sha256sums_aarch64=('bef5dfd232464f0d0a872ce520ec473e8a0b16faa9e6ed231610d73d8f58c538'
                     '8704ffff0723bbe00992a02e455cda6a76697b40f9a5b833fc853e3c3b05dd14'
                     'aa812c5acac06435217b9018aa3e187a3546ea8d3cf136481a2d50aee4b9b23a')
 
