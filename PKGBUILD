@@ -1,6 +1,6 @@
 # Maintainer: Piero <biagini93@ik.me>
 pkgname=nirilayout-git
-pkgver=0.5.0.r0.g9ebf61a
+pkgver=0.5.1.r0.gdeb3127
 pkgrel=1
 pkgdesc="Quickly switch niri output configuration between different layouts (GTK switcher)"
 arch=('x86_64')
