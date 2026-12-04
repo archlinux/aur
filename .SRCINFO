@@ -1,11 +1,11 @@
 pkgbase = reasonance-bin
 	pkgdesc = Accessible IDE over agentic CLIs: chat, preview and voice instead of a terminal (prebuilt binary)
 	pkgver = 2.0.0
-	pkgrel = 1
+	pkgrel = 2
 	epoch = 1
 	url = https://github.com/RSNNC/reasonance-build
 	arch = x86_64
-	license = LicenseRef-Reasonance
+	license = LicenseRef-SANSEVIERIA-Fair-License-1.0
 	license = OFL-1.1
 	depends = webkit2gtk-4.1
 	depends = gtk3
@@ -25,6 +25,10 @@ pkgbase = reasonance-bin
 	options = !strip
 	options = !debug
 	source = reasonance-2.0.0-linux-x86_64.tar.gz::https://github.com/RSNNC/reasonance-build/releases/download/v2.0.0/reasonance-2.0.0-linux-x86_64.tar.gz
+	source = LICENSE::https://raw.githubusercontent.com/RSNNC/reasonance-build/main/LICENSE
+	source = NOTICE::https://raw.githubusercontent.com/RSNNC/reasonance-build/main/NOTICE
 	sha256sums = 9b631d2066520dba77e42d46c34c6a583fa00ae386ef9b463a828bdb3b209a3c
+	sha256sums = 3c56156a4a00a0c7ef2420518e9eda293377861bbd839f826275fb7fd0b9ad7b
+	sha256sums = bf4ac4fa5a21110e1c085509629d52e3eb350a32ee8e6805c8e95797e4d3ad9e
 
 pkgname = reasonance-bin

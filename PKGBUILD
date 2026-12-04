@@ -7,15 +7,15 @@
 
 pkgname=reasonance-bin
 pkgver=2.0.0
-pkgrel=1
+pkgrel=2
 # Il vecchio Reasonance (TNASRLSB/reasonance) su AUR era arrivato alla 3.2.x: senza `epoch` pacman
 # vedrebbe la 1.0.0 come più vecchia e non la proporrebbe mai a chi ha il pacchetto.
 epoch=1
 pkgdesc='Accessible IDE over agentic CLIs: chat, preview and voice instead of a terminal (prebuilt binary)'
 arch=('x86_64')
 url='https://github.com/RSNNC/reasonance-build'
-# Il progetto non dichiara (ancora) una licenza: senza, valgono tutti i diritti riservati.
-license=('LicenseRef-Reasonance' 'OFL-1.1')
+# Reasonance: SANSEVIERIA Fair License 1.0 (source-available, titolare Davide Briani, 04/12/2026); i caratteri: OFL-1.1.
+license=('LicenseRef-SANSEVIERIA-Fair-License-1.0' 'OFL-1.1')
 depends=(
 	'webkit2gtk-4.1'
 	'gtk3'
@@ -38,10 +38,19 @@ provides=('reasonance')
 conflicts=('reasonance')
 # Il binario arriva già ridotto all'osso dalla release: niente strip né pacchetto di debug.
 options=('!strip' '!debug')
-source=("reasonance-${pkgver}-linux-x86_64.tar.gz::https://github.com/RSNNC/reasonance-build/releases/download/v${pkgver}/reasonance-${pkgver}-linux-x86_64.tar.gz")
-sha256sums=('9b631d2066520dba77e42d46c34c6a583fa00ae386ef9b463a828bdb3b209a3c')
+# Il tarball resta il PRIMO elemento: `aur.yml` riscrive solo la prima impronta. LICENSE e NOTICE vengono dalla repo
+# pubblica (le release fino alla 2.0.0 non li hanno nel tarball); se cambiano lì, qui vanno aggiornate le impronte.
+source=("reasonance-${pkgver}-linux-x86_64.tar.gz::https://github.com/RSNNC/reasonance-build/releases/download/v${pkgver}/reasonance-${pkgver}-linux-x86_64.tar.gz"
+	"LICENSE::https://raw.githubusercontent.com/RSNNC/reasonance-build/main/LICENSE"
+	"NOTICE::https://raw.githubusercontent.com/RSNNC/reasonance-build/main/NOTICE")
+sha256sums=('9b631d2066520dba77e42d46c34c6a583fa00ae386ef9b463a828bdb3b209a3c'
+	'3c56156a4a00a0c7ef2420518e9eda293377861bbd839f826275fb7fd0b9ad7b'
+	'bf4ac4fa5a21110e1c085509629d52e3eb350a32ee8e6805c8e95797e4d3ad9e')
 
 package() {
+	# la licenza di Reasonance e l'avviso che identifica la release
+	install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+	install -Dm644 NOTICE "${pkgdir}/usr/share/licenses/${pkgname}/NOTICE"
 	cd "reasonance-${pkgver}-linux-x86_64"
 	install -Dm755 reasonance "${pkgdir}/usr/bin/reasonance"
 	# i caratteri dentro il binario (DM Sans, Azeret Mono): la licenza OFL vuole il suo testo accanto
