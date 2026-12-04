@@ -1,6 +1,6 @@
 pkgbase = yank-bin
 	pkgdesc = Native clipboard history with self-hosted sync (GTK4 client and sync server)
-	pkgver = 0.3.7
+	pkgver = 0.3.8
 	pkgrel = 1
 	url = https://github.com/ca-x/yank
 	arch = x86_64
@@ -21,13 +21,13 @@ pkgbase = yank-bin
 	depends = harfbuzz
 	depends = libxcb
 	depends = pango
-	noextract = yank_0.3.7_amd64.deb
-	noextract = yank_0.3.7_arm64.deb
+	noextract = yank_0.3.8_amd64.deb
+	noextract = yank_0.3.8_arm64.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = yank_0.3.7_amd64.deb::https://github.com/ca-x/yank/releases/download/v0.3.7/yank_0.3.7_amd64.deb
-	sha256sums_x86_64 = 96884a89868d375c04e4c8771b1921d34f0d9d1228d354c3b580bc285ca26db0
-	source_aarch64 = yank_0.3.7_arm64.deb::https://github.com/ca-x/yank/releases/download/v0.3.7/yank_0.3.7_arm64.deb
-	sha256sums_aarch64 = 82efbc2dcb265eb3707d59cb43bab62cc4fe35b686f327aa0e762a36f479870c
+	source_x86_64 = yank_0.3.8_amd64.deb::https://github.com/ca-x/yank/releases/download/v0.3.8/yank_0.3.8_amd64.deb
+	sha256sums_x86_64 = 67e79bd7190912b46d5244b39b4ce919d22ada73224671f1346112b7a7ead4e3
+	source_aarch64 = yank_0.3.8_arm64.deb::https://github.com/ca-x/yank/releases/download/v0.3.8/yank_0.3.8_arm64.deb
+	sha256sums_aarch64 = c0c2d9b633e7fcd309dccd0f4a53759ab55c5935c1645b510640ca6f40d416ec
 
 pkgname = yank-bin
