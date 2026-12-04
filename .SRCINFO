@@ -9,7 +9,6 @@ pkgbase = toolcheck
 	makedepends = rust
 	depends = glibc
 	depends = gcc-libs
-	depends = android-tools
 	provides = toolcheck
 	conflicts = toolcheck
 	source = toolcheck-0.1.0.crate::https://crates.io/api/v1/crates/toolcheck/0.1.0/download
