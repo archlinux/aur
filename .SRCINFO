@@ -1,11 +1,14 @@
 pkgbase = python-enaml
 	pkgdesc = Declarative DSL for building rich user interfaces in Python
-	pkgver = 0.18.0
+	pkgver = 0.20.0
 	pkgrel = 1
 	url = https://github.com/nucleic/enaml
 	arch = x86_64
-	license = BSD
+	license = BSD-3-Clause
+	checkdepends = python-pyqt6
+	checkdepends = python-qtpy
 	checkdepends = python-pytest
+	checkdepends = python-pytest-qt
 	makedepends = python-build
 	makedepends = python-cppy
 	makedepends = python-installer
@@ -13,16 +16,16 @@ pkgbase = python-enaml
 	makedepends = python-setuptools-scm
 	makedepends = python-sphinx
 	makedepends = python-wheel
-	depends = python>=3.8
-	depends = python-ply
-	depends = python-atom
-	depends = python-bytecode
-	depends = python-kiwisolver
+	depends = python>=3.11.2
+	depends = python-atom>=0.14.0
+	depends = python-bytecode>=0.19.0
+	depends = python-kiwisolver>=1.5.1
+	depends = python-pegen>=0.3.0
 	optdepends = python-pyqt5
 	optdepends = pyside2
 	optdepends = python-pyqt6
 	optdepends = pyside6
-	source = python-enaml-0.18.0.tar.gz::https://files.pythonhosted.org/packages/source/e/enaml/enaml-0.18.0.tar.gz
-	sha256sums = 4c584f7abc0bdf1746c087eb8ea1989e6322da22a7208462fe9579e31690c03e
+	source = python-enaml-0.20.0.tar.gz::https://files.pythonhosted.org/packages/source/e/enaml/enaml-0.20.0.tar.gz
+	sha256sums = 3c6efc1e90c8f8a409c27507e897c1d4a888b823feb61dfb4c167bad83f62f0d
 
 pkgname = python-enaml
