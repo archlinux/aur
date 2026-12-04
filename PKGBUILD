@@ -1,12 +1,15 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=mineradio-vision-git
 _pkgname=Mineradio-Vision
-pkgver=3.3.7.r4.gf5a8724
+pkgver=3.4.0.r1.g488d2ed
 _electronversion=44
 _nodeversion=24
 pkgrel=1
 pkgdesc="Learning-purpose fork of Mineradio with Kugou/Qishui/Spotify integration, LiquidGlass visuals and modular architecture."
-arch=('any')
+arch=(
+	'aarch64'
+	'x86_64'
+)
 url="https://github.com/moli-lihuashi/Mineradio-Vision"
 license=('GPL-3.0-or-later')
 conflicts=("${pkgname%-git}")
@@ -20,6 +23,7 @@ makedepends=(
 	'nvm'
 	'git'
 	'jq'
+	'imagemagick'
 )
 source=(
 	"${pkgname%-git}.git::git+${url}"
@@ -31,8 +35,8 @@ options=(
 	'!emptydirs'
 )
 sha256sums=('SKIP'
-            '4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
-            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+			'4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
+			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_project_dir() {
 	local _d _f _t _bt= _best= _bs=0
 	while IFS= read -r _d; do
@@ -88,28 +92,33 @@ _set_electron_build_env() {
 	export ELECTRON_BUILDER_OFFLINE=true
 	export SYSTEM_ELECTRON_VERSION="$(electron${_electronversion} -v | sed 's/^v//')"
 }
-_set_bun_build_env() {
+_set_build_cache() {
 	export HOME="${srcdir}/.home"
 	export XDG_CACHE_HOME="${HOME}/.cache"
 	export XDG_CONFIG_HOME="${HOME}/.config"
 	export XDG_DATA_HOME="${HOME}/.local/share"
+	export XDG_STATE_HOME="${HOME}/.local/state"
+	mkdir -p "${HOME}" "${XDG_CACHE_HOME}" "${XDG_CONFIG_HOME}" "${XDG_DATA_HOME}" "${XDG_STATE_HOME}"
+}
+_set_bun_build_env() {
+	_set_build_cache
 	export BUN_INSTALL_CACHE_DIR="${HOME}/.bun/cache"
 	export BUN_INSTALL_GLOBAL_DIR="${HOME}/.bun/global"
 	export BUN_INSTALL_BIN="${HOME}/.bun/bin"
+	export BUN_RUNTIME_TRANSPILER_CACHE_PATH="${HOME}/.bun/transpiler-cache"
 	export BUN_CONFIG_SKIP_SAVE_LOCKFILE=1
 	export BUN_CONFIG_SKIP_LOAD_LOCKFILE=1
-	export BUN_DISABLE_DOTENV=1
 	export DO_NOT_TRACK=1
-	export BUN_JOBS="$(nproc)"
-	mkdir -p "${HOME}" "${BUN_INSTALL_CACHE_DIR}" "${BUN_INSTALL_GLOBAL_DIR}" "${BUN_INSTALL_BIN}"
+	mkdir -p "${BUN_INSTALL_CACHE_DIR}" "${BUN_INSTALL_GLOBAL_DIR}" "${BUN_INSTALL_BIN}" "${BUN_RUNTIME_TRANSPILER_CACHE_PATH}"
 }
 _generate_icons() {
-	local _sizes=(16 24 32 48 64 96 128 256 512) _src="$(_get_project_dir)/build/icon.png" _s
+	local _src="$(_get_project_dir)/build/icon.png" _s _max _last=0 _sizes=()
+	_max=$(magick identify -format '%[fx:min(w,h)]' "${_src}") || return 1
+	for (( _s=16; _s<=_max; _s*=2 )); do
+		_sizes+=("$_s"); _last=$_s; (( _s<=64 && _s*3/2<=_max )) && { _sizes+=("$((_s*3/2))"); _last=$((_s*3/2)); }
+	done
 	for _s in "${_sizes[@]}"; do
-		install -d "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps"
-		magick "${_src}" -background none -filter Lanczos -resize "${_s}x${_s}" \
-			-strip -define png:compression-level=9 \
-			"${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/${pkgname%-git}.png"
+		install -d "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps"; magick "${_src}" -background none -filter Lanczos -resize "${_s}x${_s}^" -gravity center -extent "${_s}x${_s}" -strip -define png:compression-level=9 "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/${pkgname%-git}.png"
 	done
 }
 prepare() {
