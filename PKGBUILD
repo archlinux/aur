@@ -2,9 +2,9 @@
 
 _pkgname='alpine'
 _flavor='virt'
-_series='v3.24'
+_series='v3.25'
 pkgname="libvirt-iso-${_pkgname}-${_flavor}-bin"
-pkgver=3.24.4
+pkgver=3.25.0
 pkgrel=1
 pkgdesc='Official Alpine Linux virtualization ISO for libvirt'
 arch=('x86_64')
@@ -24,7 +24,7 @@ source=(
 )
 noextract=("${_iso}")
 sha512sums=(
-	'036b1d90a71cbe99525b7f985331ee874e3bfff28b3e86f9cb4f07251f9d01ef2eea592a3069b8f718ea7e79d5e5eecead129376a2a5b48ff6eb98ad0f75b603'
+	'f2b7f1a697f83560996b7fdd44436e1c63dd4a300c0291f64394200f6cecafd0419174fab67602547ac8b8dc5a42f4c08ecfeec2b143251e3abc8b9ae82e5925'
 	'SKIP'
 	'SKIP'
 	'SKIP'
