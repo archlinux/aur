@@ -1,7 +1,7 @@
 # Maintainer: Daniel Azevedo <daniazevedo77@posteo.net>
 
 pkgname=mocinha
-pkgver=0.1.10
+pkgver=0.1.11
 pkgrel=1
 pkgdesc="Small, modular, platform-aware live-system installer (work in progress)"
 arch=('any')
@@ -16,7 +16,7 @@ optdepends=(
   'iwd: connect to Wi-Fi from Mocinha (iwctl)'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('c52378cad2b6544b1fa80e50f56c178c6d5f7e51793d217fa89641e4875d7094')
+sha256sums=('abc706b5d62e045805010b079252df8b93435763222f416592714554a38fa667')
 
 check() {
     cd "$pkgname-$pkgver"
