@@ -1,7 +1,7 @@
 pkgbase = stash-clipboard
 	pkgdesc = Wayland clipboard manager with fast persistent history and multi-media support
 	pkgver = 0.5.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/notashelf/stash
 	arch = x86_64
 	arch = aarch64
