@@ -17,10 +17,6 @@ sha256sums=('c0c57335f882784654ef5a5df449e82ca19af97c8f9575e48f27ef3b8191399a'
 build() {
   cd "${pkgname}-npm-v${pkgver}/sdk/typescript"
 
-  mkdir -p ../../plugins/codex-security/native/prebuilt
-  cp -a "${srcdir}/package/_bundled_plugin/mcp/native/." \
-    ../../plugins/codex-security/native/prebuilt/
-
   pnpm install --frozen-lockfile --config.store-dir="${srcdir}/pnpm-store"
   pnpm --dir ../../plugins/codex-security/mcp-app install \
     --frozen-lockfile --config.store-dir="${srcdir}/pnpm-store"
