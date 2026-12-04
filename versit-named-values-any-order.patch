@@ -1,0 +1,63 @@
+From 3518fdc2af412be7b257414c413d587c7da71fe3 Mon Sep 17 00:00:00 2001
+From: Christian Pfeiffer <cpfeiffer@rev-crew.info>
+Date: Fri, 4 Dec 2026 20:17:41 +0100
+Subject: [PATCH] test(core): accept the named values of a versit element in
+ any order
+
+test_rendering compared the rendering of an element with three named
+values against the two orders older GNUstep releases produced. The
+renderer orders them by the keys of their dictionary, which follow the
+hash function of the Foundation library: gnustep-base 1.32 gives a third
+order, and the test failed. Accept any order of the three values.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ Tests/Unit/TestVersit.m | 25 ++++++++++++++++++++++---
+ 1 file changed, 22 insertions(+), 3 deletions(-)
+
+diff --git a/Tests/Unit/TestVersit.m b/Tests/Unit/TestVersit.m
+index 17312eb..39d7610 100644
+--- a/Tests/Unit/TestVersit.m
++++ b/Tests/Unit/TestVersit.m
+@@ -40,6 +40,10 @@
+   CardVersitRenderer *renderer;
+   NSString *result;
+   NSString *error;
++  NSArray *named;
++  NSString *rendered;
++  NSUInteger count;
++  BOOL matches;
+ 
+   renderer = [CardVersitRenderer new];
+   [renderer autorelease];
+@@ -83,9 +87,24 @@
+   result = [renderer render: element];
+   error = [NSString stringWithFormat: @"string '%@' elements not the same as in 'ELEM:NAMED1=1,2,3;NAMED2=1\\,2\\,3;NAMED3=text1\\;text2'",
+                     result];
+-  testWithMessage([result isEqual: @"ELEM:NAMED1=1,2,3;NAMED2=1\\,2\\,3;NAMED3=text1\\;text2\r\n"]
+-                  || [result isEqual: @"ELEM:NAMED3=text1\\;text2;NAMED1=1,2,3;NAMED2=1\\,2\\,3\r\n"],
+-                  error);
++  /* The named values come in the order of the dictionary's keys, which
++     depends on the hash function of the Foundation library: any order */
++  named = [NSArray arrayWithObjects: @"NAMED1=1,2,3", @"NAMED2=1\\,2\\,3",
++                   @"NAMED3=text1\\;text2", nil];
++  rendered = @"";
++  if ([result hasPrefix: @"ELEM:"] && [result hasSuffix: @"\r\n"])
++    rendered = [NSString stringWithFormat: @";%@;",
++                         [result substringWithRange:
++                                   NSMakeRange(5, [result length] - 7)]];
++  matches = ([rendered length]
++             == [[named componentsJoinedByString: @";"] length] + 2);
++  for (count = 0; count < [named count]; count++)
++    matches = matches
++      && [rendered rangeOfString:
++                     [NSString stringWithFormat: @";%@;",
++                               [named objectAtIndex: count]]].location
++      != NSNotFound;
++  testWithMessage(matches, error);
+ 
+   /* 6. values with 1 ordered value with a whitespace starting subvalues */
+   element = [CardElement elementWithTag: @"elem"];
+-- 
+2.56.1
+

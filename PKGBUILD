@@ -8,7 +8,7 @@
 
 pkgname=sogo
 pkgver=5.12.14
-pkgrel=1
+pkgrel=2
 pkgdesc="Groupware server with a web interface for mail, calendars and contacts, CalDAV, CardDAV and ActiveSync"
 arch=(x86_64 aarch64)
 url="https://github.com/Alinto/$pkgname"
@@ -16,14 +16,16 @@ url="https://github.com/Alinto/$pkgname"
 # LGPL-2.0-or-later for the SOPE extensions and parts of the mailer, LGPL-2.1-or-later for
 # NSData+Crypto.m
 license=(GPL-2.0-or-later GPL-3.0-or-later LGPL-2.0-or-later LGPL-2.1-or-later)
-# What the programs, libraries and bundles link, and bash for the database update scripts
+# What the programs, libraries and bundles link, and bash for the database update scripts.
+# gnustep-base by its soname, as in sope: pacman holds a release with a new one back until SOGo is
+# rebuilt, instead of leaving sogod without its library
 depends=(
   "sope>=$pkgver"
   bash
   curl
   glibc
-  gnustep-base
   libgcc
+  libgnustep-base.so
   libmemcached-awesome
   libobjc
   libsodium
@@ -58,7 +60,8 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/SOGo-$pkgver.tar.gz"
   sogo-vacation-messages.service
   sogo-vacation-messages.timer
   openssl-4-asn1-string.patch
-  html-injection-fail-closed.patch)
+  html-injection-fail-closed.patch
+  versit-named-values-any-order.patch)
 sha512sums=('ea2c55eb7565d689fcb5f5ad476756d1c9a6a48313f8a70881842c5138b76a9d86aadc0ac707c0d8bb9239326738e2daa4b13575ccd32957df47cafa7ddc18bd'
   '6e50e094369cf7c17888ece338782ce58ad546f719f08d016a4f88e826aba47fcab48316dbeb92b6c4d30ae5123b108c6c7aed0085816c2746212032de14cf89'
   '2efa8480aa2ca9435499a1f214a0a0467fb7b9364492a3ff9f2113aa148a6c286a4cba90a4c1418a074e8351ea87bd52ef034dcec393ff812944196ef0548dcc'
@@ -70,7 +73,8 @@ sha512sums=('ea2c55eb7565d689fcb5f5ad476756d1c9a6a48313f8a70881842c5138b76a9d86a
   '374a629eb0eb6c9d4d44930365c0c45f347ffd2475ef3ad8fd3377491b4b5567a3aade0d38213420435d7ad23236b491dea4c25265b27afaa833aced3efeb6a7'
   'd32e1bdfaa7f81e56227ac60a52adea36ec9f51c2057597c931562333b3fcae16d3e2ae09eaf6e02ffd103319ca163726d233f3e5bf1db0b260bfe5d8d15f6f6'
   '16a6a965254f424247398d67b172addf05dcc82e746291c0deb13d58436584c8c4f5732a6b1d9972d145f5de7ed8ccc50a7bda4bdf3e76c1c0015e18bdba43a0'
-  'ed2af2acf39bb667eb7bca5514613f5fa185c5c78d83cbc2396f71348479fcf1a4a657aee609acf2481866c30c36416a7e18e5a24ea9dee03c19737975d70b3f')
+  'ed2af2acf39bb667eb7bca5514613f5fa185c5c78d83cbc2396f71348479fcf1a4a657aee609acf2481866c30c36416a7e18e5a24ea9dee03c19737975d70b3f'
+  '05dca353c4f103941ba5f8da598eb7913fb94be01f9640b9fc97e6b2995685cb5faa7cc97db734c55de6686009c3a6167a902b9b6b8dd69122d429512aa95e6e')
 b2sums=('ef55c8725184cc57fd46a12303e8c5fb8b3fc6efa499ef987739609c1fe0a023bc42e02b4597d51688d26e927ff4350d21bd11c9b889690b0be16a78e2cfca53'
   'ee8784f7a73eb256e956e90e5cc59eda03a64ff2cbed1da2da1761f48415b8e8a6c1b17b107601990e147f8312332ff664b9938f7ced84dcc325eb0547f1536a'
   '3c5781248e82ed9f616a65543b78bed19c6a65fc4c7488d3697f45b5d89a7d470b676a8a3f0966b879ae3c60cd92e3f186320d17dd26cf3e24c80dfb7e630e6e'
@@ -82,7 +86,8 @@ b2sums=('ef55c8725184cc57fd46a12303e8c5fb8b3fc6efa499ef987739609c1fe0a023bc42e02
   '98aa83c7b68272d6aaa9e5d9b13f71469207a61aa23f07cb0b88d1a60cda08c59288b6abcf97fbd3f6173cd5b360b917b1af00efa7b56e22e08c12ae305c78f4'
   '707de55b61b5185c778ad180ee6887d4a9bd6061941914dab3aa42b7a58a020bc38943dc46eb2e2a08951e7cd115519e1fca2a21a02eeca9372cca60263030d6'
   '7fbd0ea0d71e16be4c2ba4d487381fa34e58c4248791debf2990413a29743a0a48d7f63eef294ab2e7178a2aaf1cf9394981a90969162139dc0eac2cb74979a9'
-  'f41b7f9c1c7931e919ac794e0a28b2ce5947eb60838cc8e0c7154388ae402b7d71583552078f8086e5dc80679833f3eba8c2d08392efe21c88f435c954e668f5')
+  'f41b7f9c1c7931e919ac794e0a28b2ce5947eb60838cc8e0c7154388ae402b7d71583552078f8086e5dc80679833f3eba8c2d08392efe21c88f435c954e668f5'
+  '13b4987d9ce2f47649725a3b00ce94f73ab6ca9a67e870fcdc3401faf8131b5371b0fe256cab9789902735e7dc3a33413edbfcb5174e53519cb5812b55001d29')
 
 prepare() {
   cd "$pkgname-SOGo-$pkgver" || exit
@@ -99,6 +104,11 @@ prepare() {
   # Upstream fix: https://github.com/Alinto/sogo/pull/431
   # upstream: pending Alinto/sogo#431
   patch -Np1 -i "$srcdir/html-injection-fail-closed.patch"
+
+  # The test of a versit element's named values only accepted the two orders older GNUstep releases
+  # rendered them in, which follow the hash of the keys: gnustep-base 1.32 gives a third one
+  # upstream: none, still to be proposed
+  patch -Np1 -i "$srcdir/versit-named-values-any-order.patch"
 
   # Left out of the unit tests (renamed, so the runner doesn't take it for a test): the expected
   # address headers predate SOPE's change to encode display names (RFC 2047) and quote them in 2015
