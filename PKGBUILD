@@ -1,7 +1,7 @@
 # Maintainer: Clemens Brunner <clemens.brunner@gmail.com>
 
 pkgname=kymo
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Viewer for large EEG and MEG recordings"
 arch=('x86_64' 'aarch64')
@@ -18,7 +18,7 @@ optdepends=('vulkan-driver: GPU rendering (mesa or the vendor driver provide one
 options=('!lto')
 # ${pkgver} with braces: the updater then bumps pkgver= and leaves the URL as it is.
 source=("$pkgname-$pkgver.tar.gz::https://github.com/cbrnr/kymo/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('a1a8e4ef1c528a179626e3f2e780f4a80cc92f3faa28c592f78ecc822cc348f7')
+sha256sums=('eff29d8634c8e5f20587b8fd427211c4bde0b8a8ccb23eb495115d07dd9916f4')
 
 prepare() {
     cd "$pkgname-$pkgver"
