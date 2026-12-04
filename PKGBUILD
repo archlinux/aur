@@ -1,8 +1,8 @@
 # Maintainer: jinzhongjia <mail@nvimer.org>
 
 pkgname=paseo
-pkgver=0.18.2
-pkgrel=2
+pkgver=0.19.1
+pkgrel=1
 pkgdesc="One interface for all your Claude Code, Codex and OpenCode agents (built from source, runs on system Electron)"
 arch=('x86_64')
 url="https://paseo.sh"
@@ -26,7 +26,7 @@ source=(
     'trace-desktop.mjs'
     'system-electron-paths.patch'
 )
-sha256sums=('0da701cbb5ba8a60ff582b6c6fa06ebdef5aaea601405589d9e4d7624636943d'
+sha256sums=('6ea32555d074f55100e3923897a6d3914339b97fb1af2b0ff55613bafd44799b'
             'f9e194a879a87d87021ad06f489a9e4197ded629055a38e2da3557a423785de4'
             '2408b40f5551c3a090947aaeb2749a2784a0d3bded661a4ca28191cb17913af8'
             'df0d01b98ac405c5c25edbb91d61bb9e05355a57e0e652e00823d6331618d686'
