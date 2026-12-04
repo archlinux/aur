@@ -1,7 +1,7 @@
 # Maintainer: Artem Shustrov <shustrov_a at inbox dot ru>
 # Upstream release list: https://gigacode.ru/jarvis/versions
 pkgname=gigacode-desktop-bin
-pkgver=26.10.109
+pkgver=26.11.164
 pkgrel=1
 pkgdesc='GigaCode Desktop AI assistant'
 arch=('x86_64')
@@ -17,11 +17,11 @@ makedepends=('unzip' 'asar')
 options=('!strip' '!debug')
 _archive="gigacode-desktop-linux-${pkgver}.zip"
 source=("https://gigacode.ru/plugins/${_archive}")
-sha256sums=('e8a9fe520ed1c59ecb58b6ed8cd657e182733b0db7867f91cebdc808a230c6d7')
+sha256sums=('de5edb81b5966e4cee38b389c6fa6a655ff5248d024dc6c539b9ba98789d4c58')
 noextract=("${_archive}")
 
 package() {
-  local asar_dir size
+  local asar_dir node_bin size
 
   install -dm755 "${pkgdir}/opt/gigacode"
   unzip -q "${srcdir}/${_archive}" -d "${pkgdir}/opt/gigacode"
@@ -34,12 +34,13 @@ package() {
 
   # Extract asar resources
   asar_dir=$(mktemp -d "${srcdir}/gigacode-asar.XXXXXX")
-  PATH="${pkgdir}/opt/gigacode/resources/nodejs/bin:${PATH}" \
+  node_bin="${pkgdir}/opt/gigacode/resources/cli/package/runtime/node/bin"
+  PATH="${node_bin}:${PATH}" \
     asar extract "${pkgdir}/opt/gigacode/resources/app.asar" "${asar_dir}"
 
   # A git subprocess may close stdin before Node finishes writing to it.
   if grep -Fq 'child.stdin.end(input ?? "");' "${asar_dir}/dist-electron/main.cjs"; then
-    sed -i 's/child\.stdin\.end(input ?? "");/child.stdin.on("error", (error) => { if (error.code !== "EPIPE") resolve8({ ok: false, stdout, stderr, error: error.message }); }); child.stdin.end(input ?? "");/' \
+    sed -i 's/child\.stdin\.end(input ?? "");/child.stdin.on("error", (error) => { if (error.code !== "EPIPE") resolve9({ ok: false, stdout, stderr, error: error.message }); }); child.stdin.end(input ?? "");/' \
       "${asar_dir}/dist-electron/main.cjs"
   fi
 
@@ -48,7 +49,7 @@ package() {
       "${pkgdir}/usr/share/icons/hicolor/${size}x${size}/apps/gigacode.png"
   done
 
-  PATH="${pkgdir}/opt/gigacode/resources/nodejs/bin:${PATH}" \
+  PATH="${node_bin}:${PATH}" \
     asar pack "${asar_dir}" "${pkgdir}/opt/gigacode/resources/app.asar"
   rm -rf "${asar_dir}"
 
