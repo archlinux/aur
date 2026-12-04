@@ -10,6 +10,7 @@ pkgbase = nuclear-player
 	makedepends = rustup
 	makedepends = jq
 	makedepends = git
+	makedepends = imagemagick
 	depends = webkit2gtk-4.1
 	depends = libsoup3
 	depends = gtk3

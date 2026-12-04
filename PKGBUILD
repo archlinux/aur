@@ -28,6 +28,7 @@ makedepends=(
 	'rustup'
 	'jq'
 	'git'
+	'imagemagick'
 )
 optdepends=(
 	'gst-plugins-bad: Additional media codec support'
