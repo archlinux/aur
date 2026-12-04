@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=huntdeck
-pkgver=1.5.2
+pkgver=1.5.3
 pkgrel=1
 pkgdesc="Self-hosted bug bounty scope tracker (HackerOne, Bugcrowd, Intigriti, YesWeHack)"
 arch=('x86_64' 'aarch64')
@@ -23,7 +23,7 @@ source=("${pkgname}-${pkgver}.tar.gz::https://github.com/mdpsec/huntdeck/archive
         "${pkgname}.service"
         "${pkgname}.sysusers"
         "${pkgname}.env")
-sha256sums=('22622afd9a66d0d777384cf9158a98442eb19ec2920dc56edbf8b4fe568b3216'
+sha256sums=('451fbeccfd9d04cd8a09608259631de61b03d7121f6c87640f9f735b212fc318'
             'd014c72e3de1d2f16d0542a7cbaa64378a8c8263635d3d69aa9d701a25df5d34'
             '08f619cd9ea99e9d0953e8be118ff42697345a489f1f923179f5e8edce8b85c9'
             '97d75a81f44618aeed59c6e760e5f65fc8d46f820c50a852ed143c7d87f5c609')
