@@ -2,7 +2,7 @@
 # Installs the prebuilt manifest binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-manifest-bin
 _app=manifest
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="A clean device manager: every piece of hardware, its driver and live state, with Rosé Pine themes (prebuilt binary)"
 arch=('x86_64')
@@ -13,7 +13,7 @@ provides=('soroi-manifest')
 conflicts=('soroi-manifest')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('5e38c3cef715803bc17af94c869f1a09a952e113ad0be5ff2fb9e0f3a817b0b3')
+sha256sums_x86_64=('72bbe9eb03ed797c6445cde4f658c759a6e7acc4e8d56b38ac9fbd0e5ad576c0')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
