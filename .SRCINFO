@@ -1,0 +1,17 @@
+pkgbase = pencode-bin
+	pkgdesc = Complex payload encoder
+	pkgver = 0.4
+	pkgrel = 1
+	url = https://github.com/ffuf/pencode
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = pencode
+	conflicts = pencode
+	options = !debug
+	source_x86_64 = pencode-bin-0.4-x86_64.tar.gz::https://github.com/ffuf/pencode/releases/download/v0.4/pencode_0.4_linux_amd64.tar.gz
+	sha256sums_x86_64 = 4dfb0abf240328389a0af95d0df2f2040e67717a466ac3a883539718ae534cac
+	source_aarch64 = pencode-bin-0.4-aarch64.tar.gz::https://github.com/ffuf/pencode/releases/download/v0.4/pencode_0.4_linux_arm64.tar.gz
+	sha256sums_aarch64 = 5d7f2aca2e97850eb6260ce8599dcc2cfd67607afc25beee061ccd0661f8411a
+
+pkgname = pencode-bin
