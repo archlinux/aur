@@ -1,7 +1,7 @@
 pkgbase = tsv-utils-bin
 	pkgdesc = Command line tools for large, tabular data files. Filtering, statistics, sampling, joins and more. Self-contained official binary release package.
 	pkgver = 2.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/eBay/tsv-utils
 	arch = x86_64
 	groups = dlang
@@ -9,7 +9,8 @@ pkgbase = tsv-utils-bin
 	provides = tsv-utils
 	conflicts = tsv-utils
 	source = https://github.com/eBay/tsv-utils/releases/download/v2.2.0/tsv-utils-v2.2.0_linux-x86_64_ldc2.tar.gz
+	source = tsv-utils-2.2.0-src.tar.gz::https://github.com/eBay/tsv-utils/archive/refs/tags/v2.2.0.tar.gz
 	sha256sums = f8b1132521ceaa566fee75f4b75a1e0a0ef654fc8f6212fb11d5ec65d427e412
+	sha256sums = be0e64cf5e6da16023558b20d9cae970d1330c686be59114ae07e24b4e475efa
 
 pkgname = tsv-utils-bin
-
