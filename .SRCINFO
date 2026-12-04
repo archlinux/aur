@@ -1,0 +1,17 @@
+pkgbase = mysqlrouter_exporter-bin
+	pkgdesc = Prometheus exporter for MySQL Router
+	pkgver = 6.0.1
+	pkgrel = 1
+	url = https://github.com/rluisr/mysqlrouter_exporter
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	provides = mysqlrouter_exporter
+	conflicts = mysqlrouter_exporter
+	options = !debug
+	source_x86_64 = mysqlrouter_exporter-bin-6.0.1-x86_64.tar.gz::https://github.com/rluisr/mysqlrouter_exporter/releases/download/v6.0.1/mysqlrouter_exporter_linux_amd64.tar.gz
+	sha256sums_x86_64 = ed7ad822b366d81e7717bb765a905b5dc03bb77299ba8425d8a5f4c83907e8f0
+	source_aarch64 = mysqlrouter_exporter-bin-6.0.1-aarch64.tar.gz::https://github.com/rluisr/mysqlrouter_exporter/releases/download/v6.0.1/mysqlrouter_exporter_linux_arm64.tar.gz
+	sha256sums_aarch64 = 7dc3c0f6461895bec81998437d63a651cd1343a1eca875755e1c091d52d1c71e
+
+pkgname = mysqlrouter_exporter-bin
