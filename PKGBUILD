@@ -18,6 +18,16 @@ depends=('onnxruntime' 'tpm2-tss' 'pam' 'polkit' 'dbus')
 # clang: v4l2-sys-mit generates its V4L2 bindings with bindgen, which needs
 # libclang at build time; without it makepkg fails on a clean system.
 makedepends=('git' 'rust' 'cargo' 'gcc' 'clang' 'cmake' 'extra-cmake-modules' 'qt6-base' 'qt6-declarative' 'kcmutils' 'kcoreaddons' 'kio')
+# Only the nightly recipe builds the capable base. Its receipt hashes the
+# installed daemon, so package() strips the daemon before hashing and makepkg
+# must not strip it again.
+if [[ ${IRLUME_LITERT_CAPABLE:-} == 1 ]]; then
+    if [[ ${pkgname[0]} != irlume-git ]]; then
+        printf '==> ERROR: LiteRT is unavailable in the v%s release recipe; use packaging/arch-git/PKGBUILD (irlume-git)\n' "$pkgver" >&2
+        return 1
+    fi
+    options=('!strip' '!debug')
+fi
 # The code comes from main over HTTPS. It is not signature-checked: commits
 # on main are GitHub's squash merges, signed by GitHub's web-flow key, not
 # by the release key the release recipe checks tags with (ADR-0037).
@@ -69,10 +79,44 @@ prepare() {
 
 build() {
     cd "$srcdir/irlume"
-    cargo build --release --locked
+    local features=()
+    if [[ ${IRLUME_LITERT_CAPABLE:-} == 1 ]]; then
+        features=(--features irlume-daemon/litert-backend)
+    fi
+    cargo build --release --locked "${features[@]}"
     # Plasma System Settings module (split package irlume-kcm).
     cmake -S kcm -B kcm-build
     cmake --build kcm-build
+}
+
+# The capable block's guards (IRLUME_LITERT_CAPABLE=1). Each sets the variable
+# named by $1 or says why and fails, so a malformed value stops makepkg rather
+# than being stamped into the receipt or a provides entry.
+_irlume_sha256() {
+    local _irlume_digest
+    _irlume_digest=$(sha256sum < "$2" | cut -d' ' -f1) || _irlume_digest=
+    if [[ ! $_irlume_digest =~ ^[0-9a-f]{64}$ ]]; then
+        printf '==> ERROR: the sha256 of %s is not 64 lowercase hexadecimal characters\n' "$2" >&2
+        return 1
+    fi
+    printf -v "$1" %s "$_irlume_digest"
+}
+
+# The Cargo application version the daemon is compiled with: its PAYLOAD_ABI is
+# "irlume-litert-v1 <CARGO_PKG_VERSION>\n", and every crate takes the root
+# [workspace.package] version. Not pkgver, which carries a VCS suffix in -git.
+_irlume_app_version() {
+    local _irlume_lines
+    local _irlume_pattern='^[[:space:]]*version[[:space:]]*=[[:space:]]*"((0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*))"[[:space:]]*$'
+    _irlume_lines=$(awk '
+        /^\[/ { section = $0; sub(/[[:space:]]*(#.*)?$/, "", section); next }
+        section == "[workspace.package]" && /^[[:space:]]*version[[:space:]]*=/
+    ' "$2" 2>/dev/null) || _irlume_lines=
+    if [[ -z $_irlume_lines || $_irlume_lines == *$'\n'* || ! $_irlume_lines =~ $_irlume_pattern ]]; then
+        printf '==> ERROR: %s needs exactly one [workspace.package] version = "MAJOR.MINOR.PATCH"\n' "$2" >&2
+        return 1
+    fi
+    printf -v "$1" %s "${BASH_REMATCH[1]}"
 }
 
 package_irlume-git() {
@@ -142,6 +186,30 @@ package_irlume-git() {
     install -Dm0644 packaging/systemd/irlume-lightdm-refresh.path "$pkgdir/usr/lib/systemd/system/irlume-lightdm-refresh.path"
     install -Dm0644 packaging/systemd/irlume-lightdm-refresh.timer "$pkgdir/usr/lib/systemd/system/irlume-lightdm-refresh.timer"
     install -Dm0644 packaging/lightdm/50-irlume-pam.conf "$pkgdir/usr/lib/systemd/system/lightdm.service.d/50-irlume-pam.conf"
+    if [[ ${IRLUME_LITERT_CAPABLE:-} == 1 ]]; then
+        # The receipt names the installed files, in Debian's one-line form
+        # (packaging/debian/build-deb.sh), so the daemon is stripped first.
+        strip --strip-all "$pkgdir/usr/bin/irlumed"
+        install -Dm0644 packaging/arch/10-ort.conf "$pkgdir/usr/lib/systemd/system/irlumed.service.d/10-ort.conf"
+        local unit="$pkgdir/usr/lib/systemd/system" receipt="$pkgdir/usr/share/irlume/backend-activation-v1.json"
+        local daemon_sha service_sha socket_sha drop_in_sha receipt_sha app_version
+        _irlume_sha256 daemon_sha "$pkgdir/usr/bin/irlumed" || return 1
+        _irlume_sha256 service_sha "$unit/irlumed.service" || return 1
+        _irlume_sha256 socket_sha "$unit/irlumed.socket" || return 1
+        _irlume_sha256 drop_in_sha "$unit/irlumed.service.d/10-ort.conf" || return 1
+        printf '{"version":1,"daemon_sha256":"%s","service_sha256":"%s","socket_sha256":"%s","ort_drop_in_sha256":"%s"}\n' \
+            "$daemon_sha" "$service_sha" "$socket_sha" "$drop_in_sha" > "$receipt"
+        chmod 0644 "$receipt"
+        _irlume_sha256 receipt_sha "$receipt" || return 1
+        # The LiteRT payload writes its ABI marker from this provide, read from
+        # the tree built here.
+        _irlume_app_version app_version "$srcdir/irlume/Cargo.toml" || return 1
+        # Appended by index, not with provides+=(...): makepkg --printsrcinfo
+        # evaluates every provides+= line in a package function whatever its
+        # condition, which would put an empty provides into .SRCINFO.
+        provides[${#provides[@]}]="irlume-backend-activation-v1-$receipt_sha"
+        provides[${#provides[@]}]="irlume-litert-abi-v1=$app_version"
+    fi
     # tmpfiles.d: the setgid root:video lock directory for the IR-emitter
     # exclusion locks (#542). The daemon's bounding set has no CAP_CHOWN, so
     # the group must be inherited at creation, not corrected in-process.
