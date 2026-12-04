@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=navop-bin
 _pkgname=Navop
-pkgver=0.26.0
+pkgver=0.26.2
 pkgrel=1
 pkgdesc="A native, all-in-one workspace for databases, SSH, SFTP, terminals, remote desktop, monitoring, and AI."
 arch=(
@@ -25,8 +25,8 @@ makedepends=(
 )
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.tar.gz::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}-${pkgver}-linux-arm64.tar.gz")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.tar.gz::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}-${pkgver}-linux-x64.tar.gz")
-sha256sums_aarch64=('0813d6ebd799c0e9c17dacc3fd460f892a34eb0dd4b9d42a98a0ddbf00588b54')
-sha256sums_x86_64=('2579a178bce1d27e4c7272e24d59ab5f268bb0945aa9c15fb8a8074d919e53d3')
+sha256sums_aarch64=('201b8f779971c6259212ace0c88dcc64dd2a5b75c626a3a7e39d923c7ec636e8')
+sha256sums_x86_64=('a351077b04753144221a28396be9cf2d1ddc885ae4974f5ef0273f95817ca14d')
 _generate_icons() {
 	local _src="${srcdir}/usr/share/icons/hicolor/512x515/apps/${pkgname%-bin}.png" _s _max _last=0 _sizes=()
 	_max=$(magick identify -format '%[fx:min(w,h)]' "${_src}") || return 1
