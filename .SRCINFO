@@ -1,0 +1,25 @@
+pkgbase = python-modelscope-git
+	pkgdesc = ModelScope: bring the notion of Model-as-a-Service to life (git version)
+	pkgver = 1.40.3.r2961.gd5e038e
+	pkgrel = 1
+	url = https://github.com/modelscope/modelscope
+	arch = any
+	license = Apache-2.0
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	depends = python
+	depends = python-filelock
+	depends = python-modelscope-hub>=0.7.0
+	depends = python-packaging
+	depends = python-requests>=2.25
+	depends = python-setuptools
+	depends = python-tqdm>=4.64.0
+	depends = python-urllib3>=1.26
+	provides = python-modelscope
+	conflicts = python-modelscope
+	source = modelscope::git+https://github.com/modelscope/modelscope.git#commit=d5e038e15ac9166ba23091c07265b165b8b5543e
+	b2sums = SKIP
+
+pkgname = python-modelscope-git
