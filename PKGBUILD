@@ -1,9 +1,9 @@
 # Maintainer: jabla <jabla3000@duck.com>
 
 pkgname=arch-recovery
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
-pkgdesc='Recovery boot entry: boot or roll back to Btrfs snapshots, or chroot into the system'
+pkgdesc='Recovery boot entry: boot Btrfs snapshots, roll back to one or chroot into the system'
 arch=(any)
 url='https://github.com/jabla/arch-recovery'
 license=(GPL-3.0-or-later)
@@ -43,7 +43,7 @@ optdepends=(
   'sbctl: signing for Secure Boot'
 )
 source=("git+https://github.com/jabla/arch-recovery.git#tag=v$pkgver")
-sha256sums=('b0c65ce35cfbb295beda4b17e0e16d91fe79f1559a92d5c2db5d14424ab9109c')
+sha256sums=('b651ea1cbe857edc66660e5c86f8af9a6923c9bf50604a62101daf071cef8e1f')
 
 build() {
   cd "$pkgname"
