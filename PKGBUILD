@@ -1,5 +1,5 @@
 pkgname=resolve-aacfix-bin
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc='Transactional AAC decode support and automatic reapply for DaVinci Resolve Studio on Linux'
 arch=('x86_64')
@@ -9,7 +9,7 @@ depends=('python' 'polkit' 'util-linux')
 optdepends=('davinci-resolve-studio: DaVinci Resolve Studio installation to patch')
 conflicts=('davinci-resolve-studio-aacfix')
 source=("https://github.com/Irfrit/resolve-aacfix/releases/download/v${pkgver}/resolve-aacfix-v${pkgver}-linux-x86_64.tar.gz")
-sha256sums=('450b197e9da3e89ca92efbc463cc5d14f23013c7d4b239aad9b88425bd963c7d')
+sha256sums=('fe26a5aa9b84b5a35eb1a65f413790c93bad830c54b15d5e9b847d31e97630c9')
 options=('!strip')
 
 package() {
@@ -31,4 +31,7 @@ package() {
   install -Dm644 "$payload/polkit/50-resolve-aacfix.policy" "$pkgdir/usr/share/polkit-1/actions/50-resolve-aacfix.policy"
   install -d "$pkgdir/usr/bin"
   ln -s /usr/lib/resolve-aacfix/aac-fix "$pkgdir/usr/bin/aac-fix"
+  chown -R 0:0 "$pkgdir"
+  find "$pkgdir" -type d -exec chmod 0755 {} +
+  find "$pkgdir" -type f -perm /022 -exec chmod go-w {} +
 }
