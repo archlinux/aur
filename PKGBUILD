@@ -2,7 +2,7 @@
 
 _pkgname=gotify-server
 pkgname=${_pkgname}-bin
-pkgver=3.1.1
+pkgver=3.2.0
 pkgrel=1
 pkgdesc='A simple server for sending and receiving messages'
 arch=('x86_64' 'i686' 'armv7h' 'aarch64')
@@ -32,15 +32,15 @@ do
   source_x=("gotify-linux-${_arches[$key]}-${pkgver}.zip::$url/releases/download/v${pkgver}/gotify-linux-${_arches[$key]}.zip")
 done
 
-sha256sums=('1d3b4d7563ba17a60f872e050715c4b3743114e74f3a9b7dddc76653c8bfd8c1'
+sha256sums=('60f410c89caacd6edd8429d74abcae22b1d8cd33ad60735c836512a7e6278dce'
             'a5348cf2dbf74552ff334bd138b24e7d24cd3bfea7fb1f8c3ef9ca9a3f0903c8'
             '9f2740e770ebf5b894370df3529ed7d244ff71d549088b24dd73eaa343b24ecf'
             '150a84f2f89d70c147cc3a2dbddb469f262ed2e8b6d3ffcb74eccb49dfdb2a24'
             '2f4b11daa1c7f3be0ad4a6fdcc01ffbda6e918539bfe10bb4dc90ea97f1d6723')
-sha256sums_x86_64=('d452faad071981d191d5c95f70d0f9520dc2ef2336b2b03055e12cfabfbae2d2')
-sha256sums_i686=('8da97485bff9902cecda851053dd0a78e72df5954c1d67d57f1e90fef33025dc')
-sha256sums_armv7h=('5c9b9323a72af163cff50a61597f8f0724d4ab7bbe26ca0ff3b5a74ff3af94e1')
-sha256sums_aarch64=('742ca7e0dd63b0902b7fb01552bd37f4df4d3bb66ced583144faff90a3e76901')
+sha256sums_x86_64=('fc2d43dd405df179df2b1d2dd1295a020777987193c3f4b368fc49db6452cda2')
+sha256sums_i686=('98134f0e46914fb34f3fb173a8ca8d780c652bcfb3b4e387a38350fa4d39f822')
+sha256sums_armv7h=('ad431279d4f48b57986707a04ffc3c8b38dbeeaa1bf5e0441aee285641ad60df')
+sha256sums_aarch64=('953b76241fc1a8994eedb03418de5cd840683b7316a891e42d71651419263ad0')
 
 prepare() {
   patch --follow-symlinks --forward -o "$srcdir/server.env" gotify-server.env.example config.patch
