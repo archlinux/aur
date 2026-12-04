@@ -1,6 +1,6 @@
 pkgbase = akyuu
 	pkgdesc = Anime list tracker with player and browser detection
-	pkgver = 0.5.0
+	pkgver = 0.6.1
 	pkgrel = 1
 	url = https://github.com/ligneo/akyuu
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = akyuu
 	depends = qt6-base
 	depends = qt6-svg
 	depends = hicolor-icon-theme
-	source = https://github.com/ligneo/akyuu/releases/download/v0.5.0/akyuu-0.5.0-source.tar.xz
-	sha256sums = 336518816e22f2badf793930a2b0fc1b172652cff639c0c1ce6ec521eb15c034
+	source = https://github.com/ligneo/akyuu/releases/download/v0.6.1/akyuu-0.6.1-source.tar.xz
+	sha256sums = ce90369dac6724d02ee78f37094facc9fa5aca8a68b9c39020c6c443fab99e51
 
 pkgname = akyuu
