@@ -1,6 +1,6 @@
 pkgbase = stripe-cli-bin
 	pkgdesc = A command-line tool for Stripe
-	pkgver = 1.55.17
+	pkgver = 1.55.20
 	pkgrel = 1
 	url = https://stripe.com/docs/stripe-cli
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = stripe-cli-bin
 	provides = stripe
 	provides = stripe-cli
 	conflicts = stripe-cli
-	source_x86_64 = https://github.com/stripe/stripe-cli/releases/download/v1.55.17/stripe_1.55.17_linux_x86_64.tar.gz
-	b2sums_x86_64 = 553dc5501e3cb2c0ab2b85360e135129226b8a5db34c76bb342999338bde878a29d345a47d384b753846e503a59754186a3029ebf44280b32f020c57e7633aea
-	source_aarch64 = https://github.com/stripe/stripe-cli/releases/download/v1.55.17/stripe_1.55.17_linux_arm64.tar.gz
-	b2sums_aarch64 = 3bb3626c5097baf47fbbc7a650940e51dcbde0a1925f311be116ffabbce8a56b903f72cdfe3cd21c2bcf999451610a651984fe87288e05a67b7ea289ece7e06f
+	source_x86_64 = https://github.com/stripe/stripe-cli/releases/download/v1.55.20/stripe_1.55.20_linux_x86_64.tar.gz
+	b2sums_x86_64 = d9bf9f5a7d2764da236af80d6b45a16f221aeeb06d133bf0cad50e421a751ed0ab3d2c604e7237a9591fd37a3f5cea36b3d5d8e87485d7ae38d81df1ed5e767f
+	source_aarch64 = https://github.com/stripe/stripe-cli/releases/download/v1.55.20/stripe_1.55.20_linux_arm64.tar.gz
+	b2sums_aarch64 = 6c4685f38020e81269eda809aee729976df2aa6d3f9215346620c73cf7bef5310803858ea37984ece95dedfc065a42c28c3c181790a70d6a54ee48cc3b78c4c8
 
 pkgname = stripe-cli-bin
