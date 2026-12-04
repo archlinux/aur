@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=jargo-bin
-pkgver=1.1.0
+pkgver=1.2.0
 pkgrel=1
 pkgdesc="Real-time voice AI agents over WebRTC, phone and LiveKit"
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/jargo_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('b774392c41821b2ad5ec941a7e8139122ac714ebc8ff1a6c9d47e385ce66517b')
+sha256sums_x86_64=('e270715cf7212564422ec37b44f2e40c62c8c299d6a9c31065a73f7af6752e77')
 
 package() {
   install -Dm755 "jargo-echo" "${pkgdir}/usr/bin/jargo-echo"
