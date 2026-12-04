@@ -1,6 +1,6 @@
 pkgbase = grokbot-linux-port-bin
 	pkgdesc = Grok Bot desktop agent (repacked from the official Linux .deb)
-	pkgver = 1.6.0
+	pkgver = 1.7.0
 	pkgrel = 1
 	url = https://github.com/Nichokas/grokbot-linux-port
 	arch = x86_64
@@ -30,9 +30,9 @@ pkgbase = grokbot-linux-port-bin
 	conflicts = grok-bot
 	options = !strip
 	options = !debug
-	source_x86_64 = Grok_Bot_1.6.0_linux_x64.tar.gz::https://github.com/Nichokas/grokbot-linux-port/releases/download/v1.6.0/Grok_Bot_1.6.0_linux_x64.tar.gz
-	sha256sums_x86_64 = 6125338830702ed62326652d3073c8e19e8da2931035836e10256287e5a5811e
-	source_aarch64 = Grok_Bot_1.6.0_linux_arm64.tar.gz::https://github.com/Nichokas/grokbot-linux-port/releases/download/v1.6.0/Grok_Bot_1.6.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = c252baa9b3ac8d229f96873c3cb9a630d300adb5c8dea35c17382fc4f4a4051d
+	source_x86_64 = Grok_Bot_1.7.0_linux_x64.tar.gz::https://github.com/Nichokas/grokbot-linux-port/releases/download/v1.7.0/Grok_Bot_1.7.0_linux_x64.tar.gz
+	sha256sums_x86_64 = a1611e7ee437959dc4b1bb69fb137d3a7f566dffb0e7e0db35565a3573c1c1b7
+	source_aarch64 = Grok_Bot_1.7.0_linux_arm64.tar.gz::https://github.com/Nichokas/grokbot-linux-port/releases/download/v1.7.0/Grok_Bot_1.7.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 7ee241e7067b375c7d6db9df667f2cf8d136e8b3946d7dfaabf78d80c6a558bb
 
 pkgname = grokbot-linux-port-bin
