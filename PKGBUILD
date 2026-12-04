@@ -16,7 +16,7 @@ conflicts=('hauler' 'oysterav<0.5.0' 'uq<0.3.41')
 options=('!strip' '!debug')
 source=('hauler-0.2.7-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/hauler/releases/download/v0.2.7/hauler-0.2.7-1-x86_64.pkg.tar.zst')
 noextract=('hauler-0.2.7-1-x86_64.pkg.tar.zst')
-sha256sums=('b081531b1fb5f0174b8479a563f75ef523848b6481b992408d53fc890376004f')
+sha256sums=('94119ea9c689aea8f4d2e55c00c3dd098f0755abce583ddde6ff7982780a2663')
 
 package() {
     bsdtar -xpf "$srcdir/hauler-0.2.7-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
