@@ -1,0 +1,26 @@
+pkgbase = cosmic-ext-calendar
+	pkgdesc = Calendar application for the COSMIC desktop
+	pkgver = 0.2.1
+	pkgrel = 1
+	url = https://github.com/cosmic-ext-orbit/cosmic-ext-calendar
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	checkdepends = appstream
+	checkdepends = desktop-file-utils
+	makedepends = cargo
+	makedepends = git
+	makedepends = just
+	makedepends = pkgconf
+	depends = ca-certificates
+	depends = gcc-libs
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libxkbcommon
+	depends = openssl
+	conflicts = cosmic-ext-calendar-git
+	options = !lto
+	source = cosmic-ext-calendar-0.2.1.tar.gz::https://github.com/cosmic-ext-orbit/cosmic-ext-calendar/archive/refs/tags/0.2.1.tar.gz
+	sha256sums = 60544e6c38e3b9011b23616a111b273db9e8c3cee1f2327dd947f6dfc7d73a64
+
+pkgname = cosmic-ext-calendar
