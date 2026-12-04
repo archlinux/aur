@@ -1,0 +1,25 @@
+pkgbase = horizon-atlas-bin
+	pkgdesc = Offline launcher for Horizon, a Minecraft: Java Edition 26.3 rewrite in Rust (prebuilt release)
+	pkgver = 0.3.17
+	pkgrel = 1
+	url = https://github.com/nezbut/horizon-atlas
+	arch = x86_64
+	license = LGPL-3.0-only
+	depends = gcc-libs
+	depends = hicolor-icon-theme
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	options = !strip
+	source = horizon-launcher-linux-x86_64.tar.gz::https://github.com/nezbut/horizon-atlas/releases/download/launcher@0.3.17/horizon-launcher-linux-x86_64.tar.gz
+	source = horizon-launcher.desktop::https://raw.githubusercontent.com/nezbut/horizon-atlas/launcher@0.3.17/packaging/linux/horizon-launcher.desktop
+	source = horizon.svg::https://raw.githubusercontent.com/nezbut/horizon-atlas/launcher@0.3.17/docs/media/brand/icon.svg
+	source = horizon-256.png::https://raw.githubusercontent.com/nezbut/horizon-atlas/launcher@0.3.17/docs/media/icon-256.png
+	source = LICENSE::https://raw.githubusercontent.com/nezbut/horizon-atlas/launcher@0.3.17/LICENSE
+	sha256sums = 9399ded64658c64d442eb745108fc58fe829aaf608d281c1da54a1f647af6841
+	sha256sums = 436447e5ce86e144d744cf8f0e57aaeb2fe7f16e35cf62f4a3c7a56b0b0ddf31
+	sha256sums = 2a8c0871ae8a1fc4d3be47c8ce187ee5411d9553da241411ddd7e75c61373eb3
+	sha256sums = ea0342f288a76d3c4a767dbae77fcb72463d0e6850fe3bd4cbe01384054d50e0
+	sha256sums = e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118
+
+pkgname = horizon-atlas-bin
