@@ -1,6 +1,6 @@
 --- a/verl/utils/megatron_utils.py
 +++ b/verl/utils/megatron_utils.py
-@@ -557,11 +557,23 @@
+@@ -386,11 +386,23 @@
  
  
  try:
@@ -26,8 +26,8 @@
      ALL_MODULE_WRAPPER_CLASSNAMES = (DDP, Float16Module)
  
  
-@@ -1726,11 +1738,6 @@
-     from megatron.core.distributed import finalize_model_grads
+@@ -1097,11 +1109,6 @@
+ def register_megatron_training_hooks(model: list[torch.nn.Module], optimizer):
      from megatron.core.utils import get_model_config
  
 -    try:
@@ -35,10 +35,10 @@
 -    except ImportError:
 -        megatron_FSDP = DDP
 -
+     finalize_fn = _get_megatron_grad_finalizer(model)
+ 
      # register some callbacks for megatron training, following https://github.com/NVIDIA/Megatron-LM/blob/core_v0.15.0rc7/megatron/training/training.py#L2039-L2057
-     for one_model in model:
-         config = get_model_config(one_model)
-@@ -1742,7 +1749,7 @@
+@@ -1115,7 +1122,7 @@
          align_grad_reduce = True  # default to True, seldom to be false
          align_param_gather = getattr(one_model.ddp_config, "align_param_gather", False)
  
@@ -49,7 +49,7 @@
                  "a custom no_sync_func is not supported when overlapping grad-reduce"
 --- /dev/null
 +++ b/tests/utils/test_megatron_wrapper_types_on_cpu.py
-@@ -0,0 +1,37 @@
+@@ -0,0 +1,42 @@
 +# Arch Linux packaging regression test: megatron-core 0.20 exposes
 +# FullyShardedDataParallel as a factory function, not as a wrapper class.
 +from types import SimpleNamespace
@@ -82,8 +82,28 @@
 +    object.__setattr__(wrapper, "start_grad_sync", hooks.start_grad_sync)
 +    config = SimpleNamespace(no_sync_func=None)
 +    optimizer = SimpleNamespace(scale_loss=lambda loss: loss, config=SimpleNamespace(overlap_param_gather=False))
-+    with patch("megatron.core.utils.get_model_config", return_value=config):
++    finalizer = object()
++    with (
++        patch("megatron.core.utils.get_model_config", return_value=config),
++        patch.object(megatron_utils, "_get_megatron_grad_finalizer", return_value=finalizer),
++    ):
 +        megatron_utils.register_megatron_training_hooks([wrapper], optimizer)
 +    assert config.no_sync_func is hooks.no_sync
 +    assert config.grad_sync_func is hooks.start_grad_sync
 +    assert config.grad_scale_func is optimizer.scale_loss
++    assert config.finalize_model_grads_func is finalizer
+--- a/tests/models/test_mcore_rocm_mxfp8_expert_align_on_cpu.py
++++ b/tests/models/test_mcore_rocm_mxfp8_expert_align_on_cpu.py
+@@ -74,5 +74,11 @@
+ def _config(fp8="e4m3", fp8_recipe="mxfp8", op_fuser=False):
+-    return SimpleNamespace(use_transformer_engine_op_fuser=op_fuser, fp8=fp8, fp8_recipe=fp8_recipe, fp4=None)
++    return SimpleNamespace(
++        use_transformer_engine_op_fuser=op_fuser,
++        moe_use_grouped_tensor=False,
++        fp8=fp8,
++        fp8_recipe=fp8_recipe,
++        fp4=None,
++    )
+ 
+ 
+ def test_rocm_pads_mxfp8_expert_tokens_to_256(monkeypatch, stub_megatron):

@@ -382,3 +382,213 @@
  
  TOKENS = {151655: "<|image_pad|>", 151656: "<|video_pad|>"}
  
+--- a/verl/utils/vllm/__init__.py
++++ b/verl/utils/vllm/__init__.py
+@@ -14,7 +14,6 @@
+ 
+ 
+ from .npu_vllm_patch import apply_npu_vllm_patches
+-from .utils import TensorLoRARequest, VLLMHijack, is_version_ge, resolve_weight_name
+ 
+ # The contents of vllm/patch.py should not be imported here, because the contents of
+ # patch.py should be imported after the vllm LLM instance is created. Therefore,
+@@ -31,3 +30,14 @@
+     "is_version_ge",
+     "resolve_weight_name",
+ ]
++
++
++def __getattr__(name):
++    """Load vLLM-dependent exports only when the caller requests one."""
++    if name not in __all__:
++        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
++    from . import utils
++
++    value = getattr(utils, name)
++    globals()[name] = value
++    return value
+--- a/verl/models/transformers/qwen2_vl.py
++++ b/verl/models/transformers/qwen2_vl.py
+@@ -23,9 +23,15 @@
+ from transformers.modeling_flash_attention_utils import _flash_attention_forward, fa_peft_integration_check
+ from transformers.models.qwen2_vl.modeling_qwen2_vl import (
+     Qwen2VLAttention,
+-    Qwen2VLCausalLMOutputWithPast,
+     Qwen2VLForConditionalGeneration,
+ )
++
++# Transformers consolidated the model-specific multimodal output dataclasses.
++try:
++    from transformers.models.qwen2_vl.modeling_qwen2_vl import Qwen2VLCausalLMOutputWithPast
++except ImportError:
++    from transformers.modeling_outputs import MultimodalCausalLMOutputWithPast as Qwen2VLCausalLMOutputWithPast
++
+ from transformers.utils import is_flash_attn_2_available, is_flash_attn_greater_or_equal_2_10
+ 
+ from verl.utils.device import is_npu_available
+--- a/verl/models/transformers/qwen3_vl.py
++++ b/verl/models/transformers/qwen3_vl.py
+@@ -20,9 +20,15 @@
+ 
+ import torch
+ from transformers.models.qwen3_vl.modeling_qwen3_vl import (
+-    Qwen3VLCausalLMOutputWithPast,
+     Qwen3VLForConditionalGeneration,
+ )
++
++# Transformers consolidated the model-specific multimodal output dataclasses.
++try:
++    from transformers.models.qwen3_vl.modeling_qwen3_vl import Qwen3VLCausalLMOutputWithPast
++except ImportError:
++    from transformers.modeling_outputs import MultimodalCausalLMOutputWithPast as Qwen3VLCausalLMOutputWithPast
++
+ 
+ from verl.utils.transformers_compat import unpack_visual_output
+ 
+--- a/verl/models/transformers/qwen3_5.py
++++ b/verl/models/transformers/qwen3_5.py
+@@ -23,9 +23,15 @@
+ import torch.distributed as dist
+ import torch.nn.functional as F
+ from transformers.models.qwen3_5.modeling_qwen3_5 import (
+-    Qwen3_5CausalLMOutputWithPast,
+     Qwen3_5ForConditionalGeneration,
+ )
++
++# Transformers consolidated the model-specific multimodal output dataclasses.
++try:
++    from transformers.models.qwen3_5.modeling_qwen3_5 import Qwen3_5CausalLMOutputWithPast
++except ImportError:
++    from transformers.modeling_outputs import MultimodalCausalLMOutputWithPast as Qwen3_5CausalLMOutputWithPast
++
+ 
+ from verl.utils.ulysses import (
+     get_ulysses_sequence_parallel_group,
+--- a/verl/models/transformers/glm4v.py
++++ b/verl/models/transformers/glm4v.py
+@@ -23,10 +23,16 @@
+ import torch.distributed as dist
+ from transformers.modeling_flash_attention_utils import _flash_attention_forward, fa_peft_integration_check
+ from transformers.models.glm4v.modeling_glm4v import (
+-    Glm4vCausalLMOutputWithPast,
+     Glm4vForConditionalGeneration,
+     Glm4vTextAttention,
+ )
++
++# Transformers consolidated the model-specific multimodal output dataclasses.
++try:
++    from transformers.models.glm4v.modeling_glm4v import Glm4vCausalLMOutputWithPast
++except ImportError:
++    from transformers.modeling_outputs import MultimodalCausalLMOutputWithPast as Glm4vCausalLMOutputWithPast
++
+ from transformers.utils import is_flash_attn_2_available, is_flash_attn_greater_or_equal_2_10
+ 
+ from verl.utils.device import is_npu_available
+--- a/tests/workers/rollout/test_multi_pd_contracts_on_cpu.py
++++ b/tests/workers/rollout/test_multi_pd_contracts_on_cpu.py
+@@ -22,7 +22,7 @@
+ from unittest.mock import AsyncMock, Mock
+ 
+ import pytest
+-from test_pd_contracts_on_cpu import PORTS, REPLICA, SERVER, _load_functions, _metrics_pd_replica, _remote
++from tests.workers.rollout.test_pd_contracts_on_cpu import PORTS, REPLICA, SERVER, _load_functions, _metrics_pd_replica, _remote
+ 
+ ADAPTER = "verl/workers/rollout/vllm_rollout/vllm_rollout.py"
+ UTILS = "verl/workers/rollout/vllm_rollout/utils.py"
+--- a/tests/workers/rollout/test_multi_pd_contracts_on_cpu.py
++++ b/tests/workers/rollout/test_multi_pd_contracts_on_cpu.py
+@@ -116,10 +116,9 @@
+     ).ServerAdapter
+     receiver = _load_functions(
+-        UTILS,
+-        ["_get_zmq_handle"],
+-        "vLLMColocateWorkerExtension",
++        "verl/workers/rollout/vllm_common.py",
++        ["get_colocate_zmq_handle"],
+         os=os,
+         _resolve_vllm_weight_sync_local_rank=lambda rank, cfg: rank,
+-    )._get_zmq_handle
++    ).get_colocate_zmq_handle
+     config = SimpleNamespace(
+         tensor_model_parallel_size=ptp,
+--- a/tests/workers/rollout/test_pd_contracts_on_cpu.py
++++ b/tests/workers/rollout/test_pd_contracts_on_cpu.py
+@@ -400,5 +400,5 @@
+ @pytest.mark.parametrize("ascend", [False, True])
+ def test_sleep_uses_worker_lifecycle_without_peer_disconnect_rpc(ascend):
+-    sleep = _load_functions(SERVER, ["sleep"], "vLLMReplica").sleep
++    sleep = _load_functions("verl/workers/rollout/vllm_rollout/vllm_replica.py", ["sleep"], "vLLMReplica").sleep
+     events = []
+ 
+@@ -432,5 +432,5 @@
+ 
+ def test_sleep_propagates_worker_failure():
+-    sleep = _load_functions(SERVER, ["sleep"], "vLLMReplica").sleep
++    sleep = _load_functions("verl/workers/rollout/vllm_rollout/vllm_replica.py", ["sleep"], "vLLMReplica").sleep
+     failure = AsyncMock(side_effect=RuntimeError("worker memory unregistration failed"))
+     server = types.SimpleNamespace(
+@@ -466,5 +466,5 @@
+ 
+ def test_unified_resume_only_resumes_coordinator_then_opens_all_gates():
+-    resume = _load_functions(SERVER, ["resume_generation"], "vLLMReplica").resume_generation
++    resume = _load_functions("verl/workers/rollout/vllm_rollout/vllm_replica.py", ["resume_generation"], "vLLMReplica").resume_generation
+     events = []
+     servers = [
+--- a/tests/workers/rollout/test_vllm_pd_disaggregation_on_cpu.py
++++ b/tests/workers/rollout/test_vllm_pd_disaggregation_on_cpu.py
+@@ -679,5 +679,5 @@
+ @pytest.mark.parametrize("ep,decode_tp,expected", [(4, 2, (4, 2)), (1, 2, (1, 1)), (4, 1, (4, 1))])
+ def test_role_configs_validate_expert_parallel_size(ep, decode_tp, expected):
+-    from test_multi_pd_contracts_on_cpu import _spawn_role_configs
++    from tests.workers.rollout.test_multi_pd_contracts_on_cpu import _spawn_role_configs
+ 
+     config = RolloutConfig(
+--- a/verl/trainer/ppo/rollout_corr_helper.py
++++ b/verl/trainer/ppo/rollout_corr_helper.py
+@@ -493,6 +493,5 @@
+             clamp_min = 0.0
+         stat_for_std: torch.Tensor = rs_statistic.clamp(min=clamp_min, max=rollout_rs_threshold)
+-        mean_clamped: torch.Tensor = verl_F.masked_mean(stat_for_std, response_mask)
+-        stat_var: torch.Tensor = verl_F.masked_mean(stat_for_std.square(), response_mask) - mean_clamped.square()
++        stat_var: torch.Tensor = verl_F.masked_var(stat_for_std, response_mask, unbiased=False)
+         metrics[f"{prefix}_std"] = torch.sqrt(torch.clamp(stat_var, min=0.0)).item()
+     else:
+--- a/tests/test_protocol_v2_on_cpu.py
++++ b/tests/test_protocol_v2_on_cpu.py
+@@ -365,6 +365,10 @@
+     output = torch.cat([data1, data2, data3], dim=0)
+ 
+-    # concat NonTensorData will keep the first one.
+-    assert output["name"] == "abcde"
++    # Recent TensorDict versions retain differing metadata for each row.
++    names = output["name"]
++    if isinstance(names, str):
++        assert names == "abcde"
++    else:
++        assert list(names) == ["abcde"] * len(obs) + ["def"] * len(obs) + ["cfg"] * len(obs)
+ 
+ 
+@@ -1159,7 +1163,11 @@
+     )
+ 
+-    with pytest.raises(RuntimeError):
+-        # b is not contiguous
+-        data.consolidate()
++    try:
++        consolidated = data.consolidate()
++    except RuntimeError:
++        # Older TensorDict versions require contiguous storage here.
++        assert not data["b"].is_contiguous()
++    else:
++        tu.assert_tensordict_eq(consolidated, data)
+ 
+     data1 = copy.deepcopy(data)
+--- a/tests/workers/rollout/test_pd_contracts_on_cpu.py
++++ b/tests/workers/rollout/test_pd_contracts_on_cpu.py
+@@ -417,5 +417,5 @@
+     # Exercise any inherited/overridden hook still present in the source. This
+     # regression must fail on the old PD hook, rather than omitting it in a stub.
+-    for path, owner in ((SERVER, "vLLMReplica"), (REPLICA, "vLLMPDReplica")):
++    for path, owner in (("verl/workers/rollout/vllm_rollout/vllm_replica.py", "vLLMReplica"), (REPLICA, "vLLMPDReplica")):
+         tree = ast.parse((ROOT / path).read_text(encoding="utf-8"))
+         owner_node = next(node for node in tree.body if getattr(node, "name", None) == owner)

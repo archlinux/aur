@@ -2,7 +2,7 @@
 
 pkgname=python-verl
 _pkgname=verl
-pkgver=0.9.1
+pkgver=0.10.0
 pkgrel=1
 pkgdesc="Volcano Engine Reinforcement Learning for LLMs"
 arch=('any')
@@ -14,6 +14,7 @@ depends=(
     'python-codetiming'
     'python-datasets'
     'python-dill'
+    'python-einops'
     'python-fastapi'
     'python-hydra-core'
     'python-numpy'
@@ -71,6 +72,7 @@ makedepends=(
     'python-setuptools'
 )
 checkdepends=(
+    'python-compressed-tensors'
     'python-megatron-core'
     'python-msgspec'
     'python-pytest'
@@ -92,7 +94,6 @@ optdepends=(
     'python-clearml: ClearML experiment tracking backend'
     'python-compressed-tensors: compressed-model quantization backend'
     'python-cupy: CUDA array backend helpers'
-    'python-einops: tensor rearrangement for NPU and CPU padding fallbacks'
     'python-mlflow: MLflow experiment tracking backend'
     'python-modelscope: ModelScope model loading integration'
     'python-nvidia-ml-py: NVIDIA device monitoring'
@@ -124,20 +125,18 @@ source=(
     'cpu-checkpoint-rng.patch'
     'lazy-replica-cpu-device.patch'
     'hydra-python314-cli.patch'
-    'megatron-version-gate.patch'
     'megatron-fsdp-wrapper-types.patch'
 )
 sha256sums=(
-    'cef878a5ccc98491dd33af8aed0572ce44bae8e81d95897d8c4ba23e2b68a218'
+    '2519460d041ee1f6773a0b257f359f9fa5fa12efde2b40ac076d3c86d5d3db55'
     'eabc2ab2ff44603d203713c9e3541d0d55056280241c5ca58f75df255e9a01c5'
     '89cb0ad97c1d71087fc0b919e682a2973b48679aaa95a8ea77151451ab2b80ed'
-    '4ba376fb42bfb6eca4e83aff8d8e77454ae54c8ff7a2bab29f3ab4947464746a'
+    'c23ae75e9ec106edf37ad0ebaa984996ac73b29318a8c1fc5ddb4df31ce79947'
     'b0602f93bfaba6b1089507228bc2647012a74d0945a263a4eacb84de5a95cdd2'
     'd7abd818e7d9c7640a42ab1ef518804397ebcea9036640fe1650a4ad5485ce89'
-    'af7c13458f3d0d78aabafeae42dda0d5b5bfb944c77afaadad2c58c3d93f32f9'
+    '5c931d9fd1f69ad9c542828f1509aa9f6f22746d737b3aa3be51bd7154779d60'
     '141cf04467022475e9da09be3e0abbdd5996bbdd6be926e9a7c767c4bf47c70b'
-    'a5de3f410e20c0cc0107453b0dc8c354bf35844bda18a525c964fd360a5ba0e5'
-    'c237021764eea25315600001565524d6c44fa1838ea635142e5d63645b9ad7cf'
+    '238042059d3975e78a10042912795dbc7d49bcb4d49f9a61797a3dbb4448480e'
 )
 
 prepare() {
@@ -150,9 +149,6 @@ prepare() {
     patch -Np1 -i "$srcdir/cpu-checkpoint-rng.patch"
     patch -Np1 -i "$srcdir/lazy-replica-cpu-device.patch"
     patch -Np1 -i "$srcdir/hydra-python314-cli.patch"
-    # Import Megatron 0.12-only helpers after their version gate so that the
-    # Megatron backend imports with the current megatron-core release.
-    patch -Np1 -i "$srcdir/megatron-version-gate.patch"
     # megatron-core 0.20 exposes FullyShardedDataParallel as a factory
     # function. Use its wrapper classes for unwrapping and hook type checks.
     # The patch adds a CPU regression test for both paths.
