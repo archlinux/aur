@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=mtui-bin
-pkgver=1.12.0
+pkgver=1.13.0
 pkgrel=1
 pkgdesc="A terminal client for Modbus industrial devices"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/inowatt
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/mtui-v${pkgver}-x86_64-unknown-linux-gnu")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/mtui-v${pkgver}-aarch64-unknown-linux-gnu")
 sha256sums=('8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643')
-sha256sums_x86_64=('2e5c069b78899b3bba8cc1ae82167ed76fefadb918552c275dd9426b3efe3257')
-sha256sums_aarch64=('4f6b33a8c17885cdbf182ef35f4e072d25f04f2983e840a47a51073bbc12459f')
+sha256sums_x86_64=('45c2a3eb6481c8ec44efb600acc13ac883fa2535ca12c0dd07771eeca43fb299')
+sha256sums_aarch64=('fdcd0297b0435d73078a9bb198f9ef998ede2e4758db69ebd0e5fa7b1afebf63')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/mtui"
