@@ -1,6 +1,6 @@
 pkgbase = safebucket-bin
 	pkgdesc = Self-hosted file sharing service
-	pkgver = 0.9.1
+	pkgver = 0.9.2
 	pkgrel = 1
 	url = https://github.com/safebucket/safebucket
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = safebucket-bin
 	provides = safebucket
 	conflicts = safebucket
 	options = !debug
-	source = safebucket-bin-0.9.1-LICENSE::https://raw.githubusercontent.com/safebucket/safebucket/v0.9.1/LICENSE
+	source = safebucket-bin-0.9.2-LICENSE::https://raw.githubusercontent.com/safebucket/safebucket/v0.9.2/LICENSE
 	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
-	source_x86_64 = safebucket-bin-0.9.1-x86_64::https://github.com/safebucket/safebucket/releases/download/v0.9.1/safebucket-linux-amd64
-	sha256sums_x86_64 = d0e8e9a9962a4c58ac91b517efdd1870828f7c9f34325746ae96fa3ca2246dff
-	source_aarch64 = safebucket-bin-0.9.1-aarch64::https://github.com/safebucket/safebucket/releases/download/v0.9.1/safebucket-linux-arm64
-	sha256sums_aarch64 = ac375ce1fa30a367f00da75b0ff978fe4491058f0439eb10b0db914376454f20
+	source_x86_64 = safebucket-bin-0.9.2-x86_64::https://github.com/safebucket/safebucket/releases/download/v0.9.2/safebucket-linux-amd64
+	sha256sums_x86_64 = b6815e1676a41d531fbee215ba5e340695913b608fd88c97d9bda51b5f0844a5
+	source_aarch64 = safebucket-bin-0.9.2-aarch64::https://github.com/safebucket/safebucket/releases/download/v0.9.2/safebucket-linux-arm64
+	sha256sums_aarch64 = cdd3d7602916f6086306f5a86808f7a5959faebec55a657cccdecd3575029f80
 
 pkgname = safebucket-bin
