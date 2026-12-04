@@ -2,7 +2,7 @@
 _base=landlab
 pkgname=python-${_base}
 pkgdesc="Open-source Python package for numerical modeling of Earth surface dynamics"
-pkgver=2.11.0
+pkgver=2.12.0
 pkgrel=1
 arch=(any)
 url="https://github.com/${_base}/${_base}"
@@ -12,7 +12,7 @@ depends=(python-bmipy python-matplotlib python-netcdf4 python-yaml python-pyshp
 makedepends=(python-build python-installer python-setuptools python-wheel cython)
 checkdepends=(python-pytest python-hypothesis python-flaky)
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('e78f63105ace32d3ffee0154cb0dc0f6473a0b0b7c7a636a52a80970d1af63ca776920c249f4c578b49258259406b3cb7c8d9290c97917810c9be3ff7382cdf6')
+sha512sums=('1f344e09d503db84455ae7f44ff70ccc26c68bb9fac6e11f1f558472d0e3a3c711657a88bc675ac35f853b2641aecf8a0ad84fe90e5f6acd41ec07dad7433a4d')
 
 build() {
   cd ${_base}-${pkgver}
