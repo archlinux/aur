@@ -14,8 +14,8 @@
 # only swaps the project source for the local working tree.
 
 pkgname=plasma-nm-vpn-plugin-xray
-pkgver=0.1.0
-pkgrel=2
+pkgver=0.1.1
+pkgrel=1
 _plasmanmver=6.8.3
 pkgdesc="Plasma network management UI plugin for Xray VPN connections"
 arch=('x86_64')

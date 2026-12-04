@@ -1,7 +1,7 @@
 pkgbase = plasma-nm-vpn-plugin-xray
 	pkgdesc = Plasma network management UI plugin for Xray VPN connections
-	pkgver = 0.1.0
-	pkgrel = 2
+	pkgver = 0.1.1
+	pkgrel = 1
 	url = https://github.com/pinecrew/networkmanager-xray
 	arch = x86_64
 	license = GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -9,7 +9,7 @@ pkgbase = plasma-nm-vpn-plugin-xray
 	makedepends = pkgconf
 	makedepends = cmake
 	makedepends = extra-cmake-modules
-	depends = networkmanager-vpn-plugin-xray=0.1.0
+	depends = networkmanager-vpn-plugin-xray=0.1.1
 	depends = plasma-nm>=6.8.3
 	depends = plasma-nm<6.8.99
 	depends = networkmanager-qt
@@ -22,7 +22,7 @@ pkgbase = plasma-nm-vpn-plugin-xray
 	depends = libnm
 	depends = json-glib
 	depends = glib2
-	source = networkmanager-xray::git+https://github.com/pinecrew/networkmanager-xray.git#tag=0.1.0
+	source = networkmanager-xray::git+https://github.com/pinecrew/networkmanager-xray.git#tag=0.1.1
 	source = https://download.kde.org/stable/plasma/6.8.3/plasma-nm-6.8.3.tar.xz
 	sha256sums = SKIP
 	sha256sums = dd5e6e01efde63220110401f713165c77433ad7fb78664e3c94dc36bb4011554
