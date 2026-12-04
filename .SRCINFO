@@ -1,16 +1,17 @@
 pkgbase = easyplayer
 	pkgdesc = Simple video and audio player based on mpv
-	pkgver = 1.6.1
+	pkgver = 1.7.0
 	pkgrel = 1
 	url = https://github.com/kanehekili/EasyPlayer
 	arch = x86_64
 	arch = aarch64
 	license = GPL-2.0-or-later
 	depends = python-pyqt6
+	depends = qt6-svg
 	depends = mpv
 	depends = ffmpeg
 	optdepends = python-numpy: spectrum analyzer
-	source = https://github.com/kanehekili/EasyPlayer/releases/download/1.6.1/easyplayer1.6.1.tar
-	sha256sums = 4d7342587ac6c734538823cf12e5c4e6fcd6216eb150e37e96e443bf814811f8
+	source = https://github.com/kanehekili/EasyPlayer/releases/download/1.7.0/easyplayer1.7.0.tar
+	sha256sums = 190c84035cb64278124a20b8f555820bfd5af26bcf5168202816a2095149934b
 
 pkgname = easyplayer
