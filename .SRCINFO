@@ -1,0 +1,19 @@
+pkgbase = btcd-bin
+	pkgdesc = An alternative full node bitcoin implementation written in Go (golang)
+	pkgver = 0.27.0
+	pkgrel = 1
+	url = https://github.com/btcsuite/btcd
+	arch = x86_64
+	arch = aarch64
+	license = ISC
+	provides = btcd
+	conflicts = btcd
+	options = !debug
+	source = btcd-bin-0.27.0-LICENSE::https://raw.githubusercontent.com/btcsuite/btcd/v0.27.0/LICENSE
+	sha256sums = 10db068dbe11e2b3d652a3d4ae3cdd7998b84b12cdefe3d8083a2b63c295c13f
+	source_x86_64 = btcd-bin-0.27.0-x86_64.tar.gz::https://github.com/btcsuite/btcd/releases/download/v0.27.0/btcd-linux-amd64-v0.27.0.tar.gz
+	sha256sums_x86_64 = a783ad41811369df7d3d267cb5221aa1423aef8e32d43bf85787092194389173
+	source_aarch64 = btcd-bin-0.27.0-aarch64.tar.gz::https://github.com/btcsuite/btcd/releases/download/v0.27.0/btcd-linux-arm64-v0.27.0.tar.gz
+	sha256sums_aarch64 = 9e1f0f0a35e58919432cb8ec0a4ea5e1b03dec6af35cc089e8be0ab281ce869a
+
+pkgname = btcd-bin
