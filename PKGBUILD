@@ -2,7 +2,7 @@
 
 pkgname=libccittfax-git
 pkgver=r114.77d7c63
-pkgrel=1
+pkgrel=2
 pkgdesc="CCITT Group 3/4 fax codec library"
 arch=('x86_64' 'aarch64')
 url="https://github.com/thinkoid/libccittfax"
