@@ -44,13 +44,13 @@ build() {
 		ldflags="-checklinkname=0"
 	fi
 
-	go build -trimpath -ldflags "${ldflags}" -o "build/${pkgname}" ./cmd
+	go build -trimpath -ldflags "${ldflags}" -o "build/${_pkgname}" ./cmd
 }
 
 package() {
 	cd "${srcdir}/${pkgname}-${pkgver}/" || exit 1
 
-	install -Dm755 "build/${pkgname}" "${pkgdir}/usr/bin/${pkgname}"
+	install -Dm755 "build/${_pkgname}" "${pkgdir}/usr/bin/${_pkgname}"
 
 	install -Dm644 "README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
 
