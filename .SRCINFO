@@ -1,12 +1,13 @@
 pkgbase = obs-backgroundremoval
-	pkgdesc = Background removal plugin for OBS studio
+	pkgdesc = Background removal plugin for OBS Studio
 	pkgver = 1.4.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/royshil/obs-backgroundremoval
 	arch = x86_64
-	license = GPL-3.0-or-later
+	license = GPL-3.0-or-later AND Apache-2.0 AND BSD-3-Clause AND CC0-1.0 AND GPL-3.0-only AND MIT
 	makedepends = cmake
 	makedepends = ninja
+	makedepends = simde
 	depends = curl
 	depends = obs-studio
 	depends = onnxruntime
