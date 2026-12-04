@@ -1,13 +1,13 @@
 pkgbase = agentics-desktop
 	pkgdesc = AzrOS - the Agentics agentic desktop with the Azros Agent built in
-	pkgver = 0.1.77
+	pkgver = 0.1.78
 	pkgrel = 1
 	url = https://agentics.co.za
 	arch = x86_64
 	license = custom
 	options = !strip
 	options = !debug
-	source = agentics-desktop-0.1.77-x86_64.AppImage::https://repo.agentics.co.za/x86_64/agentics-desktop-0.1.77-x86_64.AppImage
-	sha512sums = d58e2d304cf79baa40c4c1833d578274ec9fc1b7757ffc6b509023e7be02fbf07ad29804d7e393cee86d3b9a24fb919dd2762c4d410b18b54de872ef09bfcad6
+	source = agentics-desktop-0.1.78-x86_64.AppImage::https://repo.agentics.co.za/x86_64/agentics-desktop-0.1.78-x86_64.AppImage
+	sha512sums = a2925b53fe4c1525fb927b3c96aaa13642fbd00d84a446e3aa2a7524d2fe93307e53070df6f733befe35ea111b74c2d10c4e4bc85849ce5af4bb62e0351af14b
 
 pkgname = agentics-desktop
