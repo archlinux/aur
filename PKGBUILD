@@ -1,7 +1,7 @@
 # Maintainer: Thorsten Foltz <thorsten.foltz@live.com>
 # Contributor: Thorsten Foltz <thorsten.foltz@live.com>
 pkgname=cai
-pkgver=0.18.1
+pkgver=0.18.2
 pkgrel=1
 pkgdesc="CLI tool that generates concise git commit messages from diffs or commit history using large language models"
 arch=('any')
@@ -26,7 +26,7 @@ source=(
   "$pkgname-$pkgver.tar.gz::https://github.com/thorstenfoltz/cai/archive/refs/tags/$pkgver.tar.gz"
 )
 sha256sums=(
-  '7407217e21db968d9eabbd9a494cd415eded492799207404ab9caf3c21563689'
+  '3e24069f70221c4d46af150e5384a560ec67ef6a88df93df294bdb61f6885279'
 )
 build() {
     cd "$srcdir/cai-$pkgver"
