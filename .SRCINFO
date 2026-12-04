@@ -1,13 +1,12 @@
 pkgbase = riseup-vpn
 	pkgdesc = Easy, fast, and secure VPN service from riseup.net
-	pkgver = 0.24.10
+	pkgver = 0.25.8
 	pkgrel = 1
 	url = https://0xacab.org/leap/bitmask-vpn
 	arch = x86_64
 	license = GPL-3.0-only
 	makedepends = cmake
 	makedepends = go
-	makedepends = git
 	depends = gcc-libs
 	depends = hicolor-icon-theme
 	depends = libglvnd
@@ -18,10 +17,10 @@ pkgbase = riseup-vpn
 	depends = qt6-declarative
 	depends = qt6-svg
 	depends = qt6-tools
-	source = git+https://0xacab.org/leap/bitmask-vpn.git#commit=e19159452c312d46ca7795844c5b32fc3fd32f2b
+	source = https://0xacab.org/leap/bitmask-vpn/-/archive/0.25.8/bitmask-vpn-0.25.8.tar.bz2
 	source = riseup-vpn.png
 	source = riseup-vpn.desktop
-	sha256sums = SKIP
+	sha256sums = 59cdc30e6d1559ead25e5da1004b3bb76a3f6151ae77a364c4ca037993823363
 	sha256sums = 76955f7b4ab01aa9a6fa8213fc062765158dda8783075459b79c147febe45bb4
 	sha256sums = e21a0d99dcea6b849f80960fccc488e6294e3e794b0033fdc163291ecc8595ff
 
