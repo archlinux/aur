@@ -1,6 +1,6 @@
 pkgbase = openflare-bin
 	pkgdesc = Distributed reverse proxy and edge security gateway
-	pkgver = 4.3.0
+	pkgver = 4.3.1
 	pkgrel = 1
 	url = https://github.com/Rain-kl/OpenFlare
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = openflare-bin
 	provides = openflare
 	conflicts = openflare
 	options = !debug
-	source = openflare-bin-4.3.0-LICENSE::https://raw.githubusercontent.com/Rain-kl/OpenFlare/v4.3.0/LICENSE
+	source = openflare-bin-4.3.1-LICENSE::https://raw.githubusercontent.com/Rain-kl/OpenFlare/v4.3.1/LICENSE
 	sha256sums = 03dad8b088e9794d5788cca155b679e9a63efce612b6cf1707a27dbf9889eb3d
-	source_x86_64 = openflare-bin-4.3.0-x86_64.tar.gz::https://github.com/Rain-kl/OpenFlare/releases/download/v4.3.0/openflare_cli_v4.3.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 00b390552a61e80ff37f74957c107f7e8021fee673f482f2551a6d6292399d66
-	source_aarch64 = openflare-bin-4.3.0-aarch64.tar.gz::https://github.com/Rain-kl/OpenFlare/releases/download/v4.3.0/openflare_cli_v4.3.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = e093604856c493874b46079b2e41f7479477cacbc499383993a5a898e0022d18
+	source_x86_64 = openflare-bin-4.3.1-x86_64.tar.gz::https://github.com/Rain-kl/OpenFlare/releases/download/v4.3.1/openflare_cli_v4.3.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = c8dd7a5d8170b916dc377935bea9e926558746981091f1d6d19b0f1f7eaa552f
+	source_aarch64 = openflare-bin-4.3.1-aarch64.tar.gz::https://github.com/Rain-kl/OpenFlare/releases/download/v4.3.1/openflare_cli_v4.3.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = e8af95d3c47ce181deedff42e3d69c541d8ccf5c04b6a98b7b22eb93642f4997
 
 pkgname = openflare-bin
