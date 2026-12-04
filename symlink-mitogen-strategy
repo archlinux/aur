@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 Julien Virey <julien.virey+aur@gmail.com>
+# SPDX-License-Identifier: 0BSD
+
+mitogen_strategies=(
+  mitogen
+  mitogen_free
+  mitogen_host_pinned
+  mitogen_linear
+)
+
+python_packages_path=$(python3 -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')
+
+post_install() {
+  local strategy
+  echo "Symlinking mitogen strategies to ansible"
+
+  for strategy in "${mitogen_strategies[@]}"; do
+    ln -srf "$python_packages_path/ansible_mitogen/plugins/strategy/$strategy.py" "$python_packages_path/ansible/plugins/strategy/"
+  done
+}
+
+post_upgrade() {
+  post_install "${1}"
+}
+
+pre_remove() {
+  local strategy
+  echo "Removing mitogen strategies symlink"
+  for strategy in "${mitogen_strategies[@]}"; do
+    if [ -h "$python_packages_path/ansible/plugins/strategy/$strategy.py" ]; then
+      rm "$python_packages_path/ansible/plugins/strategy/$strategy.py"
+    fi
+  done
+}

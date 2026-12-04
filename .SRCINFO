@@ -1,0 +1,15 @@
+pkgbase = ansible-mitogen
+	pkgdesc = Fast connection strategy for Ansible - symlink from mitogen
+	pkgver = 0.0.1
+	pkgrel = 1
+	url = https://github.com/mitogen-hq/mitogen
+	install = symlink-mitogen-strategy
+	arch = any
+	license = 0BSD
+	depends = python
+	depends = ansible-core
+	depends = mitogen
+	source = LICENSE
+	sha256sums = 7056c04df17a4e0f0bac9f787f347c9cd892cee6323d1c89528090afd0b934a3
+
+pkgname = ansible-mitogen
