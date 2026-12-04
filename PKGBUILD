@@ -1,7 +1,7 @@
 # Maintainer:  Rubin Simons <me@rubin55.org>
 
 pkgname=scheme-langserver
-pkgver=2.2.0
+pkgver=2.3.0
 pkgrel=1
 pkgdesc="A language server for Scheme"
 # Chez fasl objects are machine specific (ta6le).
@@ -12,7 +12,7 @@ depends=('chez-scheme')
 makedepends=('akku')
 conflicts=("${pkgname}-bin")
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('36ec99fc0b298a73bc7ac60b0e01e045ded6cb3c2f0fc527bbab7b9630cbfda7')
+sha256sums=('1d797edeacb249117157a25cc972766c245cf8d31aaf2abfbd956d81248e66cb')
 
 _libdirs() {
     printf '%s::%s' "${srcdir}/${pkgname}-${pkgver}/.akku/lib" \
@@ -33,12 +33,6 @@ prepare() {
     # is what upstream's Chez build installs. Arch names the binary `chez`.
     printf '#!/bin/sh\n\nexec /usr/bin/chez "$@"\n' > .akku/bin/scheme
     chmod 755 .akku/bin/scheme
-
-    # Upstream added top-level forms to run.ss and bin/log-debug.sps in
-    # 2.1.11 without updating the expected counts in this test.
-    sed -i -e 's/(test-equal 28 \(.*"\.\/run\.ss"\)/(test-equal 30 \1/' \
-           -e 's/(test-equal 7 \(.*"\.\/bin\/log-debug\.sps"\)/(test-equal 8 \1/' \
-        tests/analysis/test-tokenizer.sps
 }
 
 build() {

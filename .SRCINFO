@@ -1,6 +1,6 @@
 pkgbase = scheme-langserver
 	pkgdesc = A language server for Scheme
-	pkgver = 2.2.0
+	pkgver = 2.3.0
 	pkgrel = 1
 	url = https://github.com/ufo5260987423/scheme-langserver
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = scheme-langserver
 	makedepends = akku
 	depends = chez-scheme
 	conflicts = scheme-langserver-bin
-	source = scheme-langserver-2.2.0.tar.gz::https://github.com/ufo5260987423/scheme-langserver/archive/refs/tags/2.2.0.tar.gz
-	sha256sums = 36ec99fc0b298a73bc7ac60b0e01e045ded6cb3c2f0fc527bbab7b9630cbfda7
+	source = scheme-langserver-2.3.0.tar.gz::https://github.com/ufo5260987423/scheme-langserver/archive/refs/tags/2.3.0.tar.gz
+	sha256sums = 1d797edeacb249117157a25cc972766c245cf8d31aaf2abfbd956d81248e66cb
 
 pkgname = scheme-langserver
