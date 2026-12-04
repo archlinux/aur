@@ -2,7 +2,7 @@
 
 pkgname=gajae-code-bin
 _pkgname=gajae-code
-pkgver=0.22.3
+pkgver=0.22.4
 pkgrel=1
 pkgdesc="External coding-agent harness with deep-interview, ralplan, and ultragoal workflows (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -32,8 +32,8 @@ source_aarch64=("${pkgname}-${pkgver}-aarch64::${_base}/gjc-linux-arm64")
 
 sha256sums=('a6625a82edf7b97e90ccd713c16fc6a3cee8cd8978752b638b34a488154cb0f1'
             'a3ff3a4efa28bd369ec016d6b31b548410049c281a76714c3eac95f71881ec9c')
-sha256sums_x86_64=('ba17485c3ef0cb53582c3d2971117458c3e0631e3c7081ce3ed93aaf60806a4b')
-sha256sums_aarch64=('a1aa09e1d7ae21967a9228882f9ab7c33005f4cc5ce748696d62b0018a38d72c')
+sha256sums_x86_64=('86ba8e1dacac0907e41b7f8ca3ff0a22a4009e54b80abc6d494c69afec323d1d')
+sha256sums_aarch64=('0e0b0a09b6fd7786d8458508c5472e44c7ab7d30cf985b87797ae4343d5e1d31')
 
 package() {
     install -Dm755 "${srcdir}/${pkgname}-${pkgver}-${CARCH}" \
