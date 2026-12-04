@@ -7,8 +7,8 @@
 # Original Author: David Fuhr <david.fuhr@web.de>
 
 pkgname=ganttproject
-_version=3.3
-_build=3316
+_version=3.4
+_build=3400
 pkgver=$_version.$_build
 pkgrel=1
 pkgdesc="A project scheduling application featuring gantt chart, resource management, calendaring."
@@ -39,6 +39,6 @@ package() {
 	ln -s "/opt/$pkgname/ganttproject" "$pkgdir/usr/bin/ganttproject"
 }
 
-sha256sums=('d662c4aed3fc9aed24d5ec1f568c9bdf86cf10e54fa472772b988e0f20eca4d9'
+sha256sums=('30b6643811155e95e9306bf5216ef831d60d1f65014b20ab8e2498d2425a1efc'
             '7f80539115a2ffa518516671596b7e35659d46c91ac39133cc5accda9dec3862'
             '303b6d44d8fe08936fe8110365268b5e708ec0f608ff5c42c88ea46c83f0d7dc')
