@@ -1,6 +1,6 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=jlivertool-bin
-pkgver=3.3.0
+pkgver=3.4.0
 pkgrel=1
 pkgdesc="Bilibili 弹幕机."
 arch=('x86_64')
@@ -12,6 +12,7 @@ conflicts=("${pkgname%-bin}")
 depends=(
 	'xdotool'
 	'gdk-pixbuf2'
+	'alsa-lib'
 	'gtk3'
 	'openssl-3'
 	'libxkbcommon-x11'
@@ -21,7 +22,7 @@ source=(
 	"LICENSE-${pkgver}.md::https://raw.githubusercontent.com/Xinrea/JLiverTool/v${pkgver}/LICENSE.md"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('4bcefa753579b01986a0a55216f9ad6c4241cc9a3a9dc169d5b6c7c0284faeda'
+sha256sums=('d4f10be509ea1be6b66052d70a1cda1e7697a4d0b60881c58d0b540c986dbcfb'
 			'5d86e387ac33cf32eee9c968d38483a30567690b843c3768b35fe4bc55b455a8'
 			'a46613b6df5ea182d243b68fa5ed3df97f307cf9d81788c9ff4c0e1d6f671dfe')
 _generate_icons() {
@@ -30,7 +31,6 @@ _generate_icons() {
 	for (( _s=16; _s<=_max; _s*=2 )); do
 		_sizes+=("$_s"); _last=$_s; (( _s<=64 && _s*3/2<=_max )) && { _sizes+=("$((_s*3/2))"); _last=$((_s*3/2)); }
 	done
-	(( _max > _last )) && _sizes+=("$_max")
 	for _s in "${_sizes[@]}"; do
 		install -d "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps"; magick "${_src}" -background none -filter Lanczos -resize "${_s}x${_s}^" -gravity center -extent "${_s}x${_s}" -strip -define png:compression-level=9 "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/${pkgname%-bin}.png"
 	done

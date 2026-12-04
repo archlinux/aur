@@ -1,21 +1,22 @@
 pkgbase = jlivertool-bin
 	pkgdesc = Bilibili 弹幕机.
-	pkgver = 3.3.0
+	pkgver = 3.4.0
 	pkgrel = 1
 	url = http://jlivertool.xinrea.cn/
 	arch = x86_64
 	license = MIT
 	depends = xdotool
 	depends = gdk-pixbuf2
+	depends = alsa-lib
 	depends = gtk3
 	depends = openssl-3
 	depends = libxkbcommon-x11
-	provides = jlivertool=3.3.0
+	provides = jlivertool=3.4.0
 	conflicts = jlivertool
-	source = jlivertool-3.3.0.deb::https://github.com/Xinrea/JLiverTool/releases/download/v3.3.0/jlivertool_3.3.0_amd64.deb
-	source = LICENSE-3.3.0.md::https://raw.githubusercontent.com/Xinrea/JLiverTool/v3.3.0/LICENSE.md
+	source = jlivertool-3.4.0.deb::https://github.com/Xinrea/JLiverTool/releases/download/v3.4.0/jlivertool_3.4.0_amd64.deb
+	source = LICENSE-3.4.0.md::https://raw.githubusercontent.com/Xinrea/JLiverTool/v3.4.0/LICENSE.md
 	source = jlivertool.sh
-	sha256sums = 4bcefa753579b01986a0a55216f9ad6c4241cc9a3a9dc169d5b6c7c0284faeda
+	sha256sums = d4f10be509ea1be6b66052d70a1cda1e7697a4d0b60881c58d0b540c986dbcfb
 	sha256sums = 5d86e387ac33cf32eee9c968d38483a30567690b843c3768b35fe4bc55b455a8
 	sha256sums = a46613b6df5ea182d243b68fa5ed3df97f307cf9d81788c9ff4c0e1d6f671dfe
 
