@@ -9,7 +9,6 @@ pkgbase = ttyfx
 	makedepends = rust
 	depends = glibc
 	depends = gcc-libs
-	depends = android-tools
 	provides = ttyfx
 	conflicts = ttyfx
 	source = ttyfx-0.2.0.crate::https://crates.io/api/v1/crates/ttyfx/0.2.0/download
