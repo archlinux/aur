@@ -9,9 +9,10 @@ echo "Current PKGBUILD version:"
 echo "$PKGBUILD_VERSION"
 
 echo "Downloading latest update json"
-curl -O --silent https://plexamp.plex.tv/desktop/tauri-update-beta.json
+UPDATE_PATH="tauri-update-beta.json"
+curl -O --silent https://plexamp.plex.tv/desktop/"$UPDATE_PATH"
 
-VERSION=$(jq -r '.version' tauri-update-beta.json)
+VERSION=$(jq -r '.version' "$UPDATE_PATH")
 
 echo "Latest Plexamp Beta Linux version:"
 echo "$VERSION"
@@ -23,8 +24,8 @@ VERSION_AUR=${VERSION/-/_}
 
 if [ "$PKGBUILD_VERSION" != "$VERSION" ]; then
 	echo "Newer version found, starting download"
-	LATEST_PACKAGE_X86_64=$(jq -r '.platforms."linux-x86_64".url' tauri-update-beta.json)
-	LATEST_PACKAGE_AARCH64=$(jq -r '.platforms."linux-aarch64".url' tauri-update-beta.json)
+	LATEST_PACKAGE_X86_64=$(jq -r '.platforms."linux-x86_64".url' "$UPDATE_PATH")
+	LATEST_PACKAGE_AARCH64=$(jq -r '.platforms."linux-aarch64".url' "$UPDATE_PATH")
 	curl -O "$LATEST_PACKAGE_X86_64"
 	curl -O "$LATEST_PACKAGE_AARCH64"
 	
