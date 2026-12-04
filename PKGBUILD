@@ -14,7 +14,7 @@
 # you live; check them first (as upstream notes).
 
 pkgname=onair-dra
-pkgver=4.9
+pkgver=5.0
 pkgrel=1
 pkgdesc="DRA/DRA+ audio decoder add-on for OnAir (CDR sound)"
 arch=('x86_64' 'aarch64')
@@ -29,7 +29,7 @@ _patchcommit=eb94ceb887b47b6ecfbda9da43273dd65246df1e
 source=("OnAir-$pkgver.tar.gz::https://github.com/adswill/OnAir/archive/refs/tags/v$pkgver.tar.gz"
         "ffmpeg-7.1.2_cavs_dra.patch::https://raw.githubusercontent.com/maliwen2015/ffmpeg_cavs_dra/$_patchcommit/ffmpeg-7.1.2_cavs_dra.patch"
         "LICENSE::https://raw.githubusercontent.com/maliwen2015/ffmpeg_cavs_dra/$_patchcommit/LICENSE")
-sha256sums=('9bdd7f0c69d3001c47bbf2e5587f20725fdfd430d9959a558a95a9ac4f6bc63b'
+sha256sums=('b60b85d4fc235227c976e51e7f2f49221c9ee8675c69736366315a184b95a003'
             '1d1cac53cc2d19af39de854db186985fb653e820b0d071844a1e529550c08e40'
             'cac0ae34bd88bc4347c3901c3d6e9715ee64ae9b2ec8e027b0892ecd67db98f4')
 
