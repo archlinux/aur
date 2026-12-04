@@ -2,8 +2,8 @@
 # Maintainer: Reihar <reihar@necronomicon.fr>
 
 pkgname=stone-soup-ncurses
-_majorver=0.34
-pkgver=${_majorver}.1
+_majorver=0.35
+pkgver=${_majorver}.0
 pkgrel=1
 pkgdesc='Open-source, single-player, role-playing roguelike game of exploration and treasure-hunting (ncurses-only)'
 arch=('i686' 'x86_64')
@@ -14,7 +14,7 @@ conflicts=('crawl' 'stone-soup' 'stone-soup-tiles' 'stone-soup-git')
 license=('custom')
 install=stone-soup-ncurses.install
 source=("http://github.com/crawl/crawl/releases/download/${pkgver}/stone_soup-${pkgver}-nodeps.tar.xz")
-sha256sums=('360b5ac25913d20cd3df6c98a4a41280f3ba07e8742281a7b22341017802f3a2')
+sha256sums=('43f1abc912365c0ea9fb96988e110616b80755cde894d8679c86f28333cc525a')
 
 prepare() {
   cd "$srcdir"
