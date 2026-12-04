@@ -1,0 +1,19 @@
+pkgbase = bgzip-rs-bin
+	pkgdesc = Command-line bgzip (blocked gzip) compressor and decompressor written in Rust
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/informationsea/bgzip-rs
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	provides = bgzip-rs
+	conflicts = bgzip-rs
+	options = !debug
+	source_x86_64 = bgzip-rs-bin-0.3.0-x86_64.zip::https://github.com/informationsea/bgzip-rs/releases/download/v0.3.0/bgzip-rs-x86_64-unknown-linux-gnu-v0.3.0.zip
+	sha256sums_x86_64 = 686a17b024d07feb4618e6d451a0c14335a1be67b87bc392f103b5074cc74381
+	source_aarch64 = bgzip-rs-bin-0.3.0-aarch64.zip::https://github.com/informationsea/bgzip-rs/releases/download/v0.3.0/bgzip-rs-aarch64-unknown-linux-gnu-v0.3.0.zip
+	sha256sums_aarch64 = 4f9c25f7435ebcc66e77dae147995c4f9720711e06d103c6f071d4f394b6e446
+
+pkgname = bgzip-rs-bin
