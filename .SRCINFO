@@ -1,8 +1,8 @@
 pkgbase = claude-mem-sync-git
 	pkgdesc = Team memory sharing for claude-mem - H3mul fork with SSH remote support (builds from git)
-	pkgver = 1.1.9.r148.g6019a4a
+	pkgver = 1.3.0.r153.g99a126f
 	pkgrel = 1
-	url = https://github.com/H3mul/claude-mem-sync
+	url = https://github.com/lopadova/claude-mem-sync
 	arch = x86_64
 	arch = aarch64
 	license = MIT
@@ -12,7 +12,7 @@ pkgbase = claude-mem-sync-git
 	provides = claude-mem-sync
 	conflicts = claude-mem-sync
 	options = !debug
-	source = claude-mem-sync::git+https://github.com/H3mul/claude-mem-sync.git#branch=main
+	source = claude-mem-sync::git+https://github.com/lopadova/claude-mem-sync.git#branch=main
 	sha256sums = SKIP
 
 pkgname = claude-mem-sync-git

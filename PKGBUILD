@@ -1,10 +1,10 @@
 # Maintainer: H3mul <phil.d324@gmail.com>
 pkgname=claude-mem-sync-git
-pkgver=1.1.9.r148.g6019a4a
+pkgver=1.3.0.r153.g99a126f
 pkgrel=1
 pkgdesc='Team memory sharing for claude-mem - H3mul fork with SSH remote support (builds from git)'
 arch=('x86_64' 'aarch64')
-url='https://github.com/H3mul/claude-mem-sync'
+url='https://github.com/lopadova/claude-mem-sync'
 license=('MIT')
 depends=('nodejs>=18')
 makedepends=('git' 'npm')
