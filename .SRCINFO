@@ -1,12 +1,12 @@
 pkgbase = zorin-icon-themes
 	pkgdesc = The Zorin icon theme provided in a variety of color combinations
-	pkgver = 4.0.8
+	pkgver = 4.0.9
 	pkgrel = 1
 	url = https://github.com/ZorinOS/zorin-icon-themes
 	arch = any
 	license = CC-BY-SA-4.0
 	options = !strip
-	source = zorin-icon-themes-4.0.8.tar.gz::https://github.com/ZorinOS/zorin-icon-themes/archive/refs/tags/4.0.8.tar.gz
-	sha256sums = f4e4d08be00433825952fe50995d062e4ae395fa472c2e53bb6fe505652e473b
+	source = zorin-icon-themes-4.0.9.tar.gz::https://github.com/ZorinOS/zorin-icon-themes/archive/refs/tags/4.0.9.tar.gz
+	sha256sums = bf1bd83c7adf828f073e2ee00b1cb78041206a2874cf35dc76af32b1b7d491a1
 
 pkgname = zorin-icon-themes
