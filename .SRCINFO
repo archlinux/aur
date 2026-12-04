@@ -1,6 +1,6 @@
 pkgbase = rsstig-bin
 	pkgdesc = An unconventional terminal RSS/Atom reader
-	pkgver = 0.2.2
+	pkgver = 0.2.3
 	pkgrel = 1
 	url = https://github.com/indium114/rsstig
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = rsstig-bin
 	provides = rsstig
 	conflicts = rsstig
 	options = !debug
-	source = rsstig-bin-0.2.2-LICENSE::https://raw.githubusercontent.com/indium114/rsstig/0.2.2/LICENSE
+	source = rsstig-bin-0.2.3-LICENSE::https://raw.githubusercontent.com/indium114/rsstig/0.2.3/LICENSE
 	sha256sums = 6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e
-	source_x86_64 = rsstig-bin-0.2.2-x86_64::https://github.com/indium114/rsstig/releases/download/0.2.2/rsstig_Linux_x86_64
-	sha256sums_x86_64 = 1a26415ded27a855858dc9b53a93d743cad3fd1960ff5994a19e7efaf93b134b
-	source_aarch64 = rsstig-bin-0.2.2-aarch64::https://github.com/indium114/rsstig/releases/download/0.2.2/rsstig_Linux_arm64
-	sha256sums_aarch64 = 10a66e4f57250b34f2a47879d587e91ef0c312bff35e3ccaff869c894fe41879
+	source_x86_64 = rsstig-bin-0.2.3-x86_64::https://github.com/indium114/rsstig/releases/download/0.2.3/rsstig_Linux_x86_64
+	sha256sums_x86_64 = e9cf4e0bff2862c9e0d6638baf650c25940f62ce9af8e762a41a9cbc62c8f6ef
+	source_aarch64 = rsstig-bin-0.2.3-aarch64::https://github.com/indium114/rsstig/releases/download/0.2.3/rsstig_Linux_arm64
+	sha256sums_aarch64 = 4df16a131988d64e89dcab8ebd7124d1c5c394871f3da16f59545b61db49f333
 
 pkgname = rsstig-bin
