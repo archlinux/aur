@@ -1,11 +1,11 @@
 pkgbase = diffoci-bin
 	pkgdesc = diff for Docker and OCI container images
-	pkgver = 0.1.8
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/reproducible-containers/diffoci
 	arch = x86_64
 	license = Apache-2.0
-	source = diffoci-v0.1.8.linux-amd64::https://github.com/reproducible-containers/diffoci/releases/download/v0.1.8/diffoci-v0.1.8.linux-amd64
-	sha256sums = 01e6b50c1568c9d61c758ef6da81869f2c26c852698d73dca961b3617effe949
+	source = diffoci-v0.2.0.linux-amd64::https://github.com/reproducible-containers/diffoci/releases/download/v0.2.0/diffoci-v0.2.0.linux-amd64
+	sha256sums = 0afca36a816e9c6615d36b15c589c0842d84b47d6fccb56d2fb30afbf1648e4a
 
 pkgname = diffoci-bin
