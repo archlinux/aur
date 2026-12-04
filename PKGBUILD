@@ -1,8 +1,8 @@
 # Maintainer: bencevarga <bence@varga.bio>
-# Upstream tag: v0.2.20-poly.9 (pkgver cannot contain a hyphen, so - becomes .)
+# Upstream tag: v0.2.20-poly.10 (pkgver cannot contain a hyphen, so - becomes .)
 
 pkgname=polystrata
-pkgver=0.2.20.poly.9
+pkgver=0.2.20.poly.10
 pkgrel=1
 pkgdesc='Run large AI models on your own PC: Qwen3.8-Flash-Next, GLM 5.3 Flash, DeepSeek V4 Flash and more, on NVIDIA or AMD GPUs'
 arch=('any')
@@ -16,10 +16,10 @@ optdepends=(
 	'rocm-hip-sdk: AMD GPU engine through a system ROCm 7 in /opt/rocm (otherwise ROCm is downloaded into the venv on first start)'
 )
 install=polystrata.install
-_tag="v0.2.20-poly.9"
+_tag="v0.2.20-poly.10"
 source=("https://github.com/simplexai-labs/PolyStrata/archive/refs/tags/$_tag.tar.gz"
         'polystrata.sh')
-sha256sums=('42a0b531e8acf56c9860a941a82eec167bd48989af11ff41f9a62a61a5d8406f'
+sha256sums=('7c03844d66618f8f0bcd9d892e4cc423ca365d50635a76edfe796da8e68cddfc'
             '5b13f46009a8baa3e4b5e85e63f44dcf8399f9fec9dd7b5a3ff59843f0a57c66')
 
 # The release asset is the Windows engine; on Linux upstream installs by
@@ -37,7 +37,7 @@ package() {
 	install -Dm755 "$srcdir/polystrata-launcher.sh" "$pkgdir/usr/bin/polystrata"
 	install -Dm755 "$srcdir/polystrata-launcher.sh" "$pkgdir/usr/bin/polystrata-update"
 	mkdir -p "$pkgdir/opt/polystrata"
-	cp -a "$srcdir/PolyStrata-0.2.20-poly.9/." "$pkgdir/opt/polystrata/"
-	install -Dm644 "$srcdir/PolyStrata-0.2.20-poly.9/LICENSE" \
+	cp -a "$srcdir/PolyStrata-0.2.20-poly.10/." "$pkgdir/opt/polystrata/"
+	install -Dm644 "$srcdir/PolyStrata-0.2.20-poly.10/LICENSE" \
 		"$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
