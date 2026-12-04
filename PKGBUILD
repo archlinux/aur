@@ -7,7 +7,7 @@
 
 pkgname=av-morning-star
 _reponame=AV-Morning-Star
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc='Video and audio downloader for YouTube, Odysee and 1000+ sites (a yt-dlp front end)'
 arch=('any')
@@ -18,7 +18,7 @@ optdepends=('deno: YouTube proof-of-origin tokens (recommended by yt-dlp)'
             'nodejs: YouTube proof-of-origin tokens, if deno is not installed'
             'python-syncedlyrics: more lyrics sources when LRCLIB has none')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('72aa7b26a46d7287756b1162a51794d13cb9d43824d3562b27dd4bdd29177f7a')
+sha256sums=('201d5135852bddc65180b01cc2d4a62d8f8a31903eac977379b02dd2b49ea991')
 
 _appdir=/usr/share/av-morning-star
 
