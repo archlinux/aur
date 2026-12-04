@@ -1,6 +1,6 @@
 pkgbase = herdr-app
 	pkgdesc = Native desktop workspace for terminals and coding agents that keep running
-	pkgver = 0.1.19
+	pkgver = 0.1.20
 	pkgrel = 1
 	url = https://github.com/herdrdev/herdr-app
 	arch = x86_64
@@ -28,10 +28,10 @@ pkgbase = herdr-app
 	conflicts = herdr-app-bin
 	conflicts = herdr-app-desktop-bin
 	options = !lto
-	source = herdr-app-0.1.19.tar.gz::https://github.com/herdrdev/herdr-app/archive/refs/tags/v0.1.19.tar.gz
+	source = herdr-app-0.1.20.tar.gz::https://github.com/herdrdev/herdr-app/archive/refs/tags/v0.1.20.tar.gz
 	source = ghostty-291fd050b9e9c293c8adb6a140742649b7e42d3a.tar.gz::https://github.com/ghostty-org/ghostty/archive/291fd050b9e9c293c8adb6a140742649b7e42d3a.tar.gz
 	source = herdr-app.desktop
-	b2sums = 238bb0c0777fe5a366baa7766485d564f8cd16585566a587a5cbdfa7fba0b8cc0d4debb3f5dee6820240b4ff34e8e4a0719cdd4c33932317615190c00d0e6d6c
+	b2sums = a575ed6d3d8b4a53bcf5b7f72d4c3806a1c84018209e2b747ae832f2378f89bd3ddd5d07b309158b62c27c125923cc0ab9d4928316bc27e97053745119e9c576
 	b2sums = 62450cf71d7015f092b6fea0e725fbced508107df5b068f2203145a63521ad11a73923182c7db4decbd0548729dfb064276a3edeec051a9841cb8889d6f6ebd0
 	b2sums = 3753c41a94a9e11021016006cfa2b6f61655d9feddbec72174550db4898bb2b9e311b19e5d8d276a580dc354d8f866021ec78e5f2fe62ebe52aaafda99bbba70
 
