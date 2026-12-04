@@ -1,6 +1,6 @@
 pkgbase = python-inscriptis
 	pkgdesc = HTML to text conversion library
-	pkgver = 2.7.7
+	pkgver = 2.8.0
 	pkgrel = 1
 	url = https://github.com/weblyzard/inscriptis
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = python-inscriptis
 	makedepends = python-hatchling
 	depends = python-lxml
 	depends = python-requests
-	source = https://files.pythonhosted.org/packages/source/i/inscriptis/inscriptis-2.7.7.tar.gz
-	sha256sums = d98d6a2e06dbc21f087a6938efa59fb5746483c0e4ee2174a93936633c5fab2d
+	source = https://files.pythonhosted.org/packages/source/i/inscriptis/inscriptis-2.8.0.tar.gz
+	sha256sums = a4e0b4a69f991fc829e97f377a4429fe14b39cc7232a9e3a8720581879600a80
 
 pkgname = python-inscriptis
