@@ -1,0 +1,5 @@
+*.pkg.tar.*
+src/
+pkg/
+*.zip
+pomme-bin-*
