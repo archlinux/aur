@@ -2,7 +2,7 @@
 pkgname=gaiasky
 pkgver=4.0.1
 pkgrel=1
-epoch=3
+epoch=4
 _versionstr=4.0.1.54364543a
 _srcname="$pkgname-${_versionstr//_/-}"
 pkgdesc="Open source 3D universe simulator for desktop and VR with support for more than a billion objects"
