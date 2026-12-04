@@ -2,7 +2,7 @@
 
 pkgname=roamgate-bin
 _pkgname=roamgate
-pkgver=0.8.15
+pkgver=0.8.16
 pkgrel=1
 pkgdesc="Web and PWA client for Herdr: control terminals, monitor coding agents, review files and diffs (formerly herdr-gui)"
 arch=('x86_64' 'aarch64')
@@ -45,8 +45,8 @@ sha256sums=('f0366103e89c5b21afe3f414c1f708dfa2e6d261e54cd2ea1b893cb2188ea61e'
             '43b67c7e4667c1bed11495a19bff95d63709c350e2a0cdd5f62c3b192df7e4dc'
             '715b0c13487119c06bb02f30daad92836601b326d32c2232dbe1127d1c98fbb1'
             'dd5f7d359fe16c6bae06ba3cbb199f56b7e87653404eb868c5455132e9122ed1')
-sha256sums_x86_64=('d8ad62c6d44d94e7db06b66829484fe5e0fe245a5b3db82d7449613402be4567')
-sha256sums_aarch64=('59564b25d3dde8a6144462b2d8763a7456a31c94ac81565d7a4210702ccb3078')
+sha256sums_x86_64=('507ae234a6fc27ba44c98f64905357f52c9fb54c7444c51287223624626f24e1')
+sha256sums_aarch64=('d88e793c6bcd2e7b134740302760dc19fd68d4791b4fef93b157b975edfe1de4')
 
 package() {
   local platform='x64'
