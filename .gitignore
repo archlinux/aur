@@ -1,6 +1,6 @@
 *.pkg.tar*
 *.src.tar*
-*.gz
+*.[gx]z
 *.sig
 /gnulib
 /grub

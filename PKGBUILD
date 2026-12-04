@@ -3,26 +3,15 @@
 # Contributor: Ronald van Haren <ronald.archlinux.org>
 # Contributor: Keshav Amburay <(the ddoott ridikulus ddoott rat) (aatt) (gemmaeiil) (ddoott) (ccoomm)>
 
-## "1" to enable IA32-EFI build in Arch x86_64, "0" to disable
-_IA32_EFI_IN_ARCH_X64="1"
-
-## "1" to enable EMU build, "0" to disable
-_GRUB_EMU_BUILD="0"
-
-[[ "${CARCH}" == 'x86_64' ]] && _EFI_ARCH='x86_64'
-[[ "${CARCH}" == 'i686' ]] && _EFI_ARCH='i386'
-
-[[ "${CARCH}" == 'x86_64' ]] && _EMU_ARCH='x86_64'
-[[ "${CARCH}" == 'i686' ]] && _EMU_ARCH='i386'
-
-pkgname='grub-libzfs'
+_pkgname=grub
+pkgname=grub-libzfs
 pkgdesc='GNU GRand Unified Bootloader (2) - libzfs support'
 epoch=2
-_pkgver=2.12
-_unifont_ver='16.0.02'
+_pkgver=2.16
+_unifont_ver=18.0.02
 pkgver=${_pkgver/-/}
-pkgrel=4
-url='https://www.gnu.org/software/grub/'
+pkgrel=1
+url='https://gnu-grub.freedesktop.org/'
 arch=('x86_64')
 license=('GPL-3.0-or-later')
 backup=(
@@ -30,28 +19,33 @@ backup=(
   etc/grub.d/40_custom
 )
 install="${pkgname}.install"
-options=('!makeflags')
 conflicts=(
-  grub-bios
   grub-common
-  grub-efi-${_EFI_ARCH}
   grub-emu
   grub-legacy
   grub
 )
+conflicts_x86_64=(
+  grub-bios
+  grub-efi-x86_64
+)
 replaces=(
   grub-common
-  grub-bios
   grub-emu
-  grub-efi-${_EFI_ARCH}
   grub
 )
-provides=(
+replaces_x86_64=(
   grub-bios
+  grub-efi-x86_64
+)
+provides=(
   grub-common
-  grub-efi-${_EFI_ARCH}
   grub-emu
   grub
+)
+provides_x86_64=(
+  grub-bios
+  grub-efi-x86_64
 )
 makedepends=(
   autogen
@@ -61,10 +55,13 @@ makedepends=(
   gettext
   git
   help2man
+  libusb
   python
   rsync
+  sdl
   texinfo
   ttf-dejavu
+  wget
   xz
 )
 depends=(
@@ -80,30 +77,20 @@ optdepends=(
   'freetype2: For grub-mkfont usage'
   'fuse3: For grub-mount usage'
   'libisoburn: Provides xorriso for generating grub rescue iso using grub-mkrescue'
+  'libusb: For grub-emu USB support'
   'lzop: For grub-mkrescue LZO support'
   'mtools: For grub-mkrescue FAT FS support'
   'os-prober: To detect other OSes when generating grub.cfg in BIOS systems'
-)
-
-if [[ "${_GRUB_EMU_BUILD}" == "1" ]]; then
-  makedepends+=(
-  libusbx
-  sdl
-  )
-  optdepends+=(
-  'libusbx: For grub-emu USB support'
   'sdl: For grub-emu SDL support'
-  )
-fi
-
+)
 validpgpkeys=(
-  'E53D497F3FA42AD8C9B4D1E835A93B74E82E4209'  # Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-  'BE5C23209ACDDACEB20DB0A28C8189F1988C2166'  # Daniel Kiper <dkiper@net-space.pl>
-  '95D2E9AB8740D8046387FD151A09227B1F435A33') # Paul Hardy <unifoundry@unifoundry.com>
-
+  '95D2E9AB8740D8046387FD151A09227B1F435A33' # Paul Hardy <unifoundry@unifoundry.com>
+  'DFB62CC1A987E6C76EBF8143916EC0708CDFDDFD' # Leonardo Sandoval Gonzalez <lsandova@redhat.com>
+)
 source=(
-  "git+https://git.savannah.gnu.org/git/grub.git#tag=grub-${_pkgver}?signed"
-  'git+https://git.savannah.gnu.org/git/gnulib.git'
+  "git+https://gitlab.freedesktop.org/gnu-grub/grub.git?signed#tag=grub-${_pkgver}"
+  "git+https://git.savannah.gnu.org/git/gnulib.git"
+  "https://gitlab.freedesktop.org/api/v4/projects/26558/packages/generic/source-assets/${_pkgname}-${pkgver}/${_pkgname}-${pkgver}.tar.xz"{,.sig}
   "https://ftp.gnu.org/gnu/unifont/unifont-${_unifont_ver}/unifont-${_unifont_ver}.bdf.gz"{,.sig}
   '0001-00_header-add-GRUB_COLOR_-variables.patch'
   '0002-10_linux-detect-archlinux-initramfs.patch'
@@ -111,15 +98,17 @@ source=(
   'grub.default'
   'sbat.csv'
 )
-b2sums=('a6cec7271c3ea54a99f02ee6bc0a5825c8be657af68ba9a32b39a5fe8bcb571fb1ba39210426f6bf6a48d913e6e00df37dc2123ea1b39330f4c47bd9dbac9ae3'
+b2sums=('cf40f930d92ba79ee8ad1facb774ead1d899ea77b44fcd46d646580af499ad1917e2fccb47eeaf0d75cb70933c29fd9aa922914440427e60763c79bf14b2d268'
         'SKIP'
-        '03d2c64d795e0dc904d3648ff0d74e49ca4003964cd1c784dc82e61b3d070cc35c295a3291163c3c990db61a8590df0f718fb212ea96e4a4b4734e02d005bc2c'
+        '74437966a70854ec29f3d80715ac3436f4340e6f69ccd084b8762dd36f80a30e707333d2102639372ce421b79179a1fa043cbb6a2d25e568d035b916b228fca1'
+        'SKIP'
+        '16205af1ce243d63f1393854c6a8802ead053747de658b52fbfb913d379b2c00d6dd40da7fb78870c455c8777bfba9e252a21251d8eec3c930800819439311f6'
         'SKIP'
         '992c71790785304c28fbaf0dba21dab3e283b199509f0e7e1aa0df08126da75e15b6626c3638279ff2ecaa59b925096d7dbd67d6a53cebd0ce4326ff3719d25b'
         'b4cd9ac976a579eca19d54c0b31c8d6324525fe5a0b9f5405deb63845367ac1adaa80ece4c166dfd5304608c41aa44b4f64efe235c03f437523b993be06e06e3'
         'a7820bfe9bddc34af49de63222b3d2a9788367083e29db13b33120269adbfa1619ac421d8597f662f756592889f5cc5538544a17d9936d1420bd5742282c710c'
         '5e42db2161e8f594b82005b26e590a20a0e8d32b01119bdd7b1a7f7c4b0f3360e8730a3ecdd5912a4dc7af5bd9aed1c3e780965ad6747d831b470158da19388d'
-        '052b55f53ec82d805f952afcd485bfc21623e0e427fc449f29208fecf5c321b9503d33e9025fef34ef3211b60043acfe5db08b057baaf72542a1c48cdc89b3c2')
+        'ce9b3904ce4bd00463c226ab1c97d3af94c6151c408bcd6483a0dd07ae4c343ee135907ad887c1d93525ec95d87409ef703ac7278698d49e99342332e483c436')
 
 _backports=(
 )
@@ -127,45 +116,23 @@ _backports=(
 _reverts=(
 )
 
-_configure_options=(
-  PACKAGE_VERSION="${epoch}:${pkgver}-${pkgrel}"
-  FREETYPE="pkg-config freetype2"
-  BUILD_FREETYPE="pkg-config freetype2"
-  --enable-nls
-  --enable-device-mapper
-  --enable-cache-stats
-  --enable-grub-mkfont
-  --enable-grub-mount
-  --enable-libzfs
-  --prefix="/usr"
-  --bindir="/usr/bin"
-  --sbindir="/usr/bin"
-  --mandir="/usr/share/man"
-  --infodir="/usr/share/info"
-  --datarootdir="/usr/share"
-  --sysconfdir="/etc"
-  --program-prefix=""
-  --with-bootdir="/boot"
-  --with-grubdir="grub"
-  --disable-silent-rules
-  --disable-werror
-)
-
 prepare() {
   cd "${srcdir}/grub/"
 
   echo "Apply backports..."
-  local _c
+  local _c _l
   for _c in "${_backports[@]}"; do
-    git log --oneline -1 "${_c}"
-    git cherry-pick -n "${_c}"
+    if [[ "${_c}" == *..* ]]; then _l='--reverse'; else _l='--max-count=1'; fi
+    git log --oneline "${_l}" "${_c}"
+    git cherry-pick --mainline 1 --no-commit "${_c}"
   done
 
   echo "Apply reverts..."
-  local _c
+  local _c _l
   for _c in "${_reverts[@]}"; do
-    git log --oneline -1 "${_c}"
-    git revert -n "${_c}"
+    if [[ "${_c}" == *..* ]]; then _l='--reverse'; else _l='--max-count=1'; fi
+    git log --oneline "${_l}" "${_c}"
+    git revert --mainline 1 --no-commit "${_c}"
   done
 
   echo "Patch to enable GRUB_COLOR_* variables in grub-mkconfig..."
@@ -187,184 +154,87 @@ prepare() {
   echo "Fix OS naming FS#33393..."
   sed 's|GNU/Linux|Linux|' -i "util/grub.d/10_linux.in"
 
-  echo "Pull in latest language files..."
-  ./linguas.sh
-
   echo "Avoid problem with unifont during compile of grub..."
   # http://savannah.gnu.org/bugs/?40330 and https://bugs.archlinux.org/task/37847
   gzip -cd "${srcdir}/unifont-${_unifont_ver}.bdf.gz" > "unifont.bdf"
 
   echo "Run bootstrap..."
   ./bootstrap \
-    --gnulib-srcdir="${srcdir}/gnulib/" \
-    --no-git
+    --gnulib-srcdir="${srcdir}/gnulib" \
+    --skip-po
+
+  echo "Copy translations from source tarball..."
+  rm --recursive --force po/
+  cp -a "${srcdir}/${_pkgname}-${pkgver}/po" po/
 
   echo "Make translations reproducible..."
   sed -i '1i /^PO-Revision-Date:/ d' po/*.sed
 }
 
-_build_grub-common_and_bios() {
-  echo "Set ARCH dependent variables for bios build..."
-  if [[ "${CARCH}" == 'x86_64' ]]; then
-    _EFIEMU="--enable-efiemu"
-  else
-    _EFIEMU="--disable-efiemu"
-  fi
+_configure_options=(
+  --prefix="/usr"
+  --bindir="/usr/bin"
+  --sbindir="/usr/bin"
+  --mandir="/usr/share/man"
+  --infodir="/usr/share/info"
+  --datarootdir="/usr/share"
+  --sysconfdir="/etc"
+  --program-prefix=""
+  --with-bootdir="boot"
+  --with-grubdir="grub"
+  --enable-boot-time
+  --enable-cache-stats
+  --enable-libzfs
+)
 
-  echo "Copy the source for building the bios part..."
-  cp -r "${srcdir}/grub/" "${srcdir}/grub-bios/"
-  cd "${srcdir}/grub-bios/"
+_platform=(
+  i386-pc
+  i386-efi
+  x86_64-efi
+)
 
-  echo "Unset all compiler FLAGS for bios build..."
-  unset CFLAGS
-  unset CPPFLAGS
-  unset CXXFLAGS
-  unset LDFLAGS
-  unset MAKEFLAGS
-
-  echo "Run ./configure for bios build..."
-  ./configure \
-    --with-platform="pc" \
-    --target="i386" \
-    "${_EFIEMU}" \
-    --enable-boot-time \
-    "${_configure_options[@]}"
-
-  if [ ! -z "${SOURCE_DATE_EPOCH}" ]; then
-    echo "Make info pages reproducible..."
-    touch -d "@${SOURCE_DATE_EPOCH}" $(find -name '*.texi')
-  fi
-
-  echo "Run make for bios build..."
-  make
-}
-
-_build_grub-efi() {
-  echo "Copy the source for building the ${_EFI_ARCH} efi part..."
-  cp -r "${srcdir}/grub/" "${srcdir}/grub-efi-${_EFI_ARCH}/"
-  cd "${srcdir}/grub-efi-${_EFI_ARCH}/"
-
-  echo "Unset all compiler FLAGS for ${_EFI_ARCH} efi build..."
-  unset CFLAGS
-  unset CPPFLAGS
-  unset CXXFLAGS
-  unset LDFLAGS
-  unset MAKEFLAGS
-
-  echo "Run ./configure for ${_EFI_ARCH} efi build..."
-  ./configure \
-    --with-platform="efi" \
-    --target="${_EFI_ARCH}" \
-    --disable-efiemu \
-    --enable-boot-time \
-    "${_configure_options[@]}"
-
-  echo "Run make for ${_EFI_ARCH} efi build..."
-  make
-}
-
-_build_grub-emu() {
-  echo "Copy the source for building the emu part..."
-  cp -r "${srcdir}/grub/" "${srcdir}/grub-emu/"
-  cd "${srcdir}/grub-emu/"
-
-  echo "Unset all compiler FLAGS for emu build..."
-  unset CFLAGS
-  unset CPPFLAGS
-  unset CXXFLAGS
-  unset LDFLAGS
-  unset MAKEFLAGS
-
-  echo "Run ./configure for emu build..."
-  ./configure \
-    --with-platform="emu" \
-    --target="${_EMU_ARCH}" \
-    --enable-grub-emu-usb=no \
-    --enable-grub-emu-sdl=no \
-    --disable-grub-emu-pci \
-    "${_configure_options[@]}"
-
-  echo "Run make for emu build..."
-  make
-}
+# disable cross-compilation when building for aarch64
+[[ $CARCH == "aarch64" ]] && _platform=(aarch64-efi)
 
 build() {
-  cd "${srcdir}/grub/"
-
-  echo "Build grub bios stuff..."
-  _build_grub-common_and_bios
-
-  echo "Build grub ${_EFI_ARCH} efi stuff..."
-  _build_grub-efi
-
-  if [[ "${CARCH}" == "x86_64" ]] && [[ "${_IA32_EFI_IN_ARCH_X64}" == "1" ]]; then
-    echo "Build grub i386 efi stuff..."
-    _EFI_ARCH="i386" _build_grub-efi
-  fi
-
-  if [[ "${_GRUB_EMU_BUILD}" == "1" ]]; then
-    echo "Build grub emu stuff..."
-    _build_grub-emu
-  fi
-}
-
-_package_grub-common_and_bios() {
-  cd "${srcdir}/grub-bios/"
-
-  echo "Run make install for bios build..."
-  make DESTDIR="${pkgdir}/" bashcompletiondir="/usr/share/bash-completion/completions" install
-
-  echo "Remove gdb debugging related files for bios build..."
-  rm -f "${pkgdir}/usr/lib/grub/i386-pc"/*.module || true
-  rm -f "${pkgdir}/usr/lib/grub/i386-pc"/*.image || true
-  rm -f "${pkgdir}/usr/lib/grub/i386-pc"/{kernel.exec,gdb_grub,gmodule.pl} || true
-
-  echo "Install /etc/default/grub (used by grub-mkconfig)..."
-  install -D -m0644 "${srcdir}/grub.default" "${pkgdir}/etc/default/grub"
-}
-
-_package_grub-efi() {
-  cd "${srcdir}/grub-efi-${_EFI_ARCH}/"
-
-  echo "Run make install for ${_EFI_ARCH} efi build..."
-  make DESTDIR="${pkgdir}/" bashcompletiondir="/usr/share/bash-completion/completions" install
-
-  echo "Remove gdb debugging related files for ${_EFI_ARCH} efi build..."
-  rm -f "${pkgdir}/usr/lib/grub/${_EFI_ARCH}-efi"/*.module || true
-  rm -f "${pkgdir}/usr/lib/grub/${_EFI_ARCH}-efi"/*.image || true
-  rm -f "${pkgdir}/usr/lib/grub/${_EFI_ARCH}-efi"/{kernel.exec,gdb_grub,gmodule.pl} || true
-
-  sed -e "s/%PKGVER%/${epoch}:${pkgver}-${pkgrel}/" < "${srcdir}/sbat.csv" > "${pkgdir}/usr/share/grub/sbat.csv"
-}
-
-_package_grub-emu() {
-  cd "${srcdir}/grub-emu/"
-
-  echo "Run make install for emu build..."
-  make DESTDIR="${pkgdir}/" bashcompletiondir="/usr/share/bash-completion/completions" install
-
-  echo "Remove gdb debugging related files for emu build..."
-  rm -f "${pkgdir}/usr/lib/grub/${_EMU_ARCH}-emu"/*.module || true
-  rm -f "${pkgdir}/usr/lib/grub/${_EMU_ARCH}-emu"/*.image || true
-  rm -f "${pkgdir}/usr/lib/grub/${_EMU_ARCH}-emu"/{kernel.exec,gdb_grub,gmodule.pl} || true
+  for i in ${_platform[@]}; do
+    echo "Unset CFLAGS for build..."
+    unset CFLAGS
+    cp -r "${srcdir}/grub" "${srcdir}/grub-${i}"
+    cd "${srcdir}/grub-${i}"
+    echo "Run ./configure for ${i} build..."
+    [[ "${i}" == "i386-pc" ]] && _configure_options+=(--enable-efiemu --with-platform="pc" --target="i386")
+    [[ "${i}" == "i386-efi" ]] && _configure_options+=(--disable-efiemu --with-platform="efi" --target="i386")
+    [[ "${i}" == "x86_64-efi" ]] && _configure_options+=(--with-platform="efi" --target="x86_64")
+    ./configure PACKAGE_VERSION="${epoch}:${pkgver}-${pkgrel}" \
+                ${_configure_options[@]}
+    if [[ "${i}" == "x86_64-efi" ]]; then
+      echo "Build language and doc files only for most common variant..."
+      # language directory does not like -j option, build it first with -j1
+      make -j1 po/
+    else
+      sed -i -e 's#po docs##' Makefile
+    fi
+    echo "Run make for ${i} build..."
+    make
+    if [ ! -z "${SOURCE_DATE_EPOCH}" ]; then
+      echo "Make info pages reproducible..."
+      touch -d "@${SOURCE_DATE_EPOCH}" $(find -name '*.texi')
+    fi
+  done
 }
 
 package() {
-  cd "${srcdir}/grub/"
-
-  echo "Package grub ${_EFI_ARCH} efi stuff..."
-  _package_grub-efi
-
-  if [[ "${CARCH}" == "x86_64" ]] && [[ "${_IA32_EFI_IN_ARCH_X64}" == "1" ]]; then
-    echo "Package grub i386 efi stuff..."
-    _EFI_ARCH="i386" _package_grub-efi
-  fi
-
-  if [[ "${_GRUB_EMU_BUILD}" == "1" ]]; then
-    echo "Package grub emu stuff..."
-    _package_grub-emu
-  fi
-
-  echo "Package grub bios stuff..."
-  _package_grub-common_and_bios
+  for i in ${_platform[@]}; do
+    cd "${srcdir}/grub-${i}"
+    echo "Run make install for ${i} build..."
+    make DESTDIR="${pkgdir}/" bashcompletiondir="/usr/share/bash-completion/completions" install
+    echo "Remove gdb debugging related files for ${i}..."
+    rm -f "${pkgdir}/usr/lib/grub/${i}"/*.module
+    rm -f "${pkgdir}/usr/lib/grub/${i}"/*.image
+    rm -f "${pkgdir}/usr/lib/grub/${i}"/{kernel.exec,gdb_grub,gmodule.pl}
+  done
+  echo "Install /etc/default/grub (used by grub-mkconfig)..."
+  install -D -m0644 "${srcdir}/grub.default" "${pkgdir}/etc/default/grub"
+  sed -e "s/%PKGVER%/${epoch}:${pkgver}-${pkgrel}/" < "${srcdir}/sbat.csv" > "${pkgdir}/usr/share/grub/sbat.csv"
 }
