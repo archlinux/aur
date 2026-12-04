@@ -1,6 +1,6 @@
-# Maintainer: Bolt J Woofson <bolt@boop.no>
+# Maintainer: Bolt J Woofson <labs@boop.no>
 pkgname=brum-bin
-pkgver=1.25.1
+pkgver=1.26.0
 pkgrel=1
 pkgdesc="Multi-Pane Web Environment (File Commander/Manager) - By Woofson (Pre-compiled standalone binary)"
 arch=('x86_64')
@@ -12,7 +12,7 @@ depends=('glibc' 'sqlite' 'libssh2' 'openssl' 'ca-certificates')
 optdepends=('proton-drive-cli-bin: Proton Drive (Brum can also install it in Settings)')
 backup=('etc/brum/config.toml')
 source=("brum-v${pkgver}-linux-${arch}.tar.gz::https://github.com/Woofson/brum/releases/download/v${pkgver}/brum-v${pkgver}-linux-${arch}.tar.gz")
-sha256sums=('99bc157aab66927ab45bda2f48c6eeb26708049235234d2ddddab20a5a7010a1')
+sha256sums=('4ad15decb54665b18cfd91608f022a1d6b3edb171416e38e80e1f4176b3bbedb')
 
 package() {
     cd "$srcdir/brum-v${pkgver}-linux-${arch}"
