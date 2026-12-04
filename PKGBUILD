@@ -1,7 +1,7 @@
 # Maintainer: Byeonghoon Yoo <bhyoo@bhyoo.com>
 
 pkgname=stably-orca
-pkgver=1.4.287
+pkgver=1.4.290
 pkgrel=1
 pkgdesc='Stably AI Orca agentic coding IDE and headless runtime (built from source)'
 arch=('x86_64' 'aarch64')
@@ -63,7 +63,7 @@ _electronmajor=45
 # changes the payload, so pin the peeled commit of tag v$pkgver instead.
 # Version bumps must resolve `git ls-remote $url "refs/tags/v<ver>^{}"` and
 # update _commit together with pkgver and the source checksum.
-_commit=2b532cbb78828706c43415fb5052adddca152c19
+_commit=5c2e28d1e17ae3f61c89ba78c667e685485e3dab
 source=(
   "$pkgname-$pkgver-$_commit.tar.gz::$url/archive/$_commit.tar.gz"
   "pnpm-$_pnpmver.tgz::https://registry.npmjs.org/pnpm/-/pnpm-$_pnpmver.tgz"
@@ -84,7 +84,7 @@ source_aarch64=(
   "pnpm-exe-linux-arm64-$_pnpmver.tgz::https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-$_pnpmver.tgz"
 )
 sha256sums=(
-  '1154b6a466ad35477757a43aadc665b34234d964decd35463193c780b6ad327a'
+  '55b28809bafc534be78e844b92c45c5b0e55cf61e82f6dee07e9b4587110b38f'
   '29d1d7d99bf6ec6d0a3dbb0ec5656f0d16e997e8be676ca45c581d11cb71f753'
   '44631efb6f8fbe5356304c93437c33d008dd94653222732234ad41efb23c52a4'
   '408f13e3c31e84cd268be94241954e25ca06d6fafa1fe563d06f68485ca5b281'
@@ -204,10 +204,20 @@ replacements = [
         "        const sidecarName =\n"
         "          context.electronPlatformName === 'win32' ? 'orca-sidecar.exe' : 'orca-sidecar'\n"
         "        const arch = normalizeElectronArchitecture(context.arch)\n"
-        "        buildOrcaSidecar(join(__dirname, '..', orcaSidecarBuildDir, arch, sidecarName), arch, {\n"
-        "          platform: context.electronPlatformName,\n"
-        "          optional: true\n"
-        "        })\n"
+        "        buildOrcaSidecar(\n"
+        "          join(\n"
+        "            __dirname,\n"
+        "            '..',\n"
+        "            orcaSidecarBuildDir,\n"
+        "            `${context.electronPlatformName}-${arch}`,\n"
+        "            sidecarName\n"
+        "          ),\n"
+        "          arch,\n"
+        "          {\n"
+        "            platform: context.electronPlatformName,\n"
+        "            optional: true\n"
+        "          }\n"
+        "        )\n"
         "      }),\n"
         "      import('./scripts/native-build/build-orca-terminal-host.mjs').then(\n"
         "        ({ buildOrcaTerminalHost }) => {\n"
@@ -217,7 +227,13 @@ replacements = [
         "              : 'orca-terminal-host'\n"
         "          const arch = normalizeElectronArchitecture(context.arch)\n"
         "          buildOrcaTerminalHost(\n"
-        "            join(__dirname, '..', orcaTerminalHostBuildDir, arch, binName),\n"
+        "            join(\n"
+        "              __dirname,\n"
+        "              '..',\n"
+        "              orcaTerminalHostBuildDir,\n"
+        "              `${context.electronPlatformName}-${arch}`,\n"
+        "              binName\n"
+        "            ),\n"
         "            arch,\n"
         "            {\n"
         "              platform: context.electronPlatformName,\n"
@@ -374,11 +390,11 @@ build() {
   CARGO_HOME="$srcdir/.cargo" cargo build --locked --release \
     --manifest-path native/orca-sidecar/Cargo.toml
   install -Dm755 native/orca-sidecar/target/release/orca-sidecar \
-    "native/orca-sidecar/.build/$journal_arch/orca-sidecar"
+    "native/orca-sidecar/.build/linux-$journal_arch/orca-sidecar"
   CARGO_HOME="$srcdir/.cargo" cargo build --locked --release \
     --manifest-path native/orca-terminal-host/Cargo.toml
   install -Dm755 native/orca-terminal-host/target/release/orca-terminal-host \
-    "native/orca-terminal-host/.build/$journal_arch/orca-terminal-host"
+    "native/orca-terminal-host/.build/linux-$journal_arch/orca-terminal-host"
 
   "${pnpm[@]}" install --frozen-lockfile --ignore-scripts \
     --cpu=current,x64,arm64
@@ -460,7 +476,7 @@ check() {
 
   python native/wayland-clipboard/protocol_test.py \
     "native/wayland-clipboard/.build/$wayland_arch/orca-wayland-clipboard"
-  "native/orca-sidecar/.build/$wayland_arch/orca-sidecar" --version
+  "native/orca-sidecar/.build/linux-$wayland_arch/orca-sidecar" --version
 }
 
 package() {
