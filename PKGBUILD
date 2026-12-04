@@ -7,10 +7,11 @@
 # pkgver from the latest upstream release tag (v1.9.2) plus the commit
 # revision/count so the version stays comparable across releases.
 # lilac advances _commit on new rocm-branch commits (see lilac.yaml).
+# pkgrel=2: validated via clean chroot build (extra-x86_64-build) + MI210 GPU inference
 pkgname=fastllm-rocm-git
 _commit=b71261900380cf32a797b9c6b4acabd297c04c65
 pkgver=1.9.2.r5988.gb712619
-pkgrel=1
+pkgrel=2
 pkgdesc='FastLLM inference engine (CLI + quant tools), gfx90a ROCm/HIP build'
 arch=('x86_64')
 url='https://github.com/ztxz16/fastllm'
