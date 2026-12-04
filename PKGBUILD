@@ -3,7 +3,7 @@
 _base=numba-mpi
 pkgname=python-${_base}
 pkgdesc="Numba @njittable MPI wrappers tested on Linux, macOS and Windows"
-pkgver=1.4.2
+pkgver=1.5.0
 pkgrel=1
 arch=(any)
 url="https://github.com/${_base}/${_base}"
@@ -12,7 +12,7 @@ depends=(python-numba python-mpi4py python-psutil)
 makedepends=(python-build python-installer python-setuptools-scm python-wheel)
 checkdepends=(python-pytest python-matplotlib)
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('163fc66c469603742a2f497a05a488d09ce6e35b9cd03837d211c673281a4bb7a632871fcada30d61951734f13f84f8816e4fc9e07861300627aabc75eb0ebdf')
+sha512sums=('d5ed3526b52a10d36341dbb15606481ffbb72dde2ff45f481438dec4642ab4fdd5e8bd23aeb9fe9d695d6ff616af6363f2e493a769f130da3a82ead9a8f94e00')
 
 build() {
   cd ${_base}-${pkgver}
