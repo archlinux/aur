@@ -15,7 +15,7 @@
 pkgname=funasr-rocm-gfx90a-git
 _tag='v1.4.29'
 pkgver=1.4.29
-pkgrel=1
+pkgrel=2
 pkgdesc='OpenAI-compatible speech recognition toolkit with an agent-friendly CLI, gfx90a ROCm stack'
 arch=('any')
 url='https://github.com/modelscope/FunASR'
@@ -45,6 +45,9 @@ depends=(
   'python-jamo'
   'python-jaconv'
   'python-rapidfuzz'
+  # imported unconditionally by funasr.metrics.common and the paraformer
+  # scorer chain (not declared in upstream metadata, but CLI-critical)
+  'python-six'
   'python-threadpoolctl'
   # funasr-server entry points
   'python-websockets'
@@ -113,8 +116,10 @@ check() {
 import funasr
 from funasr import __version__, get_import_errors
 
+errs = get_import_errors()
+
 critical = [
-    name for name in get_import_errors()
+    name for name in errs
     if name in ('funasr.cli', 'funasr.auto.auto_model', 'funasr.utils.load_utils')
     or name.startswith((
         'funasr.models.sense_voice.',
@@ -125,7 +130,10 @@ critical = [
         'funasr.frontends.wav_frontend',
     ))
 ]
-assert not critical, f'CLI-critical modules failed to import: {critical}'
+# Surface the underlying error text, not just the module names: the cause
+# (e.g. a ModuleNotFoundError on a chroot-missing third-party package) is
+# what makes this diagnosable from the build log alone.
+assert not critical, f'CLI-critical modules failed to import: {[(c, errs.get(c)) for c in critical]}'
 assert __version__
 print(f'funasr {__version__}: CLI-critical modules import cleanly')
 PYEOF

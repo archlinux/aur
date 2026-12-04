@@ -1,7 +1,7 @@
 pkgbase = funasr-rocm-gfx90a-git
 	pkgdesc = OpenAI-compatible speech recognition toolkit with an agent-friendly CLI, gfx90a ROCm stack
 	pkgver = 1.4.29
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/modelscope/FunASR
 	arch = any
 	license = MIT
@@ -29,6 +29,7 @@ pkgbase = funasr-rocm-gfx90a-git
 	depends = python-jamo
 	depends = python-jaconv
 	depends = python-rapidfuzz
+	depends = python-six
 	depends = python-threadpoolctl
 	depends = python-websockets
 	optdepends = python-transformers: fun-asr-nano / Qwen-Audio / LLM-backed models (--model fun-asr-nano)
