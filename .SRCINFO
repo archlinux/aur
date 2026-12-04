@@ -1,6 +1,6 @@
 pkgbase = github-manager
 	pkgdesc = PyQt6-Desktop-Tool zur Verwaltung von GitHub- und lokalen Git-Repositories ohne Terminal
-	pkgver = 1.0.10
+	pkgver = 1.0.11
 	pkgrel = 2
 	url = https://github.com/wergosam/github-manager
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = github-manager
 	depends = python-pygithub
 	depends = python-gitpython
 	depends = git
-	source = github-manager-1.0.10.tar.gz::https://github.com/wergosam/github-manager/archive/refs/tags/v1.0.10.tar.gz
-	sha256sums = 63bbe2fd20327c9b1dab8c08464617ba1edd04fb0cc6fc369ff9a82aeb06ff26
+	source = github-manager-1.0.11.tar.gz::https://github.com/wergosam/github-manager/archive/refs/tags/v1.0.11.tar.gz
+	sha256sums = e5d3f1472dd75b7b38bead8594b29bf40e2d476b6eb3eca6a91dd5246b7b09e6
 
 pkgname = github-manager
