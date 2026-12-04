@@ -1,6 +1,6 @@
 pkgbase = kyko-bin
 	pkgdesc = Drop-down terminal for uQ and other Wayland desktops (prebuilt)
-	pkgver = 1.4.1
+	pkgver = 1.4.2
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/kyko
 	arch = x86_64
@@ -10,17 +10,18 @@ pkgbase = kyko-bin
 	depends = qt6-declarative
 	depends = qt6-wayland
 	depends = layer-shell-qt
+	depends = hicolor-icon-theme
 	optdepends = xdg-utils: open links
 	optdepends = less: Ctrl+Shift+H shows the scrollback in a pager
 	optdepends = libcanberra: terminal.bell = "sound"
 	optdepends = unicode-character-database: Ctrl+Shift+U finds characters by name
-	provides = kyko=1.4.1
+	provides = kyko=1.4.2
 	conflicts = kyko
 	conflicts = uq<0.3.41
-	noextract = kyko-1.4.1-1-x86_64.pkg.tar.zst
+	noextract = kyko-1.4.2-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = kyko-1.4.1-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/kyko/releases/download/v1.4.1/kyko-1.4.1-1-x86_64.pkg.tar.zst
-	sha256sums = 095ecd07b1cc034d3bf517bd6daf9f920fbf8d12fe61fe4dd0e318970ad95c31
+	source = kyko-1.4.2-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/kyko/releases/download/v1.4.2/kyko-1.4.2-1-x86_64.pkg.tar.zst
+	sha256sums = 990e916068c2ecba35b81206d19e1832abdff111b5c26d99de5c8dacc3542e75
 
 pkgname = kyko-bin
