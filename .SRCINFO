@@ -1,6 +1,6 @@
 pkgbase = retch
 	pkgdesc = A fast, feature-rich system information fetcher written in Rust
-	pkgver = 0.28.2
+	pkgver = 0.28.3
 	pkgrel = 1
 	url = https://github.com/l1a/retch
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = retch
 	depends = gcc-libs
 	depends = glibc
 	options = !lto
-	source = retch-0.28.2.tar.gz::https://github.com/l1a/retch/archive/refs/tags/v0.28.2.tar.gz
-	sha256sums = 1eee8d0cccb5df95646573afd8462f7cea5415723c0f826814b7b5df01b32e79
+	source = retch-0.28.3.tar.gz::https://github.com/l1a/retch/archive/refs/tags/v0.28.3.tar.gz
+	sha256sums = 9843256c5998785f0c33984b5d84015fc739298d4fc27447ff0875020c5d0425
 
 pkgname = retch
