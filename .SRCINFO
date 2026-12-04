@@ -1,6 +1,6 @@
 pkgbase = mousam
 	pkgdesc = Weather at a Glance
-	pkgver = 2.0.2
+	pkgver = 3.1.0
 	pkgrel = 1
 	url = https://github.com/amit9838/mousam
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = mousam
 	depends = libadwaita
 	depends = python-cairo
 	depends = python-requests
-	source = https://github.com/amit9838/mousam/archive/refs/tags/v2.0.2.tar.gz
-	sha256sums = 2657ebc4b11582ed56cd59343c511fb9dca08f46f5974450f746bed80f26c29c
+	source = https://github.com/amit9838/mousam/archive/refs/tags/v3.1.0.tar.gz
+	sha256sums = bc9f337c3a5c246c59eaf8472d6af0dc59c7f73971e0fc04dc10ddf346d88d12
 
 pkgname = mousam
