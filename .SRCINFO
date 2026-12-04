@@ -1,6 +1,6 @@
 pkgbase = nodecode-bin
 	pkgdesc = Open-source AI coding agent written in Common Lisp (live SBCL image)
-	pkgver = 0.1.19
+	pkgver = 0.1.22
 	pkgrel = 1
 	url = https://nodecode.ai/
 	arch = x86_64
@@ -16,9 +16,9 @@ pkgbase = nodecode-bin
 	conflicts = nodecode
 	options = !strip
 	options = !debug
-	source = LICENSE-0.1.19::https://raw.githubusercontent.com/nodecode-ai/nodecode/v0.1.19/LICENSE
+	source = LICENSE-0.1.22::https://raw.githubusercontent.com/nodecode-ai/nodecode/v0.1.22/LICENSE
 	sha256sums = 74c3dd756dde04310ebc7b534cc23b9c06f0fb0d833e475e826cc9f97169ded1
-	source_x86_64 = https://github.com/nodecode-ai/nodecode/releases/download/v0.1.19/nodecode-c4e35b465-x86_64-linux.tar.gz
-	sha256sums_x86_64 = ef9f4884071cf97c7100328ef2aa2ff1d8e33418f6f890105c9f3d53250103b0
+	source_x86_64 = https://github.com/nodecode-ai/nodecode/releases/download/v0.1.22/nodecode-e25449a46-x86_64-linux.tar.gz
+	sha256sums_x86_64 = 7ef4f0f58df859d4c22e84277511a3d06b68a631352b461f22e36c6df4ae71d1
 
 pkgname = nodecode-bin
