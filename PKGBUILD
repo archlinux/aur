@@ -26,7 +26,7 @@
 #   XDG_* paths take precedence when the corresponding environment variables are set.
 #   User configuration, data, cache, and log directories are created after the first launch.
 pkgname='nuclear-bin'
-pkgver='1.57.0'
+pkgver='1.58.0'
 pkgrel=2
 pkgdesc='Streaming music player that finds free music for you'
 arch=('x86_64')
@@ -40,9 +40,9 @@ conflicts=('nuclear')
 replaces=()
 options=('!strip')
 backup=()
-source=('Nuclear_1.57.0_amd64.deb::https://github.com/nukeop/nuclear/releases/download/player%401.57.0/Nuclear_1.57.0_amd64.deb')
-sha256sums=('2845e35948a71467b885099dda8f71d3286083c6909b133177563c28e5c0fbd6')
-noextract=('Nuclear_1.57.0_amd64.deb')
+source=('Nuclear_1.58.0_amd64.deb::https://github.com/nukeop/nuclear/releases/download/player%401.58.0/Nuclear_1.58.0_amd64.deb')
+sha256sums=('b17629713e8bd12b65d93d8e3af0abea6ee70ebded7742c1ee7d42d349c5cd2f')
+noextract=('Nuclear_1.58.0_amd64.deb')
 
 prepare() {
 cd "$srcdir"
