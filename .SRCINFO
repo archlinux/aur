@@ -1,6 +1,6 @@
 pkgbase = boxd-cli-bin
 	pkgdesc = External CLI for managing boxd cloud VMs
-	pkgver = 0.3.11
+	pkgver = 0.3.12
 	pkgrel = 1
 	url = https://boxd.sh/
 	install = boxd-cli-bin.install
@@ -17,9 +17,9 @@ pkgbase = boxd-cli-bin
 	options = !strip
 	source = LICENSE
 	sha256sums = 7f5da622099b2595235408e5130e231f74b8a4d6972fd0d5234be963f5baa247
-	source_x86_64 = boxd-cli-bin-0.3.11-x86_64::https://boxd.sh/downloads/cli/boxd-linux-amd64
-	sha256sums_x86_64 = c4c420007786f9b2f011ab80d84a897df1b57af4631cc34fe8ec8afc221f4696
-	source_aarch64 = boxd-cli-bin-0.3.11-aarch64::https://boxd.sh/downloads/cli/boxd-linux-arm64
-	sha256sums_aarch64 = a6f02abc16f4fc79822c2aeca8bf2ff4087923b71c76e16656970ed071911695
+	source_x86_64 = boxd-cli-bin-0.3.12-x86_64::https://boxd.sh/downloads/cli/boxd-linux-amd64
+	sha256sums_x86_64 = f8be39405897ac8cba9702672c31bfd47e463623c87333ffa1fda9f971d22725
+	source_aarch64 = boxd-cli-bin-0.3.12-aarch64::https://boxd.sh/downloads/cli/boxd-linux-arm64
+	sha256sums_aarch64 = e5e061d4422c33f993cfc1155b8199c523c3d420066a3d9a0169e1ef44d51a26
 
 pkgname = boxd-cli-bin
