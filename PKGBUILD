@@ -3,24 +3,24 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=uqportal-bin
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/uqportal'
 pkgdesc='uQ'\''s file manager, file picker and Open with dialog (an xdg-desktop-portal backend) in the uQ theme (prebuilt)'
 license=('GPL-3.0-or-later')
-depends=('xdg-desktop-portal' 'qt6-base>=6.9' 'qt6-declarative>=6.9' 'qt6-svg' 'glibc' 'gcc-libs' 'hicolor-icon-theme' 'xdg-utils' 'libarchive' 'glib2')
-optdepends=('qt6-wayland: run natively on Wayland' 'papirus-icon-theme: the icons uQ uses' 'ffmpegthumbnailer: thumbnails of videos' 'udisks2: mount, unlock and eject drives from the side list' 'gvfs: network folders (sftp) in the side list' 'gvfs-smb: Windows and NAS shares' 'gvfs-mtp: phones plugged in by USB' 'uq: File picker page in uQ Settings')
-provides=('uqportal=0.6.0')
+depends=('xdg-desktop-portal' 'qt6-base>=6.9' 'qt6-declarative>=6.9' 'qt6-svg' 'glibc' 'gcc-libs' 'hicolor-icon-theme' 'xdg-utils' 'libarchive' 'glib2' 'gvfs' 'gvfs-mtp' 'polkit')
+optdepends=('qt6-wayland: run natively on Wayland' 'papirus-icon-theme: the icons uQ uses' 'ffmpegthumbnailer: thumbnails of videos' 'udisks2: mount, unlock and eject drives from the side list' 'gvfs-smb: Windows and NAS shares' 'uq: File picker page in uQ Settings')
+provides=('uqportal=0.7.0')
 conflicts=('uqportal' 'uq<0.3.41')
 install='uqportal-bin.install'
 options=('!strip' '!debug')
-source=('uqportal-0.6.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqportal/releases/download/v0.6.0/uqportal-0.6.0-1-x86_64.pkg.tar.zst')
-noextract=('uqportal-0.6.0-1-x86_64.pkg.tar.zst')
-sha256sums=('39ea5899bdae18b472c5c3a787f4a1f906c6cdeb5ce436ef48f8e4a9d88ed218')
+source=('uqportal-0.7.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqportal/releases/download/v0.7.0/uqportal-0.7.0-1-x86_64.pkg.tar.zst')
+noextract=('uqportal-0.7.0-1-x86_64.pkg.tar.zst')
+sha256sums=('011c404bcef10d9cc21823ecd96a571511c1b52c634037103b30a9e4e1ae5863')
 
 package() {
-    bsdtar -xpf "$srcdir/uqportal-0.6.0-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
+    bsdtar -xpf "$srcdir/uqportal-0.7.0-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
         --exclude .MTREE --exclude .INSTALL --exclude .CHANGELOG
     [ ! -d "$pkgdir/usr/share/licenses/uqportal" ] || mv "$pkgdir/usr/share/licenses/uqportal" "$pkgdir/usr/share/licenses/uqportal-bin"
 }
