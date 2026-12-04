@@ -1,6 +1,6 @@
 pkgbase = mockoon
 	pkgdesc = The easiest and quickest way to run mock APIs locally. No remote deployment, no account required, open source.
-	pkgver = 9.10.0
+	pkgver = 9.11.0
 	pkgrel = 1
 	url = https://mockoon.com/
 	arch = any
@@ -10,13 +10,14 @@ pkgbase = mockoon
 	makedepends = nvm
 	makedepends = git
 	makedepends = jq
+	makedepends = imagemagick
 	depends = electron45
 	conflicts = mockoon
-	source = mockoon-9.10.0::https://github.com/mockoon/mockoon/archive/refs/tags/v9.10.0.tar.gz
+	source = mockoon-9.11.0::https://github.com/mockoon/mockoon/archive/refs/tags/v9.11.0.tar.gz
 	source = mockoon.js
 	source = mockoon.sh
-	sha256sums = 01836979d5c5d16e51261b8bf62fac0755e3af345c78ec919673df74c9772ced
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = 0f4675ddc96a032accf82723c7b6b66007bafd18aa8d919b61e983a68fd25328
+	sha256sums = 745ffd25499fe914760d8b7682d87ebf48482e0a93da4bd7476ffa0c0e014df6
+	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = mockoon
