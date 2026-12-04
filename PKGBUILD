@@ -2,7 +2,7 @@
 # Maintainer: Parham Alvani <parham.alvani at gmail dot com>
 
 pkgname='pasadizo-bin'
-pkgver=1.15.0_alpha.16_pasadizo.18
+pkgver=1.15.0_alpha.16_pasadizo.19
 pkgrel=1
 pkgdesc='Proxy platform derived from sing-box, for a home gateway on a lossy, filtered line'
 url='https://github.com/pasadizo-net/pasadizo'
@@ -13,14 +13,14 @@ conflicts=('pasadizo')
 backup=('etc/pasadizo/config.json')
 options=('!strip')
 
-source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/pasadizo-net/pasadizo/releases/download/v1.15.0-alpha.16-pasadizo.18/pasadizo-1.15.0-alpha.16-pasadizo.18-linux-arm64.tar.gz")
-sha256sums_aarch64=('2f216e31e034e2808bd46d5ad3991f6848b2c756ff6467660c5ada4e0645fae2')
+source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/pasadizo-net/pasadizo/releases/download/v1.15.0-alpha.16-pasadizo.19/pasadizo-1.15.0-alpha.16-pasadizo.19-linux-arm64.tar.gz")
+sha256sums_aarch64=('d5eed6dff92a86e50c570c287ff370f78d0d309f2160faf55cebd03bf895d2d3')
 
-source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/pasadizo-net/pasadizo/releases/download/v1.15.0-alpha.16-pasadizo.18/pasadizo-1.15.0-alpha.16-pasadizo.18-linux-armv7.tar.gz")
-sha256sums_armv7h=('5556995c6cd0417e27b3aeef80aa54318fcec63590d0f04c16e8bddff9677e52')
+source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/pasadizo-net/pasadizo/releases/download/v1.15.0-alpha.16-pasadizo.19/pasadizo-1.15.0-alpha.16-pasadizo.19-linux-armv7.tar.gz")
+sha256sums_armv7h=('418653116fa2295fbc087495e4203a9140acb09772709240f182bb340f7a4983')
 
-source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/pasadizo-net/pasadizo/releases/download/v1.15.0-alpha.16-pasadizo.18/pasadizo-1.15.0-alpha.16-pasadizo.18-linux-amd64.tar.gz")
-sha256sums_x86_64=('080e7330e8a46814519131f5bcb4587a215baa03d034a8209696441782ef8eac')
+source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/pasadizo-net/pasadizo/releases/download/v1.15.0-alpha.16-pasadizo.19/pasadizo-1.15.0-alpha.16-pasadizo.19-linux-amd64.tar.gz")
+sha256sums_x86_64=('a8e6764f115b05b31608f4ea39ab02c00da31c561d77a9da256a20a997bcbedc')
 
 package() {
   install -Dm755 "./pasadizo" "${pkgdir}/usr/bin/pasadizo"
