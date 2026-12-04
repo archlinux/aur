@@ -3,7 +3,7 @@
 # Contributor: Will Handley <wh260@cam.ac.uk> (aur.archlinux.org/account/wjhandley)
 _base=persim
 pkgname=python-${_base}
-pkgver=0.4.1
+pkgver=0.4.3
 pkgrel=1
 pkgdesc="Distances and representations of persistence diagrams"
 arch=(any)
@@ -13,7 +13,7 @@ depends=(python-scikit-learn python-matplotlib python-hopcroftkarp python-deprec
 makedepends=(python-build python-installer python-setuptools python-wheel)
 checkdepends=(python-pytest)
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('dd11e3c3d359c43a94e4b79a18d9b58336e972bc3954d5949e38d0ec23344b341cb6236d9c84bef00ea901f6e33aeb3621d5b81e23ec343bfa89cf729c160061')
+sha512sums=('32e9258c400b3c3ce75bc9dbe402c70ea350713a0472fd547c413bebbef8978a5f05ce57f70e2cb93be7bb87d2df7a89d1944e1b65641dfc82cef9c00095d774')
 
 build() {
   cd ${_base}-${pkgver}
