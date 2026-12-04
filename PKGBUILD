@@ -2,7 +2,7 @@
 
 pkgname=alif-git
 pkgdesc="The Alif Arabic Programming Language - لغة البرمجة العربية ألف"
-pkgver=r94.5975e21
+pkgver=5.4.0
 pkgrel=1
 arch=('x86_64')
 url="https://www.aliflang.org/"
