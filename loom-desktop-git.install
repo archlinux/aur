@@ -10,7 +10,7 @@ Next steps:
      and select the "loom" backend in
        ~/.config/xdg-desktop-portal/portals.conf
      (see /usr/share/doc/loom-portal/portals.conf.loom.example).
-  4. Optional daemons (loom-companion, loom-wallpaper, loom-audio,
+  4. Optional daemons (loom-companion-daemon, loom-wallpaper, loom-audio,
      loom-sidepanels) are installed but not enabled. Start them from
      loom-niri's spawn-at-startup or as user units.
   5. Run `loom-niri --check-vulkan` to see the resolved renderer plan.

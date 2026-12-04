@@ -6,11 +6,11 @@ compositor and all companion applications:
 
 | Component | Package | Binary | Purpose |
 | --- | --- | --- | --- |
-| selector | `loom-desktop` | `loom` | one command for every tool (`loom shot`, `loom monitor`, …) |
+| selector | `loom-desktop` | `loomctl` | one command for every tool (`loomctl shot`, `loomctl monitor`, …) |
 | niri | `loom-niri` | `loom-niri`, `loom-niri-session` | coexisting compositor and session launcher |
 | niri (replace) | `loom-niri-replace` | `niri`, `niri-session` | compositor under the niri names; conflicts with niri |
 | loom-portal | `loom-portal` | `loom-portal`, `loom-portal-picker` | standalone Screenshot/ScreenCast portal backend |
-| loom-companion | `loom-companion` | `loom-companion`, `loomctl` | window/workspace automation and parking daemon |
+| loom-companion | `loom-companion` | `loom-companion`, `loom-companion-daemon` | window/workspace automation and parking daemon |
 | loom-shot | `loom-shot` | `loom-shot` | screenshot capture, clipboard, annotations |
 | loom-monitor | `loom-monitor` | `loom-monitor` | output profile save/apply/rollback |
 | loom-session | `loom-session` | `loom-session` | named workspace/window/output contexts |

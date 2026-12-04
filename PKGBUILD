@@ -6,7 +6,7 @@
 #   loom-niri          compositor with its own XDG paths; coexists with niri
 #   loom-niri-replace  compositor installed as niri; conflicts with niri
 #   loom-portal        standalone Screenshot/ScreenCast portal backend
-#   loom-companion     automation/parking daemon and loomctl
+#   loom-companion     automation/parking daemon (loom-companion-daemon) and CLI (loom-companion)
 #   loom-monitor       output profiles
 #   loom-session       named workspace/window/output contexts
 #   loom-shot          screenshot capture
@@ -292,7 +292,6 @@ package_loom-portal-git() {
 
 package_loom-companion-git() {
   _install_completions loom-companion
-  _install_completions loomctl
   pkgdesc="Automation and parking daemon for Loom"
   depends=(gcc-libs glibc)
   optdepends=(
@@ -304,8 +303,9 @@ package_loom-companion-git() {
   cd "${_pkgname}"
   local target="${srcdir}/target/release"
 
+  install -Dm755 "${target}/loom-companion-daemon" \
+    "${pkgdir}/usr/bin/loom-companion-daemon"
   install -Dm755 "${target}/loom-companion" "${pkgdir}/usr/bin/loom-companion"
-  install -Dm755 "${target}/loomctl" "${pkgdir}/usr/bin/loomctl"
   install -Dm644 loom-companion/packaging/loom-companion.service \
     "${pkgdir}/usr/lib/systemd/user/loom-companion.service"
   _install_doc loom-companion-git loom-companion/README.md
@@ -495,9 +495,9 @@ package_loom-desktop-git() {
     'systemd: systemctl, loginctl and busctl integration'
   )
   install=loom-desktop-git.install
-  _install_completions loom
+  _install_completions loomctl
 
-  install -Dm755 "${srcdir}/target/release/loom" "${pkgdir}/usr/bin/loom"
+  install -Dm755 "${srcdir}/target/release/loomctl" "${pkgdir}/usr/bin/loomctl"
   install -Dm644 "${srcdir}/loom-desktop-git.README.md" \
     "${pkgdir}/usr/share/doc/loom-desktop-git/README.md"
   _install_license loom-desktop-git
