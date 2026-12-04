@@ -9,12 +9,12 @@ pkgname=cef-vaapi
 # To update this package, update the _cef_commit and _chromium_ver variables.
 # For the CEF versioning scheme, see
 # https://chromiumembedded.github.io/cef/branches_and_building#version-number-format
-pkgver=158.0.6
+pkgver=158.0.7
 # See https://github.com/chromiumembedded/cef/tree/<release branch>
 # Also see https://chromiumembedded.github.io/cef/branches_and_building
-_cef_commit=23f1736e2d5e65155607a588e09ab3efd254dd38
+_cef_commit=89004482e7003e635a6178275ac8c294c1512103
 # the chromium version must match CHROMIUM_BUILD_COMPATIBILITY.txt in the CEF repo
-_chromium_ver=158.0.8127.89
+_chromium_ver=158.0.8127.108
 # Set to 1 to build with a different version than the one CEF expects.
 _unsupported_chromium_ver=0
 _system_clang=1
@@ -100,8 +100,8 @@ source=(
   FindCEF.cmake
   chromium-154-fallback-linux-ui-portal-color-scheme.patch
 )
-sha256sums=('c75aaa5bebf958c4dcca8a839a088a47cce5235c102feda67899ba13a5f9047d'
-            'e3690244b789574af0b525111d76dbc747e194c0ca2604903ce2a6b4e03d659d'
+sha256sums=('cf436ce96b24bbe60bd76c6812bd3e274459382aca82a17833d93c8632e2cf82'
+            '599eebe345d0727fa15474d823b21808cd4c3e8182ec7380f07227c567471516'
             'fa10e66c8078c2e02cf7e1df0810b7c7d77b89592cc27fca7a756cc4a5ba06cb'
             '11a96ffa21448ec4c63dd5c8d6795a1998d8e5cd5a689d91aea4d2bdd13fb06e'
             '4fc040a0656a0a524dd8ad090cd129fc5b6cb21adcc66be82080165789e8c13e'
