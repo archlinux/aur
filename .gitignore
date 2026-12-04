@@ -1,0 +1,9 @@
+# makepkg build directories
+/src/
+/pkg/
+
+# downloaded sources
+/typage-*.tar.gz
+
+# built packages
+/age-plugin-fido2prf-*.pkg.tar.*
