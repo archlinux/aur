@@ -19,7 +19,7 @@ pkgbase=vtium
 pkgname=vtium
 _tag=v0.1.0-alpha.14
 pkgver=0.1.0alpha.14
-pkgrel=1
+pkgrel=2
 pkgdesc='Terminal for the Linux console, drawn through KMS/DRM'
 arch=('x86_64')
 url='https://github.com/vtium/vtium'
@@ -115,13 +115,16 @@ _installs_fonts() {
   grep -q '^font-files-check:' "$srcdir/vtium/Makefile"
 }
 
-# _cache_pinned PINS DIR links each source that vtium's pin file PINS names
-# into $srcdir/cache/vtium/DIR. vtium's tools look for their sources in
-# $XDG_CACHE_HOME/vtium/DIR, and _make points XDG_CACHE_HOME at
-# $srcdir/cache, so the tools find every source there and download nothing.
-# makepkg has already checked each source's SHA-256, and the tools check it
-# again against the pin. When the tree pins a source this recipe does not
-# download, the build stops here and names it.
+# _cache_pinned PINS DIR copies each source that vtium's pin file PINS names
+# into $srcdir/cache/vtium/DIR. A copy, not a link: make cullet-mono runs
+# FontForge in a container where docker or podman works, and the container
+# mounts the cache alone, so a link to $srcdir would point nowhere there.
+# vtium's tools look for their sources in $XDG_CACHE_HOME/vtium/DIR, and
+# _make points XDG_CACHE_HOME at $srcdir/cache, so the tools find every
+# source there and download nothing. makepkg has already checked each
+# source's SHA-256, and the tools check it again against the pin. When the
+# tree pins a source this recipe does not download, the build stops here and
+# names it.
 _cache_pinned() {
   local file cache=$srcdir/cache/vtium/$2
   mkdir -p "$cache"
@@ -130,7 +133,7 @@ _cache_pinned() {
       printf "vtium's %s pins %s, which this recipe does not download\n" "$1" "$file" >&2
       return 1
     fi
-    ln -sf "$srcdir/$file" "$cache/$file"
+    cp -f --reflink=auto "$srcdir/$file" "$cache/$file"
   done
 }
 
