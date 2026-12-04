@@ -1,7 +1,7 @@
 pkgbase = artcraft-launcher-bin
 	pkgdesc = Install, update and launch the Craft App Suite (prebuilt binary)
 	pkgver = 0.20.7
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/storytold/craft-launcher
 	arch = x86_64
 	arch = aarch64

@@ -4,7 +4,7 @@
 pkgname=artcraft-launcher-bin
 _pkgname=${pkgname%-bin}
 pkgver=0.20.7
-pkgrel=1
+pkgrel=2
 pkgdesc='Install, update and launch the Craft App Suite (prebuilt binary)'
 arch=(x86_64 aarch64)
 url='https://github.com/storytold/craft-launcher'
@@ -39,7 +39,7 @@ sha256sums_aarch64=('f56f25ffe8eae4bdb96bb6cf2ff8a762dfae829df903e52a16c95cf0ee6
 
 package() {
 	cd "$_archive-$CARCH"
-	install -Dm0755 -t "$pkgdir/usr/bin/" "bin/$_pkgname"
+	install -Dm0755 -t "$pkgdir/usr/bin/" "bin/$_pkgname" bin/craft-ai-mcp
 	cp -a --no-preserve=ownership share "$pkgdir/usr/"
 	install -dm0755 "$pkgdir/usr/share/licenses/$pkgname"
 	mv "$pkgdir/usr/share/doc/$_pkgname"/{LICENSE-APACHE,LICENSE-MIT,NOTICE} "$pkgdir/usr/share/licenses/$pkgname/"
