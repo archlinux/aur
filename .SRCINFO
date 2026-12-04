@@ -1,13 +1,13 @@
 pkgbase = adguard-cli-nightly-bin
 	pkgdesc = Tool to protect against ads, trackers and malicious websites
-	pkgver = 1.5.2
-	pkgrel = 2
+	pkgver = 1.5.3
+	pkgrel = 1
 	url = https://github.com/AdguardTeam/AdGuardCLI
 	install = adguard-cli.install
 	arch = x86_64
 	conflicts = adguard-cli-bin
 	options = !strip
-	source = https://github.com/AdguardTeam/AdGuardCLI/releases/download/v1.5.2-nightly.2/adguard-cli-1.5.2-nightly.2-linux-x86_64.tar.gz
-	sha256sums = e3bf20a166bfdddd6afaf07187e6f56e2d40d424aa04ebd5e63cee48d7bfb0a4
+	source = https://github.com/AdguardTeam/AdGuardCLI/releases/download/v1.5.3-nightly.1/adguard-cli-1.5.3-nightly.1-linux-x86_64.tar.gz
+	sha256sums = cd47c6a7e920d54d904e711ad88b25d9ee0622d2d18d671bf28d85dff4b3f14c
 
 pkgname = adguard-cli-nightly-bin
