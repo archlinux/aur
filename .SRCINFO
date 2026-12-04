@@ -1,0 +1,17 @@
+pkgbase = zxcvbn-go-bin
+	pkgdesc = Realistic password strength estimator, Go port of zxcvbn (CLI)
+	pkgver = 1.0.4
+	pkgrel = 1
+	url = https://github.com/ccojocar/zxcvbn-go
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = zxcvbn-go
+	conflicts = zxcvbn-go
+	options = !debug
+	source_x86_64 = zxcvbn-go-bin-1.0.4-x86_64.tar.gz::https://github.com/ccojocar/zxcvbn-go/releases/download/v1.0.4/zxcvbn-go_1.0.4_linux_amd64.tar.gz
+	sha256sums_x86_64 = d57e9888af4218242b2b7116473ec3aa28c7e7b711bd0899d38d5b8cc0dc57f9
+	source_aarch64 = zxcvbn-go-bin-1.0.4-aarch64.tar.gz::https://github.com/ccojocar/zxcvbn-go/releases/download/v1.0.4/zxcvbn-go_1.0.4_linux_arm64.tar.gz
+	sha256sums_aarch64 = 7c86e21292d0cb32de9518d9fdd5b6ae6782901d04035fd90d93c10b2402e61a
+
+pkgname = zxcvbn-go-bin
