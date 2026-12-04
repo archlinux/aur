@@ -1,0 +1,16 @@
+pkgbase = calinator-bin
+	pkgdesc = A modern terminal calendar with two-way sync (Google, iCloud, CalDAV)
+	pkgver = 0.1.8
+	pkgrel = 1
+	url = https://github.com/smanookian/calinator
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	provides = calinator
+	conflicts = calinator
+	options = !strip
+	source_x86_64 = calinator-x86_64-0.1.8.tgz::https://github.com/smanookian/calinator/releases/download/v0.1.8/calinator-x86_64-linux.tar.gz
+	sha256sums_x86_64 = 8dc8b08ebec0ec2c803304d18244178a3bf38c92c946d603085ff5558724ab93
+
+pkgname = calinator-bin
