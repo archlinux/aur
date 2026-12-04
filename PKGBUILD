@@ -2,7 +2,7 @@
 
 pkgbase=rivermonad
 pkgname=('rivermonad' 'rivermonad-dotfiles')
-pkgver=0.7.5
+pkgver=0.7.6
 pkgrel=1
 pkgdesc='xmonad-style tiling window manager for the river Wayland compositor'
 url='https://github.com/prietus/rivermonad'
@@ -17,7 +17,7 @@ optdepends=('foot: the default terminal'
             'river-fx: river with rounded corners, translucency, blur, shadows and fades (replaces river)'
             'libnotify: notifications when the configuration fails to compile')
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('dd26270488d2b23dcc5befed79b3033597012f5707b1d0b80cc635825585bf80')
+sha256sums=('cf7f63e29e4841b870ed7d684bb7296e0fa43881d4a6291168bf086fa19f7cc8')
 
 build() {
   cd $pkgbase-$pkgver
@@ -78,16 +78,18 @@ package_rivermonad-dotfiles() {
            'locklet>=0.2.1'                                        # lock screen, idle, Super+Shift+L
            'spacelet'                                              # overview of the workspaces, Super+A
            'docklet'                                               # the dock, at the left edge
+           'rivernify'                                             # notifications and their centre
            'polkit-gnome'                                          # password prompts for admin actions
            'cliphist'                                              # clipboard history (Super+C)
            'gammastep' 'geoclue'                                   # night light, located by GeoClue
-           'foot' 'fuzzel' 'mako' 'kanshi' 'libnotify'
+           'foot' 'fuzzel' 'kanshi' 'libnotify'
            'grim' 'slurp' 'swappy' 'wl-clipboard' 'wf-recorder'    # shot, screenrec
            'wtype' 'unicode-emoji'                                 # emoji
            'wireplumber'                                           # volume keys (wpctl)
            'xdg-desktop-portal-wlr' 'xdg-desktop-portal-gtk'
            'inter-font' 'noto-fonts-emoji' 'ttf-material-symbols-variable')
-  optdepends=('powerline-fonts: Ubuntu Mono derivative Powerline, the font of foot.ini'
+  optdepends=('mako: notifications without rivernify (configured in ~/.config/mako)'
+              'powerline-fonts: Ubuntu Mono derivative Powerline, the font of foot.ini'
               'glib2: dark GTK themes set by rivermonad-setup (gsettings)'
               'mochawaita-gtk-theme-git: GTK theme and icons that follow `theme <accent>`'
               'gcc: `theme` draws again a wallpaper that was deleted'

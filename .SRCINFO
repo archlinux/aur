@@ -1,6 +1,6 @@
 pkgbase = rivermonad
 	pkgdesc = xmonad-style tiling window manager for the river Wayland compositor
-	pkgver = 0.7.5
+	pkgver = 0.7.6
 	pkgrel = 1
 	url = https://github.com/prietus/rivermonad
 	arch = x86_64
@@ -18,8 +18,8 @@ pkgbase = rivermonad
 	optdepends = kanshi: monitor resolution and scale, started by the session
 	optdepends = river-fx: river with rounded corners, translucency, blur, shadows and fades (replaces river)
 	optdepends = libnotify: notifications when the configuration fails to compile
-	source = rivermonad-0.7.5.tar.gz::https://github.com/prietus/rivermonad/archive/v0.7.5.tar.gz
-	sha256sums = dd26270488d2b23dcc5befed79b3033597012f5707b1d0b80cc635825585bf80
+	source = rivermonad-0.7.6.tar.gz::https://github.com/prietus/rivermonad/archive/v0.7.6.tar.gz
+	sha256sums = cf7f63e29e4841b870ed7d684bb7296e0fa43881d4a6291168bf086fa19f7cc8
 
 pkgname = rivermonad
 	optdepends = foot: the default terminal
@@ -32,7 +32,7 @@ pkgname = rivermonad
 pkgname = rivermonad-dotfiles
 	pkgdesc = A complete river + rivermonad desktop: bar, living wallpaper, widgets, launcher, screenshots
 	arch = any
-	depends = rivermonad=0.7.5
+	depends = rivermonad=0.7.6
 	depends = waymobar>=0.5.0
 	depends = bgmonad
 	depends = hasklets>=0.1.10.0
@@ -40,13 +40,13 @@ pkgname = rivermonad-dotfiles
 	depends = locklet>=0.2.1
 	depends = spacelet
 	depends = docklet
+	depends = rivernify
 	depends = polkit-gnome
 	depends = cliphist
 	depends = gammastep
 	depends = geoclue
 	depends = foot
 	depends = fuzzel
-	depends = mako
 	depends = kanshi
 	depends = libnotify
 	depends = grim
@@ -62,6 +62,7 @@ pkgname = rivermonad-dotfiles
 	depends = inter-font
 	depends = noto-fonts-emoji
 	depends = ttf-material-symbols-variable
+	optdepends = mako: notifications without rivernify (configured in ~/.config/mako)
 	optdepends = powerline-fonts: Ubuntu Mono derivative Powerline, the font of foot.ini
 	optdepends = glib2: dark GTK themes set by rivermonad-setup (gsettings)
 	optdepends = mochawaita-gtk-theme-git: GTK theme and icons that follow `theme <accent>`
