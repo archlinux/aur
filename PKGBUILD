@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Empower the Shell to think. Evolve Operations."
 
-pkgver=1.1.1
+pkgver=1.1.2
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -36,8 +36,8 @@ source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/downlo
 sha256sums=('0081ab5c70ec0225227f1ab5d5a90d59add381adb6b9a35d03fb0fb719bdaaa0'
             '7612ad30cc7b8f11ee6e41aa8e0a11ca14cbd827577a6dafcdfe631f197988fc'
             'c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('01d5c5f368d238456e14452b4113c61ed9d1bdc83546e8df34a967c38c732949')
-sha256sums_aarch64=('f3d4c45ddf0f1d9351789702918931db21ea3bd26aa0d5396f8b1ca85282f6b8')
+sha256sums_x86_64=('c8befac9a85c7d146f86875999e85e297b9b0c2b7ddc649c971fd8123ff6a557')
+sha256sums_aarch64=('0ccc72140ba9fb36499934d9c8d24d52e3b7dd7c4143a51a7f393c9b669fd465')
 
 
 case ${CARCH} in
