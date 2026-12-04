@@ -1,0 +1,20 @@
+pkgbase = go-mtree-bin
+	pkgdesc = File systems verification utility and library, in likeness of mtree(8)
+	pkgver = 0.7.0
+	pkgrel = 1
+	url = https://github.com/vbatts/go-mtree
+	arch = x86_64
+	arch = aarch64
+	license = BSD-3-Clause
+	depends = glibc
+	provides = go-mtree
+	conflicts = go-mtree
+	options = !debug
+	source = go-mtree-bin-0.7.0-LICENSE::https://raw.githubusercontent.com/vbatts/go-mtree/v0.7.0/LICENSE
+	sha256sums = ef4e53d83096be56dc38dbf9bc8ba9e3068bec1ec37c179033d1e8f99a1c2a95
+	source_x86_64 = go-mtree-bin-0.7.0-x86_64::https://github.com/vbatts/go-mtree/releases/download/v0.7.0/gomtree.linux.amd64
+	sha256sums_x86_64 = c7a9d68d52ec9bfc7d0ad0695daaed1a36a6fa5ab91aeccca3c32227782165d2
+	source_aarch64 = go-mtree-bin-0.7.0-aarch64::https://github.com/vbatts/go-mtree/releases/download/v0.7.0/gomtree.linux.arm64
+	sha256sums_aarch64 = 30521b2b114b4924bd75ff87ff359fc23d2bd1b132be66d7cc79344d7cb4eca9
+
+pkgname = go-mtree-bin
