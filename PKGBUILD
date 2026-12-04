@@ -1,53 +1,32 @@
 # Maintainer: Remy Huang <me@remya.top>
 pkgname=remya-settings-git
-_app_id=remya_settings
-_upstream_ver=0.1.0-dev.20261126.0
-_core_ver=0.3.0
-pkgver=0.1.0_dev.20261126.0.r148.g2d45360
-pkgrel=1
 pkgdesc="A Material Design 3 Expressive system settings application for Hyprland on Linux (git)"
+_app_id=remya_settings
+_upstream_ver=0.1.0-dev.20261204.0
+pkgver=0.1.0_dev.20261204.0.r170.g6971b84
+pkgrel=1
 arch=('x86_64')
 url="https://github.com/remyhuang03/remya-settings"
 license=('LicenseRef-PolyForm-Noncommercial-1.0.0')
 depends=(
-  'remya-core>=0.3.0'
+  'remya-core>=0.4.0'
   'gtk3'
   'gstreamer'
   'gst-plugins-base-libs'
+  'fontconfig'
   'glibc'
   'gcc-libs'
 )
-makedepends=(
-  'clang'
-  'cmake'
-  'fvm'
-  'git'
-  'ninja'
-  'python'
-  'rust'
+optdepends=(
+  'inter-font: default display font'
+  'ttf-jetbrains-mono: default monospace font'
+  'noto-fonts-emoji: default emoji font'
+  'noto-fonts-cjk: default CJK fonts'
 )
-provides=('remya-settings')
-conflicts=('remya-settings' 'remya-settings-bin')
-options=('!strip' '!lto')
-source=("git+${url}.git" "git+https://github.com/remyhuang03/remya-core.git#tag=v${_core_ver}")
-sha256sums=('SKIP' 'SKIP')
-
-pkgver() {
-  cd "${srcdir}/remya-settings"
-  local ver
-  ver=$(sed -n 's/^version:[[:space:]]*//p' pubspec.yaml | head -n1 | tr '-' '_')
-  printf "%s.r%s.g%s" "${ver}" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
-}
-
-build() {
-  cd "${srcdir}/remya-settings"
-  fvm install
-  fvm flutter pub get --enforce-lockfile
-  fvm flutter build linux --release
-}
+options=('!strip')
 
 package() {
-  cd "${srcdir}/remya-settings"
+  cd "${srcdir}/${_srcdir}"
 
   install -d "${pkgdir}/usr/lib/${_app_id}"
   cp -a build/linux/x64/release/bundle/remya_settings "${pkgdir}/usr/lib/${_app_id}/"
@@ -70,4 +49,35 @@ package() {
     "${pkgdir}/usr/share/licenses/${pkgname}/rust-dependencies.txt"
   install -Dm644 "build/linux/x64/release/bundle/data/flutter_assets/packages/remya_ui/assets/licenses/croppy-kiwi.txt" \
     "${pkgdir}/usr/share/licenses/${pkgname}/croppy-kiwi.txt"
+}
+
+_core_ver=0.4.0
+makedepends=(
+  'clang'
+  'cmake'
+  'fvm'
+  'git'
+  'ninja'
+  'python'
+  'rust'
+)
+provides=('remya-settings')
+conflicts=('remya-settings' 'remya-settings-bin')
+options+=('!lto')
+source=("git+${url}.git" "git+https://github.com/remyhuang03/remya-core.git#tag=v${_core_ver}")
+sha256sums=('SKIP' 'SKIP')
+_srcdir="remya-settings"
+
+pkgver() {
+  cd "${srcdir}/remya-settings"
+  local ver
+  ver=$(sed -n 's/^version:[[:space:]]*//p' pubspec.yaml | head -n1 | tr '-' '_')
+  printf "%s.r%s.g%s" "${ver}" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+build() {
+  cd "${srcdir}/remya-settings"
+  fvm install
+  fvm flutter pub get --enforce-lockfile
+  fvm flutter build linux --release
 }
