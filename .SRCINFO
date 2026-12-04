@@ -1,6 +1,6 @@
 pkgbase = ofdgo
 	pkgdesc = Native cross-platform pure-Go OFD / PDF / XPS rendering and viewing tool
-	pkgver = 1.1.1
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://github.com/xiaoqidun/ofdgo
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = ofdgo
 	provides = ofdgo
 	conflicts = ofdgo
 	options = !debug
-	source = ofdgo::git+https://github.com/xiaoqidun/ofdgo.git#tag=v1.1.1
-	sha256sums = 90bf667dfbe64177dbe9686daf85364d4221939a0cdcb0740ca9fd02323c8d82
+	source = ofdgo::git+https://github.com/xiaoqidun/ofdgo.git#tag=v1.2.0
+	sha256sums = 670ab41f06444b48af2572d568a4bb191fc07f441370fdc189d03a340b5bd594
 
 pkgname = ofdgo
