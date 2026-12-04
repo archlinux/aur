@@ -1,6 +1,6 @@
 pkgbase = hive-tui-bin
 	pkgdesc = TUI for managing multiple AI agent sessions in isolated git environments
-	pkgver = 0.76.0
+	pkgver = 0.77.0
 	pkgrel = 1
 	url = https://github.com/colonyops/hive
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = hive-tui-bin
 	conflicts = hive-tui
 	conflicts = hive-bin
 	options = !debug
-	source_x86_64 = hive-tui-bin-0.76.0-x86_64.tar.gz::https://github.com/colonyops/hive/releases/download/v0.76.0/hive_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = aad45687e8585c29e14274cd285edb40b7b4d1f0b5d6df62095d2ce7a779b6ff
-	source_aarch64 = hive-tui-bin-0.76.0-aarch64.tar.gz::https://github.com/colonyops/hive/releases/download/v0.76.0/hive_Linux_arm64.tar.gz
-	sha256sums_aarch64 = b8035e3f739a567a040d374bd4d3d48e6b7e9d7cb332cb279b09f796b1287456
+	source_x86_64 = hive-tui-bin-0.77.0-x86_64.tar.gz::https://github.com/colonyops/hive/releases/download/v0.77.0/hive_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 05256659ad7ae7fa8437e20662c36730d3bd3eb21bd8e54c785370de81a42380
+	source_aarch64 = hive-tui-bin-0.77.0-aarch64.tar.gz::https://github.com/colonyops/hive/releases/download/v0.77.0/hive_Linux_arm64.tar.gz
+	sha256sums_aarch64 = 054afb73967829c7680aa190d2710f7ecf744f51a2ac7140646126481fee2e14
 
 pkgname = hive-tui-bin
