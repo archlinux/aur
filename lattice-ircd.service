@@ -1,0 +1,66 @@
+[Unit]
+Description=Lattice post-quantum IRC server
+Documentation=file:/usr/share/doc/lattice-ircd/README.md
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/lattice-ircd/ircd.toml
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=lattice-ircd
+Group=lattice-ircd
+ExecStart=/usr/bin/lattice-ircd --config /etc/lattice-ircd/ircd.toml
+Restart=on-failure
+RestartSec=2s
+TimeoutStopSec=15s
+KillMode=control-group
+
+# Logs go to the journal. The server never logs message bodies or credentials.
+Environment="RUST_LOG=ircd=info,ircd_core=info"
+
+# The server binds an unprivileged port (6697 by default). To bind a port below
+# 1024, add both lines below with CAP_NET_BIND_SERVICE and keep everything else.
+CapabilityBoundingSet=
+AmbientCapabilities=
+NoNewPrivileges=true
+UMask=0077
+
+# The server only reads configuration and certificate material; it writes no
+# files. Keep the CA private key off this host.
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/etc/lattice-ircd
+PrivateTmp=true
+PrivateDevices=true
+# If a CA private key is present, make it unreadable to the service:
+# InaccessiblePaths=/etc/lattice-ircd/ca-key.pem
+
+# Kernel and process surface.
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+ProtectProc=invisible
+ProcSubset=pid
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+
+# Listeners only: no DNS, no outbound connections. AF_UNIX is kept for the
+# C library's local service lookups; remove it if your build never needs it.
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+LimitNOFILE=65536
+TasksMax=4096
+
+[Install]
+WantedBy=multi-user.target
