@@ -3,7 +3,7 @@
 
 _pkgname=dartotsu
 pkgname=${_pkgname}-bin
-pkgver=1.2.1
+pkgver=1.2.2
 pkgrel=1
 pkgdesc='Anilist client for anime and manga'
 arch=('x86_64')
@@ -34,10 +34,8 @@ source=(
   "LICENSE-${pkgver}.md::https://raw.githubusercontent.com/aayush2622/Dartotsu/v${pkgver}/LICENSE.md"
 )
 noextract=("${_appimage}")
-sha256sums=(
-  '01b6a8d0e6639d19b90b0b3e7e23a71143202455f224e42e3a56b6c07cd2e76a'
-  '80cfe7f4e358a7dfa38f1697330303055a641c5ddd2973f63e508e06b5d367a1'
-)
+sha256sums=('cd21499726151a5ef5b0d56beaa35038abac8e47459614f052d2353ec6298ffb'
+            '80cfe7f4e358a7dfa38f1697330303055a641c5ddd2973f63e508e06b5d367a1')
 
 prepare() {
   chmod +x "${_appimage}"
