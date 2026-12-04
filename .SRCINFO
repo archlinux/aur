@@ -1,6 +1,6 @@
 pkgbase = nsky-protondrive-client-bin
 	pkgdesc = Unofficial Proton Drive command-line client with bidirectional folder sync
-	pkgver = 0.4.1
+	pkgver = 0.4.2
 	pkgrel = 1
 	url = https://github.com/NSky/protondrive-client
 	install = nsky-protondrive-client-bin.install
@@ -17,9 +17,9 @@ pkgbase = nsky-protondrive-client-bin
 	conflicts = nsky-protondrive-client
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/NSky/protondrive-client/releases/download/v0.4.1/protondrive-0.4.1-linux-x64.tar.gz
-	sha256sums_x86_64 = bdc57d04c34d3c5251a587bad232d30d68060cc69669ab4cdb971cba4941b77a
-	source_aarch64 = https://github.com/NSky/protondrive-client/releases/download/v0.4.1/protondrive-0.4.1-linux-arm64.tar.gz
-	sha256sums_aarch64 = 45c28f8396a4d7225afa0e4ad573e7f48956fe272db16391080ae53ed661fdd9
+	source_x86_64 = https://github.com/NSky/protondrive-client/releases/download/v0.4.2/protondrive-0.4.2-linux-x64.tar.gz
+	sha256sums_x86_64 = d0f18370589d3b4e8419295fb96efa9bc1e8ca0e6d9032640277a14693f50bee
+	source_aarch64 = https://github.com/NSky/protondrive-client/releases/download/v0.4.2/protondrive-0.4.2-linux-arm64.tar.gz
+	sha256sums_aarch64 = db0bd4313d32f532c11864bb714740d0f3416e73fce99f970ba52de6ed7611aa
 
 pkgname = nsky-protondrive-client-bin
