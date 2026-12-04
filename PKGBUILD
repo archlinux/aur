@@ -1,14 +1,14 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=MsDataHub
-_pkgver=1.12.1
+_pkgver=1.14.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
 pkgdesc="Mass Spectrometry Data on ExperimentHub"
 arch=(any)
 url="https://bioconductor.org/packages/$_pkgname"
-license=('Artistic-2.0')
+license=('GPL-3.0-only')
 depends=(
   r-experimenthub
 )
@@ -28,8 +28,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('72cf72480c643e9ab0d98b6f57854291')
-b2sums=('acf14d719b0fda11581858db93fd702a7309ce4b2351a9850aa808d9aefa4552d43be2fea1ea2e4aa5d7e233aa0261fbfda9932a258dee602857a6096849f4a9')
+md5sums=('14fe6b205ea48ab166ff39f1eccd8ea6')
+b2sums=('732107f4b9f2b0bf996c64462373997cf9f57b2e3d33a12cbb97462672070140e56b4b9a48fd5838954a17fcb363ce8b667040a89db2cf409e6700b83f2638f6')
 
 build() {
   mkdir build
