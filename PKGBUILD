@@ -1,7 +1,7 @@
 # Maintainer: Carlos Aznarán <caznaranl@uni.pe>
 # Contributor: Dušan Simić <dusan.simic1810@gmail.com>
 pkgname=slidev-cli
-pkgver=53.2.0
+pkgver=53.2.1
 pkgrel=1
 pkgdesc='Presentation Slides for Developers'
 arch=(any)
@@ -10,7 +10,7 @@ license=(MIT)
 depends=(nodejs)
 makedepends=(npm)
 source=(https://registry.npmjs.org/@slidev/cli/-/cli-$pkgver.tgz)
-sha512sums=('3fda5305127be4d7cae1743a81a85813eb7b424cbd37dd31de8602a099afef0cfbcecbf3c4673afde023d78ef8e700fe5def73b1e2f0871d91ac61c1c861ea25')
+sha512sums=('ada412f81e32dddbf1f183f835bfb56d9588e2b7859ef9fe5924dae0369406c176afbc26c511fe91aa9f39666af8fa45e58ce1b0b03038c3bc249da2553b2130')
 
 package() {
   npm i -g --prefix "$pkgdir/usr" "cli-$pkgver.tgz"
