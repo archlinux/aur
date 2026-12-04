@@ -1,6 +1,11 @@
 post_install() {
     echo "==> Enabling Meowrch optimizations..."
     
+    # Включаем мониторинг смены часового пояса
+    systemctl enable meowrch-iw-set-regdomain.path
+    # Сервис завершается с ошибкой, если у часового пояса нет своей страны - это нормально
+    systemctl start meowrch-iw-set-regdomain.service || true
+
     # Включаем и запускаем сервис оптимизаций
     systemctl enable meowrch-optimizations.service
     systemctl start meowrch-optimizations.service
@@ -9,16 +14,16 @@ post_install() {
     systemctl enable pci-latency.service
     systemctl start pci-latency.service
     
-    # Включаем и запускаем ZRAM
-    systemctl enable systemd-zram-setup@zram0.service
+    # Запускаем ZRAM. Устройство создаётся генератором zram-generator, у его
+    # юнита нет секции [Install], поэтому "enable" для него ничего не делает
     systemctl start systemd-zram-setup@zram0.service
     
     # Настраиваем earlyoom (только если стандартный файл не изменён)
-    if [ ! -f /etc/default/earlyoom.pacnew ] && [ -f /etc/default/earlyoom.meowrch ]; then
-        if cmp -s /etc/default/earlyoom /etc/default/earlyoom.meowrch; then
+    if [ ! -f /etc/default/earlyoom.pacnew ] && [ -f /etc/default/earlyoom-meowrch ]; then
+        if cmp -s /etc/default/earlyoom /etc/default/earlyoom-meowrch; then
             echo "==> Earlyoom already configured with Meowrch settings"
         else
-            cp /etc/default/earlyoom.meowrch /etc/default/earlyoom
+            cp /etc/default/earlyoom-meowrch /etc/default/earlyoom
             echo "==> Applied Meowrch earlyoom configuration"
         fi
     fi
@@ -26,6 +31,17 @@ post_install() {
     # Включаем и запускаем earlyoom
     systemctl enable earlyoom.service
     systemctl start earlyoom.service
+
+    # Включаем ananicy-cpp если установлен
+    if command -v ananicy-cpp &> /dev/null; then
+        systemctl enable ananicy-cpp.service
+        systemctl start ananicy-cpp.service 2>/dev/null || true
+        echo "==> ananicy-cpp service enabled"
+    else
+        echo "==> Optional: Install ananicy-cpp for automatic process priority management"
+        echo "    yay -S ananicy-cpp cachyos-ananicy-rules"
+        echo "    sudo systemctl enable --now ananicy-cpp.service"
+    fi
     
     # Перезагружаем udev правила
     udevadm control --reload-rules
@@ -33,11 +49,6 @@ post_install() {
     
     # Применяем sysctl параметры
     sysctl --system
-    
-    # Компилируем dconf базу данных
-    echo "==> Compiling dconf database..."
-    dconf update
-    echo "==> Applied Meowrch dconf settings (Cinnamon defaults)"
 
     # Оптимизация загрузки системы
     echo "==> Optimizing system boot performance..."
@@ -74,6 +85,12 @@ pre_remove() {
     
     systemctl stop pci-latency.service
     systemctl disable pci-latency.service
+
+    systemctl stop meowrch-iw-set-regdomain.path
+    systemctl disable meowrch-iw-set-regdomain.path
+
+    systemctl stop ananicy-cpp.service 2>/dev/null || true
+    systemctl disable ananicy-cpp.service 2>/dev/null || true
     
     systemctl stop systemd-zram-setup@zram0.service
     systemctl disable systemd-zram-setup@zram0.service
@@ -93,15 +110,3 @@ pre_remove() {
     echo "==> Reboot is recommended to fully revert all changes."
 }
 
-post_remove() {
-    echo "==> Cleaning up dconf settings..."
-    
-    # Удаляем скомпилированную базу данных
-    rm -f /etc/dconf/db/meowrch
-    
-    # Перекомпилируем dconf без наших настроек
-    dconf update
-    
-    echo "==> Meowrch dconf settings removed."
-    echo "==> Note: User-specific settings in ~/.config/dconf/user are preserved."
-}
