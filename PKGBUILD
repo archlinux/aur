@@ -2,7 +2,7 @@
 # Maintainer: Julien Virey <julien.virey+aur@gmail.com>
 
 pkgname=penguin-mail-bin
-pkgver=1.0.12
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Mail and calendar for Linux (prebuilt binaries from the GitHub release)"
 arch=('x86_64')
@@ -16,7 +16,7 @@ optdepends=('gnome-shell-extension-appindicator: tray icon on GNOME Shell'
 options=('!debug')
 
 source=("penguin-mail-$pkgver-1-x86_64.pkg.tar.zst::https://github.com/c9dev/penguin-mail/releases/download/v$pkgver/penguin-mail-$pkgver-1-x86_64.pkg.tar.zst")
-sha256sums=('af1d966941119b4d5bf35cab18372b8019a87f25f1771db01809aab921ae56d2')
+sha256sums=('c55f2996e5b461d8f21fb92d3f0a65296c862b0b20565d13a128dbcb397b107b')
 
 package() {
     # The download is already a pacman package tree; lift its files
