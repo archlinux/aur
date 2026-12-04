@@ -1,7 +1,7 @@
 pkgbase = fcitx5-qingjian-bin
 	pkgdesc = 青简输入法 Linux/Fcitx5 官方支持版（Rust Server + Fcitx5 插件 + 离线数据模型）
-	pkgver = 0.3.4
-	pkgrel = 2
+	pkgver = 0.4.0
+	pkgrel = 1
 	url = https://qingjian.app
 	install = fcitx5-qingjian.install
 	arch = x86_64
@@ -14,12 +14,12 @@ pkgbase = fcitx5-qingjian-bin
 	depends = fcitx5-gtk
 	depends = fcitx5-qt
 	depends = fcitx5-configtool
-	provides = fcitx5-qingjian=0.3.4
+	provides = fcitx5-qingjian=0.4.0
 	conflicts = fcitx5-qingjian
 	options = !strip
-	source = fcitx5-qingjian-0.3.4.tar.gz::https://github.com/qingjian-team/qingjian/releases/download/v0.3.4/qingjian-0.3.4-linux-x86_64.tar.gz
+	source = fcitx5-qingjian-0.4.0.tar.gz::https://github.com/qingjian-team/qingjian/releases/download/v0.4.0/qingjian-0.4.0-linux-x86_64.tar.gz
 	source = qingjian-server.service
-	sha256sums = 363371f48e988356b2fab8bc38cd3c04188a25cc475fd7e78401e7dccc9cb069
+	sha256sums = 8f445f571b70524dc6d1decedce90aada7d17206fa84c35494e4e98d33aa0fc3
 	sha256sums = b543cdc876b02e14602fb84399afbcd1a57add840b10d8b1ce532099ad8b3516
 
 pkgname = fcitx5-qingjian-bin
