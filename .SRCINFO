@@ -1,7 +1,7 @@
 pkgbase = atrust-bin
 	pkgdesc = Sangfor ssl sdp client.
 	pkgver = 2.5.16.41
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.sangfor.com/
 	arch = x86_64
 	license = LicenseRef-unknown

@@ -5,7 +5,7 @@ _vendor=sangfor
 _debname="cn.com.${_vendor}.${pkgname%-bin}"
 pkgver=2.5.16.41
 _electronversion=9
-pkgrel=1
+pkgrel=2
 pkgdesc="Sangfor ssl sdp client."
 arch=('x86_64')
 url="https://www.sangfor.com/"
@@ -106,6 +106,7 @@ package() {
 	EOF
 	install -Dm644 /dev/stdin "${pkgdir}/usr/lib/systemd/system/${_pkgname}Daemon.service.d/10-arch.conf" <<-'EOF'
 		[Service]
+		Environment="LD_PRELOAD=/usr/share/sangfor/aTrust/resources/bin/libcurl.so"
 		KillMode=control-group
 		TimeoutStopSec=30s
 	EOF
