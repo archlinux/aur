@@ -2,7 +2,7 @@
 pkgname=stoat-desktop-git
 _pkgname=Stoat
 _debname="chat.stoat.${_pkgname}Desktop"
-pkgver=1.6.0.r0.g86ab98a
+pkgver=1.6.0.r1.g3cda890
 _electronversion=44
 _nodeversion=26
 pkgrel=1
@@ -26,6 +26,7 @@ makedepends=(
 	'zip'
 	'pnpm'
 	'nvm'
+	'imagemagick'
 )
 source=(
 	"${pkgname%-git}.git::git+${_ghurl}.git"
@@ -128,7 +129,7 @@ _use_local_electron_for_forge() {
 	done
 }
 _generate_icons() {
-	local _src="$(_get_project_dir)/assets/desktop/icon.png" _s _max _last=0 _sizes=()
+	local _src="$(_get_project_dir)/assets/desktop/icon@3x.png" _s _max _last=0 _sizes=()
 	_max=$(magick identify -format '%[fx:min(w,h)]' "${_src}") || return 1
 	for (( _s=16; _s<=_max; _s*=2 )); do
 		_sizes+=("$_s"); _last=$_s; (( _s<=64 && _s*3/2<=_max )) && { _sizes+=("$((_s*3/2))"); _last=$((_s*3/2)); }

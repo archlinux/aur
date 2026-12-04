@@ -1,6 +1,6 @@
 pkgbase = stoat-desktop-git
 	pkgdesc = Stoat for Desktop.
-	pkgver = 1.6.0.r0.g86ab98a
+	pkgver = 1.6.0.r1.g3cda890
 	pkgrel = 1
 	url = https://stoat.chat/
 	arch = aarch64
@@ -11,6 +11,7 @@ pkgbase = stoat-desktop-git
 	makedepends = zip
 	makedepends = pnpm
 	makedepends = nvm
+	makedepends = imagemagick
 	depends = electron44
 	depends = libpipewire
 	provides = stoat-desktop=1.6.0
