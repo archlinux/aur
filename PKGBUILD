@@ -17,7 +17,7 @@ depends=(
 	'ffmpeg'
 )
 source=("${pkgname%-bin}-${pkgver}.deb::${_ghurl}/releases/download/v${pkgver}/${_rpmname}-linux-amd64.deb")
-sha256sums=('871d0a28cf9078fb7221514b56675d145fff23247286568d2b7e95e3fcaec95d')
+sha256sums=('cee5d89f81714c652cddc69c1126fa075833af0574419c04794aca810c008ddf')
 _install_icons() {
 	local _s="${1:-$srcdir}" _n="${pkgname%-bin}" _i _e _z
 	while IFS= read -r -d '' _i; do
