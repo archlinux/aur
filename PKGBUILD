@@ -6,14 +6,14 @@ pkgver=0.1.5
 pkgrel=1
 pkgdesc="Turn websites into desktop apps with their own window, icon and login"
 arch=('x86_64')
-url="https://github.com/Natetronn/penates"
+url="https://github.com/natetronn/penates"
 license=('MIT')
 depends=('webkit2gtk-4.1' 'gtk3' 'libayatana-appindicator')
 optdepends=('xdg-utils: open links and downloads in your browser')
 provides=('penates')
 conflicts=('penates')
 options=('!debug')   # prebuilt binaries: a debug package would be empty
-source=("https://github.com/Natetronn/penates/releases/download/v${pkgver}/penates-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
+source=("https://github.com/natetronn/penates/releases/download/v${pkgver}/penates-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 sha256sums=('56e298c32d1dc50378f9912ac3c3c5c5dec0847f1062c3e60a0adfeda2806a5f')
 
 package() {

@@ -2,7 +2,7 @@ pkgbase = penates-bin
 	pkgdesc = Turn websites into desktop apps with their own window, icon and login
 	pkgver = 0.1.5
 	pkgrel = 1
-	url = https://github.com/Natetronn/penates
+	url = https://github.com/natetronn/penates
 	arch = x86_64
 	license = MIT
 	depends = webkit2gtk-4.1
@@ -12,7 +12,7 @@ pkgbase = penates-bin
 	provides = penates
 	conflicts = penates
 	options = !debug
-	source = https://github.com/Natetronn/penates/releases/download/v0.1.5/penates-0.1.5-x86_64-unknown-linux-gnu.tar.gz
+	source = https://github.com/natetronn/penates/releases/download/v0.1.5/penates-0.1.5-x86_64-unknown-linux-gnu.tar.gz
 	sha256sums = 56e298c32d1dc50378f9912ac3c3c5c5dec0847f1062c3e60a0adfeda2806a5f
 
 pkgname = penates-bin
