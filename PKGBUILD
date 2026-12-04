@@ -8,7 +8,7 @@ pkgname=revng-bin
 # version carries them: a pacman-comparable timestamp first, the build id after.
 # The source URL is derived from the build id, so one variable identifies the
 # payload and a published version can never resolve to a different archive.
-pkgver=0.1.1796124871.ge1895c07ce6884b469036df7a8fe84b596ec0f1b
+pkgver=0.1.1796301769.gb361ca9aa6bebf7cbdd151ed71126ddf474bf908
 pkgrel=1
 pkgdesc="Binary analysis framework and decompiler based on LLVM and QEMU"
 arch=('x86_64')
@@ -43,7 +43,7 @@ latestver() {
 }
 
 source=("revng-${pkgver}.tar.xz::https://rev.ng/downloads/revng-distributable/none_${pkgver##*.g}.tar.xz")
-sha256sums=('a4457a207c1d42d9c93afd7fd2774ab4b65fb99fc7302ef024e27f92b62472a7')
+sha256sums=('325e7c701d51a513ac613c73e8fb5fe8552cb6788b40189fc4e080f5e31b1123')
 
 prepare() {
     local tree="${srcdir}/revng-public-demo"
