@@ -12,12 +12,15 @@ _commit='2e450ae41c67e940f1d7bf35a9ae3e3113ee0bcb'
 pkgname=python-modelscope-hub-git
 _name=modelscope_hub
 pkgver=0.7.2.r245.g2e450ae
-pkgrel=1
+pkgrel=3
 pkgdesc='The official Python client to connect with ModelScope Hub (git version)'
 arch=('any')
 url='https://github.com/modelscope/modelscope_hub'
 license=('Apache-2.0')
-provides=('python-modelscope-hub')
+# Versioned provide: python-modelscope depends on modelscope-hub>=0.7.0 and
+# the injected -git artifact must satisfy that floor inside the chroot. The
+# number mirrors src/modelscope_hub/version.py (pre_build keeps it in sync).
+provides=('python-modelscope-hub=0.7.2')
 conflicts=('python-modelscope-hub')
 depends=(
   'python'

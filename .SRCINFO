@@ -1,7 +1,7 @@
 pkgbase = python-modelscope-hub-git
 	pkgdesc = The official Python client to connect with ModelScope Hub (git version)
 	pkgver = 0.7.2.r245.g2e450ae
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/modelscope/modelscope_hub
 	arch = any
 	license = Apache-2.0
@@ -16,7 +16,7 @@ pkgbase = python-modelscope-hub-git
 	depends = python-requests>=2.28
 	depends = python-tqdm>=4.64.0
 	depends = python-urllib3>=1.26
-	provides = python-modelscope-hub
+	provides = python-modelscope-hub=0.7.2
 	conflicts = python-modelscope-hub
 	source = modelscope_hub::git+https://github.com/modelscope/modelscope_hub.git#commit=2e450ae41c67e940f1d7bf35a9ae3e3113ee0bcb
 	b2sums = SKIP
