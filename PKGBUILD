@@ -5,7 +5,7 @@ _pkgname=surge
 pkgname=${_pkgname}-bin
 pkgdesc="An open-source terminal (TUI) download manager"
 
-pkgver=0.13.0
+pkgver=0.13.1
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -24,9 +24,9 @@ conflicts=("${_pkgname}")
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_linux_${_barch[0]}.tar.gz")
 source_i686=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_linux_${_barch[1]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[2]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_linux_${_barch[2]}.tar.gz")
-sha256sums_x86_64=('129d5f01b77b86b185e41754e319086a7b334c20eee080ab342d9db4004e2fea')
-sha256sums_i686=('16d70232ce59844498a7c061529f8df7c13c6277841ff06257850a0ad1764e61')
-sha256sums_aarch64=('30c795112c44107ba9511ec936cb59495c4198d2e9c619d86e71b333d1f34326')
+sha256sums_x86_64=('a050169ebb42994213caed0a3095c85b9c7853ebaf3823ff70c79328388c48f4')
+sha256sums_i686=('cf90524f058d6d90b56ce93fb8a726c8deef3c126085dc1b271f1233748dabcc')
+sha256sums_aarch64=('634f47c14aa9fb5e905f8c224468692ede9c6120a73f5bb0815767f892c2a0be')
 
 
 package() {

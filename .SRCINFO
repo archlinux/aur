@@ -1,6 +1,6 @@
 pkgbase = surge-bin
 	pkgdesc = An open-source terminal (TUI) download manager
-	pkgver = 0.13.0
+	pkgver = 0.13.1
 	pkgrel = 1
 	url = https://github.com/SurgeDM/surge
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = surge-bin
 	depends = glibc
 	provides = surge
 	conflicts = surge
-	source_x86_64 = surge-x86_64-0.13.0.tgz::https://github.com/SurgeDM/surge/releases/download/v0.13.0/surge_0.13.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 129d5f01b77b86b185e41754e319086a7b334c20eee080ab342d9db4004e2fea
-	source_i686 = surge-i686-0.13.0.tgz::https://github.com/SurgeDM/surge/releases/download/v0.13.0/surge_0.13.0_linux_386.tar.gz
-	sha256sums_i686 = 16d70232ce59844498a7c061529f8df7c13c6277841ff06257850a0ad1764e61
-	source_aarch64 = surge-aarch64-0.13.0.tgz::https://github.com/SurgeDM/surge/releases/download/v0.13.0/surge_0.13.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 30c795112c44107ba9511ec936cb59495c4198d2e9c619d86e71b333d1f34326
+	source_x86_64 = surge-x86_64-0.13.1.tgz::https://github.com/SurgeDM/surge/releases/download/v0.13.1/surge_0.13.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = a050169ebb42994213caed0a3095c85b9c7853ebaf3823ff70c79328388c48f4
+	source_i686 = surge-i686-0.13.1.tgz::https://github.com/SurgeDM/surge/releases/download/v0.13.1/surge_0.13.1_linux_386.tar.gz
+	sha256sums_i686 = cf90524f058d6d90b56ce93fb8a726c8deef3c126085dc1b271f1233748dabcc
+	source_aarch64 = surge-aarch64-0.13.1.tgz::https://github.com/SurgeDM/surge/releases/download/v0.13.1/surge_0.13.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = 634f47c14aa9fb5e905f8c224468692ede9c6120a73f5bb0815767f892c2a0be
 
 pkgname = surge-bin
