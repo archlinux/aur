@@ -1,6 +1,6 @@
 # Maintainer: VELA <https://github.com/lucannez64/VELA>
 pkgname=vela-desktop-bin
-pkgver=0.1.1030
+pkgver=0.1.1042
 pkgrel=1
 pkgdesc="Passwordless, zero-knowledge vault desktop app (prebuilt binary)"
 arch=('x86_64')
@@ -18,7 +18,7 @@ conflicts=('vela-desktop')
 # useless and the split -debug package would only contain junk.
 options=('!strip' '!debug')
 source_x86_64=("VELA_${pkgver}_amd64.deb::${url}/releases/download/desktop-v${pkgver}/VELA_${pkgver}_amd64.deb")
-sha256sums_x86_64=('bcce5230da7c343855e703cb58a5a940a3203c2f16432af435508f51d8f3cc74')
+sha256sums_x86_64=('b4e7c177bef793659e1c4389340d126949f9fa9a68e065dea7b4cc8dbb6cfaf9')
 
 package() {
   ar x "VELA_${pkgver}_amd64.deb"
