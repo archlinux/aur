@@ -2,7 +2,7 @@
 
 pkgname=python-sigfig
 _name=${pkgname#python-}
-pkgver=1.4.0
+pkgver=1.4.1
 pkgrel=1
 pkgdesc="Python library for rounding numbers (with expected results)"
 provides=(${pkgname})
@@ -21,7 +21,7 @@ makedepends=(
     'python-wheel')
 license=('MIT')
 source=("${_name}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
-sha256sums=('ea818f83bffa2ee4d1dce7d4afcfddc03a9214b8aa952be4ad47b4996eba8e70')
+sha256sums=('073e5cb9d23c3504e022b337d8a018cffb34f2bf451a123de66c34df9d200d20')
 
 build() {
     cd "${srcdir}/${_name}-${pkgver}"
