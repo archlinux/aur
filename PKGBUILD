@@ -1,6 +1,6 @@
 # Maintainer: Carlos Aznarán <caznaranl@uni.pe>
 pkgname=libnpy
-pkgver=1.0.1
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="C++ library for reading and writing of numpy's .npy files"
 url="https://github.com/llohse/${pkgname}"
@@ -9,7 +9,7 @@ license=(MIT)
 depends=()
 checkdepends=(meson cmake catch2-v2 python-numpy)
 source=(${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('faeff4f620025f1f5358498dcfb2eed97aa27ece2a9ee323d177d1dce149d029e0cb0d4a9b5b356027c651ab591e7bd75aa09b6c079b851c27444183e95ff16b')
+sha512sums=('e5560fbba4ea0c6daf8573d8b4f1b6bac93f621c664e46d36f3261d56e18f54a28747a2e5a1cb984b415d3fa7c24454fff353ffc97ff125e6a6c2dd914adbe20')
 
 check() {
   cd ${pkgname}-${pkgver}
