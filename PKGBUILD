@@ -1,7 +1,7 @@
 # Maintainer: TheMrAhmad <https://github.com/AtomicError>
 pkgname=whisper-desktop-bin
-pkgver=3.1.0
-pkgrel=2
+pkgver=3.1.1
+pkgrel=1
 pkgdesc="High-performance native desktop studio for local speech-to-text, subtitle translation, and video hardsubbing"
 arch=('x86_64' 'aarch64')
 url="https://github.com/AtomicError/whisper-desktop"
@@ -29,10 +29,10 @@ source=("LICENSE-v${pkgver}::https://raw.githubusercontent.com/AtomicError/whisp
 sha256sums=('37f60e97a2677fe8cc2ad83fd4576decb90675c0fe189598450677bf5820e53a')
 
 source_x86_64=("https://github.com/AtomicError/whisper-desktop/releases/download/v${pkgver}/WhisperDesktop_${pkgver}_amd64.deb")
-sha256sums_x86_64=('8e0b039d1d5d003fe459826a1806383cb30cac2bef5957975c2e3bf43516e431')
+sha256sums_x86_64=('7446d61c8333d4f9d38c76d88c6d2086500f8125126f8314fd67515f827b0c62')
 
 source_aarch64=("https://github.com/AtomicError/whisper-desktop/releases/download/v${pkgver}/WhisperDesktop_${pkgver}_arm64.deb")
-sha256sums_aarch64=('ffddda58a084ba1cbddb452ddc074dd141d180462ce6e463de74309777fa81d3')
+sha256sums_aarch64=('9b64d143efa0c247b36bf23f22790be993bfffdb94d198abf5d09a902bda54fc')
 
 package() {
   cd "$srcdir"
