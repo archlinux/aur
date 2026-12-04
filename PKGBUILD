@@ -2,7 +2,7 @@
 # Maintainer: BUR4KBEY <rectfc@gmail.com>
 
 pkgname='shelf-cli-bin'
-pkgver=0.4.1
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='CLI for shelf, publish HTML pages and docs and get a link back'
 url='https://github.com/BUR4KBEY/shelf'
@@ -12,13 +12,13 @@ provides=('shelf')
 conflicts=('shelf-bin' 'shelf-git')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/BUR4KBEY/shelf/releases/download/v${pkgver}/shelf_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('2c5dccc7486e8659efefc1d1e2b2b41bd54e28f66331bafc60017360fa420993')
+sha256sums_aarch64=('0d3703eb10d73b88d6112e482caaf4fbc8d3f41d0665b79d0a42af1723bf197b')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/BUR4KBEY/shelf/releases/download/v${pkgver}/shelf_${pkgver}_linux_armv7.tar.gz")
-sha256sums_armv7h=('51e620cefe0b6ef8c3c89703f015b30f42863085032129e73454cff32c2eac78')
+sha256sums_armv7h=('cced913999bfe50fa17c9c980742450192cca897289f0381359fad9bd0e4a19e')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/BUR4KBEY/shelf/releases/download/v${pkgver}/shelf_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('4612082613edb647545627d973f18a715e4d86fc4912e656392d4c17fef0f868')
+sha256sums_x86_64=('f948ed0e9b4763e2b72797b12e1b8fe35a906599d4f9e54c59aa9421e88fca30')
 
 package() {
   install -Dm755 "./shelf" "${pkgdir}/usr/bin/shelf"
