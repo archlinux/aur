@@ -1,4 +1,38 @@
+_spaceship_dir=/usr/lib/spaceship-prompt
+
+_clean_zwc() {
+  find "$_spaceship_dir" -name '*.zwc' -type f -delete 2>/dev/null
+  return 0
+}
+
 post_install() {
-  echo "Add this line to your .zshrc to enable spaceship:
-  source /usr/lib/spaceship-prompt/spaceship.zsh"
+  cat <<EOF
+==> To enable Spaceship, add this line to your ~/.zshrc:
+      source ${_spaceship_dir}/spaceship.zsh
+EOF
+}
+
+post_upgrade() {
+  _clean_zwc
+
+  if [ "$(vercmp "$2" 4.22.7-2)" -lt 0 ]; then
+    cat <<EOF
+==> IMPORTANT: this package no longer installs
+      /usr/local/share/zsh/site-functions/prompt_spaceship_setup
+
+    If your ~/.zshrc has these lines:
+      autoload -U promptinit; promptinit
+      prompt spaceship
+
+    replace them with:
+      source ${_spaceship_dir}/spaceship.zsh
+
+    If you already use 'source', you don't need to change anything.
+    More info: https://github.com/spaceship-prompt/spaceship-prompt/issues/1345
+EOF
+  fi
+}
+
+pre_remove() {
+  _clean_zwc
 }

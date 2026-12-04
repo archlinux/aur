@@ -5,34 +5,30 @@
 
 pkgname=spaceship-prompt
 pkgver=4.22.7
-pkgrel=1
+pkgrel=2
 pkgdesc="A Zsh prompt for Astronauts"
 arch=('any')
 url="https://spaceship-prompt.sh/"
 license=('MIT')
 depends=('zsh')
-makedepends=('git')
-provides=('spaceship-zsh-theme' 'spaceship-prompt')
+provides=('spaceship-zsh-theme')
 install="${pkgname}.install"
 source=("$pkgname-$pkgver.tar.gz::https://github.com/${pkgname}/${pkgname}/archive/v${pkgver}.tar.gz"
         "$pkgname.install")
 sha256sums=('e95d059da22c0bcf0f9543acb0077c361b70d43aceba0df5773681523461de87'
-            '9fb9218c6498c040461d8d7aa416b2eb9241317b5606e74d1ec1caed0709aaf4')
+            '31528583248ee4bb49866b2aebbe966e002290cdf011a35446538190c937331d')
 
 package() {
     cd "${srcdir}/${pkgname}-${pkgver}"
 
-    install -D -m644 LICENSE.md "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
-    install -D -m644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
-    find docs -type f -exec install -D -m644 {} "${pkgdir}/usr/share/doc/${pkgname}/{}" \;
+    local _dest="${pkgdir}/usr/lib/${pkgname}"
 
-    find lib -type f -exec install -D -m644 {} "${pkgdir}/usr/lib/${pkgname}/{}" \;
-    find scripts -type f -exec install -D -m644 {} "${pkgdir}/usr/lib/${pkgname}/{}" \;
-    find sections -type f -exec install -D -m644 {} "${pkgdir}/usr/lib/${pkgname}/{}" \;
-    install -D -m644 spaceship.zsh "${pkgdir}/usr/lib/${pkgname}/spaceship.zsh"
-    install -D -m644 async.zsh "${pkgdir}/usr/lib/${pkgname}/async.zsh"
-    ln -s spaceship.zsh "${pkgdir}/usr/lib/${pkgname}/spaceship.zsh-theme"
+    install -Dm644 spaceship.zsh "${_dest}/spaceship.zsh"
+    install -Dm644 async.zsh     "${_dest}/async.zsh"
+    find lib sections -type f -exec install -Dm644 {} "${_dest}/{}" \;
 
-    install -d "${pkgdir}/usr/local/share/zsh/site-functions/"
-    ln -s "/usr/lib/${pkgname}/spaceship.zsh" "${pkgdir}/usr/local/share/zsh/site-functions/prompt_spaceship_setup"
+    ln -s spaceship.zsh "${_dest}/spaceship.zsh-theme"
+
+    install -Dm644 LICENSE.md "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+    install -Dm644 README.md  "${pkgdir}/usr/share/doc/${pkgname}/README.md"
 }
