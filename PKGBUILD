@@ -12,7 +12,7 @@ _tvver=0.29.2+rocm10.2.0
 _taver=2.11.1+rocm10.2.0
 _tritonver=3.9.0+git0a6e13e6.rocm10.2.0
 pkgver=2.15.0
-pkgrel=2
+pkgrel=4
 pkgdesc='AMD prebuilt PyTorch 2.15.0 + ROCm 10.2 with gfx90a (MI210) kernels'
 arch=('x86_64')
 url='https://repo.amd.com/rocm/'
@@ -21,11 +21,10 @@ depends=(
   # Wheels are ABI-specific (currently cp314, see _pyabi); do not allow
   # installing under a Python whose C ABI cannot load the bundled extension.
   'python>=3.14'
-  # Use the official ROCm 10.2 meta package (provides all /opt/rocm libs the
-  # wheels need). AUR's rocm-gfx90a-bin provides the same names, so either
-  # satisfies this dep; using the official name lets lilac's official-only
-  # chroot resolve it.
-  'rocm-hip-sdk>=10.2'
+  # Custom gfx90a ROCm stack (AMD's gfx90a-only binary distribution). The
+  # wheels link against libs only it provides (libhipfile.so.0 etc.); the
+  # generic official rocm-hip-sdk is NOT a substitute.
+  'rocm-gfx90a-bin>=10.2'
   'python-filelock'
   'python-typing_extensions'
   'python-setuptools'
