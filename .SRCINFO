@@ -1,6 +1,6 @@
 pkgbase = opal-media-player
 	pkgdesc = Play everything — media player, universal search, torrent streaming, local AI, one native binary
-	pkgver = 0.9.8
+	pkgver = 0.9.9
 	pkgrel = 1
 	url = https://github.com/debpalash/Opal
 	arch = x86_64
@@ -16,11 +16,11 @@ pkgbase = opal-media-player
 	depends = curl
 	depends = ffmpeg
 	depends = libwebp
+	depends = python
 	optdepends = yt-dlp: YouTube playback and downloads
 	optdepends = streamlink: live stream resolution
 	optdepends = onnxruntime: OCR bubble detection
-	optdepends = python: voice helper scripts (STT/TTS servers)
-	source = Opal-0.9.8.tar.gz::https://github.com/debpalash/Opal/archive/refs/tags/v0.9.8.tar.gz
-	sha256sums = 71f59372c9de2f63b024eda54f097280916c6b46d280bce8095a7afb4cf65414
+	source = Opal-0.9.9.tar.gz::https://github.com/debpalash/Opal/archive/refs/tags/v0.9.9.tar.gz
+	sha256sums = b83a53d9139421c26fb7ce32ac6c457907c721c431013d711b6c2804e683b62e
 
 pkgname = opal-media-player
