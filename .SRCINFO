@@ -1,6 +1,6 @@
 pkgbase = codepilot-bin
 	pkgdesc = Multi-model AI agent desktop client (prebuilt binary)
-	pkgver = 0.70.0
+	pkgver = 0.70.1
 	pkgrel = 1
 	url = https://github.com/op7418/CodePilot
 	arch = x86_64
@@ -38,17 +38,17 @@ pkgbase = codepilot-bin
 	depends = util-linux-libs
 	depends = xdg-utils
 	optdepends = org.freedesktop.secrets: secret storage backend
-	provides = codepilot=0.70.0
+	provides = codepilot=0.70.1
 	conflicts = codepilot
 	conflicts = codepilot-appimage
-	noextract = CodePilot-0.70.0-amd64.deb
-	noextract = CodePilot-0.70.0-arm64.deb
+	noextract = CodePilot-0.70.1-amd64.deb
+	noextract = CodePilot-0.70.1-arm64.deb
 	options = !strip
-	source = LICENSE-0.70.0::https://raw.githubusercontent.com/op7418/CodePilot/v0.70.0/LICENSE
+	source = LICENSE-0.70.1::https://raw.githubusercontent.com/op7418/CodePilot/v0.70.1/LICENSE
 	sha256sums = e77188ca224977d67c57d8c9cfe595b2bfb4146423cb2c016f8502dd15f8b6cf
-	source_x86_64 = CodePilot-0.70.0-amd64.deb::https://github.com/op7418/CodePilot/releases/download/v0.70.0/CodePilot-0.70.0-amd64.deb
-	sha256sums_x86_64 = 37703e20f604334939d0fabdc49afe4085a0ac5127671c121864fd831c505208
-	source_aarch64 = CodePilot-0.70.0-arm64.deb::https://github.com/op7418/CodePilot/releases/download/v0.70.0/CodePilot-0.70.0-arm64.deb
-	sha256sums_aarch64 = 31e36b890c1aea52f8c7b70552cfe9e2c563882b1c129b9dc0588e76ea1992c2
+	source_x86_64 = CodePilot-0.70.1-amd64.deb::https://github.com/op7418/CodePilot/releases/download/v0.70.1/CodePilot-0.70.1-amd64.deb
+	sha256sums_x86_64 = adbbc0641d0f3b45fa1249947de39c5379dabda380ab6e74192207f6ff8177dd
+	source_aarch64 = CodePilot-0.70.1-arm64.deb::https://github.com/op7418/CodePilot/releases/download/v0.70.1/CodePilot-0.70.1-arm64.deb
+	sha256sums_aarch64 = 6ad515cfe40eae83723d54215dc82dd0289e1e73cdd344d2e5d283a7cadeafe3
 
 pkgname = codepilot-bin
