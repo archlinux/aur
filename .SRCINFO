@@ -1,0 +1,27 @@
+pkgbase = digger-git
+	pkgdesc = Classic 1983 arcade mining game, remastered fork with SDL2 and SIP network play (git)
+	pkgver = r643.638125e
+	pkgrel = 1
+	url = https://github.com/sobomax/digger
+	arch = x86_64
+	license = GPL-2.0-only
+	license = BSD-2-Clause
+	license = Beerware
+	makedepends = cmake
+	makedepends = git
+	depends = sdl2
+	depends = zlib
+	depends = libx11
+	depends = gcc-libs
+	provides = digger
+	conflicts = digger
+	source = git+https://github.com/sobomax/digger.git
+	source = digger.desktop
+	source = digger.xpm
+	source = LICENSE.Beerware
+	sha256sums = SKIP
+	sha256sums = 9d3b00f997d4f75fb2d09e2ff6cebcd973aaa15e0e58b39c4cd11d8922403692
+	sha256sums = 1bbd907a58734847c097d586ea81544ba05eeb7855bf9e9418930e3017893816
+	sha256sums = dbe71c58525c8872cbd5c81a224dba47a1751afe5206354969795ee99a81d4e1
+
+pkgname = digger-git
