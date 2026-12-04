@@ -1,7 +1,7 @@
 # Maintainer: devome <evinedeng@hotmail.com>
 
 pkgname=ignis
-pkgver=0.9.0+obsidian.1.14.4
+pkgver=0.9.1+obsidian.1.15.1
 _obver=$(echo "$pkgver" | awk -F '\\+obsidian.' '{print $2}')
 pkgrel=1
 pkgdesc="Run Obsidian as a self-hosted web app."
@@ -18,12 +18,12 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz
         "${pkgname}.tmpfiles"
         "${pkgname}.user.service"
         "obsidian-${_obver}.asar.gz::https://github.com/obsidianmd/obsidian-releases/releases/download/v${_obver}/obsidian-${_obver}.asar.gz")
-sha256sums=('e22ba51b67ed8ef8ebc60521c9b54c7223b413651be2d2bc362f9bc1a7c8622a'
+sha256sums=('c769ddb225d36ae4776106fcdacbe0d2891bacb9f843846b860762cdbba28333'
             '75dd22bcbf0fcc96aa270bcb4726e273af36e73aff261a20f369d8f5ad65954b'
             '48b83055b593d3ab81e5e09918944f836a99f2c1e89e3810d80ce7a18e086be1'
             '36e53ddc44a502acf4576af4bbf30a2793150ace548695bd24b260104a7ff38a'
             '027f4adf77abb00a3ed2a6d59f35cb632201685b42e8b8adaab85516d2e1dbbe'
-            'd1ed428c363968774f0f3906e67d8a53a058ece0b6cdd924b07865977b2ada21')
+            '3f6808c14204063349d5a7a59b9f2f637958063fa85eeebe767e13e06d314c0f')
 
 prepare() {
     rm -rf "${pkgname}-${pkgver//+/-}/docs-src" &>/dev/null
