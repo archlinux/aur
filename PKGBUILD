@@ -5,7 +5,7 @@
 # https://github.com/michaellass/AUR
 
 pkgname=openafs
-pkgver=1.8.17pre2
+pkgver=1.8.17
 pkgrel=1
 pkgdesc="Open source implementation of the AFS distributed file system"
 arch=('i686' 'x86_64' 'armv7h')
@@ -23,12 +23,12 @@ backup=(etc/conf.d/openafs
         etc/openafs/CellServDB)
 options=(!emptydirs)
 install=openafs.install
-source=(http://openafs.org/dl/openafs/candidate/${pkgver}/${pkgname}-${pkgver}-src.tar.bz2
-        http://openafs.org/dl/openafs/candidate/${pkgver}/${pkgname}-${pkgver}-doc.tar.bz2
+source=(http://openafs.org/dl/openafs/${pkgver}/${pkgname}-${pkgver}-src.tar.bz2
+        http://openafs.org/dl/openafs/${pkgver}/${pkgname}-${pkgver}-doc.tar.bz2
         tmpfiles.d-openafs.conf
         0001-Adjust-RedHat-config-and-service-files.patch)
-sha256sums=('b74c5721fde46d335de119761ba823e49ebe577bee7b2013032f7f8d89593758'
-            '2e71f1f4afd6ae55941f190f35c20b289765e643a95478c7afc02bd2a2ef8cf4'
+sha256sums=('135e4064e84e35267217bb504d2d4e7055413348294c100c8fd72c8572920259'
+            '538bbc2ab30c12ba48fd8d2a45a40d1c91350003c5be28862df4edef932fae6c'
             '18d7b0173bbffbdc212f4e58c5b3ce369adf868452aabc3485f2a6a2ddb35d68'
             '46d1ddb9b8e44b7ef8f1f6806051a532dac4b65e0ee0d7f62ee088892a31ba40')
 
