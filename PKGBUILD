@@ -1,6 +1,6 @@
 # Maintainer: robertfoster
 pkgname=openrig-bin
-pkgver=0.22.2 # renovate: datasource=github-releases depName=Siryu6/OpenRig
+pkgver=0.23.0 # renovate: datasource=github-releases depName=Siryu6/OpenRig
 pkgrel=1
 pkgdesc="Open-source guitar multi-effects pedalboard: NAM, LV2 and impulse responses"
 arch=(x86_64 aarch64)
@@ -17,8 +17,8 @@ source_x86_64=("${url}/releases/download/v${pkgver}/openrig-${pkgver}-linux-x86_
 source_aarch64=("${url}/releases/download/v${pkgver}/openrig-${pkgver}-linux-aarch64.tar.gz")
 sha256sums=('7b681e71a25f758d295065fac871f1383e260105ddf8d49cefc5dfbb4497da8a'
             'cfc443010569356a4059993d93ffde9c6043d96afeddbab733338e3bcb5f5f75')
-sha256sums_x86_64=('436637ed09b1e229b14a2d0e39f4b77aa3039ef5a97dd189d6c4e8233f1ff001')
-sha256sums_aarch64=('e25b057f70b0c58e06abd462089ff375c49bce0bb52d319763e47d1fc11abb86')
+sha256sums_x86_64=('28123f69aa5c44e9750fae8e6bce7d508ebad0de5224ecec10480f90d7380bbe')
+sha256sums_aarch64=('431eae2a4c9aeed24686c2094d2d0ff85988f788437b8816ee57b493088c2437')
 
 prepare() {
   # Crop the boot logo to the pedal glyph for a square app icon
