@@ -2,7 +2,7 @@
 
 pkgname=lefthook-bin
 pkgdesc="Git hooks manager"
-pkgver=2.3.0
+pkgver=2.3.1
 pkgrel=1
 arch=('x86_64' 'aarch64')
 url="https://github.com/evilmartians/lefthook"
@@ -13,8 +13,8 @@ provides=('lefthook')
 conflicts=('lefthook')
 source_x86_64=("https://github.com/evilmartians/lefthook/releases/download/v${pkgver}/lefthook_${pkgver}_Linux_x86_64.gz")
 source_aarch64=("https://github.com/evilmartians/lefthook/releases/download/v${pkgver}/lefthook_${pkgver}_Linux_aarch64.gz")
-sha256sums_x86_64=('d142e4e613468d40fa2dbb60e5fd21e51c492624be87f23e4f4ced06a864ce5d')
-sha256sums_aarch64=('8c04f730a6b924f9f6d0194b26a5a98af93d7d078e50e166dd0f0f976269463a')
+sha256sums_x86_64=('985c0bfedb3f9b255dae7fa89fdccadd1983c7bf90a9f0f878bf43e235e3ea31')
+sha256sums_aarch64=('18b6075bbab71155da7f4c06d579b81a1611d5327d5381f4978071c966bdac0e')
 
 build() {
 	cd "${srcdir}"
