@@ -1,0 +1,14 @@
+pkgbase = wlclick
+	pkgdesc = A simple timed autoclicker for wayland
+	pkgver = 0.1
+	pkgrel = 1
+	url = https://codeberg.org/lennart_klebl/wlclick
+	arch = any
+	license = GPLv3
+	makedepends = gcc
+	makedepends = make
+	depends = wayland
+	source = git+https://codeberg.org/lennart_klebl/wlclick.git
+	md5sums = SKIP
+
+pkgname = wlclick
