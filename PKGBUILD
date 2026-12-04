@@ -1,7 +1,7 @@
 # Maintainer: gurg <gurg@noreply.github.com>
 
 pkgname=bigkis-bin
-pkgver=0.11.0
+pkgver=0.11.1
 pkgrel=1
 pkgdesc='Declarative package bundle manager for Arch Linux'
 arch=('x86_64')
@@ -24,7 +24,7 @@ source=(
   "upstream-LICENSE::https://raw.githubusercontent.com/0xGurg/bigkis/v${pkgver}/LICENSE"
 )
 sha256sums=(
-  'a12f0d951fa59c474334a41c3247b7283aa9af32cc36a686d7c399a3176ea923'
+  'c3ea2c165714b1c7fc0875d95b30b1bd15a1cf60fc1ea0ee4a5c8b9aec30cbca'
   '9be548f8ac17e571d7a82ab7931d4c761d75855cba77f2f58d50018e6faf1f1b'
 )
 
