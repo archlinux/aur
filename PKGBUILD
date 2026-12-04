@@ -18,7 +18,7 @@ _vllm_tag=v0.28.1rc0+mi210.7
 _aiter_tag=v0.1.21
 _cdna2_tag=v1.6
 pkgver=0.28.1rc0.mi210.7
-pkgrel=1
+pkgrel=2
 pkgdesc='vLLM with gfx90a (MI210) patches, built from source for ROCm (AITER-ready)'
 arch=('x86_64')
 url='https://github.com/davetha/vllm'
@@ -46,10 +46,10 @@ depends=(
   'python-yaml'
   'python-partial-json-parser'
   'python-filelock'
-  'amdsmi'
   'numactl'
-  'rocblas'
-  'hipblas'
+  # amdsmi / rocblas / hipblas are provided by rocm-gfx90a-bin (injected via
+  # torch's repo_depends); listing the generic names risks pacman dropping
+  # the injected packages when rocm-gfx90a-bin conflicts with them.
 )
 makedepends=(
   'git'
@@ -62,9 +62,11 @@ makedepends=(
   'python-setuptools-rust'
   'python-wheel'
   'python-jinja'
-  'rocm-hip-sdk'
-  'rocm-llvm'
   'ccache'
+  # NOTE: rocm-hip-sdk / rocm-llvm are intentionally NOT listed: the custom
+  # rocm-gfx90a-bin (injected via torch's repo_depends) provides those names
+  # and conflicts with the generic official packages. Listing them here makes
+  # pacman drop the injected -I packages from the transaction.
 )
 optdepends=(
   # AITER gfx90a kernels are built into the Docker image, not an AUR package.
