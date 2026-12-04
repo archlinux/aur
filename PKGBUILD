@@ -2,7 +2,7 @@
 
 pkgauthor=adrelanos
 pkgname=tor-ctrl
-pkgver=7.4
+pkgver=7.5
 pkgrel=1
 pkgdesc="Tor control port command line tool"
 
@@ -14,7 +14,7 @@ makedepends=('pandoc')
 depends=('bash' 'safe-rm')
 
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/${pkgver}-${pkgrel}.tar.gz")
-sha256sums=('59f2af725e6fd433666854f9889b305b8b767ec02dadf770840c1b87e006dcc9')
+sha256sums=('27d91a9e9d3681b6520d53f4913650d4484e0fdd31438f09d5f5218bdfafd992')
 
 
 package() {

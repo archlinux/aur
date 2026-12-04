@@ -1,6 +1,6 @@
 pkgbase = tor-ctrl
 	pkgdesc = Tor control port command line tool
-	pkgver = 7.4
+	pkgver = 7.5
 	pkgrel = 1
 	url = https://github.com/adrelanos/tor-ctrl
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = tor-ctrl
 	makedepends = pandoc
 	depends = bash
 	depends = safe-rm
-	source = tor-ctrl-7.4.tgz::https://github.com/adrelanos/tor-ctrl/archive/7.4-1.tar.gz
-	sha256sums = 59f2af725e6fd433666854f9889b305b8b767ec02dadf770840c1b87e006dcc9
+	source = tor-ctrl-7.5.tgz::https://github.com/adrelanos/tor-ctrl/archive/7.5-1.tar.gz
+	sha256sums = 27d91a9e9d3681b6520d53f4913650d4484e0fdd31438f09d5f5218bdfafd992
 
 pkgname = tor-ctrl
