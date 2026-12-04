@@ -4,7 +4,7 @@
 # (binary + LICENSE + .desktop + icons), i.e. releases after v0.2.2.
 
 pkgname=archtoys-bin
-pkgver=0.9.4
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="PowerToys-style tools for Linux: color picker, text extractor, screen ruler (precompiled binary)"
 arch=('x86_64')
@@ -19,7 +19,7 @@ provides=("archtoys=${pkgver}")
 conflicts=('archtoys')
 options=('!debug')
 source=("archtoys-linux-x86_64-v${pkgver}.tar.gz::https://github.com/Mujtaba1i/Archtoys/releases/download/v${pkgver}/archtoys-linux-x86_64.tar.gz")
-sha256sums=('61e1d7b5cff661e2e1766e098545aaa2392156de60a3a08e8a2532d48ac88ff5')
+sha256sums=('32def040ac0dc6d13366d1520fa3f222f53ecc66bbef32dd413dcc69b39cbaa2')
 
 package() {
   cd "${srcdir}"
