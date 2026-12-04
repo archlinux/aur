@@ -1,7 +1,7 @@
 # Maintainer: n00bady <kaz00@vivaldi.net>
 
 pkgname=ttvchecker
-pkgver=0.3.8
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="A cli tool to check if your favorite twitch streamers are online written in GO."
 arch=('x86_64')
@@ -12,7 +12,7 @@ conflicts=("$pkgname")
 makedepends=('go')
 depends=('glibc' 'xdg-utils')
 source=("${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha512sums=('36e8826fb7dd40d3719e20e5e1fa52c51e49fade4a9bc73545e470d2915965c44930f46bde14bf2701c0d046f548bea23a284c5eeac9fc4b272509f8466c3c72')
+sha256sums=('e78e6f976bda0565763059bb510d0a2a29f8de7e5504fdbf62d8bfb1ab219d6d')
 
 build() {
     cd "$pkgname-$pkgver"
