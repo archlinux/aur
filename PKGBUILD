@@ -1,6 +1,6 @@
 # Maintainer: n0yd <deehark87@gmail.com>
 pkgname=re-amped2
-pkgver=0.6.0
+pkgver=0.6.3
 pkgrel=1
 pkgdesc='Installer for RE-Amped2, a native PC port of Amped 2'
 arch=('x86_64')
@@ -13,12 +13,13 @@ optdepends=(
   'ffmpeg: optional HD movie conversion and playback'
 )
 options=('!debug')
-_archive="RE-Amped2-${pkgver}-linux"
+_archive="RE-Amped2-v${pkgver}-Linux-x64"
 source=("${url}/releases/download/v${pkgver}/${_archive}.tar.gz")
-sha256sums=('5e27d2446449cf606136c20394fa4b6e8052762bbd3905a781997f7ae8747380')
+sha256sums=('e05b8a7a749030af6dd2ef453dbacb76f372fe75565207e5d402cf784f0dd93c')
 
 package() {
-  cd "$srcdir/$_archive"
+  # The Linux-x64 archive has no top-level directory.
+  cd "$srcdir"
   local payload="$pkgdir/usr/lib/$pkgname"
   local licenses="$pkgdir/usr/share/licenses/$pkgname"
 

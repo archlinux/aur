@@ -1,6 +1,6 @@
 pkgbase = re-amped2
 	pkgdesc = Installer for RE-Amped2, a native PC port of Amped 2
-	pkgver = 0.6.0
+	pkgver = 0.6.3
 	pkgrel = 1
 	url = https://github.com/Nico-D-eu/RE-Amped2
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = re-amped2
 	optdepends = java-runtime-headless: builds the RE-Amped2 menu mod
 	optdepends = ffmpeg: optional HD movie conversion and playback
 	options = !debug
-	source = https://github.com/Nico-D-eu/RE-Amped2/releases/download/v0.6.0/RE-Amped2-0.6.0-linux.tar.gz
-	sha256sums = 5e27d2446449cf606136c20394fa4b6e8052762bbd3905a781997f7ae8747380
+	source = https://github.com/Nico-D-eu/RE-Amped2/releases/download/v0.6.3/RE-Amped2-v0.6.3-Linux-x64.tar.gz
+	sha256sums = e05b8a7a749030af6dd2ef453dbacb76f372fe75565207e5d402cf784f0dd93c
 
 pkgname = re-amped2
