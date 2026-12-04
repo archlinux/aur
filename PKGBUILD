@@ -2,7 +2,7 @@
 
 _name=phonic
 pkgname=python-$_name
-pkgver=0.33.10
+pkgver=0.33.14
 pkgrel=1
 pkgdesc='The Phonic Python library provides convenient access to the Phonic APIs from Python.'
 arch=('any')
@@ -19,10 +19,9 @@ makedepends=('python-poetry-core'
              'python-installer')
 checkdepends=('python-pytest'
               'python-pytest-asyncio'
-              'python-pytest-xdist'
-              'python-dateutil')
+              'python-pytest-xdist')
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d042d2bdda9886d88a366084b3b4d9bbcfb2e5c0ced0c6f4f321447dd057060d')
+sha256sums=('55450fd156d6f716868656a53051533ff030d7a54195812108409485d98b9a06')
 
 build() {
   cd "$_name-python-$pkgver"
