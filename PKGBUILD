@@ -1,7 +1,7 @@
 # Contributor: Scott Alfter <scott@alfter.us>
 
 pkgname=caddy-analyzer
-pkgver=0.10.1
+pkgver=0.11.0
 pkgrel=1
 pkgdesc="Fast, zero-dependency access log analyzer, security threat inspector, and TUI dashboard for Caddy v2"
 arch=(any)
@@ -10,7 +10,7 @@ license=("MIT")
 depends=("go")
 makedepends=("go")
 source=( "${pkgname}-${pkgver}.tar.gz::https://github.com/lenny-ts/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz" )
-sha512sums=( "5a9567d2c0c9d555235c41db736b240833769b9b30de00be16e393125206382ad87089fcd99b7697c37144697884cfb4ace3cc70bf995fe58b5a0eeac7462a63" )
+sha512sums=( "f31f8ec8919bab1fc0ccf55f98dca2ad420f019a10ecce44c5bb98fac81ec7908dfe92f4bf57edc0b04bdb3c3170771b3e9d1996b5005dd3a74809e2f15e4909" )
 
 build() {
   cd ${pkgname}-${pkgver}
