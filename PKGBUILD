@@ -1,6 +1,6 @@
 pkgname=ibus-areca-git
 _pkgname=ibus-areca
-pkgver=r97.9a2dffc
+pkgver=r108.59b7c31
 pkgrel=1
 pkgdesc='Areca Vietnamese input method for IBus using the Bamboo engine'
 arch=('x86_64')
