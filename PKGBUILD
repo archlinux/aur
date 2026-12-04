@@ -4,7 +4,7 @@ _prgname=redumper-gui
 pkgname=redumper-gui
 epoch=
 pkgver=1.2.1
-pkgrel=1
+pkgrel=2
 pkgdesc='A cross-platform digital fidget spinner and GUI for redumper. Package built from tagged release source.'
 arch=(x86_64)
 url='https://github.com/Deterous/Redumper-GUI'
@@ -33,7 +33,7 @@ source=(
     "https://raw.githubusercontent.com/Deterous/Redumper-GUI/refs/heads/main/README.md"
 )
 
-sha256sums=('bfda847309fe788dfee43e2ffa91320ec031f8d139a5471d1f8f94a7aee32117'
+sha256sums=('6b52ba266c22e71d17842042db9debc3e2ff7d44bd92650fefdbee4701bf9cb8'
 '2d74c73dee67c8337031feaa47354d8b1782eacbf9ee6c71bac321e505b5f5f7'
 'SKIP'
 'SKIP')
