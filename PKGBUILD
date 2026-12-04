@@ -2,7 +2,7 @@
 
 pkgbase=rivermonad
 pkgname=('rivermonad' 'rivermonad-dotfiles')
-pkgver=0.7.6
+pkgver=0.7.7
 pkgrel=1
 pkgdesc='xmonad-style tiling window manager for the river Wayland compositor'
 url='https://github.com/prietus/rivermonad'
@@ -17,7 +17,7 @@ optdepends=('foot: the default terminal'
             'river-fx: river with rounded corners, translucency, blur, shadows and fades (replaces river)'
             'libnotify: notifications when the configuration fails to compile')
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('cf7f63e29e4841b870ed7d684bb7296e0fa43881d4a6291168bf086fa19f7cc8')
+sha256sums=('978296c0e98678936eb7c740e077d5aef8164fdea4025e36e23772d05095a4e1')
 
 build() {
   cd $pkgbase-$pkgver
@@ -74,7 +74,7 @@ package_rivermonad() {
 package_rivermonad-dotfiles() {
   pkgdesc='A complete river + rivermonad desktop: bar, living wallpaper, widgets, launcher, screenshots'
   arch=('any')
-  depends=("rivermonad=$pkgver" 'waymobar>=0.5.0' 'bgmonad' 'hasklets>=0.1.10.0' 'shotlet>=0.1.3'
+  depends=("rivermonad=$pkgver" 'waymobar>=0.6.0' 'bgmonad' 'hasklets>=0.1.10.0' 'shotlet>=0.1.3'
            'locklet>=0.2.1'                                        # lock screen, idle, Super+Shift+L
            'spacelet'                                              # overview of the workspaces, Super+A
            'docklet'                                               # the dock, at the left edge
