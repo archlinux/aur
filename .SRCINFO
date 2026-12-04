@@ -1,6 +1,6 @@
 pkgbase = zux
 	pkgdesc = mDNS-SD Visualizer - A cross platform mDNS browsing visualizer written in Rust using tauri and svelte
-	pkgver = 1.24.1
+	pkgver = 1.25.0
 	pkgrel = 1
 	url = https://github.com/hrzlgnm/zux
 	arch = x86_64
@@ -28,7 +28,10 @@ pkgbase = zux
 	conflicts = zux-bin
 	options = !strip
 	options = !emptydirs
-	source = zux-v1.24.1.tar.gz::https://github.com/hrzlgnm/zux/archive/refs/tags/v1.24.1.tar.gz
-	sha256sums = 103763ea506b8a077e2ee2af2135b4dd2f128e080d3f3e98f5ab31eb359aa900
+	source = zux-v1.25.0.tar.gz::https://github.com/hrzlgnm/zux/archive/refs/tags/v1.25.0.tar.gz
+	source = zux-v1.25.0.tar.gz.asc::https://github.com/hrzlgnm/zux/releases/download/v1.25.0/v1.25.0.tar.gz.asc
+	validpgpkeys = 030E86C19549819CB9BA36B8A97DB931AA7EFF13
+	sha256sums = 3fe4e864132cbdda24b49e6a0cc3dd3ede441426730f8c7e7c30aeb39c170e2d
+	sha256sums = SKIP
 
 pkgname = zux
