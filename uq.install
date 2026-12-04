@@ -19,3 +19,11 @@ post_upgrade() {
     # uqd to re-render (`uqctl reload`) would mix its code with the new templates.
     echo ":: uQ was updated. Log out and back in to start the new version."
 }
+
+# Removing uQ takes the units away, so the links `systemctl enable` made must go too: otherwise
+# five dangling links stay in /etc/systemd/system/*.wants. (A swap between uq and uq-bin removes
+# one and installs the other in the same transaction, so the banner is enabled again right after.)
+pre_remove() {
+    command -v systemctl >/dev/null 2>&1 || return 0
+    systemctl disable --quiet uq-banner-boot.service uq-banner-shutdown.service >/dev/null 2>&1 || true
+}
