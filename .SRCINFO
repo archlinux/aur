@@ -1,6 +1,6 @@
 pkgbase = llamafile-git
 	pkgdesc = Distribute and run LLMs with a single file.
-	pkgver = 0.10.6.r880.334e664
+	pkgver = 0.10.6.r881.3c6f7c5
 	pkgrel = 1
 	url = https://github.com/mozilla-ai/llamafile
 	arch = x86_64

@@ -1,6 +1,6 @@
 _basepgkname=llamafile
 pkgname="${_basepgkname}-git"
-pkgver=0.10.6.r880.334e664
+pkgver=0.10.6.r881.3c6f7c5
 pkgrel=1
 pkgdesc="Distribute and run LLMs with a single file."
 arch=('x86_64')
