@@ -1,6 +1,6 @@
 pkgbase = archtoys
 	pkgdesc = PowerToys-style tools for Linux: color picker, text extractor, screen ruler
-	pkgver = 0.9.4
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/Mujtaba1i/Archtoys
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = archtoys
 	optdepends = tesseract: Text Extractor (Archtoys can also install it when you turn it on)
 	optdepends = tesseract-data-eng: English for Text Extractor
 	optdepends = tesseract-data-osd: lets Text Extractor find the writing system by itself
-	source = archtoys-0.9.4.tar.gz::https://github.com/Mujtaba1i/Archtoys/archive/refs/tags/v0.9.4.tar.gz
-	sha256sums = 72eb6db1864a75311b9e8412356de914afb3594355ea055bc3098ed07e1e8c24
+	source = archtoys-1.0.0.tar.gz::https://github.com/Mujtaba1i/Archtoys/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = dc422c858f35aa6480450adbf2afbf9b9d9bddbfa41d52f365f328b4cbd561fa
 
 pkgname = archtoys
