@@ -1,0 +1,28 @@
+pkgbase = systemd-kerneld-git
+	pkgdesc = Kernel state and lifecycle daemon with a varlink interface and kernelctl client
+	pkgver = 0.1.0.r1.g638a160
+	pkgrel = 1
+	url = https://github.com/system-alphabet/systemd-kerneld
+	arch = x86_64
+	arch = aarch64
+	license = GPL-2.0-or-later
+	makedepends = git
+	makedepends = libxslt
+	makedepends = docbook-xsl
+	depends = systemd
+	optdepends = polkit: authenticate through pkexec when kernelctl is not run as root
+	provides = systemd-kerneld
+	conflicts = systemd-kerneld
+	backup = etc/systemd/kerneld.conf
+	source = systemd-kerneld-git::git+https://github.com/system-alphabet/systemd-kerneld.git#branch=main
+	source = yazap-0.6.3.tar.gz::https://github.com/PrajwalCH/yazap/archive/refs/tags/v0.6.3.tar.gz
+	source = ansi-term-0.1.0.tar.gz::https://github.com/ziglibs/ansi-term/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = SKIP
+	sha256sums = e20f1eec660356eea1eb562bc96d26b1e776aafb95eeb725ae4e1d5fde9fddf6
+	sha256sums = 389651e7f10ef4668ba6ca33d1b2df0a319ece675fbd958da2a0bc7819ade63e
+	source_x86_64 = zig-0.14.1-x86_64-linux.tar.xz::https://ziglang.org/download/0.14.1/zig-x86_64-linux-0.14.1.tar.xz
+	sha256sums_x86_64 = 24aeeec8af16c381934a6cd7d95c807a8cb2cf7df9fa40d359aa884195c4716c
+	source_aarch64 = zig-0.14.1-aarch64-linux.tar.xz::https://ziglang.org/download/0.14.1/zig-aarch64-linux-0.14.1.tar.xz
+	sha256sums_aarch64 = f7a654acc967864f7a050ddacfaa778c7504a0eca8d2b678839c21eea47c992b
+
+pkgname = systemd-kerneld-git
