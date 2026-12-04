@@ -1,0 +1,16 @@
+pkgbase = ffcvt-bin
+	pkgdesc = ffmpeg convert wrapper tool
+	pkgver = 1.15.0
+	pkgrel = 1
+	url = https://github.com/suntong/ffcvt
+	arch = x86_64
+	license = MIT
+	provides = ffcvt
+	conflicts = ffcvt
+	options = !debug
+	source = ffcvt-bin-1.15.0-LICENSE::https://raw.githubusercontent.com/suntong/ffcvt/v1.15.0/LICENSE
+	sha256sums = 45c7c6c886159b026ac8f7555d850225d019350bbedf1c921828115f9db6dab3
+	source_x86_64 = ffcvt-bin-1.15.0-x86_64.tar.gz::https://github.com/suntong/ffcvt/releases/download/v1.15.0/ffcvt_1.15.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = bbf150ac5a5ca5bb38c9884e219a92b2758b2b6f3c39c3eaa171319fcce07516
+
+pkgname = ffcvt-bin
