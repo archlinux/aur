@@ -2,7 +2,6 @@
 pkgname=stash-clipboard-git
 pkgver=0.5.3.r4.gecd13fe
 pkgrel=1
-epoch=
 pkgdesc="Wayland clipboard manager with fast persistent history and multi-media support"
 arch=("x86_64" "aarch64")
 url="https://github.com/notashelf/stash"
@@ -21,7 +20,7 @@ source=("$pkgname::git+${url}.git")
 sha256sums=("SKIP")
 
 pkgver() {
-	cd "$pkgname"
+	cd "$pkgname" || return 1
 	# cutting off 'v' prefix that presents in the git tag
 	# upstream tags releases lightly, so --tags is required for git describe
 	# to see them; it otherwise falls back to the last annotated tag
@@ -29,38 +28,38 @@ pkgver() {
 		sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
-# host tuple of the machine makepkg runs on; keep arch= in sync with the
-# targets this maps uname -m to
+# Rust target triple for the package architecture; arch= above lists the only
+# targets this recipe supports
 _rust_target() {
-	case "$(uname -m)" in
-		x86_64) echo x86_64-unknown-linux-gnu ;;
-		aarch64) echo aarch64-unknown-linux-gnu ;;
-		i686 | i386) echo i686-unknown-linux-gnu ;;
-		armv7h) echo armv7-unknown-linux-gnueabihf ;;
-		armv8h) echo armv8-unknown-linux-gnueabihf ;;
-		*) echo "$(uname -m)-unknown-linux-gnu" ;;
+	case "$CARCH" in
+		x86_64 | aarch64) echo "$CARCH-unknown-linux-gnu" ;;
+		*)
+			echo "unsupported architecture: $CARCH" >&2
+			return 1
+			;;
 	esac
 }
 
 prepare() {
-	cd "$pkgname"
+	cd "$pkgname" || return 1
 	export RUSTUP_TOOLCHAIN=stable
 	cargo fetch --locked --target "$(_rust_target)"
 }
 
 build() {
-	cd "$pkgname"
+	cd "$pkgname" || return 1
 	export RUSTUP_TOOLCHAIN=stable
 	# makepkg appends $LTOFLAGS to CFLAGS when OPTIONS enables lto; cc-rs then
 	# compiles the vendored sqlite3.c as slim-LTO bitcode that the rust-lld
 	# link cannot resolve ("undefined symbol: sqlite3_*")
-	export CFLAGS="${CFLAGS:-}"; CFLAGS="${CFLAGS//-flto=auto/}"
+	export CFLAGS="${CFLAGS:-}"
+	CFLAGS="${CFLAGS//-flto=auto/}"
 	export CARGO_TARGET_DIR=target
 	cargo build --frozen --release --all-features
 }
 
 package() {
-	cd "$pkgname"
+	cd "$pkgname" || return 1
 
 	install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/stash"
 	install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
