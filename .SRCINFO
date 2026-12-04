@@ -1,8 +1,9 @@
 pkgbase = vnote-bin
 	pkgdesc = A Qt-based, free and open source note-taking application, focusing on Markdown now.
-	pkgver = 4.15.2
+	pkgver = 4.16.1
 	pkgrel = 1
 	url = https://docs.vnote.fun/
+	arch = aarch64
 	arch = x86_64
 	license = LGPL-3.0-only
 	depends = nss
@@ -16,14 +17,16 @@ pkgbase = vnote-bin
 	depends = qt6-svg
 	depends = qt6-5compat
 	depends = qt6-webchannel
-	provides = vnote=4.15.2
+	provides = vnote=4.16.1
 	conflicts = vnote
 	options = !strip
 	options = !emptydirs
 	options = !staticlibs
-	source = vnote-4.15.2-x86_64.AppImage::https://github.com/vnotex/vnote/releases/download/v4.15.2/VNote-4.15.2-linux-x64.AppImage
 	source = vnote.sh
-	sha256sums = befc26f7ee068f25fa7b24881cabf785fc1d1a4ab2e26c2eeb07ef5e5950f900
 	sha256sums = b7809c741076bf1cefd65d9a2c3b9d32e12e7cff606d2b5552007c4291d8e65d
+	source_aarch64 = vnote-4.16.1-aarch64.AppImage::https://github.com/vnotex/vnote/releases/download/v4.16.1/VNote-4.16.1-linux-arm64.AppImage
+	sha256sums_aarch64 = 6fda0d5626cf1ff1474a17b9741538b4e1756183be00c86f7bfc53afcd02d937
+	source_x86_64 = vnote-4.16.1-x86_64.AppImage::https://github.com/vnotex/vnote/releases/download/v4.16.1/VNote-4.16.1-linux-x64.AppImage
+	sha256sums_x86_64 = 2469ef46420a9759dac7613f5e199971582f5c85ee33ecc30b1edfd1a335f5f9
 
 pkgname = vnote-bin
