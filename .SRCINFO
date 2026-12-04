@@ -1,0 +1,22 @@
+pkgbase = python-vesin
+	pkgdesc = Computing neighbor lists for atomistic systems
+	pkgver = 0.6.3
+	pkgrel = 1
+	url = https://github.com/Luthaf/vesin
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = python-numpy
+	options = !debug
+	source = https://files.pythonhosted.org/packages/4f/89/9f1c6f1caefc360121106a869c511e0138941c4b57fa4658d6831f07018a/vesin-0.6.3.tar.gz
+	source = LICENSE
+	sha256sums = d3376f4a4af1edc4fb098c548d3e82d371e3dcba23d6a9a0552006238dc04c50
+	sha256sums = 3065635f92849ffbb816a3580afa7cbc2f3fcc3a9917ef9a8050361128a9d49b
+
+pkgname = python-vesin
