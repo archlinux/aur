@@ -3,7 +3,7 @@
 
 pkgname=easyeda-pro-electron
 _pkgname=easyeda-pro
-pkgver=4.1.105
+pkgver=4.1.123
 pkgrel=1
 pkgdesc="EasyEDA Professional Edition. Run with system electron."
 arch=("x86_64" "aarch64")
@@ -20,8 +20,8 @@ source_x86_64=("$_pkgname-x86_64-$pkgver.zip::https://image.easyeda.com/files/ea
 source_aarch64=("$_pkgname-aarch64-$pkgver.zip::https://image.easyeda.com/files/easyeda-pro-linux-arm64-$pkgver.zip")
 sha256sums=('ab64abe7821e4ea37a0e4d1f77c94f37d6a51c7df2038ba7b609c640adf8e51d'
             '89289056ed4b5d051280e3a69dfb550b6914f470f201be1ca3b165ddd4f3e435')
-sha256sums_x86_64=('6d5bd29f97dddc693f3a019c270965dec9a6cb96b7c605c7d7bd807f34dce64c')
-sha256sums_aarch64=('9b34d8039453f939abfaedfc7f0891ddeb3e837c06149ab81c9ca5496817e42b')
+sha256sums_x86_64=('85b8ef106c45085ab2cd4bd9da4289fdab93de8913ed9d13ff76e42261ae37e8')
+sha256sums_aarch64=('54a8f77343e589bf8704ff1fdb4d1c5eef38f43b07b2a38826747e0e6b5fa841')
 
 prepare() {
     curl -sSfL -o "LICENSE-$pkgver.html" "https://easyeda.com/page/legal"
