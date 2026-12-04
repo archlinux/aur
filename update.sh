@@ -8,7 +8,7 @@ PKGBUILD_VERSION=${PKGBUILD_VERSION_RAW/_/-}
 echo "Current PKGBUILD version:"
 echo "$PKGBUILD_VERSION"
 
-# echo "Downloading latest update json"
+echo "Downloading latest update json"
 curl -O --silent https://plexamp.plex.tv/desktop/tauri-update-beta.json
 
 VERSION=$(jq -r '.version' tauri-update-beta.json)
