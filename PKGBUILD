@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=imza-bin
-pkgver=0.8.0
+pkgver=0.8.1
 pkgrel=1
 pkgdesc="Model-agnostic terminal coding agent"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ source_x86_64=("${pkgname}-${pkgver}-x86_64.deb::${_dl}/imza-${pkgver}-linux-x64
 source_aarch64=("${pkgname}-${pkgver}-aarch64.deb::${_dl}/imza-${pkgver}-linux-arm64.deb")
 noextract=("${pkgname}-${pkgver}-x86_64.deb" "${pkgname}-${pkgver}-aarch64.deb")
 sha256sums=('35805e210349253055aa9d46b5d4534c5b00b0388a7061c75fc649c79156bcbc')
-sha256sums_x86_64=('b143f6195d524611e3a6dad6794ade341d5725c9030373ea0ec1e65fd0f6f5a5')
-sha256sums_aarch64=('d50422b7d01f350d014228fcd19be2a63624fecbca752e5d83a5065f5c897479')
+sha256sums_x86_64=('6b1fc3dc0cef7062013e130e4f895ffea3d00b2055620a111a39cf1fbf12c059')
+sha256sums_aarch64=('547bd6e6e9c2dba67d290fadfbc435ae168d8ad7781b6697e02abde35497d401')
 
 prepare() {
   mkdir -p deb
@@ -31,7 +31,7 @@ package() {
   sed '/^Actions=/d;/^#!/d' share/applications/imza.desktop > imza.desktop
   install -Dm644 imza.desktop -t "${pkgdir}/usr/share/applications"
   install -Dm644 share/icons/hicolor/128x128/apps/imza.png -t "${pkgdir}/usr/share/icons/hicolor/128x128/apps"
-  install -Dm644 share/doc/imza/README.txt share/doc/imza/CHANGELOG.txt -t "${pkgdir}/usr/share/doc/${pkgname}"
+  install -Dm644 share/doc/imza/README.txt share/doc/imza/skills/imza-docs/CHANGELOG.md -t "${pkgdir}/usr/share/doc/${pkgname}"
   install -Dm644 share/doc/imza/LICENSE.thirdparty.txt -t "${pkgdir}/usr/share/licenses/${pkgname}"
   install -Dm644 "${srcdir}/${pkgname}-${pkgver}-LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
