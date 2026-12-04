@@ -1,0 +1,16 @@
+pkgbase = tsrs
+	pkgdesc = TypeScript compiler and language server written in Rust
+	pkgver = 7.1.0_beta.tsrs9
+	pkgrel = 1
+	url = https://github.com/oxc-project/tsrs
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = rust
+	depends = glibc
+	depends = gcc-libs
+	options = !lto
+	source = tsrs-7.1.0-beta.tsrs9.tar.gz::https://github.com/oxc-project/tsrs/archive/refs/tags/v7.1.0-beta.tsrs9.tar.gz
+	sha256sums = 866c4e2a0f87a2406c1d8880ea472c05e00c3663455f2a8b909fdaf899af95ff
+
+pkgname = tsrs
