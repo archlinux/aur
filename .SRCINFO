@@ -1,0 +1,16 @@
+pkgbase = patch-hub-bin
+	pkgdesc = TUI for working with Linux kernel patches archived on lore.kernel.org
+	pkgver = 0.1.7
+	pkgrel = 1
+	url = https://github.com/kworkflow/patch-hub
+	arch = x86_64
+	license = GPL-2.0-only
+	depends = glibc
+	depends = libgcc
+	provides = patch-hub
+	conflicts = patch-hub
+	options = !debug
+	source_x86_64 = patch-hub-bin-0.1.7-x86_64.tar.xz::https://github.com/kworkflow/patch-hub/releases/download/v0.1.7/patch-hub-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 17f8af6fd4526ba3bb0d3fa4a8017e58eef98dfa04894e016d162901a5548214
+
+pkgname = patch-hub-bin
