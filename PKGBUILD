@@ -1,6 +1,6 @@
 # Maintainer: notliad <dailton.rcf@gmail.com>
 pkgname=mutui
-pkgver=0.5.3
+pkgver=0.5.4
 pkgrel=1
 pkgdesc="Lightweight terminal-based music player for YouTube and local libraries"
 url="https://github.com/notliad/mutui"
@@ -11,7 +11,7 @@ makedepends=('cargo')
 options=(!lto)
 # Run `makepkg -g` after updating pkgver to regenerate the real checksum.
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('c0be5bf60bba6c076bfb2b85bb97a93f2c4cdd52fa2d432303acb389397a2964')
+sha256sums=('805d13107b7e29cff259d3b511fdfb4c9a412abb9e2d80f2b866867ddeed9df3')
 
 prepare() {
     cd "$pkgname-$pkgver"
