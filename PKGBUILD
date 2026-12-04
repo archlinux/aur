@@ -1,8 +1,8 @@
 # Maintainer: Chapman <touch65536@gmail.com>
 
 pkgname=tencent-qq
-_base_pkgver=3.2.35-54395
-pkgver=3.2.35_54395
+_base_pkgver=3.2.36-55173
+pkgver=3.2.36_55173
 pkgrel=1
 pkgdesc="Tencent QQ for Linux with native Wayland auto-detection and secure Bubblewrap sandbox"
 arch=('x86_64' 'aarch64' 'loong64')
@@ -30,7 +30,7 @@ source=(
     "LICENSE"
 )
 
-_url_prefix="https://qqdl.gtimg.cn/qqfile/QQNT/9.9.37/beta/816b3c79"
+_url_prefix="https://qqdl.gtimg.cn/qqfile/QQNT/9.9.38/beta/94678ac2"
 source_x86_64=("${pkgname}-${pkgver}-amd64.deb::${_url_prefix}/linuxqq_${_base_pkgver}_amd64.deb")
 source_aarch64=("${pkgname}-${pkgver}-arm64.deb::${_url_prefix}/linuxqq_${_base_pkgver}_arm64.deb")
 source_loong64=("${pkgname}-${pkgver}-loongarch64.deb::${_url_prefix}/linuxqq_${_base_pkgver}_loongarch64.deb")
@@ -44,13 +44,13 @@ sha256sums=(
 )
 
 sha256sums_x86_64=(
-    '7de03862327abbd16da27130413698c9517782b27194afc593bc3abf9b55f9ac'
+    'a294bfa86aa1c660734a061301ee3fe39b3349d707cd27f7bbaf0cb3d6621ec9'
 )
 sha256sums_aarch64=(
-    '5f93ea62347dd772c7be4115413c95d2a60d189f3dd81bc194834bd4d7343cf2'
+    'e2d1d25df57ff4c705f95f479f2bbb14be6478a5d3e092bd9de475ec68d2eb80'
 )
 sha256sums_loong64=(
-    'e41dcfcf6729610e5db9a5090964fb01f4487f85f27858301f0c9d3eee747d58'
+    'b01f891a6ddcce85a0822b2a79c56a795490d4495c181b8c1b3523785acf4ae5'
 )
 
 prepare() {
