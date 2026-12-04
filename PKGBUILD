@@ -2,16 +2,16 @@
 # The CLI release (.github/workflows/aur.yml) sets pkgver and sha256sums and pushes
 # this file with its .SRCINFO to ssh://aur@aur.archlinux.org/lynxprompt.git.
 pkgname=lynxprompt
-pkgver=3.3.1
+pkgver=3.3.2
 pkgrel=1
 pkgdesc='CLI for LynxPrompt - Generate, sync, and manage AI IDE configuration files (AGENTS.md, CLAUDE.md, .cursorrules, and more)'
 arch=('any')
-url='https://lynxprompt.geiser.cloud'
+url='https://lynxprompt.com'
 license=('AGPL-3.0-or-later')
 depends=('nodejs>=18')
 makedepends=('npm')
 source=("https://registry.npmjs.org/${pkgname}/-/${pkgname}-${pkgver}.tgz")
-sha256sums=('d8d50e4a6aa049af6ce9ae704becd13bee0d656642930066f9f3322dbe3927eb')
+sha256sums=('4ee26a3438df4d6d8a1beb2ca5ab9c881645536b85a814d146ef719074354155')
 noextract=("${pkgname}-${pkgver}.tgz")
 
 package() {
