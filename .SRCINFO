@@ -1,15 +1,15 @@
 pkgbase = padloc-bin
-	pkgdesc = A modern, open source password manager for individuals and teams.(Prebuilt version)
-	pkgver = 4.3.0
-	pkgrel = 8
+	pkgdesc = A modern, open source password manager for individuals and teams.
+	pkgver = 4.4.0
+	pkgrel = 1
 	url = https://padloc.app/
 	arch = x86_64
 	license = AGPL-3.0-only
-	depends = webkit2gtk
+	depends = webkit2gtk-4.1
 	depends = gtk3
-	provides = padloc=4.3.0
+	provides = padloc=4.4.0
 	conflicts = padloc
-	source = padloc-4.3.0.deb::https://github.com/padloc/padloc/releases/download/v4.3.0/padloc_4.3.0_linux_tauri_amd64.deb
-	sha256sums = d5bec5b1467cd98349e00d1c7a54a32703c31d9e69da553541ad13b3cdc45f60
+	source = padloc-4.4.0.deb::https://github.com/padloc/padloc/releases/download/v4.4.0/padloc_4.4.0_linux_tauri_amd64.deb
+	sha256sums = f694b0e2722c0902b04f910370f47337816520af91624768b19d7136345aed90
 
 pkgname = padloc-bin
