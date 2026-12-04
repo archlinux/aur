@@ -11,4 +11,4 @@
 # PKGBUILD) so this always matches wherever the package actually installs
 # the payload, even if pkgname/pkgdir ever change.
 
-cd "@INSTALLDIR@" && exec ./extempore "$@"
+cd "@INSTALLDIR@" && exec ./bin/extempore "$@"
