@@ -1,7 +1,7 @@
 # Maintainer: Aria Vesta <dev@ariavesta.com>
 pkgname=kei-cli-bin
 _pkgname=kei-cli
-pkgver=0.6.2
+pkgver=0.6.3
 pkgrel=1
 pkgdesc="Haikei Labs CLI for signing in to Kei, running a runtime and governing coding agents, with kei-proxy (binary release)"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!strip' '!debug')
 _relurl="https://kei-cli-releases.s3.us-east-1.amazonaws.com/${_pkgname}/${pkgver}"
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.tar.gz::${_relurl}/${_pkgname}_${pkgver}_Linux_x86_64.tar.gz")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64.tar.gz::${_relurl}/${_pkgname}_${pkgver}_Linux_arm64.tar.gz")
-sha256sums_x86_64=('8527da3cbab7fb11bcc9ddb89d25d20dabe520806b2910c354021d7d5183bf91')
-sha256sums_aarch64=('7d66310d56409f496748b3e4a569bf8f7cada8960ab2ca385ee7af9895ee87b7')
+sha256sums_x86_64=('f141610fb0025b6911fd71513bc5c6ee5f81947f4f19df25d700406bbd70f838')
+sha256sums_aarch64=('51ff13e0f663ae047afa21df8d2b9ec437451b8873a40b69dcd56182bbacbe6f')
 
 package() {
     install -Dm755 kei "${pkgdir}/usr/bin/kei"
