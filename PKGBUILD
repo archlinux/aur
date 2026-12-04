@@ -1,18 +1,17 @@
 # Maintainer: Remy Huang <me@remya.top>
 pkgname=remya-launcher-bin
-_app_id=remya_launcher
-_upstream_ver=0.1.1
-pkgver=0.1.1
-pkgrel=1
 pkgdesc="Application launcher and clipboard history for Hyprland"
+_app_id=remya_launcher
+_upstream_ver=0.2.0
+pkgver=0.2.0
+pkgrel=1
 arch=('x86_64')
 url="https://github.com/remyhuang03/remya-launcher"
 license=('LicenseRef-PolyForm-Noncommercial-1.0.0')
 depends=(
-  'remya-core>=0.3.0'
+  'remya-core>=0.4.0'
   'gtk3'
   'gtk-layer-shell>=0.6'
-  'inter-font'
   'fontconfig'
   'ripgrep'
   'wl-clipboard'
@@ -21,15 +20,16 @@ depends=(
   'glibc'
   'gcc-libs'
 )
-provides=("remya-launcher=${pkgver}")
-conflicts=('remya-launcher' 'remya-launcher-git')
-optdepends=('noto-fonts-cjk: CJK font coverage')
+optdepends=(
+  'inter-font: default display font'
+  'ttf-jetbrains-mono: default monospace font'
+  'noto-fonts-emoji: default emoji font'
+  'noto-fonts-cjk: default CJK fonts'
+)
 options=('!strip')
-source=("${_app_id}-${_upstream_ver}-linux-x86_64.tar.zst::${url}/releases/download/v${_upstream_ver}/${_app_id}-${_upstream_ver}-linux-x86_64.tar.zst")
-sha256sums=('bcb3dc113842df65b22d6847dd805ced22574dbe25070e8014022b86f4189b23')
 
 package() {
-  cd "${srcdir}/${_app_id}-${_upstream_ver}-linux-x86_64"
+  cd "${srcdir}/${_srcdir}"
 
   install -d "${pkgdir}/usr/lib/${_app_id}"
   cp -a build/linux/x64/release/bundle/remya-launcher-{clipboard,calculator,apps,web,files} "${pkgdir}/usr/lib/${_app_id}/"
@@ -89,3 +89,9 @@ EOF
   install -Dm644 "build/linux/x64/release/bundle/data/licenses/rust-notices.txt" \
     "${pkgdir}/usr/share/licenses/${pkgname}/rust-dependencies.txt"
 }
+
+provides=("remya-launcher=${pkgver}")
+conflicts=('remya-launcher' 'remya-launcher-git')
+source=("${_app_id}-${_upstream_ver}-linux-x86_64.tar.zst::${url}/releases/download/v${_upstream_ver}/${_app_id}-${_upstream_ver}-linux-x86_64.tar.zst")
+sha256sums=('20779b909a3bfe19c5c1e96ec8f34fab973f59d078820cc422b82b106d352272')
+_srcdir="${_app_id}-${_upstream_ver}-linux-x86_64"
