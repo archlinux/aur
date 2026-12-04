@@ -2,7 +2,7 @@
 
 pkgname=redumper
 epoch=
-pkgver=778
+pkgver=779
 pkgrel=1
 pkgdesc='Low level CD dumper utility'
 arch=(x86_64)
@@ -48,4 +48,4 @@ package() {
     install -o root -g root -m 644 -t $pkgdir/usr/share/licenses/redumper $pkgname-b$pkgver/LICENSE
 }
 
-sha256sums=('cf9aa9ff32eaac8c428b8398bfc3d44dfbe3f8e09cf7c13ab55a9608f143fbcc')
+sha256sums=('02238a5569241c6c407ae8cdb00ee084fab49f75eec8de7927a1e16224156c11')
