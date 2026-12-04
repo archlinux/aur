@@ -3,7 +3,7 @@
 # when those bump a soname, the release is rebuilt and pkgrel goes up). Same program as m3ga-panopticon.
 pkgname=m3ga-panopticon-bin
 _name=m3ga-panopticon
-pkgver=0.0.1
+pkgver=0.0.2
 pkgrel=1
 pkgdesc='Recursive photo overview and pixel-exact viewer for KDE Plasma (prebuilt)'
 arch=(x86_64)
@@ -21,7 +21,7 @@ optdepends=(
 provides=("$_name=$pkgver")
 conflicts=("$_name")
 source=("$_name-$pkgver-x86_64.tar.zst::$url/releases/download/v$pkgver/$_name-$pkgver-x86_64.tar.zst")
-sha256sums=('21b1ee72611ad142a0c9cb18c6c596c4a7c17c847b8e46a14dfa83043375fba1')
+sha256sums=('8d0ab984988c557fc84f8c977a054624c8393300a546fa490425f018be1013d0')
 
 package() {
   # The tarball holds the install tree (usr/...) and the license
