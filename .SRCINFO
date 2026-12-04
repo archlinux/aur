@@ -1,17 +1,18 @@
 pkgbase = openpnp
 	pkgdesc = Open Source SMT Pick and Place Hardware and Software
 	pkgver = 2.6_2026_03_01_12_37_59
-	pkgrel = 2
+	pkgrel = 3
 	url = https://openpnp.org/
-	arch = arm64
+	arch = aarch64
 	arch = x86_64
 	license = GPL3
-	depends = java-runtime
+	depends = java-runtime>=11
+	conflicts = openpnp-git
 	source = OpenPnP-2.6_2026-03-01_12-37-59.5bd404c.tar.gz::https://openpnp.s3-us-west-2.amazonaws.com/main/2.6_2026-03-01_12-37-59.5bd404c/OpenPnP-unix-main.tar.gz
 	source = OpenPnP.desktop
 	source = OpenPnP.png
 	sha256sums = 3950df2d39f52c501d2bd3d663c5044d769b55c83f5cbbc3909726c3f6cb8cac
-	sha256sums = 7658037d685d39b77383e5fa9aef9946a6fffa8c95c7d2b3b0732065ddc15bb4
+	sha256sums = 2fbdcf9db689c5bafa3f531211c8258f57443da6197c5a18e2384bb85a492cb9
 	sha256sums = 077cb8d431a443ee67636ed8454f4637042d462a6934c78f739a66abeb288176
 
 pkgname = openpnp
