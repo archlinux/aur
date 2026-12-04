@@ -1,0 +1,7 @@
+#!/bin/sh
+app_dir=$(dirname "$(readlink -f "$0")")
+exec /usr/bin/java \
+  --add-opens=java.base/java.lang=ALL-UNNAMED \
+  --add-opens=java.desktop/java.awt=ALL-UNNAMED \
+  --add-opens=java.desktop/java.awt.color=ALL-UNNAMED \
+  -jar "$app_dir/openpnp-gui-0.0.1-alpha-SNAPSHOT.jar" "$@"
