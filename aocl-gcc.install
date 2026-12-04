@@ -1,6 +1,6 @@
 post_install() {
-	if pacman -Q env-modules &> /dev/null; then
-		echo "env-modules seems to be installed:"
+	if pacman -Q environment-modules &> /dev/null; then
+		echo "environment-modules seems to be installed:"
 		echo "If configured correctly, you can conveniently use"
 		echo "  $ module load aocl-gcc"
 		echo "to set up the environment for AMD Optimizing CPU Libraries."
