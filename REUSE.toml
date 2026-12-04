@@ -1,0 +1,10 @@
+version = 1
+
+[[annotations]]
+path = [
+    "PKGBUILD",
+    ".SRCINFO",
+    ".gitignore",
+]
+SPDX-FileCopyrightText = "csmantle <aur at csmantle dot top>"
+SPDX-License-Identifier = "0BSD"
