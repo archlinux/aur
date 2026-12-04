@@ -1,39 +1,48 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=arrowdl
-pkgver=4.2.1
-pkgrel=2
+pkgver=4.2.3
+pkgrel=1
 pkgdesc="A mass download manager that helps you to select, organize, prioritize and run your downloads in parallel."
 arch=('x86_64')
 url="https://www.arrow-dl.com"
 license=('LGPL-3.0-or-later AND CC-BY-SA-3.0')
 depends=(
   'hicolor-icon-theme'
-  'libtorrent-rasterbar'
+  'libgcc'
+  'libstdc++'
   'openssl'
   'qt6-base'
   'yt-dlp'
 )
 makedepends=(
-  'boost'
+  # 'boost'
   'cmake'
   'desktop-file-utils'
+  # 'git'
   'qt6-tools'
 )
 conflicts=('downzemall')
 install="$pkgname.install"
-source=("$pkgname-$pkgver.tar.gz::https://github.com/setvisible/ArrowDL/archive/v$pkgver.tar.gz")
-sha256sums=('df44b18ab75b6efc645b2f5ea0932b3fa36c5e51865353c3ae5e9b1876b40622')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/setvisible/ArrowDL/archive/v$pkgver.tar.gz"
+        'openssl-path.patch'
+        'libtorrent-rasterbar.patch')
+sha256sums=('ac40d60df83227256816f11a9e10c878029463063999424b45a9a14294b777e3'
+            '6518c476b9b1782a46889d785401ac8c7ef9e29bcf783945e12bed93e89cad04'
+            '37060cac03e4a40eba1a348784bbe0c749efe03d045a4273cd343e52592ba817')
 
 prepare() {
   cd "ArrowDL-$pkgver"
 
-  # set absolute path to app directory
+  # Set OpenSSL path
+  patch -Np1 -i ../openssl-path.patch
+
+  # Fix invalid use of incomplete types
+  # Fix ‘name_length’ was not declared in this scope
+  patch -Np1 -i ../libtorrent-rasterbar.patch
+
+  # Set absolute path to app directory
   sed -i 's|ABSOLUTE/PATH/TO/APP/DIRECTORY|opt/arrowdl|g' \
     web-extension/launcher/unix/*.json
-
-  # Look for system shared object, not source archive
-  sed -i 's/libtorrent-rasterbar.a/libtorrent-rasterbar.so/g' \
-    cmake/Modules/FindLibtorrentRasterbar.cmake
 
   # Set StartupWMClass
   desktop-file-edit --set-key=StartupWMClass --set-value="$pkgname" \
@@ -44,15 +53,11 @@ build() {
   local cmake_options=(
     -B build
     -S "ArrowDL-$pkgver"
-    -W no-dev
+    -W no-author
     -D CMAKE_BUILD_TYPE='RelWithDebInfo'
-    -D CMAKE_INSTALL_PREFIX='/usr'
+    -D CMAKE_INSTALL_PREFIX="/opt/$pkgname"
     -D CMAKE_SKIP_RPATH='YES'
     -D BUILD_TESTS='OFF'
-    -D LibtorrentRasterbar_LIBRARIES='/usr/lib/libtorrent-rasterbar.so'
-    -D OPENSSL_INCLUDE_DIRS='/usr/include/openssl'
-    -D OPENSSL_CRYPTO_LIBRARY='/usr/lib/libcrypto.so'
-    -D OPENSSL_SSL_LIBRARY='/usr/lib/libssl.so'
   )
   cmake "${cmake_options[@]}"
   cmake --build build

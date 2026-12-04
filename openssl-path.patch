@@ -1,0 +1,27 @@
+diff -Npur a/cmake/Modules/FindOpenSSLPreferablyFromQt6.cmake b/cmake/Modules/FindOpenSSLPreferablyFromQt6.cmake
+--- a/cmake/Modules/FindOpenSSLPreferablyFromQt6.cmake	2026-12-04 10:39:54.000000000 -0700
++++ b/cmake/Modules/FindOpenSSLPreferablyFromQt6.cmake	2026-12-04 15:19:32.683911500 -0700
+@@ -94,19 +94,19 @@ if(MSVC OR MSYS OR MINGW)
+ else()
+ 
+     set(OPENSSL_CRYPTO_LIBRARY
+-        "${OpenSSL_ROOT_DIR}/lib/x86_64-linux-gnu/libcrypto.so"
++        "${OpenSSL_ROOT_DIR}/lib/libcrypto.so"
+     )
+ 
+     set(OPENSSL_SSL_LIBRARY
+-        "${OpenSSL_ROOT_DIR}/lib/x86_64-linux-gnu/libssl.so"
++        "${OpenSSL_ROOT_DIR}/lib/libssl.so"
+     )
+ 
+     set(OPENSSL_CRYPTO_BIN
+-        "${OpenSSL_ROOT_DIR}/lib/x86_64-linux-gnu/libcrypto.so.3"
++        "${OpenSSL_ROOT_DIR}/lib/libcrypto.so.4"
+     )
+ 
+     set(OPENSSL_SSL_BIN
+-        "${OpenSSL_ROOT_DIR}/lib/x86_64-linux-gnu/libssl.so.3"
++        "${OpenSSL_ROOT_DIR}/lib/libssl.so.4"
+     )
+ 
+ endif()

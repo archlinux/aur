@@ -8,3 +8,5 @@
 !.nvchecker.toml
 !LICENSE
 !arrowdl.install
+!openssl-path.patch
+!libtorrent-rasterbar.patch

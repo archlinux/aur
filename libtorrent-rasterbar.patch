@@ -1,0 +1,65 @@
+diff -Npur a/3rd/libtorrent-rasterbar/src/torrent.cpp b/3rd/libtorrent-rasterbar/src/torrent.cpp
+--- a/3rd/libtorrent-rasterbar/src/torrent.cpp	2026-12-04 10:39:54.000000000 -0700
++++ b/3rd/libtorrent-rasterbar/src/torrent.cpp	2026-12-04 15:00:31.926240438 -0700
+@@ -1560,16 +1560,18 @@ bool is_downloading_state(int const st)
+ 			GENERAL_NAME* gen = sk_GENERAL_NAME_value(gens, i);
+ 			if (gen->type != GEN_DNS) continue;
+ 			ASN1_IA5STRING* domain = gen->d.dNSName;
+-			if (domain->type != V_ASN1_IA5STRING || !domain->data || !domain->length) continue;
+-			auto const* torrent_name = reinterpret_cast<char const*>(domain->data);
+-			auto const name_length = aux::numeric_cast<std::size_t>(domain->length);
++			if (ASN1_STRING_type(domain) != V_ASN1_IA5STRING || !ASN1_STRING_get0_data(domain) || !ASN1_STRING_length(domain)) continue;
++			string_view const torrent_name(
++				reinterpret_cast<char const*>(ASN1_STRING_get0_data(domain)),
++				aux::numeric_cast<std::size_t>(ASN1_STRING_length(domain))
++			);
+ 
+ #ifndef TORRENT_DISABLE_LOGGING
+-			if (i > 1) names += " | n: ";
+-			names.append(torrent_name, name_length);
++			if (!names.empty())
++				names += " | n: ";
++			names.append(torrent_name.data(), torrent_name.size());
+ #endif
+-			if (std::strncmp(torrent_name, "*", name_length) == 0
+-				|| std::strncmp(torrent_name, expected.c_str(), name_length) == 0)
++			if (torrent_name == "*"_sv || torrent_name == expected)
+ 			{
+ #ifndef TORRENT_DISABLE_LOGGING
+ 				match = true;
+@@ -1584,25 +1586,26 @@ bool is_downloading_state(int const st)
+ 
+ 		// no match in the alternate names, so try the common names. We should only
+ 		// use the "most specific" common name, which is the last one in the list.
+-		X509_NAME* name = X509_get_subject_name(cert);
++		X509_NAME const* name = X509_get_subject_name(cert);
+ 		int i = -1;
+-		ASN1_STRING* common_name = nullptr;
++		ASN1_STRING const* common_name = nullptr;
+ 		while ((i = X509_NAME_get_index_by_NID(name, NID_commonName, i)) >= 0)
+ 		{
+-			X509_NAME_ENTRY* name_entry = X509_NAME_get_entry(name, i);
++			X509_NAME_ENTRY const* name_entry = X509_NAME_get_entry(name, i);
+ 			common_name = X509_NAME_ENTRY_get_data(name_entry);
+ 		}
+-		if (common_name && common_name->data && common_name->length)
++		if (common_name && ASN1_STRING_get0_data(common_name) && ASN1_STRING_length(common_name))
+ 		{
+-			auto const* torrent_name = reinterpret_cast<char const*>(common_name->data);
+-			auto const name_length = aux::numeric_cast<std::size_t>(common_name->length);
++			string_view const torrent_name(
++				reinterpret_cast<char const*>(ASN1_STRING_get0_data(common_name)),
++				aux::numeric_cast<std::size_t>(ASN1_STRING_length(common_name))
++			);
+ 
+ #ifndef TORRENT_DISABLE_LOGGING
+ 			if (!names.empty()) names += " | n: ";
+-			names.append(torrent_name, name_length);
++			names.append(torrent_name.data(), torrent_name.size());
+ #endif
+-			if (std::strncmp(torrent_name, "*", name_length) == 0
+-				|| std::strncmp(torrent_name, expected.c_str(), name_length) == 0)
++			if (torrent_name == "*"_sv || torrent_name == expected)
+ 			{
+ #ifdef TORRENT_DISABLE_LOGGING
+ 				return true;
