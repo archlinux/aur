@@ -1,6 +1,6 @@
 pkgbase = anarlog-bin
 	pkgdesc = AI notepad for meetings — local-first, E2EE desktop note-taking app
-	pkgver = 2.0.6
+	pkgver = 2.0.7
 	pkgrel = 1
 	url = https://anarlog.so
 	arch = x86_64
@@ -28,11 +28,11 @@ pkgbase = anarlog-bin
 	provides = anarlog
 	conflicts = anarlog
 	options = !strip
-	source = LICENSE-2.0.6::https://raw.githubusercontent.com/fastrepl/anarlog/desktop_v2.0.6/LICENSE
+	source = LICENSE-2.0.7::https://raw.githubusercontent.com/fastrepl/anarlog/desktop_v2.0.7/LICENSE
 	sha256sums = ba9cc3a7e074c5cfe3985d6956f24c9f7575592a0483e314c9fcb4f72ee1b615
-	source_x86_64 = anarlog-2.0.6-x86_64.deb::https://cdn.crabnebula.app/asset/01M8SPJ81VYQPYFVKD5DC8AZHT
-	sha256sums_x86_64 = 98beecd954a4f34bf1e2a7e2b5bc60366f16f852acd20ce8956b2dd0870946fb
-	source_aarch64 = anarlog-2.0.6-aarch64.deb::https://cdn.crabnebula.app/asset/01M8SPJNW3ENHN0XAV6KSP1W4C
-	sha256sums_aarch64 = bb9826ab52cb086641dd70084adc04d6eb634d3751baf1ec8dee44fb4315db4f
+	source_x86_64 = anarlog-2.0.7-x86_64.deb::https://cdn.crabnebula.app/asset/01M8Y2N3H9CQYYQGMPJVBV25GW
+	sha256sums_x86_64 = ca8a61eee8bf827ab7a4780eb1e45fc2e569f24519ebf660684c35be7d0b171e
+	source_aarch64 = anarlog-2.0.7-aarch64.deb::https://cdn.crabnebula.app/asset/01M8Y2NJTHCYSK4KEVE73D28T1
+	sha256sums_aarch64 = 68dfbb8dc03474c38eab153dc4ace4e422ae5053a16c54f561906547069ebf9a
 
 pkgname = anarlog-bin
