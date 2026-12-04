@@ -1,7 +1,7 @@
 # Maintainer: Ivan Krivosheev <py.krivosheev@gmail.com>
 
 pkgname=pa-notify
-pkgver=1.6.3
+pkgver=1.7.0
 pkgrel=0
 pkgdesc="PulseAudio or PipeWire volume notification"
 arch=(x86_64)
@@ -10,7 +10,7 @@ license=(MIT)
 depends=(libnotify libpulse)
 makedepends=(cmake)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-md5sums=('d897d7a1fbf6e740010b5e6486cd76ee')
+md5sums=('bf78bbc2d6991e07b852d6c4b4c60944')
 
 build() {
     export CFLAGS+=" ${CPPFLAGS}"
