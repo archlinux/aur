@@ -11,8 +11,8 @@
 # `xray` is satisfied by any package that provides it (xray, xray-bin, xray-git).
 
 pkgname=networkmanager-vpn-plugin-xray
-pkgver=0.1.0
-pkgrel=2
+pkgver=0.1.1
+pkgrel=1
 pkgdesc="NetworkManager VPN plugin for Xray-core (VLESS/Reality/XTLS, Trojan) using Xray's native TUN"
 arch=('x86_64')
 url='https://github.com/pinecrew/networkmanager-xray'

@@ -1,7 +1,7 @@
 pkgbase = networkmanager-vpn-plugin-xray
 	pkgdesc = NetworkManager VPN plugin for Xray-core (VLESS/Reality/XTLS, Trojan) using Xray's native TUN
-	pkgver = 0.1.0
-	pkgrel = 2
+	pkgver = 0.1.1
+	pkgrel = 1
 	url = https://github.com/pinecrew/networkmanager-xray
 	arch = x86_64
 	license = GPL-2.0-or-later
@@ -19,7 +19,7 @@ pkgbase = networkmanager-vpn-plugin-xray
 	optdepends = v2ray-domain-list-community: geosite: entries in split-sites
 	optdepends = v2ray-geoip: geoip: entries in split-sites
 	optdepends = plasma-nm-vpn-plugin-xray: Plasma network applet and System Settings support
-	source = networkmanager-xray::git+https://github.com/pinecrew/networkmanager-xray.git#tag=0.1.0
+	source = networkmanager-xray::git+https://github.com/pinecrew/networkmanager-xray.git#tag=0.1.1
 	sha256sums = SKIP
 
 pkgname = networkmanager-vpn-plugin-xray
