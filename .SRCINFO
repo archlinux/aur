@@ -1,0 +1,13 @@
+pkgbase = hekate
+	pkgdesc = Header-only C++23 command-line parser with nested sub-commands
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/flajann2/hekate
+	arch = any
+	license = MIT
+	checkdepends = gtest
+	makedepends = cmake
+	source = hekate-0.3.0.tar.gz::https://github.com/flajann2/hekate/archive/refs/tags/v0.3.0.tar.gz
+	sha256sums = 7cc4780d412c4b11e3b91d5821ec13f9870ea85e07470e21de8ca928dc3d50b3
+
+pkgname = hekate
