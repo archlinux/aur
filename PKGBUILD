@@ -2,7 +2,7 @@
 # Contributor: zexadev (original author) <https://github.com/zexadev>
 
 pkgname=gw2api-bin
-pkgver=4.33.1
+pkgver=4.34.1
 pkgrel=1
 pkgdesc="Reverse Google Gemini web protocol into OpenAI-compatible API. Single binary with built-in admin dashboard."
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ install="${pkgname}.install"
 
 source_x86_64=("${url}/releases/download/v${pkgver}/gemini-web2api-go_v${pkgver}_linux_amd64")
 source_aarch64=("${url}/releases/download/v${pkgver}/gemini-web2api-go_v${pkgver}_linux_arm64")
-sha256sums_x86_64=('62b783fd8bc20b8cb23710746369d00414cab4f869104dd18103249cb65b0c9d')
-sha256sums_aarch64=('c55cc4419045ecba9178ab8bd61a25cef55a830a481aeded34fae8f9badc751b')
+sha256sums_x86_64=('256bf327f83737294856275b3fbb6f3dcfa92d5e47cd3f80160a7aa9f4b62c04')
+sha256sums_aarch64=('07571510fb7e46e4ccc71d7a45b6ba224baa8043a8995490870a1ae38fb61c4c')
 
 package() {
     local _arch_suffix="${CARCH/x86_64/amd64}"
