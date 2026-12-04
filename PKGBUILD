@@ -2,15 +2,15 @@
 # Contributor: GI_Jack <GI_Jack@hackermail.com>
 # Contributor: dreieck (https://aur.archlinux.org/account/dreieck)
 pkgname=python-arc4
-pkgver=0.5.0
-pkgrel=2
+pkgver=0.6.0
+pkgrel=1
 pkgdesc="A small and insanely fast ARCFOUR (RC4) cipher implementation for Python"
 arch=('aarch64' 'armv7h' 'i686' 'x86_64')
 url="https://github.com/manicmaniac/arc4"
 license=("MIT")
 depends=(
   'glibc'
-  'python>=3.7'
+  'python>=3.11'
 )
 makedepends=(
   'git'
@@ -20,7 +20,7 @@ makedepends=(
   'python-setuptools'
 )
 source=("git+$url#tag=$pkgver")
-b2sums=('733b54a0806dd6e1cf5e1b736568f6150c1cffda1cbb5edf51f1469dcdc9109beb2a04aca23c9ddfd4cbd64fe8013482341fc5b5cf6ac78f304323332aba6203')
+b2sums=('15d9ff8420038eefc526cd71d4d1e551e8cdf3e3578190c803e5ee073f32cef19ad3f53af3d5c7fc00ef2847f58354af09df43aaf8f7eac9232ba2a416de28a5')
 
 prepare() {
   git -C arc4 clean -dfx
