@@ -1,21 +1,19 @@
 # Maintainer: slatkin@woims.net
 pkgname=mbv
-pkgver=0.30.1
+pkgver=0.31.0
 pkgrel=1
 pkgdesc="mpv/Emby and Audiobookshelf front-end"
 arch=('x86_64')
 url="https://github.com/slatkin/mbv"
-license=('MIT')
+license=('MIT' 'GPL-3.0-or-later')
 depends=('mpv' 'pipewire' 'wayland' 'libxkbcommon' 'libxkbcommon-x11' 'libxcb' 'libx11' 'fontconfig' 'vulkan-icd-loader')
-optdepends=('pinwin>=0.4.1: pinned panel support')
 source=("${pkgname}-${pkgver}-linux-x86_64.tar.gz::https://github.com/slatkin/${pkgname}/releases/download/v${pkgver}/${pkgname}-${pkgver}-linux-x86_64.tar.gz")
-sha256sums=('1249abe7d1c551dcc9149c030389fd6cd1a0ce706a08e19658595a24ddd00858')
+sha256sums=('249749781e65e64d470f8605c773b0d61e0f650075aff1d8414eff18fe176f7a')
 
 package() {
     cd "${pkgname}-${pkgver}"
     install -Dm755 "${pkgname}" "${pkgdir}/usr/bin/${pkgname}"
     install -Dm755 "mbvd" "${pkgdir}/usr/bin/mbvd"
-    install -Dm755 "mbv-tui" "${pkgdir}/usr/bin/mbv-tui"
     install -Dm755 "mbv-owner" "${pkgdir}/usr/bin/mbv-owner"
     install -Dm644 "mbv.desktop" "${pkgdir}/usr/share/applications/${pkgname}.desktop"
     install -Dm644 "icon.svg" "${pkgdir}/usr/share/icons/hicolor/scalable/apps/${pkgname}.svg"
