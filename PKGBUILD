@@ -1,7 +1,7 @@
 # Maintainer: alcubierre-drive
 pkgname=files2clip
 pkgrel=1
-pkgver=r6.9506342
+pkgver=r7.beba06b
 pkgdesc="A simple daemon that consumes files in a directory and pastes them to wl clipboard"
 arch=('any')
 url="https://github.com/alcubierre-drive/files2clip"

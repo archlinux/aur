@@ -1,6 +1,6 @@
 pkgbase = files2clip
 	pkgdesc = A simple daemon that consumes files in a directory and pastes them to wl clipboard
-	pkgver = r6.9506342
+	pkgver = r7.beba06b
 	pkgrel = 1
 	url = https://github.com/alcubierre-drive/files2clip
 	arch = any
