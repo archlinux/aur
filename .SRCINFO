@@ -1,6 +1,6 @@
 pkgbase = kastio
 	pkgdesc = Cast the desktop screen and sound to an LG webOS TV, and receive casts from an Android phone
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/Snoozyman/kastio
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = kastio
 	optdepends = libva-mesa-driver: hardware video encoding on AMD
 	optdepends = intel-media-driver: hardware video encoding on Intel
 	options = !lto
-	source = kastio-0.1.1.tar.gz::https://github.com/Snoozyman/kastio/archive/refs/tags/v0.1.1.tar.gz
-	sha256sums = 1e5d4f58dff1aba6680ec388827b1081fe6ac8fa88b64a7fadf286b3a8d65c2e
+	source = kastio-0.1.2.tar.gz::https://github.com/Snoozyman/kastio/archive/refs/tags/v0.1.2.tar.gz
+	sha256sums = 0123bb9efd79e569e7312dbac081118029aaa01563c28d22f2258ff65c86ca99
 
 pkgname = kastio
