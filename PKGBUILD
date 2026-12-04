@@ -1,5 +1,6 @@
 # Based on the template from https://daveparrish.net/posts/2019-11-16-Better-AppImage-PKGBUILD-template.html
-# Maintainer : Sergey Kostrukov <sergey at kostrukov dot com>
+# Maintainer : Rafael Cosquiere (https://rafaelcosquiere.com)
+# Contributor : Sergey Kostrukov <sergey at kostrukov dot com>
 # Contributor : Tianrui Wei <archlinux_aur at mail dot tianrui-wei dot com>
 # Contributor : Marcio Silva <marcionps at gmail dot com>
 
@@ -11,8 +12,8 @@ pkgrel=2
 pkgdesc="The to-do list to organize work & life."
 arch=('x86_64')
 url="https://todoist.com/"
-license=('custom:Commercial')
-depends=('zlib' 'fuse2')
+license=('LicenseRef-Todoist')
+depends=('zlib' 'fuse2' 'gtk3' 'nss' 'alsa-lib')
 options=('!strip' '!debug')
 _appimage="${pkgname}-${pkgver}.AppImage"
 source_x86_64=("${_appimage}::https://electron-dl.todoist.net/linux/Todoist-linux-${pkgver}-x86_64-latest.AppImage")
@@ -28,10 +29,14 @@ build() {
   local _desktop="squashfs-root/${_pkgname}.desktop"
 
   # Adjust .desktop so it will work outside of AppImage container.
-  # Upstream's Exec already ends in "--no-sandbox %U", so the replacement must
+  # Upstream's Exec already ends in "%U", so the replacement must
   # not add a field code of its own: the spec allows at most one per Exec line
   # and GLib (uwsm, gio launch) rejects the entry outright when there are two.
   sed -i -E "s|^Exec=AppRun|Exec=env DESKTOPINTEGRATION=false /usr/bin/${_pkgname}|" "${_desktop}"
+
+  # Keep Chromium's sandbox on: upstream's AppRun already adds --no-sandbox by
+  # itself when user namespaces are unavailable (e.g. linux-hardened)
+  sed -i -E "s|^(Exec=.*) --no-sandbox|\1|" "${_desktop}"
 
   # Same environment for the desktop action, and an absolute path instead of $PATH
   sed -i -E "s|^Exec=${_pkgname} |Exec=env DESKTOPINTEGRATION=false /usr/bin/${_pkgname} |" "${_desktop}"
@@ -68,6 +73,11 @@ package() {
   cp -a "${srcdir}/squashfs-root/usr/share/icons" "${pkgdir}/usr/share/"
   mkdir -p "${pkgdir}/usr/share/pixmaps/"
   install -Dm644 "${srcdir}/squashfs-root/usr/share/icons/hicolor/512x512/apps/todoist.png" "${pkgdir}/usr/share/pixmaps"
+
+  # License: the AppImage ships no license text for Todoist itself
+  install -dm755 "${pkgdir}/usr/share/licenses/${pkgname}"
+  echo "Todoist is proprietary software. See https://www.todoist.com/terms-of-service" \
+    > "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 
   # Symlink executable
   install -dm755 "${pkgdir}/usr/bin"
