@@ -3,7 +3,7 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=uqportal-bin
-pkgver=0.8.0
+pkgver=0.8.1
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/uqportal'
@@ -11,16 +11,16 @@ pkgdesc='uQ'\''s file manager, file picker and Open with dialog (an xdg-desktop-
 license=('GPL-3.0-or-later')
 depends=('xdg-desktop-portal' 'qt6-base>=6.9' 'qt6-declarative>=6.9' 'qt6-svg' 'glibc' 'gcc-libs' 'hicolor-icon-theme' 'xdg-utils' 'libarchive' 'glib2' 'gvfs' 'gvfs-mtp' 'polkit')
 optdepends=('qt6-wayland: run natively on Wayland' 'papirus-icon-theme: the icons uQ uses' 'ffmpegthumbnailer: thumbnails of videos' 'udisks2: mount, unlock and eject drives from the side list' 'gvfs-smb: Windows and NAS shares' 'uq: File picker page in uQ Settings')
-provides=('uqportal=0.8.0')
+provides=('uqportal=0.8.1')
 conflicts=('uqportal' 'uq<0.3.41')
 install='uqportal-bin.install'
 options=('!strip' '!debug')
-source=('uqportal-0.8.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqportal/releases/download/v0.8.0/uqportal-0.8.0-1-x86_64.pkg.tar.zst')
-noextract=('uqportal-0.8.0-1-x86_64.pkg.tar.zst')
-sha256sums=('c6b78f13ce7e1de9dbd9ccf898e39e719de7699c43de5ba7c0fe0aeb0ab5600b')
+source=('uqportal-0.8.1-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqportal/releases/download/v0.8.1/uqportal-0.8.1-1-x86_64.pkg.tar.zst')
+noextract=('uqportal-0.8.1-1-x86_64.pkg.tar.zst')
+sha256sums=('d4e109dd77ec22b7c5a17c3e22bd7888a4f0ae3d73f2c84dc8f73bc8fb3aa106')
 
 package() {
-    bsdtar -xpf "$srcdir/uqportal-0.8.0-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
+    bsdtar -xpf "$srcdir/uqportal-0.8.1-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
         --exclude .MTREE --exclude .INSTALL --exclude .CHANGELOG
     [ ! -d "$pkgdir/usr/share/licenses/uqportal" ] || mv "$pkgdir/usr/share/licenses/uqportal" "$pkgdir/usr/share/licenses/uqportal-bin"
 }
