@@ -6,8 +6,8 @@
 # 通过系统 electron43 运行，与国内版、kimi-work-bin 可并存。
 
 pkgname=kimi-work-intl-bin
-pkgver=3.2.29
-pkgrel=2
+pkgver=3.2.30
+pkgrel=1
 _prefix='/opt/kimi-work-intl'
 pkgdesc='Kimi Work desktop client, international build pinned to the overseas region'
 arch=('x86_64')
@@ -44,7 +44,7 @@ noextract=("kimi_${pkgver}.exe")
 sha256sums=(
   '85e9c4268a8ee267755f0f3faa4b7cd957db27d57d0c22d53cb2c691d34f0ec2'
   '817e0d47bca30dfb87aa2e9df40fb94ba1d3704305d2b6b0f2b4359e4ab7e304'
-  '7d8d45288ddc4cf56ad07b3eaa9ab2c72b39afd441479c9dabb1dcde52c824c4'
+  '395246a18a64ff70b3a2b65bd9b4ba2cec5a62c1b031ebbb1dbd8be9ba3a9543'
   'dc2c12c5fff0b616dd983b6fb07f426dcefa1167e0d05bbc807fc7346da0ef9b'
   '3f7d7bbc4b0f443344755ac0dee7d5752e3c51018134467f8748b0862b86f41a'
   'ab973d8d007cfed09bf051378baf4fd220f545a5533ab5e9269aad8674e7f468'
@@ -57,7 +57,7 @@ sha256sums=(
   '6eb3d22d134011b4abd6a1bca09ba4e1147a972873f457db3b8d96a262774e0e'
   '00e33811cde3a6c40c14ff8ab9d7a2ed94492608bd93ca5a026ed1c24735c300'
 )
-sha256sums_x86_64=('2afd2550eec778c9bc0f01632ad3a2bdc6b344789b4a7ce847f6491640cd9bef')
+sha256sums_x86_64=('3f04a889f04bf66c44b58b7bf46924a1210762f5339bc290577fe333728a26bc')
 
 prepare() {
   local _res="${srcdir}/payload/resources/resources"
