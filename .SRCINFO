@@ -1,0 +1,24 @@
+pkgbase = hackerscad-git
+	pkgdesc = The hacker's CAD: parametric solid models written as code, edited with the mouse too
+	pkgver = r590.94af079
+	pkgrel = 1
+	url = https://hackerscad.com
+	arch = x86_64
+	license = GPL-3.0-only WITH LicenseRef-hackerscad-model-exception
+	makedepends = git
+	makedepends = ldc
+	makedepends = dub
+	depends = gtk4
+	depends = libadwaita
+	depends = gtksourceview5
+	depends = opencascade
+	depends = gcc-libs
+	depends = glibc
+	depends = hicolor-icon-theme
+	provides = hackerscad
+	conflicts = hackerscad
+	options = !debug
+	source = git+https://github.com/trikko/hackerscad.git
+	sha256sums = SKIP
+
+pkgname = hackerscad-git
