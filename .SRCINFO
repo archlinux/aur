@@ -1,6 +1,6 @@
 pkgbase = m3ga-panopticon
 	pkgdesc = Recursive photo overview and pixel-exact viewer for KDE Plasma
-	pkgver = 0.0.1
+	pkgver = 0.0.2
 	pkgrel = 1
 	url = https://github.com/Megaguy32/m3ga-panopticon
 	arch = x86_64
@@ -30,9 +30,9 @@ pkgbase = m3ga-panopticon
 	optdepends = qt6-imageformats: WebP, TIFF and more image formats
 	optdepends = kimageformats: AVIF, HEIF, JPEG XL, PSD, RAW and more image formats
 	options = !lto
-	source = m3ga-panopticon-0.0.1.tar.gz::https://github.com/Megaguy32/m3ga-panopticon/archive/refs/tags/v0.0.1.tar.gz
+	source = m3ga-panopticon-0.0.2.tar.gz::https://github.com/Megaguy32/m3ga-panopticon/archive/refs/tags/v0.0.2.tar.gz
 	source = cxx-qt-cmake::git+https://github.com/KDAB/cxx-qt-cmake.git#commit=64e63f560737b3b7f85ef8267c5918e4b8176d5a
-	sha256sums = f57c3fdc9a3e5cf06b4667ea6892da27c9b57c44ebe7e8350e3692e41cfdd792
+	sha256sums = f22a660dae27d3ce109ba84aacc1c6d5e8f75844746dbf23727111cea3fe1193
 	sha256sums = SKIP
 
 pkgname = m3ga-panopticon
