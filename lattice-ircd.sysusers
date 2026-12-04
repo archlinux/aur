@@ -1,0 +1,2 @@
+g lattice-ircd -
+u lattice-ircd -:lattice-ircd "Lattice IRC daemon" / /usr/bin/nologin
