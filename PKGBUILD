@@ -2,7 +2,7 @@
 
 pkgname=qtextpad
 pkgdesc="Lightweight cross-platform text editor using KF6's syntax highlighting repository."
-pkgver=1.12
+pkgver=2.0
 pkgrel=1
 arch=('i686' 'x86_64')
 url='https://github.com/zrax/qtextpad'
@@ -10,7 +10,7 @@ license=('GPL3')
 depends=('syntax-highlighting')
 makedepends=('cmake')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz")
-sha256sums=('b43d54625b060fedd14fb6c66056586a3f68beed699bbc90c0bced6e7492dd05')
+sha256sums=('7a1686e8144fd780603409897046e857ee5596a87c24fa2de55a43728097b4af')
 
 build() {
     mkdir -p "${srcdir}/build"
