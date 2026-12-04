@@ -4,8 +4,8 @@
 pkgname=python-enamlx
 _pkg=enamlx
 epoch=
-pkgver=0.6.4
-pkgrel=2
+pkgver=0.6.6
+pkgrel=1
 pkgdesc='Additional Qt Widgets for Enaml'
 arch=(any)
 url=https://github.com/frmdstryr/enamlx
@@ -21,7 +21,7 @@ makedepends=(
 optdepends=()
 checkdepends=()
 source=("https://github.com/frmdstryr/enamlx/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('8300235c9e074c031102c8412bff10d8dece9de024e00cd2a8008675b88a86ec')
+sha256sums=('f4b588da95f6d53e77893a514af8db4dea7e292a9bc104b3e2ae1551bd9b383e')
 
 build() {
 	cd "$_pkg-$pkgver"
