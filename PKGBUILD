@@ -5,9 +5,9 @@
 # SRS is an independent project, not affiliated with SIV or its author.
 
 pkgname=srs-sysinfo
-pkgver=3.1.0
+pkgver=3.1.1
 pkgrel=1
-pkgdesc="Linux system information viewer inspired by SIV64X (independent, not affiliated with SIV): GTK3 GUI, 558 report items, user guide, CPU and GPU burn-in, benchmarks"
+pkgdesc="Linux system information viewer inspired by SIV64X (independent, not affiliated with SIV): GTK3 GUI, 561 report items, user guide, CPU and GPU burn-in, benchmarks"
 arch=('x86_64')
 url="https://github.com/eugenesflanagin-spec/srs-sysinfo"
 # SRS itself is GPL-3.0-or-later; GPL-3.0-only = the three files of the GPU service srs-burnerd ported from
@@ -54,7 +54,7 @@ optdepends=(
 )
 install=srs-sysinfo.install   # removing the package runs "srs-burnerd --remove" if the GPU service was set up (installing never switches it on)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e680b06dbe880839ccbeea0e9277458b1b01f38e0eac3a64e3a444f43cda1a5b')
+sha256sums=('c55db50a6805863d47455e1f1693f32972ed8f945333353aecb503d26fa6f2e9')
 
 build() {
   cd "$pkgname-$pkgver"

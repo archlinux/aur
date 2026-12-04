@@ -1,6 +1,6 @@
 pkgbase = srs-sysinfo
-	pkgdesc = Linux system information viewer inspired by SIV64X (independent, not affiliated with SIV): GTK3 GUI, 558 report items, user guide, CPU and GPU burn-in, benchmarks
-	pkgver = 3.1.0
+	pkgdesc = Linux system information viewer inspired by SIV64X (independent, not affiliated with SIV): GTK3 GUI, 561 report items, user guide, CPU and GPU burn-in, benchmarks
+	pkgver = 3.1.1
 	pkgrel = 1
 	url = https://github.com/eugenesflanagin-spec/srs-sysinfo
 	install = srs-sysinfo.install
@@ -54,7 +54,7 @@ pkgbase = srs-sysinfo
 	optdepends = clblast: OpenCL matrix library rows of the GPU benchmarks (loaded at run time)
 	optdepends = nvidia-utils: CUDA back end of GPU Burnin and the GPU Compute comparison (NVIDIA driver library libcuda), and NVML (libnvidia-ml) for The Big Top and the GPU service on NVIDIA cards (loaded at run time; ZLUDA works instead on AMD for CUDA)
 	optdepends = cuda: NVIDIA runtime compiler (libnvrtc) for SRS CUDA kernels, only a fallback since 2.3 (not needed with ZLUDA; may remove ZLUDA); can be installed later from Options
-	source = srs-sysinfo-3.1.0.tar.gz::https://github.com/eugenesflanagin-spec/srs-sysinfo/archive/refs/tags/v3.1.0.tar.gz
-	sha256sums = e680b06dbe880839ccbeea0e9277458b1b01f38e0eac3a64e3a444f43cda1a5b
+	source = srs-sysinfo-3.1.1.tar.gz::https://github.com/eugenesflanagin-spec/srs-sysinfo/archive/refs/tags/v3.1.1.tar.gz
+	sha256sums = c55db50a6805863d47455e1f1693f32972ed8f945333353aecb503d26fa6f2e9
 
 pkgname = srs-sysinfo
