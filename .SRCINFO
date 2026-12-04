@@ -1,6 +1,6 @@
 pkgbase = uqportal
-	pkgdesc = uQ's file picker and Open with dialog: an xdg-desktop-portal backend in the uQ theme
-	pkgver = 0.3.1
+	pkgdesc = uQ's file manager, file picker and Open with dialog (an xdg-desktop-portal backend) in the uQ theme
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uqportal
 	install = uqportal.install
@@ -17,13 +17,14 @@ pkgbase = uqportal
 	depends = glibc
 	depends = gcc-libs
 	depends = hicolor-icon-theme
+	depends = xdg-utils
 	optdepends = qt6-wayland: run natively on Wayland
 	optdepends = papirus-icon-theme: the icons uQ uses
 	optdepends = ffmpegthumbnailer: thumbnails of videos
 	optdepends = udisks2: mount, unlock and eject drives from the side list
 	optdepends = uq: File picker page in uQ Settings
 	conflicts = uq<0.3.41
-	source = uqportal-0.3.1.tar.gz::https://github.com/asafelobotomy/uqportal/archive/refs/tags/v0.3.1.tar.gz
-	sha256sums = 2d3edb043a4fbc13f3530dc1b81b8322224e8d3076120d2eae1d4df783d41e5f
+	source = uqportal-0.4.0.tar.gz::https://github.com/asafelobotomy/uqportal/archive/refs/tags/v0.4.0.tar.gz
+	sha256sums = 3ee5cb9a343fd1f0ddb463f201fbaccda727ddac44ccb2138618c08bcd9971ef
 
 pkgname = uqportal
