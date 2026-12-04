@@ -1,6 +1,6 @@
 # Maintainer: Edmundo Sanchez <zomundo at gmail dot com>
 pkgname=colibri-bin
-pkgver=2.2.0
+pkgver=2.3.0
 pkgrel=1
 pkgdesc='Tiny local inference engine for large MoE models (prebuilt)'
 arch=('x86_64')
@@ -20,8 +20,8 @@ source=(
     # Release tarball ships an empty web/dist, so build the `coli web` dashboard from source
     "colibri-src-${pkgver}.tar.gz::https://github.com/JustVugg/colibri/archive/refs/tags/v${pkgver}.tar.gz"
 )
-sha256sums=('b1e2bc8a650b2b216e17357614cfcb4355a83fb9d3077d61f8e1d63beea14d72'
-            '8b4f2fa5b6433b72d8a12c1b169c4437d3cb0d8301d11f1abf9456e85b9df65a')
+sha256sums=('242fffa007a7fd03dc45b4f3ee9eaebc7b299e4c2fe499481c0c8c8f528de999'
+            '03ed0fe0cdc84757ddd0e0e864a83201201f94646cdfe8cfb5f114e7b64dbb91')
 
 build() {
     cd "${srcdir}/colibri-${pkgver}/web"
