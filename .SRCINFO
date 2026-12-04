@@ -1,6 +1,6 @@
 pkgbase = ir
 	pkgdesc = Run standalone R scripts from embedded dependency metadata
-	pkgver = 0.4.1
+	pkgver = 0.4.2
 	pkgrel = 1
 	url = https://github.com/r-lib/ir
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = ir
 	conflicts = ir-bin
 	options = !lto
 	options = !debug
-	source = ir-0.4.1.tar.gz::https://github.com/r-lib/ir/archive/v0.4.1.tar.gz
-	sha512sums = 1ceea6f67f18f2caf9cffe7604e52fc55bf8498bdcec3786e2cad7b5265864a06987336aff6dea799c3305c45787c4b8c5505b2e90f72a03c9dfb2c2f5c51822
+	source = ir-0.4.2.tar.gz::https://github.com/r-lib/ir/archive/v0.4.2.tar.gz
+	sha512sums = 5d36f88835eaa73635aab2204de70f438b05dfd4db520cd2076a5859e1687224e61e0155052a18999f3b2ce9795d28b58f10caaacb4364016a70e9f58743d534
 
 pkgname = ir
