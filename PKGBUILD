@@ -1,7 +1,7 @@
 # Maintainer: Guru <anjanaya@gmail.com>
 pkgname=open-pencil-bin
 pkgver=0.17.0
-pkgrel=1
+pkgrel=2
 pkgdesc="AI-native design editor. Open-source Figma alternative built with Tauri."
 arch=('x86_64')
 url="https://github.com/open-pencil/open-pencil"
@@ -17,9 +17,6 @@ options=('!strip')
 
 package() {
     bsdtar -xf "${srcdir}/data.tar.gz" -C "${pkgdir}"
-
-    # Fix empty Categories in .desktop file
-    sed -i 's/^Categories=$/Categories=Graphics;/' "${pkgdir}/usr/share/applications/OpenPencil.desktop"
 
     install -Dm644 "${srcdir}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
