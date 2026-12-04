@@ -1,6 +1,6 @@
 # Maintainer: Carmine Paolino <carmine@paolino.me>
 pkgname=chatwithwork-desktop-bin
-pkgver=0.20.3
+pkgver=0.21.0
 pkgrel=1
 pkgdesc="Chat with Work Desktop: the desktop app, terminal interface and background agent"
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ options=('!debug' '!strip')
 _repo="https://github.com/crmne/chatwithwork-desktop"
 source_x86_64=("${_repo}/releases/download/v${pkgver}/Chat-with-Work-Desktop-${pkgver}-Linux-x86_64.tar.gz")
 source_aarch64=("${_repo}/releases/download/v${pkgver}/Chat-with-Work-Desktop-${pkgver}-Linux-aarch64.tar.gz")
-sha256sums_x86_64=('b8f122bc91f633820937e780ca14819eebb085283422c9a0ea64df14878a15ea')
-sha256sums_aarch64=('f1553a2fa47b31f57ef7c1a075669b1268500bffc83d2676fc9946e593e9eb50')
+sha256sums_x86_64=('27ec1f53c4d57c130982299993d59cdfac1bcbc0f720677e8c6670ee5ee0b99f')
+sha256sums_aarch64=('2f5fa5f8c5c1961f6faa9b332edec451d15ab80a5a3336fd593ea1d863971c24')
 
 package() {
   local target
