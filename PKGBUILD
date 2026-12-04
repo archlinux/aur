@@ -6,7 +6,7 @@ pkgbase=sourcemod
 pkgname=(sourcemod-scripting sourcemod sourcemod-src)
 # SourceMod's version: the stable branch's tag, <version>.<build>, the build being the number of
 # commits, which SourceMod's versioning counts with git
-pkgver=1.12.0.7263
+pkgver=1.12.0.7264
 pkgrel=1
 pkgdesc="SourceMod, the scripting and administration platform for Source engine game servers"
 arch=(x86_64 aarch64)
@@ -72,7 +72,7 @@ source=("git+https://github.com/alliedmodders/sourcemod.git#tag=$_tag"
   zydis-amalgamate-paths.patch
   source-sdk.txt
   spcomp.sh)
-sha512sums=('be06272f270c9bb15ba4733bdc96ddbe259d00512be674e173ec17d7fc2478a16a451a832bfa2746469d7a139509cc56e6b86643be933f6222b728d9e65f9ff1'
+sha512sums=('4256c734caace0dabc53f95ffb04d6ac14273bc47874fb6f19b6ad21349eb5185a0bb49d89878b3607f715888809c873b177e52394a583eaf72091370ac86248'
   'SKIP'
   'SKIP'
   'SKIP'
@@ -103,7 +103,7 @@ sha512sums=('be06272f270c9bb15ba4733bdc96ddbe259d00512be674e173ec17d7fc2478a16a4
   '54c1386ffdc6c6efdbedccdaddffedc78e3e7c31f7b4de7cec0561a28f5364123cb776216efc39cadec5292488d06a8a49ed9d65ed244f4b1d724215ca8283ab'
   'f427709e7137dd0249070ffa3aedaf9c04b434172d56d8d453ada2d0c439c2b31a9c82551da5c993468fc286edba756d86073268894394ba5190fc1475ca09b3'
   '3a4c60a485304553ee1ca87ac0e96ba636cb8f0a311c71a0a73b3926964a3ff700c7cca6d24ddef04547dd90bd58f6dec26d137da6286d1c409ebcd6e6ed2bf2')
-b2sums=('59f12a547a045efdd89e77588a5bce5cbfd9f5752b02e4b7ea11bc3477180bf54514de263b047b02f7e579cb4318441bcf3ab4e4ecfb62adf01af08b43930d34'
+b2sums=('2a7df13ec00ef8484f06212c49b9bdeb07a9c3d9ef32788cc18b3e82bf446f3097bdc9adafadb457b821e9daa1ac78625455efe6f4aa96fc9f6112b2ea377da3'
   'SKIP'
   'SKIP'
   'SKIP'
