@@ -2,7 +2,7 @@
 # Contributor: Ulysses R. Ribeiro <ulyssesrr@gmail.com>
 
 pkgname=llama-cpp-rocm-git
-pkgver=r12998.16daf82ee2
+pkgver=r13000.8b8de44c28
 pkgrel=1
 pkgdesc='LLM inference in C/C++'
 arch=(x86_64)
@@ -22,6 +22,7 @@ replaces=(
   llama-cpp-vulkan
 )
 makedepends=(
+  ccache
   cmake
   git
   ninja
@@ -44,11 +45,16 @@ build() {
         -DCMAKE_INSTALL_PREFIX=/usr \
         -DLLAMA_BUILD_APP=OFF \
         -DLLAMA_BUILD_SERVER=ON \
-        # Switch to ON to build the Web UI
         -DLLAMA_BUILD_UI=OFF \
         -DLLAMA_BUILD_EXAMPLES=OFF \
         -DLLAMA_BUILD_TESTS=OFF \
-    && cmake --build build
+        -DGGML_NATIVE=ON \
+        -DGGML_LTO=ON \
+        -DGGML_HIP_GRAPHS=ON \
+        -DGGML_HIP_MMQ_MFMA=ON \
+        -DGGML_HIP_NO_VMM=ON \
+        -DGGML_HIP_RCCL=OFF \
+    && cmake --build build --parallel "$(nproc)"
 }
 
 package() {
