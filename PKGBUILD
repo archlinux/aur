@@ -2,7 +2,7 @@
 pkgname=ghost-downloader-bin
 _pkgname=Ghost-Downloader
 _debname=com.xychr.ghostdownloader
-pkgver=4.6.3
+pkgver=4.6.4
 pkgrel=1
 pkgdesc="A multi-threading async downloader with QThread based on PyQt/PySide.多线程下载器,协程下载器"
 arch=(
@@ -37,8 +37,8 @@ source=("${pkgname%-bin}.sh")
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.tar.xz::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-Linux-arm64.tar.xz")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.tar.xz::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-Linux-x86_64.tar.xz")
 sha256sums=('1ea8181f36e7a4b37f6fbe8c2c9bda7bd92fcc4e7934cedca97eed1826751b67')
-sha256sums_aarch64=('5273bbc8780e3d9ec53888df99ed25371494addcaf0f901c91530ae14b698067')
-sha256sums_x86_64=('9c2d1711e397a177e1edf320aaa1871ad2fe295864b5d95950127d944798e7d0')
+sha256sums_aarch64=('4cc647f12d3f8d954da2f6e2fc2c337a42bda95d49f5ea561685308046646174')
+sha256sums_x86_64=('c351eaf9ecc45f7fbb58fdd5852c666902b2d0d4cd838315a3f72fe0f4af7601')
 _generate_icons() {
 	local _src="${srcdir}/usr/lib/${pkgname%-bin}/logo.png" _s _max _last=0 _sizes=()
 	_max=$(magick identify -format '%[fx:min(w,h)]' "${_src}") || return 1

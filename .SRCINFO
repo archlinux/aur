@@ -1,6 +1,6 @@
 pkgbase = ghost-downloader-bin
 	pkgdesc = A multi-threading async downloader with QThread based on PyQt/PySide.多线程下载器,协程下载器
-	pkgver = 4.6.3
+	pkgver = 4.6.4
 	pkgrel = 1
 	url = https://gd.xychr.com/
 	arch = aarch64
@@ -20,12 +20,12 @@ pkgbase = ghost-downloader-bin
 	optdepends = n-m3u8dl-re
 	provides = ghost-downloader
 	conflicts = ghost-downloader
-	noextract = ghost-downloader-4.6.3-x86_64.tar.xz
+	noextract = ghost-downloader-4.6.4-x86_64.tar.xz
 	source = ghost-downloader.sh
 	sha256sums = 1ea8181f36e7a4b37f6fbe8c2c9bda7bd92fcc4e7934cedca97eed1826751b67
-	source_aarch64 = ghost-downloader-4.6.3-aarch64.tar.xz::https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/download/v4.6.3/Ghost-Downloader-v4.6.3-Linux-arm64.tar.xz
-	sha256sums_aarch64 = 5273bbc8780e3d9ec53888df99ed25371494addcaf0f901c91530ae14b698067
-	source_x86_64 = ghost-downloader-4.6.3-x86_64.tar.xz::https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/download/v4.6.3/Ghost-Downloader-v4.6.3-Linux-x86_64.tar.xz
-	sha256sums_x86_64 = 9c2d1711e397a177e1edf320aaa1871ad2fe295864b5d95950127d944798e7d0
+	source_aarch64 = ghost-downloader-4.6.4-aarch64.tar.xz::https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/download/v4.6.4/Ghost-Downloader-v4.6.4-Linux-arm64.tar.xz
+	sha256sums_aarch64 = 4cc647f12d3f8d954da2f6e2fc2c337a42bda95d49f5ea561685308046646174
+	source_x86_64 = ghost-downloader-4.6.4-x86_64.tar.xz::https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/download/v4.6.4/Ghost-Downloader-v4.6.4-Linux-x86_64.tar.xz
+	sha256sums_x86_64 = c351eaf9ecc45f7fbb58fdd5852c666902b2d0d4cd838315a3f72fe0f4af7601
 
 pkgname = ghost-downloader-bin
