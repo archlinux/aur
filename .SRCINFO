@@ -1,0 +1,21 @@
+pkgbase = python-readcon
+	pkgdesc = Python bindings for readcon-core CON/convel file parser
+	pkgver = 0.23.2
+	pkgrel = 1
+	url = https://github.com/lode-org/readcon-core
+	arch = x86_64
+	license = MIT
+	makedepends = cmake
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-maturin
+	makedepends = python-wheel
+	makedepends = rust
+	depends = python
+	options = !debug
+	options = !strip
+	options = !lto
+	source = https://files.pythonhosted.org/packages/82/38/bc3d636d6f289038e6f52019ec9c302dac07c587d9cbfb2a8da629439ca0/readcon-0.23.2.tar.gz
+	sha256sums = 7dafa4ef4c661a0f7ede16ea448a88c63d671ca2223d546073d5012ad0f4c1e7
+
+pkgname = python-readcon
