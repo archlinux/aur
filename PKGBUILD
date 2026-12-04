@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-rs-bin
 pkgdesc="Terminal calendar app written in Rust"
 
-pkgver=0.2.16
+pkgver=0.2.17
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,9 +29,9 @@ options=(!strip)
 source=("README-${pkgver}.md::${_ghurlraw}/README.md")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}")
-sha256sums=('5a006c7275c1515e43a0f9d029540a242d633924ffc0ae5df101e814ea521974')
-sha256sums_x86_64=('6bc3257e1f01a60278cbc981764335e3201e91fea3d080897fc696f5428fce13')
-sha256sums_aarch64=('1a4f5e0103039aab3f24777d56d2972d6f4ad215a7fef852cd7aa481c1c8118b')
+sha256sums=('83868b0ae52dedf4dbb2c94d7a3322744473a58e579e70943a1722549be2b083')
+sha256sums_x86_64=('e95221ea7cab5fddae34f8926f88051c3300ac0d8f38f19059180b57ba52d006')
+sha256sums_aarch64=('6ede7e17e697c86c09ed15ddcdd1cf3a83528596d05c9fc4af76c58ea1f0bf5d')
 
 
 package() {
