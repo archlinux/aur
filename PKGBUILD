@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=jlivertool
 _pkgname=JLiverTool
-pkgver=3.3.0
+pkgver=3.4.0
 pkgrel=1
 pkgdesc="Simple Bilibili Danmaku Tool.Bilibili 弹幕机."
 arch=('any')
@@ -13,6 +13,7 @@ conflicts=("${pkgname}")
 depends=(
 	'xdotool'
 	'gdk-pixbuf2'
+	'alsa-lib'
 	'gtk3'
 	'openssl-3'
 	'libxkbcommon-x11'
@@ -26,8 +27,8 @@ source=(
 	"${pkgname}-${pkgver}.tar.gz::${_ghurl}/archive/refs/tags/v${pkgver}.tar.gz"
 	"${pkgname}.sh"
 )
-sha256sums=('ebd7ae7da338d35035c4e18d95e8f0e9ef8515cb59101ef708a8e433677a8eda'
-			'a46613b6df5ea182d243b68fa5ed3df97f307cf9d81788c9ff4c0e1d6f671dfe')
+sha256sums=('d1d67cd63770379f9ba68e4da5e960094a47ab3f8e18f31c22369ec1155d2ded'
+            'a46613b6df5ea182d243b68fa5ed3df97f307cf9d81788c9ff4c0e1d6f671dfe')
 _get_project_dir() {
 	local d
 	while IFS= read -r d; do
@@ -51,7 +52,6 @@ _generate_icons() {
 	for (( _s=16; _s<=_max; _s*=2 )); do
 		_sizes+=("$_s"); _last=$_s; (( _s<=64 && _s*3/2<=_max )) && { _sizes+=("$((_s*3/2))"); _last=$((_s*3/2)); }
 	done
-	(( _max > _last )) && _sizes+=("$_max")
 	for _s in "${_sizes[@]}"; do
 		install -d "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps"; magick "${_src}" -background none -filter Lanczos -resize "${_s}x${_s}^" -gravity center -extent "${_s}x${_s}" -strip -define png:compression-level=9 "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/${pkgname}.png"
 	done
