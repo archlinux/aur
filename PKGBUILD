@@ -3,7 +3,7 @@
 
 pkgname=alchitry-labs-bin
 _pkgname=alchitry-labs
-pkgver=2.0.63
+pkgver=2.0.64
 pkgrel=1
 pkgdesc='Alchitry Labs - The Easiest Way to Program FPGAs'
 arch=('x86_64')
@@ -17,7 +17,7 @@ depends=('gmp' 'alsa-lib' 'glibc' 'libxi' 'libxtst')
 options=('!strip')
 
 source=("$pkgname-$pkgver.tar.gz::https://github.com/alchitry/Alchitry-Labs-V2/releases/download/$pkgver/alchitry-labs-$pkgver-linux-amd64.tar.gz")
-sha256sums=("dcd0f5311421b70bdf5f1b42dfc972c5579103eb5e4037357c98dbb6f4c94210")
+sha256sums=("364d67b0781a32483dcc7f1d9e6ac8c1b270064544e4b5a01f106e74ddd127af")
 
 package() {
     local _appdir="/usr/lib/alchitry/${_pkgname}"
