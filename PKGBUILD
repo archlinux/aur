@@ -2,7 +2,7 @@
 
 pkgname=beardrive-bin
 _pkgname=beardrive
-pkgver=0.20.0
+pkgver=0.20.1
 pkgrel=1
 pkgdesc='Synced file system for AI agents to mount, sync, and track folders'
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ optdepends=(
 _base="${url}/releases/download/v${pkgver}"
 source_x86_64=("${_base}/beardrive_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${_base}/beardrive_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('e8ad6d8dec6bac67f8d293a97c7412a6ea0f9085414fd76d5767bc0104c107e6')
-sha256sums_aarch64=('cd962e8a49f325e19be127446b48bea76aa3ece03460b4f9e29e1b45d12a3902')
+sha256sums_x86_64=('deb0dfb883bf077244587c834f0a86ca12b590c4e58417bee609aebe394820ec')
+sha256sums_aarch64=('ea3cb486d8e92e066475853c86c6d378b61329242abe5d53ddc31d32cef5adc0')
 
 package() {
     install -Dm755 bdrive "${pkgdir}/usr/bin/bdrive"
