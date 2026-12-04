@@ -1,11 +1,13 @@
 pkgbase = crystal-remix-icon-theme-git
 	pkgdesc = A remixed Crystal icon theme for KDE Plasma 5
-	pkgver = v1.1.r0.g238b626
+	pkgver = 2.8.r0.gf8863b5
 	pkgrel = 1
 	url = https://www.pling.com/p/1226130
 	arch = any
 	license = LGPL
 	makedepends = git
+	provides = crystal-remix-icon-theme
+	conflicts = crystal-remix-icon-theme
 	source = crystal-remix-icon-theme-git::git+https://github.com/dangvd/crystal_remix.git
 	sha256sums = SKIP
 
