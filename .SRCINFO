@@ -1,0 +1,25 @@
+pkgbase = soroi-gangway
+	pkgdesc = Your SSH hosts in one window: find one, see if it answers, and connect, with a built-in SSH client and Rosé Pine themes
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/soroistack/soroi-desktop
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	depends = gcc-libs
+	depends = glibc
+	depends = libglvnd
+	depends = libxkbcommon
+	depends = wayland
+	depends = libx11
+	depends = libxcursor
+	depends = libxi
+	depends = libxrandr
+	optdepends = openssh: connect with ssh instead of the built-in client
+	optdepends = tailscale: list Tailscale peers
+	optdepends = avahi: list SSH servers on the local network
+	source = soroi-gangway-0.1.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/gangway-v0.1.0.tar.gz
+	sha256sums = 8c584f1241c958c1d886af8ade133dfb58d46a015715fe90aa24e48a969278fb
+
+pkgname = soroi-gangway
