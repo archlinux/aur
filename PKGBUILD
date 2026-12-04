@@ -26,6 +26,7 @@ makedepends=(
 	'python-installer'
 	'python-wheel'
 	'python-setuptools'
+	'iamgemagick'
 )
 options=(
 	'!emptydirs'
