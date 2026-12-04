@@ -2,8 +2,8 @@
 
 pkgname=python-liger-kernel
 _pkgname=Liger-Kernel
-pkgver=0.8.5
-pkgrel=2
+pkgver=0.8.6
+pkgrel=1
 pkgdesc="Efficient Triton kernels for LLM training"
 arch=('any')
 url="https://github.com/linkedin/Liger-Kernel"
@@ -41,7 +41,7 @@ source=(
     "$pkgname-$pkgver.tar.gz::https://github.com/linkedin/Liger-Kernel/archive/refs/tags/v$pkgver.tar.gz"
     'experimental-ops-package.patch'
 )
-sha256sums=('dc2e4e886ea858d9523a28ee2f3d8cef6ea8daffa9b14b5000eff5e67787a3f3'
+sha256sums=('6d431f58f6d7837b8b7ce9e1d8a0eab841b8b8ae1da81d74a6cd101fc823c8d1'
             '38554a4ae52740d8470829b10bd07b7edd227eb125bae3288fef138b6aadcfc8')
 
 prepare() {
