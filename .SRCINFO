@@ -4,6 +4,7 @@ pkgbase = libccittfax-git
 	pkgrel = 1
 	url = https://github.com/thinkoid/libccittfax
 	arch = x86_64
+	arch = aarch64
 	license = WTFPL
 	makedepends = git
 	makedepends = meson
