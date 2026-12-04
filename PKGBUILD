@@ -3,14 +3,14 @@
 # Contributor: devome <evinedeng@hotmail.com>
 
 pkgbase=opentelemetry-python-contrib
-pkgver=0.67b0
+pkgver=0.67b1
 pkgrel=1
 arch=("any")
 _url="https://github.com/open-telemetry/${pkgbase}"
 license=("Apache-2.0")
 makedepends=('git' 'python-build' 'python-hatchling' 'python-installer' 'python-setuptools' 'python-wheel')
 source=("${pkgbase}::git+${_url}.git#tag=v${pkgver}")
-b2sums=('a79c05b2da34399a2943ede77c0a8fbf63db57a54dd16d29c149cdc7cd4edf85a48f5446da66ba6ca34ad0dfd9a8f23960e1d8fe63bce47eafdfcf48acd1af70')
+b2sums=('1aacc6c9e208bf91d915a337b88c80bb0f36d09c830620d8713f214b66372b4ff14ceb317bc4856c8913130a035d8866e79008b0c93ad8b6edf478a611c65db4')
 
 # run './geninfo.sh' to generate following variables
 pkgname=(
