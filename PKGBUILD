@@ -2,7 +2,7 @@
 _base=py-pde
 pkgname=python-${_base}
 pkgdesc="Python package for solving partial differential equations"
-pkgver=0.60.0
+pkgver=0.61.0
 pkgrel=1
 arch=(any)
 url="https://github.com/zwicker-group/${_base}"
@@ -23,7 +23,7 @@ optdepends=('python-h5py: storing data in the hierarchical file format'
   'python-jax: using jax as a backend'
   'python-pytorch: Using torch as a backend')
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz)
-sha512sums=('0f91ffc3c6215e8ce80762fbe36c69da07bf28ea6aef08b3b6fa12f9e873d1fa20e2f8d24d008abe7640c11566c98daebd78a8ffe2031bc397e04f745f463a4e')
+sha512sums=('9ad988b8d9576fceb740718ac831d94ac06c78d421dec9b609acdedf1b3488950ede76ab43b4179542574d5233c99bbe478624e2bda0ef12fc90fa7a305861fc')
 
 build() {
   cd ${_base}-${pkgver}

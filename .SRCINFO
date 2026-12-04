@@ -1,6 +1,6 @@
 pkgbase = python-py-pde
 	pkgdesc = Python package for solving partial differential equations
-	pkgver = 0.60.0
+	pkgver = 0.61.0
 	pkgrel = 1
 	url = https://github.com/zwicker-group/py-pde
 	arch = any
@@ -31,7 +31,7 @@ pkgbase = python-py-pde
 	optdepends = python-py-modelrunner: running simulations and handling I/O
 	optdepends = python-jax: using jax as a backend
 	optdepends = python-pytorch: Using torch as a backend
-	source = py-pde-0.60.0.tar.gz::https://github.com/zwicker-group/py-pde/archive/0.60.0.tar.gz
-	sha512sums = 0f91ffc3c6215e8ce80762fbe36c69da07bf28ea6aef08b3b6fa12f9e873d1fa20e2f8d24d008abe7640c11566c98daebd78a8ffe2031bc397e04f745f463a4e
+	source = py-pde-0.61.0.tar.gz::https://github.com/zwicker-group/py-pde/archive/0.61.0.tar.gz
+	sha512sums = 9ad988b8d9576fceb740718ac831d94ac06c78d421dec9b609acdedf1b3488950ede76ab43b4179542574d5233c99bbe478624e2bda0ef12fc90fa7a305861fc
 
 pkgname = python-py-pde
