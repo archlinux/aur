@@ -2,7 +2,7 @@
 
 pkgname=openpnp-git
 pkgver=r5155.5bd404cfc7
-pkgrel=1
+pkgrel=2
 pkgdesc="Open Source SMT Pick and Place Hardware and Software"
 arch=('aarch64' 'x86_64')
 url='https://openpnp.org/'
@@ -14,7 +14,7 @@ conflicts=('openpnp')
 source=("${pkgname}::git+https://github.com/openpnp/openpnp.git"
         'OpenPnP' 'OpenPnP.desktop')
 sha256sums=('SKIP'
-            '7a6bbaa87f90d56a860e0f5df9b3653c27c6843c5084c972d46ea4b46c2f50dc'
+            '2135c968f00dd92373a8f44210571c3e123168a019c65a0627f9c1cb1979d101'
             '2fbdcf9db689c5bafa3f531211c8258f57443da6197c5a18e2384bb85a492cb9')
 
 pkgver() {
@@ -42,6 +42,7 @@ package() {
   cd "${srcdir}/${pkgname}"
   install -Dm644 target/openpnp-gui-0.0.1-alpha-SNAPSHOT.jar \
     "$pkgdir/usr/share/openpnp/openpnp.jar"
+  install -Dm644 VERSION.txt "$pkgdir/usr/share/openpnp/VERSION.txt"
   install -dm755 "$pkgdir/usr/share/openpnp/lib"
   cp -a target/lib/*.jar "$pkgdir/usr/share/openpnp/lib/"
   install -Dm755 "$srcdir/OpenPnP" "$pkgdir/usr/bin/OpenPnP"

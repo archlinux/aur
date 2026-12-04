@@ -1,4 +1,5 @@
 #!/bin/sh
+cd /usr/share/openpnp || exit 1
 exec /usr/bin/java \
   --add-opens=java.base/java.lang=ALL-UNNAMED \
   --add-opens=java.desktop/java.awt=ALL-UNNAMED \

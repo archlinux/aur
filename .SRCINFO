@@ -1,7 +1,7 @@
 pkgbase = openpnp-git
 	pkgdesc = Open Source SMT Pick and Place Hardware and Software
 	pkgver = r5155.5bd404cfc7
-	pkgrel = 1
+	pkgrel = 2
 	url = https://openpnp.org/
 	arch = aarch64
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = openpnp-git
 	source = OpenPnP
 	source = OpenPnP.desktop
 	sha256sums = SKIP
-	sha256sums = 7a6bbaa87f90d56a860e0f5df9b3653c27c6843c5084c972d46ea4b46c2f50dc
+	sha256sums = 2135c968f00dd92373a8f44210571c3e123168a019c65a0627f9c1cb1979d101
 	sha256sums = 2fbdcf9db689c5bafa3f531211c8258f57443da6197c5a18e2384bb85a492cb9
 
 pkgname = openpnp-git
