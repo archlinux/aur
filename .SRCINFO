@@ -1,0 +1,16 @@
+pkgbase = hudr-bin
+	pkgdesc = Fast (<2 ms), zero-fork, cross-platform LLM statusline renderer in Rust (binary release)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/kryptic-sh/hudr
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = hudr=0.1.0
+	conflicts = hudr
+	source_x86_64 = hudr-v0.1.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hudr/releases/download/v0.1.0/hudr-v0.1.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 87ee638ea455e87809f7789e926783f7d5b4f1637af7699a3a386aa7c52d38d6
+	source_aarch64 = hudr-v0.1.0-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hudr/releases/download/v0.1.0/hudr-v0.1.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 8d0b399d068e8a0e576d56880d92ab374976d5d69b66885ad371857adc880a51
+
+pkgname = hudr-bin
