@@ -1,22 +1,51 @@
 # Maintainer: mengh04 <mengh04@users.noreply.github.com>
 pkgname=shotori
 pkgver=0.20.1
-pkgrel=1
-pkgdesc="Wayland-first screenshot tool with built-in OCR, self-drawn UI via gpui-kit"
-arch=('x86_64')
-url="https://github.com/mengh04/shotori"
+pkgrel=2
+pkgdesc="Wayland-native screenshot tool with annotations, pins, long-capture, and on-device OCR"
+arch=('x86_64' 'aarch64')
+url="https://shotori.mengh04.top"
 license=('MIT')
-depends=('gcc-libs' 'libxcb' 'libxau' 'libxdmcp' 'libxkbcommon')
-source=("shotori-${pkgver}-x86_64.tar.gz::https://github.com/mengh04/shotori/releases/download/v${pkgver}/shotori-v${pkgver}-x86_64.tar.gz")
-sha256sums=('0ac2f61b1fd9312b143c7ef1117536f366676a4847b1fac6591cfcb37212188a')
+depends=(
+    'gcc-libs'
+    'glibc'
+    'hicolor-icon-theme'
+    'libxcb'
+    'libxkbcommon'
+    'libxkbcommon-x11'
+    'vulkan-icd-loader'
+    'wayland'
+)
+makedepends=(
+    'cargo'
+    'fontconfig'
+    'freetype2'
+    'pkgconf'
+)
+optdepends=(
+    'vulkan-driver: GPU rendering backend'
+    'xdg-desktop-portal: native Save As file dialog'
+)
+options=('!lto')
+source=("${pkgname}-${pkgver}.tar.gz::https://github.com/shotori-screenshot/shotori/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('469782388c4e64f48e389763a1baaf4f00de94dfd27aa8b2db15ad49f0d9d0a3')
+
+prepare() {
+    cd "${pkgname}-${pkgver}"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+    cd "${pkgname}-${pkgver}"
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+    cargo build --frozen --release
+}
 
 package() {
-    install -Dm0755 shotori -t "$pkgdir/usr/bin/"
-    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-}
-# shotori-desktop-assets
-eval "$(declare -f package | sed '1s/package/package_without_desktop/')"
-package() {
-    package_without_desktop
-    DESTDIR="$pkgdir" sh "$srcdir/scripts/install-desktop.sh" /usr
+    cd "${pkgname}-${pkgver}"
+    install -Dm0755 "target/release/${pkgname}" -t "${pkgdir}/usr/bin/"
+    install -Dm0644 LICENSE -t "${pkgdir}/usr/share/licenses/${pkgname}/"
+    DESTDIR="${pkgdir}" sh scripts/install-desktop.sh /usr
 }
