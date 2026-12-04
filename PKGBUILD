@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=mcp-toolbox-bin
-pkgver=1.18.0
+pkgver=1.19.0
 pkgrel=1
 pkgdesc='MCP server for databases (prebuilt)'
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('glibc')
 provides=("mcp-toolbox=${pkgver}")
 conflicts=('mcp-toolbox')
 source=("mcp-toolbox-${pkgver}::https://storage.googleapis.com/mcp-toolbox-for-databases/v${pkgver}/linux/amd64/toolbox")
-sha256sums=('ea848baf2bfa84cf93341a7ff10bd5b1961dfed1077e644a78e6128492db339d')
+sha256sums=('084e17df89cb988fdeb9c6bc55f01623fb538baaf1c8f6f311a07ffea8c6026f')
 
 package() {
   install -Dm755 "mcp-toolbox-${pkgver}" "${pkgdir}/usr/bin/mcp-toolbox"
