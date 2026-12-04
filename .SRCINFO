@@ -1,6 +1,6 @@
 pkgbase = ai-usagebar
 	pkgdesc = Omarchy/Waybar widgets + TUI for tracking multi-provider AI plan usage
-	pkgver = 1.57.1
+	pkgver = 1.57.2
 	pkgrel = 1
 	url = https://github.com/akitaonrails/ai-usagebar
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = ai-usagebar
 	conflicts = ai-usagebar-bin
 	options = !lto
 	options = !debug
-	source = ai-usagebar-1.57.1.tar.gz::https://github.com/akitaonrails/ai-usagebar/archive/refs/tags/v1.57.1.tar.gz
-	sha256sums = 706a0dc85888342928edf7a1d76967a02d2474aca74b111085145a2961f6d6c8
+	source = ai-usagebar-1.57.2.tar.gz::https://github.com/akitaonrails/ai-usagebar/archive/refs/tags/v1.57.2.tar.gz
+	sha256sums = 96a158c8bbe6bfe4b60a01263f94879e947b1fa4a2c62af97d1ebf7c87b43754
 
 pkgname = ai-usagebar
