@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=any-sync-gui
 _pkgname='Lan同步'
-pkgver=1.7.0
+pkgver=1.8.0
 _electronversion=25
 _nodeversion=18
 pkgrel=1
@@ -25,7 +25,7 @@ source=(
 	"${pkgname}.js"
 	"${pkgname}.sh"
 )
-sha256sums=('9d2cdada85b921de5784b8bc47aa63a72c1c1483f080fb07645cb8bb9fada539'
+sha256sums=('a3cc04e1156a59b402e79bb6f3d01e2de1792815f5aaf3d999e3a4f983c3a366'
             '4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_project_dir() {
