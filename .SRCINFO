@@ -1,6 +1,6 @@
 pkgbase = qoderwake-bin
 	pkgdesc = QoderWake local CLI and daemon (official prebuilt Linux runtime)
-	pkgver = 1.2.28
+	pkgver = 1.2.29
 	pkgrel = 1
 	url = https://qoder.com/
 	arch = x86_64
@@ -11,13 +11,13 @@ pkgbase = qoderwake-bin
 	depends = glibc
 	depends = python
 	optdepends = xdg-utils: open the QoderWake console in the default browser
-	provides = qoderwake=1.2.28
+	provides = qoderwake=1.2.29
 	conflicts = qoderwake
 	options = !strip
 	options = !debug
-	source_x86_64 = qoderwake-1.2.28-linux-amd64.tar.gz::https://download.qoder.com/qoderwake/releases/1.2.28/qoderwake_1.2.28_linux_amd64.tar.gz
-	sha256sums_x86_64 = 50d67d5aff85a64642eafe863b8df1691d8115953f02b52a49669fc3857259d5
-	source_aarch64 = qoderwake-1.2.28-linux-arm64.tar.gz::https://download.qoder.com/qoderwake/releases/1.2.28/qoderwake_1.2.28_linux_arm64.tar.gz
-	sha256sums_aarch64 = 263b2f438595adfa78d9f282cf7b51e8f8510cb2715f4bec6fb306f085479f8f
+	source_x86_64 = qoderwake-1.2.29-linux-amd64.tar.gz::https://download.qoder.com/qoderwake/releases/1.2.29/qoderwake_1.2.29_linux_amd64.tar.gz
+	sha256sums_x86_64 = 820c0de7f213e2497e58649dd3fb77b95cd48d795575508de306e3edc672b740
+	source_aarch64 = qoderwake-1.2.29-linux-arm64.tar.gz::https://download.qoder.com/qoderwake/releases/1.2.29/qoderwake_1.2.29_linux_arm64.tar.gz
+	sha256sums_aarch64 = 51db2166b59dcfaa6fc45103b03ed723278e558ea810dee483a6aa0cfa23f9d3
 
 pkgname = qoderwake-bin
