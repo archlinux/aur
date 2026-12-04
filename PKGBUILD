@@ -4,7 +4,7 @@
 _slug=Autinn
 _name=Autinn
 pkgname=vcvrack-autinn
-pkgver=2.6.32
+pkgver=2.6.34
 pkgrel=1
 pkgdesc='Autinn VCV Rack modules'
 arch=(aarch64 x86_64)
@@ -14,7 +14,7 @@ groups=(pro-audio vcvrack-plugins)
 depends=(gcc-libs vcvrack)
 makedepends=(git simde zstd)
 source=("git+https://github.com/NikolaiVChr/$_name#tag=v$pkgver")
-sha256sums=('e02112cebd2b112457b3a78d163926533de90a705954c0f19b464295a8306aa3')
+sha256sums=('68299f7c5500d1986093251aa30c4cec51b8d3f5217726a224c65c1f83821f18')
 
 prepare() {
   cd $_name
