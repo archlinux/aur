@@ -1,7 +1,7 @@
 # Maintainer: duanluan <duanluan@outlook.com>
 
 pkgname=qoder-cn
-pkgver=0.6.1
+pkgver=0.6.2
 pkgrel=1
 pkgdesc='Qoder CN desktop app, an agentic coding workbench from Alibaba'
 arch=('x86_64' 'aarch64')
@@ -36,10 +36,10 @@ noextract=(
   "Qoder-CN-linux-${pkgver}-arm64.deb"
 )
 sha256sums_x86_64=(
-  'b9e376981c11fad923d075d7a844c91ac12839d2002b90d49da8e5247da3c0bd'
+  '96317224a607ad8d8e8df256803902184e6aed82cd88e54bfcc2663f10b3e486'
 )
 sha256sums_aarch64=(
-  'c9b772d7d7b31eb9487f35c123f8039f15169a57c9228c39a809ab2e020bb4f1'
+  'e2a844d211c79884e87da3b84a57f691d70d821000983e90c34b8b8e9b7766d1'
 )
 
 package() {
