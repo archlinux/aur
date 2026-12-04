@@ -1,0 +1,14 @@
+pkgbase = tie
+	pkgdesc = A fast, mouse-friendly code editor for your terminal
+	pkgver = 1.2.2
+	pkgrel = 1
+	url = https://github.com/haris-rancevas/tie
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0
+	makedepends = go
+	provides = tie
+	source = tie-1.2.2.tgz::https://github.com/haris-rancevas/tie/archive/v1.2.2.tar.gz
+	sha256sums = 9fbedd1d8e2b5669a46e372400c3ea48f0d26f557df3548fe6d0a8b6f6015d8c
+
+pkgname = tie
