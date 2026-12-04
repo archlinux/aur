@@ -1,6 +1,6 @@
 # Maintainer: Anna Rose Wiggins <annabunches at gmail dot com>
 pkgname=joyful
-pkgver=0.2
+pkgver=0.3
 pkgrel=1
 pkgdesc="Joystick remapper"
 arch=('x86_64')
@@ -14,7 +14,7 @@ makedepends=('go>=1.24')
 checkdepends=('go>=1.24')
 options=(!debug)
 source=("$url/archive/$pkgname-$pkgver.tar.gz")
-sha256sums=('9f1e91ed5394b8d7c563bf9b0337388ef8ad0e6bf5cebe95aef50036b5d05590')
+sha256sums=('d891a26cf4470b389171f2b9a2f547d13f9e679aaf3c591cc83aff610e09a28c')
 
 build() {
     cd "$pkgname"

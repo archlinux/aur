@@ -1,6 +1,6 @@
 pkgbase = joyful
 	pkgdesc = Joystick remapper
-	pkgver = 0.2
+	pkgver = 0.3
 	pkgrel = 1
 	url = https://codeberg.org/annabunches/joyful
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = joyful
 	depends = alsa-lib
 	depends = espeak-ng
 	options = !debug
-	source = https://codeberg.org/annabunches/joyful/archive/joyful-0.2.tar.gz
-	sha256sums = 9f1e91ed5394b8d7c563bf9b0337388ef8ad0e6bf5cebe95aef50036b5d05590
+	source = https://codeberg.org/annabunches/joyful/archive/joyful-0.3.tar.gz
+	sha256sums = d891a26cf4470b389171f2b9a2f547d13f9e679aaf3c591cc83aff610e09a28c
 
 pkgname = joyful
