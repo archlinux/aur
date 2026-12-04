@@ -1,6 +1,6 @@
 pkgbase = ctranslate2
 	pkgdesc = A C++ and Python library for efficient inference with Transformer models.
-	pkgver = 4.9.1
+	pkgver = 4.9.2
 	pkgrel = 1
 	url = https://github.com/OpenNMT/CTranslate2
 	arch = x86_64
@@ -14,13 +14,13 @@ pkgbase = ctranslate2
 	makedepends = python-installer
 	makedepends = python-setuptools
 	makedepends = python-wheel
-	source = git+https://github.com/OpenNMT/CTranslate2.git#tag=v4.9.1
+	source = git+https://github.com/OpenNMT/CTranslate2.git#tag=v4.9.2
 	source = git+https://github.com/jarro2783/cxxopts.git
 	source = git+https://github.com/google/cpu_features.git
 	source = git+https://github.com/gabime/spdlog.git
 	source = git+https://github.com/google/ruy.git
 	source = git+https://github.com/pytorch/cpuinfo.git
-	sha256sums = e103d992baa5b53d19c6030ae45e64982e65ab688da92f609bb14878c61f97b5
+	sha256sums = a8676e529f722ff4c13f1e8d505f9bd44acad90342c1ffec9c67efff0c9d02fa
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
