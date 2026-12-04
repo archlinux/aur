@@ -4,7 +4,7 @@
 
 pkgname=openlp-git
 _pkgbase=openlp
-pkgver=3.1.2.r238.g1d1988a31
+pkgver=4.0a2.r12.g19743f9cf
 pkgrel=1
 pkgdesc="Church presentation and lyrics projection software."
 arch=('any')
@@ -41,6 +41,9 @@ depends=(
   'python-websockets'
   'python-qtawesome'
   'pyside6>=6.7'
+  'qt6-multimedia'
+  'qt6-multimedia-ffmpeg'
+  'qt6-webengine'
 )
 optdepends=(
   'libreoffice: display Impress presentations'
@@ -51,19 +54,21 @@ optdepends=(
   'python-pyodbc: import OPS Pro / WorshipCenter Pro / MediaShout databases'
   'python-mysql-connector: use a MySQL/MariaDB database'
   'python-psycopg2: use a PostgreSQL database'
-  'aspell: aspell-based spell checking'
+  'nuspell: spell-check backend (recommended)'
+  'aspell: alternative spell-check backend (also install matching aspell-<lang> dict)'
   'hspell: Hebrew spell checking support'
   'libvoikko: Finnish spell checking and grammar support'
-  'nuspell: nuspell-based spell checking (uses Hunspell dictionaries)'
 )
 install=openlp.install
 source=(
   "$_pkgbase::git+https://gitlab.com/openlp/openlp.git"
   'openlp.sh'
+  'qt6.12-compat.patch'
 )
 sha256sums=(
   'SKIP'
   '19c2f3c622585bf308efc259013fb5518feaf8cf14b51613e1e71778fcc2e8cf'
+  '3932d66929b8436b2237e28c624ca5a43f3ae797d9a83c471acf589ea5c4a978'
 )
 
 pkgver() {
@@ -73,8 +78,17 @@ pkgver() {
     printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
+prepare() {
+  cd "$srcdir/$_pkgbase"
+  # PySide6 6.12 compatibility (upstream MR !943); drop once merged
+  patch -Np1 -i "$srcdir/qt6.12-compat.patch"
+  # resources.py is tracked but also gitignored, so hatchling drops it from the wheel
+  sed -i '\|^openlp/core/resources\.py$|d' .gitignore
+}
+
 build() {
   cd "$srcdir/$_pkgbase"
+  rm -rf dist/
   python -m build --wheel --no-isolation
 }
 
@@ -94,7 +108,8 @@ package() {
   local tdestdir="$pkgdir/usr/share/$_pkgbase/i18n"
   install -d "$tdestdir"
 
+  # qt6-tools does not install a plain `lconvert` in PATH (that one is from qt5-tools)
   for file in "$tsrcdir"/*.ts; do
-    lconvert -i "$file" -o "$tdestdir/$(basename "$file" .ts).qm"
+    /usr/lib/qt6/bin/lconvert -i "$file" -o "$tdestdir/$(basename "$file" .ts).qm"
   done
 }

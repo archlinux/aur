@@ -1,0 +1,991 @@
+diff --git a/openlp/core/api/tab.py b/openlp/core/api/tab.py
+index 82e3842bc..a1b3153e3 100644
+--- a/openlp/core/api/tab.py
++++ b/openlp/core/api/tab.py
+@@ -30,7 +30,7 @@ from time import sleep
+ from PySide6 import QtCore, QtGui, QtWidgets
+ 
+ from openlp.core.api.deploy import download_and_install, download_version_info, get_installed_version
+-from openlp.core.common import get_network_interfaces
++from openlp.core.common import get_network_interfaces, is_checked
+ from openlp.core.common.i18n import translate
+ from openlp.core.common.registry import Registry
+ from openlp.core.lib.settingstab import SettingsTab
+@@ -372,7 +372,7 @@ class ApiTab(SettingsTab):
+         """
+         self.twelve_hour = False
+         # we have a set value convert to True/False
+-        if check_state == QtCore.Qt.CheckState.Checked:
++        if is_checked(check_state):
+             self.twelve_hour = True
+ 
+     def on_thumbnails_check_box_changed(self, check_state):
+@@ -381,7 +381,7 @@ class ApiTab(SettingsTab):
+         """
+         self.thumbnails = False
+         # we have a set value convert to True/False
+-        if check_state == QtCore.Qt.CheckState.Checked:
++        if is_checked(check_state):
+             self.thumbnails = True
+ 
+     def on_check_for_updates_button_clicked(self):
+diff --git a/openlp/core/common/__init__.py b/openlp/core/common/__init__.py
+index b833e9d65..f0706a59e 100644
+--- a/openlp/core/common/__init__.py
++++ b/openlp/core/common/__init__.py
+@@ -31,7 +31,7 @@ from ipaddress import IPv4Address, IPv6Address, AddressValueError
+ from pathlib import Path
+ from shutil import which
+ 
+-from PySide6 import QtGui
++from PySide6 import QtCore, QtGui
+ from PySide6.QtCore import QCryptographicHash as QHash
+ from PySide6.QtNetwork import QAbstractSocket, QHostAddress, QNetworkInterface
+ from chardet.universaldetector import UniversalDetector
+@@ -53,6 +53,17 @@ WHITESPACE_REGEX = re.compile(r'[ \t]+')
+ INTERFACE_FILTER = re.compile('^lo|loopback|docker|tun', re.IGNORECASE)
+ 
+ 
++def is_checked(check_state):
++    """
++    Return whether a checkbox state is checked.
++
++    Qt 6.12 emits ``stateChanged`` as an ``int``, while handlers are also called
++    directly with a ``Qt.CheckState`` value (for example from tests), so accept
++    both representations.
++    """
++    return check_state in (QtCore.Qt.CheckState.Checked, QtCore.Qt.CheckState.Checked.value)
++
++
+ def get_network_interfaces():
+     """
+     Creates a dictionary of local IPv4 interfaces on local machine.
+diff --git a/openlp/core/common/settings.py b/openlp/core/common/settings.py
+index bcc2bebcf..2d1f426de 100644
+--- a/openlp/core/common/settings.py
++++ b/openlp/core/common/settings.py
+@@ -26,8 +26,9 @@ import itertools
+ import json
+ import logging
+ import plistlib
++import re
+ import os
+-from enum import IntEnum
++from enum import Enum, IntEnum
+ from contextlib import suppress
+ from pathlib import Path
+ from tempfile import gettempdir
+@@ -873,12 +874,65 @@ class Settings(QtCore.QSettings):
+             default_value = Settings.__default_settings__[self.group() + '/' + key]
+         else:
+             default_value = Settings.__default_settings__[key]
++        # QSettings cannot round-trip Python objects (such as enums) on Qt 6.12.
++        # Use the plain value as the default and convert it back to the enum.
++        default = default_value.value if isinstance(default_value, Enum) else default_value
++        if isinstance(default_value, Enum) and self.contains(key) and not self._is_readable(key):
++            # Legacy PyObject variant that Qt cannot deserialise: recover the enum from the file, if possible.
++            recovered = self._recover_legacy_enum(key, default_value)
++            if recovered is not None:
++                return recovered
+         try:
+-            setting = super().value(key, default_value)
+-        except TypeError:
++            setting = super().value(key, default)
++        except (TypeError, RuntimeError) as error:
++            log.debug(f'Unreadable setting {key!r}, using default: {error}')
+             setting = default_value
+         return self._convert_value(setting, default_value)
+ 
++    def _is_readable(self, key):
++        """
++        Return False if QSettings cannot read the stored value for ``key`` (an unreadable legacy variant).
++
++        Reading without a default means a readable value is never None, so this costs one extra QSettings read
++        and never touches the INI file.
++        """
++        try:
++            return super().value(key) is not None
++        except (TypeError, RuntimeError):
++            return False
++
++    def _recover_legacy_enum(self, key, default_value):
++        """
++        Recover an enum from a legacy PyObject variant that Qt 6.12 cannot deserialise.
++
++        The pickled enum's integer is still in the INI file as ``K<int>\\x85\\x94R\\x94``, so it can be read
++        directly from the file. Only INI files are handled; other formats fall back to the default.
++
++        :param str key: The full settings key, e.g. ``custom/status``.
++        :param Enum default_value: The registered default, which gives the enum type.
++        :return: The recovered enum member, or None if it cannot be recovered.
++        """
++        if self.format() != QtCore.QSettings.Format.IniFormat:
++            return None
++        section, _, name = (self.group() + '/' + key if self.group() else key).rpartition('/')
++        try:
++            lines = Path(self.fileName()).read_text(encoding='utf-8', errors='replace').splitlines()
++        except OSError:
++            return None
++        in_section = False
++        for line in lines:
++            if line.startswith('['):
++                in_section = line.strip('[]') == section
++            elif in_section and line.startswith(f'{name}='):
++                match = re.search(r'K\\x([0-9a-fA-F]+)\\x85\\x94R\\x94', line)
++                if not match or type(default_value).__name__ not in line:
++                    return None
++                try:
++                    return type(default_value)(int(match.group(1), 16))
++                except ValueError:
++                    return None
++        return None
++
+     def setValue(self, key, value):
+         """
+         Reimplement the setValue method to handle Path objects.
+@@ -887,6 +941,10 @@ class Settings(QtCore.QSettings):
+         :param value: The value to save
+         :rtype: None
+         """
++        # QSettings cannot serialize Python objects (such as enums) on Qt 6.12.
++        # Store the plain value and let _convert_value() restore the enum.
++        if isinstance(value, Enum):
++            value = value.value
+         if is_serializable(value) or isinstance(value, dict) or \
+                 (isinstance(value, list) and value and is_serializable(value[0])):
+             value = json.dumps(value, cls=OpenLPJSONEncoder)
+@@ -920,6 +978,19 @@ class Settings(QtCore.QSettings):
+                 setting = setting.decode('utf8')
+             if 'json_meta' in setting or '__Path__' in setting or setting.startswith('{'):
+                 return json.loads(setting, cls=OpenLPJSONDecoder)
++        # Convert the setting back to its enum type.
++        if isinstance(default_value, Enum):
++            if isinstance(setting, type(default_value)):
++                return setting
++            if setting is None:
++                return default_value
++            try:
++                return type(default_value)(setting)
++            except (TypeError, ValueError):
++                try:
++                    return type(default_value)(int(setting))
++                except (TypeError, ValueError):
++                    return default_value
+         # Convert the setting to the correct type.
+         if isinstance(default_value, bool):
+             if isinstance(setting, bool):
+@@ -964,7 +1035,7 @@ class Settings(QtCore.QSettings):
+                 key_value = super().value(section_key)
+                 if key_value is not None:
+                     export_settings.setValue(section_key, key_value)
+-            except TypeError:
++            except (TypeError, RuntimeError):
+                 log.exception(f'Key Value invalid and bypassed for {section_key}')
+         export_settings.sync()
+         # Temp CONF file has been written.  Blanks in keys are now '%20'.
+diff --git a/openlp/core/display/html/display.js b/openlp/core/display/html/display.js
+index 51244ec8a..c453178af 100644
+--- a/openlp/core/display/html/display.js
++++ b/openlp/core/display/html/display.js
+@@ -479,7 +479,8 @@ var Display = {
+     section.setAttribute("style", "height: 100%; width: 100%;");
+     var img = document.createElement('img');
+     img.src = Display._getFileUrl(image);
+-    img.setAttribute("style", "position: absolute; top: 0; bottom: 0; left: 0; right: 0; margin: auto; max-height: 100%; max-width: 100%");
++    // Fill the window and keep the aspect ratio, so a small logo is scaled up and centred instead of staying small
++    img.setAttribute("style", "height: 100%; width: 100%; margin: 0; object-fit: contain;");
+     section.appendChild(img);
+     Display._slides['0'] = 0;
+     Display.replaceSlides(section);
+diff --git a/openlp/core/server.py b/openlp/core/server.py
+index f02e7c2bb..9ab97ff4d 100644
+--- a/openlp/core/server.py
++++ b/openlp/core/server.py
+@@ -62,7 +62,7 @@ class Server(QtCore.QObject, LogMixin):
+         # Yes, there is.
+         if len(args):
+             self.out_stream = QtCore.QTextStream(self.out_socket)
+-            self.out_stream.setCodec('UTF-8')
++            self.out_stream.setEncoding(QtCore.QStringConverter.Encoding.Utf8)
+             self.out_socket.write(str.encode("".join(args)))
+             if not self.out_socket.waitForBytesWritten(10):
+                 raise Exception(str(self.out_socket.errorString()))
+@@ -93,7 +93,7 @@ class Server(QtCore.QObject, LogMixin):
+         if not self.in_socket:
+             return
+         self.in_stream = QtCore.QTextStream(self.in_socket)
+-        self.in_stream.setCodec('UTF-8')
++        self.in_stream.setEncoding(QtCore.QStringConverter.Encoding.Utf8)
+         self.in_socket.readyRead.connect(self._on_ready_read)
+ 
+     @QtCore.Slot()
+diff --git a/openlp/core/ui/generaltab.py b/openlp/core/ui/generaltab.py
+index 570e33393..281b91509 100644
+--- a/openlp/core/ui/generaltab.py
++++ b/openlp/core/ui/generaltab.py
+@@ -24,9 +24,9 @@ The general tab of the configuration dialog.
+ import logging
+ from pathlib import Path
+ 
+-from PySide6 import QtCore, QtGui, QtWidgets
++from PySide6 import QtGui, QtWidgets
+ 
+-from openlp.core.common import get_images_filter
++from openlp.core.common import get_images_filter, is_checked
+ from openlp.core.common.i18n import UiStrings, translate
+ from openlp.core.lib.settingstab import SettingsTab
+ from openlp.core.ui.style import UiThemes, has_ui_theme
+@@ -400,6 +400,6 @@ class GeneralTab(SettingsTab):
+         self.logo_background_color = color
+ 
+     def on_search_as_type_check_box_changed(self, check_state):
+-        self.is_search_as_you_type_enabled = (check_state == QtCore.Qt.CheckState.Checked)
++        self.is_search_as_you_type_enabled = (is_checked(check_state))
+         self.settings_form.register_post_process('songs_config_updated')
+         self.settings_form.register_post_process('custom_config_updated')
+diff --git a/openlp/core/ui/mainwindow.py b/openlp/core/ui/mainwindow.py
+index f2390d1fb..f1f69a8b1 100644
+--- a/openlp/core/ui/mainwindow.py
++++ b/openlp/core/ui/mainwindow.py
+@@ -658,9 +658,10 @@ class MainWindow(QtWidgets.QMainWindow, Ui_MainWindow, LogMixin, RegistryPropert
+         # If a file is passed in we will have that as well so count of 2
+         # If not we need to see if we want to use the previous file.so count of 1
+         self.log_info(self.application.args)
++        file_loaded = False
+         if self.application.args and len(self.application.args) > 1:
+-            self.open_cmd_line_files(self.application.args)
+-        elif self.settings.value('core/auto open'):
++            file_loaded = self.open_cmd_line_files(self.application.args)
++        if not file_loaded and self.settings.value('core/auto open'):
+             self.service_manager_contents.load_last_file()
+         # This will store currently used layout preset so it remains enabled on next startup.
+         # If any panel is enabled/disabled after preset is set, this setting is not saved.
+@@ -1497,6 +1498,8 @@ class MainWindow(QtWidgets.QMainWindow, Ui_MainWindow, LogMixin, RegistryPropert
+         Open files passed in through command line arguments
+ 
+         :param list[str] args: List of remaining positional arguments
++        :return: Whether a service file was found and loaded
++        :rtype: bool
+         """
+         self.log_info(args)
+         # Drop this argument, it's obvs not a filename
+@@ -1546,5 +1549,7 @@ class MainWindow(QtWidgets.QMainWindow, Ui_MainWindow, LogMixin, RegistryPropert
+         if file_path and file_path.suffix in ['.osz', '.oszl']:
+             self.log_info("File name found")
+             self.service_manager_contents.load_file(file_path)
+-        else:
++            return True
++        if args:
+             self.log_error(f"File {file_path} not found for arg {args}")
++        return False
+diff --git a/openlp/core/ui/printserviceform.py b/openlp/core/ui/printserviceform.py
+index 09ed9e948..0a37b9c2a 100644
+--- a/openlp/core/ui/printserviceform.py
++++ b/openlp/core/ui/printserviceform.py
+@@ -27,6 +27,7 @@ import html
+ import lxml.html
+ from PySide6 import QtCore, QtGui, QtPrintSupport, QtWidgets
+ 
++from openlp.core.common import is_checked
+ from openlp.core.common.applocation import AppLocation
+ from openlp.core.common.i18n import UiStrings, translate
+ from openlp.core.common.mixins import RegistryProperties
+@@ -386,7 +387,7 @@ class PrintServiceForm(QtWidgets.QDialog, Ui_PrintServiceDialog, RegistryPropert
+         Disable or enable the ``page_break_after_text`` checkbox  as it should only
+         be enabled, when the ``slide_text_check_box`` is enabled.
+         """
+-        self.page_break_after_text.setDisabled(state == QtCore.Qt.CheckState.Unchecked)
++        self.page_break_after_text.setDisabled(not is_checked(state))
+ 
+     def save_options(self):
+         """
+diff --git a/openlp/core/version.py b/openlp/core/version.py
+index 66e38fa62..02e3e712b 100644
+--- a/openlp/core/version.py
++++ b/openlp/core/version.py
+@@ -23,6 +23,7 @@ The :mod:`openlp.core.version` module downloads the version details for OpenLP.
+ """
+ import logging
+ import platform
++import re
+ import sys
+ from collections import OrderedDict
+ from datetime import date
+@@ -58,6 +59,12 @@ VERSION_DEVELOP = 'dev_version.txt'
+ VERSION_NIGHTLY = 'nightly_version.txt'
+ 
+ 
++def _leading_int(text):
++    """Return the leading integer of text ('0a2' -> 0, '1rc1' -> 1), or 0 if there is none."""
++    match = re.match(r'\d+', text)
++    return int(match.group(0)) if match else 0
++
++
+ class VersionWorker(ThreadWorker):
+     """
+     A worker class to fetch the version of OpenLP from the website. This is run from within a thread so that it
+@@ -91,7 +98,7 @@ class VersionWorker(ThreadWorker):
+         download_url = VERSION_BASE_URL
+         if self.current_version['build']:
+             download_url += VERSION_NIGHTLY
+-        elif int(self.current_version['version'].split('.')[1]) % 2 != 0:
++        elif _leading_int(self.current_version['version'].split('.')[1]) % 2 != 0:
+             download_url += VERSION_DEVELOP
+         else:
+             download_url += VERSION_STABLE
+diff --git a/openlp/plugins/bibles/lib/biblestab.py b/openlp/plugins/bibles/lib/biblestab.py
+index 5a3c0d929..d51542dc2 100644
+--- a/openlp/plugins/bibles/lib/biblestab.py
++++ b/openlp/plugins/bibles/lib/biblestab.py
+@@ -23,6 +23,7 @@ import logging
+ 
+ from PySide6 import QtCore, QtGui, QtWidgets
+ 
++from openlp.core.common import is_checked
+ from openlp.core.common.enum import DisplayStyle, LanguageSelection, LayoutStyle
+ from openlp.core.common.i18n import UiStrings, translate
+ from openlp.core.common.registry import Registry
+@@ -246,19 +247,19 @@ class BiblesTab(SettingsTab):
+         """
+         Event handler for the 'verse number visible' check box
+         """
+-        self.is_verse_number_visible = (check_state == QtCore.Qt.CheckState.Checked)
++        self.is_verse_number_visible = (is_checked(check_state))
+         self.check_is_verse_number_visible()
+ 
+     def on_new_chapters_check_box_changed(self, check_state):
+         self.show_new_chapters = False
+         # We have a set value convert to True/False.
+-        if check_state == QtCore.Qt.CheckState.Checked:
++        if is_checked(check_state):
+             self.show_new_chapters = True
+ 
+     def on_bible_second_check_box(self, check_state):
+         self.second_bibles = False
+         # We have a set value convert to True/False.
+-        if check_state == QtCore.Qt.CheckState.Checked:
++        if is_checked(check_state):
+             self.second_bibles = True
+ 
+     def on_verse_separator_check_box_clicked(self, checked):
+@@ -341,19 +342,19 @@ class BiblesTab(SettingsTab):
+         """
+         Event handler for the 'hide_combined_quick_error' check box
+         """
+-        self.reset_to_combined_quick_search = (check_state == QtCore.Qt.CheckState.Checked)
++        self.reset_to_combined_quick_search = (is_checked(check_state))
+ 
+     def on_hide_combined_quick_error_check_box_changed(self, check_state):
+         """
+         Event handler for the 'hide_combined_quick_error' check box
+         """
+-        self.hide_combined_quick_error = (check_state == QtCore.Qt.CheckState.Checked)
++        self.hide_combined_quick_error = (is_checked(check_state))
+ 
+     def on_bible_search_while_typing_check_box_changed(self, check_state):
+         """
+         Event handler for the 'hide_combined_quick_error' check box
+         """
+-        self.bible_search_while_typing = (check_state == QtCore.Qt.CheckState.Checked)
++        self.bible_search_while_typing = (is_checked(check_state))
+ 
+     def load(self):
+         self.is_verse_number_visible = self.settings.value('bibles/is verse number visible')
+diff --git a/openlp/plugins/custom/lib/customtab.py b/openlp/plugins/custom/lib/customtab.py
+index 5adfe905b..a8d237f82 100644
+--- a/openlp/plugins/custom/lib/customtab.py
++++ b/openlp/plugins/custom/lib/customtab.py
+@@ -22,8 +22,9 @@
+ The :mod:`~openlp.plugins.custom.lib.customtab` module contains the settings tab
+ for the Custom Slides plugin, which is inserted into the configuration dialog.
+ """
+-from PySide6 import QtCore, QtWidgets
++from PySide6 import QtWidgets
+ 
++from openlp.core.common import is_checked
+ from openlp.core.common.i18n import translate
+ from openlp.core.lib.settingstab import SettingsTab
+ 
+@@ -65,7 +66,7 @@ class CustomTab(SettingsTab):
+         """
+         self.display_footer = False
+         # we have a set value convert to True/False
+-        if check_state == QtCore.Qt.CheckState.Checked:
++        if is_checked(check_state):
+             self.display_footer = True
+ 
+     def on_add_from_service_check_box_changed(self, check_state):
+@@ -74,7 +75,7 @@ class CustomTab(SettingsTab):
+ 
+         :param check_state: The current check box state
+         """
+-        self.update_load = (check_state == QtCore.Qt.CheckState.Checked)
++        self.update_load = (is_checked(check_state))
+ 
+     def load(self):
+         """
+diff --git a/openlp/plugins/presentations/lib/impresscontroller.py b/openlp/plugins/presentations/lib/impresscontroller.py
+index 6f6ac4322..117a19955 100644
+--- a/openlp/plugins/presentations/lib/impresscontroller.py
++++ b/openlp/plugins/presentations/lib/impresscontroller.py
+@@ -31,6 +31,7 @@
+ # http://nxsy.org/comparing-documents-with-openoffice-and-python
+ 
+ import logging
++import shlex
+ import time
+ 
+ from PySide6 import QtCore
+@@ -42,6 +43,10 @@ from openlp.core.display.screens import ScreenList
+ from openlp.plugins.presentations.lib.presentationcontroller import PresentationController, PresentationDocument, \
+     TextType
+ 
++# How long to wait for LibreOffice to accept a UNO connection after it is started, and how often to check
++UNO_CONNECT_TIMEOUT = 30
++UNO_CONNECT_POLL_INTERVAL = 0.5
++
+ # Declare the XSlideShowListener class so we can inherit from it below, won't really use in on windows.
+ if is_win():
+     from win32com.client import Dispatch
+@@ -117,10 +122,11 @@ class ImpressController(PresentationController):
+             self.manager._FlagAsMethod('Bridge_GetStruct')
+             self.manager._FlagAsMethod('Bridge_GetValueObject')
+         else:
+-            # -headless
+-            cmd = get_uno_command()
++            # QProcess.startDetached() with the whole command line as one string does not start LibreOffice (the quoted
++            # --accept argument is not parsed), so pass the program and its arguments separately.
++            program, *args = shlex.split(get_uno_command())
+             self.process = QtCore.QProcess()
+-            self.process.startDetached(cmd)
++            self.process.startDetached(program, args)
+ 
+     def get_uno_desktop(self):
+         """
+@@ -128,18 +134,25 @@ class ImpressController(PresentationController):
+         """
+         log.debug('get UNO Desktop Openoffice')
+         uno_instance = None
+-        loop = 0
++        started = False
++        deadline = time.monotonic() + UNO_CONNECT_TIMEOUT
+         log.debug('get UNO Desktop Openoffice - getComponentContext')
+         context = uno.getComponentContext()
+         log.debug('get UNO Desktop Openoffice - createInstaneWithContext - UnoUrlResolver')
+         resolver = context.ServiceManager.createInstanceWithContext('com.sun.star.bridge.UnoUrlResolver', context)
+-        while uno_instance is None and loop < 3:
++        while uno_instance is None:
+             try:
+                 uno_instance = get_uno_instance(resolver)
+             except Exception:
+-                log.warning('Unable to find running instance ')
+-                self.start_process()
+-                loop += 1
++                if not started:
++                    # Start LibreOffice once, then wait for it to accept connections. A cold start takes a few seconds,
++                    # and starting it again on every failed attempt only launches processes that hand off to the first.
++                    log.warning('Unable to find running instance, starting LibreOffice')
++                    self.start_process()
++                    started = True
++                if time.monotonic() >= deadline:
++                    break
++                time.sleep(UNO_CONNECT_POLL_INTERVAL)
+         try:
+             self.manager = uno_instance.ServiceManager
+             log.debug('get UNO Desktop Openoffice - createInstanceWithContext - Desktop')
+diff --git a/openlp/plugins/songs/lib/songstab.py b/openlp/plugins/songs/lib/songstab.py
+index 7264cc3d6..1817b9d16 100644
+--- a/openlp/plugins/songs/lib/songstab.py
++++ b/openlp/plugins/songs/lib/songstab.py
+@@ -19,8 +19,9 @@
+ # along with this program.  If not, see <https://www.gnu.org/licenses/>. #
+ ##########################################################################
+ 
+-from PySide6 import QtCore, QtWidgets
++from PySide6 import QtWidgets
+ 
++from openlp.core.common import is_checked
+ from openlp.core.common.i18n import translate
+ from openlp.core.common.enum import SongFirstSlideMode
+ from openlp.core.lib.settingstab import SettingsTab
+@@ -345,31 +346,31 @@ class SongsTab(SettingsTab):
+         self.footer_reset_button.setText(translate('SongsPlugin.SongsTab', 'Reset Template'))
+ 
+     def on_search_as_type_check_box_changed(self, check_state):
+-        self.song_search = (check_state == QtCore.Qt.CheckState.Checked)
++        self.song_search = (is_checked(check_state))
+ 
+     def on_tool_bar_active_check_box_changed(self, check_state):
+-        self.tool_bar = (check_state == QtCore.Qt.CheckState.Checked)
++        self.tool_bar = (is_checked(check_state))
+ 
+     def on_update_on_edit_check_box_changed(self, check_state):
+-        self.update_edit = (check_state == QtCore.Qt.CheckState.Checked)
++        self.update_edit = (is_checked(check_state))
+ 
+     def on_add_from_service_check_box_changed(self, check_state):
+-        self.update_load = (check_state == QtCore.Qt.CheckState.Checked)
++        self.update_load = (is_checked(check_state))
+ 
+     def on_first_slide_mode_combo_box_changed(self, index):
+         self.first_slide_mode = SongFirstSlideMode(index)
+ 
+     def on_auto_play_check_box_changed(self, check_state):
+-        self.auto_play = (check_state == QtCore.Qt.CheckState.Checked)
++        self.auto_play = (is_checked(check_state))
+ 
+     def on_uppercase_check_box_changed(self, check_state):
+-        self.uppercase = (check_state == QtCore.Qt.CheckState.Checked)
++        self.uppercase = (is_checked(check_state))
+ 
+     def on_disable_chords_import_check_box_changed(self, check_state):
+-        self.disable_chords_import = (check_state == QtCore.Qt.CheckState.Checked)
++        self.disable_chords_import = (is_checked(check_state))
+ 
+     def on_song_key_warning_check_box_changed(self, check_state):
+-        self.song_key_warning = (check_state == QtCore.Qt.CheckState.Checked)
++        self.song_key_warning = (is_checked(check_state))
+ 
+     def on_english_notation_button_clicked(self):
+         self.chord_notation = 'english'
+@@ -387,25 +388,25 @@ class SongsTab(SettingsTab):
+         self.preview_enabled = checked
+ 
+     def on_preview_intro_check_box_changed(self, check_state):
+-        self.preview_intro = (check_state == QtCore.Qt.CheckState.Checked)
++        self.preview_intro = (is_checked(check_state))
+ 
+     def on_preview_verse_check_box_changed(self, check_state):
+-        self.preview_verse = (check_state == QtCore.Qt.CheckState.Checked)
++        self.preview_verse = (is_checked(check_state))
+ 
+     def on_preview_chorus_check_box_changed(self, check_state):
+-        self.preview_chorus = (check_state == QtCore.Qt.CheckState.Checked)
++        self.preview_chorus = (is_checked(check_state))
+ 
+     def on_preview_bridge_check_box_changed(self, check_state):
+-        self.preview_bridge = (check_state == QtCore.Qt.CheckState.Checked)
++        self.preview_bridge = (is_checked(check_state))
+ 
+     def on_preview_pre_chorus_check_box_changed(self, check_state):
+-        self.preview_pre_chorus = (check_state == QtCore.Qt.CheckState.Checked)
++        self.preview_pre_chorus = (is_checked(check_state))
+ 
+     def on_preview_ending_check_box_changed(self, check_state):
+-        self.preview_ending = (check_state == QtCore.Qt.CheckState.Checked)
++        self.preview_ending = (is_checked(check_state))
+ 
+     def on_preview_other_check_box_changed(self, check_state):
+-        self.preview_other = (check_state == QtCore.Qt.CheckState.Checked)
++        self.preview_other = (is_checked(check_state))
+ 
+     def load(self):
+         """
+diff --git a/tests/js/test_display.js b/tests/js/test_display.js
+index 72f3ac27f..8857a3766 100644
+--- a/tests/js/test_display.js
++++ b/tests/js/test_display.js
+@@ -921,6 +921,32 @@ describe("Display.setFullscreenImage", function () {
+   });
+ });
+ 
++describe("Display.setStartupSplashScreen", function () {
++  beforeEach(function() {
++    document.body.innerHTML = "";
++    var slides_container = _createDiv({"class": "slides"});
++    var footer_container = _createDiv({"class": "footer"});
++    Display._slidesContainer = slides_container;
++    Display._footerContainer = footer_container;
++    Display._slides = {};
++  });
++
++  it("should fill the window with the logo, keeping its aspect ratio and centring it", function () {
++    // GIVEN: a small logo image
++    var image = "file:///logo.png";
++    spyOn(Reveal, "sync");
++    spyOn(Reveal, "slide");
++
++    // WHEN: the startup splash screen is shown
++    Display.setStartupSplashScreen("#000", image);
++
++    // THEN: the logo is scaled to fill the window (not left at its natural size) and kept centred
++    var img = $(".slides > section > img")[0];
++    expect(img.getAttribute("style")).toEqual("height: 100%; width: 100%; margin: 0; object-fit: contain;");
++    expect(Reveal.sync).toHaveBeenCalledTimes(1);
++  });
++});
++
+ describe("Display.setBackgroundImage and Display.resetTheme", function () {
+   beforeEach(function() {
+     document.body.innerHTML = "";
+diff --git a/tests/openlp_core/common/test_init.py b/tests/openlp_core/common/test_init.py
+index 7d44d05f1..5a9f192d6 100644
+--- a/tests/openlp_core/common/test_init.py
++++ b/tests/openlp_core/common/test_init.py
+@@ -874,3 +874,22 @@ def test_get_file_encoding_oserror():
+         mocked_universal_detector_inst.feed.assert_not_called()
+         mocked_universal_detector_inst.close.assert_called_once_with()
+         assert result == 'UTF-8'
++
++
++def test_is_checked_accepts_enum_and_int():
++    """
++    is_checked() must accept both forms of a checkbox state: the Qt.CheckState enum (from direct calls) and the
++    int that Qt 6.12 passes to stateChanged.
++    """
++    # GIVEN: Checked and unchecked states in both representations
++    from PySide6 import QtCore
++    from openlp.core.common import is_checked
++    cases = [
++        (QtCore.Qt.CheckState.Checked, True, 'enum Checked'),
++        (QtCore.Qt.CheckState.Checked.value, True, 'int 2 (Checked)'),
++        (QtCore.Qt.CheckState.Unchecked, False, 'enum Unchecked'),
++        (QtCore.Qt.CheckState.Unchecked.value, False, 'int 0 (Unchecked)'),
++    ]
++    # WHEN/THEN: Each representation is interpreted correctly
++    for state, expected, label in cases:
++        assert is_checked(state) is expected, f'is_checked({label}) should be {expected}'
+diff --git a/tests/openlp_core/common/test_settings.py b/tests/openlp_core/common/test_settings.py
+index bbc50a599..26bfd39b2 100644
+--- a/tests/openlp_core/common/test_settings.py
++++ b/tests/openlp_core/common/test_settings.py
+@@ -33,7 +33,7 @@ from openlp.core.common import settings as modsettings
+ from openlp.core.common.platform import is_macosx
+ from openlp.core.common.settings import Settings, media_players_conv, upgrade_dark_theme_to_ui_theme, \
+     check_for_variant_migration
+-from openlp.core.common.enum import PluginStatus
++from openlp.core.common.enum import BibleSearch, PluginStatus
+ from openlp.core.ui.style import UiThemes
+ 
+ from tests.utils.constants import RESOURCE_PATH
+@@ -399,3 +399,73 @@ def test_settings_pyqt5_pyside6_migration_ini_missing():
+ 
+     # THEN: The returned settings object should be the same as the original
+     assert settings == ret_settings
++
++
++# A PyQt5-era PyObject variant holding PluginStatus.Active (the integer 1), as found in an OpenLP.ini file
++# written before the PySide6 migration. Qt 6.12 cannot deserialise it, so the enum must be recovered from the text.
++LEGACY_PLUGIN_STATUS_ACTIVE = (
++    r'"@Variant(\0\0\0\x7f\0\0\0\xePyQt_PyObject\0\0\0\0=\x80\x4\x95\x32\0\0\0\0\0\0\0'
++    r'\x8c\x17openlp.core.common.enum\x94\x8c\fPluginStatus\x94\x93\x94K\x1\x85\x94R\x94.)"'
++)
++
++
++def test_settings_enum_round_trip(settings):
++    """
++    Enum settings are written as plain values and must come back as the same enum member, not as an int.
++    """
++    # GIVEN: An enum-valued setting
++    # WHEN: It is saved and read back
++    settings.setValue('bibles/last used search type', BibleSearch.Combined)
++    value = settings.value('bibles/last used search type')
++    # THEN: The enum member is returned, so callers can compare with 'is' and '=='
++    assert value is BibleSearch.Combined, \
++        f'expected BibleSearch.Combined after a round trip, got {value!r} ({type(value).__name__})'
++
++
++def test_settings_readable_enum_does_not_read_the_file(settings):
++    """
++    Reading a readable enum must not touch the INI file: recovery is only for unreadable legacy data, and
++    settings are read on hot paths.
++    """
++    # GIVEN: A checkbox setting that Qt can read, and a file read that fails the test if it happens
++    settings.setValue('media/media auto start', QtCore.Qt.CheckState.Checked)
++
++    def fail_read(*args, **kwargs):
++        raise AssertionError('the settings file was read for a readable value; the fast path is broken')
++
++    # WHEN: The setting is read while file access is forbidden
++    with patch.object(Path, 'read_text', fail_read):
++        value = settings.value('media/media auto start')
++    # THEN: The enum is returned straight from QSettings
++    assert value is QtCore.Qt.CheckState.Checked, f'expected Checked, got {value!r}'
++
++
++def test_settings_recovers_legacy_enum_from_ini(tmp_path):
++    """
++    An unreadable PyObject variant holding a PluginStatus must be recovered from the INI text, so an
++    active plugin stays active after the upgrade.
++    """
++    # GIVEN: An INI file containing the legacy PluginStatus.Active variant
++    ini_file = tmp_path / 'legacy.ini'
++    ini_file.write_text(f'[custom]\nstatus={LEGACY_PLUGIN_STATUS_ACTIVE}\n')
++    settings = Settings(str(ini_file), QtCore.QSettings.Format.IniFormat)
++    # WHEN: The setting is read through Settings.value()
++    value = settings.value('custom/status')
++    # THEN: The enum is recovered from the stored integer
++    assert value is PluginStatus.Active, \
++        f'expected PluginStatus.Active recovered from the legacy variant, got {value!r}'
++
++
++def test_settings_unrecoverable_legacy_value_uses_default(tmp_path):
++    """
++    A value that is unreadable and contains no recoverable enum must fall back to the registered default
++    rather than raising.
++    """
++    # GIVEN: An INI file with an unreadable value that does not hold a PluginStatus payload
++    ini_file = tmp_path / 'broken.ini'
++    ini_file.write_text('[custom]\nstatus=@Variant(\\0\\0\\0\\x7f\\0\\0\\0\\x1cnot-an-enum)\n')
++    settings = Settings(str(ini_file), QtCore.QSettings.Format.IniFormat)
++    # WHEN: The setting is read
++    value = settings.value('custom/status')
++    # THEN: The registered default (Inactive) is returned
++    assert value is PluginStatus.Inactive, f'expected the default PluginStatus.Inactive, got {value!r}'
+diff --git a/tests/openlp_core/lib/test_plugin_status.py b/tests/openlp_core/lib/test_plugin_status.py
+new file mode 100644
+index 000000000..a4cecb0d1
+--- /dev/null
++++ b/tests/openlp_core/lib/test_plugin_status.py
+@@ -0,0 +1,55 @@
++##########################################################################
++# OpenLP - Open Source Lyrics Projection                                 #
++# ---------------------------------------------------------------------- #
++# This program is free software: you can redistribute it and/or modify   #
++# it under the terms of the GNU General Public License as published by   #
++# the Free Software Foundation, either version 3 of the License, or      #
++# (at your option) any later version.                                    #
++#                                                                        #
++# This program is distributed in the hope that it will be useful,        #
++# but WITHOUT ANY WARRANTY; without even the implied warranty of         #
++# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the          #
++# GNU General Public License for more details.                           #
++#                                                                        #
++# You should have received a copy of the GNU General Public License      #
++# along with this program.  If not, see <https://www.gnu.org/licenses/>. #
++##########################################################################
++"""
++Startup reads each plugin's status. These tests cover a missing key (new plugin) and a valid stored integer.
++"""
++from openlp.core.common.enum import PluginStatus
++from openlp.core.lib.plugin import Plugin
++
++
++def _plugin(name, store):
++    """Build a Plugin without running its constructor, using the given settings store."""
++    plugin = Plugin.__new__(Plugin)
++    plugin.name = name
++    plugin._settings = store
++    return plugin
++
++
++def test_set_status_missing_key_is_inactive(settings):
++    """
++    A plugin whose status has never been stored is new, so it must start inactive.
++    """
++    # GIVEN: A plugin whose status key does not exist
++    settings.remove('custom/status')
++    plugin = _plugin('custom', settings)
++    # WHEN: The status is read at startup
++    plugin.set_status()
++    # THEN: The plugin is inactive
++    assert plugin.status == PluginStatus.Inactive, f'new plugin should be inactive, got {plugin.status!r}'
++
++
++def test_set_status_reads_stored_integer(settings):
++    """
++    A status stored as a plain integer must map to the matching PluginStatus.
++    """
++    # GIVEN: An active plugin stored as the integer 1
++    settings.setValue('custom/status', int(PluginStatus.Active))
++    plugin = _plugin('custom', settings)
++    # WHEN: The status is read at startup
++    plugin.set_status()
++    # THEN: The plugin is active
++    assert plugin.status == PluginStatus.Active, f'stored integer should read as Active, got {plugin.status!r}'
+diff --git a/tests/openlp_core/test_server.py b/tests/openlp_core/test_server.py
+index 353210df9..89bf58f48 100644
+--- a/tests/openlp_core/test_server.py
++++ b/tests/openlp_core/test_server.py
+@@ -23,6 +23,8 @@ from pathlib import Path
+ from typing import Generator
+ from unittest.mock import MagicMock, patch
+ 
++from PySide6 import QtCore
++
+ from openlp.core.common.registry import Registry
+ from openlp.core.server import Server
+ 
+@@ -203,7 +205,8 @@ def test_on_new_connection(MockTextStream: MagicMock, server: Server):
+     assert server.in_socket is mocked_next_socket
+     assert server.in_stream is mocked_stream
+     MockTextStream.assert_called_once_with(mocked_next_socket)
+-    mocked_stream.setCodec.assert_called_once_with('UTF-8')
++    # Qt 6 removed setCodec; the stream must be set to UTF-8 with setEncoding instead
++    mocked_stream.setEncoding.assert_called_once_with(QtCore.QStringConverter.Encoding.Utf8)
+     mocked_next_socket.readyRead.connect.assert_called_once_with(server._on_ready_read)
+ 
+ 
+diff --git a/tests/openlp_core/test_version.py b/tests/openlp_core/test_version.py
+index 3ffa4c91a..75e45c020 100644
+--- a/tests/openlp_core/test_version.py
++++ b/tests/openlp_core/test_version.py
+@@ -273,3 +273,16 @@ def test_get_version(mocked_get_directory: MagicMock, in_version: str, out_versi
+ 
+     # THEN: version is something
+     assert version == out_version
++
++
++def test_leading_int_ignores_pre_release_suffix():
++    """
++    Test that the minor version parity uses the leading number only (pre-release tags must not crash or change parity)
++    """
++    from openlp.core.version import _leading_int
++    # GIVEN: Minor version strings from release, alpha and release-candidate builds
++    # WHEN: The leading integer is extracted
++    # THEN: Only the leading digits are used
++    cases = [('0a2', 0), ('1rc1', 1), ('3', 3), ('x', 0)]
++    for text, expected in cases:
++        assert _leading_int(text) == expected, f'_leading_int({text!r}) should be {expected}'
+diff --git a/tests/openlp_core/ui/test_mainwindow.py b/tests/openlp_core/ui/test_mainwindow.py
+index 56e9fd497..618ba6b16 100644
+--- a/tests/openlp_core/ui/test_mainwindow.py
++++ b/tests/openlp_core/ui/test_mainwindow.py
+@@ -1010,3 +1010,68 @@ def test_wait_for_threads_runtime_error(MockApp, main_window_reduced):
+     assert mocked_http_thread.isRunning.call_count == 1, 'isRunning() should have been called once'
+     mocked_http_thread.wait.assert_not_called()
+     mocked_http_thread.terminate.assert_not_called()
++
++
++def test_cmd_line_platform_args_only_loads_nothing(main_window):
++    """
++    Test that command-line arguments that are only platform flags (as added on Wayland) load no file and are not
++    reported as an error
++    """
++    # GIVEN: Only the arguments added by the application itself
++    args = ['--disable-web-security', '-platform', 'xcb']
++    # WHEN: The arguments are processed
++    with patch.object(main_window.service_manager, 'load_file') as mocked_load_file, \
++            patch.object(main_window, 'log_error') as mocked_log_error:
++        result = main_window.open_cmd_line_files(args)
++    # THEN: Nothing is loaded, nothing is logged as an error, and the caller is told no file was loaded
++    assert result is False, f'no file was loaded, so open_cmd_line_files must return False, got {result!r}'
++    assert mocked_load_file.called is False, 'platform flags must not be treated as a service file'
++    assert mocked_log_error.called is False, 'platform flags are expected; they must not produce an error log'
++
++
++def test_cmd_line_service_file_returns_true(main_window):
++    """
++    Test that a service file argument is loaded and reported back to the caller
++    """
++    # GIVEN: A service file as an argument
++    service = os.path.join(TEST_RESOURCES_PATH, 'service', 'test.osz')
++    # WHEN: The argument is processed
++    with patch.object(main_window.service_manager, 'load_file') as mocked_load_file:
++        result = main_window.open_cmd_line_files([service])
++    # THEN: The file is loaded and True is returned
++    assert result is True, f'a loaded service file must return True, got {result!r}'
++    mocked_load_file.assert_called_with(Path(service))
++
++
++@patch('openlp.core.ui.mainwindow.MainWindow.set_view_mode')
++def test_show_auto_open_when_only_platform_args(mocked_view_mode, main_window, settings):
++    """
++    Test that the previous service is still loaded on show() when the only arguments are platform flags (Wayland)
++    """
++    # GIVEN: Auto open is enabled and the arguments contain only the platform flags
++    main_window.application.args = ['--disable-web-security', '-platform', 'xcb']
++    main_window.service_manager_contents.load_last_file = MagicMock()
++    main_window.settings.setValue('core/auto open', True)
++    # WHEN: MainWindow.show() is called
++    main_window.show()
++    # THEN: The last service is loaded
++    assert main_window.service_manager_contents.load_last_file.call_count == 1, \
++        'with only platform flags on the command line, auto open must load the previous service exactly once'
++
++
++@patch('openlp.core.ui.mainwindow.MainWindow.set_view_mode')
++def test_show_skips_auto_open_when_service_file_given(mocked_view_mode, main_window, settings):
++    """
++    Test that an explicit service file on the command line takes precedence over auto open
++    """
++    # GIVEN: Auto open is enabled and a service file is passed on the command line
++    service = os.path.join(TEST_RESOURCES_PATH, 'service', 'test.osz')
++    main_window.application.args = ['--disable-web-security', service]
++    main_window.service_manager_contents.load_last_file = MagicMock()
++    main_window.settings.setValue('core/auto open', True)
++    # WHEN: MainWindow.show() is called
++    with patch.object(main_window.service_manager, 'load_file'):
++        main_window.show()
++    # THEN: The last service is not loaded as well
++    assert main_window.service_manager_contents.load_last_file.called is False, \
++        'an explicit service file on the command line must take precedence over the auto-open service'
+diff --git a/tests/openlp_plugins/presentations/test_impresscontroller.py b/tests/openlp_plugins/presentations/test_impresscontroller.py
+index 27e1c16a2..ff2b0e4a8 100644
+--- a/tests/openlp_plugins/presentations/test_impresscontroller.py
++++ b/tests/openlp_plugins/presentations/test_impresscontroller.py
+@@ -145,7 +145,7 @@ def test_start_process_on_linux(MockQProcess, mocked_get_uno_command, mocked_is_
+     mocked_get_uno_command.assert_called_once()
+     MockQProcess.assert_called_once()
+     assert controller.process is mocked_process
+-    mocked_process.startDetached.assert_called_once_with('libreoffice')
++    mocked_process.startDetached.assert_called_once_with('libreoffice', [])
+ 
+ 
+ def test_create_titles_and_notes(doc):
+@@ -289,3 +289,50 @@ def _get_page_shape_side_effect(*args):
+     else:
+         page_shape.getString.return_value = 'String'
+     return page_shape
++
++
++@patch('openlp.plugins.presentations.lib.impresscontroller.time.sleep')
++@patch('openlp.plugins.presentations.lib.impresscontroller.get_uno_instance')
++@patch('openlp.plugins.presentations.lib.impresscontroller.uno', create=True)
++def test_get_uno_desktop_waits_for_a_cold_libreoffice_start(mocked_uno, mocked_get_uno_instance, mocked_sleep,
++                                                            settings, mock_plugin):
++    """
++    Test that LibreOffice is started once and the desktop is returned once it starts accepting connections
++    """
++    # GIVEN: LibreOffice is not listening for the first two attempts (a cold start), then it is
++    controller = ImpressController(plugin=mock_plugin)
++    controller.start_process = MagicMock()
++    desktop_instance = MagicMock()
++    mocked_get_uno_instance.side_effect = [Exception('no listener'), Exception('no listener'), desktop_instance]
++
++    # WHEN: the desktop is requested
++    controller.get_uno_desktop()
++
++    # THEN: LibreOffice was started once, not once per attempt, and the code waited between attempts
++    controller.start_process.assert_called_once()
++    assert mocked_sleep.call_count == 2
++
++
++@patch('openlp.plugins.presentations.lib.impresscontroller.is_win', return_value=False)
++@patch('openlp.plugins.presentations.lib.impresscontroller.get_uno_command')
++@patch('openlp.plugins.presentations.lib.impresscontroller.QtCore.QProcess')
++def test_start_process_passes_the_quoted_accept_argument_separately(MockQProcess, mocked_get_uno_command,
++                                                                    mocked_is_win, settings, mock_plugin):
++    """
++    Test that the LibreOffice command line is split into the program and its arguments, keeping the quoted --accept
++    argument intact (passing the whole string to startDetached() does not start LibreOffice)
++    """
++    # GIVEN: The LibreOffice command line that OpenLP builds, and an ImpressController
++    mocked_get_uno_command.return_value = ('soffice --nologo --norestore --minimized --nodefault '
++                                           '--nofirststartwizard "--accept=pipe,name=openlp_pipe;urp;"')
++    mocked_process = MagicMock()
++    MockQProcess.return_value = mocked_process
++    controller = ImpressController(plugin=mock_plugin)
++
++    # WHEN: start_process() is called
++    controller.start_process()
++
++    # THEN: The program and its arguments are passed separately, with the accept string as one argument
++    mocked_process.startDetached.assert_called_once_with('soffice', [
++        '--nologo', '--norestore', '--minimized', '--nodefault', '--nofirststartwizard',
++        '--accept=pipe,name=openlp_pipe;urp;'])
+diff --git a/tests/openlp_plugins/songs/test_songstab.py b/tests/openlp_plugins/songs/test_songstab.py
+index a7edaf4a2..806bededd 100644
+--- a/tests/openlp_plugins/songs/test_songstab.py
++++ b/tests/openlp_plugins/songs/test_songstab.py
+@@ -283,7 +283,9 @@ def test_save_first_slide_settings(form):
+     form.save()
+ 
+     # THEN: The correct values should be stored in the settings
+-    assert form.settings.value('songs/first slide mode') is SongFirstSlideMode.Footer.value
++    # The setting is an IntEnum, read back as the enum member itself
++    value = form.settings.value('songs/first slide mode')
++    assert value is SongFirstSlideMode.Footer, f'expected SongFirstSlideMode.Footer, got {value!r}'
+ 
+ 
+ def test_preview_settings_on_load(form):

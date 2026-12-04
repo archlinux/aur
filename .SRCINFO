@@ -1,6 +1,6 @@
 pkgbase = openlp-git
 	pkgdesc = Church presentation and lyrics projection software.
-	pkgver = 3.1.2.r238.g1d1988a31
+	pkgver = 4.0a2.r12.g19743f9cf
 	pkgrel = 1
 	url = https://openlp.org/
 	install = openlp.install
@@ -32,6 +32,9 @@ pkgbase = openlp-git
 	depends = python-websockets
 	depends = python-qtawesome
 	depends = pyside6>=6.7
+	depends = qt6-multimedia
+	depends = qt6-multimedia-ffmpeg
+	depends = qt6-webengine
 	optdepends = libreoffice: display Impress presentations
 	optdepends = python-qdarkstyle: dark theme support
 	optdepends = python-pymupdf: display PDFs
@@ -40,15 +43,17 @@ pkgbase = openlp-git
 	optdepends = python-pyodbc: import OPS Pro / WorshipCenter Pro / MediaShout databases
 	optdepends = python-mysql-connector: use a MySQL/MariaDB database
 	optdepends = python-psycopg2: use a PostgreSQL database
-	optdepends = aspell: aspell-based spell checking
+	optdepends = nuspell: spell-check backend (recommended)
+	optdepends = aspell: alternative spell-check backend (also install matching aspell-<lang> dict)
 	optdepends = hspell: Hebrew spell checking support
 	optdepends = libvoikko: Finnish spell checking and grammar support
-	optdepends = nuspell: nuspell-based spell checking (uses Hunspell dictionaries)
 	provides = openlp
 	conflicts = openlp
 	source = openlp::git+https://gitlab.com/openlp/openlp.git
 	source = openlp.sh
+	source = qt6.12-compat.patch
 	sha256sums = SKIP
 	sha256sums = 19c2f3c622585bf308efc259013fb5518feaf8cf14b51613e1e71778fcc2e8cf
+	sha256sums = 3932d66929b8436b2237e28c624ca5a43f3ae797d9a83c471acf589ea5c4a978
 
 pkgname = openlp-git

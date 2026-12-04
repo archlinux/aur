@@ -1,0 +1,10 @@
+# Makepkg build artifacts
+/src/
+/pkg/
+/openlp/
+*.pkg.tar.zst
+*.pkg.tar.xz
+*.log
+
+# Local patches not (yet) applied by PKGBUILD
+/settings-version-parse.patch
