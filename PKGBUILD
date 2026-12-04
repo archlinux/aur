@@ -29,7 +29,7 @@ source=(
 )
 install="${pkgname%-bin}.install"
 sha256sums=('8f445f571b70524dc6d1decedce90aada7d17206fa84c35494e4e98d33aa0fc3'
-			'b543cdc876b02e14602fb84399afbcd1a57add840b10d8b1ce532099ad8b3516')
+            'b543cdc876b02e14602fb84399afbcd1a57add840b10d8b1ce532099ad8b3516')
 _get_app_dir() {
 	find "${srcdir}" -type f -name "install.sh" -printf '%h\n' 2>/dev/null \
 		| while read -r d; do [[ -d "${d}/target" ]] && { echo "$d"; return 0; }; done
@@ -41,7 +41,7 @@ _generate_icons() {
 		_sizes+=("$_s"); _last=$_s; (( _s<=64 && _s*3/2<=_max )) && { _sizes+=("$((_s*3/2))"); _last=$((_s*3/2)); }
 	done
 	for _s in "${_sizes[@]}"; do
-		install -d "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps"; magick "${_src}" -background none -filter Lanczos -resize "${_s}x${_s}^" -gravity center -extent "${_s}x${_s}" -strip -define png:compression-level=9 "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/${pkgname%-bin}.png"
+		install -d "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps"; magick "${_src}" -background none -filter Lanczos -resize "${_s}x${_s}^" -gravity center -extent "${_s}x${_s}" -strip -define png:compression-level=9 "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/${_appname}.png"
 	done
 }
 package() {
