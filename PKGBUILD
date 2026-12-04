@@ -2,8 +2,8 @@
 # 该包已更名为 huncrow-bin，本仓库仅作保留。
 # This package has been renamed to huncrow-bin; this repository is kept as a redirect.
 pkgname=huncrow
-pkgver=0.2.0
-pkgrel=2
+pkgver=0.3.0
+pkgrel=1
 pkgdesc="A fast, lightweight code editor rendered in native Go, with built-in LSP, Git graph, Markdown preview and terminal"
 arch=('any')
 url="https://github.com/Licoy/huncrow"
