@@ -1,7 +1,7 @@
 # Maintainer: Audrius <aur@kaud.eu>
 pkgname=prusa-connect-bin
-pkgver=0.1.0beta.2
-pkgrel=4
+pkgver=0.1.0beta.3
+pkgrel=1
 pkgdesc='Self-hosted Prusa 3D printer management server with web UI (upstream binary)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/prusa3d/prusa-connect'
@@ -11,7 +11,7 @@ provides=("prusa-connect=${pkgver}")
 conflicts=('prusa-connect-local' 'prusa-connect')
 backup=('var/lib/prusa-connect/config/config.yaml')
 options=('!strip' '!debug')
-_upstream_version=0.1.0-beta.2
+_upstream_version=0.1.0-beta.3
 _release="${url}/releases/download/v${_upstream_version}"
 source=(
   "prusa-connect-${_upstream_version}-LICENSE::https://raw.githubusercontent.com/prusa3d/prusa-connect/v${_upstream_version}/LICENSE"
@@ -25,14 +25,14 @@ source=(
 source_x86_64=("prusa-connect-${_upstream_version}-x86_64::${_release}/prusa_connect_amd64")
 source_aarch64=("prusa-connect-${_upstream_version}-aarch64::${_release}/prusa_connect_aarch64")
 sha256sums=('8f97e70668257c18db6f5086fdaa1569d92a674f487e0d2791ce2c0acdf6ab92'
-            '6d9b5d9c9b52b64f1a97cb97c165f12878f6245087e1f96f73f5e76417fa99da'
+            '3a4bb962489a6437ff52a0556ea4da8cf76853a46186c6272055183712a24808'
             '9b76f1991a1073284f55368f45eb655b64ecc3811d7c3c520ed3110c5e4d5cb5'
             '58b90eb67107d1edaf88b590e61451680a0c2baa8b42288bd652d6560ce310c0'
             '8cc3a116eb3f2a592615e649847dfd8b12528612eacf310afdf11dbc5244ad15'
             'b131b13c953611a4d235bcc761cd14cac738b4c302988c515db4bfeb8b0df541'
             'c31c5498c45941ee6c80b6fd9d529dba4fbd23192d63ec49878f6498f65f0551')
-sha256sums_x86_64=('e55093f1da8e4a6836f64d48562a92ed0a1401c382925007dd80913a996b677c')
-sha256sums_aarch64=('a4370baf739508a1fa13e0be9f4ae6bad8d1a8aa4d9f117530f9cb2901294715')
+sha256sums_x86_64=('9621f41d3a526b2ea782eb33a6a4226d8b5a3330395daf7ac6c0134225fc0c52')
+sha256sums_aarch64=('f8242fffcbece71a62af2242a88506e168a96428faeb121e3fc6c242271332f2')
 
 package() {
   install -Dm755 "prusa-connect-${_upstream_version}-${CARCH}" "${pkgdir}/usr/bin/prusa-connect"
