@@ -2,7 +2,7 @@
 # Maintainer: Nicholas W. Heyer <nick at heyer dot app>
 
 pkgname='icebath'
-pkgver=2.0.3
+pkgver=2.0.4
 pkgrel=1
 pkgdesc='A tiling agentic harness and netrunner toolkit'
 url='https://icebath.app'
@@ -13,7 +13,7 @@ conflicts=('icebath-bin')
 depends=('glibc' 'ca-certificates')
 makedepends=('go')
 source=("${pkgname}_${pkgver}.tar.gz::https://github.com/nickheyer/icebath/releases/download/v${pkgver}/icebath-${pkgver}.tar.gz")
-sha256sums=('6ca6ebe919a441540ec28cedc94597472d6943fec4420f18ebaa4f22b0d24487')
+sha256sums=('457d4adfbd5090b0a94c5da1d9e0f1336c4b90fb26feb00ce0f7d03c328eebcc')
 prepare() {
   go mod download
 }
@@ -23,7 +23,7 @@ build() {
   export CGO_CXXFLAGS="${CXXFLAGS}"
   export CGO_LDFLAGS="${LDFLAGS}"
   export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
-  go build -tags goolm -o icebath -ldflags="-linkmode=external -X github.com/nickheyer/icebath/v2/internal/install.built=icebath-build,v${pkgver},f8c8e5930fa95a8c2340b77e618dcf8b40e40670,2026-12-02T10:25:47Z," ./cmd/icebath
+  go build -tags goolm -o icebath -ldflags="-linkmode=external -X github.com/nickheyer/icebath/v2/internal/install.built=icebath-build,v${pkgver},f066b19b9fbc10d0fc23567f0284db01c82a17d2,2026-12-04T00:55:35Z," ./cmd/icebath
 }
 package() {
   install -Dm755 ./icebath "${pkgdir}/usr/lib/icebath/icebath"
