@@ -2,7 +2,7 @@
 # Contributor: alba4k <blaskoazzolaaaron[at]gmail.com>
 
 pkgname=fluxcast
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="Stream your Linux desktop to a Smart TV via Miracast/WFD, DLNA, or Cast"
 arch=('any')
@@ -40,7 +40,7 @@ optdepends=(
 )
 install="$pkgname.install"
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('6097b4e0293904dc0af41d750a980df8405c8a3cf6df8eaef7b3e5ee623b2f5a')
+sha256sums=('5ba9adc48b6ab53ebf903a24319a1d756d41860c97e382063996b06334825960')
 
 package() {
   cd "$pkgname-$pkgver"
