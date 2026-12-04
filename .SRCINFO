@@ -1,0 +1,15 @@
+pkgbase = amzwv
+	pkgdesc = Terminal calculator for Amazon freight, tax, labeling and discount costs
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/artillerymans/AmzWv
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = go
+	options = !strip
+	options = !debug
+	source = amzwv-1.0.0.tar.gz::https://github.com/artillerymans/AmzWv/releases/download/v1.0.0/amzwv-1.0.0.tar.gz
+	sha256sums = 485659d3bd39bc03fd5491fe4a4b22872c4e800d1673df82f08f1126ab9aecbf
+
+pkgname = amzwv
