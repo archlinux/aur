@@ -1,0 +1,23 @@
+pkgbase = meshwire
+	pkgdesc = MCP server and Blender add-on for driving Blender from MCP clients
+	pkgver = 0.5.0
+	pkgrel = 1
+	url = https://github.com/RFingAdam/meshwire
+	arch = any
+	license = AGPL-3.0-or-later
+	checkdepends = python-pytest
+	checkdepends = python-pytest-asyncio
+	checkdepends = python-jsonschema
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-hatchling
+	depends = python
+	depends = python-mcp
+	optdepends = blender>=4.2: Blender add-on host
+	noextract = meshwire-addon-0.5.0.zip
+	source = meshwire-0.5.0.tar.gz::https://github.com/RFingAdam/meshwire/releases/download/v0.5.0/meshwire-0.5.0.tar.gz
+	source = meshwire-addon-0.5.0.zip::https://github.com/RFingAdam/meshwire/releases/download/v0.5.0/meshwire-addon-0.5.0.zip
+	sha256sums = b7502e1df670bb2bc80ea18ec95e08eb078cf156e8dd964e194ab5ae95a97176
+	sha256sums = a08a81095044a3f303bc87a3550f9d2365f4e186474ec41ca3e085ce3465fc8a
+
+pkgname = meshwire
