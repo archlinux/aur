@@ -3,7 +3,7 @@
 
 _basename=koharu
 pkgname=${_basename}-bin
-pkgver=0.106.0
+pkgver=0.109.0
 pkgrel=1
 pkgdesc="Manga translation tools"
 arch=("x86_64")
@@ -21,7 +21,7 @@ makedepends=("libarchive")
 
 source=("$_basename-${pkgver}.deb::https://github.com/mayocream/koharu/releases/download/${pkgver}/koharu_${pkgver}_amd64.deb")
 
-sha256sums=('7c6d8d4a0568321ab461478f82a2a9b341bfc239cd1fcf3a234f198ade9b38da')
+sha256sums=('6b59102f33d1ff655b3d2b3aed02cb897561dc325e2d05fecf22b0f97f26f4e1')
 
 package() {
   bsdtar -xf "$srcdir/$_basename-${pkgver}.deb" data.tar.gz
