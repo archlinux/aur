@@ -1,6 +1,6 @@
 pkgbase = penguin-mail
 	pkgdesc = Mail and calendar for Linux. Gmail and IMAP accounts, Google Calendar, contacts, OpenPGP and S/MIME
-	pkgver = 1.0.12
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/c9dev/penguin-mail
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = penguin-mail
 	optdepends = bubblewrap: run assistant skill scripts
 	options = !lto
 	options = !debug
-	source = penguin-mail-1.0.12.tar.gz::https://github.com/c9dev/penguin-mail/archive/refs/tags/v1.0.12.tar.gz
-	sha256sums = 0a7667722155a734c78b964dd165436a1adf9cb122a971e4f3c84f2037a7d886
+	source = penguin-mail-1.1.0.tar.gz::https://github.com/c9dev/penguin-mail/archive/refs/tags/v1.1.0.tar.gz
+	sha256sums = 1db5c12ba374365cc3e6a9afa29e47878870eb78ee3ae6b73f0c421fd9773cab
 
 pkgname = penguin-mail
