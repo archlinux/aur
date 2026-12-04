@@ -6,7 +6,7 @@
 # Contributors: CodeImp
 
 pkgname=veeam-nosnap
-pkgver=13.1.2.11
+pkgver=13.2.0.112
 pkgrel=1
 pkgdesc="Nosnap Veeam Agent for Linux"
 arch=(x86_64)
@@ -18,8 +18,8 @@ conflicts=(veeam veeam-6)
 options=(!strip !debug)
 source=("https://repository.veeam.com/backup/linux/agent-13/rpm/el/10/x86_64/veeam-nosnap-$pkgver-1.el10.x86_64.rpm"
         "https://repository.veeam.com/backup/linux/agent-13/rpm/el/10/x86_64/veeam-libs-$pkgver-1.x86_64.rpm")
-sha256sums=('f6ce0dad8c4c0fb5b2945ab305a70e9d469af69b8ac6449f3463df8d1b9e28cc'
-            'c6070bbc86474ff91b618b5444132278a0a37377cfe28f7b428e88af2d4bd9bc')
+sha256sums=('48d33cbb53e0641ab23467232a33138af43d1d8ff8c161c9e79d683f4f92ceb6'
+            'afcd39be6676bea2ba605e22fcca16daec28b908a8b5dabab671fac9ad2f8a91')
 noextract=("veeam-nosnap-$pkgver-1.el10.x86_64.rpm"
            "veeam-libs-$pkgver-1.x86_64.rpm")
 backup=('etc/veeam/veeam.ini'
