@@ -1,74 +1,66 @@
 # Maintainer: Rohit Goswami (HaoZeke) <rohit.goswami@aol.com>
 pkgname=eon
-pkgver=2.16.0
-pkgrel=1
+pkgver=3.7.1
+pkgrel=2
 pkgdesc="Algorithms for long timescales and PES exploration (EON)"
 arch=('x86_64')
-url='https://github.com/TheochemUI/EON'
+url='https://github.com/TheochemUI/eOn'
 license=('BSD-3-Clause')
-depends=('gcc-libs' 'glibc' 'blas' 'cblas' 'lapack' 'python' 'python-numpy' 'python-yaml')
-makedepends=(
-  'meson' 'ninja' 'cmake' 'pkgconf' 'gfortran' 'git' 'rust' 'cargo'
-  'eigen' 'blas' 'cblas' 'lapack' 'quill' 'cbindgen'
+depends=(
+  'gcc-libs' 'libgfortran' 'glibc' 'blas' 'cblas' 'lapack' 'capnproto'
+  'python' 'python-numpy' 'python-yaml' 'python-xxhash'
+  # Upstream pyproject floors (eon-akmc 3.7.1)
+  'python-readcon>=0.20.0'
+  'python-readcon-db>=0.1.6'
+  'python-eon-schema>=0.2.4'
+  'python-vesin>=0.6.1'
 )
-source=("$pkgname-v$pkgver.tar.xz::https://github.com/TheochemUI/EON/releases/download/v$pkgver/eon-v$pkgver.tar.xz")
-sha256sums=('3d4da89a393c8821bf370cb97c9d2403718d83f9cbb5e8b918cd90af14ed52dc')
-
-prepare() {
-  cd "$srcdir"
-  # quill via wrapdb if not provided by system pkg-config
-  if ! pkg-config --exists quill 2>/dev/null; then
-    mkdir -p subprojects
-    if [[ ! -f subprojects/quill.wrap ]]; then
-      cat > subprojects/quill.wrap << 'WRAP'
-[wrap-file]
-directory = quill-12.0.0
-source_url = https://github.com/odygrd/quill/archive/refs/tags/v12.0.0.tar.gz
-source_filename = quill-12.0.0.tar.gz
-source_hash = 86974f76a2ca229460b027aed656ee9d3c5c1c5df70507448cb434d5e477d868
-
-[provide]
-dependency_names = quill
-WRAP
-    fi
-  fi
-}
+makedepends=(
+  'meson' 'meson-python' 'ninja' 'cmake' 'pkgconf' 'gcc-fortran' 'git'
+  'rust' 'cargo' 'eigen' 'cbindgen' 'capnproto' 'patchelf'
+  'python-build' 'python-installer' 'python-wheel'
+)
+# GitHub annotated tag archive (signed tag v3.7.1 -> commit 74f19102...)
+source=("$pkgname-$pkgver.tar.gz::https://github.com/TheochemUI/eOn/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('69dc95c91631fb933c03cb1ff932d665ebb6a184592cc07770e18bbc0efd54b0')
+# Rust staticlibs + LTO can break symbol visibility across crates
+options=('!lto')
 
 build() {
-  cd "$srcdir"
-  export PKG_CONFIG_PATH="${PKG_CONFIG_PATH:-}${PKG_CONFIG_PATH:+:}$srcdir"
-  if ! pkg-config --exists eigen3 2>/dev/null; then
-    cat > "$srcdir/eigen3.pc" << 'EPC'
-prefix=/usr
-includedir=${prefix}/include/eigen3
-Name: Eigen3
-Description: Eigen3 linear algebra
-Version: 3.4.0
-Cflags: -I${includedir}
-EPC
-  fi
-  meson setup build \
-    --prefix=/usr \
-    --buildtype=plain \
-    --wrap-mode=default \
-    -Dwith_fortran=true \
-    -Dwith_cuh2=true \
-    -Dwith_tests=false \
-    -Dwith_xtb=false \
-    -Dwith_metatomic=false \
-    -Dwith_rgpot=false \
-    -Dwith_serve=false \
-    -Dwith_ase=false \
-    -Dwith_mpi=false
-  meson compile -C build
+  cd "$srcdir/eOn-$pkgver"
+  # Stop gitversion.py from walking into the packaging checkout for the hash
+  export GIT_CEILING_DIRECTORIES="$srcdir"
+  # Official release packaging path: meson-python wheel (pyproject pins
+  # wrap_mode=forcefallback, with_rginstanton=true, install --skip-subprojects).
+  python -m build --wheel --no-isolation \
+    -Csetup-args=-Dwith_fortran=true \
+    -Csetup-args=-Dwith_cuh2=true \
+    -Csetup-args=-Dwith_tests=false \
+    -Csetup-args=-Dwith_xtb=false \
+    -Csetup-args=-Dwith_metatomic=false \
+    -Csetup-args=-Dwith_serve=false \
+    -Csetup-args=-Dwith_ase=false \
+    -Csetup-args=-Dwith_mpi=disabled \
+    -Csetup-args=-Dwith_rginstanton=true \
+    -Csetup-args=-Dinstall_eon_server=true
 }
 
 package() {
-  cd "$srcdir"
-  meson install -C build --destdir "$pkgdir"
+  cd "$srcdir/eOn-$pkgver"
+  export GIT_CEILING_DIRECTORIES="$srcdir"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  # Runtime shared libs from wraps land in the meson-python libs dir.
+  # Strip absolute build-dir RUNPATH; keep $ORIGIN relative to that layout.
+  local _pyver
+  _pyver="$(python -c 'import sys; print("%d.%d" % (sys.version_info.major, sys.version_info.minor))')"
+  local _mesonpy_rpath='$ORIGIN/../lib/python'"${_pyver}"'/site-packages/.eon_akmc.mesonpy.libs'
+  patchelf --set-rpath "${_mesonpy_rpath}" "$pkgdir/usr/bin/eonclient"
+  local _libsdir="$pkgdir/usr/lib/python${_pyver}/site-packages/.eon_akmc.mesonpy.libs"
+  if [[ -d "$_libsdir" ]]; then
+    find "$_libsdir" -maxdepth 1 -type f -name '*.so*' -print0 |
+      while IFS= read -r -d '' so; do
+        patchelf --set-rpath '$ORIGIN' "$so"
+      done
+  fi
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-  # drop subproject install artifacts; use standalone readcon-core package
-  rm -f "$pkgdir/usr/include/readcon-core.h" \
-        "$pkgdir/usr/share/pkgconfig/meson-readcon-core.pc" \
-        "$pkgdir/usr/lib/libreadcon_core.a" 2>/dev/null || true
 }

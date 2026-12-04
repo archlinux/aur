@@ -1,33 +1,43 @@
 pkgbase = eon
 	pkgdesc = Algorithms for long timescales and PES exploration (EON)
-	pkgver = 2.16.0
-	pkgrel = 1
-	url = https://github.com/TheochemUI/EON
+	pkgver = 3.7.1
+	pkgrel = 2
+	url = https://github.com/TheochemUI/eOn
 	arch = x86_64
 	license = BSD-3-Clause
 	makedepends = meson
+	makedepends = meson-python
 	makedepends = ninja
 	makedepends = cmake
 	makedepends = pkgconf
-	makedepends = gfortran
+	makedepends = gcc-fortran
 	makedepends = git
 	makedepends = rust
 	makedepends = cargo
 	makedepends = eigen
-	makedepends = blas
-	makedepends = cblas
-	makedepends = lapack
-	makedepends = quill
 	makedepends = cbindgen
+	makedepends = capnproto
+	makedepends = patchelf
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
 	depends = gcc-libs
+	depends = libgfortran
 	depends = glibc
 	depends = blas
 	depends = cblas
 	depends = lapack
+	depends = capnproto
 	depends = python
 	depends = python-numpy
 	depends = python-yaml
-	source = eon-v2.16.0.tar.xz::https://github.com/TheochemUI/EON/releases/download/v2.16.0/eon-v2.16.0.tar.xz
-	sha256sums = 3d4da89a393c8821bf370cb97c9d2403718d83f9cbb5e8b918cd90af14ed52dc
+	depends = python-xxhash
+	depends = python-readcon>=0.20.0
+	depends = python-readcon-db>=0.1.6
+	depends = python-eon-schema>=0.2.4
+	depends = python-vesin>=0.6.1
+	options = !lto
+	source = eon-3.7.1.tar.gz::https://github.com/TheochemUI/eOn/archive/refs/tags/v3.7.1.tar.gz
+	sha256sums = 69dc95c91631fb933c03cb1ff932d665ebb6a184592cc07770e18bbc0efd54b0
 
 pkgname = eon
