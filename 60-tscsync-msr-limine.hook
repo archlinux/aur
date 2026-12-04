@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = tscsync-msr
+
+[Action]
+Description = Regenerating the Limine boot entry for tscsync-msr...
+When = PostTransaction
+Exec = /usr/lib/tscsync-msr/refresh-limine

@@ -1,0 +1,86 @@
+_cmdline="tsc=reliable clocksource=hpet"
+_dropin="/etc/limine-entry-tool.d/50-tscsync-msr.conf"
+_template="/usr/share/tscsync-msr/limine-entry.conf"
+
+_enable_units() {
+	systemctl enable tscsync-msr.service tscsync-msr-resume.service >/dev/null 2>&1 ||
+		printf 'tscsync-msr: could not enable the units. Run:\n  sudo systemctl enable tscsync-msr.service tscsync-msr-resume.service\n' >&2
+}
+
+# Does the user's own Limine config define KERNEL_CMDLINE? Appending through a
+# drop-in is only safe then: a drop-in that *sets* the cmdline also suppresses
+# Limine's /etc/kernel/cmdline and /proc/cmdline fallbacks, which can strip root=.
+_limine_declares_cmdline() {
+	grep -qE '^[[:space:]]*KERNEL_CMDLINE\[[^]]+\][[:space:]]*\+?=' \
+		/etc/default/limine /etc/limine-entry-tool.conf /etc/limine-entry-tool.d/*.conf 2>/dev/null
+}
+
+_have_params() {
+	grep -qE '^[[:space:]]*[^#].*tsc=reliable' \
+		/etc/default/limine /etc/limine-entry-tool.conf /etc/limine-entry-tool.d/*.conf 2>/dev/null
+}
+
+_cmdline_help() {
+	cat <<'MSG'
+
+tscsync-msr: one kernel argument is still needed and was NOT added automatically
+             (unknown loader, or the Limine config does not define KERNEL_CMDLINE).
+
+      tsc=reliable clocksource=hpet
+
+    Limine        append to KERNEL_CMDLINE[default] in /etc/default/limine, then
+                  sudo limine-update
+    GRUB          GRUB_CMDLINE_LINUX_DEFAULT in /etc/default/grub, then
+                  sudo grub-mkconfig -o /boot/grub/grub.cfg
+    systemd-boot  the options line of the entry (/etc/kernel/cmdline), then
+                  sudo reinstall-kernels
+
+MSG
+}
+
+post_install() {
+	_enable_units
+
+	if command -v limine-update >/dev/null 2>&1 && [ "${TSCSYNC_MSR_NO_LIMINE:-0}" != "1" ]; then
+		if _have_params; then
+			printf 'tscsync-msr: "%s" is already on the kernel command line.\n' "$_cmdline"
+		elif _limine_declares_cmdline; then
+			install -Dm644 "$_template" "$_dropin"
+			printf 'tscsync-msr: added "%s" through %s;\n            the pacman hook regenerates the Limine entry after this transaction.\n' \
+			       "$_cmdline" "$_dropin"
+		else
+			_cmdline_help
+		fi
+	else
+		_cmdline_help
+	fi
+
+	cat <<'MSG'
+
+tscsync-msr: enabled. The only remaining step is a reboot.
+
+  After rebooting this must print tsc:
+      cat /sys/devices/system/clocksource/clocksource0/current_clocksource
+  and this should look sane:
+      tscsync-msr-check
+
+  Permanent hpet:  sudo systemctl disable --now tscsync-msr tscsync-msr-resume
+  Temporary hpet:  sudo sh -c 'systemctl stop tscsync-msr;
+                   echo hpet > /sys/devices/system/clocksource/clocksource0/current_clocksource'
+
+MSG
+}
+
+post_upgrade() {
+	post_install
+}
+
+pre_remove() {
+	systemctl disable --now tscsync-msr.service tscsync-msr-resume.service 2>/dev/null || true
+	if [ -f "$_dropin" ]; then
+		rm -f "$_dropin"
+		printf 'tscsync-msr: removed %s.\n            Run "sudo limine-update" (or wait for the next kernel update) to drop\n            the argument from the existing boot entry.\n' "$_dropin"
+	fi
+	echo "tscsync-msr: units disabled. If you added tsc=reliable clocksource=hpet"
+	echo "            yourself, remove it there too."
+}

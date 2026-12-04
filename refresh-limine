@@ -1,0 +1,11 @@
+#!/bin/sh
+# Called by /usr/share/libalpm/hooks/60-tscsync-msr-limine.hook after a pacman
+# transaction, so the Limine entry is regenerated once the filesystem is stable
+# instead of running mkinitcpio in the middle of the transaction.
+dropin=/etc/limine-entry-tool.d/50-tscsync-msr.conf
+[ -f "$dropin" ] || exit 0
+command -v limine-update >/dev/null 2>&1 || exit 0
+if ! limine-update >/dev/null 2>&1; then
+	echo "tscsync-msr: limine-update failed; run 'sudo limine-update' before rebooting." >&2
+fi
+exit 0

@@ -1,0 +1,19 @@
+[Unit]
+Description=Align the per-core TSCs (MSR 0x10) and switch to the tsc clocksource
+Documentation=https://github.com/D3MY-1/tscsync
+DefaultDependencies=no
+After=local-fs.target
+Before=sysinit.target shutdown.target
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+# Reach "active (exited)" so units pulling in sysinit.target do not re-run us.
+RemainAfterExit=yes
+ExecStartPre=-/usr/bin/modprobe msr
+ExecStart=/usr/lib/tscsync-msr/apply
+# Never leave an unsynchronised TSC as the time source.
+ExecStopPost=/bin/sh -c 'if [ "$SERVICE_RESULT" != success ]; then echo hpet > /sys/devices/system/clocksource/clocksource0/current_clocksource 2>/dev/null || true; fi'
+
+[Install]
+WantedBy=sysinit.target

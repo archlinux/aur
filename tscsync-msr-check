@@ -1,0 +1,64 @@
+#!/bin/bash
+# tscsync-msr-check - read-only diagnosis: is this machine affected, and did the
+# units do their job? Safe to run as your normal user.
+set -uo pipefail
+
+CS=/sys/devices/system/clocksource/clocksource0
+ok()   { printf '  [ok]   %s\n' "$*"; }
+warn() { printf '  [warn] %s\n' "$*"; }
+bad()  { printf '  [fail] %s\n' "$*"; }
+say()  { printf '%s\n' "$*"; }
+
+cur=$(cat "$CS/current_clocksource" 2>/dev/null)
+avail=$(cat "$CS/available_clocksource" 2>/dev/null)
+
+say "== clocksource"
+say "  current:   ${cur:-?}"
+say "  available: ${avail:-?}"
+if tr ' ' '\n' <<<"$avail" | grep -qx tsc; then
+	ok "the kernel offers tsc"
+else
+	bad "the kernel does not offer tsc: it rejected tsc at boot (firmware warp)"
+	say "         fix: add tsc=reliable (together with clocksource=hpet) to the kernel command line, then reboot"
+fi
+[ "$cur" = tsc ] && ok "the active clocksource is tsc" || warn "not on tsc yet (the unit acts at sysinit.target)"
+
+say "== kernel command line"
+grep -qw 'tsc=reliable' /proc/cmdline && ok "tsc=reliable present" || bad "tsc=reliable missing"
+grep -qw 'clocksource=hpet' /proc/cmdline && ok "clocksource=hpet present (early boot stays accurate)" \
+	|| warn "clocksource=hpet missing: tsc may be used before the offsets are fixed"
+
+say "== MSR access"
+if [ -r /sys/kernel/security/lockdown ] && ! grep -q '\[none\]' /sys/kernel/security/lockdown; then
+	bad "kernel lockdown active ($(cat /sys/kernel/security/lockdown)): MSR writes blocked, disable Secure Boot"
+else
+	ok "lockdown is not restricting MSR writes"
+fi
+[ -e /dev/cpu/0/msr ] && ok "/dev/cpu/0/msr exists" || bad "/dev/cpu/0/msr missing (modprobe msr)"
+lsmod 2>/dev/null | grep -q '^msr ' && ok "msr module loaded" || warn "msr module not loaded (the units load it)"
+
+say "== cross-CPU TSC offsets (read-only)"
+if [ -x /usr/bin/tsc-sync ]; then
+	if /usr/bin/tsc-sync --measure; then
+		ok "all cores agree on the TSC"
+	else
+		bad "cores disagree (table above): tsc must not be the time source"
+		say "         if this only failed for lack of permissions, rerun: sudo /usr/bin/tsc-sync --measure"
+	fi
+else
+	warn "/usr/bin/tsc-sync missing"
+fi
+
+say "== units"
+for u in tscsync-msr.service tscsync-msr-resume.service; do
+	en=$(systemctl is-enabled "$u" 2>/dev/null || true)
+	ac=$(systemctl is-active "$u" 2>/dev/null || true)
+	if [ "$en" = enabled ]; then
+		ok "$u enabled (active: ${ac:-unknown})"
+	else
+		warn "$u not enabled: sudo systemctl enable --now ${u%.service}"
+	fi
+done
+
+say "== this boot"
+journalctl -b -u tscsync-msr.service -u tscsync-msr-resume.service -n 5 --no-pager 2>/dev/null || say "  (journal unavailable)"

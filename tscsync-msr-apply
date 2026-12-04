@@ -1,0 +1,49 @@
+#!/bin/sh
+# tscsync-msr-apply: run as root by the units. Aligns the per-core TSC offsets
+# through MSR 0x10, verifies that they really agree, and only then switches the
+# clocksource to tsc. Exits non-zero on any doubt so the unit falls back to hpet.
+set -u
+
+CS=/sys/devices/system/clocksource/clocksource0
+TSC_SYNC=/usr/bin/tsc-sync
+msg() { printf 'tscsync-msr: %s\n' "$*"; }
+cur() { cat "$CS/current_clocksource" 2>/dev/null; }
+
+if [ "${1:-}" = --dry-run ]; then
+	msg "would align the TSCs and switch $(cur) -> tsc"
+	exit 0
+fi
+
+if [ "$(id -u)" -ne 0 ]; then
+	msg "must run as root" >&2
+	exit 1
+fi
+
+# Already on tsc and the offsets still check out (e.g. a second start): done.
+if [ "$(cur)" = tsc ] && "$TSC_SYNC" --measure >/dev/null 2>&1; then
+	msg "already on tsc, offsets still aligned"
+	exit 0
+fi
+
+if ! grep -qw tsc "$CS/available_clocksource" 2>/dev/null; then
+	msg "the kernel does not offer tsc (is tsc=reliable on the kernel command line?)" >&2
+	exit 1
+fi
+
+if ! "$TSC_SYNC" --apply --quiet; then
+	msg "MSR 0x10 alignment failed, keeping $(cur)" >&2
+	exit 1
+fi
+
+if ! out=$("$TSC_SYNC" --measure 2>&1); then
+	printf '%s\n' "$out" >&2
+	msg "offsets are still out of tolerance after alignment, keeping $(cur)" >&2
+	exit 1
+fi
+
+if ! echo tsc > "$CS/current_clocksource" 2>/dev/null; then
+	msg "cannot write $CS/current_clocksource, keeping $(cur)" >&2
+	exit 1
+fi
+
+msg "clocksource: $(cur)"
