@@ -1,6 +1,6 @@
 _pkgname=gnome-keyring
 pkgname="${_pkgname}-git"
-pkgver=51.0+10+g94e00f12
+pkgver=51.0+11+g45834efc
 pkgrel=1
 epoch=1
 pkgdesc="Stores passwords and encryption keys"
