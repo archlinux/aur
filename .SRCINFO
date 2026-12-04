@@ -1,0 +1,24 @@
+pkgbase = mcp-for-blender
+	pkgdesc = Community MCP server and add-on for Blender
+	pkgver = 2.5.0
+	pkgrel = 1
+	url = https://mcp-for-blender.com/
+	arch = any
+	license = GPL-3.0-or-later
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools>=77
+	makedepends = python-wheel
+	depends = python
+	depends = python-httpx>=0.27
+	depends = python-mcp1>=1.26
+	depends = python-pydantic
+	optdepends = blender: run the Blender add-on on this machine
+	optdepends = python-zstandard: add-on version checks for Zstandard-compressed .blend files
+	conflicts = blender-mcp-git
+	source = https://files.pythonhosted.org/packages/source/m/mcp-for-blender/mcp_for_blender-2.5.0.tar.gz
+	source = README.arch.md
+	sha256sums = ccb303e26a96f344c3d2e48c2f786f61d1f555bf9a07be2952a91b4fc7201372
+	sha256sums = 1d34e8a49b2975ba3063b33fa651e758060f12efed7ce9c2474749a00f62e726
+
+pkgname = mcp-for-blender
