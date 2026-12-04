@@ -1,7 +1,7 @@
 # Maintainer: tocic <tocic at protonmail dot ch>
 
 pkgname=sobjectizer
-pkgver=5.8.6.2
+pkgver=5.8.7
 pkgrel=1
 pkgdesc="An implementation of Actor, Publish-Subscribe, and CSP models
          in one rather small C++ framework"
@@ -11,7 +11,7 @@ license=("LicenseRef-Custom-BSD-3-Clause")
 depends=("gcc-libs")
 makedepends=("cmake")
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Stiffstream/sobjectizer/archive/v${pkgver}.tar.gz")
-b2sums=("1e75d82299c9f7b57a101bb902c50334ba396452299ca7c27ecd3dad672a48fddac789ef248c6b5c3501cc6652c5aa3c9aae9be69c2ae1ca645eae36229e71a0")
+b2sums=("ad1ce622246a660751916cb8da8d5467a0ff6f4f33066a2c86c1a562f8101013997b24f83cd5825d6180216489d49c5ecf92f6a60186317bb4473e8219044c7f")
 
 build() {
   cmake -B "build/" -S "${pkgname}-${pkgver}/dev" \
