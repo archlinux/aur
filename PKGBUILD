@@ -5,7 +5,7 @@
 pkgname=amzwv-bin
 pkgver=1.0.0
 pkgrel=1
-pkgdesc='Terminal calculator for Amazon freight, tax, labeling and discount costs'
+pkgdesc='亚马逊水票计算终端版：运费、税金、贴标与优惠'
 arch=('x86_64' 'aarch64')
 url='https://github.com/artillerymans/AmzWv'
 license=('MIT')

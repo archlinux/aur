@@ -1,5 +1,5 @@
 pkgbase = amzwv-bin
-	pkgdesc = Terminal calculator for Amazon freight, tax, labeling and discount costs
+	pkgdesc = 亚马逊水票计算终端版：运费、税金、贴标与优惠
 	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/artillerymans/AmzWv
