@@ -4,7 +4,7 @@
 # makepkg --printsrcinfo > .SRCINFO
 
 pkgname=alif
-pkgver=5.2.0
+pkgver=5.4.0
 pkgrel=1
 pkgdesc="The Alif Arabic Programming Language - لغة البرمجة العربية ألف"
 arch=('x86_64' 'aarch64' 'armv7h')
