@@ -1,6 +1,6 @@
 pkgbase = crossover-overlay-bin
 	pkgdesc = 🎯 A Crosshair Overlay for any screen (binary release, system Electron)
-	pkgver = 3.4.5
+	pkgver = 3.4.13
 	pkgrel = 1
 	url = https://github.com/lacymorrow/crossover
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = crossover-overlay-bin
 	optdepends = libappindicator-gtk3
 	provides = crossover-overlay
 	conflicts = crossover-overlay
-	source_x86_64 = https://github.com/lacymorrow/crossover/releases/download/v3.4.5/CrossOver-3.4.5-amd64.deb
-	sha256sums_x86_64 = 9ce93447e4c546e5fe24d025909db3756c9f846b67a31caf16590dee3a1c67b7
+	source_x86_64 = https://github.com/lacymorrow/crossover/releases/download/v3.4.13/CrossOver-3.4.13-amd64.deb
+	sha256sums_x86_64 = fc5516a7d56bd1153500024b85becc6608a9b3e09b6c9c3f342a7b67ec3b59f2
 
 pkgname = crossover-overlay-bin
