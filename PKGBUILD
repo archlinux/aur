@@ -70,6 +70,8 @@ check() {
 	python -m installer --destdir="$_checkroot" dist/*.whl
 	_site=$(python -c 'import site; print(site.getsitepackages()[0])')
 	cp -a test "$_checkroot/test"
+	# The helper compatibility test imports the upstream MuJoCo legacy shim.
+	install -Dm644 examples/mujoco/mujoco_env.py "$_checkroot/examples/mujoco/mujoco_env.py"
 
 	cd "$_checkroot"
 	# The base suite covers batches, replay buffers, collectors, policies,
