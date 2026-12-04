@@ -1,6 +1,6 @@
 pkgbase = python-nodepy
 	pkgdesc = Analysis of initial value ODE solvers
-	pkgver = 1.1.1
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://github.com/ketch/nodepy
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = python-nodepy
 	makedepends = python-wheel
 	depends = python-matplotlib
 	depends = python-sympy
-	source = https://pypi.org/packages/source/n/nodepy/nodepy-1.1.1.tar.gz
-	sha512sums = 1e9fe9763404ffbcc8a001e09945c90df91c69c658b90cf859e45d0845a520d42157eb109c8c09b7a994c0f2ae4fe51f09512e707d5e78f9f4a3cbe7002b89c5
+	source = https://pypi.org/packages/source/n/nodepy/nodepy-1.2.0.tar.gz
+	sha512sums = b8b42a17d4b82a560731bbeb07804809a00045e2cca8b1486ac5f9345e2d82a3d788b61839941e60fa045967ceb4fad2cf1a166b99ed0aff42a3587656cd49c6
 
 pkgname = python-nodepy
