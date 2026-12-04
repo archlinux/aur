@@ -1,0 +1,16 @@
+pkgbase = lltsv-bin
+	pkgdesc = List specified keys of LTSV (Labeled Tab Separated Values)
+	pkgver = 0.7.0
+	pkgrel = 1
+	url = https://github.com/sonots/lltsv
+	arch = x86_64
+	license = MIT
+	provides = lltsv
+	conflicts = lltsv
+	options = !debug
+	source = lltsv-bin-0.7.0-LICENSE::https://raw.githubusercontent.com/sonots/lltsv/v0.7.0/LICENSE
+	sha256sums = ebbe44b4806a15af856f8db5ee446608855c2fcc44001e2ca7ab23ce159a6db4
+	source_x86_64 = lltsv-bin-0.7.0-x86_64::https://github.com/sonots/lltsv/releases/download/v0.7.0/lltsv_linux_amd64
+	sha256sums_x86_64 = 204ef53412f0b056a25404a4506191e73661e3c16f069b0687688cd1f6ec53b9
+
+pkgname = lltsv-bin
