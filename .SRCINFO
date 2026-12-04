@@ -1,0 +1,27 @@
+pkgbase = magnifico-bin
+	pkgdesc = Native GNOME disk cleaner built with Rust, GTK 4 and libadwaita (prebuilt RPM)
+	pkgver = 1.0.6
+	pkgrel = 1
+	url = https://github.com/wfpaisa/Magnifico
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = gcc-libs
+	depends = glib2
+	depends = gtk4
+	depends = libadwaita>=1.5
+	optdepends = pacman-contrib: remove old package versions (paccache)
+	optdepends = flatpak: remove unused Flatpak runtimes
+	optdepends = docker: remove Docker leftovers
+	optdepends = polkit: run system cleanup tasks as root
+	provides = magnifico=1.0.6
+	conflicts = magnifico
+	noextract = magnifico-1.0.6-1.x86_64.rpm
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/wfpaisa/Magnifico/releases/download/v1.0.6/magnifico-1.0.6-1.x86_64.rpm
+	source_x86_64 = https://github.com/wfpaisa/Magnifico/raw/v1.0.6/LICENSE
+	sha256sums_x86_64 = 3af46d6af228af292eed87d4a90863949e138ac0912db0a2221c9323e418471c
+	sha256sums_x86_64 = 93fc6fa1da7957082d4aeb6212d2be80dbb770ab4b85e276c318682b3a46bed0
+
+pkgname = magnifico-bin
