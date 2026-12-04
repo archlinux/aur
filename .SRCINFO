@@ -1,0 +1,25 @@
+pkgbase = libvirt-glib-fb
+	pkgdesc = GLib bindings for libvirt (Felipe Borges fork for GNOME Boxes)
+	pkgver = 6.0.0.r1021.g5ced8ab
+	pkgrel = 1
+	url = https://gitlab.gnome.org/felipeborges/libvirt-glib
+	arch = x86_64
+	license = LGPL-2.1-or-later
+	makedepends = git
+	makedepends = glib2-devel
+	makedepends = gobject-introspection
+	makedepends = meson
+	makedepends = vala
+	depends = glib2
+	depends = glibc
+	depends = libvirt
+	depends = libxml2
+	provides = libvirt-glib
+	provides = libvirt-glib-1.0.so=0-64
+	provides = libvirt-gconfig-1.0.so=0-64
+	provides = libvirt-gobject-1.0.so=0-64
+	conflicts = libvirt-glib
+	source = git+https://gitlab.gnome.org/felipeborges/libvirt-glib.git#branch=boxes
+	sha256sums = SKIP
+
+pkgname = libvirt-glib-fb
