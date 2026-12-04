@@ -10,7 +10,7 @@
 # After changing this file: `makepkg --printsrcinfo > .SRCINFO`.
 
 pkgname=bose-connect-cli
-pkgver=0.9.0
+pkgver=0.10.0
 pkgrel=1
 pkgdesc="Control Bose Bluetooth headphones and speakers from the command line"
 arch=('x86_64' 'aarch64')
@@ -23,7 +23,7 @@ depends=(
 )
 makedepends=('cargo')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('ba41a89af32e244097818eecfc1848b7a3dd0e55bd943f32897a725a6aa390d1')
+sha256sums=('2d7e91afa6a78a5598d9554d95e8389a181d8453fddadac06930d250e0a0a670')
 
 _srcdir="bose-connect-app-linux-${pkgver}"
 
