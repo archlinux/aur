@@ -1,4 +1,4 @@
-# Maintainer: mp0rta <contact@mqvpn.org>
+# Maintainer: mp0rta <contact@mp0rta.dev>
 pkgname=mqvpn
 pkgver=0.21.0
 pkgrel=1
