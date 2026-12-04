@@ -1,7 +1,7 @@
 # Maintainer: Carlos Aznarán <caznaranl@uni.pe>
 _base=SDMetrics
 pkgname=python-${_base,,}
-pkgver=0.33.0
+pkgver=0.33.1
 pkgrel=1
 pkgdesc="Metrics for Synthetic Data Generation Projects"
 arch=(x86_64)
@@ -11,7 +11,7 @@ depends=(python-scikit-learn python-copulas python-tqdm python-plotly)
 makedepends=(python-build python-installer python-setuptools python-wheel)
 checkdepends=(python-pytest python-pomegranate)
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('c66dcca88f4ef6b6c95e291090245bb6109f7a63fd42a1a715bf7dd256c4c23c3a88457303aade9a544cae1b08e6bde193ed78c7b31c8ba5fba49bf6ef7b98bf')
+sha512sums=('781bbe0313645fb13789467031028f5ac5083c50e2231f6e4e7e19929633eb2a62a98ca924076f662498d6c9641ee229dc3bd776ef6b138b4e6b10e0f286f6ac')
 
 build() {
   cd ${_base}-${pkgver}
