@@ -41,7 +41,6 @@ package() {
 	install -Dm644 "$srcdir/vellum.service" "$pkgdir/usr/lib/systemd/user/vellum.service"
 	install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 	install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
-	install -Dm644 default-config.toml "${pkgdir}/usr/share/doc/${pkgname}/default-config.toml"
 
 	# build.rs writes the manual and the shell completions into OUT_DIR
 	local docs=()
