@@ -1,6 +1,6 @@
 pkgbase = uqportal
 	pkgdesc = uQ's file manager, file picker and Open with dialog (an xdg-desktop-portal backend) in the uQ theme
-	pkgver = 0.4.4
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uqportal
 	install = uqportal.install
@@ -24,7 +24,7 @@ pkgbase = uqportal
 	optdepends = udisks2: mount, unlock and eject drives from the side list
 	optdepends = uq: File picker page in uQ Settings
 	conflicts = uq<0.3.41
-	source = uqportal-0.4.4.tar.gz::https://github.com/asafelobotomy/uqportal/archive/refs/tags/v0.4.4.tar.gz
-	sha256sums = d57432daa768d3db6bd69b9b5aa549b497cd78133022386329bffb6566b34f90
+	source = uqportal-0.5.0.tar.gz::https://github.com/asafelobotomy/uqportal/archive/refs/tags/v0.5.0.tar.gz
+	sha256sums = 7839d037683c779ad1a87028f74ff8397119877d2d2357650585bf943c98c0c2
 
 pkgname = uqportal
