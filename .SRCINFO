@@ -1,6 +1,6 @@
 pkgbase = melia-appimage
 	pkgdesc = A privacy-first desktop email client (AppImage)
-	pkgver = 1.1.437
+	pkgver = 1.1.438
 	pkgrel = 1
 	url = https://melia.buxjr.com
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = melia-appimage
 	conflicts = melia
 	options = !strip
 	options = !debug
-	source = melia-appimage-1.1.437.AppImage::https://github.com/buxjr311/melia-app/releases/download/v1.1.437/melia_1.1.437_x64.AppImage
-	sha256sums = 2e4eff543782cefe8b8f1a7fe11137cb16f1688038aebf42c244c3d0637dd158
+	source = melia-appimage-1.1.438.AppImage::https://github.com/buxjr311/melia-app/releases/download/v1.1.438/melia_1.1.438_x64.AppImage
+	sha256sums = 26fabb2187c3d027abd8d4b57495868516af0d5034bf3dc1b910708f303271f6
 
 pkgname = melia-appimage
