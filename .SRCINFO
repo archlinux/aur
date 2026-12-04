@@ -1,6 +1,6 @@
 pkgbase = kf6-servicemenus-imagetools
 	pkgdesc = KDE service menus for image file processing
-	pkgver = 8
+	pkgver = 9
 	pkgrel = 1
 	url = https://github.com/marco-mania/kf6-servicemenus-imagetools
 	arch = any
@@ -18,7 +18,7 @@ pkgbase = kf6-servicemenus-imagetools
 	conflicts = kf5-servicemenus-imagetools
 	replaces = kde-servicemenus-imagetools
 	replaces = kf5-servicemenus-imagetools
-	source = https://github.com/marco-mania/kf6-servicemenus-imagetools/archive/refs/tags/v8.tar.gz
-	sha256sums = 86ef0385e8fb1b5eaccbe0be3dd327bdf518fac293b3383b20405aca2d653c7a
+	source = https://github.com/marco-mania/kf6-servicemenus-imagetools/archive/refs/tags/v9.tar.gz
+	sha256sums = 6fcd47c08b5f68a849ba9a570b2434e49e7a4162bbbdb8614a11007b8d455aa4
 
 pkgname = kf6-servicemenus-imagetools
