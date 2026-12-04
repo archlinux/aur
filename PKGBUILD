@@ -3,7 +3,7 @@
 _pkgname=hoard
 __pkgname=Hoard
 pkgname=${_pkgname}-bin
-pkgver=1.3.0
+pkgver=1.3.1
 pkgrel=1
 pkgdesc="Automatic, versioned game save sync across devices."
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ conflicts=("${_pkgname}" "${_pkgname}-cli")
 
 source_x86_64=("${_pkgname}_${pkgver}_x86_64.deb"::"$url/releases/download/v${pkgver}/${__pkgname}_${pkgver}_amd64.deb")
 source_aarch64=("${_pkgname}_${pkgver}_aarch64.deb"::"$url/releases/download/v${pkgver}/${__pkgname}_${pkgver}_arm64.deb")
-sha256sums_x86_64=('3281634d02bf313059e84d62bb3e490b7cb43877bfec0721a23748dc5242fedc')
-sha246sums_aarch64=('0237c801731bea9317ddfa12f44ec6492eb6aadcfeb366e31b941f8b73650cec')
+sha256sums_x86_64=('7e7772c8197ded840e17d00823179afd651d253dace6476fbbdc10abfa6675c2')
+sha246sums_aarch64=('e7168554a16e63955690c0d7f691d42487030691665bf7a85ebe8e1130158e04')
 
 prepare() {
     cd "${srcdir}" 
