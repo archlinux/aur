@@ -1,7 +1,7 @@
 pkgbase = obs-studio-git
 	pkgdesc = Free, open source software for live streaming and recording
-	pkgver = 32.2.2.r4.g1bf1379
-	pkgrel = 1
+	pkgver = 33.0.3.r41.gd6101e1
+	pkgrel = 2
 	url = https://github.com/obsproject/obs-studio
 	arch = i686
 	arch = x86_64
@@ -21,6 +21,8 @@ pkgbase = obs-studio-git
 	makedepends = swig
 	makedepends = uthash
 	makedepends = vlc
+	makedepends = vst3sdk
+	makedepends = vulkan-headers
 	makedepends = wayland
 	makedepends = websocketpp
 	makedepends = x264
@@ -54,7 +56,7 @@ pkgbase = obs-studio-git
 	optdepends = sndio: sndio input client
 	optdepends = v4l2loopback-dkms: virtual camera support
 	optdepends = vlc: VLC Media Source
-	provides = obs-studio=32.2.2.r4
+	provides = obs-studio=33.0.3.r41
 	conflicts = obs-studio
 	conflicts = obs-studio-plugin-browser
 	options = !lto
@@ -62,10 +64,10 @@ pkgbase = obs-studio-git
 	source = obs-studio::git+https://github.com/obsproject/obs-studio.git#branch=master
 	source = git+https://github.com/obsproject/obs-browser.git
 	source = git+https://github.com/obsproject/obs-websocket.git
-	source = cef_binary_6533_linux_x86_64_v6.tar.xz::https://cdn-fastly.obsproject.com/downloads/cef_binary_6533_linux_x86_64_v6.tar.xz
+	source = cef_binary_7871_linux_x86_64_v2.tar.xz::https://cdn-fastly.obsproject.com/downloads/cef_binary_7871_linux_x86_64_v2.tar.xz
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
-	sha256sums = 7963335519a19ccdc5233f7334c5ab023026e2f3e9a0cc417007c09d86608146
+	sha256sums = 3f5c74f8c4c4b24dbbe9ff4cff7ba764aa4d0a72127b96976342e4360e435db3
 
 pkgname = obs-studio-git

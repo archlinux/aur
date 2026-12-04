@@ -8,8 +8,8 @@
 
 _pkgname="obs-studio"
 pkgname="$_pkgname-git"
-pkgver=32.2.2.r4.g1bf1379
-pkgrel=1
+pkgver=33.0.3.r41.gd6101e1
+pkgrel=2
 pkgdesc="Free, open source software for live streaming and recording"
 url="https://github.com/obsproject/obs-studio"
 license=("GPL-2.0-or-later")
@@ -49,6 +49,8 @@ makedepends=(
   'swig'
   'uthash'
   'vlc'
+  'vst3sdk'
+  'vulkan-headers'
   'wayland'
   'websocketpp'
   'x264'
@@ -151,6 +153,7 @@ build() (
     -Wno-author
 
     -DMbedTLS_DIR="/usr/lib/mbedtls3/cmake/MbedTLS"
+    -DSTEINBERG_VST3_PATH=/usr/src/vst3sdk
 
     -DCEF_ROOT_DIR="$srcdir/$_cef_src"
     -DOBS_VERSION_OVERRIDE="${pkgver%%.r*}"
@@ -162,6 +165,7 @@ build() (
     -DENABLE_JACK=ON
     -DENABLE_NEW_MPEGTS_OUTPUT=ON
     -DENABLE_VLC=ON
+    -DENABLE_VST3=ON
     -DENABLE_VST=ON
     -DENABLE_WEBRTC=ON
   )
