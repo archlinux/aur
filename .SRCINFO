@@ -1,0 +1,14 @@
+pkgbase = tftp-proxy-bin
+	pkgdesc = A TFTP server that proxies request to an HTTP backend if a file is not found
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/openfibernet/tftp-proxy
+	arch = x86_64
+	license = Apache-2.0
+	provides = tftp-proxy
+	conflicts = tftp-proxy
+	options = !debug
+	source_x86_64 = tftp-proxy-bin-1.0.0-x86_64.tar.gz::https://github.com/openfibernet/tftp-proxy/releases/download/v1.0.0/tftp-proxy_1.0.0_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 71c19a1996be54014ca9d989385352fd9c3fbb56a575e27e9c43d44b1c76bbce
+
+pkgname = tftp-proxy-bin
