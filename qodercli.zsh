@@ -24,6 +24,8 @@ _qodercli() {
         'status:Show session status'
         'security:Scan source code for security issues'
         'feedback:Submit feedback'
+        'edit-skill-overrides:Persist a skill override'
+        'sites:Manage Qoder Sites'
         'wiki:Generate wiki documentation for projects'
     )
 
@@ -62,6 +64,7 @@ _qodercli() {
 
     skill_commands=(
         'list:List discovered agent skills'
+        'inherit:Inherit a skill setting'
         'enable:Enable an agent skill'
         'disable:Disable an agent skill'
         'install:Install an agent skill'
@@ -78,6 +81,8 @@ _qodercli() {
         '(- *)'{-v,--version}'[Show version]' \
         {-d,--debug}'[Run in debug mode]' \
         {-m,--model}'[Model for the current session]:model:(auto efficient gmodel kmodel lite mmodel performance q35model qmodel ultimate)' \
+        '--thinking[Thinking mode]:mode:(auto adaptive enabled disabled)' \
+        '--thinking-budget[Thinking token budget]:tokens:' \
         '--reasoning-effort[Set reasoning effort level]:level:' \
         '--context-window[Explicit context window for supported models]:size:' \
         '--list-models[List available models for the current user]' \
@@ -100,7 +105,6 @@ _qodercli() {
         '--session-id[Use a specific session ID]:id:' \
         '--remote[Create a cloud remote session and print its access URL]:task:' \
         '--remote-session[Cold-load and attach to an existing remote session]:id:' \
-        '--teleport[Load and attach to a remote session]:id:' \
         '--remote-control[Run as a headless remote-control worker]:id:' \
         '--list-sessions[List available sessions and exit]' \
         '--delete-session[Delete a session by index number]:index:' \
@@ -132,7 +136,7 @@ _qodercli() {
             local idx
             for ((idx = 1; idx <= $#words; idx++)); do
                 case ${words[idx]} in
-                    mcp|plugins|plugin|skills|skill|hooks|hook|agents|agent|login|commit|rollback|update|remote-control|status|security|feedback|wiki)
+                    mcp|plugins|plugin|skills|skill|hooks|hook|agents|agent|login|commit|rollback|update|remote-control|status|security|feedback|edit-skill-overrides|sites|wiki)
                         cmd=${words[idx]}
                         cmd_index=$idx
                         break
@@ -154,6 +158,7 @@ _qodercli() {
                                 '--headers-helper[External script to generate HTTP headers]:file:_files' \
                                 '--client-id[OAuth client ID]:id:' \
                                 '--client-secret[Prompt for OAuth client secret]' \
+                                '--qoder-url[Qoder-managed MCP Gateway]:url:' \
                                 '--callback-port[Fixed port for OAuth callback]:port:' \
                                 '(- *)'{-h,--help}'[Show help]'
                             ;;
@@ -222,7 +227,7 @@ _qodercli() {
                                 _arguments '--json[Output as JSON]' '--available[Include available plugins]' {-o,--output-format}'[Output format]:format:(text json)' '--plugin-dir[Additional plugin directories]:directory:_directories' '(- *)'{-h,--help}'[Show help]'
                                 ;;
                             validate)
-                                _arguments '1:path:_directories' '(- *)'{-h,--help}'[Show help]'
+                                _arguments '1:path:_files' '--json[Output JSON]' '--strict[Fail on warnings]' '(- *)'{-h,--help}'[Show help]'
                                 ;;
                             install|i)
                                 _arguments {-s,--scope}'[Installation scope]:scope:(user project local)' '--json[Output as JSON]' '(- *)'{-h,--help}'[Show help]'
@@ -253,19 +258,19 @@ _qodercli() {
                         list)
                             _arguments '--all[Show all skills]' '(- *)'{-h,--help}'[Show help]'
                             ;;
-                        disable)
-                            _arguments {-s,--scope}'[Scope to disable the skill in]:scope:(user workspace)' '(- *)'{-h,--help}'[Show help]'
+                        enable|disable)
+                            _arguments {-s,--scope}'[Settings scope]:scope:(local user workspace project)' '(- *)'{-h,--help}'[Show help]'
                             ;;
                         install)
-                            _arguments '--scope[Installation scope]:scope:(user workspace)' '--path[Sub-path within repository]:path:' '--consent[Acknowledge security risks]' '(- *)'{-h,--help}'[Show help]'
+                            _arguments {-s,--scope}'[Installation scope]:scope:(user workspace project)' '--path[Sub-path within repository]:path:' '--consent[Acknowledge security risks]' '(- *)'{-h,--help}'[Show help]'
                             ;;
                         link)
-                            _arguments '1:path:_directories' '--scope[Link scope]:scope:(user workspace)' '--consent[Acknowledge security risks]' '(- *)'{-h,--help}'[Show help]'
+                            _arguments '1:path:_directories' {-s,--scope}'[Link scope]:scope:(user workspace project)' '--consent[Acknowledge security risks]' '(- *)'{-h,--help}'[Show help]'
                             ;;
                         uninstall)
-                            _arguments '--scope[Uninstall scope]:scope:(user workspace)' '(- *)'{-h,--help}'[Show help]'
+                            _arguments {-s,--scope}'[Uninstall scope]:scope:(user workspace project)' '(- *)'{-h,--help}'[Show help]'
                             ;;
-                        enable)
+                        inherit)
                             _arguments '(- *)'{-h,--help}'[Show help]'
                             ;;
                         *)
@@ -328,8 +333,22 @@ _qodercli() {
                 status)
                     _arguments {-o,--output}'[Output format]:format:(text json)' '(- *)'{-h,--help}'[Show help]'
                     ;;
+                edit-skill-overrides)
+                    _arguments '--json[Read a JSON edit]' '(- *)'{-h,--help}'[Show help]'
+                    ;;
+                sites)
+                    _arguments '1:operation:(list operations describe)' '--session[Session ID]:id:' '--input[Input JSON]:json:' '--input-file[Input file]:file:_files'
+                    ;;
                 feedback)
-                    _arguments {-c,--content}'[Feedback description]:content:' {-s,--session-id}'[Session id]:id:' '--workdir[Working directory]:directory:_directories' '--email[Contact email]:email:' '--images[Screenshot file paths]:file:_files' '--caller-version[External application version]:version:' '--ide-type[IDE type]:type:' '--json[Emit JSON]' '(- *)'{-h,--help}'[Show help]'
+                    if [[ $next == action ]]; then
+                        if [[ $third == send ]]; then
+                            _arguments '--proxy[Proxy URL]:url:' '--json[Read a JSON event]' '(- *)'{-h,--help}'[Show help]'
+                        else
+                            _arguments '1:action command:(send)' '(- *)'{-h,--help}'[Show help]'
+                        fi
+                        return
+                    fi
+                    _arguments '1:feedback command:(action)' {-c,--content}'[Feedback description]:content:' {-s,--session-id}'[Session id]:id:' '--workdir[Working directory]:directory:_directories' '--email[Contact email]:email:' '--images[Screenshot file paths]:file:_files' '--caller-version[External application version]:version:' '--ide-type[IDE type]:type:' '--json[Emit JSON]' '(- *)'{-h,--help}'[Show help]'
                     ;;
                 rollback)
                     _arguments '--to[Target version]:version:' '(- *)'{-h,--help}'[Show help]'
@@ -338,7 +357,7 @@ _qodercli() {
                     _arguments '--check[Only check if an update is available]' '(- *)'{-h,--help}'[Show help]'
                     ;;
                 commit)
-                    _arguments {-m,--message}'[Commit message]:message:' {-w,--workspace}'[Working directory]:directory:_directories' '--hook[Hook mode]' '(- *)'{-h,--help}'[Show help]'
+                    _arguments {-m,--message}'[Commit message]:message:' {-w,--workspace}'[Working directory]:directory:_directories' '(- *)'{-h,--help}'[Show help]'
                     ;;
                 login)
                     _arguments '(- *)'{-h,--help}'[Show help]'

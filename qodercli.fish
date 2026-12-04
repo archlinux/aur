@@ -6,7 +6,7 @@ complete -c qodercli -f
 function __qodercli_no_subcommand
     set -l cmd (commandline -opc)
     for word in $cmd[2..]
-        if contains -- $word mcp plugins plugin skills skill hooks hook agents agent login commit rollback update remote-control status security feedback wiki
+        if contains -- $word mcp plugins plugin skills skill hooks hook agents agent login commit rollback update remote-control status security feedback edit-skill-overrides sites wiki
             return 1
         end
     end
@@ -16,7 +16,7 @@ end
 function __qodercli_using_top_command
     set -l cmd (commandline -opc)
     for word in $cmd[2..]
-        if contains -- $word mcp plugins plugin skills skill hooks hook agents agent login commit rollback update remote-control status security feedback wiki
+        if contains -- $word mcp plugins plugin skills skill hooks hook agents agent login commit rollback update remote-control status security feedback edit-skill-overrides sites wiki
             contains -- $word $argv
             return $status
         end
@@ -54,8 +54,9 @@ function __qodercli_using_group_child
             if contains -- $word $groups
                 set found_group 1
             end
-        else if contains -- $word $children
-            return 0
+        else if not string match -q -- '-*' $word
+            contains -- $word $children
+            return $status
         end
     end
 
@@ -168,7 +169,6 @@ complete -c qodercli -n __qodercli_no_subcommand -s n -l name -r -d 'Set a displ
 complete -c qodercli -n __qodercli_no_subcommand -l session-id -r -d 'Use a specific session ID'
 complete -c qodercli -n __qodercli_no_subcommand -l remote -r -d 'Create a cloud remote session'
 complete -c qodercli -n __qodercli_no_subcommand -l remote-session -r -d 'Cold-load and attach to an existing remote session'
-complete -c qodercli -n __qodercli_no_subcommand -l teleport -r -d 'Load and attach to a remote session'
 complete -c qodercli -n __qodercli_no_subcommand -l remote-control -r -d 'Run as a headless remote-control worker'
 complete -c qodercli -n __qodercli_no_subcommand -l list-sessions -d 'List available sessions and exit'
 complete -c qodercli -n __qodercli_no_subcommand -l delete-session -r -d 'Delete a session by index number'
@@ -261,16 +261,16 @@ for cmd in add remove rm list update
 end
 
 # skills
-complete -c qodercli -n '__qodercli_group_no_child skills,skill list,enable,disable,install,link,uninstall' -a list -d 'List discovered agent skills'
-complete -c qodercli -n '__qodercli_group_no_child skills,skill list,enable,disable,install,link,uninstall' -a enable -d 'Enable an agent skill'
-complete -c qodercli -n '__qodercli_group_no_child skills,skill list,enable,disable,install,link,uninstall' -a disable -d 'Disable an agent skill'
-complete -c qodercli -n '__qodercli_group_no_child skills,skill list,enable,disable,install,link,uninstall' -a install -d 'Install an agent skill'
-complete -c qodercli -n '__qodercli_group_no_child skills,skill list,enable,disable,install,link,uninstall' -a link -d 'Link an agent skill'
-complete -c qodercli -n '__qodercli_group_no_child skills,skill list,enable,disable,install,link,uninstall' -a uninstall -d 'Uninstall an agent skill'
+complete -c qodercli -n '__qodercli_group_no_child skills,skill list,enable,disable,inherit,install,link,uninstall' -a list -d 'List discovered agent skills'
+complete -c qodercli -n '__qodercli_group_no_child skills,skill list,enable,disable,inherit,install,link,uninstall' -a enable -d 'Enable an agent skill'
+complete -c qodercli -n '__qodercli_group_no_child skills,skill list,enable,disable,inherit,install,link,uninstall' -a disable -d 'Disable an agent skill'
+complete -c qodercli -n '__qodercli_group_no_child skills,skill list,enable,disable,inherit,install,link,uninstall' -a install -d 'Install an agent skill'
+complete -c qodercli -n '__qodercli_group_no_child skills,skill list,enable,disable,inherit,install,link,uninstall' -a link -d 'Link an agent skill'
+complete -c qodercli -n '__qodercli_group_no_child skills,skill list,enable,disable,inherit,install,link,uninstall' -a uninstall -d 'Uninstall an agent skill'
 complete -c qodercli -n '__qodercli_using_top_command skills skill' -s h -l help -d 'Show help'
 complete -c qodercli -n '__qodercli_using_group_child skills,skill list' -l all -d 'Show all skills'
-complete -c qodercli -n '__qodercli_using_group_child skills,skill disable' -s s -l scope -r -a 'user workspace' -d 'Scope'
-complete -c qodercli -n '__qodercli_using_group_child skills,skill install,link,uninstall' -l scope -r -a 'user workspace' -d 'Scope'
+complete -c qodercli -n '__qodercli_using_group_child skills,skill enable,disable' -s s -l scope -r -a 'user workspace local project' -d 'Scope'
+complete -c qodercli -n '__qodercli_using_group_child skills,skill install,link,uninstall' -s s -l scope -r -a 'user workspace project' -d 'Scope'
 complete -c qodercli -n '__qodercli_using_group_child skills,skill install' -l path -r -d 'Sub-path within repository'
 complete -c qodercli -n '__qodercli_using_group_child skills,skill install,link' -l consent -d 'Acknowledge security risks'
 for cmd in list enable disable install link uninstall
@@ -292,7 +292,7 @@ complete -c qodercli -n '__qodercli_using_group_child agents,agent list' -s h -l
 complete -c qodercli -n __qodercli_security_no_child -a scan -d 'Scan a repository or selected paths for security issues'
 complete -c qodercli -n '__qodercli_using_top_command security; and not __qodercli_security_no_child' -l all -d 'Scan the whole repository'
 complete -c qodercli -n '__qodercli_using_top_command security; and not __qodercli_security_no_child' -l report -r -d 'Generate a report'
-complete -c qodercli -n '__qodercli_using_top_command security; and not __qodercli_security_no_child' -l fail-on -r -a 'critical high medium low none' -d 'Exit non-zero at this severity or higher'
+complete -c qodercli -n '__qodercli_using_top_command security; and not __qodercli_security_no_child' -l fail-on -x -a 'critical high medium low none' -d 'Exit non-zero at this severity or higher'
 complete -c qodercli -n '__qodercli_using_top_command security; and not __qodercli_security_no_child' -l wait-timeout -r -d 'Maximum seconds to wait for the scan result'
 complete -c qodercli -n '__qodercli_using_top_command security; and not __qodercli_security_no_child' -l config -r -F -d 'Use a qodersec configuration file'
 complete -c qodercli -n '__qodercli_using_top_command remote-control' -l name -r -d 'Environment display name'
@@ -302,20 +302,37 @@ complete -c qodercli -n '__qodercli_using_top_command remote-control' -l directo
 complete -c qodercli -n '__qodercli_using_top_command remote-control' -l verbose -d 'Stream child worker output'
 
 complete -c qodercli -n '__qodercli_using_top_command status' -s o -l output -r -a 'text json' -d 'Output format'
-complete -c qodercli -n '__qodercli_using_top_command feedback' -s c -l content -r -d 'Feedback description'
-complete -c qodercli -n '__qodercli_using_top_command feedback' -s s -l session-id -r -d 'Session id'
-complete -c qodercli -n '__qodercli_using_top_command feedback' -l workdir -r -F -d 'Working directory'
-complete -c qodercli -n '__qodercli_using_top_command feedback' -l email -r -d 'Contact email'
-complete -c qodercli -n '__qodercli_using_top_command feedback' -l images -r -F -d 'Screenshot file paths'
-complete -c qodercli -n '__qodercli_using_top_command feedback' -l caller-version -r -d 'External application version'
-complete -c qodercli -n '__qodercli_using_top_command feedback' -l ide-type -r -d 'IDE type'
-complete -c qodercli -n '__qodercli_using_top_command feedback' -l json -d 'Emit JSON'
+complete -c qodercli -n '__qodercli_group_no_child feedback action' -s c -l content -r -d 'Feedback description'
+complete -c qodercli -n '__qodercli_group_no_child feedback action' -s s -l session-id -r -d 'Session id'
+complete -c qodercli -n '__qodercli_group_no_child feedback action' -l workdir -r -F -d 'Working directory'
+complete -c qodercli -n '__qodercli_group_no_child feedback action' -l email -r -d 'Contact email'
+complete -c qodercli -n '__qodercli_group_no_child feedback action' -l images -r -F -d 'Screenshot file paths'
+complete -c qodercli -n '__qodercli_group_no_child feedback action' -l caller-version -r -d 'External application version'
+complete -c qodercli -n '__qodercli_group_no_child feedback action' -l ide-type -r -d 'IDE type'
+complete -c qodercli -n '__qodercli_group_no_child feedback action' -l json -d 'Emit JSON'
 complete -c qodercli -n '__qodercli_using_top_command rollback' -l to -r -d 'Target version'
 complete -c qodercli -n '__qodercli_using_top_command update' -l check -d 'Only check for an update'
 complete -c qodercli -n '__qodercli_using_top_command commit' -s m -l message -r -d 'Commit message'
 complete -c qodercli -n '__qodercli_using_top_command commit' -s w -l workspace -r -F -d 'Working directory'
-complete -c qodercli -n '__qodercli_using_top_command commit' -l hook -d 'Hook mode'
 
-for cmd in login commit rollback update remote-control status security feedback wiki
+for cmd in login commit rollback update remote-control status security feedback edit-skill-overrides sites wiki
     complete -c qodercli -n "__qodercli_using_top_command $cmd" -s h -l help -d 'Show help'
 end
+
+complete -c qodercli -n __qodercli_no_subcommand -a edit-skill-overrides -d 'Persist a skill override'
+complete -c qodercli -n __qodercli_no_subcommand -a sites -d 'Manage Qoder Sites'
+complete -c qodercli -n __qodercli_no_subcommand -l thinking -r -a 'auto adaptive enabled disabled'
+complete -c qodercli -n __qodercli_no_subcommand -l thinking-budget -r
+complete -c qodercli -n '__qodercli_using_top_command edit-skill-overrides' -l json
+complete -c qodercli -n '__qodercli_group_no_child sites list,operations,describe' -a 'list operations describe'
+complete -c qodercli -n '__qodercli_using_top_command sites' -l session -r
+complete -c qodercli -n '__qodercli_using_top_command sites' -l input -r
+complete -c qodercli -n '__qodercli_using_top_command sites' -l input-file -r -F
+complete -c qodercli -n '__qodercli_group_no_child feedback action' -a action
+complete -c qodercli -n '__qodercli_using_group_child feedback action; and __qodercli_group_no_child action send' -a send
+complete -c qodercli -n '__qodercli_using_group_child feedback action; and __qodercli_using_group_child action send' -l proxy -r
+complete -c qodercli -n '__qodercli_using_group_child feedback action; and __qodercli_using_group_child action send' -l json
+complete -c qodercli -n '__qodercli_group_no_child skills,skill list,enable,disable,inherit,install,link,uninstall' -a inherit -d 'Inherit a skill setting'
+complete -c qodercli -n '__qodercli_using_group_child plugins,plugin validate' -l json
+complete -c qodercli -n '__qodercli_using_group_child plugins,plugin validate' -l strict
+complete -c qodercli -n '__qodercli_using_group_child mcp add' -l qoder-url -r

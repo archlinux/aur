@@ -13,11 +13,11 @@ _qodercli() {
         cword=$COMP_CWORD
     fi
 
-    local -r subcommands="mcp plugins plugin skills skill hooks hook agents agent login commit rollback update remote-control status security feedback wiki"
+    local -r subcommands="mcp plugins plugin skills skill hooks hook agents agent login commit rollback update remote-control status security feedback edit-skill-overrides sites wiki"
     local -r mcp_subcommands="add add-json remove get list enable disable reset-project-choices"
     local -r plugin_subcommands="list validate install i uninstall remove enable disable update marketplace mp"
     local -r plugin_marketplace_subcommands="add remove rm list update"
-    local -r skill_subcommands="list enable disable install link uninstall"
+    local -r skill_subcommands="list enable disable inherit install link uninstall"
     local -r hook_subcommands="migrate"
     local -r agent_subcommands="list"
     local -r security_subcommands="scan"
@@ -29,7 +29,7 @@ _qodercli() {
     local -r permission_mode_choices="default accept_edits bypass_permissions dont_ask auto"
     local -r scope_choices="user project local"
     local -r mcp_scope_choices="user local project"
-    local -r skill_scope_choices="user workspace"
+    local -r skill_scope_choices="user workspace project"
     local -r transport_choices="stdio sse http ws"
     local -r setting_source_choices="user project local"
     local -r spawn_choices="same-dir worktree"
@@ -38,7 +38,7 @@ _qodercli() {
     local i j
     for ((i = 1; i < cword; i++)); do
         case "${words[i]}" in
-            mcp|plugins|plugin|skills|skill|hooks|hook|agents|agent|login|commit|rollback|update|remote-control|status|security|feedback|wiki)
+            mcp|plugins|plugin|skills|skill|hooks|hook|agents|agent|login|commit|rollback|update|remote-control|status|security|feedback|edit-skill-overrides|sites|wiki)
                 subcmd="${words[i]}"
                 break
                 ;;
@@ -79,7 +79,7 @@ _qodercli() {
                     ;;
                 skills|skill)
                     case "${words[j]}" in
-                        list|enable|disable|install|link|uninstall)
+                        list|enable|disable|inherit|install|link|uninstall)
                             subsubcmd="${words[j]}"
                             break
                             ;;
@@ -101,6 +101,13 @@ _qodercli() {
                             ;;
                     esac
                     ;;
+                feedback)
+                    if [[ ${words[j]} == action ]]; then
+                        subsubcmd=action
+                        [[ ${words[j+1]:-} == send ]] && thirdcmd=send
+                        break
+                    fi
+                    ;;
                 security)
                     case "${words[j]}" in
                         scan)
@@ -114,7 +121,14 @@ _qodercli() {
     fi
 
     # Handle option arguments that expect a value.
+    case "$subcmd:$prev" in
+        commit:-m|feedback:-s|feedback:-c) return ;;
+    esac
     case "$prev" in
+        --thinking) COMPREPLY=($(compgen -W 'auto adaptive enabled disabled' -- "$cur")); return ;;
+        --fail-on) COMPREPLY=($(compgen -W 'critical high medium low none' -- "$cur")); return ;;
+        --message|--thinking-budget|--proxy|--input|--qoder-url|--wait-timeout|--report) return ;;
+
         -m|--model)
             COMPREPLY=($(compgen -W "$model_choices" -- "$cur"))
             return
@@ -148,7 +162,8 @@ _qodercli() {
                 COMPREPLY=($(compgen -W "$mcp_scope_choices" -- "$cur"))
             elif [[ "$subcmd" == "skills" || "$subcmd" == "skill" ]]; then
                 case "$subsubcmd" in
-                    disable|install|link|uninstall)
+                    enable|disable) COMPREPLY=($(compgen -W "local user workspace project" -- "$cur")) ;;
+                    install|link|uninstall)
                         COMPREPLY=($(compgen -W "$skill_scope_choices" -- "$cur"))
                         ;;
                     *)
@@ -176,7 +191,7 @@ _qodercli() {
             fi
             return
             ;;
-        --attachment|--mcp-config|--settings|--images|--file|--headers-helper)
+        --attachment|--mcp-config|--settings|--config|--input-file|--images|--file|--headers-helper)
             if declare -F _filedir >/dev/null 2>&1; then
                 _filedir
             else
@@ -188,7 +203,7 @@ _qodercli() {
         --reasoning-effort|--context-window|-i|--prompt-interactive|--worktree|\
         --allowed-mcp-server-names|--tools|--allowed-tools|--disallowed-tools|\
         -r|--resume|-n|--name|--session-id|--remote|--remote-session|\
-        --teleport|--remote-control|--delete-session|--agent|--agents|\
+        --remote-control|--delete-session|--agent|--agents|\
         --append-system-prompt|--system-prompt|--output-style|--env|-e|\
         --max-model-request-retries|\
         --header|-H|--client-id|--callback-port|--capacity|--content|\
@@ -198,12 +213,12 @@ _qodercli() {
     esac
 
     local -r top_flags="
-        -d --debug -m --model --reasoning-effort --context-window --list-models
+        -d --debug -m --model --reasoning-effort --thinking --thinking-budget --context-window --list-models
         -i --prompt-interactive -w --cwd --config-dir --worktree
         --permission-mode --dangerously-skip-permissions
         --allowed-mcp-server-names --tools --allowed-tools --disallowed-tools
         --attachment --plugin-dir -c --continue --fork-session -r --resume
-        -n --name --session-id --remote --remote-session --teleport
+        -n --name --session-id --remote --remote-session
         --remote-control --list-sessions --delete-session --add-dir
         -o --output-format --input-format --max-output-tokens -p --print
         --no-session-persistence
@@ -222,7 +237,7 @@ _qodercli() {
             mcp)
                 case "$subsubcmd" in
                     add)
-                        COMPREPLY=($(compgen -W "-s --scope -t --transport -e --env -H --header --headers-helper --client-id --client-secret --callback-port $help_flags" -- "$cur"))
+                        COMPREPLY=($(compgen -W "-s --scope -t --transport -e --env -H --header --headers-helper --client-id --client-secret --callback-port --qoder-url $help_flags" -- "$cur"))
                         ;;
                     add-json)
                         COMPREPLY=($(compgen -W "-s --scope --client-secret $help_flags" -- "$cur"))
@@ -262,6 +277,9 @@ _qodercli() {
                         list)
                             COMPREPLY=($(compgen -W "--json --available -o --output-format --plugin-dir $help_flags" -- "$cur"))
                             ;;
+                        validate)
+                            COMPREPLY=($(compgen -W "--json --strict $help_flags" -- "$cur"))
+                            ;;
                         install|i)
                             COMPREPLY=($(compgen -W "-s --scope --json $help_flags" -- "$cur"))
                             ;;
@@ -285,17 +303,17 @@ _qodercli() {
                     list)
                         COMPREPLY=($(compgen -W "--all $help_flags" -- "$cur"))
                         ;;
-                    disable)
+                    enable|disable)
                         COMPREPLY=($(compgen -W "-s --scope $help_flags" -- "$cur"))
                         ;;
                     install)
-                        COMPREPLY=($(compgen -W "--scope --path --consent $help_flags" -- "$cur"))
+                        COMPREPLY=($(compgen -W "-s --scope --path --consent $help_flags" -- "$cur"))
                         ;;
                     link)
-                        COMPREPLY=($(compgen -W "--scope --consent $help_flags" -- "$cur"))
+                        COMPREPLY=($(compgen -W "-s --scope --consent $help_flags" -- "$cur"))
                         ;;
                     uninstall)
-                        COMPREPLY=($(compgen -W "--scope $help_flags" -- "$cur"))
+                        COMPREPLY=($(compgen -W "-s --scope $help_flags" -- "$cur"))
                         ;;
                     *)
                         COMPREPLY=($(compgen -W "$help_flags" -- "$cur"))
@@ -331,7 +349,11 @@ _qodercli() {
             status)
                 COMPREPLY=($(compgen -W "-o --output $help_flags" -- "$cur"))
                 ;;
+            edit-skill-overrides) COMPREPLY=($(compgen -W "--json $help_flags" -- "$cur")) ;;
+            sites) COMPREPLY=($(compgen -W '--session --input --input-file' -- "$cur")) ;;
             feedback)
+                if [[ $thirdcmd == send ]]; then COMPREPLY=($(compgen -W "--proxy --json $help_flags" -- "$cur")); return; fi
+                if [[ $subsubcmd == action ]]; then COMPREPLY=($(compgen -W "$help_flags" -- "$cur")); return; fi
                 COMPREPLY=($(compgen -W "-c --content -s --session-id --workdir --email --images --caller-version --ide-type --json $help_flags" -- "$cur"))
                 ;;
             rollback)
@@ -341,7 +363,7 @@ _qodercli() {
                 COMPREPLY=($(compgen -W "--check $help_flags" -- "$cur"))
                 ;;
             commit)
-                COMPREPLY=($(compgen -W "-m --message -w --workspace --hook $help_flags" -- "$cur"))
+                COMPREPLY=($(compgen -W "-m --message -w --workspace $help_flags" -- "$cur"))
                 ;;
             *)
                 COMPREPLY=($(compgen -W "$help_flags" -- "$cur"))
@@ -380,6 +402,14 @@ _qodercli() {
                 COMPREPLY=($(compgen -W "$hook_subcommands" -- "$cur"))
             fi
             ;;
+        security)
+            if [[ -z $subsubcmd ]]; then COMPREPLY=($(compgen -W "$security_subcommands" -- "$cur")); fi
+            ;;
+        feedback)
+            if [[ -z $subsubcmd ]]; then COMPREPLY=($(compgen -W action -- "$cur"));
+            elif [[ -z $thirdcmd ]]; then COMPREPLY=($(compgen -W send -- "$cur")); fi
+            ;;
+        sites) COMPREPLY=($(compgen -W 'list operations describe' -- "$cur")) ;;
         agents|agent)
             if [[ -z "$subsubcmd" ]]; then
                 COMPREPLY=($(compgen -W "$agent_subcommands" -- "$cur"))

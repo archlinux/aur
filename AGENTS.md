@@ -10,7 +10,7 @@ AUR (Arch User Repository) package for `qodercli-bin`, packaging the pre-built Q
 
 - `PKGBUILD` — Arch package build recipe. Downloads pre-built binaries from `download.qoder.com` and installs them to `/usr/bin/qodercli`.
 - `.SRCINFO` — Auto-generated metadata from PKGBUILD. **Never edit manually.**
-- `LICENSE` — Local HTML copy of the Qoder Product Service license (fetched from `https://qoder.com/product-service`). Committed local file.
+- `LICENSE` — Deterministic UTF-8 plain text of the complete English Terms of Service. `extract-license.py` renders the upstream article, including numbered sections, nested lists, dates, and link destinations.
 - `qodercli.bash`, `qodercli.zsh`, `qodercli.fish` — Shell completion scripts. Maintained manually.
 
 ## Update Workflow
@@ -29,9 +29,15 @@ Extract from manifest:
 - `sha256` for `os=linux, arch=arm64` — for aarch64
 
 ```bash
-curl -fsSL https://qoder.com/product-service -o /tmp/LICENSE.new
-sha256sum /tmp/LICENSE.new
+work=$(mktemp -d)
+curl -fsSL https://qoder.com/product-service -o "$work/product-service.html" &&
+  python3 extract-license.py --baseline LICENSE "$work/product-service.html" > "$work/LICENSE" &&
+  sha256sum "$work/LICENSE"
 ```
+
+The scheduled `~/.local/bin/qodercli-update-check.sh` uses this same extractor before comparing checksums. Compare only successfully extracted text. A wrapper-only change leaves `LICENSE` and `pkgrel` unchanged. If the English title, date, numbered outline, lists, links, or final clause fail validation, stop the update and review the complete upstream article before adjusting the extractor.
+
+The extractor compares each rendered paragraph and list item with the packaged `LICENSE`. Additional prose outside the recognized article and page chrome requires review. A run of deleted words (including alongside other edits), a single edit removing at least eight more tokens than it adds, or a net loss of at least one third of a line requires manual verification against the upstream English terms. The diagnostic identifies the affected line. Use the previously packaged license as the baseline until review is complete.
 
 ### 2. Compare and update PKGBUILD
 
@@ -42,7 +48,7 @@ sha256sum /tmp/LICENSE.new
 - Update `sha256sums_aarch64=('<arm64_sha256>')`
 
 **If LICENSE changed** (compare sha256):
-- Replace `LICENSE` file with new content
+- Replace `LICENSE` with the validated plain text
 - Update `sha256sums=('<new_license_sha256>'` (first entry)
 - If version didn't change: increment `pkgrel`
 
@@ -54,13 +60,15 @@ makepkg --printsrcinfo > .SRCINFO
 If `makepkg` is unavailable, do not overwrite `.SRCINFO` with an empty file.
 Report that regeneration could not be performed and leave the existing file intact.
 
+The release archives contain their own `LICENSE`. Keep automatic extraction disabled for both archives and unpack the selected archive into `release/` in `prepare()`. Install the packaged terms, upstream license, and notices separately. Review stale manifests, duplicate architecture entries, and same-version archive digest changes before publishing.
+
 ### 3. Check completions (only if version changed)
 
 Reference sources:
 - `qodercli --help`, `qodercli <subcommand> --help`
 - https://docs.qoder.com/cli/using-cli
 
-Compare with completion scripts. Update if CLI changed.
+Run `python3 audit-completions.py /path/to/target/qodercli` to compare advertised commands and flags with actual Bash suggestions. Verify Fish and Zsh separately. The scheduled check uses the target CLI version and can extract the host binary from a digest-verified release archive. Update all three scripts when the CLI changes, and refresh their checksums.
 
 Only run this audit after a version change (or a report of incorrect
 completions). It is an informational compatibility check: a failed help
