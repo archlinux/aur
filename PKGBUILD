@@ -2,7 +2,7 @@
 
 pkgname=python-flash-linear-attention
 _pkgname=flash_linear_attention
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 pkgdesc="Fast linear attention models and layers (high-level fla package)"
 arch=('any')
@@ -29,7 +29,7 @@ checkdepends=(
 )
 optdepends=(
     'python-tilelang: tilelang extra'
-    'python-causal-conv1d: conv1d extra (causal-conv1d>=1.4.0)'
+    'python-causal-conv1d: conv1d extra (causal-conv1d>=1.7.0)'
     'python-matplotlib: benchmark extra'
     'python-datasets: benchmark extra (datasets>=3.3.0)'
     'python-pytest: test extra'
@@ -40,7 +40,7 @@ source=(
     'no-pip-split-validation.py'
 )
 sha256sums=(
-    '9d1bd45a0151561c05f41c4f09c9fbe41380c013f4102398db0ed53acea5c008'
+    '37db727866b9d9375a976d14afa1bab33a6dd6bd9d65b4737a80d7fefb8063e1'
     '72acc3da18c34853e19311511307cb17636e68aec812b5efeeb4b649d3d95c15'
 )
 
