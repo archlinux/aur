@@ -1,8 +1,8 @@
 # Maintainer: Omansh Krishn <omansh@duck.com>
 
 pkgname=saturn-canary-bin
-pkgver=4.0.2
-_canary_rel=59
+pkgver=4.0.3
+_canary_rel=61
 pkgrel=1
 pkgdesc="Cross-platform deezer, SoundCloud, YouTube Music & Neurokaraoke client made in Flutter - Canary Version"
 arch=('x86_64')
@@ -27,7 +27,7 @@ conflicts=('saturn-canary-git')
 
 source=( "${url}/releases/download/v${pkgver}-canary.${_canary_rel}/saturn-canary-${pkgver}+${_canary_rel}-linux-canary.${_canary_rel}.deb" )
 
-sha256sums=('f034ae1757b53a6edd36f3c23ee59e5806548d43b85cd1df5ca5931723ee7be7')
+sha256sums=('0ea1c7c6c6ae501921a05aad068b453a2befd35cb6784cb6caf99d1b52cb1e23')
 
 package() {
 	cd "${srcdir}"
