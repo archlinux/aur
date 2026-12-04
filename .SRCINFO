@@ -1,6 +1,6 @@
 pkgbase = vylk-git
 	pkgdesc = Lightweight, low-resource single-binary markdown notes editor
-	pkgver = 3.1.4
+	pkgver = 3.1.5
 	pkgrel = 1
 	url = https://github.com/toxdes/vylk
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = vylk-git
 	makedepends = go
 	makedepends = bun
 	makedepends = python
-	provides = vylk=3.1.4
+	provides = vylk=3.1.5
 	conflicts = vylk
 	source = git+https://github.com/toxdes/vylk.git
 	sha256sums = SKIP
