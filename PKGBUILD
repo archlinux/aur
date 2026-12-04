@@ -8,18 +8,20 @@
 
 pkgname=sope
 pkgver=5.12.14
-pkgrel=1
+pkgrel=2
 pkgdesc="Application server and libraries of SOGo, the groupware server"
 arch=(x86_64 aarch64)
 url="https://github.com/Alinto/$pkgname"
 license=(LGPL-2.0-or-later)
 # The client libraries of the database adaptors (GDLAdaptors-4.9) and of LDAP are linked, so they're
-# needed even when SOGo uses only one of them
+# needed even when SOGo uses only one of them. gnustep-base by its soname, which makepkg versions
+# (libgnustep-base.so=1.32-64): every release of it has a new one, so pacman holds its upgrade back
+# until this package is rebuilt, instead of leaving it without its library
 depends=(
   glibc
   libgcc
+  libgnustep-base.so
   libobjc
-  gnustep-base
   libldap
   libxml2
   mariadb-libs
