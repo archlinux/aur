@@ -1,7 +1,7 @@
 # Maintainer: tee < teeaur at duck dot com >
 _pkg=wasmcloud
 pkgname=wasmcloud-bin
-pkgver=2.12.2
+pkgver=2.13.1
 pkgrel=1
 pkgdesc="Build, manage, and scale Wasm apps across any cloud, K8s, or edge"
 arch=(x86_64)
@@ -14,7 +14,7 @@ source=("$_src/raw/v$pkgver/LICENSE")
 _exe="$_pkg-$arch-$pkgver"
 source_x86_64=("$_exe::$_src/releases/download/v$pkgver/wash-x86_64-unknown-linux-gnu")
 sha256sums=('0d7e475818c32a6bad4c0715b1f23848d7e3544774e7d92d4797e076d80f3e04')
-sha256sums_x86_64=('43e5b65b26e73a71f694e14fba2a4d1b705e6ae3a9461031bd4bf2bf535ee6ca')
+sha256sums_x86_64=('08d471f93f1d933cceda6c7eb4a55b56cb2f7c7b919bcba338829ce56670ab86')
 
 package() {
     install -Dm755 "$_exe" "$pkgdir/usr/bin/wash"
