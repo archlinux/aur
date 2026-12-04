@@ -37,6 +37,14 @@ prepare() {
 }
 
 build() {
+  # mold 3.0.0 rejects negative --defsym values, but bionic uses
+  # -Wl,--defsym,__fe_dfl_env=-1 in its meson.build.
+  # Workaround for https://github.com/rui314/mold/issues/1792
+  # Remove this once mold accepts negative values.
+  if [[ " $LDFLAGS " == *" -fuse-ld=mold "* ]]; then
+    LDFLAGS+=" -fuse-ld=bfd"
+  fi
+
   arch-meson "${_pkgname}" build
   meson compile -C build
 }
