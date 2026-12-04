@@ -1,6 +1,6 @@
 pkgbase = nirilayout
 	pkgdesc = Quickly switch niri output configuration between different layouts (GTK switcher)
-	pkgver = 0.5.0
+	pkgver = 0.5.1
 	pkgrel = 1
 	url = https://github.com/Piero-93/nirilayout
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = nirilayout
 	depends = gdk-pixbuf2
 	depends = graphene
 	depends = glibc
-	source = nirilayout-0.5.0.tar.gz::https://github.com/Piero-93/nirilayout/archive/refs/tags/v0.5.0.tar.gz
-	sha256sums = a7d3c7558b1aa49d66edcf4f0a8dbe7bc2ababf6c41141a4a62ac24ba58d5c4b
+	source = nirilayout-0.5.1.tar.gz::https://github.com/Piero-93/nirilayout/archive/refs/tags/v0.5.1.tar.gz
+	sha256sums = 06c7053c8bdbf3aa9e945ac0ed223ab7dd693611e17f79beeb3cf85b352c1d3f
 
 pkgname = nirilayout
