@@ -6,7 +6,7 @@
 # Contributor: nofxx <x@<nick>.com>
 
 pkgname=redis
-pkgver=8.12.0
+pkgver=8.12.1
 pkgrel=1
 pkgdesc='An in-memory database that persists on disk'
 arch=('x86_64' 'aarch64')
@@ -25,7 +25,7 @@ source=("${pkgname}-${pkgver}.tar.gz::https://github.com/redis/redis/archive/${p
         redis.tmpfiles
         redis.conf-sane-defaults.patch
         redis-5.0-use-system-jemalloc.patch)
-sha512sums=('45a1f9df28436562fdec498584fe684d5800409827566133359bae3a9571ee63bff4f2c4c00bbf7f18e56309ad57440cc133af3c2de2d8b0ae90b729ed2cd077'
+sha512sums=('eb9f9a4255735e4d25ad6beb18311b18e5387197662a5131ec23cb976a66b527c2ef6aba453c88e46e243930d498e2aec31bdba70da1ed7a5f6d17aa3fd9c153'
             '8abf27f173a4532295dafd91b8e6e226e4376f1b2543c911e4fa60466d50523ada4dcfe520a738fd756c5725f4319153a0c0b26f6cdba234775114c72e4e7865'
             '2314c26920f5f0989fb98622f594b621a0b5035525146263da3fdfe640257118e03fc1903c15a62bcd4fbf260e0dcbf9249088292323739a607a11c9630795bf'
             '52a36e44dd0ebfbc75d4849c66fa68cedd8ab0dcdcaaf0e3ac92f1dfe9fbd538a3b98e0658c88295b4c9f61334445f887decbccee210d0b4e7c5b456485599d1'
