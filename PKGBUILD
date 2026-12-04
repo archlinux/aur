@@ -1,8 +1,8 @@
 # Maintainer: Georg Wagner <puxplaying_at_gmail_dot_com>
 
 pkgname=autogit
-pkgver=2.2.0
-pkgrel=2
+pkgver=2.3.0
+pkgrel=1
 pkgdesc="Auto build, update, install PKGBUILDS from Github, Gitlab and AUR"
 arch=('any')
 url="https://github.com/puxplaying/autogit"
@@ -20,7 +20,7 @@ optdepends=(
 )
 backup=("etc/$pkgname/$pkgname.conf")
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz")
-sha256sums=('908a7aec78e71ff4e0380303427462096b5ae91797f9e3ab85883467c59de753')
+sha256sums=('dd3141fcfc29cc6e8f2eea5f16b1b2cec4c6adb119f4519a32f290061458d739')
 
 package () {
   cd "$pkgname-$pkgver"

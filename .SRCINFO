@@ -1,7 +1,7 @@
 pkgbase = autogit
 	pkgdesc = Auto build, update, install PKGBUILDS from Github, Gitlab and AUR
-	pkgver = 2.2.0
-	pkgrel = 2
+	pkgver = 2.3.0
+	pkgrel = 1
 	url = https://github.com/puxplaying/autogit
 	arch = any
 	license = GPL-3.0-or-later
@@ -13,7 +13,7 @@ pkgbase = autogit
 	depends = sudo
 	optdepends = devtools: Needed for Arch Linux clean chroot package building
 	backup = etc/autogit/autogit.conf
-	source = autogit-2.2.0.tar.gz::https://github.com/puxplaying/autogit/archive/2.2.0.tar.gz
-	sha256sums = 908a7aec78e71ff4e0380303427462096b5ae91797f9e3ab85883467c59de753
+	source = autogit-2.3.0.tar.gz::https://github.com/puxplaying/autogit/archive/2.3.0.tar.gz
+	sha256sums = dd3141fcfc29cc6e8f2eea5f16b1b2cec4c6adb119f4519a32f290061458d739
 
 pkgname = autogit
