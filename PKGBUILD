@@ -1,7 +1,7 @@
 # Maintainer: w568w <w568w at outlook dot com>
 
 pkgname=qqtui
-pkgver=0.1.7
+pkgver=0.1.8
 pkgrel=1
 pkgdesc='Terminal frontend using the native Linux QQ service'
 arch=('x86_64')
@@ -20,7 +20,7 @@ optdepends=('kitty: inline images and animations'
             'xclip: X11 clipboard'
             'xdg-utils: open files and links in external applications')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('fe4ce18d555f9e0a2742c64af9dd207704a7c590fe8ec8f3c2e4bc68bd13dc56')
+sha256sums=('64a48662ba38008b1c5e38511df9d443f577b9d895520379748712bf7e0cd64e')
 
 prepare() {
   cd "qqtui-$pkgver"
