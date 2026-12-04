@@ -15,10 +15,8 @@ depends=(
   'yt-dlp'
 )
 makedepends=(
-  # 'boost'
   'cmake'
   'desktop-file-utils'
-  # 'git'
   'qt6-tools'
 )
 conflicts=('downzemall')
