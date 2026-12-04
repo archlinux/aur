@@ -1,6 +1,6 @@
 pkgbase = sunsetr-bin
 	pkgdesc = Automatic blue-light filter for Hyprland, Niri, and everything Wayland (pre-compiled binary)
-	pkgver = 0.12.7
+	pkgver = 0.12.8
 	pkgrel = 1
 	url = https://github.com/psi4j/sunsetr
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = sunsetr-bin
 	conflicts = sunsetr-git
 	replaces = sunsetr-git-debug
 	options = !debug
-	source = sunsetr-0.12.7-x86_64-linux.tar.gz::https://github.com/psi4j/sunsetr/releases/download/v0.12.7/sunsetr-v0.12.7-x86_64-linux.tar.gz
-	sha256sums = ecd73bda3c0d289712e309c09d8780a82af6afa2f766543ab93753e80025c404
+	source = sunsetr-0.12.8-x86_64-linux.tar.gz::https://github.com/psi4j/sunsetr/releases/download/v0.12.8/sunsetr-v0.12.8-x86_64-linux.tar.gz
+	sha256sums = 1243e1a443954eff853bc9701ec05c2e074719ac8e96ddc595fe152bb6edac04
 
 pkgname = sunsetr-bin

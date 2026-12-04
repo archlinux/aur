@@ -2,7 +2,7 @@
 
 pkgname=sunsetr-bin
 _realname=sunsetr
-pkgver=0.12.7
+pkgver=0.12.8
 pkgrel=1
 pkgdesc="Automatic blue-light filter for Hyprland, Niri, and everything Wayland (pre-compiled binary)"
 arch=('x86_64')
@@ -20,7 +20,7 @@ _extracted_dir_name="${_realname}-v${pkgver}"
 _local_tarball_name="${_realname}-${pkgver}-x86_64-linux.tar.gz"
 
 source=("${_local_tarball_name}::${url}/releases/download/v${pkgver}/${_github_asset_filename}")
-sha256sums=('ecd73bda3c0d289712e309c09d8780a82af6afa2f766543ab93753e80025c404')
+sha256sums=('1243e1a443954eff853bc9701ec05c2e074719ac8e96ddc595fe152bb6edac04')
 
 package() {
 
