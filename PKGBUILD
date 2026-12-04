@@ -3,8 +3,8 @@
 # shellcheck shell=bash
 
 pkgname=dotnet-microsoft-identity-client
-pkgver=4.92.0
-pkgrel=2
+pkgver=4.93.0
+pkgrel=1
 pkgdesc="Microsoft Authentication Library for .NET (MSAL.NET), Microsoft.Identity.Client and its extensions (NuGet packages)"
 arch=(any)
 url='https://github.com/AzureAD/microsoft-authentication-library-for-dotnet'
