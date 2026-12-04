@@ -1,0 +1,17 @@
+pkgbase = docker-credential-acr-env-bin
+	pkgdesc = Docker credential helper for Azure Container Registry using environment credentials
+	pkgver = 0.7.0
+	pkgrel = 1
+	url = https://github.com/chrismellard/docker-credential-acr-env
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	provides = docker-credential-acr-env
+	conflicts = docker-credential-acr-env
+	options = !debug
+	source_x86_64 = docker-credential-acr-env-bin-0.7.0-x86_64.tar.gz::https://github.com/chrismellard/docker-credential-acr-env/releases/download/0.7.0/docker-credential-acr-env_0.7.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = d84939dd0a9983f255d078d24744c70e1c8d1ce9e02a7d149c4f163a4d54b698
+	source_aarch64 = docker-credential-acr-env-bin-0.7.0-aarch64.tar.gz::https://github.com/chrismellard/docker-credential-acr-env/releases/download/0.7.0/docker-credential-acr-env_0.7.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = b2d5149a27f3155976c59bf9fbb187fbfd4f702986ecf8a59fcde6795e1d81e9
+
+pkgname = docker-credential-acr-env-bin
