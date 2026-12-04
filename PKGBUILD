@@ -1,8 +1,8 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=whodb-bin
-pkgver=0.141.0
-_bin=whodb-0.141.0
+pkgver=0.142.0
+_bin=whodb-0.142.0
 pkgrel=1
 pkgdesc='Database workspace with a web UI (prebuilt)'
 arch=('x86_64' 'aarch64' 'armv7h' 'riscv64')
@@ -28,10 +28,10 @@ sha256sums=('94de90ec29ed45fef786194d005b6011ddcdf4dff923448920cb11054f1c4055'
             'f90fb36508968f08d52f0b859bbd8a0b0a36e6258e78ed105fd7e6dd78a6ddbc'
             '907874f38c2748569413955d5722119c9c855efabbbfe30a5a8c7dec8e2e803e'
             '37540f248340b95d3a57125a8c5bda9a5a5cd332ec747d0ca15e2d7b83c5f4c0')
-sha256sums_x86_64=('a262c352e32bbcc84fbe2fd32db33c6eb89ddc2e40f4fe41118cfcc01c628690')
-sha256sums_aarch64=('bf8675d51d2992f108ed2a65892304ff450fff67aff7ef25099a97df778c0236')
-sha256sums_armv7h=('9f0e21b39a71f45f1b709d4e4f6d5826f8d5b791a25169d723280050c53ebd97')
-sha256sums_riscv64=('94b3d7483519a23a5a262d85362181a43f0fd95c671f80069b0746f1a25a8667')
+sha256sums_x86_64=('9e3c1268de89337c8178e38a32b372104c29649a1f302d5ab8f5f0e16dfe3c90')
+sha256sums_aarch64=('de270b8647ee07354108c5d194be1bcd0c2a5b0543425b4b4491ff1967d496c9')
+sha256sums_armv7h=('9e83ae2a31bef96c94f1481bb043098e67205a1fa9e258351c2343dffa582325')
+sha256sums_riscv64=('425c8a108af4be4427761f0fb4f160ef323573bf71a1669094dae0476b6c0726')
 
 package() {
   install -Dm755 "${_bin}"-linux-* "${pkgdir}/usr/bin/whodb-server"
