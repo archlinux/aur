@@ -1,10 +1,11 @@
 pkgbase = linux-hardener
 	pkgdesc = Linux security automation: scanning, hardening, and rollback across 8 domains
-	pkgver = 1.9.1
+	pkgver = 1.10.0
 	pkgrel = 1
 	url = https://github.com/tidynest/linux-hardener
 	arch = x86_64
 	license = Apache-2.0
+	license = OFL-1.1
 	makedepends = git
 	makedepends = musl
 	makedepends = openssl
@@ -38,7 +39,7 @@ pkgbase = linux-hardener
 	conflicts = linux-system-hardener
 	replaces = linux-system-hardener
 	backup = etc/linux-hardener/config.toml
-	source = linux-hardener-1.9.1.tar.gz::https://github.com/tidynest/linux-hardener/archive/refs/tags/v1.9.1.tar.gz
-	sha256sums = 8d0f1f8798964144b1c178d147a1c87ff17f9a47f5b64df75dac03bee962ef68
+	source = linux-hardener-1.10.0.tar.gz::https://github.com/tidynest/linux-hardener/archive/refs/tags/v1.10.0.tar.gz
+	sha256sums = 530d403b70e62a8eb3707d071e528fda426a07b71739623c3c03df4546d28fdb
 
 pkgname = linux-hardener

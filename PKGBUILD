@@ -1,11 +1,13 @@
 # Maintainer: Eric Jingryd <tidynest@proton.me>
 pkgname=linux-hardener
-pkgver=1.9.1
+pkgver=1.10.0
 pkgrel=1
 pkgdesc="Linux security automation: scanning, hardening, and rollback across 8 domains"
 arch=('x86_64')
 url="https://github.com/tidynest/linux-hardener"
-license=('Apache-2.0')
+# The binaries embed Noto Sans, Martian Mono and IBM Plex Sans, which are
+# under the SIL OFL 1.1; package() installs their licence texts.
+license=('Apache-2.0' 'OFL-1.1')
 # Carries an existing install across the rename from linux-system-hardener
 # (#51), at the moment somebody installs this package. `conflicts` stops both
 # being installed at once, `replaces` makes the removal automatic rather than
@@ -69,9 +71,9 @@ optdepends=(
 # which is what docs/guide/installation.md promises for every packaging.
 backup=('etc/linux-hardener/config.toml')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/tidynest/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-# sha256 of the v1.9.1 source tarball - regenerate once the tag is pushed:
+# sha256 of the v1.10.0 source tarball - regenerate once the tag is pushed:
 #   updpkgsums  &&  makepkg --printsrcinfo > .SRCINFO
-sha256sums=('8d0f1f8798964144b1c178d147a1c87ff17f9a47f5b64df75dac03bee962ef68')
+sha256sums=('530d403b70e62a8eb3707d071e528fda426a07b71739623c3c03df4546d28fdb')
 
 build() {
     cd "$pkgname-$pkgver"
@@ -160,7 +162,12 @@ WRAPPER
     install -dm700 "$pkgdir/var/lib/linux-hardener"
     install -dm700 "$pkgdir/var/log/linux-hardener"
 
-    # Licence and docs
+    # Licence and docs. The three fonts the binaries embed are under the SIL
+    # OFL 1.1, which requires its text to travel with every copy.
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname/" \
+        crates/hardener-compliance/src/fonts/LICENSE-noto-sans.txt \
+        crates/hardener-ui/fonts/LICENSE-ibm-plex-sans.txt \
+        crates/hardener-ui/fonts/LICENSE-martian-mono.txt
     install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 }
