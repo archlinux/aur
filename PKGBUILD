@@ -3,10 +3,10 @@
 # Contributor: Eric Bélanger <eric@archlinux.org>
 
 pkgname=nedit
-pkgver=5.8
+pkgver=5.8.1
 pkgrel=1
 pkgdesc="A Unix text editor for programmers and general users"
-arch=('x86_64')
+arch=(x86_64)
 url="https://sourceforge.net/projects/${pkgname}"
 license=('GPL')
 depends=('openmotif')
@@ -14,7 +14,7 @@ makedepends=('pod2man')
 options=('!makeflags')
 source=(${url}/files/${pkgname}-source/${pkgname}-${pkgver}-src.tar.gz
   ${pkgname}.desktop)
-sha512sums=('89806dbcce0abdb8bde823d1a140fcfad3aff2012c00f6aad24f6c2ec27db9aabe5fdf87c8508f3596b7df99bf25e5e3cfbbba9290506eca6fabc73c44580144'
+sha512sums=('234ad1dbb7b7fcbf97086dd5cf784cef19484e955dea66e7276fb0ff71fd24bd5a40b42cf025aeb47167d2e99521032d025ca3b312fa3332508303324be708a1'
             'c0f5390ffe7aa58940ee4beffdc9d568d46de8c191e71aae1051586eadf179313f80d9a7b760bb9678ee3a4ead099d52c896e9b0c90d05991b26cd8fb404dae4')
 
 prepare() {
