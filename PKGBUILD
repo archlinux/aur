@@ -1,7 +1,7 @@
 # Maintainer: İbrahim Hakkı Ergin <ibrahimh.ergin@gmail.com>
 pkgname=pardus-boot-analyzer-git
 _pkgname=pardus-boot-analyzer
-pkgver=v1.2.1.r0.g6c8ef6a
+pkgver=1.2.1
 pkgrel=1
 pkgdesc="Graphical (GUI) tool to analyze system boot time and manage startup applications"
 arch=('any')
