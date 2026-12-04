@@ -1,6 +1,6 @@
 pkgbase = metamod-source
 	pkgdesc = Metamod:Source, the plugin loader of SourceMod, for Source engine game servers, for the games of hl2sdk with Linux servers (the addons folder of a server)
-	pkgver = 1.12.0.1230
+	pkgver = 1.12.0.1231
 	pkgrel = 1
 	url = https://www.metamodsource.net
 	arch = x86_64
@@ -10,17 +10,17 @@ pkgbase = metamod-source
 	makedepends = git
 	makedepends = hl2sdk
 	makedepends = python
-	source = git+https://github.com/alliedmodders/metamod-source.git#tag=1.12.0.1230
+	source = git+https://github.com/alliedmodders/metamod-source.git#tag=1.12.0.1231
 	source = git+https://github.com/alliedmodders/amtl.git
 	source = git+https://github.com/alliedmodders/hl2sdk-manifests.git
 	source = metamod-ubsan.patch
 	source = source-sdk.txt
-	sha512sums = ba6d2370526eb4ea5d48f8c0179c3114aedfa0c52b81bd9cecd4a43fdaa22a76939fcf442860b94d32289eb92cda4d1654ff1fb2b97c5887dfb373753be16fdf
+	sha512sums = 74604d0bf8b8b5e000416eff7515b2a3fedfb724a56422d1111fa8389c7fc842b697e233ece1624faa1d5859d280627d7c4e9954e8f82629df4049db1a48196a
 	sha512sums = SKIP
 	sha512sums = SKIP
 	sha512sums = 3dec8a576592e58891b1b2d3eacfa6b62822c501d828b459c1b8e1e4dcd8e2770fd3b95e4fc67468963f63ae782f0caa0acb57829ca77292d2c989907193e3a1
 	sha512sums = f427709e7137dd0249070ffa3aedaf9c04b434172d56d8d453ada2d0c439c2b31a9c82551da5c993468fc286edba756d86073268894394ba5190fc1475ca09b3
-	b2sums = 456fb2e53379e4a26c09695d4b7914c387a07d35f1461a2e55a69338ba0ba763f1989d2bb9fe392f416097b65b4e6117e69be37a57c391d1ba4e101b6791a8b5
+	b2sums = 7da26ee28e9d932810e29077f651ad705228876c4846ffca2edf3eafc97a434628f613b92a77aed1640d20ef0ed3f0ab070f9f48f1f80d9e5df5fec604660d41
 	b2sums = SKIP
 	b2sums = SKIP
 	b2sums = a05c033d5fe6580d545d7caaf3333bfb78d87b023e1ce02303b7aa929c8426e4f8eb3267d6221c46b38cdbbf85318f346c1066b4166b7cb168c50b3772c8288e
