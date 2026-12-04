@@ -1,6 +1,6 @@
 pkgbase = bk-bin
 	pkgdesc = Double-entry accounting on the command line — SQLCipher-encrypted, multi-tenant
-	pkgver = 0.45.1
+	pkgver = 0.46.0
 	pkgrel = 1
 	url = https://github.com/Govcraft/beankeeper
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = bk-bin
 	license = Apache-2.0
 	provides = bk
 	conflicts = bk
-	source_x86_64 = https://github.com/Govcraft/beankeeper/releases/download/beankeeper-cli-v0.45.1/bk-0.45.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 74915671989a24c16b4c68490ccbb6cf2c90e58186a98992df5e0c618a8f5934
-	source_aarch64 = https://github.com/Govcraft/beankeeper/releases/download/beankeeper-cli-v0.45.1/bk-0.45.1-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 3ef42ded11d03238a0cc3eee953aa571d1feb4ff98177eb881c002b80a6fb994
+	source_x86_64 = https://github.com/Govcraft/beankeeper/releases/download/beankeeper-cli-v0.46.0/bk-0.46.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 242c47bc15ac63dd2576137ef49e132196a06a30f7f90645fd2c6507449d3293
+	source_aarch64 = https://github.com/Govcraft/beankeeper/releases/download/beankeeper-cli-v0.46.0/bk-0.46.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 36c63a96fe851515ec4e632233727aae6b3dc5c4c29ff0a9ba9dc37331635ce4
 
 pkgname = bk-bin
