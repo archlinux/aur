@@ -1,7 +1,7 @@
 # Maintainer: theorangeguo
 # Packaging Repo: https://github.com/theorangeguo/aur-packages/tree/main/packages/antigravity-tools-bin
 pkgname=antigravity-tools-bin
-pkgver=5.0.4
+pkgver=5.0.5
 pkgrel=1
 pkgdesc=Professional\ Antigravity\ Account\ Manager\ \&\ Switcher
 arch=(x86_64 )
@@ -18,8 +18,8 @@ validpgpkeys=()
 
 source=(LICENSE )
 sha256sums=('6f0afc78b16f446941c6201dcc0a53e1d19dcb96b9fc2ccb497b1bf029aa3512')
-sha256sums_x86_64=('2914c8956df0be3c8238ef3dcbf5960b118c614ce3e17f2f1375673e25ed613f')
-source_x86_64=(antigravity-tools-bin-5.0.4-x86_64.deb::https://github.com/lbjlaq/Antigravity-Manager/releases/download/v5.0.4/Antigravity.Tools_5.0.4_amd64.deb )
+sha256sums_x86_64=('6b6397e7bdadaff7f3367395e12b7d6866b9a5937a50f196f85697eb807b2d11')
+source_x86_64=(antigravity-tools-bin-5.0.5-x86_64.deb::https://github.com/lbjlaq/Antigravity-Manager/releases/download/v5.0.5/Antigravity.Tools_5.0.5_amd64.deb )
 
 _deb_relocate_usr_local=true
 _install_bin_path=''
@@ -33,7 +33,7 @@ _license_files=(LICENSE )
 prepare() {
     local _deb_source_file
     case "$CARCH" in
-        x86_64) _deb_source_file=antigravity-tools-bin-5.0.4-x86_64.deb ;;
+        x86_64) _deb_source_file=antigravity-tools-bin-5.0.5-x86_64.deb ;;
         *)
             echo "Unsupported architecture: $CARCH" >&2
             return 1
