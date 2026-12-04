@@ -1,0 +1,18 @@
+pkgbase = ez-ipam-bin
+	pkgdesc = TUI IPAM - subnets calculator
+	pkgver = 0.3.3
+	pkgrel = 1
+	url = https://github.com/plumber-cd/ez-ipam
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	depends = glibc
+	provides = ez-ipam
+	conflicts = ez-ipam
+	options = !debug
+	source_x86_64 = ez-ipam-bin-0.3.3-x86_64.tar.gz::https://github.com/plumber-cd/ez-ipam/releases/download/v0.3.3/ez-ipam_0.3.3_linux_amd64.tar.gz
+	sha256sums_x86_64 = bed9f043b5adf363d5bb804e975345765f34146e15d16d2fec738f216c5ebcd3
+	source_aarch64 = ez-ipam-bin-0.3.3-aarch64.tar.gz::https://github.com/plumber-cd/ez-ipam/releases/download/v0.3.3/ez-ipam_0.3.3_linux_arm64.tar.gz
+	sha256sums_aarch64 = 0aca84bda38fcd22f9d228a23af43948da5057aa66b9a541769234e30d8d8f66
+
+pkgname = ez-ipam-bin
