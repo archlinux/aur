@@ -1,7 +1,7 @@
 # Maintainer: devome <evinedeng@hotmail.com>
 
 pkgname=workbuddy2api-panel
-pkgver=2026.12.3.2246
+pkgver=2026.12.4.1721
 pkgrel=1
 pkgdesc="把腾讯WorkBuddy账号变成 OpenAI 兼容 API 的多账号网关，同时自动完成任务中心全部任务，附 Web 管理面板（账号池可视化 / 积分任务 / 配置热更新）"
 arch=('i686' 'pentium4' 'x86_64' 'arm' 'armv7h' 'armv6h' 'aarch64' 'riscv64')
@@ -12,7 +12,7 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz
         "${pkgname}.service"
         "${pkgname}.sysusers"
         "${pkgname}.tmpfiles")
-sha256sums=('a9a01ffc684df4fc69872cbca30a569dd84eac5e038974d03d12e9454c9543a1'
+sha256sums=('2b4f2238bb449f722c33230ae9b2d23c4c7a06d9f5e0b99ded90e271fa60d7f7'
             '180aeebcbe93072875e4637c29878dda9efab7c2bd0d9f566b0fbb461d1707e5'
             'e576f876660bd5428c5210b2ed6472a86e0c6454ce93d4cdfd13eb79b9580c25'
             '0c1be5bab0af9077c9ad01181c8a0e75d1fc9fb1eccc02bc812e3a308b3b5c49')
