@@ -3,7 +3,7 @@
 _pkgauthor=Shopify
 _pkgname=shadowenv
 pkgname=${_pkgname}-bin
-pkgver=3.6.0
+pkgver=4.0.0
 pkgrel=1
 pkgdesc="Reversible directory-local environment variable manipulations"
 arch=('x86_64' 'aarch64')
@@ -20,10 +20,10 @@ source=("LICENSE-${pkgver}::${_urlraw}/LICENSE"
 source_x86_64=("${url}/releases/download/${pkgver}/${_pkgname}-${arch[0]}-unknown-linux-gnu")
 source_aarch64=("${url}/releases/download/${pkgver}/${_pkgname}-${arch[1]}-unknown-linux-gnu")
 sha256sums=('9b8aa2b6cfd0524eb03656d2fee8957d2a9a53f4be22f4fc00cd377349479007'
-            '0499aa540e54c74cc0e598cd2d4c28711f3f96e1c61da41dd925014bfcc0f4d7'
+            '496b8ae62ea5ee2f94384f9656a68e45a88a35bcb5bb02334ae6f1743667dac9'
             '00d6c0fdfa9ce946849943a4ad9c4d6f2c5caee3124f6fe116f4c699d28af601')
-sha256sums_x86_64=('7e037d197dd9a617596de4c316eef7396d4eef1f4d2efd3d058db097b5ecb789')
-sha256sums_aarch64=('2538ea89f3de1d6955a6663b2e8d6406abd2d1b6a36b88c98dd3db4b55c5cdd9')
+sha256sums_x86_64=('a6240a496c2f7d090fb4d381874c6ef4cf3877832d55786dff8b0e3228c5d3da')
+sha256sums_aarch64=('0fd1a0106f0ab837ea41d2c3b475bbab0b3d1f153c1cfd54dc7e4f3d56a3298c')
 
 
 package() {
