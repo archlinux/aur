@@ -1,6 +1,6 @@
 # Maintainer: Kainoa Kanter <kainoa@t1c.dev>
 pkgname=blacksmith-cli-bin
-pkgver=0.7.68
+pkgver=0.7.72
 pkgrel=1
 pkgdesc='Blacksmith CLI for running and debugging GitHub Actions jobs in Testbox'
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ options=('!strip' '!debug')
 _releases="https://clireleases.blacksmith.sh/cli/v${pkgver}/linux"
 source_x86_64=("blacksmith-${pkgver}-x86_64::${_releases}/amd64/blacksmith")
 source_aarch64=("blacksmith-${pkgver}-aarch64::${_releases}/arm64/blacksmith")
-sha256sums_x86_64=('dccf83825e64a2ae0aea39e144c9c9b0a8b87830212e37256dbaabbc64291555')
-sha256sums_aarch64=('43c1c2e172f9ab3eb58911977e0462585555ae989de4e7e0b2122c8cab7e1a6e')
+sha256sums_x86_64=('29743a649a45e0c3a3379b0ff906338547a90f7f6060ae3272a4662ee864c9f6')
+sha256sums_aarch64=('9a9e8911e8a575bf5b937f29cc8de442118083309e8453f30983a009fdfeae8b')
 
 package() {
   install -Dm755 "${srcdir}/blacksmith-${pkgver}-${CARCH}" \
