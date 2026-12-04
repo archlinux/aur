@@ -1,6 +1,6 @@
 pkgbase = llamafile
 	pkgdesc = Distribute and run LLMs with a single file
-	pkgver = 0.10.6
+	pkgver = 0.10.7
 	pkgrel = 1
 	url = https://github.com/mozilla-ai/llamafile
 	arch = x86_64
@@ -13,12 +13,13 @@ pkgbase = llamafile
 	provides = whisperfile
 	provides = diffusionfile
 	provides = transcribefile
+	provides = agentfile
 	provides = zipalign
 	conflicts = llamafile-git
 	conflicts = android-sdk-build-tools
 	conflicts = zipalign
 	options = !strip
-	source = llamafile::https://github.com/mozilla-ai/llamafile/releases/download/0.10.6/llamafile-0.10.6.zip
-	sha256sums = 1d0aacce58bb2254adb8b80abf69e4dfbd7dfa530defc0fcca37ce239217e5dc
+	source = llamafile::https://github.com/mozilla-ai/llamafile/releases/download/0.10.7/llamafile-0.10.7.zip
+	sha256sums = 72fee218c3d3a439b255fb9d1cf0ae9eed2326798699fcfe73f274ff8f1e1d4d
 
 pkgname = llamafile
