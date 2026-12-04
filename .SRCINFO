@@ -1,6 +1,6 @@
 pkgbase = keepawake
 	pkgdesc = Prevents your machine from going to sleep
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/cesarferreira/keepawake
 	arch = x86_64
@@ -18,9 +18,9 @@ pkgbase = keepawake
 	provides = keepawake
 	conflicts = keepawake
 	options = !strip
-	source = keepawake-0.2.0.tgz::https://github.com/cesarferreira/keepawake/archive/v0.2.0.tar.gz
+	source = keepawake-0.3.0.tgz::https://github.com/cesarferreira/keepawake/archive/v0.3.0.tar.gz
 	source = LICENSE
-	sha256sums = b527e8bf0b1610a8dea47ceffdf413c546eed2a92804879bf504e0589e4910d3
+	sha256sums = 22a23b9b42eb5abeb2c7f76202b809781912921cddec70b18955f3add9bf5183
 	sha256sums = 79b001a83730c4e2c57553f5609a458ccdf818a819de1c7f8ff0fbb8c16b9aa2
 
 pkgname = keepawake

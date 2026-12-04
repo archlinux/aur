@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}
 pkgdesc="Prevents your machine from going to sleep"
 
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 _gitversion="v${pkgver}"
 
@@ -28,7 +28,7 @@ options=(!strip)
 
 source=("${_appname}-${pkgver}.tgz::${_ghurl}/archive/${_gitversion}.tar.gz"
 		"LICENSE")
-sha256sums=('b527e8bf0b1610a8dea47ceffdf413c546eed2a92804879bf504e0589e4910d3'
+sha256sums=('22a23b9b42eb5abeb2c7f76202b809781912921cddec70b18955f3add9bf5183'
             '79b001a83730c4e2c57553f5609a458ccdf818a819de1c7f8ff0fbb8c16b9aa2')
 
 
