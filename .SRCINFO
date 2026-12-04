@@ -1,0 +1,17 @@
+pkgbase = siftool-bin
+	pkgdesc = Singularity Image Format (SIF) reference implementation (siftool)
+	pkgver = 2.25.0
+	pkgrel = 1
+	url = https://github.com/apptainer/sif
+	arch = x86_64
+	arch = aarch64
+	license = BSD-3-Clause
+	provides = siftool
+	conflicts = siftool
+	options = !debug
+	source_x86_64 = siftool-bin-2.25.0-x86_64.tar.gz::https://github.com/apptainer/sif/releases/download/v2.25.0/sif_2.25.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = a2a154288930c348faef2ac0fce05942acd0070b7528105e4d25ad5b246ff714
+	source_aarch64 = siftool-bin-2.25.0-aarch64.tar.gz::https://github.com/apptainer/sif/releases/download/v2.25.0/sif_2.25.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 4bb55599bf0de0f56e471c8681df7efe043b6ebc3b7466e20ed6b8a4ec7f80ca
+
+pkgname = siftool-bin
