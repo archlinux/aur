@@ -3,7 +3,7 @@
 
 
 pkgname=omnictl-bin
-pkgver=1.14.1
+pkgver=1.14.2
 pkgrel=1
 pkgdesc="CLI for Omni - SaaS-simple Kubernetes management platform by Sidero Labs"
 arch=('x86_64' 'aarch64')
@@ -16,9 +16,9 @@ source=("omni-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
 source_x86_64=("omnictl-${pkgver}::${url}/releases/download/v${pkgver}/omnictl-linux-amd64")
 source_aarch64=("omnictl-${pkgver}::${url}/releases/download/v${pkgver}/omnictl-linux-arm64")
 
-sha256sums=('a2d436ffa0f3f2bafcfdc8a62d971aa868014030e57ab5e0f12b6e34eb83b773')
-sha256sums_x86_64=('9ca176d8e0330d0041e8fdb4ef55f5d1bdf6ed8b850c0decc319567c1d0a38b3')
-sha256sums_aarch64=('9ca176d8e0330d0041e8fdb4ef55f5d1bdf6ed8b850c0decc319567c1d0a38b3')
+sha256sums=('36f41bed1847f23aaa40131834493f14294414f8bd19f044402c9dca19adceff')
+sha256sums_x86_64=('c4ec2fd1306a0593cbd074246d655b40470b91e82ba440c75b44725789c82f40')
+sha256sums_aarch64=('c4ec2fd1306a0593cbd074246d655b40470b91e82ba440c75b44725789c82f40')
 
 check() {
   chmod +x "omnictl-${pkgver}"
