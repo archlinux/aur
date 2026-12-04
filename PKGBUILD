@@ -43,7 +43,7 @@ makedepends=(
   git
   glib2-devel
   java-runtime-common
-  jdk8-openjdk
+  jdk17-openjdk
   libdrm
   maven
   meson
@@ -69,12 +69,18 @@ prepare() {
 }
 
 build() {
+  export JAVA_HOME=/usr/lib/jvm/java-17-openjdk
+  export PATH="$JAVA_HOME/bin:$PATH"
+
   arch-meson "${_pkgname}" build \
     -Ddownload_tool_deps=true
   meson compile -C build
 }
 
 check() {
+  export JAVA_HOME=/usr/lib/jvm/java-17-openjdk
+  export PATH="$JAVA_HOME/bin:$PATH"
+
   meson test --no-rebuild --print-errorlogs -C build
 }
 
