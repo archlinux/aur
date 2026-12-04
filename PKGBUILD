@@ -3,7 +3,7 @@
 
 _pkgname=liketaskmanager
 pkgname=$_pkgname-bin
-pkgver=3.1.0
+pkgver=4.1.0
 pkgrel=1
 pkgdesc="App that should mimic the functionality and feel of Windows Task Manager Perfomance Tab (binary release)"
 url='https://github.com/rejuce/LikeTaskManager'
@@ -15,7 +15,7 @@ conflicts=("$_pkgname")
 _appimage="LikeTaskManager-x86_64.AppImage-$pkgver.AppImage"
 source=("$_appimage::$url/releases/download/v$pkgver/LikeTaskManager-x86_64.AppImage"
         "$_pkgname.png::$url/blob/v2.3/ram.png?raw=true")
-sha256sums=('a8789f89ff96c0c5a5fa9f2ba373410ef9020b2ddc52b4efe65be4243e57b325'
+sha256sums=('8309eed085c8fe5c4b15a1ee68c947b1d9ca70f118e9477bcc838ee9bac04656'
             '841bac65852f05252b8870c8e667cd8a52474ba30a6ca082bbdfa4e0bbd63a07')
 
 prepare() {
