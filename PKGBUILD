@@ -24,13 +24,13 @@ if command -v git > /dev/null; then
     fi
 else
     # We are probably inside a clean chroot environment, use fixed version info instead
-    _git_branch="branch=zfs-2.4.5-staging"
-    _staging_ver="2.4.5"
-    _base_ver="2.4.4"
+    _git_branch="branch=zfs-2.4.6-staging"
+    _staging_ver="2.4.6"
+    _base_ver="2.4.5"
 fi
 
 pkgname=${_pkgname}-utils-staging-compat-git
-pkgver=2.4.4.r0.g71a9f95786
+pkgver=2.4.5.r0.g443d76f014
 pkgrel=1
 pkgdesc="Userspace utilities for the Zettabyte File System (release staging branch) with compatibility patches for zfs-dkms-staging-compat-git."
 arch=("i686" "x86_64" "aarch64")

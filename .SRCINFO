@@ -1,6 +1,6 @@
 pkgbase = zfs-utils-staging-compat-git
 	pkgdesc = Userspace utilities for the Zettabyte File System (release staging branch) with compatibility patches for zfs-dkms-staging-compat-git.
-	pkgver = 2.4.4.r0.g71a9f95786
+	pkgver = 2.4.5.r0.g443d76f014
 	pkgrel = 1
 	url = https://zfsonlinux.org/
 	arch = i686
@@ -13,7 +13,7 @@ pkgbase = zfs-utils-staging-compat-git
 	conflicts = zfs-utils
 	backup = etc/default/zfs
 	backup = etc/zfs/zed.d/zed.rc
-	source = zfs::git+https://github.com/openzfs/zfs.git#branch=zfs-2.4.5-staging
+	source = zfs::git+https://github.com/openzfs/zfs.git#branch=zfs-2.4.6-staging
 	source = zfs-node-permission.conf
 	source = zfs.initcpio.install
 	source = zfs.initcpio.hook
@@ -27,4 +27,4 @@ pkgbase = zfs-utils-staging-compat-git
 	sha256sums = 63c0327c7a8a312a1c7fd6db4c4218829edc3639ec1717e789e5145520705673
 
 pkgname = zfs-utils-staging-compat-git
-	provides = zfs-utils=2.4.4
+	provides = zfs-utils=2.4.5
