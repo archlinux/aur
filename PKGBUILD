@@ -1,7 +1,7 @@
 # Maintainer: fr0stb1rd <fr0stb1rd@proton.me>
 pkgname=pdf-metadata-editor-bin
 _pkgname=pdf-metadata-editor
-pkgver=4.4.2
+pkgver=4.5.0
 pkgrel=1
 pkgdesc="A simple, cross-platform desktop application for viewing and editing PDF metadata"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ conflicts=("${_pkgname}")
 source_x86_64=("${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}-1_amd64.deb")
 source_aarch64=("${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}-1_arm64.deb")
 
-sha512sums_x86_64=('72fbd7a04d3946060b21b27570b133ff2cb215cbb8ce421ebfbc572fa74eb2c81bfee44f0a7271d4850fda9a39ded17261c0c8cd2ad69dc23ccfec9625f3c249')
-sha512sums_aarch64=('bd004c109aad821d7068fe8fbd84cc8bdb626567feea6dae6a0e3048a050ad26ece1b8a6c44b9598fd0baa8e4c2197246e587cf1f0e9b3d9448a2f0fb531eaf1')
+sha512sums_x86_64=('739d432ab6fa2351502b257c226a1705847b6fc8604e75634fba6ed9427e8e08e3e1b1e094b91fdc723736844a3cc63cd5936d1c3ecb523ec0083032bf3a662c')
+sha512sums_aarch64=('89b60e269fc360170053c333e429897add79647e6cbacf38c5dc2b71a4a773133cc0939e0e6210e73ec556354bb41f2dce07307baabffde72eedf65d75904e34')
 
 package() {
     # Extract data.tar.zst from .deb
