@@ -1,7 +1,7 @@
 pkgbase = vtium-git
 	pkgdesc = Terminal for the Linux console, drawn through KMS/DRM (git main)
 	pkgver = 0.1.0alpha.14.r0.gd8cc8b5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/vtium/vtium
 	arch = x86_64
 	license = MIT
