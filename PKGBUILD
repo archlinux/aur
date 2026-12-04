@@ -1,6 +1,6 @@
 # Maintainer: Artem Stasyuk <stasyukartem2@gmail.com>
 pkgname=openfortivpn-gui-bin
-pkgver=0.4.2
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="A modern GTK4/libadwaita GUI client for Fortinet SSL VPN on Linux, wrapping the openfortivpn CLI tool."
 arch=('x86_64')
@@ -27,7 +27,7 @@ source=("https://github.com/shini4i/openfortivpn-gui/releases/download/v${pkgver
         "openfortivpn-gui-helper.service::https://raw.githubusercontent.com/shini4i/openfortivpn-gui/main/data/openfortivpn-gui-helper.service"
         "hicolor.tar.xz")
 
-sha256sums=('632c5000760f478fa65daa05d0972fbfd60854ba2acfaf617bcf523a7a139cee'
+sha256sums=('4b57d9b41f0a30a0e9852cd928b128e865d7fecd017d9ab152a99a29b7b86fb9'
             'SKIP'
             'SKIP'
             '61d2d0454a3d96355b202bcdfee0a59b1c38cc838c23b560cdf2e4edae2cef32')
