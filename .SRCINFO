@@ -1,7 +1,7 @@
 pkgbase = python-vllm-rocm-aiter-gfx90a-git
 	pkgdesc = vLLM with gfx90a (MI210) patches, built from source for ROCm (AITER-ready)
 	pkgver = 0.28.1rc0.mi210.7
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/davetha/vllm
 	arch = x86_64
 	license = Apache-2.0
@@ -49,6 +49,7 @@ pkgbase = python-vllm-rocm-aiter-gfx90a-git
 	depends = python-protobuf
 	depends = python-uvloop
 	depends = python-loguru
+	depends = python-rocm-gfx90a
 	provides = python-vllm
 	provides = vllm
 	conflicts = python-vllm

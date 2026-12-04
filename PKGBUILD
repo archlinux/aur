@@ -18,7 +18,7 @@ _vllm_tag=v0.28.1rc0+mi210.7
 _aiter_tag=v0.1.21
 _cdna2_tag=v1.6
 pkgver=0.28.1rc0.mi210.7
-pkgrel=2
+pkgrel=3
 pkgdesc='vLLM with gfx90a (MI210) patches, built from source for ROCm (AITER-ready)'
 arch=('x86_64')
 url='https://github.com/davetha/vllm'
@@ -58,9 +58,13 @@ depends=(
   'python-protobuf'
   'python-uvloop'
   'python-loguru'
-  # amdsmi / rocblas / hipblas are provided by rocm-gfx90a-bin (injected via
-  # torch's repo_depends); listing the generic names risks pacman dropping
-  # the injected packages when rocm-gfx90a-bin conflicts with them.
+  # The amdsmi Python bindings (vLLM's ROCm platform detection does
+  # `import amdsmi`) come from python-rocm-gfx90a, NOT from rocm-gfx90a-bin:
+  # the bundle ships the amd-smi CLI but not the importable module. Native
+  # libs (rocblas/hipblas) still reach us via torch's repo_depends injection;
+  # listing the generic names risks pacman dropping the injected packages
+  # when rocm-gfx90a-bin conflicts with them.
+  'python-rocm-gfx90a'
 )
 makedepends=(
   'git'
