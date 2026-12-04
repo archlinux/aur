@@ -1,6 +1,6 @@
 pkgbase = discord-canary
 	pkgdesc = All-in-one voice and text chat for gamers - alpha build
-	pkgver = 1.0.2535
+	pkgver = 1.0.2536
 	pkgrel = 1
 	url = https://discord.com
 	arch = x86_64
@@ -10,10 +10,10 @@ pkgbase = discord-canary
 	optdepends = xdg-utils: For opening URLs and files
 	options = !debug
 	options = !strip
-	source = https://dl-canary.discordapp.net/apps/linux/1.0.2535/discord-canary-1.0.2535.tar.gz
-	source = LICENSE-1.0.2535.html::https://discordapp.com/terms
-	source = OSS-LICENSES-1.0.2535.html::https://discordapp.com/licenses
-	sha512sums = 8a273e6cf04274caca468ba192c845c688050a8e521803e95cf52bd77b8d12e7d1b3fc109d68e5e32b9d7a0004e739a380ae2f310ac97210b6e5475b21b95c7d
+	source = https://dl-canary.discordapp.net/apps/linux/1.0.2536/discord-canary-1.0.2536.tar.gz
+	source = LICENSE-1.0.2536.html::https://discordapp.com/terms
+	source = OSS-LICENSES-1.0.2536.html::https://discordapp.com/licenses
+	sha512sums = a623eb8d1a0208a3e7c7eb5b4cd1aabde6c5e0d6c262e1c9b7d6a6e925fc9cf33dc24ab23f98b96420fd181c84f34ef5568fe5f1c350c8086b1090c20e2d3e01
 	sha512sums = SKIP
 	sha512sums = SKIP
 
