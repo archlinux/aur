@@ -1,6 +1,6 @@
 pkgbase = wikistow-desktop-bin
 	pkgdesc = Desktop app for your family's encrypted wiki
-	pkgver = 0.36.0
+	pkgver = 0.37.0
 	pkgrel = 1
 	url = https://github.com/skint007/wikistow
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = wikistow-desktop-bin
 	conflicts = wikistow-desktop
 	options = !strip
 	options = !debug
-	source = https://github.com/skint007/wikistow/releases/download/v0.36.0/wikistow-desktop-0.36.0.tar.gz
-	sha256sums = 7e8a147cae38b6c55c9908a7787f46c7a1cc24ec92322a2828f7c6fd50c897aa
+	source = https://github.com/skint007/wikistow/releases/download/v0.37.0/wikistow-desktop-0.37.0.tar.gz
+	sha256sums = 020a00778b466c831ccb1420ff2530ba2fc2c9c4d04033ecc91a74e3468f2bb4
 
 pkgname = wikistow-desktop-bin
