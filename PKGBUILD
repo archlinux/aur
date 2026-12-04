@@ -1,19 +1,17 @@
 # Maintainer: Remy Huang <me@remya.top>
 pkgname=remya-launcher
-_app_id=remya_launcher
-_upstream_ver=0.1.1
-pkgver=0.1.1
-pkgrel=1
-_core_ver=0.3.0
 pkgdesc="Application launcher and clipboard history for Hyprland"
+_app_id=remya_launcher
+_upstream_ver=0.2.0
+pkgver=0.2.0
+pkgrel=1
 arch=('x86_64')
 url="https://github.com/remyhuang03/remya-launcher"
 license=('LicenseRef-PolyForm-Noncommercial-1.0.0')
 depends=(
-  'remya-core>=0.3.0'
+  'remya-core>=0.4.0'
   'gtk3'
   'gtk-layer-shell>=0.6'
-  'inter-font'
   'fontconfig'
   'ripgrep'
   'wl-clipboard'
@@ -22,38 +20,16 @@ depends=(
   'glibc'
   'gcc-libs'
 )
-makedepends=(
-  'clang'
-  'cmake'
-  'fvm'
-  'ninja'
-  'python'
-  'rust'
+optdepends=(
+  'inter-font: default display font'
+  'ttf-jetbrains-mono: default monospace font'
+  'noto-fonts-emoji: default emoji font'
+  'noto-fonts-cjk: default CJK fonts'
 )
-conflicts=('remya-launcher-bin' 'remya-launcher-git')
-optdepends=('noto-fonts-cjk: CJK font coverage')
 options=('!strip')
-source=(
-  "remya-launcher-${_upstream_ver}.tar.gz::${url}/archive/refs/tags/v${_upstream_ver}.tar.gz"
-  "remya-core-${_core_ver}.tar.gz::https://github.com/remyhuang03/remya-core/archive/refs/tags/v${_core_ver}.tar.gz"
-)
-sha256sums=('4718eb3c00526f3255506fbd85b0a36b8c4675f720ae249ea24d8b91ab94840b'
-            '7d6446827dde819e21c6029e5aa8af732dc12753c79b990d474b29bc5b7a22b7')
-
-prepare() {
-  ln -sfn "${srcdir}/remya-core-${_core_ver}" "${srcdir}/remya-core"
-  ln -sfn "${srcdir}/remya-launcher-${_upstream_ver}" "${srcdir}/remya-launcher"
-}
-
-build() {
-  cd "${srcdir}/remya-launcher"
-  fvm install
-  fvm flutter pub get --enforce-lockfile
-  fvm flutter build linux --release
-}
 
 package() {
-  cd "${srcdir}/remya-launcher"
+  cd "${srcdir}/${_srcdir}"
 
   install -d "${pkgdir}/usr/lib/${_app_id}"
   cp -a build/linux/x64/release/bundle/remya-launcher-{clipboard,calculator,apps,web,files} "${pkgdir}/usr/lib/${_app_id}/"
@@ -112,4 +88,34 @@ EOF
     "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
   install -Dm644 "build/linux/x64/release/bundle/data/licenses/rust-notices.txt" \
     "${pkgdir}/usr/share/licenses/${pkgname}/rust-dependencies.txt"
+}
+
+_core_ver=0.4.0
+makedepends=(
+  'clang'
+  'cmake'
+  'fvm'
+  'ninja'
+  'python'
+  'rust'
+)
+conflicts=('remya-launcher-bin' 'remya-launcher-git')
+source=(
+  "remya-launcher-${_upstream_ver}.tar.gz::${url}/archive/refs/tags/v${_upstream_ver}.tar.gz"
+  "remya-core-${_core_ver}.tar.gz::https://github.com/remyhuang03/remya-core/archive/refs/tags/v${_core_ver}.tar.gz"
+)
+sha256sums=('e3f42278d49c39f6bf596bc593dddf690d7d65b80648e6b1626d1da972931057'
+            'a7420a00484fb2ebf520b9e09d6c4cd009866b2946213116ce3a182ca132f827')
+_srcdir="remya-launcher"
+
+prepare() {
+  ln -sfn "${srcdir}/remya-core-${_core_ver}" "${srcdir}/remya-core"
+  ln -sfn "${srcdir}/remya-launcher-${_upstream_ver}" "${srcdir}/remya-launcher"
+}
+
+build() {
+  cd "${srcdir}/remya-launcher"
+  fvm install
+  fvm flutter pub get --enforce-lockfile
+  fvm flutter build linux --release
 }
