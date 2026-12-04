@@ -2,14 +2,14 @@
 # Maintainer: Refreeze5911
 
 pkgname=snyk
-pkgver=1.1309.0
+pkgver=1.1309.1
 pkgrel=1
 pkgdesc='CLI and build-time tool to find & fix known vulnerabilities in open-source dependencies'
 arch=('i686' 'x86_64')
 url='https://github.com/snyk/snyk'
 license=('apache')
 source=("${pkgname}-${pkgver}"::"https://github.com/snyk/snyk/releases/download/v${pkgver}/snyk-linux")
-sha256sums=('4802579c2818938a2f4849d270df1139f310104286a8a5c6305328a3c2eb9e1c')
+sha256sums=('728976a87371c5c631bd51a2d6f7d8dfcdcb59033cb020894c2ea85acb498d15')
 noextract=("${pkgname}-${pkgver}")
 options=("!strip")
 
