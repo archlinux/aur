@@ -1,16 +1,16 @@
 pkgbase = lazysql
 	pkgdesc = A cross-platform TUI database management tool written in Go
-	pkgver = 0.5.5
-	pkgrel = 3
+	pkgver = 0.7.0
+	pkgrel = 1
 	url = https://github.com/jorgerojas26/lazysql
 	arch = x86_64
-	arch = i386
+	arch = i686
 	arch = aarch64
 	license = MIT
 	makedepends = go
 	depends = glibc
 	options = !lto
-	source = lazysql-0.5.5.tar.gz::https://github.com/jorgerojas26/lazysql/archive/refs/tags/v0.5.5.tar.gz
-	sha256sums = e979b86b7b40e03987d5855cece649791cf6307fc5785e1c6aac96ce6ee5135a
+	source = lazysql-0.7.0.tar.gz::https://github.com/jorgerojas26/lazysql/archive/refs/tags/v0.7.0.tar.gz
+	sha256sums = 735b5a987c8a84a699d34d0cba1a3bcce6d65a46cf608d96758df6257ca353f7
 
 pkgname = lazysql
