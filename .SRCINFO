@@ -1,14 +1,14 @@
 pkgbase = pentestcode-bin
 	pkgdesc = AI-powered autonomous penetration testing agent for your terminal (prebuilt binary)
-	pkgver = 0.2.7
+	pkgver = 0.2.8
 	pkgrel = 1
 	url = https://github.com/s0ld13rr/pentestcode
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	source_x86_64 = https://github.com/s0ld13rr/pentestcode/releases/download/v0.2.7/pentestcode-linux-x64-baseline.tar.gz
+	source_x86_64 = https://github.com/s0ld13rr/pentestcode/releases/download/v0.2.8/pentestcode-linux-x64-baseline.tar.gz
 	sha256sums_x86_64 = 1e7f7e750a3f9315e335835c32c3831e16a4613190b92d9fc7b85103c1927f85
-	source_aarch64 = https://github.com/s0ld13rr/pentestcode/releases/download/v0.2.7/pentestcode-linux-arm64.tar.gz
+	source_aarch64 = https://github.com/s0ld13rr/pentestcode/releases/download/v0.2.8/pentestcode-linux-arm64.tar.gz
 	sha256sums_aarch64 = 6027173aeebd74367f6888bc47b14f4ef1b3c04db2f25d9a03fbc59e0c3c68db
 
 pkgname = pentestcode-bin
