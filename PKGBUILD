@@ -2,7 +2,7 @@
 
 pkgname=kastio-bin
 _pkgname=kastio
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Cast the desktop screen and sound to an LG webOS TV, and receive casts from an Android phone (prebuilt)"
 arch=('x86_64')
@@ -33,7 +33,7 @@ conflicts=("${_pkgname}")
 options=('!strip' '!debug')
 _bundle="${_pkgname}-${pkgver}-linux-x86_64"
 source=("${_bundle}.tar.gz::${url}/releases/download/v${pkgver}/${_bundle}.tar.gz")
-sha256sums=('fcbd07f9d367aa7fc7c9ad9e999599d14b5f394670fc7ba7927184f5fe563047')
+sha256sums=('951420051849a524b29a2264c7345fe43366b02cab08102da0aaa69d5b4516f6')
 
 package() {
   cd "${_bundle}"

@@ -1,6 +1,6 @@
 pkgbase = kastio-bin
 	pkgdesc = Cast the desktop screen and sound to an LG webOS TV, and receive casts from an Android phone (prebuilt)
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/Snoozyman/kastio
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = kastio-bin
 	conflicts = kastio
 	options = !strip
 	options = !debug
-	source = kastio-0.1.1-linux-x86_64.tar.gz::https://github.com/Snoozyman/kastio/releases/download/v0.1.1/kastio-0.1.1-linux-x86_64.tar.gz
-	sha256sums = fcbd07f9d367aa7fc7c9ad9e999599d14b5f394670fc7ba7927184f5fe563047
+	source = kastio-0.1.2-linux-x86_64.tar.gz::https://github.com/Snoozyman/kastio/releases/download/v0.1.2/kastio-0.1.2-linux-x86_64.tar.gz
+	sha256sums = 951420051849a524b29a2264c7345fe43366b02cab08102da0aaa69d5b4516f6
 
 pkgname = kastio-bin
