@@ -1,0 +1,30 @@
+From 55bb36a67aab5743c368c43f61c19cd417822ac1 Mon Sep 17 00:00:00 2001
+From: Rob Norris <rob.norris@truenas.com>
+Date: Sun, 11 Oct 2026 21:04:39 +1100
+Subject: [PATCH] Linux: include umh.h directly for usermode helper
+
+7.4 slimmed down some include lists, and we are no longer getting it
+through some transitive header. Include it directly.
+
+Sponsored-by: TrueNAS
+Signed-off-by: Rob Norris <rob.norris@truenas.com>
+(cherry picked from commit d24051935fa877b5df331dfdcb4ac95f17aeb985)
+---
+ module/os/linux/zfs/zfs_ctldir.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/module/os/linux/zfs/zfs_ctldir.c b/module/os/linux/zfs/zfs_ctldir.c
+index 429052b5fd..1e3facaadf 100644
+--- a/module/os/linux/zfs/zfs_ctldir.c
++++ b/module/os/linux/zfs/zfs_ctldir.c
+@@ -89,6 +89,7 @@
+ #include <sys/dsl_deleg.h>
+ #include <sys/zpl.h>
+ #include <sys/mntent.h>
++#include <linux/umh.h>
+ #include "zfs_namecheck.h"
+ 
+ /*
+-- 
+2.55.0
+

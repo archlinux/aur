@@ -31,7 +31,7 @@ fi
 
 pkgname=${_pkgname}-dkms-staging-git
 pkgver=2.4.5.r0.g443d76f014
-pkgrel=1
+pkgrel=2
 pkgdesc="Kernel modules for the Zettabyte File System (release staging branch)."
 arch=('any')
 url="https://zfsonlinux.org/"
@@ -44,11 +44,23 @@ source=("${_pkgname}::git+${_git_repo}#${_git_branch}"
         "0001-only-build-the-module-in-dkms.conf.patch"
         "69-zfs-dkms-check.hook"
         "zfs-dkms-check"
+        "linux740-use-spl-reclaim-thread.patch::https://github.com/openzfs/zfs/commit/a6a5a4d49cc370bce3da627884cb069fb29f1fde.patch?full_index=1"
+        "linux740-pg-private.patch::https://github.com/openzfs/zfs/commit/9cd78541e274f90faea2b90ef33655be1b981e09.patch?full_index=1"
+        "linux740-include-umh.patch"
+        "linux740-page-writeback.patch::https://github.com/openzfs/zfs/commit/5670081d8a08c1f8dc7dc6c49602cac49cad2a42.patch?full_index=1"
+        "linux740-const-mnt-idmap.patch"
+        "linux740-META.patch"
 )
 sha256sums=('SKIP'
             '8d5c31f883a906ab42776dcda79b6c89f904d8f356ade0dab5491578a6af55a5'
             '6c793cdbcf0c758b7bc78dcac85d116052b7a66416e4c54179cb0955687b3875'
             '59656435058e41620f15b5691ef1f753355fe81c01a562d92b7c8028aa527b1f'
+            '0d360312911c7b2eaf577ebfcac5e3777dc5bbd5ac669990b91dc8327d2d4596'
+            '830b4ce23b91db0c9aa65249ca1da0cc35e47af95145aa6dabd0636515932117'
+            '8412eb5c175df56a08cb833387d502d701bc4b934c3fd3cb3ef9955c93fdd634'
+            '3252af8090877275b49d806a987695fd23ab0d1254aa62e1abea811045611b20'
+            '3aad48c9be1936b809f1b6f3ed8e92c82433c91ebd14032aeae6e13e3ec68e78'
+            '37199802e94c218130858f3bccd9336952b26a8d7107364b56d2e1e8ed1921f9'
 )
 
 prepare() {

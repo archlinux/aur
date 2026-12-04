@@ -1,0 +1,9 @@
+diff --git a/META b/META
+--- a/META
++++ b/META
+@@ -7,4 +7,4 @@ Release-Tags:  relext
+ License:       CDDL
+ Author:        OpenZFS
+-Linux-Maximum: 7.3
++Linux-Maximum: 7.4
+ Linux-Minimum: 4.18

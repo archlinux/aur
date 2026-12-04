@@ -1,0 +1,613 @@
+From d3c57fc324420aa9484938bcd4d9dacdcded5e58 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Niccol=C3=B2=20Belli?= <niccolo.belli@linuxsystems.it>
+Date: Fri, 4 Dec 2026 09:01:31 +0000
+Subject: [PATCH] Linux 7.4: backport const mount idmaps
+
+The staging branch still declares the VFS callbacks and their idmap
+probes individually. Probe both mount idmap qualifiers and use the SPL
+zidmap_t type for callbacks, selecting a const pointee when the kernel
+exposes const mount idmaps.
+
+Adapted from 41096c29623882959f2d1c5661ebb61cadd27026 and
+0d51cb602628f56d28c2bf4518cfdd1b5799fa37 in OpenZFS PR #19507.
+---
+ config/kernel-acl.m4                         |  6 ++--
+ config/kernel-idmap.m4                       | 38 +++++++++++++++++++-
+ config/kernel-inode-create.m4                |  6 ++--
+ config/kernel-inode-getattr.m4               |  6 ++--
+ config/kernel-inode-permission.m4            |  6 ++--
+ config/kernel-inode-setattr.m4               |  6 ++--
+ config/kernel-mkdir.m4                       |  6 ++--
+ config/kernel-mknod.m4                       |  6 ++--
+ config/kernel-rename.m4                      |  6 ++--
+ config/kernel-symlink.m4                     |  6 ++--
+ config/kernel-tmpfile.m4                     |  6 ++--
+ config/kernel-xattr-handler.m4               |  6 ++--
+ include/os/linux/kernel/linux/vfs_compat.h   |  2 +-
+ include/os/linux/kernel/linux/xattr_compat.h |  3 +-
+ include/os/linux/spl/sys/types.h             |  7 ++--
+ include/os/linux/zfs/sys/zpl.h               |  2 +-
+ module/os/linux/zfs/zpl_ctldir.c             | 12 +++----
+ module/os/linux/zfs/zpl_inode.c              | 20 +++++------
+ module/os/linux/zfs/zpl_xattr.c              |  2 +-
+ 19 files changed, 96 insertions(+), 56 deletions(-)
+
+diff --git a/config/kernel-acl.m4 b/config/kernel-acl.m4
+index 9350a4c5f0..dc74518ea9 100644
+--- a/config/kernel-acl.m4
++++ b/config/kernel-acl.m4
+@@ -130,10 +130,10 @@ dnl # 6.3 API change,
+ dnl # set_acl() first parameter changed to struct mnt_idmap *
+ dnl #
+ AC_DEFUN([ZFS_AC_KERNEL_SRC_INODE_OPERATIONS_SET_ACL], [
+-	ZFS_LINUX_TEST_SRC([inode_operations_set_acl_mnt_idmap_dentry], [
++	ZFS_LINUX_TEST_SRC_MNT_IDMAP([inode_operations_set_acl_mnt_idmap_dentry], [
+ 		#include <linux/fs.h>
+ 
+-		static int set_acl_fn(struct mnt_idmap *idmap,
++		static int set_acl_fn(ZFS_TEST_MNT_IDMAP *idmap,
+ 		    struct dentry *dent, struct posix_acl *acl,
+ 		    int type) { return 0; }
+ 
+@@ -185,7 +185,7 @@ AC_DEFUN([ZFS_AC_KERNEL_INODE_OPERATIONS_SET_ACL], [
+ 		AC_MSG_RESULT(yes)
+ 		AC_DEFINE(HAVE_SET_ACL_USERNS, 1, [iops->set_acl() takes 4 args])
+ 	],[
+-		ZFS_LINUX_TEST_RESULT([inode_operations_set_acl_mnt_idmap_dentry], [
++		ZFS_LINUX_TEST_RESULT_MNT_IDMAP([inode_operations_set_acl_mnt_idmap_dentry], [
+ 			AC_MSG_RESULT(yes)
+ 			AC_DEFINE(HAVE_SET_ACL_IDMAP_DENTRY, 1,
+ 			    [iops->set_acl() takes 4 args, arg1 is struct mnt_idmap *])
+diff --git a/config/kernel-idmap.m4 b/config/kernel-idmap.m4
+index fd71fdb5d3..ea98153e6d 100644
+--- a/config/kernel-idmap.m4
++++ b/config/kernel-idmap.m4
+@@ -1,4 +1,23 @@
+ dnl # SPDX-License-Identifier: CDDL-1.0
++dnl # Linux 7.4 made the mount idmap argument to VFS callbacks const.
++dnl # Compile both signatures because kernel probes run in parallel.
++AC_DEFUN([ZFS_LINUX_TEST_SRC_MNT_IDMAP], [
++	ZFS_LINUX_TEST_SRC([$1], [
++		#define ZFS_TEST_MNT_IDMAP struct mnt_idmap
++		$2
++	], [$3])
++	ZFS_LINUX_TEST_SRC([$1_const], [
++		#define ZFS_TEST_MNT_IDMAP const struct mnt_idmap
++		$2
++	], [$3])
++])
++
++AC_DEFUN([ZFS_LINUX_TEST_RESULT_MNT_IDMAP], [
++	ZFS_LINUX_TEST_RESULT([$1], [$2], [
++		ZFS_LINUX_TEST_RESULT([$1_const], [$2], [$3])
++	])
++])
++
+ AC_DEFUN([ZFS_AC_KERNEL_SRC_IDMAP], [
+ 	dnl #
+ 	dnl # 6.3 API change
+@@ -14,6 +33,17 @@ AC_DEFUN([ZFS_AC_KERNEL_SRC_IDMAP], [
+ 		(void) ret;
+ 	])
+ 
++	dnl #
++	dnl # 7.4 API change: generic_permission() takes a const mnt_idmap.
++	ZFS_LINUX_TEST_SRC([generic_permission_idmap_mntidmap_const], [
++		#include <linux/fs.h>
++	], [
++		const struct mnt_idmap *idmap = NULL;
++		struct inode *inode = NULL;
++		int ret = generic_permission(idmap, inode, 0);
++		(void) ret;
++	])
++
+ 	dnl #
+ 	dnl # 5.12 API change that added the struct user_namespace* arg
+ 	dnl # to the front of this function type's arg list.
+@@ -44,7 +74,13 @@ AC_DEFUN([ZFS_AC_KERNEL_SRC_IDMAP], [
+ AC_DEFUN([ZFS_AC_KERNEL_IDMAP], [
+ 	AC_MSG_CHECKING([for id mapping mechanism])
+ 	ZFS_LINUX_TEST_RESULT([generic_permission_idmap_mntidmap], [
+-		AC_MSG_RESULT([mnt_idmap])
++		ZFS_LINUX_TEST_RESULT([generic_permission_idmap_mntidmap_const], [
++			AC_MSG_RESULT([const mnt_idmap])
++			AC_DEFINE(HAVE_IDMAP_MNTIDMAP_CONST, 1,
++			    [id mapping mechanism is const mnt_idmap])
++		], [
++			AC_MSG_RESULT([mnt_idmap])
++		])
+ 		AC_DEFINE(HAVE_IDMAP_MNTIDMAP, 1,
+ 		    [id mapping mechanism is mnt_idmap])
+ 	],[
+diff --git a/config/kernel-inode-create.m4 b/config/kernel-inode-create.m4
+index fe1d4fce98..f693b614ac 100644
+--- a/config/kernel-inode-create.m4
++++ b/config/kernel-inode-create.m4
+@@ -5,11 +5,11 @@ AC_DEFUN([ZFS_AC_KERNEL_SRC_CREATE], [
+ 	dnl # The flag arg is removed. Only the struct mnt_idmap * variant is
+ 	dnl # tested, since the older userns and no-idmap variants all predate it.
+ 	dnl #
+-	ZFS_LINUX_TEST_SRC([create_mnt_idmap_no_flag], [
++	ZFS_LINUX_TEST_SRC_MNT_IDMAP([create_mnt_idmap_no_flag], [
+ 		#include <linux/fs.h>
+ 		#include <linux/sched.h>
+ 
+-		static int inode_create(struct mnt_idmap *idmap,
++		static int inode_create(ZFS_TEST_MNT_IDMAP *idmap,
+ 		    struct inode *inode, struct dentry *dentry,
+ 		    umode_t umode) { return 0; }
+ 
+@@ -74,7 +74,7 @@ AC_DEFUN([ZFS_AC_KERNEL_SRC_CREATE], [
+ 
+ AC_DEFUN([ZFS_AC_KERNEL_CREATE], [
+ 	AC_MSG_CHECKING([whether iops->create() takes no flag arg])
+-	ZFS_LINUX_TEST_RESULT([create_mnt_idmap_no_flag], [
++	ZFS_LINUX_TEST_RESULT_MNT_IDMAP([create_mnt_idmap_no_flag], [
+ 		AC_MSG_RESULT(yes)
+ 		AC_DEFINE(HAVE_IOPS_CREATE_NO_FLAG_ARG, 1,
+ 		   [iops->create() does not take a flag arg])
+diff --git a/config/kernel-inode-getattr.m4 b/config/kernel-inode-getattr.m4
+index 6d5703386e..1008e9ce95 100644
+--- a/config/kernel-inode-getattr.m4
++++ b/config/kernel-inode-getattr.m4
+@@ -5,11 +5,11 @@ AC_DEFUN([ZFS_AC_KERNEL_SRC_INODE_GETATTR], [
+ 	dnl # The first arg of getattr I/O operations handler type
+ 	dnl # is changed to struct mnt_idmap*
+ 	dnl #
+-	ZFS_LINUX_TEST_SRC([inode_operations_getattr_mnt_idmap], [
++	ZFS_LINUX_TEST_SRC_MNT_IDMAP([inode_operations_getattr_mnt_idmap], [
+ 		#include <linux/fs.h>
+ 
+ 		static int test_getattr(
+-		    struct mnt_idmap *idmap,
++		    ZFS_TEST_MNT_IDMAP *idmap,
+ 		    const struct path *p, struct kstat *k,
+ 		    u32 request_mask, unsigned int query_flags)
+ 		    { return 0; }
+@@ -65,7 +65,7 @@ AC_DEFUN([ZFS_AC_KERNEL_INODE_GETATTR], [
+ 	dnl # Kernel 6.3 test
+ 	dnl #
+ 	AC_MSG_CHECKING([whether iops->getattr() takes mnt_idmap])
+-	ZFS_LINUX_TEST_RESULT([inode_operations_getattr_mnt_idmap], [
++	ZFS_LINUX_TEST_RESULT_MNT_IDMAP([inode_operations_getattr_mnt_idmap], [
+ 		AC_MSG_RESULT(yes)
+ 		AC_DEFINE(HAVE_IDMAP_IOPS_GETATTR, 1,
+ 		    [iops->getattr() takes struct mnt_idmap*])
+diff --git a/config/kernel-inode-permission.m4 b/config/kernel-inode-permission.m4
+index 91ab3fbe63..48dbc06b27 100644
+--- a/config/kernel-inode-permission.m4
++++ b/config/kernel-inode-permission.m4
+@@ -5,11 +5,11 @@ AC_DEFUN([ZFS_AC_KERNEL_SRC_PERMISSION], [
+ 	dnl # iops->permission() now takes struct mnt_idmap*
+ 	dnl # as its first arg
+ 	dnl #
+-	ZFS_LINUX_TEST_SRC([permission_mnt_idmap], [
++	ZFS_LINUX_TEST_SRC_MNT_IDMAP([permission_mnt_idmap], [
+ 		#include <linux/fs.h>
+ 		#include <linux/sched.h>
+ 
+-		static int test_permission(struct mnt_idmap *idmap,
++		static int test_permission(ZFS_TEST_MNT_IDMAP *idmap,
+ 		    struct inode *inode, int mask) { return 0; }
+ 
+ 		static const struct inode_operations
+@@ -38,7 +38,7 @@ AC_DEFUN([ZFS_AC_KERNEL_SRC_PERMISSION], [
+ 
+ AC_DEFUN([ZFS_AC_KERNEL_PERMISSION], [
+ 	AC_MSG_CHECKING([whether iops->permission() takes struct mnt_idmap*])
+-	ZFS_LINUX_TEST_RESULT([permission_mnt_idmap], [
++	ZFS_LINUX_TEST_RESULT_MNT_IDMAP([permission_mnt_idmap], [
+ 		AC_MSG_RESULT(yes)
+ 		AC_DEFINE(HAVE_IOPS_PERMISSION_IDMAP, 1,
+ 		   [iops->permission() takes struct mnt_idmap*])
+diff --git a/config/kernel-inode-setattr.m4 b/config/kernel-inode-setattr.m4
+index 831cc12665..4657d221c8 100644
+--- a/config/kernel-inode-setattr.m4
++++ b/config/kernel-inode-setattr.m4
+@@ -5,11 +5,11 @@ AC_DEFUN([ZFS_AC_KERNEL_SRC_INODE_SETATTR], [
+ 	dnl # The first arg of setattr I/O operations handler type
+ 	dnl # is changed to struct mnt_idmap*
+ 	dnl #
+-	ZFS_LINUX_TEST_SRC([inode_operations_setattr_mnt_idmap], [
++	ZFS_LINUX_TEST_SRC_MNT_IDMAP([inode_operations_setattr_mnt_idmap], [
+ 		#include <linux/fs.h>
+ 
+ 		static int test_setattr(
+-		    struct mnt_idmap *idmap,
++		    ZFS_TEST_MNT_IDMAP *idmap,
+ 		    struct dentry *de, struct iattr *ia)
+ 		    { return 0; }
+ 
+@@ -45,7 +45,7 @@ AC_DEFUN([ZFS_AC_KERNEL_INODE_SETATTR], [
+ 	dnl # Kernel 6.3 test
+ 	dnl #
+ 	AC_MSG_CHECKING([whether iops->setattr() takes mnt_idmap])
+-	ZFS_LINUX_TEST_RESULT([inode_operations_setattr_mnt_idmap], [
++	ZFS_LINUX_TEST_RESULT_MNT_IDMAP([inode_operations_setattr_mnt_idmap], [
+ 		AC_MSG_RESULT(yes)
+ 		AC_DEFINE(HAVE_IDMAP_IOPS_SETATTR, 1,
+ 		    [iops->setattr() takes struct mnt_idmap*])
+diff --git a/config/kernel-mkdir.m4 b/config/kernel-mkdir.m4
+index 6f13aefa6c..44287b3921 100644
+--- a/config/kernel-mkdir.m4
++++ b/config/kernel-mkdir.m4
+@@ -7,10 +7,10 @@ AC_DEFUN([ZFS_AC_KERNEL_SRC_MKDIR], [
+ 	dnl # 6.15 API change
+ 	dnl # mkdir() returns struct dentry *
+ 	dnl #
+-	ZFS_LINUX_TEST_SRC([mkdir_return_dentry], [
++	ZFS_LINUX_TEST_SRC_MNT_IDMAP([mkdir_return_dentry], [
+ 		#include <linux/fs.h>
+ 
+-		static struct dentry *mkdir(struct mnt_idmap *idmap,
++		static struct dentry *mkdir(ZFS_TEST_MNT_IDMAP *idmap,
+ 			struct inode *inode, struct dentry *dentry,
+ 			umode_t umode) { return dentry; }
+ 		static const struct inode_operations
+@@ -80,7 +80,7 @@ AC_DEFUN([ZFS_AC_KERNEL_MKDIR], [
+ 	dnl # mkdir() returns struct dentry *
+ 	dnl #
+ 	AC_MSG_CHECKING([whether iops->mkdir() returns struct dentry*])
+-	ZFS_LINUX_TEST_RESULT([mkdir_return_dentry], [
++	ZFS_LINUX_TEST_RESULT_MNT_IDMAP([mkdir_return_dentry], [
+ 		AC_MSG_RESULT(yes)
+ 		AC_DEFINE(HAVE_IOPS_MKDIR_DENTRY, 1,
+ 		    [iops->mkdir() returns struct dentry*])
+diff --git a/config/kernel-mknod.m4 b/config/kernel-mknod.m4
+index 93b95ea74c..00edad0c95 100644
+--- a/config/kernel-mknod.m4
++++ b/config/kernel-mknod.m4
+@@ -4,11 +4,11 @@ AC_DEFUN([ZFS_AC_KERNEL_SRC_MKNOD], [
+ 	dnl # 6.3 API change
+ 	dnl # The first arg is now struct mnt_idmap*
+ 	dnl #
+-	ZFS_LINUX_TEST_SRC([mknod_mnt_idmap], [
++	ZFS_LINUX_TEST_SRC_MNT_IDMAP([mknod_mnt_idmap], [
+ 		#include <linux/fs.h>
+ 		#include <linux/sched.h>
+ 
+-		static int tmp_mknod(struct mnt_idmap *idmap,
++		static int tmp_mknod(ZFS_TEST_MNT_IDMAP *idmap,
+ 		    struct inode *inode ,struct dentry *dentry,
+ 		    umode_t u, dev_t d) { return 0; }
+ 
+@@ -39,7 +39,7 @@ AC_DEFUN([ZFS_AC_KERNEL_SRC_MKNOD], [
+ 
+ AC_DEFUN([ZFS_AC_KERNEL_MKNOD], [
+ 	AC_MSG_CHECKING([whether iops->mknod() takes struct mnt_idmap*])
+-	ZFS_LINUX_TEST_RESULT([mknod_mnt_idmap], [
++	ZFS_LINUX_TEST_RESULT_MNT_IDMAP([mknod_mnt_idmap], [
+ 		AC_MSG_RESULT(yes)
+ 		AC_DEFINE(HAVE_IOPS_MKNOD_IDMAP, 1,
+ 		    [iops->mknod() takes struct mnt_idmap*])
+diff --git a/config/kernel-rename.m4 b/config/kernel-rename.m4
+index 4bfc54652c..165112da91 100644
+--- a/config/kernel-rename.m4
++++ b/config/kernel-rename.m4
+@@ -21,9 +21,9 @@ AC_DEFUN([ZFS_AC_KERNEL_SRC_RENAME], [
+ 	dnl #
+ 	dnl # 6.3 API change - the first arg is now struct mnt_idmap*
+ 	dnl #
+-	ZFS_LINUX_TEST_SRC([inode_operations_rename_mnt_idmap], [
++	ZFS_LINUX_TEST_SRC_MNT_IDMAP([inode_operations_rename_mnt_idmap], [
+ 		#include <linux/fs.h>
+-		static int rename_fn(struct mnt_idmap *idmap, struct inode *sip,
++		static int rename_fn(ZFS_TEST_MNT_IDMAP *idmap, struct inode *sip,
+ 			struct dentry *sdp, struct inode *tip, struct dentry *tdp,
+ 			unsigned int flags) { return 0; }
+ 
+@@ -36,7 +36,7 @@ AC_DEFUN([ZFS_AC_KERNEL_SRC_RENAME], [
+ 
+ AC_DEFUN([ZFS_AC_KERNEL_RENAME], [
+ 	AC_MSG_CHECKING([whether iops->rename() takes struct mnt_idmap*])
+-	ZFS_LINUX_TEST_RESULT([inode_operations_rename_mnt_idmap], [
++	ZFS_LINUX_TEST_RESULT_MNT_IDMAP([inode_operations_rename_mnt_idmap], [
+ 		AC_MSG_RESULT(yes)
+ 		AC_DEFINE(HAVE_IOPS_RENAME_IDMAP, 1,
+ 		    [iops->rename() takes struct mnt_idmap*])
+diff --git a/config/kernel-symlink.m4 b/config/kernel-symlink.m4
+index eb09b521aa..0424c2ff1c 100644
+--- a/config/kernel-symlink.m4
++++ b/config/kernel-symlink.m4
+@@ -4,10 +4,10 @@ AC_DEFUN([ZFS_AC_KERNEL_SRC_SYMLINK], [
+ 	dnl # 6.3 API change that changed the first arg
+ 	dnl # to struct mnt_idmap*
+ 	dnl #
+-	ZFS_LINUX_TEST_SRC([symlink_mnt_idmap], [
++	ZFS_LINUX_TEST_SRC_MNT_IDMAP([symlink_mnt_idmap], [
+ 		#include <linux/fs.h>
+ 		#include <linux/sched.h>
+-		static int tmp_symlink(struct mnt_idmap *idmap,
++		static int tmp_symlink(ZFS_TEST_MNT_IDMAP *idmap,
+ 		    struct inode *inode ,struct dentry *dentry,
+ 		    const char *path) { return 0; }
+ 
+@@ -37,7 +37,7 @@ AC_DEFUN([ZFS_AC_KERNEL_SRC_SYMLINK], [
+ 
+ AC_DEFUN([ZFS_AC_KERNEL_SYMLINK], [
+ 	AC_MSG_CHECKING([whether iops->symlink() takes struct mnt_idmap*])
+-	ZFS_LINUX_TEST_RESULT([symlink_mnt_idmap], [
++	ZFS_LINUX_TEST_RESULT_MNT_IDMAP([symlink_mnt_idmap], [
+ 		AC_MSG_RESULT(yes)
+ 		AC_DEFINE(HAVE_IOPS_SYMLINK_IDMAP, 1,
+ 		    [iops->symlink() takes struct mnt_idmap*])
+diff --git a/config/kernel-tmpfile.m4 b/config/kernel-tmpfile.m4
+index 240fca619e..d5416ec100 100644
+--- a/config/kernel-tmpfile.m4
++++ b/config/kernel-tmpfile.m4
+@@ -8,9 +8,9 @@ AC_DEFUN([ZFS_AC_KERNEL_SRC_TMPFILE], [
+ 	dnl # 6.3 API change
+ 	dnl # The first arg is now struct mnt_idmap * 
+ 	dnl #
+-	ZFS_LINUX_TEST_SRC([inode_operations_tmpfile_mnt_idmap], [
++	ZFS_LINUX_TEST_SRC_MNT_IDMAP([inode_operations_tmpfile_mnt_idmap], [
+ 		#include <linux/fs.h>
+-		static int tmpfile(struct mnt_idmap *idmap,
++		static int tmpfile(ZFS_TEST_MNT_IDMAP *idmap,
+ 		    struct inode *inode, struct file *file,
+ 		    umode_t mode) { return 0; }
+ 		static struct inode_operations
+@@ -58,7 +58,7 @@ AC_DEFUN([ZFS_AC_KERNEL_SRC_TMPFILE], [
+ 
+ AC_DEFUN([ZFS_AC_KERNEL_TMPFILE], [
+ 	AC_MSG_CHECKING([whether i_op->tmpfile() exists])
+-	ZFS_LINUX_TEST_RESULT([inode_operations_tmpfile_mnt_idmap], [
++	ZFS_LINUX_TEST_RESULT_MNT_IDMAP([inode_operations_tmpfile_mnt_idmap], [
+ 		AC_MSG_RESULT(yes)
+ 		AC_DEFINE(HAVE_TMPFILE_IDMAP, 1, [i_op->tmpfile() has mnt_idmap])
+ 	], [
+diff --git a/config/kernel-xattr-handler.m4 b/config/kernel-xattr-handler.m4
+index b1da84d81a..fdafda1801 100644
+--- a/config/kernel-xattr-handler.m4
++++ b/config/kernel-xattr-handler.m4
+@@ -70,11 +70,11 @@ dnl #
+ dnl # Supported xattr handler set() interfaces checked newest to oldest.
+ dnl #
+ AC_DEFUN([ZFS_AC_KERNEL_SRC_XATTR_HANDLER_SET], [
+-	ZFS_LINUX_TEST_SRC([xattr_handler_set_mnt_idmap], [
++	ZFS_LINUX_TEST_SRC_MNT_IDMAP([xattr_handler_set_mnt_idmap], [
+ 		#include <linux/xattr.h>
+ 
+ 		static int set(const struct xattr_handler *handler,
+-			struct mnt_idmap *idmap,
++			ZFS_TEST_MNT_IDMAP *idmap,
+ 			struct dentry *dentry, struct inode *inode,
+ 			const char *name, const void *buffer,
+ 			size_t size, int flags)
+@@ -125,7 +125,7 @@ AC_DEFUN([ZFS_AC_KERNEL_XATTR_HANDLER_SET], [
+ 	dnl # The xattr_handler->set() callback 2nd arg is now struct mnt_idmap *
+ 	dnl #
+ 	AC_MSG_CHECKING([whether xattr_handler->set() wants dentry, inode, and mnt_idmap])
+-	ZFS_LINUX_TEST_RESULT([xattr_handler_set_mnt_idmap], [
++	ZFS_LINUX_TEST_RESULT_MNT_IDMAP([xattr_handler_set_mnt_idmap], [
+ 		AC_MSG_RESULT(yes)
+ 		AC_DEFINE(HAVE_XATTR_SET_IDMAP, 1,
+ 		    [xattr_handler->set() takes mnt_idmap])
+diff --git a/include/os/linux/kernel/linux/vfs_compat.h b/include/os/linux/kernel/linux/vfs_compat.h
+index d79e07a673..12a8c40e3e 100644
+--- a/include/os/linux/kernel/linux/vfs_compat.h
++++ b/include/os/linux/kernel/linux/vfs_compat.h
+@@ -216,7 +216,7 @@ func(struct user_namespace *user_ns, const struct path *path,	\
+ #elif defined(HAVE_IDMAP_IOPS_GETATTR)
+ #define	ZPL_GETATTR_WRAPPER(func)					\
+ static int								\
+-func(struct mnt_idmap *user_ns, const struct path *path,	\
++func(zidmap_t *user_ns, const struct path *path,	\
+     struct kstat *stat, u32 request_mask, unsigned int query_flags)	\
+ {									\
+ 	return (func##_impl(user_ns, path, stat, request_mask,	\
+diff --git a/include/os/linux/kernel/linux/xattr_compat.h b/include/os/linux/kernel/linux/xattr_compat.h
+index 39645c1909..02536065c2 100644
+--- a/include/os/linux/kernel/linux/xattr_compat.h
++++ b/include/os/linux/kernel/linux/xattr_compat.h
+@@ -27,6 +27,7 @@
+ #ifndef _ZFS_XATTR_H
+ #define	_ZFS_XATTR_H
+ 
++#include <sys/types.h>
+ #include <linux/posix_acl_xattr.h>
+ 
+ /*
+@@ -80,7 +81,7 @@ fn(const struct xattr_handler *handler, struct dentry *dentry,		\
+ #if defined(HAVE_XATTR_SET_IDMAP)
+ #define	ZPL_XATTR_SET_WRAPPER(fn)					\
+ static int								\
+-fn(const struct xattr_handler *handler, struct mnt_idmap *user_ns,	\
++fn(const struct xattr_handler *handler, zidmap_t *user_ns,	\
+     struct dentry *dentry, struct inode *inode, const char *name,	\
+     const void *buffer, size_t size, int flags)	\
+ {									\
+diff --git a/include/os/linux/spl/sys/types.h b/include/os/linux/spl/sys/types.h
+index f0133394ed..39ddcfe36e 100644
+--- a/include/os/linux/spl/sys/types.h
++++ b/include/os/linux/spl/sys/types.h
+@@ -67,16 +67,19 @@ struct mnt_idmap {
+ 	struct uid_gid_map gid_map;
+ 	refcount_t count;
+ };
+-typedef struct mnt_idmap	zidmap_t;
+ #define	idmap_owner(p)	(NULL)
+ #else
+ struct mnt_idmap {
+ 	struct user_namespace *owner;
+ 	refcount_t count;
+ };
+-typedef struct mnt_idmap	zidmap_t;
+ #define	idmap_owner(p)	(((struct mnt_idmap *)p)->owner)
+ #endif
++#ifdef HAVE_IDMAP_MNTIDMAP_CONST
++typedef const struct mnt_idmap	zidmap_t;
++#else
++typedef struct mnt_idmap	zidmap_t;
++#endif
+ #else
+ typedef struct user_namespace	zidmap_t;
+ #define	idmap_owner(p)	((struct user_namespace *)p)
+diff --git a/include/os/linux/zfs/sys/zpl.h b/include/os/linux/zfs/sys/zpl.h
+index 8994aab889..b6a102132e 100644
+--- a/include/os/linux/zfs/sys/zpl.h
++++ b/include/os/linux/zfs/sys/zpl.h
+@@ -67,7 +67,7 @@ extern int zpl_xattr_security_init(struct inode *ip, struct inode *dip,
+ #if defined(CONFIG_FS_POSIX_ACL)
+ 
+ #if defined(HAVE_SET_ACL_IDMAP_DENTRY)
+-extern int zpl_set_acl(struct mnt_idmap *idmap, struct dentry *dentry,
++extern int zpl_set_acl(zidmap_t *idmap, struct dentry *dentry,
+     struct posix_acl *acl, int type);
+ #elif defined(HAVE_SET_ACL_USERNS)
+ extern int zpl_set_acl(struct user_namespace *userns, struct inode *ip,
+diff --git a/module/os/linux/zfs/zpl_ctldir.c b/module/os/linux/zfs/zpl_ctldir.c
+index 33e1661b83..4c882110a6 100644
+--- a/module/os/linux/zfs/zpl_ctldir.c
++++ b/module/os/linux/zfs/zpl_ctldir.c
+@@ -94,7 +94,7 @@ out:
+  */
+ static int
+ #ifdef HAVE_IDMAP_IOPS_GETATTR
+-zpl_root_getattr_impl(struct mnt_idmap *user_ns,
++zpl_root_getattr_impl(zidmap_t *user_ns,
+     const struct path *path, struct kstat *stat, u32 request_mask,
+     unsigned int query_flags)
+ #elif defined(HAVE_USERNS_IOPS_GETATTR)
+@@ -326,7 +326,7 @@ zpl_snapdir_rename(struct user_namespace *user_ns, struct inode *sdip,
+     struct dentry *sdentry, struct inode *tdip, struct dentry *tdentry,
+     unsigned int flags)
+ #elif defined(HAVE_IOPS_RENAME_IDMAP)
+-zpl_snapdir_rename(struct mnt_idmap *user_ns, struct inode *sdip,
++zpl_snapdir_rename(zidmap_t *user_ns, struct inode *sdip,
+     struct dentry *sdentry, struct inode *tdip, struct dentry *tdentry,
+     unsigned int flags)
+ #else
+@@ -370,11 +370,11 @@ zpl_snapdir_mkdir(struct user_namespace *user_ns, struct inode *dip,
+     struct dentry *dentry, umode_t mode)
+ #elif defined(HAVE_IOPS_MKDIR_IDMAP)
+ static int
+-zpl_snapdir_mkdir(struct mnt_idmap *user_ns, struct inode *dip,
++zpl_snapdir_mkdir(zidmap_t *user_ns, struct inode *dip,
+     struct dentry *dentry, umode_t mode)
+ #elif defined(HAVE_IOPS_MKDIR_DENTRY)
+ static struct dentry *
+-zpl_snapdir_mkdir(struct mnt_idmap *user_ns, struct inode *dip,
++zpl_snapdir_mkdir(zidmap_t *user_ns, struct inode *dip,
+     struct dentry *dentry, umode_t mode)
+ #else
+ static int
+@@ -416,7 +416,7 @@ zpl_snapdir_mkdir(struct inode *dip, struct dentry *dentry, umode_t mode)
+  */
+ static int
+ #ifdef HAVE_IDMAP_IOPS_GETATTR
+-zpl_snapdir_getattr_impl(struct mnt_idmap *user_ns,
++zpl_snapdir_getattr_impl(zidmap_t *user_ns,
+     const struct path *path, struct kstat *stat, u32 request_mask,
+     unsigned int query_flags)
+ #elif defined(HAVE_USERNS_IOPS_GETATTR)
+@@ -566,7 +566,7 @@ zpl_shares_getattr_impl(struct user_namespace *user_ns,
+     const struct path *path, struct kstat *stat, u32 request_mask,
+     unsigned int query_flags)
+ #elif defined(HAVE_IDMAP_IOPS_GETATTR)
+-zpl_shares_getattr_impl(struct mnt_idmap *user_ns,
++zpl_shares_getattr_impl(zidmap_t *user_ns,
+     const struct path *path, struct kstat *stat, u32 request_mask,
+     unsigned int query_flags)
+ #else
+diff --git a/module/os/linux/zfs/zpl_inode.c b/module/os/linux/zfs/zpl_inode.c
+index 1157378741..0a6a1807cd 100644
+--- a/module/os/linux/zfs/zpl_inode.c
++++ b/module/os/linux/zfs/zpl_inode.c
+@@ -169,10 +169,10 @@ static int
+ zpl_create(struct user_namespace *user_ns, struct inode *dir,
+     struct dentry *dentry, umode_t mode, bool flag)
+ #elif defined(HAVE_IOPS_CREATE_NO_FLAG_ARG)
+-zpl_create(struct mnt_idmap *user_ns, struct inode *dir,
++zpl_create(zidmap_t *user_ns, struct inode *dir,
+     struct dentry *dentry, umode_t mode)
+ #elif defined(HAVE_IOPS_CREATE_IDMAP)
+-zpl_create(struct mnt_idmap *user_ns, struct inode *dir,
++zpl_create(zidmap_t *user_ns, struct inode *dir,
+     struct dentry *dentry, umode_t mode, bool flag)
+ #else
+ zpl_create(struct inode *dir, struct dentry *dentry, umode_t mode, bool flag)
+@@ -225,7 +225,7 @@ static int
+ zpl_mknod(struct user_namespace *user_ns, struct inode *dir,
+     struct dentry *dentry, umode_t mode,
+ #elif defined(HAVE_IOPS_MKNOD_IDMAP)
+-zpl_mknod(struct mnt_idmap *user_ns, struct inode *dir,
++zpl_mknod(zidmap_t *user_ns, struct inode *dir,
+     struct dentry *dentry, umode_t mode,
+ #else
+ zpl_mknod(struct inode *dir, struct dentry *dentry, umode_t mode,
+@@ -284,7 +284,7 @@ zpl_mknod(struct inode *dir, struct dentry *dentry, umode_t mode,
+ 
+ static int
+ #ifdef HAVE_TMPFILE_IDMAP
+-zpl_tmpfile(struct mnt_idmap *userns, struct inode *dir,
++zpl_tmpfile(zidmap_t *userns, struct inode *dir,
+     struct file *file, umode_t mode)
+ #elif !defined(HAVE_TMPFILE_DENTRY)
+ zpl_tmpfile(struct user_namespace *userns, struct inode *dir,
+@@ -383,11 +383,11 @@ zpl_mkdir(struct user_namespace *user_ns, struct inode *dir,
+     struct dentry *dentry, umode_t mode)
+ #elif defined(HAVE_IOPS_MKDIR_IDMAP)
+ static int
+-zpl_mkdir(struct mnt_idmap *user_ns, struct inode *dir,
++zpl_mkdir(zidmap_t *user_ns, struct inode *dir,
+     struct dentry *dentry, umode_t mode)
+ #elif defined(HAVE_IOPS_MKDIR_DENTRY)
+ static struct dentry *
+-zpl_mkdir(struct mnt_idmap *user_ns, struct inode *dir,
++zpl_mkdir(zidmap_t *user_ns, struct inode *dir,
+     struct dentry *dentry, umode_t mode)
+ #else
+ static int
+@@ -475,7 +475,7 @@ zpl_getattr_impl(struct user_namespace *user_ns,
+     const struct path *path, struct kstat *stat, u32 request_mask,
+     unsigned int query_flags)
+ #elif defined(HAVE_IDMAP_IOPS_GETATTR)
+-zpl_getattr_impl(struct mnt_idmap *user_ns,
++zpl_getattr_impl(zidmap_t *user_ns,
+     const struct path *path, struct kstat *stat, u32 request_mask,
+     unsigned int query_flags)
+ #else
+@@ -576,7 +576,7 @@ static int
+ zpl_setattr(struct user_namespace *user_ns, struct dentry *dentry,
+     struct iattr *ia)
+ #elif defined(HAVE_IDMAP_IOPS_SETATTR)
+-zpl_setattr(struct mnt_idmap *user_ns, struct dentry *dentry,
++zpl_setattr(zidmap_t *user_ns, struct dentry *dentry,
+     struct iattr *ia)
+ #else
+ zpl_setattr(struct dentry *dentry, struct iattr *ia)
+@@ -650,7 +650,7 @@ zpl_rename(struct user_namespace *user_ns, struct inode *sdip,
+     struct dentry *sdentry, struct inode *tdip, struct dentry *tdentry,
+     unsigned int rflags)
+ #elif defined(HAVE_IOPS_RENAME_IDMAP)
+-zpl_rename(struct mnt_idmap *user_ns, struct inode *sdip,
++zpl_rename(zidmap_t *user_ns, struct inode *sdip,
+     struct dentry *sdentry, struct inode *tdip, struct dentry *tdentry,
+     unsigned int rflags)
+ #else
+@@ -694,7 +694,7 @@ static int
+ zpl_symlink(struct user_namespace *user_ns, struct inode *dir,
+     struct dentry *dentry, const char *name)
+ #elif defined(HAVE_IOPS_SYMLINK_IDMAP)
+-zpl_symlink(struct mnt_idmap *user_ns, struct inode *dir,
++zpl_symlink(zidmap_t *user_ns, struct inode *dir,
+     struct dentry *dentry, const char *name)
+ #else
+ zpl_symlink(struct inode *dir, struct dentry *dentry, const char *name)
+diff --git a/module/os/linux/zfs/zpl_xattr.c b/module/os/linux/zfs/zpl_xattr.c
+index d93282db81..28b7a07b48 100644
+--- a/module/os/linux/zfs/zpl_xattr.c
++++ b/module/os/linux/zfs/zpl_xattr.c
+@@ -1041,7 +1041,7 @@ int
+ zpl_set_acl(struct user_namespace *userns, struct inode *ip,
+     struct posix_acl *acl, int type)
+ #elif defined(HAVE_SET_ACL_IDMAP_DENTRY)
+-zpl_set_acl(struct mnt_idmap *userns, struct dentry *dentry,
++zpl_set_acl(zidmap_t *userns, struct dentry *dentry,
+     struct posix_acl *acl, int type)
+ #elif defined(HAVE_SET_ACL_USERNS_DENTRY_ARG2)
+ zpl_set_acl(struct user_namespace *userns, struct dentry *dentry,
+-- 
+2.55.0
+
