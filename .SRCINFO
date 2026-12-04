@@ -1,6 +1,6 @@
 pkgbase = owlshot-bin
 	pkgdesc = Wayland screenshot picker for mango and niri: freeze every output, pick a region, window or monitor, then save, copy or annotate (prebuilt)
-	pkgver = 0.4.0
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://somegit.dev/Owlibou/owlshot
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = owlshot-bin
 	provides = owlshot
 	conflicts = owlshot
 	options = !debug
-	source = https://somegit.dev/Owlibou/owlshot/releases/download/v0.4.0/owlshot-0.4.0-x86_64-linux.tar.gz
-	b2sums = 1415f35c6432c3923ab75ae9f1949875c625a2046636e30eb3c9f424d68936f8f63c138f5d78ee0391ba5ac4c9a2c1d006dc84b3ab3748f429f19ad3d5ca41c7
+	source = https://somegit.dev/Owlibou/owlshot/releases/download/v0.5.0/owlshot-0.5.0-x86_64-linux.tar.gz
+	b2sums = 8a95423d25d9b2226de363989f66192f9cc96034ed49d74c52655e9cc639f030d4682934a62896a8ee691ef36981d507c604f9931b9ee4e0bb36ba0403e456d4
 
 pkgname = owlshot-bin
