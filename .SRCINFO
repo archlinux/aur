@@ -1,6 +1,6 @@
 pkgbase = flymd
 	pkgdesc = A 7MB high-performance Markdown note tool
-	pkgver = 1.4.3
+	pkgver = 1.4.5
 	pkgrel = 1
 	url = https://github.com/flyhunterl/flymd
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = flymd
 	depends = gtk3
 	depends = libsoup3
 	depends = webkit2gtk-4.1
-	source = flymd-1.4.3.tar.gz::https://github.com/flyhunterl/flymd/archive/refs/tags/v1.4.3.tar.gz
-	sha256sums = a5bb28210676e08e3260a3c093d244a6af8f5cd53b58287e39844b1045088c0d
+	source = flymd-1.4.5.tar.gz::https://github.com/flyhunterl/flymd/archive/refs/tags/v1.4.5.tar.gz
+	sha256sums = 2f57334566abba87a8632408653fc59084705eb405fe564a55a11c0bb082e3a5
 
 pkgname = flymd
