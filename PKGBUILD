@@ -11,8 +11,8 @@
 # 所以补丁二进制装在自己的目录，由脚本事后覆盖。
 
 pkgname=dwproton-azur-patch
-pkgver=11.0_17
-pkgrel=2
+pkgver=11.0_18
+pkgrel=1
 pkgdesc='Wine driver overlay for dwproton: lets Azur Promilia mj_sdk (Qt/CEF) windows render and take input under Wine'
 arch=('x86_64')
 url='https://github.com/suluoMISS/dwproton-11.0-17-azur'

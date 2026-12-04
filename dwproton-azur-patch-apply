@@ -17,7 +17,7 @@ set -euo pipefail
 TOOL="${DWPROTON_TOOL:-/usr/share/steam/compatibilitytools.d/dwproton}"
 SRC="${DWPROTON_AZUR_SRC:-/usr/share/dwproton-azur-patch}"
 STATE="${DWPROTON_AZUR_STATE:-/var/lib/dwproton-azur-patch}"
-EXPECT="${DWPROTON_AZUR_EXPECT:-dwproton-11.0-17}"
+EXPECT="${DWPROTON_AZUR_EXPECT:-dwproton-11.0-18}"
 FILES=(win32u.so winex11.so)
 
 QUIET=0

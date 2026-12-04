@@ -58,7 +58,7 @@ sudo pacman -R dwproton-azur-patch
 ## 版本不匹配时
 
 驱动和 Wine 内部结构强耦合，所以 `apply` 会核对 `dwproton/version`
-里是否有 `dwproton-11.0-17`：
+里是否有 `dwproton-11.0-18`：
 
 - 匹配 → 覆盖
 - 不匹配 → **不覆盖**，只打印提示。此时 dwproton-bin 大概是升级了，
