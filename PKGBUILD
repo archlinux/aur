@@ -1,7 +1,7 @@
 # Maintainer: mapleafgo <mapleafgo at 163 dot com>
 pkgname=singcast
 epoch=1
-pkgver=1.3.1
+pkgver=1.3.2
 pkgrel=1
 pkgdesc="A clash GUI client based on Flutter"
 arch=('x86_64' 'aarch64')
@@ -37,11 +37,11 @@ package() {
   install -Dm644 "singcast.desktop" "${pkgdir}/usr/share/applications/singcast.desktop"
 }
 
-sha256sums_x86_64=('6520988f357bfce9b809433160066f38ab8ab09f696434a439b4710e3e6e5f8b'
+sha256sums_x86_64=('439d3a2fac8d1f9086e39ef758928695c234427143e251ceaa46a362ce28887d'
                    '0ba2701f7a7dd7f883014b4bcd585b8ccbdfddeced56e45ab55067c43cbe8d3e'
                    '289d9ffd1ea9b24928bea1a0936d9a1125e7f3d9e2d7341e353ce5c42d405f09'
                    '671ce4bf94e3c8e4c97b07610cf40e2fbf36bd27d80b76063708d7ad644f1268')
-sha256sums_aarch64=('d3eafae1ac1662945d8f1de920b86c098aa8b550b4cbc7f31cf62ba7cba40d3e'
+sha256sums_aarch64=('d97fd1a85fbea5963a260b7e2203164e15e130c245dc9882230b380790000732'
                     '0ba2701f7a7dd7f883014b4bcd585b8ccbdfddeced56e45ab55067c43cbe8d3e'
                     '289d9ffd1ea9b24928bea1a0936d9a1125e7f3d9e2d7341e353ce5c42d405f09'
                     '671ce4bf94e3c8e4c97b07610cf40e2fbf36bd27d80b76063708d7ad644f1268')
