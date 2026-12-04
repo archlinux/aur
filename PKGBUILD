@@ -7,7 +7,7 @@ _execname=(ctg{,x})
 pkgname=${_appname}-bin
 pkgdesc="A modern git based age-encrypted secrets manager for teams"
 
-pkgver=0.9.3
+pkgver=0.10.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -32,11 +32,11 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}-APACHE::${_ghurlraw}/LICENSE-APACHE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_barch[0]}-${_gitversion}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_barch[1]}-${_gitversion}.tar.gz")
-sha256sums=('0b6693f0453c890474b398430806abca310d1c064a00b46d9992dccfc1efbd81'
+sha256sums=('74a376dde0712ce9ce86f981ab0bd7dd7ad6045c10d62dbf20d3f482703151a2'
             'f23c6fdb2a5fb41913a9509586ac4c350ffc5f804183c0fae4bacba60b5a8ad1'
             '0d8ae3957a7b90ee4ecec8e790da237d70a500abf6b0b1ac08d4d85e964f1b76')
-sha256sums_x86_64=('89ac12b8b04a05fe76453f1514571c1bda8d6f61eea4a0fabe365d923d11197a')
-sha256sums_aarch64=('21b5de76c12a6ef040e9f3661fac005798b01460537bab1b6e58c7cc304f0a38')
+sha256sums_x86_64=('5cb45170eb230c7e8c4656a93cc4842aba1234516678dfed1b7df1d28a6f003e')
+sha256sums_aarch64=('08f742b345208d54ec91865f6a695509d7de6ab6cc82a9c53c7f13354d9df6e8')
 
 
 package() {
