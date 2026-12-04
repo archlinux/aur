@@ -1,0 +1,33 @@
+pkgbase = ouromail-git
+	pkgdesc = OuroMail: mail, calendar, contacts and tasks (MailCraft with Ouro theme, offline proofing, and Outlook signature import — rolling ouromail/main)
+	pkgver = 0.14.0.r3630.gef803521
+	pkgrel = 1
+	url = https://github.com/Moins-Technologies-Inc/OuroMail
+	arch = x86_64
+	license = MIT
+	license = Apache-2.0
+	makedepends = cargo
+	makedepends = git
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = curl
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = libglvnd
+	optdepends = wayland: run natively on a Wayland compositor
+	optdepends = libx11: run on X11
+	optdepends = libxcursor: cursor themes on X11
+	optdepends = libxi: input events on X11
+	optdepends = xdg-utils: open attachments and links with the desktop opener
+	optdepends = xdg-desktop-portal: native file dialogs and desktop integration
+	optdepends = java-runtime>=17: local LanguageTool grammar proofreading server
+	optdepends = hunspell: offline spell-check dictionaries (with a language pack such as hunspell-en_us)
+	provides = ouromail
+	conflicts = ouromail
+	options = !lto
+	options = !debug
+	source = ouromail::git+https://github.com/Moins-Technologies-Inc/OuroMail.git#branch=ouromail/main
+	sha512sums = SKIP
+
+pkgname = ouromail-git
