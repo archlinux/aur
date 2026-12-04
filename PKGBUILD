@@ -1,7 +1,7 @@
 pkgname=rustxo
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
-pkgdesc="Fast-paced Tic Tac Toe game written in Rust"
+pkgdesc="RustXO - a fast-paced tic tac toe game written in Rust"
 arch=('x86_64')
 url="https://github.com/Real-Yash/rustxo"
 license=('MIT')
@@ -21,6 +21,9 @@ package() {
     install -Dm755 target/release/rustxo \
         "$pkgdir/usr/bin/rustxo"
 
-    install -Dm644 tic-tac-toe-reactor.desktop \
+    install -Dm644 rustxo.desktop \
         "$pkgdir/usr/share/applications/rustxo.desktop"
+
+    install -Dm644 resources/rustxo.svg \
+        "$pkgdir/usr/share/icons/hicolor/scalable/apps/rustxo.svg"
 }
