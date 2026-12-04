@@ -38,14 +38,17 @@ _archive="flash-linear-attention-${pkgver}"
 source=(
     "$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
     'no-pip-split-validation.py'
+    'optional-hub-kernels.patch'
 )
 sha256sums=(
     '37db727866b9d9375a976d14afa1bab33a6dd6bd9d65b4737a80d7fefb8063e1'
     '72acc3da18c34853e19311511307cb17636e68aec812b5efeeb4b649d3d95c15'
+    '3bbb3cefcaa1f4e2baccbee2a0c1de1585b1a5ca46346381e4a167fd3c6e6510'
 )
 
 prepare() {
     cd "$srcdir/${_archive}"
+    patch -Np1 --fuzz=0 -i "$srcdir/optional-hub-kernels.patch"
     # Upstream's split-package generator invokes PEP 517 isolation by default.
     # Use Arch's packaged build backend and build only wheels, fully offline.
     sed -i 's/"-m", "build", str/"-m", "build", "--no-isolation", "--wheel", str/g' \

@@ -25,7 +25,9 @@ pkgbase = python-flash-linear-attention
 	optdepends = python-pytest: test extra
 	source = python-flash-linear-attention-0.6.1.tar.gz::https://github.com/fla-org/flash-linear-attention/archive/refs/tags/v0.6.1.tar.gz
 	source = no-pip-split-validation.py
+	source = optional-hub-kernels.patch
 	sha256sums = 37db727866b9d9375a976d14afa1bab33a6dd6bd9d65b4737a80d7fefb8063e1
 	sha256sums = 72acc3da18c34853e19311511307cb17636e68aec812b5efeeb4b649d3d95c15
+	sha256sums = 3bbb3cefcaa1f4e2baccbee2a0c1de1585b1a5ca46346381e4a167fd3c6e6510
 
 pkgname = python-flash-linear-attention
