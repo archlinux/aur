@@ -1,6 +1,6 @@
 pkgbase = voltius-git
 	pkgdesc = Local-first SSH/SFTP/Serial client with E2EE sync, plugins, and no account required (main branch)
-	pkgver = 0.89.0.r0.gb8183b5
+	pkgver = 0.90.1.r0.g5a7396e
 	pkgrel = 1
 	url = https://github.com/VoltiusApp/voltius
 	arch = x86_64
