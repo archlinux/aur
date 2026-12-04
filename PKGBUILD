@@ -1,6 +1,6 @@
 # Maintainer: user14923929 <user14923929@users.noreply.github.com>
 pkgname=xiaomi-region-detector
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Detect the firmware region of a Xiaomi device from its build number (CLI)"
 arch=('any')
@@ -10,7 +10,7 @@ depends=('python')
 makedepends=('python-build' 'python-installer' 'python-hatchling')
 optdepends=('android-tools: read the build number from a device with "xrd useadb"')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('cade1f8eb5a524455cc2adae2d55cd5c2daf08ffa9afd64dedcdc56a72dea496')
+sha256sums=('8404cd08b1767b9eaba202d4bc97b1067f388772bab3c2592983b01141439798')
 
 build() {
     cd "XiaomiRegionDetector-$pkgver/cli"
