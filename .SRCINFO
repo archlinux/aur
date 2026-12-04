@@ -1,19 +1,19 @@
 pkgbase = sticker-convert
 	pkgdesc = Convert (animated) stickers to/from WhatsApp, Telegram, Signal, Line, Kakao, Naver Band, OGQ, Viber, Discord, iMessage, Mastodon, Misskey. Written in Python.
-	pkgver = 2.21.0.3
-	pkgrel = 2
+	pkgver = 2.22.0.0
+	pkgrel = 1
 	url = https://github.com/laggykiller/sticker-convert
 	arch = x86_64
 	arch = aarch64
 	license = GPLv2
 	options = !strip
-	source_x86_64 = sticker-convert-linux-x86_64-2.21.0.3.zip::https://github.com/laggykiller/sticker-convert/releases/download/v2.21.0.3/sticker-convert-linux-x86_64.zip
-	source_x86_64 = sticker-convert-2.21.0.3-LICENSE::https://raw.githubusercontent.com/laggykiller/sticker-convert/v2.21.0.3/LICENSE
-	sha256sums_x86_64 = 85ffa1c6faa1037e022d67d0a204ecd2f7044504a5c0ded035bcfb36ef413892
+	source_x86_64 = sticker-convert-linux-x86_64-2.22.0.0.zip::https://github.com/laggykiller/sticker-convert/releases/download/v2.22.0.0/sticker-convert-linux-x86_64.zip
+	source_x86_64 = sticker-convert-2.22.0.0-LICENSE::https://raw.githubusercontent.com/laggykiller/sticker-convert/v2.22.0.0/LICENSE
+	sha256sums_x86_64 = cc3ce9dc5e8221c38c576fc2b445fa7f2fc3cca3cf8fd6e83118892db3b460c3
 	sha256sums_x86_64 = 8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643
-	source_aarch64 = sticker-convert-linux-aarch64-2.21.0.3.zip::https://github.com/laggykiller/sticker-convert/releases/download/v2.21.0.3/sticker-convert-linux-aarch64.zip
-	source_aarch64 = sticker-convert-2.21.0.3-LICENSE::https://raw.githubusercontent.com/laggykiller/sticker-convert/v2.21.0.3/LICENSE
-	sha256sums_aarch64 = a194c72e56a5bad9e653020096f1e41247fe77e70789ebb4bffde0e0c1760348
+	source_aarch64 = sticker-convert-linux-aarch64-2.22.0.0.zip::https://github.com/laggykiller/sticker-convert/releases/download/v2.22.0.0/sticker-convert-linux-aarch64.zip
+	source_aarch64 = sticker-convert-2.22.0.0-LICENSE::https://raw.githubusercontent.com/laggykiller/sticker-convert/v2.22.0.0/LICENSE
+	sha256sums_aarch64 = 4fe89a2a2bd5c0d138756f31048a64aa4234eabcb79fe90d5aaa4c58cac52b7f
 	sha256sums_aarch64 = 8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643
 
 pkgname = sticker-convert
