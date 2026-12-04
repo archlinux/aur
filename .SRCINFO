@@ -1,6 +1,6 @@
 pkgbase = barklarm-bin
 	pkgdesc = Displays the status of projects as an item in the tray menu bar.
-	pkgver = 4.1.1
+	pkgver = 4.1.2
 	pkgrel = 1
 	url = https://www.barklarm.com
 	arch = aarch64
@@ -12,9 +12,9 @@ pkgbase = barklarm-bin
 	depends = openssl-3
 	depends = libayatana-indicator
 	depends = libappindicator
-	provides = barklarm=4.1.1
+	provides = barklarm=4.1.2
 	conflicts = barklarm
-	source = barklarm-4.1.1-x86_64.deb::https://github.com/alvarolorentedev/barklarm-app/releases/download/v4.1.1/Barklarm_4.1.1_amd64.deb
-	sha256sums = a07f1aced9b02a601ed1aa7804050b65b1d0b43472afab2babbb0b0af490d55f
+	source = barklarm-4.1.2-x86_64.deb::https://github.com/alvarolorentedev/barklarm-app/releases/download/v4.1.2/Barklarm_4.1.2_amd64.deb
+	sha256sums = bb46306f6d7eb0881b464807d82879154d03065deefb54f402ea8e557f0512e8
 
 pkgname = barklarm-bin
