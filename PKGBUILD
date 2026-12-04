@@ -3,15 +3,15 @@
 # Source: https://github.com/jmelahman/pkgbuilds
 
 pkgname=dockerfilegraph
-pkgver=0.21.0
-pkgrel=3
+pkgver=0.21.1
+pkgrel=1
 pkgdesc="Visualize your multi-stage Dockerfiles"
 arch=('x86_64' 'aarch64')
 url="https://github.com/patrickhoefler/dockerfilegraph"
 license=('MIT')
 depends=('glibc')
 makedepends=('go' 'git')
-_commit='45dee19aaecc20ac50179a5f44659dd00883230d'
+_commit='e5603bcf3a5cefd23c1387a6bc12e205bea8c60b'
 source=("git+https://github.com/patrickhoefler/dockerfilegraph.git#commit=$_commit")
 sha256sums=('SKIP')
 
