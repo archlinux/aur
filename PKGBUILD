@@ -1,12 +1,12 @@
 # Maintainer: alcubierre-drive
 pkgname=files2clip
 pkgrel=1
-pkgver=r3.d596234
-pkgdesc="A simple daemon that consumes files in a directory and pastes them to clipboard"
+pkgver=r6.9506342
+pkgdesc="A simple daemon that consumes files in a directory and pastes them to wl clipboard"
 arch=('any')
 url="https://github.com/alcubierre-drive/files2clip"
 license=('GPL')
-depends=('gtk3')
+depends=('wayland' 'fuse3')
 makedepends=('gcc' 'make')
 source=("git+http://github.com/alcubierre-drive/${pkgname}.git")
 md5sums=('SKIP')
@@ -24,7 +24,10 @@ prepare() {
 
 build() {
     cd "${srcdir}/${pkgname}"
-    make
+    mkdir -p build
+    cd build
+    meson setup --reconfigure ..
+    ninja
 }
 
 check() {
@@ -33,5 +36,6 @@ check() {
 
 package() {
     cd "${srcdir}/${pkgname}"
-    PREFIX="$pkgdir/" make install
+    mkdir -p "$pkgdir/usr/bin"
+    cp "${srcdir}/${pkgname}/build/files2clip" "$pkgdir/usr/bin/"
 }
