@@ -1,19 +1,20 @@
 pkgbase = jello-bin
 	pkgdesc = CLI tool to filter JSON and JSON Lines data with Python syntax. (Similar to jq)
-	pkgver = 1.6.1
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://github.com/kellyjonbrazil/jello
 	arch = aarch64
 	arch = x86_64
 	license = MIT
 	depends = glibc
-	provides = jello=1.6.1
+	depends = python>=3.11
+	provides = jello=2.0.0
 	conflicts = jello
-	source = LICENSE-1.6.1::https://raw.githubusercontent.com/kellyjonbrazil/jello/v1.6.1/LICENSE
+	source = LICENSE-2.0.0::https://raw.githubusercontent.com/kellyjonbrazil/jello/v2.0.0/LICENSE
 	sha256sums = 1a404c97debd32c80005736bd368078ccc8f858c8ebafa2576b0c3919afb92c4
-	source_aarch64 = jello-1.6.1-aarch64.deb::https://github.com/kellyjonbrazil/jello/releases/download/v1.6.1/jello_1.6.1-1_arm64.deb
+	source_aarch64 = jello-2.0.0-aarch64.deb::https://github.com/kellyjonbrazil/jello/releases/download/v2.0.0/jello_2.0.0-1_arm64.deb
 	sha256sums_aarch64 = a7a644251c3cece2d1585aee4f9db452245a9b13c8530fc1701907145e8c6fb9
-	source_x86_64 = jello-1.6.1-x86_64.deb::https://github.com/kellyjonbrazil/jello/releases/download/v1.6.1/jello_1.6.1-1_amd64.deb
+	source_x86_64 = jello-2.0.0-x86_64.deb::https://github.com/kellyjonbrazil/jello/releases/download/v2.0.0/jello_2.0.0-1_amd64.deb
 	sha256sums_x86_64 = cf5043f276d3d0858df0afd42961cfc77a8cbf1e9342c5ad1ca952b3115f07fd
 
 pkgname = jello-bin
