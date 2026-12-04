@@ -1,6 +1,6 @@
 pkgbase = metamod-source-dev
 	pkgdesc = Metamod:Source, a plugin loader for Source engine game servers (development builds)
-	pkgver = 2.0.0.1491
+	pkgver = 2.0.0.1494
 	pkgrel = 1
 	url = https://www.metamodsource.net
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = metamod-source-dev
 	makedepends = git
 	makedepends = hl2sdk
 	makedepends = python
-	source = git+https://github.com/alliedmodders/metamod-source.git#tag=2.0.0.1491
+	source = git+https://github.com/alliedmodders/metamod-source.git#tag=2.0.0.1494
 	source = git+https://github.com/alliedmodders/amtl.git
 	source = git+https://github.com/alliedmodders/hl2sdk-manifests.git
 	source = git+https://github.com/Kenzzer/KHook.git
@@ -19,7 +19,7 @@ pkgbase = metamod-source-dev
 	source = git+https://github.com/zyantific/zycore-c.git
 	source = loader-test-khook.patch
 	source = source-sdk.txt
-	sha512sums = 574c7d585e847007f57c03a0dcfb37d8f053acb26a49067156767a93290d63325ee6c231050507cb0a202ff0c8af6f9c7fa7fc90f8baf08527fd5cb27414db60
+	sha512sums = 6a21d12aad7b7cfb272c57677527b62660cd26e13d4f28304338ed74ef613e1af48826f59d82dd81ae3bf026a35f829d96f3101580b1c340dc993b019d5db926
 	sha512sums = SKIP
 	sha512sums = SKIP
 	sha512sums = SKIP
@@ -28,7 +28,7 @@ pkgbase = metamod-source-dev
 	sha512sums = SKIP
 	sha512sums = a32501433e60802869ad970419ea1f73ba7af90aa6825299576184e6e43f06858a51727291a837129553af078354e150cb1265a85aa4528772ae018d21666e61
 	sha512sums = f427709e7137dd0249070ffa3aedaf9c04b434172d56d8d453ada2d0c439c2b31a9c82551da5c993468fc286edba756d86073268894394ba5190fc1475ca09b3
-	b2sums = b26613a7ab96339d1bd8c4a96bb58f8b2c59f92a7991e938aff576f1a96fb3d77290781c2ad6f11f15b885631cb5752a247cb0d55bd16f6baffa1e7d7322114a
+	b2sums = ac84b49b586cf49f63af7b904bfa0c89b2e772ec13f9c357b8f35418c5d7d4b4f9596b64500de809453686f4a6b3b363293869184bb34e9642e08b23014b07c2
 	b2sums = SKIP
 	b2sums = SKIP
 	b2sums = SKIP
