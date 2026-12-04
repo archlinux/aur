@@ -1,0 +1,31 @@
+pkgbase = uscreen-bin
+	pkgdesc = Use an Android tablet as a USB second display and graphics tablet (prebuilt binary)
+	pkgver = 1.2.17
+	pkgrel = 1
+	url = https://github.com/majmichu1/UScreen
+	install = uscreen.install
+	arch = x86_64
+	license = MIT
+	license = LGPL-2.1-or-later
+	depends = android-tools
+	depends = evdi-dkms
+	depends = ffmpeg
+	depends = gcc-libs
+	depends = glibc
+	depends = hicolor-icon-theme
+	optdepends = libkscreen: automatic display placement on KDE Plasma
+	optdepends = hyprland: automatic display placement on Hyprland
+	optdepends = xorg-xrandr: display placement on X11
+	provides = uscreen=1.2.17
+	conflicts = uscreen
+	options = !strip
+	source = LICENSE
+	source = THIRD_PARTY_LICENSES.md
+	source = uscreen.install
+	sha256sums = a56b3410502afc790faa75e4d430147bd35a3dda330129efd9ac4a798c6d308c
+	sha256sums = b89ee6d19024a833f48d8d156d898e0ff21e1da1c20c81e5a06449e4fe2a4bcb
+	sha256sums = c4161ce032b2bd02eb4bd19132b0c5ea1502fd96a426ba40d4c6bed6d515f2e0
+	source_x86_64 = uscreen-1.2.17-linux-x86_64.tar.gz::https://github.com/majmichu1/UScreen/releases/download/v1.2.17/uscreen-1.2.17-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 6f35e4c3d1782497fd1984bdd55e36c4fb2edbbc664a33365b094d87d50e4ded
+
+pkgname = uscreen-bin
