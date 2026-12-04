@@ -1,15 +1,15 @@
 pkgbase = mockoon-bin
 	pkgdesc = Mockoon is the easiest and quickest way to run mock APIs locally.
-	pkgver = 9.10.0
+	pkgver = 9.11.0
 	pkgrel = 1
 	url = https://mockoon.com/
 	arch = x86_64
 	arch = aarch64
 	groups = base-devel
 	license = MIT
-	source_x86_64 = https://github.com/mockoon/mockoon/releases/download/v9.10.0/mockoon-9.10.0.amd64.deb
-	md5sums_x86_64 = 14b241848808dc18e5c9081cbd9aabc7
-	source_aarch64 = https://github.com/mockoon/mockoon/releases/download/v9.10.0/mockoon-9.10.0.arm64.deb
-	md5sums_aarch64 = 76ac4f5d9606dc8180e1056326074081
+	source_x86_64 = https://github.com/mockoon/mockoon/releases/download/v9.11.0/mockoon-9.11.0.amd64.deb
+	md5sums_x86_64 = 4c0a38a78586aa96a81b179b9a293e24
+	source_aarch64 = https://github.com/mockoon/mockoon/releases/download/v9.11.0/mockoon-9.11.0.arm64.deb
+	md5sums_aarch64 = be3ef1ec405524fa6f02057e8b1fbed7
 
 pkgname = mockoon-bin

@@ -1,7 +1,7 @@
 # Maintainer: Lukas Spiss <lukas.spiss@outlook.de>
 
 pkgname=mockoon-bin
-pkgver=9.10.0
+pkgver=9.11.0
 pkgrel=1
 pkgdesc="Mockoon is the easiest and quickest way to run mock APIs locally."
 arch=('x86_64' 'aarch64')
@@ -9,10 +9,10 @@ url="https://mockoon.com/"
 license=('MIT')
 groups=('base-devel')
 depends=()
-source_x86_64=('https://github.com/mockoon/mockoon/releases/download/v9.10.0/mockoon-9.10.0.amd64.deb')
-source_aarch64=('https://github.com/mockoon/mockoon/releases/download/v9.10.0/mockoon-9.10.0.arm64.deb')
-md5sums_x86_64=('14b241848808dc18e5c9081cbd9aabc7')
-md5sums_aarch64=('76ac4f5d9606dc8180e1056326074081')
+source_x86_64=('https://github.com/mockoon/mockoon/releases/download/v9.11.0/mockoon-9.11.0.amd64.deb')
+source_aarch64=('https://github.com/mockoon/mockoon/releases/download/v9.11.0/mockoon-9.11.0.arm64.deb')
+md5sums_x86_64=('4c0a38a78586aa96a81b179b9a293e24')
+md5sums_aarch64=('be3ef1ec405524fa6f02057e8b1fbed7')
 
 package() {
 	install -dm755 "${pkgdir}"/usr/bin/
