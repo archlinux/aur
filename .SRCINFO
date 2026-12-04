@@ -1,6 +1,6 @@
 pkgbase = baken-bin
 	pkgdesc = Bake'n Deck - Rekordbox to CDJ prep toolkit: loudness gain, Key+BPM playlist sort, and CDJ-safe MP3 transcode
-	pkgver = 4.16.0
+	pkgver = 4.17.0
 	pkgrel = 1
 	url = https://github.com/M-Igashi/baken
 	arch = x86_64
@@ -13,13 +13,13 @@ pkgbase = baken-bin
 	conflicts = baken
 	conflicts = headroom
 	replaces = headroom
-	source = LICENSE-4.16.0::https://raw.githubusercontent.com/M-Igashi/baken/v4.16.0/LICENSE
-	source = README-4.16.0.md::https://raw.githubusercontent.com/M-Igashi/baken/v4.16.0/README.md
+	source = LICENSE-4.17.0::https://raw.githubusercontent.com/M-Igashi/baken/v4.17.0/LICENSE
+	source = README-4.17.0.md::https://raw.githubusercontent.com/M-Igashi/baken/v4.17.0/README.md
 	sha256sums = 08e71ca36a425ca384c0c028fa9ee04f2de6caceee94ba539cb0f9c7715e6e89
 	sha256sums = 4839c49420d6cc753b94a10b4c9ed3034bc661cee9af01f26d0b8dffb9e0e9bd
-	source_x86_64 = baken-x86_64-4.16.0.tgz::https://github.com/M-Igashi/baken/releases/download/v4.16.0/baken-v4.16.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = d34440ad5561d37c5102e28c099a022720488b66678f1aa04a10aed14e80b148
-	source_aarch64 = baken-aarch64-4.16.0.tgz::https://github.com/M-Igashi/baken/releases/download/v4.16.0/baken-v4.16.0-linux-aarch64.tar.gz
-	sha256sums_aarch64 = c898ac75720b6585a5c448521dbf52bcbe6f02d434b530a8bd67b29738fc47b5
+	source_x86_64 = baken-x86_64-4.17.0.tgz::https://github.com/M-Igashi/baken/releases/download/v4.17.0/baken-v4.17.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = cc7a6dfd1565b26a544753c3c4b754234bf697c81dab20a9540c9dafd8a2f913
+	source_aarch64 = baken-aarch64-4.17.0.tgz::https://github.com/M-Igashi/baken/releases/download/v4.17.0/baken-v4.17.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = c9acdd59bf2bc7ec696afbd3d4f87bc791dae20755ba5324b58e92c5fcef77f2
 
 pkgname = baken-bin
