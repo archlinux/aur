@@ -1,10 +1,10 @@
 # Maintainer: Remy Huang <me@remya.top>
 pkgname=remya-core-bin
-_app_id=remya_core
-_upstream_ver=0.3.0
-pkgver=0.3.0
-pkgrel=1
 pkgdesc="Shared Remya daemon, updater and CLI"
+_app_id=remya_core
+_upstream_ver=0.4.0
+pkgver=0.4.0
+pkgrel=1
 arch=('x86_64')
 url="https://github.com/remyhuang03/remya-core"
 license=('LicenseRef-PolyForm-Noncommercial-1.0.0')
@@ -12,24 +12,22 @@ depends=(
   'networkmanager'
   'bluez'
   'libpulse'
+  'ddcutil'
   'pipewire'
   'gstreamer'
   'gst-plugins-base-libs'
   'polkit'
   'pacman-contrib'
   'sqlite'
+  'fontconfig'
   'glibc'
   'gcc-libs'
 )
-provides=("remya-core=${pkgver}")
-conflicts=('remya-core' 'remya-core-git')
 options=('!strip')
 install=remya-core.install
-source=("${_app_id}-${_upstream_ver}-linux-x86_64.tar.zst::${url}/releases/download/v${_upstream_ver}/${_app_id}-${_upstream_ver}-linux-x86_64.tar.zst")
-sha256sums=('320768b14008989921a604a42136274e87d7793cd2d6f2e1eb735a4ad604b491')
 
 package() {
-  cd "${srcdir}/${_app_id}-${_upstream_ver}-linux-x86_64"
+  cd "${srcdir}/${_srcdir}"
 
   install -d "${pkgdir}/usr/lib/remya-core" "${pkgdir}/usr/bin"
   install -m755 target/release/{remyad,remya-core-update,remya} "${pkgdir}/usr/lib/remya-core/"
@@ -58,3 +56,9 @@ EOF
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
   install -Dm644 assets/licenses/rust-dependencies.txt "${pkgdir}/usr/share/licenses/${pkgname}/rust-dependencies.txt"
 }
+
+provides=("remya-core=${pkgver}")
+conflicts=('remya-core' 'remya-core-git')
+source=("${_app_id}-${_upstream_ver}-linux-x86_64.tar.zst::${url}/releases/download/v${_upstream_ver}/${_app_id}-${_upstream_ver}-linux-x86_64.tar.zst")
+sha256sums=('25e7652cbc0f6f7a3d6af1d303cd04df37407995ff7000f71e2a4168f8d1f3f4')
+_srcdir="${_app_id}-${_upstream_ver}-linux-x86_64"

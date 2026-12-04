@@ -1,6 +1,6 @@
 pkgbase = remya-core-bin
 	pkgdesc = Shared Remya daemon, updater and CLI
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/remyhuang03/remya-core
 	install = remya-core.install
@@ -9,19 +9,21 @@ pkgbase = remya-core-bin
 	depends = networkmanager
 	depends = bluez
 	depends = libpulse
+	depends = ddcutil
 	depends = pipewire
 	depends = gstreamer
 	depends = gst-plugins-base-libs
 	depends = polkit
 	depends = pacman-contrib
 	depends = sqlite
+	depends = fontconfig
 	depends = glibc
 	depends = gcc-libs
-	provides = remya-core=0.3.0
+	provides = remya-core=0.4.0
 	conflicts = remya-core
 	conflicts = remya-core-git
 	options = !strip
-	source = remya_core-0.3.0-linux-x86_64.tar.zst::https://github.com/remyhuang03/remya-core/releases/download/v0.3.0/remya_core-0.3.0-linux-x86_64.tar.zst
-	sha256sums = 320768b14008989921a604a42136274e87d7793cd2d6f2e1eb735a4ad604b491
+	source = remya_core-0.4.0-linux-x86_64.tar.zst::https://github.com/remyhuang03/remya-core/releases/download/v0.4.0/remya_core-0.4.0-linux-x86_64.tar.zst
+	sha256sums = 25e7652cbc0f6f7a3d6af1d303cd04df37407995ff7000f71e2a4168f8d1f3f4
 
 pkgname = remya-core-bin
