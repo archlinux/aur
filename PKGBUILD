@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=voiceblender-bin
-pkgver=1.0.1
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Programmable voice AI platform with SIP and WebRTC call control"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/voiceblender_v${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/voiceblender_v${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('6acba8c75957185f92a7e12a9eca3ba5d4cbc9599b026b25b97c21c723c764bc')
-sha256sums_aarch64=('f5ac66001a6de83060fbcbda1e6c824f240ba0add45b0440c5b80215b5ff9d37')
+sha256sums_x86_64=('0bc2b51f49d21462265df4167b562637466f0997aa544fcfaf6ebf0b162295bc')
+sha256sums_aarch64=('3f5c47993ddc2a3d7bcc208e28a12107b30aaca68a5f9a5a9e0cc0da30ea435f')
 
 package() {
   install -Dm755 "voiceblender" "${pkgdir}/usr/bin/voiceblender"
