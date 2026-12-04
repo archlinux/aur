@@ -1,18 +1,19 @@
 pkgbase = avda-bin
 	pkgdesc = A desktop app for viewing one-time passwords generated from Aegis Authenticator backups.
-	pkgver = 1.15.6
+	pkgver = 1.15.7
 	pkgrel = 1
 	url = https://github.com/Sammy-T/avda
 	arch = x86_64
 	license = GPL-3.0-only
 	makedepends = gendesk
+	makedepends = imagemagick
 	depends = webkit2gtk-4.1
 	depends = gtk3
 	provides = avda
 	conflicts = avda
-	source = avda-1.15.6.zip::https://github.com/Sammy-T/avda/releases/download/v1.15.6/avda_linux.zip
-	source = avda-1.15.6.png::https://raw.githubusercontent.com/Sammy-T/avda/v1.15.6/build/appicon.png
-	sha256sums = a662db4004b27b8a825e5af89eaa97283a469adae353576e629ba868d03ba6a1
+	source = avda-1.15.7.zip::https://github.com/Sammy-T/avda/releases/download/v1.15.7/avda_linux.zip
+	source = avda-1.15.7.png::https://raw.githubusercontent.com/Sammy-T/avda/v1.15.7/build/appicon.png
+	sha256sums = 10859d887dd2fa8afdaf88144d80173bed64b1c831fce7e6f9982f67dac6e753
 	sha256sums = e83f71b586a1e3aaff6e91877a290433c49c40ff4dea526fd35ea1bc887b452b
 
 pkgname = avda-bin
