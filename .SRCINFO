@@ -1,6 +1,6 @@
 pkgbase = lunar-client
 	pkgdesc = PvP modpack for all modern versions of Minecraft
-	pkgver = 3.7.17
+	pkgver = 3.8.4
 	pkgrel = 1
 	url = https://lunarclient.com
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = lunar-client
 	depends = xorg-xrandr
 	options = !strip
 	options = !debug
-	source = https://launcherupdates.lunarclientcdn.com/Lunar%20Client-3.7.17-ow.AppImage
-	sha256sums = 4d298f99de13941c37f044623c02687d59ad52cbcedb7eab5d5b297db1937470
+	source = https://launcherupdates.lunarclientcdn.com/Lunar%20Client-3.8.4-ow.AppImage
+	sha256sums = a823a78e31a513f4f1e810a5f96517d74785c4572d4d591f00cc61e74b9b6b0b
 
 pkgname = lunar-client
