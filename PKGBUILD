@@ -1,45 +1,92 @@
-# Maintainer: paperbenni <paperbenni@gmail.com>
-if [ -e /tmp/instanttheme ]; then
-  echo "theme override found"
-  THEME=$(cat /tmp/instanttheme)
-else
-  THEME=manjaro
-fi
-
+# Maintainer: instantOS <hello@instantos.io>
 pkgname=instantwm
-
-_pkgname=instantwm-git
-pkgver=202005271719
+pkgver=0.10.0
 pkgrel=1
-pkgdesc="window manager for instantOS"
-url="https://github.com/instantos/instantwm"
-arch=('any')
+epoch=1
+pkgdesc="A tiling window manager for X11 and Wayland"
+arch=('x86_64')
+url="https://instantos.io"
 license=('MIT')
-options=(zipman)
-depends=('libx11' 'libxinerama' 'libxft')
-makedepends=('git')
-provides=('instantwm')
-conflicts=('instantwm')
-
-source=("$_pkgname::git+https://github.com/instantOS/instantWM.git")
-md5sums=("SKIP")
-
-pkgver() {
-  cd $_pkgname
-  echo "$(date '+%Y%m%d%H%M')"
-}
-
-prepare() {
-  cd $_pkgname
-}
+depends=(
+    'bash'
+    'gcc-libs'
+    'glibc'
+    'libx11'
+    'libxcb'
+    'libxkbcommon'
+    'libxcursor'
+    'libxinerama'
+    'libxrandr'
+    'libxss'
+    'libxtst'
+    'libxfixes'
+    'libxdamage'
+    'libxcomposite'
+    'libxrender'
+    'libxft'
+    'libxi'
+    'libxres'
+    'libxvmc'
+    'libxxf86vm'
+    'libxt'
+    'libxmu'
+    'libxpm'
+    'libxaw'
+    'fontconfig'
+    'freetype2'
+    'libdrm'
+    'mesa'
+    'wayland'
+    'libinput'
+    'seatd'
+    'libglvnd'
+    'libevdev'
+    'libwacom'
+    'dbus'
+    'systemd'
+    'xorg-setxkbmap'
+    'xdg-desktop-portal-wlr'
+)
+optdepends=('instantmenu: global shortcut approval and configuration dialogs' 'xdg-desktop-portal: application global shortcuts')
+makedepends=(
+    'rust'
+    'cargo'
+    'cmake'
+    'git'
+    'pkgconf'
+)
+source=("$pkgname-$pkgver.tar.gz::https://github.com/instantOS/instantWM/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('07ab219afec9e343e3253eb2e13b0050d6d4411763d2673a4cf4a013a386faf6')
+options=('!lto')
 
 build() {
-  cd $_pkgname
-  make X11INC=/usr/include/X11 X11LIB=/usr/lib/X11
+    cd "instantWM-$pkgver"
+    cargo build --release --locked
 }
 
 package() {
-  cd $_pkgname
-  make PREFIX=/usr DESTDIR="$pkgdir" install
-  install -m644 -D LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    cd "instantWM-$pkgver"
+
+    # Binaries
+    install -Dm755 target/release/instantwm "$pkgdir/usr/bin/instantwm"
+    install -Dm755 target/release/instantwmctl "$pkgdir/usr/bin/instantwmctl"
+
+    # License
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+
+    # X11 session
+    install -Dm755 scripts/startinstantos "$pkgdir/usr/bin/startinstantos"
+    install -Dm644 utils/instantwm-x11.desktop "$pkgdir/usr/share/xsessions/instantwm.desktop"
+
+    # Wayland session
+    install -Dm644 utils/instantwm-wayland.desktop "$pkgdir/usr/share/wayland-sessions/instantwm-wayland.desktop"
+
+    # Wayland debug session
+    install -Dm644 utils/instantwm-wayland-debug.desktop "$pkgdir/usr/share/wayland-sessions/instantwm-debug.desktop"
+    install -Dm755 scripts/instantwm-debug.sh "$pkgdir/usr/bin/instantwm-debug"
+
+    # Portal routing for Wayland screen sharing/screenshot support
+    install -Dm644 resources/instantwm-portals.conf "$pkgdir/usr/share/xdg-desktop-portal/instantwm-portals.conf"
+    install -Dm644 resources/instantwm.portal "$pkgdir/usr/share/xdg-desktop-portal/portals/instantwm.portal"
+    install -Dm644 resources/instantwm-session.target "$pkgdir/usr/lib/systemd/user/instantwm-session.target"
 }
