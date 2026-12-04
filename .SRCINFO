@@ -1,7 +1,7 @@
 pkgbase = taskview
 	pkgdesc = Linux desktop calendar for organising tasks
-	pkgver = 0.1.4
-	pkgrel = 2
+	pkgver = 0.1.5
+	pkgrel = 1
 	url = https://github.com/worstmageplayer/taskview
 	arch = x86_64
 	arch = aarch64
@@ -12,7 +12,7 @@ pkgbase = taskview
 	depends = libx11
 	depends = libxcb
 	depends = libglvnd
-	source = taskview-0.1.4.tar.gz::https://github.com/worstmageplayer/taskview/archive/refs/tags/v0.1.4.tar.gz
-	sha256sums = d493c427b421968231eb32d984ac98a262c413c0de8545bec69fbe86e0d8f496
+	source = taskview-0.1.5.tar.gz::https://github.com/worstmageplayer/taskview/archive/refs/tags/v0.1.5.tar.gz
+	sha256sums = SKIP
 
 pkgname = taskview

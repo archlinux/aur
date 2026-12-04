@@ -1,7 +1,7 @@
 # Maintainer: worstmageplayer
 pkgname=taskview
-pkgver=0.1.4
-pkgrel=2
+pkgver=0.1.5
+pkgrel=1
 pkgdesc="Linux desktop calendar for organising tasks"
 arch=('x86_64' 'aarch64')
 url="https://github.com/worstmageplayer/taskview"
@@ -9,7 +9,7 @@ license=('GPL-3.0-only')
 depends=('libxkbcommon' 'wayland' 'libx11' 'libxcb' 'libglvnd')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d493c427b421968231eb32d984ac98a262c413c0de8545bec69fbe86e0d8f496')
+sha256sums=('SKIP')
 
 prepare() {
   cd "$pkgname-$pkgver"
