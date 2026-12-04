@@ -1,6 +1,6 @@
 pkgname=ibus-areca-bin
 _pkgname=ibus-areca
-pkgver=0.1.23
+pkgver=0.1.25
 pkgrel=1
 pkgdesc='Areca Vietnamese input method for IBus using the Bamboo engine'
 arch=('x86_64')
@@ -24,7 +24,7 @@ depends=(
 )
 source=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-$pkgrel-x86_64.pkg.tar.zst")
 noextract=("$_pkgname-$pkgver-$pkgrel-x86_64.pkg.tar.zst")
-sha256sums=('9918bd1afcbe14654eb38fc60c8e6966f0afc6323fa824050352a695bd19d583')
+sha256sums=('57cae65ce891d4a40bf83502bd77f22184e5d884f7c854c86acd2c08929ea941')
 options=(!debug !strip)
 
 package() {
