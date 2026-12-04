@@ -12,8 +12,8 @@ depends=('webkit2gtk-4.1' 'libxml2-legacy' 'libbsd' 'gtk3' 'zlib' 'wayland' 'lib
     'gst-plugins-base' 'gst-plugins-good' 'gst-libav' 'dbus' 'libsoup3')
 
 source=("${_url_source}/pool/main/a/anycubicslicernext/AnycubicSlicerNext_linux-v2.0.0.7-20261126040754.deb"
-    "https://archive.ubuntu.com/ubuntu/pool/main/i/icu/libicu74_74.2-1ubuntu3.1_amd64.deb"
-    "https://archive.ubuntu.com/ubuntu/pool/main/libs/libselinux/libselinux1_3.5-2ubuntu2.1_amd64.deb"
+    "https://archive.ubuntu.com/ubuntu/pool/main/i/icu/libicu74_74.2-1ubuntu3_amd64.deb"
+    "https://archive.ubuntu.com/ubuntu/pool/main/libs/libselinux/libselinux1_3.5-2ubuntu2_amd64.deb"
     "AnycubicSlicerNext.sh"
     "acnext-workbench-fix.c"
     "acnext-login-render-fix.c")
@@ -21,8 +21,8 @@ source=("${_url_source}/pool/main/a/anycubicslicernext/AnycubicSlicerNext_linux-
 noextract=("${source[@]##*/}")
 
 sha256sums=('fd6c63718b6dc8aee080562f5697e47570fb6b36db1bd703620a7ddae69713a2'
-    'c9a70989678660eed9a1e904c74fa043da8bec8e2036856fc16e31ced79b04f8'
-    '6abaa6c26f46ef17764c4a753e0e84de1cdadde5634fd2987621fdc617988d19'
+    'd29c97a21a3e3254731cfac186e4d4e611e5e67d2c9a0430f6acfbd9acaefa2e'
+    'c0fe6dfac61d458f3e65c4a2bf6a920030a97d2429e33d0b405a8c4a63ef2864'
     '70fd1e49504f375c6e0712c5feaa89fc719b4fd8d898b57628a6815db3de5530'
     '2f0f4a7183f4f261478ab86edfa0ab5ca497f6f47665674ddf4196b0c125df3c'
     'fb4b335f9c416ef28f3bad608e7b7ed057e29831f707751bc39d8a793e387832')
@@ -39,14 +39,14 @@ prepare() {
     [ -d libicu74 ] && rm -r libicu74
     mkdir libicu74
     pushd libicu74
-    ar x ../libicu74_*
+    ar x ../libicu74_74.2-1ubuntu3_amd64.deb
     bsdtar -xf data.tar.zst
     popd
 
     [ -d libselinux1 ] && rm -r libselinux1
     mkdir libselinux1
     pushd libselinux1
-    ar x ../libselinux1_*
+    ar x ../libselinux1_3.5-2ubuntu2_amd64.deb
     bsdtar -xf data.tar.zst
     popd
 }
