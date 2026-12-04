@@ -1,7 +1,7 @@
 # Maintainer: padctl maintainers
 # pkgver/pkgrel/sha256sums: sed-overwritten by .github/workflows/release.yml — local edits have no effect.
 pkgname=padctl-bin
-pkgver=0.1.31
+pkgver=0.1.32
 pkgrel=1
 pkgdesc="HID gamepad daemon — declarative TOML device config, uinput output (prebuilt musl binary)"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ _baseurl="${url}/releases/download/v${pkgver}"
 
 source_x86_64=("padctl-v${pkgver}-x86_64-linux-musl.tar.gz::${_baseurl}/padctl-v${pkgver}-x86_64-linux-musl.tar.gz")
 source_aarch64=("padctl-v${pkgver}-aarch64-linux-musl.tar.gz::${_baseurl}/padctl-v${pkgver}-aarch64-linux-musl.tar.gz")
-sha256sums_x86_64=('e7484a6c4d47a07cc55ad3c321dbe6c5c17d14d377f972396664dd2daa56d36a')
-sha256sums_aarch64=('ba27b8d4e94fc91e88cb101ae6a3def01ac823225e8e4d495bdea3d9c56aec2a')
+sha256sums_x86_64=('6ab5048671187beb604b965d146543734ddc6ed7ea54366736e2e4095e9eb68d')
+sha256sums_aarch64=('72c71d88aa72e4fecb2b1699009ddae029101a17ced967d5cce014fb5421e632')
 
 package() {
     local _arch
