@@ -1,6 +1,6 @@
 pkgbase = appimagetool-git
 	pkgdesc = Low-level tool to generate an AppImage from an existing AppDir
-	pkgver = r65.cb01153
+	pkgver = r89.11d54c9
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/AppImage/appimagetool
@@ -12,15 +12,16 @@ pkgbase = appimagetool-git
 	makedepends = cmake>=3.21
 	makedepends = git
 	depends = curl
-	depends = gcc-libs
 	depends = glib2
 	depends = glibc
 	depends = gpgme
 	depends = hicolor-icon-theme
+	depends = libgcc
 	depends = libgcrypt
+	depends = libstdc++
 	depends = squashfs-tools
 	optdepends = zsync: for binary delta updates
-	provides = appimagetool
+	provides = appimagetool=r89.11d54c9
 	conflicts = appimagetool
 	source = appimagetool::git+https://github.com/AppImage/appimagetool.git
 	sha256sums = SKIP
