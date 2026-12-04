@@ -3,7 +3,7 @@
 
 pkgname=lceda-pro-bin
 _pkgname=lceda-pro
-pkgver=4.1.123
+pkgver=4.1.126
 pkgrel=1
 pkgdesc="免费、专业、强大的国产PCB设计工具"
 arch=("x86_64" "aarch64")
@@ -19,10 +19,14 @@ source=("$pkgname.install")
 source_x86_64=("$_pkgname-x86_64-$pkgver.zip::https://image.lceda.cn/files/lceda-pro-linux-x64-$pkgver.zip")
 source_aarch64=("$_pkgname-aarch64-$pkgver.zip::https://image.lceda.cn/files/lceda-pro-linux-arm64-$pkgver.zip")
 sha256sums=('afba3c6712227a37c08783b3cc1a97ae71e90dc2f575409213d2773372220697')
-sha256sums_x86_64=('8528e56cec0ad2462c1d09811237a5722de74d47b3a96f1a5f0410367f57eabe')
-sha256sums_aarch64=('021dd9496c0e6f672c469beedeb9eb0b898a48b2c541bee037ad2d766c9e0c51')
+sha256sums_x86_64=('0ccfe1ba4f23b4dd8359ab51506cb1b51953660075cdb5ec8d5f2ebf582412b5')
+sha256sums_aarch64=('7ba20e780381c16aac6d1ddb953950da10bc9094dd5ceb8edeae7d44b6601ef5')
 
 package() {
+    if [ -f "$srcdir/$_pkgname.xml" ]; then
+        install -Dm644 "$srcdir/$_pkgname.xml" "$pkgdir/usr/share/mime/packages/$_pkgname.xml"
+    fi
+
     cd "$srcdir/$_pkgname"
     if [ -f "EasyEDA-Distribution-License.txt" ]; then
         install -Dm644 "EasyEDA-Distribution-License.txt" "$pkgdir/usr/share/licenses/$pkgname/EasyEDA-DLA.txt"
@@ -43,11 +47,13 @@ package() {
     local _icon
     for _icon in 16 32 64 128 256 512; do
         if [ -f "icon/icon_${_icon}x${_icon}.png" ]; then
-            install -Dm644 "icon/icon_${_icon}x${_icon}.png"                            "$pkgdir/usr/share/icons/hicolor/${_icon}x${_icon}/apps/$_pkgname.png"
+            install -Dm644 "icon/icon_${_icon}x${_icon}.png" \
+                "$pkgdir/usr/share/icons/hicolor/${_icon}x${_icon}/apps/$_pkgname.png"
         fi
     done
     if [ -f "icon/icon_512x512@2x.png" ]; then
-        install -Dm644 "icon/icon_512x512@2x.png"                        "$pkgdir/usr/share/icons/hicolor/1024x1024/apps/$_pkgname.png"
+        install -Dm644 "icon/icon_512x512@2x.png" \
+            "$pkgdir/usr/share/icons/hicolor/1024x1024/apps/$_pkgname.png"
     fi
 
     # desktop entry
@@ -66,7 +72,7 @@ GenericName=嘉立创EDA(专业版)
 Icon=$_pkgname
 Name=嘉立创EDA(专业版)
 Type=Application
-MimeType=application/eprj;application/eprj2;application/eprj3;
+MimeType=application/eprj;application/eprj2;application/eprj3;application/epro;application/epro2;
 DESKTOP_EOF
     fi
 
@@ -77,8 +83,16 @@ DESKTOP_EOF
     if [ -f "$pkgdir/opt/$_pkgname/chrome_crashpad_handler" ]; then
         chmod 755 "$pkgdir/opt/$_pkgname/chrome_crashpad_handler"
     fi
+    if [ -f "$pkgdir/opt/$_pkgname/chrome-sandbox" ]; then
+        chmod 755 "$pkgdir/opt/$_pkgname/chrome-sandbox"
+    fi
 
-    # soft link
+    # launcher: bundled Electron sandbox is incompatible with current
+    # kernel/Wayland, so disable Chromium sandbox
     install -dm755 "$pkgdir/usr/bin"
-    ln -s "/opt/$_pkgname/$_pkgname" "$pkgdir/usr/bin/$_pkgname"
+    cat > "$pkgdir/usr/bin/$_pkgname" << EOF
+#!/bin/sh
+exec /opt/$_pkgname/$_pkgname --no-sandbox "\$@"
+EOF
+    chmod 755 "$pkgdir/usr/bin/$_pkgname"
 }
