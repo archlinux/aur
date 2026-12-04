@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=chronytop-bin
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc="TUI for chrony NTP time server monitoring"
 arch=('x86_64' 'aarch64' 'armv7h' 'i686' 'riscv64')
@@ -23,11 +23,11 @@ source_armv7h=("${pkgname}-${pkgver}-armv7h::${_dl}/chronytop-linux-arm")
 source_i686=("${pkgname}-${pkgver}-i686::${_dl}/chronytop-linux-386")
 source_riscv64=("${pkgname}-${pkgver}-riscv64::${_dl}/chronytop-linux-riscv64")
 sha256sums=('bef1e846bdaac81614dda7bbedfa7bb2c1a2f177536aa0b4700deb38966efc90')
-sha256sums_x86_64=('809d886bb61c0a3deed40bafeee3d492348c0020312f09ccbcc030f1c98b2b5b')
-sha256sums_aarch64=('c3bd11b49b3302a263fab54e3b76bdefd62008f92a47bcee2d369ae21602e96c')
-sha256sums_armv7h=('2b6593586e884c5a6d497931fbcc19efd2a67c177fe68e7fbf31a47d5f7b32c6')
-sha256sums_i686=('b43700002e84bc78845121152a94b1c8cf288b0ae5af0556f118f9f9b450323a')
-sha256sums_riscv64=('d3f90cb30069c7b7c240df3949d123afb5cd53d981e02009c74bcbd2fe05b36c')
+sha256sums_x86_64=('3bdede43bcedd0f5904dfa8b3d3c054d5fc91fd0b4992e1ae881f48471cad343')
+sha256sums_aarch64=('a03b336dcca03eae5789f36a25443a145a21ddcb7f698db04f0498e2c846d026')
+sha256sums_armv7h=('e6deeb8af14a3703d947a35e3c7882e1a760121cd1872471ac481359c473adc4')
+sha256sums_i686=('58405d335f6a1a9c2aeb9d6159c2f788e1f4dbf3540885a4dbc2efa5620a64a7')
+sha256sums_riscv64=('25116e649996670a9bf048aea3d09a87da183fcc2f60814c8c4a715205fd47d1')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/chronytop"
