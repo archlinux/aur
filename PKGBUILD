@@ -1,8 +1,8 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=python-async-tkinter-loop
 _name=${pkgname#python-}
-pkgver=0.10.4
-pkgrel=3
+pkgver=0.10.5
+pkgrel=1
 epoch=1
 pkgdesc="Asynchronous mainloop implementation for tkinter."
 arch=('any')
@@ -31,7 +31,7 @@ optdepends=(
   'python-pillow'
 )
 source=("$_name-$pkgver.tar.gz::https://github.com/insolor/async-tkinter-loop/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('6e58ece5ad9b61aeca937bcbd643efd7e1af7ba7dabf57a84de1b387848a2793')
+sha256sums=('5d2fef4b053ba8171690cf1ac03f416f679e2b51c6e4214d149f85f605c25026')
 
 build() {
   cd "$_name-$pkgver"

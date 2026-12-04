@@ -1,7 +1,7 @@
 pkgbase = python-async-tkinter-loop
 	pkgdesc = Asynchronous mainloop implementation for tkinter.
-	pkgver = 0.10.4
-	pkgrel = 3
+	pkgver = 0.10.5
+	pkgrel = 1
 	epoch = 1
 	url = https://insolor.github.io/async-tkinter-loop
 	arch = any
@@ -20,7 +20,7 @@ pkgbase = python-async-tkinter-loop
 	optdepends = python-customtkinter
 	optdepends = python-httpx
 	optdepends = python-pillow
-	source = async-tkinter-loop-0.10.4.tar.gz::https://github.com/insolor/async-tkinter-loop/archive/refs/tags/0.10.4.tar.gz
-	sha256sums = 6e58ece5ad9b61aeca937bcbd643efd7e1af7ba7dabf57a84de1b387848a2793
+	source = async-tkinter-loop-0.10.5.tar.gz::https://github.com/insolor/async-tkinter-loop/archive/refs/tags/0.10.5.tar.gz
+	sha256sums = 5d2fef4b053ba8171690cf1ac03f416f679e2b51c6e4214d149f85f605c25026
 
 pkgname = python-async-tkinter-loop
