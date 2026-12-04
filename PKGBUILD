@@ -5,7 +5,7 @@
 #
 # **The release's own static musl archives**, for the two architectures stikk publishes.
 pkgname=stikk-bin
-pkgver=0.22.1
+pkgver=0.23.0
 pkgrel=1
 pkgdesc='A terminal UI for the prikk version control system (prebuilt, statically linked)'
 arch=('x86_64' 'aarch64')
@@ -23,8 +23,8 @@ options=('!strip' '!debug')
 source_x86_64=("https://github.com/prikk-vcs/stikk/releases/download/$pkgver/stikk-$pkgver-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("https://github.com/prikk-vcs/stikk/releases/download/$pkgver/stikk-$pkgver-aarch64-unknown-linux-musl.tar.gz")
 # From the release's own `.sha256` assets for this version.
-sha256sums_x86_64=('c86b9a47a0a4e2e52384dff3e3e59b8321f51b44c41208bb9f04fb0d5f820f0e')
-sha256sums_aarch64=('8bbfe535efb166dc48c33cdd31006b8c0583e711b60a9bc23d1e14b8d5c8dbb1')
+sha256sums_x86_64=('67b5fa22219afa909c46bc4f3b3537a077e7c07c9cd04711013a83e583bbe4ca')
+sha256sums_aarch64=('0ff8aafd9485ff15ba70e88be0680bdc744fe37cf4ed4e2e9cb55589f0cbf7cb')
 
 package() {
   cd "stikk-$pkgver-$CARCH-unknown-linux-musl"
