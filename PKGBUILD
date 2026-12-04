@@ -2,7 +2,7 @@
 # Builds standby from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-standby
 _app=standby
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Power and idle settings for Hyprland laptops: power profiles, charge limit, idle timers and lid"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ license=('MIT')
 depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'hyprland' 'hypridle' 'tlp' 'polkit')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('719b7bf935297ae7e7642f3ce5f82104135de24699459b251960a3afcc80da32')
+sha256sums=('445ea47b0daf6d25211dd883f4cd914119e0b4716abcf33b0cd8860d904886cd')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
