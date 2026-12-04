@@ -1,6 +1,6 @@
 pkgbase = merry-bin
 	pkgdesc = Lightweight terminal coding agent with a CLI and TUI
-	pkgver = 0.1.2
+	pkgver = 0.1.4
 	pkgrel = 1
 	url = https://github.com/locez/merry
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = merry-bin
 	provides = merry
 	conflicts = merry
 	options = !debug
-	source_x86_64 = merry-bin-0.1.2-x86_64.tar.gz::https://github.com/locez/merry/releases/download/v0.1.2/merry-v0.1.2-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = 35f541ca38bdb1eb07e4f2d0ced253b07922172468cff6e110bae5e3648918b7
-	source_aarch64 = merry-bin-0.1.2-aarch64.tar.gz::https://github.com/locez/merry/releases/download/v0.1.2/merry-v0.1.2-aarch64-unknown-linux-musl.tar.gz
-	sha256sums_aarch64 = a0f2ffd654f28aab286a191c61ea16c23975199943dcae86022e032993a78147
+	source_x86_64 = merry-bin-0.1.4-x86_64.tar.gz::https://github.com/locez/merry/releases/download/v0.1.4/merry-v0.1.4-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = b2e2a693f1e2184fee4aebb1473976f8719dcb731967181b35e55573ff3e4a54
+	source_aarch64 = merry-bin-0.1.4-aarch64.tar.gz::https://github.com/locez/merry/releases/download/v0.1.4/merry-v0.1.4-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = 8acc27601451a09dcd5430470c129d845494b8c434567db5d6083f0f3956e354
 
 pkgname = merry-bin
