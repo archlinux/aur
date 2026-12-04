@@ -1,6 +1,6 @@
 pkgbase = aish
 	pkgdesc = Empower the Shell to think. Evolve Operations.
-	pkgver = 1.1.1
+	pkgver = 1.1.2
 	pkgrel = 1
 	url = https://github.com/AI-Shell-Team/aish
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = aish
 	options = !lto
 	options = !debug
 	options = !strip
-	source = aish::git+https://github.com/AI-Shell-Team/aish.git#tag=v1.1.1
-	sha256sums = f5807cf035e7e8d0b0d3cf9064a86fc8e371cad5a154eec842f5ff33bb38b07e
+	source = aish::git+https://github.com/AI-Shell-Team/aish.git#tag=v1.1.2
+	sha256sums = acf1c9ac2e9232e1127be5a88880e6d4d30d418e6102ec042a0bc611eeae2eef
 
 pkgname = aish
