@@ -3,7 +3,7 @@
 # shellcheck shell=bash disable=SC2034,SC2148,SC2154,SC2164
 
 pkgname=marimo
-pkgver=0.26.0
+pkgver=0.26.1
 pkgrel=1
 pkgdesc="A reactive Python notebook that's reproducible, git-friendly, and deployable as scripts or apps"
 arch=(any)
@@ -79,7 +79,7 @@ optdepends=(
 
 # PyPI source release
 source=("https://files.pythonhosted.org/packages/source/${pkgname::1}/${pkgname}/${pkgname}-$pkgver.tar.gz")
-b2sums=('149138065b2048ac4b183176fd62dc1be7e039516f3267f0df4414c2c7260d5685e2b9e43d61704ba6271e1c084d74a98473c5d70de5fdbb66e15aebe2cb5815')
+b2sums=('eddc1f5027bbde29bb1e16a536242749d3525259b2620e73df7b81082a5b2a8008e3a036f063bd350418813d2e943601d669f6da8c5f04114564f46bc132fa76')
 
 build() {
     cd $pkgname-$pkgver
