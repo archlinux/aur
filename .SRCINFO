@@ -1,15 +1,15 @@
 pkgbase = viff-bin
 	pkgdesc = A lightweight, native Git client, with a read-only project browser, an English/Chinese interface, and optional AI-written commit messages.
-	pkgver = 0.4.9
+	pkgver = 0.4.11
 	pkgrel = 1
 	url = https://github.com/1lck/viff
 	arch = x86_64
 	license = MIT
 	depends = glibc
 	depends = hicolor-icon-theme
-	provides = viff=0.4.9
+	provides = viff=0.4.11
 	conflicts = viff
-	source = viff-0.4.9.deb::https://github.com/1lck/viff/releases/download/v0.4.9/viff-v0.4.9-linux-amd64.deb
-	sha256sums = 46e5b794224881ef0d9adf3620a346b82c795fe48bfc2c2b58663933d92ea4ca
+	source = viff-0.4.11.deb::https://github.com/1lck/viff/releases/download/v0.4.11/viff-v0.4.11-linux-amd64.deb
+	sha256sums = 2252da820f3b26639f7128fd41fb20aaf1af5e2e064e18cc6752e76136ee86d5
 
 pkgname = viff-bin
