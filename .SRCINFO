@@ -1,0 +1,18 @@
+pkgbase = exiflooter-bin
+	pkgdesc = Find geolocation data in image URLs and directories, with OpenStreetMap integration
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/aydinnyunus/exiflooter
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	depends = glibc
+	provides = exiflooter
+	conflicts = exiflooter
+	options = !debug
+	source_x86_64 = exiflooter-bin-1.0.0-x86_64.tar.gz::https://github.com/aydinnyunus/exiflooter/releases/download/v1.0.0/exifLooter_1.0.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 87f4c074542d87bc5c14f2be994f7af96bec71449609b6cfb2362bbada6bf160
+	source_aarch64 = exiflooter-bin-1.0.0-aarch64.tar.gz::https://github.com/aydinnyunus/exiflooter/releases/download/v1.0.0/exifLooter_1.0.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = cb6c1016c8525e8c5dc58e92c17e8ea364f751bee5813c8344693a3bddb2f1d6
+
+pkgname = exiflooter-bin
