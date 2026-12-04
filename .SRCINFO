@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-kn
 	pkgdesc = Kannada language pack for Firefox Nightly
-	pkgver = 163.0a1.20261203.124804
+	pkgver = 164.0a1.20261204.071355
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-kn
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-kn-163.0a1.20261203.124804.xpi
-	source = firefox-nightly-i18n-kn-163.0a1.20261203.124804.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-163.0a1.kn.langpack.xpi
-	sha256sums = f9269ad14e3b5dec5c8c9133d43bd08a0bf0a02ac7043978ed94691706febccd
+	noextract = firefox-nightly-i18n-kn-164.0a1.20261204.071355.xpi
+	source = firefox-nightly-i18n-kn-164.0a1.20261204.071355.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.kn.langpack.xpi
+	sha256sums = e4cbce9a550540044b1e22aab1902e82ecd3dd41cc4b4eeb880c8ad72a1b8954
 
 pkgname = firefox-nightly-i18n-kn
