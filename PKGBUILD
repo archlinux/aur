@@ -1,4 +1,4 @@
-# Maintainer: Cassidy Marble <cassidy@marble.sh>
+# Maintainer: Cassidy Marble <cassidy at marble dot sh>
 # shellcheck disable=SC2034,SC2154
 pkgname=lattice-ircd-bin
 pkgver=0.1.1
