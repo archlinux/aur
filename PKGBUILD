@@ -5,7 +5,10 @@ pkgname=('linux-mnt-reform-bin' 'linux-mnt-reform-bin-headers')
 pkgver=7.3.7.reform1
 pkgrel=1
 _base_kernel_version="${pkgver%%.reform*}"
-_kernver="${pkgver/.reform/-reform}"
+# The kernel always reports three numbers: 7.4 is 7.4.0.
+_kernbase="${_base_kernel_version}"
+[[ "$_kernbase" == *.*.* ]] || _kernbase+=".0"
+_kernver="${_kernbase}-reform${pkgver##*.reform}"
 arch=('aarch64' 'x86_64')
 url="https://github.com/cetola/mnt-build"
 license=('GPL-2.0-only')

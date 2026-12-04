@@ -21,7 +21,11 @@ def get_new_kernver(pkgbuild_path: Path) -> str:
     for line in pkgbuild_path.read_text().splitlines():
         if line.startswith("pkgver="):
             pkgver = line.split("=", 1)[1]
-            return pkgver.replace(".reform", "-reform", 1)
+            base, rev = pkgver.split(".reform", 1)
+            # Same as _kernver in the PKGBUILD: 7.4 is 7.4.0.
+            if base.count(".") == 1:
+                base += ".0"
+            return f"{base}-reform{rev}"
     raise ValueError("pkgver not found in PKGBUILD")
 
 
@@ -270,7 +274,7 @@ def update_shas(pkgbuild_path: Path) -> None:
 
     grouped, variables = parse_pkgbuild(pkgbuild_path)
 
-    for var in ('pkgver', 'pkgrel', '_kernver'):
+    for var in ('pkgver', 'pkgrel'):
         if var in variables:
             print(f"  {var} = {variables[var]}")
     print("=" * 70)
