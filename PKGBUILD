@@ -8,7 +8,7 @@
 
 pkgname=sope
 pkgver=5.12.14
-pkgrel=2
+pkgrel=3
 pkgdesc="Application server and libraries of SOGo, the groupware server"
 arch=(x86_64 aarch64)
 url="https://github.com/Alinto/$pkgname"
@@ -34,6 +34,20 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/SOPE-$pkgver.tar.gz")
 sha512sums=('734603bce3c63eeecf028419925a7e3baeab55392599ad6437dc04b97c2bb34a1ee6e6f44238bf203324d247119b88a194b11c508dd10fb884696eb96566c18f')
 b2sums=('4f209f54a54e8a2fc839e53dfd91586e5e98993c77b3c5cb68236a21ad87bf29d56df5cc9a0d53f83ecf054c3a13b82a2dba9343053329276f5bbed45d9a4b1d')
 
+prepare() {
+  cd "$pkgname-SOPE-$pkgver" || exit
+  # NGObjWeb's resources (Defaults.plist, without which sogod aborts) where NGObjWeb looks for them,
+  # Libraries/Resources/NGObjWeb in the GNUstep library folders: configure installs them into
+  # GNUSTEP_RESOURCES, which was that folder by default until gnustep-make 2.9.4, whose GNUstep.conf
+  # sets it to /usr/share
+  # upstream: none, still to be proposed
+  # shellcheck disable=SC2016
+  sed -i 's|"SOPE_NGOBJWEB=\\${GNUSTEP_RESOURCES}/NGObjWeb"|"SOPE_NGOBJWEB=\\${GNUSTEP_LIBRARY}/Libraries/Resources/NGObjWeb"|' \
+    configure
+  # shellcheck disable=SC2016
+  grep -qF 'SOPE_NGOBJWEB=\${GNUSTEP_LIBRARY}/Libraries/Resources/NGObjWeb' configure || exit
+}
+
 build() {
   cd "$pkgname-SOPE-$pkgver" || exit
   # Not autoconf, but a script of its own: no CFLAGS or prefix, it takes them from gnustep-make.
@@ -52,4 +66,6 @@ build() {
 package() {
   cd "$pkgname-SOPE-$pkgver" || exit
   make install DESTDIR="$pkgdir"
+  # Where NGObjWeb looks for its resources, see prepare()
+  [[ -f $pkgdir/usr/lib/GNUstep/Libraries/Resources/NGObjWeb/Defaults.plist ]] || exit
 }
