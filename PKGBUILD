@@ -2,7 +2,7 @@
 
 pkgname=plink2-bin
 _pkgname=plink2
-pkgver=2.0a7.15
+pkgver=2.0b2.20261130
 pkgrel=1
 pkgdesc="Whole-genome association analysis toolset for large-scale variant data"
 arch=('x86_64')
@@ -12,9 +12,9 @@ provides=("plink2=$pkgver")
 conflicts=('plink2')
 options=('!strip' '!debug')
 source=(
-  "https://s3.amazonaws.com/plink2-assets/alpha7/plink2_linux_x86_64_20261107.zip"
+  "https://s3.amazonaws.com/plink2-assets/plink2_linux_x86_64_20261130.zip"
 )
-sha256sums=('8f931c1f5147b53171530ce9f41e4fb1312e7d3e3729c9db7f81c5dd34bb4297')
+sha256sums=('8b591f23ddbf6fa6be207673ae14839f4987a4f3199775ee17fd6a28ddd47ab5')
 
 package() {
   install -Dm755 "${srcdir}/${_pkgname}" "${pkgdir}/usr/bin/${_pkgname}"
