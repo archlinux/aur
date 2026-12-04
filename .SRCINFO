@@ -1,0 +1,25 @@
+pkgbase = libmks
+	pkgdesc = Mouse, Keyboard and Screen widget library for the QEMU DBus display
+	pkgver = 1.0alpha.r285.g103803f
+	pkgrel = 1
+	url = https://gitlab.gnome.org/GNOME/libmks
+	arch = x86_64
+	license = LGPL-2.1-or-later
+	makedepends = git
+	makedepends = glib2-devel
+	makedepends = gobject-introspection
+	makedepends = meson
+	makedepends = vala
+	depends = cairo
+	depends = glib2
+	depends = glibc
+	depends = gst-plugins-base-libs
+	depends = gstreamer
+	depends = gtk4
+	depends = libdex
+	depends = libgcc
+	depends = vte4
+	source = git+https://gitlab.gnome.org/GNOME/libmks.git#branch=main
+	sha256sums = SKIP
+
+pkgname = libmks
