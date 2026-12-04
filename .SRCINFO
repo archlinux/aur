@@ -1,7 +1,7 @@
 pkgbase = redumper-gui-bin
 	pkgdesc = A cross-platform digital fidget spinner and GUI for redumper.
-	pkgver = 1.2.0
-	pkgrel = 2
+	pkgver = 1.2.1
+	pkgrel = 1
 	url = https://github.com/Deterous/Redumper-GUI
 	arch = x86_64
 	license = GPL-3.0
@@ -10,10 +10,10 @@ pkgbase = redumper-gui-bin
 	conflicts = redumper-bin
 	conflicts = redumper-git
 	conflicts = redumper
-	source = https://github.com/Deterous/Redumper-GUI/releases/download/v1.2.0/Redumper-GUI-Linux-x64.tar.gz
+	source = https://github.com/Deterous/Redumper-GUI/releases/download/v1.2.1/Redumper-GUI-Linux-x64.tar.gz
 	source = https://raw.githubusercontent.com/Deterous/Redumper-GUI/refs/heads/main/LICENSE
 	source = https://raw.githubusercontent.com/Deterous/Redumper-GUI/refs/heads/main/README.md
-	sha256sums = 4294dc640bf63883206ebbbaf8ec63d8ad4c846735148d33984842f13b57e645
+	sha256sums = 0339e78facae64b4019091c6e9d3a44f36fe9b0ac72dcdcc00726cca7f5e23ef
 	sha256sums = SKIP
 	sha256sums = SKIP
 
