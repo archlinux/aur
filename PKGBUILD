@@ -1,5 +1,5 @@
 pkgname=ngbrecomp-bin
-pkgver=1.0.8
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='Ninja Gaiden Black Recompiled, packaged from the official Linux AppImage'
 arch=('x86_64')
@@ -18,24 +18,17 @@ options=('!strip' '!debug')
 _appimage="ngbrecomp-$pkgver.AppImage"
 source=("$_appimage::$url/releases/download/v$pkgver/NinjaGaidenBlack-x86_64.AppImage")
 noextract=("$_appimage")
-sha256sums=('998909cee18b70c0da0eeb5017a7b77a23066fe1cb151fb9ea34337fb094cf7d')
+sha256sums=('955d47974bab7fe0220fb05470858915df67e884cf5a5074a6f7cdbde6994baf')
 
 prepare() {
   cd "$srcdir"
-  local elf_header section_start section_size section_count
-  elf_header=$(LC_ALL=C readelf --file-header "$_appimage") || return 1
-  section_start=$(awk '/Start of section headers:/ {print $5}' <<< "$elf_header")
-  section_size=$(awk '/Size of section headers:/ {print $5}' <<< "$elf_header")
-  section_count=$(awk '/Number of section headers:/ {print $5}' <<< "$elf_header")
-  if [[ ! $section_start =~ ^[1-9][0-9]*$ ||
-        ! $section_size =~ ^[1-9][0-9]*$ ||
-        ! $section_count =~ ^[1-9][0-9]*$ ]]; then
+  chmod +x "$_appimage"
+  local offset
+  offset=$("./$_appimage" --appimage-offset) || return 1
+  if [[ ! $offset =~ ^[1-9][0-9]*$ ]]; then
     error "Could not locate the SquashFS payload in $_appimage"
     return 1
   fi
-
-  # The Type 2 AppImage payload starts after the runtime's ELF section table.
-  local offset=$((section_start + section_size * section_count))
   unsquashfs -no-progress -offset "$offset" "$_appimage" \
     ninja-gaiden-black.desktop ninja-gaiden-black.png usr/share/licenses/NinjaGaidenBlack
 }
