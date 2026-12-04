@@ -1,6 +1,6 @@
 pkgbase = materialious-bin
 	pkgdesc = Modern material design for Invidious
-	pkgver = 1.18.36
+	pkgver = 1.19.6
 	pkgrel = 1
 	url = https://github.com/Materialious/Materialious
 	arch = x86_64
@@ -20,9 +20,9 @@ pkgbase = materialious-bin
 	provides = materialious
 	conflicts = materialious-git
 	options = !debug
-	source_x86_64 = materialious-1.18.36-x86_64.deb::https://github.com/Materialious/Materialious/releases/download/1.18.36/Materialious-linux-amd64.deb
-	sha256sums_x86_64 = 77f165d2fd813de58a2c68bf3e25de493dc922c55a2bfe55694658db7fcf474c
-	source_aarch64 = materialious-1.18.36-aarch64.deb::https://github.com/Materialious/Materialious/releases/download/1.18.36/Materialious-linux-arm64.deb
-	sha256sums_aarch64 = acd24903af33e65c060df754deec5364cd8eed3545482cfc66301a5c43ef0976
+	source_x86_64 = materialious-1.19.6-x86_64.deb::https://github.com/Materialious/Materialious/releases/download/1.19.6/Materialious-linux-amd64.deb
+	sha256sums_x86_64 = ce964947d4d12c72c14bc23998ffc4115cbe2a73e9ddb2ef64a527bb888551b5
+	source_aarch64 = materialious-1.19.6-aarch64.deb::https://github.com/Materialious/Materialious/releases/download/1.19.6/Materialious-linux-arm64.deb
+	sha256sums_aarch64 = 9b42fb762286ba44975d8f3662c30bffba1413478add7a2912fd9a4648d632c9
 
 pkgname = materialious-bin
