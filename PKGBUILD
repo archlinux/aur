@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=netcatty
 _pkgname=Netcatty
-pkgver=1.1.99
+pkgver=1.2.1
 _electronversion=45
 _nodeversion=24
 pkgrel=1
@@ -36,7 +36,7 @@ source=(
 	"${pkgname}.js"
 	"${pkgname}.sh"
 )
-sha256sums=('4635ae1b9ca774dcf2b4095fca9c0f33a03cce581b333cd4830146638ca6c2ba'
+sha256sums=('59157581cf92b2f41138afa03066b89900c75a6551565aa50102737df6053cda'
 			'4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
 			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_project_dir() {
