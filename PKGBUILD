@@ -12,7 +12,7 @@
 
 pkgname=dwproton-azur-patch
 pkgver=11.0_18
-pkgrel=1
+pkgrel=2
 pkgdesc='Wine driver overlay for dwproton: lets Azur Promilia mj_sdk (Qt/CEF) windows render and take input under Wine'
 arch=('x86_64')
 url='https://github.com/suluoMISS/dwproton-11.0-17-azur'
@@ -37,7 +37,7 @@ sha256sums=('35a191d9a244b511612eb5ef9535cee38fbdef8cfa66713b2adeae775954d22d'
             'eed519b1a76748f747fcae2f567c5bbd8cd9ae4300b92a2f7acefcfac5dd6ecc'
             'a04204e9514019b3576f5d675323fcfc1a4e443fa5de419e74a555e4b549a5a9'
             'e237fa56668030e928551ddd60f05df5fe957f75eab874bbd017e085ed722e7c'
-            '80f6c32534f04e3761f5e90a6ce0a062c381cb0ff6955bc4350babf4e6a5ed62'
+            'f68736271c470a5ddb18cbd1a77cb913f93d90647a1b1aa6249a81a63145500a'
             'c9c85de890d9f2abaf4ebec067543858e41e8dad1bcf70aa9b73d897688ef985'
             '4fdbaeb556f172f0284cebf0778f19d3c11baea4bbfa6f1b13368990e9d67d32')
 noextract=()
