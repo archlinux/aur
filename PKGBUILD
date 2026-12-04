@@ -1,6 +1,6 @@
 # Maintainer: Antony Kellermann <antony@aokellermann.dev>
 pkgname=nitro-bin
-pkgver=32.0.2
+pkgver=33.0.0
 pkgrel=1
 pkgdesc="An incredible, beautiful, and feature-rich GraphQL IDE"
 url="https://chillicream.com/products/nitro/"
@@ -8,7 +8,7 @@ arch=("x86_64")
 license=("custom:ChilliCreamLicense1.0")
 source=("https://cdn.chillicream.com/app/Nitro-$pkgver-linux-$CARCH.AppImage"
         "LICENSE")
-b2sums=("1b5d3626b4fbbd83f8a5e18f960fd8add052b00a142e2244b941c718dc45bea67b435ffe3dd830a9582f518d93e379a585ff1421c019c9658290cba084858cd2"
+b2sums=("eddfc956b1e301484bd25095901d379e66135841238609d948011291369c89187e76cfac501eb137d85c17a40b742bd2d6ea102e5bb4a50b27935e618b392b8f"
         "2de3f8321794c97dd62ba6b4ccae367fa101d90578675e89104f80dd74188eaf2f5fe2c70979e0d2717fe4599b74f32275c3d501272a80f0b47e8eeacc7fa8b9")
 options+=('!strip')
 
