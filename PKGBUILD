@@ -5,8 +5,8 @@
 
 _realname=cppwinrt
 pkgname=mingw-w64-${_realname}
-pkgver=3.0.260818.1
-_windows_rs_ver=73
+pkgver=3.1.261204.4
+_windows_rs_ver=101
 pkgrel=1
 arch=('any')
 pkgdesc='C++ language projection for Windows Runtime (WinRT) APIs (mingw-w64)'
@@ -16,13 +16,17 @@ depends=('mingw-w64-crt')
 makedepends=('mingw-w64-gcc' 'mingw-w64-cmake' 'mingw-w64-wine' 'ninja' 'git')
 source=("https://github.com/microsoft/cppwinrt/archive/${pkgver}/${_realname}-${pkgver}.tar.gz"
         "https://github.com/microsoft/windows-rs/archive/${_windows_rs_ver}/windows-rs-${_windows_rs_ver}.tar.gz")
-sha256sums=('082d4b4b0db1d258a449fe3eda1b394921420cfe21b1e03917b486972bfc2e6f'
-            'cfcba6fce91907a4fbcfb009f606e0c6868ab8f88816b40c1d5f182e8b269493')
+sha256sums=('4e782e4391f94bacfc9032b27c9bc54a109601c2bc08139072ad5cd69ab134e4'
+            '772c374c8f0874a76ea6d7705c7cfa3018bda571c689584ff1b2b997f2b7f8c0')
 options=(!buildflags staticlibs !strip !emptydirs)
 
 _architectures=('i686-w64-mingw32' 'x86_64-w64-mingw32')
 
 build() {
+  if [[ ! -d $XDG_RUNTIME_DIR ]]; then
+    export XDG_RUNTIME_DIR=$PWD/run
+    mkdir -p "$XDG_RUNTIME_DIR"
+  fi
   cd ${_realname}-${pkgver}
   for _arch in "${_architectures[@]}"; do
     mkdir -p "build-${_arch}" && pushd "build-${_arch}"
@@ -41,6 +45,8 @@ build() {
     # this build script cannot make use of that. Instead, one has to just point it to the metadata files
     # usually found under C:/Windows/System32/WinMetadata via the WIN_METADATA environment variable.
     input=()
+    echo "WIN_METADATA (needed by cppwinrt.exe): $WIN_METADATA"
+    echo "XDG_RUNTIME_DIR (needed by Wine to run cppwinrt.exe): $XDG_RUNTIME_DIR"
     if [[ -d $WIN_METADATA ]]; then
       ln -s "$WIN_METADATA" win-metadata
       input+=(-input win-metadata)
@@ -56,7 +62,7 @@ SPDX-FileCopyrightText: Copyright (c) Microsoft Corporation
 
 Generated using .winmd files from https://github.com/microsoft/windows-rs
 " > license.txt
-    ln -s "${srcdir}/windows-rs-${_windows_rs_ver}/crates/libs/bindgen/default" rust-metadata
+    ln -s "${srcdir}/windows-rs-${_windows_rs_ver}/crates/libs/default" rust-metadata
     input+=(-license license.txt -input rust-metadata)
 
     # generate headers using cppwinrt.exe
