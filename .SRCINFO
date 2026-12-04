@@ -1,6 +1,6 @@
 pkgbase = python-pipelex-tools
 	pkgdesc = Pipelex Tools as a Python library — MTHDS lint & format, importable as 'pipelex_tools'
-	pkgver = 0.8.1
+	pkgver = 0.8.2
 	pkgrel = 1
 	url = https://pypi.org/project/pipelex-tools-py/
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = python-pipelex-tools
 	makedepends = cargo
 	depends = glibc
 	depends = libgcc
-	source = https://files.pythonhosted.org/packages/source/p/pipelex_tools_py/pipelex_tools_py-0.8.1.tar.gz
-	sha256sums = e0e4d3d2d8b20a664720c847bef297ac5e9b92fac0073e5c293ae306e357fd7c
+	source = https://files.pythonhosted.org/packages/source/p/pipelex_tools_py/pipelex_tools_py-0.8.2.tar.gz
+	sha256sums = 41860e725445a68dfcf6ac80643e44164a6c2f297d978e67c3b16010a586e2a9
 
 pkgname = python-pipelex-tools
