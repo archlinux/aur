@@ -1,0 +1,26 @@
+pkgbase = cosmic-ext-applet-now-playing
+	pkgdesc = Now Playing applet for the COSMIC desktop
+	pkgver = 0.2.2
+	pkgrel = 1
+	url = https://github.com/cosmic-ext-orbit/cosmic-ext-applet-now-playing
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	checkdepends = appstream
+	checkdepends = desktop-file-utils
+	makedepends = cargo
+	makedepends = git
+	makedepends = just
+	makedepends = pkgconf
+	depends = cosmic-panel
+	depends = dbus
+	depends = gcc-libs
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libxkbcommon
+	conflicts = cosmic-ext-applet-now-playing-git
+	options = !lto
+	source = cosmic-ext-applet-now-playing-0.2.2.tar.gz::https://github.com/cosmic-ext-orbit/cosmic-ext-applet-now-playing/archive/refs/tags/v0.2.2.tar.gz
+	sha256sums = 669b32cd892da4581d5f2bc6951a903aa4ab97a295f2276e760733b3a8c75722
+
+pkgname = cosmic-ext-applet-now-playing
