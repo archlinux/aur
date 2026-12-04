@@ -3,7 +3,7 @@
 # shellcheck disable=SC2034,SC2154
 # shellcheck shell=bash
 pkgname=crowdsec-nginx-bouncer
-pkgver=1.2.5
+pkgver=1.2.6
 # lua-cs-bouncer, the Lua half that upstream's release puts together with the nginx configuration:
 # the version its Makefile clones (LUA_BOUNCER_BRANCH), which check() compares
 _luaver=1.0.19
@@ -56,10 +56,10 @@ source=(
   "lua-cs-bouncer-$_luaver.tar.gz::https://github.com/crowdsecurity/lua-cs-bouncer/archive/refs/tags/v$_luaver.tar.gz"
   "test-nginx-$_testnginxver.tar.gz::https://github.com/openresty/test-nginx/archive/refs/tags/v$_testnginxver.tar.gz"
 )
-sha512sums=('9ce3ce342e61096e949527d28811288a9dd16bc66a2aa23349e4f118ed4f21da1f58cd43d78583432641be3f445a8dbf3e1c0c5b2c4900fdc68e600c0e44fddf'
+sha512sums=('25f8a70ec98ed8f3d2adfec30206b6a593adb3ab83b4f1208ca7dece0b54dbf54e6c98fa1e0a2d1088ade179db3255486495ee148e5995d1d8ed2e842e2e3979'
   '0ecc7da6a9d56cfdb336b8ef72d8398f54fb500b95fcc96531a9d6639980b98298bf4732c1a001c796f3dc317316fd1236104d57cad08709d775aac399797643'
   'c8ddec5dc21c23ded4ea974f4d6fca01ea498f728e5f8dc87224b1151bf9fcfb1921d971359ee79e3984b23fd6cb2f510259b077f79b867b95a437d28af48b97')
-b2sums=('175d7756575c65b9b1d0b45d7a4647ef16e316e96168f5261a9686e4eae3f0b9f9a7117f06f509d8325d3bb1a3429b52929210dfd8ab867cf5843c55f73558aa'
+b2sums=('7c4815d89631bc478fcc152d8c6de1339cfa113803edffcc4284bf34a6142bae65955fb275d85d073640154af4a3879a9fca50fca8a7badf513ae9f9175d1110'
   '103249ad91499730e7432ef988616795bcddc31d015084714acc7104b5e30b807f61b352c047886f978b48485a21ca4334cfba64de5847981bbefe63a607a114'
   '5b98a9764d2fb322199ecf839feed2d995f4ab3e2c9488eebe698fad00e852c45862b94774232d4d8043e2850018c1699ea055a0da211b88211eddfc26e380ed')
 
@@ -70,6 +70,12 @@ prepare() {
   # shellcheck disable=SC2016
   sed -i 's@/usr/local/lua/crowdsec/@$prefix/lua/plugins/crowdsec/@' \
     "cs-nginx-bouncer-$pkgver/nginx/crowdsec_nginx.conf"
+  # The bouncer's version, which it sends CrowdSec's API as its user agent: the configuration has
+  # "dev", which upstream's release replaces with its tag (make release)
+  sed -i 's|"crowdsec-nginx-bouncer/[^"]*"|"crowdsec-nginx-bouncer/v'"$pkgver"'"|' \
+    "cs-nginx-bouncer-$pkgver/nginx/crowdsec_nginx.conf"
+  grep -qF "\"crowdsec-nginx-bouncer/v$pkgver\"" "cs-nginx-bouncer-$pkgver/nginx/crowdsec_nginx.conf" ||
+    exit
 }
 
 # A certificate of a test CA, NAME-cert.pem and NAME-key.pem in DIR, for SUBJECT, with OPENSSL_X509
