@@ -1,0 +1,22 @@
+pkgbase = amzwv-bin
+	pkgdesc = Terminal calculator for Amazon freight, tax, labeling and discount costs
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/artillerymans/AmzWv
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = amzwv
+	conflicts = amzwv
+	options = !strip
+	options = !debug
+	source = LICENSE::https://github.com/artillerymans/AmzWv/releases/download/v1.0.0/LICENSE
+	source = amzwv.1::https://github.com/artillerymans/AmzWv/releases/download/v1.0.0/amzwv.1
+	sha256sums = 7b4fc7a1acba6f2f2a21078730294baff9dde027fbc9c0200fb5ead1f672c0ab
+	sha256sums = e0b7ec07a41711d2bc44dbfb6edc6eabd8db4553be09f098f993ff64b0f65534
+	source_x86_64 = amzwv-linux-amd64::https://github.com/artillerymans/AmzWv/releases/download/v1.0.0/amzwv-linux-amd64
+	sha256sums_x86_64 = 1ff1f0680a61d376f6cdbb6fb013f53b07bfc0ce7f9a0c0932f9afba243f9663
+	source_aarch64 = amzwv-linux-arm64::https://github.com/artillerymans/AmzWv/releases/download/v1.0.0/amzwv-linux-arm64
+	sha256sums_aarch64 = eae59e4be9eb694ae1a9341bbed767755f3a94c5ab5ea550acf9793092629284
+
+pkgname = amzwv-bin
