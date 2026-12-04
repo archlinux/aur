@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=mediachips-bin
 _pkgname=MediaChips
-pkgver=2.2.0
+pkgver=3.0.0
 _electronversion=42
 pkgrel=1
 pkgdesc="Manage your videos, add any metadata to them and play them."
@@ -24,7 +24,7 @@ source=(
 options=(
 	'!emptydirs'
 )
-sha256sums=('fabbb4634b5fd0747a476e2128944e8933efd007f0760d04a7f261bb110a4a8f'
+sha256sums=('c4bd9af72ffadb1d47f38a5fb76f791775da02a68d4fcabc30d97c7c309ffb8f'
             '4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_app_dir() {
