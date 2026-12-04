@@ -1,6 +1,6 @@
 pkgbase = fwci-bin
 	pkgdesc = CLI Tooling for FirmwareCI - binary distribution
-	pkgver = 0.24.0
+	pkgver = 0.24.1
 	pkgrel = 1
 	url = https://firmware-ci.com/
 	license = custom
@@ -9,10 +9,10 @@ pkgbase = fwci-bin
 	provides = fwci-cli
 	provides = fwci
 	arch = aarch64
-	source_aarch64 = fwci-bin_0.24.0_aarch64.tar.gz::https://fwci-cli.s3.eu-central-1.amazonaws.com/0.24.0/fwci-0.24.0.linux-arm64.tar.gz
-	sha256sums_aarch64 = 299f5450d2a73a4cef8f4043835ce15b9809020a7941b17040f635b96eed5ce8
+	source_aarch64 = fwci-bin_0.24.1_aarch64.tar.gz::https://fwci-cli.s3.eu-central-1.amazonaws.com/0.24.1/fwci-0.24.1.linux-arm64.tar.gz
+	sha256sums_aarch64 = 8d1577d7842fa51559e58a0db5d73918d6810ea26139550c47edfa6e18bfa67b
 	arch = x86_64
-	source_x86_64 = fwci-bin_0.24.0_x86_64.tar.gz::https://fwci-cli.s3.eu-central-1.amazonaws.com/0.24.0/fwci-0.24.0.linux-amd64.tar.gz
-	sha256sums_x86_64 = 353a648d17c94ea2395fb9a2eadbf0601dc6be1b5dd0b514f8c70f09f5e207ee
+	source_x86_64 = fwci-bin_0.24.1_x86_64.tar.gz::https://fwci-cli.s3.eu-central-1.amazonaws.com/0.24.1/fwci-0.24.1.linux-amd64.tar.gz
+	sha256sums_x86_64 = a2b0e200226a1a94c3d5adf4879fa13b6102be9cb6d77fd40090ebba6f52d4fe
 	
 pkgname = fwci-bin
