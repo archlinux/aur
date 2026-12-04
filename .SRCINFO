@@ -1,7 +1,7 @@
 pkgbase = fastllm-rocm-git
 	pkgdesc = FastLLM inference engine (CLI + quant tools), gfx90a ROCm/HIP build
-	pkgver = 1.9.2.r5988.gb712619
-	pkgrel = 1
+	pkgver = 0.1.8.2.r16.gb712619
+	pkgrel = 3
 	url = https://github.com/ztxz16/fastllm
 	arch = x86_64
 	license = Apache-2.0

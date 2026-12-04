@@ -3,15 +3,16 @@
 # FastLLM is a local LLM inference engine with a C++ core (no PyTorch).
 # Upstream keeps its working ROCm/HIP build on the `rocm` branch — the
 # release tag's USE_ROCM path is incomplete (missing hipify header mappings
-# and kernel sources). We therefore pin a rocm-branch commit, and derive
-# pkgver from the latest upstream release tag (v1.9.2) plus the commit
-# revision/count so the version stays comparable across releases.
-# lilac advances _commit on new rocm-branch commits (see lilac.yaml).
-# pkgrel=2: validated via clean chroot build (extra-x86_64-build) + MI210 GPU inference
+# and kernel sources). We therefore pin a rocm-branch commit. The rocm
+# branch has its own tag lineage (v0.1.8.x) that is NOT an ancestor of the
+# mainline release tags (v1.9.x), so pkgver must come from git describe on
+# this branch rather than from a hardcoded mainline release tag.
+# lilac advances _commit on new rocm-branch commits (see lilac.yaml);
+# pkgver() then picks up the new describe output automatically.
 pkgname=fastllm-rocm-git
 _commit=b71261900380cf32a797b9c6b4acabd297c04c65
-pkgver=1.9.2.r5988.gb712619
-pkgrel=2
+pkgver=0.1.8.2.r16.gb712619
+pkgrel=3
 pkgdesc='FastLLM inference engine (CLI + quant tools), gfx90a ROCm/HIP build'
 arch=('x86_64')
 url='https://github.com/ztxz16/fastllm'
@@ -34,9 +35,12 @@ sha512sums=('SKIP'
 
 pkgver() {
   cd "$srcdir/fastllm"
-  # Full clone: count commits on the pinned rocm-branch commit (shared with
-  # upstream mainline). Base version is the latest release tag, v1.9.2.
-  printf '1.9.2.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+  # Describe the pinned rocm-branch commit using tags reachable from it
+  # (v0.1.8.x). The mainline release tags are on a diverged branch and are
+  # deliberately not used here. lilac moves _commit forward, so the version
+  # advances automatically with no hardcoded base to keep in sync.
+  git describe --long --tags --abbrev=7 |
+    sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 prepare() {
