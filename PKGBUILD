@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=orca-ide-bin
 _pkgname=Orca
-pkgver=1.4.288
+pkgver=1.4.289
 _electronversion=45
 pkgrel=1
 pkgdesc="ADE for working with a fleet of parallel agents. Run any coding agent with your own subscription."
@@ -22,6 +22,9 @@ depends=(
 	'github-cli'
 	'npm'
 	'vulkan-icd-loader'
+	'xclip'
+	'xdotool'
+	'xorg-server-xvfb'
 )
 options=(
 	'!emptydirs'
@@ -39,8 +42,8 @@ source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/downloa
 sha256sums=('ff1b611f80580d49f4b97e93a97b24eb050b0671b26b8afe16341fab699112f3'
             '4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
-sha256sums_aarch64=('41b0e2fe83391168105690281b1b9c742670263940ebf2f5324fd7f7707c15a3')
-sha256sums_x86_64=('95ae83e58aff9e8dafcebd10c3004b217efcd7a22500bb327aca3b1f60b7da7a')
+sha256sums_aarch64=('53896dfc6ecae9f9037bafbb31ed11b7ad0ff59a4f7493218289ca8ce2a64cb5')
+sha256sums_x86_64=('eba50dbf94a6bff483f843b9a200d53078bf17b55259422a99202300c073b038')
 _get_app_dir() {
 	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
