@@ -1,7 +1,7 @@
 # Maintainer: Aki-nyan <aur@catgirl.link>
 
 pkgname=nextpnr-nexus-nightly
-pkgver=20261203_nextpnr_0.11.1_144_g2b232794
+pkgver=20261204_nextpnr_0.11.1_144_g2b232794
 pkgrel=1
 epoch=1
 pkgdesc="nextpnr portable FPGA place and route tool - for nexus"
