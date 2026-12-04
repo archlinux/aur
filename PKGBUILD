@@ -6,7 +6,7 @@
 # Contributor: Jonas Heinrich <onny@project-insanity.org>
 
 pkgname=sejda-desktop
-pkgver=7.10.2
+pkgver=7.10.3
 pkgrel=1
 pkgdesc="Proprietary commercial PDF editor"
 arch=(x86_64)
@@ -15,8 +15,8 @@ license=(LicenseRef-EULA)
 depends=(libxcb libxfixes nspr alsa-lib libcups at-spi2-core libxrandr libdrm libxrender pango nss libxcomposite cairo
          libxdamage libxkbcommon mesa gtk3 libx11 glibc bash expat libxext libxtst dbus libxi gcc-libs glib2)
 options=('!strip')
-source_x86_64=("https://downloads.sejda-cdn.com/sejda-desktop_7.10.2_amd64.deb")
-sha512sums_x86_64=('31faea68e90464770d180f5483639f101a76bed517b08180c44837a89b3afd7a4b2e19679c0091ca3756a3d1156da470a4a33304899a2f520ed683caf33b9fd0')
+source_x86_64=("https://downloads.sejda-cdn.com/sejda-desktop_7.10.3_amd64.deb")
+sha512sums_x86_64=('d4a9d6bb8da4f55e8e8e803c950fed71d450b5d0dbb1df979f4bfc5a5c214615f9c4ee0e2957b0c2e059b34aa79534dd06978a154b7895d224e686419ada6179')
 
 package() {
   bsdtar -xf "${srcdir}/data.tar.gz" -C "${pkgdir}/"
