@@ -3,14 +3,14 @@
 pkgname=sonobuoy-bin
 _srcname=sonobuoy
 pkgdesc="A diagnostic tool that makes it easier to understand the state of a Kubernetes cluster by running a set of Kubernetes conformance tests in an accessible and non-destructive manner."
-pkgver=0.57.5
+pkgver=0.57.6
 pkgrel=1
 provides=('sonobuoy')
 arch=('x86_64')
 url="https://github.com/vmware-tanzu/sonobuoy"
 license=('apache')
 source=("${_srcname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${_srcname}_${pkgver}_linux_amd64.tar.gz")
-sha256sums=('7c5c2250e5103c98f4dad2bcab86baf954e319c57c419c113f28f5060e62f129')
+sha256sums=('eb770597eb2ea24e3c17f2dce846f7bd3c94e109c5cc180a77b3bfbcbd9d4e3e')
 
 package() {
     cd ${srcdir}
