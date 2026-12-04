@@ -2,7 +2,7 @@
 # Maintainer: Fernandez Ludovic <lfernandez dot dev at gmail dot com>
 
 pkgname='lego-bin'
-pkgver=5.8.2
+pkgver=5.9.0
 pkgrel=1
 pkgdesc='ACME client and ACME library written in Go'
 url='https://go-acme.github.io/lego/'
@@ -12,16 +12,16 @@ provides=('lego')
 conflicts=('lego')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/go-acme/lego/releases/download/v${pkgver}/lego_v${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('02d61ed21d6361353425fec36305c354cd7666c40079a240f54bcf056dd0bb4b')
+sha256sums_aarch64=('3bce4a80ae89416ce3f31dc661e2a6e3c1e98e2c96217091f20bee46a9647dcc')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/go-acme/lego/releases/download/v${pkgver}/lego_v${pkgver}_linux_armv7.tar.gz")
-sha256sums_armv7h=('0116c8ea93df3772a9e7b317509532ff48b388db128ed9c4cc603e483af30455')
+sha256sums_armv7h=('120c6e97889b6dafc9690bffd1a96e7497052a3c96187861f44a35417e97c22b')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/go-acme/lego/releases/download/v${pkgver}/lego_v${pkgver}_linux_386.tar.gz")
-sha256sums_i686=('1a5a609d6fa6d73b15677497d165dfbf9320b835da5089ebdcde2023f143ac31')
+sha256sums_i686=('b4ee65e1bed5353243a2593c815bd0cd655402c9e00c0c4226a78e450bd6922a')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/go-acme/lego/releases/download/v${pkgver}/lego_v${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('01ed18fc73c85dba576ebeba4d29e685be975dbacb305831dd353c9f8b6f6907')
+sha256sums_x86_64=('996d191bd3684e812df703d8dd72cf4f8afe8965f41c5bf49da1f2df9904a793')
 
 package() {
   # Bin
