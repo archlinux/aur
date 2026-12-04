@@ -4,8 +4,8 @@ pkgauthor=karimz1
 pkgname=dupster
 pkgdesc="Fast duplicate file finder with interactive TUI"
 
-pkgver=0.2.0
-pkgrel=3
+pkgver=0.2.1
+pkgrel=1
 _pkgvername=v${pkgver}
 
 license=('Apache-2.0')
@@ -20,7 +20,7 @@ makedepends=('python-setuptools' 'python-wheel' 'python-build' 'python-installer
 depends=('python' 'python-rich' 'python-textual' 'python-typer')
 
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${_pkgvername}.tar.gz")
-sha256sums=('b280a27d4965d331b819af35a444cdff9b562d372cf460f4b556e940c5c6c833')
+sha256sums=('ce7ce2f17705b7db1c7fa0cd5c65006eb698d48efb62ee0e330fbd8ebaf81000')
 
 build() {
     cd "${srcdir}/${pkgname}-${pkgver}/"
