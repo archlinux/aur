@@ -1,7 +1,7 @@
 # Maintainer: jackssrt <jack at jackssrt dot com>
 pkgname="vellum-annotate"
-pkgver=1.0.0
-pkgrel=4
+pkgver=2.0.0
+pkgrel=1
 epoch=
 pkgdesc="Live screen annotation overlay for Wayland"
 arch=("any")
@@ -16,8 +16,8 @@ conflicts=('vellum')
 
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/v$pkgver.tar.gz"
 	"vellum.service")
-sha256sums=("fe998b3592e0f234ab666bfe367698b2d390a5cd5481665dce4e622952d2c2a7"
-	"26b34cdea49f98d028b8ada6d0386edbcc58bc54d041ec40fed3bdffc0cb86a5")
+sha256sums=('b6c84e7f778b4b53aa78a0e535ea947fd97701c9432c66fbcacf77a243f417ea'
+            '26b34cdea49f98d028b8ada6d0386edbcc58bc54d041ec40fed3bdffc0cb86a5')
 
 build() {
 	# the tag archive extracts to vellum-$pkgver, which is neither the package
