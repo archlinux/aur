@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=omniget-bin
 _pkgname=OmniGet
-pkgver=1.0.2
+pkgver=1.0.3
 pkgrel=1
 pkgdesc="A local MCP server that gives your coding agent a desktop toolbox: downloads from YouTube, torrents and every site yt-dlp supports, media conversion, files, chats and system cleanup."
 arch=('x86_64')
@@ -19,7 +19,7 @@ depends=(
 	'openssl-3'
 )
 source=("${pkgname%-bin}-${pkgver}.deb::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}_amd64.deb")
-sha256sums=('aea6d7a15b1cb048c3b99d0a22b2acbdb25533fbab3e9582b7a98feae99783a5')
+sha256sums=('61ff09501eff27efa977aab34c95de8f25db74e3603a7316184bf4b1bcd3e9be')
 _install_icons() {
 	local _src="${1:-${srcdir}}" _name="${pkgname%-bin}" _icon _ext _size _dest
 	while IFS= read -r -d '' _icon; do
@@ -39,4 +39,5 @@ package() {
 	[ -d "${srcdir}/usr/lib" ] && cp -a "${srcdir}/usr/lib" "${pkgdir}/usr/"
 	_install_icons
 	install -Dm644 "${srcdir}/usr/share/applications/${pkgname%-bin}.desktop" -t "${pkgdir}/usr/share/applications"
+	install -Dm644 "${srcdir}/usr/share/polkit-1/actions/wtf.tonho.${pkgname%-bin}.washmybelly.policy" -t "${pkgdir}/usr/share/policykit-1/actions"
 }
