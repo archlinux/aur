@@ -1,6 +1,6 @@
 # Maintainer: auscaster <oss@0state.com>
 pkgname=runx
-pkgver=0.12.0
+pkgver=0.12.1
 pkgrel=1
 pkgdesc="Native governed runtime for agent skills, tools, workflows, and packets."
 arch=('x86_64' 'aarch64')
@@ -14,18 +14,18 @@ conflicts=('runx-bin')
 # lld, which cannot read the GCC LTO objects that makepkg's lto option makes of
 # the bundled C libraries (sqlite, zstd, ring).
 options=('!debug' '!lto')
-source=("$pkgname-$pkgver.tar.gz::https://github.com/runxhq/runx/archive/cbc44f6ccc2e7e3b822437083b5bda288ce21cf0.tar.gz")
-sha256sums=('c297b0ba0ddf2611debdd3979fbf77b8ae6df3f9882abfe596cd9e04d8d6e03a')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/runxhq/runx/archive/787e0482375a4cba38e9a77ce5ab54759cd0d379.tar.gz")
+sha256sums=('f0b6666e27b109b248cd8469880804e125afa966f6508513f6d50b4608af57ac')
 
 prepare() {
-  cd "runx-cbc44f6ccc2e7e3b822437083b5bda288ce21cf0"
+  cd "runx-787e0482375a4cba38e9a77ce5ab54759cd0d379"
   export RUSTUP_TOOLCHAIN=stable
   cargo fetch --locked --manifest-path crates/Cargo.toml --target "$(rustc -vV | sed -n 's/host: //p')"
   pnpm install --frozen-lockfile --filter ./apps/app
 }
 
 build() {
-  cd "runx-cbc44f6ccc2e7e3b822437083b5bda288ce21cf0"
+  cd "runx-787e0482375a4cba38e9a77ce5ab54759cd0d379"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
   # runx carries the app it serves.
@@ -35,7 +35,7 @@ build() {
 }
 
 package() {
-  cd "runx-cbc44f6ccc2e7e3b822437083b5bda288ce21cf0"
+  cd "runx-787e0482375a4cba38e9a77ce5ab54759cd0d379"
   install -Dm755 target/release/runx "$pkgdir/usr/bin/runx"
   install -Dm755 target/release/runx-js-worker "$pkgdir/usr/bin/runx-js-worker"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"

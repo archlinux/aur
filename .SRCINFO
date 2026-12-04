@@ -1,6 +1,6 @@
 pkgbase = runx
 	pkgdesc = Native governed runtime for agent skills, tools, workflows, and packets.
-	pkgver = 0.12.0
+	pkgver = 0.12.1
 	pkgrel = 1
 	url = https://runx.ai
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = runx
 	conflicts = runx-bin
 	options = !debug
 	options = !lto
-	source = runx-0.12.0.tar.gz::https://github.com/runxhq/runx/archive/cbc44f6ccc2e7e3b822437083b5bda288ce21cf0.tar.gz
-	sha256sums = c297b0ba0ddf2611debdd3979fbf77b8ae6df3f9882abfe596cd9e04d8d6e03a
+	source = runx-0.12.1.tar.gz::https://github.com/runxhq/runx/archive/787e0482375a4cba38e9a77ce5ab54759cd0d379.tar.gz
+	sha256sums = f0b6666e27b109b248cd8469880804e125afa966f6508513f6d50b4608af57ac
 
 pkgname = runx
