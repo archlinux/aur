@@ -23,13 +23,11 @@ source=(
   "horizon-256.png::https://raw.githubusercontent.com/nezbut/horizon-atlas/${_tag}/docs/media/icon-256.png"
   "LICENSE::https://raw.githubusercontent.com/nezbut/horizon-atlas/${_tag}/LICENSE"
 )
-sha256sums=(
-  '9399ded64658c64d442eb745108fc58fe829aaf608d281c1da54a1f647af6841'
-  '436447e5ce86e144d744cf8f0e57aaeb2fe7f16e35cf62f4a3c7a56b0b0ddf31'
-  '2a8c0871ae8a1fc4d3be47c8ce187ee5411d9553da241411ddd7e75c61373eb3'
-  'ea0342f288a76d3c4a767dbae77fcb72463d0e6850fe3bd4cbe01384054d50e0'
-  'e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118'
-)
+sha256sums=('9399ded64658c64d442eb745108fc58fe829aaf608d281c1da54a1f647af6841'
+            '436447e5ce86e144d744cf8f0e57aaeb2fe7f16e35cf62f4a3c7a56b0b0ddf31'
+            '2a8c0871ae8a1fc4d3be47c8ce187ee5411d9553da241411ddd7e75c61373eb3'
+            'ea0342f288a76d3c4a767dbae77fcb72463d0e6850fe3bd4cbe01384054d50e0'
+            'e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118')
 
 package() {
   install -Dm755 horizon-launcher "$pkgdir/usr/bin/horizon-launcher"
