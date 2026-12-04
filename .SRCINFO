@@ -1,0 +1,24 @@
+pkgbase = blender-mcp
+	pkgdesc = MCP server and Blender add-on for natural-language Blender control
+	pkgver = 1.0.3
+	pkgrel = 1
+	url = https://www.blender.org/lab/mcp-server/
+	arch = any
+	license = GPL-3.0-or-later
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	depends = python
+	depends = python-docutils
+	depends = python-mcp1
+	depends = python-starlette
+	depends = python-yaml
+	optdepends = blender>=5.1: Blender add-on host
+	conflicts = blender-mcp-git
+	noextract = blender-mcp-addon-1.0.3.zip
+	source = blender-mcp-1.0.3.mcpb::https://projects.blender.org/lab/blender_mcp/releases/download/v1.0.3/blender-1.0.3.mcpb
+	source = blender-mcp-addon-1.0.3.zip::https://projects.blender.org/lab/blender_mcp/releases/download/v1.0.3/mcp-1.0.3.zip
+	sha256sums = d6fe04dd17767f7c7fb452142f1f0e6787db575db49f3976a166142683b5b97e
+	sha256sums = a7a9da816192502e5a0a202a396444e266b47d8fc4f74ad4698048bd43040707
+
+pkgname = blender-mcp
