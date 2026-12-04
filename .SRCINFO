@@ -1,6 +1,6 @@
 pkgbase = radiance-inference-git
 	pkgdesc = C++20 LLM inference server for AMD GPUs (primarily gfx1201) with OpenAI-compatible HTTP API (git HEAD)
-	pkgver = 2.4.1.r1323
+	pkgver = 2.5.0.r1323
 	pkgrel = 1
 	url = https://codeberg.org/StillDeadcode/radiance
 	install = radiance-inference-git.install
@@ -29,9 +29,13 @@ pkgbase = radiance-inference-git
 	source = radiance.service
 	source = radiance.yaml
 	source = radiance.env
+	source = 0013-fix-inkling2-format-security.patch
+	source = 0014-fix-r4d-selftest-chrono-order.patch
 	sha256sums = SKIP
 	sha256sums = c903669f221faea09545b70525f780001d73648c66cfc472ac9b23df23956400
 	sha256sums = f03e9c85f9540527b2d1a756238fb3dd25c1e4718c78b48eb0e0ef8b3313c9e5
 	sha256sums = b688df0cef638cb046daa901c0d1861441fa9f23a0932a51a816977c0d5e5fd5
+	sha256sums = 202701f5843f25325945528a2ed128672df5f5862e599c407130ee50ba739c4f
+	sha256sums = 8fe4573ae3b8bff29d03b3a509abc9800578fabf09e802c9be120b8563d764ae
 
 pkgname = radiance-inference-git

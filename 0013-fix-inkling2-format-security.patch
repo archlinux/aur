@@ -1,0 +1,13 @@
+diff --git a/arch/inkling2/inkling2.cpp b/arch/inkling2/inkling2.cpp
+index b4524cc..7257ed9 100644
+--- a/arch/inkling2/inkling2.cpp
++++ b/arch/inkling2/inkling2.cpp
+@@ -690,7 +690,7 @@ static int declare(RadBuilder* b, const RadModelMeta* meta, const RadBuildCtx* c
+             cd.n_head_kv = 1;
+             cd.head_dim = widths[s];
+             cd.conv_width = kWidth;
+-            *gs[s] = rad_decl_kv_group(b, nm.f(names[s]), &cd);
++            *gs[s] = rad_decl_kv_group(b, nm.f("%s", names[s]), &cd);
+             if (!*gs[s]) return RAD_E_INVAL;
+         }
+         for (int a = 0; a < kApps; ++a) {

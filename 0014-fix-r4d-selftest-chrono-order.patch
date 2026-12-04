@@ -1,0 +1,22 @@
+diff --git a/libr4d/r4d_selftest.cpp b/libr4d/r4d_selftest.cpp
+index de391b8..fe94977 100644
+--- a/libr4d/r4d_selftest.cpp
++++ b/libr4d/r4d_selftest.cpp
+@@ -53,6 +53,9 @@
+ #include "rad_sample.h"
+ #include "rad_yarn.h"
+ #include "rad_kv_i4r.h"   /* the rotated int4 cache's codec: the store's bytes and the oracle's reads */
++/* <chrono> first: on a GCC host the HIP headers that selftest_util.h pulls in #define
++ * __noinline__ to nothing, which breaks libstdc++'s <format> when <chrono> parses after it. */
++#include <chrono>
+ #include "../tests/selftest_util.h"
+ 
+ #include <dlfcn.h>
+@@ -63,7 +66,6 @@
+ #include <unistd.h>
+ 
+ #include <algorithm>
+-#include <chrono>
+ #include <cmath>
+ #include <cerrno>
+ #include <cstdarg>

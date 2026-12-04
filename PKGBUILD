@@ -6,9 +6,21 @@
 #   4. Build and test (run: makepkg -sf)
 _pkgname=radiance-inference
 pkgname=${_pkgname}-git
-pkgver=2.4.1.r1323
-# No patches: upstream merged the inkling2 -Werror=format-security fix, so the
-# old 0013-*.patch is obsolete at this tip (it fails to apply) and was dropped.
+pkgver=2.5.0.r1323
+# Two local patches, both unfixed at main tip e96d7d3f ("Radiance 2.5.0"):
+#   0013 arch/inkling2 format-security -- nm.f(names[s]) (inkling2.cpp:693) hands
+#     a non-literal format with no varargs to the printf-attributed Names::f
+#     (arch/common/rad_arch.h:356); fatal under makepkg.conf's -Werror=format-security.
+#     Upstream took this exact fix at e3d80ac8, which is why the old 0013 was
+#     dropped on Dec 3 -- but e3d80ac8 is not an ancestor of today's main (2.5.0's
+#     release commit's parent is fe12b49a), so the defect is back and the patch is
+#     re-issued against the current line numbers.
+#   0014 libr4d/r4d_selftest include order -- ../tests/selftest_util.h pulls
+#     <hip/hip_runtime.h> in above <chrono>, and on a GCC host hip's
+#     amd_detail/host_defines.h #defines __noinline__ to nothing, so libstdc++ 16's
+#     /usr/include/c++/16/format:4550 no longer parses. r4d_selftest is built and
+#     installed regardless of RAD_BUILD_TESTS=OFF (libr4d/CMakeLists.txt:257,265),
+#     so this TU is in this package.
 pkgrel=1
 pkgdesc="C++20 LLM inference server for AMD GPUs (primarily gfx1201) with OpenAI-compatible HTTP API (git HEAD)"
 arch=('x86_64')
@@ -28,11 +40,15 @@ options=('!lto' '!debug')
 source=("${_pkgname}::git+${url}.git#branch=main"
         radiance.service
         radiance.yaml
-        radiance.env)
+        radiance.env
+        0013-fix-inkling2-format-security.patch
+        0014-fix-r4d-selftest-chrono-order.patch)
 sha256sums=('SKIP'
             'c903669f221faea09545b70525f780001d73648c66cfc472ac9b23df23956400'
             'f03e9c85f9540527b2d1a756238fb3dd25c1e4718c78b48eb0e0ef8b3313c9e5'
-            'b688df0cef638cb046daa901c0d1861441fa9f23a0932a51a816977c0d5e5fd5')
+            'b688df0cef638cb046daa901c0d1861441fa9f23a0932a51a816977c0d5e5fd5'
+            '202701f5843f25325945528a2ed128672df5f5862e599c407130ee50ba739c4f'
+            '8fe4573ae3b8bff29d03b3a509abc9800578fabf09e802c9be120b8563d764ae')
 
 # Edit for other hardware: run `offload-arch`.
 _hip_archs='gfx1201'
@@ -45,6 +61,22 @@ pkgver() {
   # upstream bumps per release (2.0.0 at ddcb9c6), plus the commit count.
   _basever=$(grep -m1 '^project(' CMakeLists.txt | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
   printf "%s.r%s" "${_basever}" "$(git rev-list --count HEAD)"
+}
+
+prepare() {
+  cd "${srcdir}/${_pkgname}"
+  # The .patch files live beside the PKGBUILD, NOT in a patches/ subdir: makepkg
+  # strips any directory prefix from a local source entry (get_filename keeps the
+  # basename) and resolves it against $startdir/$SRCDEST only.
+  # Their labels are a/<path> against this directory, hence -p1 (the release
+  # package's copies are labelled a/radiance/... and apply from ${srcdir}; these
+  # are regenerated for the git checkout's layout and line numbers).
+  # -N keeps a stale patch non-interactive -- there is no tty under makepkg. Patch
+  # skips hunks it reads as already applied and exits nonzero, so a fix upstream
+  # finally merges stops the build loudly and the patch gets dropped or rebased
+  # here, not papered over.
+  patch -p1 -N -i "${srcdir}/0013-fix-inkling2-format-security.patch"
+  patch -p1 -N -i "${srcdir}/0014-fix-r4d-selftest-chrono-order.patch"
 }
 
 build() {
