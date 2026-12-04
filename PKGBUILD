@@ -2,7 +2,7 @@
 
 pkgname=tvtunerlink-bin
 _pkgname=tvtunerlink
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Watch live TV from an HDHomeRun network tuner (unofficial; not affiliated with SiliconDust)'
 arch=('x86_64')
@@ -25,11 +25,13 @@ provides=("$_pkgname")
 conflicts=("$_pkgname")
 options=('!strip' '!debug')
 source=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz"
-        "$_pkgname.desktop")
+        "$_pkgname.desktop"
+        "$_pkgname.png")
 # The first checksum is a placeholder until the release exists: update-bin.sh writes the
 # real one from the release's .sha256 file.
-sha256sums=('1a67bd1dab0adcb619e039926bd8b962f1992f9e7f9b428262261ac700668555'
-            '6230361cf6a64af7ee3ce1f0db21d152054e02b0494feb5290bd357182c32429')
+sha256sums=('c86a2f66a7f68c68d3225c7ad8668863ed26c33279d235fdc5fade808201fc97'
+            'eec6f3b2cde3f5d983db6c9e058abb9b4163315da3b89ae3f3993b8e6c4a5b00'
+            'a79c2558fd3351b65af0cecee6cf749637a3233cbf0108a2dcf094194fae44ca')
 
 package() {
   cd "$_pkgname-$pkgver-linux-x86_64"
@@ -45,4 +47,5 @@ package() {
   install -Dm644 NOTICE.md "$pkgdir/usr/share/licenses/$pkgname/NOTICE.md"
   install -Dm644 -t "$pkgdir/usr/share/doc/$_pkgname" README.md CHANGELOG.md
   install -Dm644 "$srcdir/$_pkgname.desktop" "$pkgdir/usr/share/applications/$_pkgname.desktop"
+  install -Dm644 "$srcdir/$_pkgname.png" "$pkgdir/usr/share/pixmaps/$_pkgname.png"
 }

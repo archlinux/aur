@@ -1,6 +1,6 @@
 pkgbase = tvtunerlink-bin
 	pkgdesc = Watch live TV from an HDHomeRun network tuner (unofficial; not affiliated with SiliconDust)
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/mruiz42/tvtunerlink
 	arch = x86_64
@@ -23,9 +23,11 @@ pkgbase = tvtunerlink-bin
 	conflicts = tvtunerlink
 	options = !strip
 	options = !debug
-	source = https://github.com/mruiz42/tvtunerlink/releases/download/v0.1.0/tvtunerlink-0.1.0-linux-x86_64.tar.gz
+	source = https://github.com/mruiz42/tvtunerlink/releases/download/v0.2.0/tvtunerlink-0.2.0-linux-x86_64.tar.gz
 	source = tvtunerlink.desktop
-	sha256sums = 1a67bd1dab0adcb619e039926bd8b962f1992f9e7f9b428262261ac700668555
-	sha256sums = 6230361cf6a64af7ee3ce1f0db21d152054e02b0494feb5290bd357182c32429
+	source = tvtunerlink.png
+	sha256sums = c86a2f66a7f68c68d3225c7ad8668863ed26c33279d235fdc5fade808201fc97
+	sha256sums = eec6f3b2cde3f5d983db6c9e058abb9b4163315da3b89ae3f3993b8e6c4a5b00
+	sha256sums = a79c2558fd3351b65af0cecee6cf749637a3233cbf0108a2dcf094194fae44ca
 
 pkgname = tvtunerlink-bin
