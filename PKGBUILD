@@ -27,6 +27,7 @@ makedepends=(
 	'python-installer'
 	'python-wheel'
 	'python-setuptools'
+	'imagemagick'
 )
 source=(
 	"${pkgname%-git}.git::git+${_ghurl}.git"

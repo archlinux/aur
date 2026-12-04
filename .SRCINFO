@@ -16,6 +16,7 @@ pkgbase = musicfree-desktop-git
 	makedepends = python-installer
 	makedepends = python-wheel
 	makedepends = python-setuptools
+	makedepends = imagemagick
 	depends = electron45
 	conflicts = musicfree-desktop
 	options = !emptydirs
