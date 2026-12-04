@@ -1,0 +1,17 @@
+pkgbase = secsipidx-bin
+	pkgdesc = Secure SIP Identity Extensions - IETF STIR/SHAKEN - CLI/REST API tool and C library
+	pkgver = 2.0.0
+	pkgrel = 1
+	url = https://github.com/asipto/secsipidx
+	arch = x86_64
+	arch = aarch64
+	license = BSD-3-Clause-Clear
+	provides = secsipidx
+	conflicts = secsipidx
+	options = !debug
+	source_x86_64 = secsipidx-bin-2.0.0-x86_64.tar.gz::https://github.com/asipto/secsipidx/releases/download/v2.0.0/secsipidx-v2.0.0-linux-amd64.tar.gz
+	sha256sums_x86_64 = 5d6db057668808cb155a1b0ab80669e3e8dc5de77f0d0ceb4c8ea8f81ffd6dc7
+	source_aarch64 = secsipidx-bin-2.0.0-aarch64.tar.gz::https://github.com/asipto/secsipidx/releases/download/v2.0.0/secsipidx-v2.0.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = e5fd4943916beca1bac9aa17a9ba258e0eeaf8ba1cf7a8b34332f73844a63f5f
+
+pkgname = secsipidx-bin
