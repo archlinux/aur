@@ -6,14 +6,14 @@ pkgver=0.1.5
 pkgrel=1
 pkgdesc="Turn websites into desktop apps with their own window, icon and login"
 arch=('x86_64' 'aarch64')
-url="https://github.com/Natetronn/penates"
+url="https://github.com/natetronn/penates"
 license=('MIT')
 depends=('webkit2gtk-4.1' 'gtk3' 'libayatana-appindicator')
 makedepends=('cargo')
 optdepends=('xdg-utils: open links and downloads in your browser')
 conflicts=('penates-bin')
 options=('!lto')
-source=("$pkgname-$pkgver.tar.gz::https://github.com/Natetronn/penates/archive/refs/tags/v$pkgver.tar.gz")
+source=("$pkgname-$pkgver.tar.gz::https://github.com/natetronn/penates/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('14d42204f132d4dc60029c96340959c2fa9a2bc8bc72dd37ab86ff9d5f948695')
 
 prepare() {
