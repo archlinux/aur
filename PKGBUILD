@@ -4,7 +4,7 @@
 # Bruno Pagani <archange@archlinux.org>
 # Caleb Maclennan <caleb@alerque.com>
 pkgname=electron43-bin
-pkgver=43.8.13
+pkgver=43.9.1
 pkgrel=1
 pkgdesc="Build cross platform desktop apps with web technologies — prebuilt"
 arch=(
@@ -35,6 +35,9 @@ optdepends=(
 	'trash-cli: file deletion support (trash-put)'
 	"xdg-utils: open URLs with desktop's default (xdg-email, xdg-open)"
 )
+options=(
+	'!debug'
+)
 noextract=(
 	"${pkgname%-bin}-chromedriver-${pkgver}-${CARCH}.zip"
 	"${pkgname%-bin}-${pkgver}-${CARCH}.zip"
@@ -53,12 +56,12 @@ source_x86_64=(
 	"${pkgname%-bin}-${pkgver}-x86_64.zip::${_ghurl}/releases/download/v${pkgver}/electron-v${pkgver}-linux-x64.zip"
 )
 sha256sums=('3fc91f3cbd94eeff7f37420454a13fc30b5f6caaaa4c338bc9d63530c4dcc728')
-sha256sums_aarch64=('609acbcf7eefcffd7a58c81f7f632141ba640b860f8293bb3c9c304f967cb949'
-                    '06480a3348efe145c02069b3469ff93f295802bd0a714a341ee67039091bf810')
-sha256sums_armv7h=('29643dfb08fa4ef55be4b4fe0a7e47aa1ae2f1cb97587f585249d7debd85a3c4'
-                   '3fa724976ad99d97719e5fba25e1c792b6b81cec0bf8329c52068bf8446dc8eb')
-sha256sums_x86_64=('ec28de8f39cdad5125da42ce61ec1a15f4a20dbd9bef09dca9eb4c62ed038249'
-                   'eeffe4c07910744a3548adf718e54a8275c067c66d734901788967466830ad11')
+sha256sums_aarch64=('f49e3dbdee58d16827e4ea352fa243e3a9bcdc35c354f36ab4039a727f73f2c5'
+					'13010ef6d4ef6aed570d5188603c368f6e9b5ee591ab6974546faefbab404e2b')
+sha256sums_armv7h=('4353d0172fa0e9f412f578fee40678a24e3fd8a6d41037576867d635cf04ddc4'
+					'9625b3d681992c2f23a596d671b54fe51900001da73e0decbd1a786d72d7354a')
+sha256sums_x86_64=('2d315702e253b2ac50c73300e6ea9cb9629289790a0dbefc2e7c8df44483bb83'
+					'e533f1e5c5444359f13a01d0f622b03eb3605e8153fe75deec529511841c591b')
 prepare() {
 	sed -i "s/@ELECTRON@/${pkgname%-bin}/g" "${srcdir}/${pkgname%-bin}.sh"
 	install -Dm755 -d "${srcdir}/${pkgname%-bin}"

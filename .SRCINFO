@@ -1,6 +1,6 @@
 pkgbase = electron43-bin
 	pkgdesc = Build cross platform desktop apps with web technologies — prebuilt
-	pkgver = 43.8.13
+	pkgver = 43.9.1
 	pkgrel = 1
 	url = https://electronjs.org
 	arch = aarch64
@@ -17,23 +17,24 @@ pkgbase = electron43-bin
 	optdepends = gtk4: for --gtk-version=4 (GTK4 IME might work better on Wayland)
 	optdepends = trash-cli: file deletion support (trash-put)
 	optdepends = xdg-utils: open URLs with desktop's default (xdg-email, xdg-open)
-	provides = electron43=43.8.13
+	provides = electron43=43.9.1
 	conflicts = electron43
-	noextract = electron43-chromedriver-43.8.13-x86_64.zip
-	noextract = electron43-43.8.13-x86_64.zip
+	noextract = electron43-chromedriver-43.9.1-x86_64.zip
+	noextract = electron43-43.9.1-x86_64.zip
+	options = !debug
 	source = electron43.sh
 	sha256sums = 3fc91f3cbd94eeff7f37420454a13fc30b5f6caaaa4c338bc9d63530c4dcc728
-	source_aarch64 = electron43-chromedriver-43.8.13-aarch64.zip::https://github.com/electron/electron/releases/download/v43.8.13/chromedriver-v43.8.13-linux-arm64.zip
-	source_aarch64 = electron43-43.8.13-aarch64.zip::https://github.com/electron/electron/releases/download/v43.8.13/electron-v43.8.13-linux-arm64.zip
-	sha256sums_aarch64 = 609acbcf7eefcffd7a58c81f7f632141ba640b860f8293bb3c9c304f967cb949
-	sha256sums_aarch64 = 06480a3348efe145c02069b3469ff93f295802bd0a714a341ee67039091bf810
-	source_armv7h = electron43-chromedriver-43.8.13-armv7h.zip::https://github.com/electron/electron/releases/download/v43.8.13/chromedriver-v43.8.13-linux-armv7l.zip
-	source_armv7h = electron43-43.8.13-armv7h.zip::https://github.com/electron/electron/releases/download/v43.8.13/electron-v43.8.13-linux-armv7l.zip
-	sha256sums_armv7h = 29643dfb08fa4ef55be4b4fe0a7e47aa1ae2f1cb97587f585249d7debd85a3c4
-	sha256sums_armv7h = 3fa724976ad99d97719e5fba25e1c792b6b81cec0bf8329c52068bf8446dc8eb
-	source_x86_64 = electron43-chromedriver-43.8.13-x86_64.zip::https://github.com/electron/electron/releases/download/v43.8.13/chromedriver-v43.8.13-linux-x64.zip
-	source_x86_64 = electron43-43.8.13-x86_64.zip::https://github.com/electron/electron/releases/download/v43.8.13/electron-v43.8.13-linux-x64.zip
-	sha256sums_x86_64 = ec28de8f39cdad5125da42ce61ec1a15f4a20dbd9bef09dca9eb4c62ed038249
-	sha256sums_x86_64 = eeffe4c07910744a3548adf718e54a8275c067c66d734901788967466830ad11
+	source_aarch64 = electron43-chromedriver-43.9.1-aarch64.zip::https://github.com/electron/electron/releases/download/v43.9.1/chromedriver-v43.9.1-linux-arm64.zip
+	source_aarch64 = electron43-43.9.1-aarch64.zip::https://github.com/electron/electron/releases/download/v43.9.1/electron-v43.9.1-linux-arm64.zip
+	sha256sums_aarch64 = f49e3dbdee58d16827e4ea352fa243e3a9bcdc35c354f36ab4039a727f73f2c5
+	sha256sums_aarch64 = 13010ef6d4ef6aed570d5188603c368f6e9b5ee591ab6974546faefbab404e2b
+	source_armv7h = electron43-chromedriver-43.9.1-armv7h.zip::https://github.com/electron/electron/releases/download/v43.9.1/chromedriver-v43.9.1-linux-armv7l.zip
+	source_armv7h = electron43-43.9.1-armv7h.zip::https://github.com/electron/electron/releases/download/v43.9.1/electron-v43.9.1-linux-armv7l.zip
+	sha256sums_armv7h = 4353d0172fa0e9f412f578fee40678a24e3fd8a6d41037576867d635cf04ddc4
+	sha256sums_armv7h = 9625b3d681992c2f23a596d671b54fe51900001da73e0decbd1a786d72d7354a
+	source_x86_64 = electron43-chromedriver-43.9.1-x86_64.zip::https://github.com/electron/electron/releases/download/v43.9.1/chromedriver-v43.9.1-linux-x64.zip
+	source_x86_64 = electron43-43.9.1-x86_64.zip::https://github.com/electron/electron/releases/download/v43.9.1/electron-v43.9.1-linux-x64.zip
+	sha256sums_x86_64 = 2d315702e253b2ac50c73300e6ea9cb9629289790a0dbefc2e7c8df44483bb83
+	sha256sums_x86_64 = e533f1e5c5444359f13a01d0f622b03eb3605e8153fe75deec529511841c591b
 
 pkgname = electron43-bin
