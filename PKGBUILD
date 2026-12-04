@@ -11,7 +11,7 @@
 # /usr/bin/doubao 指向 /opt 下真身的软链接即可正常工作。
 
 pkgname=doubao-cli
-pkgver=2.39.1
+pkgver=2.39.2
 pkgrel=1
 pkgdesc='Doubao CLI: terminal AI agent for Doubao, usable from scripts and automation workflows'
 arch=('x86_64')
@@ -35,10 +35,10 @@ optdepends=(
 )
 options=('!strip' '!debug')
 source=(
-  "doubao-cli-${pkgver}-linux-x64.tar.gz::https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao_cli/2.39.1/doubao-cli-2.39.1-linux-x64-signed.tar.gz"
+  "doubao-cli-${pkgver}-linux-x64.tar.gz::https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao_cli/2.39.2/doubao-cli-2.39.2-linux-x64-signed.tar.gz"
   'LICENSE'
 )
-sha256sums=('3378f2ca202bc633cd252fa4287d190eae854ecce0ef110920f77a21e09ec175'
+sha256sums=('b0fba4b02bf53bfa4c3e0463de25a4c9bd4ce7c807d6866f332ec20ddf2225be'
             '28a013f498cab8e33069387e2c08eb82a4c378a3dc03e94c04443861437ca54a')
 noextract=("doubao-cli-${pkgver}-linux-x64.tar.gz")
 
