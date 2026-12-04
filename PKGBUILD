@@ -1,9 +1,9 @@
 # Maintainer: imjiaoyuan <imjiaoyuan@gmail.com>
 
 pkgname=foldseek
-_tag=10-941cd33
-pkgver=10_941cd33
-pkgrel=2
+_tag=11-b853a93
+pkgver=11_b853a93
+pkgrel=1
 pkgdesc="Fast and sensitive comparison of large protein structure sets"
 arch=('x86_64')
 url="https://github.com/steineggerlab/foldseek"
@@ -12,7 +12,7 @@ depends=('zlib' 'gcc-libs')
 makedepends=('cmake' 'rust')
 conflicts=('foldseek-bin')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/${_tag}.tar.gz")
-sha256sums=('0db8bf072c9ec895efc6aa3626c746f4ca020acc9b92e9b2292b56c8c9f8a943')
+sha256sums=('e60a0bbbf2821f55686d3606316856c77ee9e87d13e40c93b50dfc604e9528b4')
 
 # foldseek vendors mmseqs2 plus a Rust block-aligner crate built through
 # corrosion (offline, from the tarball), so a Rust toolchain is needed at
