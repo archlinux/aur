@@ -1,0 +1,24 @@
+pkgbase = stash-clipboard-bin
+	pkgdesc = Wayland clipboard manager with fast persistent history and multi-media support
+	pkgver = 0.5.2
+	pkgrel = 1
+	url = https://github.com/notashelf/stash
+	arch = x86_64
+	arch = aarch64
+	license = MPL-2.0
+	makedepends = patchelf
+	depends = gcc-libs
+	optdepends = wl-clipboard-rs: provides the wl-copy and wl-paste names as a drop-in for wl-clipboard
+	optdepends = pass: fetches the encryption passphrase for STASH_ENCRYPTION_PASSPHRASE_COMMAND
+	provides = stash-clipboard
+	conflicts = stash-clipboard
+	source = stash-LICENSE::https://raw.githubusercontent.com/notashelf/stash/v0.5.2/LICENSE
+	source = stash-README.md::https://raw.githubusercontent.com/notashelf/stash/v0.5.2/README.md
+	sha256sums = dc85005949e0479365d7828d938e0ecbe46990076ee90166f4c6f062c515ecae
+	sha256sums = f32e417eea01de8c3de16ef7e84db1cc7883cc4f5867bcf585d10ffd9665464e
+	source_x86_64 = stash-linux-amd64::https://github.com/notashelf/stash/releases/download/v0.5.2/stash-linux-amd64
+	sha256sums_x86_64 = 7633532b9fc0900dfcb327bad1ea5d57b9efacc4e71a923e19023c41f089a05e
+	source_aarch64 = stash-linux-arm64::https://github.com/notashelf/stash/releases/download/v0.5.2/stash-linux-arm64
+	sha256sums_aarch64 = 9e9f4f90428558a29e16c252fb444e1f06291867fc59905da9bc080022a5ffe6
+
+pkgname = stash-clipboard-bin
