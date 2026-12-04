@@ -4,8 +4,8 @@
 
 pkgname=sjmcl-bin
 pkgdesc='🌟 A Minecraft launcher from @SJMC-Dev'
-pkgver=1.4.1
-_github_pkgver=1.4.1
+pkgver=1.5.0
+_github_pkgver=1.5.0
 pkgrel=1
 arch=('x86_64' 'aarch64')
 license=(GPL-3.0,custom:LICENSE.EXTRA)
@@ -14,8 +14,8 @@ _baseurl="${url}/releases/download/v${_github_pkgver}"
 _source="SJMCL_${_github_pkgver}_linux_${CARCH}.deb"
 
 sha256sums=('a27ac3ee7cfc8a2956505d781d77695a179ffdbced5933779447b7022388ba6a')
-sha256sums_x86_64=('e3345856f555b7dbf2aa9e2df8dce18ce824ec11cad30510e35c1c4ba375b3e2')
-sha256sums_aarch64=('f359b4efd45766e1379b434da5948decc0bfc54d5e0a169c3d8f99db8788ad9f')
+sha256sums_x86_64=('70c68d370de3a7de72917c4ffca2c4aad3c18f6b0caf0fdb0add28f0564e3212')
+sha256sums_aarch64=('9cdc2ba67ddfa1ed912caaa1a2a51fb6d14e2c908a05052f69e4eb29993e2d8b')
 
 source=('LICENSE.EXTRA')
 source_x86_64=("${_baseurl}/${_source}")

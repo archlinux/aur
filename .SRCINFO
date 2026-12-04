@@ -1,6 +1,6 @@
 pkgbase = sjmcl-bin
 	pkgdesc = 🌟 A Minecraft launcher from @SJMC-Dev
-	pkgver = 1.4.1
+	pkgver = 1.5.0
 	pkgrel = 1
 	url = https://github.com/UNIkeEN/SJMCL
 	arch = x86_64
@@ -21,9 +21,9 @@ pkgbase = sjmcl-bin
 	options = !emptydirs
 	source = LICENSE.EXTRA
 	sha256sums = a27ac3ee7cfc8a2956505d781d77695a179ffdbced5933779447b7022388ba6a
-	source_x86_64 = https://github.com/UNIkeEN/SJMCL/releases/download/v1.4.1/SJMCL_1.4.1_linux_x86_64.deb
-	sha256sums_x86_64 = e3345856f555b7dbf2aa9e2df8dce18ce824ec11cad30510e35c1c4ba375b3e2
-	source_aarch64 = https://github.com/UNIkeEN/SJMCL/releases/download/v1.4.1/SJMCL_1.4.1_linux_x86_64.deb
-	sha256sums_aarch64 = f359b4efd45766e1379b434da5948decc0bfc54d5e0a169c3d8f99db8788ad9f
+	source_x86_64 = https://github.com/UNIkeEN/SJMCL/releases/download/v1.5.0/SJMCL_1.5.0_linux_x86_64.deb
+	sha256sums_x86_64 = 70c68d370de3a7de72917c4ffca2c4aad3c18f6b0caf0fdb0add28f0564e3212
+	source_aarch64 = https://github.com/UNIkeEN/SJMCL/releases/download/v1.5.0/SJMCL_1.5.0_linux_x86_64.deb
+	sha256sums_aarch64 = 9cdc2ba67ddfa1ed912caaa1a2a51fb6d14e2c908a05052f69e4eb29993e2d8b
 
 pkgname = sjmcl-bin
