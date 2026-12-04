@@ -1,6 +1,6 @@
 pkgbase = python-mediapipe-bin
 	pkgdesc = A cross-platform, customizable ML solutions for live and streaming media
-	pkgver = 1.2.3
+	pkgver = 1.3.0
 	pkgrel = 1
 	url = https://github.com/google/mediapipe
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = python-mediapipe-bin
 	depends = python-wheel
 	provides = python-mediapipe
 	conflicts = python-mediapipe
-	source = https://files.pythonhosted.org/packages/py3/m/mediapipe/mediapipe-1.2.3-py3-none-manylinux_2_28_x86_64.whl
-	sha256sums = 1fcda646cc7b96f73453acc416ce31d0fba287d0f1fc095865272a7ea6986497
+	source = https://files.pythonhosted.org/packages/py3/m/mediapipe/mediapipe-1.3.0-py3-none-manylinux_2_28_x86_64.whl
+	sha256sums = ebe8c22a8e682a44659a199b480bf133b8a852c17c851861373c9ed226583ed8
 
 pkgname = python-mediapipe-bin
