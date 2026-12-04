@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=another-redis-desktop-manager-bin
 _pkgname=Another-Redis-Desktop-Manager
-pkgver=1.7.5
+pkgver=1.7.6
 _electronversion=12
 pkgrel=1
 pkgdesc="A faster, better and more stable Redis desktop manager [GUI client].Prebuilt version.Use system-wide electron."
@@ -26,8 +26,8 @@ source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.AppImage::${url}/releases/downl
 sha256sums=('c0bca7c1b149b2d86d21b24413a7fd05eaf0b4a8ae9ab361da095c9b287e6ae0'
             '4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
-sha256sums_aarch64=('f3a7aadc30404fffec6f0e568a6debc364f11828caae63ed9bbd1e3b743444bd')
-sha256sums_x86_64=('a4b829ac81810360c2a3f3f3a7c4074ca7d84ce6c4ee8fa3acba8f7eaf77468b')
+sha256sums_aarch64=('fff359058f2a48959bde6c5c7cde6e58bee30c28b269861f0f307e570dffe782')
+sha256sums_x86_64=('6ee51c3ed14bfacbb184373c61d3f6130088441426a1d0113a95afb8738e434f')
 _get_app_dir() {
 	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
