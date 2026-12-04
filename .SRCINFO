@@ -1,6 +1,6 @@
 pkgbase = uqportal-bin
 	pkgdesc = uQ's file picker and Open with dialog: an xdg-desktop-portal backend in the uQ theme (prebuilt)
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uqportal
 	install = uqportal-bin.install
@@ -17,13 +17,13 @@ pkgbase = uqportal-bin
 	optdepends = papirus-icon-theme: the icons uQ uses
 	optdepends = ffmpegthumbnailer: thumbnails of videos
 	optdepends = uq: File picker page in uQ Settings
-	provides = uqportal=0.2.0
+	provides = uqportal=0.2.1
 	conflicts = uqportal
 	conflicts = uq<0.3.41
-	noextract = uqportal-0.2.0-1-x86_64.pkg.tar.zst
+	noextract = uqportal-0.2.1-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = uqportal-0.2.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqportal/releases/download/v0.2.0/uqportal-0.2.0-1-x86_64.pkg.tar.zst
-	sha256sums = 58b0b05a4b4510e1f026303b028c601f00e14182d194ccd43c6373e27e5e43bb
+	source = uqportal-0.2.1-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqportal/releases/download/v0.2.1/uqportal-0.2.1-1-x86_64.pkg.tar.zst
+	sha256sums = dbf679f0281eab67d45940cf93b5964791eca3b9be6d10f5a93b006905013b39
 
 pkgname = uqportal-bin
