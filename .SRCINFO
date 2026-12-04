@@ -1,6 +1,6 @@
 pkgbase = waymobar
 	pkgdesc = Wayland status bar written and configured in Haskell, with rivermonad widgets
-	pkgver = 0.5.0
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/prietus/waymobar
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = waymobar
 	optdepends = geoclue: locate the weather without a fixed place
 	optdepends = power-profiles-daemon: the power profile widget
 	optdepends = mako: the notifications widget (makoctl)
-	source = waymobar-0.5.0.tar.gz::https://github.com/prietus/waymobar/archive/v0.5.0.tar.gz
-	sha256sums = 6a3e05d50b338ac55530378909b3cfd95510bb3a3977efb578d416b0b0a1cf61
+	source = waymobar-0.6.0.tar.gz::https://github.com/prietus/waymobar/archive/v0.6.0.tar.gz
+	sha256sums = bf0047b6e476713bde4c67a7e394df9384a55102852612846bcb0576fac3a41a
 
 pkgname = waymobar
