@@ -1,6 +1,6 @@
 pkgbase = sober-bin
 	pkgdesc = Local-first repository governance and code review with native core grammars
-	pkgver = 2026.12.1
+	pkgver = 2026.12.2
 	pkgrel = 1
 	url = https://sober-dev.app
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = sober-bin
 	depends = tree-sitter<0.27
 	provides = sober
 	conflicts = sober
-	noextract = sober-grammars_v2026.12.1_linux_amd64.tar.gz
-	source = https://pkg.sober-dev.app/ce/sober_v2026.12.1_linux_amd64
+	noextract = sober-grammars_v2026.12.2_linux_amd64.tar.gz
+	source = https://pkg.sober-dev.app/ce/sober_v2026.12.2_linux_amd64
 	source = https://pkg.sober-dev.app/ce/SHA256SUMS
-	source = https://pkg.sober-dev.app/ce/sober-grammars_v2026.12.1_linux_amd64.tar.gz
-	sha256sums = 83a9f8887f581c312493b8515c0629a58ed3de7e973f2c6f1f14f819458e4a5a
+	source = https://pkg.sober-dev.app/ce/sober-grammars_v2026.12.2_linux_amd64.tar.gz
+	sha256sums = e377d7a926441a291424aebe471d17be16859fb03fae508bd42f011cf5315400
 	sha256sums = SKIP
 	sha256sums = 4cc4d4bb004dc374defa21a1f097f6ebb62acf22fff2d283946b6e30517f9978
 
