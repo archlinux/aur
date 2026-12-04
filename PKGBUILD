@@ -10,7 +10,7 @@
 
 pkgname=frenfoil-bin
 _pkgname=frenfoil
-pkgver=0.63.14
+pkgver=0.63.15
 pkgrel=1
 pkgdesc='e2e-only messenger on its own protocol, post-quantum'
 arch=('x86_64')
@@ -31,7 +31,7 @@ source=("${_pkgname}-${pkgver}-linux-x64.zip::${_relbase}/${_pkgname}-${pkgver}-
         "${_pkgname}.desktop")
 # Placeholders, not SKIP: an unverified download is worse than a build that refuses to start.
 # CI substitutes the real hashes; building this dir by hand fails until `updpkgsums` is run.
-sha256sums=('604807bf3a26b7b71ea18b00dd8b6365cb68b0545c88b8adc3e4ff6310eb29d3' '8142a5f1117c646af8dd0fb4affc02e8cfca023f53fe1c4b91b5c68fa47b1013')
+sha256sums=('a3aa9e1f89f8c96ba07b0cc78f52ca084e4f64dfc8724f98b510e4b120514658' '8142a5f1117c646af8dd0fb4affc02e8cfca023f53fe1c4b91b5c68fa47b1013')
 
 package() {
 	install -dm755 "$pkgdir/opt/$_pkgname"
