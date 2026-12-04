@@ -1,6 +1,6 @@
 pkgbase = cc-switch-bin
 	pkgdesc = A cross-platform desktop All-in-One assistant tool for Claude Code, Codex & Gemini CLI.
-	pkgver = 4.0.45
+	pkgver = 4.0.47
 	pkgrel = 1
 	url = https://github.com/farion1231/cc-switch
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = cc-switch-bin
 	conflicts = cc-switch
 	options = !strip
 	options = !debug
-	source_x86_64 = CC-Switch-v4.0.45-Linux-x86_64.deb::https://github.com/farion1231/cc-switch/releases/download/v4.0.45/CC-Switch-v4.0.45-Linux-x86_64.deb
-	md5sums_x86_64 = b063115c63b499367381d2aeabbc61c5
-	source_aarch64 = CC-Switch-v4.0.45-Linux-arm64.deb::https://github.com/farion1231/cc-switch/releases/download/v4.0.45/CC-Switch-v4.0.45-Linux-arm64.deb
-	md5sums_aarch64 = 81d0cf0e515736336571e6bd90a8b9eb
+	source_x86_64 = CC-Switch-v4.0.47-Linux-x86_64.deb::https://github.com/farion1231/cc-switch/releases/download/v4.0.47/CC-Switch-v4.0.47-Linux-x86_64.deb
+	md5sums_x86_64 = b12a3a63101697cd9a73128ed992a6fc
+	source_aarch64 = CC-Switch-v4.0.47-Linux-arm64.deb::https://github.com/farion1231/cc-switch/releases/download/v4.0.47/CC-Switch-v4.0.47-Linux-arm64.deb
+	md5sums_aarch64 = 9b654b8ca8bebe7f778a291bdc116bf8
 
 pkgname = cc-switch-bin
