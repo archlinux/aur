@@ -1,20 +1,20 @@
 pkgbase = modelharbor-bin
 	pkgdesc = Lokale KI-Chatmodelle mit einem Klick: Hardware-Erkennung, llama.cpp-Backends (CUDA/ROCm/Vulkan/Metal/SYCL/CPU), HuggingFace-Downloads, vier Presets.
-	pkgver = 2.0.0
+	pkgver = 2.0.11
 	pkgrel = 1
 	url = https://github.com/Goitonthefloor/modelharbor
 	arch = x86_64
 	license = LicenseRef-ModelHarbor
 	depends = electron45
-	provides = modelharbor=2.0.0
+	provides = modelharbor=2.0.11
 	conflicts = modelharbor
-	source = modelharbor-2.0.0-x86_64.AppImage::https://github.com/Goitonthefloor/modelharbor/releases/download/v2.0.0/ModelHarbor-2.0.0.AppImage
-	source = LICENSE-2.0.0::https://raw.githubusercontent.com/Goitonthefloor/modelharbor/v2.0.0/LICENSE
+	source = modelharbor-2.0.11-x86_64.AppImage::https://github.com/Goitonthefloor/modelharbor/releases/download/v2.0.11/ModelHarbor-2.0.11.AppImage
+	source = LICENSE-2.0.11::https://raw.githubusercontent.com/Goitonthefloor/modelharbor/v2.0.11/LICENSE
 	source = modelharbor.js
 	source = modelharbor.sh
-	sha256sums = cf626b35a055d510b6e2a5532fa3cb6fd948c94c38f75c37a9d8d8f1ffeb1597
+	sha256sums = 4aade4eb64ae49c937168fcf8ddc6849b8d6dc21d18e6b93d3dc6b6754c3a1ef
 	sha256sums = e167ae19419045aef48ea5eb6ec5685e7410b8f5fca2c8772533790391f79d90
-	sha256sums = b2190e52307557102005cf35ba6fdc921487428224761ecbc554d4dd91764c2b
+	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = modelharbor-bin
