@@ -1,7 +1,7 @@
 # Maintainer: aeneby <aaron (at) sowry (dot) nz>
 
 pkgname=beansprout
-pkgver=1.2.0
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="A DWM-style tiling window manager with built-in wallpaper and a clock/bar"
 arch=(x86_64)
@@ -11,7 +11,7 @@ conflicts=($pkgname-git)
 makedepends=(scdoc tllist wayland-protocols zig)
 depends=(fcft wayland libxkbcommon pixman)
 source=("https://codeberg.org/beansprout/beansprout/archive/v${pkgver}.tar.gz")
-sha256sums=('610797fa4268e8d7725a6c523dd55f4552eff166ca02c7c31a9bbcc95e6d3704')
+sha256sums=('46906bb1fb5bda39e9185a57e5f9c1a0df6768aebc94ae923c3d5c6fd77a47af')
 
 build() {
     cd "$srcdir/$pkgname"
