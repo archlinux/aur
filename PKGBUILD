@@ -2,7 +2,7 @@
 
 _appname=files_accesscontrol
 pkgname=nextcloud-app-files-accesscontrol
-pkgver=6.0.1
+pkgver=6.0.2
 pkgrel=1
 pkgdesc="Control access to files based on conditions."
 arch=('any')
@@ -10,7 +10,7 @@ url="https://github.com/nextcloud/files_accesscontrol"
 license=('AGPL-3.0-or-later')
 makedepends=('yq' 'rsync')
 source=("${_appname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha512sums=('fac09b1c1f332cb825b40ba4ce62a2280e89dadd38338a02629af98eabe18f313fc0531740a1de5af28190ba885dc3d35114cbfaeaed8eed1e2957c39866ae61')
+sha512sums=('b9370115a20e75ca7d3b2ace6144d23e833fd5da42e0ac0d34f0da958d67c92e3ba247b6076858e8d6ef6feab8c0124c31d3e74e1db9fb42e1a55f20e310b9ad')
 
 # BEGIN Boilerplate nextcloud version calculation adopted from other packages
 _get_nextcloud_versions() {
