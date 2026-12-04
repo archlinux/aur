@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}
 pkgdesc="A multiplatform, nano DLNA media server for the terminal"
 
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,7 +27,7 @@ depends=('glibc' 'libgcc')
 options=('!lto' '!strip')
 
 source=("${pkgname}-${pkgver}.tgz::${_ghurl}/archive/${_gitversion}.tar.gz")
-sha256sums=('591956fc7c3f2cdc9f6633c20bf96ede0480e3efed664ad28ba4afada218c849')
+sha256sums=('64416728bf8bedc19adb625fc1bbb5ff78ca7bb6a8bb1c5f2fbb7c702c17df58')
 
 
 prepare() {
