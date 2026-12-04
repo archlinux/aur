@@ -1,6 +1,6 @@
 pkgbase = gemini-web2api-go-bin
 	pkgdesc = Self-hosted OpenAI-compatible proxy for the Gemini web app (no API key needed), prebuilt binary
-	pkgver = 4.33.1
+	pkgver = 4.34.0
 	pkgrel = 1
 	url = https://github.com/zexadev/gemini-web2api-go
 	install = gemini-web2api-go-bin.install
@@ -14,13 +14,13 @@ pkgbase = gemini-web2api-go-bin
 	backup = etc/gemini-web2api-go/gemini-web2api-go.env
 	source = gemini-web2api-go.service
 	source = gemini-web2api-go.env
-	source = LICENSE::https://raw.githubusercontent.com/zexadev/gemini-web2api-go/v4.33.1/LICENSE
+	source = LICENSE::https://raw.githubusercontent.com/zexadev/gemini-web2api-go/v4.34.0/LICENSE
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
-	source_x86_64 = gemini-web2api-go::https://github.com/zexadev/gemini-web2api-go/releases/download/v4.33.1/gemini-web2api-go_v4.33.1_linux_amd64
-	sha256sums_x86_64 = 62b783fd8bc20b8cb23710746369d00414cab4f869104dd18103249cb65b0c9d
-	source_aarch64 = gemini-web2api-go::https://github.com/zexadev/gemini-web2api-go/releases/download/v4.33.1/gemini-web2api-go_v4.33.1_linux_arm64
-	sha256sums_aarch64 = c55cc4419045ecba9178ab8bd61a25cef55a830a481aeded34fae8f9badc751b
+	source_x86_64 = gemini-web2api-go::https://github.com/zexadev/gemini-web2api-go/releases/download/v4.34.0/gemini-web2api-go_v4.34.0_linux_amd64
+	sha256sums_x86_64 = 7effde866eeef3e4e1125ba02a7153f3d81846bdcbccd78b1bf9c3b870acca9f
+	source_aarch64 = gemini-web2api-go::https://github.com/zexadev/gemini-web2api-go/releases/download/v4.34.0/gemini-web2api-go_v4.34.0_linux_arm64
+	sha256sums_aarch64 = aeda0b705572f0a04f3a37aaa77ef6d6dda6c3eb25957966dd1eb7e9ea783925
 
 pkgname = gemini-web2api-go-bin
