@@ -6,7 +6,7 @@ _appname=myna
 pkgname=${_gitname}-bin
 pkgdesc="A terminal social media manager. Log in, write, schedule and post to 25 networks from one TUI."
 
-pkgver=0.57.0
+pkgver=0.58.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,8 +30,8 @@ source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}")
 sha256sums=('00292862536ec063f2c355939bd2f4c1129f127224ccbb385f051994211b6df0'
             'de1b680e8cf8ebf3641646e14f5c0730f726da2d9d6d211d498032c20d0d9e2c')
-sha256sums_x86_64=('f10ea8cf91a4e537f75977e1f2ced69cc696c2231565403bd6181a63d0011d9a')
-sha256sums_aarch64=('4ce6bfb3077651ba16a0f93b93a888a9c643f337defd497770b16cff4944acad')
+sha256sums_x86_64=('3cd851b12151ed2298a800a6df7b3489846712756dcd79a19852b9a3a3869d7b')
+sha256sums_aarch64=('e0dfbf2eaa07f927d8bfb6ef1b7a47cc872ba827b192153c79c367c2aeac8cb0')
 
 
 prepare() {
