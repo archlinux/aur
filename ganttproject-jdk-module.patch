@@ -1,0 +1,17 @@
+--- a/ganttproject
++++ b/ganttproject
+@@ -139,6 +139,14 @@
+     return 1
+   fi
+ 
++  # JavaFX Swing interop requires the jdk.unsupported.desktop module,
++  # which Arch's JRE packages do not ship.
++  if ! "$JAVA_COMMAND" --list-modules 2>/dev/null | grep -q '^jdk.unsupported.desktop@'; then
++    log "...missing jdk.unsupported.desktop module"
++    JAVA_COMMAND=""
++    return 1
++  fi
++
+   VERSION="$( $JAVA_COMMAND -version 2>&1 | grep version | head -n 1)"
+   log "...found $VERSION"
+   [[ "$VERSION" =~ \"21\. ]] && return 0;

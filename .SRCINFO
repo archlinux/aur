@@ -1,0 +1,19 @@
+pkgbase = ganttproject-bin
+	pkgdesc = Free project scheduling and management tool
+	pkgver = 3.4.3400
+	pkgrel = 5
+	url = https://www.ganttproject.biz/
+	arch = any
+	license = GPL-3.0-or-later
+	depends = jdk25-openjdk
+	depends = hicolor-icon-theme
+	depends = bash
+	provides = ganttproject
+	conflicts = ganttproject
+	noextract = ganttproject_3.4.3400-1_all.deb
+	source = https://dl.ganttproject.biz/ganttproject-3.4.3400/ganttproject_3.4.3400-1_all.deb
+	source = ganttproject-jdk-module.patch
+	sha256sums = 3105108d86852ddd93fb2469b9523c513db758d4e73bf9fe90467e4111b82300
+	sha256sums = 909e5bc7fda0497e498ca4bb8397bd222dc87b47acf8eb2ab2f26e69362a0bc1
+
+pkgname = ganttproject-bin
