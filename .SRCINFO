@@ -1,6 +1,6 @@
 pkgbase = xpipe-bin
 	pkgdesc = Access your entire server infrastructure from your local desktop.
-	pkgver = 24.13
+	pkgver = 24.14
 	pkgrel = 1
 	url = https://xpipe.io/
 	arch = aarch64
@@ -11,13 +11,13 @@ pkgbase = xpipe-bin
 	depends = alsa-lib
 	depends = ffmpeg4.4
 	depends = ffmpeg
-	provides = xpipe=24.13
+	provides = xpipe=24.14
 	conflicts = xpipe
 	source = xpipe.sh
 	sha256sums = c12f8021fc72dc6378d9f80d7fb98053918811b360aa7b15a9b102b65d0bc698
-	source_aarch64 = xpipe-24.13-aarch64.deb::https://github.com/xpipe-io/xpipe/releases/download/24.13/xpipe-installer-linux-arm64.deb
-	sha256sums_aarch64 = 113b26dd3b8c6fd7012303810f0d7ecbcce2ffabfa5629d320818026b10269e7
-	source_x86_64 = xpipe-24.13-x86_64.deb::https://github.com/xpipe-io/xpipe/releases/download/24.13/xpipe-installer-linux-x86_64.deb
-	sha256sums_x86_64 = 0cea623cca919f3fcf5820dbc4600f94e87d74f0d1544621f69d8976f28c9910
+	source_aarch64 = xpipe-24.14-aarch64.deb::https://github.com/xpipe-io/xpipe/releases/download/24.14/xpipe-installer-linux-arm64.deb
+	sha256sums_aarch64 = a501242afbe9b365e19be3263d9d77b2b80807c6a2f66989afd4db9a4c897522
+	source_x86_64 = xpipe-24.14-x86_64.deb::https://github.com/xpipe-io/xpipe/releases/download/24.14/xpipe-installer-linux-x86_64.deb
+	sha256sums_x86_64 = a86cd2df2c19a1bff27d29827847cd8a9d2cf1219a5e6495b4482cabb649cf04
 
 pkgname = xpipe-bin
