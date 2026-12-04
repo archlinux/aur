@@ -1,0 +1,19 @@
+pkgbase = easygen-bin
+	pkgdesc = Easy to use universal code/text generator
+	pkgver = 5.3.0
+	pkgrel = 1
+	url = https://github.com/go-easygen/easygen
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = easygen
+	conflicts = easygen
+	options = !debug
+	source = easygen-bin-5.3.0-LICENSE::https://raw.githubusercontent.com/go-easygen/easygen/v5.3.0/LICENSE
+	sha256sums = 3e0482c3a2906dc1519cdd3fefc55d429958b07319b353138fe392d573f17d4d
+	source_x86_64 = easygen-bin-5.3.0-x86_64.tar.gz::https://github.com/go-easygen/easygen/releases/download/v5.3.0/easygen_5.3.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 16913cb1eec2157234c35e42675e061aaadb042fb1ef24944124a0fd9e06103c
+	source_aarch64 = easygen-bin-5.3.0-aarch64.tar.gz::https://github.com/go-easygen/easygen/releases/download/v5.3.0/easygen_5.3.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 78ff89d353346a1ddd9472e7294d28eb66013b14e3b3ef784afc69f700048931
+
+pkgname = easygen-bin
