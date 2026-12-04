@@ -1,0 +1,36 @@
+#!/bin/sh
+dfl=$(printf '\x1b[0m')
+bold=$(printf '\x1b[1m')
+dim=$(printf '\x1b[2m')
+nobold=$(printf '\x1b[22m')
+green=$(printf '\x1b[32m')
+blue=$(printf '\x1b[34m')
+lvndr=$(printf '\x1b[35m')
+cyan=$(printf '\x1b[36m')
+post_install() {
+    echo "    ${blue}${dim}╔═══════════════╗"
+    echo "    ║ ${dfl}${blue}${bold}How to set up${nobold}${dim} ║"
+    echo "    ╚═══════════════╝${dfl}"
+    echo "  Run ${lvndr}systemctl enable set-rgb-full${dfl} and then ${lvndr}systemctl soft-reboot${dfl}."
+    echo "  Passing ${blue}--now${dfl} or running ${lvndr}systemctl start set-rgb-full${dfl} will not work if you"
+    echo "  are in a graphical session."
+    echo ""
+    echo "  If you need to exclude some of the displays from this workaround, create a"
+    echo "  drop-in that passes a list of connector names on standard input. For example:"
+    echo ""
+    echo "    ${dim}# /etc/systemd/system/set-rgb-full.service.d/50-exclude-displays.conf${dfl}"
+    echo "    ${green}${bold}StandardInputText=${dfl}!DP-1"
+    echo "    ${green}${bold}StandardInputText=${dfl}!DP-2"
+    echo ""
+    echo "  Alternatively, you can specify only the displays that should be affected:"
+    echo ""
+    echo "    ${dim}# /etc/systemd/system/set-rgb-full.service.d/50-displays.conf${dfl}"
+    echo "    ${green}${bold}StandardInputText=${dfl}HDMI-A-1"
+    echo "    ${green}${bold}StandardInputText=${dfl}HDMI-A-2"
+    echo ""
+    echo "  Or read either of the above two forms of list from a file:"
+    echo ""
+    echo "    ${dim}# /etc/systemd/system/set-rgb-full.service.d/50-displays.conf${dfl}"
+    echo "    ${green}${bold}StandardInputText=${dfl}file:/etc/set-rgb-full.conf"
+    echo ""
+}

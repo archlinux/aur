@@ -1,0 +1,16 @@
+pkgbase = set-rgb-full
+	pkgdesc = Workaround for Linux 7.3 display contrast regression on AMDGPU
+	pkgver = 1.0.0
+	pkgrel = 1
+	install = messag.install
+	arch = any
+	license = 0BSD
+	depends = python
+	depends = libdrm
+	options = !debug
+	source = set-rgb-full
+	source = set-rgb-full.service
+	b2sums = SKIP
+	b2sums = SKIP
+
+pkgname = set-rgb-full

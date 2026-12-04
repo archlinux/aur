@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+if __name__ != "__main__": raise ImportError()
+import sys
+import os
+import subprocess as sb
+
+verbose = "VERBOSE" in os.environ
+
+### begin SGR helpers ###
+CSI = "\x1b["
+def end_code(c):
+    if  1 <= c <=  2: return 22
+    if  5 <= c <=  6: return 25
+    if  3 <= c <=  4 or   7 <= c <=   9: return c + 20
+    if 30 <= c <= 37 or  90 <= c <=  97: return 39
+    if 40 <= c <= 47 or 100 <= c <= 107: return 49
+
+def with_sgr(s, c):
+    c = int(c)
+    return f"{CSI}{c}m{s}{CSI}{end_code(c)}m"
+def bold  (s): return with_sgr(s, 1)
+def italic(s): return with_sgr(s, 3)
+def red   (s): return with_sgr(s, 31)
+def green (s): return with_sgr(s, 32)
+def yellow(s): return with_sgr(s, 33)
+def blue  (s): return with_sgr(s, 34)
+ERROR = bold(red("error") + ':')
+INFO  = bold(blue("info") + ':')
+SKIPPING = red("skipping")
+SUCCESS  = green("success")
+### end SGR helpers ###
+
+### begin misc helpers ###
+def eprint(*args, **kwargs):
+    kwargs["file"] = sys.stderr
+    return print(*args, **kwargs)
+
+def n_tabs(s):
+    n = 0
+    for c in s:
+        if c != '\t': break
+        n += 1
+    return n
+
+def strip_comment(s):
+    idx = s.rfind('#')
+    if idx != -1: return s[:idx]
+    else: return s
+
+def run(*args, **kwargs):
+    if "stdout" not in kwargs: kwargs["stdout"] = sb.PIPE
+    if "check"  not in kwargs: kwargs["check"]  = True
+    if not verbose and "stderr" not in kwargs: kwargs["stderr"] = sb.DEVNULL
+    return sb.run(*args, **kwargs)
+### end misc helpers ###
+
+def filter_lines(lines):
+    lines = map(str.rstrip, lines)
+    for line in lines:
+        if line == "Connectors:":
+            next(lines, None) # skip table header
+            break
+    for line in lines:
+        if len(line) == 0: continue
+        if line == "CRTCs:": break
+        yield line
+
+
+def set_connector(id, disp_name):
+    eprint(f"   {bold(green('Setting'))} {disp_name} (ID {yellow(id)}) to full-range RGB…", end="")
+
+    cmd = ["modetest", "-w", id + ":Broadcast RGB:1"]
+    rslt = run(cmd, stderr=sb.PIPE, text=True, check=False)
+
+    if "failed to set CONNECTOR" in rslt.stderr:
+        eprint()
+        eprint(rslt.stderr, end="")
+        return False
+    else:
+        eprint(f" {SUCCESS}")
+        if verbose: eprint(rslt.stderr, end="")
+        return True
+
+### main ###
+if len(sys.argv) > 1:
+    eprint(ERROR, "command-line arguments are not accepted")
+    sys.exit(2)
+
+conf_connectors = (strip_comment(ln.lstrip()).rstrip() for ln in sys.stdin)
+conf_connectors = (c for c in conf_connectors if len(c) != 0)
+incl_connectors, excl_connectors, exclude_by_default = [], [], False
+for c in conf_connectors:
+    if c.startswith("!"):
+        c = c[1:]
+        if len(c) == 0:
+            eprint(ERROR, "expected connector name")
+            sys.exit(2)
+        excl_connectors.append(c)
+    else:
+        exclude_by_default = True
+        incl_connectors.append(c)
+
+lines = filter_lines(run(["modetest"], text=True).stdout.splitlines())
+
+failed = False
+for line in lines: # for every connector
+    if line[0].isspace(): continue
+
+    fields = line.split()
+    id, name = fields[0], fields[3]
+    disp_name = yellow(name)
+
+    if exclude_by_default and name not in incl_connectors:
+        if verbose: eprint(INFO, f"{disp_name} is not on the list of connectors, {SKIPPING}")
+        continue
+    if name in excl_connectors:
+        if verbose: eprint(INFO, f"{disp_name} has been excluded, {SKIPPING}")
+        continue
+
+    for line in lines:
+        if line == "  props:": break
+
+    should_set = None
+    for line in lines: # for every connector proprety
+        line_n_tabs = n_tabs(line)
+        if line_n_tabs > 1: continue
+        if line_n_tabs < 1: break
+        fields = line.split()
+
+        if fields[1:] == ["Broadcast", "RGB:"]:
+            for line in lines: # for every field of a property
+                line_n_tabs = n_tabs(line)
+                if line_n_tabs > 2: continue
+                if line_n_tabs < 2: break
+                fields = line.split()
+                if fields[0] == "value:":
+                    should_set = fields[1] == "0"
+                    break # iteration through property fields
+
+        if should_set is not None: break # iteration through properties
+
+    if should_set: failed = not set_connector(id, disp_name) or failed
+    elif verbose:
+        if should_set is None:
+            eprint(INFO, f"{yellow(name)} has no Broadcast RGB property, {SKIPPING}")
+        else:
+            eprint(INFO, f"{yellow(name)} has Broadcast RGB property not set to Automatic, {SKIPPING}")
+
+if failed: sys.exit(1)
