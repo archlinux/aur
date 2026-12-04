@@ -4,6 +4,7 @@ pkgbase = libfaxtiff-git
 	pkgrel = 1
 	url = https://github.com/thinkoid/libfaxtiff
 	arch = x86_64
+	arch = aarch64
 	license = libtiff
 	makedepends = git
 	makedepends = meson
