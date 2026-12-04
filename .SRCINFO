@@ -1,7 +1,7 @@
 pkgbase = libfaxtiff-git
 	pkgdesc = CCITT Group 3/4 fax codec extracted from libtiff
 	pkgver = r40.914a96a
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/thinkoid/libfaxtiff
 	arch = x86_64
 	arch = aarch64
