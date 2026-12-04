@@ -1,0 +1,24 @@
+pkgbase = blenderwright
+	pkgdesc = MCP server and add-on for controlling Blender over an authenticated local connection
+	pkgver = 3.1.1
+	pkgrel = 1
+	url = https://blenderwright.holdmybeer.gg/
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-hatchling
+	makedepends = python-installer
+	depends = python
+	depends = python-mcp1>=1.26
+	depends = python-pydantic
+	optdepends = blender: Blender 5.2 or newer for the add-on
+	optdepends = python-ollama: built-in Ollama chat client
+	noextract = blenderwright-addon-3.1.1.zip
+	source = https://files.pythonhosted.org/packages/source/b/blenderwright/blenderwright-3.1.1.tar.gz
+	source = blenderwright-addon-3.1.1.zip::https://github.com/HoldMyBeer-gg/blenderwright/releases/download/v3.1.1/blenderwright-3.1.1.zip
+	source = README.arch.md
+	sha256sums = 0bc35b4f27d84207b169d2d1b58d9e8ecd9532266fa719fbfbfa39db1f28a143
+	sha256sums = 9abf165012266ffa2dce0b1d6bf26c40aa98b5c27c6791cc89250f77e4f76366
+	sha256sums = 9f666000236d98fc612ac60074635f443f051a275bc5baa4d5a24994fc595e75
+
+pkgname = blenderwright
