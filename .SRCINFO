@@ -1,6 +1,6 @@
 pkgbase = nysm-bin
 	pkgdesc = Manage cloud secret manager secrets from the command line
-	pkgver = 0.3.1
+	pkgver = 0.3.2
 	pkgrel = 1
 	url = https://github.com/endoze/nysm
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = nysm-bin
 	provides = nysm
 	conflicts = nysm
 	options = !debug
-	source_x86_64 = nysm-bin-0.3.1-x86_64.tar.xz::https://github.com/endoze/nysm/releases/download/v0.3.1/nysm-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = bcce3d10a57518acf57f56101fa2165f2472c31ae38d99aae0b5f1ace95944c2
-	source_aarch64 = nysm-bin-0.3.1-aarch64.tar.xz::https://github.com/endoze/nysm/releases/download/v0.3.1/nysm-aarch64-unknown-linux-gnu.tar.xz
-	sha256sums_aarch64 = 8d8e90f8f4dedbee9a68fd97f4343d889d7cb569c0a8df035d884f1de2dc5897
+	source_x86_64 = nysm-bin-0.3.2-x86_64.tar.xz::https://github.com/endoze/nysm/releases/download/v0.3.2/nysm-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 929fb501bbdb5c5ad56f570d1a3736f9b52e39f6fc598e3b51d5b723e2887d5b
+	source_aarch64 = nysm-bin-0.3.2-aarch64.tar.xz::https://github.com/endoze/nysm/releases/download/v0.3.2/nysm-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = d82f97163b00185d22eec34e2b524a5bd9c4ea369b039ab0fed8c4f6fa051764
 
 pkgname = nysm-bin
