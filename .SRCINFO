@@ -1,0 +1,16 @@
+pkgbase = bloom-bin
+	pkgdesc = A highly efficient Bloom filter library and command line tool written in Go
+	pkgver = 0.2.4
+	pkgrel = 1
+	url = https://github.com/dcso/bloom
+	arch = x86_64
+	license = BSD-2-Clause
+	provides = bloom
+	conflicts = bloom
+	options = !debug
+	source = bloom-bin-0.2.4-LICENSE::https://raw.githubusercontent.com/dcso/bloom/v0.2.4/LICENSE
+	sha256sums = fd8e289eb24382a80f9d08f91a7d570eb2d3889bd9a9280c27e7d06372830666
+	source_x86_64 = bloom-bin-0.2.4-x86_64::https://github.com/dcso/bloom/releases/download/v0.2.4/bloom_linux_amd64.bin
+	sha256sums_x86_64 = 8992544016f32f584a25e50e671259042ea03ebf2bc3c5cf9bb82db43b39e33d
+
+pkgname = bloom-bin
