@@ -1,6 +1,6 @@
 pkgbase = ai-usagebar-bin
 	pkgdesc = Omarchy/Waybar widgets + TUI for AI plan usage (prebuilt binary)
-	pkgver = 1.57.1
+	pkgver = 1.57.2
 	pkgrel = 1
 	url = https://github.com/akitaonrails/ai-usagebar
 	arch = x86_64
@@ -9,19 +9,19 @@ pkgbase = ai-usagebar-bin
 	depends = gcc-libs
 	optdepends = waybar: status bar that hosts the widget
 	optdepends = libnotify: desktop notifications on hard auth failures
-	provides = ai-usagebar=1.57.1
+	provides = ai-usagebar=1.57.2
 	conflicts = ai-usagebar
 	conflicts = ai-usagebar-debug
 	options = !strip
 	options = !debug
 	validpgpkeys = AE42EF5D73DD92E248815C95B65CCCAF64A99438
-	source_x86_64 = ai-usagebar-1.57.1-x86_64.tar.gz::https://github.com/akitaonrails/ai-usagebar/releases/download/v1.57.1/ai-usagebar-linux-x86_64.tar.gz
-	source_x86_64 = ai-usagebar-1.57.1-x86_64.tar.gz.sig::https://github.com/akitaonrails/ai-usagebar/releases/download/v1.57.1/ai-usagebar-linux-x86_64.tar.gz.sig
-	sha256sums_x86_64 = 8b5069d9538d7949a267bede42d45df34a3461b6a7785f84750a3247ba70ba83
+	source_x86_64 = ai-usagebar-1.57.2-x86_64.tar.gz::https://github.com/akitaonrails/ai-usagebar/releases/download/v1.57.2/ai-usagebar-linux-x86_64.tar.gz
+	source_x86_64 = ai-usagebar-1.57.2-x86_64.tar.gz.sig::https://github.com/akitaonrails/ai-usagebar/releases/download/v1.57.2/ai-usagebar-linux-x86_64.tar.gz.sig
+	sha256sums_x86_64 = 0a47491a28415397b10e7d4f8641c44592d7bc4ba3d31f25591c699ee90f5785
 	sha256sums_x86_64 = SKIP
-	source_aarch64 = ai-usagebar-1.57.1-aarch64.tar.gz::https://github.com/akitaonrails/ai-usagebar/releases/download/v1.57.1/ai-usagebar-linux-aarch64.tar.gz
-	source_aarch64 = ai-usagebar-1.57.1-aarch64.tar.gz.sig::https://github.com/akitaonrails/ai-usagebar/releases/download/v1.57.1/ai-usagebar-linux-aarch64.tar.gz.sig
-	sha256sums_aarch64 = 31031c45a3ddcd7aba0c8f9cdd7a014f68786f40d4a3db18e81a3e24d653d89e
+	source_aarch64 = ai-usagebar-1.57.2-aarch64.tar.gz::https://github.com/akitaonrails/ai-usagebar/releases/download/v1.57.2/ai-usagebar-linux-aarch64.tar.gz
+	source_aarch64 = ai-usagebar-1.57.2-aarch64.tar.gz.sig::https://github.com/akitaonrails/ai-usagebar/releases/download/v1.57.2/ai-usagebar-linux-aarch64.tar.gz.sig
+	sha256sums_aarch64 = 37ee0dedc2159e59843fa607368d1d5750f55462335e076abdb2a643f71d3e9e
 	sha256sums_aarch64 = SKIP
 
 pkgname = ai-usagebar-bin
