@@ -1,7 +1,7 @@
 # Maintainer: Valentin Batz <valentin.batz+archlinux@posteo.de>
 
 pkgname=mex
-pkgver=3.2.0
+pkgver=3.2.1
 pkgrel=1
 pkgdesc="Terminal UI to browse and debug mDNS/DNS-SD on the local link — live services, records, queries, raw packets, and anomaly detection"
 arch=('x86_64')
@@ -11,7 +11,7 @@ makedepends=('cargo' 'cargo-auditable' 'git' 'rust')
 options=('!strip' '!emptydirs')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/hrzlgnm/$pkgname/archive/refs/tags/v$pkgver.tar.gz"
         "$pkgname-$pkgver.tar.gz.asc::https://github.com/hrzlgnm/$pkgname/releases/download/v$pkgver/v$pkgver.tar.gz.asc")
-sha256sums=('483cb79d98dde3187d5ae8f15772b8fb1c3e892c047b1b0a06173ff26bdeeee3' 'SKIP')
+sha256sums=('326b49aae82b6e05c32678b4d610337bfd3cdefb4d0ac28fa51e67d5af2918c4' 'SKIP')
 validpgpkeys=('030E86C19549819CB9BA36B8A97DB931AA7EFF13')
 _builddir="$pkgname-$pkgver"
 prepare() {
