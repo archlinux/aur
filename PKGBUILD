@@ -1,7 +1,7 @@
 # Maintainer: Martin Siebenborn <m siebenborn at gmx dot de>
 # Contributor: Ankit Tyagi <civil tyagi At GoogleMail Dot Com>
 pkgname=getfem
-pkgver=v5.5
+pkgver=v5.6
 pkgrel=1
 pkgdesc="A finite element framework for partial differential equations"
 arch=('x86_64')
