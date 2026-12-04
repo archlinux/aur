@@ -123,10 +123,10 @@
 
 
 # Kernel version
-_kernel_major=7.2
-_kernel_minor=7
+_kernel_major=7.3
+_kernel_minor=6
 # Clear Linux patches version
-_clr=7.2.7-1608
+_clr=7.3.6-1611
 # Source directory names
 _src_linux=linux-${_kernel_major}
 
@@ -146,8 +146,8 @@ source=(
     "https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-${_kernel_major}.tar.sign"
     "https://cdn.kernel.org/pub/linux/kernel/v7.x/patch-${_kernel_major}.${_kernel_minor}.xz"
     "tachyon::git+https://git.staropensource.de/StarOpenSource/Linux-Tachyon.git"
-    "git+https://github.com/openzfs/zfs.git#tag=zfs-2.4.4"
-    "0001-cjktty.patch::https://github.com/bigshans/cjktty-patches/raw/master/v7.x/cjktty-7.2.patch"
+    "git+https://github.com/openzfs/zfs.git#tag=zfs-2.4.5"
+    "0001-cjktty.patch::https://github.com/bigshans/cjktty-patches/raw/master/v7.x/cjktty-7.3.5.patch"
     "0002-cjktty-32.patch::https://github.com/bigshans/cjktty-patches/raw/master/cjktty-add-cjk32x32-font-data.patch"
 )
 
@@ -156,9 +156,9 @@ source=(
 # -> SHA-256 checksums of the package's sources
 #    These need to be updated each release; see the 'source' array
 sha256sums=(
-    "f9fef3d14c0df53819026f4be74459835c2a0b0dcbf5b5bbd9ea19f0829402b3"
+    "87363c24f10e06321eb362765521094e94471f6bff8bce2d6b3e40f39f004953"
     "SKIP"
-    "7d08d70146f0c81bfd529d97450044d356e774a93ae2ec041e7cd825f48b0695"
+    "11f630161b995ae31bbf79e9056e22b291bd47a389c9ad542091b4f342616718"
     "SKIP"
     'SKIP'
     'SKIP'
@@ -259,7 +259,7 @@ _get_patches() {
 ## Invokes '_get_patches' and applies them as well as KCC
 _apply_patches() {
     _info "Applying patches"
-
+    
     # Patch with kernel update patch
     _info "Applying kernel update patch"
     patch -sNp1 -i ../patch-${_kernel_major}.${_kernel_minor} || true
