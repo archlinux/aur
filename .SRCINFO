@@ -1,6 +1,6 @@
 pkgbase = python-fla-core
 	pkgdesc = Core operations for flash-linear-attention
-	pkgver = 0.6.0
+	pkgver = 0.6.1
 	pkgrel = 1
 	url = https://github.com/fla-org/flash-linear-attention
 	arch = any
@@ -21,9 +21,9 @@ pkgbase = python-fla-core
 	optdepends = python-causal-conv1d: optimized CUDA short-convolution backend
 	optdepends = python-flash-attn: FlashAttention backend for MoBA
 	optdepends = python-tilelang: TileLang kernels
-	source = flash-linear-attention-0.6.0.tar.gz::https://github.com/fla-org/flash-linear-attention/archive/refs/tags/v0.6.0.tar.gz
+	source = flash-linear-attention-0.6.1.tar.gz::https://github.com/fla-org/flash-linear-attention/archive/refs/tags/v0.6.1.tar.gz
 	source = no-pip-split-validation.py
-	sha256sums = 9d1bd45a0151561c05f41c4f09c9fbe41380c013f4102398db0ed53acea5c008
+	sha256sums = 37db727866b9d9375a976d14afa1bab33a6dd6bd9d65b4737a80d7fefb8063e1
 	sha256sums = 72acc3da18c34853e19311511307cb17636e68aec812b5efeeb4b649d3d95c15
 
 pkgname = python-fla-core
