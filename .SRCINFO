@@ -1,7 +1,7 @@
 pkgbase = li-panel-git
 	pkgdesc = Customizable HTML panel/desktop widget.
 	pkgver = 1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/mi4code/li-panel
 	arch = x86_64
 	arch = aarch64
