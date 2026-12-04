@@ -1,0 +1,28 @@
+# yay/pacman runs this as root, so the package cannot know which user is
+# installing. Link the AppImage into the home of the user behind sudo, so it
+# also shows up in ~/Applications.
+link_user_appimage() {
+  user=${SUDO_USER:-$(logname 2>/dev/null || true)}
+  [ -n "$user" ] && [ "$user" != root ] || return 0
+  home=$(getent passwd "$user" | cut -d: -f6) || return 0
+  [ -n "$home" ] && [ -d "$home" ] || return 0
+  install -d -m 755 -o "$user" -g "$(id -gn "$user")" "$home/Applications" 2>/dev/null || return 0
+  ln -sfn /opt/twindesk/twindesk.AppImage "$home/Applications/TwinDesk-FullKVM.AppImage" 2>/dev/null || true
+  chown -h "$user":"$(id -gn "$user")" "$home/Applications/TwinDesk-FullKVM.AppImage" 2>/dev/null || true
+}
+
+post_install() {
+  link_user_appimage
+}
+
+post_upgrade() {
+  link_user_appimage
+}
+
+post_remove() {
+  user=${SUDO_USER:-$(logname 2>/dev/null || true)}
+  [ -n "$user" ] && [ "$user" != root ] || return 0
+  home=$(getent passwd "$user" | cut -d: -f6) || return 0
+  [ -L "$home/Applications/TwinDesk-FullKVM.AppImage" ] || return 0
+  rm -f "$home/Applications/TwinDesk-FullKVM.AppImage"
+}

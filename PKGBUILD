@@ -8,6 +8,7 @@
 #   /opt/twindesk/twindesk.AppImage
 # Installed files/directories:
 #   /opt/twindesk/
+#   ~/Applications/TwinDesk-FullKVM.AppImage (symlink to /opt/twindesk/twindesk.AppImage, created for the user running yay/pacman)
 #   /usr/share/applications/twindesk.desktop
 #   /usr/share/icons/hicolor/512x512/apps/twindesk.png
 #   /usr/share/licenses/twindesk-fullkvm-bin/
@@ -44,7 +45,7 @@
 #   The default Drive folder is $HOME/TwinDesk Drive; photo backup writes to the XDG pictures directory, and virtual camera support needs v4l2loopback-dkms.
 pkgname='twindesk-fullkvm-bin'
 pkgver='3.3.3'
-pkgrel=2
+pkgrel=3
 pkgdesc='TwinDesk FullKVM (Professional) edition: share screen, mouse, keyboard, clipboard, files and sound'
 arch=('x86_64')
 url='https://github.com/InukaAsith/TwinDesk'
@@ -57,6 +58,7 @@ conflicts=('twindesk' 'twindesk-bin')
 replaces=()
 options=('!strip' '!debug')
 backup=()
+install='twindesk-fullkvm-bin.install'
 source=('TwinDesk-FullKVM-3.3.3-x86_64.AppImage::https://github.com/InukaAsith/TwinDesk/releases/download/v3.3.3/TwinDesk-FullKVM-3.3.3-x86_64.AppImage')
 sha256sums=('62ec24e8f1f01a53ce5cc090c6b66edb6453091c39eaeb67a783993d0129cede')
 noextract=('TwinDesk-FullKVM-3.3.3-x86_64.AppImage')
