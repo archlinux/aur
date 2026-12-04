@@ -1,6 +1,6 @@
 pkgbase = python-handcalcs
 	pkgdesc = Python library for converting Python calculations into rendered latex
-	pkgver = 2.0.0
+	pkgver = 2.2.0
 	pkgrel = 1
 	url = https://github.com/connorferster/handcalcs
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = python-handcalcs
 	depends = python-innerscope
 	depends = python-pyparsing
 	optdepends = python-nb-hideinputs: exporter support
-	source = handcalcs-2.0.0.tar.gz::https://github.com/connorferster/handcalcs/archive/v2.0.0.tar.gz
-	sha512sums = 1d841ad097e1a1e4c8ebf4745873032dc7433fd08b7ff405a1945fb8d9bd385b184401f2d02dbc93f238e1e1dcba0d71b18486f2f81af36c36022c925fc23cf0
+	source = handcalcs-2.2.0.tar.gz::https://github.com/connorferster/handcalcs/archive/v2.2.0.tar.gz
+	sha512sums = 1207e2ccbdce918cd52a65fa94758d5e7f8ec8336c44050962baa8724646745135524cc813dd53f9d0e7ff1c0012d66169d3d1f8df5772bb272bfd90f22668e2
 
 pkgname = python-handcalcs
