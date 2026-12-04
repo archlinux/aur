@@ -1,7 +1,7 @@
 # Maintainer: imjiaoyuan <imjiaoyuan@gmail.com>
 
 pkgname=ctty
-pkgver=1.4.1
+pkgver=1.4.3
 pkgrel=1
 pkgdesc="Lightweight all-in-one TUI connection manager for SSH, serial, SFTP, telnet and FTP"
 arch=('x86_64')
@@ -11,7 +11,7 @@ makedepends=('go')
 conflicts=('ctty-bin')
 options=('!strip' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('0cda49232b3f0487959bbd234d810b1807d010348037ba75ea1030746f2d3fbe')
+sha256sums=('f335a1e318927d2c499bb2af101e2f70c9c5953c7da05f2fb2a2d223527eb96b')
 
 build() {
     cd "$srcdir/ctty-$pkgver"
