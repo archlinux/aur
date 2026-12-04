@@ -1,0 +1,20 @@
+pkgbase = appbox-bin
+	pkgdesc = 43 private, offline-first tools in one app: calculators, unit & currency converters, developer utilities (JSON, JWT, regex, Unix timestamps, subnet, chmod), timers, finance & health.
+	pkgver = 4.0.0
+	pkgrel = 1
+	url = https://appbox.msyb.dev/
+	arch = x86_64
+	license = MIT
+	depends = electron45
+	provides = appbox=4.0.0
+	conflicts = appbox
+	source = appbox-4.0.0.deb::https://github.com/shehari007/appbox-multi-toolkit/releases/download/v4.0.0/AppBox-4.0.0-amd64.deb
+	source = LICENSE-4.0.0::https://raw.githubusercontent.com/shehari007/appbox-multi-toolkit/v4.0.0/LICENSE
+	source = appbox.js
+	source = appbox.sh
+	sha256sums = 42d8f1489c15d745663881151bd5b0e5f027487f72487210d1ff0a6d9bc6d93a
+	sha256sums = 3e20115763fa790c3eccba697a33b8d5b7f450ccf7e72a4bf5be6fef2fa595d5
+	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+
+pkgname = appbox-bin
