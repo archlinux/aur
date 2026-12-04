@@ -1,6 +1,6 @@
 # Maintainer: Jürg Rechsteiner <info@computer-experte.ch>
 pkgname=verlauf-leeren
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=2
 pkgdesc="Selektives Löschen von KDE-/GTK-Verlaufs- und Cache-Daten (GUI und CLI)"
 arch=('any')
@@ -12,7 +12,7 @@ optdepends=('libnotify: Desktop-Benachrichtigungen (--notify)'
 makedepends=('git')
 # Der Tag v${pkgver} muss im Repository existieren (git tag v2.0.0 && git push --tags)
 source=("${pkgname}::git+${url}.git#tag=v${pkgver}")
-sha256sums=('cc2a8a182a7127d56018b771096228c92f1c73fc1c686fe77d3d7d1be7178090')
+sha256sums=('50e7d21082fd5cef71a65fe446bc590d3dd25cfdd05ca7365da15ca15f1df20d')
 
 check() {
     cd "${pkgname}"

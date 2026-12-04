@@ -1,6 +1,6 @@
 pkgbase = verlauf-leeren
 	pkgdesc = Selektives Löschen von KDE-/GTK-Verlaufs- und Cache-Daten (GUI und CLI)
-	pkgver = 2.0.0
+	pkgver = 2.0.1
 	pkgrel = 2
 	url = https://github.com/wergosam/verlauf-leeren
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = verlauf-leeren
 	depends = python-pyqt6
 	optdepends = libnotify: Desktop-Benachrichtigungen (--notify)
 	optdepends = qt6-tools: qdbus6 für Klipper und Abmelden
-	source = verlauf-leeren::git+https://github.com/wergosam/verlauf-leeren.git#tag=v2.0.0
-	sha256sums = cc2a8a182a7127d56018b771096228c92f1c73fc1c686fe77d3d7d1be7178090
+	source = verlauf-leeren::git+https://github.com/wergosam/verlauf-leeren.git#tag=v2.0.1
+	sha256sums = 50e7d21082fd5cef71a65fe446bc590d3dd25cfdd05ca7365da15ca15f1df20d
 
 pkgname = verlauf-leeren
