@@ -2,7 +2,7 @@
 # Builds from the release's prebuilt Exact tarball (the Exact app needs the
 # Exact toolchain, so it is not compiled here).
 pkgname=regina-app
-pkgver=0.1.37
+pkgver=0.1.38
 pkgrel=1
 pkgdesc="Regina desktop terminal for herdr-core hosts (Exact build; replaces the herdr-app GPUI app, which is no longer packaged)"
 arch=('x86_64')
@@ -24,11 +24,11 @@ provides=('herdr-app')
 conflicts=('herdr-app' 'regina-app-bin')
 options=('!strip' '!debug')
 source=(
-  "regina-exact-linux-x86_64.tar.gz::https://github.com/patcito/regina/releases/download/v0.1.37/regina-exact-linux-x86_64.tar.gz"
+  "regina-exact-linux-x86_64.tar.gz::https://github.com/patcito/regina/releases/download/v0.1.38/regina-exact-linux-x86_64.tar.gz"
   "regina.desktop"
 )
 sha256sums=(
-  'cc75cde82e84cd9d0ad914aa0ad55e07f8b3b329c5303d3f5be68d929b834143'
+  'bb0dafc399dbd30601c65dab18f62524d9fc17edf34fb8aa3f49545484fb8d5d'
   '34f4fd9a63bf66de42c79030efd8a02938a839b62e388cf39c2531eb865f1bfc'
 )
 noextract=("regina-exact-linux-x86_64.tar.gz")
