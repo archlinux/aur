@@ -1,13 +1,13 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=sodam-git
 _pkgname=SodaM
-pkgver=0.4.1.r1.g6fbb561
+pkgver=0.4.2.r6.g0f96da0
 pkgrel=1
 pkgdesc="Native Qishui Music desktop client built with GPUI."
 arch=('any')
 url="https://sodahub-org.github.io/sodam"
 _ghurl="https://github.com/sodahub-org/sodam"
-license=('AGPL-3.0-only')
+license=('AGPL-3.0-or-later')
 provides=("${pkgname%-git}")
 conflicts=("${pkgname%-git}")
 depends=(
@@ -20,6 +20,7 @@ depends=(
 makedepends=(
 	'git'
 	'rustup'
+	'imagemagick'
 )
 source=("${pkgname//-/.}::git+${_ghurl}.git")
 sha256sums=('SKIP')
@@ -47,12 +48,13 @@ _set_rust_build_env() {
 	mkdir -p "${HOME}" "${CARGO_HOME}"
 }
 _generate_icons() {
-	local _sizes=(16 24 32 48 64 96 128 256 512 1024) _src="$(_get_project_dir)/crates/${pkgname%-git}/assets/brand/${pkgname%-git}-icon-macos.png" _s
+	local _src="$(_get_project_dir)/crates/${pkgname%-git}/assets/brand/${pkgname%-git}-icon-macos.png" _s _max _last=0 _sizes=()
+	_max=$(magick identify -format '%[fx:min(w,h)]' "${_src}") || return 1
+	for (( _s=16; _s<=_max; _s*=2 )); do
+		_sizes+=("$_s"); _last=$_s; (( _s<=64 && _s*3/2<=_max )) && { _sizes+=("$((_s*3/2))"); _last=$((_s*3/2)); }
+	done
 	for _s in "${_sizes[@]}"; do
-		install -d "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps"
-		magick "${_src}" -background none -filter Lanczos -resize "${_s}x${_s}" \
-			-strip -define png:compression-level=9 \
-			"${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/${pkgname%-git}.png"
+		install -d "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps"; magick "${_src}" -background none -filter Lanczos -resize "${_s}x${_s}^" -gravity center -extent "${_s}x${_s}" -strip -define png:compression-level=9 "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/${pkgname%-git}.png"
 	done
 }
 prepare() {

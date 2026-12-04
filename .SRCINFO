@@ -1,12 +1,13 @@
 pkgbase = sodam-git
 	pkgdesc = Native Qishui Music desktop client built with GPUI.
-	pkgver = 0.4.1.r1.g6fbb561
+	pkgver = 0.4.2.r6.g0f96da0
 	pkgrel = 1
 	url = https://sodahub-org.github.io/sodam
 	arch = any
-	license = AGPL-3.0-only
+	license = AGPL-3.0-or-later
 	makedepends = git
 	makedepends = rustup
+	makedepends = imagemagick
 	depends = glibc
 	depends = alsa-lib
 	depends = libxkbcommon-x11
