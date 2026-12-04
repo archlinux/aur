@@ -98,10 +98,13 @@ package_vtium-git() {
 # hwaccel: the build for an ordinary desktop or laptop, with right-to-left
 # text, seat mode through libseat and logind, the frame filters that draw a
 # look's effects, faster scrolling on the CPU (scroll-pan), the privilege
-# split that runs most of vtium without root (split), and the GPU path on by
-# default (ADR-1500 D8). With split, make install also stages the sysusers
-# file vtium-split.conf, which creates the accounts the split runs as.
-_features='images logind gpu bidi libseat filters scroll-pan split'
+# split that runs most of vtium without root (split), a process of its own
+# for each console, which reads that console's programs' output as the
+# account vtium-session (session-processes), and the GPU path on by default
+# (ADR-1500 D8). With split, make install also stages the sysusers file
+# vtium-split.conf, which creates the accounts the split runs as,
+# vtium-session among them.
+_features='images logind gpu bidi libseat filters scroll-pan split session-processes'
 _hwaccel=on
 
 # Everything below is the same in vtium-git/PKGBUILD and vtium/PKGBUILD;
