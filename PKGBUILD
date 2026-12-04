@@ -6,8 +6,8 @@
 # Contributor: Brad Fanella <bradfanellaat archlinux dot us>
 
 pkgname=eric
-_name=eric7
-pkgver=26.11
+_name=eric_ide
+pkgver=26.12
 _pkgver="$(sed 's/\([0-9]\+\)\.\([0-9]\)\b/\1.0\2/g' <<<"${pkgver}")"
 pkgrel=1
 pkgdesc="A full-featured Python editor and IDE"
@@ -39,24 +39,24 @@ depends=('python'
          'qt6-tools'
          'qt6-websockets')
 makedepends=('mercurial' 'python-build' 'python-installer' 'python-setuptools')
-source=("hg+https://hg.die-offenbachs.homelinux.org:42443/eric#tag=release-${_pkgver}")
-sha256sums=('9b89c235deaad9f0351e268e84ad4c62732614b74fa08fd7a5f98bff745cfa15')
+source=("https://files.pythonhosted.org/packages/source/${_name::1}/${_name}/${_name}-${pkgver}.tar.gz")
+sha256sums=('540fa3efe2dadd2d1372a1f3289354da7c68fee1eccb33d600234a13bc3d600b')
 
 build() {
-    cd "${pkgname}"
+    cd "${_name}-${pkgver}"
     python -m build --wheel --no-isolation
 }
 
 package() {
-    cd "${pkgname}"
+    cd "${_name}-${pkgver}"
     python -m installer --destdir="${pkgdir}" dist/*.whl
     local site_packages=$(python -c "import site; print(site.getsitepackages()[0])")
-    local eric_dir="${pkgdir}/${site_packages}/${_name}"
-    install -Dm644 "${eric_dir}/data/linux/${_name}.appdata.xml" -t "${pkgdir}/usr/share/metainfo"
+    local eric_dir="${pkgdir}/${site_packages}/eric7"
+    install -Dm644 "${eric_dir}/data/linux/eric7.appdata.xml" -t "${pkgdir}/usr/share/metainfo"
     for file in eric{,MPy,Tray,Web}; do
         install -Dm644 "${eric_dir}/pixmaps/${file}48_icon.png" "${pkgdir}/usr/share/pixmaps/${file}.png"
     done
-    for file in "${_name}"_{ide,browser,mpy,tray}; do
+    for file in eric7_{ide,browser,mpy,tray}; do
         sed -i 's|@BINDIR@|/usr/bin|g' "${eric_dir}/data/linux/${file}.desktop"
         install -Dm644 "${eric_dir}/data/linux/${file}.desktop" -t "${pkgdir}/usr/share/applications"
     done
