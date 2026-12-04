@@ -1,6 +1,6 @@
 # Maintainer: Tim Falken <tim@timfalken.com>
 pkgname=bluegit-runner
-pkgver=20261130011019
+pkgver=20261204135946
 pkgrel=1
 pkgdesc='Separate CI runner for BlueGit (runs jobs in Docker on your own machine)'
 arch=('x86_64' 'aarch64')
@@ -10,9 +10,9 @@ depends=('git' 'docker')
 makedepends=('go')
 options=('!debug')
 install=bluegit-runner.install
-_commit=af7f82266edbfdce53b82202ea225751874f3a59
+_commit=919b501b3d40919528956510e947ebf8358480a5
 source=("bluegit-${_commit}.tar.gz::https://git.timfalken.com/timfa/bluegit/-/archive/${_commit}/bluegit-${_commit}.tar.gz")
-sha256sums=('c549ed17e9b919c8b78f7c844ce61aaf62633059a0c084a7754a1a273e0ce743')
+sha256sums=('74322be04f9e411263e27cac4324529c4d6f317116e459f07409b5d2b16b64b9')
 
 build() {
   cd "$srcdir/bluegit-${_commit}"
