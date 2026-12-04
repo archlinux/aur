@@ -1,15 +1,15 @@
 pkgbase = speedata-publisher-bin
 	pkgdesc = a publishing tool that automates creation of high-quality layouted PDFs from databases
-	pkgver = 5.9.39
+	pkgver = 5.9.41
 	pkgrel = 1
 	url = https://www.speedata.de/en/product
 	arch = x86_64
 	license = AGPL-3.0-only
 	depends = glibc
-	provides = speedata-publisher=5.9.39
+	provides = speedata-publisher=5.9.41
 	conflicts = speedata-publisher
 	options = !debug
-	source = https://download.speedata.de/dl/speedata-publisher-linux-amd64-5.9.39.zip
-	sha256sums = bec5a495ea92441dc9f6a08748c58cf9ce526eed40ac94a826e808d476fdc47a
+	source = https://download.speedata.de/dl/speedata-publisher-linux-amd64-5.9.41.zip
+	sha256sums = a7b0fa7b37fa05a0e8ad7d5944501b9f7651a685d1f54e6e4bd86c7876501fa3
 
 pkgname = speedata-publisher-bin
