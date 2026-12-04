@@ -1,6 +1,6 @@
 # Maintainer: dimflix <dimflix.official@gmail.com>
 pkgname=meowrch-tools
-pkgver=3.1.2
+pkgver=3.2.0
 pkgrel=1
 pkgdesc="Performance optimization tools and scripts for Meowrch distribution"
 arch=('any')
@@ -19,7 +19,7 @@ optdepends=('nvidia-utils: for NVIDIA GPU optimizations'
             'sudo: for system updates')
 install=meowrch-tools.install
 source=("$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('fdbd51bcedd0b365f44833a8c26e78f324297a52140e2092662a15d096da4053')
+sha256sums=('85e50bfb3286a17c69fda093b4cde7d8762f4afdb779e4becb935e0e58711ce1')
 
 package() {
     cd "$srcdir/meowrch-tools-$pkgver"
@@ -32,6 +32,11 @@ package() {
     chmod +x "$pkgdir/usr/bin/core/"*
     chmod +x "$pkgdir/usr/bin/wrappers/"*
     chmod +x "$pkgdir/usr/bin/gaming/"*
+    
+    # Units and data files must not be executable
+    chmod 644 "$pkgdir/usr/lib/systemd/system/"*
+    chmod 644 "$pkgdir/usr/share/applications/"*
+    chmod 644 "$pkgdir/usr/share/pixmaps/"*
     
     # Create directories for user configs
     install -dm755 "$pkgdir/usr/share/meowrch-tools"
