@@ -1,58 +1,36 @@
 # Maintainer: Remy Huang <me@remya.top>
 pkgname=remya-bar
-_app_id=remya_bar
-_upstream_ver=0.3.0
-pkgver=0.3.0
-pkgrel=1
-_core_ver=0.3.0
 pkgdesc="A Material Design 3 Expressive desktop bar for Hyprland on Linux"
+_app_id=remya_bar
+_upstream_ver=0.4.0
+pkgver=0.4.0
+pkgrel=1
 arch=('x86_64')
 url="https://github.com/remyhuang03/remya-bar"
 license=('LicenseRef-PolyForm-Noncommercial-1.0.0')
 depends=(
-  'remya-core>=0.3.0'
+  'remya-core>=0.4.0'
   'gtk3'
   'gtk-layer-shell>=0.6'
-  'inter-font'
   'libcanberra'
   'sqlite'
   'wayland'
   'libxkbcommon'
+  'fontconfig'
   'glibc'
   'gcc-libs'
 )
-makedepends=(
-  'clang'
-  'cmake'
-  'fvm'
-  'ninja'
-  'python'
-  'rust'
+optdepends=(
+  'nvidia-utils: NVIDIA GPU metrics'
+  'inter-font: default display font'
+  'ttf-jetbrains-mono: default monospace font'
+  'noto-fonts-emoji: default emoji font'
+  'noto-fonts-cjk: default CJK fonts'
 )
-conflicts=('remya-bar-bin' 'remya-bar-git')
-optdepends=('nvidia-utils: NVIDIA GPU metrics' 'noto-fonts-cjk: CJK font coverage')
 options=('!strip')
-source=(
-  "remya-bar-${_upstream_ver}.tar.gz::${url}/archive/refs/tags/v${_upstream_ver}.tar.gz"
-  "remya-core-${_core_ver}.tar.gz::https://github.com/remyhuang03/remya-core/archive/refs/tags/v${_core_ver}.tar.gz"
-)
-sha256sums=('b1addb242be6925086839bc959d4375cd775698eb8d473932ee862e2a0824d96'
-            '7d6446827dde819e21c6029e5aa8af732dc12753c79b990d474b29bc5b7a22b7')
-
-prepare() {
-  ln -sfn "${srcdir}/remya-core-${_core_ver}" "${srcdir}/remya-core"
-  ln -sfn "${srcdir}/remya-bar-${_upstream_ver}" "${srcdir}/remya-bar"
-}
-
-build() {
-  cd "${srcdir}/remya-bar"
-  fvm install
-  fvm flutter pub get --enforce-lockfile
-  fvm flutter build linux --release
-}
 
 package() {
-  cd "${srcdir}/remya-bar"
+  cd "${srcdir}/${_srcdir}"
 
   install -d "${pkgdir}/usr/lib/${_app_id}"
   cp -a build/linux/x64/release/bundle/remya_bar "${pkgdir}/usr/lib/${_app_id}/"
@@ -92,4 +70,34 @@ EOF
     "${pkgdir}/usr/share/licenses/${pkgname}/rust-dependencies.txt"
   install -Dm644 "build/linux/x64/release/bundle/share/licenses/virtual-keyboard-unstable-v1.xml" \
     "${pkgdir}/usr/share/licenses/${pkgname}/virtual-keyboard-unstable-v1.xml"
+}
+
+_core_ver=0.4.0
+makedepends=(
+  'clang'
+  'cmake'
+  'fvm'
+  'ninja'
+  'python'
+  'rust'
+)
+conflicts=('remya-bar-bin' 'remya-bar-git')
+source=(
+  "remya-bar-${_upstream_ver}.tar.gz::${url}/archive/refs/tags/v${_upstream_ver}.tar.gz"
+  "remya-core-${_core_ver}.tar.gz::https://github.com/remyhuang03/remya-core/archive/refs/tags/v${_core_ver}.tar.gz"
+)
+sha256sums=('3127754cd0a0b5d7c039f1768250cf6d16dbf7a80ea2753c1311ef25132e55bf'
+            'a7420a00484fb2ebf520b9e09d6c4cd009866b2946213116ce3a182ca132f827')
+_srcdir="remya-bar"
+
+prepare() {
+  ln -sfn "${srcdir}/remya-core-${_core_ver}" "${srcdir}/remya-core"
+  ln -sfn "${srcdir}/remya-bar-${_upstream_ver}" "${srcdir}/remya-bar"
+}
+
+build() {
+  cd "${srcdir}/remya-bar"
+  fvm install
+  fvm flutter pub get --enforce-lockfile
+  fvm flutter build linux --release
 }
