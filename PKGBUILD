@@ -1,7 +1,7 @@
 # Maintainer: Qingxu <me@linioi.com>
 pkgname=herdr-app-bin
-pkgver=0.1.18
-pkgrel=2
+pkgver=0.1.20
+pkgrel=1
 pkgdesc='Native desktop workspace for terminals and coding agents that keep running'
 url='https://herdr.dev'
 arch=(
@@ -41,8 +41,8 @@ source_x86_64=(
 source_aarch64=(
     "$pkgname-$pkgver-aarch64.tar.gz::https://releases.herdr.dev/app/$pkgver/herdr-app-linux-aarch64.tar.gz"
 )
-sha256sums_x86_64=('8a11edd79dd40b349f7286cf51910b62e21136daf8f03005a9fd2c4dc5830f83')
-sha256sums_aarch64=('3bf51505cb1e7d61e63ccdc2655e8819f4b452babead9922fe4bb6fe69e91350')
+sha256sums_x86_64=('d52ba97b72b319e0457bccf97489cbea5b636fdbfbf8e50732fb7d17c2bcd2d4')
+sha256sums_aarch64=('ded27ad7fc1e23932a4db951f42b6b8f7919bd57477fe3cbdc8a2f69922a6ff4')
 
 package() {
     install -Dm755 "$srcdir/herdr-app/herdr-app" "$pkgdir/usr/bin/herdr-app"
