@@ -114,7 +114,7 @@ prepare() {
     patch -Np1 <"$p"
   done
   patch -Np1 < "$srcdir"/0000-Fix-Pony-fix-lang-res-file-loc.patch
-  patch -Np1 < "$srcdir"/0001-PATCH-Fix-Pony-rename-TelegramWidgetHelper.patch
+  patch -Np1 < "$srcdir"/0001-Fix-Pony-rename-TelegramWidgetHelper.patch
   
   cd "$srcdir"/wallet-engine-${_wallet_engine_ver}
   patch -Np1 -i "$srcdir"/wallet-engine-${_wallet_engine_patch_commit}.patch
