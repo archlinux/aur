@@ -1,6 +1,6 @@
 # Maintainer: LIghtJUNction (https://github.com/LIghtJUNction)
 pkgname=ssmcp-bin
-pkgver=0.12.5
+pkgver=0.12.6
 pkgrel=1
 pkgdesc='Mount and forward local MCP services over HTTPS (official binaries)'
 arch=('x86_64' 'aarch64')
@@ -14,15 +14,22 @@ conflicts=('ssmcp' 'ssmcp-git')
 options=('!strip' '!debug')
 source_x86_64=("ssmcp-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/ssmcp-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("ssmcp-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/ssmcp-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('e52381c1333c66549fac7e6c7ff71303b0a7771cfcf737c93f7accca9665f108')
-sha256sums_aarch64=('4a2df135d85cf596e929839eacd08b002e6fee385ef6b54d4a747c2affdf4375')
+sha256sums_x86_64=('d12f0f8ce6b1cbc03753327618cec1ee1b63a0225936c947bbefc6fda580d466')
+sha256sums_aarch64=('101b31612fcba55707a97e952cc22fa10689ad79916e156851fd15e2159f066c')
 
 package() {
+  local scope template
   install -Dm755 "$srcdir/ssmcp" "$pkgdir/usr/bin/ssmcp"
   install -Dm755 "$srcdir/ssmcpd" "$pkgdir/usr/bin/ssmcpd"
   install -Dm644 "$srcdir/packaging/systemd/ssmcpd.service" "$pkgdir/usr/lib/systemd/system/ssmcpd.service"
   install -Dm644 "$srcdir/packaging/systemd/system/ssmcp.service" "$pkgdir/usr/lib/systemd/system/ssmcp.service"
   install -Dm644 "$srcdir/packaging/systemd/user/ssmcp.service" "$pkgdir/usr/lib/systemd/user/ssmcp.service"
+  for scope in system user; do
+    template="$srcdir/packaging/systemd/$scope/ssmcp@.service"
+    if [[ -f "$template" ]]; then
+      install -Dm644 "$template" "$pkgdir/usr/lib/systemd/$scope/ssmcp@.service"
+    fi
+  done
   install -Dm644 -t "$pkgdir/usr/share/ssmcp/omarchy" "$srcdir"/packaging/omarchy/*.{qml,js,json}
   install -Dm644 -t "$pkgdir/usr/share/ssmcp/omarchy/i18n" "$srcdir"/packaging/omarchy/i18n/*.json
   install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
