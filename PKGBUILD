@@ -1,7 +1,7 @@
 # Maintainer: LIghtJUNction <lightjunction.me@gmail.com>
 # SPDX-License-Identifier: 0BSD
 pkgname=nvdriver-git
-pkgver=0.1.3.ad107.r1025.g9abd80758b
+pkgver=0.1.3.ad107.r1106.gd004e45954
 pkgrel=1
 pkgdesc='Experimental Rust NVIDIA kernel modules for the Arch Linux kernel (development snapshot)'
 arch=('x86_64')
@@ -17,7 +17,7 @@ backup=('etc/mkinitcpio.conf.d/50-nvdriver.conf')
 _gsp_version=580.178.04
 _firmware_archive="nvidia-linux-$CARCH-$_gsp_version-firmware.tar.zst"
 source=("nvdriver::git+$url.git#branch=master"
-        "https://github.com/QuixiAI/nvdriver-firmware/releases/download/linux-v$_gsp_version/$_firmware_archive"
+        "https://github.com/nvdriver/nvdriver-firmware/releases/download/linux-v$_gsp_version/$_firmware_archive"
         'pack-gsp-runtime.py'
         'nvdriver.modprobe.conf'
         'nvdriver.service'
@@ -70,7 +70,9 @@ package() {
     install -Dm644 -t "$firmware_dir/$_gsp_version" \
         "$srcdir/files/firmware/gsp_ga10x.bin" "$srcdir/files/firmware/gsp_tu10x.bin"
 
-    install -Dm644 "$srcdir/nvdriver/docs/PCIE_LINK_SPEED.md" "$pkgdir/usr/share/doc/$pkgname/PCIE_LINK_SPEED.md"
+    if [[ -f "$srcdir/nvdriver/docs/PCIE_LINK_SPEED.md" ]]; then
+        install -Dm644 "$srcdir/nvdriver/docs/PCIE_LINK_SPEED.md" "$pkgdir/usr/share/doc/$pkgname/PCIE_LINK_SPEED.md"
+    fi
     install -Dm644 NOTICE.txt "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
     install -Dm644 supported-gpus.txt "$pkgdir/usr/share/licenses/$pkgname/supported-gpus.txt"
     install -Dm644 "$srcdir/licenses/LICENSE" \
