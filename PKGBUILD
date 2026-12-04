@@ -2,7 +2,7 @@
 
 pkgname=owlshot-git
 _pkgname=owlshot
-pkgver=0.3.0.r0.g3150608
+pkgver=0.5.0.r2.g8605d02
 pkgrel=1
 pkgdesc='Wayland screenshot picker for mango and niri: freeze every output, pick a region, window or monitor, then save, copy or annotate (git main)'
 arch=(x86_64 aarch64)
