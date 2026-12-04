@@ -1,6 +1,6 @@
 pkgbase = irori-bin
 	pkgdesc = Every game you own, around one fire - native game launcher
-	pkgver = 1.4.1
+	pkgver = 1.5.0
 	pkgrel = 1
 	url = https://irori.app
 	arch = x86_64
@@ -22,12 +22,12 @@ pkgbase = irori-bin
 	optdepends = mangohud: MangoHud overlay
 	provides = irori
 	conflicts = irori
-	noextract = Irori-1.4.1-x86_64.AppImage
+	noextract = Irori-1.5.0-x86_64.AppImage
 	options = !strip
 	options = !debug
-	source_x86_64 = Irori-1.4.1-x86_64.AppImage::https://github.com/irori-app/irori/releases/download/v1.4.1/Irori-1.4.1-x86_64.AppImage
-	sha256sums_x86_64 = 028f9627025b1353a771a344a53865b39d6a51ec03e75be4b3c30c374167b071
-	source_aarch64 = Irori-1.4.1-aarch64.AppImage::https://github.com/irori-app/irori/releases/download/v1.4.1/Irori-1.4.1-aarch64.AppImage
-	sha256sums_aarch64 = 3bf494b9654fae28f0c284e4a02b2a80f8b6c03c5bee5c4ecd50e593d53fccf7
+	source_x86_64 = Irori-1.5.0-x86_64.AppImage::https://github.com/irori-app/irori/releases/download/v1.5.0/Irori-1.5.0-x86_64.AppImage
+	sha256sums_x86_64 = 29c5c69a7ae6465df1cf096425f4634fac0fd0d77ff7deb07b86e1352dee03ce
+	source_aarch64 = Irori-1.5.0-aarch64.AppImage::https://github.com/irori-app/irori/releases/download/v1.5.0/Irori-1.5.0-aarch64.AppImage
+	sha256sums_aarch64 = b8274c514e1f8cab7f097c3cc7bfcc547f2598d28995b90ac902c7b396b46130
 
 pkgname = irori-bin
