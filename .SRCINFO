@@ -1,0 +1,37 @@
+pkgbase = colibri-social-git
+	pkgdesc = Call, chat, and hang out on a platform built for you!
+	pkgver = 0.7.6.r1555.5e15d941
+	pkgrel = 1
+	url = https://github.com/colibri-social/colibri.social
+	arch = x86_64
+	license = MIT
+	makedepends = git
+	makedepends = nodejs
+	makedepends = pnpm
+	makedepends = rust
+	makedepends = cargo
+	depends = gtk3
+	depends = glib2
+	depends = gdk-pixbuf2
+	depends = cairo
+	depends = pango
+	depends = hicolor-icon-theme
+	depends = at-spi2-core
+	depends = nspr
+	depends = nss
+	depends = libcups
+	depends = alsa-lib
+	depends = libpipewire
+	depends = libdrm
+	depends = mesa
+	depends = libxkbcommon
+	depends = libxcomposite
+	depends = libxdamage
+	depends = libxrandr
+	conflicts = colibri-social
+	conflicts = colibri-social-bin
+	options = !lto
+	source = git+https://github.com/colibri-social/colibri.social.git#branch=main
+	sha256sums = SKIP
+
+pkgname = colibri-social-git

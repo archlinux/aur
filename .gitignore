@@ -1,0 +1,6 @@
+colibri.social
+pkg/
+src/
+LICENSE_*
+*.tar.gz
+*.zst
