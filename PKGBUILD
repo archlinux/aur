@@ -7,9 +7,9 @@
 # Import the key once: gpg --import keys/pgp/*.asc, or
 # gpg --recv-keys 33F9B54FD2A4B6A4110749B3BA464FC9847A832A.
 # The console is built for an ordinary desktop or laptop, with the features
-# images logind gpu bidi libseat filters scroll-pan split and hwaccel on
-# (ADR-1500 D8), and
-# VTIUM_FEATURES in makepkg's environment names other features (below).
+# images logind gpu bidi libseat filters scroll-pan split session-processes
+# and hwaccel on (ADR-1500 D8), and VTIUM_FEATURES in makepkg's environment
+# names other features (below).
 #
 # pkgver is the tag without its v and without the hyphen before a
 # pre-release: v0.1.0-alpha.1 is 0.1.0alpha.1, which pacman sorts before
@@ -86,10 +86,12 @@ package_vtium() {
 # laptop, with right-to-left text, seat mode through libseat and logind, the
 # frame filters that draw a look's effects, faster scrolling on the CPU
 # (scroll-pan), the privilege split that runs most of vtium without root
-# (split), and the GPU path on by default (ADR-1500 D8). With split, make
-# install also stages the sysusers file vtium-split.conf, which creates the
-# accounts the split runs as.
-_features='images logind gpu bidi libseat filters scroll-pan split'
+# (split), a process of its own for each console, which reads that console's
+# programs' output as the account vtium-session (session-processes, from
+# 0.1.0-alpha.14 on), and the GPU path on by default (ADR-1500 D8). With
+# split, make install also stages the sysusers file vtium-split.conf, which
+# creates the accounts the split runs as, vtium-session among them.
+_features='images logind gpu bidi libseat filters scroll-pan split session-processes'
 _hwaccel=on
 
 # Everything below is the same in vtium-git/PKGBUILD and vtium/PKGBUILD;
