@@ -16,7 +16,7 @@ pkgname=(
   skwir-wasm-git skwir-poppler-git skwir-mupdf-git skwir-git
   skwir-full-git skwir-mermaid-git skwir-math-git
 )
-pkgver=0.8.0.r0.gf13268f
+pkgver=0.9.0.r0.gc6e3657
 pkgrel=1
 pkgdesc='An augmented file manager, for humans and agents (its last commit)'
 arch=('x86_64' 'aarch64')
@@ -137,7 +137,7 @@ package_skwir-documents-git() {
     'skwir-mermaid-git<0.7.3' 'skwir-math-git<0.7.3'
   )
   pkgdesc="skwir's documents and reading: PDFs through PDFium, DjVu, Mermaid diagrams and formulas"
-  depends=('skwir-minimal-git' 'skwir-print-git' 'libgcc' 'glibc' 'djvulibre')
+  depends=("skwir-minimal-git=$pkgver" "skwir-print-git=$pkgver" 'libgcc' 'glibc' 'djvulibre')
   optdepends=(
     'libreoffice-fresh: office documents shown as pages'
     'pandoc-cli: text documents read by Pandoc'
@@ -168,8 +168,9 @@ package_skwir-media-git() {
   # most files. The bad and ugly sets, for the rest, are skwir-full's:
   # the player says when a file needs them (ADR-041 amended).
   depends=(
-    'skwir-minimal-git' 'libgcc' 'glibc' 'gstreamer' 'gst-plugins-base-libs'
-    'gst-plugins-base' 'gst-plugins-good' 'gst-libav'
+    "skwir-minimal-git=$pkgver" 'libgcc' 'glibc' 'gstreamer'
+    'gst-plugins-base-libs' 'gst-plugins-base' 'gst-plugins-good'
+    'gst-libav'
   )
   optdepends=(
     'gst-plugins-bad: more audio and video formats'
@@ -184,7 +185,7 @@ package_skwir-maps-models-git() {
   provides=("skwir-maps-models=$pkgver")
   conflicts=('skwir-maps-models')
   pkgdesc="skwir's 3D models, drawings and G-code drawn in its previews"
-  depends=('skwir-minimal-git' 'libgcc' 'glibc')
+  depends=("skwir-minimal-git=$pkgver" 'libgcc' 'glibc')
   optdepends=('perl-image-exiftool: writing and removing pictures locations')
   # The STEP reader the model helper is built with (ogeom) is under the
   # LGPL 2.1.
@@ -200,7 +201,7 @@ package_skwir-remote-git() {
   pkgdesc="skwir's remote folders, through sshfs and GVfs, and the phones KDE holds"
   # What remote folders mount through (ADR-077): sshfs for sftp://, GVfs
   # for SMB and the other addresses, and the FUSE the phone helper needs.
-  depends=('skwir-minimal-git' 'libgcc' 'glibc' 'fuse3' 'sshfs' 'gvfs' 'gvfs-smb')
+  depends=("skwir-minimal-git=$pkgver" 'libgcc' 'glibc' 'fuse3' 'sshfs' 'gvfs' 'gvfs-smb')
   optdepends=(
     'rclone: opening rclone remotes, s3:// and servers that ask a password'
     'gvfs-mtp: phones over MTP'
@@ -221,7 +222,7 @@ package_skwir-tools-git() {
   provides=("skwir-tools=$pkgver")
   conflicts=('skwir-tools')
   pkgdesc="skwir's tools: Git's state and histories beside the files"
-  depends=('skwir-minimal-git' 'skwir-print-git' 'libgcc' 'glibc')
+  depends=("skwir-minimal-git=$pkgver" "skwir-print-git=$pkgver" 'libgcc' 'glibc')
   cd skwir
   install -Dm755 target/dist/skwir-git-worker -t "$pkgdir/usr/lib/skwir/"
   _licences skwir-tools
@@ -231,7 +232,7 @@ package_skwir-print-git() {
   provides=("skwir-print=$pkgver")
   conflicts=('skwir-print')
   pkgdesc="skwir's printing, booklets and Smaller copies"
-  depends=('skwir-minimal-git' 'libgcc' 'glibc')
+  depends=("skwir-minimal-git=$pkgver" 'libgcc' 'glibc')
   cd skwir
   install -Dm755 target/dist/skwir-print-worker -t "$pkgdir/usr/lib/skwir/"
   _licences skwir-print
@@ -241,7 +242,7 @@ package_skwir-heif-git() {
   provides=("skwir-heif=$pkgver")
   conflicts=('skwir-heif')
   pkgdesc='HEIC and AVIF pictures read by libheif for skwir'
-  depends=('skwir-minimal-git' 'libgcc' 'glibc' 'libheif')
+  depends=("skwir-minimal-git=$pkgver" 'libgcc' 'glibc' 'libheif')
   cd skwir
   install -Dm755 target/dist/skwir-heif-worker -t "$pkgdir/usr/lib/skwir/"
   _licences skwir-heif
@@ -251,7 +252,7 @@ package_skwir-tree-sitter-git() {
   provides=("skwir-tree-sitter=$pkgver")
   conflicts=('skwir-tree-sitter')
   pkgdesc='Code colored in skwir by the tree-sitter grammars editors installed'
-  depends=('skwir-minimal-git' 'libgcc' 'glibc')
+  depends=("skwir-minimal-git=$pkgver" 'libgcc' 'glibc')
   cd skwir
   install -Dm755 target/dist/skwir-tree-sitter-worker -t "$pkgdir/usr/lib/skwir/"
   _licences skwir-tree-sitter
@@ -261,7 +262,7 @@ package_skwir-wasm-git() {
   provides=("skwir-wasm=$pkgver")
   conflicts=('skwir-wasm')
   pkgdesc="skwir's plugins from outside that run as WebAssembly modules"
-  depends=('skwir-minimal-git' 'libgcc' 'glibc')
+  depends=("skwir-minimal-git=$pkgver" 'libgcc' 'glibc')
   cd skwir
   install -Dm755 target/dist/skwir-module-worker -t "$pkgdir/usr/lib/skwir/"
   _licences skwir-wasm
@@ -271,7 +272,7 @@ package_skwir-poppler-git() {
   provides=("skwir-poppler=$pkgver")
   conflicts=('skwir-poppler')
   pkgdesc="skwir's PDF reader through Poppler"
-  depends=('skwir-minimal-git' 'libgcc' 'glibc' 'poppler-glib' 'cairo' 'glib2')
+  depends=("skwir-minimal-git=$pkgver" 'libgcc' 'glibc' 'poppler-glib' 'cairo' 'glib2')
   # skwir's code, linking Poppler (GPL v2 or v3, ADR-042).
   license=('GPL-3.0-only')
   cd skwir
@@ -283,7 +284,7 @@ package_skwir-mupdf-git() {
   provides=("skwir-mupdf=$pkgver")
   conflicts=('skwir-mupdf')
   pkgdesc="skwir's MuPDF engine: PDFs, and books laid out into pages"
-  depends=('skwir-minimal-git' 'libgcc' 'glibc')
+  depends=("skwir-minimal-git=$pkgver" 'libgcc' 'glibc')
   # skwir's code, linking MuPDF (ADR-014).
   license=('AGPL-3.0-or-later')
   cd skwir
@@ -297,8 +298,11 @@ package_skwir-git() {
   # Every feature that shows with nothing added (ADR-041 amended): a
   # package holding only its licence, depending on its tier's packages.
   depends=(
-    'skwir-minimal-git' 'skwir-documents-git' 'skwir-media-git' 'skwir-maps-models-git'
-    'skwir-remote-git' 'skwir-tools-git' 'skwir-print-git' 'skwir-heif-git' 'skwir-tree-sitter-git'
+    "skwir-minimal-git=$pkgver" "skwir-documents-git=$pkgver"
+    "skwir-media-git=$pkgver" "skwir-maps-models-git=$pkgver"
+    "skwir-remote-git=$pkgver" "skwir-tools-git=$pkgver"
+    "skwir-print-git=$pkgver" "skwir-heif-git=$pkgver"
+    "skwir-tree-sitter-git=$pkgver"
   )
   optdepends=(
     'skwird: name searches answered from an index kept current'
@@ -313,8 +317,8 @@ package_skwir-full-git() {
   conflicts=('skwir-full')
   pkgdesc='An augmented file manager, for humans and agents, with everything it can use'
   depends=(
-    'skwir-git' 'skwir-wasm-git' 'skwir-poppler-git' 'skwir-mupdf-git'
-    'gst-plugins-bad' 'gst-plugins-ugly'
+    "skwir-git=$pkgver" "skwir-wasm-git=$pkgver" "skwir-poppler-git=$pkgver"
+    "skwir-mupdf-git=$pkgver" 'gst-plugins-bad' 'gst-plugins-ugly'
   )
   optdepends=('skwird: name searches answered from an index kept current')
   cd skwir
@@ -331,7 +335,7 @@ package_skwir-mermaid-git() {
   provides=("skwir-mermaid=$pkgver")
   conflicts=('skwir-mermaid')
   pkgdesc='A transitional package: skwir-documents holds Mermaid diagrams now; it can be removed'
-  depends=('skwir-documents-git')
+  depends=("skwir-documents-git=$pkgver")
   cd skwir
   _licences skwir-mermaid
 }
@@ -340,7 +344,7 @@ package_skwir-math-git() {
   provides=("skwir-math=$pkgver")
   conflicts=('skwir-math')
   pkgdesc='A transitional package: skwir-documents holds the formulas now; it can be removed'
-  depends=('skwir-documents-git')
+  depends=("skwir-documents-git=$pkgver")
   cd skwir
   _licences skwir-math
 }
