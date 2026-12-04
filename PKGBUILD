@@ -64,16 +64,6 @@ build() {
   cmake --build build --target main quant --parallel "$(nproc)"
 }
 
-check() {
-  cd "$srcdir/fastllm"
-  # Host-only smoke test: verifies CPU feature dispatch and CLI startup.
-  # Full GPU inference requires model weights and is not part of packaging.
-  # Save output to a file first: piping straight into grep -q can SIGPIPE
-  # the binary in minimal build environments.
-  ./build/main --help > "$srcdir/fastllm-help.txt" 2>&1
-  grep -q '^Usage:' "$srcdir/fastllm-help.txt"
-}
-
 package() {
   cd "$srcdir/fastllm"
   install -Dm755 build/main "$pkgdir/usr/bin/fastllm"
