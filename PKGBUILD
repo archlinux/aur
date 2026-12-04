@@ -2,7 +2,7 @@
 _appname=jasper
 pkgname="${_appname}-km-bin"
 _pkgname=Jasper
-pkgver=1.3.15
+pkgver=1.3.16
 _electronversion=45
 pkgrel=1
 pkgdesc="Desktop app for Jasper Knowledge Management."
@@ -22,7 +22,7 @@ source=(
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('718c292cc9e2c117d0d05eb0cde2021ed71df09628f01dc5e08ca38a3e41ff98'
+sha256sums=('0d8079596ddaba6b03dd2dfbbcff42733eee18285a4784ade8eb7e2d6197cce9'
 			'b841e587a43cbd61006192ad84d3af66c0344e51b882aa4e7efda427d2f30b73'
 			'4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
 			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
