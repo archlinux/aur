@@ -2,7 +2,7 @@
 
 pkgname=autocycler-bin
 _pkgname=autocycler
-pkgver=0.8.1
+pkgver=0.8.2
 pkgrel=1
 pkgdesc="Tool for combining multiple long-read assemblies into a consensus"
 arch=('x86_64')
@@ -15,7 +15,7 @@ source=(
   "https://github.com/rrwick/Autocycler/releases/download/v${pkgver}/autocycler-linux-x86_64-musl-v${pkgver}.tar.gz"
   "https://raw.githubusercontent.com/rrwick/Autocycler/v${pkgver}/LICENSE"
 )
-sha256sums=('9ee429adc844396f9e47eb0ab210f13c0a5e0a6ff64350fbc65adb7b3d09ba38'
+sha256sums=('49be88f72456207df5180cdfcc8466988e9dff5bd4729b6d8fd2fa1c5cbff6c3'
             '8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903')
 
 package() {

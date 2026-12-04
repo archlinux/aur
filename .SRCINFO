@@ -1,17 +1,17 @@
 pkgbase = autocycler-bin
 	pkgdesc = Tool for combining multiple long-read assemblies into a consensus
-	pkgver = 0.8.1
+	pkgver = 0.8.2
 	pkgrel = 1
 	url = https://github.com/rrwick/Autocycler
 	arch = x86_64
 	license = GPL-3.0-only
-	provides = autocycler=0.8.1
+	provides = autocycler=0.8.2
 	conflicts = autocycler
 	options = !strip
 	options = !debug
-	source = https://github.com/rrwick/Autocycler/releases/download/v0.8.1/autocycler-linux-x86_64-musl-v0.8.1.tar.gz
-	source = https://raw.githubusercontent.com/rrwick/Autocycler/v0.8.1/LICENSE
-	sha256sums = 9ee429adc844396f9e47eb0ab210f13c0a5e0a6ff64350fbc65adb7b3d09ba38
+	source = https://github.com/rrwick/Autocycler/releases/download/v0.8.2/autocycler-linux-x86_64-musl-v0.8.2.tar.gz
+	source = https://raw.githubusercontent.com/rrwick/Autocycler/v0.8.2/LICENSE
+	sha256sums = 49be88f72456207df5180cdfcc8466988e9dff5bd4729b6d8fd2fa1c5cbff6c3
 	sha256sums = 8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
 
 pkgname = autocycler-bin
