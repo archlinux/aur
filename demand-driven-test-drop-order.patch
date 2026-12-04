@@ -1,0 +1,15 @@
+--- a/lib/bindings/python/rust/llm/kv/demand_driven.rs
++++ b/lib/bindings/python/rust/llm/kv/demand_driven.rs
+@@ -291,10 +291,11 @@
+ 
+     impl Drop for CountingStream {
+         fn drop(&mut self) {
+-            self.drops.fetch_add(1, Ordering::SeqCst);
+             if tokio::runtime::Handle::try_current().is_ok() {
+                 self.runtime_drops.fetch_add(1, Ordering::SeqCst);
+             }
++            // Publish completion only after the runtime-context observation.
++            self.drops.fetch_add(1, Ordering::SeqCst);
+         }
+     }
+ 

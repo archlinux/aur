@@ -1,7 +1,7 @@
 pkgbase = python-ai-dynamo-runtime
 	pkgdesc = NVIDIA Dynamo inference framework runtime (Rust/pyo3 core)
 	pkgver = 1.7.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ai-dynamo/dynamo
 	arch = x86_64
 	license = Apache-2.0
@@ -71,6 +71,7 @@ pkgbase = python-ai-dynamo-runtime
 	source = git+https://github.com/ai-dynamo/dynamo.git#commit=c3420db28514c60335e7bb1dc514f084bf2c51c3
 	source = vectorized_copy-b83b1d9304ebfc624709ac46db32b1b6f1ff1615.fatbin::https://raw.githubusercontent.com/ai-dynamo/dynamo/b83b1d9304ebfc624709ac46db32b1b6f1ff1615/lib/llm/src/block_manager/block/transfer/kernels/vectorized_copy.fatbin
 	source = python314-test-cleanup.patch
+	source = demand-driven-test-drop-order.patch
 	source = ffmpeg-91-cargo-lock.patch
 	source = ffmpeg-91-cc-lock.patch
 	source = lazy-ais-planner.patch
@@ -78,6 +79,7 @@ pkgbase = python-ai-dynamo-runtime
 	sha256sums = SKIP
 	sha256sums = b2119000573efab28d15b7fddd9a48816ad545e199ec821e9092dd0bd69c1508
 	sha256sums = 25350951a0d4d333243087226ba944af2ff4e31dc5d68bb7cc6a1deab3c432ec
+	sha256sums = a2ae71fe7bb62581614ec4d223a5b739fd54ed678eb493632893c7e084a72126
 	sha256sums = 3c8d1594fae602cc8a9a8bd28b7352b0d9e4f474a361886a9984a6a92be2d73c
 	sha256sums = 15043b5a1149cface68400b48c5671a855b9e73f91979cc78f03c35140aa064a
 	sha256sums = f0fe4c02695582ca7b3a4e361741df58b77f34a844dd9ee21dea53d98ffd42d0

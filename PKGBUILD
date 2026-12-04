@@ -2,7 +2,7 @@
 
 pkgname=python-ai-dynamo-runtime
 pkgver=1.7.1
-pkgrel=1
+pkgrel=2
 _commit=c3420db28514c60335e7bb1dc514f084bf2c51c3
 _kernel_commit=b83b1d9304ebfc624709ac46db32b1b6f1ff1615
 pkgdesc='NVIDIA Dynamo inference framework runtime (Rust/pyo3 core)'
@@ -89,6 +89,7 @@ source=(
   "git+https://github.com/ai-dynamo/dynamo.git#commit=${_commit}"
   "vectorized_copy-${_kernel_commit}.fatbin::https://raw.githubusercontent.com/ai-dynamo/dynamo/${_kernel_commit}/lib/llm/src/block_manager/block/transfer/kernels/vectorized_copy.fatbin"
   'python314-test-cleanup.patch'
+  'demand-driven-test-drop-order.patch'
   'ffmpeg-91-cargo-lock.patch'
   'ffmpeg-91-cc-lock.patch'
   'lazy-ais-planner.patch'
@@ -98,6 +99,7 @@ sha256sums=(
   'SKIP'
   'b2119000573efab28d15b7fddd9a48816ad545e199ec821e9092dd0bd69c1508'
   '25350951a0d4d333243087226ba944af2ff4e31dc5d68bb7cc6a1deab3c432ec'
+  'a2ae71fe7bb62581614ec4d223a5b739fd54ed678eb493632893c7e084a72126'
   '3c8d1594fae602cc8a9a8bd28b7352b0d9e4f474a361886a9984a6a92be2d73c'
   '15043b5a1149cface68400b48c5671a855b9e73f91979cc78f03c35140aa064a'
   'f0fe4c02695582ca7b3a4e361741df58b77f34a844dd9ee21dea53d98ffd42d0'
@@ -116,6 +118,7 @@ prepare() {
   # 1.4.2 replaced the eager generator adapter with a demand-driven stream.
   # Drop the obsolete Rust/cancellation-test patch and keep resource cleanup.
   patch -Np1 --fuzz=0 -i "$srcdir/python314-test-cleanup.patch"
+  patch -Np1 --fuzz=0 -i "$srcdir/demand-driven-test-drop-order.patch"
   # Use the released Rust bindings that support Arch's FFmpeg 9.1 headers.
   patch -Np1 --fuzz=0 -i "$srcdir/ffmpeg-91-cargo-lock.patch"
   patch -Np1 --fuzz=0 -i "$srcdir/ffmpeg-91-cc-lock.patch"
