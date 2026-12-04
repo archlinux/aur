@@ -1,6 +1,6 @@
 pkgbase = kraken-desktop-auto-bin
 	pkgdesc = Kraken crypto exchange desktop application
-	pkgver = 1.38.0
+	pkgver = 1.39.0
 	pkgrel = 1
 	url = https://www.kraken.com/desktop
 	arch = aarch64
@@ -14,11 +14,11 @@ pkgbase = kraken-desktop-auto-bin
 	options = !strip
 	source = kraken.png
 	sha256sums = 6fc49c5128736ffa958ded6d12f3a1fa819bce5b563e768d479ca01a67517148
-	source_aarch64 = kraken-desktop-auto-bin-1.38.0-aarch64.zip::https://desktop-downloads.kraken.com/latest/kraken-aarch64-unknown-linux-gnu.zip
-	sha256sums_aarch64 = 512743ca5e2bfad547ccba71060f33411959e5f5f2ad9a89d509d5ca858336d7
-	source_armv7 = kraken-desktop-auto-bin-1.38.0-armv7.zip::https://desktop-downloads.kraken.com/latest/kraken-armv7-unknown-linux-gnueabihf.zip
-	sha256sums_armv7 = 221b540f8afad985eba4887d536cc4d8372ccef5d303fc8d8f04452684ec9970
-	source_x86_64 = kraken-desktop-auto-bin-1.38.0-x86_64.zip::https://desktop-downloads.kraken.com/latest/kraken-x86_64-unknown-linux-gnu.zip
-	sha256sums_x86_64 = 450635659ecc3b84a61da7a0617058d0050475328878de7f51ced14f0ffed58b
+	source_aarch64 = kraken-desktop-auto-bin-1.39.0-aarch64.zip::https://desktop-downloads.kraken.com/latest/kraken-aarch64-unknown-linux-gnu.zip
+	sha256sums_aarch64 = cf0027dbda106f630f59fa29e2ed182adc3a2fa98e3a99ad8a582103b2fbefbe
+	source_armv7 = kraken-desktop-auto-bin-1.39.0-armv7.zip::https://desktop-downloads.kraken.com/latest/kraken-armv7-unknown-linux-gnueabihf.zip
+	sha256sums_armv7 = 5fae784332fb10ca27ae708dade9e342ee4859e4d74a402b790f4cb4b5e22c5e
+	source_x86_64 = kraken-desktop-auto-bin-1.39.0-x86_64.zip::https://desktop-downloads.kraken.com/latest/kraken-x86_64-unknown-linux-gnu.zip
+	sha256sums_x86_64 = 6985e4f5aae17c421ac0d92bf21c893ed361e9392f1cabc38b41ac622354bc4e
 
 pkgname = kraken-desktop-auto-bin
