@@ -2,7 +2,7 @@
 
 pkgbase=rivermonad
 pkgname=('rivermonad' 'rivermonad-dotfiles')
-pkgver=0.7.3
+pkgver=0.7.4
 pkgrel=1
 pkgdesc='xmonad-style tiling window manager for the river Wayland compositor'
 url='https://github.com/prietus/rivermonad'
@@ -17,7 +17,7 @@ optdepends=('foot: the default terminal'
             'river-fx: river with rounded corners, translucency, blur, shadows and fades (replaces river)'
             'libnotify: notifications when the configuration fails to compile')
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('35520787f688d85190ede260a351aa2f17dd6849d1e38e67134dd5e7f1531c95')
+sha256sums=('558f179a2f044f1c4e290665105b3eaf7888f488bf33ee5f3348509cc0b70f44')
 
 build() {
   cd $pkgbase-$pkgver
@@ -77,6 +77,7 @@ package_rivermonad-dotfiles() {
   depends=("rivermonad=$pkgver" 'waymobar>=0.5.0' 'bgmonad' 'hasklets>=0.1.10.0' 'shotlet>=0.1.3'
            'locklet>=0.2.1'                                        # lock screen, idle, Super+Shift+L
            'spacelet'                                              # overview of the workspaces, Super+A
+           'docklet'                                               # the dock, at the left edge
            'polkit-gnome'                                          # password prompts for admin actions
            'cliphist'                                              # clipboard history (Super+C)
            'gammastep' 'geoclue'                                   # night light, located by GeoClue
@@ -89,8 +90,8 @@ package_rivermonad-dotfiles() {
   optdepends=('powerline-fonts: Ubuntu Mono derivative Powerline, the font of foot.ini'
               'glib2: dark GTK themes set by rivermonad-setup (gsettings)'
               'mochawaita-gtk-theme-git: GTK theme and icons that follow `theme <accent>`'
-              'gcc: `theme` draws the wallpaper of an accent that has none'
-              'imagemagick: `theme` draws the wallpaper of an accent that has none'
+              'gcc: `theme` draws again a wallpaper that was deleted'
+              'imagemagick: `theme` draws again a wallpaper that was deleted'
               'firefox: the browser on Super+B'
               'waybar: the alternative bar (needs the rivermonad modules, see contrib/waybar)')
 
