@@ -1,7 +1,7 @@
 pkgbase = python-enamlx
 	pkgdesc = Additional Qt Widgets for Enaml
 	pkgver = 0.6.4
-	pkgrel = 01
+	pkgrel = 2
 	url = https://github.com/frmdstryr/enamlx
 	arch = any
 	license = MIT
