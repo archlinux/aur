@@ -6,7 +6,7 @@
 
 pkgname=openafs-modules-dkms
 _srcname=openafs
-pkgver=1.8.17pre2
+pkgver=1.8.17
 pkgrel=1
 pkgdesc="Kernel module for OpenAFS (dkms)"
 arch=('i686' 'x86_64' 'armv7h')
@@ -16,9 +16,9 @@ depends=('dkms' 'libelf' 'openafs>=1.8.12.1-2')
 provides=("openafs-modules=$pkgver")
 conflicts=('openafs-features-libafs' 'openafs-modules' 'openafs<1.6.6-2')
 options=(!emptydirs)
-source=(http://openafs.org/dl/openafs/candidate/${pkgver}/${_srcname}-${pkgver}-src.tar.bz2
+source=(http://openafs.org/dl/openafs/${pkgver}/${_srcname}-${pkgver}-src.tar.bz2
         dkms.conf)
-sha256sums=('b74c5721fde46d335de119761ba823e49ebe577bee7b2013032f7f8d89593758'
+sha256sums=('135e4064e84e35267217bb504d2d4e7055413348294c100c8fd72c8572920259'
             '306408d644e8781f13e09021449cb1ccbba60f69d1d24eca5f8138e9b3e47d8e')
 
 prepare() {
