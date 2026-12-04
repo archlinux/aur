@@ -1,7 +1,7 @@
 pkgbase = discord-phoenix-sunbird
 	pkgdesc = Native Rust Discord client (alpha) with the Sunbird plugin runtime preloaded
 	pkgver = 0.1.0.2383
-	pkgrel = 5
+	pkgrel = 6
 	epoch = 1
 	url = https://sunbird.tools/
 	arch = x86_64
@@ -40,11 +40,11 @@ pkgbase = discord-phoenix-sunbird
 	options = !strip
 	options = !debug
 	source = discord-phoenix-0.1.0.2383.AppImage::https://dl.redeem.saarland/desktop/gef01fa9/linux-x64.AppImage
-	source = sunbird-0b591328c04d00cbce69b113feae63d991e319bd.tar.gz::https://github.com/sunbird-tools/sunbird/archive/0b591328c04d00cbce69b113feae63d991e319bd.tar.gz
+	source = sunbird-49ae9edb09bff405b89509868435262427cac837.tar.gz::https://github.com/sunbird-tools/sunbird/archive/49ae9edb09bff405b89509868435262427cac837.tar.gz
 	source = discord-phoenix.desktop
 	source = discord-phoenix.sh
 	sha256sums = 7e7680a32883220320924fa1b086624b41de2303f8e218d21f86723fc916d359
-	sha256sums = 3f840f10965936a34156e291f3fbae93d71087d464c0542999fd15fa352bba87
+	sha256sums = 17e87c36bce2616239b14e996075e46d60e0cbc52dcd070bac9e6ed142cd5605
 	sha256sums = 3cdbfd3335030f85ae0f10ba5ce72cfd687d294bc80eaf0c42fcb70f5e6657c0
 	sha256sums = c582ff7ec775c6d398ec2b4e4101a62ded6557b522382054d5116f8b10486a75
 
