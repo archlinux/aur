@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A blazing fast file name search tool"
 
-pkgver=1.2.1
+pkgver=1.3.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,10 +30,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE.txt")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.rpm::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[0]}.rpm")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.rpm::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[1]}.rpm")
-sha256sums=('e762a4bf204ee558764aae23a641e03a10ff6bbf0c033ed05d8e9aa278cb8313'
+sha256sums=('fd043dcda1ee2890334625a7a9ecdf04ed3afadb2355172cba6a1bea5b2e44a5'
             'b47b5eeb5533dc7ebe52f56d65d161a624504ff8ee6653882c55b02a2affcea6')
-sha256sums_x86_64=('d7446d2642ae547cd03fdb6a2513bd6f04020ac8e2975475ca6deba3fc2309ff')
-sha256sums_aarch64=('a664f5eb0c5c15f999525ac086a4c0db6d2bf710662f1d105ca00c104c82f616')
+sha256sums_x86_64=('3d8a9490d9c0b95639bd878c0156fa9b861d0cd7df42b736dedbb25b8a047e39')
+sha256sums_aarch64=('7e78fce325e9e0a0cb20fdc909a6516e7903754335ccbd404192af9f2bc53e5d')
 
 
 prepare() {
