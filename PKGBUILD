@@ -6,7 +6,7 @@ _execname=cjsh
 pkgname=${_execname}-bin
 pkgdesc="POSIX shell scripting meets Modern Shell Features"
 
-pkgver=1.5.14
+pkgver=1.5.15
 pkgrel=1
 _appversion=v${pkgver}
 
@@ -39,14 +39,14 @@ source_x86_64=("${_execname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/downlo
 source_aarch64=("${_execname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_appversion}/${_execname}-${_appversion}-${_barch[1]}.tar.gz")
 sha256sums=('1538a0b8551078d1212338f5424c949a0080677140dd6abac3380c60c3707a14'
             '366afd8fe2cfeb98b00e8964de4b23bf333d0a309fc8b9c8563c305aede1f1b9'
-            'e41d29ee0e1ead8fe58ca7afd9e7e887671d62d3fddeaabe509cedb6e04f279d'
+            '56f3d405f61bdadfae4e90f34a483ea70f62b599488da5860884145fadd241d5'
             'c6b62f3dcc252e5b66a0f030ffbef88d89a849c1bed3d8bcfb927a0fd688343e'
-            'a085b259fac48f4bf80e425f268304d6815a0b3a9b76cf4eb85d363c6583676f'
+            '23bcb88c8d297201b8d0d6ed14aec5c59d663b07d1517aa5fe12877b618a1e68'
             '04f996eefdf841fbeee159c7efe3a014dbaa464d1882c7d44c98d3b8c79521f8'
             'b218fa0a1cdab482dee9465208d976e25032616e87447a9c96f9bdb04d4e62f2'
             '12de553496f14c3b32f1794022c9ea40017ae5c5529036023826006f101edba2')
-sha256sums_x86_64=('ca95067ff5517d2a4954bc74602a4fb8de58cedd71778fa2a68f2032a821c483')
-sha256sums_aarch64=('9a8ed69afc0730dda422d053dafbbf70f13a5ecd3382d5fd8beea3e5fa9b4ecb')
+sha256sums_x86_64=('40cf04d43ffc65869fbaf9b48681ad9f26cf6ccfc493ae3c635c9042993c0837')
+sha256sums_aarch64=('a75db0d8bce6e590f7a33ef7b56602b4348d01b681a77b6a645298744bc26f34')
 
 
 case ${CARCH} in
