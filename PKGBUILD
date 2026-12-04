@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="End-to-end encrypted .env sharing. Store anywhere, decrypt only with authorized teammates. No server needed."
 
-pkgver=0.8.2
+pkgver=0.8.3
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,8 +28,8 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}_${pkgver}_${_barch[1]}.tar.gz")
 sha256sums=('e25ddae25d50b19740604caa46134ed31a48f0d15e87de7bbc9b28b3f59dee14')
-sha256sums_x86_64=('db7ca1730a6f42af93d1909d226847de5d2443effbc5921c848ac080a81a0068')
-sha256sums_aarch64=('d74a33dc33ac9f78b0b1e2a08a867cc2a55ab293482f11c4f927d8bd556659b9')
+sha256sums_x86_64=('81d88eeed502a5635698458ff6828941d2f72a722409eb34261af33a615b1bba')
+sha256sums_aarch64=('53fc95a15fb84af1ade60e6be0538b7c1d20d19d510d6638c35a6a6798986e5f')
 
 
 package() {
