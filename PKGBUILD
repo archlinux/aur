@@ -1,7 +1,7 @@
 # Maintainer: chadsr <git at ross dot ch>
 
 pkgname=sheprd
-pkgver=20261201.1 # renovate: datasource=github-releases depName=sheprd-labs/sheprd
+pkgver=20261204.1 # renovate: datasource=github-releases depName=sheprd-labs/sheprd
 pkgrel=1
 pkgdesc="Native GPUI client for an installed Herdr daemon (formerly herdr-gpui)"
 arch=('x86_64' 'aarch64')
@@ -35,7 +35,7 @@ conflicts=('herdr-gpui' "$pkgname-bin")
 replaces=('herdr-gpui')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('959bb1800b6b3e9a2cc6497884a1557e312740fd908ab71a43ca95b0e951ef82c1b8e4ee9cb5ec9c2a6523679eb9f3bb51c2d5f42875bf46a44438538c363d4a')
+b2sums=('85748642274e837e6e7a12cb1cbd6f412f5ab161d996665acd99bf8da0e9a971b1d0b7e2bf13c566eb82431f84b79baf32902ae6376deab92a991065cd6d5fc7')
 
 prepare() {
 	cd "$pkgname-$pkgver"
