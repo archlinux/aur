@@ -3,7 +3,7 @@
 # Contributor: Julien Nicoulaud <julien DOT nicoulaud AT gmail DOT com>
 
 pkgname=ffmpeg-normalize
-pkgver=1.45.4
+pkgver=1.46.0
 pkgrel=1
 pkgdesc='Normalize loudness of audio and video files using FFmpeg'
 arch=(any)
@@ -13,7 +13,7 @@ depends=(ffmpeg python-colorlog python-ffmpeg-progress-yield python-mutagen pyth
 checkdepends=(git python-pytest uv)
 makedepends=(git python-installer python-uv-build uv)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v${pkgver}.tar.gz")
-sha512sums=('65d573b605c4c09d399ebddd38f835495ccdc2e44fbc32b43540f80990dbb068391a702e1f7ab1db5f421488f5eecc35a023882e5df7b442c46fd9fd4b45c5e4')
+sha512sums=('7c1975509aa76ec6245a0eb2795bad8feb4657f340bc55a2378b05d133e44306be202bcd21cf5254d62459224fa5809180b6b6d42284d466bc18b5808bd1eb3e')
 
 #prepare() {
 #  rm -rf $pkgname-$pkgver/dist
