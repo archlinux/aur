@@ -2,7 +2,7 @@
 # Maintainer: Benoît Allard <benoit.allard@gmx.de>
 
 pkgname="dbt-core"
-pkgver=2.0.11
+pkgver=2.0.15
 pkgrel=1
 pkgdesc="Tool for data analysts to build analytics the way engineers build applications"
 arch=("x86_64" "aarch64")
@@ -20,7 +20,7 @@ makedepends=("cargo"
              "python-wheel")
 options=("!lto")
 source=("$pkgname-$pkgver.tar.gz::https://github.com/dbt-labs/$pkgname/archive/v$pkgver.tar.gz")
-b2sums=('ab1abc6e4a0726ff2adb7ce1df07bfa59541fc509c8e3e97db94ec8f6ff1b89c631066c99ff0bb5c93065aef03a126913408d1f249acabc7cd0d567f3109816c')
+b2sums=('b84b2dc2ac29db2dc6330a989d378c1afbcc5bead88b72ca86c835a8f312d228fded525f38e2c9fc0f2de63e371b45dd09942164f5195842bdb1deb1dd0dbc01')
 
 prepare(){
  cd "dbt-$pkgver"
