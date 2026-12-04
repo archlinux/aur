@@ -1,7 +1,7 @@
 # Maintainer: Tuomas Rinne <tuomas.rin@protonmail.com>
 
 pkgname=('hyprland-focused-booster')
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 arch=('x86_64')
 url='https://codeberg.org/tumrin/hyprland-focused-booster'
@@ -11,7 +11,7 @@ makedepends=('cargo')
 depends=('dmemcg-booster' 'glibc' 'systemd')
 install=hyprland-focused-booster.install
 source=("https://codeberg.org/tumrin/$pkgname/archive/$pkgver.tar.gz")
-sha256sums=('73d8a1171f65e42b7de8f02ded30b545ee6888b4855beee7cbb9b78f3a08ccf7')
+sha256sums=('147c2ab36949b32f8e0b3a0bb172729b23e25238ccad88f99405d5b562bb1b95')
 
 prepare() {
   export RUSTUP_TOOLCHAIN=stable

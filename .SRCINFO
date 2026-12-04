@@ -1,6 +1,6 @@
 pkgbase = hyprland-focused-booster
 	pkgdesc = Active window resource prioritization for Hyprland
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://codeberg.org/tumrin/hyprland-focused-booster
 	install = hyprland-focused-booster.install
@@ -10,7 +10,7 @@ pkgbase = hyprland-focused-booster
 	depends = dmemcg-booster
 	depends = glibc
 	depends = systemd
-	source = https://codeberg.org/tumrin/hyprland-focused-booster/archive/0.2.0.tar.gz
-	sha256sums = 73d8a1171f65e42b7de8f02ded30b545ee6888b4855beee7cbb9b78f3a08ccf7
+	source = https://codeberg.org/tumrin/hyprland-focused-booster/archive/0.2.1.tar.gz
+	sha256sums = 147c2ab36949b32f8e0b3a0bb172729b23e25238ccad88f99405d5b562bb1b95
 
 pkgname = hyprland-focused-booster
