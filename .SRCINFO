@@ -1,6 +1,6 @@
 pkgbase = tinymist-viewer-bin
 	pkgdesc = Standalone native preview client for Tinymist (Typst language server)
-	pkgver = 0.15.12
+	pkgver = 0.15.14
 	pkgrel = 1
 	url = https://github.com/Myriad-Dreamin/tinymist
 	arch = x86_64
@@ -8,16 +8,16 @@ pkgbase = tinymist-viewer-bin
 	arch = armv7h
 	license = Apache-2.0
 	depends = libgcc
-	provides = tinymist-viewer=0.15.12
+	provides = tinymist-viewer=0.15.14
 	conflicts = tinymist-viewer
 	options = !debug
-	source = LICENSE-0.15.12::https://raw.githubusercontent.com/Myriad-Dreamin/tinymist/v0.15.12/LICENSE
+	source = LICENSE-0.15.14::https://raw.githubusercontent.com/Myriad-Dreamin/tinymist/v0.15.14/LICENSE
 	sha256sums = a9f29769fd3a7ee2976e6e161a93e16461fa305c088c4806242e50ec8ef86bce
-	source_x86_64 = tinymist-viewer-0.15.12-x86_64.tar.gz::https://github.com/Myriad-Dreamin/tinymist/releases/download/v0.15.12/tinymist-viewer-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = ddcdebfe221f46e5e387333324aa3d72887be278f48e4f53165a4709852469cc
-	source_aarch64 = tinymist-viewer-0.15.12-aarch64.tar.gz::https://github.com/Myriad-Dreamin/tinymist/releases/download/v0.15.12/tinymist-viewer-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = b123382ce45af9061917624c06f6cd43cae41301dc9be6d343aa12c3ca64a9d6
-	source_armv7h = tinymist-viewer-0.15.12-armv7.tar.gz::https://github.com/Myriad-Dreamin/tinymist/releases/download/v0.15.12/tinymist-viewer-armv7-unknown-linux-gnueabihf.tar.gz
-	sha256sums_armv7h = 4a9d4128aac79102b216f5dac42f159569c4cfb864524aad0eb8750eca9554f3
+	source_x86_64 = tinymist-viewer-0.15.14-x86_64.tar.gz::https://github.com/Myriad-Dreamin/tinymist/releases/download/v0.15.14/tinymist-viewer-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = d1d7e1f9ec79ab6f53e2a3526d83225a41f9227739f7c034b1ac838d972cee5e
+	source_aarch64 = tinymist-viewer-0.15.14-aarch64.tar.gz::https://github.com/Myriad-Dreamin/tinymist/releases/download/v0.15.14/tinymist-viewer-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 964262c1efa4ce3a402881a6b64a19e57a80e3043857808f0695f4e2baf22237
+	source_armv7h = tinymist-viewer-0.15.14-armv7.tar.gz::https://github.com/Myriad-Dreamin/tinymist/releases/download/v0.15.14/tinymist-viewer-armv7-unknown-linux-gnueabihf.tar.gz
+	sha256sums_armv7h = 09e261caa6517e00b371855cdf8a8429ebe51afe0d84821270c21ec820601c75
 
 pkgname = tinymist-viewer-bin
