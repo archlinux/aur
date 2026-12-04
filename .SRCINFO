@@ -1,7 +1,7 @@
 pkgbase = age-plugin-fido2prf
 	pkgdesc = age plugin for symmetric encryption with FIDO2 security keys via the PRF extension
 	pkgver = 0.3.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/FiloSottile/typage
 	arch = x86_64
 	license = BSD-3-Clause

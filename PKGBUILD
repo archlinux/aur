@@ -1,7 +1,7 @@
 # Maintainer: Hendrikto <hendrik.to@gmail.com>
 pkgname=age-plugin-fido2prf
 pkgver=0.3.1
-pkgrel=1
+pkgrel=2
 pkgdesc="age plugin for symmetric encryption with FIDO2 security keys via the PRF extension"
 arch=('x86_64')
 url="https://github.com/FiloSottile/typage"
@@ -14,6 +14,7 @@ sha256sums=('ff197de5e35b526427bd669619a6e052c96d8ac8adb3320632b0de3c62a113ac')
 prepare() {
 	cd "typage-$pkgver"
 	export GOPATH="$srcdir"
+	go get -modcacherw filippo.io/age@v1.4.0
 	go mod download -modcacherw
 }
 
