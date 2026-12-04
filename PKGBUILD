@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=zentinel-bin
-pkgver=26.12_3
+pkgver=26.12_4
 pkgrel=1
 pkgdesc="Security-first reverse proxy"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/zentine
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/zentinel-${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/zentinel-${pkgver}-linux-arm64.tar.gz")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('da144c56072cf10397f46ac3ddcbce9f14e58e74d236a6cd5057c7a2ec198c45')
-sha256sums_aarch64=('deb34b28d8ee5fce32843bbe61e166a6e1dc4becaa5bb7592f225635c69d8cdc')
+sha256sums_x86_64=('5039f55c272585b669f0af073241d1a906491bf2858cbaa36ca9ea2538f16665')
+sha256sums_aarch64=('abcb576368a9b5ed5b7cf5135090f763b4865be774585363a72b1dacf4c5191c')
 
 package() {
   install -Dm755 "./zentinel" "${pkgdir}/usr/bin/zentinel"
