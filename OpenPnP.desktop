@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=OpenPnP
+Comment=Open Source SMT Pick and Place Hardware and Software
+Exec=OpenPnP
+Icon=OpenPnP
+Terminal=false
+Categories=Development;Electronics;
