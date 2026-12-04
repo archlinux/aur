@@ -1,0 +1,17 @@
+pkgbase = hdfs-bin
+	pkgdesc = Native Go client and CLI for HDFS no JVM or Hadoop install required
+	pkgver = 2.9.0
+	pkgrel = 1
+	url = https://github.com/colinmarc/hdfs
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = hdfs
+	conflicts = hdfs
+	options = !debug
+	source_x86_64 = hdfs-bin-2.9.0-x86_64.tar.gz::https://github.com/colinmarc/hdfs/releases/download/v2.9.0/gohdfs-v2.9.0-linux-amd64.tar.gz
+	sha256sums_x86_64 = d41973869005e5ee8d62f0bd300aa359d3ce65764ea5eb2e568b5b3f385e1e77
+	source_aarch64 = hdfs-bin-2.9.0-aarch64.tar.gz::https://github.com/colinmarc/hdfs/releases/download/v2.9.0/gohdfs-v2.9.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 96432ce0c3d89d20020aa7264d6846f259a5251be8ed86eba18ef50bfeda2cda
+
+pkgname = hdfs-bin
