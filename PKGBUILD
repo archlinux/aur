@@ -1,13 +1,13 @@
 # Maintainer: Fabio 'Lolix' Loli <fabio.loli@disroot.org> -> https://github.com/FabioLolix
 
 pkgname=heroic-games-launcher-git
-pkgver=2.22.3.r1.g6469b18
+pkgver=3.0.0.beta.1.r52.gc8ea273
 pkgrel=2
 pkgdesc="Native GOG, Epic Games and Amazon games launcher for Linux"
 arch=(x86_64)
 url="https://heroicgameslauncher.com/"
 license=(GPL-3.0-only)
-_electron=electron43
+_electron=electron44
 depends=(
     $_electron
     glibc
@@ -20,7 +20,7 @@ depends=(
 makedepends=(
     desktop-file-utils
     git
-    nodejs-lts
+    nodejs
     pnpm
     )
 optdepends=(
@@ -39,17 +39,20 @@ sha256sums=('SKIP'
 
 prepare() {
   sed -i "s|@ELECTRON@|${_electron}|" heroic.sh
+
+  # pkglint: network access belongs in prepare
+  cd "HeroicGamesLauncher"
+  pnpm install --ignore-scripts
+  pnpm run download-helper-binaries
 }
 
 pkgver() {
-  cd HeroicGamesLauncher
+  cd "HeroicGamesLauncher"
   git describe --long --tags --abbrev=7 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 build() {
-  cd HeroicGamesLauncher
-  pnpm install --ignore-scripts
-  pnpm run download-helper-binaries
+  cd "HeroicGamesLauncher"
   pnpm run dist:linux --dir --x64 -c.electronDist=/usr/lib/$_electron/ -c.electronVersion=$(cat /usr/lib/$_electron/version)
 }
 
