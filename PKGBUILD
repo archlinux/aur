@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=MsBackendSql
-_pkgver=1.12.0
+_pkgver=1.14.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -41,8 +41,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('246f535e6509b3c03f4b607a7398a31c')
-b2sums=('e202e95abd40e56663260e314dc1420236fd753ecd066026fc28f7eb297b120ca0c6592b4968d06e4818ec0c7cb0a3c21ee2569f54bdc9b1f118f36fcbc94ee5')
+md5sums=('76bebe57270a5b3bf7791f4b9a5059fa')
+b2sums=('dea85f2e43d6c42e68c976e88325cb1fe8a6b7244fba9ed8ee3cd371d1b0093741d2d469c3eda347341308f9e96c39735240ccdda893a7137dcb9765800b03fa')
 
 build() {
   mkdir build
