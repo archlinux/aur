@@ -1,0 +1,16 @@
+pkgbase = age-plugin-tagpq
+	pkgdesc = Age plugin for ML-KEM-768 + P-256 post-quantum hybrid tagged recipients.
+	pkgver = 1.4.0
+	pkgrel = 1
+	url = https://age-encryption.org
+	arch = aarch64
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = go
+	depends = glibc
+	depends = age
+	options = !debug
+	source = https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-source.tar.gz
+	sha256sums = 402c8a0881b9fa797334e4d3243ea3435885f64ef313c57fcbba962b7625ff3e
+
+pkgname = age-plugin-tagpq
