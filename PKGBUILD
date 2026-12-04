@@ -7,12 +7,12 @@
 export CARGO_HOME CARGO_TARGET_DIR RUSTUP_TOOLCHAIN
 
 : ${_install_path:=usr/lib}
-: ${_commit=704744ecff38962e74cd1212433656a49f6221eb} # 1.6.3.r79
+: ${_commit=a298bec3844c0bf070ad001080ec67a411a68791} # 1.7.1
 
 _pkgname="gyroflow"
 pkgname="$_pkgname"
-pkgver=1.6.3
-pkgrel=4
+pkgver=1.7.1
+pkgrel=1
 pkgdesc="Video stabilization using gyroscope data"
 url="https://github.com/gyroflow/gyroflow"
 license=("GPL-3.0-or-later")
@@ -44,7 +44,7 @@ options=('!lto')
 _pkgsrc="$_pkgname-${_commit:-$pkgver}"
 _pkgext="tar.gz"
 source=("$_pkgname-$pkgver${_commit:+-${_commit::7}}.$_pkgext"::"$url/archive/${_commit:-refs/tags/v$pkgver}.$_pkgext")
-sha256sums=('03f575affb4322b589a3378e746a887404007f9291ba18bcbd0cf861430b7ee7')
+sha256sums=('8a0202fdf2864b65a623e57868dce2298bd5c66f963151d3d0eede6d5d56cd9b')
 
 prepare() (
   cd "$_pkgsrc"

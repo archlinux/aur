@@ -1,7 +1,7 @@
 pkgbase = gyroflow
 	pkgdesc = Video stabilization using gyroscope data
-	pkgver = 1.6.3
-	pkgrel = 4
+	pkgver = 1.7.1
+	pkgrel = 1
 	url = https://github.com/gyroflow/gyroflow
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -20,7 +20,7 @@ pkgbase = gyroflow
 	optdepends = libva-mesa-driver: VAAPI video acceleration for NVIDIA and AMD GPU
 	optdepends = opencl-driver: OpenCL driver for GPU accelerated stabilization
 	options = !lto
-	source = gyroflow-1.6.3-704744e.tar.gz::https://github.com/gyroflow/gyroflow/archive/704744ecff38962e74cd1212433656a49f6221eb.tar.gz
-	sha256sums = 03f575affb4322b589a3378e746a887404007f9291ba18bcbd0cf861430b7ee7
+	source = gyroflow-1.7.1-a298bec.tar.gz::https://github.com/gyroflow/gyroflow/archive/a298bec3844c0bf070ad001080ec67a411a68791.tar.gz
+	sha256sums = 8a0202fdf2864b65a623e57868dce2298bd5c66f963151d3d0eede6d5d56cd9b
 
 pkgname = gyroflow
