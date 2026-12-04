@@ -1,6 +1,6 @@
 # Maintainer: Arthur Carcano <arthur.carcano@ocamlpro.com>
 pkgname=agnos
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 makedepends=('cargo')
 depends=('openssl' 'gcc-libs' 'glibc')
@@ -9,7 +9,7 @@ url="https://github.com/krtab/agnos"
 pkgdesc="Obtain (wildcard) certificates from let\'s encrypt using dns-01 without the need for API access to your DNS provider."
 license=('MIT')
 source=("$pkgname-${pkgver//_/-}.tar.gz::https://static.crates.io/crates/$pkgname/$pkgname-${pkgver//_/-}.crate")
-sha256sums=('fbab0a946a00893e5e7f9fc888edd0469fbf8d486a672a7632917357322ee3b1')
+sha256sums=('29359886364d1dc731c014cd0f8af93816c9bfe7ae04f4d41fd39d3866eb1ad8')
 install="INSTALL"
 CFLAGS+=' -ffat-lto-objects'
 
