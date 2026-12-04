@@ -2,7 +2,7 @@
 
 pkgname='zoi'
 _tag="Prod-Release-$pkgver"
-pkgver=1.29.38
+pkgver=1.29.39
 pkgrel=1
 pkgdesc="Advanced Package Manager & Environment Orchestrator"
 arch=('x86_64' 'aarch64')
@@ -26,11 +26,11 @@ source=("$url/-/archive/$_tag/Zoi-Prod-Release-$pkgver.tar.gz"
   "zoi.1::$_downloads/zoi.1"
   "zoi-rs.3::$_downloads/zoi-rs.3"
   "zoi-lua.5::$_downloads/zoi-lua.5")
-sha512sums=('9af9f9c4ad7f7a687c8334c25c64bd91c70dd2897eda416d0d95127e730a3fa09737ee7e99fbd60a28ac31f17a8b46a60e59b11febd10dc8bfbb1ce106675a8b'
+sha512sums=('cbc4dc7d18a89de09303848eb6dd8fab00df3729bc953e12d105f42d7d05192d72ffb6e9db04febb7ce277c7953625ab1ecdff3ea9a17e6d3b8f680b6eca6778'
   'e2cca3fc757382874694b00e85372aa114ef6f6196d767ba445b4499f170ef6589e3aab60d41615bdc1a74596a1f0f6b148a934b19b69e639de1fddf6dd2b2ea'
-  '902439c47b61f827beaf026eeab1c6de29fa6ad3bde34ddbbe2e42a25876d2563fb8c16585f4d33f8246372ad959bd1abc9b89f3ddb948b77ce5556b2348d52e'
-  'e3cf26418857d002763010eb8a5485beefce627b1b47ced699bfb5875bed1e616aae990b45594989fbbe37c1d9bc29c17d0fd52cc4fc9d64d1d6196025a10ee2'
-  '213fdca6d79abe806a94b2d560337224277396e70bdfb92aff4cd8f69d19faeb8d5719006dc3d797de261b10f321d2ccb90d53290aa097df7cc63972fd2dead2')
+  '587c553c45048d752dd5f3ae3567ba9e548eb314c68d282cd2e1239bfe5075b6919516ed4310798acf3a679966e7eb94424451e00b8a626dce45925613d7b1d0'
+  '1ef4627b25529cfa51819650fbd4c73992baad6233facdba4ee18eb1c8f7c78aec89c04cc58fbd5c46fddcce733c0e6f2508db995d806258138a0b7b8b094d7c'
+  'c8cc94e9f4869c724aa4b5d639fcfceed46bdcef53a47443b439386ee983b5ec345d1de447d492962093252dec92b9ff6d5c941bcc89a000e656b1920c611bf9')
 
 build() {
   cd "$srcdir/$_pkgname_cap-$_tag"
