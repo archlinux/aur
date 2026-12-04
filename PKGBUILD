@@ -2,7 +2,7 @@
 # Co-maintainer: Kunobi Ninja <feedback@kunobi.ninja>
 
 pkgname=kache
-pkgver=2.4.0
+pkgver=2.5.0
 pkgrel=1
 pkgdesc='Zero-copy, content-addressed build cache for Rust, C/C++ and more'
 url='https://kunobi.ninja/docs/kache'
@@ -13,8 +13,8 @@ makedepends=('cargo')
 checkdepends=('git')
 options=('!debug' '!lto')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/kunobi-ninja/kache/archive/v$pkgver.tar.gz")
-sha256sums=('a04617f36fb1a1acb15c17adb9c2859c8bca8d6846a2ae0c9e74b4e8bebe4c6a')
-b2sums=('73226850cf3cce0d7b2592f11fcdc01c8d88c0ebcf0d225a20da3eaac0dd13d1098d7f8f4a8d8bf570b7a4f87abab29fd1c9c57512858b9662477b8dd462956a')
+sha256sums=('1aae3ff6e843ccb072f5f5b6794609bde438d821cf9f702e404ee906be18b25e')
+b2sums=('9bde5b69cb62b63d2c28ba3ffeeb5634a96c6d3521a66cf7135a7f455ebdeea13d8238b2e535713be916ec35b3aa631df260445c6ac0e58c1514087bdfac6efb')
 
 export RUSTUP_TOOLCHAIN=${RUSTUP_TOOLCHAIN:-stable}
 # Upstream's release profile sets lto = "fat" (OOM-kills the build); `!lto` only covers C flags.
