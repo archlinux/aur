@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=boxplayer-bin
 _pkgname=BoxPlayer
-pkgver=6.0.0
+pkgver=6.0.1
 pkgrel=1
 pkgdesc="Unified cloud drive management, smart media library, media servers, and high-speed downloads.多网盘文件管理、媒体库、媒体服务器、AI Agent、音乐播放器和电子书阅读器，放在同一个跨平台桌面App里."
 arch=(
@@ -20,10 +20,13 @@ depends=(
 	'libayatana-indicator'
 	'libappindicator'
 )
+makedepends=(
+	'imagemagick'
+)
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}-${pkgver}-linux-arm64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}-${pkgver}-linux-amd64.deb")
-sha256sums_aarch64=('51431b6f079a867b4ff40cf2f1af1f06d2a5fe25d9a0db65ab8622d40fff5abc')
-sha256sums_x86_64=('d0ffaaea3bbd592a9c9c8f671628038be5d81936f02965cb6163ccbf1c9d70be')
+sha256sums_aarch64=('773c79458e274417d52798b986daf5d17c34bcd374ae0db4c8ccd2f49975f6fa')
+sha256sums_x86_64=('80ca5e95be49078302b469e880a100250aeb4846e3845e53ec695a2de199c920')
 _generate_icons() {
 	local _src="${srcdir}/usr/share/icons/hicolor/256x256@2/apps/${pkgname%-bin}-6.png" _s _max _last=0 _sizes=()
 	_max=$(magick identify -format '%[fx:min(w,h)]' "${_src}") || return 1

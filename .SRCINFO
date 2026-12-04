@@ -1,21 +1,22 @@
 pkgbase = boxplayer-bin
 	pkgdesc = Unified cloud drive management, smart media library, media servers, and high-speed downloads.多网盘文件管理、媒体库、媒体服务器、AI Agent、音乐播放器和电子书阅读器，放在同一个跨平台桌面App里.
-	pkgver = 6.0.0
+	pkgver = 6.0.1
 	pkgrel = 1
 	url = https://www.boxplayer.cc
 	arch = aarch64
 	arch = x86_64
 	license = GPL-3.0-only
+	makedepends = imagemagick
 	depends = gtk3
 	depends = gdk-pixbuf2
 	depends = webkit2gtk-4.1
 	depends = libayatana-indicator
 	depends = libappindicator
-	provides = boxplayer=6.0.0
+	provides = boxplayer=6.0.1
 	conflicts = boxplayer
-	source_aarch64 = boxplayer-6.0.0-aarch64.deb::https://github.com/gaozhangmin/boxplayer/releases/download/v6.0.0/boxplayer-6.0.0-linux-arm64.deb
-	sha256sums_aarch64 = 51431b6f079a867b4ff40cf2f1af1f06d2a5fe25d9a0db65ab8622d40fff5abc
-	source_x86_64 = boxplayer-6.0.0-x86_64.deb::https://github.com/gaozhangmin/boxplayer/releases/download/v6.0.0/boxplayer-6.0.0-linux-amd64.deb
-	sha256sums_x86_64 = d0ffaaea3bbd592a9c9c8f671628038be5d81936f02965cb6163ccbf1c9d70be
+	source_aarch64 = boxplayer-6.0.1-aarch64.deb::https://github.com/gaozhangmin/boxplayer/releases/download/v6.0.1/boxplayer-6.0.1-linux-arm64.deb
+	sha256sums_aarch64 = 773c79458e274417d52798b986daf5d17c34bcd374ae0db4c8ccd2f49975f6fa
+	source_x86_64 = boxplayer-6.0.1-x86_64.deb::https://github.com/gaozhangmin/boxplayer/releases/download/v6.0.1/boxplayer-6.0.1-linux-amd64.deb
+	sha256sums_x86_64 = 80ca5e95be49078302b469e880a100250aeb4846e3845e53ec695a2de199c920
 
 pkgname = boxplayer-bin
