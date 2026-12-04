@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="HTTP(S)/WS(S)/TCP Tunnels to localhost using only SSH"
 
-pkgver=4.1.1
+pkgver=4.1.2
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,8 +29,8 @@ install="${_appname}.install"
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}.${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}.${_barch[1]}.tar.gz")
-sha256sums_x86_64=('f8aa192118f05397399d834c7a51ad96a99ad608973abbe9319dce72f5816e31')
-sha256sums_aarch64=('d7c5aaf18c4fbc122d404a20d6908d33f9eef8c69192f1e8af65b26e18ba088c')
+sha256sums_x86_64=('8e23e1544d310ebfc3111e7ab61c0ce7f39e5f809d97fe511ef3bdcdbfd1ccce')
+sha256sums_aarch64=('dc04ebf3950eb38d5cf06271626100781b0ed25e408537ac16317fced12990c7')
 
 
 case ${CARCH} in

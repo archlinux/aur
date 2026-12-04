@@ -1,6 +1,6 @@
 pkgbase = sish-bin
 	pkgdesc = HTTP(S)/WS(S)/TCP Tunnels to localhost using only SSH
-	pkgver = 4.1.1
+	pkgver = 4.1.2
 	pkgrel = 1
 	url = https://github.com/antoniomika/sish
 	install = sish.install
@@ -12,9 +12,9 @@ pkgbase = sish-bin
 	provides = sish
 	conflicts = sish
 	options = !strip
-	source_x86_64 = sish-x86_64-4.1.1.tgz::https://github.com/antoniomika/sish/releases/download/v4.1.1/sish-4.1.1.linux-amd64.tar.gz
-	sha256sums_x86_64 = f8aa192118f05397399d834c7a51ad96a99ad608973abbe9319dce72f5816e31
-	source_aarch64 = sish-aarch64-4.1.1.tgz::https://github.com/antoniomika/sish/releases/download/v4.1.1/sish-4.1.1.linux-arm64.tar.gz
-	sha256sums_aarch64 = d7c5aaf18c4fbc122d404a20d6908d33f9eef8c69192f1e8af65b26e18ba088c
+	source_x86_64 = sish-x86_64-4.1.2.tgz::https://github.com/antoniomika/sish/releases/download/v4.1.2/sish-4.1.2.linux-amd64.tar.gz
+	sha256sums_x86_64 = 8e23e1544d310ebfc3111e7ab61c0ce7f39e5f809d97fe511ef3bdcdbfd1ccce
+	source_aarch64 = sish-aarch64-4.1.2.tgz::https://github.com/antoniomika/sish/releases/download/v4.1.2/sish-4.1.2.linux-arm64.tar.gz
+	sha256sums_aarch64 = dc04ebf3950eb38d5cf06271626100781b0ed25e408537ac16317fced12990c7
 
 pkgname = sish-bin
