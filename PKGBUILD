@@ -15,7 +15,7 @@ install=${pkgname}.install
 license=(custom:veeam)
 depends=(ncurses lvm2 fuse mlocate)
 conflicts=(veeam veeam-6)
-options=(!strip)
+options=(!strip !debug)
 source=("https://repository.veeam.com/backup/linux/agent-13/rpm/el/10/x86_64/veeam-nosnap-$pkgver-1.el10.x86_64.rpm"
         "https://repository.veeam.com/backup/linux/agent-13/rpm/el/10/x86_64/veeam-libs-$pkgver-1.x86_64.rpm")
 sha256sums=('f6ce0dad8c4c0fb5b2945ab305a70e9d469af69b8ac6449f3463df8d1b9e28cc'

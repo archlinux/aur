@@ -15,6 +15,7 @@ pkgbase = veeam-nosnap
 	noextract = veeam-nosnap-13.1.2.11-1.el10.x86_64.rpm
 	noextract = veeam-libs-13.1.2.11-1.x86_64.rpm
 	options = !strip
+	options = !debug
 	backup = etc/veeam/veeam.ini
 	backup = usr/share/veeam/lpb_scheme.sql
 	backup = usr/share/veeam/db_upgrade.sql
