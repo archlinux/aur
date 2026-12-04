@@ -4,5 +4,4 @@
 *.deb
 src/
 pkg/
-
 *.AppImage
