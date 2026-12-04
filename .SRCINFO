@@ -1,6 +1,6 @@
 pkgbase = bose-connect-gui
 	pkgdesc = Control Bose Bluetooth headphones and speakers (GTK 4 window)
-	pkgver = 0.9.0
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/airvzxf/bose-connect-app-linux
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = bose-connect-gui
 	depends = libadwaita>=1:1.9
 	optdepends = libpulse: restart the audio stream after a party-mode change (pactl)
 	optdepends = wireplumber: 44.1 kHz for Bluetooth speakers in party mode
-	source = bose-connect-gui-0.9.0.tar.gz::https://github.com/airvzxf/bose-connect-app-linux/archive/refs/tags/v0.9.0.tar.gz
-	sha256sums = ba41a89af32e244097818eecfc1848b7a3dd0e55bd943f32897a725a6aa390d1
+	source = bose-connect-gui-0.10.0.tar.gz::https://github.com/airvzxf/bose-connect-app-linux/archive/refs/tags/v0.10.0.tar.gz
+	sha256sums = 2d7e91afa6a78a5598d9554d95e8389a181d8453fddadac06930d250e0a0a670
 
 pkgname = bose-connect-gui
