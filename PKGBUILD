@@ -1,7 +1,7 @@
 # Maintainer: Naxels <naxels at gmail dot com>
 
 pkgname=plexamp-beta-appimage-beta
-pkgver=4.75.0_beta.9
+pkgver=4.75.0_beta.11
 pkgrel=1
 pkgdesc="Modern music client for Plex with new backend on the Beta channel"
 provides=('plexamp')
@@ -18,8 +18,8 @@ source_x86_64=(
 source_aarch64=(
   https://plexamp.plex.tv/desktop/${_filename}
 )
-sha256sums_x86_64=('1e4826cc050816f260ccdd81ef7ec373783b47ca66d753a03c3d010c327358d7')
-sha256sums_aarch64=('b7fda8513116b0883b2671082c279e43fc44273c702904b9f12c1d5090e35f82')
+sha256sums_x86_64=('341610e5d6e1bde0d9cbe7525170f3207cd1598588d2e44a3be287fc6915b9f8')
+sha256sums_aarch64=('a6e28f58ed81b230f3ab6ae93eb032b01444e0a58353b79b331342778e1755e9')
 
 
 prepare() {
