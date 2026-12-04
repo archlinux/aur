@@ -1,6 +1,6 @@
 pkgbase = limo-js-bin
 	pkgdesc = Run JavaScript with browser Web APIs, right from your terminal
-	pkgver = 0.1.2
+	pkgver = 0.1.3
 	pkgrel = 1
 	url = https://github.com/Spxg/limo
 	arch = x86_64
@@ -14,9 +14,9 @@ pkgbase = limo-js-bin
 	provides = limo
 	conflicts = limo-js
 	options = !strip
-	source_x86_64 = limo-x86_64-0.1.2.tgz::https://github.com/Spxg/limo/releases/download/v0.1.2/limo-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = e02fd9975b0148824dc0856ef19efb9f268e2b0bc69a307b4ac4f5bca685b54c
-	source_aarch64 = limo-aarch64-0.1.2.tgz::https://github.com/Spxg/limo/releases/download/v0.1.2/limo-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 8a0e914e181ea6d13d6fc3723bb65955fcb446ce90644582fb94a90152d6d75f
+	source_x86_64 = limo-x86_64-0.1.3.tgz::https://github.com/Spxg/limo/releases/download/v0.1.3/limo-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 262957b49f1587a0cabff0c905520cfce00b76bdda13f39621d633490828f469
+	source_aarch64 = limo-aarch64-0.1.3.tgz::https://github.com/Spxg/limo/releases/download/v0.1.3/limo-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 806b0d3ff003d2f7d5a8cb1e48f003e956e976fd08b97cb40a7d7ebac28a7cce
 
 pkgname = limo-js-bin
