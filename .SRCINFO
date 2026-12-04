@@ -1,0 +1,21 @@
+pkgbase = mvdsv-bin
+	pkgdesc = MVDSV: a QuakeWorld server
+	pkgver = 1.11
+	pkgrel = 1
+	url = https://github.com/qw-group/mvdsv
+	arch = x86_64
+	arch = aarch64
+	license = GPL-2.0-only
+	depends = curl
+	depends = glibc
+	provides = mvdsv
+	conflicts = mvdsv
+	options = !debug
+	source = mvdsv-bin-1.11-LICENSE::https://raw.githubusercontent.com/qw-group/mvdsv/1.11/LICENSE.md
+	sha256sums = 310782e1abd43c4de6217c513e328bddf999d39302d67c6e05b10a59959827af
+	source_x86_64 = mvdsv-bin-1.11-x86_64::https://github.com/qw-group/mvdsv/releases/download/1.11/mvdsv_linux_amd64
+	sha256sums_x86_64 = 6227295a2e636182e819e63fbd61231252157cda6206eb19e1376bd3e6d10f16
+	source_aarch64 = mvdsv-bin-1.11-aarch64::https://github.com/qw-group/mvdsv/releases/download/1.11/mvdsv_linux_arm64
+	sha256sums_aarch64 = d76923ed35851dc4cd5318ac3242296ee53810272510869e856eab1d46da90fa
+
+pkgname = mvdsv-bin
