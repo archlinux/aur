@@ -12,7 +12,7 @@ conflicts=('eso-addons-manager')
 depends=(glibc fuse2 hicolor-icon-theme zlib)
 options=(!strip)
 
-_appImageFile="eso-addon-manager-v${pkgver}-x86_64.AppImage"
+_appImageFile="eso-addon-manager-v${pkgver}-${CARCH}.AppImage"
 _desktopFile="eso-addon-manager.desktop"
 _appIcon="eso-addon-manager.png"
 
