@@ -1,7 +1,7 @@
 # Maintainer: Donien <donien.96@hotmail.com>
 
 pkgname="icingadb-web"
-pkgver="1.5.1"
+pkgver="1.5.2"
 pkgrel=1
 epoch=0
 pkgdesc="Provides a graphical interface to your Icinga monitoring "
@@ -38,7 +38,7 @@ source=(
 )
 noextract=()
 sha256sums=(
-    "47cac834fd751f8f218e816ff877e8b9f6487b5172bc7ea3c920bad45dcf6e98"
+    "ca3e42e8737c0b72947bd2c3de810426bb5eb7dcfa4abbac005a04645766e4c6"
     "SKIP"
     "SKIP"
     "SKIP"
