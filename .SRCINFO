@@ -1,6 +1,6 @@
 pkgbase = sysmon-tui
 	pkgdesc = Live terminal system monitor written in pure C
-	pkgver = 1.4.0
+	pkgver = 1.5.0
 	pkgrel = 1
 	url = https://github.com/Lightcode-Dev/sysmon
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = sysmon-tui
 	optdepends = nvidia-utils: GPU panel for NVIDIA cards
 	conflicts = sysmon
 	conflicts = sysmon-git
-	source = sysmon-1.4.0.tar.gz::https://github.com/Lightcode-Dev/sysmon/archive/refs/tags/v1.4.0.tar.gz
-	sha256sums = 2bf2fdd684d50a42dd7978f8c3509829260f5176ba700c513d9fdab93483e5b7
+	source = sysmon-1.5.0.tar.gz::https://github.com/Lightcode-Dev/sysmon/archive/refs/tags/v1.5.0.tar.gz
+	sha256sums = bcabfe9b704ad08cd3f58529b5c496a847945fdfc8d181d054203b6f1b676e50
 
 pkgname = sysmon-tui
