@@ -1,6 +1,6 @@
 pkgbase = apex-gp-bin
 	pkgdesc = Open-wheel racing game with steering wheel force feedback
-	pkgver = 0.12.5
+	pkgver = 0.12.7
 	pkgrel = 1
 	url = https://apexgp.racing
 	arch = x86_64
@@ -26,13 +26,13 @@ pkgbase = apex-gp-bin
 	depends = fontconfig
 	depends = systemd-libs
 	depends = hicolor-icon-theme
-	provides = apex-gp=0.12.5
+	provides = apex-gp=0.12.7
 	conflicts = apex-gp
 	options = !strip
 	options = !debug
-	source = https://apexgp.racing/dl/ApexGP-0.12.5-linux-x86_64.tar.gz
+	source = https://apexgp.racing/dl/ApexGP-0.12.7-linux-x86_64.tar.gz
 	source = apex-gp.desktop
-	sha256sums = 4998cd89c31113ef63a2cac29cdfd50cee6427b7bff2e5e5c3bb59b2d556716f
+	sha256sums = 4c88ad5f2a55930827216ed9fa2eb88c974fd8348667cf5208055eae6a0612c9
 	sha256sums = d2f109fd04d30e24f10afd1691da0e7b6bac174d83de70bedb5cb77c15b66891
 
 pkgname = apex-gp-bin
