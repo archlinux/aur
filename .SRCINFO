@@ -1,6 +1,6 @@
 pkgbase = cloudron-cli
 	pkgdesc = Cloudron Commandline Tool
-	pkgver = 9.0.4
+	pkgver = 9.0.5
 	pkgrel = 1
 	url = https://git.cloudron.io/platform/cloudron-cli
 	arch = any
@@ -8,8 +8,8 @@ pkgbase = cloudron-cli
 	makedepends = npm
 	makedepends = jq
 	depends = nodejs
-	noextract = cloudron-9.0.4.tgz
-	source = https://registry.npmjs.org/cloudron/-/cloudron-9.0.4.tgz
-	sha256sums = 4daeb3a587a5c8cb5642395c59871a7696fe290ff63bc9af7f4232f7b34b9006
+	noextract = cloudron-9.0.5.tgz
+	source = https://registry.npmjs.org/cloudron/-/cloudron-9.0.5.tgz
+	sha256sums = 59d9a82248eb449175f35144565eb29fef6522936d6db893493fc164f6b928c9
 
 pkgname = cloudron-cli
