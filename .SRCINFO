@@ -1,6 +1,6 @@
 pkgbase = r-rcppeigen
 	pkgdesc = 'Rcpp' Integration for the 'Eigen' Templated Linear Algebra Library
-	pkgver = 0.3.4.0.2
+	pkgver = 0.5.0.1.1
 	pkgrel = 1
 	url = https://cran.r-project.org/package=RcppEigen
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = r-rcppeigen
 	optdepends = r-microbenchmark
 	optdepends = r-pkgkitten
 	optdepends = r-tinytest
-	source = https://cran.r-project.org/src/contrib/RcppEigen_0.3.4.0.2.tar.gz
-	sha256sums = ecad7ba2129fd48b7ebb825558d38492ed1f3a8934959e27fcd6688175e542bb
+	source = https://cran.r-project.org/src/contrib/RcppEigen_0.5.0.1-1.tar.gz
+	sha256sums = 971de52a7c117689a7eaa32d6b0681c270ed5872da15c65ff177cf251ce77126
 
 pkgname = r-rcppeigen
