@@ -1,5 +1,5 @@
 pkgname=privli-bin
-pkgver=3.1.2
+pkgver=3.1.3
 pkgrel=1
 pkgdesc='Private AirDrop-style file and clipboard sharing with iPhone, Android, Mac and Windows (Quick Share compatible)'
 arch=('x86_64')
@@ -9,11 +9,11 @@ options=('!debug' '!strip')
 depends=('gtk3' 'glib2' 'wayland' 'curl' 'systemd-libs' 'sdbus-cpp')
 optdepends=('nautilus-python: Send with Privli in the Files context menu')
 source=(
-  'Privli-3.1.2-linux-x86_64.tar.gz::https://github.com/Local1stDotApp/paste_share_open_source/releases/download/latest/Privli-3.1.2-linux-x86_64.tar.gz'
+  'Privli-3.1.3-linux-x86_64.tar.gz::https://github.com/Local1stDotApp/paste_share_open_source/releases/download/latest/Privli-3.1.3-linux-x86_64.tar.gz'
   'LICENSE.privli'
 )
 sha256sums=(
-  '0d627272a9ad3c6cf1169514060c48319854c59bcf830fe2456327036540114b'
+  '8b673d1f13bce98d3dcdcb6187177a6d3737828f06f216071f3d65a6d7b067a0'
   'SKIP'
 )
 
@@ -22,7 +22,7 @@ package() {
 
   rm -rf "${bundle_dir}"
   mkdir -p "${bundle_dir}"
-  bsdtar -xpf "${srcdir}/Privli-3.1.2-linux-x86_64.tar.gz" -C "${bundle_dir}"
+  bsdtar -xpf "${srcdir}/Privli-3.1.3-linux-x86_64.tar.gz" -C "${bundle_dir}"
 
   install -dm755 "${pkgdir}/opt/privli"
   cp -a "${bundle_dir}/." "${pkgdir}/opt/privli/"
