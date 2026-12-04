@@ -1,13 +1,13 @@
 pkgbase = cloudflare-dynamic-dns
 	pkgdesc = Updates AAAA records at Cloudflare according to the current IPv6 address
-	pkgver = 4.5.17
+	pkgver = 4.5.18
 	pkgrel = 1
 	url = https://github.com/zebradil/cloudflare-dynamic-dns
 	arch = any
 	license = MIT
 	makedepends = go
 	provides = cloudflare-dynamic-dns
-	source = cloudflare-dynamic-dns-4.5.17::https://github.com/zebradil/cloudflare-dynamic-dns/archive/4.5.17.tar.gz
-	sha256sums = f57ce8190dc64cb459f2658efde61019afcfe650de43ded62d6f790ad04ae4ca
+	source = cloudflare-dynamic-dns-4.5.18::https://github.com/zebradil/cloudflare-dynamic-dns/archive/4.5.18.tar.gz
+	sha256sums = a7f2ce18525b185f9637f47449d430fe4c4346f838344729f9de4749c940b5a1
 
 pkgname = cloudflare-dynamic-dns
