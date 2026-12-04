@@ -1,0 +1,18 @@
+pkgbase = icnc-git
+	pkgdesc = A backend compiler for the Icon Programming Language
+	pkgver = 0.01.r1.0cc32d6
+	pkgrel = 1
+	url = https://github.com/CheyenneWills/icnc
+	arch = i686
+	arch = x86_64
+	license = 0BSD
+	makedepends = git
+	makedepends = clang
+	depends = icon
+	depends = libx11
+	provides = icnc
+	conflicts = icnc
+	source = icnc-git::git+https://github.com/CheyenneWills/icnc
+	sha256sums = SKIP
+
+pkgname = icnc-git
