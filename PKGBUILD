@@ -4,7 +4,7 @@
 # published copy (version and checksum filled in, plus .SRCINFO) into its `aur` artifact.
 
 pkgname=uqportal
-pkgver=0.8.1
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="uQ's file manager, file picker and Open with dialog (an xdg-desktop-portal backend) in the uQ theme"
 arch=('x86_64' 'aarch64')
@@ -17,10 +17,11 @@ optdepends=('qt6-wayland: run natively on Wayland'
             'ffmpegthumbnailer: thumbnails of videos'
             'udisks2: mount, unlock and eject drives from the side list'
             'gvfs-smb: Windows and NAS shares'
+            'oysterav: flagged files and the last scan shown in each folder'
             'uq: File picker page in uQ Settings')
 install=uqportal.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('b18a86f092b6aa8641d4160ad02c0c5df561ec3a1fd078fbb16f2082990627a6')
+sha256sums=('e543b785de74ef6aa51ff7cda84796056e67ff60613706701d3632f093f39d45')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
