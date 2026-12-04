@@ -9,7 +9,10 @@ arch=('x86_64')
 url="https://jakubmelka.github.io/"
 _ghurl="https://github.com/JakubMelka/PDF4QT"
 license=('LGPL-3.0-only')
-conflicts=("${pkgname}")
+conflicts=(
+	"${pkgname}-bin"
+	"${pkgname}-git"
+)
 depends=(
 	'openssl'
 	'libjpeg-turbo'
@@ -39,7 +42,7 @@ source=(
 	"clipper2-${_clipper2ver}.tar.gz::https://github.com/AngusJohnson/Clipper2/archive/refs/tags/Clipper2_${_clipper2ver}.tar.gz"
 )
 sha256sums=('382ce0bcae556775f4421ff83797a99fbfe15244360184f796739034bee9c5d0'
-            '2a3693aceab4aed3e39b743e038d87701acc53cf05ed7b2013aab3e0aec5287e')
+			'2a3693aceab4aed3e39b743e038d87701acc53cf05ed7b2013aab3e0aec5287e')
 _get_project_dir() {
 	local d
 	while IFS= read -r d; do
