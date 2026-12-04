@@ -1,6 +1,6 @@
 pkgbase = python-amulet-core
 	pkgdesc = A Python library for reading and writing the Minecraft save formats. See Amulet for the actual editor.
-	pkgver = 1.9.52
+	pkgver = 1.9.53
 	pkgrel = 1
 	url = https://github.com/Amulet-Team/Amulet-Core
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = python-amulet-core
 	depends = python-portalocker
 	depends = python-leveldb
 	depends = python-amulet-leveldb
-	source = git+https://github.com/Amulet-Team/Amulet-Core.git#tag=1.9.52
-	md5sums = d4bc235b9f4fc7af1b7e42538a1405cc
+	source = git+https://github.com/Amulet-Team/Amulet-Core.git#tag=1.9.53
+	md5sums = aa1f71614a66875b67b5c6217d2f1979
 
 pkgname = python-amulet-core
