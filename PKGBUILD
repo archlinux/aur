@@ -3,9 +3,9 @@
 # Contributor: quomoow <quomoow@gmail.com>
 
 pkgname=python-pg8000
-pkgver=1.31.7
+pkgver=1.31.8
 pkgrel=1
-_commit=f15a1be6e7633a1dfe1bcd1bd2e97b131562b5a8
+_commit=0431f50d497a2715c1d809998b1d940d25dc0ea8
 pkgdesc="Pure-Python PostgreSQL database driver, DB-API compatible"
 arch=(any)
 url='https://codeberg.org/tlocke/pg8000'
@@ -15,7 +15,7 @@ checkdepends=(python-pytest python-pytest-mock python-pytest-benchmark
               python-pytz postgresql)
 depends=(python python-scramp python-dateutil)
 source=("git+${url}.git?signed#commit=${_commit}")
-sha256sums=('dc1f7f50e5a910eeda95147fbb670504a66282dc6f281656c31309bec92608c4')
+sha256sums=('7cf0f87a2f72dd94186c8f9d21819aa7bfed47e2560ce5e04163eb8ab91f9454')
 validpgpkeys=(
   'D5681B7EC7292511C4CC1450892B00AB699851E8'  # Tony Locke <tlocke@tlocke.org.uk>, proven by https://keybase.io/tlocke
 )
