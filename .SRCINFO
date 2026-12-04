@@ -1,6 +1,6 @@
 pkgbase = looker-cli-bin
 	pkgdesc = Command-line tool for Looker content management
-	pkgver = 1.3.0
+	pkgver = 1.4.0
 	pkgrel = 1
 	url = https://github.com/looker-open-source/looker-cli
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = looker-cli-bin
 	provides = looker-cli
 	conflicts = looker-cli
 	options = !debug
-	source_x86_64 = looker-cli-bin-1.3.0-x86_64.tar.gz::https://github.com/looker-open-source/looker-cli/releases/download/v1.3.0/looker-cli_1.3.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 9b9f332f0039890d8837d38fa1f39cc34717e92c42da69f9d9d9f600726d9d9d
-	source_aarch64 = looker-cli-bin-1.3.0-aarch64.tar.gz::https://github.com/looker-open-source/looker-cli/releases/download/v1.3.0/looker-cli_1.3.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 4e34fae5bbc03d24d376e72c30557ea185121066bac82645a7c01561acfdbcd2
+	source_x86_64 = looker-cli-bin-1.4.0-x86_64.tar.gz::https://github.com/looker-open-source/looker-cli/releases/download/v1.4.0/looker-cli_1.4.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = ad5dbf3348eebee6e4a06b2e14a9d22c94f7dbc091e41617d0ded7983b1a77e7
+	source_aarch64 = looker-cli-bin-1.4.0-aarch64.tar.gz::https://github.com/looker-open-source/looker-cli/releases/download/v1.4.0/looker-cli_1.4.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 910fcf27417a230f8fde8aa5d1ad9274f48f707da32ba4627ca38621bc3c98aa
 
 pkgname = looker-cli-bin
