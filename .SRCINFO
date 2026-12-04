@@ -1,13 +1,13 @@
 pkgbase = memtemp
 	pkgdesc = A btop-style Linux system monitor TUI with dedicated dashboards
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/Real-Yash/memtemp
 	arch = x86_64
 	license = MIT
 	makedepends = cargo
 	depends = gcc-libs
-	source = memtemp-0.1.1.tar.gz::https://github.com/Real-Yash/memtemp/archive/v0.1.1.tar.gz
-	sha256sums = 9bd2c60b513b47083af7e5269ad15b72dc8695100a0341405e1920c76d48931e
+	source = memtemp-0.1.2.tar.gz::https://github.com/Real-Yash/memtemp/archive/v0.1.2.tar.gz
+	sha256sums = 7db06f2d246766907489a1b24bc98ce6978aa895c05e7a377a7bb9005acf0819
 
 pkgname = memtemp

@@ -1,6 +1,6 @@
 # Maintainer: Yash Patil <yashpatil.pvt@gmail.com>
 pkgname=memtemp
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="A btop-style Linux system monitor TUI with dedicated dashboards"
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('gcc-libs')
 makedepends=('cargo')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
 # Update after pushing the v${pkgver} tag: run `updpkgsums` in this directory.
-sha256sums=('9bd2c60b513b47083af7e5269ad15b72dc8695100a0341405e1920c76d48931e')
+sha256sums=('7db06f2d246766907489a1b24bc98ce6978aa895c05e7a377a7bb9005acf0819')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
