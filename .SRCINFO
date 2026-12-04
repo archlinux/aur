@@ -1,0 +1,20 @@
+pkgbase = gnome-shell-extension-oh-my-shell-git
+	pkgdesc = Keyboard-driven tiling and stacking for GNOME Shell
+	pkgver = 1.2.0.r355.g655c02a
+	pkgrel = 1
+	url = https://github.com/puxplaying/oh-my-shell
+	arch = any
+	license = GPL-3.0-or-later
+	makedepends = git
+	makedepends = npm
+	depends = gnome-shell
+	optdepends = gnome-control-center: keybinding categories
+	optdepends = gnome-shell-extensions: for Native Window Placment extension
+	provides = gnome-shell-extension-oh-my-shell
+	provides = gnome-shell-extension-pop-shell
+	conflicts = gnome-shell-extension-oh-my-shell
+	conflicts = gnome-shell-extension-pop-shell
+	source = git+https://github.com/puxplaying/oh-my-shell.git
+	sha256sums = SKIP
+
+pkgname = gnome-shell-extension-oh-my-shell-git
