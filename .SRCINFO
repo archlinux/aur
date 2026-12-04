@@ -1,0 +1,19 @@
+pkgbase = openmotion-bin
+	pkgdesc = Agentic video studio and open-source CapCut alternative (npm installer)
+	pkgver = 0.2.1
+	pkgrel = 1
+	url = https://github.com/nexu-io/openmotion
+	install = openmotion-bin.install
+	arch = any
+	license = Apache-2.0
+	makedepends = nodejs
+	depends = nodejs>=22.18.0
+	depends = npm
+	depends = ffmpeg
+	optdepends = chromium: capture and browser automation (or google-chrome/brave)
+	provides = openmotion
+	conflicts = openmotion
+	source = https://registry.npmjs.org/@openmotion/app/-/app-0.2.1.tgz
+	sha256sums = 7fb02b674e208796094303c0e9c3c3e46071043c21e1eb118e6535cc920e903f
+
+pkgname = openmotion-bin

@@ -1,0 +1,31 @@
+_post_install_message() {
+  cat <<'EOF'
+OpenMotion installed.
+
+1) Install the per-user app and register the MCP server:
+   openmotion setup --host <codex|claude|opencode|...>
+
+2) Launch:
+   - Restart your agent host (OpenCode/Codex/Claude); it starts the MCP server automatically.
+   - Or start the local UI manually in a separate terminal:
+       APP=$(node -p "require('$HOME/.local/share/openmotion/install.json').appRoot")
+       cd "$APP"
+       MOTION_DATA_DIR="$HOME/.local/share/openmotion/data" PORT=4174 node --experimental-strip-types server.ts
+
+3) Studio and template library:
+   http://localhost:4174/
+   http://localhost:4174/?templates=1&embed=1
+   A project's Studio opens from the agent (same local server).
+
+Finish native preparation: openmotion prepare
+Data and projects: ~/.local/share/openmotion/data
+EOF
+}
+
+post_install() {
+  _post_install_message
+}
+
+post_upgrade() {
+  _post_install_message
+}
