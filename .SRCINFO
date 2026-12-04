@@ -1,6 +1,6 @@
 pkgbase = kuizer-bin
 	pkgdesc = Keyboard-driven PC cleaner with deep cleanup of developer files, terminal UI and desktop app (release binaries)
-	pkgver = 0.3.1
+	pkgver = 0.3.2
 	pkgrel = 1
 	url = https://kuizer.app
 	arch = x86_64
@@ -18,25 +18,25 @@ pkgbase = kuizer-bin
 	optdepends = docker: clean dangling images, stopped containers and build cache
 	optdepends = git: pack repositories and delete merged branches
 	optdepends = xdg-utils: reveal items in the file manager
-	provides = kuizer=0.3.1
+	provides = kuizer=0.3.2
 	conflicts = kuizer
 	options = !strip
 	options = !debug
-	source = kuizer-gui-32x32-0.3.1.png::https://raw.githubusercontent.com/remcostoeten/kuizer/v0.3.1/packaging/icons/32x32.png
-	source = kuizer-gui-128x128-0.3.1.png::https://raw.githubusercontent.com/remcostoeten/kuizer/v0.3.1/packaging/icons/128x128.png
-	source = kuizer-gui-256x256-0.3.1.png::https://raw.githubusercontent.com/remcostoeten/kuizer/v0.3.1/packaging/icons/256x256.png
-	source = kuizer-gui-512x512-0.3.1.png::https://raw.githubusercontent.com/remcostoeten/kuizer/v0.3.1/packaging/icons/512x512.png
+	source = kuizer-gui-32x32-0.3.2.png::https://raw.githubusercontent.com/remcostoeten/kuizer/v0.3.2/packaging/icons/32x32.png
+	source = kuizer-gui-128x128-0.3.2.png::https://raw.githubusercontent.com/remcostoeten/kuizer/v0.3.2/packaging/icons/128x128.png
+	source = kuizer-gui-256x256-0.3.2.png::https://raw.githubusercontent.com/remcostoeten/kuizer/v0.3.2/packaging/icons/256x256.png
+	source = kuizer-gui-512x512-0.3.2.png::https://raw.githubusercontent.com/remcostoeten/kuizer/v0.3.2/packaging/icons/512x512.png
 	sha256sums = 3aad078d1410bb022af434e89ec635561e858fc4a534dcd6efc502f40f987652
 	sha256sums = 201c3c26500ff9973bb1e2ea59b4746b1794249dd4142e9ed8c334d1d3a5c715
 	sha256sums = 66a7473a18ef95497c01907615eac1004b6114ee1d7e8fb49e9a899d4df94998
 	sha256sums = 7224e267d37d831ad4a4431b2ef5f1fa0364f6237b07024767ff8f1125094dee
-	source_x86_64 = kuizer-x86_64-0.3.1.tar.xz::https://github.com/remcostoeten/kuizer/releases/download/v0.3.1/kuizer-x86_64-unknown-linux-gnu.tar.xz
-	source_x86_64 = kuizer-gui-x86_64-0.3.1.tar.xz::https://github.com/remcostoeten/kuizer/releases/download/v0.3.1/kuizer-gui-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = 46c1ae5d50ece5d8b22960e7e6d698246b71ca2750538315db05c0fcb6a842ae
-	sha256sums_x86_64 = 3a17b8f68f12cd5f4710f0de2060a29f33f868d6f0706e86c7d2743fc9c7c3d9
-	source_aarch64 = kuizer-aarch64-0.3.1.tar.xz::https://github.com/remcostoeten/kuizer/releases/download/v0.3.1/kuizer-aarch64-unknown-linux-gnu.tar.xz
-	source_aarch64 = kuizer-gui-aarch64-0.3.1.tar.xz::https://github.com/remcostoeten/kuizer/releases/download/v0.3.1/kuizer-gui-aarch64-unknown-linux-gnu.tar.xz
-	sha256sums_aarch64 = 7a8df072fdf845760fa84d785f93edc2f82d00c8eaf26ffa2fd3ba96f297035c
-	sha256sums_aarch64 = 1c0d414e698ab803d891213f492b558542b76b0f5b7f2a6f2558807c693c3908
+	source_x86_64 = kuizer-x86_64-0.3.2.tar.xz::https://github.com/remcostoeten/kuizer/releases/download/v0.3.2/kuizer-x86_64-unknown-linux-gnu.tar.xz
+	source_x86_64 = kuizer-gui-x86_64-0.3.2.tar.xz::https://github.com/remcostoeten/kuizer/releases/download/v0.3.2/kuizer-gui-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 9279f04f0055d19e8ce81f57028d5ca11b38e1a56a9cc0960324c03278dcfa0a
+	sha256sums_x86_64 = 4c4fd20507d76fd60e978991046a48a9c7a3e562c48ab97ddc2af4f8e04c8e8a
+	source_aarch64 = kuizer-aarch64-0.3.2.tar.xz::https://github.com/remcostoeten/kuizer/releases/download/v0.3.2/kuizer-aarch64-unknown-linux-gnu.tar.xz
+	source_aarch64 = kuizer-gui-aarch64-0.3.2.tar.xz::https://github.com/remcostoeten/kuizer/releases/download/v0.3.2/kuizer-gui-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = 5b57daad8204cf1858ab06de3f12cdb4b688549ea95c28a0c73617e177c5f57d
+	sha256sums_aarch64 = 698bae802690407d8fd1de26f43261bbbe8c8f34c35916dbe17d9a20a68e4a39
 
 pkgname = kuizer-bin
