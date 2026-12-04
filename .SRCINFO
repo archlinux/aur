@@ -1,6 +1,6 @@
 pkgbase = opentracker-cli
 	pkgdesc = CLI for tracking AI provider usage limits
-	pkgver = 1.6.1
+	pkgver = 1.6.2
 	pkgrel = 1
 	url = https://github.com/wsmajt/opentracker
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = opentracker-cli
 	makedepends = go
 	provides = opentracker
 	conflicts = opentracker
-	source = opentracker-cli-1.6.1.tar.gz::https://github.com/wsmajt/opentracker/archive/v1.6.1.tar.gz
-	sha256sums = 37127421f8714e14e0c22bd454ccbf416ac02fe20b7bf87390c161543ee7cec1
+	source = opentracker-cli-1.6.2.tar.gz::https://github.com/wsmajt/opentracker/archive/v1.6.2.tar.gz
+	sha256sums = 21cd97725cf752ae64841961f1ea92051a67c31ac4527c72f74d04a3051a26a2
 
 pkgname = opentracker-cli
