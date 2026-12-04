@@ -2,14 +2,14 @@
 
 pkgname=osgxr
 _gitname=osgXR
-pkgver=0.5.7
+pkgver=0.5.8
 pkgrel=1
 pkgdesc="Library to integrate OpenXR into OpenSceneGraph applications"
 arch=('x86_64')
 url="https://github.com/amalon/${_gitname}"
 license=('LGPL2.1')
 depends=('libglvnd' 'openscenegraph' 'openthreads' 'openxr')
-makedepends=('cmake' 'git')
+makedepends=('cmake' 'git' 'glslang')
 provides=('libosgXR')
 source=("${_gitname}::git+https://github.com/amalon/${_gitname}.git?signed#tag=${pkgver}")
 sha512sums=('SKIP')
