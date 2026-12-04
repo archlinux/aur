@@ -1,6 +1,6 @@
 pkgbase = gb-studio-bin
 	pkgdesc = Visual retro game maker
-	pkgver = 4.3.2
+	pkgver = 4.3.3
 	pkgrel = 0
 	url = https://gbstudio.dev
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = gb-studio-bin
 	replaces = gb-studio
 	options = !strip
 	options = !emptydirs
-	source = gb-studio-bin-4.3.2-0.deb::https://github.com/chrismaltby/gb-studio/releases/download/v4.3.2/gb-studio-linux-debian.deb
-	sha512sums = 53ed1e2fa0c76dbf746d9fe75cf526ede8c94a2d990110f794dd2e9a7f86e801be31878dd08e2a8e37b36032cc05bb2f113752e7c3ce917721d57999ae699bad
+	source = gb-studio-bin-4.3.3-0.deb::https://github.com/chrismaltby/gb-studio/releases/download/v4.3.3/gb-studio-linux-debian.deb
+	sha512sums = 13c70f0baefa26384f847e493de2822e56fe9d30c113aad6cc156c8835fae9ed608a150c30c8767642afd95922d8f2fbb09e6ff72e50b00e4b84b77ff1ee1b62
 
 pkgname = gb-studio-bin

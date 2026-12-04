@@ -3,7 +3,7 @@
 # Contributor: Valentijn V. <neko at catgirlsin dot space>
 pkgname=gb-studio-bin
 _pkgname=GB-Studio
-pkgver=4.3.2
+pkgver=4.3.3
 pkgrel=0
 pkgdesc="Visual retro game maker"
 arch=('x86_64')
@@ -16,7 +16,7 @@ depends=('gtk3' 'libnotify' 'nss' 'libxss' 'libxtst' 'xdg-utils' 'util-linux' 't
 optdepends=('pulseaudio: sound support')
 options=('!strip' '!emptydirs')
 source=("$pkgname-$pkgver-$pkgrel.deb::https://github.com/chrismaltby/gb-studio/releases/download/v${pkgver}/gb-studio-linux-debian.deb")
-sha512sums=('53ed1e2fa0c76dbf746d9fe75cf526ede8c94a2d990110f794dd2e9a7f86e801be31878dd08e2a8e37b36032cc05bb2f113752e7c3ce917721d57999ae699bad')
+sha512sums=('13c70f0baefa26384f847e493de2822e56fe9d30c113aad6cc156c8835fae9ed608a150c30c8767642afd95922d8f2fbb09e6ff72e50b00e4b84b77ff1ee1b62')
 
 prepare(){
         bsdtar -xf ${pkgname}-${pkgver}-${pkgrel}.deb
