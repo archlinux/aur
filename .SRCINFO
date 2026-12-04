@@ -1,6 +1,6 @@
 pkgbase = ddev-test-bin
 	pkgdesc = DDEV: a local web development environment
-	pkgver = 1.109.2
+	pkgver = 1.109.3
 	pkgrel = 1
 	url = https://github.com/ddev/ddev
 	license = Apache 2
@@ -11,10 +11,10 @@ pkgbase = ddev-test-bin
 	conflicts = ddev
 	provides = ddev
 	arch = aarch64
-	source_aarch64 = ddev-test-bin_1.109.2_aarch64.tar.gz::https://github.com/ddev-test/ddev/releases/download/v1.109.2/ddev_linux-arm64.v1.109.2.tar.gz
-	sha256sums_aarch64 = 6783e5e0e62d8d6dd3c693cd276b2d880b3b1408f5ac2c35722660ec3df2ac36
+	source_aarch64 = ddev-test-bin_1.109.3_aarch64.tar.gz::https://github.com/ddev-test/ddev/releases/download/v1.109.3/ddev_linux-arm64.v1.109.3.tar.gz
+	sha256sums_aarch64 = fcd3bb77bf63183b1427598241da53b6aca90dfb7a1d695c433b32c99f0ca16d
 	arch = x86_64
-	source_x86_64 = ddev-test-bin_1.109.2_x86_64.tar.gz::https://github.com/ddev-test/ddev/releases/download/v1.109.2/ddev_linux-amd64.v1.109.2.tar.gz
-	sha256sums_x86_64 = fbdd69648c5e9d637a51c82d4b1cdaf20824d61f5c029f8535a5921ef5a783ab
+	source_x86_64 = ddev-test-bin_1.109.3_x86_64.tar.gz::https://github.com/ddev-test/ddev/releases/download/v1.109.3/ddev_linux-amd64.v1.109.3.tar.gz
+	sha256sums_x86_64 = 844876af12840d9637201d3a4fadd1e8b266ea80f0d9b92c2d5d370fcde26931
 	
 pkgname = ddev-test-bin
