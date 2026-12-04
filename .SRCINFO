@@ -1,6 +1,6 @@
 pkgbase = uqview
 	pkgdesc = Fast image and PDF viewer for uQ: view, mark up and set as wallpaper
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uqview
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = uqview
 	optdepends = glib2: move pictures on other drives to their trash (gio)
 	conflicts = uq<0.3.41
 	options = !lto
-	source = uqview-0.2.0.tar.gz::https://github.com/asafelobotomy/uqview/archive/refs/tags/v0.2.0.tar.gz
-	sha256sums = 7746e4b26ddb8de7edc01007de68117658e4e4ec7b8ee4815a9a1f5ce30c6664
+	source = uqview-0.2.1.tar.gz::https://github.com/asafelobotomy/uqview/archive/refs/tags/v0.2.1.tar.gz
+	sha256sums = 8ab9a43be492aed03d687ed948d4f3c0d631a2ae3a2b3fbe57f687c9aaa09aaa
 
 pkgname = uqview
