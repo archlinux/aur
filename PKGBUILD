@@ -3,14 +3,14 @@
 # Contributor: devome <evinedeng@hotmail.com>
 
 pkgbase=opentelemetry-python-contrib
-pkgver=0.66b3
+pkgver=0.67b0
 pkgrel=1
 arch=("any")
 _url="https://github.com/open-telemetry/${pkgbase}"
 license=("Apache-2.0")
 makedepends=('git' 'python-build' 'python-hatchling' 'python-installer' 'python-setuptools' 'python-wheel')
 source=("${pkgbase}::git+${_url}.git#tag=v${pkgver}")
-b2sums=('e96ed9f24a5581c29f97337df9c467656a858b534efec300297e38b44dabec4b6675eefaa7b7e1009ebcbc8933a4aba272535b1fc2a9b5e75df8e49522b929ee')
+b2sums=('a79c05b2da34399a2943ede77c0a8fbf63db57a54dd16d29c149cdc7cd4edf85a48f5446da66ba6ca34ad0dfd9a8f23960e1d8fe63bce47eafdfcf48acd1af70')
 
 # run './geninfo.sh' to generate following variables
 pkgname=(
@@ -97,7 +97,7 @@ _depends=(
     "python-opentelemetry-api python-opentelemetry-instrumentation python-opentelemetry-semantic-conventions"
     "python-opentelemetry-api python-opentelemetry-instrumentation python-opentelemetry-semantic-conventions"
     "python-opentelemetry-api python-opentelemetry-instrumentation python-opentelemetry-semantic-conventions python-wrapt"
-    "python-opentelemetry-api python-protobuf python-requests python-uuid-utils"
+    "python-opentelemetry-api python-protobuf python-requests"
     "python-opentelemetry-instrumentation-aio-pika python-opentelemetry-instrumentation-aiohttp-client python-opentelemetry-instrumentation-aiohttp-server python-opentelemetry-instrumentation-aiokafka python-opentelemetry-instrumentation-aiopg python-opentelemetry-instrumentation-asgi python-opentelemetry-instrumentation-asyncclick python-opentelemetry-instrumentation-asyncio python-opentelemetry-instrumentation-asyncpg python-opentelemetry-instrumentation-aws-lambda python-opentelemetry-instrumentation-boto3sqs python-opentelemetry-instrumentation-botocore python-opentelemetry-instrumentation-cassandra python-opentelemetry-instrumentation-celery python-opentelemetry-instrumentation-click python-opentelemetry-instrumentation-confluent-kafka python-opentelemetry-instrumentation-dbapi python-opentelemetry-instrumentation-django python-opentelemetry-instrumentation-exceptions python-opentelemetry-instrumentation-falcon python-opentelemetry-instrumentation-fastapi python-opentelemetry-instrumentation-flask python-opentelemetry-instrumentation-grpc python-opentelemetry-instrumentation-httpx python-opentelemetry-instrumentation-jinja2 python-opentelemetry-instrumentation-kafka-python python-opentelemetry-instrumentation-logging python-opentelemetry-instrumentation-mysql python-opentelemetry-instrumentation-mysqlclient python-opentelemetry-instrumentation-pika python-opentelemetry-instrumentation-psycopg python-opentelemetry-instrumentation-psycopg2 python-opentelemetry-instrumentation-pymemcache python-opentelemetry-instrumentation-pymongo python-opentelemetry-instrumentation-pymssql python-opentelemetry-instrumentation-pymysql python-opentelemetry-instrumentation-pyramid python-opentelemetry-instrumentation-redis python-opentelemetry-instrumentation-remoulade python-opentelemetry-instrumentation-requests python-opentelemetry-instrumentation-sqlalchemy python-opentelemetry-instrumentation-sqlite3 python-opentelemetry-instrumentation-starlette python-opentelemetry-instrumentation-structlog python-opentelemetry-instrumentation-system-metrics python-opentelemetry-instrumentation-threading python-opentelemetry-instrumentation-tornado python-opentelemetry-instrumentation-tortoiseorm python-opentelemetry-instrumentation-urllib python-opentelemetry-instrumentation-urllib3 python-opentelemetry-instrumentation-wsgi"
     "python-opentelemetry-exporter-prometheus-remote-write python-opentelemetry-instrumentation-openai-agents-v2 python-opentelemetry-instrumentation-openai-v2 python-opentelemetry-instrumentation-vertexai python-opentelemetry-instrumentation-aio-pika python-opentelemetry-instrumentation-aiokafka python-opentelemetry-instrumentation-asyncclick python-opentelemetry-instrumentation-cassandra python-opentelemetry-instrumentation-celery python-opentelemetry-instrumentation-confluent-kafka python-opentelemetry-instrumentation-kafka-python python-opentelemetry-instrumentation-pymemcache python-opentelemetry-instrumentation-pymssql python-opentelemetry-instrumentation-pyramid python-opentelemetry-instrumentation-remoulade python-opentelemetry-instrumentation-tortoiseorm python-opentelemetry-instrumentation-valkey-py python-opentelemetry-opamp-client python-opentelemetry-contrib-instrumentations "
 )

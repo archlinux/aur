@@ -1,5 +1,5 @@
 pkgbase = opentelemetry-python-contrib
-	pkgver = 0.66b3
+	pkgver = 0.67b0
 	pkgrel = 1
 	arch = any
 	license = Apache-2.0
@@ -9,8 +9,8 @@ pkgbase = opentelemetry-python-contrib
 	makedepends = python-installer
 	makedepends = python-setuptools
 	makedepends = python-wheel
-	source = opentelemetry-python-contrib::git+https://github.com/open-telemetry/opentelemetry-python-contrib.git#tag=v0.66b3
-	b2sums = e96ed9f24a5581c29f97337df9c467656a858b534efec300297e38b44dabec4b6675eefaa7b7e1009ebcbc8933a4aba272535b1fc2a9b5e75df8e49522b929ee
+	source = opentelemetry-python-contrib::git+https://github.com/open-telemetry/opentelemetry-python-contrib.git#tag=v0.67b0
+	b2sums = a79c05b2da34399a2943ede77c0a8fbf63db57a54dd16d29c149cdc7cd4edf85a48f5446da66ba6ca34ad0dfd9a8f23960e1d8fe63bce47eafdfcf48acd1af70
 
 pkgname = python-opentelemetry-exporter-prometheus-remote-write
 	pkgdesc = Prometheus Remote Write Metrics Exporter for OpenTelemetry
@@ -174,7 +174,6 @@ pkgname = python-opentelemetry-opamp-client
 	depends = python-opentelemetry-api
 	depends = python-protobuf
 	depends = python-requests
-	depends = python-uuid-utils
 	optdepends = 
 
 pkgname = python-opentelemetry-contrib-instrumentations
