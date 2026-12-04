@@ -1,7 +1,7 @@
 # Maintainer: Yoann Ono (aur@y0no.fr)
 
 pkgname=ligolo-ng
-pkgver=0.9.2
+pkgver=0.9.3
 pkgrel=1
 pkgdesc="An advanced, yet simple, tunneling/pivoting tool that uses a TUN interface."
 arch=('x86_64' 'armv7h' 'aarch64')
@@ -12,7 +12,7 @@ provides=('ligolo-ng')
 license=('GPL3')
 makedepends=('go')
 source=(${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz)
-sha256sums=('e9d06817bf2e3e50e95e69310d67e7a2865feac0ed39eb76d693cc50350725f6')
+sha256sums=('e7a1be50c005ea3a1fdd81280e94c78cf18753c7f4eb628c411f8bd970f1bfd9')
 install=${pkgname}.install
 
 prepare() {
