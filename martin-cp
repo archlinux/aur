@@ -1,0 +1,12 @@
+#!/bin/bash
+
+# ‘strict mode’
+set -euo pipefail
+IFS=$'\n\t'
+
+>&2 echo "\`martin-cp\` has been retired as of martin-2.0.0"
+>&2 echo "Use \`martin cp ...\`, instead.\n\n"
+
+sleep 1s
+
+/usr/bin/martin cp "$@"
