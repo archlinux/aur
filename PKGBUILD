@@ -1,12 +1,12 @@
 # rootapp-bin
 pkgname=rootapp-bin
-pkgver=0.9.170
+pkgver=0.9.172
 pkgrel=1
 pkgdesc="Root App is a new Discord alternative, designed for gaming communities and large online groups"
 arch=('x86_64')
 url="https://www.rootapp.com"
 license=('LicenseRef-proprietary')
-# depends: re-derived from 0.9.170 payload DT_NEEDED union + payload .so string refs, 2026-12-03
+# depends: re-derived from 0.9.172 payload DT_NEEDED union + payload .so string refs, 2026-12-04
 depends=('alsa-lib'
          'ca-certificates-mozilla'
          'dbus'
@@ -83,7 +83,7 @@ optdepends=('bluez: Bluetooth service for Web Bluetooth peripherals'
 options=('!strip' '!debug')
 
 source=("Root-${pkgver}-x86_64.AppImage::https://installer.rootapp.com/installer/Linux/X64/Root.AppImage")
-sha256sums=('b8cc06ae272283596766264d7a86937fa74dcedc68281fc7a85fc7fe5d531f62')
+sha256sums=('11f31c0c4b9aac9c58f2ac581addefb01ad26fdc53e5150622b0246a58874ee2')
 prepare() {
     chmod +x "${srcdir}/Root-${pkgver}-x86_64.AppImage"
     rm -rf "${srcdir}/squashfs-root"
