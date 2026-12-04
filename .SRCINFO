@@ -1,0 +1,20 @@
+pkgbase = gpt-bin
+	pkgdesc = G-Portugol: a high-level programming language in Portuguese, compiler and interpreter
+	pkgver = 1.4.0
+	pkgrel = 1
+	url = https://github.com/gportugol/gpt
+	arch = x86_64
+	license = GPL-2.0-only
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = pcre2
+	provides = gpt
+	conflicts = gpt
+	options = !debug
+	source = gpt-bin-1.4.0-LICENSE::https://raw.githubusercontent.com/gportugol/gpt/1.4.0/COPYING
+	sha256sums = 984fbdeb215a0fdf59bbc0b0d7626f4000125c7b3134aeb527267693bac5c17c
+	source_x86_64 = gpt-bin-1.4.0-x86_64.tar.gz::https://github.com/gportugol/gpt/releases/download/1.4.0/gpt-linux-x86_64.tar.gz
+	sha256sums_x86_64 = b98e56bb4db67a01740148f74037dee728b78f67ca5eb281bf40153c84c545c4
+
+pkgname = gpt-bin
