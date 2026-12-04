@@ -2,14 +2,14 @@
 
 pkgname=lefthook
 pkgdesc="Git hooks manager"
-pkgver=2.3.0
+pkgver=2.3.1
 pkgrel=1
 arch=('x86_64' 'aarch64')
 url="https://github.com/evilmartians/lefthook"
 license=('MIT')
 makedepends=('go>=1.27')
 source=("https://github.com/evilmartians/lefthook/archive/v${pkgver}.tar.gz")
-sha256sums=('0db19798f591fcadcdae7650b4d1049f288ed5389c85c97bf412dfde9b913d77')
+sha256sums=('4e8d1a48f6b9a83693ce8c7c02b4eab84160a5c5483f9ed070a4d7a04899f074')
 
 build() {
   cd "$pkgname-$pkgver"
