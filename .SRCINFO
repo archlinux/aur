@@ -1,6 +1,6 @@
 pkgbase = regina-app-bin
 	pkgdesc = Regina desktop terminal for herdr-core hosts (Exact build; replaces the herdr-app GPUI app, which is no longer packaged)
-	pkgver = 0.1.37
+	pkgver = 0.1.38
 	pkgrel = 1
 	url = https://github.com/patcito/regina
 	arch = x86_64
@@ -17,10 +17,10 @@ pkgbase = regina-app-bin
 	provides = herdr-app
 	conflicts = regina-app
 	conflicts = herdr-app
-	noextract = regina-app-0.1.37-1-x86_64.pkg.tar.zst
+	noextract = regina-app-0.1.38-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = https://github.com/patcito/regina/releases/download/v0.1.37/regina-app-0.1.37-1-x86_64.pkg.tar.zst
-	sha256sums = 0f23198aec99e9aba95e420267202991f9e94eeb5ccedd06751197ce634fb976
+	source = https://github.com/patcito/regina/releases/download/v0.1.38/regina-app-0.1.38-1-x86_64.pkg.tar.zst
+	sha256sums = 83a24f406b0c20116411f5eccc378ffa93f7fe7082bd2640b9eacec672582895
 
 pkgname = regina-app-bin
