@@ -1,7 +1,7 @@
 # Maintainer: asafelobotomy <https://github.com/asafelobotomy>
 pkgname=romforge-bin
-pkgver=0.22.3
-pkgrel=2
+pkgver=0.22.4
+pkgrel=1
 pkgdesc="Identify, tidy and play your ROM collection"
 arch=('x86_64')
 url="https://github.com/asafelobotomy/romforge"
@@ -17,11 +17,11 @@ optdepends=('retroarch: play games (with its cores)'
             'gst-plugins-good: music in the fullscreen mode (MP3, FLAC, WAV)'
             'gst-libav: music in M4A/AAC'
             'uq: your games in look=see>do_ on uQ, its game-mode window rule and its theme')
-provides=("romforge=$pkgver")
+provides=("romforge=0.22.4")
 conflicts=('romforge')
 source=("$pkgname-$pkgver.deb::https://github.com/asafelobotomy/romforge/releases/download/v$pkgver/romforge_${pkgver}_amd64.deb"
         "LICENSE-$pkgver::https://raw.githubusercontent.com/asafelobotomy/romforge/v$pkgver/LICENSE")
-sha256sums=('0f7110c65b3c57f6de1388da58100cb20fd6788fb0cfca01a9e4dfd471118d18'
+sha256sums=('5b976e2b81c98974ef6c38d2d6a2285f57796cdd1755b6b3c214626e7413c9f0'
             'b96b5a0ecb11e311dab94d71fe36add411fd2110b624d336a6e54cc74aba3e4b')
 
 conflicts+=('oysterav<0.5.0' 'uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
