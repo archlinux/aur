@@ -1,7 +1,7 @@
 # Maintainer: Ismet Togay <ismet.togay at gmail dot com>
 # Contributor: Christopher Cooper <christopher@cg505.com>
 pkgname=cursor-cli
-pkgver=2026.12.01.1.2cce722
+pkgver=2026.12.02.1.8b70b6c
 # Upstream is YYYY.MM.DD-<hash>. pkgver cannot contain hyphens, and hashes are
 # not monotonically ordered, so pkgver is YYYY.MM.DD.<n>.<hash>: n resets to 1
 # on a new date and increments when the same date gets a new hash.
@@ -25,8 +25,8 @@ source_x86_64=("cursor-cli-${_upstream_ver}-x86_64.tar.gz::https://downloads.cur
 source_aarch64=("cursor-cli-${_upstream_ver}-aarch64.tar.gz::https://downloads.cursor.com/lab/${_upstream_ver}/linux/arm64/agent-cli-package.tar.gz")
 b2sums=('f1dbf9263b11fa275baa3e192de3e29855262dd7d538aa3fd73d28a0e1e3c9b917ae1957e4b3a414e7492edc8f645255ad3df1fdbe83ad67a1c0d8913c141690'
         '1928e04c713e13911ea607f84c3e4a2fed1f76af9795503811078f43d2b53c753e28b2233e553fc17e766831800fb0dbc272aad2a80b387f95ba6071d7d4116a')
-b2sums_x86_64=('92180e2724e139ef83d91ca90518c7a671bc9672710edba2c4cfb8fd09c312b8938893d4b4ef5e33cd73ae0b52f2e02449feedb138a0e1019e699b78e958ed39')
-b2sums_aarch64=('c1bdd58f042588132906bc41176ab5c3893d22cc06ad9ed004212acb74243550260f3b223d8f4a6c95fe4983ced7fa49e8a5bf62c6dac152e3b820bbb00c3cfc')
+b2sums_x86_64=('d27d0f893343b7c80e1b5e378c6603193d9a837b98dd8ff293c555b32e2263735d45bd8f4554f082958cd082be1d3f57bb2e86d59f1cec97c15e6e51504b1777')
+b2sums_aarch64=('0f4e418d996245a67645d62b06127296893911adc66652c339628b507fe046897bbafd626c8d7ad4d56b87e1e9bbed45196a6e9fabe4437cd45ce152e078d6d5')
 
 prepare() {
     # Block cursor-agent auto-updates by making its versions directory
