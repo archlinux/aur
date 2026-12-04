@@ -1,6 +1,6 @@
 pkgbase = soroi-beacon-bin
 	pkgdesc = A fast keyboard launcher: apps, calculator, system commands and Claude, with Rosé Pine themes (prebuilt binary)
-	pkgver = 0.1.1
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = soroi-beacon-bin
 	conflicts = soroi-beacon
 	conflicts = beacon
 	options = !debug
-	source_x86_64 = beacon-0.1.1-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/beacon-v0.1.1/beacon-v0.1.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 2cb7d2396ab919273f2814751112d2334d30fd35b75263ebe18b4e0f033fe02f
+	source_x86_64 = beacon-0.2.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/beacon-v0.2.0/beacon-v0.2.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = cb325da64c76a05803f9cd32ad26d0a0d436ac558693a908798c1ea1bb74748e
 
 pkgname = soroi-beacon-bin
