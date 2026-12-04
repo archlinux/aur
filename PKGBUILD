@@ -1,7 +1,7 @@
 # Maintainer: Beriholic <hi@beriholic.cv>
 
 pkgname=milkfrog-music-bin
-pkgver=0.3.3
+pkgver=0.3.4
 pkgrel=1
 pkgdesc='第三方网易云音乐桌面客户端'
 arch=('x86_64' 'aarch64')
@@ -54,8 +54,8 @@ options=('!strip' '!debug')
 _artifact="milkfrog-music-${pkgver}-1"
 source_x86_64=("${_artifact}-x86_64.pkg.tar.zst::${url}/releases/download/v${pkgver}/${_artifact}-x86_64.pkg.tar.zst")
 source_aarch64=("${_artifact}-aarch64.pkg.tar.zst::${url}/releases/download/v${pkgver}/${_artifact}-aarch64.pkg.tar.zst")
-sha256sums_x86_64=('bcb17735253e3e2592745f49c92fde67540a621456f72754d843378d5285fb7e')
-sha256sums_aarch64=('20511549c9eccc057802c0d1205ca15f4a4d43b9f796c77a2e47dd5dd7bbf0c2')
+sha256sums_x86_64=('ad27d2269d78e8a8c99db48e3e8ddad59884ae1bd7a0238afa3053fd69004ad6')
+sha256sums_aarch64=('6772d6d1f2c17320b03b1d1ff6a86a3922825dbfbb8291c4e2ac4e9356d5578a')
 
 package() {
   # Only usr/: .PKGINFO, .MTREE and .BUILDINFO belong to the upstream package,
