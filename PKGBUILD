@@ -1,6 +1,6 @@
 pkgname=fcitx5-areca-bin
 _pkgname=fcitx5-areca
-pkgver=8.3.27
+pkgver=8.3.29
 pkgrel=1
 pkgdesc='Areca Vietnamese input method for Fcitx5 using the Bamboo engine'
 arch=('x86_64')
@@ -22,7 +22,7 @@ depends=(
 )
 optdepends=('fcitx5-configtool: graphical configuration tool')
 source=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-$pkgrel-x86_64.pkg.tar.zst")
-sha256sums=('eff39ef82205bab02b498188c273ced2979ac4bdfddfe0ea1508b0b10d4aa97e')
+sha256sums=('2f854505fd6bf381c985e2b1c2f34617064cdbdfd280f6c79d725c3fff51da46')
 options=(!debug !strip)
 
 package() {
