@@ -1,6 +1,6 @@
 pkgbase = ztty
 	pkgdesc = Lightweight no_std Rust terminal emulator for X11, XWayland and native Wayland
-	pkgver = 0.6.5
+	pkgver = 0.6.6
 	pkgrel = 1
 	url = https://github.com/LIghtJUNction/ztty
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = ztty
 	depends = libxkbcommon
 	optdepends = xdg-utils: open hyperlinks
 	optdepends = ttf-dejavu: default monospace font
-	source = https://github.com/LIghtJUNction/ztty/releases/download/v0.6.5/ztty-0.6.5.tar.gz
-	sha256sums = 07bc32fafa9435f9131b241b9ce4e47406533ededb95a35805b844c754f51c46
+	source = https://github.com/LIghtJUNction/ztty/releases/download/v0.6.6/ztty-0.6.6.tar.gz
+	sha256sums = ee44091d7d8f36e32c41014c5b907f00308ac5724aecf6a93e88b15992553f47
 
 pkgname = ztty
