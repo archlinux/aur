@@ -1,6 +1,6 @@
 # Maintainer: Isaac Arcia <[EMAIL]>
 pkgname=yawns
-pkgver=1.3.1
+pkgver=1.3.2
 pkgrel=1
 pkgdesc="Your Adaptable Widget Notification System"
 arch=('any')
@@ -29,7 +29,7 @@ makedepends=(
     'wayland'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('50915b3a4ef25a11e215a3021d2348a68ed01ed61f54857b9e12a1a6efd5c54b')
+sha256sums=('d5a2ea177fbae783308781edbda0b3a47b24089ed0db1affccd1a139f7177185')
 
 build() {
     cd "$srcdir/$pkgname-$pkgver"
