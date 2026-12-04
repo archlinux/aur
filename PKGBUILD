@@ -1,8 +1,8 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=linglong-tools
-pkgver=2.3.2
-pkgrel=2
+pkgver=2.4.1
+pkgrel=1
 pkgdesc='A command line helper for linglong.'
 arch=($CARCH)
 url='https://github.com/myml/linglong-tools'
@@ -32,7 +32,7 @@ source=(
   "${pkgname}.conf"
   "${pkgname}.sh"
 )
-sha256sums=('cc92b890a39f6e20d8d87d6f54e932def28ffa8bda64673933c46ce08249d5fc'
+sha256sums=('82db6e00c45e966efc5a4ed1f28a8e088433932eacca9bdf99f62622857701ec'
             'ca5310a6046c27fde5d5ef3751bcfd62b13c6ac0fcce929fc852dd0533aa8786'
             'a8c629db431fad5da26cca63fb511d965f153a409b541520352eac8f283dc6de')
 
