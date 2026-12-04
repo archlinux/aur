@@ -2,9 +2,9 @@
 # Repackage the complete, prebuilt GitHub release; no local compilation.
 pkgname=epic-games-launcher-proton-bin
 pkgver=0.127.0
-pkgrel=1
+pkgrel=2
 # GitHub release revision is independent of AUR packaging-only revisions.
-_release=1
+_release=2
 pkgdesc='Native Epic Games Launcher Preview with per-game Proton selection'
 arch=('x86_64')
 url='https://github.com/Adiker/egl-arch'
@@ -12,8 +12,8 @@ license=('MIT' 'LicenseRef-Proprietary')
 depends=(
   'bash' 'cairo' 'coreutils' 'dbus' 'dconf' 'gawk' 'gdk-pixbuf2' 'glib2'
   'glibc' 'gtk3' 'gtk4' 'hicolor-icon-theme' 'libadwaita'
-  'libayatana-appindicator' 'libgcc' 'libnotify' 'libsoup3' 'libstdc++'
-  'libx11' 'systemd' 'util-linux' 'webkit2gtk-4.1' 'xdg-utils'
+  'libayatana-appindicator' 'libelf' 'libgcc' 'libnotify' 'libsoup3' 'libstdc++'
+  'python-gobject' 'libx11' 'systemd' 'util-linux' 'webkit2gtk-4.1' 'xdg-utils'
 )
 provides=("epic-games-launcher=$pkgver")
 conflicts=('epic-games-launcher' 'epic-games-launcher-bin')
@@ -23,7 +23,7 @@ options=('!strip' '!debug')
 _archive="egl-arch-release-${pkgver}-${_release}-${CARCH}.tar.zst"
 source=("${_archive}::https://github.com/Adiker/egl-arch/releases/download/v${pkgver}-${_release}/${pkgname}-${pkgver}-${_release}-${CARCH}.pkg.tar.zst")
 noextract=("${_archive}")
-sha256sums=('b7415e5902f48ed3e6d8325f1b49568e473b7ab940ccf809d84bd2c88798079a')
+sha256sums=('50f3aba7c5a84738351e72f1649f7e4843c1f61217fb6dad56292d7eb102dca2')
 
 package() {
   # Copy only the payload; makepkg generates fresh package metadata itself.
