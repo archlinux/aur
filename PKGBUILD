@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=fotema
 pkgver=2.5.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Photo gallery for Linux"
 arch=('x86_64')
 url="https://github.com/blissd/fotema"
@@ -44,6 +44,12 @@ sha256sums=('285987f44fccae02f81d085c2d927a5570d25f943dffab788981033ca3b3e113')
 prepare() {
   cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
+
+  # bump opencv from 0.101.1 to 0.102.0
+  # https://github.com/blissd/fotema/pull/777 (merged)
+  # bump video-rs from 0.12 to 0.13
+  cargo add --manifest-path core/Cargo.toml video-rs@0.13 opencv@0.102.0
+
   cargo fetch --target host-tuple
 }
 

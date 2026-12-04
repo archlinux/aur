@@ -1,7 +1,7 @@
 pkgbase = fotema
 	pkgdesc = Photo gallery for Linux
 	pkgver = 2.5.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/blissd/fotema
 	arch = x86_64
 	license = CC0-1.0
