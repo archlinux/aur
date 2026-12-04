@@ -1,0 +1,20 @@
+pkgbase = rivernify
+	pkgdesc = Notifications and a notification centre for river and rivermonad: banners, a pile that spreads into a list, springs
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/prietus/rivernify
+	arch = any
+	license = BSD-3-Clause
+	depends = python
+	depends = python-gobject
+	depends = python-cairo
+	depends = gtk4
+	depends = gtk4-layer-shell
+	depends = gdk-pixbuf2
+	optdepends = rivermonad: a click goes to the window, the focus dismisses, the workspaces with notifications
+	optdepends = river-fx: blur behind the cards
+	optdepends = libnotify: notify-send
+	source = rivernify-0.1.0.tar.gz::https://github.com/prietus/rivernify/archive/v0.1.0.tar.gz
+	sha256sums = 785552f26f0a049ee1e0651125c0c0e2660f2648d1e38bb1d90b305408fb8df8
+
+pkgname = rivernify
