@@ -4,13 +4,13 @@
 
 pkgname=python-atom
 _pkg=atom
-pkgver=0.12.1
+pkgver=0.14.1
 pkgrel=1
 pkgdesc='Memory efficient Python objects'
 arch=('x86_64')
 url='https://github.com/nucleic/atom'
-license=('BSD' 'custom')
-depends=('python')
+license=('BSD-3-Clause')
+depends=('python>=3.11')
 makedepends=(
 	'python-build'
 	'python-cppy'
@@ -21,7 +21,7 @@ makedepends=(
 	'python-wheel')
 checkdepends=('python-pytest')
 source=("$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/a/$_pkg/$_pkg-$pkgver.tar.gz")
-sha256sums=('2cbfb77939da28879a5432e3b201ac026be85c789c4e96de246a6f6a9f4be57a')
+sha256sums=('2cce57acf950af5e0213f3ae4503aea3d311b4aadf482890e394a1e1cb204c08')
 
 prepare() {
 	cd "$_pkg-$pkgver"
@@ -37,14 +37,13 @@ build() {
 
 check() {
 	cd "$_pkg-$pkgver"
-  local python_version=$(python -c 'import sys; print("".join(map(str, sys.version_info[:2])))')
+	local python_version=$(python -c 'import sys; print("".join(map(str, sys.version_info[:2])))')
+	PYTHONPATH="$PWD/build/lib.linux-$CARCH-cpython-${python_version}" pytest -x tests
 }
 
 package() {
 	cd "$_pkg-$pkgver"
 	PYTHONHASHSEED=0 python -m installer --destdir="$pkgdir" dist/*.whl
 	install -Dm644 docs/build/man/atom.1 -t "$pkgdir/usr/share/man/man1/"
-	local _site="$(python -c 'import site; print(site.getsitepackages()[0])')"
-	install -d "$pkgdir/usr/share/licenses/$pkgname/"
-	ln -s "$_site/$_pkg-$pkgver.dist-info/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/"
+	install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
