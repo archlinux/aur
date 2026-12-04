@@ -1,6 +1,6 @@
 pkgbase = nhl-hitz-pro-bin
 	pkgdesc = Native Linux recompilation of NHL Hitz Pro for the original Xbox
-	pkgver = 1.1.1
+	pkgver = 1.1.2
 	pkgrel = 1
 	url = https://github.com/dalves408/nhlhitzpro-recomp
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = nhl-hitz-pro-bin
 	optdepends = xorg-xwayland: Open the setup and settings windows on Wayland
 	options = !strip
 	options = !debug
-	source = https://github.com/dalves408/nhlhitzpro-recomp/releases/download/v1.1.1/NHLHitzPro-1.1.1-linux-Linux-x64.tar.gz
-	sha256sums = a7c2a3a05101fb44721e873b5fdfbf49ae8133cc9cfa38a69e4f54d2a635a31b
+	source = https://github.com/dalves408/nhlhitzpro-recomp/releases/download/v1.1.2/NHLHitzPro-1.1.2-linux-Linux-x64.tar.gz
+	sha256sums = 853c9b37fdeb81af198ddfc2d2779b04b4e051cec993d457a8a01ecde037a41a
 
 pkgname = nhl-hitz-pro-bin
