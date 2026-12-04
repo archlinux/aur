@@ -1,6 +1,6 @@
 pkgbase = openxplorer
 	pkgdesc = Windows File Explorer-inspired file manager for Linux
-	pkgver = 2.0.28
+	pkgver = 2.0.29
 	pkgrel = 1
 	url = https://openxplorer.app/
 	arch = x86_64
@@ -34,7 +34,7 @@ pkgbase = openxplorer
 	provides = winspace
 	options = !debug
 	options = !strip
-	source = openxplorer-2.0.28.tgz::https://github.com/AKolenda/openxplorer/archive/v2.0.28.tar.gz
-	sha256sums = 48a381d34a9909c44037c1017f380f92334a6d31b46bad20d9f91401eeba9cd2
+	source = openxplorer-2.0.29.tgz::https://github.com/AKolenda/openxplorer/archive/v2.0.29.tar.gz
+	sha256sums = 679d8d4957f84044dda711a4493f6f0d184021d311836312fbc895c1c4429a7f
 
 pkgname = openxplorer
