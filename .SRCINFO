@@ -1,6 +1,6 @@
 pkgbase = python-trame-server
 	pkgdesc = Internal server side implementation of trame
-	pkgver = 4.1.2
+	pkgver = 4.1.3
 	pkgrel = 1
 	url = https://github.com/Kitware/trame-server
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = python-trame-server
 	depends = python-wslink
 	depends = python-trame-common
 	depends = python-more-itertools
-	source = trame-server-4.1.2.tar.gz::https://github.com/Kitware/trame-server/archive/v4.1.2.tar.gz
-	sha512sums = 5d1755462af92684f5ca1e42e0d6f9a7e2296b0b8d30bd4e6ec6c0097fbdcf2c7a1d81a7a9e39864b2a1d28cfb8477e3d6d13afaf4d7402a6163f6c145b56ef0
+	source = trame-server-4.1.3.tar.gz::https://github.com/Kitware/trame-server/archive/v4.1.3.tar.gz
+	sha512sums = 9db115d2860376af8be2b755e7a1aab48282df23bee6d75d2deabc712ed832e35897740b7d1dec85b053b3ec8340875d93eb735c2ed378b7c9204de8794fd402
 
 pkgname = python-trame-server
