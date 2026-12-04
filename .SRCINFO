@@ -1,6 +1,6 @@
 pkgbase = llama.cpp-sycl
 	pkgdesc = llama.cpp with Intel Arc GPU acceleration via SYCL/oneAPI. Please read the README on Codeberg before use.
-	pkgver = b12939
+	pkgver = v1.1.1
 	pkgrel = 1
 	url = https://github.com/ggml-org/llama.cpp
 	install = llama.cpp-sycl.install
@@ -43,7 +43,7 @@ pkgbase = llama.cpp-sycl
 	conflicts = intel-oneapi-basekit-2025
 	options = !strip
 	options = !buildflags
-	source = llama.cpp-b12939.tar.gz::https://github.com/ggml-org/llama.cpp/archive/refs/tags/b12939.tar.gz
-	sha256sums = 600d7b658eb97a6a32ee0130233ee27df29aa15b146d5d14b598f36e0df455af
+	source = llama.cpp-v1.1.1.tar.gz::https://github.com/ggml-org/llama.cpp/archive/refs/tags/v1.1.1.tar.gz
+	sha256sums = fc070bab744397dba8bff7caf1b14346ff6305418da6a456ac5b74e293e4ed7b
 
 pkgname = llama.cpp-sycl
