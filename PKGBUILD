@@ -1,7 +1,7 @@
 # Maintainer: Julien Virey <julien.virey+aur@gmail.com>
 
 pkgname=bootimus-bin
-pkgver=0.1.81
+pkgver=0.1.82
 pkgrel=1
 pkgdesc='A Complete enhanced version of the PXE server'
 arch=('x86_64' 'aarch64')
@@ -21,9 +21,9 @@ source_aarch64=(
   ${pkgname%-bin}-arm64-$pkgver::$url/releases/download/v$pkgver/${pkgname%-bin}-linux-arm64
 )
 sha256sums=('8f25b2e99b634951e318c5f648e0fc36fa567e49e000f9bee6e2a7eb94a28c16'
-            '4e774474abbf5c30934297578d91116c8ae8c4e429fdc5717dbe0050c7bc5bbf')
-sha256sums_x86_64=('b89a0904af9fcc1a6bcfbfd6232868fc05590bce5c425d14c31484eae184ac80')
-sha256sums_aarch64=('c1e14d94fa8d0049b7ba2890d9620824833c63376943541f4762b075a45ba6f9')
+            'ec29f752daa5a28d7871898a8bfd9c1a1eef875e24ca2d6734c3685ea26de078')
+sha256sums_x86_64=('326b6bda6e76965bac686288f398460dd389b6022575fc00a255baecb144d35b')
+sha256sums_aarch64=('6bac6ea81ee100ab2d437464a64e4854e7bee01a57f71f11f7b42e1771248bd0')
 
 case ${CARCH} in
   x86_64) _CARCH='amd64' ;;
