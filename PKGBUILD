@@ -1,7 +1,7 @@
 # Maintainer: jackssrt <jack at jackssrt dot com>
 pkgname="vellum-annotate-bin"
-pkgver=1.0.0
-pkgrel=2
+pkgver=2.0.0
+pkgrel=1
 epoch=
 pkgdesc="Live screen annotation overlay for Wayland"
 arch=("x86_64" "aarch64")
@@ -18,13 +18,13 @@ conflicts=("vellum-annotate" 'vellum')
 # the release tarball already carries LICENSE, README.md, default-config.toml,
 # the manual and the shell completions, so no separate download is needed
 source=("vellum.service")
-sha256sums=("26b34cdea49f98d028b8ada6d0386edbcc58bc54d041ec40fed3bdffc0cb86a5")
+sha256sums=('26b34cdea49f98d028b8ada6d0386edbcc58bc54d041ec40fed3bdffc0cb86a5')
+sha256sums_x86_64=('628b1e72718878b62193b232f44acb2ea7c4226c5db305b5f90b569399c7a48d')
+sha256sums_aarch64=('9144ae2bb820c479862800de98ab34aae4ec5ff66b71e725c7c47abc613653a5')
 
 source_x86_64=("vellum-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::${url}/releases/download/v${pkgver}/vellum-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=("44896ced462c0294f06062ffed5cb5de56069c0bcb9f4229baf834eef3e5db5f")
 
 source_aarch64=("vellum-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz::${url}/releases/download/v${pkgver}/vellum-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_aarch64=("c7512fc860067c335a4b5a8427cc88baad839dbbc852f7ec5c745e32c112da60")
 
 package() {
 	local triple
