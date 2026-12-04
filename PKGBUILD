@@ -1,7 +1,7 @@
 # Maintainer: Carlos Aznarán <caznaranl@uni.pe>
 _base=splinepy
 pkgname=python-${_base}
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Python N-Dimensional Bezier, RationalBezier, BSpline and NURBS library with C++ Backend"
 url="https://tataratat.github.io/${_base}"
@@ -10,7 +10,7 @@ arch=(any)
 depends=(python-gustaf)
 makedepends=(python-build python-installer python-scikit-build-core python-wheel)
 source=(https://pypi.org/packages/source/${_base::1}/${_base}/${_base}-${pkgver}.tar.gz)
-sha512sums=('eec29fee58904628b520fb298b604bc8ce7bfe9650c805c00722bcd8e87c621a8ac5e3c153624e538c10bac211aec3b891d96bfeb71b99709c51475e7abc4a17')
+sha512sums=('83515927939a3b9471a03f0653c6b7a229985e681bdaf93ab91ac704f831dd3232594bf4d7beed8c2126e94502f0270a9f464412e2a7f40cb756e5aa1bf807d5')
 
 build() {
   cd ${_base}-${pkgver}

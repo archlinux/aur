@@ -1,6 +1,6 @@
 pkgbase = python-splinepy
 	pkgdesc = Python N-Dimensional Bezier, RationalBezier, BSpline and NURBS library with C++ Backend
-	pkgver = 0.2.1
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://tataratat.github.io/splinepy
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = python-splinepy
 	makedepends = python-scikit-build-core
 	makedepends = python-wheel
 	depends = python-gustaf
-	source = https://pypi.org/packages/source/s/splinepy/splinepy-0.2.1.tar.gz
-	sha512sums = eec29fee58904628b520fb298b604bc8ce7bfe9650c805c00722bcd8e87c621a8ac5e3c153624e538c10bac211aec3b891d96bfeb71b99709c51475e7abc4a17
+	source = https://pypi.org/packages/source/s/splinepy/splinepy-0.3.0.tar.gz
+	sha512sums = 83515927939a3b9471a03f0653c6b7a229985e681bdaf93ab91ac704f831dd3232594bf4d7beed8c2126e94502f0270a9f464412e2a7f40cb756e5aa1bf807d5
 
 pkgname = python-splinepy
