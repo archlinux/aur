@@ -2,7 +2,7 @@
 _base=py-modelrunner
 pkgname=python-${_base}
 pkgdesc="Python classes for organizing (HPC) simulations"
-pkgver=0.20.3
+pkgver=0.21.0
 pkgrel=1
 arch=(any)
 url="https://github.com/zwicker-group/${_base}"
@@ -15,7 +15,7 @@ optdepends=('python-h5py: storing data in the hierarchical file format'
   'python-yaml: for stores data in a YAML'
   'python-zarr: for stores data in a Zarr')
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz)
-sha512sums=('566aaca56eea430a5f04d41885ce6eb27205d4e10616aee4e6b1432c6356a267e4b3341d56d90591e59c0eac58028238d4a3febc74ce8d08b924aea2f5b0df2a')
+sha512sums=('f73115c458f030d128ff172cab492109c8f84ded7c66ae082164a96fdf3178124614d261b33b4bb1f70b5e0431687eefe4efa21aceb60a8d523d2f7a1d828872')
 
 build() {
   cd ${_base}-${pkgver}
