@@ -1,0 +1,16 @@
+pkgbase = z-base-32-bin
+	pkgdesc = z-base-32: human-oriented base-32 encoding
+	pkgver = 0.1.5
+	pkgrel = 1
+	url = https://github.com/matusf/z-base-32
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	provides = z-base-32
+	conflicts = z-base-32
+	options = !debug
+	source_x86_64 = z-base-32-bin-0.1.5-x86_64.tar.xz::https://github.com/matusf/z-base-32/releases/download/0.1.5/z-base-32-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 3ca52a3a20c13385aca6ea6ae270b5d48ddf5db3d71a18499f2c4d5c2674c327
+
+pkgname = z-base-32-bin
