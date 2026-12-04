@@ -1,12 +1,12 @@
 # Maintainer: Anysets <anysets@qq.com>
 pkgname=spark-store
 pkgver=5.3.6
-pkgrel=1
+pkgrel=2
 pkgdesc="A community powered app store."
 arch=('x86_64' 'aarch64')
 url="https://www.spark-app.store/"
 license=('GPL3')
-
+_dpkgver=5.3.5
 depends=(
     'nss'
     'libxss'
@@ -30,13 +30,13 @@ depends=(
 install=spark-store.install
 options=(!strip !debug)
 # source_x86_64=("https://gitee.com/spark-store-project/spark-store/releases/download/${pkgver}/spark-store_${pkgver}_amd64.deb")
-source_x86_64=("https://www.gitlink.org.cn/shenmo7192/spark-store/releases/download/${pkgver}/spark-store_${pkgver}_amd64.deb")
+source_x86_64=("https://www.gitlink.org.cn/shenmo7192/spark-store/releases/download/${_dpkgver}/spark-store_${_dpkgver}_amd64.deb")
 
 # source_aarch64=("https://gitee.com/spark-store-project/spark-store/releases/download/${pkgver}/spark-store_${pkgver}_arm64.deb")
-source_aarch64=("https://www.gitlink.org.cn/shenmo7192/spark-store/releases/download/${pkgver}/spark-store_${pkgver}_arm64.deb")
+source_aarch64=("https://www.gitlink.org.cn/shenmo7192/spark-store/releases/download/${_dpkgver}/spark-store_${_dpkgver}_arm64.deb")
 
-sha256sums_x86_64=('3ede2d7c52d877e6ff0930082133f8506115fb840868dc356f849fb335573e64')
-sha256sums_aarch64=('3ede2d7c52d877e6ff0930082133f8506115fb840868dc356f849fb335573e64')
+sha256sums_x86_64=('826e1b9a802a640e39e3b04b35ed389cf7cf9edb21c926036ba7cd0558a8e338')
+sha256sums_aarch64=('6f0028cc267d22d41217a412ffd4e07adcf908ed5a5df803ba3bd1221fa154a3')
 package() {
     bsdtar -xf data.tar.xz -C "${pkgdir}/"
     rm -rf "${pkgdir}/lib"
