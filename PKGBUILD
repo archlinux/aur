@@ -2,7 +2,7 @@
 
 pkgname=merman-bin
 _pkgname=merman
-pkgver=0.11.0
+pkgver=0.12.0
 pkgrel=1
 pkgdesc='Mermaid.js, but headless, in Rust (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -16,10 +16,10 @@ source_x86_64=("merman-cli-${pkgver}-x86_64.tar.xz::${_release}/merman-cli-x86_6
                "merman-lsp-${pkgver}-x86_64.tar.xz::${_release}/merman-lsp-x86_64-unknown-linux-gnu.tar.xz")
 source_aarch64=("merman-cli-${pkgver}-aarch64.tar.xz::${_release}/merman-cli-aarch64-unknown-linux-gnu.tar.xz"
                 "merman-lsp-${pkgver}-aarch64.tar.xz::${_release}/merman-lsp-aarch64-unknown-linux-gnu.tar.xz")
-sha256sums_x86_64=('cb51eae6818fb1e6f14ef469ea0b2a67b560c345bf3065513d24f640fa3334b2'
-                   'fae1375abbab9d4c26f74e6515ccfba678f3652bef8b3318dfb3aaa0980107d9')
-sha256sums_aarch64=('5bdbdedd91e8aafd4127ea996bccb5d25052e8a49098d8fca903e00f1d60781f'
-                    '35f196c4e0281fef74238039e4f9e9839f53764a325015f5b38884742eebb552')
+sha256sums_x86_64=('12e26d1e9707aedf814c3424e37143cba0758008adf7ff0fdd3663286ee3fa87'
+                   'c1cfe2d157169308dfc47d0ffe682c07b768e3d0c57887796c7ad47b8828ffed')
+sha256sums_aarch64=('454e147740bb250164dfdfca00a061c5302e8d8eefcc64bc736e6426d168cda0'
+                    '2f3cad35f80cfb41e395afb2b29e80599e7e293a76dc98799d3356e4fee0819a')
 
 package() {
   local cli="merman-cli-${CARCH}-unknown-linux-gnu"
