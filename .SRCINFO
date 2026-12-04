@@ -1,13 +1,12 @@
 pkgbase = todoist-appimage
 	pkgdesc = The to-do list to organize work & life.
 	pkgver = 9.37.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://todoist.com/
 	arch = x86_64
 	license = custom:Commercial
 	depends = zlib
 	depends = fuse2
-	depends = appimagelauncher
 	noextract = todoist-appimage-9.37.0.AppImage
 	options = !strip
 	options = !debug

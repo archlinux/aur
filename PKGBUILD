@@ -7,12 +7,12 @@ _pkgname=todoist
 
 pkgname="${_pkgname}"-appimage
 pkgver=9.37.0
-pkgrel=1
+pkgrel=2
 pkgdesc="The to-do list to organize work & life."
 arch=('x86_64')
 url="https://todoist.com/"
 license=('custom:Commercial')
-depends=('zlib' 'fuse2' 'appimagelauncher')
+depends=('zlib' 'fuse2')
 options=('!strip' '!debug')
 _appimage="${pkgname}-${pkgver}.AppImage"
 source_x86_64=("${_appimage}::https://electron-dl.todoist.net/linux/Todoist-linux-${pkgver}-x86_64-latest.AppImage")
