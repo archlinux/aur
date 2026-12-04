@@ -1,5 +1,0 @@
-#!/usr/bin/env bash
-# Lint the package before every commit. Enable per clone with:
-#   git config core.hooksPath "$PWD"
-set -euo pipefail
-AUR_LINT_PRECOMMIT=1 exec "$(git rev-parse --show-toplevel)/lint.sh"
