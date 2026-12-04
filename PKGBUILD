@@ -4,7 +4,7 @@
 # Contributor: Angus Gibson <darthshrine@gmail.com>
 
 pkgname=ipbt
-pkgver=20260527.fdcd2b0
+pkgver=20261203.cdc0540
 pkgrel=1
 pkgdesc='A high-tech ttyrec player'
 arch=('x86_64')
@@ -14,8 +14,8 @@ depends=('ncurses' 'perl')
 makedepends=('cmake')
 source=("${url}/${pkgname}-${pkgver}.tar.gz"
         "${pkgname}.patch")
-sha256sums=('5303c8010addf1b2dec5375c8cf32d70e1835545d639ee2183863e09d4e80aa3'
-            '01f33bb3242a46948b70c42ae379863c0947d60334d74837dd111ce45d294e11')
+sha256sums=('2974fb657e4c1b7c5da7bcfe7621e93d615efbc6dd9fb2b03349b9451e38000c'
+            '807e7118fa321125a039a94ce9c6da2b0c01ed1b1088a0577f4fd7c49791b8dc')
 
 prepare() {
   patch -p0 -i ../${pkgname}.patch
@@ -26,7 +26,7 @@ build() {
     -B build
     -S "${pkgname}-${pkgver}"
     -W no-dev
-    -D CMAKE_BUILD_TYPE=Release
+    -D CMAKE_BUILD_TYPE=None
     -D CMAKE_INSTALL_PREFIX=/usr
   )
 

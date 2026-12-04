@@ -1,10 +1,10 @@
-diff -rupN ipbt-20260527.fdcd2b0/unix/ipbt.c ipbt-20260527.fdcd2b0b/unix/ipbt.c
---- ipbt-20260527.fdcd2b0/unix/ipbt.c	2026-05-26 21:10:02.000000000 -0400
-+++ ipbt-20260527.fdcd2b0b/unix/ipbt.c	2026-05-27 08:45:37.222464985 -0400
+diff -rupN ipbt-20261203.cdc0540/unix/ipbt.c ipbt-20261203.cdc0540b/unix/ipbt.c
+--- ipbt-20261203.cdc0540/unix/ipbt.c   2026-12-03 12:48:16.000000000 -0500
++++ ipbt-20261203.cdc0540b/unix/ipbt.c  2026-12-04 17:29:55.341143596 -0500
 @@ -17,18 +17,7 @@
- 
+
  #define _XOPEN_SOURCE_EXTENDED
- 
+
 -#if CURSES_HAVE_NCURSES_CURSES_H
 -#  include <ncursesw/curses.h>
 -#elif CURSES_HAVE_NCURSES_CURSES_H
