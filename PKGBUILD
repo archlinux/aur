@@ -2,7 +2,7 @@
 # Installs the prebuilt lineup binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-lineup-bin
 _app=lineup
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="A clean display manager for Hyprland: arrange screens, set modes and see what is plugged in (prebuilt binary)"
 arch=('x86_64')
@@ -13,7 +13,7 @@ provides=('soroi-lineup')
 conflicts=('soroi-lineup')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('fa0cc087564983dde1344d171274adae38c11634b519e5bc41b015ea56b2c306')
+sha256sums_x86_64=('c93e485749f07dbfe208e95ac8094716ac8832726addb42d05e8ca5610d47841')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
