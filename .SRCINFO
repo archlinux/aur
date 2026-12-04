@@ -1,6 +1,6 @@
 pkgbase = clice-nightly-bin
 	pkgdesc = Nightly C++ language server and matching crash symbols
-	pkgver = 1.1.2026120300
+	pkgver = 1.1.2026120403
 	pkgrel = 1
 	url = https://github.com/clice-io/clice
 	arch = x86_64
@@ -10,27 +10,27 @@ pkgbase = clice-nightly-bin
 	makedepends = llvm
 	options = !strip
 	options = !debug
-	source = symbolize-1.1.2026120300.ts::https://raw.githubusercontent.com/clice-io/clice/v1.1.2026120300/tools/release/symbolize.ts
+	source = symbolize-1.1.2026120403.ts::https://raw.githubusercontent.com/clice-io/clice/v1.1.2026120403/tools/release/symbolize.ts
 	sha256sums = a4a4e9af25f7613872071ab821042c91c92e3dd036314a0e6d6540cd414847d2
-	source_x86_64 = clice-1.1.2026120300.x86_64-unknown-linux-gnu.tar.gz::https://github.com/clice-io/clice/releases/download/v1.1.2026120300/clice-1.1.2026120300.x86_64-unknown-linux-gnu.tar.gz
-	source_x86_64 = clice-1.1.2026120300.x86_64-unknown-linux-gnu.symbols.tar.xz::https://github.com/clice-io/clice/releases/download/v1.1.2026120300/clice-1.1.2026120300.x86_64-unknown-linux-gnu.symbols.tar.xz
-	sha256sums_x86_64 = 4576afdf0b8183a6ba0162a91293ba8800244446fa98acb888b72e0480dcaf4b
-	sha256sums_x86_64 = c98e10d129da4916dac7da0d86d9f4169616b0bfbc1cd7de728f7f2227d10906
-	source_aarch64 = clice-1.1.2026120300.aarch64-unknown-linux-gnu.tar.gz::https://github.com/clice-io/clice/releases/download/v1.1.2026120300/clice-1.1.2026120300.aarch64-unknown-linux-gnu.tar.gz
-	source_aarch64 = clice-1.1.2026120300.aarch64-unknown-linux-gnu.symbols.tar.xz::https://github.com/clice-io/clice/releases/download/v1.1.2026120300/clice-1.1.2026120300.aarch64-unknown-linux-gnu.symbols.tar.xz
-	sha256sums_aarch64 = aed5526ffff7f3ce8ce40fd1ba2e980ab38f869015bd7565ef60ea2ea9124b63
-	sha256sums_aarch64 = 1c524e8adebb4d6b9a50882007640500cddade356d5266d7846b010a2db64dce
+	source_x86_64 = clice-1.1.2026120403.x86_64-unknown-linux-gnu.tar.gz::https://github.com/clice-io/clice/releases/download/v1.1.2026120403/clice-1.1.2026120403.x86_64-unknown-linux-gnu.tar.gz
+	source_x86_64 = clice-1.1.2026120403.x86_64-unknown-linux-gnu.symbols.tar.xz::https://github.com/clice-io/clice/releases/download/v1.1.2026120403/clice-1.1.2026120403.x86_64-unknown-linux-gnu.symbols.tar.xz
+	sha256sums_x86_64 = d804f648f0ad930bdd9b588effd55ea3b7dc3857c266e9e21fcb0e43e16d80aa
+	sha256sums_x86_64 = 299d1da1f2a93d796755d6a816253073e512f7089d559ec9cb915da4acbd5a28
+	source_aarch64 = clice-1.1.2026120403.aarch64-unknown-linux-gnu.tar.gz::https://github.com/clice-io/clice/releases/download/v1.1.2026120403/clice-1.1.2026120403.aarch64-unknown-linux-gnu.tar.gz
+	source_aarch64 = clice-1.1.2026120403.aarch64-unknown-linux-gnu.symbols.tar.xz::https://github.com/clice-io/clice/releases/download/v1.1.2026120403/clice-1.1.2026120403.aarch64-unknown-linux-gnu.symbols.tar.xz
+	sha256sums_aarch64 = 5ec47304a8694a7ca9c9776257bf3d68bf52ca93029794f8f9279252f884d111
+	sha256sums_aarch64 = c417d14537155e3a92bc4b1121b65731f92caf0bb5c529575ce3d0baaf73a8dd
 
 pkgname = clice-nightly-bin
 	pkgdesc = Next-generation C++ language server (upstream nightly binary)
 	depends = glibc
-	provides = clice=1.1.2026120300
+	provides = clice=1.1.2026120403
 	conflicts = clice
 	conflicts = clice-bin
 	conflicts = clice-git
 
 pkgname = clice-nightly-bin-debug
 	pkgdesc = Matching GSYM crash symbols for clice nightly
-	depends = clice-nightly-bin=1.1.2026120300-1
+	depends = clice-nightly-bin=1.1.2026120403-1
 	depends = nodejs>=22.18.0
 	depends = llvm
