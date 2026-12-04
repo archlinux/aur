@@ -2,18 +2,18 @@
 # Maintainer: Energetix/Dark Nebula <https://github.com/Jobanny-Friki>
 
 pkgname=paper-age
-pkgver=1.5.0
-pkgrel=2
+pkgver=1.6.1
+pkgrel=1
 pkgdesc="Easy and secure paper backups of secrets via encrypted QR code"
 arch=('x86_64')
 url="https://github.com/matiaskorhonen/paper-age"
 license=('MIT')
 depends=()
 makedepends=('cargo')
-_tag="v1.5.0"
-_srcdir="paper-age-1.5.0"
+_tag="v$pkgver"
+_srcdir="paper-age-$pkgver"
 source=("$pkgname-$pkgver.tar.gz::https://codeload.github.com/matiaskorhonen/paper-age/tar.gz/refs/tags/$_tag")
-sha256sums=('bc374b5c3fe18505102af903be3ce72c01c8d2f9a992fd7320a25fea163886e7')
+sha256sums=('9436c35e817f41b20d0e8cb7ccc0308103c2196e777eda39eeacddac4e55026a')
 
 prepare() {
 	cd "$_srcdir"
