@@ -1,8 +1,8 @@
 pkgname=libelectron
-pkgver=2026.8
+pkgver=2026.9
 pkgrel=1
 libsplashver=1.2.2
-libadblockver=1.6.3
+libadblockver=1.6.4
 libuseragent=1.2
 arch=("x86_64" "aarch64")
 url="https://gitlab.com/linuxbombay/libelectron"
@@ -10,9 +10,9 @@ license=('GPL')
 depends=('npm' 'git' 'icu')
 pkgdesc="A meta package for electron and electron dependencies."
 makedepends=('unzip')
-sha256sums=('cfaf5b0d9ce6060171fb471bbf220e206056b56755261dbee4da468802815f54'
+sha256sums=('9ba90e5cd208de652b1ab1469f037251eb814390bd26c699bf49b4a029bb5768'
             '2617eb7a1523fb285931611bc48eceb593713d1730ca8864066e776c5674cf1c'
-            'e8cb905216c3ac9ba1c74b34ecc5b9eecee04739275bfec1d34d0f56e7e0bdf1'
+            '71bf6c7c971a7bc86d19363b29832aef3624143d901bc24cd49c5aac240c62a7'
             '9fc283a91a8048c78866677c8b099e06a91346b3d2973b85b3aafb5fc72f8a48')
 source=(
 "$url/libelectron/-/archive/$pkgver/libelectron-$pkgver.tar.bz2"
