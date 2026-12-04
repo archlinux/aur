@@ -3,7 +3,7 @@
 _prgname=redumper-gui
 pkgname=redumper-gui
 epoch=
-pkgver=1.2.0
+pkgver=1.2.1
 pkgrel=1
 pkgdesc='A cross-platform digital fidget spinner and GUI for redumper. Package built from tagged release source.'
 arch=(x86_64)
@@ -13,7 +13,7 @@ license=('GPL-3.0')
 # The GUI is pre-packaged with a supported and recommended version of redumper therefore, this must be present on the system. Generally this follows redumper git upstream builds.
 
 provides=('redumper')
-_redumperver=b773
+_redumperver=b778
 
 conflicts=(
     "redumper-gui-bin"
@@ -34,7 +34,7 @@ source=(
 )
 
 sha256sums=('bfda847309fe788dfee43e2ffa91320ec031f8d139a5471d1f8f94a7aee32117'
-'d9b543f1ef85c53998fb8b6d8820e909cb291c2cc914b4d2ee73604742940fc1'
+'2d74c73dee67c8337031feaa47354d8b1782eacbf9ee6c71bac321e505b5f5f7'
 'SKIP'
 'SKIP')
 
