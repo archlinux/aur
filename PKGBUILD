@@ -2,7 +2,7 @@
 
 _pkgname=tinymist
 pkgname=tinymist-bin
-pkgver=0.15.12
+pkgver=0.15.14
 pkgrel=1
 pkgdesc="Integrated language service for Typst (LSP, CLI, preview server)"
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -18,9 +18,9 @@ source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::https://github.com/Myriad-Dream
 source_aarch64=("$_pkgname-$pkgver-aarch64.tar.gz::https://github.com/Myriad-Dreamin/$_pkgname/releases/download/v$pkgver/tinymist-aarch64-unknown-linux-gnu.tar.gz")
 source_armv7h=("$_pkgname-$pkgver-armv7.tar.gz::https://github.com/Myriad-Dreamin/$_pkgname/releases/download/v$pkgver/tinymist-armv7-unknown-linux-gnueabihf.tar.gz")
 sha256sums=('a9f29769fd3a7ee2976e6e161a93e16461fa305c088c4806242e50ec8ef86bce')
-sha256sums_x86_64=('95f98715f2bc3ecff528124dd691db074c15de1fe0ed2dfa8be43dda6dbbb967')
-sha256sums_aarch64=('d75cabad569b8fc7d24fa326a36ce0c2e3a287c5a4f66204c1fc302185225678')
-sha256sums_armv7h=('fff1ee1bdecf6c9a63d48f2b4b639aff7f7d14a743d2bbb552f281cd0d04a9cb')
+sha256sums_x86_64=('579f2c647097190906b0bc2a4b6b118331bf461addcb644676fc1d6e0571f7c6')
+sha256sums_aarch64=('c08dae2d3eb82259e110024083a45e56e8535abe02603ad5414a30b0acb4f597')
+sha256sums_armv7h=('b0edc9f3c8a18d17a2cdcceada8a32f4c7f96f18777c6d8e524a2834e8c0865c')
 
 prepare() {
   cd "$srcdir"
