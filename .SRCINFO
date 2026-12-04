@@ -1,6 +1,6 @@
 pkgbase = eguard-bin
 	pkgdesc = Polkit authentication agent with an egui interface (fork of iguard)
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/AttilioGreco/eguard
 	arch = x86_64
@@ -15,13 +15,13 @@ pkgbase = eguard-bin
 	conflicts = eguard
 	conflicts = eguard-git
 	options = !debug
-	source = eguard.service::https://raw.githubusercontent.com/AttilioGreco/eguard/v0.2.0/packaging/systemd/eguard.service
-	source = LICENSE::https://raw.githubusercontent.com/AttilioGreco/eguard/v0.2.0/LICENSE
+	source = eguard.service::https://raw.githubusercontent.com/AttilioGreco/eguard/v0.2.1/packaging/systemd/eguard.service
+	source = LICENSE::https://raw.githubusercontent.com/AttilioGreco/eguard/v0.2.1/LICENSE
 	sha256sums = 7287f05c58dbb8aa8e1734a2bfed16949ae53a51d12cdd13e64d8d8e402f1beb
 	sha256sums = 10910695b09aa3e8857cd9f984fac558796e7a701086b4317b3b7f46b66cadab
-	source_x86_64 = https://github.com/AttilioGreco/eguard/releases/download/v0.2.0/eguard-v0.2.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 1dcab81edf905679ac37aa4d66d2f58ba7b644d5032bb3dad0a1f65886b3d517
-	source_aarch64 = https://github.com/AttilioGreco/eguard/releases/download/v0.2.0/eguard-v0.2.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 3122feb7dbdadc253c99b50175fb2f24a96253d01c2401c5d3e38726bf156a8a
+	source_x86_64 = https://github.com/AttilioGreco/eguard/releases/download/v0.2.1/eguard-v0.2.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = f84401291d0ebad06cc53ecb6c195a626ce2b343f0796b807428ef52011d4984
+	source_aarch64 = https://github.com/AttilioGreco/eguard/releases/download/v0.2.1/eguard-v0.2.1-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 96a6241898c352998b1db4214f12cc1714e9bcacc33107aca57040eef2bdb1c0
 
 pkgname = eguard-bin
