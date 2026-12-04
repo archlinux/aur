@@ -16,6 +16,8 @@ Group=kestrel
 StateDirectory=kestrel-nvr
 Environment=HOME=/var/lib/kestrel-nvr
 ExecStart=/usr/bin/kestrel serve
+# Stopped by a signal, it exits as interrupted, which is a clean stop here
+SuccessExitStatus=130
 Restart=on-failure
 RestartSec=5
 # Below other services for CPU and disk, so copying recordings doesn't slow
