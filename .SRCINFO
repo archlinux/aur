@@ -1,6 +1,6 @@
 pkgbase = armada-bin
 	pkgdesc = CLI for Armada, a multi-cluster batch queuing system for Kubernetes
-	pkgver = 0.22.22
+	pkgver = 0.22.23
 	pkgrel = 1
 	url = https://github.com/armadaproject/armada
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = armada-bin
 	provides = armada
 	conflicts = armada
 	options = !debug
-	source_x86_64 = armada-bin-0.22.22-x86_64.tar.gz::https://github.com/armadaproject/armada/releases/download/v0.22.22/armadactl_0.22.22_linux_amd64.tar.gz
-	sha256sums_x86_64 = b054d775a247aef7c429bc9da90807767d8506f7960d8c7fecd89de4cfec7467
-	source_aarch64 = armada-bin-0.22.22-aarch64.tar.gz::https://github.com/armadaproject/armada/releases/download/v0.22.22/armadactl_0.22.22_linux_arm64.tar.gz
-	sha256sums_aarch64 = bf006b5d9820ebe6f79281a4ff719b6f7c22f177b72204043f557632d268bcd4
+	source_x86_64 = armada-bin-0.22.23-x86_64.tar.gz::https://github.com/armadaproject/armada/releases/download/v0.22.23/armadactl_0.22.23_linux_amd64.tar.gz
+	sha256sums_x86_64 = 1af1d7345074238cec8742ab78657946d41e99ef28a4a12e903ac5156c8d2b40
+	source_aarch64 = armada-bin-0.22.23-aarch64.tar.gz::https://github.com/armadaproject/armada/releases/download/v0.22.23/armadactl_0.22.23_linux_arm64.tar.gz
+	sha256sums_aarch64 = 2b6c559bdfd3c171c61b9da0be0d411c03241d61551b2a6c9f7cb07ccdf6a301
 
 pkgname = armada-bin
