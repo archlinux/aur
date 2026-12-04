@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=biomaRt
-_pkgver=2.70.1
+_pkgver=2.70.2
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -28,8 +28,8 @@ optdepends=(
   r-withr
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('bc993356aa74fbfde5d47ce3596a80e0')
-b2sums=('cccd6ec0a78b158867ab97bd501f7e7ec8a51f24660e85c6a027560cff5badd4799a18c12fcb645404b0e66ebae6e09a88d2a7866e5e9ad58d9b2fdf7de6e886')
+md5sums=('e39d56c39e281ab88b222615bde3b372')
+b2sums=('6809c9bad01ca33579e14197328f59c7afa7995ed2282266977d459483290f1538b98a38e4b74afc3530ed80bce88ae5ef6a9a1c3a1f736e2aa4891b0e87ad6d')
 
 build() {
   mkdir build
