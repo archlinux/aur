@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=MsQuality
-_pkgver=1.12.0
+_pkgver=1.14.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -45,8 +45,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('49c5f3ab8944ab05cb90eb2a295ecb44')
-b2sums=('fc9c19666acdf944046cbf0120d3925fbae8ebc33fc92cc8a4ab7b20d6a2a6a92aa81b8f13a52e17dcb502f6361fd49438bb14d6eaa6b2bba01a59e70497bae8')
+md5sums=('d65daf65628c87a857b71b4c6fc8b0a6')
+b2sums=('0b92221d153bd18718aea191a6dd43894ddc205ca60fbf9dcf6cac6247202b66d5e211d985499a8118233a62579a0b8594ad5ab4a0e8bf2ce629bb1c3b5bd991')
 
 build() {
   mkdir build
