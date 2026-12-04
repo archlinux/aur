@@ -68,8 +68,10 @@ check() {
   cd "$srcdir/fastllm"
   # Host-only smoke test: verifies CPU feature dispatch and CLI startup.
   # Full GPU inference requires model weights and is not part of packaging.
-  ./build/main --help | grep -q '^Usage:'
-  ./build/quant 2>&1 | grep -qi 'usage\|error\|model' || true
+  # Save output to a file first: piping straight into grep -q can SIGPIPE
+  # the binary in minimal build environments.
+  ./build/main --help > "$srcdir/fastllm-help.txt" 2>&1
+  grep -q '^Usage:' "$srcdir/fastllm-help.txt"
 }
 
 package() {
