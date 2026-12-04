@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=cc-code-bin
-pkgver=0.6.312
+pkgver=0.6.313
 pkgrel=1
 pkgdesc="Fast, lightweight Claude Code alternative built in Rust with Ratatui TUI, ACP protocol support"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/cc-claw
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/cc-code-linux-x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/cc-code-linux-aarch64.tar.gz")
 sha256sums=('c408d05766b1622a522880f05e98f54feb738686113a9427ac7bdbf39c0b5144')
-sha256sums_x86_64=('7a0c29253ecc922fda01e372e4929f9ec719370aa36928bee1455835f9548faa')
-sha256sums_aarch64=('7e56edc21e90eb15fa15656381678a22f6aad6334449476961617afaade912e2')
+sha256sums_x86_64=('a8cc4a6fb4e683214fda3e7af233453852ec539032a909313afd0a6144ac2dc0')
+sha256sums_aarch64=('6566f72190a58afe8ed43803e930d3d5066ef8686ca31f9491baea0b64695235')
 
 package() {
   install -Dm755 "cc-code-linux-${CARCH}" "${pkgdir}/usr/bin/cc-code"
