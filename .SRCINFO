@@ -1,0 +1,16 @@
+pkgbase = godotenv-bin
+	pkgdesc = A Go port of Ruby's dotenv library (Loads environment variables from .env files)
+	pkgver = 1.5.1
+	pkgrel = 1
+	url = https://github.com/joho/godotenv
+	arch = x86_64
+	license = MIT
+	provides = godotenv
+	conflicts = godotenv
+	options = !debug
+	source = godotenv-bin-1.5.1-LICENSE::https://raw.githubusercontent.com/joho/godotenv/v1.5.1/LICENCE
+	sha256sums = 4334bf49b7e1a6736ce1b21814d5cce392000204d059ee6a845eeb966e7a1e31
+	source_x86_64 = godotenv-bin-1.5.1-x86_64.tar.gz::https://github.com/joho/godotenv/releases/download/v1.5.1/godotenv-linux-amd64.tar.gz
+	sha256sums_x86_64 = 720160816012b1b76acedad7cdc92a593c49d8ef4c425005e54f128923bcb35a
+
+pkgname = godotenv-bin
