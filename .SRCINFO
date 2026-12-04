@@ -1,7 +1,7 @@
 pkgbase = rudder-agent
 	pkgdesc = Configuration management and audit tool - agent for Rudder managed systems
-	pkgver = 9.2.1
-	pkgrel = 2
+	pkgver = 9.2.2
+	pkgrel = 1
 	url = https://www.rudder.io
 	install = .install
 	arch = x86_64
@@ -39,10 +39,10 @@ pkgbase = rudder-agent
 	depends = python
 	depends = lmdb
 	depends = librsync
-	noextract = rudder-sources-9.2.1.tar.bz2
-	source = rudder-packages-9.2.1::git+https://github.com/Normation/rudder-packages.git#branch=branches/rudder/9.2
-	source = rudder-sources-9.2.1.tar.bz2::https://repository.rudder.io/sources/9.2/rudder-sources-9.2.1.tar.bz2
+	noextract = rudder-sources-9.2.2.tar.bz2
+	source = rudder-packages-9.2.2::git+https://github.com/Normation/rudder-packages.git#branch=branches/rudder/9.2
+	source = rudder-sources-9.2.2.tar.bz2::https://repository.rudder.io/sources/9.2/rudder-sources-9.2.2.tar.bz2
 	sha256sums = SKIP
-	sha256sums = 5a51aea08cbb8a344e92f21e9718447e7bf52db6252489eb8d1ae0f6cbfaf3f1
+	sha256sums = 29c7417c36605c32d72018b12f1feb32c12f50907cf19a1b247ea5d57f2225ae
 
 pkgname = rudder-agent

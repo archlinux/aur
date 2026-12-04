@@ -1,9 +1,9 @@
 # Maintainer: Swâmi Petaramesh <swami AT petaramesh DOT org>
 
 pkgname=rudder-agent
-pkgver="9.2.1"
+pkgver="9.2.2"
 # pkgver="9.1.3~git202607090118"
-pkgrel=2
+pkgrel=1
 pkgdesc='Configuration management and audit tool - agent for Rudder managed systems'
 arch=('x86_64' 'aarch64')
 url='https://www.rudder.io'
@@ -25,7 +25,7 @@ source=("rudder-packages-${pkgver}::git+https://github.com/Normation/rudder-pack
 
 noextract=("rudder-sources-${pkgver}.tar.bz2")
 sha256sums=('SKIP'
-            '5a51aea08cbb8a344e92f21e9718447e7bf52db6252489eb8d1ae0f6cbfaf3f1')
+            '29c7417c36605c32d72018b12f1feb32c12f50907cf19a1b247ea5d57f2225ae')
 
 prepare() {
   # Example using the souces tarball without further patching
