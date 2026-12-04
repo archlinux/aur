@@ -1,0 +1,9 @@
+[Trigger]
+Operation = Upgrade
+Type = Package
+Target = ggml
+
+[Action]
+Description = ggml was upgraded: rebuild ggml-cuda-12.9 to match it (e.g. paru -S --rebuild ggml-cuda-12.9)
+When = PostTransaction
+Exec = /usr/bin/true

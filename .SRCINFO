@@ -1,20 +1,22 @@
 pkgbase = ggml-cuda-12.9
-	pkgdesc = ggml CUDA backend built against CUDA 12.9 for Maxwell/Pascal/Volta GPUs (sm_50–sm_70)
+	pkgdesc = ggml CUDA backend built against CUDA 12.9 for Maxwell/Pascal/Volta GPUs (sm_50–sm_70), follows the repo ggml version
 	pkgver = 1.0.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ggml-org/ggml
 	arch = x86_64
 	license = MIT
 	makedepends = cmake
 	makedepends = ninja
 	makedepends = gcc14
-	depends = ggml=1.0.0
+	depends = ggml>=1.0.0
 	depends = cuda-12.9
 	depends = gcc-libs
 	depends = glibc
 	provides = ggml-cuda
 	conflicts = ggml-cuda
 	source = ggml-1.0.0.tar.gz::https://github.com/ggml-org/ggml/archive/refs/tags/v1.0.0.tar.gz
-	sha256sums = 27de4df871da091112a1e4ea0e13be70f364af5da666c1246fb26fde2b21fac0
+	source = ggml-cuda-12.9.hook
+	sha256sums = SKIP
+	sha256sums = SKIP
 
 pkgname = ggml-cuda-12.9
