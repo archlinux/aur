@@ -6,7 +6,7 @@ pkgrel=1
 pkgdesc="Anycubic Slicer is an open source slicer for FDM printers"
 arch=('x86_64')
 url="https://github.com/ANYCUBIC-3D/AnycubicSlicer"
-_url_source="https://cdn-universe-slicer.anycubic.com/prod"
+_url_source="https://cdn-platform-slicer.anycubicloud.com/prod"
 license=("AGPL-3.0")
 depends=('webkit2gtk-4.1' 'libxml2-legacy' 'libbsd' 'gtk3' 'zlib' 'wayland' 'libglvnd'
     'gst-plugins-base' 'gst-plugins-good' 'gst-libav' 'dbus' 'libsoup3')
