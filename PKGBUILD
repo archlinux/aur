@@ -2,7 +2,7 @@
 
 pkgname=bbdown
 pkgver=1.7.11
-pkgrel=1
+pkgrel=2
 pkgdesc='一款命令行式哔哩哔哩下载器'
 arch=('x86_64')
 url='https://github.com/aliveranme/BBDown'
@@ -16,7 +16,7 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         'bbdown.sh')
 sha256sums=('1ee1b59a9579021d9ddf12ba79d91fd125c2f78be06814b31ac055eb8e592e07'
             '7fd078e65a4ea7832036a960fe187ea7204cd4417364dbe081f168c7b0bd27e8'
-            '05882947ede7e705bc5770694bce651cabbe05dd363378c5ea3542393056ee82')
+            '2e1d35cc2ac610410d5f6773d24e117aaac42a67cdf08523315ab81edb3ff087')
 
 prepare() {
   cd "BBDown-$pkgver"
