@@ -1,6 +1,6 @@
 pkgbase = rea-agents
 	pkgdesc = Reverse engineer anything from your terminal or agent with one CLI and MCP server
-	pkgver = 6.10.1
+	pkgver = 7.0.0
 	pkgrel = 1
 	url = https://github.com/morluto/rea
 	arch = any
@@ -17,8 +17,8 @@ pkgbase = rea-agents
 	optdepends = pwndbg: optional recorded-crash debugging
 	optdepends = mitmproxy: native mitmproxy capture imports
 	optdepends = chromium: browser and web capture analysis
-	noextract = rea-agents-6.10.1.tgz
-	source = rea-agents-6.10.1.tgz::https://registry.npmjs.org/rea-agents/-/rea-agents-6.10.1.tgz
-	sha256sums = e8cf08c9fa954e998fc8868c23fa8e5f518cdb9553488ec227b31a3bb6903150
+	noextract = rea-agents-7.0.0.tgz
+	source = rea-agents-7.0.0.tgz::https://registry.npmjs.org/rea-agents/-/rea-agents-7.0.0.tgz
+	sha256sums = a416261db3116c5c2b8c6696562d12477afd76dc0ff33fb75a5a46284355d5ea
 
 pkgname = rea-agents
