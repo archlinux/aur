@@ -54,8 +54,8 @@ options=('!strip' '!debug')
 _artifact="milkfrog-music-${pkgver}-1"
 source_x86_64=("${_artifact}-x86_64.pkg.tar.zst::${url}/releases/download/v${pkgver}/${_artifact}-x86_64.pkg.tar.zst")
 source_aarch64=("${_artifact}-aarch64.pkg.tar.zst::${url}/releases/download/v${pkgver}/${_artifact}-aarch64.pkg.tar.zst")
-sha256sums_x86_64=('ad27d2269d78e8a8c99db48e3e8ddad59884ae1bd7a0238afa3053fd69004ad6')
-sha256sums_aarch64=('6772d6d1f2c17320b03b1d1ff6a86a3922825dbfbb8291c4e2ac4e9356d5578a')
+sha256sums_x86_64=('63cdfe4f90ba603cd05241627bd1da7e38ef8fee97d5d6ae3695e265550b38d6')
+sha256sums_aarch64=('9e78bac311bf370cc673c1673d3530015b4978dd2bdfd685629e2366f1d7cec6')
 
 package() {
   # Only usr/: .PKGINFO, .MTREE and .BUILDINFO belong to the upstream package,
