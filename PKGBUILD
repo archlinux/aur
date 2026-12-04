@@ -15,7 +15,7 @@ provides=("vellum-annotate")
 # the unrelated AUR package "vellum" ships its own /usr/bin/vellum
 conflicts=("vellum-annotate" 'vellum')
 
-# the release tarball already carries LICENSE, README.md, default-config.toml,
+# the release tarball already carries LICENSE, README.md,
 # the manual and the shell completions, so no separate download is needed
 source=("vellum.service")
 sha256sums=('26b34cdea49f98d028b8ada6d0386edbcc58bc54d041ec40fed3bdffc0cb86a5')
@@ -39,7 +39,6 @@ package() {
 
 	install -Dm644 "$dir/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 	install -Dm644 "$dir/README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
-	install -Dm644 "$dir/default-config.toml" "${pkgdir}/usr/share/doc/${pkgname}/default-config.toml"
 
 	mkdir -p "$pkgdir/usr/share/man/man1"
 	install -Dm644 "$dir"/share/man/man1/*.1 "$pkgdir/usr/share/man/man1/"
