@@ -100,21 +100,26 @@ done
 # ---------------------------------------------------------------------------
 info "Extracting the Windows application payload"
 mkdir -p "${WORK_DIR}/win"
+# 5.12.3 起 Windows 归档改为多版本布局，应用位于 versions/<ver>/ 下；
+# 这里按 app.asar 的实际位置取前缀，避免版本目录变化时再次失效。
+win_prefix="$(unzip -Z1 "${WIN_ZIP}" \
+  | sed -n 's|^\(.*\)/resources/app\.asar$|\1|p' | head -1)"
+[ -n "${win_prefix}" ] || die "no resources/app.asar in ${WIN_ZIP}"
 # unzip exits 11 if any single pattern matches nothing, so required and
 # optional entries are extracted separately.
 unzip -q "${WIN_ZIP}" -d "${WORK_DIR}/win" \
-  'resources/app.asar' \
-  'resources/app.asar.unpacked/*' ||
-  die "missing resources/app.asar in ${WIN_ZIP}"
-win_resources="${WORK_DIR}/win/resources"
+  "${win_prefix}/resources/app.asar" \
+  "${win_prefix}/resources/app.asar.unpacked/*" ||
+  die "missing ${win_prefix}/resources/app.asar in ${WIN_ZIP}"
+win_resources="${WORK_DIR}/win/${win_prefix}/resources"
 [ -f "${win_resources}/app.asar" ] || die "no resources/app.asar in ${WIN_ZIP}"
 
 node "${SCRIPT_DIR}/asar.cjs" unpack "${win_resources}/app.asar" "${resources}/app.asar.unpacked"
 
 # Report pages are plain assets belonging to the payload, not the donor.
 unzip -q "${WIN_ZIP}" -d "${WORK_DIR}/win" \
-  'resources/conversation-report.html' \
-  'resources/startup-report.html' 2>/dev/null || true
+  "${win_prefix}/resources/conversation-report.html" \
+  "${win_prefix}/resources/startup-report.html" 2>/dev/null || true
 for page in conversation-report.html startup-report.html; do
   if [ -f "${win_resources}/${page}" ]; then
     cp -a "${win_resources}/${page}" "${resources}/"
@@ -329,8 +334,21 @@ read -r need_node need_python <<<"${declared}"
   die "could not read the declared Linux runtime versions"
 have_node="$("${resources}/runtime/node/bin/node" --version)"
 have_node="${have_node#v}"
-[ "${have_node}" = "${need_node}" ] ||
-  die "runtime mismatch: app wants node ${need_node}, donor ships ${have_node}"
+# 5.12.3 的载荷要求 node 22.23.4，而当前官方 deb 运行时仍停在 22.22.2，且上游
+# 没有更新的 Linux deb；此时用官方对应版本的 Node 发行包替换运行时 node，保证
+# 应用声明的版本与实际一致（两者同为 Node 22，原生模块 ABI 不变）。
+if [ "${have_node}" != "${need_node}" ]; then
+  [ -n "${NODE_TARBALL:-}" ] && [ -f "${NODE_TARBALL}" ] ||
+    die "runtime mismatch: app wants node ${need_node}, donor ships ${have_node} (no node ${need_node} source)"
+  info "Replacing the donor node ${have_node} with the declared node ${need_node}"
+  rm -rf "${resources}/runtime/node"
+  install -dm755 "${resources}/runtime/node"
+  tar -xJf "${NODE_TARBALL}" -C "${resources}/runtime/node" --strip-components=1
+  have_node="$("${resources}/runtime/node/bin/node" --version)"
+  have_node="${have_node#v}"
+  [ "${have_node}" = "${need_node}" ] ||
+    die "node runtime replacement failed: ${have_node} != ${need_node}"
+fi
 have_python="$("${resources}/runtime/python/bin/python3" --version 2>&1 | awk '{print $2}')"
 [ "${have_python}" = "${need_python}" ] ||
   die "runtime mismatch: app wants python ${need_python}, donor ships ${have_python}"
