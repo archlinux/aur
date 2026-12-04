@@ -3,7 +3,7 @@
 # Author: LostRuins (concedo)
 
 pkgname=koboldcpp-hipblas
-pkgver=1.125.1
+pkgver=1.126
 pkgrel=1
 pkgdesc="An easy-to-use AI text-generation software for GGML and GGUF models (with HIPBLAS, for ROCM)"
 arch=('x86_64')
@@ -37,7 +37,7 @@ source=(
     'koboldcpp.png'
 )
 sha256sums=(
-    'ae5feeb2137c22e2d67d7c6549233258548d3ca98db2712cd23d744ffeab3f1a'
+    'ada00a39bcffba3dce13dcec4586147149b189b2808ebe0b90103259364cead0'
     '9915ba0fbc0931fc61dc0bcaf55394948e43d1328b3c08a12b730416dcd28238'
     '2f2f45a745b30392d01472c1f5e68f82e5e7d7353a4615cf94b9f0cd4fd0505b'
     'd244788c74a693a383bea7db6ab2bb2f762e6020de900be977b16e18dcd20f54'
@@ -46,7 +46,7 @@ options=(!debug)
 
 build() {
     cd "$srcdir/koboldcpp-$pkgver"
-
+    
     make LLAMA_VULKAN=1 LLAMA_USE_BUNDLED_GLSLC=0 LLAMA_ADD_CONDA_PATHS=0 LLAMA_HIPBLAS=1
 }
 
