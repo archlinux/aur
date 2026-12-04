@@ -2,7 +2,7 @@
 # Split package: UNI (the engine) is built first, Sunshine Store (its graphical front end) on top.
 pkgbase=sunshine-store
 pkgname=('uni-pkg' 'sunshine-store')
-pkgver=0.12.2
+pkgver=0.12.3
 pkgrel=1
 # The UNI release this version of the store is built on. A split package has one version, so
 # uni-pkg carries the store's version number and contains this UNI release.
@@ -16,7 +16,7 @@ license=('GPL-3.0-or-later')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 source=("sunshine-store-$pkgver.tar.gz::https://codeload.github.com/tak0dan/sunshine-store/tar.gz/refs/tags/v$pkgver"
         "uni-$_univer.tar.gz::https://codeload.github.com/tak0dan/UNI-pkg-manager/tar.gz/refs/tags/v$_univer")
-sha256sums=('c02d20bb57331e0aa3563df043ca2d13ac9293c85e87c158de14d931c46c6ec9'
+sha256sums=('3e9a3b2f983c8d309989307b3d96ef008927f7e0e29a6b8c721cd69916394722'
             'a38ddb8cb7ca15046eecf0ec27abc5c5de2d378d3cc7c9aab79fcfbf2c1649aa')
 
 prepare() {
