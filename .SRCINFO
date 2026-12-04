@@ -1,6 +1,6 @@
 pkgbase = snippai-git
 	pkgdesc = A versatile and intelligent snipping tool powered by advanced AI algorithms.
-	pkgver = 0.3.0.r0.gf9c082c
+	pkgver = 0.7.0.r0.gf9c082c
 	pkgrel = 1
 	url = https://snippai.de/
 	arch = any
@@ -8,16 +8,18 @@ pkgbase = snippai-git
 	makedepends = npm
 	makedepends = nvm
 	makedepends = git
-	makedepends = curl
+	makedepends = imagemagick
 	makedepends = gendesk
 	makedepends = jq
 	makedepends = zip
-	depends = electron29
-	provides = snippai=0.3.0
+	depends = electron43
+	provides = snippai=0.7.0
 	conflicts = snippai
 	source = snippai.git::git+https://github.com/xyTom/snippai.git
+	source = snippai.js
 	source = snippai.sh
 	sha256sums = SKIP
-	sha256sums = a774c2f54fbbeeaac3cefc0f7250796d30c86d27f0fd40b7eaf9c0fdb021623d
+	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = snippai-git
