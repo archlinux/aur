@@ -1,7 +1,7 @@
 # rootapp-bin
 pkgname=rootapp-bin
 pkgver=0.9.172
-pkgrel=1
+pkgrel=2
 pkgdesc="Root App is a new Discord alternative, designed for gaming communities and large online groups"
 arch=('x86_64')
 url="https://www.rootapp.com"
@@ -41,8 +41,7 @@ depends=('alsa-lib'
          'xdg-utils')
 provides=('rootapp')
 conflicts=('rootapp')
-optdepends=('bluez: Bluetooth service for Web Bluetooth peripherals'
-            'xdg-desktop-portal: file-picker and screen-share dialogs'
+optdepends=('xdg-desktop-portal: file-picker and screen-share dialogs'
             'xdg-desktop-portal-gnome: file-picker, settings and screen-share backend on GNOME'
             'xdg-desktop-portal-gtk: file-picker and settings backend on GTK desktops'
             'xdg-desktop-portal-kde: file-picker and screen-share backend on KDE Plasma'
@@ -60,26 +59,23 @@ optdepends=('bluez: Bluetooth service for Web Bluetooth peripherals'
             'pipewire-pulse: PulseAudio-compatible server for voice and audio devices'
             'pipewire-alsa: ALSA client bridge to the PipeWire audio server for voice and audio devices'
             'dunst: org.freedesktop.Notifications daemon for sessions without one'
-            'upower: power status service for battery information'
-            'gnome-keyring: secret storage for session tokens and passwords on GNOME and GTK desktops'
             'gnome-shell-extension-appindicator: org.kde.StatusNotifierItem tray host on GNOME'
             'plasma-desktop: org.kde.StatusNotifierItem tray host on KDE Plasma'
-            'kwallet: Plasma 6 secret storage (ksecretd) and kwalletd6 wallet for session-token and password storage on KDE Plasma'
             'snixembed: StatusNotifierItem-to-XEmbed bridge for trays on minimal X11 sessions'
             'waybar: org.kde.StatusNotifierItem tray host on wlroots compositors'
-            'speech-dispatcher: text-to-speech service for the Chromium libspeechd.so.2 probe (pulls libspeechd)'
+            'webkit2gtk-4.1: embedded web view and web authentication dialogs (Avalonia NativeWebDialog/WebAuthenticationBroker on Linux)'
+            'ibus: input-method portal (org.freedesktop.portal.IBus) for CJK and other IME text input'
             'libvlc: LibVLC runtime for the Root player (P/Invoke module libvlc, resolved through /usr/lib/libvlc.so)'
             'vlc-plugin-ffmpeg: video and stream codecs for LibVLC playback (pulls libvlc)'
             'vlc-plugin-pulse: audio output for LibVLC playback on PipeWire and PulseAudio (pulls libvlc)'
-            'curl: crash report uploads for the bundled Chromium crash handler (chrome_crashpad_handler dlopens libcurl.so.4)'
             'nvidia-utils: hardware video decode/encode on NVIDIA GPUs (provides libcuda.so.1, libnvcuvid.so.1, libnvidia-encode.so.1, libGLX_nvidia.so.0)'
-            'intel-media-driver: Intel VA-API driver (iHD_drv_video.so) for hardware video decode in the bundled Chromium on Broadwell and newer'
-            'libva-intel-driver: legacy Intel VA-API driver (i965_drv_video.so) for hardware video decode on Haswell and older'
-            'libva-nvidia-driver: VA-API frontend for NVIDIA NVDEC (nvidia_drv_video.so) used by the bundled Chromium on NVIDIA GPUs'
-            'vulkan-intel: Intel GPU Vulkan driver and ICD (provides libvulkan_intel.so probed by the bundled Chromium GPU process)'
-            'vulkan-radeon: AMD GPU Vulkan driver and ICD (provides libvulkan_radeon.so probed by the bundled Chromium GPU process)'
-            'vulkan-swrast: lavapipe software Vulkan ICD (provides libvulkan_lvp.so probed by the bundled Chromium GPU process; Mesa ships no ICD by default)'
-            'vulkan-mesa-implicit-layers: Mesa implicit Vulkan layers (libVkLayer_MESA_device_select.so, libVkLayer_MESA_anti_lag.so) probed by the bundled Chromium GPU process; picks the right GPU on hybrid/multi-GPU systems')
+            'intel-media-driver: Intel VA-API driver (iHD_drv_video.so) for hardware video decode through libva on Broadwell and newer'
+            'libva-intel-driver: legacy Intel VA-API driver (i965_drv_video.so) for hardware video decode through libva on Haswell and older'
+            'libva-nvidia-driver: VA-API frontend for NVIDIA NVDEC (nvidia_drv_video.so) on NVIDIA GPUs'
+            'vulkan-intel: Intel GPU Vulkan driver and ICD (provides libvulkan_intel.so for the Avalonia Vulkan renderer)'
+            'vulkan-radeon: AMD GPU Vulkan driver and ICD (provides libvulkan_radeon.so for the Avalonia Vulkan renderer)'
+            'vulkan-swrast: lavapipe software Vulkan ICD (provides libvulkan_lvp.so for the Avalonia Vulkan renderer; Mesa ships no ICD by default)'
+            'vulkan-mesa-implicit-layers: Mesa implicit Vulkan layers (libVkLayer_MESA_device_select.so, libVkLayer_MESA_anti_lag.so) for the Avalonia Vulkan renderer; picks the right GPU on hybrid/multi-GPU systems')
 options=('!strip' '!debug')
 
 source=("Root-${pkgver}-x86_64.AppImage::https://installer.rootapp.com/installer/Linux/X64/Root.AppImage")
