@@ -1,5 +1,5 @@
 pkgname=zig-git
-pkgver=0.18.0.r47.g069986fdbf4c
+pkgver=0.18.0.r1454.g4da8c88bd7eb
 pkgrel=1
 pkgdesc='General-purpose programming language (static standalone toolchain)'
 arch=('aarch64' 'x86_64')

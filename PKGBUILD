@@ -1,5 +1,5 @@
 pkgname=zig-git
-pkgver=0.18.0.r47.g069986fdbf4c
+pkgver=0.18.0.r1454.g4da8c88bd7eb
 pkgrel=1
 pkgdesc='General-purpose programming language and toolchain'
 arch=('aarch64' 'x86_64')
@@ -7,8 +7,8 @@ url='https://ziglang.org/'
 license=('MIT')
 conflicts=(zig)
 provides=("zig=${pkgver%%.r*}")
-depends=(clang22 compiler-rt22 icu libffi libxml2 lld22 llvm22-libs ncurses python xz zlib zstd)
-makedepends=(clang22 cmake compiler-rt22 git icu libffi lld22 libxml2 llvm22 llvm22-libs ncurses xz zlib zstd)
+depends=(clang compiler-rt icu libffi libxml2 lld llvm-libs ncurses python xz zlib zstd)
+makedepends=(clang cmake compiler-rt git icu libffi lld libxml2 llvm llvm-libs ncurses xz zlib zstd)
 options=(!emptydirs staticlibs lto)
 source=("git+https://codeberg.org/ziglang/zig.git#branch=master")
 sha256sums=('SKIP')
