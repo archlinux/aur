@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=noop
-pkgver=1.2.0
+pkgver=1.2.3
 pkgrel=1
 pkgdesc="Your own AI team: Claude Code and Codex agents that run on your own machines and only ask when they really need you"
 arch=('any')
@@ -18,8 +18,8 @@ source=("noop-${pkgver}.tar.gz::https://github.com/huacnlee/noop/archive/refs/ta
         "noop-web-${pkgver}.tar.gz::https://github.com/huacnlee/noop/releases/download/v${pkgver}/noop-web.tar.gz")
 # The web client is unpacked into the package, not into the build directory.
 noextract=("noop-web-${pkgver}.tar.gz")
-sha256sums=('6df749ee7517b508a8c0b1ffe3d148ae4ce48be4577a8685e568d25e6cd3ce1c'
-            'd4740b07c7c208ce29a042fa14a96fd3e9668421850bac3dd49984d8428b8f87')
+sha256sums=('c8079ef92912833916a29e032c0fed84cd389cd42e0943855db89f7c5615964f'
+            '2d30f27227e747b228f8a57967032c6bc0c7f5a3e37374b02822c6a2540971d6')
 
 package() {
     # The program finds its own code around the file it runs, so the tree is
