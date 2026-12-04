@@ -1,8 +1,8 @@
 # Maintainer: EEEntity <eeentity at hotmail dot com>
 
 pkgname='otf-apple-sf-pro'
-pkgver=22.2d2e1
-pkgrel=2
+pkgver=22.3d1e4
+pkgrel=1
 pkgdesc='Apples San Francisco typeface family. System font.'
 arch=('any')
 url='https://developer.apple.com/fonts/'
@@ -10,7 +10,7 @@ license=('custom:apple-restricted-font')
 source=("${pkgname}-${pkgver}.dmg::https://devimages-cdn.apple.com/design/resources/download/SF-Pro.dmg"
         'license.awk'
         'version.awk')
-sha256sums=('b27fe6622f1fa96a707c73dca6666d439c35b312d5b1d47e0e2980e618eb4b28'
+sha256sums=('0ad8ad1728212cf481206c98b1e5f8afe6e8d973e14d1c37d125d6e5499ad6ed'
             'cd45a6edaa3829837b090a5a18d3c906816931e7a779b33b6ada23b49b5a5889'
             '55a4e9e108e50b07481044fad445636e502f2d95d7e8964e1d4cda3e9618b198')
 makedepends=('texlive-bin' 'p7zip')
