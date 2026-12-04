@@ -1,6 +1,6 @@
 pkgbase = vellum-annotate
 	pkgdesc = Live screen annotation overlay for Wayland
-	pkgver = 2.0.0
+	pkgver = 2.0.1
 	pkgrel = 1
 	url = https://github.com/greyxp1/vellum
 	arch = any
@@ -14,9 +14,9 @@ pkgbase = vellum-annotate
 	depends = vulkan-icd-loader
 	depends = gcc-libs
 	conflicts = vellum
-	source = vellum-annotate-2.0.0.tar.gz::https://github.com/greyxp1/vellum/archive/refs/tags/v2.0.0.tar.gz
+	source = vellum-annotate-2.0.1.tar.gz::https://github.com/greyxp1/vellum/archive/refs/tags/v2.0.1.tar.gz
 	source = vellum.service
-	sha256sums = b6c84e7f778b4b53aa78a0e535ea947fd97701c9432c66fbcacf77a243f417ea
+	sha256sums = fdd80ed41620852881c577fe36af1d55e437d485ab4ec5828160f0107f0f1253
 	sha256sums = 26b34cdea49f98d028b8ada6d0386edbcc58bc54d041ec40fed3bdffc0cb86a5
 
 pkgname = vellum-annotate
