@@ -1,6 +1,6 @@
 pkgbase = bigkis-bin
 	pkgdesc = Declarative package bundle manager for Arch Linux
-	pkgver = 0.10.0
+	pkgver = 0.11.0
 	pkgrel = 1
 	url = https://github.com/0xGurg/bigkis
 	arch = x86_64
@@ -16,9 +16,9 @@ pkgbase = bigkis-bin
 	conflicts = bigkis
 	options = !strip
 	options = !debug
-	source = bigkis-linux-amd64::https://github.com/0xGurg/bigkis/releases/download/v0.10.0/bigkis-linux-amd64
-	source = upstream-LICENSE::https://raw.githubusercontent.com/0xGurg/bigkis/v0.10.0/LICENSE
-	sha256sums = 739fb12b7453919e10abcc3682e05a738a3b3f6024dad43c6d71c5704701060c
+	source = bigkis-linux-amd64::https://github.com/0xGurg/bigkis/releases/download/v0.11.0/bigkis-linux-amd64
+	source = upstream-LICENSE::https://raw.githubusercontent.com/0xGurg/bigkis/v0.11.0/LICENSE
+	sha256sums = a12f0d951fa59c474334a41c3247b7283aa9af32cc36a686d7c399a3176ea923
 	sha256sums = 9be548f8ac17e571d7a82ab7931d4c761d75855cba77f2f58d50018e6faf1f1b
 
 pkgname = bigkis-bin
