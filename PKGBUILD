@@ -1,10 +1,10 @@
 # Maintainer: Remy Huang <me@remya.top>
 pkgname=remya-core
-_app_id=remya_core
-_upstream_ver=0.3.0
-pkgver=0.3.0
-pkgrel=1
 pkgdesc="Shared Remya daemon, updater and CLI"
+_app_id=remya_core
+_upstream_ver=0.4.0
+pkgver=0.4.0
+pkgrel=1
 arch=('x86_64')
 url="https://github.com/remyhuang03/remya-core"
 license=('LicenseRef-PolyForm-Noncommercial-1.0.0')
@@ -12,40 +12,22 @@ depends=(
   'networkmanager'
   'bluez'
   'libpulse'
+  'ddcutil'
   'pipewire'
   'gstreamer'
   'gst-plugins-base-libs'
   'polkit'
   'pacman-contrib'
   'sqlite'
+  'fontconfig'
   'glibc'
   'gcc-libs'
 )
-makedepends=(
-  'clang'
-  'cmake'
-  'fvm'
-  'ninja'
-  'python'
-  'rust'
-)
-conflicts=('remya-core-bin' 'remya-core-git')
 options=('!strip')
 install=remya-core.install
-source=("remya-core-${_upstream_ver}.tar.gz::${url}/archive/refs/tags/v${_upstream_ver}.tar.gz")
-sha256sums=('7d6446827dde819e21c6029e5aa8af732dc12753c79b990d474b29bc5b7a22b7')
-
-build() {
-  cd "${srcdir}/remya-core-${_upstream_ver}"
-  fvm install
-  cargo build --locked --release -p remya_service -p remya_updates
-  (cd packages/remya_client && fvm dart pub get --enforce-lockfile)
-  (cd tool && fvm dart pub get --enforce-lockfile)
-  fvm dart compile exe tool/remya_cli.dart -o target/release/remya
-}
 
 package() {
-  cd "${srcdir}/remya-core-${_upstream_ver}"
+  cd "${srcdir}/${_srcdir}"
 
   install -d "${pkgdir}/usr/lib/remya-core" "${pkgdir}/usr/bin"
   install -m755 target/release/{remyad,remya-core-update,remya} "${pkgdir}/usr/lib/remya-core/"
@@ -73,4 +55,26 @@ EOF
 
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
   install -Dm644 assets/licenses/rust-dependencies.txt "${pkgdir}/usr/share/licenses/${pkgname}/rust-dependencies.txt"
+}
+
+makedepends=(
+  'clang'
+  'cmake'
+  'fvm'
+  'ninja'
+  'python'
+  'rust'
+)
+conflicts=('remya-core-bin' 'remya-core-git')
+source=("remya-core-${_upstream_ver}.tar.gz::${url}/archive/refs/tags/v${_upstream_ver}.tar.gz")
+sha256sums=('a7420a00484fb2ebf520b9e09d6c4cd009866b2946213116ce3a182ca132f827')
+_srcdir="remya-core-${_upstream_ver}"
+
+build() {
+  cd "${srcdir}/remya-core-${_upstream_ver}"
+  fvm install
+  cargo build --locked --release -p remya_service -p remya_updates
+  (cd packages/remya_client && fvm dart pub get --enforce-lockfile)
+  (cd tool && fvm dart pub get --enforce-lockfile)
+  fvm dart compile exe tool/remya_cli.dart -o target/release/remya
 }
