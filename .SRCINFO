@@ -1,7 +1,7 @@
 pkgbase = python-kernels
 	pkgdesc = Download compute kernels from the Hugging Face Hub.
 	pkgver = 0.19.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/huggingface/kernels/tree/main/kernels
 	arch = x86_64
 	arch = aarch64

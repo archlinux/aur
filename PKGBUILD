@@ -3,7 +3,7 @@
 _name=kernels
 pkgname=python-$_name
 pkgver=0.19.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Download compute kernels from the Hugging Face Hub."
 arch=('x86_64' 'aarch64')
 _repo='https://github.com/huggingface/kernels'
@@ -73,8 +73,7 @@ check() {
   export HF_HUB_DOWNLOAD_TIMEOUT=60
   python -m venv --system-site-packages test-env
   test-env/bin/python -m installer dist/*.whl
-  export PATH="$PWD/test-env/bin:$PATH"
-  test-env/bin/python -P -m pytest "${pytest_options[@]}" tests
+  PATH="$PWD/test-env/bin:$PATH" test-env/bin/python -P -m pytest "${pytest_options[@]}" tests
 }
 
 package() {
