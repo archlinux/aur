@@ -1,6 +1,6 @@
 # Maintainer: Carmine Paolino <carmine@paolino.me>
 pkgname=chatwithwork-desktop
-pkgver=0.20.3
+pkgver=0.21.0
 pkgrel=1
 pkgdesc="Chat with Work Desktop: the desktop app, terminal interface and background agent"
 arch=('x86_64' 'aarch64')
@@ -23,7 +23,7 @@ conflicts=('cww' 'chatwithwork-desktop-bin' 'chatwithwork-desktop-git')
 # empty.
 options=('!debug' '!lto' '!strip')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/crmne/chatwithwork-desktop/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('d2d9ac72d1cacb60fb8386829542664726828a64f794e139144705028ffaad68')
+sha256sums=('4b396f8b7c09a90b101b91b7f7c92d30501f714fb1d5e621325b470e4924c3f6')
 
 prepare() {
   cd "${srcdir}/chatwithwork-desktop-${pkgver}"
