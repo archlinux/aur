@@ -2,7 +2,7 @@
 # Contributor: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=spicyR
-_pkgver=1.99.56
+_pkgver=2.0.2
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -45,8 +45,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('fa81ab1764fc79a98cf613b2eafc359f')
-b2sums=('6e8d6ade4b0528d8ad3cceff773b16fbbae543937a6d69e52536e1f8ac5414dec9193b04f0ccb583825578befeabca194271feae7a5c913ab52c7b57767f405d')
+md5sums=('edbee83354d5ea11d1f9cf47e93e3c1f')
+b2sums=('28ca1f67c43fa2b07d79bfc565e18b2aa79922f900259d28724751e312d09c7172f6521b72075a4fa1afa0ee0d196781b820d0698bee86bc241b7aa1f6605960')
 
 build() {
   mkdir build
