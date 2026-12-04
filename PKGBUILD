@@ -3,7 +3,7 @@
 # Maintainer: Stas Zhuk <stas.zhuk@ddev.com>
 
 pkgname='ddev-test-bin'
-pkgver=1.109.5
+pkgver=1.109.7
 pkgrel=1
 pkgdesc='DDEV: a local web development environment'
 url='https://github.com/ddev/ddev'
@@ -15,10 +15,10 @@ depends=('docker' 'docker-buildx' 'mkcert')
 optdepends=('bash-completion: subcommand completion support')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/ddev-test/ddev/releases/download/v${pkgver}/ddev_linux-arm64.v${pkgver}.tar.gz")
-sha256sums_aarch64=('2201f0adcf797cdbdb2e38478a180a65794d873e6d92fb5d78eda383c4f10b0e')
+sha256sums_aarch64=('d27fff6f798349336c873785f7cdd60e290a7490d17809a5d7538da4faea1f2a')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/ddev-test/ddev/releases/download/v${pkgver}/ddev_linux-amd64.v${pkgver}.tar.gz")
-sha256sums_x86_64=('5a467885e4e847cd4d7ec9e6ef00738d7f4796e6bf532fe11d8ec033fa1160fa')
+sha256sums_x86_64=('09cce375b231d625897974f358f400e79609c5512c835e0055e3d1e6b04a0748')
 
 package() {
   # bin
