@@ -5,7 +5,7 @@
 
 pkgname=openafs-modules
 _srcname=openafs
-pkgver=1.8.17pre2
+pkgver=1.8.17
 pkgrel=1
 pkgdesc="Kernel module for OpenAFS"
 arch=('i686' 'x86_64' 'armv7h')
@@ -16,8 +16,8 @@ makedepends=('libelf' 'linux-headers' 'openafs>=1.8.12.1-2')
 conflicts=('openafs-features-libafs' 'openafs<1.6.6-2')
 options=(!emptydirs)
 install=openafs-modules.install
-source=(http://openafs.org/dl/openafs/candidate/${pkgver}/${_srcname}-${pkgver}-src.tar.bz2)
-sha256sums=('b74c5721fde46d335de119761ba823e49ebe577bee7b2013032f7f8d89593758')
+source=(http://openafs.org/dl/openafs/${pkgver}/${_srcname}-${pkgver}-src.tar.bz2)
+sha256sums=('135e4064e84e35267217bb504d2d4e7055413348294c100c8fd72c8572920259')
 
 # Heuristic to determine version of installed kernel
 # You can modify this if the heuristic fails
