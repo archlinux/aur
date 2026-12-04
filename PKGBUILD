@@ -5,7 +5,7 @@
 
 pkgbase=xzram
 pkgname=('xzram' 'xzram-gui')
-pkgver=0.7.10
+pkgver=0.7.11
 pkgrel=1
 pkgdesc="Cross-distro Linux swap management (zram, swap files, sysctl tuning)"
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,7 @@ _srcname=XZram
 source=("$_srcname-$pkgver.tar.gz::https://github.com/asafelobotomy/XZram/archive/refs/tags/v$pkgver.tar.gz")
 # Pinned from the published v$pkgver tag archive (release CI: scripts/ci-aur-package.sh
 # AUR_MODE=release). Re-pin on every version bump.
-sha256sums=('5d08ba9d3e015916495f2150ef7deb571817af080f9955422e7470d4535ce434')
+sha256sums=('4bd77cba5b1d3190610bc6b4abb2d2782ed679c16e6852ff7ea20e460fa42403')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
