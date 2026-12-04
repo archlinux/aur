@@ -69,17 +69,20 @@ console.log(
 //    由哪个包处理深链，打开链接会落到随机一版。这里把注册常量与回调协议
 //    判断一起改成 kimi-code-cn，与国际版彻底分离。
 if (region === 'mainland-cn') {
-  const schemePattern = /const ([A-Za-z_$][\w$]*)=`kimi-code`;/g;
+  // 1.6.0 起声明写成 const X=`kimi-code`,Y=...（逗号续接），故终结符放宽为 ; 或 ,
+  const schemePattern = /const ([A-Za-z_$][\w$]*)=`kimi-code`(?=([;,]))/g;
   let schemePatched = 0;
   let protocolPatched = 0;
   for (const filePath of jsFiles()) {
     let source = fs.readFileSync(filePath, 'utf8');
-    const schemes = source.match(schemePattern) || [];
     const protocols = source.split('protocol===`kimi-code:`').length - 1;
-    if (schemes.length === 0 && protocols === 0) continue;
+    // 协议常量只在真正做 protocol 判定的文件里改：1.6.0 的配置模块里另有
+    // 同名常量（`managed:kimi-code` / `oauth/kimi-code` 旁边），改动会破坏配置。
+    if (protocols === 0) continue;
+    const schemes = source.match(schemePattern) || [];
     source = source.replace(
       schemePattern,
-      (_all, name) => `const ${name}=\`kimi-code-cn\`;`
+      (_all, name) => `const ${name}=\`kimi-code-cn\``
     );
     source = source
       .split('protocol===`kimi-code:`')

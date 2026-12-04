@@ -4,7 +4,7 @@
 # 应用整体安装在独立 /opt 前缀，命令名 kimi-code-cn，与国际版可并存。
 
 pkgname=kimi-code-cn-bin
-pkgver=1.5.1
+pkgver=1.6.0
 pkgrel=1
 _appname='Kimi Code'
 _prefix='/opt/kimi-code-cn'
@@ -43,8 +43,8 @@ source=(
 )
 noextract=("KimiCode-${pkgver}-linux-amd64.deb")
 sha256sums=(
-  'c9032d57c92f2fe2bc61252ca73fb62727b7d3d8a5a6aa13c534aa784e2cc1ac'
-  '0ae14e3358d32ed99d1651a0455f0c449f05de2a77f62ada6f3156886900d1e3'
+  '784c262e026657ccfa818016c3bbb5d025a0964af44f3b248d68657fd8d078b7'
+  'f6329b48ddd40580645c48e399df988f28b4d3cdc265058d021e21cd1b69692d'
   'cd3a8e58ee3e369d19b17e1bf4d6ac9bdaa490f2994a2936a17910d3a81b7ab6'
   '85d85fd09213f93b5f05b36b366fa0198015ac37b6050b4e2779c4e33fbfd8c3'
   '2c26abb1ca0208f866db6975a894570d55bd94cb08fb2f1feb183a9d98443ba8'
@@ -77,7 +77,8 @@ prepare() {
   # 确认补丁确实落到了唯一的区域判定函数上。
   grep -rqF 'return{region:`mainland-cn`,source:`env`}' "${srcdir}/asar/out"
   # 国内版使用自己的自定义协议，避免与国际版抢 kimi-code:// 的默认处理程序。
-  grep -rqF '`kimi-code-cn`;' "${srcdir}/asar/out"
+  # 1.6.0 起该常量在语句中以逗号续接，断言只比对常量本身。
+  grep -rqF '`kimi-code-cn`' "${srcdir}/asar/out"
 }
 
 package() {
