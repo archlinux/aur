@@ -1,7 +1,7 @@
 # Maintainer: Shirow MIURA <shirowmiura at gmail dot com>
 
 pkgname=deltacp
-pkgver=0.2.7
+pkgver=0.2.8
 pkgrel=1
 pkgdesc="A copy tool designed for incremental backup of block devices by utilizing reflink (CoW)"
 url="https://codeberg.org/sharow/deltacp"
@@ -15,7 +15,7 @@ optdepends=(
 )
 options=(zipman !debug)
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('c569fb8ca1fc031fc1edf0421e1c094067cf697a296b1110300b2bb4b9d01760')
+sha256sums=('92d8bb2082f2313174870252ff13377c50b36ed68650258f901b9c961afdcfcf')
 
 build() {
     cd "${srcdir}/${pkgname}"
