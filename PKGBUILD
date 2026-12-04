@@ -2,7 +2,7 @@
 
 _pkgname=eglantine
 pkgname="eglantine-daily-pgo-bin"
-pkgver=20261202
+pkgver=20261204
 _tag="daily-${pkgver}"
 pkgrel=1
 pkgdesc="The Eglantine Nintendo Switch 2 emulator binary (daily PGO build)."
@@ -33,7 +33,7 @@ source=(
   "dev.eglantine.eglantine.desktop::https://raw.githubusercontent.com/Eglantine-Community/Eglantine/nx2/dist/dev.eglantine.eglantine.desktop"
   "dev.eden_emu.eden.svg::https://raw.githubusercontent.com/Eglantine-Community/Eglantine/nx2/dist/dev.eden_emu.eden.svg"
 )
-sha256sums=('a374f6cfc6f446ed483182965478ec9089f7655fa16623cf34a1019b0fafb7a4'
+sha256sums=('377c8de72f4dce5248d7a50dbb45d1a412603a4cbde7e1ce7bfd9e62bd26756f'
             'fc112e7ab1d405045c72ea8ea748c781ab570c82016a733fbd9ccaebf43214b7'
             'cfb13fb470acc7b45bc8708ff2839c9ff85dbf711166b3009d1c3d716b3f8c5a')
 
