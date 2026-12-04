@@ -3,8 +3,8 @@
 
 pkgname=python-tianshou
 _pkg="${pkgname#python-}"
-pkgver=2.0.1
-pkgrel=2
+pkgver=2.1.0
+pkgrel=1
 pkgdesc="An elegant PyTorch deep reinforcement learning library."
 arch=('any')
 url="https://github.com/thu-ml/tianshou"
@@ -48,7 +48,7 @@ optdepends=(
 	'python-pybullet: PyBullet environments'
 	'python-pygame: Box2D and classic-control environments')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('1c4e26d5d7a388f94bb27fcb4f6e416f64c71375f18d1da7dda73e8ae202b14b')
+sha256sums=('98231a2c68aba23b669be3c4bf344053efb081f9577c590deea02913b9844953')
 
 prepare() {
 	cd "$_pkg-$pkgver"
