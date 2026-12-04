@@ -1,7 +1,7 @@
 pkgbase = r4ge-bin
 	pkgdesc = Godot reimplementation of Ridge Racer Type 4 using data from your own US disc image
 	pkgver = 1.0.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://gitlab.com/snake_p/r4ge
 	arch = x86_64
 	license = LicenseRef-R4GE-Undeclared
@@ -31,12 +31,12 @@ pkgbase = r4ge-bin
 	conflicts = r4ge
 	options = !strip
 	options = !debug
-	source = R4GE-1.0.0-20261127-883b698e-linux.zip::https://gitlab.com/api/v4/projects/88368336/packages/generic/r4ge/1.0.0-20261127-883b698e/R4GE-1.0.0-20261127-883b698e-linux.zip
-	source = https://gitlab.com/snake_p/r4ge/-/archive/stable-1.0.0-20261127-883b698e/r4ge-stable-1.0.0-20261127-883b698e.tar.gz
+	source = R4GE-1.0.0-20261203-47465e06-linux.zip::https://gitlab.com/api/v4/projects/88368336/packages/generic/r4ge/1.0.0-20261203-47465e06/R4GE-1.0.0-20261203-47465e06-linux.zip
+	source = https://gitlab.com/snake_p/r4ge/-/archive/stable-1.0.0-20261203-47465e06/r4ge-stable-1.0.0-20261203-47465e06.tar.gz
 	source = r4ge
 	source = r4ge.desktop
-	sha256sums = e8d2cca45d02290af48fb3e33ba0cac757978950ddac0ee5582c329ab8111a56
-	sha256sums = e5939f05754b5c55110452eb8abf10000028ae328f95c87fff53180ef8f033a0
+	sha256sums = 3145802eb76d8926e764ce3f3158cabda63805cfe00866a10107e4bd8e438c2c
+	sha256sums = 0e6fd09e904ff14a4315b49949d3deac28f07ce48e8bd52621cfd3ab5175ffc4
 	sha256sums = d93ebe8fb40c5e1e0074b2a3ce88aa385f2cd82bf6282be366d867ffc591d95d
 	sha256sums = 739a118edf7f58b287d002d926a6023d13ab33f9ef011944a319372338c6fab6
 
