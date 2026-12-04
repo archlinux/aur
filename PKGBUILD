@@ -1,6 +1,6 @@
 # Maintainer: Ismaïl Bahloul <i.bahloul01@gmail.com>
 pkgname=omenctl-git
-pkgver=r16.bce8b32
+pkgver=r17.b3d26ff
 pkgrel=1
 pkgdesc="Fans and power for HP OMEN laptops (fan control verified on 88D2; power/monitoring portable)"
 arch=('any')
@@ -28,7 +28,11 @@ package() {
   cd "$pkgname"
   install -Dm755 omenctl.py "$pkgdir/usr/bin/omenctl"
   install -Dm755 omenctl-run.sh "$pkgdir/usr/bin/omenctl-run.sh"
+  install -Dm755 omenctl-tui "$pkgdir/usr/bin/omenctl-tui"
   install -Dm644 omenctl.service "$pkgdir/usr/lib/systemd/system/omenctl.service"
+  install -Dm644 omenctl.desktop "$pkgdir/usr/share/applications/omenctl.desktop"
+  install -Dm644 icons/hicolor/scalable/apps/omenctl.svg \
+    "$pkgdir/usr/share/icons/hicolor/scalable/apps/omenctl.svg"
   sed -i 's|/usr/local/bin|/usr/bin|g' \
     "$pkgdir/usr/bin/omenctl-run.sh" \
     "$pkgdir/usr/lib/systemd/system/omenctl.service"
