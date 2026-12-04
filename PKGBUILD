@@ -1,6 +1,6 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=electron44-castlab-bin
-pkgver=44.10.1+wvcus
+pkgver=44.11.6+wvcus
 pkgrel=1
 pkgdesc="Electron for Content Security (ECS) is a fork of Electron created by castLabs to facilitate the use of Google's Widevine Content Decryption Module (CDM) for DRM-enabled playback within Electron"
 arch=('x86_64')
@@ -9,35 +9,38 @@ license=('MIT')
 provides=("${pkgname%-bin}=${pkgver}")
 conflicts=("${pkgname%-bin}")
 depends=(
-    'alsa-lib'
-    'gtk3'
-    'nss'
+	'alsa-lib'
+	'gtk3'
+	'nss'
 )
 optdepends=(
-    'kde-cli-tools: file deletion support (kioclient5)'
-    'pipewire: WebRTC desktop sharing under Wayland'
-    'qt6-base: enable Qt6 with --enable-features=AllowQt'
-    'gtk4: for --gtk-version=4 (GTK4 IME might work better on Wayland)'
-    'trash-cli: file deletion support (trash-put)'
-    "xdg-utils: open URLs with desktop's default (xdg-email, xdg-open)"
+	'kde-cli-tools: file deletion support (kioclient5)'
+	'pipewire: WebRTC desktop sharing under Wayland'
+	'qt6-base: enable Qt6 with --enable-features=AllowQt'
+	'gtk4: for --gtk-version=4 (GTK4 IME might work better on Wayland)'
+	'trash-cli: file deletion support (trash-put)'
+	"xdg-utils: open URLs with desktop's default (xdg-email, xdg-open)"
 )
-options=('!strip')
+options=(
+	'!strip'
+	'!debug'
+)
 noextract=("${pkgname%-bin}-${pkgver}.zip")
 source=(
-    "${pkgname%-bin}-${pkgver}.zip::${url}/releases/download/v${pkgver}/electron-v${pkgver}-linux-x64.zip"
-    "${pkgname%-bin}.sh"
+	"${pkgname%-bin}-${pkgver}.zip::${url}/releases/download/v${pkgver}/electron-v${pkgver}-linux-x64.zip"
+	"${pkgname%-bin}.sh"
 )
-sha256sums=('ee726ff1e8db21a1975b827063cb9d1f6fd024122d6ae07da4661451a00daa93'
-            'cea9f99f6d0a9a8bab239ffd2192dca3adf4f769b3123a2f366983c82d572ac9')
+sha256sums=('86229c37cdd0f020805d9ece73d568b12d62a0fdb8f568ed75c672b5ea56a2e5'
+			'cea9f99f6d0a9a8bab239ffd2192dca3adf4f769b3123a2f366983c82d572ac9')
 prepare() {
-    sed -i "s/@ELECTRON@/${pkgname%-bin}/g" "${srcdir}/${pkgname%-bin}.sh"
-    install -Dm755 -d "${srcdir}/${pkgname%-bin}"
-    bsdtar -xf "${pkgname%-bin}-${pkgver}.zip" -C "${srcdir}/${pkgname%-bin}"
-    chmod u+s "${srcdir}/${pkgname%-bin}/chrome-sandbox"
+	sed -i "s/@ELECTRON@/${pkgname%-bin}/g" "${srcdir}/${pkgname%-bin}.sh"
+	install -Dm755 -d "${srcdir}/${pkgname%-bin}"
+	bsdtar -xf "${pkgname%-bin}-${pkgver}.zip" -C "${srcdir}/${pkgname%-bin}"
+	chmod u+s "${srcdir}/${pkgname%-bin}/chrome-sandbox"
 }
 package() {
-    install -Dm755 "${srcdir}/${pkgname%-bin}.sh" "${pkgdir}/usr/bin/${pkgname%-bin}"
-    install -Dm755 -d "${pkgdir}/usr/lib"
-    cp -a "${srcdir}/${pkgname%-bin}" "${pkgdir}/usr/lib"
-    install -Dm644 "${srcdir}/${pkgname%-bin}/LICENSE"* -t "${pkgdir}/usr/share/licenses/${pkgname}"
+	install -Dm755 "${srcdir}/${pkgname%-bin}.sh" "${pkgdir}/usr/bin/${pkgname%-bin}"
+	install -Dm755 -d "${pkgdir}/usr/lib"
+	cp -a "${srcdir}/${pkgname%-bin}" "${pkgdir}/usr/lib"
+	install -Dm644 "${srcdir}/${pkgname%-bin}/LICENSE"* -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }

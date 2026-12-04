@@ -1,6 +1,6 @@
 pkgbase = electron44-castlab-bin
 	pkgdesc = Electron for Content Security (ECS) is a fork of Electron created by castLabs to facilitate the use of Google's Widevine Content Decryption Module (CDM) for DRM-enabled playback within Electron
-	pkgver = 44.10.1+wvcus
+	pkgver = 44.11.6+wvcus
 	pkgrel = 1
 	url = https://github.com/castlabs/electron-releases
 	arch = x86_64
@@ -14,13 +14,14 @@ pkgbase = electron44-castlab-bin
 	optdepends = gtk4: for --gtk-version=4 (GTK4 IME might work better on Wayland)
 	optdepends = trash-cli: file deletion support (trash-put)
 	optdepends = xdg-utils: open URLs with desktop's default (xdg-email, xdg-open)
-	provides = electron44-castlab=44.10.1+wvcus
+	provides = electron44-castlab=44.11.6+wvcus
 	conflicts = electron44-castlab
-	noextract = electron44-castlab-44.10.1+wvcus.zip
+	noextract = electron44-castlab-44.11.6+wvcus.zip
 	options = !strip
-	source = electron44-castlab-44.10.1+wvcus.zip::https://github.com/castlabs/electron-releases/releases/download/v44.10.1+wvcus/electron-v44.10.1+wvcus-linux-x64.zip
+	options = !debug
+	source = electron44-castlab-44.11.6+wvcus.zip::https://github.com/castlabs/electron-releases/releases/download/v44.11.6+wvcus/electron-v44.11.6+wvcus-linux-x64.zip
 	source = electron44-castlab.sh
-	sha256sums = ee726ff1e8db21a1975b827063cb9d1f6fd024122d6ae07da4661451a00daa93
+	sha256sums = 86229c37cdd0f020805d9ece73d568b12d62a0fdb8f568ed75c672b5ea56a2e5
 	sha256sums = cea9f99f6d0a9a8bab239ffd2192dca3adf4f769b3123a2f366983c82d572ac9
 
 pkgname = electron44-castlab-bin
