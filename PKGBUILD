@@ -4,7 +4,7 @@
 
 pkgname=lumen-icue
 _name=lumen
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="Lighting, fan and AIO LCD screen control for Corsair iCUE LINK hardware"
 arch=('x86_64')
@@ -18,7 +18,7 @@ optdepends=(
 options=('!lto')
 install=lumen-icue.install
 source=("$pkgname-$pkgver.tar.gz::https://github.com/pxSean/lumen/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('085a905f5122e8d0da68efb13d0e7a52a84f549bc6fa967ad43d123c9d7297df')
+sha256sums=('7eaa7e279fc0c5b7d6dea5588f71d7c2ae57d8632d0639d73e3ff14c9d9227ee')
 
 prepare() {
   cd "$_name-$pkgver"

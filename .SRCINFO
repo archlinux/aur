@@ -1,6 +1,6 @@
 pkgbase = lumen-icue
 	pkgdesc = Lighting, fan and AIO LCD screen control for Corsair iCUE LINK hardware
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/pxSean/lumen
 	install = lumen-icue.install
@@ -12,7 +12,7 @@ pkgbase = lumen-icue
 	depends = xdg-terminal-exec
 	optdepends = nvidia-utils: GPU readings on NVIDIA cards with the proprietary driver
 	options = !lto
-	source = lumen-icue-0.2.0.tar.gz::https://github.com/pxSean/lumen/archive/refs/tags/v0.2.0.tar.gz
-	sha256sums = 085a905f5122e8d0da68efb13d0e7a52a84f549bc6fa967ad43d123c9d7297df
+	source = lumen-icue-0.2.1.tar.gz::https://github.com/pxSean/lumen/archive/refs/tags/v0.2.1.tar.gz
+	sha256sums = 7eaa7e279fc0c5b7d6dea5588f71d7c2ae57d8632d0639d73e3ff14c9d9227ee
 
 pkgname = lumen-icue
