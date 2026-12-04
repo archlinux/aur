@@ -46,11 +46,10 @@ options=(!debug)
 build() {
     cd "$srcdir/koboldcpp-$pkgver"
     
-    # Mirroring /etc/profile.d/cuda.sh for when cuda is newly install and has not been source yet.
+    # Mirroring /etc/profile.d/cuda.sh for when cuda is newly install and has not been sourced yet.
     export CUDA_PATH='/opt/cuda'
     export PATH="$PATH:/opt/cuda/bin"
     export NVCC_CCBIN='/usr/bin/g++'
-
 
     make LLAMA_VULKAN=1 LLAMA_USE_BUNDLED_GLSLC=0 LLAMA_ADD_CONDA_PATHS=0 LLAMA_CUBLAS=1 LLAMA_ARCHES_CU13=1
 }
