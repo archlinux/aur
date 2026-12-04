@@ -1,0 +1,23 @@
+pkgbase = python-readcon-db
+	pkgdesc = Mmap CON corpus store (LMDB/Heed) with xxHash exact match
+	pkgver = 0.2.5
+	pkgrel = 1
+	url = https://github.com/lode-org/readcon-db
+	arch = x86_64
+	license = MIT
+	makedepends = cmake
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-maturin
+	makedepends = python-wheel
+	makedepends = rust
+	depends = python
+	depends = python-readcon>=0.23
+	depends = python-readcon<0.24
+	options = !debug
+	options = !strip
+	options = !lto
+	source = https://files.pythonhosted.org/packages/eb/75/5aa0dd1403da1786356641efc1c37a173d45e21b3992caed8e1ba9cab179/readcon_db-0.2.5.tar.gz
+	sha256sums = e30a43822f9edebe85553fc955ed16da111b25f4a56bda430163ce617ffc5c6b
+
+pkgname = python-readcon-db
