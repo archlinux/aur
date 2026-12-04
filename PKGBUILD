@@ -17,7 +17,7 @@ provides=('soroi-burrow')
 conflicts=('soroi-burrow' 'burrow')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('9820be006e9bcec4b95219ecd22f668b36d0d2d06b963c395236ceb46dd54c51')
+sha256sums_x86_64=('88ef015e3bc82e29159aa726b6b3cdfc3db8be5985e3ed8f9da17d9582de411b')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"

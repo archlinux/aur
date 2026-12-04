@@ -24,6 +24,6 @@ pkgbase = soroi-burrow-bin
 	conflicts = burrow
 	options = !debug
 	source_x86_64 = burrow-0.3.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/burrow-v0.3.0/burrow-v0.3.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 9820be006e9bcec4b95219ecd22f668b36d0d2d06b963c395236ceb46dd54c51
+	sha256sums_x86_64 = 88ef015e3bc82e29159aa726b6b3cdfc3db8be5985e3ed8f9da17d9582de411b
 
 pkgname = soroi-burrow-bin
