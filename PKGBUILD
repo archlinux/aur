@@ -1,5 +1,5 @@
 pkgname=pipixiv-bin
-pkgver=2.7.0
+pkgver=2.8.0
 pkgrel=1
 pkgdesc="一个使用Compose Multiplatform开发的第三方Pixiv客户端，支持国内直连"
 arch=('x86_64')
@@ -8,7 +8,7 @@ license=('MIT')
 options=(!debug)
 depends=('glibc' 'gcc-libs' 'glib2' 'gtk3' 'libx11' 'libxcb' 'freetype2' 'fontconfig' 'mesa-utils')
 source=("https://github.com/darriousliu/PiPixiv/releases/download/v$pkgver/PiPixiv-v$pkgver-linux-x86_64.tar.gz")
-sha256sums=('d5ff02d5c2a2275d3158c70d35b7170dea3ff82e05598c22cf0cccda12864014')
+sha256sums=('3a363e08a3f7fc9b1b55d8dd38b6d97cfb345fea4342c2546ddc0bfd6beff688')
 
 package() {
   cd "$srcdir"
