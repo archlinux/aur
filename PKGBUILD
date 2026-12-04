@@ -3,7 +3,7 @@
 # MinerU is a pure-Python document parser. This -git package builds from the
 # pinned upstream release tag; the tag determines the commit, so no separate
 # _commit variable is needed. GPU acceleration is deliberately NOT baked into
-# mineru itself: use an external vLLM server (see GFX90A-USAGE.md).
+# mineru itself: use an external vLLM server (see gfx90a-mineru-usage.md).
 pkgname=mineru-rocm-gfx90a-git
 _pkgname=MinerU
 _tag=mineru-4.2.3-released
@@ -17,7 +17,9 @@ depends=(
   'python>=3.11'
   'python-docvortex'
   'python-mineru-vl-utils'
-  'python-json-repair'
+  # -bin variant: the plain python-json-repair name on AUR is an unbuildable
+  # orphan (adoption pending); python-json-repair-bin provides it.
+  'python-json-repair-bin'
   'python-fastapi-offline'
   'python-click'
   'python-loguru'
@@ -59,6 +61,14 @@ depends=(
   'python-sympy'
   'python-psutil'
   'python-safetensors'
+  # The parse server (mineru.parser.api_server) imports transformers
+  # directly for the VLM processor path; transformers 5.x additionally
+  # requires the HF kernels library when its hub-kernels integration
+  # resolves enabled. The runtime sets USE_HUB_KERNELS=0 on this network
+  # (huggingface.co unreachable), but keep the library declared so the
+  # version check never blocks startup.
+  'python-transformers'
+  'python-kernels'
 )
 optdepends=(
   'python-vllm-rocm-aiter-gfx90a-git: gfx90a-patched vLLM from source, local VLM engine'
@@ -66,7 +76,7 @@ optdepends=(
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel' 'git')
 source=(
   "mineru-${pkgver}.tar.gz::https://github.com/opendatalab/MinerU/archive/refs/tags/${_tag}.tar.gz"
-  GFX90A-USAGE.md
+  gfx90a-mineru-usage.md
 )
 sha512sums=(
   'e2f0354b5247481af8dc49aafaa5e592fe10f3e1155d9199dbf394eb31742e065bd911f9dc76f80fe9afb24d5273855f40c0816263b1c66ced80fb5bc3e79f5c'
@@ -86,6 +96,6 @@ package() {
   install -Dm644 LICENSE.md "$pkgdir/usr/share/licenses/$pkgname/LICENSE.md"
 
   # gfx90a usage notes (install, local vLLM, version-compat warning).
-  install -Dm644 "$srcdir/GFX90A-USAGE.md" \
-    "$pkgdir/usr/share/doc/$pkgname/GFX90A-USAGE.md"
+  install -Dm644 "$srcdir/gfx90a-mineru-usage.md" \
+    "$pkgdir/usr/share/doc/$pkgname/gfx90a-mineru-usage.md"
 }

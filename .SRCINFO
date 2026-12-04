@@ -13,7 +13,7 @@ pkgbase = mineru-rocm-gfx90a-git
 	depends = python>=3.11
 	depends = python-docvortex
 	depends = python-mineru-vl-utils
-	depends = python-json-repair
+	depends = python-json-repair-bin
 	depends = python-fastapi-offline
 	depends = python-click
 	depends = python-loguru
@@ -52,9 +52,11 @@ pkgbase = mineru-rocm-gfx90a-git
 	depends = python-sympy
 	depends = python-psutil
 	depends = python-safetensors
+	depends = python-transformers
+	depends = python-kernels
 	optdepends = python-vllm-rocm-aiter-gfx90a-git: gfx90a-patched vLLM from source, local VLM engine
 	source = mineru-4.2.3.tar.gz::https://github.com/opendatalab/MinerU/archive/refs/tags/mineru-4.2.3-released.tar.gz
-	source = GFX90A-USAGE.md
+	source = gfx90a-mineru-usage.md
 	sha512sums = e2f0354b5247481af8dc49aafaa5e592fe10f3e1155d9199dbf394eb31742e065bd911f9dc76f80fe9afb24d5273855f40c0816263b1c66ced80fb5bc3e79f5c
 	sha512sums = SKIP
 
