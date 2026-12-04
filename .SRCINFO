@@ -1,0 +1,18 @@
+pkgbase = ttyfx
+	pkgdesc = Animated terminal fire, matrix rain, and more
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://crates.io/crates/ttyfx
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = rust
+	depends = glibc
+	depends = gcc-libs
+	depends = android-tools
+	provides = ttyfx
+	conflicts = ttyfx
+	source = ttyfx-0.2.0.crate::https://crates.io/api/v1/crates/ttyfx/0.2.0/download
+	sha256sums = 5a2cdb5767027472c48cd5d5d0c13d242d1fd8ee8365d65c3d0143b22a783fe0
+
+pkgname = ttyfx
