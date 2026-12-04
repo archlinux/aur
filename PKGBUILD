@@ -7,7 +7,7 @@ pkgname="mbtiles"
 pkgdesc="Examine, copy, validate vector tile sets"
 url="https://maplibre.org/martin/mbtiles.html"
 
-pkgver=0.24.1
+pkgver=0.24.2
 pkgrel=1
 
 _pkgbase=martin
@@ -34,7 +34,7 @@ source=(
     "${pkgname}-${pkgver}-LICENSE-MIT::https://github.com/${_git_organisation}/${_pkgbase}/raw/refs/tags/${_tag}/LICENSE-MIT"
 )
 b2sums=(
-    "d006dd227351c00c6922bafb71165c2c9b5181ce7f80e3fb84b4b959faa29ac8c99ad480575915b623a140e1120d1c812b55f3c77611b208bb05d9ea0ecfcbce"
+    "b2bfbfa74ec78c94d83ccc694a15eab4f3a25bee2101a6f9afc64c0d2c31c2cd687ec0ddc30e669c43b60f21eb0d36538f06e75124de2502ee94a0f8f0446beb"
     "cb5ba44d3653218aa76bc8b1d7c1d26b3a72dd35da7490d430a5dda727e9750015c28206d8d7e7c29701dd0c3d24198ff159f2566aff72f9f6edb1f493c0a968"
     "fc19c34e958648930a8d8cc56542ffd8eabdea36954d61e9e2f8c6b7f48bef66a61233c5097a5b4f40b79321bfb16b8ef445de0460af115413f7fd3dea825bc9"
 )
