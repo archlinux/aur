@@ -1,0 +1,17 @@
+pkgbase = tplink-plug-exporter-bin
+	pkgdesc = TP-Link Smart Plug Prometheus Exporter
+	pkgver = 0.5.0
+	pkgrel = 1
+	url = https://github.com/fffonion/tplink-plug-exporter
+	arch = x86_64
+	arch = aarch64
+	license = BSD-2-Clause
+	provides = tplink-plug-exporter
+	conflicts = tplink-plug-exporter
+	options = !debug
+	source_x86_64 = tplink-plug-exporter-bin-0.5.0-x86_64.tar.gz::https://github.com/fffonion/tplink-plug-exporter/releases/download/v0.5.0/tplink-plug-exporter_0.5.0_linux_x86_64.tar.gz
+	sha256sums_x86_64 = 88c69f8242ca7e426f8948b8ac59052654d9c8f3108d622429d3a594a504588e
+	source_aarch64 = tplink-plug-exporter-bin-0.5.0-aarch64.tar.gz::https://github.com/fffonion/tplink-plug-exporter/releases/download/v0.5.0/tplink-plug-exporter_0.5.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 1fb7efe4345886f10e0c8c88eab7a3f81d1909d7a63d4ead4d3a9007233bc813
+
+pkgname = tplink-plug-exporter-bin
