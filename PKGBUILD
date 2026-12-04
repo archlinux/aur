@@ -40,6 +40,7 @@ depends=(
     'nlohmann-json'
     'pugixml'
     'zstd'
+    'miniz'
     'libpipewire'
     'alsa-lib'
     'tbb'
