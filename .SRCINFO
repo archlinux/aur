@@ -1,6 +1,6 @@
 pkgbase = agentero-bin
 	pkgdesc = Local-first research workspace (official desktop binary)
-	pkgver = 0.19.3
+	pkgver = 0.19.4
 	pkgrel = 1
 	url = https://github.com/poco-ai/Agentero
 	arch = x86_64
@@ -16,13 +16,13 @@ pkgbase = agentero-bin
 	depends = libsoup3
 	optdepends = nodejs: run Node-based agent adapters
 	optdepends = openssh: remote agent connections
-	provides = agentero=0.19.3
+	provides = agentero=0.19.4
 	conflicts = agentero
 	options = !strip
 	options = !debug
-	source = https://github.com/poco-ai/Agentero/releases/download/v0.19.3/Agentero_0.19.3_amd64.deb
-	source = LICENSE-0.19.3::https://github.com/poco-ai/Agentero/raw/refs/tags/v0.19.3/LICENSE
-	sha256sums = c7acb5b1723b3077c680d784d329d08324190248709f6f70c90b0bd7945c1c53
+	source = https://github.com/poco-ai/Agentero/releases/download/v0.19.4/Agentero_0.19.4_amd64.deb
+	source = LICENSE-0.19.4::https://github.com/poco-ai/Agentero/raw/refs/tags/v0.19.4/LICENSE
+	sha256sums = d9b4a27a0e644b2cf6b7dffea166a6d7fe51104ed3ba3e3d7051a453b51f0f2e
 	sha256sums = f2b7f0cc6fb11f63654ac171d46640de6a8f63407a1a9fa77181a5c43a841fcf
 
 pkgname = agentero-bin
