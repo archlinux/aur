@@ -1,0 +1,27 @@
+pkgbase = plaintext-desktop-bin
+	pkgdesc = Password manager that encrypts your vaults on your devices before any server sees them
+	pkgver = 0.1.4_test.194
+	pkgrel = 1
+	url = https://getplaintext.org
+	arch = x86_64
+	license = MIT
+	depends = gtk4
+	depends = libadwaita
+	depends = glib2
+	depends = cairo
+	depends = pango
+	depends = libgcc
+	depends = glibc
+	depends = hicolor-icon-theme
+	optdepends = fprintd: fingerprint unlock
+	optdepends = gnome-keyring: keeps the Secret Key, and fingerprint unlock, in a Secret Service
+	optdepends = kwallet: keeps the Secret Key, and fingerprint unlock, in a Secret Service on KDE
+	optdepends = howdy: face unlock, which asks polkit
+	provides = plaintext-desktop
+	conflicts = plaintext-desktop
+	options = !debug
+	options = !strip
+	source_x86_64 = plaintext-linux-0.1.4-test.194-1-x86_64.tar.gz::https://github.com/backmeupplz/plaintext/releases/download/apps-0.1.4-test.194/plaintext-linux-0.1.4-test.194-x86_64.tar.gz
+	sha256sums_x86_64 = 2f5575653538c02e61ae1f2fd80dd1f7b0bd343e74226f6cc426b358f475a7d8
+
+pkgname = plaintext-desktop-bin
