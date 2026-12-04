@@ -1,7 +1,7 @@
 # Maintainer: YummierGravy
 
 pkgname=teamcity-cli-git
-pkgver=1.6.0.r1.g4ef45b2
+pkgver=1.9.1.r3.ga02ad6f
 pkgrel=1
 pkgdesc='Command-line interface for JetBrains TeamCity (git version)'
 arch=('x86_64' 'aarch64')
