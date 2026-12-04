@@ -1,0 +1,24 @@
+pkgbase = uni-pkg-git
+	pkgdesc = UNI: one engine for native package managers and extra sources, with a command line, a catalogue, add-ons and widgets
+	pkgver = 0.8.2
+	pkgrel = 1
+	url = https://github.com/tak0dan/UNI-pkg-manager
+	arch = any
+	license = GPL-3.0-or-later
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = python-rapidfuzz
+	depends = python-rich
+	depends = polkit
+	depends = libarchive
+	optdepends = sunshine-store: the store on top of UNI, as a window and in the terminal
+	provides = uni-pkg=0.8.2
+	conflicts = uni-pkg
+	source = uni-pkg-git::git+https://github.com/tak0dan/UNI-pkg-manager
+	sha256sums = SKIP
+
+pkgname = uni-pkg-git
