@@ -1,13 +1,13 @@
 pkgbase = rutorrent-theme-dracula
 	pkgdesc = Dracula dark theme for ruTorrent
-	pkgver = 0.4.1
+	pkgver = 0.4.2
 	pkgrel = 1
 	url = https://github.com/dracula/rutorrent
 	arch = any
 	license = MIT
 	checkdepends = nodejs
 	depends = rutorrent
-	source = rutorrent-theme-dracula-0.4.1.tar.gz::https://github.com/dracula/rutorrent/archive/refs/tags/v0.4.1.tar.gz
-	sha256sums = 0efc5ed6c13f9528f5151b464b2dc706752cf5291ea950431dac194b2bac5e63
+	source = rutorrent-theme-dracula-0.4.2.tar.gz::https://github.com/dracula/rutorrent/archive/refs/tags/v0.4.2.tar.gz
+	sha256sums = 12479c8cf986a752dfad61d139331b96b79678600d78f9c2e7342204af402eb3
 
 pkgname = rutorrent-theme-dracula
