@@ -1,7 +1,7 @@
 # Maintainer: Sheikh Limon <sheikhlimon404@gmail.com>
 
 pkgname=goose-desktop
-pkgver=1.61.1
+pkgver=1.62.0
 pkgrel=1
 pkgdesc="Goose Desktop (built from source) - an open source, extensible AI agent that goes beyond code suggestions - install, execute, edit, and test with any LLM"
 arch=("x86_64")
@@ -39,7 +39,7 @@ options=("!lto" "!debug")
 source=(
   "${pkgname}-${pkgver}.tar.gz::https://github.com/aaif-goose/goose/archive/refs/tags/v${pkgver}.tar.gz"
 )
-b2sums=('cf1c07e0776703e9c3cbd844d194b2abd769bbee5e71a94d86a780c3cf0cdd4d425fe0bdca2e80ab9bd03209a46e3c78a8b04b7bd8bbda18ca68055f008a17c7')
+b2sums=('2ba21d4c6432082b4b267e15f9ec54ff13c1fe131fed9423f2ab0c8df633064ce0e5b25c928af5a325cc3dedcc84fc9fa3852b1a1603ecb88260536f3f948b92')
 conflicts=("goose-desktop-bin")
 provides=("goose-desktop")
 
