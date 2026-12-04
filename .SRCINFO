@@ -1,0 +1,16 @@
+pkgbase = memtemp-git
+	pkgdesc = A btop-style Linux system monitor TUI with dedicated dashboards
+	pkgver = r5.897144c
+	pkgrel = 1
+	url = https://github.com/Real-Yash/memtemp
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	makedepends = git
+	depends = gcc-libs
+	provides = memtemp
+	conflicts = memtemp
+	source = git+https://github.com/Real-Yash/memtemp.git
+	sha256sums = SKIP
+
+pkgname = memtemp-git
