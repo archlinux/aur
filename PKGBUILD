@@ -28,7 +28,24 @@ package() {
   local ui
   ui="$(find "$srcdir" -maxdepth 4 -type f -name 'twilight-ui' -perm -u+x -print -quit)"
   if [ -n "$ui" ]; then install -Dm755 "$ui" "$pkgdir/usr/bin/twilight-ui"; fi
-  install -Dm644 "$srcdir/logo.png" "$pkgdir/usr/share/icons/hicolor/512x512/apps/twilightmc.png"
+  install -Dm644 "/logo.png" "/usr/share/icons/hicolor/512x512/apps/twilightmc.png"
+  install -dm755 "/usr/share/applications"
+  cat > "/usr/share/applications/twilightmc.desktop" <<'DESKTOP'
+[Desktop Entry]
+Type=Application
+Name=TwilightMC
+GenericName=Minecraft Launcher
+Comment=TwilightMC launcher
+Exec=twilight-ui
+TryExec=twilight-ui
+Icon=twilightmc
+Categories=Game;PackageManager;
+Terminal=false
+StartupNotify=true
+StartupWMClass=twilight-ui
+Keywords=Minecraft;Launcher;Mods;
+DESKTOP
+  chmod 644 "/usr/share/applications/twilightmc.desktop"
   install -Dm644 "$srcdir/logo.png" "$pkgdir/usr/share/pixmaps/twilightmc.png"
   local readme lic
   readme="$(find "$srcdir" -maxdepth 4 -type f -name 'README.md' -print -quit)"
