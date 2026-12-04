@@ -1,66 +1,59 @@
-# Maintainer: Ulysses R. Ribeiro <ulyssesrr@gmail.com>
+# Maintainer: Wolfgang Popp <mail@wolfgang-popp.de>
+# Contributor: Ulysses R. Ribeiro <ulyssesrr@gmail.com>
 
 pkgname=llama-cpp-rocm-git
-pkgver=r1110.423db74
+pkgver=r12998.16daf82ee2
 pkgrel=1
-pkgdesc="Port of Facebook's LLaMA model in C/C++ (with ROCm) (PR#1087)"
-arch=('x86_64')
-url="https://github.com/ggerganov/llama.cpp"
-_reponame="llama.cpp"
-license=("MIT")
-depends=('hipblas')
-makedepends=('git' 'rocm-llvm')
-conflicts=('llama.cpp' 'llama-cpp')
-provides=('llama.cpp' 'llama-cpp')
-source=("$_reponame::git+${url}")
-sha256sums=('SKIP')
+pkgdesc='LLM inference in C/C++'
+arch=(x86_64)
+url=https://github.com/ggml-org/llama.cpp
+license=(MIT)
+depends=(
+  glibc
+  libgcc
+  libstdc++
+  openssl
+  hipblas
+)
+conflicts=(llama-cpp)
+provides=(llama-cpp)
+replaces=(
+  llama-cpp-rocm
+  llama-cpp-vulkan
+)
+makedepends=(
+  cmake
+  git
+  ninja
+)
+source=("$pkgname::git+https://github.com/ggml-org/llama.cpp.git")
+b2sums=('SKIP')
 
-prepare() {
-  cd "$srcdir/$_reponame"
-  git fetch origin pull/1087/head:hipblas
-  git checkout hipblas
-}
-
-pkgver() {
-  cd "$srcdir/$_reponame"
-  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+pkgver(){
+  cd "$pkgname"
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
 build() {
-  cd "$srcdir/$_reponame"
-  
-  # Compile source code for supported GPU archs in parallel
-  export HIPCC_COMPILE_FLAGS_APPEND="-parallel-jobs=$(nproc)"
-  export HIPCC_LINK_FLAGS_APPEND="-parallel-jobs=$(nproc)"
-  # -fcf-protection is not supported by HIP, see
-  # https://rocm.docs.amd.com/en/latest/reference/rocmcc/rocmcc.html#support-status-of-other-clang-options
-  PATH="/opt/rocm/llvm/bin:/opt/rocm/bin:${PATH}" \
-  CXXFLAGS="${CXXFLAGS} -fcf-protection=none" \
-
-  export CC=/opt/rocm/llvm/bin/clang
-  export CXX=/opt/rocm/llvm/bin/clang++
-  
-  cmake -B ./build \
-    -Wno-dev \
-    -S . \
-    -DCMAKE_INSTALL_PREFIX="${pkgdir}/usr" \
-    -DCMAKE_BUILD_TYPE=Release \
-    -DLLAMA_HIPBLAS=ON \
-    -DAMDGPU_TARGETS="$(/opt/rocm/llvm/bin/amdgpu-arch)"
-
-  cmake --build ./build
+  cd "$pkgname"
+  HIPCXX="$(hipconfig -l)/clang" HIP_PATH="$(hipconfig -R)" \
+    cmake -S . -B build \
+        -DGGML_HIP=ON \
+        -DGPU_TARGETS="$(/opt/rocm/llvm/bin/amdgpu-arch)" \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DLLAMA_BUILD_APP=OFF \
+        -DLLAMA_BUILD_SERVER=ON \
+        # Switch to ON to build the Web UI
+        -DLLAMA_BUILD_UI=OFF \
+        -DLLAMA_BUILD_EXAMPLES=OFF \
+        -DLLAMA_BUILD_TESTS=OFF \
+    && cmake --build build
 }
 
 package() {
-  cd "$srcdir/$_reponame"
-
-  cmake --install ./build
-
-  cd "${pkgdir}/usr/bin/"
-  for filename in *; do
-    mv "$filename" "$_reponame-${filename}"
-  done
-  
-  mv "${pkgdir}/usr/bin/$_reponame-main" \
-    "${pkgdir}/usr/bin/$_reponame"
+  cd "$pkgname"
+  DESTDIR="${pkgdir}" cmake --install build
+  install -Dm 644 LICENSE -t "${pkgdir}"/usr/share/licenses/${pkgname}
 }
+
