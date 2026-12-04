@@ -1,6 +1,6 @@
 pkgbase = brum
 	pkgdesc = Multi-Pane Web Environment (File Commander/Manager) - By Woofson
-	pkgver = 1.25.1
+	pkgver = 1.26.0
 	pkgrel = 1
 	url = https://github.com/Woofson/brum
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = brum
 	depends = ca-certificates
 	optdepends = proton-drive-cli-bin: Proton Drive (Brum can also install it in Settings)
 	options = !lto
-	source = brum-1.25.1.tar.gz::https://github.com/Woofson/brum/archive/refs/tags/v1.25.1.tar.gz
-	sha256sums = 1fa4d879f2e7ca4851adfa7cd6a96399e86f694162b3586ee5b6c1934f804016
+	source = brum-1.26.0.tar.gz::https://github.com/Woofson/brum/archive/refs/tags/v1.26.0.tar.gz
+	sha256sums = dd99d8013b265c532d11a7becdd45d3983e37a3ff2efa8e8b0f77f173376e0a1
 
 pkgname = brum
