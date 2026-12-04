@@ -3,7 +3,7 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=uqbit-bin
-pkgver=0.7.1
+pkgver=0.7.2
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/uqbit'
@@ -11,14 +11,14 @@ pkgdesc='uQ'\''s torrent app: a Qt Quick front-end for qBittorrent-nox that foll
 license=('GPL-3.0-or-later')
 depends=('qbittorrent-nox' 'qt6-base' 'qt6-declarative' 'qt6-svg' 'glibc' 'gcc-libs' 'zlib' 'hicolor-icon-theme')
 optdepends=('qt6-wayland: run natively on Wayland' 'oysterav: scan finished downloads for viruses' 'clamav: scan finished downloads when oysterAV is not installed' 'python: search through search plugins' 'networkmanager: find the VPN for the kill switch (else by interface name)' 'uq: Torrents page in uQ Settings, bar icon and quick settings tile')
-provides=('uqbit=0.7.1')
+provides=('uqbit=0.7.2')
 conflicts=('uqbit' 'uq<0.3.41')
 options=('!strip' '!debug')
-source=('uqbit-0.7.1-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqbit/releases/download/v0.7.1/uqbit-0.7.1-1-x86_64.pkg.tar.zst')
-noextract=('uqbit-0.7.1-1-x86_64.pkg.tar.zst')
-sha256sums=('2e75d7717d75289dc999924829cfa12ae3e5529d9479f4e4310e384d64184c5f')
+source=('uqbit-0.7.2-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqbit/releases/download/v0.7.2/uqbit-0.7.2-1-x86_64.pkg.tar.zst')
+noextract=('uqbit-0.7.2-1-x86_64.pkg.tar.zst')
+sha256sums=('8e37852c580b9eb99f5a585effd7b6b80973bb29d4c0fe464361161db037d594')
 
 package() {
-    bsdtar -xpf "$srcdir/uqbit-0.7.1-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
+    bsdtar -xpf "$srcdir/uqbit-0.7.2-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
         --exclude .MTREE --exclude .INSTALL --exclude .CHANGELOG
 }
