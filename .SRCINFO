@@ -1,0 +1,16 @@
+pkgbase = rsrc-bin
+	pkgdesc = Tool for embedding .ico & manifest resources in Go programs for Windows
+	pkgver = 0.10.2
+	pkgrel = 1
+	url = https://github.com/akavel/rsrc
+	arch = x86_64
+	license = MIT
+	provides = rsrc
+	conflicts = rsrc
+	options = !debug
+	source = rsrc-bin-0.10.2-LICENSE::https://raw.githubusercontent.com/akavel/rsrc/v0.10.2/LICENSE.txt
+	sha256sums = 0c2f900f9fed482de306f8e66fc2f2d1cf52e0e49218237bdcde6f68fad228e6
+	source_x86_64 = rsrc-bin-0.10.2-x86_64::https://github.com/akavel/rsrc/releases/download/v0.10.2/rsrc_linux_amd64
+	sha256sums_x86_64 = ea59e9354a8e2adabebb3a46389324df63f48fc3a575e4cfdc7cee753e8cdd28
+
+pkgname = rsrc-bin
