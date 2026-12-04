@@ -18,15 +18,17 @@
 # See DISCLAIMER and port.sh for the conversion steps.
 
 pkgname=workbuddy-agent
-_pkgver=5.11.3.43806934
-_build=ecace0f7
-_hostver=5.11.6.44396970
-_hostbuild=0f347fd9
+_pkgver=5.12.3.45538627
+_build=ecf7b820
+_hostver=5.11.8.45417984
+_hostbuild=2cb2a2cb
 _electron=37.10.3
-_sandbox=5.13.3
+_sandbox=5.13.11
 _harness=0.2.0-beta.16
+# 载荷声明的 Node 版本；官方 deb 运行时尚未跟上时用它替换运行时 node。
+_nodever=22.23.4
 pkgver=${_pkgver}_${_build}
-pkgrel=3
+pkgrel=1
 pkgdesc="腾讯云代码助手推出的 AI Agent 办公工具"
 arch=('x86_64' 'aarch64')
 url="https://www.workbuddy.cn/app"
@@ -72,12 +74,14 @@ source_x86_64=(
   "WorkBuddy-linux-x64-deb-${_hostver}-${_hostbuild}.deb::https://download.codebuddy.cn/workbuddy/saas/linux-x64-deb/WorkBuddy-linux-x64-deb-${_hostver}-${_hostbuild}.deb"
   "sandbox-cli-linux-x64-${_sandbox}.tgz::https://registry.npmjs.org/@tencent-ai/sandbox-cli-linux-x64/-/sandbox-cli-linux-x64-${_sandbox}.tgz"
   "agent-harness-linux-x64-${_harness}.tgz::https://registry.npmjs.org/@tencent-ai/agent-harness-linux-x64/-/agent-harness-linux-x64-${_harness}.tgz"
+  "node-v${_nodever}-linux-x64.tar.xz::https://nodejs.org/dist/v${_nodever}/node-v${_nodever}-linux-x64.tar.xz"
 )
 source_aarch64=(
   "${_win_archive}::${_win_url}"
   "WorkBuddy-linux-arm64-deb-${_hostver}-${_hostbuild}.deb::https://download.codebuddy.cn/workbuddy/saas/linux-arm64-deb/WorkBuddy-linux-arm64-deb-${_hostver}-${_hostbuild}.deb"
   "sandbox-cli-linux-arm64-${_sandbox}.tgz::https://registry.npmjs.org/@tencent-ai/sandbox-cli-linux-arm64/-/sandbox-cli-linux-arm64-${_sandbox}.tgz"
   "agent-harness-linux-arm64-${_harness}.tgz::https://registry.npmjs.org/@tencent-ai/agent-harness-linux-arm64/-/agent-harness-linux-arm64-${_harness}.tgz"
+  "node-v${_nodever}-linux-arm64.tar.xz::https://nodejs.org/dist/v${_nodever}/node-v${_nodever}-linux-arm64.tar.xz"
 )
 noextract=(
   "${_win_archive}"
@@ -87,10 +91,12 @@ noextract=(
   "sandbox-cli-linux-arm64-${_sandbox}.tgz"
   "agent-harness-linux-x64-${_harness}.tgz"
   "agent-harness-linux-arm64-${_harness}.tgz"
+  "node-v${_nodever}-linux-x64.tar.xz"
+  "node-v${_nodever}-linux-arm64.tar.xz"
 )
 sha256sums=(
-  'd6a32df9856295649310535edfce2c09c9d0a49bbaed446a5bd1e9c6dc5eec8b'  # port.sh
-  '3f27f7ab421d88f374470b6f97b9e9eb6d67425ac27ddc7d05c4ca304f63bfd4'  # asar.cjs
+  '66575261903954ffac5e7b0f7e3c331c4cfcd266e81bb825e7af1ff264131c1a'  # port.sh
+  'ca8662605d323ad64d32fe90a907fa5803eed0e02687c14e7262c4ad467f51dc'  # asar.cjs
   'ff5bf13b8a9bdecd3113988b2b908a454d9bf6d8dbd074eff4128f696b875588'  # patch.cjs
   '08679e5b3425f9d60ba1a27e4478845293aba0722cdd0c33b604be35c79d026a'  # verify-native.cjs
   'b84bfec17cf7eb6478567b292e907faf454327a0509f6993996e5aaa87eda119'  # WorkBuddy.desktop
@@ -106,16 +112,18 @@ sha256sums=(
   'f460d3c646720cf0cab795f4521a59107eb8b917c4ee64fa20335ac5c0d77535'  # DISCLAIMER
 )
 sha256sums_x86_64=(
-  '3a691c7379a2245a60fa52b646d9dfaddc39fff6c0eaeeb90e41c0f10a1787e8'
-  '2eefe5e1e777bc8412b8bfe60b9acb4ccba20595a8a4eedaf120119e3a156de8'
-  '60af8626e5eea884e704f97d25c12b5034863d96e5611cc2b70cfa58dfe131db'
+  '3e044088f4bea1299ae93921d57bbb498ad0f432786f4aeacb1bbe0c6a4a125a'
+  '916d1a8e08f33b0b6376d6fe99d30fe3e15ba680a03f7ebe50237ee8d7576a22'
+  'faec0c15496165d53ddff2e6b25cff4f0475ba8ac1ca8a37c52ebdb17050eacb'
   '834fe6f1a07cecc42ffbd8ef263cc9a1eb08c515457ab1ca0121917cbb88ebe9'
+  '1805bcd35e6815559bd2eb97db438d3fdb0eb3a5e6a977b7c1badca76337e9ce'
 )
 sha256sums_aarch64=(
-  '3a691c7379a2245a60fa52b646d9dfaddc39fff6c0eaeeb90e41c0f10a1787e8'
-  'd0785c00574c11914b9102936239d4cd29d5faaed8ec480f78cf33c1d0f2e9fd'
-  'fa0677d69b65569ede64cc40843a9c0c58bedcc8344967cb164c84a7f8f7f814'
+  '3e044088f4bea1299ae93921d57bbb498ad0f432786f4aeacb1bbe0c6a4a125a'
+  '1981b6665fcc1d1a356c438c54236c1d0e4559b40f5430da48da166e74113e3a'
+  '2393f87f0b7aa4f5bfeaab6e48f36898b41f0029b8aba97b43df94267c3f4995'
   '6651fa80faac30d822a9ee3e44f342db26f381110c5da5ef3b931eb8c7d4e704'
+  '6287aa46b6c375d816e63ae66d024fbbfd70404825aabdfdf898a970871d2f4b'
 )
 
 options=(!strip !debug)
@@ -142,6 +150,7 @@ build() {
   esac
 
   export WIN_ZIP="${srcdir}/${_win_archive}"
+  export NODE_TARBALL="${srcdir}/node-v${_nodever}-linux-${machine}.tar.xz"
   export MACHINE="${machine}"
   export EXPECTED_ELECTRON="${_electron}"
   export EXPECTED_SANDBOX="${_sandbox}"
