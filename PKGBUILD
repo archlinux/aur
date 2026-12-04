@@ -1,6 +1,6 @@
 # Maintainer: Razvan Cojocaru <razvanc@mailbox.org>
 pkgname=easy-dbuspp
-pkgver=0.3.0
+pkgver=0.3.4
 pkgrel=1
 pkgdesc='Modern C++ D-Bus wrapper library that abstracts away the D-Bus machinery'
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('glib2' 'gcc-libs')
 makedepends=('meson' 'gcc')
 checkdepends=('dbus')
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/easy-dbuspp-$pkgver.tar.xz")
-sha256sums=('5daa094d3c7b1da9099df325b11838ed60287f56b84b83a25ccadb4eb6d1d0a3')
+sha256sums=('e834a96cba5699a525b3438c9a7fd79cfc9279b24ce9e2faf8d5dceffc0ec777')
 options=('!debug')
 
 build() {

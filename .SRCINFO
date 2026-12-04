@@ -1,6 +1,6 @@
 pkgbase = easy-dbuspp
 	pkgdesc = Modern C++ D-Bus wrapper library that abstracts away the D-Bus machinery
-	pkgver = 0.3.0
+	pkgver = 0.3.4
 	pkgrel = 1
 	url = https://github.com/rzvncj/easy-dbuspp
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = easy-dbuspp
 	depends = glib2
 	depends = gcc-libs
 	options = !debug
-	source = easy-dbuspp-0.3.0.tar.gz::https://github.com/rzvncj/easy-dbuspp/releases/download/v0.3.0/easy-dbuspp-0.3.0.tar.xz
-	sha256sums = 5daa094d3c7b1da9099df325b11838ed60287f56b84b83a25ccadb4eb6d1d0a3
+	source = easy-dbuspp-0.3.4.tar.gz::https://github.com/rzvncj/easy-dbuspp/releases/download/v0.3.4/easy-dbuspp-0.3.4.tar.xz
+	sha256sums = e834a96cba5699a525b3438c9a7fd79cfc9279b24ce9e2faf8d5dceffc0ec777
 
 pkgname = easy-dbuspp
