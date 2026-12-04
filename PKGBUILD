@@ -4,7 +4,7 @@
 _pkgname=multilogin
 _appname=mlxapp
 pkgname=${_pkgname}-bin
-pkgver=12.18.0
+pkgver=12.19.0
 pkgrel=1
 pkgdesc='Desktop app for the Multilogin antidetect browser'
 arch=('x86_64')
@@ -27,7 +27,7 @@ _deb="desktop-multilogin-${pkgver}-ubuntu-24.04-amd64.deb"
 source=("${_deb}::https://cdn-mlx-prod.multiloginapp.com/desktop/${pkgver}/desktop-multilogin-ubuntu-24.04-amd64.deb"
         'LICENSE')
 noextract=("${_deb}")
-sha256sums=('7ab1769324997064632c40ab2005b79a98b67543ef137338d4bb402331deb91e'
+sha256sums=('788d284bb6eb1b29c88ba30e7810d0e2dcaf2c806e293f0ddbbac940ff0c16ee'
             '5f27472826e4cec04ca9097936bc3ea149886097396d764eb969cadbc578e6eb')
 
 prepare() {
