@@ -1,7 +1,7 @@
 # Maintainer: Stefanie Jane <stef@hyperbliss.tech>
 
 pkgname=sibyl
-pkgver=1.5.3
+pkgver=1.5.4
 pkgrel=1
 pkgdesc="Persistent memory and task coordination CLI for AI coding agents"
 arch=('any')
@@ -33,12 +33,12 @@ makedepends=(
     'python-wheel'
 )
 source=(
-    "sibyl-dev-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/d4/24/a62eba49f8909ec6e1f95d6f2c750ff3936fa52f501c420c8d5f041fed06/sibyl_dev-1.5.3.tar.gz"
-    "sibyl-core-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/52/05/aae55918e6503dcf8834bec5c7cd7e55bdf6610ab896948df8dd56c85484/sibyl_core-1.5.3.tar.gz"
+    "sibyl-dev-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/52/c8/2806e5b3e3c7724d0992685bd60eff8ff3adedeacee964858570ff71de78/sibyl_dev-1.5.4.tar.gz"
+    "sibyl-core-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/6b/14/274e77d8004860a8cb9c4b643d7fd669eec59257157b5c408ed413830f77/sibyl_core-1.5.4.tar.gz"
 )
 sha256sums=(
-    '7064afbbeeb64127b14667c3e44c976053cbb7cf3961d5e9674d15277fb2461c'
-    '51c24f846a97aadc36f5cc3c45f17d89b307852fa02d3ffd3d6422858ef34aca'
+    '74205c695813ed692ebb8005f0dbdf2f1af7de63cff7375e1d98c730ed228e7d'
+    'e036047c457384c25bcc32fbf9c9b6f3737ae1f8ab0a3369c42030061584e33e'
 )
 
 build() {
