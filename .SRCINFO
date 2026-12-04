@@ -1,6 +1,6 @@
 pkgbase = perl-tree-rb-xs
 	pkgdesc = Red/Black Tree and LRU Cache implemented in C
-	pkgver = 0.21
+	pkgver = 0.22
 	pkgrel = 1
 	url = https://metacpan.org/dist/Tree-RB-XS
 	arch = aarch64
@@ -25,7 +25,7 @@ pkgbase = perl-tree-rb-xs
 	depends = perl-xsloader
 	depends = perl
 	options = !emptydirs
-	source = https://cpan.metacpan.org/authors/id/N/NE/NERDVANA/Tree-RB-XS-0.21.tar.gz
-	b2sums = 8e8ccd375174c064c7c18ca9521d4a516c2d54478b24f249627ddcdfc51f42ad390424a23cfd7b1a907ac74c0a38e5364f698cfb28d0590048c1a0344f5e5898
+	source = https://cpan.metacpan.org/authors/id/N/NE/NERDVANA/Tree-RB-XS-0.22.tar.gz
+	b2sums = 386218e77495f448e9c888f98c1c9557960981ad5d1be81e96cb41a86a4de144e4b287a1213a034dece47c84f7c1a7a3b3245a2542d2da7ed26e223cf8654a3b
 
 pkgname = perl-tree-rb-xs
