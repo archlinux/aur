@@ -4,3 +4,5 @@
 !.gitignore
 !LICENSE
 !REUSE.toml
+!lint.sh
+!pre-commit
