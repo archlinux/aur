@@ -2,7 +2,7 @@
 _base=foamlib
 pkgname=python-${_base}
 pkgdesc="A Python interface for interacting with OpenFOAM"
-pkgver=1.10.6
+pkgver=1.10.7
 pkgrel=1
 arch=(any)
 url="https://github.com/gerlero/${_base}"
@@ -19,7 +19,7 @@ optdepends=(
   'python-plotly: examples'
   'python-scipy: examples')
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('bf741e5f7acf1f6bcd824a175812da6f761f1432be679966bfb3ae5b5ba78832792914f09e9da9ee0c3ebd5fdecdb675105c78959b079fa78836253a7f868749')
+sha512sums=('089d8492cbaf0275c2e293a2283d484d96201f9f55de22c4aeb67517ad88481865a6aa70ddfa23fa16b37886e62de6f831f7134f94876c30cc999895c1c9d0b6')
 
 build() {
   cd ${_base}-${pkgver}
