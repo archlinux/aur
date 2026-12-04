@@ -1,5 +1,5 @@
 pkgname=gzjam
-pkgver=1.9.0
+pkgver=1.10.0
 pkgrel=1
 pkgdesc="A simple, intuitive and useful DJ application."
 arch=('x86_64')
@@ -17,9 +17,9 @@ source=(
 	"${pkgname}-${pkgver}.zip::https://github.com/GemZombie/GZJam/archive/refs/tags/v${pkgver}.zip"
 	"gzjam.desktop"
 )
-sha256sums=('6697819537f6e284732ad3c30a293f48923894952a9f847f13eadbf2bcc03659'
+sha256sums=('7a2bd861f25e097f4c382c4cf603f82efc4d541a08c7fce5304719591cae54bb'
             '98807df6f3aba3208db1a31c1a5b8fa8d44b918419d505ca1f843a9b861802da')
-b2sums=('ae6e853a04230c274697d06908dcda4829a5a5a061cb99fd54a231dca6787a0d771525e6a85877033a1e6ebead133cd9a63a46be94f25f2409c102b93d37664b'
+b2sums=('71e30803e323d63c3e1e83d1ad464d146a6177ea06664bb1ebd18e9a3ecdb3eb54875f8fa26f5f1e9fa5d72452230090858496a9671e927f07eaf1c9bca957c8'
         'fcf8074ec46ab584775457a230da5d92c7caa0cea0accf7626b8bebc6bd6e78897f431953dd30025bc92d2aec50da5b842266adc767b4ecfbe2d0d99c19fda29')
 
 build() {
