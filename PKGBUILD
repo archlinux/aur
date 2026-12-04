@@ -1,9 +1,9 @@
 # Maintainer: Smoolak <smoolak@gmail.com>
 
 pkgname=python-ai-dynamo-runtime
-pkgver=1.7.0
+pkgver=1.7.1
 pkgrel=1
-_commit=1a96a04cc606e5f36c5a473f5127cf9b860679c2
+_commit=c3420db28514c60335e7bb1dc514f084bf2c51c3
 _kernel_commit=b83b1d9304ebfc624709ac46db32b1b6f1ff1615
 pkgdesc='NVIDIA Dynamo inference framework runtime (Rust/pyo3 core)'
 arch=('x86_64')
