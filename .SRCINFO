@@ -1,17 +1,15 @@
 pkgbase = zsa-keymapp-bin
-	pkgdesc = A live visual reference for your ZSA keyboard
-	pkgver = 1.3.7
+	pkgdesc = See your layers live, check battery, and flash your Oryx layouts over a cable or Bluetooth.
+	pkgver = 2.2.1
 	pkgrel = 1
-	url = https://zsa.io/flash
+	url = https://www.zsa.io/keymapp
 	arch = x86_64
 	license = custom:not-provided
 	depends = zsa-udev
-	depends = libusb
 	depends = gtk3
 	depends = webkit2gtk-4.1
-	source = zsa-keymapp-bin-1.3.7.tar.gz::https://oryx.nyc3.cdn.digitaloceanspaces.com/keymapp/keymapp-latest.tar.gz
-	source = keymapp.desktop
-	sha256sums = a87bc7083cd6461ba10e0da4b94f249a29100d712542d54498f01e947cf868fa
-	sha256sums = 798667e23dfc74f6a4c65f7ecb9838dec4987a2c4224fe9bb38e85cb2d2ad861
+	depends = libayatana-appindicator
+	source = https://downloads.zsa.io/files/keymapp/2.2.1/Keymapp_2.2.1_amd64.deb
+	sha256sums = 8edd7aff98fb51dc1f0aba2f489c60943420eb91ba2fc44ab8110cc058ad3939
 
 pkgname = zsa-keymapp-bin

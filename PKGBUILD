@@ -13,26 +13,18 @@
 # PERFORMANCE OF THIS SOFTWARE.
 
 pkgname=zsa-keymapp-bin
-_pkgname=keymapp
-pkgver=1.3.7
+pkgver=2.2.1
 pkgrel=1
-pkgdesc="A live visual reference for your ZSA keyboard"
+pkgdesc="See your layers live, check battery, and flash your Oryx layouts over a cable or Bluetooth."
 arch=(x86_64)
-url="https://zsa.io/flash"
+url="https://www.zsa.io/keymapp"
 license=(custom:not-provided)
-depends=(libusb gtk3)
-depends=(zsa-udev libusb gtk3 webkit2gtk-4.1)
-# ZSA does not seem to provide a proper versioned download for keymapp, so just grab the latest one.
-# If the checksum fails we know there's a new version.
-source=("${pkgname}-${pkgver}.tar.gz::https://oryx.nyc3.cdn.digitaloceanspaces.com/keymapp/keymapp-latest.tar.gz"
-        'keymapp.desktop')
-sha256sums=('a87bc7083cd6461ba10e0da4b94f249a29100d712542d54498f01e947cf868fa'
-            '798667e23dfc74f6a4c65f7ecb9838dec4987a2c4224fe9bb38e85cb2d2ad861')
+depends=(zsa-udev gtk3 webkit2gtk-4.1 libayatana-appindicator)
+source=("https://downloads.zsa.io/files/keymapp/${pkgver}/Keymapp_${pkgver}_amd64.deb")
+sha256sums=('8edd7aff98fb51dc1f0aba2f489c60943420eb91ba2fc44ab8110cc058ad3939')
 
 package() {
-    install -Dm0755 "${srcdir}/keymapp" "${pkgdir}/usr/bin/keymapp"
-    install -Dm0644 -t "${pkgdir}/usr/share/applications/" "${srcdir}/keymapp.desktop" 
-    install -Dm0644 "${srcdir}/icon.png"  "${pkgdir}/usr/share/pixmaps/keymapp.png"
+	bsdtar -xf data.tar.gz -C "${pkgdir}/"
     mkdir -p "${pkgdir}/usr/share/licenses/${pkgname}"
     echo "No license information provided" > "${pkgdir}/usr/share/licenses/${pkgname}/license.md"
 }
