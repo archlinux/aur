@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=quinjet-bin
-pkgver=0.0.93
+pkgver=0.0.96
 pkgrel=1
 pkgdesc="Keyboard-first Git client for the terminal"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/pulkitx
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/quinjet-linux-x86_64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/quinjet-linux-aarch64")
 sha256sums=('edf3ac0c3211270c081f24a27b3569fcd8ff4002ba2a90bb9da8128ae84ca47d')
-sha256sums_x86_64=('ac272cd04e83d0b14bfef31b520a7da59eba0bbad69ffabbe84480a28797683b')
-sha256sums_aarch64=('5d97e4a795efd07849857fb1ea0501b886c2dc0fbb009678b7125c6c8887d929')
+sha256sums_x86_64=('5d5b348ba00f045d6369ffec87c8190be7e6b8cc96f5b1b9a840d1b65030cb06')
+sha256sums_aarch64=('8d15cf8aabd07133281ce2f23ac163eac1556ece44e3a062f8e3992be67d0e1e')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/quinjet"
