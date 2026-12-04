@@ -1,6 +1,6 @@
 # Maintainer: moecly <moecly@users.noreply.github.com>
 pkgname=omp-ctl
-pkgver=0.9.4
+pkgver=0.9.5
 pkgrel=1
 pkgdesc='Desktop GUI for managing omp configuration in ~/.omp-ctl'
 arch=('x86_64' 'aarch64')
@@ -9,7 +9,7 @@ license=('custom')
 depends=('gtk3' 'webkit2gtk-4.1' 'libsoup3' 'glibc' 'gcc-libs')
 makedepends=('bun' 'cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('a554ca79062fae5448477f3363ee710d7ae46a0aaad3d5eb4d1ab08bea283279')
+sha256sums=('717ea5b6411c28d0917ebf1653d16173cd9250f99aaa9f36b9ff7646fc9361b7')
 options=('!debug')
 
 build() {
