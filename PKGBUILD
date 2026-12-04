@@ -2,7 +2,7 @@
 # Packaging repository: https://github.com/JasonLandbridge/Arch-Linux-AUR-Packages-Updater/tree/main/reaparr-dev-bin
 
 pkgname=reaparr-dev-bin
-pkgver=0.41.0_dev.9 # renovate: datasource=github-releases depName=Reaparr/Reaparr versioning=regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-(?<prerelease>dev)\.(?<build>\d+)$ extractVersion=^v?(?<version>[0-9]+\.[0-9]+\.[0-9]+-dev\.[0-9]+)$
+pkgver=0.41.0_dev.10 # renovate: datasource=github-releases depName=Reaparr/Reaparr versioning=regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-(?<prerelease>dev)\.(?<build>\d+)$ extractVersion=^v?(?<version>[0-9]+\.[0-9]+\.[0-9]+-dev\.[0-9]+)$
 pkgrel=1
 pkgdesc="Desktop app for browsing and downloading media from Plex (dev release)"
 arch=('x86_64')
