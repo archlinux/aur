@@ -1,6 +1,6 @@
 pkgbase = hex-bin
 	pkgdesc = Hex voice dictation app by Anomaly: hold a key, speak, and it types (Linux beta; not the hex dump tool)
-	pkgver = 3.6.0
+	pkgver = 3.6.1
 	pkgrel = 1
 	url = https://github.com/anomalyco/hex
 	install = hex-bin.install
@@ -49,9 +49,9 @@ pkgbase = hex-bin
 	sha256sums = 02f6dd00cadaf344b22f1be1d26d3afb59eebaa6bc94da442bf4f81b0579454b
 	sha256sums = c6715346520daf5d991760d3b2016d014e48329fc31af7b621e807a895df2194
 	sha256sums = bbb18f2474a4d5343b401353bc223e18394a0a386616aba3485b140c2313aaa8
-	source_x86_64 = hex-3.6.0-linux-x64::https://anoma.ly/release/hex/files/1c3e4ea7da54a31eb6d976d08d8d26d9b7e99a01a71137c5523f37dd8d760ce8/hex
-	sha256sums_x86_64 = 1c3e4ea7da54a31eb6d976d08d8d26d9b7e99a01a71137c5523f37dd8d760ce8
-	source_aarch64 = hex-3.6.0-linux-arm64::https://anoma.ly/release/hex/files/d249c2d9c1050503223e820d7b042229e36699ab30721d6daeb3712b311bbc63/hex
-	sha256sums_aarch64 = d249c2d9c1050503223e820d7b042229e36699ab30721d6daeb3712b311bbc63
+	source_x86_64 = hex-3.6.1-linux-x64::https://anoma.ly/release/hex/files/e0bd0e0806a1d644ac412c62795f12af441688d219904131957c23d5996ad41b/hex
+	sha256sums_x86_64 = e0bd0e0806a1d644ac412c62795f12af441688d219904131957c23d5996ad41b
+	source_aarch64 = hex-3.6.1-linux-arm64::https://anoma.ly/release/hex/files/b45da3ffec8e9e303627efec02133bc1a3da5f83a00dd6176f19a16f78a97fb2/hex
+	sha256sums_aarch64 = b45da3ffec8e9e303627efec02133bc1a3da5f83a00dd6176f19a16f78a97fb2
 
 pkgname = hex-bin
