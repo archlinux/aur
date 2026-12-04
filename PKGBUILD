@@ -1,7 +1,7 @@
 # Maintainer: novica <nnovica@gmail.com>
 
 pkgname=ir-bin
-pkgver=0.4.1 # renovate: datasource=github-releases depName=r-lib/ir
+pkgver=0.4.2 # renovate: datasource=github-releases depName=r-lib/ir
 pkgrel=1
 pkgdesc="Run standalone R scripts from embedded dependency metadata"
 arch=('x86_64' 'aarch64')
@@ -23,5 +23,5 @@ package() {
     install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
 
-sha256sums_x86_64=('6fd9281e538c7b0d6bb6ec39172f6e54a50c4d0c25180269285638e5ecbd2ba2')
-sha256sums_aarch64=('92649e568cb8437fa6a007fd5a27c7a8b600ee529ce47e295064bbac163ab0e8')
+sha256sums_x86_64=('108eb46c5cbd792490c8e857c7b3c4b7fa50bbb364ade602b8d65d249be91c95')
+sha256sums_aarch64=('985c475a36ace9692c530f3fc40ef97512710d503fc6e57c176e6998bbcb1d33')
