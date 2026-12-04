@@ -1,8 +1,8 @@
 # Maintainer: temidaradev <temidaradev@proton.me>
 pkgname=kopuz-nightly
 # pkgver cannot hold the tag's "-", so the release's own version rides in _version.
-_version=1.0.1-nightly.20261130
-pkgver=1.0.1_nightly.20261130
+_version=1.1.1-nightly.20261204
+pkgver=1.1.1_nightly.20261204
 pkgrel=1
 pkgdesc="A modern music player, built nightly from the latest development code"
 arch=('x86_64')
@@ -27,9 +27,10 @@ optdepends=(
     'ffmpeg: converting YouTube downloads to MP3, FLAC or WAV'
 )
 options=('!lto')
-source=("kopuz-nightly-$_version.tar.gz::https://github.com/Kopuz-org/kopuz/archive/refs/tags/v$_version.tar.gz")
+# The release's own source tarball: GitHub's tag archive leaves out the frontend submodules.
+source=("kopuz-nightly-$_version.tar.gz::https://github.com/Kopuz-org/kopuz/releases/download/v$_version/kopuz-$_version-src.tar.gz")
 # Filled in at publish time from the tag's source tarball.
-sha256sums=('afb1106e1e0f9f40bb29405ec044dbb85f35b6b30dda9898c97367f183595b9b')
+sha256sums=('5efdf7bc8b247096f4beffa9c5b338b4599597c08adbf5494b32ae6225dfe828')
 
 prepare() {
     cd "kopuz-$_version"
@@ -37,14 +38,19 @@ prepare() {
     # The tag keeps the base version in Cargo.toml; release CI stamps the nightly one the same way, so the update check compares nightlies.
     sed -i "s/\"${_version%%-*}\"/\"$_version\"/g" Cargo.toml
     cargo update -w
+    # The GPUI app (apps/kopuz) builds against this tree's crates and the version just stamped.
+    bash scripts/pin-frontend.sh apps/kopuz "$_version"
     cargo fetch --locked
+    cargo fetch --locked --manifest-path apps/kopuz/Cargo.toml
 }
 
 build() {
     cd "kopuz-$_version"
     export SQLX_OFFLINE=true
     export KOPUZ_FLAVOR=nightly
-    cargo build --frozen --release -p kopuz -p kopuz-kopuzd -p kopuz-ctl
+    export CARGO_TARGET_DIR="$PWD/target"
+    cargo build --frozen --release -p kopuz-kopuzd -p kopuz-ctl
+    cargo build --frozen --release --manifest-path apps/kopuz/Cargo.toml -p kopuz
 }
 
 package() {
@@ -56,8 +62,8 @@ package() {
         "$pkgdir/usr/share/applications/moe.kopuz.kopuz.nightly.desktop"
     install -Dm644 data/moe.kopuz.kopuz.nightly.metainfo.xml \
         "$pkgdir/usr/share/metainfo/moe.kopuz.kopuz.nightly.metainfo.xml"
-    install -Dm644 packaging/kopuz-nightly/logo.png \
-        "$pkgdir/usr/share/icons/hicolor/256x256/apps/moe.kopuz.kopuz.nightly.png"
+    install -Dm644 packaging/kopuz-nightly/logo.svg \
+        "$pkgdir/usr/share/icons/hicolor/scalable/apps/moe.kopuz.kopuz.nightly.svg"
     install -Dm644 packaging/systemd/kopuzd-nightly.service \
         "$pkgdir/usr/lib/systemd/user/kopuzd-nightly.service"
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
