@@ -1,6 +1,6 @@
 pkgbase = python-frida-bin
 	pkgdesc = Inject JavaScript to explore native apps on Windows, Mac, Linux, iOS and Android. Python 3 binary version from PyPi
-	pkgver = 17.30.1
+	pkgver = 17.30.2
 	pkgrel = 1
 	url = https://www.frida.re
 	arch = i686
@@ -12,19 +12,19 @@ pkgbase = python-frida-bin
 	depends = python
 	optdepends = python-typing_extensions: for Python <3.11
 	optdepends = rustup: for injecting Rust code into targets
-	provides = python-frida=17.30.1
+	provides = python-frida=17.30.2
 	conflicts = python-frida
 	conflicts = python2-frida
 	options = !debug
-	source = frida-17.30.1-COPYING::https://raw.githubusercontent.com/frida/frida/refs/tags/17.30.1/COPYING
+	source = frida-17.30.2-COPYING::https://raw.githubusercontent.com/frida/frida/refs/tags/17.30.2/COPYING
 	sha256sums = 5ea1544b51a28bc823b03159190d4108f9fb4f4ef912389f5137c6d295e175b2
-	source_i686 = https://files.pythonhosted.org/packages/cp37/f/frida/frida-17.30.1-cp37-abi3-manylinux_2_5_i686.whl
-	sha256sums_i686 = b0f5c77876a28c0b47575903e98840cd9bf91f883faa4c571bb7ce7b932a8deb
-	source_x86_64 = https://files.pythonhosted.org/packages/cp37/f/frida/frida-17.30.1-cp37-abi3-manylinux_2_5_x86_64.whl
-	sha256sums_x86_64 = 71e8fc0ee8dd46a42d60311cd229df721b627ede287786b3dcfd5036efd7c09c
-	source_armv7l = https://files.pythonhosted.org/packages/cp37/f/frida/frida-17.30.1-cp37-abi3-manylinux_2_17_armv7l.whl
-	sha256sums_armv7l = 6b8d6804ece3654053fa28c8913a6af471a694149ac44c8f02029b4fe11aff53
-	source_aarch64 = https://files.pythonhosted.org/packages/cp37/f/frida/frida-17.30.1-cp37-abi3-manylinux_2_17_aarch64.whl
-	sha256sums_aarch64 = 05bd973c2b718a5e9747ce87281e0705212c28f3c0e7c570bcc74360ca1bf525
+	source_i686 = https://files.pythonhosted.org/packages/cp37/f/frida/frida-17.30.2-cp37-abi3-manylinux_2_5_i686.whl
+	sha256sums_i686 = 6b1c9a7589ab9e5cb4aa8d8dd0da8130e1297c8d6c8e5e6c505d471d06674194
+	source_x86_64 = https://files.pythonhosted.org/packages/cp37/f/frida/frida-17.30.2-cp37-abi3-manylinux_2_5_x86_64.whl
+	sha256sums_x86_64 = c32a9c4906d868ef79f9876fd9153eb4fa867a88eaa4c930ee2a0591aa99f58c
+	source_armv7l = https://files.pythonhosted.org/packages/cp37/f/frida/frida-17.30.2-cp37-abi3-manylinux_2_17_armv7l.whl
+	sha256sums_armv7l = 12580bb0d9f92ba8f382d21a24b5d68d6a12df6d92761ba08f55a26075a2826b
+	source_aarch64 = https://files.pythonhosted.org/packages/cp37/f/frida/frida-17.30.2-cp37-abi3-manylinux_2_17_aarch64.whl
+	sha256sums_aarch64 = 41578eec4313d53747b1eb382c4b36dda7926c26a1e756db0d10b1b09f7114d3
 
 pkgname = python-frida-bin
