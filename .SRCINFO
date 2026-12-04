@@ -1,0 +1,19 @@
+pkgbase = debian-lsp-bin
+	pkgdesc = Language Server Protocol implementation for Debian files (control, changelog, copyright, etc)
+	pkgver = 0.1.7
+	pkgrel = 1
+	url = https://github.com/jelmer/debian-lsp
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	depends = glibc
+	depends = libgcc
+	provides = debian-lsp
+	conflicts = debian-lsp
+	options = !debug
+	source_x86_64 = debian-lsp-bin-0.1.7-x86_64-debian-lsp::https://github.com/jelmer/debian-lsp/releases/download/v0.1.7/debian-lsp-linux-x64
+	sha256sums_x86_64 = e9ce73d6134d3863e9fb3e66c4a646b6da9d358934439b723211958997b5f5b9
+	source_aarch64 = debian-lsp-bin-0.1.7-aarch64-debian-lsp::https://github.com/jelmer/debian-lsp/releases/download/v0.1.7/debian-lsp-linux-arm64
+	sha256sums_aarch64 = 6c5ac96d8058e8a91900a6eb980a7ad5bd4de140051eedc7af023846d15241c4
+
+pkgname = debian-lsp-bin
