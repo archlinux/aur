@@ -1,6 +1,6 @@
 pkgbase = gockup-bin
 	pkgdesc = Mockups drawn with your real Gio components, by your model over MCP
-	pkgver = 0.6.0
+	pkgver = 0.6.1
 	pkgrel = 1
 	url = https://github.com/lichdotdev/gockup
 	arch = x86_64
@@ -20,9 +20,9 @@ pkgbase = gockup-bin
 	conflicts = gockup
 	options = !strip
 	options = !debug
-	source_x86_64 = gockup-0.6.0-x86_64.tar.gz::https://github.com/lichdotdev/gockup/releases/download/v0.6.0/gockup_linux_amd64.tar.gz
-	sha256sums_x86_64 = f3591e2d7863de1e415c4dc0b98f51e01ba467d2a52ee1e6669a171d39978896
-	source_aarch64 = gockup-0.6.0-aarch64.tar.gz::https://github.com/lichdotdev/gockup/releases/download/v0.6.0/gockup_linux_arm64.tar.gz
-	sha256sums_aarch64 = 3eeb4fc5ea873eebe0be86792fec320a23b582a32e2c39864cb8d27ea111286e
+	source_x86_64 = gockup-0.6.1-x86_64.tar.gz::https://github.com/lichdotdev/gockup/releases/download/v0.6.1/gockup_linux_amd64.tar.gz
+	sha256sums_x86_64 = d6614db3a2c27d92e41bdec8ca55909a95abd86c0e126604285e359ededd48a9
+	source_aarch64 = gockup-0.6.1-aarch64.tar.gz::https://github.com/lichdotdev/gockup/releases/download/v0.6.1/gockup_linux_arm64.tar.gz
+	sha256sums_aarch64 = 60953206653608fe4c74327c470a66f9eaea24c67587a3275618194afcf84b22
 
 pkgname = gockup-bin
