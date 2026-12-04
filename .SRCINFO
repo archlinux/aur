@@ -1,6 +1,6 @@
 pkgbase = agent-loom-bin
 	pkgdesc = Manage rules, Skills, and MCP servers for AI coding agents
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/leychan/agent-loom
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = agent-loom-bin
 	conflicts = agent-loom
 	options = !strip
 	options = !debug
-	source = https://github.com/leychan/agent-loom/releases/download/v0.2.1/agent-loom-0.2.1-linux-x86_64-arch.tar.gz
-	sha256sums = c65df5783f4ffdc5cacd968a1ecf2a25f5ba90012595f67edd3c647ca5dcf23b
+	source = https://github.com/leychan/agent-loom/releases/download/v0.2.2/agent-loom-0.2.2-linux-x86_64-arch.tar.gz
+	sha256sums = e3150c84d6b509dbe0ef166ef3633794cfa95acb3758d10cfb6c25d73355b72a
 
 pkgname = agent-loom-bin
