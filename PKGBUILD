@@ -1,7 +1,7 @@
 # Maintainer: Christoph Brandau <c.brandau91@googlemail.com>
 
 pkgname=gitty-desktop-bin
-pkgver=2026.11.7
+pkgver=2026.12.1
 pkgrel=1
 pkgdesc="A lightweight, modern Git client built with Tauri (prebuilt Arch package)"
 arch=('x86_64')
@@ -12,11 +12,11 @@ provides=('gitty-desktop')
 conflicts=('gitty-desktop')
 options=('!strip')
 
-_package="gitty-desktop-2026.11.7-1-x86_64.pkg.tar.zst"
-_artifact_url="https://code.cbsk-tech.de/Christoph/Gitty/releases/download/2026.11.7/gitty-desktop-2026.11.7-1-x86_64.pkg.tar.zst"
+_package="gitty-desktop-2026.12.1-1-x86_64.pkg.tar.zst"
+_artifact_url="https://code.cbsk-tech.de/Christoph/Gitty/releases/download/2026.12.1/gitty-desktop-2026.12.1-1-x86_64.pkg.tar.zst"
 source=("${_package}::${_artifact_url}")
 noextract=("${_package}")
-sha256sums=('46459ea11b0393cce1699f308b3e7711286497527d5b68934e9360353455af90')
+sha256sums=('149ce2a926ec591d7ee2d57ee4e307720543b6b93fc5c4a2cbae5c6e86c6e890')
 
 package() {
   # Extract only the native package payload, without carrying its package
