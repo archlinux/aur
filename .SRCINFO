@@ -1,6 +1,6 @@
 pkgbase = forgetools-bin
 	pkgdesc = Offline developer utilities in one desktop app. Format, decode, convert and generate without anything you paste leaving your machine.
-	pkgver = 1.2.1
+	pkgver = 1.2.2
 	pkgrel = 1
 	url = https://github.com/tengfone/forgetools
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = forgetools-bin
 	depends = webkit2gtk-4.1
 	depends = libayatana-indicator
 	depends = libappindicator
-	provides = forgetools=1.2.1
+	provides = forgetools=1.2.2
 	conflicts = forgetools
-	source = forgetools-1.2.1-x86_64.deb::https://github.com/tengfone/forgetools/releases/download/v1.2.1/ForgeTools-1.2.1-amd64.deb
-	source = LICENSE-1.2.1::https://raw.githubusercontent.com/tengfone/forgetools/v1.2.1/LICENSE
-	sha256sums = 9058c43f6d419739cea46746f82fc049e888812adb9447bda75fd33d358ab733
+	source = forgetools-1.2.2-x86_64.deb::https://github.com/tengfone/forgetools/releases/download/v1.2.2/ForgeTools-1.2.2-amd64.deb
+	source = LICENSE-1.2.2::https://raw.githubusercontent.com/tengfone/forgetools/v1.2.2/LICENSE
+	sha256sums = 77350008885c28d6736858a906bbdfcf8651fb63d80aa34bbdffd11e784df3ee
 	sha256sums = 0dc10cba97dc9bc07084efac452895efbdd0b469dc4a384e9c10fedc1691617b
 
 pkgname = forgetools-bin
