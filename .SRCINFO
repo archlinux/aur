@@ -1,6 +1,6 @@
 pkgbase = bindaru-bin
 	pkgdesc = pacman and AUR package store for uQ, with a visible AUR review gate (prebuilt)
-	pkgver = 0.1.17
+	pkgver = 0.1.18
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/bindaru
 	arch = x86_64
@@ -13,15 +13,15 @@ pkgbase = bindaru-bin
 	depends = qt6-declarative
 	depends = kirigami
 	optdepends = uq: the Software page in uQ Settings
-	provides = bindaru=0.1.17
+	provides = bindaru=0.1.18
 	conflicts = bindaru
 	conflicts = bindle<0.1.47
 	conflicts = oysterav<0.5.0
 	conflicts = uq<0.3.41
-	noextract = bindaru-0.1.17-1-x86_64.pkg.tar.zst
+	noextract = bindaru-0.1.18-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = bindaru-0.1.17-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/bindaru/releases/download/v0.1.17/bindaru-0.1.17-1-x86_64.pkg.tar.zst
-	sha256sums = 7c78b28d33e8984819eb5cb7b4857f91aa8c8e71564faba117b3d39305aae790
+	source = bindaru-0.1.18-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/bindaru/releases/download/v0.1.18/bindaru-0.1.18-1-x86_64.pkg.tar.zst
+	sha256sums = d0ae9d0a4e849b2a8b7065b0349112a85b468ce8ce59a89db6a832554c8e47fd
 
 pkgname = bindaru-bin
