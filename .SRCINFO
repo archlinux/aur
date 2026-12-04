@@ -1,0 +1,32 @@
+pkgbase = fastllm-rocm-git
+	pkgdesc = FastLLM inference engine (CLI + quant tools), gfx90a ROCm/HIP build
+	pkgver = 1.9.2.r5988.gb712619
+	pkgrel = 1
+	url = https://github.com/ztxz16/fastllm
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = git
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = python
+	makedepends = gcc
+	makedepends = patchelf
+	depends = rocm-hip-sdk
+	depends = numactl
+	depends = gcc-libs
+	depends = glibc
+	options = strip
+	options = docs
+	options = !libtool
+	options = !staticlibs
+	options = emptydirs
+	options = zipman
+	options = purge
+	options = !debug
+	options = !lto
+	source = fastllm::git+https://github.com/ztxz16/fastllm.git#commit=b71261900380cf32a797b9c6b4acabd297c04c65
+	source = avx512bf16-no-vectorize.patch
+	sha512sums = SKIP
+	sha512sums = 77688f7b300734c1eb15902dda1236d911bce242a77b4058e849f1e0b2859b351f7ff0fd4757d98e9a393f990ddf5fffe4a3f1f55d597ea04021c0b0ba46a2c0
+
+pkgname = fastllm-rocm-git
