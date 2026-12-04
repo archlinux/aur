@@ -3,24 +3,24 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=uqportal-bin
-pkgver=0.5.0
+pkgver=0.5.2
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/uqportal'
 pkgdesc='uQ'\''s file manager, file picker and Open with dialog (an xdg-desktop-portal backend) in the uQ theme (prebuilt)'
 license=('GPL-3.0-or-later')
-depends=('xdg-desktop-portal' 'qt6-base>=6.9' 'qt6-declarative>=6.9' 'qt6-svg' 'glibc' 'gcc-libs' 'hicolor-icon-theme' 'xdg-utils')
+depends=('xdg-desktop-portal' 'qt6-base>=6.9' 'qt6-declarative>=6.9' 'qt6-svg' 'glibc' 'gcc-libs' 'hicolor-icon-theme' 'xdg-utils' 'libarchive')
 optdepends=('qt6-wayland: run natively on Wayland' 'papirus-icon-theme: the icons uQ uses' 'ffmpegthumbnailer: thumbnails of videos' 'udisks2: mount, unlock and eject drives from the side list' 'uq: File picker page in uQ Settings')
-provides=('uqportal=0.5.0')
+provides=('uqportal=0.5.2')
 conflicts=('uqportal' 'uq<0.3.41')
 install='uqportal-bin.install'
 options=('!strip' '!debug')
-source=('uqportal-0.5.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqportal/releases/download/v0.5.0/uqportal-0.5.0-1-x86_64.pkg.tar.zst')
-noextract=('uqportal-0.5.0-1-x86_64.pkg.tar.zst')
-sha256sums=('38300606247b91087ea7dd37bfb1059add9b7d61d1f194231017394fa3cd5f5c')
+source=('uqportal-0.5.2-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqportal/releases/download/v0.5.2/uqportal-0.5.2-1-x86_64.pkg.tar.zst')
+noextract=('uqportal-0.5.2-1-x86_64.pkg.tar.zst')
+sha256sums=('a089c6bb559330b2823261d1dd37ed71b51c2103a90ec244c13d1c491a6f6115')
 
 package() {
-    bsdtar -xpf "$srcdir/uqportal-0.5.0-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
+    bsdtar -xpf "$srcdir/uqportal-0.5.2-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
         --exclude .MTREE --exclude .INSTALL --exclude .CHANGELOG
     [ ! -d "$pkgdir/usr/share/licenses/uqportal" ] || mv "$pkgdir/usr/share/licenses/uqportal" "$pkgdir/usr/share/licenses/uqportal-bin"
 }
