@@ -1,24 +1,26 @@
 # Maintainer: Remy Huang <me@remya.top>
 pkgname=remya-screen-capture-bin
-_app_id=remya_screen_capture
-_upstream_ver=0.4.2
-pkgver=0.4.2
-pkgrel=1
 pkgdesc="Screen capture, recording and editing for Hyprland"
+_app_id=remya_screen_capture
+_upstream_ver=0.5.0
+pkgver=0.5.0
+pkgrel=1
 arch=('x86_64')
 url="https://github.com/remyhuang03/remya-screen-capture"
 license=('LicenseRef-PolyForm-Noncommercial-1.0.0')
-depends=('remya-core>=0.3.0' 'gtk3' 'gtk-layer-shell' 'wayland' 'hyprland' 'grim>=1.5'
-         'wl-clipboard' 'fontconfig' 'inter-font' 'gpu-screen-recorder'
+depends=('remya-core>=0.4.0' 'gtk3' 'gtk-layer-shell' 'wayland' 'hyprland' 'grim>=1.5'
+         'wl-clipboard' 'fontconfig' 'gpu-screen-recorder'
          'ffmpeg' 'mpv' 'libepoxy' 'xdg-utils' 'glibc' 'gcc-libs')
+optdepends=(
+  'inter-font: default display font'
+  'ttf-jetbrains-mono: default monospace font'
+  'noto-fonts-emoji: default emoji font'
+  'noto-fonts-cjk: default CJK fonts'
+)
 options=('!strip')
-provides=("remya-screen-capture=${pkgver}")
-conflicts=('remya-screen-capture' 'remya-screen-capture-git')
-source=("${_app_id}-${_upstream_ver}-linux-x86_64.tar.zst::${url}/releases/download/v${_upstream_ver}/${_app_id}-${_upstream_ver}-linux-x86_64.tar.zst")
-sha256sums=('fb975cab40cb59241bc47378b482de72b42f8df912c147fe75551b1b214193e6')
 
 package() {
-  cd "${srcdir}/${_app_id}-${_upstream_ver}-linux-x86_64"
+  cd "${srcdir}/${_srcdir}"
   install -d "${pkgdir}/usr/lib/${_app_id}" "${pkgdir}/usr/bin"
   cp -a build/linux/x64/release/bundle/. "${pkgdir}/usr/lib/${_app_id}/"
   ln -s "/usr/lib/${_app_id}/${_app_id}" "${pkgdir}/usr/bin/${_app_id}"
@@ -33,3 +35,9 @@ package() {
   install -Dm644 lib/src/rust/capture/THIRD_PARTY_NOTICES.txt \
     "${pkgdir}/usr/share/licenses/${pkgname}/rust-dependencies.txt"
 }
+
+provides=("remya-screen-capture=${pkgver}")
+conflicts=('remya-screen-capture' 'remya-screen-capture-git')
+source=("${_app_id}-${_upstream_ver}-linux-x86_64.tar.zst::${url}/releases/download/v${_upstream_ver}/${_app_id}-${_upstream_ver}-linux-x86_64.tar.zst")
+sha256sums=('7532e205e0407cf89864c7ba0fbd759930d4eb8a43aa4e0786d23c69c163c5e4')
+_srcdir="${_app_id}-${_upstream_ver}-linux-x86_64"
