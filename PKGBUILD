@@ -2,7 +2,7 @@
 
 pkgname=getparty
 pkgdesc='HTTP download manager with multi-parts'
-pkgver=1.29.2
+pkgver=1.29.3
 pkgrel=1
 arch=('x86_64' 'i686' 'aarch64')
 url="https://github.com/vbauerster/${pkgname}.git"
@@ -12,7 +12,7 @@ conflicts=("${pkgname}-bin")
 depends=('glibc')
 makedepends=('git' 'go')
 source=("${pkgname}::git+${url}#tag=v${pkgver}")
-b2sums=('66c2ac2fdb4adaab5d006ca40ab7a4eff26c0cbf38b4a874155fbd0a6c7e409001c02c3a8d0cdd1709ca0ba3b07bdd5540d1f4781469727d3f1e15c0889b4289')
+b2sums=('9f7d53c1a03ed8688e02a51114a4c274d5342273af7ac7e5c57442afd82d5bfbfcc9321a53a6d6100e615c0ab47cd5725177b9ea9a7f51d337cde40632e7c4fe')
 
 build() {
     local _commit _flags
