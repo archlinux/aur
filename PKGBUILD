@@ -2,7 +2,7 @@
 
 pkgauthor="fasouto"
 pkgname="termaid"
-pkgver=0.14.1
+pkgver=0.15.0
 pkgrel=1
 pkgdesc="Render Mermaid diagrams in your terminal or Python app"
 
@@ -25,7 +25,7 @@ makedepends=('python-setuptools' 'python-wheel' 'python-build' 'python-installer
 
 # source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
 source=("${_pypi_package}-${_pypi_version}.tar.gz::${_url_github}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('8fc8f9a4114f3d231f4c2acff79a1efec7fdfe5579258d0983710bff7cd72ea2')
+sha256sums=('47c7d77547a534e28ac29f89673d770a7338646fa3e985cfa6719b1e189a39c3')
 
 build() {
     cd "${srcdir}/${_pypi_package}-${_pypi_version}/"
