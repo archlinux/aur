@@ -8,6 +8,7 @@ arch=('x86_64' 'aarch64')
 url='https://github.com/lopadova/claude-mem-sync'
 license=('MIT')
 depends=('nodejs>=18')
+conflicts=('claude-mem-sync-git')
 makedepends=('npm')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('91360b9b66dc8c66e80d6a67c8078bcccef8cebd56463aaacd3af8d2b6cc0cc4')
