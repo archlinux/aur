@@ -1,7 +1,7 @@
 # Source: https://launcher.hytale.com/version/release/launcher.json
 # Maintainer: SCDevel <root@scdevel.net>
 
-_version=2026.11.23-8717529
+_version=2026.12.03-bbec887
 pkgname=hytale-launcher-bin
 pkgver=${_version%-*}
 pkgrel=1
@@ -26,7 +26,7 @@ source=("hytale-launcher-${_version}.zip::https://launcher.hytale.com/builds/rel
         "com.hypixel.HytaleNodeEditorOnly.desktop"
         "LICENSE")
 
-_sha256_linux_amd64='3b7cef6e3c77d62612bac34f125b288ac867ce8524c63786be58d11eb14db4cf'
+_sha256_linux_amd64='38a50372236523f10c99883059b68ec433becc152e8f7dbf14acd0b69b513da4'
 
 sha256sums=("$_sha256_linux_amd64"
             '0835afe0aec4f086c72518512bf64bfa55679242f3214ca6542fb0fcadd150b9'
