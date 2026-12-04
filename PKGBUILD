@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=cli-printing-press-bin
-pkgver=4.36.1
+pkgver=4.36.2
 pkgrel=1
 pkgdesc="Every API has a secret identity"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/cli-printing-press_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/cli-printing-press_linux_arm64.tar.gz")
-sha256sums_x86_64=('f26c7c731da35183afc4df636634cae77de6f3d1518e8db9a820f28065b720f4')
-sha256sums_aarch64=('4d57f179fbe9c26b9cb8a9b514a1c48e6e7c1a0421b59a4ebb4e8534032687b3')
+sha256sums_x86_64=('ada83fc8636904520da38bba8d3e489f21215ada298ed6c7af47b1725023ea45')
+sha256sums_aarch64=('7ea6970adf76f58854b017aa05cec3328f92b4a0f49edd2807c520431c54047e')
 
 package() {
   install -Dm755 "cli-printing-press" "${pkgdir}/usr/bin/cli-printing-press"
