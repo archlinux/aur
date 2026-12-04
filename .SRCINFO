@@ -1,19 +1,19 @@
 pkgbase = python-inventree
 	pkgdesc = Python interface for InvenTree inventory management system
-	pkgver = 0.23.2
+	pkgver = 0.25.1
 	pkgrel = 1
 	url = https://github.com/inventree/inventree-python/
 	arch = any
 	license = MIT
+	checkdepends = python-pytest
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-wheel
-	makedepends = python-setuptools
-	makedepends = twine
-	depends = python
-	depends = python-requests
-	depends = python-urllib3
-	source = https://files.pythonhosted.org/packages/source/i/inventree/inventree-0.23.2.tar.gz
-	sha256sums = 58f1840f0106e654b89197cde65311326f8ae60816483d95ee97ca651d1cb05e
+	makedepends = python-setuptools>=75.3.2
+	depends = python>=3.9
+	depends = python-requests>=2.27.0
+	depends = python-urllib3>=2.3.0
+	source = https://files.pythonhosted.org/packages/source/i/inventree/inventree-0.25.1.tar.gz
+	sha256sums = ecf23e7f0f440c8a3f13be3031e09f9990c5654550dc1bed5d322e647bc7783c
 
 pkgname = python-inventree
