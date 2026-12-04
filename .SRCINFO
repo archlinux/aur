@@ -1,6 +1,6 @@
 pkgbase = koushi-matrix-bin
 	pkgdesc = Koushi (光子・格子) — Matrix desktop client built on Tauri and matrix-rust-sdk (binary release)
-	pkgver = 0.41.1
+	pkgver = 0.41.2
 	pkgrel = 1
 	url = https://github.com/shinaoka/koushi-matrix
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = koushi-matrix-bin
 	conflicts = koushi-desktop
 	options = !strip
 	options = !debug
-	source = koushi-matrix-bin-0.41.1.deb::https://github.com/shinaoka/koushi-matrix/releases/download/v0.41.1/Koushi-linux-x64.deb
-	sha256sums = 6243304571ad4f3a5523c7c11b1f021286cb0bf8c0011eb2d7aabecd5c07d729
+	source = koushi-matrix-bin-0.41.2.deb::https://github.com/shinaoka/koushi-matrix/releases/download/v0.41.2/Koushi-linux-x64.deb
+	sha256sums = 55fe802b6417585afa162e6fd04e86b555c2b9826aec2159203ad57cb0a8d948
 
 pkgname = koushi-matrix-bin
