@@ -1,5 +1,5 @@
 pkgbase = sunshine-store
-	pkgver = 0.12.1
+	pkgver = 0.12.2
 	pkgrel = 1
 	url = https://github.com/tak0dan/sunshine-store
 	arch = any
@@ -8,9 +8,9 @@ pkgbase = sunshine-store
 	makedepends = python-installer
 	makedepends = python-setuptools
 	makedepends = python-wheel
-	source = sunshine-store-0.12.1.tar.gz::https://codeload.github.com/tak0dan/sunshine-store/tar.gz/refs/tags/v0.12.1
+	source = sunshine-store-0.12.2.tar.gz::https://codeload.github.com/tak0dan/sunshine-store/tar.gz/refs/tags/v0.12.2
 	source = uni-0.8.1.tar.gz::https://codeload.github.com/tak0dan/UNI-pkg-manager/tar.gz/refs/tags/v0.8.1
-	sha256sums = 45c543576cc8a6e38113559c00e16f21b08c47725b0511295286d0e3c2a21d7d
+	sha256sums = c02d20bb57331e0aa3563df043ca2d13ac9293c85e87c158de14d931c46c6ec9
 	sha256sums = a38ddb8cb7ca15046eecf0ec27abc5c5de2d378d3cc7c9aab79fcfbf2c1649aa
 
 pkgname = uni-pkg
