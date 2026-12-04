@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=plainva
-pkgver=0.9.0
+pkgver=0.9.1
 pkgrel=1
 url="https://$pkgname.com"
 _url="https://github.com/$pkgname/$pkgname"
@@ -26,7 +26,7 @@ makedepends=(cargo
 options=(!lto)
 _archive="$pkgname-$pkgver"
 source=("$_url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('d3d23c711e01837e7e06c2df54c609ae6abed3c8e12eba110e1232befcd78b3c')
+sha256sums=('4ceca3f74c9189ef4019b095682511252bbb2d167aad1b1a2ed14bb4c4e4f0d6')
 
 _srcenv() {
 	cd "$_archive"
