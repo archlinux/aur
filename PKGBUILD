@@ -1,7 +1,7 @@
 # Maintainer: Piero <biagini93@ik.me>
 pkgname=nirilayout-bin
 _pkgname=nirilayout
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="Quickly switch niri output configuration between different layouts (GTK switcher, prebuilt binary)"
 arch=('x86_64')
@@ -14,9 +14,9 @@ options=('!strip' '!debug')
 source=("$_pkgname-$pkgver::$url/releases/download/v$pkgver/$_pkgname"
         "LICENSE-$pkgver::https://raw.githubusercontent.com/Piero-93/nirilayout/v$pkgver/LICENSE"
         "README-$pkgver.md::https://raw.githubusercontent.com/Piero-93/nirilayout/v$pkgver/README.md")
-sha256sums=('7e60560e1368e77a553701efea3f9b95dedf7317765c1b1415e80c2ff80b7a8d'
+sha256sums=('c86be205b1016fda83f377da70aad33b6eae24823c2858652d032637c687567b'
             '25f0a4e4c698ba4069be66bfda51c61ae2067ee7882d542b2f254ea3e7dce39e'
-            '68fbdc5e7ca2a1ef40c83f02941e988746e293c19d3c46bda691630befddeac9')
+            '4d941bfc9d92d05fdd5215975a0d9bb2d699a1a26853619d110f34dec86863eb')
 
 package() {
 	install -Dm755 "$_pkgname-$pkgver" "$pkgdir/usr/bin/$_pkgname"

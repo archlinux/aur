@@ -1,6 +1,6 @@
 pkgbase = nirilayout-bin
 	pkgdesc = Quickly switch niri output configuration between different layouts (GTK switcher, prebuilt binary)
-	pkgver = 0.5.0
+	pkgver = 0.5.1
 	pkgrel = 1
 	url = https://github.com/Piero-93/nirilayout
 	arch = x86_64
@@ -17,11 +17,11 @@ pkgbase = nirilayout-bin
 	conflicts = nirilayout
 	options = !strip
 	options = !debug
-	source = nirilayout-0.5.0::https://github.com/Piero-93/nirilayout/releases/download/v0.5.0/nirilayout
-	source = LICENSE-0.5.0::https://raw.githubusercontent.com/Piero-93/nirilayout/v0.5.0/LICENSE
-	source = README-0.5.0.md::https://raw.githubusercontent.com/Piero-93/nirilayout/v0.5.0/README.md
-	sha256sums = 7e60560e1368e77a553701efea3f9b95dedf7317765c1b1415e80c2ff80b7a8d
+	source = nirilayout-0.5.1::https://github.com/Piero-93/nirilayout/releases/download/v0.5.1/nirilayout
+	source = LICENSE-0.5.1::https://raw.githubusercontent.com/Piero-93/nirilayout/v0.5.1/LICENSE
+	source = README-0.5.1.md::https://raw.githubusercontent.com/Piero-93/nirilayout/v0.5.1/README.md
+	sha256sums = c86be205b1016fda83f377da70aad33b6eae24823c2858652d032637c687567b
 	sha256sums = 25f0a4e4c698ba4069be66bfda51c61ae2067ee7882d542b2f254ea3e7dce39e
-	sha256sums = 68fbdc5e7ca2a1ef40c83f02941e988746e293c19d3c46bda691630befddeac9
+	sha256sums = 4d941bfc9d92d05fdd5215975a0d9bb2d699a1a26853619d110f34dec86863eb
 
 pkgname = nirilayout-bin
