@@ -13,9 +13,12 @@ python_packages_path=$(python3 -c 'import sysconfig; print(sysconfig.get_paths()
 post_install() {
   local strategy
   echo "Symlinking mitogen strategies to ansible"
-
+  if ! [ -d "$python_packages_path/ansible/plugins/strategy" ]; then
+    echo "Ansible plugins/strategy path not available."
+    return 1
+  fi
   for strategy in "${mitogen_strategies[@]}"; do
-    ln -srf "$python_packages_path/ansible_mitogen/plugins/strategy/$strategy.py" "$python_packages_path/ansible/plugins/strategy/"
+    ln -srf "$python_packages_path/ansible_mitogen/plugins/strategy/$strategy.py" "$python_packages_path/ansible/plugins/strategy/$strategy.py"
   done
 }
 
