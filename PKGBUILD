@@ -6,8 +6,8 @@
 # L'app riconosce di essere stata installata da qui (`/usr/bin`) e lascia gli aggiornamenti a pacman.
 
 pkgname=reasonance-bin
-pkgver=1.0.0
-pkgrel=3
+pkgver=2.0.0
+pkgrel=1
 # Il vecchio Reasonance (TNASRLSB/reasonance) su AUR era arrivato alla 3.2.x: senza `epoch` pacman
 # vedrebbe la 1.0.0 come più vecchia e non la proporrebbe mai a chi ha il pacchetto.
 epoch=1
@@ -15,7 +15,7 @@ pkgdesc='Accessible IDE over agentic CLIs: chat, preview and voice instead of a 
 arch=('x86_64')
 url='https://github.com/RSNNC/reasonance-build'
 # Il progetto non dichiara (ancora) una licenza: senza, valgono tutti i diritti riservati.
-license=('LicenseRef-Reasonance')
+license=('LicenseRef-Reasonance' 'OFL-1.1')
 depends=(
 	'webkit2gtk-4.1'
 	'gtk3'
@@ -39,11 +39,16 @@ conflicts=('reasonance')
 # Il binario arriva già ridotto all'osso dalla release: niente strip né pacchetto di debug.
 options=('!strip' '!debug')
 source=("reasonance-${pkgver}-linux-x86_64.tar.gz::https://github.com/RSNNC/reasonance-build/releases/download/v${pkgver}/reasonance-${pkgver}-linux-x86_64.tar.gz")
-sha256sums=('c4af5c2a8ec61eaa3ba155be58cb5fcadbf089b10e39c3eaad5dbc5e48a1e5ec')
+sha256sums=('9b631d2066520dba77e42d46c34c6a583fa00ae386ef9b463a828bdb3b209a3c')
 
 package() {
 	cd "reasonance-${pkgver}-linux-x86_64"
 	install -Dm755 reasonance "${pkgdir}/usr/bin/reasonance"
+	# i caratteri dentro il binario (DM Sans, Azeret Mono): la licenza OFL vuole il suo testo accanto
+	local ofl
+	for ofl in licenze/OFL-*.txt; do
+		install -Dm644 "${ofl}" "${pkgdir}/usr/share/licenses/${pkgname}/$(basename "${ofl}")"
+	done
 	local sz
 	for sz in 32 64 128; do
 		install -Dm644 "icons/${sz}x${sz}.png" \
