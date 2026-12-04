@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=futon-bin
-pkgver=1.2.6
+pkgver=1.2.7
 pkgrel=1
 pkgdesc="TUI manga reader"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/futon_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/futon_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('e5ddb97269ed342698df43aae3fcd785b591c130827a45c033aec13e1fa66ad4')
-sha256sums_aarch64=('6a81be751735442079a123ca8d52d92e614353155829e3f25d09b61001a96967')
+sha256sums_x86_64=('aab5c45c2e474fa05fa375c74b6faad0f1f987651ead27ce576b26cf7a1ac13e')
+sha256sums_aarch64=('c28548f1c38772ce6b9219e604a9e282807dce1483ecb2b305789bd728201175')
 
 package() {
   install -Dm755 "futon" "${pkgdir}/usr/bin/futon"
