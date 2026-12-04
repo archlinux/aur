@@ -1,6 +1,6 @@
 # Maintainer: mapleafgo <mapleafgo at 163 dot com>
 pkgname=singcast-cli
-pkgver=1.3.0
+pkgver=1.3.2
 pkgrel=1
 pkgdesc="A clash core based on sing-box"
 arch=('x86_64' 'aarch64')
@@ -15,5 +15,5 @@ package() {
   install -Dm755 "${srcdir}/singcast-linux-"* "${pkgdir}/usr/bin/singcast-cli"
 }
 
-sha256sums_x86_64=('4e38c257ccbb146c36fb339c812060a54ff87cf7d89d5c99a9858d6428ca3167')
-sha256sums_aarch64=('71d92bccd8edfe54fd080e62d6debcd645fb71258e73a038a428062db1c4e4bb')
+sha256sums_x86_64=('3977b9079bf1e123aaefa30402d058de1026733cb570a14b3637bcc47803ef5d')
+sha256sums_aarch64=('89c47ca8c18163b4a691fe8c11a40f2751318466e53e32347eca302c705b98dc')
