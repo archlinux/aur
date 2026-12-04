@@ -6,7 +6,7 @@
 # scripts/aur-files.sh vX.Y.Z in an Arch container, or makepkg from a copy.
 
 pkgname=emobie
-pkgver=0.11.3
+pkgver=0.11.4
 pkgrel=1
 pkgdesc="Compact emoji palette with macros and optional text expansion"
 arch=('x86_64')
@@ -29,7 +29,7 @@ optdepends=(
   'noto-fonts: characters for every font style (script, fraktur, circled and the rest)'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('da019c8d9eed589b9d28306ccddb95298abbca47c32c7eac97ae0b009ae1620c')
+sha256sums=('70d797f26c22410da059e9cd0fba62f2f8f1aad45e3c4e5c356926310fd321af')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
@@ -65,16 +65,12 @@ package() {
     "$pkgdir/usr/lib/systemd/user/emobie-inputd.service"
   install -Dm755 packaging/setup-input-access.sh \
     "$pkgdir/usr/share/emobie/setup-input-access.sh"
-  install -Dm755 packaging/bootstrap-inputd-host.sh \
-    "$pkgdir/usr/share/emobie/bootstrap-inputd-host.sh"
   install -Dm644 packaging/udev/99-emobie-input.rules \
     "$pkgdir/usr/share/emobie/99-emobie-input.rules"
   install -Dm644 packaging/udev/98-emobie-keyboard-read.rules \
     "$pkgdir/usr/share/emobie/98-emobie-keyboard-read.rules"
   install -Dm644 packaging/polkit/io.github.asafelobotomy.emobie.inputd.policy \
     "$pkgdir/usr/share/polkit-1/actions/io.github.asafelobotomy.emobie.inputd.policy"
-  install -Dm644 packaging/selinux/emobie-inputd.te \
-    "$pkgdir/usr/share/emobie/selinux/emobie-inputd.te"
   install -Dm644 packaging/io.github.asafelobotomy.emobie.desktop \
     "$pkgdir/usr/share/applications/io.github.asafelobotomy.emobie.desktop"
   for pair in \
