@@ -1,6 +1,6 @@
 pkgbase = agent-glovebox
 	pkgdesc = Hardware-isolated, firewalled microVM sandbox for AI agent evals and coding
-	pkgver = 0.116.1
+	pkgver = 0.117.0
 	pkgrel = 1
 	url = https://github.com/AlexanderMattTurner/agent-glovebox
 	install = agent-glovebox.install
@@ -16,7 +16,7 @@ pkgbase = agent-glovebox
 	optdepends = docker-buildx: the build plugin that local sandbox image build runs through
 	optdepends = nodejs: runtime backing pnpm and the in-image install
 	optdepends = npm: package manager backing the in-image install
-	source = agent-glovebox-0.116.1.tar.gz::https://github.com/AlexanderMattTurner/agent-glovebox/releases/download/v0.116.1/agent-glovebox-0.116.1.tar.gz
-	sha256sums = 95874389cfec203a5903a3dee1e1212111a58a363d20b73db852e78b8ae31576
+	source = agent-glovebox-0.117.0.tar.gz::https://github.com/AlexanderMattTurner/agent-glovebox/releases/download/v0.117.0/agent-glovebox-0.117.0.tar.gz
+	sha256sums = c4c450a374447e9a3001b23cee7dee5ae8f47f9ba55f098da36e7cccc3fd98f4
 
 pkgname = agent-glovebox
