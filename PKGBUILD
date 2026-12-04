@@ -1,56 +1,53 @@
-# Maintainer: J. Rechsteiner <jrechsteiner@bluewin.ch>
+# Maintainer: Jürg Rechsteiner <info@computer-experte.ch>
 pkgname=verlauf-leeren
-pkgver=1.3.0
+pkgver=2.0.0
 pkgrel=2
-pkgdesc="Ein Tool zum Leeren des Verlaufs"
+pkgdesc="Selektives Löschen von KDE-/GTK-Verlaufs- und Cache-Daten (GUI und CLI)"
 arch=('any')
 url="https://github.com/wergosam/verlauf-leeren"
 license=('GPL-3.0-or-later')
 depends=('python' 'python-pyqt6')
+optdepends=('libnotify: Desktop-Benachrichtigungen (--notify)'
+            'qt6-tools: qdbus6 für Klipper und Abmelden')
 makedepends=('git')
-provides=('verlauf-leeren')
-conflicts=('verlauf-leeren')
+# Der Tag v${pkgver} muss im Repository existieren (git tag v2.0.0 && git push --tags)
+source=("${pkgname}::git+${url}.git#tag=v${pkgver}")
+sha256sums=('cc2a8a182a7127d56018b771096228c92f1c73fc1c686fe77d3d7d1be7178090')
 
-# Wichtig: Die lokale .desktop-Datei wird hier als relative Quelle hinzugefügt
-source=("${pkgname}::git+https://github.com/wergosam/verlauf-leeren.git"
-        "verlauf-leeren.desktop")
-sha256sums=('SKIP'
-            '4a956c1aaba7844d7ce4e814e17b66878bc1171c90b1e613e48029c2ba1785ca')
+check() {
+    cd "${pkgname}"
+    # Die Tests brauchen kein echtes Qt (die GUI wird mit einem Stub geprüft)
+    python -m unittest discover -s tests -t .
+}
 
 package() {
     cd "${pkgname}"
 
-    # 1. Programmverzeichnis erstellen und den Code dorthin kopieren
-    install -d "${pkgdir}/usr/share/verlauf-leeren"
-    cp -r * "${pkgdir}/usr/share/verlauf-leeren/"
+    # 1. Programm (Paket + Starter)
+    install -d "${pkgdir}/usr/share/${pkgname}"
+    cp -r verlauf_leeren "${pkgdir}/usr/share/${pkgname}/"
+    find "${pkgdir}/usr/share/${pkgname}" -name __pycache__ -type d -prune -exec rm -rf {} +
+    install -Dm755 verlauf-leeren.py "${pkgdir}/usr/share/${pkgname}/verlauf-leeren.py"
 
-    # 2. Ausführbaren Starter in /usr/bin erstellen
+    # 2. Ausführbarer Starter in /usr/bin
     install -d "${pkgdir}/usr/bin"
-    cat <<EOF > "${pkgdir}/usr/bin/verlauf-leeren"
-#!/bin/sh
-exec python3 /usr/share/verlauf-leeren/verlauf-leeren.py "\$@"
-EOF
-    chmod +x "${pkgdir}/usr/bin/verlauf-leeren"
+    printf '%s\n' '#!/bin/sh' \
+        'exec python3 /usr/share/verlauf-leeren/verlauf-leeren.py "$@"' \
+        > "${pkgdir}/usr/bin/${pkgname}"
+    chmod 755 "${pkgdir}/usr/bin/${pkgname}"
 
-    # 3. Icon installieren
-    if [ -f "verlauf-leeren.svg" ]; then
-        install -Dm644 "verlauf-leeren.svg" \
-            "${pkgdir}/usr/share/icons/hicolor/scalable/apps/verlauf-leeren.svg"
-    fi
+    # 3. Icons: alle Größen ins hicolor-Theme (+ Fallback in pixmaps)
+    for f in icons/hicolor/*/apps/${pkgname}.png; do
+        size="$(basename "$(dirname "$(dirname "$f")")")"
+        install -Dm644 "$f" "${pkgdir}/usr/share/icons/hicolor/${size}/apps/${pkgname}.png"
+    done
+    install -Dm644 "${pkgname}.png" "${pkgdir}/usr/share/pixmaps/${pkgname}.png"
 
-    if [ -f "verlauf-leeren.png" ]; then
-        install -Dm644 "verlauf-leeren.png" \
-            "${pkgdir}/usr/share/pixmaps/verlauf-leeren.png"
-    fi
+    # 4. Starter im Anwendungsmenü
+    install -Dm644 "${pkgname}.desktop" "${pkgdir}/usr/share/applications/${pkgname}.desktop"
 
-    # 4. .desktop-Datei korrekt aus dem Quellverzeichnis ($srcdir) installieren
-    install -Dm644 "$srcdir/verlauf-leeren.desktop" \
-        "${pkgdir}/usr/share/applications/${pkgname}.desktop"
-
-    # 5. Lizenzdatei ordnungsgemäß installieren
-    if [ -f LICENSE ]; then
-        install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
-    elif [ -f COPYING ]; then
-        install -Dm644 COPYING "${pkgdir}/usr/share/licenses/${pkgname}/COPYING"
-    fi
+    # 5. Lizenz und Dokumentation
+    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+    install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+    install -Dm644 README.de.md "${pkgdir}/usr/share/doc/${pkgname}/README.de.md"
 }
