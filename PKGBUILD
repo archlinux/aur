@@ -6,8 +6,8 @@
 # 通过系统 electron43 运行，与国际版、kimi-work-bin 可并存。
 
 pkgname=kimi-work-cn-bin
-pkgver=3.2.29
-pkgrel=2
+pkgver=3.2.30
+pkgrel=1
 _prefix='/opt/kimi-work-cn'
 pkgdesc='Kimi Work desktop client, mainland China build pinned to the China region'
 arch=('x86_64')
@@ -43,7 +43,7 @@ noextract=("kimi_${pkgver}.exe")
 sha256sums=(
   '85e9c4268a8ee267755f0f3faa4b7cd957db27d57d0c22d53cb2c691d34f0ec2'
   '817e0d47bca30dfb87aa2e9df40fb94ba1d3704305d2b6b0f2b4359e4ab7e304'
-  '7d8d45288ddc4cf56ad07b3eaa9ab2c72b39afd441479c9dabb1dcde52c824c4'
+  '395246a18a64ff70b3a2b65bd9b4ba2cec5a62c1b031ebbb1dbd8be9ba3a9543'
   '51c1c2a95bc83082315531565fdb240af49967614c6eb098e339ae8594782e6f'
   '45c7624addd5a291ee020b20f7f890608c9291306a9d65905371583636648e41'
   'ab973d8d007cfed09bf051378baf4fd220f545a5533ab5e9269aad8674e7f468'
@@ -56,7 +56,7 @@ sha256sums=(
   '3c7318f245a03160c859da344a39cf7f53ad7b54f452822af54e0cf3225071dd'
   '45774e46306a81675a950e940ebab249aef9128267a561874d8c531e99ce245a'
 )
-sha256sums_x86_64=('2afd2550eec778c9bc0f01632ad3a2bdc6b344789b4a7ce847f6491640cd9bef')
+sha256sums_x86_64=('3f04a889f04bf66c44b58b7bf46924a1210762f5339bc290577fe333728a26bc')
 
 prepare() {
   local _res="${srcdir}/payload/resources/resources"
@@ -114,8 +114,9 @@ prepare() {
 
   node "${srcdir}/patch-region.js" "${srcdir}/app" china kimi-desktop-cn
   grep -qF 'return "china";' "${srcdir}/app/out/main/index.js"
-  # 上游自带 1 处 return "china" 字面量；区域判定与设备区域两个 getter 各 1 处。
-  [ "$(grep -cF 'return "china";' "${srcdir}/app/out/main/index.js")" -ge 3 ]
+  # 3.2.30 起上游只剩区域判定与设备区域两个 getter（无自带 china 字面量），
+  # 补丁后应恰好出现 2 处。
+  [ "$(grep -cF 'return "china";' "${srcdir}/app/out/main/index.js")" -ge 2 ]
   grep -qE '_0x[0-9a-f]+ = null, _0x[0-9a-f]+ = "china";' \
     "${srcdir}/app/out/main/index.js"
   grep -qF '(process.env["KIMI_WORK_RESOURCES"] || process[' \
