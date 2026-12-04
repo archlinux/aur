@@ -1,6 +1,6 @@
 # Maintainer: Bernardo Gomes <bernardopg@users.noreply.github.com>
 pkgname=wingdrive-nightly
-pkgver=3.12.0
+pkgver=3.13.0
 pkgrel=1
 pkgdesc='WingDrive desktop file manager, every release including alpha, beta and rc'
 arch=('x86_64')
@@ -18,10 +18,10 @@ optdepends=('python: adapters from the store (Obsidian, GitHub and others)'
 provides=('wingdrive')
 conflicts=('wingdrive' 'wingdrive-bin')
 options=('!strip' '!debug')
-_upstream_version=3.12.0
-source=("WingDrive-3.12.0-x86_64.AppImage::https://github.com/bernardopg/wingdrive/releases/download/v${_upstream_version}/WingDrive-3.12.0-x86_64.AppImage"
+_upstream_version=3.13.0
+source=("WingDrive-3.13.0-x86_64.AppImage::https://github.com/bernardopg/wingdrive/releases/download/v${_upstream_version}/WingDrive-3.13.0-x86_64.AppImage"
         "LICENSE::https://github.com/bernardopg/wingdrive/releases/download/v${_upstream_version}/LICENSE")
-sha256sums=('d1975d5c2e8d2a5bf45c61e25e92bdf6178b4f3e3157e6ea3f7998fa53a36ce9' '57b9dfbad7aaae518f06685835124ca850c722aceef664feaf6a05144b0e7ae8')
+sha256sums=('d9faf04080cb5d55dd68aac8f43f84b20885cdcb8d76d908575ffbef0e824c15' '57b9dfbad7aaae518f06685835124ca850c722aceef664feaf6a05144b0e7ae8')
 
 # The AppImage carries an Ubuntu GTK/WebKit stack. Loading it next to Arch's
 # libraries breaks host tools (gdbus) and crashes WebKit on exit, so only the
@@ -30,8 +30,8 @@ sha256sums=('d1975d5c2e8d2a5bf45c61e25e92bdf6178b4f3e3157e6ea3f7998fa53a36ce9' '
 _bundled_libs='libavcodec.so.* libavfilter.so.* libavformat.so.* libavutil.so.* libpostproc.so.* libswresample.so.* libswscale.so.*'
 
 prepare() {
-  chmod +x "WingDrive-3.12.0-x86_64.AppImage"
-  "./WingDrive-3.12.0-x86_64.AppImage" --appimage-extract > /dev/null
+  chmod +x "WingDrive-3.13.0-x86_64.AppImage"
+  "./WingDrive-3.13.0-x86_64.AppImage" --appimage-extract > /dev/null
   find squashfs-root -type d -exec chmod 755 {} +
 }
 
