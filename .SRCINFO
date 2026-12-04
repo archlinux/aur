@@ -1,6 +1,6 @@
 pkgbase = magpie-bin
 	pkgdesc = One place to pick every AI coding agent's model: Codex, Claude Code, Gemini CLI and more
-	pkgver = 0.1.5365
+	pkgver = 0.1.5584
 	pkgrel = 1
 	url = https://usemagpie.ai
 	arch = x86_64
@@ -17,13 +17,13 @@ pkgbase = magpie-bin
 	conflicts = magpie
 	options = !strip
 	options = !debug
-	source = magpie-0.1.5365-LICENSE::https://raw.githubusercontent.com/yetone/magpie/v0.1.5365/LICENSE
-	source = magpie-icon-0.1.5365.png::https://usemagpie.ai/img/icon-256.png
+	source = magpie-0.1.5584-LICENSE::https://raw.githubusercontent.com/yetone/magpie/v0.1.5584/LICENSE
+	source = magpie-icon-0.1.5584.png::https://usemagpie.ai/img/icon-256.png
 	sha256sums = 79d2c8444715d4bc453ec4f8a0aaf2051a4c1ee5ac08f5bd2e5848aef87c7572
 	sha256sums = 57437c6596e05a8fcfc42d4288c030aa00ed86b69fe35d464d69d7026150c704
-	source_x86_64 = magpie-0.1.5365-amd64::https://github.com/yetone/magpie-releases/releases/download/v0.1.5365/magpie-linux-amd64
-	sha256sums_x86_64 = bda234dfcc3fb6319db222155940ffab38a4ea24c9ed6ebdacad42a5faf2222e
-	source_aarch64 = magpie-0.1.5365-arm64::https://github.com/yetone/magpie-releases/releases/download/v0.1.5365/magpie-linux-arm64
-	sha256sums_aarch64 = 436408bce53a77ede4b4beaaf22c56cabb8a9445e6f027ca163a36d595ff2d22
+	source_x86_64 = magpie-0.1.5584-amd64::https://github.com/yetone/magpie-releases/releases/download/v0.1.5584/magpie-linux-amd64
+	sha256sums_x86_64 = 2e8894cb856e383f4c37e67dad3540ae16b088e2135a879f3f284362e0cb5b8d
+	source_aarch64 = magpie-0.1.5584-arm64::https://github.com/yetone/magpie-releases/releases/download/v0.1.5584/magpie-linux-arm64
+	sha256sums_aarch64 = eb613c1a3daf135fde2a845a436c83b9bec21c831912b8a795f52432f6edd88d
 
 pkgname = magpie-bin
