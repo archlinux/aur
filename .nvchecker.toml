@@ -1,0 +1,8 @@
+[open-suite-bin]
+source = "github"
+github = "scottsturrock/open-suite"
+use_latest_release = true
+# Upstream tags are build timestamps (YYYYMMDD-HHMMSS); pkgver may not contain
+# a hyphen, so the tag is rewritten to YYYYMMDD.HHMMSS to match the PKGBUILD.
+from_pattern = '^(\d{8})-(\d{6})$'
+to_pattern = '\1.\2'
