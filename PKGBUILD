@@ -9,10 +9,11 @@
 # this branch rather than from a hardcoded mainline release tag.
 # lilac advances _commit on new rocm-branch commits (see lilac.yaml);
 # pkgver() then picks up the new describe output automatically.
+# pkgrel=4: lilac clean-chroot validation of the new describe-based pkgver
 pkgname=fastllm-rocm-git
 _commit=b71261900380cf32a797b9c6b4acabd297c04c65
 pkgver=0.1.8.2.r16.gb712619
-pkgrel=3
+pkgrel=4
 pkgdesc='FastLLM inference engine (CLI + quant tools), gfx90a ROCm/HIP build'
 arch=('x86_64')
 url='https://github.com/ztxz16/fastllm'
