@@ -1,6 +1,6 @@
 pkgbase = noti-fi-bin
 	pkgdesc = Notification daemon (notifd), command line (notify) and control panel for KDE Plasma and Hyprland on Wayland (prebuilt)
-	pkgver = 0.26.2
+	pkgver = 0.26.3
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/noti-fi
 	arch = x86_64
@@ -16,13 +16,13 @@ pkgbase = noti-fi-bin
 	optdepends = qt6-multimedia: audio and video players in popups
 	optdepends = flatpak: per-app notification permissions for Flatpak apps
 	optdepends = uq: the Notifications page in uQ Settings
-	provides = noti-fi=0.26.2
+	provides = noti-fi=0.26.3
 	conflicts = noti-fi
 	conflicts = uq<0.3.41
-	noextract = noti-fi-0.26.2-1-x86_64.pkg.tar.zst
+	noextract = noti-fi-0.26.3-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = noti-fi-0.26.2-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/noti-fi/releases/download/v0.26.2/noti-fi-0.26.2-1-x86_64.pkg.tar.zst
-	sha256sums = c9274bbfd19c8cdfcbca5fac27d5da9855acce8aec51d85254b98c0a3c77385d
+	source = noti-fi-0.26.3-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/noti-fi/releases/download/v0.26.3/noti-fi-0.26.3-1-x86_64.pkg.tar.zst
+	sha256sums = 7a8fa338923d63a1e0fbc82930bc4cd0db823b3e70c1086a0750a5aac18fae6c
 
 pkgname = noti-fi-bin
