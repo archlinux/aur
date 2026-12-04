@@ -1,8 +1,13 @@
 # digger-git — AUR package
 
-AUR packaging for [Digger Reloaded](https://github.com/sobomax/digger), the
-actively developed fork of Andrew Jenner's Digger Remastered. Live-git build
-following the AUR VCS package guidelines.
+AUR packaging for [Digger Reloaded](https://github.com/directrix1/digger),
+the maintained fork of sobomax/digger (itself the actively developed fork of
+Andrew Jenner's Digger Remastered). Live-git build following the AUR VCS
+package guidelines. Builds from the maintained fork at
+`directrix1/digger`, which carries local improvements (e.g. resizable and
+maximizable window with aspect ratio preserved, Alt-F11 to maximize, `/W`
+startup flag) on top of sobomax/digger; switch the two URLs in the PKGBUILD
+back to `sobomax/digger` if those ever get merged upstream.
 
 ## Why this package exists
 

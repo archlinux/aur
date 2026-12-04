@@ -2,19 +2,20 @@
 # Contributor: Previous digger AUR maintainers (see the old 'digger' pkgbase)
 # Contributor: Daniel J Griffiths <ghost1227@archlinux.us>
 
-# Live-git build of https://github.com/sobomax/digger (Digger Reloaded), the
-# actively developed fork of Andrew Jenner's Digger Remastered. Per the AUR
-# VCS package guidelines no commit is needed when upstream merely adds
-# commits; only push when the packaging itself changes.
+# Live-git build of https://github.com/directrix1/digger (Digger Reloaded),
+# the maintained fork of sobomax/digger, itself an actively developed fork
+# of Andrew Jenner's Digger Remastered. Per the AUR VCS package guidelines
+# no commit is needed when upstream merely adds commits; only push when the
+# packaging itself changes.
 
 pkgname=digger-git
 # Baseline from the last verified build (r<commits>.<hash> of master); the
 # pkgver() helper below computes the live value on every build.
-pkgver=r643.638125e
+pkgver=r644.17a032d
 pkgrel=1
 pkgdesc="Classic 1983 arcade mining game, remastered fork with SDL2 and SIP network play (git)"
 arch=('x86_64')
-url="https://github.com/sobomax/digger"
+url="https://github.com/directrix1/digger"
 # Upstream is mixed-licensed: GPL-2.0-only, BSD-2-Clause, Beer-Ware and
 # public-domain pieces; see debian/copyright and pkg/windows/LICENSE upstream.
 license=('GPL-2.0-only' 'BSD-2-Clause' 'Beerware')
@@ -22,7 +23,7 @@ depends=('sdl2' 'zlib' 'libx11' 'gcc-libs')
 makedepends=('cmake' 'git')
 provides=('digger')
 conflicts=('digger')
-source=('git+https://github.com/sobomax/digger.git'
+source=('git+https://github.com/directrix1/digger.git'
         'digger.desktop'
         'digger.xpm'
         'LICENSE.Beerware')
