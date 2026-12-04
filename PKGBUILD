@@ -1,5 +1,5 @@
 pkgname=agrum
-pkgver=3.4.0
+pkgver=3.5.0
 pkgrel=1
 pkgdesc="C++ Bayesian networks library"
 license=(LGPL-3.0-or-later)
@@ -8,7 +8,7 @@ url="http://agrum.gitlab.io/"
 depends=('python-pydot' 'python-matplotlib' 'python-six' 'ipython' 'python-ipykernel' 'python-pandas' 'python-scikit-learn' 'python-cairosvg' 'unixodbc')
 makedepends=('cmake' 'swig')
 source=("https://gitlab.com/agrumery/aGrUM/-/archive/${pkgver}/aGrUM-${pkgver}.tar.bz2")
-sha256sums=('d994070f09efd43617c4ccead9c38e9f937913bd37bc40dc2cdfacc4a09eed7d')
+sha256sums=('4f28e25cd2058d9d946ce1c9467f5f9119225a571c30c7c1550f3c9425ca2d7e')
 
 build() {
   cd "$srcdir/aGrUM-$pkgver"
