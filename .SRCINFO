@@ -1,0 +1,22 @@
+pkgbase = serv-cli
+	pkgdesc = A fast, single-binary static file server with a built-in file browser and viewers
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/codemonkey800/serv
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	makedepends = nodejs
+	makedepends = pnpm
+	depends = gcc-libs
+	depends = glibc
+	optdepends = ffmpeg: video thumbnails and metadata
+	provides = serv-cli
+	conflicts = serv-cli-bin
+	conflicts = serv-bin
+	options = !lto
+	source = serv-cli-0.1.0.tar.gz::https://github.com/codemonkey800/serv/releases/download/v0.1.0/source.tar.gz
+	sha256sums = ff5ae8146629f6007f66b2ddc5079f0071fafa3a1f379f746bf4ae7a6c649e19
+
+pkgname = serv-cli
