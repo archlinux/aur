@@ -1,6 +1,6 @@
 pkgbase = electron-castlab-bin
 	pkgdesc = Electron for Content Security (ECS) is a fork of Electron created by castLabs to facilitate the use of Google's Widevine Content Decryption Module (CDM) for DRM-enabled playback within Electron
-	pkgver = v45.2.1+wvcus
+	pkgver = v45.5.0+wvcus
 	pkgrel = 1
 	url = https://github.com/castlabs/electron-releases
 	arch = x86_64
@@ -21,9 +21,9 @@ pkgbase = electron-castlab-bin
 	sha256sums = 354a67d856e5940040371daa01328a80d7184c564f746f5565e4038c126d203c
 	sha256sums = b3be2089b97573fc4bd8e5e9b9ded130c9b8c665eeee73d6fde78f1fbbdca0b6
 	sha256sums = 27eee4f74b719af2c24e1ca45ea6c5fc598863f5dba49180e2c22510c42be3c3
-	source_x86_64 = https://github.com/castlabs/electron-releases/releases/download/v45.2.1+wvcus/electron-v45.2.1+wvcus-linux-x64.zip
-	sha256sums_x86_64 = 18953cdab1cdc2499f9b0089f85d069559bf992145008a40aacd0d7714b97960
-	source_aarch64 = https://github.com/castlabs/electron-releases/releases/download/v45.2.1+wvcus/electron-v45.2.1+wvcus-linux-arm64.zip
-	sha256sums_aarch64 = 4eaa98ae93b98377f1fb3b8ab403a2132a301cd04f05322fcf4a90d29ac68ce1
+	source_x86_64 = https://github.com/castlabs/electron-releases/releases/download/v45.5.0+wvcus/electron-v45.5.0+wvcus-linux-x64.zip
+	sha256sums_x86_64 = e935b347a661ad4f12714fae91bdc63d3be650bc2742d20485114f13a600914f
+	source_aarch64 = https://github.com/castlabs/electron-releases/releases/download/v45.5.0+wvcus/electron-v45.5.0+wvcus-linux-arm64.zip
+	sha256sums_aarch64 = 118186a3f28912bcc73f49a869f35a029af570cfd06c8bc4930baef470e8b897
 
 pkgname = electron-castlab-bin
