@@ -1,6 +1,6 @@
 pkgbase = icebath
 	pkgdesc = A tiling agentic harness and netrunner toolkit
-	pkgver = 2.0.5
+	pkgver = 2.0.6
 	pkgrel = 1
 	url = https://icebath.app
 	arch = aarch64
@@ -12,7 +12,7 @@ pkgbase = icebath
 	conflicts = icebath-bin
 	provides = icebath
 	
-	source = icebath_2.0.5.tar.gz::https://github.com/nickheyer/icebath/releases/download/v2.0.5/icebath-2.0.5.tar.gz
-	sha256sums = 384d499a752d5f8c029e776a3067baa023450ef2c6a5d8556135a61cc661eb39
+	source = icebath_2.0.6.tar.gz::https://github.com/nickheyer/icebath/releases/download/v2.0.6/icebath-2.0.6.tar.gz
+	sha256sums = 1147a949e5ce1ca35ced7bc88348ad4c7458d2eaec6fd1cd3b3bfec856f7e62a
 	
 pkgname = icebath
