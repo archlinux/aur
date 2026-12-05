@@ -2,7 +2,7 @@
 # Contributor: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=rexposome
-_pkgver=1.36.0
+_pkgver=1.36.1
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -43,8 +43,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('a2f7e7fcd6ec7a1e3d57f2e78bf6ea99')
-b2sums=('3e5b1d071ed584eaa6935853572c230abc0fc7e4c2fd277bb0f30ffe48e4b0ebb2fcd811412548ea3d3abe83cc8557727e5f6de26b2403b3c07045e25a3f11de')
+md5sums=('c94bab5862245589b69a46829ef48923')
+b2sums=('39b4d3513e61bf0ea3cf32c32929a2d0c9b56337598802a88a4ef3565967bda7d9c0e30faf2c88c1c21de1ebc9136894123e29f4ab9d1c2fb74c2a1e117c2004')
 
 build() {
   mkdir build
