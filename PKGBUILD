@@ -1,3 +1,4 @@
+# Maintainer: n0yd <deehark87@gmail.com>
 pkgname=gt4-revisited-git
 pkgver=0.1.2.r2.g1f74d9e
 pkgrel=1
