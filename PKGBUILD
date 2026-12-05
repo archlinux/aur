@@ -1,7 +1,7 @@
 # Maintainer: Lex Black <autumn-wind@web.de>
 
 pkgname=wg-cmd
-pkgver=0.1.10
+pkgver=0.1.11
 pkgrel=1
 pkgdesc="TUI for managing WireGuard configuration files "
 arch=(x86_64)
@@ -9,7 +9,7 @@ url="https://github.com/AndrianBdn/wg-cmd"
 license=('MIT')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/AndrianBdn/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('6aa1407626edf25d825d24fc354438b98aab8029d197ddfea86bc752030136bc9c5e13b29257f6f795aec96336df46240aef95d0880e3137c07c591fdd8958f6')
+b2sums=('93dd48cc135514f824ae74d0860c57ce271e02d61265f4ce3ee615308602f9c77402dff8c7b1100fa28ef38a5d8794f75f3318680e2b9aacad8fd0c529663cc8')
 
 
 prepare(){
