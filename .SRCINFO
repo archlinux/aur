@@ -1,6 +1,6 @@
 pkgbase = ember-p2p-bin
 	pkgdesc = Modern eMule KAD client built with Rust and Tauri
-	pkgver = 1.8.2
+	pkgver = 1.8.3
 	pkgrel = 1
 	url = https://github.com/untaimed18/Ember-P2P
 	arch = x86_64
@@ -19,11 +19,11 @@ pkgbase = ember-p2p-bin
 	optdepends = xdg-utils: open folders and links from the app
 	provides = ember-p2p
 	conflicts = ember-p2p
-	noextract = Ember_1.8.2_amd64.deb
+	noextract = Ember_1.8.3_amd64.deb
 	options = !debug
-	source = LICENSE-1.8.2::https://raw.githubusercontent.com/untaimed18/Ember-P2P/v1.8.2/LICENSE
+	source = LICENSE-1.8.3::https://raw.githubusercontent.com/untaimed18/Ember-P2P/v1.8.3/LICENSE
 	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
-	source_x86_64 = https://github.com/untaimed18/Ember-P2P/releases/download/v1.8.2/Ember_1.8.2_amd64.deb
-	sha256sums_x86_64 = dd36b1c1af9f0b2e5d78abb992675d40434a2696eef77875834ac8b87cbe0975
+	source_x86_64 = https://github.com/untaimed18/Ember-P2P/releases/download/v1.8.3/Ember_1.8.3_amd64.deb
+	sha256sums_x86_64 = 093ec88db6c063b22fc03e3fbc181a51ab789de631bc17448ca7508976b4ba3d
 
 pkgname = ember-p2p-bin
