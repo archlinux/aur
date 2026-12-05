@@ -2,7 +2,7 @@
 pkgname=nuvie-git # '-bzr', '-git', '-hg' or '-svn'
 pkgver=r1989.759cc0c3
 pkgrel=1
-pkgdesc="A modern open-source engine for Ultima 6, Martian Dreams, and Savage Empire"
+pkgdesc="A modern open-source engine for Ultima 6, Martian Dreams, and Savage Empire (deprecated; use ScummVM instead)"
 arch=(x86_64)
 url="https://github.com/nuvie/nuvie"
 license=('GPL-2.0-only')
