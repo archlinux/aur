@@ -1,6 +1,6 @@
 pkgbase = rgx-cli
 	pkgdesc = A terminal regex tester with real-time matching and multi-engine support
-	pkgver = 0.14.2
+	pkgver = 0.14.3
 	pkgrel = 1
 	url = https://github.com/brevity1swos/rgx
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = rgx-cli
 	provides = rgx
 	conflicts = rgx
 	options = !lto
-	source = rgx-cli-0.14.2.tar.gz::https://github.com/brevity1swos/rgx/archive/refs/tags/v0.14.2.tar.gz
-	sha512sums = 6f3f62225a2c19b3cb33c62e9ae9f7833bba8964c1e99a2520487486a729dfb25c3cb5de05cbad55b569fa4bf354b0efbb9d86c47d8add23227a643cee848fe6
+	source = rgx-cli-0.14.3.tar.gz::https://github.com/brevity1swos/rgx/archive/refs/tags/v0.14.3.tar.gz
+	sha512sums = aa61f966889049c864304543c72c316696de279bae20c73045996cf2cb5b3337e464cc9d870fdf8b13f2c4f92e654c187313d34d2de5962c5e14b6e678ce1a70
 
 pkgname = rgx-cli
