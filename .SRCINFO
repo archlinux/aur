@@ -1,6 +1,6 @@
 pkgbase = kyko
 	pkgdesc = Drop-down terminal for uQ and other Wayland desktops
-	pkgver = 1.4.2
+	pkgver = 1.4.3
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/kyko
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = kyko
 	optdepends = unicode-character-database: Ctrl+Shift+U finds characters by name
 	conflicts = uq<0.3.41
 	options = !lto
-	source = kyko-1.4.2.tar.gz::https://github.com/asafelobotomy/kyko/releases/download/v1.4.2/kyko-1.4.2.tar.gz
-	sha256sums = 7b30d955626a24a33b6962c1a1bf36e53d1ab56503409d7594f4c9a217f7d031
+	source = kyko-1.4.3.tar.gz::https://github.com/asafelobotomy/kyko/releases/download/v1.4.3/kyko-1.4.3.tar.gz
+	sha256sums = 00c17f9c8ac678abbe0895d7dae45d62ec08e72e7ec6593e8557f17b43d3543c
 
 pkgname = kyko
