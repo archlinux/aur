@@ -1,6 +1,6 @@
 # Maintainer: yeet <support@yeet.cx>
 pkgname=yeet-bin
-pkgver=0.25.0
+pkgver=0.26.0
 pkgrel=1
 pkgdesc="yeet daemon and associated tools"
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ package() {
   bsdtar -xf "yeet-${pkgver}-${pkgrel}-${CARCH}.pkg.tar.zst" -C "${pkgdir}"
   rm -f "${pkgdir}/.PKGINFO" "${pkgdir}/.INSTALL" "${pkgdir}/.MTREE" "${pkgdir}/.BUILDINFO"
 }
-sha256sums_x86_64=('2f8072fbb2c9a6d334ccab126a50d2df12cc961def8d6e6431cb6a6229667f15'
+sha256sums_x86_64=('4e413ee94cd2b121f285507456ed40396dbbe788e2531130519caa410045d877'
                    'SKIP')
-sha256sums_aarch64=('3e620e6991973d02c85ed65d175e3b9ef8490d9e745a67c8d5658c314761264f'
+sha256sums_aarch64=('8238233e88a424e052f8d6fa35ee7ea9780d72406eed7c7e404aec95c8fb702b'
                     'SKIP')
