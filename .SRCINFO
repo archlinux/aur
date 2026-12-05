@@ -1,6 +1,6 @@
 pkgbase = tasks-org-appimage
 	pkgdesc = Bringing Astrid Tasks back from the dead
-	pkgver = 15.9.1
+	pkgver = 15.14.2
 	pkgrel = 1
 	url = https://github.com/tasks/tasks
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = tasks-org-appimage
 	conflicts = tasks-org
 	options = !strip
 	options = !debug
-	source = tasks-org-15.9.1.AppImage::https://github.com/tasks/tasks/releases/download/15.9.1/tasks-org-linux-x86_64.AppImage
-	sha256sums = 26a2ad803c513d32ada834815171988eb02ca804d1cf99d8f0116e80bae2903e
+	source = tasks-org-15.14.2.AppImage::https://github.com/tasks/tasks/releases/download/15.14.2/tasks-org-linux-x86_64.AppImage
+	sha256sums = 43bed21c6d55eff4cb0af86dbcb00115dd21bd02270bd4d0b5a2df21fd1b80cd
 
 pkgname = tasks-org-appimage
