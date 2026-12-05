@@ -11,7 +11,6 @@ pkgbase = zeen
 	depends = glibc
 	depends = libgcc
 	depends = llvm-libs
-	conflicts = zeen
 	options = !lto
 	options = !strip
 	source = zeen-0.6.0.tgz::https://github.com/zeen-lang/zeen/archive/v0.6.0.tar.gz

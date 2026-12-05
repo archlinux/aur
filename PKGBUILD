@@ -20,8 +20,6 @@ url=${_ghurl}
 
 license=('Apache-2.0')
 
-conflicts=("${pkgname%-bin}")
-
 makedepends=('cargo' 'llvm')
 depends=('glibc' 'libgcc' 'llvm-libs')
 
