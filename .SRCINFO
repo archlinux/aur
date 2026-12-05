@@ -1,0 +1,11 @@
+pkgbase = ttf-binary-clock-mono
+	pkgdesc = A family of monospace fonts that represent numbers as columns of dots in base 2
+	pkgver = 0.6.5
+	pkgrel = 1
+	url = https://github.com/jamessouth/binary-clock-mono
+	arch = any
+	license = OFL-1.1
+	source = ttf-binary-clock-mono-0.6.5.tar.gz::https://github.com/jamessouth/binary-clock-mono/releases/download/v0.6.5/ttf-binary-clock-mono-0.6.5.tar.gz
+	b2sums = bac8899893b80a5dc2913d19ffe9949c1628d1e238f4ed2961c4942c7843787cf6070313c07d35139600312b0577ca035f2dbf887ae99674ae0627bc63a081ba
+
+pkgname = ttf-binary-clock-mono
