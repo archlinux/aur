@@ -5,9 +5,9 @@
 
 _appname='jmusicbot-arif'
 pkgname="$_appname"
-_pkgverUpstream="0.10.0"
+_pkgverUpstream="0.11.0"
 pkgver="${_pkgverUpstream//-/.}"
-pkgrel=2
+pkgrel=1
 pkgdesc="A cross-platform Discord music bot with a clean interface (Arif's fork)"
 arch=('any')
 url='https://github.com/arif-banai/MusicBot'
@@ -21,7 +21,7 @@ replaces=('jmusicbot')
 source=("JMusicBot-${_pkgverUpstream}.tar.gz::https://github.com/arif-banai/MusicBot/archive/refs/tags/v${_pkgverUpstream}.tar.gz"
         "jmusicbot@.service"
         "jmusicbot.service")
-sha384sums=('4b1ca3f8625d145b4515e3daa78665ead16e55bcd919e8cc35364db1900395413f8e9f0373aa291a1e5093f8cf054e1b'
+sha384sums=('c93e449a830696f853099b9f4f4872fd324f2e8781ac2e91f90eb528c9675a02dc6019ba7fdc931f73ab0400de30a5b2'
             'cd6a5f1726cf511afd34e05201ebdc6de077febc8ae5b1e13747c43f99f8dba5c37c1621d78435504ed1eabfa6c6b3fa'
             'a26a29133997cf811b430eee2fc14fb53d3bc521171fdb3cc5429d182ca04a8f0a1c3655211d6645689cef3830603aca')
 
