@@ -1,5 +1,6 @@
 ["ruvio-bin"]
 source = "github"
 github = "salihcantekin/ruvio"
-use_latest_release = true
+use_max_release = true
+include_regex = '(ruvio-)?\d+\.\d+\.\d+'
 prefix = "ruvio-"
