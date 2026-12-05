@@ -1,6 +1,6 @@
 pkgbase = soroi-latch
 	pkgdesc = A Wayland lock screen with a blurred wallpaper, a clock and a quote of the day
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = soroi-latch
 	depends = fontconfig
 	conflicts = latch
 	backup = etc/pam.d/latch
-	source = soroi-latch-0.2.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/latch-v0.2.0.tar.gz
-	sha256sums = f31d4d7458a7eef1728497d5c01518efa54640eaeb862f80a255acb81621ff58
+	source = soroi-latch-0.2.1.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/latch-v0.2.1.tar.gz
+	sha256sums = 06057452a919cebca17ff4e1e0db8f1ce75ec1703db8994af90d1c69e71a1775
 
 pkgname = soroi-latch

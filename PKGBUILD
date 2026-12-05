@@ -2,7 +2,7 @@
 # Builds latch from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-latch
 _app=latch
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="A Wayland lock screen with a blurred wallpaper, a clock and a quote of the day"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ makedepends=('cargo')
 conflicts=('latch')
 backup=('etc/pam.d/latch')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('f31d4d7458a7eef1728497d5c01518efa54640eaeb862f80a255acb81621ff58')
+sha256sums=('06057452a919cebca17ff4e1e0db8f1ce75ec1703db8994af90d1c69e71a1775')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
