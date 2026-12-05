@@ -1,14 +1,18 @@
 # maintainer: verse <versedev.store@proton.me>
 _pkgname=ClakIME
 pkgname=clak
-pkgver=0.9.4
+pkgver=0.10.0
 pkgrel=1
-pkgdesc="Fast and highly stable Vietnamese input method for Fcitx5 and Wayland"
+pkgdesc="Fast and highly stable Vietnamese input method for Fcitx5 and IBus"
 arch=('x86_64' 'aarch64')
 url="https://github.com/versenilvis/ClakIME"
 license=('0BSD')
-depends=('fcitx5' 'hicolor-icon-theme' 'libinput' 'systemd-libs')
-makedepends=('cmake' 'ninja' 'extra-cmake-modules' 'rust' 'cargo')
+depends=('hicolor-icon-theme' 'libinput' 'systemd-libs')
+makedepends=('cmake' 'ninja' 'extra-cmake-modules' 'fcitx5' 'ibus' 'rust' 'cargo')
+optdepends=(
+    'fcitx5: Fcitx5 input method framework support'
+    'ibus: IBus input method framework support'
+)
 provides=('clak' 'fcitx5-clak')
 conflicts=('clak-bin' 'fcitx5-clak')
 options=('!debug')
