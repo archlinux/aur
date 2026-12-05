@@ -1,6 +1,6 @@
 pkgbase = xremap-kde-bin
 	pkgdesc = Dynamic key remapper for X11 and Wayland (KDE Wayland Version)
-	pkgver = 0.15.19
+	pkgver = 0.15.20
 	pkgrel = 1
 	url = https://github.com/xremap/xremap
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = xremap-kde-bin
 	provides = xremap
 	source = LICENSE
 	b2sums = 5caf7612d5d1e636a60ad68135f621413b3681e4cda0e2e5d5c76e05d3adf15bc7b5cc030c7b26270fa3dfef181456bfd07d1d3330008564f1e82921eef5d16a
-	source_x86_64 = https://github.com/xremap/xremap/releases/download/v0.15.19/xremap-linux-x86_64-kde.zip
-	b2sums_x86_64 = d5d4b2356c5cbf46ed661c8d9b02694e69610519b67a25d600da23abe72a9d9f81f5607214379b81fb4b152c041493b57dacd309cea194a2d1b6c46e8bb168b5
-	source_aarch64 = https://github.com/xremap/xremap/releases/download/v0.15.19/xremap-linux-aarch64-kde.zip
-	b2sums_aarch64 = 82de6a7ac0312fdf82e2c9df88e747fc4853a53d73a109e419e76c4e4bf21ff2a88174e402a1b9982066dea54bb94243dfd348d0e9e8f0748e590cad5b6be0c7
+	source_x86_64 = https://github.com/xremap/xremap/releases/download/v0.15.20/xremap-linux-x86_64-kde.zip
+	b2sums_x86_64 = e96835895357ba66c27469554fa1384d97ff6219a64bca62472860e14a27145604aaeaf5a77f1eb0cb009fc437bdf2e5814f8010f7607865acc72f0bef0a826a
+	source_aarch64 = https://github.com/xremap/xremap/releases/download/v0.15.20/xremap-linux-aarch64-kde.zip
+	b2sums_aarch64 = 8b77e122af3a089f037a939dcee77c7d0937b807b45a04266b63a3080b9438011b10a448d6d70ee4b6e5ac5aa82d55f5b077adc79664fee1f20d8bab2a713991
 
 pkgname = xremap-kde-bin
