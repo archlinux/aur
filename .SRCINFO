@@ -1,0 +1,22 @@
+pkgbase = zeen-bin
+	pkgdesc = Compiler, language server and package manager of the Zeen language
+	pkgver = 0.6.0
+	pkgrel = 1
+	url = https://github.com/zeen-lang/zeen
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = llvm-libs
+	depends = zstd
+	depends = zlib
+	conflicts = zeen
+	options = !strip
+	source_x86_64 = zeen-x86_64-0.6.0.tgz::https://github.com/zeen-lang/zeen/releases/download/v0.6.0/zeen-0.6.0-linux-x86_64-gnu.tar.gz
+	sha256sums_x86_64 = 44e50cf35e10c1f2770170c22100c754095c9e45a0bc7f5fd52208b8225120f4
+	source_aarch64 = zeen-aarch64-0.6.0.tgz::https://github.com/zeen-lang/zeen/releases/download/v0.6.0/zeen-0.6.0-linux-aarch64-gnu.tar.gz
+	sha256sums_aarch64 = 881043853c112049f3656e5191bedae8780ecfc0febfb97b25644aec4f04d294
+
+pkgname = zeen-bin
