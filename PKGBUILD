@@ -1,6 +1,6 @@
 # Maintainer: oom <master@spicebrains.com>
 pkgname=ie-r
-pkgver=0.1.2
+pkgver=0.1.3
 pkgrel=1
 pkgdesc="Instant Eyedropper Reborn — pixel-perfect color picker"
 arch=('x86_64')
@@ -23,7 +23,7 @@ makedepends=(
     'pkg-config'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('8d9effc75c27ae32b311896b5d74c5dd87ab9d85585413b1aeacc431cea58f24')
+sha256sums=('aa6a84b55d312898d676e85a2cb68c0dd7922ef12760bc72468231d3aa2b3783')
 
 build() {
     cd "$pkgname-$pkgver"
