@@ -1,6 +1,6 @@
 pkgbase = swiftdl-bin
 	pkgdesc = Fast, resumable download manager with many connections per file and a browser extension
-	pkgver = 0.6.2
+	pkgver = 0.6.5
 	pkgrel = 1
 	url = https://github.com/harshsinghsv/swiftdl
 	arch = x86_64
@@ -18,12 +18,12 @@ pkgbase = swiftdl-bin
 	depends = webkit2gtk-4.1
 	provides = swiftdl
 	conflicts = swiftdl
-	noextract = SwiftDL_0.6.2_amd64.deb
+	noextract = SwiftDL_0.6.5_amd64.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = SwiftDL_0.6.2_amd64.deb::https://github.com/harshsinghsv/swiftdl/releases/download/v0.6.2/SwiftDL_0.6.2_amd64.deb
-	source_x86_64 = LICENSE::https://github.com/harshsinghsv/swiftdl/raw/v0.6.2/LICENSE
-	sha256sums_x86_64 = 583d27ea438b13fd9e525fa01018cd554263f67fa0c7d5875ad824e6c5033bb8
+	source_x86_64 = SwiftDL_0.6.5_amd64.deb::https://github.com/harshsinghsv/swiftdl/releases/download/v0.6.5/SwiftDL_0.6.5_amd64.deb
+	source_x86_64 = LICENSE::https://github.com/harshsinghsv/swiftdl/raw/v0.6.5/LICENSE
+	sha256sums_x86_64 = 27cf57b7e9901770933925c4e7f4f0ce51bd74713391acf2d61d7ea7e88be69b
 	sha256sums_x86_64 = 669f8a60b1d27d4ce0065972731ffcc7b5b7c26d28ba48f1f9e0cab035465cf7
 
 pkgname = swiftdl-bin
