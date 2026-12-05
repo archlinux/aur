@@ -1,0 +1,7 @@
+# No checkable upstream: the source is the Google Code Archive
+# (storage.googleapis.com/google-code-archive-downloads/...), which has been
+# READ-ONLY since Google Code shut down in 2016 -- no new release can ever
+# appear there. 0.9.3 is final. Static pin, same reasoning as xdialog.
+[libofa]
+source = "manual"
+manual = "0.9.3"
