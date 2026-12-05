@@ -63,12 +63,12 @@ noextract=("${source[@]%%::*}")
 
 package_ceph-libs-bin() {
   depends=(
-    'bash'       'boost-libs'    'cryptsetup'          'curl'               'expat'
-    'fmt'        'gcc-libs'      'glibc'               'gperftools'         'keyutils'
-    'libaio'     'libcap'        'librabbitmq-c'       'librdkafka'         'libutil-linux'
-    'libxcrypt'  'lua53'         'lz4'                 'nss'                'oath-toolkit'
-    'openssl'    'python'        'snappy'              'systemd-libs'       'zlib'
-    'zstd'
+    'bash'            'boost-libs'   'cryptsetup'   'curl'            'expat'
+    'fmt'             'gcc-libs'     'glibc'        'gperftools'      'keyutils'
+    'libaio'          'libcap'       'libnbd'       'librabbitmq-c'   'librdkafka'
+    'libutil-linux'   'libxcrypt'    'lua53'        'lz4'             'nss'
+    'oath-toolkit'    'openssl'      'python'       'snappy'          'systemd-libs'
+    'zlib'            'zstd'
 
     'python-prettytable'  'python-setuptools'  'python-yaml'
   )
@@ -90,11 +90,11 @@ package_ceph-bin() {
   depends=(
     "ceph-libs-bin=${pkgver}-${pkgrel}"
 
-    'bash'         'boost-libs'   'cryptsetup'     'expat'          'fmt'
-    'fuse3'        'gawk'         'gcc-libs'       'gperftools'     'libaio'
-    'libcap'       'libcap-ng'    'libnbd'         'libnl'          'librabbitmq-c'
-    'librdkafka'   'lua'          'lvm2'           'oath-toolkit'   'python'
-    'snappy'       'sqlite'       'systemd-libs'
+    'bash'     'boost-libs'     'cryptsetup'     'expat'           'fmt'
+    'fuse3'    'gawk'           'gcc-libs'       'gperftools'      'libaio'
+    'libcap'   'libcap-ng'      'libnl'          'librabbitmq-c'   'librdkafka'
+    'lua'      'lvm2'           'oath-toolkit'   'python'          'snappy'
+    'sqlite'   'systemd-libs'
 
     'python-bcrypt'      'python-cheroot'     'python-cherrypy'             'python-cmd2'                'python-colorama'
     'python-coverage'    'python-dateutil'    'python-importlib-metadata'   'python-jinja'               'python-jmespath'
