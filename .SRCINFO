@@ -1,14 +1,14 @@
 pkgbase = yamlresume
 	pkgdesc = Resumes as code in YAML
-	pkgver = 0.18.2
+	pkgver = 0.20.0
 	pkgrel = 1
 	url = https://github.com/yamlresume/yamlresume
 	arch = any
 	license = MIT
 	makedepends = npm
 	depends = nodejs
-	noextract = yamlresume-0.18.2.tgz
-	source = https://registry.npmjs.org/yamlresume/-/yamlresume-0.18.2.tgz
-	sha256sums = 496c68bdda81cc12e88e35cf675ac9e91eb307e3a228574ee46c8fe6b8af5a3d
+	noextract = yamlresume-0.20.0.tgz
+	source = https://registry.npmjs.org/yamlresume/-/yamlresume-0.20.0.tgz
+	sha256sums = d4304eb17e2c409bd01940b975670831dee3690258f0302f15ed84e3889e5a69
 
 pkgname = yamlresume
