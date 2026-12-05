@@ -1,7 +1,7 @@
 # Maintainer: Carlos Aznarán <caznaranl@uni.pe>
 _base=xad
 pkgname=python-${_base}
-pkgver=2.2.0
+pkgver=2.3.0
 pkgrel=1
 pkgdesc="Python bindings for the XAD automatic differentiation library"
 arch=(x86_64)
@@ -13,7 +13,7 @@ checkdepends=(python-pytest)
 source=(${_base}-py-${pkgver}::git+${url}.git#tag=v${pkgver}
   github.com-src-xad::git+https://github.com/auto-differentiation/xad.git
   github.com-src-pybind11::git+https://github.com/pybind/pybind11.git)
-sha512sums=('9168e90c3e9c61f1e3b72bc10c3e675adf7619358579e4ca717b0dc0dbc620fa7801883d75723c97af7df33dde6947ff72b7ac62eaa7da048cae8c1d19b082e3'
+sha512sums=('63c1936d2e279b91def9a9ea1c4a2231ff1b451235cf8c4070ddfc79a99122bab65ce92a823b9f4a6037930f80892bd7c86b33a456063b7b303b6fee44243455'
             'SKIP'
             'SKIP')
 
