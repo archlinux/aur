@@ -18,8 +18,8 @@
 # So `yay -Syu` picks up a new Notion release without a PKGBUILD edit.
 
 pkgname=notion-app-electron-bin
-pkgver=7.46.0  # fallback; overridden by pkgver()
-pkgrel=2
+pkgver=7.46.1  # fallback; overridden by pkgver()
+pkgrel=1
 pkgdesc="Your connected workspace for wiki, docs & projects (official app, repacked)"
 arch=(x86_64)
 url="https://www.notion.so/desktop"

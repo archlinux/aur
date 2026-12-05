@@ -1,7 +1,7 @@
 pkgbase = notion-app-electron-bin
 	pkgdesc = Your connected workspace for wiki, docs & projects (official app, repacked)
-	pkgver = 7.46.0
-	pkgrel = 2
+	pkgver = 7.46.1
+	pkgrel = 1
 	url = https://www.notion.so/desktop
 	install = notion-app-electron-bin.install
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = notion-app-electron-bin
 	depends = gcc-libs
 	depends = hicolor-icon-theme
 	depends = libpipewire
-	provides = notion-app-electron=7.46.0
+	provides = notion-app-electron=7.46.1
 	conflicts = notion-app-electron
 	options = !emptydirs
 	options = !strip
