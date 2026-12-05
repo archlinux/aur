@@ -1,6 +1,6 @@
 pkgbase = dcg
 	pkgdesc = A hook that blocks destructive commands before AI coding agents run them
-	pkgver = 0.17.2
+	pkgver = 0.18.0
 	pkgrel = 1
 	url = https://github.com/Dicklesworthstone/destructive_command_guard
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = dcg
 	provides = destructive-command-guard
 	conflicts = destructive-command-guard
 	options = !debug
-	source = dcg-0.17.2.tar.xz::https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.17.2/dcg-x86_64-unknown-linux-musl.tar.xz
-	source = LICENSE::https://raw.githubusercontent.com/Dicklesworthstone/destructive_command_guard/v0.17.2/LICENSE
-	sha256sums = c393d4d56b8c481dea38456e4f8829b4bb563c6f6fb541457374ac4be9928db4
+	source = dcg-0.18.0.tar.xz::https://github.com/Dicklesworthstone/destructive_command_guard/releases/download/v0.18.0/dcg-x86_64-unknown-linux-musl.tar.xz
+	source = LICENSE::https://raw.githubusercontent.com/Dicklesworthstone/destructive_command_guard/v0.18.0/LICENSE
+	sha256sums = 1627052540da7155bdcf92318723bdc6969881749dd6341ade9f15cf6ef286fb
 	sha256sums = 32a82e0a5754e72e51fae44b65a936c831c07376f21c90f5fb9e76897fcc3509
 
 pkgname = dcg
