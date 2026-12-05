@@ -1,6 +1,6 @@
 pkgbase = open-max-bin
 	pkgdesc = Minimal Rust terminal harness for coding agents, small, fast and self-extensible
-	pkgver = 2026.12.11
+	pkgver = 2026.12.15
 	pkgrel = 1
 	url = https://github.com/Max17190/open-max
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = open-max-bin
 	provides = open-max
 	conflicts = open-max
 	options = !debug
-	source_x86_64 = open-max-bin-2026.12.11-x86_64.tar.xz::https://github.com/Max17190/open-max/releases/download/v2026.12.11/openmax-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = 1e8d5dd0c8880b7ac93df5b71a06cd41462fab8bc90d668e7a6eefb48fd33685
-	source_aarch64 = open-max-bin-2026.12.11-aarch64.tar.xz::https://github.com/Max17190/open-max/releases/download/v2026.12.11/openmax-aarch64-unknown-linux-gnu.tar.xz
-	sha256sums_aarch64 = 1fa97ca90936be89ff146bb025576d9c74e4acaf58196f3439d3f562a0bf469b
+	source_x86_64 = open-max-bin-2026.12.15-x86_64.tar.xz::https://github.com/Max17190/open-max/releases/download/v2026.12.15/openmax-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 870452f4e68f18f43eda622084fa90989809c2577bbec554ba235cd6193b5337
+	source_aarch64 = open-max-bin-2026.12.15-aarch64.tar.xz::https://github.com/Max17190/open-max/releases/download/v2026.12.15/openmax-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = e0d23a2df1ae5330474c3334267c64cec93ed3d3f8fecf3ffbf9087148ec43c4
 
 pkgname = open-max-bin
