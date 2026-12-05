@@ -1,0 +1,5 @@
+# Laborejo Software Suite: all releases live in one browsable dir.
+[tembro]
+source = "regex"
+url = "https://hilbricht.net/downloads/lss/"
+regex = 'tembro-([0-9.]+)\.tar\.gz'
