@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=greenmask
-pkgver=0.2.27
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='PostgreSQL dump, anonymization and restore tool'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('Apache-2.0')
 depends=('glibc' 'postgresql-libs')
 makedepends=('go')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('d4cbb8dfe2c399d5c37764d7ba4320032cfae25569b658bd8f1f3f489bf92675')
+sha256sums=('7d11c08824597b1b390a44ad391ace095371bb33ff26e3e60eba600f1b83d008')
 
 prepare() {
   cd "${pkgname}-${pkgver}"

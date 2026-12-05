@@ -1,6 +1,6 @@
 pkgbase = greenmask
 	pkgdesc = PostgreSQL dump, anonymization and restore tool
-	pkgver = 0.2.27
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/GreenmaskIO/greenmask
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = greenmask
 	makedepends = go
 	depends = glibc
 	depends = postgresql-libs
-	source = greenmask-0.2.27.tar.gz::https://github.com/GreenmaskIO/greenmask/archive/refs/tags/v0.2.27.tar.gz
-	sha256sums = d4cbb8dfe2c399d5c37764d7ba4320032cfae25569b658bd8f1f3f489bf92675
+	source = greenmask-0.3.0.tar.gz::https://github.com/GreenmaskIO/greenmask/archive/refs/tags/v0.3.0.tar.gz
+	sha256sums = 7d11c08824597b1b390a44ad391ace095371bb33ff26e3e60eba600f1b83d008
 
 pkgname = greenmask
