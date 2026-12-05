@@ -1,6 +1,6 @@
 # Maintainer: n0yd <deehark87 at gmail dot com>
 pkgname=ngbrecomp-bin
-pkgver=1.1.0
+pkgver=1.1.1
 pkgrel=1
 pkgdesc='Ninja Gaiden Black Recompiled, packaged from the official Linux AppImage'
 arch=('x86_64')
@@ -19,7 +19,7 @@ options=('!strip' '!debug')
 _appimage="ngbrecomp-$pkgver.AppImage"
 source=("$_appimage::$url/releases/download/v$pkgver/NinjaGaidenBlack-x86_64.AppImage")
 noextract=("$_appimage")
-sha256sums=('955d47974bab7fe0220fb05470858915df67e884cf5a5074a6f7cdbde6994baf')
+sha256sums=('1ba66659300246251e25c9587c123a99d2a53db259a1907658011200dd59d919')
 
 prepare() {
   cd "$srcdir"
