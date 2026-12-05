@@ -1,20 +1,25 @@
 pkgbase = ddev-test-edge-bin
 	pkgdesc = DDEV: a local web development environment (edge)
-	pkgver = 1.109.7
+	pkgver = 1.109.8
 	pkgrel = 1
 	url = https://github.com/ddev/ddev
-	license = Apache 2
+	license = Apache-2.0
 	optdepends = bash-completion: subcommand completion support
+	optdepends = cloudflared: ddev share --provider=cloudflared
+	optdepends = ngrok: ddev share with the default provider
+	optdepends = nss: Firefox trust for mkcert certificates
+	optdepends = sudo: add hostnames to /etc/hosts
+	optdepends = xdg-utils: ddev launch and opening URLs
 	depends = docker
 	depends = docker-buildx
 	depends = mkcert
 	conflicts = ddev
 	provides = ddev
 	arch = aarch64
-	source_aarch64 = ddev-test-edge-bin_1.109.7_aarch64.tar.gz::https://github.com/ddev-test/ddev/releases/download/v1.109.7/ddev_linux-arm64.v1.109.7.tar.gz
-	sha256sums_aarch64 = d27fff6f798349336c873785f7cdd60e290a7490d17809a5d7538da4faea1f2a
+	source_aarch64 = ddev-test-edge-bin_1.109.8_aarch64.tar.gz::https://github.com/ddev-test/ddev/releases/download/v1.109.8/ddev_linux-arm64.v1.109.8.tar.gz
+	sha256sums_aarch64 = 31689493b7ecc37c33f560d3bbb451730047cc249eef79e2df170e32644f1fa3
 	arch = x86_64
-	source_x86_64 = ddev-test-edge-bin_1.109.7_x86_64.tar.gz::https://github.com/ddev-test/ddev/releases/download/v1.109.7/ddev_linux-amd64.v1.109.7.tar.gz
-	sha256sums_x86_64 = 09cce375b231d625897974f358f400e79609c5512c835e0055e3d1e6b04a0748
+	source_x86_64 = ddev-test-edge-bin_1.109.8_x86_64.tar.gz::https://github.com/ddev-test/ddev/releases/download/v1.109.8/ddev_linux-amd64.v1.109.8.tar.gz
+	sha256sums_x86_64 = 5a47a64d31f1f22f332670b6b79de976e16ab816df2bc0cbc78af3b3468fc7f2
 	
 pkgname = ddev-test-edge-bin
