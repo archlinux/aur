@@ -14,13 +14,13 @@
 # agnostic and pinned to their own upstream version.
 
 pkgname=workbuddy-international
-_pkgver=5.11.7.44923190
-_build=525fde10
+_pkgver=5.12.3.45607466
+_build=0c00400a
 _electronver=37.10.3
 _cn_pkgver=5.11.8.45417984
 _cn_build=2cb2a2cb
 pkgver=${_pkgver}_${_build}
-pkgrel=2
+pkgrel=1
 pkgdesc='AI Agent for everyday office work - WorkBuddy international edition (unofficial Linux port)'
 arch=('x86_64' 'aarch64')
 url='https://www.workbuddy.ai'
@@ -67,10 +67,10 @@ sha256sums=('6e8c6154b013e26cb2f8f2c3646b206a135cd0060e67f86298c1d2b23c10a1c3'
             '6fcbfa4cba8e730e603b68fcca484c7963aacdaf56a3f6c5c47ff320a5189e85'
             '43164499524650222076bae69b7cb21d3e3e4a954c7c56426474267a554a2f33'
             'aa036c1f37d070f14a551bcba2133390710da46bd91225dfd366711bb5a3b6ec')
-sha256sums_x86_64=('05e2f746883402e18c3d9389582fb4b678c5ac6e9053f8641a894e5035d85901'
+sha256sums_x86_64=('6de8ef5841a77c2d769a8b64586aaa4c0a177c74edec3a7a0abda384286778df'
                    'c0b4edd6bd9858cda4cf7ab299e69a2d3ecd2e5fcca78507bc0851ba35614660'
                    '916d1a8e08f33b0b6376d6fe99d30fe3e15ba680a03f7ebe50237ee8d7576a22')
-sha256sums_aarch64=('a39567b33af0f93d556d95175f560b9903d7f25201c79748dc8255cab8325594'
+sha256sums_aarch64=('21dfff2d6436dd8dcb75c73898771d7f02ba364d3aa1e58dbf320ea0a1d3198e'
                     '37a228821184136fa86a8727bec19ab400524dd7d4bca78937de5d50704592d1'
                     '1981b6665fcc1d1a356c438c54236c1d0e4559b40f5430da48da166e74113e3a')
 
