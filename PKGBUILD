@@ -1,6 +1,6 @@
 # Maintainer: leychan
 pkgname=easy-music-bin
-pkgver=1.0.12
+pkgver=1.0.13
 pkgrel=1
 pkgdesc='Music player for local files and HTTPS audio streams'
 arch=('x86_64')
@@ -14,7 +14,7 @@ conflicts=('easy-music')
 options=('!strip' '!debug')
 source=("${url}/releases/download/v${pkgver}/easy-music-${pkgver}-linux-${arch[0]}.tar.gz"
         'dev.easymusic.easy_music.desktop')
-sha256sums=('61710f43d539ec11ecb04341d38ad8b31dbe65af572dddef098e0b6e4eea9791'
+sha256sums=('878e2fc31d124374a7e587c45257185867230672fe5b752d1bbe95c4dd7145a2'
             '4faf800cca809517eea9f854359d6969809f079ded92f889526b3e47a329e4ae')
 
 package() {
