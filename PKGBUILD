@@ -1,5 +1,5 @@
 pkgname=uac-launch-control-bin
-pkgver=1.1.0
+pkgver=1.2.0
 pkgrel=1
 pkgdesc="A launcher for managing Doom mods and configurations"
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('gtk3' 'nss' 'libxss' 'libxtst' 'xdg-utils')
 
 source=("$pkgname-$pkgver.tar.gz::https://github.com/mikkelrask/uaclaunchcontrol/releases/download/v$pkgver/uac-launch-control-$pkgver-linux-x64.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('3d060dc2954a5d01312af8c21f7602d7a79dcd770d20bc215aa78ecdf3fccb8e')
 
 package() {
   install -dm755 "$pkgdir/opt/uac-launch-control"
