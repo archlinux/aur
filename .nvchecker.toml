@@ -1,0 +1,8 @@
+# Legacy by design: this package exists to provide autoconf 2.13 (pkgdesc
+# "Legacy 2.1x version"). Upstream autoconf is 2.72+, so a tracking checker
+# would be a permanent false UPD. A static pin reports OK instead of "?".
+# NOTE: the quotes around the key are required -- a bare [autoconf2.13] parses
+# as a nested TOML table and nvchecker fails with "no source specified".
+["autoconf2.13"]
+source = "manual"
+manual = "2.13"
