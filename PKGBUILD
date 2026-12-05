@@ -3,7 +3,7 @@
 
 pkgname=opera-gx
 pkgver=141.0.6089.56
-pkgrel=1
+pkgrel=2
 pkgdesc='Opera GX The Gaming Browser'
 arch=('x86_64')
 url='https://www.opera.com/gx'
@@ -32,6 +32,7 @@ depends=(
     'curl'
     'dbus'
     'expat'
+    'fontconfig'
     'gcc-libs'
     'glib2'
     'glibc'
@@ -190,6 +191,15 @@ package() {
     # Remove the now-unused Debian multiarch directory.
     #
     rm -rf "$multiarch_dir"
+
+    #
+    # Expose the bundled Underwave font to Fontconfig so Speed Dial
+    # tiles use the intended GX typeface instead of a serif fallback.
+    # The Fontconfig pacman hook updates the cache automatically.
+    #
+    install -Dm644 \
+        "$pkgdir/usr/lib/opera-gx/resources/fonts/Underwave-Bold.ttf" \
+        "$pkgdir/usr/share/fonts/$pkgname/Underwave-Bold.ttf"
 
     #
     # Install NW.js FFmpeg codec library.

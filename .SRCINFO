@@ -1,7 +1,7 @@
 pkgbase = opera-gx
 	pkgdesc = Opera GX The Gaming Browser
 	pkgver = 141.0.6089.56
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.opera.com/gx
 	arch = x86_64
 	license = LicenseRef-opera
@@ -13,6 +13,7 @@ pkgbase = opera-gx
 	depends = curl
 	depends = dbus
 	depends = expat
+	depends = fontconfig
 	depends = gcc-libs
 	depends = glib2
 	depends = glibc
