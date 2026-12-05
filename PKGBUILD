@@ -1,7 +1,7 @@
 # Maintainer: paypur <pieceofpaypur at gmail dot com>
 
 pkgname=xpflasher
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 epoch=
 pkgdesc="A command-line tool for flashing Sony Xperia devices using firmware files downloaded with XperiFirm"
