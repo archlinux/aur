@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=proxybridge-bin
-pkgver=4.1.0
+pkgver=4.2.0
 pkgrel=1
 pkgdesc="Universal proxy client that routes any Linux application's TCP and UDP traffic through an HTTP/SOCKS5 proxy"
 arch=('x86_64' 'aarch64')
@@ -24,8 +24,8 @@ source_x86_64=("ProxyBridge-Linux-x64-v${pkgver}_Linux.tar.gz::https://github.co
 source_aarch64=("ProxyBridge-Linux-arm64-v${pkgver}_Linux.tar.gz::https://github.com/InterceptSuite/ProxyBridge/releases/download/${_tag}/ProxyBridge-Linux-arm64-v${pkgver}_Linux.tar.gz")
 sha256sums=('525ad01340fd97de6bef499c80f730aed28042d5387b2460f6626184ccb688cb'
             '932687c17f00ec601e1886c48a234e3c0f232162ffdcdf7465718b0d744ac894')
-sha256sums_x86_64=('761fa0bdcf58c5ece01747321ded7a7cae457f4db4adabde258d0f29c679bb8f')
-sha256sums_aarch64=('e12f1c04391882f7e9b2cb5e3f6aa4893c5f2e6899f0afc9c912e585b21a08b8')
+sha256sums_x86_64=('9c626e48cbff17f4ba68fa98af4f340ddae48bd2541745d1c9c02acb915e191d')
+sha256sums_aarch64=('df40fb79790a54d32905ebaa27808134d038d9a5faffcd0d093226b5fec147e5')
 
 package() {
     local _tar="ProxyBridge-Linux-${CARCH/x86_64/x64}-v${pkgver}_Linux.tar.gz"

@@ -1,6 +1,6 @@
 pkgbase = proxybridge-bin
 	pkgdesc = Universal proxy client that routes any Linux application's TCP and UDP traffic through an HTTP/SOCKS5 proxy
-	pkgver = 4.1.0
+	pkgver = 4.2.0
 	pkgrel = 1
 	url = https://interceptsuite.com/what-is-interceptsuite?github=proxybridge
 	install = proxybridge-bin.install
@@ -15,13 +15,13 @@ pkgbase = proxybridge-bin
 	conflicts = proxybridge
 	options = !strip
 	options = !debug
-	source = proxybridge-4.1.0-LICENSE::https://raw.githubusercontent.com/InterceptSuite/ProxyBridge/v4.1.0_Linux/LICENSE
+	source = proxybridge-4.2.0-LICENSE::https://raw.githubusercontent.com/InterceptSuite/ProxyBridge/v4.2.0_Linux/LICENSE
 	source = proxybridge-bin.install
 	sha256sums = 525ad01340fd97de6bef499c80f730aed28042d5387b2460f6626184ccb688cb
 	sha256sums = 932687c17f00ec601e1886c48a234e3c0f232162ffdcdf7465718b0d744ac894
-	source_x86_64 = ProxyBridge-Linux-x64-v4.1.0_Linux.tar.gz::https://github.com/InterceptSuite/ProxyBridge/releases/download/v4.1.0_Linux/ProxyBridge-Linux-x64-v4.1.0_Linux.tar.gz
-	sha256sums_x86_64 = 761fa0bdcf58c5ece01747321ded7a7cae457f4db4adabde258d0f29c679bb8f
-	source_aarch64 = ProxyBridge-Linux-arm64-v4.1.0_Linux.tar.gz::https://github.com/InterceptSuite/ProxyBridge/releases/download/v4.1.0_Linux/ProxyBridge-Linux-arm64-v4.1.0_Linux.tar.gz
-	sha256sums_aarch64 = e12f1c04391882f7e9b2cb5e3f6aa4893c5f2e6899f0afc9c912e585b21a08b8
+	source_x86_64 = ProxyBridge-Linux-x64-v4.2.0_Linux.tar.gz::https://github.com/InterceptSuite/ProxyBridge/releases/download/v4.2.0_Linux/ProxyBridge-Linux-x64-v4.2.0_Linux.tar.gz
+	sha256sums_x86_64 = 9c626e48cbff17f4ba68fa98af4f340ddae48bd2541745d1c9c02acb915e191d
+	source_aarch64 = ProxyBridge-Linux-arm64-v4.2.0_Linux.tar.gz::https://github.com/InterceptSuite/ProxyBridge/releases/download/v4.2.0_Linux/ProxyBridge-Linux-arm64-v4.2.0_Linux.tar.gz
+	sha256sums_aarch64 = df40fb79790a54d32905ebaa27808134d038d9a5faffcd0d093226b5fec147e5
 
 pkgname = proxybridge-bin
