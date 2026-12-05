@@ -1,6 +1,6 @@
 pkgbase = python-bump-my-version
 	pkgdesc = A small command line tool to simplify releasing software by updating all version strings
-	pkgver = 1.5.1
+	pkgver = 1.8.7
 	pkgrel = 1
 	url = https://github.com/callowayproject/bump-my-version
 	arch = any
@@ -28,7 +28,7 @@ pkgbase = python-bump-my-version
 	depends = python-tomlkit
 	depends = python-wcmatch
 	depends = python-httpx
-	source = https://github.com/callowayproject/bump-my-version/releases/download/1.5.1/bump_my_version-1.5.1.tar.gz
-	sha256sums = 5079e443ab8c9a9903f140b427ff9f6fe8dd54013a55a4cf48b89326f3a71c07
+	source = https://github.com/callowayproject/bump-my-version/releases/download/1.8.7/bump_my_version-1.8.7.tar.gz
+	sha256sums = eccdf7b3011c61a465ef7b3d6863131a588ce8eca472747213c2cc13800a3e85
 
 pkgname = python-bump-my-version
