@@ -1,6 +1,6 @@
 pkgbase = larpercord-bin
 	pkgdesc = Native Discord client in Zig, with SDL3 and Dear ImGui
-	pkgver = 0.7.0
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/RshaCuDeVidro/larperCord
 	arch = x86_64
@@ -18,13 +18,13 @@ pkgbase = larpercord-bin
 	conflicts = larpercord
 	options = !strip
 	options = !debug
-	source = larpercord-0.7.0::https://github.com/RshaCuDeVidro/larperCord/releases/download/v0.7.0/larpercord-linux-x86_64
-	source = larpercord-0.7.0.png::https://raw.githubusercontent.com/RshaCuDeVidro/larperCord/v0.7.0/docs/assets/icon-180.png
-	source = LICENSE-0.7.0::https://raw.githubusercontent.com/RshaCuDeVidro/larperCord/v0.7.0/LICENSE
+	source = larpercord-0.8.0::https://github.com/RshaCuDeVidro/larperCord/releases/download/v0.8.0/larpercord-linux-x86_64
+	source = larpercord-0.8.0.png::https://raw.githubusercontent.com/RshaCuDeVidro/larperCord/v0.8.0/docs/assets/icon-180.png
+	source = LICENSE-0.8.0::https://raw.githubusercontent.com/RshaCuDeVidro/larperCord/v0.8.0/LICENSE
 	source = dev.larpercord.desktop
-	sha256sums = 6548e4fac4662e331bf56107bab3c2ee4da989a3d0b031509afd109e533cc4af
+	sha256sums = e98daea4f0767bb51937cfcc09ece19c869588262168f0b35be2c9ab64abc20d
 	sha256sums = 115c2cc459d72c0945bbebfc4f15beee66279d0d9bcba23319e7eb59f00cc7c2
 	sha256sums = fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0
-	sha256sums = 7052c78361f69d6ff2b837204d3c1fbd255accb36e03dd078947240f05c1c045
+	sha256sums = 72055dfd886c493eace132db2d18d9363e649025e29b0c88878adee1f5bb41d9
 
 pkgname = larpercord-bin

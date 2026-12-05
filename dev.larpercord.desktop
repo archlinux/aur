@@ -2,8 +2,9 @@
 Type=Application
 Name=larperCord
 Comment=Native Discord client
-Exec=larpercord
+Exec=larpercord %u
 Icon=larpercord
 Terminal=false
 Categories=Network;InstantMessaging;
+MimeType=x-scheme-handler/discord;
 StartupWMClass=dev.larpercord
