@@ -1,6 +1,6 @@
 pkgbase = qocr-git
 	pkgdesc = Japanese OCR overlay for Wayland with Yomitan integration
-	pkgver = r51.c17de5c
+	pkgver = r52.f90e210
 	pkgrel = 1
 	url = https://github.com/miyuushi/qocr
 	arch = x86_64
