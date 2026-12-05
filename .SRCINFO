@@ -1,22 +1,23 @@
 pkgbase = clak-bin
-	pkgdesc = Fast and highly stable Vietnamese input method for Fcitx5 and Wayland (precompiled binary)
-	pkgver = 0.9.4
+	pkgdesc = Fast and highly stable Vietnamese input method for Fcitx5 and IBus (precompiled binary)
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/versenilvis/ClakIME
 	install = clak-bin.install
 	arch = x86_64
 	license = 0BSD
-	depends = fcitx5
 	depends = hicolor-icon-theme
 	depends = libinput
 	depends = systemd-libs
+	optdepends = fcitx5: Fcitx5 input method framework support
+	optdepends = ibus: IBus input method framework support
 	provides = clak
 	provides = fcitx5-clak
 	conflicts = clak
 	conflicts = fcitx5-clak
 	options = !debug
 	options = !strip
-	source = clak-bin-0.9.4.tar.xz::https://github.com/versenilvis/ClakIME/releases/download/v0.9.4/clak-0.9.4-linux-x86_64.tar.xz
+	source = clak-bin-0.10.0.tar.xz::https://github.com/versenilvis/ClakIME/releases/download/v0.10.0/clak-0.10.0-linux-x86_64.tar.xz
 	sha256sums = SKIP
 
 pkgname = clak-bin
