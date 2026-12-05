@@ -1,5 +1,5 @@
 pkgname=giligili
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='A native Bilibili desktop client'
 arch=(x86_64)
@@ -8,8 +8,9 @@ license=('MIT')
 depends=(gcc-libs glib2 glibc libglvnd libxcb libxkbcommon libxkbcommon-x11 mesa mpv openssl wayland)
 makedepends=(fontconfig git rust)
 options=(!debug !lto !strip)
-source=("$pkgname::git+$url.git#commit=b963db040f85cee13b7c106a0783c71100d622a6")
+source=("$pkgname::git+$url.git#commit=fb542441631550e3b047a394518fe4c574c8e8dc")
 sha256sums=(SKIP)
+_cargo_profile=dist
 
 prepare() {
     cd "$srcdir/$pkgname"
@@ -18,12 +19,12 @@ prepare() {
 
 build() {
     cd "$srcdir/$pkgname"
-    cargo build --frozen --release --package giligili --bin giligili
+    cargo build --frozen --profile "$_cargo_profile" --package giligili --bin giligili
 }
 
 package() {
     cd "$srcdir/$pkgname"
-    install -Dm755 "${CARGO_TARGET_DIR:-target}/release/giligili" "$pkgdir/usr/bin/giligili"
+    install -Dm755 "${CARGO_TARGET_DIR:-target}/$_cargo_profile/giligili" "$pkgdir/usr/bin/giligili"
     install -Dm644 scripts/linux/giligili.desktop "$pkgdir/usr/share/applications/giligili.desktop"
     install -Dm644 logo.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/giligili.svg"
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
