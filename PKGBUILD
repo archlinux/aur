@@ -1,8 +1,8 @@
 # Maintainer: patcito
 pkgname=regina-app-bin
-pkgver=0.1.39
+pkgver=0.1.40
 pkgrel=1
-pkgdesc="Regina desktop terminal for herdr-core hosts (Exact build; replaces the herdr-app GPUI app, which is no longer packaged)"
+pkgdesc="Regina desktop terminal for regina-core hosts (Exact build)"
 arch=('x86_64')
 url="https://github.com/patcito/regina"
 license=('Apache-2.0')
@@ -16,14 +16,14 @@ depends=(
 optdepends=(
   'wl-clipboard: system clipboard copy and paste in the terminal'
   'vulkan-swrast: software Vulkan for machines without a GPU driver'
-  'regina-core: local persistent terminal daemon (herdr-core / rgn)'
+  'regina-core: local persistent terminal daemon (regina-core / rgn)'
 )
-provides=('regina-app' 'herdr-app')
-conflicts=('regina-app' 'herdr-app')
+provides=('regina-app')
+conflicts=('regina-app')
 options=('!strip' '!debug')
 _asset="regina-app-${pkgver}-1-x86_64.pkg.tar.zst"
-source=("https://github.com/patcito/regina/releases/download/v0.1.39/${_asset}")
-sha256sums=('d8f9bdbb68a42eb94326a0a18b66a509a59ae7498cf92c832d4956ca8c875fd0')
+source=("https://github.com/patcito/regina/releases/download/v0.1.40/${_asset}")
+sha256sums=('e61dba1c34b37d389934b3f4c68a668394042c248fafda07709c550917756201')
 noextract=("${_asset}")
 
 package() {
