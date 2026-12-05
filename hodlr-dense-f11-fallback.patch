@@ -1,0 +1,385 @@
+Check the HODLR factorization of F11 and fall back to a dense LU when it
+is inaccurate. The HODLR factorization of the separator block F11 does
+not pivot. For an ill-conditioned F11 (cond 6e8..6e10 for some small
+separators of cavity16, a saddle point problem, with the METIS 5.2.1
+nested dissection ordering), the HODLR inverse is O(1) wrong even for
+tight compression tolerances, so the contribution block passed to the
+parent front, and hence the preconditioner, is wrong (SPARSE_HODLR_mpi_1).
+After F11_.factor(), compare F11^{-1}(F11 R) with R for 4 random vectors,
+against the compressed F11 itself (error <= 3e-11 on all good fronts,
+>= 2e-2 on the bad ones). If the error is above 1e-8, extract F11 as a
+dense matrix and use an LU with partial pivoting (and tiny pivot
+replacement, as in FrontDense/FrontDenseMPI) for that front instead.
+diff --git a/src/sparse/fronts/FrontHODLR.cpp b/src/sparse/fronts/FrontHODLR.cpp
+index d46259a..9fba176 100644
+--- a/src/sparse/fronts/FrontHODLR.cpp
++++ b/src/sparse/fronts/FrontHODLR.cpp
+@@ -28,6 +28,8 @@
+  */
+ 
+ #include "FrontHODLR.hpp"
++#include <numeric>
++
+ #include "ExtendAdd.hpp"
+ 
+ namespace strumpack {
+@@ -557,6 +559,86 @@ namespace strumpack {
+     }
+   }
+ 
++  /**
++   * The HODLR factorization of F11 does not pivot. For an
++   * ill-conditioned F11 (which can happen for a saddle point
++   * problem, depending on the nested dissection ordering), the
++   * recursive HODLR inverse amplifies the compression and rounding
++   * errors by up to cond(F11), and the resulting F11^{-1} can be
++   * completely wrong, even for a tight compression tolerance. Then
++   * the Schur complement passed to the parent front, and hence the
++   * preconditioner, is wrong.
++   *
++   * This checks the factorization against the compressed F11 itself
++   * with a few random vectors: || F11^{-1} (F11 R) - R || / ||R||.
++   * Since this compares against the same compressed operator, it is
++   * independent of the compression tolerance and is at the level of
++   * machine precision for a stable factorization. If the check
++   * fails, F11 is extracted as a dense matrix and factored with
++   * partial pivoting (and tiny pivot replacement if enabled, as in
++   * FrontDense), and that dense factorization is used instead of the
++   * HODLR factorization.
++   */
++  template<typename scalar_t,typename integer_t> void
++  FrontHODLR<scalar_t,integer_t>::F11_check_prepare
++  (DenseM_t& R, DenseM_t& Y) const {
++    if (!dim_sep()) return;
++    const std::size_t nrhs = 4;
++    R = DenseM_t(dim_sep(), nrhs);
++    R.random();
++    Y = DenseM_t(dim_sep(), nrhs);
++    // F11_.mult cannot be used after F11_.factor()
++    F11_.mult(Trans::N, R, Y);
++  }
++
++  template<typename scalar_t,typename integer_t> void
++  FrontHODLR<scalar_t,integer_t>::F11_check_fallback
++  (const SpMat_t& A, const Opts_t& opts, int task_depth,
++   const DenseM_t& R, const DenseM_t& Y) {
++    F11_dense_ = false;
++    if (!dim_sep() || R.rows() != dim_sep()) return;
++    using real_t = typename RealType<scalar_t>::value_type;
++    // a stable factorization gives an error close to machine precision
++    const real_t tol = real_t(1e-8);
++    DenseM_t X(R.rows(), R.cols());
++    F11_.inv_mult(Trans::N, Y, X);
++    X.scaled_add(scalar_t(-1.), R);
++    auto err = X.normF() / R.normF();
++    if (err <= tol) return; // also catches NaN
++    if (opts.verbose())
++      std::cout << "# HODLR front: inaccurate F11 factorization (err = "
++                << err << ", dim_sep = " << dim_sep()
++                << "), using a dense LU for F11" << std::endl;
++    VecVec_t I(1), J(1);
++    I[0].resize(dim_sep());
++    std::iota(I[0].begin(), I[0].end(), std::size_t(this->sep_begin_));
++    J[0] = I[0];
++    F11d_ = DenseM_t(dim_sep(), dim_sep());
++    F11d_.zero();
++    std::vector<DenseMW_t> B;
++    B.emplace_back(dim_sep(), dim_sep(), F11d_, 0, 0);
++    element_extraction(A, I, J, B, task_depth);
++    F11d_.LU(F11piv_, task_depth);
++    if (opts.replace_tiny_pivots()) {
++      auto thresh = opts.pivot_threshold();
++      for (std::size_t i=0; i<F11d_.rows(); i++)
++        if (std::abs(F11d_(i,i)) < thresh)
++          F11d_(i,i) = (std::real(F11d_(i,i)) < 0) ? -thresh : thresh;
++    }
++    F11_dense_ = true;
++  }
++
++  template<typename scalar_t,typename integer_t> long long int
++  FrontHODLR<scalar_t,integer_t>::F11_inv_mult
++  (Trans op, const DenseM_t& B, DenseM_t& X) const {
++    if (!F11_dense_)
++      return F11_.inv_mult(op, B, X);
++    X.copy(B);
++    blas::getrs(char(op), F11d_.rows(), X.cols(), F11d_.data(),
++                F11d_.ld(), F11piv_.data(), X.data(), X.ld());
++    return blas::getrs_flops(F11d_.rows(), X.cols());
++  }
++
+   template<typename scalar_t,typename integer_t> void
+   FrontHODLR<scalar_t,integer_t>::compress_extraction
+   (const SpMat_t& A, const Opts_t& opts, int task_depth) {
+@@ -570,8 +652,11 @@ namespace strumpack {
+       };
+     { TIMER_TIME(TaskType::HSS_COMPRESS, 0, t_f11_compress);
+       F11_.compress(extract_F11); }
++    DenseM_t chkR, chkY;
++    F11_check_prepare(chkR, chkY);
+     { TIMER_TIME(TaskType::HSS_FACTOR, 0, t_fact);
+       F11_.factor(); }
++    F11_check_fallback(A, opts, task_depth, chkR, chkY);
+     compress_flops_F11();
+     if (dim_upd()) {
+       // F12_.set_sampling_parameter(2.0);
+@@ -617,7 +702,7 @@ namespace strumpack {
+           F1.mult(op, R, F12R);
+           if (a != scalar_t(1.))
+             F12R.scale(a);
+-          long long int invf11_mult_flops = F11_.inv_mult(op, F12R, invF11F12R);
++          long long int invf11_mult_flops = F11_inv_mult(op, F12R, invF11F12R);
+           if (b != scalar_t(0.)) {
+             DenseM_t Stmp(S.rows(), S.cols());
+             F2.mult(op, invF11F12R, Stmp);
+@@ -882,10 +967,10 @@ namespace strumpack {
+       DenseMW_t bloc(dim_sep(), b.cols(), b, this->sep_begin_, 0);
+       DenseM_t rhs(bloc);
+ #if defined(STRUMPACK_COUNT_FLOPS)
+-      long long int solve_flops = F11_.solve(rhs, bloc);
++      long long int solve_flops = F11_inv_mult(Trans::N, rhs, bloc);
+       STRUMPACK_FLOPS(solve_flops);
+ #else
+-      F11_.solve(rhs, bloc);
++      F11_inv_mult(Trans::N, rhs, bloc);
+ #endif
+       if (dim_upd()) {
+         DenseM_t tmp(bupd.rows(), bupd.cols());
+@@ -921,9 +1006,9 @@ namespace strumpack {
+       F12_.mult(Trans::N, yupd, tmp);
+ #endif
+ #if defined(STRUMPACK_COUNT_FLOPS)
+-      long long int solve_flops = F11_.solve(tmp, tmp2);
++      long long int solve_flops = F11_inv_mult(Trans::N, tmp, tmp2);
+ #else
+-      F11_.solve(tmp, tmp2);
++      F11_inv_mult(Trans::N, tmp, tmp2);
+ #endif
+       DenseMW_t yloc(dim_sep(), y.cols(), y, this->sep_begin_, 0);
+       yloc.scaled_add(scalar_t(-1.), tmp2);
+diff --git a/src/sparse/fronts/FrontHODLR.hpp b/src/sparse/fronts/FrontHODLR.hpp
+index 746e3a1..e913afd 100644
+--- a/src/sparse/fronts/FrontHODLR.hpp
++++ b/src/sparse/fronts/FrontHODLR.hpp
+@@ -144,6 +144,11 @@ namespace strumpack {
+     std::unique_ptr<HODLR::HODLRMatrix<scalar_t>> F22_;
+     MPIComm commself_;
+     structured::ClusterTree sep_tree_;
++    // Dense fallback for F11, used when the HODLR factorization of
++    // F11 turns out to be inaccurate (ill-conditioned separator).
++    bool F11_dense_ = false;
++    DenseM_t F11d_;
++    std::vector<int> F11piv_;
+ #if defined(STRUMPACK_PERMUTE_CB)
+     std::vector<integer_t> CB_perm_, CB_iperm_;
+ #endif
+@@ -173,6 +178,13 @@ namespace strumpack {
+ 
+     DenseM_t get_dense_CB() const;
+ 
++    void F11_check_prepare(DenseM_t& R, DenseM_t& Y) const;
++    void F11_check_fallback(const SpMat_t& A, const Opts_t& opts,
++                            int task_depth, const DenseM_t& R,
++                            const DenseM_t& Y);
++    long long int F11_inv_mult(Trans op, const DenseM_t& B,
++                               DenseM_t& X) const;
++
+     using F_t::lchild_;
+     using F_t::rchild_;
+     using F_t::dim_sep;
+diff --git a/src/sparse/fronts/FrontHODLRMPI.cpp b/src/sparse/fronts/FrontHODLRMPI.cpp
+index 57c9584..d5ac6f6 100644
+--- a/src/sparse/fronts/FrontHODLRMPI.cpp
++++ b/src/sparse/fronts/FrontHODLRMPI.cpp
+@@ -29,6 +29,9 @@
+ #include "StrumpackParameters.hpp"
+ #include "FrontHODLRMPI.hpp"
+ #include "FrontBLRMPI.hpp"
++#include <numeric>
++#include <cmath>
++
+ #include "ExtendAdd.hpp"
+ #include "BLR/BLRExtendAdd.hpp"
+ 
+@@ -292,6 +295,105 @@ namespace strumpack {
+     return err_code;
+   }
+ 
++  /**
++   * See FrontHODLR::F11_check_fallback. The HODLR factorization of
++   * F11 does not pivot, and for an ill-conditioned F11 the HODLR
++   * inverse can be completely wrong. Check it with a few random
++   * vectors against the compressed F11 itself, and if it is
++   * inaccurate, use a dense (ScaLAPACK) LU factorization of F11 with
++   * partial pivoting instead. The error is reduced over the front's
++   * communicator so all processes take the same decision.
++   */
++  template<typename scalar_t,typename integer_t> void
++  FrontHODLRMPI<scalar_t,integer_t>::F11_check_prepare
++  (DenseM_t& R, DenseM_t& Y) const {
++    if (!this->dim_sep() || Comm().is_null()) return;
++    const std::size_t nrhs = 4;
++    R = DenseM_t(F11_.lrows(), nrhs);
++    R.random();
++    Y = DenseM_t(F11_.lrows(), nrhs);
++    // F11_.mult cannot be used after F11_.factor()
++    F11_.mult(Trans::N, R, Y);
++  }
++
++  template<typename scalar_t,typename integer_t> void
++  FrontHODLRMPI<scalar_t,integer_t>::F11_check_fallback
++  (const SpMat_t& A, const Opts_t& opts,
++   const DenseM_t& R, const DenseM_t& Y) {
++    F11_dense_ = false;
++    if (!this->dim_sep() || Comm().is_null()) return;
++    using real_t = typename RealType<scalar_t>::value_type;
++    // a stable factorization gives an error close to machine precision
++    const real_t tol = real_t(1e-8);
++    DenseM_t X(R.rows(), R.cols());
++    F11_.inv_mult(Trans::N, Y, X);
++    X.scaled_add(scalar_t(-1.), R);
++    real_t nrm[2] = {X.normF(), R.normF()};
++    nrm[0] *= nrm[0];
++    nrm[1] *= nrm[1];
++    Comm().all_reduce(nrm, 2, MPI_SUM);
++    auto err = std::sqrt(nrm[0] / nrm[1]);
++    if (err <= tol) return; // also catches NaN
++    if (opts.verbose() && Comm().is_root())
++      std::cout << "# HODLR front: inaccurate F11 factorization (err = "
++                << err << ", dim_sep = " << this->dim_sep()
++                << ", P = " << Comm().size()
++                << "), using a dense LU for F11" << std::endl;
++    std::size_t dsep = this->dim_sep();
++    VecVec_t I(1), J(1);
++    I[0].resize(dsep);
++    std::iota(I[0].begin(), I[0].end(), std::size_t(sep_begin_));
++    J[0] = I[0];
++    F11d_ = DistM_t(grid(), dsep, dsep);
++    F11d_.zero();
++    std::vector<DistMW_t> B;
++    B.emplace_back(F11d_);
++    this->extract_2d(A, I, J, B);
++    F11d_.LU(F11piv_);
++    if (opts.replace_tiny_pivots() && F11d_.active()) {
++      auto thresh = opts.pivot_threshold();
++      int prow = F11d_.prow(), pcol = F11d_.pcol();
++      for (int i=0; i<F11d_.rows(); i++) {
++        if (F11d_.rowg2p_fixed(i) != prow) continue;
++        if (F11d_.colg2p_fixed(i) != pcol) continue;
++        auto& Fii = F11d_.global_fixed(i,i);
++        if (std::abs(Fii) < thresh)
++          Fii = (std::real(Fii) < 0) ? -thresh : thresh;
++      }
++    }
++    F11_dense_ = true;
++  }
++
++  template<typename scalar_t,typename integer_t> long long int
++  FrontHODLRMPI<scalar_t,integer_t>::F11_solve
++  (const DistM_t& B, DistM_t& X) const {
++    if (!F11_dense_)
++      return F11_.solve(B, X);
++    X = B;
++    if (F11d_.active())
++      scalapack::pgetrs
++        (char(Trans::N), F11d_.rows(), X.cols(), F11d_.data(),
++         F11d_.I(), F11d_.J(), F11d_.desc(), F11piv_.data(),
++         X.data(), X.I(), X.J(), X.desc());
++    return blas::getrs_flops(F11d_.rows(), X.cols()) / Comm().size();
++  }
++
++  template<typename scalar_t,typename integer_t> long long int
++  FrontHODLRMPI<scalar_t,integer_t>::F11_inv_mult
++  (Trans op, const DenseM_t& B, DenseM_t& X) const {
++    if (!F11_dense_)
++      return F11_.inv_mult(op, B, X);
++    DistM_t B2D(grid(), this->dim_sep(), B.cols());
++    F11_.redistribute_1D_to_2D(B, B2D);
++    if (F11d_.active())
++      scalapack::pgetrs
++        (char(op), F11d_.rows(), B2D.cols(), F11d_.data(),
++         F11d_.I(), F11d_.J(), F11d_.desc(), F11piv_.data(),
++         B2D.data(), B2D.I(), B2D.J(), B2D.desc());
++    F11_.redistribute_2D_to_1D(B2D, X);
++    return blas::getrs_flops(F11d_.rows(), B.cols()) / Comm().size();
++  }
++
+   template<typename scalar_t,typename integer_t> void
+   FrontHODLRMPI<scalar_t,integer_t>::compress_extraction
+   (const SpMat_t& A, const Opts_t& opts) {
+@@ -305,8 +407,11 @@ namespace strumpack {
+       };
+     { TIMER_TIME(TaskType::HSS_COMPRESS, 0, t_f11_compress);
+       F11_.compress(extract_F11); }
++    DenseM_t chkR, chkY;
++    F11_check_prepare(chkR, chkY);
+     { TIMER_TIME(TaskType::HSS_FACTOR, 0, t_fact);
+       F11_.factor(); }
++    F11_check_fallback(A, opts, chkR, chkY);
+     compress_flops_F11();
+     if (dim_upd()) {
+       // F12_.set_sampling_parameter(2.0);
+@@ -358,7 +463,7 @@ namespace strumpack {
+           if (a != scalar_t(1.))
+             F12R.scale(a);
+           { TIMER_TIME(TaskType::F11INV_MULT, 3, t_f11invmult);
+-            invf11_mult_flops = F11_.inv_mult(op, F12R, invF11F12R);
++            invf11_mult_flops = F11_inv_mult(op, F12R, invF11F12R);
+           }
+           if (b != scalar_t(0.)) {
+             DenseM_t Stmp(S.rows(), S.cols());
+@@ -569,10 +674,10 @@ namespace strumpack {
+       TIMER_TIME(TaskType::SOLVE_LOWER, 0, t_s);
+       DistM_t rhs(b);
+ #if defined(STRUMPACK_COUNT_FLOPS)
+-      auto solve_flops = F11_.solve(rhs, b);
++      auto solve_flops = F11_solve(rhs, b);
+       STRUMPACK_FLOPS(solve_flops);
+ #else
+-      F11_.solve(rhs, b);
++      F11_solve(rhs, b);
+ #endif
+       if (this->dim_upd()) {
+         DistM_t tmp(bupd.grid(), bupd.rows(), bupd.cols());
+@@ -611,10 +716,10 @@ namespace strumpack {
+ #endif
+       F12_.mult(Trans::N, yupd, tmp);
+ #if defined(STRUMPACK_COUNT_FLOPS)
+-      auto solve_flops = F11_.solve(tmp, tmp2);
++      auto solve_flops = F11_solve(tmp, tmp2);
+       STRUMPACK_FLOPS(solve_flops);
+ #else
+-      F11_.solve(tmp, tmp2);
++      F11_solve(tmp, tmp2);
+ #endif
+       y.scaled_add(scalar_t(-1.), tmp2);
+       STRUMPACK_FLOPS(F12_.get_stat("Flop_C_Mult") +
+diff --git a/src/sparse/fronts/FrontHODLRMPI.hpp b/src/sparse/fronts/FrontHODLRMPI.hpp
+index 8875a5b..a78ed6b 100644
+--- a/src/sparse/fronts/FrontHODLRMPI.hpp
++++ b/src/sparse/fronts/FrontHODLRMPI.hpp
+@@ -119,6 +119,11 @@ namespace strumpack {
+     HODLR::ButterflyMatrix<scalar_t> F12_, F21_;
+     std::unique_ptr<HODLR::HODLRMatrix<scalar_t>> F22_;
+     structured::ClusterTree sep_tree_;
++    // Dense fallback for F11, used when the HODLR factorization of
++    // F11 turns out to be inaccurate (ill-conditioned separator).
++    bool F11_dense_ = false;
++    DistM_t F11d_;
++    std::vector<int> F11piv_;
+ #if defined(STRUMPACK_PERMUTE_CB)
+     std::vector<integer_t> CB_perm_, CB_iperm_;
+ #endif
+@@ -126,6 +131,13 @@ namespace strumpack {
+     void construct_hierarchy(const SpMat_t& A, const Opts_t& opts);
+     void compress_sampling(const SpMat_t& A, const Opts_t& opts);
+     void compress_extraction(const SpMat_t& A, const Opts_t& opts);
++
++    void F11_check_prepare(DenseM_t& R, DenseM_t& Y) const;
++    void F11_check_fallback(const SpMat_t& A, const Opts_t& opts,
++                            const DenseM_t& R, const DenseM_t& Y);
++    long long int F11_inv_mult(Trans op, const DenseM_t& B,
++                               DenseM_t& X) const;
++    long long int F11_solve(const DistM_t& B, DistM_t& X) const;
+     void compress_flops_F11();
+     void compress_flops_F12_F21();
+     void compress_flops_F22();

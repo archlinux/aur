@@ -1,0 +1,182 @@
+Make TPL_ENABLE_PAPI work. The option was declared but never used:
+CMake didn't look for PAPI or define STRUMPACK_USE_PAPI. Find PAPI and
+link it, and port the code from PAPI_flops(), removed in PAPI 6, to
+PAPI_flops_rate(PAPI_FP_OPS, ...). That returns the counts since its
+previous call on the calling thread and restarts the counters, so
+perf_counters_start() now only resets them. Only print the flop counts
+when the counters work, and only warn about unavailable counters (as on
+most VMs) on the root process in verbose mode, like the other messages.
+Also use long long instead of PAPI's long_long in the installed
+SparseSolverBase.hpp, include papi.h in SparseSolverMPIDist.cpp, and fix
+the misspelled flpops_ member there, so the PAPI code compiles.
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 1937fc7..523a123 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -499,6 +499,13 @@ if(TPL_ENABLE_SZ3)
+   endif()
+ endif()
+ 
++if(TPL_ENABLE_PAPI)
++  find_package(PAPI)
++  if(PAPI_FOUND)
++    option(STRUMPACK_USE_PAPI "" ON)
++  endif()
++endif()
++
+ if(TPL_ENABLE_BPACK)
+   list(APPEND CMAKE_PREFIX_PATH ${TPL_BUTTERFLYPACK_PREFIX}
+     $ENV{ButterflyPACK_DIR} $ENV{ButterflyPACK_ROOT}
+@@ -672,6 +679,11 @@ if(SZ3_FOUND)
+   target_link_libraries(strumpack PUBLIC SZ3::SZ3)
+ endif()
+ 
++if(PAPI_FOUND)
++  target_include_directories(strumpack PRIVATE ${PAPI_INCLUDES})
++  target_link_libraries(strumpack PRIVATE ${PAPI_LIBRARIES})
++endif()
++
+ if(ButterflyPACK_FOUND)
+   target_link_libraries(strumpack PUBLIC
+     ButterflyPACK::sbutterflypack
+diff --git a/src/SparseSolverBase.cpp b/src/SparseSolverBase.cpp
+index 55a66b9..f5f9005 100644
+--- a/src/SparseSolverBase.cpp
++++ b/src/SparseSolverBase.cpp
+@@ -179,16 +179,17 @@ namespace strumpack {
+   template<typename scalar_t,typename integer_t> void
+   SparseSolverBase<scalar_t,integer_t>::papi_initialize() {
+ #if defined(STRUMPACK_USE_PAPI)
+-    // TODO call PAPI_library_init???
++    // the first call initializes PAPI and starts the counters
+     float mflops = 0.;
+-    int retval = PAPI_flops(&rtime_, &ptime_, &_flpops, &mflops);
+-    if (retval != PAPI_OK) {
++    int retval = PAPI_flops_rate
++      (PAPI_FP_OPS, &rtime_, &ptime_, &_flpops, &mflops);
++    if (retval != PAPI_OK && opts_.verbose() && is_root_) {
+       std::cerr << "# WARNING: problem starting PAPI performance counters:"
+                 << std::endl;
+       switch (retval) {
+       case PAPI_EINVAL:
+         std::cerr << "#   - the counters were already started by"
+-          << " something other than: PAPI_flips() or PAPI_flops()."
++          << " something other than PAPI_flops_rate()."
+           << std::endl; break;
+       case PAPI_ENOEVNT:
+         std::cerr << "#   - the floating point operations, floating point"
+@@ -207,12 +208,13 @@ namespace strumpack {
+   template<typename scalar_t,typename integer_t> void
+   SparseSolverBase<scalar_t,integer_t>::perf_counters_start() {
+ #if defined(STRUMPACK_USE_PAPI)
++    // PAPI_flops_rate returns the counts since its previous call (on
++    // the calling thread) and restarts the counters, so this resets them
+     float mflops = 0., rtime = 0., ptime = 0.;
+-    long_long flpops = 0; // cannot use class variables in openmp clause
+-#pragma omp parallel reduction(+:flpops) reduction(max:rtime) \
+-  reduction(max:ptime)
+-    PAPI_flops(&rtime, &ptime, &flpops, &mflops);
+-    _flpops = flpops; rtime_ = rtime; ptime_ = ptime;
++    long long flpops = 0;
++#pragma omp parallel firstprivate(mflops, rtime, ptime, flpops)
++    PAPI_flops_rate(PAPI_FP_OPS, &rtime, &ptime, &flpops, &mflops);
++    _flpops = 0; rtime_ = 0.; ptime_ = 0.;
+ #endif
+ #if defined(STRUMPACK_COUNT_FLOPS)
+     f0_ = params::flops;
+@@ -225,23 +227,28 @@ namespace strumpack {
+   (const std::string& s) {
+ #if defined(STRUMPACK_USE_PAPI)
+     float mflops = 0., rtime = 0., ptime = 0.;
+-    long_long flpops = 0;
+-#pragma omp parallel reduction(+:flpops) reduction(max:rtime)  \
+-  reduction(max:ptime)
+-    PAPI_flops(&rtime, &ptime, &flpops, &mflops);
++    long long flpops = 0;
++    int papi_err = 0;
++#pragma omp parallel firstprivate(mflops) reduction(+:flpops) \
++  reduction(max:rtime) reduction(max:ptime) reduction(|:papi_err)
++    papi_err = PAPI_flops_rate
++      (PAPI_FP_OPS, &rtime, &ptime, &flpops, &mflops) != PAPI_OK;
+     PAPI_dmem_info_t dmem;
+     PAPI_get_dmem_info(&dmem);
+     if (opts_.verbose() && is_root_) {
+-      std::cout << "# " << s << " PAPI stats:" << std::endl;
+-      std::cout << "#   - total flops = "
+-                << double(flpops-_flpops) << std::endl;
+-      std::cout << "#   - flop rate = "
+-                << double(flpops-_flpops)/(rtime-rtime_)/1e9
+-                << " GFlops/s" << std::endl;
+-      std::cout << "#   - real time = " << rtime-rtime_
+-                << " sec" << std::endl;
+-      std::cout << "#   - processor time = " << ptime-ptime_
+-                << " sec" << std::endl;
++      // the counters are not available (see papi_initialize)
++      if (!papi_err) {
++        std::cout << "# " << s << " PAPI stats:" << std::endl;
++        std::cout << "#   - total flops = "
++                  << double(flpops-_flpops) << std::endl;
++        std::cout << "#   - flop rate = "
++                  << double(flpops-_flpops)/(rtime-rtime_)/1e9
++                  << " GFlops/s" << std::endl;
++        std::cout << "#   - real time = " << rtime-rtime_
++                  << " sec" << std::endl;
++        std::cout << "#   - processor time = " << ptime-ptime_
++                  << " sec" << std::endl;
++      }
+       std::cout << "# mem size:\t\t" << dmem.size << std::endl;
+       std::cout << "# mem resident:\t\t" << dmem.resident << std::endl;
+       std::cout << "# mem high water mark:\t" << dmem.high_water_mark
+diff --git a/src/SparseSolverBase.hpp b/src/SparseSolverBase.hpp
+index 44e3b3a..b6d6136 100644
+--- a/src/SparseSolverBase.hpp
++++ b/src/SparseSolverBase.hpp
+@@ -452,7 +452,7 @@ namespace strumpack {
+ 
+ #if defined(STRUMPACK_USE_PAPI)
+     float rtime_ = 0., ptime_ = 0.;
+-    long_long _flpops = 0;
++    long long _flpops = 0;
+ #endif
+ #if defined(STRUMPACK_COUNT_FLOPS)
+     long long int f0_ = 0, ftot_ = 0, fmin_ = 0, fmax_ = 0;
+diff --git a/src/SparseSolverMPIDist.cpp b/src/SparseSolverMPIDist.cpp
+index 3299d41..d6906d1 100644
+--- a/src/SparseSolverMPIDist.cpp
++++ b/src/SparseSolverMPIDist.cpp
+@@ -26,6 +26,9 @@
+  *             Division).
+  */
+ #include "StrumpackSparseSolverMPIDist.hpp"
++#if defined(STRUMPACK_USE_PAPI)
++#include <papi.h>
++#endif
+ #include "misc/TaskTimer.hpp"
+ #include "sparse/EliminationTreeMPIDist.hpp"
+ #include "iterative/IterativeSolversMPI.hpp"
+@@ -402,16 +405,19 @@ namespace strumpack {
+     if (opts_.verbose()) {
+ #if defined(STRUMPACK_USE_PAPI)
+       float rtime1=0., ptime1=0., mflops=0.;
+-      long_long flpops1=0;
+-#pragma omp parallel reduction(+:flpops1) reduction(max:rtime1) \
+-  reduction(max:ptime1)
+-      PAPI_flops(&rtime1, &ptime1, &flpops1, &mflops);
+-      float papi_total_flops = flpops1 - this->flpops_;
++      long long flpops1=0;
++      int papi_err = 0;
++#pragma omp parallel firstprivate(mflops) reduction(+:flpops1) \
++  reduction(max:rtime1) reduction(max:ptime1) reduction(|:papi_err)
++      papi_err = PAPI_flops_rate
++        (PAPI_FP_OPS, &rtime1, &ptime1, &flpops1, &mflops) != PAPI_OK;
++      float papi_total_flops = flpops1 - this->_flpops;
+       papi_total_flops = comm_.all_reduce(papi_total_flops, MPI_SUM);
++      papi_err = comm_.all_reduce(papi_err, MPI_LOR);
+ 
+       // TODO memory usage with PAPI
+ 
+-      if (is_root_) {
++      if (is_root_ && !papi_err) {
+         std::cout << "# " << s << " PAPI stats:" << std::endl;
+         std::cout << "#   - total flops = " << papi_total_flops << std::endl;
+         std::cout << "#   - flop rate = "
