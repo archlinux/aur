@@ -2,19 +2,19 @@
 # Installs the prebuilt backdrop binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-backdrop-bin
 _app=backdrop
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="A wallpaper manager for Wayland that changes the wallpaper with the time of day (prebuilt binary)"
 arch=('x86_64')
 url="https://github.com/soroistack/soroi-desktop"
 license=('MIT')
-depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'awww')
+depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcursor' 'libxi' 'libxrandr')
 optdepends=('xdg-utils: open the wallpaper folder')
 provides=('soroi-backdrop')
 conflicts=('soroi-backdrop')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('0de210c5447f4eacf3a117788b76bbfa6ad70491f10bd4b991972393ba6d42aa')
+sha256sums_x86_64=('9cf99758ffebed9828f0c1f271271a028a39d5fa983812ddf829805934282a66')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
