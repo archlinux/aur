@@ -2,7 +2,7 @@
 
 pkgname=alacritree-bin
 _pkgname=alacritree
-pkgver=0.14.0
+pkgver=0.17.0
 pkgrel=1
 pkgdesc="Native terminal that turns Git worktrees into workspaces, built on Alacritty (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -40,8 +40,8 @@ source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgve
 # in by .github/workflows/aur-bin-publish.yml before the manifest is shipped
 # to AUR.
 sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
-sha256sums_x86_64=('21c310af6348eb17fd52ff796605d57d6f3334ef4627d7249c5f2aa36e1e9834')
-sha256sums_aarch64=('a16ec598fe3d9f50eb594a7fed91d7f6052b5996e5521cd3b3bdaca4a74805db')
+sha256sums_x86_64=('4cae8d9872ee408f4a2928f85cfdf7705e04c9a3c845197fdd3e6f9fa9937962')
+sha256sums_aarch64=('cc4efb55962e26f33a8608ac6372df27a6697ca0ddfb6cec14d80d18fe28c3b7')
 
 package() {
   # dist tarballs unpack into a root dir named after the archive.
