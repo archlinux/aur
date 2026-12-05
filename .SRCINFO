@@ -1,0 +1,18 @@
+pkgbase = aikido-cli
+	pkgdesc = Live sync for Jujutsu repositories: the aikido command line and headless sync service
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://kaizenkobo.com/paul/aikido
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	depends = glibc
+	depends = gcc-libs
+	conflicts = aikido-bin
+	conflicts = aikido
+	options = !lto
+	source = aikido-cli-0.1.0.tar.gz::https://static.crates.io/crates/aikido-cli/aikido-cli-0.1.0.crate
+	sha256sums = ab430a6ced44f47fecab3f8fe678c075dc254df72232caacb2c015cc3ad9b1c8
+
+pkgname = aikido-cli
