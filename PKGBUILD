@@ -1,7 +1,7 @@
 # Contributor: Nguyễn Quang Minh <minhnbnt at gmail dot com>
 
 pkgname=proton-pass-cli-bin
-pkgver=2.8.0 # datasource=github-releases depName=protonpass/pass-cli
+pkgver=2.8.1 # datasource=github-releases depName=protonpass/pass-cli
 pkgrel=1
 pkgdesc='A command-line interface for managing your Proton Pass vaults, items, and secrets.'
 provides=('proton-pass-cli')
@@ -16,8 +16,8 @@ _downloadUrl="https://github.com/protonpass/pass-cli/releases/download/${pkgver}
 source_aarch64=("pass-cli-aarch64-${pkgver}::${_downloadUrl}/pass-cli-linux-aarch64")
 source_x86_64=("pass-cli-x86_64-${pkgver}::${_downloadUrl}/pass-cli-linux-x86_64")
 
-sha256sums_aarch64=('f58e879d9c5d8dae2357958e8184c2b3c462b8cdae3828a44c30294947d169ca')
-sha256sums_x86_64=('8219088a3cb3ec75f2e3001aff18b92939b0f5f957603109c65c09910f4cd0a6')
+sha256sums_aarch64=('b60f6c9dc65fe4a2ce3fab3b0cddf1832d902e3422d554f55549df4e1fe88a56')
+sha256sums_x86_64=('d7589cee24326cb8cf839636e979afcfcbbe6518ac6c8d5d903ec613104b1bfe')
 
 package() {
 
