@@ -1448,7 +1448,7 @@
       "name": "SOFTWARES",
       "retrieval_method": "BASH",
       "retrieval_output": "REGX",
-      "target": "LC_ALL=C pacman -Qi | awk 'function val() { v = $0; sub(/^[^:]*: /, \"\", v); gsub(/-{3,}/, \"--\", v); return v == \"None\" ? \"\" : v } function flush() { if (name == \"\") return; printf(\"Name: %s\\nPublisher: %s\\nVersion: %s\\nComments: %s\\nFileSize: %d\\nInstallDate: %s\\nFrom: pacman\\nArchitecture: %s\\n\", name, publisher, version, comments, size, date, arch); raw = version; sub(/^[0-9]+:/, \"\", raw); if (match(raw, /^[0-9]+(\\.[0-9]+)*/)) { n = split(substr(raw, RSTART, RLENGTH), parts, \".\"); printf(\"Major: %s\\n\", parts[1]); if (n > 1) printf(\"Minor: %s\\n\", parts[2]); if (n > 2) printf(\"Patch: %s\\n\", parts[3]) } printf(\"---\\n\"); name = \"\" } /^Name +:/ { flush(); name = val(); publisher = version = comments = date = arch = \"\"; size = 0 } /^Version +:/ { version = val() } /^Description +:/ { comments = val() } /^Architecture +:/ { arch = val() } /^URL +:/ { publisher = val() } /^Installed Size +:/ { split(val(), s, \" \"); size = s[1] * (s[2] == \"KiB\" ? 1024 : s[2] == \"MiB\" ? 1048576 : s[2] == \"GiB\" ? 1073741824 : s[2] == \"TiB\" ? 1099511627776 : 1) } /^Install Date +:/ { split(val(), d, \" \"); date = sprintf(\"%s-%02d-%02d %s\", d[5], (index(\"JanFebMarAprMayJunJulAugSepOctNovDec\", d[2]) + 2) / 3, d[3], d[4]) } END { flush() }'",
+      "target": "{ LC_ALL=C pacman -Sl 2>/dev/null; echo @@; awk 'FNR == 1 { n = \"\" } /^%NAME%$/ { getline n } /^%BASE%$/ { getline b; print n \"\\t\" b }' /var/lib/pacman/local/*/desc 2>/dev/null; echo @@; LC_ALL=C pacman -Qi; } | awk 'function val() { v = $0; sub(/^[^:]*: /, \"\", v); gsub(/-{3,}/, \"--\", v); return v == \"None\" ? \"\" : v } function flush() { if (name == \"\") return; printf(\"Name: %s\\nPublisher: %s\\nVersion: %s\\nComments: %s\\nFileSize: %d\\nInstallDate: %s\\nFrom: pacman\\nArchitecture: %s\\n\", name, publisher, version, comments, size, date, arch); raw = version; sub(/^[0-9]+:/, \"\", raw); if (match(raw, /^[0-9]+(\\.[0-9]+)*/)) { n = split(substr(raw, RSTART, RLENGTH), parts, \".\"); printf(\"Major: %s\\n\", parts[1]); if (n > 1) printf(\"Minor: %s\\n\", parts[2]); if (n > 2) printf(\"Patch: %s\\n\", parts[3]) } printf(\"Origin: %s\\nSource: %s\\nSourceVersion: %s\\n\", repo[name], (name in base && base[name] != \"\") ? base[name] : name, version); printf(\"---\\n\"); name = \"\" } $0 == \"@@\" { part++; next } part == 0 { if ($4 ~ /^\\[installed/ && !($2 in repo)) repo[$2] = $1; next } part == 1 { base[$1] = $2; next } /^Name +:/ { flush(); name = val(); publisher = version = comments = date = arch = \"\"; size = 0 } /^Version +:/ { version = val() } /^Description +:/ { comments = val() } /^Architecture +:/ { arch = val() } /^URL +:/ { publisher = val() } /^Installed Size +:/ { split(val(), s, \" \"); size = s[1] * (s[2] == \"KiB\" ? 1024 : s[2] == \"MiB\" ? 1048576 : s[2] == \"GiB\" ? 1073741824 : s[2] == \"TiB\" ? 1099511627776 : 1) } /^Install Date +:/ { split(val(), d, \" \"); date = sprintf(\"%s-%02d-%02d %s\", d[5], (index(\"JanFebMarAprMayJunJulAugSepOctNovDec\", d[2]) + 2) / 3, d[3], d[4]) } END { flush() }'",
       "fields": [
         {
           "name": "NAME",
@@ -1554,6 +1554,36 @@
           "name": "PATCH",
           "order": 11,
           "retrieval_value": "Patch:\\r*(.*)",
+          "override_target": false,
+          "new_target": null,
+          "retrieval_method": null,
+          "retrieval_output": null,
+          "options": {}
+        },
+        {
+          "name": "SOURCE",
+          "order": 12,
+          "retrieval_value": "(?:^|\\n)Source:[ \\t]*(.*)",
+          "override_target": false,
+          "new_target": null,
+          "retrieval_method": null,
+          "retrieval_output": null,
+          "options": {}
+        },
+        {
+          "name": "ORIGIN",
+          "order": 13,
+          "retrieval_value": "(?:^|\\n)Origin:[ \\t]*(.*)",
+          "override_target": false,
+          "new_target": null,
+          "retrieval_method": null,
+          "retrieval_output": null,
+          "options": {}
+        },
+        {
+          "name": "SOURCE VERSION",
+          "order": 14,
+          "retrieval_value": "(?:^|\\n)SourceVersion:[ \\t]*(.*)",
           "override_target": false,
           "new_target": null,
           "retrieval_method": null,
