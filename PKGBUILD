@@ -2,7 +2,7 @@
 
 pkgname=m3u8-downloader-colzry-bin
 _pkgname=m3u8-downloader
-pkgver=1.2.12
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="A concise m3u8 video downloader / 一款简洁的 m3u8 视频下载器"
 arch=('x86_64')
@@ -25,7 +25,7 @@ conflicts=("$_pkgname")
 
 source=("${_pkgname}-${pkgver}.deb::https://github.com/Colzry/m3u8-downloader/releases/download/v${pkgver}/m3u8-downloader_${pkgver}_amd64.deb")
 
-sha256sums=('abc20a8914dcaa8cb0c8924b975dc7b9a97d1a363ae4905d4e4c9287fac93e86')
+sha256sums=('84af03884c2a1e671c4a5d1865addbcd1796b68bacb1123e0a25c003621f670f')
 
 package() {
     msg2 "Extracting deb package..."
