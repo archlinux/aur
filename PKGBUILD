@@ -1,7 +1,7 @@
 # Maintainer: kewl fft <kewl@archlinux.org>
 
 pkgname=prysm-beacon-chain
-pkgver=7.3.2
+pkgver=7.3.3
 pkgrel=1
 pkgdesc="Prysm Ethereum consensus client (beacon chain node)"
 arch=('x86_64')
@@ -13,7 +13,7 @@ provides=('prysm-beacon-chain')
 conflicts=('prysm-beacon-chain-bin' 'prysm' 'prysm-bin')
 options=(!strip !buildflags)
 source=("prysm::git+https://github.com/OffchainLabs/prysm.git#tag=v${pkgver}")
-sha256sums=('d7ecbee526897a274cb5db98f1039ab0b750ee61bd75f942d5294d30f198abde')
+sha256sums=('1e9ddd9b3bbe456f6056525750d8d50b0aa055f00e472c005fb701590029090d')
 
 build() {
   cd "$srcdir/prysm"
