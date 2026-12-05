@@ -1,6 +1,6 @@
 pkgbase = gokr-rsync-bin
 	pkgdesc = rsync implementation in Go: client and server for sending and receiving files
-	pkgver = 0.3.10
+	pkgver = 0.3.11
 	pkgrel = 1
 	url = https://github.com/gokrazy/rsync
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = gokr-rsync-bin
 	provides = gokr-rsync
 	conflicts = gokr-rsync
 	options = !debug
-	source_x86_64 = gokr-rsync-bin-0.3.10-x86_64.tar.gz::https://github.com/gokrazy/rsync/releases/download/v0.3.10/rsync_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = 363089758d6034b1806b88b99b2bfc715d5394b112158f0f3eb8e58e2bbc6b84
-	source_aarch64 = gokr-rsync-bin-0.3.10-aarch64.tar.gz::https://github.com/gokrazy/rsync/releases/download/v0.3.10/rsync_Linux_arm64.tar.gz
-	sha256sums_aarch64 = 9847e925e0d5ab004d7c333203f7a98d78080d2da243b251b2eb9fe98fa2896a
+	source_x86_64 = gokr-rsync-bin-0.3.11-x86_64.tar.gz::https://github.com/gokrazy/rsync/releases/download/v0.3.11/rsync_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 16951ac7541d1be399bf8a9213a8d03670b99329f6a773762d067b16b76fe472
+	source_aarch64 = gokr-rsync-bin-0.3.11-aarch64.tar.gz::https://github.com/gokrazy/rsync/releases/download/v0.3.11/rsync_Linux_arm64.tar.gz
+	sha256sums_aarch64 = dbc36496f1c34d13ca6f629bb4878408e783c23b52c9fe3d8a1dbcdbeadc62c0
 
 pkgname = gokr-rsync-bin
