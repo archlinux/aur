@@ -1,0 +1,14 @@
+pkgbase = autograf-bin
+	pkgdesc = Generate Grafana dashboards from the metrics in Prometheus
+	pkgver = 3.0.0
+	pkgrel = 1
+	url = https://github.com/fusakla/autograf
+	arch = x86_64
+	license = Apache-2.0
+	provides = autograf
+	conflicts = autograf
+	options = !debug
+	source_x86_64 = autograf-bin-3.0.0-x86_64.tar.gz::https://github.com/fusakla/autograf/releases/download/v3.0.0/autograf_3.0.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 229004e7e6f6622c16cc3d6d5861cc2d2cd272a28fee7312dd9597b011ba2760
+
+pkgname = autograf-bin
