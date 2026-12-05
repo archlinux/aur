@@ -4,7 +4,7 @@
 # scheduler). Building scx-devbox needs a running kernel with sched_ext.
 pkgbase=scdr
 pkgname=('scdr' 'scx-devbox')
-pkgver=0.6.1
+pkgver=0.6.2
 pkgrel=1
 pkgdesc="Process scheduling and priority daemon for EEVDF and sched_ext kernels"
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ makedepends=('cargo' 'clang' 'bpf' 'libbpf' 'libelf' 'zlib' 'dbus' 'systemd')
 # not GitHub's generated /archive/ tarball, whose bytes aren't guaranteed.
 # The release's `aur` artifact has this PKGBUILD with the real checksum.
 source=("$pkgbase-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgbase-$pkgver.tar.gz")
-sha256sums=('b22e4d93d8b7d9ebe3dfcd21f88afaba07d10ff26df0616369afae4ae9a3179d')
+sha256sums=('9f0db45c614e8dc248eb5652b62b973e7b3e25269a14a39202ca98dc029c872f')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
