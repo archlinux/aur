@@ -1,41 +1,38 @@
 # Maintainer: Helg1980 <depositmail@rambler.ru>
 pkgname=cine-encoder
-_name=${pkgname}
-pkgver=3.5.5
+pkgver=5.0.0
 pkgrel=1
-pkgdesc="Cine Encoder 2023"
+pkgdesc="Desktop video and audio encoder with batch processing and customizable presets"
 arch=(x86_64)
-url="https://github.com/CineEncoder/cine-encoder.git"
-license=('GPL3')
-depends=('gcc' 'qt5-base>=5.15' 'qt5-multimedia>=5.15' 'qt5-svg>=5.15'
-  'qt5-x11extras>=5.15' 'libmediainfo>=20.03' 'libxext'
-  'ffmpeg>=4.2' 'mkvtoolnix-cli>=49.0' 'intel-media-driver>=22.2'
-  'libva-intel-driver>=2.4')
-source=("https://github.com/CineEncoder/cine-encoder/archive/3.5.5.tar.gz")
-md5sums=('6128d9389113822c1d5e77aa3db0d6e4')
+url="https://github.com/CineEncoder/cine-encoder"
+license=('GPL-3.0-or-later')
+depends=('gtk3>=3.22' 'ffmpeg>=5.1' 'gstreamer>=1.10' 'gst-plugins-base' 'gst-plugins-good' 'gst-libav')
+makedepends=('cmake>=3.16' 'ninja' 'pkgconf' 'gcc')
+optdepends=('gst-plugins-bad: additional preview formats' 'gst-plugins-ugly: additional preview codecs' 'intel-media-driver: Intel hardware encoding' 'libva-intel-driver: older Intel GPUs')
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
+# Run updpkgsums against the release archive before publishing this recipe.
+# To test a local commit before tagging it, run from the repository root:
+#   pkgdir_tmp=$(mktemp -d)
+#   cp packaging/linux/archlinux/PKGBUILD "$pkgdir_tmp/"
+#   git archive --prefix=cine-encoder-5.0.0/ -o "$pkgdir_tmp/cine-encoder-5.0.0.tar.gz" HEAD
+#   (cd "$pkgdir_tmp" && updpkgsums && makepkg -s)
+sha256sums=()
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"
-  qmake-qt5 -o builddir/Makefile app/cine_encoder.pro -spec linux-g++ CONFIG+=qtquickcompiler
-  cd "${srcdir}/${pkgname}-${pkgver}/builddir"
-  make
+  cmake -S . -B builddir/package -G Ninja -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTING=OFF -DFFMPEG_ROOT=
+  cmake --build builddir/package
+
 }
 
 package() {
-  cd "${srcdir}/${pkgname}-${pkgver}/builddir"
-  install -Dm755 cine_encoder "$pkgdir"/usr/bin/cine_encoder
-
   cd "${srcdir}/${pkgname}-${pkgver}"
+  DESTDIR="$pkgdir" cmake --install builddir/package
+
   # install license
   install -Dm644 LICENSE -t "${pkgdir}/usr/share/licenses/${pkgname}"
   # install documentation
-  install -Dm644 share/ABOUT -t "${pkgdir}/usr/share/doc/${pkgname}"
-
-  # install .desktop
-  install -Dm644 share/cine-encoder.desktop -t "${pkgdir}/usr/share/applications/"
-  # install icon
-  install -Dm644 share/cine-encoder.png -t "${pkgdir}/usr/share/icons/hicolor/64x64/apps/"
-  # install sound
-  install -Dm644 share/cine-encoder.wav -t "${pkgdir}/usr/share/sounds/"
+  install -Dm644 docs/ABOUT -t "${pkgdir}/usr/share/doc/${pkgname}"
 
 }
