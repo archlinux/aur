@@ -1,0 +1,7 @@
+# No checkable upstream: xdialog.free.fr is a JavaScript-built page with no
+# plain hrefs and no version string anywhere in the HTML, and there is no
+# browsable archive directory. 2.3.1 is the final release. A static pin
+# reports OK instead of "?" and records that this is deliberate.
+[xdialog]
+source = "manual"
+manual = "2.3.1"
