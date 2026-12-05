@@ -1,6 +1,6 @@
 pkgname=emu80-git
-_commit=040ccf4
-_pkgver=4.0.582
+_commit=6b19c0d
+_pkgver=4.0.583
 pkgver=${_pkgver}.${_commit}
 pkgrel=1
 pkgdesc="Emulator for bunch of Soviet PCs. Git version"
