@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=opencode-browse-bin
-pkgver=0.1.5
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="MCP server and relay that let AI agents drive your own Chromium-family browser"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ install="$pkgname.install"
 # Upstream publishes the CLI only as npm platform packages; its GitHub releases carry the extension
 # zip, the npm launcher and checksums, no standalone binary.
 source_x86_64=("${pkgname%-bin}-x86_64-${pkgver}.tgz::https://registry.npmjs.org/@opencode/browse-linux-x64/-/browse-linux-x64-${pkgver}.tgz")
-sha256sums_x86_64=('8ba73f16322a42544cad3a97490bfd14957b97b108b58f43913e6ca088a3cdd7')
-sha256sums_aarch64=('0b550e8b6623994a947bc998704b4bc5e796e307323de5f947cd4abd7c7d7dab')
+sha256sums_x86_64=('b3f6957a7b3a8d3cb2e7c0629f9a34a965c79aa0d31ef4f98fcec7077c2d1925')
+sha256sums_aarch64=('f1dce55957f6a1856a768e261c0b32e133a29902e0281499468b646c1c6b9af5')
 source_aarch64=("${pkgname%-bin}-aarch64-${pkgver}.tgz::https://registry.npmjs.org/@opencode/browse-linux-arm64/-/browse-linux-arm64-${pkgver}.tgz")
 
 latestver() {
