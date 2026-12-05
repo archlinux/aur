@@ -1,6 +1,6 @@
 pkgbase = code-index-mcp-bin
 	pkgdesc = Code index MCP server with tree-sitter AST for many languages, including 1C/BSL
-	pkgver = 1.19.9
+	pkgver = 1.19.10
 	pkgrel = 1
 	url = https://github.com/Regsorm/code-index-mcp
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = code-index-mcp-bin
 	provides = code-index-mcp
 	conflicts = code-index-mcp
 	options = !debug
-	source = code-index-mcp-bin-1.19.9-LICENSE::https://raw.githubusercontent.com/Regsorm/code-index-mcp/v1.19.9/LICENSE
+	source = code-index-mcp-bin-1.19.10-LICENSE::https://raw.githubusercontent.com/Regsorm/code-index-mcp/v1.19.10/LICENSE
 	sha256sums = 7e32822f6b8fc59ca4269cfc3fbb54aa7001da3833c506b695e2bdbfcabafe8b
-	source_x86_64 = code-index-mcp-bin-1.19.9-x86_64.tar.gz::https://github.com/Regsorm/code-index-mcp/releases/download/v1.19.9/code-index-linux-x64.tar.gz
-	sha256sums_x86_64 = 9511bc202d075db599ef241813b644e376c77295ec7a40564c610731a8d68e2f
+	source_x86_64 = code-index-mcp-bin-1.19.10-x86_64.tar.gz::https://github.com/Regsorm/code-index-mcp/releases/download/v1.19.10/code-index-linux-x64.tar.gz
+	sha256sums_x86_64 = a059a17bcd6e43e3479d9493517bae4788d5c12555881cee6a4bfba98a6f936f
 
 pkgname = code-index-mcp-bin
