@@ -1,7 +1,7 @@
 # Maintainer: Yaroslav Krytsun <slavko7 at gmail dot com>
 pkgname=dyedfox-radio
 pkgver=0.9.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Desktop internet radio player"
 arch=('any')
 url="https://github.com/dyedfox/dyedfox-radio"
