@@ -1,10 +1,10 @@
 # Maintainer: Jason Edson <jaysonedson@gmail.com>
 
 pkgname=meld-git
-pkgver=3.22.0.436.g3fb05255
+pkgver=3.24.0.478.g1438e8a8
 pkgrel=1
-pkgdesc='Visual diff and merge tool'
-url='http://meldmerge.org/'
+pkgdesc="Meld is a visual diff and merge tool targeted at developers"
+url="https://meldmerge.org/"
 license=(GPL-2.0-or-later)
 arch=(any)
 depends=(
@@ -21,11 +21,11 @@ depends=(
   python-gobject
 )
 makedepends=(
+  appstream
   git
   meson
   yelp-tools
 )
-checkdepends=(appstream-glib)
 provides=(meld)
 conflicts=(
   meld
@@ -40,8 +40,12 @@ pkgver() {
 }
 
 build() {
-  arch-meson build ${pkgname%-git}
+  arch-meson ${pkgname%-git} build
   meson compile -C build
+}
+
+check() {
+  meson test -C build --print-errorlogs
 }
 
 package() {

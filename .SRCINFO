@@ -1,11 +1,11 @@
 pkgbase = meld-git
-	pkgdesc = Visual diff and merge tool
-	pkgver = 3.22.0.436.g3fb05255
+	pkgdesc = Meld is a visual diff and merge tool targeted at developers
+	pkgver = 3.24.0.478.g1438e8a8
 	pkgrel = 1
-	url = http://meldmerge.org/
+	url = https://meldmerge.org/
 	arch = any
 	license = GPL-2.0-or-later
-	checkdepends = appstream-glib
+	makedepends = appstream
 	makedepends = git
 	makedepends = meson
 	makedepends = yelp-tools
