@@ -1,4 +1,4 @@
-# Maintainer: n0yd <deehark87@gmail.com>
+# Maintainer: n0yd <deehark87 at gmail dot com>
 
 pkgname=ridge-racer-type-4-pc-bin
 pkgver=0.4.1
