@@ -1,6 +1,6 @@
 pkgbase = mbv
 	pkgdesc = mpv/Emby and Audiobookshelf front-end
-	pkgver = 0.31.0
+	pkgver = 0.31.1
 	pkgrel = 1
 	url = https://github.com/slatkin/mbv
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = mbv
 	depends = libx11
 	depends = fontconfig
 	depends = vulkan-icd-loader
-	source = mbv-0.31.0-linux-x86_64.tar.gz::https://github.com/slatkin/mbv/releases/download/v0.31.0/mbv-0.31.0-linux-x86_64.tar.gz
-	sha256sums = 249749781e65e64d470f8605c773b0d61e0f650075aff1d8414eff18fe176f7a
+	source = mbv-0.31.1-linux-x86_64.tar.gz::https://github.com/slatkin/mbv/releases/download/v0.31.1/mbv-0.31.1-linux-x86_64.tar.gz
+	sha256sums = 4953910c5fe4e18693d58c08866e8d10f0c0c66c9ba2dc27a6154c833a2916df
 
 pkgname = mbv
