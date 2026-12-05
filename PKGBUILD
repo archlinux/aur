@@ -1,7 +1,7 @@
 # Maintainer: novica <nnovica@gmail.com>
 
 pkgname=librepaper-bin
-pkgver=0.0.87 # renovate: datasource=github-releases depName=LibrePaper/librepaper
+pkgver=0.0.88 # renovate: datasource=github-releases depName=LibrePaper/librepaper
 pkgrel=1
 pkgdesc="A free collaborative writing, editing, and commenting platform"
 arch=('x86_64')
@@ -34,4 +34,4 @@ package() {
 }
 
 sha256sums=('24e8fce6a0afd334944a8982e1f388dab3e208beb33acaecc4a490819918add0')
-sha256sums_x86_64=('275c89d76546311f31a4abfadfa252b878e9cd0912f4b22b3f7cb63c54cc60cc')
+sha256sums_x86_64=('326c47149d4300a14bffc03ec03b06a141e7afa3ca5710ec783261a0de2bdee3')
