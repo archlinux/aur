@@ -1,6 +1,6 @@
 pkgbase = orca-agent-bin
 	pkgdesc = Terminal coding agent for DeepSeek
-	pkgver = 0.5.32
+	pkgver = 0.5.33
 	pkgrel = 1
 	url = https://github.com/echovic/orca-agent
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = orca-agent-bin
 	provides = orca-agent
 	conflicts = orca-agent
 	options = !debug
-	source = orca-agent-bin-0.5.32-LICENSE::https://raw.githubusercontent.com/echovic/orca-agent/v0.5.32/LICENSE
+	source = orca-agent-bin-0.5.33-LICENSE::https://raw.githubusercontent.com/echovic/orca-agent/v0.5.33/LICENSE
 	sha256sums = ca3956b24fe4d01f280e49f616774a467372007a090ebe9f56b1df7dbfb1de86
-	source_x86_64 = orca-agent-bin-0.5.32-x86_64.tgz::https://github.com/echovic/orca-agent/releases/download/v0.5.32/blade-ai-orca-0.5.32-linux-x64.tgz
-	sha256sums_x86_64 = 3e178fb6d07e31a11ce1c0e9eb9a84db5ca8e6b279eb093194e18188b5f10695
-	source_aarch64 = orca-agent-bin-0.5.32-aarch64.tgz::https://github.com/echovic/orca-agent/releases/download/v0.5.32/blade-ai-orca-0.5.32-linux-arm64.tgz
-	sha256sums_aarch64 = c6793fa7e903c6703823271d6f82b986498e07838dd807b93686ef20d5f6454e
+	source_x86_64 = orca-agent-bin-0.5.33-x86_64.tgz::https://github.com/echovic/orca-agent/releases/download/v0.5.33/blade-ai-orca-0.5.33-linux-x64.tgz
+	sha256sums_x86_64 = 57ccc808e072e3be730328003dab83546b0650193556d7497e97a9ce892e99f6
+	source_aarch64 = orca-agent-bin-0.5.33-aarch64.tgz::https://github.com/echovic/orca-agent/releases/download/v0.5.33/blade-ai-orca-0.5.33-linux-arm64.tgz
+	sha256sums_aarch64 = 182b6ca9bdba975259786ca7c18cd2bc16a99432900f6388f7f3d0884b11c1a2
 
 pkgname = orca-agent-bin
