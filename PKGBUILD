@@ -1,5 +1,5 @@
+# Maintainer: n0yd <deehark87@gmail.com>
 
-# Maintainer: Dylan Harkleroad <deehark87@gmail.com>
 
 pkgname=gt3-revisited-git
 pkgver=0.6.3.r4.g634adfa
