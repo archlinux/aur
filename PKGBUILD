@@ -14,7 +14,7 @@ optdepends=(
   "ezp-chip-data-editor: QT based editor chip database for EZP2019, EZP2019+, EZP2020, EZP2023, EZP2025, MinPro programmer devices"
   "sfp-master: SFP-module programmer for CH341a devices"
 )
-provides=(${pkgname} imsprog-programmer imsprog-editor imsprog-database-update)
+provides=(imsprog-programmer imsprog-editor imsprog-database-update)
 conflicts=(${pkgname} imsprog-programmer imsprog-editor imsprog-database-update)
 pkgdesc="Software for CH341A/CH347T/FT232H-based programmers to work with I2C, SPI and MicroWire EEPROM/Flash chips"
 source=("${pkgname}-v${pkgver}.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
