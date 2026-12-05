@@ -1,0 +1,18 @@
+[Unit]
+Description=Antigravity Tools headless server
+Documentation=https://github.com/lbjlaq/Antigravity-Manager
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# 监听地址交给上游默认值（0.0.0.0:8045），与直接执行命令时一致。
+# 要只绑本机时用 systemctl --user edit 加：
+#   [Service]
+#   Environment=ABV_BIND_LOCAL_ONLY=1
+ExecStart=/usr/bin/antigravity-server-bin-beta
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
