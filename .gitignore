@@ -2,6 +2,7 @@
 
 !PKGBUILD
 !slskd.service
+!slskd@.service
 !slskd.sysusers
 !slskd.tmpfiles
 !.SRCINFO

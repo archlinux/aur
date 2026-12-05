@@ -2,7 +2,7 @@
 
 pkgname=slskd
 pkgver=0.26.2
-pkgrel=2
+pkgrel=3
 pkgdesc='A modern client-server application for the Soulseek file sharing network'
 url='https://github.com/slskd/slskd'
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -22,10 +22,12 @@ options=('!strip')
 source=(
 	"https://github.com/slskd/slskd/archive/refs/tags/${pkgver}.tar.gz"
 	'slskd.service'
+	'slskd@.service'
 	'slskd.sysusers'
 	'slskd.tmpfiles'
 )
 sha256sums=('6ce85d49cc6cae4864e1e048079c633c99fd1f1c182b7e901e041d40b1207ac6'
+			'SKIP'
 			'SKIP'
 			'SKIP'
 			'SKIP'
@@ -80,7 +82,12 @@ EOF
 		cp -a config/. "$pkgdir/usr/share/slskd"
 	fi
 
+	install -d "$pkgdir/etc/slskd/"
+	install -Dm644 "$srcdir/$pkgname-$pkgver/config/slskd.example.yml" "$pkgdir/etc/slskd/slskd.yml"
+
 	install -Dm644 "$srcdir/slskd.service" "$pkgdir/usr/lib/systemd/system/slskd.service"
+	install -Dm644 "$srcdir/slskd@.service" "$pkgdir/usr/lib/systemd/system/slskd@.service"
 	install -Dm644 "$srcdir/slskd.sysusers" "$pkgdir/usr/lib/sysusers.d/slskd.conf"
 	install -Dm644 "$srcdir/slskd.tmpfiles" "$pkgdir/usr/lib/tmpfiles.d/slskd.conf"
 }
+backup=('etc/slskd/slskd.yml')

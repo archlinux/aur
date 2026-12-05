@@ -1,0 +1,15 @@
+[Unit]
+Description=slskd - Soulseek client/server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=%I
+Group=%I
+Environment=SLSKD_CONFIG=/home/%I/.local/share/slskd/slskd.yml
+ExecStart=/usr/bin/slskd
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
