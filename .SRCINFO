@@ -13,7 +13,7 @@ pkgbase = stackusage
 	depends = libelf
 	depends = bash
 	provides = stackusage
-	source = https://github.com/d99kris/stackusage/archive/refs/tags/v1.21.tar.gz
+	source = https://github.com/d99kris/stackusage/archive/v1.21.tar.gz
 	sha256sums = cf4261f157b8f11d6cee3abe916595a9dfcb28ce30bd20b6f44b37cdc70464cd
 
 pkgname = stackusage
