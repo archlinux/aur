@@ -1,7 +1,7 @@
 # Maintainer: tangeorange <orz@orgu.cc>
 pkgname=sozoro-bin
-pkgver=1.206.0
-_build=375
+pkgver=1.206.1
+_build=376
 pkgrel=1
 pkgdesc="Desktop client for driving Codex, Claude and Antigravity agents"
 arch=('x86_64')
