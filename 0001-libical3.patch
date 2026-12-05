@@ -1,0 +1,37 @@
+--- a/gvmd-26.45.0/src/manage_utils.h
++++ b/gvmd-26.45.0/src/manage_utils.h
+@@ -15,7 +15,7 @@
+ #undef _XOPEN_SOURCE
+ #define _XOPEN_SOURCE
+ #include <glib.h>
+-#include <libical/ical.h>
++#include <libical3/libical/ical.h>
+ #include <time.h>
+ 
+ // Log message severity constant
+
+--- a/gvmd-26.45.0/src/manage_sql_schedules.c
++++ b/gvmd-26.45.0/src/manage_sql_schedules.c
+@@ -11,7 +11,7 @@
+ #include "manage_sql_tags.h"
+ 
+ #include <assert.h>
+-#include <libical/ical.h>
++#include <libical3/libical/ical.h>
+ 
+ #undef G_LOG_DOMAIN
+ /**
+
+--- a/gvmd-26.45.0/src/CMakeLists.txt
++++ b/gvmd-26.45.0/src/CMakeLists.txt
+@@ -539,7 +539,9 @@
+   ${LIBGVM_SECURITY_INTELLIGENCE_LDFLAGS}
+   ${LIBGVM_WEB_APPLICATION_SCANNER_LDFLAGS}
+   ${LIBGVM_AD_CONNECTOR_LDFLAGS}
+-  ${LIBICAL_LDFLAGS}
++  /usr/lib/libical3/libical.so
++  /usr/lib/libical3/libicalss.so
++  /usr/lib/libical3/libicalvcal.so
+   ${LINKER_HARDENING_FLAGS}
+   ${OPT_THEIA_TGT}
+ )

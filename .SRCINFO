@@ -1,7 +1,7 @@
 pkgbase = gvmd
 	pkgdesc = Vulnerability manager Daemon
 	pkgver = 26.45.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/greenbone/gvmd
 	install = gvmd.install
 	arch = x86_64
@@ -26,11 +26,13 @@ pkgbase = gvmd
 	source = gvmd-26.45.0.tar.gz::https://github.com/greenbone/gvmd/archive/v26.45.0.tar.gz
 	source = gvmd-26.45.0.tar.gz.asc::https://github.com/greenbone/gvmd/releases/download/v26.45.0/gvmd-26.45.0.tar.gz.asc
 	source = archlinux_postgres_headers.patch
+	source = 0001-libical3.patch
 	source = gvmd.tmpfiles
 	validpgpkeys = 8AE4BE429B60A59B311C2E739823FAA60ED1E580
 	sha512sums = bd8391060f32389ef44f64d8d658cad80c8388032e433ad374dca53cddddff18d7a890e453bf097e14c0371067011de4d67ecc3e416e51f7f1f022c1da9e83dd
 	sha512sums = SKIP
 	sha512sums = ec2cbedf87bfd8cc1abfc6be9c566b6d2e6f7b1f902f5596d496b01faf208c9921b502d77ec9281ef3c0d03462f2d49bb973f4f9216a106116cd824e938951c2
+	sha512sums = 9b18ff64bd68ad10b0cd3467951b16ecf332a24afe2fb763fe276809902290150042749d0952e8f816eb0c64e9b789bee6387603c5b9076257969095cfc516d8
 	sha512sums = 6c95fadda6646288ea86c725fa9cbebb46a6b1c6249faeb56de563435fe01f7ef21e66a91b27cf820eab97a2aa2fa88dd4300e61279a896915d21d129039fa88
 
 pkgname = gvmd

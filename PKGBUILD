@@ -2,7 +2,7 @@
 
 pkgname=gvmd
 pkgver=26.45.0
-pkgrel=2
+pkgrel=3
 pkgdesc='Vulnerability manager Daemon'
 arch=('x86_64')
 url="https://github.com/greenbone/gvmd"
@@ -16,10 +16,12 @@ groups=('greenbone-vulnerability-manager')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz"
         ${pkgname}-${pkgver}.tar.gz.asc::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz.asc
         "archlinux_postgres_headers.patch"
+        "0001-libical3.patch"
         "gvmd.tmpfiles")
 sha512sums=('bd8391060f32389ef44f64d8d658cad80c8388032e433ad374dca53cddddff18d7a890e453bf097e14c0371067011de4d67ecc3e416e51f7f1f022c1da9e83dd'
             'SKIP'
             'ec2cbedf87bfd8cc1abfc6be9c566b6d2e6f7b1f902f5596d496b01faf208c9921b502d77ec9281ef3c0d03462f2d49bb973f4f9216a106116cd824e938951c2'
+            '9b18ff64bd68ad10b0cd3467951b16ecf332a24afe2fb763fe276809902290150042749d0952e8f816eb0c64e9b789bee6387603c5b9076257969095cfc516d8'
             '6c95fadda6646288ea86c725fa9cbebb46a6b1c6249faeb56de563435fe01f7ef21e66a91b27cf820eab97a2aa2fa88dd4300e61279a896915d21d129039fa88')
 validpgpkeys=('8AE4BE429B60A59B311C2E739823FAA60ED1E580') # Greenbone Community Feed integrity key
 
@@ -27,6 +29,7 @@ validpgpkeys=('8AE4BE429B60A59B311C2E739823FAA60ED1E580') # Greenbone Community 
 prepare() {
 	cd "${pkgname}-${pkgver}"
 	patch --forward --strip=1 --input="${srcdir}/archlinux_postgres_headers.patch"
+	patch --forward --strip=2 --input="${srcdir}/0001-libical3.patch"
 }
 
 build() {
