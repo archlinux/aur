@@ -1,6 +1,6 @@
 # Maintainer: Martin Kopecký <kopecky@thekrew.app>
 pkgname=spot-git
-pkgver=0.11.1.r0.g7e92a09
+pkgver=0.12.1.r0.g99d5b76
 pkgrel=1
 pkgdesc='TOML+CSS dialog runtime for Wayland (layer-shell overlays), built from git'
 arch=('x86_64')
@@ -36,6 +36,9 @@ package() {
   install -Dm755 spot-mod-host "$pkgdir/usr/bin/spot-mod-host"
   # Runs as root, through your own /etc/spot/escalate: where spot looks for it.
   install -Dm755 spot-approve "$pkgdir/usr/lib/spot/spot-approve"
+  # The password popup of root commands: spot itself, by the name sudo -A
+  # runs it as from the escalator (SUDO_ASKPASS, fixed in the script).
+  ln -s /usr/bin/spot "$pkgdir/usr/lib/spot/spot-askpass"
   # An example only: installing an escalator is your own act.
   install -Dm755 packaging/escalate.example "$pkgdir/usr/share/spot/escalate.example"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
