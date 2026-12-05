@@ -1,6 +1,6 @@
 pkgbase = emposium
 	pkgdesc = Anime, manga and community in one application
-	pkgver = 0.7.3
+	pkgver = 0.7.4
 	pkgrel = 1
 	url = https://emposium.ru
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = emposium
 	depends = gst-libav
 	optdepends = gnome-keyring: Secret Service for secure session storage
 	options = !strip
-	source = emposium-0.7.3.tar.gz::https://api.mpsm.app/v1/releases/0.7.3/downloads/linux-tar
-	sha256sums = e77b1b93959b605c42d1554ddc0380129c484a73166aed3535222d8c50e1be60
+	source = emposium-0.7.4.tar.gz::https://api.mpsm.app/v1/releases/0.7.4/downloads/linux-tar
+	sha256sums = ab2eef024be63d1cccd86661138ff942f844ed1cb722639db3cf9a4f5b5b9bc1
 
 pkgname = emposium
