@@ -3,8 +3,8 @@
 # Contributor: Andrew Boktor andrew dot boktor at gmail dot com
 
 pkgname=p4d
-_version=2026.1
-pkgver=2026.1.3141402
+_version=2026.2
+pkgver=2026.2.3151160
 pkgrel=1
 pkgdesc="Minimal Perforce Helix Core Server"
 arch=('x86_64')
@@ -21,7 +21,7 @@ source=("${_filename}"::"https://filehost.perforce.com/perforce/r${pkgver:2:4}/b
 # Perforce Software (Package Signing) <support+packaging@perforce.com>
 validpgpkeys=('7123CB760FF18869'
               'E58131C0AEA7B082C6DC4C937123CB760FF18869')
-b2sums=('ac78b08bc5aae159558309cbbd50aa60c4dbcff2f96e67840f80606cdf942d161820cfd80cb8242d7f18d256b9e2495848ab300636d85abddbd83cfaee73324b'
+b2sums=('b748c7f25f9011586049aab6ccf65ca8db33747733004a7aef34685dd80e6588c5ed40030830c0968ff480355486bc34879616eec0dd7ba4b7a754dfa854696d'
         'dc0666cc96442b03f403991c20f2307114c750a99de48b116bf25e5c4cf8b89efd7ac693104d45600a453d4940debefe8b958254c8b00c5fc080a2cd2f07cc29'
         '4682a3f35e6053c1ffd53e5e49cd07d8d895db69fe66856d94a91670133070f216d754a70b56aa68e27c43dccff4ebac28ed8aa6cdb66eb3311eb59a89718703')
 options=('!debug')
