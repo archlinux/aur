@@ -1,6 +1,6 @@
 # Maintainer: jackssrt <jack at jackssrt dot com>
 pkgname="vellum-annotate-bin"
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=1
 epoch=
 pkgdesc="Live screen annotation overlay for Wayland"
@@ -19,8 +19,8 @@ conflicts=("vellum-annotate" 'vellum')
 # the manual and the shell completions, so no separate download is needed
 source=("vellum.service")
 sha256sums=('26b34cdea49f98d028b8ada6d0386edbcc58bc54d041ec40fed3bdffc0cb86a5')
-sha256sums_x86_64=('628b1e72718878b62193b232f44acb2ea7c4226c5db305b5f90b569399c7a48d')
-sha256sums_aarch64=('9144ae2bb820c479862800de98ab34aae4ec5ff66b71e725c7c47abc613653a5')
+sha256sums_x86_64=('77bf7f46351724a3832f60ecec5cb3b8f945a0891bf5fb9048e232127084a09e')
+sha256sums_aarch64=('d8fd442fd3056af8813b4c7358c770869a742e90152a9e7fb1e182a5280a76e8')
 
 source_x86_64=("vellum-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::${url}/releases/download/v${pkgver}/vellum-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 
