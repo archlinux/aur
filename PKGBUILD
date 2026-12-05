@@ -2,9 +2,9 @@
 
 _pkgname=dwproton
 pkgname=${_pkgname}-signed-bin
-_srcver=10.0-14
+_srcver=11.0-14
 pkgver=${_srcver//-/_}
-pkgrel=2
+pkgrel=1
 epoch=1
 pkgdesc="Proton builds with the latest Dawn Winery fixes for gacha games, based on Proton-CachyOS. Signed build."
 arch=('x86_64')
@@ -14,7 +14,7 @@ options=(!strip emptydirs)
 provides=('proton' 'dwproton' 'dwproton-signed')
 _srcdir="${_pkgname}-${_srcver}-${CARCH}-signed"
 source=("${url}/releases/download/${_pkgname}-${_srcver}/${_srcdir}.tar.xz")
-sha256sums=('75228270ac0435795c92c22eddb83ca0a9e6e067772b4bd6a364389bb2584176')
+sha256sums=('540cabf0caf28ef0c23b6030a950bc6b1002011f90293b913ec2c00376d4d0b6')
 depends=(
   bash
   coreutils
