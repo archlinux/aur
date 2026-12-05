@@ -1,0 +1,5 @@
+[lsty-bin]
+source = "github"
+github = "skaragianis/lsty"
+use_latest_release = true
+prefix = "v"

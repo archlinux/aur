@@ -1,0 +1,19 @@
+pkgbase = lsty-bin
+	pkgdesc = Terminal lists for Humans and Agents
+	pkgver = 0.12.0
+	pkgrel = 1
+	url = https://github.com/skaragianis/lsty
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	provides = lsty
+	conflicts = lsty
+	options = !strip
+	source = README-0.12.0.md::https://raw.githubusercontent.com/skaragianis/lsty/v0.12.0/README.md
+	sha256sums = fce4823f5205d29e350076f791d6ed950751883a129098a9704812990b82f143
+	source_x86_64 = lsty-x86_64-0.12.0.tgz::https://github.com/skaragianis/lsty/releases/download/v0.12.0/lsty-v0.12.0-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 24e12fef1bb614588896af081796e05ce17fa6707ffca3d207ef4523b735be8f
+	source_aarch64 = lsty-aarch64-0.12.0.tgz::https://github.com/skaragianis/lsty/releases/download/v0.12.0/lsty-v0.12.0-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = 43c94e7df19988d66734370b357456e9ec395fcde6f0cde45b7ebcc5b889b3c0
+
+pkgname = lsty-bin
