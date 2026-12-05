@@ -1,7 +1,7 @@
 # Maintainer: fuero <fuerob@gmail.com>
 pkgname=chronytop
 # renovate: datasource=github-releases depName=geerlingguy/chronytop
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc='TUI for chrony NTP time server monitoring'
 arch=('x86_64' 'aarch64')
@@ -11,8 +11,8 @@ depends=('glibc')
 makedepends=('go')
 conflicts=("${pkgname}-bin")
 source=("${url}/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha512sums=('630e26882d90a578345bc6f797946c32622b14724f0ed2377f7d083b5bdc4a48c331eca6c77e0c9dfd2753009a107eebfaefe2d75f2b6295aaed3ced9a1f0c9b')
-b2sums=('b68a03a659eaadb48914e85c71303a109cecfd6d239e7c8415dde553ab733213e24e2750edb7abe48bb35feac1c674a02e8563ca613398205eb5285789d65a09')
+sha512sums=('2ec7240bed004acaf7906298c8b20a0ebc485e88435f48e4da850800cf86ac8b45a20ffa6aa679afe60b639b0fca0f4299ba57613dc45265fbd4a6ce40d48f6c')
+b2sums=('4b9bc8efc2da27f2519d9cc26e96b6def20fb50c888c2b997fc31e5808abc605e26e728c05ac140dc5ba098c95bd6d5718e30294d161499a9459456d56577b43')
 
 build() {
   local _x _commit
