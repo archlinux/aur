@@ -1,6 +1,6 @@
 # Maintainer: WoWo-kun <imamyabunaiya13@gmail.com>
 pkgname=aj199-max-carbon-fiber-linux
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="GTK4 configurator for the AJAZZ AJ199 Max Carbon Fiber mouse"
 arch=('any')
@@ -8,7 +8,7 @@ url="https://github.com/xcvbn13/aj199-max-carbon-fiber-linux"
 license=('MIT')
 depends=('python' 'python-gobject' 'gtk4')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d295ba1f937ea4935df3e650f8c46f0d014fd665b861e8a78ade47984b99ae0c')
+sha256sums=('55d6c522503b18ba12e6c8a8a805d014bd514d34b51df7f549535e8c19c1a6d0')
 
 package() {
     cd "$pkgname-$pkgver"
