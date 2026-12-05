@@ -2,7 +2,7 @@
 # vim:set ts=2 sw=2 et:
 
 pkgname=airwindows-consolidated-bin
-pkgver=2026.11.28.317df39
+pkgver=2026.12.02.51e04a4
 _airwin=$(echo ${pkgver} | sed -e 's/\./\-/g')
 pkgrel=1
 pkgdesc="The entirety of the Airwindows collection as LV2, VST3, and CLAP."
@@ -13,7 +13,7 @@ groups=(clap-plugins lv2-plugins pro-audio vst3-plugins)
 options=('!debug')
 conflicts=(airwindows-consolidated-git)
 source=("AirwindowsConsolidated-${_airwin}-Linux.zip::https://github.com/baconpaul/airwin2rack/releases/download/DAWPlugin/AirwindowsConsolidated-${_airwin}-Linux.zip")
-sha256sums=('a8571d0fea8f993dc5647c99120cf86486c4bc3d94517902840a0c37b3817822')
+sha256sums=('28ac4e9125b2aafdf12f00003bebc2bdd6ce1b7e06bbd3e8405d7dd06079f679')
 
 
 _install_plugin() {
