@@ -1,0 +1,14 @@
+pkgbase = zxcvbn-c
+	pkgdesc = C/C++ version of the zxcvbn password strength estimator
+	pkgver = 2.7
+	pkgrel = 1
+	url = https://github.com/tsyrogit/zxcvbn-c
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	source = zxcvbn-c-2.7.tar.gz::https://github.com/tsyrogit/zxcvbn-c/archive/refs/tags/v2.7.tar.gz
+	b2sums = 3302e797aa1c90e0cfb5771951417952de874cff50e4bf8d2a903beb5af4e85cda996fad28145f72fd9cb6a80d9564e0f89fcb076348ae13232f7a53fcf65f4c
+
+pkgname = zxcvbn-c
