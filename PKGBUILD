@@ -1,7 +1,7 @@
 # Maintainer: Fred Junior <https://github.com/fredjunior54>
 # Original packaging: Alessandro Lattao
 pkgname=localbell-bin
-pkgver=1.4.38
+pkgver=1.4.39
 pkgrel=1
 pkgdesc="Forward Android push notifications to your Linux desktop via D-Bus"
 arch=('x86_64')
@@ -22,7 +22,7 @@ source=("${url}/releases/download/v${pkgver}/localbell-${pkgver}-linux-amd64.tar
         "${_raw}/server/assets/Symbols-Nerd-LICENSE.txt"
 )
 sha256sums=(
-    '5ace983d8c86a09a11354790506f9594927b398bf9a6953796c7d25307b62495'
+    'c66ffe8ce8ebdf33a46af143c23c11354cc82529e48e558601c54433b53aa05a'
     'ab31c794624618ee0c1a6e9c77f9b1766567591ad117b8ec5fd3376d79706165'
     'bd3ab4d40c5521c16649f6b2613c7197095455d21eb982af5555e6c71be4e230'
     'a9d185a0f74c027a02e64737085182dc514f759b2d9e86bb64e68478c94c0910'
