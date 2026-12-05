@@ -1,6 +1,6 @@
 pkgbase = owlpolkit-bin
 	pkgdesc = Polkit authentication agent for the owl desktop: a layer-shell card whose dot row never shows the password length (prebuilt)
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://somegit.dev/Owlibou/owlpolkit
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = owlpolkit-bin
 	provides = owlpolkit
 	conflicts = owlpolkit
 	options = !debug
-	source = https://somegit.dev/Owlibou/owlpolkit/releases/download/v0.2.1/owlpolkit-0.2.1-x86_64-linux.tar.gz
-	b2sums = 8a676e89e38f957f419faead3f6e70957ed7f1c1f717e3730a111f6a2179f4fcdea072b67d414db9ad4e885cf61d006f7c9c9458f1e62dc1d0c85ab7acaaeac9
+	source = https://somegit.dev/Owlibou/owlpolkit/releases/download/v0.2.2/owlpolkit-0.2.2-x86_64-linux.tar.gz
+	b2sums = f5f37356a6ed3ccb3e5320995234923bafee5999972d50309e956c85cbd061a8681967fb7fedd63c719dfc660804c871d58ff9893d73a6acc1c83df0398da756
 
 pkgname = owlpolkit-bin
