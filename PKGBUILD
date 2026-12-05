@@ -2,8 +2,8 @@
 
 pkgname=ansilove
 pkgver=4.2.3
-pkgrel=1
-libver=1.4.4
+pkgrel=2
+libver=1.4.7
 pkgdesc='A program to convert ANSI and artscene related file formats into PNG images'
 url='https://ansilove.org/'
 license=('BSD')
@@ -14,7 +14,7 @@ source=(
   "https://github.com/ansilove/libansilove/releases/download/${libver}/libansilove-${libver}.tar.gz"
 )
 sha256sums=('18ff3eb554860a7af8b0627f21ee409d30d9552ce650532dd173183fb69e0b42'
-            'c07a20bd3bf4d495cc831206ec8fd4a64fdd899241893a771df6776e4109f912')
+            'fa157859d394e0cddbd6199faa0bf477786c6ccbff1d4cb4d112ad0c23ff54d2')
 arch=('x86_64' 'i686')
 
 build() {
