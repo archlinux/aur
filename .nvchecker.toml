@@ -1,0 +1,4 @@
+[ii]
+source = "regex"
+url = "https://dl.suckless.org/tools/"
+regex = 'ii-([0-9.]+)\.tar\.gz'
