@@ -1,7 +1,7 @@
 # Maintainer: duanluan <duanluan@outlook.com>
 
 pkgname=coze
-pkgver=1.1.51
+pkgver=1.1.53
 pkgrel=1
 pkgdesc='Coze desktop app repackaged from the official macOS release'
 arch=('x86_64')
@@ -25,7 +25,7 @@ conflicts=('coze-bin')
 options=('!strip' '!lto')
 # buildId is a per-release CDN path segment maintained by upstream's update
 # service; update.sh rewrites it together with pkgver.
-_buildid=590838866
+_buildid=594423789
 source=(
   "coze-${pkgver}-mac-x64.dmg::https://lf3-cdn-tos.bytegoofy.com/obj/tron-demo/7617773946401724698/${_buildid}/${pkgver}/darwin-x64/扣子-v${pkgver}-darwin-x64.dmg"
   'coze.sh'
@@ -33,7 +33,7 @@ source=(
   'prepare-app.mjs'
 )
 sha256sums=(
-  'a6782bdb00c475dfdcdb4dca61cee71aae314b315e80a6cabe5ac4f5237345eb'
+  '4905645ba0497da6d68de1333d779e43484a176f6c6505f8e556275d85da5f3d'
   'SKIP'
   'SKIP'
   'SKIP'
