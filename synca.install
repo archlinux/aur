@@ -4,6 +4,11 @@ post_install() {
   echo "   systemctl --user enable --now synca.service"
   echo ""
   echo ":: You can then launch the GUI from your application menu."
+  echo ""
+  echo ":: NOTE: this source build does not include the official Google OAuth"
+  echo ":: client secret. For the ready-to-login prebuilt package, install"
+  echo ":: synca-bin instead (conflicts with this package). Source builds can"
+  echo ":: use their own GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET."
 }
 
 post_upgrade() {
