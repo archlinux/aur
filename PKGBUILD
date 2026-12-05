@@ -16,7 +16,7 @@ conflicts=('kyko' 'uq<0.3.41')
 options=('!strip' '!debug')
 source=('kyko-1.4.3-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/kyko/releases/download/v1.4.3/kyko-1.4.3-1-x86_64.pkg.tar.zst')
 noextract=('kyko-1.4.3-1-x86_64.pkg.tar.zst')
-sha256sums=('0dd6800d76e3fa9aa9e7cfe39f78fa3b6d88a0df39caf93633be9684c257931f')
+sha256sums=('3cba101fa5ad4b9dd3d5cabd718ff469690f09ebbb2da2ed596c908209651e8f')
 
 package() {
     bsdtar -xpf "$srcdir/kyko-1.4.3-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
