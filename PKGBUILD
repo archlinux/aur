@@ -1,8 +1,8 @@
 # Maintainer: Firstpick firstpick1992@proton.me
 pkgname=pacsea-bin
-pkgver=0.8.2
+pkgver=0.8.3
 _tag="v$pkgver"
-pkgrel=2
+pkgrel=1
 pkgdesc="Fast TUI for searching, inspecting, and queueing pacman/AUR packages written in Rust (binary version)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Firstp1ck/Pacsea"
@@ -17,6 +17,20 @@ optdepends=(
     'reflector: update Arch mirrors'
     'pacman-mirrors: Manjaro mirrorlist'
     'rate-mirrors: Artix mirror rating'
+    'alacritty: run external commands in a terminal'
+    'kitty: run external commands in a terminal'
+    'ghostty: run external commands in a terminal'
+    'xterm: run external commands in a terminal'
+    'gnome-terminal: run external commands in a terminal'
+    'konsole: run external commands in a terminal'
+    'xfce4-terminal: run external commands in a terminal'
+    'tilix: run external commands in a terminal'
+    'mate-terminal: run external commands in a terminal'
+    'neovim: external editor'
+    'vim: external editor'
+    'emacs: external editor'
+    'helix: external editor'
+    'nano: external editor'
     'klipper: clipboard manager on X11'
     'clamav: malware scanning of files'
     'trivy: vulnerability scanning'
@@ -36,9 +50,9 @@ source=("Pacsea-${_tag}.tar.gz::https://github.com/Firstp1ck/Pacsea/archive/refs
 source_x86_64=("pacsea-x86_64::https://github.com/Firstp1ck/Pacsea/releases/download/${_tag}/pacsea-x86_64")
 source_aarch64=("pacsea-aarch64::https://github.com/Firstp1ck/Pacsea/releases/download/${_tag}/pacsea-aarch64")
 
-sha256sums=('747529d71550be1753b68c6a139944eb53ad31ff6aed06e01eae60ce94432139')
-sha256sums_x86_64=('6d47aaaa3867dd872d6ca1d3f8446fe3714ab56d96505243d0f106561ccc1d94')
-sha256sums_aarch64=('2a4dbbdeca5213507e51c2d28468e3be1e68b32884cc419cc45c84264431bd82')
+sha256sums=('00a50866e0b54ad8effb7b0b4591934c0e24aeb2f0eb97328c3a4331a221e7e0')
+sha256sums_x86_64=('ba2912774b2a694c7c8748a5fc453bc6df7d760fc07de6242bff3f10ac6a8c2e')
+sha256sums_aarch64=('13c65684af32162cced2c25fba670d63be269055bd540bc1d9e48ba7a3d0479d')
 
 noextract=("pacsea-x86_64" "pacsea-aarch64")
 
