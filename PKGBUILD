@@ -1,4 +1,5 @@
-# Maintainer: sx <132211241+sxdot@users.noreply.github.com>
+# Maintainer: n0yd <deehark87@gmail.com>
+# Contributor: sx <132211241+sxdot@users.noreply.github.com>
 
 pkgname=sbx-pc-bin
 pkgver=0.6.1
