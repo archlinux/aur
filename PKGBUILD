@@ -1,5 +1,5 @@
 pkgname=throne-sysqt-bin
-pkgver=1.4.5
+pkgver=1.4.6
 pkgrel=1
 pkgdesc="Cross-platform GUI proxy utility (Empowered by sing-box) not pack the Qt libraries"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ source_aarch64=(
 )
 sha256sums=('1d7019ed30127fb3c7219016ed9e08bdc4809c65af13d2b02e59eed87a69082d'
             'ba44fe899a7ae34474a497a797299587d1e286e7a574578804083220caefe1bb')
-sha256sums_x86_64=('dc83a28649b318836e7fa268931176f56ea5af2bf1e2c17db864c83050f639e2')
-sha256sums_aarch64=('8a3ecddbdce5be8ac712f4f8ca0da9129d8b95021a39e52aa223432faee57966')
+sha256sums_x86_64=('f0c7a58cb54b4f8df975693f64f082f69ec234ddbe4e708db99b7b8e216e2328')
+sha256sums_aarch64=('c651bfd5149ea50a2fb7753a304b72417a80b53d567518c457792ace6301a7e8')
 
 prepare() {
   cd "$srcdir"
