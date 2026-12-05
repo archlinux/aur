@@ -1,0 +1,24 @@
+pkgbase = opengrind-bin
+	pkgdesc = Unofficial FLOSS Grindr client
+	pkgver = 0.1.0rc.1.1
+	pkgrel = 1
+	url = https://opengrind.org
+	arch = x86_64
+	license = MIT
+	depends = gtk3
+	depends = libsoup3
+	depends = librsvg
+	depends = gstreamer
+	depends = webkit2gtk-4.1
+	optdepends = libayatana-appindicator: system tray integration
+	optdepends = gst-plugins-good: additional media support
+	optdepends = gst-libav: additional media codecs
+	provides = open-grind
+	conflicts = open-grind
+	options = !strip
+	source = open-grind-v0.1.0-rc.1.1-linux-x86_64.deb::https://git.opengrind.org/open-grind/open-grind/releases/download/v0.1.0-rc.1.1/open-grind-v0.1.0-rc.1.1-linux-x86_64.deb
+	source = LICENSE::https://git.opengrind.org/open-grind/open-grind/raw/tag/v0.1.0-rc.1.1/LICENSE
+	sha256sums = 7e57453683990935ebe03c3af853d23db10df3a1e5aff3254217cd2599c53a42
+	sha256sums = 18b347191b86bde3646ab8c21910f01fda8d3d2caca5ebc8fe402a62f3425f5e
+
+pkgname = opengrind-bin
