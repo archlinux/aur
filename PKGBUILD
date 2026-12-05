@@ -16,7 +16,7 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz"
 #   cp packaging/linux/archlinux/PKGBUILD "$pkgdir_tmp/"
 #   git archive --prefix=cine-encoder-5.0.0/ -o "$pkgdir_tmp/cine-encoder-5.0.0.tar.gz" HEAD
 #   (cd "$pkgdir_tmp" && updpkgsums && makepkg -s)
-sha256sums=()
+sha256sums=('23fd05a2413e21074dd0da775deb88a645518836ceaf41a5fcc7f55d0d3b853f')
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"
