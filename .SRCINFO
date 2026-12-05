@@ -1,6 +1,6 @@
 pkgbase = directory-navigator-bin
 	pkgdesc = A modern terminal file manager built in Rust with Turbo Vision, inspired by DOS Navigator
-	pkgver = 1.1.19
+	pkgver = 1.1.20
 	pkgrel = 1
 	url = https://github.com/deemoun/Directory-Navigator
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = directory-navigator-bin
 	provides = dn
 	conflicts = directory-navigator
 	options = !strip
-	source_x86_64 = dn-x86_64-1.1.19.tgz::https://github.com/deemoun/Directory-Navigator/releases/download/v1.1.19/dn-1.1.19-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 5914e0c65c2b46721d64201f972978db90ae33a852a9c107094eee5bca26a3db
-	source_aarch64 = dn-aarch64-1.1.19.tgz::https://github.com/deemoun/Directory-Navigator/releases/download/v1.1.19/dn-1.1.19-linux-aarch64.tar.gz
-	sha256sums_aarch64 = cf07be896ced3f7340e1c5a21d2aefbb6ad552c1c09c7e64518c998c349d5e7a
+	source_x86_64 = dn-x86_64-1.1.20.tgz::https://github.com/deemoun/Directory-Navigator/releases/download/v1.1.20/dn-1.1.20-linux-x86_64.tar.gz
+	sha256sums_x86_64 = e187e5c4fb9671173178dcaf0a017d6dd6ec368b298cccfad01a95470790a7bd
+	source_aarch64 = dn-aarch64-1.1.20.tgz::https://github.com/deemoun/Directory-Navigator/releases/download/v1.1.20/dn-1.1.20-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 78c817a8d8cc984806e9720cd6babf6169c4b7f5aef97b52a124af7fb3f71d83
 
 pkgname = directory-navigator-bin
