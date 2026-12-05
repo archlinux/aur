@@ -1,7 +1,7 @@
 pkgbase = python-rocm-gfx90a
 	pkgdesc = AMD ROCm Python wheel layer for gfx90a: rocm[libraries,device-gfx90a] incl. amdsmi bindings
 	pkgver = 10.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://repo.amd.com/rocm/
 	arch = x86_64
 	license = MIT
