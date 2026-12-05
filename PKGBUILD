@@ -2,7 +2,7 @@
 
 pkgname=capcut-cli
 _npmname=capcut-cli
-pkgver=0.38.0
+pkgver=0.39.0
 pkgrel=1
 pkgdesc="Unofficial CLI for editing CapCut and JianYing projects"
 arch=('any')
@@ -13,7 +13,7 @@ optdepends=('python: helper scripts')
 makedepends=('npm')
 source=("${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${_npmname}/-/capcut-cli-${pkgver}.tgz")
 noextract=("${pkgname}-${pkgver}.tgz")
-sha256sums=('7532e7d7d4e767c841c87dc0952c2952c8fd556bc949a055f08627c9fa9d91c7')
+sha256sums=('3ae2949df80f9905b776cfe6b76f62827c70ee1313a806d802814fd372d388f1')
 
 package() {
   npm install -g --cache "${srcdir}/npm-cache" --prefix "${pkgdir}/usr" "${srcdir}/${pkgname}-${pkgver}.tgz"
