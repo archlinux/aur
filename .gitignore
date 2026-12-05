@@ -11,3 +11,6 @@ LICENSE-*
 *.kate-swp
 *.swp
 *~
+
+# python cache
+/__pycache__/
