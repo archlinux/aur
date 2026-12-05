@@ -1,0 +1,10 @@
+post_install() {
+  udevadm control --reload || true
+  cat <<'MSG'
+==> Open4K: replug an Elgato 4K X or 4K S once so the udev rule applies.
+==> Start it with:  open4k   (or from your application menu)
+MSG
+}
+post_upgrade() {
+  udevadm control --reload || true
+}
