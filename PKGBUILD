@@ -1,5 +1,5 @@
 pkgname=md-viewer-git
-pkgver=0.3.21
+pkgver=0.3.22
 pkgrel=2
 pkgdesc="Fast, lightweight markdown viewer with LaTeX math, mermaid diagrams, tabs, file explorer and live reload"
 arch=('x86_64')
