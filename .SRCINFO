@@ -1,6 +1,6 @@
 pkgbase = open-quickshare-bin
 	pkgdesc = Complete Quick Share implementation for Linux with Bluetooth LE and Wi-Fi Direct
-	pkgver = 0.18.0
+	pkgver = 0.19.0
 	pkgrel = 1
 	url = https://github.com/ignotusbucius/open-quickshare
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = open-quickshare-bin
 	provides = rquickshare
 	conflicts = open-quickshare
 	options = !debug
-	source = https://github.com/ignotusbucius/open-quickshare/releases/download/v0.18.0/open-quickshare_0.18.0_x86_64.deb
-	sha256sums = 5b55c6299cfd4827432ee456091fd88ba60574f94a109cf1a93f122fb73a0c9d
+	source = https://github.com/ignotusbucius/open-quickshare/releases/download/v0.19.0/open-quickshare_0.19.0_x86_64.deb
+	sha256sums = 9295e9efd2e1d7561d295280b74cca30c45a6a4ec02823cdedbb9a4fb300d2fd
 
 pkgname = open-quickshare-bin

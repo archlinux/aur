@@ -3,7 +3,7 @@
 
 pkgname=open-quickshare-bin
 _pkgname="${pkgname%-bin}"
-pkgver=0.18.0
+pkgver=0.19.0
 pkgrel=1
 pkgdesc="Complete Quick Share implementation for Linux with Bluetooth LE and Wi-Fi Direct"
 arch=('x86_64')
@@ -44,7 +44,7 @@ options=('!debug')
 
 source=("$url/releases/download/v$pkgver/${_pkgname}_${pkgver}_x86_64.deb")
 
-sha256sums=('5b55c6299cfd4827432ee456091fd88ba60574f94a109cf1a93f122fb73a0c9d')
+sha256sums=('9295e9efd2e1d7561d295280b74cca30c45a6a4ec02823cdedbb9a4fb300d2fd')
 
 package() {
   bsdtar -xf data.tar.* -C "$pkgdir/"
