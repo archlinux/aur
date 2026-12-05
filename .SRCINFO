@@ -1,6 +1,6 @@
 pkgbase = soroi-upkeep-bin
 	pkgdesc = See what a pacman and AUR upgrade changes, and what needs your attention, before you run it (prebuilt binary)
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = soroi-upkeep-bin
 	conflicts = soroi-upkeep
 	conflicts = upkeep
 	options = !debug
-	source_x86_64 = upkeep-0.3.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/upkeep-v0.3.0/upkeep-v0.3.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = d14057bd738eabb1416d8056f6b0bd844b932fb796fff5d2e60cefe6ee4761f7
+	source_x86_64 = upkeep-0.3.1-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/upkeep-v0.3.1/upkeep-v0.3.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 0ccda44cb984c7fe30053b53f9ff7761b701bc7ebc18b81fc9a8853867c25326
 
 pkgname = soroi-upkeep-bin
