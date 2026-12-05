@@ -1,6 +1,6 @@
 pkgbase = r-future
 	pkgdesc = Unified Parallel and Distributed Processing in R for Everyone
-	pkgver = 1.82.0
+	pkgver = 1.83.0
 	pkgrel = 1
 	url = https://cran.r-project.org/package=future
 	arch = any
@@ -12,8 +12,8 @@ pkgbase = r-future
 	optdepends = r-markdown
 	optdepends = r-r.rsp
 	optdepends = r-rhpcblasctl
-	source = https://cran.r-project.org/src/contrib/future_1.82.0.tar.gz
-	md5sums = 3d882bed5abca47103c949f4b4b27624
-	b2sums = 51a01906535739a6f2a9e7460dc4c33bae3176f6575865961622bed39f314b48653719c3025e9c6ced047562a39f8b679ac5df20255e77a4601fca2d3b3d8d2b
+	source = https://cran.r-project.org/src/contrib/future_1.83.0.tar.gz
+	md5sums = 9069c7533f572cb8a243ed26b0e51b8f
+	b2sums = 272affc4883f2916f6e1ad345727f4c6ebf340be3fd46d2ed3f240f5947c47093216261ea6df7a07df3459a5c4bdccd0481d0ef0532f736e18f026bec788651d
 
 pkgname = r-future
