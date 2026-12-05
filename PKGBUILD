@@ -6,7 +6,7 @@
 # Contributor: Matheus <matheusgwdl@protonmail.com>
 
 pkgname="dprint-plugin-toml"
-pkgver="0.10.0"
+pkgver="0.11.1"
 pkgrel="1"
 pkgdesc="TOML code formatting plugin for dprint."
 arch=("any")
@@ -15,7 +15,7 @@ license=("MIT")
 depends=("dprint")
 makedepends=("rust" "rust-wasm")
 source=("${pkgname}-v${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha512sums=("57e10ea42be9fe9e922a1b65dd3a535c317197c1c71c66614485b84cc3b49554c287570cc598550b8cb21819a7ddb5ee22e3badc88efd2ccf787f0e311834311")
+sha512sums=("0c0ecb0986d675e4faa5dd719e455f4e54c078d9541c0154d5ed831cbd2401198bd6ed6f67b8e750e21238eba134b245414ea5f3faeee4da72ed24705afd6342")
 
 prepare()
 {
