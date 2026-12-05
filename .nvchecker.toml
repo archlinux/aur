@@ -1,0 +1,3 @@
+[python-wim-nxc]
+source = 'pypi'
+pypi = 'wim-nxc'

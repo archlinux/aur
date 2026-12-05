@@ -1,0 +1,18 @@
+pkgbase = python-wim-nxc
+	pkgdesc = Small, pure-Python, read-only reader for Windows Imaging (WIM) files; NetExec fork
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Pennyw0rth/wim-nxc
+	arch = any
+	license = BSD-2-Clause
+	checkdepends = python-pytest>=8
+	makedepends = python-build
+	makedepends = python-wheel
+	makedepends = python-installer
+	makedepends = python-flit-core>=3.12
+	makedepends = git
+	depends = python>=3.11
+	source = git+https://github.com/Pennyw0rth/wim-nxc#tag=v0.1.0
+	b2sums = 90cfcc0a406d49581dfc2e1f0edb46ba4f45dc07ea578d46c8c83a1701530fa79843973aabe4c6b56d178465230d761ca611aed7870028a3ade354619c0ef82c
+
+pkgname = python-wim-nxc
