@@ -9,20 +9,20 @@
 # 程序在包文件夹的 bin/ 里。
 
 pkgname=miyu-tui
-_release=2026.11.0-rc.10
-pkgver=2026.11.0rc10
-_version=2026.11.0-rc.10
+_release=2026.11.0-rc.11
+pkgver=2026.11.0rc11
+_version=2026.11.0-rc.11
 pkgrel=1
 pkgdesc='Miyu, an AI assistant that runs on your own computer: the terminal interface'
 arch=('x86_64' 'aarch64')
 url='https://github.com/miyu-agent/miyu'
 license=('AGPL-3.0-or-later')
-depends=('miyu-core=2026.11.0rc10' 'glibc' 'gcc-libs')
+depends=('miyu-core>=2026.11.0rc11' 'glibc' 'gcc-libs')
 options=('!strip' '!debug')
 source_x86_64=("miyu-tui-${_version}-linux-x86_64.tar.gz::${url}/releases/download/v${_release}/tui-${_version}-linux-x86_64.tar.gz")
 source_aarch64=("miyu-tui-${_version}-linux-aarch64.tar.gz::${url}/releases/download/v${_release}/tui-${_version}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('287fab7f9ab60e82ada3c5d48f3664d1ecdc5fe1199319515b81c9f3670e0365')
-sha256sums_aarch64=('9cb196f716ec7b058cc489fb55c1d64c9eff90db35398bfda25420731c154608')
+sha256sums_x86_64=('e90408986d777301fef92cb595a0f15ac47283e7ce29f3a902b17b4ae8bd11c1')
+sha256sums_aarch64=('5b7553f91f05dc4dcf315148b1154cee1311f0c2e119102d7ea571bd9be2eada')
 
 package() {
   install -d "${pkgdir}/usr/share/miyu/packages"
