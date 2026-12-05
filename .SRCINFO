@@ -1,20 +1,20 @@
 pkgbase = crum-bs-bin
 	pkgdesc = Find and remove app leftovers, caches and system bloat (static binary)
-	pkgver = 0.8.8
+	pkgver = 0.8.9
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/crumbs
 	arch = x86_64
 	license = GPL-3.0-or-later
 	optdepends = uq: the Storage and cleanup page in Settings and an "Uninstall…" entry in the app menus
-	provides = crum-bs=0.8.8
+	provides = crum-bs=0.8.9
 	conflicts = crum-bs
 	conflicts = crumbs
 	conflicts = uq<0.3.41
 	options = !strip
 	options = !debug
-	source = crumbs-0.8.8.tar.gz::https://github.com/asafelobotomy/crumbs/releases/download/v0.8.8/crumbs-0.8.8.tar.gz
-	sha256sums = 75c6fe54059e13c3886eb8c9fbff23223e01849d1291e12b76aedf725a468aa9
-	source_x86_64 = crumbs-0.8.8-x86_64-linux-musl::https://github.com/asafelobotomy/crumbs/releases/download/v0.8.8/crumbs-0.8.8-x86_64-linux-musl
-	sha256sums_x86_64 = eb527d6ff214cbf717ada972ea18fd89f8f430fe94de62f5fc28ee9481a3281a
+	source = crumbs-0.8.9.tar.gz::https://github.com/asafelobotomy/crumbs/releases/download/v0.8.9/crumbs-0.8.9.tar.gz
+	sha256sums = c89ad7059e9cf1f94f4499b19223c174dc0e988d072fde098712d0c44d1d4207
+	source_x86_64 = crumbs-0.8.9-x86_64-linux-musl::https://github.com/asafelobotomy/crumbs/releases/download/v0.8.9/crumbs-0.8.9-x86_64-linux-musl
+	sha256sums_x86_64 = 47af3586ca06ff27e4f3168dbf744bd2aeb047c68e8047f8eea4f4a438abf066
 
 pkgname = crum-bs-bin
