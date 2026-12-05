@@ -1,0 +1,20 @@
+pkgbase = bald
+	pkgdesc = ELF, Mach-O, PE/COFF, and WebAssembly linker (Arch glibc links fail)
+	pkgver = 1.0.1
+	pkgrel = 1
+	url = https://github.com/kevinheavey/bald
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = rust
+	makedepends = clang
+	makedepends = llvm
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = llvm-libs
+	options = !lto
+	source = bald-1.0.1.tar.gz::https://github.com/kevinheavey/bald/archive/refs/tags/v1.0.1.tar.gz
+	sha256sums = 54522657483a15ef100ad287c67136ca72e3f3b4019e3395ca8477d8f98a0ba4
+
+pkgname = bald
