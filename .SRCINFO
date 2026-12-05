@@ -1,6 +1,6 @@
 pkgbase = uqword
 	pkgdesc = uQ's text editor: notes, plain text and code in a Qt Quick window that follows the uQ theme
-	pkgver = 0.1.3
+	pkgver = 0.1.4
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uqword
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = uqword
 	optdepends = uq: Text editor page in uQ Settings, notes and recent files in the launcher
 	optdepends = polkit: edit system files as administrator
 	conflicts = uq<0.3.41
-	source = uqword-0.1.3.tar.gz::https://github.com/asafelobotomy/uqword/archive/refs/tags/v0.1.3.tar.gz
-	sha256sums = 1cddb0dab1d5dc255dbb97aabeccced1760f3b2e17d37b804a2753ada87922f0
+	source = uqword-0.1.4.tar.gz::https://github.com/asafelobotomy/uqword/archive/refs/tags/v0.1.4.tar.gz
+	sha256sums = 72ebbf7c4ff7b5a8a3e30c286f93271f6c59a6118fdb56d7520e151054daa70a
 
 pkgname = uqword
