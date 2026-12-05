@@ -1,14 +1,14 @@
 # Maintainer: Nguyen Ky <nhktmdzhg at google mail>
 pkgbase=fcitx5-lotus-bin
 pkgname=('fcitx5-lotus-bin' 'fcitx5-lotus-openrc-bin' 'fcitx5-lotus-runit-bin')
-pkgver=7.0.3
+pkgver=7.1.0
 pkgrel=1
 pkgdesc="Vietnamese input method for fcitx5"
 arch=('x86_64')
 url="https://github.com/LotusInputMethod/fcitx5-lotus"
 license=('GPL-3.0-or-later')
 source=("https://github.com/LotusInputMethod/fcitx5-lotus/releases/download/v${pkgver}/fcitx5-lotus-v${pkgver}-x86_64-archlinux.tar.zst")
-sha256sums=('f61c881efbc7809f96dd863a7391b17bd7fb190991580bc103fe3db60ee2904d')
+sha256sums=('2c1f62f9ef38c2cddd2924ec2aeded6b8e51ce36d14ca5a36fbfa318439e1c59')
 
 package_fcitx5-lotus-bin() {
     provides=('fcitx5-lotus')
