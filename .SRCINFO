@@ -1,6 +1,6 @@
 pkgbase = mistral-vibe-bin
 	pkgdesc = Minimal CLI coding agent by Mistral (binary release)
-	pkgver = 3.2.0
+	pkgver = 3.2.1
 	pkgrel = 1
 	url = https://github.com/mistralai/mistral-vibe
 	arch = x86_64
@@ -17,6 +17,7 @@ pkgbase = mistral-vibe-bin
 	depends = python-croniter
 	depends = python-dateutil
 	depends = python-dotenv
+	depends = python-filelock
 	depends = python-gitpython
 	depends = python-giturlparse
 	depends = python-google-auth
@@ -44,13 +45,13 @@ pkgbase = mistral-vibe-bin
 	depends = python-uuid-utils
 	depends = python-watchfiles
 	depends = python-yaml
-	provides = mistral-vibe=3.2.0
+	provides = mistral-vibe=3.2.1
 	conflicts = mistral-vibe
-	noextract = mistral_vibe-3.2.0-cp312-abi3-manylinux_2_28_x86_64.whl
-	noextract = mistral_vibe-3.2.0-cp312-abi3-manylinux_2_28_aarch64.whl
-	source_x86_64 = https://files.pythonhosted.org/packages/39/79/9707f4ccb7326655f37d166024284024ea6ff187cc59c3b488b623a158c0/mistral_vibe-3.2.0-cp312-abi3-manylinux_2_28_x86_64.whl
-	sha256sums_x86_64 = 9dcc7cce94405869af50c3f8ea2f7026ef71425000314379f9d01119ba6f1bb8
-	source_aarch64 = https://files.pythonhosted.org/packages/ab/8c/ba2ac79c78cc1c638107f0aa21de6e27d671124b15d3415b2f96e3cc7e40/mistral_vibe-3.2.0-cp312-abi3-manylinux_2_28_aarch64.whl
-	sha256sums_aarch64 = 5691e64f872c5a5573182422631449d632cdfc26dcd362bba33076d68b63d488
+	noextract = mistral_vibe-3.2.1-cp312-abi3-manylinux_2_28_x86_64.whl
+	noextract = mistral_vibe-3.2.1-cp312-abi3-manylinux_2_28_aarch64.whl
+	source_x86_64 = https://files.pythonhosted.org/packages/28/7c/d336b37428de48333b8d88fb0b9273bc51c55e5e43b615c10dc1228dac1c/mistral_vibe-3.2.1-cp312-abi3-manylinux_2_28_x86_64.whl
+	sha256sums_x86_64 = 598075329fb76c4218cb4b101a1a60f238dc38e55ee3f671dbf4c868c2b29c22
+	source_aarch64 = https://files.pythonhosted.org/packages/c0/a1/ba8ca64e28b9f6476d9635106452ac9e003765543214cbcea88268dfaaf0/mistral_vibe-3.2.1-cp312-abi3-manylinux_2_28_aarch64.whl
+	sha256sums_aarch64 = a74562a4fc56cf289903791d9dce88cfc82d64e9224bd4dc3c7324e9792364ab
 
 pkgname = mistral-vibe-bin
