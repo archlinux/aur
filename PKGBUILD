@@ -1,5 +1,5 @@
 # Maintainer: Archion <archion11@proton.me>
-pkgname=goboscript-git # '-bzr', '-git', '-hg' or '-svn'
+pkgname=goboscript-git
 pkgver=v3.2.1.r572.ec3ddf3
 pkgrel=1
 pkgdesc="goboscript is the Scratch compiler"
@@ -8,7 +8,7 @@ url="https://github.com/aspizu/goboscript"
 license=('MIT')
 groups=()
 depends=()
-makedepends=('git' 'rust') # 'bzr', 'git', 'mercurial' or 'subversion'
+makedepends=('git' 'rust')
 provides=("${pkgname%-git}")
 conflicts=("${pkgname%-git}")
 replaces=()
