@@ -2,7 +2,7 @@
 # Packaging repository: https://github.com/JasonLandbridge/Arch-Linux-AUR-Packages-Updater/tree/main/reaparr-dev-bin
 
 pkgname=reaparr-dev-bin
-pkgver=0.41.0_dev.10 # renovate: datasource=github-releases depName=Reaparr/Reaparr versioning=regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-(?<prerelease>dev)\.(?<build>\d+)$ extractVersion=^v?(?<version>[0-9]+\.[0-9]+\.[0-9]+-dev\.[0-9]+)$
+pkgver=0.41.0_dev.11 # renovate: datasource=github-releases depName=Reaparr/Reaparr versioning=regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-(?<prerelease>dev)\.(?<build>\d+)$ extractVersion=^v?(?<version>[0-9]+\.[0-9]+\.[0-9]+-dev\.[0-9]+)$
 pkgrel=1
 pkgdesc="Desktop app for browsing and downloading media from Plex (dev release)"
 arch=('x86_64')
@@ -19,7 +19,7 @@ source=(
   "Reaparr-${_upstream_ver}-${_channel}.AppImage::https://github.com/Reaparr/Reaparr/releases/download/v${_upstream_ver}/Reaparr-linux-x64-${_channel}.AppImage"
   "LICENSE-${_upstream_ver}::https://raw.githubusercontent.com/Reaparr/Reaparr/v${_upstream_ver}/LICENSE"
 )
-sha256sums=('7215c960959d0f9bd38bda44888cd710eaf05c5274c83681bf1b340d5824e9e8'
+sha256sums=('0b856a20242890de7b78902611cd2ee0d63cd3f616e8f9a4c6d9aec21ccadfa5'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
 
 prepare() {
