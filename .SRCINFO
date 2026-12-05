@@ -38,10 +38,10 @@ pkgbase = libasciichat
 	source_x86_64 = libasciichat-0.16.30-Linux-amd64.tar.gz::https://github.com/zfogg/ascii-chat/releases/download/v0.16.30/libasciichat-0.16.30-Linux-amd64.tar.gz
 	source_x86_64 = libasciichat-0.16.30-Linux-amd64.tar.gz.asc::https://github.com/zfogg/ascii-chat/releases/download/v0.16.30/libasciichat-0.16.30-Linux-amd64.tar.gz.asc
 	sha256sums_x86_64 = 03de704b784f39a9e66fbf9950ac624c37824738be9d27bb8b45cbb32a04f449
-	sha256sums_x86_64 = 9da269d658fd87eae59792a8aaa31b66e989abb96d59840501fc490e9fc4ec61
+	sha256sums_x86_64 = SKIP
 	source_aarch64 = libasciichat-0.16.30-Linux-arm64.tar.gz::https://github.com/zfogg/ascii-chat/releases/download/v0.16.30/libasciichat-0.16.30-Linux-arm64.tar.gz
 	source_aarch64 = libasciichat-0.16.30-Linux-arm64.tar.gz.asc::https://github.com/zfogg/ascii-chat/releases/download/v0.16.30/libasciichat-0.16.30-Linux-arm64.tar.gz.asc
 	sha256sums_aarch64 = 6685a147a3ea3b0b8e6dc8495cdd20030c2ea78ad7887dafdb7d88416d3a5911
-	sha256sums_aarch64 = b2f691ab213ca841115498870739f83620319de279986f802730c392ee767a9b
+	sha256sums_aarch64 = SKIP
 
 pkgname = libasciichat
