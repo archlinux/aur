@@ -2,8 +2,8 @@
 # Contributor: mawcomw  <mawcomw@gmail.com>
 
 pkgname=limesurvey
-_pkgver="7.10.0"
-_pkgdate="261109"
+_pkgver="7.13.1"
+_pkgdate="261203"
 _foldername=${pkgname}
 pkgver=$_pkgver+$_pkgdate
 pkgrel=1
@@ -16,7 +16,7 @@ url="https://www.limesurvey.org"
 source=(
 https://download.limesurvey.org/latest-master/limesurvey${pkgver}.zip
 )
-sha256sums=('05b72d1d424a7a6b8ac5ae86f240e14aabe121c3c4e83295d4e64a928786f9db')
+sha256sums=('5b7985ce0f74921d65ec1f32cfb3b7f641c1b8f83579631e8bdbcd57c0ee6f76')
 
 optdepends=('apache: a supported application server'
 	    'nginx: a supported application server'
