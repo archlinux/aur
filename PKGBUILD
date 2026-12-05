@@ -1,7 +1,7 @@
 # Maintainer: Damon Petta <d at disassemble dot net>
 
 pkgname=batdoc-bin
-pkgver=1.8.0
+pkgver=1.8.1
 pkgrel=1
 pkgdesc='cat(1) for doc, docx, xls, xlsx, pptx, pdf, and image files (OCR) -- renders to markdown with bat. Pre-compiled.'
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ options=('!debug')
 source_x86_64=("${url}/releases/download/v${pkgver}/batdoc_${pkgver}_x86_64.tar.gz")
 source_aarch64=("${url}/releases/download/v${pkgver}/batdoc_${pkgver}_aarch64.tar.gz")
 
-sha256sums_x86_64=('a5e6b03107f67ea61e83200b25d4de3218cc498a3e41e85dac108f2cf9038c44')
-sha256sums_aarch64=('0b5d10989aac5893fadd2a0aa78e7eea40f18fbf5b56b1f1395b7c7e4068d3f9')
+sha256sums_x86_64=('27df06c9f986639783bcafef0ea075ac5d6ceb823616b7dd927a28c9c85a623f')
+sha256sums_aarch64=('d9ed0be3033d5bcb82c9939fced8f75c5398273aee86c8f2239d2d7357a4bd2c')
 
 package() {
     install -Dm755 "${srcdir}/batdoc_${pkgver}_${CARCH}/batdoc" "${pkgdir}/usr/bin/batdoc"
