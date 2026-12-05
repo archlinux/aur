@@ -2,7 +2,7 @@
 
 _pkgname_base=pixivfe
 pkgname=$_pkgname_base-git
-pkgver=v3.1.0.r249.g161e5a3
+pkgver=v3.1.0.r330.g6dacda1
 pkgrel=1
 pkgdesc='An open source alternative frontend for Pixiv'
 arch=('any')
@@ -49,8 +49,12 @@ package() {
 	cd "$srcdir"
 	install -vDm755 "$srcdir/$pkgname/$_pkgname_base" "$pkgdir/usr/bin/$_pkgname_base"
 	install -Dm644 "$srcdir/$pkgname/deploy/.env.example" "$pkgdir/etc/pixivfe/pixivfe.env"
+	install -Dm644 "$srcdir/$pkgname/deploy/Caddyfile" "$pkgdir/usr/share/pixivfe/caddy/Caddyfile"
+	install -Dm644 "$srcdir/$pkgname/deploy/pixiv-media.caddy" "$pkgdir/usr/share/pixivfe/caddy/pixiv-media.caddy"
+	install -Dm644 "$srcdir/$pkgname/deploy/prepare-account.sh" "$pkgdir/usr/share/pixivfe/prepare-account.sh"
 	install -Dm644 pixivfe.service "$pkgdir/usr/lib/systemd/system/pixivfe.service"
 	install -Dm644 pixivfe.tmpfiles "$pkgdir/usr/lib/tmpfiles.d/pixivfe.conf"
 	install -Dm644 pixivfe.sysusers "$pkgdir/usr/lib/sysusers.d/pixivfe.conf"
+	install -Dm644 "$srcdir/$pkgname/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
 backup=('etc/pixivfe/pixivfe.env')
