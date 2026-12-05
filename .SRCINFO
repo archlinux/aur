@@ -1,6 +1,6 @@
 pkgbase = nouveau-utils
 	pkgdesc = Userspace dynamic frequency governor, CLI management tool, and interactive TUI for Nouveau
-	pkgver = 2.5.0
+	pkgver = 2.6.0
 	pkgrel = 1
 	url = https://github.com/Twilight0/nouveau-utils
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = nouveau-utils
 	optdepends = nouveau-cachyos-lts-v2: prebuilt reclocking module for linux-cachyos-lts-v2
 	provides = nouveau-utils
 	backup = etc/nouveau-dynclockd.conf
-	source = nouveau-utils-2.5.0.tar.gz::https://github.com/Twilight0/nouveau-utils/archive/refs/tags/v2.5.0.tar.gz
-	sha256sums = 68c51c39022dfc18b328202fef5539ebaba7c7e3f5dbb68d019fefeac6bf573a
+	source = nouveau-utils-2.6.0.tar.gz::https://github.com/Twilight0/nouveau-utils/archive/refs/tags/v2.6.0.tar.gz
+	sha256sums = d68babdd19b0898e33ac74562dd70ef5f430ffc9354cff97570b27805d9d1224
 
 pkgname = nouveau-utils
