@@ -1,7 +1,7 @@
 pkgbase = perl-cookie-baker
 	pkgdesc = Cookie string generator / parser
-	pkgver = 0.12
-	pkgrel = 2.1
+	pkgver = 0.14
+	pkgrel = 1
 	url = https://metacpan.org/dist/Cookie-Baker
 	arch = any
 	license = Artistic-1.0-Perl
@@ -11,7 +11,7 @@ pkgbase = perl-cookie-baker
 	depends = perl-uri
 	depends = perl
 	options = !emptydirs
-	source = https://cpan.metacpan.org/authors/id/K/KA/KAZEBURO/Cookie-Baker-0.12.tar.gz
-	md5sums = 7ab63698d2f24a8cfe31a7ea270e9d2d
+	source = https://cpan.metacpan.org/authors/id/K/KA/KAZEBURO/Cookie-Baker-0.14.tar.gz
+	md5sums = 283c0998bd159a0057cd5f1665ad9f42
 
 pkgname = perl-cookie-baker

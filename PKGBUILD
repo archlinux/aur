@@ -2,8 +2,8 @@
 # Contributor: John D Jones III AKA jnbek <jnbek1972 -_AT_- g m a i l -_Dot_- com>
 
 pkgname='perl-cookie-baker'
-pkgver='0.12'
-pkgrel='2.1'
+pkgver='0.14'
+pkgrel='1'
 pkgdesc="Cookie string generator / parser"
 arch=('any')
 license=('Artistic-1.0-Perl' 'GPL-1.0-or-later')
@@ -14,7 +14,7 @@ checkdepends=('perl-test-time')
 url='https://metacpan.org/dist/Cookie-Baker'
 _distdir="Cookie-Baker-${pkgver}"
 source=("https://cpan.metacpan.org/authors/id/K/KA/KAZEBURO/${_distdir}.tar.gz")
-md5sums=('7ab63698d2f24a8cfe31a7ea270e9d2d')
+md5sums=('283c0998bd159a0057cd5f1665ad9f42')
 
 build() {
   ( export PERL_MM_USE_DEFAULT=1 PERL5LIB=""                 \
