@@ -1,13 +1,13 @@
 pkgbase = aacs-keydb-daily
 	pkgdesc = Contains the Key Database for the AACS Library (Daily Updates)
-	pkgver = 20261204000732
+	pkgver = 20261205002301
 	pkgrel = 1
 	url = http://fvonline-db.bplaced.net/
 	arch = any
 	depends = libaacs
 	provides = aacs-keydb
 	conflicts = aacs-keydb
-	source = keydb_eng-20261204000732.zip::https://web.archive.org/web/20261204000732/http://fvonline-db.bplaced.net/export/keydb_eng.zip
-	sha256sums = 987073eb6e63ab11b6e6de75537588b0a3c9a2179e872fca71a93b980ccfcd15
+	source = keydb_eng-20261205002301.zip::https://web.archive.org/web/20261205002301/http://fvonline-db.bplaced.net/export/keydb_eng.zip
+	sha256sums = b4c33cf177cf9dd220c0ce1c525424da0d78c2911b18f43afaa7982c21b6cfab
 
 pkgname = aacs-keydb-daily
