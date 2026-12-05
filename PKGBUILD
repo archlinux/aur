@@ -1,7 +1,7 @@
 # Maintainer: Neo_Chen <neochen1024+clda@gmail.com>
 
 pkgname=0c-ime
-pkgver=0.2.16
+pkgver=0.2.17
 pkgrel=1
 pkgdesc="Zhuyin (Bopomofo) input method with statistical and neural candidate selection, for Fcitx5 and IBus"
 arch=('x86_64')
@@ -16,7 +16,7 @@ optdepends=('fcitx5: Fcitx5 frontend'
             'python-numpy: neural candidate selection and punctuation'
             'python-onnxruntime: neural candidate selection and punctuation')
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.xz")
-sha256sums=('fa1d4e0ae727355af33333f273e110058d8708548c20b7e96dfc1b80bfd07af4')
+sha256sums=('6a29cf364f8db5dad306e8ad004d2e080286746cb33b8f04d2cb8ee9a3c3b1a0')
 
 _make() {
   make PREFIX=/usr LIBEXECDIR=/usr/lib VERSION="$pkgver" "$@"
