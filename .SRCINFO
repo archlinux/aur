@@ -1,6 +1,6 @@
 pkgbase = dh-to-do
 	pkgdesc = A to-do app with a floating reminder of the task you are on, simple lists, and easy time tracking
-	pkgver = 3.4.0
+	pkgver = 3.4.1
 	pkgrel = 1
 	url = https://digitalhabits.org/tools/to-do
 	arch = x86_64
@@ -21,9 +21,9 @@ pkgbase = dh-to-do
 	optdepends = xorg-xwayland: for Wayland sessions where the app selects its X11 backend
 	options = !debug
 	options = !lto
-	source = dh-to-do-3.4.0-source.tar.gz::https://github.com/digitalhabits/dh-to-do/archive/refs/tags/v3.4.0.tar.gz
+	source = dh-to-do-3.4.1-source.tar.gz::https://github.com/digitalhabits/dh-to-do/archive/refs/tags/v3.4.1.tar.gz
 	source = dh-to-do.desktop
-	sha256sums = c42ef4fb40a94c9c17db187ed9def88a4c934afeba36d3173a68abf18349b57d
+	sha256sums = ae00ff34c8782300a0b9e4286c3260aaf62553ee9591becb108f199f792162e7
 	sha256sums = 924410004b2b07d3f5278663162fcf8bca79e2b440b79ce08945d2b2298f7a7d
 
 pkgname = dh-to-do
