@@ -1,6 +1,6 @@
 pkgbase = playconsole-cli-bin
 	pkgdesc = Scriptable command-line client for Google Play Console
-	pkgver = 0.5.17
+	pkgver = 0.5.18
 	pkgrel = 1
 	url = https://github.com/AndroidPoet/playconsole-cli
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = playconsole-cli-bin
 	provides = playconsole-cli
 	conflicts = playconsole-cli
 	options = !debug
-	source_x86_64 = playconsole-cli-bin-0.5.17-x86_64.tar.gz::https://github.com/AndroidPoet/playconsole-cli/releases/download/v0.5.17/playconsole-cli_0.5.17_linux_amd64.tar.gz
-	sha256sums_x86_64 = 4e514d021ab1b219c696c0d48e711d2f9a2419c8bfa3d75d2df3b8424c9ae716
-	source_aarch64 = playconsole-cli-bin-0.5.17-aarch64.tar.gz::https://github.com/AndroidPoet/playconsole-cli/releases/download/v0.5.17/playconsole-cli_0.5.17_linux_arm64.tar.gz
-	sha256sums_aarch64 = cb9f4f376ba1a2d1f1e3aa99af95db886c97cdc18321016533425e6ad40e7d91
+	source_x86_64 = playconsole-cli-bin-0.5.18-x86_64.tar.gz::https://github.com/AndroidPoet/playconsole-cli/releases/download/v0.5.18/playconsole-cli_0.5.18_linux_amd64.tar.gz
+	sha256sums_x86_64 = bf5d431d6d789850501bbfa20262223d2bb4eaac28985d840933d153b2a6d682
+	source_aarch64 = playconsole-cli-bin-0.5.18-aarch64.tar.gz::https://github.com/AndroidPoet/playconsole-cli/releases/download/v0.5.18/playconsole-cli_0.5.18_linux_arm64.tar.gz
+	sha256sums_aarch64 = 4e929c95c163fd364ab4d59f2b5750f321c59342f7a4962e3f1d44109b146fda
 
 pkgname = playconsole-cli-bin
