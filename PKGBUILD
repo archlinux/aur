@@ -2,7 +2,7 @@
 
 pkgname=owlnc-bin
 _pkgname=owlnc
-pkgver=0.1.8
+pkgver=0.1.9
 pkgrel=1
 pkgdesc='Wayland notification daemon: toasts, searchable history, a notification window, rules, chimes and an MCP server (prebuilt)'
 arch=(x86_64)
@@ -14,11 +14,13 @@ optdepends=('pipewire: chimes (pw-play)'
             'chezmoi: let the window save settings into a chezmoi source')
 provides=("$_pkgname")
 conflicts=("$_pkgname")
+# The release binary carries no debug info, so a -debug package would be empty.
+options=(!debug)
 # The source of truth for owlnc-bin on the AUR: owlnc's release workflow
 # (.gitea/workflows/release.yml) copies this file into the AUR clone on each
 # tag, then sets pkgver, pkgrel and b2sums. Edit it here, never on the AUR.
 source=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-linux.tar.gz")
-b2sums=('9a99af8071f916fce8a27b96790e92fe100ac01c56b08d95f9ca0129a59152a2d413009635b2a50a01b6fe9030dcd99531a23a6205908bd956cdecc45b3426e6')
+b2sums=('48760dd9af49a257b870592d1e2708c1d6e979bb7a24ed6add3e026a182c978f4f541d200fc186b3208ca5bb84ed3fb247196eaea8c1458c13efa020f32b2835')
 
 package() {
   cd "$_pkgname-$pkgver-x86_64-linux"
