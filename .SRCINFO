@@ -1,6 +1,6 @@
 pkgbase = oneclient
 	pkgdesc = Next-generation open source Minecraft launcher (built from source)
-	pkgver = 2.14.0
+	pkgver = 2.14.1
 	pkgrel = 1
 	url = https://github.com/Polyfrost/OneLauncher
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = oneclient
 	conflicts = oneclient-bin
 	options = !lto
 	options = !debug
-	source = oneclient-2.14.0.tar.gz::https://github.com/Polyfrost/OneLauncher/archive/refs/tags/oneclient-2.14.0.tar.gz
-	sha256sums = 9ed52e0fb5359012abae8af0ebca175cf547146ac3cfebb8aba2f4852f1437c5
+	source = oneclient-2.14.1.tar.gz::https://github.com/Polyfrost/OneLauncher/archive/refs/tags/oneclient-2.14.1.tar.gz
+	sha256sums = 2629ff5b3acdea02bd8c45aa20f8531044d8584908dbc4828075dc1374f072a6
 
 pkgname = oneclient
