@@ -2,7 +2,7 @@
 # Contributor: ArkFlame Studios <maintainers@arkflame.dev>
 
 pkgname=flamewm-bin
-pkgver=0.1.7.b
+pkgver=0.1.8
 pkgrel=1
 pkgdesc='Fast Rust X11 window manager and desktop session, with a preliminary Wayland compositor'
 arch=('x86_64')
@@ -99,15 +99,21 @@ source=(
   "flamewm-${pkgver}-amd64.deb::https://github.com/ArkFlame/flamewm/releases/download/${_tag}/flamewm_${_debver}_amd64.deb"
   "flamewm-lock.pam::https://raw.githubusercontent.com/ArkFlame/flamewm/${_tag}/packaging/arch/flamewm-lock.pam"
 )
-sha256sums=('578459ab8e6b14f70f29589afba7a8083d250cc7b537b8a8a8c523201bac0109'
+sha256sums=('e919c17bb9ad37c3948321587535c43cce0d8937b68be5567f619d3aa0746f15'
             '2f9b7a7a8a8583ed40969240ee7d0d42ffba4a44b69a7d241bd60634795a8e84')
 
 package() {
   # The .deb's data member is named after its compression, which upstream
-  # changes between releases, so the members are extracted whole and the payload
-  # is matched by prefix.
-  bsdtar -xf "${srcdir}/flamewm-${pkgver}-amd64.deb"
-  bsdtar -xf data.tar.* -C "${pkgdir}"
+  # changes between releases, so the members are extracted whole into a fresh
+  # directory and the payload is matched by prefix. The directory must be fresh:
+  # makepkg keeps $srcdir between builds, so a deb whose compression changed
+  # would land beside the previous build's member and the glob would hand bsdtar
+  # two paths, which it reads as an archive member list.
+  local _debdump="${srcdir}/deb"
+  rm -rf "${_debdump}"
+  mkdir "${_debdump}"
+  bsdtar -xf "${srcdir}/flamewm-${pkgver}-amd64.deb" -C "${_debdump}"
+  bsdtar -xf "${_debdump}"/data.tar.* -C "${pkgdir}"
 
   # The .deb stores directories 0775 and data files 0664; Arch expects 0755 and
   # 0644, and pacman -Qkk reports every group-writable directory as altered.
