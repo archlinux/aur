@@ -1,6 +1,6 @@
 # Maintainer: Zhenyu Tan <614106917 at qq dot com>
 pkgname=aurora-dict-bin
-pkgver=3.0.0
+pkgver=3.0.1
 pkgrel=1
 pkgdesc='A calm, fast Chinese-English desktop dictionary'
 arch=('x86_64')
@@ -29,11 +29,11 @@ makedepends=('libarchive')
 provides=('aurora-dict')
 conflicts=('aurora-dict')
 options=('!strip' '!debug' '!emptydirs')
-_deb_asset='aurora-dict_3.0.0_linux_amd64.deb'
+_deb_asset='aurora-dict_3.0.1_linux_amd64.deb'
 source=('AURORA-DICT-LICENSE.txt')
 sha256sums=('84f8adbb7d79d37dfb02b4f99fd7ec842a3df3cf63ab332b2697a0b386f52570')
-source_x86_64=("${_deb_asset}::https://github.com/theonegis/Aurora-Dict/releases/download/v3.0.0/aurora-dict_3.0.0_linux_amd64.deb")
-sha256sums_x86_64=('1abb3a26db68c0e6e025a9af3e7d7c981a46d8533e2b448558bc31f407075818')
+source_x86_64=("${_deb_asset}::https://github.com/theonegis/Aurora-Dict/releases/download/v3.0.1/aurora-dict_3.0.1_linux_amd64.deb")
+sha256sums_x86_64=('52b1eab9a54c4d3eb663a850476aa85dd9a21a532542e42ecd08de334bb4f434')
 noextract=("${_deb_asset}")
 
 package() {
