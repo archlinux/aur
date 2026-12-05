@@ -1,13 +1,14 @@
 pkgbase = doomrunner
 	pkgdesc = Modern preset-oriented graphical launcher of ZDoom and derivatives
 	pkgver = 1.9.2
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/Youda008/DoomRunner
 	arch = x86_64
 	license = GPL-3.0-only
 	makedepends = git
 	makedepends = gcc
 	depends = qt6-base
+	depends = minizip
 	backup = opt/DoomRunner
 	source = DoomRunner-1.9.2.tar.gz::https://github.com/Youda008/DoomRunner/archive/refs/tags/v1.9.2.tar.gz
 	md5sums = 9e347c8ce7655a5d95c1be5a23533d5e
