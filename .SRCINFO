@@ -1,6 +1,6 @@
 pkgbase = sendmidi
 	pkgdesc = Multi-platform command-line tool to send out MIDI messages
-	pkgver = 1.4.4
+	pkgver = 1.4.5
 	pkgrel = 1
 	url = https://github.com/gbevin/SendMIDI
 	arch = i686
@@ -8,7 +8,7 @@ pkgbase = sendmidi
 	license = GPL3
 	depends = alsa-lib
 	depends = curl
-	source = sendmidi-1.4.4.tar.gz::https://github.com/gbevin/SendMIDI/archive/1.4.4.tar.gz
-	md5sums = 0a6f699190a720e86b89d32d31cc0b28
+	source = sendmidi-1.4.5.tar.gz::https://github.com/gbevin/SendMIDI/archive/1.4.5.tar.gz
+	md5sums = 12e771716baa0aa2ccb613f847e9cb9f
 
 pkgname = sendmidi

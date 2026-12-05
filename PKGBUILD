@@ -1,7 +1,7 @@
 # Maintainer: sekret, mail=$(echo c2VrcmV0QHBvc3Rlby5zZQo= | base64 -d)
 pkgname=sendmidi
 _pkgname=SendMIDI
-pkgver=1.4.4
+pkgver=1.4.5
 pkgrel=1
 pkgdesc="Multi-platform command-line tool to send out MIDI messages"
 arch=('i686' 'x86_64')
@@ -9,7 +9,7 @@ url="https://github.com/gbevin/SendMIDI"
 license=('GPL3')
 depends=('alsa-lib' 'curl')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz")
-md5sums=('0a6f699190a720e86b89d32d31cc0b28')
+md5sums=('12e771716baa0aa2ccb613f847e9cb9f')
 
 build() {
 	cd "$srcdir/$_pkgname-$pkgver/Builds/LinuxMakefile"
