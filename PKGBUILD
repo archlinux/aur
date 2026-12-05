@@ -1,3 +1,4 @@
+# Maintainer: n0yd <deehark87@gmail.com>
 pkgname=gt4-revisited-bin
 pkgver=0.1.4
 pkgrel=1
