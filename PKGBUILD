@@ -2,7 +2,7 @@
 
 pkgname=parallel-code-bin
 _pkgname='Parallel Code'
-pkgver=5.1.0
+pkgver=6.0.0
 pkgrel=1
 pkgdesc='Dispatch AI coding agents in parallel, each in its own git worktree (Claude Code, Codex, Gemini, ...)'
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('parallel-code')
 conflicts=('parallel-code')
 options=('!strip' '!debug')
 source=("https://github.com/johannesjo/parallel-code/releases/download/v${pkgver}/parallel-code_${pkgver}_amd64.deb")
-sha256sums=('75bf9d9bb01db2f50310d7cef09323fa23f7be602309b7541ce6bec91684a02b')
+sha256sums=('b92e64986c6fd1b561b8dd5d74466a9b65d7b8af402945d5fa4beb717dff745b')
 
 package() {
     # The .deb is an `ar` archive containing data.tar.xz; unpack the payload

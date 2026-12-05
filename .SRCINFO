@@ -1,6 +1,6 @@
 pkgbase = parallel-code-bin
 	pkgdesc = Dispatch AI coding agents in parallel, each in its own git worktree (Claude Code, Codex, Gemini, ...)
-	pkgver = 5.1.0
+	pkgver = 6.0.0
 	pkgrel = 1
 	url = https://github.com/johannesjo/parallel-code
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = parallel-code-bin
 	conflicts = parallel-code
 	options = !strip
 	options = !debug
-	source = https://github.com/johannesjo/parallel-code/releases/download/v5.1.0/parallel-code_5.1.0_amd64.deb
-	sha256sums = 75bf9d9bb01db2f50310d7cef09323fa23f7be602309b7541ce6bec91684a02b
+	source = https://github.com/johannesjo/parallel-code/releases/download/v6.0.0/parallel-code_6.0.0_amd64.deb
+	sha256sums = b92e64986c6fd1b561b8dd5d74466a9b65d7b8af402945d5fa4beb717dff745b
 
 pkgname = parallel-code-bin
