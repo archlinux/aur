@@ -1,0 +1,26 @@
+pkgbase = discord-phoenix
+	pkgdesc = Discord Phoenix (development channel) desktop client with the account access gate patched
+	pkgver = 2.0.2
+	pkgrel = 1
+	url = https://github.com/Vendicated/DiscordPhoenixPatcher
+	arch = x86_64
+	license = custom
+	makedepends = git
+	makedepends = nodejs
+	makedepends = curl
+	makedepends = jq
+	depends = gtk3
+	depends = libnotify
+	depends = libxss
+	depends = nss
+	depends = xdg-utils
+	depends = libxtst
+	depends = at-spi2-core
+	depends = libpulse
+	options = !strip
+	options = !debug
+	options = !lto
+	source = git+https://github.com/Vendicated/DiscordPhoenixPatcher.git
+	sha256sums = SKIP
+
+pkgname = discord-phoenix
