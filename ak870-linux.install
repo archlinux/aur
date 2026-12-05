@@ -1,0 +1,9 @@
+post_install() {
+  udevadm control --reload-rules || true
+  udevadm trigger --subsystem-match=hidraw || true
+  echo "Reconnect the keyboard once, then launch 'AJAZZ AK870' or run: ak870 native"
+}
+
+post_upgrade() {
+  post_install
+}

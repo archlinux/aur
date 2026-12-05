@@ -1,0 +1,18 @@
+pkgbase = ak870-linux
+	pkgdesc = Control panel for the AJAZZ AK870 / AKM870 MAX keyboard and LCD
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/xcvbn13/ak870-linux
+	install = ak870-linux.install
+	arch = any
+	license = MIT
+	depends = python
+	depends = gtk4
+	depends = libadwaita
+	depends = python-gobject
+	optdepends = python-pillow: LCD image and GIF upload
+	optdepends = chromium: browser-window fallback (ak870 desktop)
+	source = ak870-linux-1.0.0.tar.gz::https://github.com/xcvbn13/ak870-linux/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = b034e9490fe15fa08e9ebb0c5d7593dd6745228da3665cf6b12998c80f6e168b
+
+pkgname = ak870-linux
