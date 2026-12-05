@@ -1,4 +1,4 @@
-# Maintainer: n0yd <deehark87@gmail.com>
+# Maintainer: n0yd <deehark87 at gmail dot com>
 
 pkgname=takedawn-bin
 pkgver=0.3.1
