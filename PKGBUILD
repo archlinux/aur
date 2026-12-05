@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=mole-cli-bin
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="Deep clean and optimize your Linux desktop (CLI)"
 arch=('x86_64' 'aarch64')
@@ -24,8 +24,8 @@ _tarball_x86_64="mole-${pkgver}-linux-x86_64.tar.gz"
 _tarball_aarch64="mole-${pkgver}-linux-aarch64.tar.gz"
 source_x86_64=("${_tarball_x86_64}::${url}/releases/download/V${pkgver}-linux/${_tarball_x86_64}")
 source_aarch64=("${_tarball_aarch64}::${url}/releases/download/V${pkgver}-linux/${_tarball_aarch64}")
-sha256sums_x86_64=('0cf1065b5f2b9ec73184d2fae85429b4ba36e9a02c1f70956bd5e6b94d079405')
-sha256sums_aarch64=('fcbd7b2712dbdeeac8a3e69e9286e954afb00dfa7254fa2724ed5783fd9f5fa9')
+sha256sums_x86_64=('9935f44f44be8a17baa457ee3eaa5c5b34068548d5401810231ad4d376cc1739')
+sha256sums_aarch64=('7293f397a16a5ad7ecfd9e0e4d7c716ff5a10798907008a8b1003754af781b52')
 
 package() {
   local _srcdir="${srcdir}/mole-${pkgver}-linux-${CARCH}"

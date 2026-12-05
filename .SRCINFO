@@ -1,6 +1,6 @@
 pkgbase = mole-cli-bin
 	pkgdesc = Deep clean and optimize your Linux desktop (CLI)
-	pkgver = 0.8.0
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/tw93/Mole
 	arch = x86_64
@@ -23,9 +23,9 @@ pkgbase = mole-cli-bin
 	conflicts = mole-cli
 	options = !strip
 	options = !debug
-	source_x86_64 = mole-0.8.0-linux-x86_64.tar.gz::https://github.com/tw93/Mole/releases/download/V0.8.0-linux/mole-0.8.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 0cf1065b5f2b9ec73184d2fae85429b4ba36e9a02c1f70956bd5e6b94d079405
-	source_aarch64 = mole-0.8.0-linux-aarch64.tar.gz::https://github.com/tw93/Mole/releases/download/V0.8.0-linux/mole-0.8.0-linux-aarch64.tar.gz
-	sha256sums_aarch64 = fcbd7b2712dbdeeac8a3e69e9286e954afb00dfa7254fa2724ed5783fd9f5fa9
+	source_x86_64 = mole-0.9.0-linux-x86_64.tar.gz::https://github.com/tw93/Mole/releases/download/V0.9.0-linux/mole-0.9.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 9935f44f44be8a17baa457ee3eaa5c5b34068548d5401810231ad4d376cc1739
+	source_aarch64 = mole-0.9.0-linux-aarch64.tar.gz::https://github.com/tw93/Mole/releases/download/V0.9.0-linux/mole-0.9.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 7293f397a16a5ad7ecfd9e0e4d7c716ff5a10798907008a8b1003754af781b52
 
 pkgname = mole-cli-bin
