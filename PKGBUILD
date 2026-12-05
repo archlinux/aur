@@ -2,7 +2,7 @@
 # 打包说明见上游 docs/build_aur.md
 
 pkgname=micdn
-pkgver=0.4.3
+pkgver=0.4.4
 pkgrel=1
 pkgdesc="Beangle minimal CDN (static, Maven, npm, blob, www)"
 arch=('x86_64')
@@ -27,7 +27,7 @@ source=(
   "micdn.sysusers"
   "micdn.tmpfiles"
 )
-sha256sums=('ed160a493b2470fa8aad544c27bcd2cfe35660aa4d08df04e31e8c107d81a297'
+sha256sums=('e79f79230ac69ae9e824533bcc799844b024c96204b465c4d28971c6e5e9a9d0'
             'be0de541356462ebab3f50c26a919daf65d017e30ac32414b52c3d28de42c0ad'
             'abbeb4d5fc1c271a950d1bd9f8e316e0d696931a9cebbb56651186cc8ef148c6'
             'a2578033a2b7982d02b5b2ca016363c1859b374b573063054e5d9a9d22c040a1')
