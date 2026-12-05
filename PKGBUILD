@@ -1,7 +1,7 @@
 # Maintainer: M0n7y5 <17201053+M0n7y5@users.noreply.github.com>
 
 pkgname=vds-mango
-pkgver=0.5.0beta2
+pkgver=0.5.0beta3
 pkgrel=1
 pkgdesc="Bluetooth DualSense as a virtual USB one: haptics, adaptive triggers, speaker and microphone"
 arch=('x86_64')
@@ -20,7 +20,7 @@ install=vds-mango.install
 _tag=${pkgver/[[:alpha:]]/-&}
 _src=$pkgname-$_tag
 source=("$_src.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('82a640fa6b4eb8ba92426161f05504120fd03efd688395bc22b4a3e38c4711b5')
+sha256sums=('8a6b827bc2deabfffea76dacf789498f8ef559cba56b1123a31ff1a1096b7375')
 
 build() {
 	cmake -S "$_src" -B build \
