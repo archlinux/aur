@@ -1,6 +1,6 @@
 pkgbase = polkit-waycrate
 	pkgdesc = polkit agent waycrate
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1.0
 	url = https://github.com/waycrate/polkit-waycrate
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = polkit-waycrate
 	makedepends = rust
 	depends = polkit
 	options = !lto
-	source = polkit-waycrate-v0.1.1.tar.gz::https://github.com/waycrate/polkit-waycrate/archive/refs/tags/v0.1.1.tar.gz
-	sha256sums = 4782a8e4c536d5c93904a49ba8c7f3036d4d08242ebfb56caecbc3993487dd23
+	source = polkit-waycrate-v0.1.2.tar.gz::https://github.com/waycrate/polkit-waycrate/archive/refs/tags/v0.1.2.tar.gz
+	sha256sums = 6366cc28f2d6968e10ec553543df7ceb3f8b2a90b90b8982403205478c29c41d
 
 pkgname = polkit-waycrate
