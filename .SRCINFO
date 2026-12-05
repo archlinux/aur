@@ -1,6 +1,6 @@
 pkgbase = borgtui-git
 	pkgdesc = Like borgmatic, but with a TUI to help automate borg backups :^)
-	pkgver = r195.e9eb389
+	pkgver = r196.f58cc89
 	pkgrel = 1
 	url = https://www.github.com/dpbriggs/borgtui
 	arch = i686
