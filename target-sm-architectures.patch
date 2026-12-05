@@ -1,0 +1,52 @@
+Set TARGET_SM to the lowest CUDA architecture built. src/CMakeLists.txt
+defined TARGET_SM=${CMAKE_CUDA_ARCHITECTURES}, which only works for one
+numeric architecture: with CMAKE_CUDA_ARCHITECTURES=all (or a list) the
+sources' #if (TARGET_SM >= 30) sees an unknown identifier, takes it as 0
+and stops on "CUDA shuffle is not supported for pre-KEPLER architectures".
+Expand all, all-major and native with CMake's lists, drop -real/-virtual
+suffixes, and use the minimum.
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index 474d960..2cab0c4 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -16,14 +16,36 @@ target_include_directories(cblas_core PRIVATE
+ target_include_directories(zblas_core PRIVATE
+   ${PROJECT_SOURCE_DIR}/include ${CMAKE_CURRENT_LIST_DIR})
+ 
++# The sources compare TARGET_SM with numbers (TARGET_SM >= 30), so set it
++# to the lowest architecture built, also when CMAKE_CUDA_ARCHITECTURES is a
++# list, has -real/-virtual suffixes, or is all, all-major or native
++set(_kblas_archs "${CMAKE_CUDA_ARCHITECTURES}")
++if(_kblas_archs STREQUAL "all")
++  set(_kblas_archs "${CMAKE_CUDA_ARCHITECTURES_ALL}")
++elseif(_kblas_archs STREQUAL "all-major")
++  set(_kblas_archs "${CMAKE_CUDA_ARCHITECTURES_ALL_MAJOR}")
++elseif(_kblas_archs STREQUAL "native")
++  set(_kblas_archs "${CMAKE_CUDA_ARCHITECTURES_NATIVE}")
++endif()
++set(KBLAS_TARGET_SM "")
++foreach(_kblas_arch IN LISTS _kblas_archs)
++  string(REGEX MATCH "^[0-9]+" _kblas_arch "${_kblas_arch}")
++  if(_kblas_arch AND (NOT KBLAS_TARGET_SM OR _kblas_arch LESS KBLAS_TARGET_SM))
++    set(KBLAS_TARGET_SM ${_kblas_arch})
++  endif()
++endforeach()
++if(NOT KBLAS_TARGET_SM)
++  message(FATAL_ERROR "No CUDA architecture found in CMAKE_CUDA_ARCHITECTURES (${CMAKE_CUDA_ARCHITECTURES})")
++endif()
++
+ target_compile_definitions(sblas_core PUBLIC
+-  TARGET_SM=${CMAKE_CUDA_ARCHITECTURES})
++  TARGET_SM=${KBLAS_TARGET_SM})
+ target_compile_definitions(dblas_core PUBLIC
+-  TARGET_SM=${CMAKE_CUDA_ARCHITECTURES})
++  TARGET_SM=${KBLAS_TARGET_SM})
+ target_compile_definitions(cblas_core PUBLIC
+-  TARGET_SM=${CMAKE_CUDA_ARCHITECTURES})
++  TARGET_SM=${KBLAS_TARGET_SM})
+ target_compile_definitions(zblas_core PUBLIC
+-  TARGET_SM=${CMAKE_CUDA_ARCHITECTURES})
++  TARGET_SM=${KBLAS_TARGET_SM})
+ 
+ target_compile_definitions(sblas_core PRIVATE PREC_s)
+ target_compile_definitions(dblas_core PRIVATE PREC_d)

@@ -1,0 +1,21 @@
+Look for MAGMA in the installed CMake config where the build found it.
+FindMAGMA.cmake only searches magma_PREFIX, magma_INCLUDE_DIR and the
+default paths, so find_package(kblasgpu) failed for a MAGMA outside them
+(Arch's magma-cuda is in /opt/cuda/targets/x86_64-linux) unless the
+caller set magma_PREFIX too. Default to the paths found at build time.
+diff --git a/cmake/kblasgpu-config.cmake.in b/cmake/kblasgpu-config.cmake.in
+index 1ad91df..c97af16 100644
+--- a/cmake/kblasgpu-config.cmake.in
++++ b/cmake/kblasgpu-config.cmake.in
+@@ -7,6 +7,11 @@ find_dependency(BLAS)
+ find_dependency(OpenMP)
+ if(@MAGMA_FOUND@)
+   list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_LIST_DIR}")
++  # Look for MAGMA where the build found it, unless the caller says where
++  if(NOT magma_PREFIX AND NOT magma_INCLUDE_DIR AND NOT magma_LIBRARIES)
++    set(magma_INCLUDE_DIR "@MAGMA_INCLUDE_DIR@")
++    set(magma_LIBRARIES "@MAGMA_LIBRARIES@")
++  endif()
+   find_dependency(MAGMA)
+ endif()
+ 

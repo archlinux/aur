@@ -1,0 +1,25 @@
+pkgbase = kblas-gpu
+	pkgdesc = High performance CUDA library for a subset of BLAS and LAPACK routines, with batched and tile low-rank operations
+	pkgver = 2026.11.11
+	pkgrel = 1
+	url = https://github.com/ecrc/kblas-gpu
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = cmake
+	depends = glibc
+	depends = libgcc
+	depends = libgomp
+	depends = libstdc++
+	depends = blas
+	depends = cuda
+	depends = magma-cuda
+	source = kblas-gpu-2026.11.11.tar.gz::https://github.com/ecrc/kblas-gpu/archive/refs/tags/sync-2026-11-11.tar.gz
+	source = magma-config-paths.patch
+	source = target-sm-architectures.patch
+	source = shared-library-duplicate-symbols.patch
+	sha256sums = bf469773e0c5c9343267f40095904098d079116b9cfadacc6e8feb3d0a6321ca
+	sha256sums = b7b8cccc17ff2d0b6c75bc4f61b6b27c5ded8ecb0faf4363cd3daa0b399774b4
+	sha256sums = b526163b607c7d8f13d4683a8f95cdbd6341f7ee03f92dc479dd0281c1b2469a
+	sha256sums = 1284d4e9a1f46b1b1770372af10ac04c576dde1b37c923dd7e23312bc72c6d5e
+
+pkgname = kblas-gpu

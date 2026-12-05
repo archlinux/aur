@@ -1,0 +1,57 @@
+diff --git a/src/batch_svd/Xaca_batch.cu b/src/batch_svd/Xaca_batch.cu
+index 504d6c1..b76fe8f 100644
+--- a/src/batch_svd/Xaca_batch.cu
++++ b/src/batch_svd/Xaca_batch.cu
+@@ -34,6 +34,20 @@
+ 
+ #include "Xaca_batch_core.cuh"
+ 
++#if defined PREC_s
++  #define kblas_ACAf                   kblas_sACAf
++  #define kblas_Xacaf_batch            kblas_sacaf_batch
++  #define kblas_Xacaf_vbatch           kblas_sacaf_vbatch
++  #define kblas_Xacaf_batch_strided    kblas_sacaf_batch_strided
++  #define kblas_Xacaf_vbatch_strided   kblas_sacaf_vbatch_strided
++#elif defined PREC_d
++  #define kblas_ACAf                   kblas_dACAf
++  #define kblas_Xacaf_batch            kblas_dacaf_batch
++  #define kblas_Xacaf_vbatch           kblas_dacaf_vbatch
++  #define kblas_Xacaf_batch_strided    kblas_dacaf_batch_strided
++  #define kblas_Xacaf_vbatch_strided   kblas_dacaf_vbatch_strided
++#endif
++
+ //==============================================================================================
+ 
+ extern "C"
+diff --git a/src/blas_l2/gemm_aux.cuh b/src/blas_l2/gemm_aux.cuh
+index 0ee56a4..e4b9b60 100644
+--- a/src/blas_l2/gemm_aux.cuh
++++ b/src/blas_l2/gemm_aux.cuh
+@@ -30,7 +30,7 @@
+ // #define min(a, b)	( (a) < (b)? (a) : (b) )
+ 
+ // recommend a tile
+-long recommend_tile(long m, long n, long k, long ngpus, long max_good_tile)
++static inline long recommend_tile(long m, long n, long k, long ngpus, long max_good_tile)
+ {
+ 	// the goal is to minimize the load imbalance among the gpus
+ 	long ngpus_ = ngpus;
+@@ -43,7 +43,7 @@ long recommend_tile(long m, long n, long k, long ngpus, long max_good_tile)
+ 	return tile;
+ }
+ 
+-void process_error(cublasStatus_t e, const char* txt)
++static inline void process_error(cublasStatus_t e, const char* txt)
+ {
+ 	if(e != CUBLAS_STATUS_SUCCESS)printf("%s\n", txt);
+ }
+diff --git a/src/blas_l3/CMakeLists.txt b/src/blas_l3/CMakeLists.txt
+index ca6ee38..ee347e5 100644
+--- a/src/blas_l3/CMakeLists.txt
++++ b/src/blas_l3/CMakeLists.txt
+@@ -1,4 +1 @@
+-target_sources(sblas_core PRIVATE Xtrmm.cu Xtrsm.cu)
+-target_sources(dblas_core PRIVATE Xtrmm.cu Xtrsm.cu)
+-target_sources(cblas_core PRIVATE Xtrmm.cu Xtrsm.cu)
+-target_sources(zblas_core PRIVATE Xtrmm.cu Xtrsm.cu)
++target_sources(kblasgpu PRIVATE Xtrmm.cu Xtrsm.cu)
