@@ -25,7 +25,7 @@ conflicts=("$_pkgname")
 
 source=("${_pkgname}-${pkgver}.deb::https://github.com/Colzry/m3u8-downloader/releases/download/v${pkgver}/m3u8-downloader_${pkgver}_amd64.deb")
 
-sha256sums=('84af03884c2a1e671c4a5d1865addbcd1796b68bacb1123e0a25c003621f670f')
+sha256sums=('2371fbad9c639645f56c8576b42f9452983e9bdcd19eeadf30fd578822621b12')
 
 package() {
     msg2 "Extracting deb package..."
