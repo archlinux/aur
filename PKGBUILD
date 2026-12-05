@@ -6,7 +6,7 @@
 # Contributor: Stefan Husmann <stefan-husmann at t-online dot de>
 
 pkgname=sagemath-git
-pkgver=11.0.beta8.r0.g82c3b42bdf6
+pkgver=11.0.rc0.r0.g8c9249af83a
 pkgrel=1
 pkgdesc='Open Source Mathematics Software, free alternative to Magma, Maple, Mathematica, and Matlab'
 arch=(x86_64)
@@ -145,12 +145,10 @@ provides=(sagemath)
 source=(
   git+https://github.com/sagemath/sage#branch=develop
   latte-count.patch
-  maxima-5.50.patch
   eclib-20261021.patch
 )
 sha256sums=('SKIP'
             'c3aa0243de70fe9c58772c83e748510b7af6950f98d01b3a819e6f8d1232c797'
-            'f13a81d59d5de3d2e1dbcd7127b7e2605d74a47e60a43d05867e8248a7577fb7'
             '7b797df6147a48473d7f9dfae1eff279da38ecaef08c79ff4b988a899f474b80')
 
 pkgver() {
@@ -163,8 +161,6 @@ prepare(){
 
 # use correct latte-count binary name
   patch -p1 -i ../latte-count.patch
-# fix tests with maxima 5.50
-  patch -p1 -i ../maxima-5.50.patch
 # allow eclib 20261021
   patch -p1 -i ../eclib-20261021.patch
 }
