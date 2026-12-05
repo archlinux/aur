@@ -3,7 +3,7 @@
 
 pkgname=open-quickshare
 pkgver=0.19.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Complete Quick Share implementation for Linux with Bluetooth LE and Wi-Fi Direct"
 arch=('x86_64' 'aarch64')
 url="https://github.com/ignotusbucius/${pkgname}"
@@ -59,20 +59,10 @@ prepare() {
 build() {
   cd "${pkgname}-$pkgver/app/main"
   export RUSTUP_TOOLCHAIN=stable
-  pnpm tauri build -b deb
+  pnpm tauri build -b deb --config '{"mainBinaryName":"open-quickshare"}'
 }
 
 package() {
   cd "${pkgname}-$pkgver/app/main"
   cp -a src-tauri/target/release/bundle/deb/${pkgname}_${pkgver}_*/data/* "${pkgdir}"
-  # Application desktop file name, binary name, and icons needs to match to get working icons on Wayland. This means this project no longer conflicts with rquickshare. This
-  mv "${pkgdir}/usr/bin/rquickshare" "${pkgdir}/usr/bin/open-quickshare"
-  cd "${pkgdir}/usr/share/icons/hicolor"
-  for _size in {32,128,256}
-  do
-	  _size2=${_size}
-	  [[ "256" = "${_size}" ]] && _size2="${_size}@2"
-	  mv ${_size}x${_size2}/apps/rquickshare.png ${_size}x${_size2}/apps/open-quickshare.png
-  done
-  sed -i 's/rquickshare/open-quickshare/g' "$pkgdir/usr/share/applications/${pkgname}.desktop"
 }
