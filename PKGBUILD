@@ -1,7 +1,7 @@
 # Maintainer: Julien Virey <julien.virey+aur@gmail.com>
 
 pkgname="termite-git"
-pkgver=16.14.r0.gdb0960d
+pkgver=16.17.r0.g8f34a03
 pkgrel=1
 pkgdesc='A simple VTE-based terminal'
 url="https://github.com/BarbUk/termite"
@@ -24,20 +24,10 @@ makedepends=(
 provides=("${pkgname%-git}=${pkgver%%.r*}")
 conflicts=("${pkgname%-git}")
 
-source=(
-  "$pkgname::git+$url.git"
-  "$pkgname.vte::git+"${url%/*}"/vte.git"
-)
-sha256sums=('SKIP'
-            'SKIP')
+source=("$pkgname::git+$url.git")
+sha256sums=('SKIP')
 
 backup=(etc/xdg/termite/config)
-
-prepare() {
-  local _vte_hash=$(grep -Po '(?<=revision = )[a-f0-9]+$' "$pkgname/subprojects/vte.wrap")
-  ln -s "$srcdir/$pkgname.vte" "$pkgname/subprojects/vte"
-  git -c advice.detachedHead=false -C "$pkgname.vte" checkout -f "$_vte_hash"
-}
 
 pkgver() {
   cd "$pkgname"
@@ -46,7 +36,7 @@ pkgver() {
 }
 
 build() {
-  arch-meson --wrap-mode=forcefallback build "$pkgname"
+  arch-meson --wrap-mode=forcefallback build "-Dvte:_systemd=${USE_SYSTEMD:-true}" "$pkgname"
   meson compile -C build
 }
 
