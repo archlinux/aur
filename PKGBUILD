@@ -1,5 +1,5 @@
 pkgname=bennu-bin
-pkgver=0.5.1
+pkgver=0.6.0
 pkgrel=1
 pkgdesc='Bennu — Linux desktop file manager written in Rust and Iced'
 arch=('x86_64')
@@ -22,11 +22,15 @@ optdepends=(
     '7zip: zip, 7z and rar preview and extraction, plus zip and 7z creation'
     'ffmpeg: audio and video preview and metadata support'
     'ffmpegthumbnailer: video thumbnail generation'
-    'gvfs: SFTP and WebDAV network locations'
+    'git: git status marks on files and folders'
+    'gvfs: SFTP and FTP network locations, opening folders as administrator'
     'gvfs-afc: Apple/AFC portable device support'
+    'gvfs-dnssd: WebDAV network locations and mDNS network browsing'
     'gvfs-gphoto2: digital camera/GPhoto support'
     'gvfs-mtp: Android and media-player MTP support'
-    'gvfs-smb: SMB network locations'
+    'gvfs-nfs: NFS network locations'
+    'gvfs-smb: SMB network locations and Windows share browsing'
+    'gvfs-wsdd: Windows network browsing (WS-Discovery)'
     'libreoffice: Office document preview (provided by libreoffice-fresh or libreoffice-still)'
     'libsecret: saved network passwords'
     'poppler: PDF and Office document preview'
@@ -38,7 +42,7 @@ conflicts=('file-manager')
 # nothing to work on and gdb-add-index fails on every binary.
 options=('!strip' '!debug')
 source_x86_64=("https://github.com/nsjsv/Bennu/releases/download/v${pkgver}/bennu-${pkgver}-x86_64.tar.xz")
-sha256sums_x86_64=('e2cbabd89b56543ed4292f2684ae207ed1267023111857c589ff5bf0e4329de9')
+sha256sums_x86_64=('f07196c7f405bc1a20598901e2dd29c1bdf26c17b2aa406e7d73b9aec677f398')
 
 package() {
     cp -a "${srcdir}/bennu-${pkgver}-x86_64/usr" "${pkgdir}/"
