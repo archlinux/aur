@@ -1,16 +1,16 @@
 pkgbase = hudr-bin
 	pkgdesc = Fast (<2 ms), zero-fork, cross-platform LLM statusline renderer in Rust (binary release)
-	pkgver = 0.1.1
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/kryptic-sh/hudr
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	provides = hudr=0.1.1
+	provides = hudr=0.2.0
 	conflicts = hudr
-	source_x86_64 = hudr-v0.1.1-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hudr/releases/download/v0.1.1/hudr-v0.1.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 851e6acaab6f9af958a770075ce16f133fe5978cad5ad8d08d4905417f612a1a
-	source_aarch64 = hudr-v0.1.1-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hudr/releases/download/v0.1.1/hudr-v0.1.1-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = e097b8f909e401b64ecd0197a5b3671397ec79dfe54d67373e31cb02fbd4dcc9
+	source_x86_64 = hudr-v0.2.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hudr/releases/download/v0.2.0/hudr-v0.2.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 91277c5750bcd7b3abdfb74a6fbc8e0b270c8f537f9d1934765380a1cd679c95
+	source_aarch64 = hudr-v0.2.0-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hudr/releases/download/v0.2.0/hudr-v0.2.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = e37249ebe6d6186b05cc83df03502a754f808a1bcf645bc92ff99834673d24f4
 
 pkgname = hudr-bin
