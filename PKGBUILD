@@ -13,7 +13,7 @@ conflicts=('sub-store' 'sub-store-git')
 source=("$url/releases/download/$pkgver/sub-store.bundle.js"
         "$url/releases/download/$pkgver/cron-sync-artifacts.min.js"
         "$url/releases/download/$pkgver/runtime-manifest.json"
-        "https://cdn.jsdelivr.net/gh/sub-store-org/Sub-Store@$pkgver/LICENSE"
+        "$url/raw/$pkgver/LICENSE"
         'sub-store@.service'
         'sub-store.sysusers'
         'sub-store.tmpfiles')
