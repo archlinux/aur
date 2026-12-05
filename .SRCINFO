@@ -1,7 +1,7 @@
 pkgbase = kcd-bin
 	pkgdesc = Lightweight, headless implementation of the KDE Connect protocol (v8) written in Go
 
-	pkgver = 2.0.1
+	pkgver = 2.1.0
 	pkgrel = 1
 	url = https://github.com/bethropolis/kcd
 	license = MIT
@@ -18,13 +18,13 @@ pkgbase = kcd-bin
 	conflicts = kcd
 	provides = kcd
 	arch = aarch64
-	source_aarch64 = kcd-bin_2.0.1_aarch64.tar.gz::https://github.com/bethropolis/kcd/releases/download/v2.0.1/kcd_2.0.1_linux_aarch64.tar.gz
-	sha256sums_aarch64 = b2147469320c3f5419b71fe611c9cb8a399ac52ceee7086d7d4ccd0f88839d59
+	source_aarch64 = kcd-bin_2.1.0_aarch64.tar.gz::https://github.com/bethropolis/kcd/releases/download/v2.1.0/kcd_2.1.0_linux_aarch64.tar.gz
+	sha256sums_aarch64 = 6b96c8ce66927c76741afb136d9b2e247020ac190a30606b6a247455ae745945
 	arch = armv7h
-	source_armv7h = kcd-bin_2.0.1_armv7h.tar.gz::https://github.com/bethropolis/kcd/releases/download/v2.0.1/kcd_2.0.1_linux_armv7.tar.gz
-	sha256sums_armv7h = 09335be4505a9935a686cc70952771f96f4a5866c2694dc7b68cf584408f2de3
+	source_armv7h = kcd-bin_2.1.0_armv7h.tar.gz::https://github.com/bethropolis/kcd/releases/download/v2.1.0/kcd_2.1.0_linux_armv7.tar.gz
+	sha256sums_armv7h = 70ee90630b332c6150f3a09b10aff51c782defd027eb40a32669dda9681c5d46
 	arch = x86_64
-	source_x86_64 = kcd-bin_2.0.1_x86_64.tar.gz::https://github.com/bethropolis/kcd/releases/download/v2.0.1/kcd_2.0.1_linux_x86_64.tar.gz
-	sha256sums_x86_64 = 303c18ff28059bd5cc741367d3e6ca2f6aa5e240ff7bee77aa96858af314e22a
+	source_x86_64 = kcd-bin_2.1.0_x86_64.tar.gz::https://github.com/bethropolis/kcd/releases/download/v2.1.0/kcd_2.1.0_linux_x86_64.tar.gz
+	sha256sums_x86_64 = a943bb6dc5b5f9839919c642a30522042b16d7b5810c6ba0687b9cc8e0b94648
 	
 pkgname = kcd-bin
