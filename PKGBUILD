@@ -1,4 +1,4 @@
-# Maintainer: n0yd <deehark87@gmail.com>
+# Maintainer: n0yd <deehark87 at gmail dot com>
 pkgname=re-amped2
 pkgver=0.6.3
 pkgrel=1
