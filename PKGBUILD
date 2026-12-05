@@ -1,7 +1,7 @@
 # Maintainer: Masato TOYOSHIMA <phoepsilonix@phoepsilonix.love>
 
 pkgname=libaegis
-pkgver=0.10.1
+pkgver=0.10.7
 pkgrel=1
 pkgdesc="Portable C implementations of the AEGIS family of high-performance authenticated encryption algorithms. "
 arch=('i686' 'x86_64' 'aarch64')
@@ -10,11 +10,11 @@ url="https://github.com/aegis-aead/libaegis.git"
 license=('MIT')
 options=('!lto')
 
-_commit=45fcfd7af184e54064200a5dd1b78094a780773c
-source=("git+https://github.com/aegis-aead/libaegis.git#commit=${_commit}?signed/")
+_commit=9cbf48a77c32184b0695e7f87389add8c862adc0
+source=("git+https://github.com/aegis-aead/libaegis.git#commit=${_commit}")
 # mruby-Rakefile.patch
 # h2o-libressl-3.6.2.patch
-sha256sums=('a3c1f12c82ab1c72c9111139a6f7e95201a4260b253408e2e33d0ec1c13fa481')
+sha256sums=('cc769aa7660f252bda7e0de59fc8d4d0d62383325b713b6791a637d845126ca8')
 provides=('libaegis')
 conflicts=('libaegis')
 
