@@ -1,6 +1,6 @@
 # Maintainer: Rinne <aur@rinne.in>
 pkgname=your-szu-life-bin
-pkgver=0.18.4
+pkgver=0.18.5
 pkgrel=1
 pkgdesc="泥深 - 你的SZU助手"
 arch=('x86_64')
@@ -11,9 +11,9 @@ provides=('your-szu-life')
 conflicts=('your-szu-life-git' 'your-szu-life')
 options=('!strip' '!debug')
 
-_debname="your-szu-life_linux_x64_0.18.4-release.deb"
-source_x86_64=("${_debname}::https://cnb.cool/rinnein/szu/your-szu-life/-/releases/download/canary/your-szu-life_linux_x64_0.18.4-release.deb")
-sha256sums_x86_64=('f6b1e48574ded23e02a0d202f6e5fcaa35bb632fa98d1a220cb5f164ae89311e')
+_debname="your-szu-life_linux_x64_0.18.5-release.deb"
+source_x86_64=("${_debname}::https://cnb.cool/rinnein/szu/your-szu-life/-/releases/download/canary/your-szu-life_linux_x64_0.18.5-release.deb")
+sha256sums_x86_64=('3d424c604337272c8d822122d12806054cc086a57dd51722e8e5e18697d17c04')
 
 package() {
   cd "${srcdir}"
