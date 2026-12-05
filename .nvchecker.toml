@@ -1,0 +1,6 @@
+# SourceForge has no nvchecker source type -- regex over the project's RSS
+# file listing. Project is "mp3wrap", not necessarily the package name.
+[mp3wrap]
+source = "regex"
+url = "https://sourceforge.net/projects/mp3wrap/rss?path=/"
+regex = 'mp3wrap-([0-9.]+)-src\.tar\.gz'
