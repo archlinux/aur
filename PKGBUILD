@@ -1,6 +1,6 @@
 # Maintainer: develOseven <devel.oseven@gmail.com>
 pkgname=tagwarp-appimage
-pkgver=1.3.0
+pkgver=1.3.1
 pkgrel=1
 pkgdesc="File Tagging Manager"
 arch=('x86_64')
@@ -36,5 +36,5 @@ package() {
 
 	install -Dm644 LicenseRef-TagWarp-Proprietary.txt -t "${pkgdir}/usr/share/licenses/${pkgname}/"
 }
-sha256sums=('7da9ff2a4c6b73ce78dfdd5321d909844c320f568bd9a6066a0b7048aecdc86f'
+sha256sums=('d0132f1b8cafbb74700eb4fdcefa1f72dafa205681ed2c54f405d5073a026a1c'
             '6647c68fb5ec860cb27a3599441d9a96e67dd2230b79800d65701435afaca32c')
