@@ -2,14 +2,13 @@
 
 pkgname=vercel-node
 _pkgname=vercel
-pkgver=65.14.0
+pkgver=68.6.0
 pkgrel=1
 _tarver=7.5.22
 pkgdesc='Command-line interface for Vercel'
-# x86_64 only: the resolved npm tree embeds platform-specific payloads for
-# Vercel's native CLI, esbuild, NAPI keyring, oxc parser/transform, and rolldown.
-# Add architectures only after validating each required prebuilt for that target.
-arch=('x86_64')
+# Native payloads are available for x86_64 and aarch64. Add architectures
+# only after validating each required prebuilt for that target.
+arch=('x86_64' 'aarch64')
 url='https://vercel.com'
 license=('Apache-2.0')
 depends=('nodejs' 'glibc' 'gcc-libs')
@@ -20,7 +19,7 @@ conflicts=('vercel')
 options=('!strip' '!debug')
 source=("${_pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${_pkgname}/-/${_pkgname}-${pkgver}.tgz")
 noextract=("${_pkgname}-${pkgver}.tgz")
-sha256sums=('5d13e31031988efaa5ba3bdf8c196ba19d5a56e61628447a5bc68f433c67959b')
+sha256sums=('fbe35ea8b09bed647e22fab1fcf9638eaa0e4f0626a38bfaaf75d1134fdfb21a')
 
 package() {
     local _stagedir="${srcdir}/${_pkgname}-${pkgver}-stage"
