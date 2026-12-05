@@ -1,6 +1,6 @@
 pkgbase = ttl
 	pkgdesc = Fast, modern traceroute with real-time TUI, per-hop stats, ASN/geo and ECMP
-	pkgver = 0.27.0
+	pkgver = 0.27.1
 	pkgrel = 1
 	url = https://github.com/lance0/ttl
 	install = ttl.install
@@ -12,7 +12,7 @@ pkgbase = ttl
 	depends = libgcc
 	conflicts = ttl-bin
 	options = !lto
-	source = ttl-0.27.0.tar.gz::https://github.com/lance0/ttl/archive/refs/tags/v0.27.0.tar.gz
-	sha256sums = 444ff755d8bb7040ced24fe0831fb3a4535d6fd9e60053ad7f56ff4de5cf4eb7
+	source = ttl-0.27.1.tar.gz::https://github.com/lance0/ttl/archive/refs/tags/v0.27.1.tar.gz
+	sha256sums = d40b3982332a72cf2101b24e97020bef276c91c4bdafad65f2d212e31df4a2d5
 
 pkgname = ttl

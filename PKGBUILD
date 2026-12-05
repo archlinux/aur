@@ -1,13 +1,13 @@
 # Maintainer: Benigno B. Junior <benignobjunior@gmail.com>
 
 pkgname=ttl
-pkgver=0.27.0
+pkgver=0.27.1
 pkgrel=1
 pkgdesc='Fast, modern traceroute with real-time TUI, per-hop stats, ASN/geo and ECMP'
 url="https://github.com/lance0/ttl"
 license=('MIT' 'Apache-2.0')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/lance0/ttl/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('444ff755d8bb7040ced24fe0831fb3a4535d6fd9e60053ad7f56ff4de5cf4eb7')
+sha256sums=('d40b3982332a72cf2101b24e97020bef276c91c4bdafad65f2d212e31df4a2d5')
 arch=('x86_64')
 depends=('glibc' 'libgcc')
 makedepends=('cargo')
