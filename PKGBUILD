@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=parlay-bin
-pkgver=0.11.0
+pkgver=0.11.1
 pkgrel=1
 pkgdesc="Enrich SBOMs with data from third-party services"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/snyk/pa
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/parlay_Linux_x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/parlay_Linux_arm64.tar.gz")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('2654d8e91c53f8e264f439684f657fc0139a8c13d842c30aa4f12c9cc9be1243')
-sha256sums_aarch64=('8ad5a108f7bec951eae639ba6bb9bdb1e94416472f91e34429a8a94743552522')
+sha256sums_x86_64=('e39411479af64bb15c661990ae01cf2e085b9a04d43744355583d749ca578fa6')
+sha256sums_aarch64=('86937ca17292d4627f578346bafae1fa5194ed60b0306c6903c8a08618bede21')
 
 package() {
   install -Dm755 "parlay" "${pkgdir}/usr/bin/parlay"
