@@ -1,8 +1,8 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=caido-mcp-server-bin
-pkgver=4.7.0
-pkgrel=4
+pkgver=4.8.0
+pkgrel=1
 pkgdesc="MCP server for interacting with the Caido web proxy"
 arch=('x86_64' 'aarch64')
 url="https://github.com/c0tton-fluff/caido-mcp-server"
@@ -20,14 +20,14 @@ options=('!strip' '!debug')
 
 source=("LICENSE::${url}/raw/v${pkgver}/LICENSE")
 sha256sums=('db89d0093a4aa469265daa9bf217322a621b9955139b0a133ca828f076274f41')
+sha256sums_x86_64=('3ada8154fbeba24b78f8ccc7fe78150363e843474961daf28880cca8252e2e6f')
+sha256sums_aarch64=('dcb2cc1bee077ee5db8e0fd5e8d79b7a1a973f02bfc0ce35633b6016a7a00d8d')
 
 # The $pkgver in each alias is makepkg's local cache key for the download, so a
 # version bump cannot pick up the previous release's binary from a warm cache.
 source_x86_64=("caido-mcp-server-${pkgver}-linux-amd64::${url}/releases/download/v${pkgver}/caido-mcp-server-linux-amd64")
-sha256sums_x86_64=('550b3103a76d4e11ccda0d47c360292cb187e3816446ce84413b3f044fe8f95b')
 
 source_aarch64=("caido-mcp-server-${pkgver}-linux-arm64::${url}/releases/download/v${pkgver}/caido-mcp-server-linux-arm64")
-sha256sums_aarch64=('b939c4bf78e8d874283e96800ad0c5353a466edeab271dbe50b12ad069752fed')
 
 case "${CARCH}" in
     x86_64)  _asset="caido-mcp-server-${pkgver}-linux-amd64" ;;

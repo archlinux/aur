@@ -1,7 +1,7 @@
 pkgbase = caido-mcp-server-bin
 	pkgdesc = MCP server for interacting with the Caido web proxy
-	pkgver = 4.7.0
-	pkgrel = 4
+	pkgver = 4.8.0
+	pkgrel = 1
 	url = https://github.com/c0tton-fluff/caido-mcp-server
 	install = caido-mcp-server-bin.install
 	arch = x86_64
@@ -9,16 +9,16 @@ pkgbase = caido-mcp-server-bin
 	license = MIT
 	optdepends = caido-cli: headless local Caido instance for the MCP server
 	optdepends = xdg-utils: opens the browser automatically when running "caido-mcp-server login"
-	provides = caido-mcp-server=4.7.0
+	provides = caido-mcp-server=4.8.0
 	conflicts = caido-mcp-server
 	options = !strip
 	options = !debug
-	source = LICENSE::https://github.com/c0tton-fluff/caido-mcp-server/raw/v4.7.0/LICENSE
+	source = LICENSE::https://github.com/c0tton-fluff/caido-mcp-server/raw/v4.8.0/LICENSE
 	sha256sums = db89d0093a4aa469265daa9bf217322a621b9955139b0a133ca828f076274f41
-	source_x86_64 = caido-mcp-server-4.7.0-linux-amd64::https://github.com/c0tton-fluff/caido-mcp-server/releases/download/v4.7.0/caido-mcp-server-linux-amd64
+	source_x86_64 = caido-mcp-server-4.8.0-linux-amd64::https://github.com/c0tton-fluff/caido-mcp-server/releases/download/v4.8.0/caido-mcp-server-linux-amd64
 	optdepends_x86_64 = caido-desktop: local Caido instance for the MCP server
-	sha256sums_x86_64 = 550b3103a76d4e11ccda0d47c360292cb187e3816446ce84413b3f044fe8f95b
-	source_aarch64 = caido-mcp-server-4.7.0-linux-arm64::https://github.com/c0tton-fluff/caido-mcp-server/releases/download/v4.7.0/caido-mcp-server-linux-arm64
-	sha256sums_aarch64 = b939c4bf78e8d874283e96800ad0c5353a466edeab271dbe50b12ad069752fed
+	sha256sums_x86_64 = 3ada8154fbeba24b78f8ccc7fe78150363e843474961daf28880cca8252e2e6f
+	source_aarch64 = caido-mcp-server-4.8.0-linux-arm64::https://github.com/c0tton-fluff/caido-mcp-server/releases/download/v4.8.0/caido-mcp-server-linux-arm64
+	sha256sums_aarch64 = dcb2cc1bee077ee5db8e0fd5e8d79b7a1a973f02bfc0ce35633b6016a7a00d8d
 
 pkgname = caido-mcp-server-bin
