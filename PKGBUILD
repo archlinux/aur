@@ -2,7 +2,7 @@
 # Installs the prebuilt latch binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-latch-bin
 _app=latch
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="A Wayland lock screen with a blurred wallpaper, a clock and a quote of the day (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ conflicts=('soroi-latch' 'latch')
 backup=('etc/pam.d/latch')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('5ed97fee96a407e67bf32e4c88b0ec91a334115fcf7b8027bab2936d020619d6')
+sha256sums_x86_64=('bb5e5c6eb2612e739076f90435f98fb534a575dcbca48c735176c538d8be0032')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
