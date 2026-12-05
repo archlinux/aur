@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=openrun-bin
-pkgver=1.2612.31
+pkgver=1.2612.40
 pkgrel=1
 pkgdesc="Deployment platform for internal tools"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.zip::${_dl}/openrun-v${pkgver}-linux-amd64.zip")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.zip::${_dl}/openrun-v${pkgver}-linux-arm64.zip")
-sha256sums_x86_64=('8a99931fc9c538987c8a267cc4482264e552d10ad724240ce927d6c0c7768a82')
-sha256sums_aarch64=('ba903e96749a4d6801ca346a54e1a5d0c62a8128a6ba6f0618db82d10fc2bf05')
+sha256sums_x86_64=('79c983e9a917ed8f258c23051df853c6e083d6d0b7bfd00dcddf4032d13d13ca')
+sha256sums_aarch64=('447e9bb77e82b5a583eff30340a1019693ac2be77dd2d96e8bdf6b308e767d9d')
 
 package() {
   local _dir
