@@ -1,0 +1,14 @@
+pkgbase = librtui
+	pkgdesc = Radxa TUI library - simple Bash API for whiptail-based TUI applications
+	pkgver = 0.2.2
+	pkgrel = 1
+	url = https://github.com/radxa-pkg/librtui
+	arch = any
+	license = GPL-3.0-or-later
+	makedepends = git
+	depends = bash
+	depends = libnewt
+	source = git+https://github.com/radxa-pkg/librtui.git#tag=0.2.2
+	sha256sums = SKIP
+
+pkgname = librtui
