@@ -1,0 +1,17 @@
+pkgbase = gee-bin
+	pkgdesc = Copy stdin to several files and stdout, like tee with extra options
+	pkgver = 1.1.3
+	pkgrel = 1
+	url = https://github.com/hahwul/gee
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = gee
+	conflicts = gee
+	options = !debug
+	source_x86_64 = gee-bin-1.1.3-x86_64.tar.gz::https://github.com/hahwul/gee/releases/download/v1.1.3/gee_1.1.3_linux_amd64.tar.gz
+	sha256sums_x86_64 = 8c3bbce661bd413b5faf3673164591e1fb50352b9275e9dcf4b30ca89e6c2b94
+	source_aarch64 = gee-bin-1.1.3-aarch64.tar.gz::https://github.com/hahwul/gee/releases/download/v1.1.3/gee_1.1.3_linux_arm64.tar.gz
+	sha256sums_aarch64 = 97766f01c0afeb5b43775e6b764f28e62a0e999476bf22841e2b992f2900bf44
+
+pkgname = gee-bin
