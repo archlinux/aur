@@ -159,10 +159,6 @@ build() {
     cargo build --release --locked --bin rosecd --bin rosec --bin rosec-prompt --bin rosec-pam-unlock
 
     make -C contrib/pam
-
-    cd "${srcdir}/${pkgname}"
-    python contrib/package-protonpass.py --version "${pkgver}" \
-        --output "${srcdir}/protonpass-materials" --notices-only
 }
 
 check() {
@@ -227,9 +223,7 @@ package() {
         "${pkgdir}/usr/lib/rosec/providers/rosec_protonpass.wasm"
     install -Dm644 rosec-protonpass/rosec_protonpass.wasm.policy.toml \
         "${pkgdir}/usr/lib/rosec/providers/rosec_protonpass.wasm.policy.toml"
-    install -dm755 "${pkgdir}/usr/share/licenses/${pkgname}/protonpass"
-    cp -r "${srcdir}/protonpass-materials/notices/." \
-        "${pkgdir}/usr/share/licenses/${pkgname}/protonpass/"
+    python contrib/protonpass-notices.py "${pkgdir}/usr/share/licenses/${pkgname}/protonpass"
 
     # Service activation files are generated at runtime by `rosec enable`
     # with the correct binary paths — no static copies shipped.
