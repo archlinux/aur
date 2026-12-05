@@ -1,6 +1,6 @@
 # Maintainer: Matthias Braun <me@matthiasbraun.eu>
 pkgname=way-magnitator-bin
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Magnifies the screen area around the mouse cursor on Sway and other wlroots-based Wayland compositors"
 arch=(x86_64)
@@ -22,9 +22,9 @@ source=(
     "LICENSE-${pkgver}::https://gitlab.com/bullbytes/way-magnitator/-/raw/v${pkgver}/LICENSE"
     "way-magnitator-${pkgver}.1::https://gitlab.com/bullbytes/way-magnitator/-/raw/v${pkgver}/man/way-magnitator.1"
 )
-b2sums=('7c27353daf9ca6835aa899e02858f1051826d19cc2c44fe8e8c67173b87d8180fb1e7cab5670a0fb05d929f39f14caaeb004975319747947087328fb59dd0618'
+b2sums=('72d9f85fe2b146a0f88ea224e07dc3154d304ecbe476c4e94780f78f76fedcc0fd310e2b2b521c2c8a2651596c57cada3bbdbd260639e4e6d857e54ca8fab44e'
         'b6829320f725e3e45c4807ef5deb4738a691fb3ab146d8531b81fdbccd8376a826c8ec76165985cdf37d534f68e395652c96841ba7636c4bd34c49b7c7b3a9ec'
-        '2c39638abd5cb50ed360119a21487cdbb60e1d99b14b0d382fcf290bb3bf9dc29b3560af09ec1de2a4348b19ad94113c1f5ac95b783ce0f06a2720e14557ef4e')
+        'f09a18831e33bbdb70cf8c52671e265d2ab93880121daf79851ff3e55e0c9a6e7ee7a77088adffbac9428dbc5456b047e6558523dbecffbd2e7c7e38a74342cc')
 
 package() {
     install -Dm755 "way-magnitator-${pkgver}-x86_64" "$pkgdir/usr/bin/way-magnitator"
