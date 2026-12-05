@@ -1,14 +1,14 @@
 # Maintainer: Fabien LEFEBVRE <contact@d1ceward.com>
 
 pkgname=procfile-util
-pkgver=0.20.9
+pkgver=0.21.0
 pkgrel=1
 pkgdesc='A tool for interacting with Procfiles'
 arch=('x86_64')
 url='https://github.com/dokku/procfile-util'
 license=('MIT')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('bb5ea9d0c900711cc4daf8a7478b9610cdbbb7f71f2abfa939e4f178667d27db')
+sha256sums=('6c3a2838b059552dcb47e366c80bf90ca9802957ac402801a1c1daf240336ec2')
 makedepends=('go')
 
 build() {
