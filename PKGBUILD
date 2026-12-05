@@ -1,7 +1,7 @@
 # Maintainer: Giosuel <arch@giosuel.ch>
 pkgname=python-networklab
 _name=networklab
-pkgver=26.11
+pkgver=26.12
 pkgrel=1
 pkgdesc='netlab: CLI-based virtual networking lab abstraction layer'
 arch=('any')
@@ -29,7 +29,7 @@ optdepends=(
 
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/${_name}/${_name}-${pkgver}.tar.gz")
 
-sha256sums=('206563b276251c3d327deb591aeefb0b346ebecaec693fe344ec98092d980879')
+sha256sums=('0b8e99f934f81c9365f614d87aebf5c247346bc90b8038337e5d7d142c21749d')
 
 build() {
     cd "${_name}-${pkgver}"

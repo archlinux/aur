@@ -1,6 +1,6 @@
 pkgbase = python-networklab
 	pkgdesc = netlab: CLI-based virtual networking lab abstraction layer
-	pkgver = 26.11
+	pkgver = 26.12
 	pkgrel = 1
 	url = https://netlab.tools
 	arch = any
@@ -23,7 +23,7 @@ pkgbase = python-networklab
 	optdepends = containerlab: run network devices as containers
 	optdepends = python-netmiko: configure devices that use Netmiko
 	optdepends = sshpass: connect to devices with passwords
-	source = https://files.pythonhosted.org/packages/source/n/networklab/networklab-26.11.tar.gz
-	sha256sums = 206563b276251c3d327deb591aeefb0b346ebecaec693fe344ec98092d980879
+	source = https://files.pythonhosted.org/packages/source/n/networklab/networklab-26.12.tar.gz
+	sha256sums = 0b8e99f934f81c9365f614d87aebf5c247346bc90b8038337e5d7d142c21749d
 
 pkgname = python-networklab
