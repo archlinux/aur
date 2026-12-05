@@ -1,8 +1,8 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=ter-music
-pkgver=2.0.0
-pkgrel=5
+pkgver=26.4.1.0
+pkgrel=1
 pkgdesc="This is a music player that can be used in the terminal~"
 arch=($CARCH)
 url="https://github.com/YXZL985/ter-music"
@@ -19,14 +19,13 @@ _pydeps=(
 depends=(
     curl
     dbus
-    glibc
     ffmpeg
     hicolor-icon-theme
     ncurses
     libpng
     libjpeg-turbo
-    libxml2
     sqlite
+    zlib
 # ter-music-server
     impacket
     python
@@ -39,15 +38,16 @@ makedepends=(
     pkgconf
 )
 backup=()
-options=()
+options=(!debug)
 #install=${pkgname}.install
 source=("${pkgname}::git+${url}.git#tag=v${pkgver}")
-sha256sums=('5f27b61792f3c95ec6b7e40852074eb282a9ee75599af149cebb74e2faf5ad0d')
+sha256sums=('9aa5210306b39c7e6142b96261620c7f8ee9dbded3f097269e996aef8681ee98')
 
 prepare() {
     git -C "${srcdir}/${pkgname}" clean -dfx
     cd "${srcdir}/${pkgname}"
-    find . -name "*.c" -o -name "*.h" | xargs sed -i 's|#include <ncursesw/ncurses.h>|#include <ncurses.h>|g' 2>/dev/null || true
+    find . -type f \( -name "*.c" -o -name "*.h" \) -print0 \
+        | xargs -0 -r sed -i 's|#include <ncursesw/\([^>]*\)>|#include <\1>|g'
 }
 
 build() {
