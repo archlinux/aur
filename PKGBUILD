@@ -1,6 +1,6 @@
 # Maintainer: Alex Oleshkevich <alex.oleshkevich@gmail.com>
 pkgname=sqlalchemy-lsp
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc="Language server for SQLAlchemy and Alembic: diagnostics, completion, hover, navigation"
 arch=('x86_64' 'aarch64')
@@ -11,8 +11,8 @@ conflicts=('sqlalchemy-lsp')
 
 source_x86_64=("${pkgname}-linux-x86_64::${url}/releases/download/v${pkgver}/sqlalchemy-lsp-linux-x86_64")
 source_aarch64=("${pkgname}-linux-aarch64::${url}/releases/download/v${pkgver}/sqlalchemy-lsp-linux-aarch64")
-sha256sums_x86_64=('e741a0e63342876618b4f6f9470c7c0dfe263cf1b09703f8c82413188e104581')
-sha256sums_aarch64=('66aa1bd43c6182a4c7524a583f38d8a42724c6b0ec645716269da731f02976d6')
+sha256sums_x86_64=('e0676db9992f3f3fd6b4f84143177b4b88b9ca62ced7164f13832e1889fd8354')
+sha256sums_aarch64=('c9d25e83d8a0dd88c728d8d3034c0cbb3c313de6aa999cf2551f59736c5a7eff')
 
 package() {
     case "$CARCH" in
