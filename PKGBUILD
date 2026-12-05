@@ -2,7 +2,7 @@
 
 pkgname=slskd
 pkgver=0.26.2
-pkgrel=3
+pkgrel=4
 pkgdesc='A modern client-server application for the Soulseek file sharing network'
 url='https://github.com/slskd/slskd'
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -82,8 +82,8 @@ EOF
 		cp -a config/. "$pkgdir/usr/share/slskd"
 	fi
 
-	install -d "$pkgdir/etc/slskd/"
 	install -Dm644 "$srcdir/$pkgname-$pkgver/config/slskd.example.yml" "$pkgdir/etc/slskd/slskd.yml"
+	install -Dm644 "$srcdir/$pkgname-$pkgver/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 
 	install -Dm644 "$srcdir/slskd.service" "$pkgdir/usr/lib/systemd/system/slskd.service"
 	install -Dm644 "$srcdir/slskd@.service" "$pkgdir/usr/lib/systemd/system/slskd@.service"
