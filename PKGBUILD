@@ -28,7 +28,7 @@ _harness=0.2.0-beta.16
 # 载荷声明的 Node 版本；官方 deb 运行时尚未跟上时用它替换运行时 node。
 _nodever=22.23.4
 pkgver=${_pkgver}_${_build}
-pkgrel=1
+pkgrel=2
 pkgdesc="腾讯云代码助手推出的 AI Agent 办公工具"
 arch=('x86_64' 'aarch64')
 url="https://www.workbuddy.cn/app"
@@ -97,7 +97,7 @@ noextract=(
 sha256sums=(
   '66575261903954ffac5e7b0f7e3c331c4cfcd266e81bb825e7af1ff264131c1a'  # port.sh
   'ca8662605d323ad64d32fe90a907fa5803eed0e02687c14e7262c4ad467f51dc'  # asar.cjs
-  'ff5bf13b8a9bdecd3113988b2b908a454d9bf6d8dbd074eff4128f696b875588'  # patch.cjs
+  'ef449e419c330ddea5f0f288df65d62f84f019b21b3ce1e6dae45809d54f9c8f'  # patch.cjs
   '08679e5b3425f9d60ba1a27e4478845293aba0722cdd0c33b604be35c79d026a'  # verify-native.cjs
   'b84bfec17cf7eb6478567b292e907faf454327a0509f6993996e5aaa87eda119'  # WorkBuddy.desktop
   '7bb2f875b641770db3918eca62831398ef5328ce516f3dce37b899cfcf8e2054'
@@ -193,17 +193,12 @@ export CHROME_DESKTOP='workbuddy.desktop'
 export ELECTRON_FORCE_IS_PACKAGED=1
 
 # Wayland 下 Electron 注册全局快捷键会走 XDG GlobalShortcuts portal，GNOME 会
-# 弹出 "Add Keyboard Shortcuts" 授权窗。shortcut-state.json 里的空 accelerator
-# 表示「不注册该快捷键」，首次启动前写入可避免每次打开都弹窗；用户仍可在
-# “设置 → 快捷键”里自行指定（保存后会覆盖本文件）。X11 不触发该门户，
-# 保留上游默认的全局快捷键。
+# 弹 "Add Keyboard Shortcuts" 授权窗。app 启动时会无条件注册默认的 Shift+Alt+W，
+# 仅靠 shortcut-state.json 预置空值不生效（该文件会被 app 重新写成默认值）。
+# 这里导出环境变量，由 patch.cjs 在 register() 里跳过「仍为默认值」的注册；
+# 用户在“设置 → 快捷键”里自定义过的值仍然照常注册。X11 不设置，行为不变。
 if [ "${XDG_SESSION_TYPE:-}" = wayland ] || [ -n "${WAYLAND_DISPLAY:-}" ]; then
-  STATE_DIR="${WORKBUDDY_USER_DATA_DIR:-${WORKBUDDY_CONFIG_DIR:-${CODEBUDDY_CONFIG_DIR:-$HOME/.workbuddy}}/app}"
-  STATE_FILE="$STATE_DIR/shortcut-state.json"
-  if [ ! -f "$STATE_FILE" ]; then
-    mkdir -p "$STATE_DIR" &&
-      printf '%s\n' '{"version":1,"toggleWindowAccelerator":""}' >"$STATE_FILE" || true
-  fi
+  export WORKBUDDY_WAYLAND_NO_DEFAULT_SHORTCUT=1
 fi
 
 # 与 intl 移植版保持一致：Windows payload 跑在官方 deb 的 Electron 上，需要
