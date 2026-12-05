@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=tradingagents-bin
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc="TradingAgents: Towards Agentic Finance Research"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/TauricR
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/tradingagents-linux-x64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/tradingagents-linux-arm64")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('6bf8f17a4fa02c74358c2943756038f840044c025a68329075c07497bae32717')
-sha256sums_aarch64=('e2d77efb02c718f03a2007d35a469521bc569a5e31fab1c6938538aba94de30c')
+sha256sums_x86_64=('24e589a01d049377fa03a49e20850a9eaf576606e488d942b71949797c321f9f')
+sha256sums_aarch64=('631d77f8e9e7d14746b81f70f98a29a9a7357bdd624104a0c4387811248181c9')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/tradingagents"
