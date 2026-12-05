@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=formualizer-bin
-pkgver=0.16.0
+pkgver=0.17.0
 pkgrel=1
 pkgdesc="Embeddable spreadsheet engine that parses and evaluates Excel workbooks"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/formualizer-cli-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/formualizer-cli-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('bfc95aedec8ef729519d2a3470e88798f7f1b7096ba494ddcd81911322d83f32')
-sha256sums_aarch64=('899470c60848fe3de096a064a263adcedd03a25fed66f7cb3aa551f4653ae748')
+sha256sums_x86_64=('dfc47050028aea9b8849d2cd89acd84db5579fac4981d7570b136b576c5b6fc3')
+sha256sums_aarch64=('03dbd9a06d7fa52e389600ab7c665537726e01606d1e613c8d84fbcf378cf61e')
 
 package() {
   local _dir
