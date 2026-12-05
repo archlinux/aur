@@ -2,8 +2,8 @@
 
 pkgname=llama-prism-cuda-git
 pkgrel=1
-pkgver="0.0.0_b12128_d7b2896"
-_tag="prism-b10831-9d9efea"
+pkgver="0.0.0_b12303_ba8becb"
+_tag="prism-b12303-ba8becb"
 pkgdesc='PrismML fork of llama.cpp with Ternary Bonsai models support. Build from sources with CUDA.'
 arch=(x86_64)
 url=https://github.com/PrismML-Eng/llama.cpp
