@@ -1,0 +1,21 @@
+pkgbase = lan-orangutan-bin
+	pkgdesc = Self-hosted LAN device discovery tool with a web dashboard
+	pkgver = 4.0.0
+	pkgrel = 1
+	url = https://github.com/291-group/lan-orangutan
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	provides = lan-orangutan
+	conflicts = lan-orangutan
+	options = !strip
+	options = !debug
+	source = lan-orangutan-4.0.0-LICENSE::https://raw.githubusercontent.com/291-group/lan-orangutan/v4.0.0/LICENSE
+	sha256sums = 4ad1f3d8656e8cf8c4c708f1777a8266abc33933e44ad734f3f8ffbeac2749bd
+	source_x86_64 = lan-orangutan-4.0.0-x86_64.tar.gz::https://github.com/291-group/lan-orangutan/releases/download/v4.0.0/orangutan-linux-amd64.tar.gz
+	sha256sums_x86_64 = 7e727d223b3e9cb253d488999c064905f7c1cc2fbd3142bbd48aefc8bce533bf
+	source_aarch64 = lan-orangutan-4.0.0-aarch64.tar.gz::https://github.com/291-group/lan-orangutan/releases/download/v4.0.0/orangutan-linux-arm64.tar.gz
+	sha256sums_aarch64 = 3d3e3b0e7039c9863f68ff65d858b730d80eccf5aaa092a79cc9aed49d5642fe
+
+pkgname = lan-orangutan-bin
