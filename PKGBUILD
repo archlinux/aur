@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=jdk-openjdk-ea
-pkgver=28+26
+pkgver=29+1
 pkgrel=1
 _major=${pkgver%%+*}
 pkgdesc="OpenJDK ${_major} early access build, compiled from the openjdk/jdk sources"
@@ -11,7 +11,7 @@ license=('LicenseRef-Java')
 depends=('java-runtime-common>=3' 'java-environment-common=3' 'ca-certificates-utils'
          'alsa-lib' 'freetype2' 'giflib' 'glibc' 'harfbuzz' 'lcms2' 'libgcc' 'libjpeg-turbo'
          'libpng' 'libstdc++' 'libx11' 'libxext' 'libxi' 'libxrender' 'libxtst' 'zlib')
-# The build accepts a boot JDK of the previous or the same major
+# The lowest of DEFAULT_ACCEPTABLE_BOOT_VERSIONS in make/conf/version-numbers.conf
 makedepends=('java-environment>=27' 'bash' 'cpio' 'libcups' 'libxrandr' 'libxt' 'pandoc'
              'unzip' 'zip')
 optdepends=('gtk3: GTK look and feel'
@@ -43,7 +43,7 @@ source=("${pkgname}-${pkgver}.tar.gz::https://github.com/openjdk/jdk/archive/ref
         'java.desktop'
         'jconsole.desktop'
         'jshell.desktop')
-sha256sums=('d1f7741fe8dbc0066194b7d41f0ab57b1b8f0a3476a899e125799821e6adbfcd'
+sha256sums=('8f5e23ebac32217b14924ec04e44a43d7eec483c19c70ad49ca77369fbaca2d0'
             '3682e4ff646bf279b111fd9ae6565fdc7bb6fc01fe6adf19cb9dd0c0899c9fe5'
             'cd3bcb8acec426d4194021ebfe0830c5712eaa2c0910bc3dd3fccc3acf0c639b'
             '4ef04dd2b586c17734d0dc82c59ae0bf08e67b0a8d58fa7e1bb144fc8e7143f8')
