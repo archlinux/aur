@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Sozoro
+GenericName=Agentic Development Environment
+Comment=Drive Codex, Claude and Antigravity on your own machine from your phone
+Exec=ccpocket
+Icon=sozoro
+StartupWMClass=com.k9i.ccpocket
+Terminal=false
+Categories=Development;
+Keywords=ccpocket;claude;codex;antigravity;ai;agent;
