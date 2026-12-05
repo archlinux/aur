@@ -1,0 +1,4 @@
+[gtkmathview]
+source = "regex"
+url = "http://helm.cs.unibo.it/mml-widget/sources/"
+regex = 'gtkmathview-([0-9.]+)\.tar\.gz'
