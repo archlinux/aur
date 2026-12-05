@@ -1,0 +1,23 @@
+pkgbase = snowhush-git
+	pkgdesc = Snow on your Wayland desktop, in KDE Plasma, Hyprland, Sway or niri: it settles on windows and parts around the cursor
+	pkgver = 0.14.0.r0.g38ef298
+	pkgrel = 1
+	url = https://github.com/mbezruchko/Snowhush
+	arch = x86_64
+	arch = aarch64
+	license = PolyForm-Noncommercial-1.0.0
+	makedepends = cargo
+	makedepends = git
+	depends = libglvnd
+	depends = wayland
+	depends = libgcc
+	depends = glibc
+	depends = hicolor-icon-theme
+	provides = snowhush
+	conflicts = snowhush
+	conflicts = snowhush-bin
+	options = !lto
+	source = snowhush::git+https://github.com/mbezruchko/Snowhush.git
+	sha256sums = SKIP
+
+pkgname = snowhush-git
