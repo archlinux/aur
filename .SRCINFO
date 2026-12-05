@@ -1,6 +1,6 @@
 pkgbase = agent-vm-bin
 	pkgdesc = Run AI agents in safe VMs scoped to a local folder
-	pkgver = 0.3.1
+	pkgver = 0.3.2
 	pkgrel = 1
 	url = https://github.com/sylvinus/agent-vm
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = agent-vm-bin
 	provides = agent-vm
 	conflicts = agent-vm
 	options = !debug
-	source_x86_64 = agent-vm-bin-0.3.1-x86_64.tar.gz::https://github.com/sylvinus/agent-vm/releases/download/v0.3.1/agent-vm-0.3.1-linux-amd64.tar.gz
-	sha256sums_x86_64 = a20e5d7cf5989fd7ad4559159e09fb55ada4a7fab8564b0334ecca4ed9110d3b
-	source_aarch64 = agent-vm-bin-0.3.1-aarch64.tar.gz::https://github.com/sylvinus/agent-vm/releases/download/v0.3.1/agent-vm-0.3.1-linux-arm64.tar.gz
-	sha256sums_aarch64 = c032a705941c77055ef01f5eefaf083f89343d31ea5f166919a338f2ddf40c94
+	source_x86_64 = agent-vm-bin-0.3.2-x86_64.tar.gz::https://github.com/sylvinus/agent-vm/releases/download/v0.3.2/agent-vm-0.3.2-linux-amd64.tar.gz
+	sha256sums_x86_64 = 83fccb347d3176ebbe524fe9487d279ea32ba112f510fd5824e663a06b23a618
+	source_aarch64 = agent-vm-bin-0.3.2-aarch64.tar.gz::https://github.com/sylvinus/agent-vm/releases/download/v0.3.2/agent-vm-0.3.2-linux-arm64.tar.gz
+	sha256sums_aarch64 = 445597edfaf48faf511ceb6e196a19f9835374a0542cef8666b17a14f058c869
 
 pkgname = agent-vm-bin
