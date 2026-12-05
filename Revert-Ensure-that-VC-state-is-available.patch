@@ -1,0 +1,27 @@
+From 99df329f6826df6410c57b8a5e71d16d00af0c88 Mon Sep 17 00:00:00 2001
+From: Jason Edson <jaysonedson@gmail.com>
+Date: Wed, 2 Dec 2026 17:49:14 -0800
+Subject: [PATCH] Revert "Ensure that VC state is available in single-file open
+ cases (#486)"
+
+This reverts commit 097f18f735808994b4047f974700b2615343d745.
+---
+ meld/meldwindow.py | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/meld/meldwindow.py b/meld/meldwindow.py
+index 5b235431..a8ad0861 100644
+--- a/meld/meldwindow.py
++++ b/meld/meldwindow.py
+@@ -476,8 +476,6 @@ class MeldWindow(Adw.ApplicationWindow):
+         self.scheduler.add_scheduler(doc.scheduler)
+         path = gfile.get_path()
+         doc.set_location(path)
+-        # Ensure that we have the correct state for the file we're opening
+-        doc.vc.refresh_vc_state()
+         doc.create_diff_signal.connect(
+             lambda obj, arg, kwargs: self.append_diff(arg, **kwargs)
+         )
+--
+2.56.1
+
