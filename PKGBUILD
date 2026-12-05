@@ -2,7 +2,7 @@
 # Builds tailor from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-tailor
 _app=tailor
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="Settings and appearance hub for Hyprland: themes, fonts, cursor, keyboard, touchpad, brightness, night light and default apps"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ optdepends=('hyprsunset: night light' 'qt6ct: Qt apps follow the Qt settings' 'k
 makedepends=('cargo')
 conflicts=('tailor')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('2a2ce79f31ec77f140aac8dbf55103807b0d92c9225e9ed8be44915401523985')
+sha256sums=('80b669bffec557740fa843a22916cc02c146803036216f87618d774deac62d66')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
