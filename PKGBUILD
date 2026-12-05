@@ -7,7 +7,7 @@
 # Regenerate the generated blocks: python3 packaging/gen-deps.py --update
 
 pkgname=nyxuri-git
-pkgver=4.0.0.alpha.2.r108.ge03c449
+pkgver=4.0.0.alpha.2.r289.gd5a2562
 pkgrel=1
 pkgdesc="Material You desktop suite — atomic deploy engine, plugin blueprints and Nyxuri Shell"
 arch=('any')
@@ -64,6 +64,7 @@ optdepends=(
   'noto-fonts-cjk: session toolchain'
   'qt6-imageformats: session toolchain'
   'cliphist: session toolchain'
+  'python-textual: interactive TUI panel'
   'quickshell: Nyxuri Shell runtime'
   'qt6-5compat: Nyxuri Shell visual effects'
 )
@@ -94,7 +95,6 @@ package() {
     # and never reaches the build environment).
     rm -rf "$pkgdir/usr/share/nyxuri/shell/scripts/dev" \
            "$pkgdir/usr/share/nyxuri/shell/AGENTS.md" \
-           "$pkgdir/usr/share/nyxuri/shell/ROADMAP.md" \
            "$pkgdir/usr/share/nyxuri/shell/README.md"
 
     # .system-install marker → run_mode="system" (§5.2). Must exist before the

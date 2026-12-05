@@ -1,6 +1,6 @@
 pkgbase = nyxuri-git
 	pkgdesc = Material You desktop suite — atomic deploy engine, plugin blueprints and Nyxuri Shell
-	pkgver = 4.0.0.alpha.2.r108.ge03c449
+	pkgver = 4.0.0.alpha.2.r289.gd5a2562
 	pkgrel = 1
 	url = https://github.com/ech678/Nyxuri
 	install = nyxuri-git.install
@@ -43,6 +43,7 @@ pkgbase = nyxuri-git
 	optdepends = noto-fonts-cjk: session toolchain
 	optdepends = qt6-imageformats: session toolchain
 	optdepends = cliphist: session toolchain
+	optdepends = python-textual: interactive TUI panel
 	optdepends = quickshell: Nyxuri Shell runtime
 	optdepends = qt6-5compat: Nyxuri Shell visual effects
 	provides = nyxuri

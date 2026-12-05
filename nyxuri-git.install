@@ -4,9 +4,9 @@
 
 post_install() {
     echo "nyxuri-git: engine runs in system package mode (pacman manages updates)."
-    echo "  Deploy plugins: nyxuri install full   (or: nyxuri on <plugin>)"
-    echo "  Health check:   nyxuri doctor"
-    echo "  Nyxuri Shell:   /usr/bin/nyxuri-shell  (quickshell is an optional dep)"
+    echo "  Panel:          nyxuri                (bare = TUI; deploy, update, doctor inside)"
+    echo "  Quick deploy:   nyxuri install full   (or per plugin: nyxuri on <plugin>)"
+    echo "  Nyxuri Shell:   /usr/bin/nyxuri-shell (quickshell is an optional dep)"
 }
 
 post_upgrade() {
