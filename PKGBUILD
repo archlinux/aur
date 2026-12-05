@@ -1,4 +1,4 @@
-# Maintainer: n0yd <deehark87@gmail.com>
+# Maintainer: n0yd <deehark87 at gmail dot com>
 pkgname=windwakerhd-bin
 _pkgname=wind-waker-hd
 pkgver=0.5.3
