@@ -2,7 +2,7 @@
 # Maintainer: Nicholas W. Heyer <nick at heyer dot app>
 
 pkgname='icebath-bin'
-pkgver=2.0.5
+pkgver=2.0.6
 pkgrel=1
 pkgdesc='A tiling agentic harness and netrunner toolkit'
 url='https://icebath.app'
@@ -13,10 +13,10 @@ conflicts=('icebath')
 depends=('glibc' 'ca-certificates')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/nickheyer/icebath/releases/download/v${pkgver}/icebath_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('08c4fb421f552fc6af2fb57fd045241a9078a8f5e4d43cef2f83cb877b75846e')
+sha256sums_aarch64=('33d300fa49d5282d3f17de192caaf47c70b97e22926a368048e7fffeffeea935')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/nickheyer/icebath/releases/download/v${pkgver}/icebath_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('56450274c3bb48d9bd5a7766c88557a4c8cee95e553d7fc2b008deaa0f722cef')
+sha256sums_x86_64=('312a9c38ed5a024b0c730361bcac73ab7b9ff2c4764b9c6448f2f0c0f10668ce')
 
 package() {
   install -Dm755 ./icebath "${pkgdir}/usr/lib/icebath/icebath"
