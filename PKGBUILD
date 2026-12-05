@@ -1,7 +1,7 @@
 # Maintainer: Firstpick <firstpick1992 at proton dot me>
 
 pkgname=sync-agent-skills
-pkgver=0.5.3.r90.gaef1a0e
+pkgver=0.5.3.r93.g27e710f
 pkgrel=1
 pkgdesc='Desktop GUI for sharing unchanged Agent Skills and supported native settings'
 arch=('any')
@@ -25,8 +25,8 @@ provides=("skill-manager=$pkgver" "omarchy-skill-manager=$pkgver")
 conflicts=('skill-manager' 'omarchy-skill-manager')
 # The portable desktop candidate is newer than the Omarchy-only v0.5.3 tag.
 # Keep this fixed source until upstream publishes a new portable release.
-source=("$pkgname::git+$url.git#commit=aef1a0e230e1a4ddd9d92bf12753ef159e155b1b")
-sha256sums=('6f659366896bf7f939e1b4ea2e83956c0ef22c1d77c2e6b06f344d3b24fdd117')
+source=("$pkgname::git+$url.git#commit=27e710f6018457bbe2f1d02675292fa0e2aa01f1")
+sha256sums=('066dcd2bfe0d9f399c860905c6fc3c7e8dad134199cccab6ab4cae9568332dad')
 
 build() {
     cd "$pkgname" || return

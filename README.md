@@ -12,8 +12,7 @@ reports version `0.5.3`.
 
 ## Install
 
-After the pinned commit is available from the public upstream repository,
-install `base-devel`, enter this directory and run:
+Install `base-devel`, clone the AUR repository, enter this directory and run:
 
 ```bash
 makepkg --syncdeps --install
@@ -52,11 +51,10 @@ upstream trusted inputs `SKILL_MANAGER_TEST_PI_UTILS`,
 `SKILL_MANAGER_TEST_SETUP_SKILLS`; upstream reports skips when they are absent.
 These test packages are never installed or discovered automatically.
 
-The parent `aur-packages` repository intentionally ignores package working
-directories. This directory is a separate Git repository. No AUR upload, upstream
-push or host installation is part of package preparation. An unpublished pinned
-commit must become publicly reachable before submission. Local validation uses
-a mirror of that exact commit with the unchanged recipe and checksum checks.
+This directory is a separate Git repository on branch `master`, as required
+for AUR submission. Publish the upstream commit first, then build from its public
+Git URL with checksum checks enabled before pushing the recipe to AUR. Keep
+upstream history intact: squash merges can make the revision count regress.
 
 When changing the commit, update the version and checksum, build and inspect the
 package, then regenerate metadata:
@@ -74,21 +72,23 @@ are under `/usr/share/doc/arch-wiki/html/en/`. Dependency declarations and fixed
 Git-source checksums also follow the installed makepkg handler and upstream
 `pyproject.toml`.
 
-### Prepared candidate
+### Source and acceptance evidence
 
-Verified locally on 2026-12-06 from source
-`aef1a0e230e1a4ddd9d92bf12753ef159e155b1b`:
+Pinned source: `27e710f6018457bbe2f1d02675292fa0e2aa01f1`
+Package version: `0.5.3.r93.g27e710f-1`
 
-- Fixed source checksum and generated `.SRCINFO` matched.
-- Full makepkg build passed 652 tests in 163.701 seconds, with zero skips using
-  the trusted test inputs. Release validation, recipe lint and REUSE checks passed.
-- The packaged launcher opened the app offscreen from isolated staging outside
-  the checkout. The desktop entry, icon, Python module and GUI title matched.
-- Fresh independent Sol review found no rename or recipe defects.
+The application passed 653 checks with zero skips using the trusted package
+inputs. Its Python 3.11 core profile also passed, with optional GUI and package
+checks covered by the full host run. The pinned commit adds publication-sequence
+documentation to the tested application tree; the release checks passed again.
+
+The portable desktop was verified in an Arch/KDE Plasma Wayland VM. Actual
+Omarchy Quattro imports and Quickshell panel/helper lifecycle were verified
+under isolated headless labwc, including malformed output, EOF and helper restart.
+This does not establish full Hyprland-session acceptance or universal client
+support. The upstream acceptance documents describe the remaining limits.
 
 Namcap cannot resolve the generated Python entrypoint's dotted function name or
-detect every Qt runtime dependency statically. The packaged module and actual
-launcher were verified; SVG and Wayland dependencies remain declared. Native
-Omarchy lifecycle remains unverified on this host.
-
-This is a prepared local package, not an AUR publication or system installation.
+detect every Qt runtime dependency statically. Earlier package assembly checks
+verified the actual launcher and module; SVG and Wayland dependencies remain
+declared. Final public-source package assembly is a publication gate.
