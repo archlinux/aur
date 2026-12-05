@@ -2,7 +2,7 @@
 
 pkgname=magnolia-qda
 _name=Magnolia
-pkgver=1.8.1
+pkgver=2.3.1
 _electron=electron39 # this is not what is used by upstream, but rather the nearest one in extra repo
 pkgrel=1
 pkgdesc="Free and open-source qualitative data analysis software."
@@ -34,7 +34,7 @@ source=(
   "${pkgname}-${pkgver}.zip::${url}/archive/refs/tags/v${pkgver}.zip"
   "${pkgname}.desktop"
 )
-sha256sums=('df72b402c92c58e371eda0e68bd067b94641f7f99885cdecc9883b3d79c07973'
+sha256sums=('f5f932e41bd7027b47eb02043ae33ec530cdc39041dd2f7ac6f9acaed0fd66b7'
             'ae872917b09c435709d674cf1b66deff859cad2b8401240acdc1af2218917137')
 
 build() {

@@ -1,6 +1,6 @@
 pkgbase = magnolia-qda
 	pkgdesc = Free and open-source qualitative data analysis software.
-	pkgver = 1.8.1
+	pkgver = 2.3.1
 	pkgrel = 1
 	url = https://github.com/caledavis/Magnolia
 	arch = x86_64
@@ -23,9 +23,9 @@ pkgbase = magnolia-qda
 	depends = xdg-utils
 	options = !debug
 	options = !strip
-	source = magnolia-qda-1.8.1.zip::https://github.com/caledavis/Magnolia/archive/refs/tags/v1.8.1.zip
+	source = magnolia-qda-2.3.1.zip::https://github.com/caledavis/Magnolia/archive/refs/tags/v2.3.1.zip
 	source = magnolia-qda.desktop
-	sha256sums = df72b402c92c58e371eda0e68bd067b94641f7f99885cdecc9883b3d79c07973
+	sha256sums = f5f932e41bd7027b47eb02043ae33ec530cdc39041dd2f7ac6f9acaed0fd66b7
 	sha256sums = ae872917b09c435709d674cf1b66deff859cad2b8401240acdc1af2218917137
 
 pkgname = magnolia-qda
