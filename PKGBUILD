@@ -1,7 +1,7 @@
 # Maintainer: Jürg Rechsteiner <info@computer-experte.ch>    # TODO: eintragen
 pkgname=orphan-detector
-pkgver=1.8.2
-pkgrel=5
+pkgver=1.8.3
+pkgrel=1
 pkgdesc='Finds leftover folders of uninstalled programs in the home directory (PyQt6 GUI)'
 arch=('any')
 url='https://github.com/wergosam/orphan-detector'    # TODO: GitHub-Benutzer eintragen
@@ -12,7 +12,7 @@ optdepends=(
   'snapd: detect leftover data of Snap apps'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('cde91e7bd0230b1b195072cb7e6b44dd190d5d1c5c9a97d5997dc77a0aae450a')
+sha256sums=('2f54671b7f56b4cae2aa84c89d1c778155d2bcad510ecd835f5bafab2197f3b8')
 
 check() {
   cd "$pkgname-$pkgver"
