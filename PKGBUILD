@@ -2,8 +2,8 @@
 # Contributor: Julie Shapiro <jshapiro at nvidia dot com>
 
 pkgname=p4
-_version=2026.1
-pkgver=2026.1.3141402
+_version=2026.2
+pkgver=2026.2.3151160
 pkgrel=1
 
 pkgdesc="Perforce's Helix command-line client"
@@ -21,7 +21,7 @@ source=(LICENSE
 
 
 b2sums=('17cc2778ca5c75b84b1dd210e5fdc06366e3019da86c9eb2039f285f807a4bf9dfeaa2d3d8040810e5eb0c8738caad1fa4af15985040b3e132f1d7f9a0fc0da6'
-        'ac78b08bc5aae159558309cbbd50aa60c4dbcff2f96e67840f80606cdf942d161820cfd80cb8242d7f18d256b9e2495848ab300636d85abddbd83cfaee73324b')
+        'b748c7f25f9011586049aab6ccf65ca8db33747733004a7aef34685dd80e6588c5ed40030830c0968ff480355486bc34879616eec0dd7ba4b7a754dfa854696d')
 
 # Perforce Software (Package Signing) <support+packaging@perforce.com>
 validpgpkeys=('7123CB760FF18869'
