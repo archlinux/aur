@@ -6,8 +6,8 @@
 
 pkgdesc='A simple VTE-based terminal'
 pkgname=termite
-pkgver=16.16
-pkgrel=2
+pkgver=16.17
+pkgrel=1
 url=https://github.com/barbuk/termite
 license=(LGPL-2.1-only)
 depends=(gtk3 pcre2 gnutls vte-common)
@@ -16,7 +16,7 @@ arch=(x86_64)
 backup=(etc/xdg/termite/config)
 validpgpkeys=(9F59A49568EE372AF17E5452B6D01F84A7519939)
 source=("$url/releases/download/v$pkgver/$pkgname-v$pkgver.tar.zst")
-sha256sums=('d91226c52533b240cb395e961cb8985867c8b01afe361327d8dc163502108c3c')
+sha256sums=('026db619d4cce5d22e691a31c86d77b51cd89a2cbdfe11f55a6bb7030b378ab2')
 
 build () {
 	arch-meson _build . "-Dvte:_systemd=${USE_SYSTEMD:-true}"
