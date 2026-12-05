@@ -2,7 +2,7 @@
 # Adapted from zellij-git https://aur.archlinux.org/packages/zellij-git
 pkgname=borgtui-git
 _pkgname=borgtui
-pkgver=r196.f58cc89
+pkgver=r200.9c4d88c
 _pkgver=0.5.0
 pkgrel=1
 epoch=
