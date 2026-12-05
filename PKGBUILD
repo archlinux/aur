@@ -1,3 +1,4 @@
+# Maintainer: n0yd <deehark87@gmail.com>
 pkgname=nhl-hitz-pro-bin
 pkgver=1.1.2
 pkgrel=1
