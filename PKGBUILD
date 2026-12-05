@@ -3,8 +3,8 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=waydroid-helper-bin
-pkgver=0.2.9
-pkgrel=3
+pkgver=0.3.1
+pkgrel=1
 pkgdesc="GUI application for Waydroid configuration and extension installation (upstream AppImage)"
 arch=('x86_64')
 url="https://github.com/waydroid-helper/waydroid-helper"
@@ -19,7 +19,7 @@ conflicts=('waydroid-helper')
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.AppImage::${url}/releases/download/v${pkgver}/waydroid-helper-${pkgver}-x86_64.AppImage")
 noextract=("${pkgname}-${pkgver}.AppImage")
-sha256sums=('4e477a02f7fb52e879aec3ab582995ccb3d2003dce24d9e3e71ea7576b12ac33')
+sha256sums=('eef01dbd3bea65480b6c5b0d5b4c4c52702a96e558a6b5cf68f2ab4d3ce2b447')
 
 prepare() {
   chmod +x "$srcdir/${pkgname}-${pkgver}.AppImage"
