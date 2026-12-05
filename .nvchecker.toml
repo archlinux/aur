@@ -1,0 +1,6 @@
+# SourceForge has no nvchecker source type -- regex over the project's RSS
+# file listing. Project is "hdrecover", not necessarily the package name.
+[hdrecover]
+source = "regex"
+url = "https://sourceforge.net/projects/hdrecover/rss?path=/"
+regex = 'hdrecover-([0-9.]+)\.tar\.gz'
