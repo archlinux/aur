@@ -2,7 +2,7 @@
 
 _appname=groupfolders
 pkgname=nextcloud-app-groupfolders
-pkgver=23.0.2
+pkgver=23.0.3
 pkgrel=1
 pkgdesc="Admin-configured folders shared by everyone in a group."
 arch=('any')
@@ -12,7 +12,7 @@ makedepends=('npm' 'jq' 'yq' 'rsync')
 source=(
     "${_appname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz"
 )
-sha512sums=('b20f14e89c5e5d59ca8ed9ae052df5c9d47cb2253858271348773753af4db6eefafa95887d29bd848510b65c57e45d46bb61886c4aa1a2806c13037e7c5d9beb')
+sha512sums=('e1826829bafaa791a2d23ee7224cd82ca436a9523d60f979468b897616e8c86f8f728df01d1f2c2b0d4038a08a4bfa2ee8ab16b80b966e47f25973373c385980')
 
 # Boilerplate nextcloud version calculation adopted from other packages
 _get_nextcloud_versions() {
