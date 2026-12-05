@@ -11,7 +11,6 @@ pkgbase = p4lang-bmv2
 	depends = libevent
 	depends = libpcap
 	depends = nanomsg
-	depends = p4lang-pi
 	depends = python
 	depends = python-thrift
 	depends = thrift

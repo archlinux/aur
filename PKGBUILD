@@ -12,7 +12,6 @@ depends=(
     'libevent'
     'libpcap'
     'nanomsg'
-    'p4lang-pi'
     'python'
     'python-thrift'
     'thrift'
@@ -24,7 +23,7 @@ sha512sums=('dee65c7de1c9867dd1a9aec5eb124803c6b9ef605be8b7631b4560069bab23231e5
 build() {
     cd "behavioral-model-$pkgver"
     ./autogen.sh
-    ./configure --prefix=/usr --with-pi
+    ./configure --prefix=/usr
     make
 }
 
