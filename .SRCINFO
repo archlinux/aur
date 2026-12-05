@@ -1,0 +1,19 @@
+pkgbase = decomp-buddy
+	pkgdesc = Point it at a decomp/recomp repo; it sets the PC build up so you only drop in your game (built from source, system Electron)
+	pkgver = 0.38.0
+	pkgrel = 1
+	url = https://github.com/TanookiStudios/decomp-buddy
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	makedepends = npm
+	makedepends = nodejs
+	depends = electron44
+	depends = git
+	optdepends = nodejs: run the bundled cli.js
+	options = !strip
+	options = !debug
+	source = decomp-buddy-0.38.0.tar.gz::https://github.com/TanookiStudios/decomp-buddy/archive/7df5fe150792fe81d933e807d1de56639b35bfb7.tar.gz
+	sha256sums = 3b46ae32ca3ab323e98a8d1c7aa85e5ca98d6e36278903300e458e111125e4cc
+
+pkgname = decomp-buddy
