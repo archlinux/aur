@@ -1,8 +1,8 @@
 pkgbase = udev-notify-bzr
 	pkgdesc = Visual hardware notifications for Linux. (Bazaar version)
 	pkgver = 42
-	pkgrel = 1
-	url = https://launchpad.net/udev-notify
+	pkgrel = 2
+	url = https://github.com/asciiscry3r/udev-notify-bzr.git
 	arch = i686
 	arch = x86_64
 	license = GPL3
@@ -14,7 +14,7 @@ pkgbase = udev-notify-bzr
 	depends = python-dulwich
 	provides = udev-notify-bzr
 	conflicts = udev-notify-bzr
-	source = bzr+lp:~i026e/udev-notify/python3
+	source = git+https://github.com/asciiscry3r/udev-notify-bzr.git
 	sha1sums = SKIP
 
 pkgname = udev-notify-bzr
