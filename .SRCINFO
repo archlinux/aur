@@ -1,0 +1,22 @@
+pkgbase = nash-shell-git
+	pkgdesc = A customizable Unix shell with a native prompt and interactive editing (development version)
+	pkgver = 0.2.0.r26.gadd5194
+	pkgrel = 1
+	url = https://github.com/nihitdev/nash-shell
+	arch = x86_64
+	license = MIT
+	checkdepends = python
+	makedepends = cmake
+	makedepends = git
+	makedepends = tomlplusplus
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = libtomlplusplus.so
+	optdepends = starship: alternative prompt engine
+	provides = nash
+	conflicts = nash
+	source = nash-shell::git+https://github.com/nihitdev/nash-shell.git#branch=main
+	sha256sums = SKIP
+
+pkgname = nash-shell-git
