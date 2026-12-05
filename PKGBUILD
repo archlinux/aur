@@ -1,6 +1,6 @@
 pkgname=wall-it-git
-pkgver=2.1.0.r8.gee186b3
-pkgrel=1
+pkgver=2.1.0.r24.g5f72f74
+pkgrel=5
 pkgdesc="Professional modular wallpaper manager for Wayland and X11 desktops"
 arch=('any')
 url="https://github.com/DiscoCevapi/Wall-IT"
@@ -9,12 +9,14 @@ depends=(
   'python'
   'python-gobject'
   'python-cairo'
-  'gtk4'
+  'gtk4>=4.12'
   'python-pillow'
   'python-numpy'
 )
 optdepends=(
   'awww: wallpaper daemon backend used by start-wall-it'
+  'gtk4-layer-shell: Wayland weather animation surfaces'
+  'python-moderngl>=5.10: GPU weather animations'
   'matugen: Material You color generation'
   'keyd: global keybind helper integration'
   'feh: X11/Openbox wallpaper setter (recommended for X11)'
@@ -24,8 +26,24 @@ optdepends=(
 makedepends=('git')
 provides=('wall-it')
 conflicts=('wall-it')
-source=("git+${url}.git")
-sha256sums=('SKIP')
+source=("git+${url}.git"
+        'wall-it-weather-fixes.patch')
+sha256sums=('SKIP'
+            '71a323eae13640c941554bf820a967925c8ff549f9f59c806f372973301b9a7e')
+
+prepare() {
+  local _src="${srcdir}/Wall-IT"
+  local _patch="${srcdir}/wall-it-weather-fixes.patch"
+  # Temporary downstream fixes: https://github.com/DiscoCevapi/Wall-IT/pull/1
+  # Check runtime/docs only: added test files can grow after the upstream merge,
+  # making a reverse deletion check fail even though all shipped fixes exist.
+  if git -C "${_src}" apply --reverse --check --exclude='tests/*' "${_patch}" 2>/dev/null; then
+    printf 'Weather UI and renderer fixes already present upstream.\n'
+  else
+    git -C "${_src}" apply --check "${_patch}"
+    git -C "${_src}" apply "${_patch}"
+  fi
+}
 
 pkgver() {
   cd "${srcdir}/Wall-IT"
@@ -47,6 +65,8 @@ package() {
   install -m755 "${_src}/wall-it-next" "${pkgdir}/usr/lib/wall-it/wall-it-next"
   install -m755 "${_src}/wall-it-prev" "${pkgdir}/usr/lib/wall-it/wall-it-prev"
   install -m755 "${_src}/wallpaper-gui.py" "${pkgdir}/usr/lib/wall-it/wallpaper-gui.py"
+  install -m644 "${_src}/wall_it_ui.py" "${pkgdir}/usr/lib/wall-it/wall_it_ui.py"
+  install -m644 "${_src}/wall_it_library.py" "${pkgdir}/usr/lib/wall-it/wall_it_library.py"
   install -m755 "${_src}/wall-it-backend-manager.py" "${pkgdir}/usr/lib/wall-it/wall-it-backend-manager.py"
   install -m755 "${_src}/wall-it-common.py" "${pkgdir}/usr/lib/wall-it/wall-it-common.py"
   install -m755 "${_src}/wall-it-config.py" "${pkgdir}/usr/lib/wall-it/wall-it-config.py"
@@ -56,6 +76,7 @@ package() {
   install -m755 "${_src}/wall-it-keybind-config.py" "${pkgdir}/usr/lib/wall-it/wall-it-keybind-config.py"
   install -m755 "${_src}/wall-it-keyd-manager.py" "${pkgdir}/usr/lib/wall-it/wall-it-keyd-manager.py"
   install -m755 "${_src}/wall-it-labwc-backend.py" "${pkgdir}/usr/lib/wall-it/wall-it-labwc-backend.py"
+  install -m755 "${_src}/wall-it-wayfire-backend.py" "${pkgdir}/usr/lib/wall-it/wall-it-wayfire-backend.py"
   install -m755 "${_src}/wall-it-x11-backend.py" "${pkgdir}/usr/lib/wall-it/wall-it-x11-backend.py"
   install -m755 "${_src}/wall-it-monitor-state.py" "${pkgdir}/usr/lib/wall-it/wall-it-monitor-state.py"
   install -m755 "${_src}/wall-it-tray.py" "${pkgdir}/usr/lib/wall-it/wall-it-tray.py"

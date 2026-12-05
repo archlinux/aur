@@ -1,7 +1,7 @@
 pkgbase = wall-it-git
 	pkgdesc = Professional modular wallpaper manager for Wayland and X11 desktops
-	pkgver = 2.1.0.r8.gee186b3
-	pkgrel = 1
+	pkgver = 2.1.0.r24.g5f72f74
+	pkgrel = 5
 	url = https://github.com/DiscoCevapi/Wall-IT
 	arch = any
 	license = custom
@@ -9,10 +9,12 @@ pkgbase = wall-it-git
 	depends = python
 	depends = python-gobject
 	depends = python-cairo
-	depends = gtk4
+	depends = gtk4>=4.12
 	depends = python-pillow
 	depends = python-numpy
 	optdepends = awww: wallpaper daemon backend used by start-wall-it
+	optdepends = gtk4-layer-shell: Wayland weather animation surfaces
+	optdepends = python-moderngl>=5.10: GPU weather animations
 	optdepends = matugen: Material You color generation
 	optdepends = keyd: global keybind helper integration
 	optdepends = feh: X11/Openbox wallpaper setter (recommended for X11)
@@ -21,6 +23,8 @@ pkgbase = wall-it-git
 	provides = wall-it
 	conflicts = wall-it
 	source = git+https://github.com/DiscoCevapi/Wall-IT.git
+	source = wall-it-weather-fixes.patch
 	sha256sums = SKIP
+	sha256sums = 71a323eae13640c941554bf820a967925c8ff549f9f59c806f372973301b9a7e
 
 pkgname = wall-it-git

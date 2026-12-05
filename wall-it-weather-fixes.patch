@@ -1,0 +1,942 @@
+diff --git a/README.md b/README.md
+index ca71b48..66e3013 100644
+--- a/README.md
++++ b/README.md
+@@ -14,7 +14,8 @@ The GTK4 interface now separates browsing from desktop changes:
+ - Choose **Apply to …** to change the desktop. Double-click remains a quick-apply shortcut.
+ - On narrow windows, use the preview button to open a dedicated preview page and **Collection** to return.
+ - **Fit with blurred background** exposes the existing Fit-Blur mode.
+-- Preferences contain dynamic colors, automation, shortcut targeting, tray/system settings, imports and optional weather actions.
++- Weather suggestions and a clear **Start/Stop animation** control are available directly in the main window, including the narrow preview page.
++- Preferences contain dynamic colors, automation, shortcut targeting, tray/system settings and folder imports.
+ - Removal moves an image into `.removed` rather than permanently deleting it. The confirmation defaults to Cancel.
+ 
+ Preview generation does not apply wallpapers, save effect/fit choices, or invoke Matugen. Effects are rendered on a downsampled preview; full-resolution results can differ slightly. Apply operations are serialized and delegate theme synchronization to the existing setter once. A disconnected target cannot silently fall back to another display.
+@@ -23,6 +24,18 @@ Preview generation does not apply wallpapers, save effect/fit choices, or invoke
+ 
+ Run the regression suite with `pytest -q tests`. GTK workflow tests use temporary state and mocked wallpaper setters, and skip when no display is available.
+ 
++### Weather renderer verification
++
++The optional GPU weather overlay requires ModernGL 5.10 or newer and gtk4-layer-shell. Each display attaches a fresh ModernGL wrapper to its GTK-owned current context; on Wayland this uses EGL, not GLX or a separate headless context. GTK remains responsible for context ownership and presentation. Initialization failures return a nonzero exit status.
++
++Each view loads its own connector's processed image from `awww query` or `swww query`, rather than sharing `~/.current-wallpaper` or guessing an image from the collection. Image changes refresh only the affected output. Failed queries preserve that output's cache; a temporarily deleted, unchanged source can retain its own decoded pixels. A new missing/corrupt source or known blank output clears its texture. Wallpaper-dependent effects then remain transparent instead of painting a different monitor's image or a grey fallback. Transparent particle effects can still run.
++
++Run `python3 tests/verify_weather_renderer.py --expect-monitors 2` from a live Wayland session to briefly render real snow on both outputs. Add `--effect rain --expect-distinct-wallpapers` or `--effect sun --expect-distinct-wallpapers` to test wallpaper-dependent effects with two different wallpapers. The test checks connector-specific GPU texture bytes against each processed source, distinct context wrappers, all six shader compilations, changing nontransparent framebuffer pixels, desktop-layer placement, clean private-IPC shutdown and unchanged wallpaper selections. Stop any existing weather overlay first.
++
++Add `--effect rain --missing-output DP-2` to simulate an unknown source without changing either daemon wallpaper; that output must render a transparent framebuffer. `--renderer /usr/lib/wall-it/wall-it-weather-overlay.py` verifies an installed renderer rather than the checkout.
++
++If application windows cover the desktop, add `--show-above-windows` to temporarily expose the test surfaces above applications, avoiding compositor occlusion throttling. They return to the desktop layer before shutdown. The test does not contact the weather service; live weather selection is separate from this renderer check.
++
+ ### Redesign verification
+ 
+ The 2026-12-04 validation passed all 26 application tests. Coverage includes deterministic search/sort order, size-aware thumbnail caching, bounded workers, cancellation of obsolete results, non-destructive previews, Fit-Blur, explicit secondary-display targeting, disconnected-display safeguards, serialized apply operations, backend-failure recovery, preferences and imports that preserve existing files.
+diff --git a/tests/test_ui.py b/tests/test_ui.py
+index 88a8c95..5399ef2 100644
+--- a/tests/test_ui.py
++++ b/tests/test_ui.py
+@@ -199,3 +199,42 @@ def test_import_keeps_existing_files_and_adds_new_images(window, tmp_path):
+     wait_for(lambda: len(window.grid_view.wallpapers) == 4)
+     assert (window.config.wallpaper_dir / "apple.png").read_bytes() == existing
+     assert (window.config.wallpaper_dir / "new.png").is_file()
++
++
++def test_weather_controls_are_visible_on_main_and_narrow_preview_pages(window, monkeypatch):
++    assert window.weather_controls.get_parent() == window.get_child()
++    assert window.weather_suggest_button.get_visible()
++    assert window.weather_overlay_button.get_label() == "Start animation"
++    monkeypatch.setattr(window, "get_width", lambda: 600)
++    window.adapt_layout(window, None)
++    window.pages.set_visible_child_name("preview")
++    assert window.weather_controls.get_visible()
++
++
++def test_weather_animation_start_and_stop_are_explicit(window):
++    overlay = window.weather_animation
++    overlay.start_animation = Mock()
++    overlay.stop_animation = Mock()
++    overlay.overlay_process = SimpleNamespace(poll=lambda: None)
++    window.toggle_weather_overlay(None)
++    window.toggle_weather_overlay(None)
++    wait_for(lambda: not window._weather_busy)
++    overlay.start_animation.assert_called_once()
++    assert window.weather_overlay_button.get_label() == "Stop animation"
++    overlay.current_animation_type = "rain"
++    window.toggle_weather_overlay(None)
++    wait_for(lambda: not window._weather_busy)
++    overlay.stop_animation.assert_called_once()
++    assert window.weather_overlay_button.get_label() == "Start animation"
++    window.wallpaper_setter.set_wallpaper.assert_not_called()
++
++
++def test_weather_animation_failure_restores_start_control(window):
++    overlay = window.weather_animation
++    overlay.start_animation = Mock()
++    overlay.overlay_process = None
++    window.toggle_weather_overlay(None)
++    wait_for(lambda: not window._weather_busy)
++    assert window.weather_overlay_button.get_sensitive()
++    assert window.weather_overlay_button.get_label() == "Start animation"
++    assert "could not start" in window.status_label.get_text()
+diff --git a/tests/test_weather_renderer.py b/tests/test_weather_renderer.py
+new file mode 100644
+index 0000000..7ecf30c
+--- /dev/null
++++ b/tests/test_weather_renderer.py
+@@ -0,0 +1,307 @@
++"""Renderer lifecycle tests; these do not open windows or change wallpapers."""
++import importlib.util
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import Mock
++
++import pytest
++from PIL import Image
++
++
++@pytest.fixture
++def overlay():
++    pytest.importorskip("moderngl")
++    gi = pytest.importorskip("gi")
++    try:
++        gi.require_version("Gtk4LayerShell", "1.0")
++    except ValueError:
++        pytest.skip("Weather overlay requires gtk4-layer-shell")
++    path = Path(__file__).resolve().parents[1] / "wall-it-weather-overlay.py"
++    spec = importlib.util.spec_from_file_location("weather_renderer_test", path)
++    module = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(module)
++    return module
++
++
++def view_for(module, area):
++    view = module.GLView.__new__(module.GLView)
++    view.app = SimpleNamespace(fail=Mock())
++    view.area = area
++    view.ctx = None
++    view.programs = {}
++    view.vaos = {}
++    view._upload_texture = Mock()
++    return view
++
++
++def test_each_output_attaches_to_its_current_gtk_context(overlay, monkeypatch):
++    events = []
++    current = {}
++    contexts = [Mock(version_code=460), Mock(version_code=460)]
++
++    def initialize():
++        events.append(("init", current["output"]))
++
++    def get_context():
++        events.append(("get", current["output"]))
++        return contexts[current["output"]]
++
++    monkeypatch.setattr(overlay.moderngl, "init_context", initialize)
++    monkeypatch.setattr(overlay.moderngl, "get_context", get_context)
++    default_detection = Mock(side_effect=AssertionError("GLX detection must not run"))
++    monkeypatch.setattr(overlay.moderngl, "create_context", default_detection)
++    views = []
++    for output in range(2):
++        area = Mock()
++        area.get_error.return_value = None
++
++        def make_current(output=output):
++            current["output"] = output
++            events.append(("current", output))
++
++        area.make_current.side_effect = make_current
++        view = view_for(overlay, area)
++        view.on_realize(area)
++        assert view.ctx is contexts[output]
++        assert set(view.programs) == set(overlay.FRAGMENTS)
++        view._upload_texture.assert_called_once()
++        view.app.fail.assert_not_called()
++        views.append(view)
++    assert views[0].ctx is not views[1].ctx
++    assert events == [
++        ("current", 0), ("init", 0), ("get", 0),
++        ("current", 1), ("init", 1), ("get", 1),
++    ]
++    default_detection.assert_not_called()
++
++
++def test_gtk_context_error_stops_overlay(overlay):
++    area = Mock()
++    area.get_error.return_value = RuntimeError("EGL unavailable")
++    view = view_for(overlay, area)
++    view.on_realize(area)
++    view.app.fail.assert_called_once()
++    view._upload_texture.assert_not_called()
++
++
++def test_context_attachment_failure_stops_overlay(overlay, monkeypatch):
++    area = Mock()
++    area.get_error.return_value = None
++    monkeypatch.setattr(overlay.moderngl, "init_context",
++                        Mock(side_effect=RuntimeError("No EGL context")))
++    view = view_for(overlay, area)
++    view.on_realize(area)
++    view.app.fail.assert_called_once()
++    view._upload_texture.assert_not_called()
++
++
++def test_opengl_33_is_required(overlay, monkeypatch):
++    area = Mock()
++    area.get_error.return_value = None
++    monkeypatch.setattr(overlay.moderngl, "init_context", Mock())
++    monkeypatch.setattr(overlay.moderngl, "get_context", Mock(return_value=Mock(version_code=320)))
++    view = view_for(overlay, area)
++    view.on_realize(area)
++    view.app.fail.assert_called_once()
++    view._upload_texture.assert_not_called()
++
++
++def test_unrealize_makes_the_owning_context_current(overlay):
++    area = Mock()
++    view = view_for(overlay, area)
++    resource = Mock()
++    resource.release.side_effect = lambda: area.make_current.assert_called_once()
++    view.vaos["snow"] = resource
++    view.texture = None
++    view.on_unrealize(area)
++    area.make_current.assert_called_once()
++    resource.release.assert_called_once()
++    assert view.ctx is None
++
++
++def test_gpu_failure_returns_unsuccessful_exit_status(overlay):
++    controller = overlay.WeatherOverlay.__new__(overlay.WeatherOverlay)
++    controller._stopping = False
++    controller._failed = False
++    controller.windows = []
++    controller.app = Mock()
++    controller.app.run.return_value = 0
++    controller.fail()
++    assert controller.run() == 1
++    controller.app.quit.assert_called_once()
++
++
++def image_view(module, connector):
++    view = module.GLView.__new__(module.GLView)
++    view.connector = connector
++    view.wallpaper = None
++    view.wallpaper_path = None
++    view.wallpaper_gen = 0
++    view._wp_sig = None
++    view.texture = None
++    view.tex_gen = -1
++    view.ctx = Mock()
++    return view
++
++
++def test_query_parser_keeps_output_names_and_processed_paths_with_spaces(overlay, tmp_path):
++    first = tmp_path / "effect_cyberpunk_main screen.png"
++    second = tmp_path / "fit-blur.jpg"
++    result = overlay.parse_wallpapers(
++        f": DP-1: 2868x1200, scale: 1.2, currently displaying: image: {first}\n"
++        f"DP-2: 1920x1080, scale: 1, currently displaying: image: {second}\n"
++        "HDMI-A-1: 1920x1080, currently displaying: color: 000000\n")
++    assert result == {"DP-1": first, "DP-2": second}
++
++
++def test_query_falls_back_to_swww_and_bounds_subprocess_time(overlay, monkeypatch, tmp_path):
++    run = Mock(side_effect=[
++        FileNotFoundError("awww unavailable"),
++        SimpleNamespace(stdout=f"DP-2: image: {tmp_path / 'processed.png'}"),
++    ])
++    monkeypatch.setattr(overlay.subprocess, "run", run)
++    assert overlay.query_wallpapers() == {"DP-2": tmp_path / "processed.png"}
++    assert [call.args[0] for call in run.call_args_list] == [["awww", "query"], ["swww", "query"]]
++    assert all(call.kwargs["timeout"] == 1 for call in run.call_args_list)
++
++
++def test_query_does_not_replace_a_responsive_blank_daemon(overlay, monkeypatch):
++    run = Mock(return_value=SimpleNamespace(stdout="DP-1: currently displaying: color: 000000"))
++    monkeypatch.setattr(overlay.subprocess, "run", run)
++    assert overlay.query_wallpapers() == {}
++    run.assert_called_once()
++
++
++def test_query_failures_are_distinct_from_known_blank_outputs(overlay, monkeypatch):
++    run = Mock(side_effect=overlay.subprocess.TimeoutExpired("query", 1))
++    monkeypatch.setattr(overlay.subprocess, "run", run)
++    assert overlay.query_wallpapers() is None
++    assert run.call_count == 2
++
++
++def test_each_view_uploads_its_own_processed_pixels(overlay, tmp_path):
++    paths = {}
++    for connector, color in (("DP-1", "red"), ("DP-2", "blue")):
++        paths[connector] = tmp_path / f"effect_cyberpunk_{connector}.png"
++        Image.new("RGB", (8, 4), color).save(paths[connector])
++    views = [image_view(overlay, connector) for connector in paths]
++    for view in views:
++        view.app = SimpleNamespace(wallpaper=(1, 1, b"wrong"))
++        view.update_wallpaper(paths[view.connector])
++        view._upload_texture()
++        with Image.open(paths[view.connector]) as image:
++            expected = image.convert("RGBA").tobytes()
++        view.ctx.texture.assert_called_once_with((8, 4), 4, expected)
++    assert views[0].wallpaper[2] != views[1].wallpaper[2]
++
++
++def test_refresh_changes_only_the_affected_output(overlay, tmp_path, monkeypatch):
++    paths = {}
++    for connector, color in (("DP-1", "red"), ("DP-2", "blue")):
++        paths[connector] = tmp_path / f"{connector}.png"
++        Image.new("RGB", (8, 4), color).save(paths[connector])
++    views = [image_view(overlay, connector) for connector in paths]
++    for view in views:
++        view.update_wallpaper(paths[view.connector])
++    before = [(view.wallpaper, view.wallpaper_gen) for view in views]
++    replacement = tmp_path / "processed DP-2 new.png"
++    Image.new("RGB", (8, 4), "green").save(replacement)
++    paths["DP-2"] = replacement
++    monkeypatch.setattr(overlay, "query_wallpapers", lambda: paths)
++    controller = overlay.WeatherOverlay.__new__(overlay.WeatherOverlay)
++    controller.views = views
++    controller._check_wallpaper()
++    assert (views[0].wallpaper, views[0].wallpaper_gen) == before[0]
++    assert views[1].wallpaper != before[1][0]
++    assert views[1].wallpaper_gen == before[1][1] + 1
++
++
++def test_missing_output_never_borrows_the_other_output_image(overlay, tmp_path, monkeypatch):
++    path = tmp_path / "DP-1.png"
++    Image.new("RGB", (8, 4), "red").save(path)
++    views = [image_view(overlay, connector) for connector in ("DP-1", "DP-2")]
++    monkeypatch.setattr(overlay, "query_wallpapers", lambda: {"DP-1": path})
++    controller = overlay.WeatherOverlay.__new__(overlay.WeatherOverlay)
++    controller.views = views
++    controller._check_wallpaper()
++    assert views[0].wallpaper is not None
++    assert views[1].wallpaper is None
++    views[1]._upload_texture()
++    views[1].ctx.texture.assert_not_called()
++
++
++def test_temporarily_deleted_same_source_retains_only_its_own_cached_image(overlay, tmp_path):
++    path = tmp_path / "effect.png"
++    Image.new("RGB", (8, 4), "red").save(path)
++    view = image_view(overlay, "DP-1")
++    view.update_wallpaper(path)
++    before = (view.wallpaper, view.wallpaper_gen)
++    path.unlink()
++    view.update_wallpaper(path)
++    assert (view.wallpaper, view.wallpaper_gen) == before
++    view.update_wallpaper(tmp_path / "different.png")
++    assert view.wallpaper is None
++
++
++def test_corrupt_source_is_retried_and_does_not_fall_back_to_another_image(overlay, tmp_path):
++    path = tmp_path / "corrupt.png"
++    path.write_bytes(b"invalid PNG")
++    view = image_view(overlay, "DP-2")
++    view.update_wallpaper(path)
++    assert view.wallpaper is None
++    Image.new("RGB", (8, 4), "blue").save(path)
++    view.update_wallpaper(path)
++    assert view.wallpaper is not None
++
++
++def test_atomic_source_replacement_invalidates_only_that_texture(overlay, tmp_path):
++    path = tmp_path / "effect.png"
++    Image.new("RGB", (8, 4), "red").save(path)
++    view = image_view(overlay, "DP-2")
++    view.update_wallpaper(path)
++    generation = view.wallpaper_gen
++    replacement = tmp_path / "replacement.png"
++    Image.new("RGB", (8, 4), "blue").save(replacement)
++    replacement.replace(path)
++    view.update_wallpaper(path)
++    assert view.wallpaper_gen == generation + 1
++    assert view.wallpaper[2][:4] == bytes((0, 0, 255, 255))
++
++
++@pytest.mark.parametrize("response, retained", [(None, True), ({}, False)])
++def test_query_failure_preserves_cache_but_known_blank_clears_it(
++        overlay, tmp_path, monkeypatch, response, retained):
++    path = tmp_path / "effect.png"
++    Image.new("RGB", (8, 4), "red").save(path)
++    view = image_view(overlay, "DP-1")
++    view.update_wallpaper(path)
++    monkeypatch.setattr(overlay, "query_wallpapers", lambda: response)
++    controller = overlay.WeatherOverlay.__new__(overlay.WeatherOverlay)
++    controller.views = [view]
++    controller._check_wallpaper()
++    assert (view.wallpaper is not None) == retained
++
++
++@pytest.mark.parametrize("effect", ["rain", "storm", "sun", "snow"])
++def test_missing_texture_skips_opaque_effects_but_keeps_transparent_particles(overlay, effect):
++    view = image_view(overlay, "DP-2")
++    view.tex_gen = view.wallpaper_gen
++    view.app = SimpleNamespace(effects=[(effect, {})], elapsed=lambda: 1)
++    view.programs = {effect: Mock()}
++    view.vaos = {effect: Mock()}
++    area = Mock()
++    area.get_scale_factor.return_value = 1
++    area.get_width.return_value = 1920
++    area.get_height.return_value = 1080
++    view.on_render(area, None)
++    view.ctx.clear.assert_called_once_with(0.0, 0.0, 0.0, 0.0)
++    assert view.vaos[effect].render.call_count == (0 if effect in overlay.NEEDS_WALLPAPER else 1)
++
++
++def test_texture_size_is_bounded_and_source_is_not_modified(overlay, tmp_path, monkeypatch):
++    path = tmp_path / "large.png"
++    Image.new("RGB", (80, 40), "red").save(path)
++    original = path.read_bytes()
++    monkeypatch.setattr(overlay, "MAX_TEXTURE_SIDE", 16)
++    assert overlay.load_wallpaper_rgba(path)[:2] == (16, 8)
++    assert path.read_bytes() == original
+diff --git a/tests/verify_weather_renderer.py b/tests/verify_weather_renderer.py
+new file mode 100644
+index 0000000..2d7e2ee
+--- /dev/null
++++ b/tests/verify_weather_renderer.py
+@@ -0,0 +1,173 @@
++#!/usr/bin/env python3
++"""Opt-in live Wayland smoke test: briefly draws an effect, then removes it."""
++import argparse
++import hashlib
++import importlib.util
++import os
++from pathlib import Path
++import subprocess
++import tempfile
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--duration", type=float, default=4,
++                        help="Seconds to render the effect (minimum 2)")
++    parser.add_argument("--effect", choices=("snow", "rain", "sun", "storm"), default="snow")
++    parser.add_argument("--expect-distinct-wallpapers", action="store_true")
++    parser.add_argument("--missing-output",
++                        help="Test transparent fallback by hiding only this output from discovery")
++    parser.add_argument("--renderer", type=Path,
++                        default=Path(__file__).resolve().parents[1] / "wall-it-weather-overlay.py")
++    parser.add_argument("--expect-monitors", type=int, default=2)
++    parser.add_argument("--show-above-windows", action="store_true",
++                        help="Briefly expose test surfaces above apps to avoid occlusion throttling")
++    args = parser.parse_args()
++    if args.duration < 2:
++        parser.error("--duration must be at least 2 seconds")
++    if args.missing_output and args.effect == "snow":
++        parser.error("--missing-output requires a wallpaper-dependent effect")
++    for proc in Path("/proc").iterdir():
++        if not proc.name.isdigit():
++            continue
++        try:
++            if proc.stat().st_uid != os.getuid():
++                continue
++            argv = (proc / "cmdline").read_bytes().decode().strip("\0").split("\0")
++            if len(argv) > 1 and Path(argv[1]).name == "wall-it-weather-overlay.py":
++                raise RuntimeError("Stop the existing weather overlay before this test")
++        except (OSError, UnicodeError):
++            continue
++    before = subprocess.check_output(["awww", "query"], text=True, timeout=3)
++    # Import before GTK so the renderer can preload gtk4-layer-shell correctly.
++    spec = importlib.util.spec_from_file_location("weather_live_verification", args.renderer)
++    module = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(module)
++    expected_paths = module.parse_wallpapers(before)
++    if args.missing_output:
++        assert args.missing_output in expected_paths, "Requested missing-output test is not connected"
++        query = module.query_wallpapers
++
++        def filtered_query():
++            images = query()
++            if images is not None:
++                images.pop(args.missing_output, None)
++            return images
++
++        module.query_wallpapers = filtered_query
++    counts, samples, errors, results = {}, {}, [], []
++    original = module.GLView.on_render
++
++    def render(view, area, context):
++        try:
++            result = original(view, area, context)
++            if view.ctx is not None:
++                key = id(view)
++                counts[key] = counts.get(key, 0) + 1
++                assert module.Gdk.GLContext.get_current() == area.get_context()
++                if counts[key] in (2, 30):
++                    framebuffer = view.ctx.detect_framebuffer()
++                    width, height = framebuffer.size
++                    pixels = framebuffer.read(
++                        viewport=(0, 0, min(512, width), min(512, height)), components=4)
++                    samples.setdefault(key, []).append(hashlib.sha256(pixels).hexdigest())
++                    if view.connector == args.missing_output:
++                        assert not any(pixels), "Missing output painted over its real wallpaper"
++                    else:
++                        assert any(pixels[3::4]), "Framebuffer is fully transparent"
++            return result
++        except Exception as exc:
++            errors.append(f"Render failure: {exc}")
++            view.app.quit()
++            return True
++
++    module.GLView.on_render = render
++    with tempfile.TemporaryDirectory(prefix="wall-it-weather-smoke-") as temporary:
++        module.IPC_DIR = Path(temporary)
++        module.STOP_FILE = module.IPC_DIR / "stop"
++        overlay = module.WeatherOverlay(force=args.effect)
++        make_window = overlay._make_window
++
++        def make_test_window(monitor):
++            make_window(monitor)
++            if overlay._stopping:
++                return
++            win = overlay.windows[-1]
++            assert module.Gtk4LayerShell.get_layer(win) == module.Gtk4LayerShell.Layer.BOTTOM
++            if args.show_above_windows:
++                module.Gtk4LayerShell.set_layer(win, module.Gtk4LayerShell.Layer.OVERLAY)
++
++        overlay._make_window = make_test_window
++
++        def inspect():
++            try:
++                monitors = module.Gdk.Display.get_default().get_monitors()
++                assert len(overlay.views) == monitors.get_n_items() == args.expect_monitors
++                assert len({id(view.ctx) for view in overlay.views}) == args.expect_monitors
++                texture_hashes = set()
++                for win, view in zip(overlay.windows, overlay.views):
++                    assert module.Gtk4LayerShell.is_layer_window(win)
++                    if args.show_above_windows:
++                        module.Gtk4LayerShell.set_layer(win, module.Gtk4LayerShell.Layer.BOTTOM)
++                    assert module.Gtk4LayerShell.get_layer(win) == module.Gtk4LayerShell.Layer.BOTTOM
++                    assert view.area.get_error() is None, str(view.area.get_error())
++                    assert set(view.programs) == set(module.FRAGMENTS), "Shader compilation incomplete"
++                    frames = counts.get(id(view), 0)
++                    assert frames >= 30, f"Only {frames} frames rendered"
++                    monitor = module.Gtk4LayerShell.get_monitor(win)
++                    connector = monitor.get_connector()
++                    assert view.connector == connector
++                    if connector == args.missing_output:
++                        assert view.wallpaper is None and view.texture is None
++                        source = "transparent missing-source fallback"
++                    else:
++                        assert len(set(samples.get(id(view), []))) == 2, "Frames did not animate"
++                        expected_path = expected_paths[connector]
++                        assert view.wallpaper_path == expected_path, "Wrong output's source selected"
++                        expected = module.load_wallpaper_rgba(expected_path)
++                        assert view.wallpaper == expected, "Processed image pixels were not preserved"
++                        view.area.make_current()
++                        assert view.texture.size == expected[:2]
++                        pixels = view.texture.read(alignment=1)
++                        assert pixels == expected[2], "GPU texture differs from this output's source"
++                        texture_hashes.add(hashlib.sha256(pixels).hexdigest())
++                        source = expected_path.name
++                    results.append((connector, frames, len(view.programs), source))
++                if args.expect_distinct_wallpapers:
++                    expected_count = args.expect_monitors - bool(args.missing_output)
++                    assert len(texture_hashes) == expected_count, "Outputs reused the same pixels"
++                module.STOP_FILE.write_text("stop")
++            except Exception as exc:
++                errors.append(f"Verification failure: {exc}")
++                overlay.quit()
++            return module.GLib.SOURCE_REMOVE
++
++        def watchdog():
++            errors.append("Renderer did not exit after stop-file request")
++            overlay.quit()
++            return module.GLib.SOURCE_REMOVE
++
++        inspection = module.GLib.timeout_add(int(args.duration * 1000), inspect)
++        guard = module.GLib.timeout_add(int((args.duration + 3) * 1000), watchdog)
++        try:
++            status = overlay.run()
++            assert status == 0, f"Renderer exited with status {status}"
++            assert not errors, errors
++            assert module.STOP_FILE.exists(), "Stop-file check did not complete"
++        finally:
++            overlay.quit()
++            context = module.GLib.MainContext.default()
++            for source_id in (inspection, guard):
++                if context.find_source_by_id(source_id):
++                    module.GLib.source_remove(source_id)
++            after = subprocess.check_output(["awww", "query"], text=True, timeout=3)
++            assert before == after, "Wallpaper state changed during the test"
++    for name, frames, shaders, source in results:
++        print(f"PASS {name}: {args.effect}, {frames} GPU frames; {shaders} shaders; source={source}")
++    print("PASS per-output GPU textures, distinct GTK contexts, desktop layer, "
++          "clean IPC stop, and unchanged wallpaper selections")
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/wall-it-weather-overlay.py b/wall-it-weather-overlay.py
+index a29171a..b22b803 100755
+--- a/wall-it-weather-overlay.py
++++ b/wall-it-weather-overlay.py
+@@ -35,6 +35,8 @@ import json
+ import time
+ import signal
+ import argparse
++import re
++import subprocess
+ import urllib.request
+ from pathlib import Path
+ 
+@@ -78,13 +80,11 @@ except Exception as exc:  # pragma: no cover
+     print(f"\u274c moderngl is required: {exc}\n   Install: pip install --user --break-system-packages moderngl")
+     sys.exit(1)
+ 
+-from PIL import Image
++from PIL import Image, ImageOps
+ 
+ # ── Paths / IPC ──────────────────────────────────────────────────────────────
+ IPC_DIR = Path.home() / ".cache" / "wall-it" / "weather-ipc"
+ STOP_FILE = IPC_DIR / "stop"
+-CURRENT_WALLPAPER_LINK = Path.home() / ".current-wallpaper"
+-WALLPAPER_DIR = Path.home() / "Pictures" / "Wallpapers"
+ MAX_TEXTURE_SIDE = 2560  # cap wallpaper texture size to save VRAM/bandwidth
+ 
+ # ── Weather resolution ───────────────────────────────────────────────────────
+@@ -766,23 +766,41 @@ FRAGMENTS = {
+ NEEDS_WALLPAPER = {"rain", "storm", "sun"}
+ 
+ 
+-def load_wallpaper_rgba():
+-    """Return (width, height, rgba_bytes) for the current wallpaper, or None."""
+-    path = None
+-    if CURRENT_WALLPAPER_LINK.exists():
++def parse_wallpapers(text):
++    """Parse awww/swww query output without losing paths containing spaces."""
++    images = {}
++    for line in text.splitlines():
++        match = re.match(r"^\s*(?::\s*)?(\S+):.*?\bimage:\s*(.+)$", line)
++        if match:
++            images[match[1]] = Path(match[2]).expanduser().resolve()
++    return images
++
++
++def query_wallpapers():
++    """Return actual displayed images, {} for a blank daemon, None on failure.
++
++    Saved originals and the global symlink do not describe processed per-output
++    pixels. Never substitute them for the live daemon's images.
++    """
++    for tool in ("awww", "swww"):
+         try:
+-            path = CURRENT_WALLPAPER_LINK.resolve()
+-        except Exception:
+-            path = None
+-    if (path is None or not path.exists()) and WALLPAPER_DIR.exists():
+-        for f in sorted(WALLPAPER_DIR.iterdir()):
+-            if f.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}:
+-                path = f
+-                break
+-    if path is None or not path.exists():
++            result = subprocess.run(
++                [tool, "query"], capture_output=True, text=True, check=True,
++                stdin=subprocess.DEVNULL, timeout=1,
++            )
++            return parse_wallpapers(result.stdout)
++        except (OSError, subprocess.SubprocessError):
++            continue
++    return None
++
++
++def load_wallpaper_rgba(path):
++    """Decode only this output's explicit source; never guess another image."""
++    if path is None:
+         return None
+     try:
+-        img = Image.open(path).convert("RGBA")
++        with Image.open(path) as source:
++            img = ImageOps.exif_transpose(source).convert("RGBA")
+         w, h = img.size
+         scale = min(1.0, MAX_TEXTURE_SIDE / float(max(w, h)))
+         if scale < 1.0:
+@@ -793,13 +811,16 @@ def load_wallpaper_rgba():
+         return None
+ 
+ 
+-def wallpaper_signature():
+-    """Cheap fingerprint of the current wallpaper for change detection."""
++def wallpaper_signature(path):
++    """Detect changes and atomic replacements of one output's actual image."""
++    if path is None:
++        return None
+     try:
+-        if CURRENT_WALLPAPER_LINK.is_symlink() or CURRENT_WALLPAPER_LINK.exists():
+-            target = CURRENT_WALLPAPER_LINK.resolve()
+-            return (str(target), target.stat().st_mtime)
+-    except Exception:
++        target = Path(path).resolve()
++        stat = target.stat()
++        if target.is_file():
++            return (str(target), stat.st_dev, stat.st_ino, stat.st_mtime_ns, stat.st_size)
++    except OSError:
+         pass
+     return None
+ 
+@@ -807,15 +828,22 @@ def wallpaper_signature():
+ class GLView:
+     """Owns a GtkGLArea + its per-context moderngl resources for one monitor."""
+ 
+-    def __init__(self, app):
++    def __init__(self, app, connector):
+         self.app = app
++        self.connector = connector
++        self.wallpaper = None
++        self.wallpaper_path = None
++        self.wallpaper_gen = 0
++        self._wp_sig = None
+         self.ctx = None
+         self.programs = {}
+         self.vaos = {}
+         self.texture = None
+         self.tex_gen = -1
++        self.update_wallpaper(app.wallpaper_paths.get(connector))
+ 
+         self.area = Gtk.GLArea()
++        self.area.set_required_version(3, 3)
+         self.area.set_has_depth_buffer(False)
+         self.area.set_has_stencil_buffer(False)
+         try:
+@@ -826,14 +854,40 @@ class GLView:
+         self.area.connect("render", self.on_render)
+         self.area.connect("unrealize", self.on_unrealize)
+ 
++    def update_wallpaper(self, path):
++        """Update only this output; tolerate deletion of its cached source."""
++        signature = wallpaper_signature(path)
++        if signature is not None and signature == self._wp_sig:
++            return
++        if path == self.wallpaper_path and signature is None and self.wallpaper is not None:
++            # Some setters remove effect files after the daemon loads them.
++            # Keep only this same output/source's last successfully decoded data.
++            return
++        image = load_wallpaper_rgba(path) if signature is not None else None
++        if path == self.wallpaper_path and image is None and self.wallpaper is None:
++            return
++        self.wallpaper = image
++        self.wallpaper_path = path
++        self._wp_sig = signature if image is not None else None
++        self.wallpaper_gen += 1
++
+     # ── GL lifecycle ─────────────────────────────────────────────────────────
+     def on_realize(self, area):
+         area.make_current()
+         if area.get_error() is not None:
+             print(f"\u274c GLArea error: {area.get_error()}")
++            self.app.fail()
+             return
+         try:
+-            self.ctx = moderngl.create_context(require=330)
++            # GTK already owns the current EGL context. create_context() can
++            # fall back to GLX after the first window populates ModernGL's
++            # default cache. Explicit initialization attaches a NEW wrapper to
++            # this GLArea's current context, including on the second monitor.
++            # Do not use standalone=True: that would replace GTK's context.
++            moderngl.init_context()
++            self.ctx = moderngl.get_context()
++            if self.ctx.version_code < 330:
++                raise RuntimeError("Weather shaders require OpenGL 3.3 or newer")
+         except Exception as exc:
+             print(f"\u274c Failed to create GL context: {exc}")
+             self.app.fail()
+@@ -850,6 +904,7 @@ class GLView:
+         self._upload_texture()
+ 
+     def on_unrealize(self, area):
++        area.make_current()
+         for vao in self.vaos.values():
+             try:
+                 vao.release()
+@@ -879,24 +934,21 @@ class GLView:
+             except Exception:
+                 pass
+             self.texture = None
+-        wp = self.app.wallpaper
+-        if wp is None:
+-            # 1x1 neutral grey fallback so samplers still work.
+-            self.texture = self.ctx.texture((1, 1), 4, bytes((90, 90, 95, 255)))
+-        else:
++        wp = self.wallpaper
++        if wp is not None:
+             w, h, data = wp
+             self.texture = self.ctx.texture((w, h), 4, data)
+-        self.texture.filter = (moderngl.LINEAR, moderngl.LINEAR)
+-        self.texture.repeat_x = False
+-        self.texture.repeat_y = False
+-        self.tex_gen = self.app.wallpaper_gen
++            self.texture.filter = (moderngl.LINEAR, moderngl.LINEAR)
++            self.texture.repeat_x = False
++            self.texture.repeat_y = False
++        self.tex_gen = self.wallpaper_gen
+ 
+     # ── Per-frame render ─────────────────────────────────────────────────────
+     def on_render(self, area, gl_context):
+         if self.ctx is None:
+             return True
+ 
+-        if self.tex_gen != self.app.wallpaper_gen:
++        if self.tex_gen != self.wallpaper_gen:
+             self._upload_texture()
+ 
+         scale = area.get_scale_factor() or 1
+@@ -914,6 +966,9 @@ class GLView:
+ 
+         t = self.app.elapsed()
+         for effect, params in self.app.effects:
++            if effect in NEEDS_WALLPAPER and self.texture is None:
++                # Unknown source: reveal the real wallpaper below this surface.
++                continue
+             prog = self.programs.get(effect)
+             vao = self.vaos.get(effect)
+             if prog is None or vao is None:
+@@ -945,13 +1000,12 @@ class WeatherOverlay:
+     def __init__(self, force=None):
+         self.force = force
+         self.effects = resolve_effects(force)
+-        self.wallpaper = load_wallpaper_rgba()
+-        self.wallpaper_gen = 0
+-        self._wp_sig = wallpaper_signature()
++        self.wallpaper_paths = query_wallpapers() or {}
+         self.windows = []
+         self.views = []
+         self._start = time.monotonic()
+         self._stopping = False
++        self._failed = False
+         self.app = Gtk.Application(application_id="dev.wallit.WeatherOverlay")
+         self.app.connect("activate", self.on_activate)
+ 
+@@ -1014,7 +1068,8 @@ class WeatherOverlay:
+             except Exception:
+                 pass
+ 
+-            view = GLView(self)
++            connector = monitor.get_connector() if monitor is not None else None
++            view = GLView(self, connector)
+             win.set_child(view.area)
+             win.connect("map", self._on_map)
+             win.present()
+@@ -1054,14 +1109,11 @@ class WeatherOverlay:
+         return GLib.SOURCE_CONTINUE
+ 
+     def _check_wallpaper(self):
+-        sig = wallpaper_signature()
+-        if sig != self._wp_sig:
+-            self._wp_sig = sig
+-            new_wp = load_wallpaper_rgba()
+-            if new_wp is not None:
+-                self.wallpaper = new_wp
+-                self.wallpaper_gen += 1
+-                print("\U0001f5bc\ufe0f  Wallpaper changed - reloading texture")
++        images = query_wallpapers()
++        if images is not None:
++            self.wallpaper_paths = images
++            for view in self.views:
++                view.update_wallpaper(images.get(view.connector))
+         return GLib.SOURCE_CONTINUE
+ 
+     def _refresh_weather(self):
+@@ -1080,6 +1132,7 @@ class WeatherOverlay:
+ 
+     # ── shutdown ─────────────────────────────────────────────────────────────
+     def fail(self):
++        self._failed = True
+         if not self._stopping:
+             print("\u274c GPU initialisation failed - exiting")
+             self.quit()
+@@ -1096,7 +1149,8 @@ class WeatherOverlay:
+         self.app.quit()
+ 
+     def run(self):
+-        return self.app.run(None)
++        status = self.app.run(None)
++        return status or int(self._failed)
+ 
+ 
+ def main():
+diff --git a/wall_it_ui.py b/wall_it_ui.py
+index d7c87d7..3f1b1e0 100644
+--- a/wall_it_ui.py
++++ b/wall_it_ui.py
+@@ -228,6 +228,7 @@ class ModernWindow:
+         self._narrow = False
+         self._selected_image = None
+         self._preview_ready = False
++        self._weather_busy = False
+         self._preview_worker = GenerationPool(GLib.idle_add, workers=1)
+         self._import_worker = GenerationPool(GLib.idle_add, workers=1)
+         self._monitor_worker = GenerationPool(GLib.idle_add, workers=1)
+@@ -261,6 +262,19 @@ class ModernWindow:
+         self.target_box.set_column_spacing(6)
+         top.append(self.target_box)
+         root.append(top)
++        self.weather_controls = Gtk.Box(spacing=8)
++        self.weather_controls.set_margin_start(18)
++        self.weather_controls.set_margin_end(18)
++        self.weather_controls.append(label("Weather", "muted"))
++        self.weather_suggest_button = button(
++            "weather-clear-symbolic", "Preview a weather-inspired wallpaper",
++            self.preview_weather, "Suggest wallpaper")
++        self.weather_controls.append(self.weather_suggest_button)
++        self.weather_overlay_button = Gtk.Button(label="Start animation")
++        self.weather_overlay_button.set_tooltip_text("Start or stop the animated desktop weather overlay")
++        self.weather_overlay_button.connect("clicked", self.toggle_weather_overlay)
++        self.weather_controls.append(self.weather_overlay_button)
++        root.append(self.weather_controls)
+         tools = Gtk.Box(spacing=8)
+         self.library_tools = tools
+         margins(tools, 14)
+@@ -742,11 +756,6 @@ class ModernWindow:
+         more.append(button("preferences-system-symbolic", "Tray and system information",
+                            lambda _: self.legacy.WallpaperAppLegacy.show_settings_dialog(self),
+                            "Tray & System Settings"))
+-        # Keep optional weather actions available, without a network request on startup.
+-        more.append(button("weather-clear-symbolic", "Preview a weather-inspired wallpaper",
+-                           self.preview_weather, "Weather-inspired Preview"))
+-        more.append(button("media-playback-start-symbolic", "Start or stop the optional desktop overlay",
+-                           self.toggle_weather_overlay, "Toggle Weather Overlay"))
+         body.append(button("window-close-symbolic", "Close preferences", lambda _: window.close(), "Close"))
+         window.present()
+ 
+@@ -773,14 +782,31 @@ class ModernWindow:
+         self._action_worker.submit(lambda: self.weather_sync.get_recommended_wallpaper(paths), ready)
+ 
+     def toggle_weather_overlay(self, _):
++        if self._weather_busy:
++            return
++        stopping = self.weather_animation.current_animation_type is not None
++        self._weather_busy = True
++        self.weather_overlay_button.set_sensitive(False)
++        self.weather_overlay_button.set_label("Stopping…" if stopping else "Starting…")
++
+         def work():
+-            if self.weather_animation.current_animation_type is None:
+-                self.weather_animation.start_animation()
+-                return "Weather overlay started"
+-            self.weather_animation.stop_animation()
+-            return "Weather overlay stopped"
+-        self._action_worker.submit(
+-            work, lambda result, error: self.update_status(str(error) if error else result))
++            if stopping:
++                self.weather_animation.stop_animation()
++                return False
++            self.weather_animation.start_animation()
++            process = self.weather_animation.overlay_process
++            if process is None or process.poll() is not None:
++                self.weather_animation.current_animation_type = None
++                raise RuntimeError("Weather animation could not start; check the overlay dependency/logs")
++            return True
++
++        def ready(running, error):
++            self._weather_busy = False
++            self.weather_overlay_button.set_sensitive(True)
++            self.weather_overlay_button.set_label("Stop animation" if running else "Start animation")
++            self.update_status(str(error) if error else (
++                "Weather animation started" if running else "Weather animation stopped"))
++        self._action_worker.submit(work, ready)
+ 
+     def on_random_clicked(self, _):
+         # Tray's explicit random action still applies; the gallery shuffle previews.
