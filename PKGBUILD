@@ -15,7 +15,7 @@
 # and not the version; a build in a network-isolated chroot will still fail.
 
 pkgname=xpcog
-pkgver=4.4.3
+pkgver=4.5.0
 pkgrel=1
 pkgdesc="Audio player for the formats other players do not open"
 arch=('x86_64')
@@ -62,7 +62,7 @@ source=(
 # The release tarball is checksummed; the vcpkg tree is not, because a git
 # source is pinned by its commit and makepkg wants SKIP for one.
 sha256sums=(
-  '9bb0c4531b8bf57b5ab88db45cc5bd30e001ffce53a44853d35b089ad67c99cb'
+  '29f3761b4ecc015d4e277a5ee0aadc7787fb86d95a0e972ea0f7276fdbff583a'
   'SKIP'
 )
 
