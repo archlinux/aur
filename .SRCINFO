@@ -1,6 +1,6 @@
 pkgbase = waypin
 	pkgdesc = A clipboard viewer for Wayland/X11 with GTK3, written in Rust
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://github.com/komparator147477/waypin
 	install = waypin.install
@@ -15,7 +15,7 @@ pkgbase = waypin
 	depends = wl-clipboard
 	optdepends = xclip: for X11 sessions
 	optdepends = xdg-desktop-portal: global shortcut on KDE Plasma, GNOME and other portal desktops
-	source = waypin::git+https://github.com/komparator147477/waypin.git#commit=2737193c8c248280073b6bacf3e8fb0bd4ac877c
+	source = waypin::git+https://github.com/komparator147477/waypin.git#commit=923b5a4d60a3e01f8ab0f9c648813051e904991b
 	sha256sums = SKIP
 
 pkgname = waypin

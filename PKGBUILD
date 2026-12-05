@@ -1,6 +1,6 @@
 # Maintainer: Ivan Potiienko <contact@xxanqw.pp.ua>
 pkgname=waypin
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="A clipboard viewer for Wayland/X11 with GTK3, written in Rust"
 arch=('x86_64')
@@ -14,7 +14,7 @@ optdepends=(
   'xdg-desktop-portal: global shortcut on KDE Plasma, GNOME and other portal desktops'
 )
 # Update this immutable source revision when preparing the next package.
-_commit=2737193c8c248280073b6bacf3e8fb0bd4ac877c
+_commit=923b5a4d60a3e01f8ab0f9c648813051e904991b
 source=("$pkgname::git+https://github.com/komparator147477/waypin.git#commit=$_commit")
 sha256sums=('SKIP')
 
