@@ -11,7 +11,7 @@ license=("MIT")
 depends=("glibc" "libgcc")
 makedepends=("cargo" "git")
 source=("git+https://github.com/paypur/xpflasher.git#tag=v$pkgver")
-sha256sums=("5a5c94682f10738402a0262a27c6e3b62682ace82ea786285184849feb911e0b") # generate with "makepkg -g"
+sha256sums=('d36bbdf554bbf9ad3fe07ead33d237f45fc807f5369e374ffa3848cf54fdeef7') # generate with "makepkg -g"
 
 prepare() {
     cd "$srcdir/$pkgname"
