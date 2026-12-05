@@ -3,7 +3,7 @@
 _name=parsec
 pkgname=parsec-rocm
 pkgver=4.0.2411
-pkgrel=2
+pkgrel=3
 pkgdesc="Generic framework for architecture aware scheduling and management of micro-tasks on distributed many-core heterogeneous architectures (with ROCm)"
 arch=('x86_64')
 url="https://github.com/ICLDisco/$_name"
@@ -18,7 +18,6 @@ depends=('glibc'
          'graphviz'
          'gd'
          'libxml2'
-         'level-zero-loader'
          'python'
          'hip-runtime-amd')
 makedepends=('cmake'
@@ -32,8 +31,7 @@ makedepends=('cmake'
              'python-setuptools'
              'cython'
              'python-pandas'
-             'valgrind'
-             'level-zero-headers')
+             'valgrind')
 checkdepends=('python-pytables'
               'python-networkx')
 optdepends=('python-pandas: read PaRSEC traces as tables'
@@ -43,7 +41,7 @@ conflicts=('parsec')
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/$_name-$pkgver.tar.gz"
         'use-python-build-installer.patch'
         'sde-cmake-config.patch')
-sha256sums=('3f5750565b9f673626284dd0ba835dadea3633577fee50ac217baf43a335f2ef'
+sha256sums=('8b2d7a3b556cd382fda2cd6dc326909bea290a4ff87e64025579c9a0f539eb95'
             '602834fbc4ca080af6e31ca942301b89ae0d33089421bc9f9ce70b81d004e170'
             '40f836f4246c04a043cee49f371e8f5eb06a55f6ec8c7d9360c7a97a46eff7ca')
 
@@ -61,7 +59,7 @@ prepare() {
 
 build() {
   cd "$_name-$_name-$pkgver"
-  cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=None -DBUILD_SHARED_LIBS=ON -DPARSEC_DIST_WITH_MPI=ON -DPARSEC_GPU_WITH_LEVEL_ZERO=ON -DPARSEC_GPU_WITH_OPENCL=OFF -DPARSEC_PROF_TRACE=ON -DPARSEC_PROF_TRACE_SYSTEM="PaRSEC Binary Tracing Format" -DPARSEC_PROF_PINS=ON -DPARSEC_PROF_GRAPHER=ON -DPARSEC_PROF_TRACE_SCHEDULING_EVENTS=ON -DPARSEC_PROF_TRACE_ACTIVE_ARENA_SET=ON -DPARSEC_PROF_TRACE_PTG_INTERNAL_INIT=ON -DPARSEC_PROF_RUSAGE_EU=ON -DBUILD_TESTING=OFF -DPARSEC_GPU_WITH_CUDA=OFF -DPARSEC_GPU_WITH_HIP=ON -DCMAKE_PREFIX_PATH=/opt/rocm -Wno-dev
+  cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=None -DBUILD_SHARED_LIBS=ON -DPARSEC_DIST_WITH_MPI=ON -DPARSEC_GPU_WITH_LEVEL_ZERO=OFF -DPARSEC_GPU_WITH_OPENCL=OFF -DPARSEC_PROF_TRACE=ON -DPARSEC_PROF_TRACE_SYSTEM="PaRSEC Binary Tracing Format" -DPARSEC_PROF_PINS=ON -DPARSEC_PROF_GRAPHER=ON -DPARSEC_PROF_TRACE_SCHEDULING_EVENTS=ON -DPARSEC_PROF_TRACE_ACTIVE_ARENA_SET=ON -DPARSEC_PROF_TRACE_PTG_INTERNAL_INIT=ON -DPARSEC_PROF_RUSAGE_EU=ON -DBUILD_TESTING=OFF -DPARSEC_GPU_WITH_CUDA=OFF -DPARSEC_GPU_WITH_HIP=ON -DCMAKE_PREFIX_PATH=/opt/rocm -Wno-dev
   cmake --build build
 }
 
