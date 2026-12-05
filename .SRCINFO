@@ -1,0 +1,35 @@
+pkgbase = gt-mod-manager-bin
+	pkgdesc = Desktop mod manager for GT3 Revisited and GT4 Revisited, packaged from the official Linux AppImage
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/sxdot/GT-Mod-Manager
+	arch = x86_64
+	license = LGPL-3.0-or-later
+	makedepends = squashfs-tools
+	depends = bash
+	depends = glibc
+	depends = gcc-libs
+	depends = zlib
+	depends = fontconfig
+	depends = freetype2
+	depends = libglvnd
+	depends = libx11
+	depends = libxcb
+	depends = libxkbcommon
+	depends = wayland
+	depends = hicolor-icon-theme
+	optdepends = gt3-revisited-bin: play the mods installed for Gran Turismo 3 Revisited
+	optdepends = gt4-revisited-bin: play the mods installed for Gran Turismo 4 Revisited
+	provides = gt-mod-manager=0.3.0
+	conflicts = gt-mod-manager
+	noextract = GTModManager-0.3.0.AppImage
+	options = !strip
+	options = !debug
+	source = GTModManager-0.3.0.AppImage::https://github.com/sxdot/GT-Mod-Manager/releases/download/v0.3.0/GTModManager-0.3.0-linux-x86_64.AppImage
+	source = LICENSE-0.3.0::https://raw.githubusercontent.com/sxdot/GT-Mod-Manager/v0.3.0/LICENSE
+	source = COPYING-0.3.0::https://raw.githubusercontent.com/sxdot/GT-Mod-Manager/v0.3.0/COPYING
+	sha256sums = 8dd638f1daabf6e2f8eed4910a1740df468a0a065273e181029cd20766789abd
+	sha256sums = 996af0513df21f7496288951c41428a03c174e9e4a9d63665c57d670f845ccb1
+	sha256sums = fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0
+
+pkgname = gt-mod-manager-bin
