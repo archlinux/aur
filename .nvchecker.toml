@@ -1,0 +1,5 @@
+# SourceForge has no nvchecker source type -- regex over the project RSS feed.
+[rxvt]
+source = "regex"
+url = "https://sourceforge.net/projects/rxvt/rss?path=/"
+regex = 'rxvt-([0-9.]+)\.tar\.gz'
