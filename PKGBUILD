@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=xn-ptts-bin
-pkgver=0.8.0
+pkgver=0.8.1
 pkgrel=1
 pkgdesc="Phonon text-to-speech inference using xn"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/ptts-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/ptts-${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('a1738a28e3e9c2879de9de7df383d0a080e4f17b95b9eeb332dac5f01af7c209')
-sha256sums_aarch64=('c1d504f7bd6d58e346730da2202e38decdba1dcb5128069dd8cbbd8f21cc0015')
+sha256sums_x86_64=('36859561cd7dc65db5f7f3f577e6df5fdd0e11dabbce966f3842fc4b9c5354a6')
+sha256sums_aarch64=('be761cd75cd8cacd59e4582a2740354f893e07e9519e7c9a3e3b073a7c928a97')
 
 package() {
   local _dir
