@@ -2,7 +2,7 @@
 # shellcheck disable=SC2034
 # Maintainer: Chmouel Boudjnah <chmouel@chmouel.com>
 pkgname=sheprd-bin
-pkgver=20261204.1
+pkgver=20261205.1
 pkgrel=1
 pkgdesc="Native GPUI client for an installed Herdr daemon (formerly herdr-gpui)"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ replaces=('herdr-gpui')
 source_x86_64=(
   "Sheprd-${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/sheprd-labs/sheprd/releases/download/v${pkgver}/Sheprd-${pkgver}-x86_64-unknown-linux-gnu.tar.gz"
 )
-sha256sums_x86_64=('b0424b107c9865b4810183698cdfd250267b9cb89540f9a248c57b864fca8f68')
-sha256sums_aarch64=('ab23c6db152f5f49b069ef8e033ecd72fc5e06472ca110f63a31e4594e1046c1')
+sha256sums_x86_64=('440c16c900313ce6a0a78e86320f58d8cf7b4e86318b2a36b4a7bde9e3887ae8')
+sha256sums_aarch64=('9b931221222445676ea77ceb754ed312406e63983a1b072849cbe6ab953c86ea')
 
 source_aarch64=(
   "Sheprd-${pkgver}-aarch64-unknown-linux-gnu.tar.gz::https://github.com/sheprd-labs/sheprd/releases/download/v${pkgver}/Sheprd-${pkgver}-aarch64-unknown-linux-gnu.tar.gz"
