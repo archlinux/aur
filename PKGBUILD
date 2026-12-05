@@ -7,7 +7,7 @@
 # Contributor: Hexchain Tong <i at hexchain dot org>
 
 pkgname=megasync
-pkgver=6.7.1.0
+pkgver=7.0.0.3
 pkgrel=1
 pkgdesc='Official MEGA desktop application for syncing with MEGA Cloud Drive'
 arch=('x86_64')
@@ -24,28 +24,25 @@ depends=(
     'libsodium'
     'libstdc++'
     'libuv'
-    'libxcb'
     'libzen'
     'openssl'
-    'qt5-base'
-    'qt5-declarative'
-    'qt5-graphicaleffects'
-    'qt5-quickcontrols'
-    'qt5-quickcontrols2'
-    'qt5-svg'
-    'qt5-x11extras'
+    'qt6-base'
+    'qt6-declarative'
+    'qt6-scxml'
+    'qt6-svg'
     'sqlite'
     'zlib')
 makedepends=(
     'cmake'
     'git'
-    'qt5-tools')
-source=("git+https://github.com/meganz/MEGAsync.git#tag=v${pkgver}_Linux"
+    'qt6-tools'
+    'vulkan-headers')
+source=("git+https://github.com/meganz/MEGAsync.git#tag=v${pkgver}_OSX"
         'meganz-sdk'::'git+https://github.com/meganz/sdk.git'
         '010-megasync-sdk-fix-cmake-dependencies-detection.patch'
         '020-megasync-app-fix-cmake-dependencies-detection.patch'
         '030-megasync-app-disable-isolated-gfx-for-disabling-freeimage-in-sdk.patch')
-sha256sums=('fe528c370a9701b59382cd52ba86dcecafc16d7799fd5ddecbb300792b6926a9'
+sha256sums=('b66aa26f96c05e10a03a69f521482eb45b66d4c8494bb53b3fce531d36b9b992'
             'SKIP'
             '5219537875385e9399b1a76a5775722053880cdfc0c33b5726504e020e11ad70'
             'a5883be2d00dbacaacf78231bfeeac27f4e8a471c3256370e94fec3e55b1d171'
