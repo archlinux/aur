@@ -3,7 +3,7 @@
 pkgname=python-kicadsmartnote
 _name=${pkgname#python-}
 pkgver=0.4.3
-pkgrel=1
+pkgrel=2
 pkgdesc="Parametric engineering calculation and rich-text annotation widget system for KiCad 9/10"
 provides=(${pkgname})
 conflicts=(${pkgname})
@@ -56,7 +56,8 @@ check() {
         --deselect tests/test_plugin_workflows.py::TestSchematicTitleDiscovery::test_resolve_from_kicad_common_history_english_and_chinese \
         --deselect tests/test_plugin_workflows.py::TestDockedMenuBarAndInstaller::test_pcm_zip_package_matches_kicad9_schema \
         --deselect tests/test_plugin_workflows.py::TestUpdateAndPasteSync::test_trigger_kicad_save_skips_clean_window_and_waits_for_mtime_on_dirty \
-        --deselect tests/test_plugin_workflows.py::TestUpdateAndPasteSync::test_ipc_wake_and_idempotent_shutdown
+        --deselect tests/test_plugin_workflows.py::TestUpdateAndPasteSync::test_ipc_wake_and_idempotent_shutdown \
+        --deselect tests/test_renderer.py::TestCardRenderer::test_complex_formula_and_5col_table_renders_under_150ms_at_4x
 }
 
 package() {

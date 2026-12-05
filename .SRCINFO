@@ -1,7 +1,7 @@
 pkgbase = python-kicadsmartnote
 	pkgdesc = Parametric engineering calculation and rich-text annotation widget system for KiCad 9/10
 	pkgver = 0.4.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/KK0571/KiCadSmartNote
 	arch = any
 	license = MIT
