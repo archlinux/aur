@@ -1,6 +1,6 @@
 pkgbase = rustzone-bin
-	pkgdesc = Native GPUI student client for DMU LearningZone (prebuilt binary)
-	pkgver = 0.4.1
+	pkgdesc = Native student client for DMU LearningZone (prebuilt binary)
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/qwlp/rustzone
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = rustzone-bin
 	provides = rustzone
 	conflicts = rustzone
 	options = !strip
-	source = rustzone-0.4.1-x86_64.tar.gz::https://github.com/qwlp/rustzone/releases/download/v0.4.1/rustzone-0.4.1-x86_64.tar.gz
-	sha256sums = 2df6c20b03ca17dccd8b89610ea369b4d396e493fae02f318a069b241a700029
+	source = rustzone-0.5.0-x86_64.tar.gz::https://github.com/qwlp/rustzone/releases/download/v0.5.0/rustzone-0.5.0-x86_64.tar.gz
+	sha256sums = 00c7dee5620084e0ce73dcc0c0d5f51ccda02c1171788e771b5fa5c0e297f953
 
 pkgname = rustzone-bin
