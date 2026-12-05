@@ -1,6 +1,6 @@
 # Maintainer: Martin Kopecký <kopecky@thekrew.app>
 pkgname=spot-bin
-pkgver=0.11.1
+pkgver=0.12.1
 pkgrel=1
 pkgdesc='TOML+CSS dialog runtime for Wayland (layer-shell overlays), prebuilt binary'
 arch=('x86_64')
@@ -18,10 +18,10 @@ source=("spot-linux-x64-$pkgver::$_release/spot-linux-x64"
         "spot-approve-linux-x64-$pkgver::$_release/spot-approve-linux-x64"
         "spot-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 noextract=("spot-linux-x64-$pkgver" "spot-mod-host-linux-x64-$pkgver" "spot-approve-linux-x64-$pkgver")
-sha256sums=('997569069fae37ba992be9690fe027359f3a3425af996dda79e70b1215c495d0'
-            '88a99e3ba804c594af068a309de3281d01ad2ae89369197494c89cffa6e6a56c'
-            'f0d62c6a809d136821d87632ea5cf67944fec9b85a6dcf7521f74a44aa0c4c37'
-            'eadd3b240d6008e18b6f8c96263a457b64e42f39b5503a81ab8645489cdebb93')
+sha256sums=('288926714b6b4a22973b7e19a88846a3daf9e5125dd62bb14e344251c80c1ee7'
+            '443eef82dfea1ee743043400ffcebb4ae4dec5fe23a29685b37d5e3f9d62bef3'
+            '8627370d5ab09f297bb000eae39c54381906703ad5906c9ded61c3812ac39434'
+            'bb3d4b1219b848849ad94b6eba6319bef54155956a3e824c7b201a21d40a9be7')
 
 package() {
   install -Dm755 "$srcdir/spot-linux-x64-$pkgver" "$pkgdir/usr/bin/spot"
@@ -29,6 +29,9 @@ package() {
   install -Dm755 "$srcdir/spot-mod-host-linux-x64-$pkgver" "$pkgdir/usr/bin/spot-mod-host"
   # Runs as root, through your own /etc/spot/escalate: where spot looks for it.
   install -Dm755 "$srcdir/spot-approve-linux-x64-$pkgver" "$pkgdir/usr/lib/spot/spot-approve"
+  # The password popup of root commands: spot itself, by the name sudo -A
+  # runs it as from the escalator (SUDO_ASKPASS, fixed in the script).
+  ln -s /usr/bin/spot "$pkgdir/usr/lib/spot/spot-askpass"
   cd "$srcdir/spot-$pkgver"
   # An example only: installing an escalator is your own act.
   install -Dm755 packaging/escalate.example "$pkgdir/usr/share/spot/escalate.example"
