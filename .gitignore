@@ -1,0 +1,13 @@
+# makepkg: downloaded sources, build folders and built packages
+/src/
+/pkg/
+*.tar.gz
+*.tar.zst
+*.pkg.tar.*
+*.log
+LICENSE-*
+
+# editor swap files
+*.kate-swp
+*.swp
+*~
