@@ -6,22 +6,21 @@ arch=('x86_64')
 url="https://github.com/Vendicated/DiscordPhoenixPatcher"
 license=('custom')
 depends=('gtk3' 'libnotify' 'libxss' 'nss' 'xdg-utils' 'libxtst' 'at-spi2-core' 'libpulse')
-makedepends=('git' 'nodejs' 'curl' 'jq')
-source=("git+https://github.com/Vendicated/DiscordPhoenixPatcher.git")
-sha256sums=('SKIP')
+makedepends=('git' 'nodejs' 'brotli')
+source=("git+https://github.com/Vendicated/DiscordPhoenixPatcher.git"
+        "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/$pkgver/full.distro")
+sha256sums=('SKIP'
+            '5689e6479bdccb547030349b3475df98b37b9874ed751b6d927ea683888ff084')
 options=('!strip' '!debug' '!lto')
 COMPRESSZST=(zstd -c -T0 -6 -)
 
-pkgver() {
-  curl -fsSL 'https://updates.discord.com/distributions/phoenix/manifests/latest?platform=linux&arch=x64&channel=development' |
-    jq -r '.full.host_version | join(".")'
-}
-
 prepare() {
-  # the patcher downloads Discord's official build, verifies its sha256 and rewrites the gate check
   rm -rf "$srcdir/app"
-  cd "$srcdir/DiscordPhoenixPatcher"
-  node scripts/patchDesktop.ts --platform linux --architecture x64 --output "$srcdir/app"
+  mkdir -p "$srcdir/app"
+  brotli -dc "$srcdir/full.distro" | bsdtar -xf - -C "$srcdir/app" --strip-components=1 'files/*'
+
+  # rewrite the "2026-11-phoenix-app-access" gate function to return true
+  node "$startdir/patch-host.mjs" "$srcdir/DiscordPhoenixPatcher" "$srcdir/app/bin/DiscordDevelopment"
 }
 
 package() {
