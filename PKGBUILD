@@ -4,7 +4,7 @@
 # Contributor: Klaus Alexander Seiﬆrup <$(echo 0x1fd+d59decfa=40 | tr 0-9+a-f=x ka-i@p-u.l)>
 
 pkgname=simplex-desktop-bin
-pkgver=7.1.4
+pkgver=7.1.6
 pkgrel=1
 pkgdesc='SimpleX Chat, the first messaging network operating without user identifiers of any kind (pre-compiled)'
 arch=('x86_64')
@@ -14,7 +14,7 @@ url='https://simplex.chat/'
 license=('AGPL-3.0-or-later')
 source=("$pkgname-$pkgver.deb::https://github.com/simplex-chat/simplex-chat/releases/download/v$pkgver/simplex-desktop-ubuntu-22_04-x86_64.deb")
 # SHA512 digest taken from release page on Microsoft GitHub
-sha512sums=('2ab04b32564392d507e12a7b42742501ff781e8a8bd65254a81bb2d592555e1dcba31207fcb98f873fe1367bf83d00082c5552a6d6536311df8a5cc5c434d63c')
+sha512sums=('d14517e20a6d028022a6b87fbf76a96dfb73a7b7385d7aa28773495be0a08bdf18887faf985fdf8e92a57b0709fd2fcae5d62f9cafbb799a4461da83b4f19185')
 
 depends=(
     'alsa-lib'

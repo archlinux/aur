@@ -1,6 +1,6 @@
 pkgbase = simplex-desktop-bin
 	pkgdesc = SimpleX Chat, the first messaging network operating without user identifiers of any kind (pre-compiled)
-	pkgver = 7.1.4
+	pkgver = 7.1.6
 	pkgrel = 1
 	url = https://simplex.chat/
 	arch = x86_64
@@ -32,7 +32,7 @@ pkgbase = simplex-desktop-bin
 	conflicts = simplex-desktop
 	options = !debug
 	options = !strip
-	source = simplex-desktop-bin-7.1.4.deb::https://github.com/simplex-chat/simplex-chat/releases/download/v7.1.4/simplex-desktop-ubuntu-22_04-x86_64.deb
-	sha512sums = 2ab04b32564392d507e12a7b42742501ff781e8a8bd65254a81bb2d592555e1dcba31207fcb98f873fe1367bf83d00082c5552a6d6536311df8a5cc5c434d63c
+	source = simplex-desktop-bin-7.1.6.deb::https://github.com/simplex-chat/simplex-chat/releases/download/v7.1.6/simplex-desktop-ubuntu-22_04-x86_64.deb
+	sha512sums = d14517e20a6d028022a6b87fbf76a96dfb73a7b7385d7aa28773495be0a08bdf18887faf985fdf8e92a57b0709fd2fcae5d62f9cafbb799a4461da83b4f19185
 
 pkgname = simplex-desktop-bin
