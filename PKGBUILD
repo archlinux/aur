@@ -1,6 +1,6 @@
 # Maintainer: hoornet <hoornet@users.noreply.github.com>
 pkgname=vega-nostr-git
-pkgver=0.16.4
+pkgver=0.17.0
 pkgrel=1
 pkgdesc="Cross-platform Nostr desktop client with Lightning integration"
 arch=('x86_64')
@@ -78,16 +78,18 @@ package() {
     install -Dm644 "src-tauri/icons/128x128@2x.png" \
         "$pkgdir/usr/share/icons/hicolor/256x256/apps/vega.png"
 
-    # Desktop entry
+    # Desktop entry. MimeType and %u make Vega a handler of nostr: links, which
+    # arrive as its argument.
     install -Dm644 /dev/stdin \
         "$pkgdir/usr/share/applications/vega.desktop" << 'EOF'
 [Desktop Entry]
 Name=Vega
 Comment=Nostr desktop client
-Exec=env WEBKIT_DISABLE_DMABUF_RENDERER=1 /usr/bin/vega
+Exec=env WEBKIT_DISABLE_DMABUF_RENDERER=1 /usr/bin/vega %u
 Icon=vega
 Type=Application
 Categories=Network;InstantMessaging;
+MimeType=x-scheme-handler/nostr;
 StartupNotify=true
 EOF
 
