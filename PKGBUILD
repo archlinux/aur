@@ -1,5 +1,5 @@
 pkgname=openchamber-desktop-appimage
-pkgver=2.8.2
+pkgver=2.9.0
 pkgrel=1
 pkgdesc='Desktop and web interface for OpenCode AI agent'
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('fuse2')
 source=(
   "https://github.com/openchamber/openchamber/releases/download/v${pkgver}/OpenChamber-${pkgver}-linux-x86_64.AppImage"
 )
-sha512sums=('b1ba55227b9c55afe5d8ccdada4d0db2cab5500ae5a6c6e36b96360c23460b99a90133e4c6b01b882ce4ce9d786499099201e5962145a930a41153970acd4394')
+sha512sums=('33f407061a3b49ba311283a8b55ef676cd8a3121c9e9a327b0a698cd20888728470410672adf3aa08dba3eaf1ee4cf3b5f2eda0d89ba6dd409976477e82d714b')
 
 _installdir=/opt/openchamber
 
