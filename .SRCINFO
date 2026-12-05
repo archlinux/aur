@@ -1,0 +1,19 @@
+pkgbase = vexor-bin
+	pkgdesc = Semantic search for files and code from the command line
+	pkgver = 0.31.0
+	pkgrel = 1
+	url = https://github.com/scarletkc/vexor
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = zlib
+	provides = vexor
+	conflicts = vexor
+	options = !strip
+	options = !debug
+	source = vexor-0.31.0-LICENSE::https://raw.githubusercontent.com/scarletkc/vexor/v0.31.0/LICENSE
+	sha256sums = c0fed300a465975b7d2e8606c564bd36290f33fd2109cd342e694bcaf401b0bf
+	source_x86_64 = vexor-0.31.0-x86_64::https://github.com/scarletkc/vexor/releases/download/v0.31.0/vexor-0.31.0-linux
+	sha256sums_x86_64 = 6db9ecede4ae20d31c2b20812efd4fd486d5075e9965118c4b7b0d3e65688c47
+
+pkgname = vexor-bin
