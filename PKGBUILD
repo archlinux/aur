@@ -6,7 +6,7 @@
 
 pkgname=owlpolkit-bin
 _pkgname=owlpolkit
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc='Polkit authentication agent for the owl desktop: a layer-shell card whose dot row never shows the password length (prebuilt)'
 arch=(x86_64)
@@ -20,7 +20,7 @@ conflicts=("$_pkgname")
 # makepkg splits its symbols into an owlpolkit-bin-debug nobody needs.
 options=(!debug)
 source=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-linux.tar.gz")
-b2sums=('f468312262d881cb0f1f8b9668f37a51dbaefae516a4e0759d39dfa1d0c33eeeda79fbf865fc01f58a6deab80204d6d962db0cb99f58dad9803b861d145671aa')
+b2sums=('8a676e89e38f957f419faead3f6e70957ed7f1c1f717e3730a111f6a2179f4fcdea072b67d414db9ad4e885cf61d006f7c9c9458f1e62dc1d0c85ab7acaaeac9')
 
 package() {
   cd "$_pkgname-$pkgver-x86_64-linux"
