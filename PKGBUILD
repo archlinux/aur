@@ -5,7 +5,7 @@
 # https://gitlab.manjaro.org/packages/extra/pamac
 
 pkgname=pamac-gtk3
-pkgver=10.6.0+2+g036cf36d
+pkgver=10.8.0
 pkgrel=1
 pkgdesc="A Package Manager based on libalpm with AUR and Appstream support (GTK3)"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,7 @@ depends=(
   'gtk3'
   'libhandy'
   'libnotify'
-  'libpamac-aur>=11.7.0'
-  'pamac-cli>=11.7.0'
+  'libpamac-aur>=12.0.0'
 )
 makedepends=(
   'asciidoc'
@@ -28,14 +27,15 @@ makedepends=(
 )
 optdepends=(
 #  'libpamac-flatpak-plugin: for Flatpak support'
-# 'libpamac-snap-plugin: for Snap support'
+#  'libpamac-snap-plugin: for Snap support'
 #  'libpamac-aur-plugin: for AUR support'
 #  'libpamac-appstream-plugin: for Appstream support'
+   'pamac-cli: for CLI commands'
 )
 provides=('pamac' 'pamac-gtk')
 conflicts=('pamac-gtk')
 options=('debug')
-_commit=036cf36deaa1bdb22d4edbb37919bbe583113bb7  # tags/v10.7.0^0
+_commit=5c3860bb9bc70060ce3395773adac8723ae251ea  # tags/v10.8.0^0
 source=("git+https://github.com/manjaro/pamac.git#commit=${_commit}")
 sha256sums=('SKIP')
 
