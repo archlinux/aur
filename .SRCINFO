@@ -1,7 +1,7 @@
 pkgbase = wordcraft-git
 	pkgdesc = vibe coded clean-room reimplementation of Microsoft Word (Git HEAD)
-	pkgver = 0.9.0.r562.g8e98636
-	pkgrel = 2
+	pkgver = 0.15.1.r914.g6ef13b2
+	pkgrel = 1
 	url = https://getartcraft.com/apps/wordcraft
 	arch = x86_64
 	license = MIT
@@ -9,15 +9,17 @@ pkgbase = wordcraft-git
 	makedepends = cargo
 	makedepends = git
 	depends = glibc
+	depends = harfbuzz
 	depends = hicolor-icon-theme
 	depends = libgcc
-	provides = wordcraft=0.9.0.r562.g8e98636
+	provides = wordcraft=0.15.1.r914.g6ef13b2
 	conflicts = wordcraft
 	source = git+https://github.com/storytold/wordcraft.git
 	sha256sums = SKIP
 
 pkgname = wordcraft-git
 	depends = glibc
+	depends = harfbuzz
 	depends = hicolor-icon-theme
 	depends = libgcc
 	depends = libgcc_s.so

@@ -2,14 +2,15 @@
 
 pkgname=wordcraft-git
 _pkgname=${pkgname%-git}
-pkgver=0.9.0.r562.g8e98636
-pkgrel=2
+pkgver=0.15.1.r914.g6ef13b2
+pkgrel=1
 url="https://getartcraft.com/apps/$_pkgname"
 _url="https://github.com/storytold/$_pkgname"
 pkgdesc='vibe coded clean-room reimplementation of Microsoft Word (Git HEAD)'
 arch=(x86_64)
 license=(MIT Apache-2.0)
 depends=(glibc # libc.so libm.so
+         harfbuzz
          hicolor-icon-theme
          libgcc)
 makedepends=(cargo
@@ -31,9 +32,12 @@ _srcenv() {
 		export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
 	fi
 	export CARGO_PROFILE_RELEASE_OPT_LEVEL=3
+	CFLAGS+=' -fno-lto'
+	CXXFLAGS+=' -fno-lto'
+	RUSTFLAGS+=' -C link-arg=-lharfbuzz-subset'
+	RUSTFLAGS+=" --remap-path-prefix $PWD=/"
 	export CARGO_TARGET_DIR=target
 	export RUSTUP_TOOLCHAIN=stable
-	CFLAGS+=' -fno-lto'
 }
 
 _icons=(512 256 128 64 48 32 16)
