@@ -1,6 +1,6 @@
 pkgbase = python-firedrake-fiat
 	pkgdesc = FInite element Automatic Tabulator
-	pkgver = 2026.10.0
+	pkgver = 2026.10.1
 	pkgrel = 1
 	url = https://github.com/firedrakeproject/fiat
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = python-firedrake-fiat
 	depends = python-symengine
 	depends = python-sympy
 	options = !emptydirs
-	source = fiat-2026.10.0.tar.gz::https://github.com/firedrakeproject/fiat/archive/2026.10.0.tar.gz
-	sha512sums = 6c48735bdfaf76dc402a00ba826872ef3e16553bb2327809d94a119274524acff40cb44f206fafcba3b6e30ac63db3f8005c18558e77bd2be46a508eab55f141
+	source = fiat-2026.10.1.tar.gz::https://github.com/firedrakeproject/fiat/archive/2026.10.1.tar.gz
+	sha512sums = 69b39a84450ecaa1901af5e5873385ae49ec482f4433d2dfad102d91921d6e2b14a96aff71585e2002441193867608a9e236c1ac6077d2e1872284e2e58e7e32
 
 pkgname = python-firedrake-fiat

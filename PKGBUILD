@@ -2,7 +2,7 @@
 _base=fiat
 pkgname=python-firedrake-${_base}
 pkgdesc="FInite element Automatic Tabulator"
-pkgver=2026.10.0
+pkgver=2026.10.1
 pkgrel=1
 arch=(any)
 url="https://github.com/firedrakeproject/${_base}"
@@ -12,7 +12,7 @@ makedepends=(python-build python-installer python-setuptools)
 checkdepends=(python-pytest git)
 options=(!emptydirs)
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz)
-sha512sums=('6c48735bdfaf76dc402a00ba826872ef3e16553bb2327809d94a119274524acff40cb44f206fafcba3b6e30ac63db3f8005c18558e77bd2be46a508eab55f141')
+sha512sums=('69b39a84450ecaa1901af5e5873385ae49ec482f4433d2dfad102d91921d6e2b14a96aff71585e2002441193867608a9e236c1ac6077d2e1872284e2e58e7e32')
 
 build() {
 	cd ${_base}-${pkgver}
