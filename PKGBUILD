@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=nginx-build-bin
-pkgver=0.16.34
+pkgver=0.16.35
 pkgrel=1
 pkgdesc="Seamless nginx builder"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/nginx-build-linux-amd64-${pkgver}.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/nginx-build-linux-arm64-${pkgver}.tar.gz")
-sha256sums_x86_64=('bfd7f3aa477886f26b27a68d9243d436ce6d1552dfa797ccb17c2da0a188234a')
-sha256sums_aarch64=('2397a20f5192a74ea1d4e6c9f039310283972e5bf384e30347d747225e7443a1')
+sha256sums_x86_64=('34c75cf58f02a178032108dbaed6e2ddc79b81c5e0592427f84536c975e5b2aa')
+sha256sums_aarch64=('6f3904c49798e7d1f6846de674b2980bcabf54265cd644b642e72fa532345403')
 
 package() {
   install -Dm755 "nginx-build" "${pkgdir}/usr/bin/nginx-build"
