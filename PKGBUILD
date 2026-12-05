@@ -1,6 +1,6 @@
 # Maintainer: Yaroslav Krytsun <slavko7 at gmail dot com>
 pkgname=dyedfox-radio
-pkgver=0.8.3
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="Desktop internet radio player"
 arch=('any')
