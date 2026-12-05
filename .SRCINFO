@@ -1,6 +1,6 @@
 pkgbase = c-evo-dh
 	pkgdesc = C-evo: Distant Horizon, Empire Building Game
-	pkgver = 3.4
+	pkgver = 3.5
 	pkgrel = 1
 	url = https://git.code.sf.net/p/c-evo-eh/code
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = c-evo-dh
 	license = CC-BY-3.0
 	makedepends = git
 	makedepends = fpc
-	makedepends = lazarus-gtk2
+	makedepends = lazbuild
 	depends = gtk2
 	depends = gdk-pixbuf2
 	depends = glib2
@@ -21,7 +21,7 @@ pkgbase = c-evo-dh
 	depends = bash
 	depends = hicolor-icon-theme
 	optdepends = sox: Needed for sounds if ffmpeg not installed
-	source = c-evo-dh-3.4::git+https://git.code.sf.net/p/c-evo-eh/code#tag=3.4
-	sha256sums = 91fd862adafcb2a433c8f8bb6fc4711261a59e20c7d92a1bbf2fc527b3aea70c
+	source = c-evo-dh-3.5::git+https://git.code.sf.net/p/c-evo-eh/code#tag=3.5
+	sha256sums = 7122b15e71f72411191e0ad4db1d54b038b40368bdba47b83a77de9f3906a550
 
 pkgname = c-evo-dh
