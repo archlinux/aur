@@ -1,6 +1,6 @@
 pkgbase = noir-audit-bin
 	pkgdesc = Desktop Android privacy audit TUI: audits app permissions, reporting endpoints and data flows over adb, with reversible fixes (prebuilt binary)
-	pkgver = 0.4.7
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/Verlintas/NOIR
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = noir-audit-bin
 	optdepends = jadx: decompile single APKs for deep analysis
 	provides = noir-audit
 	options = !strip
-	source = LICENSE::https://raw.githubusercontent.com/Verlintas/NOIR/v0.4.7/LICENSE
+	source = LICENSE::https://raw.githubusercontent.com/Verlintas/NOIR/v0.5.0/LICENSE
 	sha256sums = 5cff0504757e04b6c4cf1aed536a2618ac0f3df2c8f3365a67fbf12630bad7f4
-	source_x86_64 = noir-audit-bin-0.4.7.zip::https://github.com/Verlintas/NOIR/releases/download/v0.4.7/noir-v0.4.7-Linux-portable.zip
-	sha256sums_x86_64 = dd96a4b15f3654a78e4a2c9363824481f0924e32927b28471902115f92eaf2be
+	source_x86_64 = noir-audit-bin-0.5.0.zip::https://github.com/Verlintas/NOIR/releases/download/v0.5.0/noir-v0.5.0-Linux-portable.zip
+	sha256sums_x86_64 = f94a13fafb4e7345f6cc971dfd3a219470bf1f9e9ddc3d2c7ebfa3debcd93552
 
 pkgname = noir-audit-bin
