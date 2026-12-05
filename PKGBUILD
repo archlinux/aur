@@ -4,7 +4,7 @@ _pkgauthor=sorashii
 _pkgname=riftbar
 
 pkgname=${_pkgname}-bin
-pkgver=0.3.2
+pkgver=0.3.3
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -31,7 +31,7 @@ source=(
 
 options=(!debug)
 
-sha256sums=('7f03ba533a3658711678dd5405765cd33afdd5079dc3abd643068c915a0ce912'
+sha256sums=('384e0005a87d6a6fc708fceb176c2f1ee6c5f348199ef3a912447827eeb6a867'
             'SKIP'
             'SKIP')
 
