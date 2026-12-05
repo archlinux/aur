@@ -1,6 +1,6 @@
 # Maintainer: Archion <archion11@proton.me>
 pkgname=goboscript-git
-pkgver=v3.2.1.r572.ec3ddf3
+pkgver=v3.2.1.r580.3d82fe2
 pkgrel=1
 pkgdesc="goboscript is the Scratch compiler"
 arch=('x86_64')
