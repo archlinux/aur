@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=tldraw-offline-bin
-pkgver=1.25.0
+pkgver=1.26.0
 pkgrel=1
 pkgdesc="A local whiteboard for you and your agents"
 arch=('x86_64' 'aarch64')
@@ -26,8 +26,8 @@ options=('!strip' '!debug')
 # product still installs itself as tldraw-offline (binary, desktop file, icons).
 source_x86_64=("${pkgname}-${pkgver}-x86_64.deb::https://github.com/tldraw/tldraw-offline/releases/download/v${pkgver}/tldraw-office-linux-amd64.deb")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.AppImage::https://github.com/tldraw/tldraw-offline/releases/download/v${pkgver}/tldraw-office-linux-arm64.AppImage")
-sha256sums_x86_64=('fd2353701b431ed1dfdec1d84fcf7e0d393db80468df006e8bfaf7a5b0d61ea2')
-sha256sums_aarch64=('1b296ee6e0c1b02522de4e98e2d493306c6e9dab5f3960f2cd2445d69277e6b6')
+sha256sums_x86_64=('55cb98b547ef5c59a917470e15f202f31a7e99eb916336338cf2d317e1bce457')
+sha256sums_aarch64=('6bdeec0255adde2a8255185101ee3b033902ffa591f4414772a15fb33eb17946')
 noextract=(
     "${pkgname}-${pkgver}-x86_64.deb"
     "${pkgname}-${pkgver}-aarch64.AppImage"
