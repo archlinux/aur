@@ -1,0 +1,6 @@
+# Removed from current Debian (source = "debianpkg" returns nothing), so regex
+# over the archive.debian.org pool directory listing instead.
+[nagircbot]
+source = "regex"
+url = "https://archive.debian.org/debian/pool/main/n/nagircbot/"
+regex = 'nagircbot_([0-9.]+)\.orig\.tar\.gz'
