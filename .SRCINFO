@@ -1,7 +1,7 @@
 pkgbase = github-copilot-bin
 	pkgdesc = GitHub Copilot desktop application
 	pkgver = 1.6.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/github/app
 	arch = x86_64
 	arch = aarch64
@@ -14,7 +14,8 @@ pkgbase = github-copilot-bin
 	depends = libayatana-appindicator
 	depends = libcurl-gnutls
 	depends = libpulse
-	depends = openssl
+	depends = libcrypto.so=3-64
+	depends = libssl.so=3-64
 	depends = webkit2gtk-4.1
 	provides = github-copilot
 	conflicts = github-copilot
