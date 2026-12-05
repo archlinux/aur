@@ -2,8 +2,8 @@
 pkgname=remya-bar-bin
 pkgdesc="A Material Design 3 Expressive desktop bar for Hyprland on Linux"
 _app_id=remya_bar
-_upstream_ver=0.4.0
-pkgver=0.4.0
+_upstream_ver=0.4.1
+pkgver=0.4.1
 pkgrel=1
 arch=('x86_64')
 url="https://github.com/remyhuang03/remya-bar"
@@ -75,5 +75,5 @@ EOF
 provides=("remya-bar=${pkgver}")
 conflicts=('remya-bar' 'remya-bar-git')
 source=("${_app_id}-${_upstream_ver}-linux-x86_64.tar.zst::${url}/releases/download/v${_upstream_ver}/${_app_id}-${_upstream_ver}-linux-x86_64.tar.zst")
-sha256sums=('f859951f477bb0b51f8b4727948a17bce76a060ad5f6d8eb5a0f3fcfc58be5d4')
+sha256sums=('223766981591448bf311cf75abc2a68e7f212fbc33ac1f02be57f0fe82927f6f')
 _srcdir="${_app_id}-${_upstream_ver}-linux-x86_64"
