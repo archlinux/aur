@@ -2,7 +2,7 @@
 
 pkgname=python-types-markdown
 _name=types_markdown
-pkgver=3.11.3.20261108
+pkgver=3.11.4.20261128
 pkgrel=1
 pkgdesc='Typing stubs for Markdown'
 arch=(any)
@@ -11,7 +11,7 @@ license=(Apache)
 depends=(python)
 makedepends=(python-build python-installer python-setuptools)
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
-b2sums=('0514cb4c627063d0308ad40a46202126253c389cfcbd57fc4cab023f9360de19b2af01b6153d3cdc6d75873846e55cef235dfaaec4b6fed6b7400d42da9f764b')
+b2sums=('9b070dd75e2a222cf00d5582ac2ccbe3197a067429018f3f024f9869ecead83d8181f61eddd919394c44ba4b70b7059a50f70da4030fd3bcd2fc694c79e9d9d6')
 
 build() {
   cd "$_name-$pkgver"
