@@ -1,20 +1,20 @@
 pkgbase = localgo-bin
 	pkgdesc = LocalSend v2 protocol implementation. LAN file transfer CLI
-	pkgver = 0.6.9
+	pkgver = 0.6.10
 	pkgrel = 1
 	url = https://github.com/bethropolis/localgo
-	arch = aarch64
-	arch = x86_64
 	license = MIT
 	optdepends = xclip: clipboard support on X11
 	optdepends = xsel: clipboard support on X11 (alternative)
 	optdepends = wl-clipboard: clipboard support on Wayland
-	provides = localgo
 	conflicts = localgo
 	conflicts = localgo-git
-	source_aarch64 = localgo-bin_0.6.9_aarch64.tar.gz::https://github.com/bethropolis/localgo/releases/download/v0.6.9/localgo_0.6.9_linux_arm64.tar.gz
-	sha256sums_aarch64 = bf908d8eb1b460842c10534f4199dd90dd3228d58be0f94c4490a15128146ec3
-	source_x86_64 = localgo-bin_0.6.9_x86_64.tar.gz::https://github.com/bethropolis/localgo/releases/download/v0.6.9/localgo_0.6.9_linux_amd64.tar.gz
-	sha256sums_x86_64 = d596deca26453712d9669ad7e99e6408dfc3de235b15636167b26f8f688df34b
-
+	provides = localgo
+	arch = aarch64
+	source_aarch64 = localgo-bin_0.6.10_aarch64.tar.gz::https://github.com/bethropolis/localgo/releases/download/v0.6.10/localgo_0.6.10_linux_arm64.tar.gz
+	sha256sums_aarch64 = 0b5ec9681178ff7da5b5f67e45c53f244b3cec2ec4336b92fd68b8c7e091808f
+	arch = x86_64
+	source_x86_64 = localgo-bin_0.6.10_x86_64.tar.gz::https://github.com/bethropolis/localgo/releases/download/v0.6.10/localgo_0.6.10_linux_amd64.tar.gz
+	sha256sums_x86_64 = dc1db2e09dc78f0da6dbd905a9d0d416ddbf1f2b65e8dfd9afbb552082f2dbf0
+	
 pkgname = localgo-bin
