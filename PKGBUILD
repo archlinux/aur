@@ -1,7 +1,7 @@
 # Maintainer: Liviu Nicoara <lnicoara at thinkoid dot org>
 
 pkgname=ypdf-git
-pkgver=0.1.0.r0.g154efd2
+pkgver=0.1.0.r1.g9d45a9e
 pkgrel=1
 pkgdesc="PDF parser/model library, headless Cairo renderer, and vim-style SDL2 viewer"
 arch=('x86_64' 'aarch64')
