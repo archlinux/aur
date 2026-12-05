@@ -5,7 +5,7 @@
 
 pkgname=(caribou libcaribou)
 pkgver=0.4.22
-pkgrel=3
+pkgrel=4
 url="https://wiki.gnome.org/Projects/Caribou"
 arch=(x86_64)
 license=(LGPL)
@@ -42,6 +42,7 @@ check() {
 
 package_caribou() {
   pkgdesc="A text entry and UI navigation application (on-screen keyboard)"
+  depends+=(libcaribou)
 
   mkdir -p "${pkgdir}"
   cp -a "${srcdir}/dest/"{etc,usr} "${pkgdir}/"
