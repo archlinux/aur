@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=hdfs-bin
-pkgver=2.9.0
+pkgver=2.10.0
 pkgrel=1
 pkgdesc="Native Go client and CLI for HDFS no JVM or Hadoop install required"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/gohdfs-v${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/gohdfs-v${pkgver}-linux-arm64.tar.gz")
-sha256sums_x86_64=('d41973869005e5ee8d62f0bd300aa359d3ce65764ea5eb2e568b5b3f385e1e77')
-sha256sums_aarch64=('96432ce0c3d89d20020aa7264d6846f259a5251be8ed86eba18ef50bfeda2cda')
+sha256sums_x86_64=('685ddc85482931ac3b0724452d9a7e1b67caa0885326786db09bcb8014d659cd')
+sha256sums_aarch64=('b8881712419d0aab8acf27daed2618c65a9faef54b9abdecb87326005df093e8')
 
 package() {
   local _dir
