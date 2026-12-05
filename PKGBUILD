@@ -1,7 +1,7 @@
 # Maintainer: Matt Quintanilla <matt at matt quintanilla . xyz>
 
 pkgname=riftbar
-pkgver=0.3.2
+pkgver=0.3.3
 pkgrel=1
 pkgdesc="Highly customizable GTK4 bar for Wayland written in Rust"
 arch=('x86_64')
@@ -17,7 +17,7 @@ makedepends=('cargo')
 
 
 source=("https://codeberg.org/sorashii/riftbar/archive/v$pkgver.tar.gz")
-sha256sums=('c8f90bf2fb7feefa721e4c329ed5ef75db22aec301f1f1256c2460bad26291e4')
+sha256sums=('2c92eab4bfde46a32ead2bfa5d49d350dfe349b8213a1f4cfc5c7dfdd8c24ee3')
 
 
 build() {
