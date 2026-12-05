@@ -1,14 +1,14 @@
 # Maintainer: Fabien LEFEBVRE <contact@d1ceward.com>
 
 pkgname=herokuish
-pkgver=0.11.28
+pkgver=0.11.29
 pkgrel=1
 pkgdesc='Utility for emulating Heroku build and runtime tasks in containers'
 arch=('x86_64')
 url='https://github.com/gliderlabs/herokuish'
 license=('MIT')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('8e2ec7a87ac490452eec3a4a8368ba6104a29668a28f34424c2535c61593ddac')
+sha256sums=('361082181c9a5cd378152b7826b15f69ab5e2f7a093569c5b458336326bfb635')
 makedepends=('go'
              'go-bindata')
 

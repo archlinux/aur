@@ -1,13 +1,13 @@
 pkgbase = herokuish
 	pkgdesc = Utility for emulating Heroku build and runtime tasks in containers
-	pkgver = 0.11.28
+	pkgver = 0.11.29
 	pkgrel = 1
 	url = https://github.com/gliderlabs/herokuish
 	arch = x86_64
 	license = MIT
 	makedepends = go
 	makedepends = go-bindata
-	source = herokuish-0.11.28.tar.gz::https://github.com/gliderlabs/herokuish/archive/refs/tags/v0.11.28.tar.gz
-	sha256sums = 8e2ec7a87ac490452eec3a4a8368ba6104a29668a28f34424c2535c61593ddac
+	source = herokuish-0.11.29.tar.gz::https://github.com/gliderlabs/herokuish/archive/refs/tags/v0.11.29.tar.gz
+	sha256sums = 361082181c9a5cd378152b7826b15f69ab5e2f7a093569c5b458336326bfb635
 
 pkgname = herokuish
