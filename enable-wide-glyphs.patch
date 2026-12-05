@@ -165,7 +165,7 @@
            // the xft font cell might differ from the terminal font cell,
 --- a/src/screen.C
 +++ b/src/screen.C
-@@ -976,7 +976,61 @@
+@@ -976,7 +976,63 @@
  # endif
  #endif
  
@@ -203,7 +203,9 @@
 +                  rp = linep->r + ncol - 1;
 +                }
 +
-+              if (rp)
++              // font ids index the per-style fontset, so only re-use the
++              // previous font if it is from the same fontset
++              if (rp && GET_STYLE (*rp) == GET_STYLE (rstyle))
 +                {
 +                  // XXX: this font does not show up in iso-14755 mode for the space!?
 +                  if (*tp == NOCHAR)
@@ -228,7 +230,7 @@
  
            // if the character doesn't fit into the remaining columns...
            if (ecb_unlikely (screen.cur.col > ncol - width && ncol >= width))
-@@ -2435,7 +2489,12 @@
+@@ -2435,7 +2491,12 @@
                  text--, count++, xpixel -= fwidth;
  
                // force redraw after "careful" characters to avoid pixel droppings
