@@ -1,7 +1,7 @@
 # Maintainer: Andres Morey <andres@kubetail.com>
 
 pkgname=kubetail-bin
-pkgver=0.18.1
+pkgver=0.18.3
 pkgrel=1
 pkgdesc="Real-time logging dashboard for Kubernetes"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ conflicts=('kubetail')
 source_x86_64=("https://github.com/kubetail-org/kubetail/releases/download/cli%2Fv${pkgver}/kubetail-linux-amd64")
 source_aarch64=("https://github.com/kubetail-org/kubetail/releases/download/cli%2Fv${pkgver}/kubetail-linux-arm64")
 
-sha256sums_x86_64=('f02db985113804c98748cc2b539c68171a00924af1738683a569ffb002e1520c')
-sha256sums_aarch64=('091d5fc4da02321b53d5c69790baff7b55025aea15c1fbb220c8cf40b203b005')
+sha256sums_x86_64=('45ea5da98fb16468a94e9c82ca42a34f88cba760ab6263acdee8f654f0a12c41')
+sha256sums_aarch64=('c2601d38c85a28f6806466918b8965ab202c13d29b02c8b891ac11b9538d6611')
 
 package() {
   # Map Arch → filename in release assets
