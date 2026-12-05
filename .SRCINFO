@@ -1,6 +1,6 @@
 pkgbase = nuvie-git
 	pkgdesc = A modern open-source engine for Ultima 6, Martian Dreams, and Savage Empire
-	pkgver = r1988.350c89b5
+	pkgver = r1989.759cc0c3
 	pkgrel = 1
 	url = https://github.com/nuvie/nuvie
 	arch = x86_64

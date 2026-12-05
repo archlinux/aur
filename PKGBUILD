@@ -1,6 +1,6 @@
 # Maintainer: Gustavo Ramos Rehermann (wallabra) <rehermann6046@gmail.com>
 pkgname=nuvie-git # '-bzr', '-git', '-hg' or '-svn'
-pkgver=r1988.350c89b5
+pkgver=r1989.759cc0c3
 pkgrel=1
 pkgdesc="A modern open-source engine for Ultima 6, Martian Dreams, and Savage Empire"
 arch=(x86_64)
@@ -34,6 +34,7 @@ build() {
     -W no-dev
     -D CMAKE_BUILD_TYPE=None
     -D CMAKE_INSTALL_PREFIX=/usr
+    -D CMAKE_POLICY_VERSION_MINIMUM=3.5
   )
   cmake "${cmake_options[@]}"
   cmake --build build
