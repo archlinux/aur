@@ -1,6 +1,6 @@
 pkgbase = lazyagent-go-bin
 	pkgdesc = Monitor all your coding agents from one terminal
-	pkgver = 0.16.0
+	pkgver = 0.16.3
 	pkgrel = 1
 	url = https://github.com/illegalstudio/lazyagent
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = lazyagent-go-bin
 	conflicts = lazyagent-go
 	conflicts = lazyagent-bin
 	options = !debug
-	source_x86_64 = lazyagent-go-bin-0.16.0-x86_64.tar.gz::https://github.com/illegalstudio/lazyagent/releases/download/v0.16.0/lazyagent-cli_0.16.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = f0f6940e19ccc712f0d309a064859a450a30792859b4e4144f03b40299c4c040
-	source_aarch64 = lazyagent-go-bin-0.16.0-aarch64.tar.gz::https://github.com/illegalstudio/lazyagent/releases/download/v0.16.0/lazyagent-cli_0.16.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 44c562e971c4fd8dc7e099110b43fc940ab72c9f095f7e7fae68fe814a8e8cbf
+	source_x86_64 = lazyagent-go-bin-0.16.3-x86_64.tar.gz::https://github.com/illegalstudio/lazyagent/releases/download/v0.16.3/lazyagent-cli_0.16.3_linux_amd64.tar.gz
+	sha256sums_x86_64 = 985c9ba77b4aeb9004e280b84608b718acbfe2167aed9db3f71f6062f87ba979
+	source_aarch64 = lazyagent-go-bin-0.16.3-aarch64.tar.gz::https://github.com/illegalstudio/lazyagent/releases/download/v0.16.3/lazyagent-cli_0.16.3_linux_arm64.tar.gz
+	sha256sums_aarch64 = 022f40c8d2ec2cd87ade8db0813aeb4778cc43da8297d85d1d8d0d3531fe6b4f
 
 pkgname = lazyagent-go-bin
