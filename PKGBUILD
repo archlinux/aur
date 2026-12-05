@@ -1,7 +1,7 @@
 # Maintainer: Navon John Lukose <67406856+Magniquick@users.noreply.github.com>
 # Contributor: Matteo Nista <m.nista@hotmail.it>
 pkgname=xdg-desktop-portal-gtk4-bin
-pkgver=1.7.0
+pkgver=1.7.1
 pkgrel=1
 pkgdesc='GTK4 backend for xdg-desktop-portal (prebuilt release binary)'
 arch=('x86_64')
@@ -15,8 +15,8 @@ options=('!strip' '!debug')
 # The release binary is unpatched: the local Print fixes live in the -printfix package.
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/xdg-desktop-portal-gtk4-linux-x86_64.tar.gz"
         "xdg-desktop-portal-gtk4-$pkgver.tar.gz::$url/releases/download/v$pkgver/xdg-desktop-portal-gtk4-$pkgver.tar.gz")
-sha256sums=('0acc2531c466654f510d0f1c999639aaaec686e7267675b086ff524b8ae1c1d9'
-            '9fe1cdee3ddabde8633bc5775e24736b1d036292e93e86582ef30eee7d87cbf7')
+sha256sums=('6577b79ff3067ba1c427de34f47c05752fe34978134c61f820b6ecde7ced4369'
+            '4af3ff01656be97919f05c116fb40dcb791fee5e2699e2a7ddd64739eb021aaa')
 
 package() {
   install -Dm755 "$srcdir/xdg-desktop-portal-gtk4" "$pkgdir/usr/lib/xdg-desktop-portal-gtk4"
