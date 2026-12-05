@@ -24,7 +24,7 @@ provides=("${_appname}")
 makedepends=('cmake' 'gcc' 'mold')
 depends=('glibc')
 
-options=(!strip)
+options=('!strip')
 
 source=("${pkgname}-${pkgver}.tgz::${_ghurl}/archive/${_gitversion}.tar.gz")
 sha256sums=('268baf14ae2fa4aba0273e422b40d98c746b124c78572483990e2a2a782c057e')
