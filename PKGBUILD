@@ -1,7 +1,7 @@
 # Maintainer: coffee <coffee@coffeecat.top>
 
 pkgname=specify-cli-bin
-pkgver=1.4.7
+pkgver=1.4.8
 pkgrel=1
 pkgdesc="Specify CLI, part of GitHub Spec Kit — bootstrap projects for Spec-Driven Development (SDD)"
 arch=('any')
@@ -22,8 +22,8 @@ depends=(
 makedepends=('python-installer')
 provides=('specify-cli')
 conflicts=('specify-cli')
-source=("specify_cli-1.4.7-py3-none-any.whl::https://files.pythonhosted.org/packages/54/f7/dc693d39a7f3604a3a956f60776d4ac79eba9b01979df1327389b7f2ea4b/specify_cli-1.4.7-py3-none-any.whl")
-sha256sums=('3298e5c6cf4a88696fe0af3f63a4dc5189f964efe4c1c25289b0959f7f0c04b4')
+source=("specify_cli-1.4.8-py3-none-any.whl::https://files.pythonhosted.org/packages/1c/5e/7c3d1f124e4c0d65a0c45d1380017059845a0b75966ddb61ee6b2c5efd3d/specify_cli-1.4.8-py3-none-any.whl")
+sha256sums=('a3fa9dbd50e4e9ff2c979d45912c833edf1e65887b1ab25b0e4683b675cddc2d')
 
 package() {
   cd "$srcdir"
