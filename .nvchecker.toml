@@ -1,0 +1,4 @@
+[pcmciautils]
+source = "regex"
+url = "https://kernel.org/pub/linux/utils/kernel/pcmcia/"
+regex = 'pcmciautils-([0-9]+)\.tar\.xz'
