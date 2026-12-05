@@ -2,7 +2,7 @@
 
 _pyname=vfbLib
 pkgname=python-${_pyname,,}
-pkgver=0.12.3
+pkgver=0.12.4
 pkgrel=1
 pkgdesc='Tools for converting FontLab Studio 5 (VFB) files'
 arch=(any)
@@ -19,7 +19,7 @@ makedepends=(python-{build,installer,wheel}
              python-uv-build)
 _archive=${_pyname,,}-$pkgver
 source=("https://files.pythonhosted.org/packages/source/${_pyname::1}/$_pyname/$_archive.tar.gz")
-sha256sums=('d609846e4c9bd889f2700ebab99219636bfbb22ad6b8b8f016abf5ece06f754c')
+sha256sums=('e84baffc77c85b5fbc473b7f06601538efb03f913b7481249c4a6de3270d3397')
 
 build() {
 	cd "$_archive"
