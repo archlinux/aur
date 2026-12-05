@@ -1,0 +1,15 @@
+post_install() {
+  cat <<'EOF'
+==> 如需启用万象拼音，请在 Rime 用户配置目录下的 default.custom.yaml
+    （例如 ~/.local/share/fcitx5/rime/default.custom.yaml 或
+    ~/.config/ibus/rime/default.custom.yaml）中添加该方案：
+
+      patch:
+        "schema_list/+":
+          - schema: wanxiang
+
+    保存后重新部署 Rime 即可生效。
+    文档与自定义配置示例已安装至：
+      /usr/share/doc/rime-wanxiang-base-bin/
+EOF
+}
