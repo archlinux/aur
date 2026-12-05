@@ -1,4 +1,4 @@
-# Maintainer: n0yd
+# Maintainer: n0yd <deehark87@gmail.com>
 
 pkgname=overbright-bin
 pkgver=0.8.0
