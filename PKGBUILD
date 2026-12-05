@@ -1,7 +1,7 @@
 # Maintainer: Piroro-hs
 
 pkgname=hyprland-nox
-pkgver=0.57.1
+pkgver=0.57.2
 pkgrel=1
 pkgdesc="An independent, highly customizable, dynamic tiling Wayland compositor that doesn't sacrifice on its looks. (w/o XWayland support)"
 arch=('x86_64')
@@ -61,7 +61,7 @@ replaces=()
 backup=()
 source=("$pkgname::git+$url#tag=v$pkgver"
         "${pkgname}_udis86::git+https://github.com/canihavesomecoffee/udis86.git")
-sha256sums=('39f3fdb47a1d1a60e4b5aab99c7996a0eeed792b2c15887c8e768fe61196381f'
+sha256sums=('0d4741748374b94c56de212cedc15662ee5b9811eb19f33a1f23fad2bd992848'
             'SKIP')
 
 prepare() {
