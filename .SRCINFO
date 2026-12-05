@@ -1,0 +1,16 @@
+pkgbase = peachq
+	pkgdesc = Open-source implementation of the q programming language
+	pkgver = 0.92.20261125
+	pkgrel = 1
+	url = https://github.com/peachq-org/peachq
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	license = Apache-2.0
+	makedepends = gcc
+	makedepends = make
+	depends = glibc
+	source = peachq-0.92.20261125.tar.gz::https://github.com/peachq-org/peachq/archive/refs/tags/v0.92.20261125.tar.gz
+	sha256sums = 7978643c273224cd5bde5937949fcd8df462d8b6093da2a9b23780a742c5cf64
+
+pkgname = peachq
