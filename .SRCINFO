@@ -1,6 +1,6 @@
 pkgbase = ryfile-bin
 	pkgdesc = Fast file manager for the Linux desktop in pure Rust: tabs, dual pane, SMB, SFTP and MTP, archives as folders, eza icons (prebuilt)
-	pkgver = 0.8.3
+	pkgver = 0.8.4
 	pkgrel = 1
 	url = https://github.com/rylos/ryfile
 	arch = x86_64
@@ -29,7 +29,7 @@ pkgbase = ryfile-bin
 	conflicts = ryfile-git
 	options = !strip
 	options = !debug
-	source = ryfile-0.8.3-x86_64.tar.gz::https://github.com/rylos/ryfile/releases/download/v0.8.3/ryfile-0.8.3-x86_64-linux.tar.gz
-	sha256sums = 48397b27f62fa257bf4d0b5b05099eab12193665d80cfd827c17f63f00c8cfb8
+	source = ryfile-0.8.4-x86_64.tar.gz::https://github.com/rylos/ryfile/releases/download/v0.8.4/ryfile-0.8.4-x86_64-linux.tar.gz
+	sha256sums = 3ca7975b3677030d0ebde6f0441af79c2accefe2ff508dc0cbc2dafc779f33ec
 
 pkgname = ryfile-bin
