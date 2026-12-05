@@ -1,6 +1,6 @@
 pkgbase = discord-canary-prerelease-patched-electron-bin
 	pkgdesc = Discord Canary with the latest Electron and better Linux support, plus many QoL features and fixes! (AVX2 required)
-	pkgver = 20261126.010652
+	pkgver = 20261205.002303
 	pkgrel = 1
 	url = https://github.com/discord-patched-electron/discord-patched-electron
 	install = discord.install
@@ -45,7 +45,7 @@ pkgbase = discord-canary-prerelease-patched-electron-bin
 	conflicts = discord-canary-electron-bin
 	options = !strip
 	options = !debug
-	source = discord-canary-prerelease-patched-electron-bin-20261126.010652.tar.gz::https://github.com/discord-patched-electron/discord-patched-electron/releases/download/v20261126010652.0.0-canary.93f44cb91dc671f7/discord-canary-prerelease-patched-electron-bin-linux-x86_64.tar.gz
-	sha256sums = d7fcdac9ce7fb3458077ecb33bd58ecadb36bdc8bf3458d6c659339ef931d5f1
+	source = discord-canary-prerelease-patched-electron-bin-20261205.002303.tar.gz::https://github.com/discord-patched-electron/discord-patched-electron/releases/download/v20261205002303.0.0-canary.c5d83849b2f14363/discord-canary-prerelease-patched-electron-bin-linux-x86_64.tar.gz
+	sha256sums = b2fc73c40a968c2fd1e67af92f9cfd3ffc947183802bddc2612aa091c8129c6a
 
 pkgname = discord-canary-prerelease-patched-electron-bin
