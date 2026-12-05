@@ -1,9 +1,9 @@
 # Maintainer: Davide Gerhard <rainbow@irh.it>
 
 pkgname=sdrconnect
-pkgver=1.0.10
-build=93b44446f
-build_rigcontrol=74fbbe8
+pkgver=1.0.12
+build=136f71c1e
+build_rigcontrol=67e0f84
 pkgrel=1
 pkgdesc="SDR receiver for SDRplay devices"
 arch=('aarch64' 'x86_64')
@@ -30,10 +30,10 @@ sha256sums=('8324e5e61e08e8fead2d0b5bf9f1926d3013c34f9f550ee41b182c4dcf0dd5a0'
             '5d85766d4b21846a8e567f15464ea1dbcc475f0881fe813146af19fc4e753cbf'
             'b39086ca99ef4b2242ff9edef93258c99d478fd37a8ba64319843928e316c61b'
             '0ac0db2d91ebfe442a80e0f5fb153ec0f93864abf5ae15c6163d9c3abc103498')
-sha256sums_aarch64=('fb97167f30982dbb5ee538e95ea57467c44bc625b4930cb28d98976dbfadd1e9'
-                    'dc355cdce93fe86a2ba8580ba3236de31f76f29c5931a381bc34fa58b4f088fa')
-sha256sums_x86_64=('343914da15ba18399552bb9100a7ea113caa46fed70679a0e690ea93636dc80f'
-                   'befb242ff4139885d57dadcff058b5459933c14f0e6ef176db804b62f144318f')
+sha256sums_aarch64=('b289e5d3030792457db85bc0e2f141ecd4712e98008704c0709232ae636c6fd8'
+                    '6d46d9ee6be795c228732778b177bc9936a88c297f05aaba213aeb86f67b5af4')
+sha256sums_x86_64=('f7de570d01636e8b59675cc5a59d21df8a7143da27521c01e10e8dc0131797de'
+                   'dc6dffc278613fd077698bdd856121ab40f3c4c53f91dc3e3945dc7fb3d0118f')
 
 package() {
 	cd "${srcdir}"
