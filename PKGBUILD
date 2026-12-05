@@ -1,7 +1,7 @@
 # Maintainer: Mikołaj <mikolaj.q@wp.pl>
 
 pkgname=nudl-bin
-pkgver=1.3.0
+pkgver=1.4.0
 pkgrel=1
 pkgdesc="Unofficial downloader for Hyundai, Kia and Genesis (HMG) infotainment navigation firmware (precompiled binary)"
 arch=('x86_64' 'aarch64')
@@ -16,10 +16,10 @@ source_x86_64=(
   "$pkgname-$pkgver-x86_64.zip::https://github.com/chenxiaolong/nudl/releases/download/v$pkgver/nudl-$pkgver-x86_64-unknown-linux-musl.zip"
   "$pkgname-$pkgver-x86_64.ssh-sig::https://github.com/chenxiaolong/nudl/releases/download/v$pkgver/nudl-$pkgver-x86_64-unknown-linux-musl.zip.sig"
 )
-sha256sums_x86_64=('66d0e1c6ab35a5ca372ed47125bbb633d9a5c995347651910b535caff94ad028'
-                   '53b6661231ad81562ddbd01dc7c43156c1a0d630d39aed892564b548a6ae18f0')
-sha256sums_aarch64=('6053e9de1723306fd52e1ecba1696e51384b9b539d08ccb5e37784ad2ccf7e6a'
-                    '228267b6dcf6060b38389c08f3d2620a558bf5108c96961546d8f4b9dd519469')
+sha256sums_x86_64=('2086560bb7222901d1491bc555676b72ce98d2d8421caa6368ff47ca95782b0f'
+                   'bee9b6c83f8fcf52b801e5a2d497166bc6fa666cdb81076b254cbc464bac8b85')
+sha256sums_aarch64=('ff6858e819a0e12ffffbb46b4086554d9b9ea041791018f06ecc33f016690c6f'
+                    'ff7cf868f5277a0d8e82c11b870a22d406b9fd1f82141d2f3afcb49e1a387205')
 
 source_aarch64=(
   "$pkgname-$pkgver-aarch64.zip::https://github.com/chenxiaolong/nudl/releases/download/v$pkgver/nudl-$pkgver-aarch64-unknown-linux-musl.zip"
