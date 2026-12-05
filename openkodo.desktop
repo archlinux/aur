@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=OpenKodo
+Comment=Agent IDE for the OpenKodo subscription
+Exec=openkodo %U
+TryExec=openkodo
+Icon=openkodo
+Terminal=false
+Type=Application
+Categories=Utility;
+StartupNotify=true
+StartupWMClass=openkodo
+MimeType=text/markdown;text/csv;text/tab-separated-values;
