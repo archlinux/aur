@@ -1,7 +1,8 @@
+# Maintainer: n0yd
 pkgname=windwakerhd-bin
 _pkgname=wind-waker-hd
 pkgver=0.5.3
-pkgrel=1
+pkgrel=2
 pkgdesc='Native PC port of The Legend of Zelda: The Wind Waker HD (requires your own game dump)'
 arch=('x86_64')
 url='https://github.com/ZeldaWWHDRecomp/ZeldaWWHDRecomp'

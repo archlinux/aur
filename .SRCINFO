@@ -1,7 +1,7 @@
 pkgbase = windwakerhd-bin
 	pkgdesc = Native PC port of The Legend of Zelda: The Wind Waker HD (requires your own game dump)
 	pkgver = 0.5.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ZeldaWWHDRecomp/ZeldaWWHDRecomp
 	arch = x86_64
 	license = MPL-2.0
