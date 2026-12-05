@@ -1,6 +1,6 @@
 # Maintainer: Firstpick firstpick1992@proton.me
 pkgname=pacsea-git
-pkgver=0.8.2.r47.g32c9bbe7
+pkgver=0.8.3.r1613.g474d93bc
 pkgrel=1
 pkgdesc="Fast TUI for searching, inspecting, and queueing pacman/AUR packages written in Rust (git version)"
 arch=('x86_64' 'aarch64')
@@ -15,6 +15,20 @@ optdepends=(
     'reflector: update Arch mirrors'
     'pacman-mirrors: Manjaro mirrorlist'
     'rate-mirrors: Artix mirror rating'
+    'alacritty: run external commands in a terminal'
+    'kitty: run external commands in a terminal'
+    'ghostty: run external commands in a terminal'
+    'xterm: run external commands in a terminal'
+    'gnome-terminal: run external commands in a terminal'
+    'konsole: run external commands in a terminal'
+    'xfce4-terminal: run external commands in a terminal'
+    'tilix: run external commands in a terminal'
+    'mate-terminal: run external commands in a terminal'
+    'neovim: external editor'
+    'vim: external editor'
+    'emacs: external editor'
+    'helix: external editor'
+    'nano: external editor'
     'klipper: clipboard manager on X11'
     'clamav: malware scanning of files'
     'trivy: vulnerability scanning'
@@ -27,14 +41,19 @@ optdepends=(
 makedepends=('cargo' 'git')
 conflicts=('pacsea' 'pacsea-bin')
 provides=('pacsea')
-# Track the latest upstream main branch through makepkg's native VCS source handling.
+# Native VCS handling keeps source acquisition and updates under makepkg control.
 source=('Pacsea::git+https://github.com/Firstp1ck/Pacsea.git#branch=main')
 sha256sums=('SKIP')
 
 pkgver() {
   cd "$srcdir/Pacsea" || exit 1
-  git describe --tags --long --abbrev=8 --always \
-    | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+  local version revision commit
+  version=$(sed -n 's/^version = "\([0-9][^"]*\)"$/\1/p' Cargo.toml | head -n1)
+  [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || return 1
+  # Cargo owns the version; unrelated tags must not replace it in development packages.
+  revision=$(git rev-list --count HEAD) || return 1
+  commit=$(git rev-parse --short=8 HEAD) || return 1
+  printf '%s.r%s.g%s\n' "$version" "$revision" "$commit"
 }
 
 prepare() {
