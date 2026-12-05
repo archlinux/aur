@@ -1,6 +1,6 @@
 pkgbase = gymmane-bin
 	pkgdesc = Offline gym log for Android
-	pkgver = 2.6.0
+	pkgver = 2.7.0
 	pkgrel = 1
 	url = https://github.com/InlitX/GymMane
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = gymmane-bin
 	provides = gymmane
 	conflicts = gymmane
 	options = !debug
-	source = gymmane-bin-2.6.0-LICENSE::https://raw.githubusercontent.com/InlitX/GymMane/v2.6.0/LICENSE
+	source = gymmane-bin-2.7.0-LICENSE::https://raw.githubusercontent.com/InlitX/GymMane/v2.7.0/LICENSE
 	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
-	source_x86_64 = gymmane-bin-2.6.0-x86_64.tar.gz::https://github.com/InlitX/GymMane/releases/download/v2.6.0/gymmane-selfhost-linux-x64.tar.gz
-	sha256sums_x86_64 = 89a54c2efe3cd7967bc3222ae3c5fa1ed2fbb11223b347e86f84deea24294fcc
-	source_aarch64 = gymmane-bin-2.6.0-aarch64.tar.gz::https://github.com/InlitX/GymMane/releases/download/v2.6.0/gymmane-selfhost-linux-arm64.tar.gz
-	sha256sums_aarch64 = 28bf038321dd4758e7e109569104daefc47f982c3648e0467eeb81a8f63003cc
+	source_x86_64 = gymmane-bin-2.7.0-x86_64.tar.gz::https://github.com/InlitX/GymMane/releases/download/v2.7.0/gymmane-selfhost-linux-x64.tar.gz
+	sha256sums_x86_64 = da2ed66c373fe1c5597d4cfb19e8bf9250cea7fb28281acc5a65c34d234faabb
+	source_aarch64 = gymmane-bin-2.7.0-aarch64.tar.gz::https://github.com/InlitX/GymMane/releases/download/v2.7.0/gymmane-selfhost-linux-arm64.tar.gz
+	sha256sums_aarch64 = 697cedb406819721ade7c4e8fa659067b1cba25bd5f25476b57d8070900fa545
 
 pkgname = gymmane-bin
