@@ -1,0 +1,23 @@
+pkgbase = python-rocm-gfx90a
+	pkgdesc = AMD ROCm Python wheel layer for gfx90a: rocm[libraries,device-gfx90a] incl. amdsmi bindings
+	pkgver = 10.2.0
+	pkgrel = 1
+	url = https://repo.amd.com/rocm/
+	arch = x86_64
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-setuptools
+	depends = python
+	options = !strip
+	source = rocm-10.2.0.tar.gz::https://stable.repo.amd.com/rocm/whl-next/rocm/rocm-10.2.0.tar.gz
+	source = rocm_sdk_core-10.2.0-py3-none-linux_x86_64.whl::https://stable.repo.amd.com/rocm/whl-next/rocm-sdk-core/rocm_sdk_core-10.2.0-py3-none-linux_x86_64.whl
+	source = rocm_sdk_libraries-10.2.0-py3-none-linux_x86_64.whl::https://stable.repo.amd.com/rocm/whl-next/rocm-sdk-libraries/rocm_sdk_libraries-10.2.0-py3-none-linux_x86_64.whl
+	source = rocm_sdk_device_gfx90a-10.2.0-py3-none-linux_x86_64.whl::https://stable.repo.amd.com/rocm/whl-next/rocm-sdk-device-gfx90a/rocm_sdk_device_gfx90a-10.2.0-py3-none-linux_x86_64.whl
+	sha512sums = 9b8eb7a62c6b44898b790a19571005a3f9ac757073fcbcfcf2174e595b5e6ae200498d35176c9f688ac182371e881d3e18805ecb0321ec5be367171fcc526c0b
+	sha512sums = f0460e5eb6dd5e68f0be89b3284f54f9f7bc3e037969a96bde06ee8e7f80323fcfae343ad3719f9c865965240a2cf4f0d6a5b75533dc7bf8ad01a1f6889ee438
+	sha512sums = 9302c8281223e75a9fb39adf40a39755146fcf8016195eeca1f4f9b7b894a62db45ddeb2ccc976c65454c90504faf70a9efd317739ec8c8e11f345730a70d9c9
+	sha512sums = 6ea8a3d3e95a8687665004401abd20ff1e8935144603a766a74637f6aa77e3f9da1d463f925347871b823b258bd4437f775788c4a9fe1efd023fff036e03e274
+
+pkgname = python-rocm-gfx90a
