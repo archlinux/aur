@@ -1,12 +1,12 @@
 pkgbase = netrc
 	pkgdesc = Utility that allows users to manage netrc files
-	pkgver = 0.11.1
-	pkgrel = 2
+	pkgver = 0.12.0
+	pkgrel = 1
 	url = https://github.com/dokku/netrc
 	arch = x86_64
 	license = MIT
 	makedepends = go
-	source = netrc-0.11.1.tar.gz::https://github.com/dokku/netrc/archive/refs/tags/v0.11.1.tar.gz
-	sha256sums = d84385a254180c85d13c69b82803d08476bbc9404cb2449f3d1419fc96cb07ad
+	source = netrc-0.12.0.tar.gz::https://github.com/dokku/netrc/archive/refs/tags/v0.12.0.tar.gz
+	sha256sums = 81ff54ebd8a410c4870c4fb81ff6a7d5c176e4dcd12a952010e444fc4f5d8b9d
 
 pkgname = netrc

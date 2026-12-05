@@ -1,15 +1,15 @@
 # Maintainer: Fabien LEFEBVRE <contact@d1ceward.com>
 
 pkgname=netrc
-pkgver=0.11.1
-pkgrel=2
+pkgver=0.12.0
+pkgrel=1
 pkgdesc='Utility that allows users to manage netrc files'
 arch=('x86_64')
 url='https://github.com/dokku/netrc'
 license=('MIT')
 makedepends=('go')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('d84385a254180c85d13c69b82803d08476bbc9404cb2449f3d1419fc96cb07ad')
+sha256sums=('81ff54ebd8a410c4870c4fb81ff6a7d5c176e4dcd12a952010e444fc4f5d8b9d')
 
 build() {
   cd "${pkgname}-${pkgver}"
