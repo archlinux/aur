@@ -1,8 +1,8 @@
 # Maintainer: Snowy Fluffy <snowy.lnnk@gmail.com>
 pkgname=openmouse-desktop-bin
 _pkgname=openmouse-desktop
-pkgver=1.1.3
-pkgrel=2
+pkgver=1.3.0
+pkgrel=1
 pkgdesc='Native desktop app for configuring gaming mice and keyboards (GPUI/Rust, prebuilt)'
 arch=('x86_64')
 url='https://github.com/OpenMouse-Project/Desktop'
@@ -29,9 +29,9 @@ source=("$_pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/$_pkgn
         "LICENSE-$pkgver::https://raw.githubusercontent.com/OpenMouse-Project/Desktop/v$pkgver/LICENSE"
         "install-linux-$pkgver.sh::https://raw.githubusercontent.com/OpenMouse-Project/Desktop/v$pkgver/install-linux.sh")
 noextract=("$_pkgname-$pkgver-x86_64.tar.gz")
-sha256sums=('c6e6108f71ef385359b4b65341218f515ab076ec96a1221f84652b8dee2588b7'
+sha256sums=('0bc046a5a23fe3736f8a38677fb640eb541dc599e1bc41a50d86dbbd5889ec33'
             '429cc8696668f427bbce064e7527bc1ed0f74ad0e99f44419af22836993d73b3'
-            '54572edb241fab0b0bc7f0be7faa6a757863f476130df70dd232bab12936fec6')
+            '0a73a7d1f0405d8543d01a885270b78bce9a6072505d1bc98afb631a70d630ab')
 
 prepare() {
 	# The hidraw udev rule and its helper only exist inside the upstream installer
