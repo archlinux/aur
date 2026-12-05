@@ -1,6 +1,6 @@
 pkgbase = sonora-nightly-bin
 	pkgdesc = A native, familiar music streaming client (nightly build of main)
-	pkgver = 0.51.1.nightly.20261204
+	pkgver = 0.52.0.nightly.20261205
 	pkgrel = 1
 	url = https://github.com/sonorahq/sonora
 	arch = x86_64
@@ -22,18 +22,18 @@ pkgbase = sonora-nightly-bin
 	optdepends = pipewire-alsa: audio output through PipeWire
 	optdepends = pulseaudio-alsa: audio output through PulseAudio
 	optdepends = webkit2gtk-4.1: sign in to YouTube Music through a browser window
-	provides = sonora=0.51.1
+	provides = sonora=0.52.0
 	conflicts = sonora
 	conflicts = sonora-bin
 	options = !strip
 	options = !debug
-	source = sonora-e6d65a83ea5bfb0a359b97f9452eaa31f2ab2628.tar.gz::https://github.com/sonorahq/sonora/archive/e6d65a83ea5bfb0a359b97f9452eaa31f2ab2628.tar.gz
-	source = sonora-build-0.51.1.nightly.20261204.json::https://github.com/sonorahq/sonora/releases/download/nightly-build/sonora-build.json
-	sha256sums = 56d79a5c3ac314edbe9bf6a1bb025f3ac3884f41927f066d7901eae665cb1f25
-	sha256sums = 75d8444cdb6a7eb26fa47e8d8c40a290094cef349d8b3111362b6d327b0f7dfc
-	source_x86_64 = sonora-nightly-bin-0.51.1.nightly.20261204-x86_64::https://github.com/sonorahq/sonora/releases/download/nightly-build/sonora-nightly-x86_64-unknown-linux-gnu
-	sha256sums_x86_64 = 165b0a84d15bbde24ab4cd6695f8984e9d0b60f2e778fbccc0978687610b9683
-	source_aarch64 = sonora-nightly-bin-0.51.1.nightly.20261204-aarch64::https://github.com/sonorahq/sonora/releases/download/nightly-build/sonora-nightly-aarch64-unknown-linux-gnu
-	sha256sums_aarch64 = 445abb3c1666f722102ee1b489f27f0869bd6c1cce9519de28d5f300bc6000d3
+	source = sonora-e7d9bf1c5b9e2485ade23f7c7e9568e900a8577f.tar.gz::https://github.com/sonorahq/sonora/archive/e7d9bf1c5b9e2485ade23f7c7e9568e900a8577f.tar.gz
+	source = sonora-build-0.52.0.nightly.20261205.json::https://github.com/sonorahq/sonora/releases/download/nightly-build/sonora-build.json
+	sha256sums = 0b60a07722aff0d45b9221aa8afdaa10f714084d3ba417232b5f471c2932794c
+	sha256sums = 4e5b7cfdf019c0bc05633ba5466eceb572f5d4472e28c725d4d6fe8febb792bd
+	source_x86_64 = sonora-nightly-bin-0.52.0.nightly.20261205-x86_64::https://github.com/sonorahq/sonora/releases/download/nightly-build/sonora-nightly-x86_64-unknown-linux-gnu
+	sha256sums_x86_64 = ee8f5367df54b2bc0a8b844ea7db065edd0b0f3caba9f90051040227b3ab8a79
+	source_aarch64 = sonora-nightly-bin-0.52.0.nightly.20261205-aarch64::https://github.com/sonorahq/sonora/releases/download/nightly-build/sonora-nightly-aarch64-unknown-linux-gnu
+	sha256sums_aarch64 = fc2052e72453fc386618d34947e0956e1c6ac97c15aa6824a1598df4fd32be10
 
 pkgname = sonora-nightly-bin
