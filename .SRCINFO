@@ -1,6 +1,6 @@
 pkgbase = synca
 	pkgdesc = Simple, lightweight, open source file synchronization client (source build)
-	pkgver = 1.0.0
+	pkgver = 1.0.1
 	pkgrel = 1
 	url = https://github.com/bryanrafaelbueno/Synca
 	install = synca.install
@@ -16,7 +16,7 @@ pkgbase = synca
 	depends = gtk3
 	depends = libappindicator-gtk3
 	depends = librsvg
-	source = synca-1.0.0.tar.gz::https://github.com/bryanrafaelbueno/Synca/archive/refs/tags/v1.0.0.tar.gz
-	sha256sums = 29fd1d226f1e4aff6c33379d728101d534b8a99750b26c762020bf54476a9ea0
+	source = synca-1.0.1.tar.gz::https://github.com/bryanrafaelbueno/Synca/archive/refs/tags/v1.0.1.tar.gz
+	sha256sums = d784f425b308f9557403d7bb7186d35b7a121530c5418ca98c7403af24ca4431
 
 pkgname = synca

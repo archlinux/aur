@@ -1,7 +1,7 @@
 # Maintainer: Bryan Rafael <brthy467@gmail.com>
 
 pkgname=synca
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Simple, lightweight, open source file synchronization client (source build)"
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('webkit2gtk-4.1' 'libnm' 'gtk3' 'libappindicator-gtk3' 'librsvg')
 makedepends=('go' 'nodejs' 'npm' 'rust' 'cargo')
 install="${pkgname}.install"
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('29fd1d226f1e4aff6c33379d728101d534b8a99750b26c762020bf54476a9ea0')
+sha256sums=('d784f425b308f9557403d7bb7186d35b7a121530c5418ca98c7403af24ca4431')
 
 prepare() {
   cd "Synca-$pkgver/desktop"
