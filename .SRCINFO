@@ -1,0 +1,20 @@
+pkgbase = muximux-bin
+	pkgdesc = Self-hosted homelab dashboard with an optional built-in reverse proxy
+	pkgver = 3.7.4
+	pkgrel = 1
+	url = https://github.com/mescon/muximux
+	arch = x86_64
+	arch = aarch64
+	license = GPL-2.0-only
+	provides = muximux
+	conflicts = muximux
+	options = !strip
+	options = !debug
+	source = muximux-3.7.4-LICENSE::https://raw.githubusercontent.com/mescon/muximux/v3.7.4/LICENSE
+	sha256sums = 6790724a5d2683040c658c4db4bd5e2be5005c4c569e258093450610a2c15f35
+	source_x86_64 = muximux-3.7.4-x86_64::https://github.com/mescon/muximux/releases/download/v3.7.4/muximux-linux-amd64
+	sha256sums_x86_64 = 20623f410178f91dcc9cfcff7e889f7c0beb45e3382e0ceb30f99863be776a4a
+	source_aarch64 = muximux-3.7.4-aarch64::https://github.com/mescon/muximux/releases/download/v3.7.4/muximux-linux-arm64
+	sha256sums_aarch64 = 65d227d03a9ff0f9153a23a127bcb04ca2ef3eef832a013f660430eb3998fc7a
+
+pkgname = muximux-bin
