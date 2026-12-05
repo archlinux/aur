@@ -1,14 +1,14 @@
 # Maintainer: Alex Potapenko <opotapenko@gmail.com>
 
 pkgname=calibre-bin
-pkgver=9.19.0
+pkgver=9.20.0
 pkgrel=1
 pkgdesc="Official binary version Calibre"
 arch=(x86_64)
 url="https://download.calibre-ebook.com"
 license=(GPL3)
 depends=(libglvnd fontconfig libxkbcommon nss alsa-lib)
-makedepends=(python-sphinx)
+makedepends=(python-sphinx libx11 libxcb libxcomposite libxdamage libxext libxfixes libxkbfile libxrandr libxtst)
 optdepends=()
 conflicts=(calibre calibre-git)
 provides=()
@@ -45,8 +45,8 @@ prepare() {
 
 # Checksums
 sha256sums=('c7aae61afba19c9cceed8bbafd2b39b5c4d6d683de0ccfc9c1fe2651857f757a'
-            '35c1cbda1a2548aceeb89cb0a4be47a36025b5dc102ac046f7eaf98ba46a452d'
-            '9732033230a7af2addff9f8b62759266e7e477d24d9bd999b49cd0653f4d4ec8')
+            '7627722d7357a35fa5bf5524ea5f9ae2f11a08b46a9ec58d3120aa6412fa700e'
+            'be32f3d6f6d399730e49bd8fa460aadce4182f62cf402164fb818500c9f38f32')
 
 _build_man_pages() {
     msg2 "Building man pages using calibre-debug + sphinx..."
