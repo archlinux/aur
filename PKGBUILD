@@ -7,7 +7,7 @@
 
 pkgname=rufix
 pkgver=0.3.0
-pkgrel=1
+pkgrel=2
 epoch=1
 pkgdesc="Rufus-style bootable Windows USB creator with built-in unattended setup (CLI and GPUI app)"
 arch=('x86_64')
@@ -18,11 +18,8 @@ depends=('glibc'
          'libxcb'
          'libxkbcommon'
          'libxkbcommon-x11'
-         'libx11'
          'wayland'
          'vulkan-icd-loader'
-         'fontconfig'
-         'freetype2'
          'util-linux'
          'dosfstools'
          'e2fsprogs'
@@ -31,25 +28,21 @@ depends=('glibc'
          'parted'
          'systemd'
          'polkit'
-         '7zip')
+         '7zip'
+         'curl'
+         'hicolor-icon-theme')
 makedepends=('rust'
              'pkgconf'
-             'libxcb'
-             'libxkbcommon'
-             'libxkbcommon-x11'
-             'wayland'
              'fontconfig'
-             'freetype2'
-             'openssl'
-             'zstd'
-             'alsa-lib'
-             'glib2')
+             'freetype2')
 optdepends=('wimlib: split install.wim images larger than 4 GiB for FAT32'
+            'udftools: format and verify UDF (mkudffs, udfinfo)'
             'cdrtools: mkisofs for BIOS boot of Linux ISOs'
             'syslinux: BIOS boot of Linux ISOs'
             'grub: BIOS boot of Linux ISOs'
-            'ms-sys: BIOS boot code for MBR Windows sticks'
-            'curl: download UEFI:NTFS and boot files on demand'
+            'ms-sys: BIOS boot code for MBR Windows sticks (AUR)'
+            'libnotify: desktop notifications for long writes'
+            'vulkan-driver: GPU driver for the GPUI interface'
             'udisks2: remount the drive after writing so it shows in the file manager')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/LarpEnterprises/rufix/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('cd2f1c4a42413a21c7d7df6f153b18cc92bef50159988c05096ed2d04665a92b')
