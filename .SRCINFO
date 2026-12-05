@@ -1,6 +1,6 @@
 pkgbase = ty-bin
 	pkgdesc = Extremely fast Python type checker and language server (prebuilt binary)
-	pkgver = 1.1.0
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://github.com/astral-sh/ty
 	arch = x86_64
@@ -9,17 +9,17 @@ pkgbase = ty-bin
 	license = MIT
 	depends = glibc
 	depends = libgcc
-	provides = ty=1.1.0
+	provides = ty=1.2.0
 	conflicts = ty
 	options = !strip
 	options = !debug
-	source = LICENSE-1.1.0::https://raw.githubusercontent.com/astral-sh/ty/1.1.0/LICENSE
+	source = LICENSE-1.2.0::https://raw.githubusercontent.com/astral-sh/ty/1.2.0/LICENSE
 	sha256sums = 860e3d7a86b84e6a7012c7a635fc64df475cebc6cce34dfeb73a5982ec58176c
-	source_x86_64 = ty-bin-1.1.0-x86_64.tar.gz::https://github.com/astral-sh/ty/releases/download/1.1.0/ty-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 097a284d737e32e26cd7eed8b2677516edaa960a91a9dc961356af5cbc7bc4c1
-	source_aarch64 = ty-bin-1.1.0-aarch64.tar.gz::https://github.com/astral-sh/ty/releases/download/1.1.0/ty-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = ebd8c491a0eb784df65fe1d43fb0c1d111ea4d112e780c15b96bbe1edcc7a655
-	source_armv7h = ty-bin-1.1.0-armv7h.tar.gz::https://github.com/astral-sh/ty/releases/download/1.1.0/ty-armv7-unknown-linux-gnueabihf.tar.gz
-	sha256sums_armv7h = 06ca1658b29c695cc583fd85418e5ec1e27d9ddc498a01a85eacb460d9dc9655
+	source_x86_64 = ty-bin-1.2.0-x86_64.tar.gz::https://github.com/astral-sh/ty/releases/download/1.2.0/ty-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 0a87791fed72d42e92779072b89538cfe512cd0157c7078ca5dad9594fbcbe13
+	source_aarch64 = ty-bin-1.2.0-aarch64.tar.gz::https://github.com/astral-sh/ty/releases/download/1.2.0/ty-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 78410fd2079ecf64131714b997800c86916232697dd835f9d01f236d92781da8
+	source_armv7h = ty-bin-1.2.0-armv7h.tar.gz::https://github.com/astral-sh/ty/releases/download/1.2.0/ty-armv7-unknown-linux-gnueabihf.tar.gz
+	sha256sums_armv7h = 1b0d233e949f964d1b9d6e0b224496de3122a3ab3b929c52da3e2a386640509d
 
 pkgname = ty-bin
