@@ -1,6 +1,6 @@
 pkgbase = mpls-bin
 	pkgdesc = Markdown Preview Language Server
-	pkgver = 0.24.0
+	pkgver = 0.24.1
 	pkgrel = 1
 	url = https://github.com/mhersson/mpls
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = mpls-bin
 	provides = mpls
 	conflicts = mpls
 	options = !strip
-	source = mpls-bin-0.24.0.tar.gz::https://github.com/mhersson/mpls/releases/download/v0.24.0/mpls_0.24.0_linux_amd64.tar.gz
-	sha256sums = 5ed9a4030527eb677a58c65891fedbf15cc1c1afd10adf457ef962ee00521bf6
+	source = mpls-bin-0.24.1.tar.gz::https://github.com/mhersson/mpls/releases/download/v0.24.1/mpls_0.24.1_linux_amd64.tar.gz
+	sha256sums = 45796b5a8c79a2247e2b88f400b66dfc3f299bc94f9f9d47daee87c302e73203
 
 pkgname = mpls-bin
