@@ -2,9 +2,9 @@
 
 pkgname=bisemutium-git
 _pkgname=bisemutium
-pkgver=r1.cfae776
+pkgver=r1.360a3e1
 pkgrel=1
-pkgdesc='Grows mathematical structures into the free space of LaTeX pages (LuaLaTeX package)'
+pkgdesc='Procedurally generated mathematical flowers in LuaLaTeX pages'
 arch=('x86_64' 'aarch64')
 url='https://github.com/lsck0/bisemutium'
 license=('MIT')
