@@ -1,8 +1,8 @@
 # Maintainer: Alex3236 <me@alex3236.moe>
 
 pkgname=gety-bin
-pkgver=0.7.0
-pkgrel=2
+pkgver=0.8.0
+pkgrel=1
 pkgdesc="The local file search engine for you and your AI agents, made by Listary team"
 arch=('x86_64')
 url="https://gety.ai/"
@@ -25,7 +25,7 @@ source=(
     "gety-${pkgver}.deb::https://dl.gety.ai/Gety-linux-x64-${pkgver}-beta.deb"
     "gety-license.txt"
 )
-sha256sums=('3ee736e68d5c4fd9b0da89ea9b7bba51d5c0746b80a4546f54d9d9bb501dd35c'
+sha256sums=('e0f47bbcaf1c0566497a77bfd6878478fc64a48f483bdd7a624dcbce4efc80fd'
             'a904bb613cb9fd13c1aa317763501d146e8b622463f94d0b5ee45d996fa02821')
 
 package() {
