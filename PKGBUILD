@@ -3,7 +3,7 @@
 
 pkgname=chrome-for-testing-bin
 pkgver=158.0.8127.107 # renovate: datasource=custom.chrome-for-testing depName=chrome-for-testing versioning=loose
-pkgrel=1
+pkgrel=2
 pkgdesc="Official Google Chrome for Testing browser"
 arch=('x86_64')
 url="https://googlechromelabs.github.io/chrome-for-testing/"
@@ -40,7 +40,7 @@ options=('!emptydirs' '!strip')
 source=(
   "chrome-for-testing-${pkgver}-linux64.zip::https://storage.googleapis.com/chrome-for-testing-public/${pkgver}/linux64/chrome-linux64.zip"
 )
-sha256sums=('698ca3c5923b1e35eb5dbcb2e7a698b9fb3d68a8dc7cc8d76ad8ca68d652391a')
+sha256sums=('6cd5523dce2a8fe69e1578f36602afcee2ddda3d89ca8030abe25d60929353f7')
 
 package() {
   local _install_dir="$pkgdir/opt/chrome-for-testing"
