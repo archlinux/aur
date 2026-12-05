@@ -1,6 +1,6 @@
 pkgbase = fasttiff
 	pkgdesc = Multi-frame TIFF viewer with ImageJ-compatible GPU rendering
-	pkgver = 1.28.5
+	pkgver = 1.28.6
 	pkgrel = 1
 	url = https://github.com/konung-yaropolk/FastTIFF
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = fasttiff
 	depends = xdg-desktop-portal-impl
 	options = !debug
 	options = strip
-	source = https://github.com/konung-yaropolk/FastTIFF/releases/download/v1.28.5/FastTIFF-1.28.5.tar.gz
-	sha256sums = aee5c9b16e13b4e6e526c787a6e87dcf747a50f1064e189e50c927e297c76b3f
+	source = https://github.com/konung-yaropolk/FastTIFF/releases/download/v1.28.6/FastTIFF-1.28.6.tar.gz
+	sha256sums = bd158e8c5ea7e74c8b47a19e1e4e88b93998c3a2236c874cb3b4d82073ad0ade
 
 pkgname = fasttiff
