@@ -53,30 +53,27 @@ provides=("python-${_pyname}")
 conflicts=("python-${_pyname}")
 options=('!strip' '!debug')
 
-# The wheel is a prebuilt binary: its Rust extension carries a hard DT_NEEDED on
-# libz3.so.5.3, and angr opens that same library itself from the z3-solver wheel's own lib
-# directory. Arch packages z3-solver as Python files only and keeps the library in the
-# separate z3 package, whose soname is libz3.so.4.16 — neither the path nor the version is
-# available. Carry the exact library angr was built against inside the package, reached
-# through an $ORIGIN rpath; see 0002. Pointing the extension at the system 4.16 instead
-# makes the basic paths work, but a solver answering from a different major version is a
-# silent-wrong-answer risk, so the matching library is bundled rather than substituted.
-# python-z3-solver is therefore not a dependency: angr never imports the z3 module, it only
-# used find_spec to locate that library, and 0002 removes even that.
+# The wheel is a prebuilt binary whose Rust extension has a hard DT_NEEDED on
+# libz3.so.5.4, and angr also opens that library itself from the z3-solver wheel. Arch keeps
+# libz3 only in the z3 package, with a different soname, so the matching library is bundled
+# and reached through an $ORIGIN rpath (see 0002). Substituting the system 4.16 makes the
+# basic paths work but answers from a different major version — a silent wrong-answer risk.
+# python-z3-solver is therefore not a dependency: angr only used find_spec to locate the
+# library, and 0002 removes even that.
 _pypi='https://files.pythonhosted.org/packages'
 noextract=('angr.whl' 'z3.whl')
 source=(
-  "z3-solver-${_z3ver}.tar.gz::${_pypi}/27/8c/2cc9dd43c7a06dd3842a286ad92db7f5a03d3b3fbaf57a2ba9462272897a/z3_solver-${_z3ver}.tar.gz"
+  "z3-solver-${_z3ver}.tar.gz::${_pypi}/source/z/z3-solver/z3_solver-${_z3ver}.tar.gz"
   '0001-pycparser-3.12-token-stream.patch'
   '0002-z3-library-path-fallback.patch'
 )
 source_x86_64=(
-  "angr.whl::${_pypi}/10/ba/18ba3e6839d043663417c4e11450bc45c84b5b95c127b018c6a0d00f6067/${_pyname}-${pkgver}-cp312-abi3-manylinux_2_28_x86_64.whl"
-  "z3.whl::${_pypi}/04/bd/0f7c575074092d7606751245a1e3577cf5ab922c2a59389f39c4f037c749/z3_solver-${_z3ver}-py3-none-manylinux_2_27_x86_64.whl"
+  "angr.whl::${_pypi}/cp312/${_pyname:0:1}/${_pyname}/${_pyname}-${pkgver}-cp312-abi3-manylinux_2_28_x86_64.whl"
+  "z3.whl::${_pypi}/py3/z/z3-solver/z3_solver-${_z3ver}-py3-none-manylinux_2_27_x86_64.whl"
 )
 source_aarch64=(
-  "angr.whl::${_pypi}/f3/08/8420d499556b258b67809dba7e26798c9e69112652be23ef9135bd9a8efa/${_pyname}-${pkgver}-cp312-abi3-manylinux_2_28_aarch64.whl"
-  "z3.whl::${_pypi}/bc/74/b35af120d12a6a6d9f63bb607e0251b15f86f08843e6728c801973925055/z3_solver-${_z3ver}-py3-none-manylinux_2_38_aarch64.whl"
+  "angr.whl::${_pypi}/cp312/${_pyname:0:1}/${_pyname}/${_pyname}-${pkgver}-cp312-abi3-manylinux_2_28_aarch64.whl"
+  "z3.whl::${_pypi}/py3/z/z3-solver/z3_solver-${_z3ver}-py3-none-manylinux_2_38_aarch64.whl"
 )
 
 latestver() {
