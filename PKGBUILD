@@ -1,7 +1,7 @@
 # Maintainer: InTeaReable <leyn.the.cat@gmail.com>
 
 pkgname=matedit-bin
-pkgver=20261117
+pkgver=20261205
 pkgrel=1
 pkgdesc="Material editor for PrimeXT"
 arch=('x86_64')
@@ -12,11 +12,11 @@ provides=('matedit')
 conflicts=('matedit')
 
 source=(
-    "MatEdit-linux-x64-gcc-20261117-1.tar.gz::https://github.com/hgruntt/MatEdit/releases/download/nightly/MatEdit-linux-x64-gcc-20261117-1.tar.gz"
+    "MatEdit-linux-x64-gcc-20261205-1.tar.gz::https://github.com/hgruntt/MatEdit/releases/download/nightly/MatEdit-linux-x64-gcc-20261205-1.tar.gz"
     "icon.png::https://raw.githubusercontent.com/hgruntt/MatEdit/main/icon.png"
 )
 
-sha256sums=('cbbd0321349170330323501424ea13bd57aa226456a2c06ff4db4619717c8499' 'SKIP')
+sha256sums=('cf8e57e4e7ce4f425e004c6098d290cb1b899ac1cd51434d8c1881665fa4867e' 'SKIP')
 
 prepare() {
     mkdir -p "$srcdir/matedit"

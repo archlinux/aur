@@ -1,6 +1,6 @@
 pkgbase = matedit-bin
 	pkgdesc = Material editor for PrimeXT
-	pkgver = 20261117
+	pkgver = 20261205
 	pkgrel = 1
 	url = https://github.com/hgruntt/MatEdit
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = matedit-bin
 	depends = libglvnd
 	provides = matedit
 	conflicts = matedit
-	source = MatEdit-linux-x64-gcc-20261117-1.tar.gz::https://github.com/hgruntt/MatEdit/releases/download/nightly/MatEdit-linux-x64-gcc-20261117-1.tar.gz
+	source = MatEdit-linux-x64-gcc-20261205-1.tar.gz::https://github.com/hgruntt/MatEdit/releases/download/nightly/MatEdit-linux-x64-gcc-20261205-1.tar.gz
 	source = icon.png::https://raw.githubusercontent.com/hgruntt/MatEdit/main/icon.png
-	sha256sums = cbbd0321349170330323501424ea13bd57aa226456a2c06ff4db4619717c8499
+	sha256sums = cf8e57e4e7ce4f425e004c6098d290cb1b899ac1cd51434d8c1881665fa4867e
 	sha256sums = SKIP
 
 pkgname = matedit-bin
