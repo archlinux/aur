@@ -2,7 +2,7 @@
 
 pkgname=livesplit-one-gtk-git
 _pkgname=livesplit-one-gtk
-pkgver=0.7.2.r180.gc1f7a78
+pkgver=0.7.2.r187.g9a17236
 pkgrel=1
 pkgdesc="Linux desktop version of LiveSplit One using GTK4 and libadwaita"
 arch=('x86_64')
@@ -15,6 +15,7 @@ depends=(
   'gtk4>=4.14'
   'hicolor-icon-theme'
   'libadwaita>=1.5'
+  'libcap'
   'libgcc'
   'pango'
 )
@@ -24,6 +25,8 @@ conflicts=('livesplit-one-gtk')
 # GCC LTO objects produced by native Rust dependencies (such as mimalloc,
 # ring, and wasmtime) cannot be consumed by Cargo's final LLD link.
 options=('!lto')
+# Gives the autosplitter helper CAP_SYS_PTRACE after installing it.
+install="${_pkgname}.install"
 source=("${_pkgname}::git+${url}.git#branch=main")
 sha256sums=('SKIP')
 
@@ -55,7 +58,7 @@ check() {
   cd "$_pkgname"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
-  cargo test --frozen --all-features
+  cargo test --frozen --workspace --all-features
 }
 
 package() {
@@ -63,6 +66,8 @@ package() {
 
   install -Dm755 target/release/livesplit-one-gtk \
     "${pkgdir}/usr/bin/livesplit-one-gtk"
+  install -Dm755 target/release/livesplit-autosplitter \
+    "${pkgdir}/usr/lib/livesplit-one-gtk/livesplit-autosplitter"
   install -Dm644 packaging/org.livesplit.LiveSplitOne.desktop \
     "${pkgdir}/usr/share/applications/org.livesplit.LiveSplitOne.desktop"
   install -Dm644 icons/icon.svg \
