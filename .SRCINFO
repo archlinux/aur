@@ -39,7 +39,7 @@ pkgbase = ocsinventory-agent3
 	source = linux-arch-extended-template.json
 	sha256sums = 704d641fc523902f88c05aa665e68d614cf5a3a26ce1f69e5fd3610fc4725365
 	sha256sums = 3d1a7939a86f46a01efc14de561371ca63ad5228256585c37139b0032f603027
-	sha256sums = a1285e4b43af40d33f841b31b67eb2dd76531e746ecf6af302f710b597e2a745
-	sha256sums = db55dbbda2955805a89cf3f09a167fafbedc85d257eade24cbc2e3116d1e4255
+	sha256sums = ef12e53db6c4677e365cf4ac89b8b3b75ace9cd4378a43effd2311654f2d1217
+	sha256sums = 90b5a2405f9df8d43b1bf1a34330585cd53983270e00e88731f5b9a124eeeed6
 
 pkgname = ocsinventory-agent3

@@ -2130,6 +2130,29 @@
         "separator": "Container:"
       },
       "is_active": true
+    },
+    {
+      "name": "CONNECTED USER",
+      "retrieval_method": "BASH",
+      "retrieval_output": "REGX",
+      "target": "who | awk '{print $1}' | sort -u",
+      "fields": [
+        {
+          "name": "USER NAME",
+          "order": 1,
+          "retrieval_value": "(\\S+)",
+          "override_target": false,
+          "new_target": null,
+          "retrieval_method": null,
+          "retrieval_output": null,
+          "options": null
+        }
+      ],
+      "options": {
+        "multiple": true,
+        "separator": null
+      },
+      "is_active": true
     }
   ]
 }
