@@ -1,6 +1,6 @@
 pkgbase = romforge-bin
 	pkgdesc = Identify, tidy and play your ROM collection
-	pkgver = 0.22.5
+	pkgver = 0.23.0
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/romforge
 	arch = x86_64
@@ -26,13 +26,13 @@ pkgbase = romforge-bin
 	optdepends = gst-plugins-good: music in the fullscreen mode (MP3, FLAC, WAV)
 	optdepends = gst-libav: music in M4A/AAC
 	optdepends = uq: your games in look=see>do_ on uQ, its game-mode window rule and its theme
-	provides = romforge=0.22.5
+	provides = romforge=0.23.0
 	conflicts = romforge
 	conflicts = oysterav<0.5.0
 	conflicts = uq<0.3.41
-	source = romforge-bin-0.22.5.deb::https://github.com/asafelobotomy/romforge/releases/download/v0.22.5/romforge_0.22.5_amd64.deb
-	source = LICENSE-0.22.5::https://raw.githubusercontent.com/asafelobotomy/romforge/v0.22.5/LICENSE
-	sha256sums = 57b7f332751b1f7ecde5aece345d263849b1d1defe793e397f0dfb69fd47b890
+	source = romforge-bin-0.23.0.deb::https://github.com/asafelobotomy/romforge/releases/download/v0.23.0/romforge_0.23.0_amd64.deb
+	source = LICENSE-0.23.0::https://raw.githubusercontent.com/asafelobotomy/romforge/v0.23.0/LICENSE
+	sha256sums = 692d6b8d371b6d80092fa66eb3923729b2463162803c0f4921061aeaa96c5b98
 	sha256sums = b96b5a0ecb11e311dab94d71fe36add411fd2110b624d336a6e54cc74aba3e4b
 
 pkgname = romforge-bin
