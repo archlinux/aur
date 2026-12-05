@@ -1,6 +1,6 @@
 # Maintainer: Bryan
 pkgname=slopengine
-pkgver=0.9.1
+pkgver=0.10.0
 pkgrel=1
 pkgdesc="First-person boomer shooter game engine (raylib/flecs/s7)"
 arch=('x86_64')
@@ -22,6 +22,7 @@ depends=(
     'libxkbcommon'
 )
 makedepends=('cmake' 'git' 'pkgconf' 'patchelf')
+optdepends=('vulkan-icd-loader: Vulkan ray query bakes in sloprad')
 
 _steamaudio_ver=4.8.1
 
@@ -52,7 +53,7 @@ build() {
 
 package() {
     cd "$pkgname"
-    for bin in slopengine sloprepl slopdocs slopcsg slopbsp sloprad slopvis slopnav \
+    for bin in slopengine sloprepl slopdocs slopcsg sloppack slopbsp sloprad slopvis slopnav \
                slopmap slopsprite slopmodel slopaudio slopthing slopmat \
                sloplauncher slopicons; do
         install -Dm755 "build/$bin" "$pkgdir/usr/bin/$bin"
