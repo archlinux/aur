@@ -1,6 +1,6 @@
 pkgbase = tuxmix
 	pkgdesc = Open-source TotalMix replacement for RME audio interfaces on Linux
-	pkgver = 0.3.13
+	pkgver = 0.3.14
 	pkgrel = 1
 	url = https://github.com/ismail-bahloul/TuxMix
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = tuxmix
 	depends = libgl
 	depends = systemd-libs
 	options = !lto
-	source = https://github.com/ismail-bahloul/TuxMix/archive/v0.3.13/TuxMix-0.3.13.tar.gz
-	sha256sums = 2901d5669681d965928e0b9d04360519ff7f31ff7cd9bbdd1d4991c4adf44f73
+	source = https://github.com/ismail-bahloul/TuxMix/archive/v0.3.14/TuxMix-0.3.14.tar.gz
+	sha256sums = 8a4c9b6d148f9857a7cf49a39c4029573a62762ef4b90bfc7599f57c99df4afd
 
 pkgname = tuxmix
