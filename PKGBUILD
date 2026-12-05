@@ -33,9 +33,13 @@ sha256sums_x86_64=('8dc8b08ebec0ec2c803304d18244178a3bf38c92c946d603085ff5558724
 package() {
 	cd "${srcdir}/" || exit
 
-	install -Dm755 "${_appname}" "${pkgdir}/usr/bin/${_appname}"
+	install -Dm755 "${_appname}" -t "${pkgdir}/usr/bin/"
 
-	install -Dm644 "README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+	install -Dm644 "${_appname}.desktop" -t "${pkgdir}/usr/share/applications/"
 
-	install -Dm644 "LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+	install -Dm644 "${_appname}.svg" -t "${pkgdir}/usr/share/icons/hicolor/scalable/apps/"
+
+	install -Dm644 "README.md" -t "${pkgdir}/usr/share/doc/${pkgname}/"
+
+	install -Dm644 "LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}/"
 }
