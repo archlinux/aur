@@ -1,0 +1,22 @@
+pkgbase = ubi-bin
+	pkgdesc = Universal binary installer for release binaries from GitHub, GitLab and Forgejo
+	pkgver = 0.13.0
+	pkgrel = 1
+	url = https://github.com/houseabsolute/ubi
+	arch = x86_64
+	arch = aarch64
+	license = MIT OR Apache-2.0
+	provides = ubi
+	conflicts = ubi
+	options = !strip
+	options = !debug
+	source = ubi-0.13.0-LICENSE-MIT::https://raw.githubusercontent.com/houseabsolute/ubi/v0.13.0/LICENSE-MIT
+	source = ubi-0.13.0-LICENSE-APACHE::https://raw.githubusercontent.com/houseabsolute/ubi/v0.13.0/LICENSE-APACHE
+	sha256sums = 79fc5663d9e9e86766df983e4ccd3635d2a1d847af04673a89b976e20117af5a
+	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+	source_x86_64 = ubi-0.13.0-x86_64.tar.gz::https://github.com/houseabsolute/ubi/releases/download/v0.13.0/ubi-Linux-musl-x86_64.tar.gz
+	sha256sums_x86_64 = fa5ce75307cd691c8260d7e83f1b71d66c54aa1ffc7aedb646adc447815098aa
+	source_aarch64 = ubi-0.13.0-aarch64.tar.gz::https://github.com/houseabsolute/ubi/releases/download/v0.13.0/ubi-Linux-musl-arm64.tar.gz
+	sha256sums_aarch64 = 8bc8d2a56eaf9aceaa26d8334f8175649b29558931d19ff68a71226f0ad2cb37
+
+pkgname = ubi-bin
