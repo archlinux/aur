@@ -19,9 +19,9 @@
 
 pkgname=waydroid-nvidia-bin
 # release assets are hashed by `updpkgsums` at tag time (packaging/aur/RELEASING.md step 3)
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
-_tag=v0.2.0
+_tag=v0.3.0
 _waydroid_sha=a33a5c0b31d89d6ce687381104b30aff4dd2d330
 pkgdesc="Waydroid with NVIDIA GPU acceleration (our vendor image: NVK + Rust RM backend in the container by default; Venus mode selectable)"
 arch=('x86_64')
@@ -75,14 +75,14 @@ noextract=(
 )
 # the zero sums are the seven release downloads (source tarball + four asset tarballs + vendor image zip and
 # channel JSON): updpkgsums at tag time
-sha256sums=('b643aa267e786c10d031a4d8bd89d37da7fc696bb2c43d633c37126a263b8545'
+sha256sums=('88730458e7e6d6a402b509d28a6a87c1c16d7dcc457e222d0a473336ccb6930a'
             'e7817beac7e26f7d54b2d9f49c847dab8e137c92e403825829e7abbd0b63c411'
-            '99d2814242e140d5ea91d3c23f4494500f3176e88746076ddae85a51d7d320b3'
-            '7b57a74940bb1e5db1056a0154d2875f3b498eb6ab645665f6f6e90869f906b7'
-            '7dd098c01e00159da66b3249872d48773bd3449aaae77eac23ab91fcabe3cedc'
-            '33c9f75fa216c53828e93e8fb2a4e63562e3ab27b24c81268879ee48390fccf8'
-            '692a0eeb45c288492f66ddba5b77ea15f00f88eca5354b048ec4b1e752aee29b'
-            '2940a04d71ba26e32f85ec7223b19344a89cb9ecaafde4a715aaf9cff4ee3c60'
+            '0da15da39ef91859bc647d8c97ffc52f7d64485dc62b75c14b76278eac3de18f'
+            '2aba1bdee8cdbc10e591edd534f8a16e73aeeeb5eb04187f5f5ed6defb5a821c'
+            '152a706245ec0b7ed30078224201fc67fba6a60cdf389dbfece32b4432be6cbe'
+            '6181d9d062493c7647d47aaa45b93c721c123a131f8337c69269e2c35a40c3f8'
+            'fd02c4ad11fc4a2b46119bb9f14c9d8481d40cb7ede1ebf20397c6ddfdbfe64c'
+            '72622d5c84e1387d7e8a11c241ae870024bdfe5a59f636b2222f5325ebf5e529'
             '4bc083ac6fc8d0d0fd31546f5abd9912ca1304571d5a6c9ee42351b1e745193f'
             '501db3b266f8a49f643d4054ba948ba40fcefe0fee1f3647bff955184acf533e'
             '3c2baa9fccd224c596764bb829b7d4857fed5746e3ac2f5f50e91ae8c09fd21b'
