@@ -5,7 +5,7 @@
 # once per version and installed to /usr/share/tabdock/tabdock.xpi for every user.
 pkgname=tabdock-bin
 _name=tabdock
-pkgver=0.16.0
+pkgver=0.17.0
 pkgrel=1
 pkgdesc="Autohiding side panel for Firefox-family browsers on X11 and Wayland, signed extension"
 arch=('any')
@@ -21,8 +21,8 @@ source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "$_name-$pkgver.xpi::$url/releases/download/v$pkgver/$_name-$pkgver.xpi")
 noextract=("$_name-$pkgver.xpi")  # a zip: makepkg would unpack it otherwise
 # run `updpkgsums` once the v$pkgver tag and its release asset exist
-sha256sums=('0e5185cb7693bfad1633c0bbd928b5b365e6080ac18eb812f9ce13510984dec8'
-            '915c6dc7023b87a0714b7abcbdb958373b47ee5dd959ee14cab682d6d7267876')
+sha256sums=('c1ffbde4f5a75195e0b52ea195044683a0a0ea618d86434f188a1243206a283c'
+            '94ee9d6657455f8d2629ba3ad5a3d65e99ba892e0d3f15df547806abdf97f3db')
 
 prepare() {
     cd "$_name-$pkgver"
