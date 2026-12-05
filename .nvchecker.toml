@@ -1,0 +1,4 @@
+[libots]
+source = "regex"
+url = "https://sources.archlinux.org/other/packages/libots/"
+regex = 'ots-([0-9.]+)\.tar\.gz'
