@@ -1,29 +1,38 @@
-# Maintainer: archsal <account@salvanwezel.be>
+# Maintainer: platun0v <me@platun0v.ru>
+# Contributor: archsal <account@salvanwezel.be>
 pkgname=statlocker-companion
-pkgver=20261110
+pkgver=1.2.7
 pkgrel=1
+# Earlier releases were versioned by date (20261110), which sorts above 1.x.
+epoch=1
 pkgdesc='Native Linux companion app for Statlocker and Deadlock'
 arch=('x86_64')
 url='https://statlocker.gg/deadlock-companion-app'
 license=('unknown')
 depends=('fuse2')
 options=('!strip')
-_appimage_url='https://updates.statlocker.gg/companion/download/statlocker-companion_amd64.AppImage'
-# The upstream AppImage is the only available Linux release artifact.
+# Latest version: https://updates.statlocker.gg/companion/latest.json
 source=(
-  "statlocker-companion.AppImage::${_appimage_url}"
+  "${pkgname}-${pkgver}.AppImage::https://updates.statlocker.gg/companion/${pkgver}/statlocker-companion_${pkgver}_amd64.AppImage"
   'statlocker-companion'
   'statlocker-companion.desktop'
 )
-sha256sums=('06b285ce3bd28b636f0f7b27eb17ef2153ca70eb3f494f20947b1dae0cc10a50'
+sha256sums=('5551281d15c29655c21d423e4cafc7d0060bea4558607b1cd8ebb10dda38425a'
             '5291ee2cfd48631089ee436d142257db1387720e696e1d2abe5a5278b88256f6'
-            '006f44b0c0f6e8213b6695cfc8b243f4a6e83ab78ab681fd115686c78ca0e454')
+            '4dbb9c53f625570f1d2efcd5cb5286a8e71b7ce15cb8c5fef9f1438c1da7bc52')
+
+prepare() {
+  chmod +x "${pkgname}-${pkgver}.AppImage"
+  "./${pkgname}-${pkgver}.AppImage" --appimage-extract 'usr/share/icons/*' >/dev/null
+}
 
 package() {
-  install -Dm755 "$srcdir/statlocker-companion.AppImage" \
-    "$pkgdir/usr/lib/statlocker-companion/statlocker-companion.AppImage"
-  install -Dm755 "$srcdir/statlocker-companion" \
-    "$pkgdir/usr/bin/statlocker-companion"
-  install -Dm644 "$srcdir/statlocker-companion.desktop" \
+  install -Dm755 "${pkgname}-${pkgver}.AppImage" \
+    "$pkgdir/usr/lib/$pkgname/$pkgname.AppImage"
+  install -Dm755 statlocker-companion "$pkgdir/usr/bin/statlocker-companion"
+  install -Dm644 statlocker-companion.desktop \
     "$pkgdir/usr/share/applications/statlocker-companion.desktop"
+  for icon in squashfs-root/usr/share/icons/hicolor/*/apps/statlocker-companion.png; do
+    install -Dm644 "$icon" "$pkgdir/${icon#squashfs-root/}"
+  done
 }
