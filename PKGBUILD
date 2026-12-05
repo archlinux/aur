@@ -7,11 +7,11 @@
 # at package-build time. The build-from-source recipe is the sibling `lamboot`
 # package; per AUR convention the prebuilt one carries the -bin suffix.
 pkgname=lamboot-bin
-pkgver=0.17.0
+pkgver=0.17.1
 pkgrel=1
 pkgdesc="Memory-safe Rust UEFI bootloader with native BLS, multiboot-aware menu, TPM measurements, and JSON-typed installer protocol (prebuilt signed)"
-# aarch64 to be added once the aarch64 -bin artifact ships (release.toml arches).
-arch=('x86_64')
+# Each architecture has its own release tarball, from 0.17.1 on.
+arch=('x86_64' 'aarch64')
 url="https://lamco.ai/products/lamboot/"
 # LamBoot's own code is MIT OR Apache-2.0. The EFI binaries also link Rust
 # crates under MIT, Apache-2.0, MPL-2.0 and MIT-0 (THIRD_PARTY_NOTICES.md). No
@@ -32,21 +32,29 @@ conflicts=('lamboot')
 # breaks the signature, so disable strip and debug-package generation.
 options=('!strip' '!debug')
 
-# The published artifact plus its checksum and detached signature, and the
-# pacman hook shipped alongside this PKGBUILD. The release URL substitutes the
-# tag/version/arch from release.toml at publish time.
-source=(
-    "https://github.com/lamco-admin/lamboot/releases/download/v${pkgver}/lamboot-${pkgver}-${CARCH}.tar.gz"
-    "https://github.com/lamco-admin/lamboot/releases/download/v${pkgver}/lamboot-${pkgver}-${CARCH}.tar.gz.sha256"
-    "https://github.com/lamco-admin/lamboot/releases/download/v${pkgver}/lamboot-${pkgver}-${CARCH}.tar.gz.asc"
-    '95-lamboot.hook'
+# The pacman hook shipped alongside this PKGBUILD, and per architecture the
+# published artifact with its checksum and detached signature.
+_url="https://github.com/lamco-admin/lamboot/releases/download/v${pkgver}"
+source=('95-lamboot.hook')
+source_x86_64=(
+    "${_url}/lamboot-${pkgver}-x86_64.tar.gz"
+    "${_url}/lamboot-${pkgver}-x86_64.tar.gz.sha256"
+    "${_url}/lamboot-${pkgver}-x86_64.tar.gz.asc"
 )
-# The publish pipeline regenerates these from the release artifact at publish
-# time (render-at-publish); they are SKIP placeholders in the dev tree so a
-# packaging-only revision never has to carry a committed hash. The .hook is
-# local and version-stable, so it can keep a real sum.
-sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP')
-b2sums=('896e45043fbce13c7b3b3bf0de81edba125af7d587337d1b05618cda42f46320d1d95084d58c65919a10ae69109154affe042066e481c04c0b939e27219d9eeb' 'SKIP' 'SKIP' 'SKIP')
+source_aarch64=(
+    "${_url}/lamboot-${pkgver}-aarch64.tar.gz"
+    "${_url}/lamboot-${pkgver}-aarch64.tar.gz.sha256"
+    "${_url}/lamboot-${pkgver}-aarch64.tar.gz.asc"
+)
+# The publish pipeline stamps each tarball's digest at publish time
+# (render-at-publish); they are SKIP placeholders in the dev tree so a
+# packaging-only revision never has to carry a committed hash.
+sha256sums=('SKIP')
+sha256sums_x86_64=('d378f5a65fdba8f5699d212c4bcc54deddafeb27621636b7d84774165ff52cda' 'SKIP' 'SKIP')
+sha256sums_aarch64=('ea062fec8149758ba4949dd6e76f4bedf36d3c6c598bdad670b0f4a9fe70df63' 'SKIP' 'SKIP')
+b2sums=('SKIP')
+b2sums_x86_64=('1a502b2fe27a9fd53ae3f9832a89b81525de72c686c66c35138525de406a76ddaea424d991e70dd87fb3f26c84edbffa2419a06827f7c9ebaa0ada7d5a57b178' 'SKIP' 'SKIP')
+b2sums_aarch64=('5ef10bb5cc92874111961f8f21cdc3b66e8239e71c395947455295c249b1675a8757c20dc15e6a650e6168de77fc31ae98d00bc25ec12e2c10a8491e8e37893f' 'SKIP' 'SKIP')
 
 # OpenPGP key of the detached .asc: the Lamco release key, on
 # keyserver.ubuntu.com. makepkg checks the signature once the key is imported
@@ -90,7 +98,9 @@ package() {
     cp -a "$src/lamboot-host-sampler" "$stage/"
     cp -a "$src/lamboot-signing.der" "$stage/"
     cp -a "$src/build-ovmf-vars.sh"  "$stage/"
-    cp -a "$src/OVMF_VARS_lamboot.fd" "$stage/"
+    # LamBoot's prepared OVMF vars are x86_64 firmware; the aarch64 tarball
+    # has none.
+    [ -f "$src/OVMF_VARS_lamboot.fd" ] && cp -a "$src/OVMF_VARS_lamboot.fd" "$stage/"
 
     # Drop any python bytecode that slipped into the staged package.
     find "$stage" -name '__pycache__' -type d -prune -exec rm -rf {} + 2>/dev/null || true
