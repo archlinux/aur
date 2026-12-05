@@ -1,6 +1,6 @@
 pkgbase = kastio-bin
-	pkgdesc = Cast the desktop screen and sound to an LG webOS TV, and receive casts from an Android phone (prebuilt)
-	pkgver = 0.1.2
+	pkgdesc = Cast the desktop screen and sound to an LG webOS TV or a USB iPad, and receive casts from an Android phone (prebuilt)
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/Snoozyman/kastio
 	arch = x86_64
@@ -21,11 +21,13 @@ pkgbase = kastio-bin
 	optdepends = xdg-desktop-portal-wlr: screen sharing on wlroots compositors
 	optdepends = libva-mesa-driver: hardware video encoding on AMD
 	optdepends = intel-media-driver: hardware video encoding on Intel
+	optdepends = libimobiledevice: cast to an iPad over USB (with the sideloaded receiver)
+	optdepends = usbmuxd: cast to an iPad over USB (with the sideloaded receiver)
 	provides = kastio
 	conflicts = kastio
 	options = !strip
 	options = !debug
-	source = kastio-0.1.2-linux-x86_64.tar.gz::https://github.com/Snoozyman/kastio/releases/download/v0.1.2/kastio-0.1.2-linux-x86_64.tar.gz
-	sha256sums = 951420051849a524b29a2264c7345fe43366b02cab08102da0aaa69d5b4516f6
+	source = kastio-0.2.0-linux-x86_64.tar.gz::https://github.com/Snoozyman/kastio/releases/download/v0.2.0/kastio-0.2.0-linux-x86_64.tar.gz
+	sha256sums = 8ab06b119d1d38e2bac6b47ebd4641c676e5da4890a22f238b1f1be57216382e
 
 pkgname = kastio-bin
