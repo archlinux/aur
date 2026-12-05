@@ -4,7 +4,7 @@
 
 _name=click_option_group
 pkgname=python-click-option-group
-pkgver=0.5.9
+pkgver=0.5.10
 pkgrel=1
 pkgdesc="Option groups missing in Click"
 arch=(any)
@@ -23,8 +23,8 @@ makedepends=(
 )
 checkdepends=(python-pytest)
 source=(https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz)
-sha512sums=('7c83a2460c08a3dc2ac129901acda2b19d828d54e7765fe03452648059d27ac98ce68b6ce703fd5c7876f85c6650b943f3e1ebbbe96c44590ed888dccd943314')
-b2sums=('27c1547866ee696b8b822bc3de661c0d2209b2cc7febfdab7f8392616d46d2695b76d0cf4cbfb16482e1ac17c296ee4850d8f811bc721f8876b562afecbb62e3')
+sha512sums=('871960c9cec24f77b4fb80abe59a1209a6f518cc5356090c872f189eef2cd6b2c2f24b3729881a51fe022c896b3cc3c6b59d2f6a326e327cd1b33137b9d592d4')
+b2sums=('cfe2f44d5c1792523883fe6282d48062d08187e5ce62ba01c6e3a11af58d3f7df9af8e382c24f2d8255d9dd03124693a06e9e08483e6d41651fac74efdba15e4')
 
 build() {
   cd $_name-$pkgver
