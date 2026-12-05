@@ -16,7 +16,7 @@
 # SQLite is bundled (rusqlite "bundled"), so there is no sqlite dependency.
 
 pkgname=kotora
-pkgver=0.5.3
+pkgver=0.6.0
 pkgrel=1
 _build=1
 if ((_build > 1)); then _rel=$pkgver-$_build; else _rel=$pkgver; fi
@@ -51,7 +51,7 @@ optdepends=(
 makedepends=('cargo' 'pkgconf')
 options=('!lto')
 source=("$pkgname-$_rel.tar.gz::https://github.com/hanami117/kotora/releases/download/v$_rel/kotora-$_rel.tar.gz")
-sha256sums=('463cecb055b270c75fe15868b035cda5f8b476a1388c1e9888bc82829058f138')
+sha256sums=('7a6fe61d2c1d0c7d702ea422bb14af8e0c2264f5e7a03cde1ba067218a9a1497')
 
 prepare() {
   cd "$pkgname-$pkgver"
