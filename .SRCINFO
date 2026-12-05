@@ -1,6 +1,6 @@
 pkgbase = sc0710-dkms-git
 	pkgdesc = DKMS driver for Elgato 4K60 Pro MK.2, 4K Pro, and Cam Link Pro capture cards
-	pkgver = 2026.11.28.1.r248.a390c05
+	pkgver = 2026.12.05.1.r261.64b1fbe
 	pkgrel = 1
 	url = https://github.com/Nakildias/sc0710
 	install = sc0710.install
