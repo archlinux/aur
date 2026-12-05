@@ -1,6 +1,6 @@
 pkgbase = unofficial-ardia-bin
 	pkgdesc = Chromium-based browser with a tab sidebar (unofficial package of the official binaries)
-	pkgver = 0.2.49
+	pkgver = 0.2.50
 	pkgrel = 1
 	url = https://ardia.dev
 	arch = x86_64
@@ -44,12 +44,12 @@ pkgbase = unofficial-ardia-bin
 	optdepends = qt5-base: Qt 5 theme integration
 	optdepends = qt6-base: Qt 6 theme integration
 	optdepends = speech-dispatcher: text-to-speech
-	provides = ardia=0.2.49
+	provides = ardia=0.2.50
 	conflicts = ardia
 	conflicts = ardia-bin
 	options = !strip
 	options = !debug
-	source = https://github.com/ardia-browser/ardia/releases/download/v0.2.49/Ardia-0.2.49-linux-x64.tar.xz
-	sha256sums = 4e070d9accade938450f26575eb71f97e81bf774acbe38764c6e44d9d7aeec54
+	source = https://github.com/ardia-browser/ardia/releases/download/v0.2.50/Ardia-0.2.50-linux-x64.tar.xz
+	sha256sums = e44244d15dbcb0beba9e4b56c7612964c7abb131c8bfc85cdbe624250ba2f283
 
 pkgname = unofficial-ardia-bin
