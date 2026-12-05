@@ -1,6 +1,6 @@
 pkgbase = soroi-lineup
 	pkgdesc = A clean display manager for Hyprland: arrange screens, set modes and see what is plugged in
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = soroi-lineup
 	depends = libxi
 	depends = libxrandr
 	depends = hyprland
-	source = soroi-lineup-0.2.1.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/lineup-v0.2.1.tar.gz
-	sha256sums = 6d6c7351f99dd247aca87952ba9ac069bd1728d1d48516fd41438a9455788496
+	source = soroi-lineup-0.2.2.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/lineup-v0.2.2.tar.gz
+	sha256sums = a8616677059374a7c3716a5c1a3f4fbe825e4247ef4a500f22ba0db4a7870f2b
 
 pkgname = soroi-lineup
