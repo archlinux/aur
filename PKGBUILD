@@ -1,7 +1,7 @@
 # Maintainer: Oliver Weissbarth <mail@oweissbarth.de>
 # Maintainer: SFN
 pkgname=tl-render
-pkgver=0.28.0
+pkgver=0.29.0
 pkgrel=1
 pkgdesc="tlRender is an open source library for building playback and review applications for visual effects, film, and animation."
 arch=("x86_64")
@@ -15,7 +15,7 @@ backup=()
 options=()
 source=("tlRender-${pkgver}.tar.gz::https://github.com/grizzlypeak3d/tlRender/archive/refs/tags/${pkgver}.tar.gz" "0001-Export-ffmpeg-targets-correctly.patch")
 noextract=()
-sha256sums=('f300b93deba8afe9ee889f4dea1453e98fa09fc3f6be8450f7c4e3ef4612c8fa'
+sha256sums=('1cee524e828ca9bedf9e2a0033279d0d64439aab07c68ef0434cbfc9694d7b29'
             '3d0fca023f893555f19d21367055541e2024371a950a12480dda0894c3b6a7e1')
 
 CFLAGS+=" -ffat-lto-objects" # lto problems with static libs
