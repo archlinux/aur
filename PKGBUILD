@@ -2,7 +2,7 @@
 # Maintainer: HurricanePootis <hurricanepootis@protonmail.com>
 
 pkgname=open-quickshare
-pkgver=0.18.0
+pkgver=0.19.0
 pkgrel=1
 pkgdesc="Complete Quick Share implementation for Linux with Bluetooth LE and Wi-Fi Direct"
 arch=('x86_64' 'aarch64')
@@ -45,7 +45,7 @@ options=('!lto')
 
 source=("${pkgname}-${pkgver}.tar.gz::$url/archive/refs/tags/v${pkgver}.tar.gz")
 
-sha256sums=('8e0a01ac5ee4d34dac1c560eeef2755972617cc7584909864762f56f0966db63')
+sha256sums=('27d3c5eeb1a7eb6a1c5b3ff2639c61ee7f7a806c3a3c136e2b4292122118818d')
 
 prepare() {
   cd "${pkgname}-$pkgver/app/main"
