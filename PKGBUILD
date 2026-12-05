@@ -23,6 +23,10 @@ provides=("${_appname}")
 conflicts=("${pkgname%-bin}")
 
 depends=('glibc' 'libgcc')
+optdepends=('gnome-keyring: store account passwords and sign-ins (or any Secret Service keyring)'
+            'mako: reminder notifications (or any notification daemon)')
+
+install="${_appname}.install"
 
 options=('!strip')
 
