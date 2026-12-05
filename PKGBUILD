@@ -4,7 +4,7 @@
 #
 # shellcheck disable=SC2034,SC2154
 pkgname=kctrl
-pkgver=0.61.1
+pkgver=0.61.2
 pkgrel=1
 pkgdesc='Continuous delivery and package management for Kubernetes.'
 url='https://carvel.dev/kapp-controller'
@@ -13,7 +13,7 @@ license=(apache-2.0)
 install=''
 makedepends=(bash go)
 provides=(kctrl)
-source=(kctrl-0.61.1::https://github.com/carvel-dev/kapp-controller/archive/v0.61.1.tar.gz)
+source=(kctrl-0.61.2::https://github.com/carvel-dev/kapp-controller/archive/v0.61.2.tar.gz)
 prepare () 
 { 
     set -eo pipefail;
@@ -39,7 +39,7 @@ package ()
     BIN=$pkgname;
     install -Dm755 $BIN -t "$pkgdir/usr/bin"
 }
-sha256sums=('293b4f2c5f4c186f03baea542137685be4a954f64f33cd1f70b39f459aa0fa9e')
+sha256sums=('aaa523699651cd733d8ed87d1d7bea39634e003a63e1652ab058fd139adf1cc9')
 
 
 # Custom variables
