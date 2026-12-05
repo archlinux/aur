@@ -1,7 +1,7 @@
 pkgbase = d2rloader
 	pkgdesc = Launch and manage several Diablo II: Resurrected accounts
 	pkgver = 2.0.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/sh4nks/d2rloader
 	arch = x86_64
 	license = MIT

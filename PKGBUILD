@@ -1,7 +1,7 @@
 # Maintainer: Peter Justin <peter.justin@outlook.com>
 pkgname=d2rloader
 pkgver=2.0.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Launch and manage several Diablo II: Resurrected accounts'
 arch=('x86_64')
 url='https://github.com/sh4nks/d2rloader'
@@ -43,5 +43,5 @@ build() {
 
 package() {
   DESTDIR="$pkgdir" cmake --install build
-  install -Dm644 d2rloader-$pkgver/LICENSE.md -t "$pkgdir/usr/share/licenses/$pkgname"
+  install -Dm644 d2rloader-$pkgver/LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
 }
