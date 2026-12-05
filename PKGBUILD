@@ -1,7 +1,7 @@
 # Maintainer: maria-rcks <maria at kuuro dot net>
 
 pkgname=t3code-nightly-bin
-pkgver=0.1.14_nightly.20261205.5765
+pkgver=0.1.14_nightly.20261205.5772
 pkgrel=1
 pkgdesc='Nightly desktop control surface for local coding agents'
 arch=('x86_64' 'aarch64')
@@ -50,9 +50,9 @@ _asset_aarch64="T3-Code-Nightly-arm64.AppImage"
 source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/pingdotgg/t3code/v${_upstream_version}/LICENSE")
 sha256sums=('935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43') # upstream license
 source_x86_64=("T3-Code-${_upstream_version}-x86_64.AppImage::https://github.com/pingdotgg/t3code/releases/download/v${_upstream_version}/$_asset_x86_64")
-sha256sums_x86_64=('a73f20ae06d2d55f9de00c400130f6d34e67f06e1a4ec40ea8d727c2c4aa429b')
+sha256sums_x86_64=('057b71b98f8648d3a6c16f9f46beaf1cd1a9ede28193f721ba816b005b048808')
 source_aarch64=("T3-Code-${_upstream_version}-arm64.AppImage::https://github.com/pingdotgg/t3code/releases/download/v${_upstream_version}/$_asset_aarch64")
-sha256sums_aarch64=('fd51c1434a613f66de9e970e3b022c3bd49d6824289c3b8a6774f6c5ce060a26')
+sha256sums_aarch64=('6f32e1ad087bd06c916fb99d18cb33018b4076414148ef7ec18e201e167033ff')
 
 prepare() {
   chmod +x "$srcdir/$_appimage"
