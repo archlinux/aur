@@ -1,7 +1,7 @@
 # Maintainer: Jonathan Lahav <j.lahav@gmail.com>
 
 pkgname=owbox
-pkgver=0.8.1
+pkgver=0.8.2
 pkgrel=1
 pkgdesc="Stacking Wayland compositor based on Openbox, compatible with its config and themes (not Openbox itself)"
 arch=('x86_64' 'aarch64')
@@ -35,7 +35,7 @@ optdepends=('xorg-xwayland: X applications'
 backup=('etc/xdg/owbox/rc.xml' 'etc/xdg/owbox/menu.xml'
         'etc/xdg/owbox/autostart' 'etc/xdg/owbox/environment')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('5c73cb17306d41990790c5e2ff7aee6113b9c346447038be7c3526208f04b5ae')
+sha256sums=('5c09be6bd94f9371dd4e64d749a8ffb278b7db3232bffa94409fefd9e211fb0b')
 
 build() {
   arch-meson "$pkgname-$pkgver" "$pkgname-$pkgver/build"
