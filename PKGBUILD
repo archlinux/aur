@@ -1,14 +1,14 @@
 # Maintainer: Fabien LEFEBVRE <contact@d1ceward.com>
 
 pkgname=docker-image-labeler
-pkgver=0.10.0
-pkgrel=2
+pkgver=0.11.0
+pkgrel=1
 pkgdesc='Adds and removes labels from docker images'
 arch=('x86_64')
 url='https://github.com/dokku/docker-image-labeler'
 license=('BSD')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('67f8db87cac80af2a0ca97962e7a4dbd11686cf99f84e68a143c137f955b2148')
+sha256sums=('f608aa765e45d3d057560efd384234f87bf059a6d6cbac25884fe3240f317391')
 makedepends=('go')
 
 build() {
