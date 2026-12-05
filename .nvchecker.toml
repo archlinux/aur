@@ -1,0 +1,7 @@
+# GNOME uses odd minor versions for development series (3.91.x leads to 4.0),
+# and this package is the GTK3/3.18 binding -- cap to the 3.18 stable line.
+[gtksourceviewmm3]
+source = "git"
+git = "https://gitlab.gnome.org/GNOME/gtksourceviewmm.git"
+use_max_tag = true
+include_regex = '3\.18\.[0-9]+'
