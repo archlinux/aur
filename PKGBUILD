@@ -1,6 +1,6 @@
 # Maintainer: Carmine Paolino <carmine@paolino.me>
 pkgname=tonepush
-pkgver=0.12.1
+pkgver=0.12.2
 pkgrel=1
 pkgdesc="Editor and tone library for Line 6 HX pedals and the StompStation PRO"
 arch=('x86_64' 'aarch64')
@@ -21,7 +21,7 @@ replaces=('stompchain' 'stompchain-git')
 # this.
 options=('!debug' '!lto')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/crmne/tonepush/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('e8d15ef87ad9b10a5a1c24447e11cec74047c76c11e60dbf62e20534c9919474')
+sha256sums=('ab24619ee6b449a4b8d1235eaafe80046aadb413b32962fae4aa4d3be9fadc61')
 
 prepare() {
   cd "${srcdir}/${pkgname}-${pkgver}"
