@@ -1,6 +1,6 @@
 pkgbase = sivtr-bin
 	pkgdesc = Shared memory workspace for humans and AI agents
-	pkgver = 0.12.0
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://github.com/Ariestar/sivtr
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = sivtr-bin
 	provides = sivtr
 	conflicts = sivtr
 	options = !debug
-	source_x86_64 = sivtr-bin-0.12.0-x86_64.tar.gz::https://github.com/Ariestar/sivtr/releases/download/v0.12.0/sivtr-v0.12.0-linux-x64.tar.gz
-	sha256sums_x86_64 = fd22d076467055366783eb5cfbf1fded02ed31e393bae3bab49fcde957fa49ba
+	source_x86_64 = sivtr-bin-0.13.0-x86_64.tar.gz::https://github.com/Ariestar/sivtr/releases/download/v0.13.0/sivtr-v0.13.0-linux-x64.tar.gz
+	sha256sums_x86_64 = 89a1e0635097ac7b21815affe83848e6e577da0d34742fc14833e3bc327c6dae
 
 pkgname = sivtr-bin
