@@ -1,14 +1,14 @@
 # Maintainer: vectorfruit <vectorfruit@outlook.com>
 
 pkgname=photomark
-pkgver=1.5.1
+pkgver=1.5.2
 pkgrel=1
 pkgdesc="Photo EXIF watermark and frame studio"
 arch=('x86_64')
 url="https://github.com/vectorfruit/photomark"
 license=('GPL-3.0-or-later')
 source=("${pkgname}-${pkgver}-source.tar.gz::https://codeload.github.com/vectorfruit/photomark/tar.gz/refs/tags/v${pkgver}")
-sha256sums=('a7f12385b10a57d87730f5d5f5b2a68ef1cb20e3138d953c8d109a5fea0fa948')
+sha256sums=('e3a964342189fa40f111b87da4e219189018f910f207ff325febe402445b3dd3')
 depends=(
   'cairo'
   'dbus'
