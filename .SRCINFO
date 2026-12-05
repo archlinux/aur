@@ -1,6 +1,6 @@
 pkgbase = opengnb
 	pkgdesc = GNB is open source de-centralized VPN to achieve layer3 network via p2p with the ultimate capability of NAT Traversal.
-	pkgver = 1.6.8
+	pkgver = 1.6.9
 	pkgrel = 1
 	url = https://github.com/gnbdev/opengnb
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = opengnb
 	conflicts = opengnb
 	options = !makeflags
 	options = !debug
-	source = opengnb::git+https://github.com/gnbdev/opengnb.git#tag=1.6.8
-	sha256sums = 53f184168bbb900101aef1c4045b6134b7c72b72ad20c4c8656933628e904954
+	source = opengnb::git+https://github.com/gnbdev/opengnb.git#tag=1.6.9
+	sha256sums = def31290558ccb5effb08241548f0f7544439fd827afb353f3a945f1c438c5d4
 
 pkgname = opengnb

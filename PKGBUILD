@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=opengnb
-pkgver=1.6.8
+pkgver=1.6.9
 pkgrel=1
 pkgdesc="GNB is open source de-centralized VPN to achieve layer3 network via p2p with the ultimate capability of NAT Traversal."
 arch=($CARCH)
@@ -25,7 +25,7 @@ backup=()
 options=('!makeflags' '!debug')
 install=
 source=("${pkgname}::git+${url}.git#tag=${pkgver}")
-sha256sums=('53f184168bbb900101aef1c4045b6134b7c72b72ad20c4c8656933628e904954')
+sha256sums=('def31290558ccb5effb08241548f0f7544439fd827afb353f3a945f1c438c5d4')
 
 prepare() {
     git -C "${srcdir}/${pkgname}" clean -dfx
