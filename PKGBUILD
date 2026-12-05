@@ -1,5 +1,5 @@
 pkgname=tether-bin
-pkgver=0.3.8
+pkgver=0.3.9
 pkgrel=1
 pkgdesc="Bridge an iPhone to the Linux desktop: clipboard, files, messages, and notifications"
 arch=('x86_64')
@@ -10,7 +10,7 @@ provides=('tether')
 conflicts=('tether' 'tether-git')
 install=tether.install
 source=("${url}/releases/download/v${pkgver}/tether-${pkgver}.tar.gz")
-sha256sums=('2e5a533e3845860c45176c3b2ca490546456b0fa3e23328e4d545407d5ccdbc0')
+sha256sums=('edfe58b72c50cddb805d4b6f62439fdd062cee25669a29a5fedf8e510833e41a')
 
 package() {
     cd "tether-${pkgver}"
