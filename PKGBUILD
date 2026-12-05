@@ -4,7 +4,7 @@
 #
 # shellcheck disable=SC2034,SC2154
 pkgname=kctrl-bin
-pkgver=0.61.1
+pkgver=0.61.2
 pkgrel=1
 pkgdesc='Continuous delivery and package management for Kubernetes.'
 url='https://carvel.dev/kapp-controller'
@@ -13,10 +13,10 @@ license=(apache-2.0)
 install=''
 conflicts=(kctrl)
 provides=(kctrl)
-source_x86_64=(kctrl-v0.61.1::https://github.com/carvel-dev/kapp-controller/releases/download/v0.61.1/kctrl-linux-amd64)
-source_aarch64=(kctrl-v0.61.1::https://github.com/carvel-dev/kapp-controller/releases/download/v0.61.1/kctrl-linux-arm64)
-sha256sums_x86_64=(d16742b9f893063ec5a44d0ad706f3f959411df45f513f5b865984695b16b748)
-sha256sums_aarch64=(878b063985dbccf95d7ec30a70f23d3b2d9e96b9e29f91b7079fb97cc7cd8425)
+source_x86_64=(kctrl-v0.61.2::https://github.com/carvel-dev/kapp-controller/releases/download/v0.61.2/kctrl-linux-amd64)
+source_aarch64=(kctrl-v0.61.2::https://github.com/carvel-dev/kapp-controller/releases/download/v0.61.2/kctrl-linux-arm64)
+sha256sums_x86_64=(cd04c0bb61e227dca7689640d7b2462b78967fd293d421d750a6581a4d081684)
+sha256sums_aarch64=(b209ebb2da79e6fe6ab8ed07b35745c80d9e0c9c9fc1ca494f2ff72ccb348b84)
 package () 
 { 
     set -eo pipefail;
