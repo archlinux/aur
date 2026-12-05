@@ -1,7 +1,7 @@
 pkgbase = mysql
 	pkgdesc = Fast SQL database server, community edition
 	pkgver = 26.10.0.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.mysql.com/products/community/
 	arch = x86_64
 	license = GPL-2.0-only
