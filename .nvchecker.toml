@@ -1,0 +1,5 @@
+[xfer-bin]
+source = "github"
+github = "antekone/xfer"
+use_latest_release = true
+prefix = "v"

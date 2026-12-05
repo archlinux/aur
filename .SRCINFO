@@ -1,0 +1,17 @@
+pkgbase = xfer-bin
+	pkgdesc = Sophisticated command line file transfer program
+	pkgver = 0.5.0
+	pkgrel = 1
+	url = https://github.com/antekone/xfer
+	arch = x86_64
+	license = GPL-3.0
+	depends = glibc
+	depends = libgcc
+	depends = openssl-3
+	provides = xfer
+	conflicts = xfer
+	options = !strip
+	source_x86_64 = xfer-x86_64-0.5.0.tgz::https://github.com/antekone/xfer/releases/download/v0.5.0/xfer-v0.5.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = ae066fb6fed147b2fbc9c51c7b63e31b28374609194e48743385425d22cfb6df
+
+pkgname = xfer-bin
