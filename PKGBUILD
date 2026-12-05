@@ -5,7 +5,7 @@
 pkgname=python-docvortex
 _name=docvortex
 pkgver=0.6.26
-pkgrel=1
+pkgrel=2
 pkgdesc='Fast multi-format document parsing and conversion engine (MinerU dependency)'
 arch=('x86_64')
 url='https://github.com/opendatalab/DocVortex'
@@ -36,7 +36,7 @@ depends=(
 optdepends=(
   'python-mammoth: DOCX analysis'
   'python-mineru-magika: document type detection (caller-managed ONNX Runtime)'
-  'python-resvg-py>=0.5: SVG/OFD vector rasterisation'
+  'python-resvg_py>=0.5: SVG/OFD vector rasterisation (extra)'
   'python-mathml2omml: DOCX math conversion'
   'python-metafile-render: WMF/EMF embedded image rendering'
   'python-pypptx-with-oxml: PPTX analysis'
