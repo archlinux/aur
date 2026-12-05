@@ -1,6 +1,6 @@
 pkgbase = sccache-bin
 	pkgdesc = Shared compilation cache
-	pkgver = 0.20.1
+	pkgver = 0.21.0
 	pkgrel = 1
 	url = https://github.com/mozilla/sccache
 	arch = aarch64
@@ -8,15 +8,15 @@ pkgbase = sccache-bin
 	arch = i686
 	arch = x86_64
 	license = Apache-2.0
-	provides = sccache=0.20.1
+	provides = sccache=0.21.0
 	conflicts = sccache
-	source_aarch64 = https://github.com/mozilla/sccache/releases/download/v0.20.1/sccache-v0.20.1-aarch64-unknown-linux-musl.tar.gz
-	sha256sums_aarch64 = 505324daad5fcbb1a3cab5d57d26ef42baf4d10b236df7de93a008196f1f2230
-	source_armv7h = https://github.com/mozilla/sccache/releases/download/v0.20.1/sccache-v0.20.1-armv7-unknown-linux-musleabi.tar.gz
-	sha256sums_armv7h = 84db1c3e239cd32263202a80f4b64ad69b1bb438336d834baf3bede6f5d2880b
-	source_i686 = https://github.com/mozilla/sccache/releases/download/v0.20.1/sccache-v0.20.1-i686-unknown-linux-musl.tar.gz
-	sha256sums_i686 = 8c87d84a0c894ba3c495c4f5a65c8c95df8454f111cacc7a1b0bee19b5784c21
-	source_x86_64 = https://github.com/mozilla/sccache/releases/download/v0.20.1/sccache-v0.20.1-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = c9f6c5a3ae84d9da0956b28c357a365827bda33f3383647fc0b67484c74a5ea9
+	source_aarch64 = https://github.com/mozilla/sccache/releases/download/v0.21.0/sccache-v0.21.0-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = 3665b29aa28a6bf40eb13cbc559a0597822d3cf6c868015de1dacd8372266918
+	source_armv7h = https://github.com/mozilla/sccache/releases/download/v0.21.0/sccache-v0.21.0-armv7-unknown-linux-musleabi.tar.gz
+	sha256sums_armv7h = fb5cfdd5fa3abd6eaf53ea19688f63d04076c6ec725c3f53f6d5d6ea0bc08851
+	source_i686 = https://github.com/mozilla/sccache/releases/download/v0.21.0/sccache-v0.21.0-i686-unknown-linux-musl.tar.gz
+	sha256sums_i686 = 91eaeafa356385dc71c6480f8fddd285d76b02f638fc07bab61b9501321a932a
+	source_x86_64 = https://github.com/mozilla/sccache/releases/download/v0.21.0/sccache-v0.21.0-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 178e37c0b0d48f8f95f72b6ea9e1f2c1327be93822dc98de36d25c851dc65c80
 
 pkgname = sccache-bin
