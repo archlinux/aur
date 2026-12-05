@@ -12,7 +12,7 @@
 # Keep the build steps here in sync with vega-nostr-git's. They are the same
 # build; only the source ref differs.
 pkgname=vega-nostr
-pkgver=0.16.4
+pkgver=0.17.0
 pkgrel=1
 pkgdesc="Cross-platform Nostr desktop client with Lightning integration"
 arch=('x86_64')
@@ -89,16 +89,18 @@ package() {
         "$pkgdir/usr/share/icons/hicolor/256x256/apps/vega.png"
 
     # Desktop entry. WEBKIT_DISABLE_DMABUF_RENDERER=1 is required on Wayland —
-    # without it the WebKit DMA-BUF renderer produces a blank window.
+    # without it the WebKit DMA-BUF renderer produces a blank window. MimeType and
+    # %u make Vega a handler of nostr: links, which arrive as its argument.
     install -Dm644 /dev/stdin \
         "$pkgdir/usr/share/applications/vega.desktop" << 'EOF'
 [Desktop Entry]
 Name=Vega
 Comment=Nostr desktop client
-Exec=env WEBKIT_DISABLE_DMABUF_RENDERER=1 /usr/bin/vega
+Exec=env WEBKIT_DISABLE_DMABUF_RENDERER=1 /usr/bin/vega %u
 Icon=vega
 Type=Application
 Categories=Network;InstantMessaging;
+MimeType=x-scheme-handler/nostr;
 StartupNotify=true
 EOF
 
