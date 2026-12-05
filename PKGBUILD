@@ -32,7 +32,7 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz"
 sha256sums=('704d641fc523902f88c05aa665e68d614cf5a3a26ce1f69e5fd3610fc4725365'
             '3d1a7939a86f46a01efc14de561371ca63ad5228256585c37139b0032f603027'
             '7918b3fdb1d1c6751cab7c3ba66b1b4bb0b34568ca839e3e32596595a311e60a'
-            '097ba2e2892b5ace03c77d7e33f3d46ea8afd0a3ee886cdf02b91e70cdf68445')
+            'db55dbbda2955805a89cf3f09a167fafbedc85d257eade24cbc2e3116d1e4255')
 
 prepare() {
   cd OCSInventory-Agent-Rework-$pkgver
