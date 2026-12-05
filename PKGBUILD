@@ -32,8 +32,8 @@ source=("$url/releases/download/$pkgver/OCSInventory-Agent-Setup-Linux-Deb-$pkgv
         'linux-arch-extended-template.json')
 sha256sums=('05b00d9b1c599c1390eab80195de0a88bf7151c9dff626d507ea5764545dd5d5'
             '3d1a7939a86f46a01efc14de561371ca63ad5228256585c37139b0032f603027'
-            'a1285e4b43af40d33f841b31b67eb2dd76531e746ecf6af302f710b597e2a745'
-            'db55dbbda2955805a89cf3f09a167fafbedc85d257eade24cbc2e3116d1e4255')
+            'ef12e53db6c4677e365cf4ac89b8b3b75ace9cd4378a43effd2311654f2d1217'
+            '90b5a2405f9df8d43b1bf1a34330585cd53983270e00e88731f5b9a124eeeed6')
 
 prepare() {
   sed -i '/^PIDFile=/d' OCSInventory-Agent-Linux-Deb-Setup/ocsinventory-agent.service
