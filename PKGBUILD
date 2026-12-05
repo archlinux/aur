@@ -1,6 +1,6 @@
 # Maintainer: Zachary Fogg <me@zfo.gg>
 pkgname=libasciichat
-pkgver=0.16.30
+pkgver=0.16.114
 pkgrel=1
 pkgdesc="Development libraries and documentation for ascii-chat"
 arch=('x86_64' 'aarch64')
@@ -26,9 +26,9 @@ source_x86_64=("$pkgname-$pkgver-Linux-amd64.tar.gz::https://github.com/zfogg/as
                "$pkgname-$pkgver-Linux-amd64.tar.gz.asc::https://github.com/zfogg/ascii-chat/releases/download/v$pkgver/$pkgname-$pkgver-Linux-amd64.tar.gz.asc")
 source_aarch64=("$pkgname-$pkgver-Linux-arm64.tar.gz::https://github.com/zfogg/ascii-chat/releases/download/v$pkgver/$pkgname-$pkgver-Linux-arm64.tar.gz"
                 "$pkgname-$pkgver-Linux-arm64.tar.gz.asc::https://github.com/zfogg/ascii-chat/releases/download/v$pkgver/$pkgname-$pkgver-Linux-arm64.tar.gz.asc")
-sha256sums_x86_64=('03de704b784f39a9e66fbf9950ac624c37824738be9d27bb8b45cbb32a04f449'
+sha256sums_x86_64=('141b9039c11e31f4731361f2aa04ac9e5a793f4ce5fa5c066aee11b89ad5bcfc'
                    'SKIP')
-sha256sums_aarch64=('6685a147a3ea3b0b8e6dc8495cdd20030c2ea78ad7887dafdb7d88416d3a5911'
+sha256sums_aarch64=('a956aa38fbe3c4d20d516417e216b66b1714cb83d5eadf7c906edc831702d8b4'
                     'SKIP')
 
 package() {
