@@ -3,33 +3,37 @@
 # Maintainer: Rafael Dominiquini <rafaeldominiquini at gmail dor com>
 
 pkgname='svu-bin'
+pkgdesc='Semantic Version Utility'
 pkgver=3.4.4
 pkgrel=1
-pkgdesc='Semantic Version Utility'
+
 url='https://github.com/caarlos0/svu'
 arch=('aarch64' 'x86_64')
 license=('MIT')
+
 provides=('svu')
 conflicts=('svu')
 
+source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/caarlos0/svu/releases/download/v${pkgver}/svu_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/caarlos0/svu/releases/download/v${pkgver}/svu_${pkgver}_linux_arm64.tar.gz")
 sha256sums_aarch64=('06e35970f1f728472a573a01a2a48e1dbde476121d922d717b00d672dc102f69')
 sha256sums_x86_64=('f113776c1c4c2a2a3c6e27991efaa8071aafc1ec5644fa77ff809ec69aacd5da')
 
-source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/caarlos0/svu/releases/download/v${pkgver}/svu_${pkgver}_linux_amd64.tar.gz")
-
 package() {
-  # bin
+  # binary
   install -Dm755 "./svu" "${pkgdir}/usr/bin/svu"
-  # license
-  install -Dm644 "./LICENSE.md" "${pkgdir}/usr/share/licenses/svu/LICENSE"
+
   # completions
-  mkdir -p "${pkgdir}/usr/share/bash-completion/completions/"
-  mkdir -p "${pkgdir}/usr/share/zsh/site-functions/"
-  mkdir -p "${pkgdir}/usr/share/fish/vendor_completions.d/"
   install -Dm644 "./completions/svu.bash" "${pkgdir}/usr/share/bash-completion/completions/svu"
   install -Dm644 "./completions/svu.zsh" "${pkgdir}/usr/share/zsh/site-functions/_svu"
   install -Dm644 "./completions/svu.fish" "${pkgdir}/usr/share/fish/vendor_completions.d/svu.fish"
+
   # man pages
   install -Dm644 "./manpages/svu.1.gz" "${pkgdir}/usr/share/man/man1/svu.1.gz"
+
+  # documentation
+  install -Dm644 "./README.md" "${pkgdir}/usr/share/doc/svu/README.md"
+
+  # license
+  install -Dm644 "./LICENSE.md" "${pkgdir}/usr/share/licenses/svu/LICENSE"
 }
