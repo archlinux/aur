@@ -1,0 +1,21 @@
+pkgbase = awsesh-bin
+	pkgdesc = Terminal manager for AWS SSO sessions, accounts and credentials
+	pkgver = 1.6.1
+	pkgrel = 1
+	url = https://github.com/elva-labs/awsesh
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	provides = awsesh
+	conflicts = awsesh
+	options = !strip
+	options = !debug
+	source = awsesh-1.6.1-LICENSE::https://raw.githubusercontent.com/elva-labs/awsesh/v1.6.1/LICENSE
+	sha256sums = 0be1c777e43204842472a3093244c6262df370600aa0eed7b2a60d3137b653bc
+	source_x86_64 = awsesh-1.6.1-x86_64.tar.gz::https://github.com/elva-labs/awsesh/releases/download/v1.6.1/awsesh-linux-x64.tar.gz
+	sha256sums_x86_64 = 22a7f904c0d1f740ca1638201e992becab740f605e4c5c5e3b8cefac5536bcc1
+	source_aarch64 = awsesh-1.6.1-aarch64.tar.gz::https://github.com/elva-labs/awsesh/releases/download/v1.6.1/awsesh-linux-arm64.tar.gz
+	sha256sums_aarch64 = 1fff3bedbb448f69dd44dd9ae3c04e2ade93ef7346a263fff92e01d5771c5c91
+
+pkgname = awsesh-bin
