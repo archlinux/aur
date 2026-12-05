@@ -1,7 +1,7 @@
 # Maintainer: vikingowl <christian@nachtigall.dev>
 pkgname=owlry-git
 _pkgname=owlry
-pkgver=2.8.2.r23.g1480aa8
+pkgver=2.9.0.r0.g6348130
 pkgrel=1
 pkgdesc='Wayland application launcher with a daemon and built-in providers (git main)'
 arch=('x86_64')
