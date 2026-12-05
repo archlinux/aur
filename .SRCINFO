@@ -1,6 +1,6 @@
 pkgbase = open-idea-bin
 	pkgdesc = An open-source IDE inspired by IntelliJ IDEA, rebuilt in Rust
-	pkgver = 0.1.55
+	pkgver = 0.1.57
 	pkgrel = 1
 	url = https://github.com/l0ng-ai/openidea
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = open-idea-bin
 	conflicts = open-idea
 	options = !strip
 	options = !debug
-	source_x86_64 = OpenIDEA_0.1.55_amd64.deb::https://github.com/l0ng-ai/openidea/releases/download/v0.1.55/OpenIDEA_0.1.55_amd64.deb
-	sha256sums_x86_64 = 8bf0b40b599e2996ec13b74b65fb1ccc4a540ebbef83bfea512655a94d75351e
+	source_x86_64 = OpenIDEA_0.1.57_amd64.deb::https://github.com/l0ng-ai/openidea/releases/download/v0.1.57/OpenIDEA_0.1.57_amd64.deb
+	sha256sums_x86_64 = 1ee415c6e1b39197cc54495d254b3aa54988eede84d2386967d80cf77820d93f
 
 pkgname = open-idea-bin

@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=open-idea-bin
-pkgver=0.1.55
+pkgver=0.1.57
 pkgrel=1
 pkgdesc="An open-source IDE inspired by IntelliJ IDEA, rebuilt in Rust"
 arch=('x86_64')
@@ -11,7 +11,7 @@ provides=('openidea' 'open-idea')
 conflicts=('openidea' 'open-idea')
 options=('!strip' '!debug')
 source_x86_64=("OpenIDEA_${pkgver}_amd64.deb::https://github.com/l0ng-ai/openidea/releases/download/v${pkgver}/OpenIDEA_${pkgver}_amd64.deb")
-sha256sums_x86_64=('8bf0b40b599e2996ec13b74b65fb1ccc4a540ebbef83bfea512655a94d75351e')
+sha256sums_x86_64=('1ee415c6e1b39197cc54495d254b3aa54988eede84d2386967d80cf77820d93f')
 
 package() {
     local _deb="OpenIDEA_${pkgver}_amd64.deb"
