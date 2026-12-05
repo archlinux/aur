@@ -1,4 +1,4 @@
-# Maintainer: n0yd <deehark87 at gmail dot com>
+# Maintainer: n0yd <deehark87@gmail.com>
 pkgname=decomp-buddy
 pkgver=0.38.0
 pkgrel=1
