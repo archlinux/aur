@@ -20,5 +20,6 @@ pkgbase = cine-encoder
 	optdepends = intel-media-driver: Intel hardware encoding
 	optdepends = libva-intel-driver: older Intel GPUs
 	source = cine-encoder-5.0.0.tar.gz::https://github.com/CineEncoder/cine-encoder/archive/refs/tags/5.0.0.tar.gz
+	sha256sums = 23fd05a2413e21074dd0da775deb88a645518836ceaf41a5fcc7f55d0d3b853f
 
 pkgname = cine-encoder
