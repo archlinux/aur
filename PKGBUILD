@@ -30,7 +30,7 @@ options=('!lto' '!strip')
 source=("${pkgname}-${pkgver}.crate::https://crates.io/api/v1/crates/${_cratename}/${_pkgvername}/download"
 		"fix_readme.patch")
 sha256sums=('ea6d00bfb041eba181b23700dabe73ec1523c77ff172f5edf94ff1d5dd50d869'
-            '11b19c79ed526efaf9483a651e8031b51767257c538291276011f07e104887e5')
+            '760b3944e2d96e87c0bc740629d018cd56d0676697fd39e25e3304b12dce0bd7')
 
 prepare() {
 	cd "${pkgname}-${pkgver}" || exit

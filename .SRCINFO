@@ -1,6 +1,6 @@
 pkgbase = bash-peek
 	pkgdesc = Interactive TUI debugger, line profiler, and time-travel inspector for Bash scripts
-	pkgver = 1.0.0
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://github.com/monji024/peek
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = bash-peek
 	provides = bash-peek
 	options = !lto
 	options = !strip
-	source = bash-peek-1.0.0.crate::https://crates.io/api/v1/crates/bash-peek/1.0.0/download
+	source = bash-peek-2.0.0.crate::https://crates.io/api/v1/crates/bash-peek/2.0.0/download
 	source = fix_readme.patch
-	sha256sums = 0a2fbf02d62518aece04b86538b7fdec0911c74d419559f2db4f74f90a92c15b
-	sha256sums = 11b19c79ed526efaf9483a651e8031b51767257c538291276011f07e104887e5
+	sha256sums = ea6d00bfb041eba181b23700dabe73ec1523c77ff172f5edf94ff1d5dd50d869
+	sha256sums = 760b3944e2d96e87c0bc740629d018cd56d0676697fd39e25e3304b12dce0bd7
 
 pkgname = bash-peek
