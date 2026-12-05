@@ -1,17 +1,17 @@
 pkgbase = nebula-ai-bin
 	pkgdesc = CLI/TUI for the nebula.gg AI task orchestration platform
-	pkgver = 0.1.48
+	pkgver = 0.1.49
 	pkgrel = 1
 	url = https://github.com/agent-labs-dev/nebula-desktop/tree/main/apps/cli
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	provides = nebula-ai=0.1.48
+	provides = nebula-ai=0.1.49
 	conflicts = nebula-ai
 	options = !strip
-	source_x86_64 = nebula-ai-v0.1.48-linux-x64.tar.gz::https://app-assets.nebula.gg/cli/stable/v0.1.48/linux-x64/nebula-ai-v0.1.48-linux-x64.tar.gz
-	sha256sums_x86_64 = aa2276d3981da29096146037fbc665e7d189d7a5fd7565121221544be9e79fae
-	source_aarch64 = nebula-ai-v0.1.48-linux-arm64.tar.gz::https://app-assets.nebula.gg/cli/stable/v0.1.48/linux-arm64/nebula-ai-v0.1.48-linux-arm64.tar.gz
-	sha256sums_aarch64 = efd42b7560121d82b04cd9d2e984882d1a5e56c48b3e9d5ea664a134758ff809
+	source_x86_64 = nebula-ai-v0.1.49-linux-x64.tar.gz::https://app-assets.nebula.gg/cli/stable/v0.1.49/linux-x64/nebula-ai-v0.1.49-linux-x64.tar.gz
+	sha256sums_x86_64 = 08965867fa71ffa5a1613c37e5868b06ee5cd66e65323406526007b8a424b172
+	source_aarch64 = nebula-ai-v0.1.49-linux-arm64.tar.gz::https://app-assets.nebula.gg/cli/stable/v0.1.49/linux-arm64/nebula-ai-v0.1.49-linux-arm64.tar.gz
+	sha256sums_aarch64 = dff692a52936a2b8c28e448446b094bfb35dd087a657d21515f94923e167a568
 
 pkgname = nebula-ai-bin
