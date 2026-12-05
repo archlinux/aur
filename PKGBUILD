@@ -2,7 +2,7 @@
 # Maintainer: Rubin Simons <me@rubin55.org>
 
 pkgname=mistral-vibe
-pkgver=3.2.0
+pkgver=3.2.1
 pkgrel=1
 pkgdesc='Minimal CLI coding agent by Mistral'
 arch=('x86_64')
@@ -76,7 +76,7 @@ checkdepends=(
     "uv"
 )
 source=("git+${url}.git#tag=v${pkgver}")
-sha256sums=('e0276590e3aa07bd155c25b4e2342ab0828869b09835e887d89421c404cd303a')
+sha256sums=('98e6a446ff3e938710d47640bbce7b1ca29b8490a7d54d4a1410329ed9e090a5')
 
 build() {
     cd "$pkgname"
@@ -121,10 +121,28 @@ build() {
     # target CPU"; generic is the default tune for both gcc and clang, so
     # dropping it is a no-op otherwise. The zig cc shim also does not
     # recognize -march=x86-64, so strip that as well.
-    CFLAGS="$(sed -E 's/-flto(=[^ ]+)?//g; s/-mtune=generic//g; s/-march=[^ ]+//g' <<<"$CFLAGS")"
-    CXXFLAGS="$(sed -E 's/-flto(=[^ ]+)?//g; s/-mtune=generic//g; s/-march=[^ ]+//g' <<<"$CXXFLAGS")"
+    #
+    # Since 3.2.1 (Cargo.lock bump of the cc crate 1.4.4 -> 1.11.3) the -O
+    # flags must go too. jitterentropy-base.c (vendored in aws-lc-sys
+    # 0.45.0) must compile at -O0 and #errors otherwise; aws-lc-sys guards
+    # this by rewriting the CFLAGS env vars right before its compile, but
+    # cc 1.11.3 freezes a snapshot of the environment in each cc::Build
+    # when it is first used — which happens before that guard runs — so
+    # makepkg's -O2 survives as the last -O on the command line and the
+    # build fails. Dropping -O entirely is safe: cargo passes OPT_LEVEL=3
+    # to build scripts, so cc still compiles every other C/C++ file at -O3,
+    # which is also what the official upstream wheels get (their CI builds
+    # with no injected CFLAGS at all). Exporting the sanitized values into
+    # every CFLAGS spelling cc consults also overrides any raw -O2 that
+    # reaches the build through a target- or kind-prefixed variable.
+    CFLAGS="$(sed -E 's/-flto(=[^ ]+)?//g; s/-mtune=generic//g; s/-march=[^ ]+//g; s/-O[0-9a-zA-Z]*//g' <<<"$CFLAGS")"
+    CXXFLAGS="$(sed -E 's/-flto(=[^ ]+)?//g; s/-mtune=generic//g; s/-march=[^ ]+//g; s/-O[0-9a-zA-Z]*//g' <<<"$CXXFLAGS")"
     LDFLAGS="$(sed -E 's/-flto(=[^ ]+)?//g' <<<"$LDFLAGS")"
     export CFLAGS CXXFLAGS LDFLAGS
+    export CFLAGS_x86_64_unknown_linux_gnu="$CFLAGS"
+    export CXXFLAGS_x86_64_unknown_linux_gnu="$CXXFLAGS"
+    export HOST_CFLAGS="$CFLAGS" HOST_CXXFLAGS="$CXXFLAGS"
+    export TARGET_CFLAGS="$CFLAGS" TARGET_CXXFLAGS="$CXXFLAGS"
     "$_uv" build --wheel --python /usr/bin/python3 --out-dir dist
 }
 
@@ -141,6 +159,15 @@ check() {
     # failing `cat`. Since v2.23.0 the bash tool no longer pins LC_ALL for
     # spawned shells, so a translated builder locale breaks that test.
     export LC_MESSAGES=C
+
+    # The OIDC flow auto-selection (vibe/setup/auth/_oidc_config.py,
+    # resolve_oidc_flow) reads the ambient DISPLAY/WAYLAND_DISPLAY, and the
+    # new-in-3.2.1 tests/setup/auth/test_oidc_device_flow.py expects the
+    # headless runner of upstream CI: a display leaked from the builder's
+    # graphical session makes the auto mode pick the browser flow and fails
+    # test_device_flow_auto_selected_over_ssh_and_overridable_to_browser.
+    # Run the suite headless, like upstream CI does.
+    unset DISPLAY WAYLAND_DISPLAY
 
     # These tests exercise scripts/install.sh and assume no `vibe`/`uv`
     # binary in /usr/bin or /bin. They fail on a builder that already has
