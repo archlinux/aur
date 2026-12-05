@@ -2,8 +2,8 @@
 # Contributor: Liviu Cristian Mirea-Ghiban <liviu dot mirea at wecodepixels dot com>
 pkgname=heidisql
 epoch=1
-pkgver=12.22
-pkgrel=2
+pkgver=12.23
+pkgrel=1
 pkgdesc="HeidiSQL Shared files: wrapper script, locale/ini files, documentation (install a provider of your choice for heidisql-client to use it)"
 arch=(any)
 url="https://www.heidisql.com/"
@@ -18,8 +18,8 @@ source=(
   "heidisql_${pkgver}_amd64.deb::https://github.com/HeidiSQL/HeidiSQL/releases/download/v${pkgver}/heidisql_${pkgver}_amd64.deb"
   heidisql
 )
-sha256sums=('aeb335ee7a1090a27b82c4eb94a91c972cd40d1bd5c5be2c23a8736f32277b3d'
-            'd4519c1576b12ef9a5e7d524cf5a430289a8b0e1f75ee5876228dc887e5e2e15'
+sha256sums=('a0d32359d534cf1a58d2dbb9fde12ced38b81a0aa7a1bc15a7c89e4b38bbd372'
+            'c1937edbe96d1e82d1eb51569e1e1dd05b2a9deb505bdc5fe80bb9fd46fc2c87'
             'fd0cdbd8e0c1b2724c5cfe9f47bfdcd1ceac2e8ddf9a2986263a632abdc8fa57')
 
 prepare() {
