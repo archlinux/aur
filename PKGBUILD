@@ -2,8 +2,8 @@
 pkgname=pawtop
 _pkgname=Pawtop
 pkgdesc="A custom Discord desktop app with PawsomeVencord pre-installed"
-pkgver=3.3.4
-pkgrel=2
+pkgver=3.3.6
+pkgrel=1
 arch=('x86_64' 'aarch64')
 url="https://github.com/enzomtpYT/Pawtop"
 license=('GPL3')
@@ -19,7 +19,7 @@ conflicts=('pawtop-bin')
 source=("$url/archive/refs/tags/v${pkgver}.tar.gz"
         'pawtop.desktop'
         'pawtop.sh')
-sha256sums=('3ffcf80cdb7ad9540fed80e458f11906d3a8f5c2b50402f6944660abd8023a4a'
+sha256sums=('c01f53d1d8e99dffd0344468421208689d58c912eba2157e0b69716e2d1e29ea'
             'b6b5a49e34a7185f16968be64fdc3f3d2254202e6b9ed380d1590fe77b860c4b'
             'e6ed7a0cdf84a832c3f2d543111516bac00ca622c562c565055c3585edcd28d2')
 
