@@ -1,18 +1,19 @@
 pkgbase = stm32cubeclt
-	pkgver = 1.22.0
+	pkgdesc = A toolset for third-party integrated development environment (IDE) providers, allowing the use of STMicroelectronics proprietary tools within their own IDE frameworks. - CLT for STM32
+	pkgver = 1.23.0
 	pkgrel = 1
 	url = https://www.st.com/en/development-tools/stm32cubeclt.html
-	arch = x86_64
-	license = custom:SLA0048
-	makedepends = tar
-	makedepends = bash
-	options = !strip
-	source = local://stm32cubeclt_1.22.0-Lin-x86_64.sh.zip
-	sha256sums = 8bebfb8811e28dcc26977c058a6109cdea4bcc930b2c4cf833d8309036b93b0d
-
-pkgname = stm32cubeclt
-	pkgdesc = A toolset for third-party integrated development environment (IDE) providers, allowing the use of STMicroelectronics proprietary tools within their own IDE frameworks. - CLT for STM32
 	install = stm32cubeclt.install
+	arch = x86_64
+	license = LicenseRef-SLA0048
 	depends = stlink
 	depends = libusb
 	depends = stlink-server
+	options = !strip
+	options = !debug
+	options = staticlibs
+	backup = etc/profile.d/cubeclt-bin-path.sh
+	source = manual://stm32cubeclt_1.23.0-Lin-x86_64.sh.zip
+	sha256sums = d5489250a33adc921e86474c4e5286c20489001a960697dbd7092e5800eb14c5
+
+pkgname = stm32cubeclt
