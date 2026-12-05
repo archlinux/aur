@@ -1,6 +1,6 @@
 pkgbase = p2mcp
 	pkgdesc = Bridge AI harness API requests to an MCP client
-	pkgver = 0.1.1
+	pkgver = 0.1.5
 	pkgrel = 1
 	url = https://github.com/LIghtJUNction/p2mcp
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = p2mcp
 	depends = libgcc
 	optdepends = systemd: background user service
 	options = !lto
-	source = p2mcp-0.1.1.tar.gz::https://github.com/LIghtJUNction/p2mcp/archive/refs/tags/v0.1.1.tar.gz
-	sha256sums = 645a7e8330afb034015a11bd0429833f1de6361174a01bf8215e8830b3ab29ff
+	source = p2mcp-0.1.5.tar.gz::https://github.com/LIghtJUNction/p2mcp/archive/refs/tags/v0.1.5.tar.gz
+	sha256sums = c17e478eb5ccead15c558da5241eb0e9b4f2b5901396602c92e6fed1a4be9e6f
 
 pkgname = p2mcp
