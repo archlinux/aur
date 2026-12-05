@@ -4,7 +4,7 @@
 pkgname=webcatalog-bin
 _pkgname=webcatalog
 pkgver=82.7.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Turn Any Websites into Real Desktop Apps"
 arch=('x86_64' 'aarch64')
 url="https://webcatalog.io/webcatalog/"
@@ -36,7 +36,9 @@ package() {
     install -dm755 "${pkgdir}/usr/share/"
     cp -r --no-preserve=mode,ownership "${srcdir}/squashfs-root/usr/share/icons" "${pkgdir}/usr/share/"
 
-    mkdir "${pkgdir}/usr/share/applications/"
-    cp --no-preserve=mode,ownership "${srcdir}/squashfs-root/@webcatalogdesktop.desktop" "${pkgdir}/usr/share/applications/webcatalog.desktop"
-    patch -d "${pkgdir}" -p1 < "${_pkgname}.patch"
+	mkdir "${pkgdir}/usr/share/applications/"
+	desktop="$(find "${srcdir}/squashfs-root" -maxdepth 1 -name "*.desktop" -print -quit)"
+	cp --no-preserve=mode,ownership "${desktop}" "${pkgdir}/usr/share/applications/webcatalog.desktop"
+	patch -d "${pkgdir}" -p1 < "${_pkgname}.patch"
+
 }
