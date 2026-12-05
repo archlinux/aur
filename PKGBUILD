@@ -22,7 +22,10 @@ license=('MIT')
 provides=("${_appname}")
 conflicts=("${pkgname%-bin}")
 
-depends=('glibc' 'libgcc')
+depends=('glibc' 'libgcc' 'libpipewire' 'opus')
+optdepends=('playerctl: control playback from scripts')
+
+install="${_appname}.install"
 
 options=('!strip')
 
