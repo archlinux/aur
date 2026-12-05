@@ -1,0 +1,23 @@
+pkgbase = llm-ls-bin
+	pkgdesc = Language server that uses LLMs for code completion
+	pkgver = 0.5.3
+	pkgrel = 1
+	url = https://github.com/huggingface/llm-ls
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	provides = llm-ls
+	conflicts = llm-ls
+	options = !strip
+	options = !debug
+	source = llm-ls-0.5.3-LICENSE::https://raw.githubusercontent.com/huggingface/llm-ls/0.5.3/LICENSE
+	sha256sums = 82bd177cdfe6d443d2c6ec4f431833152913d48868a5753e628ff8349a2a8146
+	source_x86_64 = llm-ls-0.5.3-x86_64.gz::https://github.com/huggingface/llm-ls/releases/download/0.5.3/llm-ls-x86_64-unknown-linux-gnu.gz
+	sha256sums_x86_64 = aff26ba9c5cf7ddc39b2fc8109fb3a13619347cebc60adbe8f3474a0ccebb44b
+	source_aarch64 = llm-ls-0.5.3-aarch64.gz::https://github.com/huggingface/llm-ls/releases/download/0.5.3/llm-ls-aarch64-unknown-linux-gnu.gz
+	sha256sums_aarch64 = c6544318988f6d69134e76073dc4eadeb624fa4dfaf7d1c1fdc3cfd82f73cda2
+
+pkgname = llm-ls-bin
