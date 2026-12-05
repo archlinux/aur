@@ -1,0 +1,17 @@
+pkgbase = python-lm-format-enforcer
+	pkgdesc = Enforce the output format (JSON schema, regex, etc.) of a language model
+	pkgver = 0.11.3
+	pkgrel = 2
+	url = https://pypi.org/project/lm-format-enforcer/
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-poetry-core
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	source = https://files.pythonhosted.org/packages/84/d5/41cd417ba7dfdbbcfe46cebf81fb3dfd7c591b89897560ad05bb410a465d/lm_format_enforcer-0.11.3.tar.gz
+	sha512sums = 7a5f20310caf5e3ee5bc613c5a0fbaea3e157baf123c00a2a725a9635f5374d550206d1e22665e09aa686d89d88cdd827d0a24553bc61fcc4f69a42b3c6b5143
+
+pkgname = python-lm-format-enforcer
