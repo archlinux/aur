@@ -1,7 +1,7 @@
 # Maintainer: Roland Plüss <roland@dragondreams.ch>
 pkgname=('dragengine' 'deigde')
 pkgbase=dragengine
-pkgver=1.35
+pkgver=1.35.1
 pkgrel=1
 pkgdesc="Drag[en]gine game engine, launcher and editor"
 arch=('x86_64')
@@ -51,7 +51,7 @@ makedepends=('cmake'
 _tag="v${pkgver}"
 source=("${pkgname}-${pkgver}::git+https://github.com/LordOfDragons/dragengine.git#tag=$_tag"
 	'custom.py')
-sha256sums=('dfadb511973a0469551c3f35d050510e8e35a0707d87221c06563ce436086acb'
+sha256sums=('e0110f7f083226f42e5fc30343016afd9ef05c26091ebf620ca8a50c356ddafc'
             '8e232e334f3fccee81a9e612d87c484043f624da2d9a5223f7efe321031ccd81')
 # Roland Plüss (roland@dragondreams.ch)
 validpgpkeys=("E0ECD22F5F70777588450034446C9C667CFC1DF3")
