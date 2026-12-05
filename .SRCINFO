@@ -27,7 +27,7 @@ pkgbase = python-mcp1
 	depends = python-websockets
 	depends = uvicorn
 	conflicts = python-mcp
-	source = mcp-1.30.0.tar.gz::https://files.pythonhosted.org/packages/ba/93/0142dc84a666daf8ad51a34268f34c12fd6fda4f3810c4be2504eecc8212/mcp-1.30.0.tar.gz
+	source = mcp-1.30.0.tar.gz::https://files.pythonhosted.org/packages/source/m/mcp/mcp-1.30.0.tar.gz
 	sha256sums = 445414625fce5c295faa505bb11bacece661ab6f4028d57c935db57820b7a3e4
 
 pkgname = python-mcp1

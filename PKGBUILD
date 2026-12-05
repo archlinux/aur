@@ -14,7 +14,7 @@ depends=('python' 'python-anyio' 'python-cryptography' 'python-dotenv' 'python-h
          'python-typing_extensions' 'python-websockets' 'uvicorn')
 makedepends=('python-build' 'python-installer' 'python-hatchling')
 conflicts=('python-mcp')
-source=("${_pkgname}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/ba/93/0142dc84a666daf8ad51a34268f34c12fd6fda4f3810c4be2504eecc8212/${_pkgname}-${pkgver}.tar.gz")
+source=("${_pkgname}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${_pkgname:0:1}/${_pkgname}/${_pkgname}-${pkgver}.tar.gz")
 sha256sums=('445414625fce5c295faa505bb11bacece661ab6f4028d57c935db57820b7a3e4')
 
 latestver() {
