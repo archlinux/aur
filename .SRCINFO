@@ -9,7 +9,7 @@ pkgbase = xpflasher
 	makedepends = git
 	depends = glibc
 	depends = libgcc
-	source = git+https://github.com/paypur/xpflasher.git#tag=v0.1.0
+	source = git+https://github.com/paypur/xpflasher.git#tag=v0.2.0
 	sha256sums = 5a5c94682f10738402a0262a27c6e3b62682ace82ea786285184849feb911e0b
 
 pkgname = xpflasher
