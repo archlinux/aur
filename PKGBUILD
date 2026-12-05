@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=logos-blockchain-bin
-pkgver=0.4.0
+pkgver=0.4.2
 pkgrel=1
 pkgdesc="Logos blockchain node"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/logos-b
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/logos-blockchain-node-linux-x86_64-${pkgver}.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/logos-blockchain-node-linux-aarch64-${pkgver}.tar.gz")
 sha256sums=('8f3c95de851c0acc9d1cbaa95e500e4198408283b853ed3e355ce27112057b44')
-sha256sums_x86_64=('b2fdc038efe9ddab1cc5528db713fd39e5735552215ddee1387b6ca95693fff0')
-sha256sums_aarch64=('66ed553a2b8b849e9411e66dfec8de4a042a5ce4d5b1dff8d1f1388529211b4c')
+sha256sums_x86_64=('1cb641889baecaad044320b81aac1e4e38a4388972284fa30e3d18fee15bbfb3')
+sha256sums_aarch64=('d8c28c6c123aaf0fc725287dca3c719c33e7ad0e0879f65b61e0aadee068767f')
 
 package() {
   install -Dm755 "logos-blockchain-node" "${pkgdir}/usr/bin/logos-blockchain-node"

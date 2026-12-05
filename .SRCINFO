@@ -1,6 +1,6 @@
 pkgbase = logos-blockchain-bin
 	pkgdesc = Logos blockchain node
-	pkgver = 0.4.0
+	pkgver = 0.4.2
 	pkgrel = 1
 	url = https://github.com/logos-blockchain/logos-blockchain
 	arch = x86_64
@@ -12,11 +12,11 @@ pkgbase = logos-blockchain-bin
 	provides = logos-blockchain
 	conflicts = logos-blockchain
 	options = !debug
-	source = logos-blockchain-bin-0.4.0-LICENSE::https://raw.githubusercontent.com/logos-blockchain/logos-blockchain/0.4.0/LICENSE-APACHE2.0
+	source = logos-blockchain-bin-0.4.2-LICENSE::https://raw.githubusercontent.com/logos-blockchain/logos-blockchain/0.4.2/LICENSE-APACHE2.0
 	sha256sums = 8f3c95de851c0acc9d1cbaa95e500e4198408283b853ed3e355ce27112057b44
-	source_x86_64 = logos-blockchain-bin-0.4.0-x86_64.tar.gz::https://github.com/logos-blockchain/logos-blockchain/releases/download/0.4.0/logos-blockchain-node-linux-x86_64-0.4.0.tar.gz
-	sha256sums_x86_64 = b2fdc038efe9ddab1cc5528db713fd39e5735552215ddee1387b6ca95693fff0
-	source_aarch64 = logos-blockchain-bin-0.4.0-aarch64.tar.gz::https://github.com/logos-blockchain/logos-blockchain/releases/download/0.4.0/logos-blockchain-node-linux-aarch64-0.4.0.tar.gz
-	sha256sums_aarch64 = 66ed553a2b8b849e9411e66dfec8de4a042a5ce4d5b1dff8d1f1388529211b4c
+	source_x86_64 = logos-blockchain-bin-0.4.2-x86_64.tar.gz::https://github.com/logos-blockchain/logos-blockchain/releases/download/0.4.2/logos-blockchain-node-linux-x86_64-0.4.2.tar.gz
+	sha256sums_x86_64 = 1cb641889baecaad044320b81aac1e4e38a4388972284fa30e3d18fee15bbfb3
+	source_aarch64 = logos-blockchain-bin-0.4.2-aarch64.tar.gz::https://github.com/logos-blockchain/logos-blockchain/releases/download/0.4.2/logos-blockchain-node-linux-aarch64-0.4.2.tar.gz
+	sha256sums_aarch64 = d8c28c6c123aaf0fc725287dca3c719c33e7ad0e0879f65b61e0aadee068767f
 
 pkgname = logos-blockchain-bin
