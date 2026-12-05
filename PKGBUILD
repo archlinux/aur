@@ -7,7 +7,7 @@ if [ -z ${Microarchitecture+x} ]; then
   Microarchitecture=CONFIG_GENERIC_CPU
 fi
 pkgbase=linux-zencjk
-pkgver=7.3.6.zen1
+pkgver=7.3.7.zen1
 pkgrel=1
 pkgdesc='Linux ZEN (with cjktty patch)'
 url="https://github.com/zen-kernel/zen-kernel"
@@ -47,9 +47,9 @@ validpgpkeys=(
   647F28654894E3BD457199BE38DBBDC86092693E  # Greg Kroah-Hartman
   83BC8889351B5DEBBB68416EB8AC08600F108CDF  # Jan Alexander Steffens (heftig)
 )
-b2sums=('78da05b71d4fb975d759e7e9f74917531fc06b0740cdf9eab69b1d7b838d6a0cc19a087a629bb41eb4ae77f9ca745cd309e4d90911e4b74347016a059b3fac02'
+b2sums=('3a1e78505f93384354c0e0561b88e46dbbb92e35d0a0187a65c385324a5c3491363dbba9fd7bf4f95a12e8b878fbdd74fbc216f1b461a1f4c1df516edd597efd'
         'SKIP'
-        'dd8bb558f5557bca827637c5da8fced4c038f4ade437a736752519d6c45ce578e8a7a092ded83dc2f16e45a73381819f0913e1070859446f75ef6a520d140d76'
+        '60af54762b45c4851d4c4196d4f7c24a55e18fcad6149517210c8e30d1e00b76b10a7fed64bc6ed32f5f472dfeec6829b2911319e26271873d0d6a5359debf68'
         'SKIP'
         '6722ee0e49157fad9dac1cf3a423691ddd2e6e0c8d34859909b4fd7cb8aabac08c3b5e34c5701d0fdf5c88814ba057a3c53c668a20da5c40dadab9add4c73d98'
         '13cc117e1bd64fa77505484867c28110653a54a0e5913e69867b70e4aafbfb816459746025844f677344e761e25886f701331c8ece809b6edfaa633f0faffa9f'
