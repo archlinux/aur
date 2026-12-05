@@ -2,20 +2,42 @@
 
 _name=fal-client
 pkgname=python-$_name
-pkgver=1.0.3
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='Python client for fal.ai.'
 arch=('any')
-url='https://github.com/fal-ai/fal/tree/main/projects/fal_client'
+_repo='https://github.com/fal-ai/fal'
+url="$_repo/tree/main/projects/${_name//-/_}"
 license=('Apache-2.0')
-depends=('python' 'python-aiofiles' 'python-asyncstdlib' 'python-httpx' 'python-httpx-sse' 'python-msgpack' 'python-websockets')
-makedepends=('python-setuptools' 'python-setuptools-scm' 'python-build' 'python-installer' 'python-wheel')
-checkdepends=('python-pytest' 'python-pytest-asyncio' 'python-pytest-mock' 'python-pillow')
-source=("https://files.pythonhosted.org/packages/source/${_name::1}/$_name/${_name//-/_}-$pkgver.tar.gz")
-sha256sums=('f0f0920eae871900e4efea1865be28d4a607a779d43d47a53a8498d2ce9691cd')
+depends=('python'
+         'python-aiofiles'
+         'python-asyncstdlib'
+         'python-certifi'
+         'python-httpx'
+         'python-httpx-sse'
+         'python-msgpack'
+         'python-websockets')
+makedepends=('python-setuptools'
+             'python-wheel'
+             'python-setuptools-scm'
+             'python-build'
+             'python-installer')
+checkdepends=('python-pytest'
+              'python-pytest-asyncio'
+              'python-pytest-mock'
+              'python-pillow')
+source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/${_name//-/_}_v$pkgver.tar.gz")
+sha256sums=('8f43d0263bfa94039373286dabb2e7bb347a6b62d2b1bd65821fd93bc2174c97')
+
+prepare() {
+  cd "fal-${_name//-/_}_v$pkgver/projects/${_name//-/_}"
+  # Use the setuptools-scm version shipped by Arch
+  sed -i '/^requires = /s/"setuptools_scm\[toml\][<>=!~][^"]*"/"setuptools_scm[toml]"/' pyproject.toml
+}
 
 build() {
-  cd "$srcdir"/${_name//-/_}-$pkgver
+  cd "fal-${_name//-/_}_v$pkgver/projects/${_name//-/_}"
+  export SETUPTOOLS_SCM_PRETEND_VERSION=$pkgver
   python -m build --wheel --no-isolation
 }
 
@@ -24,11 +46,11 @@ check() {
     -vv
     --disable-warnings
   )
-  cd "$srcdir"/${_name//-/_}-$pkgver
+  cd "fal-${_name//-/_}_v$pkgver/projects/${_name//-/_}"
   PYTHONPATH=$PWD/src pytest "${pytest_options[@]}" tests
 }
 
 package() {
-  cd "$srcdir"/${_name//-/_}-$pkgver
+  cd "fal-${_name//-/_}_v$pkgver/projects/${_name//-/_}"
   python -m installer --destdir="$pkgdir" dist/*.whl
 }
