@@ -1,7 +1,7 @@
 # Maintainer: Bryan Rafael <brthy467@gmail.com>
 
 pkgname=synca-bin
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Simple, lightweight, open source file synchronization client (prebuilt AppImage)"
 arch=('x86_64')
@@ -18,7 +18,7 @@ _appimage="Synca-x86_64.AppImage"
 source=(
   "$_appimage::https://github.com/bryanrafaelbueno/Synca/releases/download/v$pkgver/$_appimage"
 )
-sha256sums=('815d42bd1a4da9e47bea3d98353dbae89bf531b36ecad3cb93131bd03237de3f')
+sha256sums=('ea8d52c960d32589bbc5c07b914aa6d8a5dde5d38deaacaa370605f636930f27')
 
 prepare() {
   cd "$srcdir"
