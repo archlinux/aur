@@ -1,0 +1,19 @@
+pkgbase = rusty-kaspa-bin
+	pkgdesc = Kaspa full node (kaspad), wallet and stratum bridge
+	pkgver = 2.1.0
+	pkgrel = 1
+	url = https://github.com/kaspanet/rusty-kaspa
+	arch = x86_64
+	license = ISC
+	provides = rusty-kaspa
+	provides = kaspad
+	conflicts = rusty-kaspa
+	conflicts = kaspad
+	options = !strip
+	options = !debug
+	source = rusty-kaspa-2.1.0-LICENSE::https://raw.githubusercontent.com/kaspanet/rusty-kaspa/v2.1.0/LICENSE
+	sha256sums = fb06b99a835c4cdade7f2f180fd87c0198d552cf1e0cd14c34716411b009a92f
+	source_x86_64 = rusty-kaspa-2.1.0-x86_64.zip::https://github.com/kaspanet/rusty-kaspa/releases/download/v2.1.0/rusty-kaspa-v2.1.0-linux-amd64.zip
+	sha256sums_x86_64 = 5ba61c05c013a4856491a8a17666fa73f7bd2aecbfed8affe8ffdc077361dad8
+
+pkgname = rusty-kaspa-bin
