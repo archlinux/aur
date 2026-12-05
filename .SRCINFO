@@ -1,19 +1,19 @@
 pkgbase = mesheryctl-bin
 	pkgdesc = Command line interface for the Meshery cloud native manager (prebuilt)
-	pkgver = 1.0.85
+	pkgver = 1.0.86
 	pkgrel = 1
 	url = https://github.com/meshery/meshery
 	arch = x86_64
 	arch = aarch64
 	arch = armv6h
 	license = Apache-2.0
-	provides = mesheryctl=1.0.85
+	provides = mesheryctl=1.0.86
 	conflicts = mesheryctl
-	source_x86_64 = https://github.com/meshery/meshery/releases/download/v1.0.85/mesheryctl_1.0.85_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = a0ccf5e4b076b783f3bd5192ba148f6b2634ba337b9ac452f0bc3301a0cdccc0
-	source_aarch64 = https://github.com/meshery/meshery/releases/download/v1.0.85/mesheryctl_1.0.85_Linux_arm64.tar.gz
-	sha256sums_aarch64 = b78c197fab57115bba1d277093719628056beb9eac3af9ef6d48afbd514bbf44
-	source_armv6h = https://github.com/meshery/meshery/releases/download/v1.0.85/mesheryctl_1.0.85_Linux_armv6.tar.gz
-	sha256sums_armv6h = 481857e2ff9771f250c7237a88a4d7a01c84428a0b21f86b8da5a189c8575d98
+	source_x86_64 = https://github.com/meshery/meshery/releases/download/v1.0.86/mesheryctl_1.0.86_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 478a8e55b49aab9df32fc7c665f71f4df4567aab76cb9d1a54ff2ada9d5d78db
+	source_aarch64 = https://github.com/meshery/meshery/releases/download/v1.0.86/mesheryctl_1.0.86_Linux_arm64.tar.gz
+	sha256sums_aarch64 = 3732213f0d8340aada0b39ec52a965806b2e11c24516dfb595446f8a2f1f66fa
+	source_armv6h = https://github.com/meshery/meshery/releases/download/v1.0.86/mesheryctl_1.0.86_Linux_armv6.tar.gz
+	sha256sums_armv6h = 148411856b516b18b4ffbdd1a05ffd352332f4d5e949f1b78fa7af79d054fcff
 
 pkgname = mesheryctl-bin
