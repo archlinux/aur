@@ -1,7 +1,7 @@
 pkgbase = ryujinx
 	pkgdesc = Experimental Nintendo Switch Emulator written in C#
-	pkgver = 1.3.3
-	pkgrel = 2
+	pkgver = 1.4.0
+	pkgrel = 1
 	url = https://git.ryujinx.app/projects/Ryubing
 	arch = x86_64
 	license = MIT
@@ -9,13 +9,14 @@ pkgbase = ryujinx
 	makedepends = desktop-file-utils
 	depends = alsa-lib
 	depends = fontconfig
+	depends = hicolor-icon-theme
 	depends = jack
 	depends = libpulse
 	depends = libx11
 	depends = wayland
 	options = !strip
 	options = !debug
-	source = ryujinx-1.3.3-f8167eb.tar.gz::https://git.ryujinx.app/projects/Ryubing/archive/f8167eb6252438c63f82b2bdb04f1215dc47071b.tar.gz
-	sha256sums = SKIP
+	source = ryujinx-1.4.0-1.4.0.tar.gz::https://git.ryujinx.app/projects/Ryubing/archive/1.4.0.tar.gz
+	sha256sums = 4472fc7ab24a0cc4b1d081c1b2bf842e0a0836d921e484b6c3c755687984ad45
 
 pkgname = ryujinx

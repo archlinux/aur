@@ -1,18 +1,18 @@
 # Maintainer:
 
+: ${DOTNET_SYSTEM_NET_DISABLEIPV6=1}
+export DOTNET_SYSTEM_NET_DISABLEIPV6
+
 ## options
 #: ${_dotnet_type=-bin}
 : ${_install_path:=usr/lib}
 
-: ${_commit=f8167eb6252438c63f82b2bdb04f1215dc47071b} # Canary-1.3.288
-
-: ${DOTNET_SYSTEM_NET_DISABLEIPV6=1}
-export DOTNET_SYSTEM_NET_DISABLEIPV6
+: ${_ref:=1.4.0}
 
 _pkgname="ryujinx"
 pkgname="$_pkgname"
-pkgver=1.3.3
-pkgrel=2
+pkgver=${_ref%%:*}
+pkgrel=1
 pkgdesc="Experimental Nintendo Switch Emulator written in C#"
 url="https://git.ryujinx.app/projects/Ryubing"
 license=('MIT')
@@ -21,6 +21,7 @@ arch=('x86_64')
 depends=(
   'alsa-lib'
   'fontconfig'
+  'hicolor-icon-theme'
   'jack'
   'libpulse'
   'libx11'
@@ -35,13 +36,8 @@ options=('!strip' '!debug')
 
 _pkgsrc="ryubing"
 _pkgext="tar.gz"
-source=("$_pkgname-$pkgver-${_commit::7}.$_pkgext"::"$url/archive/$_commit.$_pkgext")
-sha256sums=('SKIP')
-
-prepare() {
-  # ensure dotnet uses correct SDK
-  cp "$_pkgsrc"/global.json global.json
-}
+source=("$_pkgname-$pkgver-${_ref##*:}.$_pkgext"::"$url/archive/${_ref##*:}.$_pkgext")
+sha256sums=('4472fc7ab24a0cc4b1d081c1b2bf842e0a0836d921e484b6c3c755687984ad45')
 
 build() (
   export DOTNET_CLI_HOME="$SRCDEST/nuget-home"
@@ -79,13 +75,13 @@ package() {
 
   # launcher
   local _launcher="$pkgdir/usr/share/applications/$_pkgname.desktop"
-  install -Dm644 "$_pkgsrc"/distribution/linux/Ryujinx.desktop "$_launcher"
+  install -Dm644 "$_pkgsrc"/distribution/linux/app.ryujinx.Ryujinx.desktop "$_launcher"
 
   desktop-file-edit --set-key="Exec" --set-value="$_pkgname %f" "$_launcher"
   desktop-file-edit --set-icon="$_pkgname" "$_launcher"
 
   # icon
-  install -Dm644 "$_pkgsrc"/distribution/misc/Logo.svg "$pkgdir/usr/share/pixmaps/$_pkgname.svg"
+  install -Dm644 "$_pkgsrc"/distribution/misc/Logo.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/$_pkgname.png"
 
   # mimetype
   install -Dm644 "$_pkgsrc"/distribution/linux/mime/Ryujinx.xml "$pkgdir/usr/share/mime/packages/$_pkgname.xml"
