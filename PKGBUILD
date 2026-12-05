@@ -2,7 +2,7 @@
 
 pkgbase=jidugs-appimage
 pkgname=jidugs
-pkgver=1.5.2
+pkgver=1.5.4
 pkgrel=1
 pkgdesc="极度公式 公式一键识别快速转换，几十项技术创新助力，快捷方便！"
 arch=('x86_64')
@@ -20,7 +20,7 @@ backup=()
 options=(!strip !debug)
 install=
 source=("${pkgname}-${pkgver}-x86_64.AppImage::https://jidugs.wlhex.com/download/极度公式-${pkgver}.AppImage")
-sha256sums=('f6edf4faf4dcdb6dec1bca0db7022ec52720a782aadbffd3d57642658ed46a84')
+sha256sums=('e5bd4f0a892eac7e7b93dff58ff87dcc98d56155cdbd2d39de6ed1badfcb89ff')
 
 _install_path="/opt/appimages"
 

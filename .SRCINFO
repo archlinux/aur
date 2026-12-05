@@ -1,6 +1,6 @@
 pkgbase = jidugs-appimage
 	pkgdesc = 极度公式 公式一键识别快速转换，几十项技术创新助力，快捷方便！
-	pkgver = 1.5.2
+	pkgver = 1.5.4
 	pkgrel = 1
 	url = https://jidugs.wlhex.com/
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = jidugs-appimage
 	conflicts = jidugs
 	options = !strip
 	options = !debug
-	source = jidugs-1.5.2-x86_64.AppImage::https://jidugs.wlhex.com/download/极度公式-1.5.2.AppImage
-	sha256sums = f6edf4faf4dcdb6dec1bca0db7022ec52720a782aadbffd3d57642658ed46a84
+	source = jidugs-1.5.4-x86_64.AppImage::https://jidugs.wlhex.com/download/极度公式-1.5.4.AppImage
+	sha256sums = e5bd4f0a892eac7e7b93dff58ff87dcc98d56155cdbd2d39de6ed1badfcb89ff
 
 pkgname = jidugs
