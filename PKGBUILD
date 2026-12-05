@@ -1,6 +1,6 @@
 # Maintainer: juanvel400 <me@juanvel400.com>
 pkgname=xpt
-pkgver=0.14.0
+pkgver=0.14.1
 pkgrel=1
 pkgdesc="a package-management suite for .xpt packages"
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('BSD-3-Clause')
 depends=(openssl libarchive zstd sqlite3)
 makedepends=(pkg-config meson ninja)
 source=("https://dl.juanvel400.com/$pkgname/$pkgname-$pkgver.tar.xz")
-sha256sums=('1ebfc087f90180426dcc2dc5e7dc6909167edf059411e697d7ede42744302b4f')
+sha256sums=('2decdd7077bdc7838487cb9d730ee10713d93821fd697fd60cc69635cb584783')
 
 build() {
     cd "$pkgname-$pkgver"
