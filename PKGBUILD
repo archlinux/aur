@@ -1,7 +1,7 @@
 # Maintainer: robertfoster
 pkgname=ghidra-extension-kuna-bin
 _pkgname=kuna
-pkgver=1.1014 # renovate: datasource=github-releases depName=Noelo-Lab/kuna
+pkgver=1.1015 # renovate: datasource=github-releases depName=Noelo-Lab/kuna
 # Ghidra release the extension zip is built against; it is part of the asset name
 _ghidraver=12.1.2
 pkgrel=1
@@ -16,9 +16,9 @@ options=('!strip')
 source=("${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-KunaDecompiler-ghidra_${_ghidraver}.zip"
   "${_pkgname}-${pkgver}-LICENSE::${url}/raw/v${pkgver}/LICENSE"
   "${_pkgname}-${pkgver}-NOTICE::${url}/raw/v${pkgver}/NOTICE")
-sha256sums=('fd6a7b2e0be65c3f0c5d6b0b28c296bb6be9caa6b6a8deb8f73cdc51de2beb37'
+sha256sums=('46394aa1f5d92ba3327658f243c1543facdbca2e05e4f6151489157835e96b2c'
             'c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4'
-            '620cd3aad307d732bac4a10a07abef6ccd63de94fe63cd01421a61ae3fa0f7b0')
+            '33164a12595f0ac3db35cbcc3d69a00d8ff0f97d5793877c8a7072b7a2e2acde')
 
 package() {
   local _os="linux_${CARCH/aarch64/arm_64}"
