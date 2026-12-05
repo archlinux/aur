@@ -11,7 +11,7 @@
 #   runs directly against Arch system WebKitGTK/GTK/Mesa/GStreamer.
 
 pkgname=audibleport-bin
-pkgver=1.3.2
+pkgver=1.3.3
 pkgrel=1
 pkgdesc="Download and convert Audible audiobooks locally"
 arch=('x86_64' 'aarch64')
@@ -56,10 +56,10 @@ sha256sums=(
   'ab768f90de1bebd36122c52dce48305f9191660e017772cf7d852de9a6376594'
 )
 sha256sums_x86_64=(
-  '5ea922c5b968897f9fa4c6c2c51269df6a7c9a5074056fa8496eda30fbbd5513'
+  '3d44ee31bc4da293890cd87ad23db2ecadf6b041ca0eb6cb02e6eecd72bf7e40'
 )
 sha256sums_aarch64=(
-  '406d81c23ef325ff805d1b503208b5e4d1013355a51131f66fac8b7375d450cb'
+  'ed6fe4ab1955cc82a2758a784c173bc315ecff0587093f6cbf62aac1e451ff0b'
 )
 
 prepare() {
