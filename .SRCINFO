@@ -1,14 +1,21 @@
 pkgbase = pi-coding-agent-git
 	pkgdesc = Coding agent CLI with read, bash, edit, write tools and session management
-	pkgver = 0.87.1.r50.g2b0a123de
+	pkgver = 1.8.0.r613.g0c09d43a72
 	pkgrel = 1
 	url = https://github.com/earendil-works/pi
 	install = pi-coding-agent-git.install
 	arch = x86_64
+	arch = aarch64
 	license = MIT
 	makedepends = git
 	makedepends = npm
-	depends = nodejs
+	depends = nodejs>=22.19.0
+	depends = libxcb
+	optdepends = fd: fast file discovery for built-in find tool
+	optdepends = ripgrep: fast content search for built-in grep tool
+	optdepends = wl-clipboard: Wayland clipboard support
+	optdepends = xclip: X11 clipboard write and fallback support
+	optdepends = xsel: alternative X11 clipboard support
 	provides = pi-coding-agent
 	conflicts = pi-coding-agent
 	options = !strip
@@ -17,7 +24,7 @@ pkgbase = pi-coding-agent-git
 	source = pi-wrapper
 	source = APPEND_SYSTEM.md.example
 	sha256sums = SKIP
-	sha256sums = SKIP
-	sha256sums = SKIP
+	sha256sums = 0bede6d4028640ed17e0db4a83acc8b0c37fb46880ef3402bee0614f809d095c
+	sha256sums = 330d27cee1e0723113767a9e7b881da2edccddb0215cfc96f74186d367452211
 
 pkgname = pi-coding-agent-git
