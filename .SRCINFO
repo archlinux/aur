@@ -1,7 +1,7 @@
 pkgbase = seacas
 	pkgdesc = Sandia Engineering Analysis Code Access System: Exodus II, IOSS and mesh tools
 	pkgver = 2026.08.11
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/sandialabs/seacas
 	arch = x86_64
 	license = BSD-3-Clause
@@ -16,6 +16,7 @@ pkgbase = seacas
 	depends = libgcc
 	depends = libstdc++
 	depends = libgfortran
+	depends = libgomp
 	depends = openmpi
 	depends = hdf5-openmpi
 	depends = netcdf-openmpi

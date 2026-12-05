@@ -2,7 +2,7 @@
 
 pkgname=seacas
 pkgver=2026.08.11
-pkgrel=1
+pkgrel=2
 pkgdesc="Sandia Engineering Analysis Code Access System: Exodus II, IOSS and mesh tools"
 arch=('x86_64')
 url="https://github.com/sandialabs/$pkgname"
@@ -11,6 +11,7 @@ depends=('glibc'
          'libgcc'
          'libstdc++'
          'libgfortran'
+         'libgomp'
          'openmpi'
          'hdf5-openmpi'
          'netcdf-openmpi'
@@ -66,6 +67,8 @@ prepare() {
   find packages/zoltan -mindepth 1 ! -path packages/zoltan/cmake ! -path packages/zoltan/cmake/Dependencies.cmake -delete
   # Check each package's own Zoltan switch: Seacas_ENABLE_Zoltan is only set when Zoltan is built inside seacas, so an external Zoltan was silently not used
   sed -i 's/${PROJECT_NAME}_ENABLE_Zoltan/${PACKAGE_NAME}_ENABLE_Zoltan/' packages/seacas/libraries/ioss/src/CMakeLists.txt packages/seacas/libraries/ioss/src/cgns/CMakeLists.txt packages/seacas/libraries/ioss/src/main/CMakeLists.txt packages/seacas/applications/nem_slice/CMakeLists.txt packages/seacas/applications/slice/CMakeLists.txt packages/seacas/applications/zellij/CMakeLists.txt
+  # Check Ioss's own Kokkos switch: Seacas_ENABLE_Kokkos is only set when Kokkos is built inside seacas, so the external Kokkos was silently not used
+  sed -i 's/${PROJECT_NAME}_ENABLE_Kokkos/${PACKAGE_NAME}_ENABLE_Kokkos/' packages/seacas/libraries/ioss/src/CMakeLists.txt
   # Pick decomp's default method from nem_slice's Zoltan switch
   sed -i 's/${PROJECT_NAME}_ENABLE_Zoltan/SEACASNemslice_ENABLE_Zoltan/' packages/seacas/scripts/CMakeLists.txt
   # Remove the bundled tsl robin-map and hopscotch-map to use the robin-map and hopscotch-map packages
@@ -92,7 +95,7 @@ prepare() {
 
 build() {
   cd "$pkgname-${_tag#v}"
-  cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=None -DCMAKE_C_COMPILER=mpicc -DCMAKE_CXX_COMPILER=mpicxx -DCMAKE_Fortran_COMPILER=mpif90 -DBUILD_SHARED_LIBS=ON -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DSEACASExodus_ENABLE_STATIC=OFF -DSeacas_ENABLE_ALL_PACKAGES=ON -DSeacas_ENABLE_ALL_OPTIONAL_PACKAGES=ON -DSeacas_ENABLE_SECONDARY_TESTED_CODE=ON -DSeacas_ENABLE_Fortran=ON -DSeacas_SKIP_FORTRANCINTERFACE_VERIFY_TEST=ON -DENABLE_ExoNull=ON -DSEACASExodus_ENABLE_THREADSAFE=ON -DTPL_ENABLE_MPI=ON -DTPL_ENABLE_Pthread=ON -DTPL_ENABLE_DLlib=ON -DTPL_ENABLE_Zlib=ON -DTPL_ENABLE_X11=ON -DTPL_ENABLE_fmt=ON -DTPL_ENABLE_HDF5=ON -DHDF5_ALLOW_PACKAGE_PREFIND=OFF -DTPL_ENABLE_Netcdf=ON -DTPL_ENABLE_Pnetcdf=ON -DTPL_Netcdf_Enables_PNetcdf=ON -DTPL_ENABLE_CGNS=ON -DTPL_ENABLE_Matio=ON -DTPL_ENABLE_METIS=ON -DTPL_ENABLE_ParMETIS=ON -DTPL_ENABLE_Zoltan=ON -DTPL_ENABLE_ADIOS2=ON -DADIOS2_LIBRARY_NAMES="adios2_c;adios2_cxx;adios2_c_mpi;adios2_cxx_mpi" -DTPL_ENABLE_Catalyst2=ON -DTPL_Catalyst2_INCLUDE_DIRS="/usr/include/catalyst-2.1;/usr/include/conduit" -DTPL_Catalyst2_LIBRARIES="/usr/lib/libcatalyst.so;/usr/lib/libconduit.so" -DTPL_ENABLE_AWSSDK=ON -DTPL_ENABLE_Cereal=ON -DTPL_ENABLE_GTest=ON -DTPL_ENABLE_Catch2=ON -DTPL_ENABLE_Kokkos=ON -DTPL_Kokkos_INCLUDE_DIRS=/usr/include -DTPL_Kokkos_LIBRARIES=/usr/lib/libkokkoscore.so -DTPL_ENABLE_CUDA=OFF -DTPL_ENABLE_Faodel=ON -DFaodel_INCLUDE_DIRS=/usr/include/faodel -DFaodel_LIBRARY_NAMES="kelpie;dirman;opbox;lunasa;nnti;faodel-services;whookie;faodel-common;sbl;faodel-tcmalloc;faodel-spinlock" -DTPL_ENABLE_DataWarp=OFF -DTPL_ENABLE_Pamgen=ON -DGENERATE_BISON_FILES=ON -DSeacas_ENABLE_TESTS=ON -DMPI_EXEC_PRE_NUMPROCS_FLAGS=--oversubscribe -Wno-dev
+  cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=None -DCMAKE_C_COMPILER=mpicc -DCMAKE_CXX_COMPILER=mpicxx -DCMAKE_Fortran_COMPILER=mpif90 -DCMAKE_CXX_STANDARD=20 -DBUILD_SHARED_LIBS=ON -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DSEACASExodus_ENABLE_STATIC=OFF -DSeacas_ENABLE_ALL_PACKAGES=ON -DSeacas_ENABLE_ALL_OPTIONAL_PACKAGES=ON -DSeacas_ENABLE_SECONDARY_TESTED_CODE=ON -DSeacas_ENABLE_Fortran=ON -DSeacas_ENABLE_OpenMP=ON -DSeacas_SKIP_FORTRANCINTERFACE_VERIFY_TEST=ON -DENABLE_ExoNull=ON -DSEACASExodus_ENABLE_THREADSAFE=ON -DTPL_ENABLE_MPI=ON -DTPL_ENABLE_Pthread=ON -DTPL_ENABLE_DLlib=ON -DTPL_ENABLE_Zlib=ON -DTPL_ENABLE_X11=ON -DTPL_ENABLE_fmt=ON -DTPL_ENABLE_HDF5=ON -DHDF5_ALLOW_PACKAGE_PREFIND=OFF -DTPL_ENABLE_Netcdf=ON -DTPL_ENABLE_Pnetcdf=ON -DTPL_Netcdf_Enables_PNetcdf=ON -DTPL_ENABLE_CGNS=ON -DTPL_ENABLE_Matio=ON -DTPL_ENABLE_METIS=ON -DTPL_ENABLE_ParMETIS=ON -DTPL_ENABLE_Zoltan=ON -DTPL_ENABLE_ADIOS2=ON -DADIOS2_LIBRARY_NAMES="adios2_c;adios2_cxx;adios2_c_mpi;adios2_cxx_mpi" -DTPL_ENABLE_Catalyst2=ON -DTPL_Catalyst2_INCLUDE_DIRS="/usr/include/catalyst-2.1;/usr/include/conduit" -DTPL_Catalyst2_LIBRARIES="/usr/lib/libcatalyst.so;/usr/lib/libconduit.so" -DTPL_ENABLE_AWSSDK=ON -DTPL_ENABLE_Cereal=ON -DTPL_ENABLE_GTest=ON -DTPL_ENABLE_Catch2=ON -DTPL_ENABLE_Kokkos=ON -DTPL_Kokkos_INCLUDE_DIRS=/usr/include -DTPL_Kokkos_LIBRARIES=/usr/lib/libkokkoscore.so -DTPL_ENABLE_CUDA=OFF -DTPL_ENABLE_Faodel=ON -DFaodel_INCLUDE_DIRS=/usr/include/faodel -DFaodel_LIBRARY_NAMES="kelpie;dirman;opbox;lunasa;nnti;faodel-services;whookie;faodel-common;sbl;faodel-tcmalloc;faodel-spinlock" -DTPL_ENABLE_DataWarp=OFF -DTPL_ENABLE_Pamgen=ON -DGENERATE_BISON_FILES=ON -DSeacas_ENABLE_TESTS=ON -DMPI_EXEC_PRE_NUMPROCS_FLAGS=--oversubscribe -Wno-dev
   cmake --build build
 }
 
