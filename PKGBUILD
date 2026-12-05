@@ -1,7 +1,7 @@
 # Maintainer: Alex Indigo <ai@aegis.one>
 
 pkgname=qt6-imvqml
-pkgver=0.1.7
+pkgver=0.1.8
 pkgrel=1
 pkgdesc='Qt Quick image pipeline with an isolated decoder'
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('glib2' 'glibc' 'libgcc' 'libstdc++' 'libvips' 'libwebp' 'qt6-base' 'qt
 makedepends=('cmake' 'mpv' 'ninja')
 optdepends=('mpv: optional video frame capture')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('11a219ee4877692bec95fda4fa394c393d133f2e1e9483d0f8f923a834ff5b2b')
+sha256sums=('bae60bd85cbcbe01923465f7329e69e724166d601bc342febae99874822a0faf')
 
 build() {
     cmake -S "imvqml-$pkgver" -B build -G Ninja \
