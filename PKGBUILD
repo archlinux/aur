@@ -27,7 +27,7 @@ build() {
 }
 
 package() {
-  install -Dm755 "$srcdir/li-panel/build/paneli" "$pkgdir/usr/bin/paneli"
-  install -Dm755 $srcdir/li-panel/build/*.so -t "$pkgdir/usr/lib/paneli/"
+  install -Dm755 "$srcdir/li-panel/build/bin/paneli" "$pkgdir/usr/bin/paneli"
+  install -Dm755 $srcdir/li-panel/build/lib/paneli/*.so -t "$pkgdir/usr/lib/paneli/"
   install -Dm644 "$srcdir/li-panel/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
