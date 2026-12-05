@@ -1,6 +1,6 @@
 pkgbase = uq-bin
 	pkgdesc = Themeable Hyprland desktop: shell, theme and layout daemon, CLI and base config (prebuilt)
-	pkgver = 0.3.73
+	pkgver = 0.3.74
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uq
 	install = uq-bin.install
@@ -68,14 +68,14 @@ pkgbase = uq-bin
 	optdepends = uqview: Mark up and Open in the screenshot preview; the image and PDF viewer
 	optdepends = uqword: the text editor and notes, themed like uQ, with the Text editor page
 	optdepends = uqtasks: the task manager the system monitor opens, with the Task manager page
-	provides = uq=0.3.73
+	provides = uq=0.3.74
 	conflicts = uq
 	conflicts = bindle<0.1.47
 	conflicts = kyko<1.3.3
 	conflicts = oysterav<0.5.0
 	conflicts = uqbit<0.6.1
 	conflicts = uqview<0.1.6
-	noextract = uq-0.3.73-1-x86_64.pkg.tar.zst
+	noextract = uq-0.3.74-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
 	backup = etc/pam.d/uq-greetd
@@ -84,7 +84,7 @@ pkgbase = uq-bin
 	backup = etc/pam.d/uq-lock-fingerprint
 	backup = etc/uq/greetd.toml
 	backup = etc/uq/greeter.toml
-	source = uq-0.3.73-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uq/releases/download/v0.3.73/uq-0.3.73-1-x86_64.pkg.tar.zst
-	sha256sums = 767a074637f0e0b1e533f878f388fc63250a5ed65814d37f8184fe1de0a52aea
+	source = uq-0.3.74-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uq/releases/download/v0.3.74/uq-0.3.74-1-x86_64.pkg.tar.zst
+	sha256sums = fd8cddf7792a0267932ba0ed35ee59997c15cd1d361806ef00045f41facdbaf6
 
 pkgname = uq-bin
