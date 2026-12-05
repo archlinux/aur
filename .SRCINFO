@@ -1,6 +1,6 @@
 pkgbase = nota-md
 	pkgdesc = Local-first WYSIWYG Markdown editor with Lua extensions
-	pkgver = 0.19.4beta
+	pkgver = 0.20.0unstable
 	pkgrel = 1
 	url = https://github.com/Nota-MD/Nota
 	arch = x86_64
@@ -20,9 +20,9 @@ pkgbase = nota-md
 	conflicts = nota
 	conflicts = nota-md-bin
 	conflicts = nota-md-git
-	source = nota-md-0.19.4beta.tar.gz::https://github.com/Nota-MD/Nota/archive/refs/tags/v0.19.4-beta.tar.gz
-	source = LICENSE-0.19.4beta::https://github.com/Nota-MD/Nota/raw/v0.19.4-beta/LICENSE
-	sha256sums = 78c7c0a182b7de53e93e5d7dcd20ac4668d488bf49faf83bd8444065af1f7d91
+	source = nota-md-0.20.0unstable.tar.gz::https://github.com/Nota-MD/Nota/archive/refs/tags/v0.20.0-unstable.tar.gz
+	source = LICENSE-0.20.0unstable::https://github.com/Nota-MD/Nota/raw/v0.20.0-unstable/LICENSE
+	sha256sums = a5bd8b48cef05d28d5a5fa21b7b599f5ebdc8b052c974ccd06e2ac3a26f378bb
 	sha256sums = 8a01e6bf5a0bd106681bb238420eb73b410d3470525636619f0b3b7f1a86e04f
 
 pkgname = nota-md
