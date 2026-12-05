@@ -1,8 +1,8 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=flectar-mail
-pkgver=0.1.0alpha.7
-pkgrel=2
+pkgver=0.1.0beta.1
+pkgrel=1
 url="https://${pkgname%-*}.com"
 _url="https://github.com/${pkgname/-//}"
 pkgdesc='a lightweight, native client for email, calendars, and contacts'
@@ -26,9 +26,10 @@ optdepends=('gnupg: OpenPGP signing and encryption'
             'org.freedesktop.secrets: secret service provider for storing account credentials'
             'xdg-desktop-portal: OAuth sign-in')
 _tag=${pkgver/alpha/-alpha}
+_tag=${_tag/beta/-beta}
 _archive="${pkgname#*-}-$_tag"
 source=("$_url/archive/refs/tags/v$_tag/$_archive.tar.gz")
-sha256sums=('457f9844c30bd2548fc4bc4166426eb4d7ef6efe5a2918d6cb13b3b2f184258b')
+sha256sums=('bb4e9288b32e3309814527229896886893d71d5de97677d77921be31dd9be960')
 
 _srcenv() {
 	cd "$_archive"
