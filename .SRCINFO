@@ -1,0 +1,27 @@
+pkgbase = rsetup
+	pkgdesc = Radxa system setup utility (overlays, thermal governor, LEDs, users, on-boot config)
+	pkgver = 0.4.29
+	pkgrel = 2
+	url = https://github.com/radxa-pkg/rsetup
+	install = rsetup.install
+	arch = any
+	license = GPL-3.0-or-later
+	makedepends = git
+	makedepends = go-md2man
+	depends = bash
+	depends = librtui>=0.2.0
+	depends = dtc
+	depends = gptfdisk
+	depends = jq
+	depends = parted
+	depends = polkit
+	depends = python
+	depends = python-yaml
+	depends = systemd
+	optdepends = gstreamer: camera / video tests
+	optdepends = libgpiod: GPIO tools
+	optdepends = sudo: launching the TUI as a normal user over SSH
+	source = git+https://github.com/radxa-pkg/rsetup.git#tag=0.4.29
+	sha256sums = SKIP
+
+pkgname = rsetup

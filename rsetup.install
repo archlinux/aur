@@ -1,0 +1,19 @@
+post_install() {
+    local ex=/usr/share/doc/rsetup/examples
+    [[ -e /config ]] || mkdir /config
+    [[ -e /config/config.txt ]] || cp "$ex/config.txt" /config/config.txt
+    [[ -e /config/logo.bmp ]]   || cp "$ex/logo.bmp"   /config/logo.bmp
+    cat <<MSG
+==> rsetup: run 'sudo rsetup' for the menu.
+==> To apply /config/*.txt settings on every boot:
+==>     systemctl enable rsetup.service
+==> Example on-boot configs (e.g. thermal governor step_wise) are in
+==>     $ex  - copy one to /usr/lib/rsetup/conf.d/on_boot/ or into /config/.
+==> Note: menu entries that rely on apt, dpkg or u-boot-update (package
+==> installs, kernel/overlay updates via u-boot-menu) are Debian-specific
+==> and will not work on Arch.
+MSG
+}
+
+post_upgrade() { :; }
+
