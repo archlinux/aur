@@ -1,25 +1,23 @@
 # Maintainer: Keon Cachia <keonfarrugia@gmail.com>
 pkgname=canoe
-pkgver=0.6.2
+pkgver=0.7.0
 pkgrel=1
-pkgdesc="Stacking window manager for River inspired by Windows 3.x"
+pkgdesc="Stacking Smithy-based Wayland compositor inspired by Windows 3.x"
 arch=('x86_64')
 url="https://github.com/roblillack/canoe"
 license=('MIT')
-depends=('river' 'freetype2' 'libgcc' 'libxkbcommon' 'glibc' 'fontconfig')
+depends=('freetype2' 'libgcc' 'libxkbcommon' 'glibc' 'fontconfig' 'mesa' 'seatd' 'libinput' 'pixman' 'systemd-libs')
 optdepends=(
   'fuzzel: Default launcher'
   'foot: Default terminal emulator'
   'swaylock: Default screen locker'
 )
-# It seems unable to strip debug symbols and it just leads to an empty debug package as well
-options=('!debug' '!strip')
 makedepends=('cargo-nightly')
 install=canoe.install
 source=(
   canoe-$pkgver::https://github.com/roblillack/canoe/archive/refs/tags/v"$pkgver".tar.gz
 )
-sha256sums=('246952003f7b677b1bc443f3ac4a838ee7fd3d2d1e7c61d1f9b8f4f46cce4dcf')
+sha256sums=('8e5eb3e474319bb92f916c3cdd9c7c02f1faf50c24c95c0096dae78cfa367332')
 
 prepare() {
   cd "$srcdir/$pkgname-$pkgver"

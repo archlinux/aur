@@ -1,6 +1,11 @@
 post_install() {
 cat <<EOF
-In order to use this with River place "canoe" inside your river configuration or launch
-river -c canoe
+Please read https://github.com/roblillack/canoe/discussions/83 before
+restarting the compositor!
+
+Canoe is no longer a River window manager as of 0.7.0 and is now an
+independent compositor. Changing any scripts you have that mention
+canoe to no longer have River and changing your River init file to no
+longer include canoe is recommended.
 EOF
 }
