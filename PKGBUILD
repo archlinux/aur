@@ -1,7 +1,7 @@
 # Maintainer: Valentin Batz <valentin.batz+archlinux@posteo.de>
 
 pkgname=mdns-browser
-pkgver=2.11.0
+pkgver=2.11.1
 pkgrel=1
 pkgdesc="A cross platform mDNS browsing app written in Rust using tauri and svelte"
 arch=('x86_64')
@@ -11,11 +11,11 @@ depends=('cairo' 'desktop-file-utils' 'gdk-pixbuf2' 'glib2' 'gtk3' 'hicolor-icon
 conflicts=('mdns-browser-bin')
 makedepends=('cargo' 'cargo-auditable' 'git' 'file' 'appmenu-gtk-module' 'librsvg' 'base-devel' 'curl' 'rust' 'nodejs' 'pnpm')
 options=('!strip' '!emptydirs')
-source=("v2.11.0.tar.gz::https://github.com/hrzlgnm/$pkgname/archive/refs/tags/v2.11.0.tar.gz"
-        "v2.11.0.tar.gz.asc::https://github.com/hrzlgnm/$pkgname/releases/download/v2.11.0/v2.11.0.tar.gz.asc")
-sha256sums=('748ce8353cbf8ac6c827a00b4b3ab838c1e5fcfd42d9e8eed87c6172d9fec2a6' 'SKIP')
+source=("v2.11.1.tar.gz::https://github.com/hrzlgnm/$pkgname/archive/refs/tags/v2.11.1.tar.gz"
+        "v2.11.1.tar.gz.asc::https://github.com/hrzlgnm/$pkgname/releases/download/v2.11.1/v2.11.1.tar.gz.asc")
+sha256sums=('287b8d7e594bde30969ef2ef3fde569991c67ba67046c4cdeaaf5ee8dc9ceaa3' 'SKIP')
 validpgpkeys=('030E86C19549819CB9BA36B8A97DB931AA7EFF13')
-_builddir="$pkgname-2.11.0"
+_builddir="$pkgname-2.11.1"
 prepare() {
     cd "$srcdir/$_builddir" || exit 1
     pnpm install --frozen-lockfile
