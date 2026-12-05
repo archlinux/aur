@@ -4,13 +4,15 @@
 # Release in NasirA1991/satur8-aur. The .github/workflows/build-bin.yml workflow
 # updates pkgver/pkgrel/sha256sums and publishes this file to the AUR.
 pkgname=satur8-bin
-pkgver=0.3.3
-pkgrel=4
+pkgver=0.5.1
+pkgrel=1
 pkgdesc="Per-game digital vibrance for Linux (prebuilt binaries)"
 arch=('x86_64')
 url="https://github.com/NtrpyDev/satur8"
 license=('GPL-3.0-or-later')
-depends=('fontconfig' 'gcc-libs' 'glibc' 'hicolor-icon-theme')
+# Match the source package: cmake and gcc are runtime dependencies because
+# `satur8 repair` rebuilds the KWin effect after a KWin update.
+depends=('fontconfig' 'freetype2' 'gcc-libs' 'glibc' 'cmake' 'gcc')
 optdepends=('kwin: KDE Plasma Wayland backend (saturation effect)'
             'gnome-shell: GNOME Wayland backend (Shell extension)'
             'gamescope: universal fallback backend for niche compositors'
@@ -20,7 +22,7 @@ conflicts=('satur8')
 options=('!strip' '!debug')
 source=("$pkgname-v$pkgver-$pkgrel-x86_64.tar.gz::https://github.com/NasirA1991/satur8-aur/releases/download/satur8-bin-v$pkgver-$pkgrel/$pkgname-v$pkgver-$pkgrel-x86_64.tar.gz")
 # Replaced by the build-bin workflow with the checksum of the released tarball.
-sha256sums=('70c9f530cb01996869afdea4f8e320806a8f16204da4898891f8ddb94b791096')
+sha256sums=('7f77ebec36c635fbc862950abe7a20dc21d138cc1613d432f5f74ab239e3b785')
 
 package() {
     cp -a --no-preserve=ownership usr "$pkgdir/"
