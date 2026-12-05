@@ -2,7 +2,7 @@
 
 pkgname=jubbio-bin
 _pkgname=jubbio
-pkgver=3.9.5
+pkgver=4.0.7
 pkgrel=1
 pkgdesc="Official desktop client for Jubbio (community chat & voice platform)"
 arch=('x86_64')
@@ -54,7 +54,7 @@ source=(
 source_x86_64=("${pkgname}-${pkgver}.deb::https://cdn.jubbio.com/downloads/v${pkgver}/Jubbio.deb")
 sha512sums=('870726a3806b8e113789930b9c0ad8ee114f0af338af24b0d8936bf9e318f786423acca9fbce28c1cb2fdbe68920c7a52e7c220d0a23d94fae4dee33257c2152'
             'd6138717ab0626837f86de6a734f198319d70a7acf79fc982420b1b1436620eb33e02d095883d19e5aef35e796cf1028febf9187cec18d97fb38b34e7147d9ac')
-sha512sums_x86_64=('8bc0dfa9d33379aaae171229c1076970b59e437b5d92792d6ea249b096257703aab3b1aac9215e6b6acab6b7f934e86131b5ffd081c2daa0f42fb9f586328842')
+sha512sums_x86_64=('cc8d7c6e54cad6d334f1ab6240b47164b5e1ccff3ed538fa3e2596b5f21646cd59e0b7b65b6be02eb324c1a17a9012c88b870d190a293caecc17843522d82c9f')
 
 package() {
     # Extract data archive unpacked by makepkg into $srcdir
