@@ -1,0 +1,20 @@
+pkgbase = lightjunction-bin
+	pkgdesc = Export public keys and encrypt files with age or OpenPGP
+	pkgver = 0.5.2
+	pkgrel = 1
+	url = https://github.com/LIghtJUNction/lightjunction
+	arch = x86_64
+	arch = aarch64
+	license = LicenseRef-AUL-1.0-draft.1
+	optdepends = age: age encryption
+	optdepends = gnupg: OpenPGP encryption
+	provides = lightjunction=0.5.2
+	conflicts = lightjunction
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/LIghtJUNction/lightjunction/releases/download/cli-v0.5.2/lightjunction-v0.5.2-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 9d73e92aece8ebeef8bc93738fa52c537c2574663e42fe7c9a9de969c701274f
+	source_aarch64 = https://github.com/LIghtJUNction/lightjunction/releases/download/cli-v0.5.2/lightjunction-v0.5.2-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = abfc2cce049af450ff597e1b09e10d991590ffd00d0103bc1ff9717c1efd5832
+
+pkgname = lightjunction-bin
