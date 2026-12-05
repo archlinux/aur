@@ -1,6 +1,6 @@
 pkgbase = sdat-bin
 	pkgdesc = Unofficial native GTK4 / Adwaita music streaming client for TIDAL
-	pkgver = 2.7.1
+	pkgver = 2.8.0
 	pkgrel = 1
 	url = https://github.com/Nichokas/SDAT
 	arch = x86_64
@@ -22,12 +22,12 @@ pkgbase = sdat-bin
 	depends = libsecret
 	optdepends = gnome-keyring: Secret Service for storing TIDAL credentials
 	optdepends = gst-libav: additional audio codecs
-	provides = sdat-desktop=2.7.1
+	provides = sdat-desktop=2.8.0
 	conflicts = sdat-desktop
 	conflicts = tonearm
 	options = !strip
 	options = !debug
-	source = https://github.com/Nichokas/SDAT/releases/download/desktop-v2.7.1/sdat-desktop-2.7.1-arch-x86_64.tar.zst
-	sha256sums = 9293e0ce569dda3cfd50b8e1de2bb3c3ad753cc683d87c6628ef526c8f4e0cb1
+	source = https://github.com/Nichokas/SDAT/releases/download/desktop-v2.8.0/sdat-desktop-2.8.0-arch-x86_64.tar.zst
+	sha256sums = 4dfb26acea15bf65c2c384dde0917f38dc25225ce1086d78cbfe1050ecde2204
 
 pkgname = sdat-bin
