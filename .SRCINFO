@@ -1,7 +1,7 @@
 pkgbase = gsad
 	pkgdesc = server talking to the Greenbone Vulnerability Management daemon (gvmd)
-	pkgver = 27.7.0
-	pkgrel = 2
+	pkgver = 27.8.0
+	pkgrel = 1
 	url = https://github.com/greenbone/gsad
 	arch = x86_64
 	groups = greenbone-vulnerability-manager
@@ -17,11 +17,11 @@ pkgbase = gsad
 	depends = libxml2.so
 	depends = zlib
 	optdepends = logrotate: for rotating logs
-	source = gsad-27.7.0.tar.gz::https://github.com/greenbone/gsad/archive/refs/tags/v27.7.0.tar.gz
-	source = gsad-27.7.0.tar.gz.asc::https://github.com/greenbone/gsad/releases/download/v27.7.0/gsad-27.7.0.tar.gz.asc
+	source = gsad-27.8.0.tar.gz::https://github.com/greenbone/gsad/archive/refs/tags/v27.8.0.tar.gz
+	source = gsad-27.8.0.tar.gz.asc::https://github.com/greenbone/gsad/releases/download/v27.8.0/gsad-27.8.0.tar.gz.asc
 	source = gsad.tmpfiles
 	validpgpkeys = 8AE4BE429B60A59B311C2E739823FAA60ED1E580
-	sha256sums = b3a3f166e6286d42c4c2df695a4c7156cb8d1fd691ba2173b412e57f64e37106
+	sha256sums = 323502b0c6a6087521789c616d5d88534811addfb213d79e1e3ac5dab4132a0c
 	sha256sums = SKIP
 	sha256sums = 9d978e755f969c8635f1f729b38c2c116e20a954925322c33df1859cb3031f60
 
