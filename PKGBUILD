@@ -1,5 +1,5 @@
 pkgname=dsd-neo-git
-pkgver=2.14.0.r19.g0f26882
+pkgver=2.14.0.r20.g54c937b
 pkgrel=1
 pkgdesc="Modular C/C++ digital voice decoder with SDR support and trunking. Supports DMR, P25 Phase 1/2, NXDN, D-STAR, YSF, M17, dPMR, X2-TDMA, EDACS/ProVoice and TETRA."
 arch=('x86_64' 'aarch64')
