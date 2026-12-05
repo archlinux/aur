@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=codeleveler-bin
-pkgver=1.0.29
+pkgver=1.0.30
 pkgrel=1
 pkgdesc="Local coding agent that leaves reviewable changes"
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/leveler-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('fd22d3b3f8c8bc96c71b3923296813c4870088282970b5cc95ae57f5adc73386')
+sha256sums_x86_64=('dff9a178afffe705d0c82fe4ef0548fcf2efdf85d78606a49737f9f2a57d0fd8')
 
 package() {
   install -Dm755 "leveler-v${pkgver}-x86_64-unknown-linux-gnu/leveler" "${pkgdir}/usr/bin/leveler"
