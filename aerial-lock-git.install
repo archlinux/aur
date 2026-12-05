@@ -10,7 +10,7 @@ post_install() {
         'Automatic downloads: up to 1080p, no known metered connections, AC/battery allowed.' \
         'The managed cache defaults to 10 GB with weekly replacement; all are settings.' \
         'Cache filling and rotation consume network traffic, not a monthly allowance.' \
-        'Until a clip completes, locks show solid colour; new clips play next lock.' \
+        'Until video is ready, locks show the configured color or still image.' \
         "Apple's aerial videos are produced by Apple and download directly from Apple." \
         'We do not host, mirror or redistribute them. No videos are in this package.' \
         'Apple, macOS, tvOS, Apple TV and Mac are trademarks of Apple Inc.' \

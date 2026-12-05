@@ -1,11 +1,11 @@
 pkgbase = aerial-lock-git
 	pkgdesc = Wayland video session lock with idle integration and automatic content service
-	pkgver = 0.4.0.r0.gacf3c1d
-	pkgrel = 7
+	pkgver = 0.4.2.r0.g5549b00
+	pkgrel = 8
 	url = https://github.com/atmosphera-dev/aerial-lock
 	install = aerial-lock-git.install
 	arch = x86_64
-	license = GPL-3.0-or-later
+	license = GPL-3.0-or-later AND OFL-1.1
 	makedepends = git
 	makedepends = cmake
 	makedepends = ninja

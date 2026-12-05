@@ -2,12 +2,12 @@
 
 pkgname=aerial-lock-git
 _project=aerial-lock
-pkgver=0.4.0.r0.gacf3c1d
-pkgrel=7
+pkgver=0.4.2.r0.g5549b00
+pkgrel=8
 pkgdesc='Wayland video session lock with idle integration and automatic content service'
 arch=('x86_64')
 url='https://github.com/atmosphera-dev/aerial-lock'
-license=('GPL-3.0-or-later')
+license=('GPL-3.0-or-later AND OFL-1.1')
 depends=('quickshell>=0.3' 'quickshell<0.4' 'qt6-mpvqml>=0.2.0'
          'qt6-5compat' 'qt6-base>=6.12' 'qt6-declarative>=6.12' 'qt6-svg>=6.12'
          'pam' 'wayland'
@@ -40,4 +40,5 @@ build() {
 package() {
     cd "${srcdir}/${_project}"
     make install DESTDIR="$pkgdir" PREFIX=/usr LIBEXECDIR=/usr/lib/aerial-lock DEBUG_DISMISS=0 DEBUG_VERBOSE=0
+    install -Dm644 Themes/fonts/bebasneue/OFL.txt "$pkgdir/usr/share/licenses/$pkgname/BebasNeue-OFL.txt"
 }
