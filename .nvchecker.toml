@@ -1,0 +1,4 @@
+[python2]
+source = "regex"
+url = "https://www.python.org/ftp/python/"
+regex = '(2\.7\.[0-9]+)/'
