@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="An opinionated personal dashboard for your terminal"
 
-pkgver=1.22.4
+pkgver=1.22.5
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -25,7 +25,7 @@ conflicts=("${pkgname%-bin}")
 options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
-sha256sums_x86_64=('bd619a83d925e364987ed20d2926ed9047a22fa752c6d899123aa19f60ebf826')
+sha256sums_x86_64=('32a6b887c72947a537e33c001e237fca89dc6d24d9b75efa06ec36785af54fc7')
 
 
 case ${CARCH} in
