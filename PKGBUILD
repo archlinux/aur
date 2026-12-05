@@ -1,7 +1,7 @@
 # Maintainer: Evgeniy K. <genues@mail.ru>
 # Original work by: Igor Moura <imp2@cin.ufpe.br>
 pkgname=freecad-weekly-appimage
-pkgver=1.2.0_2026.12.02
+pkgver=27.0.0_2026.12.02
 pkgrel=1
 pkgdesc="A general purpose 3D CAD modeler"
 arch=('x86_64')
@@ -13,7 +13,7 @@ provides=('freecad')
 conflicts=('freecad')
 options=('!strip' '!debug')
 noextract=("freecad-${pkgver}.AppImage")
-source=("freecad-1.2.0_2026.12.02.AppImage::https://github.com/FreeCAD/FreeCAD/releases/download/weekly-2026.12.02/FreeCAD_weekly-2026.12.02-Linux-x86_64.AppImage"
+source=("freecad-27.0.0_2026.12.02.AppImage::https://github.com/FreeCAD/FreeCAD/releases/download/weekly-2026.12.02/FreeCAD_weekly-2026.12.02-Linux-x86_64.AppImage"
   "freecad.sh"
   "org.freecad.FreeCAD.desktop.patch")
 
