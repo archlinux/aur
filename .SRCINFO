@@ -1,0 +1,21 @@
+pkgbase = orion-mail-git
+	pkgdesc = A fast terminal mail client: IMAP, POP3, JMAP and mbox, native HTML and images, OpenPGP with YubiKey
+	pkgver = 0.1.0.r12.g9bbcc74
+	pkgrel = 1
+	url = https://github.com/prietus/orion-mail
+	arch = x86_64
+	arch = aarch64
+	license = MIT OR Apache-2.0
+	makedepends = cargo
+	makedepends = git
+	depends = gcc-libs
+	depends = glibc
+	optdepends = gnupg: OpenPGP (sign, encrypt, decrypt; YubiKey through scdaemon)
+	optdepends = chromium: the original view (V): HTML drawn by a browser engine
+	optdepends = libsecret: passwords and OAuth tokens in the system keyring (secret-tool)
+	optdepends = xdg-utils: open links and attachments (xdg-open)
+	options = !lto
+	source = orion-mail-git::git+https://github.com/prietus/orion-mail.git
+	sha256sums = SKIP
+
+pkgname = orion-mail-git
