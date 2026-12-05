@@ -1,6 +1,6 @@
 pkgbase = lamboot-archinstall
 	pkgdesc = archinstall plugin: offer LamBoot as a bootloader in the Arch Linux guided installer
-	pkgver = 0.17.0
+	pkgver = 0.17.1
 	pkgrel = 1
 	url = https://lamco.ai/products/lamboot/
 	arch = x86_64
@@ -9,12 +9,12 @@ pkgbase = lamboot-archinstall
 	depends = python
 	depends = archinstall
 	depends = lamboot-bin
-	source = https://github.com/lamco-admin/lamboot/releases/download/v0.17.0/lamboot-0.17.0-x86_64.tar.gz
-	source = https://github.com/lamco-admin/lamboot/releases/download/v0.17.0/lamboot-0.17.0-x86_64.tar.gz.asc
+	source = https://github.com/lamco-admin/lamboot/releases/download/v0.17.1/lamboot-0.17.1-x86_64.tar.gz
+	source = https://github.com/lamco-admin/lamboot/releases/download/v0.17.1/lamboot-0.17.1-x86_64.tar.gz.asc
 	validpgpkeys = CA11F781516743D5D9A1A12F17B95B68A50CD3A7
 	sha256sums = SKIP
 	sha256sums = SKIP
-	b2sums = 896e45043fbce13c7b3b3bf0de81edba125af7d587337d1b05618cda42f46320d1d95084d58c65919a10ae69109154affe042066e481c04c0b939e27219d9eeb
+	b2sums = 1a502b2fe27a9fd53ae3f9832a89b81525de72c686c66c35138525de406a76ddaea424d991e70dd87fb3f26c84edbffa2419a06827f7c9ebaa0ada7d5a57b178
 	b2sums = SKIP
 
 pkgname = lamboot-archinstall

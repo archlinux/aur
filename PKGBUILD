@@ -19,7 +19,7 @@
 # and run one end-to-end live-ISO archinstall boot test (v0.16.5).
 
 pkgname=lamboot-archinstall
-pkgver=0.17.0
+pkgver=0.17.1
 pkgrel=1
 pkgdesc="archinstall plugin: offer LamBoot as a bootloader in the Arch Linux guided installer"
 arch=('x86_64')
@@ -34,7 +34,7 @@ depends=('python' 'archinstall' 'lamboot-bin')
 source=("https://github.com/lamco-admin/lamboot/releases/download/v${pkgver}/lamboot-${pkgver}-${CARCH}.tar.gz"
         "https://github.com/lamco-admin/lamboot/releases/download/v${pkgver}/lamboot-${pkgver}-${CARCH}.tar.gz.asc")
 sha256sums=('SKIP' 'SKIP')
-b2sums=('896e45043fbce13c7b3b3bf0de81edba125af7d587337d1b05618cda42f46320d1d95084d58c65919a10ae69109154affe042066e481c04c0b939e27219d9eeb' 'SKIP')
+b2sums=('1a502b2fe27a9fd53ae3f9832a89b81525de72c686c66c35138525de406a76ddaea424d991e70dd87fb3f26c84edbffa2419a06827f7c9ebaa0ada7d5a57b178' 'SKIP')
 validpgpkeys=('CA11F781516743D5D9A1A12F17B95B68A50CD3A7')
 
 package() {
