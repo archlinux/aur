@@ -3,12 +3,12 @@
 pkgname=owlpolkit-git
 _pkgname=owlpolkit
 pkgver=0.1.0.r0.g31676b3
-pkgrel=1
+pkgrel=2
 pkgdesc='Polkit authentication agent for the owl desktop: a layer-shell card whose dot row never shows the password length (git main)'
 arch=(x86_64 aarch64)
 url='https://somegit.dev/Owlibou/owlpolkit'
 license=(GPL-3.0-or-later MIT)
-depends=(gcc-libs glibc libxkbcommon polkit systemd-libs)
+depends=(gcc-libs glibc libxkbcommon polkit)
 # owlpolkit and owlkit declare rust-version 1.100, newer than Arch's rust; build
 # with rustup's stable toolchain.
 makedepends=(git rustup)

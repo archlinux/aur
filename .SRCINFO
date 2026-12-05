@@ -1,7 +1,7 @@
 pkgbase = owlpolkit-git
 	pkgdesc = Polkit authentication agent for the owl desktop: a layer-shell card whose dot row never shows the password length (git main)
 	pkgver = 0.1.0.r0.g31676b3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://somegit.dev/Owlibou/owlpolkit
 	arch = x86_64
 	arch = aarch64
@@ -14,7 +14,6 @@ pkgbase = owlpolkit-git
 	depends = glibc
 	depends = libxkbcommon
 	depends = polkit
-	depends = systemd-libs
 	optdepends = otf-geist-mono-nerd: the font the design is drawn in
 	provides = owlpolkit
 	conflicts = owlpolkit
