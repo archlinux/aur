@@ -16,7 +16,7 @@
 # file itself and only expands plain variables.
 
 pkgname=mx-samba-config
-pkgver=26.11.1
+pkgver=26.12
 pkgrel=1
 pkgdesc="Samba configuration GUI tool"
 arch=('x86_64' 'i686')
@@ -25,8 +25,8 @@ license=('GPL3')
 depends=('samba' 'qt6-base' 'polkit' 'xdg-utils')
 makedepends=('cmake' 'ninja' 'qt6-tools')
 install=mx-samba-config.install
-source=("https://github.com/MX-Linux/mx-samba-config/archive/refs/tags/26.11.1.tar.gz")
-sha256sums=('2d8f28ef8bd4c6030753e395f5b942b96707d5c748818cdbccf4624311655dd1')
+source=("https://github.com/MX-Linux/mx-samba-config/archive/refs/tags/26.12.tar.gz")
+sha256sums=('03ccd77368ead51ec35614aa896618749a248737352eadafc7bd006d03068f06')
 
 # Enter the directory the source archive unpacks to. dpkg-source names it
 # after the checkout it ran in and GitHub after the tag, so read it from the
