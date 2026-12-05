@@ -1,14 +1,14 @@
 # Maintainer: Fabien LEFEBVRE <contact@d1ceward.com>
 
 pkgname=docker-container-healthchecker
-pkgver=0.16.1
+pkgver=0.18.0
 pkgrel=1
 pkgdesc='Runs healthchecks against local docker containers'
 arch=('x86_64')
 url='https://github.com/dokku/docker-container-healthchecker'
 license=('BSD')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('7d41ba1503c261b73190b0722998ebedf4b2b08a3449a6f90553c1877f1622a9')
+sha256sums=('b6279ea7a638d5d40daa96f56b8dd53fbe1767eeaaee3554bf5cf972f2943bf5')
 makedepends=('go')
 
 build() {
