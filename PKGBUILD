@@ -4,7 +4,7 @@
 
 pkgname=otpclient-git
 _pkgname=OTPClient
-pkgver=5.3.2.r0.gee8fbf0
+pkgver=5.3.3.r6.g9bbf84f
 pkgrel=1
 pkgdesc="easy-to-use GTK4 TOTP/HOTP client"
 arch=('x86_64')
@@ -26,6 +26,7 @@ depends=(
   'qrencode'
   'util-linux-libs'
   'zbar'
+  'zxcvbn-c'
 )
 makedepends=('cmake' 'git')
 provides=("${pkgname%-git}")
