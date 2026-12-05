@@ -1,7 +1,7 @@
 # maintainer: asitos @ https://github.com/asitos
 # PKGBUILD
 pkgname=haj
-pkgver=0.3.7
+pkgver=0.3.8
 pkgrel=1
 pkgdesc="the beautiful, cross-distro package manager and tui."
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=(
 makedepends=('cargo')
 options=(!lto)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c505a87c0388a6406fa6b4c8fe4957d277d834a2ee8d93aced9cf03592af24a1')
+sha256sums=('82d8754620079d22bece0e7f3a170263301d58e77e9246bdcfd7b30569ae09f8')
 
 build() {
   cd "$pkgname-$pkgver"
