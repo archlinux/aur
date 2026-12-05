@@ -1,6 +1,6 @@
 pkgbase = linuxtoys-bin
 	pkgdesc = A collection of tools for Linux in a user-friendly way.
-	pkgver = 7.13.1
+	pkgver = 7.13.2
 	pkgrel = 1
 	url = https://github.com/psygreg/linuxtoys
 	arch = x86_64
@@ -33,7 +33,7 @@ pkgbase = linuxtoys-bin
 	makedepends = pkgconf 
 	makedepends = patchelf 
 	makedepends = gtk3
-	provides = linuxtoys=7.13.1
-	source = https://github.com/psygreg/linuxtoys/releases/download/7.13.1/linuxtoys-7.13.1.tar.xz
-	sha256sums = 1c0d06808850a100476db994ed46a1e48f7c35a48a1e861dcace2bdc169b860d
+	provides = linuxtoys=7.13.2
+	source = https://github.com/psygreg/linuxtoys/releases/download/7.13.2/linuxtoys-7.13.2.tar.xz
+	sha256sums = 078387a7e137df5afb9bb2484aad70037bc8a5b1d21f5375fcfdc8590e93e8b6
 pkgname = linuxtoys-bin
