@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=atlassian-tui-bin
-pkgver=0.10.8
+pkgver=0.11.1
 pkgrel=1
 pkgdesc="Jira and Confluence in the terminal with a TUI, CLI, HTTP API and read-only MCP mode"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/atlassian-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/atlassian-${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('2863cf7e2cdc9df6a0182f98769455fd706e681409105a01eaab445684cee81c')
-sha256sums_aarch64=('95eb8af6e3ccbce83429282f075072ba366930b7c1fc33be6bdaf1e3324fa397')
+sha256sums_x86_64=('312b52e8a66475333a62a1c30a61c6c89a5c6f531e11d6394e9a3c56f7ce7100')
+sha256sums_aarch64=('d67e20cf0150bd632cd4501b33198e3021e02d3d45ac2a6dc7c832dc1185d416')
 
 package() {
   install -Dm755 "atlassian" "${pkgdir}/usr/bin/atlassian"
