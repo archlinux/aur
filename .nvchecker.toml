@@ -1,0 +1,7 @@
+# Launchpad lists releases from every series: the 0.6 series contains 0.68,
+# which vercmp ranks ABOVE 0.7.5 (68 > 7 segment-wise) and would be a
+# permanent false UPD. Pin to the current 0.7 series.
+[vattery]
+source = "launchpad"
+launchpad = "vattery"
+include_regex = '0\.7\.[0-9]+'
