@@ -1,8 +1,8 @@
 # Maintainer: Sokpiseth Thin <sokpiseth.thin@gmail.com>
 pkgname=rustzone
-pkgver=0.4.1
+pkgver=0.5.0
 pkgrel=1
-pkgdesc="Native GPUI student client for DMU LearningZone"
+pkgdesc="Native student client for DMU LearningZone"
 arch=('x86_64')
 url="https://github.com/qwlp/rustzone"
 license=('MIT')
@@ -25,7 +25,7 @@ optdepends=(
   'libnotify: desktop notifications for new grades, slides, and announcements'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('54b1644a9a7d5f5d64509f2cf64858fd3e9b202fbdb208050cbb0b589ba6e363')
+sha256sums=('80d605536053262b8da8e9f3dfaaf8cae4b19651fed43d4c6cf04f4c6f2f241c')
 
 prepare() {
   cd "$pkgname-$pkgver"
