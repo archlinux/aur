@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=mail-mcp-bin
-pkgver=0.7.3
+pkgver=0.7.4
 pkgrel=1
 pkgdesc="Secure MCP server for IMAP, SMTP, EWS and Microsoft Graph mail"
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.xz::${_dl}/mail-mcp-x86_64-unknown-linux-gnu.tar.xz")
-sha256sums_x86_64=('73fb8ce4f35c64d7ce2dd2f88b9ffcb47946cb12d37b5322f3ce972c0bf245ae')
+sha256sums_x86_64=('98e8a9b19b923cde4cd40c3daf6b7bf9750e08bb5b2cee91011c7497be173ac2')
 
 package() {
   install -Dm755 "mail-mcp-x86_64-unknown-linux-gnu/mail-mcp" "${pkgdir}/usr/bin/mail-mcp"

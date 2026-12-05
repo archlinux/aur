@@ -1,6 +1,6 @@
 pkgbase = mail-mcp-bin
 	pkgdesc = Secure MCP server for IMAP, SMTP, EWS and Microsoft Graph mail
-	pkgver = 0.7.3
+	pkgver = 0.7.4
 	pkgrel = 1
 	url = https://github.com/tecnologicachile/mail-mcp
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = mail-mcp-bin
 	provides = mail-mcp
 	conflicts = mail-mcp
 	options = !debug
-	source_x86_64 = mail-mcp-bin-0.7.3-x86_64.tar.xz::https://github.com/tecnologicachile/mail-mcp/releases/download/v0.7.3/mail-mcp-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = 73fb8ce4f35c64d7ce2dd2f88b9ffcb47946cb12d37b5322f3ce972c0bf245ae
+	source_x86_64 = mail-mcp-bin-0.7.4-x86_64.tar.xz::https://github.com/tecnologicachile/mail-mcp/releases/download/v0.7.4/mail-mcp-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 98e8a9b19b923cde4cd40c3daf6b7bf9750e08bb5b2cee91011c7497be173ac2
 
 pkgname = mail-mcp-bin
