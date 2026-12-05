@@ -3,7 +3,7 @@
 
 _basename=heidisql
 pkgname=${_basename}-gtk2-bin
-pkgver=12.22
+pkgver=12.23
 pkgrel=1
 pkgdesc="A lightweight GUI for managing MySQL, PostgreSQL, Microsoft SQL and SQLite databases. (GTK2)"
 arch=('x86_64')
@@ -16,8 +16,8 @@ depends=('gtk2' 'mariadb-clients' 'postgresql-libs' 'sqlite' 'freetds')
 source=("${_basename}_${pkgver}_${arch[0]}.deb::${url}/releases/download/v${pkgver}/${_basename}_${pkgver}_${_barch[0]}.deb"
 	"build-gtk2-v${pkgver}.tgz::${url}/releases/download/v${pkgver}/build-gtk2-v${pkgver}.tgz")
 noextract=("build-gtk2-v${pkgver}.tgz")
-sha256sums=('d4519c1576b12ef9a5e7d524cf5a430289a8b0e1f75ee5876228dc887e5e2e15'
-            '6d555bd10f0362f74a625325f99c1a0d779f746a173a43c7e42e8a9e75bca77a')
+sha256sums=('c1937edbe96d1e82d1eb51569e1e1dd05b2a9deb505bdc5fe80bb9fd46fc2c87'
+            'b4dc23b4fe1a2e952770050f603a8faf9eb11bc6bed805b1fd5459fcd387ee22')
 
 package() {
   cd "${pkgdir}"
