@@ -1,6 +1,6 @@
 # Maintainer: jtaw5649
 pkgname=hyprspaces-tools
-pkgver=2.4.0
+pkgver=2.4.1
 pkgrel=1
 pkgdesc="Helper CLI and config automation for the hyprspaces HyprPM plugin"
 arch=('any')
@@ -14,7 +14,7 @@ optdepends=(
 )
 install=hyprspaces-tools.install
 source=("${url}/-/releases/v${pkgver}/downloads/hyprspaces-${pkgver}.tar.gz")
-sha256sums=('187c6d850a25bb88e29bb44b1696d50c6f9074a8de4d5962172ca532c5383e1f')
+sha256sums=('f8e18e1544d6ee0361e0e085fa8fbaa41d3daad7f78e97fb22e18fb659a1a8f6')
 
 package() {
   cd "${srcdir}/hyprspaces"
