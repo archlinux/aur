@@ -1,0 +1,6 @@
+# SourceForge has no nvchecker source type -- regex over the project's RSS
+# file listing. Project is "openobex", not necessarily the package name.
+[obexftp]
+source = "regex"
+url = "https://sourceforge.net/projects/openobex/rss?path=/"
+regex = 'obexftp-([0-9.]+)-Source\.tar\.gz'
