@@ -1,14 +1,13 @@
 pkgbase = pacdelta
 	pkgdesc = Fast, byte-exact pacman sync database updates over slow links
 	pkgver = 0.5.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/hjalves/pacdelta
 	arch = any
 	license = MIT
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-setuptools
-	makedepends = python-wheel
 	depends = python>=3.14
 	depends = curl
 	depends = gzip

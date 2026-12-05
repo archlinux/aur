@@ -2,14 +2,14 @@
 
 pkgname=pacdelta
 pkgver=0.5.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Fast, byte-exact pacman sync database updates over slow links"
 arch=('any')
 url="https://github.com/hjalves/pacdelta"
 license=('MIT')
 depends=('python>=3.14' 'curl' 'gzip')
 optdepends=('pacman-contrib: pacdelta-checkupdates')
-makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+makedepends=('python-build' 'python-installer' 'python-setuptools')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('78adfab0172ddd195ada5083443ff0e8487624a9d9a3a62de0b686d75af952d5')
 
