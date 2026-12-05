@@ -2,7 +2,7 @@
 # Packaging repository: https://github.com/JasonLandbridge/Arch-Linux-AUR-Packages-Updater/tree/main/recompia-bin
 
 pkgname=recompia-bin
-pkgver=0.23.0 # renovate: datasource=github-releases depName=Dittobyte/Recompia versioning=semver-coerced
+pkgver=0.23.1 # renovate: datasource=github-releases depName=Dittobyte/Recompia versioning=semver-coerced
 pkgrel=1
 pkgdesc="Pokopia recompilation launcher with multiplayer support (requires game files)"
 arch=('x86_64')
@@ -15,27 +15,27 @@ optdepends=('steam: install Proton Experimental to build shaders and run the gam
 provides=('recompia')
 conflicts=('recompia')
 options=('!strip' '!debug')
-source=("PokopiaRecomp-${pkgver}-linux-x64.tar.gz::${url}/releases/download/v${pkgver}/PokopiaRecomp-${pkgver}-linux-x64.tar.gz"
+source=("Recompia-${pkgver}-linux-x86_64.tar.gz::${url}/releases/download/v${pkgver}/Recompia-${pkgver}-linux-x86_64.tar.gz"
         'recompia'
         'recompia.desktop')
-sha256sums=('a3d29674b5bc7deff78771487ebda5aed0751375640ba4826c38d9424f349050'
+sha256sums=('8931d9f7e585dd831cf55a04f1b3eaf86e7d969069cbd4683062223c7504fee6'
             'daf607e9694adffb76a967c6863c4bc959a7bb274a59e9fbbeca2a1bb44f5806'
             '9e5e3c9c8cb09a8e65b35031c3c1ab91cee072871fe1e22fa8611defeec1dbb0')
 
 prepare() {
-  chmod +x "PokopiaRecomp-${pkgver}/PokopiaLauncher.AppImage"
-  "${srcdir}/PokopiaRecomp-${pkgver}/PokopiaLauncher.AppImage" --appimage-extract >/dev/null
+  chmod +x "Recompia-${pkgver}/PokopiaLauncher.AppImage"
+  "${srcdir}/Recompia-${pkgver}/PokopiaLauncher.AppImage" --appimage-extract >/dev/null
 }
 
 package() {
   install -dm755 "${pkgdir}/opt/recompia"
-  cp -r "${srcdir}/PokopiaRecomp-${pkgver}/." "${pkgdir}/opt/recompia/"
+  cp -r "${srcdir}/Recompia-${pkgver}/." "${pkgdir}/opt/recompia/"
   printf '%s\n' "${pkgver}-${pkgrel}" > "${pkgdir}/opt/recompia/.package-version"
   install -Dm755 "${srcdir}/recompia" "${pkgdir}/usr/bin/recompia"
   install -Dm644 "${srcdir}/recompia.desktop" "${pkgdir}/usr/share/applications/recompia.desktop"
   install -Dm644 "${srcdir}/squashfs-root/.DirIcon" "${pkgdir}/usr/share/icons/hicolor/128x128/apps/recompia.png"
-  install -Dm644 "${srcdir}/PokopiaRecomp-${pkgver}/LICENSE.txt" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
-  cp -r "${srcdir}/PokopiaRecomp-${pkgver}/licenses/." "${pkgdir}/usr/share/licenses/${pkgname}/"
-  install -Dm644 "${srcdir}/PokopiaRecomp-${pkgver}/assets/prompts/LICENSE-Kenney-InputPrompts.txt" \
+  install -Dm644 "${srcdir}/Recompia-${pkgver}/LICENSE.txt" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  cp -r "${srcdir}/Recompia-${pkgver}/licenses/." "${pkgdir}/usr/share/licenses/${pkgname}/"
+  install -Dm644 "${srcdir}/Recompia-${pkgver}/assets/prompts/LICENSE-Kenney-InputPrompts.txt" \
     "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE-Kenney-InputPrompts.txt"
 }
