@@ -154,7 +154,7 @@ build() {
         bundles+=(--bundle "${crate}/target/wasm32-wasip1/release/${wasm}"
             "${crate}/${wasm}.policy.toml" "/usr/lib/rosec/providers/${wasm}")
     done
-    python contrib/packaged-providers.py "${bundles[@]}" > "${srcdir}/packaged-providers.json"
+    cargo run --quiet --locked --target host-tuple -p rosec-tools --no-default-features --bin rosec-package-wasm -- manifest "${bundles[@]}" > "${srcdir}/packaged-providers.json"
     export ROSEC_PACKAGED_PROVIDERS="${srcdir}/packaged-providers.json"
     cargo build --release --locked --bin rosecd --bin rosec --bin rosec-prompt --bin rosec-pam-unlock
 
