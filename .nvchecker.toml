@@ -1,0 +1,4 @@
+[libva-vdpau-driver]
+source = "regex"
+url = "https://freedesktop.org/software/vaapi/releases/libva-vdpau-driver/"
+regex = 'libva-vdpau-driver-([0-9.]+)\.tar\.bz2'
