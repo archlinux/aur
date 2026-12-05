@@ -1,6 +1,6 @@
 pkgbase = carve-rs
 	pkgdesc = Rust parser and HTML renderer for the Carve markup language
-	pkgver = 0.1.13
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/markup-carve/carve-rs
 	arch = x86_64
@@ -8,8 +8,8 @@ pkgbase = carve-rs
 	makedepends = cargo
 	depends = glibc
 	depends = libgcc
-	source = https://github.com/markup-carve/carve-rs/archive/refs/tags/0.1.13/carve-rs-0.1.13.tar.gz
-	sha256sums = 19272eba168cc9664909ec2b7aed53d1e507066d91e063161dc9e32ec887a8b9
+	source = https://github.com/markup-carve/carve-rs/archive/refs/tags/0.2.0/carve-rs-0.2.0.tar.gz
+	sha256sums = 47ee6a0017f30c3c7921c7cc319142106ad1ef5de712be9efd90d6e5c5e50c50
 
 pkgname = carve-rs
 	depends = glibc
