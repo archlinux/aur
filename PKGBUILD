@@ -2,7 +2,7 @@
 
 pkgname=ouromail-git
 _pkgname=ouromail
-pkgver=0.14.0.r3630.gef803521
+pkgver=0.16.0.r5531.g92a7b70d
 pkgrel=1
 pkgdesc="OuroMail: mail, calendar, contacts and tasks (MailCraft with Ouro theme, offline proofing, and Outlook signature import — rolling ouromail/main)"
 arch=('x86_64')
@@ -39,12 +39,17 @@ pkgver() {
 
 prepare() {
   cd "${_pkgname}"
+  # rustup users build with stable; Arch's plain cargo ignores this.
+  export RUSTUP_TOOLCHAIN=stable
   export CARGO_HOME="${CARGO_HOME:-$srcdir/cargo-home}"
   cargo fetch --locked --target "$(rustc --print host-tuple)"
 }
 
 build() {
   cd "${_pkgname}"
+  export RUSTUP_TOOLCHAIN=stable
+  # Keep the build directory out of the binaries' embedded paths.
+  export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$srcdir=/usr/src/debug/$pkgname"
   export CARGO_HOME="${CARGO_HOME:-$srcdir/cargo-home}"
   export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$srcdir/target}"
   export CARGO_PROFILE_RELEASE_LTO=thin
@@ -68,4 +73,9 @@ package() {
       "assets/app-icon/hicolor/${dim}/apps/tech.moins.ouromail.png"
   done
   install -Dm0644 -t "${pkgdir}/usr/share/licenses/${pkgname}/" LICENSE-APACHE LICENSE-MIT
+  # Apache-2.0 NOTICE and the built-in en_US dictionary's copyright notice (SCOWL and the
+  # Ispell affix file), which upstream's own packages ship beside the binary since 0.16.0.
+  install -Dm0644 -t "${pkgdir}/usr/share/licenses/${pkgname}/" NOTICE
+  install -Dm0644 assets/dictionaries/en_US/README_en_US.txt \
+    "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE-en_US-dictionary.txt"
 }
