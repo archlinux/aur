@@ -1566,6 +1566,69 @@
         "separator": "---"
       },
       "is_active": true
+    },
+    {
+      "name": "OS RELEASE",
+      "retrieval_method": "BASH",
+      "retrieval_output": "REGX",
+      "target": "( . /etc/os-release; printf 'ID=%s\\nID_LIKE=%s\\nVERSION_ID=%s\\nCODENAME=%s\\n' \"$ID\" \"$ID_LIKE\" \"$VERSION_ID\" \"${UBUNTU_CODENAME:-$VERSION_CODENAME}\" ); printf 'RUNNING_KERNEL=%s\\n' \"$(uname -r)\"",
+      "fields": [
+        {
+          "name": "ID",
+          "order": 1,
+          "retrieval_value": "(?:^|\\n)ID=(.*)",
+          "override_target": false,
+          "new_target": null,
+          "retrieval_method": null,
+          "retrieval_output": null,
+          "options": {}
+        },
+        {
+          "name": "ID_LIKE",
+          "order": 2,
+          "retrieval_value": "(?:^|\\n)ID_LIKE=(.*)",
+          "override_target": false,
+          "new_target": null,
+          "retrieval_method": null,
+          "retrieval_output": null,
+          "options": {}
+        },
+        {
+          "name": "VERSION_ID",
+          "order": 3,
+          "retrieval_value": "(?:^|\\n)VERSION_ID=(.*)",
+          "override_target": false,
+          "new_target": null,
+          "retrieval_method": null,
+          "retrieval_output": null,
+          "options": {}
+        },
+        {
+          "name": "CODENAME",
+          "order": 4,
+          "retrieval_value": "(?:^|\\n)CODENAME=(.*)",
+          "override_target": false,
+          "new_target": null,
+          "retrieval_method": null,
+          "retrieval_output": null,
+          "options": {}
+        },
+        {
+          "name": "RUNNING_KERNEL",
+          "order": 5,
+          "retrieval_value": "(?:^|\\n)RUNNING_KERNEL=(.*)",
+          "override_target": false,
+          "new_target": null,
+          "retrieval_method": null,
+          "retrieval_output": null,
+          "options": {}
+        }
+      ],
+      "options": {
+        "multiple": false,
+        "separator": null
+      },
+      "is_active": true
     }
   ]
 }
