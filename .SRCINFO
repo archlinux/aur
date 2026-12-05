@@ -1,6 +1,6 @@
 pkgbase = universe
 	pkgdesc = Gamepad-first game launcher: a Rust core, a PySide6 UI, games inside gamescope
-	pkgver = 0.0.18
+	pkgver = 0.0.19
 	pkgrel = 1
 	url = https://github.com/ilyasturki/universe
 	arch = x86_64
@@ -21,8 +21,8 @@ pkgbase = universe
 	makedepends = scdoc
 	options = !lto
 	options = !debug
-	source = universe-0.0.18.tar.gz::https://github.com/ilyasturki/universe/archive/v0.0.18.tar.gz
-	sha256sums = 434219440d49fba7cd0368bcf2d3f0678b750b0934a5dec03398cc24d374aaea
+	source = universe-0.0.19.tar.gz::https://github.com/ilyasturki/universe/archive/v0.0.19.tar.gz
+	sha256sums = daeef41fe4ad741409e4cbb2088bdd916b65837bc7ce7777aa7b6acb734126b4
 
 pkgname = universe
 	depends = libgcc
@@ -66,6 +66,6 @@ pkgname = universe-desktop
 	depends = gtk4>=1:4.22
 	depends = hicolor-icon-theme
 	depends = libadwaita>=1:1.9
-	depends = universe=0.0.18
+	depends = universe=0.0.19
 	optdepends = gst-libav: recordings played in the app (H.264, HEVC)
 	optdepends = gst-plugins-bad: recordings played in the app (AV1, VA-API)
