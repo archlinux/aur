@@ -1,6 +1,6 @@
 # Maintainer: Professor Lee <https://github.com/professor-lee>
 pkgname=cnmplayer
-pkgver=0.7.5
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="A terminal-based Netease cloud music player with spectrum visualizer, lyrics support."
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ optdepends=(
 makedepends=('cargo' 'clang' 'cmake' 'pkgconf' 'git')
 options=(!lto)
 source=("https://github.com/professor-lee/CNMPlayer/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('4f4ea6392a287f061eb74e68a8facb5bfbcc9b31e621954438de402622c0fcfd')
+sha256sums=('9f212c07f0e2b8f65ec240e02092e25d1fb457b2ba100c723d4ab75291cb929a')
 
 prepare() {
   cd "CNMPlayer-${pkgver}"
