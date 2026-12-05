@@ -2,9 +2,9 @@
 # Builds from the release's prebuilt Exact tarball (the Exact app needs the
 # Exact toolchain, so it is not compiled here).
 pkgname=regina-app
-pkgver=0.1.39
+pkgver=0.1.40
 pkgrel=1
-pkgdesc="Regina desktop terminal for herdr-core hosts (Exact build; replaces the herdr-app GPUI app, which is no longer packaged)"
+pkgdesc="Regina desktop terminal for regina-core hosts (Exact build)"
 arch=('x86_64')
 url="https://github.com/patcito/regina"
 license=('Apache-2.0')
@@ -18,23 +18,22 @@ depends=(
 optdepends=(
   'wl-clipboard: system clipboard copy and paste in the terminal'
   'vulkan-swrast: software Vulkan for machines without a GPU driver'
-  'regina-core: local persistent terminal daemon (herdr-core / rgn)'
+  'regina-core: local persistent terminal daemon (regina-core / rgn)'
 )
-provides=('herdr-app')
-conflicts=('herdr-app' 'regina-app-bin')
+conflicts=('regina-app-bin')
 options=('!strip' '!debug')
 source=(
-  "regina-exact-linux-x86_64.tar.gz::https://github.com/patcito/regina/releases/download/v0.1.39/regina-exact-linux-x86_64.tar.gz"
+  "regina-exact-linux-x86_64.tar.gz::https://github.com/patcito/regina/releases/download/v0.1.40/regina-exact-linux-x86_64.tar.gz"
   "regina.desktop"
 )
 sha256sums=(
-  '85860e3fb40e2389dfb5633355a245644b485e4590b25bca318252b7b8583298'
+  '69635917d3e1c68a057722bb78455dd528fbe97404105764e42717943424fcbc'
   '34f4fd9a63bf66de42c79030efd8a02938a839b62e388cf39c2531eb865f1bfc'
 )
 noextract=("regina-exact-linux-x86_64.tar.gz")
 
 package() {
-  # Regina's desktop app is the Exact build (the old herdr-app GPUI app is gone).
+  # Regina's desktop app is the Exact build.
   # The release tarball has one top folder, regina-exact-linux-<sha8>.
   bsdtar -xf "${srcdir}/regina-exact-linux-x86_64.tar.gz" -C "${srcdir}" --strip-components=1
   cd "${srcdir}"
@@ -49,8 +48,6 @@ package() {
   ln -s /usr/lib/regina-app/regina "${pkgdir}/usr/bin/regina"
   # The command line (regina-app do, ls, commands, status, check) is its own binary.
   install -Dm755 bin/regina-app "${pkgdir}/usr/bin/regina-app"
-  # The name the GPUI app installed under, so old scripts keep working.
-  ln -s regina "${pkgdir}/usr/bin/herdr-app"
   install -Dm644 share/icons/hicolor/1024x1024/apps/com.patcito.regina.png \
     "${pkgdir}/usr/share/icons/hicolor/1024x1024/apps/regina.png"
   install -Dm644 "${srcdir}/regina.desktop" "${pkgdir}/usr/share/applications/regina.desktop"
