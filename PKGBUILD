@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=croft-bin
-pkgver=0.2.182
+pkgver=0.2.232
 pkgrel=1
 pkgdesc="VS Code-style terminal UI editor"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/croft-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/croft-aarch64-unknown-linux-musl.tar.gz")
-sha256sums_x86_64=('f649f2a479288fd86c30eddeb8af68e040e8f06463763e6070b34931ba2126b2')
-sha256sums_aarch64=('62c4d469a85cec38731a96b1bfa609c7159561c3dfd655cdc992355acbea2fe1')
+sha256sums_x86_64=('2ef9ad75824e2c45a72a7913499712dd6ddc7cc68be1506bec3ed0bc24906278')
+sha256sums_aarch64=('1daaac2b5935fd190924871c94a637b018dc318aadc9b79571555d0c0d6b4a4a')
 
 package() {
   local _dir
