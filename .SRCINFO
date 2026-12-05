@@ -1,6 +1,6 @@
 pkgbase = tether-git
 	pkgdesc = Bridge an iPhone to the Linux desktop: clipboard, files, messages, and notifications
-	pkgver = 0.3.8
+	pkgver = 0.3.9
 	pkgrel = 1
 	url = https://github.com/zackb/tether
 	install = tether.install
