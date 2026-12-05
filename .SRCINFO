@@ -1,0 +1,22 @@
+pkgbase = uwctl
+	pkgdesc = Keyboard lighting, fan curves and power modes for Uniwill/Tongfang gaming laptops
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/reiyua/UWCTL
+	install = uwctl.install
+	arch = any
+	license = GPL-2.0-or-later
+	checkdepends = python-pytest
+	makedepends = make
+	depends = python
+	depends = python-gobject
+	depends = gtk4
+	depends = libadwaita
+	depends = systemd
+	optdepends = acpi_call: EC access with the stock linux kernel
+	optdepends = acpi_call-lts: EC access with linux-lts
+	optdepends = acpi_call-dkms: EC access with any other kernel (needs matching headers)
+	source = https://github.com/reiyua/UWCTL/releases/download/v0.2.0/uwctl-0.2.0.tar.gz
+	sha256sums = 051cb787f021255c27e1c5fa98a9841bfb3f4bb5d94a1de25add7ca48d777a40
+
+pkgname = uwctl
