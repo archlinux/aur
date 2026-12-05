@@ -1,3 +1,4 @@
+# Maintainer: n0yd <deehark87@gmail.com>
 pkgname=jsrf-launcher-bin
 pkgver=v3k
 pkgrel=1
