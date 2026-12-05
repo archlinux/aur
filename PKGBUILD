@@ -7,7 +7,7 @@
 # shellcheck disable=SC2034,SC2154
 
 pkgname=kapp
-pkgver=0.66.2
+pkgver=0.66.3
 pkgrel=1
 pkgdesc='kapp is a simple deployment tool focused on the concept of "Kubernetes application" — a set of resources with the same label'
 url='https://carvel.dev/kapp'
@@ -16,7 +16,7 @@ license=(apache-2.0)
 install=''
 makedepends=(bash go)
 provides=(kapp)
-source=(kapp-0.66.2::https://github.com/carvel-dev/kapp/archive/v0.66.2.tar.gz)
+source=(kapp-0.66.3::https://github.com/carvel-dev/kapp/archive/v0.66.3.tar.gz)
 build () 
 { 
     set -eo pipefail;
@@ -42,4 +42,4 @@ package ()
     ./$BIN completion fish | install -Dm644 /dev/stdin "$pkgdir/usr/share/fish/vendor_completions.d/$BIN.fish";
     ./$BIN completion zsh | install -Dm644 /dev/stdin "$pkgdir/usr/share/zsh/site-functions/_$BIN"
 }
-sha256sums=('8983b3f80312e65b97d909d426fea1536666e1012e174df0d83be114d59c01c7')
+sha256sums=('f32d4564a3b0c6c52626b86370fcebfc2277b0c30eb3769d98af1ecd72336752')
