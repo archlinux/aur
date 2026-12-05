@@ -1,0 +1,4 @@
+[t1lib]
+source = "regex"
+url = "https://www.ibiblio.org/pub/Linux/libs/graphics/"
+regex = 't1lib-([0-9.]+)\.tar\.gz'
