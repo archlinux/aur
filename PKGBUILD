@@ -1,9 +1,9 @@
 # Maintainer: Mikko Tuomikoski <me AT snoozyman DOT eu>
 
 pkgname=kastio
-pkgver=0.1.2
+pkgver=0.2.0
 pkgrel=1
-pkgdesc="Cast the desktop screen and sound to an LG webOS TV, and receive casts from an Android phone"
+pkgdesc="Cast the desktop screen and sound to an LG webOS TV or a USB iPad, and receive casts from an Android phone"
 arch=('x86_64')
 url="https://github.com/Snoozyman/kastio"
 license=('GPL-3.0-or-later' 'MIT OR Apache-2.0')
@@ -26,10 +26,12 @@ optdepends=(
   'xdg-desktop-portal-wlr: screen sharing on wlroots compositors'
   'libva-mesa-driver: hardware video encoding on AMD'
   'intel-media-driver: hardware video encoding on Intel'
+  'libimobiledevice: cast to an iPad over USB (with the sideloaded receiver)'
+  'usbmuxd: cast to an iPad over USB (with the sideloaded receiver)'
 )
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('0123bb9efd79e569e7312dbac081118029aaa01563c28d22f2258ff65c86ca99')
+sha256sums=('6f619e409999198b8d86be7f737c77fa17e46645f3c1ea973fefd6e34d5057ba')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
