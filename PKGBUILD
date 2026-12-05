@@ -1,7 +1,7 @@
 # Maintainer: theorangeguo
 # Packaging Repo: https://github.com/theorangeguo/aur-packages/tree/main/packages/dumate-bin
 pkgname=dumate-bin
-pkgver=1.0.100
+pkgver=1.0.101
 pkgrel=1
 pkgdesc=Baidu\ DuMate\ desktop\ AI\ client
 arch=(x86_64 )
@@ -17,8 +17,8 @@ conflicts=(dumate qianfan-desktop-app )
 validpgpkeys=()
 install=dumate-bin.install
 source=()
-sha256sums_x86_64=('e8f912a0f279bac7b64c18b49d5ef6c8e3838f6dc10ca43f9a594d6a87af9b1b')
-source_x86_64=(dumate-bin-1.0.100-x86_64.deb::https://dumate-app-public.cdn.bcebos.com/release-info/linux-artifacts/Dumate-linux-amd64-latest.deb )
+sha256sums_x86_64=('ff5495446a3080a34eaf04322158a0000a5e50e6966cfced4fab51ed8367b66c')
+source_x86_64=(dumate-bin-1.0.101-x86_64.deb::https://dumate-app-public.cdn.bcebos.com/release-info/linux-artifacts/Dumate-linux-amd64-latest.deb )
 
 _deb_relocate_usr_local=false
 _install_bin_path=/usr/bin/dumate
@@ -32,7 +32,7 @@ _license_files=()
 prepare() {
     local _deb_source_file
     case "$CARCH" in
-        x86_64) _deb_source_file=dumate-bin-1.0.100-x86_64.deb ;;
+        x86_64) _deb_source_file=dumate-bin-1.0.101-x86_64.deb ;;
         *)
             echo "Unsupported architecture: $CARCH" >&2
             return 1
