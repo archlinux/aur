@@ -1,0 +1,29 @@
+pkgbase = cargo-fframes-git
+	pkgdesc = Project generator for the fframes video rendering framework
+	pkgver = 1.4.2.r2.g779928a
+	pkgrel = 1
+	url = https://github.com/dmtrKovalenko/fframes
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	makedepends = git
+	depends = glibc
+	depends = libgcc
+	optdepends = cargo: build and render generated fframes projects
+	optdepends = ffmpeg: ffprobe and media tooling
+	optdepends = x264: H.264 video encoding
+	optdepends = x265: H.265 video encoding
+	optdepends = opus: Opus audio encoding
+	optdepends = nasm: x86 assembly for building FFmpeg from source
+	optdepends = yasm: x86 assembly for building FFmpeg from source
+	optdepends = ninja: building Skia from source
+	optdepends = clang: bindgen for FFmpeg and Skia bindings
+	optdepends = vulkan-icd-loader: Skia Vulkan GPU rendering and native preview
+	provides = cargo-fframes=1.4.2.r2.g779928a
+	conflicts = cargo-fframes
+	options = !lto
+	source = fframes::git+https://github.com/dmtrKovalenko/fframes.git#branch=main
+	sha256sums = SKIP
+
+pkgname = cargo-fframes-git
