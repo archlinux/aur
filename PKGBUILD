@@ -2,7 +2,7 @@
 
 _pkgname=rune-player
 pkgname=$_pkgname-git
-pkgver=2.0.0.alpha.16.r1.gc62c1df
+pkgver=2.0.0.alpha.20.r12.gf2b5f0f
 pkgrel=1
 pkgdesc='The player that blends classic design with modern technology'
 arch=('x86_64' 'aarch64')
@@ -54,10 +54,10 @@ conflicts=("$_pkgname")
 options=(!lto !strip !debug)
 
 # Flutter SDK version used for the build. pubspec.lock currently requires
-# Flutter >= 3.38.0; upstream CI builds with 3.47.4, so pin the same version.
-_flutter_version=3.47.4
+# Flutter >= 3.50.0; pin the current stable release.
+_flutter_version=3.50.2
 # rinf_cli has to match the `rinf` crate version in Cargo.lock.
-_rinf_version=8.7.1
+_rinf_version=8.11.0
 # Change this to your fork if you want to build your own tree.
 _repo='https://github.com/Losses/rune.git'
 
@@ -126,7 +126,11 @@ build() {
 	export CFLAGS="${CFLAGS:-} -fPIC"
 	export CXXFLAGS="${CXXFLAGS:-} -fPIC"
 
-	fvm flutter --no-version-check pub get
+	# `flutter pub get` can fail in its l10n step right after the package graph
+	# is regenerated (e.g. "dependencies for ... missing"). Retry once instead
+	# of aborting the whole build.
+	fvm flutter --no-version-check pub get ||
+		fvm flutter --no-version-check pub get
 	# Generates lib/bindings (gitignored) from the Rust message definitions.
 	rinf gen
 	fvm flutter --no-version-check build linux --release --no-pub

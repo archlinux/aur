@@ -1,6 +1,6 @@
 pkgbase = rune-player-git
 	pkgdesc = The player that blends classic design with modern technology
-	pkgver = 2.0.0.alpha.16.r1.gc62c1df
+	pkgver = 2.0.0.alpha.20.r12.gf2b5f0f
 	pkgrel = 1
 	url = https://github.com/Losses/rune
 	arch = x86_64
