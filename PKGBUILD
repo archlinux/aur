@@ -12,23 +12,13 @@ depends=('gtkmm-4.0' 'opencv' 'yaml-cpp' 'libzip' 'ffmpeg' 'freetype2'
          'glibmm-2.68' 'libsigc++-3.0' 'gcc-libs' 'glibc')
 # Arch's OpenCV CMake config references the VTK and HDF5 targets, so
 # find_package(OpenCV) fails without them at build time.
-makedepends=('cmake' 'ninja' 'git' 'vtk' 'hdf5')
+# Hekate, the command-line parser, is header-only: needed to build,
+# not to run. It comes from the AUR (hekate or hekate-git).
+makedepends=('cmake' 'ninja' 'git' 'vtk' 'hdf5' 'hekate>=0.3')
 provides=("$_pkgname")
 conflicts=("$_pkgname")
-# Hekate, the command-line parser, is a git submodule; makepkg
-# fetches it as a source of its own, and prepare() points the
-# submodule at that copy.
-source=("$_pkgname::git+https://github.com/flajann2/slit-scan-cpp.git"
-        "hekate::git+https://github.com/flajann2/hekate.git")
-sha256sums=('SKIP'
-            'SKIP')
-
-prepare() {
-  cd "$_pkgname"
-  git submodule init
-  git config submodule.third_party/hekate.url "$srcdir/hekate"
-  git -c protocol.file.allow=always submodule update
-}
+source=("$_pkgname::git+https://github.com/flajann2/slit-scan-cpp.git")
+sha256sums=('SKIP')
 
 pkgver() {
   cd "$_pkgname"
@@ -45,7 +35,8 @@ build() {
     -DCMAKE_BUILD_TYPE=None \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DENABLE_PLAYGROUND=OFF \
-    -DSLITSCAN_REGENERATE_UI=OFF
+    -DSLITSCAN_REGENERATE_UI=OFF \
+    -DSLITSCAN_HEKATE=SYSTEM
   cmake --build build
 }
 
