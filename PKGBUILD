@@ -13,13 +13,15 @@ pkgname=miyu-agent-desktop
 _version=2026.11.0-rc.11
 _web=2026.11.0-rc.11
 pkgver=2026.11.0rc11
-pkgrel=1
+pkgrel=2
 pkgdesc="An agent harness that's user-friendly, RAM-efficient, good-looking and extensible."
 arch=('x86_64' 'aarch64')
 url='https://github.com/miyu-agent/miyu'
 license=('AGPL-3.0-or-later')
 depends=('gtk3' 'cairo' 'gdk-pixbuf2' 'glib2' 'glibc' 'gcc-libs')
-provides=("miyu-core=${pkgver}" "miyu-webui=${pkgver}" "miyu-applet=${pkgver}")
+# 过渡（issue #81）：rc.6 到 rc.10 的 miyu-tui、miyu-agent 要求核心「等于」那一版，paru 一个个升时先装新核心会被已装的旧包拦住。
+# 这里另外声明自己也满足那几个确切的旧版本，旧包在升级途中照样满足；rc.11 起依赖都是 >=，正式版发出以后删掉这几项。
+provides=("miyu-core=${pkgver}" "miyu-webui=${pkgver}" "miyu-applet=${pkgver}" 'miyu-core=2026.11.0rc6' 'miyu-core=2026.11.0rc7' 'miyu-core=2026.11.0rc8' 'miyu-core=2026.11.0rc9' 'miyu-core=2026.11.0rc10')
 conflicts=('miyu<2026' 'miyu-core' 'miyu-webui' 'miyu-applet')
 replaces=('miyu-core' 'miyu-webui' 'miyu-applet')
 options=('!strip' '!debug')

@@ -1,7 +1,7 @@
 pkgbase = miyu-agent-desktop
 	pkgdesc = An agent harness that's user-friendly, RAM-efficient, good-looking and extensible.
 	pkgver = 2026.11.0rc11
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/miyu-agent/miyu
 	arch = x86_64
 	arch = aarch64
@@ -15,6 +15,11 @@ pkgbase = miyu-agent-desktop
 	provides = miyu-core=2026.11.0rc11
 	provides = miyu-webui=2026.11.0rc11
 	provides = miyu-applet=2026.11.0rc11
+	provides = miyu-core=2026.11.0rc6
+	provides = miyu-core=2026.11.0rc7
+	provides = miyu-core=2026.11.0rc8
+	provides = miyu-core=2026.11.0rc9
+	provides = miyu-core=2026.11.0rc10
 	conflicts = miyu<2026
 	conflicts = miyu-core
 	conflicts = miyu-webui
