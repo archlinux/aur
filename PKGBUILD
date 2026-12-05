@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=wordcraft
-pkgver=0.19.1
+pkgver=0.20.1
 pkgrel=1
 url="https://getartcraft.com/apps/$pkgname"
 _url="https://github.com/storytold/$pkgname"
@@ -9,12 +9,14 @@ pkgdesc='vibe coded clean-room reimplementation of Microsoft Word'
 arch=(x86_64)
 license=(MIT Apache-2.0)
 depends=(glibc # libc.so libm.so
+         harfbuzz
          hicolor-icon-theme
          libgcc)
-makedepends=(cargo)
+makedepends=(cargo
+             lld)
 _archive="$pkgname-$pkgver"
 source=("$_url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('0803595a9a6cf24f13891558c4b5f83232beb2c230d7a3174379b04fcef520bf')
+sha256sums=('591acb9da7bda62b7f1027d2489676c7244a677371da760581b861ecf57cc143')
 
 _srcenv() {
 	cd "$_archive"
@@ -29,6 +31,8 @@ _srcenv() {
 	fi
 	export CARGO_PROFILE_RELEASE_OPT_LEVEL=3
 	CFLAGS+=' -fno-lto'
+	CXXFLAGS+=' -fno-lto'
+	export RUSTFLAGS="${RUSTFLAGS} -C link-arg=-lharfbuzz-subset"
 	export CARGO_TARGET_DIR=target
 	export RUSTUP_TOOLCHAIN=stable
 }
