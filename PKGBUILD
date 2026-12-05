@@ -2,7 +2,7 @@
 # Installs the prebuilt beacon binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-beacon-bin
 _app=beacon
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="A fast keyboard launcher: apps, calculator, system commands and Claude, with Rosé Pine themes (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('soroi-beacon')
 conflicts=('soroi-beacon' 'beacon')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('cb325da64c76a05803f9cd32ad26d0a0d436ac558693a908798c1ea1bb74748e')
+sha256sums_x86_64=('b698c467aae98d3067b808d87a37a4ac3eb7b7b726dfbc883d92f25ee0d4ce4b')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
