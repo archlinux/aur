@@ -35,6 +35,7 @@ makedepends=(
     'pam'
 )
 optdepends=(
+    'libfido2: unlock vaults and offline snapshots with a USB security key'
     'fuse3: SSH key FUSE filesystem at $XDG_RUNTIME_DIR/rosec/ssh'
     'openssh: SSH agent support'
     'libnotify: desktop notifications on lock/unlock'

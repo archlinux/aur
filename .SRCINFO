@@ -17,6 +17,7 @@ pkgbase = rosec-git
 	makedepends = pam
 	depends = dbus
 	depends = pam
+	optdepends = libfido2: unlock vaults and offline snapshots with a USB security key
 	optdepends = fuse3: SSH key FUSE filesystem at $XDG_RUNTIME_DIR/rosec/ssh
 	optdepends = openssh: SSH agent support
 	optdepends = libnotify: desktop notifications on lock/unlock
