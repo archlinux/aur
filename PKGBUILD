@@ -1,7 +1,7 @@
 # Maintainer: Adiker (https://aur.archlinux.org/account/Adiker)
 # Repackage the complete, prebuilt GitHub release; no local compilation.
 pkgname=epic-games-launcher-proton-bin
-pkgver=0.128.0
+pkgver=0.129.0
 pkgrel=1
 # GitHub release revision is independent of AUR packaging-only revisions.
 _release=1
@@ -23,7 +23,7 @@ options=('!strip' '!debug')
 _archive="egl-arch-release-${pkgver}-${_release}-${CARCH}.tar.zst"
 source=("${_archive}::https://github.com/Adiker/egl-arch/releases/download/v${pkgver}-${_release}/${pkgname}-${pkgver}-${_release}-${CARCH}.pkg.tar.zst")
 noextract=("${_archive}")
-sha256sums=('6d31c0503bc956f96fe5953bec5d746d33219884a2731d88ab81cc3890b07d73')
+sha256sums=('14536fa064d5a5abc10d0d1badcf727fefd75976615e3b33173290ccd26f7e91')
 
 package() {
   # Copy only the payload; makepkg generates fresh package metadata itself.
