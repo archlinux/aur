@@ -3,7 +3,7 @@
 
 _app_name=grist-desktop
 pkgname="${_app_name}-bin"
-pkgver=0.3.17
+pkgver=0.3.18
 pkgrel=1
 pkgdesc="Desktop Grist, packaged with Electron. Grist is a modern relational spreadsheet. It combines the flexibility of a spreadsheet with the robustness of a database."
 arch=('x86_64')
@@ -20,7 +20,7 @@ source=("${pkgname}-${pkgver}.AppImage::https://github.com/gristlabs/${_app_name
         "grist128.png"
         "grist192.png"
         "grist512.png")
-sha512sums=('f0bbf9a097cb779bc1dc92f4bf4276b20e8d690b5970206cd5839aeb6d901ace21eb8ade1e2ec9c635e767dd961718279a8de5dfef7fdcbac5932bcf5264b04d'
+sha512sums=('0f6a907aba1c52acd4688c8aff550eca1493528412cec49fab0fb48ab181f58f937f9f92319af7bcab4839d09d8ee57ae0e9019633e0309846d7ce702c72bcab'
             '9ba082a4d41a7aba98f9fd62a6960142f48d1c4793035b5bd013604420d49f926e17b6931d4caf8a34a97be151cbbf0a781bf1341311352516e61d17b5027e16'
             'cadb1529099f5e3d7d4c5236fcb18a8ffe8eeb0f3045b50fa321789c262d8e4edd6b8db56b899e8327350020b5ccd703b709172290f04544e7dfdc697784d37b'
             'd90b965e4426d04e6df6fb8374a66f9b8c30b8429ed0dbbf1a366403d1fe8be872e08e9ccdfff07b0c633df2218e83c86b93fb53ab4f4157540ca31c9a092e00'
