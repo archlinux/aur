@@ -1,6 +1,6 @@
 # Maintainer: Nota maintainers <https://github.com/lqy306>
 pkgname=nota-md-bin
-pkgver=0.20.0unstable
+pkgver=0.20.1unstable
 pkgrel=1
 pkgdesc='Local-first WYSIWYG Markdown editor with Lua extensions'
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ provides=('nota-md')
 conflicts=('nota' 'nota-md' 'nota-md-git')
 options=('!debug' '!strip')
 
-_upstream_version='0.20.0-unstable'
-_tag='v0.20.0-unstable'
+_upstream_version='0.20.1-unstable'
+_tag='v0.20.1-unstable'
 
 source_x86_64=(
   "Nota_${_upstream_version}_amd64.deb::${url}/releases/download/${_tag}/Nota_${_upstream_version}_amd64.deb"
@@ -28,11 +28,11 @@ source_aarch64=(
   "LICENSE-${pkgver}::${url}/raw/${_tag}/LICENSE"
 )
 sha256sums_x86_64=(
-  'e9dd538ec1ebc608f42da9c6942e2461a5eff071a6e333971b1417f4df62f843'
+  '19c75b35ad51967e88cc2519aa0952ddd1c54eb9ae2dddc860649790ac9da0c0'
   '8a01e6bf5a0bd106681bb238420eb73b410d3470525636619f0b3b7f1a86e04f'
 )
 sha256sums_aarch64=(
-  '6437d0266f17e851a8df6a43c987403f18639f79a036a5f9bce99f9a0519c8cb'
+  'd581c07dd73756cc15b8ab114cb409c6b05a0d7f14d895fd81d08ee1ce2f613f'
   '8a01e6bf5a0bd106681bb238420eb73b410d3470525636619f0b3b7f1a86e04f'
 )
 

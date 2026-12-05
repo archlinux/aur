@@ -1,6 +1,6 @@
 pkgbase = nota-md-bin
 	pkgdesc = Local-first WYSIWYG Markdown editor with Lua extensions
-	pkgver = 0.20.0unstable
+	pkgver = 0.20.1unstable
 	pkgrel = 1
 	url = https://github.com/Nota-MD/Nota
 	arch = x86_64
@@ -16,13 +16,13 @@ pkgbase = nota-md-bin
 	conflicts = nota-md-git
 	options = !debug
 	options = !strip
-	source_x86_64 = Nota_0.20.0-unstable_amd64.deb::https://github.com/Nota-MD/Nota/releases/download/v0.20.0-unstable/Nota_0.20.0-unstable_amd64.deb
-	source_x86_64 = LICENSE-0.20.0unstable::https://github.com/Nota-MD/Nota/raw/v0.20.0-unstable/LICENSE
-	sha256sums_x86_64 = e9dd538ec1ebc608f42da9c6942e2461a5eff071a6e333971b1417f4df62f843
+	source_x86_64 = Nota_0.20.1-unstable_amd64.deb::https://github.com/Nota-MD/Nota/releases/download/v0.20.1-unstable/Nota_0.20.1-unstable_amd64.deb
+	source_x86_64 = LICENSE-0.20.1unstable::https://github.com/Nota-MD/Nota/raw/v0.20.1-unstable/LICENSE
+	sha256sums_x86_64 = 19c75b35ad51967e88cc2519aa0952ddd1c54eb9ae2dddc860649790ac9da0c0
 	sha256sums_x86_64 = 8a01e6bf5a0bd106681bb238420eb73b410d3470525636619f0b3b7f1a86e04f
-	source_aarch64 = Nota_0.20.0-unstable_arm64.deb::https://github.com/Nota-MD/Nota/releases/download/v0.20.0-unstable/Nota_0.20.0-unstable_arm64.deb
-	source_aarch64 = LICENSE-0.20.0unstable::https://github.com/Nota-MD/Nota/raw/v0.20.0-unstable/LICENSE
-	sha256sums_aarch64 = 6437d0266f17e851a8df6a43c987403f18639f79a036a5f9bce99f9a0519c8cb
+	source_aarch64 = Nota_0.20.1-unstable_arm64.deb::https://github.com/Nota-MD/Nota/releases/download/v0.20.1-unstable/Nota_0.20.1-unstable_arm64.deb
+	source_aarch64 = LICENSE-0.20.1unstable::https://github.com/Nota-MD/Nota/raw/v0.20.1-unstable/LICENSE
+	sha256sums_aarch64 = d581c07dd73756cc15b8ab114cb409c6b05a0d7f14d895fd81d08ee1ce2f613f
 	sha256sums_aarch64 = 8a01e6bf5a0bd106681bb238420eb73b410d3470525636619f0b3b7f1a86e04f
 
 pkgname = nota-md-bin
