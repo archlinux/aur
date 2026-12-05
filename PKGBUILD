@@ -9,7 +9,7 @@ pkgdesc="Intellivision Emulator and SDK"
 arch=('x86_64')
 url="http://spatula-city.org/~im14u2c/intv/"
 license=('GPL')
-depends=('gcc-libs' 'sdl' 'unix2dos')
+depends=('gcc-libs' 'sdl' 'dos2unix')
 provides=('jzintv')
 source=(http://spatula-city.org/~im14u2c/intv/dl/jzintv-${pkgver}-src.zip
         jzintv-20200712-termios.patch)
