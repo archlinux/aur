@@ -1,6 +1,6 @@
 # Maintainer: Zachary Fogg <me@zfo.gg>
 pkgname=ascii-chat
-pkgver=0.16.30
+pkgver=0.16.114
 pkgrel=1
 pkgdesc="Video chat in your terminal"
 arch=('x86_64' 'aarch64')
@@ -22,9 +22,9 @@ source_x86_64=("$pkgname-$pkgver-Linux-amd64.tar.gz::https://github.com/zfogg/$p
                "$pkgname-$pkgver-Linux-amd64.tar.gz.asc::https://github.com/zfogg/$pkgname/releases/download/v$pkgver/$pkgname-$pkgver-Linux-amd64.tar.gz.asc")
 source_aarch64=("$pkgname-$pkgver-Linux-arm64.tar.gz::https://github.com/zfogg/$pkgname/releases/download/v$pkgver/$pkgname-$pkgver-Linux-arm64.tar.gz"
                 "$pkgname-$pkgver-Linux-arm64.tar.gz.asc::https://github.com/zfogg/$pkgname/releases/download/v$pkgver/$pkgname-$pkgver-Linux-arm64.tar.gz.asc")
-sha256sums_x86_64=('72a647a3b0dd6d6ab68a23268085ca4c672799dc8f97b92388f1c5b2f6703e14'
+sha256sums_x86_64=('f6c5d2c926c0c6bb8833b0278a078c148add52ec761a65bb8fc901639fe0498e'
                    'SKIP')
-sha256sums_aarch64=('5f4a8e7ae4617bcb4ed8eedea38987965b695651fbca22e8191cf219939186bf'
+sha256sums_aarch64=('e832aa1760055b1123287885e5833cb6cf6df7e82d9a67a26620e83921b66237'
                     'SKIP')
 
 package() {
