@@ -1,4 +1,4 @@
-# Maintainer: n0yd <deehark87@gmail.com>
+# Maintainer: n0yd <deehark87 at gmail dot com>
 pkgname=ngbrecomp-bin
 pkgver=1.1.0
 pkgrel=1
