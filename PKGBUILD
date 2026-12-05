@@ -2,7 +2,7 @@
 # Contributor: Konsonanz <maximilian.lehmann@protonmail.com>
 pkgname=gpgfrontend
 _app_id="com.bktus.$pkgname"
-pkgver=2.2.5
+pkgver=2.2.6
 pkgrel=1
 pkgdesc="A modern OpenPGP tool with a unique dual-engine core"
 arch=('x86_64')
@@ -40,7 +40,7 @@ source=("git+https://github.com/saturneric/GpgFrontend#tag=v$pkgver"
         'git+https://github.com/corrosion-rs/corrosion.git'
         'git+https://github.com/lua/lua.git'
         'git+https://git.bktus.com/gpgfrontend/vmime.git')
-sha256sums=('c42bf0a2f10dd14b611ccba58ef87b30196533133026e158a9600d8c36481b09'
+sha256sums=('5bdc60cf0aec830ba7917bdf8494df1db8db78efc58736e715abdbe612248d97'
             'SKIP'
             'SKIP'
             'SKIP'
@@ -69,7 +69,7 @@ prepare() {
   popd
 
   export RUSTUP_TOOLCHAIN=stable
-  cargo fetch --manifest-path rust/Cargo.toml --target host-tuple
+  cargo fetch --manifest-path rust/Cargo.toml --locked --target host-tuple
 
   # Correct StartupWMClass
   desktop-file-edit --set-key=StartupWMClass --set-value="$pkgname" \
@@ -88,10 +88,11 @@ build() {
     -W no-author
     -D CMAKE_BUILD_TYPE='RelWithDebInfo'
     -D CMAKE_INSTALL_PREFIX='/usr'
-    -D GPGFRONTEND_BUILD_MODE='release'
-    -D GPGFRONTEND_BUILD_STABLE='ON'
+    -D GPGFRONTEND_VERSION_OVERRIDE="$pkgver"
     -D GPGFRONTEND_BUILD_APP_FOR_PACKAGE='ON'
     -D GPGFRONTEND_BUILD_STRIP_RPATH='ON'
+    -D GPGFRONTEND_BUILD_MODE='release'
+    -D GPGFRONTEND_BUILD_FLAVOR='installed'
     -D GPGFRONTEND_LINK_GPGME_INTO_CORE='OFF'
   )
   cmake "${cmake_options[@]}"
