@@ -1,7 +1,7 @@
 # Maintainer: xpufx <github@xpufx.com>
 pkgname="paseo-desktop-bin-edge"
-pkgver=0.19.1
-_deb_sha='37240e78f15aa8dca01ad75763c3210a10c3538b3b94adf0ffe3a12a0cc9d29b'
+pkgver=0.19.2
+_deb_sha='2862ae412914772be985748746f72c0d231fbd85ef55f55d4942f96d7f4b2add'
 pkgrel=2
 # Publish targets: aur + Arch release + Debian release (opt-in per format).
 _publish_targets="aur github-arch github-deb"
