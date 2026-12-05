@@ -1,12 +1,12 @@
 # Maintainer: Anysets <anysets@qq.com>
 pkgname=spark-store
 pkgver=5.3.6
-pkgrel=2
+pkgrel=3
 pkgdesc="A community powered app store."
 arch=('x86_64' 'aarch64')
 url="https://www.spark-app.store/"
 license=('GPL3')
-_dpkgver=5.3.5
+_dpkgver=5.3.6
 depends=(
     'nss'
     'libxss'
@@ -35,8 +35,8 @@ source_x86_64=("https://www.gitlink.org.cn/shenmo7192/spark-store/releases/downl
 # source_aarch64=("https://gitee.com/spark-store-project/spark-store/releases/download/${pkgver}/spark-store_${pkgver}_arm64.deb")
 source_aarch64=("https://www.gitlink.org.cn/shenmo7192/spark-store/releases/download/${_dpkgver}/spark-store_${_dpkgver}_arm64.deb")
 
-sha256sums_x86_64=('826e1b9a802a640e39e3b04b35ed389cf7cf9edb21c926036ba7cd0558a8e338')
-sha256sums_aarch64=('6f0028cc267d22d41217a412ffd4e07adcf908ed5a5df803ba3bd1221fa154a3')
+sha256sums_x86_64=('44b1f755ab189930b3ac46b1ac4cc778ad0b92fc4e1ef0ef8058df7a53ab72d9')
+sha256sums_aarch64=('00ea0647db301721f8a46b8279a7c2eab4dc7a5099c381a18d95c8234a96acc8')
 package() {
     bsdtar -xf data.tar.xz -C "${pkgdir}/"
     rm -rf "${pkgdir}/lib"
