@@ -42,7 +42,7 @@ makedepends=(
 checkdepends=(
   'inetutils'     'xmlstarlet'
 
-  'python-nose'   'python-pycodestyle'   'python-pylint'   'python-saml'   'python-xmlsec'
+  'python-pycodestyle'   'python-pylint'   'python-saml'   'python-xmlsec'
 )
 
 # Despite the upstream suggesting that LTO is now possible, I still am unable

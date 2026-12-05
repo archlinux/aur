@@ -9,7 +9,6 @@ pkgbase = ceph
 	license = LGPL-3.0-or-later
 	checkdepends = inetutils
 	checkdepends = xmlstarlet
-	checkdepends = python-nose
 	checkdepends = python-pycodestyle
 	checkdepends = python-pylint
 	checkdepends = python-saml
