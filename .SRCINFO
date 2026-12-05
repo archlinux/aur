@@ -1,7 +1,7 @@
 pkgbase = ente-auth
 	pkgdesc = Open source 2FA authenticator, with end-to-end encrypted backups
 	pkgver = 4.4.27
-	pkgrel = 2
+	pkgrel = 3
 	url = https://ente.com/auth
 	arch = x86_64
 	arch = aarch64
@@ -29,9 +29,7 @@ pkgbase = ente-auth
 	options = !lto
 	source = git+https://github.com/ente/ente.git#tag=auth-v4.4.27
 	source = git+https://github.com/simple-icons/simple-icons.git
-	source = enteauth.sh
 	sha256sums = a5b0047c6e270f10c9b2f9d52e82b117f6058f0c703efe851aeac6b92aa39215
 	sha256sums = SKIP
-	sha256sums = 21df8c9d913d7f91e5078a3842eb5d8e609e44b4570ed2e9fe2a6299651fd289
 
 pkgname = ente-auth

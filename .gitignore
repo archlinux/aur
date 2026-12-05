@@ -7,4 +7,5 @@
 !.SRCINFO
 !.nvchecker.toml
 !LICENSE
-!enteauth.sh
+!keys/
+!keys/pgp/*

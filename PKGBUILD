@@ -2,7 +2,7 @@
 pkgname=ente-auth
 _app_id=io.ente.auth
 pkgver=4.4.27
-pkgrel=2
+pkgrel=3
 _flutter_ver=3.47.8  ## Check .github/actions/setup-flutter/action.yml for FLUTTER_VERSION
 pkgdesc="Open source 2FA authenticator, with end-to-end encrypted backups"
 arch=('x86_64' 'aarch64')
@@ -40,11 +40,9 @@ checkdepends=(
 options=('!lto')
 
 source=("git+https://github.com/ente/ente.git#tag=auth-v$pkgver"
-        'git+https://github.com/simple-icons/simple-icons.git'
-        'enteauth.sh')
+        'git+https://github.com/simple-icons/simple-icons.git')
 sha256sums=('a5b0047c6e270f10c9b2f9d52e82b117f6058f0c703efe851aeac6b92aa39215'
-            'SKIP'
-            '21df8c9d913d7f91e5078a3842eb5d8e609e44b4570ed2e9fe2a6299651fd289')
+            'SKIP')
 
 prepare() {
   cd ente
@@ -131,8 +129,11 @@ package() {
   # Fix library permissions
   chmod 0755 "$pkgdir/opt/$pkgname"/lib/*.so
 
-  # Use wrapper script to preload libsodium.so
-  install -Dm755 "$srcdir/enteauth.sh" "$pkgdir/usr/bin/enteauth"
+  # Add missing dependency on libsodium library
+  patchelf --add-needed libsodium.so "$pkgdir/opt/$pkgname/lib/libflutter_linux_gtk.so"
+
+  install -d "$pkgdir/usr/bin"
+  ln -s "/opt/$pkgname/enteauth" "$pkgdir/usr/bin/"
 
   for i in 16 32 48 64 128 256 512; do
     install -Dm644 "assets/icons/${_app_id}_${i}x${i}.png" \
