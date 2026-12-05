@@ -1,7 +1,7 @@
 pkgbase = python-kicadsmartnote
 	pkgdesc = Parametric engineering calculation and rich-text annotation widget system for KiCad 9/10
-	pkgver = 0.4.3
-	pkgrel = 2
+	pkgver = 0.5.0
+	pkgrel = 1
 	url = https://github.com/KK0571/KiCadSmartNote
 	arch = any
 	license = MIT
@@ -21,7 +21,7 @@ pkgbase = python-kicadsmartnote
 	optdepends = kicad: Electronic schematic and printed circuit board (PCB) design tools
 	provides = python-kicadsmartnote
 	conflicts = python-kicadsmartnote
-	source = kicadsmartnote::git+https://github.com/KK0571/KiCadSmartNote.git#tag=v0.4.3
-	sha256sums = 2b2853ee9585bee8cf2315ee04cd53da292c1a9440619c417e7a080b3f5ee3f0
+	source = kicadsmartnote::git+https://github.com/KK0571/KiCadSmartNote.git#tag=v0.5.0
+	sha256sums = 01313b23fbb759ce2861d5f6d6ac5c0eac2e1e998b58f05cee9a0708a3ca707d
 
 pkgname = python-kicadsmartnote

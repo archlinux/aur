@@ -2,8 +2,8 @@
 
 pkgname=python-kicadsmartnote
 _name=${pkgname#python-}
-pkgver=0.4.3
-pkgrel=2
+pkgver=0.5.0
+pkgrel=1
 pkgdesc="Parametric engineering calculation and rich-text annotation widget system for KiCad 9/10"
 provides=(${pkgname})
 conflicts=(${pkgname})
@@ -36,7 +36,7 @@ optdepends=(
 )
 license=('MIT')
 source=("${_name}::git+${url}.git#tag=v$pkgver")
-sha256sums=('2b2853ee9585bee8cf2315ee04cd53da292c1a9440619c417e7a080b3f5ee3f0')
+sha256sums=('01313b23fbb759ce2861d5f6d6ac5c0eac2e1e998b58f05cee9a0708a3ca707d')
 
 prepare() {
     git -C "${srcdir}/${_name}" clean -dfx
