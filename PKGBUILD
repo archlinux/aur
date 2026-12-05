@@ -3,7 +3,7 @@
 pkgname=python-odrpack
 pkgver=0.8.0
 pkgrel=1
-pkgdesc="Python bindings for the ODRPACK95 solver"
+pkgdesc="Python bindings for the odrpack95 solver"
 arch=('x86_64')
 url="https://github.com/HugoMVale/odrpack-python"
 license=('MIT')
@@ -12,6 +12,7 @@ makedepends=(python-build python-installer python-pip meson meson-python ninja g
 checkdepends=(python-pytest)
 source=("$pkgname-$pkgver.tar.gz::https://github.com/HugoMVale/odrpack-python/archive/refs/tags/v${pkgver}.tar.gz")
 sha256sums=('75a4efbdac7fa9b3f49d68937b32fa012c50f5bd56c2da1b82d00bb3b445aafe')
+
 build() {
 	cd "$srcdir/odrpack-python-$pkgver"
 	python -m build --wheel --no-isolation
