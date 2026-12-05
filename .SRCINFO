@@ -1,7 +1,7 @@
 pkgbase = media-crawler-git
 	pkgdesc = Multi-platform social media crawler with a web interface, for non-commercial learning
-	pkgver = r859.6b1f169
-	pkgrel = 8
+	pkgver = r860.8b33a6e
+	pkgrel = 10
 	url = https://github.com/NanmiCoder/MediaCrawler
 	install = media-crawler.install
 	arch = any
@@ -47,7 +47,7 @@ pkgbase = media-crawler-git
 	optdepends = ffmpeg: merge high-quality Bilibili DASH audio and video streams
 	optdepends = valkey: optional Valkey cache (Redis-compatible)
 	backup = etc/media-crawler/media-crawler.conf
-	source = mediacrawler::git+https://github.com/NanmiCoder/MediaCrawler.git#commit=6b1f1693af27026be53044c6f091859c158e7c7b
+	source = mediacrawler::git+https://github.com/NanmiCoder/MediaCrawler.git#commit=8b33a6ee390e655359173f242c00ed0614a5e9bf
 	source = arch-paths.patch
 	source = arch-webui.patch
 	source = arch-cdp-fallback.patch

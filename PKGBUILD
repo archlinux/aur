@@ -2,11 +2,18 @@
 # Contributor: lucas007 <lucaszhou007@163.com>
 
 pkgname=media-crawler-git
-pkgver=r859.6b1f169
-pkgrel=8
-# Commit pinned for reproducible builds; lilac moves it forward via
-# pre_build_script (see lilac.yaml). Source of truth: upstream main branch.
-_commit='6b1f1693af27026be53044c6f091859c158e7c7b'
+pkgver=r860.8b33a6e
+pkgrel=10
+# Upstream NanmiCoder/MediaCrawler was permanently archived on 2026-12-04
+# (commit 9fda731 "stop maintenance and archive") and all source code was
+# deleted from the public repo, leaving only a README. The author explicitly
+# asks that nobody redistribute historical code via public forks, so we do
+# NOT follow a fork. This is the last commit reachable on the original repo
+# that still contains the full source tree: PR #1010 head, 2026-11-30.
+# It is a strict descendant of the previous pin (6b1f169) and changes only
+# tools/crawler_util.py + test/test_utils.py, so all arch-* patches still
+# apply. Frozen: lilac no longer moves _commit forward (see lilac.yaml).
+_commit='8b33a6ee390e655359173f242c00ed0614a5e9bf'
 pkgdesc='Multi-platform social media crawler with a web interface, for non-commercial learning'
 arch=('any')
 url='https://github.com/NanmiCoder/MediaCrawler'
