@@ -1,6 +1,6 @@
 # Maintainer: David Williams <davewil1973@gmail.com>
 pkgname=tidewave-bin
-pkgver=1.2.0
+pkgver=1.2.1
 pkgrel=1
 pkgdesc="Coding agent for full-stack web app development"
 arch=('x86_64')
@@ -12,7 +12,7 @@ conflicts=('tidewave')
 source=("tidewave-${pkgver}.AppImage::https://github.com/tidewave-ai/tidewave_app/releases/download/v${pkgver}/tidewave-app-amd64.AppImage"
         "tidewave.desktop"
         "tidewave.svg")
-sha256sums=('09c5c74be2106d56413d88d4ede942b9673a0e94da0be09b5b1e4a6294d755fc'
+sha256sums=('5d6f1cbe93e243f60ba8aaa2123b341c1866194d4c3f318b6def512f86ef3cdd'
             '85b9f83e6ae7f42de7bcfc6186c75d764482ca8fe68d5799b919d1840ce6cd94'
             'e564de08f393cdfd0aaa095f55e4a0d761d250b2210e5e9ac05e4a22119307b8')
 options=('!strip')
