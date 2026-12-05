@@ -1,0 +1,4 @@
+[python-surya-ocr]
+source = "git"
+git = "https://github.com/datalab-to/surya.git"
+prefix = "v"
