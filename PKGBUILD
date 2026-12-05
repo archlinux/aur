@@ -1,6 +1,6 @@
 # Maintainer: subz69 <shyne69 at gmail dot com>
 pkgname=nmlinkd
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="NetworkManager D-Bus bridge for netlink-based network stacks"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ provides=('networkmanager')
 conflicts=('networkmanager')
 install=nmlinkd.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('45d875ac8d60e95d99262406c500a37bf09982671d99a64c491950bcc76ffcfb')
+sha256sums=('242492e33e30443bcc9d408412764787a0707db5c7606d2d1010c90ff3c39e79')
 
 prepare() {
     cd "$pkgname-$pkgver"

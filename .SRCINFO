@@ -1,6 +1,6 @@
 pkgbase = nmlinkd
 	pkgdesc = NetworkManager D-Bus bridge for netlink-based network stacks
-	pkgver = 0.4.0
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/subz69/nmlinkd
 	install = nmlinkd.install
@@ -11,7 +11,7 @@ pkgbase = nmlinkd
 	depends = dbus
 	provides = networkmanager
 	conflicts = networkmanager
-	source = nmlinkd-0.4.0.tar.gz::https://github.com/subz69/nmlinkd/archive/v0.4.0.tar.gz
-	sha256sums = 45d875ac8d60e95d99262406c500a37bf09982671d99a64c491950bcc76ffcfb
+	source = nmlinkd-0.5.0.tar.gz::https://github.com/subz69/nmlinkd/archive/v0.5.0.tar.gz
+	sha256sums = 242492e33e30443bcc9d408412764787a0707db5c7606d2d1010c90ff3c39e79
 
 pkgname = nmlinkd
