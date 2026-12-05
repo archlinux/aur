@@ -1,9 +1,9 @@
 # Maintainer: David Kantun <dkantun@gmail.com>
 
 pkgname=libria
-pkgver=2.4.1
+pkgver=2.5.0
 pkgrel=1
-pkgdesc="Application for professional book creation and typesetting — book editor and layout tool with real-time preview, EPUB/DOCX/PDF export, spell checking, and offline voice dictation"
+pkgdesc="Application for professional book creation and typesetting — book editor and layout tool with real-time preview, EPUB/DOCX/PDF export, spell checking, offline thesaurus, and offline voice dictation"
 arch=('x86_64')
 url="https://github.com/Gargadon/libria"
 license=('AGPL-3.0-only')
@@ -19,7 +19,7 @@ provides=("${pkgname}")
 # GCC LTO objects from ring cannot be linked by Rust's lld linker.
 options=('!lto')
 source=("${url}/archive/v${pkgver}.tar.gz" 'system-browser.patch' 'vivliostyle-csp.patch')
-sha256sums=('b08fdc949e10817ae84802e02ba28a5c931eba644562912421feffd598fb5464'
+sha256sums=('63d1f5d183dbe3822b132e9f6503ab2b3f831dd40e5fa019eca6012fef62578b'
             '7b6e68c2643cef3f1a6e008914bac871047f1b6f8de62157f20b83a505776c9c'
             'cc1ab2feba278b2c7dbb62d0f617b487e9d168501b8bb9a3291e75ca4fe1faf3')
 
