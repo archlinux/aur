@@ -1,13 +1,13 @@
 pkgbase = fss
 	pkgdesc = Scrapes all scenes and metadata from a studio URL
-	pkgver = 1.35.1
+	pkgver = 1.36.0
 	pkgrel = 1
 	url = https://github.com/Anastylosis/FSS
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0-only
 	makedepends = go>=1.26
-	source = fss-1.35.1.tar.gz::https://github.com/Anastylosis/FSS/archive/v1.35.1.tar.gz
-	sha256sums = d8ea6d8790541a4eefdf8beeafc60df4c27ce9f770a36129fb1419b4ce4d4bf6
+	source = fss-1.36.0.tar.gz::https://github.com/Anastylosis/FSS/archive/v1.36.0.tar.gz
+	sha256sums = e2da757add5bd1387f17c4bc7e5ab4a8c051109a9422a957a131b81f9b83e641
 
 pkgname = fss
