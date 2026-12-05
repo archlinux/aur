@@ -1,6 +1,6 @@
 pkgbase = ghostex-bin
 	pkgdesc = Ghostty-based desktop workspace for AI agent CLIs, with persistent terminals, browser panes, and a built-in IDE
-	pkgver = 12.10.0
+	pkgver = 12.10.1
 	pkgrel = 1
 	url = https://ghostex.dev
 	install = ghostex-bin.install
@@ -35,13 +35,13 @@ pkgbase = ghostex-bin
 	depends = nss
 	depends = pango
 	optdepends = wmctrl: raise the running Ghostex window from the ghostex command on X11
-	provides = ghostex=12.10.0
+	provides = ghostex=12.10.1
 	conflicts = ghostex
 	options = !strip
 	options = !debug
-	source = ghostex-12.10.0-LICENSE::https://raw.githubusercontent.com/maddada/Ghostex/v12.10.0/LICENSE
-	source = https://github.com/maddada/Ghostex/releases/download/v12.10.0/ghostex-12.10.0-linux-x64.tar.zst
+	source = ghostex-12.10.1-LICENSE::https://raw.githubusercontent.com/maddada/Ghostex/v12.10.1/LICENSE
+	source = https://github.com/maddada/Ghostex/releases/download/v12.10.1/ghostex-12.10.1-linux-x64.tar.zst
 	sha256sums = 50c3e6ee30c68e93ebed3e549770999eaee10b88618588d57c9d5355d0996509
-	sha256sums = 6b6685a332f0938c6d3985d0e9014bf4fde45f90ae798f7e582e4420aca3bc25
+	sha256sums = 32a3fcd0346867746e11d18e343cf9943dbe36694b9f5dd4300ba01b22c127cf
 
 pkgname = ghostex-bin

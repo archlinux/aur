@@ -10,7 +10,7 @@
 # that is the only shape the .SRCINFO generator accepts.
 
 pkgname=ghostex-bin
-pkgver=12.10.0
+pkgver=12.10.1
 pkgrel=1
 pkgdesc="Ghostty-based desktop workspace for AI agent CLIs, with persistent terminals, browser panes, and a built-in IDE"
 arch=('x86_64')
@@ -71,7 +71,7 @@ source=(
 )
 sha256sums=(
   '50c3e6ee30c68e93ebed3e549770999eaee10b88618588d57c9d5355d0996509'
-  '6b6685a332f0938c6d3985d0e9014bf4fde45f90ae798f7e582e4420aca3bc25'
+  '32a3fcd0346867746e11d18e343cf9943dbe36694b9f5dd4300ba01b22c127cf'
 )
 
 package() {
