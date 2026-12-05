@@ -1,6 +1,6 @@
 pkgbase = beluga-bin
 	pkgdesc = File manager written with plain GTK 4, a rewrite of KDE Dolphin without Qt or KDE Frameworks (prebuilt)
-	pkgver = 1.4.1
+	pkgver = 1.4.2
 	pkgrel = 1
 	url = https://github.com/TheElevatedOne/beluga
 	arch = x86_64
@@ -19,11 +19,11 @@ pkgbase = beluga-bin
 	optdepends = gvfs: network locations such as sftp:// and smb://
 	optdepends = xdg-desktop-portal: Beluga as the file chooser of other programs
 	optdepends = polkit: View › Act as Administrator (with a polkit agent)
-	provides = beluga=1.4.1
+	provides = beluga=1.4.2
 	conflicts = beluga
 	options = !debug
 	options = !strip
-	source_x86_64 = https://github.com/TheElevatedOne/beluga/releases/download/1.4.1/beluga-1.4.1-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 05274e73ddc3a5aebf88cc49b5f587e8794ccb59b889ebcbb9e433e5e807ead1
+	source_x86_64 = https://github.com/TheElevatedOne/beluga/releases/download/1.4.2/beluga-1.4.2-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 99463ce1411eb58427539a80dc2ee9543b896b038e9476695995a641d9116364
 
 pkgname = beluga-bin
