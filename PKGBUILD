@@ -2,7 +2,7 @@
 # Co-Maintainer: mhaquila
 
 pkgname=ocsinventory-agent3
-pkgver=3.0.0
+pkgver=3.1.0
 pkgrel=1
 pkgdesc="Hardware and software inventory agent for OCS Inventory server 3.x"
 arch=('x86_64')
@@ -29,7 +29,7 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz"
         'config.json'
         'linux-arch-template.json'
         'linux-arch-extended-template.json')
-sha256sums=('704d641fc523902f88c05aa665e68d614cf5a3a26ce1f69e5fd3610fc4725365'
+sha256sums=('f2d23ffb8ea5dadb23926ddbcc40e8f907adda57739ea92159f2872bc64e9db3'
             '3d1a7939a86f46a01efc14de561371ca63ad5228256585c37139b0032f603027'
             'ef12e53db6c4677e365cf4ac89b8b3b75ace9cd4378a43effd2311654f2d1217'
             '90b5a2405f9df8d43b1bf1a34330585cd53983270e00e88731f5b9a124eeeed6')
