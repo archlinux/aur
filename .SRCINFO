@@ -1,13 +1,18 @@
 pkgbase = miyu-core
 	pkgdesc = Miyu, an AI assistant that runs on your own computer: the core and the command line
 	pkgver = 2026.11.0rc11
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/miyu-agent/miyu
 	arch = x86_64
 	arch = aarch64
 	license = AGPL-3.0-or-later
 	depends = glibc
 	depends = gcc-libs
+	provides = miyu-core=2026.11.0rc6
+	provides = miyu-core=2026.11.0rc7
+	provides = miyu-core=2026.11.0rc8
+	provides = miyu-core=2026.11.0rc9
+	provides = miyu-core=2026.11.0rc10
 	conflicts = miyu<2026
 	options = !strip
 	options = !debug
