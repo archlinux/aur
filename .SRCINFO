@@ -1,13 +1,13 @@
 pkgbase = infisical
 	pkgdesc = Fetch and inject secrets into any framework in local development
-	pkgver = 0.45.15
+	pkgver = 0.45.19
 	pkgrel = 1
 	url = https://github.com/Infisical/cli
 	arch = x86_64
 	license = LicenseRef-Custom
 	makedepends = go
 	depends = glibc
-	source = infisical-0.45.15.tar.gz::https://github.com/Infisical/cli/archive/refs/tags/v0.45.15.tar.gz
-	sha256sums = f77980fd84ac7edf03b45dcd7ce7a67446cecc0992c6f8e57361addd9158a3e3
+	source = infisical-0.45.19.tar.gz::https://github.com/Infisical/cli/archive/refs/tags/v0.45.19.tar.gz
+	sha256sums = 073b33346fc4bdbebffc9105dc4e1bf3edc0630f227f34d31dade47ee554639f
 
 pkgname = infisical
