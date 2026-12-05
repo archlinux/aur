@@ -1,6 +1,6 @@
 # Maintainer: Professor Lee <https://github.com/professor-lee>
 pkgname=cnmplayer-bin
-pkgver=0.7.5
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="A terminal-based Netease cloud music player with spectrum visualizer, lyrics support. (Prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -22,8 +22,8 @@ source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.xz::${_url_base}/CNMPlayer_v${pk
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.xz::${_url_base}/CNMPlayer_v${pkgver}_linux_aarch64.tar.xz")
 
 # The release sync renders the version and asset checksums into this template.
-sha256sums_x86_64=('54f308b9c475a9fce72a1b0012d23baadd256432dfdb011daceb238d296c0b92')
-sha256sums_aarch64=('551c1f8d41c27d1127a93576c6005380c4636a52465d3ece68a463a1dce48235')
+sha256sums_x86_64=('13c972649e0f0ff0e899879c341523a6dd1f3446cc9548eab0acb5c62438c8ae')
+sha256sums_aarch64=('6957b61b8ea39c93e235243c2b731d4943045160d4f612a7808fc122cabd9736')
 
 package() {
   install -Dm755 "cnmplayer" "${pkgdir}/usr/bin/cnmplayer"
