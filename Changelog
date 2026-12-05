@@ -1,2 +1,3 @@
-2.53.1-1 [2026-11-24]
-- Updated with the latest security patches and performance enhancements. Chromium engine updated to 158.0.8127.92.
+2.53.2-1 [2026-12-02]
+- Added native file upload policy enforcement across supported file upload entry points on desktop and android platforms.
+- Updated with the latest security patches and performance enhancements. Chromium engine updated to 158.0.8127.107.
