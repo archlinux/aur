@@ -1,7 +1,7 @@
 # Maintainer: Fabrice Aneche <akh@inair.space>
 
 pkgname=rp2350sim
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="RP2350 emulator with a headless runner and a Shirei desktop UI"
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ optdepends=(
 # When bumping pkgver, run `updpkgsums` and
 # `makepkg --printsrcinfo > .SRCINFO` before updating the AUR.
 source=("$pkgname-$pkgver.tar.gz::https://github.com/akhenakh/rp2350sim/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('1a486eab99a1d93950d2144246b5eb5a1605f1e7f927aaa99087ff4341c426a7')
+sha256sums=('1951f594b3b38bb999da5c945d144239dcac7e4ab3f316b30fc20eec2ff934d5')
 
 build() {
   cd "$pkgname-$pkgver"
