@@ -1,0 +1,28 @@
+pkgbase = qocr-git
+	pkgdesc = Japanese OCR overlay for Wayland with Yomitan integration
+	pkgver = r51.c17de5c
+	pkgrel = 1
+	url = https://github.com/miyuushi/qocr
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = python-pillow
+	depends = python-protobuf>=6.32.1
+	depends = qt6-webchannel
+	depends = qt6-webengine
+	depends = quickshell-qocr
+	depends = slurp
+	depends = wl-clipboard
+	optdepends = grim: screenshot backend for screencopy compositors
+	optdepends = spectacle: screenshot backend for KDE Plasma Wayland (requires --scaled)
+	provides = qocr
+	conflicts = qocr
+	source = qocr::git+https://github.com/miyuushi/qocr#branch=main
+	sha256sums = SKIP
+
+pkgname = qocr-git
