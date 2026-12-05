@@ -1,5 +1,5 @@
+# Maintainer: n0yd <deehark87@gmail.com>
 
-# Maintainer: Dylan Harkleroad <deehark87@gmail,com>
 
 pkgname=opencmr2-git
 pkgver=1.9.2.r1.g1600805
