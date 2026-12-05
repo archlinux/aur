@@ -2,7 +2,7 @@
 # Co-Maintainer: Aaron J. Graves <linux@ajgraves.com>
 # Contributor: ganthern <https://github.com/ganthern>
 pkgname=tutanota-desktop
-pkgver=373.261126.0
+pkgver=375.261202.1
 pkgrel=1
 _nodeversion=24
 pkgdesc="The desktop client for Tutanota, the secure e-mail service."
@@ -28,7 +28,7 @@ source=("git+https://github.com/tutao/tutanota.git#tag=$pkgname-release-$pkgver"
         'git+https://github.com/open-quantum-safe/liboqs.git'
         'git+https://github.com/tutao/Signal-FTS5-Extension.git'
         "$pkgname.desktop")
-sha256sums=('7be93d8e1fcfb328e2748c966e14e8406e3cf0bd09c9b0e187340e8889ffdf9f'
+sha256sums=('dc61ad0737e5dc2e621500361999f0b9dc39d453a8c2c4deaf80eb4cb53cd4c3'
             'SKIP'
             'SKIP'
             'SKIP'
