@@ -5,7 +5,7 @@
 # and regenerate .SRCINFO.
 
 pkgname=ak870-linux
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Control panel for the AJAZZ AK870 / AKM870 MAX keyboard and LCD"
 arch=('any')
@@ -17,7 +17,7 @@ optdepends=('python-pillow: LCD image and GIF upload'
             'chromium: browser-window fallback (ak870 desktop)')
 install="$pkgname.install"
 source=("$pkgname-$pkgver.tar.gz::https://github.com/$_github/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('b034e9490fe15fa08e9ebb0c5d7593dd6745228da3665cf6b12998c80f6e168b')
+sha256sums=('51dc21fcb3948a337d147eb7c989e6223ccfc361a3e302e8f733ab66e2b415f8')
 
 check() {
   cd "$pkgname-$pkgver"
