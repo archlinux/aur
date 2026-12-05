@@ -15,7 +15,7 @@ makedepends=('patchelf')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/K9i-0/sozoro/releases/download/linux%2Fv$pkgver%2B$_build/CC-Pocket-linux-x64-v$pkgver.tar.gz"
         "com.k9i.ccpocket.desktop"
         "LICENSE::https://raw.githubusercontent.com/K9i-0/sozoro/linux%2Fv$pkgver%2B$_build/LICENSE")
-sha256sums=(            '4ef9afddefd08d7458bc7917bef61b865f660ba9fd22013f22f8df5bf4011a8e'
+sha256sums=('4ef9afddefd08d7458bc7917bef61b865f660ba9fd22013f22f8df5bf4011a8e'
             'SKIP'
             '738b2c95e9933f9c75149e12f3d4a258e6ec996ac64bf39b1adbf426055ff57c')
 
