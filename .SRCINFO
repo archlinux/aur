@@ -1,6 +1,6 @@
 pkgbase = zulu-17-fx-bin
 	pkgdesc = Azul Zulu Builds of OpenJDK With OpenJFX are open source, TCK-tested and certified builds of OpenJDK.
-	pkgver = 17.0.21.0.3
+	pkgver = 17.0.21.1
 	pkgrel = 1
 	url = https://www.azul.com/downloads
 	install = zulu-17-fx-bin.install
@@ -28,7 +28,7 @@ pkgbase = zulu-17-fx-bin
 	backup = etc/zulu-17-fx/security/policy/unlimited/default_local.policy
 	backup = etc/zulu-17-fx/security/policy/unlimited/default_US_export.policy
 	backup = etc/zulu-17-fx/sound.properties
-	source = https://cdn.azul.com/zulu/bin/zulu17.70.113-ca-fx-jdk17.0.21.0.3-linux_x64.tar.gz
-	sha256sums = 5337e0507ed539f1c35f9e0d3c4c7669d594a66e5acb937f84b65a9777a14ebd
+	source = https://cdn.azul.com/zulu/bin/zulu17.70.201-ca-fx-jdk17.0.21.1-linux_x64.tar.gz
+	sha256sums = 0a95b801a084875dfdaae8ff3a87d92494aadb5a2bceb7b59760b9dbfd4fd30f
 
 pkgname = zulu-17-fx-bin
