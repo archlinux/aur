@@ -1,6 +1,6 @@
 # Maintainer: Leon Möller <jkhsjdhjs at totally dot rip>
 pkgname=p4lang-bmv2
-pkgver=1.15.8
+pkgver=1.15.9
 pkgrel=1
 pkgdesc="P4 reference software switch"
 arch=('any')
@@ -18,7 +18,7 @@ depends=(
 )
 makedepends=('boost')
 source=("$pkgname-$pkgver::$url/archive/refs/tags/$pkgver.tar.gz")
-sha512sums=('dee65c7de1c9867dd1a9aec5eb124803c6b9ef605be8b7631b4560069bab23231e5eb820fd42b135294e7bda1caf41bce5e2bcadcac6dddf99ee3c5126b1aea7')
+sha512sums=('ae8154efc8107bb971317f9e418eb39ee266602931ad39f5da47f6aeccb0272865feb4e2518e3548c26563431cc5a9c56769bc10d54f800c87682e001616d06e')
 
 build() {
     cd "behavioral-model-$pkgver"
