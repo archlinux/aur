@@ -3,7 +3,7 @@
 
 _pkgname="slackdump"
 pkgname="${_pkgname}-bin"
-pkgver=4.5.5
+pkgver=4.6.0
 pkgrel=1
 pkgdesc="Save your private and public Slack messages, threads, files, and users locally"
 arch=('aarch64' 'i686' 'x86_64')
@@ -15,9 +15,9 @@ _pkgsrc="${_pkgname}-${pkgver}"
 source_aarch64=("${_pkgsrc}-aarch64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_arm64.tar.gz")
 source_i686=("${_pkgsrc}-i686.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_i386.tar.gz")
 source_x86_64=("${_pkgsrc}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_x86_64.tar.gz")
-sha256sums_aarch64=('2b472315553a0f20c737a1405bd25d5316d8dedcd6babd4fade6a2cbb7dde025')
-sha256sums_i686=('1db07fcd8f9e8bf052008c94d3ad15e5f14b9c7ae6e1a1b5ab696aecd3c173ee')
-sha256sums_x86_64=('fdc69a250b07f60033e0454d920fbcdc585231ade97072dc8a94b2aa26f49ca3')
+sha256sums_aarch64=('48c901280d1f74bda5ff8df0f8efca4284d228b5441b263a2db903a832f4f369')
+sha256sums_i686=('cc4716900e83f28ce1ce09f365c3edfeaa81a058f8979de9892b6426fe0e8f55')
+sha256sums_x86_64=('9e048bfacf4fd4d06d9e8634026a3bf02c455396ec7be5da7ba8b25f2519f8c6')
 
 package() {
   cd "${srcdir}"
