@@ -1,6 +1,6 @@
 pkgname=qobine
-pkgver="2026.11.13"
-_release_version="2026-11-13"
+pkgver="2026.12.03"
+_release_version="2026-12-03"
 pkgrel=1
 pkgdesc="High resolution audio player backed by Qobuz. Formaly known as qobuz-player"
 arch=('x86_64')
@@ -12,13 +12,13 @@ depends=('alsa-lib' 'gtk4' 'libadwaita' 'webkitgtk-6.0' 'pango' 'gdk-pixbuf2' 'g
 makedepends=('protobuf' 'cargo' 'sqlx-cli')
 optdepends=('ttf-font-nerd: glyph support')
 source=("qobine-${_release_version}.tar.gz::https://github.com/SofusA/qobine/archive/refs/tags/v${_release_version}.tar.gz")
-sha256sums=('8f87b4d742487f625e897cd506a8e792f5840ccd113cb91743b6c89e7369ee1c')
+sha256sums=('6f74b4731ff3f374c2a0521c31dc835f0beac74f1bd204f402fec5bc298455fb')
 options=('!lto')
 
 prepare() {
     cd "${pkgname}-${_release_version}"
     export RUSTUP_TOOLCHAIN=stable
-    cargo fetch --locked --target $(rustc --print host-tuple)
+    cargo fetch  --target $(rustc --print host-tuple)
 }
 
 build() {
