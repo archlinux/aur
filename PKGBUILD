@@ -28,7 +28,7 @@ _harness=0.2.0-beta.16
 # 载荷声明的 Node 版本；官方 deb 运行时尚未跟上时用它替换运行时 node。
 _nodever=22.23.4
 pkgver=${_pkgver}_${_build}
-pkgrel=1
+pkgrel=2
 pkgdesc='AI Agent for everyday office work - WorkBuddy international edition (unofficial Linux port)'
 arch=('x86_64' 'aarch64')
 url='https://www.workbuddy.ai'
@@ -81,7 +81,7 @@ noextract=(
 sha256sums=(
   '819b2312393fbbe04f3bb696a68613a31952b7007ba13dd091c7f12cb7b04e5f'  # port.sh
   '2948b43b0d7e3a57e848455cd1720b8a2b986c476f7c53c67cd8a969c4b1fd92'  # asar.cjs
-  '0f7f858220c52425d9b9ea25f1e0b61a5b21245b209bd4188d0f6cbc7e7a6c35'  # patch.cjs
+  '3bf6d1c63290769506bba051ae7aa550480a83e3dcce0e5a3de72b73be048ab9'  # patch.cjs
   '41c68cc72516123b85d7476c86dbd3ff8d7baecd0c1235be6be06549fa2efbac'  # verify-native.cjs
   '1aa43daf2f30f51bfdc46cc467c8d2145d9a59347b4f9caf4b42957a85c98bdf'  # start.sh
   '5350281f314d0eb5e6666238d76eefd622a6e7cc51e9c6d3904083f7d892c23a'  # desktop
@@ -161,6 +161,13 @@ package() {
 
   install -Dm755 /dev/stdin "${pkgdir}/usr/bin/workbuddy-international" <<'LAUNCHER'
 #!/bin/sh
+# Wayland 下 Electron 注册全局快捷键会走 XDG GlobalShortcuts portal，GNOME 会弹
+# "Add Keyboard Shortcuts" 授权窗；app 启动时无条件注册默认的 Shift+Alt+W。
+# 这里导出环境变量，由 patch.cjs 在 register() 里跳过「仍为默认值」的注册，
+# 用户自定义过的快捷键仍照常注册；X11 不设置，行为不变。
+if [ "${XDG_SESSION_TYPE:-}" = wayland ] || [ -n "${WAYLAND_DISPLAY:-}" ]; then
+  export WORKBUDDY_WAYLAND_NO_DEFAULT_SHORTCUT=1
+fi
 exec /opt/workbuddy-international/start.sh "$@"
 LAUNCHER
 

@@ -57,3 +57,37 @@ try {
 
 fs.writeFileSync(file, source);
 console.log('patch: Linux uses the headless IM channel backend');
+
+// 2) Wayland 下的默认全局快捷键。
+//
+// 上游在启动时无条件注册 toggle-window 快捷键（默认 Shift+Alt+W），Electron 在
+// Wayland 会走 XDG GlobalShortcuts portal，GNOME 因此每次启动都弹
+// "Add Keyboard Shortcuts" 授权窗。这里只跳过「仍是上游默认值」的注册（由启动器
+// 通过环境变量开启），用户在设置里自定义过的快捷键仍然照常注册。
+const mainFile = path.join(appDir, 'main', 'main-bootstrap.js');
+let mainSource = fs.readFileSync(mainFile, 'utf8');
+const shortcutMarker = 'WORKBUDDY_WAYLAND_NO_DEFAULT_SHORTCUT';
+if (mainSource.includes(shortcutMarker)) {
+  console.log('patch: toggle shortcut skip already present');
+} else {
+  const shortcutAnchor = 'register(e){let t=e??loadToggleWindowAccelerator();';
+  const hits = mainSource.split(shortcutAnchor).length - 1;
+  if (hits !== 1) {
+    console.error(
+      `patch: toggle-window shortcut anchor matched ${hits} times; upstream layout changed`,
+    );
+    process.exit(1);
+  }
+  mainSource = mainSource.replace(
+    shortcutAnchor,
+    `${shortcutAnchor}if(process.env.${shortcutMarker}===\`1\`&&t===DEFAULT_TOGGLE_WINDOW_ACCELERATOR){this.unregister();return!0}`,
+  );
+  try {
+    new (require('node:vm').Script)(mainSource);
+  } catch (error) {
+    console.error(`patch: patched main-bootstrap does not parse: ${error.message}`);
+    process.exit(1);
+  }
+  fs.writeFileSync(mainFile, mainSource);
+  console.log('patch: skip upstream default toggle shortcut on Wayland');
+}
