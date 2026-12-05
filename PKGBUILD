@@ -1,9 +1,9 @@
 # Maintainer: lucas <lucaszhou007@163.com>
 pkgname=llama-prism-rocm-bin
-pkgver=b12232
-_commit=f702476
+pkgver=b12303
+_commit=ba8becb
 _rocmver=7.2
-pkgrel=2
+pkgrel=1
 pkgdesc="llama.cpp Prism fork - LLM inference in C/C++ (prebuilt ROCm / HIP binaries for AMD GPUs)"
 arch=('x86_64')
 url="https://github.com/PrismML-Eng/llama.cpp"
@@ -26,7 +26,7 @@ options=('!strip' '!debug')
 
 _asset="llama-prism-${pkgver}-${_commit}-bin-ubuntu-rocm-${_rocmver}-x64.tar.gz"
 source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/prism-${pkgver}-${_commit}/${_asset}")
-sha256sums=('ed844aa3c0842e7b4db102256d24c8c25fe8c6f52e3826a353ed3812eadf8385')
+sha256sums=('f2371a7dea5da2b3d456c3b5934df12c41b9f442698a31ac48d7904742e58467')
 
 package() {
   local _srcdir="$srcdir/llama-prism-${pkgver}-${_commit}"

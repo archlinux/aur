@@ -1,7 +1,7 @@
 pkgbase = llama-prism-rocm-bin
 	pkgdesc = llama.cpp Prism fork - LLM inference in C/C++ (prebuilt ROCm / HIP binaries for AMD GPUs)
-	pkgver = b12232
-	pkgrel = 2
+	pkgver = b12303
+	pkgrel = 1
 	url = https://github.com/PrismML-Eng/llama.cpp
 	arch = x86_64
 	license = MIT
@@ -19,7 +19,7 @@ pkgbase = llama-prism-rocm-bin
 	conflicts = llama-prism-cuda
 	options = !strip
 	options = !debug
-	source = llama-prism-rocm-bin-b12232.tar.gz::https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b12232-f702476/llama-prism-b12232-f702476-bin-ubuntu-rocm-7.2-x64.tar.gz
-	sha256sums = ed844aa3c0842e7b4db102256d24c8c25fe8c6f52e3826a353ed3812eadf8385
+	source = llama-prism-rocm-bin-b12303.tar.gz::https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b12303-ba8becb/llama-prism-b12303-ba8becb-bin-ubuntu-rocm-7.2-x64.tar.gz
+	sha256sums = f2371a7dea5da2b3d456c3b5934df12c41b9f442698a31ac48d7904742e58467
 
 pkgname = llama-prism-rocm-bin
