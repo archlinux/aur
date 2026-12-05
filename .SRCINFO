@@ -1,0 +1,18 @@
+pkgbase = python-llguidance
+	pkgdesc = Bindings for the Low-level Guidance (llguidance) Rust library
+	pkgver = 1.9.1
+	pkgrel = 1
+	url = https://pypi.org/project/llguidance/
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-maturin
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	makedepends = rust
+	depends = python
+	source = https://files.pythonhosted.org/packages/1e/2e/3b0e13c1e01d5598708a6e7b77c55f3ae9c6c4e242a50a239f03ee800630/llguidance-1.9.1.tar.gz
+	sha512sums = 536074aa7ebb49ed5467ef3f15faf5ceaa77bfa69ac78a6a3f4a4022813cfb87a850d6b891d0182274e00d2d3d8b983ef7605f085206d4f3bc9747d7783f92d1
+
+pkgname = python-llguidance
