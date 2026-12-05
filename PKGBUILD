@@ -7,12 +7,13 @@ _appname='jmusicbot-arif'
 pkgname="$_appname"
 _pkgverUpstream="0.10.0"
 pkgver="${_pkgverUpstream//-/.}"
-pkgrel=1
+pkgrel=2
 pkgdesc="A cross-platform Discord music bot with a clean interface (Arif's fork)"
 arch=('any')
 url='https://github.com/arif-banai/MusicBot'
 license=('Apache')
 depends=('java-runtime-headless>=25')
+optdepends=('yt-dlp: download YouTube tracks to a local cache')
 makedepends=('java-environment>=25' 'maven')
 conflicts=('jmusicbot-arif-git' 'jmusicbot' 'jmusicbot-git')
 provides=('jmusicbot')
@@ -21,8 +22,8 @@ source=("JMusicBot-${_pkgverUpstream}.tar.gz::https://github.com/arif-banai/Musi
         "jmusicbot@.service"
         "jmusicbot.service")
 sha384sums=('4b1ca3f8625d145b4515e3daa78665ead16e55bcd919e8cc35364db1900395413f8e9f0373aa291a1e5093f8cf054e1b'
-            '2206fe907599447bef54936a16070d6de333d44a3bc4dc532a984662ac43ecb831c29998727f7b0c318fb9f13ed92d23'
-            '0626429a1fdf931b4e766ef207ea2a77df854ce509e75b4a8807c240ad7ffdbf7ddb259c8b3b365030bfad8cdc23ca97')
+            'cd6a5f1726cf511afd34e05201ebdc6de077febc8ae5b1e13747c43f99f8dba5c37c1621d78435504ed1eabfa6c6b3fa'
+            'a26a29133997cf811b430eee2fc14fb53d3bc521171fdb3cc5429d182ca04a8f0a1c3655211d6645689cef3830603aca')
 
 # Build parameters
 # Uncomment and edit to build with a specific Java Development Kit

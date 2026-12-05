@@ -29,6 +29,7 @@ ExecStart=/usr/bin/java -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED
 WorkingDirectory=%h/jmusicbot
 Restart=always
 RestartSec=5
+SuccessExitStatus=143
 
 # Security and hardening options copied from
 # https://gist.github.com/ageis/f5595e59b1cddb1513d1b425a323db04
