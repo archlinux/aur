@@ -1,16 +1,16 @@
 # Maintainer: xxyangyoulin <xxyangyoulin@outlook.com>
 
 pkgname=phpbox
-pkgver=1.0.18
+pkgver=2.1.3
 pkgrel=1
 pkgdesc='GUI application to manage PHP Docker development environments (PyQt6, Fluent Design)'
 arch=('any')
 url='https://github.com/xxyangyoulin/phpbox'
 license=('MIT')
 conflicts=('phpbox-bin')
-depends=('python' 'python-pyqt6' 'python-pyqt6-fluent-widgets' 'docker' 'hicolor-icon-theme')
+depends=('python' 'python-pyqt6' 'python-pyqt6-fluent-widgets' 'python-yaml' 'docker' 'docker-compose' 'hicolor-icon-theme')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('f62e24014ff80fa2dd34970e7631b0ab71fa078a2d3d2936dbf3bb1db4ef0a4d')
+sha256sums=('dba8b987a4b78ead63fd25c575743ee24b531b5d93d4dfd2696a27dfc0874fcc')
 
 package() {
     cd "$pkgname-$pkgver"
@@ -20,7 +20,7 @@ package() {
     cp -a main.py core ui resources "$pkgdir/usr/share/phpbox/"
 
     # 预编译字节码
-    /usr/bin/python -m compileall -q "$pkgdir/usr/share/phpbox"
+    /usr/bin/python -m compileall -q -s "$pkgdir" -p / "$pkgdir/usr/share/phpbox"
 
     # 启动器 + pbox 别名
     install -Dm755 /dev/null "$pkgdir/usr/bin/phpbox"
@@ -29,6 +29,7 @@ package() {
 exec /usr/bin/python /usr/share/phpbox/main.py "$@"
 WRAP
     ln -s phpbox "$pkgdir/usr/bin/pbox"
+    sh resources/install-cli.sh "$pkgdir/usr"
 
     # desktop 文件 + 图标
     install -Dm644 phpbox.desktop "$pkgdir/usr/share/applications/phpbox.desktop"
