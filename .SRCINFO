@@ -1,6 +1,6 @@
 pkgbase = sharpemu-bin
 	pkgdesc = Experimental PlayStation 5 emulator (prebuilt)
-	pkgver = 0.0.8_release.2
+	pkgver = 0.0.9_violet
 	pkgrel = 1
 	url = https://github.com/sharpemu/sharpemu
 	arch = x86_64
@@ -25,9 +25,9 @@ pkgbase = sharpemu-bin
 	optdepends = vulkan-driver: the GPU driver the Vulkan loader needs
 	provides = sharpemu
 	conflicts = sharpemu
-	noextract = sharpemu-0.0.8-release.2-linux-x64.tar.gz
+	noextract = sharpemu-0.0.9-violet-linux-x64.tar.gz
 	options = !strip
-	source_x86_64 = https://github.com/sharpemu/sharpemu/releases/download/v0.0.8-release.2/sharpemu-0.0.8-release.2-linux-x64.tar.gz
-	sha256sums_x86_64 = fffdf8744670b7bf8477ee28af18c909a95fb4ac355a7784f6570ab59f70c070
+	source_x86_64 = https://github.com/sharpemu/sharpemu/releases/download/v0.0.9-violet/sharpemu-0.0.9-violet-linux-x64.tar.gz
+	sha256sums_x86_64 = b2dfa425e4f3b6c84655ec85dd4363127eb27881f3650442df82d33e7f870195
 
 pkgname = sharpemu-bin
