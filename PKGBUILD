@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=tfplan2md-bin
-pkgver=1.50.0
+pkgver=1.51.0
 pkgrel=1
 pkgdesc="Convert Terraform plans into readable Markdown"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/oocx/tf
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/tfplan2md_${pkgver}_linux-x64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/tfplan2md_${pkgver}_linux-arm64.tar.gz")
 sha256sums=('9f167dc18993c8881ae6bbd9b9b231c9cc2f04a78f6969436a024109387b32c9')
-sha256sums_x86_64=('6a7774559ab519f6ba0a5b646c59635f2d02d085f95b827477790deec6af64ef')
-sha256sums_aarch64=('1684e090fa093d115727fc0c5e2f5ec52ee9346f72e033d1079fbc00ef34eb2b')
+sha256sums_x86_64=('ca687263c193198b42eb3feff6bce64a26637c56488c8cb1d6048c3bf64e8ac7')
+sha256sums_aarch64=('d573bfa93bd23d5d36d239bc1374bd23e9150217d13bdcb424bb6dfc5fabc0e6')
 
 package() {
   install -Dm755 "tfplan2md" "${pkgdir}/usr/bin/tfplan2md"

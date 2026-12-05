@@ -1,6 +1,6 @@
 pkgbase = tfplan2md-bin
 	pkgdesc = Convert Terraform plans into readable Markdown
-	pkgver = 1.50.0
+	pkgver = 1.51.0
 	pkgrel = 1
 	url = https://github.com/oocx/tfplan2md
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = tfplan2md-bin
 	provides = tfplan2md
 	conflicts = tfplan2md
 	options = !debug
-	source = tfplan2md-bin-1.50.0-LICENSE::https://raw.githubusercontent.com/oocx/tfplan2md/v1.50.0/LICENSE
+	source = tfplan2md-bin-1.51.0-LICENSE::https://raw.githubusercontent.com/oocx/tfplan2md/v1.51.0/LICENSE
 	sha256sums = 9f167dc18993c8881ae6bbd9b9b231c9cc2f04a78f6969436a024109387b32c9
-	source_x86_64 = tfplan2md-bin-1.50.0-x86_64.tar.gz::https://github.com/oocx/tfplan2md/releases/download/v1.50.0/tfplan2md_1.50.0_linux-x64.tar.gz
-	sha256sums_x86_64 = 6a7774559ab519f6ba0a5b646c59635f2d02d085f95b827477790deec6af64ef
-	source_aarch64 = tfplan2md-bin-1.50.0-aarch64.tar.gz::https://github.com/oocx/tfplan2md/releases/download/v1.50.0/tfplan2md_1.50.0_linux-arm64.tar.gz
-	sha256sums_aarch64 = 1684e090fa093d115727fc0c5e2f5ec52ee9346f72e033d1079fbc00ef34eb2b
+	source_x86_64 = tfplan2md-bin-1.51.0-x86_64.tar.gz::https://github.com/oocx/tfplan2md/releases/download/v1.51.0/tfplan2md_1.51.0_linux-x64.tar.gz
+	sha256sums_x86_64 = ca687263c193198b42eb3feff6bce64a26637c56488c8cb1d6048c3bf64e8ac7
+	source_aarch64 = tfplan2md-bin-1.51.0-aarch64.tar.gz::https://github.com/oocx/tfplan2md/releases/download/v1.51.0/tfplan2md_1.51.0_linux-arm64.tar.gz
+	sha256sums_aarch64 = d573bfa93bd23d5d36d239bc1374bd23e9150217d13bdcb424bb6dfc5fabc0e6
 
 pkgname = tfplan2md-bin
