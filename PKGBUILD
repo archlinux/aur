@@ -2,7 +2,7 @@
 
 _basename=freetoken-desktop
 pkgname=${_basename}-bin
-pkgver=0.2.0_beta.27
+pkgver=0.2.0_beta.28
 _pkgver=${pkgver/_/-}
 pkgrel=1
 pkgdesc="FreeToken brings datacenter-scale model serving to your desktop. Run massive models locally, fast and efficiently."
@@ -18,7 +18,7 @@ makedepends=("libarchive")
 
 source=("${_basename}-${pkgver}.pkg.tar.zst::${url}-Web/releases/download/v${_pkgver}/freetoken-desktop-x86_64.pkg.tar.zst")
 
-sha256sums=('164a05ae70354ccba446f169bba8ae0d732422e09a51fc1713593c436d3c18d7')
+sha256sums=('71337951159c62374a61cac72cc1853d2ef427ba8b2b5f24a1ab3342680e665f')
 
 package() {
   bsdtar -xf ${_basename}-${pkgver}.pkg.tar.zst -C "$pkgdir"
