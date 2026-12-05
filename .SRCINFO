@@ -1,6 +1,6 @@
 pkgbase = telegram-bot-api
 	pkgdesc = Telegram Bot API server
-	pkgver = 10.3
+	pkgver = 10.5
 	pkgrel = 1
 	url = https://core.telegram.org/bots
 	arch = aarch64
@@ -17,8 +17,8 @@ pkgbase = telegram-bot-api
 	depends = zlib
 	provides = telegram-bot-api
 	conflicts = telegram-bot-api-git
-	source = git+https://github.com/tdlib/telegram-bot-api.git#commit=e3e9dd8e5b3d7ab8537cd5a10dc31d5ffa8f82d1
-	source = git+https://github.com/tdlib/td.git#commit=bc9c263e2bfee06aaab41e82db51a103376030bc
+	source = git+https://github.com/tdlib/telegram-bot-api.git#commit=5df614c91dab8662cfbb24a501ec89949fdcfebb
+	source = git+https://github.com/tdlib/td.git#commit=f10611ee1f03f91ddae8185483a1ccfd3d664668
 	sha256sums = SKIP
 	sha256sums = SKIP
 

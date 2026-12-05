@@ -1,10 +1,10 @@
 # Maintainer: Maria Lisina <sekoohaka.sarisan@gmail.com>
 
 pkgname=telegram-bot-api
-pkgver=10.3
+pkgver=10.5
 pkgrel=1
-_commit=e3e9dd8e5b3d7ab8537cd5a10dc31d5ffa8f82d1
-_td_commit=bc9c263e2bfee06aaab41e82db51a103376030bc
+_commit=5df614c91dab8662cfbb24a501ec89949fdcfebb
+_td_commit=f10611ee1f03f91ddae8185483a1ccfd3d664668
 pkgdesc="Telegram Bot API server"
 arch=('aarch64' 'armv7h' 'i686' 'x86_64')
 url="https://core.telegram.org/bots"
