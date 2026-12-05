@@ -1,6 +1,6 @@
 pkgbase = soroi-moorings
 	pkgdesc = Every dev server that runs on this computer: project, port, page title and state, with Rosé Pine themes
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = soroi-moorings
 	depends = libxrandr
 	optdepends = docker: published ports of containers
 	optdepends = xdg-utils: open pages and folders
-	source = soroi-moorings-0.2.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/moorings-v0.2.0.tar.gz
-	sha256sums = d61b5bdce16b67e7e89eebddbec5e4a094840ed42e7a08445b5776600689a8fe
+	source = soroi-moorings-0.2.1.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/moorings-v0.2.1.tar.gz
+	sha256sums = ffddb5609546b8b833d5316a7a7ce8911346fd3a0f3c88373bc0d0cc5e8eafb3
 
 pkgname = soroi-moorings
