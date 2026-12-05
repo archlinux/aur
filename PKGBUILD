@@ -1,6 +1,6 @@
 # Maintainer: Odin Vex <https://aur.archlinux.org/account/OdinVex/>
 pkgname=mint-artwork
-pkgver=1.9.9
+pkgver=2.0.0
 pkgrel=1
 epoch=2
 pkgdesc="Linux Mint Artwork and Resources."
