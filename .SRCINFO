@@ -1,6 +1,6 @@
 pkgbase = atomic-chat-bin
 	pkgdesc = Local AI app and inference engine for agents: run open-weight LLMs locally (https://atomic.chat)
-	pkgver = 2.6.2
+	pkgver = 2.6.4
 	pkgrel = 1
 	url = https://github.com/AtomicBot-ai/Atomic-Chat
 	install = atomic-chat-bin.install
@@ -27,9 +27,9 @@ pkgbase = atomic-chat-bin
 	conflicts = atomic-chat
 	options = !strip
 	options = !debug
-	source_x86_64 = atomic-chat-2.6.2-x86_64.deb::https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.6.2/atomic-chat_2.6.2_amd64.deb
-	sha256sums_x86_64 = 02a271ca70581b3aa437dd67338f00fedda4a67211eb17cd72d0d1bd5fc0d6b9
-	source_aarch64 = atomic-chat-2.6.2-aarch64.deb::https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.6.2/atomic-chat_2.6.2_arm64.deb
-	sha256sums_aarch64 = 11f4d726b0325e3fa1754116fa16e467749186eee7a441b5a0c3b99fc19b3eb0
+	source_x86_64 = atomic-chat-2.6.4-x86_64.deb::https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.6.4/atomic-chat_2.6.4_amd64.deb
+	sha256sums_x86_64 = 612bfa6697e03208213498b3ed8cdc2eb84fc848c8d7776fcd0d6607273646f3
+	source_aarch64 = atomic-chat-2.6.4-aarch64.deb::https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.6.4/atomic-chat_2.6.4_arm64.deb
+	sha256sums_aarch64 = e06ad8db550246489b1793331cdda66bf726b634011c94db22507c537172295c
 
 pkgname = atomic-chat-bin
