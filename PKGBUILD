@@ -1,4 +1,4 @@
-# Maintainer: n0yd <deehark87@gmail.com>
+# Maintainer: n0yd <deehark87 at gmail dot com>
 _pkgname=project-avalanche
 pkgname=project-avalanche-bin
 pkgver=0.4.2
