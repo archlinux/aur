@@ -1,0 +1,6 @@
+# SourceForge has no nvchecker source type -- regex over the project's RSS
+# file listing. Project is "bochs", not necessarily the package name.
+[bochs-gdb-stub]
+source = "regex"
+url = "https://sourceforge.net/projects/bochs/rss?path=/"
+regex = 'bochs-([0-9.]+)\.tar\.gz'
