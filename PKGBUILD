@@ -6,7 +6,7 @@
 
 _pkgname="odamex"
 pkgname="$_pkgname"
-pkgver=12.3.0
+pkgver=12.4.0
 pkgrel=1
 pkgdesc='A free client/server multiplayer engine for the classic FPS Doom'
 url="https://github.com/odamex/odamex"
@@ -41,7 +41,7 @@ optdepends=(
 
 _pkgsrc="$_pkgname"
 source=("$_pkgsrc"::"git+$url.git#tag=$pkgver")
-sha256sums=('bf99febdb0daa6a56679230d21f830c4efb6c4b83f1fc1531fe663d225499c9f')
+sha256sums=('b5d45e76ec11dc5cc5c341310a5fce908d7c4856e26464e8aa93dc5acf507608')
 
 prepare() {
   cd "$_pkgsrc"
