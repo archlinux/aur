@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="MOB³ is a compact, self-contained browser for the terminal"
 
-pkgver=7.8.0
+pkgver=7.9.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -31,9 +31,9 @@ source_i686=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/
 source_aarch64=("${_appname}-${arch[2]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}_${_gitversion}_${_barch[2]}.tar.gz")
 sha256sums=('8d3c8284aa81bd6f00ada3f14d12da53dc70afa6b036ec3ee72eee002b083887'
             '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0')
-sha256sums_x86_64=('6017a639206dadf1315a0a95caf4ccab88628b4d537e0031b6ee1a700eca4d05')
-sha256sums_i686=('ab38df56c1dfd772374669dce38cc536234891a96b3b90388a43ead16181d384')
-sha256sums_aarch64=('c678eff85dcf41546bdee2f51b32446a6b3d34d4c3b93130eed87ec9bde9bed7')
+sha256sums_x86_64=('723bd96932bc22eb581fcfd33d208e90b1e20a85912a62eefae3be81ad6ffb1b')
+sha256sums_i686=('f59f817fff4196d2b026452279f7292a9ea603ae2557973396ad6df693036164')
+sha256sums_aarch64=('efe6dbfc9808d42495d02a535f83dd94b0fcab94dd68d439f1dcdfce9fc7734e')
 
 
 package() {
