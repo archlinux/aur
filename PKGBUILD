@@ -1,13 +1,14 @@
 # Maintainer: vikingowl <christian@nachtigall.dev>
 pkgname=owlry
-pkgver=2.8.2
+pkgver=2.9.0
 pkgrel=1
 pkgdesc='Wayland application launcher with a daemon and built-in providers'
 arch=('x86_64')
 url='https://somegit.dev/Owlibou/owlry'
-# Changelog: https://somegit.dev/Owlibou/owlry/src/tag/owlry-v2.8.2/CHANGELOG.md
-# Upgrade guide: https://somegit.dev/Owlibou/owlry/src/tag/owlry-v2.8.2/docs/upgrading.md
-# Release notes: https://somegit.dev/Owlibou/owlry/releases/tag/owlry-v2.8.2
+# Changelog, upgrade guide and release notes: https://somegit.dev/Owlibou/owlry/releases
+# The release workflow (.gitea/workflows/release.yml) builds the source tarball,
+# attaches it to the v$pkgver release and pushes this recipe to the AUR with the
+# first b2sum recomputed; the SKIP below is a placeholder.
 license=('GPL-3.0-or-later')
 depends=('bash' 'coreutils' 'glibc' 'glib2' 'gtk4' 'gtk4-layer-shell'
          'libgcc' 'openssl' 'pango' 'systemd' 'util-linux' 'which' 'xdg-utils')
@@ -25,22 +26,22 @@ optdepends=(
     'openssh: SSH provider'
     'uwsm: launch applications through Universal Wayland Session Manager'
 )
+# No owlry-debug split package: it ships no Rust sources (usr/src/debug is
+# empty) and namcap flags its build-id symlink.
+options=('!debug')
 install=owlry.install
-_commit=39083d27d25d6c53a13d4d2c4405552ed56bde66
 source=(
-    "$pkgname-$pkgver-$_commit.tar.gz::$url/archive/$_commit.tar.gz"
+    "$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz"
     'owlry-user-migrate-run.sh'
     'owlry-user-migrate.sh'
     'owlry-user-migrate.hook'
     'owlry-user-migrate.service'
 )
-b2sums=(
-    'ad45bcc87854d002c84d99517225b30540fdc844fa108305915a2a6f01eb5008e11b7c7b6aa5de3829d214fcefafeec2be298ca40fb743aa76e32623f8ead22d'
-    'c578b5e62b9e4e361b8b46ad56b75af4abf711a3cc5d29a223f99baaf97a0f730db85dc15132d4b84846155914b11dc19560d5b89937eb2831ce927a5f2674a1'
-    'b3b31c5ef7f02659e4d7fb5a3f0da4210af3eed2b4f4c8a60a83634d3dec7f56d22a5967bbdef79a07e6e567820266d0ec7df8013b5de60ffd4ce64e4d2e5655'
-    '020f2e3171bc51ae8547c143c1207da4f6708665ec40960d4ab8fbaea3ff237296895f63f7422e3984c17466d5ee6b048c492218f1bd40c87c81b602cf218465'
-    'b43c4ad151bf2ecd6a4255813bc4046c3d69e5115748da2389d5f24ae926d28353744a064fa6ad204f61dda78df3b79662dba10e540a008ff00885b2fc893f9c'
-)
+b2sums=('a5541836f10eabac9137e2c4be5dcd67a066b39d5078728f342044f70d2107e3ac8457b8698272213dfd66d9c2909dccdc0002c3e193d54eece02da88a7ee849'
+        'c578b5e62b9e4e361b8b46ad56b75af4abf711a3cc5d29a223f99baaf97a0f730db85dc15132d4b84846155914b11dc19560d5b89937eb2831ce927a5f2674a1'
+        'b3b31c5ef7f02659e4d7fb5a3f0da4210af3eed2b4f4c8a60a83634d3dec7f56d22a5967bbdef79a07e6e567820266d0ec7df8013b5de60ffd4ce64e4d2e5655'
+        '020f2e3171bc51ae8547c143c1207da4f6708665ec40960d4ab8fbaea3ff237296895f63f7422e3984c17466d5ee6b048c492218f1bd40c87c81b602cf218465'
+        'b43c4ad151bf2ecd6a4255813bc4046c3d69e5115748da2389d5f24ae926d28353744a064fa6ad204f61dda78df3b79662dba10e540a008ff00885b2fc893f9c')
 
 prepare() {
     cd "$srcdir/$pkgname" || return
