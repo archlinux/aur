@@ -1,0 +1,9 @@
+# Source is literally archive.ubuntu.com's pool, so track Ubuntu. Debian's own
+# archive no longer carries it (debianpkg returns nothing) even though our
+# pkgver 1.0.3_1.6 came from a Debian revision. from_pattern normalises
+# Debian's "1.0.3-1.6" separator to this tree's "1.0.3_1.6" style.
+[lockdev]
+source = "ubuntupkg"
+ubuntupkg = "lockdev"
+from_pattern = '^([0-9.]+)-(.+)$'
+to_pattern = '\1_\2'
