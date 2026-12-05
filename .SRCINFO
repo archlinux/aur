@@ -1,6 +1,6 @@
 pkgbase = calepin-bin
 	pkgdesc = Computational notebooks in Typst
-	pkgver = 0.0.64
+	pkgver = 0.0.65
 	pkgrel = 1
 	url = https://github.com/vincentarelbundock/calepin
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = calepin-bin
 	provides = calepin
 	conflicts = calepin
 	options = !debug
-	source_x86_64 = calepin-bin-0.0.64-x86_64.tar.xz::https://github.com/vincentarelbundock/calepin/releases/download/v0.0.64/calepin-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = 251aa5c18487f160fdb5a2059255f5f307704d88dfad531e0f96178ebe8f8aa4
-	source_aarch64 = calepin-bin-0.0.64-aarch64.tar.xz::https://github.com/vincentarelbundock/calepin/releases/download/v0.0.64/calepin-aarch64-unknown-linux-gnu.tar.xz
-	sha256sums_aarch64 = d2b62ca9024198e0b774846f30333ddc089fec5c60039f42544093318cf194d7
+	source_x86_64 = calepin-bin-0.0.65-x86_64.tar.xz::https://github.com/vincentarelbundock/calepin/releases/download/v0.0.65/calepin-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 73cbbe8f3e81fd762e82599c1c8ec519c8260abe4fb08d181b44f70875e528dd
+	source_aarch64 = calepin-bin-0.0.65-aarch64.tar.xz::https://github.com/vincentarelbundock/calepin/releases/download/v0.0.65/calepin-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = d5682bfb93d5e0023550a5c98bf0ae66ec78c6a1da3dd03c08864fad95aa11b9
 
 pkgname = calepin-bin
