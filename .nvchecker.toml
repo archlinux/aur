@@ -1,5 +1,5 @@
-[calinator-bin]
+[musinator-bin]
 source = "github"
-github = "smanookian/calinator"
+github = "smanookian/musinator"
 use_latest_release = true
 prefix = "v"
