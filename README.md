@@ -73,3 +73,22 @@ Arch package guidelines, PKGBUILD reference and Creating packages guide. These
 are under `/usr/share/doc/arch-wiki/html/en/`. Dependency declarations and fixed
 Git-source checksums also follow the installed makepkg handler and upstream
 `pyproject.toml`.
+
+### Prepared candidate
+
+Verified locally on 2026-12-06 from source
+`aef1a0e230e1a4ddd9d92bf12753ef159e155b1b`:
+
+- Fixed source checksum and generated `.SRCINFO` matched.
+- Full makepkg build passed 652 tests in 163.701 seconds, with zero skips using
+  the trusted test inputs. Release validation, recipe lint and REUSE checks passed.
+- The packaged launcher opened the app offscreen from isolated staging outside
+  the checkout. The desktop entry, icon, Python module and GUI title matched.
+- Fresh independent Sol review found no rename or recipe defects.
+
+Namcap cannot resolve the generated Python entrypoint's dotted function name or
+detect every Qt runtime dependency statically. The packaged module and actual
+launcher were verified; SVG and Wayland dependencies remain declared. Native
+Omarchy lifecycle remains unverified on this host.
+
+This is a prepared local package, not an AUR publication or system installation.
