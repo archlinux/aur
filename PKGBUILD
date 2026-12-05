@@ -1,6 +1,6 @@
 # Maintainer: Elias Ghafari <eliasghafari@disroot.org>
 pkgname="quantframe"
-pkgver=1.6.26
+pkgver=1.6.31
 pkgrel=1
 pkgdesc="Algorithmic trading program for Warframe"
 arch=("x86_64")
@@ -15,7 +15,7 @@ conflicts=('quantframe-git')
 makedepends=('git' 'nodejs' 'pnpm' 'rust' 'cargo' 'jq')
 options=(!lto)
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha512sums=('b5789152f5c6a7b69e643d3bfad1841e013075d157432c35e290b6b8bd3f5e5772b546450bd4f960cd89561efb62c0f89481447ad4f2c815b03849a85c44303e')
+sha512sums=('d9a7b5f78dec435d005e37d6a706d53c5621e36edada8202b410bfd4774a32000a773c5faced9ef3792692eb6f35749edb3e7ff9cfc6eb570201c92dec856336')
 
 prepare() {
 	cd "quantframe-react-${pkgver}"
@@ -46,9 +46,9 @@ package() {
 	# Binary
 	install -Dm755 "${outputDir}/Quantframe" "${pkgdir}/usr/bin/${pkgname}"
 
-	# Resources in Capital Q dir
+	# Put resources in their respective dir
 	mkdir -p "${pkgdir}/usr/lib/Quantframe/"
-	cp -r "${outputDir}/resources" "${pkgdir}/usr/lib/Quantframe/"
+	cp -r "src-tauri/resources" "${pkgdir}/usr/lib/Quantframe/"
 
 	# Icons
 	install -Dm644 "${iconsDir}/32x32.png" "$pkgdir/usr/share/icons/hicolor/32x32/apps/$pkgname.png"
