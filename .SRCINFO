@@ -1,0 +1,18 @@
+pkgbase = anselm-cc-git
+	pkgdesc = Anselm's C Compiler: C89 compiler written in C89 targeting native LP64
+	pkgver = r160.5e0692b
+	pkgrel = 1
+	url = https://github.com/thinkoid/anselm-cc
+	arch = x86_64
+	arch = aarch64
+	license = WTFPL
+	makedepends = git
+	depends = glibc
+	depends = gcc
+	optdepends = clang: alternative preprocessor/linker via ANSELM_CC_CPP/ANSELM_CC_CC
+	provides = anselm-cc
+	conflicts = anselm-cc
+	source = anselm-cc::git+https://github.com/thinkoid/anselm-cc.git
+	sha256sums = SKIP
+
+pkgname = anselm-cc-git
