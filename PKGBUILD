@@ -1,47 +1,50 @@
 # Maintainer: calmcrow <calmcrow@outlook.com>
 #
 # ============================================================
-#  winghexexplorer2-bin — Third-party repackaging
+#  winghexexplorer2-bin - Upstream pre-built release repackaging
 # ============================================================
-#  This is a third-party maintained binary package. Source and
-#  build process are fully open:
-#  - Source repo: https://github.com/calmcrow/winghexexplorer2-bin
-#  - Build: GitHub Actions pulls the author's official PKGBUILD
-#           (https://aur.archlinux.org/winghexexplorer2.git) daily,
-#           builds inside an Arch Linux container, and uploads the
-#           artifact to this repo's Releases; this -bin package
-#           downloads and installs it directly.
+#  Installs the official Arch package published by the upstream
+#  project in its GitHub Releases, with bundled runtime libraries
+#  removed so system (Arch) libraries are used instead.
+#
 #  - Upstream: https://github.com/Wing-summer/WingHexExplorer2
 #
-#  A confirmation notice is shown on install; make sure you trust
-#  this third-party packaging before using it.
+#  The upstream CI builds against a fixed Qt 6.10.0 and bundles the
+#  whole runtime (Qt, ICU, OpenSSL, libffi ...) into its packages so
+#  they work on any Linux distribution. On Arch that duplicates what
+#  the system already provides, so package() drops those copies and
+#  keeps only the application's own libWingPlugin.so.
 
 pkgname=winghexexplorer2-bin
-pkgver=2.3.8
+pkgver=3.0.0rc1
 pkgrel=1
-pkgdesc='A free, powerful, cross-platform hex editor (pre-built binary, third-party packaging)'
+pkgdesc='A free, powerful, cross-platform hex editor (upstream pre-built binary)'
 url='https://github.com/Wing-summer/WingHexExplorer2'
 arch=('x86_64')
 license=('AGPL-3.0-only')
-depends=('qt6-base' 'xdg-utils' 'shared-mime-info' 'desktop-file-utils' 'gtk-update-icon-cache')
+depends=('qt6-base' 'qt6-svg' 'qt6-tools')
 conflicts=('winghexexplorer2' 'winghexexplorer2-git')
 provides=('winghexexplorer2')
 options=('!strip')
-install=winghexexplorer2-bin.install
 
-_ghrepo='calmcrow/winghexexplorer2-bin'
-
-_pkgbase=winghexexplorer2
-_asset="$_pkgbase-$pkgver-$pkgrel-$CARCH.pkg.tar.zst"
-
-source=("$_asset::https://github.com/$_ghrepo/releases/download/v$pkgver/$_asset")
-noextract=("$_asset")
-# sha256 is written automatically by CI (build.yml) after building;
-# the placeholder below is only for the initial commit and will be
-# replaced on the first workflow run.
-sha256sums=('94251effeecee268094ee052328fa6308bc692bd11067f73f597e3aaad4c7528')
+_pkgver="${pkgver/rc/-rc}"
+_asset="WingHexExplorer2-${_pkgver}-linux-x86_64.pkg.tar.zst"
+source=("$_asset::https://github.com/Wing-summer/WingHexExplorer2/releases/download/v${_pkgver}/$_asset")
+sha256sums=('06d81e39acef727f613c052deb0db1734606f9b7145f8fae0745b70f410ab54b')
 
 package() {
-  bsdtar --exclude='.PKGINFO' --exclude='.MTREE' --exclude='.BUILDINFO' --exclude='.INSTALL' \
+  # Unpack the upstream Arch package, dropping its pacman metadata so
+  # this package owns every installed file.
+  bsdtar --exclude='.PKGINFO' --exclude='.MTREE' --exclude='.BUILDINFO' \
     -xf "$srcdir/$_asset" -C "$pkgdir"
+
+  local _libdir="$pkgdir/usr/lib/winghexexplorer2/lib"
+
+  # Drop the bundled generic runtime: Qt modules, ICU, OpenSSL and
+  # libffi. The system versions are used via the normal dynamic
+  # linker search path (no qt.conf / LD_LIBRARY_PATH override).
+  rm -f "$_libdir"/libQt6*.so* "$_libdir"/libicu*.so* \
+    "$_libdir"/libcrypto.so.* "$_libdir"/libffi.so.*
+  rm -rf "$pkgdir/usr/lib/winghexexplorer2/plugins" \
+    "$pkgdir/usr/lib/winghexexplorer2/bin/qt.conf"
 }
