@@ -1,6 +1,6 @@
 pkgbase = nebu-bin
 	pkgdesc = Model storage, inference runtime management, and API gateway
-	pkgver = 1.2.6
+	pkgver = 1.2.7
 	pkgrel = 1
 	url = https://github.com/nickheyer/nebu
 	license = MIT
@@ -18,10 +18,10 @@ pkgbase = nebu-bin
 	conflicts = nebu
 	provides = nebu
 	arch = aarch64
-	source_aarch64 = https://github.com/nickheyer/nebu/releases/download/v1.2.6/nebu_1.2.6_linux_arm64.tar.gz
-	sha256sums_aarch64 = 3e8cc79eb1e16d7e2c4ec0711501af2f6613e8c0ebe066732a3eca3ef046af2a
+	source_aarch64 = https://github.com/nickheyer/nebu/releases/download/v1.2.7/nebu_1.2.7_linux_arm64.tar.gz
+	sha256sums_aarch64 = 0b08de6cd665aa44f476aea85a3147cccf978b5374d2be6546855aefe5007dd5
 	arch = x86_64
-	source_x86_64 = https://github.com/nickheyer/nebu/releases/download/v1.2.6/nebu_1.2.6_linux_amd64.tar.gz
-	sha256sums_x86_64 = 23781cbbf0e87de438a91f8f5fc19f4fe49dbd892af0072102d3dd8f20cc20d8
+	source_x86_64 = https://github.com/nickheyer/nebu/releases/download/v1.2.7/nebu_1.2.7_linux_amd64.tar.gz
+	sha256sums_x86_64 = 15b26a4f20416f349552d795dc5eb56f5e385a901b89fa259b6ca6ba7863d4f0
 	
 pkgname = nebu-bin
