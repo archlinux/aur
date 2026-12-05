@@ -1,6 +1,6 @@
 pkgbase = regina-core
-	pkgdesc = Regina persistent terminal daemon and CLI (herdr-core / rgn, hc kept as an alias)
-	pkgver = 0.1.39
+	pkgdesc = Regina persistent terminal daemon and CLI (regina-core / rgn)
+	pkgver = 0.1.40
 	pkgrel = 1
 	url = https://github.com/patcito/regina
 	arch = x86_64
@@ -11,11 +11,9 @@ pkgbase = regina-core
 	makedepends = zig
 	depends = glibc
 	depends = gcc-libs
-	provides = herdr-core
-	conflicts = herdr-core
 	conflicts = regina-core-bin
 	options = !lto
-	source = regina::git+https://github.com/patcito/regina.git#tag=v0.1.39
+	source = regina::git+https://github.com/patcito/regina.git#tag=v0.1.40
 	sha256sums = SKIP
 
 pkgname = regina-core
