@@ -1,6 +1,6 @@
 pkgbase = rich-gradient-cli
 	pkgdesc = A CLI for creating rich renderables in gradient color
-	pkgver = 0.4.9
+	pkgver = 0.4.11
 	pkgrel = 1
 	url = https://github.com/maxludden/rich-gradient-cli
 	arch = any
@@ -18,7 +18,7 @@ pkgbase = rich-gradient-cli
 	depends = python-typer
 	depends = python-rich-gradient
 	provides = gradient
-	source = https://files.pythonhosted.org/packages/source/r/rich_gradient_cli/rich_gradient_cli-0.4.9.tar.gz
-	sha256sums = 5344ddd91e4afafe6b2c67a25817b045bb258ee0847233dc8ad8caa87ee860bc
+	source = https://files.pythonhosted.org/packages/source/r/rich_gradient_cli/rich_gradient_cli-0.4.11.tar.gz
+	sha256sums = 331ba3074765f2a44e9e8b4eea9013a1f2ed73e34f027ed10f7dd4fb98faafbb
 
 pkgname = rich-gradient-cli
