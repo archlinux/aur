@@ -1,0 +1,18 @@
+# First-run seed for Gamescope Stream, installed by polaris-start only when
+# ~/.config/polaris/polaris.conf does not exist yet. An existing config is
+# never touched: pick the mode in the web UI instead.
+#
+# Deliberately no `encoder =` line: NVENC is NVIDIA only, and this package has
+# to seed a working config on AMD and Intel hosts too.
+linux_stream_mode = gamescope_stream
+capture = portal
+
+# Legacy booleans Polaris still writes alongside the mode.
+headless_mode = enabled
+linux_use_cage_compositor = enabled
+linux_prefer_gpu_native_capture = disabled
+
+stream_audio = enabled
+enable_pairing = enabled
+enable_discovery = enabled
+max_sessions = 2

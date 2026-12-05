@@ -1,0 +1,39 @@
+[Unit]
+Description=Polaris game stream host (Gamescope Stream)
+Documentation=https://github.com/papi-ux/polaris/tree/master/scripts/install
+After=graphical-session.target polaris-gamescope-idle.service
+Wants=polaris-gamescope-idle.service
+# The package's default polaris.service runs the labwc/headless. Both hosts
+# would bind 47990, so they must never run together: enable one or the other.
+Conflicts=polaris.service
+StartLimitIntervalSec=500
+StartLimitBurst=5
+
+[Service]
+Type=simple
+# Waits for gamescope-0 (starting the idle unit if needed) and completes a
+# credentialed nested-session recovery left over from a crash.
+ExecStartPre=/usr/bin/polaris-wait-gamescope
+# polaris-start seeds ~/.config/polaris/polaris.conf from
+# /usr/share/polaris/polaris.conf.gamescope-stream.example on first run only,
+# then execs /usr/bin/polaris.
+ExecStart=/usr/bin/polaris-start
+Restart=on-failure
+RestartSec=5s
+# A restart asked for from the console or the tray exits with 75 (EX_TEMPFAIL);
+# restart the unit instead of the old process image, as polaris.service does.
+SuccessExitStatus=75
+RestartForceExitStatus=75
+LimitRTPRIO=95
+LimitNICE=-10
+Environment=GAMESCOPE_WAYLAND_DISPLAY=gamescope-0
+Environment=XDG_CURRENT_DESKTOP=gamescope
+# Deliberately no DISPLAY= here: gamescope's Xwayland display number is not
+# fixed, and Polaris reads the exact one from $XDG_RUNTIME_DIR/polaris-gamescope.env.
+# Do not PassEnvironment WAYLAND_DISPLAY — the host compositor must not
+# override the gamescope path.
+PassEnvironment=DISPLAY XDG_SESSION_TYPE XDG_SESSION_ID XAUTHORITY XDG_RUNTIME_DIR DBUS_SESSION_BUS_ADDRESS
+UnsetEnvironment=WAYLAND_DISPLAY
+
+[Install]
+WantedBy=xdg-desktop-autostart.target

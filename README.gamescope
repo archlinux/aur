@@ -1,0 +1,95 @@
+Polaris on Arch: Gamescope Stream
+==============================
+
+The package's default user service, polaris.service, runs the headless
+labwc (Private Stream) path. This package also ships the Gamescope Stream
+stack from upstream's scripts/install directory:
+
+  /usr/bin/polaris-gamescope-idle      headless gamescope holding gamescope-0
+  /usr/bin/polaris-wait-gamescope      ExecStartPre: waits for gamescope-0
+  /usr/bin/polaris-start               seeds ~/.config/polaris/polaris.conf once
+  /usr/bin/polaris-gamescope-session   nested Steam/WSI session helper (upstream binary)
+  /usr/lib/systemd/user/polaris-gamescope-idle.service
+  /usr/lib/systemd/user/polaris-gamescope.service
+  /usr/share/polaris/polaris.conf.gamescope-stream.example
+
+Nothing here runs until you enable it.
+
+
+Requirements
+------------
+
+  sudo pacman -S gamescope          # in extra
+  # xdg-desktop-portal + a backend for your desktop, if not already present
+
+Polaris only offers linux_stream_mode = gamescope_stream when gamescope is
+on PATH. It then attaches to the idle gamescope-0 socket, restarting
+polaris-gamescope-idle.service when the HDR/SDR flags have to change, and
+falls back to spawning its own headless gamescope when the idle unit is not
+there.
+
+
+Enabling
+--------
+
+  systemctl --user disable --now polaris        # the two hosts share port 47990
+  systemctl --user enable --now polaris-gamescope
+
+polaris-gamescope.service pulls in polaris-gamescope-idle.service through
+Wants= and declares Conflicts=polaris.service. Enabling both is not
+supported: you would get two hosts fighting over the same port.
+
+To go back to the default path:
+
+  systemctl --user disable --now polaris-gamescope polaris-gamescope-idle
+  systemctl --user enable --now polaris
+
+The config seed only applies to a fresh ~/.config/polaris/polaris.conf.
+If you already have one, choose Gamescope Stream in the web UI (or set
+linux_stream_mode = gamescope_stream yourself) instead.
+
+
+HDR
+---
+
+gamescope is required for one of the two capture paths that can carry HDR (the
+other is KMS capture of an HDR-capable output), but Arch's stock gamescope
+streams SDR: HDR10 end to end needs the 10-bit PQ PipeWire formats from
+Polaris's gamescope patch, which is not upstream
+(ValveSoftware/gamescope#2270). With stock gamescope, Polaris 1.5.0 refuses an
+HDR request with an HDR-unavailable reason instead of silently sending SDR.
+
+If you build a patched gamescope, point the stack at it with a drop-in:
+
+  systemctl --user edit polaris-gamescope-idle
+  [Service]
+  Environment=POLARIS_GAMESCOPE_BIN=/usr/local/bin/gamescope
+
+
+Geometry
+--------
+
+The idle compositor defaults to 3840x2160@120 (the helper's own defaults).
+Override per host without editing package files:
+
+  systemctl --user edit polaris-gamescope-idle
+  [Service]
+  Environment=POLARIS_HDR_WIDTH=2560
+  Environment=POLARIS_HDR_HEIGHT=1440
+  Environment=POLARIS_HDR_REFRESH=120
+
+Multi-GPU hosts can pin the compositor's Vulkan device:
+
+  Environment=POLARIS_GAMESCOPE_PREFER_VK=1002:744c
+
+
+Troubleshooting
+---------------
+
+  systemctl --user status polaris-gamescope polaris-gamescope-idle
+  journalctl --user -u polaris-gamescope -f
+  ls -l "$XDG_RUNTIME_DIR"/gamescope-0 "$XDG_RUNTIME_DIR"/polaris-gamescope.*
+
+Polaris logs which runtime it used on each stream start; look for
+"gamescope_runtime: attached to validated gamescope-0" or
+"started owned gamescope".

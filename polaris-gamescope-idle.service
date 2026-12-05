@@ -1,0 +1,27 @@
+[Unit]
+Description=Idle gamescope for Polaris (portal capture target)
+Documentation=https://github.com/papi-ux/polaris/tree/master/scripts/install
+After=graphical-session.target
+PartOf=graphical-session.target
+# Do not spin forever when gamescope is missing or a Vulkan device is unusable.
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/polaris-gamescope-idle
+# upstream note: gamescope ABRT ends the wrapper with a plain exit 134, which
+# Restart=on-abnormal would treat as a clean exit and leave the unit failed
+# with orphan gamescope-0 sockets behind. on-failure restarts that case, and an
+# explicit `systemctl --user stop` is still not restarted.
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=10s
+# Geometry defaults to 3840x2160@120 in the helper; override per host with
+# `systemctl --user edit polaris-gamescope-idle` and Environment= lines.
+PassEnvironment=XDG_RUNTIME_DIR DBUS_SESSION_BUS_ADDRESS
+# The host compositor must not leak into the idle compositor's probes.
+UnsetEnvironment=WAYLAND_DISPLAY
+
+[Install]
+WantedBy=graphical-session.target
