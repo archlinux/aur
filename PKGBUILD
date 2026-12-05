@@ -4,17 +4,15 @@ pkgname=flc-bin
 _pkgname=flc
 _appname=FLC
 pkgver=9.0.8
-pkgrel=1
+pkgrel=2
 pkgdesc="Foundry Lightweight Client: lightweight desktop app for managing and connecting to Foundry Virtual Tabletop servers"
 arch=('x86_64')
 url="https://github.com/phenomen/flc"
 license=('MIT' 'BSD-3-Clause')
-depends=('gtk4' 'glib2' 'gdk-pixbuf2' 'graphene' 'wayland' 'nss' 'nspr' 'at-spi2-core' 'libcups' 'dbus' 'mesa'
-         'libx11' 'libxcb' 'libxcomposite' 'libxdamage' 'libxext' 'libxfixes' 'libxrandr'
-         'libxkbcommon' 'cairo' 'pango' 'alsa-lib' 'expat' 'systemd-libs' 'libgcc' 'glibc' 'bash' 'hicolor-icon-theme')
+depends=('hicolor-icon-theme')
 provides=("$_pkgname")
 conflicts=("$_pkgname")
-options=('!strip' '!debug')
+options=('!strip' '!debug' 'emptydirs')
 source=("$_appname-$pkgver.AppImage::$url/releases/download/flc-v$pkgver/${_appname}_${pkgver}_amd64.AppImage"
         "LICENSE-$pkgver.md::https://raw.githubusercontent.com/phenomen/flc/flc-v$pkgver/LICENSE.md"
         "LICENSE-CEF.txt::https://bitbucket.org/chromiumembedded/cef/raw/master/LICENSE.txt")
@@ -30,37 +28,23 @@ prepare() {
 }
 
 package() {
-  cd squashfs-root
-  local dest="$pkgdir/usr/lib/$_pkgname" launcher f s
-
-  # The AppImage is packed with sharun: shared/bin holds the real programs, bin/ holds CEF
-  # (libcef.so, its data files and locales) plus copies of the sharun launcher, which are skipped.
-  [ -f "shared/bin/$_pkgname" ] || { echo "ERROR: shared/bin/$_pkgname not found; the AppImage layout changed" >&2; return 1; }
-  [ -f bin/libcef.so ] || { echo "ERROR: bin/libcef.so not found; the AppImage layout changed" >&2; return 1; }
-  s=$(stat -c %i sharun)
+  # The whole AppImage, unpacked: the app, CEF and the libraries it ships with, started through
+  # its own AppRun (sharun) exactly as the AppImage does - just without mounting an image.
+  local dest="$pkgdir/usr/lib/$_pkgname"
+  [ -x squashfs-root/AppRun ] || { echo "ERROR: AppRun not found in the AppImage" >&2; return 1; }
   install -d "$dest"
-  for f in bin/*; do
-    [ "$(stat -c %i "$f")" = "$s" ] && continue
-    case "$f" in *.hook) continue ;; esac
-    cp -a --no-preserve=ownership "$f" "$dest/"
-  done
-  install -Dm755 "shared/bin/$_pkgname" "$dest/$_pkgname"
-  [ -f shared/bin/chrome-sandbox ] && install -Dm755 shared/bin/chrome-sandbox "$dest/chrome-sandbox"
+  cp -a --no-preserve=ownership squashfs-root/. "$dest/"
+  chmod -R u+rwX,go+rX,go-w "$dest"
 
-  # Launcher: the binary loads libcef.so from its own folder.
-  launcher="$pkgdir/usr/bin/$_pkgname"
-  install -d "${launcher%/*}"
-  printf '%s\n' '#!/bin/sh' \
-    "export LD_LIBRARY_PATH=\"/usr/lib/$_pkgname\${LD_LIBRARY_PATH:+:\$LD_LIBRARY_PATH}\"" \
-    "exec /usr/lib/$_pkgname/$_pkgname \"\$@\"" > "$launcher"
-  chmod 755 "$launcher"
+  install -d "$pkgdir/usr/bin"
+  printf '%s\n' '#!/bin/sh' "exec /usr/lib/$_pkgname/AppRun \"\$@\"" > "$pkgdir/usr/bin/$_pkgname"
+  chmod 755 "$pkgdir/usr/bin/$_pkgname"
 
-  # Desktop file and the app's own icon (the AppImage's share/icons holds unrelated icons).
-  install -Dm644 "$_appname.desktop" "$pkgdir/usr/share/applications/$_pkgname.desktop"
+  install -Dm644 "squashfs-root/$_appname.desktop" "$pkgdir/usr/share/applications/$_pkgname.desktop"
   sed -i -e "s|^Exec=.*|Exec=$_pkgname %U|" -e "s|^Icon=.*|Icon=$_pkgname|" -e '/^X-AppImage-/d' \
     "$pkgdir/usr/share/applications/$_pkgname.desktop"
-  local png="$_appname.png" w
-  [ -f "$png" ] || png=.DirIcon
+  local png="squashfs-root/$_appname.png" w
+  [ -f "$png" ] || png=squashfs-root/.DirIcon
   w=$(od -An -tu1 -j16 -N4 "$png" | awk '{print $1*16777216 + $2*65536 + $3*256 + $4}')
   case "$w" in
     16|22|24|32|48|64|96|128|256|512) install -Dm644 "$png" "$pkgdir/usr/share/icons/hicolor/${w}x${w}/apps/$_pkgname.png" ;;
