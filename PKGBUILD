@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=pago-bin
-pkgver=0.25.1
+pkgver=0.26.0
 pkgrel=1
 pkgdesc="Command-line password manager"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/dbohdan
 source_x86_64=("${pkgname}-${pkgver}-x86_64.zip::${_dl}/pago-v${pkgver}-linux-amd64.zip")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.zip::${_dl}/pago-v${pkgver}-linux-arm64.zip")
 sha256sums=('19f1be1ef513d5c33ef7b9eeecafcaf9e7dcd4a445e3025ce07b02c54ccb529d')
-sha256sums_x86_64=('764da4e50ee6ec6e61259475f636a44999a7a742a7f8c0511dca117b81b1ba6c')
-sha256sums_aarch64=('2dd593960fb24325febe9e692f7fe583cfb86f2578d98486f6aea42828ada8d7')
+sha256sums_x86_64=('c4bfd151731da2a24ed69d1b4b78ec5d95a7ee61205c4522c4b03b66403c9510')
+sha256sums_aarch64=('1d4723fa42bbc1c629ba102bfcb65b1abeedb4d5b566856ae505d44519f95115')
 
 package() {
   local _dir
