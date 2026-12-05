@@ -1,0 +1,24 @@
+Find the ROCm libraries in the installed CMake config. With
+STRUMPACK_USE_HIP the strumpack target links roc::hipblas,
+roc::rocblas, roc::rocsolver and roc::hipsparse publicly, but
+strumpack-config.cmake didn't find_dependency() them, so
+find_package(STRUMPACK) failed in downstream projects.
+diff --git a/cmake/strumpack-config.cmake.in b/cmake/strumpack-config.cmake.in
+index e58e9bb..14acffa 100644
+--- a/cmake/strumpack-config.cmake.in
++++ b/cmake/strumpack-config.cmake.in
+@@ -14,6 +14,14 @@ if(@STRUMPACK_USE_CUDA@) # STRUMPACK_USE_CUDA
+   find_dependency(CUDAToolkit)
+ endif()
+ 
++if(@STRUMPACK_USE_HIP@) # STRUMPACK_USE_HIP
++  find_dependency(hip)
++  find_dependency(hipblas)
++  find_dependency(hipsparse)
++  find_dependency(rocsolver)
++  find_dependency(rocblas)
++endif()
++
+ if(@STRUMPACK_USE_OPENMP@) # STRUMPACK_USE_OPENMP
+   find_dependency(OpenMP)
+ endif()
