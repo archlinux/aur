@@ -1,8 +1,8 @@
 # Maintainer: Fabien LEFEBVRE <contact@d1ceward.com>
 
 pkgname=gliderlabs-sigil
-pkgver=0.12.1
-pkgrel=2
+pkgver=0.13.0
+pkgrel=1
 pkgdesc='Standalone string interpolator and template processor'
 arch=('x86_64')
 url='https://github.com/gliderlabs/sigil'
@@ -10,7 +10,7 @@ license=('BSD')
 # a package with the same name exists and provides a binary with the same name
 conflicts=('sigil')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('d6d2669cbf218fe52f4a4a74cb977c260a47910eb11e4e8685961fc49996f963')
+sha256sums=('962e7f1ad25327b10806fc5f7c6176d31f4b700963fe9047fd66d5fe58a61aef')
 makedepends=('go')
 
 build() {
