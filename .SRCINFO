@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-sq
 	pkgdesc = Albanian language pack for Firefox Nightly
-	pkgver = 164.0a1.20261204.215948
+	pkgver = 164.0a1.20261205.094608
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-sq
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-sq-164.0a1.20261204.215948.xpi
-	source = firefox-nightly-i18n-sq-164.0a1.20261204.215948.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.sq.langpack.xpi
+	noextract = firefox-nightly-i18n-sq-164.0a1.20261205.094608.xpi
+	source = firefox-nightly-i18n-sq-164.0a1.20261205.094608.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.sq.langpack.xpi
 	sha256sums = e0719e1d6442f9ad50f765e6342068c0e8a0684f6f7d62d128e5331553db7802
 
 pkgname = firefox-nightly-i18n-sq
