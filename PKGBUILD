@@ -1,16 +1,16 @@
 # Maintainer: Chocobo1 <chocobo1 AT archlinux DOT net>
 
 pkgname=avm-git
-pkgver=1.0.0.r5.g638905e970
+pkgver=1.0.0.r453.g0bafa3d252
 pkgrel=1
 pkgdesc="AVM (AOM Video Model) is the reference software for AV2 codec from Alliance for Open Media"
 arch=('i686' 'x86_64')
 url="https://github.com/AOMediaCodec/avm"
 license=('BSD-3-Clause' 'LicenseRef-avm')
-depends=('glibc' 'libgcc' 'libstdc++' 'nasm')
-makedepends=('git' 'cmake')
+depends=('glibc' 'libgcc' 'libstdc++')
+makedepends=('git' 'cmake' 'nasm')
 provides=("avm=$pkgver")
-conflicts=('avm' 'aom')
+conflicts=('avm')
 options=('staticlibs')
 source=("git+https://github.com/AOMediaCodec/avm.git")
 sha256sums=('SKIP')
@@ -33,7 +33,7 @@ build() {
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX="/usr" \
     -DCMAKE_INSTALL_LIBDIR="lib" \
-    -DCMAKE_POLICY_VERSION_MINIMUM="3.5" \
+    -DENABLE_EXAMPLES=OFF \
     ./
   cmake --build "_build"
 }
