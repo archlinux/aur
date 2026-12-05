@@ -2,7 +2,7 @@
 
 pkgname=xbox-cli-bin
 _pkgname=xbox-cli
-pkgver=0.6.1
+pkgver=0.7.1
 pkgrel=1
 pkgdesc="Official Xbox CLI to build, release and operate Xbox games from the terminal"
 arch=('x86_64')
@@ -13,7 +13,7 @@ provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 options=('!strip' '!debug')
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.zip::${url}/releases/download/v${pkgver}/xbox-linux-x64.zip")
-sha256sums_x86_64=('060564ba608c7b59edbe8ea443232d11e1cec060ac0d3b6e88f421db7b500d14')
+sha256sums_x86_64=('bcf570d33020ad6aca4846fbe35b2967171869f999f18457aba48d6857b7d10d')
 
 package() {
   install -Dm755 xbox -t "${pkgdir}/usr/bin"
