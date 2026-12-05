@@ -3,7 +3,7 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=bindaru-bin
-pkgver=0.1.18
+pkgver=0.1.19
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/bindaru'
@@ -11,15 +11,15 @@ pkgdesc='pacman and AUR package store for uQ, with a visible AUR review gate (pr
 license=('GPL-3.0-or-later')
 depends=('pacman' 'polkit' 'git' 'base-devel' 'curl' 'qt6-declarative' 'kirigami')
 optdepends=('uq: the Software page in uQ Settings')
-provides=('bindaru=0.1.18')
+provides=('bindaru=0.1.19')
 conflicts=('bindaru' 'bindle<0.1.47' 'oysterav<0.5.0' 'uq<0.3.41')
 options=('!strip' '!debug')
-source=('bindaru-0.1.18-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/bindaru/releases/download/v0.1.18/bindaru-0.1.18-1-x86_64.pkg.tar.zst')
-noextract=('bindaru-0.1.18-1-x86_64.pkg.tar.zst')
-sha256sums=('d0ae9d0a4e849b2a8b7065b0349112a85b468ce8ce59a89db6a832554c8e47fd')
+source=('bindaru-0.1.19-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/bindaru/releases/download/v0.1.19/bindaru-0.1.19-1-x86_64.pkg.tar.zst')
+noextract=('bindaru-0.1.19-1-x86_64.pkg.tar.zst')
+sha256sums=('b9fe438bf8b12091b6e15eb1aca81e209d357fc98d2de6ebefb564b4cd2aae1a')
 
 package() {
-    bsdtar -xpf "$srcdir/bindaru-0.1.18-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
+    bsdtar -xpf "$srcdir/bindaru-0.1.19-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
         --exclude .MTREE --exclude .INSTALL --exclude .CHANGELOG
     [ ! -d "$pkgdir/usr/share/licenses/bindaru" ] || mv "$pkgdir/usr/share/licenses/bindaru" "$pkgdir/usr/share/licenses/bindaru-bin"
 }
