@@ -31,7 +31,7 @@
 #   Downloads default to the XDG download directory; $XDG_DATA_HOME/com.versadown.desktop/downloads is the fallback.
 #   Enabling link association rewrites $XDG_CONFIG_HOME/mimeapps.list, which is not owned by this package.
 pkgname='versadown-bin'
-pkgver='0.4.0'
+pkgver='0.4.1'
 pkgrel=1
 pkgdesc='Local-first universal download manager'
 arch=('x86_64')
@@ -45,9 +45,9 @@ conflicts=('versadown')
 replaces=()
 options=('!strip' '!debug')
 backup=()
-source=('VersaDown_0.4.0_amd64.deb::https://github.com/liuwenhuan/versadown/releases/download/v0.4.0/VersaDown_0.4.0_amd64.deb')
-sha256sums=('1e4adca60ed76639e1a3804982c903d638ca40c0cbe8786627a883af868f8ac9')
-noextract=('VersaDown_0.4.0_amd64.deb')
+source=('VersaDown_0.4.1_amd64.deb::https://github.com/liuwenhuan/versadown/releases/download/v0.4.1/VersaDown_0.4.1_amd64.deb')
+sha256sums=('24d692a158240398510009bad070f3b2971384873105bbe340009554e334302c')
+noextract=('VersaDown_0.4.1_amd64.deb')
 
 prepare() {
 cd "$srcdir"
