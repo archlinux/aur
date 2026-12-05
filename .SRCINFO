@@ -1,6 +1,6 @@
 pkgbase = pacdelta
 	pkgdesc = Fast, byte-exact pacman sync database updates over slow links
-	pkgver = 0.5.2
+	pkgver = 0.5.3
 	pkgrel = 1
 	url = https://github.com/hjalves/pacdelta
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = pacdelta
 	depends = curl
 	depends = gzip
 	optdepends = pacman-contrib: pacdelta-checkupdates
-	source = pacdelta-0.5.2.tar.gz::https://github.com/hjalves/pacdelta/archive/refs/tags/v0.5.2.tar.gz
-	sha256sums = f131dda5d97c0554766f6ebc1193ccb65452f0d063b353f033cf46340be819a4
+	source = pacdelta-0.5.3.tar.gz::https://github.com/hjalves/pacdelta/archive/refs/tags/v0.5.3.tar.gz
+	sha256sums = 84602a803ce793ea0f47f54259ec2b253c4f0933a3dd3a8027e0c5ed84954211
 
 pkgname = pacdelta
