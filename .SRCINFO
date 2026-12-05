@@ -1,6 +1,6 @@
 pkgbase = gt3-revisited-bin
 	pkgdesc = Open reimplementation of the Gran Turismo 3 A-Spec engine
-	pkgver = 0.9.3
+	pkgver = 0.9.4
 	pkgrel = 1
 	url = https://github.com/matt-pulsipher/GT3-revisited
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = gt3-revisited-bin
 	optdepends = mesa: OpenGL ES and Mesa Vulkan drivers
 	provides = gt3-revisited
 	conflicts = gt3-revisited
-	source = https://github.com/matt-pulsipher/GT3-revisited/releases/download/v0.9.3/gt3r-linux-x86_64.tar.gz
-	sha256sums = 54e390dc79208e770625a3882ccd34f8852e01512fe280a11010aee1d553d922
+	source = https://github.com/matt-pulsipher/GT3-revisited/releases/download/v0.9.4/gt3r-linux-x86_64.tar.gz
+	sha256sums = 3f992c5f73b60daa4ad9f5b6009b5ea212a1f126cd4c796618538021a77bcc45
 
 pkgname = gt3-revisited-bin
