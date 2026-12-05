@@ -3,7 +3,7 @@
 pkgname=tencent-qq
 _base_pkgver=3.2.36-55173
 pkgver=3.2.36_55173
-pkgrel=1
+pkgrel=2
 pkgdesc="Tencent QQ for Linux with native Wayland auto-detection and secure Bubblewrap sandbox"
 arch=('x86_64' 'aarch64' 'loong64')
 url="https://im.qq.com/linuxqq/"
@@ -21,6 +21,7 @@ depends=(
 )
 optdepends=(
     'libappindicator-gtk3: System tray icon support'
+    'xdg-desktop-portal: Desktop portal integration for opening links/files in host apps and file dialogs'
 )
 options=(!strip !debug)
 
@@ -38,7 +39,7 @@ source_loong64=("${pkgname}-${pkgver}-loongarch64.deb::${_url_prefix}/linuxqq_${
 noextract=("${pkgname}-${pkgver}-"{amd64,arm64,loongarch64}.deb)
 
 sha256sums=(
-    'aeff82a282e0f5f68b070b07627b0c0597d80eb217da29828d3ce168a89038cd'
+    '39e6debe04db693a1b03349a5932798910a8b60ee156c73f55bad4e5e4837d94'
     'a06f6e4f1674de4bc4895d8e499d83814b2fefea88b3c1cbf49621c137495ba9'
     '74ebe2e5775c75d1e62a76ea0304bc77851ee5db92e539b94af264d25ac184dc'
 )

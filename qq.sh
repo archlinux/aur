@@ -2,7 +2,7 @@
 #
 # Launcher script for tencent-qq
 # Provides native Wayland auto-detection, Fcitx5 text-input-v3 support,
-# user flags loading, and a lightweight privacy sandbox using bubblewrap.
+# user flags loading, desktop portal URL forwarding, and a lightweight privacy sandbox using bubblewrap.
 #
 
 set -e
@@ -44,6 +44,8 @@ fi
 # - Direct host $HOME mapping ensures drag-and-drop file sending & native dialogs work
 # - Mask ~/.ssh and ~/.gnupg with empty tmpfs to protect user keys
 # - Pass through GPU (/dev/dri) and Audio (/dev/snd) for hardware acceleration and calls
+# - Forward web links and files to host browser/apps via XDG Desktop Portal
+#   (prevents launching a duplicate browser inside the sandbox and corrupting host browser locks)
 if command -v bwrap >/dev/null 2>&1; then
     BWRAP_ARGS=(
         --ro-bind / /
@@ -61,6 +63,98 @@ if command -v bwrap >/dev/null 2>&1; then
         --tmpfs "${HOME}/.gnupg"
         --unshare-pid
     )
+    if [[ -n "${XDG_RUNTIME_DIR}" && -d "${XDG_RUNTIME_DIR}" && -w "${XDG_RUNTIME_DIR}" ]] && command -v gdbus >/dev/null 2>&1; then
+        PORTAL_OPEN_WRAPPER="${XDG_RUNTIME_DIR}/qq-xdg-open"
+        PORTAL_OPEN_TMP="$(mktemp "${XDG_RUNTIME_DIR}/qq-xdg-open.XXXXXX")"
+        cat << 'EOF' > "${PORTAL_OPEN_TMP}"
+#!/usr/bin/env bash
+target=""
+after_dd=0
+for arg in "$@"; do
+    if (( after_dd )); then
+        target="$arg"
+        break
+    fi
+    if [[ "$arg" == "--" ]]; then
+        after_dd=1
+        continue
+    fi
+    if [[ "$arg" != -* ]]; then
+        target="$arg"
+        break
+    fi
+done
+
+if [[ -n "${target}" ]]; then
+    if [[ "${target}" =~ ^www\. ]]; then
+        target="http://${target}"
+    fi
+
+    if [[ ! -e "${target}" && "${target}" =~ ^[a-zA-Z][a-zA-Z0-9+.-]*: && ! "${target}" =~ ^file: ]]; then
+        if gdbus call --session \
+            --dest org.freedesktop.portal.Desktop \
+            --object-path /org/freedesktop/portal/desktop \
+            --method org.freedesktop.portal.OpenURI.OpenURI \
+            --timeout 5 \
+            "" "${target}" "{}" >/dev/null 2>&1; then
+            exit 0
+        fi
+    else
+        if [[ "${target}" =~ ^file:// ]]; then
+            file_path="${target#file://}"
+            file_path="${file_path#localhost}"
+            if [[ ! -e "${file_path}" && "${file_path}" == *%* ]]; then
+                decoded_path="${file_path//\\/\\\\}"
+                decoded_path="${decoded_path//%/\\x}"
+                printf -v decoded_path '%b' "${decoded_path}"
+                [[ -e "${decoded_path}" ]] && file_path="${decoded_path}"
+            fi
+        else
+            file_path="${target}"
+        fi
+
+        if [[ -d "${file_path}" ]]; then
+            if gdbus call --session \
+                --dest org.freedesktop.portal.Desktop \
+                --object-path /org/freedesktop/portal/desktop \
+                --method org.freedesktop.portal.OpenURI.OpenDirectory \
+                --timeout 5 \
+                "" "3" "{}" 3< "${file_path}" >/dev/null 2>&1; then
+                exit 0
+            fi
+        elif [[ -e "${file_path}" ]]; then
+            if gdbus call --session \
+                --dest org.freedesktop.portal.Desktop \
+                --object-path /org/freedesktop/portal/desktop \
+                --method org.freedesktop.portal.OpenURI.OpenFile \
+                --timeout 5 \
+                "" "3" "{}" 3< "${file_path}" >/dev/null 2>&1; then
+                exit 0
+            fi
+        fi
+    fi
+fi
+
+if [[ -x /tmp/.qq-xdg-open-real ]]; then
+    exec /tmp/.qq-xdg-open-real "$@"
+fi
+exit 1
+EOF
+        chmod 755 "${PORTAL_OPEN_TMP}"
+        mv -f "${PORTAL_OPEN_TMP}" "${PORTAL_OPEN_WRAPPER}"
+
+        if [[ -e /usr/bin/xdg-open ]]; then
+            BWRAP_ARGS+=(
+                --ro-bind /usr/bin/xdg-open /tmp/.qq-xdg-open-real
+                --ro-bind "${PORTAL_OPEN_WRAPPER}" /usr/bin/xdg-open
+            )
+        else
+            BWRAP_ARGS+=(
+                --ro-bind "${PORTAL_OPEN_WRAPPER}" /tmp/.qq-bin/xdg-open
+                --setenv PATH "/tmp/.qq-bin:${PATH}"
+            )
+        fi
+    fi
     if [[ -n "${XAUTHORITY}" && -f "${XAUTHORITY}" ]]; then
         BWRAP_ARGS+=(--ro-bind-try "${XAUTHORITY}" "${XAUTHORITY}")
     fi
