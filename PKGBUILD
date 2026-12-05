@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A semantic code bookmarking system for humans and agents"
 
-pkgver=0.9.3
+pkgver=0.9.4
 pkgrel=1
 _gitversion=${pkgver}
 
@@ -26,7 +26,7 @@ depends=('bash' 'zlib')
 options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.txz::${_ghurl}/releases/download/${_gitversion}/${_appname}-cli-${_barch[0]}.tar.xz")
-sha256sums_x86_64=('c0251c7cfb89b795cacad637699ba693ee06307c70efad829bb780f89a59b727')
+sha256sums_x86_64=('10e31d6f3b2716e495307f351dab5c53a351e3d9950814fe9ad53a8dc43ce8d7')
 
 
 case ${CARCH} in
