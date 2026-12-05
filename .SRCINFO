@@ -1,0 +1,23 @@
+pkgbase = bald-bin
+	pkgdesc = Prebuilt ELF, Mach-O, PE/COFF, and WebAssembly linker (Arch glibc links fail)
+	pkgver = 1.0.1
+	pkgrel = 1
+	url = https://github.com/kevinheavey/bald
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	optdepends = llvm-libs: linking LLVM bitcode
+	optdepends = llvm: building an LTO helper for the local LLVM SDK
+	optdepends = clang: compiling an LTO helper
+	provides = bald=1.0.1
+	conflicts = bald
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/kevinheavey/bald/releases/download/v1.0.1/bald-linker-bald-linux-x64-gnu-1.0.1.tgz
+	sha256sums_x86_64 = a738890ea0167fcf26f0ea044f14b94157a604125526ba1acfe9169d1d2998c6
+	source_aarch64 = https://github.com/kevinheavey/bald/releases/download/v1.0.1/bald-linker-bald-linux-arm64-gnu-1.0.1.tgz
+	sha256sums_aarch64 = 499ea09c51653c091db1a296ad894c13c195d2e25a64ce15c4fb8b2d592bae0d
+
+pkgname = bald-bin
