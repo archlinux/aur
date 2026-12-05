@@ -1,5 +1,5 @@
 pkgbase = python-odrpack
-	pkgdesc = Python bindings for the ODRPACK95 solver
+	pkgdesc = Python bindings for the odrpack95 solver
 	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/HugoMVale/odrpack-python
