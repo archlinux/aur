@@ -1,6 +1,6 @@
 pkgbase = mx-locale
 	pkgdesc = GUI configuration tool for locales
-	pkgver = 26.11
+	pkgver = 26.12
 	pkgrel = 1
 	url = https://github.com/MX-Linux/mx-locale
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = mx-locale
 	depends = qt6-base
 	depends = polkit
 	options = !debug
-	source = https://github.com/MX-Linux/mx-locale/archive/refs/tags/26.11.tar.gz
-	sha256sums = de16e6d53f5137645378fd324f18fa8bc93702c35ca851486a10358a47f9e8a2
+	source = https://github.com/MX-Linux/mx-locale/archive/refs/tags/26.12.tar.gz
+	sha256sums = 74d986df38cfdf4e5032ada6341a1ff25a507c9c794731e57459f75f00b075c9
 
 pkgname = mx-locale

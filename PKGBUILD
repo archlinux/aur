@@ -10,7 +10,7 @@
 # Keep pkgver in step with debian/changelog: it names the tarball.
 
 pkgname=mx-locale
-pkgver=26.11
+pkgver=26.12
 pkgrel=1
 pkgdesc="GUI configuration tool for locales"
 arch=('x86_64' 'i686')
@@ -19,12 +19,12 @@ license=('GPL-3.0-or-later')
 depends=('glibc' 'qt6-base' 'polkit')
 makedepends=('cmake' 'ninja' 'qt6-tools')
 options=('!debug')
-source=("https://github.com/MX-Linux/mx-locale/archive/refs/tags/26.11.tar.gz")
-sha256sums=('de16e6d53f5137645378fd324f18fa8bc93702c35ca851486a10358a47f9e8a2')
+source=("https://github.com/MX-Linux/mx-locale/archive/refs/tags/26.12.tar.gz")
+sha256sums=('74d986df38cfdf4e5032ada6341a1ff25a507c9c794731e57459f75f00b075c9')
 
 # dpkg-source packed this tarball from a directory called "src", so that - not
 # ${pkgname}-${pkgver} - is what it unpacks to.
-_srcdir="mx-locale-26.11"
+_srcdir="mx-locale-26.12"
 
 build() {
     cd "${srcdir}/${_srcdir}"
