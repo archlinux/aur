@@ -2,7 +2,7 @@
 
 pkgname=coredeck-bin
 _name=CoreDeck
-pkgver=0.16.1
+pkgver=0.16.2
 pkgrel=1
 pkgdesc='Native desktop command center for the Android SDK (AVDs, system images, APK inspection)'
 
@@ -24,8 +24,8 @@ source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::https://github.com/devmuaz/$_nam
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::https://github.com/devmuaz/$_name/releases/download/v$pkgver/coredeck-linux-arm64.tar.gz")
 
 sha256sums=('d38b5905e96871c4c21563212bdb13d856663b2b94a57efcf8068ff537919706')
-sha256sums_x86_64=('fca37fa333eb4b26424bcc3db5f622560b385fc67c333ebacc98d0dd86f05093')
-sha256sums_aarch64=('97e8bb856e79ae5a24604e5e934b58afdb07d0284fe64dfc5abbec4d4acdf3f5')
+sha256sums_x86_64=('bb5176d722e2421326b70b3fefc23c53f7819ede3d2f790566fb5f7c17815ec0')
+sha256sums_aarch64=('8c9fd97e4c036df4e5d1dc733835c3bead3f1bfb6e8fb3c51a3965441168f78f')
 
 package() {
   case "$CARCH" in
