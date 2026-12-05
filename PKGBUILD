@@ -4,7 +4,7 @@
 #   布局镜像官方 .deb：libs → /usr/lib/uu-remote-linux，二进制 → /usr/bin。
 #   sha256 锁上游伴随 .sha256 文件。
 pkgname=uu-remote-linux-private-bin
-pkgver=0.2.73
+pkgver=0.2.74
 pkgrel=6
 pkgdesc='自用维护：非官方 UU 远程 Linux 被控端 + 实验性控制端（网易 UU 远程），上游 VallierDev/uu-remote-linux'
 arch=('x86_64' 'aarch64')
@@ -25,8 +25,8 @@ provides=("uu-remote-linux=$pkgver")
 conflicts=('uu-remote-linux')
 source_x86_64=("https://github.com/VallierDev/uu-remote-linux/releases/download/v${pkgver}/uu-remote-linux-v${pkgver}-x86_64-linux.tar.gz")
 source_aarch64=("https://github.com/VallierDev/uu-remote-linux/releases/download/v${pkgver}/uu-remote-linux-v${pkgver}-aarch64-linux.tar.gz")
-sha256sums_x86_64=('245d0c50b85b5d29fc93d36d958417683946469b51593aaeb2a57358ceabcb42')
-sha256sums_aarch64=('0d8be75e8fc773eeb4474ca3d867daac010eecc43bfb041ee4399d9b44de7eb3')
+sha256sums_x86_64=('a643bc643d58d0970a5c7f1900c4c3fd5d9995c71373b769ef0e0d510671c77b')
+sha256sums_aarch64=('a988591d08cdb7377ef4fee793f8eff59a0ec4628ffd2c46d0b0e862a531ba08')
 
 package() {
   # 顶层目录名随版本/架构变化：uu-remote-linux-v<ver>-<arch>-linux/
