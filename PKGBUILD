@@ -1,6 +1,6 @@
 # Maintainer: Lu Xu <oliver_lew at outlook dot com>
 pkgname=javinizer-bin
-pkgver=1.6.6
+pkgver=1.6.7
 pkgrel=1
 pkgdesc="A metadata scraper and file organizer for JAV, with CLI, TUI, REST API, and a web UI"
 arch=('x86_64' 'aarch64')
@@ -15,9 +15,9 @@ source_x86_64=(
 source_aarch64=(
     "${pkgname}-${pkgver}-aarch64::${url}/releases/download/v${pkgver}/javinizer-linux-arm64"
     "LICENSE::https://raw.githubusercontent.com/javinizer/javinizer-go/v${pkgver}/LICENSE")
-sha256sums_x86_64=('ab7636ca6cfd6cf299b25dff2ddcc93ca85eac23c68d326a431ade25445e02af'
+sha256sums_x86_64=('758dca60b1510c72c2d4737398a98f4fef23663d53d85ec8e860956c7793285b'
                    'bc81733f13dea3d54a631b130ef44b513669de176868f26431d923921480a4f3')
-sha256sums_aarch64=('09d2db0df8c02b9cd7ba2ceccb9ef038c80bfd575846010501f0ae3e2029bdd9'
+sha256sums_aarch64=('ef890ee8a0fe593e8852eff5dca50d41283617d24a2b94496ca6ea13e38726a1'
                     'bc81733f13dea3d54a631b130ef44b513669de176868f26431d923921480a4f3')
 
 package() {
