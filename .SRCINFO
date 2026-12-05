@@ -1,0 +1,33 @@
+pkgbase = voicestudio-beta-bin
+	pkgdesc = (Beta) Open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.
+	pkgver = 0.5.9.beta.12
+	pkgrel = 1
+	url = https://voicestudio.sh/
+	arch = x86_64
+	license = AGPL-3.0-only
+	depends = electron44
+	depends = uv
+	depends = python
+	depends = python-yaml
+	depends = yt-dlp
+	depends = python-httpx
+	depends = python-numpy
+	depends = libmd
+	depends = libbsd
+	depends = python-cryptography
+	depends = python-psutil
+	depends = python-pydantic
+	depends = python-tqdm
+	depends = python-pytest
+	depends = python-pillow
+	provides = voicestudio=0.5.9.beta.12
+	conflicts = voicestudio
+	options = !debug
+	source = voicestudio-beta-0.5.9-beta.12.deb::https://github.com/debpalash/VoiceStudio/releases/download/v0.5.9-beta.12/VoiceStudio-0.5.9-beta.12-linux-x64.deb
+	source = voicestudio-beta.js
+	source = voicestudio-beta.sh
+	sha256sums = 2e5f051c558020d368a420f913bd39c1fe8c02841d92b4f5b6887e9ae51c4ced
+	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
+	sha256sums = 815710c503459016fe13c155db7c6c9495b77a4b96c861f5fc1c9579968c214a
+
+pkgname = voicestudio-beta-bin
