@@ -1,0 +1,4 @@
+[ucspi-unix]
+source = "regex"
+url = "http://untroubled.org/ucspi-unix/archive/"
+regex = 'ucspi-unix-([0-9.]+)\.tar\.gz'
