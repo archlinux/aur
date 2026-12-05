@@ -1,0 +1,6 @@
+# SourceForge has no nvchecker source type -- regex over the project's RSS
+# file listing. Project is "cppcms", not necessarily the package name.
+[cppcms1]
+source = "regex"
+url = "https://sourceforge.net/projects/cppcms/rss?path=/"
+regex = 'cppcms-(1\.[0-9.]+)\.tar\.bz2'
