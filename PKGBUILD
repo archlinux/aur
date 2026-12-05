@@ -12,11 +12,14 @@ pkgname=miyu-tui
 _release=2026.11.0-rc.11
 pkgver=2026.11.0rc11
 _version=2026.11.0-rc.11
-pkgrel=1
+pkgrel=2
 pkgdesc='Miyu, an AI assistant that runs on your own computer: the terminal interface'
 arch=('x86_64' 'aarch64')
 url='https://github.com/miyu-agent/miyu'
 license=('AGPL-3.0-or-later')
+# 过渡（issue #81）：rc.6 到 rc.10 的 miyu-tui、miyu-agent 要求核心「等于」那一版，paru 一个个升时先装新核心会被已装的旧包拦住。
+# 这里另外声明自己也满足那几个确切的旧版本，旧包在升级途中照样满足；rc.11 起依赖都是 >=，正式版发出以后删掉这几项。
+provides=('miyu-tui=2026.11.0rc6' 'miyu-tui=2026.11.0rc7' 'miyu-tui=2026.11.0rc8' 'miyu-tui=2026.11.0rc9' 'miyu-tui=2026.11.0rc10')
 depends=('miyu-core>=2026.11.0rc11' 'glibc' 'gcc-libs')
 options=('!strip' '!debug')
 source_x86_64=("miyu-tui-${_version}-linux-x86_64.tar.gz::${url}/releases/download/v${_release}/tui-${_version}-linux-x86_64.tar.gz")
