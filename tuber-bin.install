@@ -1,0 +1,19 @@
+post_upgrade() {
+	if [ "$(vercmp "$2" 0.17.0)" -lt 0 ]; then
+		cat <<'EOF'
+==> tuber 0.17.0 writes WAL format v9, which 0.16 can't read. With a WAL
+    (TUBER_BINLOG_DIR, set in the packaged tuber.env) the server refuses to
+    start until it has been run once with --migrate-wal. tuber.service keeps
+    running the old binary until it restarts; to upgrade the WAL:
+
+      systemctl stop tuber
+      cp -a /var/lib/tuber /var/lib/tuber.0.16-backup
+      systemctl set-environment TUBER_MIGRATE_WAL=true
+      systemctl start tuber
+      systemctl unset-environment TUBER_MIGRATE_WAL
+
+    To roll back, restore the backup before reinstalling 0.16.0: don't start
+    0.16.0 on a directory 0.17 has run on, as it can come up with no jobs.
+EOF
+	fi
+}
