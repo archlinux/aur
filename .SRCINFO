@@ -15,6 +15,7 @@ pkgbase = opencode-rune-git
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = libgcc
+	depends = libxkbcommon
 	depends = opencode
 	optdepends = wl-clipboard: clipboard support on Wayland
 	optdepends = xclip: clipboard support on X11

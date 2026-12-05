@@ -6,7 +6,7 @@ pkgdesc='OpenCode (Rune) desktop client (dev branch)'
 arch=('x86_64')
 url='https://github.com/anomalyco/opencode-rune'
 license=('MIT')
-depends=('glibc' 'hicolor-icon-theme' 'libgcc' 'opencode')
+depends=('glibc' 'hicolor-icon-theme' 'libgcc' 'libxkbcommon' 'opencode')
 optdepends=('wl-clipboard: clipboard support on Wayland'
             'xclip: clipboard support on X11')
 makedepends=('git' 'rust' 'clang' 'cmake' 'nasm' 'pkgconf' 'wayland-protocols')
