@@ -1954,6 +1954,182 @@
         "separator": null
       },
       "is_active": true
+    },
+    {
+      "name": "CONTAINERS",
+      "retrieval_method": "BASH",
+      "retrieval_output": "REGX",
+      "target": "for rt in docker podman; do command -v $rt >/dev/null 2>&1 || continue; [ $rt = docker ] && docker --version 2>/dev/null | grep -qi podman && continue;ids=$($rt ps -aq 2>/dev/null); [ -n \"$ids\" ] && $rt inspect --format \"Runtime: $rt{{println}}Name: {{.Name}}{{println}}Id: {{printf \\\"%.12s\\\" .ID}}{{println}}Image: {{.Config.Image}}{{println}}State: {{.State.Status}}{{println}}Created: {{.Created}}{{println}}Ports: {{range \\$p, \\$b := .NetworkSettings.Ports}}{{\\$p}}{{range \\$b}} {{.HostIP}}:{{.HostPort}}{{end}}; {{end}}{{println}}Mounts: {{range .Mounts}}{{.Source}}:{{.Destination}} {{end}}{{println}}Compose project: {{index .Config.Labels \\\"com.docker.compose.project\\\"}}{{println}}Working dir: {{index .Config.Labels \\\"com.docker.compose.project.working_dir\\\"}}{{println}}Compose files: {{index .Config.Labels \\\"com.docker.compose.project.config_files\\\"}}{{println}}\" $ids; done 2>/dev/null",
+      "fields": [
+        {
+          "name": "RUNTIME",
+          "order": 1,
+          "retrieval_value": "Runtime: (.*)",
+          "override_target": false,
+          "new_target": null,
+          "retrieval_method": null,
+          "retrieval_output": null,
+          "options": null
+        },
+        {
+          "name": "NAME",
+          "order": 2,
+          "retrieval_value": "Name: /?(.*)",
+          "override_target": false,
+          "new_target": null,
+          "retrieval_method": null,
+          "retrieval_output": null,
+          "options": null
+        },
+        {
+          "name": "ID",
+          "order": 3,
+          "retrieval_value": "Id: (.*)",
+          "override_target": false,
+          "new_target": null,
+          "retrieval_method": null,
+          "retrieval_output": null,
+          "options": null
+        },
+        {
+          "name": "IMAGE",
+          "order": 4,
+          "retrieval_value": "Image: ([^\\s@]+?)(?::[\\w][\\w.-]*)?(?:@\\S+)?\\r?\\n",
+          "override_target": false,
+          "new_target": null,
+          "retrieval_method": null,
+          "retrieval_output": null,
+          "options": null
+        },
+        {
+          "name": "TAG",
+          "order": 5,
+          "retrieval_value": "Image: [^\\s@]+?:([\\w][\\w.-]*)(?:@\\S+)?\\r?\\n",
+          "override_target": false,
+          "new_target": null,
+          "retrieval_method": null,
+          "retrieval_output": null,
+          "options": null
+        },
+        {
+          "name": "STATE",
+          "order": 6,
+          "retrieval_value": "State: (.*)",
+          "override_target": false,
+          "new_target": null,
+          "retrieval_method": null,
+          "retrieval_output": null,
+          "options": null
+        },
+        {
+          "name": "CREATED",
+          "order": 7,
+          "retrieval_value": "Created: (.*)",
+          "override_target": false,
+          "new_target": null,
+          "retrieval_method": null,
+          "retrieval_output": null,
+          "options": null
+        },
+        {
+          "name": "PORTS",
+          "order": 8,
+          "retrieval_value": "Ports: (.*)",
+          "override_target": false,
+          "new_target": null,
+          "retrieval_method": null,
+          "retrieval_output": null,
+          "options": null
+        },
+        {
+          "name": "MOUNTS",
+          "order": 9,
+          "retrieval_value": "Mounts: (.*)",
+          "override_target": false,
+          "new_target": null,
+          "retrieval_method": null,
+          "retrieval_output": null,
+          "options": null
+        },
+        {
+          "name": "COMPOSE PROJECT",
+          "order": 10,
+          "retrieval_value": "Compose project: (.*)",
+          "override_target": false,
+          "new_target": null,
+          "retrieval_method": null,
+          "retrieval_output": null,
+          "options": null
+        },
+        {
+          "name": "WORKING DIR",
+          "order": 11,
+          "retrieval_value": "Working dir: (.*)",
+          "override_target": false,
+          "new_target": null,
+          "retrieval_method": null,
+          "retrieval_output": null,
+          "options": null
+        },
+        {
+          "name": "COMPOSE FILES",
+          "order": 12,
+          "retrieval_value": "Compose files: (.*)",
+          "override_target": false,
+          "new_target": null,
+          "retrieval_method": null,
+          "retrieval_output": null,
+          "options": null
+        }
+      ],
+      "options": {
+        "multiple": false,
+        "separator": "Runtime:"
+      },
+      "is_active": true
+    },
+    {
+      "name": "CONTAINER SOFTWARES",
+      "retrieval_method": "BASH",
+      "retrieval_output": "REGX",
+      "target": "for rt in docker podman; do command -v $rt >/dev/null 2>&1 || continue; [ $rt = docker ] && docker --version 2>/dev/null | grep -qi podman && continue;for id in $($rt ps -q 2>/dev/null); do name=$($rt inspect --format '{{.Name}}' $id); $rt exec $id sh -c 'dpkg-query -W 2>/dev/null || rpm -qa --qf %{NAME}\\\\t%{VERSION}-%{RELEASE}\\\\n 2>/dev/null || apk info -v 2>/dev/null' 2>/dev/null | sed '/\\t/!s/^\\(.*\\)-\\([^-]*-r[0-9]*\\)$/\\1\\t\\2/' | while IFS=\"$(printf '\\t')\" read -r pkg ver; do printf \"Container: %s\\nName: %s\\nVersion: %s\\n\" \"${name#/}\" \"$pkg\" \"$ver\"; done; done; done",
+      "fields": [
+        {
+          "name": "CONTAINER",
+          "order": 1,
+          "retrieval_value": "Container: (.*)",
+          "override_target": false,
+          "new_target": null,
+          "retrieval_method": null,
+          "retrieval_output": null,
+          "options": null
+        },
+        {
+          "name": "NAME",
+          "order": 2,
+          "retrieval_value": "Name: (.*)",
+          "override_target": false,
+          "new_target": null,
+          "retrieval_method": null,
+          "retrieval_output": null,
+          "options": null
+        },
+        {
+          "name": "VERSION",
+          "order": 3,
+          "retrieval_value": "Version: (.*)",
+          "override_target": false,
+          "new_target": null,
+          "retrieval_method": null,
+          "retrieval_output": null,
+          "options": null
+        }
+      ],
+      "options": {
+        "multiple": false,
+        "separator": "Container:"
+      },
+      "is_active": true
     }
   ]
 }
