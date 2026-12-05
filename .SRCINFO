@@ -1,0 +1,20 @@
+pkgbase = bisemutium-git
+	pkgdesc = Grows mathematical structures into the free space of LaTeX pages (LuaLaTeX package)
+	pkgver = r1.cfae776
+	pkgrel = 1
+	url = https://github.com/lsck0/bisemutium
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	makedepends = git
+	depends = libgcc
+	depends = glibc
+	depends = texlive-luatex
+	depends = texlive-latex
+	provides = bisemutium
+	conflicts = bisemutium
+	source = git+https://github.com/lsck0/bisemutium.git
+	sha256sums = SKIP
+
+pkgname = bisemutium-git
