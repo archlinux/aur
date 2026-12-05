@@ -1,0 +1,4 @@
+[johan-1595-font]
+source = "regex"
+url = "https://mrfrisby.com/johan-1595/"
+regex = 'Version (\d+\.\d+\.\d+)\.'
