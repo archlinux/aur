@@ -1,4 +1,4 @@
-# Maintainer: Asakura Mizu <asakuramizu111@gmail.com>
+# Maintainer: 朝倉水希 <mizuk1@mzk1.dev>
 _sha1=ee283d4dad9fa451dd6399d83602e1dc25133681
 _channel=stable
 pkgname=defold-bin
