@@ -15,7 +15,7 @@ optdepends=('noto-fonts: additional script and symbol coverage'
 	'org.freedesktop.secrets: save login credentials')
 provides=("spoti=$pkgver")
 conflicts=('spoti')
-makedepends=('git' 'just' 'odin>=dev_2026_10')
+makedepends=('git' 'just' 'odin>=dev_2026_12')
 # The default Odin link cannot consume GCC LTO objects from the C text backend.
 options=('!debug' '!lto')
 source=("spoti::git+$url.git#branch=main")

@@ -8,7 +8,7 @@ pkgbase = spoti-git
 	license = MIT AND Zlib AND ISC AND OFL-1.1 AND Unicode-3.0
 	makedepends = git
 	makedepends = just
-	makedepends = odin>=dev_2026_10
+	makedepends = odin>=dev_2026_12
 	depends = curl
 	depends = cairo
 	depends = pango>=1.56
