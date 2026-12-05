@@ -6,7 +6,7 @@ arch=('x86_64' 'aarch64')
 url="https://github.com/Vendicated/DiscordPhoenixPatcher"
 license=('custom')
 depends=('gtk3' 'libnotify' 'libxss' 'nss' 'xdg-utils' 'libxtst' 'at-spi2-core' 'libpulse')
-makedepends=('git' 'nodejs' 'brotli')
+makedepends=('git' 'nodejs')
 source=("git+https://github.com/Vendicated/DiscordPhoenixPatcher.git")
 sha256sums=('SKIP')
 source_x86_64=("https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/$pkgver/full.distro")
@@ -18,16 +18,16 @@ COMPRESSZST=(zstd -c -T0 -6 -)
 
 prepare() {
   case "$CARCH" in
-    x86_64) local abi=x86_64 ;;
-    aarch64) local abi=arm64-v8a ;;
+    x86_64) local arch=x64 ;;
+    aarch64) local arch=arm64 ;;
   esac
 
   rm -rf "$srcdir/app"
-  mkdir -p "$srcdir/app"
-  brotli -dc "$srcdir/full.distro" | bsdtar -xf - -C "$srcdir/app" --strip-components=1 'files/*'
-
-  # rewrite the "2026-11-phoenix-app-access" gate function to return true
-  node "$startdir/patch-host.mjs" "$srcdir/DiscordPhoenixPatcher" "$srcdir/app/bin/DiscordDevelopment" "$abi"
+  node "$srcdir/DiscordPhoenixPatcher/scripts/patchDesktop.ts" \
+    --input "$srcdir/full.distro" \
+    --platform linux \
+    --architecture "$arch" \
+    --output "$srcdir/app"
 }
 
 package() {

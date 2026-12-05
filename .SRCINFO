@@ -8,7 +8,6 @@ pkgbase = discord-phoenix
 	license = custom
 	makedepends = git
 	makedepends = nodejs
-	makedepends = brotli
 	depends = gtk3
 	depends = libnotify
 	depends = libxss
