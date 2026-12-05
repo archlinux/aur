@@ -1,7 +1,7 @@
 pkgbase = udev-notify-bzr
 	pkgdesc = Visual hardware notifications for Linux. (Bazaar version)
 	pkgver = 42
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/asciiscry3r/udev-notify-bzr.git
 	arch = i686
 	arch = x86_64
