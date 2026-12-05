@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=ccr-resume
 _pkgname=ccr
-pkgver=0.2.9
+pkgver=0.2.11
 pkgrel=1
 # AUR base "ccr" is the unrelated netCDF Community Codec Repository (ships no
 # /usr/bin/ccr), hence this pkgname; the binary keeps upstream's name.
@@ -11,8 +11,12 @@ url="https://github.com/brevity1swos/ccr"
 license=('MIT')
 depends=('gcc-libs')
 makedepends=('cargo')
+# rusqlite builds sqlite3.c through the cc crate; with makepkg's stock lto
+# option CFLAGS gains -flto and that object holds only .gnu.lto_* sections,
+# leaving every sqlite3_* symbol undefined at the rust-lld link.
+options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('6e2d4861cce89c780d3792cf4c8c7ebdb3c77c18724aa10b57bc3e40f5fb7c91')
+sha256sums=('1d267eb7d1431ab77dd316ec4d2288f6f1e2d17f7466149530f018ddea4f5c98')
 
 prepare() {
   cd "$_pkgname-$pkgver"
