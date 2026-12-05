@@ -3,13 +3,13 @@
 
 pkgname=jlink-software-and-documentation
 pkgver=10.10
-pkgrel=1
+pkgrel=2
 epoch=66
 pkgdesc="Segger JLink software & documentation pack for Linux"
 arch=('i686' 'x86_64' 'armv7h' 'aarch64' )
 license=('custom' 'GPLv2')
 groups=('jlink')
-depends=('glibc' 'libudev0-shim' 'patch')
+depends=('glibc' 'patch')
 source_x86_64=("JLink_Linux_${pkgver/./}_x86_64.tgz::https://www.segger.com/downloads/jlink/JLink_Linux_V${pkgver/./}_x86_64.tgz")
 source_aarch64=("JLink_Linux_${pkgver/./}_arm64.tgz::https://www.segger.com/downloads/jlink/JLink_Linux_V${pkgver/./}_arm64.tgz")
 source=("99-jlink.rules.patch" "99-jlink-cmsis-dap.rules" "JLink.svg")

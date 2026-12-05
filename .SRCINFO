@@ -1,7 +1,7 @@
 pkgbase = jlink-software-and-documentation
 	pkgdesc = Segger JLink software & documentation pack for Linux
 	pkgver = 10.10
-	pkgrel = 1
+	pkgrel = 2
 	epoch = 66
 	url = https://www.segger.com/jlink-software.html
 	install = jlink-software-and-documentation.install
@@ -13,7 +13,6 @@ pkgbase = jlink-software-and-documentation
 	license = custom
 	license = GPLv2
 	depends = glibc
-	depends = libudev0-shim
 	depends = patch
 	conflicts = j-link-software-and-documentation
 	replaces = j-link-software-and-documentation
