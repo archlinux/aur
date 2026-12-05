@@ -32,7 +32,7 @@ source=("$url/releases/download/$pkgver/OCSInventory-Agent-Setup-Linux-Deb-$pkgv
         'linux-arch-extended-template.json')
 sha256sums=('05b00d9b1c599c1390eab80195de0a88bf7151c9dff626d507ea5764545dd5d5'
             '3d1a7939a86f46a01efc14de561371ca63ad5228256585c37139b0032f603027'
-            '85937ebddaa4bb781bcf3205da1232dca0e92984ba0c73b1a4e63003933aa601'
+            'a1285e4b43af40d33f841b31b67eb2dd76531e746ecf6af302f710b597e2a745'
             'db55dbbda2955805a89cf3f09a167fafbedc85d257eade24cbc2e3116d1e4255')
 
 prepare() {
