@@ -1,31 +1,39 @@
 # Maintainer: Zhenyu Tan <614106917 at qq dot com>
 pkgname=aurora-dict-bin
-pkgver=1.1.0
+pkgver=3.0.0
 pkgrel=1
 pkgdesc='A calm, fast Chinese-English desktop dictionary'
 arch=('x86_64')
-url='https://github.com/theonegis/aurora-dict'
+url='https://github.com/theonegis/Aurora-Dict'
 license=('PolyForm-Noncommercial-1.0.0' 'MIT')
 depends=(
-  'cairo'
-  'gdk-pixbuf2'
-  'glib2'
-  'gtk3'
+  'alsa-lib'
+  'fontconfig'
+  'freetype2'
+  'glibc'
+  'libgcc'
+  'libstdc++'
+  'libx11'
+  'libxcb'
+  'libxkbcommon'
+  'libxkbcommon-x11'
+  'wayland'
+  'vulkan-icd-loader'
+  'espeak-ng'
+  'xdg-utils'
+  'xdg-desktop-portal'
+  'xdg-desktop-portal-gtk'
   'hicolor-icon-theme'
-  'libappindicator-gtk3'
-  'libsoup3'
-  'pango'
-  'webkit2gtk-4.1'
 )
 makedepends=('libarchive')
 provides=('aurora-dict')
 conflicts=('aurora-dict')
 options=('!strip' '!debug' '!emptydirs')
-_deb_asset='aurora-dict_1.1.0_linux_amd64_deb.deb'
+_deb_asset='aurora-dict_3.0.0_linux_amd64.deb'
 source=('AURORA-DICT-LICENSE.txt')
-sha256sums=('728d06badaabc9485226552d9a69a8af45069fce48ea4516c4bd85d6c19c2f74')
-source_x86_64=("${_deb_asset}::https://github.com/theonegis/aurora-dict/releases/download/v1.1.0/aurora-dict_1.1.0_linux_amd64_deb.deb")
-sha256sums_x86_64=('a09ec05fe16f5befc145871d11b4ddf89e54b0560a2f08d4d96b0a35ecdc8b1c')
+sha256sums=('84f8adbb7d79d37dfb02b4f99fd7ec842a3df3cf63ab332b2697a0b386f52570')
+source_x86_64=("${_deb_asset}::https://github.com/theonegis/Aurora-Dict/releases/download/v3.0.0/aurora-dict_3.0.0_linux_amd64.deb")
+sha256sums_x86_64=('1abb3a26db68c0e6e025a9af3e7d7c981a46d8533e2b448558bc31f407075818')
 noextract=("${_deb_asset}")
 
 package() {
@@ -42,7 +50,8 @@ package() {
   }
   bsdtar --no-same-owner -xf "$data_archive" -C "$pkgdir"
 
-  install -Dm644 "$srcdir/AURORA-DICT-LICENSE.txt"     "$pkgdir/usr/share/licenses/$pkgname/AURORA-DICT-LICENSE.txt"
+  install -Dm644 "$srcdir/AURORA-DICT-LICENSE.txt" \
+    "$pkgdir/usr/share/licenses/$pkgname/AURORA-DICT-LICENSE.txt"
 
   local ecdict_license
   ecdict_license=$(find "$pkgdir" -type f -name 'ECDICT-LICENSE.txt' -print -quit)
