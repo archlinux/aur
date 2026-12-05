@@ -1,6 +1,6 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=yggdrasil-jumper-bin
-pkgver=0.4.2
+pkgver=0.4.3
 pkgrel=1
 pkgdesc='Automatic peer-to-peer NAT traversal for Yggdrasil overlay network'
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ source=('yggdrasil-jumper.service')
 source_x86_64=("${pkgname}-${pkgver}-x86_64::https://github.com/one-d-wide/yggdrasil-jumper/releases/download/v${pkgver}/yggdrasil-jumper-linux-x86_64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::https://github.com/one-d-wide/yggdrasil-jumper/releases/download/v${pkgver}/yggdrasil-jumper-linux-aarch64")
 sha256sums=('860389725f4fc50dadec595ccef95496837b6397fb3214af10f393c24aa6cbf9')
-sha256sums_x86_64=('bd5a6f30a3b1f2e9076fbb2343492ea373a793c7398fd823324eb1d9e12bc3c9')
-sha256sums_aarch64=('cde8b598d27ff1daad8c569b08829b1f4ffc800c6268df3cdb8076d70afcbe00')
+sha256sums_x86_64=('13f101264ace3b31b92c6c2318e092529c92b0927885367a6b8cf68dab761020')
+sha256sums_aarch64=('660a538185883519eb5cdb3a56a77d736930652d008f32335a5a25096080e871')
 
 latestver() {
     gh api --paginate repos/one-d-wide/yggdrasil-jumper/releases --jq '.[] | select(.prerelease == false and .draft == false and any(.assets[]; .name == "yggdrasil-jumper-linux-x86_64")) | .tag_name' |
