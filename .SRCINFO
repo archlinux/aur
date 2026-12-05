@@ -1,6 +1,6 @@
 pkgbase = python-baidubce
 	pkgdesc = BCE SDK for python
-	pkgver = 0.9.79
+	pkgver = 0.9.84
 	pkgrel = 1
 	url = https://pypi.org/project/bce-python-sdk
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = python-baidubce
 	makedepends = python-wheel
 	depends = python-pycryptodome
 	depends = python-six
-	source = https://pypi.org/packages/source/b/bce-python-sdk/bce_python_sdk-0.9.79.tar.gz
-	sha512sums = f7647c5f15ac4534875f16e90388010b30b38518eb8c51a15a0e5a51657d85de63af01bf60533203d47d72f9eafc791f87b8470bff3ec87d7905235a320372ab
+	source = https://pypi.org/packages/source/b/bce-python-sdk/bce_python_sdk-0.9.84.tar.gz
+	sha512sums = ba9a8bffa42650692e2a9acda89c4a35b8706c3612039177d798b64e90f07b99d5612889b803da717e4be49dec71110609420c1c87c7bfd6f5c061ad914f3c36
 
 pkgname = python-baidubce
