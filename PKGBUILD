@@ -1,6 +1,6 @@
 # Maintainer: Agil Mammadov <mammadovagil@proton.me>
 pkgname=cpak-bin
-pkgver=2.14.20
+pkgver=2.14.22
 pkgrel=1
 pkgdesc="A fast, decentralized, portable, powerful and low-memory footprint package format for Linux."
 arch=('x86_64' 'aarch64')
@@ -29,11 +29,11 @@ optdepends=(
 )
 
 source=("cpak-${pkgver}.tar.gz::https://github.com/Containerpak/cpak/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('30fb2cc7cfb478d00e94909890dd300e0db9b40677eba87e77c75a6bb8a2fb2a')
-sha256sums_x86_64=('d8699e4631dbde89f141daba330c8289943951684a06ed4278177792cb57b0b0'
-                   '3c0aa52fdd30846baf0a8f78b331ea3d80afaf368218ad50114a613b79923bee')
-sha256sums_aarch64=('22b43580f4ca3d4f076b69dd864d5102297dfaea1df0943800f39ff35f697cd3'
-                    'cec58b1d22330e7db19cb9369edad562abb3ea84c902a432efb91f98a52e1526')
+sha256sums=('1c9eceebe1faff4e471f68bab001b66b69dd5eaa3992247306d5cdacf811e80b')
+sha256sums_x86_64=('ec3a5dee0a20b88d8ca5f54b709dc6a62dbed41d798b9d293ce44fc1e332be08'
+                   '418e23c34bf952aa64bb1c3392aa0dbad4e768324c4446860cd22b0a27095524')
+sha256sums_aarch64=('223112f53264e26d29d7f018043a96c72cd099658a17ae6682ba3b3d5d490db8'
+                    '123d975284f2e1449679f4bfecb105d003ff2862a57108c9b15572bf60418eb0')
 
 source_x86_64=(
   "cpak-${pkgver}-linux-amd64::https://github.com/Containerpak/cpak/releases/download/v${pkgver}/cpak-linux-amd64"
