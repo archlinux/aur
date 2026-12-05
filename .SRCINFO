@@ -1,0 +1,19 @@
+pkgbase = tiiny
+	pkgdesc = Minimal agent CLI with provider abstraction, tool calling and system prompt assembly
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://pypi.org/project/tiiny-sdk/
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = python-openai
+	depends = python-prompt_toolkit
+	depends = python-requests
+	source = tiiny-sdk-0.2.0.tar.gz::https://files.pythonhosted.org/packages/source/t/tiiny-sdk/tiiny_sdk-0.2.0.tar.gz
+	sha256sums = b728caf3eb69a7d3360e51d7f82f19f45a4ca235bffb70de7c5ff48e74523579
+
+pkgname = tiiny
