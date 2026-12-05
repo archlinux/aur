@@ -1,10 +1,10 @@
 # Maintainer: lightjunction
 # SPDX-License-Identifier: 0BSD
 pkgname=p2mcp
-pkgver=0.1.7
+pkgver=0.1.9
 pkgrel=1
 pkgdesc='Bridge AI harness API requests to an MCP client'
-arch=('x86_64')
+arch=('x86_64' 'aarch64')
 url='https://github.com/LIghtJUNction/p2mcp'
 license=('MIT' 'Apache-2.0')
 depends=('glibc' 'libgcc')
@@ -13,7 +13,7 @@ checkdepends=('python')
 optdepends=('systemd: background user service')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('90a971f5b045b1377e62e7eb6dc2b734542dc75f5aa1591ec8b8546f5c32077d')
+sha256sums=('a68a810a240317ab4783037cc4aed4c3e673dd03f58fe5e24a1194ea2aeda928')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -29,7 +29,12 @@ build() {
 
 check() {
   cd "$pkgname-$pkgver"
+  cargo test --frozen --target-dir target
   python tests/smoke.py target/release/p2mcp
+  python tests/gemini.py target/release/p2mcp
+  python tests/profiles.py target/release/p2mcp
+  python tests/install.py target/release/p2mcp
+  python tests/distribution.py
 }
 
 package() {
@@ -37,6 +42,7 @@ package() {
   install -Dm755 target/release/p2mcp "$pkgdir/usr/bin/p2mcp"
   install -Dm644 contrib/p2mcp.service "$pkgdir/usr/lib/systemd/user/p2mcp.service"
   install -Dm644 p2mcp.example.toml "$pkgdir/usr/share/doc/$pkgname/p2mcp.example.toml"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 contrib/codex/LICENSE "$pkgdir/usr/share/licenses/$pkgname/codex-LICENSE"
   install -Dm644 contrib/codex/NOTICE "$pkgdir/usr/share/licenses/$pkgname/codex-NOTICE"
