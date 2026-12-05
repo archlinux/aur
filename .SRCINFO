@@ -1,0 +1,26 @@
+pkgbase = ksipphone
+	pkgdesc = A small SIP phone for KDE Plasma (baresip front end)
+	pkgver = 1.1.4
+	pkgrel = 1
+	url = https://github.com/gongsearch/ksipphone
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = extra-cmake-modules
+	depends = baresip
+	depends = qt6-base
+	depends = qt6-multimedia
+	depends = qtkeychain-qt6
+	depends = ki18n
+	depends = kcoreaddons
+	depends = kglobalaccel
+	depends = knotifications
+	depends = kpeople
+	depends = kstatusnotifieritem
+	depends = libldap
+	source = ksipphone-1.1.4.tar.gz::https://github.com/gongsearch/ksipphone/archive/refs/tags/v1.1.4.tar.gz
+	sha256sums = c1a4aeeed801fc14ba0aa5e8fee603a97ee57ac3bba498fdfaace817fcebdc9a
+
+pkgname = ksipphone
