@@ -11,7 +11,7 @@ _appname=robin
 pkgname=${_cratename//_/-}
 pkgdesc="A CLI tool to run scripts for any project"
 
-pkgver=1.6.0
+pkgver=1.8.0
 pkgrel=1
 _pkgvername=${pkgver}
 
@@ -29,7 +29,7 @@ provides=("${_appname}")
 conflicts=("${_appname}")
 
 source=("${_pkgname}-${_pkgvername}.crate::https://crates.io/api/v1/crates/${_cratename}/${_pkgvername}/download")
-sha256sums=('640a9831eb9dcc9b9a1e69959085002dbbc8067bf77d6a5f9bf52f449be4c86f')
+sha256sums=('fb7fabed6da887cdda259ca1d25a01de594aebfd54fc85288a17f915432fb7ca')
 
 
 build() {

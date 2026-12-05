@@ -1,6 +1,6 @@
 pkgbase = robin-cli-tool
 	pkgdesc = A CLI tool to run scripts for any project
-	pkgver = 1.6.0
+	pkgver = 1.8.0
 	pkgrel = 1
 	url = https://github.com/cesarferreira/robin
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = robin-cli-tool
 	depends = openssl
 	provides = robin
 	conflicts = robin
-	source = robin-1.6.0.crate::https://crates.io/api/v1/crates/robin_cli_tool/1.6.0/download
-	sha256sums = 640a9831eb9dcc9b9a1e69959085002dbbc8067bf77d6a5f9bf52f449be4c86f
+	source = robin-1.8.0.crate::https://crates.io/api/v1/crates/robin_cli_tool/1.8.0/download
+	sha256sums = fb7fabed6da887cdda259ca1d25a01de594aebfd54fc85288a17f915432fb7ca
 
 pkgname = robin-cli-tool
