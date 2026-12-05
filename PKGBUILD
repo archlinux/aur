@@ -1,14 +1,14 @@
 # Maintainer: Bryan Rafael <brthy467@gmail.com>
 
 pkgname=synca-bin
-pkgver=0.4.0
-pkgrel=5
+pkgver=1.0.0
+pkgrel=1
 pkgdesc="Simple, lightweight, open source file synchronization client (prebuilt AppImage)"
 arch=('x86_64')
 url="https://github.com/bryanrafaelbueno/Synca"
 license=('MIT')
 depends=('glibc' 'zlib')
-optdepends=('fuse2: for running AppImage directly')
+optdepends=('fuse2: for running the AppImage directly')
 provides=('synca')
 conflicts=('synca')
 options=(!strip)
@@ -16,36 +16,37 @@ options=(!strip)
 _appimage="Synca-x86_64.AppImage"
 
 source=(
-  "$_appimage::https://github.com/bryanrafaelbueno/Synca/releases/download/$pkgver/$_appimage"
+  "$_appimage::https://github.com/bryanrafaelbueno/Synca/releases/download/v$pkgver/$_appimage"
 )
-sha256sums=('d834115adc47ea37f67cbde9539d386b089274e3cd20fa204e7639df822b77e1')
+sha256sums=('815d42bd1a4da9e47bea3d98353dbae89bf531b36ecad3cb93131bd03237de3f')
 
 prepare() {
   cd "$srcdir"
 
   chmod +x "$_appimage"
 
-  # Extrai apenas para acessar ícones e desktop file
+  # Extract only to access the desktop file, icons and license.
   "./$_appimage" --appimage-extract >/dev/null
 }
 
 package() {
   cd "$srcdir"
 
-  # Instala AppImage
+  # Install the AppImage itself.
   install -Dm755 "$_appimage" \
     "$pkgdir/usr/lib/synca/synca.AppImage"
 
-  # Wrapper
+  # Wrapper so the app is available as `synca` on PATH.
   install -Dm755 /dev/stdin "$pkgdir/usr/bin/synca" << 'EOF'
-#!/bin/bash
+#!/bin/sh
 exec /usr/lib/synca/synca.AppImage "$@"
 EOF
 
-  # Desktop entry (usa o original se existir)
-  if [ -f "squashfs-root/*.desktop" ]; then
-    desktop_file=$(ls squashfs-root/*.desktop | head -n1)
-    sed -i 's|Exec=.*|Exec=synca|' "$desktop_file"
+  # Reuse the desktop entry shipped inside the AppImage when present.
+  desktop_file="$(find squashfs-root -name '*.desktop' -print -quit)"
+  if [ -n "$desktop_file" ]; then
+    sed -i 's|^Exec=.*|Exec=synca|' "$desktop_file"
+    sed -i 's|^Icon=.*|Icon=synca|' "$desktop_file"
     install -Dm644 "$desktop_file" \
       "$pkgdir/usr/share/applications/synca.desktop"
   else
@@ -53,16 +54,17 @@ EOF
       "$pkgdir/usr/share/applications/synca.desktop" << 'EOF'
 [Desktop Entry]
 Name=Synca
-Comment=Lightweight file sync client
+Comment=Lightweight Google Drive sync client
 Exec=synca
 Icon=synca
 Terminal=false
 Type=Application
 Categories=Utility;Network;
+StartupWMClass=synca
 EOF
   fi
 
-  # Ícones
+  # Icons.
   for size in 32 64 128 256 512; do
     icon_path="$srcdir/squashfs-root/usr/share/icons/hicolor/${size}x${size}/apps/synca.png"
     if [ -f "$icon_path" ]; then
@@ -71,7 +73,7 @@ EOF
     fi
   done
 
-  # Licença
+  # License.
   if [ -f "$srcdir/squashfs-root/usr/share/licenses/synca/LICENSE" ]; then
     install -Dm644 "$srcdir/squashfs-root/usr/share/licenses/synca/LICENSE" \
       "$pkgdir/usr/share/licenses/$pkgname/LICENSE"

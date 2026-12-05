@@ -1,17 +1,17 @@
 pkgbase = synca-bin
 	pkgdesc = Simple, lightweight, open source file synchronization client (prebuilt AppImage)
-	pkgver = 0.4.0
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/bryanrafaelbueno/Synca
 	arch = x86_64
 	license = MIT
 	depends = glibc
 	depends = zlib
-	optdepends = fuse2: for running AppImage directly
+	optdepends = fuse2: for running the AppImage directly
 	provides = synca
 	conflicts = synca
 	options = !strip
-	source = Synca-x86_64.AppImage::https://github.com/bryanrafaelbueno/Synca/releases/download/0.3.2/Synca-x86_64.AppImage
-	sha256sums = d834115adc47ea37f67cbde9539d386b089274e3cd20fa204e7639df822b77e1
+	source = Synca-x86_64.AppImage::https://github.com/bryanrafaelbueno/Synca/releases/download/v1.0.0/Synca-x86_64.AppImage
+	sha256sums = 815d42bd1a4da9e47bea3d98353dbae89bf531b36ecad3cb93131bd03237de3f
 
 pkgname = synca-bin
