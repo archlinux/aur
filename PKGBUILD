@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=cindy-bin
-pkgver=0.1.155
+pkgver=0.1.160
 pkgrel=1
 pkgdesc="Open-source AI agent that works out of the box (global edition)"
 arch=('x86_64')
@@ -21,7 +21,7 @@ options=('!strip' '!debug')
 
 _deb="cindy-${pkgver}-linux-x64-global.deb"
 source_x86_64=("${_deb}::${url}/releases/download/v${pkgver}/${_deb}")
-sha256sums_x86_64=('19ab8ce5212d134a6748a838d1876959a8b916162ad3e2bb42ae34710f1d74be')
+sha256sums_x86_64=('52f3623cc84be7598fb90d2d362b7207ce0922a2051dfae52a17bc8ad9f369e8')
 noextract=("${_deb}")
 
 package() {
