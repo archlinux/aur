@@ -3,7 +3,7 @@
 # Auto Upgrade: https://github.com/phnx47/pkgbuilds
 
 pkgname=proto
-pkgver=0.64.1
+pkgver=0.64.2
 pkgrel=1
 pkgdesc='Pluggable multi-language version manager'
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ depends=('glibc' 'libgcc' 'git' 'unzip' 'gzip' 'xz')
 optdepends=('rustup: support for Rust toolchains')
 makedepends=('cargo' 'cmake')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('104fb7c9bc6873f993c6c412366ef82e246c3a6ee84d8dc690505720afcd9179')
+sha256sums=('1a10ca064995bcd7850c29dbb4d985e1ccbbfa7f8d8dc49f32aae4c046cd2291')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
@@ -30,8 +30,7 @@ build() {
     CXXFLAGS+=' -ffat-lto-objects'
   fi
 
-  # jitterentropy in aws-lc-sys fails with -O2 from CFLAGS
-  export AWS_LC_SYS_CMAKE_BUILDER=1
+  export CARGO_PROFILE_RELEASE_LTO=thin
 
   cargo build --release --frozen
 
