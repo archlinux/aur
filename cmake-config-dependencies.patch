@@ -1,0 +1,25 @@
+Find SZ3 and CombBLAS in the installed CMake config. With
+TPL_ENABLE_SZ3 and TPL_ENABLE_COMBBLAS the strumpack target links
+SZ3::SZ3 and CombBLAS::CombBLAS publicly, but strumpack-config.cmake
+didn't find_dependency() them, so find_package(STRUMPACK) failed in
+downstream projects ("The link interface of target STRUMPACK::strumpack
+contains: SZ3::SZ3 but the target was not found", same for CombBLAS).
+diff --git a/cmake/strumpack-config.cmake.in b/cmake/strumpack-config.cmake.in
+index 532d882..e58e9bb 100644
+--- a/cmake/strumpack-config.cmake.in
++++ b/cmake/strumpack-config.cmake.in
+@@ -67,6 +67,14 @@ if(@STRUMPACK_USE_ZFP@) # STRUMPACK_USE_ZFP
+   find_dependency(ZFP)
+ endif()
+ 
++if(@STRUMPACK_USE_SZ3@) # STRUMPACK_USE_SZ3
++  find_dependency(SZ3)
++endif()
++
++if(@STRUMPACK_USE_COMBBLAS@) # STRUMPACK_USE_COMBBLAS
++  find_dependency(CombBLAS)
++endif()
++
+ if(@STRUMPACK_USE_MAGMA@) # STRUMPACK_USE_MAGMA
+   set(zfp_PREFIX @TPL_MAGMA_PREFIX@)
+   set(zfp_INCLUDE_DIR @TPL_MAGMA_INCLUDE_DIRS@)
