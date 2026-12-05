@@ -1,0 +1,22 @@
+pkgbase = ckb-bin
+	pkgdesc = Full node for the Nervos CKB layer 1 blockchain
+	pkgver = 0.210.0
+	pkgrel = 1
+	url = https://github.com/nervosnetwork/ckb
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	optdepends = ckb-cli: command-line wallet and RPC client
+	provides = ckb
+	conflicts = ckb
+	options = !strip
+	options = !debug
+	source_x86_64 = ckb-0.210.0-x86_64.tar.gz::https://github.com/nervosnetwork/ckb/releases/download/v0.210.0/ckb_v0.210.0_x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 68a94c191109bae172f8dcb71828dbdf0383e2c314e0658743db217472b27bdf
+	source_aarch64 = ckb-0.210.0-aarch64.tar.gz::https://github.com/nervosnetwork/ckb/releases/download/v0.210.0/ckb_v0.210.0_aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = dad07124d695c3e803c1ce3998f98932e94a6884c39346ab003747b3825c6bfe
+
+pkgname = ckb-bin
