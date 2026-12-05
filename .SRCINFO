@@ -1,5 +1,5 @@
 pkgbase = solana
-	pkgver = 4.4.1
+	pkgver = 4.4.2
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/anza-xyz/agave
@@ -12,16 +12,16 @@ pkgbase = solana
 	makedepends = rust
 	noextract = platform-tools-linux-x86_64.tar.bz2
 	options = !lto
-	source = git+https://github.com/anza-xyz/agave.git#tag=v4.4.1
-	source = git+https://github.com/anza-xyz/cargo-build-sbf.git#tag=cargo-build-sbf@v4.5.0
-	source = git+https://github.com/solana-program/token-2022.git#tag=cli@v5.7.1
+	source = git+https://github.com/anza-xyz/agave.git#tag=v4.4.2
+	source = git+https://github.com/anza-xyz/cargo-build-sbf.git#tag=cargo-build-sbf@v4.6.0
+	source = git+https://github.com/solana-program/token-2022.git#tag=cli@v6.0.0
 	source = https://github.com/anza-xyz/platform-tools/releases/download/v1.58/platform-tools-linux-x86_64.tar.bz2
 	source = solana-sbf_sdk-path.patch
-	sha256sums = a7a5a72fa8b7d2f3b87adc28849a2c962c4cbea79dd4e9d5c3a7c61c9b064d79
-	sha256sums = 1694e997efe94b0eaf0114359511d877f8f5c5ab7b2779fea8633cbb47ea58ec
-	sha256sums = 0cc64f633474bcbed02604abb3ab0fbdd9c8bb242e174d117587153371374744
+	sha256sums = abd475bb5bf60b295fd9a70755e24f4c7b357a7e0ad672377bfb152c00f65f26
+	sha256sums = 3a2e9c5d741e86353f6cc31044e79fee87ad37ae0a5230293c0e09ac88342519
+	sha256sums = c750e9374a42d1dd8e1004ca8d8ceab5811b14aa8739979a0fa123e9e53d88b6
 	sha256sums = 7b82eb420b5aebd1e5590db0ae25c523eca06724d4238ae02139690535636c37
-	sha256sums = 959e7a27067bc7ca53c19999c2c4295b3a1fe0b012f67088b4d4a09d68e84244
+	sha256sums = 1779bf0b76e68295baf4680e738b1e2c6836961310974d5f180ee3e6ebde583e
 
 pkgname = solana-cli
 	pkgdesc = Solana CLI tools

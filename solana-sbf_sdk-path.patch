@@ -14,16 +14,7 @@
  pub fn is_version_string(arg: &str) -> Result<(), String> {
 --- a/src/toolchain.rs
 +++ b/src/toolchain.rs
-@@ -21,7 +21,7 @@
-     tar::Archive,
- };
-
--pub const DEFAULT_PLATFORM_TOOLS_VERSION: &str = "v1.57";
-+pub const DEFAULT_PLATFORM_TOOLS_VERSION: &str = "v1.58";
- pub const DEFAULT_RUST_VERSION: &str = "1.95.0";
-
- // Common headers used for Github API.
-@@ -383,6 +383,7 @@
+@@ -442,6 +442,7 @@
  }
 
  // check whether custom solana toolchain is linked, and link it if it is not.
@@ -31,7 +22,7 @@
  fn link_solana_toolchain(
      config: &Config,
      platform_tools_dir: &Path,
-@@ -526,30 +527,23 @@
+@@ -572,30 +573,23 @@
          install_tools(config, &platform_tools_version, false);
      }
 

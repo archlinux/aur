@@ -7,13 +7,13 @@
 pkgbase=solana
 pkgname=(solana-cli agave-validator solana-dev solana)
 epoch=1
-pkgver=4.4.1
+pkgver=4.4.2
 pkgrel=1
-# https://github.com/anza-xyz/agave/blob/v$pkgver/scripts/spl-token-cli-version.sh
-_splTokenCliVersion=5.7.1
-# https://github.com/anza-xyz/agave/blob/v$pkgver/scripts/cargo-build-sbf-version.sh
-_cargoBuildSbfVersion=4.5.0
-# https://github.com/anza-xyz/cargo-build-sbf/blob/cargo-build-sbf%40v$_cargoBuildSbfVersion/sbf/scripts/install.sh
+# Latest spl-token CLI. Ignore pinned version
+_splTokenCliVersion=6.0.0
+# Latest cargo-build-sbf. Ignore pinned version
+_cargoBuildSbfVersion=4.6.0
+# Latest platform-tools.
 _platformToolsVersion=1.58
 url="https://github.com/anza-xyz/agave"
 arch=(x86_64)
@@ -25,11 +25,11 @@ source=("git+https://github.com/anza-xyz/agave.git#tag=v${pkgver}"
         "https://github.com/anza-xyz/platform-tools/releases/download/v${_platformToolsVersion}/platform-tools-linux-x86_64.tar.bz2"
         $pkgbase-sbf_sdk-path.patch)
 noextract=(platform-tools-linux-x86_64.tar.bz2)
-sha256sums=('a7a5a72fa8b7d2f3b87adc28849a2c962c4cbea79dd4e9d5c3a7c61c9b064d79'
-            '1694e997efe94b0eaf0114359511d877f8f5c5ab7b2779fea8633cbb47ea58ec'
-            '0cc64f633474bcbed02604abb3ab0fbdd9c8bb242e174d117587153371374744'
+sha256sums=('abd475bb5bf60b295fd9a70755e24f4c7b357a7e0ad672377bfb152c00f65f26'
+            '3a2e9c5d741e86353f6cc31044e79fee87ad37ae0a5230293c0e09ac88342519'
+            'c750e9374a42d1dd8e1004ca8d8ceab5811b14aa8739979a0fa123e9e53d88b6'
             '7b82eb420b5aebd1e5590db0ae25c523eca06724d4238ae02139690535636c37'
-            '959e7a27067bc7ca53c19999c2c4295b3a1fe0b012f67088b4d4a09d68e84244')
+            '1779bf0b76e68295baf4680e738b1e2c6836961310974d5f180ee3e6ebde583e')
 options=(!lto)
 
 # Build lists
@@ -91,7 +91,11 @@ prepare() {
 
   cd "$srcdir/cargo-build-sbf/cargo-build-sbf"
   patch -Np1 -i "$srcdir/$pkgbase-sbf_sdk-path.patch"
+
   cd "$srcdir/cargo-build-sbf"
+  #Temporary: fetch newer openssl versions until cargo-build-sbf ships something newer
+  cargo update -p openssl --precise "0.10.81"
+  cargo update -p openssl-sys --precise "0.9.117"
   cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 
   cd "$srcdir/token-2022"
