@@ -1,5 +1,5 @@
+# Maintainer: n0yd <deehark87@gmail.com>
 
-# Maintainer: Dylan Harkleroad <deehark87@gmail.com>
 
 pkgname=gt3-revisited-bin
 pkgver=0.9.3
