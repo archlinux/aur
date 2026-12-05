@@ -1,32 +1,43 @@
 # Maintainer: Masato TOYOSHIMA <phoepsilonix at gmail dot com>
 # Contributor: Alessandro Bernardello
 
-#_tag=auth-v4.4.15
-#_commit=fd27208e058a75c3c951db0118329aab3b9cb1a4
+#_tag=auth-v4.4.17
+#_commit=d834d6228570a11ca0a501cbdf396e16827f7ebd
 
-# https://github.com/ente-io/ente/blob/main/.github/workflows/auth-release.yml
-_FLUTTER_VERSION=3.32.8
+#_tag=auth-v.4.4.23
+#_commit=49e52034e3b5d9fba39b451253b67b9bf3e6a56c
+#_tag=auth-v.4.4.27
+_commit=f8a52e5499684c83968f5a63952050758734d0b8
+
+# https://github.com/ente/ente/blob/main/.github/actions/setup-flutter/action.yml
+# https://raw.githubusercontent.com/ente/ente/refs/heads/main/.github/actions/setup-flutter/action.yml
+#_FLUTTER_VERSION=3.32.8 #v4.4.17
+#_FLUTTER_VERSION=3.38.10 #v4.4.23
+_FLUTTER_VERSION=3.47.8 #v4.4.27
+
+# https://github.com/ente/ente/blob/main/.github/workflows/auth-build.yml
+# https://raw.githubusercontent.com/ente/ente/refs/heads/main/.github/workflows/auth-build.yml
 _jdk_ver=17
 
 _pkgname=enteauth
 pkgname=ente-auth-git
-pkgver=4.4.17.r33.gb48fdc5
+pkgver=4.4.27.r0.gf8a52e5
 pkgrel=1
 pkgdesc="Ente two-factor authenticator."
 arch=('x86_64')
-url="https://github.com/ente-io/ente/tree/main/auth"
+url="https://github.com/ente/ente/tree/main/auth"
 license=('AGPL-3.0-only')
 depends=('at-spi2-core' 'gcc-libs' 'glib2' 'glibc' 'gtk3' 'hicolor-icon-theme' 'libayatana-appindicator' 'libsecret' 'pango' 'libepoxy' 'curl' 'fontconfig')
-makedepends=('patchelf' 'clang' 'git' 'cmake' 'ninja' "jdk${_jdk_ver}-openjdk")
+makedepends=('patchelf' 'clang' 'git' 'cmake' 'ninja' "jdk${_jdk_ver}-openjdk" "libsodium" "rustup")
 options=('!strip' '!emptydirs')
-source=("git+https://github.com/ente-io/ente.git"
+source=("git+https://github.com/ente/ente.git#commit=${_commit}"
         "fix-flutter.patch"
 )
 
 source_x86_64=("https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${_FLUTTER_VERSION}-stable.tar.xz")
-sha512sums=('SKIP'
-            '00a812be226ae347d9bda689245a5af39b967e62e8d7d838ff02434e1d4735a79b4e60054ee1bf18f912c7e086c912d4d5c1fb5deb4be2b9edb12eb935c4f594')
-sha512sums_x86_64=('c46984bb59a3fb5337d1bd4dd7f41306ad66a8b0430c69a41c755c3d8d8ebe0a3b5be7c8fdc25ef202cfeab7faa31914ffb21bc4ad928f4eb7d352ca00248f3e')
+sha512sums=('80110bbbcf0e33c7cddcebdcdac385f96afdc6599f2787464fb69334110d7528ac5f9d993cbc6f6222b73fe529c147cce09d2a466a0ff2eeca189b643c62490a'
+            '263650c7b3e392b3910da5880f959ea41a3a0e32dd582b312991944669a770c20bd429cc1cecdab4db6ad1469ec4280125fb6662261e922ce995c0acc060b373')
+sha512sums_x86_64=('ac970011bd3625eaee823784b34e997a4d4c6f108ec0a0e913545fa7dae173c03e529d7f2ff0b04030fcf0de94f0a0f3d3552804abfb8581eb949531da0f1a03')
 provides=('ente-auth')
 conflicts=('ente-auth')
 options=('strip')
@@ -37,7 +48,7 @@ export LDFLAGS="$LDFLAGS"
 pkgver() {
   cd "$srcdir/ente"
   # cutting off 'auth-v' prefix that presents in the git tag
-  git describe --long --tags --abbrev=7 --match="auth-v*" | sed 's/^auth-v//; s/\([^-]*-g\)/r\1/; s/-/./g'
+  git describe --long --tags --abbrev=7 --match="auth-v*"  ${_commit} | sed 's/^auth-v//; s/\([^-]*-g\)/r\1/; s/-/./g'
 }
 
 set_env(){
@@ -48,8 +59,12 @@ set_env(){
 
 prepare(){
     cd "$srcdir/ente"
+    # mobile/apps/auth/assets/simple-icons/
     git submodule update --init --recursive
+    
+	# mobile/apps/auth/linux/flutter/ephemeral/.plugin_symlinks/flutter_secure_storage_linux/linux/include/json.hpp:24392:35: error: identifier '_json' preceded by whitespace in a literal operator declaration is deprecated [-Werror,-Wdeprecated-literal-operator]
     patch -p1 -i "${srcdir}/fix-flutter.patch"
+    #sed "/flutter_secure_storage_linux/d" mobile/pubspec.yaml -i
 
     # metainfo
     cd "$srcdir/ente/mobile/apps/auth/"
@@ -75,19 +90,26 @@ prepare(){
 
     # Ensure no build artifacts are cached
     flutter clean
+    
+	cd "${srcdir}/ente/mobile/packages/strings"
+    [[ ! -f l10n.yaml ]] && flutter gen-l10n
+    
+	# 
+	cd "${srcdir}/ente/rust"
+	cargo codegen frb auth
 }
 
 build() {
     set_env
     
-    cd "${srcdir}/ente/mobile/packages/strings"
-    flutter gen-l10n
-    
-    cd "$srcdir/ente/mobile/apps/auth/"
+	cd "$srcdir/ente/mobile/apps/auth/"
     flutter config --no-analytics
     dart --disable-analytics
-    flutter pub get
-    flutter config --enable-linux-desktop
+	
+	#flutter pub get --enforce-lockfile
+	flutter pub get
+    
+	flutter config --enable-linux-desktop
     #flutter build linux --release
     
     dart pub global activate --source git https://github.com/ente-io/fastforgefork --git-ref develop --git-path packages/fastforge

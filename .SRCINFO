@@ -1,8 +1,8 @@
 pkgbase = ente-auth-git
 	pkgdesc = Ente two-factor authenticator.
-	pkgver = 4.4.17.r33.gb48fdc5
+	pkgver = 4.4.27.r0.gf8a52e5
 	pkgrel = 1
-	url = https://github.com/ente-io/ente/tree/main/auth
+	url = https://github.com/ente/ente/tree/main/auth
 	arch = x86_64
 	license = AGPL-3.0-only
 	makedepends = patchelf
@@ -11,6 +11,8 @@ pkgbase = ente-auth-git
 	makedepends = cmake
 	makedepends = ninja
 	makedepends = jdk17-openjdk
+	makedepends = libsodium
+	makedepends = rustup
 	depends = at-spi2-core
 	depends = gcc-libs
 	depends = glib2
@@ -26,11 +28,11 @@ pkgbase = ente-auth-git
 	provides = ente-auth
 	conflicts = ente-auth
 	options = strip
-	source = git+https://github.com/ente-io/ente.git
+	source = git+https://github.com/ente/ente.git#commit=f8a52e5499684c83968f5a63952050758734d0b8
 	source = fix-flutter.patch
-	sha512sums = SKIP
-	sha512sums = 00a812be226ae347d9bda689245a5af39b967e62e8d7d838ff02434e1d4735a79b4e60054ee1bf18f912c7e086c912d4d5c1fb5deb4be2b9edb12eb935c4f594
-	source_x86_64 = https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.32.8-stable.tar.xz
-	sha512sums_x86_64 = c46984bb59a3fb5337d1bd4dd7f41306ad66a8b0430c69a41c755c3d8d8ebe0a3b5be7c8fdc25ef202cfeab7faa31914ffb21bc4ad928f4eb7d352ca00248f3e
+	sha512sums = 80110bbbcf0e33c7cddcebdcdac385f96afdc6599f2787464fb69334110d7528ac5f9d993cbc6f6222b73fe529c147cce09d2a466a0ff2eeca189b643c62490a
+	sha512sums = 263650c7b3e392b3910da5880f959ea41a3a0e32dd582b312991944669a770c20bd429cc1cecdab4db6ad1469ec4280125fb6662261e922ce995c0acc060b373
+	source_x86_64 = https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.47.8-stable.tar.xz
+	sha512sums_x86_64 = ac970011bd3625eaee823784b34e997a4d4c6f108ec0a0e913545fa7dae173c03e529d7f2ff0b04030fcf0de94f0a0f3d3552804abfb8581eb949531da0f1a03
 
 pkgname = ente-auth-git

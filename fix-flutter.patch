@@ -1,11 +1,11 @@
-diff --git a/mobile/apps/auth/pubspec_overrides.yaml b/mobile/apps/auth/pubspec_overrides.yaml
-index 4176839872..5078e9d09f 100644
---- a/mobile/apps/auth/pubspec_overrides.yaml
-+++ b/mobile/apps/auth/pubspec_overrides.yaml
-@@ -28,3 +28,6 @@ dependency_overrides:
-     path: ../../packages/ui
-   ente_utils:
-     path: ../../packages/utils
-+
-+  flutter_secure_storage_linux: 3.0.0
-+  flutter_secure_storage_platform_interface: 2.0.1
+diff --git a/mobile/pubspec_overrides.yaml b/mobile/pubspec_overrides.yaml
+new file mode 100644
+index 000000000..5aaa79280
+--- /dev/null
++++ b/mobile/pubspec_overrides.yaml
+@@ -0,0 +1,5 @@
++dependency_overrides:
++# ! flutter_secure_storage_linux 1.2.1 (overridden) (3.0.3 available)
++#  flutter_secure_storage_platform_interface 1.1.2 (2.1.1 available)
++  flutter_secure_storage_linux: 3.0.3
++  flutter_secure_storage_platform_interface: 2.1.1
