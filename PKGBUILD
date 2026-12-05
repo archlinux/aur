@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=zwasm-bin
-pkgver=2.12.1
+pkgver=2.12.2
 pkgrel=1
 pkgdesc="Fast, spec-compliant WebAssembly runtime"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/zwasm/z
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/zwasm-linux-x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/zwasm-linux-aarch64.tar.gz")
 sha256sums=('cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30')
-sha256sums_x86_64=('a7bcc320fe4080975bf060302841544d865a4c02ac1dc6b0913fa635c70e86bd')
-sha256sums_aarch64=('6b36cd6212dd4ce8f823dc6805ecbee92622e383ba4a194118a0daa8c8592609')
+sha256sums_x86_64=('0edbf2b8e1e5214b41bd3a757ec753386f17d33f3fbf596d10dc4ccd333aff17')
+sha256sums_aarch64=('1553a7abb8a0096c05f41060c916b5e3f31d79573d33c19a521f4e2ce33af2fe')
 
 package() {
   install -Dm755 "zwasm" "${pkgdir}/usr/bin/zwasm"
