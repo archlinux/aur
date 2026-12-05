@@ -2,8 +2,7 @@
 pkgname=bald-bin
 pkgver=1.0.1
 pkgrel=1
-# Arch's glibc startup objects contain SFrame v3, which this release cannot link.
-pkgdesc='Prebuilt ELF, Mach-O, PE/COFF, and WebAssembly linker (Arch glibc links fail)'
+pkgdesc='Linker for ELF, Mach-O, PE/COFF, and WebAssembly (upstream binary)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/kevinheavey/bald'
 license=('MIT')
