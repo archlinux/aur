@@ -1,7 +1,7 @@
 # Maintainer: asafelobotomy
 # Source build of a tagged release. The release workflow's `aur` job fills pkgver and the checksum.
 pkgname=uqview
-pkgver=0.2.2
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Fast image and PDF viewer for uQ: view, mark up and set as wallpaper'
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # Keep !lto: makepkg's LTO flags make the cxx-qt C++ objects unreadable to the linker
 # (undefined reference to cxx_qt_init_crate_*), as in uq's PKGBUILD.
 options=(!lto)
-sha256sums=('a878cff4b463473ff857aab3bcd4129d74e2d1a0ae3c2f2306614762717634c5')
+sha256sums=('db9d68aaa2f9c875f0870358e5c407970f38e5d173a33efc6edfb2b9490ffb31')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
