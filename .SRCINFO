@@ -1,0 +1,26 @@
+pkgbase = giligili-bin
+	pkgdesc = A native Bilibili desktop client
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/mengdehong/GiliGili
+	arch = x86_64
+	license = MIT
+	depends = gcc-libs
+	depends = glib2
+	depends = glibc
+	depends = libglvnd
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = mesa
+	depends = mpv
+	depends = openssl
+	depends = wayland
+	provides = giligili=0.1.0
+	conflicts = giligili
+	options = !strip
+	options = !debug
+	source = giligili-0.1.0-arch-x64.pkg.tar.zst::https://github.com/mengdehong/GiliGili/releases/download/v0.1.0/giligili-arch-x64.pkg.tar.zst
+	sha256sums = 10b03baeaa7fefa1f228beaa2d8fd7bbfbc2c7c1a72bfd663ac5f81c56e006dc
+
+pkgname = giligili-bin
