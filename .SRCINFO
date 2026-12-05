@@ -1,6 +1,6 @@
 pkgbase = gsa
 	pkgdesc = Greenbone Security Assistant - OpenVAS web frontend
-	pkgver = 28.7.0
+	pkgver = 28.8.1
 	pkgrel = 1
 	url = https://github.com/greenbone/gsa
 	install = gsa.install
@@ -9,10 +9,10 @@ pkgbase = gsa
 	license = AGPL-3.0-only
 	depends = gsad
 	depends = openvas-scanner
-	source = gsa-28.7.0.tar.gz::https://github.com/greenbone/gsa/releases/download/v28.7.0/gsa-dist-28.7.0.tar.gz
-	source = gsa-28.7.0.tar.gz.asc::https://github.com/greenbone/gsa/releases/download/v28.7.0/gsa-dist-28.7.0.tar.gz.asc
+	source = gsa-28.8.1.tar.gz::https://github.com/greenbone/gsa/releases/download/v28.8.1/gsa-dist-28.8.1.tar.gz
+	source = gsa-28.8.1.tar.gz.asc::https://github.com/greenbone/gsa/releases/download/v28.8.1/gsa-dist-28.8.1.tar.gz.asc
 	validpgpkeys = 8AE4BE429B60A59B311C2E739823FAA60ED1E580
-	sha512sums = 83d7eff40d72fa153bab09629979d089c42339f3b1b02259fdd0c31fa1b714ace41a9f745cd410aa9a0dd835f69101cf16d67e3675c264381c53ef4e7d53b086
+	sha512sums = ffa3812874c3bfdcd62c6af499c8c993e4ad28f89e74a88305b2e284efe5d203fc3ec8eb73a18bbb4e42be13d6dbdad381c1147980dbc29b7d0ca0b0bb9fe23f
 	sha512sums = SKIP
 
 pkgname = gsa
