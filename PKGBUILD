@@ -1,6 +1,6 @@
 # Maintainer: osha
 pkgname=deepai-code-bin
-pkgver=0.3.56
+pkgver=0.3.57
 pkgrel=1
 pkgdesc='DeepAI Code desktop app (proprietary, prebuilt AppImage)'
 arch=('x86_64')
@@ -18,7 +18,7 @@ depends=(
 )
 options=('!strip' '!debug' 'docs' 'libtool' 'staticlibs' 'emptydirs' '!zipman' '!purge')
 source=("https://downloads.deepai.org/deepai-code/releases/DeepAI-Code-$pkgver-x86_64.AppImage")
-sha512sums=('5ecb4b8a9f6fb93dee9946e88ff75ecf351d3f8a71213caa72d13277432a8b8cdbe87bb5d03804949ede80403dcb0ac0c5161d7132566a0fe8cc1a7dde6c1470')
+sha512sums=('3465c82f2616dd37d9742a46e20d0f4832b845b91e2ace92a19fdb7f86486acf03eb3dd54d82948ddda7114be8b34b2ebfacc40b7ac4cc7ef723ff3426807ae2')
 
 prepare() {
   local appimage="$srcdir/DeepAI-Code-$pkgver-x86_64.AppImage"
