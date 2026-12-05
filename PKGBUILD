@@ -1,7 +1,7 @@
 # Maintainer: robertfoster
 
 pkgname=projectm-presets-m0rf30-git
-pkgver=1.08c56dc
+pkgver=5.f5301d2
 pkgrel=1
 pkgdesc="Preset pack for projectM - M0Rf30's curated MilkDrop 2 presets with warp/comp shaders (git version)"
 arch=('any')

@@ -1,6 +1,6 @@
 pkgbase = projectm-presets-m0rf30-git
 	pkgdesc = Preset pack for projectM - M0Rf30's curated MilkDrop 2 presets with warp/comp shaders (git version)
-	pkgver = 1.08c56dc
+	pkgver = 5.f5301d2
 	pkgrel = 1
 	url = https://github.com/M0Rf30/projectm-presets
 	arch = any
