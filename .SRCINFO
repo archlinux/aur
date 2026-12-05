@@ -1,16 +1,17 @@
 pkgbase = python-surya-ocr
 	pkgdesc = OCR, layout analysis, reading order, and table recognition in 90+ languages
-	pkgver = 0.24.0
+	pkgver = 0.24.1
 	pkgrel = 1
 	url = https://github.com/datalab-to/surya
 	arch = any
 	license = Apache-2.0
 	checkdepends = git
 	checkdepends = python-pytest
+	makedepends = git
 	makedepends = python-build
 	makedepends = python-hatchling
 	makedepends = python-installer
-	depends = python>=3.10
+	depends = python
 	depends = python-beautifulsoup4>=4.12.0
 	depends = python-click>=8.1.8
 	depends = python-dotenv>=1.0.0
@@ -32,7 +33,8 @@ pkgbase = python-surya-ocr
 	optdepends = llama-cpp: for local inference through llama-server
 	optdepends = python-pytorch>=2.4.0: for the optional GGUF/MLX model-building utilities
 	optdepends = python-transformers>=4.45.0: for the optional GGUF/MLX model-building utilities
-	source = surya-ocr-0.24.0.tar.gz::https://files.pythonhosted.org/packages/source/s/surya_ocr/surya_ocr-0.24.0.tar.gz
-	sha256sums = cb3bc7575a442c447aa22d05fcc5233ee91b4a4bbbce7612c8da78bd90aef425
+	source = surya-ocr::git+https://github.com/datalab-to/surya.git#tag=v0.24.1
+	sha512sums = fce606b13382bf18620a7cbdc5d14cba7ffc3c7b065048de09395c881c85b57ac78d2f0b1a0f3f26c6c2b0b5a9350dcb9c30d8c204c7648c2a962611a21d913a
+	b2sums = a101fc90fb1c134be61866059dbe542a3140e127845b955351856597b61672fe9e7d9f762fb14997954653bccf23cdd6633e706bc9f5baac0da9861c2e506004
 
 pkgname = python-surya-ocr

@@ -3,14 +3,14 @@
 
 pkgname=python-surya-ocr
 _name=${pkgname#python-}
-pkgver=0.24.0
+pkgver=0.24.1
 pkgrel=1
 pkgdesc='OCR, layout analysis, reading order, and table recognition in 90+ languages'
 arch=(any)
 url='https://github.com/datalab-to/surya'
 license=(Apache-2.0)
 depends=(
-  'python>=3.10'
+  python
   'python-beautifulsoup4>=4.12.0'
   'python-click>=8.1.8'
   'python-dotenv>=1.0.0'
@@ -28,6 +28,7 @@ depends=(
   'python-tqdm>=4.66.0'
 )
 makedepends=(
+  git
   python-build
   python-hatchling
   python-installer
@@ -44,28 +45,27 @@ optdepends=(
   'python-pytorch>=2.4.0: for the optional GGUF/MLX model-building utilities'
   'python-transformers>=4.45.0: for the optional GGUF/MLX model-building utilities'
 )
-source=("${_name}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${_name::1}/${_name//-/_}/${_name//-/_}-${pkgver}.tar.gz")
-sha256sums=('cb3bc7575a442c447aa22d05fcc5233ee91b4a4bbbce7612c8da78bd90aef425')
-
-prepare() {
-  # Fix extracted directory name
-  mv "${_name//-/_}-${pkgver}" "${_name}-${pkgver}"
-}
+source=("${_name}::git+${url}.git#tag=v${pkgver}")
+sha512sums=('fce606b13382bf18620a7cbdc5d14cba7ffc3c7b065048de09395c881c85b57ac78d2f0b1a0f3f26c6c2b0b5a9350dcb9c30d8c204c7648c2a962611a21d913a')
+b2sums=('a101fc90fb1c134be61866059dbe542a3140e127845b955351856597b61672fe9e7d9f762fb14997954653bccf23cdd6633e706bc9f5baac0da9861c2e506004')
 
 build() {
-  cd "${_name}-${pkgver}"
+  cd "${_name}"
 
   python -m build --wheel --no-isolation
 }
 
 check() {
-  cd "${_name}-${pkgver}"
+  cd "${_name}"
 
-  pytest
+  python -m venv --system-site-packages test-env
+  test-env/bin/python -m installer dist/*.whl
+  PATH="${PWD}/test-env/bin:${PATH}" \
+    test-env/bin/python -P -m pytest
 }
 
 package() {
-  cd "${_name}-${pkgver}"
+  cd "${_name}"
 
   python -m installer --destdir="${pkgdir}" dist/*.whl
 }
