@@ -4,8 +4,8 @@
 _pkgname='chatterino2'
 pkgname=${_pkgname}-bin
 pkgver=2.5.6
-_id=20261126T062117
-pkgrel=2
+_id=20261205T195037
+pkgrel=3
 pkgdesc='A chat client for Twitch.tv.'
 arch=('x86_64')
 url="https://github.com/chatterino/${_pkgname}"
@@ -18,7 +18,7 @@ provides=(chatterino)
 conflicts=(chatterino)
 options=(!strip) #done
 source=("${pkgname}-${pkgver}-${pkgrel}.tar.zst::https://github.com/Chatterino/pkg/releases/download/stable-${_id}/chatterino-arch-linux-${arch}.tar.zst")
-sha256sums=('a8c7d2f653ea717b95ffab5e7510c6c89935c44b0e4c64f4fee6f00c3a638704')
+sha256sums=('c2396ce469cb5cb0e8d0be04af04e28cc4ec04d89d15e2a88f86ac4cdbc67b7c')
 
 package() {
     install -Dm755 usr/bin/chatterino "${pkgdir}"/usr/bin/chatterino

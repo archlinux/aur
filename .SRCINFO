@@ -1,7 +1,7 @@
 pkgbase = chatterino2-bin
 	pkgdesc = A chat client for Twitch.tv.
 	pkgver = 2.5.6
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/chatterino/chatterino2
 	arch = x86_64
 	license = MIT
@@ -20,7 +20,7 @@ pkgbase = chatterino2-bin
 	provides = chatterino
 	conflicts = chatterino
 	options = !strip
-	source = chatterino2-bin-2.5.6-2.tar.zst::https://github.com/Chatterino/pkg/releases/download/stable-20261126T062117/chatterino-arch-linux-x86_64.tar.zst
-	sha256sums = a8c7d2f653ea717b95ffab5e7510c6c89935c44b0e4c64f4fee6f00c3a638704
+	source = chatterino2-bin-2.5.6-3.tar.zst::https://github.com/Chatterino/pkg/releases/download/stable-20261205T195037/chatterino-arch-linux-x86_64.tar.zst
+	sha256sums = c2396ce469cb5cb0e8d0be04af04e28cc4ec04d89d15e2a88f86ac4cdbc67b7c
 
 pkgname = chatterino2-bin
