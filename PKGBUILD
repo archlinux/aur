@@ -1,9 +1,12 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 _pyname=angr
-_z3ver=5.3.3.0
+# angr pins its own z3-solver release and the wheel's DT_NEEDED names that
+# release's soname, so this must equal the z3-solver pin in angr's own metadata
+# (z3-solver==5.4.1.0 for 10.0.8) or the Rust extension cannot load.
+_z3ver=5.4.1.0
 pkgname=python-${_pyname}-bin
-pkgver=10.0.7
+pkgver=10.0.8
 pkgrel=1
 pkgdesc='A powerful and user-friendly binary analysis platform (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -63,17 +66,17 @@ options=('!strip' '!debug')
 _pypi='https://files.pythonhosted.org/packages'
 noextract=('angr.whl' 'z3.whl')
 source=(
-  "z3-solver-${_z3ver}.tar.gz::${_pypi}/55/15/89a6263f1476d9b636d301073ea3923833b3035d9ff5668d6eef7f5f6579/z3_solver-${_z3ver}.tar.gz"
+  "z3-solver-${_z3ver}.tar.gz::${_pypi}/27/8c/2cc9dd43c7a06dd3842a286ad92db7f5a03d3b3fbaf57a2ba9462272897a/z3_solver-${_z3ver}.tar.gz"
   '0001-pycparser-3.12-token-stream.patch'
   '0002-z3-library-path-fallback.patch'
 )
 source_x86_64=(
-  "angr.whl::${_pypi}/46/8a/74db39306a3d0093aa9533587e53151f0add724052a19ac9a207b6a6d5a3/${_pyname}-${pkgver}-cp312-abi3-manylinux_2_28_x86_64.whl"
-  "z3.whl::${_pypi}/2e/04/d785e50a2f6cd78549bebe730f2afeab5187c62085fc19b7ac272602fb2f/z3_solver-${_z3ver}-py3-none-manylinux_2_27_x86_64.whl"
+  "angr.whl::${_pypi}/10/ba/18ba3e6839d043663417c4e11450bc45c84b5b95c127b018c6a0d00f6067/${_pyname}-${pkgver}-cp312-abi3-manylinux_2_28_x86_64.whl"
+  "z3.whl::${_pypi}/04/bd/0f7c575074092d7606751245a1e3577cf5ab922c2a59389f39c4f037c749/z3_solver-${_z3ver}-py3-none-manylinux_2_27_x86_64.whl"
 )
 source_aarch64=(
-  "angr.whl::${_pypi}/46/02/ee63578456c2d0f77a48ddf2389993a467a58484f725dfdd31c2ea1fb4e5/${_pyname}-${pkgver}-cp312-abi3-manylinux_2_28_aarch64.whl"
-  "z3.whl::${_pypi}/e9/e4/73b6722cb58aeac9b6e95e02d7837ad8d929e7ba613bc73c7216ef09bffa/z3_solver-${_z3ver}-py3-none-manylinux_2_38_aarch64.whl"
+  "angr.whl::${_pypi}/f3/08/8420d499556b258b67809dba7e26798c9e69112652be23ef9135bd9a8efa/${_pyname}-${pkgver}-cp312-abi3-manylinux_2_28_aarch64.whl"
+  "z3.whl::${_pypi}/bc/74/b35af120d12a6a6d9f63bb607e0251b15f86f08843e6728c801973925055/z3_solver-${_z3ver}-py3-none-manylinux_2_38_aarch64.whl"
 )
 
 latestver() {
@@ -137,10 +140,8 @@ EOF
   install -Dm644 "${srcdir}/z3_solver-${_z3ver}/core/LICENSE.txt" \
     "${pkgdir}/usr/share/licenses/${pkgname}/z3-LICENSE.txt"
 }
-sha256sums=('d95af3980d65ccfd60d23124c6769b1f1564c437049502ce70c476e43abb3d42'
+sha256sums=('f2c745d1623128400c208d875fba741ccd88f061cb89b5661a9f2169eb24b110'
             '3b2d6ff7ad82567ea9ecbb5a9fb8a9da02e4a414ebb2bb0fa3da7d293f4750db'
             'ea6721a385ef24ca0c646a75cfbafba89a13b9c497316c64576b772666d41ee3')
-sha256sums_x86_64=('d3c1903eb9c8481ed650aa7d9502e7baeba8bc880e7c9576d2776b4ec0fd5e08'
-                   '0431023a82278dab706c02a320f63178ee0755fb8f10a5c980f0bfe3c84f6f96')
-sha256sums_aarch64=('4b95794e51dc48452ca9b2a1f4969410bc32ef44002a615558471c1b6c987d1d'
-                    '701619d4995695819e150e9fa10218b67a5a2241868f31dddccfe2d3fe15f986')
+sha256sums_x86_64=('ef920b31a42335dea09030eeb9f78a8582112d80177fa364ee021cc596464af6' 'e680ce083683abca5d07c3e55c2f620ff9a29cb91c548eeeea27ae29e8060522')
+sha256sums_aarch64=('497cd47ee22ca1293272a2f4a5930d33a78480d1b11ee0c4210b3bf1233b478c' 'f056cb9714bb7c56ad7d25d86786b5a42c8a3c80e68b11f39af5f469b5366395')
