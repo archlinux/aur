@@ -1,3 +1,4 @@
+# Maintainer: n0yd <deehark87@gmail.com>
 pkgname=r4ge-bin
 pkgver=1.0.0
 pkgrel=3
