@@ -1,7 +1,7 @@
 # Maintainer: Braulio Oliveira <brauliobo@gmail.com>
 
 pkgname=zensmu-git
-pkgver=0.8.3.r1.g0059491
+pkgver=0.8.4.r1.g946e075
 pkgrel=1
 pkgdesc="Rust CLI, live TUI, and unprivileged GUI for AMD Ryzen SMU control and telemetry"
 arch=('x86_64')
@@ -107,7 +107,7 @@ package() {
     if [[ -d "${srcdir}/ryzen_smu" ]]; then
         local smu_base smu_rev smu_sha smu_ver
         smu_base="$(awk -F':=' '/^VERSION[[:space:]]*:=/{gsub(/[[:space:]]/, "", $2); print $2; exit}' "${srcdir}/ryzen_smu/Makefile")"
-        smu_base="${smu_base:-0.3.0}"
+        smu_base="${smu_base:-0.3.1}"
         smu_rev="$(git -C "${srcdir}/ryzen_smu" rev-list --count HEAD)"
         smu_sha="$(git -C "${srcdir}/ryzen_smu" rev-parse --short=7 HEAD)"
         smu_ver="${smu_base}.r${smu_rev}.g${smu_sha}"
