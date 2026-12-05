@@ -1,7 +1,7 @@
 # Maintainer: Carlos Prieto Ortiz <prietus@live.com>
 
 pkgname=waymobar
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc='Wayland status bar written and configured in Haskell, with rivermonad widgets'
 url='https://github.com/prietus/waymobar'
@@ -19,7 +19,7 @@ optdepends=('rivermonad>=0.4.3: workspaces, layout, window title and task bar wi
             'power-profiles-daemon: the power profile widget'
             'mako: the notifications widget (makoctl)')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('bf0047b6e476713bde4c67a7e394df9384a55102852612846bcb0576fac3a41a')
+sha256sums=('3e1b0807d690dea647d8303227ac0fddd3c78452ad304c859b48c9a0ea916096')
 
 build() {
   cd $pkgname-$pkgver
