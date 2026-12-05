@@ -2,7 +2,7 @@
 pkgname=owasp-core-ruleset
 _name=coreruleset
 pkgver=4.31.0
-pkgrel=1
+pkgrel=2
 pkgdesc="OWASP ModSecurity Core Rule Set"
 arch=('any')
 url="https://github.com/coreruleset/coreruleset/"
@@ -17,7 +17,7 @@ source=("${pkgname}-${pkgver}.zip::${url}/archive/refs/tags/v${pkgver}.zip"
 	"${_modsec_url}/unicode.mapping"
         "${pkgname}.install")
 sha256sums=('95b93a43a0edc115a4cb30a1f136e2be3e770794bdde3f245262245949428307'
-            '948df7acd4a56556ebf249fe8c50723424f16780f291ca61d6b6ac62b5bc6356'
+            '4ccf9d91a0523feaf667a129a1b46ef703190eef41366a69694e94a9ad40ac23'
             '5e4500ef82e45c49d8edd9513648939710d6c8cc2d5997513b32866dc5d9be23'
             '185172d4dafa4c1cc2fad1748801326d6bb4270d441c717daac1f7184f746b1f')
 backup=('etc/httpd/conf/extra/mod_security_recommended.conf')

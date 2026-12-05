@@ -1,7 +1,7 @@
 pkgbase = owasp-core-ruleset
 	pkgdesc = OWASP ModSecurity Core Rule Set
 	pkgver = 4.31.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/coreruleset/coreruleset/
 	arch = any
 	license = Apache-2.0
@@ -13,7 +13,7 @@ pkgbase = owasp-core-ruleset
 	source = https://github.com/owasp-modsecurity/ModSecurity/raw/refs/heads/v2/master//unicode.mapping
 	source = owasp-core-ruleset.install
 	sha256sums = 95b93a43a0edc115a4cb30a1f136e2be3e770794bdde3f245262245949428307
-	sha256sums = 948df7acd4a56556ebf249fe8c50723424f16780f291ca61d6b6ac62b5bc6356
+	sha256sums = 4ccf9d91a0523feaf667a129a1b46ef703190eef41366a69694e94a9ad40ac23
 	sha256sums = 5e4500ef82e45c49d8edd9513648939710d6c8cc2d5997513b32866dc5d9be23
 	sha256sums = 185172d4dafa4c1cc2fad1748801326d6bb4270d441c717daac1f7184f746b1f
 
