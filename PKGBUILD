@@ -7,7 +7,7 @@
 # https://vpn.mozilla.org
 
 pkgname=mozillavpn
-pkgver=2.40.0
+pkgver=2.41.0
 pkgrel=1
 pkgdesc="Fast, secure, and easy to use VPN from the makers of Firefox"
 arch=('x86_64')
@@ -40,7 +40,7 @@ install=mozillavpn.install
 options=('!lto')
 
 source=("${pkgname}-${pkgver}.tar.gz::https://archive.mozilla.org/pub/vpn/releases/${pkgver}/source/mozillavpn-sources.tar.gz")
-sha256sums=('2771b9294ef229eda7acf48c0a8c10328e55d0bc389188648ea75472457fbf5d')
+sha256sums=('e0d0708c99851fde6c139b35ff187634b36d1b975d9be4bf44d37a3b51d26182')
 
 prepare() {
   tar xf *.orig.tar.gz
