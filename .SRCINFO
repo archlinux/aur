@@ -1,6 +1,6 @@
 pkgbase = uqportal
 	pkgdesc = uQ's file manager, file picker and Open with dialog (an xdg-desktop-portal backend) in the uQ theme
-	pkgver = 0.10.1
+	pkgver = 0.10.2
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uqportal
 	install = uqportal.install
@@ -31,7 +31,7 @@ pkgbase = uqportal
 	optdepends = oysterav: flagged files and the last scan shown in each folder
 	optdepends = uq: File picker page in uQ Settings
 	conflicts = uq<0.3.41
-	source = uqportal-0.10.1.tar.gz::https://github.com/asafelobotomy/uqportal/archive/refs/tags/v0.10.1.tar.gz
-	sha256sums = 49310168b0d7fc7ad0dad498055b8eaab7ffe2a20d60032a733c9ddd0c1bd121
+	source = uqportal-0.10.2.tar.gz::https://github.com/asafelobotomy/uqportal/archive/refs/tags/v0.10.2.tar.gz
+	sha256sums = c05afe7422ef54f887f8947a3c2ac4f216659467157b29717c920d1f9edc95b6
 
 pkgname = uqportal
