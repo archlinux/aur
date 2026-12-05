@@ -7,8 +7,8 @@
 # Contributor: Alan Beale <the.mrabz@gmail.com>
 
 pkgname=xrdp
-pkgver=0.10.6.1
-pkgrel=4
+pkgver=0.10.7
+pkgrel=1
 pkgdesc="An open source remote desktop protocol (RDP) server"
 url="https://github.com/neutrinolabs/xrdp"
 arch=(i686 x86_64 armv6h armv7l aarch64)
@@ -27,19 +27,16 @@ backup=('etc/xrdp/sesman.ini'
 install="${pkgname}.install"
 source=("https://github.com/neutrinolabs/xrdp/releases/download/v${pkgver//_/-}/xrdp-${pkgver//_/-}.tar.gz"
 	'arch-config.diff'
-	'bitmap.patch'
 	'sysusers.d'
 	'tmpfiles.d')
-sha256sums=('2f7beb5a3b2529c8d72dc0df9b8cdca31ab0e0c14d1e3421210f5e6ec0ab3b75'
-            'c784d7ce358a600d1847df39fdcdd37222755270e479f5434834d36799b6b992'
-            '1d901d06727ff740e6f485005157a8a082aef9f3910577f377851d057732acbc'
+sha256sums=('0db1c3a492f4533708202b20232521e8d5654738afe4656d63a4da70c75cc896'
+            '1e6d33dcb1b67a63d2eca5ea7434334af9c362c4820f221a8f042fab041ea8bf'
             '72f2e1d945d91ddf7034fbe9b64d55e8fbe88d737b0cc3cedd779321b63d05c1'
             'd75eb05321d247ce792471a9f5176b1b03cf6166673d6bdd110da8fb7e8bd856')
 
 prepare() {
   cd "${pkgname}-${pkgver//_/-}"
   patch -Np1 -b -z .orig < "../arch-config.diff"
-  patch -Np1 -b -z .orig < "../bitmap.patch"
   ./bootstrap
 }
 
