@@ -1,7 +1,7 @@
 # Maintainer: papacasper <chj1axr0 at gmail dot com>
 # Source of truth: https://github.com/papacasper/rokast/tree/main/packaging/aur (playbooks/release.md, "AUR").
 pkgname=rokast-git
-pkgver=0.8.2.r0.g471f436
+pkgver=0.9.0.r0.g4ccd292
 pkgrel=1
 pkgdesc='Mirror your Linux screen to a Roku TV over native Miracast, with nothing installed on the TV (git main)'
 arch=(x86_64)
@@ -11,7 +11,10 @@ license=(MIT)
 # ffmpeg iw dhcpcd wpa_supplicant(wpa_cli) sudo openssh(ssh-keygen) are run as commands, so namcap calls them "may not be needed": they are.
 depends=(ffmpeg iw dhcpcd wpa_supplicant sudo openssh libnl openssl gtk4 glib2 libgcc glibc hicolor-icon-theme)
 makedepends=(cargo git)
-optdepends=('xorg-xrandr: mirror one monitor on X11 instead of the whole X screen'
+backup=('etc/sudoers.d/rokast')
+install=rokast.install
+optdepends=('polkit: one password prompt per mirror, and none for the rokast group'
+            'xorg-xrandr: mirror one monitor on X11 instead of the whole X screen'
             'libpulse: send audio (pactl finds the audio output to capture)'
             'gstreamer: Wayland capture'
             'gst-plugins-base: Wayland capture'
