@@ -2,7 +2,7 @@
 # Contributor: Eric Engestrom <aur [at] engestrom [dot] ch>
 pkgname=('vulkan-caps-viewer-x11' 'vulkan-caps-viewer-wayland')
 pkgbase=vulkan-caps-viewer
-pkgver=4.13
+pkgver=4.14
 pkgrel=1
 epoch=1
 pkgdesc="Vulkan Hardware Capability Viewer"
@@ -17,7 +17,7 @@ depends=(
 makedepends=('git')
 source=("git+https://github.com/SaschaWillems/VulkanCapsViewer.git#tag=$pkgver"
         'git+https://github.com/KhronosGroup/Vulkan-Headers.git')
-sha256sums=('e58896662af51087d0464f767d622c98548475f6d6d7911f859bf6846e565357'
+sha256sums=('412fab02483b525cbcf78cc6e175a0ed533ba4066471d29cbb2e1fea9a30b452'
             'SKIP')
 
 prepare() {
