@@ -1,13 +1,13 @@
 # Maintainer: Megaguy32 <https://github.com/Megaguy32>
 pkgname=m3ga-panopticon
-pkgver=0.0.3
+pkgver=0.0.4
 pkgrel=1
 pkgdesc='Recursive photo overview and pixel-exact viewer for KDE Plasma'
 arch=(x86_64)
 url='https://github.com/Megaguy32/m3ga-panopticon'
 license=(GPL-3.0-or-later)
 depends=(
-  qt6-base qt6-declarative qt6-svg
+  qt6-base qt6-declarative qt6-svg pcre2
   kirigami kdeclarative qqc2-desktop-style breeze-icons hicolor-icon-theme
   kio kxmlgui kconfig kcoreaddons kiconthemes kcompletion kwidgetsaddons kjobwidgets
 )
@@ -21,7 +21,7 @@ options=(!lto)
 # CXX-Qt's CMake helper is pinned to the commit CMakeLists.txt asks for; Corrosion comes from the repositories
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         'cxx-qt-cmake::git+https://github.com/KDAB/cxx-qt-cmake.git#commit=64e63f560737b3b7f85ef8267c5918e4b8176d5a')
-sha256sums=('8a1ff6ae4af8a4227dabb3ce693488ab8d6965b1351c2d9a0112ed1590f2f704'
+sha256sums=('2da9d447ed7da8a0a21e114514316873e15d9912cb4eb67d5ea8c9ad21f7ceb6'
             'SKIP')
 
 prepare() {
