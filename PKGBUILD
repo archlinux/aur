@@ -1,8 +1,8 @@
 # Maintainer: latte_macchiato <contact@lattemacchiato.dev>
 
 pkgname=late-sh-cli
-pkgver=0.52.3_cli
-_tag=v0.52.3-cli
+pkgver=0.54.4_cli
+_tag=v0.54.4-cli
 pkgrel=1
 pkgdesc='Companion CLI for late.sh terminal clubhouse'
 arch=('x86_64')
@@ -12,7 +12,7 @@ depends=('alsa-lib' 'gcc-libs' 'glib2' 'glibc' 'gst-plugins-good' 'gtk3' 'webkit
 makedepends=('cargo' 'cmake' 'git' 'mold' 'nasm')
 options=('!debug' '!lto')
 source=("git+https://github.com/mpiorowski/late-sh.git#tag=${_tag}")
-sha256sums=('5f72ae0a47ca1242e2edf714bc7f40ad0989096cd03751c440bb2390bc2db2ec')
+sha256sums=('ce1977899251f369d412767fd2f773b6ae334e238497a27809628e388a71e65c')
 
 prepare() {
   cd late-sh
