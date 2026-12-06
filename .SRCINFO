@@ -1,0 +1,19 @@
+pkgbase = adwair-icon-theme-git
+	pkgdesc = Icon theme blending the polished look of WhiteSur with the native feel of Adwaita (light and dark app icons)
+	pkgver = r94.4d675b9
+	pkgrel = 1
+	url = https://github.com/kusaida/Adwair
+	arch = any
+	license = GPL-3.0-only
+	makedepends = git
+	depends = hicolor-icon-theme
+	depends = gtk-update-icon-cache
+	optdepends = adwaita-icon-theme: fallback for icons not covered by Adwair
+	optdepends = adwaita-icon-theme-legacy: fallback for legacy icons
+	provides = adwair-icon-theme
+	conflicts = adwair-icon-theme
+	options = !strip
+	source = adwair-icon-theme::git+https://github.com/kusaida/Adwair.git
+	sha256sums = SKIP
+
+pkgname = adwair-icon-theme-git
