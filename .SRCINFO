@@ -1,0 +1,19 @@
+pkgbase = sox_ng2-bin
+	pkgdesc = Yet another Swiss Army Knife of sound processing utilities
+	pkgver = 15.0.0
+	pkgrel = 1
+	url = https://codeberg.org/sox_ng/sox_ng2
+	arch = aarch64
+	arch = x86_64
+	license = GPL-2.0-or-later
+	license = LGPL-2.1-or-later
+	depends = glibc
+	depends = libasound.so
+	provides = sox_ng2=15.0.0
+	conflicts = sox_ng2
+	source_aarch64 = sox_ng2-bin-15.0.0-aarch64.tar.gz::https://codeberg.org/sox_ng/sox_ng2/releases/download/sox_ng2-15.0.0/sox_ng2-15.0.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = e395c6fcacf0581ab118fc11a6adddf651bbd823a4392a5e17019cd1deeba30b
+	source_x86_64 = sox_ng2-bin-15.0.0-x86_64.tar.gz::https://codeberg.org/sox_ng/sox_ng2/releases/download/sox_ng2-15.0.0/sox_ng2-15.0.0-linux-x64.tar.gz
+	sha256sums_x86_64 = a0eddfed2972f1f95df60eb69f75605d5211af411c91113f9d550bae467b096c
+
+pkgname = sox_ng2-bin
