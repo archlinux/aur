@@ -2,7 +2,7 @@
 
 _pkgname=php-mago
 pkgname=${_pkgname}-bin
-pkgver=1.60.1
+pkgver=1.65.0
 pkgrel=1
 pkgdesc="Mago is a toolchain for PHP that aims to provide a set of tools to help developers write better code"
 arch=('x86_64' 'aarch64')
@@ -10,8 +10,8 @@ url='https://github.com/carthage-software/mago'
 license=('MIT')
 source_x86_64=("https://github.com/carthage-software/mago/releases/download/${pkgver}/mago-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("https://github.com/carthage-software/mago/releases/download/${pkgver}/mago-${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('00d2d230e879d406728d99eb41cdc45d6cdb9bb2bfdc52d063a06f18dce4909b')
-sha256sums_aarch64=('7d613cbf59a28decfd96eba4ef9f6477568037ee66f83a381027b272f2b630bd')
+sha256sums_x86_64=('6a542ca389071de351ecde24e1b87347c33e6303aa43384baaa56179ceaa0060')
+sha256sums_aarch64=('b5851c2d5e9a2d479687508f836fbaafa749d5f4ecf36887bc96b4511c87e0d4')
 
 build() {
   cd "${srcdir}/mago-${pkgver}-${CARCH}-unknown-linux-gnu"
