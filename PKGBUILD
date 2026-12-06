@@ -10,12 +10,16 @@ license=('LicenseRef-Proprietary')
 
 # Fingerprint of "Anthropic Claude Code Release Signing <security@anthropic.com>",
 # cross-checked against four independent sources on 2026-08-12: the published
-# install docs, downloads.claude.ai/claude-desktop/key.asc, the InRelease
+# install docs, downloads.claude.ai/claude-desktop/key.asc, the apt index
 # signature itself, and the key embedded in the .deb's own postinst.
 _fpr='31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE'
 
 _apt="https://downloads.claude.ai/claude-desktop/apt/stable"
 _deb="claude-desktop_${pkgver}_amd64.deb"
+# The index files move under a fixed upstream name and carry SKIP sums, so
+# makepkg would reuse a copy left in the build or SRCDEST directory from an
+# earlier version. The pkgver in the local name forces a fresh index per bump.
+_idx="${pkgname}-${pkgver}"
 
 # virtiofsd is a hard dependency, not a Cowork option: the app resolves it from
 # /usr/libexec then /usr/bin and only falls back to its own bundled copy on
@@ -53,15 +57,17 @@ conflicts=('claude-desktop' 'claude-desktop-appimage' 'claude-desktop-extra' 'cl
 options=('!strip' '!debug')
 
 source=("${_deb}::${_apt}/pool/main/c/claude-desktop/${_deb}"
-        "InRelease::${_apt}/dists/stable/InRelease"
-        "Packages::${_apt}/dists/stable/main/binary-amd64/Packages"
+        "${_idx}-Release::${_apt}/dists/stable/Release"
+        "${_idx}-Release.gpg::${_apt}/dists/stable/Release.gpg"
+        "${_idx}-Packages::${_apt}/dists/stable/main/binary-amd64/Packages"
         'anthropic-release-signing.key')
 
-# InRelease and Packages are re-signed and appended to on every upstream
-# release, so no fixed hash exists; prepare() authenticates them by signature
-# instead. The .deb hash is pinned and additionally re-derived from the signed
-# index, so a wrong value fails twice.
+# Release, Release.gpg and Packages are re-signed and appended to on every
+# upstream release, so no fixed hash exists; prepare() authenticates them by
+# signature instead. The .deb hash is pinned and additionally re-derived from
+# the signed index, so a wrong value fails twice.
 sha256sums=('7e381601d86570149643d52e9b89c26575ab12fa788aa41ffdd4cca5b0638cf8'
+            'SKIP'
             'SKIP'
             'SKIP'
             'bd70a5e4a268002704024ceba7f8446024114e94f3f0bdd11c23a9e592be81c6')
@@ -84,18 +90,28 @@ prepare() {
     return 1
   fi
 
-  gpg --homedir "$keyring" --batch --verify InRelease >/dev/null 2>&1 || {
-    echo "==> InRelease signature did not verify" >&2
+  # Anthropic replaced the clearsigned InRelease with Release + Release.gpg
+  # in December 2026; same key, detached signature.
+  #
+  # The exit status alone also passes a signature from an expired or revoked
+  # key, so read gpg's status lines: GOODSIG is emitted only for a key that is
+  # neither, and VALIDSIG names the primary key that made the signature.
+  local status
+  status=$(gpg --homedir "$keyring" --batch --status-fd 1 \
+             --verify "${_idx}-Release.gpg" "${_idx}-Release" 2>/dev/null) &&
+    grep -q '^\[GNUPG:\] GOODSIG ' <<<"$status" &&
+    grep -qE "^\[GNUPG:\] VALIDSIG .* ${_fpr}\$" <<<"$status" || {
+    echo "==> Release signature did not verify against ${_fpr}" >&2
     return 1
   }
 
-  # InRelease authenticates Packages; Packages authenticates the .deb. Scope the
+  # Release authenticates Packages; Packages authenticates the .deb. Scope the
   # lookup to the SHA256 block — the same filenames recur under SHA512.
   local want
   want=$(awk '/^SHA256:/{s=1;next} /^[A-Za-z][A-Za-z0-9-]*:/{s=0}
-              s && $3=="main/binary-amd64/Packages" && length($1)==64 {print $1; exit}' InRelease)
-  if [[ -z $want ]] || ! echo "${want}  Packages" | sha256sum -c --status -; then
-    echo "==> Packages does not match the hash InRelease signs for it" >&2
+              s && $3=="main/binary-amd64/Packages" && length($1)==64 {print $1; exit}' "${_idx}-Release")
+  if [[ -z $want ]] || ! echo "${want}  ${_idx}-Packages" | sha256sum -c --status -; then
+    echo "==> Packages does not match the hash Release signs for it" >&2
     return 1
   fi
 
@@ -108,7 +124,7 @@ prepare() {
       $1=="Package:"    { ver=""; sum="" }
       $1=="Version:"    { ver=$2 }
       $1=="SHA256:"     { sum=$2 }
-      ver==v && sum!="" { print sum; exit }' Packages)
+      ver==v && sum!="" { print sum; exit }' "${_idx}-Packages")
   if [[ $signed != "${sha256sums[0]}" ]]; then
     echo "==> ${pkgver} hash in the signed index (${signed:-none}) != pinned ${sha256sums[0]}" >&2
     return 1
