@@ -20,11 +20,9 @@ source_x86_64=("https://git.openprivacy.ca/$_pkgname.im/$_pkgname-ui/releases/do
 sha256sums_x86_64=('fc696cf2880738bab2ab9aaa0c871b1f134ed337d0f50c51da7cfb94be19daaf')
 
 package() {
-    # .deb is an ar archive: debian-binary + control.tar.xz + data.tar.xz.
-    # Only data.tar.xz (the /usr tree) is needed.
-    cd "$srcdir"
-    bsdtar -xf "cwtch-${pkgver}_amd64.deb" data.tar.xz
-    bsdtar -xf data.tar.xz -C "$pkgdir"
+    # makepkg already unpacks the outer .deb (debian-binary, control.tar.*, data.tar.*).
+    # The payload compression differs between releases, so let bsdtar autodetect it.
+    bsdtar -xf "${srcdir}"/data.tar.* -C "$pkgdir"
 
     # Upstream templates expand PREFIX=/usr/ with trailing slash -> "/usr//bin".
     # Harmless, but normalize to single slash.
