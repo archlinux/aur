@@ -1,8 +1,8 @@
 # Maintainer: Coobyk <mail@coobyk.com>
-# CI substitutes 0.1.0.r151.ge24201a and a42c87ad9916cb743d3bc34bc9fe7832cc446d56b99c3686734cbd90f980847d for each published nightly build.
+# CI substitutes 0.1.0.r152.g6460d88 and 964fe373d2e5a034ba37ba7bfce8c117e76f5331dbb6c149035bd479645738b9 for each published nightly build.
 pkgname=mca-selector-rs-bin
 _pkgname=mca-selector
-pkgver=0.1.0.r151.ge24201a
+pkgver=0.1.0.r152.g6460d88
 pkgrel=1
 pkgdesc="A faithful Rust + GPUI port of MCA Selector (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ conflicts=("$_pkgname" 'mca-selector-rs-git')
 source=("${_pkgname}-${pkgver}.bin::https://github.com/Coobyk/mca-selector-rs/releases/download/nightly/mca-selector-linux-x86_64"
         "$_pkgname.desktop::https://raw.githubusercontent.com/Coobyk/mca-selector-rs/nightly/packaging/mca-selector.desktop"
         "$_pkgname.png::https://raw.githubusercontent.com/Coobyk/mca-selector-rs/nightly/packaging/mca-selector.png")
-sha256sums=('a42c87ad9916cb743d3bc34bc9fe7832cc446d56b99c3686734cbd90f980847d' 'SKIP' 'SKIP')
+sha256sums=('964fe373d2e5a034ba37ba7bfce8c117e76f5331dbb6c149035bd479645738b9' 'SKIP' 'SKIP')
 
 package() {
   install -Dm755 "${_pkgname}-${pkgver}.bin" "$pkgdir/usr/bin/$_pkgname"

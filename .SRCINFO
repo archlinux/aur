@@ -1,6 +1,6 @@
 pkgbase = mca-selector-rs-bin
 	pkgdesc = A faithful Rust + GPUI port of MCA Selector (prebuilt binary)
-	pkgver = 0.1.0.r151.ge24201a
+	pkgver = 0.1.0.r152.g6460d88
 	pkgrel = 1
 	url = https://github.com/Coobyk/mca-selector-rs
 	arch = x86_64
@@ -13,10 +13,10 @@ pkgbase = mca-selector-rs-bin
 	provides = mca-selector
 	conflicts = mca-selector
 	conflicts = mca-selector-rs-git
-	source = mca-selector-0.1.0.r151.ge24201a.bin::https://github.com/Coobyk/mca-selector-rs/releases/download/nightly/mca-selector-linux-x86_64
+	source = mca-selector-0.1.0.r152.g6460d88.bin::https://github.com/Coobyk/mca-selector-rs/releases/download/nightly/mca-selector-linux-x86_64
 	source = mca-selector.desktop::https://raw.githubusercontent.com/Coobyk/mca-selector-rs/nightly/packaging/mca-selector.desktop
 	source = mca-selector.png::https://raw.githubusercontent.com/Coobyk/mca-selector-rs/nightly/packaging/mca-selector.png
-	sha256sums = a42c87ad9916cb743d3bc34bc9fe7832cc446d56b99c3686734cbd90f980847d
+	sha256sums = 964fe373d2e5a034ba37ba7bfce8c117e76f5331dbb6c149035bd479645738b9
 	sha256sums = SKIP
 	sha256sums = SKIP
 
