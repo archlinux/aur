@@ -1,0 +1,14 @@
+pkgbase = perl-data-faker
+	pkgdesc = Perl extension for generating fake data
+	pkgver = 0.10
+	pkgrel = 1
+	url = https://metacpan.org/release/Data-Faker
+	arch = any
+	license = Artistic-1.0
+	depends = perl>=0
+	options = !emptydirs
+	source = http://search.cpan.org/CPAN/authors/id/W/WS/WSHELDAHL/Data-Faker-0.10.tar.gz
+	md5sums = 48792a48730e5f8489e16fd970b413a5
+	sha512sums = 5bb0269309867e17a384d86aef4ba83e07647ac96e0018761c2e9c08b805e880a6f25a3cb8a009bdac794fc09d6f46a85d053b0af09ba3c93a02b0d80fcf7b75
+
+pkgname = perl-data-faker
