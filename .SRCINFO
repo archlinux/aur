@@ -1,7 +1,7 @@
 pkgbase = lenovo-legion-linux-toolkit-release
 	pkgdesc = Lenovo Legion Linux Toolkit - for Lenovo Legion laptops
 	pkgver = 2.19.0
-	pkgrel = 1
+	pkgrel = 2
 	url = git+https://github.com/bolekjar/lenovo-legion-linux-toolkit.git#tag=release/2.19.0
 	install = default.install
 	arch = x86_64

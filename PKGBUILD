@@ -4,7 +4,7 @@ srcname=LenovoLegion
 # Development package of the current state of the repository (the release package is lenovo-legion-linux-toolkit-release
 # in the AUR, built from the tag release/<version>), version by pkgver(): <last release>.r<commits>.g<commit>
 pkgver=2.19.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Lenovo Legion Linux Toolkit - for Lenovo Legion laptops"
 arch=("x86_64")
 url="git+https://github.com/bolekjar/lenovo-legion-linux-toolkit.git#tag=release/${pkgver}"
@@ -65,10 +65,10 @@ package() {
   cp $srcdir/$pkgname-$pkgver/$srcname/$srcname-Daemon/lenovo-legion-daemon.service $pkgdir/usr/lib/systemd/system/
   cp $srcdir/$pkgname-$pkgver/$srcname/$srcname-Daemon/lenovo-legion.sysusers $pkgdir/usr/lib/sysusers.d/lenovo-legion.conf
   # D-Bus interface of the daemon on the system bus
-  cp $srcdir/$pkgname/$srcname/$srcname-Daemon/io.github.bolekjar.LenovoLegion.conf $pkgdir/usr/share/dbus-1/system.d/
+  cp $srcdir/$pkgname-$pkgver/$srcname/$srcname-Daemon/io.github.bolekjar.LenovoLegion.conf $pkgdir/usr/share/dbus-1/system.d/
 
   #notification agent of the user sessions (desktop notifications)
-  cp $srcdir/$pkgname/$srcname/$srcname-Agent/lenovo-legion-agent.desktop $pkgdir/etc/xdg/autostart/
+  cp $srcdir/$pkgname-$pkgver/$srcname/$srcname-Agent/lenovo-legion-agent.desktop $pkgdir/etc/xdg/autostart/
   cp $srcdir/$pkgname-$pkgver/$srcname/$srcname-Daemon/lenovo-legion-setup.sh $pkgdir/opt/$pkgname-$pkgver/
   chmod 755 $pkgdir/opt/$pkgname-$pkgver/lenovo-legion-setup.sh
 
