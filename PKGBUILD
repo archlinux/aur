@@ -1,7 +1,7 @@
 # Maintainer: Rob Cohen <rob@robcohen.dev>
 pkgbase=rustledger
 pkgname=(rustledger)
-pkgver=0.24.0
+pkgver=0.25.0
 pkgrel=1
 pkgdesc="Fast, pure Rust implementation of Beancount double-entry accounting"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('GPL-3.0-only')
 depends=('glibc' 'libgcc')
 makedepends=('cargo')
 source=("${pkgbase}-${pkgver}.tar.gz::https://github.com/rustledger/rustledger/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('0624377cf985722ae367747d586931e746a4c7c09bb962474cf73320d6e5d1ff')
+sha256sums=('b6c0de19c9a3963a1811dab5668d50e69b35dd1828041dc050f93bc17e25f962')
 
 prepare() {
   cd "$pkgbase-$pkgver"
