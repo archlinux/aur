@@ -284,6 +284,14 @@ JSEOF
         else
             echo "  Skipped ${_t##*/} (no platform gate; patched in another target)"
             _miss_log+="--- ${_t##*/} ---"$'\n'"$_out"$'\n'
+            # The auxiliary passes still ran on this file. Their output is
+            # held back as noise, but a WARNING (and its indented lines) is
+            # for the person building: e.g. an automount root nobody has
+            # reviewed, which need not sit in the platform gate's chunk.
+            printf '%s\n' "$_out" | awk '
+                /^WARNING:/ { w = 1; print; next }
+                w && /^         / { print; next }
+                { w = 0 }' >&2
         fi
     done
     if [ -z "$_any_patched" ]; then
