@@ -6,7 +6,7 @@
 
 pkgname=hop-openhwp-bin
 _pkgname=hop-openhwp
-pkgver=0.5.4
+pkgver=0.5.6
 pkgrel=1
 pkgdesc="Open desktop editor for HWP and HWPX documents"
 arch=('x86_64')
@@ -22,7 +22,7 @@ source=(
   "${url}/raw/v${pkgver}/LICENSE"
 )
 noextract=("$pkgname-$pkgver.deb")
-sha256sums=('4a946b78034cd2c4820904ce3db3de99fe05768fab976f9cd16a3465f9c51bd4'
+sha256sums=('bc8122bd369a9eb9de3832748f3a443cf07aa73ee295f92857f0446749767407'
             '1c3a7d5643b163a3ead4965e1bea33b832caee5bfca265efe42afcd7bc696b5b')
 
 package() {
