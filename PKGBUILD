@@ -1,17 +1,16 @@
 # Maintainer: LIghtJUNction <https://github.com/LIghtJUNction>
 pkgname=oh-my-ztty-git
-pkgver=r169.gef3ef7edbbee
+pkgver=r178.g3f30ba3055aa
 pkgrel=1
 epoch=1
 pkgdesc='Rolling Project Z terminal workspace with shell presets and tool integration'
 arch=('any')
 url='https://github.com/LIghtJUNction/oh-my-ztty'
 license=('MIT')
-depends=('coreutils' 'diffutils' 'findutils' 'grep' 'util-linux' 'zsh' 'ztty' 'git' 'openssh')
+depends=('coreutils' 'diffutils' 'findutils' 'grep' 'util-linux' 'zsh' 'git' 'openssh')
 makedepends=('python')
 optdepends=('python: dotfile generation and completion management'
             'zrun: native default shell'
-            'ssmcp: on-demand MCP connections'
             'zfetch: system information'
             'neovim: Ink editor profile'
             'ripgrep: editor file and text search'
