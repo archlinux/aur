@@ -1,6 +1,6 @@
 pkgbase = bounce-bin
 	pkgdesc = A metadata-protecting distributed group chat application
-	pkgver = 0.4.0
+	pkgver = 0.4.1
 	pkgrel = 1
 	url = https://github.com/bounce-chat/bounce
 	arch = x86_64
@@ -19,15 +19,15 @@ pkgbase = bounce-bin
 	depends = libxrandr
 	depends = libxrender
 	depends = libxxf86vm
-	provides = bounce=0.4.0
+	provides = bounce=0.4.1
 	conflicts = bounce
 	conflicts = bounce-git
-	noextract = bounce-0.4.0.deb
+	noextract = bounce-0.4.1.deb
 	options = !debug
 	options = !strip
-	source = bounce-0.4.0.deb::https://github.com/bounce-chat/bounce/releases/download/v0.4.0/bounce-0.4.0.deb
+	source = bounce-0.4.1.deb::https://github.com/bounce-chat/bounce/releases/download/v0.4.1/bounce-0.4.1.deb
 	source = LICENSE
-	sha256sums = e16db4202305672ba53541087bcaaa04758f087f6ad88f185f4fd721391eb37d
+	sha256sums = 0237e0a9c507b4897ee78dc9e74876df7929a5ad3eecb5768db606fadb4848b1
 	sha256sums = e52465d21d1b91e02357470ae262725b8f73d7ecc271a8d1ed7ff2e49f3bc6dc
 
 pkgname = bounce-bin
