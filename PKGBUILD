@@ -1,6 +1,6 @@
 # Maintainer: Geequlim
 pkgname=t3-code-cli-bin
-pkgver=0.1.13
+pkgver=0.1.14
 pkgrel=1
 pkgdesc='Self-contained T3 Code server and command-line interface'
 arch=('x86_64' 'aarch64')
@@ -11,9 +11,9 @@ options=('!strip')
 source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/pingdotgg/t3code/v${pkgver}/LICENSE")
 sha256sums=('935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43')
 source_x86_64=("https://github.com/pingdotgg/t3code/releases/download/v${pkgver}/t3-${pkgver}-linux-x64.tar.gz")
-sha256sums_x86_64=('64e0f8446d3f618b157d4e5a0a6808ab3c8bf1a1b3e44eab3100e554be05e5d7')
+sha256sums_x86_64=('fa7dac81fc43fe23a0fca9aff1dfbbd3aee1c34de8081a5c3055246153ced0d2')
 source_aarch64=("https://github.com/pingdotgg/t3code/releases/download/v${pkgver}/t3-${pkgver}-linux-arm64.tar.gz")
-sha256sums_aarch64=('c553c17db07030d032808989427db5022bf04027ebcec2218c69fb1a5fa1377f')
+sha256sums_aarch64=('33044030a98677fd09fc47eb2ad01eea166c53416be25fe46269c97fe27c82af')
 
 package() {
   local upstream_arch
