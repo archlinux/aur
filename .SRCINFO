@@ -1,6 +1,6 @@
 pkgbase = kuizer
 	pkgdesc = Keyboard-driven PC cleaner with deep cleanup of developer files, terminal UI and desktop app
-	pkgver = 0.3.5
+	pkgver = 0.3.6
 	pkgrel = 1
 	url = https://kuizer.app
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = kuizer
 	optdepends = git: pack repositories and delete merged branches
 	optdepends = xdg-utils: reveal items in the file manager
 	options = !lto
-	source = kuizer-0.3.5.tar.gz::https://github.com/remcostoeten/kuizer/archive/v0.3.5.tar.gz
-	sha256sums = 7075ce3d6f04eeae1e949becd427bef5af158bd9fdd119ea49d126bc79128139
+	source = kuizer-0.3.6.tar.gz::https://github.com/remcostoeten/kuizer/archive/v0.3.6.tar.gz
+	sha256sums = ea7c070efc4ccfceeadd01518063761e41e496e81f32535460cfc379e7059401
 
 pkgname = kuizer
