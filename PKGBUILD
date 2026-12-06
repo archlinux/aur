@@ -1,5 +1,4 @@
 pkgname=datacraft-bin
-pkgname=datacraft-bin
 pkgver=0.20.0
 pkgrel=1
 pkgdesc='Lightweight desktop client for SQL databases (precompiled release)'
