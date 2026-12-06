@@ -6,7 +6,7 @@ _appname=dn
 pkgname=${_gitname,,}-bin
 pkgdesc="A modern terminal file manager built in Rust with Turbo Vision, inspired by DOS Navigator"
 
-pkgver=1.1.20
+pkgver=1.1.21
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,8 +28,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('e187e5c4fb9671173178dcaf0a017d6dd6ec368b298cccfad01a95470790a7bd')
-sha256sums_aarch64=('78c817a8d8cc984806e9720cd6babf6169c4b7f5aef97b52a124af7fb3f71d83')
+sha256sums_x86_64=('9f78e69008b4ca4a7915826e4a5b67aae08cd68de7dd60356ee5c79505a9a69d')
+sha256sums_aarch64=('07c384a4ddf1263bcad63706acc80eed8655b49c20abb1a181c045d14def6199')
 
 
 package() {
