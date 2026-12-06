@@ -1,6 +1,6 @@
 # Maintainer: Orion-zhen <https://github.com/Orion-zhen>
 pkgname=opencode-notifier
-pkgver=1.3.2
+pkgver=1.3.3
 pkgrel=1
 pkgdesc="OpenCode plugin for desktop notifications and sounds on permission, completion, and error events."
 arch=('any')
@@ -13,7 +13,7 @@ conflicts=("${pkgname}-debug")
 install=$pkgname.install
 
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('b2f0d7f967f70c465d65cf37377bf89739c3f9405f88b081990c2fd6d3d3dd72')
+sha256sums=('177d2a3d3242f81a3e2fcbd78a96f1059e3df744ec5dd329f762de7365ee2cfb')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
