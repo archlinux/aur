@@ -1,0 +1,11 @@
+post_install() {
+  cat <<'EOF'
+Add the bridge to Blender, then register the server with your MCP client:
+
+  rust-blender-mcp install
+
+The extension only starts in an interactive Blender. That command also copies
+the server to ~/.local/share/rust-blender-mcp/bin and prints the binary to
+register with your MCP client.
+EOF
+}
