@@ -1,6 +1,6 @@
 pkgbase = linux-fsync-nobara-bin
 	pkgdesc = The Linux kernel and modules of Nobara Project - Prebuilt version
-	pkgver = 7.3.7
+	pkgver = 7.3.8
 	pkgrel = 1
 	url = https://nobaraproject.org
 	arch = x86_64
@@ -15,13 +15,13 @@ pkgbase = linux-fsync-nobara-bin
 	provides = KSMBD-MODULE
 	provides = NTFS3-MODULE
 	options = !strip
-	source = https://download.copr.fedorainfracloud.org/results/gloriouseggroll/linux-nobara-mainline/fedora-44-x86_64/11416030-kernel/kernel-core-7.3.7-200.nobara.fc44.x86_64.rpm
-	source = https://download.copr.fedorainfracloud.org/results/gloriouseggroll/linux-nobara-mainline/fedora-44-x86_64/11416030-kernel/kernel-modules-7.3.7-200.nobara.fc44.x86_64.rpm
-	source = https://download.copr.fedorainfracloud.org/results/gloriouseggroll/linux-nobara-mainline/fedora-44-x86_64/11416030-kernel/kernel-devel-7.3.7-200.nobara.fc44.x86_64.rpm
+	source = https://download.copr.fedorainfracloud.org/results/gloriouseggroll/linux-nobara-mainline/fedora-44-x86_64/11443045-kernel/kernel-core-7.3.8-200.nobara.fc44.x86_64.rpm
+	source = https://download.copr.fedorainfracloud.org/results/gloriouseggroll/linux-nobara-mainline/fedora-44-x86_64/11443045-kernel/kernel-modules-7.3.8-200.nobara.fc44.x86_64.rpm
+	source = https://download.copr.fedorainfracloud.org/results/gloriouseggroll/linux-nobara-mainline/fedora-44-x86_64/11443045-kernel/kernel-devel-7.3.8-200.nobara.fc44.x86_64.rpm
 	validpgpkeys = ABAF11C65A2970B130ABE3C479BE3E4300411886
 	validpgpkeys = 647F28654894E3BD457199BE38DBBDC86092693E
-	sha256sums = c27d501fae09afbd192bcf829c1840b1140f813897458b51d4881b4741483785
-	sha256sums = ceb0f5024caa662123a9bde1c6fb42972bfd060b7dd8cb86eb9cc61f9c18ba44
-	sha256sums = c6b8bea4377c78c9b63536b1eedba34de8c5d29b47d3aa322a8f31ea37524273
+	sha256sums = d5cef873c8d77fed94255d3e915e8c1119b42023fb3853086c3d1db017023ac7
+	sha256sums = b9db17c7a5e0f88f7165fefb051eb0e8141b213a84326ef660da398d3ac9f430
+	sha256sums = dd859c5d5ef666ec1f587b71a0f62ca1d6259512f00a65791f737ac2846550ef
 
 pkgname = linux-fsync-nobara-bin

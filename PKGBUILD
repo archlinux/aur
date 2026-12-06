@@ -4,9 +4,9 @@
 
 pkgbase=linux-fsync-nobara-bin
 pkgname=${pkgbase}
-pkgver=7.3.7
+pkgver=7.3.8
 pkgrel=1
-build_id=11416030
+build_id=11443045
 fedora=44
 extras=200.nobara.fc${fedora}
 printf -v l_build_id %08d%s ${build_id}
@@ -30,9 +30,9 @@ validpgpkeys=(
     '647F28654894E3BD457199BE38DBBDC86092693E' # Greg Kroah-Hartman
 )
 
-sha256sums=('c27d501fae09afbd192bcf829c1840b1140f813897458b51d4881b4741483785'
-            'ceb0f5024caa662123a9bde1c6fb42972bfd060b7dd8cb86eb9cc61f9c18ba44'
-            'c6b8bea4377c78c9b63536b1eedba34de8c5d29b47d3aa322a8f31ea37524273')
+sha256sums=('d5cef873c8d77fed94255d3e915e8c1119b42023fb3853086c3d1db017023ac7'
+            'b9db17c7a5e0f88f7165fefb051eb0e8141b213a84326ef660da398d3ac9f430'
+            'dd859c5d5ef666ec1f587b71a0f62ca1d6259512f00a65791f737ac2846550ef')
 
 package() {
 
