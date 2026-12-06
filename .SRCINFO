@@ -1,7 +1,7 @@
 pkgbase = ahfail
 	pkgdesc = Screen locker that says 'ah ah ah, you didn't say the magic word' on a wrong password
-	pkgver = 0.10.2
-	pkgrel = 3
+	pkgver = 0.11.0
+	pkgrel = 1
 	url = https://asger.weirsøe.dk/en/projects/ahfail
 	install = ahfail.install
 	arch = x86_64
@@ -32,7 +32,7 @@ pkgbase = ahfail
 	optdepends = gtklock: legacy gtklock module (/usr/lib/gtklock/ahfail-module.so)
 	options = !lto
 	backup = etc/pam.d/ahfail
-	source = ahfail-0.10.2.tar.gz::https://gitea.weircon.dk/agw/gtk-ahfail/archive/v0.10.2.tar.gz
-	sha256sums = 12e0a50cbb9634f71b48346839ffdee2c1d9c32cf95adea970632d6824dbe3c8
+	source = ahfail-0.11.0.tar.gz::https://gitea.weircon.dk/agw/gtk-ahfail/archive/v0.11.0.tar.gz
+	sha256sums = 8281c2fce58ff064558622827c8c8aea3e95cdc57880fe8f8ee3f44f5ebb76ae
 
 pkgname = ahfail

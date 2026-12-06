@@ -20,8 +20,8 @@
 #    object can reach the maintainer at the address above and the assets
 #    will be replaced.
 pkgname=ahfail
-pkgver=0.10.2
-pkgrel=3
+pkgver=0.11.0
+pkgrel=1
 pkgdesc="Screen locker that says 'ah ah ah, you didn't say the magic word' on a wrong password"
 arch=('x86_64')
 url="https://asger.weirsøe.dk/en/projects/ahfail"
@@ -41,7 +41,7 @@ backup=('etc/pam.d/ahfail')
 install=ahfail.install
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$_repo/archive/v$pkgver.tar.gz")
-sha256sums=('12e0a50cbb9634f71b48346839ffdee2c1d9c32cf95adea970632d6824dbe3c8')
+sha256sums=('8281c2fce58ff064558622827c8c8aea3e95cdc57880fe8f8ee3f44f5ebb76ae')
 
 prepare() {
     cd "$srcdir/gtk-ahfail"
