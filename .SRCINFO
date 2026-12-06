@@ -1,6 +1,6 @@
 pkgbase = hyprlume
 	pkgdesc = Pure-Rust Wayland desktop environment built with GPUI and hyprlume-comp (niri fork)
-	pkgver = 1.0.0
+	pkgver = 1.0.1
 	pkgrel = 1
 	url = https://github.com/sumerchoudhary78/hyprlume
 	arch = x86_64
@@ -48,8 +48,8 @@ pkgbase = hyprlume
 	optdepends = inter-font: shell sans-serif font
 	optdepends = ttf-jetbrains-mono: shell monospace font
 	options = !lto
-	source = git+https://github.com/sumerchoudhary78/hyprlume.git#tag=v1.0.0
-	source = git+https://github.com/sumerchoudhary78/hyprlume-comp.git#tag=v1.0.0
+	source = git+https://github.com/sumerchoudhary78/hyprlume.git#tag=v1.0.1
+	source = git+https://github.com/sumerchoudhary78/hyprlume-comp.git#tag=v1.0.1
 	sha256sums = SKIP
 	sha256sums = SKIP
 
