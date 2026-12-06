@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=MHGU Recomp
+Comment=Native PC port of Monster Hunter Generations Ultimate
+Exec=mhgurecomp
+Icon=mhgurecomp
+Terminal=false
+Categories=Game;
+StartupWMClass=mhgurecomp
