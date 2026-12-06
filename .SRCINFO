@@ -1,0 +1,22 @@
+pkgbase = ytwatch-bin
+	pkgdesc = A calm way to find and watch YouTube from your terminal
+	pkgver = 0.5.1
+	pkgrel = 1
+	url = https://github.com/geovannewashington/ytwatch
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = ffmpeg
+	depends = mpv
+	depends = yt-dlp
+	depends = wl-clipboard
+	depends = ueberzugpp
+	provides = ytwatch
+	conflicts = ytwatch
+	options = !strip
+	source_x86_64 = ytwatch-x86_64-0.5.1.tgz::https://github.com/geovannewashington/ytwatch/releases/download/v0.5.1/ytwatch_0.5.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = c69256a6d9d691a16e848cc3812200d450c4ce60183e9839feac65757eff9038
+	source_aarch64 = ytwatch-aarch64-0.5.1.tgz::https://github.com/geovannewashington/ytwatch/releases/download/v0.5.1/ytwatch_0.5.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = 19e5523e546c17fefe8817795eb065fc856842e7641747ef315c925df5340f9a
+
+pkgname = ytwatch-bin

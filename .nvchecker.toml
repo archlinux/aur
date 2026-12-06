@@ -1,0 +1,5 @@
+[ytwatch-bin]
+source = "github"
+github = "geovannewashington/ytwatch"
+use_latest_release = true
+prefix = "v"
