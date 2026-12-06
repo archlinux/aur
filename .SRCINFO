@@ -1,6 +1,6 @@
 pkgbase = rayfish
 	pkgdesc = P2P mesh VPN powered by iroh
-	pkgver = 0.5.20
+	pkgver = 0.5.21
 	pkgrel = 1
 	url = https://github.com/rayfish/rayfish
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = rayfish
 	makedepends = cargo
 	depends = gcc-libs
 	options = !lto
-	source = rayfish-0.5.20.tar.gz::https://github.com/rayfish/rayfish/archive/v0.5.20.tar.gz
-	sha256sums = f8310513c80f2417d1bb0c5a5d94de6e90fd57f5960715798bfc7d8363744c5f
+	source = rayfish-0.5.21.tar.gz::https://github.com/rayfish/rayfish/archive/v0.5.21.tar.gz
+	sha256sums = 4d66b281e9d62b0cdcd03e4c59d5f142ea5ab778928065f0d1adb81a331cbb28
 
 pkgname = rayfish
