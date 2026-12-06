@@ -3,14 +3,14 @@
 
 _pkgbase=jan
 pkgname=${_pkgbase}
-pkgver=0.8.7
+pkgver=0.8.8
 pkgrel=1
 pkgdesc="An open source alternative to ChatGPT that runs 100% offline on your computer"
 url="https://jan.ai/"
 arch=('x86_64')
 license=('Apache-2.0')
 source=("$_pkgbase::git+https://github.com/menloresearch/jan.git#tag=v$pkgver")
-sha256sums=('c50241ce4d89e17c50a7e2758679c9b8cbc2194a337721899be52705a8fb9d98')
+sha256sums=('abf733b688933948d2ebbf6367c106559abedd9c85c4a9ddcbd4c4093eb6fa72')
 provides=("$_pkgbase")
 conflicts=("$_pkgbase")
 options=(!lto)
@@ -77,6 +77,9 @@ prepare() {
 	done
 
 	[ -f package.json ] && sed -i '/"build:tauri:linux"/ s/\.\/[^ ]*\.sh//g; /"build:tauri:linux"/ s/&& "/--bundles deb"/g' package.json
+
+	# Cargo 1.100+ nests build script output one level deeper (build/<pkg>/<hash>/out)
+	sed -i 's|find "$TARGET_DIR/build" -maxdepth 3|find "$TARGET_DIR/build" -maxdepth 4|' src-tauri/build-utils/stage-engine.sh
 }
 
 build() {

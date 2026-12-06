@@ -1,6 +1,6 @@
 pkgbase = jan
 	pkgdesc = An open source alternative to ChatGPT that runs 100% offline on your computer
-	pkgver = 0.8.7
+	pkgver = 0.8.8
 	pkgrel = 1
 	url = https://jan.ai/
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = jan
 	provides = jan
 	conflicts = jan
 	options = !lto
-	source = jan::git+https://github.com/menloresearch/jan.git#tag=v0.8.7
-	sha256sums = c50241ce4d89e17c50a7e2758679c9b8cbc2194a337721899be52705a8fb9d98
+	source = jan::git+https://github.com/menloresearch/jan.git#tag=v0.8.8
+	sha256sums = abf733b688933948d2ebbf6367c106559abedd9c85c4a9ddcbd4c4093eb6fa72
 
 pkgname = jan
