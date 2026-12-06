@@ -3,7 +3,7 @@
 
 pkgname=owrx_connector-luarvique
 pkgver=0.6.5
-pkgrel=9
+pkgrel=10
 pkgdesc="Connectors used by OpenWebRX to interface with SDR hardware."
 arch=('x86_64' 'aarch64')
 url="https://github.com/luarvique/owrx_connector"
