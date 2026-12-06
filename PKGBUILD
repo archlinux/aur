@@ -2,7 +2,7 @@
 
 pkgname=meld-git
 pkgver=3.24.0.479.g4243b18c
-pkgrel=2
+pkgrel=3
 pkgdesc="Meld is a visual diff and merge tool targeted at developers"
 url="https://meldmerge.org/"
 license=(GPL-2.0-or-later)
@@ -13,8 +13,9 @@ depends=(
   glib2
   gsettings-desktop-schemas
   gtk4
-  gtksourceview4
+  gtksourceview5
   hicolor-icon-theme
+  libadwaita
   pango
   python
   python-cairo
