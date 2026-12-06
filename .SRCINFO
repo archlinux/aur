@@ -1,6 +1,6 @@
 pkgbase = wolf-ce
 	pkgdesc = Memory scanner, debugger and trainer for Linux, Wine, Proton and Steam games; opens Cheat Engine tables
-	pkgver = 2.2.16
+	pkgver = 2.2.17
 	pkgrel = 1
 	url = https://github.com/wolfyrion/Wolf-CE
 	install = wolf-ce.install
@@ -27,7 +27,7 @@ pkgbase = wolf-ce
 	conflicts = wolfce
 	conflicts = wolf-ce-bin
 	options = !debug
-	source = wolf-ce::git+https://github.com/wolfyrion/Wolf-CE.git#tag=v2.2.16
+	source = wolf-ce::git+https://github.com/wolfyrion/Wolf-CE.git#tag=v2.2.17
 	source = wolf-ce-ptrace
 	source = wolf-ce-ptrace-save.hook
 	source = wolf-ce-ptrace-restore.hook
