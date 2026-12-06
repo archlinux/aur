@@ -3,7 +3,7 @@
 _name=kokkos
 pkgname=kokkos-sycl
 pkgver=5.3.1
-pkgrel=1
+pkgrel=2
 pkgdesc="C++ performance portability programming ecosystem (with SYCL)"
 arch=('x86_64')
 url="https://github.com/$_name/$_name"
@@ -26,6 +26,12 @@ conflicts=('kokkos')
 options=('!lto')
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
 sha256sums=('65eee92984a3ea04358a5f3ee8d6c9bde2218319573ce162fc4cf34164d97374')
+
+prepare() {
+  cd "$_name-$pkgver"
+  # Link SVML by name instead of the versioned oneAPI path find_library returns, which Kokkos::kokkossimd would export into KokkosTargets.cmake and break at the next oneAPI update
+  sed -i 's/target_link_libraries(kokkossimd PUBLIC ${INTEL_SVML})/target_link_libraries(kokkossimd PUBLIC svml)/' simd/src/CMakeLists.txt
+}
 
 build() {
   cd "$_name-$pkgver"
