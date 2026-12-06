@@ -1,6 +1,6 @@
 pkgbase = pollis
 	pkgdesc = End-to-end encrypted messaging
-	pkgver = 1.19.25
+	pkgver = 1.19.26
 	pkgrel = 1
 	url = https://pollis.com
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = pollis
 	depends = dbus
 	optdepends = noto-fonts-cjk: Japanese, Korean and Chinese text
 	optdepends = noto-fonts: Indic, Arabic-script and Ethiopic text
-	source = https://cdn.pollis.com/releases/v1.19.25/pollis-v1.19.25-linux.deb
-	sha256sums = 0e88b3f2aa94da1734151c65c92438a1855959ee35192c76012fcc8ab7969f96
+	source = https://cdn.pollis.com/releases/v1.19.26/pollis-v1.19.26-linux.deb
+	sha256sums = dc7b32689026a0a22f7441cf359311675973581f8a127332136aa577a955bbdb
 
 pkgname = pollis
