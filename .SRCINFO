@@ -1,6 +1,6 @@
 pkgbase = prism-harness-suite
 	pkgdesc = PRISM harness suite for AI coding agents: doctrine rules, review steering, overnight loops, model routing and security gates on one Bun runtime
-	pkgver = 1.0.1
+	pkgver = 1.0.2
 	pkgrel = 1
 	url = https://getharness.app
 	arch = x86_64
@@ -35,9 +35,9 @@ pkgbase = prism-harness-suite
 	noextract = loop-fast-uri-3.1.9.tgz
 	noextract = loop-json-schema-traverse-1.0.0.tgz
 	noextract = loop-require-from-string-2.0.2.tgz
-	source = prism-harness::git+https://git.sovereign-society.org/prism/prism-harness.git#commit=9f110516a66952eee2a45d911c218425f5e7e772
+	source = prism-harness::git+https://git.sovereign-society.org/prism/prism-harness.git#commit=25f7fa6ce707b4fd1958d035448b75a40cb2cf4b
 	source = prism-loop::git+https://git.sovereign-society.org/prism/prism-loop.git#commit=f2ec45941abea0c4d9df6767a6a73098f61e5641
-	source = prism-sober::git+https://git.sovereign-society.org/prism/prism-sober.git#commit=cde931ad34ff9475d860bc9a3ad0cb1a7849bdf0
+	source = prism-sober::git+https://git.sovereign-society.org/prism/prism-sober.git#commit=5a5a13134761e9940605794437077043e20424cf
 	source = prism-proxy::git+https://git.sovereign-society.org/prism/prism-proxy.git#commit=294697acd9250352213f8e5c5c9042c7c63a74c8
 	source = prism-route::git+https://git.sovereign-society.org/prism/prism-route.git#commit=4b462a240e08a87a413adf6fbc70d410a5220b76
 	source = harness-noble-hashes-2.4.0.tgz::https://registry.npmjs.org/@noble/hashes/-/hashes-2.4.0.tgz

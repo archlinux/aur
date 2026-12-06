@@ -1,6 +1,6 @@
 # Maintainer: Markus Maiwald <markus@maiwald.tk>
 pkgname=prism-harness-suite
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc="PRISM harness suite for AI coding agents: doctrine rules, review steering, overnight loops, model routing and security gates on one Bun runtime"
 arch=('x86_64')
@@ -15,15 +15,15 @@ conflicts=('prism-harness' 'prism-mem' 'prism-loop' 'prism-proxy' 'prism-route' 
 # npm tarball verified against the sha512 its project lockfile records; nothing
 # is cloned or resolved in build(). Components are pinned by the commit their
 # signed release tag points to, so a moved tag cannot change the build.
-# This AUR copy also pins prism-harness to the commit its v1.0.1 tag
+# This AUR copy also pins prism-harness to the commit its v1.0.2 tag
 # points to (the in-repo copy cannot contain its own commit).
 _forge=https://git.sovereign-society.org/prism
 _tag=v1.0.1
-# loop: v1.0.3; proxy, route: v1.1.0; sober: v1.2.0-rc.7 (signed tags at these commits)
+# loop: v1.0.3; proxy, route: v1.1.0; sober: v1.2.0 (signed tags at these commits)
 _components=(prism-harness prism-loop prism-sober prism-proxy prism-route)
-source=("prism-harness::git+${_forge}/prism-harness.git#commit=9f110516a66952eee2a45d911c218425f5e7e772"
+source=("prism-harness::git+${_forge}/prism-harness.git#commit=25f7fa6ce707b4fd1958d035448b75a40cb2cf4b"
         "prism-loop::git+${_forge}/prism-loop.git#commit=f2ec45941abea0c4d9df6767a6a73098f61e5641"
-        "prism-sober::git+${_forge}/prism-sober.git#commit=cde931ad34ff9475d860bc9a3ad0cb1a7849bdf0"
+        "prism-sober::git+${_forge}/prism-sober.git#commit=5a5a13134761e9940605794437077043e20424cf"
         "prism-proxy::git+${_forge}/prism-proxy.git#commit=294697acd9250352213f8e5c5c9042c7c63a74c8"
         "prism-route::git+${_forge}/prism-route.git#commit=4b462a240e08a87a413adf6fbc70d410a5220b76"
         "harness-noble-hashes-2.4.0.tgz::https://registry.npmjs.org/@noble/hashes/-/hashes-2.4.0.tgz"
