@@ -1,6 +1,6 @@
 # Maintainer: Sohimaster
 pkgname=traur-bin
-pkgver=0.6.3
+pkgver=0.7.0
 pkgrel=1
 pkgdesc='Trust scoring for AUR packages (prebuilt)'
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('git' 'pacman' 'gcc-libs' 'glibc' 'libssl.so=3-64' 'libcrypto.so=3-64')
 provides=('traur')
 conflicts=('traur')
 source=("$url/releases/download/v$pkgver/traur-$pkgver-x86_64.tar.gz")
-sha256sums=('4191781b37b20d546d9d3b54364573e923b61c5c47f65194bb571bafd83c3799')
+sha256sums=('65d9fe6b3d0cfe944ad2ebebc6b6f91385b8c5530eebfeb6cf3edfe55aa7d4d4')
 
 package() {
     # The release tarball should preserve the exec bit; set it explicitly so a
