@@ -1,6 +1,6 @@
 pkgbase = ni-wine
 	pkgdesc = Native Instruments software under Wine: setup, launch and product management
-	pkgver = 2.6.0
+	pkgver = 2.7.0
 	pkgrel = 1
 	url = https://github.com/selimbucher/native-instruments
 	arch = x86_64
@@ -28,7 +28,7 @@ pkgbase = ni-wine
 	optdepends = wine-staging: recommended Wine build for Native Instruments
 	optdepends = xdotool: repositions off-screen windows on X11 desktops
 	optdepends = yad: nicer-looking setup progress dialog
-	source = ni-wine::git+https://github.com/selimbucher/native-instruments.git#commit=dcbe9ac83cc301c7aeee18c0ffe1ac47e4f82491
+	source = ni-wine::git+https://github.com/selimbucher/native-instruments.git#commit=b4bb80274644e15d11775f22eb21ab3e0c6e95ed
 	sha256sums = SKIP
 
 pkgname = ni-wine

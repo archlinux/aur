@@ -1,6 +1,6 @@
 # Maintainer: Selim Bucher <me@selim.one>
 pkgname=ni-wine
-pkgver=2.6.0
+pkgver=2.7.0
 pkgrel=1
 pkgdesc="Native Instruments software under Wine: setup, launch and product management"
 # ships Windows binaries built in build(), so not arch-independent
@@ -18,7 +18,7 @@ optdepends=('wine-staging: recommended Wine build for Native Instruments'
             'yad: nicer-looking setup progress dialog')
 # pinned to the release commit: GitHub's archive tarballs are not byte-stable
 # (v2.1.3's was regenerated in Aug 2026 with a different sha256)
-_commit=dcbe9ac83cc301c7aeee18c0ffe1ac47e4f82491
+_commit=b4bb80274644e15d11775f22eb21ab3e0c6e95ed
 source=("$pkgname::git+$url.git#commit=$_commit")
 sha256sums=('SKIP')
 
@@ -27,6 +27,8 @@ build() {
   # the Kontakt installer msi shim (shim/README.md), built here, no binary shipped
   make -C shim CC=i686-w64-mingw32-gcc
   cp shim/msi_shim32.dll src/ni_wine/data/msi_shim32.dll
+  # ISO mounting for the NTK daemon (virtdisk/README.md)
+  make -C virtdisk install CC=x86_64-w64-mingw32-gcc
   # NI controller support (hardware/README.md)
   make -C hardware install CC=x86_64-w64-mingw32-gcc
   # MK3 MIDI mode without NI's software (maschine/README.md)
