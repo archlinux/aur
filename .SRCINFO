@@ -1,6 +1,6 @@
 pkgbase = kopuz-bin
 	pkgdesc = A modern music player, with the kopuzd daemon it runs on (pre-built binary)
-	pkgver = 1.1.1
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://kopuz.moe
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = kopuz-bin
 	provides = kopuzd
 	provides = kopuzctl
 	conflicts = kopuz
-	source = kopuz-1.1.1-1.deb::https://github.com/Kopuz-org/kopuz/releases/download/v1.1.1/kopuz_1.1.1-1_amd64.deb
-	sha256sums = 3e6c09a026c15d0ba9ea815b6c91ea8266f1a93687181d470d9fad58a4919db1
+	source = kopuz-1.2.0-1.deb::https://github.com/Kopuz-org/kopuz/releases/download/v1.2.0/kopuz_1.2.0-1_amd64.deb
+	sha256sums = 66d13a2afb44a94f065ce2ee347d57e8f88b4b5cbbb289344c072cb25b115c41
 
 pkgname = kopuz-bin
