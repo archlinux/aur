@@ -2,7 +2,7 @@
 
 pkgname=wolf-lang-bin
 _pkgname=wolf-lang
-pkgver=0.2.44
+pkgver=0.2.45
 pkgrel=1
 pkgdesc='The wolf systems language: the wolfgang compiler, its runtime and the C importer (release archive)'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ url='https://github.com/wolffe-lang/wolf-lang'
 license=('GPL-3.0-or-later')
 # `sh` runs the /usr/bin/wolf exec script; `cc` (gcc) links every
 # program `wolf build` produces, so gcc is a runtime dependency.
-# glibc floor: the 0.2.44 archives import at most GLIBC_2.34 (readelf -V,
+# glibc floor: the 0.2.45 archives import at most GLIBC_2.34 (readelf -V,
 # x86_64 and aarch64); every Arch glibc meets that, so it stays unversioned.
 depends=('sh' 'gcc' 'gcc-libs' 'glibc')
 optdepends=(
@@ -35,8 +35,8 @@ options=('!strip' '!debug')
 # no `+dev` suffix, which a from-tarball rebuild could not manage.
 source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/wolf-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/wolf-$pkgver-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('2e241838169b101af336ed047301f9e56b6534c256a85f96b7d9ee001d6b85a1')
-sha256sums_aarch64=('b85b90c063131ed83739ca2f7abea21dcc54c42399c6e19d0f0a9bdb2d104766')
+sha256sums_x86_64=('6f70608a0d87a2594d0bec835d2af87ce9fc2b3d3d45c0e1f46b755c20f539b8')
+sha256sums_aarch64=('f8dc9e457db758cbb9676a17b7e19743cbc65bc7b38910909dbbcf02b4bcebf1')
 
 package() {
     local _triple
