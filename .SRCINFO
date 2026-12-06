@@ -1,0 +1,18 @@
+pkgbase = lento-bin
+	pkgdesc = Native Linux terminal Spotify TUI player powered by go-librespot
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/VariousTrick/lento
+	arch = x86_64
+	license = MIT
+	depends = go-librespot
+	optdepends = pipewire-pulse: default audio output backend
+	optdepends = pulseaudio: alternative audio output backend
+	optdepends = noto-fonts-cjk: CJK font support for fullscreen lyrics view
+	provides = lento
+	conflicts = lento
+	options = !strip
+	source = https://github.com/VariousTrick/lento/releases/download/v0.1.0/lento-0.1.0-linux-x86_64.tar.gz
+	sha256sums = b98b0bcfc0ee5c5997a75dac0b36861278072a5463a6f80b9d62cbde5b6e2678
+
+pkgname = lento-bin
