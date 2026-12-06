@@ -1,0 +1,18 @@
+pkgbase = cargo-mutants-bin
+	pkgdesc = Inject bugs and see if your tests catch them
+	pkgver = 27.1.0
+	pkgrel = 1
+	url = https://github.com/sourcefrog/cargo-mutants
+	arch = x86_64
+	license = MIT
+	depends = cargo
+	depends = libgcc
+	provides = cargo-mutants=27.1.0
+	conflicts = cargo-mutants
+	options = !debug
+	source = cargo-mutants-27.1.0.tar.gz::https://github.com/sourcefrog/cargo-mutants/releases/download/v27.1.0/cargo-mutants-x86_64-unknown-linux-gnu.tar.gz
+	source = LICENSE-27.1.0::https://raw.githubusercontent.com/sourcefrog/cargo-mutants/v27.1.0/LICENSE
+	sha256sums = dfe6dc37d0342c891d2829b5a695aa57c2d0edecef7e7d0399a30cc6e206411e
+	sha256sums = 479cbeb2506157776cf80abe31df18065d0fe50b5816ff77bfd75d5deb04ab5c
+
+pkgname = cargo-mutants-bin
