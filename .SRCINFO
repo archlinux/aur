@@ -1,6 +1,6 @@
 pkgbase = mx-user
 	pkgdesc = Simple user configuration tool
-	pkgver = 26.11.1
+	pkgver = 26.12
 	pkgrel = 1
 	url = https://github.com/MX-Linux/mx-user
 	arch = x86_64
@@ -10,9 +10,8 @@ pkgbase = mx-user
 	makedepends = qt6-tools
 	depends = qt6-base
 	depends = polkit
-	depends = rsync
 	depends = shadow
-	source = https://github.com/MX-Linux/mx-user/archive/refs/tags/26.11.1.tar.gz
-	sha256sums = 0a617e8c8edf546511ea1f39d00b982559c326c1598e947a082055bc2d421472
+	source = https://github.com/MX-Linux/mx-user/archive/refs/tags/26.12.tar.gz
+	sha256sums = ac0e946d8c83789ec1e166935c3b0d27cbe571011190ae98f215c7de686c0eb7
 
 pkgname = mx-user

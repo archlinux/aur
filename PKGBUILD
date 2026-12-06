@@ -1,27 +1,55 @@
 # Maintainer: Adrian <adrian@mxlinux.org>
 
-# PKGBUILD for the AUR: builds from the GitHub archive of the release tag.
+# PKGBUILD for building on the Open Build Service.
 #
-# release.sh rewrites pkgver, source and sha256sums for each tag.
+# OBS build VMs have no network, so every source has to be present in the
+# package's OBS sources before the build starts. This consumes the Debian
+# native tarball that release builds commit to debs/ - it carries the complete
+# source tree - instead of fetching a GitHub tarball the way aur/PKGBUILD does.
+#
+# Keep pkgver in step with debian/changelog: it names the tarball.
 
 pkgname=mx-user
-pkgver=26.11.1
+pkgver=26.12
 pkgrel=1
 pkgdesc="Simple user configuration tool"
 arch=('x86_64')
 url="https://github.com/MX-Linux/mx-user"
 license=('GPL3')
-depends=('qt6-base' 'polkit' 'rsync' 'shadow')
+depends=('qt6-base' 'polkit' 'shadow')
 makedepends=('cmake' 'ninja' 'qt6-tools')
-source=("https://github.com/MX-Linux/mx-user/archive/refs/tags/26.11.1.tar.gz")
-sha256sums=('0a617e8c8edf546511ea1f39d00b982559c326c1598e947a082055bc2d421472')
+source=("https://github.com/MX-Linux/mx-user/archive/refs/tags/26.12.tar.gz")
+sha256sums=('ac0e946d8c83789ec1e166935c3b0d27cbe571011190ae98f215c7de686c0eb7')
 
-# GitHub tag archives unpack to <repo>-<tag>, minus any leading "v". Derived
-# from pkgver so that release.sh's version bump keeps it correct.
-_srcdir="${pkgname}-${pkgver#v}"
+# release.sh sets this to the verified tag archive root in the generated AUR recipe.
+_srcdir="mx-user-26.12"
+
+# dpkg-source uses the checkout name for the archive root. Validate the
+# extracted project each time so both build() and a separate package() work.
+_enter_source() {
+    local manifest project=
+    local -a manifests=("${srcdir}"/*/CMakeLists.txt)
+    if [[ -n ${_srcdir} ]]; then
+        manifests=("${srcdir}/${_srcdir}/CMakeLists.txt")
+    fi
+    for manifest in "${manifests[@]}"; do
+        local candidate=${manifest%/CMakeLists.txt}
+        [[ -f $manifest && -f $candidate/helper.cpp && -f $candidate/mainwindow.ui && -f $candidate/debian/changelog ]] || continue
+        if [[ -n $project ]]; then
+            echo "Multiple mx-user source directories under ${srcdir}" >&2
+            return 1
+        fi
+        project=$candidate
+    done
+    if [[ -z $project ]]; then
+        echo "Missing mx-user source directory under ${srcdir}" >&2
+        return 1
+    fi
+    cd -- "$project"
+}
 
 build() {
-    cd "${srcdir}/${_srcdir}"
+    _enter_source || return 1
 
     rm -rf build
 
@@ -39,7 +67,7 @@ build() {
 }
 
 package() {
-    cd "${srcdir}/${_srcdir}"
+    _enter_source || return 1
 
     install -Dm755 build/mx-user "${pkgdir}/usr/bin/mx-user"
 
