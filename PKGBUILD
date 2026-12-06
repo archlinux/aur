@@ -6,8 +6,8 @@
 # armv7h tester: kauron
 pkgname=duplicati-canary-bin
 pkgver=2.4.1.104
-pkgrel=1
-_date=2026-11-28
+pkgrel=2
+_date=2026-12-05
 _branch=canary
 pkgdesc="A free backup client that securely stores encrypted, incremental, compressed backups on cloud storage services and remote file servers"
 url="http://duplicati.com"
@@ -22,11 +22,11 @@ source=(
 )
 
 source_x86_64=(
-  "${pkgname}-${pkgver}-x86_64.zip::https://github.com/duplicati/duplicati/releases/download/v${pkgver}_${_branch}_${_date}/duplicati-${pkgver}_${_branch}_${_date}-linux-x64-gui.zip"
+  "${pkgname}-${pkgver}-${pkgrel}-x86_64.zip::https://github.com/duplicati/duplicati/releases/download/v${pkgver}_${_branch}_${_date}/duplicati-${pkgver}_${_branch}_${_date}-linux-x64-gui.zip"
 )
 
 source_aarch64=(
-  "${pkgname}-${pkgver}-aarch64.zip::https://github.com/duplicati/duplicati/releases/download/v${pkgver}_${_branch}_${_date}/duplicati-${pkgver}_${_branch}_${_date}-linux-arm64-gui.zip"
+  "${pkgname}-${pkgver}-${pkgrel}-aarch64.zip::https://github.com/duplicati/duplicati/releases/download/v${pkgver}_${_branch}_${_date}/duplicati-${pkgver}_${_branch}_${_date}-linux-arm64-gui.zip"
 )
 
 noextract=(
@@ -42,8 +42,8 @@ sha256sums=('fbc76396405c645a3b9b7f00973540d4824f0cf634fa8369c6dfe2dd711cb38c'
             'b9389b399467f3e02aa8e76bb98f6efbca1166fbc4d0bdf939493f8403462959'
             '173462a64fc5eaca287bf4b0b082206ea0e99edf846dc84487d73a0b14d8ef76'
             'bdd48fd1bdce9fd0181ed018acc494c875a8a42ab6fe3a17eb6a29fecf0d2451')
-sha256sums_x86_64=('5e48c7311d227736f7dafb3565c088c4b906030454fbbe5d929387f28c03b648')
-sha256sums_aarch64=('44621cd7c568d0ac634c3c93e84cc181b9a2b859cb068182d35a66a9c4956410')
+sha256sums_x86_64=('2a6feb62578410e37b9d3d0fc52740df74fbc5440bb1e95fcccf834953ce7ab1')
+sha256sums_aarch64=('6e8ea5d007ec4b5f6b0e4d572959a7d61b240e3bf7a574ad60cc840b3d610f26')
 
 arch=('x86_64' 'aarch64')
 depends=()
@@ -68,7 +68,7 @@ package() {
   # Unzip doesn't have --strip-components=1, see
   # https://superuser.com/questions/518347/equivalent-to-tars-strip-components-1-in-unzip
   local DEST="${pkgdir}/opt/duplicati"
-  unzip -d "${DEST}" "${pkgname}-${pkgver}-${CARCH}.zip" && f=("$DEST"/*) && mv "$DEST"/*/* "$DEST" && rmdir "${f[@]}"
+  unzip -d "${DEST}" "${pkgname}-${pkgver}-${pkgrel}-${CARCH}.zip" && f=("$DEST"/*) && mv "$DEST"/*/* "$DEST" && rmdir "${f[@]}"
 
   # Symlink the CLI
   mkdir -p "${pkgdir}/usr/bin"

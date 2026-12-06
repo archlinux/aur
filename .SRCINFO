@@ -1,7 +1,7 @@
 pkgbase = duplicati-canary-bin
 	pkgdesc = A free backup client that securely stores encrypted, incremental, compressed backups on cloud storage services and remote file servers
 	pkgver = 2.4.1.104
-	pkgrel = 1
+	pkgrel = 2
 	url = http://duplicati.com
 	install = duplicati.install
 	arch = x86_64
@@ -24,9 +24,9 @@ pkgbase = duplicati-canary-bin
 	sha256sums = b9389b399467f3e02aa8e76bb98f6efbca1166fbc4d0bdf939493f8403462959
 	sha256sums = 173462a64fc5eaca287bf4b0b082206ea0e99edf846dc84487d73a0b14d8ef76
 	sha256sums = bdd48fd1bdce9fd0181ed018acc494c875a8a42ab6fe3a17eb6a29fecf0d2451
-	source_x86_64 = duplicati-canary-bin-2.4.1.104-x86_64.zip::https://github.com/duplicati/duplicati/releases/download/v2.4.1.104_canary_2026-11-28/duplicati-2.4.1.104_canary_2026-11-28-linux-x64-gui.zip
-	sha256sums_x86_64 = 5e48c7311d227736f7dafb3565c088c4b906030454fbbe5d929387f28c03b648
-	source_aarch64 = duplicati-canary-bin-2.4.1.104-aarch64.zip::https://github.com/duplicati/duplicati/releases/download/v2.4.1.104_canary_2026-11-28/duplicati-2.4.1.104_canary_2026-11-28-linux-arm64-gui.zip
-	sha256sums_aarch64 = 44621cd7c568d0ac634c3c93e84cc181b9a2b859cb068182d35a66a9c4956410
+	source_x86_64 = duplicati-canary-bin-2.4.1.104-2-x86_64.zip::https://github.com/duplicati/duplicati/releases/download/v2.4.1.104_canary_2026-12-05/duplicati-2.4.1.104_canary_2026-12-05-linux-x64-gui.zip
+	sha256sums_x86_64 = 2a6feb62578410e37b9d3d0fc52740df74fbc5440bb1e95fcccf834953ce7ab1
+	source_aarch64 = duplicati-canary-bin-2.4.1.104-2-aarch64.zip::https://github.com/duplicati/duplicati/releases/download/v2.4.1.104_canary_2026-12-05/duplicati-2.4.1.104_canary_2026-12-05-linux-arm64-gui.zip
+	sha256sums_aarch64 = 6e8ea5d007ec4b5f6b0e4d572959a7d61b240e3bf7a574ad60cc840b3d610f26
 
 pkgname = duplicati-canary-bin
