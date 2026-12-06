@@ -1,6 +1,6 @@
 pkgbase = vanta
 	pkgdesc = Linux game launcher with Wine, Proton and OnlineFix support
-	pkgver = 1.8.0
+	pkgver = 1.9.0
 	pkgrel = 1
 	url = https://github.com/ArthurSimin/Vanta
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = vanta
 	depends = qt6-base
 	depends = qt6-svg
 	depends = zlib
-	source = vanta-1.8.0.tar.gz::https://github.com/ArthurSimin/Vanta/archive/refs/tags/v1.8.0.tar.gz
-	sha256sums = 5174eb9cf7eee0e655346c6dcf3d308dcc5b513b3a6b960f720165a65b6e62e3
+	source = vanta-1.9.0.tar.gz::https://github.com/ArthurSimin/Vanta/archive/refs/tags/v1.9.0.tar.gz
+	sha256sums = a1f74af47a90dcb54553d3dca00140d9e9d6cd6290140d5f3e3235f42ec56113
 
 pkgname = vanta
