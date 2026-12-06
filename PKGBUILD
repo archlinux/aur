@@ -9,12 +9,12 @@
 # The broker is standalone: it does not depend on rosec at runtime (rosecd
 # connects to *it*). rosec lists this in its optdepends.
 #
-# The release workflow renders this file by substituting 0.1.0.
+# The release workflow renders this file by substituting 0.2.0.
 # At build time, pkgver() overrides the static version with the actual
 # git-derived version.
 
 pkgname=rosec-uhid-git
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Privileged broker for rosec's FIDO2/WebAuthn virtual authenticator (git)"
 arch=('x86_64' 'aarch64')
@@ -42,7 +42,7 @@ pkgver() {
     cd "${srcdir}/${pkgname}"
     # Mirror PKGBUILD-git's version derivation.
     local describe
-    describe=$(git describe --tags --long --match 'v[0-9]*')
+    describe=$(git describe --tags --long --match 'v[0-9]*.[0-9]*.[0-9]*' --exclude '*-*' --exclude '*+*' 2>/dev/null || true)
     if [[ $describe =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)-([0-9]+)-g([a-f0-9]+)$ ]]; then
         local major=${BASH_REMATCH[1]}
         local minor=${BASH_REMATCH[2]}
