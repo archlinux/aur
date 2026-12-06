@@ -6,7 +6,16 @@ _setup() {
     echo ">>> (devices=…), reload it once no app uses them, or reboot:"
     echo ">>>   sudo modprobe -r v4l2loopback && sudo modprobe v4l2loopback"
   else
-    modprobe v4l2loopback 2>/dev/null || echo ">>> Could not load v4l2loopback: install v4l2loopback-dkms or reboot."
+    if ! modprobe v4l2loopback 2>/dev/null; then
+      echo ">>> The v4l2loopback module is not loaded yet. If v4l2loopback-dkms is being installed"
+      echo ">>> with this package, it is built at the end of the installation: then load it with"
+      echo ">>>   sudo modprobe v4l2loopback"
+      echo ">>> or reboot. If that fails for the running kernel ($(uname -r)):"
+      echo ">>> - v4l2loopback-dkms is not installed (another installed kernel ships the module,"
+      echo ">>>   this one does not): sudo pacman -S v4l2loopback-dkms"
+      echo ">>> - or DKMS could not build it: install the kernel's headers (linux-headers for the"
+      echo ">>>   stock kernel)."
+    fi
   fi
   echo ">>> Start \"Webcam Blur\" from your app menu (it can then start itself at login)."
 }
@@ -18,7 +27,7 @@ post_install() {
 post_upgrade() {
   udevadm control --reload
   if [ "$(vercmp "$2" 0.3.0)" -lt 0 ]; then
-    echo ">>> The GPU now runs through Vulkan: install ncnn for GPU acceleration."
+    echo ">>> The GPU now runs through Vulkan (ncnn, installed with this package)."
     echo ">>> ROCm/CUDA builds of onnxruntime are no longer used; to save space:"
     echo ">>>   sudo pacman -S python-onnxruntime-cpu"
   fi

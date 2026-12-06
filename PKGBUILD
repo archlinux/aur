@@ -1,16 +1,19 @@
 # Maintainer: JiPaix <https://github.com/JiPaix>
 pkgname=webcam-blur
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Background blur for any webcam, as virtual cameras usable in every app (tray toggle, GPU accelerated)"
 arch=('any')
 url="https://github.com/JiPaix/webcam-blur"
 license=('GPL-3.0-or-later')
-depends=('python' 'python-numpy' 'python-onnxruntime' 'python-opencv' 'python-pyqt6' 'python-pyudev')
+# V4L2LOOPBACK-MODULE: the kernel itself where it ships the module (CachyOS…), else v4l2loopback-dkms.
+# ncnn: the GPU path. Its Vulkan driver stays optional: which one depends on the graphics card.
+# ffmpeg: its commands read video backgrounds, and HEIC and AVIF photos (Arch's OpenCV is built
+# without FFmpeg, but depends on the package).
+depends=('python' 'python-numpy' 'python-onnxruntime' 'python-opencv' 'python-pyqt6' 'python-pyudev'
+         'ncnn' 'ffmpeg' 'V4L2LOOPBACK-MODULE')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
-optdepends=('ncnn: GPU acceleration with Vulkan (AMD, NVIDIA, Intel)'
-            'vulkan-driver: GPU acceleration (vulkan-radeon, vulkan-intel, nvidia-utils; usually installed)'
-            'v4l2loopback-dkms: if your kernel does not ship the v4l2loopback module')
+optdepends=('vulkan-driver: GPU acceleration (vulkan-radeon, vulkan-intel, nvidia-utils; usually installed)')
 install=webcam-blur.install
 _models="https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0"
 _ncnn="$url/releases/download/ncnn-models-1"  # the same models converted for ncnn (GPU)
@@ -21,7 +24,7 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "$_ncnn/rvm_mobilenetv3.ncnn.bin"
         "$_ncnn/rvm_resnet50.ncnn.param"
         "$_ncnn/rvm_resnet50.ncnn.bin")
-sha256sums=('47f99a1a656789c4347808def29b327ce2ddbc00222cf5abb0f3be7485529499'
+sha256sums=('55fc99aafd26a9eeaa2fe4c1fa4e50ec462f665a5539e65015b1a1ce9de130d5'
             '88d4531297118f595bf2fd60f6f566aec2e559393802d1f436c380f0cbbd2828'
             '25db300fcb6ee27f941a1b52c97856e8d1f13c7f35817f81a612f89af0e8a85c'
             '7064b3781bc7652d01e10fc5684349fb4c0df700a4841b032835fbd15275d8d5'
