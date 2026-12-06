@@ -31,21 +31,12 @@ conflicts=(
   meld
   meld-dev
 )
-source=("git+https://gitlab.gnome.org/GNOME/${pkgname%-git}.git"
-        "Revert-Ensure-that-VC-state-is-available.patch")
-sha256sums=(SKIP
-            82d59229740719610ff3d204e0c21cfd5942282b48795ceffcdb56955f1eedde)
+source=("git+https://gitlab.gnome.org/GNOME/${pkgname%-git}.git")
+sha256sums=(SKIP)
 
 pkgver() {
   cd ${pkgname%-git}
   git describe --always | sed 's|-|.|g'
-}
-
-prepare() {
-  cd ${pkgname%-git}
-
-  # git revert --no-commit 097f18f735808994b4047f974700b2615343d745
-  patch -Np1 -i ${srcdir}/Revert-Ensure-that-VC-state-is-available.patch
 }
 
 build() {

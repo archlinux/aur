@@ -24,8 +24,6 @@ pkgbase = meld-git
 	conflicts = meld
 	conflicts = meld-dev
 	source = git+https://gitlab.gnome.org/GNOME/meld.git
-	source = Revert-Ensure-that-VC-state-is-available.patch
 	sha256sums = SKIP
-	sha256sums = 82d59229740719610ff3d204e0c21cfd5942282b48795ceffcdb56955f1eedde
 
 pkgname = meld-git

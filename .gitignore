@@ -2,4 +2,3 @@
 !PKGBUILD
 !.SRCINFO
 !.gitignore
-!Revert-Ensure-that-VC-state-is-available.patch
