@@ -1,6 +1,6 @@
 # Maintainer: Maciej Dems <maciej.dems@p.lodz.pl>
 pkgname=plask-bin
-pkgver=2026.11.28
+pkgver=2026.12.05
 pkgrel=1
 pkgdesc="Photonic LAser Simulation Kit: a comprehensive tool for numerical
 analysis of broad range of physical phenomena in photonic devices"
@@ -18,7 +18,7 @@ optdepends=('python-h5py: for saving results to files'
             'python-paramiko: for remote computation launching'
             'ipython: for interactive shell')
 source=("plask-$pkgver-$pkgrel.tar.zst::https://get.plask.app/packages/plask-$pkgver-$pkgrel-x86_64.pkg.tar.zst")
-sha256sums=('6e847bc5ff6485be37f5abb15a60cd4893656ace039f9e28c8934e7dca53981e')
+sha256sums=('ddcf222156293b5638ab2b55e3bfa8edb5e68947eb86957502831aba2b15b7e2')
 noextract=("plask-$pkgver-$pkgrel.tar.zst")
 
 package() {
