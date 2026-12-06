@@ -1,0 +1,47 @@
+pkgbase = plasma-keyboard-full-git
+	pkgdesc = KDE Plasma virtual keyboard with full desktop layouts
+	pkgver = 6.8.80.r570.g1fc5933
+	pkgrel = 1
+	url = https://github.com/tguruslan/plasma-keyboard-full
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	license = LGPL-2.1-only
+	makedepends = cmake
+	makedepends = extra-cmake-modules>=6.30
+	makedepends = git
+	makedepends = ninja
+	makedepends = pkgconf
+	makedepends = plasma-wayland-protocols
+	makedepends = wayland-protocols
+	depends = anthy
+	depends = kcmutils>=6.30
+	depends = kconfig>=6.30
+	depends = kcoreaddons>=6.30
+	depends = kcrash>=6.30
+	depends = kemoji>=0.1
+	depends = kguiaddons>=6.30
+	depends = ki18n>=6.30
+	depends = kirigami
+	depends = kirigami-addons
+	depends = kitemmodels
+	depends = kpackage>=6.30
+	depends = libchewing
+	depends = libhangul
+	depends = libpinyin
+	depends = libplasma>=6.8.2
+	depends = libxkbcommon
+	depends = qt6-base>=6.11
+	depends = qt6-declarative>=6.11
+	depends = qt6-multimedia>=6.11
+	depends = qt6-virtualkeyboard
+	depends = qt6-wayland>=6.11
+	depends = wayland
+	provides = plasma-keyboard
+	conflicts = plasma-keyboard
+	conflicts = plasma-keyboard-git
+	conflicts = plasma-keyboard-full
+	source = plasma-keyboard-full::git+https://github.com/tguruslan/plasma-keyboard-full.git#branch=master
+	sha256sums = SKIP
+
+pkgname = plasma-keyboard-full-git
