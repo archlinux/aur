@@ -2,7 +2,7 @@
 
 _pkgbase=howdy
 pkgname="$_pkgbase-git"
-pkgver=r592.d3ab993
+pkgver=r657.cbbb67c
 pkgrel=1
 pkgdesc="Windows Hello style facial authentication for Linux"
 arch=('x86_64')
@@ -35,14 +35,9 @@ pkgver() {
 	)
 }
 
-prepare() {
-	cd "$srcdir"
-	meson setup --reconfigure "$_pkgbase" "$_pkgbase/build"
-}
-
 build() {
 	cd "$srcdir"
-	arch-meson "$_pkgbase" build
+	arch-meson "$_pkgbase/howdy" build
 	meson compile -C build
 }
 

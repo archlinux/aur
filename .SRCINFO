@@ -1,6 +1,6 @@
 pkgbase = howdy-git
 	pkgdesc = Windows Hello style facial authentication for Linux
-	pkgver = r586.c4521c1
+	pkgver = r657.cbbb67c
 	pkgrel = 1
 	url = https://github.com/boltgolt/howdy
 	install = howdy.install
