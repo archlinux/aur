@@ -3,7 +3,7 @@
 
 pkgname=agentcore-cli-bin
 _pkgname=agentcore-cli
-pkgver=1.5.0
+pkgver=1.6.0
 pkgrel=1
 pkgdesc='Create, develop and deploy agents to Amazon Bedrock AgentCore from the terminal'
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ source=("LICENSE-$pkgver::https://raw.githubusercontent.com/aws/agentcore-cli/v$
 source_x86_64=("agentcore-$pkgver-x86_64::$url/releases/download/v$pkgver/agentcore-linux-x64")
 source_aarch64=("agentcore-$pkgver-aarch64::$url/releases/download/v$pkgver/agentcore-linux-arm64")
 sha256sums=('09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b')
-sha256sums_x86_64=('06a21aa2748113951d0f836b9dec2eb19a117d48ca1085faeec41966cee03550')
-sha256sums_aarch64=('51ffe0be21aebb6db436d86062de3d7a79e9854c8339c8e707706161d8354638')
+sha256sums_x86_64=('75f08f8845f7772dfeeb1fa4142bf9baab989f1abe9f99b460e7f9b1581682e8')
+sha256sums_aarch64=('6aed3d3231a7cda728b4c01981eb372833c9d393dd033a751e722a32113bb0c3')
 
 package() {
     install -Dm755 "agentcore-$pkgver-$CARCH" "$pkgdir/usr/bin/agentcore"
