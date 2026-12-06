@@ -2,7 +2,7 @@
 # Contributor: acxz <akashpatel2008 at yahoo dot com>
 
 pkgname=python-chess
-pkgver=1.11.2
+pkgver=2.0.0
 pkgrel=1
 pkgdesc="Chess library with move generation/validation and common format support"
 arch=(any)
@@ -11,7 +11,7 @@ license=('GPL-3.0-or-later')
 depends=('python')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/niklasf/$pkgname/archive/v$pkgver.tar.gz")
-sha256sums=('cd920994700e700c0354f56b73a2591f652a44fa2ff28552d89c975bd820c647')
+sha256sums=('8f85193b1142edeac0a4e2de36c90c708b3a6dab11ef24efd24e9237ef6acddc')
 
 build() {
   cd $pkgname-$pkgver
@@ -20,7 +20,7 @@ build() {
 
 check() {
   cd $pkgname-$pkgver
-  python test.py
+  python -m unittest -v
 }
 
 package() {
