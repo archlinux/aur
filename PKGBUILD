@@ -28,7 +28,7 @@
 #   Profiles and history are stored in the application data directory.
 #   Applied network settings are written to NetworkManager connection profiles, which are not owned by this package and remain after uninstalling it.
 pkgname='conmuta-bin'
-pkgver='1.5.6'
+pkgver='1.5.8'
 pkgrel=1
 pkgdesc='Network profile switcher for IP, gateway and DNS with connectivity diagnostics'
 arch=('x86_64')
@@ -42,9 +42,9 @@ conflicts=()
 replaces=()
 options=('!strip')
 backup=()
-source=('Conmuta_1.5.6_amd64.deb::https://zaicalabs.com/conmuta/descargas/Conmuta_1.5.6_amd64.deb')
-sha256sums=('a0ce7e39059361b43aa5e21f4f769fbdcce3319ffde3d04a43adcc450a81c07f')
-noextract=('Conmuta_1.5.6_amd64.deb')
+source=('Conmuta_1.5.8_amd64.deb::https://zaicalabs.com/conmuta/descargas/Conmuta_1.5.8_amd64.deb')
+sha256sums=('d26d39192ba0b7549d6db7c7c634d5d02735c02b9a195b6d2b6a58acf92b85cc')
+noextract=('Conmuta_1.5.8_amd64.deb')
 
 prepare() {
 cd "$srcdir"

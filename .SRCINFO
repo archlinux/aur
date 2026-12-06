@@ -1,6 +1,6 @@
 pkgbase = conmuta-bin
 	pkgdesc = Network profile switcher for IP, gateway and DNS with connectivity diagnostics
-	pkgver = 1.5.6
+	pkgver = 1.5.8
 	pkgrel = 1
 	url = https://zaicalabs.com/conmuta/
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = conmuta-bin
 	depends = webkit2gtk-4.1
 	depends = libayatana-appindicator
 	depends = networkmanager
-	noextract = Conmuta_1.5.6_amd64.deb
+	noextract = Conmuta_1.5.8_amd64.deb
 	options = !strip
-	source = Conmuta_1.5.6_amd64.deb::https://zaicalabs.com/conmuta/descargas/Conmuta_1.5.6_amd64.deb
-	sha256sums = a0ce7e39059361b43aa5e21f4f769fbdcce3319ffde3d04a43adcc450a81c07f
+	source = Conmuta_1.5.8_amd64.deb::https://zaicalabs.com/conmuta/descargas/Conmuta_1.5.8_amd64.deb
+	sha256sums = d26d39192ba0b7549d6db7c7c634d5d02735c02b9a195b6d2b6a58acf92b85cc
 
 pkgname = conmuta-bin
