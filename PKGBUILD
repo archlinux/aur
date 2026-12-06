@@ -3,7 +3,7 @@
 # Contributor: Sebastian Baberowski <sebastian@baberowski.com>
 
 pkgname=libindi-qsi
-pkgver=2.2.5
+pkgver=2.2.6
 pkgrel=1
 pkgdesc="3rd party drivers for INDI, support for QSI cameras"
 url="http://www.indilib.org/index.php?title=Main_Page"
@@ -12,7 +12,7 @@ arch=(i686 x86_64 aarch64)
 depends=(libindi=${pkgver} libqsi=${pkgver})
 makedepends=(cmake libqsi=${pkgver})
 source=("https://github.com/indilib/indi-3rdparty/archive/v${pkgver}.tar.gz")
-sha256sums=("c4db74b0b8c87a906cf7f90393118002e7fcce419cd967943034eca22bbbb059")
+sha256sums=("4184de834c0b81ade5ffbb7cb9627641db8bdff72f840deac2db1c75b8794e7f")
 
 prepare() {
   mkdir -p build
