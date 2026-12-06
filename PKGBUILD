@@ -21,7 +21,7 @@
 
 pkgname=biri-altinstall-git
 _srcname=biri
-pkgver=26.04.r517.g7ba4192
+pkgver=26.04.r747.g72bcb3a
 pkgrel=1
 pkgdesc="Niri compositor soft-fork with several added quality of life features (installed as biri, alongside niri)"
 arch=(x86_64 aarch64)
@@ -48,14 +48,14 @@ b2sums=('SKIP')
 
 pkgver() {
   cd "${_srcname}"
-  # This fork doesn't push tags to its own remote, but its history is a
-  # direct continuation of upstream niri's, so pull niri's tags in to
-  # describe against instead.
+  # This fork has no version tags of its own (only non-version tags such as
+  # "development"), but its history is a direct continuation of upstream
+  # niri's, so pull niri's tags in and describe against those only.
   git remote get-url upstream &>/dev/null || git remote add upstream "https://github.com/niri-wm/niri.git"
   # Don't abort in offline/network-isolated builds
   # where the tags are already cached from a previous fetch.
   git fetch -q upstream 'refs/tags/*:refs/tags/*' 2>/dev/null || true
-  git describe --long --tags --abbrev=7 | sed 's/\([^-]*-g\)/r\1/;s/-/./g;s/^v//'
+  git describe --long --tags --abbrev=7 --match 'v[0-9]*' | sed 's/\([^-]*-g\)/r\1/;s/-/./g;s/^v//'
 }
 
 prepare() {

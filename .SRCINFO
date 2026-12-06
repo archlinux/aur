@@ -1,6 +1,6 @@
 pkgbase = biri-altinstall-git
 	pkgdesc = Niri compositor soft-fork with several added quality of life features (installed as biri, alongside niri)
-	pkgver = 26.04.r508.gc2a7462
+	pkgver = 26.04.r747.g72bcb3a
 	pkgrel = 1
 	url = https://github.com/barrulus/biri
 	arch = x86_64
@@ -29,7 +29,7 @@ pkgbase = biri-altinstall-git
 	optdepends = xdg-desktop-portal-gnome: screencasting support
 	optdepends = gnome-keyring: implements the secret portal, for certain apps to work
 	optdepends = polkit-gnome: when apps need to ask for root permissions
-	provides = biri=26.04.r508.gc2a7462
+	provides = biri=26.04.r747.g72bcb3a
 	conflicts = biri
 	options = !debug
 	options = !lto
