@@ -1,8 +1,8 @@
 pkgbase = chelsea
 	pkgdesc = Discover and watch movies and series from your Stremio addons (libadwaita, built-in mpv player)
-	pkgver = 0.3.0
+	pkgver = 0.3.0.r33.g4b0edb8
 	pkgrel = 1
-	url = https://github.com/riyaniii/Chelsea
+	url = https://github.com/springcommit/chelsea-bridge
 	arch = any
 	license = GPL-3.0-or-later
 	checkdepends = appstream
@@ -26,7 +26,7 @@ pkgbase = chelsea
 	depends = python-mpv
 	optdepends = jellyfin-server: Stash page that organises your downloads
 	optdepends = org.freedesktop.secrets: keep Stremio sign-in between sessions
-	source = chelsea-0.3.0.tar.gz::https://github.com/riyaniii/Chelsea/archive/refs/tags/0.3.0.tar.gz
-	sha256sums = 0cd6e8997d0ae1d9111f5b77fe33fb470c00ac282c8189bfc8608d6557d23f33
+	source = chelsea-0.3.0.r33.g4b0edb8.tar.gz::https://github.com/springcommit/chelsea-bridge/archive/4b0edb8d1522b3547a52e4abc0fcdbb1c895432f.tar.gz
+	sha256sums = f5a51b48623d629d1bd0a24ad114825fe24358559af9ef0d7a6abff90230dcb9
 
 pkgname = chelsea
