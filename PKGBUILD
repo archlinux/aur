@@ -2,8 +2,8 @@
 # Contributor: xduugu
 
 pkgname="ofxstatement"
-pkgver=0.9.3
-pkgrel=3
+pkgver=0.9.4
+pkgrel=1
 pkgdesc="Tool to convert proprietary bank statement to OFX format, suitable for importing to GnuCash"
 arch=("any")
 url="https://github.com/kedder/ofxstatement"
@@ -13,7 +13,7 @@ depends=("python" "python-appdirs"
          "python-setuptools")
 makedepends=("python-build" "python-setuptools" "python-wheel" "python-installer")
 source=("https://files.pythonhosted.org/packages/source/${pkgname::1}/$pkgname/$pkgname-$pkgver.tar.gz")
-b2sums=('c070f657f1ee256e5ad4e789623c5fb93eb2fc94f2d6c9a4ff88116f9490bd07b6c55dbc8447f1df0a959cd628ccf4a047ae195fc2a70ca56ec4ab8d13bd13aa')
+b2sums=('2a1c687fd9dda64d40a4da65189fcfb0e01f2d3849bd3538f1e4e2c48359604a63089e6237f1b842f583a01909aabc62ff302b675df1c85d9d54faa06d4a5a0f')
 
 build(){
  cd "$pkgname-$pkgver"
