@@ -91,4 +91,19 @@ support. The upstream acceptance documents describe the remaining limits.
 Namcap cannot resolve the generated Python entrypoint's dotted function name or
 detect every Qt runtime dependency statically. Earlier package assembly checks
 verified the actual launcher and module; SVG and Wayland dependencies remain
-declared. Final public-source package assembly is a publication gate.
+declared.
+
+Final public-source verification on 2026-12-06 passed for the pinned commit:
+
+- Clean fetch from the public GitHub URL and fixed source checksum passed.
+- `makepkg --cleanbuild --log --noconfirm` passed 653 tests in 165.771 seconds,
+  with zero skips using the trusted inputs, then assembled the package.
+- Source validation passed for 117 files. GitHub's Python 3.11 and 3.14 checks
+  also passed on the same commit.
+- Archive inspection confirmed the launcher, desktop entry, icon, Python module
+  and private Node helper. The extracted launcher ran outside the checkout and
+  loaded the five-skill demo offscreen with the correct title and icon.
+- Final Astra review accepted at 9/10. Neon accepted at 9.5/10 after its bounded
+  second round closed the marketplace-migration and AUR publication findings.
+
+The package was staged for verification; it was not installed on the host.
