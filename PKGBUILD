@@ -3,7 +3,7 @@
 
 pkgname=lumen-kde
 _repo=kdewin
-pkgver=1.1.0
+pkgver=1.1.1
 pkgrel=1
 pkgdesc='Windows 11 style desktop for KDE Plasma 6: widget style, window decoration, Mica and Acrylic, taskbar, Start, Quick Settings, File Explorer'
 arch=('x86_64' 'aarch64')
@@ -32,7 +32,7 @@ optdepends=(
 conflicts=('lumen-kde-git' 'lumen' 'lumen-git')
 install=lumen-kde.install
 source=("$pkgname-$pkgver.tar.gz::https://github.com/dzcorp/kdewin/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('32be8949493877d7a4ceff558f11fcfdee0e2676a8d94183bf8c90a0bcd6dc7e')
+sha256sums=('c128346cbbd207dcee3b27fabb413c2cf38bcddbab99a137e4f1ac4484357f48')
 
 prepare() {
   cd "$_repo-$pkgver"
