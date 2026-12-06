@@ -1,6 +1,6 @@
 pkgbase = triviumdb-bin
 	pkgdesc = Embedded database combining vector search, graph and document metadata
-	pkgver = 0.9.4
+	pkgver = 0.9.5
 	pkgrel = 1
 	url = https://github.com/Astrmira/TriviumDB
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = triviumdb-bin
 	provides = triviumdb
 	conflicts = triviumdb
 	options = !debug
-	source_x86_64 = triviumdb-bin-0.9.4-x86_64.tar.gz::https://github.com/Astrmira/TriviumDB/releases/download/v0.9.4/triviumdb-server-v0.9.4-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 11bf0019bc3eea391fda3b230e96433e8aa2934cc2132259bf06ce841f1ff5d0
-	source_aarch64 = triviumdb-bin-0.9.4-aarch64.tar.gz::https://github.com/Astrmira/TriviumDB/releases/download/v0.9.4/triviumdb-server-v0.9.4-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 648a88ad25ad2894cf33558371bbf5c345477e432ca9d8f9f369ee8ba25d95eb
+	source_x86_64 = triviumdb-bin-0.9.5-x86_64.tar.gz::https://github.com/Astrmira/TriviumDB/releases/download/v0.9.5/triviumdb-server-v0.9.5-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 7892a4c503f28be967f5a5e20a5d3e81de8caee115e8928627de7fc1631ad11e
+	source_aarch64 = triviumdb-bin-0.9.5-aarch64.tar.gz::https://github.com/Astrmira/TriviumDB/releases/download/v0.9.5/triviumdb-server-v0.9.5-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 4efe0fade59a7e42e2c7bd97871ae48c13f515b3a27f616fcc291ef73e392631
 
 pkgname = triviumdb-bin
