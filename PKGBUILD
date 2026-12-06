@@ -401,12 +401,48 @@ _select_fonts() {
   if (( _n == 0 )); then echo "Error: no fonts matched the selection. Check subfamily names."; exit 1; fi
 }
 
+# makepkg never re-downloads a source that is already in SRCDEST, and the Apple
+# DMGs sit behind fixed URLs with SKIP checksums, so a cached DMG would be reused
+# forever and pkgver() would keep reporting the font version of the first
+# download. Before extracting, compare the server's Last-Modified with the age of
+# the cached file and fetch it again when Apple published something newer.
+# Offline or a missing header leaves the cached copy alone; never fatal.
+_refresh_dmgs() {
+  local _stem _link _real _url _lm _remote _tmp
+  declare -A _dmg_sel=(
+    [SF-Pro]="$WANT_SF_PRO" [SF-Compact]="$WANT_SF_COMPACT"
+    [SF-Mono]="$WANT_SF_MONO" [SF-Arabic]="$WANT_SF_ARABIC" [NY]="$WANT_NY"
+  )
+  for _stem in "${!_dmg_sel[@]}"; do
+    [[ "${_dmg_sel[$_stem]}" == true ]] || continue
+    _link="$srcdir/$_stem.dmg"
+    _real="$(readlink -f "$_link")"
+    [[ -f "$_real" ]] || continue
+    _url="https://devimages-cdn.apple.com/design/resources/download/$_stem.dmg"
+    _lm="$(curl -sIL --max-time 30 "$_url" 2>/dev/null \
+      | tr -d '\r' | awk 'tolower($1)=="last-modified:" {sub(/^[^:]*: */,""); print}' | tail -n1)"
+    [[ -n "$_lm" ]] || continue
+    _remote="$(date -d "$_lm" +%s 2>/dev/null)" || continue
+    if (( _remote > $(stat -c %Y "$_real") )); then
+      echo "==> $_stem.dmg: Apple published a newer one ($_lm), downloading it"
+      _tmp="$_real.part"
+      if curl -fL --retry 3 -o "$_tmp" "$_url"; then
+        mv -f "$_tmp" "$_real"
+      else
+        rm -f "$_tmp"
+        echo "Warning: could not refresh $_stem.dmg; using the cached copy" >&2
+      fi
+    fi
+  done
+}
+
 prepare() {
   _resolve_options
   rm -rf "$srcdir/extracted" "$srcdir/patched" "$srcdir/selected" "$srcdir/dmg"
   mkdir -p "$srcdir/extracted" "$srcdir/patched" "$srcdir/selected"
   # Extraction lives in prepare() so pkgver(), which runs next, can read the
   # version out of the extracted font files.
+  _refresh_dmgs
   _extract_selected
   _select_fonts
   _ft_local
