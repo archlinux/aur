@@ -1,11 +1,11 @@
 # Maintainer: sumerjakhar78 (AUR), sumerchoudhary78 (GitHub)
 pkgname=hyprlume
-pkgver=0.6.0
+pkgver=0.8.0
 pkgrel=1
-pkgdesc='Glass command shell and local English voice companion for Hyprland, powered by HyprPilot'
+pkgdesc='Workspace atlas, desktop shell and local English voice companion for Hyprland'
 arch=('x86_64' 'aarch64')
 url='https://github.com/sumerchoudhary78/hyprlume'
-license=('MIT' 'Apache-2.0')
+license=('MIT' 'Apache-2.0' 'OFL-1.1')
 depends=('glibc' 'coreutils' 'gtk3' 'gcc-libs' 'dbus' 'polkit' 'glib2' 'systemd>=257' 'quickshell' 'qt6-declarative' 'qt6-wayland' 'hyprland>=0.57' 'uwsm>=0.27' 'wlr-randr>=0.5' 'xkeyboard-config' 'pipewire-audio' 'wireplumber' 'python' 'xdg-utils')
 makedepends=('cargo' 'git' 'qt6-shadertools' 'pkgconf' 'glib2-devel')
 optdepends=('swaylock>=1.6: secure Wayland locking with PAM'
@@ -94,9 +94,11 @@ package() {
   install -Dm644 LICENSE-MIT "$pkgdir/usr/share/licenses/$pkgname/LICENSE-MIT"
   install -Dm644 LICENSE-APACHE "$pkgdir/usr/share/licenses/$pkgname/LICENSE-APACHE"
   install -Dm644 NOTICE "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
+  install -Dm644 shell/assets/fonts/instrument-serif/OFL.txt "$pkgdir/usr/share/licenses/$pkgname/InstrumentSerif-OFL.txt"
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
   cp -r docs "$pkgdir/usr/share/doc/$pkgname/"
   install -d "$pkgdir/usr/share/doc/$pkgname/assets" "$pkgdir/usr/share/doc/$pkgname/shell"
-  install -m644 assets/hyprlume.svg assets/desktop-preview.png assets/connections-preview.png "$pkgdir/usr/share/doc/$pkgname/assets/"
+  install -m644 assets/hyprlume.svg assets/desktop-preview.png assets/connections-preview.png assets/hyprlume-demo.gif "$pkgdir/usr/share/doc/$pkgname/assets/"
   install -m644 shell/README.md "$pkgdir/usr/share/doc/$pkgname/shell/README.md"
+  ln -s ../../../hyprlume/shell/assets "$pkgdir/usr/share/doc/$pkgname/shell/assets"
 }
