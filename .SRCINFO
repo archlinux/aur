@@ -1,0 +1,24 @@
+pkgbase = mitchell-gravity-set
+	pkgdesc = The Mitchell Gravity Set: explore a 3D fractal of Newtonian gravity, live
+	pkgver = 0.2.0.0
+	pkgrel = 1
+	url = https://github.com/flajann2/mitchell-gravity-set-hs
+	arch = x86_64
+	license = MIT
+	makedepends = ghc
+	makedepends = ghc-static
+	makedepends = cabal-install
+	depends = glibc
+	depends = gmp
+	depends = libglvnd
+	depends = libx11
+	depends = libxcursor
+	depends = libxext
+	depends = libxi
+	depends = libxinerama
+	depends = libxrandr
+	options = !debug
+	source = mitchell-gravity-set-0.2.0.0.tar.gz::https://github.com/flajann2/mitchell-gravity-set-hs/archive/refs/tags/v0.2.0.0.tar.gz
+	sha256sums = 0ac2a1eab4cc7bf5973cba6fc16acb745b927283122bee7a15686ddd230e16d7
+
+pkgname = mitchell-gravity-set
