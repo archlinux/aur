@@ -1,6 +1,6 @@
 pkgbase = fava-portfolio-returns
 	pkgdesc = Show portfolio returns in Fava
-	pkgver = 2.7.0
+	pkgver = 2.8.0
 	pkgrel = 1
 	url = https://github.com/andreasgerstmayr/fava-portfolio-returns
 	arch = any
@@ -20,7 +20,7 @@ pkgbase = fava-portfolio-returns
 	depends = python-pandas
 	depends = python-protobuf
 	depends = python-scipy
-	source = fava-portfolio-returns-2.7.0.tar.gz::https://github.com/andreasgerstmayr/fava-portfolio-returns/archive/refs/tags/v2.7.0.tar.gz
-	sha256sums = 3b5b6c42c03cb3463296e3f33d43ca6128b642dcf4b66c4a8dcf490ff271ba2f
+	source = fava-portfolio-returns-2.8.0.tar.gz::https://github.com/andreasgerstmayr/fava-portfolio-returns/archive/refs/tags/v2.8.0.tar.gz
+	sha256sums = 97c7be0a27f0f58807fb00f11888f4fe1ca0a429e925a14b5e60837dea8629e7
 
 pkgname = fava-portfolio-returns

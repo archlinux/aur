@@ -1,7 +1,7 @@
 # Maintainer: AlphaJack <alphajack at tuta dot io>
 
 pkgname="fava-portfolio-returns"
-pkgver=2.7.0
+pkgver=2.8.0
 pkgrel=1
 pkgdesc="Show portfolio returns in Fava"
 arch=("any")
@@ -10,7 +10,7 @@ license=("GPL-2.0-only")
 depends=("beancount" "fava" "python" "python-dateutil" "python-numpy" "python-pandas" "python-protobuf" "python-scipy")
 makedepends=("esbuild" "npm" "python-build" "python-hatch-vcs" "python-hatchling" "python-installer" "python-wheel")
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('3b5b6c42c03cb3463296e3f33d43ca6128b642dcf4b66c4a8dcf490ff271ba2f')
+sha256sums=('97c7be0a27f0f58807fb00f11888f4fe1ca0a429e925a14b5e60837dea8629e7')
 
 build(){
  cd "$pkgname-$pkgver/frontend"
