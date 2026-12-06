@@ -1,6 +1,6 @@
 # Maintainer: Xavier Olive <git@xoolive.org>
 pkgname=fmradio-bin
-pkgver=0.5.2
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="An FM radio demodulator and RDS decoder in pure Rust"
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ conflicts=('fmradio')
 
 source_x86_64=("fmradio-${pkgver}-x86_64-unknown-linux-gnu.tar.xz::${url}/releases/download/v${pkgver}/fmradio-x86_64-unknown-linux-gnu.tar.xz")
 source_aarch64=("fmradio-${pkgver}-aarch64-unknown-linux-gnu.tar.xz::${url}/releases/download/v${pkgver}/fmradio-aarch64-unknown-linux-gnu.tar.xz")
-sha256sums_x86_64=('605698a1b54138e0c1af4379a4cc63da988298ffbbbdc4a89313be5cb0d9b6b8')
-sha256sums_aarch64=('8982173607589a1731ba04fe36ec55a2c0da36024334dde4fa0d6f022fa54f52')
+sha256sums_x86_64=('e58b9b09ccb3e4eeafabf08e46034cdfbfbf4f671d52ce8bc2d0a7d572323765')
+sha256sums_aarch64=('bb617001faf267658bebb4f157b14a51861f6762ea49b5b833ec666ead1d1ac6')
 
 package() {
     cd "fmradio-${CARCH}-unknown-linux-gnu"
