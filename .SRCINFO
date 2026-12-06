@@ -1,0 +1,19 @@
+pkgbase = ls-interactive-bin
+	pkgdesc = Interactive ls that lets you browse directories with the keyboard
+	pkgver = 1.9.0
+	pkgrel = 1
+	url = https://github.com/araxeus/ls-interactive
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = ls-interactive
+	conflicts = ls-interactive
+	options = !debug
+	source = ls-interactive-bin-1.9.0-LICENSE::https://raw.githubusercontent.com/araxeus/ls-interactive/v1.9.0/LICENSE
+	sha256sums = 5acb578edd6b3a60f9dd4d223e93fc14815e4f7c3091669271e86cb6d52f5125
+	source_x86_64 = ls-interactive-bin-1.9.0-x86_64.tar.gz::https://github.com/araxeus/ls-interactive/releases/download/v1.9.0/lsi_v1.9.0_x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 032a78a9ca7cf9fd3d609e0dea41dc8757efe74f5c520a9f1891c026aad9cf5c
+	source_aarch64 = ls-interactive-bin-1.9.0-aarch64.tar.gz::https://github.com/araxeus/ls-interactive/releases/download/v1.9.0/lsi_v1.9.0_aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = cf1fb420bfa793c3aaba9cbeae6f27d5279aabcdebb2331a8fb946d1d53d75b9
+
+pkgname = ls-interactive-bin
