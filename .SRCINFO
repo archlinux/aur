@@ -1,7 +1,7 @@
 pkgbase = druck-werkzeug
 	pkgdesc = Das Druck-Werkzeug ist ein Druck Manager und ein Druck Reparatur Tool
 	pkgver = 1.4.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/wergosam/druck-werkzeug
 	arch = x86_64
 	license = GPL-3.0-or-later

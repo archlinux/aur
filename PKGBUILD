@@ -1,7 +1,7 @@
 # Maintainer: Jürg Rechsteiner <>
 pkgname=druck-werkzeug
 pkgver=1.4.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Das Druck-Werkzeug ist ein Druck Manager und ein Druck Reparatur Tool"
 arch=('x86_64')
 url="https://github.com/wergosam/druck-werkzeug"
