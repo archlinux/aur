@@ -2,8 +2,8 @@
 
 pkgname=xremap-kde
 _pkgname=xremap
-pkgver=0.15.18
-_pkgver=0.15.18
+pkgver=0.15.20
+_pkgver=$pkgver
 pkgrel=1
 pkgdesc="Key remapper for X11 and Wayland - KDE Edition"
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ provides=('xremap')
 
 source=("$_pkgname-$_pkgver.tar.gz::https://static.crates.io/crates/$_pkgname/$_pkgname-$_pkgver.crate"
         )
-sha256sums=('526c03343368998358c7dbbf7839826160b68e1968542c1c80c437fc3e331e38')
+sha256sums=('847e5beb185071ea047bdd02d48fd15df0569921f93c08a5354de3dc293b15e9')
 
 prepare() {
     cd "$srcdir/$_pkgname-$_pkgver/"

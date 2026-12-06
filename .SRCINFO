@@ -1,6 +1,6 @@
 pkgbase = xremap-kde
 	pkgdesc = Key remapper for X11 and Wayland - KDE Edition
-	pkgver = 0.15.18
+	pkgver = 0.15.20
 	pkgrel = 1
 	url = https://github.com/xremap/xremap
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = xremap-kde
 	license = MIT
 	makedepends = cargo
 	provides = xremap
-	source = xremap-0.15.18.tar.gz::https://static.crates.io/crates/xremap/xremap-0.15.18.crate
-	sha256sums = 526c03343368998358c7dbbf7839826160b68e1968542c1c80c437fc3e331e38
+	source = xremap-0.15.20.tar.gz::https://static.crates.io/crates/xremap/xremap-0.15.20.crate
+	sha256sums = 847e5beb185071ea047bdd02d48fd15df0569921f93c08a5354de3dc293b15e9
 
 pkgname = xremap-kde
