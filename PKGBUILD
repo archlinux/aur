@@ -2,7 +2,7 @@
 # Maintainer: Benjamin Radel <aur@radel.tk>
 # Contributor: Stefan Karner <stefan.karner@student.tuwien.ac.at>
 pkgname=libsub
-pkgver=1.6.63
+pkgver=1.6.65
 pkgrel=1
 pkgdesc="a small C++ library to read and write subtitles in a few different formats (currently STL, SubRip and DCP)"
 arch=('i686' 'x86_64')
@@ -13,7 +13,7 @@ makedepends=('python' 'boost>=1.91.0' 'openssl' 'git')
 provides=('libsub')
 conflicts=('libsub')
 source=("${pkgname}-${pkgver}::git+https://git.carlh.net/git/${pkgname}.git#tag=v${pkgver}")
-sha256sums=('1d84baa8bfb492dd6849b1a5e1f37d3a65e9eb17ab7dcf24264c7fa819ec2f6e')
+sha256sums=('0082973018ae20bda4e9c3b7947ad832cb098ea99692e8dbfb0fa9d7005fa609')
 
 build() {
   cd  "${srcdir}/${pkgname}-${pkgver}"
