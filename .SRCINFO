@@ -1,6 +1,6 @@
 pkgbase = centrifugo-bin
 	pkgdesc = Scalable real-time messaging server (prebuilt)
-	pkgver = 6.10.4
+	pkgver = 6.10.5
 	pkgrel = 1
 	url = https://github.com/centrifugal/centrifugo
 	install = centrifugo.install
@@ -8,7 +8,7 @@ pkgbase = centrifugo-bin
 	arch = aarch64
 	arch = armv6h
 	license = Apache-2.0
-	provides = centrifugo=6.10.4
+	provides = centrifugo=6.10.5
 	conflicts = centrifugo
 	source = centrifugo.service
 	source = centrifugo.sysusers
@@ -16,11 +16,11 @@ pkgbase = centrifugo-bin
 	sha256sums = f61eeb35bfa248be947b0da434bf82815d2a0396f10933e4aadac06a73462f9c
 	sha256sums = dd656417db47b6dd5260a8a6b1f82005c80b6555ac65dd375a95e3aa5168e728
 	sha256sums = 3a4a5123db7293dc103187f406a168214ced95bda0c4f6c0f06508cf262a9718
-	source_x86_64 = https://github.com/centrifugal/centrifugo/releases/download/v6.10.4/centrifugo_6.10.4_linux_amd64.tar.gz
-	sha256sums_x86_64 = 99cbf3107d6288726802936d13c7f4aa348a70456fcd3c9223d75c5bffe39d47
-	source_aarch64 = https://github.com/centrifugal/centrifugo/releases/download/v6.10.4/centrifugo_6.10.4_linux_arm64.tar.gz
-	sha256sums_aarch64 = 4c78ccb5e099b8725ccb456539917056f1abc77c399bc29b8b1ddcabe5c3ecd0
-	source_armv6h = https://github.com/centrifugal/centrifugo/releases/download/v6.10.4/centrifugo_6.10.4_linux_armv6.tar.gz
-	sha256sums_armv6h = ea6b8916992db28e0edf9673833e866941e450985ffded481222c2c1bab39b90
+	source_x86_64 = https://github.com/centrifugal/centrifugo/releases/download/v6.10.5/centrifugo_6.10.5_linux_amd64.tar.gz
+	sha256sums_x86_64 = 5b6faa33973807f6f1703295c59d80f5bce728fb4586dcad686103eb10e778b2
+	source_aarch64 = https://github.com/centrifugal/centrifugo/releases/download/v6.10.5/centrifugo_6.10.5_linux_arm64.tar.gz
+	sha256sums_aarch64 = 9a0efd2e1dc152c696faf0d57635a42730891bf71e6934b817b3e0d09a5b6817
+	source_armv6h = https://github.com/centrifugal/centrifugo/releases/download/v6.10.5/centrifugo_6.10.5_linux_armv6.tar.gz
+	sha256sums_armv6h = b962f0ec212be6f7dab7e372953267b9e18a0e47978868a813380d3d5988bc80
 
 pkgname = centrifugo-bin
