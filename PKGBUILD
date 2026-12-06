@@ -5,7 +5,7 @@
 # how this is published to the AUR and how to bump it (tools/aur/update.sh).
 
 pkgname=mcpp-bin
-pkgver=2026.12.6.2
+pkgver=2026.12.7.1
 pkgrel=1
 pkgdesc="Modern C++ build & package management tool (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -28,8 +28,8 @@ source_aarch64=("mcpp-${pkgver}-linux-aarch64.tar.gz::${_relbase}/mcpp-${pkgver}
 source=("mcpp.sh")
 
 sha256sums=('SKIP')
-sha256sums_x86_64=('6168e35c03c0e0bbe4b85c0d7dc6b70b3b37daad13b863c78b5fc50a9b4dad0a')
-sha256sums_aarch64=('c577e5d6331ed658ebfa44381e66354c0327f1d7f87476b6069bedcfd6803c54')
+sha256sums_x86_64=('200d99c9da9e6a5d7d44e368ac91f400a6f37b0f4892c8652b22d0a91b76576f')
+sha256sums_aarch64=('ba92c79bcc78d26c7158bc5153c35eabad31e7cb2f9d07a3b57a392e1fba2628')
 
 package() {
     local _src="${srcdir}/mcpp-${pkgver}-linux-${CARCH}"
