@@ -6,11 +6,11 @@
       "url": "https://archlinux.org/packages/core/x86_64/bzip2/"
     },
     "ssl": {
-      "version": "4.1.0-1",
+      "version": "4.1.1-1",
       "url": "https://archlinux.org/packages/core/x86_64/openssl/"
     },
     "xz": {
-      "version": "5.8.4-1",
+      "version": "5.8.5-1",
       "url": "https://archlinux.org/packages/core/x86_64/xz/"
     },
     "zlib": {

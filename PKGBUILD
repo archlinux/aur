@@ -4,12 +4,12 @@
 pkgname=libarchive-static
 _pkgname=libarchive
 pkgver=3.8.11
-pkgrel=6
+pkgrel=7
 _attrver=2.5.2
 _aclver=2.3.2
 _sslver=4.1.1
 _zlibver=1.4
-_xzver=5.8.4
+_xzver=5.8.5
 _bzipver=1.0.8
 _zstdver=1.6.0
 pkgdesc='Statically-compiled bsdtar (Multi-format archive and compression library, to fix badly broken systems)'
@@ -36,7 +36,7 @@ sha512sums=('ff90345323a945930b60a822a0997f079a40f081385cc0f41869ec6d19420a36358
             'b5887ea77417fae49b6cb1e9fa782d3021f268d5219701d87a092235964f73fa72a31428b630445517f56f2bb69dcbbb24119ef9dbf8b4e40a753369a9f9a16f'
             '13f02285da85956ff722d814695b96807aff7a511ebf4b6d98cf708c353920666093cc18b6653cd7992c8e75c103f7b4baf2de3a105c2db9dcd62bab2c940859'
             'SKIP'
-            'd669b66a7dcea627c88c077f3f3f23b42c1dd477bd240b5c26b6f473b0f2ea1b9db3c0a7b153cece3172e657e7d734a5f51c84b4174c98ba567d0b36535b28d6'
+            '2b728f2b14ce5d023935b52fcf855bafbde639832a63a1f1eb9eafcbf27293bf6d8cc743618065a51054590bffb0c114399947e251c4f1cb24773264cb459f91'
             '083f5e675d73f3233c7930ebe20425a533feedeaaa9d8cc86831312a6581cefbe6ed0d08d2fa89be81082f2a5abdabca8b3c080bf97218a1bd59dc118a30b9f3'
             'SKIP'
             '8eb9a87e15659709afd367def86dc0529575375c9dc8a407caac6d5ec15333feadda4d301798e01d37013aec97f261822241f07beb509688b0a4aa52e7225b36'
