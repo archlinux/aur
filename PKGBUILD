@@ -1,9 +1,9 @@
 # Maintainer: lubuoren <luboren123@outlook.com>
 
 pkgname=wowtype
-pkgver=0.7.16
+pkgver=0.7.18
 pkgrel=1
-_dataver=2026.11.11.8
+_dataver=2026.12.04.8
 _datafile="wowtype-data-rime-ice-$_dataver.tar.gz"
 pkgdesc='WeType 风格的拼音输入法：fcitx5 插件 + Rust 引擎（长句、半成品输入、纠错、学习）'
 arch=('x86_64')
@@ -39,7 +39,7 @@ noextract=("$_datafile")
 # licence is pinned to the exact commit of the official CC legal-tools-data repository.
 sha256sums=(
   'SKIP'
-  'b85d7c67de796d5f2d8dfacd75cea6e2d6d53c3352aa2e990b9aaa4a71055640'
+  '9339e79d2192d85720e66c17ad24f10f46b7cdf9e743b3a28014f1eb5144a780'
   '20dc3a5c30e74fdc77aedc7de3b2e977610118f7abf3443e32c9deab4343daa6'
   '28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5'
   'e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96'
