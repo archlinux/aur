@@ -1,6 +1,6 @@
 pkgbase = graphene-term-bin
 	pkgdesc = A modern, GPU-accelerated terminal emulator for Linux
-	pkgver = 0.5.1
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/marmotz/graphene-term
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = graphene-term-bin
 	conflicts = graphene-term
 	options = !debug
 	options = !strip
-	source = graphene-v0.5.1-x86_64-unknown-linux-gnu.tar.gz::https://github.com/marmotz/graphene-term/releases/download/v0.5.1/graphene-v0.5.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums = 520d23e8b44c36224336cfa1046bcbdbce100060084264213317c9ce8e7e4edd
+	source = graphene-v0.6.0-x86_64-linux-gnu.tar.gz::https://github.com/marmotz/graphene-term/releases/download/v0.6.0/graphene-v0.6.0-x86_64-linux-gnu.tar.gz
+	sha256sums = 24e189ff58b66836e0b23d865d6523d3a859f6d9e62fe3e8ef6710546057f115
 
 pkgname = graphene-term-bin
