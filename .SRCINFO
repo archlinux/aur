@@ -1,6 +1,6 @@
 pkgbase = bign-handheld-thumbnailer
 	pkgdesc = A thumbnailer for Nintendo handheld systems (Nintendo DS and 3DS) roms and files
-	pkgver = 1.2.1
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://github.com/MateusRodCosta/bign-handheld-thumbnailer/
 	arch = i686
@@ -11,7 +11,7 @@ pkgbase = bign-handheld-thumbnailer
 	makedepends = cargo
 	makedepends = meson
 	makedepends = ninja
-	source = bign-handheld-thumbnailer-1.2.1.tar.gz::https://github.com/MateusRodCosta/bign-handheld-thumbnailer/archive/refs/tags/v1.2.1.tar.gz
-	sha256sums = 351988e8f8bf695d01f086663e0bd3617a4dc0c820152886571a4252e35893de
+	source = bign-handheld-thumbnailer-2.0.0.tar.gz::https://github.com/MateusRodCosta/bign-handheld-thumbnailer/archive/refs/tags/v2.0.0.tar.gz
+	sha256sums = 269b45070e76b94c4fd95538b7baba618c268b1c7e9bedee5707cdc36cdf555b
 
 pkgname = bign-handheld-thumbnailer
