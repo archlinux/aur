@@ -1,7 +1,7 @@
 # Maintainer: HurricanePootis <hurricanepootis@protonmail.com>
 # Contributor: loathingkernel <loathingkernel @at gmail .dot com>
 pkgname=d7vk
-pkgver=2.4
+pkgver=2.5
 pkgrel=1
 pkgdesc="Vulkan-based implementation of D3D7, 6, 5 and 3 for Linux / Wine, spun off from DXVK."
 arch=('x86_64' 'i686')
@@ -20,7 +20,7 @@ source=("git+$url.git#tag=v${pkgver}"
 	"setup_d7vk"
 	"setup_d7vk.sh"
 	)
-sha256sums=('68641b2ce1df4215dd5ebffb9e5d826a163693e33ddaaa62a485e3dd9b5dfd9a'
+sha256sums=('ce02668820af5cae457a43e9647742f7e2b61009b7b9c50d37dd8759b42ed5b4'
             'SKIP'
             'SKIP'
             'SKIP'
