@@ -5,7 +5,7 @@
 
 pkgname=waterfox-bin
 epoch=1
-pkgver=6.7.9
+pkgver=6.7.10
 pkgrel=1
 pkgdesc="Current/modern generation of customizable privacy-conscious web browser."
 arch=('x86_64')
@@ -72,6 +72,6 @@ END
   ln -s /opt/waterfox/waterfox "${pkgdir}"/usr/bin/waterfox-g
 }
 
-sha512sums=('df3b1178ba968665b7fb116c40d7922d8331eea1090811df7662424290bc7f0e353c02146b35c90e7237b0d6968a4ffcc5ead9685d59c4ad42dfe5d23409a0ae'
+sha512sums=('18a240ded5c17fe5297747186e55ae8afc9eb7d44c28a1478795962ce239523bda23303d7c2e808d32ddfea350620686c310ecaabc9f4fed1e73e525607cf00d'
             'd0237cffceb1f22bcef3479ee192360c069052534cbe6f452bf88e671ba26b7d8d04f6cdbb4f34647277b64136093d703b5f9ac8071fe0d3c80d70b1e1395a84')
 # vim:set ts=2 sw=2 et:
