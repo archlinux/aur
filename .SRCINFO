@@ -1,6 +1,6 @@
 pkgbase = nostr-vpn-git
 	pkgdesc = GTK4/libadwaita desktop client for Nostr VPN, a Tailscale-style private mesh VPN (git master)
-	pkgver = 4.1.24.r38.gcc0524b
+	pkgver = 4.1.27.r0.g5f0c8ee
 	pkgrel = 1
 	url = https://github.com/mmalmi/nostr-vpn
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = nostr-vpn-git
 	depends = curl
 	depends = xdg-utils
 	depends = nostr-vpn-cli
-	provides = nostr-vpn=4.1.24
+	provides = nostr-vpn=4.1.27
 	conflicts = nostr-vpn
 	conflicts = nostr-vpn-bin
 	options = !lto
