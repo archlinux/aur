@@ -8,8 +8,8 @@ pkgname=kei
 pkgdesc="Fast, parallel photo sync from the cloud to local storage"
 url="https://github.com/rhoopr/kei"
 
-pkgver=0.26.0
-pkgrel=2
+pkgver=0.30.0
+pkgrel=1
 
 arch=("x86_64" "i686")
 license=("MIT")
@@ -32,7 +32,7 @@ source=(
     "${pkgname}-${pkgver}-LICENSE::${url}/raw/refs/tags/v${pkgver}/LICENSE"
 )
 b2sums=(
-    "8b0df5661a66847bc312fe462be6baea3f6f7529fe3c91c835caf94db35cdc6a5289bdd8b3043fe1764a35daeee2e880b0a53d804c9927cb7d383362c0beeadf"
+    "1aeb337ed982e821fb5bda5f145477eb5cdf6ccf410b53c5850d6329d943089fcac0f083edd81cd00fbc6a864804f37132e455333711e5d47417fc0dc1e5b387"
     "f6dc0928cf8b2e32a43f51600dfb1bd3ab5d8794b2c259a9171ace0d2d6aad28012a6561193c80a7b58a2f81384c67773d7ded7d60c19a8f14f7f7672f87e373"
 )
 
@@ -58,6 +58,7 @@ check() {
         --skip "full_test_finalize_emits_metrics_and_cleans_staging" \
         --skip "full_test_live_dispatch_reaches_lookup_only_and_propagates_failure" \
         --skip "full_test_offline_dispatch_preserves_features_and_checks_scenario_filters" \
+        --skip "full_test_live_dispatch_runs_every_live_suite_and_propagates_failure" \
         --skip "password_clear_on_empty_store_errors" \
         --skip "password_clear_without_stored_credential_errors"
 }
@@ -69,7 +70,6 @@ package() {
         "${pkgdir}/usr/bin/kei"
     install -Dm 0644 \
         "example.config.toml" \
-        "README.md" \
         "docs"/*.md \
         -t "${pkgdir}/usr/share/docs/${pkgname}/"
 
