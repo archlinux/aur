@@ -3,7 +3,7 @@
 pkgname=tencent-qq
 _base_pkgver=3.2.36-55173
 pkgver=3.2.36_55173
-pkgrel=2
+pkgrel=3
 pkgdesc="Tencent QQ for Linux with native Wayland auto-detection and secure Bubblewrap sandbox"
 arch=('x86_64' 'aarch64' 'loong64')
 url="https://im.qq.com/linuxqq/"
@@ -27,6 +27,7 @@ options=(!strip !debug)
 
 source=(
     "qq.sh"
+    "qq-dladdr-fix.c"
     "qq.desktop"
     "LICENSE"
 )
@@ -39,7 +40,8 @@ source_loong64=("${pkgname}-${pkgver}-loongarch64.deb::${_url_prefix}/linuxqq_${
 noextract=("${pkgname}-${pkgver}-"{amd64,arm64,loongarch64}.deb)
 
 sha256sums=(
-    '39e6debe04db693a1b03349a5932798910a8b60ee156c73f55bad4e5e4837d94'
+    'bc7588520867fd808785ac538a17b370b8e779df8ac391b009ab88b5c2d2dbbd'
+    'e60371c9f3efcada19342489fc11d2298b6f160847e6c1ce9b20cd6b6fd4fbe2'
     'a06f6e4f1674de4bc4895d8e499d83814b2fefea88b3c1cbf49621c137495ba9'
     '74ebe2e5775c75d1e62a76ea0304bc77851ee5db92e539b94af264d25ac184dc'
 )
@@ -66,9 +68,18 @@ prepare() {
     bsdtar -xf "${pkgname}-${pkgver}-${_deb_arch}.deb" 'data.tar.*'
 }
 
+build() {
+    cc -shared -fPIC -O2 -Wall -Wextra ${CFLAGS} \
+        -o "${srcdir}/libqq-dladdr-fix.so" "${srcdir}/qq-dladdr-fix.c" \
+        ${LDFLAGS} -ldl -lpthread
+}
+
 package() {
     # Extract data from deb
     bsdtar -xf data.tar.* -C "${pkgdir}"
+
+    # Install dladdr shim (workaround for upstream 256-byte argv[0] overflow)
+    install -Dm755 "${srcdir}/libqq-dladdr-fix.so" "${pkgdir}/usr/lib/${pkgname}/libqq-dladdr-fix.so"
 
     # Install custom native Wayland + privacy sandbox launcher
     install -Dm755 "${srcdir}/qq.sh" "${pkgdir}/usr/bin/qq"
