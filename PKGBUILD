@@ -1,6 +1,6 @@
 # Maintainer: Phillip Schichtel <phillip@schich.tel>
 pkgname=bookman-cockpit
-pkgver=1.19.1
+pkgver=1.19.2
 pkgrel=1
 options=(!strip)
 pkgdesc="Bookman Cockpit"
@@ -17,7 +17,7 @@ source=("${pkgname}-${pkgver}.zip::https://go.bookman.de/Microsoft"
         "logback.xml"
         "${pkgname}.desktop"
         "${pkgname}.sh")
-sha256sums=('e652128da2763389c86edeae6f79be0ceb6c16091f0f46f5a07f2388823ed7f6'
+sha256sums=('7a5a535d79f036ba9b8c02deb9166b4d7b7c87f7808b11776fae3ab479e9cae2'
             '5a0bd9ca7d0632eec36d9f3b4980741f70e47511ee070c1da6c7c778ed058106'
             'f2a742dabb4f1ac32867c3ba152355695220e4bd4a7ba032de98e3c5d2ed3309'
             'ef6cf40ff0a46853f2d5308c884e17328a6a36009f5697d5914bfbb720cac261'
