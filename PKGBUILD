@@ -1,7 +1,7 @@
 # Maintainer: Sokpiseth Thin <sokpiseth.thin@gmail.com>
 pkgname=rustzone-bin
 _pkgname=rustzone
-pkgver=0.7.1
+pkgver=0.7.2
 pkgrel=1
 pkgdesc="Native student client for DMU LearningZone (prebuilt binary)"
 arch=('x86_64')
@@ -26,7 +26,7 @@ provides=('rustzone')
 conflicts=('rustzone')
 options=('!strip')
 source=("${_pkgname}-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-x86_64.tar.gz")
-sha256sums=('d688c45af23a08bdb6e7d2322213867f4f48f9db7751e5ad0c5a42e30520fc64')
+sha256sums=('361a1c118033c5a9cb1669cf540e6adbbf756816f0eee2f10c0977dff9e17361')
 
 package() {
   cd "${_pkgname}-${pkgver}"
