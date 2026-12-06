@@ -4,26 +4,26 @@
 
 pkgbase=scdr-bin
 pkgname=(scdr-bin scx-devbox-bin)
-pkgver=0.6.2
+pkgver=0.6.3
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/scdr'
 pkgdesc='Process scheduling and priority daemon for EEVDF and sched_ext kernels (prebuilt)'
 license=('MPL-2.0')
 options=('!strip' '!debug')
-source=('scdr-0.6.2-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scdr/releases/download/v0.6.2/scdr-0.6.2-1-x86_64.pkg.tar.zst' 'scx-devbox-0.6.2-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scdr/releases/download/v0.6.2/scx-devbox-0.6.2-1-x86_64.pkg.tar.zst')
-noextract=('scdr-0.6.2-1-x86_64.pkg.tar.zst' 'scx-devbox-0.6.2-1-x86_64.pkg.tar.zst')
-sha256sums=('ed03fe7acd82cd53f3dcb1828802c50e2d0c8663b2f644098e086495ec789caf' '6b5ae7546eac7744b6445cde3b9127372e38999964a239cc4fb8df5c930b3ef3')
+source=('scdr-0.6.3-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scdr/releases/download/v0.6.3/scdr-0.6.3-1-x86_64.pkg.tar.zst' 'scx-devbox-0.6.3-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scdr/releases/download/v0.6.3/scx-devbox-0.6.3-1-x86_64.pkg.tar.zst')
+noextract=('scdr-0.6.3-1-x86_64.pkg.tar.zst' 'scx-devbox-0.6.3-1-x86_64.pkg.tar.zst')
+sha256sums=('3175964431adfcb4c9fa7f0344fc50aa8019a0c596082c28e866005caf4edf57' '65ac02f92ff3c42e3d00bac36d510dc1a058e0c6ea7553a39226459d265ef0f8')
 
 package_scdr-bin() {
     pkgdesc='Process scheduling and priority daemon for EEVDF and sched_ext kernels (prebuilt)'
     license=('MPL-2.0')
     depends=('libgcc' 'glibc' 'dbus' 'systemd')
     optdepends=('scx-scheds: sched_ext schedulers ([sched_ext])' 'scx-tools: scx_loader, which scdr drives ([sched_ext])' 'scx-devbox: sched_ext scheduler that follows scdr profiles' 'pipewire: audio-client role (pw-dump)' 'gamemode: game role' 'power-profiles-daemon: per-power-profile roles' 'uq: the Scheduling page and bar widget in uQ' 'plasma-workspace: the SCDR panel widget in KDE Plasma' 'kquickcharts: live graphs in the Plasma panel widget' 'kcmutils: settings pages of the Plasma panel widget')
-    provides=('scdr=0.6.2')
+    provides=('scdr=0.6.3')
     conflicts=('scdr' 'uq<0.3.41')
     install='scdr-bin.install'
-    bsdtar -xpf "$srcdir/scdr-0.6.2-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
+    bsdtar -xpf "$srcdir/scdr-0.6.3-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
         --exclude .MTREE --exclude .INSTALL --exclude .CHANGELOG
     [ ! -d "$pkgdir/usr/share/licenses/scdr" ] || mv "$pkgdir/usr/share/licenses/scdr" "$pkgdir/usr/share/licenses/scdr-bin"
 }
@@ -33,10 +33,10 @@ package_scx-devbox-bin() {
     license=('GPL-2.0-only')
     depends=('glibc' 'libbpf')
     optdepends=('scdr: per-process hints (batch builds, latency slices, nice) and focus hints')
-    provides=('scx-devbox=0.6.2')
+    provides=('scx-devbox=0.6.3')
     conflicts=('scx-devbox' 'uq<0.3.41')
     install='scx-devbox-bin.install'
-    bsdtar -xpf "$srcdir/scx-devbox-0.6.2-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
+    bsdtar -xpf "$srcdir/scx-devbox-0.6.3-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
         --exclude .MTREE --exclude .INSTALL --exclude .CHANGELOG
     [ ! -d "$pkgdir/usr/share/licenses/scx-devbox" ] || mv "$pkgdir/usr/share/licenses/scx-devbox" "$pkgdir/usr/share/licenses/scx-devbox-bin"
 }
