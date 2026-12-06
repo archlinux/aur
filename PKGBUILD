@@ -34,9 +34,9 @@ prepare() {
 }
 build() {
    cd "$srcdir/dane_without_root"
-   cargo build --frozen --release --bin dane-without-root-client --features client,doh --no-default-features
-   cargo build --frozen --release --bin dane-without-root-proxy --features proxy,doh --no-default-features
-   cargo cinstall --frozen --release --lib --features doh,capi --no-default-features --destdir=./target/release/ --prefix=/usr
+   cargo build --frozen --release --bin dane-without-root-client --features client,doh,aws_lc_rs --no-default-features
+   cargo build --frozen --release --bin dane-without-root-proxy --features proxy,doh,aws_lc_rs --no-default-features
+   cargo cinstall --frozen --release --lib --features doh,capi,aws_lc_rs --no-default-features --destdir=./target/release/ --prefix=/usr
    upx --best --no-lzma --brute target/release/dane-without-root-proxy
    upx --best --no-lzma --brute target/release/dane-without-root-client
 }
@@ -46,7 +46,7 @@ check() {
     DANE_WITHOUT_ROOT_SYSTEM_VALID_DOMAIN_FILE=./implementation/valid_dane_domain.txt \
     DNSSEC_WITHOUT_ROOT_DIRECTORY=./dnssec_keys/usr/share/dnssec-keys/ \
     DANE_WITHOUT_ROOT_IS_REPLAY=1 \
-    cargo test --frozen --features capi,wrapper_rustls,wrapper_openssl,client,doh
+    cargo test --frozen --features capi,wrapper_rustls,wrapper_openssl,client,doh,aws_lc_rs
 }
 package() {
    cd "$srcdir/dane_without_root/implementation/"
