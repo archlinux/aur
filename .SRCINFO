@@ -12,7 +12,7 @@ pkgbase = rsv-ng
 	optdepends = voix: privilege escalation
 	provides = rsv-ng
 	conflicts = rsv
-	source = rsv-ng-3189e48f986d2119714c81d323a63cec54a9f1f6.tar.gz::https://gitlab.com/runit-rsv/rsv-main/-/archive/3189e48f986d2119714c81d323a63cec54a9f1f6/rsv-main-3189e48f986d2119714c81d323a63cec54a9f1f6.tar.gz
-	sha256sums = ce06d02b9bf838e6d40e01fca92eb8143ff8d8d3e55146f26e836b372930fd0d
+	source = rsv-ng-355c4f268f8277903c1b6407a7e8ede6d0b119fa.tar.gz::https://gitlab.com/runit-rsv/rsv-main/-/archive/355c4f268f8277903c1b6407a7e8ede6d0b119fa/rsv-main-355c4f268f8277903c1b6407a7e8ede6d0b119fa.tar.gz
+	sha256sums = e4ab710a90a1e858a7ade8d2b194d326c4f905e627c9bda3589b09babd1155db
 
 pkgname = rsv-ng
