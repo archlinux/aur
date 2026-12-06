@@ -1,6 +1,6 @@
 pkgbase = hyperbox-bin
-	pkgdesc = Open-source mail, calendar and booking for Linux
-	pkgver = 0.1.21
+	pkgdesc = Hyper fast email client for the modern human, written in Rust
+	pkgver = 0.1.22
 	pkgrel = 1
 	url = https://hyperbox.email
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = hyperbox-bin
 	conflicts = hyperbox
 	options = !debug
 	options = !strip
-	source_x86_64 = https://github.com/daedlock/hyperbox/releases/download/v0.1.21/hyperbox-0.1.21-x86_64.tar.gz
-	sha256sums_x86_64 = 5d0c363edbb38db8670b4ef2d262d8087979c3104b05c451020e083d0a9a4ba1
+	source_x86_64 = https://github.com/daedlock/hyperbox/releases/download/v0.1.22/hyperbox-0.1.22-x86_64.tar.gz
+	sha256sums_x86_64 = bcfd5f3ed98c82e7414dc7704a91c7c3aa5ea7bd5b925d752169c4d35fa3937b
 
 pkgname = hyperbox-bin
