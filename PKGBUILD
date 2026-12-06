@@ -1,7 +1,7 @@
 # Maintainer: lightjunction
 # SPDX-License-Identifier: 0BSD
 pkgname=p2mcp
-pkgver=0.1.14
+pkgver=0.1.16
 pkgrel=1
 pkgdesc='Bridge AI harness API requests to an MCP client'
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ checkdepends=('python')
 optdepends=('systemd: background user service')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('703fa76cdba8e8e151be9e0e31eaa716cd744f0e399cc7e07a223f425d41a8f6')
+sha256sums=('89d85eaad29ff63fb846097b799bb2f583a021c57db6c0f99291131b8c617ea9')
 
 prepare() {
   cd "$pkgname-$pkgver"
