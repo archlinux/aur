@@ -1,0 +1,6 @@
+/noctalia-desktop/
+/pkg/
+/src/
+*.pkg.tar*
+*.src.tar*
+*.log
