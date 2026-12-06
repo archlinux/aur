@@ -1,0 +1,17 @@
+pkgbase = themelet
+	pkgdesc = The look of a river + rivermonad desktop in a window: accent colour, shadows, and the effects of river-fx
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/prietus/themelet
+	arch = any
+	license = BSD-3-Clause
+	depends = python
+	depends = python-gobject
+	depends = gtk4
+	depends = rivermonad>=0.9.0
+	optdepends = river-fx: rounded corners, blur, glow and glass
+	optdepends = rivermonad-dotfiles: the `theme` script that changes the accent colour
+	source = themelet-0.1.0.tar.gz::https://github.com/prietus/themelet/archive/v0.1.0.tar.gz
+	sha256sums = 530e3c13638fd5fbadd731c401a7596ced848adc1bf3f162e76330a9d230f191
+
+pkgname = themelet
