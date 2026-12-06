@@ -1,6 +1,6 @@
 pkgbase = transmissiontui
 	pkgdesc = Terminal UI for a (remote) Transmission daemon
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://gitlab.com/bullbytes/transmissiontui
 	arch = any
@@ -11,11 +11,11 @@ pkgbase = transmissiontui
 	optdepends = geoip-database: country data for geoip
 	optdepends = geoip-database-extra: city and ISP data for geoip
 	optdepends = openssh: peer history recorded on another machine
-	source = transmissiontui-0.1.0::https://gitlab.com/bullbytes/transmissiontui/-/raw/v0.1.0/transmissiontui
-	source = transmissiontui-0.1.0.1::https://gitlab.com/bullbytes/transmissiontui/-/raw/v0.1.0/man/transmissiontui.1
-	source = LICENSE-0.1.0::https://gitlab.com/bullbytes/transmissiontui/-/raw/v0.1.0/LICENSE
-	b2sums = 93953019617b8ff770b20be02c35fb2122f5b9013ee586006089cd2ccfda5df1a98f6da2d20cea66f0290f1322c8907be165f7d87f607647e9bbbbd1d38ac2a4
-	b2sums = 263070910c219fc0b6da0faa6bd7e5d68e2200c0e19b741e90795a3a6146c7a31cbde5802c26e46a3cb9b7de67b45f8942c92ad028748e48a457ff727f72f582
+	source = transmissiontui-0.1.1::https://gitlab.com/bullbytes/transmissiontui/-/raw/v0.1.1/transmissiontui
+	source = transmissiontui-0.1.1.1::https://gitlab.com/bullbytes/transmissiontui/-/raw/v0.1.1/man/transmissiontui.1
+	source = LICENSE-0.1.1::https://gitlab.com/bullbytes/transmissiontui/-/raw/v0.1.1/LICENSE
+	b2sums = d7b26cebb49207b44667a6881a61a2cd273ab3cbd961d6c860c2ba25cdc4ef1568ca87d89b7ad04c7a78c440f20fb56342b42958caedcb7c1c33f100c38842ce
+	b2sums = 5f5d3b79199277fea22d6e20a64416c84452462a93fabbcaeb626d3b01192b8ba2f9234b10087008a679304e8eb97e4ae5df0bfe28b18cd0e79393656c13c2ce
 	b2sums = b6829320f725e3e45c4807ef5deb4738a691fb3ab146d8531b81fdbccd8376a826c8ec76165985cdf37d534f68e395652c96841ba7636c4bd34c49b7c7b3a9ec
 
 pkgname = transmissiontui

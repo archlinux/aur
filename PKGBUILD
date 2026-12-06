@@ -1,12 +1,15 @@
 # Maintainer: Matthias Braun <me@matthiasbraun.eu>
 #
 # The optional peer-history recorder, for the machine running Transmission,
-# is the separate package transmissiontui-recorder. (Not a split package:
-# some AUR helpers, e.g. aura, install every package a PKGBUILD builds.)
-# namcap's "may not be needed" warning for transmission-cli is a false
-# positive: the script runs transmission-remote, which namcap can't see.
+# is the separate package transmissiontui-recorder. It isn't built from this
+# PKGBUILD as a split package because some AUR helpers, e.g. aura, install
+# every package a PKGBUILD builds.
+#
+# namcap warns that transmission-cli may not be needed. It is: the script
+# runs transmission-remote, but namcap only sees libraries that binaries
+# link against.
 pkgname=transmissiontui
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Terminal UI for a (remote) Transmission daemon"
 arch=(any)
@@ -27,8 +30,8 @@ source=(
     "transmissiontui-${pkgver}.1::${_raw}/man/transmissiontui.1"
     "LICENSE-${pkgver}::${_raw}/LICENSE"
 )
-b2sums=('93953019617b8ff770b20be02c35fb2122f5b9013ee586006089cd2ccfda5df1a98f6da2d20cea66f0290f1322c8907be165f7d87f607647e9bbbbd1d38ac2a4'
-        '263070910c219fc0b6da0faa6bd7e5d68e2200c0e19b741e90795a3a6146c7a31cbde5802c26e46a3cb9b7de67b45f8942c92ad028748e48a457ff727f72f582'
+b2sums=('d7b26cebb49207b44667a6881a61a2cd273ab3cbd961d6c860c2ba25cdc4ef1568ca87d89b7ad04c7a78c440f20fb56342b42958caedcb7c1c33f100c38842ce'
+        '5f5d3b79199277fea22d6e20a64416c84452462a93fabbcaeb626d3b01192b8ba2f9234b10087008a679304e8eb97e4ae5df0bfe28b18cd0e79393656c13c2ce'
         'b6829320f725e3e45c4807ef5deb4738a691fb3ab146d8531b81fdbccd8376a826c8ec76165985cdf37d534f68e395652c96841ba7636c4bd34c49b7c7b3a9ec')
 
 package() {
