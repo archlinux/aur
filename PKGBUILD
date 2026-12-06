@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=projectatlas-bin
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="Repository map for AI coding agents that saves tokens"
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/projectatlas-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('745db48c00d5dbac2d245284219610582293e9d048949f608a3b4988228b7266')
+sha256sums_x86_64=('dd1d502dff0bbe0f0cb22e5f1fdbc6884e5e133b463f189d0b0f52e6980d3c99')
 
 package() {
   install -Dm755 "projectatlas/projectatlas" "${pkgdir}/usr/bin/projectatlas"
