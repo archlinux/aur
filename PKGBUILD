@@ -5,7 +5,7 @@ pkgbase=python-glymur
 _pyname=${pkgbase#python-}
 #_pyname=Glymur
 pkgname=('python-glymur' 'python-glymur-doc')
-pkgver=0.14.8
+pkgver=0.15.0.post2
 #_pkgver=0.14.0post2
 #_commit="d0134123978678d33573d53a144ce1634e770e10"
 pkgrel=1
@@ -19,11 +19,10 @@ makedepends=('python-setuptools-scm>=8.0'
              'python-numpydoc'
              'python-sphinx_rtd_theme'
              'python-lxml'
-             'python-pillow'
-         )
+             'python-pillow')
 checkdepends=('python-pytest'
 #             'python-pytest-xdist'
-#             'openjpeg2'   # <- pillow <- skimage
+#             'openjpeg2'       # <- pillow <- skimage
               'python-scikit-image'
               'python-gdal')    # np <- skimage, lxml pillow already in makedepends
 #              'python-imagecodecs')
@@ -45,7 +44,7 @@ source=("https://files.pythonhosted.org/packages/source/${_pyname::1}/${_pyname}
 #       "https://raw.githubusercontent.com/quintusdias/glymur/master/docs/source/whatsnew/0.10.rst"
 #       "https://raw.githubusercontent.com/quintusdias/glymur/master/docs/source/whatsnew/0.11.rst"
 #       "https://raw.githubusercontent.com/quintusdias/glymur/master/docs/source/whatsnew/0.12.rst")
-md5sums=('f35c95b164d6590b6be3d33a7032f336')
+md5sums=('104d673a9a520fd12ce1cf720d622d71')
 #        'SKIP'
 #        'SKIP'
 #        'SKIP'

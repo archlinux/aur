@@ -1,6 +1,6 @@
 pkgbase = python-glymur
 	pkgdesc = Tools for accessing JPEG2000 files
-	pkgver = 0.14.8
+	pkgver = 0.15.0.post2
 	pkgrel = 1
 	url = https://glymur.readthedocs.org
 	arch = any
@@ -15,8 +15,8 @@ pkgbase = python-glymur
 	makedepends = python-sphinx_rtd_theme
 	makedepends = python-lxml
 	makedepends = python-pillow
-	source = https://files.pythonhosted.org/packages/source/g/glymur/glymur-0.14.8.tar.gz
-	md5sums = f35c95b164d6590b6be3d33a7032f336
+	source = https://files.pythonhosted.org/packages/source/g/glymur/glymur-0.15.0.post2.tar.gz
+	md5sums = 104d673a9a520fd12ce1cf720d622d71
 
 pkgname = python-glymur
 	depends = python-numpy
