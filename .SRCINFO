@@ -1,6 +1,6 @@
 pkgbase = ai-rulez-bin
 	pkgdesc = Author, generate and validate AI agent rules, skills and MCP configuration across coding assistants
-	pkgver = 5.16.0
+	pkgver = 5.18.0
 	pkgrel = 1
 	url = https://github.com/Goldziher/ai-rulez
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = ai-rulez-bin
 	provides = ai-rulez
 	conflicts = ai-rulez
 	options = !debug
-	source_x86_64 = ai-rulez-bin-5.16.0-x86_64.tar.gz::https://github.com/Goldziher/ai-rulez/releases/download/v5.16.0/ai-rulez_5.16.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 514f483e5a50c75ba9705361236c8e5e979a0f51be2a8dfb5bb49ef22bb5d68d
-	source_aarch64 = ai-rulez-bin-5.16.0-aarch64.tar.gz::https://github.com/Goldziher/ai-rulez/releases/download/v5.16.0/ai-rulez_5.16.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = f0792ef944e6274493a958f69baa14213a2c6060b140a3d62a26e8ff31de08b2
+	source_x86_64 = ai-rulez-bin-5.18.0-x86_64.tar.gz::https://github.com/Goldziher/ai-rulez/releases/download/v5.18.0/ai-rulez_5.18.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 16de3a30af9733f122e6363fa8424a8cef89e0e6b576bd4faedf1d571cbfff3c
+	source_aarch64 = ai-rulez-bin-5.18.0-aarch64.tar.gz::https://github.com/Goldziher/ai-rulez/releases/download/v5.18.0/ai-rulez_5.18.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 7d36cf6a8b56bd031b6cb2161a271bdf6fbd4fa872d859b8101569dd7702f419
 
 pkgname = ai-rulez-bin
