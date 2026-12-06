@@ -1,7 +1,7 @@
 pkgbase = sccache-jetm
 	pkgdesc = Shared compilation cache - build with distributed-compile fixes
 	pkgver = 0.21.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/mozilla/sccache
 	arch = x86_64
 	license = Apache-2.0

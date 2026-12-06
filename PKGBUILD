@@ -37,7 +37,7 @@ pkgname=sccache-jetm
 _upstream=sccache
 _target=x86_64-unknown-linux-gnu
 pkgver=0.21.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Shared compilation cache - build with distributed-compile fixes'
 arch=(x86_64)
 url=https://github.com/mozilla/sccache
@@ -75,6 +75,11 @@ prepare() {
   cd "$_upstream-$pkgver"
   local p
   for p in "${_patches[@]}"; do
+    # makepkg re-extracts the tarball over an existing src/ without clearing it,
+    # so a file a previous run's patch created is still there and patch refuses
+    # to create it again, failing prepare(). Remove what this patch creates first.
+    awk '/^--- \/dev\/null/ { getline; sub(/^\+\+\+ b\//, ""); print }' "$srcdir/$p" |
+      xargs -r rm -f --
     msg2 "applying $p"
     patch -Np1 -i "$srcdir/$p"
   done
