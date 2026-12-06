@@ -6,7 +6,7 @@
 # Contributor: Matheus <matheusgwdl@protonmail.com>
 
 pkgname="dprint-plugin-json"
-pkgver="0.28.1"
+pkgver="0.28.2"
 pkgrel="1"
 pkgdesc="JSON code formatting plugin for dprint."
 arch=("any")
@@ -15,7 +15,7 @@ license=("MIT")
 depends=("dprint")
 makedepends=("rust" "rust-wasm")
 source=("${pkgname}-v${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha512sums=("151ce20bc245ffd150a3f83d5e375c4cb7b7d0ff320254b6a805aba68f7c0ff7e8a3c768ddade1589c6259647814f9b338b078b8befaa90d46e58aa9d08e4d01")
+sha512sums=("c780b16ac2c4a87fffbea1b39f55fa2b8da6903430de7cc63169b461f2c5c7a7765dc0cb1a43ffb3647984c49a69331b1cd5308d99638abb568c2fffbd98a131")
 
 prepare()
 {

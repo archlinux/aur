@@ -1,6 +1,6 @@
 pkgbase = dprint-plugin-json
 	pkgdesc = JSON code formatting plugin for dprint.
-	pkgver = 0.28.1
+	pkgver = 0.28.2
 	pkgrel = 1
 	url = https://github.com/dprint/dprint-plugin-json
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = dprint-plugin-json
 	makedepends = rust
 	makedepends = rust-wasm
 	depends = dprint
-	source = dprint-plugin-json-v0.28.1.tar.gz::https://github.com/dprint/dprint-plugin-json/archive/refs/tags/0.28.1.tar.gz
-	sha512sums = 151ce20bc245ffd150a3f83d5e375c4cb7b7d0ff320254b6a805aba68f7c0ff7e8a3c768ddade1589c6259647814f9b338b078b8befaa90d46e58aa9d08e4d01
+	source = dprint-plugin-json-v0.28.2.tar.gz::https://github.com/dprint/dprint-plugin-json/archive/refs/tags/0.28.2.tar.gz
+	sha512sums = c780b16ac2c4a87fffbea1b39f55fa2b8da6903430de7cc63169b461f2c5c7a7765dc0cb1a43ffb3647984c49a69331b1cd5308d99638abb568c2fffbd98a131
 
 pkgname = dprint-plugin-json
