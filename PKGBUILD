@@ -13,24 +13,28 @@ options=('!strip' '!debug')
 source=('twilight-alpha-v0.7.1-linux-gcc-x86_64.tar.zst::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/releases/download/alpha-v0.7.1/twilight-alpha-v0.7.1-linux-gcc-x86_64.tar.zst'
         'logo.png::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/blob/main/crates/twilight-ui/ui/public/logo.png?raw=true')
 sha256sums=('48ab0b74c24ea481188a2d36081e12ab2cb289a84e2f7f4325b68e7329eab494'
-            'SKIP')
+            '4be2d2796ba5d85713db617bd22a9330ad76b0ee40a66bb06395c4615a3fdc5a')
 
 package() {
-  cd "$srcdir" || return 1
+  cd "${srcdir}" || return 1
   tar -xf 'twilight-alpha-v0.7.1-linux-gcc-x86_64.tar.zst'
   local bin
-  bin="$(find "$srcdir" -maxdepth 4 -type f -name 'twilight' -perm -u+x -print -quit)"
+  bin="$(find "${srcdir}" -maxdepth 4 -type f -name 'twilight' -perm -u+x -print -quit)"
   if [ -z "$bin" ]; then
-    bin="$(find "$srcdir" -maxdepth 4 -type f -name 'twilight' -print -quit)"
+    bin="$(find "${srcdir}" -maxdepth 4 -type f -name 'twilight' -print -quit)"
   fi
   [ -n "$bin" ] || { echo "twilight binary not found" >&2; return 1; }
-  install -Dm755 "$bin" "$pkgdir/usr/bin/twilight"
+  install -Dm755 "$bin" "${pkgdir}/usr/bin/twilight"
   local ui
-  ui="$(find "$srcdir" -maxdepth 4 -type f -name 'twilight-ui' -perm -u+x -print -quit)"
-  if [ -n "$ui" ]; then install -Dm755 "$ui" "$pkgdir/usr/bin/twilight-ui"; fi
-  install -Dm644 "/logo.png" "/usr/share/icons/hicolor/512x512/apps/twilightmc.png"
-  install -dm755 "/usr/share/applications"
-  cat > "/usr/share/applications/twilightmc.desktop" <<'DESKTOP'
+  ui="$(find "${srcdir}" -maxdepth 4 -type f -name 'twilight-ui' -perm -u+x -print -quit)"
+  if [ -n "$ui" ]; then install -Dm755 "$ui" "${pkgdir}/usr/bin/twilight-ui"; fi
+
+  # application icon from the bundled logo (real source path, into pkgdir)
+  install -Dm644 "${srcdir}/logo.png" "${pkgdir}/usr/share/icons/hicolor/512x512/apps/twilightmc.png"
+  install -Dm644 "${srcdir}/logo.png" "${pkgdir}/usr/share/pixmaps/twilightmc.png"
+
+  install -dm755 "${pkgdir}/usr/share/applications"
+  cat > "${pkgdir}/usr/share/applications/twilightmc.desktop" <<'DESKTOP'
 [Desktop Entry]
 Type=Application
 Name=TwilightMC
@@ -45,11 +49,11 @@ StartupNotify=true
 StartupWMClass=twilight-ui
 Keywords=Minecraft;Launcher;Mods;
 DESKTOP
-  chmod 644 "/usr/share/applications/twilightmc.desktop"
-  install -Dm644 "$srcdir/logo.png" "$pkgdir/usr/share/pixmaps/twilightmc.png"
+  chmod 644 "${pkgdir}/usr/share/applications/twilightmc.desktop"
+
   local readme lic
-  readme="$(find "$srcdir" -maxdepth 4 -type f -name 'README.md' -print -quit)"
-  lic="$(find "$srcdir" -maxdepth 4 -type f -name 'LICENSE.md' -print -quit)"
-  if [ -n "$readme" ]; then install -Dm644 "$readme" "$pkgdir/usr/share/doc/twilightmc-bolide-bin/README.md"; fi
-  if [ -n "$lic" ]; then install -Dm644 "$lic" "$pkgdir/usr/share/licenses/twilightmc-bolide-bin/LICENSE.md"; fi
+  readme="$(find "${srcdir}" -maxdepth 4 -type f -name 'README.md' -print -quit)"
+  lic="$(find "${srcdir}" -maxdepth 4 -type f -name 'LICENSE.md' -print -quit)"
+  if [ -n "$readme" ]; then install -Dm644 "$readme" "${pkgdir}/usr/share/doc/${pkgname}/README.md"; fi
+  if [ -n "$lic" ]; then install -Dm644 "$lic" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.md"; fi
 }
