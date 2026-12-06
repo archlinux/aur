@@ -1,6 +1,6 @@
 pkgname=chip-tool
-pkgver=1.4.2.0
-pkgrel=3
+pkgver=1.6.1.0
+pkgrel=1
 pkgdesc="Matter CLI tool (chip-tool) from Project CHIP"
 arch=('x86_64' 'aarch64')
 url="https://github.com/project-chip/connectedhomeip"
