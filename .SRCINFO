@@ -1,0 +1,23 @@
+pkgbase = hypriv-git
+	pkgdesc = An image viewer written in hyprtoolkit
+	pkgver = 0.0.1
+	pkgrel = 1
+	url = https://github.com/hyprwm/hypriv
+	arch = x86_64
+	arch = aarch64
+	license = BSD-3-Clause
+	makedepends = cmake
+	makedepends = git
+	makedepends = ninja
+	depends = exiv2
+	depends = hyprtoolkit-git
+	depends = hyprutils-git
+	depends = libdrm
+	depends = libxkbcommon
+	depends = pixman
+	provides = hypriv=0.0.1
+	conflicts = hypriv
+	source = hypriv::git+https://github.com/hyprwm/hypriv.git
+	sha256sums = SKIP
+
+pkgname = hypriv-git
