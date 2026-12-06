@@ -3,7 +3,7 @@
 
 pkgname=sabaki-electron
 _pkgname=sabaki
-pkgver=0.60.0
+pkgver=0.60.3
 pkgrel=1
 pkgdesc='An elegant SGF editor for the game of Go'
 arch=('any')
@@ -15,7 +15,7 @@ install=${_pkgname}.install
 source=("https://github.com/SabakiHQ/Sabaki/archive/v${pkgver}.tar.gz"
         "${_pkgname}.desktop"
         'sabaki.xml')
-md5sums=('f7901d6150302434fbb2f6c0d77f2837'
+md5sums=('37778962ce7a15476f2296abda27eccb'
          '7b6a953fe14a27d3e6e96d287db95f34'
          'efbd547e892c7781a5ece702d389dd9e')
 
