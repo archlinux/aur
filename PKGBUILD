@@ -3,7 +3,7 @@
 _pkgname=KeepKey-Vault
 _upkgname=keepkey-vault
 pkgname=keepkey-vault-appimage
-pkgver=1.7.4
+pkgver=1.7.6
 pkgrel=1
 pkgdesc="Desktop companion app for the KeepKey hardware wallet."
 arch=('x86_64')
@@ -15,7 +15,7 @@ noextract=("$_pkgname-$pkgver.AppImage")
 options=('!strip')
 
 source=("https://github.com/keepkey/$_upkgname/releases/download/v$pkgver/$_pkgname-$arch.AppImage")
-sha256sums=('97eade113e97b4b8daaf53b1ea1be8022affc1ef5c7e162328254633359033fb')
+sha256sums=('f3939925729b56e27312d29d6f74ececd83c2fd1b74d7382e9ea4bb7d1064bfe')
 
 prepare() {
     cd "${srcdir}"
