@@ -1,7 +1,7 @@
 # Maintainer: Chris Mounce <christophermounce@gmail.com>
 
 pkgname=decker
-pkgver=1.72
+pkgver=1.73
 pkgrel=1
 pkgdesc="Multimedia platform for creating interactive documents"
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('MIT')
 makedepends=('xxd')
 depends=('glibc' 'hicolor-icon-theme' 'sdl2' 'sdl2_image')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/JohnEarnest/Decker/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('77e937d684943d605a0c3b209ed0ac323e22056233d8f9523bd4cad098994877')
+sha256sums=('5d5792f61fa5783133d9893e353c02ee40c345bb8e16a4b43e0a80886f924c01')
 
 build() {
     cd "$srcdir/Decker-$pkgver"
