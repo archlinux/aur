@@ -1,12 +1,21 @@
 pkgbase = unreal-tournament-data-steam
 	pkgdesc = Unreal Tournament 99 (GOTY) data from Steam
-	pkgver = 436
-	pkgrel = 3
-	url = https://store.steampowered.com/app/13240/Unreal_Tournament_GOTY/
+	pkgver = 436.b252076
+	pkgrel = 5
+	url = https://store.steampowered.com/app/13240/Unreal_Tournament_Game_of_the_Year_Edition/
 	arch = any
-	license = custom
+	license = LicenseRef-Proprietary
 	makedepends = steamcmd
+	makedepends = python
+	optdepends = unreal-tournament-bin: native binaries to play the game
 	provides = unreal-tournament-data
 	conflicts = unreal-tournament-data
+	options = !strip
+	options = !debug
+	options = emptydirs
+	source = build.sh
+	source = README.md
+	sha256sums = 2f0688522b687fbfe396dde742cd9cd7075d76726faf4985f6e2126f6faf0cc0
+	sha256sums = 06f76ba34886b6b1ab05b830a20ad82ce94337f9a15cd7a17a6ffa2bdbfa53e3
 
 pkgname = unreal-tournament-data-steam
