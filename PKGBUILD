@@ -4,11 +4,15 @@
 #_tag=auth-v4.4.17
 #_commit=d834d6228570a11ca0a501cbdf396e16827f7ebd
 
-#_tag=auth-v.4.4.23
+#_tag=auth-v4.4.23
 #_commit=49e52034e3b5d9fba39b451253b67b9bf3e6a56c
 
-#_tag=auth-v.4.4.27
-_commit=f8a52e5499684c83968f5a63952050758734d0b8
+#_tag=auth-v4.4.27
+#_commit=f8a52e5499684c83968f5a63952050758734d0b8
+
+#_commit=tags/auth-v4.4.28-beta
+# latest commit at main branch
+_commit=main
 
 # https://github.com/ente/ente/blob/main/.github/actions/setup-flutter/action.yml
 # https://raw.githubusercontent.com/ente/ente/refs/heads/main/.github/actions/setup-flutter/action.yml
@@ -23,8 +27,8 @@ _jdk_ver=17
 _pkgname=enteauth
 _app_id=io.ente.auth
 pkgname=ente-auth-git
-pkgver=4.4.27.r0.gf8a52e5
-pkgrel=2
+pkgver=4.4.28.beta.r29.gbfdc3fb
+pkgrel=1
 pkgdesc="Ente two-factor authenticator."
 arch=('x86_64')
 url="https://github.com/ente/ente/tree/main/auth"
@@ -32,15 +36,11 @@ license=('AGPL-3.0-only')
 depends=('at-spi2-core' 'gcc-libs' 'glib2' 'glibc' 'gtk3' 'hicolor-icon-theme' 'libayatana-appindicator' 'libsecret' 'pango' 'libepoxy' 'curl' 'fontconfig')
 makedepends=('patchelf' 'clang' 'git' 'cmake' 'ninja' "jdk${_jdk_ver}-openjdk" 'rustup')
 options=('!strip' '!emptydirs')
-[[ -z $_commit  ]] && source=("git+https://github.com/ente/ente.git") || source=("git+https://github.com/ente/ente.git#commit=${_commit}")
-#source+=(
-#        "fix-flutter.patch"
-#)
-
+#[[ -z $_commit  ]] && source=("git+https://github.com/ente/ente.git") || 
+source=("git+https://github.com/ente/ente.git#commit=${_commit}")
+#source+=("fix-flutter.patch")
 source_x86_64=("https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${_FLUTTER_VERSION}-stable.tar.xz")
-sha512sums=('SKIP'
-#            '263650c7b3e392b3910da5880f959ea41a3a0e32dd582b312991944669a770c20bd429cc1cecdab4db6ad1469ec4280125fb6662261e922ce995c0acc060b373'
-)
+sha512sums=('SKIP')
 sha512sums_x86_64=('ac970011bd3625eaee823784b34e997a4d4c6f108ec0a0e913545fa7dae173c03e529d7f2ff0b04030fcf0de94f0a0f3d3552804abfb8581eb949531da0f1a03')
 provides=('ente-auth')
 conflicts=('ente-auth')
