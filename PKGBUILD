@@ -1,7 +1,7 @@
 # Maintainer: robertfoster
 
 pkgname=kodi-addon-rivulet
-pkgver=0.49.1 # renovate: datasource=github-releases depName=rivulet-kodi/plugin.video.rivulet
+pkgver=0.49.2 # renovate: datasource=github-releases depName=rivulet-kodi/plugin.video.rivulet
 pkgrel=1
 pkgdesc='Kodi video add-on reimplementing the Stremio client experience: catalogs, add-on management, stream resolution and playback'
 _addonid=plugin.video.rivulet
@@ -14,7 +14,7 @@ optdepends=(
 )
 options=('!strip')
 source=("${_addonid}-${pkgver}.zip::${url}/releases/download/v${pkgver}/${_addonid}-${pkgver}.zip")
-sha256sums=('03e29063e7464cc03f30fcb42d80a8a8ca2de4ea9e363afd955e2d74c5c3d098')
+sha256sums=('bdf3e127429ce29aa460beddbef0b2433b0e85c60a17680b08b357cdc3333a0c')
 
 package() {
   install -dm755 "${pkgdir}/usr/share/kodi/addons"
