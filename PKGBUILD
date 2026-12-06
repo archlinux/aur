@@ -1,5 +1,5 @@
 # Maintainer: Peter blackman <peter at pblackman dot plus dot com>
-# 04-Oct-2026
+# 06-Dec-2026
 #
 
 pkgname=cevomapgen
@@ -7,7 +7,7 @@ pkgver=44
 pkgrel=1
 pkgdesc="External Random Map Generator for C-evo"
 arch=('x86_64' 'aarch64')
-url="https://git.code.sf.net/p/$pkgname/code"
+url="https://sourceforge.net/projects/$pkgname"
 license=('GPL-3.0-or-later')
 depends=('qt6pas' 'glibc' 'libx11' 'hicolor-icon-theme')
 makedepends=('fpc' 'lazarus-qt6')
