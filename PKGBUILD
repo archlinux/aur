@@ -12,7 +12,7 @@ license=('MPL-2.0')
 depends=('gcc-libs' 'glibc')
 options=(!strip !debug)
 source=("$url/releases/download/v$pkgver/${_pkgname}_${pkgver}-${_debrev}_amd64.deb")
-sha256sums=('3c575d43297cbc39a19cad8057f0f57768699946bffdd396259692c8badc3614')
+sha256sums=('7899b4b9dd622a4b0c832e3a530990a69ea1dc02e89a8dec5d5bf7b3d8aa6db2')
 
 build() {
   mkdir -p "$srcdir/deb/data"
