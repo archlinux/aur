@@ -10,7 +10,10 @@ pkgbase = electrs
 	makedepends = clang
 	makedepends = cmake
 	makedepends = rust
-	depends = gcc-libs
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	source = git+https://github.com/romanz/electrs.git#tag=v0.11.0
 	source = electrs.service
 	source = electrs.sysusers

@@ -5,8 +5,18 @@ pkgdesc="An efficient re-implementation of Electrum Server in Rust"
 arch=(aarch64 x86_64)
 url="https://github.com/romanz/electrs"
 license=('MIT')
-depends=('gcc-libs')
-makedepends=('git' 'clang' 'cmake' 'rust')
+depends=(
+  'glibc'
+  'libgcc'
+  'libstdc++'
+)
+makedepends=(
+  'git'
+  'clang'
+  'cmake'
+  'rust'
+  'cargo'
+)
 source=("git+https://github.com/romanz/electrs.git#tag=v$pkgver"
         "electrs.service"
         "electrs.sysusers"
