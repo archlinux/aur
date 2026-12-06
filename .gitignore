@@ -1,0 +1,6 @@
+# makepkg 的工作目录与产物
+src/
+pkg/
+*.pkg.tar*
+# makepkg 下载的源码归档
+*.tar.gz
