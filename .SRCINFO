@@ -1,6 +1,6 @@
 pkgbase = critique
 	pkgdesc = A beautiful terminal UI for reviewing git diffs with syntax highlighting
-	pkgver = 0.4.0
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/remorses/critique
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = critique
 	depends = git
 	options = !strip
 	options = !debug
-	source = critique-0.4.0.tar.gz::https://github.com/remorses/critique/archive/refs/tags/critique@0.4.0.tar.gz
-	sha256sums = ef297160eabb2bf1d5f62a31cba15f710ae090a356351f14eb70b969b74cee2a
+	source = critique-0.5.0.tar.gz::https://github.com/remorses/critique/archive/refs/tags/critique@0.5.0.tar.gz
+	sha256sums = 6c3111d02a1818102ecc766057749221f2695ae7c712059d950b631f045ab34e
 
 pkgname = critique

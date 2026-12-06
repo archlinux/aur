@@ -1,7 +1,7 @@
 # Maintainer: roehistat <mail at iyxeyl.me>
 
 pkgname=critique
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="A beautiful terminal UI for reviewing git diffs with syntax highlighting"
 arch=(x86_64)
@@ -13,7 +13,7 @@ options=('!strip' '!debug')
 _src="${pkgname}-${pkgname}-${pkgver}"
 
 source=("$pkgname-$pkgver.tar.gz::https://github.com/remorses/critique/archive/refs/tags/$pkgname@$pkgver.tar.gz")
-sha256sums=('ef297160eabb2bf1d5f62a31cba15f710ae090a356351f14eb70b969b74cee2a')
+sha256sums=('6c3111d02a1818102ecc766057749221f2695ae7c712059d950b631f045ab34e')
 
 prepare() {
   cd "$srcdir/$_src"
