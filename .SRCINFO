@@ -1,6 +1,6 @@
 pkgbase = context7-mcp
 	pkgdesc = MCP server providing up-to-date library documentation for LLMs and AI code editors
-	pkgver = 4.9.4
+	pkgver = 4.9.6
 	pkgrel = 1
 	url = https://context7.com
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = context7-mcp
 	makedepends = npm
 	depends = nodejs
 	options = !debug
-	source = context7-mcp-4.9.4.tgz::https://registry.npmjs.org/@upstash/context7-mcp/-/context7-mcp-4.9.4.tgz
-	sha256sums = 6de32f5f631b17b687f7efde86e25ef0cd06493dafbb5d7ee244eca9134232df
+	source = context7-mcp-4.9.6.tgz::https://registry.npmjs.org/@upstash/context7-mcp/-/context7-mcp-4.9.6.tgz
+	sha256sums = c4fa67a0afc30967c0a703e81da69e756855b4e91c3e4a3c67d58b18e315b54d
 
 pkgname = context7-mcp
