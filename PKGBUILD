@@ -2,7 +2,7 @@
 
 pkgbase=rivermonad
 pkgname=('rivermonad' 'rivermonad-dotfiles')
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc='xmonad-style tiling window manager for the river Wayland compositor'
 url='https://github.com/prietus/rivermonad'
@@ -17,7 +17,7 @@ optdepends=('foot: the default terminal'
             'river-fx: river with rounded corners, translucency, blur, shadows and fades (replaces river)'
             'libnotify: notifications when the configuration fails to compile')
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('245aa51ab63b22f11f68cfdd4160dd8be2daa9f6dc71e77972e45a4903817357')
+sha256sums=('d457de8a20e97d0dbefca0c18bf49afdcf82c6f2f5d3ff2426432335e11f65a4')
 
 build() {
   cd $pkgbase-$pkgver
@@ -79,6 +79,7 @@ package_rivermonad-dotfiles() {
            'spacelet'                                              # overview of the workspaces, Super+A
            'docklet'                                               # the dock, at the left edge
            'rivernify'                                             # notifications and their centre
+           'themelet'                                              # accent colour and look, Super+Ctrl+T
            'polkit-gnome'                                          # password prompts for admin actions
            'cliphist'                                              # clipboard history (Super+C)
            'gammastep' 'geoclue'                                   # night light, located by GeoClue
