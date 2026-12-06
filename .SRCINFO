@@ -1,0 +1,18 @@
+pkgbase = rust-blender-mcp
+	pkgdesc = MCP server for Blender, with 26 typed tools over a native in-Blender bridge
+	pkgver = 0.2.3
+	pkgrel = 1
+	url = https://github.com/EL4CTEO/rust-blender-mcp
+	install = rust-blender-mcp.install
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = rust
+	depends = libgcc
+	optdepends = blender: Blender 4.2 or newer, which hosts the bridge
+	conflicts = rust-blender-mcp-bin
+	options = !lto
+	source = rust-blender-mcp-0.2.3.tar.gz::https://github.com/EL4CTEO/rust-blender-mcp/archive/refs/tags/v0.2.3.tar.gz
+	sha256sums = 360016f5973496e884e426a88157284ba37c5f2065fc453ebf5612dc086835ed
+
+pkgname = rust-blender-mcp
