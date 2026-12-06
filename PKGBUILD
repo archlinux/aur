@@ -8,7 +8,7 @@
 readonly _pkgname="NBXplorer"
 
 pkgname="nbxplorer"
-pkgver="2.6.23"
+pkgver="2.6.24"
 pkgrel="1"
 pkgdesc="A minimalist UTXO tracker for HD wallets."
 arch=("x86_64")
@@ -17,7 +17,7 @@ license=("MIT")
 depends=("aspnet-runtime" "aspnet-targeting-pack" "bash" "bitcoin-daemon" "dotnet-sdk" "postgresql")
 source=("${pkgname}-v${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
     "${pkgname}.sh")
-sha512sums=("767bf0afcf84f81d7ab3a8ce9f315a195530272ec7bda1136a61040068e7769b622f000568bef57d63a43390464347e5d399c104fd5b17a72459337a4034b19a"
+sha512sums=("6024c8d228822d16ef7c16afcad9cca1c60a55314d7a3acb4fc6f90683c0243d301db9f20b7ecdbf6c3d656740776ccf32a855b78c5c207b116d508a92ab45cb"
     "ce7e68b099de73f0a09d231e6c3ada98c5440b58c57d229fcc20fd4e3b18e2bd445c810960e828893be1a3bb8f6c954ba7c4b40f82caa84a9115bb5e752a1453")
 
 build()
