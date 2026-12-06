@@ -1,0 +1,16 @@
+pkgbase = scribblers-bin
+	pkgdesc = Self-hosted multiplayer drawing and guessing game server
+	pkgver = 0.9.14
+	pkgrel = 1
+	url = https://github.com/scribble-rs/scribble.rs
+	arch = x86_64
+	license = BSD-3-Clause
+	provides = scribblers
+	conflicts = scribblers
+	options = !debug
+	source = scribblers-bin-0.9.14-LICENSE::https://raw.githubusercontent.com/scribble-rs/scribble.rs/v0.9.14/LICENSE
+	sha256sums = 7303c9a9537e604d574d53f62ad8c0b742635c646d58de28ad826b2c230601c6
+	source_x86_64 = scribblers-bin-0.9.14-x86_64::https://github.com/scribble-rs/scribble.rs/releases/download/v0.9.14/scribblers-linux-x64
+	sha256sums_x86_64 = 7d714b05353bb5c50e233f18f864bf72dbcd0cb2b95b5af8377cc40525ef1ec4
+
+pkgname = scribblers-bin
