@@ -1,26 +1,31 @@
-# Maintainer: lilikoi <jamilbio20@gmail.com>
+# Maintainer: lilikoi <jamilbio20[at]gmail[dot]com>
 pkgname='chatgpt.sh'
-pkgver=0.137.2
+pkgver=0.138
 pkgrel=1
-_commit=8af614c18c43590e114260a98c8960f7e60ca2f8
+_commit=35be597b42e496b863a0238e6ea68ecbc3034398
 pkgdesc="Wrapper for ChatGPT, STT, and TTS. Features Ollama, Gemini, Anthropic, and more"
 url='https://gitlab.com/fenixdragao/shellchatgpt'
 arch=('any')
 license=('GPL-3.0-or-later')
-depends=('bash' 'curl' 'jq')
+depends=('bash' 'curl' 'jq' 'bc')
 makedepends=('git')
 optdepends=(
 	'xdg-utils: open files (xdg-open, open)'
-	'sox: audio recorder (arecod, ffmpeg)'
+	'sox: audio recorder (arecod and alsa-utils)'
+	'ffmpeg: record audio, detect silence, and convert PCM to WAV'
 	'mpv: audio player (sox, vlc, ffplay, afplay)'
 	'xsel: copy output to clipboard (xclip)'
-	'python: modules (tiktoken, markdown, bs4)'
+	'python-tiktoken: count tokens locally (OpenAI)'
+	'python-markdown: strip markdown for TTS'
+	'python-beautifulsoup4: strip markdown for TTS'
 	'bat: render markdown (pygmentize, glow, mdcat, mdless)'
 	'w3m: dump URL text (lynx, elinks, links)'
 	'poppler: dump PDF as text (gs, abiword, ebook-convert)'
 	'libreoffice: dump doc files as text'
+	'xmlstarlet: extract text from RSS search results'
 	'dialog: file picker (kdialog, zenity, vifm, ranger, nnn)'
 	'yt-dlp: dump YouTube captions'
+	'bash-completion: load the supplied bash completion'
 )
 source=("${pkgname}::git+${url}.git#commit=${_commit}")
 sha256sums=('SKIP')
