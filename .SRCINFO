@@ -1,7 +1,7 @@
 pkgbase = git-cc
 	pkgdesc = a git extension to help write conventional commits
 	pkgver = 0.2.8_rc0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Skalt/git-cc
 	arch = x86_64
 	arch = aarch64
@@ -9,7 +9,6 @@ pkgbase = git-cc
 	license = LicenseRef-PolyForm-Free-Trial-1.0.0
 	makedepends = go
 	depends = glibc
-	provides = git-cc
 	options = !debug
 	source = git-cc-0.2.8-rc0.tar.gz::https://github.com/Skalt/git-cc/archive/refs/tags/v0.2.8-rc0.tar.gz
 	sha256sums = 6db74983bdc26719620c3f5b2f1ce28a0c354582a4b3858f49a811445a544e8e
