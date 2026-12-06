@@ -13,8 +13,8 @@
 # enables whatever optional libraries it finds, so a clean chroot keeps `depends` exact.
 
 pkgname=reims-vgpu-git
-pkgver=r3260.86d49219
-pkgrel=2
+pkgver=r0.g0000000
+pkgrel=1
 pkgdesc='Virtual GPU for macOS guests on QEMU/KVM: reims-ctl, patched QEMU and reims-util'
 arch=(x86_64)
 url='https://github.com/steelbrain/reims-vgpu'
