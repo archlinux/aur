@@ -1,6 +1,6 @@
 pkgbase = openmausbot-bin
 	pkgdesc = Local-first chat app for running a team of AI agents
-	pkgver = 0.1.195
+	pkgver = 0.1.198
 	pkgrel = 1
 	url = https://github.com/milind-soni/OpenMausBot
 	arch = x86_64
@@ -37,7 +37,7 @@ pkgbase = openmausbot-bin
 	conflicts = openmausbot
 	options = !debug
 	options = !strip
-	source = OpenMausBot-0.1.195-amd64.deb::https://github.com/milind-soni/OpenMausBot/releases/download/v0.1.195/OpenMausBot-0.1.195-amd64.deb
-	sha256sums = c434b56b95bca07520028d3562ff7b4b300d3801871d1583971f41d623c74193
+	source = OpenMausBot-0.1.198-amd64.deb::https://github.com/milind-soni/OpenMausBot/releases/download/v0.1.198/OpenMausBot-0.1.198-amd64.deb
+	sha256sums = 5f666f1a6b1e32066ccd7179349c47c82a20cc400b7fdcab173fe7a4320a147c
 
 pkgname = openmausbot-bin
