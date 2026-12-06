@@ -7,7 +7,7 @@
 # published; pkgver and b2sums=('SKIP') here are placeholders.
 pkgname=owlock-bin
 _pkgname=owlock
-pkgver=0.3.2
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Wayland session locker (ext-session-lock-v1) and greetd greeter, with a direct DRM backend (prebuilt)'
 arch=(x86_64)
@@ -31,7 +31,7 @@ backup=(etc/pam.d/owlock)
 # A prebuilt binary has no debug sources to split into owlock-bin-debug.
 options=(!debug)
 source=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-$CARCH-linux.tar.gz")
-b2sums=('a86054852e5ac820ab8d65222861a45f3cbda38aa915101bf384e80f778dee1af0be4bc1b536668c67cdbd32b216836a81465e595a1dd2ead40c1d892e8f16e8')
+b2sums=('37bc34ce22666f00af3e256c46bd9581765c5a077aa26c1b75523d50cad390269ff4aff92f09b53e37e6e7177be37b07bad7e31f6c406150e94508118a3bd1b9')
 
 package() {
   cd "$_pkgname-$pkgver-$CARCH-linux"
