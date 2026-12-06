@@ -1,6 +1,6 @@
 # Maintainer: Ruud van Asseldonk <aur@veniogames.com>
 pkgname=rcl
-pkgver=0.14.0
+pkgver=0.15.0
 pkgrel=1
 epoch=
 pkgdesc='A reasonable configuration language'
@@ -21,7 +21,7 @@ install=
 changelog=
 source=("git+https://github.com/ruuda/rcl.git?signed#tag=v${pkgver}")
 noextract=()
-sha256sums=('880aa83b448f15fa17b1dec0808d548344f99b621b0fde9c655d906794237e8e')
+sha256sums=('a26fe1fcb66a460aa4d80f00932d520263a3cf02a3aa609ce73506b07f755dfd')
 validpgpkeys=(94F3C99316DFFDE10FBA6939284FE5A783926532) # Ruud van Asseldonk <dev@ruuda.nl>
 
 prepare() {
