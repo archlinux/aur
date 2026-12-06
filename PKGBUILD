@@ -2,7 +2,7 @@
 
 pkgname=markus-bin
 _appname=markus-the-editor
-pkgver=0.11.1
+pkgver=0.12.0
 pkgrel=1
 pkgdesc="A local WYSIWYG Markdown editor built with Electron, React, and ProseMirror"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('markus' 'markus-the-editor')
 conflicts=('markus' 'markus-the-editor')
 options=('!strip' '!debug')
 source=("Markus-${pkgver}.AppImage::${url}/releases/download/v${pkgver}/Markus-${pkgver}.AppImage")
-sha256sums=('59a252d1e020acff063fa1c3101554a40e0696a43190e2bb37cd4573a3f49fb3')
+sha256sums=('c4fbe285cdd2b0a485ff3623c5a75329aaf4a93893aad612f1cdd094e9be7495')
 
 prepare() {
     chmod +x "Markus-${pkgver}.AppImage"
