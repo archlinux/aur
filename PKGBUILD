@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A Terminal Markdown editor that stays rendered while you edit"
 
-pkgver=0.1.8
+pkgver=0.1.9
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,8 +28,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.txz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.xz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.txz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.xz")
-sha256sums_x86_64=('1d8c0f64cd8b27e84a2ac97e520cf26cff130264c7de04f1b5665eaebe9f9d9e')
-sha256sums_aarch64=('f48bf85fa848862c360e8f77039a8d0b58c69b27e45eab6baac13fda06c836d3')
+sha256sums_x86_64=('033ec1f46e0f0adcc5807fbb2b50c81ec334a68532530fc65d64b85fc42b3204')
+sha256sums_aarch64=('30c6dab1e15fd6c38a673d98c2bc75cf0703ca2dc760cca453ab613a07f719ab')
 
 
 case ${CARCH} in
