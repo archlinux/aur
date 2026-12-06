@@ -1,8 +1,10 @@
-## Agent CLI support
+XPipe 25 marks a major step forward for XPipe. While the previous update v24 was a bit rough with all the vault migrations and other breaking changes (which were very necessary going forward), XPipe 25 sees a lot of the existing features and some new features come together to create a much improved experience. Together with a lot of performance improvements, style improvements, and bug fixes, XPipe is starting to become what I envisioned it to be.
 
-XPipe shipped with an MCP server feature for over a year now. This feature has seen a lot of use, but getting it to work seamlessly required manual configuration and some experience.
+## Agent integration
 
-XPipe 25 comes with a full integration for all common AI agent harnesses in the terminal, which includes: Claude Code, Codex CLI, GitHub Copilot CLI, Grok CLI, Hermes, Junie, OpenCode, and Qwen Code. It works out of the box and allows you to open a terminal agent session to your remote system with the click of a button. The session is preconfigured so that the agent understands it is working exclusively on the remote system. The session is also isolated to a certain system, meaning that the agent can't just connect to any other systems or do something else that is not approved.
+XPipe shipped with an MCP server feature for over a year now. This feature has seen a lot of use, but getting it to work properly required manual configuration and some experience with MCP.
+
+If you are using an AI agent, XPipe 25 now comes with a full integration for all common AI agent harnesses in the terminal, which includes: Claude Code, Codex CLI, GitHub Copilot CLI, Grok CLI, Hermes, Junie, OpenCode, and Qwen Code. It works out of the box and allows you to open terminal agent sessions to your remote system with the click of a button. The session is preconfigured so that the agent understands it is working exclusively on the remote system. The session is also isolated to a certain system, meaning that the agent can't just connect to any other systems or do something else that is not approved.
 
 The main focus here is to provide an integration that aligns with XPipe's workflow and security principles. The integration is flexible, meaning that it can connect to your agent wherever it runs: Either on your local machine (not really recommended), or better a sandboxed environment or server, which has the only purpose of running your installed agent. XPipe will then connect your agent sandbox to your remote system that you want to open a session to. Every part is isolated from each other, so the agent can't access any important information like connection credentials, it has only access to a shell to the remote system.
 
@@ -12,17 +14,21 @@ You can switch between the normal mode and agent mode with a new button:
 
 ![](https://xpipe.io/assets/images/BlogPage/agent-mode.png)
 
-There is also support for multi-agent sessions where the agent gets access to many systems at the same time via batch mode. The agent can then perform actions across different systems at the same time, e.g. to coordinate fixing networking issues between multiple systems or upgrading them:
+While in agent mode, all regular actions are replaced with agent-equivalent actions. Opening a terminal now opens an agent session terminal tab, a show logs action for a container opens an agent session with streaming access to the logs for analysis, opening a serial console will open an agent session where the agent can directly read/write into the raw serial session.
+
+Combined with the new identity modes, you can automatically log in as different users while in agent mode to only allow the agent restricted access for example.
+
+In addition to all those actions, there is also support for multi-agent sessions where the agent gets access to many systems at the same time via batch mode. The agent can then perform actions across different systems at the same time, e.g. to coordinate fixing networking issues between multiple systems or upgrading them:
 
 ![](https://xpipe.io/assets/images/BlogPage/agents-multi.png)
 
-You can enable this in the settings menu.
+You can enable the agent integration by selecting your agent in the settings menu, that is all it takes to work:
 
 ![](https://xpipe.io/assets/images/BlogPage/agents.png)
 
-The MCP server also received several upgrades, improved background command support, proper command cancel handling, additional tools, and more.
+The MCP server also received several upgrades, improved background command support, raw tty support for embedded devices / serial terminals with a proper shell, fully functional command cancel handling, additional tools, and more.
 
-You can still use the MCP features with your own custom MCP client as before as well.
+You can still use the MCP features with your own custom MCP client as before if you like.
 
 ## Wireguard integration
 
@@ -44,11 +50,11 @@ The Bitwarden integration has seen a lot of improvements, mainly because the Bit
 
 With offline mode, you can keep using the locally synced Bitwarden credentials without it complaining about connection errors.
 
-The cache vault items will look up all needed passwords at once to improve query times. If you are very unhappy with the bw query speeds, you might give this option a try.
+The cache vault items option loads all vault items once and keeps them in memory, so that retrieving credentials does not have to run the slow Bitwarden CLI every time. Changes made outside of XPipe are only picked up after a sync or restart. If you are very unhappy with the bw query speeds, you might give this option a try.
 
 The config file setting allows you to change to a different config file in case you use multiple different accounts.
 
-Furthermore, the vault unlock speed for multiple roles is now improved due to parallel queries.
+Furthermore, unlocking an XPipe vault with multiple vault roles is now faster, as the role secrets are now retrieved in parallel.
 
 ## Multiple password managers
 
@@ -82,13 +88,15 @@ The settings menu has been reorganized into groups. Furthermore, the various int
 
 ## RDP and Hyper-V improvements
 
-The Windows RDP integration now works over the native ActiveX integration, meaning that it is now a truly integrated experience like you get with other proper RDP clients. There are no more security warnings and others. In addition, you can also choose a different Microsoft RDP implementation other than mstsc if it is installed. This includes msrdc.exe and the new Windows App.
+The Windows RDP integration now works over the native ActiveX integration, meaning that it is now a truly integrated experience like you get with other proper RDP clients. There are no more security warning dialogs when connecting. In addition, you can also choose a different Microsoft RDP implementation other than mstsc if it is installed. This includes msrdc.exe and the new Windows App.
 
 Furthermore, you can now connect to Hyper-V VMs via an RDP enhanced session through the Hyper-V host. This works without any direct access to the VM itself, only through the internal Hyper-V display that you also get when you use the Hyper-V Manager application. This means that you don't even need to configure access credentials for VMs in order to access them via RDP now:
 
 ![](https://xpipe.io/assets/images/BlogPage/hyperv-rdp.png)
 
 Hyper-V RDP enhanced sessions are supported on Windows and with FreeRDP.
+
+RDP connections can now also prompt for an MFA code on launch and append it to the username or password, which is how solutions like AuthLite or xrdp with TOTP expect it. In addition, the Windows RDP integration supports Entra ID sign-in, Remote Credential Guard, and Restricted Admin mode via the additional RDP options `enablerdsaadauth:i:1`, `redirectedauthentication:i:1`, and `restrictedlogon:i:1` respectively.
 
 ## Password manager identity types
 
@@ -106,7 +114,7 @@ There is also a built-in agent identity mode, which is automatically activated w
 
 ## Custom X11 server
 
-You can now choose which local X11 server should be used for SSH X11 forwarding if no other X11 server is already running. Next to the existing options, with a specific WSL2 distribution, there is now a custom command to launch a custom server:
+You can now choose which local X11 server should be used for SSH X11 forwarding if no other X11 server is already running. In addition to the existing option of using a WSL2 distribution, you can now specify a custom command to launch your own X11 server:
 
 ![](https://xpipe.io/assets/images/BlogPage/x11.png)
 
@@ -149,3 +157,5 @@ A lot of memory leaks have been fixed, which reduces memory usage when XPipe run
 - Fix background sessions of a host with broken streams not being restarted, causing actions to fail repeatedly
 - Fix terminal launches being delayed by several seconds on Windows as every CLI call to the daemon took a long time to complete
 - Fix webtop docker deployments always using the PTB image instead of the release image
+- Fix synced key files in a git vault not being converted by the v24 vault migration, making them unavailable on other systems
+- Fix pageant check on Linux and macOS failing with an unexpected error when pageant was not running
