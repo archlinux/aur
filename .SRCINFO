@@ -1,6 +1,6 @@
 pkgbase = codenomad-bin
 	pkgdesc = A fast, multi-instance workspace for running OpenCode sessions (Electron build)
-	pkgver = 1.2.1
+	pkgver = 1.3.0
 	pkgrel = 1
 	url = https://github.com/NeuralNomadsAI/CodeNomad
 	arch = x86_64
@@ -32,21 +32,21 @@ pkgbase = codenomad-bin
 	depends = nss
 	depends = pango
 	depends = systemd-libs
-	optdepends = opencode>=2.1.2: OpenCode V2 CLI (2.2.1 recommended) that drives the coding sessions
+	optdepends = opencode>=2.4.2: OpenCode V2 CLI (2.4.3 recommended) that drives the coding sessions
 	optdepends = git: repository and worktree features
 	optdepends = xdg-utils: open links with the desktop default handler
-	provides = codenomad=1.2.1
+	provides = codenomad=1.3.0
 	conflicts = codenomad
 	conflicts = codenomad-git
 	conflicts = codenomad-tauri-bin
-	noextract = CodeNomad-Electron-linux-x64-1.2.1.deb
+	noextract = CodeNomad-Electron-linux-x64-1.3.0.deb
 	options = !strip
 	options = !debug
 	source = codenomad.desktop
-	source = codenomad-bin.LICENSE::https://github.com/NeuralNomadsAI/CodeNomad/raw/v1.2.1/LICENSE
-	source = CodeNomad-Electron-linux-x64-1.2.1.deb::https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v1.2.1/CodeNomad-Electron-linux-x64-1.2.1.deb
+	source = codenomad-bin.LICENSE::https://github.com/NeuralNomadsAI/CodeNomad/raw/v1.3.0/LICENSE
+	source = CodeNomad-Electron-linux-x64-1.3.0.deb::https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v1.3.0/CodeNomad-Electron-linux-x64-1.3.0.deb
 	b2sums = 959ec0b4bb861e8e0947a71210cfa7448a34274a794786e2079a51ef20df825b917dc280668036b2ad5d4cb1671d7bb51206f33304bf3f902d39b38ccf5dd992
 	b2sums = 1200e66eb498d10ee23b51c89c526716b1582bd0f0c7bcf45d78d4b4687e7e6d28002249e881e4c6c7e75d00775ce2bc2a32c4576e3fe51e8b5e09bc6de46920
-	b2sums = d4c71446ec396e25cd83aab0bd725a64e84b61c004e69bfb2bcac954ecc521fa9ec92459733102ed2bfda8dbfdee0caaf3fcf3823afbe8e2d24948951405c95b
+	b2sums = d3eb04d06a69c2b90fdc32ae9ba909232c01552cd5a5c02a2425d578393f7c96e5dddc51d6ee39ea47bf1c7fcce956f5ea00890b0cf163eb1ba68f064d64db2e
 
 pkgname = codenomad-bin
