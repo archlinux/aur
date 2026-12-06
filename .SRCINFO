@@ -1,6 +1,6 @@
 pkgbase = oh-my-pi-bin
 	pkgdesc = Coding agent with the IDE wired in (release binary)
-	pkgver = 19.4.6
+	pkgver = 19.4.7
 	pkgrel = 1
 	url = https://omp.sh/
 	arch = x86_64
@@ -20,11 +20,11 @@ pkgbase = oh-my-pi-bin
 	provides = oh-my-pi
 	conflicts = oh-my-pi
 	options = !strip
-	source = LICENSE-19.4.6-1::https://raw.githubusercontent.com/can1357/oh-my-pi/v19.4.6/LICENSE
+	source = LICENSE-19.4.7-1::https://raw.githubusercontent.com/can1357/oh-my-pi/v19.4.7/LICENSE
 	sha256sums = 16c45f9d667442781f03fa198914cc39abcaa48ec5ed8f644643e554ca2fbf63
-	source_x86_64 = omp-19.4.6-1::https://github.com/can1357/oh-my-pi/releases/download/v19.4.6/omp-linux-x64
-	sha256sums_x86_64 = b3fa9e0b98a9471da58d82e08aada619e8a3f377c8403b40c9498bf3f6a87043
-	source_aarch64 = omp-19.4.6-1::https://github.com/can1357/oh-my-pi/releases/download/v19.4.6/omp-linux-arm64
-	sha256sums_aarch64 = cef0d72b5883b8753777cfc71ead0010dd94b1211281e8ffc733974cfaa34cf4
+	source_x86_64 = omp-19.4.7-1::https://github.com/can1357/oh-my-pi/releases/download/v19.4.7/omp-linux-x64
+	sha256sums_x86_64 = 74587bb885e02a175dd1b1764673ec3b7b4ae3eaefd157fdfb1caed672d57276
+	source_aarch64 = omp-19.4.7-1::https://github.com/can1357/oh-my-pi/releases/download/v19.4.7/omp-linux-arm64
+	sha256sums_aarch64 = 494bce0722a53ebf7e48e16c6adc0c86740b598cafb3a7e90fd1898e4b11af14
 
 pkgname = oh-my-pi-bin
