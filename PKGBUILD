@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=madmail-bin
-pkgver=2.47.4
+pkgver=2.47.5
 pkgrel=1
 pkgdesc="Lightweight PGP-only mail server for Delta Chat"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/themado
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/madmail-linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/madmail-linux-arm64.tar.gz")
 sha256sums=('0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0')
-sha256sums_x86_64=('3fc1864a2eb539727c8f07abb798850b1283b60ed266cff23862eeb77e676af5')
-sha256sums_aarch64=('9ba757e4581bd8f474fc310fd2eafeb78de1e1a062adef82b322828bc33db3f9')
+sha256sums_x86_64=('78d41a7731921d55f7220524c9a551821592a4afc023218fe5bc897f3ed987b2')
+sha256sums_aarch64=('91badd9f97fab053c8471825dd1b95589b665c41dba4ecf51e05f8161cf654a4')
 
 package() {
   install -Dm755 "madmail" "${pkgdir}/usr/bin/madmail"
