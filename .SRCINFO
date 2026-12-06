@@ -1,7 +1,7 @@
 pkgbase = orphan-detector
 	pkgdesc = Finds leftover folders of uninstalled programs in the home directory (PyQt6 GUI)
-	pkgver = 1.8.3
-	pkgrel = 1
+	pkgver = 1.8.4
+	pkgrel = 2
 	url = https://github.com/wergosam/orphan-detector
 	arch = any
 	license = TODO
@@ -10,7 +10,7 @@ pkgbase = orphan-detector
 	depends = hicolor-icon-theme
 	optdepends = flatpak: detect leftover data of Flatpak apps
 	optdepends = snapd: detect leftover data of Snap apps
-	source = orphan-detector-1.8.3.tar.gz::https://github.com/wergosam/orphan-detector/archive/refs/tags/v1.8.3.tar.gz
-	sha256sums = 2f54671b7f56b4cae2aa84c89d1c778155d2bcad510ecd835f5bafab2197f3b8
+	source = orphan-detector-1.8.4.tar.gz::https://github.com/wergosam/orphan-detector/archive/refs/tags/v1.8.4.tar.gz
+	sha256sums = f8f8785a8e180dbd4d8a515eaf9fa6643e826425a035fc0cb23ff20e7f3d9197
 
 pkgname = orphan-detector
