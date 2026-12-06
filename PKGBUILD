@@ -4,7 +4,7 @@
 
 pkgname='deeplx-bin'
 _binname='deeplx'
-pkgver=1.3.1
+pkgver=1.3.2
 pkgrel=1
 pkgdesc='DLX - Self-hosted translation API server. Unofficial; not affiliated with DeepL SE'
 arch=('x86_64' 'i686' 'aarch64' 'mips')
@@ -24,10 +24,10 @@ source_mips=("${_binname}-mips-${pkgver}::https://github.com/${_reponame}/releas
 
 sha256sums=('c78a8ea845bc8c2312a378b1d26e9d631a38022921a8ea193017f46015969654'
             '07d8087d9d722927de7a76beea85fae9f23348ce410aea1daf9159bdc7ae76c7')
-sha256sums_x86_64=('4afe47d3866e6c6b38f5ffdb702a8b9e1582e75943810e2576558e934b85ebe0')
-sha256sums_i686=('6bf26df70832af7ec8e72e077cc683ab35c02c98f6b12855fcf738b918b2aab1')
-sha256sums_aarch64=('7a22c6c0b5136f260a98150e15624a4dde5213740ba7732029349ab09bfaf8e9')
-sha256sums_mips=('962899536ab208a4045fc6986945eb70b8bf81ccd255e6086138f38620cbf670')
+sha256sums_x86_64=('fa4389646f6a2a8b97f7bdaa976ca1dbbb00e8c9deab80aaea84edb56311cd0d')
+sha256sums_i686=('7604c70060e3c0f53126558bfd491c7ef3457b107be335c48a4b964cd5e34b18')
+sha256sums_aarch64=('dc474f7b19620f6c5cba76f9bbfcba96a8aa6fb3dc9557ee1a382ea5f7659663')
+sha256sums_mips=('8d97c912cbb4a3800a843668126bb73c55012c097fa816f7f11df488f29711b3')
 
 
 package() {
