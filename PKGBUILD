@@ -4,7 +4,7 @@
 # the Wolf CE source by tools/aur-update.sh.
 pkgname=wolf-ce-bin
 _pkgname=wolf-ce
-pkgver=2.2.16
+pkgver=2.2.17
 pkgrel=1
 pkgdesc="Memory scanner, debugger and trainer for Linux, Wine, Proton and Steam games; opens Cheat Engine tables (release build)"
 arch=('x86_64')
@@ -25,7 +25,7 @@ _file="$_pkgname-$pkgver-1-x86_64.pkg.tar.zst"
 source=("${WOLFCE_RELEASE_FILE:-https://github.com/wolfyrion/Wolf-CE/releases/download/v$pkgver/$_file}"
         'wolf-ce-ptrace' 'wolf-ce-ptrace-save.hook' 'wolf-ce-ptrace-restore.hook')
 noextract=("$_file")
-sha256sums=('f3e9d3478850153b6e7796c1980deebcc36d9efeb595ec987ca34341327dda61'
+sha256sums=('7c1bc1e2ee09ef8f50d78fcb198ab9c47639d02780c8c4cb479491d62b1b2c87'
             'd020b3af2d9e20612a62f7fa4d137cd8e81df8d62e913a4659de9cc90f7291de' 'f6718491a1e72b6aadd54591cf3f563a513c646bc48c4f604e63a4c034274323' '2152f5fd8d7789cac4153fddad4ae077f3931fa61f911360fa51469fb176c6f5')
 
 package() {
