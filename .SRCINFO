@@ -1,0 +1,19 @@
+pkgbase = mocks-bin
+	pkgdesc = Mock REST API server generated from a JSON file
+	pkgver = 1.0.9
+	pkgrel = 1
+	url = https://github.com/mocks-rs/mocks
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = mocks
+	conflicts = mocks
+	options = !debug
+	source = mocks-bin-1.0.9-LICENSE::https://raw.githubusercontent.com/mocks-rs/mocks/1.0.9/LICENSE
+	sha256sums = 07cb6498813699965e88032413c9aa00ded540f8067520d363ff2d391a59b0fc
+	source_x86_64 = mocks-bin-1.0.9-x86_64.tar.gz::https://github.com/mocks-rs/mocks/releases/download/1.0.9/mocks-1.0.9-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 000afba397194cb71005e37f029c0172fab7f11ee491fa026a2fe26b264f94ee
+	source_aarch64 = mocks-bin-1.0.9-aarch64.tar.gz::https://github.com/mocks-rs/mocks/releases/download/1.0.9/mocks-1.0.9-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = 6c5e694673bf8fff73e740524c3957871d310147a81177cb86edef2eef86e4d2
+
+pkgname = mocks-bin
