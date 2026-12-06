@@ -1,6 +1,6 @@
 # Maintainer: Alex Poor <alex@karo.co.nz>
 pkgname=alavai
-pkgver=0.2.6
+pkgver=0.2.7
 pkgrel=1
 pkgdesc="Lightweight Tailscale client for Linux with one-click tailnet switching"
 arch=('x86_64')
@@ -19,7 +19,7 @@ makedepends=('cargo' 'pkgconf')
 # Waybar, …); the window works without one. See docs/PACKAGING.md.
 optdepends=('ttf-dejavu: a sans + monospace font for the UI')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('3fa0c16e054bdd66e86bde2ae51531ca4b4c6a32ea8fa84af2208358b9b4236b')
+sha256sums=('a40c07788df436cff58751830769605da1692990c4ea4b3b8a475e63a9646129')
 
 prepare() {
 	cd "$pkgname-$pkgver"
