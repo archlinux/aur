@@ -1,14 +1,14 @@
 pkgbase = faf-cli
 	pkgdesc = Write and maintain context files for AI coding agents
-	pkgver = 8.13.2
+	pkgver = 8.14.0
 	pkgrel = 1
 	url = https://github.com/wolfe-jam/faf-cli
 	arch = any
 	license = MIT
 	makedepends = npm
 	depends = nodejs
-	noextract = faf-cli-8.13.2.tgz
-	source = faf-cli-8.13.2.tgz::https://registry.npmjs.org/faf-cli/-/faf-cli-8.13.2.tgz
-	sha256sums = 1515324b5c083a0bf869ee074758e33f8b4859c75f339e26ee4a2d40915d886d
+	noextract = faf-cli-8.14.0.tgz
+	source = faf-cli-8.14.0.tgz::https://registry.npmjs.org/faf-cli/-/faf-cli-8.14.0.tgz
+	sha256sums = dab410c0f479b1782cb2a9bc18043b467b8046c0f3bb1e276f4d1594fc8fd5c5
 
 pkgname = faf-cli
