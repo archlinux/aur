@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=c6
-pkgver=0.6.5
+pkgver=0.6.8
 pkgrel=1
 pkgdesc="Self-hosting C compiler (c6c) with defer, modules, generics, async/await and managed refs; .c6 enables extensions"
 arch=($CARCH)
@@ -23,7 +23,7 @@ checkdepends=(
 )
 options=('docs' 'staticlibs' '!lto')
 source=("${pkgname}::git+${url}.git#tag=v${pkgver}")
-sha256sums=('c1d35dcdbead38e4c12c67514152a85e0deccf52060480627b069572e6f05fd7')
+sha256sums=('166ddc4fd304393e89af75f8028928e11ad996f64eb9e2d27a099438143bdf8a')
 
 prepare() {
     git -C "${srcdir}/${pkgname}" clean -dfx

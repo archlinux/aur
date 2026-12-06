@@ -1,6 +1,6 @@
 pkgbase = c6
 	pkgdesc = Self-hosting C compiler (c6c) with defer, modules, generics, async/await and managed refs; .c6 enables extensions
-	pkgver = 0.6.5
+	pkgver = 0.6.8
 	pkgrel = 1
 	url = https://github.com/c6lang/c6
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = c6
 	options = docs
 	options = staticlibs
 	options = !lto
-	source = c6::git+https://github.com/c6lang/c6.git#tag=v0.6.5
-	sha256sums = c1d35dcdbead38e4c12c67514152a85e0deccf52060480627b069572e6f05fd7
+	source = c6::git+https://github.com/c6lang/c6.git#tag=v0.6.8
+	sha256sums = 166ddc4fd304393e89af75f8028928e11ad996f64eb9e2d27a099438143bdf8a
 
 pkgname = c6
