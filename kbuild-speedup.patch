@@ -663,9 +663,9 @@ index 8af6b80cffdd..b7e08519b8c1 100644
  endif
 -RETPOLINE_CFLAGS	+= $(call cc-option,-mindirect-branch-cs-prefix)
 +RETPOLINE_CFLAGS	+= $(CONFIG_CC_OPT_INDIRECT_BRANCH_CS_PREFIX)
+ RETPOLINE_RUSTFLAGS	+= $(if $(call rustc-min-version,109100),-Zindirect-branch-cs-prefix,-Zllvm_module_flag=indirect_branch_cs_prefix:u32:1:override)
  
  ifdef CONFIG_MITIGATION_RETHUNK
- RETHUNK_CFLAGS		:= -mfunction-return=thunk-extern
 @@ -52,7 +52,7 @@ REALMODE_CFLAGS	:= $(CC_FLAGS_DIALECT) -m16 -g -Os \
  		   -DDISABLE_BRANCH_PROFILING -D__DISABLE_EXPORTS \
  		   -Wall -Wstrict-prototypes -march=i386 -mregparm=3 \

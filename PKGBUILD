@@ -308,7 +308,7 @@ _tagrel=1
 # the same kernel version, so every build has its own `uname -r` and installs as a
 # visible upgrade. That is all it does: it does not protect the running kernel's
 # module tree, see the HAZARD above.
-pkgrel=1
+pkgrel=2
 _srcname=cachyos-${_major}.${_minor}-${_tagrel}
 # Kept short: the split packages append their own suffixes to this string
 # ("... kernel and modules", "Non-stripped vmlinux file for the ..."), so a long
@@ -1298,7 +1298,7 @@ b2sums=('2c4431a2b5033832bb934845977ee8a6355228b41527fd70e0c3dc51453344c639710f2
         '4103183a51f761fcc79e38dd6c48560a1bc7e7bd952bdaa5c2fbe0bf5e1ed593f896c00cfa2ce031ce720654c2078ecdb37d6c586417c75db7356569f44cb850'
         '1bedc10f4e0db13af96071907c90da7e13c83827b9e37172fe938539a182fc2a379fa7694a047155dfe7c508fda773b0d0abe7a66c3a1678b7bc791fc4378f6d'
         'c992567bd7dd8553432be496ffa1c17e2f5ebe9c7edb51945cf977e1b742dd6517c210d8843bb82744ca705efd07f8027cd7dde41b50215ebd707a34aa81462e'
-        'be83ce6c08c4b7c69f2d56a145bab3985c326adf79fb0e2c0bc25421e00dc3a4c9ed8208ac9b90efefc98c01c8a1bdbd335353a25f5779ecaf1336d5b93ff68a')
+        '878140c69a01b0bdc2c638bfd98483a607903a2da32811c802a282f88cbcb66017a0356f68877939e18a9ff71d0d55f2515e47a4bbed01709bc5b892c61dfe47')
 
 # One entry per source, in source order. The BORE patch is the last source and is
 # fetched only for the bore family, so its sum is appended only then; a scheduler
