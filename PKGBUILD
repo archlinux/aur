@@ -1,7 +1,7 @@
 # Maintainer: Fabian Hartmann <worldwidefab+arch gmail com>
 _pkgname='Ambermoon.net'
 pkgname=ambermoon-net-bin
-pkgver=1.16.1
+pkgver=1.17.0
 pkgrel=1
 pkgdesc="C# rewrite of the 1993 Amiga RPG Ambermoon (prebuilt binary)"
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=('ambermoon-net')
 # Self-contained single-file .NET bundle: stripping would corrupt it
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-Linux.tar.gz")
-sha256sums=('51f643438e356637da2fea598c0e5fbf60fe5c3f6b2f3483e437486331537d8b')
+sha256sums=('90bfce775c1a00583bbbf350a7cc39a91e3a43ef0a186c2f37e52b112fa9dd9d')
 
 package() {
 	cd "${srcdir}"
