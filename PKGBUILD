@@ -2,9 +2,9 @@
 # https://github.com/AshBuk/Shaya
 
 pkgname=shaya
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
-pkgdesc="Native AI assistant for Linux, built with Rust and GTK4"
+pkgdesc="AI overlay agent for Linux with a local memory"
 arch=('x86_64' 'aarch64')
 url="https://github.com/AshBuk/Shaya"
 license=('Apache-2.0')
@@ -37,7 +37,7 @@ optdepends=(
     'xdg-utils: open the meetings folder'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('cedbbda5063017aae85111905d79178df2b09f5980dd636a573560dee572a9ec')
+sha256sums=('38e7760a137ceea1c4a6d2640c768ecc728a09df8c426135b25f3f211a2967b2')
 
 prepare() {
     cd "Shaya-$pkgver"

@@ -1,6 +1,6 @@
 pkgbase = shaya
-	pkgdesc = Native AI assistant for Linux, built with Rust and GTK4
-	pkgver = 0.2.0
+	pkgdesc = AI overlay agent for Linux with a local memory
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/AshBuk/Shaya
 	arch = x86_64
@@ -29,7 +29,7 @@ pkgbase = shaya
 	optdepends = xdg-utils: open the meetings folder
 	options = !lto
 	options = !debug
-	source = shaya-0.2.0.tar.gz::https://github.com/AshBuk/Shaya/archive/refs/tags/v0.2.0.tar.gz
-	sha256sums = cedbbda5063017aae85111905d79178df2b09f5980dd636a573560dee572a9ec
+	source = shaya-0.3.0.tar.gz::https://github.com/AshBuk/Shaya/archive/refs/tags/v0.3.0.tar.gz
+	sha256sums = 38e7760a137ceea1c4a6d2640c768ecc728a09df8c426135b25f3f211a2967b2
 
 pkgname = shaya
