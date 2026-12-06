@@ -1,6 +1,6 @@
 pkgbase = clickclack-bin
 	pkgdesc = Chat app for humans and AI agents
-	pkgver = 0.9.5
+	pkgver = 0.9.6
 	pkgrel = 1
 	url = https://github.com/openclaw/clickclack
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = clickclack-bin
 	provides = clickclack
 	conflicts = clickclack
 	options = !debug
-	source_x86_64 = clickclack-bin-0.9.5-x86_64.tar.gz::https://github.com/openclaw/clickclack/releases/download/v0.9.5/clickclack_0.9.5_linux_amd64.tar.gz
-	sha256sums_x86_64 = b283d60599e49d87d69bf011dc7cc4a59483f70af34721db9ba970f1cd19dfe4
-	source_aarch64 = clickclack-bin-0.9.5-aarch64.tar.gz::https://github.com/openclaw/clickclack/releases/download/v0.9.5/clickclack_0.9.5_linux_aarch64.tar.gz
-	sha256sums_aarch64 = ffed716205db36b9adf0addc695bbc36c8e00ff81d1c3611f03bf816414bdd70
+	source_x86_64 = clickclack-bin-0.9.6-x86_64.tar.gz::https://github.com/openclaw/clickclack/releases/download/v0.9.6/clickclack_0.9.6_linux_amd64.tar.gz
+	sha256sums_x86_64 = d46dc09041df5f88414c49478407e467086b621b0c82642ad5620190f796579b
+	source_aarch64 = clickclack-bin-0.9.6-aarch64.tar.gz::https://github.com/openclaw/clickclack/releases/download/v0.9.6/clickclack_0.9.6_linux_aarch64.tar.gz
+	sha256sums_aarch64 = d633ea9c59a8e68824d562a5919e0625302fad0024f7d97833f20cd64ca8f83a
 
 pkgname = clickclack-bin
