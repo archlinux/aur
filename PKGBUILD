@@ -1,6 +1,6 @@
 # Maintainer: Lucia <bordiyan20035@gmail.com>
 pkgname=opensourcetree
-pkgver=1.2.32
+pkgver=1.2.33
 pkgrel=1
 pkgdesc="SourceTree-inspired Git GUI built with PyQt6"
 arch=('any')
@@ -22,7 +22,7 @@ optdepends=(
 
 conflicts=('opensourcetree-git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e96900cd3338cdebb28871b6c9d7d40750df5ca9186daf1ad064ed1da1434406')
+sha256sums=('26294b9773429b5bbe27709431dd903adf7ce6485f3ebe57347ae1e090b39e19')
 
 package() {
     local _src="$srcdir/OpenSourceTree-$pkgver"
