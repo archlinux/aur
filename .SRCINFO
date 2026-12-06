@@ -1,0 +1,20 @@
+pkgbase = ssmctl-bin
+	pkgdesc = CLI for AWS SSM sessions, remote commands, port forwarding and file transfer
+	pkgver = 2.5.0
+	pkgrel = 1
+	url = https://github.com/rhysmcneill/ssmctl
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	provides = ssmctl
+	conflicts = ssmctl
+	options = !debug
+	source = ssmctl-bin-2.5.0-LICENSE::https://raw.githubusercontent.com/rhysmcneill/ssmctl/v2.5.0/LICENSE
+	sha256sums = 3e384ecf6e1969a62c8459c8c0f9127384bc41aa66a9d92cdf909c7ef3461cd0
+	source_x86_64 = ssmctl-bin-2.5.0-x86_64::https://github.com/rhysmcneill/ssmctl/releases/download/v2.5.0/ssmctl-linux-amd64
+	sha256sums_x86_64 = bfa6dbcc37e3c7a27872144f2a5f44bb262bce2972b4e9dc682a4e7d8f0c3352
+	source_aarch64 = ssmctl-bin-2.5.0-aarch64::https://github.com/rhysmcneill/ssmctl/releases/download/v2.5.0/ssmctl-linux-arm64
+	sha256sums_aarch64 = 49f78c2df60a4458929a4525c1263f3924d2b2747134fe830c170e1b00198413
+
+pkgname = ssmctl-bin
