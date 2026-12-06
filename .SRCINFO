@@ -1,6 +1,6 @@
 pkgbase = dezoomify-bin
 	pkgdesc = Download full-resolution images from zoomable image viewers
-	pkgver = 26.12.3
+	pkgver = 26.12.5
 	pkgrel = 1
 	url = https://github.com/dezoomify/dezoomify
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = dezoomify-bin
 	provides = dezoomify
 	conflicts = dezoomify
 	options = !debug
-	source_x86_64 = dezoomify-bin-26.12.3-x86_64.tar.gz::https://github.com/dezoomify/dezoomify/releases/download/26.12.3/dezoomify-cli-v26.12.3-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 9e40be076e5ddb58609c45135ae5ac24f792cc0113c76a642606d43edfad9b06
+	source_x86_64 = dezoomify-bin-26.12.5-x86_64.tar.gz::https://github.com/dezoomify/dezoomify/releases/download/26.12.5/dezoomify-cli-v26.12.5-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 16fd92152546939a75a863c04513e56928f406b6e50661a9ac8bfe2d77bd8cdd
 
 pkgname = dezoomify-bin
