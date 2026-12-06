@@ -3,11 +3,11 @@
 # push-to-aur.sh replaces pkgver from the release tag before publication and
 # updpkgsums fills the checksum once that tag is public.
 pkgname=opal-media-player
-pkgver=0.9.9
+pkgver=0.9.10
 pkgrel=1
 pkgdesc="Play everything — media player, universal search, torrent streaming, local AI, one native binary"
 arch=('x86_64')
-url="https://github.com/debpalash/Opal"
+url="https://github.com/OpalPlayer/OpalPlayer"
 license=('GPL-3.0-only')
 depends=(
     'mpv'
@@ -30,11 +30,11 @@ optdepends=(
     'streamlink: live stream resolution'
     'onnxruntime: OCR bubble detection'
 )
-source=("Opal-$pkgver.tar.gz::https://github.com/debpalash/Opal/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('b83a53d9139421c26fb7ce32ac6c457907c721c431013d711b6c2804e683b62e')
+source=("OpalPlayer-$pkgver.tar.gz::https://github.com/OpalPlayer/OpalPlayer/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('974a94b93abf1e484c9435ca53d51e401628778436b4757619500c26f0e2fea1')
 
 build() {
-    cd "Opal-$pkgver"
+    cd "OpalPlayer-$pkgver"
 
     # build.zig compiles libtorrent_wrapper.so itself (with its SONAME and full
     # RELRO). Do NOT pre-build it here: a hand-rolled g++ line without
@@ -48,7 +48,7 @@ build() {
 }
 
 package() {
-    cd "Opal-$pkgver"
+    cd "OpalPlayer-$pkgver"
 
     install -Dm755 zig-out/bin/opal          "$pkgdir/usr/bin/opal"
     install -Dm755 zig-out/bin/opal-mcp      "$pkgdir/usr/bin/opal-mcp"
