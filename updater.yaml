@@ -1,0 +1,20 @@
+# VCS package: pkgver() derives the version from the canary branch at build
+# time, so there is no release tag to sync. Left disabled so the batch job never
+# rewrites pkgver here; it stays discoverable for the manual install-verification run.
+source: github_release
+repo: fluxerapp/flutter_client
+prefix: v
+isEnabled: false
+verify_commands:
+  - test -x /usr/lib/fluxer-oxygen-canary/fluxer_oxygen
+  - test "$(readlink -f /usr/bin/fluxer-oxygen-canary)" = /usr/lib/fluxer-oxygen-canary/fluxer_oxygen
+  - grep -qx 'Exec=/usr/bin/fluxer-oxygen-canary %u' /usr/share/applications/com.fluxer.oxygen.canary.desktop
+  - grep -qx 'StartupWMClass=com.fluxer.oxygen.canary' /usr/share/applications/com.fluxer.oxygen.canary.desktop
+  - test -f /usr/share/icons/hicolor/512x512/apps/com.fluxer.oxygen.canary.png
+  - test -f /usr/share/licenses/fluxer-oxygen-git/LICENSE
+  - test -f /usr/share/licenses/fluxer-oxygen-git/LICENSE-APPSTORE-EXCEPTION
+  - test ! -e /usr/lib/fluxer-oxygen-canary/sq.version
+  - test ! -e /usr/lib/fluxer-oxygen-canary/UpdateNix
+  - "! ldd /usr/lib/fluxer-oxygen-canary/fluxer_oxygen /usr/lib/fluxer-oxygen-canary/lib/*.so 2>&1 | grep 'not found'"
+  - "! readelf -d /usr/lib/fluxer-oxygen-canary/lib/*.so | grep -E 'R(UN)?PATH.*/src/'"
+  - test -f /usr/lib/gstreamer-1.0/libgstopusparse.so
