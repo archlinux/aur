@@ -1,6 +1,6 @@
 pkgbase = token-monitor-tui-bin
 	pkgdesc = Terminal dashboard and rate-limit scheduler for AI coding subscriptions and token ledgers
-	pkgver = 0.2.18
+	pkgver = 0.2.19
 	pkgrel = 1
 	url = https://github.com/xzy9565/token-monitor
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = token-monitor-tui-bin
 	provides = token-monitor-tui
 	conflicts = token-monitor-tui
 	options = !debug
-	source_x86_64 = token-monitor-tui-bin-0.2.18-x86_64.tar.gz::https://github.com/xzy9565/token-monitor/releases/download/v0.2.18/token-monitor-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 217e8a1b89f8211a1b9d39ee8ba4fa5581855cb9622489d3bd878cef5e893dc2
+	source_x86_64 = token-monitor-tui-bin-0.2.19-x86_64.tar.gz::https://github.com/xzy9565/token-monitor/releases/download/v0.2.19/token-monitor-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = d9d4fc155d81e66772ed95ad3417b878a5fd3470f1f24444d7183418c1fc4961
 
 pkgname = token-monitor-tui-bin
