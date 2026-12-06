@@ -2,7 +2,7 @@
 
 pkgname=owlnc-bin
 _pkgname=owlnc
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Wayland notification daemon: toasts, searchable history, a notification window, rules, chimes and an MCP server (prebuilt)'
 arch=(x86_64)
@@ -20,7 +20,7 @@ options=(!debug)
 # (.gitea/workflows/release.yml) copies this file into the AUR clone on each
 # tag, then sets pkgver, pkgrel and b2sums. Edit it here, never on the AUR.
 source=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-linux.tar.gz")
-b2sums=('98dd7bad1b4cec5d9461274eb5807fddb4e1f0b3c01d64ee6a1d510bc1b4fffcc1170715c6d3abadfdc61ae38283fb79fbca50a31afda350164529dcd235d197')
+b2sums=('e13bee97924fc4f81e0e43ee1b38b921cb54b7995a2d7743321a287b47f1cd76bdfd4bf510b52affcf4b376cd1adf274bbc4b70f37f65bc120c434fffd05a4c4')
 
 package() {
   cd "$_pkgname-$pkgver-x86_64-linux"
