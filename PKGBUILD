@@ -3,7 +3,7 @@
 _pkgauthor=ruuda
 _pkgname=rcl
 pkgname=${_pkgname}-bin
-pkgver=0.14.0
+pkgver=0.15.0
 pkgrel=1
 _pkgvername=v${pkgver}
 pkgdesc="A reasonable configuration language"
@@ -22,9 +22,9 @@ source=("LICENSE-${pkgver}::${_urlraw}/LICENSE"
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}::${url}/releases/download/${_pkgvername}/${_pkgname}-${pkgver}-${_barch[0]}-unknown-linux-gnu")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}::${url}/releases/download/${_pkgvername}/${_pkgname}-${pkgver}-${_barch[1]}-unknown-linux-gnu")
 sha256sums=('cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'
-            'ec9aa72a874a507cbf6af4f7ce92fa6d83d168a7facbc30624326722734262d3')
-sha256sums_x86_64=('e6cf5ae2d703e66727a94cff33d705a41f929107cc59d8e1d1a37b2f53a0c3ee')
-sha256sums_aarch64=('ac03dd69f746c3a6174b8a6e9d5e90fe8847cd4d378a345b245bf2dcb47519f9')
+            '5534395e21d5e5e404062cd6827f2a8cde00bb3692a2999e555aae763b773b4d')
+sha256sums_x86_64=('a17a9e153acfd46b0418c591709e4e89f08cd78c7463a8732ad64ce0fd73cd1f')
+sha256sums_aarch64=('c555c73124be765e06a397f0608fe33705231e8582e732369faf6e55700aeb74')
 
 
 package() {
