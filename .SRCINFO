@@ -1,6 +1,6 @@
 pkgbase = rustgis-bin
 	pkgdesc = Fast, free and open-source GIS for mapping, analyzing and sharing geospatial data
-	pkgver = 0.9.0
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://rustgis.app
 	arch = x86_64
@@ -21,12 +21,12 @@ pkgbase = rustgis-bin
 	optdepends = gdal: reading the vector formats GDAL supports
 	provides = rustgis
 	conflicts = rustgis
-	noextract = rustgis-0.9.0-x86_64.deb
+	noextract = rustgis-0.10.0-x86_64.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = rustgis-0.9.0-x86_64.deb::https://github.com/opengeos/RustGIS/releases/download/v0.9.0/rustgis_0.9.0_amd64.deb
-	sha256sums_x86_64 = 1cece91286bc9a4c5d407d9600dc3aed5e1da3868429da46ca1463b1ef13558c
-	source_aarch64 = rustgis-0.9.0-aarch64.deb::https://github.com/opengeos/RustGIS/releases/download/v0.9.0/rustgis_0.9.0_arm64.deb
-	sha256sums_aarch64 = d7b92eac8ee392a587a9f0d242652882be8f2d5e68ada39240c6a90a4057c37d
+	source_x86_64 = rustgis-0.10.0-x86_64.deb::https://github.com/opengeos/RustGIS/releases/download/v0.10.0/rustgis_0.10.0_amd64.deb
+	sha256sums_x86_64 = e527d0dd45f6723a273cb3be4b6b8445453b9927ac21e4f5e2e3b97b2bc79010
+	source_aarch64 = rustgis-0.10.0-aarch64.deb::https://github.com/opengeos/RustGIS/releases/download/v0.10.0/rustgis_0.10.0_arm64.deb
+	sha256sums_aarch64 = b07c74de25ce4e7562d8b92ad9e4899f882c3eb36bebd22bf8fe531beac5783e
 
 pkgname = rustgis-bin
