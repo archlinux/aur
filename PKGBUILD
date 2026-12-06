@@ -1,5 +1,5 @@
 pkgname=hyprism-shell
-pkgver=0.1.24
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Hyprland and Quickshell desktop environment with dynamic theming'
 arch=('any')
@@ -69,7 +69,7 @@ optdepends=(
 )
 backup=('etc/pam.d/hyprism-lock')
 source=("hyprism-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('cf5e396d6070fc6f09eaf2cb255c3f5397c9c183e3f5c94c2e75b51c88bf198e')
+sha256sums=('a4a9f8afd80c673aeaece62c8002305aa3be16c884a99f73270f219dc95d6b28')
 
 package() {
   cd "hyprism-${pkgver}"
