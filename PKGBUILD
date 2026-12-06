@@ -26,11 +26,11 @@
 # update check. The same recipe builds the source package `ahfail`.
 #
 #   build recipe:  https://gitea.weircon.dk/agw/gtk-ahfail
-#   download:      https://asger.weirsoe.dk/tarballz/ahfail-0.10.2-454f97eea9c0-x86_64.tar.zst
+#   download:      https://asger.weirsoe.dk/tarballz/ahfail-0.11.0-3421ffd9a299-x86_64.tar.zst
 
 pkgname=ahfail-bin
-pkgver=0.10.2
-pkgrel=2
+pkgver=0.11.0
+pkgrel=1
 pkgdesc="Screen locker that says 'ah ah ah, you didn't say the magic word' on a wrong password (prebuilt binary)"
 arch=('x86_64')
 url="https://asger.weirsøe.dk/en/projects/ahfail"
@@ -49,8 +49,8 @@ conflicts=('ahfail')
 backup=('etc/pam.d/ahfail')
 install=ahfail.install
 options=('!strip' '!debug')
-source=("https://asger.weirsoe.dk/tarballz/ahfail-0.10.2-454f97eea9c0-x86_64.tar.zst")
-sha256sums=('454f97eea9c02a4cab7b25e91b5ac050a608c4cf0143f895d7b6b01df2d34314')
+source=("https://asger.weirsoe.dk/tarballz/ahfail-0.11.0-3421ffd9a299-x86_64.tar.zst")
+sha256sums=('3421ffd9a2996ddb89cf739ad73d73f75b7b53ab1bbcd164c6968bd71a14285d')
 
 package() {
     # The tarball is a staged `meson install` tree: usr/ and etc/ at its root.
