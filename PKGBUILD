@@ -1,14 +1,14 @@
 # Maintainer: kausban <mail at kausban com>
 pkgname=openaudible-bin
-pkgver=5.3
-pkgrel=2
+pkgver=5.4
+pkgrel=1
 pkgdesc="a cross-platform audiobook manager designed for Audible users. Manage all your audiobooks with this easy-to-use desktop application"
 arch=('x86_64')
 url="https://openaudible.org"
 license=('Apache')
 depends=("desktop-file-utils" "webkit2gtk-4.1")
-source=("https://github.com/openaudible/openaudible/releases/download/v5.3/OpenAudible_5.3_x86_64.deb")
-sha512sums=('5e728fd9927bd7a15cd84fd9e2bf35e1649b8dddcc661cf6b12786b5b168cdbd7c4acba672259945e8d9720d2db915da2dad0153905f0c2fa45b08c7fab475ee')
+source=("https://github.com/openaudible/openaudible/releases/download/v5.4/OpenAudible_5.4_x86_64.deb")
+sha512sums=('cd827aa529c355bc9e325dc0e7ff2ed659247c26aebb65bebb3bea379325fb48e6424cf71f55dfb00d47be6bb66f8eb81bc6c3265c10b823ec842e89df416f58')
 
 package(){
     # Extract package data
