@@ -1,6 +1,6 @@
 # Maintainer: RXTX4816 <RXTX4816@proton.me>
 pkgname=cockpit-caddy
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Caddy reverse proxy management plugin for Cockpit"
 arch=('any')
@@ -9,7 +9,7 @@ license=('AGPL-3.0-only' 'MIT' '0BSD' 'OFL-1.1')
 depends=('cockpit')
 optdepends=('caddy: the reverse proxy server this plugin manages')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('a17a65bbae3885dcb4b02e4d27e8c279f8fadbe0815faa9865beee67f80a2b32')
+sha256sums=('480920db6667b00bd5e152f606ad353cf20225c22579a8c23b3d13b00af77394')
 
 package() {
     install -d "${pkgdir}/usr/share/cockpit/${pkgname}"
