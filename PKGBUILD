@@ -3,7 +3,7 @@
 
 pkgname=kicad-routing-tools
 _name=KiCadRoutingTools
-pkgver=0.24.3
+pkgver=0.24.4
 pkgrel=1
 pkgdesc='Rust-accelerated autorouter and routing tools for KiCad (pcbnew plugin and CLI)'
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,7 @@ options=('!lto')
 # The bus routing step also needs OR-Tools (ortools), which Arch does not package.
 optdepends=('python-pillow: board and placement rendering')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('bfcee6ab9bbdad27f450b08d66cb2d3539266f41b32cb7e2f2b1be7038db2be4')
+sha256sums=('5e2321ef9d189da3d3c2264b96898563b15f0a07805c0f160943a05ee64594de')
 
 prepare() {
     cd "$_name-$pkgver/rust_router"
