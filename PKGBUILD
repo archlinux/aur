@@ -67,7 +67,7 @@ package_ceph-libs-bin() {
     'fmt'             'gcc-libs'     'glibc'        'gperftools'      'keyutils'
     'libaio'          'libcap'       'libnbd'       'librabbitmq-c'   'librdkafka'
     'libutil-linux'   'libxcrypt'    'lua53'        'lz4'             'nss'
-    'oath-toolkit'    'openssl'      'python'       'snappy'          'systemd-libs'
+    'oath-toolkit'    'openssl-3'    'python'       'snappy'          'systemd-libs'
     'zlib'            'zstd'
 
     'python-prettytable'  'python-setuptools'  'python-yaml'
