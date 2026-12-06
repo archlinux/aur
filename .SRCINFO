@@ -1,0 +1,27 @@
+pkgbase = leantube-git
+	pkgdesc = lightweight native YouTube client for TV and desktop
+	pkgver = r0
+	pkgrel = 1
+	url = https://github.com/hyperpuncher/leantube
+	arch = x86_64
+	arch = aarch64
+	license = MIT AND Zlib AND ISC AND OFL-1.1
+	makedepends = git
+	makedepends = jq
+	makedepends = just
+	makedepends = odin>=dev_2026_12
+	depends = curl
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = mpv
+	depends = sdl3
+	depends = sdl3_image
+	depends = sdl3_ttf
+	depends = zlib
+	provides = leantube=r0
+	conflicts = leantube
+	options = !debug
+	source = leantube::git+https://github.com/hyperpuncher/leantube.git#branch=main
+	sha256sums = SKIP
+
+pkgname = leantube-git
