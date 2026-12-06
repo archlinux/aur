@@ -1,8 +1,8 @@
 # Maintainer: Matthias Braun <me@matthiasbraun.eu>
 pkgname=way-magnitator-bin
 pkgver=0.6.1
-pkgrel=1
-pkgdesc="Magnifies the screen area around the mouse cursor on Sway and other wlroots-based Wayland compositors"
+pkgrel=2
+pkgdesc="Screen magnifier and color picker for Sway and other wlroots-based compositors"
 arch=(x86_64)
 url="https://gitlab.com/bullbytes/way-magnitator"
 license=(AGPL-3.0-or-later)
