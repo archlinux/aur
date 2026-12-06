@@ -3,11 +3,11 @@
 # push-to-aur.sh replaces pkgver from the release tag before publication and
 # updpkgsums fills the checksum once that artifact is public.
 pkgname=opal-media-player-bin
-pkgver=0.9.9
+pkgver=0.9.10
 pkgrel=1
 pkgdesc="Play everything — media player, universal search, torrent streaming, local AI (official binary)"
 arch=('x86_64')
-url="https://github.com/debpalash/Opal"
+url="https://github.com/OpalPlayer/OpalPlayer"
 license=('GPL-3.0-only')
 provides=("opal-media-player=$pkgver")
 conflicts=('opal-media-player')
@@ -27,17 +27,17 @@ optdepends=(
 )
 makedepends=('gcc' 'boost' 'pkgconf')
 source=(
-    "https://github.com/debpalash/Opal/releases/download/v$pkgver/opal-$pkgver-linux-x86_64.tar.gz"
-    "Opal-$pkgver.tar.gz::https://github.com/debpalash/Opal/archive/refs/tags/v$pkgver.tar.gz"
+    "https://github.com/OpalPlayer/OpalPlayer/releases/download/v$pkgver/opal-$pkgver-linux-x86_64.tar.gz"
+    "OpalPlayer-$pkgver.tar.gz::https://github.com/OpalPlayer/OpalPlayer/archive/refs/tags/v$pkgver.tar.gz"
 )
-sha256sums=('df175bf9706d1e104e91ab5e5015bee2b59321c533129954d4ee0b123f8c7238'
-            'b83a53d9139421c26fb7ce32ac6c457907c721c431013d711b6c2804e683b62e')
+sha256sums=('c926838c4bfd87b80a0efe9d87848b9e15d5459313921507e7a309e61892daae'
+            '974a94b93abf1e484c9435ca53d51e401628778436b4757619500c26f0e2fea1')
 
 build() {
     # The wrapper owns the C++ ABI. Rebuild it against the Arch libtorrent
     # installed at package build time, without rebuilding the Opal binary.
     # Full RELRO by hand: makepkg's hardening LDFLAGS are not on this line.
-    cd "Opal-$pkgver"
+    cd "OpalPlayer-$pkgver"
     g++ -std=c++17 -O3 -shared -fPIC -Wl,-soname,libtorrent_wrapper.so \
         -Wl,-z,relro -Wl,-z,now \
         $(pkg-config --cflags libtorrent-rasterbar) src/torrent_wrapper.cpp \

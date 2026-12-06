@@ -1,8 +1,8 @@
 pkgbase = opal-media-player-bin
 	pkgdesc = Play everything — media player, universal search, torrent streaming, local AI (official binary)
-	pkgver = 0.9.9
+	pkgver = 0.9.10
 	pkgrel = 1
-	url = https://github.com/debpalash/Opal
+	url = https://github.com/OpalPlayer/OpalPlayer
 	arch = x86_64
 	license = GPL-3.0-only
 	makedepends = gcc
@@ -18,11 +18,11 @@ pkgbase = opal-media-player-bin
 	optdepends = yt-dlp: YouTube playback and downloads
 	optdepends = streamlink: live stream resolution
 	optdepends = onnxruntime: OCR bubble detection
-	provides = opal-media-player=0.9.9
+	provides = opal-media-player=0.9.10
 	conflicts = opal-media-player
-	source = https://github.com/debpalash/Opal/releases/download/v0.9.9/opal-0.9.9-linux-x86_64.tar.gz
-	source = Opal-0.9.9.tar.gz::https://github.com/debpalash/Opal/archive/refs/tags/v0.9.9.tar.gz
-	sha256sums = df175bf9706d1e104e91ab5e5015bee2b59321c533129954d4ee0b123f8c7238
-	sha256sums = b83a53d9139421c26fb7ce32ac6c457907c721c431013d711b6c2804e683b62e
+	source = https://github.com/OpalPlayer/OpalPlayer/releases/download/v0.9.10/opal-0.9.10-linux-x86_64.tar.gz
+	source = OpalPlayer-0.9.10.tar.gz::https://github.com/OpalPlayer/OpalPlayer/archive/refs/tags/v0.9.10.tar.gz
+	sha256sums = c926838c4bfd87b80a0efe9d87848b9e15d5459313921507e7a309e61892daae
+	sha256sums = 974a94b93abf1e484c9435ca53d51e401628778436b4757619500c26f0e2fea1
 
 pkgname = opal-media-player-bin
