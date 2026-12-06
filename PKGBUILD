@@ -1,7 +1,7 @@
 # Maintainer: Athulkrishna <athulkrishnasv2015@gmail.com>
 pkgname=texturecraft-bin
 _pkgname=texturecraft
-pkgver=0.6.1
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Paint PBR textures directly on 3D meshes (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ conflicts=("$_pkgname")
 options=('!strip')
 source_x86_64=("$_pkgname-$pkgver-linux-x86_64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-linux-aarch64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-aarch64.tar.gz")
-sha256sums_x86_64=('e17d14a1ebb9f611da461708c29888750f982fdd7f0cd11e1690ec4a84068600')
-sha256sums_aarch64=('57e69b79f02ddb196f28708a94b38c0777fdbe6afcf35d88735e4ec831c31288')
+sha256sums_x86_64=('e4007e1d315136b0413c62a12ea97825db25cf4f192b86f97c2977efa1a17f3b')
+sha256sums_aarch64=('f9ca3ba61f29865fee4556d9a667d40ae3211470e2ba74e5dc18ecde8fe5b18c')
 
 package() {
 	local _root="$srcdir/$_pkgname-$pkgver-linux-$CARCH"
