@@ -1,6 +1,6 @@
 # Maintainer: Martin Kopecký <kopecky@thekrew.app>
 pkgname=spot-bin
-pkgver=0.13.0
+pkgver=0.13.1
 pkgrel=1
 pkgdesc='TOML+CSS dialog runtime for Wayland (layer-shell overlays), prebuilt binary'
 arch=('x86_64')
@@ -18,10 +18,10 @@ source=("spot-linux-x64-$pkgver::$_release/spot-linux-x64"
         "spot-approve-linux-x64-$pkgver::$_release/spot-approve-linux-x64"
         "spot-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 noextract=("spot-linux-x64-$pkgver" "spot-mod-host-linux-x64-$pkgver" "spot-approve-linux-x64-$pkgver")
-sha256sums=('cc35ebaab2be8c39c33478964cc97ce60b23507b9d3fb9f69b617e778bf0fdda'
+sha256sums=('32c21ba858b8108287a85dcce942d18b5e502ebc10593940047136c302b2214b'
             'b6c17fb10f35aa64e7f76105314cc6759743fb1da7e67b5e0ed45aea30424398'
             '84b4417e29735965c7d49fd947c69bbe70481aa15e7976ecf4f448140e0812eb'
-            '812fd63b9e940d7228ce45f2cc15a8d06ff77828a8843867d66455438cd1935a')
+            '61306bc79b56401c8023583dcfc4d76bcba65a00763de8f805f0f4a0a8fdcaed')
 
 package() {
   install -Dm755 "$srcdir/spot-linux-x64-$pkgver" "$pkgdir/usr/bin/spot"
@@ -33,6 +33,9 @@ package() {
   # runs it as from the escalator (SUDO_ASKPASS, fixed in the script).
   ln -s /usr/bin/spot "$pkgdir/usr/lib/spot/spot-askpass"
   cd "$srcdir/spot-$pkgver"
+  # The launcher's ready-made sources (docs/launcher.md#recipes): configs name them
+  # by this path, so they work without being copied onto the PATH.
+  [ ! -d examples/sources ] || install -Dm755 -t "$pkgdir/usr/lib/spot/sources" examples/sources/*.sh
   # An example only: installing an escalator is your own act.
   install -Dm755 packaging/escalate.example "$pkgdir/usr/share/spot/escalate.example"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
