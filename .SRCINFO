@@ -1,9 +1,8 @@
 pkgbase = mate-menu
 	pkgdesc = Advanced menu for MATE Panel, a fork of MintMenu
 	pkgver = 26.10.1
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/ubuntu-mate/mate-menu
-	install = mate-menu.install
 	arch = any
 	license = GPL-2.0-or-later
 	makedepends = python-distutils-extra
