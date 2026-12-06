@@ -1,0 +1,26 @@
+pkgbase = americas-launcher-git
+	pkgdesc = Launcher that sets up, updates, builds and launches Xbox Series X|S (GDK) compatibility runners (native Linux build)
+	pkgver = 2.3.0.r43.g6432de4
+	pkgrel = 1
+	url = https://github.com/isaac-btw/AmericasLauncher-linux
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = dotnet-sdk>=10.0
+	makedepends = git
+	depends = dotnet-runtime>=10.0
+	depends = fontconfig
+	depends = libx11
+	depends = libice
+	depends = libsm
+	depends = git
+	optdepends = rust: build source-based runners
+	optdepends = distrobox: Linux - Bazzite runner bridge script
+	provides = americas-launcher
+	conflicts = americas-launcher
+	conflicts = americas-launcher-bin
+	options = !strip
+	options = !debug
+	source = americas-launcher::git+https://github.com/isaac-btw/AmericasLauncher-linux.git
+	sha256sums = SKIP
+
+pkgname = americas-launcher-git
