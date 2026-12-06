@@ -1,6 +1,6 @@
 # Maintainer: tuanlyphong
 pkgname=anime_tui
-pkgver=r54.g0af11a8
+pkgver=r55.g657838b
 pkgrel=1
 pkgdesc='Terminal anime browser and player'
 arch=('any')
