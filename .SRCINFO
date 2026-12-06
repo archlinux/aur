@@ -1,6 +1,6 @@
 pkgbase = typbase-bin
 	pkgdesc = Local-first knowledge base made for Typst and the Atmosphere.
-	pkgver = 0.5.5
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/lemueldls/typbase
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = typbase-bin
 	depends = webkit2gtk-4.1
 	options = !strip
 	options = !emptydirs
-	source_x86_64 = https://github.com/lemueldls/typbase/releases/download/typbase-v0.5.5/Typbase_0.5.5_amd64.deb
-	sha256sums_x86_64 = 86fc36dea7ecf4882c8baeeb9cff014940fe003ea33098584fddce59a5e15609
+	source_x86_64 = https://github.com/lemueldls/typbase/releases/download/typbase-v0.6.0/Typbase_0.6.0_amd64.deb
+	sha256sums_x86_64 = 36ebc5d53261867c3f5f3938b6958b95b061fee7ceff516b07a379122e8de236
 
 pkgname = typbase-bin
