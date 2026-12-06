@@ -1,6 +1,6 @@
 pkgbase = backblaze-b2
 	pkgdesc = Backblaze B2 Command Line Client
-	pkgver = 4.4.2
+	pkgver = 5.0.4
 	pkgrel = 1
 	url = https://github.com/Backblaze/B2_Command_Line_Tool
 	arch = any
@@ -21,7 +21,7 @@ pkgbase = backblaze-b2
 	depends = python-tqdm
 	depends = python-platformdirs
 	depends = python-pydantic
-	source = https://github.com/Backblaze/B2_Command_Line_Tool/releases/download/v4.4.2/b2-4.4.2.tar.gz
-	sha256sums = 61ac927da23e5c69bbc87b217b21cec442c809f890bc07e2dcc9f66a75e2d60b
+	source = https://github.com/Backblaze/B2_Command_Line_Tool/releases/download/v5.0.4/b2-5.0.4.tar.gz
+	sha256sums = cdb66732a0118ec7bcc0298211d387451cea14f6349544dbc7d6ec3d17e0bde9
 
 pkgname = backblaze-b2

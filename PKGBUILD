@@ -2,7 +2,7 @@
 
 pkgname=backblaze-b2
 _pkgname=b2
-pkgver=4.4.2
+pkgver=5.0.4
 pkgrel=1
 pkgdesc='Backblaze B2 Command Line Client'
 url='https://github.com/Backblaze/B2_Command_Line_Tool'
@@ -30,7 +30,7 @@ license=('MIT')
 arch=('any')
 
 source=("https://github.com/Backblaze/B2_Command_Line_Tool/releases/download/v${pkgver}/${_pkgname}-${pkgver}.tar.gz")
-sha256sums=('61ac927da23e5c69bbc87b217b21cec442c809f890bc07e2dcc9f66a75e2d60b')
+sha256sums=('cdb66732a0118ec7bcc0298211d387451cea14f6349544dbc7d6ec3d17e0bde9')
 
 build() {
     cd ${srcdir}/${_pkgname}-${pkgver}
