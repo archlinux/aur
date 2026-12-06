@@ -1,6 +1,6 @@
 pkgbase = cyberdog-bin
 	pkgdesc = Modern SSH/SFTP manager: file explorer, terminal, server health dashboard and quick actions
-	pkgver = 1.18.0
+	pkgver = 1.19.0
 	pkgrel = 1
 	url = https://github.com/pickywawa/cyberdog
 	arch = x86_64
@@ -33,11 +33,11 @@ pkgbase = cyberdog-bin
 	depends = hicolor-icon-theme
 	conflicts = cyberdog
 	options = !strip
-	source = README-1.18.0.md::https://raw.githubusercontent.com/pickywawa/cyberdog/v1.18.0/README.md
-	source = LICENSE-1.18.0::https://raw.githubusercontent.com/pickywawa/cyberdog/v1.18.0/LICENSE
-	sha256sums = 985f87c799d55e83d28a37da940e22ecf289553b4f6cb0d9cbc9fbb6ccf4532d
+	source = README-1.19.0.md::https://raw.githubusercontent.com/pickywawa/cyberdog/v1.19.0/README.md
+	source = LICENSE-1.19.0::https://raw.githubusercontent.com/pickywawa/cyberdog/v1.19.0/LICENSE
+	sha256sums = d66e1b5d3a47a4e25431a25628781951010d8b0b4b039f815d021323321c7494
 	sha256sums = 6fb2a4ba14ccdf8691158f5dae6eb13e4381be8070f2d78182efbd4239cc4f68
-	source_x86_64 = cyberdog-x86_64-1.18.0.deb::https://github.com/pickywawa/cyberdog/releases/download/v1.18.0/Cyberdog-1.18.0-linux-amd64.deb
-	sha256sums_x86_64 = ad060a98d64935bf87c040c042fdecf91cc6b3bbccee8e44b3dea6c203439403
+	source_x86_64 = cyberdog-x86_64-1.19.0.deb::https://github.com/pickywawa/cyberdog/releases/download/v1.19.0/Cyberdog-1.19.0-linux-amd64.deb
+	sha256sums_x86_64 = f4cb9aa97cef45c4c715dba6d1b35e29fb32c2e9671daf9be164c5fbbe5d4731
 
 pkgname = cyberdog-bin
