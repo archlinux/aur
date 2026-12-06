@@ -4,7 +4,7 @@
 pkgname=krita-ai-diffusion
 pkgver=1.53.0.r6.gdda58d1
 pkgrel=1
-pkgdesc="A plugin to use generative AI in image painting and editing workflows from within Krita"
+pkgdesc="Streamlined interface for generating images with AI in Krita. Inpaint and outpaint with optional text prompt, no tweaking required"
 arch=('any')
 url="https://github.com/Acly/krita-ai-diffusion"
 license=('GPL-3.0-or-later')
