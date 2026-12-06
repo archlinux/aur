@@ -1,7 +1,7 @@
 # Maintainer: papacasper <chj1axr0 at gmail dot com>
 # Source of truth: https://github.com/papacasper/rokast/tree/main/packaging/aur (playbooks/release.md, "AUR").
 pkgname=rokast
-pkgver=0.9.0
+pkgver=0.9.1
 pkgrel=1
 pkgdesc='Mirror your Linux screen to a Roku TV over native Miracast, with nothing installed on the TV'
 arch=(x86_64)
@@ -22,7 +22,7 @@ optdepends=('polkit: one password prompt per mirror, and none for the rokast gro
             'xdg-desktop-portal: Wayland capture')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/papacasper/rokast/archive/v$pkgver.tar.gz"
         'https://w1.fi/releases/wpa_supplicant-2.11.tar.gz')
-sha256sums=('9767b7bddc6117796ba6fea09006e6eec966bd99d3bea6df403aa226c9eaf938'
+sha256sums=('c46e03cb207e2c79a69214d94e063bb7b42aaee433a41382088f9289738dd6f8'
             '912ea06f74e30a8e36fbb68064d6cdff218d8d591db0fc5d75dee6c81ac7fc0a')
 
 prepare() {
