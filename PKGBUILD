@@ -6,8 +6,8 @@
 
 pkgname=qgpgme-qt5
 _pkgbase=gpgme
-pkgver=2.1.0
-pkgrel=3
+pkgver=2.2.0
+pkgrel=1
 pkgdesc="Qt5 bindings for GPGme"
 arch=('x86_64' 'i686' 'pentium4')
 url='https://gnupg.org/software/gpgme/index.html'
@@ -27,7 +27,7 @@ depends=(gcc-libs
 validpgpkeys=('6DAA6E64A76D2840571B4902528897B826403ADA'  # Werner Koch (dist signing 2020)
               'AC8E115BF73E2D8D47FA9908E98E9B2D19C6C8BD') # Niibe Yutaka (GnuPG Release Key)
 source=(git+https://github.com/gpg/gpgmeqt#tag=gpgmeqt-$pkgver)
-sha256sums=('2601b9fafa0b974768d24112613d839e1b6828ec5a7f2fb8b02fb601fcef6e39')
+sha256sums=('e1d079823d5dc85eedefb61682690a5cc7a79be2a1cf9a2421657d2fbb266d46')
 
 build() {
   cmake -B build -S gpgmeqt \
