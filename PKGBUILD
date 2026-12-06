@@ -9,7 +9,7 @@
 # runs transmission-remote, but namcap only sees libraries that binaries
 # link against.
 pkgname=transmissiontui
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Terminal UI for a (remote) Transmission daemon"
 arch=(any)
@@ -30,8 +30,8 @@ source=(
     "transmissiontui-${pkgver}.1::${_raw}/man/transmissiontui.1"
     "LICENSE-${pkgver}::${_raw}/LICENSE"
 )
-b2sums=('d7b26cebb49207b44667a6881a61a2cd273ab3cbd961d6c860c2ba25cdc4ef1568ca87d89b7ad04c7a78c440f20fb56342b42958caedcb7c1c33f100c38842ce'
-        '5f5d3b79199277fea22d6e20a64416c84452462a93fabbcaeb626d3b01192b8ba2f9234b10087008a679304e8eb97e4ae5df0bfe28b18cd0e79393656c13c2ce'
+b2sums=('e11feb676df6b82340484eb26f24bc692b4a11edbb9c1599a92cbbb15afd4a569d5fd61f81cb8d8f71211f9710f93119f8ef568bb5836125c5c60b7f5fdce199'
+        '283adcd784b0ed0a103f4c89edca84c29f9e424c3e4e5a51d2c64253738392deed226acb8f11d51c7fe987200cb22bd7c1dc424645c5f4bed83ac7833f1eefad'
         'b6829320f725e3e45c4807ef5deb4738a691fb3ab146d8531b81fdbccd8376a826c8ec76165985cdf37d534f68e395652c96841ba7636c4bd34c49b7c7b3a9ec')
 
 package() {
