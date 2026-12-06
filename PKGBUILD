@@ -1,6 +1,6 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=vulkan-caps-viewer-x11-bin
-pkgver=4.13
+pkgver=4.14
 pkgrel=1
 epoch=1
 pkgdesc="Vulkan Hardware Capability Viewer"
@@ -17,8 +17,8 @@ provides=('vulkan-caps-viewer')
 conflicts=('vulkan-caps-viewer')
 source_x86_64=("https://vulkan.gpuinfo.org/downloads/vulkancapsviewer_${pkgver}_linux64.AppImage")
 source_aarch64=("https://vulkan.gpuinfo.org/downloads/vulkancapsviewer_${pkgver}_linux64_aarch64.AppImage")
-sha256sums_x86_64=('128b9d4c31c71b773c409bfe39439bd5258f495f342e2f2a631f49549d47493c')
-sha256sums_aarch64=('286d047a840127cc82bc88f4f074ec55d2080f23e282c9a902cb95340d1f2ba3')
+sha256sums_x86_64=('2e38fe527535029befb38a0a209fb55aa1301dc8f38443104fb4f39b38bfbd54')
+sha256sums_aarch64=('6b71318a7bb495ee6698d80591c9fadd3e2ed9d148f00da7ee87180e8562bc72')
 
 prepare() {
   if [ $CARCH == "aarch64" ]; then

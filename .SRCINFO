@@ -1,6 +1,6 @@
 pkgbase = vulkan-caps-viewer-x11-bin
 	pkgdesc = Vulkan Hardware Capability Viewer
-	pkgver = 4.13
+	pkgver = 4.14
 	pkgrel = 1
 	epoch = 1
 	url = https://vulkan.gpuinfo.org
@@ -13,9 +13,9 @@ pkgbase = vulkan-caps-viewer-x11-bin
 	depends = vulkan-icd-loader
 	provides = vulkan-caps-viewer
 	conflicts = vulkan-caps-viewer
-	source_x86_64 = https://vulkan.gpuinfo.org/downloads/vulkancapsviewer_4.13_linux64.AppImage
-	sha256sums_x86_64 = 128b9d4c31c71b773c409bfe39439bd5258f495f342e2f2a631f49549d47493c
-	source_aarch64 = https://vulkan.gpuinfo.org/downloads/vulkancapsviewer_4.13_linux64_aarch64.AppImage
-	sha256sums_aarch64 = 286d047a840127cc82bc88f4f074ec55d2080f23e282c9a902cb95340d1f2ba3
+	source_x86_64 = https://vulkan.gpuinfo.org/downloads/vulkancapsviewer_4.14_linux64.AppImage
+	sha256sums_x86_64 = 2e38fe527535029befb38a0a209fb55aa1301dc8f38443104fb4f39b38bfbd54
+	source_aarch64 = https://vulkan.gpuinfo.org/downloads/vulkancapsviewer_4.14_linux64_aarch64.AppImage
+	sha256sums_aarch64 = 6b71318a7bb495ee6698d80591c9fadd3e2ed9d148f00da7ee87180e8562bc72
 
 pkgname = vulkan-caps-viewer-x11-bin
