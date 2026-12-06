@@ -6,20 +6,21 @@
 # checkout instead.
 
 pkgname=hauler
-pkgver=0.2.9
+pkgver=0.3.1
 pkgrel=1
 pkgdesc='Fast, resumable download manager: segmented engine, systemd daemon and Kirigami app'
 arch=('x86_64')
 url='https://github.com/asafelobotomy/hauler'
 license=('GPL-3.0-or-later' 'MIT OR Apache-2.0')
-depends=('libgcc' 'libstdc++' 'glibc' 'qt6-base' 'qt6-declarative'
+depends=('libgcc' 'openssl' 'libstdc++' 'glibc' 'qt6-base' 'qt6-declarative'
          'kirigami' 'kitemmodels' 'qqc2-desktop-style')
 makedepends=('cargo')
+install=hauler.install
 optdepends=('uq: Downloads widget in the bar, "Download with hauler" in look=see>do_ and the Downloads page in Settings')
 # Rust links its own LTO; makepkg's C/C++ LTO flags break the cxx-qt objects.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('434e7573ab64db7f20444658f8334177fea8ab9fcfc3a47d7168d55afb3d0230')
+sha256sums=('a9b635f7f5455406cbc91d607f7243fcb29bd596203f502281cefb76e02b696e')
 
 conflicts+=('oysterav<0.5.0' 'uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
@@ -51,6 +52,9 @@ package() {
   install -Dm644 -t "$pkgdir/usr/share/uq/settings/pages/hauler" uq/pages/hauler/*
   install -Dm644 -t "$pkgdir/usr/share/uq/diag" uq/diag/hauler.toml
   install -Dm644 -t "$pkgdir/usr/share/dbus-1/services" uq/dbus/org.hauler.Hauler1.service
+  # Browser extension (hauler browser install) and its native messaging helper.
+  install -Dm644 -t "$pkgdir/usr/share/hauler/browser/chromium" browser/chromium/*
+  install -Dm755 dist/native-host "$pkgdir/usr/lib/hauler/native-host"
   install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" COPYING LICENSE-MIT LICENSE-APACHE
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 }

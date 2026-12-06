@@ -1,0 +1,16 @@
+# Keeps Hauler's browser extension (hauler browser install) in step with the package.
+
+post_upgrade() {
+  if [ -f /var/lib/hauler/browser/id ]; then
+    /usr/bin/hauler browser install >/dev/null 2>&1 || echo "hauler: run 'hauler browser install' to update the browser extension"
+  fi
+}
+
+post_remove() {
+  rm -f /etc/opt/chrome/policies/managed/hauler.json /etc/chromium/policies/managed/hauler.json \
+    /etc/brave/policies/managed/hauler.json /etc/opt/vivaldi/policies/managed/hauler.json \
+    /etc/opt/edge/policies/managed/hauler.json \
+    /etc/opt/chrome/native-messaging-hosts/io.github.asafelobotomy.hauler.json \
+    /etc/chromium/native-messaging-hosts/io.github.asafelobotomy.hauler.json
+  rm -rf /var/lib/hauler/browser
+}
