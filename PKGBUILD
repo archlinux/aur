@@ -2,8 +2,8 @@
 # Contributor: gilcu3
 _pkgname=ctranslate2
 pkgname=python-$_pkgname-bin
-pkgver=4.9.0
-pkgrel=2
+pkgver=4.9.2
+pkgrel=1
 pkgdesc="CTranslate2 is a C++ and Python library for efficient inference with Transformer models."
 arch=('x86_64' 'aarch64')
 url="https://github.com/OpenNMT/CTranslate2"
@@ -28,5 +28,5 @@ package() {
     local _wheel="_wheel_name_${CARCH}"
     python -m installer --destdir="$pkgdir" "$srcdir/${!_wheel}"
 }
-sha256sums_x86_64=('1f1c344d26368f8dc2d4b46a6d9a7115fa6308124b82de64dcaa6f6907b1e97a')
-sha256sums_aarch64=('a8c74d2c77ff23560b29dad4ebbf61b1bc5e19da40b69e60edf14cc582d75926')
+sha256sums_x86_64=('81d33ffa285c16ae5e3525d800b2c8227163b1e5ffe685416afa11b653e4aba5')
+sha256sums_aarch64=('f491a3bddb3ed129b2f6bbbab98ca39290935adba3ab2a0f1b73c25ad135ed41')
