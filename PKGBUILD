@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=kubesplaining-bin
-pkgver=1.4.0
+pkgver=1.6.0
 pkgrel=1
 pkgdesc="Kubernetes security assessment for RBAC, pod escape and privilege escalation paths"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/kubesplaining_${pkgver}_Linux_x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/kubesplaining_${pkgver}_Linux_arm64.tar.gz")
-sha256sums_x86_64=('975eff19ab0483d8166bfd922ecc865df1c2aa3df25886bfd5f328e82416a132')
-sha256sums_aarch64=('70cba89dc711264b0c30ce6505af37679580a9889acff20fd05cb0d628fb195c')
+sha256sums_x86_64=('8edb62b0efdcc5dcfe5a5acee296cb0b6c09d9c5d878e726ae36c4371c071238')
+sha256sums_aarch64=('ac24bcb61810020c1eca41c0be50011516e55c8ea3cece8061b8ced992ea1ea6')
 
 package() {
   install -Dm755 "kubesplaining" "${pkgdir}/usr/bin/kubesplaining"
