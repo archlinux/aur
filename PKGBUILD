@@ -2,7 +2,7 @@
 # Maintainer: rsteube <rsteube@users.noreply.github.com>
 
 pkgname='carapace-bin'
-pkgver=1.8.5
+pkgver=1.8.6
 pkgrel=1
 pkgdesc='A multi-shell completion binary'
 url='https://github.com/carapace-sh/carapace-bin'
@@ -13,13 +13,13 @@ conflicts=('carapace')
 optdepends=('carapace-aws-bin: for enriched aws completion' 'carapace-ffmpeg-bin: for FFmpeg completion' 'carapace-magick-bin: for ImageMagick completion')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/carapace-sh/carapace-bin/releases/download/v${pkgver}/carapace-bin_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('20e535215f9eeeb8257b3a2d5e9be909e676ca8bdb54cf2b26c03542337fe3c2')
+sha256sums_aarch64=('38757844ffcecb792767d66a68479711997400c36b7b8bc94686dd608b26683d')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/carapace-sh/carapace-bin/releases/download/v${pkgver}/carapace-bin_${pkgver}_linux_386.tar.gz")
-sha256sums_i686=('9c0178200925d9ccb29f6196c8d1386f2536c10c36439e8fc988d0f8ae310122')
+sha256sums_i686=('e02d78030213ebff5d67f8a61b53954b21550f932b35e15509dbb5be076f969c')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/carapace-sh/carapace-bin/releases/download/v${pkgver}/carapace-bin_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('e0543a02199ecec90fc4f0dc2c5bd52bdc995b72a9f3c4788f82b13d62669436')
+sha256sums_x86_64=('d9e4b66ff3085a92637baa77f5543f3e1d1344414e0c1086871e9cd4645532ae')
 
 package() {
   install -Dm755 "./carapace" "${pkgdir}/usr/bin/carapace"
