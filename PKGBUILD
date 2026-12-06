@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A command-line knowledge store. It captures text, URLs, and commands, extracts structured metadata, and makes everything searchable."
 
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,8 +27,8 @@ options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('e7df359709b0abee887d165dc6a572abfacb796e5fb2add4dc05293404ade01c')
-sha256sums_aarch64=('8791556801122c57f8bda15393e0787e30dc48fe5487ddfb2a21a32c26ec6c37')
+sha256sums_x86_64=('926db0e18561b4ed7f69cad2ac01a1d5c9ba1689555a339cd4635857d6488f42')
+sha256sums_aarch64=('e3873d27e77c2b3d3e5132fd8b23e340b41bb35da1083980a1e655b555010b68')
 
 package() {
 	cd "${srcdir}/" || exit
