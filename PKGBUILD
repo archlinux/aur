@@ -1,12 +1,11 @@
 # Maintainer: Carmine Paolino <carmine@paolino.me>
 pkgname=hyprmoncfg-git
-pkgver=r452.af09d3e
+pkgver=r478.38f14d6
 pkgrel=1
 pkgdesc="Terminal-first monitor configurator and auto-switching daemon for Hyprland"
 arch=('x86_64' 'aarch64')
 url="https://github.com/crmne/hyprmoncfg"
 license=('MIT')
-install="${pkgname}.install"
 depends=('hyprland' 'xdg-terminal-exec')
 makedepends=('git' 'go')
 optdepends=('systemd: user service for automatic profile switching')
