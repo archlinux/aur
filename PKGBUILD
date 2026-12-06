@@ -67,39 +67,12 @@ set_env(){
 set_lto(){
   # libente_auth_frb.so: undefined symbol: ring_core_0_17_14__LIMB_is_zero
   # Add -ffat-lto-objects flag to LTOFLAGS to prevent undefined symbol.
-  # If lto is specified in the PKGBUILD options, or if lto is specified in makepkg.conf and !lto is not specified in the PKGBUILD options,
-  [[ -n $(printf '%s\n' ${OPTIONS[@]} | grep -x 'lto') ]] && \
-  [[ -z $(printf '%s\n' ${options[@]} | grep -x '!lto') ]] || \
-  [[ -n $(printf '%s\n' ${options[@]} | grep -x 'lto') ]] \
-  && LTO=on \
-  || LTO=off
-
-  if [[ "$LTO" == "on" ]];then
-    export LTOFLAGS_="$LTOFLAGS"
-    : "${CC:=$(command -v gcc || command -v clang)}"
-    case "$CC" in
-      *gcc*)
-          if [ -n "$LTOFLAGS" ]; then
-              LTOFLAGS="$LTOFLAGS -fuse-linker-plugin -ffat-lto-objects"
-          else
-              LTOFLAGS="-ffat-lto-objects"
-          fi
-          export LTOFLAGS
-		  ;;
-	  *clang*)
-          # for musl-gcc
-          if [ -n "$LTOFLAGS" ]; then
-              LTOFLAGS="$LTOFLAGS -fuse-linker-plugin -ffat-lto-objects"
-          else
-              LTOFLAGS="-ffat-lto-objects"
-          fi
-          export LTOFLAGS
-		;;
-    esac
+  if [ -n "$LTOFLAGS" ]; then
+    LTOFLAGS="$LTOFLAGS -fuse-linker-plugin -ffat-lto-objects"
+  else
+    LTOFLAGS="-ffat-lto-objects"
   fi
-  echo "CC:" $CC
-  echo "pre LTOFLAGS:" $LTOFLAGS_
-  echo "LTOFLAGS:" $LTOFLAGS
+  export LTOFLAGS
 }
 
 prepare(){
