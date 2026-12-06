@@ -14,7 +14,7 @@ makedepends=(git rust)
 provides=(coreutils)
 conflicts=({uutils-,}coreutils)
 source=("${pkgname%-git}::git+${url}.git"
-# closed-stdio-no-dev-abort.patch::https://github.com/uutils/coreutils/pull/16299.patch
+# avoid-3-fcntl.patch::https://github.com/uutils/coreutils/pull/16928.patch
 # stty-any-speed.patch::https://github.com/uutils/coreutils/pull/15299.patch
 )
 b2sums=('SKIP')
@@ -30,7 +30,7 @@ export RUSTFLAGS="${RUSTFLAGS} -C force-unwind-tables=no --cfg=linux_latest" # r
 package(){
   cd ${pkgname%-git}
   export CARGOFLAGS+=" --features openssl"
-  # git apply ../closed-stdio-no-dev-abort.patch
+  # git apply ../avoid-3-fcntl.patch.patch
   # git apply ../stty-any-speed.patch
   export DESTDIR="$pkgdir" PREFIX=/usr PROFILE=release MULTICALL=y MANPAGES=y COMPLETIONS=y LOCALES=y
   make install LIBSTDBUF_DIR=/usr/lib/${pkgname%-git} SKIP_UTILS="arch kill more uptime hostname" #expand factor hostid unexpand pinky ptx sum shred shuf"
