@@ -1,6 +1,6 @@
 pkgbase = bdm
 	pkgdesc = Best Display Manager - GTK4/Wayland/X11 display manager with Lua plugins and wscreensavers support
-	pkgver = 0.1.5
+	pkgver = 0.1.6
 	pkgrel = 1
 	url = https://github.com/chrisfair/bdm
 	install = bdm.install
@@ -20,7 +20,7 @@ pkgbase = bdm
 	backup = etc/bdm/greeter-hyprland.conf
 	backup = etc/bdm/greeter-hyprland.lua
 	backup = etc/pam.d/bdm
-	source = bdm-0.1.5.tar.gz::https://github.com/chrisfair/bdm/archive/refs/tags/v0.1.5.tar.gz
-	sha256sums = 3359930dd79415756f37177717875bc6c2289d515a991564cf98c1c28c2fc671
+	source = bdm-0.1.6.tar.gz::https://github.com/chrisfair/bdm/archive/refs/tags/v0.1.6.tar.gz
+	sha256sums = 8c0456bf140312061ee6e53c83ba38076697786e01955560e3f55a6d699a53f2
 
 pkgname = bdm

@@ -1,6 +1,6 @@
 # Maintainer: Christopher Fair <christopherpatrickfair@gmail.com>
 pkgname=bdm
-pkgver=0.1.5
+pkgver=0.1.6
 pkgrel=1
 pkgdesc="Best Display Manager - GTK4/Wayland/X11 display manager with Lua plugins and wscreensavers support"
 arch=('x86_64')
@@ -21,7 +21,7 @@ backup=(
     'etc/pam.d/bdm'
 )
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/chrisfair/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('3359930dd79415756f37177717875bc6c2289d515a991564cf98c1c28c2fc671')
+sha256sums=('8c0456bf140312061ee6e53c83ba38076697786e01955560e3f55a6d699a53f2')
 
 build() {
     cd "${srcdir}/${pkgname}-${pkgver}"
