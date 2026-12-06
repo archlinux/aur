@@ -1,6 +1,6 @@
 pkgbase = python-memory-graph
 	pkgdesc = Generate intuitive graphs of your Python data
-	pkgver = 0.3.94
+	pkgver = 0.3.95
 	pkgrel = 1
 	url = https://github.com/bterwijn/memory_graph
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = python-memory-graph
 	depends = python-graphviz
 	depends = python-numpy
 	depends = python-pandas
-	source = https://files.pythonhosted.org/packages/source/m/memory_graph/memory_graph-0.3.94.tar.gz
-	sha256sums = f8766f459ada6ee53a923e0a4fceaeb30c64b55ad7792694439d9e25f2c9d96a
+	source = https://files.pythonhosted.org/packages/source/m/memory_graph/memory_graph-0.3.95.tar.gz
+	sha256sums = 8831f550cb20b785e1c0205eda8edfa7f52eaee62106964e62f637561682c79e
 
 pkgname = python-memory-graph
