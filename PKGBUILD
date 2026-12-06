@@ -1,6 +1,6 @@
 # Maintainer: Sam Zuk <sam11120a@gmail.com>
 pkgname=vmpc2000xl-vst3-bin
-pkgver=0.9.20
+pkgver=0.9.21
 pkgrel=1
 pkgdesc='MPC2000XL sampler emulator (VST3)'
 arch=('x86_64')
@@ -31,7 +31,7 @@ source=(
     "https://github.com/izzyreal/vmpc-juce/raw/refs/tags/v${pkgver}/LICENSE.txt"
 )
 sha256sums=(
-    '88848e79acfbef1262a21e26beef6ee30a3b1ea9a6dcfda7b02bc51c6c2ef7b7'
+    '81db864e45712ebb7202bc8777a99387eb4c845dd886aa87972033596be21311'
     '74d4b1d28e6c83c6a1ec1802526d89dd0c380bdfc3d352f2f5128680f03d3acb'
     '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
 )
