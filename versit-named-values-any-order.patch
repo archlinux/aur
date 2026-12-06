@@ -1,63 +1,99 @@
-From 3518fdc2af412be7b257414c413d587c7da71fe3 Mon Sep 17 00:00:00 2001
+From 4bd67802d3044ef8bc0ea82347fb6a57805893e1 Mon Sep 17 00:00:00 2001
 From: Christian Pfeiffer <cpfeiffer@rev-crew.info>
-Date: Fri, 4 Dec 2026 20:17:41 +0100
-Subject: [PATCH] test(core): accept the named values of a versit element in
- any order
+Date: Sun, 6 Dec 2026 11:09:36 +0100
+Subject: [PATCH] test(core): compare named values of versit elements in any
+ order
 
-test_rendering compared the rendering of an element with three named
-values against the two orders older GNUstep releases produced. The
-renderer orders them by the keys of their dictionary, which follow the
-hash function of the Foundation library: gnustep-base 1.32 gives a third
-order, and the test failed. Accept any order of the three values.
+The named values of an element are rendered in the order of the keys of
+their dictionary, which depends on the hash function of the Foundation
+library. test_rendering only accepted two of the orders of its three
+named values, and fails with gnustep-base 1.32, which renders a third;
+the check of a parsed element's versit string was commented out for the
+same reason.
+
+Compare them in any order with hasNamedValues(), and enable that check
+again.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
- Tests/Unit/TestVersit.m | 25 ++++++++++++++++++++++---
- 1 file changed, 22 insertions(+), 3 deletions(-)
+ Tests/Unit/TestVersit.m | 50 ++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 45 insertions(+), 5 deletions(-)
 
 diff --git a/Tests/Unit/TestVersit.m b/Tests/Unit/TestVersit.m
-index 17312eb..39d7610 100644
+index 17312eb..000e753 100644
 --- a/Tests/Unit/TestVersit.m
 +++ b/Tests/Unit/TestVersit.m
-@@ -40,6 +40,10 @@
-   CardVersitRenderer *renderer;
-   NSString *result;
-   NSString *error;
-+  NSArray *named;
-+  NSString *rendered;
-+  NSUInteger count;
-+  BOOL matches;
+@@ -28,6 +28,41 @@
+ @interface TestVersit : SOGoTest
+ @end
  
-   renderer = [CardVersitRenderer new];
-   [renderer autorelease];
-@@ -83,9 +87,24 @@
++/* Whether a versit string is the prefix, the named values in any order,
++   separated by semicolons, and the suffix: the named values of an element
++   come in the order of the keys of their dictionary, which depends on the
++   hash function of the Foundation library. */
++static BOOL
++hasNamedValues (NSString *versit, NSString *prefix, NSArray *named,
++                NSString *suffix)
++{
++  NSString *values;
++  NSUInteger count, max;
++
++  if ([versit length] < [prefix length] + [suffix length]
++      || ![versit hasPrefix: prefix] || ![versit hasSuffix: suffix])
++    return NO;
++
++  values = [versit substringWithRange:
++                     NSMakeRange ([prefix length],
++                                  [versit length] - [prefix length]
++                                  - [suffix length])];
++  if ([values length] != [[named componentsJoinedByString: @";"] length])
++    return NO;
++
++  /* Each one between separators, which the values escape */
++  values = [NSString stringWithFormat: @";%@;", values];
++  max = [named count];
++  for (count = 0; count < max; count++)
++    if ([values rangeOfString:
++                  [NSString stringWithFormat: @";%@;",
++                            [named objectAtIndex: count]]].location
++        == NSNotFound)
++      return NO;
++
++  return YES;
++}
++
+ @implementation TestVersit
+ 
+ - (void) test_rendering
+@@ -83,8 +118,12 @@
    result = [renderer render: element];
    error = [NSString stringWithFormat: @"string '%@' elements not the same as in 'ELEM:NAMED1=1,2,3;NAMED2=1\\,2\\,3;NAMED3=text1\\;text2'",
                      result];
 -  testWithMessage([result isEqual: @"ELEM:NAMED1=1,2,3;NAMED2=1\\,2\\,3;NAMED3=text1\\;text2\r\n"]
 -                  || [result isEqual: @"ELEM:NAMED3=text1\\;text2;NAMED1=1,2,3;NAMED2=1\\,2\\,3\r\n"],
--                  error);
-+  /* The named values come in the order of the dictionary's keys, which
-+     depends on the hash function of the Foundation library: any order */
-+  named = [NSArray arrayWithObjects: @"NAMED1=1,2,3", @"NAMED2=1\\,2\\,3",
-+                   @"NAMED3=text1\\;text2", nil];
-+  rendered = @"";
-+  if ([result hasPrefix: @"ELEM:"] && [result hasSuffix: @"\r\n"])
-+    rendered = [NSString stringWithFormat: @";%@;",
-+                         [result substringWithRange:
-+                                   NSMakeRange(5, [result length] - 7)]];
-+  matches = ([rendered length]
-+             == [[named componentsJoinedByString: @";"] length] + 2);
-+  for (count = 0; count < [named count]; count++)
-+    matches = matches
-+      && [rendered rangeOfString:
-+                     [NSString stringWithFormat: @";%@;",
-+                               [named objectAtIndex: count]]].location
-+      != NSNotFound;
-+  testWithMessage(matches, error);
++  testWithMessage(hasNamedValues (result, @"ELEM:",
++                                  [NSArray arrayWithObjects:
++                                             @"NAMED1=1,2,3",
++                                             @"NAMED2=1\\,2\\,3",
++                                             @"NAMED3=text1\\;text2", nil],
++                                  @"\r\n"),
+                   error);
  
    /* 6. values with 1 ordered value with a whitespace starting subvalues */
-   element = [CardElement elementWithTag: @"elem"];
+@@ -181,9 +220,10 @@
+ 
+   versit = @"BEGIN:GROUP1\r\nN:NAMED1=subvalue;NAMED2=subvalue1,subvalue2\r\nEND:GROUP1";
+   group = [CardGroup parseSingleFromSource: versit];
+-  /* we avoid this test here as nothing guarantees that the order of named
+-     values will be preserved... */
+-  // testEquals([group versitString], versit);
++  test(hasNamedValues ([group versitString], @"BEGIN:GROUP1\r\nN:",
++                       [NSArray arrayWithObjects: @"NAMED1=subvalue",
++                                @"NAMED2=subvalue1,subvalue2", nil],
++                       @"\r\nEND:GROUP1"));
+   element = [group firstChildWithTag: @"n"];
+   testEquals([element flattenedValueAtIndex: 0 forKey: @"NAMED1"], @"subvalue");
+   testEquals([element valuesAtIndex: 0 forKey: @"named2"],
 -- 
 2.56.1
 
