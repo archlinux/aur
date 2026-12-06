@@ -1,7 +1,7 @@
 # Maintainer: Maxim Korotkov <maximkorotkov4@gmail.com>
 
 pkgname=anime-games-launcher-bin
-pkgver=2.2.1
+pkgver=2.3.0
 pkgrel=1
 pkgdesc="A launcher for various anime games"
 url="https://github.com/an-anime-team/anime-games-launcher"
@@ -25,6 +25,7 @@ depends=(
 
 optdepends=(
     "mangohud: FPS Hud/GUI"
+    "bubblewrap: For sandboxing the games"
     "gamemode: Game Optimizations"
     "gamescope: a tool from Valve that allows for games to run in an isolated Xwayland instance"
 )
@@ -36,7 +37,7 @@ source=(
 )
 
 md5sums=(
-    '37739264441bca0c3058939416c84de7'
+    '05e460f8213e35fe59a354a627173174'
     'b0ec5d3121b1b0766a9e53cdd0bc04ee'
     '8b61154766b80f75afa4936ca110dfd1'
 )
