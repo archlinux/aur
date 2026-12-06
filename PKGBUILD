@@ -1,6 +1,6 @@
 # Maintainer: SHORiN-KiWATA <fcl709@outlook.com>
 pkgname=chwd-arch-git
-pkgver=1.21.0.r2.g156025b
+pkgver=1.21.0.r60.gaf91727
 pkgrel=1
 pkgdesc="CachyOS Hardware Detection Tool Forked for standard Arch Linux"
 arch=(x86_64)
