@@ -1,6 +1,6 @@
 pkgbase = llavon-ime-fcitx5-git
 	pkgdesc = Fcitx5 frontend and local inference service for Llavon IME
-	pkgver = 0.12.2.r11.g4f9f1fa
+	pkgver = 0.12.2.r12.g03c8c6e
 	pkgrel = 1
 	url = https://github.com/llavon-ime/ime-unix
 	arch = x86_64
@@ -41,7 +41,7 @@ pkgbase = llavon-ime-fcitx5-git
 	conflicts = llavon-ime-fcitx5-preview-git-debug
 	options = !strip
 	source = ime-unix::git+https://github.com/llavon-ime/ime-unix.git#branch=main
-	source = llavon-ime-llama-250m-Q4_K_M.gguf::https://huggingface.co/tony65535/llavon-ime-llama-250m-GGUF/resolve/main/llavon-ime-llama-250m-Q4_K_M.gguf
+	source = llavon-ime-v2-250m-Q4_K_M.gguf::https://huggingface.co/tony65535/llavon-ime-v2-250m-GGUF/resolve/main/llavon-ime-v2-250m-Q4_K_M.gguf
 	sha256sums = SKIP
 	sha256sums = SKIP
 
