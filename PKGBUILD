@@ -4,7 +4,7 @@
 # pkgver is the Cargo.toml version with '-rc.N' written 'rcN' (pacman forbids '-');
 # scripts/bump-version.sh keeps them in step.
 pkgname=uq
-pkgver=0.3.74
+pkgver=0.3.79
 pkgrel=1
 _tag=${pkgver/rc/-rc.}
 # The uq-hyprland-pin this release's config/hypr/base.lua is tested with: equal to
@@ -42,6 +42,10 @@ optdepends=(
   'xzram: the Memory and swap page in Settings'
   'scale_tail: the Tailscale page and quick-settings tile'
   'reelo: the default media player, themed like uQ, with the Media player page'
+  'udisks2: open, format and eject drives in uQportal and other file managers'
+  'ntfsprogs: format, rename and check Windows (NTFS) drives'
+  'exfatprogs: format, rename and check exFAT drives (USB sticks, SD cards)'
+  'dosfstools: format, rename and check FAT32 drives'
   'uqportal: uQ-themed file picker and Open with dialog for Firefox, Brave, Electron and Flatpak apps'
   'greetd: the uQ login screen (run0 uqctl greeter enable)'
   'networkmanager-openvpn: OpenVPN connections on the Network settings page'
@@ -56,6 +60,7 @@ optdepends=(
   'uqview: Mark up and Open in the screenshot preview; the image and PDF viewer'
   'uqword: the text editor and notes, themed like uQ, with the Text editor page'
   'uqtasks: the task manager the system monitor opens, with the Task manager page'
+  'uqexec: Windows programs installed and run in their own sandbox, with the Windows apps page'
 )
 # Keep !lto: rustc links with lld, and makepkg's LTO flags make the cxx-qt C++ objects unreadable to it.
 options=(!lto)
@@ -64,7 +69,7 @@ backup=(etc/pam.d/uq-greetd etc/pam.d/uq-greeter etc/pam.d/uq-lock etc/pam.d/uq-
 # (so its checksum) can change. The release workflow uploads exactly this file and prints its sum.
 source=("$pkgname-$_tag.tar.gz::$url/releases/download/v$_tag/$pkgname-$_tag.tar.gz")
 # The release asset's sha256 for this tag; update it with pkgver at each release (docs/releasing.md).
-sha256sums=('c3abb6b20191512503ee35a7e6aea9af862a0533d59cd3cae176470e36e78bef')
+sha256sums=('fd366d9265ba5de00d171c957e7db1664211aa4e7e1522ab0d3487fb355324bc')
 
 conflicts+=('bindle<0.1.47' 'kyko<1.3.3' 'oysterav<0.5.0' 'uqbit<0.6.1' 'uqview<0.1.6')  # uq-compat: from uQ's compat/family.toml
 
@@ -163,6 +168,10 @@ package() {
   install -Dm755 target/release/uq-settings "$pkgdir/usr/bin/uq-settings"
   install -Dm644 packaging/org.uq.Settings.desktop "$pkgdir/usr/share/applications/org.uq.Settings.desktop"
   install -Dm644 packaging/dbus/org.uq.Settings1.service "$pkgdir/usr/share/dbus-1/services/org.uq.Settings1.service"
+  # uqd's Background portal backend: apps asking to start at login or run in the background.
+  install -Dm644 packaging/portal/uqd.portal "$pkgdir/usr/share/xdg-desktop-portal/portals/uqd.portal"
+  install -Dm644 packaging/dbus/org.freedesktop.impl.portal.desktop.uqd.service \
+    "$pkgdir/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.uqd.service"
   # uq-settings-helper: uQ's only root-side code. D-Bus-activated on the system bus, hardened
   # by its systemd unit, and every method checks its own polkit action before it writes.
   install -Dm755 target/release/uq-settings-helper "$pkgdir/usr/lib/uq/uq-settings-helper"
@@ -171,6 +180,7 @@ package() {
   install -Dm644 packaging/uq-settings-helper.service "$pkgdir/usr/lib/systemd/system/uq-settings-helper.service"
   install -Dm644 packaging/polkit/org.uq.settings.policy "$pkgdir/usr/share/polkit-1/actions/org.uq.settings.policy"
   install -Dm644 packaging/polkit/49-uq-greeter-theme.rules "$pkgdir/usr/share/polkit-1/rules.d/49-uq-greeter-theme.rules"
+  install -Dm644 packaging/udev/90-uq-drives.rules "$pkgdir/usr/lib/udev/rules.d/90-uq-drives.rules"
   # The helper's unit makes these writable only if they exist.
   install -dm755 "$pkgdir/etc/uq" "$pkgdir/etc/systemd/logind.conf.d"
   # Plugin settings pages are read from here (one directory per page); uQ ships only uqlip's.
@@ -184,6 +194,7 @@ package() {
   install -Dm644 packaging/uqlip.service "$pkgdir/usr/lib/systemd/user/uqlip.service"
   install -Dm644 packaging/uqpad.service "$pkgdir/usr/lib/systemd/user/uqpad.service"
   install -Dm644 packaging/uq-lock.service "$pkgdir/usr/lib/systemd/user/uq-lock.service"
+  install -Dm644 packaging/uq-lock-guard.service "$pkgdir/usr/lib/systemd/user/uq-lock-guard.service"
   install -Dm755 packaging/uq-lock-run "$pkgdir/usr/lib/uq/uq-lock-run"
   install -Dm644 packaging/pam/uq-greetd "$pkgdir/etc/pam.d/uq-greetd"
   install -Dm644 packaging/pam/uq-greeter "$pkgdir/etc/pam.d/uq-greeter"
