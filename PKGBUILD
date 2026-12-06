@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=figcraft
-pkgver=0.19.0
+pkgver=0.20.0
 pkgrel=1
 url="https://getartcraft.com/apps/$pkgname"
 _url="https://github.com/storytold/$pkgname"
@@ -14,7 +14,7 @@ depends=(glibc # libc.so libm.so
 makedepends=(cargo)
 _archive="$pkgname-$pkgver"
 source=("$_url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('c1e8f78dfdff6b1f695a89073b0d11fb85a690f896d38f9bb558e1514a457f3e')
+sha256sums=('2bb36bcc17080dc6a7bf6f1a252cdbcdb8a992960bd022157566f10d62d35585')
 
 _srcenv() {
 	cd "$_archive"
