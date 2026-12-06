@@ -1,6 +1,6 @@
 pkgbase = kari-bin
 	pkgdesc = Search, stream, and download anime, movies, TV shows & cartoons across 5+ providers with MPV/IINA/VLC/MX Player support, Trakt/AniList scrobbling, and auto-subtitles
-	pkgver = 8.6.3
+	pkgver = 8.6.4
 	pkgrel = 1
 	url = https://github.com/Dhairya3391/kari
 	arch = x86_64
@@ -14,13 +14,13 @@ pkgbase = kari-bin
 	provides = kari
 	conflicts = kari
 	options = !strip
-	source = README-8.6.3.md::https://raw.githubusercontent.com/Dhairya3391/kari/v8.6.3/README.md
-	source = LICENSE-8.6.3::https://raw.githubusercontent.com/Dhairya3391/kari/v8.6.3/LICENSE
+	source = README-8.6.4.md::https://raw.githubusercontent.com/Dhairya3391/kari/v8.6.4/README.md
+	source = LICENSE-8.6.4::https://raw.githubusercontent.com/Dhairya3391/kari/v8.6.4/LICENSE
 	sha256sums = d7336fceb65656fd8d7333ae7dd0de4ac25c50f2f16917a2442e28b9afdb9eb1
 	sha256sums = cfe49cf99a0612a353aa74cfe9b6dbaa4b545c499ddac88f0319e639a1cfac51
-	source_x86_64 = kari-x86_64-8.6.3::https://github.com/Dhairya3391/kari/releases/download/v8.6.3/kari-linux-amd64
-	sha256sums_x86_64 = d0624e784c64175dc010d1742f76bafe7452c063ebe49f3a332fb802215f75d1
-	source_aarch64 = kari-aarch64-8.6.3::https://github.com/Dhairya3391/kari/releases/download/v8.6.3/kari-linux-arm64
-	sha256sums_aarch64 = 48eefaff1bad011a7e2d7b935cfd62291fc5308930f9f67ebaec8ba060f0a037
+	source_x86_64 = kari-x86_64-8.6.4::https://github.com/Dhairya3391/kari/releases/download/v8.6.4/kari-linux-amd64
+	sha256sums_x86_64 = 4afb641a6bb68fc76f50694c21c3913be2c7f1071f4840a7df5b8451b3c79f43
+	source_aarch64 = kari-aarch64-8.6.4::https://github.com/Dhairya3391/kari/releases/download/v8.6.4/kari-linux-arm64
+	sha256sums_aarch64 = 8f421bb7732b682b921ec85cace33172c74fc8551210290b1c0861194720fe70
 
 pkgname = kari-bin
