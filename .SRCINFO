@@ -1,0 +1,22 @@
+pkgbase = package-menu-bin
+	pkgdesc = TUI for managing Arch Linux system packages (prebuilt binary)
+	pkgver = 2.0.0
+	pkgrel = 1
+	url = https://github.com/ajsem1337/package-menu
+	arch = x86_64
+	license = MIT
+	depends = gcc-libs
+	depends = glibc
+	depends = pacman
+	depends = sudo
+	optdepends = downgrade: restore package versions from local caches
+	optdepends = traur: check AUR packages before they are built
+	optdepends = xdg-utils: open VirusTotal reports
+	provides = package-menu=2.0.0
+	conflicts = package-menu
+	options = !strip
+	options = !debug
+	source_x86_64 = package-menu-2.0.0-x86_64-linux.tar.gz::https://github.com/ajsem1337/package-menu/releases/download/v2.0.0/package-menu-2.0.0-x86_64-linux.tar.gz
+	sha256sums_x86_64 = 6ec6d00d47b98367494f2911ff637f801b78f393eae83bb1f3fceb3b8f2f38f2
+
+pkgname = package-menu-bin
