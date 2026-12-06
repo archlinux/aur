@@ -1,0 +1,18 @@
+pkgbase = datacraft
+	pkgdesc = Lightweight desktop client for SQL databases
+	pkgver = 0.20.0
+	pkgrel = 1
+	url = https://github.com/javy-fernandez/datacraft
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	license = Apache-2.0
+	provides = datacraft
+	conflicts = datacraft-git
+	conflicts = datacraft-bin
+	source_x86_64 = datacraft-0.20.0-x86_64.tar.gz::https://github.com/javy-fernandez/datacraft/releases/download/v0.20.0/DataCraft-0.20.0-linux-x64.tar.gz
+	sha256sums_x86_64 = 24ccebfb67e8cadf611443edb9464a72f58cdaea3cdd385410169a2a283bb994
+	source_aarch64 = datacraft-0.20.0-aarch64.tar.gz::https://github.com/javy-fernandez/datacraft/releases/download/v0.20.0/DataCraft-0.20.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 27dfdebc7b0949d5505c435594fb3ed49a5fbf0e7f4ea8acb38b7b0ff31576f5
+
+pkgname = datacraft
