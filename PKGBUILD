@@ -1,6 +1,6 @@
 # Maintainer: temidaradev <temidaradev@proton.me>
 pkgname=kopuz-legacy
-pkgver=1.1.1
+pkgver=1.2.0
 pkgrel=1
 pkgdesc="The legacy Dioxus interface of the Kopuz music player"
 arch=('x86_64')
@@ -32,7 +32,7 @@ options=('!lto')
 # The release's own source tarball: GitHub's tag archive leaves out the frontend submodules.
 source=("kopuz-$pkgver.tar.gz::https://github.com/Kopuz-org/kopuz/releases/download/v$pkgver/kopuz-$pkgver-src.tar.gz")
 # Filled in at publish time from the tag's source tarball.
-sha256sums=('88a71f695e1f8a93a90d9f27b4c8029eb206d2239d364cccbf932e70a874f4ec')
+sha256sums=('92685e57ae3e4d7e48624b68b4ec94e3ecd2e3176509b0af284285f290490509')
 
 # Where the app is: the apps/legacy submodule, its own workspace; or, in tags before the split, a member of
 # kopuz's workspace at apps/legacy/kopuz, or the kopuz crate in release-0.67's crates/ layout.
