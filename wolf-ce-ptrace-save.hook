@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Upgrade
+Type = Path
+Target = usr/bin/wolfce
+Target = usr/bin/wolfce-cli
+
+[Action]
+Description = Noting whether Wolf CE has the ptrace capability...
+When = PreTransaction
+Exec = /usr/share/libalpm/scripts/wolf-ce-ptrace save

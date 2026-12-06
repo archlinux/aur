@@ -1,0 +1,29 @@
+#!/bin/sh
+# Keeps the ptrace capability a user gave Wolf CE across package updates
+# (pacman hooks wolf-ce-ptrace-save and -restore). An update replaces the
+# programs and so drops the capability; this gives it back only to a program
+# that had it before the update. It never adds it to a new install.
+state=/run/wolf-ce-ptrace
+case "$1" in
+save)
+    rm -f "$state"
+    for f in /usr/bin/wolfce /usr/bin/wolfce-cli; do
+        if [ -f "$f" ] && getcap "$f" 2>/dev/null | grep -q cap_sys_ptrace; then
+            echo "$f" >> "$state"
+        fi
+    done
+    ;;
+restore)
+    [ -f "$state" ] || exit 0
+    while read -r f; do
+        if [ -f "$f" ] && setcap cap_sys_ptrace+ep "$f"; then
+            echo "Wolf CE: kept the ptrace capability of $f"
+        fi
+    done < "$state"
+    rm -f "$state"
+    ;;
+*)
+    echo "usage: wolf-ce-ptrace save|restore" >&2
+    exit 2
+    ;;
+esac
