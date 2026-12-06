@@ -1,12 +1,10 @@
 pkgbase = python-asdf-astropy
 	pkgdesc = ASDF serialization support for astropy
-	pkgver = 0.11.0
+	pkgver = 0.12.0
 	pkgrel = 1
 	url = https://asdf-astropy.readthedocs.io
 	arch = any
 	license = BSD-3-Clause
-	checkdepends = python-pytest-astropy-header
-	checkdepends = python-pytest-doctestplus
 	checkdepends = python-pytest-asdf-plugin
 	checkdepends = python-astropy
 	checkdepends = python-scipy
@@ -15,14 +13,14 @@ pkgbase = python-asdf-astropy
 	makedepends = python-setuptools-scm
 	makedepends = python-build
 	makedepends = python-installer
-	source = https://files.pythonhosted.org/packages/source/a/asdf_astropy/asdf_astropy-0.11.0.tar.gz
-	md5sums = b7e97f14427821c37c19c70fc4e5b499
+	source = https://files.pythonhosted.org/packages/source/a/asdf_astropy/asdf_astropy-0.12.0.tar.gz
+	md5sums = bae71a3354b5448648e8f3601e95c572
 
 pkgname = python-asdf-astropy
 	depends = python>=3.11
-	depends = python-astropy>=6.0
+	depends = python-astropy>=6.1
 	depends = python-asdf>=3.3.0
-	depends = python-asdf_coordinates_schemas>=0.4
+	depends = python-asdf_coordinates_schemas>=0.5
 	depends = python-asdf_transform_schemas>=0.6
 	depends = python-packaging>=19
 	optdepends = python-asdf-astropy-doc: Documentation for Python ASDF-AstroPy
