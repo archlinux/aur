@@ -1,0 +1,53 @@
+diff --git a/src/Gui/Window.cpp b/src/Gui/Window.cpp
+index a0286573..7836068a 100644
+--- a/src/Gui/Window.cpp
++++ b/src/Gui/Window.cpp
+@@ -1070,30 +1070,43 @@ void MainWindow::handleTrayIconChange()
+             numbersValid = true;
+         }
+     }
+ 
+     if (numbersValid) {
++        // QPixmap::width(), ::height() and ::rect() are in *device* pixels, but
++        // the QPainter below works in logical coordinates. On a HiDPI screen
++        // (QT_AUTO_SCREEN_SCALE_FACTOR=1, devicePixelRatio 2) the 32x32 icon is
++        // a 64x64 pixmap, so the font came out twice too large and the centre of
++        // the digits landed on (32,32) -- the bottom-right *corner* of the 32x32
++        // logical canvas rather than its middle. intersected() did not clip it
++        // back, because it was handed the device-pixel rect as well, so the
++        // number was painted off the icon entirely and the tray showed a bare
++        // envelope while the tooltip still said "N unread message(s)".
++        const QRect logicalRect(0, 0,
++                                qRound(pixmap.width() / pixmap.devicePixelRatio()),
++                                qRound(pixmap.height() / pixmap.devicePixelRatio()));
++
+         QFont f;
+-        f.setPixelSize(pixmap.height() * 0.59);
++        f.setPixelSize(logicalRect.height() * 0.59);
+         f.setWeight(QFont::Bold);
+ 
+         QString text = QString::number(unreadCount);
+         QFontMetrics fm(f);
+         if (unreadCount > 666) {
+             // You just have too many messages.
+             text = QStringLiteral("🐮");
+             fm = QFontMetrics(f);
+-        } else if (fm.horizontalAdvance(text) > pixmap.width()) {
+-            f.setPixelSize(f.pixelSize() * pixmap.width() / fm.horizontalAdvance(text));
++        } else if (fm.horizontalAdvance(text) > logicalRect.width()) {
++            f.setPixelSize(f.pixelSize() * logicalRect.width() / fm.horizontalAdvance(text));
+             fm = QFontMetrics(f);
+         }
+ 
+         QRect boundingRect = fm.tightBoundingRect(text);
+         boundingRect.setWidth(boundingRect.width() + 2);
+         boundingRect.setHeight(boundingRect.height() + 2);
+-        boundingRect.moveCenter(QPoint(pixmap.width() / 2, pixmap.height() / 2));
+-        boundingRect = boundingRect.intersected(pixmap.rect());
++        boundingRect.moveCenter(logicalRect.center());
++        boundingRect = boundingRect.intersected(logicalRect);
+ 
+         QPainterPath path;
+         path.addText(boundingRect.bottomLeft(), f, text);
+ 
+         QPainter painter(&pixmap);

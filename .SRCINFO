@@ -1,7 +1,7 @@
 pkgbase = trojita-qt5-git
 	pkgdesc = A fast QT IMAP e-mail client (Qt5 version with webkit viewer)
 	pkgver = 0.7.r796.gc10f2990
-	pkgrel = 9
+	pkgrel = 10
 	url = http://trojita.flaska.net
 	arch = x86_64
 	license = GPL
@@ -24,7 +24,9 @@ pkgbase = trojita-qt5-git
 	conflicts = trojita-git
 	source = git+https://invent.kde.org/pim/trojita.git#commit=c10f299
 	source = trojita-qgpgme5.patch
+	source = trojita-hidpi-tray-unread-badge.patch
 	md5sums = SKIP
 	md5sums = 8c45c3124cf8bdb627388b1356c5fcbd
+	md5sums = 68dc15e550cd651c9176eb37f211bb58
 
 pkgname = trojita-qt5-git

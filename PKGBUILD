@@ -3,7 +3,7 @@
 
 pkgname=trojita-qt5-git
 pkgver=0.7.r796.gc10f2990
-pkgrel=9
+pkgrel=10
 pkgdesc="A fast QT IMAP e-mail client (Qt5 version with webkit viewer)"
 # i686/pentium4 dropped: after fixing several real dependency gaps
 # (gpgme, gpgmepp, qgpgme-qt5 all needed building ourselves for
@@ -28,10 +28,20 @@ provides=('trojita')
 makedepends=('git' 'cmake' 'extra-cmake-modules' 'boost')
 
 _commithash='c10f299'
+# trojita-hidpi-tray-unread-badge.patch: the systray unread counter is
+# invisible on a HiDPI panel. handleTrayIconChange() mixes device pixels
+# (QPixmap::width/height/rect) with the QPainter's logical coordinates, so
+# at devicePixelRatio 2 the digits are drawn twice too large and centred on
+# the bottom-right corner of the icon instead of its middle -- off the icon
+# entirely, while the tooltip still reports the right count. Reproduced on
+# euronovo (197 DPI, QT_AUTO_SCREEN_SCALE_FACTOR=1) against eurobuild6
+# (69 DPI), which is unaffected. Not yet sent upstream.
 source=("git+https://invent.kde.org/pim/trojita.git#commit=${_commithash}"
-        'trojita-qgpgme5.patch')
+        'trojita-qgpgme5.patch'
+        'trojita-hidpi-tray-unread-badge.patch')
 md5sums=('SKIP'
-         '8c45c3124cf8bdb627388b1356c5fcbd')
+         '8c45c3124cf8bdb627388b1356c5fcbd'
+         '68dc15e550cd651c9176eb37f211bb58')
 
 pkgver() {
   cd "$srcdir/trojita"
@@ -41,6 +51,7 @@ pkgver() {
 prepare() {
   cd "$srcdir/trojita"
   patch -Np1 < "${srcdir}"/trojita-qgpgme5.patch
+  patch -Np1 < "${srcdir}"/trojita-hidpi-tray-unread-badge.patch
 }
 
 build() {
