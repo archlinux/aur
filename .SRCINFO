@@ -1,6 +1,6 @@
 pkgbase = rustzone
 	pkgdesc = Native student client for DMU LearningZone
-	pkgver = 0.6.1
+	pkgver = 0.6.2
 	pkgrel = 1
 	url = https://github.com/qwlp/rustzone
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = rustzone
 	optdepends = libsecret: store DMU credentials in the system keyring
 	optdepends = libnotify: desktop notifications for new grades, slides, and announcements
 	options = !lto
-	source = rustzone-0.6.1.tar.gz::https://github.com/qwlp/rustzone/archive/refs/tags/v0.6.1.tar.gz
-	sha256sums = 5d19b348db54d2f8771e1d73c0771a763a4e3694016815f6f6cc31d79740b3d3
+	source = rustzone-0.6.2.tar.gz::https://github.com/qwlp/rustzone/archive/refs/tags/v0.6.2.tar.gz
+	sha256sums = a33793706cca74bf10ba98d1b6bc84e860a2b39fa6aa761c8e87443de5f60335
 
 pkgname = rustzone
