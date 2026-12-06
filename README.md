@@ -15,8 +15,14 @@ triforce-oot --build ~/my-dump.nup                  # first build, into ~/Games/
 triforce-oot --build ~/my-dump.nup --out ~/Games/oot --language en-GB
 triforce-oot                                        # play (also "Triforce" in your applications menu)
 triforce-oot --update                               # build the game folder again now
+triforce-oot --launcher                             # the Triforce launcher (also "Triforce Launcher" in the menu)
 triforce-oot --help
 ```
+
+The launcher is Triforce's own window for the same things: adding your dump, building, updating and playing, plus the
+game's options, mods, saves and the benchmark. It uses this package's tools and the same game folder as the commands
+above. It never replaces itself or its tools on Linux: when it says an update is ready, update this package, then press
+Update (or just play) to build your game again.
 
 A first build needs about 60 GB free while it runs. It takes from about 20 minutes on a 16-thread processor to two
 hours or more on a 4-thread one, then the shaders are prepared for your graphics card. The game needs a Vulkan 1.3 card with mesh shaders and about 10 GB

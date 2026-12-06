@@ -8,6 +8,7 @@
 #   triforce-oot --update [<folder>]      build the game folder again with these tools (its kept files, no dump needed)
 #   triforce-oot --check <file.nup>       only check the dump's version
 #   triforce-oot --cli <args>             nx2/make_game.py itself
+#   triforce-oot --launcher [<args>]      the Triforce launcher: build, update and play in a window, settings, mods
 #
 # The game folder is the out= line of ~/.config/triforce/builder.ini (the file builder/linux/hookshot-launch and the
 # Triforce launcher read); --build writes it. Nothing here writes outside your home folder.
@@ -147,8 +148,16 @@ case "${1:-}" in
     --cli)
         shift
         exec /usr/bin/python3 -I "$TOOLS/nx2/make_game.py" "$@" ;;
+    --launcher)
+        shift
+        # (the launcher finds these tools by HOOKSHOT_TOOLS, set above, and runs them with HOOKSHOT_PYTHON. Its own menu and
+        # desktop shortcuts run $APPIMAGE when set, else its bare executable, which would start without these settings:
+        # launcher/start brings it back here)
+        export HOOKSHOT_PYTHON=/usr/bin/python3
+        export APPIMAGE="$TOOLS/launcher/start"
+        exec "$TOOLS/launcher/triforce-launcher" "$@" ;;
     -h|--help)
-        sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//' ;;
+        sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//' ;;
     *)
         [ -d "$1" ] && exec "$TOOLS/builder/linux/hookshot-launch" "$1"
         fail "Unknown argument: $1 (triforce-oot --help)" ;;

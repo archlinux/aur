@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Triforce Launcher
+GenericName=Ocarina of Time launcher
+Comment=Build, update and play your own Ocarina of Time; settings and mods
+Exec=triforce-oot --launcher
+Icon=triforce-oot
+Terminal=false
+Categories=Game;
+Keywords=zelda;ocarina;oot;triforce;launcher;
