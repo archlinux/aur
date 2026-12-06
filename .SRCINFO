@@ -1,6 +1,6 @@
 pkgbase = openviking-bin
 	pkgdesc = Self-evolving context database for AI agents (upstream wheel with a private virtualenv)
-	pkgver = 0.5.6
+	pkgver = 0.5.7
 	pkgrel = 1
 	url = https://github.com/volcengine/OpenViking
 	install = openviking-bin.install
@@ -15,9 +15,9 @@ pkgbase = openviking-bin
 	conflicts = openviking-cli
 	options = !strip
 	options = !debug
-	source_x86_64 = openviking-0.5.6-cp310-abi3-manylinux_2_31_x86_64.whl::https://files.pythonhosted.org/packages/ad/93/4879a222a198edc2524ba5629b92a83649ce94868e21d9af65284fccf3a1/openviking-0.5.6-cp310-abi3-manylinux_2_31_x86_64.whl
-	sha256sums_x86_64 = 9f6651d96116d932341be3a6cb0f34c1d019c17159a8288fef6d1912247e67a6
-	source_aarch64 = openviking-0.5.6-cp310-abi3-manylinux_2_31_aarch64.whl::https://files.pythonhosted.org/packages/82/7f/cf06d6bf02d5d6a4e400ba6a0c17881974c90049326448876af8eac96d6c/openviking-0.5.6-cp310-abi3-manylinux_2_31_aarch64.whl
-	sha256sums_aarch64 = fdaa808cf5c55411f9b33f8b1c607eb5675163f7c27e73c637a1e7075bcfd458
+	source_x86_64 = openviking-0.5.7-cp310-abi3-manylinux_2_31_x86_64.whl::https://files.pythonhosted.org/packages/cf/2e/f79b182820c7070eb108f7860dbbf07bc331db0470d0377fe9a47139ee23/openviking-0.5.7-cp310-abi3-manylinux_2_31_x86_64.whl
+	sha256sums_x86_64 = 80231fdef7bf813c9f9f9af7b08f2022883c81ad7b1351ac3a2e718dfdcef887
+	source_aarch64 = openviking-0.5.7-cp310-abi3-manylinux_2_31_aarch64.whl::https://files.pythonhosted.org/packages/e6/c5/6056bc8de1ee3926f1125f1d07957e1735c49436a4ace32992f64f2cbd50/openviking-0.5.7-cp310-abi3-manylinux_2_31_aarch64.whl
+	sha256sums_aarch64 = 784add2059da11769270312167ff58eac6c83e4ed9191edaa0c5290722ca08e7
 
 pkgname = openviking-bin
