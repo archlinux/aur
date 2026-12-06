@@ -1,6 +1,6 @@
 pkgbase = vulkan-caps-viewer-wayland-bin
 	pkgdesc = Vulkan Hardware Capability Viewer
-	pkgver = 4.13
+	pkgver = 4.14
 	pkgrel = 1
 	epoch = 1
 	url = https://vulkan.gpuinfo.org
@@ -13,9 +13,9 @@ pkgbase = vulkan-caps-viewer-wayland-bin
 	depends = wayland
 	provides = vulkan-caps-viewer
 	conflicts = vulkan-caps-viewer
-	source_x86_64 = https://vulkan.gpuinfo.org/downloads/vulkancapsviewer_4.13_linux64_wayland.AppImage
-	sha256sums_x86_64 = f742ae883433e638f574a73f8c5bb48b6e0d4c9fbf3e90dd9c5df50f0542a3d1
-	source_aarch64 = https://vulkan.gpuinfo.org/downloads/vulkancapsviewer_4.13_linux64_wayland_aarch64.AppImage
-	sha256sums_aarch64 = 4dedcf6e4138a5caa6648c2d09753e2cc675aa00388b906e2144d33a013f9ea1
+	source_x86_64 = https://vulkan.gpuinfo.org/downloads/vulkancapsviewer_4.14_linux64_wayland.AppImage
+	sha256sums_x86_64 = 4292370f86ea9f9ae2a5d3216b0fb80fc95bd92d555e7088ddeaf4238597d996
+	source_aarch64 = https://vulkan.gpuinfo.org/downloads/vulkancapsviewer_4.14_linux64_wayland_aarch64.AppImage
+	sha256sums_aarch64 = c9b4151a043c692401b8faf9912c0bae9318fa80207b3010850e4e0b5369aee6
 
 pkgname = vulkan-caps-viewer-wayland-bin
