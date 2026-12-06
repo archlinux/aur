@@ -1,0 +1,32 @@
+pkgbase = kokkos-kernels-sycl
+	pkgdesc = Math kernels (BLAS, sparse, graph, batched) built on Kokkos (with SYCL)
+	pkgver = 5.3.0
+	pkgrel = 1
+	url = https://github.com/kokkos/kokkos-kernels
+	arch = x86_64
+	license = Apache-2.0 WITH LLVM-exception
+	makedepends = cmake
+	makedepends = gcc-fortran
+	makedepends = intel-oneapi-dpcpp-cpp
+	makedepends = procps-ng
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = kokkos-sycl
+	depends = intel-oneapi-compiler-shared-runtime-libs
+	depends = intel-oneapi-compiler-dpcpp-cpp-runtime-libs
+	depends = intel-oneapi-openmp
+	depends = intel-oneapi-mkl
+	depends = intel-oneapi-mkl-sycl
+	depends = level-zero-loader
+	depends = level-zero-headers
+	depends = suitesparse
+	depends = superlu
+	depends = metis
+	provides = kokkos-kernels=5.3.0
+	conflicts = kokkos-kernels
+	options = !lto
+	source = kokkos-kernels-5.3.0.tar.gz::https://github.com/kokkos/kokkos-kernels/archive/refs/tags/5.3.0.tar.gz
+	sha256sums = c09527d7f255c24ef285c5cf305f1b04c04a8ada2c1fc139bcb772ad27804012
+
+pkgname = kokkos-kernels-sycl
