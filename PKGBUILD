@@ -1,7 +1,7 @@
 # Maintainer: y0no <2242427+y0no@users.noreply.github.com>
 
 pkgname=elixiroffice-bin
-pkgver=0.9.6
+pkgver=0.9.7
 pkgrel=1
 pkgdesc="Offline office suite with a Microsoft Office-style interface (beta)"
 arch=('x86_64')
@@ -51,7 +51,7 @@ options=('!debug' '!strip')
 _deb="ElixirOffice-${pkgver}-linux-amd64.deb"
 source_x86_64=("${url}/releases/download/v${pkgver}/${_deb}")
 noextract=("${_deb}")
-sha256sums_x86_64=('4d601e29782a1e5aca7d3464a6b47fe78c2305308d4c9b105433d21d187c5703')
+sha256sums_x86_64=('d388fbb38cc4b2981a23806f8a86b42efb7a578d6098a13c04315a53b9d38c67')
 
 package() {
   bsdtar -xOf "${srcdir}/${_deb}" data.tar.gz |
