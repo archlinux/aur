@@ -1,6 +1,6 @@
 pkgbase = uq
 	pkgdesc = Themeable Hyprland desktop: shell, theme and layout daemon, CLI and base config
-	pkgver = 0.3.81
+	pkgver = 0.3.82
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uq
 	install = uq.install
@@ -92,7 +92,7 @@ pkgbase = uq
 	backup = etc/pam.d/uq-lock-fingerprint
 	backup = etc/uq/greetd.toml
 	backup = etc/uq/greeter.toml
-	source = uq-0.3.81.tar.gz::https://github.com/asafelobotomy/uq/releases/download/v0.3.81/uq-0.3.81.tar.gz
-	sha256sums = d4311bfa4849c9adb8f66ee963ee4671e57d71159224ba421c584e83e4c835e3
+	source = uq-0.3.82.tar.gz::https://github.com/asafelobotomy/uq/releases/download/v0.3.82/uq-0.3.82.tar.gz
+	sha256sums = 64b23235f1956ea1e7f2033e421473db8d0360d3688099b13922705f068aba1e
 
 pkgname = uq
