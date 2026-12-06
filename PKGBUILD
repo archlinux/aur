@@ -5,7 +5,7 @@
 
 pkgname=python-chess-git
 _pkg="${pkgname%-git}"
-pkgver=1.11.0.r34.gd4b31904
+pkgver=2.0.0.r0.g0ae24c07
 pkgrel=1
 pkgdesc="Chess library with move generation/validation and common format support"
 arch=('any')
@@ -29,7 +29,7 @@ build() {
 
 check() {
 	cd "$_pkg"
-	python test.py
+	python -m unittest -v
 }
 
 package() {

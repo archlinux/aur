@@ -1,6 +1,6 @@
 pkgbase = python-chess-git
 	pkgdesc = Chess library with move generation/validation and common format support
-	pkgver = 1.11.0.r34.gd4b31904
+	pkgver = 2.0.0.r0.g0ae24c07
 	pkgrel = 1
 	url = https://github.com/niklasf/python-chess
 	arch = any
