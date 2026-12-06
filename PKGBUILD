@@ -7,7 +7,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A modern, fast, beautiful open-source Git client"
 
-pkgver=0.28.0
+pkgver=0.29.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,9 +29,9 @@ options=('!strip')
 source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.deb::${_ghurl}/releases/download/${_gitversion}/${_packagename}_${pkgver}_${_barch[0]}.deb")
-sha256sums=('1135f54607e529a1fe3f3553d437f5b6fcba3c363570a451999733f1b44833a7'
+sha256sums=('e6e3b1ea9fe6253afa6668d3f75c104af903b81394b43383595cb9ac3d86e388'
             'e2e20cd37ca31853f05df3cfdc3053208ead8f26279cea442fb6930bd4cc59fe')
-sha256sums_x86_64=('9ca3753b210bbc3905aa6c8da384708f9a9c7724790ef854ad87752e66e8c78d')
+sha256sums_x86_64=('233810daa419afe5551944a0ddd7ff446ca03f79fd5f21e93c1b2aa39d6f79e8')
 
 
 package() {
