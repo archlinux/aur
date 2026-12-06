@@ -1,5 +1,5 @@
 pkgbase = sysmonitor
-	pkgdesc = Lightweight terminal system monitor script
+	pkgdesc = One-shot terminal system overview: disks, CPU, RAM, GPU, network, uptime
 	pkgver = 1.0
 	pkgrel = 1
 	url = https://github.com/serverjonas/sysmonitor

@@ -1,7 +1,7 @@
 pkgname=sysmonitor
 pkgver=1.0
 pkgrel=1
-pkgdesc="Lightweight terminal system monitor script"
+pkgdesc="One-shot terminal system overview: disks, CPU, RAM, GPU, network, uptime"
 arch=('any')
 url="https://github.com/serverjonas/sysmonitor"
 license=('MIT')
