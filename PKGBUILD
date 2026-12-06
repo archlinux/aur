@@ -6,7 +6,7 @@
 # the upstream repo and let `.github/workflows/ci.yml` republish.
 pkgname=hudr-bin
 _pkgname=hudr
-pkgver=0.3.1
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Fast (<2 ms), zero-fork, cross-platform LLM statusline renderer in Rust (binary release)"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ conflicts=("$_pkgname")
 
 source_x86_64=("hudr-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hudr/releases/download/v${pkgver}/hudr-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("hudr-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hudr/releases/download/v${pkgver}/hudr-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('cd5c8a76a4479f4418b148d91297a7f7ccd0d3b8c034fa7c12fe0bcf09d20ff4')
-sha256sums_aarch64=('affe7add11fdf35f6c7482a06041e5dbbddd8094da7269206e3599bf827eda28')
+sha256sums_x86_64=('d35a3cbb2b29297cd75d8acabcab6137bf4a73d270b7a7b9b2ac97603c39c571')
+sha256sums_aarch64=('00846a12033aa840cd6cc20306c6aaf4a56c70300dadf6c4309d7a88a02e84ff')
 
 package() {
     install -Dm755 "$srcdir/hudr" "$pkgdir/usr/bin/hudr"
