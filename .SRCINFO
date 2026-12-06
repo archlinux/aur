@@ -1,6 +1,6 @@
 pkgbase = syswatch
 	pkgdesc = Single-host, read-only system diagnostics TUI — twelve tabs covering CPU, memory, disks, processes, GPU, power, services, network, plus a Timeline scrubber and an Insights anomaly engine
-	pkgver = 0.14.6
+	pkgver = 0.14.7
 	pkgrel = 1
 	url = https://github.com/matthart1983/syswatch
 	install = syswatch.install
@@ -15,7 +15,7 @@ pkgbase = syswatch
 	provides = syswatch
 	options = !lto
 	options = !strip
-	source = syswatch-0.14.6.crate::https://crates.io/api/v1/crates/syswatch/0.14.6/download
-	sha256sums = 8e44fb523966042c8f6de5c9752af057622778f22d18ac90325afd751c4170d1
+	source = syswatch-0.14.7.crate::https://crates.io/api/v1/crates/syswatch/0.14.7/download
+	sha256sums = ab1f205051b055ea8012c4ab6be725ea6ecc7071603e93492f98195e967459ed
 
 pkgname = syswatch

@@ -12,7 +12,7 @@ _appname=${_pkgname}
 pkgname=${_cratename}
 pkgdesc="Single-host, read-only system diagnostics TUI — twelve tabs covering CPU, memory, disks, processes, GPU, power, services, network, plus a Timeline scrubber and an Insights anomaly engine"
 
-pkgver=0.14.6
+pkgver=0.14.7
 pkgrel=1
 _pkgvername=${pkgver}
 
@@ -33,7 +33,7 @@ install="${_appname}.install"
 options=('!lto' '!strip')
 
 source=("${_pkgname}-${_pkgvername}.crate::https://crates.io/api/v1/crates/${_cratename}/${_pkgvername}/download")
-sha256sums=('8e44fb523966042c8f6de5c9752af057622778f22d18ac90325afd751c4170d1')
+sha256sums=('ab1f205051b055ea8012c4ab6be725ea6ecc7071603e93492f98195e967459ed')
 
 prepare() {
   cd ${srcdir}/${_cratename}-${_pkgvername} || exit 1
