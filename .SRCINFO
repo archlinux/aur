@@ -1,0 +1,16 @@
+pkgbase = vuetorrent
+	pkgdesc = The sleekest looking WEBUI for qBittorrent made with Vuejs!
+	pkgver = 2.38.0
+	pkgrel = 1
+	url = https://github.com/VueTorrent/VueTorrent
+	install = vuetorrent.install
+	arch = any
+	license = GPL-3.0-only
+	makedepends = nodejs
+	makedepends = npm
+	optdepends = qbittorrent: qBittorrent WebUI host
+	optdepends = qbittorrent-nox: qBittorrent headless WebUI host
+	source = vuetorrent-2.38.0.tar.gz::https://github.com/VueTorrent/VueTorrent/archive/refs/tags/v2.38.0.tar.gz
+	sha512sums = 7ecacad6c544fc488cd1a7d75255846b44436be44f07afb054bf91b69bc3420571e44183ded847f522ab856b759ec399a87d36a712811810b5ba26322886e732
+
+pkgname = vuetorrent
