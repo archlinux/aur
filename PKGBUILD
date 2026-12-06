@@ -3,7 +3,7 @@
 _pkgbase=jan
 pkgname=${_pkgbase}-git
 pkgver=0.8.7.r22.gdf5038b
-pkgrel=2
+pkgrel=3
 pkgdesc="An open source alternative to ChatGPT that runs 100% offline on your computer"
 url="https://jan.ai/"
 arch=('x86_64')
@@ -22,9 +22,6 @@ optdepends=(
 	'libappindicator-gtk3: for tray icon support'
 	'uv: for MCP servers based on Python'
 	'npm: for MCP servers based on Node.js'
-	'hip-runtime-amd: for ROCm llama.cpp backends on AMD GPUs'
-	'hipblas: for ROCm llama.cpp backends on AMD GPUs'
-	'rocblas: for ROCm llama.cpp backends on AMD GPUs'
 )
 makedepends=(
 	'git'
