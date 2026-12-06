@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=yoji-bin
-pkgver=0.1.9
+pkgver=0.1.10
 pkgrel=1
 pkgdesc="Desktop app for tasks, calendar, inbox and AI agents, on a Convex backend you own"
 arch=('x86_64')
@@ -29,7 +29,7 @@ options=('!strip' '!debug')
 _deb="yoji_${pkgver}_amd64.deb"
 source_x86_64=("${_deb}::https://github.com/firecrawl/yoji/releases/download/v${pkgver}/${_deb}")
 noextract=("${_deb}")
-sha256sums_x86_64=('7603e1633e6f457353acf4f98c5e83a6930160e49c4162c11982bed17635015b')
+sha256sums_x86_64=('7f3b67f66eb11974378040702d30beaa9890203694110f26f64a0665bea7dd8c')
 
 package() {
   local _deb="yoji_${pkgver}_amd64.deb"
