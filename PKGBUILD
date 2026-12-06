@@ -5,7 +5,7 @@
 
 pkgname=artcraft-figcraft-bin
 _pkgname=figcraft
-pkgver=0.19.0
+pkgver=0.20.0
 pkgrel=1
 pkgdesc="Open-source interface design and prototyping app, Figma alternative (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ options=('!strip')
 _x86_64_arch=x86_64
 source_x86_64=("$_pkgname-$pkgver-linux-$_x86_64_arch.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-$_x86_64_arch.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-linux-aarch64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-aarch64.tar.gz")
-sha256sums_x86_64=('fd640e7b3af81a5a8661c808f353ce4f0902d2e05af111f61af9e8d603433b60')
-sha256sums_aarch64=('72bc333c62bfd53997e82a4e6ce01bbc309549b24c3da2345f48e6960eaac2e8')
+sha256sums_x86_64=('f94ac94d4415ed53d8807207d9cc4506162fec7dd57809c4a19904457f2af826')
+sha256sums_aarch64=('c14da02822b499776fe6f7da23a2c908ca6037622d86f37e4e25a3e316d678fa')
 
 package() {
 	local _root="$srcdir/$_pkgname-$pkgver-linux-$CARCH"
