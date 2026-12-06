@@ -1,5 +1,5 @@
 pkgname=kernel-install-for-dracut
-pkgver=1.14.3
+pkgver=1.14.4
 pkgrel=1
 pkgdesc='Enables systemd-boot automation using kernel-install with dracut'
 arch=(any)
@@ -9,7 +9,7 @@ depends=(dracut)
 conflicts=(mkinitcpio kernel-install-mkinitcpio)
 backup=(etc/kernel-install-for-dracut.conf)
 source=("$pkgname-$pkgver.tar.gz::$url/-/archive/$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('4d4cc6961011d19e2e78079eca69f1987c9242e3d7b11d7a7d438734a9af9b28')
+sha256sums=('02aa91cbae71f4b0c03c49a3e03e4f7de1544abd68d2a5517f7da01384bcd196')
 
 package()
 {
