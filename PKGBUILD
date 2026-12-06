@@ -2,7 +2,7 @@
 
 pkgname=python-kicadsmartnote
 _name=${pkgname#python-}
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="Parametric engineering calculation and rich-text annotation widget system for KiCad 9/10"
 provides=(${pkgname})
@@ -36,7 +36,7 @@ optdepends=(
 )
 license=('MIT')
 source=("${_name}::git+${url}.git#tag=v$pkgver")
-sha256sums=('01313b23fbb759ce2861d5f6d6ac5c0eac2e1e998b58f05cee9a0708a3ca707d')
+sha256sums=('5712fa857763154801b35bd94a47320549e9b16b6a8f62d4d4b9c774ec96370a')
 
 prepare() {
     git -C "${srcdir}/${_name}" clean -dfx
@@ -52,12 +52,7 @@ check() {
 
     export PYTHONPATH="${srcdir}${PYTHONPATH:+:${PYTHONPATH}}"
     export QT_QPA_PLATFORM=offscreen
-    pytest -x \
-        --deselect tests/test_plugin_workflows.py::TestSchematicTitleDiscovery::test_resolve_from_kicad_common_history_english_and_chinese \
-        --deselect tests/test_plugin_workflows.py::TestDockedMenuBarAndInstaller::test_pcm_zip_package_matches_kicad9_schema \
-        --deselect tests/test_plugin_workflows.py::TestUpdateAndPasteSync::test_trigger_kicad_save_skips_clean_window_and_waits_for_mtime_on_dirty \
-        --deselect tests/test_plugin_workflows.py::TestUpdateAndPasteSync::test_ipc_wake_and_idempotent_shutdown \
-        --deselect tests/test_renderer.py::TestCardRenderer::test_complex_formula_and_5col_table_renders_under_150ms_at_4x
+    pytest -x 
 }
 
 package() {
