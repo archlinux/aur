@@ -3,35 +3,74 @@
 # Uso: sudo b580-detect-freq
 # No todas las B580 tienen el mismo step, depende del VBIOS y del binning
 # ASRock Challenger, Sparkle, Gunnir, etc. pueden tener steps distintos
+set -u
+shopt -s nullglob
 
-CARD="card0"
-FREQ_PATH="/sys/class/drm/$CARD/device/tile0/gt0/freq0/max_freq"
-CUR_PATH="/sys/class/drm/$CARD/device/tile0/gt0/freq0/cur_freq"
-RP0_PATH="/sys/class/drm/$CARD/device/tile0/gt0/freq0/rp0_freq"
-RPN_PATH="/sys/class/drm/$CARD/device/tile0/gt0/freq0/rpn_freq"
-
-if [ ! -f "$FREQ_PATH" ]; then
-  echo "No encontre $FREQ_PATH"
+if [ "${EUID:-$(id -u)}" -ne 0 ]; then
+  echo "Error: ejecuta este script con sudo o como root."
   exit 1
 fi
 
+# Autodeteccion: driver xe + boot_vga=0 (discreta) + freq0/max_freq presente.
+# CARD explicito en entorno tiene prioridad sobre autodeteccion.
+if [ -z "${CARD:-}" ]; then
+  for dev in /sys/class/drm/card*; do
+    [ -d "$dev/device" ] || continue
+    grep -qx "DRIVER=xe" "$dev/device/uevent" 2>/dev/null || continue
+    [ "$(cat "$dev/device/boot_vga" 2>/dev/null)" = "0" ] || continue
+    [ -n "$(compgen -G "$dev/device/tile*/gt*/freq0/max_freq")" ] || continue
+    CARD="$(basename "$dev")"
+    break
+  done
+fi
+CARD="${CARD:-card0}"
+
+# Primer tile/gt con freq0/max_freq, sin asumir tile0/gt0.
+FREQ_PATH=""
+for p in /sys/class/drm/"$CARD"/device/tile*/gt*/freq0/max_freq; do
+  [ -f "$p" ] && FREQ_PATH="$p" && break
+done
+if [ -z "$FREQ_PATH" ]; then
+  echo "No encontre freq0/max_freq en /sys/class/drm/$CARD/device/tile*/gt*/freq0/"
+  exit 1
+fi
+GT_DIR="$(dirname "$FREQ_PATH")"
+CUR_PATH="$GT_DIR/cur_freq"
+RP0_PATH="$GT_DIR/rp0_freq"
+RPN_PATH="$GT_DIR/rpn_freq"
+
 echo "Placa: $CARD"
-echo "rp0 max hardware: $(cat $RP0_PATH) MHz"
-echo "rpn min hardware: $(cat $RPN_PATH) MHz"
-echo "max actual: $(cat $FREQ_PATH) MHz"
+echo "GT: $GT_DIR"
+[ -f "$RP0_PATH" ] && echo "rp0 max hardware: $(cat "$RP0_PATH") MHz" || echo "rp0 max hardware: N/A"
+[ -f "$RPN_PATH" ] && echo "rpn min hardware: $(cat "$RPN_PATH") MHz" || echo "rpn min hardware: N/A"
+echo "max actual: $(cat "$FREQ_PATH") MHz"
 echo ""
 echo "Probando steps de 2000 a 2850 cada 50 MHz, y fino alrededor de 2670 stock Intel..."
 echo ""
 
-# Guardar valor original para restaurar
-ORIG=$(cat $FREQ_PATH)
+# Guardar valor original para restaurar, incluso con error / Ctrl+C / SIGTERM.
+ORIG="$(cat "$FREQ_PATH")"
+restaurar() {
+  echo "$ORIG" > "$FREQ_PATH" 2>/dev/null || echo "Aviso: no pude restaurar $FREQ_PATH a $ORIG"
+  echo ""
+  echo "Restaurado a original: $(cat "$FREQ_PATH" 2>/dev/null || echo "?") MHz"
+}
+trap restaurar EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
-# Probar valores y ver que aplica realmente
+# Probar valores y ver que aplica realmente.
 declare -A VISTOS
 for v in 2000 2100 2200 2300 2400 2500 2550 2600 2650 2660 2667 2670 2680 2700 2750 2800 2850; do
-  echo "$v" > "$FREQ_PATH" 2>/dev/null
-  APLICADO=$(cat "$FREQ_PATH")
-  if [ -z "${VISTOS[$APLICADO]}" ]; then
+  if ! echo "$v" > "$FREQ_PATH" 2>/dev/null; then
+    echo "pedido $v -> fallo escritura"
+    continue
+  fi
+  APLICADO="$(cat "$FREQ_PATH")"
+  case "$APLICADO" in
+    ''|*[!0-9]*) echo "pedido $v -> lectura invalida: $APLICADO"; continue ;;
+  esac
+  if [ -z "${VISTOS[$APLICADO]:-}" ]; then
     VISTOS[$APLICADO]=1
     echo "pedido $v -> aplicado $APLICADO MHz"
   else
@@ -46,8 +85,4 @@ for k in "${!VISTOS[@]}"; do echo "  $k MHz"; done | sort -n
 echo ""
 echo "Recomendacion:"
 echo "  Stock Intel es 2670 MHz. El step mas cercano por abajo es el mas seguro para durabilidad."
-
-# Restaurar original
-echo "$ORIG" > "$FREQ_PATH" 2>/dev/null
-echo ""
-echo "Restaurado a original: $(cat $FREQ_PATH) MHz"
+# La restauracion la hace el trap de EXIT, no un echo final que se saltea con error.
