@@ -4,7 +4,7 @@
 # Contributor: Wesley Moore <wes@wezm.net>
 pkgname=mdcat
 pkgver=2.20.2
-pkgrel=1
+pkgrel=2
 pkgdesc='Sophisticated Markdown rendering for the terminal'
 arch=('i686' 'x86_64')
 url="https://github.com/BIRSAx2/mdcat"
@@ -13,7 +13,7 @@ options=(!lto)
 depends=('gcc-libs' 'openssl' 'curl')
 makedepends=('asciidoctor'
              'cargo')
-checkdepends=('less')
+checkdepends=('less' 'fzf')
 optdepends=('less: for mdless'
             'fzf: for mdpick')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgname-$pkgver.tar.gz")
