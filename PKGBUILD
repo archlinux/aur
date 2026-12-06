@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: 0BSD
 
 pkgname=manggo
-pkgver=1.3.11
+pkgver=1.3.12
 pkgrel=1
 pkgdesc='Desktop translation and screenshot OCR assistant'
 arch=('x86_64' 'aarch64')
@@ -28,8 +28,8 @@ optdepends=(
 options=('!strip' '!debug')
 source_x86_64=("https://gitcode.com/Pylogmon/Manggo/releases/download/${pkgver}/manggo_${pkgver}_amd64.deb")
 source_aarch64=("https://gitcode.com/Pylogmon/Manggo/releases/download/${pkgver}/manggo_${pkgver}_arm64.deb")
-sha256sums_x86_64=('fb4e6aee1f77ee9117351ee2e22d907ba96f609595738e08f3c1fb3d7785292a')
-sha256sums_aarch64=('d2c96ddd7d1fd9dc9c3efffece8f0c5f7f048f690dec9b510e4d9a302cb17348')
+sha256sums_x86_64=('37a628bec47781038dba8542c4c5c4e751a9394e2ce93b7795ba3661017eff9c')
+sha256sums_aarch64=('4ffcb17d843f350e25791638a2148878369e72220a8874b642841f61a2ddebdf')
 
 package() {
   bsdtar -xf "${srcdir}/data.tar.gz" -C "${pkgdir}"
