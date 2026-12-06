@@ -1,6 +1,6 @@
 pkgbase = twintaillauncher-bin
 	pkgdesc = Your anime games, one launcher
-	pkgver = 2.5.4
+	pkgver = 2.5.5
 	pkgrel = 1
 	url = https://github.com/TwintailTeam/TwintailLauncher
 	arch = x86_64
@@ -23,9 +23,9 @@ pkgbase = twintaillauncher-bin
 	conflicts = twintaillauncher-git
 	conflicts = twintaillauncher
 	options = !debug
-	source_x86_64 = twintaillauncher-2.5.4-amd64.deb::https://github.com/TwintailTeam/TwintailLauncher/releases/download/ttl-v2.5.4/twintaillauncher_2.5.4_amd64.deb
-	sha256sums_x86_64 = 40f553dfca61860fe20f4db8a677ed9e83c226b887edc32e421c4bb9c26feb1c
-	source_aarch64 = twintaillauncher-2.5.4-arm64.deb::https://github.com/TwintailTeam/TwintailLauncher/releases/download/ttl-v2.5.4/twintaillauncher_2.5.4_arm64.deb
-	sha256sums_aarch64 = 9b367bbae5a4295c2d79fdf7d9f0dd3c67ccdd57794839a71af713445ebedbe9
+	source_x86_64 = twintaillauncher-2.5.5-amd64.deb::https://github.com/TwintailTeam/TwintailLauncher/releases/download/ttl-v2.5.5/twintaillauncher_2.5.5_amd64.deb
+	sha256sums_x86_64 = 5305da6f253fda29821839fc527f292ca932fc9e79634a7aafad432bc60584bd
+	source_aarch64 = twintaillauncher-2.5.5-arm64.deb::https://github.com/TwintailTeam/TwintailLauncher/releases/download/ttl-v2.5.5/twintaillauncher_2.5.5_arm64.deb
+	sha256sums_aarch64 = c9a566ef04eb646cd6a1ebca8d5e9c66b94221062db09d550e2760454a2a25e3
 
 pkgname = twintaillauncher-bin

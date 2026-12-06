@@ -1,6 +1,6 @@
 pkgname=twintaillauncher-bin
 _pkgname="${pkgname%-bin}"
-pkgver=2.5.4
+pkgver=2.5.5
 pkgrel=1
 pkgdesc='Your anime games, one launcher'
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ provides=("twintaillauncher")
 conflicts=("twintaillauncher-git" "twintaillauncher")
 source_x86_64=("${_pkgname}-${pkgver}-amd64.deb::${url}/releases/download/ttl-v${pkgver}/twintaillauncher_${pkgver}_amd64.deb")
 source_aarch64=("${_pkgname}-${pkgver}-arm64.deb::${url}/releases/download/ttl-v${pkgver}/twintaillauncher_${pkgver}_arm64.deb")
-sha256sums_x86_64=('40f553dfca61860fe20f4db8a677ed9e83c226b887edc32e421c4bb9c26feb1c')
-sha256sums_aarch64=('9b367bbae5a4295c2d79fdf7d9f0dd3c67ccdd57794839a71af713445ebedbe9')
+sha256sums_x86_64=('5305da6f253fda29821839fc527f292ca932fc9e79634a7aafad432bc60584bd')
+sha256sums_aarch64=('c9a566ef04eb646cd6a1ebca8d5e9c66b94221062db09d550e2760454a2a25e3')
 
 build() {
     bsdtar -x -f data.tar.gz
