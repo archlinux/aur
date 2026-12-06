@@ -1,7 +1,7 @@
 # DeskWaifu binary packages for Arch Linux
 
 This AUR repository repackages the public x86_64 binaries from the fixed GitHub
-Release in `PKGBUILD`. It does not compile DeskWaifu or download the Cubism SDK.
+Release in `PKGBUILD`. It does not compile DeskWaifu.
 One split recipe produces `deskwaifu-bin` and the optional `deskwaifu-ocr-bin`.
 Both assets are downloaded; installing the OCR package is optional.
 
@@ -24,9 +24,8 @@ the backend. Models belong in `$XDG_CONFIG_HOME/deskwaifu/models/` (default:
 `~/.config/deskwaifu/models/`). Packages do not configure autostart or modify
 user configuration. Remove conflicting source packages when switching variants.
 
-The Live2D Core/SDK-derived code is subject to Live2D's proprietary and open
-software license agreements; see the notices under
-`/usr/share/licenses/deskwaifu-bin/` and https://www.live2d.com/eula/.
+The packages do not install model files. Live2D models and their assets remain
+subject to the terms of the source that provides them.
 
 ## Maintenance
 
@@ -37,4 +36,4 @@ before committing. The tool never commits or pushes. Refresh `.SRCINFO` with
 `makepkg --printsrcinfo > .SRCINFO` after manual edits.
 
 The Gitea build workflow, source-build template, and update tool live in the main
-repository, not here. Do not commit binary packages, downloaded SDKs or caches.
+repository, not here. Do not commit binary packages or caches.
