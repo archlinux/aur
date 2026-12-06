@@ -1,6 +1,6 @@
 # Maintainer: Hayden Parker <hayden@bounce.chat>
 pkgname=bounce
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc="A metadata-protecting distributed group chat application"
 arch=('x86_64')

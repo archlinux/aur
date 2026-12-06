@@ -1,6 +1,6 @@
 pkgbase = bounce
 	pkgdesc = A metadata-protecting distributed group chat application
-	pkgver = 0.4.0
+	pkgver = 0.4.1
 	pkgrel = 1
 	url = https://github.com/bounce-chat/bounce
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = bounce
 	conflicts = bounce-git
 	options = !debug
 	options = !lto
-	source = bounce::git+https://github.com/bounce-chat/bounce.git#tag=v0.4.0
+	source = bounce::git+https://github.com/bounce-chat/bounce.git#tag=v0.4.1
 	source = bounce-go-arti::git+https://github.com/bounce-chat/go-arti.git
 	sha256sums = SKIP
 	sha256sums = SKIP
