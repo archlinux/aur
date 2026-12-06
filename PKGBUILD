@@ -1,6 +1,6 @@
 # Maintainer: Ayush Singh <ayush@beagleboard.org>
 pkgname=bb-imager-cli
-pkgver=1.0.22
+pkgver=1.0.23
 pkgrel=1
 pkgdesc="Tool for creating and flashing BeagleBoard OS images"
 arch=('x86_64')
@@ -12,8 +12,8 @@ makedepends=('rust' 'cpio' 'jq')
 
 source=("bb-imager-cli-$pkgver::https://github.com/beagleboard/bb-imager-rs/archive/refs/tags/$pkgver.tar.gz"
         "bb-imager-cli-vendor-$pkgver::https://github.com/beagleboard/bb-imager-rs/releases/download/$pkgver/cargo-vendor.tar.zst")
-sha256sums=('5151d98d3c6b847f6d295beacda8f9707eda746f6876350b0a91cb56d8d61a27'
-            '2a7386acae33d9ebf419e56edcc8caa3f49cbb33731351f5069310f79f952732')
+sha256sums=('0458a04280fdbeecb0d7dd6128ef131f8e35300f8252313dec2645cdd9ccd634'
+            '8a612227d94c034f12166adfc37d0ee5ac0a82b150ba3f933cb4decb85fb5e2b')
 
 build() {
         cd "bb-imager-rs-$pkgver"
