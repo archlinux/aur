@@ -1,6 +1,6 @@
 pkgbase = ruffle-nightly-bin
 	pkgdesc = A Flash Player emulator written in Rust
-	pkgver = 2026.12.5
+	pkgver = 2026.12.6
 	pkgrel = 1
 	url = https://ruffle.rs/
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = ruffle-nightly-bin
 	depends = alsa-lib
 	provides = ruffle
 	conflicts = ruffle
-	source_x86_64 = https://github.com/ruffle-rs/ruffle/releases/download/nightly-2026-12-05/ruffle-nightly-2026_12_05-linux-x86_64.tar.gz
-	sha512sums_x86_64 = a2962e7d771ec58257923305aa4dc4633f027f3645f66f5855ec1a935ee93dcc37d0fad02577a37c083bce5dcd6ea25bd5db9f8daad783416c15804e3093b76b
-	source_aarch64 = https://github.com/ruffle-rs/ruffle/releases/download/nightly-2026-12-05/ruffle-nightly-2026_12_05-linux-aarch64.tar.gz
-	sha512sums_aarch64 = 75d7bc369ab45eb0b86f6116b4e566a8d2f347244a9a892bc0215c3a82d776e70d189648651912f818212f661d18c8263af2cd8716fd454504219c0185b49e6f
+	source_x86_64 = https://github.com/ruffle-rs/ruffle/releases/download/nightly-2026-12-06/ruffle-nightly-2026_12_06-linux-x86_64.tar.gz
+	sha512sums_x86_64 = a62069029a7aa9ed004ee24bfd1d7a7c1ae3f193cb961f5ed7f742fa2c3497fae77bcee6f9222002164962c03a67b314682bf500f72834e29199f48789d74e48
+	source_aarch64 = https://github.com/ruffle-rs/ruffle/releases/download/nightly-2026-12-06/ruffle-nightly-2026_12_06-linux-aarch64.tar.gz
+	sha512sums_aarch64 = c30f36ad09eb7f6f3da22950d68a84538b937cbd8d78e1bc58f5423bd2ee42212691e61d1ef729f6c38155d77319da0a3a60bddf9a0cdb49318c1fbb962bb388
 
 pkgname = ruffle-nightly-bin
