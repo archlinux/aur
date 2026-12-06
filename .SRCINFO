@@ -1,7 +1,7 @@
 pkgbase = kokkos-sycl
 	pkgdesc = C++ performance portability programming ecosystem (with SYCL)
 	pkgver = 5.3.1
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/kokkos/kokkos
 	arch = x86_64
 	license = Apache-2.0 WITH LLVM-exception

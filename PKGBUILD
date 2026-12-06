@@ -3,7 +3,7 @@
 _name=kokkos
 pkgname=kokkos-sycl
 pkgver=5.3.1
-pkgrel=2
+pkgrel=3
 pkgdesc="C++ performance portability programming ecosystem (with SYCL)"
 arch=('x86_64')
 url="https://github.com/$_name/$_name"
@@ -31,6 +31,8 @@ prepare() {
   cd "$_name-$pkgver"
   # Link SVML by name instead of the versioned oneAPI path find_library returns, which Kokkos::kokkossimd would export into KokkosTargets.cmake and break at the next oneAPI update
   sed -i 's/target_link_libraries(kokkossimd PUBLIC ${INTEL_SVML})/target_link_libraries(kokkossimd PUBLIC svml)/' simd/src/CMakeLists.txt
+  # Let icpx find quadmath.h, which only gcc's versioned include directory has: Kokkos::LIBQUADMATH gets it as -idirafter, looked up from gcc when a project loads Kokkos so it survives gcc updates
+  sed -i 's|^include("${Kokkos_CMAKE_DIR}/KokkosTargets.cmake")$|&\nexecute_process(COMMAND gcc -print-file-name=include OUTPUT_VARIABLE _kokkos_gcc_include OUTPUT_STRIP_TRAILING_WHITESPACE)\nif(TARGET Kokkos::LIBQUADMATH AND EXISTS "${_kokkos_gcc_include}/quadmath.h")\n  set_property(TARGET Kokkos::LIBQUADMATH APPEND PROPERTY INTERFACE_COMPILE_OPTIONS "-idirafter${_kokkos_gcc_include}")\nendif()\nunset(_kokkos_gcc_include)|' cmake/KokkosConfig.cmake.in
 }
 
 build() {
