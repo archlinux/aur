@@ -1,7 +1,7 @@
 pkgbase = python-llama-index-embeddings-openai-like
-	pkgdesc = llama-index embeddings openai integration
-	pkgver = 0.4.0
-	pkgrel = 2
+	pkgdesc = llama-index embeddings OpenAI-compatible integration
+	pkgver = 0.5.0
+	pkgrel = 1
 	url = https://github.com/run-llama/llama_index
 	arch = any
 	license = MIT
@@ -9,12 +9,12 @@ pkgbase = python-llama-index-embeddings-openai-like
 	makedepends = python-installer
 	makedepends = python-wheel
 	makedepends = python-hatchling
-	depends = python
-	depends = python-llama-index-embeddings-openai<0.8
+	depends = python>=3.11
 	depends = python-llama-index-embeddings-openai>=0.6.0
-	source = llama_index-v0.14.25.tar.gz::https://github.com/run-llama/llama_index/archive/refs/tags/v0.14.25.tar.gz
-	source = allow-openai-embeddings-0.7.patch
-	sha256sums = 52f0b6a4408e2efb8244172bc6beda9ca50f1ac35cdf8a0ee9c7103901b92a4b
-	sha256sums = 131089d5c776a83778cddb1ce68423168b7436b202cc33a18800c58c4b6bbd78
+	depends = python-llama-index-embeddings-openai<0.9
+	source = llama_index_embeddings_openai_like-0.5.0.tar.gz::https://files.pythonhosted.org/packages/6e/4c/4f2b97873a02d7de0ebf3dddfdb3fd33f2d3b8265fcbd5448870151b0273/llama_index_embeddings_openai_like-0.5.0.tar.gz
+	source = allow-openai-embeddings-0.8.patch
+	sha256sums = c328ab7b83cf2d90cc5791762cddfd7e7f2c898d1a23cfbc67df471d7c07195e
+	sha256sums = 79a0ae1a80028317653c7a9acc87264d46df0e78a9b996b83c064e94aacab775
 
 pkgname = python-llama-index-embeddings-openai-like
