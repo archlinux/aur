@@ -13,8 +13,8 @@
 
 pkgname=conky-cairo-wayland-git
 _pkgname=conky
-pkgver=1.19.6.r47.g5e6db91b
-pkgrel=2
+pkgver=1.27.1.r3.gb8379c45
+pkgrel=1
 pkgdesc='Lightweight system monitor for X, Wayland, console, or file/HTTP output (with Cairo/Cairo-Lua support)'
 url='https://github.com/brndnmtthws/conky'
 license=('GPL3' 'BSD')
@@ -31,7 +31,7 @@ provides=('conky')
 ## in the cmake line below change -D BUILD_NVIDIA=ON \ to -D BUILD_NVIDIA=OFF \
 depends=( 'alsa-lib' 'libxml2' 'curl' 'cairo' 'wireless_tools' 'libxft' 'librsvg' 'glib2' 'libxdamage' 'imlib2' 'lua' 'libxinerama' )
 
-makedepends=( 'cmake' 'git' )
+makedepends=( 'cmake' 'git' 'gperf' 'wayland-protocols' )
 
 source=("git+${url}.git" )
 
@@ -73,6 +73,5 @@ build() {
 package() {
 	cd "${srcdir}/${_pkgname}"
 	make -C build DESTDIR="${pkgdir}" install
-	install -Dm644 COPYING "${pkgdir}/usr/share/licenses/${_pkgname}/LICENSE"
 	install -Dm755 extras/convert.lua "${pkgdir}"/usr/bin/conky-convert.lua
 }
