@@ -2,8 +2,8 @@
 # Co-Maintainer: Misaka13514 <Misaka13514 at gmail dot com>
 
 pkgname=bash-pinyin-completion-rs
-_tagname=1.0.4
-pkgver=1.0.4
+_tagname=1.1.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Simple completion script for pinyin, written in rust."
 arch=(
@@ -23,7 +23,7 @@ depends=('bash' 'bash-completion' 'glibc' 'gcc-libs')
 makedepends=('cargo')
 install="$pkgname.install"
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$_tagname.tar.gz")
-sha256sums=('6838cf28f992d2750e3c4a994fdff8e5d53e0fc2c61b2bb4756fe1c7c57f5c22')
+sha256sums=('a17923a339ab5553d8984a09365b8e3e6b0d30a3efc8f5522f60ae0ad788458f')
 
 prepare() {
   cd "$pkgname-$_tagname"
