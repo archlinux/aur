@@ -1,0 +1,17 @@
+pkgbase = ssd-benchmark-bin
+	pkgdesc = Simple benchmark of disk write performance
+	pkgver = 1.2.4
+	pkgrel = 1
+	url = https://github.com/sassman/ssd-benchmark-rs
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	provides = ssd-benchmark
+	conflicts = ssd-benchmark
+	options = !debug
+	source_x86_64 = ssd-benchmark-bin-1.2.4-x86_64.tar.xz::https://github.com/sassman/ssd-benchmark-rs/releases/download/v1.2.4/ssd-benchmark-x86_64-unknown-linux-musl.tar.xz
+	sha256sums_x86_64 = 4a10bb11f1390fe97c34e2e2b91c594bfeb89572d2fad5ce1ef9bcfc0cad8117
+	source_aarch64 = ssd-benchmark-bin-1.2.4-aarch64.tar.xz::https://github.com/sassman/ssd-benchmark-rs/releases/download/v1.2.4/ssd-benchmark-aarch64-unknown-linux-musl.tar.xz
+	sha256sums_aarch64 = 03ff2879539621ad9e883ea4d80df6ed0d388c30f8accf82839366df1e808bab
+
+pkgname = ssd-benchmark-bin
