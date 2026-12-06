@@ -1,6 +1,6 @@
 pkgbase = voicefox
 	pkgdesc = Rust + ratatui + libmpv 驱动的键盘优先终端音乐播放器：多音源、歌词、本地音乐、下载、收藏与歌单。
-	pkgver = 0.9.1
+	pkgver = 0.9.2
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/emoeem/voicefox
@@ -11,12 +11,11 @@ pkgbase = voicefox
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = libgcc
-	depends = openssl
 	depends = mpv
 	optdepends = nodejs>=23.5.0: support for custom JS music source
 	options = !lto
 	options = !debug
-	source = voicefox-0.9.1.tar.gz::https://github.com/emoeem/voicefox/archive/refs/tags/v0.9.1.tar.gz
-	sha512sums = 434198eeabd7fc7ec46d934150ecabcc809a1811b45bcb4bc50858f64c9a5f45b79a4ee9e943961465f1fe7aa6e6ec8b0c41e917d13b3ba10c2635ac45dbb5c0
+	source = voicefox-0.9.2.tar.gz::https://github.com/emoeem/voicefox/archive/refs/tags/v0.9.2.tar.gz
+	sha512sums = 2ee7ef89b1f19c4350b6bd077ca9abced17e34edb7dcdb3b72dee1647f48deff43335dab9d9d0094d5bbfcbf673522d086b748876a44ec6bf33fd52bfc34eebe
 
 pkgname = voicefox

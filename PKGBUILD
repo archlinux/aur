@@ -1,7 +1,7 @@
 # Maintainer: Uyanide <pywang0608@foxmail.com>
 
 pkgname=voicefox
-pkgver=0.9.1
+pkgver=0.9.2
 pkgrel=1
 epoch=1
 _tag="v${pkgver}"
@@ -15,7 +15,6 @@ depends=(
 	"glibc"
 	"hicolor-icon-theme"
 	"libgcc"
-	"openssl"
 	"mpv"
 )
 makedepends=(
@@ -27,7 +26,7 @@ optdepends=(
 source=(
 	"${pkgname}-${pkgver}.tar.gz::$url/archive/refs/tags/${_tag}.tar.gz"
 )
-sha512sums=('434198eeabd7fc7ec46d934150ecabcc809a1811b45bcb4bc50858f64c9a5f45b79a4ee9e943961465f1fe7aa6e6ec8b0c41e917d13b3ba10c2635ac45dbb5c0')
+sha512sums=('2ee7ef89b1f19c4350b6bd077ca9abced17e34edb7dcdb3b72dee1647f48deff43335dab9d9d0094d5bbfcbf673522d086b748876a44ec6bf33fd52bfc34eebe')
 
 prepare() {
 	cd "${_srcdir}"
