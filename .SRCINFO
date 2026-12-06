@@ -1,6 +1,6 @@
 pkgbase = unciv-bin
 	pkgdesc = Open-source remake of Civilization V
-	pkgver = 5.0.5
+	pkgver = 5.0.6
 	pkgrel = 0
 	url = https://github.com/yairm210/Unciv
 	arch = any
@@ -10,11 +10,11 @@ pkgbase = unciv-bin
 	depends = xorg-xrandr
 	provides = unciv
 	conflicts = unciv
-	noextract = Unciv-5.0.5.jar
-	source = Unciv-5.0.5.jar::https://github.com/yairm210/Unciv/releases/download/5.0.5/Unciv.jar
-	source = Unciv-5.0.5.png::https://raw.githubusercontent.com/yairm210/Unciv/5.0.5/extraImages/Icons/Unciv%20icon%20v6.png
-	source = Unciv-5.0.5.zip::https://github.com/yairm210/Unciv/releases/download/5.0.5/linuxFilesForJar.zip
-	md5sums = ba2f2537c4e38856491e0a36385575ce
+	noextract = Unciv-5.0.6.jar
+	source = Unciv-5.0.6.jar::https://github.com/yairm210/Unciv/releases/download/5.0.6/Unciv.jar
+	source = Unciv-5.0.6.png::https://raw.githubusercontent.com/yairm210/Unciv/5.0.6/extraImages/Icons/Unciv%20icon%20v6.png
+	source = Unciv-5.0.6.zip::https://github.com/yairm210/Unciv/releases/download/5.0.6/linuxFilesForJar.zip
+	md5sums = ad43566e9a031db3871b9a3273726fb4
 	md5sums = 4e40a32a88810cc334abd0a5485e9846
 	md5sums = a1052a12970fcda1c1a352953c10b56f
 
