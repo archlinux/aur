@@ -1,0 +1,17 @@
+post_install() {
+    cat <<'EOF'
+==> codexbar-kde setup:
+  1. Install the upstream CodexBar CLI & desktop daemon per user:
+       codexbar-kde-install-upstream
+  2. Start the backend daemon without a duplicate tray icon:
+       ~/.local/bin/codexbar-linux --background --no-tray
+  3. Right-click your Plasma panel -> Add or Manage Widgets -> CodexBar.
+EOF
+}
+
+post_upgrade() {
+    cat <<'EOF'
+==> Reload Plasma shell so QQmlEngine picks up updated QML files:
+       systemctl --user restart plasma-plasmashell
+EOF
+}
