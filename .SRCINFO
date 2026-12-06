@@ -1,0 +1,19 @@
+pkgbase = runewarp
+	pkgdesc = Ingress tunneling platform for exposing local services over outbound QUIC
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://runewarp.com
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = cargo
+	makedepends = git
+	depends = glibc
+	depends = gcc-libs
+	conflicts = runewarp-bin
+	conflicts = runewarp-git
+	options = !lto
+	source = runewarp::git+https://github.com/runewarp/runewarp.git#commit=5521290417f9b67878738e1d965e569e0bac923e
+	sha256sums = SKIP
+
+pkgname = runewarp
