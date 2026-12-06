@@ -1,6 +1,6 @@
 pkgbase = kyko
 	pkgdesc = Drop-down terminal for uQ and other Wayland desktops
-	pkgver = 1.7.0
+	pkgver = 1.7.1
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/kyko
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = kyko
 	optdepends = fish: suggestions complete subcommands and flags in any shell
 	conflicts = uq<0.3.41
 	options = !lto
-	source = kyko-1.7.0.tar.gz::https://github.com/asafelobotomy/kyko/releases/download/v1.7.0/kyko-1.7.0.tar.gz
-	sha256sums = f0fdf803207007dd4b6f91a319a36eb6f0b085e10d917a6b845b4a59be579c95
+	source = kyko-1.7.1.tar.gz::https://github.com/asafelobotomy/kyko/releases/download/v1.7.1/kyko-1.7.1.tar.gz
+	sha256sums = ca8b8b898b2adc527d59ab542adcd1d39c220bf51f30be978d4907ba1a965d5f
 
 pkgname = kyko
