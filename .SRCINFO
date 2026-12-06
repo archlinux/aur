@@ -1,7 +1,7 @@
 pkgbase = rustmusic
 	pkgdesc = A high-performance music player built with Rust and Tauri
-	pkgver = 0.8.0
-	pkgrel = 2
+	pkgver = 0.9.1
+	pkgrel = 1
 	url = https://github.com/LingyunStudio/RustMusic
 	arch = x86_64
 	arch = aarch64
@@ -19,9 +19,9 @@ pkgbase = rustmusic
 	options = !debug
 	source = rustmusic-LICENSE::https://raw.githubusercontent.com/LingyunStudio/RustMusic/cff1abc919efecb116b05a9fdfc1b3b258013f6b/LICENSE
 	b2sums = 5c150ef6311a8c820b2a1e29315c03569adf9fc25072f65d2e3110262455eb49ea0cff7d13862abe596c82644a99586559ff89a47deee438518d8081e6c351cc
-	source_x86_64 = https://github.com/LingyunStudio/RustMusic/releases/download/v0.8.0/RustMusic_0.8.0_amd64.deb
-	b2sums_x86_64 = b3139ad1783d848b2d8bfdea70c978afb2edb764ab878ed2bbbf881c71a207e6b9d9705cfb2e0f48278e9e274ef1d458db8ca7beab36a40c7e5c5fe3d6cce613
-	source_aarch64 = https://github.com/LingyunStudio/RustMusic/releases/download/v0.8.0/RustMusic_0.8.0_arm64.deb
-	b2sums_aarch64 = db8bc3a409784ea3e340f8a288cf6aedd12dd9708f9360fe2b20b87bf205feb3f750747614af6ae9ab16ee90b4d3a6dd46776638bae82c9321ddc86fe0b92403
+	source_x86_64 = https://github.com/LingyunStudio/RustMusic/releases/download/v0.9.1/RustMusic_0.9.1_amd64.deb
+	b2sums_x86_64 = ae771d7c8fc09e0e1be341c287d17b2a58bfe313d29534c941ad47eca5b5c4e465f7f8431d23534bf6965abdb9478f13f3174ac132f9f407751c2b6cfe7c52e0
+	source_aarch64 = https://github.com/LingyunStudio/RustMusic/releases/download/v0.9.1/RustMusic_0.9.1_arm64.deb
+	b2sums_aarch64 = 3754ef16098d1d0af63b34fdad5ba3e2fd222ca42bbefe0e5f58a176d8b91b8800564ab58ad54b59926ff97b88db26b66491f90bbd2d595eaef668db4f916e2e
 
 pkgname = rustmusic
