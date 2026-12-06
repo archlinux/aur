@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=chainloop-cli-bin
-pkgver=1.141.1
+pkgver=1.141.2
 pkgrel=1
 pkgdesc='CLI for signed, policy-checked records of AI coding agents and CI/CD pipelines (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ install=chainloop-cli.install
 _release="${url}/releases/download/v${pkgver}"
 source_x86_64=("chainloop-${pkgver}-linux-amd64::${_release}/chainloop-linux-amd64")
 source_aarch64=("chainloop-${pkgver}-linux-arm64::${_release}/chainloop-linux-arm64")
-sha256sums_x86_64=('c756e728a90b8f5633c98d6825bed0209bf33af23af127c52f0819e1189ee1bd')
-sha256sums_aarch64=('ea89d3f4b2f9b073f26d74efb52dc467e40a7fe0cb831d84f718e2c0173612e2')
+sha256sums_x86_64=('94e0cca92809783303b0ab620b15acf0a53c07cf62100d2e5059757b48bb633e')
+sha256sums_aarch64=('5ee9e3d2bf79a92b424c0d781a4491469c2ac7159b219d94b60c3e72b3a79a2d')
 
 _chainloop_env() {
   export HOME="${srcdir}/home"
