@@ -1,6 +1,6 @@
 pkgbase = rustman-bin
 	pkgdesc = Native, lightweight, open-source API testing desktop client built in Rust
-	pkgver = 0.4.0dev52
+	pkgver = 0.4.1dev53
 	pkgrel = 1
 	url = https://github.com/rust-man-org/rustman
 	arch = x86_64
@@ -14,11 +14,11 @@ pkgbase = rustman-bin
 	conflicts = rustman
 	options = !strip
 	options = !debug
-	source = rustman-bin-0.4.0dev52-LICENSE::https://raw.githubusercontent.com/rust-man-org/rustman/v0.4.0-dev.52/LICENSE
+	source = rustman-bin-0.4.1dev53-LICENSE::https://raw.githubusercontent.com/rust-man-org/rustman/v0.4.1-dev.53/LICENSE
 	sha256sums = db76917f96986f1af108c96de2a8512c569ced7c743551d5abf8748890a3d593
-	source_x86_64 = rustman-bin-0.4.0dev52-x86_64.tar.gz::https://github.com/rust-man-org/rustman/releases/download/v0.4.0-dev.52/rustman-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 4253d08894fe60760d626839c2fd63ca0e97796d57fc97fd35806887fb404ca1
-	source_aarch64 = rustman-bin-0.4.0dev52-aarch64.tar.gz::https://github.com/rust-man-org/rustman/releases/download/v0.4.0-dev.52/rustman-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 9991bfb5234ed3ab8836983052ed5507224babb0bcb4a7f2c00f8c917d4f5426
+	source_x86_64 = rustman-bin-0.4.1dev53-x86_64.tar.gz::https://github.com/rust-man-org/rustman/releases/download/v0.4.1-dev.53/rustman-linux-x86_64.tar.gz
+	sha256sums_x86_64 = b72e19dfe3c41699de5f51759977e8030c58f5f5ea35cb2210d398cc975bcf74
+	source_aarch64 = rustman-bin-0.4.1dev53-aarch64.tar.gz::https://github.com/rust-man-org/rustman/releases/download/v0.4.1-dev.53/rustman-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 8c0456b93d46312efb45b57f67345180569e65860e74d39e370bb3a911525995
 
 pkgname = rustman-bin
