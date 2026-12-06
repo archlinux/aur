@@ -11,7 +11,7 @@
 # and hash, so it sorts after the release it is based on.
 
 pkgname=synaxis-git
-pkgver=0.1.0+synapse.1.166.0.r26364.gc81f799841
+pkgver=0.1.0+synapse.1.166.0.r26366.gb65e48485c
 pkgrel=1
 pkgdesc="Matrix homeserver serving several server names from one deployment, a fork of Synapse (latest commit)"
 url="https://github.com/Haven-Organization/synaxis"
