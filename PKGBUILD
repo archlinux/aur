@@ -23,7 +23,7 @@ optdepends=(
 options=('!debug' '!strip')
 
 source=("https://github.com/mijocecr/rdesk-util/releases/download/rdesk-util_v1.2.0/RDESK-Util.tar.gz")
-sha256sums=('29f78c18ea8bcfb7e10c1c88047f63b038abea092a5143b436580bc36dabccba')
+sha256sums=('68f2ca9c5bb6622f2c78732fce6698c91418999719acac9c47fd9cbb8377cade')
 
 package() {
   install -d "$pkgdir/usr/lib/rdesk-util"
