@@ -1,6 +1,6 @@
 pkgbase = kyko-bin
 	pkgdesc = Drop-down terminal for uQ and other Wayland desktops (prebuilt)
-	pkgver = 1.7.0
+	pkgver = 1.7.1
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/kyko
 	arch = x86_64
@@ -16,13 +16,13 @@ pkgbase = kyko-bin
 	optdepends = libcanberra: terminal.bell = "sound"
 	optdepends = unicode-character-database: Ctrl+Shift+U finds characters by name
 	optdepends = fish: suggestions complete subcommands and flags in any shell
-	provides = kyko=1.7.0
+	provides = kyko=1.7.1
 	conflicts = kyko
 	conflicts = uq<0.3.41
-	noextract = kyko-1.7.0-1-x86_64.pkg.tar.zst
+	noextract = kyko-1.7.1-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = kyko-1.7.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/kyko/releases/download/v1.7.0/kyko-1.7.0-1-x86_64.pkg.tar.zst
-	sha256sums = 1c5850631420cb266cb2e8b6ca5a6a3e455bdc203cb586ba9c2119d47ec050c7
+	source = kyko-1.7.1-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/kyko/releases/download/v1.7.1/kyko-1.7.1-1-x86_64.pkg.tar.zst
+	sha256sums = 584db051a9bb35ca61eebaab4f642559b50c19fd6add0f893e8fbb7e9b397de1
 
 pkgname = kyko-bin

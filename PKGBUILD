@@ -3,7 +3,7 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=kyko-bin
-pkgver=1.7.0
+pkgver=1.7.1
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/kyko'
@@ -11,15 +11,15 @@ pkgdesc='Drop-down terminal for uQ and other Wayland desktops (prebuilt)'
 license=('MIT')
 depends=('gcc-libs' 'qt6-base' 'qt6-declarative' 'qt6-wayland' 'layer-shell-qt' 'hicolor-icon-theme')
 optdepends=('xdg-utils: open links' 'less: Ctrl+Shift+H shows the scrollback in a pager' 'libcanberra: terminal.bell = "sound"' 'unicode-character-database: Ctrl+Shift+U finds characters by name' 'fish: suggestions complete subcommands and flags in any shell')
-provides=('kyko=1.7.0')
+provides=('kyko=1.7.1')
 conflicts=('kyko' 'uq<0.3.41')
 options=('!strip' '!debug')
-source=('kyko-1.7.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/kyko/releases/download/v1.7.0/kyko-1.7.0-1-x86_64.pkg.tar.zst')
-noextract=('kyko-1.7.0-1-x86_64.pkg.tar.zst')
-sha256sums=('1c5850631420cb266cb2e8b6ca5a6a3e455bdc203cb586ba9c2119d47ec050c7')
+source=('kyko-1.7.1-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/kyko/releases/download/v1.7.1/kyko-1.7.1-1-x86_64.pkg.tar.zst')
+noextract=('kyko-1.7.1-1-x86_64.pkg.tar.zst')
+sha256sums=('584db051a9bb35ca61eebaab4f642559b50c19fd6add0f893e8fbb7e9b397de1')
 
 package() {
-    bsdtar -xpf "$srcdir/kyko-1.7.0-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
+    bsdtar -xpf "$srcdir/kyko-1.7.1-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
         --exclude .MTREE --exclude .INSTALL --exclude .CHANGELOG
     [ ! -d "$pkgdir/usr/share/licenses/kyko" ] || mv "$pkgdir/usr/share/licenses/kyko" "$pkgdir/usr/share/licenses/kyko-bin"
 }
