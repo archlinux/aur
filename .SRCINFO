@@ -1,6 +1,6 @@
 pkgbase = dfdu
 	pkgdesc = Disk usage browser for the terminal
-	pkgver = 0.6.0
+	pkgver = 0.6.1
 	pkgrel = 1
 	url = https://github.com/jordond/dfdu
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = dfdu
 	depends = gcc-libs
 	depends = glibc
 	options = !lto
-	source = dfdu-0.6.0.tar.gz::https://github.com/jordond/dfdu/archive/refs/tags/v0.6.0.tar.gz
-	sha256sums = 0641c4bb07727c84baa33c3fcad5008619972b9f7036c35d9a6369893a7741a3
+	source = dfdu-0.6.1.tar.gz::https://github.com/jordond/dfdu/archive/refs/tags/v0.6.1.tar.gz
+	sha256sums = d0ab1690b4f429b619368f5264b7d16f5caf01740653bca0f66e1b7cb0a87588
 
 pkgname = dfdu
