@@ -3,8 +3,8 @@
 # Contributor: Phantasm <phantasm@centrum.cz>
 
 pkgname=yt-dlp-ejs-npm
-pkgver=0.8.0
-pkgrel=2
+pkgver=0.9.0
+pkgrel=1
 pkgdesc='External JavaScript for yt-dlp supporting many runtimes'
 arch=(any)
 url='https://github.com/yt-dlp/ejs'
@@ -20,7 +20,7 @@ provides=(yt-dlp-ejs)
 conflicts=(yt-dlp-ejs)
 checkdepends=(python-pytest)
 source=(git+https://github.com/yt-dlp/ejs#tag=$pkgver)
-sha256sums=('90b1d3285609709ec364fbd97ab3344346f21e1649484bf163a2b5c12f660082')
+sha256sums=('eb6ddc52153b5017106c9e1ec7873e37e22149a87805e2c9f1ce8223cc24ac12')
 
 prepare() {
 	cd ejs

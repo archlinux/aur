@@ -1,7 +1,7 @@
 pkgbase = yt-dlp-ejs-npm
 	pkgdesc = External JavaScript for yt-dlp supporting many runtimes
-	pkgver = 0.8.0
-	pkgrel = 2
+	pkgver = 0.9.0
+	pkgrel = 1
 	url = https://github.com/yt-dlp/ejs
 	arch = any
 	license = Unlicense
@@ -15,7 +15,7 @@ pkgbase = yt-dlp-ejs-npm
 	depends = python
 	provides = yt-dlp-ejs
 	conflicts = yt-dlp-ejs
-	source = git+https://github.com/yt-dlp/ejs#tag=0.8.0
-	sha256sums = 90b1d3285609709ec364fbd97ab3344346f21e1649484bf163a2b5c12f660082
+	source = git+https://github.com/yt-dlp/ejs#tag=0.9.0
+	sha256sums = eb6ddc52153b5017106c9e1ec7873e37e22149a87805e2c9f1ce8223cc24ac12
 
 pkgname = yt-dlp-ejs-npm
