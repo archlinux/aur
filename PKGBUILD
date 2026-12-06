@@ -3,7 +3,7 @@
 _name=kokkos
 pkgname=kokkos-sycl
 pkgver=5.3.1
-pkgrel=3
+pkgrel=4
 pkgdesc="C++ performance portability programming ecosystem (with SYCL)"
 arch=('x86_64')
 url="https://github.com/$_name/$_name"
@@ -33,6 +33,8 @@ prepare() {
   sed -i 's/target_link_libraries(kokkossimd PUBLIC ${INTEL_SVML})/target_link_libraries(kokkossimd PUBLIC svml)/' simd/src/CMakeLists.txt
   # Let icpx find quadmath.h, which only gcc's versioned include directory has: Kokkos::LIBQUADMATH gets it as -idirafter, looked up from gcc when a project loads Kokkos so it survives gcc updates
   sed -i 's|^include("${Kokkos_CMAKE_DIR}/KokkosTargets.cmake")$|&\nexecute_process(COMMAND gcc -print-file-name=include OUTPUT_VARIABLE _kokkos_gcc_include OUTPUT_STRIP_TRAILING_WHITESPACE)\nif(TARGET Kokkos::LIBQUADMATH AND EXISTS "${_kokkos_gcc_include}/quadmath.h")\n  set_property(TARGET Kokkos::LIBQUADMATH APPEND PROPERTY INTERFACE_COMPILE_OPTIONS "-idirafter${_kokkos_gcc_include}")\nendif()\nunset(_kokkos_gcc_include)|' cmake/KokkosConfig.cmake.in
+  # With Kokkos_ENABLE_TUNING, size SYCL teams of a parallel_reduce from the already wrapped reducer like CUDA and HIP do, or functors with their own join() fail the "Reducer must have a join member function" static_assert
+  sed -i 's/^#ifdef KOKKOS_ENABLE_HIP$/#ifdef KOKKOS_ENABLE_SYCL\n                  ||\n                  std::is_same_v<typename Policy::execution_space, Kokkos::SYCL>\n#endif\n&/' core/src/impl/Kokkos_Tools_Generic.hpp
 }
 
 build() {
