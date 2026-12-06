@@ -1,0 +1,22 @@
+post_install() {
+  cat <<'MSG'
+==> Enable the daemon and the per-user session agent:
+      systemctl enable --now immurok-daemon.service
+      systemctl --global enable immurok-session-agent.service
+      systemctl --user start immurok-session-agent.service   # as your user, or log in again
+==> Pair the device: open "immurok" from the app menu, or run: immurok-cli pair
+==> Fingerprint for sudo / polkit is opt-in: immurok-cli pam install sudo
+MSG
+}
+
+post_upgrade() {
+  # a still-running daemon keeps the old binary; restart only if it is running
+  systemctl try-restart immurok-daemon.service >/dev/null 2>&1 || true
+  echo '==> Log in again (or: systemctl --user restart immurok-session-agent) to run the new session agent.'
+}
+
+pre_remove() {
+  # drop the pam_immurok.so lines while the helper is still here, or every PAM stack
+  # that references the removed module logs errors
+  /usr/bin/immurok-pam-helper remove sudo polkit-1 gdm-password >/dev/null 2>&1 || true
+}
