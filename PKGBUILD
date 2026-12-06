@@ -3,7 +3,7 @@
 # Contributor: Aetf <aetf at unlimitedcodeworks dot xyz>
 
 pkgname=globus-cli
-pkgver=3.44.0
+pkgver=3.45.0
 pkgrel=1
 pkgdesc='A command line interface to Globus'
 arch=(any)
@@ -29,7 +29,7 @@ checkdepends=(
     python-ruamel-yaml
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz")
-sha256sums=('324b9d35e2ececc2ac3a34fc18b5c5b01a1701424edfb285b41df93761271de3')
+sha256sums=('48e5b483592c015a1108df3017b082859269bc68d45cb3f2db5e0814ab1d5613')
 
 
 build() {
