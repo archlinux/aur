@@ -12,7 +12,7 @@ pkgname=agildodock
 _githubuser=juglesbass
 _repo=AgildoDockCpp_Wayland # pasta ao extrair: ${_repo}-${pkgver}
 
-pkgver=2.2.3
+pkgver=2.2.4
 pkgrel=1
 
 pkgdesc="Liquid Glass dock and integrated macOS-style top bar for Wayland (KDE Plasma / Hyprland)"
@@ -22,13 +22,16 @@ license=("GPL-3.0-or-later")
 
 depends=(
   "gcc-libs"
+  "glib2"
   "glibc"
   "kconfig"
   "kglobalaccel"
+  "kguiaddons"
   "kirigami"
   "kpipewire"
   "kwindowsystem"
   "layer-shell-qt"
+  "libpulse"
   "qt6-base"
   "qt6-declarative"
   "qt6-shadertools"
@@ -39,16 +42,16 @@ makedepends=(
   "cmake"
   "extra-cmake-modules"
   "ninja"
+  "pkgconf"
   "plasma-wayland-protocols"
   "qt6-tools"
 )
 optdepends=(
-  "kde-cli-tools: preferred .desktop app launcher via kioclient on KDE Plasma"
-  "wireplumber: volume and mute controls via wpctl"
-  "pipewire-pulse: audio output listing and switching via pactl (provides libpulse)"
-  "networkmanager: Wi-Fi and VPN quick toggles in Control Center"
+  "pipewire-pulse: PipeWire PulseAudio server for native audio controls"
+  "networkmanager: native D-Bus Wi-Fi and VPN controls in Control Center"
   "bluez: Bluetooth quick controls in Control Center"
   "power-profiles-daemon: power profile switcher in Control Center"
+  "kde-cli-tools: optional fallback for Terminal=true .desktop entries"
   "agildomonitor: quick-launch full system monitor from the top bar hardware popup"
 )
 
@@ -59,7 +62,7 @@ validpgpkeys=()
 _source_file="${_repo}-${pkgver}.tar.gz"
 # ATENÇÃO: não envies SKIP ao servidor AUR com tarball estático — corre «updpkgsums» aqui primeiro.
 source=("${_source_file}::https://github.com/${_githubuser}/${_repo}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('23ec056512822cc6d3284a0818734700a683625764a5cdd0a0f4007af878b2ca')
+sha256sums=('e2295d78c586af66eb907293f608243044f01c8996bb550535e711ab93b08906')
 
 build() {
   cd "${srcdir}/${_repo}-${pkgver}"
