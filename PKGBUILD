@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=deeporg-bin
-pkgver=3.28.5
+pkgver=3.28.6
 pkgrel=1
 pkgdesc="DeepORG (formerly GraphJin) one AI agent for your whole organization: databases, APIs, files, and code over MCP"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/deeporg_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/deeporg_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('e69c1b2a57df3905513725a1274d84b5d0aa64c8b4839e1e57e3e744ebf4b199')
-sha256sums_aarch64=('90380e12c8c2f3b87d007f6e953e5825c51e409ced197f453a8e60ae356f85b7')
+sha256sums_x86_64=('45addc12de3e0c829d6010a402dab7678fac264ef2d7b159b8aaba4902328918')
+sha256sums_aarch64=('3bed1a52b1b569d61a8220d4df8d601f3ba9e683d2715f9043668bf6908eb95d')
 
 package() {
   install -Dm755 "deeporg" "${pkgdir}/usr/bin/deeporg"
