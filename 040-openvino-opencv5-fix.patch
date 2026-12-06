@@ -1,3 +1,23 @@
+--- a/src/plugins/intel_npu/tools/protopipe/src/scenario/accuracy_metrics.cpp
++++ b/src/plugins/intel_npu/tools/protopipe/src/scenario/accuracy_metrics.cpp
+@@ -170,7 +170,7 @@ float intersectionOverUnion(const Detection& a, const Detection& b) {
+ // Drops unit dimensions, e.g. [1, 300, 6] -> [300, 6] and [1, 1, N, 7] -> [N, 7].
+ std::vector<int> squeezeDims(const cv::Mat& mat) {
+     std::vector<int> dims;
+-    for (int i = 0; i < mat.size.dims(); ++i) {
++    for (int i = 0; i < mat.size.dims; ++i) {
+         if (mat.size[i] != 1) {
+             dims.push_back(mat.size[i]);
+         }
+@@ -229,7 +229,7 @@ LayoutInfo resolveLayout(const std::vector<int>& dims, int num_classes) {
+ std::string shapeToString(const cv::Mat& mat) {
+     std::stringstream ss;
+     ss << "[";
+-    for (int i = 0; i < mat.size.dims(); ++i) {
++    for (int i = 0; i < mat.size.dims; ++i) {
+         ss << (i != 0 ? ", " : "") << mat.size[i];
+     }
+     ss << "] (" << mat.total() << " element(s), depth " << mat.depth() << ")";
 --- a/src/plugins/intel_npu/tools/protopipe/src/utils/utils.cpp
 +++ b/src/plugins/intel_npu/tools/protopipe/src/utils/utils.cpp
 @@ -37,7 +37,7 @@ void generateRandom(cv::Mat& out) {

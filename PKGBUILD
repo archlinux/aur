@@ -6,7 +6,7 @@ pkgname=(
     'openvino-intel-gpu-plugin-git'
     'openvino-intel-npu-plugin-git'
     'python-openvino-git')
-pkgver=2026.4.0.r249.g5dde2c8795f
+pkgver=2026.5.0.r411.gf32f9967126
 pkgrel=1
 pkgdesc='A toolkit for optimizing and deploying deep learning models (git version)'
 arch=('x86_64')
@@ -56,14 +56,12 @@ source=('git+https://github.com/openvinotoolkit/openvino.git'
         'git+https://github.com/herumi/xbyak_riscv.git'
         'git+https://github.com/intel/ipf.git'
         'git+https://github.com/axboe/liburing.git'
-        # protobuf git submodules
-        'git+https://github.com/google/googletest.git'
-        'git+https://github.com/abseil/abseil-cpp.git'
-        'git+https://github.com/open-source-parsers/jsoncpp.git'
+        'git+https://github.com/libxsmm/TernOCL.git'
         '010-openvino-change-install-paths.patch'
         '020-openvino-disable-werror.patch'
         '030-openvino-ignore-system-onnx.patch'
-        '040-openvino-opencv5-fix.patch')
+        '040-openvino-opencv5-fix.patch'
+        '050-openvino-abseil-cpp-fix.patch')
 sha256sums=('SKIP'
             'SKIP'
             'SKIP'
@@ -91,12 +89,11 @@ sha256sums=('SKIP'
             'SKIP'
             'SKIP'
             'SKIP'
-            'SKIP'
-            'SKIP'
-            '549cff4011c7cdec0ceca052b6d6f541e3c22fffd08a9316c4a7ec4f34a9c444'
-            'f6cba91a4c054c454906ba59aadec0d98790782099efe65ab72d888e848f72e4'
-            '846b35799982f3d7f6f0b69d4faf0be2692b3974dd33f30988edf6eb647ad75c'
-            '3d982e4bc99c62027c5b4fbeba659c23083205db3b14f6190039adbb412a0afc')
+            '71682178bcdf33af74c5359ce99064293e61c332d924c3a24cf08bfc8f5ba461'
+            'c980481a84b9893c94cd37534b5f58fabc585072fc8188eaadc8da8cc6f306d8'
+            '669c124489359155a74cc1aa77729387b87d3cd938f06c04fdead8789c357ab9'
+            '519cde4dff1cf70d2f2d0f2498e9d5b775bdf9f81d8ec325512b4f2a1d35448d'
+            '001f70b85c42707a25e976085b2657f644c042b35bb7248a7817c6e1baed80b9')
 
 export GIT_LFS_SKIP_SMUDGE='1'
 
@@ -134,19 +131,16 @@ prepare() {
     git -C openvino config --local submodule.src/plugins/intel_cpu/thirdparty/xbyak_riscv.url "${srcdir}/xbyak_riscv"
     git -C openvino config --local submodule.src/plugins/auto/thirdparty/ipf.url "${srcdir}/ipf"
     git -C openvino config --local submodule.thirdparty/liburing/liburing.url "${srcdir}/liburing"
+    git -C openvino config --local submodule.src/plugins/intel_gpu/thirdparty/TernOCL.url "${srcdir}/TernOCL"
     git -C openvino -c protocol.file.allow='always' submodule update
-    
-    # protobuf git submodules
-    git -C openvino/thirdparty/protobuf/protobuf submodule init
-    git -C openvino/thirdparty/protobuf/protobuf config --local submodule.third_party/googletest.url "${srcdir}/googletest"
-    git -C openvino/thirdparty/protobuf/protobuf config --local submodule.third_party/abseil-cpp.url "${srcdir}/abseil-cpp"
-    git -C openvino/thirdparty/protobuf/protobuf config --local submodule.third_party/jsoncpp.url "${srcdir}/jsoncpp"
-    git -C openvino/thirdparty/protobuf/protobuf -c protocol.file.allow='always' submodule update
     
     patch -d openvino -Np1 -i "${srcdir}/010-openvino-change-install-paths.patch"
     patch -d openvino -Np1 -i "${srcdir}/020-openvino-disable-werror.patch"
     patch -d openvino -Np1 -i "${srcdir}/030-openvino-ignore-system-onnx.patch"
     patch -d openvino -Np1 -i "${srcdir}/040-openvino-opencv5-fix.patch"
+    
+    # https://github.com/abseil/abseil-cpp/issues/1634#issuecomment-5492146056
+    patch -d openvino -Np1 -i "${srcdir}/050-openvino-abseil-cpp-fix.patch"
     
     install -d -m755 {benchmark_app,licenses}
     install -d -m755 intel-gpu-plugin/usr/lib/openvino

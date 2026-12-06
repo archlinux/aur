@@ -1,0 +1,11 @@
+--- a/cmake/developer_package/compile_flags/sdl.cmake
++++ b/cmake/developer_package/compile_flags/sdl.cmake
+@@ -19,7 +19,7 @@ if(CMAKE_COMPILER_IS_GNUCXX OR OV_COMPILER_IS_CLANG OR (UNIX AND OV_COMPILER_IS_
+     endif()
+ 
+     if(CMAKE_COMPILER_IS_GNUCXX)
+-        set(OV_C_CXX_FLAGS "${OV_C_CXX_FLAGS} -fno-strict-overflow -fno-delete-null-pointer-checks -fwrapv")
++        set(OV_C_CXX_FLAGS "${OV_C_CXX_FLAGS} -fno-strict-overflow -fwrapv")
+         if(CMAKE_CXX_COMPILER_VERSION VERSION_LESS 4.9)
+             set(OV_C_CXX_FLAGS "${OV_C_CXX_FLAGS} -fstack-protector-all")
+         else()

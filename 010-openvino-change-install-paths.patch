@@ -81,7 +81,7 @@
  set_target_properties(${TARGET_NAME} PROPERTIES
 -                      FOLDER intel_npu_tools
 +                      FOLDER intel_npu_tools OUTPUT_NAME ov-${TARGET_NAME}
-                       CXX_STANDARD 17)
+                       CXX_STANDARD ${CMAKE_CXX_STANDARD})
  
  # TODO: fix warnings and remove this exception
 @@ -45,13 +45,13 @@ endif()
@@ -108,10 +108,10 @@
  set_target_properties(${TARGET_NAME} PROPERTIES
 -                      FOLDER intel_npu_tools
 +                      FOLDER intel_npu_tools OUTPUT_NAME ov-${TARGET_NAME}
-                       CXX_STANDARD 17)
+                       CXX_STANDARD ${CMAKE_CXX_STANDARD})
  
- if (WIN32)
-@@ -79,13 +79,13 @@ endif()
+ # OpenCV headers do enum arithmetic that C++20 deprecates; treat them as system headers
+@@ -82,13 +82,13 @@ endif()
  #
  
  install(TARGETS ${TARGET_NAME}
@@ -129,16 +129,16 @@
  endif()
 --- a/src/plugins/intel_npu/tools/single-image-test/CMakeLists.txt
 +++ b/src/plugins/intel_npu/tools/single-image-test/CMakeLists.txt
-@@ -52,7 +52,7 @@ ov_add_target(TYPE EXECUTABLE
+@@ -53,7 +53,7 @@ ov_add_target(TYPE EXECUTABLE
  ov_set_threading_interface_for(${TARGET_NAME})
  
  set_target_properties(${TARGET_NAME} PROPERTIES
 -                      FOLDER intel_npu_tools
 +                      FOLDER intel_npu_tools OUTPUT_NAME ov-${TARGET_NAME}
-                       CXX_STANDARD 17)
+                       CXX_STANDARD ${CMAKE_CXX_STANDARD})
  
  # TODO: fix warnings and remove this exception
-@@ -65,13 +65,13 @@ endif()
+@@ -69,13 +69,13 @@ target_include_directories(${TARGET_NAME} SYSTEM PRIVATE ${OpenCV_INCLUDE_DIRS})
  #
  
  install(TARGETS ${TARGET_NAME}
