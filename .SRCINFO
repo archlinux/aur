@@ -1,6 +1,6 @@
 pkgbase = yavcpdf
 	pkgdesc = A minimal, keyboard-driven PDF viewer
-	pkgver = 0.9.0
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/araaha/yavcpdf
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = yavcpdf
 	optdepends = xdg-desktop-portal: file chooser for Ctrl-t / :open
 	optdepends = xdg-utils: open links in a browser
 	conflicts = yavcpdf-bin
-	source = yavcpdf-0.9.0.tar.gz::https://github.com/araaha/yavcpdf/releases/download/v0.9.0/yavcpdf-0.9.0.tar.gz
-	sha256sums = 8ff70ea89204b527555a61b73a427c61ebd44ee8f5f0285860fc4b53228bf432
+	source = yavcpdf-0.10.0.tar.gz::https://github.com/araaha/yavcpdf/releases/download/v0.10.0/yavcpdf-0.10.0.tar.gz
+	sha256sums = eae095b0a58445d701875d3608939b1202d4d7504d54986d879ae0f94a7f6241
 
 pkgname = yavcpdf
