@@ -1,6 +1,6 @@
 # Maintainer: Christopher Fair <christopherpatrickfair@gmail.com>
 pkgname=bdm
-pkgver=0.1.6
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Best Display Manager - GTK4/Wayland/X11 display manager with Lua plugins and wscreensavers support"
 arch=('x86_64')
@@ -15,13 +15,13 @@ optdepends=(
     'xorg-xinit: X11 desktop session support'
 )
 backup=(
-    'etc/bdm/config.toml'
+    'etc/bdm/config.lua'
     'etc/bdm/greeter-hyprland.conf'
     'etc/bdm/greeter-hyprland.lua'
     'etc/pam.d/bdm'
 )
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/chrisfair/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('8c0456bf140312061ee6e53c83ba38076697786e01955560e3f55a6d699a53f2')
+sha256sums=('03cb45a524c8e5f3e99e6b229c555da8a49495e4232baa0a6db9c351fae43cea')
 
 build() {
     cd "${srcdir}/${pkgname}-${pkgver}"
