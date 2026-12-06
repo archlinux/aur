@@ -1,6 +1,6 @@
 pkgname=phoenixbrowser
 _pkgname=PhoenixBrowser
-pkgver=0.96.2
+pkgver=0.96.3
 pkgrel=1
 pkgdesc="A light and snappy web browser"
 arch=('x86_64' 'aarch64')
@@ -9,7 +9,7 @@ license=('GPL')
 depends=('electron-castlab-bin>=v44.5.1' 'libelectron>=2026.6' 'nss' 'gtk3' 'libxss' 'git' 'bitwarden-cli')
 makedepends=('unzip')
 source=("$url/-/archive/$pkgver/phoenix-$pkgver.tar.bz2")
-sha256sums=('9eebfc35ca3e6631f906c9f85f91a62505bfd871c41e6d83104ce906515ef578')
+sha256sums=('9b4cd8087f7edec1981d97e23859abc74ea0d046030b888a17575ee423237800')
 
 package() {
     install -dm755 "$pkgdir/opt/$_pkgname"
