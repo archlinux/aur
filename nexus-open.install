@@ -1,42 +1,32 @@
-_udev_src=/usr/share/nexus-open/99-corsair-nexus.rules
-_udev_dst=/usr/lib/udev/rules.d/99-corsair-nexus.rules
+# pacman runs these as root. The work is in /usr/lib/nexus-open/package-hook,
+# shared with the deb and rpm packages.
 
-pre_install() {
-    # Remove any existing udev rule (owned or unowned) so pacman never
-    # sees a conflict. The rule is installed by post_install, not pacman.
-    rm -f "$_udev_dst"
-}
-
-pre_upgrade() {
-    pre_install
+# The old Go package's install script copied its udev rule in by hand, so
+# pacman does not own it and leaves it behind. Numbered 99, it never granted
+# access, and `nexusctl doctor` reports it; remove it unless a package owns it.
+_remove_old_rule() {
+    local old=/usr/lib/udev/rules.d/99-corsair-nexus.rules
+    if [[ -e $old ]] && ! pacman -Qqo "$old" >/dev/null 2>&1; then
+        rm -f "$old"
+    fi
 }
 
 post_install() {
-    install -Dm644 "$_udev_src" "$_udev_dst"
-    udevadm control --reload-rules 2>/dev/null || true
-    udevadm trigger --subsystem-match=usb 2>/dev/null || true
-    udevadm trigger --subsystem-match=hidraw 2>/dev/null || true
-
-    # Enable and start the service for any active user sessions.
-    # pacman never runs systemctl --user preset-all, so we enable explicitly.
-    while IFS= read -r uid; do
-        systemctl --user -M "${uid}@.host" enable nexus-open.service 2>/dev/null || true
-        systemctl --user -M "${uid}@.host" start nexus-open.service 2>/dev/null || true
-    done < <(loginctl list-sessions --no-legend | awk '{print $2}' | sort -u)
-
-    echo ""
-    echo "==> Nexus Open installed!"
-    echo ""
-    echo "Unplug and replug your iCUE Nexus — uaccess grants access automatically"
-    echo "in your desktop session. No group membership needed."
-    echo ""
+    _remove_old_rule
+    /usr/lib/nexus-open/package-hook install
+    echo '==> Nexus Open starts by itself for every user who logs in, and is'
+    echo '    started now for users logged in. Open "Nexus Open Settings" to set it up.'
 }
 
 post_upgrade() {
-    post_install
+    _remove_old_rule
+    /usr/lib/nexus-open/package-hook upgrade
 }
 
 pre_remove() {
-    rm -f "$_udev_dst"
+    /usr/lib/nexus-open/package-hook remove
+}
+
+post_remove() {
     udevadm control --reload-rules 2>/dev/null || true
 }
