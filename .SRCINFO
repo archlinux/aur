@@ -1,0 +1,25 @@
+pkgbase = freehand
+	pkgdesc = AI agent harness with model-managed context and terminal and web interfaces
+	pkgver = 0.1.2
+	pkgrel = 1
+	url = https://github.com/microsoft/FreeHand
+	arch = any
+	license = MIT
+	license = Apache-2.0
+	license = ISC
+	license = CC0-1.0
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	depends = git
+	depends = python-anthropic
+	depends = python-prompt_toolkit
+	depends = python-rich
+	optdepends = github-cli: pull request integration
+	optdepends = wl-clipboard: clipboard support on Wayland
+	optdepends = xclip: clipboard support on X11
+	optdepends = xdg-utils: open files and URLs
+	source = freehand-0.1.2.tar.gz::https://github.com/microsoft/FreeHand/archive/refs/tags/v0.1.2.tar.gz
+	sha256sums = e2e32e6e13ad41a9c6b28907a2741cbfff371a634f7c7a79beef064afc57d344
+
+pkgname = freehand
