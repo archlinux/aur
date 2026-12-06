@@ -20,7 +20,8 @@ depends=('python'
         )
 makedepends=('python-build'
              'python-installer'
-             'python-pdm-backend'
+             'python-hatchling'
+             'python-hatch-vcs'
              'python-wheel'
             )
 
