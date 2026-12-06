@@ -6,9 +6,9 @@
 
 pkgname='qt6-wasm'
 
-_qtver=6.11.2
-_emsdkver=4.0.7
-_emsdk=4.0.7
+_qtver=6.12.1
+_emsdkver=5.0.5
+_emsdk=5.0.5
 
 _qt="qt-everywhere-src-${_qtver}"
 
@@ -36,8 +36,8 @@ source=("https://download.qt.io/official_releases/qt/${pkgver%.*}/${_qtver}/sing
         'qtwasm_env.sh'
 )
 
-sha256sums=('6dcfbca271d76a6502741a2c0dc6fc98ef7dd0b7b4cfd0abcebb285a86a26f33'
-            'b7262c64f4b5f0692f3bab063cafb09682495f98355677a3f1373d0520457bad'
+sha256sums=('cedb7a6dd4aec5d1c9d03df46028a523c9a274869528a6f3041667f47d14966f'
+            '80fc318d7ecd96f5db85c6bb35f04a1fb57adcd5571b5f47e65d8dc1a56fc772'
             '9dba88f1628175272c2509a7d823155ae35021a45532240c19941fa681ebb865')
 
 options=('!strip' 'staticlibs' '!buildflags' '!makeflags')
