@@ -1,6 +1,6 @@
 pkgbase = meld-git
 	pkgdesc = Meld is a visual diff and merge tool targeted at developers
-	pkgver = 3.24.0.478.g1438e8a8
+	pkgver = 3.24.0.479.g4243b18c
 	pkgrel = 1
 	url = https://meldmerge.org/
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = meld-git
 	depends = gdk-pixbuf2
 	depends = glib2
 	depends = gsettings-desktop-schemas
-	depends = gtk3
+	depends = gtk4
 	depends = gtksourceview4
 	depends = hicolor-icon-theme
 	depends = pango

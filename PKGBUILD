@@ -1,7 +1,7 @@
 # Maintainer: Jason Edson <jaysonedson@gmail.com>
 
 pkgname=meld-git
-pkgver=3.24.0.478.g1438e8a8
+pkgver=3.24.0.479.g4243b18c
 pkgrel=1
 pkgdesc="Meld is a visual diff and merge tool targeted at developers"
 url="https://meldmerge.org/"
@@ -12,7 +12,7 @@ depends=(
   gdk-pixbuf2
   glib2
   gsettings-desktop-schemas
-  gtk3
+  gtk4
   gtksourceview4
   hicolor-icon-theme
   pango
