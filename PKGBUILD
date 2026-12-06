@@ -1,8 +1,8 @@
 # Maintainer: SkyfaR
 # Contributor: biolend83 <258010694+biolend83@users.noreply.github.com>
 pkgname=tubehaus-bin
-pkgver=2.6.0
-pkgrel=2
+pkgver=2.7.0
+pkgrel=1
 pkgdesc="Private YouTube client with no Google account, no ads and no tracking"
 arch=('x86_64' 'aarch64')
 url="https://github.com/biolend83/tubehaus"
@@ -13,8 +13,8 @@ conflicts=('tubehaus')
 options=('!strip')
 source_x86_64=("TubeHaus-${pkgver}-linux-amd64.deb::https://github.com/biolend83/tubehaus/releases/download/app-v${pkgver}/TubeHaus-${pkgver}-linux-amd64.deb")
 source_aarch64=("TubeHaus-${pkgver}-linux-arm64.deb::https://github.com/biolend83/tubehaus/releases/download/app-v${pkgver}/TubeHaus-${pkgver}-linux-arm64.deb")
-sha256sums_x86_64=('57ca82df6e2828129030899d8297e62d1991d2dda7396a1c543832d4e0426269')
-sha256sums_aarch64=('9c86a5a85186515b2f88721d206ea5391c8ecbb1cfba823414360976734b9f80')
+sha256sums_x86_64=('6b23862b3bed4d7e09371506c4bf560aa957e71924211ab0aa69ad8f17ffc1dc')
+sha256sums_aarch64=('081391dfc1b431a517cab3fa6a9f0197006222203c8048b3459acb5820273d7d')
 source=('tubehaus.sh' 'fonts.conf')
 sha256sums=('b9c6ddde631dcc15e044f5415f1b897d5296449ece4d27f7593faeae46cf5fa1'
             'a624d229c74e7ced65a8168de25cf5aa2180ce1d9c7b7ed88c739caeb50a252e')
