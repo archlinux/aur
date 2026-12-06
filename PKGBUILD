@@ -30,7 +30,7 @@ makedepends=(
   'libedit'        'libgudev'        'libnl'        'librabbitmq-c'   'librdkafka'
   'libnbd'         'libutil-linux'   'libuv'        'libxcrypt'       'lua53'
   'lz4'            'nasm'            'ninja'        'nss'             'oath-toolkit'
-  'openssl'        'pkgconf'         'python'       'snappy'          'sqlite'
+  'openssl-3'      'pkgconf'         'python'       'snappy'          'sqlite'
   'systemd-libs'   'thrift'          'util-linux'   'xfsprogs'        'zlib'
   'zstd'
 
@@ -258,6 +258,9 @@ prepare() {
     -DWITH_SYSTEM_NPM=OFF
     -DENABLE_SHARED=ON
     -DWITH_TESTS=ON
+    -DOPENSSL_INCLUDE_DIR=/usr/include/openssl-3
+    -DOPENSSL_CRYPTO_LIBRARY=/usr/lib/openssl-3/libcrypto.so
+    -DOPENSSL_SSL_LIBRARY=/usr/lib/openssl-3/libssl.so
     -Wno-dev
   )
  
@@ -662,7 +665,7 @@ package_ceph-compressor() {
 package_ceph-crypto() {
   pkgdesc='Ceph Storage crypto libs'
   depends=(
-    'gcc-libs' 'openssl'
+    'gcc-libs' 'openssl-3'
   )
 
   mv __pkg__/$pkgname/* "$pkgdir"
