@@ -1,20 +1,18 @@
 # Maintainer: Dmitriy Geels <dmitriy dot geels at gmail dot com>
-# Adapter version comes from its pyproject.toml in the latest monorepo release.
 pkgname=python-llama-index-embeddings-ollama
-pkgver=0.10.0
-pkgrel=2
+pkgver=0.11.0
+pkgrel=1
 pkgdesc='llama-index embeddings ollama integration'
 arch=(any)
 url="https://github.com/run-llama/llama_index"
 license=(MIT)
-depends=(python 'python-ollama>=0.3.1' 'python-llama-index-core<0.15' 'python-llama-index-core>=0.13.0')
+depends=('python>=3.11' 'python-ollama>=0.3.1' 'python-llama-index-core<0.15' 'python-llama-index-core>=0.13.0')
 makedepends=(python-build python-installer python-wheel python-hatchling)
-_ref=v0.14.25
-_builddir=llama_index-0.14.25/llama-index-integrations/embeddings/llama-index-embeddings-ollama
-source=("llama_index-v0.14.25.tar.gz::https://github.com/run-llama/llama_index/archive/refs/tags/$_ref.tar.gz"
+_builddir=llama_index_embeddings_ollama-$pkgver
+source=("$_builddir.tar.gz::https://files.pythonhosted.org/packages/aa/06/a1390c70fdff4f1b1b99cf95a88ec92d6ff6248e8f56967a24e484cd650a/llama_index_embeddings_ollama-$pkgver.tar.gz"
         remove-pytest-asyncio-dependency.patch)
-sha256sums=('52f0b6a4408e2efb8244172bc6beda9ca50f1ac35cdf8a0ee9c7103901b92a4b'
-            '4ecf00a716c4ac017a7aa28fe9df2cc19f2e549330736292b4460679ed5d65a3')
+sha256sums=('9ff2d834371c0ee124f146b4f81244627d074901a480664624275dc8fedd0ff1'
+            'f7dc30a2c58d085e58d992d9271af66dedd59e363a6332dabed503b51659aee5')
 
 prepare(){
  cd "$srcdir/$_builddir"
@@ -29,5 +27,5 @@ build(){
 package(){
  cd "$srcdir/$_builddir"
  python -m installer --destdir="$pkgdir" dist/*.whl
- install -Dm644 "$srcdir/llama_index-0.14.25/llama-index-integrations/embeddings/llama-index-embeddings-ollama/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+ install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
