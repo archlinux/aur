@@ -1,16 +1,16 @@
 pkgbase = libwasmvm
 	pkgdesc = Go bindings to the CosmWasm VM
-	pkgver = 3.0.9
+	pkgver = 3.0.10
 	pkgrel = 1
 	url = https://github.com/CosmWasm/wasmvm
 	arch = x86_64
 	arch = aarch64
 	license = Apache
-	source = https://github.com/CosmWasm/wasmvm/raw/v3.0.9/LICENSE
+	source = https://github.com/CosmWasm/wasmvm/raw/v3.0.10/LICENSE
 	sha256sums = cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-	source_x86_64 = https://github.com/CosmWasm/wasmvm/releases/download/v3.0.9/libwasmvm.x86_64.so
-	sha256sums_x86_64 = 0d41aa842c004a6aa138291d1f9f99818479fec7aef024d419e4ad244f858ee4
-	source_aarch64 = https://github.com/CosmWasm/wasmvm/releases/download/v3.0.9/libwasmvm.aarch64.so
-	sha256sums_aarch64 = 7eeb256b7baecaf465c555260d4e21b6d2532f451a2c7b95fd8acef4c4da597e
+	source_x86_64 = https://github.com/CosmWasm/wasmvm/releases/download/v3.0.10/libwasmvm.x86_64.so
+	sha256sums_x86_64 = ae98bd0daa447a33b5957047ea55456daba9c26dfdf7fa67de52534ccfbd7e12
+	source_aarch64 = https://github.com/CosmWasm/wasmvm/releases/download/v3.0.10/libwasmvm.aarch64.so
+	sha256sums_aarch64 = 35c82021925ccb4097861154280bb651a295f8bc97b0572b7d33f154d1244758
 
 pkgname = libwasmvm
