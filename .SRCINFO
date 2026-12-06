@@ -1,6 +1,6 @@
 pkgbase = dux-icons
 	pkgdesc = Icon theme generator that follows your Material colors
-	pkgver = 0.3.1
+	pkgver = 0.3.2
 	pkgrel = 1
 	url = https://github.com/duxlabs-dev/dux-icons
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = dux-icons
 	license = Apache-2.0
 	makedepends = go
 	depends = hicolor-icon-theme
-	source = dux-icons-0.3.1.tar.gz::https://github.com/duxlabs-dev/dux-icons/archive/v0.3.1.tar.gz
-	sha256sums = a16f5a18221691a5e77dbd786125eae76e55ee072fd0bace73e0f1174e947aa6
+	source = dux-icons-0.3.2.tar.gz::https://github.com/duxlabs-dev/dux-icons/archive/v0.3.2.tar.gz
+	sha256sums = 89c2820f836b42e13fce80c82639f48dd80d30b5be21bca115feff75f108a594
 
 pkgname = dux-icons
