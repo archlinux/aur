@@ -1,6 +1,6 @@
 pkgbase = librepaper-bin
 	pkgdesc = A free collaborative writing, editing, and commenting platform
-	pkgver = 0.0.88
+	pkgver = 0.0.90
 	pkgrel = 1
 	url = https://github.com/LibrePaper/librepaper
 	arch = x86_64
@@ -18,13 +18,13 @@ pkgbase = librepaper-bin
 	depends = at-spi2-core
 	depends = dbus
 	depends = hicolor-icon-theme
-	provides = librepaper=0.0.88
+	provides = librepaper=0.0.90
 	conflicts = librepaper
 	options = !debug
 	options = !strip
-	source = LICENSE-0.0.88::https://raw.githubusercontent.com/LibrePaper/librepaper/v0.0.88/LICENSE
+	source = LICENSE-0.0.90::https://raw.githubusercontent.com/LibrePaper/librepaper/v0.0.90/LICENSE
 	sha256sums = 24e8fce6a0afd334944a8982e1f388dab3e208beb33acaecc4a490819918add0
-	source_x86_64 = librepaper-bin-0.0.88-x86_64.deb::https://github.com/LibrePaper/librepaper/releases/download/v0.0.88/librepaper_0.0.88_amd64.deb
-	sha256sums_x86_64 = 326c47149d4300a14bffc03ec03b06a141e7afa3ca5710ec783261a0de2bdee3
+	source_x86_64 = librepaper-bin-0.0.90-x86_64.deb::https://github.com/LibrePaper/librepaper/releases/download/v0.0.90/librepaper_0.0.90_amd64.deb
+	sha256sums_x86_64 = 6857e872585c5bcc8bd13ffd24d39634da366504931154d9a9210ce6b9590018
 
 pkgname = librepaper-bin
