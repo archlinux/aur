@@ -17,6 +17,7 @@ source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::https://github.com/javy-fernan
 sha256sums_x86_64=('24ccebfb67e8cadf611443edb9464a72f58cdaea3cdd385410169a2a283bb994')
 sha256sums_aarch64=('27dfdebc7b0949d5505c435594fb3ed49a5fbf0e7f4ea8acb38b7b0ff31576f5')
 
+package() {
   install -Dm644 "$srcdir/DataCraft/datacraft.png" "$pkgdir/usr/share/icons/hicolor/512x512/apps/datacraft.png"
   install -Dm644 "$srcdir/DataCraft/datacraft.desktop" "$pkgdir/usr/share/applications/datacraft.desktop"
   install -Dm644 "$srcdir/DataCraft/LICENSE-MIT" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-MIT"
