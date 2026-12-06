@@ -1,5 +1,5 @@
 pkgname=python-tree-sitter
-pkgver=0.26.1
+pkgver=0.27.0
 pkgrel=1
 pkgdesc='Python bindings to the tree-sitter parsing library'
 arch=(
@@ -23,7 +23,7 @@ source=(
   'LICENSE'
 )
 sha256sums=(
-  '9919cbaf02d17fa9a4cd0e6da496aecf901b758e6eacf122eee393e3ef08aacd'
+  '5ac47f29033af9c01b034f79f0234cde40d73a36976bce05256b3dbf05a2db4b'
   SKIP
 )
 
