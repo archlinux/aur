@@ -1,8 +1,8 @@
 # Maintainer: Cyridge cyridge@proton.me
 pkgname=rsv-ng
-pkgver=153
+pkgver=154
 pkgrel=1
-_commit=a395c67a3fe1185a9d10c6bad94c0b5acbfa0994
+_commit=3b18149d569bb0b1da53925abc37705185ecaee1
 pkgdesc="A runit service manager with smart completions, scaffolding, and more"
 arch=('x86_64' 'aarch64')
 url="https://gitlab.com/runit-rsv/rsv-main"
@@ -14,7 +14,7 @@ optdepends=('sudo: privilege escalation'
 provides=('rsv-ng')
 conflicts=('rsv')
 source=("$pkgname-$_commit.tar.gz::$url/-/archive/$_commit/rsv-main-$_commit.tar.gz")
-sha256sums=('718b10ba2ad6cfda46d5673fd96b7fb366d493c6b908972959205bb6dbf89456')
+sha256sums=('2d94ae2403e1566887e36d9909a85a82d447617aea3110e93a97c243a14268fe')
 
 build() {
   cd "rsv-main-$_commit"
