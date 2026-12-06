@@ -3,7 +3,7 @@
 
 pkgname=fauxput-bin
 _pkgname=fauxput
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc='Manage virtual displays on Linux (prebuilt binary)'
 arch=('x86_64')
@@ -23,7 +23,7 @@ provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname")
 install='fauxput.install'
 source=("$_pkgname-$pkgver-x86_64-unknown-linux-gnu.tar.gz::$url/releases/download/v$pkgver/$_pkgname-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=('33a00df7b762d2433ecbec4d8f318444087c9be65e58b6783f81d8f56a7907f7')
+sha256sums=('aabf65d8ae03f91662ee46c4bd81068c33665b78a9e0896f194ff19d74585942')
 
 package() {
   cd "$srcdir"
