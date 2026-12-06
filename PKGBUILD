@@ -7,7 +7,7 @@
 # the script runs transmission-remote and sqlite3, but namcap only sees
 # libraries that binaries link against.
 pkgname=transmissiontui-recorder
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="Records which peers a Transmission daemon exchanges data with, for transmissiontui"
 arch=(any)
@@ -25,8 +25,8 @@ source=(
     "transmissiontui-recorder-${pkgver}@.service::${_raw}/transmissiontui-recorder@.service"
     "LICENSE-${pkgver}::${_raw}/LICENSE"
 )
-b2sums=('cfbe0bb703d7d8ac6f51fe6541b810ab56bf6379f043c818a48d1bb8654643ebfd9f92af23b27bdea4f4df3f239b4382e35eeac5319ddbf278b9d453aeda73e9'
-        '7cadf4edffb5a8177b3942e07b8d3c03778563ff7d34011dfdf9275f117e7fcb1d66132943a5b2c24cdc986493a98e47b9d468b8b54c318a33f1c4c179f81b0b'
+b2sums=('560b1b88e1179949a3058a3e5d9535fb7506d6c4a9958755756082f806e11ed8167af35e05d12a3c39b59ed8d970dbd3871a949dc80e340aa3cc19654d6f83e8'
+        '9b0f282d1cbca53e0cadd4f6f95772dc721ac8474cf1751ff0154706b230fd0be764b152567196e923344b8713fd7a393cbdcff4c981739fedf3d7446ef9acbd'
         '63544e5293221a0c7a69230d2b1b7ef68ef21251231b060cd59fcc80678d452585a16727e7ba4d792d99a4c59fc6f49a8a76acc137d30031523b4925d9724dbb'
         'b6829320f725e3e45c4807ef5deb4738a691fb3ab146d8531b81fdbccd8376a826c8ec76165985cdf37d534f68e395652c96841ba7636c4bd34c49b7c7b3a9ec')
 

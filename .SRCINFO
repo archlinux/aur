@@ -1,6 +1,6 @@
 pkgbase = transmissiontui-recorder
 	pkgdesc = Records which peers a Transmission daemon exchanges data with, for transmissiontui
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://gitlab.com/bullbytes/transmissiontui
 	arch = any
@@ -8,12 +8,12 @@ pkgbase = transmissiontui-recorder
 	depends = sh
 	depends = transmission-cli
 	depends = sqlite
-	source = transmissiontui-recorder-0.3.0::https://gitlab.com/bullbytes/transmissiontui/-/raw/v0.3.0/transmissiontui-recorder
-	source = transmissiontui-recorder-0.3.0.1::https://gitlab.com/bullbytes/transmissiontui/-/raw/v0.3.0/man/transmissiontui-recorder.1
-	source = transmissiontui-recorder-0.3.0@.service::https://gitlab.com/bullbytes/transmissiontui/-/raw/v0.3.0/transmissiontui-recorder@.service
-	source = LICENSE-0.3.0::https://gitlab.com/bullbytes/transmissiontui/-/raw/v0.3.0/LICENSE
-	b2sums = cfbe0bb703d7d8ac6f51fe6541b810ab56bf6379f043c818a48d1bb8654643ebfd9f92af23b27bdea4f4df3f239b4382e35eeac5319ddbf278b9d453aeda73e9
-	b2sums = 7cadf4edffb5a8177b3942e07b8d3c03778563ff7d34011dfdf9275f117e7fcb1d66132943a5b2c24cdc986493a98e47b9d468b8b54c318a33f1c4c179f81b0b
+	source = transmissiontui-recorder-0.3.1::https://gitlab.com/bullbytes/transmissiontui/-/raw/v0.3.1/transmissiontui-recorder
+	source = transmissiontui-recorder-0.3.1.1::https://gitlab.com/bullbytes/transmissiontui/-/raw/v0.3.1/man/transmissiontui-recorder.1
+	source = transmissiontui-recorder-0.3.1@.service::https://gitlab.com/bullbytes/transmissiontui/-/raw/v0.3.1/transmissiontui-recorder@.service
+	source = LICENSE-0.3.1::https://gitlab.com/bullbytes/transmissiontui/-/raw/v0.3.1/LICENSE
+	b2sums = 560b1b88e1179949a3058a3e5d9535fb7506d6c4a9958755756082f806e11ed8167af35e05d12a3c39b59ed8d970dbd3871a949dc80e340aa3cc19654d6f83e8
+	b2sums = 9b0f282d1cbca53e0cadd4f6f95772dc721ac8474cf1751ff0154706b230fd0be764b152567196e923344b8713fd7a393cbdcff4c981739fedf3d7446ef9acbd
 	b2sums = 63544e5293221a0c7a69230d2b1b7ef68ef21251231b060cd59fcc80678d452585a16727e7ba4d792d99a4c59fc6f49a8a76acc137d30031523b4925d9724dbb
 	b2sums = b6829320f725e3e45c4807ef5deb4738a691fb3ab146d8531b81fdbccd8376a826c8ec76165985cdf37d534f68e395652c96841ba7636c4bd34c49b7c7b3a9ec
 
