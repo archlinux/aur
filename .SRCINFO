@@ -1,6 +1,6 @@
 pkgbase = aic8800-dkms
 	pkgdesc = Kernel modules for BrosTrend AX300 WiFi 6
-	pkgver = 1.0.8
+	pkgver = 6.4.3.0
 	pkgrel = 1
 	url = https://linux.brostrend.com/troubleshooting/source-code/
 	arch = any
@@ -10,12 +10,10 @@ pkgbase = aic8800-dkms
 	depends = dkms
 	conflicts = aic8800
 	source = https://linux.brostrend.com/aic8800-dkms.deb
-	source = 0001-Make-CONFIG_RFTEST-n-valid.patch
-	source = 0002-Fix-DKMS-config.patch
-	source = 0003-Fix-kernel-logs.patch
-	sha512sums = ec9c36ddd97682a45f58c556917d89f0715fb594ffc454aaa8559d111d9e70a9b9c7ebb3170f9f23143d9eccea0dc979a79499b558b3205cc790aaa15af95afb
-	sha512sums = 748daf3a5590c4348919d64df26fda2102b5c638bd461ce4eebeda9030157cee30c130ede971396b11cac8a8a069dc185e2e8345f42b918cc8de600a824d7571
-	sha512sums = 4cc6102432cee0f8d2c157fc8a09c23d02f61ca1e3540b1d89bed1e31d8a4e379e1472e68e402d5fe64574c885bba9378bd025877a45fd7cbe4ebcf7f202b925
-	sha512sums = e6b2eb9b140c55587e188c6edea0887aa8d27fa4989e8f6601b39fe3604ddd62f0845be79b0069ef4afd6f851afe7d6ca423856451ae082bcf4158203dc0d2c1
+	source = 0001-Fix-DKMS-config.patch
+	source = 0002-Fix-kernel-logs.patch
+	sha512sums = 7d9ec4196a992a53a999fdf7b0a181a8127ee28dd07877fe8bacfad5073116a909a5a273c14b9ff8d444a2172db9e89b6ffb1a095b00f6a05e814294c3def354
+	sha512sums = 6c2cb275bce86a605b0a092625416fcc71ba0593f10d4552af83a65d6fbd5b0766455170fd30272456e60618f7cc799716d6516219a391f28cea177f9e511b22
+	sha512sums = 3a3263cb1f30f096408bac8ea27c56bc2afd3241229b1e3bd2b8af3552ad3474edd52570f63e6eb60e33268975abf711850006826634e0efc24234dbc8dc3f47
 
 pkgname = aic8800-dkms

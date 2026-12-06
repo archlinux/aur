@@ -1,10 +1,11 @@
-From 3e8b6d6734aa901899533e87d73a2b911014fc2e Mon Sep 17 00:00:00 2001
+From 01309b2fd1e85a475326acc5632b93bed79dcc56 Mon Sep 17 00:00:00 2001
 From: Franck Duriez <franck.lucien.duriez@gmail.com>
-Date: Sun, 28 Apr 2024 20:23:26 +0200
-Subject: [PATCH 3/3] Fix kernel logs
+Date: Sun, 6 Dec 2026 14:18:15 +0100
+Subject: [PATCH 2/2] Fix kernel logs
+
 
 diff --git a/aic8800_fdrv/aicwf_compat_8800dc.c b/aic8800_fdrv/aicwf_compat_8800dc.c
-index ae4b080..0674ccf 100644
+index 055cadf..3229aba 100644
 --- a/aic8800_fdrv/aicwf_compat_8800dc.c
 +++ b/aic8800_fdrv/aicwf_compat_8800dc.c
 @@ -2603,7 +2603,7 @@ int aicwf_patch_table_load(struct rwnx_hw *rwnx_hw, char *filename)
@@ -70,7 +71,7 @@ index ae4b080..0674ccf 100644
          if (flash_size == 0x16) {
              dpd_info_read_addr += 0x4300000;
          } else if (flash_size == 0x15) {
-@@ -3675,9 +3675,9 @@ void system_config_8800dc(struct rwnx_hw *rwnx_hw){
+@@ -3678,9 +3678,9 @@ void system_config_8800dc(struct rwnx_hw *rwnx_hw){
  	//Crystal provided by CPU (end)
  
  	ret = rwnx_send_dbg_mem_read_req(rwnx_hw, 0x40500010, &rd_mem_addr_cfm);
@@ -83,7 +84,7 @@ index ae4b080..0674ccf 100644
  	}
  
 diff --git a/aic8800_fdrv/aicwf_debug.h b/aic8800_fdrv/aicwf_debug.h
-index 50777a5..47aa522 100644
+index bec2500..d62074a 100644
 --- a/aic8800_fdrv/aicwf_debug.h
 +++ b/aic8800_fdrv/aicwf_debug.h
 @@ -15,19 +15,19 @@
@@ -110,10 +111,10 @@ index 50777a5..47aa522 100644
  } while (0)
  
 diff --git a/aic8800_fdrv/rwnx_main.c b/aic8800_fdrv/rwnx_main.c
-index 4b72315..a74c92e 100644
+index 90a1421..60c7461 100644
 --- a/aic8800_fdrv/rwnx_main.c
 +++ b/aic8800_fdrv/rwnx_main.c
-@@ -6276,7 +6276,7 @@ static void rwnx_reg_notifier(struct wiphy *wiphy,
+@@ -6418,7 +6418,7 @@ static void rwnx_reg_notifier(struct wiphy *wiphy,
  {
      struct rwnx_hw *rwnx_hw = wiphy_priv(wiphy);
  
@@ -123,7 +124,7 @@ index 4b72315..a74c92e 100644
      // For now trust all initiator
  #ifdef CONFIG_RADAR_OR_IR_DETECT
 diff --git a/aic8800_fdrv/rwnx_tx.c b/aic8800_fdrv/rwnx_tx.c
-index d94a894..2b23d21 100644
+index ebc6380..006bcb5 100644
 --- a/aic8800_fdrv/rwnx_tx.c
 +++ b/aic8800_fdrv/rwnx_tx.c
 @@ -1072,7 +1072,7 @@ int aic_br_client_tx(struct rwnx_vif *vif, struct sk_buff **pskb)
@@ -188,10 +189,10 @@ index d94a894..2b23d21 100644
  }
  #endif /* CONFIG_BR_SUPPORT */
 diff --git a/aic_load_fw/aicbluetooth.c b/aic_load_fw/aicbluetooth.c
-index d25bb37..ba10213 100644
+index cbe5213..cfd8f4d 100644
 --- a/aic_load_fw/aicbluetooth.c
 +++ b/aic_load_fw/aicbluetooth.c
-@@ -279,7 +279,7 @@ void aic_bt_platform_deinit(struct aic_usb_dev *usbdev)
+@@ -282,7 +282,7 @@ void aic_bt_platform_deinit(struct aic_usb_dev *usbdev)
  }
  
  #define MD5(x) x[0],x[1],x[2],x[3],x[4],x[5],x[6],x[7],x[8],x[9],x[10],x[11],x[12],x[13],x[14],x[15]
@@ -201,7 +202,7 @@ index d25bb37..ba10213 100644
  static int aic_load_firmware(u32 ** fw_buf, const char *name, struct device *device)
  {
 diff --git a/aic_load_fw/aicwf_debug.h b/aic_load_fw/aicwf_debug.h
-index be72268..5d67ced 100644
+index 12fdca6..e27d797 100644
 --- a/aic_load_fw/aicwf_debug.h
 +++ b/aic_load_fw/aicwf_debug.h
 @@ -14,19 +14,19 @@
