@@ -1,7 +1,7 @@
 # Maintainer: Nebulosa  <nebulosa2007-at-yandex-dot-ru>
 
 pkgname=warpscout
-pkgver=0.18.0
+pkgver=0.19.0
 pkgrel=1
 pkgdesc="Cloudflare WARP endpoint scanner"
 arch=(aarch64 x86_64)
@@ -14,7 +14,7 @@ depends=(
 makedepends=(go)
 options=(!debug)
 source=($url/archive/v$pkgver/$pkgname-$pkgver.tar.gz)
-b2sums=('4e088620aa386568eba1104aaa1693eac6e30e376b8c420a525d9622d58f7f127c97e476eca557beaa3c4866e88fff9b36dbf0e3638e06ab36d3bb813c6ddf92')
+b2sums=('d36607746b09eeffcbf3655bef22bcfc086bb68e04c3bfd439af1aa9a367531ecd61f54cd8a68477cf423a21f042260089f6485981805cc8c65d01f4c6b7cc28')
 
 
 build() {
