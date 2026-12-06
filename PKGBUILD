@@ -2,7 +2,7 @@
 
 _pkgbase=unsloth
 pkgname="$_pkgbase-bin"
-pkgver=0.1.808.beta
+pkgver=0.1.929.beta
 pkgrel=1
 pkgdesc='Local UI to run and train LLMs and diffusion models'
 arch=('x86_64')
@@ -35,7 +35,7 @@ install=setup.install
 
 source=("$pkgname-$pkgver.deb::$url/releases/download/v${pkgver/.beta/-beta}/Unsloth-Desktop-Ubuntu.deb")
 noextract=("$pkgname-$pkgver.deb")
-sha256sums=('7322946b1e0be5fa08393e91c8e7869db1fbda4a4b14a8d6b58bf4709b3390bc')
+sha256sums=('859c9f14e679b9172dd4f598ab1a5e7afbd444661472fd8ac7b36a2f64726233')
 
 prepare() {
 	bsdtar -xOf "$pkgname-$pkgver.deb" data.tar.gz | bsdtar -x
