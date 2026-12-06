@@ -1,7 +1,7 @@
 # Maintainer: nuggocto <https://github.com/nuggocto>
 
 pkgname=kelou-bin
-pkgver=0.1.2
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Local Pomodoro timer for the terminal with a Waybar module'
 arch=('x86_64')
@@ -13,7 +13,7 @@ provides=('kelou')
 conflicts=('kelou')
 options=('!debug')
 source=("kelou-${pkgver}-${CARCH}-linux.tar.gz::${url}/releases/download/v${pkgver}/kelou-${pkgver}-${CARCH}-linux.tar.gz")
-sha256sums=('c2b4ec5d941805b9b67215d91231ad217f2ce8b8952e8ea45666a213f883f7cd')
+sha256sums=('bb5cf8ef65f0f80644699cd1ca60025b31c08ea13785ab073c5b37c775077237')
 
 package() {
   cd "${srcdir}/kelou-${pkgver}-${CARCH}-linux"
