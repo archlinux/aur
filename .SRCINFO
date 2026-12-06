@@ -1,0 +1,20 @@
+pkgbase = transmissiontui-recorder
+	pkgdesc = Records which peers a Transmission daemon exchanges data with, for transmissiontui
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://gitlab.com/bullbytes/transmissiontui
+	arch = any
+	license = AGPL-3.0-or-later
+	depends = sh
+	depends = transmission-cli
+	depends = sqlite
+	source = transmissiontui-recorder-0.1.0::https://gitlab.com/bullbytes/transmissiontui/-/raw/v0.1.0/transmissiontui-recorder
+	source = transmissiontui-recorder-0.1.0.1::https://gitlab.com/bullbytes/transmissiontui/-/raw/v0.1.0/man/transmissiontui-recorder.1
+	source = transmissiontui-recorder-0.1.0@.service::https://gitlab.com/bullbytes/transmissiontui/-/raw/v0.1.0/transmissiontui-recorder@.service
+	source = LICENSE-0.1.0::https://gitlab.com/bullbytes/transmissiontui/-/raw/v0.1.0/LICENSE
+	b2sums = 98f0263fcc1b1ce22875eb1790385131bcc4dbe6b8bfedf6c3f4f3efc3c02efbb495b3da73b41dee0bdcbe16085d279f35f225968b0cb040268487b6f4bf9060
+	b2sums = ba0cb4206da281bc0ffc5b45c76a0b385a853a4faa6a4601fadd8012b24718a967f53e3a5cbd510831b892547531f62faf0501f586d5acd8c3ff0ee623a1dc0a
+	b2sums = 63544e5293221a0c7a69230d2b1b7ef68ef21251231b060cd59fcc80678d452585a16727e7ba4d792d99a4c59fc6f49a8a76acc137d30031523b4925d9724dbb
+	b2sums = b6829320f725e3e45c4807ef5deb4738a691fb3ab146d8531b81fdbccd8376a826c8ec76165985cdf37d534f68e395652c96841ba7636c4bd34c49b7c7b3a9ec
+
+pkgname = transmissiontui-recorder
