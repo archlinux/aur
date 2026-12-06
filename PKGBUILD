@@ -1,6 +1,6 @@
 # Maintainer: Carlos Aznarán <caznaranl@uni.pe>
 pkgname=xad
-pkgver=2.1.0
+pkgver=2.3.0
 pkgrel=1
 pkgdesc="Comprehensive C++ library for automatic differentiation"
 arch=(x86_64)
@@ -10,7 +10,7 @@ depends=()
 makedepends=(cmake)
 # checkdepends=(gtest)
 source=(${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('e2e3a847d975dc9fcbd7be8277e93fb417d263aec566f2e46a809135460860caba966980823afb66d764bb0b2eb4d8d24765a8aadadb730aeb743a36b399fbde')
+sha512sums=('4242dbf2a3acb9ddc8ab83d36938fb52baddae3bf4383f3f21d7912cde2acc876900a28e13bf041e05432c32de680b23a1c679ae6902028da78712977905468d')
 
 build() {
   cmake \
