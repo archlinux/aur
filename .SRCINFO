@@ -1,6 +1,6 @@
 pkgbase = omarchy-games-menu
 	pkgdesc = Steam-like QuickShell launcher grid for distrobox-managed PC ports, recomps and emulators (Rust backend)
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/akitaonrails/omarchy-games-menu
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = omarchy-games-menu
 	makedepends = cmake
 	depends = quickshell
 	options = !lto
-	source = omarchy-games-menu-0.2.1.tar.gz::https://github.com/akitaonrails/omarchy-games-menu/archive/refs/tags/v0.2.1.tar.gz
-	sha256sums = 134492b0d60fa178798da6fff20af7d55a616120fd51e46f9ae754ce77e84c1c
+	source = omarchy-games-menu-0.2.2.tar.gz::https://github.com/akitaonrails/omarchy-games-menu/archive/refs/tags/v0.2.2.tar.gz
+	sha256sums = c4b2bd2ec18130430c5cc667d2aa450859b2ff10da3ce613ca57b20ac5ad4da7
 
 pkgname = omarchy-games-menu

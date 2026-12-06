@@ -1,6 +1,6 @@
 # Maintainer: AkitaOnRails <fabio.akita@gmail.com>
 pkgname=omarchy-games-menu
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="Steam-like QuickShell launcher grid for distrobox-managed PC ports, recomps and emulators (Rust backend)"
 arch=('x86_64')
@@ -11,7 +11,7 @@ makedepends=('cargo' 'cmake')
 # makepkg's global LTO breaks ring's C objects when linked by rust-lld.
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('134492b0d60fa178798da6fff20af7d55a616120fd51e46f9ae754ce77e84c1c')
+sha256sums=('c4b2bd2ec18130430c5cc667d2aa450859b2ff10da3ce613ca57b20ac5ad4da7')
 
 build() {
     cd "${pkgname}-${pkgver}"
