@@ -1,0 +1,26 @@
+pkgbase = soroi-docs-bin
+	pkgdesc = Docs: documents on real pages on this computer, .docx and PDF, with optional Soroi sync (prebuilt binary)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/soroistack/soroi-desktop
+	arch = x86_64
+	license = MIT
+	depends = gcc-libs
+	depends = glibc
+	depends = libglvnd
+	depends = libxkbcommon
+	depends = wayland
+	depends = libx11
+	depends = libxcursor
+	depends = libxi
+	depends = libxrandr
+	optdepends = xdg-utils: open the Soroi sign-in in the browser
+	optdepends = zenity: open .docx files and save .docx and PDF files
+	optdepends = ttf-liberation: look-alikes for Arial, Times New Roman and Courier New
+	provides = soroi-docs
+	conflicts = soroi-docs
+	options = !debug
+	source_x86_64 = soroi-docs-0.1.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/soroi-docs-v0.1.0/soroi-docs-v0.1.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = a4130ebd636e065b2de0eb7fd072a6c8cbcc24582a8e46a50b8c7ef5a1cf1b18
+
+pkgname = soroi-docs-bin
