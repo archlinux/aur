@@ -3,7 +3,7 @@
 pkgbase='ceph-bin'
 pkgname=('ceph-bin' 'ceph-libs-bin')
 pkgver=20.2.5
-pkgrel=1
+pkgrel=2
 pkgdesc='Distributed, fault-tolerant storage platform delivering object, block, and file system'
 arch=('x86_64')
 url='https://ceph.com/'
@@ -28,47 +28,47 @@ source=(
       "https://github.com/bazaah/aur-ceph/releases/download/${_artifact}/@_linux_${arch}.tar.zstd" \
   )
 )
-sha512sums=('254d17942b7666ca133ac70ad4ee33ee6edd4a331c6cbb51d67c1b19996e9436bf9ca0c76f9a7902a0a314e5defcb6bd6501d8cbe87df6876c70a705d4748cd4'
-            '9dcc1d62740c6779fb0fed80f19d3ce8605bda1566207f478b25f0736f08132e8b15287688c32db3982293c6fa08e5cecd06aff453437afa2688b042b644a4f1'
-            '8bc5820c300540727068982de49ea6ad63706a2b9b32722be0210c4b57656085a32956b0b2a3103984d38c8c8244002ddd08d3b07205ad7e97da74bbd2f9d10a'
-            '71665edcb623a57bf3c0e436321fbaa8b7ee2a1af9adbfd223ba29d1023dc01cab8bbfb4ea03dd23aa9ccea66858316c332a690d52a3328aa14ba85d091d2581'
-            '968fce2c74dfbe0f1d35150fdcb852d4c5e0823046e5ae74ac3cb1e5cecce393a589a336a514834eb2691ea9ed39b98a4c86b89310f2bd725986ac71d1d932f4'
-            'f9910e36273d7f68c9e25699dc4af3d4efd6d86d6d57591a98f8edbba4258923b5f434c57ddd44dc6251b9f42a94eda6523853fc87b10ff04bf36effaa9678a2'
-            '963869604d40ba22326e0e07f73dee88c3c1131dd8db385fb0c1ba419500c682edd7ac9ab44f3639306085faa3deba500e37c8cbdb869badfb88f7f80e6cb1a4'
-            'fbe28446e890f1062fcdbca325c254c7d976b751aec37ccc8ac27186a7bccd1d127945bc087a89f94a2817bf154ce956298b28b3431d0166d3de30b93cf0a786'
-            '90b1c102e4218388916de4296d5922c1629d6b57d4a70c399848842d85b127c502cd428d7389edf9a5ee97276f9c8b22806b34935f0f11735ab6aaae011d519f'
-            '82ce823cbfd6c098e956532dc67273e23ad1b54fb4285a8f67c87f108f486b454106cd912e664f55b2d5b72678c63c95cff98f81ce433b21f75f5c483153e1d2'
-            'b23e85b89357417512a21318e6c8a73999780e95b8ea3ad8b4004a9d75d525d3db7758fe9db31964179e69aad14ce8024afc8146aae4a994f26363c6e38982c0'
-            '1d03b403c42c4d32d203a16bd116145c180b415d3b2b1a4be9eaa55023c56061d6446c97a4ac8ceba1fe475aa485c3a8c0ffb03823a9e868a9e9fdb81e32b00e'
-            'fb12e9343ac9a285d27219222d0f406a48b99f30759fd603533645effa0ccd8fef4acb4eb6d750cce951fc990716d880f15eb28fde2f87c7ad38f0e6714bda78'
-            '774d21a4a48b8838ba0fc13c5baafe610016b04050f93d6cbb2453f4fdf694fd7b39053daf49ed62e4cf97f94625ed4d03762c80e3d73b09bc74826b7f345620'
-            'be75039f69e446cca3b7758a68d63f57cbd7edba368f69edc3bd413d4eda4e2847f2825abdf746bf4036d04d90c68480b89c47dd88e4b2a13b429dfba3c2a910'
-            'f5a848388200422c7e88c2744253ddf670a20a1179dd4186169ae8570224f3e38ceb708ff728097eb4bf2b8f6a01b9b1a0bde4f5ddc68f2f37d2c8f3a482e533'
-            '43b3ff2bcc8440f3926db84a17c78d3aae22a03fc8c812d9b66827ee9f7edf839c1a3fda9ad8a030c1a42cd7c3c3e5e96b3d0ce932db1d592796a94f8bd1cc19'
-            '9b4ceafef4ccd43b568351d2afb1965df6beade8f39a84aafea45e5da7e1739e13ec0e163e68015ddd9cf78a867e8007d7a20f3603cee8c2a91fd43a3a6a7b1a'
-            '087072e4978037cff56c55c920151c6423246e64cf6961553f8f0f7a8399e0dd6a43bcaf01c970750b8d35828868d1396fe96bbc4f03b8bb793fb512cab0dde8'
-            '9390d904d2985458312ff7fb2cb0c22be2185bfecb49a18fa47228651b6158cfd98372b0c7de75e7c7bf04747b7348efa50088c2e8d60fb1a092abf12616ad5b'
-            '99b978034d2297d06141d2d2fe5afe655930fb8fbd93f6438093deb504de5bb6405c034b8823d36d4b444301ffbe2989a011795bf2fa0abf6d8c0cfee71bcc58'
-            'ac419561369e2d378097e96e254077b5ff04a2db1e4b9f173a715cf585b6b576f8077fc59d383bc2051acf1a4a2b4a3d6e7f95feb9a31475b8fe2983352436fa'
-            'cde5f35f276998ff3c009d8e38927fecab555fc4701fb3b1b60260160a57d6c6bbcfc43a69505fe9572b664bf78d94b4993c31f1f6cbc3d9f0b9bfc9ec2bd85b'
-            'f4c453a6df84162c2ba151cc2ab985666b60c1e338a664f4fe0b2f433c743bb049b643b983ad80474119d6e755e81b978303365ffb16aab5a2f4a0a636e44de8'
-            'e3bc6c716d9a15e8f4c869a3686400fb1953f90313d1148c5c56da082ebe50af87e2286b339b4b8072211951b1dc666db358a2e14c9a3f673857c95dfd69279c'
-            '4afef27575c8a38c834608f97079870b3b45b44faa488fe14ed65be5ed2cf0afa0fa77c2ed8c01907587a650a3f29efc86d3f041e4f7167994340e6989264de7'
-            '69390fb84ddc6243677c7f90b0f468968b75db227ebb6368d86205687921bac3b7a874833e558d759f7852e9d3993e25627156a5dd3dd300497dc80cae99039d'
-            '4602d913a8c772399b53a61a8c6ddb020c9a3b4fb0a337f755ed8890ff84a4f8ad00c296da7640aada3b721835fd3d2f6f052f4d95338070093c96d401f4ab74'
-            '0206ee6bd1738800e17d8fdd4a71478d6c254e60cd3af9a817560ee4bd79c84e0ebf896624c84383113561cb9f93fa0d37a524ef0d10780e551940950c7f1c78'
-            '4cedd3abdb811d04e5fca62cca95bde8919fc667d0b5c85febba8440ff6ae565b77dcb4c78dac257b394f226ab4b6354ccd6949d7f855173f18a2aba9b28bbd0')
+sha512sums=('572d5ecd45351f47a73d525dfa27d1a1840e96d1ff7c54323b2f7d363dce2447fffaa499817b7c2942bf278614c820afb8df79a013387c176c2c213d08319522'
+            '9d456db6512b0e5e6cf7bb957e8b118822bb32637d19183e3f5635e78df76e0f8b11092fbf660bee0eb2bde59c408e9ec6063c9b3541b2dc0078e071f2068e6c'
+            '0d6b2b5c9b9ef1c90792b16457aa9cf749ff87756ba34a1a828d6b579b7f8110cebd8764cd927a98fffd66caac21ddf33c77a254945841703d9c237bc30c36c8'
+            'e65eceebb2d0eb7449bfa579b463979338927e4bcdae719a49830c2c5120f1d4555d33bafa53aaca8fb1d521ff3b71eeb59f0d6694ad29a5a7246549cf3752a8'
+            '7f22ac5a4c7e557362f0d2b56732f864e614d25232299095ea62f02ee3f1fee34c76f28b86d60d465f9d85ac05fbd403a29751293597d52c94ec14b05d9ecc1c'
+            '29ac9147bebbb8d446d9fb33591455613556cd7d1b23176b837f252e9c7f486d67c2f19d533bf75adb83d597bac585593106b1998f3e11f416dabfbf24658835'
+            'ed45e3ee21fe1ba3be593a05a73ac2a558e8b1970133c2b398adc3fcca58d5b156c8d7d4c4a903a56acd4e531c6a5bff3da4873ead465014b2ad8fc873fb208b'
+            '09f1efc757b77e934dfc3ed2d7542397b8c19256dc5274dcbf53931b46e0267de955b0552152948f91cf90159cf2060b17aed8e32216d07ad8d4d33d41a0bb97'
+            '52ba9fa0c81a176d3c96702e81e086b41445b05334d1e9d030459485a4167ab1a7c5fea173af792361793990d14950fb254b496fd57876ae3a65aa2155d491a2'
+            'eb62735db535198e89385602e1c4e8c9dbe15e57d011cefa99766821c69288f99c14d49d1c2142423fa00237c9b679954d56c4adac4ac87d3ab6ce855dcea21e'
+            '55bbcef219a651fab09058067212640de8d2d5d28d1583807342de6a78021d87f604d8984fec3cf5229dcb8dd79ef3c5cd32dd557b11faaf1da1e803e8d532fa'
+            '4e49b4965c0e93ce33899f12e465bd1531c97b38bdb54d552853399b8fe87e54584bb7691eb4ba12cedf1970f19be5774d9c9b6d2feb294aab4f1e8febb5b94a'
+            '47cbd8bc8094255dffdb9ec944535ca4a6ffba3cb8ffcb515270617437ff7e353acefc5f52e0b65bdd06d9ce04105bc809c5973c587403424d09a71a13d3a061'
+            '3d3ea547347e58517839a0380ab377687d37f6d3147fd40740fb9e55626402fa8cd33637d3f66ebc032442e32d2aa1accb76caba61d2b2695ac365672aa6aa00'
+            '718a43528973f70039f14b92775a8b99e680011dca200b56e6cc32efb694b61d8423016a0fecf05eaa83e52d117213b377038dc0f448f5da660e9b966fdc1eb5'
+            'b12c867bf7425d9635dd279c758e3f78b46b47b0bc2af922430c39c950e978b0d60615a156937050078d39b5c19b7837f3c801e061fcbcae5ac141d6859dc5e1'
+            '26674cbd2f3fb7c615d0ca10e93784c41d564b486e4f6b8555201e5b146c1000092508137f45d15659d1c7e6fceaacf5c8d0cc3329b9115f123ec8519e55e83d'
+            'cdad8e275f5d68997445d82331d705f3bfc9a6244ff49f15919ccc1251c91a374e8ae5f3f68701bf3f01d1a2ee0325754a066eb849d7b52c5cebaa55a629b571'
+            '95b74efc18db03a9ccea768bb1bd4ac1fb5a30e5083f6a821a384025c5756bef7916166e28a5f2a900910370f60b686820cf981f646f80ec7dd1ca26a0b0b1e7'
+            '6b547b08223915aeb02702f766282f232ee69665178ce7a7406567e1a21471ba25036114584a537cef75ab91376b3971d2e4fbd253239c42c61e2da7f58ecbb7'
+            '67444798341a98f037fc902f628fd122a046f9d497eb19fc7bc45dc55f537115ad021e504f602b2421e4f06e8e32f793d0ad9aafd4d5602ac84300aa9d73522b'
+            '85a47a4bd760aa8d29f348b9aebee60e3e9f048217be44c339f5e596db998e682e994837f6991b25a77b68c352e861e814a430a388fd538b97e34dac66ad5dce'
+            '3fe26a146d13ec295d8cc2825c650a3132d6ad56402254ac073b83ba9eebaf4fdcfaed3656d983dcde2b4cecbbe886691815ff79fb346f85f338a54d48bd1f75'
+            '08cbd5a946dffd306ab75bc85a987e3b83fb28e72e216f5d8e91f3eb41002151faaaa7bb0d19529ef17635f24f1dc49abe6f087e5bbe71b039a873a92ebe71ac'
+            'b84c2c52682b02b6351aa924385704e9c67fb1f748d33999c8210ac3cab420aa5f795f4d4e1f671ef9b18b26b050e2f6422507835ccd1a24110e3cdc964439e1'
+            '3c0176e6cc7ddc1f462a3f109e2ca38366dc1b0a75efb2fc3050edb51d5a5ee8fd6c22b65d5dddc7adab2873a8aa12729a2465daf4ed8b5852ab16dd8849f784'
+            'ba4520aaedf4c164e946ac9756e6c8c6d8ad6b7c66ed5b94ec54b444916263bc235cc7d29f284257e881e9d22c433f7caeadc73750e0d98b645a95a6a32bd9da'
+            '74982ce6e66d2e435d3d8fd5010bc71f1f6c01535432f3876100369655d45e4821e8c5d2dbe2eb4c96dbe891491b4a69ae2be0bc168524bb3c6baf7dc84e3b51'
+            '3d70e9408d7fc379b1a1d64c6cd044888121c826ac77899cc49c072f26face9e30ac635855c84f57e8650d027e7fa7dfca6b447e53752bd562fa411bbf035bc7'
+            '55f769bba2dbed354f8825e9d9a8da6330b9460d591ce84dee40227a522bc7a1386a9208f0674bf92cc20c68a26a7cb42f362f833c130a48c18f2ff875c4ce8e')
 # Don't extract source archives
 noextract=("${source[@]%%::*}")
 
 package_ceph-libs-bin() {
   depends=(
-    'bash'       'boost-libs'    'cryptsetup'          'curl'               'expat'
-    'fmt'        'gcc-libs'      'glibc'               'gperftools'         'keyutils'
-    'libaio'     'libcap'        'librabbitmq-c'       'librdkafka'         'libutil-linux'
-    'libxcrypt'  'lua53'         'lz4'                 'nss'                'oath-toolkit'
-    'openssl'    'python'        'snappy'              'systemd-libs'       'zlib'
-    'zstd'
+    'bash'            'boost-libs'   'cryptsetup'   'curl'            'expat'
+    'fmt'             'gcc-libs'     'glibc'        'gperftools'      'keyutils'
+    'libaio'          'libcap'       'libnbd'       'librabbitmq-c'   'librdkafka'
+    'libutil-linux'   'libxcrypt'    'lua53'        'lz4'             'nss'
+    'oath-toolkit'    'openssl-3'    'python'       'snappy'          'systemd-libs'
+    'zlib'            'zstd'
 
     'python-prettytable'  'python-setuptools'  'python-yaml'
   )
@@ -90,11 +90,11 @@ package_ceph-bin() {
   depends=(
     "ceph-libs-bin=${pkgver}-${pkgrel}"
 
-    'bash'         'boost-libs'   'cryptsetup'     'expat'          'fmt'
-    'fuse3'        'gawk'         'gcc-libs'       'gperftools'     'libaio'
-    'libcap'       'libcap-ng'    'libnbd'         'libnl'          'librabbitmq-c'
-    'librdkafka'   'lua'          'lvm2'           'oath-toolkit'   'python'
-    'snappy'       'sqlite'       'systemd-libs'
+    'bash'     'boost-libs'     'cryptsetup'     'expat'           'fmt'
+    'fuse3'    'gawk'           'gcc-libs'       'gperftools'      'libaio'
+    'libcap'   'libcap-ng'      'libnl'          'librabbitmq-c'   'librdkafka'
+    'lua'      'lvm2'           'oath-toolkit'   'python'          'snappy'
+    'sqlite'   'systemd-libs'
 
     'python-bcrypt'      'python-cheroot'     'python-cherrypy'             'python-cmd2'                'python-colorama'
     'python-coverage'    'python-dateutil'    'python-importlib-metadata'   'python-jinja'               'python-jmespath'
