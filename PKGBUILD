@@ -24,7 +24,7 @@ optdepends=(
   'python-zxing-cpp: QR code and barcode decoding'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('92776699eeb1ffc8f0937d87ad1ef20a2a5b328339edc7385d30533afc5723c6')
+sha256sums=('08783af72abee2899bd10ded7929af82e8e9e84c4ffcc0765bcbfd97395a543e')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
