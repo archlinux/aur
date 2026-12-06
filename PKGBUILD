@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Modern SSH/SFTP manager: file explorer, terminal, server health dashboard and quick actions"
 
-pkgver=1.19.0
+pkgver=1.21.2
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,9 +28,9 @@ options=('!strip')
 source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.deb::${_ghurl}/releases/download/${_gitversion}/${_appname^}-${pkgver}-${_barch[0]}.deb")
-sha256sums=('d66e1b5d3a47a4e25431a25628781951010d8b0b4b039f815d021323321c7494'
+sha256sums=('14fe48f9262a1c9837102fa83abb75cf7fb01e7df1e79f0a18ae8badd50b328e'
             '6fb2a4ba14ccdf8691158f5dae6eb13e4381be8070f2d78182efbd4239cc4f68')
-sha256sums_x86_64=('f4cb9aa97cef45c4c715dba6d1b35e29fb32c2e9671daf9be164c5fbbe5d4731')
+sha256sums_x86_64=('e3b79e64b466c6429293ee5cae1d1c03c60540cc106207dfb17253e73dfb1f1d')
 
 
 packageX() {
