@@ -2,7 +2,7 @@
 
 pkgname=python-kubernetes-asyncio
 _pkgname=kubernetes_asyncio
-pkgver=36.1.0
+pkgver=37.3.0
 pkgrel=1
 pkgdesc='Asynchronous Python client for Kubernetes'
 arch=('any')
@@ -27,9 +27,9 @@ checkdepends=(
     'python-pytest-cov'
     'python-pytest-xdist'
 )
-_commit=7ddbf3037cdb0f9a152c9f0c06e003fc5fc98db5
+_commit=d526393b84a9e3a675a8f5037f935ca8e574b5ca
 source=("$pkgname-$pkgver.tar.gz::https://github.com/tomplus/kubernetes_asyncio/archive/$_commit.tar.gz")
-sha256sums=('f8e94052e9968a0bacb6e7f8ecf585bf64750812208311ff44bf5a3f906c07e4')
+sha256sums=('282006ad045373e20b91443120d177c65202df2ebd17d71daeaddc6845551d1b')
 
 build() {
     cd "$_pkgname-$_commit"

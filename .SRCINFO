@@ -1,6 +1,6 @@
 pkgbase = python-kubernetes-asyncio
 	pkgdesc = Asynchronous Python client for Kubernetes
-	pkgver = 36.1.0
+	pkgver = 37.3.0
 	pkgrel = 1
 	url = https://github.com/tomplus/kubernetes_asyncio
 	arch = any
@@ -18,7 +18,7 @@ pkgbase = python-kubernetes-asyncio
 	depends = python-six
 	depends = python-urllib3
 	depends = python-yaml
-	source = python-kubernetes-asyncio-36.1.0.tar.gz::https://github.com/tomplus/kubernetes_asyncio/archive/7ddbf3037cdb0f9a152c9f0c06e003fc5fc98db5.tar.gz
-	sha256sums = f8e94052e9968a0bacb6e7f8ecf585bf64750812208311ff44bf5a3f906c07e4
+	source = python-kubernetes-asyncio-37.3.0.tar.gz::https://github.com/tomplus/kubernetes_asyncio/archive/d526393b84a9e3a675a8f5037f935ca8e574b5ca.tar.gz
+	sha256sums = 282006ad045373e20b91443120d177c65202df2ebd17d71daeaddc6845551d1b
 
 pkgname = python-kubernetes-asyncio
