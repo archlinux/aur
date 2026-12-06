@@ -1,6 +1,6 @@
 pkgbase = astap
 	pkgdesc = Astrometric (plate) solver, stacking of images, photometry and FITS viewer (build from source). Qt5 version.
-	pkgver = 2026.11.12
+	pkgver = 2026.11.29
 	pkgrel = 1
 	url = http://www.hnsky.org/astap.htm
 	arch = x86_64
@@ -19,6 +19,6 @@ pkgbase = astap
 	conflicts = astap-bin-qt5
 	conflicts = astap-cli
 	source = https://www.hnsky.org/astap_source.zip
-	sha256sums = 0010e4a981f218f61d7d11677d68d9673b4dcefd5004d68541d5b01f357e606a
+	sha256sums = be8ad737fac1b9eed04bde7d0e0861d17d418285970bf07ab4e30a739c5267fb
 
 pkgname = astap
