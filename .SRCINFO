@@ -1,0 +1,16 @@
+pkgbase = rhmodding-toast-git
+	pkgdesc = The ultimate cellanim modding tool for Rhythm Heaven Fever and Rhythm Heaven Megamix
+	pkgver = 0.9.r14.gfc27f84
+	pkgrel = 1
+	url = https://github.com/rhmodding/toast
+	arch = i686
+	arch = x86_64
+	license = GPL3
+	makedepends = cmake
+	depends = glew
+	source = toast::git+https://github.com/rhmodding/toast.git
+	source = toast.desktop
+	sha256sums = SKIP
+	sha256sums = 026daf1fabeeac2c7e700e86a2e6db390292b24211b07a6fc4aaa9220c902d17
+
+pkgname = rhmodding-toast-git

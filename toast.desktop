@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Toast
+Comment=The ultimate cellanim modding tool for Rhythm Heaven Fever and Rhythm Heaven Megamix
+Icon=toast
+Exec=bash -c 'CONF="${XDG_CONFIG_HOME:-$HOME/.config}/toast"; mkdir -p "$CONF" && cd "$CONF" && exec /usr/bin/toast-rh'
+Categories=Development
+StartupWMClass=toast
