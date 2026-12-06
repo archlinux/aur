@@ -2,7 +2,7 @@
 # Previous Maintainer: Y7n05h < echo WTduMDVoQHk3bjA1aC5kZXY= | base64 -d >
 # Contributor: Y7n05h
 pkgname=ecapture
-pkgver=2.11.0
+pkgver=2.12.1
 pkgrel=1
 pkgdesc="capture SSL/TLS text content without CA cert using eBPF"
 arch=("x86_64" "aarch64")
@@ -11,7 +11,7 @@ license=("Apache-2.0")
 depends=("glibc")
 makedepends=("clang" "go" "bpf" "git" "linux-headers" "libelf" "llvm" "pkgconf")
 source=("${pkgname}::git+${url}#tag=v${pkgver}")
-sha256sums=('aa0cff9eee0722fdb6105a8d1025f245f4246e5da33cbf62d244247941902a08')
+sha256sums=('132c0b455fec839af5a7e7cb0ad441d078d515d2a35e6f79cf43cefe3b28e0e4')
 prepare() {
 	cd "$pkgname"
 	# Linux >= 6.19 headers use tagged anonymous structs (needs -fms-extensions),
