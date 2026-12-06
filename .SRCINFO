@@ -1,6 +1,6 @@
 pkgbase = geolibre-bin
 	pkgdesc = Lightweight, cloud-native GIS platform for visualizing and analyzing geospatial data
-	pkgver = 3.12.0
+	pkgver = 3.13.0
 	pkgrel = 1
 	url = https://geolibre.app/
 	arch = x86_64
@@ -11,10 +11,10 @@ pkgbase = geolibre-bin
 	optdepends = xdotool: global keyboard shortcuts
 	provides = geolibre
 	conflicts = geolibre
-	noextract = geolibre-bin-3.12.0.deb
+	noextract = geolibre-bin-3.13.0.deb
 	options = !strip
 	options = !debug
-	source = geolibre-bin-3.12.0.deb::https://github.com/opengeos/GeoLibre/releases/download/v3.12.0/GeoLibre.Desktop_3.12.0_amd64.deb
-	sha256sums = 1e4461062c1bf67ad73176f2d983348e2bc1db24c197f187bb6c94f3b5d40aec
+	source = geolibre-bin-3.13.0.deb::https://github.com/opengeos/GeoLibre/releases/download/v3.13.0/GeoLibre.Desktop_3.13.0_amd64.deb
+	sha256sums = 093e6ca165ec064ee9d344ae4eab20ad5b039eefe483bbcb0e3793c9d50dcb7b
 
 pkgname = geolibre-bin
