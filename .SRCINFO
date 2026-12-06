@@ -1,0 +1,18 @@
+pkgbase = neocmakelsp-git
+	pkgdesc = CMake LSP implementation based on Tower and Tree-sitter
+	pkgver = 0.12.0.r18.g10f18ae
+	pkgrel = 1
+	url = https://github.com/neocmakelsp/neocmakelsp
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = ninja
+	makedepends = meson
+	makedepends = rust
+	makedepends = python
+	depends = cmake
+	options = !lto
+	source = git+https://github.com/neocmakelsp/neocmakelsp
+	b2sums = SKIP
+
+pkgname = neocmakelsp-git
