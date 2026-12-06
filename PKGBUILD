@@ -2,7 +2,7 @@
 _base=felupe
 pkgname=python-${_base}
 pkgdesc="Finite Element Analysis"
-pkgver=12.2.0
+pkgver=12.3.0
 pkgrel=1
 arch=(any)
 url="https://github.com/adtzlr/${_base}"
@@ -20,7 +20,7 @@ optdepends=('python-einsumt: for parallel assembly'
   'python-jax: for automatic differentiation support'
   'python-tqdm: for showing progress bars during job evaluation')
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('804881b8880544f4abc56b022b70536b6973c8a71930d85437176b20bfe7ac121a258854e190ec2f0f81230f6fe689a2871bf9e1058e3602998ebf66008b3fd5')
+sha512sums=('173f302f6a53ca0882ced8f576b38f41549779636657dcd9dd0549e04f32807fd254c8c3ec92215f25b6b7b19dbcd5d84b1805807226fb4800aa7027d1fbb178')
 
 build() {
   cd ${_base}-${pkgver}
