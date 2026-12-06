@@ -24,7 +24,7 @@ post_install() {
     echo "  isolated (owned by that user at 0600), so concurrent local users are"
     echo "  safe; there is no reason to enable it on a headless server."
     echo ""
-    echo "  See: https://github.com/jmylchreest/rosec/blob/main/docs/docs/fido2-passkeys.md"
+    echo "  See: https://github.com/jmylchreest/rosec/blob/main/doc/manual/fido2-passkeys.md"
     echo ""
 }
 
