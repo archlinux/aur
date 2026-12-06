@@ -1,5 +1,5 @@
 pkgname=electrs
-pkgver=0.11.0
+pkgver=0.12.1
 pkgrel=1
 pkgdesc="An efficient re-implementation of Electrum Server in Rust"
 arch=(aarch64 x86_64)
@@ -21,7 +21,7 @@ source=("git+https://github.com/romanz/electrs.git#tag=v$pkgver"
         "electrs.service"
         "electrs.sysusers"
         "electrs.tmpfiles")
-b2sums=('749e6d2ddc32eba90ff763945de03be09a9674977e291cdf3fe2be509f17016615e8f555cf4d38ffbe83a107e200f4dcada23045289122aec991db987422eb45'
+b2sums=('c351ac767680459f59083de2faf70f61d61f82001be1025e49b83857980df513c599d1cba27c169f96f45eee47a95d428fc17b71640faf6232e3dcb1344d782d'
         'b35197127fcd1bf23dbbed45b877e30526f98b26d3c0c4635cf29b1b873c243fe5a6f7791e70be3b4a6b7e963bde2b205929d8d6ce511bf034b70c322ba6947e'
         'c4ee47153225927549557dcb5d03f63d64434cbfa94b695fd0cf5dacd725f95f9ee0144bdc5e89401e6c4f13cf6171ebcab99efb713bfcbbf72717fe806b5d9d'
         'b77dfecfd9f0bbbc7ceee7fe5776af1fd3f1c4f18519c74a559b7bdd79be3057a7c37bcf1e8aa4b9ec125a903fcd0a0bc16d75f1faa5a1abf6044dcf1a98a8cd')
