@@ -2,7 +2,7 @@
 
 _name=iris
 pkgname=${_name}-autocomplete
-pkgver=0.8.1
+pkgver=0.8.2
 pkgrel=1
 pkgdesc='Shell auto-completion tool that works like code editor''s IntelliSense.'
 url="https://github.com/versenilvis/${_name}"
@@ -11,7 +11,7 @@ depends=('glibc')
 makedepends=('go')
 arch=('x86_64')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('1c5e40b5078faa79768e5e5996f438c2ade9108d61717a5b7a76e675892cd638')
+sha256sums=('1491dff737b7c31b457a752562587cf8d4b550d517482a464eb59d547a2a4173')
 
 _srcdir="IRIS-${pkgver}"
 
