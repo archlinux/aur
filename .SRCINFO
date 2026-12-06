@@ -1,6 +1,6 @@
 pkgbase = soroi-time-bin
 	pkgdesc = Time: a timer for your hours in the tray or menu bar, saved on this computer, with optional Soroi Time sync (prebuilt binary)
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = soroi-time-bin
 	provides = soroi-time
 	conflicts = soroi-time
 	options = !debug
-	source_x86_64 = soroi-time-0.1.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/soroi-time-v0.1.0/soroi-time-v0.1.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 649b59a2956907f9ba867bfaaec21878d2d759b5710ef19b8a50c841b4b21759
+	source_x86_64 = soroi-time-0.2.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/soroi-time-v0.2.0/soroi-time-v0.2.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 73b0d1efdf0d90cb26d4de9aba21686490a048669590e599e647f7a80eace3e8
 
 pkgname = soroi-time-bin
