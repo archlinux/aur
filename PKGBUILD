@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=noutube-bin
 _app_id="jp.nonbili.${pkgname%-bin}"
-pkgver=0.3.5
+pkgver=0.3.6
 pkgrel=1
 pkgdesc="YouTube and YouTube Music in a single app. No ads."
 arch=('x86_64')
@@ -17,7 +17,7 @@ conflicts=("${pkgname%-bin}")
 source=("${pkgname%-bin}-linux-unpacked-$pkgver.zip::https://github.com/nonbili/NouTube-Desktop/releases/download/v$pkgver/linux-unpacked.zip"
         "${pkgname%-bin}.desktop")
 noextract=("${pkgname%-bin}-linux-unpacked-$pkgver.zip")
-sha256sums=('53fa42aacf6d0cd5ddd8b28a7c6fc48cc71d865472283dec5f2b57e694094e5e'
+sha256sums=('7ef3e7e75b676de0bde6654595f12daeedd1356da1268da61b5a885a48964dd5'
             'f97f95638590d5cff6e620b09b752dfd356e54c99e949a6206d73a2715f7b614')
 
 prepare() {
