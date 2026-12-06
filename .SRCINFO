@@ -1,6 +1,6 @@
 pkgbase = flamewm-bin
 	pkgdesc = Fast Rust X11 window manager and desktop session, with a preliminary Wayland compositor
-	pkgver = 0.1.8
+	pkgver = 0.1.9
 	pkgrel = 1
 	url = https://wm.arkflame.com
 	arch = x86_64
@@ -57,9 +57,9 @@ pkgbase = flamewm-bin
 	options = !debug
 	backup = etc/pam.d/flamewm-lock
 	backup = etc/xdg/menus/flamewm-applications.menu
-	source = flamewm-0.1.8-amd64.deb::https://github.com/ArkFlame/flamewm/releases/download/0.1.8/flamewm_0.1.8_amd64.deb
-	source = flamewm-lock.pam::https://raw.githubusercontent.com/ArkFlame/flamewm/0.1.8/packaging/arch/flamewm-lock.pam
-	sha256sums = e919c17bb9ad37c3948321587535c43cce0d8937b68be5567f619d3aa0746f15
+	source = flamewm-0.1.9-amd64.deb::https://github.com/ArkFlame/flamewm/releases/download/0.1.9/flamewm_0.1.9_amd64.deb
+	source = flamewm-lock.pam::https://raw.githubusercontent.com/ArkFlame/flamewm/0.1.9/packaging/arch/flamewm-lock.pam
+	sha256sums = 989c2361c644dc2866446c15577bd21578d057afd8b7813c6cb686e983f0369e
 	sha256sums = 2f9b7a7a8a8583ed40969240ee7d0d42ffba4a44b69a7d241bd60634795a8e84
 
 pkgname = flamewm-bin
