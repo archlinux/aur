@@ -1,7 +1,7 @@
 pkgbase = dyedfox-radio
 	pkgdesc = Desktop internet radio player
-	pkgver = 0.9.0
-	pkgrel = 2
+	pkgver = 0.10.0
+	pkgrel = 1
 	url = https://github.com/dyedfox/dyedfox-radio
 	arch = any
 	license = GPL-3.0-or-later
@@ -17,7 +17,7 @@ pkgbase = dyedfox-radio
 	depends = gst-plugins-good
 	optdepends = gst-plugins-bad: additional codec support
 	optdepends = gst-libav: AAC and other codec support
-	source = dyedfox-radio-0.9.0::git+https://github.com/dyedfox/dyedfox-radio.git#tag=v0.9.0
+	source = dyedfox-radio-0.10.0::git+https://github.com/dyedfox/dyedfox-radio.git#tag=v0.10.0
 	sha256sums = SKIP
 
 pkgname = dyedfox-radio
