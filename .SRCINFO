@@ -1,6 +1,6 @@
 pkgbase = paperling-bin
 	pkgdesc = A minimal, distraction-free markdown editor
-	pkgver = 1.3.0
+	pkgver = 1.4.0
 	pkgrel = 1
 	url = https://github.com/Razee4315/Paperling
 	arch = x86_64
@@ -18,11 +18,11 @@ pkgbase = paperling-bin
 	provides = paperling
 	conflicts = paperling
 	options = !strip
-	source = README-1.3.0.md::https://raw.githubusercontent.com/Razee4315/Paperling/v1.3.0/README.md
-	source = LICENSE-1.3.0::https://raw.githubusercontent.com/Razee4315/Paperling/v1.3.0/LICENSE
-	sha256sums = 6db231a331f98f761dc370ce5d633c67da65f3765b189aff9c54e4ae216ba50e
+	source = README-1.4.0.md::https://raw.githubusercontent.com/Razee4315/Paperling/v1.4.0/README.md
+	source = LICENSE-1.4.0::https://raw.githubusercontent.com/Razee4315/Paperling/v1.4.0/LICENSE
+	sha256sums = bca23a413f5d671182e41a3b194f471713a94ab27a2eca5b297efb241d23b43a
 	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
-	source_x86_64 = paperling-x86_64-1.3.0.deb::https://github.com/Razee4315/Paperling/releases/download/v1.3.0/Paperling_1.3.0_amd64.deb
-	sha256sums_x86_64 = 4d1c909b212e29df255b2961c0441266a0550e2f0fe50c075e467116b78b5dda
+	source_x86_64 = paperling-x86_64-1.4.0.deb::https://github.com/Razee4315/Paperling/releases/download/v1.4.0/Paperling_1.4.0_amd64.deb
+	sha256sums_x86_64 = a5202169651071c6994aea1001d6f909f0ae08d019f643a9dedd003535ab604d
 
 pkgname = paperling-bin
