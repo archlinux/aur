@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=zccache
-pkgver=1.15.25
+pkgver=1.15.27
 pkgrel=1
 pkgdesc='compiler cache for C/C++/Rust; drop in replacement for sccache and ccache'
 arch=(x86_64)
@@ -12,7 +12,7 @@ depends=(glibc
 makedepends=(cargo)
 _archive="$pkgname-$pkgver"
 source=("$url/archive/refs/tags/$pkgver/$_archive.tar.gz")
-sha256sums=('148d2fc9c9ec7d56f1629517806e43612487ee845eecdd05197b3087d4d5db15')
+sha256sums=('c55fa9642daec6c3a4e326e6779f6e52ac6af291ea56b228506163831bbc6a7d')
 
 _srcenv() {
 	cd "$_archive"
