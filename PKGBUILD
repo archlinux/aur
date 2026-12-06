@@ -7,8 +7,8 @@
 # the patch fails the build there instead of shipping a silently different sccache.
 #
 #   0001  jetm/sccache carry: the net diff of the rebased carry branch against the
-#         release, git diff v0.20.1 <carry> from fork/followup/carry-review-items. It is a
-#         merge result, not a commit series, and a single file of about 438 KB, under the
+#         release, git diff v0.21.0 <carry> from fork/followup/carry-review-items. It is a
+#         merge result, not a commit series, and a single file of about 433 KB, under the
 #         488 KiB the AUR rejects above. It holds the work behind mozilla/sccache#2776 and
 #         #2777 and the scheduler, packaging and rust/gcc dist fixes not yet sent upstream,
 #         then the review and defect fixes on top.
@@ -36,7 +36,7 @@
 pkgname=sccache-jetm
 _upstream=sccache
 _target=x86_64-unknown-linux-gnu
-pkgver=0.20.1
+pkgver=0.21.0
 pkgrel=1
 pkgdesc='Shared compilation cache - build with distributed-compile fixes'
 arch=(x86_64)
@@ -68,8 +68,8 @@ source=(
 # Same order as source=(): the release tarball, then 0001-jetm-carry.patch.
 # updpkgsums rewrites this array on every bump and drops any comment inside
 # it, so the labels live up here instead.
-sha256sums=('1568b19b3e9bcf911986670dbf92264100974319ddde0b1ccaeecfa82b953632'
-            '3559bccd20eab692f01457ca90dfdffe34d5be7eb69fb592b3b440a9cce2fa1a')
+sha256sums=('9c4e1b4f0da88a35b4018141d8331535b538a662027d8138b39d1f8099df7027'
+            '5bb577b15557023344a4585c513340bfd526ad781ff89c2394ede68782e2592c')
 
 prepare() {
   cd "$_upstream-$pkgver"
