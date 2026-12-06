@@ -1,18 +1,19 @@
 # Maintainer: Piliii <naifmohsenaziz@gmail.com>
 pkgname=librenotes-bin
-pkgver=1.7.1
+pkgver=1.7.5
 pkgrel=1
 pkgdesc="Private, self-hosted, end-to-end encrypted note-taking app"
 arch=('x86_64')
 url="https://github.com/Piliii/LibreNotes"
 license=('AGPL-3.0-only')
 depends=('gtk3' 'libkeybinder3')
-optdepends=('xdg-utils: open links from notes')
+optdepends=('xdg-utils: open links from notes'
+            'libsecret: secret-tool, for librenotes-cli to read the note key')
 provides=('librenotes')
 conflicts=('librenotes')
 
 source_x86_64=("${pkgname}-${pkgver}-linux-x86_64.tar.gz::https://github.com/Piliii/LibreNotes/releases/download/v${pkgver}/LibreNotes-${pkgver}-linux-x86_64.tar.gz")
-sha256sums_x86_64=('aa8161484461e6f301c91fb77ce132c8b3ee8b5685b4efc3c5f828cd246ac0a6')
+sha256sums_x86_64=('1454b938417794e589035400c7812788270c2e15db71a0d628bfb5e38e7a834a')
 
 package() {
   # Flutter bundle — keep internal layout intact; binary uses $ORIGIN/lib and data/
@@ -27,6 +28,10 @@ cd /opt/librenotes
 exec ./librenotes "$@"
 EOF
   chmod 755 "$pkgdir/usr/bin/librenotes"
+
+  # librenotes-cli (+ lnotes alias): read-only terminal access to notes
+  ln -s /opt/librenotes/librenotes-cli "$pkgdir/usr/bin/librenotes-cli"
+  ln -s /opt/librenotes/librenotes-cli "$pkgdir/usr/bin/lnotes"
 
   # Desktop entry, icon, AppStream metadata
   install -Dm644 librenotes/dev.librenotes.app.desktop \
