@@ -1,7 +1,7 @@
 # Maintainer: Joaquim Monteiro <joaquim dot monteiro at protonmail dot com>
 
 pkgname=python-blake3
-pkgver=1.0.11
+pkgver=1.0.12
 pkgrel=1
 pkgdesc="Python bindings for the BLAKE3 cryptographic hash function"
 arch=(x86_64 i686 aarch64 armv7h)
@@ -12,7 +12,7 @@ depends=('python')
 makedepends=('python-build' 'python-installer' 'python-maturin' 'rust')
 
 source=("blake3-py-${pkgver}.tar.gz"::"https://github.com/oconnor663/blake3-py/archive/${pkgver}.tar.gz")
-sha512sums=('0908dd7f8d03588aaac7e200cc69dbf90a5d9da55c528fcbeb20b533f8bee356905a190c10e276495abfce614915723014dc1cd41e58d74d04c5c29796d1ca24')
+sha512sums=('650d6fb1602edfef85d19c8242ffdfb1eac6182b2ad214944e1dac2fac8c82b9f15cf08431a20a806318536dbd73dfb0914cc97bdc701b74295cab93bd083fff')
 
 # NEON support on ARMv7 isn't universal and there's no runtime detection,
 # so it should only be turned on when the hardware supports it.

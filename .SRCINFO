@@ -1,6 +1,6 @@
 pkgbase = python-blake3
 	pkgdesc = Python bindings for the BLAKE3 cryptographic hash function
-	pkgver = 1.0.11
+	pkgver = 1.0.12
 	pkgrel = 1
 	url = https://github.com/oconnor663/blake3-py
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = python-blake3
 	makedepends = python-maturin
 	makedepends = rust
 	depends = python
-	source = blake3-py-1.0.11.tar.gz::https://github.com/oconnor663/blake3-py/archive/1.0.11.tar.gz
-	sha512sums = 0908dd7f8d03588aaac7e200cc69dbf90a5d9da55c528fcbeb20b533f8bee356905a190c10e276495abfce614915723014dc1cd41e58d74d04c5c29796d1ca24
+	source = blake3-py-1.0.12.tar.gz::https://github.com/oconnor663/blake3-py/archive/1.0.12.tar.gz
+	sha512sums = 650d6fb1602edfef85d19c8242ffdfb1eac6182b2ad214944e1dac2fac8c82b9f15cf08431a20a806318536dbd73dfb0914cc97bdc701b74295cab93bd083fff
 
 pkgname = python-blake3
