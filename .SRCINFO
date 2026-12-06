@@ -1,7 +1,7 @@
 pkgbase = tsrs
 	pkgdesc = TypeScript compiler and language server written in Rust, with the Node.js API
-	pkgver = 7.1.0_beta.tsrs9
-	pkgrel = 2
+	pkgver = 7.1.0_rc.1
+	pkgrel = 1
 	url = https://github.com/oxc-project/tsrs
 	arch = x86_64
 	arch = aarch64
@@ -13,7 +13,7 @@ pkgbase = tsrs
 	depends = gcc-libs
 	optdepends = oxlint: type-aware linting through tsrs-lint
 	options = !lto
-	source = tsrs-7.1.0-beta.tsrs9.tar.gz::https://github.com/oxc-project/tsrs/archive/refs/tags/v7.1.0-beta.tsrs9.tar.gz
-	sha256sums = 866c4e2a0f87a2406c1d8880ea472c05e00c3663455f2a8b909fdaf899af95ff
+	source = tsrs-7.1.0-rc.1.tar.gz::https://github.com/oxc-project/tsrs/archive/refs/tags/v7.1.0-rc.1.tar.gz
+	sha256sums = dc3b33ce8390e2ef0a5bf2f47ce587c732c8aa886c0debe1148082b862d1c63c
 
 pkgname = tsrs

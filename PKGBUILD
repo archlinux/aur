@@ -1,13 +1,15 @@
 # Maintainer: bash000000 <m2588953@outlook.com>
 
 pkgname=tsrs
-# Upstream version is 7.1.0-beta.tsrs9. pkgver cannot contain '-', so the
-# TypeScript prerelease suffix uses '_' and the source keeps the real tag.
-_tsver=7.1.0-beta
-_tsrev=tsrs9
-pkgver=7.1.0_beta.tsrs9
-pkgrel=2
-_srcname="${pkgname}-${_tsver}.${_tsrev}"
+# Upstream package version is 7.1.0-rc.1 (it bundles TypeScript 7.1.1-rc).
+# pkgver cannot contain '-', so the tag's hyphen becomes '_' while the source
+# URL keeps the real tag. _tsver is the TypeScript version stamped into the
+# binary and npm metadata.
+_upver=7.1.0-rc.1
+_tsver=7.1.1-rc
+pkgver=7.1.0_rc.1
+pkgrel=1
+_srcname="${pkgname}-${_upver}"
 pkgdesc='TypeScript compiler and language server written in Rust, with the Node.js API'
 arch=(x86_64 aarch64)
 url='https://github.com/oxc-project/tsrs'
@@ -15,8 +17,8 @@ license=(Apache-2.0)
 depends=(nodejs glibc gcc-libs)
 makedepends=(rust pnpm)
 optdepends=('oxlint: type-aware linting through tsrs-lint')
-source=("${_srcname}.tar.gz::${url}/archive/refs/tags/v${_tsver}.${_tsrev}.tar.gz")
-sha256sums=('866c4e2a0f87a2406c1d8880ea472c05e00c3663455f2a8b909fdaf899af95ff')
+source=("${_srcname}.tar.gz::${url}/archive/refs/tags/v${_upver}.tar.gz")
+sha256sums=('dc3b33ce8390e2ef0a5bf2f47ce587c732c8aa886c0debe1148082b862d1c63c')
 # profile.release already uses fat LTO; do not add makepkg's C LTO on top.
 options=(!lto)
 
@@ -67,12 +69,14 @@ build() {
 package() {
   cd "$_srcname"
 
-  # Mirror the npm install layout: the launcher resolves
-  # @tsrs/<platform> from /usr/lib/node_modules.
-  install -d "$pkgdir/usr/lib/node_modules/@tsrs"
+  # Keep the platform package inside the main package: Node resolves
+  # @tsrs/<platform> through tsrs/node_modules, so the whole install lives
+  # under /usr/lib/node_modules/tsrs.
+  install -d "$pkgdir/usr/lib/node_modules"
   cp -a "$srcdir/npm-dist/tsrs" "$pkgdir/usr/lib/node_modules/tsrs"
+  install -d "$pkgdir/usr/lib/node_modules/tsrs/node_modules/@tsrs"
   cp -a "$srcdir/npm-dist/tsrs-$(_platform)" \
-    "$pkgdir/usr/lib/node_modules/@tsrs/$(_platform)"
+    "$pkgdir/usr/lib/node_modules/tsrs/node_modules/@tsrs/$(_platform)"
 
   install -d "$pkgdir/usr/bin"
   ln -s /usr/lib/node_modules/tsrs/bin/tsrs "$pkgdir/usr/bin/tsrs"
