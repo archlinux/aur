@@ -91,3 +91,61 @@ if (mainSource.includes(shortcutMarker)) {
   fs.writeFileSync(mainFile, mainSource);
   console.log('patch: skip upstream default toggle shortcut on Wayland');
 }
+
+// 3) Wayland 下的默认截图快捷键。
+//
+// 渲染进程启动时会调用 pushGlobalShortcutsToMainProcess()，把每个 scope 为
+// global 的快捷键的「用户值或上游默认值」推给主进程；其中 updateScreenshot()
+// 直接走 im-window-host 的 updateAccelerator()，无条件下发
+// globalShortcut.register。截图默认值（Linux 取 defaultWin，当前 Alt+Ctrl+A）
+// 因此也会在每次启动时触发同一个 portal 授权窗。与 toggle-window 一样，只在
+// 「仍是上游默认值」时跳过；用户自定义过的值照常注册。默认值在构建时从渲染
+// 进程资产中提取，提取不到就让构建失败，避免上游改默认值后守卫静默失效。
+const imFile = path.join(appDir, 'main', 'im-window-host.js');
+let imSource = fs.readFileSync(imFile, 'utf8');
+if (imSource.includes(shortcutMarker)) {
+  console.log('patch: screenshot shortcut skip already present');
+} else {
+  const rendererDir = path.join(appDir, 'renderer', 'assets');
+  let screenshotDefault = null;
+  for (const name of fs.readdirSync(rendererDir)) {
+    if (!name.endsWith('.js')) continue;
+    const chunk = fs.readFileSync(path.join(rendererDir, name), 'utf8');
+    const at = chunk.indexOf('id:`screenshot`');
+    if (at < 0) continue;
+    const found = /defaultWin:`([^`]+)`/.exec(chunk.slice(at, at + 400));
+    if (!found) continue;
+    if (screenshotDefault && screenshotDefault !== found[1]) {
+      console.error('patch: screenshot default differs between renderer chunks');
+      process.exit(1);
+    }
+    screenshotDefault = found[1];
+  }
+  if (!screenshotDefault) {
+    console.error('patch: screenshot default accelerator not found in renderer assets');
+    process.exit(1);
+  }
+
+  const imAnchor = 'updateAccelerator(e){let t=e.trim();';
+  const imHits = imSource.split(imAnchor).length - 1;
+  if (imHits !== 1) {
+    console.error(
+      `patch: screenshot shortcut anchor matched ${imHits} times; upstream layout changed`,
+    );
+    process.exit(1);
+  }
+  imSource = imSource.replace(
+    imAnchor,
+    `${imAnchor}if(process.env.${shortcutMarker}===\`1\`&&t===\`${screenshotDefault}\`){this.unregisterShortcut();return!0}`,
+  );
+  try {
+    new (require('node:vm').Script)(imSource);
+  } catch (error) {
+    console.error(`patch: patched im-window-host does not parse: ${error.message}`);
+    process.exit(1);
+  }
+  fs.writeFileSync(imFile, imSource);
+  console.log(
+    `patch: skip upstream default screenshot shortcut on Wayland (${screenshotDefault})`,
+  );
+}

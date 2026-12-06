@@ -2,7 +2,7 @@
 Name=WorkBuddy AI (International)
 GenericName=AI Office Agent
 Comment=AI Agent for everyday office work (international edition, unofficial Linux port)
-Exec=/opt/workbuddy-international/start.sh %U
+Exec=/usr/bin/workbuddy-international %U
 Icon=workbuddy-international
 Type=Application
 Categories=Development;IDE;Office;

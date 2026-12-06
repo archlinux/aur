@@ -28,7 +28,7 @@ _harness=0.2.0-beta.16
 # 载荷声明的 Node 版本；官方 deb 运行时尚未跟上时用它替换运行时 node。
 _nodever=22.23.4
 pkgver=${_pkgver}_${_build}
-pkgrel=2
+pkgrel=3
 pkgdesc='AI Agent for everyday office work - WorkBuddy international edition (unofficial Linux port)'
 arch=('x86_64' 'aarch64')
 url='https://www.workbuddy.ai'
@@ -81,10 +81,10 @@ noextract=(
 sha256sums=(
   '819b2312393fbbe04f3bb696a68613a31952b7007ba13dd091c7f12cb7b04e5f'  # port.sh
   '2948b43b0d7e3a57e848455cd1720b8a2b986c476f7c53c67cd8a969c4b1fd92'  # asar.cjs
-  '3bf6d1c63290769506bba051ae7aa550480a83e3dcce0e5a3de72b73be048ab9'  # patch.cjs
+  '065911947ca45e73adc1405b14d80c8fe07ae6657b29f0c876c13e89d40d0cb2'  # patch.cjs
   '41c68cc72516123b85d7476c86dbd3ff8d7baecd0c1235be6be06549fa2efbac'  # verify-native.cjs
   '1aa43daf2f30f51bfdc46cc467c8d2145d9a59347b4f9caf4b42957a85c98bdf'  # start.sh
-  '5350281f314d0eb5e6666238d76eefd622a6e7cc51e9c6d3904083f7d892c23a'  # desktop
+  '502c66ec4df55111144b4efadf34e876d8f040bb35a9b7ce08de6faa97cab507'  # desktop
   '631bd3aadd92f6e94797f299cfc9088149db3950e77fa99d090ccb6eff2253ee'  # icon
   '57d01c547f248e072b3824355de9a1566d0b28b99c47e36d7b467d4e945e3436'  # DISCLAIMER
 )
