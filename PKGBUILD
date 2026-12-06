@@ -33,6 +33,9 @@ prepare() {
   fi
   # https://github.com/facebook/rocksdb/issues/13365
   CXXFLAGS+="  -include cstdint"
+
+  cd "$pkgname"
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
 }
 
 build() {
