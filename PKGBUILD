@@ -3,7 +3,7 @@
 # Auto Upgrade: https://github.com/phnx47/pkgbuilds
 
 pkgname=nub
-pkgver=0.11.3
+pkgver=0.11.4
 pkgrel=1
 pkgdesc='The fast all-in-one Node.js toolkit'
 license=('MIT')
@@ -12,7 +12,7 @@ arch=('x86_64' 'aarch64')
 depends=('glibc' 'libgcc')
 makedepends=('cargo' 'cmake')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/nubjs/nub/archive/v${pkgver}.tar.gz")
-sha256sums=('b0acce4ff4399b52693812cc77fa32e592f78401a85c9b7c1233748cf9b86c3e')
+sha256sums=('28a8efea80caf0de3d2f18b47da2390b691cfeef55f1234da4006b975d1882fc')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
