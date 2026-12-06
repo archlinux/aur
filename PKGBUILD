@@ -2,8 +2,8 @@
 # Contributor: gilcu3
 
 pkgname=gopodder
-pkgver=1.4.3
-pkgrel=2
+pkgver=1.4.4
+pkgrel=1
 pkgdesc='gPodder-compatible podcast synchronization server'
 arch=('x86_64' 'aarch64')
 url='https://github.com/cbrgm/gopodder'
@@ -13,7 +13,7 @@ makedepends=('go')
 install=gopodder.install
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         'gopodder.service')
-sha256sums=('b636a49049beffb7a6ae0e03f5c5585547b375fe970e3adec4d1310e3e9727e7'
+sha256sums=('b93c3b7bf2f9fa8aa3d312239641e7dd33841b44d042dc1195210c2414613285'
             '510a4591d5688bf07ef4f491175413e2ce381cee63a43e6b02ffbb2b1e194ece')
 
 prepare() {
