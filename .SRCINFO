@@ -1,16 +1,17 @@
 pkgbase = stuff-git
 	pkgdesc = lightweight file manager
 	pkgver = r0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/hyperpuncher/stuff
 	arch = x86_64
 	arch = aarch64
 	license = MIT AND Zlib AND ISC
 	makedepends = git
 	makedepends = just
-	makedepends = odin>=dev_2026_10
+	makedepends = odin>=dev_2026_12
 	depends = dbus
 	depends = fontconfig
+	depends = glib2
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = libarchive
@@ -21,7 +22,6 @@ pkgbase = stuff-git
 	depends = ttf-font
 	depends = udisks2
 	depends = wayland
-	depends = xdg-utils
 	optdepends = polkit-agent: authentication prompts for protected storage operations
 	optdepends = xdg-desktop-portal: application chooser and desktop font settings
 	provides = stuff=r0
