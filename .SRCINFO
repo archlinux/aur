@@ -27,6 +27,7 @@ pkgbase = ente-auth-git
 	provides = ente-auth
 	conflicts = ente-auth
 	options = strip
+	options = !lto
 	source = git+https://github.com/ente/ente.git#commit=main
 	sha512sums = SKIP
 	source_x86_64 = https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.47.8-stable.tar.xz

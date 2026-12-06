@@ -28,7 +28,7 @@ _pkgname=enteauth
 _app_id=io.ente.auth
 pkgname=ente-auth-git
 pkgver=4.4.28.beta.r29.gbfdc3fb
-pkgrel=1
+pkgrel=2
 pkgdesc="Ente two-factor authenticator."
 arch=('x86_64')
 url="https://github.com/ente/ente/tree/main/auth"
@@ -44,7 +44,8 @@ sha512sums=('SKIP')
 sha512sums_x86_64=('ac970011bd3625eaee823784b34e997a4d4c6f108ec0a0e913545fa7dae173c03e529d7f2ff0b04030fcf0de94f0a0f3d3552804abfb8581eb949531da0f1a03')
 provides=('ente-auth')
 conflicts=('ente-auth')
-options=('strip')
+# libente_auth_frb.so: undefined symbol: ring_core_0_17_14__LIMB_is_zero
+options=('strip' '!lto')
 
 export PATH_=$PATH
 export LDFLAGS="$LDFLAGS"
