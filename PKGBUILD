@@ -1,7 +1,7 @@
 # Maintainer: tee < teeaur at duck dot com >
 # Co-maintainer: robertfoster
 pkgname=rayfish-bin
-pkgver=0.5.20 # renovate: datasource=github-releases depName=rayfish/rayfish
+pkgver=0.5.21 # renovate: datasource=github-releases depName=rayfish/rayfish
 pkgrel=1
 pkgdesc="P2P mesh VPN powered by iroh"
 arch=(x86_64 aarch64)
@@ -15,10 +15,10 @@ source_x86_64=("rayfish-$CARCH-$pkgver.sha256::https://github.com/rayfish/rayfis
 source_aarch64=("rayfish-aarch64-$pkgver.sha256::https://github.com/rayfish/rayfish/releases/download/v$pkgver/ray-linux-aarch64.sha256"
 "rayfish-aarch64-$pkgver::https://github.com/rayfish/rayfish/releases/download/v$pkgver/ray-linux-aarch64")
 b2sums=('ea64e603735076c542af3d9c61520709df834f4255ee2da6bf05a66285a2b1bfdcd2f3a2c0ed98053f0f77f21b8df9fee116fc686778fc3f68e76d7e73f70737')
-b2sums_x86_64=('b0a095d51ef62730ef967f0640b08ef7ab836cc8176da89cf4a555b1e14faad6c4b4ee925511b665325667a6bef663ffd82dae9ff441a278c43663105cf2c494'
-               '067654bd5079eccbcd219a7779b4053350d30dcf9b42aab5d2e363eb88fc746e61aac2c072723ed7d0d64a59f358be2ae536b844f4a7f7da07f063c8dc9728a7')
-b2sums_aarch64=('e93f09f4bf32d94811130644b81ef33d4cc082b2a333b82f0e9662bb923369d7e9139f039861fa39cdb771b5d04431d5a7ec47f8e1f2225de1611694746a6c4b'
-                '67865c34163417b88c6899e784a014a09e2130eaa78a9a048e3542ab2e57a5de12a20d2ec187481ba380595b655706eb50979315966ff13210cbef8c3d42ee0d')
+b2sums_x86_64=('a9346ee468d3a5d0eb1b0c53e08e0a461383fe8d3e1d5d01da5d9d8ef966e7867b5b348a88e0b90f53ef73445427d1d0b144fa01883f7d1f5ab97217d7eb487d'
+               'dda42d270f737e0c5d50a85d04e225d62c94fabb39c5e83dbeeb57f3a7af5f9387db6f1537a232a171c86bbe1c7473346a2e23ce220751b6e2586eebe8b10b7b')
+b2sums_aarch64=('678db1382cdda8c7da9fd0c36e0e66bdcce06ed3d6470eaffc4af2f979ac866552bd0f93fb925bea3a28ed227e20829e5d5179b814040b5e1dadec357629cbd1'
+                'f45458ceeb4ef75e04f4e460148dae0316e6564c3873b384973bbb6b3c4a53f15445cca2a973eeff4db1ab1a040366019c867353b236001bab02963f2ecd8a70')
 
 package() {
   install -Dm755 "rayfish-$CARCH-$pkgver" "$pkgdir/usr/bin/ray"
