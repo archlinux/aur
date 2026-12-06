@@ -34,8 +34,8 @@
 # prepare() 检出该 tag，保证打出的包与版本号严格对应同一份源码。
 #
 pkgname=dsh-desktop-git
-pkgver=0.14.1
-pkgrel=2
+pkgver=0.15.0
+pkgrel=1
 pkgdesc='Cross-platform desktop shell for DeepSeek Harness: local Agent runtime, model providers, mobile phone pairing, editable PPTX generation (Linux build without the bundled Office runtime)'
 arch=('x86_64')
 url='https://github.com/dataelement/dsh-desktop'
