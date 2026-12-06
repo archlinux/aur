@@ -1,7 +1,7 @@
 # Maintainer: Dmitriy Geels <dmitriy dot geels at gmail dot com>
 pkgname=python-turbohtml
 pkgver=1.16.5
-pkgrel=1
+pkgrel=2
 pkgdesc='A fast, fully typed HTML toolkit for Python, powered by a C-accelerated core.'
 arch=(x86_64 aarch64)
 url="https://github.com/tox-dev/turbohtml"
@@ -26,6 +26,6 @@ build(){
 package(){
  cd "$srcdir/$_builddir"
  python -m installer --destdir="$pkgdir" dist/*.whl
- install -Dm644 "$srcdir/turbohtml-1.15.4/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+ install -Dm644 "$srcdir/$_builddir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
  install -Dm644 licenses/LICENSE-* -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
