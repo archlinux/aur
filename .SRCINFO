@@ -1,6 +1,6 @@
 pkgbase = larql-bin
 	pkgdesc = Run, serve, query and edit AI models in the inspectable VINDEX format
-	pkgver = 0.3.0
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/chrishayuk/larql
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = larql-bin
 	provides = larql
 	conflicts = larql
 	options = !debug
-	source = larql-bin-0.3.0-LICENSE::https://raw.githubusercontent.com/chrishayuk/larql/v0.3.0/LICENSE
+	source = larql-bin-0.5.0-LICENSE::https://raw.githubusercontent.com/chrishayuk/larql/v0.5.0/LICENSE
 	sha256sums = ac16f5b441ceda45ca7a8a5d2dc02f49794bd3f506dbb081cee3e917f0a9f4af
-	source_x86_64 = larql-bin-0.3.0-x86_64.tar.gz::https://github.com/chrishayuk/larql/releases/download/v0.3.0/larql-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 99d14e7683a7a875f43ce4fc426462f509b6596be94cc8643781dbbab387348d
+	source_x86_64 = larql-bin-0.5.0-x86_64.tar.gz::https://github.com/chrishayuk/larql/releases/download/v0.5.0/larql-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = a27fd8d557a8dfc15e1351f6d44ae1e695fcf3f00f2d2ddb3058d2f08f261cfb
 
 pkgname = larql-bin
