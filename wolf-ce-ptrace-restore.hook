@@ -1,0 +1,11 @@
+[Trigger]
+Operation = Upgrade
+Type = Path
+Target = usr/bin/wolfce
+Target = usr/bin/wolfce-cli
+
+[Action]
+Description = Giving Wolf CE back the ptrace capability it had...
+When = PostTransaction
+Exec = /usr/share/libalpm/scripts/wolf-ce-ptrace restore
+Depends = libcap

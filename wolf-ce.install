@@ -1,0 +1,13 @@
+# Wolf CE never changes system security settings by itself. Reading another
+# program's memory needs one of: running Wolf CE as root, starting the game
+# from Wolf CE, kernel.yama.ptrace_scope=0, or the ptrace capability below.
+
+post_install() {
+    cat <<'MSG'
+==> Wolf CE: to read games you did not start from Wolf CE, without running it
+    as root, give the two programs the ptrace capability once, either with
+    the "Grant access" button Wolf CE offers when it cannot read a game, or:
+      sudo setcap cap_sys_ptrace+ep /usr/bin/wolfce cap_sys_ptrace+ep /usr/bin/wolfce-cli
+    Updates of this package keep it.
+MSG
+}
