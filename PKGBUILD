@@ -1,9 +1,9 @@
 # Maintainer: Leon Möller <jkhsjdhjs at totally dot rip>
 pkgname=p4lang-p4c
-pkgver=1.2.5.19
+pkgver=1.2.5.20
 _googletest_ver=1.14.0
 _bpftool_ver=7.5.0
-_p4runtime_commit=26b75559f2fedcd11876d7ff21eec4180011dc36
+_p4runtime_commit=0bea6a3be25d6f852615a8d6b55fd68dfd624350
 pkgrel=1
 pkgdesc="P4 reference compiler"
 arch=('any')
@@ -34,10 +34,10 @@ source=(
     "bpftool-$_bpftool_ver.tar.gz::https://github.com/libbpf/bpftool/releases/download/v$_bpftool_ver/bpftool-libbpf-v$_bpftool_ver-sources.tar.gz"
     "git+https://github.com/p4lang/p4runtime.git#commit=$_p4runtime_commit"
 )
-sha256sums=('9230499ed8cc1f1929df701c3f08fe8d4b46bc465638050ad5127ad93e6f03a7'
+sha256sums=('d7716a6472d13e0eac67aaebf7459c891d8a21e603d1d55bc5d1446676df1281'
             '8ad598c73ad796e0d8280b082cebd82a630d73e73cd3c70057938a6501bba5d7'
             '1468d3fb8c70698359a6593d8828f0e0a56b72244cb8632c6e1947e11b3520b9'
-            '3ac3a57b7f890d1f7515c533552b4c256dbc1f4cdb5a2f02ba9fc126b0b1fe17')
+            '15f08e02b1e8c50f22ca1ec62a942e730467eda7064eb140bfba1da0373c167a')
 
 build() {
     # build dir must be located inside the source directory and named 'build', the tests expect this
