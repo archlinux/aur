@@ -1,6 +1,6 @@
 pkgbase = ely-office-bin
 	pkgdesc = Ely Office - offline-first word processor, spreadsheet, presentation, PDF, Markdown, mail and Git suite (prebuilt upstream package)
-	pkgver = 0.1.19
+	pkgver = 0.1.20
 	pkgrel = 1
 	url = https://github.com/ELY-Open-Source/ElyOffice
 	install = ely-office-bin.install
@@ -45,9 +45,9 @@ pkgbase = ely-office-bin
 	conflicts = ely-tree-bin
 	options = !strip
 	options = !debug
-	source = LICENSE::https://github.com/ELY-Open-Source/ElyOffice/raw/v0.1.19/LICENSE
+	source = LICENSE::https://github.com/ELY-Open-Source/ElyOffice/raw/v0.1.20/LICENSE
 	sha256sums = 6f90eb4b2f3d6354ac31cdf330a711d9e43d8c95b968dc046f49443db956b2c1
-	source_x86_64 = ely-office-0.1.19-1-x86_64.pkg.tar.zst::https://github.com/ELY-Open-Source/ElyOffice/releases/download/v0.1.19/ely-office-0.1.19-1-x86_64.pkg.tar.zst
-	sha256sums_x86_64 = 817bae0d5f3c5dd136f7dde1cb60afd005b197988322695bcb268e50015b0029
+	source_x86_64 = ely-office-0.1.20-1-x86_64.pkg.tar.zst::https://github.com/ELY-Open-Source/ElyOffice/releases/download/v0.1.20/ely-office-0.1.20-1-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = ce8f4af1c48acb6db3ef2e2aff116a557c823c54d56e7193a81373fa53197f39
 
 pkgname = ely-office-bin

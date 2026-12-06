@@ -2,7 +2,7 @@
 # Upstream publishes a unified Arch package (nfpm): /opt/ely-office plus
 # /usr/bin symlinks, desktop entries, icons and systemd user unit. Repack verbatim.
 pkgname=ely-office-bin
-pkgver=0.1.19
+pkgver=0.1.20
 pkgrel=1
 pkgdesc='Ely Office - offline-first word processor, spreadsheet, presentation, PDF, Markdown, mail and Git suite (prebuilt upstream package)'
 arch=('x86_64')
@@ -17,7 +17,7 @@ install=ely-office-bin.install
 source=("LICENSE::$url/raw/v$pkgver/LICENSE")
 sha256sums=('6f90eb4b2f3d6354ac31cdf330a711d9e43d8c95b968dc046f49443db956b2c1')
 source_x86_64=("ely-office-$pkgver-1-x86_64.pkg.tar.zst::$url/releases/download/v$pkgver/ely-office-$pkgver-1-x86_64.pkg.tar.zst")
-sha256sums_x86_64=('817bae0d5f3c5dd136f7dde1cb60afd005b197988322695bcb268e50015b0029')
+sha256sums_x86_64=('ce8f4af1c48acb6db3ef2e2aff116a557c823c54d56e7193a81373fa53197f39')
 
 package() {
 	cp -a "$srcdir/opt" "$srcdir/usr" "$pkgdir/"
