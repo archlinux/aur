@@ -1,0 +1,28 @@
+pkgbase = fenjing
+	pkgdesc = A Jinja2 SSTI cracker for bypassing WAF, designed for CTF
+	pkgver = 0.9.1
+	pkgrel = 1
+	url = https://github.com/Marven11/Fenjing
+	arch = any
+	license = MPL-2.0
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = python-requests
+	depends = python-beautifulsoup4
+	depends = python-click
+	depends = python-flask
+	depends = python-jinja
+	depends = python-prompt_toolkit
+	depends = python-pygments
+	depends = python-pysocks
+	depends = python-rich
+	optdepends = python-mcp: MCP server support
+	provides = python-fenjing
+	source = git+https://github.com/Marven11/Fenjing.git#tag=v0.9.1
+	sha512sums = 7ac185d4899b1b89ba88d5b6c6c2ba490954499b6ef023d7694a80ae438a22b644c3ce69f8b70bf995a7ca2e817b654f72ed7275925eb29890a51b79b2fec8b6
+
+pkgname = fenjing
