@@ -1,6 +1,6 @@
 pkgbase = easyshot
 	pkgdesc = Screenshot, annotation and screen-recording app for Linux/Wayland
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://easyshot.site
 	install = easyshot.install
@@ -37,7 +37,7 @@ pkgbase = easyshot
 	options = !lto
 	options = !strip
 	options = !debug
-	source = easyshot-0.3.0.tar.zst::https://github.com/mah3uz/easyshot/releases/download/v0.3.0/easyshot-0.3.0-vendored.tar.zst
-	sha256sums = ada502f4b6babfa9cbf4f31fa7ed4bdaccb7d462c657b6328d759ad1323dbfee
+	source = easyshot-0.3.1.tar.zst::https://github.com/mah3uz/easyshot/releases/download/v0.3.1/easyshot-0.3.1-vendored.tar.zst
+	sha256sums = b2a45ec87c6ef94fedbb3731b3b83dddcfacfc2b8ad770ae1f7973f1a71171b0
 
 pkgname = easyshot
