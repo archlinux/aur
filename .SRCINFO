@@ -1,0 +1,19 @@
+pkgbase = sbsh-bin
+	pkgdesc = Reproducible, persistent terminal sessions defined as code
+	pkgver = 0.17.0
+	pkgrel = 1
+	url = https://github.com/eminwux/sbsh
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	provides = sbsh
+	conflicts = sbsh
+	options = !debug
+	source = sbsh-bin-0.17.0-LICENSE::https://raw.githubusercontent.com/eminwux/sbsh/v0.17.0/LICENSE
+	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+	source_x86_64 = sbsh-bin-0.17.0-x86_64::https://github.com/eminwux/sbsh/releases/download/v0.17.0/sbsh-linux-amd64
+	sha256sums_x86_64 = a00b7cba89c0d61f87a9092f8d87f67186d0fe5903bebe320a36eb6c0f04adc4
+	source_aarch64 = sbsh-bin-0.17.0-aarch64::https://github.com/eminwux/sbsh/releases/download/v0.17.0/sbsh-linux-arm64
+	sha256sums_aarch64 = eeb496579c3c7c156ecabf9b674b9f506cc1b67c72edd209285cd1ce0815e927
+
+pkgname = sbsh-bin
