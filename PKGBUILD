@@ -1,7 +1,7 @@
 # Maintainer: Zhou Qiankang <wszqkzqk@qq.com>
 
 pkgname=live-photo-conv
-pkgver=0.51.0
+pkgver=0.52.0
 pkgrel=1
 pkgdesc="A cross-platform tool to process live photos of Google Android"
 url="https://github.com/wszqkzqk/${pkgname}"
@@ -27,7 +27,7 @@ makedepends=(
     python
 )
 optdepends=(
-    "ffmpeg>=5.1: FFmpeg backend to convert internal video of a live photo to static pictures"
+    "ffmpeg>=8.0: FFmpeg backend to convert internal video of a live photo to static pictures"
     "gst-plugin-va: Hardware accelerated video decoding with GStreamer backend"
     "libavif: Support to save as .avif with GStreamer and GdkPixbuf backend"
     "libheif: Support to save photos as .heif, .heic, and .avif with GStreamer and GdkPixbuf backend"
@@ -35,7 +35,7 @@ optdepends=(
     "webp-pixbuf-loader: Support to save photos as .webp with GStreamer and GdkPixbuf backend"
 )
 source=("git+https://github.com/wszqkzqk/${pkgname}.git#tag=${pkgver}")
-sha256sums=('cd81ace17de05087281587ef151e2814f846fccb2eb00630c0a65fac4c5e97ee')
+sha256sums=('831360d7015d2225b0dc9ea4a2c806ef3dc64d3fc2e84125f56fd045914d9b20')
 
 build() {
     arch-meson "${pkgname}" build

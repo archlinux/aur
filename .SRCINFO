@@ -1,6 +1,6 @@
 pkgbase = live-photo-conv
 	pkgdesc = A cross-platform tool to process live photos of Google Android
-	pkgver = 0.51.0
+	pkgver = 0.52.0
 	pkgrel = 1
 	url = https://github.com/wszqkzqk/live-photo-conv
 	arch = x86_64
@@ -23,13 +23,13 @@ pkgbase = live-photo-conv
 	depends = gst-plugins-good
 	depends = gst-plugins-bad
 	depends = gdk-pixbuf2
-	optdepends = ffmpeg>=5.1: FFmpeg backend to convert internal video of a live photo to static pictures
+	optdepends = ffmpeg>=8.0: FFmpeg backend to convert internal video of a live photo to static pictures
 	optdepends = gst-plugin-va: Hardware accelerated video decoding with GStreamer backend
 	optdepends = libavif: Support to save as .avif with GStreamer and GdkPixbuf backend
 	optdepends = libheif: Support to save photos as .heif, .heic, and .avif with GStreamer and GdkPixbuf backend
 	optdepends = libjxl: Support to save photos as .jxl with GStreamer and GdkPixbuf backend
 	optdepends = webp-pixbuf-loader: Support to save photos as .webp with GStreamer and GdkPixbuf backend
-	source = git+https://github.com/wszqkzqk/live-photo-conv.git#tag=0.51.0
-	sha256sums = cd81ace17de05087281587ef151e2814f846fccb2eb00630c0a65fac4c5e97ee
+	source = git+https://github.com/wszqkzqk/live-photo-conv.git#tag=0.52.0
+	sha256sums = 831360d7015d2225b0dc9ea4a2c806ef3dc64d3fc2e84125f56fd045914d9b20
 
 pkgname = live-photo-conv
