@@ -1,6 +1,6 @@
 pkgbase = sysmanage
 	pkgdesc = Centralized system management server with web-based interface
-	pkgver = 3.15.0.46
+	pkgver = 3.15.0.47
 	pkgrel = 1
 	url = https://github.com/bceverly/sysmanage
 	arch = any
@@ -34,7 +34,7 @@ pkgbase = sysmanage
 	depends = python-websockets
 	backup = etc/sysmanage.yaml
 	backup = etc/nginx/conf.d/sysmanage-nginx.conf
-	source = sysmanage-3.15.0.46.tar.gz::https://github.com/bceverly/sysmanage/archive/refs/tags/v3.15.0.46.tar.gz
-	sha256sums = 7239c8d577593a42278473a10c2c7e29ecc5339bb7cbafc1f06394ffd62c1353
+	source = sysmanage-3.15.0.47.tar.gz::https://github.com/bceverly/sysmanage/archive/refs/tags/v3.15.0.47.tar.gz
+	sha256sums = d98c7cfa2d5bca4a523b3a79cf0654d09838a82c47a7991673303f3cd1eace86
 
 pkgname = sysmanage
