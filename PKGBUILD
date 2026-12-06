@@ -5,7 +5,7 @@ pkgname="${_pkgname}-bin"
 _pkgver=4.0.0-alpha
 _ghassetver=4x-alpha
 pkgver="$(printf '%s' "$_pkgver" | sed 's/-//')"
-pkgrel=4
+pkgrel=5
 pkgdesc="The modern Java bytecode editor"
 arch=(x86_64 aarch64)
 url="https://github.com/Col-E/Recaf"
@@ -22,7 +22,7 @@ source_x86_64=(
     "https://raw.githubusercontent.com/Col-E/Recaf/$_pkgver/LICENSE"
 )
 sha256sums_x86_64=(
-    "cd57faf9d6eed4c3fe8054529e08c74308b3c2c051253967623ae52d1de45410"
+    "a85c682077213a71a81f0819ab604c1050a01172479fe9cc24a62d55504cb2bc"
     "901fbcfa7944e89f5c34e73a3637fd21dc7c8e34b5612a7e0a0a707a4b45be1d"
     "a98659971ead7e75b30f8d4ef8c27d13338c6187a49fee181379e74b89d4a16f"
 )
@@ -33,7 +33,7 @@ source_aarch64=(
     "https://raw.githubusercontent.com/Col-E/Recaf/$_pkgver/LICENSE"
 )
 sha256sums_aarch64=(
-    "cbb9db3c2028932b6f95fc133d29c5cb35eb500797b0d3f30074d05ee6e23d74"
+    "57b06626b3c7d52a2a2dc145cb6070e1a8b7efad408e03952abeedf936232b78"
     "901fbcfa7944e89f5c34e73a3637fd21dc7c8e34b5612a7e0a0a707a4b45be1d"
     "a98659971ead7e75b30f8d4ef8c27d13338c6187a49fee181379e74b89d4a16f"
 )
