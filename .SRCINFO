@@ -1,0 +1,26 @@
+pkgbase = codexbar-kde
+	pkgdesc = KDE Plasma 6 (Wayland) panel widget and popup for steipete/CodexBar
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/ChoiWheatley/codexbar-kde
+	install = codexbar-kde.install
+	arch = any
+	license = MIT
+	checkdepends = nodejs
+	checkdepends = python
+	depends = kirigami
+	depends = libplasma
+	depends = plasma-workspace
+	depends = plasma5support
+	depends = qt6-declarative
+	depends = qt6-svg
+	depends = util-linux
+	optdepends = codexbar-cli: official CodexBar CLI from AUR
+	optdepends = curl: required by codexbar-kde-install-upstream
+	optdepends = python: required by codexbar-kde-install-upstream
+	source = codexbar-kde-0.1.0.tar.gz::https://github.com/ChoiWheatley/codexbar-kde/archive/refs/tags/v0.1.0.tar.gz
+	source = https://github.com/steipete/CodexBar/releases/download/v0.85.0/CodexBarDesktop-v0.85.0-linux-x86_64.tar.gz
+	sha256sums = 8b6fc1fc7959d912204b73bab69fdfafa0bf932eca9e1ea689e46472f581d0a4
+	sha256sums = 8806b570f5c68c279ef28cd74a77386a64f7ae3e35474e9a21eedef6d11e9e09
+
+pkgname = codexbar-kde
