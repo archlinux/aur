@@ -85,7 +85,7 @@ pkgver() {
     #   0.0.6 < 0.0.7dev1 < 0.0.7dev5 < 0.0.7 < 0.0.8dev1
     # This gives correct prerelease ordering for free.
     local describe
-    describe=$(git describe --tags --long --match 'v[0-9]*')
+    describe=$(git describe --tags --long --match 'v[0-9]*.[0-9]*.[0-9]*' --exclude '*-*' --exclude '*+*' 2>/dev/null || true)
     if [[ $describe =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)-([0-9]+)-g([a-f0-9]+)$ ]]; then
         local major=${BASH_REMATCH[1]}
         local minor=${BASH_REMATCH[2]}
