@@ -1,15 +1,15 @@
 pkgbase = rebased-zh-bin
 	pkgdesc = Chinese language pack for Rebased
-	pkgver = 1.1.24
+	pkgver = 1.1.25
 	pkgrel = 1
 	url = https://github.com/DetachHead/rebased
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
-	depends = rebased-bin>=1.1.24-1
+	depends = rebased-bin>=1.1.25-1
 	provides = rebased-zh
 	options = !strip
-	source = localization-zh.jar::https://raw.githubusercontent.com/duanluan/aur-packages/main/packages/rebased-zh-bin/assets/1.1.24/localization-zh.jar
-	sha256sums = 8ba89a7e6145afb89e5f69021f0fe53f76960a690df865eff3594b27cf69d179
+	source = localization-zh.jar::https://raw.githubusercontent.com/duanluan/aur-packages/main/packages/rebased-zh-bin/assets/1.1.25/localization-zh.jar
+	sha256sums = f86125752d35ce05d75b3dc050fdb5d052fde817d0b9b216fd0512f1bbda0e87
 
 pkgname = rebased-zh-bin
