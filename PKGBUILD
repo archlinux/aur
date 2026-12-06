@@ -272,11 +272,11 @@ fi
 
 pkgbase="linux-$_pkgsuffix"
 _major=7.3
-_minor=7
+_minor=8
 #_minorc=$((_minor+1))
 #_rcver=rc8
 pkgver=${_major}.${_minor}
-_tagrel=2
+_tagrel=1
 # Pinned to match the distro package's pkgrel (linux-cachyos 7.1.5-1) rather
 # than tracking upstream's PKGBUILD pkgrel. This fork exists to be compared
 # against the stock kernel, so the version string should differ ONLY by the
@@ -308,7 +308,7 @@ _tagrel=2
 # the same kernel version, so every build has its own `uname -r` and installs as a
 # visible upgrade. That is all it does: it does not protect the running kernel's
 # module tree, see the HAZARD above.
-pkgrel=2
+pkgrel=1
 _srcname=cachyos-${_major}.${_minor}-${_tagrel}
 # Kept short: the split packages append their own suffixes to this string
 # ("... kernel and modules", "Non-stripped vmlinux file for the ..."), so a long
@@ -1292,9 +1292,9 @@ for _p in "${pkgname[@]}"; do
     }"
 done
 
-b2sums=('419c407abe8f7c67e4aac300cef906a421addc873c760724d7a2a6306af5be3d3a34e9b6f8fb54a8dcd494fa347112e50debdd92c43f87694ce256845c414e17'
+b2sums=('2c4431a2b5033832bb934845977ee8a6355228b41527fd70e0c3dc51453344c639710f28718e503a880b2273d8c82af5976ff20b8aabb3c1a372e3f37de89864'
         'SKIP'
-        '438bd4728ae4cad13da0f8f477ec1e3b1364f89330e0106b9d975979a95d1fc64bc8f588f06c98ee3835c6f3012f83a9c266e73947c74037ce55077ad6966550'
+        '2603493a0e4d579a666925dd9dd6d5d85bb5d5553306a007e4ff94a4c8726e3a69d12e19578a7bba3862561d33583d8d415b31c4ad6f40ef4a2669f7ef948f21'
         '4103183a51f761fcc79e38dd6c48560a1bc7e7bd952bdaa5c2fbe0bf5e1ed593f896c00cfa2ce031ce720654c2078ecdb37d6c586417c75db7356569f44cb850'
         '1bedc10f4e0db13af96071907c90da7e13c83827b9e37172fe938539a182fc2a379fa7694a047155dfe7c508fda773b0d0abe7a66c3a1678b7bc791fc4378f6d'
         'c992567bd7dd8553432be496ffa1c17e2f5ebe9c7edb51945cf977e1b742dd6517c210d8843bb82744ca705efd07f8027cd7dde41b50215ebd707a34aa81462e'
