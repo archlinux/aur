@@ -1,24 +1,27 @@
 pkgbase = howdy
 	pkgdesc = Windows Hello style facial authentication for Linux
-	pkgver = 2.6.1
-	pkgrel = 3
+	pkgver = 3.0.2
+	pkgrel = 1
 	url = https://github.com/boltgolt/howdy
 	install = howdy.install
 	arch = x86_64
 	license = MIT
 	makedepends = git
+	makedepends = meson
+	makedepends = ninja
 	depends = libinih
 	depends = libevdev
+	depends = pam
 	depends = python
 	depends = python-dlib
 	depends = python-opencv
-	backup = usr/lib/security/howdy/config.ini
-	source = howdy::git+https://github.com/boltgolt/howdy.git#tag=v2.6.1
+	backup = etc/howdy/config.ini
+	source = howdy::git+https://github.com/boltgolt/howdy.git#tag=v3.0.2
 	source = https://github.com/davisking/dlib-models/raw/master/dlib_face_recognition_resnet_model_v1.dat.bz2
 	source = https://github.com/davisking/dlib-models/raw/master/mmod_human_face_detector.dat.bz2
 	source = https://github.com/davisking/dlib-models/raw/master/shape_predictor_5_face_landmarks.dat.bz2
 	source = polkit-agent-helper-howdy.conf
-	sha256sums = 5acebdb3eede1991fa1f078cda2dff012b84ef7cd964a25714b94a0ccd65b90e
+	sha256sums = 39f7a2237e722c40c628ba4b1fac1acbc579af76021068563d16525aece19e7e
 	sha256sums = abb1f61041e434465855ce81c2bd546e830d28bcbed8d27ffbe5bb408b11553a
 	sha256sums = db9e9e40f092c118d5eb3e643935b216838170793559515541c56a2b50d9fc84
 	sha256sums = 6e787bbebf5c9efdb793f6cd1f023230c4413306605f24f299f12869f95aa472
