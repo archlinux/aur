@@ -1,7 +1,7 @@
 # Maintainer: Marco Ziliani (rylos)
 pkgname=ryfile-bin
 _pkgname=ryfile
-pkgver=0.8.4
+pkgver=0.8.5
 pkgrel=1
 pkgdesc='Fast file manager for the Linux desktop in pure Rust: tabs, dual pane, SMB, SFTP and MTP, archives as folders, eza icons (prebuilt)'
 arch=(x86_64)
@@ -27,7 +27,7 @@ provides=(ryfile)
 conflicts=(ryfile ryfile-git)
 options=(!strip !debug)
 source=("$_pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-linux.tar.gz")
-sha256sums=('3ca7975b3677030d0ebde6f0441af79c2accefe2ff508dc0cbc2dafc779f33ec')
+sha256sums=('1689a288a4587a6fc0e85cb67dc3d04dd3850cd3b96c7dbcda4ca783fb060cb8')
 
 package() {
   cd "$_pkgname-$pkgver-x86_64-linux"
@@ -37,4 +37,10 @@ package() {
   install -Dm644 ryfile.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/ryfile.png"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  # the file chooser for xdg-desktop-portal, in the archives of the releases that have it
+  if [ -f ryfile.portal ]; then
+    install -Dm644 ryfile-chooser.desktop "$pkgdir/usr/share/applications/ryfile-chooser.desktop"
+    install -Dm644 ryfile.portal "$pkgdir/usr/share/xdg-desktop-portal/portals/ryfile.portal"
+    install -Dm644 org.freedesktop.impl.portal.desktop.ryfile.service "$pkgdir/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.ryfile.service"
+  fi
 }
