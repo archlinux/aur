@@ -1,13 +1,13 @@
 pkgbase = rime-wanxiang-gram-zh-hans
 	pkgdesc = 万象词库中文语法模型
-	pkgver = 20261205.210122
+	pkgver = 20261206.211414
 	pkgrel = 1
 	epoch = 2
 	url = https://github.com/amzxyz/RIME-LMDG
 	arch = any
 	license = CC-BY-4.0
-	source = wanxiang-lts-zh-hans.20261205.210122.gram::https://github.com/amzxyz/RIME-LMDG/releases/download/LTS/wanxiang-lts-zh-hans.gram
-	sha256sums = 09f39924b91a5b5b51dd14da7b0c5af8cc912964020f06200885fd22ee125cd5
+	source = wanxiang-lts-zh-hans.20261206.211414.gram::https://github.com/amzxyz/RIME-LMDG/releases/download/LTS/wanxiang-lts-zh-hans.gram
+	sha256sums = 9f521bdb673cd6b75d48c720955b4fdccc0dcdf746bde605b810026e54448a2f
 
 pkgname = rime-wanxiang-gram-zh-hans
 	replaces = rime-lmdg
