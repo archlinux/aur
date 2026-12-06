@@ -3,7 +3,7 @@
 
 pkgname=aspire-cli
 _pkgname=aspire
-pkgver=17.0.0
+pkgver=17.0.1
 pkgrel=1
 pkgdesc='Aspire provides tools, templates, and packages for building observable, production-ready distributed apps'
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ source_x86_64=("https://github.com/microsoft/$_pkgname/releases/download/v$pkgve
 source_aarch64=("https://github.com/microsoft/$_pkgname/releases/download/v$pkgver/$pkgname-linux-arm64-$pkgver.tar.gz")
 
 sha256sums=('ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b')
-sha256sums_x86_64=('74a6d6418fcddb117770ccd235e2de4a96a02e36ebcfd0b0e2a0e69d6e85fc18')
-sha256sums_aarch64=('8af9d02ea052b4b0edbe3f9f3d5d2f488b502f53f83c9043a0580fd236c126de')
+sha256sums_x86_64=('4ac8848f88ed56312c42bffa72916483f14ffd58fab98228a50efe555c0dc3d7')
+sha256sums_aarch64=('46c40a17e05fd476fa0493f805083ffd7249a05a121332fd2cc026a670e524b2')
 
 package() {
     install -Dm755 aspire "$pkgdir/usr/bin/aspire"
