@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=wowtype-bin
-pkgver=0.7.16
+pkgver=0.7.18
 pkgrel=1
 pkgdesc="WeType-style pinyin input method for fcitx5, with bundled dictionaries and language model"
 arch=('x86_64')
@@ -46,7 +46,7 @@ source=(
     'Unicode-3.0.txt'
 )
 noextract=("${_deb}")
-sha256sums=('7b7b1887539f3d32e70978bd215a61be42b9c28f395511a2cd3663958dadcf7c'
+sha256sums=('722b0f7c488fb60d10872ff24a62675aabbb16def506dce15a044dcbaa9fe735'
             'e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96')
 
 package() {
