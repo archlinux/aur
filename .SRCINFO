@@ -1,0 +1,27 @@
+pkgbase = punypdf-bin
+	pkgdesc = A fast, quiet PDF, EPUB and Markdown reader (official Linux binary)
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/Vaspyyy/punypdf
+	arch = x86_64
+	license = AGPL-3.0-or-later
+	depends = fontconfig
+	depends = freetype2
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = libxcb
+	depends = wayland
+	depends = vulkan-icd-loader
+	depends = hicolor-icon-theme
+	depends = gcc-libs
+	depends = glibc
+	optdepends = xdg-desktop-portal: the file picker, "Show in folder" and printing
+	optdepends = libjpeg-turbo: accelerated AVX2 JPEG decoding for scanned PDFs and manga
+	provides = punypdf
+	conflicts = punypdf
+	options = !strip
+	options = !debug
+	source = punypdf-v1.0.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/Vaspyyy/punypdf/releases/download/v1.0.0/punypdf-v1.0.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = 7bea96c40b0b3fb4d081088a3c12447ae9a8d17925e85e77364695d4c6a56d15
+
+pkgname = punypdf-bin
