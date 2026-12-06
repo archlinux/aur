@@ -1,7 +1,7 @@
 pkgbase = reims-vgpu-git
 	pkgdesc = Virtual GPU for macOS guests on QEMU/KVM: reims-ctl, patched QEMU and reims-util
 	pkgver = r3260.86d49219
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/steelbrain/reims-vgpu
 	install = reims-vgpu-git.install
 	arch = x86_64
