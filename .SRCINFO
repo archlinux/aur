@@ -1,0 +1,18 @@
+pkgbase = rstrace-bin
+	pkgdesc = System call tracer like strace, written in Rust
+	pkgver = 0.10.0
+	pkgrel = 1
+	url = https://github.com/thundergolfer/rstrace
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	provides = rstrace
+	conflicts = rstrace
+	options = !debug
+	source = rstrace-bin-0.10.0-LICENSE::https://raw.githubusercontent.com/thundergolfer/rstrace/v0.10.0/LICENSE
+	sha256sums = 5246cd06cb36b742d8924c5fcf07a8244e24534fcbd2d21e6308a217b99516b2
+	source_x86_64 = rstrace-bin-0.10.0-x86_64.tar.gz::https://github.com/thundergolfer/rstrace/releases/download/v0.10.0/rstrace-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = ef7a909c5f476aa528ffa61d9bf44f94ca8c812df2eb544b7322d19bc7ed3ca2
+
+pkgname = rstrace-bin
