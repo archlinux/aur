@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=linyaps-box-git
-pkgver=2.3.0.r3.g8b5b18e
+pkgver=2.3.1.r89.g5ef4657
 pkgrel=1
 pkgdesc='玲珑（Linglong） is the container application toolkit of deepin.'
 arch=($CARCH)
@@ -32,6 +32,7 @@ makedepends=(
 )
 checkdepends=()
 optdepends=()
+options=('!debug')
 source=("${pkgname}::git+${url}.git")
 sha256sums=('SKIP')
 
