@@ -1,0 +1,12 @@
+pkgbase = druck-werkzeug
+	pkgdesc = Das Druck-Werkzeug ist ein Druck Manager und ein Druck Reparatur Tool
+	pkgver = 1.4.0
+	pkgrel = 1
+	url = https://github.com/wergosam/druck-werkzeug
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = python
+	source = druck-werkzeug-1.4.0.tar.gz::https://github.com/wergosam/druck-werkzeug/archive/refs/tags/v1.4.0.tar.gz
+	sha256sums = e389baf787d6b7ffa430e4af01c964dbc218aaac0ad4226f2c3132de4b3efc0d
+
+pkgname = druck-werkzeug
