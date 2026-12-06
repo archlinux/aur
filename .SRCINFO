@@ -1,0 +1,17 @@
+pkgbase = shell-now-bin
+	pkgdesc = Share a terminal session in the browser
+	pkgver = 0.1.2
+	pkgrel = 1
+	url = https://github.com/strrl/shell-now
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = shell-now
+	conflicts = shell-now
+	options = !debug
+	source_x86_64 = shell-now-bin-0.1.2-x86_64.tar.gz::https://github.com/strrl/shell-now/releases/download/v0.1.2/shell-now_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 110b1ea9c3a8d542532bfb2eab9422d4fd006f55cfc16122c9b041ce0ac12627
+	source_aarch64 = shell-now-bin-0.1.2-aarch64.tar.gz::https://github.com/strrl/shell-now/releases/download/v0.1.2/shell-now_Linux_arm64.tar.gz
+	sha256sums_aarch64 = 1f5930620db3ad5ff1ddbc2a2af4a95b945fc7ac46b70e45f4e9260fc31cff58
+
+pkgname = shell-now-bin
