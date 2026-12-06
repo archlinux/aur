@@ -1,7 +1,7 @@
 # Maintainer: devome <evinedeng@hotmail.com>
 
 pkgname=karakeep-cli
-pkgver=0.35.0
+pkgver=0.36.0
 pkgrel=1
 pkgdesc="Command Line Interface (CLI) for Karakeep"
 arch=("any")
@@ -11,7 +11,7 @@ provides=("hoarder-cli")
 replaces=("hoarder-cli")
 makedepends=("npm")
 source=("${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/@karakeep/cli/-/cli-${pkgver}.tgz")
-sha256sums=('ed03903db20b24f6a26c01b91956dc264a4a5d1b34fd6d8fe5ba1d2a1fd5402b')
+sha256sums=('77af0e28e6777b1b883b258e1ffce2038de3aa29f0d5273c1b32026d41c1155b')
 noextract=("${pkgname}-${pkgver}.tgz")
 
 package() {
