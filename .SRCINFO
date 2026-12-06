@@ -1,6 +1,6 @@
 pkgbase = zeron-bin
 	pkgdesc = A native control plane for Claude Code, Codex, Cursor, Devin and other coding agents
-	pkgver = 0.3.24
+	pkgver = 0.3.25
 	pkgrel = 1
 	url = https://zeron.sh
 	arch = x86_64
@@ -22,9 +22,9 @@ pkgbase = zeron-bin
 	conflicts = zeron
 	options = !strip
 	options = !debug
-	source_x86_64 = zeron-0.3.24-linux-x86_64.tar.gz::https://github.com/zeronsh/zeron/releases/download/v0.3.24/zeron-0.3.24-linux-x86_64.tar.gz
-	sha256sums_x86_64 = a5328bb9053ee3c1b2338903c29a103868cae077691ca04602b0cdeff26fd809
-	source_aarch64 = zeron-0.3.24-linux-aarch64.tar.gz::https://github.com/zeronsh/zeron/releases/download/v0.3.24/zeron-0.3.24-linux-aarch64.tar.gz
-	sha256sums_aarch64 = f726b26576294b6181907f375ff6531d919b1d5b42834dd16bf7d2172c4823a0
+	source_x86_64 = zeron-0.3.25-linux-x86_64.tar.gz::https://github.com/zeronsh/zeron/releases/download/v0.3.25/zeron-0.3.25-linux-x86_64.tar.gz
+	sha256sums_x86_64 = f2177b95c524af3fb6b4674285e4fc3c4affd206417e4512a30434070cf050a7
+	source_aarch64 = zeron-0.3.25-linux-aarch64.tar.gz::https://github.com/zeronsh/zeron/releases/download/v0.3.25/zeron-0.3.25-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 33951adc7d0b0e3ffa04fa33478d7abe4f9f0f62aa58941ef7fe806d62f0a2f8
 
 pkgname = zeron-bin
