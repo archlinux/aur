@@ -1,7 +1,7 @@
 # Maintainer: mzwing <mzwing@mzwing.eu.org>
 
 pkgname=relvi-git
-pkgver=0.1.3.r4.g51cd729
+pkgver=0.1.3.r5.g33d7314
 pkgrel=1
 pkgdesc='A focused launcher for Wayland'
 arch=('x86_64')
