@@ -3,7 +3,7 @@
 _pkgauthor='acelot'
 _pkgname='termtastic'
 pkgname="${_pkgname}-bin"
-pkgver='1.1.0'
+pkgver='1.3.0'
 _pkgvername="v${pkgver/_/-}"
 pkgrel=1
 pkgdesc='Feature-rich handmade Meshtastic console client'
@@ -30,9 +30,9 @@ source_aarch64=(
 )
 
 sha256sums=('3ffa9a413dd0013d4d0cb81d16ba51a5caa51b31708b9d5ad2dd10a4d4e534ed'
-            '60d5ea44b4d060f0bafe544c7ffed4774cc2e6aa4df9c4a6c636597d03d0471f')
-sha256sums_x86_64=('bc25def3d0a07bdd211810c23c7339ed8162503db2618ae8aa41d4cef0b2748f')
-sha256sums_aarch64=('638e33137f4082c431cae005583c52f8ddf91ba27f021f86bed2d059dcc4ce80')
+            '67144d16c5d34a1d5ecea815a71352313ac55d0d1676b3fa522dcaed7674af4d')
+sha256sums_x86_64=('4e9fb383fc8bebcd98b62644f5ac12f0d5a6e42a7481a966c913ce2ba299b86a')
+sha256sums_aarch64=('53cc7302947000e1765d612877975f98e6dce595a12f08e1539da92da468bd61')
 
 package() {
     install -Dm755 "$srcdir/termtastic" "$pkgdir/usr/bin/termtastic"
