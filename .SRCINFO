@@ -1,0 +1,22 @@
+pkgbase = gozellij-git
+	pkgdesc = gozellij - a host-native process fabric with a terminal UI, in Go (replaces gezellij)
+	pkgver = 0.r307.552026f
+	pkgrel = 1
+	url = https://github.com/LaPingvino/gozellij
+	install = gozellij-git.install
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = go
+	makedepends = git
+	depends = glibc
+	provides = gozellij
+	conflicts = gozellij
+	conflicts = gezellij-git
+	conflicts = gezellij
+	replaces = gezellij-git
+	replaces = gezellij
+	source = git+https://github.com/LaPingvino/gozellij.git
+	sha256sums = SKIP
+
+pkgname = gozellij-git
