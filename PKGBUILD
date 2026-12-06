@@ -1,4 +1,4 @@
-# Maintainer: Unisic maintainers <https://github.com/unisic/unisic/issues>
+# Maintainer: Unisic maintainers <contact@unisic.app>
 #
 # AUR binary package: repacks the .pkg.tar.zst that the release workflow
 # already builds inside an archlinux:base-devel container, so this is the
@@ -17,7 +17,7 @@
 # `unisic` source package instead.
 
 pkgname=unisic-bin
-pkgver=0.8.9
+pkgver=0.8.10
 pkgrel=1
 # pkgrel of the upstream release asset - part of its file name, and it moves
 # independently of this package's own pkgrel.
@@ -25,7 +25,7 @@ _pkgrel=1
 pkgdesc='Capture, annotate, record and share your screen on Linux Wayland (binary release)'
 arch=('x86_64')
 url='https://github.com/unisic/unisic'
-license=('GPL-3.0-or-later')
+license=('GPL-3.0-or-later' 'CC-BY-4.0' 'Unicode-3.0' 'Apache-2.0')
 # This list is not derived from the repacked package: it is the same list the
 # source recipe carries, and it has to be, because Unisic has no optional
 # dependencies. Every compile-time gate is a hard build requirement, so the
@@ -66,10 +66,14 @@ depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'qt6-wayland' 'qt6-multimedia'
          'qt6-multimedia-ffmpeg' 'pipewire' 'pipewire-audio' 'ffmpeg' 'grim' 'wl-clipboard' 'curl' 'zip'
          'xdg-desktop-portal' 'tesseract' 'leptonica' 'tesseract-data-eng' 'tesseract-data-pol'
          'tesseract-data-osd' 'layer-shell-qt' 'zxing-cpp' 'kguiaddons' 'libinput'
-         'hicolor-icon-theme' 'libx11' 'libxext' 'libxfixes' 'libxcb')
-# The only optdepends that survive the no-optional-dependencies rule, because
-# a portal backend is neither a feature gate nor a library this binary links:
-# it is a session component with several mutually exclusive providers. The
+         'hicolor-icon-theme' 'libx11' 'libxext' 'libxfixes' 'libxcb' 'onnxruntime')
+# ONNX Runtime is dlopen()ed, never linked: it runs PaddleOCR, the default OCR
+# engine, and background removal. 'onnxruntime' is the virtual every variant
+# provides, so a CUDA or ROCm build already installed satisfies it; on a fresh
+# install pacman offers onnxruntime-cpu first, the build Unisic uses anyway.
+# The only optdepends that survive the no-optional-dependencies rule. A portal
+# backend is neither a feature gate nor a library this binary links: it is a
+# session component with several mutually exclusive providers. The
 # virtual 'xdg-desktop-portal-impl' would state it as a hard depend, but a
 # virtual with more than one provider makes makepkg prompt for a choice, and
 # an AUR helper running --noconfirm would silently pick the first one for the
@@ -80,7 +84,7 @@ provides=("unisic=${pkgver}")
 conflicts=('unisic')
 options=('!strip' '!debug')
 source=("unisic-${pkgver}-${_pkgrel}-${arch}.pkg.tar.zst::${url}/releases/download/v${pkgver}/unisic-${pkgver}-${_pkgrel}-x86_64.pkg.tar.zst")
-sha256sums=('5ed4521b678d1ae507843ad4a4b77f6733ef1bc500eaab21447bcc2fe51980c9')
+sha256sums=('a2df2b9bab9984e3c42da7588e638f6493a82b6de7ea57e7d7b0f316a31a5910')
 # makepkg would auto-extract a pacman package into $srcdir alongside its
 # metadata; unpack it explicitly instead so only usr/ can ever reach $pkgdir.
 noextract=("unisic-${pkgver}-${_pkgrel}-${arch}.pkg.tar.zst")
