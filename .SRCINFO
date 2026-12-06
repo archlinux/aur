@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-zh-tw
 	pkgdesc = Chinese (Traditional) language pack for Firefox Nightly
-	pkgver = 164.0a1.20261205.094608
+	pkgver = 164.0a1.20261206.090451
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-zh-tw
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-zh-TW-164.0a1.20261205.094608.xpi
-	source = firefox-nightly-i18n-zh-TW-164.0a1.20261205.094608.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.zh-TW.langpack.xpi
-	sha256sums = da2c68abaac9a4d85f80d7c6028d2d2b1c129c586f307037dff8b18851123e23
+	noextract = firefox-nightly-i18n-zh-TW-164.0a1.20261206.090451.xpi
+	source = firefox-nightly-i18n-zh-TW-164.0a1.20261206.090451.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.zh-TW.langpack.xpi
+	sha256sums = 8428db1ade27cb6cbbab4aaba067a706285870d09775ef8baee1257b9c0b3e83
 
 pkgname = firefox-nightly-i18n-zh-tw
