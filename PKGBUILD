@@ -6,21 +6,25 @@
 #   4. Build and test (run: makepkg -sf)
 _pkgname=radiance-inference
 pkgname=${_pkgname}-git
-pkgver=2.5.0.r1323
-# Two local patches, both unfixed at main tip e96d7d3f ("Radiance 2.5.0"):
+pkgver=2.6.0.r1325
+# Three local patches, all three still unfixed at main tip 9daa52a9 ("Radiance 2.6.0"
+# 63965a4e plus one docs-only commit):
 #   0013 arch/inkling2 format-security -- nm.f(names[s]) (inkling2.cpp:693) hands
 #     a non-literal format with no varargs to the printf-attributed Names::f
-#     (arch/common/rad_arch.h:356); fatal under makepkg.conf's -Werror=format-security.
+#     (arch/common/rad_arch.h:381); fatal under makepkg.conf's -Werror=format-security.
 #     Upstream took this exact fix at e3d80ac8, which is why the old 0013 was
-#     dropped on Dec 3 -- but e3d80ac8 is not an ancestor of today's main (2.5.0's
-#     release commit's parent is fe12b49a), so the defect is back and the patch is
-#     re-issued against the current line numbers.
+#     dropped on Dec 3 -- but e3d80ac8 is not an ancestor of main, so the defect
+#     survived 2.6.0 and the patch still applies at the same line.
 #   0014 libr4d/r4d_selftest include order -- ../tests/selftest_util.h pulls
 #     <hip/hip_runtime.h> in above <chrono>, and on a GCC host hip's
 #     amd_detail/host_defines.h #defines __noinline__ to nothing, so libstdc++ 16's
 #     /usr/include/c++/16/format:4550 no longer parses. r4d_selftest is built and
-#     installed regardless of RAD_BUILD_TESTS=OFF (libr4d/CMakeLists.txt:257,265),
+#     installed regardless of RAD_BUILD_TESTS=OFF (libr4d/CMakeLists.txt:260,268),
 #     so this TU is in this package.
+#   0015 arch/qwenimageeditplus format-security -- new in 2.6.0: decl_probe's lambda
+#     does nm.f(suffix) (qwenimageeditplus.cpp:283), the same non-literal format with
+#     no varargs, so the new plugin hits the same fatal warning. Kept as its own patch
+#     rather than folded into 0013 so each site drops independently upstream.
 pkgrel=1
 pkgdesc="C++20 LLM inference server for AMD GPUs (primarily gfx1201) with OpenAI-compatible HTTP API (git HEAD)"
 arch=('x86_64')
@@ -42,13 +46,15 @@ source=("${_pkgname}::git+${url}.git#branch=main"
         radiance.yaml
         radiance.env
         0013-fix-inkling2-format-security.patch
-        0014-fix-r4d-selftest-chrono-order.patch)
+        0014-fix-r4d-selftest-chrono-order.patch
+        0015-fix-qwenimageeditplus-format-security.patch)
 sha256sums=('SKIP'
             'c903669f221faea09545b70525f780001d73648c66cfc472ac9b23df23956400'
             'f03e9c85f9540527b2d1a756238fb3dd25c1e4718c78b48eb0e0ef8b3313c9e5'
             'b688df0cef638cb046daa901c0d1861441fa9f23a0932a51a816977c0d5e5fd5'
             '202701f5843f25325945528a2ed128672df5f5862e599c407130ee50ba739c4f'
-            '8fe4573ae3b8bff29d03b3a509abc9800578fabf09e802c9be120b8563d764ae')
+            '8fe4573ae3b8bff29d03b3a509abc9800578fabf09e802c9be120b8563d764ae'
+            '62ad50399093aa15de698e852249e16feced4d1a73c2628158b30c842d0ca62e')
 
 # Edit for other hardware: run `offload-arch`.
 _hip_archs='gfx1201'
@@ -77,6 +83,7 @@ prepare() {
   # here, not papered over.
   patch -p1 -N -i "${srcdir}/0013-fix-inkling2-format-security.patch"
   patch -p1 -N -i "${srcdir}/0014-fix-r4d-selftest-chrono-order.patch"
+  patch -p1 -N -i "${srcdir}/0015-fix-qwenimageeditplus-format-security.patch"
 }
 
 build() {

@@ -4,6 +4,7 @@
 !.gitignore
 !0013-fix-inkling2-format-security.patch
 !0014-fix-r4d-selftest-chrono-order.patch
+!0015-fix-qwenimageeditplus-format-security.patch
 !radiance-inference-git.install
 !radiance.env
 !radiance.service
