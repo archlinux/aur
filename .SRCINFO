@@ -1,6 +1,6 @@
 pkgbase = mako-boi-git
 	pkgdesc = A lightweight notification daemon for Wayland, mako-boi fork with control center, action buttons & dnd
-	pkgver = r674.69f0d3c
+	pkgver = r675.f011b8f
 	pkgrel = 1
 	url = https://github.com/SsubezZ/mako-boi
 	arch = x86_64
