@@ -1,0 +1,5 @@
+/src/
+/pkg/
+/iroh-adb/
+/*.pkg.tar.*
+/*.src.tar.*

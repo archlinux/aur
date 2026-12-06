@@ -1,0 +1,21 @@
+pkgbase = iroh-adb-git
+	pkgdesc = Keep Android ADB reachable through a persistent Iroh identity
+	pkgver = r1.8c0b527
+	pkgrel = 1
+	url = https://github.com/futpib/iroh-adb
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	makedepends = git
+	depends = glibc
+	depends = libgcc
+	depends = android-tools
+	depends = ca-certificates
+	optdepends = systemd: run the companion continuously as a user service
+	provides = iroh-adb
+	conflicts = iroh-adb
+	source = iroh-adb::git+https://github.com/futpib/iroh-adb.git#branch=master
+	sha256sums = SKIP
+
+pkgname = iroh-adb-git
