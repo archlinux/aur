@@ -1,6 +1,6 @@
 # Maintainer: VariousTrick
 pkgname=lento-bin
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Native Linux terminal Spotify TUI player powered by go-librespot"
 arch=('x86_64')
@@ -16,7 +16,7 @@ provides=('lento')
 conflicts=('lento')
 options=('!strip')
 source=("https://github.com/VariousTrick/lento/releases/download/v${pkgver}/lento-${pkgver}-linux-x86_64.tar.gz")
-sha256sums=('b98b0bcfc0ee5c5997a75dac0b36861278072a5463a6f80b9d62cbde5b6e2678')
+sha256sums=('101cfcdefbf37a89984baf15900eab36b6f08be3dc21c08a9247b15a51952710')
 
 package() {
     install -Dm755 "${srcdir}/lento" "${pkgdir}/usr/bin/lento"
