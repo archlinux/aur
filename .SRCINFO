@@ -1,7 +1,7 @@
 pkgbase = python-turbohtml
 	pkgdesc = A fast, fully typed HTML toolkit for Python, powered by a C-accelerated core.
-	pkgver = 1.15.4
-	pkgrel = 4
+	pkgver = 1.16.5
+	pkgrel = 1
 	url = https://github.com/tox-dev/turbohtml
 	arch = x86_64
 	arch = aarch64
@@ -9,9 +9,10 @@ pkgbase = python-turbohtml
 	makedepends = meson-python>=0.22.1
 	makedepends = python-ninja>=1.13
 	makedepends = python-patchelf>=0.11
+	makedepends = python-sbom>=0.2
 	depends = python
 	depends = glibc
-	source = turbohtml-1.15.4.tar.gz::https://github.com/tox-dev/turbohtml/archive/refs/tags/1.15.4.tar.gz
-	sha256sums = ab59990b7ad453d2c75bf707d5f0111e8652d71ac4f476bdc40fb970243ed681
+	source = turbohtml-1.16.5.tar.gz::https://github.com/tox-dev/turbohtml/archive/refs/tags/1.16.5.tar.gz
+	sha256sums = 7719ccfd61fe958bf78db0546fd9c58adad84cc0d68875310009dbccde9e4599
 
 pkgname = python-turbohtml

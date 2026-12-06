@@ -1,17 +1,16 @@
 # Maintainer: Dmitriy Geels <dmitriy dot geels at gmail dot com>
 pkgname=python-turbohtml
-pkgver=1.15.4
-pkgrel=4
+pkgver=1.16.5
+pkgrel=1
 pkgdesc='A fast, fully typed HTML toolkit for Python, powered by a C-accelerated core.'
 arch=(x86_64 aarch64)
 url="https://github.com/tox-dev/turbohtml"
 license=('MIT AND Apache-2.0 AND BSD-3-Clause')
 depends=(python glibc)
-makedepends=('meson-python>=0.22.1' 'python-ninja>=1.13' 'python-patchelf>=0.11')
-_ref=1.15.4
-_builddir=turbohtml-1.15.4
-source=("turbohtml-1.15.4.tar.gz::https://github.com/tox-dev/turbohtml/archive/refs/tags/$_ref.tar.gz")
-sha256sums=('ab59990b7ad453d2c75bf707d5f0111e8652d71ac4f476bdc40fb970243ed681')
+makedepends=('meson-python>=0.22.1' 'python-ninja>=1.13' 'python-patchelf>=0.11' 'python-sbom>=0.2')
+_builddir=turbohtml-$pkgver
+source=("turbohtml-$pkgver.tar.gz::https://github.com/tox-dev/turbohtml/archive/refs/tags/$pkgver.tar.gz")
+sha256sums=('7719ccfd61fe958bf78db0546fd9c58adad84cc0d68875310009dbccde9e4599')
 
 prepare(){
  cd "$srcdir/$_builddir"
