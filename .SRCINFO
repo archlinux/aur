@@ -1,0 +1,19 @@
+pkgbase = pantau-bin
+	pkgdesc = Agentless Linux server monitoring and management over SSH
+	pkgver = 0.32.2
+	pkgrel = 1
+	url = https://github.com/herliansyah/pantau
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = pantau
+	conflicts = pantau
+	options = !debug
+	source = pantau-bin-0.32.2-LICENSE::https://raw.githubusercontent.com/herliansyah/pantau/v0.32.2/LICENSE
+	sha256sums = 99efa623defb8f124ebc522dcbb255c17b43382dee9de0497c69f9ace49504d1
+	source_x86_64 = pantau-bin-0.32.2-x86_64.tar.gz::https://github.com/herliansyah/pantau/releases/download/v0.32.2/pantau-v0.32.2-linux-amd64.tar.gz
+	sha256sums_x86_64 = 2947f2a89bd344325d1f631934abaf1d475552c701e1d0124d991e47799223e9
+	source_aarch64 = pantau-bin-0.32.2-aarch64.tar.gz::https://github.com/herliansyah/pantau/releases/download/v0.32.2/pantau-v0.32.2-linux-arm64.tar.gz
+	sha256sums_aarch64 = d7e686f03990cd7d64747d915c1343f5b61018705d8d0f964f24ef28f1f44f76
+
+pkgname = pantau-bin
