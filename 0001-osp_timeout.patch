@@ -1,0 +1,12 @@
+--- a/gvm-libs-23.20.1/osp/osp.h
++++ b/gvm-libs-23.20.1/osp/osp.h
+@@ -71,7 +71,7 @@
+ 
+ /* OSP Connection handling */
+ 
+-#define OSP_DEFAULT_CONNECTION_TIMEOUT 32
++#define OSP_DEFAULT_CONNECTION_TIMEOUT 600
+ 
+ void
+ osp_set_connection_timeout (time_t);
+

@@ -7,7 +7,7 @@
 
 pkgname=gvm-libs
 pkgver=23.20.1
-pkgrel=1
+pkgrel=2
 pkgdesc='greenbone-vulnerability-manager libraries'
 arch=('x86_64')
 url="https://github.com/greenbone/gvm-libs"
@@ -39,15 +39,18 @@ provides=(
 	"libgvm_util.so=${pkgver::2}-64")
 replaces=('openvas-libraries')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
-        "$pkgname-$pkgver.tar.gz.asc::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz.asc")
+        "$pkgname-$pkgver.tar.gz.asc::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz.asc"
+        "0001-osp_timeout.patch")
 sha256sums=('66b8b4f0b212ae212d2992af79a5f6f9073cc41b9bb1d4330a2828ec8093acbf'
-            'SKIP')
+            'SKIP'
+            '310429ef203446e3272a516b97bcc15ba86aedd453a60ffa19136d2b491e9c5e')
 validpgpkeys=('8AE4BE429B60A59B311C2E739823FAA60ED1E580') # GVM Transfer Integrity
 
 
 prepare() {
 	cd "$pkgname-$pkgver"
 	sed -i '/-Werror/d' CMakeLists.txt
+    patch -Np2 -i "${srcdir}"/0001-osp_timeout.patch
 }
 
 build() {

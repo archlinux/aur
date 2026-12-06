@@ -1,7 +1,7 @@
 pkgbase = gvm-libs
 	pkgdesc = greenbone-vulnerability-manager libraries
 	pkgver = 23.20.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/greenbone/gvm-libs
 	arch = x86_64
 	groups = greenbone-vulnerability-manager
@@ -33,8 +33,10 @@ pkgbase = gvm-libs
 	replaces = openvas-libraries
 	source = gvm-libs-23.20.1.tar.gz::https://github.com/greenbone/gvm-libs/archive/v23.20.1.tar.gz
 	source = gvm-libs-23.20.1.tar.gz.asc::https://github.com/greenbone/gvm-libs/releases/download/v23.20.1/gvm-libs-23.20.1.tar.gz.asc
+	source = 0001-osp_timeout.patch
 	validpgpkeys = 8AE4BE429B60A59B311C2E739823FAA60ED1E580
 	sha256sums = 66b8b4f0b212ae212d2992af79a5f6f9073cc41b9bb1d4330a2828ec8093acbf
 	sha256sums = SKIP
+	sha256sums = 310429ef203446e3272a516b97bcc15ba86aedd453a60ffa19136d2b491e9c5e
 
 pkgname = gvm-libs
