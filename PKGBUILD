@@ -1,7 +1,7 @@
 # Maintainer: Nolan Tran <ttrannol000@gmail.com>
 
 pkgname=crest-player-git
-pkgver=0.1.0.r83.g11ab314
+pkgver=0.1.0.r84.g37ca8e1
 pkgrel=1
 pkgdesc='Terminal music player with YouTube streaming, synchronized lyrics, and ASCII video'
 arch=('x86_64')
