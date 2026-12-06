@@ -1,6 +1,6 @@
 pkgbase = scale_tail
 	pkgdesc = System-tray control centre for the Tailscale CLI
-	pkgver = 0.7.7
+	pkgver = 0.7.8
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/scale_tail
 	arch = x86_64
@@ -17,11 +17,12 @@ pkgbase = scale_tail
 	optdepends = wl-clipboard: copy IPs and names (Wayland)
 	optdepends = xclip: copy IPs and names (X11)
 	optdepends = zenity: pick files to send with Taildrop
+	optdepends = polkit: ask once for the admin password that lets you control Tailscale
 	optdepends = uq: Tailscale tile in uQ quick settings instead of the tray
 	conflicts = uq<0.3.41
 	options = !lto
 	options = !debug
-	source = scale_tail-0.7.7.tar.gz::https://github.com/asafelobotomy/scale_tail/archive/refs/tags/v0.7.7.tar.gz
-	sha256sums = 0db77bbced90f31c2008213d373d633e5668b13aafad46a1fb617c7789dba250
+	source = scale_tail-0.7.8.tar.gz::https://github.com/asafelobotomy/scale_tail/archive/refs/tags/v0.7.8.tar.gz
+	sha256sums = 66c517c8cceac409c2e73341365cd0e0eabbdb3fe91e8bb3bdb5cb0eabb8fd7c
 
 pkgname = scale_tail
