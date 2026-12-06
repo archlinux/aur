@@ -1,7 +1,7 @@
 # Maintainer: nahdd123 <nahdd123@gmail.com>
 pkgname=ieumoffice-bin
 _name=IeumOffice
-pkgver=0.13.6
+pkgver=0.13.7
 pkgrel=1
 pkgdesc='IeumOffice - desktop office suite for DOCX/XLSX/PPTX/PDF/HWP/Markdown (prebuilt binary)'
 arch=('x86_64')
@@ -13,10 +13,10 @@ depends=('gtk3' 'nss' 'libxss' 'libnotify' 'alsa-lib' 'libxtst'
 provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}")
 options=('!strip' '!debug')
-source=("https://github.com/pblsketch/openoffice/releases/download/v0.13.6/ieumoffice-0.13.6.x86_64.rpm"
-        "https://raw.githubusercontent.com/pblsketch/openoffice/v0.13.6/LICENSE"
+source=("https://github.com/pblsketch/openoffice/releases/download/v0.13.7/ieumoffice-0.13.7.x86_64.rpm"
+        "https://raw.githubusercontent.com/pblsketch/openoffice/v0.13.7/LICENSE"
 )
-sha512sums=('aa645454d8c6cda19604693edb0dad7d6c3967c8afda3c73aed54baae6ffc77dab873c7b793a9763db5b67b4ea73e02e82fc12c5ff8592d31a172a70ad0806ca'
+sha512sums=('3f8296611783fecd3c19d68b79e0e1368778139496071873f9bfcc0d147c00059d5ae56cce432b14f4e7518ab61c8ad841810b35e5149bd8b2eb72aced5eb2cb'
             'e351f5ca50c8c31fb7c97043090d20afe7a3a1d725123f3e811236b7a83b1e7f2443ebf58e2cbd229e2b8d5a9ebc8c04c7c06bdacb8fa88973b9aaf1696e8811'
 )
 
