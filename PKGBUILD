@@ -3,7 +3,7 @@
 
 pkgname=runa-bin
 _name=runa
-pkgver=0.16.1
+pkgver=0.16.2
 pkgrel=1
 pkgdesc="A fast and lightweight terminal file manager written in Rust"
 arch=(x86_64 aarch64 ppc64le)
@@ -16,9 +16,9 @@ changelog=CHANGELOG.md
 source_x86_64=("$pkgname-$pkgver-x86_64-gnu.tar.gz::$url/releases/download/v$pkgver/runa-linux-x86_64-gnu.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64-gnu.tar.gz::$url/releases/download/v$pkgver/runa-linux-aarch64-gnu.tar.gz")
 source_ppc64le=("$pkgname-$pkgver-ppc64le-gnu.tar.gz::$url/releases/download/v$pkgver/runa-linux-ppc64le-gnu.tar.gz")
-sha256sums_x86_64=('45115026b19f88c43e0f61873ab16677b3bb20bf22b1f93ff314e14086a15e22')
-sha256sums_aarch64=('d4da3a677a3561c45f275a07f973b0cbbbabf4fd1153ed760f6a1f9ed27acc78')
-sha256sums_ppc64le=('9d2d290f443912daf5e4ab4888a3c978c255cc017096aa47851672304470e754')
+sha256sums_x86_64=('10420ffa41902116149ec0f694972edc90252568ceb5636aa32a1a39326aa6b7')
+sha256sums_aarch64=('5f796d826b685d4c6ef18eee153029427b7403ac9c2c3ba19685b79dd43a22b2')
+sha256sums_ppc64le=('6a03df6056566b6f389507f5471176b8de8ae0d52fe2d375f53dfee970830d2c')
 
 package() {
     cd "runa-linux-$CARCH-gnu"
