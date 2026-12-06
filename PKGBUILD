@@ -3,7 +3,7 @@
 # package, see wolf-ce-bin. Made from packaging/aur in the Wolf CE source by
 # tools/aur-update.sh.
 pkgname=wolf-ce
-pkgver=2.2.17
+pkgver=2.2.18
 pkgrel=1
 pkgdesc="Memory scanner, debugger and trainer for Linux, Wine, Proton and Steam games; opens Cheat Engine tables"
 arch=('x86_64')
