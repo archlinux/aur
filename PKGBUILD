@@ -2,7 +2,7 @@
 # Contributor: pumpkincheshire <me at pumpkincheshire dot com>
 
 pkgname="python-amazon.ion"
-pkgver=0.16.0
+pkgver=0.16.1
 pkgrel=1
 pkgdesc='A Python implementation of Amazon Ion'
 url='https://amzn.github.io/ion-docs/'
@@ -19,7 +19,7 @@ makedepends=(
 )
 source=("git+https://github.com/amazon-ion/ion-python.git#tag=v$pkgver"
         "git+https://github.com/amazon-ion/ion-c.git")
-b2sums=('5bab49739d6e62391aa9ff9c48a4a7689fc68d91a4086a01297f8261d90c811f64dae96c7dd149f2a6bdf2c1a6e835924dc5f3e2d801d121c906eddb253237e1'
+b2sums=('91858e56767a5e873e37ca9a250038b35257f9d765f1092b550c2101d214e7e4dbf51a359feed5c8f8b6589baf9aedf79c95d3064124cabf8f6ffd6f64981179'
         'SKIP')
 
 prepare() {
