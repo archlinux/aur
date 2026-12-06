@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=ocd-bin
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc="CLI for open-compute - self-hosted Cloudflare Workers-compatible platform"
 arch=('x86_64' 'aarch64')
@@ -11,8 +11,8 @@ provides=('ocd')
 conflicts=('ocd')
 source_x86_64=("ocd-v${pkgver}-linux-x64::https://github.com/elliothux/open-compute/releases/download/v${pkgver}/ocd-v${pkgver}-linux-x64")
 source_aarch64=("ocd-v${pkgver}-linux-arm64::https://github.com/elliothux/open-compute/releases/download/v${pkgver}/ocd-v${pkgver}-linux-arm64")
-sha256sums_x86_64=('75e85beb26a900af87f6d091e6efa620a176cf7411ba98be72be9aaa02a4e5f2')
-sha256sums_aarch64=('052a7e73656d2ba9eebdc133d2111d96e76f74f8ab024ed142e92c4462590b6c')
+sha256sums_x86_64=('bb93d39dca6c8a461b1ab594c3d5510e132af7b3eefa865d2daf753c02bb5c2a')
+sha256sums_aarch64=('ebffa3f1476a14e56b8e2e1027cf764d2fc5bf45c4132048e05439778ab6d90f')
 
 package() {
     local _bin="ocd-v${pkgver}-linux-x64"
