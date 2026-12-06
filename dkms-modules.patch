@@ -1,0 +1,20 @@
+--- a/scripts/xnulinux-boot.sh
++++ b/scripts/xnulinux-boot.sh
+@@ -82,11 +82,14 @@
+ # built-in fki of another FKI version is refused by xnu.ko's version check instead of an insmod of fki.ko that collides
+ # with the kernel's symbols. Without a Module.symvers there are no headers to build against: the start stops here.
+ FKI_BUILTIN=$(awk '$2 == "fki_version" && $3 == "vmlinux" { print 1; exit }' "$K/Module.symvers")
++DKB=${K%/build}/updates/dkms	# the modules xnulinux-dkms built for this kernel
++from_dkms() {	# $1: fki or xnu; its DKMS module copied where the start loads it from
++  [ -f "$DKB/$1.ko" ] && install -m644 "$DKB/$1.ko" "$1-ko/$1.ko"
++}
+ if [ -n "$FKI_BUILTIN" ]; then
+-  build xnu-ko
++  from_dkms xnu || build xnu-ko
+ else
+-  build fki-ko
+-  build xnu-ko "KBUILD_EXTRA_SYMBOLS=$PWD/fki-ko/Module.symvers"
++  from_dkms fki && from_dkms xnu || { build fki-ko; build xnu-ko "KBUILD_EXTRA_SYMBOLS=$PWD/fki-ko/Module.symvers"; }
+ fi
+ # XNU prints a lot (console lines, kprintf): to the ring buffer only (journalctl -k, scripts/vm-dmesg-shell.sh), not the
+ # VM console, where a CPU printing waits for the console with interrupts off. Level 2, not 1: the console takes what is
