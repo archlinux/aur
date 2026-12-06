@@ -1,6 +1,6 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=protonplus
-pkgver=0.6.9
+pkgver=0.6.10
 pkgrel=1
 pkgdesc="A modern compatibility tools manager"
 arch=('x86_64' 'aarch64')
@@ -39,7 +39,7 @@ optdepends=(
   'scopebuddy'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Vysp3r/ProtonPlus/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d259e6f5ee04d20bf2adb80a0d1207a9b5dd9b77a1f7bbf8c0042535942f6583')
+sha256sums=('cbc7ab2235d60ccc32aa17680aeb98ebba27a59519eb464b78b3237931a1be0f')
 
 build() {
   arch-meson "ProtonPlus-$pkgver" build

@@ -1,6 +1,6 @@
 pkgbase = protonplus
 	pkgdesc = A modern compatibility tools manager
-	pkgver = 0.6.9
+	pkgver = 0.6.10
 	pkgrel = 1
 	url = https://protonplus.vysp3r.com
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = protonplus
 	optdepends = proton-autogen
 	optdepends = protontricks
 	optdepends = scopebuddy
-	source = protonplus-0.6.9.tar.gz::https://github.com/Vysp3r/ProtonPlus/archive/refs/tags/v0.6.9.tar.gz
-	sha256sums = d259e6f5ee04d20bf2adb80a0d1207a9b5dd9b77a1f7bbf8c0042535942f6583
+	source = protonplus-0.6.10.tar.gz::https://github.com/Vysp3r/ProtonPlus/archive/refs/tags/v0.6.10.tar.gz
+	sha256sums = cbc7ab2235d60ccc32aa17680aeb98ebba27a59519eb464b78b3237931a1be0f
 
 pkgname = protonplus
