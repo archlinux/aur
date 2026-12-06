@@ -1,0 +1,24 @@
+pkgbase = kemoji-git
+	pkgdesc = KDE emoji data and QML components
+	pkgver = 0.2.r125.g0b6fd03
+	pkgrel = 1
+	url = https://invent.kde.org/libraries/kemoji
+	arch = x86_64
+	arch = aarch64
+	license = LGPL-2.0-or-later
+	license = LGPL-3.0-only
+	license = Unicode-3.0
+	makedepends = cmake
+	makedepends = extra-cmake-modules>=6.17
+	makedepends = git
+	makedepends = ninja
+	depends = ki18n>=6.17
+	depends = kirigami>=6.17
+	depends = qt6-base>=6.10
+	depends = qt6-declarative>=6.10
+	provides = kemoji=0.2.r125.g0b6fd03
+	conflicts = kemoji
+	source = kemoji::git+https://invent.kde.org/libraries/kemoji.git#branch=master
+	sha256sums = SKIP
+
+pkgname = kemoji-git
