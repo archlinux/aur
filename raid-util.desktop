@@ -1,8 +1,10 @@
+#!/usr/bin/env xdg-open
 [Desktop Entry]
 Name=RAID Util
 Comment=A simple and modern GUI for managing RAID.
 Exec=raid-util
 Icon=raid-util
+StartupWMClass=RAID-Util
 Terminal=false
 Type=Application
 Categories=Utility;
