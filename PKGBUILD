@@ -39,8 +39,8 @@ prepare() {
   # NGObjWeb's resources (Defaults.plist, without which sogod aborts) where NGObjWeb looks for them,
   # Libraries/Resources/NGObjWeb in the GNUstep library folders: configure installs them into
   # GNUSTEP_RESOURCES, which was that folder by default until gnustep-make 2.9.4, whose GNUstep.conf
-  # sets it to /usr/share
-  # upstream: none, still to be proposed
+  # sets it to /usr/share. The same change as upstream's proposal
+  # upstream: backport Alinto/sope#82
   # shellcheck disable=SC2016
   sed -i 's|"SOPE_NGOBJWEB=\\${GNUSTEP_RESOURCES}/NGObjWeb"|"SOPE_NGOBJWEB=\\${GNUSTEP_LIBRARY}/Libraries/Resources/NGObjWeb"|' \
     configure
