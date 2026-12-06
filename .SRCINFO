@@ -1,6 +1,6 @@
 pkgbase = fabaria
 	pkgdesc = Gestionale aziendale.
-	pkgver = 3.0.1
+	pkgver = 3.0.2
 	pkgrel = 1
 	url = https://codelinsoft.it/fabariagest/
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = fabaria
 	depends = zlib
 	depends = nspr
 	depends = lsb-release
-	source = https://github.com/kratos83/FabariaGest/archive/refs/tags/v3.0.1.zip
+	source = https://github.com/kratos83/FabariaGest/archive/refs/tags/v3.0.2.zip
 	md5sums = SKIP
 
 pkgname = fabaria
