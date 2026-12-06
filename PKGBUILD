@@ -1,5 +1,5 @@
 pkgname=dsd-neo
-pkgver=2.14.0
+pkgver=2.14.1
 pkgrel=1
 pkgdesc="Modular C/C++ digital voice decoder with SDR support and trunking. Supports DMR, P25 Phase 1/2, NXDN, D-STAR, YSF, M17, dPMR, X2-TDMA, EDACS/ProVoice and TETRA."
 arch=('x86_64' 'aarch64')
@@ -27,7 +27,7 @@ makedepends=(
 )
 conflicts=('dsd-neo-git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e8faefd226f17d506648732c5d3d31d1094f75eee3bdab38a8c8fdf81b30c69e')
+sha256sums=('e7b225a0d2e9bc88d507493051b1c0d2fac5bc33ea0e5b9f3d341bc3c8273db7')
 
 # BEGIN pinned PFFFT (tools/update_aur_pffft.py)
 _pffft_sha=fd97fd6368c3fbf392b27671140aee0c95d9f587
