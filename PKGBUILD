@@ -1,7 +1,7 @@
 # Maintainer: Eli Fereira <eli@fereira.net>
 
 pkgname=colibri-social
-pkgver=0.7.6
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="Call, chat, and hang out on a platform built for you!"
 url="https://github.com/colibri-social/colibri.social"
@@ -41,7 +41,7 @@ makedepends=(
 source=(
   "${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
 )
-sha256sums=('691e87aba21cb4e8e37a70ca11b33c611ef25faa49933953e6e90d3d5f62b24a')
+sha256sums=('c6884f24ad0bb76108fa5385774646c567c2bd39d66f69591a281b3d0432a036')
 
 _srcdir="colibri.social-${pkgver}"
 
