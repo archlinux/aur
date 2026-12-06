@@ -2,7 +2,7 @@
 # Maintainer: coolapso <c4s@coolapso.sh>
 
 pkgname='notekpr-desktop-bin'
-pkgver=1.2.0
+pkgver=1.3.0
 pkgrel=1
 pkgdesc='notekpr, the desktop app for end-to-end encrypted Markdown notes'
 url='https://notekpr.md'
@@ -13,10 +13,10 @@ conflicts=('notekpr-desktop')
 depends=('glibc' 'webkit2gtk-4.1' 'libayatana-appindicator' 'xdg-utils')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/coolapso/notekpr/releases/download/v${pkgver}/notekpr-desktop_linux_arm64.tar.gz")
-sha256sums_aarch64=('73ec3c07235d09167a54a3468d18828285f2d59ba93e1089a5d918f7755176b2')
+sha256sums_aarch64=('2398bc9229c7d9941851b10cf17d274ea6520f156d7e7fa94e563f9e349f1897')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/coolapso/notekpr/releases/download/v${pkgver}/notekpr-desktop_linux_amd64.tar.gz")
-sha256sums_x86_64=('ba2068bc129504e821d55fe3f116bb14048c4763e377ed6b01ff0d70abf061e6')
+sha256sums_x86_64=('b3d0ca46eb27fdb6df107ae212f2dddb584631cdb32c0ccf65074beef355bce3')
 
 package() {
   install -Dm755 notekpr-desktop "$pkgdir/usr/bin/notekpr-desktop"
