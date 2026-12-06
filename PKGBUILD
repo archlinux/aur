@@ -1,8 +1,8 @@
 # Maintainer: Okabe Zero-Link <okabezerolink@gmail.org>
 
 pkgname=emuera-tty
-pkgver=0.1.1
-pkgrel=2
+pkgver=0.1.2
+pkgrel=1
 pkgdesc='An Emuera (ERB engine) reimplementation in Rust for terminals'
 url='https://github.com/astartes-gaming/emuera-tty'
 license=(MIT)
@@ -13,7 +13,7 @@ conflicts=(emuera-tty-git)
 optdepends=('kitty: recommended terminal'
             'translate-shell: in-terminal MTL support')
 source=(${pkgname}-${pkgver}.zip::"${url}/archive/refs/tags/v${pkgver}.zip")
-b2sums=('1a33fb2bc7670ff04bc60c8ce65bf31af83e6f09972fdcd324ce15852ebf870218d710670d8f3a98df0fc007cdb180aa96d80c35eb02fa40156e6f4d36f87325')
+b2sums=('78cfd09d38b44e58a428557b809eb971171b38b90f27babbb8f2188c672f62833d8cd65684a3f3be1cbf641ddd63f7eafbc0759d98d887d83ce29ec35b4c76fe')
 
 prepare() {
     cd $srcdir/$pkgname-$pkgver
