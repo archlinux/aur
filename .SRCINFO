@@ -1,6 +1,6 @@
 pkgbase = aurelia-bin
 	pkgdesc = A fast, lightweight, command-line Steam launcher and library manager written in Rust
-	pkgver = 0.5.5
+	pkgver = 0.5.6
 	pkgrel = 1
 	url = https://github.com/Drackrath/Aurelia
 	install = aurelia.install
@@ -22,13 +22,13 @@ pkgbase = aurelia-bin
 	provides = aurelia
 	conflicts = aurelia
 	options = !strip
-	source = README-0.5.5.md::https://raw.githubusercontent.com/Drackrath/Aurelia/v0.5.5/README.md
-	source = LICENSE-0.5.5::https://raw.githubusercontent.com/Drackrath/Aurelia/v0.5.5/LICENSE
+	source = README-0.5.6.md::https://raw.githubusercontent.com/Drackrath/Aurelia/v0.5.6/README.md
+	source = LICENSE-0.5.6::https://raw.githubusercontent.com/Drackrath/Aurelia/v0.5.6/LICENSE
 	sha256sums = d669f21cc2c99aabdb2461297a79ff19b0b555107e82842065a240845d5f40b8
 	sha256sums = f2be9195b5ecdd8f2b71db80d4794361f90a2bdb91894f3c811f025c6578db5b
-	source_x86_64 = aurelia-x86_64-0.5.5::https://github.com/Drackrath/Aurelia/releases/download/v0.5.5/aurelia_linux_x86_64
-	sha256sums_x86_64 = b345cd1e18f978ca4bb09a02b083d66e4713f3910858a116999910f80ca57b62
-	source_aarch64 = aurelia-aarch64-0.5.5::https://github.com/Drackrath/Aurelia/releases/download/v0.5.5/aurelia_linux_arm64
-	sha256sums_aarch64 = 912a29fe7189d490b43a3e7bc595d0bdad91bf455569be35087824a0d9cdf7c1
+	source_x86_64 = aurelia-x86_64-0.5.6::https://github.com/Drackrath/Aurelia/releases/download/v0.5.6/aurelia_linux_x86_64
+	sha256sums_x86_64 = e414a88b17ffa9d94db01e07e268dce9155f18048085b1ab702d269d761b6da2
+	source_aarch64 = aurelia-aarch64-0.5.6::https://github.com/Drackrath/Aurelia/releases/download/v0.5.6/aurelia_linux_arm64
+	sha256sums_aarch64 = 0d9e7f1cd4e953dc3ed152373badef52182288a696d4ba0a80f76b3c8477a186
 
 pkgname = aurelia-bin
