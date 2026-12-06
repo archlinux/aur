@@ -1,6 +1,6 @@
 pkgbase = redress-bin
 	pkgdesc = A tool for analyzing stripped Go binaries
-	pkgver = 1.2.103
+	pkgver = 1.2.104
 	pkgrel = 1
 	url = https://github.com/goretk/redress
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = redress-bin
 	depends = glibc
 	provides = redress
 	conflicts = redress
-	source_x86_64 = redress-x86_64-1.2.103.tar.gz::https://github.com/goretk/redress/releases/download/v1.2.103/redress-v1.2.103-linux-amd64.tar.gz
-	sha256sums_x86_64 = c4d901ceeb3a2ff2cb1281dea83d364addf961617c96639e75f60fae069db0f1
+	source_x86_64 = redress-x86_64-1.2.104.tar.gz::https://github.com/goretk/redress/releases/download/v1.2.104/redress-v1.2.104-linux-amd64.tar.gz
+	sha256sums_x86_64 = 8544140e01a2a7756a79894854437a85abff32a9b3a4576038b542fe0195327b
 
 pkgname = redress-bin
