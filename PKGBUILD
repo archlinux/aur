@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=screen-relay
-pkgver=0.1.6
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Stream a desktop to a browser, and drive it from a CLI, an HTTP API, or a Node SDK"
 arch=('x86_64')
@@ -28,7 +28,7 @@ optdepends=('xprop: inspect the desktop windows a session starts'
             'xorg-xwayland: X11 applications inside a Wayland session'
             'foot: Wayland terminal')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/vercel-labs/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('a8d25a4aa19b10e2eca16d99d0e8540b74d5f1a0200a1eb47a06422caa859c41')
+sha256sums=('167b377f4f2c33921b70633c58bbc020e8170603e2d35c02ffde581e8b1d144b')
 
 # Releases come only as source: there are no binary assets to package.
 latestver() {
