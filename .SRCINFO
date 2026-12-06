@@ -1,0 +1,14 @@
+pkgbase = mucad
+	pkgdesc = A declarative CAD programming language for everybody
+	pkgver = 0.7.0
+	pkgrel = 1
+	url = https://mucad.org
+	arch = x86_64
+	license = AGPL-3.0-or-later
+	license = MIT
+	makedepends = cargo
+	depends = wayland
+	source = mucad-0.7.0.tar.gz::https://codeberg.org/mucad/mucad/archive/v0.7.0.tar.gz
+	sha256sums = 1b8300f027dac426c9a68954fcadffef7ec755b0ee89ed71ceb5f1234b38f7f9
+
+pkgname = mucad
