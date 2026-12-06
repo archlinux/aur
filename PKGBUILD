@@ -8,10 +8,10 @@ pkgname=plasmazones
 # pkgver/pkgrel are placeholders; CI rewrites them against the release tag
 # before publishing. See packaging/arch/update-aur.sh.
 pkgver=3.5.5
-pkgrel=4
+pkgrel=5
 pkgdesc='Window snapping, tiling and scrolling for KDE Plasma'
 arch=('x86_64')
-url='https://github.com/phosphor-works/PlasmaZones'
+url='https://github.com/fuddlesworth/PlasmaZones'
 license=('GPL-3.0-or-later' 'LGPL-2.1-or-later')
 
 # KWin: minimum version, NOT an exact pin. The kwin-effect plugin's IID embeds
