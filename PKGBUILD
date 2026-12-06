@@ -15,8 +15,6 @@ depends=(
     'glibc'
     'hicolor-icon-theme'
     'python'
-    'opus'
-    'libpulse'
     'alsa-utils'
     'pipewire'
     'rtkit'
