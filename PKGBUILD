@@ -1,5 +1,5 @@
 pkgname=sdroxide-soapysdr
-pkgver=1.8.0
+pkgver=1.8.1
 pkgrel=1
 pkgdesc="Powerful SDR transceiver with a native GUI, browser web UI and built in digi modes like FT8, SSTV, THOR (SoapySDR-enabled version)"
 arch=('x86_64' 'aarch64')
@@ -78,7 +78,7 @@ source=("sdroxide-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "xng-$_xng_commit.tar.gz::https://github.com/airframesio/xng/archive/$_xng_commit.tar.gz"
         "mercury-$_mercury_commit.tar.gz::https://github.com/Rhizomatica/mercury/archive/$_mercury_commit.tar.gz"
         "data2g-$_data2g_commit.tar.gz::https://github.com/arodland/Data2G/archive/$_data2g_commit.tar.gz")
-sha256sums=('434ad3508a8129b0ff8ff6a25127ef7568bd0f057db3059b9bc52e27b075dae0'
+sha256sums=('99a1a28f06e4ba766b72809c82fa2b1b3f842952914929f4787708012a08d3f0'
             'eaba2ecbe61dc48748bc62f08b2eb623bccd5b21b8228bf42dedc0e232edf7cd'
             '6e164f38216f46f1d08494c2adeaa7c72d7f3d5456e0b8c5ae424159d7051753'
             '98725cefc915771f00ffd0286901c865e7d3fd0e5ff6b98d004d6f48904776f9'
