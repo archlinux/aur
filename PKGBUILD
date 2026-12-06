@@ -3,7 +3,7 @@
 pkgname=mitos-editor-bin
 _pkgname=mitos
 _debrev=1
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='A fast and minimal modal text editor'
 arch=('x86_64')
@@ -12,7 +12,7 @@ license=('MPL-2.0')
 depends=('gcc-libs' 'glibc')
 options=(!strip !debug)
 source=("$url/releases/download/v$pkgver/${_pkgname}_${pkgver}-${_debrev}_amd64.deb")
-sha256sums=('d98271e9337627b479a5158bebdca646894dedb5709f64fc31f266d86e3713a6')
+sha256sums=('3c575d43297cbc39a19cad8057f0f57768699946bffdd396259692c8badc3614')
 
 build() {
   mkdir -p "$srcdir/deb/data"
