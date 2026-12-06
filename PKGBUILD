@@ -5,7 +5,7 @@
 
 pkgname=artcraft-photocraft-bin
 _pkgname=photocraft
-pkgver=0.23.1
+pkgver=0.24.0
 pkgrel=1
 pkgdesc='Layer-based image and photo editor (prebuilt binaries)'
 arch=('x86_64' 'aarch64')
@@ -32,15 +32,15 @@ source=("$_pkgname-$pkgver-NOTICE.txt::https://raw.githubusercontent.com/storyto
 _x86_64_arch=x86_64
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-$_x86_64_arch.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-aarch64.tar.gz")
-sha256sums=('9225763160f7908a97bb4e67e38494e4932cf8bafec18fac6345506825d713ee'
+sha256sums=('1c7f55355e7d821f9ae1071639d6d58f57480d65128715d409f0da79acff6d64'
             'f0a582a0645a2ec9c979ac2619e9503315483a33f1bb39b56fe5b55632b0ca79'
             'a5cf25f3f3c2fe2c6d294db04f1bfea7259ac21e8edde5c7fabaa4c379e94795'
             'e2a852424fe4ee684225a6a8a34c73f8944f11ad825b7fc3a58ddcee617ed23d'
             '262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a'
             'a76abf002c49097d146e86740a3105a5d00450b1592e820a1109a8c5680cd697'
             'b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57')
-sha256sums_x86_64=('4383aef67a07cc370ad250a6ed60015205d3e6c463faf3ff4b0f67b8178ccfc8')
-sha256sums_aarch64=('fcc81c38ae62c72fa9f4fd1ec3d18396493ba261662792d6995cc35905ce71d2')
+sha256sums_x86_64=('ca8cf834bd4092bbbe95eaaf163cf837d26aebc82a9a86d52997bce0f463babf')
+sha256sums_aarch64=('169a6e16def2a540b28a20492ce09a43417b04fa9dbc591e9e5d7f817fdd56c9')
 
 package() {
   cd "$srcdir/$_pkgname-$pkgver-linux-$CARCH"
