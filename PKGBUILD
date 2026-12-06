@@ -3,7 +3,7 @@
 _pkgbase=jan
 pkgname=${_pkgbase}-git
 pkgver=0.8.7.r22.gdf5038b
-pkgrel=1
+pkgrel=2
 pkgdesc="An open source alternative to ChatGPT that runs 100% offline on your computer"
 url="https://jan.ai/"
 arch=('x86_64')
@@ -62,6 +62,9 @@ prepare() {
 	nvm install 20
 	_ensure_corepack_yarn
 	[ -f package.json ] && sed -i '/"build:tauri:linux"/ s/\.\/[^ ]*\.sh//g; /"build:tauri:linux"/ s/&& "/--bundles deb"/g' package.json
+
+	# Cargo 1.100+ nests build script output one level deeper (build/<pkg>/<hash>/out)
+	sed -i 's|find "$TARGET_DIR/build" -maxdepth 3|find "$TARGET_DIR/build" -maxdepth 4|' src-tauri/build-utils/stage-engine.sh
 }
 
 build() {
