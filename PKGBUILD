@@ -28,7 +28,7 @@ _pkgname=enteauth
 _app_id=io.ente.auth
 pkgname=ente-auth-git
 pkgver=4.4.28.beta.r29.gbfdc3fb
-pkgrel=3
+pkgrel=4
 pkgdesc="Ente two-factor authenticator."
 arch=('x86_64')
 url="https://github.com/ente/ente/tree/main/auth"
@@ -67,11 +67,19 @@ set_env(){
 set_lto(){
   # libente_auth_frb.so: undefined symbol: ring_core_0_17_14__LIMB_is_zero
   # Add -ffat-lto-objects flag to LTOFLAGS to prevent undefined symbol.
-  if [ -n "$LTOFLAGS" ]; then
-    LTOFLAGS="$LTOFLAGS -fuse-linker-plugin -ffat-lto-objects"
-  else
-    LTOFLAGS="-ffat-lto-objects"
-  fi
+  : "${CC:=$(command -v gcc || command -v clang)}"
+  case "$CC" in
+    *gcc*)
+        LTOFLAGS="$LTOFLAGS -fuse-linker-plugin -ffat-lto-objects"
+        export LTOFLAGS
+		;;
+	*clang*)
+        LTOFLAGS="$LTOFLAGS -ffat-lto-objects"
+        export LTOFLAGS
+		;;
+  esac
+  echo "CC:" $CC
+  echo "LTOFLAGS:" $LTOFLAGS
   export LTOFLAGS
 }
 
