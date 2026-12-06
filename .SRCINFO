@@ -1,6 +1,6 @@
 pkgbase = zig-analyzer-bin
 	pkgdesc = Zig language server with compiler diagnostics and comptime-aware analysis
-	pkgver = 0.5.3
+	pkgver = 0.5.4
 	pkgrel = 1
 	url = https://github.com/jinzhongjia/zig-analyzer
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = zig-analyzer-bin
 	conflicts = zig-analyzer
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/jinzhongjia/zig-analyzer/releases/download/v0.5.3/zig-analyzer-v0.5.3-x86_64-linux-ReleaseSafe.tar.gz
-	sha256sums_x86_64 = c99e6235c0ced6c3e69dcf77a3899499c9605b63a36dfa87c10420743ca66f4e
-	source_aarch64 = https://github.com/jinzhongjia/zig-analyzer/releases/download/v0.5.3/zig-analyzer-v0.5.3-aarch64-linux-ReleaseSafe.tar.gz
-	sha256sums_aarch64 = bbf41b8b43db4952c00394c4e9bbab4e3a2b2955a5747d0d4c49cf90aacbc71b
+	source_x86_64 = https://github.com/jinzhongjia/zig-analyzer/releases/download/v0.5.4/zig-analyzer-v0.5.4-x86_64-linux-ReleaseSafe.tar.gz
+	sha256sums_x86_64 = aeccba122fa93bc0ac303b0f751770398b4e3ab4438d854b0b2c9c346c4ddd8e
+	source_aarch64 = https://github.com/jinzhongjia/zig-analyzer/releases/download/v0.5.4/zig-analyzer-v0.5.4-aarch64-linux-ReleaseSafe.tar.gz
+	sha256sums_aarch64 = 680eca3bea13db4ce1902fd0971a275a2570637e083355d04142cf041f7e5641
 
 pkgname = zig-analyzer-bin
