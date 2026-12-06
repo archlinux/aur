@@ -1,6 +1,6 @@
 pkgbase = neovide-nightly-bin
 	pkgdesc = No Nonsense Neovim Client in Rust (nightly build)
-	pkgver = nightly.r2.gee4fbb2
+	pkgver = nightly.r1.gd0d004f
 	pkgrel = 1
 	url = https://github.com/neovide/neovide
 	arch = x86_64
@@ -13,12 +13,12 @@ pkgbase = neovide-nightly-bin
 	provides = neovide
 	conflicts = neovide
 	options = !strip
-	source = neovide-linux-x86_64-nightly.r2.gee4fbb2.tar.gz::https://github.com/neovide/neovide/releases/download/nightly/neovide-linux-x86_64.tar.gz
+	source = neovide-linux-x86_64-nightly.r1.gd0d004f.tar.gz::https://github.com/neovide/neovide/releases/download/nightly/neovide-linux-x86_64.tar.gz
 	source = neovide.desktop::https://raw.githubusercontent.com/neovide/neovide/nightly/assets/neovide.desktop
 	source = neovide.svg::https://raw.githubusercontent.com/neovide/neovide/nightly/assets/neovide.svg
 	source = LICENSE::https://raw.githubusercontent.com/neovide/neovide/nightly/LICENSE
-	sha256sums = 2c8baf5ee2cd4c119bb8d3e4b5d86b044304ee37c4eb7d6f39e862bc055e20b4
-	sha256sums = 028fe24eee4a367dfba9cb223725055da327b1c261325cc33049192ca0fdd2f8
+	sha256sums = 732d11ac9b904a34e2afe1edd4ec80841efa507e93d532193f0529b2aa7c1c48
+	sha256sums = 3ad74ae32262085d23541da75ead667878a9f0595ebda342e4ceb13029f80504
 	sha256sums = a6870391ded090cc5f24f0cb40a8ffa67930faf109a419753ec25ac0a03177a9
 	sha256sums = 60c7b5e1d0b3daee2f2a504d622e47ca37f45e61bb2538a2a10e1c5555da1dd7
 

@@ -1,6 +1,6 @@
 # Maintainer: Kritiqual
 pkgname=neovide-nightly-bin
-pkgver=nightly.r2.gee4fbb2
+pkgver=nightly.r1.gd0d004f
 pkgrel=1
 pkgdesc='No Nonsense Neovim Client in Rust (nightly build)'
 arch=('x86_64')
@@ -30,8 +30,8 @@ source=(
 )
 
 sha256sums=(
-    '2c8baf5ee2cd4c119bb8d3e4b5d86b044304ee37c4eb7d6f39e862bc055e20b4'
-    '028fe24eee4a367dfba9cb223725055da327b1c261325cc33049192ca0fdd2f8'
+    '732d11ac9b904a34e2afe1edd4ec80841efa507e93d532193f0529b2aa7c1c48'
+    '3ad74ae32262085d23541da75ead667878a9f0595ebda342e4ceb13029f80504'
     'a6870391ded090cc5f24f0cb40a8ffa67930faf109a419753ec25ac0a03177a9'
     '60c7b5e1d0b3daee2f2a504d622e47ca37f45e61bb2538a2a10e1c5555da1dd7'
 )
