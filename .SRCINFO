@@ -1,10 +1,12 @@
 pkgbase = savedesktop
 	pkgdesc = Saves your Linux desktop environment configuration
-	pkgver = 4.1
-	pkgrel = 2
+	pkgver = 4.2
+	pkgrel = 1
 	url = https://vikdevelop.github.io/SaveDesktop
 	arch = any
 	license = GPL-3.0-or-later
+	checkdepends = appstream
+	checkdepends = desktop-file-utils
 	makedepends = git
 	makedepends = meson
 	depends = 7zip
@@ -15,9 +17,11 @@ pkgbase = savedesktop
 	depends = hicolor-icon-theme
 	depends = libadwaita
 	depends = libnotify
+	depends = libportal
+	depends = libportal-gtk4
 	depends = python-gobject
 	depends = xdg-utils
-	source = git+https://github.com/vikdevelop/SaveDesktop.git#tag=4.1
-	sha256sums = 170d99820a0a9990a96c810ac630daaaf4486c7ddb410f1515004fd11a192723
+	source = git+https://github.com/vikdevelop/SaveDesktop.git#tag=4.2
+	sha256sums = 5445e4319f4fd6377a3323ac3d706a146530dadf776a266ead894961d57eb763
 
 pkgname = savedesktop

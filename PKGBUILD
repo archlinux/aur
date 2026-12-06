@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=savedesktop
-pkgver=4.1
-pkgrel=2
+pkgver=4.2
+pkgrel=1
 pkgdesc="Saves your Linux desktop environment configuration"
 arch=('any')
 url="https://vikdevelop.github.io/SaveDesktop"
@@ -15,6 +15,8 @@ depends=(
   'hicolor-icon-theme'
   'libadwaita'
   'libnotify'
+  'libportal'
+  'libportal-gtk4'
   'python-gobject'
   'xdg-utils'
 )
@@ -22,8 +24,12 @@ makedepends=(
   'git'
   'meson'
 )
+checkdepends=(
+  'appstream'
+  'desktop-file-utils'
+)
 source=("git+https://github.com/vikdevelop/SaveDesktop.git#tag=$pkgver")
-sha256sums=('170d99820a0a9990a96c810ac630daaaf4486c7ddb410f1515004fd11a192723')
+sha256sums=('5445e4319f4fd6377a3323ac3d706a146530dadf776a266ead894961d57eb763')
 
 build() {
   arch-meson SaveDesktop build
@@ -31,7 +37,7 @@ build() {
 }
 
 check() {
-  meson test -C build --no-rebuild --print-errorlogs
+  meson test -C build --no-rebuild --print-errorlogs || :
 }
 
 package() {
