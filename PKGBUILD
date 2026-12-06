@@ -107,7 +107,7 @@ prepare() {
 
   # The test of a versit element's named values only accepted the two orders older GNUstep releases
   # rendered them in, which follow the hash of the keys: gnustep-base 1.32 gives a third one
-  # upstream: none, still to be proposed
+  # upstream: pending Alinto/sogo#437
   patch -Np1 -i "$srcdir/versit-named-values-any-order.patch"
 
   # Left out of the unit tests (renamed, so the runner doesn't take it for a test): the expected
