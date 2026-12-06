@@ -2,7 +2,8 @@
 # Contributor: Roald Clark <roaldclark@gmail.com>
 
 pkgname=krita-ai-diffusion
-pkgver=1.53.0.r6.gdda58d1
+pkgver=1.54.0pre
+_tag=v1.54.0-pre
 pkgrel=1
 pkgdesc="Streamlined interface for generating images with AI in Krita. Inpaint and outpaint with optional text prompt, no tweaking required"
 arch=('any')
@@ -22,11 +23,8 @@ checkdepends=(
     'openssl'
 )
 install=krita-ai-diffusion.install
-_commit=dda58d1c63e361207ccec085efbc34dbd32f1654
-source=("${pkgname}::git+${url}.git#commit=${_commit}"
-        "fix-it-json-syntax.patch")
-sha256sums=('cc8354e0d0e19a417950e6825bb9974fe9cb3dc34c5206c0f4dcec12c3781025'
-            '55fdda2a4349e4a271cf7dc5bd5d2171d6a1c18ab19bad58f0d033e0a8cf51ef')
+source=("${pkgname}::git+${url}.git#tag=${_tag}")
+sha256sums=('4bd11be2d2634ccbd917f3274b9e61d43e78a26c1fc37c200050211e0df791ad')
 
 # If `git lfs install` was run before, `makepkg` may error
 # Set this env var to resolve
@@ -34,9 +32,8 @@ export GIT_LFS_SKIP_SMUDGE=1
 
 prepare() {
     # The plugin itself will run inside Krita's embedded Python,
-    # and only has access to the Python standard library and Qt5
+    # and only has access to the Python standard library and Qt
     cd "${srcdir}/${pkgname}"
-    patch -Np1 -i ../fix-it-json-syntax.patch
     git submodule update --init --recursive
     git lfs install --local
     git remote add network-origin "${url}.git"
