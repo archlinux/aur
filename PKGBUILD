@@ -9,7 +9,7 @@ pkgname=proxybridge
 # shellcheck disable=SC2034
 pkgdesc="Proxifier Alternative to redirect any TCP and UDP traffic to HTTP/Socks5 proxy (Unofficial PKGBUILD)"
 # shellcheck disable=SC2034
-pkgver=4.1.0
+pkgver=4.2.0
 # shellcheck disable=SC2034
 pkgrel=1
 # shellcheck disable=SC2034
@@ -29,11 +29,10 @@ license=('MIT')
 url="https://github.com/InterceptSuite/ProxyBridge"
 # shellcheck disable=SC2034
 backup=('etc/proxybridge')
-
 # shellcheck disable=SC2034
 source=("${url}/archive/v${pkgver}_Linux.zip")
 # shellcheck disable=SC2034
-sha256sums=('90e7e08af44ba96c1a1f5ea938c3ff3e84fef0daec5b44d205ed2ff3b67beffc')
+sha256sums=('bb0dd29102b9112e702a23a74c10ceceec79bbfd7f7d7cc956297ff73fb549fa')
 
 prepare() {
   # shellcheck disable=SC2154

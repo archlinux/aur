@@ -1,6 +1,6 @@
 pkgbase = proxybridge
 	pkgdesc = Proxifier Alternative to redirect any TCP and UDP traffic to HTTP/Socks5 proxy (Unofficial PKGBUILD)
-	pkgver = 4.1.0
+	pkgver = 4.2.0
 	pkgrel = 1
 	url = https://github.com/InterceptSuite/ProxyBridge
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = proxybridge
 	provides = proxybridge
 	conflicts = proxybridge
 	backup = etc/proxybridge
-	source = https://github.com/InterceptSuite/ProxyBridge/archive/v4.1.0_Linux.zip
-	sha256sums = 90e7e08af44ba96c1a1f5ea938c3ff3e84fef0daec5b44d205ed2ff3b67beffc
+	source = https://github.com/InterceptSuite/ProxyBridge/archive/v4.2.0_Linux.zip
+	sha256sums = bb0dd29102b9112e702a23a74c10ceceec79bbfd7f7d7cc956297ff73fb549fa
 
 pkgname = proxybridge
