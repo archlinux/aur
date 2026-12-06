@@ -1,5 +1,5 @@
 pkgname=ufatfs
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Unix overlay file system for VFAT/exFAT"
 arch=('x86_64')
@@ -8,7 +8,7 @@ license=('ISC')
 depends=('fuse3')
 makedepends=('texinfo')
 source=("${url}/tarball/version-${pkgver}/ufatfs-${pkgver}.tar.gz")
-b2sums=('e4fd0c14b8cafeb521c0bde2be579263c6305f21fb170cfc6da9e7c095a6e376c5c818b4118a6b0d29fd8322ec4469de52d2587ac3ae1dbbe0201f0f3381b6f9')
+b2sums=('a67a35fb8e146dc8806740ca253e2254bfc1e23f9460859ea9acc56bf7d0ed613b9734f8793223d26b8107f597ab1e583b0cfedf7745e4df35f77ae17ce5957a')
 
 build() {
 	cd "$pkgname-$pkgver"
