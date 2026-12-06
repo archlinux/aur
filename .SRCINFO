@@ -1,0 +1,18 @@
+pkgbase = scalino-bin
+	pkgdesc = Scala 3 toolchain that compiles straight to native binaries -- no JVM at any step
+	pkgver = 0.0.37
+	pkgrel = 1
+	url = https://github.com/lolgab/scalino
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	depends = clang
+	optdepends = nodejs: run Scala.js programs (`scalino run --js`)
+	provides = scalino
+	conflicts = scalino
+	source_x86_64 = https://github.com/lolgab/scalino/releases/download/v0.0.37/scalino-v0.0.37-linux-x86_64.tar.gz
+	sha256sums_x86_64 = dd8eb8ead6b00135dae5351c7793e59a7a850f466bce981e1077da8262575815
+	source_aarch64 = https://github.com/lolgab/scalino/releases/download/v0.0.37/scalino-v0.0.37-linux-arm64.tar.gz
+	sha256sums_aarch64 = a71b1bfe101dbb5b721bc15af62883c869e45143a87f97f19077be253590779e
+
+pkgname = scalino-bin
