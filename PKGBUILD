@@ -2,7 +2,7 @@
 # Source of truth for the AUR package; CI copies this folder into the AUR repo on every release.
 
 pkgname=monarch-panel
-pkgver=4.3.0
+pkgver=4.3.1
 pkgrel=1
 pkgdesc="Monarch panel: control panel for Monarch KVM hosts and any Linux server (formerly ControlCenter)"
 arch=('any')
