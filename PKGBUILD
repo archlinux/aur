@@ -1,13 +1,14 @@
 # Maintainer: Michał Walenciak <michalwalenciak@gmail.com>
 # Contributor: monsoon <monsoon235@users.noreply.aur.archlinux.org>
 
-pkgname=strata-rocm
-pkgver=0.2.23
+pkgname=strata-engine-rocm
+pkgver=0.1.75.0
 pkgrel=1
 pkgdesc='Strata inference engine for AMD GPUs using ROCm/HIP'
 arch=('x86_64')
 url='https://github.com/Niko1221/Strata'
 license=('MIT')
+_strata_tag=0.2.28
 depends=(
   'gcc-libs'
   'glibc'
@@ -18,20 +19,22 @@ depends=(
 makedepends=(
   'cmake'
   'ninja'
+  'python'
   'rocminfo'
   'rocm-llvm'
 )
-provides=('strata')
-conflicts=('strata')
-options=('!debug' '!lto')
-source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('ac6d3a0324f7666d41542cf68605cec571bc7220e8be8038588189751425de04')
+provides=('strata-engine')
+conflicts=('strata-rocm')
+replaces=('strata-rocm')
+options=('!debug' '!lto' '!strip')
+source=("${pkgname}-${_strata_tag}.tar.gz::${url}/archive/refs/tags/v${_strata_tag}.tar.gz")
+sha256sums=('5719b253d42a4deaf642eb0633f4a75a3f8ac929b90d622223eb1a5ced7038cd')
 
 build() {
   local archs="${STRATA_HIP_ARCHS:-}"
 
   if [[ -z $archs ]]; then
-    local supported=' gfx1010 gfx1011 gfx1012 gfx1030 gfx1031 gfx1032 gfx1034 gfx1100 gfx1101 gfx1102 gfx1152 gfx1153 gfx1170 gfx1171 gfx1172 gfx1200 gfx1201 gfx1250 '
+    local supported=' gfx1010 gfx1011 gfx1012 gfx1030 gfx1031 gfx1032 gfx1034 gfx1100 gfx1101 gfx1102 gfx1103 gfx1150 gfx1151 gfx1152 gfx1153 gfx1170 gfx1171 gfx1172 gfx1200 gfx1201 gfx1250 '
     local -a detected compatible ignored
     local arch
 
@@ -65,7 +68,7 @@ build() {
   fi
   archs="${archs//,/;}"
 
-  cmake -S "Strata-${pkgver}/engine" -B build -G Ninja \
+  cmake -S "Strata-${_strata_tag}/engine" -B build -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_HIP_ARCHITECTURES="$archs" \
     -DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++ \
@@ -78,11 +81,72 @@ build() {
     -DSTRATA_ENABLE_HIP=ON
 
   cmake --build build --target strata strata-device
+  printf '%s\n' "$archs" > build/STRATA_HIP_ARCHITECTURES
 }
 
 package() {
-  install -Dm755 build/strata "$pkgdir/usr/bin/strata"
-  install -Dm755 build/strata-device "$pkgdir/usr/bin/strata-device"
-  install -Dm644 "Strata-${pkgver}/LICENSE" \
+  local component_dir="$pkgdir/usr/lib/strata/components/engine/${pkgver}-linux-x86_64-hip"
+  local archs
+
+  archs=$(<build/STRATA_HIP_ARCHITECTURES)
+  install -Dm755 build/strata "$component_dir/strata"
+  install -Dm755 build/strata-device "$component_dir/strata-device"
+
+  # The manifest must hash the final files; makepkg must not strip them again.
+  strip --strip-unneeded "$component_dir/strata" "$component_dir/strata-device"
+
+  python - "$component_dir" "$pkgver" "$archs" "v${_strata_tag}-arch${pkgrel}-rocm" <<'PY'
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+component_dir = Path(sys.argv[1])
+version = sys.argv[2]
+archs = [arch for arch in sys.argv[3].replace(",", ";").split(";") if arch]
+build_id = sys.argv[4]
+files = []
+
+for name in ("strata", "strata-device"):
+    path = component_dir / name
+    files.append({
+        "path": name,
+        "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "bytes": path.stat().st_size,
+    })
+
+manifest = {
+    "schema_version": 2,
+    "id": "strata-engine",
+    "name": "strata-engine",
+    "version": version,
+    "platform": "linux-x86_64",
+    "backend": "hip",
+    "archs": archs,
+    "min_driver": {},
+    "build_id": build_id,
+    "entrypoint": "strata",
+    "files": files,
+    "notes": "Arch Linux system ROCm build; text-only engine",
+    "signature": None,
+}
+(component_dir / "engine-component.json").write_text(
+    json.dumps(manifest, indent=2, sort_keys=True) + "\n",
+    encoding="utf-8",
+)
+PY
+
+  PYTHONPATH="$srcdir/Strata-${_strata_tag}/terminal" \
+    python - "$component_dir" <<'PY'
+import sys
+from pathlib import Path
+
+from strata_control import engine_component
+
+component = engine_component.read_manifest_any(Path(sys.argv[1]))
+engine_component.verify(component, full=True)
+PY
+
+  install -Dm644 "Strata-${_strata_tag}/LICENSE" \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
