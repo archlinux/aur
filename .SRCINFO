@@ -1,6 +1,6 @@
 pkgbase = goatty-bin
 	pkgdesc = GPU-rendered terminal with persistent sessions
-	pkgver = 0.4.2
+	pkgver = 0.4.3
 	pkgrel = 1
 	url = https://github.com/goatty-dev/goatty
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = goatty-bin
 	conflicts = goatty
 	options = !strip
 	options = !debug
-	source = https://github.com/goatty-dev/goatty/releases/download/v0.4.2/goatty-0.4.2-x86_64-linux.tar.gz
-	sha256sums = 43be4082838a8600a4469084aaba3c5830650819878ff34984cd4591b1cef818
+	source = https://github.com/goatty-dev/goatty/releases/download/v0.4.3/goatty-0.4.3-x86_64-linux.tar.gz
+	sha256sums = 747887dfa437d3b317be4d86958709df62f7941e7b7c03f288fc4229efd80717
 
 pkgname = goatty-bin

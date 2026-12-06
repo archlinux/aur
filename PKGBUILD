@@ -6,7 +6,7 @@
 # release. Don't edit the copy on the AUR; change this file.
 pkgname=goatty-bin
 _pkgname=goatty
-pkgver=0.4.2
+pkgver=0.4.3
 pkgrel=1
 pkgdesc='GPU-rendered terminal with persistent sessions'
 arch=('x86_64')
@@ -30,7 +30,7 @@ conflicts=("$_pkgname")
 # Already stripped (the dist profile); the remote goattyds (static Linux, signed macOS) must stay as built.
 options=('!strip' '!debug')
 source=("https://github.com/goatty-dev/goatty/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-linux.tar.gz")
-sha256sums=('43be4082838a8600a4469084aaba3c5830650819878ff34984cd4591b1cef818')
+sha256sums=('747887dfa437d3b317be4d86958709df62f7941e7b7c03f288fc4229efd80717')
 
 package() {
     cd "$_pkgname-$pkgver-x86_64-linux"
