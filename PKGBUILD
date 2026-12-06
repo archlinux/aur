@@ -2,7 +2,7 @@
 
 pkgname=voicefox-bin
 _pkgname="${pkgname%-bin}"
-pkgver=0.9.1
+pkgver=0.9.2
 pkgrel=1
 epoch=1
 _tag="v${pkgver}"
@@ -16,7 +16,6 @@ depends=(
 	"glibc"
 	"hicolor-icon-theme"
 	"libgcc"
-	"openssl-3"
 	"mpv"
 )
 optdepends=(
@@ -27,9 +26,9 @@ conflicts=("${_pkgname}" "${_pkgname}-git")
 source=("${_pkgname}-${pkgver}-src.tar.gz::${url}/archive/refs/tags/${_tag}.tar.gz")
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.zip::${url}/releases/download/${_tag}/${_pkgname}-linux-x86_64.zip")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64.zip::${url}/releases/download/${_tag}/${_pkgname}-linux-aarch64.zip")
-sha512sums=('434198eeabd7fc7ec46d934150ecabcc809a1811b45bcb4bc50858f64c9a5f45b79a4ee9e943961465f1fe7aa6e6ec8b0c41e917d13b3ba10c2635ac45dbb5c0')
-sha512sums_x86_64=('c2471b827273d9444b7c56b4a650dc901681804a5499c01511bab3d12f538b61d69df087b7ea84dd3c335626f0a66df5634c33f3e6ba925a7264b05550e99beb')
-sha512sums_aarch64=('5f7625f987a430c6fd5394ccda191c6873f7e4782d9aec7300fce48752f93704fc077aa62272cb26ed3dd406ef49e9816cd7a6ea21411e6894ec8438f91b337c')
+sha512sums=('2ee7ef89b1f19c4350b6bd077ca9abced17e34edb7dcdb3b72dee1647f48deff43335dab9d9d0094d5bbfcbf673522d086b748876a44ec6bf33fd52bfc34eebe')
+sha512sums_x86_64=('3c10efd177da69e71bc962fa616dbfcd9944eb1aa33b4f07c5742441ac12f3e09ff9e87d80d982276ecc461300806c0aa401c2c6dae14b483c187308ad6256e3')
+sha512sums_aarch64=('e3cc10343d583a1b9effc98971c54c3b76f3ff4ddbb5819d7080c199ef4be4b98e7cae10f2d2aeee33aab0760cf651f598f27ecfe949ead22a0cf74db238b2c1')
 
 check() {
 	"${srcdir}/${_pkgname}" --check-libmpv
