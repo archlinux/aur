@@ -1,7 +1,7 @@
 pkgbase = ente-auth-git
 	pkgdesc = Ente two-factor authenticator.
 	pkgver = 4.4.28.beta.r29.gbfdc3fb
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/ente/ente/tree/main/auth
 	arch = x86_64
 	license = AGPL-3.0-only
@@ -27,7 +27,6 @@ pkgbase = ente-auth-git
 	provides = ente-auth
 	conflicts = ente-auth
 	options = strip
-	options = !lto
 	source = git+https://github.com/ente/ente.git#commit=main
 	sha512sums = SKIP
 	source_x86_64 = https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.47.8-stable.tar.xz
