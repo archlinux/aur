@@ -1,0 +1,20 @@
+version = 1
+
+[[annotations]]
+path = [
+    "PKGBUILD",
+    ".SRCINFO",
+    ".gitignore",
+    "README.md",
+    "LICENSE",
+]
+SPDX-FileCopyrightText = "Arch Linux contributors"
+SPDX-License-Identifier = "0BSD"
+
+[[annotations]]
+path = [
+    "quark_share_loop.py",
+    "test_quark_share_loop.py",
+]
+SPDX-FileCopyrightText = "quark-share-loop-downloader-goquark contributors"
+SPDX-License-Identifier = "LicenseRef-Unspecified"
