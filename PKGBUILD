@@ -2,12 +2,14 @@
 # Contributor: monsoon <monsoon235@users.noreply.aur.archlinux.org>
 
 pkgname=strata-rocm
-pkgver=0.2.23
+pkgver=0.1.75.0
 pkgrel=1
 pkgdesc='Strata inference engine for AMD GPUs using ROCm/HIP'
 arch=('x86_64')
 url='https://github.com/Niko1221/Strata'
 license=('MIT')
+# Strata releases and the bundled engine use independent version numbers.
+_strata_tag=0.2.28
 depends=(
   'gcc-libs'
   'glibc'
@@ -24,14 +26,14 @@ makedepends=(
 provides=('strata')
 conflicts=('strata')
 options=('!debug' '!lto')
-source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('ac6d3a0324f7666d41542cf68605cec571bc7220e8be8038588189751425de04')
+source=("${pkgname}-${_strata_tag}.tar.gz::${url}/archive/refs/tags/v${_strata_tag}.tar.gz")
+sha256sums=('5719b253d42a4deaf642eb0633f4a75a3f8ac929b90d622223eb1a5ced7038cd')
 
 build() {
   local archs="${STRATA_HIP_ARCHS:-}"
 
   if [[ -z $archs ]]; then
-    local supported=' gfx1010 gfx1011 gfx1012 gfx1030 gfx1031 gfx1032 gfx1034 gfx1100 gfx1101 gfx1102 gfx1152 gfx1153 gfx1170 gfx1171 gfx1172 gfx1200 gfx1201 gfx1250 '
+    local supported=' gfx1010 gfx1011 gfx1012 gfx1030 gfx1031 gfx1032 gfx1034 gfx1100 gfx1101 gfx1102 gfx1103 gfx1150 gfx1151 gfx1152 gfx1153 gfx1170 gfx1171 gfx1172 gfx1200 gfx1201 gfx1250 '
     local -a detected compatible ignored
     local arch
 
@@ -65,7 +67,7 @@ build() {
   fi
   archs="${archs//,/;}"
 
-  cmake -S "Strata-${pkgver}/engine" -B build -G Ninja \
+  cmake -S "Strata-${_strata_tag}/engine" -B build -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_HIP_ARCHITECTURES="$archs" \
     -DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++ \
@@ -83,6 +85,6 @@ build() {
 package() {
   install -Dm755 build/strata "$pkgdir/usr/bin/strata"
   install -Dm755 build/strata-device "$pkgdir/usr/bin/strata-device"
-  install -Dm644 "Strata-${pkgver}/LICENSE" \
+  install -Dm644 "Strata-${_strata_tag}/LICENSE" \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
