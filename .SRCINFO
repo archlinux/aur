@@ -1,0 +1,24 @@
+pkgbase = soroi-time-bin
+	pkgdesc = Time: a timer for your hours in the tray or menu bar, saved on this computer, with optional Soroi Time sync (prebuilt binary)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/soroistack/soroi-desktop
+	arch = x86_64
+	license = MIT
+	depends = gcc-libs
+	depends = glibc
+	depends = libglvnd
+	depends = libxkbcommon
+	depends = wayland
+	depends = libx11
+	depends = libxcursor
+	depends = libxi
+	depends = libxrandr
+	optdepends = xdg-utils: open the Soroi sign-in in the browser
+	provides = soroi-time
+	conflicts = soroi-time
+	options = !debug
+	source_x86_64 = soroi-time-0.1.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/soroi-time-v0.1.0/soroi-time-v0.1.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 649b59a2956907f9ba867bfaaec21878d2d759b5710ef19b8a50c841b4b21759
+
+pkgname = soroi-time-bin
