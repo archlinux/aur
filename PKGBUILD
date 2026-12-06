@@ -2,7 +2,7 @@
 # Contributor: Aaron Keesing <agkphysics at gmail dot com>
 # Contributor: Siddhartha <dev@sdht.in>
 pkgname="zotero-git"
-pkgver=11.0.r16807.b6f0f6c
+pkgver=11.0.r17048.c4077a9
 pkgrel=1
 pkgdesc="A free, easy-to-use tool to help you collect, organize, cite, and share your research sources"
 arch=('x86_64' 'i686')
@@ -75,7 +75,7 @@ prepare() {
 
   patch -N -p1 < "$srcdir/disable-updater.patch"
   
-  npm ci --ignore-scripts
+  npm ci
 
   git submodule init
   git submodule deinit --force app/modules/zotero-word-for-{mac,windows}-integration
@@ -126,7 +126,7 @@ pkgver() {
 
 build() {
   cd zotero-client
-  npm run build
+  npm run build --allow-git=all
   app/scripts/dir_build
 }
 
