@@ -1,7 +1,7 @@
 # Maintainer: Daringcuteseal <daringcuteseal at gmail dot com>
 
 pkgname=python-commitizen
-pkgver=4.19.2
+pkgver=4.20.1
 pkgrel=1
 pkgdesc="Create committing rules for projects, auto bump versions, and auto changelog generation"
 arch=('any')
@@ -30,7 +30,7 @@ depends=(
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
 )
 
-sha256sums=('6480250ac4dfcd60e6bb7d389fdf30fda806767cf249e010044ae6e35291a326')
+sha256sums=('7dd22e1872735241a13662448c9d81d2ddb493019d15a683ca9b8fe6d0609a48')
 
 _pkgname="${pkgname/python-/}"
 

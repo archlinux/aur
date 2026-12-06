@@ -1,6 +1,6 @@
 pkgbase = python-commitizen
 	pkgdesc = Create committing rules for projects, auto bump versions, and auto changelog generation
-	pkgver = 4.19.2
+	pkgver = 4.20.1
 	pkgrel = 1
 	url = https://github.com/commitizen-tools/commitizen
 	arch = any
@@ -21,7 +21,7 @@ pkgbase = python-commitizen
 	depends = python-importlib-metadata
 	depends = python-deprecated
 	depends = python-charset-normalizer
-	source = python-commitizen-4.19.2.tar.gz::https://github.com/commitizen-tools/commitizen/archive/refs/tags/v4.19.2.tar.gz
-	sha256sums = 6480250ac4dfcd60e6bb7d389fdf30fda806767cf249e010044ae6e35291a326
+	source = python-commitizen-4.20.1.tar.gz::https://github.com/commitizen-tools/commitizen/archive/refs/tags/v4.20.1.tar.gz
+	sha256sums = 7dd22e1872735241a13662448c9d81d2ddb493019d15a683ca9b8fe6d0609a48
 
 pkgname = python-commitizen
