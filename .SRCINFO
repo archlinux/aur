@@ -1,6 +1,6 @@
 pkgbase = brygge-bin
 	pkgdesc = Carries version-control history between systems: decodes Git, Mercurial, Subversion and CVS into a verifiable IR (the release's attested binary)
-	pkgver = 0.13.0
+	pkgver = 0.13.1
 	pkgrel = 1
 	url = https://github.com/prikk-vcs/brygge
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = brygge-bin
 	conflicts = brygge
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/prikk-vcs/brygge/releases/download/0.13.0/brygge-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 4d40c72f6fecae8e1bf532ca69d0601960154b2934d1b220c3d72b23c9b4d4fc
-	source_aarch64 = https://github.com/prikk-vcs/brygge/releases/download/0.13.0/brygge-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = c52835a12b128376caaa6eed0be8b8b555e33f50857f742248552f95b00a1475
+	source_x86_64 = https://github.com/prikk-vcs/brygge/releases/download/0.13.1/brygge-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 037a80957d2edfe1fe69f5cec5dcc205b72a3280b84ae9aed489af01fd600e69
+	source_aarch64 = https://github.com/prikk-vcs/brygge/releases/download/0.13.1/brygge-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = a8dfdd2604928aa657a64c6226d129be6393a34306694c850a5990e75b40fa03
 
 pkgname = brygge-bin
