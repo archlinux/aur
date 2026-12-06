@@ -1,6 +1,6 @@
 pkgbase = watgbridge-bin
 	pkgdesc = Bridge WhatsApp chats to Telegram
-	pkgver = 1.13.17
+	pkgver = 1.13.18
 	pkgrel = 1
 	url = https://github.com/akshettrj/watgbridge
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = watgbridge-bin
 	provides = watgbridge
 	conflicts = watgbridge
 	options = !debug
-	source = watgbridge-bin-1.13.17-LICENSE::https://raw.githubusercontent.com/akshettrj/watgbridge/v1.13.17/LICENSE
+	source = watgbridge-bin-1.13.18-LICENSE::https://raw.githubusercontent.com/akshettrj/watgbridge/v1.13.18/LICENSE
 	sha256sums = ac40dfa2090a2a579faaaba3112fb51226c2170af2dd66db211f0358d3815591
-	source_x86_64 = watgbridge-bin-1.13.17-x86_64::https://github.com/akshettrj/watgbridge/releases/download/v1.13.17/watgbridge_linux_amd64
-	sha256sums_x86_64 = 124245f628bdfa9995e10088f1b9660df9b9c25fd26236d5eff0bdf976a11e47
-	source_aarch64 = watgbridge-bin-1.13.17-aarch64::https://github.com/akshettrj/watgbridge/releases/download/v1.13.17/watgbridge_linux_aarch64
-	sha256sums_aarch64 = 44a7a885d5a01a72ea7b5589dc3cdd6697a2425f1f6a820387e68d164ca5e8bb
+	source_x86_64 = watgbridge-bin-1.13.18-x86_64::https://github.com/akshettrj/watgbridge/releases/download/v1.13.18/watgbridge_linux_amd64
+	sha256sums_x86_64 = 51de1d3a456d15c3c4952ab1583c57d74f4deb6ac2e69cb84d39d43045b0848d
+	source_aarch64 = watgbridge-bin-1.13.18-aarch64::https://github.com/akshettrj/watgbridge/releases/download/v1.13.18/watgbridge_linux_aarch64
+	sha256sums_aarch64 = ac8e68b69ccd9b60549a372584cecb9a83d9572966f1ebd9ec77a1854911580d
 
 pkgname = watgbridge-bin
