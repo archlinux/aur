@@ -1,6 +1,6 @@
 # Maintainer: Martin Kopecký <kopecky@thekrew.app>
 pkgname=spot-bin
-pkgver=0.13.1
+pkgver=0.14.0
 pkgrel=1
 pkgdesc='TOML+CSS dialog runtime for Wayland (layer-shell overlays), prebuilt binary'
 arch=('x86_64')
@@ -18,10 +18,10 @@ source=("spot-linux-x64-$pkgver::$_release/spot-linux-x64"
         "spot-approve-linux-x64-$pkgver::$_release/spot-approve-linux-x64"
         "spot-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 noextract=("spot-linux-x64-$pkgver" "spot-mod-host-linux-x64-$pkgver" "spot-approve-linux-x64-$pkgver")
-sha256sums=('32c21ba858b8108287a85dcce942d18b5e502ebc10593940047136c302b2214b'
+sha256sums=('453b0c90fadd25a3d379b9b33acfcb6e75cf68eb8db25f1fdc88982bb1869fca'
             'b6c17fb10f35aa64e7f76105314cc6759743fb1da7e67b5e0ed45aea30424398'
-            '84b4417e29735965c7d49fd947c69bbe70481aa15e7976ecf4f448140e0812eb'
-            '61306bc79b56401c8023583dcfc4d76bcba65a00763de8f805f0f4a0a8fdcaed')
+            'dcb31c01f2c26e750cd77baf0d26870c70c55be78c90061590a787f36e1bb38b'
+            '43a116326ed36a8aa5b23925e00b2d5c0b9811e3f7b79f4b0947776c603f1d44')
 
 package() {
   install -Dm755 "$srcdir/spot-linux-x64-$pkgver" "$pkgdir/usr/bin/spot"
