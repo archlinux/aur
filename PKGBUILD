@@ -10,7 +10,7 @@
 # Keep pkgver in step with debian/changelog: it names the tarball.
 
 pkgname=custom-toolbox
-pkgver=26.11.2
+pkgver=26.12
 # Must stay >= the AUR package's pkgrel (currently 26.09.5-2). A repo package
 # blocks AUR helpers from updating it, so a lower pkgrel here would pin users
 # to a downgrade. Do not "tidy" this back to 1.
@@ -22,12 +22,12 @@ license=('GPL3')
 depends=('qt6-base' 'qt6-declarative' 'polkit')
 makedepends=('cmake' 'ninja' 'qt6-declarative' 'qt6-tools')
 backup=('etc/custom-toolbox/custom-toolbox.conf')
-source=("https://github.com/MX-Linux/custom-toolbox/archive/refs/tags/26.11.2.tar.gz")
-sha256sums=('7a56be8303a778478901bdcb2a29af99c4bc83a83a750caed4b06d05b83f449d')
+source=("https://github.com/MX-Linux/custom-toolbox/archive/refs/tags/26.12.tar.gz")
+sha256sums=('6a3350d3e9e7b08997720385ab4bfb30e1478993cf8438d907e01d8f713ec263')
 
 # dpkg-source packed this tarball from a directory called "src", so that - not
 # ${pkgname}-${pkgver} - is what it unpacks to.
-_srcdir="custom-toolbox-26.11.2"
+_srcdir="custom-toolbox-26.12"
 
 build() {
     cd "${srcdir}/${_srcdir}"
@@ -63,7 +63,7 @@ package() {
     # Install config files
     install -dm755 "${pkgdir}/etc/custom-toolbox"
     install -Dm644 custom-toolbox.conf "${pkgdir}/etc/custom-toolbox/custom-toolbox.conf"
-    install -Dm644 example.list "${pkgdir}/etc/custom-toolbox/example.list"
+    install -Dm644 -t "${pkgdir}/etc/custom-toolbox" example.list example-ini.list
 
     # Install desktop file
     install -Dm644 custom-toolbox.desktop "${pkgdir}/usr/share/applications/custom-toolbox.desktop"
