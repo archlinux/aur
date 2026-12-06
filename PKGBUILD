@@ -119,7 +119,7 @@ build() {
   PKG_CONFIG_PATH="$dist/lib/pkgconfig" "$srcdir/reims-vgpu/vendor/qemu/configure" \
     --prefix="$_qemu_prefix" \
     --target-list=x86_64-softmmu --enable-kvm --disable-sdl --disable-gtk --enable-slirp \
-    --enable-pvg --disable-docs --disable-tests --disable-werror
+    --enable-reims-vgpu --disable-docs --disable-tests --disable-werror
   ninja
 
   # reims-ctl: cargo install --locked --path crates/reims-ctl, as the script does.
@@ -138,8 +138,8 @@ package() {
   local root="$pkgdir$_qemu_prefix"
   [[ -x $root/bin/qemu-system-x86_64 ]] || { error "QEMU's install has no qemu-system-x86_64"; return 1; }
   [[ -x $root/bin/qemu-img ]] || { error "QEMU's install has no qemu-img (reims-ctl needs it)"; return 1; }
-  find "$root" -name ReimsVgpu.rom -type f | grep -q . ||
-    { error "QEMU's install has no ReimsVgpu.rom: was it configured with reims-vgpu?"; return 1; }
+  "$root/bin/qemu-system-x86_64" -device help 2>/dev/null | grep -q '"reims-graphics-pci"' ||
+    { error "QEMU's install has no reims-graphics-pci: was it configured with reims-vgpu?"; return 1; }
 
   # reims-ctl finds QEMU at ~/.local/share/reims-ctl/qemu/current unless REIMS_CTL_QEMU names a
   # binary (qemu-img is then taken from beside it), so no per-user setup is needed.
