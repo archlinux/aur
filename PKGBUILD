@@ -1,6 +1,6 @@
 # Maintainer: Ángel Guzmán Maeso <angel@guzmanmaeso.com>
 pkgname=whatly-bin
-pkgver=7.6.7
+pkgver=7.8.0
 pkgrel=1
 pkgdesc="Feature-rich WhatsApp Web desktop client based on Qt WebEngine (prebuilt)"
 arch=('x86_64')
@@ -13,7 +13,7 @@ provides=('whatly')
 conflicts=('whatly' 'whatly-git')
 options=('!strip')
 source=("Whatly-$pkgver-x86_64.AppImage::https://github.com/shakaran/whatly/releases/download/v$pkgver/Whatly-$pkgver-x86_64.AppImage")
-sha256sums=('e36e0b295ea88dd0f357bf3114ba0e428686f37789f9e3091fa30aabc27591a4')
+sha256sums=('324c29e6ee60116f78c0e14e3c8450b4aed1308ae4dc23c25f1daa20c07fc9dd')
 
 package() {
   cd "$srcdir"
