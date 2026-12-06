@@ -3,7 +3,7 @@
 _pkgauthor=pamburus
 _pkgname=termframe
 pkgname=${_pkgname}-bin
-pkgver=0.10.3
+pkgver=0.11.1
 pkgrel=1
 _pkgvername=v${pkgver}
 pkgdesc="Convert terminal output into an SVG file"
@@ -25,9 +25,9 @@ source=("LICENSE-${pkgver}::${_urlraw}/LICENSE"
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-linux-${_barch[0]}-${_clib}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-linux-${_barch[1]}-${_clib}.tar.gz")
 sha256sums=('ff7169dd7f49cfd2491e92944b22d3c0ffb9eb738f16d221cc3d3ce6fc839fd5'
-            'c6e49bc1727eaa0b08247fab16baf90c491d2ea7a24258d01d2231ae1c2689b6')
-sha256sums_x86_64=('ea2d98888efd85e8c977574786e8ff8a96d99b10274cf98ef344539a55cfd453')
-sha256sums_aarch64=('0b0726a067ab82bbd399e7d4f80aea81b552f12f78ca71d9ace03b74c8dd2522')
+            'a9f5f75bb78c354695c79a7d868c8bbd3da728c077af65002556ac616ad15155')
+sha256sums_x86_64=('e89ae6565d85b447cadcd316f5333d56a51a19a5c0067ca6b114767f16c4b42c')
+sha256sums_aarch64=('10f2f5c80b9aaa6b78b58b35e352ec5cfd6bb9d656444f5e4f8b6402d34bd02f')
 
 package() {
 	cd "${srcdir}/" || exit
