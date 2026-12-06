@@ -1,6 +1,6 @@
 # Maintainer: athulkrishna <athulkrishnasv2015@gmail.com>
 pkgname=kcircle
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=1
 pkgdesc='Circle to Search for KDE Plasma on Wayland: search anything on screen'
 arch=('any')
@@ -24,7 +24,7 @@ optdepends=(
   'python-zxing-cpp: QR code and barcode decoding'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('380149e4a2bcb918168098bc64dd604361966701b827fb117f0bb0b8e53729f2')
+sha256sums=('92776699eeb1ffc8f0937d87ad1ef20a2a5b328339edc7385d30533afc5723c6')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
