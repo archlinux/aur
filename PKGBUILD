@@ -1,18 +1,18 @@
 # Maintainer: Loong <xiaoyueban@nmgjg.com.cn>
 
 pkgname=cloudreve-client
-pkgver=0.3.1
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Desktop sync client for Cloudreve (Linux/macOS fork of the official Windows client)"
 arch=('x86_64')
 url="https://github.com/cedev-1/cloudreve-client"
 license=('MIT')
-depends=('webkit2gtk-4.1' 'gtk3' 'libayatana-appindicator' 'hicolor-icon-theme' 'sqlite')
+depends=('webkit2gtk-4.1' 'gtk3' 'libayatana-appindicator' 'hicolor-icon-theme' 'sqlite' 'fuse3')
 makedepends=('cargo' 'nodejs' 'npm' 'pkgconf')
 # Mixed Rust/C/C++ (bundled C deps): GCC LTO breaks rustc's lld link (Arch wiki)
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('a101ac503cbd76a0c3a9b0331e91c70f94052baea4284f81acb8d1c4b3b69724')
+sha256sums=('97bab3ea9bbf4c76ed4ee92932107b7a4de639eb10b26220b98c9685e06cce6b')
 
 prepare() {
   cd "$pkgname-$pkgver"
