@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=MHGU Recomp (pre-release)
+Comment=Native PC port of Monster Hunter Generations Ultimate, newest build including pre-releases
+Exec=mhgurecomp-prerelease
+Icon=mhgurecomp-prerelease
+Terminal=false
+Categories=Game;
+StartupWMClass=mhgurecomp-prerelease
