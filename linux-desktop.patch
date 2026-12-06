@@ -1,5 +1,5 @@
 diff --git a/.gitignore b/.gitignore
-index 7024b069d8..833ae87157 100644
+index ca0e8cfed2..fd07d0aff7 100644
 --- a/.gitignore
 +++ b/.gitignore
 @@ -2,6 +2,7 @@ CLAUDE.local.md
@@ -10,18 +10,18 @@ index 7024b069d8..833ae87157 100644
  apps/desktop/*.p12
  node_modules/
  lib/
-@@ -52,3 +53,6 @@ native/system/test/bin/
- 
- # Generated company-signed CUA release record.
- /packages/experimental/cua-macos/cua-helper.json
+@@ -56,3 +57,6 @@ native/system/test/bin/
+ # Node heap snapshots and fatal-error reports that the source launchers write to the repository root.
+ /Heap.*.heapsnapshot
+ /report.*.json
 +
 +# Desktop packaging scratch directories.
 +apps/desktop/.desktop-build/
 diff --git a/apps/desktop/package.json b/apps/desktop/package.json
-index bc3faafabb..94f438099a 100644
+index 3243c5ccfe..ba0898a6a3 100644
 --- a/apps/desktop/package.json
 +++ b/apps/desktop/package.json
-@@ -39,6 +39,8 @@
+@@ -40,6 +40,8 @@
      "package:win:x64": "tsx scripts/package-target.ts win-x64",
      "package:win:x64:unsigned": "tsx scripts/package-target.ts win-x64 --unsigned",
      "package:win:x64:dir": "tsx scripts/package-target.ts win-x64 --dir",
@@ -260,20 +260,21 @@ index d301ac4b31..24a0ba0c8a 100644
    if (target.platform === 'darwin') resolveMacOSPackageSettings(environment)
    else resolveWindowsPackageSettings(environment)
 diff --git a/apps/desktop/scripts/desktop-publication-summary.ts b/apps/desktop/scripts/desktop-publication-summary.ts
-index 13dfd0ae51..91e1f43df7 100644
+index 8a4f594063..072cd709c9 100644
 --- a/apps/desktop/scripts/desktop-publication-summary.ts
 +++ b/apps/desktop/scripts/desktop-publication-summary.ts
-@@ -4,7 +4,9 @@ import { z } from 'zod'
+@@ -4,8 +4,10 @@ import { z } from 'zod'
  import { createHash } from 'node:crypto'
  import { createReadStream } from 'node:fs'
  import { desktopWebsiteInstallerUrl } from '@deepseek-ai/dsh-desktop-publisher/desktop-auto-update-environment.mjs'
 +import type { DesktopAutoUpdateTarget } from '@deepseek-ai/dsh-desktop-publisher/desktop-auto-update-environment.mjs'
  import type { DesktopRetainedSource } from '@deepseek-ai/dsh-desktop-publisher/desktop-release-store.ts'
+ import type { desktopDeploymentEnvironment } from '@deepseek-ai/dsh-desktop-publisher/desktop-publish-route.ts'
 +import type { DesktopPackageTargetName } from './package-target.ts'
  import type { DesktopUploadPlan } from './desktop-upload-plan.ts'
  
  function text(value: string): string {
-@@ -15,6 +17,15 @@ function code(value: string): string { return `<code>${text(value)}</code>` }
+@@ -16,6 +18,15 @@ function code(value: string): string { return `<code>${text(value)}</code>` }
  function row(label: string, value: string): string { return `| ${label} | ${value} |` }
  function link(url: string, label = url): string { return `<a href="${text(url)}">${text(label)}</a>` }
  
@@ -289,15 +290,15 @@ index 13dfd0ae51..91e1f43df7 100644
  /**
   * Render Chinese approval details after package, destination and signature verification succeeds.
   * @param source Verified retained packaging identity; a test plan requires its validated release ID.
-@@ -61,7 +72,7 @@ export async function desktopPublicationSummary(
+@@ -88,7 +99,7 @@ export async function desktopPublicationSummary(
      row('打包来源', `${link(runUrl, `查看打包运行 #${source.runId} · 第 ${source.attempt} 次尝试`)}<br>源码：${code(`${source.sourceRef} @ ${source.commit}`)}<br>打包机器：${code(source.runnerName)}`),
-     row('签名与公证', plan.target === 'win-x64' ? 'EXE 签名校验通过' : 'DMG 校验通过<br>ZIP 内应用校验通过'),
-     ...(uploadWebsite && plan.environment === 'production' ? [row('官网固定安装包',
--      `${link(desktopWebsiteInstallerUrl(plan.target))}<br>替换为版本 ${code(plan.version)}；已有安装包会被替换，无防降级保护；官网上传与刷新在后续 job 中执行，可能需另行审批。`)] : []),
-+      `${link(desktopWebsiteInstallerUrl(publishableTarget(plan.target)))}<br>替换为版本 ${code(plan.version)}；已有安装包会被替换，无防降级保护；官网上传与刷新在后续 job 中执行，可能需另行审批。`)] : []),
-     row('Git tag', tag), '', '### 批准后将执行', '',
-     '1. 重新校验产物与发布目标；若与审批摘要不一致则停止。',
-     '2. 上传缺少的文件，跳过内容一致的已有文件；发现内容冲突则停止。',
+     row('签名与公证', target === 'win-x64' ? 'EXE 签名校验通过' : 'DMG 校验通过<br>ZIP 内应用校验通过'),
+     ...(uploadWebsite && environmentName === 'production' ? [row('官网固定安装包',
+-      `${link(desktopWebsiteInstallerUrl(target))}<br>替换为版本 ${code(version)}；已有安装包会被替换，无防降级保护；官网上传与刷新在后续 job 中执行，可能需另行审批。`)] : []),
++      `${link(desktopWebsiteInstallerUrl(publishableTarget(target)))}<br>替换为版本 ${code(version)}；已有安装包会被替换，无防降级保护；官网上传与刷新在后续 job 中执行，可能需另行审批。`)] : []),
+     row('Git tag', tag), '', automatic ? '### 自动发布步骤' : '### 批准后将执行', '',
+     ...(plans.length > 0 ? [
+       '1. 重新校验产物与发布目标；若与审批摘要不一致则停止。',
 diff --git a/apps/desktop/scripts/desktop-toolchain-preflight.ts b/apps/desktop/scripts/desktop-toolchain-preflight.ts
 index da0f06a8ec..176f91982a 100644
 --- a/apps/desktop/scripts/desktop-toolchain-preflight.ts
@@ -321,7 +322,7 @@ index da0f06a8ec..176f91982a 100644
  ): Promise<void> {
    const failures = await probeDesktopToolchain(platform, environment)
 diff --git a/apps/desktop/scripts/desktop-upload-plan.ts b/apps/desktop/scripts/desktop-upload-plan.ts
-index 2e57bdb4c2..687fd20d86 100644
+index e98ed1d415..12bfc5a748 100644
 --- a/apps/desktop/scripts/desktop-upload-plan.ts
 +++ b/apps/desktop/scripts/desktop-upload-plan.ts
 @@ -7,6 +7,7 @@ import { createReadStream } from 'node:fs'
@@ -355,7 +356,7 @@ index 2e57bdb4c2..687fd20d86 100644
  
  /** Filesystem and environment inputs used to validate one upload. */
  export interface DesktopUploadPlanOptions {
-@@ -159,10 +169,10 @@ export async function createDesktopUploadPlan(
+@@ -161,10 +171,10 @@ export async function createDesktopUploadPlan(
    targetName: DesktopPackageTargetName,
    options: DesktopUploadPlanOptions = {},
  ): Promise<DesktopUploadPlan> {
@@ -369,18 +370,18 @@ index 2e57bdb4c2..687fd20d86 100644
    const repositoryRoot = options.repositoryRoot ?? REPOSITORY_ROOT
    const appRoot = options.appRoot ?? APP_ROOT
 diff --git a/apps/desktop/scripts/dev.ts b/apps/desktop/scripts/dev.ts
-index 0753678c0a..449e924a5b 100644
+index 78af29372d..30226f3c92 100644
 --- a/apps/desktop/scripts/dev.ts
 +++ b/apps/desktop/scripts/dev.ts
-@@ -12,6 +12,7 @@ import { prepareDevelopmentProject } from './development-project.ts'
- import { prepareDevelopmentApp } from './development-app.ts'
+@@ -13,6 +13,7 @@ import { prepareDevelopmentApp } from './development-app.ts'
  import { prepareDevelopmentState } from './development-state.ts'
+ import { buildNativePackage, nativeBuildEnvironment, nativePackageBuildAt, type NativePackageBuild } from './native-package-builds.mjs'
  import { preparePrimaryRuntime } from './prepare-primary-runtime.ts'
 +import { pnpmInvocation } from '../../../scripts/pnpm-invocation.ts'
  
  const APP_ROOT = resolve(import.meta.dirname, '..')
  const REPOSITORY_ROOT = resolve(APP_ROOT, '..', '..')
-@@ -50,11 +51,8 @@ async function run(command: string, args: readonly string[], cwd: string, enviro
+@@ -60,11 +61,8 @@ function workspaceNativePackages(): NativePackageBuild[] {
  }
  
  async function runPackageScript(script: string, cwd: string): Promise<void> {
@@ -417,10 +418,10 @@ index becb8e79a4..5ceb275da3 100644
  
  function readManifest(path: string): PackageManifest {
 diff --git a/apps/desktop/scripts/electron-builder-config.mjs b/apps/desktop/scripts/electron-builder-config.mjs
-index a777a0582e..12d189956d 100644
+index 3d820102e0..51b15b1ea8 100644
 --- a/apps/desktop/scripts/electron-builder-config.mjs
 +++ b/apps/desktop/scripts/electron-builder-config.mjs
-@@ -66,7 +66,10 @@ export function createElectronBuilderConfig(
+@@ -68,7 +68,10 @@ export function createElectronBuilderConfig(
    if (skipNotarization && (unsigned || resolvedPlatform !== 'darwin')) throw new Error('Skipping notarization requires a signed macOS build')
    const packagesMacOS = targetPlatform === 'darwin' || (targetPlatform === undefined && hostPlatform === 'darwin')
    const packagesWindows = resolvedPlatform === 'win32'
@@ -432,7 +433,7 @@ index a777a0582e..12d189956d 100644
    if (resolvedPlatform === 'win32') installWindowsDirectoryInstaller()
    const macOSSigning = packagesMacOS && !unsigned ? resolveMacOSSigningEnvironment(env) : undefined
    if (packagesMacOS && !unsigned && !skipNotarization) resolveMacOSNotarizationEnvironment(env)
-@@ -99,7 +102,9 @@ export function createElectronBuilderConfig(
+@@ -105,7 +108,9 @@ export function createElectronBuilderConfig(
    if (windowsSigner !== undefined) {
      installWindowsNsisBootstrapSigner({ sign: windowsSigner })
    }
@@ -443,7 +444,7 @@ index a777a0582e..12d189956d 100644
    if (preparedRuntime !== undefined) buildPaths.dsh = preparedRuntime
    // electron-builder merges extraMetadata into the packaged manifest, so a build version here reaches
    // the artifact names, the update feed, and the installed app.getVersion() the updater compares against.
-@@ -159,7 +164,8 @@ export function createElectronBuilderConfig(
+@@ -168,7 +173,8 @@ export function createElectronBuilderConfig(
      asarUnpack: unpack,
      extraResources: [
        { from: buildPaths.runtime, to: 'runtime' },
@@ -453,7 +454,7 @@ index a777a0582e..12d189956d 100644
        // Windows tray bitmaps; macOS keeps the Dock and ships no menu bar icon.
        ...(packagesWindows ? [{ from: fileURLToPath(new URL('../resources/tray-windows.ico', import.meta.url)), to: 'tray.ico' }] : []),
      ],
-@@ -254,8 +260,13 @@ export function createElectronBuilderConfig(
+@@ -261,8 +267,13 @@ export function createElectronBuilderConfig(
        },
        target: ['nsis'],
      },
@@ -667,7 +668,7 @@ index 0000000000..73e6b6d154
 +  }
 +}
 diff --git a/apps/desktop/scripts/package-target.ts b/apps/desktop/scripts/package-target.ts
-index ea244526d5..f64b39e532 100644
+index 1dffd14e89..e10769ca17 100644
 --- a/apps/desktop/scripts/package-target.ts
 +++ b/apps/desktop/scripts/package-target.ts
 @@ -25,6 +25,7 @@ import { suggestDesktopBuildVersion } from './desktop-build-version-discovery.ts
@@ -803,7 +804,7 @@ index ea244526d5..f64b39e532 100644
      rmSync(releaseRecordPath, { force: true })
      rmSync(`${releaseRecordPath}.tmp`, { force: true })
    }
-@@ -561,7 +589,7 @@ export async function packageTarget(
+@@ -575,7 +603,7 @@ export async function packageTarget(
      await execute(['exec', 'tsx', 'scripts/smoke-packaged-runtime.ts',
        ...(invocation.unsigned ? ['--unsigned'] : []), ...(invocation.skipNotarization ? ['--skip-notarization'] : [])], targetEnv)
    }
@@ -813,18 +814,18 @@ index ea244526d5..f64b39e532 100644
    }
    if (journal) recordPackagingEvent(journal, { type: 'artifacts', directory: artifactsRoot })
 diff --git a/apps/desktop/scripts/prepare-dsh.ts b/apps/desktop/scripts/prepare-dsh.ts
-index a069888036..10ac3dd9d0 100644
+index 5f40833337..ebe2e72a31 100644
 --- a/apps/desktop/scripts/prepare-dsh.ts
 +++ b/apps/desktop/scripts/prepare-dsh.ts
-@@ -33,6 +33,7 @@ import {
-   signMacOSRuntime,
+@@ -34,6 +34,7 @@ import {
  } from './macos-runtime.ts'
  import { desktopTargetPlatform, resolveDesktopBuildTarget, resolveDesktopTargetBuildPaths } from './desktop-build-paths.mjs'
+ import { buildNativePackages, verifyNativePackages } from './native-package-builds.mjs'
 +import { installElectronSafeSharp, fixLibreOfficeEngineFallback } from './linux-runtime-adjustments.ts'
  import { desktopRuntimeFileExclusion } from './runtime-file-policy.ts'
+ import { verifyWindowsCuaHelper } from './verify-windows-cua-helper.ts'
  import { selectOfficeEngine } from '../../../scripts/libreoffice-packages.mjs'
- 
-@@ -44,7 +45,10 @@ const STORE_ROOT = BUILD_PATHS.pnpmStore
+@@ -46,7 +47,10 @@ const STORE_ROOT = BUILD_PATHS.pnpmStore
  const RUNTIME_ROOT = BUILD_PATHS.runtime
  const PNPM_BUILD_STATE = BUILD_PATHS.dshPnpm
  const PACKAGE_SET_ROOT = BUILD_PATHS.packageSet
@@ -836,7 +837,7 @@ index a069888036..10ac3dd9d0 100644
  const PNPM = join(RUNTIME_ROOT, 'primary-runtime', 'dependencies', 'pnpm', 'bin', 'pnpm.mjs')
  
  function manifestVersion(path: string, subject: string): string {
-@@ -155,6 +159,15 @@ async function main(): Promise<void> {
+@@ -157,6 +161,15 @@ async function main(): Promise<void> {
        name: '@deepseek-ai/dsh-desktop-runtime', private: true, version: release.version, type: 'module',
        dependencies: Object.fromEntries(packageSet.packages.map(entry => [entry.name, entry.version])),
      }, undefined, 2)}\n`)
@@ -920,10 +921,10 @@ index 6c3c12c857..0ae20f9956 100644
    resolveDesktopPackageTarget(target))
  if (windows && !values.unsigned) await verifyWindowsCode(application)
 diff --git a/apps/desktop/src/main.ts b/apps/desktop/src/main.ts
-index 291ed08476..85e75ea2a9 100644
+index 8453e33dfd..5ce61518bf 100644
 --- a/apps/desktop/src/main.ts
 +++ b/apps/desktop/src/main.ts
-@@ -261,6 +261,16 @@ function platformLoginUrl(authorizeUrl: string): string {
+@@ -265,6 +265,16 @@ function platformLoginUrl(authorizeUrl: string): string {
    return url.href
  }
  
@@ -940,9 +941,9 @@ index 291ed08476..85e75ea2a9 100644
  function createWindow(preload: string, show = false, primary = false): BrowserWindow {
    const window = new BrowserWindow({
      width: 1280,
-@@ -285,6 +295,10 @@ function createWindow(preload: string, show = false, primary = false): BrowserWi
-       visualEffectState: 'active' as const,
-       backgroundColor: '#00000000',
+@@ -292,6 +302,10 @@ function createWindow(preload: string, show = false, primary = false): BrowserWi
+       // both activates the window and performs the clicked action.
+       acceptFirstMouse: true,
      } : {}),
 +    // X11 window managers read the icon from the window itself, so the taskbar and the
 +    // window switcher need it here. Wayland associates the window through its application
@@ -951,7 +952,7 @@ index 291ed08476..85e75ea2a9 100644
      webPreferences: {
        preload,
        nodeIntegration: false,
-@@ -1161,15 +1175,13 @@ async function main(): Promise<void> {
+@@ -1241,15 +1255,13 @@ async function main(): Promise<void> {
      updates.dispose()
    })
  
@@ -968,7 +969,7 @@ index 291ed08476..85e75ea2a9 100644
    })
    // A custom application menu replaces Electron's default menu, so macOS needs
    // its standard menus and application hide commands declared explicitly.
-@@ -1249,8 +1261,11 @@ async function main(): Promise<void> {
+@@ -1329,8 +1341,11 @@ async function main(): Promise<void> {
      tray?.relabel()
    }
    refreshApplicationMenu()
@@ -1065,10 +1066,10 @@ index b7d8315f6a..dc8fc84d7e 100644
      `], { stdio: ['ignore', 'pipe', 'pipe'], env: { PATH: process.env.PATH } })
      let stdout = ''
 diff --git a/apps/desktop/tests/main-startup.spec.ts b/apps/desktop/tests/main-startup.spec.ts
-index e689f3e672..fd3f04eca8 100644
+index 07b7a1bc1c..2250f9bd66 100644
 --- a/apps/desktop/tests/main-startup.spec.ts
 +++ b/apps/desktop/tests/main-startup.spec.ts
-@@ -853,8 +853,10 @@ describe('desktop main startup', () => {
+@@ -924,8 +924,10 @@ describe('desktop main startup', () => {
      harness.ipcOn.mock.calls.find(([channel]) => channel === DESKTOP_IPC.localeChanged)![1](
        { sender, senderFrame: sender.mainFrame }, nextLocale,
      )
@@ -1096,10 +1097,10 @@ index ba647d76ac..8605086990 100644
      expect(() => resolveDesktopPackageTarget('mac-arm64', 'darwin', 'x64')).toThrow(/Apple Silicon/u)
      expect(() => resolveDesktopPackageTarget('mac-arm64', 'linux', 'arm64')).toThrow(/macOS/u)
 diff --git a/package.json b/package.json
-index 25fc7a6a55..aca4cc2802 100644
+index 246b7c60f0..0f911bfe55 100644
 --- a/package.json
 +++ b/package.json
-@@ -42,6 +42,8 @@
+@@ -43,6 +43,8 @@
      "package:desktop:win:x64": "pnpm --filter @deepseek-ai/dsh-desktop run package:win:x64",
      "package:desktop:win:x64:unsigned": "pnpm --filter @deepseek-ai/dsh-desktop run package:win:x64:unsigned",
      "package:desktop:win:x64:dir": "pnpm --filter @deepseek-ai/dsh-desktop run package:win:x64:dir",

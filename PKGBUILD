@@ -24,8 +24,8 @@
 # them at runtime -- the application locates every file relative to its own directory.
 
 pkgname=deepseek-harness-desktop
-_tag=dsh-v0.2.3-alpha.2
-pkgver=0.2.3alpha.2
+_tag=dsh-v0.2.3-alpha.4
+pkgver=0.2.3alpha.4
 pkgrel=1
 pkgdesc='DeepSeek Harness desktop application (Electron shell and bundled dsh runtime)'
 arch=('x86_64')
@@ -50,7 +50,7 @@ source=(
 )
 sha256sums=(
   'SKIP'
-  'c0af6aaaa6883e5bf49b968af8d49f4da6c68ebf6fbb6c4dfb2f864573099048'
+  '3d4418c8c72a98259217f58d940c15f74865324bbe0110a723b60b73c83a1a66'
   'c9783ffd57bf481f89ec59beb6047c7cf40098e4790c6098bf60370c408a4c7d'
 )
 
