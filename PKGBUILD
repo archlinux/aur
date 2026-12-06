@@ -1,12 +1,12 @@
 # Maintainer: Adiee5 <adiee5@adiee5.ct8.pl>
 pkgname=prog8
-pkgver=12.3.3
+pkgver=14.0
 pkgrel=1
 pkgdesc="A high-level programming language designed for 6502 based devices"
 arch=("any")
 url="https://github.com/irmen/prog8"
 license=('GPL-3.0-only')
-depends=("java-runtime-headless>=11" "tass64")
+depends=("java-runtime-headless>=17" "tass64")
 optdepends=("x16-emulator: emulating Commander x16"
 	    "vice: Commodore 64 emulation"
 #	    "box16: It doesn't look like box16 has an AUR package..."
@@ -22,7 +22,7 @@ source=("prog8c-$pkgver.jar::https://github.com/irmen/prog8/releases/download/v$
 	"prog8_builtins-$pkgver-$pkgrel.vim::https://raw.githubusercontent.com/irmen/prog8/master/syntax-files/Vim/prog8_builtins.vim"
 	"prog8c_var_init")
 noextract=("prog8c-$pkgver.jar")
-sha256sums=("e360e07d7755cd897d314b39652a589112159855c8399a3fc87fde1742546a2f"
+sha256sums=("3f842d1647e1fef88927fe85fd05de826ed634e31107032eeca72fdc682dbc3c"
 	    "c5b390a611ce778d8e22b6a2f626d273d424889c1ee7ce5454c66bce35aa888c"
 	    "SKIP"
 	    "SKIP"
