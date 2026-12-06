@@ -1,0 +1,19 @@
+pkgbase = vuetorrent-git
+	pkgdesc = The sleekest looking WEBUI for qBittorrent made with Vuejs! (git)
+	pkgver = latest_nightly.r0.g77e13af
+	pkgrel = 1
+	url = https://github.com/VueTorrent/VueTorrent
+	install = vuetorrent-git.install
+	arch = any
+	license = GPL-3.0-only
+	makedepends = git
+	makedepends = nodejs
+	makedepends = npm
+	optdepends = qbittorrent: qBittorrent WebUI host
+	optdepends = qbittorrent-nox: qBittorrent headless WebUI host
+	provides = vuetorrent
+	conflicts = vuetorrent
+	source = git+https://github.com/VueTorrent/VueTorrent.git
+	sha512sums = SKIP
+
+pkgname = vuetorrent-git
