@@ -1,0 +1,25 @@
+pkgbase = bdm
+	pkgdesc = Best Display Manager - GTK4/Wayland/X11 display manager with Lua plugins and wscreensavers support
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/chrisfair/bdm
+	install = bdm.install
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	makedepends = pkgconf
+	depends = gtk4
+	depends = gtk4-layer-shell
+	depends = pam
+	depends = systemd-libs
+	optdepends = hyprland: default Wayland compositor for hosting bdm-greeter
+	optdepends = cage: lightweight alternative Wayland compositor for bdm-greeter
+	optdepends = wscreensavers: default multi-monitor background plugin
+	optdepends = xorg-xinit: X11 desktop session support
+	backup = etc/bdm/config.toml
+	backup = etc/bdm/greeter-hyprland.conf
+	backup = etc/pam.d/bdm
+	source = bdm-0.1.0.tar.gz::https://github.com/chrisfair/bdm/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = f29deec4c17e632c348c4fbdf1d31dd965c170148a32f2707b4f2d5ca460581b
+
+pkgname = bdm

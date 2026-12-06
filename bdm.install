@@ -1,0 +1,9 @@
+post_install() {
+    echo ">>> To switch to BDM as your display manager, run:"
+    echo ">>>   sudo systemctl enable --force bdm.service"
+    echo ">>> Edit /etc/bdm/config.toml to configure compositor (hyprland/cage) and Lua plugins."
+}
+
+post_upgrade() {
+    echo ">>> BDM upgraded. Reload systemd if needed: sudo systemctl daemon-reload"
+}
