@@ -1,7 +1,7 @@
 pkgbase = fenjing
 	pkgdesc = A Jinja2 SSTI cracker for bypassing WAF, designed for CTF
 	pkgver = 0.9.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Marven11/Fenjing
 	arch = any
 	license = MPL-2.0
