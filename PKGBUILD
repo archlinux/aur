@@ -1,6 +1,6 @@
 # Maintainer: sumerjakhar78 (AUR), sumerchoudhary78 (GitHub)
 pkgname=hyprlume
-pkgver=1.0.1
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='Pure-Rust Wayland desktop environment built with GPUI and hyprlume-comp (niri fork)'
 arch=('x86_64' 'aarch64')
@@ -84,6 +84,9 @@ package() {
   install -Dm755 "$srcdir/hyprlume-comp/target/release/niri" "$pkgdir/usr/bin/hyprlume-comp"
   install -Dm755 packaging/session/hyprlume-session "$pkgdir/usr/bin/hyprlume-session"
   install -Dm644 packaging/session/hyprlume.desktop "$pkgdir/usr/share/wayland-sessions/hyprlume.desktop"
+  install -Dm644 packaging/systemd/hyprlume-shell.service "$pkgdir/usr/lib/systemd/user/hyprlume-shell.service"
+  install -Dm644 packaging/systemd/hyprlume-session.target "$pkgdir/usr/lib/systemd/user/hyprlume-session.target"
+  install -Dm644 packaging/portals/hyprlume-portals.conf "$pkgdir/usr/share/xdg-desktop-portal/hyprlume-portals.conf"
   install -Dm644 "$srcdir/hyprlume-comp/resources/hyprlume-comp.kdl" "$pkgdir/usr/share/hyprlume/hyprlume-comp.kdl"
   install -Dm644 assets/hyprlume.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/hyprlume.svg"
   install -Dm644 assets/backgrounds/caldera.jpg "$pkgdir/usr/share/hyprlume/backgrounds/caldera.jpg"
