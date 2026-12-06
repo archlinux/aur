@@ -2,7 +2,7 @@
 #
 
 pkgname=fauxput
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc='Manage virtual displays on Linux'
 arch=('x86_64')
@@ -24,7 +24,7 @@ conflicts=('fauxput-bin')
 options=('!lto')
 install='fauxput.install'
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('4d8c62e5f6754c1af8613f783f27c2f91bbe4f9ddc992c986ea5f87c60b373b0')
+sha256sums=('27fc3b3353a2501e8904a5a27d474b60795e7962588b7e01233b578e4b26bfd9')
 
 prepare() {
   cd "$srcdir/$pkgname-$pkgver"
@@ -34,12 +34,12 @@ prepare() {
 build() {
   cd "$srcdir/$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
-  cargo build --frozen --release --bin fauxput
+  cargo build --frozen --release --features wlr --bin fauxput
 }
 
 check() {
   cd "$srcdir/$pkgname-$pkgver"
-  cargo test --frozen --release --workspace
+  cargo test --frozen --release --features wlr --workspace
 }
 
 package() {

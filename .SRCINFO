@@ -1,6 +1,6 @@
 pkgbase = fauxput
 	pkgdesc = Manage virtual displays on Linux
-	pkgver = 0.8.0
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/bdelwood/fauxput
 	install = fauxput.install
@@ -21,7 +21,7 @@ pkgbase = fauxput
 	provides = fauxput
 	conflicts = fauxput-bin
 	options = !lto
-	source = fauxput-0.8.0.tar.gz::https://github.com/bdelwood/fauxput/archive/refs/tags/v0.8.0.tar.gz
-	sha256sums = 4d8c62e5f6754c1af8613f783f27c2f91bbe4f9ddc992c986ea5f87c60b373b0
+	source = fauxput-0.9.0.tar.gz::https://github.com/bdelwood/fauxput/archive/refs/tags/v0.9.0.tar.gz
+	sha256sums = 27fc3b3353a2501e8904a5a27d474b60795e7962588b7e01233b578e4b26bfd9
 
 pkgname = fauxput
