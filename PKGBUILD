@@ -3,24 +3,24 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=hauler-bin
-pkgver=0.3.1
+pkgver=0.5.0
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/hauler'
 pkgdesc='Fast, resumable download manager: segmented engine, systemd daemon and Kirigami app (prebuilt)'
 license=('GPL-3.0-or-later' 'MIT OR Apache-2.0')
 depends=('libgcc' 'openssl' 'libstdc++' 'glibc' 'qt6-base' 'qt6-declarative' 'kirigami' 'kitemmodels' 'qqc2-desktop-style')
-optdepends=('uq: Downloads widget in the bar, "Download with hauler" in look=see>do_ and the Downloads page in Settings')
-provides=('hauler=0.3.1')
+optdepends=('uq: Downloads widget in the bar, "Download with hauler" in look=see>do_ and the Downloads page in Settings' 'libsecret: remember site logins in the keyring (secret-tool)')
+provides=('hauler=0.5.0')
 conflicts=('hauler' 'oysterav<0.5.0' 'uq<0.3.41')
 install='hauler-bin.install'
 options=('!strip' '!debug')
-source=('hauler-0.3.1-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/hauler/releases/download/v0.3.1/hauler-0.3.1-1-x86_64.pkg.tar.zst')
-noextract=('hauler-0.3.1-1-x86_64.pkg.tar.zst')
-sha256sums=('5afed4adcff745dc840472a1d6a217e3ea37a3712ac15c80a35bbbdda8a91667')
+source=('hauler-0.5.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/hauler/releases/download/v0.5.0/hauler-0.5.0-1-x86_64.pkg.tar.zst')
+noextract=('hauler-0.5.0-1-x86_64.pkg.tar.zst')
+sha256sums=('37aa4b47209645d810c124872867fb219b03128bdb889f26da765eb0a48d6685')
 
 package() {
-    bsdtar -xpf "$srcdir/hauler-0.3.1-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
+    bsdtar -xpf "$srcdir/hauler-0.5.0-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
         --exclude .MTREE --exclude .INSTALL --exclude .CHANGELOG
     [ ! -d "$pkgdir/usr/share/licenses/hauler" ] || mv "$pkgdir/usr/share/licenses/hauler" "$pkgdir/usr/share/licenses/hauler-bin"
 }
