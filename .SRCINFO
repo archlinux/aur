@@ -1,12 +1,12 @@
 pkgbase = mdterm
 	pkgdesc = Render Markdown files beautifully in the terminal
-	pkgver = 1.3.7
+	pkgver = 1.4.0
 	pkgrel = 1
 	url = https://github.com/fasterinnerlooper/mdterm
 	arch = x86_64
 	license = MIT
 	depends = glibc
-	source = https://github.com/fasterinnerlooper/mdterm/releases/download/v1.3.7/mdterm-linux-x64.tar.gz
-	sha256sums = df0e3624b666124a862930f1af7fcdd45c383ec904a234126d958abb328ddfc5
+	source = https://github.com/fasterinnerlooper/mdterm/releases/download/v1.4.0/mdterm-linux-x64.tar.gz
+	sha256sums = 0a1cc871f24d44c8e6c5c081a65839eea057b982a9084b1fb73facf522f28ae3
 
 pkgname = mdterm
