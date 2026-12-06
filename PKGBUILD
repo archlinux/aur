@@ -2,7 +2,7 @@
 
 pkgname=meld-git
 pkgver=3.24.0.479.g4243b18c
-pkgrel=1
+pkgrel=2
 pkgdesc="Meld is a visual diff and merge tool targeted at developers"
 url="https://meldmerge.org/"
 license=(GPL-2.0-or-later)
