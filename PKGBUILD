@@ -1,7 +1,7 @@
 # Maintainer: tee < teeaur at duck dot com >
 
 pkgname=rustunnel-bin
-pkgver=0.8.9
+pkgver=0.8.10
 pkgrel=1
 pkgdesc='Self-hosted, secure tunnel server in Rust'
 arch=(x86_64)
@@ -18,13 +18,13 @@ source=("$_src/releases/download/v$pkgver/rustunnel-v$pkgver-$arch-unknown-linux
   "$_src/raw/v$pkgver/LICENSE"
   "$_src/raw/v$pkgver/deploy/server.toml"
   "$_src/raw/v$pkgver/deploy/rustunnel.service")
-b2sums=('eb745fa79a6f42cc52a6596514665383a292d4c635ce49cedaf2e23bf5f94c1a03750a7e3ce537303f1dc5c9ba7da3964976b636411fa75938f4133b12f70e5b'
-        '271fe025000f9689d8d6762e372f3e03044b3db239de6b064a0ad6ea214b8e273b710b881620c775d58915dda7146a64d8baefec48a76121d8a452aaaa6814dd'
+b2sums=('7388ba8d0f6dedb79cdf9e08aec831a36903f88b04592be4bb02979f267d907b01f9f678ae1acc7cb1cb202f50a51f0dc70be2ed36ed8cd498fd60b89962f52d'
+        'bcb662892042a6405cc62fc7aaf9446bf9115356600fbaadc52e69c8640e2edf56d44f4e5145000cf70c5387d6251ac76cb7afa4716c8e31a60c1e9f872bb933'
         '6e6a9da9488406d5780cbf0952fde9f58dca76c394587b33b6d5eaa390c918b18b1aade7482bf4eb40f26235d56d509c81fe8a373819df5cedd001c338508ae0'
         'fcf6d5b9516ae6d66963f40d4758e7881c6390cebff276310f065db654cc070d7bff2aec214ee2e261703441e006dfa73cd79495e6db89c2c16e4227a829f7ac'
         '9b633d7fec46f2356de4c5d8d0f46cea983ea55fc8f6bbb3b106625d50db6bd8d264a821673e1114b07770b3ac07bdcae9d5a3f04d8e968795d3cab2f6eb33f0')
-b2sums_x86_64=('224d23a691aa55572de2cadfb106df2b1f86cd6b7691281962e81b2ba4346a48f4917a0c7f0a5c159f91e138b63bd00aa7eec96b28b81fe6cb4b37187eb3561b'
-               '60bedc5640942fd11c5b624e89bc9245dde850503fb93e133d4cc1f5aff6bccbf7477c9498b29c844244353179c0921450a39d8d5c64cfc2cff02dac87dbcf61')
+b2sums_x86_64=('817a2c7146400a4a01db39d8054cc2b659379e708df9356e91bc0f57ea22af04cd6ca26e95ff70da39961809c44414b7f7e1ddeb1bde6735bf2b87e64e8d9c71'
+               '0923bb83d499d3a1dba2099404349fd94e65bdc16251d5b8b19e204b2500530a56896e8e3552ad460fbc8f18f14f9001e508adab4034b7d8aaa084b388dcf194')
 
 package() {
   sed -i "s|/local||" rustunnel.service
