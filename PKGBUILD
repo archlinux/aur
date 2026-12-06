@@ -5,7 +5,7 @@
 
 pkgname=artcraft-photocraft-bin
 _pkgname=photocraft
-pkgver=0.24.0
+pkgver=0.24.1
 pkgrel=1
 pkgdesc='Layer-based image and photo editor (prebuilt binaries)'
 arch=('x86_64' 'aarch64')
@@ -39,8 +39,8 @@ sha256sums=('1c7f55355e7d821f9ae1071639d6d58f57480d65128715d409f0da79acff6d64'
             '262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a'
             'a76abf002c49097d146e86740a3105a5d00450b1592e820a1109a8c5680cd697'
             'b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57')
-sha256sums_x86_64=('ca8cf834bd4092bbbe95eaaf163cf837d26aebc82a9a86d52997bce0f463babf')
-sha256sums_aarch64=('169a6e16def2a540b28a20492ce09a43417b04fa9dbc591e9e5d7f817fdd56c9')
+sha256sums_x86_64=('4fb3c548c8c1590252e174730659258c03ba31f1272a33ff146685d373720d4f')
+sha256sums_aarch64=('fe3f0b7a70c440295edfb70ce073c928cb947e92203e36058a3009d8542030bc')
 
 package() {
   cd "$srcdir/$_pkgname-$pkgver-linux-$CARCH"
