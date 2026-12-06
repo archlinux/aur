@@ -1,7 +1,7 @@
 # Maintainer: Daniel Azevedo <daniazevedo77@posteo.net>
 
 pkgname=utumno
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="Quickshell desktop shell for Wayland compositors (bar, launcher, dashboard, greeter)"
 arch=('any')
@@ -23,11 +23,11 @@ optdepends=(
   'screen: start cmus headless from the dashboard (if tmux is missing)'
   'xdg-user-dirs: music picker follows XDG_MUSIC_DIR'
   'greetd: native login greeter (greeter/, set up manually)'
-  'dwl: compositor hosting the greeter (greeter/assets/greet-dwl.sh)'
+  'dwl: compositor hosting the greeter (utumno greeter)'
   'xorg-xinit: X11 sessions from the greeter (startx)'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('6dc986f59cf257e5813d876557916a6989e82ea3ec0585b3538d76655e94f107')
+sha256sums=('a61c2a19372160bc8ae88cab292b4e197b44ea757d3941116160851168685a36')
 
 package() {
     cd "$pkgname-$pkgver"
