@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=turnable-bin
-pkgver=0.8.7
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="VPN core for tunneling through TURN or SFU servers"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/TheAirB
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/turnable-linux-amd64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/turnable-linux-arm64")
 sha256sums=('8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643')
-sha256sums_x86_64=('31df53cdfbd00b58f12619ea42b372009d4a55b464556eb24a5393ee606d7d91')
-sha256sums_aarch64=('e81f88b7f31660bb907c5e5d5c3d388870b6c0b5767a6ab1271b5a61dadb950f')
+sha256sums_x86_64=('2d0fa7c7c4203575201b95994bb74b54257b14ab46c54982269aa1be2a2f715e')
+sha256sums_aarch64=('4d96cbaec44a0f8325f17d370a21e626200a0a174c2298f0dbd2c5bacc46c727')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/turnable"
