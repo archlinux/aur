@@ -9,7 +9,7 @@
 # for where this deviates and why (no --all-features: brygge has none; sha256sums, not the template's
 # b2sums, to match the release's own .sha256 assets).
 pkgname=brygge
-pkgver=0.13.0
+pkgver=0.13.1
 pkgrel=1
 pkgdesc="Carries version-control history between systems: decodes Git, Mercurial, Subversion and CVS into a verifiable IR (built from source)"
 arch=('x86_64' 'aarch64')
@@ -34,7 +34,7 @@ optdepends=('subversion: decode a local SVN repository (dump files need nothing)
 # strip/debug options, unlike brygge-bin (review 084 D-2): a from-source build's own debug data is useful
 # to split out, where a prebuilt release binary's isn't.
 source=("$pkgname-$pkgver.tar.gz::https://github.com/prikk-vcs/brygge/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('60f874e24f7f6022b176ca5686421aaf8df6af1db35406a2144d552850d88f91')
+sha256sums=('c29983588436583f4b00ffe1b669208b44276dd2a58158d229e27a9604d8d904')
 
 prepare() {
     cd "$pkgname-$pkgver"
