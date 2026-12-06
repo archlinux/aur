@@ -1,6 +1,6 @@
 # Maintainer: Ismael Gutiérrez González <frodo_gv@hotmail.com>
 pkgname=('rpfm-bin')
-pkgver=5.3.3
+pkgver=5.3.4
 pkgrel=1
 pkgdesc="A modding tool for modern (since Empire) Total War games. Precompiled version."
 arch=('x86_64')
@@ -12,7 +12,7 @@ conflicts=('rpfm-git')
 _programname=('rpfm')
 
 source_x86_64=("$url/releases/download/v${pkgver}/rpfm-v${pkgver}-x86_64-unknown-linux-gnu.tar.zst")
-sha256sums_x86_64=('7ff31e39eff453a7e13b41bd8721f8f8ee2ca008c201c0eb457c809d5b27ceb8')
+sha256sums_x86_64=('0688b2252557ca02324e5b9b84d5d516f02919c2bce91fbe65514013a14f2664')
 
 package() {
 
