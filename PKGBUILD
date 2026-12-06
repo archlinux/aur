@@ -1,8 +1,8 @@
 # Maintainer: logan_reed <liulingzhang.work@icloud.com>
 
 pkgname=orca-ide
-pkgver=1.4.287
-pkgrel=2
+pkgver=1.4.291
+pkgrel=1
 pkgdesc="Next-gen IDE for parallel agentic development"
 arch=('x86_64' 'aarch64')
 url="https://github.com/stablyai/orca"
@@ -21,11 +21,11 @@ options=('!strip' '!debug')
 # （pkgbuild_editor._update_source_field），所以写死版本号。上游文件名已带版本号，
 # SRCDEST 不会命中旧缓存。LICENSE 取 main 分支：deb 不含 MIT 全文，钉 tag 会在旧 release 删除后断构建
 source=("LICENSE::https://raw.githubusercontent.com/stablyai/orca/main/LICENSE")
-source_x86_64=("https://github.com/stablyai/orca/releases/download/v1.4.287/orca-ide_1.4.287_amd64.deb")
-source_aarch64=("https://github.com/stablyai/orca/releases/download/v1.4.287/orca-ide_1.4.287_arm64.deb")
+source_x86_64=("https://github.com/stablyai/orca/releases/download/v1.4.291/orca-ide_1.4.291_amd64.deb")
+source_aarch64=("https://github.com/stablyai/orca/releases/download/v1.4.291/orca-ide_1.4.291_arm64.deb")
 b2sums=('fdce4a5f4313d37ca3f4a68dc9c31a242cd7f0fb7eae5a9764b9ca79b9316d328d2374154443338f9addc9134490c95fd1973c79c307d5f228f0f37dd6e3fa45')
-b2sums_x86_64=('1a3134b6bac2aac91916e057c26a83f8f7bbb987d54fff26e335a494b7ee0f27ecf0240bf22fea7dae61262e12ba569fa8f48dab977171126a888b2524671b53')
-b2sums_aarch64=('dec539ab8d55acd5386478ffd59f12809b244a3fe98cbe55633942c9b53094104e3232b0f1c9add603a6e31b658b1e162a06f153844ad9691cd335e841741daf')
+b2sums_x86_64=('8945c8928c03f1bcbaec3f0c7100dcff1d1b7938184a9025a8908829ce86c5f60a5d1f1a9cc535f7434f242103535c50f4124103307aa5ec4d3ad20ac83fa5bf')
+b2sums_aarch64=('997f2b75cb8dade56f610759023221d0df106e22080eb7e1efd50afd572a01635ec98e14a76d3ca4eb1dab1d6de089e6c1342bdb4c2dd1d14e6a75fc810f204a')
 
 package() {
     bsdtar --no-same-owner -xf data.tar.* -C "${pkgdir}/"
