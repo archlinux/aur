@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Local-first cross-platform diff and merge tool"
 
-pkgver=0.204.0
+pkgver=0.205.0
 pkgrel=1
 
 arch=('x86_64')
@@ -33,13 +33,13 @@ source=("METAINFO-${pkgver}.xml::${_ghurlraw}/packaging/linux/io.github.${_appna
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE"
 		"NOTICE-${pkgver}::${_ghurlraw}/NOTICE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${pkgver}/${_appname}-v${pkgver}-${_barch[0]}.tar.gz")
-sha256sums=('33a8b53df2d90c227b259a77b42559914deead2de59dd3ed9963253bf3da93bc'
+sha256sums=('db43feebdff569afe0d93f9ae32008820b2b81055a2824ea52ca0fd8edd45dbd'
             '2efcb7ce46b6060034a41f1b9003837c56774d2f9d54c6979cc7c75c8676882a'
             '35766d3d70744fb8fe544fa89e50592749003cc99e35b7d65a6b12a02002e692'
-            '5a4086e8cae9d35e8905936bb6e320b8d76e710af3c3b5aff18cfa5e99747e7b'
+            '362041a325a76fad1396687ad6aa1e492abca12fea04c99b55e59b13c8208bda'
             'f651689716d7e61870c050334baf1bfc0e44a2fb8f39c68b2a1412de140f97fe'
             '8aa452d4de64938dbe60eb883a57780f7cb889a96db3c29aaa5fb9b9966de004')
-sha256sums_x86_64=('2333667eeb02f55ebcdb46e247c01d66d9be499cc2c1d9c933444f5ddffc7101')
+sha256sums_x86_64=('ca74e05e1d539cfaffbc7c878ee0c55280f26d7d1616ca07661a2fcfc1c74432')
 
 
 prepare() {
