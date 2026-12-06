@@ -12,7 +12,7 @@
 # is an absolute symlink — safe by design.
 
 pkgname=c0wrk-zabbius-git
-pkgver=0.18.0.r38.ga7913bb1
+pkgver=0.19.0.r1.gb6a93ae7
 pkgrel=1
 pkgdesc='Desktop AI coding-agent built with Wails (Go + React) — CPU flavor, git build'
 arch=(x86_64 aarch64)
@@ -34,7 +34,7 @@ options=(!strip)
 # `wails` is NOT a makedepend: build() compiles the CLI from source at the
 # version the wails/v2 library pins in go.mod (v2.16.0).
 source=(
-  'c0wrk::git+https://github.com/zabbius/c0wrk.git#commit=a7913bb139fcbe0d1ea097e37e3efa3816753377'
+  'c0wrk::git+https://github.com/zabbius/c0wrk.git#commit=b6a93ae7c4417c71ff6285e84b347b943af5b554'
   'c0wrk.desktop'
 )
 sha256sums=(
