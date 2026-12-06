@@ -1,6 +1,6 @@
 pkgbase = latte-dock-ng
 	pkgdesc = Latte is a dock based on plasma frameworks that provides an elegant and intuitive experience for your tasks and plasmoids
-	pkgver = 1.5.0
+	pkgver = 1.5.2
 	pkgrel = 1
 	url = https://github.com/ruizhi-lab/latte-dock-ng
 	arch = x86_64
@@ -40,7 +40,7 @@ pkgbase = latte-dock-ng
 	depends = wayland
 	provides = latte-dock
 	conflicts = latte-dock
-	source = latte-dock-ng-1.5.0.tar.gz::https://github.com/ruizhi-lab/latte-dock-ng/archive/v1.5.0.tar.gz
-	sha256sums = 05f1f62f7628408584b6bdd6c6a31c6779c9766a2f0f0c84a4e642145eb95c41
+	source = latte-dock-ng-1.5.2.tar.gz::https://github.com/ruizhi-lab/latte-dock-ng/archive/v1.5.2.tar.gz
+	sha256sums = 831931660627490ce6b152197de4aa9ab604185ada6bbdd49a43944df224df2b
 
 pkgname = latte-dock-ng
