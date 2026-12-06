@@ -1,4 +1,4 @@
-# Maintainer: Unisic maintainers <https://github.com/unisic/unisic/issues>
+# Maintainer: Unisic maintainers <contact@unisic.app>
 #
 # AUR source package. Deliberately NOT a copy of packaging/arch/PKGBUILD:
 # that one feeds OBS and the GitHub release asset, and its unisic.install
@@ -8,12 +8,12 @@
 # recipes with packaging/aur/sync.sh rather than editing pkgver by hand.
 
 pkgname=unisic
-pkgver=0.8.9
+pkgver=0.8.10
 pkgrel=1
 pkgdesc='Capture, annotate, record and share your screen on Linux Wayland'
 arch=('x86_64')
 url='https://github.com/unisic/unisic'
-license=('GPL-3.0-or-later')
+license=('GPL-3.0-or-later' 'CC-BY-4.0' 'Unicode-3.0' 'Apache-2.0')
 # Unisic has no optional dependencies. Every compile-time gate is a hard build
 # requirement - CMake stops at configure time naming the package to install -
 # so every library those gates detect is a hard runtime one too:
@@ -52,7 +52,11 @@ depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'qt6-wayland' 'qt6-multimedia'
          'qt6-multimedia-ffmpeg' 'pipewire' 'pipewire-audio' 'ffmpeg' 'grim' 'wl-clipboard' 'curl' 'zip'
          'xdg-desktop-portal' 'tesseract' 'leptonica' 'tesseract-data-eng' 'tesseract-data-pol'
          'tesseract-data-osd' 'layer-shell-qt' 'zxing-cpp' 'kguiaddons' 'libinput'
-         'hicolor-icon-theme' 'libx11' 'libxext' 'libxfixes' 'libxcb')
+         'hicolor-icon-theme' 'libx11' 'libxext' 'libxfixes' 'libxcb' 'onnxruntime')
+# ONNX Runtime is dlopen()ed, never linked: it runs PaddleOCR, the default OCR
+# engine, and background removal. 'onnxruntime' is the virtual every variant
+# provides, so a CUDA or ROCm build already installed satisfies it; on a fresh
+# install pacman offers onnxruntime-cpu first, the build Unisic uses anyway.
 # Only the build-time-exclusive tools: everything else this links against is
 # already a runtime dependency above, and Arch's guidelines want each package
 # listed once. `wayland` is here for wayland-scanner, and
@@ -69,9 +73,9 @@ depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'qt6-wayland' 'qt6-multimedia'
 # them here states the gate without duplicating a runtime entry.
 makedepends=('cmake' 'ninja' 'pkgconf' 'qt6-tools' 'wayland' 'plasma-wayland-protocols'
              'systemd-libs' 'libpipewire')
-# The only optdepends that survive the no-optional-dependencies rule, because
-# a portal backend is neither a feature gate nor a library this binary links:
-# it is a session component with several mutually exclusive providers. The
+# The only optdepends that survive the no-optional-dependencies rule. A portal
+# backend is neither a feature gate nor a library this binary links: it is a
+# session component with several mutually exclusive providers. The
 # virtual 'xdg-desktop-portal-impl' would state it as a hard depend, but a
 # virtual with more than one provider makes makepkg prompt for a choice, and
 # an AUR helper running --noconfirm would silently pick the first one for the
@@ -87,7 +91,7 @@ conflicts=('unisic-bin')
 # a complete one (superproject + kit concatenated) and attaches it under this
 # name; unisic-bin already sources a release asset the same way.
 source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('f84b485ca369a98f8b362e217ccffd3239b118f84d5a29c970ea3055ea276d76')
+sha256sums=('4fc0dc7c43d4125cf6011338bc7fc9bd08627cff0a74f83326f845c487d7c3a6')
 
 build() {
     # Without an explicit build number CMake defaults UNISIC_BUILD to "dev",
