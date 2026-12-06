@@ -1,6 +1,6 @@
 # Maintainer: Martin Alstrup <martin@rcz.dk>
 pkgname=triforce-oot
-pkgver=0.8.3
+pkgver=0.9.3
 pkgrel=1
 pkgdesc="Triforce build tools"
 arch=('x86_64')
@@ -29,7 +29,7 @@ source=("triforce::git+https://git.triforceproject.com/triforce/source.git#tag=v
         "VulkanMemoryAllocator-${_vma}.tar.gz::https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator/archive/refs/tags/v${_vma}.tar.gz"
         'triforce-oot'
         'triforce-oot.desktop')
-sha256sums=('b59c6c22edb9f2514adfeaa3bf25624f08adf68de3a6cd34a46edb20c8b3f1cc'
+sha256sums=('c1728594d9007f6663268d6e4406a8ef2af55861fe9ff7843d3fc0bde8ed0804'
             'c4f6bbe6b5a45c2eb610ca9d231158e313086d5b1a40c9922cb42b597419b14e'
             '77140ae7e5ba3a598f6b3a9be69326a34184d3ae35c85ed263ad3fd4066df0ba'
             '4f37d03357611b1774964bca33950e7f1aa2f99604c9c226196b71fc60dc3a6e')
