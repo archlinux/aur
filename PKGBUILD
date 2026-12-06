@@ -1,6 +1,6 @@
 # Maintainer: Austin Riba <austin@m51.io>
 pkgname=gelly
-pkgver=2.1.0
+pkgver=2.2.0
 pkgrel=1
 pkgdesc="Jellyfin and Subsonic music player"
 url="https://github.com/Fingel/gelly"
@@ -8,9 +8,9 @@ license=("GPL-3.0-or-later")
 depends=("libadwaita" "gst-plugins-good" "org.freedesktop.secrets")
 makedepends=("cargo" "gettext")
 arch=("x86_64" "aarch64")
-options=(!lto)
+options=(!lto !debug)
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Fingel/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-sha512sums=("154180d5d4d214d3ff82012d04cc642759581ef93e644825fd1b6306e8df084818310a6681347580c1b7aa1e4479cff7c685f056303c5dadba3c282db7c1cbb7")
+sha512sums=("12a57ebacd9f6dffdffd7d43f8c7262a6a532f944d5abb9d8e44a07ed0a43041c636a7fec55227aa75493bfddc97cd0197f3eab7eebf83f9059c2c3a832d1427")
 
 prepare() {
     cd "$pkgname-$pkgver"
