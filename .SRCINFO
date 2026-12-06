@@ -1,6 +1,6 @@
 pkgbase = sozoro-bin
 	pkgdesc = Desktop client for driving Codex, Claude and Antigravity agents
-	pkgver = 1.209.0
+	pkgver = 1.211.0
 	pkgrel = 1
 	url = https://github.com/K9i-0/sozoro
 	arch = x86_64
@@ -13,10 +13,10 @@ pkgbase = sozoro-bin
 	conflicts = cc-pocket-bin
 	options = !strip
 	options = !debug
-	source = sozoro-bin-1.209.0.tar.gz::https://github.com/K9i-0/sozoro/releases/download/linux%2Fv1.209.0%2B379/CC-Pocket-linux-x64-v1.209.0.tar.gz
+	source = sozoro-bin-1.211.0.tar.gz::https://github.com/K9i-0/sozoro/releases/download/linux%2Fv1.211.0%2B381/CC-Pocket-linux-x64-v1.211.0.tar.gz
 	source = com.k9i.ccpocket.desktop
-	source = LICENSE::https://raw.githubusercontent.com/K9i-0/sozoro/linux%2Fv1.209.0%2B379/LICENSE
-	sha256sums = d4b4f26150e268cbfcfad9f91b820aea3f4415bb94944de28a7ab21000af6d47
+	source = LICENSE::https://raw.githubusercontent.com/K9i-0/sozoro/linux%2Fv1.211.0%2B381/LICENSE
+	sha256sums = efc0315297dd22036e223ed22a28fc622789ecfdf0f18d6793843f77f7e9ed21
 	sha256sums = SKIP
 	sha256sums = 738b2c95e9933f9c75149e12f3d4a258e6ec996ac64bf39b1adbf426055ff57c
 
