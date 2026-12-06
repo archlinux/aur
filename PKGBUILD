@@ -1,8 +1,8 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=intel-graphics-compiler-bin
-pkgver=2.42.6
-_build=23070
+pkgver=2.43.9
+_build=23453
 _oclcommit=b953eceebb0abc6ea954a14545420e3f97540a77
 pkgrel=1
 epoch=1
@@ -31,10 +31,10 @@ noextract=("intel-igc-core-${pkgver%%.*}_${pkgver}+${_build}_amd64.deb"
            "intel-igc-core-devel_${pkgver}+${_build}_amd64.deb"
            "intel-igc-opencl-${pkgver%%.*}_${pkgver}+${_build}_amd64.deb"
            "intel-igc-opencl-devel_${pkgver}+${_build}_amd64.deb")
-sha256sums=('e20539632f2d99875d8f8b225d5da58b31f98baa54bb47c6328aa98ec473ab9d'
-            'aa621c9b19a9ce022311b5ede94a7e8e9b867e3713006ea65f260a8e69b4ea34'
-            '7f5593cf828503ffb8450967768bde9209e22753bc576296e846b5a751011fa3'
-            '81197dd13a3afa6f473bf42f2aba82bfa4ee03cccf5c1b5c068f632d975442c5'
+sha256sums=('552916f771d8ec69a04e88f7c5a760f29c9cb2302dbf721ebde2144eae94817f'
+            '18c5ba7a3ff004913d1a134c915cbe584cc8832c07d0d43a0b86bab801cfddef'
+            'aec09bf2e1f30f6bfb79597a42b3f7d9935c5835c5cfbf863f28ceff48fc88d6'
+            'ddff361a07e12172cc1982911f549adfc2f5db31df648cd2dfb369d056cd526d'
             'cab1c3d13c417fd78017e4d5388a87c0f54c137aedf30861119a7f2a397f445c'
             '72d9ed65b0068110b0dcef7e2b52cd32d90ceaeb743b7b6fb8ad07265f230716')
 
