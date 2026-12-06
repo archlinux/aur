@@ -1,6 +1,6 @@
 pkgbase = vuetorrent-git
 	pkgdesc = The sleekest looking WEBUI for qBittorrent made with Vuejs! (git)
-	pkgver = latest_nightly.r0.g77e13af
+	pkgver = 2.38.0.r0.g77e13af
 	pkgrel = 1
 	url = https://github.com/VueTorrent/VueTorrent
 	install = vuetorrent-git.install
