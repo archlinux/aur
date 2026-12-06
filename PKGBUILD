@@ -1,7 +1,7 @@
 # Maintainer: irq-notlessoreq <itistotalbotnet+aur AT SIGN gmail DOT com>
 
 pkgname=libva-intel-driver-irql
-pkgver=2.4.5
+pkgver=2.4.6
 pkgrel=1
 pkgdesc='VA-API implementation for Intel G45 and HD Graphics family (IRQL fork)'
 arch=(x86_64)
@@ -18,7 +18,7 @@ makedepends=(
 provides=('libva-intel-driver')
 conflicts=('libva-intel-driver')
 replaces=('libva-driver-intel')
-source=(git+https://github.com/irql-notlessorequal/intel-vaapi-driver.git#tag=0b648be50cd80e16469c135c76ff61bbd2f2d12b)
+source=(git+https://github.com/irql-notlessorequal/intel-vaapi-driver.git#tag=bf0fd25fe880c619a0595799535cf6d5f8391306)
 sha256sums=('SKIP')
 
 pkgver() {
