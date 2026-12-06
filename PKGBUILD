@@ -2,7 +2,7 @@
 _base=ambivalent
 pkgname=python-${_base}
 pkgdesc="Styles for Matplotlib"
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 arch=(any)
 url="https://github.com/saforem2/${_base}"
@@ -11,7 +11,7 @@ depends=(python-matplotlib python-seaborn python-requests python-colormaps)
 makedepends=(python-build python-installer python-hatchling python-wheel)
 checkdepends=(python-pytest)
 source=(https://pypi.org/packages/source/${_base::1}/${_base}/${_base}-${pkgver}.tar.gz)
-sha512sums=('603ccfa01fd77ab48b6b06981b3d08ecfd17c6f9d3bb3973bb59fc7130da5bc2777004d55a1db2d5cc109eea90cdb7105f2784384f77122e85ea5cc2af804381')
+sha512sums=('467a06de44d746a7bc4c2fd929d4dfc366c13c6877a8936a1ddf4c859827d4499749a17b822766e0301ee480aed55c6294fb3b30f2e386c2e5d90e29feed5c4d')
 
 build() {
   cd ${_base}-${pkgver}
