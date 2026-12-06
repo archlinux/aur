@@ -23,7 +23,7 @@ options=('!debug' '!strip')
 
 source=("https://github.com/mijocecr/samba-util/releases/download/samba-util_v4.6.2/SAMBA-Util.tar.gz")
 
-sha256sums=('c52ec394b02d49a97b45b75b00a04947a8486223a51be853fd96770b2625efcd')
+sha256sums=('f9de3703ff7f3dde295be72c98318d999a8520047d1b586ef690f277706c5946')
 
 package() {
   # Create the destination tree under /usr/lib
