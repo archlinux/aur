@@ -1,14 +1,14 @@
 # Maintainer: osch <oliver@luced.de>
 pkgname=blitzview-git
-pkgver=0.0.0.r3.g37a28d3
+pkgver=0.0.0.r20.g52fb5a3
 pkgrel=1
 pkgdesc="Fast Qt6 media browser for images and videos with grid/table view, thumbnails and metadata tags"
 arch=('x86_64' 'aarch64')
 url="https://github.com/blitzview-org/blitzview"
 license=('GPL-3.0-or-later')
-depends=('qt6-base' 'qt6-multimedia' 'qt6-multimedia-ffmpeg' 'ffmpeg' 'hicolor-icon-theme')
+depends=('qt6-base' 'qt6-multimedia' 'qt6-multimedia-ffmpeg' 'ffmpeg' 'lexiftool' 'hicolor-icon-theme')
 makedepends=('git' 'cmake' 'ninja' 'pkgconf')
-optdepends=('perl-image-exiftool: capture time and user tags (metadata features)'
+optdepends=('udisks2: detect and mount removable media'
             'kimageformats: additional image format plugins (XCF, PSD, TGA, ...)')
 provides=('blitzview')
 conflicts=('blitzview')
