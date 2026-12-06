@@ -1,5 +1,5 @@
 pkgbase = zalo-for-linux-git
-	pkgdesc = Zalo for Linux — unofficial port with ZaDark, running on system Electron 22
+	pkgdesc = Zalo for Linux — unofficial port with ZaDark, running on system Electron 43
 	pkgver = 26.11.10+26.3.r386.784f24f
 	pkgrel = 1
 	epoch = 3

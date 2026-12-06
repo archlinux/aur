@@ -1,6 +1,6 @@
 # Maintainer: Nguyen Hoang Ky <nhktmdzhg at gmail dot com>
 pkgname=zalo-for-linux-git
-pkgdesc="Zalo for Linux — unofficial port with ZaDark, running on system Electron 22"
+pkgdesc="Zalo for Linux — unofficial port with ZaDark, running on system Electron 43"
 arch=('x86_64' 'aarch64')
 url="https://github.com/doandat943/zalo-for-linux"
 license=('BSD-3-Clause')
@@ -66,34 +66,36 @@ prepare() {
 
 build() {
     cd "$srcdir/$pkgname"
-    
+
     # Zalo version = repo's latest tag, same number as the DMG on zadn.vn
     export ZALO_VERSION="$(git describe --tags --abbrev=0)"
     export ZADARK_VERSION="$(node -p "require('./vendor/zadark/package.json').version")"
-    
+
     # npm >= 12 blocks git deps (crx in zadark's lockfile) — allow-git=all
     # scripts skipped, so fetch sqlite3's N-API v6 prebuilt manually
     export npm_config_allow_git="all"
     npm ci --ignore-scripts --no-audit --no-fund
     (cd node_modules/sqlite3 && npx prebuild-install -r napi)
-    
-    node scripts/download.js
-    node scripts/prepare-zadark.js
-    node scripts/prepare-app.js
-    node scripts/clean-unused.js
-    node scripts/integrate-zadark.js
+
+    npm run ts:build
+
+    node build/scripts/download.js
+    node build/scripts/prepare-zadark.js
+    node build/scripts/prepare-app.js
+    node build/scripts/clean-unused.js
+    node build/scripts/integrate-zadark.js
 }
 
 package() {
     cd "$srcdir/$pkgname"
     local _lib="$pkgdir/usr/lib/zalo"
-    
-    install -d "$_lib" "$_lib/plugins"
-    cp -a main.js package.json app plugins "$_lib/"
-    cp -a native/engines/zcall "$_lib/zcall-native"
+    install -d "$_lib" "$_lib/build"
+    cp -a build/main.js build/plugins "$_lib/build/"
+    cp -a app package.json "$_lib/"
+    cp -a build/native/engines/zcall "$_lib/zcall-native"
     # gulp leaves the o+w bit on app/pc-dist/zadark; packages must not be world-writable
     chmod -R o-w "$_lib"
-    
+
     install -Dm755 "$srcdir/zalo.sh" "$pkgdir/usr/bin/zalo"
     install -Dm644 "$srcdir/zalo.desktop" "$pkgdir/usr/share/applications/zalo.desktop"
     install -Dm644 app/pc-dist/favicon-512x512.png \
