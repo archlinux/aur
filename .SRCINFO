@@ -1,6 +1,6 @@
 pkgbase = typbase
 	pkgdesc = Local-first knowledge base made for Typst and the Atmosphere.
-	pkgver = 0.5.5
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/lemueldls/typbase
 	arch = x86_64
@@ -30,7 +30,7 @@ pkgbase = typbase
 	depends = openssl
 	options = !strip
 	options = !emptydirs
-	source = typbase-v0.5.5.tar.gz::https://github.com/lemueldls/typbase/archive/refs/tags/typbase-v0.5.5.tar.gz
-	sha256sums = 09e42cce0d720cb497b4c911cdb4949b116b45a53e78f3b535023cbf6740f44f
+	source = typbase-v0.6.0.tar.gz::https://github.com/lemueldls/typbase/archive/refs/tags/typbase-v0.6.0.tar.gz
+	sha256sums = f4d92713acb971762a17ec3af39cf3703a5570b591ca1986e88ad012ae093c8b
 
 pkgname = typbase
