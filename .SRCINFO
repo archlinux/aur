@@ -1,6 +1,6 @@
 pkgbase = nub-bin
 	pkgdesc = The fast all-in-one Node.js toolkit
-	pkgver = 0.11.3
+	pkgver = 0.11.4
 	pkgrel = 1
 	url = https://nubjs.com
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = nub-bin
 	depends = libgcc
 	provides = nub
 	conflicts = nub
-	source = LICENSE::https://raw.githubusercontent.com/nubjs/nub/refs/tags/v0.11.3/LICENSE
+	source = LICENSE::https://raw.githubusercontent.com/nubjs/nub/refs/tags/v0.11.4/LICENSE
 	sha256sums = 950fffd5e5c4c4be9e44ccf80bcf5147b25afc19bfef2f53a1e87facb1144b66
-	source_x86_64 = nub-0.11.3-x86_64.tar.xz::https://github.com/nubjs/nub/releases/download/v0.11.3/nub-linux-x64.tar.gz
-	sha256sums_x86_64 = 3430879ce61091d9a017df1f6e24596a7d3539756039e6b2154364380c526fb8
-	source_aarch64 = nub-0.11.3-aarch64.tar.xz::https://github.com/nubjs/nub/releases/download/v0.11.3/nub-linux-arm64.tar.gz
-	sha256sums_aarch64 = 92b38a35840e24367ddd535ad880a50e9f080307173bc3692d44d97030ffd6fd
+	source_x86_64 = nub-0.11.4-x86_64.tar.xz::https://github.com/nubjs/nub/releases/download/v0.11.4/nub-linux-x64.tar.gz
+	sha256sums_x86_64 = 7a19953c7631db702fc18cadd36678a1aa426f192e8a4e5a5a03777f65faf373
+	source_aarch64 = nub-0.11.4-aarch64.tar.xz::https://github.com/nubjs/nub/releases/download/v0.11.4/nub-linux-arm64.tar.gz
+	sha256sums_aarch64 = 12e61998e62a8b3594478daa6c0de791bf4027d8dda9400558a612834533bf4c
 
 pkgname = nub-bin
