@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=gokr-rsync-bin
-pkgver=0.3.11
+pkgver=0.3.12
 pkgrel=1
 pkgdesc="rsync implementation in Go: client and server for sending and receiving files"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/rsync_Linux_x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/rsync_Linux_arm64.tar.gz")
-sha256sums_x86_64=('16951ac7541d1be399bf8a9213a8d03670b99329f6a773762d067b16b76fe472')
-sha256sums_aarch64=('dbc36496f1c34d13ca6f629bb4878408e783c23b52c9fe3d8a1dbcdbeadc62c0')
+sha256sums_x86_64=('0be5745a035e8e6021af32061d442a0de0903e96cff90e8eb2b8e3483773cb53')
+sha256sums_aarch64=('9f07c41ce1489a5a3d0e9618b240fe3df6c71c84b7e53f45369455a4af75a830')
 
 package() {
   install -Dm755 "gokr-rsync" "${pkgdir}/usr/bin/gokr-rsync"
