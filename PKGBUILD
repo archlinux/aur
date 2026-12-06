@@ -2,7 +2,7 @@
 # Builds from the release's prebuilt Exact tarball (the Exact app needs the
 # Exact toolchain, so it is not compiled here).
 pkgname=regina-app
-pkgver=0.1.41
+pkgver=0.1.42
 pkgrel=1
 pkgdesc="Regina desktop terminal for regina-core hosts (Exact build)"
 arch=('x86_64')
@@ -23,11 +23,11 @@ optdepends=(
 conflicts=('regina-app-bin')
 options=('!strip' '!debug')
 source=(
-  "regina-exact-linux-x86_64.tar.gz::https://github.com/patcito/regina/releases/download/v0.1.41/regina-exact-linux-x86_64.tar.gz"
+  "regina-exact-linux-x86_64.tar.gz::https://github.com/patcito/regina/releases/download/v0.1.42/regina-exact-linux-x86_64.tar.gz"
   "regina.desktop"
 )
 sha256sums=(
-  'f32351e34b8646c4701cd962978b716b00f35d2e7ac5214b51bfe5f4e1f9e56b'
+  '1def8c2b46436711f03b693882536841bfedfcb436d53d1a8def4810f00684b4'
   '34f4fd9a63bf66de42c79030efd8a02938a839b62e388cf39c2531eb865f1bfc'
 )
 noextract=("regina-exact-linux-x86_64.tar.gz")
