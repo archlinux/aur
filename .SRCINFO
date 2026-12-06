@@ -1,6 +1,6 @@
 pkgbase = kitty-tune-bin
 	pkgdesc = SoundCloud and YouTube music player (upstream binary)
-	pkgver = 1.9.0
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://github.com/alan7383/KittyTuneDesktop
 	arch = x86_64
@@ -36,15 +36,15 @@ pkgbase = kitty-tune-bin
 	depends = systemd-libs
 	depends = xdg-utils
 	depends = zlib
-	provides = kitty-tune=1.9.0
+	provides = kitty-tune=2.0.0
 	conflicts = kitty-tune
-	noextract = kitty-tune-bin-1.9.0-x86_64.deb
-	noextract = kitty-tune-bin-1.9.0-aarch64.deb
+	noextract = kitty-tune-bin-2.0.0-x86_64.deb
+	noextract = kitty-tune-bin-2.0.0-aarch64.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = kitty-tune-bin-1.9.0-x86_64.deb::https://github.com/alan7383/KittyTuneDesktop/releases/download/v1.9.0/kitty-tune_1.9.0_amd64.deb
-	sha256sums_x86_64 = f1e12a57b94b095eddf82d950aebebebe7289cd607a03fa1e14d52a28400eed4
-	source_aarch64 = kitty-tune-bin-1.9.0-aarch64.deb::https://github.com/alan7383/KittyTuneDesktop/releases/download/v1.9.0/kitty-tune_1.9.0_arm64.deb
-	sha256sums_aarch64 = 76bf75591e38e26ecc47c359c25eafd7cc056bdd0f2f3ab037f29d995980c4d5
+	source_x86_64 = kitty-tune-bin-2.0.0-x86_64.deb::https://github.com/alan7383/KittyTuneDesktop/releases/download/v2.0.0/kitty-tune_2.0.0_amd64.deb
+	sha256sums_x86_64 = 48fbad8c916112e2f9cd4f1065d6db28e5cad2582a077646ded3ff77b02ed38b
+	source_aarch64 = kitty-tune-bin-2.0.0-aarch64.deb::https://github.com/alan7383/KittyTuneDesktop/releases/download/v2.0.0/kitty-tune_2.0.0_arm64.deb
+	sha256sums_aarch64 = a9a815388f188be52935ee6f1ed2b2c4e80ef9d0790274a6da44b131de6390b5
 
 pkgname = kitty-tune-bin

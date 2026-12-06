@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=kitty-tune-bin
-pkgver=1.9.0
+pkgver=2.0.0
 pkgrel=1
 pkgdesc="SoundCloud and YouTube music player (upstream binary)"
 arch=('x86_64' 'aarch64')
@@ -23,8 +23,8 @@ options=('!strip' '!debug')
 source_x86_64=("${pkgname}-${pkgver}-x86_64.deb::https://github.com/alan7383/KittyTuneDesktop/releases/download/v${pkgver}/kitty-tune_${pkgver}_amd64.deb")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.deb::https://github.com/alan7383/KittyTuneDesktop/releases/download/v${pkgver}/kitty-tune_${pkgver}_arm64.deb")
 noextract=("${pkgname}-${pkgver}-x86_64.deb" "${pkgname}-${pkgver}-aarch64.deb")
-sha256sums_x86_64=('f1e12a57b94b095eddf82d950aebebebe7289cd607a03fa1e14d52a28400eed4')
-sha256sums_aarch64=('76bf75591e38e26ecc47c359c25eafd7cc056bdd0f2f3ab037f29d995980c4d5')
+sha256sums_x86_64=('48fbad8c916112e2f9cd4f1065d6db28e5cad2582a077646ded3ff77b02ed38b')
+sha256sums_aarch64=('a9a815388f188be52935ee6f1ed2b2c4e80ef9d0790274a6da44b131de6390b5')
 
 package() {
   bsdtar -xOf "$srcdir/${pkgname}-${pkgver}-${CARCH}.deb" 'data.tar.*' \
