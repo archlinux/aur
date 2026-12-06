@@ -1,4 +1,5 @@
-# Maintainer: Kyle Manna <kyle[at]kylemanna[d0t]com>
+# Maintainer: Ivan Shapovalov <intelfx@intelfx.name>
+# Contributor: Kyle Manna <kyle[at]kylemanna[d0t]com>
 
 pkgname=backblaze-b2
 _pkgname=b2
