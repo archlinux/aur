@@ -14,7 +14,7 @@
 # Publication target: aur.archlinux.org/packages/dot-cli-git
 
 pkgname=dot-cli-git
-pkgver=0.2.562
+pkgver=0.2.563
 pkgrel=1
 pkgdesc='Declarative dotfiles CLI for macOS, Linux, WSL, and PowerShell'
 arch=('any')
@@ -31,7 +31,7 @@ makedepends=('make')
 provides=('dot' 'dotfiles')
 conflicts=('dot' 'dotfiles')
 source=("dot-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/dot-${pkgver}.tar.gz")
-sha256sums=('da2d4328c6d0f071b8ce8039c1900b3b7611c6b0c81c05b1489dd6175104b22a')
+sha256sums=('b3949bb554e2a406926707cf2ab0f3284737ce32ae912c3897b8b69487a69673')
 
 package() {
   cd "${srcdir}/dot-${pkgver}" || return 1
