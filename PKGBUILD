@@ -28,7 +28,7 @@ _harness=0.2.0-beta.16
 # 载荷声明的 Node 版本；官方 deb 运行时尚未跟上时用它替换运行时 node。
 _nodever=22.23.4
 pkgver=${_pkgver}_${_build}
-pkgrel=2
+pkgrel=3
 pkgdesc="腾讯云代码助手推出的 AI Agent 办公工具"
 arch=('x86_64' 'aarch64')
 url="https://www.workbuddy.cn/app"
@@ -97,7 +97,7 @@ noextract=(
 sha256sums=(
   '66575261903954ffac5e7b0f7e3c331c4cfcd266e81bb825e7af1ff264131c1a'  # port.sh
   'ca8662605d323ad64d32fe90a907fa5803eed0e02687c14e7262c4ad467f51dc'  # asar.cjs
-  'ef449e419c330ddea5f0f288df65d62f84f019b21b3ce1e6dae45809d54f9c8f'  # patch.cjs
+  '3075ee2d3800097f4919ecd13a91c6a8d957558790bf6ceea331029bb8d3b787'  # patch.cjs
   '08679e5b3425f9d60ba1a27e4478845293aba0722cdd0c33b604be35c79d026a'  # verify-native.cjs
   'b84bfec17cf7eb6478567b292e907faf454327a0509f6993996e5aaa87eda119'  # WorkBuddy.desktop
   '7bb2f875b641770db3918eca62831398ef5328ce516f3dce37b899cfcf8e2054'
