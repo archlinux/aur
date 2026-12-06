@@ -6,7 +6,7 @@
 #   4. Build and test (run: makepkg -sf)
 # (credit to aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=open-webui-desktop-bin for the directions):
 pkgname=radiance-inference
-pkgver=2.5.0
+pkgver=2.6.0
 pkgrel=1
 pkgdesc="C++20 LLM inference server for AMD GPUs (primarily gfx1201) with OpenAI-compatible HTTP API (release)"
 arch=('x86_64')
@@ -30,13 +30,15 @@ source=("https://codeberg.org/StillDeadcode/radiance/archive/v${pkgver}.tar.gz"
         radiance.yaml
         radiance.env
         inkling2-format-security.patch
-        r4d-selftest-chrono-order.patch)
-sha256sums=('6846b2a706959cb9e20aaa1c8cc6dab3fbc153c26a537e0925d4b1069f3dbddb'
+        r4d-selftest-chrono-order.patch
+        qwenimageeditplus-format-security.patch)
+sha256sums=('c93bd7f37dceb4286575437fecd4b34f09e41662ece7544e76a2d86015d5593c'
             'c903669f221faea09545b70525f780001d73648c66cfc472ac9b23df23956400'
             'f03e9c85f9540527b2d1a756238fb3dd25c1e4718c78b48eb0e0ef8b3313c9e5'
             'b688df0cef638cb046daa901c0d1861441fa9f23a0932a51a816977c0d5e5fd5'
             'fa0eca1c4cb8be25bac75aeef973abf44e333df08c58054f36eaa8de2109e951'
-            'cc16e44a4ac9b152833159b24e4a3ac261ad65b486182d31987242d70291d4aa')
+            'cc16e44a4ac9b152833159b24e4a3ac261ad65b486182d31987242d70291d4aa'
+            '36a1b884e4460b8297b09eac3367d17c47171f93b9856f2eb4fff47f82183022')
 # Upstream builds with -Wall -Wextra only; Arch's makepkg.conf CFLAGS add
 # -Werror=format-security, which is fatal on inkling2.cpp's nm.f(names[s]).
 
@@ -48,6 +50,7 @@ _hip_archs='gfx1201'
 prepare() {
   patch -p1 -N -i "${srcdir}/inkling2-format-security.patch"
   patch -p1 -N -i "${srcdir}/r4d-selftest-chrono-order.patch"
+  patch -p1 -N -i "${srcdir}/qwenimageeditplus-format-security.patch"
 }
 
 build() {
