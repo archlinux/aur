@@ -1,7 +1,8 @@
 # Maintainer: LIghtJUNction <https://github.com/LIghtJUNction>
 pkgname=oh-my-ztty-git
-pkgver=0.2.21.r167
+pkgver=r169.gef3ef7edbbee
 pkgrel=1
+epoch=1
 pkgdesc='Rolling Project Z terminal workspace with shell presets and tool integration'
 arch=('any')
 url='https://github.com/LIghtJUNction/oh-my-ztty'
@@ -24,7 +25,7 @@ sha256sums=('SKIP')
 
 pkgver() {
     cd "$srcdir/oh-my-ztty"
-    printf '%s.r%s\n' "$(cat VERSION)" "$(git rev-list --count HEAD)"
+    printf 'r%s.g%s\n' "$(git rev-list --count HEAD)" "$(git rev-parse --short=12 HEAD)"
 }
 
 check() {

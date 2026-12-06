@@ -1,7 +1,8 @@
 pkgbase = oh-my-ztty-git
 	pkgdesc = Rolling Project Z terminal workspace with shell presets and tool integration
-	pkgver = 0.2.21.r167
+	pkgver = r169.gef3ef7edbbee
 	pkgrel = 1
+	epoch = 1
 	url = https://github.com/LIghtJUNction/oh-my-ztty
 	arch = any
 	license = MIT
