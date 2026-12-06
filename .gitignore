@@ -1,4 +1,6 @@
-pkg/
-src/
-normalize-*.pkg.tar.zst
-normalize-*.tar.bz2
+*
+!.gitignore
+!PKGBUILD
+!.SRCINFO
+!*.patch
+
