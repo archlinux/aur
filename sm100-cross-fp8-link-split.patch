@@ -21,3 +21,11 @@ diff --git a/python/cutlass_library/manifest.py b/python/cutlass_library/manifes
    return subclass
  
  
+@@ -160,6 +160,6 @@
+       # Each generated library owns one extended-name subclass. Call its
+       # registration entry point instead of exposing every configuration.
+-      subclasses = dict.fromkeys(operations[0].extended_name()
++      subclasses = dict.fromkeys(operation_build_subclass(operations[0])
+                                  for operations in configurations.values())
+       for subclass in subclasses:
+         configuration_name = f"all_sm{min_cc}_{subclass}_{OperationKindNames[self.kind]}_operations"

@@ -3,13 +3,13 @@
 
 pkgbase=cutlass
 pkgname=('cutlass' 'python-cutlass')
-pkgver=4.8.1
+pkgver=4.9.0
 pkgrel=1
 pkgdesc='CUDA Templates for Linear Algebra Subroutines'
 arch=('x86_64')
 url='https://github.com/NVIDIA/cutlass'
 license=('BSD-3-Clause')
-depends=('cuda' 'cudnn')
+depends=('cuda>=13' 'cudnn')
 makedepends=('cmake' 'git' 'ninja' 'patchelf' 'pybind11' 'python-build' 'python-cuda'
              'python-installer' 'python-ml-dtypes' 'python-networkx'
              'python-numpy' 'python-pydot' 'python-scikit-build'
@@ -32,13 +32,13 @@ source=(
     'use-ml-dtypes-for-bfloat16.patch'
 )
 sha256sums=(
-    '71fc2892e8bcd929398b5aa72e3393af1bad0cae9814cd75661ca88e688c2159'
+    '9d64fe4f29d02b040ee43907b20710e2951c75a9e42c0353fff3428d160ed3a5'
     '0da3200384a74d9474fcf44dbf80f269af4df4216c00c736cb48b48d32ccfcd0'
     'dac69672d439862d715b7a81c08d76741ce65652117ee9d06f914527412cc6a9'
     '5fe8a416b8ac2151d1ff46fbf7478a8990500636cb99ced4c7d16b8e71d4e5e6'
     'e853ba878f201106275f83fe2bef877996080d0461276c60912c1af7448610cc'
     '7942d994481d48d297c7bf8cd8f6e276c3ed83f8a0e0ddc8aa02d1e31decfd5a'
-    '743873d31acf54f9049d55109af6f4fa615163ca79e49481f204a09682df877d'
+    '83d166f78d216f8a87d50e1015a668bbaceb4426760ad568275063f32276dda0'
     'fe0188fd07fb1529d199c26013ec33bafd64e8d6a08dea39593efb5d18fcc221'
     '922524812df1b5fd83c24215894e4dacf79c54d9085e2f28a8c598c8ea605cc2'
     '30f84cf7c4ded0432e22161305cf06a8ca1eed5143858e5c5848285cb182a56c'

@@ -1,6 +1,6 @@
 pkgbase = cutlass
 	pkgdesc = CUDA Templates for Linear Algebra Subroutines
-	pkgver = 4.8.1
+	pkgver = 4.9.0
 	pkgrel = 1
 	url = https://github.com/NVIDIA/cutlass
 	arch = x86_64
@@ -22,9 +22,9 @@ pkgbase = cutlass
 	makedepends = python-setuptools
 	makedepends = python-treelib
 	makedepends = python-wheel
-	depends = cuda
+	depends = cuda>=13
 	depends = cudnn
-	source = cutlass-4.8.1.tar.gz::https://github.com/NVIDIA/cutlass/archive/refs/tags/v4.8.1.tar.gz
+	source = cutlass-4.9.0.tar.gz::https://github.com/NVIDIA/cutlass/archive/refs/tags/v4.9.0.tar.gz
 	source = cuda-python-13.patch
 	source = cuda13-family-arch-aliases.patch
 	source = sm100f-sparse-mxf4-target.patch
@@ -38,13 +38,13 @@ pkgbase = cutlass
 	source = complete-cutlass-cppgen-packages.patch
 	source = system-cutlass-path.patch
 	source = use-ml-dtypes-for-bfloat16.patch
-	sha256sums = 71fc2892e8bcd929398b5aa72e3393af1bad0cae9814cd75661ca88e688c2159
+	sha256sums = 9d64fe4f29d02b040ee43907b20710e2951c75a9e42c0353fff3428d160ed3a5
 	sha256sums = 0da3200384a74d9474fcf44dbf80f269af4df4216c00c736cb48b48d32ccfcd0
 	sha256sums = dac69672d439862d715b7a81c08d76741ce65652117ee9d06f914527412cc6a9
 	sha256sums = 5fe8a416b8ac2151d1ff46fbf7478a8990500636cb99ced4c7d16b8e71d4e5e6
 	sha256sums = e853ba878f201106275f83fe2bef877996080d0461276c60912c1af7448610cc
 	sha256sums = 7942d994481d48d297c7bf8cd8f6e276c3ed83f8a0e0ddc8aa02d1e31decfd5a
-	sha256sums = 743873d31acf54f9049d55109af6f4fa615163ca79e49481f204a09682df877d
+	sha256sums = 83d166f78d216f8a87d50e1015a668bbaceb4426760ad568275063f32276dda0
 	sha256sums = fe0188fd07fb1529d199c26013ec33bafd64e8d6a08dea39593efb5d18fcc221
 	sha256sums = 922524812df1b5fd83c24215894e4dacf79c54d9085e2f28a8c598c8ea605cc2
 	sha256sums = 30f84cf7c4ded0432e22161305cf06a8ca1eed5143858e5c5848285cb182a56c
@@ -58,7 +58,7 @@ pkgname = cutlass
 pkgname = python-cutlass
 	pkgdesc = Python interface to CUTLASS library
 	arch = any
-	depends = cutlass=4.8.1
+	depends = cutlass=4.9.0
 	depends = python
 	depends = python-cuda>=11.8
 	depends = python-ml-dtypes
