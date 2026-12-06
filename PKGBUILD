@@ -3,7 +3,7 @@
 pkgbase='nps'
 pkgname=('nps' 'npc')
 # pkgver and sha256sums are set by .github/workflows/aur.yml from the release
-pkgver=0.35.7
+pkgver=0.35.8
 pkgrel=1
 pkgdesc="A lightweight, high-performance intranet penetration proxy with web UI"
 arch=('x86_64' 'i686' 'arm' 'armv6h' 'armv7h' 'aarch64')
@@ -17,7 +17,7 @@ source=(
   "npc.service"
   "nps.service"
 )
-sha256sums=('3671225e0dec7c5d760d27656707da86ec44e0c33080faa07befbaac054bfd2c'
+sha256sums=('7997f3aad932f31f97e3ea4ff84b2d22d83856d6431d1d1baf8a6ff0403e9f84'
             'c668c61dc1d61f87c75430277c4962e71860ab066d3acaaab578b811b781b33e'
             'da9a34b86e9d9f42c0fb57f23b887de89d9de0d7c6a0f6fb34d6741755d35237')
 
