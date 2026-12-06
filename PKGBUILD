@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=dumbproxy-bin
-pkgver=1.52.3
+pkgver=1.52.4
 pkgrel=1
 pkgdesc="Simple, scriptable, secure HTTP and SOCKS5 forward proxy"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/SenseUn
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/dumbproxy.linux-amd64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/dumbproxy.linux-arm64")
 sha256sums=('c038c0837a6bd409247675e6bca6bbe153c8c7103c077dc25d317c4b7717f807')
-sha256sums_x86_64=('deb3e0c1a6d045a0294172dba3c5b53f0d80cdd00f714e9b45335a80574a742e')
-sha256sums_aarch64=('a92f95975eeb116f1646c1dcedb7c02439928400d2b4bba691b2a484ad6daf83')
+sha256sums_x86_64=('75933f45b18d72d110ed0a33f4e83c2694e4c17cccf950904a79d0c25df99c50')
+sha256sums_aarch64=('294d9308272584519e5c2d9ced148ad6c5abf96c81965f17fde55cc86579214e')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/dumbproxy"
