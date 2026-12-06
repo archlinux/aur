@@ -1,6 +1,6 @@
 pkgbase = limit-computer-time
 	pkgdesc = Daily desktop time budget daemon for KDE Plasma on Wayland with countdown overlay and TUI configurator — suitable for parental control
-	pkgver = 4
+	pkgver = 5
 	pkgrel = 1
 	url = https://codeberg.org/LuminaNAO/limit-computer-time
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = limit-computer-time
 	optdepends = espeak-ng: spoken time-remaining alerts
 	optdepends = speech-dispatcher: spoken alerts fallback via spd-say
 	optdepends = zenity: notice shown when a paused browser is clicked
-	source = git+https://codeberg.org/LuminaNAO/limit-computer-time.git#tag=v4
+	source = git+https://codeberg.org/LuminaNAO/limit-computer-time.git#tag=v5
 	sha256sums = SKIP
 
 pkgname = limit-computer-time
