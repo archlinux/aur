@@ -3,108 +3,48 @@
 pkgname=jubbio-bin
 _pkgname=jubbio
 pkgver=4.0.7
-pkgrel=1
+pkgrel=2
 pkgdesc="Official desktop client for Jubbio (community chat & voice platform)"
 arch=('x86_64')
 url="https://jubbio.com"
 license=('LicenseRef-proprietary')
 depends=(
     'alsa-lib'
-    'at-spi2-core'
     'cairo'
-    'cups'
     'dbus'
-    'expat'
+    'gcc-libs'
     'glib2'
+    'glibc'
     'gtk3'
     'hicolor-icon-theme'
-    'libcups'
-    'libdrm'
-    'libnotify'
-    'libsecret'
-    'libx11'
+    'libsoup3'
     'libxcb'
-    'libxcomposite'
-    'libxdamage'
-    'libxext'
-    'libxfixes'
     'libxkbcommon'
-    'libxrandr'
-    'libxss'
+    'libxkbcommon-x11'
     'libxtst'
-    'mesa'
-    'nspr'
-    'nss'
-    'pango'
-    'systemd-libs'
-    'xdg-utils'
-)
-optdepends=(
-    'libappindicator-gtk3: Status tray icon support'
-    'org.freedesktop.secrets: Password and token credential storage'
+    'webkit2gtk-4.1'
 )
 provides=("${_pkgname}" "${_pkgname}-client")
 conflicts=("${_pkgname}" "${_pkgname}-client")
 options=('!strip' '!debug')
 
-source=(
-    "${_pkgname}.desktop"
-    "${_pkgname}.png"
-)
 source_x86_64=("${pkgname}-${pkgver}.deb::https://cdn.jubbio.com/downloads/v${pkgver}/Jubbio.deb")
-sha512sums=('870726a3806b8e113789930b9c0ad8ee114f0af338af24b0d8936bf9e318f786423acca9fbce28c1cb2fdbe68920c7a52e7c220d0a23d94fae4dee33257c2152'
-            'd6138717ab0626837f86de6a734f198319d70a7acf79fc982420b1b1436620eb33e02d095883d19e5aef35e796cf1028febf9187cec18d97fb38b34e7147d9ac')
 sha512sums_x86_64=('cc8d7c6e54cad6d334f1ab6240b47164b5e1ccff3ed538fa3e2596b5f21646cd59e0b7b65b6be02eb324c1a17a9012c88b870d190a293caecc17843522d82c9f')
 
 package() {
-    # Extract data archive unpacked by makepkg into $srcdir
-    bsdtar -xf "${srcdir}/data.tar.xz" -C "${pkgdir}"
+    # makepkg unpacks the outer .deb; the payload compression may change between releases
+    bsdtar -xf "${srcdir}"/data.tar.* -C "${pkgdir}"
 
-    # Remove upstream deb desktop file and deb icons
-    rm -f "${pkgdir}/usr/share/applications/${_pkgname}-client.desktop"
-    rm -rf "${pkgdir}/usr/share/icons"
+    # Upstream ships /usr/bin/Jubbio (its desktop file uses Exec=Jubbio); add lowercase aliases
+    chmod 755 "${pkgdir}/usr/bin/Jubbio"
+    ln -s Jubbio "${pkgdir}/usr/bin/${_pkgname}"
+    ln -s Jubbio "${pkgdir}/usr/bin/${_pkgname}-client"
 
-    # Install binary symlinks
-    install -d "${pkgdir}/usr/bin"
-    ln -sf "/opt/Jubbio/jubbio-client" "${pkgdir}/usr/bin/${_pkgname}"
-    ln -sf "/opt/Jubbio/jubbio-client" "${pkgdir}/usr/bin/${_pkgname}-client"
+    # Legacy pixmaps path
+    install -Dm644 "${pkgdir}/usr/share/icons/hicolor/256x256/apps/${_pkgname}.png" \
+        "${pkgdir}/usr/share/pixmaps/${_pkgname}.png"
 
-    # Install main desktop entry
-    install -Dm644 "${srcdir}/${_pkgname}.desktop" "${pkgdir}/usr/share/applications/${_pkgname}.desktop"
-
-    # Install fallback desktop entry for Wayland app_id (hidden from app menu)
-    install -d "${pkgdir}/usr/share/applications"
-    cat << EOF > "${pkgdir}/usr/share/applications/${_pkgname}-client.desktop"
-[Desktop Entry]
-Name=Jubbio
-Exec=/usr/bin/${_pkgname} %U
-Terminal=false
-Type=Application
-Icon=${_pkgname}
-StartupWMClass=${_pkgname}-client
-NoDisplay=true
-EOF
-
-    # Install icon to hicolor and pixmaps
-    install -Dm644 "${srcdir}/${_pkgname}.png" "${pkgdir}/usr/share/icons/hicolor/256x256/apps/${_pkgname}.png"
-    ln -sf "${_pkgname}.png" "${pkgdir}/usr/share/icons/hicolor/256x256/apps/${_pkgname}-client.png"
-
-    install -d "${pkgdir}/usr/share/pixmaps"
-    install -Dm644 "${srcdir}/${_pkgname}.png" "${pkgdir}/usr/share/pixmaps/${_pkgname}.png"
-    ln -sf "${_pkgname}.png" "${pkgdir}/usr/share/pixmaps/${_pkgname}-client.png"
-
-    # Set appropriate permissions
-    chmod -R u=rwX,go=rX "${pkgdir}/opt/Jubbio"
-    chmod +x "${pkgdir}/opt/Jubbio/jubbio-client"
-    chmod +x "${pkgdir}/opt/Jubbio/chrome_crashpad_handler"
-    chmod 4755 "${pkgdir}/opt/Jubbio/chrome-sandbox"
-
-    # Install licenses
-    install -dm755 "${pkgdir}/usr/share/licenses/${pkgname}"
-    if [ -f "${pkgdir}/opt/Jubbio/LICENSES.chromium.html" ]; then
-        ln -sf "/opt/Jubbio/LICENSES.chromium.html" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSES.chromium.html"
-    fi
-    if [ -f "${pkgdir}/opt/Jubbio/LICENSE.electron.txt" ]; then
-        ln -sf "/opt/Jubbio/LICENSE.electron.txt" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.electron.txt"
-    fi
+    # Third-party notices
+    install -Dm644 "${pkgdir}/usr/share/doc/${_pkgname}/THIRD_PARTY_NOTICES.md" \
+        "${pkgdir}/usr/share/licenses/${pkgname}/THIRD_PARTY_NOTICES.md"
 }

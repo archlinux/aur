@@ -6,16 +6,14 @@ This package repackages the upstream pre-compiled Linux binary package from the 
 
 ## Features
 
-- Packages the official Jubbio client with all desktop integration files (desktop launcher, hicolor icons, protocol handlers).
-- Includes command-line launcher symlinks: `jubbio` and `jubbio-client`.
+- Packages the official Jubbio client (a Tauri application built on WebKitGTK) with the upstream desktop launcher, hicolor icon and `jubbio://` protocol handler.
+- Installs the upstream `Jubbio` binary and adds lowercase launcher symlinks: `jubbio` and `jubbio-client`.
 - Automated upstream release tracking via `nvchecker` and `latest-linux.yml`.
 
 ## Repository Files
 
 - `PKGBUILD`: Arch Linux package build recipe.
 - `.SRCINFO`: Package metadata for the Arch User Repository (AUR).
-- `jubbio.desktop`: Custom desktop application launcher.
-- `jubbio.png`: High-resolution application icon (256x256).
 - `.nvchecker.toml`: Configuration for tracking new upstream releases automatically.
 - `.gitignore`: Ignores source archives and built packages.
 
@@ -48,6 +46,8 @@ After installation, you can launch Jubbio from:
 - Your desktop environment's application menu: **Jubbio**
 - The terminal:
   ```bash
+  Jubbio
+  # or
   jubbio
   # or
   jubbio-client
