@@ -2,7 +2,7 @@
 # shellcheck shell=bash disable=SC2034,SC2154
 pkgname=python-vllm-cuda
 _pkgname=vllm
-pkgver=0.28.0
+pkgver=0.34.0
 pkgrel=1
 pkgdesc="high-throughput and memory-efficient inference and serving engine for LLMs"
 arch=('x86_64')
@@ -79,7 +79,7 @@ optdepends=(
 
 source=(
   "git+${url}#tag=v${pkgver}"
-  "vllm-flash-attn::git+https://github.com/vllm-project/flash-attention.git#commit=28e862d21806bc3580207aa0ad4e2759151e9827"
+  "vllm-flash-attn::git+https://github.com/vllm-project/flash-attention.git#commit=d8dca8f06c7458a0c0e79dd9400c0446a4e77b9c"
   "flash-attn-cutlass::git+https://github.com/NVIDIA/cutlass.git#commit=62750a2b75c802660e4894434dc55e839f322277"
   "121.patch"
 )
