@@ -1,0 +1,17 @@
+pkgbase = cpu-cli-bin
+	pkgdesc = Show CPU model, cores, caches and features, like a modern lscpu
+	pkgver = 2.0.0
+	pkgrel = 1
+	url = https://github.com/priyansh-anand/cpu-cli
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	provides = cpu-cli
+	conflicts = cpu-cli
+	options = !debug
+	source_x86_64 = cpu-cli-bin-2.0.0-x86_64.tar.xz::https://github.com/priyansh-anand/cpu-cli/releases/download/v2.0.0/cpu-cli-x86_64-unknown-linux-musl.tar.xz
+	sha256sums_x86_64 = a337eb8697da9b327748a52af5d20b9ef37e0112056cd13935bc21ead1d63230
+	source_aarch64 = cpu-cli-bin-2.0.0-aarch64.tar.xz::https://github.com/priyansh-anand/cpu-cli/releases/download/v2.0.0/cpu-cli-aarch64-unknown-linux-musl.tar.xz
+	sha256sums_aarch64 = f91d48f11fe43add2bc4074616a237812dded970c1a3335261a10bcd91481aac
+
+pkgname = cpu-cli-bin
