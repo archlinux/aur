@@ -1,0 +1,13 @@
+version = 1
+
+[[annotations]]
+path = [
+    "PKGBUILD",
+    ".SRCINFO",
+    "martin-config.yaml",
+    "martin-cp",
+    "martin.service",
+    "martin.sysusers.d",
+]
+SPDX-FileCopyrightText = "Arch Linux contributors"
+SPDX-License-Identifier = "0BSD"

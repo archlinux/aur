@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Arch Linux contributors
+# SPDX-License-Identifier: 0BSD
+
 # Maintainer: peippo <christoph.fink@gmail.com>
 
 pkgname=martin
@@ -9,15 +12,17 @@ url="https://maplibre.org/martin/"
 _git_organisation=maplibre
 
 pkgver=2.0.0
-pkgrel=1
+pkgrel=2
 _tag="martin-v${pkgver}"
 
 arch=("x86_64" "i686")
 license=("Apache-2.0 OR MIT")
 
 depends=(
-    "gcc-libs"
+    "bash"
+    "freetype2"
     "glibc"
+    "libgcc"
 )
 makedepends=(
     "cargo"
