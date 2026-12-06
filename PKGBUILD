@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=tatayoyoh-deezer-tui-bin
-pkgver=1.21.1
+pkgver=1.22.0
 pkgrel=1
 pkgdesc="Deezer music TUI with included background player"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/deezer-tui-linux-x86_64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/deezer-tui-linux-aarch64")
-sha256sums_x86_64=('9dcd0b50e7ae6512a54b76993ed8f03dce27d11a057663f80899f546d649f4df')
-sha256sums_aarch64=('24b844308d3c83b496371b7554cd5ac9da912f41a65628a371ff60074f620fa3')
+sha256sums_x86_64=('2b21f8828e9ab0440fc810aaf327d89dab91e91a4d5cc5a2ebbf0615469ac647')
+sha256sums_aarch64=('91f9aef1e97f3036d9999bc7d9cd6d0c3302956f04aa58b612e388fb0ccd6db5')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/deezer-tui"
