@@ -1,6 +1,6 @@
 pkgbase = ducter-bin
 	pkgdesc = Personal AI that dispatches work to coding agents on your own machines and reports back
-	pkgver = 0.1.184
+	pkgver = 0.1.190
 	pkgrel = 1
 	url = https://ducter.ai
 	arch = x86_64
@@ -13,13 +13,13 @@ pkgbase = ducter-bin
 	conflicts = ducter
 	options = !strip
 	options = !debug
-	source_x86_64 = ducter-0.1.184-linux-x64.tar.gz::https://github.com/wey-gu/ducter/releases/download/v0.1.184/ducter-0.1.184-linux-x64.tar.gz
-	source_x86_64 = LICENSE::https://github.com/wey-gu/ducter/raw/v0.1.184/LICENSE
-	sha256sums_x86_64 = ddce3bae8b713ca57bfc14923e7d618f87f2b181518afe80be51fc319adc0242
+	source_x86_64 = ducter-0.1.190-linux-x64.tar.gz::https://github.com/wey-gu/ducter/releases/download/v0.1.190/ducter-0.1.190-linux-x64.tar.gz
+	source_x86_64 = LICENSE::https://github.com/wey-gu/ducter/raw/v0.1.190/LICENSE
+	sha256sums_x86_64 = 9f48a9925609f63f01478b71c4e93d83f444b388781879be0962cf56f3a8b15b
 	sha256sums_x86_64 = cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-	source_aarch64 = ducter-0.1.184-linux-arm64.tar.gz::https://github.com/wey-gu/ducter/releases/download/v0.1.184/ducter-0.1.184-linux-arm64.tar.gz
-	source_aarch64 = LICENSE::https://github.com/wey-gu/ducter/raw/v0.1.184/LICENSE
-	sha256sums_aarch64 = 6d3c05b3b75106f1dfb8348f47894d2bec4d76b865fb95d28ab59253be16a665
+	source_aarch64 = ducter-0.1.190-linux-arm64.tar.gz::https://github.com/wey-gu/ducter/releases/download/v0.1.190/ducter-0.1.190-linux-arm64.tar.gz
+	source_aarch64 = LICENSE::https://github.com/wey-gu/ducter/raw/v0.1.190/LICENSE
+	sha256sums_aarch64 = 0c6f9b56ef3bd53097b84fad35592777f07f29d6661a44634ac6aa57afe500e1
 	sha256sums_aarch64 = cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
 
 pkgname = ducter-bin
