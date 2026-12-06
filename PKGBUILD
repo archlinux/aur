@@ -1,6 +1,6 @@
 # Maintainer: f02xygen <i@f02xy.ru>
 pkgname=xrat-bin
-pkgver=0.36.0
+pkgver=0.36.1
 pkgrel=1
 pkgdesc="Rust CLI/TUI proxy manager for Xray-core, V2Ray-core, and sing-box"
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ options=('!strip')
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/mhyrzt/xrat/releases/download/v${pkgver}/xrat-v${pkgver}-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/mhyrzt/xrat/releases/download/v${pkgver}/xrat-v${pkgver}-aarch64-unknown-linux-musl.tar.gz")
 
-sha256sums_x86_64=('873a9d7d5ed4cf38a28ec76942963d193a0c7cb1d025a03b57f81b9810bc8ec4')
-sha256sums_aarch64=('b0cbed844a084379aca4f8135b3e70ebfbf96e418504503d96e65a1f2b238674')
+sha256sums_x86_64=('1a1873e6c6d4d782249f473e8ae34fbb1e6d5d33c37f6c2e6aa1b640afcf47db')
+sha256sums_aarch64=('2b8f0eff2c3aa3589fb51a67c68bc3b4dab663e96a1dc3d6f50fa3b2c64211cf')
 
 package() {
   cd "$srcdir"
