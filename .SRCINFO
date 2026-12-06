@@ -1,6 +1,6 @@
 pkgbase = mixtapes-bin
 	pkgdesc = A modern, Linux-first YouTube Music player (prebuilt)
-	pkgver = 2026.10.31.2
+	pkgver = 2026.12.06.0
 	pkgrel = 1
 	url = https://github.com/m-obeid/Mixtapes
 	install = mixtapes-bin.install
@@ -24,7 +24,7 @@ pkgbase = mixtapes-bin
 	conflicts = mixtapes-git
 	options = !strip
 	options = !debug
-	source = https://github.com/m-obeid/Mixtapes/releases/download/2026-10-31.2/mixtapes-2026-10-31.2-x86_64.tar.zst
-	sha256sums = d76247066bb2526912b545b5f3c65efd5099ba1e9c50e1f885c96d5dc1afad3e
+	source = https://github.com/m-obeid/Mixtapes/releases/download/2026-12-06.0/mixtapes-2026-12-06.0-x86_64.tar.zst
+	sha256sums = e7fc7ba6bda7aeb135051f26a92547adb06416e11e4cd7b3ba0bfe01f79a6070
 
 pkgname = mixtapes-bin
