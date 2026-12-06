@@ -1,14 +1,13 @@
 # rootapp-bin
 pkgname=rootapp-bin
 pkgver=0.9.172
-pkgrel=2
+pkgrel=4
 pkgdesc="Root App is a new Discord alternative, designed for gaming communities and large online groups"
 arch=('x86_64')
 url="https://www.rootapp.com"
 license=('LicenseRef-proprietary')
-# depends: re-derived from 0.9.172 payload DT_NEEDED union + payload .so string refs, 2026-12-04
 depends=('alsa-lib'
-         'ca-certificates-mozilla'
+         'ca-certificates-mozilla>=3.131.1'
          'dbus'
          'fontconfig'
          'glib2'
@@ -35,7 +34,7 @@ depends=('alsa-lib'
          'libxss'
          'libxt'
          'libxtst'
-         'openssl-3'
+         'openssl'
          'vulkan-icd-loader'
          'wayland'
          'xdg-utils')
