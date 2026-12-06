@@ -1,0 +1,19 @@
+pkgbase = go-replace-bin
+	pkgdesc = Search and replace text in files, with line and template modes
+	pkgver = 27.9.0
+	pkgrel = 1
+	url = https://github.com/webdevops/go-replace
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = go-replace
+	conflicts = go-replace
+	options = !debug
+	source = go-replace-bin-27.9.0-LICENSE::https://raw.githubusercontent.com/webdevops/go-replace/27.9.0/LICENSE
+	sha256sums = 894c57e850410d1cc351cc66d57d2b1249d1adec27c7925f00b7b668785d5801
+	source_x86_64 = go-replace-bin-27.9.0-x86_64::https://github.com/webdevops/go-replace/releases/download/27.9.0/go-replace.linux.amd64
+	sha256sums_x86_64 = 9f5624db066b1307e2443614f1945514786a5163bf015cea330697c35a1674ff
+	source_aarch64 = go-replace-bin-27.9.0-aarch64::https://github.com/webdevops/go-replace/releases/download/27.9.0/go-replace.linux.arm64
+	sha256sums_aarch64 = c9768209d922cb2c1c0d849ce396d50f923869d20e17177ca5d98f557f1cf6e2
+
+pkgname = go-replace-bin
