@@ -1,0 +1,5 @@
+[guitarist-tools-appimage]
+source = "github"
+github = "Guitarist-Tools/guitarist.tools"
+prefix = "v"
+use_latest_release = true
