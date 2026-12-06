@@ -1,20 +1,20 @@
 pkgbase = linux-galaxyaudio-bin
 	pkgdesc = Linux kernel for Samsung Galaxy Book 4 with MAX98390 sound support (Binary Release)
-	pkgver = 7.3.6
+	pkgver = 7.3.7
 	pkgrel = 1
 	url = https://github.com/antpln/linux-galaxyaudio
 	arch = x86_64
 	license = GPL2
 	makedepends = tar
 	makedepends = zstd
-	noextract = linux-galaxyaudio-7.3.6-1-x86_64.pkg.tar.zst
-	noextract = linux-galaxyaudio-headers-7.3.6-1-x86_64.pkg.tar.zst
+	noextract = linux-galaxyaudio-7.3.7-1-x86_64.pkg.tar.zst
+	noextract = linux-galaxyaudio-headers-7.3.7-1-x86_64.pkg.tar.zst
 	options = !strip
-	source = linux-galaxyaudio-7.3.6-1-x86_64.pkg.tar.zst::https://github.com/antpln/linux-galaxyaudio/releases/download/v7.3.6/linux-galaxyaudio-7.3.6-1-x86_64.pkg.tar.zst
-	source = linux-galaxyaudio-headers-7.3.6-1-x86_64.pkg.tar.zst::https://github.com/antpln/linux-galaxyaudio/releases/download/v7.3.6/linux-galaxyaudio-headers-7.3.6-1-x86_64.pkg.tar.zst
+	source = linux-galaxyaudio-7.3.7-1-x86_64.pkg.tar.zst::https://github.com/antpln/linux-galaxyaudio/releases/download/v7.3.7/linux-galaxyaudio-7.3.7-1-x86_64.pkg.tar.zst
+	source = linux-galaxyaudio-headers-7.3.7-1-x86_64.pkg.tar.zst::https://github.com/antpln/linux-galaxyaudio/releases/download/v7.3.7/linux-galaxyaudio-headers-7.3.7-1-x86_64.pkg.tar.zst
 	source = linux-galaxyaudio.preset
-	sha256sums = 55ade84bc003b7606249265c856df940a14995cf72ed90c88ddbb889ae5e6dc7
-	sha256sums = f695412ef020d3ce7a7ab079f3a1732b897a37dbe707bc4f669e6497139a8aca
+	sha256sums = 38bef3e39f4af0ad7a31407a7794564ab4e1c9664ce51217a7a4a8cbde5a31c3
+	sha256sums = d37077ac950458e28cc1915716eed26797b2eee4266922025eea4abf2241c192
 	sha256sums = ed5f628f80039519b190f5ee5d529d167b6521a041ab20701f0c86a76a4ae963
 
 pkgname = linux-galaxyaudio-bin
@@ -24,14 +24,14 @@ pkgname = linux-galaxyaudio-bin
 	depends = kmod
 	depends = initramfs
 	optdepends = linux-firmware: firmware images needed for some devices
-	provides = linux=7.3.6
-	provides = linux-galaxyaudio=7.3.6
+	provides = linux=7.3.7
+	provides = linux-galaxyaudio=7.3.7
 	conflicts = linux-galaxyaudio
 
 pkgname = linux-galaxyaudio-headers-bin
 	pkgdesc = Headers and scripts for building modules for the linux-galaxyaudio kernel (Binary)
 	depends = pahole
-	provides = linux-headers=7.3.6
-	provides = linux-galaxyaudio-headers=7.3.6
+	provides = linux-headers=7.3.7
+	provides = linux-galaxyaudio-headers=7.3.7
 	conflicts = linux-headers
 	conflicts = linux-galaxyaudio-headers
