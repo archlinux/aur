@@ -1,6 +1,6 @@
 pkgbase = c0wrk-openvino
 	pkgdesc = Desktop AI coding-agent built with Wails (Go + React) — OpenVINO flavor, upstream release binaries
-	pkgver = 0.18.0
+	pkgver = 0.19.0
 	pkgrel = 1
 	url = https://github.com/v0lka/c0wrk
 	arch = x86_64
@@ -19,13 +19,13 @@ pkgbase = c0wrk-openvino
 	conflicts = c0wrk-zabbius-git
 	conflicts = c0wrk-zabbius-cuda-git
 	options = !strip
-	source = LICENSE::https://github.com/v0lka/c0wrk/raw/v0.18.0/LICENSE
+	source = LICENSE::https://github.com/v0lka/c0wrk/raw/v0.19.0/LICENSE
 	source = c0wrk.desktop
 	source = c0wrk.png
 	sha256sums = 26a0f4863f365c987a6762b0a48e987136543118989b2f00f2d57c70a45ffd15
 	sha256sums = 817980d6896b98a304ade9b151125408e83bdc00c0e7f006eb5f6d7bb486fe62
 	sha256sums = 7004f261089ce6744435156a4c6952e2d4d87ad6eec1a1a9af347ae6a1f76938
-	source_x86_64 = c0wrk-desktop-0.18.0-linux-amd64-openvino.tar.gz::https://github.com/v0lka/c0wrk/releases/download/v0.18.0/c0wrk-desktop-linux-amd64-openvino.tar.gz
-	sha256sums_x86_64 = a894ef5ff58bf21fd23d3b00f92a94c5f8adaeff96dc6fba9237695e0ec54c9c
+	source_x86_64 = c0wrk-desktop-0.19.0-linux-amd64-openvino.tar.gz::https://github.com/v0lka/c0wrk/releases/download/v0.19.0/c0wrk-desktop-linux-amd64-openvino.tar.gz
+	sha256sums_x86_64 = fff6f1809ca0d51d27b5d5ecf684afe0923066104bc248d99141c7aba50cdd70
 
 pkgname = c0wrk-openvino
