@@ -1,15 +1,15 @@
 # Maintainer: Alex Krieger <alex@ai-krieger.de>
 pkgname=aurelia-tui
-pkgver=0.1.4
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Terminal UI for the Aurelia Steam CLI - browse, install, update, and launch Steam games"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Drackrath/Aurelia-TUI"
 license=('GPL-3.0-only')
-depends=('gcc-libs' 'glibc' 'openssl' 'aurelia>=0.1.40')
+depends=('gcc-libs' 'glibc' 'openssl' 'aurelia>=0.3.1')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('b48555d45192b7e23f10b4917d5494beba0d884684f0e062943edd65272a82f0')
+sha256sums=('5ac0d4d866372866330365662d9b7e99d03f825a3ccd8b4a31ac815e483adb0b')
 
 prepare() {
   cd "Aurelia-TUI-$pkgver"
