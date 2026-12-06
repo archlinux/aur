@@ -4,7 +4,7 @@
 # pkgver is the Cargo.toml version with '-rc.N' written 'rcN' (pacman forbids '-');
 # scripts/bump-version.sh keeps them in step.
 pkgname=kyko
-pkgver=1.4.3
+pkgver=1.7.0
 pkgrel=1
 _tag=${pkgver/rc/-rc.}
 pkgdesc="Drop-down terminal for uQ and other Wayland desktops"
@@ -16,7 +16,8 @@ makedepends=(cargo qt6-shadertools)
 optdepends=('xdg-utils: open links'
             'less: Ctrl+Shift+H shows the scrollback in a pager'
             'libcanberra: terminal.bell = "sound"'
-            'unicode-character-database: Ctrl+Shift+U finds characters by name')
+            'unicode-character-database: Ctrl+Shift+U finds characters by name'
+            'fish: suggestions complete subcommands and flags in any shell')
 # The end-to-end tests run less as their full-screen program.
 checkdepends=(less)
 options=(!lto)
@@ -25,7 +26,7 @@ options=(!lto)
 source=("$pkgname-$_tag.tar.gz::$url/releases/download/v$_tag/$pkgname-$_tag.tar.gz")
 # The release asset's sha256 for this tag; SKIP until the first release, then update it with
 # pkgver at each release.
-sha256sums=('00c17f9c8ac678abbe0895d7dae45d62ec08e72e7ec6593e8557f17b43d3543c')
+sha256sums=('f0fdf803207007dd4b6f91a319a36eb6f0b085e10d917a6b845b4a59be579c95')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
@@ -64,6 +65,7 @@ package() {
   # `kyko toggle` and the first Run start the drop-down through D-Bus activation.
   install -Dm644 packaging/org.kyko.Terminal1.service "$pkgdir/usr/share/dbus-1/services/org.kyko.Terminal1.service"
   install -Dm644 packaging/org.kyko.Kyko.desktop "$pkgdir/usr/share/applications/org.kyko.Kyko.desktop"
+  install -Dm644 packaging/org.kyko.Kyko.Plugins.desktop "$pkgdir/usr/share/applications/org.kyko.Kyko.Plugins.desktop"
   # Dolphin's "Open in kyko" on folders.
   install -Dm644 packaging/kyko-open-here.desktop "$pkgdir/usr/share/kio/servicemenus/kyko-open-here.desktop"
   install -Dm644 packaging/org.kyko.Kyko.metainfo.xml "$pkgdir/usr/share/metainfo/org.kyko.Kyko.metainfo.xml"
