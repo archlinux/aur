@@ -1,7 +1,7 @@
 # Maintainer: Daniel Azevedo <daniazevedo77@posteo.net>
 
 pkgname=frost-d77
-pkgver=0.2.4
+pkgver=0.2.5
 pkgrel=1
 pkgdesc="Wayland desktop shell and session locker written in Rust"
 arch=('x86_64')
@@ -30,7 +30,7 @@ optdepends=(
   'curl: weather forecast'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('35580c802f5d636353ff434930644e0f8eb98793141ac88e7922e2c13bab4888')
+sha256sums=('c442c220213e8865db77ca1807550404832ce69937789b482459f52cd658ae74')
 
 prepare() {
     cd "frost-$pkgver"
