@@ -1,10 +1,10 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=intel-compute-runtime-bin
-pkgver=26.40.40196.8
+pkgver=26.44.40734.8
 _gmmver=22.10.2
 _gmmsover=12
-_igcver=2.42.6
+_igcver=2.43.9
 _lzsover=1
 _build=0
 pkgrel=1
@@ -37,9 +37,9 @@ noextract=("intel-ocloc_${pkgver}-${_build}_amd64.deb"
            "intel-opencl-icd_${pkgver}-${_build}_amd64.deb"
            "${pkgname}-${pkgver}-level-zero-${_gmmver}_amd64.deb"
            "${pkgname}-${pkgver}-gmmlib-${_gmmver}_amd64.deb")
-sha256sums=('b2868d6d7958cc5ca28fa9b48a7d39961760ee39ef07673d5b58894dd53d6b4e'
-            '96046069e94680b761df6e83ddc64244721178b826e3e1f8af3ca104cfd0c7c2'
-            'd9c86b2bb195baea6936c2708846cd1fceeadc39bc5e167f728858a5ca6fb86e'
+sha256sums=('fc73b67627c85682c2f9c47266f30fe20922801a65e62f863923af07fd67617e'
+            '9d54a23957cb695a9602d389e70d124b3734331a732e7e20074bb6894e221d22'
+            '9e0a335ffeee6d38974b275d074ef2a95c48ddddbd507af810418857278e8142'
             '053fceadb84a1d2f9a30a0d1bc9b16424b3f1a90cc49900fcd80aadcf25c8a4d'
             '987a002c6c9eb75290d9937735641ef4f4b670591ee79e1ac8edebe16a81872e')
 
