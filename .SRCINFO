@@ -1,6 +1,6 @@
 pkgbase = tonepush
 	pkgdesc = Editor and tone library for Line 6 HX pedals and the StompStation PRO
-	pkgver = 0.12.2
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://tonepush.rocks
 	install = tonepush.install
@@ -24,7 +24,7 @@ pkgbase = tonepush
 	replaces = stompchain-git
 	options = !debug
 	options = !lto
-	source = tonepush-0.12.2.tar.gz::https://github.com/crmne/tonepush/archive/refs/tags/v0.12.2.tar.gz
-	sha256sums = ab24619ee6b449a4b8d1235eaafe80046aadb413b32962fae4aa4d3be9fadc61
+	source = tonepush-0.13.0.tar.gz::https://github.com/crmne/tonepush/archive/refs/tags/v0.13.0.tar.gz
+	sha256sums = 8116598da71df25bf9f02b5f3d3484005558b56cb22e52d3818623914e5e90a4
 
 pkgname = tonepush
