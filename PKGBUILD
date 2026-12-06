@@ -2,7 +2,7 @@
 # Source of truth for the AUR package; CI copies this folder into the AUR repo on every release.
 
 pkgname=monarch-daemon
-pkgver=3.1.1
+pkgver=3.2.0
 pkgrel=1
 pkgdesc="Monarch daemon: telemetry, VMs, services, storage, logs and terminal for the Monarch panel over an outbound tunnel"
 arch=('x86_64')

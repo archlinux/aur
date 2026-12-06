@@ -1,6 +1,6 @@
 pkgbase = monarch-daemon
 	pkgdesc = Monarch daemon: telemetry, VMs, services, storage, logs and terminal for the Monarch panel over an outbound tunnel
-	pkgver = 3.1.1
+	pkgver = 3.2.0
 	pkgrel = 1
 	url = https://code.weexnes.dev/monarch/daemon
 	install = monarch-daemon.install
@@ -32,7 +32,7 @@ pkgbase = monarch-daemon
 	conflicts = controlcenter-daemon
 	replaces = controlcenter-daemon
 	options = !strip
-	source = monarch-daemon::git+https://code.weexnes.dev/monarch/daemon.git#tag=3.1.1
+	source = monarch-daemon::git+https://code.weexnes.dev/monarch/daemon.git#tag=3.2.0
 	source = monarch-daemon.service
 	sha256sums = SKIP
 	sha256sums = SKIP
