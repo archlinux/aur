@@ -1,7 +1,7 @@
 pkgbase = ahwoo-bin
 	pkgdesc = Launcher for Ahwoo games
-	pkgver = 2026.10.17.1348
-	pkgrel = 2
+	pkgver = 2026.12.41.1788
+	pkgrel = 1
 	url = https://neutrino.ahwoo.com
 	arch = x86_64
 	license = LicenseRef-custom

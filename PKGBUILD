@@ -1,6 +1,6 @@
 pkgname=ahwoo-bin
-pkgver=2026.10.17.1348
-pkgrel=2
+pkgver=2026.12.41.1788
+pkgrel=1
 pkgdesc='Launcher for Ahwoo games'
 arch=('x86_64')
 url='https://neutrino.ahwoo.com'
@@ -54,7 +54,7 @@ package() {
 
     install -Dm755 /dev/stdin "$pkgdir/usr/bin/ahwoo" << 'EOF'
 #!/usr/bin/sh
-export AHWOO_DISABLE_BOOTSTRAPPER_AUTO_UPDATE=1
+export AHWOO_DISABLE_BOOTSTRAPPER_SELF_UPDATE=1
 exec /usr/lib/ahwoo/ahwoo "$@"
 EOF
 
