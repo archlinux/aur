@@ -23,7 +23,7 @@ optdepends=(pipewire-audio)
 
 package() {
     _pkgdir="$pkgdir/usr/share/plasma/plasmoids/$_id"
-    cd "$_gitname-1.9.1"
+    cd "$_gitname-${pkgver}"
     mkdir -p "$_pkgdir"
     cp -r contents metadata.json "$_pkgdir"
     install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
