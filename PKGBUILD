@@ -4,7 +4,7 @@
 # pkgver is the Cargo.toml version with '-rc.N' written 'rcN' (pacman forbids '-');
 # scripts/bump-version.sh keeps them in step.
 pkgname=uq
-pkgver=0.3.82
+pkgver=0.3.83
 pkgrel=1
 _tag=${pkgver/rc/-rc.}
 # The uq-hyprland-pin this release's config/hypr/base.lua is tested with: equal to
@@ -14,7 +14,7 @@ _pin=0.56.2
 pkgdesc="Themeable Hyprland desktop: shell, theme and layout daemon, CLI and base config"
 arch=(x86_64)
 url="https://github.com/asafelobotomy/uq"
-license=(MIT)
+license=(MIT CC0-1.0)
 depends=("uq-hyprland-pin>=$_pin" dbus glib2 shared-mime-info gcc-libs 'quickshell>=0.3.1' 'quickshell<0.4' upower systemd noto-fonts-emoji gnome-keyring
   kirigami qqc2-desktop-style qt6-declarative kvantum polkit kcolorscheme kconfig
   plasma-integration papirus-icon-theme adw-gtk-theme inter-font ttf-jetbrains-mono
@@ -48,8 +48,10 @@ optdepends=(
   'dosfstools: format, rename and check FAT32 drives'
   'uqportal: uQ-themed file picker and Open with dialog for Firefox, Brave, Electron and Flatpak apps'
   'greetd: the uQ login screen (run0 uqctl greeter enable)'
+  'uq-wallpapers: the uQ wallpaper collection (CC0), with time-of-day and season slideshows'
   'networkmanager-openvpn: OpenVPN connections on the Network settings page'
-  'sound-theme-freedesktop: the test sound on the Sound settings page'
+  'sound-theme-freedesktop: sounds for names uQ'"'"'s own sound packs leave out'
+  'libcanberra: event sounds in GTK and other apps that follow the sound theme'
   'xorg-xrandr: tells X11 apps which display is the main one'
   'grim: screenshots (Print)'
   'slurp: pick an area for a screenshot when the uQ shell is not running'
@@ -69,7 +71,7 @@ backup=(etc/pam.d/uq-greetd etc/pam.d/uq-greeter etc/pam.d/uq-lock etc/pam.d/uq-
 # (so its checksum) can change. The release workflow uploads exactly this file and prints its sum.
 source=("$pkgname-$_tag.tar.gz::$url/releases/download/v$_tag/$pkgname-$_tag.tar.gz")
 # The release asset's sha256 for this tag; update it with pkgver at each release (docs/releasing.md).
-sha256sums=('64b23235f1956ea1e7f2033e421473db8d0360d3688099b13922705f068aba1e')
+sha256sums=('7f8e6086df5fc8ee42ecdddeaf065dc57d4b474852275e77c627033c5745b711')
 
 conflicts+=('bindle<0.1.47' 'kyko<1.3.3' 'oysterav<0.5.0' 'uqbit<0.6.1' 'uqview<0.1.6')  # uq-compat: from uQ's compat/family.toml
 
@@ -128,6 +130,10 @@ package() {
   rm -rf "$pkgdir/usr/share/uq/templates/provider/target" \
     "$pkgdir/usr/share/uq/templates/provider/Cargo.lock" \
     "$pkgdir/usr/share/uq/templates/provider/.gitignore"
+  # uQ's sound packs (freedesktop sound themes; many names are symlinks to a shared sound).
+  install -dm755 "$pkgdir/usr/share/sounds"
+  cp -a --no-preserve=ownership sounds/uq sounds/uq-* "$pkgdir/usr/share/sounds/"
+  install -Dm644 sounds/CREDITS.md "$pkgdir/usr/share/licenses/$pkgname/SOUNDS.md"
   # Every theme variant's tokens.json, rendered by uqd's renderer, for the greeter (it never reads
   # a home directory). The themes loader skips this rendered/ directory.
   target/release/uqctl render-themes --themes themes --templates templates \
