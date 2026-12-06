@@ -1,0 +1,4 @@
+[nano-lean]
+source = "git"
+git = "https://github.com/sdiehl/nano-lean.git"
+prefix = "v"
