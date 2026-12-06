@@ -4,7 +4,7 @@ _pkgname=llavon-ime-fcitx5
 _srcname=ime-unix
 _model_file=llavon-ime-v2-250m-Q4_K_M.gguf
 pkgname=${_pkgname}-git
-pkgver=0.12.2.r12.g03c8c6e
+pkgver=0.13.0.r1.gcb95267
 pkgrel=1
 pkgdesc='Fcitx5 frontend and local inference service for Llavon IME'
 arch=('x86_64' 'aarch64')
@@ -52,6 +52,7 @@ build() {
         -DCMAKE_TOOLCHAIN_FILE="${srcdir}/${_srcname}/vcpkg/scripts/buildsystems/vcpkg.cmake" \
         -DVCPKG_MANIFEST_FEATURES=llama-vulkan \
         -DLLAVON_IME_WARNINGS_AS_ERRORS=ON \
+        -DLLAVON_IME_INSTALLED_MODEL_PATH="/usr/share/llavon-ime/models/${_model_file}" \
         -DIME_UNIX_SERVICE_BUILD_TESTS=ON
     cmake --build unix-service-build
 
