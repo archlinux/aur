@@ -1,16 +1,16 @@
-# Maintainer: Jochem Kuipers <jochem@localhost>
+# Maintainer: BanzaiBrotha
 pkgname=flydigi-vader4d
-pkgver=0.1.3
+pkgver=0.2.0
 pkgrel=1
-pkgdesc='Userspace DInput driver for Flydigi Vader 4 Pro'
-arch=('any')
+pkgdesc='Userspace DInput driver for Flydigi Vader 4 Pro (Rust)'
+arch=('x86_64')
 url='https://github.com/JochemKuipers/flydigi-spacestation-linux'
 license=('MIT')
-depends=('python' 'python-evdev' 'systemd')
-makedepends=('python' 'git')
+depends=('systemd' 'udev')
+makedepends=('cargo' 'rust' 'git')
 install="$pkgname.install"
 source=("$pkgname-$pkgver.tar.gz::https://github.com/JochemKuipers/flydigi-spacestation-linux/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('8593ada2921411eae99346b351d071b5fcf53717a964df9dd87054c1d86b98ac')
+sha256sums=('d042715c8b2a9bb260f6191208bc9adb3c3d898017762f5f2972a059ef267162')
 
 prepare() {
   ln -sfn "flydigi-spacestation-linux-$pkgver" "$srcdir/$pkgname-$pkgver"
@@ -18,7 +18,7 @@ prepare() {
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
-  python packaging/stage.py driver --out "$srcdir/stage-driver"
+  ./packaging/stage.sh driver --force-build --out "$srcdir/stage-driver"
 }
 
 package() {
