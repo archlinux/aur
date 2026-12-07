@@ -1,6 +1,6 @@
 pkgbase = qt6-imvqml
 	pkgdesc = Qt Quick image pipeline with an isolated decoder
-	pkgver = 0.1.8
+	pkgver = 0.1.9
 	pkgrel = 1
 	url = https://github.com/alexindigo/imvqml
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = qt6-imvqml
 	depends = qt6-imageformats
 	depends = kimageformats
 	optdepends = mpv: optional video frame capture
-	source = qt6-imvqml-0.1.8.tar.gz::https://github.com/alexindigo/imvqml/archive/refs/tags/v0.1.8.tar.gz
-	sha256sums = bae60bd85cbcbe01923465f7329e69e724166d601bc342febae99874822a0faf
+	source = qt6-imvqml-0.1.9.tar.gz::https://github.com/alexindigo/imvqml/archive/refs/tags/v0.1.9.tar.gz
+	sha256sums = 83428edee9845e07993d84588618c9ded5640ad5f88fce516cd159ea4ba965df
 
 pkgname = qt6-imvqml
