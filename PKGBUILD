@@ -13,10 +13,10 @@ provides=('tsuru')
 conflicts=('tsuru')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/tsuru/tsuru-client/releases/download/v${pkgver}/tsuru_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('bff90e9aadaa18d899b04823f1b4b96ab3d48a0fcc83b46deae9db53681041e2')
+sha256sums_aarch64=('5742480a0c845065d0ae05d3b57ac032a37cee5677eff0e0d13c1e404ad21aca')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/tsuru/tsuru-client/releases/download/v${pkgver}/tsuru_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('7fcde505087c4654852dbc8b6fb525a386497762b1558deb0ff6d05fedbd2a70')
+sha256sums_x86_64=('64af1b60c3bf2f1babfa0080c065a9f5d65de937e4bc5ec488105a6135d30bd3')
 
 package() {
   install -Dm755 "./tsuru" "${pkgdir}/usr/bin/tsuru"
