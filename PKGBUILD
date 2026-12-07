@@ -1,7 +1,7 @@
 # Maintainer: Carlos Prieto Ortiz <prietus@live.com>
 
 pkgname=locklet
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc='Lock screen for river and rivermonad (ext-session-lock-v1), with the blurred wallpaper of bgmonad'
 url='https://github.com/prietus/locklet'
@@ -13,7 +13,7 @@ optdepends=('python-pillow: blurred background that flows slowly (else GTK blurs
             'bgmonad: the same wallpaper as the desktop on every output')
 backup=('etc/pam.d/locklet')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('7215b0b7fce8fdc88597977ec7ab917f6c4202ce5fd1a85f05a747318f070829')
+sha256sums=('959c9a6d22bd2bf00cb8bfb6f5036f19f5e3625a6ba3b83578a25c00eb010605')
 
 package() {
   cd $pkgname-$pkgver
