@@ -2,7 +2,7 @@
 
 pkgname=cosmic-ext-calendar
 pkgver=0.2.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Calendar application for the COSMIC desktop'
 arch=('x86_64' 'aarch64')
 url='https://github.com/cosmic-ext-orbit/cosmic-ext-calendar'
@@ -33,6 +33,14 @@ sha256sums=('60544e6c38e3b9011b23616a111b273db9e8c3cee1f2327dd947f6dfc7d73a64')
 prepare() {
   cd "$pkgname-$pkgver"
   cargo fetch --locked --target "$(rustc --print host-tuple)"
+
+  # Upstream ships no MimeType, so COSMIC Settings / XDG cannot discover the
+  # app for the `text/calendar` handler and shows it as "Not installed".
+  # Drop this patch once fixed upstream (issue / PR):
+  # https://github.com/cosmic-ext-orbit/cosmic-ext-calendar/issues/29
+  # https://github.com/cosmic-ext-orbit/cosmic-ext-calendar/pull/30
+  sed -i '/^MimeType=/d' resources/app.desktop
+  printf 'MimeType=text/calendar;\n' >> resources/app.desktop
 }
 
 build() {
