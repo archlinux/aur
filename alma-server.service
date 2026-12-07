@@ -6,7 +6,7 @@
 # settings stay under your account. Non-default settings via
 # `systemctl --user edit alma-server` (Environment=ALMA_PORT=..., ...).
 #
-# `loginctl enable-linger ooxx` keeps it running after logout.
+# `loginctl enable-linger user` keeps it running after logout.
 
 [Unit]
 Description=Alma server

@@ -6,7 +6,7 @@ post_install() {
 To start Alma server:
 
     systemctl --user enable --now alma-server        (your own account)
-    sudo systemctl enable --now alma-server@ooxx     (as another user)
+    sudo systemctl enable --now alma-server@user    (as another user)
 
 Pair your phone (once, state persists): alma-server pair --token <token>
 (token from https://community.alma.now/connect-desktop)

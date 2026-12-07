@@ -1,13 +1,13 @@
 # Alma server for one user — instantiate with the Unix user it runs as:
 #
-#     sudo systemctl enable --now alma-server@ooxx
+#     sudo systemctl enable --now alma-server@user
 #
 # Zero configuration: runs on built-in defaults (127.0.0.1:23001,
 # data dir ~/.local/share/alma, auto-update on), creates its data dir
 # itself on first start. Nothing to write by hand.
 #
 # Non-default settings go into a drop-in, the standard systemd way:
-#     systemctl edit alma-server@ooxx
+#     systemctl edit alma-server@user
 #       Environment=ALMA_PORT=23002          # port number only
 #       Environment=ALMA_DATA_DIR=/srv/alma
 #       Environment=ALMA_AUTO_UPDATE=0
