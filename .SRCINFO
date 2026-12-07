@@ -1,6 +1,6 @@
 pkgbase = voiden-appimage
 	pkgdesc = Voiden API Client
-	pkgver = 2.4.1
+	pkgver = 2.5.0
 	pkgrel = 1
 	url = https://voiden.md
 	arch = x86_64
@@ -9,6 +9,7 @@ pkgbase = voiden-appimage
 	conflicts = voiden-beta-appimage
 	options = !strip
 	options = !debug
-	source = https://voiden.md/api/download/stable/linux/x64/voiden-2.4.1.AppImage
+	source = https://voiden.md/api/download/stable/linux/x64/voiden-2.5.0.AppImage
+	sha256sums = 54ff4704d577be8951ab992f2bad06080bb6827b319ba36efdfa7262463c2149
 
 pkgname = voiden-appimage
