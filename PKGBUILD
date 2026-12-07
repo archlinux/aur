@@ -1,7 +1,7 @@
 # Maintainer: Brody <archfan at brodix dot de>
 
 pkgname=python-google-cloud-bigquery-storage
-pkgver=2.43.0
+pkgver=2.44.0
 pkgrel=1
 pkgdesc='BigQuery Storage API client library'
 arch=(any)
@@ -38,7 +38,7 @@ optdepends=(
 #  python-pytest
 #)
 source=(${pkgname}-${pkgver}.tar.gz::${url%/tree*}/archive/${_pkgname}-v${pkgver}.tar.gz)
-b2sums=('3ceb7a3f47955ba7c4524d8d86f97bd7885bf426aac7d7eea533bbc0cca19b377d7c22b5615bd36acb92b18fe977b4c5eca9faae6cd7941d7a97369f4fc3345a')
+b2sums=('be99ab8ff8d68623841f136360c5e6b248ca6e3177971f6618b23f78f4a2dd2f07b0121dfdff49396fe911c5c8997a931417723c73830cd0caea9540b5ce4b4c')
 
 build() {
   cd ${_reponame}-${_pkgname}-v${pkgver}/packages/${_pkgname}
