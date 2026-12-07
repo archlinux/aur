@@ -1,7 +1,7 @@
 # Maintainer: Jonathan Lahav <j.lahav@gmail.com>
 
 pkgname=owbox
-pkgver=0.8.2
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="Stacking Wayland compositor based on Openbox, compatible with its config and themes (not Openbox itself)"
 arch=('x86_64' 'aarch64')
@@ -21,9 +21,10 @@ optdepends=('xorg-xwayland: X applications'
             'grim: screenshots (Print Screen)'
             'slurp: screenshots of an area'
             'wl-clipboard: screenshots copied to the clipboard'
-            'libpulse: the volume keys (pactl)'
+            "libpulse: the volume keys and owbox Settings' Sound page (pactl)"
             'playerctl: the media keys'
-            'brightnessctl: the brightness keys'
+            "brightnessctl: the brightness keys (a laptop's screen)"
+            'ddcutil: the brightness of external monitors'
             'polkit-gnome: password prompts for administrator actions'
             'swaylock: locking the screen'
             'libnotify: the volume, brightness and screenshot notifications'
@@ -35,7 +36,7 @@ optdepends=('xorg-xwayland: X applications'
 backup=('etc/xdg/owbox/rc.xml' 'etc/xdg/owbox/menu.xml'
         'etc/xdg/owbox/autostart' 'etc/xdg/owbox/environment')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('5c09be6bd94f9371dd4e64d749a8ffb278b7db3232bffa94409fefd9e211fb0b')
+sha256sums=('07d6e3778913af5243fe6418cb6b5924e548ea876baaa87700a8778d3fa6b4f4')
 
 build() {
   arch-meson "$pkgname-$pkgver" "$pkgname-$pkgver/build"
