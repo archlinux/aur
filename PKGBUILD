@@ -12,7 +12,7 @@
 
 pkgname=hyprmasq-plugin-bin
 pkgver=0.5.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Hyprland plugin of hyprmasq: per-window screenshots and input, prebuilt for the Hyprland of Arch and Omarchy'
 arch=(x86_64)
 url='https://github.com/nyrda/hyprmasq'
@@ -29,7 +29,7 @@ source=(hyprland-builds hyprmasq_plugin.lua "LICENSE-$pkgver::https://raw.github
 for _plugin in "${_plugins[@]}"; do
   source+=("hyprmasq-$pkgver-hyprland-$_plugin.so::$url/releases/download/v$pkgver/hyprmasq-$pkgver-hyprland-$_plugin.so")
 done
-sha256sums=('30e9dba854e5a19d736f1bdc0ab36ae68941fccf3d2456ef7b35f1e86a8e349c'
+sha256sums=('43a8d15dd2eb8764be797d70b8864eadd28758d1b6099d53679c60f4ed05fb56'
             'dd7b29118e7671e24e3adc50f50fd186e0b3df971d96a35072bde52d6f012547'
             '0b338958047a8d42649c764ea82411c99c366b5d935c90f2465732afef950156'
             '6e50d713f9e46a3eaf3243cd29c59645ef6aead69d652a2d2b32c44987399930'
