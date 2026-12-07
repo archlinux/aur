@@ -1,24 +1,27 @@
 pkgbase = logseq-desktop-electron-bin
-	pkgdesc = Privacy-first, open-source platform for knowledge sharing and management.(Prebuilt version.Use system-wide electron)
-	pkgver = 0.10.15
+	pkgdesc = Privacy-first, open-source platform for knowledge sharing and management.
+	pkgver = 2.0.4
 	pkgrel = 1
 	url = https://logseq.com/
 	arch = aarch64
 	arch = x86_64
 	license = AGPL-3.0-or-later
-	makedepends = gendesk
-	depends = electron38
-	depends = perl
-	provides = logseq-desktop=0.10.15
+	depends = electron42
+	depends = python
+	depends = libsecret
+	depends = libaio
+	provides = logseq-desktop=2.0.4
 	conflicts = logseq-desktop
 	conflicts = logseq-desktop-electron
 	options = !emptydirs
 	options = !strip
+	source = logseq-desktop-electron.js
 	source = logseq-desktop-electron.sh
-	sha256sums = a774c2f54fbbeeaac3cefc0f7250796d30c86d27f0fd40b7eaf9c0fdb021623d
-	source_aarch64 = logseq-desktop-electron-0.10.15-aarch64.zip::https://github.com/logseq/logseq/releases/download/0.10.15/Logseq-linux-arm64-0.10.15.zip
-	sha256sums_aarch64 = cc7e00e8cca676fd962640d7f50a2c7e05ab6a83ed2501df35cb91baf097f478
-	source_x86_64 = logseq-desktop-electron-0.10.15-x86_64.zip::https://github.com/logseq/logseq/releases/download/0.10.15/Logseq-linux-x64-0.10.15.zip
-	sha256sums_x86_64 = cfa7afc2d4311efedb1d21508858ebeaff2f3eb896254c2b569a5dc8e2aa3803
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	source_aarch64 = logseq-desktop-electron-2.0.4-aarch64.AppImage::https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-linux-arm64-2.0.4.AppImage
+	sha256sums_aarch64 = b3e367704ba315bba0c14f44ba3a9b6f6e10138408ff2c0a7930d5e15266d62e
+	source_x86_64 = logseq-desktop-electron-2.0.4-x86_64.AppImage::https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-linux-x86_64-2.0.4.AppImage
+	sha256sums_x86_64 = 3d470c2b8b765bcbc3632b0b8801f3f7b2a41511283aaa434cd92a9a95748c7b
 
 pkgname = logseq-desktop-electron-bin
