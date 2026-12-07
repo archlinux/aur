@@ -3,7 +3,7 @@
 _name=johan-1595
 pkgbase=$_name-font
 pkgname=(ttf-$_name ttf-$_name-variable ttf-$_name-decorative)
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc='A blackletter display family with variable width and weight, historical character, and a ornamental companions'
 arch=(any)
@@ -12,7 +12,7 @@ license=(custom)
 _archive="${_name/-/}-$pkgver"
 _archive="${_archive^}"
 source=("$url/$_archive.zip")
-sha256sums=('6d383dfd40a147b76f5d68e14cca3e1bf55453a6544674f2cc7650f5dfdd1490')
+sha256sums=('26cd2298477a0d7319da5bdad44b601c9ed5096bc61929c10788e03b99cbdf42')
 
 package_ttf-johan-1595() {
 	provides=("$pkgbase")
