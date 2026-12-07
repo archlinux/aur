@@ -3,7 +3,7 @@
 pkgname=libadalang
 pkgdesc="A high performance semantic engine for the Ada programming language."
 pkgver=27.0w
-pkgrel=3
+pkgrel=4
 epoch=2
 
 url="https://github.com/AdaCore/libadalang"
@@ -67,6 +67,11 @@ package()
   python -m langkit.scripts.lkm install \
             "$pkgdir/usr" --library-types=static,static-pic,relocatable \
             --build-mode=prod
+
+  # The installed project file keeps the generated project's 'primary_source_dirs' variable, which names the build
+  # directory and is unused once installed.
+  #
+  sed -i '/^ *primary_source_dirs *:=/d' "$pkgdir/usr/share/gpr/libadalang.gpr"
 
 
   ## Install the users manual.

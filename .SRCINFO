@@ -1,7 +1,7 @@
 pkgbase = libadalang
 	pkgdesc = A high performance semantic engine for the Ada programming language.
 	pkgver = 27.0w
-	pkgrel = 3
+	pkgrel = 4
 	epoch = 2
 	url = https://github.com/AdaCore/libadalang
 	arch = x86_64
