@@ -8,10 +8,15 @@ epoch=1
 
 url=https://github.com/AdaCore/gnatcoll-db
 arch=(i686 x86_64)
-license=(GPL3 custom)
+license=('GPL-3.0-or-later WITH GCC-exception-3.1')
 
 depends=(gnatcoll-readline gnatcoll-xref)
-makedepends=(gprbuild)
+makedepends=(gprbuild
+             python-sphinx
+             python-sphinx_rtd_theme
+             texlive-binextra
+             texlive-fontsrecommended
+             texlive-latexextra)
 
 _repo_name=gnatcoll-db
 _source_dir=gnatcoll-db-27.0w-20260324-165F4-src
