@@ -1,7 +1,13 @@
 # Maintainer : Karl-Felix Glatzer <karl[dot]glatzer[at]gmx[dot]de>
+# Contributor: Maxime Gauduin <alucryd@archlinux.org>
+# Contributor: Bartłomiej Piotrowski <bpiotrowski@archlinux.org>
+# Contributor: Ionut Biru <ibiru@archlinux.org>
+# Contributor: Tom Newsom <Jeepster@gmx.co.uk>
+# Contributor: Paul Mattal <paul@archlinux.org>
+# Contributor: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=mingw-w64-ffmpeg
-pkgver=9.0.2
+pkgver=9.1
 pkgrel=1
 epoch=1
 pkgdesc="Complete solution to record, convert and stream audio and video (mingw-w64)"
@@ -31,6 +37,7 @@ depends=(
   'mingw-w64-libmodplug'
   'mingw-w64-libopenmpt'
   'mingw-w64-libplacebo'
+  'mingw-w64-librist'
   'mingw-w64-librsvg'
   'mingw-w64-libsoxr'
   'mingw-w64-libssh'
@@ -70,7 +77,7 @@ source=(
   git+https://git.ffmpeg.org/ffmpeg.git?signed#tag=n${pkgver}
   0001-Add-av_stream_get_first_dts-for-Chromium.patch
   configure.patch)
-b2sums=('97bd244a79088e862f349ef91ae75f7a02c1a0c8c1e21601abf6fa5acae1d721d104c2afa4e6e955d7caf18ffd511c175b1a3965b99cc1122754f191b9098bc5'
+b2sums=('e1aaa1362a3c5bdc4db84bae74d5df76c30f78cfe2be44bd210f0891deb5816a25be1fe9b2a945dfa46b7776d943a544930b3831fd2bc3505d8f69673ecd5349'
         'e5f7b79f7731be9ee5a7280a9221fb531ac5a2d9820fc5870b68b0eabea667dfbe8f39f41c1e1763a4c84982896afaa54c81ff57847d203b70afafd726689e5d'
         '7171cf5055c4356f9aeb42a5bb550b3380cad20fff8dc4e9114d4fbb17e95bfe40c1057c3b7188641a1d7b9d026105e3eb0175789d7af30c5999793dfddf97fb')
 validpgpkeys=(DD1EC9E8DE085C629B3E1846B18E8928B3948D64) # Michael Niedermayer <michael@niedermayer.cc>
@@ -137,6 +144,7 @@ build() {
       --enable-libopus \
       --enable-libplacebo \
       --enable-librav1e \
+      --enable-librist \
       --enable-librsvg \
       --enable-libsnappy \
       --enable-libsoxr \
@@ -154,7 +162,6 @@ build() {
       --enable-libxml2 \
       --enable-libxvid \
       --enable-libzimg \
-      --enable-opengl \
       --enable-zlib \
       --enable-shared \
       --enable-version3 \
