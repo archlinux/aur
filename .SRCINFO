@@ -1,6 +1,6 @@
 pkgbase = traur
 	pkgdesc = Trust scoring for AUR packages
-	pkgver = 0.8.0
+	pkgver = 0.8.1
 	pkgrel = 1
 	url = https://github.com/Sohimaster/traur
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = traur
 	depends = libssl.so
 	depends = libcrypto.so
 	options = !lto
-	source = traur-0.8.0.tar.gz::https://github.com/Sohimaster/traur/archive/v0.8.0.tar.gz
-	sha256sums = 5253fda0bee26089ed6210d72c4000f3d4791478fbb6cf15a3eec5bad9d5d3fd
+	source = traur-0.8.1.tar.gz::https://github.com/Sohimaster/traur/archive/v0.8.1.tar.gz
+	sha256sums = 350eb326d7a1c35a64596246d56e98fb55172159b459abaa27849c5f96d16dc6
 
 pkgname = traur

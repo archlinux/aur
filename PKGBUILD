@@ -1,6 +1,6 @@
 # Maintainer: Sohimaster
 pkgname=traur
-pkgver=0.8.0
+pkgver=0.8.1
 pkgrel=1
 pkgdesc='Trust scoring for AUR packages'
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('git' 'pacman' 'gcc-libs' 'glibc' 'libssl.so' 'libcrypto.so')
 makedepends=('cargo' 'rust' 'openssl')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('5253fda0bee26089ed6210d72c4000f3d4791478fbb6cf15a3eec5bad9d5d3fd')
+sha256sums=('350eb326d7a1c35a64596246d56e98fb55172159b459abaa27849c5f96d16dc6')
 
 prepare() {
     cd "$pkgname-$pkgver"
