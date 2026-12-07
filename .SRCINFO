@@ -4,13 +4,13 @@ pkgbase = didiextract
 	pkgrel = 1
 	url = https://codeberg.org/CYBERDEV/didiextract
 	arch = x86_64
-	license = GPL3
+	license = GPL-3.0-or-later
 	makedepends = make
 	makedepends = gcc
 	makedepends = gzip
-	makedepends = zlib
 	depends = zlib
+	depends = glibc
 	source = didiextract-0.1.0.tar.gz::https://codeberg.org/CYBERDEV/didiextract/archive/v0.1.0.tar.gz
-	sha512sums = 294d308aac141a75167fb934d049163c60ec46f891b2c50caff7d4c5e74fc71b66e47bdd7b9ec53bc07be7537f3c715ead2f43da1d2bf3f0317e8864150b1b7e
+	sha512sums = 9bb9dbddfed6529ee5584dad1da6afbd9612565f1fc0bc6a593688ecf1f76798682024c371f7e93bc0ac1e18eb57455fc18c27447721bd73bd3b7e1fa62f8390
 
 pkgname = didiextract
