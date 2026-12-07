@@ -1,12 +1,12 @@
 # Maintainer: Dmitriy Q atsip-help <at> yandex <dot> ru
 pkgname=meshtastic-desktop-bin
 pkgver=2.8.5
-pkgrel=1
+pkgrel=2
 pkgdesc="Meshtastic Desktop Application"
 arch=('any')
 url="https://github.com/meshtastic/Meshtastic-Android"
 license=('GPL3')
-depends=('libgcc' 'zlib' 'libmd' 'xdg-utils' 'alsa-lib' 'libbsd' 'libpng' 'util-linux-libs')
+depends=('libgcc' 'zlib' 'libmd' 'xdg-utils' 'alsa-lib' 'libbsd' 'libpng' 'util-linux-libs' 'java-runtime>=25')
 provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}")
 source=("${url}/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}_amd64.deb")
