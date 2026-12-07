@@ -1,0 +1,19 @@
+pkgbase = nrr-bin
+	pkgdesc = Fast runner for npm package scripts
+	pkgver = 0.11.0
+	pkgrel = 1
+	url = https://github.com/ryanccn/nrr
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	provides = nrr
+	conflicts = nrr
+	options = !debug
+	source = nrr-bin-0.11.0-LICENSE::https://raw.githubusercontent.com/ryanccn/nrr/v0.11.0/LICENSE
+	sha256sums = fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0
+	source_x86_64 = nrr-bin-0.11.0-x86_64.zip::https://github.com/ryanccn/nrr/releases/download/v0.11.0/nrr-x86_64-unknown-linux-musl.zip
+	sha256sums_x86_64 = c2437e34c4c7587ee13aeda7f6e12459542d840531f2fdbe195fc2ad03edcc0f
+	source_aarch64 = nrr-bin-0.11.0-aarch64.zip::https://github.com/ryanccn/nrr/releases/download/v0.11.0/nrr-aarch64-unknown-linux-musl.zip
+	sha256sums_aarch64 = 7f0aa06f564398e6e75444e77f1f6906b84b1fb2579b53a3d7daf7f9b4a83683
+
+pkgname = nrr-bin
