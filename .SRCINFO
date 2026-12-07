@@ -1,14 +1,18 @@
 pkgbase = epson-inkjet-printer-201207w
 	pkgdesc = Epson inkjet printer driver (L110, L111, L210, L211, L300, L301, L303, L350, L351, L353, L355, L356, L550, L551, L555)
-	pkgver = 1.0.1
-	pkgrel = 7
-	url = https://download.ebz.epson.net/dsc/search/01/search/?OSC=LX
+	pkgver = 1.0.2
+	pkgrel = 1
+	url = https://download.ebz.epson.net/man/linux/escp.html
 	arch = x86_64
 	license = custom:Epson End User Software License Agreement
+	makedepends = curl
 	depends = epson-inkjet-printer-filter
-	depends = gcc-libs
 	depends = glibc
-	source = https://download3.ebz.epson.net/dsc/f/03/00/15/64/87/25d34a13841e5e95d80266e6fd8dfcdf67c95634/epson-inkjet-printer-201207w-1.0.1-1.src.rpm
-	sha256sums = ac757bb6d392b6662779228e518bb3e9b4de02d275235c4afd41465447d38b45
+	depends = libgcc
+	depends = libstdc++
+	provides = libEpson_201207w.so
+	provides = libEpson_201207w.MT.so
+	source = https://download-center.epson.com/f/module/b8a33304-c230-438f-9802-5b67fc912996/epson-inkjet-printer-201207w-1.0.2-1.src.rpm
+	sha256sums = a1deaeb251878d1592e3120fb8fa003af234f7541202aeb7c36b617db9a75ef9
 
 pkgname = epson-inkjet-printer-201207w
