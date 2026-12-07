@@ -1,0 +1,23 @@
+pkgbase = ncfuse
+	pkgdesc = Nextcloud FUSE client: on-demand download, offline pinning and two-way sync
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://gitlab.com/NikolasK-source/ncfuse
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	makedepends = cargo
+	makedepends = git
+	depends = fuse3
+	depends = gcc-libs
+	depends = glibc
+	depends = systemd
+	optdepends = kwallet: keyring for the app password (or another Secret Service provider)
+	optdepends = xdg-utils: "Open folder" in the tray applet
+	optdepends = ncfuse-status: state window of the tray applet (left click)
+	optdepends = ncfuse-dolphin: Dolphin context menu and sync state emblems
+	options = !lto
+	source = git+https://gitlab.com/NikolasK-source/ncfuse.git#tag=v0.1.0
+	sha256sums = SKIP
+
+pkgname = ncfuse
