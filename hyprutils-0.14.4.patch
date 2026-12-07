@@ -1,0 +1,60 @@
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -6,16 +6,30 @@
+ #include <format>
+ #include <print>
+ #include <string>
++#include <string_view>
++#include <vector>
+ 
+ using namespace Hyprutils::CLI;
+ 
+ static bool registerOptions(CArgumentParser& parser) {
+-    return parser.registerBoolOption("verbose", "", "Enable more logging") && parser.registerBoolOption("help", "h", "Show the help menu") &&
+-        parser.registerPositionalArgs("image", "The image to show");
++    return parser.registerBoolOption("verbose", "", "Enable more logging") && parser.registerBoolOption("help", "h", "Show the help menu");
+ }
+ 
+ int main(int argc, const char** argv) {
+-    CArgumentParser parser({argv, sc<size_t>(argc)});
++    std::vector<const char*> options{argv[0]};
++    std::vector<std::string_view> paths;
++    bool positionalOnly = false;
++    for (int i = 1; i < argc; ++i) {
++        const std::string_view arg{argv[i]};
++        if (!positionalOnly && arg == "--")
++            positionalOnly = true;
++        else if (!positionalOnly && arg.starts_with('-'))
++            options.push_back(argv[i]);
++        else
++            paths.push_back(arg);
++    }
++
++    CArgumentParser parser(options);
+ 
+     g_logger->setLogLevel(LOG_WARN);
+ 
+@@ -30,19 +44,18 @@
+     }
+ 
+     if (parser.getBool("help").value_or(false)) {
+-        std::println("{}", parser.getDescription(std::format("hypriv v{}", HYPRIV_VERSION)));
++        std::println("{}Usage: hypriv [options] [image]", parser.getDescription(std::format("hypriv v{}", HYPRIV_VERSION)));
+         return 0;
+     }
+ 
+     if (parser.getBool("verbose").value_or(false))
+         g_logger->setLogLevel(LOG_TRACE);
+ 
+-    const auto PATHS = parser.getPositionalArgs();
+-    if (PATHS.size() > 1) {
+-        g_logger->log(LOG_ERR, "Expected at most one image, got {}", PATHS.size());
++    if (paths.size() > 1) {
++        g_logger->log(LOG_ERR, "Expected at most one image, got {}", paths.size());
+         return 1;
+     }
+ 
+     // launchers start it without one
+-    return CApp{PATHS.empty() ? std::string{} : std::string{PATHS.front()}}.run();
++    return CApp{paths.empty() ? std::string{} : std::string{paths.front()}}.run();
+ }

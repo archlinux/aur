@@ -1,0 +1,6 @@
+*
+!.gitignore
+!.SRCINFO
+!PKGBUILD
+!PKGBUILD.template
+!hyprutils-0.14.4.patch
