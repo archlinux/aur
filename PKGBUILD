@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=clash-of-rust-bin
 _pkgname=Clash-of-Rust
-pkgver=0.7.4
+pkgver=0.7.5
 pkgrel=1
 pkgdesc="Cross-platform client side based on Rust, Slint and mihomo."
 arch=(
@@ -19,21 +19,22 @@ depends=(
 	'fontconfig'
 	'mihomo'
 )
+makedepends=(
+	'imagemagick'
+)
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-arm64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-amd64.deb")
-sha256sums_aarch64=('d9d0c09b6cfc3e5796a0e8cc04d8579ef21dc072260a462f32bafcf27aa5d1fc')
-sha256sums_x86_64=('dcb3e24aa63ee5adff1aa5de94e859b7f67c1bafc1383ca8b1cfbb5756e028be')
-_install_icons() {
-	local _s="${1:-$srcdir}" _n="${pkgname%-bin}" _i _e _z
-	while IFS= read -r -d '' _i; do
-		_e=${_i##*.}
-		_z=$(printf %s "${_i%/*}"|grep -oE '[0-9]+x[0-9]+(@[0-9]+x?)?|scalable'|tail -n1)
-		[[ $_z ]] || _z=$([[ $_e == svg ]]&&echo scalable||od -An -tx1 -j16 -N8 "$_i"| \
-		{ read a b c d e f g h; printf %dx%d 0x$a$b$c$d 0x$e$f$g$h; })
-		[[ $_z =~ ^[0-9]+x[0-9]+(@[0-9]+x?)?$ || $_z == scalable ]]||_z=scalable
-		install -Dm644 "$_i" "$pkgdir/usr/share/icons/hicolor/$_z/apps/$_n.$_e"
-	done < <(find "$_s" \( -path '*/share/icons/*' -o -path '*/share/pixmaps/*' \
-		-o -path '*entries/icons/*' \) -type f \( -name '*.png' -o -name '*.svg' \) -print0 2>/dev/null)
+sha256sums_aarch64=('5ba8f7b77d2415fa779b09940eef134e5276cbe085ad3c102ed3862d06a909c3')
+sha256sums_x86_64=('ac320d9678c0d1c629c632c6cddd7cb586c83b7f3371aa78b356314b59381252')
+_generate_icons() {
+	local _src="${srcdir}/usr/share/icons/hicolor/128x128/apps/${pkgname%-bin}.png" _s _max _last=0 _sizes=()
+	_max=$(magick identify -format '%[fx:min(w,h)]' "${_src}") || return 1
+	for (( _s=16; _s<=_max; _s*=2 )); do
+		_sizes+=("$_s"); _last=$_s; (( _s<=64 && _s*3/2<=_max )) && { _sizes+=("$((_s*3/2))"); _last=$((_s*3/2)); }
+	done
+	for _s in "${_sizes[@]}"; do
+		install -d "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps"; magick "${_src}" -background none -filter Lanczos -resize "${_s}x${_s}^" -gravity center -extent "${_s}x${_s}" -strip -define png:compression-level=9 "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/${pkgname%-bin}.png"
+	done
 }
 prepare() {
 	bsdtar -xf "${srcdir}/data."*
@@ -45,7 +46,7 @@ package() {
 	cp -a "${srcdir}/opt/${pkgname%-bin}/." "${pkgdir}/usr/lib/${pkgname%-bin}"
 	ln -sf "/usr/lib/${pkgname%-bin}/${pkgname%-bin}" "${pkgdir}/usr/bin/${pkgname%-bin}"
 	ln -sf "/usr/lib/${pkgname%-bin}/cor" "${pkgdir}/usr/bin/cor"
-	_install_icons
+	_generate_icons
 	install -Dm644 "${srcdir}/usr/share/applications/${pkgname%-bin}.desktop" -t "${pkgdir}/usr/share/applications"
 	install -Dm644 "${srcdir}/usr/share/polkit-1/actions/org.clashofrust.tun.policy" -t "${pkgdir}/usr/share/polkit-1/actions"
 }

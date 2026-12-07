@@ -1,21 +1,22 @@
 pkgbase = clash-of-rust-bin
 	pkgdesc = Cross-platform client side based on Rust, Slint and mihomo.
-	pkgver = 0.7.4
+	pkgver = 0.7.5
 	pkgrel = 1
 	url = https://github.com/Fu021/Clash-of-Rust
 	arch = aarch64
 	arch = x86_64
 	license = GPL-3.0-or-later
+	makedepends = imagemagick
 	depends = glib2
 	depends = libgcc
 	depends = hicolor-icon-theme
 	depends = fontconfig
 	depends = mihomo
-	provides = clash-of-rust=0.7.4
+	provides = clash-of-rust=0.7.5
 	conflicts = clash-of-rust
-	source_aarch64 = clash-of-rust-0.7.4-aarch64.deb::https://github.com/Fu021/Clash-of-Rust/releases/download/v0.7.4/Clash-of-Rust-0.7.4-linux-arm64.deb
-	sha256sums_aarch64 = d9d0c09b6cfc3e5796a0e8cc04d8579ef21dc072260a462f32bafcf27aa5d1fc
-	source_x86_64 = clash-of-rust-0.7.4-x86_64.deb::https://github.com/Fu021/Clash-of-Rust/releases/download/v0.7.4/Clash-of-Rust-0.7.4-linux-amd64.deb
-	sha256sums_x86_64 = dcb3e24aa63ee5adff1aa5de94e859b7f67c1bafc1383ca8b1cfbb5756e028be
+	source_aarch64 = clash-of-rust-0.7.5-aarch64.deb::https://github.com/Fu021/Clash-of-Rust/releases/download/v0.7.5/Clash-of-Rust-0.7.5-linux-arm64.deb
+	sha256sums_aarch64 = 5ba8f7b77d2415fa779b09940eef134e5276cbe085ad3c102ed3862d06a909c3
+	source_x86_64 = clash-of-rust-0.7.5-x86_64.deb::https://github.com/Fu021/Clash-of-Rust/releases/download/v0.7.5/Clash-of-Rust-0.7.5-linux-amd64.deb
+	sha256sums_x86_64 = ac320d9678c0d1c629c632c6cddd7cb586c83b7f3371aa78b356314b59381252
 
 pkgname = clash-of-rust-bin
