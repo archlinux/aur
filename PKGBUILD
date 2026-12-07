@@ -6,7 +6,7 @@
 # the built package. Without an NVIDIA RTX card, install open4k instead.
 pkgname=open4k-dlss
 _pkgname=open4k
-pkgver=0.1.0
+pkgver=0.2.0
 _dlssver=310.9.16
 pkgrel=1
 pkgdesc="Viewer and recorder for HDMI capture cards with GPU upscaling, frame generation and Elgato 4K X/4K S controls (with NVIDIA DLSS)"
@@ -47,7 +47,7 @@ source=("$_pkgname-$pkgver.tar.gz::https://github.com/emaspa/open4k/archive/refs
         "${_dlss_headers[@]/#/$_dlss/include/}"
         "${_dlss_libs[@]/#/$_dlss/lib/Linux_x86_64/rel/}")
 noextract=("libnvsdk_ngx.a")
-sha256sums=('70562df292ac6bd81e60227798c306420d7178c7798c2e7b9f6b6b742ef90483'
+sha256sums=('63eacc31e95632159e01a380394e92865d94db8c7fe64956daa04a59eb14eecd'
             'd4216e39ebef5f9b50a6712ebb37beeb5379862a67733a9999c651f21592aaf0'
             'd3c50bb0d9624fc35e502a8e929b8fc1e2b505017ebdb84c0d5b627e11a235df'
             'dc38e7467cf415379c9d12ae1b6e4a494c453ed92720fb53e92aecb523e7b848'

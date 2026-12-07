@@ -1,6 +1,6 @@
 pkgbase = open4k-dlss
 	pkgdesc = Viewer and recorder for HDMI capture cards with GPU upscaling, frame generation and Elgato 4K X/4K S controls (with NVIDIA DLSS)
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/emaspa/open4k
 	install = open4k-dlss.install
@@ -34,13 +34,13 @@ pkgbase = open4k-dlss
 	optdepends = gst-plugins-ugly: x264 encoder
 	optdepends = gst-libav: AAC audio for MP4 recordings
 	optdepends = gst-plugin-pipewire: PipeWire audio sources
-	provides = open4k=0.1.0
+	provides = open4k=0.2.0
 	conflicts = open4k
 	noextract = libnvsdk_ngx.a
 	options = !lto
 	options = !strip
 	options = !debug
-	source = open4k-0.1.0.tar.gz::https://github.com/emaspa/open4k/archive/refs/tags/v0.1.0.tar.gz
+	source = open4k-0.2.0.tar.gz::https://github.com/emaspa/open4k/archive/refs/tags/v0.2.0.tar.gz
 	source = NVIDIA-RTX-SDK-LICENSE.txt::https://raw.githubusercontent.com/NVIDIA/DLSS/v310.9.16/LICENSE.txt
 	source = https://raw.githubusercontent.com/NVIDIA/DLSS/v310.9.16/lib/Linux_x86_64/libnvsdk_ngx.a
 	source = https://raw.githubusercontent.com/NVIDIA/DLSS/v310.9.16/include/nvsdk_ngx.h
@@ -58,7 +58,7 @@ pkgbase = open4k-dlss
 	source = https://raw.githubusercontent.com/NVIDIA/DLSS/v310.9.16/lib/Linux_x86_64/rel/libnvidia-ngx-dlss.so.310.9.16
 	source = https://raw.githubusercontent.com/NVIDIA/DLSS/v310.9.16/lib/Linux_x86_64/rel/libnvidia-ngx-dlssd.so.310.9.16
 	source = https://raw.githubusercontent.com/NVIDIA/DLSS/v310.9.16/lib/Linux_x86_64/rel/libnvidia-ngx-dlssg.so.310.9.16
-	sha256sums = 70562df292ac6bd81e60227798c306420d7178c7798c2e7b9f6b6b742ef90483
+	sha256sums = 63eacc31e95632159e01a380394e92865d94db8c7fe64956daa04a59eb14eecd
 	sha256sums = d4216e39ebef5f9b50a6712ebb37beeb5379862a67733a9999c651f21592aaf0
 	sha256sums = d3c50bb0d9624fc35e502a8e929b8fc1e2b505017ebdb84c0d5b627e11a235df
 	sha256sums = dc38e7467cf415379c9d12ae1b6e4a494c453ed92720fb53e92aecb523e7b848
