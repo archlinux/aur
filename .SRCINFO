@@ -1,8 +1,8 @@
 pkgbase = tree-sitter-yaml-git
 	pkgdesc = YAML grammar for tree-sitter
-	pkgver = v0.5.0.r1.g0e36bed
-	pkgrel = 2
-	url = https://github.com/ikatyang/tree-sitter-yaml
+	pkgver = v0.7.2.r2.ga1c4812
+	pkgrel = 1
+	url = https://github.com/tree-sitter-grammars/tree-sitter-yaml
 	arch = x86_64
 	groups = tree-sitter-grammars
 	license = MIT
@@ -10,7 +10,7 @@ pkgbase = tree-sitter-yaml-git
 	makedepends = tree-sitter-cli
 	optdepends = tree-sitter: core library
 	provides = libtree-sitter-yaml.so
-	source = tree-sitter-yaml::git+https://github.com/ikatyang/tree-sitter-yaml
+	source = tree-sitter-yaml::git+https://github.com/tree-sitter-grammars/tree-sitter-yaml
 	b2sums = SKIP
 
 pkgname = tree-sitter-yaml-git

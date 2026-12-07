@@ -4,11 +4,11 @@
 _lang=yaml
 _pkgname="tree-sitter-$_lang"
 pkgname="$_pkgname-git"
-pkgver=v0.5.0.r1.g0e36bed
-pkgrel=2
+pkgver=v0.7.2.r2.ga1c4812
+pkgrel=1
 pkgdesc="YAML grammar for tree-sitter"
 arch=('x86_64')
-url="https://github.com/ikatyang/tree-sitter-yaml"
+url=https://github.com/tree-sitter-grammars/tree-sitter-yaml
 license=('MIT')
 groups=('tree-sitter-grammars')
 makedepends=('git' 'tree-sitter-cli')
@@ -25,14 +25,14 @@ pkgver() {
 
 prepare() {
   cd "$_pkgname"
-  tree-sitter generate --no-bindings src/grammar.json
+  tree-sitter generate src/grammar.json
 }
 
 build() {
   cd "$_pkgname"/src
   cc $CFLAGS -fPIC -std=c99 -c parser.c
-  c++ $CXXFLAGS -fPIC -I. -c scanner.cc
-  c++ $LDFLAGS -shared parser.o scanner.o \
+  cc $CFLAGS -fPIC -std=c99 -I. -c scanner.c
+  cc $LDFLAGS -shared parser.o scanner.o \
     -o "$srcdir"/"$_pkgname"/lib"$_pkgname".so
 }
 
