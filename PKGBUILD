@@ -12,9 +12,8 @@ arch=('x86_64')
 url="https://github.com/renpenguin/${_name}"
 license=('MIT')
 conflicts=("${_name}")
-makedepends=('cargo')
 depends=('gcc-libs')
-makedepends=('git')
+makedepends=('git' 'cargo')
 
 source=("${_name}::git+${url}#branch=master")
 sha256sums=('SKIP')
