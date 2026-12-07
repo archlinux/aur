@@ -4,8 +4,8 @@
 _Name="Ryujinx"
 _pkgname="${_Name,,}"
 pkgname="${_pkgname}-bin"
-pkgver=1.3.3
-pkgrel=2
+pkgver=1.4.0
+pkgrel=1
 pkgdesc="Experimental Nintendo Switch Emulator written in C#"
 arch=(
   'aarch64'
@@ -41,8 +41,8 @@ options=(
 _pkgsrc="${_pkgname}-${pkgver}"
 source=(
   "${_pkgsrc}-README.md::${_url}/raw/tag/${pkgver}/README.md"
-  "${_pkgsrc}-${_Name}.desktop::${_url}/raw/tag/${pkgver}/distribution/linux/${_Name}.desktop"
-  "${_pkgsrc}-Logo.svg::${_url}/raw/tag/${pkgver}/distribution/misc/Logo.svg"
+  "${_pkgsrc}-app.ryujinx.Ryujinx.desktop::${_url}/raw/tag/${pkgver}/distribution/linux/app.ryujinx.Ryujinx.desktop"
+  "${_pkgsrc}-Logo.png::${_url}/raw/tag/${pkgver}/distribution/misc/Logo.png"
 )
 source_aarch64=(
   "${_url}/releases/download/${pkgver}/${_pkgsrc}-linux_arm64.tar.gz"
@@ -50,23 +50,23 @@ source_aarch64=(
 source_x86_64=(
   "${_url}/releases/download/${pkgver}/${_pkgsrc}-linux_x64.tar.gz"
 )
-sha256sums=('d7b168ee77c5dbb6f7ca7fe7556cb057ca68939c392cdd038de83b5a771e829f'
-            'a19dc6e539931df63d4813f787c51f460cf72e0c44b20add1c0c6ef56c47d840'
-            '6d8329413c64e2eb8a1706d2cf97e89fc5083b0654468bd6feefe47e61faaad2')
-sha256sums_aarch64=('0485b611583c401733d706ec39db40999f08ba4e22f6f38b0d94602a8016d295')
-sha256sums_x86_64=('19b67b222726f28d11846e9b7cbaed113ea03c2be016408662ffb27c558bd28c')
+sha256sums=('dce99dfbfc322c4b5b58562b3ca8f1403359698f838998a49b205b6d617120bd'
+            '6a6aebc4761e006040ac8fd7267dfd8d21ffd56e44acaabc62702aa9336a4722'
+            '8a0bcc38c24e3ea2d968232f2675e85155e4a84c382498a93627a2194b2edede')
+sha256sums_aarch64=('f0b40fb79d26da586301babbe037a6637919cdc77a2500a4fe788d680a0b6f7d')
+sha256sums_x86_64=('a1fba9f2036af5bb8550b92b8aeaf3e5aba3ff5cdab9438bc64236a19307eeb9')
 
 prepare() {
   cd "${srcdir}"
   sed -e 's/.sh//g' \
-      -i "${_pkgsrc}-${_Name}.desktop"
+      -i "${_pkgsrc}-app.ryujinx.Ryujinx.desktop"
 }
 
 package() {
   cd "${srcdir}"
   install -vDm644 "${_pkgsrc}-README.md" "${pkgdir}/usr/share/doc/${_pkgname}/README.md"
-  install -vDm644 "${_pkgsrc}-${_Name}.desktop" "${pkgdir}/usr/share/applications/${_Name}.desktop"
-  install -vDm644 "${_pkgsrc}-Logo.svg" "${pkgdir}/usr/share/pixmaps/${_Name}.svg"
+  install -vDm644 "${_pkgsrc}-app.ryujinx.Ryujinx.desktop" "${pkgdir}/usr/share/applications/app.ryujinx.Ryujinx.desktop"
+  install -vDm644 "${_pkgsrc}-Logo.png" "${pkgdir}/usr/share/pixmaps/app.ryujinx.Ryujinx.png"
 
   cd "publish"
   install -vDm755 "${_Name}" "${pkgdir}/usr/lib/${_pkgname}/${_Name}"
@@ -81,5 +81,5 @@ package() {
   install -vDm644 "LICENSE.txt" "${pkgdir}/usr/share/licenses/${_pkgname}/LICENSE"
 
   cd "mime"
-  install -vDm644 "${_Name}.xml" "${pkgdir}/usr/share/mime/packages/${_Name}.xml"
+  install -vDm644 "${_Name}.xml" "${pkgdir}/usr/share/mime/packages/app.ryujinx.Ryujinx.xml"
 }
