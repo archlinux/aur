@@ -1,6 +1,6 @@
 pkgbase = vader-companion
 	pkgdesc = Transitional package; install flydigi-spacestation
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/JochemKuipers/flydigi-spacestation-linux
 	arch = any

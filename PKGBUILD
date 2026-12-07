@@ -1,7 +1,7 @@
 # Maintainer: BanzaiBrotha
 # Transitional stub — use flydigi-spacestation.
 pkgname=vader-companion
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc='Transitional package; install flydigi-spacestation'
 arch=('any')
