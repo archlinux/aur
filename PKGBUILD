@@ -1,13 +1,28 @@
+# Maintainer: Zach <zach@brohn.se>
 pkgname='zshell'
-pkgver=0.5.0.r1.g6781078
+pkgver=0.5.0.r84.gfff236c
 pkgrel=1
-pkgdesc='ZShell desktop shell'
-arch=('any')
+pkgdesc='Feature-rich desktop shell'
+arch=('x86_64')
 url='https://git.zach-dev.cc/zach/z-bar-qt'
 license=('GPL-3.0-only')
-depends=('python' 'python-pillow' 'python-materialyoucolor' 'libnotify' 'swappy' 'dart-sass'
-	'app2unit' 'wl-clipboard' 'dconf' 'cliphist' 'python-typer' 'qt6-canvaspainter')
-makedepends=('python-build' 'python-installer' 'python-hatch' 'python-hatch-vcs' 'cargo' 'rust' 'cmake' 'ninja')
+depends=('python' 'python-pillow' 'python-materialyoucolor' 'python-typer' 'python-jinja'
+	'libnotify' 'swappy' 'wl-clipboard' 'cliphist' 'python-fonttools'
+	'qt6-base' 'qt6-declarative' 'qt6-canvaspainter' 'quickshell-git'
+	'ffmpeg' 'libva' 'libpipewire' 'mpv' 'aubio' 'cmark-gfm' 'tree-sitter'
+	'libqalculate' 'jkqtplotter' 'libimagequant' 'libavif')
+optdepends=(
+	'nuitka: if installed at build time, zshell-cli is compiled standalone, bundling the python-* deps'
+	'app2unit: run launcher apps in systemd user scopes (launcher.uwsm)'
+	'dconf: GTK dark/light mode sync (gsettings)'
+	'brightnessctl: brightness control'
+	'ddcutil: DDC monitor brightness control'
+	'networkmanager: network widget (nmcli)'
+)
+# Optional: install nuitka (AUR) before building and CMake will compile zshell-cli
+# as a standalone binary bundling the python deps; otherwise a wheel is installed
+# and the python-* packages in depends are used at runtime.
+makedepends=('python-build' 'python-installer' 'python-hatch' 'python-hatch-vcs' 'cargo' 'rust' 'cmake' 'ninja' 'git')
 source=("$pkgname::git+$url.git#branch=main")
 options=('!lto')
 sha256sums=('SKIP')
