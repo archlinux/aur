@@ -2,12 +2,12 @@
 pkgname=horizon-launcher-bin
 # Upstream reset 0.17.0 to 0.2.x with the launcher@ tag scheme.
 epoch=1
-pkgver=0.2.108
+pkgver=0.2.109mirror4
 pkgrel=1
-_tag=launcher@0.2.108
+_tag=launcher@0.2.109-mirror.4
 pkgdesc='Horizon is Minecraft Java Edition rewritten in Rust'
 arch=('x86_64')
-url='https://github.com/horizon-rust/horizon'
+url='https://playhorizon.dev'
 license=('MIT' 'OFL-1.1')
 depends=('bash' 'glibc' 'libgcc' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11'
          'wayland' 'vulkan-icd-loader' 'hicolor-icon-theme' 'xdg-utils')
@@ -20,7 +20,7 @@ optdepends=('jdk25-openjdk: Java 25 JDK for preparing game resources'
 provides=("horizon-launcher=$pkgver")
 conflicts=('horizon-launcher')
 options=('!strip' '!debug')
-source=("horizon-launcher-${pkgver}-linux-x86_64.tar.gz::${url}/releases/download/${_tag}/horizon-launcher-linux-x86_64.tar.gz"
+source=("horizon-launcher-${pkgver}-linux-x86_64.tar.gz::https://dl.playhorizon.dev/${_tag}/horizon-launcher-linux-x86_64.tar.gz"
         'horizon-launcher.sh'
         'horizon-launcher.desktop'
         'horizon.desktop'
@@ -29,7 +29,7 @@ source=("horizon-launcher-${pkgver}-linux-x86_64.tar.gz::${url}/releases/downloa
         'OFL-Geist.txt'
         'LICENSE')
 sha256sums=(
-    'a97f787bfbce69bf56f37a69bf449e0d9a7ef74dfbcb907865a913b22691a365'
+    'a3c28867c4fc70eae490c409df839a45e33c0c0eaab5a7dfcffcfdc83d75460f'
     '7f92a543eba884aa862eca36639790437f2d1bc41ae2d24b0556dd6aa2cc3287'
     'fb11867fdefb560a12d0edd06555ded73c520e7e72cf6f3959a074a4a13d3c90'
     '2eb5834d6d0b1189bef3f3f73139ca2fee7f5c837a4aaeb0df744005303b6a54'
