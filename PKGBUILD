@@ -1,6 +1,6 @@
 # Maintainer: Martin Kopecký <kopecky@thekrew.app>
 pkgname=keycap-git
-pkgver=0.1.0.r0.g2d1ccfe
+pkgver=0.1.1.r0.gb86892f
 pkgrel=1
 pkgdesc='Hyprland keybinds drawn on a keyboard (GTK4), built from git'
 arch=('x86_64')
