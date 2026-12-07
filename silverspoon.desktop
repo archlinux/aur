@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SilverSpoon
+Comment=Bulk downloader for FitGirl Repacks, SteamRIP and similar file hosts
+Exec=silverspoon
+Icon=silverspoon
+Terminal=false
+Categories=Network;FileTransfer;
