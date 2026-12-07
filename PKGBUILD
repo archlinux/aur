@@ -1,7 +1,7 @@
 # Maintainer: isaacangello <isaacangello@inf.ufpell.edu.br>
 # Binários standalone do Bun (~100 MB por arquitetura), publicados no GitHub Releases.
 pkgname=nimsync-bin
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc="Sync free-first AI provider models (NVIDIA NIM, Google AI Studio, Groq, OpenRouter, AIHubMix, custom) with the OpenCode model whitelist"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("nimsync-LICENSE-${pkgver}::https://raw.githubusercontent.com/isaacangel
 sha256sums=('75cdde8fdba948258a170beb8095fac4a0967a04e213d51a58eaafdd78c3f9ac')
 source_x86_64=("${_url}/nimsync-${pkgver}-linux-x64")
 source_aarch64=("${_url}/nimsync-${pkgver}-linux-arm64")
-sha256sums_x86_64=('f055cf6482d356d95ed90292b50fa36140b7c11c1005bccc307ffcb8aac5c2b4')
-sha256sums_aarch64=('b8930bef8041461325e98a75c2b88fbda270cf7c087a08dd2a51d3a23b51fe26')
+sha256sums_x86_64=('80438e672649b5db2c1ab58f79b20be28c3fa4a4c3a56a2e15540566e7a7af70')
+sha256sums_aarch64=('8d45c6fd7ce0145d6c20a949baeb709ba53db2241214926db80e3a897a48499b')
 
 case "${CARCH}" in
   x86_64) _bin="nimsync-${pkgver}-linux-x64" ;;
