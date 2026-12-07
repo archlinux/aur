@@ -2,7 +2,7 @@
 
 pkgname=neo-candy-icons-git
 _pkgname=neo-candy-icons
-pkgver=r57.c3bb698
+pkgver=r71.1002927
 pkgrel=1
 pkgdesc="Neo candy icons (git version)"
 arch=('any')
