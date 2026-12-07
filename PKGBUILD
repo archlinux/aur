@@ -4,11 +4,11 @@
 
 pkgname=hstr
 pkgver=3.3
-pkgrel=2
+pkgrel=3
 pkgdesc="Bash and Zsh shell history suggest box - easily view, navigate, search and manage your command history."
 arch=('x86_64')
 url="https://github.com/dvorka/hstr"
-license=('Apache')
+license=('Apache-2.0')
 makedepends=('readline' 'ncurses')
 depends=('readline')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/dvorka/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
