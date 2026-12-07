@@ -7,23 +7,32 @@
 # https://github.com/danalec/ahk, and the archive is the one the CI builds
 # and smokes.
 pkgname=ahk
-pkgver=0.5.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="An AutoHotkey interpreter written in Rust, with a desktop backend for driving a Linux machine"
 arch=('x86_64')
 url="https://github.com/danalec/ahk"
 license=('Apache-2.0')
 depends=('glibc')
-optdepends=('python: the helper of the desktop, for the keyboard, the pointer and the screen')
+optdepends=('python: the program that draws the windows and the tray of a script' 'python-gobject: the bindings of Python for GTK, for the windows of a script' 'gtk3: the toolkit the windows of a script are drawn with')
 provides=('ahk')
 conflicts=('ahk-git')
 options=('!strip')
 source=("$pkgname-v$pkgver-x86_64-linux-gnu.tar.gz::https://github.com/danalec/ahk/releases/download/v$pkgver/$pkgname-v$pkgver-x86_64-linux-gnu.tar.gz")
-sha256sums=('4960b3f15537e61550fb517eaa95896879193b1356d41b287bfb12ce4f325fdc')
+sha256sums=('92a4bc9a2687bba2dbc3e366da288b6dbc60d2a4fad4626dc9f73b710ec4e5b3')
 
 package() {
   cd "$pkgname-v$pkgver-x86_64-linux-gnu"
-  install -Dm755 ahk "$pkgdir/usr/bin/ahk"
+  # The binary lives under /usr/lib/ahk with the two programs that draw the
+  # windows and the tray beside it, and /usr/bin/ahk is a link: the runner
+  # looks for them beside the file it was started from (/proc/self/exe is
+  # the real file, not the link), and a Gui of a script without them
+  # refuses.
+  install -Dm755 ahk "$pkgdir/usr/lib/ahk/ahk"
+  install -Dm755 helper/ahk-gui.py "$pkgdir/usr/lib/ahk/helper/ahk-gui.py"
+  install -Dm755 helper/ahk-tray.py "$pkgdir/usr/lib/ahk/helper/ahk-tray.py"
+  install -d "$pkgdir/usr/bin"
+  ln -s ../lib/ahk/ahk "$pkgdir/usr/bin/ahk"
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   # The icons of the theme: the archive of 0.3.2 has none, and the ones

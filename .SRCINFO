@@ -1,16 +1,18 @@
 pkgbase = ahk
 	pkgdesc = An AutoHotkey interpreter written in Rust, with a desktop backend for driving a Linux machine
-	pkgver = 0.5.0
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/danalec/ahk
 	arch = x86_64
 	license = Apache-2.0
 	depends = glibc
-	optdepends = python: the helper of the desktop, for the keyboard, the pointer and the screen
+	optdepends = python: the program that draws the windows and the tray of a script
+	optdepends = python-gobject: the bindings of Python for GTK, for the windows of a script
+	optdepends = gtk3: the toolkit the windows of a script are drawn with
 	provides = ahk
 	conflicts = ahk-git
 	options = !strip
-	source = ahk-v0.5.0-x86_64-linux-gnu.tar.gz::https://github.com/danalec/ahk/releases/download/v0.5.0/ahk-v0.5.0-x86_64-linux-gnu.tar.gz
-	sha256sums = 4960b3f15537e61550fb517eaa95896879193b1356d41b287bfb12ce4f325fdc
+	source = ahk-v0.8.0-x86_64-linux-gnu.tar.gz::https://github.com/danalec/ahk/releases/download/v0.8.0/ahk-v0.8.0-x86_64-linux-gnu.tar.gz
+	sha256sums = 92a4bc9a2687bba2dbc3e366da288b6dbc60d2a4fad4626dc9f73b710ec4e5b3
 
 pkgname = ahk
