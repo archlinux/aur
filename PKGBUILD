@@ -11,7 +11,7 @@ _pkgname=clion
 _dlname=CLion
 pkgver=263.8311.200
 _dlver=2026.3.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Cross-platform IDE for C and C++ from JetBrains. Early Access Program."
 arch=('x86_64' 'aarch64')
 options=(!strip)
@@ -46,11 +46,9 @@ package_clion-eap() {
     depends=('libdbusmenu-glib')
     optdepends=(
         'clion-eap-jre: JetBrains custom Java Runtime (Recommended)'
-        'clion-eap-cmake: JetBrains packaged CMake tools'
         'clion-eap-gdb: JetBrains packaged GNU debugger'
         'clion-eap-lldb: JetBrains packaged LLVM debugger'
         'java-runtime: JRE - Required if clion-eap-jre is not installed.  See https://www.jetbrains.com/help/clion/switching-boot-jdk.html when using an external JRE.'
-        'cmake: Build system - Required if clion-eap-cmake is not installed'
         'gdb: native GNU debugger'
         'lldb: native LLVM debugger'
         'gcc: GNU compiler'
@@ -68,7 +66,6 @@ package_clion-eap() {
 
     rsync -rtl "${srcdir}/opt" "${pkgdir}" \
           --exclude=/opt/${pkgbase}/jbr \
-          --exclude=/opt/${pkgbase}/bin/cmake \
           --exclude=/opt/${pkgbase}/bin/gdb \
           --exclude=/opt/${pkgbase}/bin/lldb
 
