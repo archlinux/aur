@@ -1,18 +1,20 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
-# Created with assistance from GLM 5.3 Flash.
+# Created with assistance from SubQ Savant 1.4 Free.
 
 pkgname=whitelist-bypass-creator-bin
-pkgver=0.5.2
+pkgver=0.5.3
 pkgrel=1
 pkgdesc="WhitelistBypass Creator — bypass platform restrictions"
 arch=('x86_64')
 url="https://github.com/kulikov0/whitelist-bypass"
 license=('MIT')
 options=('!strip')
-depends=('fuse2')
+depends=('fuse2' 'zlib' 'hicolor-icon-theme')
 makedepends=('squashfs-tools')
-source=("WhitelistBypass.Creator-${pkgver}-x86_64.AppImage::https://github.com/kulikov0/whitelist-bypass/releases/download/v${pkgver}/WhitelistBypass.Creator-${pkgver}-x86_64.AppImage")
-sha256sums=('80326f69bee9ad31b477862b2712d24b9f0f193489b21725f66b19109d9b599a')
+source=("WhitelistBypass.Creator-${pkgver}-x86_64.AppImage::https://github.com/kulikov0/whitelist-bypass/releases/download/v${pkgver}/WhitelistBypass.Creator-${pkgver}-x86_64.AppImage"
+        "LICENSE::https://raw.githubusercontent.com/kulikov0/whitelist-bypass/main/LICENSE")
+sha256sums=('ea08ce0ca7890066ef3d5c5a7959bb14df82130974de80568f56ba54e2a0c5b1'
+            '1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685')
 
 prepare() {
     cp -L "${srcdir}/WhitelistBypass.Creator-${pkgver}-x86_64.AppImage" "${srcdir}/real-appimage"
@@ -25,6 +27,8 @@ package() {
     mkdir -p "${pkgdir}/usr/bin"
     cat "${_src}" > "${pkgdir}/usr/bin/whitelist-bypass-creator"
     chmod 755 "${pkgdir}/usr/bin/whitelist-bypass-creator"
+
+    install -Dm644 "${srcdir}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 
     cd "${srcdir}/squashfs-root"
     install -Dm644 "whitelist-bypass-creator.desktop" "${pkgdir}/usr/share/applications/whitelist-bypass-creator.desktop"
