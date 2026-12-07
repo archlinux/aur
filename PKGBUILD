@@ -36,12 +36,12 @@ install="$pkgname.install"
 # Тег релиза может быть как `3.0`, так и `v3.0`: pkgver всегда без `v`,
 # а `_tag` хранит точное имя тега. Job publish-aur обновляет обе переменные
 # и подставляет sha256sums из SHA256SUMS.txt релиза.
-_tag=v3.1-b1
+_tag=3.1b1
 _bundle="zapret-zen-$pkgver-linux-$CARCH"
 _aursrc="$url/releases/download/$_tag/zapret-zen-v$pkgver-linux-$CARCH.tar.gz"
 
 source=("$pkgname-$pkgver.tar.gz::$_aursrc")
-sha256sums=('0b43316c92b2cd93eee0ddd4516762d639549d718ed4064f10597e3f5ebb8f77')
+sha256sums=('3564e289f485f36f2e670736e8be68e8d4d52af385aa716dbe99cd8f92400e35')
 
 package() {
   cd "$srcdir"

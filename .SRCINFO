@@ -27,7 +27,7 @@ pkgbase = zapret-zen-beta-bin
 	conflicts = zapret-zen-bin
 	options = !strip
 	options = !debug
-	source = zapret-zen-beta-bin-3.1b1.tar.gz::https://github.com/peshk0v/Zapret-Zen/releases/download/v3.1-b1/zapret-zen-v3.1b1-linux-x86_64.tar.gz
-	sha256sums = 0b43316c92b2cd93eee0ddd4516762d639549d718ed4064f10597e3f5ebb8f77
+	source = zapret-zen-beta-bin-3.1b1.tar.gz::https://github.com/peshk0v/Zapret-Zen/releases/download/3.1b1/zapret-zen-v3.1b1-linux-x86_64.tar.gz
+	sha256sums = 3564e289f485f36f2e670736e8be68e8d4d52af385aa716dbe99cd8f92400e35
 
 pkgname = zapret-zen-beta-bin
