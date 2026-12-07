@@ -3,7 +3,7 @@
 pkgname=vss-extra
 pkgdesc='Ada libraries for handling JSON, Regexp, XML and other features based on vss-text.'
 pkgver=27.0w
-pkgrel=1
+pkgrel=2
 #epoch=1
 
 url=https://github.com/AdaCore/vss-extra
@@ -11,7 +11,7 @@ url=https://github.com/AdaCore/vss-extra
 arch=(i686 x86_64)
 license=('Apache-2.0 WITH LLVM-exception')
 
-depends=(vss-text)
+depends=(vss-text xmlada)   # xmlada: for the vss_xml_xmlada library.
 makedepends=(gprbuild)
          
 source=(https://github.com/charlie5/archlinux-gnatstudio-support/raw/refs/heads/main/gnatstudio-sources-2026/vss-extra-src.tar.gz)
