@@ -1,6 +1,6 @@
 pkgbase = agent-console-bin
 	pkgdesc = Direct coding agents in your repo, with a verifiable record of what they did
-	pkgver = 0.99.3
+	pkgver = 0.100.1
 	pkgrel = 1
 	url = https://github.com/cyl-castillo/agent-console
 	arch = x86_64
@@ -15,9 +15,9 @@ pkgbase = agent-console-bin
 	provides = agent-console
 	conflicts = agent-console
 	options = !strip
-	source = https://github.com/cyl-castillo/agent-console/releases/download/v0.99.3/Agent.Console_0.99.3_amd64.deb
-	source = LICENSE-0.99.3::https://raw.githubusercontent.com/cyl-castillo/agent-console/v0.99.3/LICENSE
-	sha256sums = 000d68c6d2ad352dab2801ffff7486558b47e3de158cd855c567a7b14e33c8f9
+	source = https://github.com/cyl-castillo/agent-console/releases/download/v0.100.1/Agent.Console_0.100.1_amd64.deb
+	source = LICENSE-0.100.1::https://raw.githubusercontent.com/cyl-castillo/agent-console/v0.100.1/LICENSE
+	sha256sums = 53566ed5e89231784a0814df19640655d4839aed75329e77db0304ff616a7d7f
 	sha256sums = 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
 
 pkgname = agent-console-bin

@@ -3,7 +3,7 @@
 # other channel. Version + checksums are bumped automatically by the
 # publish-aur job in the repo's release workflow (updpkgsums).
 pkgname=agent-console-bin
-pkgver=0.99.3
+pkgver=0.100.1
 pkgrel=1
 pkgdesc="Direct coding agents in your repo, with a verifiable record of what they did"
 arch=('x86_64')
@@ -17,7 +17,7 @@ conflicts=('agent-console')
 options=('!strip')
 source=("$url/releases/download/v$pkgver/Agent.Console_${pkgver}_amd64.deb"
         "LICENSE-$pkgver::https://raw.githubusercontent.com/cyl-castillo/agent-console/v$pkgver/LICENSE")
-sha256sums=('000d68c6d2ad352dab2801ffff7486558b47e3de158cd855c567a7b14e33c8f9'
+sha256sums=('53566ed5e89231784a0814df19640655d4839aed75329e77db0304ff616a7d7f'
             '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0')
 
 package() {
