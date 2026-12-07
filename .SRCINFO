@@ -1,6 +1,6 @@
 pkgbase = whisp
 	pkgdesc = Anti-Note for GNOME — a fluid, gesture-driven scratchpad with WYSIWYG Markdown
-	pkgver = 1.7.0
+	pkgver = 1.8.0
 	pkgrel = 1
 	url = https://github.com/tanaybhomia/Whisp
 	arch = any
@@ -10,7 +10,8 @@ pkgbase = whisp
 	depends = python-gobject
 	depends = gtk4
 	depends = libadwaita
-	source = whisp-1.7.0.tar.gz::https://github.com/tanaybhomia/Whisp/archive/refs/tags/v1.7.0.tar.gz
-	sha256sums = 5a354586da00f732a06d87fbe20f62dd6bd703dfa341b4f88d84f8e3462ad06b
+	depends = python-pillow
+	source = whisp-1.8.0.tar.gz::https://github.com/tanaybhomia/Whisp/archive/refs/tags/v1.8.0.tar.gz
+	sha256sums = 59afda0f04351928b7f3bcc9fd0c1a0e70ba4b5d6036522e9a3a0c7fcd0ed8b8
 
 pkgname = whisp

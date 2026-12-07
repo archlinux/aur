@@ -1,8 +1,8 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
-# Created with assistance from Nemotron 3.5 Lightning 30B A3B.
+# Created with assistance from SubQ Savant 1.4 Free.
 
 pkgname=whisp
-pkgver=1.7.0
+pkgver=1.8.0
 pkgrel=1
 pkgdesc="Anti-Note for GNOME — a fluid, gesture-driven scratchpad with WYSIWYG Markdown"
 arch=('any')
@@ -13,10 +13,11 @@ depends=(
   'python-gobject'
   'gtk4'
   'libadwaita'
+  'python-pillow'
 )
 makedepends=('meson')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/tanaybhomia/Whisp/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('5a354586da00f732a06d87fbe20f62dd6bd703dfa341b4f88d84f8e3462ad06b')
+sha256sums=('59afda0f04351928b7f3bcc9fd0c1a0e70ba4b5d6036522e9a3a0c7fcd0ed8b8')
 
 build() {
   cd "${srcdir}/Whisp-${pkgver}"
