@@ -1,6 +1,7 @@
 /*
 !/*.patch
 !/.gitignore
+!/.nvchecker.toml
 !/.SRCINFO
 !/LICENSE
 !/LICENSES

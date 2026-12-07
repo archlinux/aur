@@ -1,0 +1,4 @@
+[python-marker-pdf]
+source = "git"
+git = "https://github.com/datalab-to/marker.git"
+prefix = "v"
