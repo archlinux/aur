@@ -21,7 +21,7 @@ optdepends=('ryoku-desktop: follow the Ryoku theme, radius and language'
             'ghostty: default terminal for "Open terminal here" (any terminal in $TERMINAL also works)')
 _tag="v${pkgver//_/-}"
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('ab1409368b21db8cf0c3cf2867b46303b88f8e3cc4e54fa4f942a4a649c2bf35')
+sha256sums=('1d46b7123ca4ea1cfcc1c2716b03e91707bc4c3f513c0c4f3c42d5abf8f99e13')
 
 prepare() {
   cd "$pkgname-${pkgver//_/-}"
