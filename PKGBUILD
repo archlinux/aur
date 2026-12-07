@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Fast, robust, accurate diffing"
 
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,8 +28,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('70da0f7691c26173fe3fb3b7126979a33f5d4d9766bdf6962f7c3bce35171533')
-sha256sums_aarch64=('2e9a24cd0c35f965a8899cb5b01d6ae9ce9ef4df4820bbe0c410be9d2aa9cc9e')
+sha256sums_x86_64=('1adc92c0bba3b51791fbab07cdcdff23fde09064586cdb2a6e17ce6c91522ba3')
+sha256sums_aarch64=('1f720f882e3d3f68399515b8314b3019964a5db37af87734c609c8b37a54cfc8')
 
 
 build() {
