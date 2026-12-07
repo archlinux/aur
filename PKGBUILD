@@ -1,7 +1,6 @@
-# Maintainer: Coraline Shuryn <coraline.shuryn@gmail.com>
-
+# Maintainer: Viridian <viridivn AT proton DOT me>
 pkgname=spirula-studio-git
-pkgver=2026.11.27.r14.gc8c40d4
+pkgver=2026.11.27.r58.gba5be55
 pkgrel=1
 pkgdesc="End-to-end 3D Gaussian Splatting pipeline (Vulkan backend), git version"
 arch=('x86_64' 'aarch64')
