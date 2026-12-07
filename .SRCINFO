@@ -1,6 +1,6 @@
 pkgbase = hubble.md
 	pkgdesc = Local-first Markdown editor (Hubble desktop app)
-	pkgver = 0.4.0
+	pkgver = 0.4.1
 	pkgrel = 1
 	url = https://hubble.md
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = hubble.md
 	makedepends = npm
 	makedepends = git
 	depends = electron42
-	provides = hubble-md=0.4.0
+	provides = hubble-md=0.4.1
 	conflicts = hubble.md-bin
 	options = !strip
 	options = !debug
-	source = hubble.md-0.4.0.tar.gz::https://github.com/bholmesdev/hubble.md/archive/refs/tags/desktop-v0.4.0.tar.gz
-	sha256sums = 7fd92b57d184e201af538666309ce0916b3e79b859aacd2179e9ede38c9ca64d
+	source = hubble.md-0.4.1.tar.gz::https://github.com/bholmesdev/hubble.md/archive/refs/tags/desktop-v0.4.1.tar.gz
+	sha256sums = 2d4397cff053ac3b379a5e4efff5bc294a370d4f1162ed1a0a71c1647def2edf
 
 pkgname = hubble.md

@@ -1,6 +1,6 @@
 # Maintainer: Ludovic Lerus <little.corn3620@fastmail.com>
 pkgname=hubble.md
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc="Local-first Markdown editor (Hubble desktop app)"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ provides=("hubble-md=$pkgver")
 conflicts=('hubble.md-bin')
 options=('!strip' '!debug')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/bholmesdev/hubble.md/archive/refs/tags/desktop-v$pkgver.tar.gz")
-sha256sums=('7fd92b57d184e201af538666309ce0916b3e79b859aacd2179e9ede38c9ca64d')
+sha256sums=('2d4397cff053ac3b379a5e4efff5bc294a370d4f1162ed1a0a71c1647def2edf')
 
 _pkgsrc="hubble.md-desktop-v$pkgver"
 
