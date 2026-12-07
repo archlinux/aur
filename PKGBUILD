@@ -2,7 +2,7 @@
 
 pkgname=codeg-bin
 _pkgname=codeg
-pkgver=0.51.1
+pkgver=0.52.0
 pkgrel=1
 pkgdesc='Collaborative multi-agent AI coding workspace (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -27,8 +27,8 @@ source_x86_64=("${_pkgname}_${pkgver}_amd64.deb::https://github.com/xintaofei/co
 source_aarch64=("${_pkgname}_${pkgver}_arm64.deb::https://github.com/xintaofei/codeg/releases/download/v${pkgver}/${_pkgname}_${pkgver}_arm64.deb")
 noextract=("${_pkgname}_${pkgver}_amd64.deb" "${_pkgname}_${pkgver}_arm64.deb")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('97d5c703dfb015fa2d0b29bf57d65a24594eca79b72584b1b4336aaf24385707')
-sha256sums_aarch64=('14cd7300472ce6fd2531e382ec07ef374d7994df6ff27a530ca8f61d5d39237c')
+sha256sums_x86_64=('3c6bd219bf738b4454193828631f613baf0a1dfbc8e7b0eebfc31f1d1007ef79')
+sha256sums_aarch64=('e69459e59770976b9fbfed28904854c75aa4a194896264a46ef97089ebe5dd9d')
 
 package() {
   local deb_arch
