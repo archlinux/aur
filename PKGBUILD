@@ -2,7 +2,7 @@
 
 pkgname=trilinos-shards
 pkgver=17.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Cell topology definitions and multi-dimensional array tools for finite element codes (from Trilinos)"
 arch=('x86_64')
 _name=Trilinos
@@ -14,7 +14,7 @@ depends=('glibc'
          'libstdc++')
 makedepends=('cmake'
              'openmpi')
-checkdepends=('teuchos')
+checkdepends=('trilinos-teuchos')
 _tag=trilinos-release-${pkgver//./-}
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/$_tag.tar.gz")
 sha256sums=('8094740da60bf75b675ad556ed00e337c8547be0dc9603893c4894f4abf0396b')

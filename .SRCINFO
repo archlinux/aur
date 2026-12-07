@@ -1,11 +1,11 @@
 pkgbase = trilinos-shards
 	pkgdesc = Cell topology definitions and multi-dimensional array tools for finite element codes (from Trilinos)
 	pkgver = 17.3.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/trilinos/Trilinos/tree/develop/packages/shards
 	arch = x86_64
 	license = BSD-3-Clause
-	checkdepends = teuchos
+	checkdepends = trilinos-teuchos
 	makedepends = cmake
 	makedepends = openmpi
 	depends = glibc
