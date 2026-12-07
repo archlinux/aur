@@ -1,7 +1,7 @@
 # Maintainer: Gaou Piou <i.am.piou@gmail.com>
 pkgname=adwair-icon-theme-git
-pkgver=r94.4d675b9
-pkgrel=3
+pkgver=r103.81ed908
+pkgrel=1
 pkgdesc="Icon theme blending the polished look of WhiteSur with the native feel of Adwaita (light and dark app icons)"
 arch=('any')
 url="https://github.com/kusaida/Adwair"
