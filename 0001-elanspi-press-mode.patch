@@ -1,0 +1,445 @@
+diff --git a/libfprint/drivers/elanspi.c b/libfprint/drivers/elanspi.c
+index 9338013..78a6f97 100644
+--- a/libfprint/drivers/elanspi.c
++++ b/libfprint/drivers/elanspi.c
+@@ -30,6 +30,7 @@
+ #include <sys/stat.h>
+ #include <linux/types.h>
+ #include <errno.h>
++#include <stdio.h>
+ 
+ struct _FpiDeviceElanSpi
+ {
+@@ -82,6 +83,7 @@ struct _FpiDeviceElanSpi
+   gint     finger_wait_debounce;
+ 
+   gboolean deactivating, capturing;
++  gboolean press_mode;
+ 
+   /* active SPI status info */
+   int spi_fd;
+@@ -234,6 +236,18 @@ enum elanspi_fp_capture_state {
+   ELANSPI_FPCAPT_NSTATES
+ };
+ 
++enum elanspi_press_state {
++  ELANSPI_PRESS_WAIT_DOWN_CAPTURE,
++  ELANSPI_PRESS_WAIT_DOWN_PROCESS,
++  ELANSPI_PRESS_SETTLE,
++  ELANSPI_PRESS_CAPTURE_FIRST,
++  ELANSPI_PRESS_CAPTURE_SECOND,
++  ELANSPI_PRESS_PROCESS,
++  ELANSPI_PRESS_WAIT_UP_CAPTURE,
++  ELANSPI_PRESS_WAIT_UP_PROCESS,
++  ELANSPI_PRESS_NSTATES
++};
++
+ /* helpers */
+ 
+ static FpiSpiTransfer *
+@@ -408,6 +422,14 @@ elanspi_determine_sensor (FpiDeviceElanSpi *self, GError **err)
+       self->frame_width = self->sensor_width;
+       self->frame_height = self->sensor_height > ELANSPI_MAX_FRAME_HEIGHT ? ELANSPI_MAX_FRAME_HEIGHT : self->sensor_height;
+     }
++
++  self->press_mode =
++    (fpi_device_get_driver_data (FP_DEVICE (self)) & ELANSPI_PRESS_MODE) != 0;
++  if (self->press_mode)
++    {
++      self->frame_width = self->sensor_width;
++      self->frame_height = self->sensor_height;
++    }
+ }
+ 
+ static void
+@@ -737,6 +759,8 @@ static void
+ elanspi_capture_hv_handler (FpiSsm *ssm, FpDevice *dev)
+ {
+   FpiDeviceElanSpi *self = FPI_DEVICE_ELANSPI (dev);
++  GCancellable *cancellable =
++    self->press_mode ? NULL : fpi_device_get_cancellable (dev);
+   FpiSpiTransfer *xfer = NULL;
+ 
+   switch (fpi_ssm_get_cur_state (ssm))
+@@ -749,13 +773,13 @@ elanspi_capture_hv_handler (FpiSsm *ssm, FpDevice *dev)
+       xfer->ssm = ssm;
+       /* these are specifically cancellable because they don't leave the device at some aribtrary line offset, since
+        * these devices only send entire images */
+-      fpi_spi_transfer_submit (xfer, fpi_device_get_cancellable (dev), fpi_ssm_spi_transfer_cb, NULL);
++      fpi_spi_transfer_submit (xfer, cancellable, fpi_ssm_spi_transfer_cb, NULL);
+       return;
+ 
+     case ELANSPI_CAPTHV_CHECK_READY:
+       xfer = elanspi_read_status (self, &self->sensor_status);
+       xfer->ssm = ssm;
+-      fpi_spi_transfer_submit (xfer, fpi_device_get_cancellable (dev), fpi_ssm_spi_transfer_cb, NULL);
++      fpi_spi_transfer_submit (xfer, cancellable, fpi_ssm_spi_transfer_cb, NULL);
+       return;
+ 
+     case ELANSPI_CAPTHV_RECV_IMAGE:
+@@ -780,7 +804,7 @@ elanspi_capture_hv_handler (FpiSsm *ssm, FpDevice *dev)
+       fpi_spi_transfer_write (xfer, 2);
+       xfer->buffer_wr[0] = 0x10;                   /* receieve line */
+       fpi_spi_transfer_read (xfer, self->sensor_height * (self->sensor_width * 2 + 48));
+-      fpi_spi_transfer_submit (xfer, fpi_device_get_cancellable (dev), elanspi_capture_hv_image_handler, NULL);
++      fpi_spi_transfer_submit (xfer, cancellable, elanspi_capture_hv_image_handler, NULL);
+       return;
+     }
+ }
+@@ -1323,17 +1347,163 @@ elanspi_process_frame (FpiDeviceElanSpi *self, const guint16 *data_in, guint8 *d
+     }
+ }
+ 
++/* Process the complete sensor image. The swipe path intentionally limits
++ * frames to 43 rows; press sensors need the full 80x80 area in one shot. */
++static void
++elanspi_process_full_frame (FpiDeviceElanSpi *self,
++                            const guint16 *data_in,
++                            guint8 *data_out)
++{
++  int rotation = fpi_device_get_driver_data (FP_DEVICE (self)) & 3;
++  guint out_width = self->sensor_width;
++  guint out_height = self->sensor_height;
++  size_t frame_size;
++  g_autofree guint16 *data_in_sorted = NULL;
++  guint16 lvl0, lvl1, lvl2, lvl3;
++
++  if (rotation == ELANSPI_90LEFT_ROTATE ||
++      rotation == ELANSPI_90RIGHT_ROTATE)
++    {
++      out_width = self->sensor_height;
++      out_height = self->sensor_width;
++    }
++
++  frame_size = (size_t) out_width * out_height;
++  data_in_sorted = g_malloc (frame_size * sizeof (guint16));
++
++  for (guint i = 0, offset = 0; i < out_height; i += 1)
++    for (guint j = 0; j < out_width; j += 1)
++      data_in_sorted[offset++] =
++        elanspi_lookup_pixel_with_rotation (self, data_in, i, j);
++
++  qsort (data_in_sorted, frame_size, sizeof (guint16), cmp_u16);
++  lvl0 = data_in_sorted[0];
++  lvl1 = data_in_sorted[frame_size * 3 / 10];
++  lvl2 = data_in_sorted[frame_size * 65 / 100];
++  lvl3 = data_in_sorted[frame_size - 1];
++
++  lvl1 = MAX (lvl1, lvl0 + 1);
++  lvl2 = MAX (lvl2, lvl1 + 1);
++  lvl3 = MAX (lvl3, lvl2 + 1);
++
++  for (guint i = 0; i < out_height; i += 1)
++    {
++      for (guint j = 0; j < out_width; j += 1)
++        {
++          guint16 px = elanspi_lookup_pixel_with_rotation (self, data_in, i, j);
++
++          if (px < lvl0)
++            px = 0;
++          else if (px > lvl3)
++            px = 255;
++          else if (px < lvl1)
++            px = (px - lvl0) * 99 / (lvl1 - lvl0);
++          else if (px < lvl2)
++            px = 99 + ((px - lvl1) * 56 / (lvl2 - lvl1));
++          else
++            px = 155 + ((px - lvl2) * 100 / (lvl3 - lvl2));
++
++          *data_out = px;
++          data_out += 1;
++        }
++    }
++}
++
+ static unsigned char
+ elanspi_fp_assembling_get_pixel (struct fpi_frame_asmbl_ctx *ctx, struct fpi_frame *frame, unsigned int x, unsigned int y)
+ {
+   return frame->data[y * ctx->frame_width + x];
+ }
+ 
++/* Separable gaussian smoothing pass (sigma ~1.2, radius 3). Suppresses
++ * sensor-noise speckle that otherwise produces spurious, non-repeatable
++ * image features on the eFSA80SC. */
++static void
++elanspi_smooth_image (FpImage *img)
++{
++  /* gaussian kernel, sigma=1.2 */
++  static const guint kern[7] = { 34, 111, 218, 298, 218, 111, 34 };
++  guint w = img->width, h = img->height;
++  g_autofree guint8 *tmp = g_malloc (w * h);
++  guint8 *data = (guint8 *) img->data;
++
++  for (guint y = 0; y < h; y++)
++    for (guint x = 0; x < w; x++)
++      {
++        guint acc = 0, wsum = 0;
++        for (gint k = -3; k <= 3; k++)
++          {
++            gint xx = (gint) x + k;
++            if (xx < 0 || xx >= (gint) w)
++              continue;
++            acc += kern[k + 3] * data[y * w + xx];
++            wsum += kern[k + 3];
++          }
++        tmp[y * w + x] = acc / wsum;
++      }
++  for (guint y = 0; y < h; y++)
++    for (guint x = 0; x < w; x++)
++      {
++        guint acc = 0, wsum = 0;
++        for (gint k = -3; k <= 3; k++)
++          {
++            gint yy = (gint) y + k;
++            if (yy < 0 || yy >= (gint) h)
++              continue;
++            acc += kern[k + 3] * tmp[yy * w + x];
++            wsum += kern[k + 3];
++          }
++        data[y * w + x] = acc / wsum;
++      }
++}
++
++static void
++elanspi_dump_image (FpImage *img)
++{
++  g_autofree gchar *path = NULL;
++
++  g_mkdir_with_parents ("/var/lib/fprint/debug", 0755);
++  path = g_strdup_printf ("/var/lib/fprint/debug/elan3212-%" G_GINT64_FORMAT ".pgm",
++                          g_get_real_time ());
++  FILE *fp = fopen (path, "wb");
++  if (!fp)
++    return;
++  fprintf (fp, "P5\n%d %d\n255\n", img->width, img->height);
++  fwrite (img->data, 1, (gsize) img->width * img->height, fp);
++  fclose (fp);
++}
++
++static void
++elanspi_press_submit_image (FpiDeviceElanSpi *self)
++{
++  int rotation = fpi_device_get_driver_data (FP_DEVICE (self)) & 3;
++  guint width = self->sensor_width;
++  guint height = self->sensor_height;
++  g_autoptr(FpImage) img = NULL;
++
++  if (rotation == ELANSPI_90LEFT_ROTATE ||
++      rotation == ELANSPI_90RIGHT_ROTATE)
++    {
++      width = self->sensor_height;
++      height = self->sensor_width;
++    }
++
++  img = fp_image_new (width, height);
++  elanspi_correct_with_bg (self, self->last_image);
++  elanspi_process_full_frame (self, self->last_image, img->data);
++  elanspi_smooth_image (img);
++  if (g_getenv ("ELANSPI_DEBUG_DUMP"))
++    elanspi_dump_image (img);
++  img->flags |= FPI_IMAGE_COLORS_INVERTED;
++
++  fpi_image_device_image_captured (FP_IMAGE_DEVICE (self),
++                                   g_steal_pointer (&img));
++}
++
+ static void
+ elanspi_fp_frame_stitch_and_submit (FpiDeviceElanSpi *self)
+ {
+   g_autoptr(FpImage) img = NULL;
+-  g_autoptr(FpImage) scaled = NULL;
+   struct fpi_frame_asmbl_ctx assembling_ctx = {
+     .image_width = (self->frame_width * 3) / 2,
+ 
+@@ -1348,12 +1518,19 @@ elanspi_fp_frame_stitch_and_submit (FpiDeviceElanSpi *self)
+ 
+   fpi_do_movement_estimation (&assembling_ctx, frame_start);
+   img = fpi_assemble_frames (&assembling_ctx, frame_start);
+-  scaled = fpi_image_resize (img, 2, 2);
+ 
+-  scaled->flags |= FPI_IMAGE_PARTIAL | FPI_IMAGE_COLORS_INVERTED;
++  /* The assembled image is used at native scale: its ~10px ridge period is
++   * already in the matcher's expected band, and a 2x upscale only starves
++   * feature extraction. FPI_IMAGE_PARTIAL is not set since on these narrow
++   * strips it would cull most minutiae as perimeter points. Light smoothing
++   * suppresses sensor noise that otherwise creates spurious features. */
++  elanspi_smooth_image (img);
++  if (g_getenv ("ELANSPI_DEBUG_DUMP"))
++    elanspi_dump_image (img);
++  img->flags |= FPI_IMAGE_COLORS_INVERTED;
+ 
+   /* submit image */
+-  fpi_image_device_image_captured (FP_IMAGE_DEVICE (self), g_steal_pointer (&scaled));
++  fpi_image_device_image_captured (FP_IMAGE_DEVICE (self), g_steal_pointer (&img));
+ 
+   /* clean out frame data */
+   g_slist_free_full (g_steal_pointer (&self->fp_frame_list), g_free);
+@@ -1553,6 +1730,72 @@ elanspi_fp_capture_ssm_handler (FpiSsm *ssm, FpDevice *dev)
+     }
+ }
+ 
++static void
++elanspi_press_capture_ssm_handler (FpiSsm *ssm, FpDevice *dev)
++{
++  FpiDeviceElanSpi *self = FPI_DEVICE_ELANSPI (dev);
++  FpiSsm *chld = NULL;
++
++  if (self->deactivating)
++    {
++      fpi_ssm_mark_completed (ssm);
++      return;
++    }
++
++  switch (fpi_ssm_get_cur_state (ssm))
++    {
++    case ELANSPI_PRESS_WAIT_DOWN_CAPTURE:
++    case ELANSPI_PRESS_CAPTURE_FIRST:
++    case ELANSPI_PRESS_CAPTURE_SECOND:
++    case ELANSPI_PRESS_WAIT_UP_CAPTURE:
++      /* eFSA80SC (sensor id 0xe) uses the HV capture path; older area
++       * sensors such as the eFSA96SA use the regular line-based path. */
++      if (self->sensor_id == 0xe)
++        chld = fpi_ssm_new (dev, elanspi_capture_hv_handler,
++                            ELANSPI_CAPTHV_NSTATES);
++      else
++        chld = fpi_ssm_new (dev, elanspi_capture_old_handler,
++                            ELANSPI_CAPTOLD_NSTATES);
++      fpi_ssm_silence_debug (chld);
++      fpi_ssm_start_subsm (ssm, chld);
++      return;
++
++    case ELANSPI_PRESS_WAIT_DOWN_PROCESS:
++      if (!elanspi_check_waitupdown_done (self, ELANSPI_GUESS_FINGERPRINT))
++        {
++          fpi_ssm_jump_to_state (ssm, ELANSPI_PRESS_WAIT_DOWN_CAPTURE);
++          return;
++        }
++
++      self->finger_wait_debounce = 0;
++      fpi_image_device_report_finger_status (FP_IMAGE_DEVICE (self), TRUE);
++      fpi_ssm_jump_to_state_delayed (ssm, ELANSPI_PRESS_SETTLE,
++                                     ELANSPI_PRESS_SETTLE_DELAY);
++      return;
++
++    case ELANSPI_PRESS_SETTLE:
++      fpi_ssm_next_state (ssm);
++      return;
++
++    case ELANSPI_PRESS_PROCESS:
++      elanspi_press_submit_image (self);
++      fpi_ssm_next_state (ssm);
++      return;
++
++    case ELANSPI_PRESS_WAIT_UP_PROCESS:
++      if (!elanspi_check_waitupdown_done (self, ELANSPI_GUESS_EMPTY))
++        {
++          fpi_ssm_jump_to_state (ssm, ELANSPI_PRESS_WAIT_UP_CAPTURE);
++          return;
++        }
++
++      self->capturing = FALSE;
++      fpi_image_device_report_finger_status (FP_IMAGE_DEVICE (self), FALSE);
++      fpi_ssm_mark_completed (ssm);
++      return;
++    }
++}
++
+ static void
+ elanspi_open (FpImageDevice *dev)
+ {
+@@ -1648,6 +1891,7 @@ static void
+ elanspi_change_state (FpImageDevice *dev, FpiImageDeviceState state)
+ {
+   FpiDeviceElanSpi *self = FPI_DEVICE_ELANSPI (dev);
++  FpiSsm *ssm = NULL;
+ 
+   if (state == FPI_IMAGE_DEVICE_STATE_AWAIT_FINGER_ON)
+     {
+@@ -1655,10 +1899,15 @@ elanspi_change_state (FpImageDevice *dev, FpiImageDeviceState state)
+ 
+       /* start capturer */
+       self->capturing = TRUE;
+-      fpi_ssm_start (fpi_ssm_new (FP_DEVICE (dev),
+-                                  elanspi_fp_capture_ssm_handler,
+-                                  ELANSPI_FPCAPT_NSTATES),
+-                     elanspi_fp_capture_finish);
++      if (self->press_mode)
++        ssm = fpi_ssm_new (FP_DEVICE (dev),
++                           elanspi_press_capture_ssm_handler,
++                           ELANSPI_PRESS_NSTATES);
++      else
++        ssm = fpi_ssm_new (FP_DEVICE (dev),
++                           elanspi_fp_capture_ssm_handler,
++                           ELANSPI_FPCAPT_NSTATES);
++      fpi_ssm_start (ssm, elanspi_fp_capture_finish);
+ 
+       fp_dbg ("<change_state> started capturer");
+     }
+@@ -1673,6 +1922,7 @@ fpi_device_elanspi_init (FpiDeviceElanSpi *self)
+ {
+   self->spi_fd = -1;
+   self->sensor_id = 0xff;
++  self->press_mode = FALSE;
+ }
+ 
+ static void
+@@ -1698,10 +1948,18 @@ fpi_device_elanspi_class_init (FpiDeviceElanSpiClass *klass)
+   dev_class->full_name = "ElanTech Embedded Fingerprint Sensor";
+   dev_class->type = FP_DEVICE_TYPE_UDEV;
+   dev_class->id_table = elanspi_id_table;
+-  dev_class->scan_type = FP_SCAN_TYPE_SWIPE;
+-  dev_class->nr_enroll_stages = 7;       /* these sensors are very hit or miss, may as well record a few extras */
+-
+-  img_class->bz3_threshold = 24;
++  /* Local build for the 04F3:3212 press sensor. */
++  dev_class->scan_type = FP_SCAN_TYPE_PRESS;
++  dev_class->nr_enroll_stages = 8;
++  dev_class->temp_hot_seconds = -1;      /* continuous SPI capture, no thermal model */
++
++  /* SIGFM (SIFT-based) matching: NBIS/bozorth3 cannot discriminate fingers
++   * on the narrow stitched strips these sensors produce (measured genuine
++   * and impostor score distributions fully overlap). SIGFM separates them
++   * by ~3 orders of magnitude. Threshold chosen from a measured corpus:
++   * impostor pairs scored <= 26, genuine pairs typically 10^3..10^7. */
++  img_class->algorithm = FPI_DEVICE_ALGO_SIGFM;
++  img_class->bz3_threshold = 100;
+   img_class->img_open = elanspi_open;
+   img_class->activate = elanspi_activate;
+   img_class->deactivate = elanspi_deactivate;
+diff --git a/libfprint/drivers/elanspi.h b/libfprint/drivers/elanspi.h
+index a8d7319..a000bf4 100644
+--- a/libfprint/drivers/elanspi.h
++++ b/libfprint/drivers/elanspi.h
+@@ -334,6 +334,7 @@ static const struct elanspi_regtable elanspi_calibration_table_new_page1 = {
+ #define ELANSPI_90RIGHT_ROTATE 3
+ 
+ #define ELANSPI_HV_FLIPPED 1
++#define ELANSPI_PRESS_MODE 4
+ 
+ #define ELANSPI_UDEV_TYPES FPI_DEVICE_UDEV_SUBTYPE_SPIDEV | FPI_DEVICE_UDEV_SUBTYPE_HIDRAW
+ #define ELANSPI_TP_VID 0x04f3
+@@ -341,7 +342,8 @@ static const struct elanspi_regtable elanspi_calibration_table_new_page1 = {
+ // using checkargs ACPI:HIDPID
+ static const FpIdEntry elanspi_id_table[] = {
+   {.udev_types = ELANSPI_UDEV_TYPES, .spi_acpi_id = "ELAN7001", .hid_id = {.vid = ELANSPI_TP_VID, .pid = 0x3057}, .driver_data = ELANSPI_180_ROTATE},
+-  {.udev_types = ELANSPI_UDEV_TYPES, .spi_acpi_id = "ELAN7001", .hid_id = {.vid = ELANSPI_TP_VID, .pid = 0x3087}, .driver_data = ELANSPI_180_ROTATE},
++  {.udev_types = ELANSPI_UDEV_TYPES, .spi_acpi_id = "ELAN7001", .hid_id = {.vid = ELANSPI_TP_VID, .pid = 0x3212}, .driver_data = ELANSPI_90RIGHT_ROTATE | ELANSPI_PRESS_MODE},
++  {.udev_types = ELANSPI_UDEV_TYPES, .spi_acpi_id = "ELAN7001", .hid_id = {.vid = ELANSPI_TP_VID, .pid = 0x3087}, .driver_data = ELANSPI_180_ROTATE | ELANSPI_PRESS_MODE},
+   {.udev_types = ELANSPI_UDEV_TYPES, .spi_acpi_id = "ELAN7001", .hid_id = {.vid = ELANSPI_TP_VID, .pid = 0x30c6}, .driver_data = ELANSPI_180_ROTATE},
+   {.udev_types = ELANSPI_UDEV_TYPES, .spi_acpi_id = "ELAN70A1", .hid_id = {.vid = ELANSPI_TP_VID, .pid = 0x3134}, .driver_data = ELANSPI_90LEFT_ROTATE},
+   {.udev_types = ELANSPI_UDEV_TYPES, .spi_acpi_id = "ELAN7001", .hid_id = {.vid = ELANSPI_TP_VID, .pid = 0x3148}, .driver_data = ELANSPI_180_ROTATE},
+@@ -369,12 +371,13 @@ static const FpIdEntry elanspi_id_table[] = {
+ 
+ #define ELANSPI_SWIPE_FRAMES_DISCARD 1
+ #define ELANSPI_MIN_FRAMES_SWIPE (7 + ELANSPI_SWIPE_FRAMES_DISCARD)
+-#define ELANSPI_MAX_FRAMES_SWIPE (20 + ELANSPI_SWIPE_FRAMES_DISCARD)
++#define ELANSPI_MAX_FRAMES_SWIPE (15 + ELANSPI_SWIPE_FRAMES_DISCARD)
+ 
+ #define ELANSPI_MAX_FRAME_HEIGHT 43
+ #define ELANSPI_MIN_FRAME_TO_FRAME_DIFF (250 * 250)
+ 
+ #define ELANSPI_HV_SENSOR_FRAME_DELAY 23
++#define ELANSPI_PRESS_SETTLE_DELAY 120
+ 
+ #define ELANSPI_OTP_TIMEOUT_USEC (12 * 1000)
+ 

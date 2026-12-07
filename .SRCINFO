@@ -1,0 +1,29 @@
+pkgbase = libfprint-elanspi-press-git
+	pkgdesc = libfprint with ELAN7001 SPI fingerprint press-mode support (SIGFM fork)
+	pkgver = r1638.07306bb
+	pkgrel = 1
+	url = https://github.com/sanjayadanushka712/elanspi-press
+	install = libfprint-elanspi-press-git.install
+	arch = x86_64
+	license = LGPL-2.1-or-later
+	makedepends = git
+	makedepends = meson
+	makedepends = ninja
+	makedepends = pkgconf
+	makedepends = systemd
+	makedepends = polkit
+	depends = fprintd
+	depends = glib2
+	depends = libgudev
+	depends = libgusb
+	depends = opencv
+	depends = gcc-libs
+	options = !debug
+	source = git+https://github.com/goodix-fp-linux-dev/libfprint.git#commit=07306bbc9256942595e31fb0f407b364ffa24d07
+	source = 0001-elanspi-press-mode.patch
+	source = LICENSE
+	sha256sums = SKIP
+	sha256sums = f6ebf2ef9138bff9ed48dad1e7f04bb54233a7fe6aa9a3ee7bd8ec084e2e5d89
+	sha256sums = 5df07007198989c622f5d41de8d703e7bef3d0e79d62e24332ee739a452af62a
+
+pkgname = libfprint-elanspi-press-git

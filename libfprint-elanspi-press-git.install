@@ -1,0 +1,27 @@
+post_install() {
+  systemctl daemon-reload 2>/dev/null || true
+  systemctl try-restart fprintd.service 2>/dev/null || true
+  cat <<'EOF'
+==> ELAN7001 press-mode libfprint installed.
+    fprintd now uses /opt/elanspi-press/lib/libfprint-2.so.2.
+
+    Old swipe-based fingerprints will NOT match. Re-enroll:
+      fprintd-delete "$USER"
+      fprintd-enroll -f right-index-finger   # press & hold ~1-2s, 8 times
+      fprintd-verify -f right-index-finger   # one press
+EOF
+}
+
+post_upgrade() {
+  post_install
+}
+
+pre_remove() {
+  # Let fprintd fall back to the distro libfprint before the drop-in vanishes.
+  systemctl try-restart fprintd.service 2>/dev/null || true
+}
+
+post_remove() {
+  systemctl daemon-reload 2>/dev/null || true
+  systemctl try-restart fprintd.service 2>/dev/null || true
+}
