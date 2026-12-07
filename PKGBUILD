@@ -7,7 +7,7 @@ pkgbase=gprbuild
 pkgdesc='Builder for multi-language systems.'
 pkgname=(libgpr gprbuild gprtools gprname)
 pkgver=27.0w
-pkgrel=2
+pkgrel=3
 epoch=1
 
 arch=(x86_64 aarch64)
@@ -133,6 +133,7 @@ package_gprbuild()
 package_gprtools()
 {
    license=(GPL-3.0-or-later)
+   depends=(gcc-ada libgpr)
    conflicts=(gprbuild-bootstrap gprbuild-bootstrap-debug)
 
    cd $srcdir/$_gprbuild_src
@@ -151,6 +152,7 @@ package_gprtools()
 package_gprname()
 {
    license=(GPL-3.0-or-later)
+   depends=(gcc-ada libgpr)
    conflicts=(gprbuild-bootstrap gprbuild-bootstrap-debug)
 
    cd $srcdir/$_gprbuild_src
