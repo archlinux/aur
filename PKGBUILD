@@ -7,8 +7,8 @@ pkgdesc="KreativeKorp's Commodore font based on Armin Gessert's game \"The Great
 arch=('any')
 url='https://www.kreativekorp.com/software/fonts/c64/'
 license=('custom:relay-fonts-1.2f')
-depends=('xorg-fonts-encodings')
 
+# pkglint: ignore=PB106
 DLAGENTS=('https::/usr/bin/curl -qgb "" -fLC - --retry 3 --retry-delay 3 -A Mozilla -o %o %u')
 
 source=(

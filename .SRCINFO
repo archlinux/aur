@@ -5,7 +5,6 @@ pkgbase = ttf-kreativekorp-commodore-giana
 	url = https://www.kreativekorp.com/software/fonts/c64/
 	arch = any
 	license = custom:relay-fonts-1.2f
-	depends = xorg-fonts-encodings
 	source = giana.zip::https://www.kreativekorp.com/swdownload/fonts/retro/giana.zip
 	sha256sums = 0c4fb657bef1fdd533688fe1f127f697170b179a72969872ca5003fcfd9a3f5b
 
