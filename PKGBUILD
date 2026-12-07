@@ -1,7 +1,7 @@
 # Maintainer: Arthur McLain <mclain.it@gmail.com>
 pkgname=getnf-git
 _pkgname=getnf
-pkgver=0.3.0.r2.gf8b6f57
+pkgver=0.5.0.r1.g8fb359b
 pkgrel=1
 pkgdesc='Command-line tool for installing Nerd Fonts'
 url='https://github.com/getnf/getnf'

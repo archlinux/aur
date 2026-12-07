@@ -1,6 +1,6 @@
 pkgbase = getnf-git
 	pkgdesc = Command-line tool for installing Nerd Fonts
-	pkgver = 0.3.0.r2.gf8b6f57
+	pkgver = 0.5.0.r1.g8fb359b
 	pkgrel = 1
 	url = https://github.com/getnf/getnf
 	arch = any
