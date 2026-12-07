@@ -12,6 +12,8 @@ pkgbase = rusty-coco-git
 	depends = libgcc
 	depends = glibc
 	depends = alsa-lib
+	provides = rusty-coco
+	conflicts = rusty-coco
 	source = rusty-coco-git::git+https://github.com/gorsat/coco.git#branch=main
 	source = rusty-coco.template.sh
 	sha256sums = SKIP
