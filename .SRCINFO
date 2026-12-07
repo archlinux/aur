@@ -4,6 +4,7 @@ pkgbase = gprbuild-toolbox
 	pkgrel = 1
 	url = https://github.com/AdaCore/gprbuild
 	arch = any
+	license = GPL-3.0-or-later
 	depends = gprbuild
 	depends = gprtools
 	depends = gprname

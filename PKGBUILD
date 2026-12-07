@@ -6,6 +6,7 @@ pkgver=27.0w
 pkgrel=1
 
 arch=(any)
+license=(GPL-3.0-or-later)
 url='https://github.com/AdaCore/gprbuild'
 
 depends=(gprbuild gprtools gprname libgpr)
