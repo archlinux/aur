@@ -1,6 +1,6 @@
 pkgbase = adguard-tray
 	pkgdesc = System tray monitor and controller for adguard-cli (KDE Plasma & Hyprland)
-	pkgver = 2.4.1
+	pkgver = 2.4.2
 	pkgrel = 1
 	url = https://github.com/RiDDiX/adguard-tray
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = adguard-tray
 	optdepends = adguard-cli-bin: AdGuard CLI via AUR (alternatively install upstream: curl -fsSL https://raw.githubusercontent.com/AdguardTeam/AdGuardCLI/release/install.sh | sh -s -- -v)
 	optdepends = qt6-svg: sidebar and toolbar icons in the Manager window
 	optdepends = nss: install the HTTPS certificate into browsers (certutil)
-	source = adguard-tray-2.4.1.tar.gz::https://github.com/RiDDiX/adguard-tray/archive/v2.4.1.tar.gz
-	sha256sums = 64e835889243eb54e070a5083b956e5ee1fb9269db3e6f877314f4f907cad30a
+	source = adguard-tray-2.4.2.tar.gz::https://github.com/RiDDiX/adguard-tray/archive/v2.4.2.tar.gz
+	sha256sums = 62e3d2a4de8d06f6bab658fc8b58660ddb59171cf4ce21e6079a3399e6862e55
 
 pkgname = adguard-tray
