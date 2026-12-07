@@ -7,7 +7,7 @@
 # ssh://aur@aur.archlinux.org/libfprint-egis0575.git on every
 # egis0575-v* tag (pkgver + sha256sums updated automatically).
 pkgname=libfprint-egis0575
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 pkgdesc="libfprint with the experimental EgisTec EH575 (1c7a:0575) fingerprint driver (press-snapshot + Windows-engine matcher port)"
 arch=(x86_64)
@@ -28,7 +28,7 @@ source=("$pkgname-$pkgver.tar.gz::https://github.com/cosct/libfprint-egis0575/ar
 # the hash below pins the pkgver tarball so a direct build from this repo
 # copy verifies its download; the release CI (updpkgsums) refreshes it for
 # each new tag, where the tarball — and therefore the hash — changes
-sha256sums=('016fe30cfca358deb0c375caa711113fe873b927e4136a3128288305789e9ba1')
+sha256sums=('4b0ba1cf48a198121f7b1e3a4c53e34dca7d99198179039b245f1b8c4e442c43')
 
 build() {
   # align with the deb/rpm builds: no docs, introspection or installed tests.

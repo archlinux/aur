@@ -1,6 +1,6 @@
 pkgbase = libfprint-egis0575
 	pkgdesc = libfprint with the experimental EgisTec EH575 (1c7a:0575) fingerprint driver (press-snapshot + Windows-engine matcher port)
-	pkgver = 0.2.2
+	pkgver = 0.2.3
 	pkgrel = 1
 	url = https://github.com/cosct/libfprint-egis0575
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = libfprint-egis0575
 	replaces = libfprint-egis-0575
 	replaces = libfprint-egis0575-experimental
 	options = !debug
-	source = libfprint-egis0575-0.2.2.tar.gz::https://github.com/cosct/libfprint-egis0575/archive/refs/tags/egis0575-v0.2.2.tar.gz
-	sha256sums = 016fe30cfca358deb0c375caa711113fe873b927e4136a3128288305789e9ba1
+	source = libfprint-egis0575-0.2.3.tar.gz::https://github.com/cosct/libfprint-egis0575/archive/refs/tags/egis0575-v0.2.3.tar.gz
+	sha256sums = 4b0ba1cf48a198121f7b1e3a4c53e34dca7d99198179039b245f1b8c4e442c43
 
 pkgname = libfprint-egis0575
