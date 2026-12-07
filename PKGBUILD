@@ -28,8 +28,8 @@
 # different versions. Bump pkgrel when only _kahawai changes.
 
 pkgname=kahawai-gstreamer
-pkgver=1.28.8
-pkgrel=4
+pkgver=1.28.9
+pkgrel=1
 _kahawai=0.0.26-rc.1
 _prefix=/opt/kahawai-gstreamer
 pkgdesc="GStreamer with Kahawai's patches, isolated in /opt/kahawai-gstreamer"
@@ -82,15 +82,15 @@ source=(
   "https://gitlab.freedesktop.org/gstreamer/gst-plugins-rs/-/archive/gstreamer-$pkgver/gst-plugins-rs-gstreamer-$pkgver.tar.bz2"
   "https://github.com/iksteen/kahawai/releases/download/v$_kahawai/kahawai-$_kahawai-source.tar.gz"
   kahawai-isolate.patch
-  # Arch's: faac 2.x dropped the faacEnc* API. From
-  # https://gitlab.archlinux.org/archlinux/packaging/packages/gstreamer
-  arch-faac-2.0.patch
+  matroska-resync-cluster.patch
+  "https://gitlab.archlinux.org/archlinux/packaging/packages/gstreamer/-/raw/1.28.9-3/0002-spandsp-Build-with-spandsp-3.patch"
 )
-sha256sums=('f181a8e3115326fc9e0abf132c19db7e6b71648c8c001e15d13fd9402ba61625'
-            '1c0406a1b0e2e5ca71611347273fe584629cf59e874ffcea07f8b82729793b0e'
+sha256sums=('6f4074f5bdd071a074220a3642b5861410aa6929c179d903feff4af82d9a05d7'
+            'e49ff884f5736a4123cd9a988112f5077c7448dacf74b9390c92d45b67a085a1'
             'c29cd9440b1f3813f1f67904f27f90d87b7e0a0f54b9caeffab63a749df7cd47'
             'ae3fa961395406d8309f7d493a28c084e6350e639b009203d8bee59ef02f2086'
-            'a7ca7bc1b9d22296991f993d45a10b0789cb26ed0809a4f9c32c80f044fc83b8')
+            '91f701ca070adf4fadef16faf35b6ffff665c2e042b2e2cbe48cbc65663af209'
+            '03e0c90ec30da621709fd3a645c3de1cfe528780fb4773686e15dcd3067422ae')
 
 die() { error "$*"; exit 1; }
 
@@ -104,16 +104,26 @@ prepare() {
   # A patch that stops applying must FAIL the build, as in kahawai's Dockerfile:
   # skipping it ships a GStreamer that looks right and is missing a fix.
   for p in "$srcdir/kahawai-$_kahawai"/patches/gstreamer/*.patch \
-           "$srcdir"/arch-faac-2.0.patch "$srcdir"/kahawai-isolate.patch; do
+           "$srcdir"/0002-spandsp-Build-with-spandsp-3.patch "$srcdir"/kahawai-isolate.patch; do
     echo "  -> applying ${p##*/}"
     git apply "$p" || die "FAILED to apply ${p##*/}"
   done
+
+  # rc.1 predates the stricter cluster-boundary check in Kahawai patch 0009.
+  if [[ $_kahawai == 0.0.26-rc.1 ]]; then
+    git apply "$srcdir/matroska-resync-cluster.patch" || die "Matroska resync backport failed"
+  fi
 
   # The gst-plugins-rs patches are classified, not assumed — some are
   # already in the tag — by the same function the dev box uses.
   cd "$srcdir/gst-plugins-rs-gstreamer-$pkgver"
   git init -q
   . "$srcdir/kahawai-$_kahawai/scripts/kahawai-gst-rs.sh"
+  # rc.1 pins 1.28.8. Use its patch list with the verified 1.28.9
+  # archives until a Kahawai release ships the updated helper.
+  if [[ $_kahawai == 0.0.26-rc.1 && $RS_TAG == gstreamer-1.28.8 && $pkgver == 1.28.9 ]]; then
+    RS_TAG="gstreamer-$pkgver"
+  fi
   [[ $RS_TAG = "gstreamer-$pkgver" ]] ||
     die "kahawai $_kahawai builds hlssink3 from $RS_TAG, this package from gstreamer-$pkgver"
   apply_rs_patches "$PWD" "$srcdir/kahawai-$_kahawai/patches/gst-plugins-rs"

@@ -5,4 +5,5 @@
 !.SRCINFO
 !LICENSE
 !PKGBUILD
-!*.patch
+!kahawai-isolate.patch
+!matroska-resync-cluster.patch

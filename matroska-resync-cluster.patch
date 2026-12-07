@@ -1,0 +1,20 @@
+diff --git a/subprojects/gst-plugins-good/gst/matroska/matroska-demux.c b/subprojects/gst-plugins-good/gst/matroska/matroska-demux.c
+index de5c1c5..bb98304 100644
+--- a/subprojects/gst-plugins-good/gst/matroska/matroska-demux.c
++++ b/subprojects/gst-plugins-good/gst/matroska/matroska-demux.c
+@@ -5956,4 +5956,15 @@ gst_matroska_demux_parse_id (GstMatroskaDemux * demux, guint32 id,
+       break;
+     case GST_MATROSKA_READ_STATE_SCANNING:
++      /* When recovering from damaged bytes, only a Cluster ID marks a
++       * boundary. Single-byte child IDs can occur anywhere in the payload. */
++      if (demux->streaming && demux->common.start_resync_offset != -1) {
++        if (demux->common.offset - demux->common.start_resync_offset >
++            INVALID_DATA_THRESHOLD)
++          goto parse_failed;
++        if (id != GST_MATROSKA_ID_CLUSTER) {
++          read = 1;
++          goto skip;
++        }
++      }
+       if (id != GST_MATROSKA_ID_CLUSTER &&
+           id != GST_MATROSKA_ID_PREVSIZE &&
