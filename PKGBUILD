@@ -2,7 +2,7 @@
 # Maintainer: containerscrew <info@containerscrew.com>
 
 pkgname='rsecure'
-pkgver=0.9.0
+pkgver=0.10.0
 pkgrel=1
 pkgdesc='Secure file encryption CLI written in Rust'
 url='https://github.com/containerscrew/rsecure'
@@ -12,7 +12,7 @@ provides=('rsecure')
 conflicts=('rsecure')
 makedepends=('rust' 'cargo')
 source=("${pkgname}_${pkgver}.tar.gz::https://github.com/containerscrew/rsecure/releases/download/${pkgver}/rsecure-${pkgver}.tar.gz")
-sha256sums=('fb21941d2e1696b7d744ca9292860ceb324784ff78f830ca63ec61d5dacdfd78')
+sha256sums=('bf8a38770fb309474f1c13c8577f49139ee44f6b209eed23b9e37216064b9616')
 build() {
   cargo build --release --locked
 }
