@@ -1,7 +1,7 @@
 pkgbase = lal-refactor
 	pkgdesc = A collection of source code refactoring tools for Ada.
 	pkgver = 27.0w
-	pkgrel = 2
+	pkgrel = 3
 	epoch = 1
 	url = https://github.com/AdaCore/lal-refactor
 	arch = i686

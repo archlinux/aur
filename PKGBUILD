@@ -3,7 +3,7 @@
 pkgname=lal-refactor
 pkgdesc='A collection of source code refactoring tools for Ada.'
 pkgver=27.0w
-pkgrel=2
+pkgrel=3
 epoch=1
 
 url='https://github.com/AdaCore/lal-refactor'
@@ -22,8 +22,8 @@ build()
 {
    cd $srcdir/lal-refactor-27.0w-20260409-16484-src
 
-   LIBRARY_TYPE=relocatable make lib
-   LIBRARY_TYPE=relocatable make bin
+   LIBRARY_TYPE=relocatable make BUILD_MODE=prod lib
+   LIBRARY_TYPE=relocatable make BUILD_MODE=prod bin
 }
 
 
@@ -31,7 +31,7 @@ package()
 {
    cd $srcdir/lal-refactor-27.0w-20260409-16484-src
 
-   make PREFIX=$pkgdir/usr install
+   make BUILD_MODE=prod PREFIX=$pkgdir/usr install
 
    ## Install the license.
    #
