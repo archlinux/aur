@@ -7,6 +7,6 @@ pkgbase = mkinitcpio-efi-copy
 	makedepends = gettext
 	depends = mkinitcpio
 	source = kernel-efi-copy.template
-	md5sums = 00e5a27e02f2d8cef8196a7678dbe173
+	md5sums = 1d015a98c0383eab0eea727de8b4daa3
 
 pkgname = mkinitcpio-efi-copy
