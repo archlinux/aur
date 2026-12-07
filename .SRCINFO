@@ -1,6 +1,6 @@
 pkgbase = seadrive-daemon
 	pkgdesc = SeaDrive daemon with FUSE interface
-	pkgver = 3.0.27
+	pkgver = 3.0.28
 	pkgrel = 1
 	url = https://github.com/haiwen/seadrive-fuse
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = seadrive-daemon
 	depends = jansson
 	depends = glibc
 	depends = libwebsockets
-	source = seadrive-daemon-3.0.27.tar.gz::https://github.com/haiwen/seadrive-fuse/archive/refs/tags/v3.0.27.tar.gz
-	b2sums = 4fb1755bf5cc8617f9b0f56de8d56ee9fae7db244b5b8a69b5c6ced00bf46f3e44e69d71b23408ae9186cfb347e3a7fa90137a767bc1a9c0cfa91535ce7d05ed
+	source = seadrive-daemon-3.0.28.tar.gz::https://github.com/haiwen/seadrive-fuse/archive/refs/tags/v3.0.28.tar.gz
+	b2sums = f571dafe7f7943117d89e50d5141d0726832e4df6615e5760e7647a562cebf0444ca42075fd1e70a30426248d6ce456cc4cb37e7112287865937b92e06a41f6c
 
 pkgname = seadrive-daemon

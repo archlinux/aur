@@ -5,7 +5,7 @@
 
 _reponame=seadrive-fuse
 pkgname=seadrive-daemon
-pkgver=3.0.27
+pkgver=3.0.28
 pkgrel=1
 pkgdesc="SeaDrive daemon with FUSE interface"
 arch=('x86_64')
@@ -14,7 +14,7 @@ license=('GPL-3.0-only')
 depends=('libsearpc' 'sqlite' 'curl' 'fuse2' 'libevent' 'openssl' 'argon2'
 	 'glib2' 'zlib' 'util-linux-libs' 'jansson' 'glibc' 'libwebsockets')
 source=("${pkgname}-${pkgver}.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('4fb1755bf5cc8617f9b0f56de8d56ee9fae7db244b5b8a69b5c6ced00bf46f3e44e69d71b23408ae9186cfb347e3a7fa90137a767bc1a9c0cfa91535ce7d05ed')
+b2sums=('f571dafe7f7943117d89e50d5141d0726832e4df6615e5760e7647a562cebf0444ca42075fd1e70a30426248d6ce456cc4cb37e7112287865937b92e06a41f6c')
 
 build() {
   cd "$srcdir/$_reponame-$pkgver"
