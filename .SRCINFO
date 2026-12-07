@@ -1,6 +1,6 @@
 pkgbase = vernier-bin
 	pkgdesc = Cross-platform pixel-measurement overlay in Rust (prebuilt binary)
-	pkgver = 0.5.2
+	pkgver = 0.5.3
 	pkgrel = 1
 	url = https://github.com/jondkinney/vernier
 	arch = x86_64
@@ -18,13 +18,13 @@ pkgbase = vernier-bin
 	optdepends = wl-clipboard: copy screenshots / measurements to the clipboard
 	optdepends = libnotify: post-capture notifications
 	optdepends = xdg-desktop-portal-hyprland: global hotkey via the GlobalShortcuts portal
-	provides = vernier=0.5.2
+	provides = vernier=0.5.3
 	conflicts = vernier
 	conflicts = vernier-git
 	options = !debug
-	source_x86_64 = vernier-0.5.2-x86_64.tar.gz::https://github.com/jondkinney/vernier/releases/download/v0.5.2/vernier-0.5.2-x86_64.tar.gz
-	sha256sums_x86_64 = 1343fd02ee6813b8fc8abf3c03d881e40048e28b28925d082dad24bce10ea686
-	source_aarch64 = vernier-0.5.2-aarch64.tar.gz::https://github.com/jondkinney/vernier/releases/download/v0.5.2/vernier-0.5.2-aarch64.tar.gz
-	sha256sums_aarch64 = aa71b3da9cb979f127cf0b968b3c22c7792c26a0598ef06ffcf463bbfcf67e06
+	source_x86_64 = vernier-0.5.3-x86_64.tar.gz::https://github.com/jondkinney/vernier/releases/download/v0.5.3/vernier-0.5.3-x86_64.tar.gz
+	sha256sums_x86_64 = af47093de928a51879c1ec8abec65f05176ae2d657b970709903570e5cc8f737
+	source_aarch64 = vernier-0.5.3-aarch64.tar.gz::https://github.com/jondkinney/vernier/releases/download/v0.5.3/vernier-0.5.3-aarch64.tar.gz
+	sha256sums_aarch64 = 7ac7ec94f85a8315dd6688a2fa6e6e427bbf090450432af3a5529e4ba1795acf
 
 pkgname = vernier-bin
