@@ -1,7 +1,7 @@
 pkgbase = kazakov_simple_components
 	pkgdesc = A set of low-level Ada components by Dmitri Kazakov.
 	pkgver = 4.83
-	pkgrel = 2
+	pkgrel = 3
 	url = http://www.dmitry-kazakov.de/ada/components.htm
 	arch = i686
 	arch = x86_64

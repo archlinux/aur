@@ -4,7 +4,7 @@
 
 pkgname=kazakov_simple_components
 pkgver=4.83
-pkgrel=2
+pkgrel=3
 pkgdesc="A set of low-level Ada components by Dmitri Kazakov."
 arch=(i686 x86_64)
 url=http://www.dmitry-kazakov.de/ada/components.htm
@@ -107,6 +107,10 @@ package()
    install_gpr components-connections_server-http_server.gpr
    install_gpr components-connections_server-http_server-sqlite_browser.gpr
    install_gpr components-connections_server-elv_max_cube.gpr
+
+   # Remove the build directory from the installed project's linker options. The libraries are found in /usr/lib.
+   #
+   sed -i "s|\"-L$srcdir/[^\"]*\", ||g" "$pkgdir/usr/share/gpr/components-odbc.gpr"
 
    #   gprbuild -P components-apq.gpr
 
