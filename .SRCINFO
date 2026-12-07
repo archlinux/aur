@@ -1,6 +1,6 @@
 pkgbase = python-gurobipy
 	pkgdesc = State-of-the-art solver for mathematical programming (Python bindings)
-	pkgver = 13.0.3
+	pkgver = 14.0.0
 	pkgrel = 1
 	url = https://www.gurobi.com/products/gurobi-optimizer
 	arch = aarch64
@@ -8,14 +8,14 @@ pkgbase = python-gurobipy
 	license = custom:Gurobi EULA
 	makedepends = python-installer
 	depends = glibc
-	depends = gurobi>=13.0.3
+	depends = gurobi>=14.0.0
 	depends = python>=3.14
 	optdepends = python-numpy: create a new optimization model
-	noextract = gurobipy-13.0.3-cp314-cp314-manylinux_2_26_aarch64.whl
-	noextract = gurobipy-13.0.3-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
-	source_aarch64 = https://files.pythonhosted.org/packages/cp314/g/gurobipy/gurobipy-13.0.3-cp314-cp314-manylinux_2_26_aarch64.whl
-	sha256sums_aarch64 = f70a0746a5405f7b0b3b69188a569621c228c90f6dffa26219e47b82dc8f4e89
-	source_x86_64 = https://files.pythonhosted.org/packages/cp314/g/gurobipy/gurobipy-13.0.3-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
-	sha256sums_x86_64 = c2e87d9fb5297fa260a62666a67f29d8be939027905cda353ca1b62047212e88
+	noextract = gurobipy-14.0.0-cp314-cp314-manylinux_2_26_aarch64.whl
+	noextract = gurobipy-14.0.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+	source_aarch64 = https://files.pythonhosted.org/packages/cp314/g/gurobipy/gurobipy-14.0.0-cp314-cp314-manylinux_2_26_aarch64.whl
+	sha256sums_aarch64 = 0b959565b0f494b9b2cb3b8085810a588e2eeda667aad96476a5829a11ab3202
+	source_x86_64 = https://files.pythonhosted.org/packages/cp314/g/gurobipy/gurobipy-14.0.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+	sha256sums_x86_64 = a45440e4bfb9461c60d2f0d623477e4f18d03ab746fe27b476f9a3740315220c
 
 pkgname = python-gurobipy

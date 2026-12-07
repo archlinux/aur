@@ -3,7 +3,7 @@
 _pypiname="gurobipy"
 pkgname="python-${_pypiname}"
 _py=3.14
-pkgver=13.0.3
+pkgver=14.0.0
 pkgrel=1
 pkgdesc="State-of-the-art solver for mathematical programming (Python bindings)"
 arch=(
@@ -35,8 +35,8 @@ noextract=(
   "${source_aarch64[@]##*/}"
   "${source_x86_64[@]##*/}"
 )
-sha256sums_aarch64=('f70a0746a5405f7b0b3b69188a569621c228c90f6dffa26219e47b82dc8f4e89')
-sha256sums_x86_64=('c2e87d9fb5297fa260a62666a67f29d8be939027905cda353ca1b62047212e88')
+sha256sums_aarch64=('0b959565b0f494b9b2cb3b8085810a588e2eeda667aad96476a5829a11ab3202')
+sha256sums_x86_64=('a45440e4bfb9461c60d2f0d623477e4f18d03ab746fe27b476f9a3740315220c')
 
 package() {
   local site_packages="$(python -c "import site; print(site.getsitepackages()[0])")"
