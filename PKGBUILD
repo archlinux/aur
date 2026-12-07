@@ -1,7 +1,7 @@
 # Maintainer: Kevin MacMartin <prurigro@gmail.com>
 
 pkgname=supermodel
-pkgver=0.4_20261122_git_550bd30
+pkgver=0.4_20261206_git_7411eef
 _pkgver=${pkgver//_/-}
 pkgrel=1
 pkgdesc='A Sega Model 3 Arcade Emulator'
@@ -17,7 +17,7 @@ source=(
 )
 
 sha512sums=(
-  '060954fd285c601595c6383086532afc3cb4f63858ecc832f35fcdda17ae7fe0ec947ce50a762b2aa8be75a045a62853ff7d0a8fb8e9b22fd203671bb69bd945'
+  '60350765b4425734e01b7ce00dc273df2c75a32fd92e14cc754a25f848ee4fc50fbd2c4d4b72336274887e3a07d33f64ad2b6f3b64e38f2aa85bd22fc0791720'
   'bf62d43965ae51db0ce2c7d62a5a38253ce468ed0682df627a0e648aadd7eb85a5b35fb82354cc6f4163a49627ae9419a47eae12a0a4d3c2da9f743539bd788c'
   '13266c13ecbaccc2a156c41d2d42a271d9bc4bffcfe794a875a10128e97981558302ee9f7b5b8dd8c87ef8b00c5b5216843a9576917f9dd37a13a0455a1bba69'
 )
