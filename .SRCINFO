@@ -1,6 +1,6 @@
 pkgbase = crain-git
 	pkgdesc = the worst storm this side of the silicon (terminal-based rain)
-	pkgver = r35.a7a919a
+	pkgver = r36.c555421
 	pkgrel = 1
 	url = https://codeberg.org/mazylol/crain
 	arch = x86_64
