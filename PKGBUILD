@@ -1,7 +1,7 @@
 # Maintainer: Nils Pukropp <contact@narl.io>
 
 pkgname=proton-drive-for-linux-bin
-pkgver=4.0.0
+pkgver=4.1.0
 pkgrel=1
 pkgdesc="Unofficial Proton Drive client: FUSE files-on-demand mount, CLI, GTK4 app, tray (binaries)"
 arch=('x86_64')
@@ -29,7 +29,7 @@ _tag="v$pkgver"
 # (desktop files, icon, user service, translations, completions) in a /usr-like
 # tree under one directory.
 source=("proton-drive-linux-$pkgver-x86_64.tar.gz::$_repo/releases/download/$_tag/proton-drive-linux-$pkgver-x86_64.tar.gz")
-sha256sums=('e7f7f17f6c418ce26a8070abd0a10828112d25e77b70e6130d0e9bdabaafd2da')
+sha256sums=('5cdbe13fd1286499518932450af2791021887b36624b9aabc99b9001ca00712e')
 
 package() {
   cd "$srcdir/proton-drive-linux-$pkgver-x86_64"
