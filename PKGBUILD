@@ -7,7 +7,7 @@ pkgdesc="A complete interface layer that brings the Ogg, Vorbis, and Theora libr
 
 arch=(i686 x86_64)
 url=https://phasercat.com/adaogg
-license=(GPL3)
+license=(LGPL-3.0-or-later)
 
 makedepends=(gprbuild)
 
