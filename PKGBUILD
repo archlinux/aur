@@ -2,7 +2,7 @@
 
 pkgname=onair
 pkgver=5.1
-pkgrel=1
+pkgrel=3
 pkgdesc="SDR receiver for digital TV (DVB-T/T2, DVB-S/S2, ATSC), DAB+, FM, DRM, ADS-B, GNSS and DMR"
 arch=('x86_64' 'aarch64')
 url="https://github.com/adswill/OnAir"
@@ -75,6 +75,11 @@ prepare() {
     # 4.2.0 added the Help > Hardware page (app/panels/hardware_ui.cpp) with two
     # more of these hints; upstream adds new wording faster than we rewrite it.
     local src="OnAir-$pkgver"
+    # 5.1 crash: ui2_shell modeList() builds std::string from tr(m.sub);
+    # four built-in modes leave sub null, so guard it (the new UI aborts with
+    # "basic_string: construction from null is not valid").
+    sed -i 's/const std::string subFull = hid ? std::string() : std::string(tr(m.sub));/const std::string subFull = (hid || !m.sub) ? std::string() : std::string(tr(m.sub));/' "$src/app/ui/ui2_shell.cpp"
+    grep -qF 'const std::string subFull = (hid || !m.sub)' "$src/app/ui/ui2_shell.cpp" || return 1
     grep -rq 'install-udev-rules' "$src/app" "$src/core" --include='*.cpp' --include='*.h' || {
         echo 'onair: no dangling udev-script hints found, nothing to rewrite'
         return 0

@@ -1,7 +1,7 @@
 pkgbase = onair
 	pkgdesc = SDR receiver for digital TV (DVB-T/T2, DVB-S/S2, ATSC), DAB+, FM, DRM, ADS-B, GNSS and DMR
 	pkgver = 5.1
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/adswill/OnAir
 	arch = x86_64
 	arch = aarch64
