@@ -1,13 +1,11 @@
 pkgbase = boxes
 	pkgdesc = Text mode box and comment drawing filter
 	pkgver = 2.3.2
-	pkgrel = 1
+	pkgrel = 2
 	url = http://boxes.thomasjensen.com/
 	arch = i686
 	arch = x86_64
 	license = GPL-3.0-only
-	makedepends = bison
-	makedepends = flex
 	depends = libunistring
 	depends = ncurses
 	depends = pcre2
