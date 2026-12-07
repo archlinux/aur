@@ -7,9 +7,7 @@ pkgdesc="Launcher for ClassicUO, an open-source Ultima Online client (prebuilt b
 arch=('x86_64')
 url="https://www.classicuo.org/"
 license=('BSD-2-Clause')
-depends=('gtk3' 'webkit2gtk-4.1' 'libsoup3' 'glib2' 'glibc' 'gcc-libs' 'xdg-utils')
-provides=('classicuo-launcher')
-conflicts=('classicuo-launcher')
+depends=('gtk3' 'webkit2gtk-4.1' 'libsoup3' 'glib2' 'xdg-utils')
 options=('!strip' '!debug')
 
 # Upstream publishes this launcher as a rolling "release" build, so pkgver is
