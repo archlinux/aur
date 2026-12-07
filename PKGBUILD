@@ -4,13 +4,15 @@
 
 pkgname=kazakov_simple_components
 pkgver=4.83
-pkgrel=1
+pkgrel=2
 pkgdesc="A set of low-level Ada components by Dmitri Kazakov."
 arch=(i686 x86_64)
 url=http://www.dmitry-kazakov.de/ada/components.htm
 license=('GPL-2.0-or-later WITH GNAT-exception')
 
-depends=(unixodbc)
+depends=(gnutls openssl unixodbc)
+optdepends=('julia: for the Julia bindings'
+            'python: for the Python bindings')
 makedepends=(gprbuild)
 
 source=(http://www.dmitry-kazakov.de/ada/components_${pkgver/./_}.tgz
