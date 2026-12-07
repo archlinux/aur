@@ -29,7 +29,7 @@ sha256sums_aarch64=('dc85935416e54047233a9ffa449636b02673c5d8bbb6468e949f2f4350f
 package() {
     cd "${srcdir}/" || exit
 
-    install -Dm755 "coursier-${pkgver}" "${pkgdir}/usr/bin/coursier"
+    install -Dm755 "coursier-${CARCH}-${pkgver}" "${pkgdir}/usr/bin/coursier"
     ln -rsf "${pkgdir}/usr/bin/coursier" "${pkgdir}/usr/bin/cs"
 
     install -Dm644 "LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
