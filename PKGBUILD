@@ -1,7 +1,7 @@
 # Maintainer: Mikołaj <mikolaj.q@wp.pl>
 
 pkgname=mapstick
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Unofficial navigation map updater for Hyundai, Kia and Genesis: downloads the firmware onto a USB drive"
 arch=('x86_64')
@@ -17,7 +17,7 @@ makedepends=('cargo' 'git')
 options=('!lto')
 
 source=("$pkgname-$pkgver.tar.gz::https://github.com/MikolajQ/mapstick/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('19887a9e66c52a1a53370ec03c516a42bc9a0bc06a7e3774bba580b91408bf40')
+sha256sums=('8f9048326a056f963494fb8a045d2c80b56f19034912706e47b4f774a4e07382')
 
 prepare() {
   cd "$pkgname-$pkgver"
