@@ -1,6 +1,6 @@
 pkgbase = nvforever-bin
 	pkgdesc = Clean-room Fallout: New Vegas engine (official prebuilt release; requires game data)
-	pkgver = 0.8.1
+	pkgver = 0.9.2
 	pkgrel = 1
 	url = https://github.com/LootJunkieAzza/NVForever
 	arch = x86_64
@@ -24,9 +24,9 @@ pkgbase = nvforever-bin
 	conflicts = nvforever
 	options = !strip
 	options = !debug
-	source = https://github.com/LootJunkieAzza/NVForever/releases/download/v0.8.1/NVForever-v0.8.1-x86_64-unknown-linux-gnu.tar.gz
+	source = https://github.com/LootJunkieAzza/NVForever/releases/download/v0.9.2/NVForever-v0.9.2-x86_64-unknown-linux-gnu.tar.gz
 	source = nvforever.desktop
-	sha256sums = 4c8882a214680fdab8d85b9fc26606052f4d9985580748dd9ef130be2b76007e
+	sha256sums = 94108598ce6f9fc83820848e6ddea3c37579d633a9b6b3498a9717f77351f09f
 	sha256sums = 1927e63790d5216c4f01c1fc18142551446e685184943bc91e57a0d31a10e6e0
 
 pkgname = nvforever-bin
