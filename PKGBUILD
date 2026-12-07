@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=altus-bin
 _pkgname=Altus
-pkgver=5.8.5
+pkgver=5.9.0
 _electronversion=45
 pkgrel=1
 pkgdesc="Desktop client for WhatsApp Web with themes, notifications and multiple account support."
@@ -26,7 +26,7 @@ options=(
 	'!strip'
 	'!emptydirs'
 )
-sha256sums=('3b09050cda6852f960188b9ff2a2193231812206c90c24bb1d9a8fcdc2bcde7f'
+sha256sums=('275a9d2937ea849edf4723f7c93c7255e00f7fa9e572c9b3bc0cda46beffe676'
             '4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_app_dir() {
