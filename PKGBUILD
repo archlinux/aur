@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=popcorn-fx-bin
 _pkgname=popcorn-time
-pkgver=0.10.0
+pkgver=0.10.2
 pkgrel=1
 pkgdesc="A multi-platform torrent streaming client that includes an integrated media player with support for embedded devices such as the Raspberry PI."
 arch=(
@@ -20,11 +20,17 @@ depends=(
 	'dbus'
 )
 source=("${pkgname%-bin}.sh")
-source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_arm64.deb")
+source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_aarch64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_x86_64.deb")
 sha256sums=('b1629de954e31decdfd5edc307557bd2f26374fe80e6dcf882425be2fb544931')
-sha256sums_aarch64=('f8c0e2bbb23e4f68457be6aae57b256e1f8d71e309ded434723416e632988139')
-sha256sums_x86_64=('ece9d71d11e1a41a0acff7ef19caaaaf8c5e9e34634c25938afb2642717c8c18')
+sha256sums_aarch64=('3e61b0fdf3b1575c9d6d72d40964a2998176000bfe642f2ca9c2a95fb805f23c')
+sha256sums_x86_64=('2ab8bc424fa25cc4c058f06ace4f472b532dcd3c2c63a71696f12d8342688cc0')
+_get_java_version() {
+	local _v
+	_v=$(find "${srcdir}/opt/${_pkgname}/main/runtimes" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' 2>/dev/null)
+	[[ -n ${_v} && ${_v} != *$'\n'* ]] || { echo "ERROR: cannot determine bundled java version" >&2; return 1; }
+	printf '%s\n' "${_v}"
+}
 _generate_icons() {
 	local _src="${srcdir}/opt/${_pkgname}/${_pkgname}.png" _s _max _last=0 _sizes=()
 	_max=$(magick identify -format '%[fx:min(w,h)]' "${_src}") || return 1
@@ -36,13 +42,13 @@ _generate_icons() {
 	done
 }
 prepare() {
+	bsdtar -xf "${srcdir}/data."*
 	sed -i -e "
 		s/@appname@/${pkgname%-bin}/g
 		s/@runname@/${_pkgname}/g
 		s/@appver@/${pkgver}/g
-		s/@java_ver@/21.0.3/g
+		s/@java_ver@/${_java_ver}/g
 	" "${srcdir}/${pkgname%-bin}.sh"
-	bsdtar -xf "${srcdir}/data."*
 	sed -i -e "
 		s/\/opt\/${_pkgname}\/${_pkgname}/${pkgname%-bin}/g
 		s/\/opt\/${_pkgname}\/${_pkgname}.png/${pkgname%-bin}/g
