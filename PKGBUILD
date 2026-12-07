@@ -3,12 +3,13 @@
 pkgname=ada-libfswatch
 pkgdesc='An Ada binding to the libfswatch library in the fswatch project.'
 pkgver=27.0w
-pkgrel=1
+pkgrel=2
 epoch=1
 
 url=https://github.com/AdaCore/ada_libfswatch
 arch=(x86_64)
-license=(GPL3 custom)
+license=('GPL-3.0-or-later WITH GCC-exception-3.1')
+options=(!lto)
 
 depends=(fswatch gnatcoll-core)
 makedepends=(gprbuild)
