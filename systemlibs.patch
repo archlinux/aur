@@ -1,0 +1,286 @@
+--- a/src/app/tests/midi_import_test.cpp
++++ b/src/app/tests/midi_import_test.cpp
+@@ -33,7 +33,7 @@
+ 
+ void addEvent(libremidi::writer& writer, int track, int delta, std::vector<std::uint8_t> bytes) {
+     libremidi::message message;
+-    message.bytes = std::move(bytes);
++    message.bytes.assign(bytes.begin(), bytes.end());
+     writer.add_event(delta, track, message);
+ }
+ 
+--- a/src/app/CMakeLists.txt
++++ b/src/app/CMakeLists.txt
+@@ -180,7 +180,16 @@
+     view_engine.cpp
+     voice_audition.cpp
+ )
+-target_include_directories(emerick_app PUBLIC include)
++
++target_include_directories(emerick_app BEFORE PRIVATE
++    /usr/include/lua5.4
++)
++
++find_package(PkgConfig REQUIRED)
++pkg_check_modules(LUA54 REQUIRED IMPORTED_TARGET lua54)
++pkg_check_modules(TREE_SITTER_LUA REQUIRED IMPORTED_TARGET tree-sitter-lua)
++pkg_check_modules(TREE_SITTER REQUIRED IMPORTED_TARGET tree-sitter)
++
+ qt_add_resources(emerick_app example_scripts
+     PREFIX /
+     BASE ${PROJECT_SOURCE_DIR}
+@@ -192,7 +201,7 @@
+ qt_add_resources(emerick_app dexed_cartridges PREFIX /dexed BASE ${dexed_cartridges_SOURCE_DIR} FILES ${dexed_cartridges})
+ target_compile_definitions(emerick_app PRIVATE EMERICK_VERSION="${PROJECT_VERSION}" SOL_PRINT_ERRORS=0)
+ target_link_libraries(emerick_app
+-    PRIVATE lua54 sol2::sol2 tree_sitter_lua PkgConfig::SNDFILE libremidi Qt6::GuiPrivate emerick_sampler_params
++    PRIVATE PkgConfig::LUA54 sol2::sol2 PkgConfig::TREE_SITTER_LUA PkgConfig::TREE_SITTER PkgConfig::SNDFILE libremidi Qt6::GuiPrivate emerick_sampler_params
+     PUBLIC Qt6::Core Qt6::Gui Qt6::Network Qt6::Quick Qt6::HttpServer emerick_core emerick_model emerick_engine
+         emerick_view_data nlohmann_json::nlohmann_json)
+ emerick_target(emerick_app)
+--- a/src/app/midi_export.cpp
++++ b/src/app/midi_export.cpp
+@@ -60,7 +60,7 @@
+     core::Ticks previous = 0;
+     for (TimedBytes& event : events) {
+         libremidi::message message;
+-        message.bytes = std::move(event.bytes);
++        message.bytes.assign(event.bytes.begin(), event.bytes.end());
+         writer.add_event(static_cast<int>(event.at - previous), index, message);
+         previous = event.at;
+     }
+@@ -69,12 +69,17 @@
+ std::vector<TimedBytes> conductor(const engine::Session& session, const model::Document& document,
+                                   const Registry& registry, const std::string& title) {
+     const auto microsecondsPerQuarter = static_cast<int>(kMicrosecondsPerMinute / document.tempo.bpm);
++    const auto tempo = libremidi::meta_events::tempo(microsecondsPerQuarter);
++    const auto timeSignature = libremidi::meta_events::time_signature(
++        document.tempo.meter.numerator,
++        document.tempo.meter.denominator);
++
+     std::vector<TimedBytes> events{
+         {0, metaText(libremidi::meta_event_type::TRACK_NAME, title)},
+-        {0, libremidi::meta_events::tempo(microsecondsPerQuarter).bytes},
+-        {0, libremidi::meta_events::time_signature(document.tempo.meter.numerator, document.tempo.meter.denominator,
+-                                                   kClocksPerClick, kThirtySecondsPerQuarter)
+-                .bytes}};
++        {0, std::vector<std::uint8_t>(tempo.bytes.begin(), tempo.bytes.end())},
++        {0, std::vector<std::uint8_t>(
++            timeSignature.bytes.begin(), timeSignature.bytes.end())}
++    };
+     std::map<core::Ticks, std::string> markers;
+     const auto addMarker = [&](core::Ticks at, const std::string& name) {
+         std::string& text = markers[at];
+--- a/src/app/midi_import.cpp
++++ b/src/app/midi_import.cpp
+@@ -2,6 +2,7 @@
+ 
+ #include <algorithm>
+ #include <cmath>
++#include <vector>
+ #include <cstdint>
+ #include <fstream>
+ #include <iterator>
+@@ -93,7 +94,10 @@
+                 lyrics.emplace(at, std::move(*lyric));
+                 continue;
+             }
+-            model::MidiEvent converted{.at = at, .bytes = message};
++            model::MidiEvent converted{
++                .at = at,
++                .bytes = std::vector<std::uint8_t>(message.begin(), message.end())
++            };
+             if (core::midi::isChannelMessage(message[0])) {
+                 channels[(message[0] & 0x0F) + 1].push_back(std::move(converted));
+             } else if (message[0] == core::midi::kSysexStart) {
+--- a/src/engine/src/libremidi_backend.cpp
++++ b/src/engine/src/libremidi_backend.cpp
+@@ -26,7 +26,8 @@
+               .on_message = [this](const libremidi::message& message) { receive_(message, message.timestamp); },
+               .ignore_sysex = 0U,
+               .timestamps = libremidi::timestamp_mode::SystemMonotonic}) {
+-        if (const auto error = input_.open_port(port, "emerick"); error != stdx::error{}) {
++        input_.open_port(port, "emerick");
++        if (!input_.is_port_open()) {
+             throw std::runtime_error("cannot open MIDI input " + port.display_name);
+         }
+     }
+@@ -39,7 +40,8 @@
+ class LibremidiOutput final : public MidiOutput {
+ public:
+     explicit LibremidiOutput(const libremidi::output_port& port) {
+-        if (const auto error = output_.open_port(port, "emerick"); error != stdx::error{}) {
++        output_.open_port(port, "emerick");
++        if (!output_.is_port_open()) {
+             throw std::runtime_error("cannot open MIDI output " + port.display_name);
+         }
+     }
+--- a/src/engine/CMakeLists.txt
++++ b/src/engine/CMakeLists.txt
+@@ -53,9 +53,19 @@
+ target_include_directories(emerick_engine PUBLIC include)
+ target_link_libraries(emerick_engine
+     PUBLIC emerick_core emerick_effects
+-    PRIVATE libremidi readerwriterqueue PkgConfig::SNDFILE clap-helpers vst3_sdk ${CMAKE_DL_LIBS})
++    PRIVATE libremidi PkgConfig::SNDFILE sdk_hosting ${CMAKE_DL_LIBS})
+ emerick_target(emerick_engine)
+ 
++target_include_directories(emerick_engine PRIVATE
++    /usr/include/readerwriterqueue
++    /usr/include/miniaudio
++)
++
++target_sources(emerick_engine PRIVATE
++    /usr/src/vst3sdk/public.sdk/source/vst/moduleinfo/moduleinfoparser.cpp
++    /usr/src/vst3sdk/public.sdk/source/common/memorystream.cpp
++)
++
+ add_executable(emerick-plugin-scanner scanner/plugin_scanner.cpp)
+ target_link_libraries(emerick-plugin-scanner PRIVATE emerick_engine nlohmann_json::nlohmann_json)
+ # MinGW's libstdc++ keeps std::print's Windows console support in a separate library.
+@@ -120,7 +130,7 @@
+         else()
+             add_library(${name} MODULE tests/vst3/gain_plugin_test.cpp)
+         endif()
+-        target_link_libraries(${name} PRIVATE vst3_sdk)
++        target_link_libraries(${name} PRIVATE pluginterfaces)
+         set_target_properties(${name} PROPERTIES PREFIX "" OUTPUT_NAME "Emerick Test ${variant}"
+             CXX_VISIBILITY_PRESET hidden)
+         if(APPLE)
+--- a/src/gm/CMakeLists.txt
++++ b/src/gm/CMakeLists.txt
+@@ -6,7 +6,7 @@
+ endif()
+ 
+ add_library(emerick_gm_midi STATIC gm_midi.cpp)
+-target_link_libraries(emerick_gm_midi PUBLIC clap PkgConfig::FLUIDSYNTH)
++target_link_libraries(emerick_gm_midi PUBLIC clap FluidSynth::FluidSynth)
+ target_include_directories(emerick_gm_midi PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+ set_target_properties(emerick_gm_midi PROPERTIES POSITION_INDEPENDENT_CODE ON)
+ emerick_target(emerick_gm_midi)
+--- a/src/sampler/CMakeLists.txt
++++ b/src/sampler/CMakeLists.txt
+@@ -1,5 +1,5 @@
+ add_library(emerick_sampler MODULE sampler_plugin.cpp)
+-target_link_libraries(emerick_sampler PRIVATE sfizz::sfizz clap nlohmann_json::nlohmann_json)
++target_link_libraries(emerick_sampler PRIVATE PkgConfig::SFIZZ clap nlohmann_json::nlohmann_json)
+ set_target_properties(emerick_sampler PROPERTIES PREFIX "" SUFFIX ".clap" OUTPUT_NAME "Emerick Sampler"
+     LIBRARY_OUTPUT_DIRECTORY ${emerick_bundled_clap_folder})
+ if(APPLE)
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -14,14 +14,112 @@
+ option(EMERICK_BUILD_TESTS "Build unit tests" ON)
+ option(EMERICK_VIEWER "Build only the read-only viewer and the layers it needs" OFF)
+ 
+-include(cmake/Dependencies.cmake)
+ include(cmake/Warnings.cmake)
+ 
+ if(EMERICK_BUILD_TESTS)
+     enable_testing()
++    find_package(Catch2 3 REQUIRED)
+     include(Catch)
+ endif()
+ 
++if(EMERICK_VIEWER)
++    find_package(Qt6 6.11 REQUIRED COMPONENTS
++        Core Gui Qml Quick QuickControls2 Network
++    )
++else()
++    find_package(Qt6 6.11 REQUIRED COMPONENTS
++        Core Gui GuiPrivate Qml Quick QuickControls2
++        HttpServer Network
++    )
++endif()
++
++qt_standard_project_setup(REQUIRES 6.11)
++
++if(EMERICK_BUILD_TESTS)
++    find_package(Qt6 6.11 REQUIRED COMPONENTS Test)
++endif()
++
++find_package(nlohmann_json 3.11 CONFIG REQUIRED)
++find_package(pugixml 1.16 CONFIG REQUIRED)
++find_package(sol2 3.5.0 CONFIG REQUIRED)
++
++find_package(PkgConfig REQUIRED)
++
++# needs PkgConfig discovery
++pkg_check_modules(SNDFILE REQUIRED IMPORTED_TARGET sndfile)
++
++pkg_check_modules(FLUIDESYNTH REQUIRED fluidsynth)
++add_library(FluidSynth::FluidSynth INTERFACE IMPORTED GLOBAL)
++set_target_properties(FluidSynth::FluidSynth PROPERTIES
++    INTERFACE_INCLUDE_DIRECTORIES "${FLUIDESYNTH_INCLUDE_DIRS}"
++    INTERFACE_COMPILE_OPTIONS "${FLUIDESYNTH_CFLAGS_OTHER}"
++    INTERFACE_LINK_DIRECTORIES "${FLUIDESYNTH_LIBRARY_DIRS}"
++    INTERFACE_LINK_LIBRARIES "${FLUIDESYNTH_LIBRARIES}"
++)
++
++pkg_check_modules(SFIZZ REQUIRED sfizz)
++
++find_library(SFIZZ_LIBRARY
++    NAMES sfizz
++    HINTS ${SFIZZ_LIBRARY_DIRS}
++    REQUIRED
++)
++
++add_library(PkgConfig::SFIZZ INTERFACE IMPORTED GLOBAL)
++
++target_include_directories(PkgConfig::SFIZZ INTERFACE
++    ${SFIZZ_INCLUDE_DIRS}
++)
++
++target_link_libraries(PkgConfig::SFIZZ INTERFACE
++    "${SFIZZ_LIBRARY}"
++)
++
++if(NOT TARGET clap)
++    add_library(clap INTERFACE)
++    target_include_directories(clap SYSTEM INTERFACE /usr/include)
++endif()
++
++set(SMTG_ENABLE_VSTGUI_SUPPORT OFF CACHE BOOL "" FORCE)
++set(SMTG_ENABLE_VST3_PLUGIN_EXAMPLES OFF CACHE BOOL "" FORCE)
++set(SMTG_ENABLE_VST3_HOSTING_EXAMPLES OFF CACHE BOOL "" FORCE)
++
++include(FetchContent)
++
++FetchContent_Declare(
++    generaluser_gs
++    URL "https://github.com/mrbumpy409/GeneralUser-GS/raw/refs/heads/main/GeneralUser-GS.sf2"
++    URL_HASH SHA256=9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe
++    DOWNLOAD_NO_EXTRACT TRUE
++)
++
++FetchContent_GetProperties(generaluser_gs)
++if(NOT generaluser_gs_POPULATED)
++    FetchContent_Populate(generaluser_gs)
++endif()
++
++FetchContent_Declare(
++    generaluser_gs_license
++    URL "https://raw.githubusercontent.com/mrbumpy409/GeneralUser-GS/refs/heads/main/documentation/LICENSE.txt"
++    URL_HASH SHA256=7b32efefdf95ce38a043799f0659853ddc00fbaa14d8c50f0aca16b9b8b405be
++    DOWNLOAD_NO_EXTRACT TRUE
++)
++
++FetchContent_GetProperties(generaluser_gs_license)
++if(NOT generaluser_gs_license_POPULATED)
++    FetchContent_Populate(generaluser_gs_license)
++endif()
++
++add_subdirectory(
++    /usr/src/vst3sdk
++    "${CMAKE_BINARY_DIR}/vst3sdk-build"
++    EXCLUDE_FROM_ALL
++)
++
++target_sources(sdk_hosting PRIVATE
++    /usr/src/vst3sdk/public.sdk/source/vst/hosting/module_linux.cpp
++)
++
+ add_subdirectory(src/core)
+ add_subdirectory(src/model)
+ add_subdirectory(src/engine)
+
