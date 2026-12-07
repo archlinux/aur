@@ -1,7 +1,7 @@
 # Maintainer: KafCoppelia <k740677208@gmail.com>
 
 pkgname=pebrel-bin
-pkgver=2.6.3
+pkgver=2.6.6
 pkgrel=1
 pkgdesc='GPU-accelerated terminal emulator with SSH and AI CLI integration (Linux Preview)'
 arch=('x86_64')
@@ -17,7 +17,7 @@ conflicts=('pebrel')
 options=('!strip')
 source=("$url/releases/download/v$pkgver/Pebrel-v$pkgver-linux-x64-preview.deb")
 noextract=("${source[0]##*/}")
-sha256sums=('102798053dbbba2d779210391c5790b802eefbdbb1563e51db6004e195d96d4a')
+sha256sums=('c23e351cb0123efad6f6446ae52d82ca2569c4e028387b07ec5729249e887d01')
 
 package() {
   bsdtar -xOf "${noextract[0]}" data.tar.zst | bsdtar -xf - -C "$pkgdir"
