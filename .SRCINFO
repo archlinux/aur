@@ -1,6 +1,6 @@
 pkgbase = cpp-httplib-compiled
 	pkgdesc = A C++ HTTP/HTTPS server and client library (compiled version)
-	pkgver = 0.69.0
+	pkgver = 0.70.0
 	pkgrel = 1
 	url = https://github.com/yhirose/cpp-httplib
 	arch = x86_64
@@ -14,10 +14,10 @@ pkgbase = cpp-httplib-compiled
 	depends = zlib
 	depends = brotli
 	depends = zstd
-	provides = cpp-httplib=0.69.0
+	provides = cpp-httplib=0.70.0
 	provides = libcpp-httplib.so
 	conflicts = cpp-httplib
-	source = cpp-httplib-compiled-0.69.0.tar.gz::https://github.com/yhirose/cpp-httplib/archive/v0.69.0.tar.gz
-	sha512sums = 88b6e0506910ba7dd7cc92f1fc32146d665cb2e2e81dd6ec045e46dc5145007a8b82921287fc937cb7fd108d6063d9ce5a7254653661935e9e382a5e28371035
+	source = cpp-httplib-compiled-0.70.0.tar.gz::https://github.com/yhirose/cpp-httplib/archive/v0.70.0.tar.gz
+	sha512sums = 37f4ac151ba4a012919b55998894f18ad69569ce107d629b0b0cc5d55f4cf18f6c01c1433ac836c340bf5a19091fd10cbada07d65ce39e6209e56b8ffaf40a69
 
 pkgname = cpp-httplib-compiled
