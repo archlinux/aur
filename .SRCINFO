@@ -1,0 +1,31 @@
+pkgbase = compadre-sycl
+	pkgdesc = Performance portable toolkit for Generalized Moving Least Squares (GMLS) particle discretization and remap, with Python interface (with SYCL)
+	pkgver = 1.7.8
+	pkgrel = 1
+	url = https://github.com/sandialabs/compadre
+	arch = x86_64
+	license = BSD-2-Clause
+	makedepends = cmake
+	makedepends = nanobind
+	makedepends = intel-oneapi-dpcpp-cpp
+	makedepends = procps-ng
+	depends = python
+	depends = python-numpy
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = kokkos-sycl
+	depends = kokkos-kernels-sycl
+	depends = intel-oneapi-compiler-shared-runtime-libs
+	depends = intel-oneapi-compiler-dpcpp-cpp-runtime-libs
+	depends = intel-oneapi-openmp
+	depends = level-zero-loader
+	depends = openmpi
+	depends = nanoflann
+	provides = compadre=1.7.8
+	conflicts = compadre
+	options = !lto
+	source = compadre-1.7.8.tar.gz::https://github.com/sandialabs/compadre/archive/refs/tags/v1.7.8.tar.gz
+	sha256sums = 498b7655ef2c121ad8913d1e24c66fbe460abe41184fa4e7ac0dc3805fc3d7e0
+
+pkgname = compadre-sycl
