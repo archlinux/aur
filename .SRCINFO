@@ -1,6 +1,6 @@
 pkgbase = sonarlint-ls
 	pkgdesc = Language Server for SonarQube for VSCode
-	pkgver = 6.4.0.80007
+	pkgver = 6.5.0.80029
 	pkgrel = 1
 	url = https://github.com/SonarSource/sonarlint-language-server
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = sonarlint-ls
 	makedepends = maven
 	depends = java-runtime>=17
 	conflicts = sonarlint-ls-bin
-	source = https://github.com/SonarSource/sonarlint-language-server/archive/refs/tags/6.4.0.80007.tar.gz
+	source = https://github.com/SonarSource/sonarlint-language-server/archive/refs/tags/6.5.0.80029.tar.gz
 	source = sonarlint-ls
-	sha256sums = 73ce6eee56d31e43e77ec980f659d0d2127d0ba5f5495787e57be5860a1ddd5c
+	sha256sums = 66c0e134e9b3c0819bdcca5a7ecff0eac67fcf88ee0907e102d9f2b5f5b68cd7
 	sha256sums = b951d9b6f1e1f9f70430776d958487b385cc8290c0a48335d938b3128e1a80c4
 
 pkgname = sonarlint-ls
