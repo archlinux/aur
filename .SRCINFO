@@ -1,21 +1,21 @@
 pkgbase = linux-xanmod-lts-linux-bin-x64v2
 	pkgdesc = The Linux kernel and modules with Xanmod patches - Current Stable (LTS) - Prebuilt version - x64v2
-	pkgver = 6.18.66
+	pkgver = 6.18.67
 	pkgrel = 1
 	url = http://www.xanmod.org/
 	arch = x86_64
 	license = GPL-2.0-only
 	makedepends = curl
 	makedepends = libxml2
-	noextract = https://sourceforge.net/projects/xanmod/files/releases/lts/6.18.66-xanmod1/6.18.66-x64v2-xanmod1/linux-image-6.18.66-x64v2-xanmod1_6.18.66-x64v2-xanmod1-0~20261201.g593c3a0_amd64.deb
-	noextract = https://sourceforge.net/projects/xanmod/files/releases/lts/6.18.66-xanmod1/6.18.66-x64v2-xanmod1/linux-headers-6.18.66-x64v2-xanmod1_6.18.66-x64v2-xanmod1-0~20261201.g593c3a0_amd64.deb
+	noextract = https://sourceforge.net/projects/xanmod/files/releases/lts/6.18.67-xanmod1/6.18.67-x64v2-xanmod1/linux-image-6.18.67-x64v2-xanmod1_6.18.67-x64v2-xanmod1-0~20261206.g3eb5ab7_amd64.deb
+	noextract = https://sourceforge.net/projects/xanmod/files/releases/lts/6.18.67-xanmod1/6.18.67-x64v2-xanmod1/linux-headers-6.18.67-x64v2-xanmod1_6.18.67-x64v2-xanmod1-0~20261206.g3eb5ab7_amd64.deb
 	options = !strip
-	source = https://sourceforge.net/projects/xanmod/files/releases/lts/6.18.66-xanmod1/6.18.66-x64v2-xanmod1/linux-image-6.18.66-x64v2-xanmod1_6.18.66-x64v2-xanmod1-0~20261201.g593c3a0_amd64.deb
-	source = https://sourceforge.net/projects/xanmod/files/releases/lts/6.18.66-xanmod1/6.18.66-x64v2-xanmod1/linux-headers-6.18.66-x64v2-xanmod1_6.18.66-x64v2-xanmod1-0~20261201.g593c3a0_amd64.deb
+	source = https://sourceforge.net/projects/xanmod/files/releases/lts/6.18.67-xanmod1/6.18.67-x64v2-xanmod1/linux-image-6.18.67-x64v2-xanmod1_6.18.67-x64v2-xanmod1-0~20261206.g3eb5ab7_amd64.deb
+	source = https://sourceforge.net/projects/xanmod/files/releases/lts/6.18.67-xanmod1/6.18.67-x64v2-xanmod1/linux-headers-6.18.67-x64v2-xanmod1_6.18.67-x64v2-xanmod1-0~20261206.g3eb5ab7_amd64.deb
 	validpgpkeys = ABAF11C65A2970B130ABE3C479BE3E4300411886
 	validpgpkeys = 647F28654894E3BD457199BE38DBBDC86092693E
-	sha256sums = 599bfe59122d64062c77abcab2d8f1c0f91d557e0e2b26515b7a198a37922dd8
-	sha256sums = 2fa042bd902fac5ca3bd227f27889c1280f99a66a273de7bd114076e99c395a9
+	sha256sums = 93ef182e2eb85038ff66f062f32eb93bc77f09a6939f3866fc2851107fd0bdf4
+	sha256sums = 78041286ccd6e98bdab95e8657b6b0b446380b29cffc45f9a5db7c3bd113db8a
 
 pkgname = linux-xanmod-lts-linux-bin-x64v2
 
