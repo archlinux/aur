@@ -5,18 +5,20 @@ pkgdesc='Provides the Distributed Systems Annex (DSA) to build distributed appli
 
 epoch=1
 pkgver=26.2
-pkgrel=1
+pkgrel=2
 
 arch=(x86_64 aarch64)
 url='https://github.com/AdaCore/PolyORB'
-license=(GPL-3.0 custom)
+license=('GPL-3.0-or-later WITH GCC-exception-3.1')
+options=(!lto)
 
 depends=(gcc-ada
          xmlada
          gnatcoll-core
          openssl)
 
-makedepends=(gprbuild
+makedepends=(git
+             gprbuild
              autoconf
              automake
              python-sphinx
