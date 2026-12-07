@@ -1,6 +1,6 @@
 # Maintainer: John-Michael Mulesa <jmulesa@gmail.com>
 pkgname=balun
-pkgver=0.2.4
+pkgver=0.2.5
 pkgrel=1
 pkgdesc="A lightweight cross-platform HDHomeRun live TV viewer"
 arch=('x86_64')
@@ -28,7 +28,7 @@ makedepends=(
 # The upstream package compliance validator run in check() needs perl.
 checkdepends=('perl')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('00b7e942dc9b06eb74d0d6987896ee9727372b9cb7e162cc0c98e360e300ffa7')
+sha256sums=('fe9fa8aee352b7dbcf65ceaf55833d3649c46afae4f80e07904fb838eed9c4eb')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
