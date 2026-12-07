@@ -1,6 +1,6 @@
 # Maintainer: Sandeep Puri <381394+lexlapax@users.noreply.github.com>
 pkgname=rweb-bin
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Web client for Rex terminal sessions, reached through Tailscale Serve or SSH"
 arch=('x86_64')
@@ -14,7 +14,7 @@ optdepends=('tailscale: to reach it with rweb tailscale'
 options=('!strip' '!debug')
 source=("https://github.com/lexlapax/rweb/releases/download/v${pkgver}/rweb-${pkgver}-linux-x86_64.tar.gz"
         "rweb.service")
-sha256sums=('a692d4e347330784392411fb83142929c39c078dad96a6a1f3effa1fa868bb4f'
+sha256sums=('c37be9766a8c5dbadaa55a0540b028536a8a26406c3883db6386521dcdc69d6b'
             'c3e1e5c05d6a55ad92a5fa597acafadb24de298a2bbf748f5a1a9875e5bbedf7')
 
 package() {
