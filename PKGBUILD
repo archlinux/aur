@@ -1,7 +1,7 @@
 # Maintainer: Rod Kay     <rodakay5 at gmail.com>
 
 pkgname=parse_args
-pkgver=0.9.0
+pkgver=0.9.1
 pkgrel=1
 pkgdesc="An Ada 2012 package that provides simple command-line argument parsing."
 
@@ -9,25 +9,37 @@ arch=(i686 x86_64)
 url=https://github.com/jhumphry/parse_args
 license=(ISC)
 
-makedepends=(gcc-ada)
+makedepends=(gprbuild)
 
-source=(https://github.com/jhumphry/parse_args/archive/refs/heads/master.zip
-        parse_args.gpr.patch)
+_commit=8b2e575ef44bad0050e2f954a5b847b5b49fdb09   # Upstream has not tagged 0.9.1; this is the commit that bumped the version.
 
-sha256sums=(7177d01d2ad43534b7d78d1b3c7def69bfd625d17637a84fdefe06d52e54545c
-            c9fb6cbcf1547b9c5af59e04e1f6a63a36292ec2340a9028cd04d1d3419669af)
+source=($pkgname-$pkgver.tar.gz::$url/archive/$_commit.tar.gz)
+
+sha256sums=('2d7b3cb53a07e183e509ea709e13d27793a319d5b30a6e4c1e187b9e0317426f')
 
 prepare()
 {
-  cd $srcdir/parse_args-master
+  cd $srcdir/parse_args-$_commit
 
-  patch -Np0 -i ../parse_args.gpr.patch
+  # Upstream's 'parse_args.gpr' expects the config project that Alire generates at build time.
+  # Provide an equivalent so that the project can be built without Alire.
+  #
+  mkdir -p config
+
+  cat > config/parse_args_config.gpr <<EOF
+abstract project Parse_Args_Config is
+   Crate_Version         := "$pkgver";
+   Crate_Name            := "parse_args";
+   Build_Profile         := "release";
+   Ada_Compiler_Switches := ("-O3", "-gnatn");
+end Parse_Args_Config;
+EOF
 }
 
 
 build() 
 {
-  cd $srcdir/parse_args-master
+  cd $srcdir/parse_args-$_commit
 
   gprbuild -P parse_args.gpr
 }
@@ -35,7 +47,7 @@ build()
 
 package() 
 {
-  cd $srcdir/parse_args-master
+  cd $srcdir/parse_args-$_commit
 
   gprinstall --prefix="$pkgdir/usr"   \
              --create-missing-dirs    \
