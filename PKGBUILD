@@ -1,6 +1,6 @@
 # Maintainer: Nick <evilnick002 at gmail dot com>
 pkgname=ron-mod-manager-bin
-pkgver=0.7.0
+pkgver=0.8.1
 pkgrel=1
 pkgdesc="A mod manager for Ready or Not"
 arch=('x86_64')
@@ -23,7 +23,7 @@ source=(
     "$pkgname-$pkgver.deb::https://github.com/EvilNick2/ron-mod-manager/releases/download/v$pkgver/RoN.Mod.Manager_${pkgver}_amd64.deb"
     "LICENSE::https://raw.githubusercontent.com/EvilNick2/ron-mod-manager/main/LICENSE"
 )
-sha256sums=('1a806f528a970644cdccdd58de8d1a69df7b831ce7a6cd800dde6392463b45e9' 'SKIP')
+sha256sums=('2a6d3bf5d3159de870a6f334ebc69fd21c1071a6e01097b83b48676be85fce38' 'SKIP')
 
 prepare() {
     cd "$srcdir"
