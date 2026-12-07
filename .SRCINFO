@@ -1,7 +1,7 @@
 pkgbase = lbdb
 	pkgdesc = The little brother's database for the mutt mail reader
-	pkgver = 0.57
-	pkgrel = 2
+	pkgver = 0.58
+	pkgrel = 1
 	url = http://www.spinnaker.de/lbdb/
 	arch = i686
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = lbdb
 	optdepends = netkit-bsd-finger: finger module
 	backup = etc/lbdb.rc
 	backup = etc/lbdb_ldap.rc
-	source = https://github.com/RolandRosenfeld/lbdb/archive/refs/tags/v0.57.tar.gz
-	sha256sums = 212fe2e40df5ed3e5496bc5e821e4b0683a6c9523b8885e7e87b634bcf923a88
+	source = https://github.com/RolandRosenfeld/lbdb/archive/refs/tags/v0.58.tar.gz
+	sha256sums = cdcdb9790c6a97a688d54c070857f8966c9ed0c904f45803c78a60c85d8b2150
 
 pkgname = lbdb

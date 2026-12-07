@@ -2,8 +2,8 @@
 # Contributor: Andreas Wagner <Andreas dot Wagner at em dot uni-frankfurt dot de>
 
 pkgname=lbdb
-pkgver=0.57
-pkgrel=2
+pkgver=0.58
+pkgrel=1
 pkgdesc="The little brother's database for the mutt mail reader"
 arch=('i686' 'x86_64')
 url="http://www.spinnaker.de/lbdb/"
@@ -16,7 +16,7 @@ optdepends=(
 )
 backup=('etc/lbdb.rc' 'etc/lbdb_ldap.rc')
 source=(https://github.com/RolandRosenfeld/lbdb/archive/refs/tags/v${pkgver}.tar.gz)
-sha256sums=('212fe2e40df5ed3e5496bc5e821e4b0683a6c9523b8885e7e87b634bcf923a88')
+sha256sums=('cdcdb9790c6a97a688d54c070857f8966c9ed0c904f45803c78a60c85d8b2150')
 
 build() {
   cd $srcdir/$pkgname-$pkgver
