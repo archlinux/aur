@@ -1,0 +1,18 @@
+pkgbase = flask-unsign-wordlist
+	pkgdesc = Standalone wordlist-only component for flask-unsign
+	pkgver = 2024.01
+	pkgrel = 1
+	url = https://github.com/Paradoxis/Flask-Unsign-Wordlist
+	arch = any
+	license = MIT
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	provides = python-flask-unsign-wordlist
+	source = git+https://github.com/Paradoxis/Flask-Unsign-Wordlist.git#tag=v2024.01
+	sha512sums = 52eb274b842bd3bee471e92f2298d7b06ff900333d9a019c3dabee1865cbe1951eb5d49f256e793720d07b925bb0d77b8bc1e57b3f983dc4595a8ffd44a4c91b
+
+pkgname = flask-unsign-wordlist
