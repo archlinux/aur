@@ -1,6 +1,6 @@
 # Maintainer: sumerjakhar78 (AUR), sumerchoudhary78 (GitHub)
 pkgname=hyprlume
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=1
 pkgdesc='Pure-Rust Wayland desktop environment built with GPUI and hyprlume-comp (niri fork)'
 arch=('x86_64' 'aarch64')
@@ -26,6 +26,8 @@ depends=(
   'pipewire'
   'wireplumber'
   'xdg-utils'
+  'inter-font'
+  'ttf-jetbrains-mono'
 )
 makedepends=('cargo' 'git' 'pkgconf' 'clang' 'glib2-devel')
 optdepends=(
@@ -44,8 +46,6 @@ optdepends=(
   'bluez: native Bluetooth connectivity service'
   'upower: system battery status'
   'power-profiles-daemon: power profile selection'
-  'inter-font: shell sans-serif font'
-  'ttf-jetbrains-mono: shell monospace font'
 )
 # GCC LTO objects in native Cargo build dependencies cannot be linked by
 # rust-lld. Cargo's own thin LTO remains enabled in the release profile.

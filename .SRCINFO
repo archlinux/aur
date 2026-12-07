@@ -1,6 +1,6 @@
 pkgbase = hyprlume
 	pkgdesc = Pure-Rust Wayland desktop environment built with GPUI and hyprlume-comp (niri fork)
-	pkgver = 2.0.0
+	pkgver = 2.0.1
 	pkgrel = 1
 	url = https://github.com/sumerchoudhary78/hyprlume
 	arch = x86_64
@@ -33,6 +33,8 @@ pkgbase = hyprlume
 	depends = pipewire
 	depends = wireplumber
 	depends = xdg-utils
+	depends = inter-font
+	depends = ttf-jetbrains-mono
 	optdepends = swaylock: Wayland session locking with PAM
 	optdepends = swayidle: opt-in Wayland idle policy and logind sleep hooks
 	optdepends = xdg-desktop-portal-gtk: file dialogs and desktop portals
@@ -48,11 +50,9 @@ pkgbase = hyprlume
 	optdepends = bluez: native Bluetooth connectivity service
 	optdepends = upower: system battery status
 	optdepends = power-profiles-daemon: power profile selection
-	optdepends = inter-font: shell sans-serif font
-	optdepends = ttf-jetbrains-mono: shell monospace font
 	options = !lto
-	source = git+https://github.com/sumerchoudhary78/hyprlume.git#tag=v2.0.0
-	source = git+https://github.com/sumerchoudhary78/hyprlume-comp.git#tag=v2.0.0
+	source = git+https://github.com/sumerchoudhary78/hyprlume.git#tag=v2.0.1
+	source = git+https://github.com/sumerchoudhary78/hyprlume-comp.git#tag=v2.0.1
 	sha256sums = SKIP
 	sha256sums = SKIP
 
