@@ -4,7 +4,7 @@
 # from beta tags (X.YbN). The release workflow picks this package when the
 # tag ends with bN and uploads it here instead of zapret-zen-bin.
 pkgname=zapret-zen-beta-bin
-pkgver=3.0b1
+pkgver=3.1b1
 pkgrel=1
 pkgdesc="Desktop manager for zapret2/nfqws2 DPI bypass strategies, Telegram WS proxy and runtime updates (prebuilt bundle, beta channel)"
 arch=('x86_64')
@@ -36,12 +36,12 @@ install="$pkgname.install"
 # Тег релиза может быть как `3.0`, так и `v3.0`: pkgver всегда без `v`,
 # а `_tag` хранит точное имя тега. Job publish-aur обновляет обе переменные
 # и подставляет sha256sums из SHA256SUMS.txt релиза.
-_tag="${_tag:-v$pkgver}"
+_tag=v3.1-b1
 _bundle="zapret-zen-$pkgver-linux-$CARCH"
 _aursrc="$url/releases/download/$_tag/zapret-zen-v$pkgver-linux-$CARCH.tar.gz"
 
 source=("$pkgname-$pkgver.tar.gz::$_aursrc")
-sha256sums=('SKIP')
+sha256sums=('0b43316c92b2cd93eee0ddd4516762d639549d718ed4064f10597e3f5ebb8f77')
 
 package() {
   cd "$srcdir"
@@ -61,11 +61,18 @@ package() {
   # Обёртка повторяет раскладку .deb: бинарник запускается из /usr/lib,
   # поэтому sys.executable указывает на каталог с runtime/ и lib/.
   install -d "$pkgdir/usr/bin"
-  cat > "$pkgdir/usr/bin/zapret-zen" <<'EOF'
+  cat > "$pkgdir/usr/bin/zapret-zen" <<EOF
 #!/bin/sh
-exec /usr/lib/zapret-zen/zapret-zen "$@"
+export ZAPRET_ZEN_AUR_INSTALL=1
+export ZAPRET_ZEN_AUR_PACKAGE="$pkgname"
+exec /usr/lib/zapret-zen/zapret-zen "\$@"
 EOF
   chmod 0755 "$pkgdir/usr/bin/zapret-zen"
+
+  # Explicit AUR marker: the built-in updater must not replace package files.
+  install -d "$pkgdir/usr/share/zapret-zen"
+  printf 'pkgname=%s\nversion=%s\n' "$pkgname" "$pkgver" \
+    > "$pkgdir/usr/share/zapret-zen/.aur-install"
 
   install -Dm755 "$_bundle/libexec/zapret-zen-privileged" \
     "$pkgdir/usr/libexec/zapret-zen/zapret-zen-privileged"
