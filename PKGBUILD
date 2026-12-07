@@ -4,7 +4,7 @@ pkgbase=gpr
 pkgdesc='Parser for Ada GPR project files.'
 pkgname=(gpr gpr2tools)
 pkgver=27.0w
-pkgrel=1
+pkgrel=2
 
 _srcname=gpr2-27.0w-20260324-164D3-src
 
@@ -13,17 +13,12 @@ arch=(i686 x86_64)
 license=(GPL-3.0-or-later 'Apache-2.0 WITH LLVM-exception')
 
 
-depends=(gnatcoll-iconv
+depends=(gnatcoll-core
          gnatcoll-gmp
-         langkit
-         python
-         which
-         python-funcy
-         python-mako
-         python-docutils)
+         gnatcoll-iconv
+         xmlada)
 
 makedepends=(gprbuild
-             python-e3-core
              python-sphinx
              python-sphinx_rtd_theme
              texlive-binextra
@@ -70,7 +65,7 @@ package_gpr()
 {
     pkgdesc='Ada GPR project file parser library.'
     license=('Apache-2.0 WITH LLVM-exception')
-    depends=(gnatcoll-iconv gnatcoll-gmp langkit)
+    depends=(gnatcoll-core gnatcoll-gmp gnatcoll-iconv xmlada)
 
     cd "$srcdir/$_srcname"
 
@@ -102,7 +97,7 @@ package_gpr2tools()
 {
     pkgdesc='Ada GPR project file parser tools.'
     license=(GPL-3.0-or-later)
-    depends=(gpr python python-funcy python-mako python-docutils which)
+    depends=(gpr)
 
     cd "$srcdir/$_srcname"
 
