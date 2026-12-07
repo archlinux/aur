@@ -1,6 +1,6 @@
 pkgbase = plasma-keyboard-full-git
 	pkgdesc = KDE Plasma virtual keyboard with full desktop layouts
-	pkgver = 6.8.80.r570.g1fc5933
+	pkgver = 6.8.80.r572.g16222d0
 	pkgrel = 1
 	url = https://github.com/tguruslan/plasma-keyboard-full
 	arch = x86_64

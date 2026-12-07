@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 pkgname=plasma-keyboard-full-git
-pkgver=6.8.80.r570.g1fc5933
+pkgver=6.8.80.r572.g16222d0
 pkgrel=1
 pkgdesc="KDE Plasma virtual keyboard with full desktop layouts"
 arch=('x86_64' 'aarch64')
