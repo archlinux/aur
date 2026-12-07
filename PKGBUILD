@@ -3,7 +3,7 @@
 pkgname=gnatdoc
 pkgdesc='GNAT documentation generation tool.'
 pkgver=27.0w
-pkgrel=1
+pkgrel=2
 
 url=https://github.com/AdaCore/gnatdoc
 arch=(i686 x86_64)
@@ -17,7 +17,7 @@ makedepends=(gprbuild
              texlive-fontsrecommended
              texlive-latexextra)
 
-options=(!strip)
+options=(!strip !lto)   # !lto: the installed object files are linked by ada_language_server.
 
 source=(https://github.com/charlie5/archlinux-gnatstudio-support/raw/refs/heads/main/gnatstudio-sources-2026/gnatdoc4-src.tar.gz)
 sha256sums=(d9f0adc837e3d0392d7cff05a9b58482abd6ff46d59025580315fbb2bc5c74ab)
@@ -31,8 +31,13 @@ build()
 
     export LIBRARY_TYPE=relocatable
 
-    gprbuild -j0 -p -P gnat/libgnatdoc.gpr
-    gprbuild -j0 -p -P gnat/gnatdoc.gpr
+    # The project files set no optimisation level, so pass makepkg's flags (which include '-O2').
+    #
+    local _ada_flags="${CFLAGS//-Wformat}"
+    _ada_flags="${_ada_flags//-Werror=format-security}"
+
+    gprbuild -j0 -p -P gnat/libgnatdoc.gpr -cargs $_ada_flags -largs $LDFLAGS -gargs
+    gprbuild -j0 -p -P gnat/gnatdoc.gpr    -cargs $_ada_flags -largs $LDFLAGS -gargs
 
     ## Build the documentation.
     #

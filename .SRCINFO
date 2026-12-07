@@ -1,7 +1,7 @@
 pkgbase = gnatdoc
 	pkgdesc = GNAT documentation generation tool.
 	pkgver = 27.0w
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/AdaCore/gnatdoc
 	arch = i686
 	arch = x86_64
@@ -18,6 +18,7 @@ pkgbase = gnatdoc
 	depends = markdown
 	depends = libadalang
 	options = !strip
+	options = !lto
 	source = https://github.com/charlie5/archlinux-gnatstudio-support/raw/refs/heads/main/gnatstudio-sources-2026/gnatdoc4-src.tar.gz
 	sha256sums = d9f0adc837e3d0392d7cff05a9b58482abd6ff46d59025580315fbb2bc5c74ab
 
