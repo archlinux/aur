@@ -1,10 +1,11 @@
 pkgbase = gost-rdp
 	pkgdesc = FreeRDP 3.34.1 with GOST TLS and RD Gateway smart card auth
-	pkgver = 0.3.1
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/danya02/gost-rdp
 	arch = x86_64
 	license = Apache-2.0
+	makedepends = cargo
 	makedepends = cmake
 	makedepends = git
 	makedepends = ninja
@@ -53,12 +54,14 @@ pkgbase = gost-rdp
 	depends = wayland
 	depends = zlib
 	optdepends = libsecret: read the RDP password from KWallet/gnome-keyring (secret-tool)
+	optdepends = pinentry: PIN dialog for a Rutoken S when started without a terminal
+	optdepends = ifd-rutokens: Rutoken S driver, to use the key on the token
 	options = !lto
-	source = https://github.com/danya02/gost-rdp/releases/download/v0.3.1/gost-rdp-0.3.1.tar.gz
+	source = https://github.com/danya02/gost-rdp/releases/download/v0.4.0/gost-rdp-0.4.0.tar.gz
 	source = freerdp::git+https://github.com/FreeRDP/FreeRDP.git#tag=3.34.1
 	source = gost-engine::git+https://github.com/gost-engine/engine.git#commit=af2b7e69e855572202420ffc36bae06ccd70796b
 	source = libprov::git+https://github.com/provider-corner/libprov.git#commit=d5d381f71c90fe0c91f861784b715b189554f1f2
-	sha256sums = 3dcf94d9502774c4af8b36611e62d0b76a0d63db6a9936158d9271a301d442a9
+	sha256sums = f89511425dc0e74c9c6d24a3e3c847e9e100d40ece45a1b49cd71fc614831420
 	sha256sums = baacfe9ca56d4354e4c9421b7bfe9ec9210588676b9a52f2ca9ba45740bd530c
 	sha256sums = 1ebb4522a72190d611cfdae13255e4ac48efbc1a935e17efa6c5513e7f7cddf9
 	sha256sums = 8a76442a96a14c63dca8b3dbf7557ddda6a715559a88bfc1e8a8830cc5ffb791

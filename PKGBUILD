@@ -1,9 +1,10 @@
 # Maintainer: Danya Generalov <danya@danya02.ru>
 # FreeRDP with GOST TLS and RD Gateway smart card authentication.
-# Installs into /opt/gost-rdp next to the system freerdp; launcher /usr/bin/gost-rdp.
+# Installs into /opt/gost-rdp next to the system freerdp; launcher /usr/bin/gost-rdp (Rust, in
+# launcher/), which also reads keys straight off a Rutoken S.
 
 pkgname=gost-rdp
-pkgver=0.3.1
+pkgver=0.4.0
 pkgrel=1
 _freerdpver=3.34.1
 _gostcommit=af2b7e69e855572202420ffc36bae06ccd70796b  # gost-engine v3.0.5-2
@@ -48,7 +49,7 @@ depends=(
   libxrandr
   libxrender
   libxtst
-  openssl    # only the command line tool, for the setup scripts
+  openssl    # only the command line tool: openssl rehash, and printing certificates on PFX import
   openssl-3  # gost-engine needs the ENGINE API, which OpenSSL 4 removed
   libcrypto.so
   libssl.so
@@ -60,12 +61,17 @@ depends=(
   zlib
 )
 makedepends=(
+  cargo
   cmake
   git
   ninja
   xorgproto
 )
-optdepends=('libsecret: read the RDP password from KWallet/gnome-keyring (secret-tool)')
+optdepends=(
+  'libsecret: read the RDP password from KWallet/gnome-keyring (secret-tool)'
+  'pinentry: PIN dialog for a Rutoken S when started without a terminal'
+  'ifd-rutokens: Rutoken S driver, to use the key on the token'
+)
 options=(!lto)
 source=(
   "$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz"
@@ -73,7 +79,8 @@ source=(
   "gost-engine::git+https://github.com/gost-engine/engine.git#commit=$_gostcommit"
   "libprov::git+https://github.com/provider-corner/libprov.git#commit=$_libprovcommit"
 )
-sha256sums=('3dcf94d9502774c4af8b36611e62d0b76a0d63db6a9936158d9271a301d442a9'
+_launcher="$pkgname-$pkgver/launcher"
+sha256sums=('f89511425dc0e74c9c6d24a3e3c847e9e100d40ece45a1b49cd71fc614831420'
             'baacfe9ca56d4354e4c9421b7bfe9ec9210588676b9a52f2ca9ba45740bd530c'
             '1ebb4522a72190d611cfdae13255e4ac48efbc1a935e17efa6c5513e7f7cddf9'
             '8a76442a96a14c63dca8b3dbf7557ddda6a715559a88bfc1e8a8830cc5ffb791')
@@ -85,6 +92,8 @@ prepare() {
 
   patch -d freerdp -Np1 -i "$srcdir/$pkgname-$pkgver/freerdp-$_freerdpver-gost-gateway.patch"
   patch -d freerdp -Np1 -i "$srcdir/$pkgname-$pkgver/freerdp-$_freerdpver-sdl-events.patch"
+
+  cargo fetch --locked --manifest-path "$_launcher/Cargo.toml" --target "$(rustc -vV | sed -n 's/^host: //p')"
 }
 
 build() {
@@ -156,6 +165,14 @@ build() {
   )
   cmake "${cmake_options[@]}"
   cmake --build build-freerdp
+
+  CARGO_TARGET_DIR="$srcdir/launcher-target" \
+    cargo build --frozen --release --manifest-path "$_launcher/Cargo.toml"
+}
+
+check() {
+  CARGO_TARGET_DIR="$srcdir/launcher-target" \
+    cargo test --frozen --release --manifest-path "$_launcher/Cargo.toml"
 }
 
 package() {
@@ -165,9 +182,8 @@ package() {
 
   install -Dm755 build-gost/bin/gost.so build-gost/bin/gostprov.so -t "$pkgdir/opt/gost-rdp/lib/gost/"
   install -Dm755 gost-pfx2pem -t "$pkgdir/opt/gost-rdp/bin/"
+  install -Dm755 launcher-target/release/gost-rdp -t "$pkgdir/usr/bin/"
   cd "$pkgname-$pkgver"
   install -Dm644 openssl-gost.cnf openssl-gostprov.cnf -t "$pkgdir/opt/gost-rdp/etc/"
-  install -Dm644 config.example -t "$pkgdir/opt/gost-rdp/share/"
-
-  install -Dm755 gost-rdp gost-rdp-import-pfx gost-rdp-setup -t "$pkgdir/usr/bin/"
+  install -Dm755 gost-rdp-import-pfx -t "$pkgdir/usr/bin/"
 }
