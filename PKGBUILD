@@ -2,7 +2,7 @@
 _pkgauthor=FrogSnot
 _pkgname=Sunder
 pkgname=sunder-bin
-pkgver=1.4.15
+pkgver=1.4.16
 pkgrel=1
 pkgdesc="A desktop YouTube music client that doesn't spy on you (prebuilt binary)"
 arch=('x86_64')
@@ -20,7 +20,7 @@ conflicts=('sunder')
 source=("LICENSE-$pkgver::https://raw.githubusercontent.com/${_pkgauthor}/${_pkgname}/v${pkgver}/LICENSE"
         "README-$pkgver.md::https://raw.githubusercontent.com/${_pkgauthor}/${_pkgname}/v${pkgver}/README.md"
         "${_pkgname}_${pkgver}_amd64.deb::${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb")
-sha256sums=('0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0' 'c8afa5e884d14d23cd60e70f1ac083707d23f2c6b649ec4dd517b7bd0a13f94c' '4864a1b0f32c4125ae076eb16c4d330341a90de32769f63fb172bd51e14c9e17')
+sha256sums=('0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0' 'f7eb60c2e12e36f1d776a6ce3916ca637ce96173b29a1bfb93e60929d873103e' '225b254e8ba51449b24aacf0da31ba65fbc1c4e4c1c96b96a3563012cfdd3169')
 
 package() {
     cd "$srcdir"
