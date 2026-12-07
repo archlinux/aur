@@ -11,7 +11,7 @@ epoch=1
 
 arch=(x86_64 aarch64)
 url='https://github.com/AdaCore/gprbuild'
-license=(GPL-3.0 custom)
+license=(GPL-3.0-or-later 'GPL-3.0-or-later WITH GCC-exception-3.1')
 
 makedepends=(gcc-ada)
 provides=(gprbuild)
