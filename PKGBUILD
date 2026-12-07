@@ -1,7 +1,7 @@
 # Maintainer: illusory <becomeillusory@gmail.com>
 # 自用维护：仅信任官方 GitHub release 资产，sha256 锁定官方 SHA256SUMS.txt。
 pkgname=figcraft-private-bin
-pkgver=0.19.0
+pkgver=0.20.0
 pkgrel=4
 pkgdesc='自用维护：开源 clean-room 版 Figma 替代（界面设计），上游 storytold/figcraft'
 arch=('x86_64')
@@ -24,7 +24,7 @@ optdepends=('alsa-lib: sound support'
             'xdg-desktop-portal: native desktop integration and file dialogs'
             'cups: printing support')
 source=("https://github.com/storytold/figcraft/releases/download/v${pkgver}/figcraft-${pkgver}-linux-x86_64.pkg.tar.zst")
-sha256sums=('4424c2862834e1904fa8ac8212e11d881a1d57d0b8551b14b4cd0cde8973e695')
+sha256sums=('eef42166e21bdae90852dec9b3dc4337e05853d5962c71040f43b29cda98d02b')
 
 package() {
   bsdtar -xf "$srcdir/figcraft-$pkgver-linux-x86_64.pkg.tar.zst" \
