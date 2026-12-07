@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=forgetools-bin
 _pkgname=ForgeTools
-pkgver=1.2.2
+pkgver=1.2.4
 pkgrel=1
 pkgdesc="Offline developer utilities in one desktop app. Format, decode, convert and generate without anything you paste leaving your machine."
 arch=('x86_64')
@@ -20,8 +20,8 @@ source=(
 	"${pkgname%-bin}-${pkgver}-x86_64.deb::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-amd64.deb"
 	"LICENSE-${pkgver}::https://raw.githubusercontent.com/tengfone/forgetools/v${pkgver}/LICENSE"
 )
-sha256sums=('77350008885c28d6736858a906bbdfcf8651fb63d80aa34bbdffd11e784df3ee'
-            '0dc10cba97dc9bc07084efac452895efbdd0b469dc4a384e9c10fedc1691617b')
+sha256sums=('9a7acfb525864c7128ea20b4a63ad80be68331eff6cce91b06d31e658afe16fa'
+			'0dc10cba97dc9bc07084efac452895efbdd0b469dc4a384e9c10fedc1691617b')
 _install_icons() {
 	local _src="${1:-${srcdir}}" _name="${pkgname%-bin}" _icon _ext _size _dest
 	while IFS= read -r -d '' _icon; do
