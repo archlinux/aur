@@ -2,8 +2,8 @@
 
 pkgname=viewmailattachments
 # _rev manually incremented, based on https://github.com/akkana/scripts/commits/master/viewmailattachments.py
-_rev=14
-_git_SHA=e9608e8d96417c8e163d3a688edbf47899c211fd
+_rev=15
+_git_SHA=475e4d1bc3c3c77f6d9620aebd60ccc5da505886
 pkgver=r${_rev}.$(grep -o '^.\{7\}' <<<${_git_SHA})
 pkgrel=1
 pkgdesc='Show HTML messages in an external browser, including embedded images'
@@ -11,10 +11,11 @@ url='https://github.com/akkana/scripts'
 arch=('any')
 license=('GPL-2.0-or-later')
 depends=('python')
+optdepends=('libreoffice: convert LibreOffice files')
 
 source=(${pkgname}.py-${pkgver}::"https://raw.githubusercontent.com/akkana/scripts/${_git_SHA}/${pkgname}.py"
         ${pkgname}_no_private_tab_firefox.r11.patch)
-sha256sums=('6982ffb45da1ae69a6bdea73078b94af9702f4fc7950d33bcf193fceb6287132'
+sha256sums=('e3c359d207f1b8076aced9820d93341836e5e34611317e6d21d223236c5412af'
             'a9b9be2d477e94d6592d2a5245adc1353a44713dd394474e2965478d817f8155')
 
 prepare() {
