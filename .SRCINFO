@@ -1,6 +1,6 @@
 pkgbase = termlens
 	pkgdesc = End-to-end testing for CLI and TUI apps with real PTYs and screen snapshots
-	pkgver = 0.11.11
+	pkgver = 0.11.12
 	pkgrel = 1
 	url = https://github.com/vyncint/termlens
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = termlens
 	depends = glibc
 	depends = libgcc
 	options = !lto
-	source = termlens-0.11.11.tar.gz::https://github.com/vyncint/termlens/archive/refs/tags/v0.11.11.tar.gz
-	sha256sums = c4939f26f12964b0630f76fec8141ef63b00a19f8b2674a1c117e78a4bd8bcb6
+	source = termlens-0.11.12.tar.gz::https://github.com/vyncint/termlens/archive/refs/tags/v0.11.12.tar.gz
+	sha256sums = 63f58fb2b07ba51eff4dccb370a76cf4d7d00e471b97d4bec0a99426d5951946
 
 pkgname = termlens
