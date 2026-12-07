@@ -1,6 +1,6 @@
 pkgbase = fuc
 	pkgdesc = Modern, performance focused unix commands
-	pkgver = 3.1.1
+	pkgver = 3.2.1
 	pkgrel = 1
 	url = https://github.com/SUPERCILEX/fuc
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = fuc
 	makedepends = rust
 	depends = glibc
 	depends = libgcc
-	source = fuc-3.1.1.tar.gz::https://github.com/SUPERCILEX/fuc/archive/refs/tags/3.1.1.tar.gz
-	sha256sums = a26265c85d1f13fec555606a8aaa5b978d84e637de2b3cf321dd85c843339f93
+	source = fuc-3.2.1.tar.gz::https://github.com/SUPERCILEX/fuc/archive/refs/tags/3.2.1.tar.gz
+	sha256sums = c9ee5227aa7344fae0444ff8d1da0c6f74240fea7226796dffc2438cc581aed3
 
 pkgname = fuc

@@ -2,7 +2,7 @@
 # Contributor: Antoine Lubineau <antoine@lubignon.info>
 
 pkgname=fuc
-pkgver=3.1.1
+pkgver=3.2.1
 pkgrel=1
 pkgdesc="Modern, performance focused unix commands"
 arch=('x86_64')
@@ -17,7 +17,7 @@ makedepends=(
 	'rust'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/SUPERCILEX/fuc/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('a26265c85d1f13fec555606a8aaa5b978d84e637de2b3cf321dd85c843339f93')
+sha256sums=('c9ee5227aa7344fae0444ff8d1da0c6f74240fea7226796dffc2438cc581aed3')
 
 _commands=('cpz' 'rmz')
 
