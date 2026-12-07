@@ -1,15 +1,16 @@
 # Maintainer: Rikka <ayasa0520@gmail.com>
 _pkgname=waydroid-helper
 pkgname=${_pkgname}-git
-pkgver=r292.ab39bfd
-pkgrel=1
+pkgver=r317.bb1d16c
+pkgrel=2
 pkgdesc="GUI for Waydroid configuration, extensions, embedded windows and gamepad mapping"
-arch=('any')
+# Casilda and libmanette are built as native shared libraries for the target architecture.
+arch=('x86_64' 'aarch64')
 _upstream=https://github.com/waydroid-helper
 url="$_upstream/$_pkgname"
 license=('GPL-3.0-or-later' 'LGPL-2.1-only' 'LGPL-2.1-or-later' 'Apache-2.0' 'Zlib' 'LicenseRef-Valve-Controller-Artwork')
 depends=(
-  'android-tools' 'fakeroot' 'waydroid'
+  'android-tools' 'fakeroot' 'polkit' 'unzip' 'waydroid'
   'python' 'python-aiofiles' 'python-cairo' 'python-dbus' 'python-gobject>=3.50.0'
   'python-httpx' 'python-pywayland' 'python-yaml'
   'gtk4>=1:4.24' 'libadwaita' 'librsvg' 'libshumate' 'vte4'
