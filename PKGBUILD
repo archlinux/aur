@@ -1,6 +1,6 @@
 # Maintainer: Hiroyuki Ikegami
 pkgname=fcitx5-dll-git
-pkgver=r35.dd8cea4
+pkgver=2.1.0.r0.g1221216
 pkgrel=1
 pkgdesc="SKK-style input method for Fcitx5 that ranks candidates by context"
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ options=('!lto')
 
 pkgver() {
   cd fcitx5-dll
-  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+  git describe --long --tags --abbrev=7 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 prepare() {

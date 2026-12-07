@@ -1,6 +1,6 @@
 pkgbase = fcitx5-dll-git
 	pkgdesc = SKK-style input method for Fcitx5 that ranks candidates by context
-	pkgver = r35.dd8cea4
+	pkgver = 2.1.0.r0.g1221216
 	pkgrel = 1
 	url = https://github.com/ikegam/fcitx5-dll
 	arch = x86_64
