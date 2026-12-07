@@ -10,7 +10,7 @@
 pkgname=langkit
 pkgdesc='Compiler for syntactic and semantic language analysis libraries'
 pkgver=27.0w
-pkgrel=3
+pkgrel=4
 epoch=1
 
 url='https://github.com/AdaCore/langkit'
@@ -154,11 +154,28 @@ package()
         --ignore-installed   \
         .
 
+    # pip records the build directory in 'direct_url.json'. It only matters for packages installed from a URL, so
+    # remove it, and its entry in RECORD.
+    #
+    rm "$pkgdir$python_site"/langkit-*.dist-info/direct_url.json
+    sed -i '/direct_url\.json/d' "$pkgdir$python_site"/langkit-*.dist-info/RECORD
+
     # Recompile the bytecode, without '$pkgdir' in the source paths.
     #
     python -m compileall -q -f -s "$pkgdir" -p / "$pkgdir$python_site/langkit"
     
     
+    ## Remove the build directory from installed files.
+    #
+    # - The project file keeps the generated project's 'primary_source_dirs' variable, which is unused once
+    #   installed.
+    # - The GDB helper script adds the source tree to Python's path, to import 'langkit.gdb'. It is installed in
+    #   site-packages, so add that instead, as libadalang's script does.
+    #
+    sed -i '/^ *primary_source_dirs *:=/d' "$pkgdir/usr/share/gpr/liblktlang.gpr"
+    sed -i "s|$srcdir/$_langkit_src|$python_site|" "$pkgdir/usr/share/liblktlang/gdbinit.py"
+
+
     ## Install Java bindings source and JNI support files.
     #
     install -Dm644 \
