@@ -2,14 +2,14 @@
 
 pkgname=kepubify-bin
 _pkgname=kepubify
-pkgver=5.0.0
+pkgver=5.1.0
 pkgrel=1
 pkgdesc="Convert your ePubs into kepubs, with a easy-to-use command-line tool."
 arch=('x86_64')
 url="https://pgaskin.net/kepubify/"
 license=('MIT')
 source=(${_pkgname}-${pkgver}::https://github.com/pgaskin/${_pkgname}/releases/download/v${pkgver}/${_pkgname}-linux-64bit)
-sha256sums=('cb77fe364f780feea8de4586600f7160c7516586c21d9a80b1504c6630389069')
+sha256sums=('d66472624f07902b06cbf5ea6d92f23901171010586574ff11a58ba0436a0337')
 package() {
   install -d "${pkgdir}/usr/bin"
   install -m755 "${srcdir}/${_pkgname}-${pkgver}" "${pkgdir}"/usr/bin/${_pkgname}
