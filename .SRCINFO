@@ -1,6 +1,6 @@
 pkgbase = python-rio-cogeo
 	pkgdesc = Cloud Optimized GeoTIFF creation and validation plugin for rasterio
-	pkgver = 5.4.1
+	pkgver = 7.0.4
 	pkgrel = 1
 	url = https://github.com/cogeotiff/rio-cogeo
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = python-rio-cogeo
 	depends = python-morecantile
 	depends = python-pydantic
 	depends = python-click
-	source = rio-cogeo-5.4.1.tar.gz::https://github.com/cogeotiff/rio-cogeo/archive/refs/tags/5.4.1.tar.gz
-	sha256sums = fdf3f49ff9299bc6b6df07ebae436e18cd832a31f82c1452929c1aee038a65ed
+	source = rio-cogeo-7.0.4.tar.gz::https://github.com/cogeotiff/rio-cogeo/archive/refs/tags/7.0.4.tar.gz
+	sha256sums = 5cc3322aca4dcaaa88043654c1a14a36a1743178f856af8bbcbc35182297d407
 
 pkgname = python-rio-cogeo

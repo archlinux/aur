@@ -1,7 +1,7 @@
 # Maintainer: Sylvain POULAIN <sylvain.poulain at giscan dot com>
 pkgname=python-rio-cogeo
 _pkgname=rio-cogeo
-pkgver=5.4.1
+pkgver=7.0.4
 pkgrel=1
 pkgdesc="Cloud Optimized GeoTIFF creation and validation plugin for rasterio"
 arch=('any')
@@ -10,7 +10,7 @@ license=('BSD-3')
 depends=('python-rasterio' 'python-morecantile' 'python-pydantic' 'python-click')
 makedepends=('git' 'python-setuptools')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('fdf3f49ff9299bc6b6df07ebae436e18cd832a31f82c1452929c1aee038a65ed')
+sha256sums=('5cc3322aca4dcaaa88043654c1a14a36a1743178f856af8bbcbc35182297d407')
 
 build() {
   cd "$srcdir/$_pkgname-$pkgver"
