@@ -1,0 +1,23 @@
+pkgbase = silverspoon
+	pkgdesc = Bulk downloader for file hosts used by FitGirl Repacks, SteamRIP and similar sites
+	pkgver = 1.6.0
+	pkgrel = 1
+	url = https://github.com/billysams21/SilverSpoon
+	arch = any
+	license = GPL-3.0-only
+	checkdepends = 7zip
+	makedepends = git
+	depends = python
+	depends = python-pyqt6
+	depends = python-curl_cffi
+	depends = python-nodriver
+	optdepends = chromium: solving Cloudflare checks (FuckingFast, DataNodes, BZZHR); any Chromium-based browser works
+	optdepends = 7zip: auto-extraction of downloaded archives
+	provides = silverspoon
+	conflicts = silverspoon
+	source = silverspoon::git+https://github.com/billysams21/SilverSpoon.git#tag=v1.6.0
+	source = silverspoon.desktop
+	sha256sums = d15dc0c5565a70192d06f0945c77353cdd6a90551e116af8f522e681b0ae73ef
+	sha256sums = fbf8d1137b25e4be85472724153da66dc19ea239daef3a0a41ab4c24a5a48429
+
+pkgname = silverspoon
