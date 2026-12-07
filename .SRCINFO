@@ -1,6 +1,6 @@
 pkgbase = limux-bin
 	pkgdesc = GPU-accelerated terminal workspace manager for Linux, powered by Ghostty's rendering engine (cmux port)
-	pkgver = 0.1.37
+	pkgver = 0.1.38
 	pkgrel = 1
 	url = https://github.com/am-will/limux
 	arch = x86_64
@@ -19,9 +19,9 @@ pkgbase = limux-bin
 	conflicts = limux-debug
 	options = !debug
 	options = !strip
-	source_x86_64 = limux-0.1.37-x86_64.tar.gz::https://github.com/am-will/limux/releases/download/v0.1.37/limux-0.1.37-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 619d129b26a55080301018ac2ad390ef5ed555dbdfb14e562927bd340d14cfd6
-	source_aarch64 = limux-0.1.37-aarch64.tar.gz::https://github.com/am-will/limux/releases/download/v0.1.37/limux-0.1.37-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 01ad2d54264672880042fba3529f8c3cdbb4e454308f9a617270fdbefb6ac9c8
+	source_x86_64 = limux-0.1.38-x86_64.tar.gz::https://github.com/am-will/limux/releases/download/v0.1.38/limux-0.1.38-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 2ae15d17a9c25eba8e6ced81e4585b86a97f23c1fed2e802ff567c3669c0996e
+	source_aarch64 = limux-0.1.38-aarch64.tar.gz::https://github.com/am-will/limux/releases/download/v0.1.38/limux-0.1.38-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 31ec2744ac6582839d38949c4c1e064e0b0f60a1181016250d26e2fc98fb18f2
 
 pkgname = limux-bin
