@@ -1,7 +1,7 @@
 # Maintainer: Justin Kim <justin.joy.9to5@gmail.com>
 
 pkgname=wirelog
-pkgver=0.70.0
+pkgver=0.72.0
 pkgrel=1
 pkgdesc='Embedded-to-Enterprise Datalog Engine'
 arch=('x86_64')
@@ -22,7 +22,7 @@ source=(
     "arrow-nanoarrow-$_nanoarrow_commit.tar.gz::https://github.com/apache/arrow-nanoarrow/archive/$_nanoarrow_commit.tar.gz"
 )
 sha256sums=(
-    '0ec8f31e020a442317d769ec9aecedd91d5fee5ef1c3e3e158120a11051c311d'
+    'bcdd604521aaedb1021bdd4643c54d5a1f8645b7c132432826cc9a5cf9745244'
     '5401734d8476140defdf3e0946e802cc9038af060067afe665806b3f7c555fc5'
 )
 
