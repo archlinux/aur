@@ -32,14 +32,8 @@ optdepends=(
   'python-prance: optional OpenAPI validation'
 )
 _commit=0aa7dfadac69ab155f7fca3a4113fcfee3c3e82d
-source=("source::git+${url}.git#commit=$_commit"
-        'inline-snapshot-036.patch')
-sha256sums=('SKIP' '8eba47fcffb52e7a1fbc8e9b8c201b367d6fcd01193b57abb2791e5bfb33f8d9')
-
-prepare() {
-  cd source
-  patch -Np1 -i "$srcdir/inline-snapshot-036.patch"
-}
+source=("source::git+${url}.git#commit=$_commit")
+sha256sums=('SKIP')
 
 build() {
   cd source
