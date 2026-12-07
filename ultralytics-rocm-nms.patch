@@ -1,0 +1,40 @@
+--- a/ultralytics/utils/nms.py
++++ b/ultralytics/utils/nms.py
+@@ -93,7 +93,7 @@
+ 
+     prediction = prediction.transpose(-1, -2)  # shape(1,84,6300) to shape(1,6300,84)
+ 
+-    if bs > 1 and not (rotated or multi_label) and xc.is_cuda and TORCH_1_13 and "torchvision" in sys.modules:
++    if bs > 1 and not (rotated or multi_label) and xc.is_cuda and TORCH_1_13 and _has_torchvision_nms(xc):
+         b, a = xc.nonzero(as_tuple=True)  # image and anchor index of every candidate in the batch
+         if len(b) <= min(max_nms, 8192):  # one NMS call for the whole batch, bounded by its suppression-mask memory
+             import torchvision
+@@ -175,12 +175,26 @@
+     return (output, keepi) if return_idxs else output
+ 
+ 
++def _has_torchvision_nms(tensor: torch.Tensor) -> bool:
++    """Return whether to use the imported TorchVision NMS for this device."""
++    if tensor.device.type == "xpu" or "torchvision" not in sys.modules:
++        return False
++    if tensor.is_cuda and torch.version.hip is not None:
++        # A CPU TorchVision build can coexist with ROCm PyTorch. HIP uses
++        # PyTorch's CUDA dispatch key, but the CPU build has no such kernel.
++        import torchvision
++
++        return torchvision.extension._has_ops() and torch._C._dispatch_has_kernel_for_dispatch_key(
++            "torchvision::nms", "CUDA"
++        )
++    return True
++
++
+ def nms_boxes(boxes: torch.Tensor, scores: torch.Tensor, iou: float, rotated: bool = False) -> torch.Tensor:
+     """Suppress boxes already offset by class, retaining the existing device-specific NMS implementation."""
+     if rotated:
+         return TorchNMS.fast_nms(boxes, scores, iou, iou_func=batch_probiou)
+-    # Keep torchvision lazy and preserve XPU's native torch path.
+-    if boxes.device.type != "xpu" and "torchvision" in sys.modules:
++    if _has_torchvision_nms(boxes):
+         import torchvision
+ 
+         return torchvision.ops.nms(boxes, scores, iou)
