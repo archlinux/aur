@@ -1,6 +1,6 @@
 pkgbase = tomodoro-bin
 	pkgdesc = Offline Pomodoro timer with task tracking and focus sounds (prebuilt binary)
-	pkgver = 0.1.1
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/skorotkiewicz/tomodoro
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = tomodoro-bin
 	depends = vulkan-icd-loader
 	depends = wayland
 	optdepends = notification-daemon: desktop alerts for completed intervals
-	provides = tomodoro=0.1.1
+	provides = tomodoro=0.2.0
 	conflicts = tomodoro
 	options = !strip
 	options = !debug
@@ -26,9 +26,9 @@ pkgbase = tomodoro-bin
 	sha256sums = 0fff82564c6bf668d228e798e55909cc678362f721ebe6d0ac87d9652c7687e1
 	sha256sums = e8680067cff323f7f91ccb67165992129d746a6cb8121b959f283db37b0f6666
 	sha256sums = ea9ca5206cb7a8986b01b3510aec6dfd46eea647c0706dd9e3002826c990736a
-	source_x86_64 = tomodoro-bin-0.1.1-x86_64.tar.gz::https://github.com/skorotkiewicz/tomodoro/releases/download/v0.1.1/tomodoro-linux-x86_64.tar.gz
-	sha256sums_x86_64 = e425dac176e2dfb27737a15a84a9a41dee882a2c03c29a0bd365fa78e395fe5c
-	source_aarch64 = tomodoro-bin-0.1.1-aarch64.tar.gz::https://github.com/skorotkiewicz/tomodoro/releases/download/v0.1.1/tomodoro-linux-arm64.tar.gz
-	sha256sums_aarch64 = c0347740ab034198c5f483c935adfa5c0f6c101f05fe8e0ae4d32c39c53e72be
+	source_x86_64 = tomodoro-bin-0.2.0-x86_64.tar.gz::https://github.com/skorotkiewicz/tomodoro/releases/download/v0.2.0/tomodoro-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 1831fd790cc83378b1e90068908a25410be860ca16bdb471c13dbe9093a1d847
+	source_aarch64 = tomodoro-bin-0.2.0-aarch64.tar.gz::https://github.com/skorotkiewicz/tomodoro/releases/download/v0.2.0/tomodoro-linux-arm64.tar.gz
+	sha256sums_aarch64 = 9bc2e7e6ccfac9c2d8e2bf8be6a23a08bc02765f2b2c1fcbd36ea32efc9f53c3
 
 pkgname = tomodoro-bin
