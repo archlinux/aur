@@ -3,7 +3,7 @@
 # Helpful URL: https://radarr.servarr.com/v1/update/nightly?version=0.0.0.0&os=linux&runtime=netcore&arch=x64&includeMajorVersion=true
 
 pkgname=radarr-nightly-bin
-pkgver=7.1.1.11037
+pkgver=7.1.2.11038
 pkgrel=1
 pkgdesc='Movie organizer/manager for usenet and torrent users (nightly builds)'
 arch=(x86_64 aarch64 armv7h)
@@ -51,9 +51,9 @@ sha256sums=('e7d22110337234a9d5ce1ea0f65d0dcd7c76e339c61da77c33b80218638d5c3a'
             '25637c6496aa59673aada6acc6cf41025a5f12a844025ee41d8a6cc66b84b5c0'
             'bb73e0c55711d7ddbf74140b3beb39cb8674ae92be8387c3dd8109bcd53faca8'
             'c68efcb3778cb497d7c256dc97df7413ce09f07ea341e4d2683e7fee321cbcbb')
-sha256sums_x86_64=('6a851c3b573551348f3439e2c4462b1df126387b393576615a2317487d225042')
-sha256sums_aarch64=('c330735aeaef7056b940a05c6e3a6b58ad05d74271c7fb2bbf5ee89b3e3049f4')
-sha256sums_armv7h=('ae16b2bc965b48a85847f5f40affb5543fcba5b7e239b356355e29af2633fe50')
+sha256sums_x86_64=('22625085e54fa63803344c43a05fe9b2474392aab0e20037ea3948357c888d6c')
+sha256sums_aarch64=('bf218f8c26ec08b5a651831aad6171428b410daf5e89a73b9fe0f60d3a623d5a')
+sha256sums_armv7h=('560903c0c6f75fb7b577040be6c4596ca23bd7804926cb4bd9f24843405bf5e5')
 
 package() {
   install -dm755 "${pkgdir}/usr/lib/radarr/bin"
