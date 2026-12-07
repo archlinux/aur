@@ -181,4 +181,10 @@ is
       for Default_Switches ("ada") use Binder_Options;
    end Binder;
 
+
+   package Linker is
+      --  The C libraries this binding imports from. Clients of the installed project inherit these.
+      for Linker_Options use ("-lvulkan");
+   end Linker;
+
 end VulkAda;
