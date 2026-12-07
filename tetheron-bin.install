@@ -1,0 +1,11 @@
+post_install() {
+    echo "==> Enable the services Tetheron needs:"
+    echo "      sudo systemctl enable --now avahi-daemon.service bluetooth.service"
+    echo "==> Then start the daemon for your user:"
+    echo "      systemctl --user daemon-reload && systemctl --user enable --now tetherd.service"
+    echo "==> Firewall: open 7360/tcp, 7360/udp and mDNS (with ufw: sudo ufw allow Tether)."
+}
+
+post_upgrade() {
+    echo "==> Restart the daemon: systemctl --user restart tetherd.service"
+}
