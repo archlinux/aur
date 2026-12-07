@@ -1,6 +1,6 @@
 # Maintainer: Tymon3310 <aur@tymon3310.dev>
 pkgname=pipette-desktop-bin
-pkgver=0.5.3
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Pipette — Vial-compatible keyboard configurator (AppImage)"
 arch=("x86_64")
@@ -14,7 +14,7 @@ depends=('webkit2gtk-4.1' 'libsoup3' 'gtk3' 'glib2' 'cairo' 'gdk-pixbuf2' 'libay
 options=('!strip' '!debug')
 _appimage="${pkgname}-${pkgver}.AppImage"
 source=("${_appimage}::https://github.com/darakuneko/pipette-desktop/releases/download/v${pkgver}/Pipette-linux-x86_64.AppImage")
-sha256sums=('e07605192648c58deeb655fa89020603809997c438da9898ce37c286f5eac88f')
+sha256sums=('8119ea0596e9e822ecfc1ed162367cdb24007fc2e2714261c2ea54d9994f6935')
 
 prepare() {
   cd "$srcdir"
@@ -26,7 +26,10 @@ prepare() {
 package() {
   cd "$srcdir/squashfs-root"
   install -Dm755 usr/bin/pipette "$pkgdir/usr/bin/pipette-desktop"
-  install -Dm644 usr/lib/Pipette/udev/99-vial.rules "$pkgdir/usr/lib/udev/rules.d/70-pipette-desktop.rules"
+  # MCP server; the app looks for it next to its own binary
+  install -Dm755 usr/bin/pipette-mcp "$pkgdir/usr/bin/pipette-mcp"
+  # uaccess rules must sort before 73-seat-late.rules
+  install -Dm644 usr/lib/Pipette/udev/59-vial.rules "$pkgdir/usr/lib/udev/rules.d/59-pipette-desktop.rules"
   install -Dm644 usr/share/icons/hicolor/1024x1024/apps/pipette.png \
     "$pkgdir/usr/share/icons/hicolor/1024x1024/apps/pipette-desktop.png"
 

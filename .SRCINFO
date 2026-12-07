@@ -1,6 +1,6 @@
 pkgbase = pipette-desktop-bin
 	pkgdesc = Pipette — Vial-compatible keyboard configurator (AppImage)
-	pkgver = 0.5.3
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/darakuneko/pipette-desktop
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = pipette-desktop-bin
 	conflicts = pipette-desktop-keychron-git
 	options = !strip
 	options = !debug
-	source = pipette-desktop-bin-0.5.3.AppImage::https://github.com/darakuneko/pipette-desktop/releases/download/v0.5.3/Pipette-linux-x86_64.AppImage
-	sha256sums = e07605192648c58deeb655fa89020603809997c438da9898ce37c286f5eac88f
+	source = pipette-desktop-bin-0.6.0.AppImage::https://github.com/darakuneko/pipette-desktop/releases/download/v0.6.0/Pipette-linux-x86_64.AppImage
+	sha256sums = 8119ea0596e9e822ecfc1ed162367cdb24007fc2e2714261c2ea54d9994f6935
 
 pkgname = pipette-desktop-bin
