@@ -1,4 +1,4 @@
-# Maintainer: Coraline Shuryn <coraline.shuryn@gmail.com>
+# Maintainer: Viridian <viridivn AT proton DOT me>
 pkgname=backplane-git
 pkgver=0.16.5.r261.gcb3c029
 pkgrel=1
