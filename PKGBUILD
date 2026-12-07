@@ -2,7 +2,7 @@
 # Maintainer: containerscrew <info@containerscrew.com>
 
 pkgname='rsecure-bin'
-pkgver=0.9.0
+pkgver=0.10.0
 pkgrel=1
 pkgdesc='Secure file encryption CLI written in Rust (pre-compiled binary)'
 url='https://github.com/containerscrew/rsecure'
@@ -12,10 +12,10 @@ provides=('rsecure')
 conflicts=('rsecure')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/containerscrew/rsecure/releases/download/${pkgver}/rsecure_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('e191a45ca4d727718211ca3b14e0457e04824e4c8cd056759a8d15466d941835')
+sha256sums_aarch64=('2864cb79dacc6860a558ee6b94f77b59f6864bdc30185ec35e6c6a3e37609350')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/containerscrew/rsecure/releases/download/${pkgver}/rsecure_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('82876fbb719c32057a4cd6065123a3d7eca1957091e400912261855fe244b4a8')
+sha256sums_x86_64=('65df7570591d7246d03592257c428d335957eb944455456b93e4d4a9f75a73b0')
 
 package() {
   install -Dm755 "rsecure" "$pkgdir/usr/bin/rsecure"
