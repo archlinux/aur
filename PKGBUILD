@@ -5,7 +5,7 @@
 
 pkgname=artcraft-materialcraft-bin
 _pkgname=materialcraft
-pkgver=0.4.1
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="Design procedural PBR materials with node graphs (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -24,8 +24,8 @@ options=('!strip')
 _x86_64_arch=x86_64
 source_x86_64=("$_pkgname-$pkgver-linux-$_x86_64_arch.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-$_x86_64_arch.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-linux-aarch64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-aarch64.tar.gz")
-sha256sums_x86_64=('43115f8d3e2fee8f9f29bc07b03c984c2e8f6d04e0e1959439d73ec5cdf6830e')
-sha256sums_aarch64=('43a37b6a484ddfdf059c907f3eff553f20da24dd2ccd4a5a088f5d5cb38b4415')
+sha256sums_x86_64=('f7a3edc749fb650e0504d7256019d9f54fb9f626b420f29c94b8f8225ff03f39')
+sha256sums_aarch64=('a6daeec6a49d4b31d91c974101f95a0f7531962b55bf3b9b89a0db6100a60faf')
 
 package() {
 	local _root="$srcdir/$_pkgname-$pkgver-linux-$CARCH"
