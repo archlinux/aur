@@ -1,6 +1,6 @@
 pkgbase = mullvad-vpn-beta-bin
 	pkgdesc = The Mullvad VPN client app for desktop - beta channel
-	pkgver = 2026.6.stable
+	pkgver = 2026.7.beta1
 	pkgrel = 1
 	url = https://www.mullvad.net
 	arch = x86_64
@@ -15,13 +15,13 @@ pkgbase = mullvad-vpn-beta-bin
 	source = mullvad-vpn.sh
 	validpgpkeys = A1198702FC3E0A09A9AE5B75D5A1D4F266DE8DDF
 	sha256sums = a59c29f07b4eab9af56f0e8be42bae0d83726f5185e88de0c5a48f4098c3c0a4
-	source_x86_64 = https://github.com/mullvad/mullvadvpn-app/releases/download/2026.6/MullvadVPN-2026.6_amd64.deb
-	source_x86_64 = https://github.com/mullvad/mullvadvpn-app/releases/download/2026.6/MullvadVPN-2026.6_amd64.deb.asc
-	sha256sums_x86_64 = 2fd44cb7c8f284ec03c98d0b8a519db49666f0a155c769792cce8c7ebf08174d
+	source_x86_64 = https://github.com/mullvad/mullvadvpn-app/releases/download/2026.7-beta1/MullvadVPN-2026.7-beta1_amd64.deb
+	source_x86_64 = https://github.com/mullvad/mullvadvpn-app/releases/download/2026.7-beta1/MullvadVPN-2026.7-beta1_amd64.deb.asc
+	sha256sums_x86_64 = c40172fc76b5febf0c8f87920b31a8587e37a48554a3cd3e75add3c8b17143b3
 	sha256sums_x86_64 = SKIP
-	source_aarch64 = https://github.com/mullvad/mullvadvpn-app/releases/download/2026.6/MullvadVPN-2026.6_arm64.deb
-	source_aarch64 = https://github.com/mullvad/mullvadvpn-app/releases/download/2026.6/MullvadVPN-2026.6_arm64.deb.asc
-	sha256sums_aarch64 = e6a1696272a08936f30a8f85b249af522bd2227b664fb0c177e5b0c7def02c74
+	source_aarch64 = https://github.com/mullvad/mullvadvpn-app/releases/download/2026.7-beta1/MullvadVPN-2026.7-beta1_arm64.deb
+	source_aarch64 = https://github.com/mullvad/mullvadvpn-app/releases/download/2026.7-beta1/MullvadVPN-2026.7-beta1_arm64.deb.asc
+	sha256sums_aarch64 = 026ee70f18e182d802c90d214dc66ec60aea0f97ad3437d5ea45bec0130bcb6e
 	sha256sums_aarch64 = SKIP
 
 pkgname = mullvad-vpn-beta-bin
