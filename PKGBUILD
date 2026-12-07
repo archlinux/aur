@@ -7,7 +7,7 @@
 # result to the AUR; see packaging/aur/README.md.
 pkgname=nvbeam-bin
 _pkgname=nvbeam
-pkgver=0.3.4
+pkgver=0.3.5
 pkgrel=1
 pkgdesc="Fast, native Neovim GUI client built with Qt6 and C++ (prebuilt)"
 arch=('x86_64')
@@ -15,7 +15,7 @@ url="https://github.com/mareksamec/nvbeam"
 license=('MIT')
 depends=(
     'qt6-base'
-    'qtermwidget'
+    'libutf8proc'
     'syntax-highlighting'
     'neovim>=0.10'
     'hicolor-icon-theme'
@@ -36,7 +36,7 @@ _asset="${_pkgname}-${pkgver}-${_upstream_pkgrel}-${arch[0]}.pkg.tar.zst"
 # makepkg extracts the .pkg.tar.zst into $srcdir: usr/ plus the package
 # metadata files (.PKGINFO, .MTREE, ...), of which only usr/ is used.
 source=("${_asset}::${url}/releases/download/${_tag}/${_asset}")
-sha256sums=('c8d8b394e816e2e1aa431ebcff728b117870e16ae7e1962b773403e0d60a46d7')
+sha256sums=('8db9ac817a8816304f70387ba2e9c68809cae69e4a87ebceef92068475b191e1')
 
 package() {
     cp -a "${srcdir}/usr" "${pkgdir}/"
