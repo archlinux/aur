@@ -1,7 +1,7 @@
 # Maintainer: Borys Kharchenko <arximus88@gmail.com>
 
 pkgname=figma-linux-next
-pkgver=0.26.0
+pkgver=0.27.0
 pkgrel=1
 pkgdesc="Unofficial Figma desktop app for Linux with native Wayland support and GPU acceleration"
 arch=('x86_64')
@@ -27,7 +27,7 @@ source=(
   "figma-linux-next-launcher.sh"
 )
 sha256sums=(
-  '4578113696c7d58d6bf4cbe662e88ed2ae2c55f5683d40b793de7073a04c29d4'
+  '5874cf68d7c863289fe923fd722e03b608dacaed4d6f0e77c4104754fe253500'
   'SKIP'
   'SKIP'
 )
