@@ -1,5 +1,5 @@
 pkgname=rsclip-bin
-pkgver=0.1.25
+pkgver=0.1.26
 pkgrel=1
 pkgdesc='Wayland clipboard manager with GTK UI and background daemon'
 arch=('x86_64')
@@ -22,7 +22,7 @@ conflicts=('rsclip')
 source=(
   "${pkgname}-${pkgver}.tar.zst::${url}/releases/download/v${pkgver}/rsclip-${pkgver}-x86_64.tar.zst"
 )
-sha256sums=('1e9d7df467a194769244d1b42d7a335e99fb61507f0145d399d6d64b4b3aad78')
+sha256sums=('f7cc8e4c0e302852a450b435250d8afb9845bc2980143df55b1797d01792fd9f')
 
 package() {
   install -d "${pkgdir}"
