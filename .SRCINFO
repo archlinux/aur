@@ -1,6 +1,6 @@
 pkgbase = soroi-dispatch
 	pkgdesc = Dispatch: a keyboard-only kanban board for Claude Code tasks that shows what each one needs from you
-	pkgver = 0.7.3
+	pkgver = 0.7.5
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = soroi-dispatch
 	depends = libxcursor
 	depends = libxi
 	depends = libxrandr
-	source = soroi-dispatch-0.7.3.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/soroi-dispatch-v0.7.3.tar.gz
-	sha256sums = 2a2e7ef184ff0b530b277b69398e3a93b57517ad95e2d1e2cbe17297a23c547d
+	source = soroi-dispatch-0.7.5.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/soroi-dispatch-v0.7.5.tar.gz
+	sha256sums = cf20aa2fc8507b61ed0a7bed73f2020494e117dd85dfb8818baaeb6ee346efbe
 
 pkgname = soroi-dispatch
