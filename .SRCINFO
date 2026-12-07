@@ -1,6 +1,6 @@
 pkgbase = malama
 	pkgdesc = Native Linux chat client for local LLMs — no cloud, no browser, no compromise.
-	pkgver = 0.3.1
+	pkgver = 0.4.2
 	pkgrel = 1
 	url = https://magpiny.github.io/malama
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = malama
 	optdepends = ollama: default local LLM inference server
 	provides = malama
 	conflicts = malama-git
-	source = malama-0.3.1.tar.gz::https://github.com/magpiny/malama/archive/refs/tags/v0.3.1.tar.gz
-	sha256sums = 54bd50f649fac88dd1855d4e9cc5128c21476f64a3e654d44c001d7efdaba8fc
+	source = malama-0.4.2.tar.gz::https://github.com/magpiny/malama/archive/refs/tags/v0.4.2.tar.gz
+	sha256sums = a782c6fdf36199f21ca5beda907f5cc11569c2f9b7ce3bf5e0aaf321f7b0e9e7
 
 pkgname = malama
