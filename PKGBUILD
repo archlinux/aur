@@ -3,7 +3,7 @@
 pkgname='simplex-chat-bin'
 _pkgname="${pkgname%%-bin}"
 epoch=1
-pkgver=7.0.4
+pkgver=7.1.5
 pkgrel=1
 pkgdesc='A 100% private-by-design chat platform for the command-line (pre-compiled)'
 arch=('x86_64')
@@ -26,7 +26,7 @@ _skip=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 # https://keys.openpgp.org/search?q=chat%40simplex.chat
 validpgpkeys=('BBDF7BDAD1548B16836AF5B9D53BDFD153C366BA')
 sha256sums=(
-  '895fb14cfaa662d1c0947f2f871141fc89680fe3e70bff64c366cbe9e59aa4f0'
+  'c390d77490a8233ef7ddd83c755258df5b2f8b91e80da77847f70a74dc39e26d'
   "${_skip[@]}"
 )
 license=('AGPL-3.0-or-later')  # SPDX-License-Identifier: AGPL-3.0-or-later
