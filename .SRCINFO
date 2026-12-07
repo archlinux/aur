@@ -1,6 +1,6 @@
 pkgbase = piskel-git
 	pkgdesc = A free online editor for animated sprites & pixel art (bleeding-edge version, uses system-wide NW.js)
-	pkgver = 0.15.0.r239.8b31df02
+	pkgver = 0.15.0.r267.13ada0e2
 	pkgrel = 1
 	url = https://github.com/piskelapp/piskel
 	arch = x86_64

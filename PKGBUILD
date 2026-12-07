@@ -3,7 +3,7 @@
 
 _name=piskel
 pkgname="${_name}-git"
-pkgver=0.15.0.r239.8b31df02
+pkgver=0.15.0.r267.13ada0e2
 pkgrel=1
 pkgdesc="A free online editor for animated sprites & pixel art (bleeding-edge version, uses system-wide NW.js)"
 arch=('x86_64')
@@ -33,7 +33,7 @@ pkgver() {
 
 prepare() {
   cd "$srcdir/${_name}"
-  npm install --cache "${srcdir}/npm-cache"
+  npm ci --cache "${srcdir}/npm-cache"
 }
 
 build() {
