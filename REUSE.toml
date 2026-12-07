@@ -1,0 +1,18 @@
+version = 1
+
+[[annotations]]
+path = [
+    "PKGBUILD",
+    ".SRCINFO",
+    ".gitignore",
+]
+SPDX-FileCopyrightText = "Arch Linux contributors"
+SPDX-License-Identifier = "0BSD"
+
+[[annotations]]
+path = [
+    "arch-linux-support.patch",
+    "valid_age.c",
+]
+SPDX-FileCopyrightText = "mull contributors"
+SPDX-License-Identifier = "Apache-2.0"
