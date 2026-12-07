@@ -14,9 +14,9 @@ _pkgvername=v${pkgver}
 arch=('x86_64' 'aarch64')
 _barch=('linux-x86_64' 'linux-arm64')
 
-url="https://mp3rgain.tyna.ninja/"
 _urlgh="https://github.com/${_pkgauthor}/${_pkgname}"
-_urlraw="https://raw.githubusercontent.com/${_pkgauthor}/${_pkgname}/${_pkgvername}"
+_urlghraw="https://raw.githubusercontent.com/${_pkgauthor}/${_pkgname}/${_pkgvername}"
+url="https://mp3rgain.tyna.ninja/"
 
 license=('MIT')
 
@@ -24,16 +24,16 @@ depends=('glibc' 'libgcc')
 
 options=('!strip')
 
-source=("LICENSE-${pkgver}::${_urlraw}/LICENSE"
-		"README-${pkgver}.md::${_urlraw}/README.md"
-		"${_pkgname}-${pkgver}.1::${_urlraw}/docs/man/${_pkgname}.1"
-		"ICON-16-${pkgver}.png::${_urlraw}/${_pkgname[1]}/icons/icon_16x16.png"
-		"ICON-32-${pkgver}.png::${_urlraw}/${_pkgname[1]}/icons/icon_32x32.png"
-		"ICON-48-${pkgver}.png::${_urlraw}/${_pkgname[1]}/icons/icon_48x48.png"
-		"ICON-64-${pkgver}.png::${_urlraw}/${_pkgname[1]}/icons/icon_64x64.png"
-		"ICON-128-${pkgver}.png::${_urlraw}/${_pkgname[1]}/icons/icon_128x128.png"
-		"ICON-256-${pkgver}.png::${_urlraw}/${_pkgname[1]}/icons/icon_256x256.png"
-		"DESKTOP-${pkgver}.desktop::${_urlraw}/packages/aur-gui/${_pkgname[1]}.desktop")
+source=("LICENSE-${pkgver}::${_urlghraw}/LICENSE"
+		"README-${pkgver}.md::${_urlghraw}/README.md"
+		"${_pkgname}-${pkgver}.1::${_urlghraw}/docs/man/${_pkgname}.1"
+		"ICON-16-${pkgver}.png::${_urlghraw}/${_pkgname[1]}/icons/icon_16x16.png"
+		"ICON-32-${pkgver}.png::${_urlghraw}/${_pkgname[1]}/icons/icon_32x32.png"
+		"ICON-48-${pkgver}.png::${_urlghraw}/${_pkgname[1]}/icons/icon_48x48.png"
+		"ICON-64-${pkgver}.png::${_urlghraw}/${_pkgname[1]}/icons/icon_64x64.png"
+		"ICON-128-${pkgver}.png::${_urlghraw}/${_pkgname[1]}/icons/icon_128x128.png"
+		"ICON-256-${pkgver}.png::${_urlghraw}/${_pkgname[1]}/icons/icon_256x256.png"
+		"DESKTOP-${pkgver}.desktop::${_urlghraw}/packages/aur-gui/${_pkgname[1]}.desktop")
 source_x86_64=("${_pkgname[0]}-${arch[0]}-${pkgver}.tgz::${_urlgh}/releases/download/${_pkgvername}/${_pkgname[0]}-${_pkgvername}-${_barch[0]}.tar.gz"
 			   "${_pkgname[1]}-${arch[0]}-${pkgver}.tgz::${_urlgh}/releases/download/${_pkgvername}/${_pkgname[1]}-${_pkgvername}-${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname[0]}-${arch[1]}-${pkgver}.tgz::${_urlgh}/releases/download/${_pkgvername}/${_pkgname[0]}-${_pkgvername}-${_barch[1]}.tar.gz"
