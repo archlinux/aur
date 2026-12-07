@@ -1,7 +1,7 @@
 # Maintainer: Albert Alvarez Estelles <114157589+kukapu@users.noreply.github.com>
 
 pkgname=wispr-flow-hyprland
-pkgver=1.6.1655
+pkgver=1.6.1710
 pkgrel=1
 pkgdesc='Unofficial Wispr Flow desktop client packaged for Omarchy 4 (Hyprland Lua) on Arch'
 arch=('x86_64')
@@ -56,7 +56,7 @@ conflicts=('wispr-flow')
 options=('!strip' '!debug')
 install=wispr-flow-hyprland.install
 
-_support_commit='b32ecfae1da4072a94f6640acdce0987ad23f995'
+_support_commit='d0a806e66079fa0acf72d5d766aeddeb674b4005'
 _port_commit='ed9d3460abafe7b1a070cdf64ae249bec505b098'
 _electron_version='43.8.13'
 _nupkg="WisprFlow-${pkgver}-full.nupkg"
@@ -80,9 +80,9 @@ source=(
 )
 noextract=("${_nupkg}" "${_electron_zip}" "${_onnx_tar}" "${_onnx_notices}")
 sha256sums=(
-  'b813e324eff57f1702a83fe4c4d99532c172b0eafbfee6729ad69f0ad68d8582'
+  'bbbb2bcc26f782520227398adfb95ad42021e59ea522d4d03fb4752fb701d390'
   'e13538472b04117b60e9f5f4c8a62e14f2d399700428fcc84468a633b8146c1f'
-  '2e4f495037930663b19edad4e920b833443e387ee203de896d8df8d98864253c'
+  '24d5e1d90be7070774eb58e7d4ca112d178bf2747901d94b17359ed57b339122'
   'eeffe4c07910744a3548adf718e54a8275c067c66d734901788967466830ad11'
   'c9bd0419f77efb3b5d3a691fda04e265f740ad8dc195f0b56003cdeac92e9a34'
   'd7a3de2b1bba92614abc74af909cc0ba4f4dd5347735418794edeb58cfef2d22'
