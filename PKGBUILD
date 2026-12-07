@@ -1,5 +1,5 @@
 pkgname=sshtm
-pkgver=1.7.0
+pkgver=1.8.0
 pkgrel=1
 pkgdesc="SSH Tunnel Manager"
 arch=('x86_64')
