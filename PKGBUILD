@@ -2,7 +2,7 @@
 
 pkgname=gnatstudio-bin
 pkgver=2026.2
-pkgrel=4
+pkgrel=5
 epoch=1
 pkgdesc='GNAT Programming Studio for Ada binary'
 
@@ -11,7 +11,6 @@ url='https://github.com/AdaCore/gnatstudio'
 license=(GPL-3.0-or-later)
 
 depends=(python
-         adwaita-icon-theme-legacy
          libx11            # The bundled GTK and Cairo libraries link to these system X11 libraries.
          libxcb
          libxcomposite
@@ -23,6 +22,7 @@ depends=(python
          libxinerama
          libxrandr)
 optdepends=('libxcrypt-compat: for printing via CUPS')
+makedepends=(adwaita-icon-theme-legacy)   # package() copies some of its icons into the bundle.
 conflicts=(gnatstudio
            gnatstudio-appimage)
 

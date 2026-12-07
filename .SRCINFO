@@ -1,13 +1,13 @@
 pkgbase = gnatstudio-bin
 	pkgdesc = GNAT Programming Studio for Ada binary
 	pkgver = 2026.2
-	pkgrel = 4
+	pkgrel = 5
 	epoch = 1
 	url = https://github.com/AdaCore/gnatstudio
 	arch = x86_64
 	license = GPL-3.0-or-later
+	makedepends = adwaita-icon-theme-legacy
 	depends = python
-	depends = adwaita-icon-theme-legacy
 	depends = libx11
 	depends = libxcb
 	depends = libxcomposite
