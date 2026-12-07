@@ -1,7 +1,7 @@
 pkgbase = reaparr-dev-bin
-	pkgdesc = Desktop app for browsing and downloading media from Plex (dev release)
+	pkgdesc = Plex media downloader that brings content from any server to yours!
 	pkgver = 0.41.0_dev.11
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Reaparr/Reaparr
 	arch = x86_64
 	license = GPL-3.0-or-later

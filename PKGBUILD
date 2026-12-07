@@ -3,8 +3,8 @@
 
 pkgname=reaparr-dev-bin
 pkgver=0.41.0_dev.11 # renovate: datasource=github-releases depName=Reaparr/Reaparr versioning=regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-(?<prerelease>dev)\.(?<build>\d+)$ extractVersion=^v?(?<version>[0-9]+\.[0-9]+\.[0-9]+-dev\.[0-9]+)$
-pkgrel=1
-pkgdesc="Desktop app for browsing and downloading media from Plex (dev release)"
+pkgrel=2
+pkgdesc="Plex media downloader that brings content from any server to yours!"
 arch=('x86_64')
 url="https://github.com/Reaparr/Reaparr"
 license=('GPL-3.0-or-later')
