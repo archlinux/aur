@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A fast, keyboard-driven, read-only terminal UI for browsing Azure"
 
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,8 +29,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('ee99b8836178703330e6387ff1fcbb77687f0eb5708922dad5c36930f9d071a1')
-sha256sums_aarch64=('fbe580aa8e3bbb181d29605bb9aeea6bd77b69208c29a9c4da2ad1c261e4adbc')
+sha256sums_x86_64=('be565316d05760c1edbf12458c96b6ee5d76622452a5a03d10a8720b84d3d3fe')
+sha256sums_aarch64=('16e216708cd953e049d39df075651c6d4a76ec12f1ff0837ccd6b23ea9d8dd5f')
 
 
 package() {
