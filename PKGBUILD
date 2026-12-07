@@ -1,6 +1,6 @@
 # Maintainer: Radhey Kalra <radheykalra901@gmail.com>
 pkgname=boxbox-bin
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc='Native Linux file manager for local files and self-hosted BoxBox servers'
 arch=('x86_64')
@@ -19,7 +19,7 @@ optdepends=('udisks2: disks and removable drives in the sidebar'
 provides=('boxbox')
 conflicts=('boxbox')
 options=('!debug')
-_archive_sha256=3e896bac170bbc82b752d84bca569ecc351d8a63b1a10c6c97b4d89eb0d71359
+_archive_sha256=1d239ce305ce92d777c260421bbd6576602a12bcf2287f4bc919bd7ca2764840
 source=("$url/releases/download/v$pkgver/boxbox-desktop-v$pkgver-linux-amd64.tar.gz")
 sha256sums=("$_archive_sha256")
 
