@@ -1,6 +1,6 @@
 # Maintainer: Thomas L <zobi8225 at gmail dot com>
 pkgname=orgamnesia
-pkgver=1.11.1
+pkgver=1.13.1
 pkgrel=1
 pkgdesc="Lightweight Obsidian: second brain and personal wiki in Rust. Markdown and/or Emacs Org-mode notes."
 arch=('x86_64' 'aarch64')
@@ -18,7 +18,6 @@ prepare() {
   cd "$pkgname"
   export RUSTUP_TOOLCHAIN=stable
   cargo fetch --locked
-  cargo fetch --locked --manifest-path src-tauri/Cargo.toml
 }
 
 build() {
@@ -39,7 +38,7 @@ build() {
 
 package() {
   cd "$pkgname"
-  install -Dm755 src-tauri/target/release/$pkgname "$pkgdir/usr/bin/$pkgname"
+  install -Dm755 target/release/$pkgname "$pkgdir/usr/bin/$pkgname"
   install -Dm644 packaging/arch/$pkgname.desktop "$pkgdir/usr/share/applications/$pkgname.desktop"
 
   local size
