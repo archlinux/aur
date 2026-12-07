@@ -1,0 +1,20 @@
+pkgbase = dynein-bin
+	pkgdesc = Command-line interface for Amazon DynamoDB
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/awslabs/dynein
+	arch = x86_64
+	license = Apache-2.0
+	depends = glibc
+	depends = libgcc
+	depends = openssl-3
+	provides = dynein
+	conflicts = dynein
+	options = !strip
+	options = !debug
+	source = dynein-0.3.0-LICENSE::https://raw.githubusercontent.com/awslabs/dynein/v0.3.0/LICENSE
+	sha256sums = 8c3400d0915084e20db7fb66f2ae59bc869b89f5b202547b4c8b255e2d3c41d3
+	source_x86_64 = dynein-0.3.0-x86_64.tar.gz::https://github.com/awslabs/dynein/releases/download/v0.3.0/dynein-linux.tar.gz
+	sha256sums_x86_64 = b90f297ed390a9d2e445049e0cae6a3e0e49ca5f93a6034722e22343986605b6
+
+pkgname = dynein-bin
