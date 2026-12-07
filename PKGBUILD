@@ -6,7 +6,7 @@
 
 pkgname=discord-canary
 _pkgname=DiscordCanary
-pkgver=1.0.2547
+pkgver=1.0.2548
 pkgrel=1
 pkgdesc="All-in-one voice and text chat for gamers - alpha build"
 arch=('x86_64')
@@ -19,7 +19,7 @@ optdepends=('libpulse: PulseAudio support'
 source=("https://dl-canary.discordapp.net/apps/linux/$pkgver/$pkgname-$pkgver.tar.gz"
         "LICENSE-$pkgver.html::https://discordapp.com/terms"
         "OSS-LICENSES-$pkgver.html::https://discordapp.com/licenses")
-sha512sums=('e24f41dac12d2bb20f142cab61cbf75ab77d3a307009f357ba7ed9215d5e578f6c79ef1a2f40b38f93c81b03815375b9f4ad1f2bb02c9b07221be802bc239571'
+sha512sums=('6f0ecff041d27eebd2c6559ff276428025e5388794987124e2003cedb3f19187d1bfc7d77a15220a886bbd28e0d7ce473e62aac2850c3afdf6acde13e036c0b0'
             'SKIP'
             'SKIP')
 
