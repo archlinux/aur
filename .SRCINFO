@@ -1,7 +1,7 @@
 pkgbase = mp3rgain-bin
 	pkgver = 3.18.0
 	pkgrel = 1
-	url = https://github.com/M-Igashi/mp3rgain
+	url = https://mp3rgain.tyna.ninja/
 	arch = x86_64
 	arch = aarch64
 	license = MIT
