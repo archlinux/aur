@@ -3,9 +3,9 @@
 pkgname=eclipse-rcp-bin
 _pkgname=eclipse-rcp
 epoch=1
-pkgver=4.41
+pkgver=4.42
 pkgrel=1
-_release=2026-09
+_release=2026-12
 pkgdesc="IDE for Rich Client Platform (RCP) and Remote Application Platform (RAP)"
 arch=('x86_64')
 url="https://eclipseide.org/"
@@ -19,7 +19,7 @@ optdepends=('libsecret: password storage'
 _srcfilename="$_pkgname-${_release}-R-linux-gtk-$CARCH.tar.gz"
 source=("$_srcfilename::https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/$_release/R/$_srcfilename&r=1"
         "eclipse.desktop::https://raw.githubusercontent.com/eclipse-linuxtools/org.eclipse.linuxtools.eclipse-build/refs/heads/master/desktopintegration/eclipse.desktop")
-sha512sums=('a727e8130f88547aff2912e4b6ff3ba1b2a525d24b853acbeb43aa69886d926188bb553847261314c530e98d35744697cbfeef76fb7b46152ab05b52beb2cded'
+sha512sums=('875d425f6110bdf152f09fb4d2984e3608a855c95af0da91af92dd61234064da9eda803dd13c8523fc11f295c3ef246148891f4abe8b8149e7949036ba849932'
             'bb5c1bbf07c52a68b123f40d35ffa1b09a0743003c734e53c0a0b23c4bb81a28c25b1be0c74b1507da8237db96b06f5e53baf6b6234bbc102e54602c30207291')
 
 options=(!strip)
