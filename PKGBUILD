@@ -3,7 +3,7 @@
 pkgbase=pdcom
 pkgname=(pdcom)
 pkgver=5.3.2
-pkgrel=3
+pkgrel=7
 pkgdesc="The Data Logging Service (DLS) is a data logging system for EtherLab, that is capable of collecting, compressing and storing high-frequency realtime data. The goal is, to allow the user unlimited and performant access to the stored data."
 arch=($CARCH)
 url="https://gitlab.com/etherlab.org/pdcom"
@@ -13,11 +13,10 @@ conflicts=(${pkgname})
 replaces=()
 depends=(
     expat
-    gcc-libs
-    glibc
     gnutls
     libsasl
     python
+    python-numpy
 )
 makedepends=(
     git
@@ -37,13 +36,15 @@ checkdepends=(
 backup=()
 options=()
 #install=${pkgname}.install
-source=(
-    "${pkgbase}-${pkgver}.tar.gz::${url}/-/archive/${pkgver}/${pkgbase}-${pkgver}.tar.gz")
+source=("${pkgbase}::git+${url}.git#tag=${pkgver}")
+sha256sums=('830801ade083009f78d87852a7cd05cb42e8094e36a85137fd16ae9c7ed30906')
 
-sha256sums=('de7b2b4394454cab40cc3665c1614d84fc81da25b7871c77e2accb7ecfd56db1')
+prepare() {
+    git -C "${srcdir}/${pkgname}" clean -dfx
+}
 
 build() {
-    cd "${srcdir}/${pkgbase}-${pkgver}"
+    cd "${srcdir}/${pkgbase}"
     cmake -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INSTALL_PREFIX=/usr \
         -Wno-dev \
@@ -56,8 +57,8 @@ build() {
 }
 
 package() {
-    DESTDIR="${pkgdir}" ninja -C "${srcdir}"/${pkgbase}-${pkgver}/build install
+    DESTDIR="${pkgdir}" ninja -C "${srcdir}"/${pkgbase}/build install
 
-    cd "${srcdir}"/${pkgbase}-${pkgver}/python
+    cd "${srcdir}"/${pkgbase}/python
     python -m installer --destdir="${pkgdir}" dist/*.whl
 }
