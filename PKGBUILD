@@ -3,7 +3,7 @@
 pkgname=flac-verifier-bin
 _pkgname=flac-verifier
 
-pkgver=4.2.0
+pkgver=4.2.2
 pkgrel=1
 
 pkgdesc='Forensic FLAC authenticity verifier: detects lossy transcodes, AI upscales and fake Hi-Res (desktop app and CLI)'
@@ -32,8 +32,8 @@ source=(
   "$url/releases/download/v$pkgver/FLAC_Verifier_${pkgver}-x86_64-linux.deb"
   "$url/releases/download/v$pkgver/flac-verifier-cli-${pkgver}-x86_64-unknown-linux-gnu.tar.gz"
 )
-sha256sums=('a0ea05db544ae62a030dfbb4ad0b5d6016fede5b3b82c5dde13d4779d1a371ea'
-  '568cc2fb53201e898cc2ec248e72c8d74330269bf98ff96d6c05cb3ec0445284')
+sha256sums=('620491f718310caa561c699e040661d6857a54bed33906d38357602e1ff2696f'
+  'b5996d85b4674c4df22b0a6acada8a859d9c8a4d23264cffcd28840e8f3b1811')
 
 package() {
   # Desktop app: keep the upstream layout. Tauri finds its GStreamer plugin under /usr/lib/FLAC Verifier.
