@@ -1,7 +1,7 @@
 pkgbase = open-pencil-bin
 	pkgdesc = AI-native design editor. Open-source Figma alternative built with Tauri.
-	pkgver = 0.17.0
-	pkgrel = 2
+	pkgver = 0.18.0
+	pkgrel = 1
 	url = https://github.com/open-pencil/open-pencil
 	arch = x86_64
 	license = MIT
@@ -11,9 +11,9 @@ pkgbase = open-pencil-bin
 	provides = open-pencil
 	conflicts = open-pencil
 	options = !strip
-	source = open-pencil-bin-0.17.0.deb::https://github.com/open-pencil/open-pencil/releases/download/v0.17.0/OpenPencil_0.17.0_amd64.deb
-	source = LICENSE::https://raw.githubusercontent.com/open-pencil/open-pencil/v0.17.0/LICENSE
-	sha256sums = 7eec51b1dc495195ab4c2a783784deb597d05c8d74cd464af3ad306b44c85c8d
+	source = open-pencil-bin-0.18.0.deb::https://github.com/open-pencil/open-pencil/releases/download/v0.18.0/OpenPencil_0.18.0_amd64.deb
+	source = LICENSE::https://raw.githubusercontent.com/open-pencil/open-pencil/v0.18.0/LICENSE
+	sha256sums = c2b24f0c690f9b7fdb7d8619e1c348b4d98c34392a5fb176f01ae481e9f077da
 	sha256sums = 38ac54d3b48ccb6b3c0044b37bec1d75c21c3dc38b34a5a8c52a3cea34ba514b
 
 pkgname = open-pencil-bin
