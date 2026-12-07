@@ -1,6 +1,6 @@
 pkgbase = exosphere
 	pkgdesc = Patch reporting for remote Unix systems with a CLI and TUI
-	pkgver = 3.0.4
+	pkgver = 3.0.5
 	pkgrel = 1
 	url = https://github.com/mrdaemon/exosphere
 	arch = any
@@ -23,7 +23,7 @@ pkgbase = exosphere
 	depends = python-rich
 	depends = python-textual
 	depends = python-yaml
-	source = https://files.pythonhosted.org/packages/source/e/exosphere_cli/exosphere_cli-3.0.4.tar.gz
-	sha256sums = a7ae8d0748d85f614757176d5ac4a1ec052dd343fa9fd6f0fc23ce6d1895b0dd
+	source = https://files.pythonhosted.org/packages/source/e/exosphere_cli/exosphere_cli-3.0.5.tar.gz
+	sha256sums = fdb752dc103c0ff3387105e30c6f5607ed5bdf8208a2da61d9db0add85a6ec9b
 
 pkgname = exosphere
