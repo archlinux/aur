@@ -1,6 +1,6 @@
 # Maintainer: Valentin Lukyanets <valikluks95@gmail.com>
 pkgname=sppy
-pkgver=0.6.1
+pkgver=0.7.1
 pkgrel=1
 pkgdesc="Watch videos in sync with friends: a Syncplay alternative (mpv or VLC)"
 arch=('x86_64')
@@ -27,7 +27,7 @@ optdepends=(
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
   'sppy.desktop')
-sha256sums=('414b41ba4c268553f9042b554a7860c89b7e50210f04abfbac86dca41017b30f'
+sha256sums=('dd4e4faf8a3673463e65c7653d2b3ce8683f3ffcec331134c53ea02fe2df84ac'
             '2f47059f4e4b3ffd331f13adcaadf07a0b1eeab53c488d2e964e12154c252326')
 
 prepare() {
@@ -49,6 +49,6 @@ package() {
   install -Dm755 target/dist/sppy -t "$pkgdir/usr/bin/"
   install -Dm644 "$srcdir/sppy.desktop" -t "$pkgdir/usr/share/applications/"
   install -Dm644 assets/sppy.svg -t "$pkgdir/usr/share/icons/hicolor/scalable/apps/"
-  install -Dm644 README.md client.toml.example -t "$pkgdir/usr/share/doc/$pkgname/"
+  install -Dm644 README.md examples/client.toml.example -t "$pkgdir/usr/share/doc/$pkgname/"
   install -Dm644 LICENSE-MIT LICENSE-APACHE -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
