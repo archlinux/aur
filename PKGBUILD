@@ -2,7 +2,7 @@
 
 pkgname=python-pytelegrambotapi-git
 _pkgname=pyTelegramBotAPI
-pkgver=r3345.115464bc
+pkgver=r9.4d33c38
 pkgrel=1
 pkgdesc="Python Telegram bot api - git"
 arch=('any')
