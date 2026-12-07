@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=rtg
-pkgver=0.1.20
+pkgver=0.1.21
 pkgrel=1
 _srcdir="rtg-${pkgver}"
 pkgdesc="Fast, vim-like Telegram TUI client, built on TDLib"
@@ -12,7 +12,7 @@ depends=('glibc' 'libgcc' 'libc++')
 makedepends=('cargo')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('962430eb6c989280cd64e32f7a3b49b80871adb99a8cc014be339f228c6effbb')
+sha256sums=('84e376c0e588560630e344d8508e2ca04e52e3e1ecb2b096dbb206f753d3894b')
 
 prepare() {
   cd "${_srcdir}"
