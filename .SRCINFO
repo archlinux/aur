@@ -1,0 +1,111 @@
+pkgbase = kokkos-rocm
+	pkgdesc = C++ performance portability programming ecosystem (with ROCm)
+	pkgver = 5.3.1
+	pkgrel = 1
+	url = https://github.com/kokkos/kokkos
+	arch = x86_64
+	license = Apache-2.0 WITH LLVM-exception
+	makedepends = cmake
+	depends = bash
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = hwloc
+	depends = libquadmath
+	depends = hip-runtime-amd
+	depends = rocm-openmp
+	depends = rocthrust
+	options = !lto
+	source = kokkos-5.3.1.tar.gz::https://github.com/kokkos/kokkos/archive/refs/tags/5.3.1.tar.gz
+	sha256sums = 65eee92984a3ea04358a5f3ee8d6c9bde2218319573ce162fc4cf34164d97374
+
+pkgname = kokkos-rocm-gfx906
+	pkgdesc = C++ performance portability programming ecosystem (with ROCm for GFX906)
+	provides = kokkos=5.3.1
+	provides = kokkos-rocm=5.3.1
+	conflicts = kokkos
+	conflicts = kokkos-rocm
+
+pkgname = kokkos-rocm-gfx908
+	pkgdesc = C++ performance portability programming ecosystem (with ROCm for GFX908)
+	provides = kokkos=5.3.1
+	provides = kokkos-rocm=5.3.1
+	conflicts = kokkos
+	conflicts = kokkos-rocm
+
+pkgname = kokkos-rocm-gfx90a
+	pkgdesc = C++ performance portability programming ecosystem (with ROCm for GFX90A)
+	provides = kokkos=5.3.1
+	provides = kokkos-rocm=5.3.1
+	conflicts = kokkos
+	conflicts = kokkos-rocm
+
+pkgname = kokkos-rocm-gfx942
+	pkgdesc = C++ performance portability programming ecosystem (with ROCm for GFX942)
+	provides = kokkos=5.3.1
+	provides = kokkos-rocm=5.3.1
+	conflicts = kokkos
+	conflicts = kokkos-rocm
+
+pkgname = kokkos-rocm-gfx942-apu
+	pkgdesc = C++ performance portability programming ecosystem (with ROCm for GFX942-APU)
+	provides = kokkos=5.3.1
+	provides = kokkos-rocm=5.3.1
+	conflicts = kokkos
+	conflicts = kokkos-rocm
+
+pkgname = kokkos-rocm-gfx950
+	pkgdesc = C++ performance portability programming ecosystem (with ROCm for GFX950)
+	provides = kokkos=5.3.1
+	provides = kokkos-rocm=5.3.1
+	conflicts = kokkos
+	conflicts = kokkos-rocm
+
+pkgname = kokkos-rocm-gfx1030
+	pkgdesc = C++ performance portability programming ecosystem (with ROCm for GFX1030)
+	provides = kokkos=5.3.1
+	provides = kokkos-rocm=5.3.1
+	conflicts = kokkos
+	conflicts = kokkos-rocm
+
+pkgname = kokkos-rocm-gfx1100
+	pkgdesc = C++ performance portability programming ecosystem (with ROCm for GFX1100)
+	provides = kokkos=5.3.1
+	provides = kokkos-rocm=5.3.1
+	conflicts = kokkos
+	conflicts = kokkos-rocm
+
+pkgname = kokkos-rocm-gfx1101
+	pkgdesc = C++ performance portability programming ecosystem (with ROCm for GFX1101)
+	provides = kokkos=5.3.1
+	provides = kokkos-rocm=5.3.1
+	conflicts = kokkos
+	conflicts = kokkos-rocm
+
+pkgname = kokkos-rocm-gfx1103
+	pkgdesc = C++ performance portability programming ecosystem (with ROCm for GFX1103)
+	provides = kokkos=5.3.1
+	provides = kokkos-rocm=5.3.1
+	conflicts = kokkos
+	conflicts = kokkos-rocm
+
+pkgname = kokkos-rocm-gfx1151
+	pkgdesc = C++ performance portability programming ecosystem (with ROCm for GFX1151)
+	provides = kokkos=5.3.1
+	provides = kokkos-rocm=5.3.1
+	conflicts = kokkos
+	conflicts = kokkos-rocm
+
+pkgname = kokkos-rocm-gfx1152
+	pkgdesc = C++ performance portability programming ecosystem (with ROCm for GFX1152)
+	provides = kokkos=5.3.1
+	provides = kokkos-rocm=5.3.1
+	conflicts = kokkos
+	conflicts = kokkos-rocm
+
+pkgname = kokkos-rocm-gfx1201
+	pkgdesc = C++ performance portability programming ecosystem (with ROCm for GFX1201)
+	provides = kokkos=5.3.1
+	provides = kokkos-rocm=5.3.1
+	conflicts = kokkos
+	conflicts = kokkos-rocm
