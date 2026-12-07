@@ -1,6 +1,6 @@
 pkgbase = nvbeam-bin
 	pkgdesc = Fast, native Neovim GUI client built with Qt6 and C++ (prebuilt)
-	pkgver = 0.3.3
+	pkgver = 0.3.4
 	pkgrel = 1
 	url = https://github.com/mareksamec/nvbeam
 	arch = x86_64
@@ -10,12 +10,12 @@ pkgbase = nvbeam-bin
 	depends = syntax-highlighting
 	depends = neovim>=0.10
 	depends = hicolor-icon-theme
-	provides = nvbeam=0.3.3
+	provides = nvbeam=0.3.4
 	conflicts = nvbeam
 	conflicts = nvbeam-git
 	options = !strip
 	options = !debug
-	source = nvbeam-0.3.3-1-x86_64.pkg.tar.zst::https://github.com/mareksamec/nvbeam/releases/download/v0.3.3/nvbeam-0.3.3-1-x86_64.pkg.tar.zst
-	sha256sums = 24fec244243aca7a23f7616b74c00e8b63c03e7747b1866bd304845135f144a8
+	source = nvbeam-0.3.4-1-x86_64.pkg.tar.zst::https://github.com/mareksamec/nvbeam/releases/download/v0.3.4/nvbeam-0.3.4-1-x86_64.pkg.tar.zst
+	sha256sums = c8d8b394e816e2e1aa431ebcff728b117870e16ae7e1962b773403e0d60a46d7
 
 pkgname = nvbeam-bin
