@@ -3,7 +3,7 @@
 pkgname=markdown
 pkgdesc='A markdown parser for Ada.'
 pkgver=27.0w
-pkgrel=1
+pkgrel=2
 
 url='https://github.com/AdaCore/markdown'
 arch=(i686 x86_64)
@@ -22,7 +22,7 @@ build()
 {
     cd "${srcdir}/${_srcdir}"
 
-    make BUILD_MODE=prod all
+    make BUILD_MODE=prod BUILD_PROFILE=release all
 }
 
 
@@ -31,6 +31,7 @@ package()
     cd "${srcdir}/${_srcdir}"
 
     make BUILD_MODE=prod \
+         BUILD_PROFILE=release \
          DESTDIR="${pkgdir}" \
          install
 
