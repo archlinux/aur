@@ -3,7 +3,7 @@
 # Maintainer: Claudio Netto <nettinhorama@gmail.com>
 
 pkgname='tsuru-bin'
-pkgver=1.38.1
+pkgver=1.39.0
 pkgrel=1
 pkgdesc='tsuru-client is a tsuru command line tool for application developers.'
 url='https://tsuru.io'
@@ -13,10 +13,10 @@ provides=('tsuru')
 conflicts=('tsuru')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/tsuru/tsuru-client/releases/download/v${pkgver}/tsuru_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('f0d419b42ee5e082b69e091ca82485d001d0d8611d5a5c3b2af21ad67350fed8')
+sha256sums_aarch64=('bff90e9aadaa18d899b04823f1b4b96ab3d48a0fcc83b46deae9db53681041e2')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/tsuru/tsuru-client/releases/download/v${pkgver}/tsuru_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('7d8ca839ba420a533b735750ac2b1ee534cfa10b632cb35c3dd3539ed0125dd6')
+sha256sums_x86_64=('7fcde505087c4654852dbc8b6fb525a386497762b1558deb0ff6d05fedbd2a70')
 
 package() {
   install -Dm755 "./tsuru" "${pkgdir}/usr/bin/tsuru"
