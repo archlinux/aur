@@ -1,24 +1,37 @@
 pkgbase = chatgtk_client-git
 	pkgdesc = GTK3 client for OpenAI, Gemini, Grok and Claude APIs with voice and tools
-	pkgver = 0.2.278.g1bb3aa0
-	pkgrel = 2
+	pkgver = 0.2.281.g9bb6ee1
+	pkgrel = 1
 	url = https://github.com/rabfulton/ChatGTK
 	arch = any
 	license = MIT
 	makedepends = git
 	depends = python
-	depends = python-openai
+	depends = python-openai>=1.66.0
 	depends = python-gobject
 	depends = python-sounddevice
 	depends = python-soundfile
 	depends = python-numpy
-	depends = python-websockets
-	depends = python-requests
+	depends = python-websockets>=12.0
+	depends = python-requests>=2.0.0
+	depends = gdk-pixbuf2
+	depends = glib2
 	depends = gtk3
 	depends = gtksourceview4
+	depends = hicolor-icon-theme
+	depends = pango
 	optdepends = texlive-latexrecommended: LaTeX support for math rendering
+	optdepends = texlive-fontsrecommended: Fonts for LaTeX math rendering
+	optdepends = texlive-latexextra: Additional LaTeX packages for PDF export
+	optdepends = texlive-xetex: XeLaTeX engine for PDF export
+	optdepends = ttf-dejavu: Fonts for PDF export
 	optdepends = beets: Music library management for the music control tool
+	optdepends = mpv: Default player for music playback
 	optdepends = playerctl: MPRIS control for music playback
+	optdepends = poppler: PDF document import
+	optdepends = tesseract: OCR document import (also requires poppler and language data)
+	optdepends = tesseract-data-eng: English language data for the default OCR pipeline
+	optdepends = python-keyring: Store API keys in the system keyring
 	optdepends = python-qdrant-client: Semantic memory feature
 	optdepends = python-sentence-transformers: Local embeddings for memory (optional if using hosted embeddings)
 	provides = chatgtk_client
