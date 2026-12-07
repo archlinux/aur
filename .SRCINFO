@@ -1,6 +1,6 @@
 pkgbase = gh-infra-bin
 	pkgdesc = Declarative GitHub infrastructure management via YAML
-	pkgver = 0.22.1
+	pkgver = 0.22.2
 	pkgrel = 1
 	url = https://github.com/babarot/gh-infra
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = gh-infra-bin
 	provides = gh-infra
 	conflicts = gh-infra
 	options = !debug
-	source_x86_64 = gh-infra-bin-0.22.1-x86_64.tar.gz::https://github.com/babarot/gh-infra/releases/download/v0.22.1/gh-infra_linux_amd64.tar.gz
-	sha256sums_x86_64 = f814a99c93c6af74ffa71d64381209f77a0e649d22e035cda50d4d91b3b14c6e
-	source_aarch64 = gh-infra-bin-0.22.1-aarch64.tar.gz::https://github.com/babarot/gh-infra/releases/download/v0.22.1/gh-infra_linux_arm64.tar.gz
-	sha256sums_aarch64 = 04c36cec43f309266d02b03d7b154567f65ed90a87b92a6c529ca140158032bb
+	source_x86_64 = gh-infra-bin-0.22.2-x86_64.tar.gz::https://github.com/babarot/gh-infra/releases/download/v0.22.2/gh-infra_linux_amd64.tar.gz
+	sha256sums_x86_64 = 01b92fd282cb728222e25fdfbe422de3d3bd777557dec0051aa3b47eb95f7d87
+	source_aarch64 = gh-infra-bin-0.22.2-aarch64.tar.gz::https://github.com/babarot/gh-infra/releases/download/v0.22.2/gh-infra_linux_arm64.tar.gz
+	sha256sums_aarch64 = 019ab510d3023351861b9e390229ce72342e10d57c88f20455e99ae353ef286f
 
 pkgname = gh-infra-bin
