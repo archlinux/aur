@@ -2,7 +2,7 @@
 
 pkgname=rustcord-bin
 _pkgname=rustcord
-pkgver=0.4.45
+pkgver=0.4.46
 pkgrel=1
 pkgdesc="Unofficial lightweight native Discord client written in Rust"
 arch=('x86_64')
@@ -15,7 +15,7 @@ provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 options=('!strip' '!debug')
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/RustCord-${pkgver}-linux-x86_64.tar.gz")
-sha256sums_x86_64=('c250a64f5ff24377305b03e19297cfa6130e24d485127eebbb17147657e0aa6e')
+sha256sums_x86_64=('843f7010f5f600b4445d42437444a687689b8c22ce5cb7448585871ac97148fc')
 
 package() {
   cd "RustCord-${pkgver}-linux-x86_64"
