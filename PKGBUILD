@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Git-native feed reader"
 
-pkgver=3.0.1
+pkgver=3.1.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,9 +29,9 @@ options=('!strip')
 source=("README-${pkgver}.md::${_ghurlraw}/readme.md")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_barch[1]}.tar.gz")
-sha256sums=('d51e62be76251a1ec8402fb5a22bc3e5fc0024cec53ded4d20419de521c71ef8')
-sha256sums_x86_64=('8b7dcd88316cc29a12c1dd3b7ceb51ba6c029b1f3da1ad516a15e61678687012')
-sha256sums_aarch64=('3119202ce8656279fce404774e33d34f8ccdbe654776d08373525e94cf89f3bd')
+sha256sums=('c0d703aa1db106bd00f28ed9772c2b1e504da25038f511744f6bb829e6852785')
+sha256sums_x86_64=('c5dadae3ff1ff05b7107c5fb2d86c638a00ad233f1364295ec440f9ad92c2749')
+sha256sums_aarch64=('c2b8a2bae3eeab94b515c3325b910ae2bdb8ddac1859c7deea0e71a249fec5ec')
 
 
 package() {
