@@ -1,6 +1,6 @@
 pkgname=viseron
 pkgver=include(`.version')dnl
-pkgrel=2
+pkgrel=1
 pkgdesc="Self-hosted, local only NVR with object detection"
 arch=('x86_64')
 url="https://github.com/roflcoopter/viseron"
@@ -12,7 +12,7 @@ depends=(
     'python-gobject'
     'python-numpy'
     'python-pillow'
-    'python-psycopg2'
+    'python-psycopg'
     'python-pytorch'
     'python-requests'
     'python-scikit-learn'
@@ -57,7 +57,7 @@ prepare() {
   done
 
   sed -i 's/==/>=/' requirements.txt
-  sed -i '/^dlib[<=>]=/d' requirements.txt
+  sed -i '/^\(dlib\|psycopg2-binary\)[<=>]/d' requirements.txt
 }
 
 build() {
@@ -102,5 +102,6 @@ package() {
   cp -r manager.py viseron "$pkgdir/usr/lib/viseron/"
 
   pip cache purge
+  find "$pkgdir/usr/lib/viseron" -maxdepth 2 -type f -exec grep -IlZ "$pkgdir" {} + | xargs -0r sed -i "s|$pkgdir||g"
   find "$pkgdir/usr/lib/viseron" -type d -name "__pycache__" -exec rm -rf {} +
 }
