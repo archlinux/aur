@@ -3,8 +3,8 @@
 _author=backslash-app
 _basename=backslash
 pkgname=${_basename}
-pkgver=0.7.0
-pkgrel=2
+pkgver=0.8.2
+pkgrel=1
 pkgdesc="A fast, extensible launcher for Linux"
 
 license=('MIT')
@@ -25,7 +25,7 @@ optdepends=('bubblewrap: Sandbox for non-TypeScript extensions'
 options=('!strip' '!debug')
 
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('aae2a7da83ba31871f4517e218924939fc648f838b088ea1e97344484045c3f3')
+sha256sums=('ab8bbbd19d20ba638f450bfb5290a511aaa95115afea271992c8ad535345ab01')
 
 build() {
     cd "${pkgname}-${pkgver}"
