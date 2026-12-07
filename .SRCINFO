@@ -1,6 +1,6 @@
 pkgbase = audiovek-gui
 	pkgdesc = Control Bose Bluetooth headphones and speakers (GTK 4 window)
-	pkgver = 0.12.0
+	pkgver = 0.12.1
 	pkgrel = 1
 	url = https://github.com/airvzxf/audiovek
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = audiovek-gui
 	provides = bose-connect-gui
 	conflicts = bose-connect-gui
 	replaces = bose-connect-gui
-	source = audiovek-gui-0.12.0.tar.gz::https://github.com/airvzxf/audiovek/archive/refs/tags/v0.12.0.tar.gz
-	sha256sums = 406328d27c91c8f0d422044eca698a01ba0f954c342f4879d080105a00820ce2
+	source = audiovek-gui-0.12.1.tar.gz::https://github.com/airvzxf/audiovek/archive/refs/tags/v0.12.1.tar.gz
+	sha256sums = 0c3c75e63142f961e46fc73375070ec5f5f21204575ceda0a2981720ce7e714d
 
 pkgname = audiovek-gui
