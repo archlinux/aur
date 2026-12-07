@@ -1,0 +1,18 @@
+pkgbase = sculta-bin
+	pkgdesc = Pure-Rust headless 3D polyhedral modeling engine for AI agents - CLI (static binary)
+	pkgver = 0.4.6
+	pkgrel = 1
+	url = https://github.com/wrong-nebula/sculta
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	provides = sculta
+	conflicts = sculta
+	options = !strip
+	options = !debug
+	source_x86_64 = sculta-bin-0.4.6-x86_64.tar.gz::https://github.com/wrong-nebula/sculta/releases/download/v0.4.6/forma-linux-x86_64-musl.tar.gz
+	sha256sums_x86_64 = 28716daf052b2cbb61773b75af420fb7f5ccf04e3617fb230baa583d2966fcd4
+	source_aarch64 = sculta-bin-0.4.6-aarch64.tar.gz::https://github.com/wrong-nebula/sculta/releases/download/v0.4.6/forma-linux-aarch64-musl.tar.gz
+	sha256sums_aarch64 = 834b47f404d839d8c5e87c5c0948fba8868d5cf6e2d9c7588976b7ae2a8a8e51
+
+pkgname = sculta-bin
