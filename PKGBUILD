@@ -11,8 +11,8 @@ url="https://github.com/stolk/${_name}"
 license=('MIT')
 depends=('glibc')
 makedepends=('git')
-provides=("${pkgname%-git}")
-conflicts=("${pkgname%-git}")
+provides=("${_name}")
+conflicts=("${_name}")
 
 source=("$pkgname::git+$url#branch=main")
 sha256sums=('SKIP')
