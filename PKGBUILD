@@ -1,9 +1,9 @@
 # Maintainer: robertfoster
 pkgname=meshcore-open-bin
 _pkgname="${pkgname%-bin}"
-pkgver=9.5.2 # renovate: datasource=github-releases depName=zjs81/meshcore-open extractVersion=^PRE-BETA-(?<version>.+)$
-pkgrel=2
-_ortver=1.22.0 # must match the VERS_x.y.z symbol version libflutter_onnxruntime_plugin.so links against
+pkgver=99.0.4 # renovate: datasource=github-releases depName=zjs81/meshcore-open extractVersion=^BETA-(?<version>.+)$
+_build=30 # pubspec.yaml build number, part of the asset name; bump it with pkgver
+pkgrel=1
 pkgdesc="Open-source Flutter client for MeshCore LoRa mesh networking devices"
 arch=('x86_64')
 url="https://github.com/zjs81/meshcore-open"
@@ -14,57 +14,47 @@ optdepends=('vulkan-icd-loader: GPU acceleration for on-device message translati
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 options=('!strip')
-source=("${pkgname}-${pkgver}.zip::${url}/releases/download/PRE-BETA-${pkgver}/meshcore-linux-release.zip"
-  "LICENSE::https://raw.githubusercontent.com/zjs81/meshcore-open/PRE-BETA-${pkgver}/LICENSE"
-  "https://github.com/microsoft/onnxruntime/releases/download/v${_ortver}/onnxruntime-linux-x64-${_ortver}.tgz"
+source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/BETA-${pkgver}/${_pkgname}-${pkgver}%2B${_build}-linux-x64.tar.gz"
+  "LICENSE-${pkgver}::https://raw.githubusercontent.com/zjs81/meshcore-open/BETA-${pkgver}/LICENSE"
   "${_pkgname}.desktop")
 
 prepare() {
-  cd "${srcdir}/bundle"
+  cd "${srcdir}/${_pkgname}"
 
   # the bundle is AOT (lib/libapp.so carries the Dart snapshots), so the leftover
-  # JIT kernel is 111 MiB of never-loaded payload
+  # JIT kernel is 132 MiB of never-loaded payload
   rm data/flutter_assets/kernel_blob.bin
 
-  # upstream ships build-host and bazel-tree RUNPATHs, so these libraries cannot
-  # find the ones shipped next to them (libonnxruntime.so.1, libLiteRt.so, ...)
+  # upstream ships build-host RUNPATHs, so these plugins cannot find the
+  # libraries shipped next to them (libflutter_linux_gtk.so, libonnxruntime.so.1)
   # $ORIGIN is a literal for the dynamic linker, not a shell variable
-  # shellcheck disable=SC2016
   local _lib
   for _lib in libfile_selector_linux_plugin libflutter_onnxruntime_plugin \
-    liburl_launcher_linux_plugin libLiteRtLm libLiteRtTopKWebGpuSampler; do
+    liburl_launcher_linux_plugin; do
+    # shellcheck disable=SC2016
     patchelf --set-rpath '$ORIGIN' "lib/${_lib}.so"
   done
 
-  # upstream stopped shipping libonnxruntime in the release zip; the plugin binds
-  # OrtGetApiBase@VERS_1.22.0, which the system onnxruntime cannot satisfy
-  install -m755 "${srcdir}/onnxruntime-linux-x64-${_ortver}/lib/libonnxruntime.so.${_ortver}" lib/
-  ln -sf "libonnxruntime.so.${_ortver}" lib/libonnxruntime.so.1
-  ln -sf libonnxruntime.so.1 lib/libonnxruntime.so
-
   # upstream duplicates every versioned library as a full copy
   local _soname
-  for _soname in lib/*.so.0; do
-    ln -sf "${_soname##*/}" "${_soname%.0}"
+  for _soname in lib/*.so.0 lib/libonnxruntime.so.1; do
+    ln -sf "${_soname##*/}" "${_soname%.[01]}"
   done
 }
 
 package() {
   install -d "${pkgdir}/usr/lib/${_pkgname}" "${pkgdir}/usr/bin"
-  cp -a "${srcdir}/bundle/." "${pkgdir}/usr/lib/${_pkgname}/"
+  cp -a "${srcdir}/${_pkgname}/." "${pkgdir}/usr/lib/${_pkgname}/"
   ln -s "/usr/lib/${_pkgname}/meshcore_open" "${pkgdir}/usr/bin/${_pkgname}"
 
   install -Dm644 "${srcdir}/${_pkgname}.desktop" \
     "${pkgdir}/usr/share/applications/${_pkgname}.desktop"
-  install -Dm644 "${srcdir}/bundle/data/flutter_assets/assets/images/mesh-icon.png" \
+  install -Dm644 "${srcdir}/${_pkgname}/data/flutter_assets/assets/images/mesh-icon.png" \
     "${pkgdir}/usr/share/pixmaps/${_pkgname}.png"
-  install -Dm644 "${srcdir}/LICENSE" \
+  install -Dm644 "${srcdir}/LICENSE-${pkgver}" \
     "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
-  install -Dm644 "${srcdir}/onnxruntime-linux-x64-${_ortver}/LICENSE" \
-    "${pkgdir}/usr/share/licenses/${pkgname}/onnxruntime/LICENSE"
 }
 
-sha256sums=('fe8cc963efedade6d49a81ae6245c6b4e6b94f169f6663689dbff3cd073fbdd9'
+sha256sums=('41f3ba662e9666a601aa65a240a13345c5d0eb0590d379e674a0b231ea0083b7'
             '00fb1faaf18628b7be50522b3ae5c42af771ac3bb1e7907dd35338f39fb000fa'
-            '8344d55f93d5bc5021ce342db50f62079daf39aaafb5d311a451846228be49b3'
             '42ab4bb9a565b5caa26d77cca02d7cdc044b7b2703275e500ef579b699c62d36')
