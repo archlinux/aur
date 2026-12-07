@@ -6,12 +6,13 @@
 pkgname=xmlada
 pkgdesc='An XML parser for Ada.'
 pkgver=27.0w
-pkgrel=1
+pkgrel=2
 epoch=1
 
 arch=(x86_64 aarch64)
 url='https://github.com/AdaCore/xmlada'
-license=(GPL-3.0 custom)
+license=('GPL-3.0-or-later WITH GCC-exception-3.1')
+options=(!lto)
 
 makedepends=(gprbuild gcc-ada)
 conflicts=($pkgname-git)
