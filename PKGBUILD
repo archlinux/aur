@@ -1,7 +1,7 @@
 # Maintainer: Damjan Georgievski <gdamjan@gmail.com>
 pkgname=go2tv
 # renovate: datasource=github-tags depName=alexballas/go2tv
-pkgver=2.9.0
+pkgver=2.10.0
 pkgrel=1
 pkgdesc='Cast media files to Smart TVs and Chromecast devices'
 arch=('x86_64')
@@ -36,4 +36,4 @@ package() {
   install -Dm644 $pkgname-$pkgver/assets/go2tv-icon-color.svg "$pkgdir"/usr/share/icons/hicolor/scalable/apps/app.go2tv.go2tv.svg
 }
 
-sha256sums=('058d1c948f649d0f30e047061e3d7f6d909c3fe6cf003339918b8b077c9d1b55')
+sha256sums=('0643c2254a6c176fc540839490ae1a213cdc9079eeb792f391433611e0dd4c8f')
