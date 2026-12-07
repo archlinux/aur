@@ -8,9 +8,10 @@ pkgrel=1
 
 arch=(i686 x86_64)
 url=https://github.com/Blady-Com/florist
-license=(GPL3)
+license=(GPL-2.0-or-later)
 
 depends=(gcc-ada)
+makedepends=(git gprbuild)
 options=(staticlibs !strip)
 
 source=(git+https://github.com/Blady-Com/florist.git
