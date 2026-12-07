@@ -1,6 +1,6 @@
 pkgbase = procoder-bin
 	pkgdesc = Senior-developer discipline for AI coding agents
-	pkgver = 3.13.0
+	pkgver = 3.14.0
 	pkgrel = 1
 	url = https://github.com/azrtydxb/procoder
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = procoder-bin
 	provides = procoder
 	conflicts = procoder
 	options = !debug
-	source = procoder-bin-3.13.0-LICENSE::https://raw.githubusercontent.com/azrtydxb/procoder/v3.13.0/LICENSE
+	source = procoder-bin-3.14.0-LICENSE::https://raw.githubusercontent.com/azrtydxb/procoder/v3.14.0/LICENSE
 	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
-	source_x86_64 = procoder-bin-3.13.0-x86_64::https://github.com/azrtydxb/procoder/releases/download/v3.13.0/procoder-linux-amd64
-	sha256sums_x86_64 = f7151ee6e477495ac883d96e640ef351b7f3dae0ea217aea2060e1c924f4d4c1
-	source_aarch64 = procoder-bin-3.13.0-aarch64::https://github.com/azrtydxb/procoder/releases/download/v3.13.0/procoder-linux-arm64
-	sha256sums_aarch64 = 636a982ef7deac52cc2c5ed8e5e224c7713312c6c7b910bfae3d2d91771c0e12
+	source_x86_64 = procoder-bin-3.14.0-x86_64::https://github.com/azrtydxb/procoder/releases/download/v3.14.0/procoder-linux-amd64
+	sha256sums_x86_64 = 8b9c21a906a2926431e632a871218057af682ee157e45bfd4e08abba5c420263
+	source_aarch64 = procoder-bin-3.14.0-aarch64::https://github.com/azrtydxb/procoder/releases/download/v3.14.0/procoder-linux-arm64
+	sha256sums_aarch64 = d3360384475f4db867d2dabf5bf7d892cd64ebd1f15b4b2542feb59e1ae11b5f
 
 pkgname = procoder-bin
