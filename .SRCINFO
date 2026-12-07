@@ -1,6 +1,6 @@
 pkgbase = vidbee-bin
 	pkgdesc = A free, open-source desktop app that turns video and audio into an organized, searchable library. Download media from 1000+ supported sites or import local files.
-	pkgver = 2.5.0
+	pkgver = 2.6.0
 	pkgrel = 1
 	url = https://vidbee.org/
 	arch = x86_64
@@ -10,17 +10,17 @@ pkgbase = vidbee-bin
 	depends = yt-dlp
 	depends = deno
 	depends = nodejs
-	provides = vidbee=2.5.0
+	provides = vidbee=2.6.0
 	conflicts = vidbee
 	options = !emptydirs
 	options = !strip
-	source = vidbee-2.5.0.deb::https://github.com/nexmoe/VidBee/releases/download/v2.5.0/vidbee_2.5.0_amd64.deb
-	source = LICENSE-2.5.0::https://raw.githubusercontent.com/nexmoe/VidBee/v2.5.0/LICENSE
+	source = vidbee-2.6.0.deb::https://github.com/nexmoe/VidBee/releases/download/v2.6.0/vidbee_2.6.0_amd64.deb
+	source = LICENSE-2.6.0::https://raw.githubusercontent.com/nexmoe/VidBee/v2.6.0/LICENSE
 	source = vidbee.js
 	source = vidbee.sh
-	sha256sums = 126a86ae75e77074aa297aa4011181c90b0f242e1233622e4244795545a58718
+	sha256sums = 047d04aef807adb94387abcb13628ee152b353760429b4d9fb600562801e638e
 	sha256sums = 5cde322cd1fd10c409c8597eed127a08baa6c73b9430312de1aeb05f1dbb4953
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = d1e4e7e73d690e97039739dd1bf8f1eb046c2fd7e44305b15008ad842a503904
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = vidbee-bin
