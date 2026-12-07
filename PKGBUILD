@@ -2,7 +2,7 @@
 # Maintainer: Martin Wimpress <code@wimpress.io>
 
 pkgname='tailor-bin'
-pkgver=0.8.2
+pkgver=0.9.0
 pkgrel=1
 pkgdesc='Ready-to-wear project templates for GitHub repositories.'
 url='https://github.com/wimpysworld/tailor'
@@ -12,10 +12,10 @@ provides=('tailor')
 conflicts=('tailor')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/wimpysworld/tailor/releases/download/v${pkgver}/tailor_${pkgver}_arm64.tar.gz")
-sha256sums_aarch64=('5ba0f0d14ecfffb3eada221f6fdbcbfd4f8ad0610eadff625005727920dc80c7')
+sha256sums_aarch64=('18cc90f1ad16b8c689930bcc689745c401ee1f4f57bb35ecfffd9d8dc8e8abd9')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/wimpysworld/tailor/releases/download/v${pkgver}/tailor_${pkgver}_amd64.tar.gz")
-sha256sums_x86_64=('515a49d54cae87cb370c00b0aa0089adafd29ba51d1e0caa26f606c97a6b5e66')
+sha256sums_x86_64=('17fca93f535cb9d44ee0a98a1b828d1a8cf255453ed7f199d6cfb53d50033f7c')
 
 package() {
   install -Dm755 tailor "${pkgdir}/usr/bin/tailor"
