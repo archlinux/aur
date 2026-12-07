@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Tomodoro
+GenericName=Pomodoro Timer
+Comment=Focus on tasks and take regular breaks
+Exec=tomodoro
+Icon=com.tomodoro.desktop
+Terminal=false
+Categories=Utility;Clock;
+Keywords=Pomodoro;Timer;Focus;
+StartupWMClass=com.tomodoro.desktop
