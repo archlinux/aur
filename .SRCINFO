@@ -1,6 +1,6 @@
 pkgbase = aitd-bin
 	pkgdesc = Ait headless daemon (prebuilt release)
-	pkgver = 0.3.8
+	pkgver = 0.3.9
 	pkgrel = 1
 	url = https://github.com/ait-app/ait
 	arch = x86_64
@@ -14,13 +14,13 @@ pkgbase = aitd-bin
 	depends = bubblewrap>=0.8.0
 	optdepends = openssh: SSH Git remotes
 	optdepends = systemd: user service management
-	provides = aitd=0.3.8
+	provides = aitd=0.3.9
 	conflicts = aitd
 	options = !strip
 	options = !debug
-	source = https://github.com/ait-app/ait/releases/download/v0.3.8/Ait-0.3.8-daemon-linux-x64.tar.gz
+	source = https://github.com/ait-app/ait/releases/download/v0.3.9/Ait-0.3.9-daemon-linux-x64.tar.gz
 	source = aitd.service
-	sha256sums = c420fe3b495cc8ff6c1a048cf89a38fa9607f7fafcaa3af82e3dab59c7831561
+	sha256sums = 1d96a024c337b99b185cff2ca7a039ba02560a908495f0fe563eca1d0531ffc3
 	sha256sums = 8d4f2659b311dab569bfcd10542ea74bdc2d482ef1b36dca143e5edc2b493699
 
 pkgname = aitd-bin
