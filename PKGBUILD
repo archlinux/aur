@@ -13,10 +13,10 @@ conflicts=('xianyu-cli')
 depends=('ca-certificates')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/Microck/xianyu-cli/releases/download/v${pkgver}/xianyu_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('1f8dab3ce9d24f2667a76f6977971436c7aab7ac2e7f42f5d20de97d82ec39a6')
+sha256sums_aarch64=('93c5286cddc574cba5b5b89db713207fa39021d65df5960b3c365f52f40ed670')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/Microck/xianyu-cli/releases/download/v${pkgver}/xianyu_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('dd55aae5051e319435314332c1aad863f38a7a1c48ea6f4cdde64d9254c78547')
+sha256sums_x86_64=('8e9e2be7b221548989a0bd8489c6b27012c2ae7e3451b76e31594a34d2163ee7')
 
 package() {
   install -Dm755 "./xianyu" "${pkgdir}/usr/bin/xianyu"
