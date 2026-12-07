@@ -1,4 +1,4 @@
-# Maintainer: Coraline Shuryn <coraline.shuryn@gmail.com>
+# Maintainer: Viridian <viridivn AT proton DOT me>
 pkgname=gemini-cli-git
 _pkgname=gemini-cli
 epoch=1
