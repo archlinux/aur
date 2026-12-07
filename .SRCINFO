@@ -1,0 +1,19 @@
+pkgbase = keycap-git
+	pkgdesc = Hyprland keybinds drawn on a keyboard (GTK4), built from git
+	pkgver = 0.1.0.r0.g2d1ccfe
+	pkgrel = 1
+	url = https://github.com/TheKrewApp/keycap
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = git
+	makedepends = go
+	depends = glibc
+	depends = gtk4
+	optdepends = hyprland: the binds it shows
+	provides = keycap
+	conflicts = keycap
+	conflicts = keycap-bin
+	source = keycap-git::git+https://github.com/TheKrewApp/keycap.git
+	sha256sums = SKIP
+
+pkgname = keycap-git
