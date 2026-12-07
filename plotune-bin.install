@@ -1,0 +1,18 @@
+post_install() {
+    # The pacman sysusers hook runs after this script; the rule's group must exist before the trigger below.
+    systemd-sysusers plotune.conf 2>/dev/null || true
+    udevadm control --reload-rules 2>/dev/null || true
+    udevadm trigger --subsystem-match=usb --attr-match=idVendor=1248 2>/dev/null || true
+    echo ">>> Plotune Desk opens devices as your user:"
+    echo ">>>   serial ports:       sudo usermod -aG uucp \"\$USER\""
+    echo ">>>   USB CAN interfaces: sudo usermod -aG plugdev \"\$USER\""
+    echo ">>> then log out and in again."
+}
+
+post_upgrade() {
+    post_install
+}
+
+post_remove() {
+    udevadm control --reload-rules 2>/dev/null || true
+}
