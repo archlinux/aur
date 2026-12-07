@@ -7,10 +7,15 @@ pkgrel=1
 
 url=https://github.com/AdaCore/gnatdoc
 arch=(i686 x86_64)
-license=(GPL-3.0-or-later Apache-2.0 custom)
+license=(GPL-3.0-or-later 'GPL-3.0-or-later WITH GCC-exception-3.1' 'Apache-2.0 WITH LLVM-exception')
 
 depends=(gnatcoll-core markdown libadalang)
-makedepends=(gprbuild)
+makedepends=(gprbuild
+             python-sphinx
+             python-sphinx_rtd_theme
+             texlive-binextra
+             texlive-fontsrecommended
+             texlive-latexextra)
 
 options=(!strip)
 
