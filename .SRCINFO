@@ -1,6 +1,6 @@
 pkgbase = wifi-heatmapper-bin
 	pkgdesc = Measure Wi-Fi signal strength and throughput and draw heat maps on a floor plan (prebuilt AppImage)
-	pkgver = 0.9.0
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/hnykda/wifi-heatmapper
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = wifi-heatmapper-bin
 	provides = wifi-heatmapper
 	conflicts = wifi-heatmapper
 	options = !strip
-	source_x86_64 = wifi-heatmapper-bin-0.9.0.AppImage::https://github.com/hnykda/wifi-heatmapper/releases/download/v0.9.0/WiFi.Heatmapper_0.9.0_amd64.AppImage
-	sha256sums_x86_64 = b4091465ad7f78c260ffa51e66237f3efd5c72046d77345a5cb72794a5dbd3bc
+	source_x86_64 = wifi-heatmapper-bin-1.0.0.AppImage::https://github.com/hnykda/wifi-heatmapper/releases/download/v1.0.0/WiFi.Heatmapper_1.0.0_amd64.AppImage
+	sha256sums_x86_64 = 9649bfc863ce594a2a2020ab77627ac2e70d8fec9b6400c2fcdd065c7dfe8936
 
 pkgname = wifi-heatmapper-bin

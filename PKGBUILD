@@ -2,7 +2,7 @@
 # Upstream does not provide an Arch package; this wraps the official
 # prebuilt AppImage from the corresponding GitHub release.
 pkgname=wifi-heatmapper-bin
-pkgver=0.9.0
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="Measure Wi-Fi signal strength and throughput and draw heat maps on a floor plan (prebuilt AppImage)"
 arch=('x86_64')
@@ -13,7 +13,7 @@ optdepends=('iperf3: throughput (speed) measurement against an iperf3 server')
 provides=('wifi-heatmapper')
 conflicts=('wifi-heatmapper')
 source_x86_64=("${pkgname}-${pkgver}.AppImage::https://github.com/hnykda/wifi-heatmapper/releases/download/v${pkgver}/WiFi.Heatmapper_${pkgver}_amd64.AppImage")
-sha256sums_x86_64=('b4091465ad7f78c260ffa51e66237f3efd5c72046d77345a5cb72794a5dbd3bc')
+sha256sums_x86_64=('9649bfc863ce594a2a2020ab77627ac2e70d8fec9b6400c2fcdd065c7dfe8936')
 options=('!strip')
 
 package() {
