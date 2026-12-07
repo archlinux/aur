@@ -1,6 +1,6 @@
 pkgbase = keychron-assist-linux-bin
 	pkgdesc = Unofficial Linux port of Keychron Assistant: share keyboard and mouse with Windows/macOS PCs, send files
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/Tymon3310/keychron-assist-linux
 	install = keychron-assist-linux.install
@@ -12,10 +12,10 @@ pkgbase = keychron-assist-linux-bin
 	depends = hicolor-icon-theme
 	provides = keychron-assist-linux
 	conflicts = keychron-assist-linux
-	noextract = keychron-assist-linux-0.1.0.deb
+	noextract = keychron-assist-linux-0.2.0.deb
 	options = !strip
 	options = !debug
-	source = keychron-assist-linux-0.1.0.deb::https://github.com/Tymon3310/keychron-assist-linux/releases/download/v0.1.0/keychron-assist-linux_0.1.0_amd64.deb
-	sha256sums = d1a2699f5bfaf5593abaaf312f85ac938177e7871514180cd1a84cf3f1f24df1
+	source = keychron-assist-linux-0.2.0.deb::https://github.com/Tymon3310/keychron-assist-linux/releases/download/v0.2.0/keychron-assist-linux_0.2.0_amd64.deb
+	sha256sums = 533ad222716a822a3971f679c6cb8fbb1df735965ea9fc795e2c170103dce0d4
 
 pkgname = keychron-assist-linux-bin

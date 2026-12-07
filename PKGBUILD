@@ -1,6 +1,6 @@
 # Maintainer: Tymon3310 <aur@tymon3310.dev>
 pkgname=keychron-assist-linux-bin
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Unofficial Linux port of Keychron Assistant: share keyboard and mouse with Windows/macOS PCs, send files"
 arch=("x86_64")
@@ -13,7 +13,7 @@ install=keychron-assist-linux.install
 options=('!strip' '!debug')
 source=("keychron-assist-linux-${pkgver}.deb::https://github.com/Tymon3310/keychron-assist-linux/releases/download/v${pkgver}/keychron-assist-linux_${pkgver}_amd64.deb")
 noextract=("keychron-assist-linux-${pkgver}.deb")
-sha256sums=('d1a2699f5bfaf5593abaaf312f85ac938177e7871514180cd1a84cf3f1f24df1')
+sha256sums=('533ad222716a822a3971f679c6cb8fbb1df735965ea9fc795e2c170103dce0d4')
 
 package() {
   bsdtar -xOf "keychron-assist-linux-${pkgver}.deb" 'data.tar*' | bsdtar -xf - -C "$pkgdir"
