@@ -1,8 +1,8 @@
 # Maintainer: John Ingve Schjølberg <john.schjolberg@zivid.com>
 
 pkgname=zivid-tools
-pkgver='2.18.0+1b44dbef_1'
-pkgrel=2
+pkgver='2.19.0+b5c53d0f_1'
+pkgrel=1
 pkgdesc='Defining the Future of 3D Machine Vision'
 arch=('x86_64')
 license=('custom')
@@ -15,8 +15,8 @@ replaces=()
 
 groups=(zivid-all)
 
-source=(https://downloads.zivid.com/sdk/releases/2.18.0+1b44dbef-1/u20/zivid-tools_2.18.0+1b44dbef-1_amd64.deb)
-sha256sums=(5a566567a1355ba037a174eadfc674106bff37894b2ad79ebb125f001db552a3)
+source=(https://downloads.zivid.com/sdk/releases/2.19.0+b5c53d0f-1/u20/zivid-tools_2.19.0+b5c53d0f-1_amd64.deb)
+sha256sums=(6b2cf7973b407c0b23ec7453323e89898e102777b61ec31af5f136e8d62bc2b6)
 
 options=(!strip)
 
