@@ -1,7 +1,7 @@
 pkgbase = gtk3-classic
 	pkgdesc = Patched GTK+3 that provides a more classic experience
 	pkgver = 3.24.52
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/lah7/gtk3-classic
 	arch = x86_64
 	license = LGPL-2.1-or-later
@@ -51,12 +51,12 @@ pkgbase = gtk3-classic
 	conflicts = gtk3
 	conflicts = gtk3-typeahead
 	conflicts = gtk3-print-backends
-	source = git+https://github.com/lah7/gtk3-classic.git#commit=1adb3ea1fb666564c1ec7e2bc1c567de3798b75a
+	source = git+https://github.com/lah7/gtk3-classic.git#commit=dc795d4b7da7b79315f4ae14d88b0e77b8211a54
 	source = https://gitlab.gnome.org/GNOME/gtk/-/archive/3.24.52/gtk-3.24.52.tar.gz
 	source = gtk-remove-immodules-cache.hook
 	source = gtk-query-immodules-3.0.hook
 	source = settings.ini
-	sha256sums = 2469fa03798678187bb9df9e0006126832a0fca9b87a8493254b9b865ca3834e
+	sha256sums = 26a6d9555e19d3d0a23d145d01aed68468f307c37b63edcef658a63c849e0b89
 	sha256sums = e62514019679f831fcb37f3d294a761c3a6c14f1d346745ad11d70c2be17146e
 	sha256sums = 8b0e709db60de160b391ed5b37d93d5c80271ebc4771410ab381ade067ec4865
 	sha256sums = fc38d4b0c21d6e4879fc9160756c7bad1deedac151d9530a0b860c3deaa6d6f0

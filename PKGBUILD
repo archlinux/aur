@@ -8,12 +8,12 @@
 __arch_pkg_commit="3ad1ef389f34cc098b05ac6e060a8f55ca9f5a33"
 _gtkver=3.24.52
 
-_gtk3_classic_commit="1adb3ea1fb666564c1ec7e2bc1c567de3798b75a"
+_gtk3_classic_commit="dc795d4b7da7b79315f4ae14d88b0e77b8211a54"
 
 pkgbase=gtk3-classic
 pkgname=($pkgbase)
 pkgver=${_gtkver}
-pkgrel=1
+pkgrel=2
 pkgdesc="Patched GTK+3 that provides a more classic experience"
 url="https://github.com/lah7/gtk3-classic"
 conflicts=(
@@ -86,7 +86,7 @@ source=(
 
 	settings.ini
 )
-sha256sums=('2469fa03798678187bb9df9e0006126832a0fca9b87a8493254b9b865ca3834e'
+sha256sums=('26a6d9555e19d3d0a23d145d01aed68468f307c37b63edcef658a63c849e0b89'
             'e62514019679f831fcb37f3d294a761c3a6c14f1d346745ad11d70c2be17146e'
             '8b0e709db60de160b391ed5b37d93d5c80271ebc4771410ab381ade067ec4865'
             'fc38d4b0c21d6e4879fc9160756c7bad1deedac151d9530a0b860c3deaa6d6f0'
