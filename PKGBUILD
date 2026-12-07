@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=dash-player-git
 _pkgname=DashPlayer
-pkgver=6.23.0.r5.g7624ccb
+pkgver=6.28.0.r0.g53da6e5
 _electronversion=45
 _nodeversion=24
 pkgrel=1
@@ -25,6 +25,7 @@ makedepends=(
 	'gendesk'
 	'jq'
 	'zip'
+	'imagemagick'
 )
 source=(
 	"${pkgname%-git}.git::git+${_ghurl}.git"
@@ -32,8 +33,8 @@ source=(
 	"${pkgname%-git}.sh"
 )
 sha256sums=('SKIP'
-            '4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
-            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+			'4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
+			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_project_dir() {
 	local _d _f _t _bt= _best= _bs=0
 	while IFS= read -r _d; do
@@ -46,7 +47,7 @@ _get_project_dir() {
 		for _f in "${_d}"/forge.config.*; do [[ -e ${_f} ]] && _t=electron-forge; done
 		for _f in "${_d}"/electron-builder.{yml,yaml,json,json5,toml}; do [[ -e ${_f} ]] && _t=electron-builder; done
 		(( 1 + (${#_t} > 0) > _bs )) && { _best=${_d}; _bt=${_t}; _bs=$((1 + (${#_t} > 0))); }
-	done < <(find "${srcdir}" \( -name '.*' -o -name node_modules \) -prune -o -type f -name package.json -printf '%h\n' 2>/dev/null)
+	done < <(find "${srcdir}" \( -name '.*' -o -name node_modules -o -name resources \) -prune -o -type f -name package.json -printf '%h\n' 2>/dev/null)
 	[[ -n ${_best} ]] || { echo "ERROR: no package.json depending on electron under ${srcdir}" >&2; return 1; }
 	[[ ${1} == tool ]] && printf '%s\n' "${_bt}" || printf '%s\n' "${_best}"
 }
@@ -87,57 +88,51 @@ _set_electron_build_env() {
 	export ELECTRON_OVERRIDE_DIST_PATH="${ELECTRON_DIST}"
 	export ELECTRON_SKIP_BINARY_DOWNLOAD=1
 	export ELECTRON_BUILDER_OFFLINE=true
-	export SYSTEM_ELECTRON_VERSION="$(electron${_electronversion} -v | sed 's/^v//')"
+	export SYSTEM_ELECTRON_VERSION="$(<"${ELECTRON_DIST}/version")"
 }
-_set_yarn_build_env() {
+_set_build_cache() {
 	export HOME="${srcdir}/.home"
 	export XDG_CACHE_HOME="${HOME}/.cache"
 	export XDG_CONFIG_HOME="${HOME}/.config"
 	export XDG_DATA_HOME="${HOME}/.local/share"
-	export YARN_CACHE_FOLDER="${HOME}/.yarn/cache"
-	export YARN_NETWORK_CONCURRENCY=32
+	export XDG_STATE_HOME="${HOME}/.local/state"
+	mkdir -p "${HOME}" "${XDG_CACHE_HOME}" "${XDG_CONFIG_HOME}" "${XDG_DATA_HOME}" "${XDG_STATE_HOME}"
+}
+_set_yarn_build_env() {
+	_set_build_cache
+	export YARN_CACHE_FOLDER="${HOME}/.yarn/cache" YARN_NETWORK_CONCURRENCY=32 \
+		COREPACK_HOME="${HOME}/.corepack" npm_config_cache="${HOME}/.npm_cache"
 	export COREPACK_NPM_REGISTRY="${COREPACK_NPM_REGISTRY:-${NPM_CONFIG_REGISTRY:-https://registry.npmjs.org}}"
-	export COREPACK_HOME="${HOME}/.corepack"
-	export npm_config_registry="${NPM_CONFIG_REGISTRY:-https://registry.npmjs.org}"
-	local _yarnver _yarnmajor=0
-	_yarnver="$(node -p "try { require('./package.json').packageManager?.split('@')[1]?.split('-')[0] || '' } catch { '' }" 2>/dev/null || true)"
-	_yarnmajor="${_yarnver%%.*}"
-	_yarnmajor="${_yarnmajor:-0}"
-	if [[ "${_yarnmajor}" -ge 2 ]] 2>/dev/null || [[ -f .yarnrc.yml ]]; then
-		export XDG_STATE_HOME="${HOME}/.local/state"
-		export YARN_ENABLE_GLOBAL_CACHE=false
-		export YARN_ENABLE_MIRROR=false
-		export YARN_GLOBAL_FOLDER="${HOME}/.yarn/berry"
-		export YARN_NODE_LINKER=node-modules
-		export YARN_NM_MODE=hardlinks-local
-		export YARN_ENABLE_TELEMETRY=false
-		export YARN_ENABLE_SCRIPTS=true
-		export YARN_HTTP_TIMEOUT=600000
-		export YARN_HTTP_RETRY=5
-		export YARN_NPM_REGISTRY_SERVER="${YARN_NPM_REGISTRY_SERVER:-${NPM_CONFIG_REGISTRY:-https://registry.yarnpkg.com}}"
+	export npm_config_registry="${COREPACK_NPM_REGISTRY:-${npm_config_registry:-https://registry.npmjs.org}}"
+	local _project_dir="$(_get_project_dir)" _yarnver _yarnmajor
+	local _pkgjson="${_project_dir}/package.json"
+	_yarnver="$(YARN_PKGJSON="${_pkgjson}" node -p "try { require(process.env.YARN_PKGJSON).packageManager?.split('@')[1]?.split(/[+-]/)[0] || '' } catch { '' }" 2>/dev/null || true)"
+	_yarnmajor="${_yarnver%%.*}"; _yarnmajor="${_yarnmajor:-0}"
+	mkdir -p "${YARN_CACHE_FOLDER}" "${COREPACK_HOME}" "${npm_config_cache}"
+	if [[ "${_yarnmajor}" -ge 2 ]] 2>/dev/null || [[ -f "${_project_dir}/.yarnrc.yml" ]]; then
+		export YARN_ENABLE_GLOBAL_CACHE=false YARN_ENABLE_MIRROR=false \
+			YARN_GLOBAL_FOLDER="${HOME}/.yarn/berry" YARN_NODE_LINKER=node-modules \
+			YARN_NM_MODE=hardlinks-local YARN_ENABLE_TELEMETRY=false YARN_ENABLE_SCRIPTS=true \
+			YARN_HTTP_TIMEOUT=600000 YARN_HTTP_RETRY=5 \
+			YARN_NPM_REGISTRY_SERVER="${YARN_NPM_REGISTRY_SERVER:-${NPM_CONFIG_REGISTRY:-https://registry.yarnpkg.com}}"
 		local _yarnhome="${HOME}/.yarn/install"
-		mkdir -p "${HOME}" "${YARN_CACHE_FOLDER}" "${YARN_GLOBAL_FOLDER}" "${COREPACK_HOME}" "${_yarnhome}"
+		mkdir -p "${YARN_GLOBAL_FOLDER}" "${_yarnhome}"
 		if [[ -n "${_yarnver}" ]]; then
 			npm install -g "@yarnpkg/cli-dist@${_yarnver}" --prefix "${_yarnhome}" --registry "${npm_config_registry}"
 			export PATH="${_yarnhome}/bin:${PATH}"
 		fi
 	else
-		export YARN_GLOBAL_FOLDER="${HOME}/.yarn/global"
-		export YARN_LINK_FOLDER="${HOME}/.yarn/link"
-		export YARN_TEMP_FOLDER="${HOME}/.yarn/tmp"
-		export YARN_NETWORK_TIMEOUT=600000
-		export YARN_CHILD_CONCURRENCY="$(nproc)"
-		export YARN_FROZEN_LOCKFILE=true
-		export YARN_IGNORE_ENGINES=true
-		export YARN_PRODUCTION=false
-		mkdir -p "${HOME}" "${YARN_CACHE_FOLDER}" "${YARN_GLOBAL_FOLDER}" "${YARN_LINK_FOLDER}" "${YARN_TEMP_FOLDER}" "${COREPACK_HOME}"
-		export YARN_REGISTRY="${NPM_CONFIG_REGISTRY:-https://registry.yarnpkg.com}"
+		export YARN_GLOBAL_FOLDER="${HOME}/.yarn/global" YARN_LINK_FOLDER="${HOME}/.yarn/link" \
+			YARN_TEMP_FOLDER="${HOME}/.yarn/tmp" YARN_NETWORK_TIMEOUT=600000 \
+			YARN_CHILD_CONCURRENCY="$(nproc)" YARN_FROZEN_LOCKFILE=true \
+			YARN_IGNORE_ENGINES=true YARN_PRODUCTION=false \
+			YARN_REGISTRY="${NPM_CONFIG_REGISTRY:-https://registry.yarnpkg.com}"
+		mkdir -p "${YARN_GLOBAL_FOLDER}" "${YARN_LINK_FOLDER}" "${YARN_TEMP_FOLDER}"
 	fi
-	local _reg="${NPM_CONFIG_REGISTRY:-https://registry.yarnpkg.com}"
+	local _reg="${NPM_CONFIG_REGISTRY:-https://registry.yarnpkg.com}" _lockfile="${_project_dir}/yarn.lock"
 	_reg="${_reg%/}"
-	if [[ -f yarn.lock ]] && grep -q 'registry.yarnpkg.com' yarn.lock; then
-		sed -i "s|https://registry.yarnpkg.com/|${_reg}/|g" yarn.lock
-	fi
+	[[ -f "${_lockfile}" ]] && grep -q 'registry.yarnpkg.com' "${_lockfile}" && \
+		sed -i "s|https://registry.yarnpkg.com/|${_reg}/|g" "${_lockfile}" || :
 }
 _use_local_electron_for_forge() {
 	local _arch=$([[ "${CARCH}" == "aarch64" ]] && echo arm64 || [[ "${CARCH}" == "armv7h" ]] && echo armv7l || echo x64)
@@ -152,12 +147,13 @@ _use_local_electron_for_forge() {
 	done
 }
 _generate_icons() {
-	local _sizes=(16 24 32 48 64 96 128 256 512 1024) _src="$(_get_project_dir)/assets/icons/icon.png" _s
+	local _src="$(_get_project_dir)/assets/icons/icon.png" _s _max _last=0 _sizes=()
+	_max=$(magick identify -format '%[fx:min(w,h)]' "${_src}") || return 1
+	for (( _s=16; _s<=_max; _s*=2 )); do
+		_sizes+=("$_s"); _last=$_s; (( _s<=64 && _s*3/2<=_max )) && { _sizes+=("$((_s*3/2))"); _last=$((_s*3/2)); }
+	done
 	for _s in "${_sizes[@]}"; do
-		install -d "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps"
-		magick "${_src}" -background none -filter Lanczos -resize "${_s}x${_s}" \
-			-strip -define png:compression-level=9 \
-			"${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/${pkgname%-git}.png"
+		install -d "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps"; magick "${_src}" -background none -filter Lanczos -resize "${_s}x${_s}^" -gravity center -extent "${_s}x${_s}" -strip -define png:compression-level=9 "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/${pkgname%-git}.png"
 	done
 }
 prepare() {
@@ -181,7 +177,6 @@ prepare() {
 	ln -sf "/usr/bin/ffmpeg" lib/ffmpeg
 	ln -sf "/usr/bin/ffprobe" lib/ffprobe
 	ln -sf "/usr/bin/yt-dlp" lib/yt-dlp
-	find src -type f -exec sed -i "s/process.resourcesPath/\'\/usr\/lib\/${pkgname%-git}\'/g" {} +
 	export NODE_ENV=development
 	export ONNXRUNTIME_NODE_INSTALL_CUDA=skip
 	yarn install

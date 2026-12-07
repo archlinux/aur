@@ -1,6 +1,6 @@
 pkgbase = dash-player-git
 	pkgdesc = A video player designed specifically for English learning.一款专为英语学习打造的视频播放器
-	pkgver = 6.23.0.r5.g7624ccb
+	pkgver = 6.28.0.r0.g53da6e5
 	pkgrel = 1
 	url = https://dash-player.solidspoon.xyz/
 	arch = any
@@ -12,10 +12,11 @@ pkgbase = dash-player-git
 	makedepends = gendesk
 	makedepends = jq
 	makedepends = zip
+	makedepends = imagemagick
 	depends = electron45
 	depends = ffmpeg
 	depends = yt-dlp
-	provides = dash-player=6.23.0
+	provides = dash-player=6.28.0
 	conflicts = dash-player
 	source = dash-player.git::git+https://github.com/solidSpoon/DashPlayer.git
 	source = dash-player.js
