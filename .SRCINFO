@@ -1,6 +1,6 @@
 pkgbase = mkdocs-git-revision-date-localized-plugin
 	pkgdesc = MkDocs plugin to add a last updated date to your site pages
-	pkgver = 1.7.4
+	pkgver = 1.8.0
 	pkgrel = 1
 	url = https://github.com/timvink/mkdocs-git-revision-date-localized-plugin/
 	arch = any
@@ -15,7 +15,7 @@ pkgbase = mkdocs-git-revision-date-localized-plugin
 	depends = python-babel>=2.7.0
 	conflicts = python-mkdocs-git-revision-date-localized-plugin
 	replaces = python-mkdocs-git-revision-date-localized-plugin
-	source = mkdocs-git-revision-date-localized-plugin-1.7.4.tar.gz::https://github.com/timvink/mkdocs-git-revision-date-localized-plugin//archive/refs/tags/v1.7.4.tar.gz
-	b2sums = 5de28379d392c2a77669d3d559418007d10a3e809868a3c9d9b542c0cc68ad0194439b2a8620046afeefa91711c171ceb7631f28bf31e8d789206b334215926f
+	source = mkdocs-git-revision-date-localized-plugin-1.8.0.tar.gz::https://github.com/timvink/mkdocs-git-revision-date-localized-plugin//archive/refs/tags/v1.8.0.tar.gz
+	b2sums = 6e93a156177ef998a7ddd923dd01df0dfdf04b6acaafd6785bac1951797d6492c1fc8d170f56e94bfa7de3237bc09dca27e223ac426915ccd5c0f06c98681790
 
 pkgname = mkdocs-git-revision-date-localized-plugin
