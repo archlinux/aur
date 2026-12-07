@@ -1,6 +1,6 @@
 pkgbase = goma-gateway-bin
 	pkgdesc = Lightweight API gateway and reverse proxy with declarative config
-	pkgver = 1.2.3
+	pkgver = 1.2.4
 	pkgrel = 1
 	url = https://github.com/jkaninda/goma-gateway
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = goma-gateway-bin
 	provides = goma-gateway
 	conflicts = goma-gateway
 	options = !debug
-	source = goma-gateway-bin-1.2.3-LICENSE::https://raw.githubusercontent.com/jkaninda/goma-gateway/v1.2.3/LICENSE
+	source = goma-gateway-bin-1.2.4-LICENSE::https://raw.githubusercontent.com/jkaninda/goma-gateway/v1.2.4/LICENSE
 	sha256sums = d169aff893994b0d4292add0b443c1b9dd48349a0702a49dd6741162bc8db285
-	source_x86_64 = goma-gateway-bin-1.2.3-x86_64.tar.gz::https://github.com/jkaninda/goma-gateway/releases/download/v1.2.3/goma-v1.2.3-linux-amd64.tar.gz
-	sha256sums_x86_64 = 4ad9787c47a55dcd4218af8c6adfb096a35a23f3b39a0dd3b8af6940a69792ce
-	source_aarch64 = goma-gateway-bin-1.2.3-aarch64.tar.gz::https://github.com/jkaninda/goma-gateway/releases/download/v1.2.3/goma-v1.2.3-linux-arm64.tar.gz
-	sha256sums_aarch64 = 5b1c608d7c190786904c0943e01d1efe3661c04f15a0891a9b28f7ee2c6b2930
+	source_x86_64 = goma-gateway-bin-1.2.4-x86_64.tar.gz::https://github.com/jkaninda/goma-gateway/releases/download/v1.2.4/goma-v1.2.4-linux-amd64.tar.gz
+	sha256sums_x86_64 = 2dbcc11d11d2f07f589487f4e4373b960946f42a3c77f81e1ca2218534c2d0eb
+	source_aarch64 = goma-gateway-bin-1.2.4-aarch64.tar.gz::https://github.com/jkaninda/goma-gateway/releases/download/v1.2.4/goma-v1.2.4-linux-arm64.tar.gz
+	sha256sums_aarch64 = 9e4b2fd6d12da09262a32d438bd25116a101621ce9d0f3f7019e9a6da24999ed
 
 pkgname = goma-gateway-bin
