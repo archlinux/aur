@@ -34,7 +34,7 @@ package()
     mkdir -p "${pkgdir}"/usr/share/java/"${pkgname}"/
 
     # Install the software.
-    cp -r "${srcdir}"/"${pkgname}"/ch.elexis.base.p2site/target/repository/* "${pkgdir}"/usr/share/java/"${pkgname}"/
+    cp -R "${srcdir}"/"${pkgname}"/ch.elexis.base.p2site/target/repository/* "${pkgdir}"/usr/share/java/"${pkgname}"/
 
     # Install the documentation.
     install -Dm644 "${srcdir}"/"${pkgname}"/readme.textile "${pkgdir}"/usr/share/doc/"${pkgname}"/
