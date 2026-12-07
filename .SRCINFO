@@ -1,6 +1,6 @@
 pkgbase = puramai-bin
 	pkgdesc = Puramai desktop app (repackaged from the official .deb)
-	pkgver = 1.2.0
+	pkgver = 1.4.0
 	pkgrel = 1
 	url = https://puramai.io-workshop.net/
 	arch = x86_64
@@ -16,12 +16,12 @@ pkgbase = puramai-bin
 	depends = libxtst
 	depends = xdg-utils
 	depends = zlib
-	noextract = puramai_1.2.0_amd64.deb
+	noextract = puramai_1.4.0_amd64.deb
 	options = !strip
 	options = !debug
-	source = https://puramai.io-workshop.net/download/puramai_1.2.0_amd64.deb
+	source = https://puramai.io-workshop.net/download/puramai_1.4.0_amd64.deb
 	source = LICENSE
-	sha256sums = 71f25f87ee66ed41e821565e836f973cd05f882e86c39acbcedff2da65803440
+	sha256sums = f6dc6c1dd15171a6bd5efbd41c0ac4874b7a10ccb093338875050f8d2247c4e4
 	sha256sums = 26a02bba9618166b1d2c9f4af1a084be050112c93a344269759370e45cd961d1
 
 pkgname = puramai-bin
