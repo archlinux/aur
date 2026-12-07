@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=qsoc-git
-pkgver=2.15.1.r0.g274cc62
+pkgver=2.15.4.r0.g26c9e04
 pkgrel=1
 epoch=
 pkgdesc="QSoC - Quick System on Chip Studio"
@@ -18,6 +18,7 @@ depends=(
     $_qt-base
     $_qt-declarative
     $_qt-svg
+    $_qt-5compat
     zlib
 )
 makedepends=(
