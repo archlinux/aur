@@ -3,15 +3,21 @@
 pkgname=gnatcoll-xref
 pkgdesc='GNAT Components Collection - Tool to support parsing *.ali and *.gli files.'
 pkgver=27.0w
-pkgrel=1
+pkgrel=2
 epoch=1
 
 url=https://github.com/AdaCore/gnatcoll-db
 arch=(i686 x86_64)
-license=(GPL3 custom)
+license=(GPL-3.0-or-later 'GPL-3.0-or-later WITH GCC-exception-3.1')   # 'gnatcoll-xref.ad[sb]' have no runtime exception.
+options=(!lto)
 
 depends=(gnatcoll-iconv gnatcoll-sqlite)
-makedepends=(gprbuild)
+makedepends=(gprbuild
+             python-sphinx
+             python-sphinx_rtd_theme
+             texlive-binextra
+             texlive-fontsrecommended
+             texlive-latexextra)
 
 _repo_name=gnatcoll-db
 _source_dir=gnatcoll-db-27.0w-20260324-165F4-src
