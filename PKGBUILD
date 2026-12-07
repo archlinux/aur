@@ -1,7 +1,7 @@
 # Maintainer: SteamedFish <steamedfish@hotmail.com>
 
 pkgname=onair
-pkgver=5.0
+pkgver=5.1
 pkgrel=1
 pkgdesc="SDR receiver for digital TV (DVB-T/T2, DVB-S/S2, ATSC), DAB+, FM, DRM, ADS-B, GNSS and DMR"
 arch=('x86_64' 'aarch64')
@@ -54,9 +54,15 @@ optdepends=('codec2: FreeDV and M17 speech (dlopened at run time, searched in /u
             'libsecret: store credentials for the plugin store (dlopened at run time)')
 conflicts=('onair-bin')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/adswill/OnAir/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('b60b85d4fc235227c976e51e7f2f49221c9ee8675c69736366315a184b95a003')
+sha256sums=('205a258eab30656690b78ed2cfd83b1995832aae7836e074ab176a25864ded85')
 
 prepare() {
+    # 5.1 changed the GitHub archive top-level directory from
+    # OnAir-$pkgver to OnAir-SDR-$pkgver; normalize it so the rest of the
+    # PKGBUILD keeps using one path.
+    if [[ -d "OnAir-SDR-$pkgver" && ! -e "OnAir-$pkgver" ]]; then
+        mv "OnAir-SDR-$pkgver" "OnAir-$pkgver"
+    fi
     # The udev-rule / blacklist fix-it hints tell the user to run
     # install-udev-rules.sh, which only exists in the source tree (the official
     # .deb has the same dangling hint). The package already installs
@@ -76,6 +82,9 @@ prepare() {
     local cmd='sudo udevadm control --reload-rules \&\& sudo udevadm trigger --subsystem-match=usb'
     local f
     while IFS= read -r f; do
+        # 5.1 renamed the project to "OnAir SDR"; normalize only the hint
+        # lines so the long-standing rewrites below still match.
+        sed -i '/install-udev-rules/s/OnAir SDR/OnAir/g' "$f"
         sed -i \
             -e "s|sudo ./install-udev-rules.sh   # in the OnAir folder; then unplug and replug the radio|$cmd   # the onair package already installed the udev rules; then unplug and replug the radio|g" \
             -e "s|Install OnAir's udev rules (install-udev-rules.sh), then unplug and replug the radio.|Reload the udev rules installed by the onair package, then unplug and replug the radio.|g" \
