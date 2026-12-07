@@ -2,7 +2,7 @@
 # Contributor: ArkFlame Studios <maintainers@arkflame.dev>
 
 pkgname=flamewm-bin
-pkgver=0.1.9
+pkgver=0.2.5
 pkgrel=1
 pkgdesc='Fast Rust X11 window manager and desktop session, with a preliminary Wayland compositor'
 arch=('x86_64')
@@ -75,6 +75,9 @@ backup=('etc/pam.d/flamewm-lock' 'etc/xdg/menus/flamewm-applications.menu')
 latestver() {
   local tag
   tag=$(gh api repos/ArkFlame/flamewm/releases/latest --jq '.tag_name')
+  # The tag carries a leading v, which pacman sorts below a bare version
+  # (0.1.9 > v0.2.5), so only the version proper is reported.
+  tag=${tag#v}
   # A bare revision letter sorts below the unlettered release in pacman
   # (0.1.7b < 0.1.7), so report it as a separate version component.
   if [[ $tag =~ ^([0-9]+(\.[0-9]+)*)([a-z])$ ]]; then
@@ -84,14 +87,15 @@ latestver() {
   fi
 }
 
-# Upstream tags hotfixes with a revision letter (0.1.7b) but names the .deb
-# after the base version (flamewm_0.1.7_amd64.deb). pkgver stores the revision
-# as a dotted component so pacman orders the hotfix after the base release.
+# Upstream tags releases vX.Y.Z (0.2.0 onward; bare X.Y.Z before) and hotfixes
+# with a revision letter (v0.1.7b), but names the .deb after the base version
+# (flamewm_0.1.7_amd64.deb). pkgver stores the revision as a dotted component so
+# pacman orders the hotfix after the base release.
 if [[ $pkgver =~ ^([0-9]+(\.[0-9]+)*)\.([a-z])$ ]]; then
-  _tag=${BASH_REMATCH[1]}${BASH_REMATCH[3]}
+  _tag=v${BASH_REMATCH[1]}${BASH_REMATCH[3]}
   _debver=${BASH_REMATCH[1]}
 else
-  _tag=$pkgver
+  _tag=v${pkgver}
   _debver=$pkgver
 fi
 
@@ -99,7 +103,7 @@ source=(
   "flamewm-${pkgver}-amd64.deb::https://github.com/ArkFlame/flamewm/releases/download/${_tag}/flamewm_${_debver}_amd64.deb"
   "flamewm-lock.pam::https://raw.githubusercontent.com/ArkFlame/flamewm/${_tag}/packaging/arch/flamewm-lock.pam"
 )
-sha256sums=('989c2361c644dc2866446c15577bd21578d057afd8b7813c6cb686e983f0369e'
+sha256sums=('109c29ff748d0ef51192d570854c275b1370bc1086d567abfd28b125a29688d5'
             '2f9b7a7a8a8583ed40969240ee7d0d42ffba4a44b69a7d241bd60634795a8e84')
 
 package() {
