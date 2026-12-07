@@ -12,10 +12,10 @@ provides=('scrollback')
 conflicts=('scrollback' 'scrollback-git')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/j4y-w4lk3r/scrollback/releases/download/v${pkgver}/scrollback_${pkgver}_Linux_arm64.tar.gz")
-sha256sums_aarch64=('42ac037ed09d300c07244c96f9350d41b24af2a346ff3bdb3807aef4992ab30b')
+sha256sums_aarch64=('a08f86fc2af5b45294b5e5fb95b251afc0511d24e62b9cec98a0a17a0cee0f32')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/j4y-w4lk3r/scrollback/releases/download/v${pkgver}/scrollback_${pkgver}_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('df859874b7ae48046b1835412e1b3e23ec97b8b7a219158be4ad95803c74bef4')
+sha256sums_x86_64=('01ccc5cf799b88ac661d35cbfd6a78adb1382c3fada3d67da17a338d3c7d4db4')
 
 package() {
   install -Dm755 "./scrollback" "${pkgdir}/usr/bin/scrollback"
