@@ -1,7 +1,7 @@
 pkgbase = noblenote-git
 	pkgdesc = nobleNote aims to be a lightweight, open source alternative to Evernote and OneNote.
 	pkgver = 1.5.0.r0.a25b01d
-	pkgrel = 1
+	pkgrel = 2
 	epoch = 1
 	url = https://github.com/hakaishi/nobleNote
 	arch = i686
@@ -11,6 +11,8 @@ pkgbase = noblenote-git
 	makedepends = qt6-tools
 	depends = qt6-base
 	depends = qt6-svg
+	provides = noblenote
+	conflicts = noblenote
 	source = git+https://github.com/hakaishi/nobleNote.git
 	sha256sums = SKIP
 
