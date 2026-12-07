@@ -6,11 +6,11 @@
 #PKGEXT=.pkg.tar
 
 pkgbase=clion-eap
-pkgname=(clion-eap clion-eap-jre clion-eap-cmake clion-eap-gdb clion-eap-lldb)
+pkgname=(clion-eap clion-eap-jre clion-eap-gdb clion-eap-lldb)
 _pkgname=clion
 _dlname=CLion
-pkgver=263.7307.368
-_dlver=2026.3.0.3
+pkgver=263.8311.200
+_dlver=2026.3.1
 pkgrel=1
 pkgdesc="Cross-platform IDE for C and C++ from JetBrains. Early Access Program."
 arch=('x86_64' 'aarch64')
@@ -22,8 +22,8 @@ source=("jetbrains-${pkgbase}.desktop")
 source_x86_64=("https://download.jetbrains.com/cpp/${_dlname}-${_dlver}.tar.gz")
 source_aarch64=("https://download.jetbrains.com/cpp/${_dlname}-${_dlver}-aarch64.tar.gz")
 sha256sums=('11ae3ce76677643e1b925eb5983adafbd05ffa38d6e0398b209ca6ff836db3ee')
-sha256sums_x86_64=('4696ca07cc0a833f26d4ddbce7ac8cfff023b744da7ba26b761449b85f7ff8cb')
-sha256sums_aarch64=('7eed7c5055125d52280550fca782781c3e926f17a73a9e538d7646c8115633c2')
+sha256sums_x86_64=('bb85bf190632372e4f7ad9f4addd71d9c952b35d0c2e84231d3782f3bdbcd114')
+sha256sums_aarch64=('ff3d2b0e555c0004534d1cb98869f39fe8f99dd4a9e01029bde6cb3fdabd6fe7')
 noextract=("${_dlname}-${_dlver}.tar.gz"
            "${_dlname}-${_dlver}-aarch64.tar.gz")
 
@@ -62,6 +62,10 @@ package_clion-eap() {
     backup=("opt/${pkgbase}/bin/clion64.vmoptions"
             "opt/${pkgbase}/bin/idea.properties")
 
+    # The CMake binaries are moved into the cmake plugin as of 2026.3.1
+    conflicts=('clion-eap-cmake<263.8311.200')
+    replaces=('clion-eap-cmake<263.8311.200')
+
     rsync -rtl "${srcdir}/opt" "${pkgdir}" \
           --exclude=/opt/${pkgbase}/jbr \
           --exclude=/opt/${pkgbase}/bin/cmake \
@@ -89,12 +93,6 @@ package_clion-eap-jre() {
     url="https://github.com/JetBrains/JetBrainsRuntime"
     install -d -m755 "${pkgdir}/opt/${pkgbase}"
     rsync -rtl "${srcdir}/opt/${pkgbase}/jbr" "${pkgdir}/opt/${pkgbase}"
-}
-
-package_clion-eap-cmake() {
-    pkgdesc="JetBrains packaged CMake tools for CLion EAP"
-    install -d -m755 "${pkgdir}/opt/${pkgbase}/bin"
-    rsync -rtl "${srcdir}/opt/${pkgbase}/bin/cmake" "${pkgdir}/opt/${pkgbase}/bin"
 }
 
 package_clion-eap-gdb() {
