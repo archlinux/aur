@@ -1,6 +1,6 @@
 pkgbase = hypr-taskspace
 	pkgdesc = Task-centric Hyprland control plane with Omarchy and Waybar integration
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/jsimonrichard/hypr-taskspace
 	install = hypr-taskspace.install
@@ -17,7 +17,7 @@ pkgbase = hypr-taskspace
 	optdepends = chromium: helper extension for tab restore
 	options = !strip
 	options = !lto
-	source = hypr-taskspace-0.2.1.tar.gz::https://github.com/jsimonrichard/hypr-taskspace/archive/refs/tags/v0.2.1.tar.gz
-	sha256sums = 7f58418081a788db03f632815ef347c17b98830a5dc2798b66565ab71d9c6362
+	source = hypr-taskspace-0.2.2.tar.gz::https://github.com/jsimonrichard/hypr-taskspace/archive/refs/tags/v0.2.2.tar.gz
+	sha256sums = 1d72f735d437a9311a34e4d71ec9e9aaedeec678d3f61d970779c6545f50290f
 
 pkgname = hypr-taskspace

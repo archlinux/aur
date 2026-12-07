@@ -1,6 +1,6 @@
 # Maintainer: J. Simon Richard <jsimonrichard@gmail.com>
 pkgname=hypr-taskspace
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="Task-centric Hyprland control plane with Omarchy and Waybar integration"
 arch=('x86_64' 'aarch64')
@@ -23,7 +23,7 @@ if [[ -z ${TSK_AUR_PKGBUILD:-} && -f "$startdir/install-share.sh" ]]; then
 fi
 
 # sha256 of the v$pkgver GitHub archive
-_aur_sha256='7f58418081a788db03f632815ef347c17b98830a5dc2798b66565ab71d9c6362'
+_aur_sha256='1d72f735d437a9311a34e4d71ec9e9aaedeec678d3f61d970779c6545f50290f'
 
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=("$_aur_sha256")
