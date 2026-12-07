@@ -8,7 +8,7 @@ epoch=1
 
 url='https://github.com/AdaCore/gtkada'
 arch=(x86_64)
-license=(GPL-3.0-only LicenseRef-custom)
+license=('GPL-3.0-or-later WITH GCC-exception-3.1')
 options=(!lto)
 
 depends=(gcc-ada
