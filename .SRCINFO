@@ -1,6 +1,6 @@
 pkgbase = logserver
 	pkgdesc = Advanced pager designed for rapid navigation of large logs.
-	pkgver = 1.13.7
+	pkgver = 1.14.2
 	pkgrel = 1
 	url = https://codeberg.org/potatocrunchcereal/logserver
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = logserver
 	depends = zlib
 	depends = ncurses
 	depends = catch2
-	source = https://codeberg.org/potatocrunchcereal/logserver/archive/v1.13.7.tar.gz
-	sha256sums = bf91822658b8804c1addf9955335c05e437b906250d527df1ff32ca31e251e63
+	source = https://codeberg.org/potatocrunchcereal/logserver/archive/v1.14.2.tar.gz
+	sha256sums = 47a921779543f64e1e9220d68184c8dc832d45af71dabdbc2f19aee47d06a906
 
 pkgname = logserver
