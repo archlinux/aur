@@ -18,11 +18,18 @@ depends=(
     'alsa-utils'
     'pipewire'
     'rtkit'
+    'libxcb'
+    'libxkbcommon'
+    'libxkbcommon-x11'
 )
 
 makedepends=(
     'git' 'nodejs' 'npm'
     '7zip' 'rust' 'wget'
+    'clang' 'pkgconf'
+    'libpipewire' 'libx11' 'libxext' 'libglvnd'
+    'fontconfig' 'freetype2'
+    'openssl' 'xz' 'zlib'
 )
 
 optdepends=(
