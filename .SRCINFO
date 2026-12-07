@@ -1,6 +1,6 @@
 pkgbase = wordcraft
 	pkgdesc = vibe coded clean-room reimplementation of Microsoft Word
-	pkgver = 0.20.1
+	pkgver = 0.20.2
 	pkgrel = 1
 	url = https://getartcraft.com/apps/wordcraft
 	arch = x86_64
@@ -12,8 +12,8 @@ pkgbase = wordcraft
 	depends = harfbuzz
 	depends = hicolor-icon-theme
 	depends = libgcc
-	source = https://github.com/storytold/wordcraft/archive/refs/tags/v0.20.1/wordcraft-0.20.1.tar.gz
-	sha256sums = 591acb9da7bda62b7f1027d2489676c7244a677371da760581b861ecf57cc143
+	source = https://github.com/storytold/wordcraft/archive/refs/tags/v0.20.2/wordcraft-0.20.2.tar.gz
+	sha256sums = c4fd52e7851ebf6f3bd892033ea7fcfda9a2d6b0b10f2061e33110eed93e423c
 
 pkgname = wordcraft
 	depends = glibc
