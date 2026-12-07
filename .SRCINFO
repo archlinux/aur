@@ -1,6 +1,6 @@
 pkgbase = hyper8
 	pkgdesc = A static site generator for video publishing
-	pkgver = 1.1.0
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://hyper8.org
 	arch = aarch64
@@ -27,7 +27,7 @@ pkgbase = hyper8
 	conflicts = hyper8-bin
 	conflicts = hyper8-cli
 	options = !lto
-	source = hyper8-1.1.0.tar.gz::https://codeberg.org/simonrepp/hyper8/archive/1.1.0.tar.gz
-	sha256sums = 789f6bb5bdb50ac8f01c52209f87737f8d04990991901885a9635289954aaae3
+	source = hyper8-1.2.0.tar.gz::https://codeberg.org/simonrepp/hyper8/archive/1.2.0.tar.gz
+	sha256sums = 2a828a1ac5e31c4f20c5819ca3f50b73aa32c002b7dc2ca975b30ef2c1cc22b4
 
 pkgname = hyper8
