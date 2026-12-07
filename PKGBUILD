@@ -3,16 +3,16 @@
 
 pkgname=neo-candy-icons
 _pkgname=neo-candy-icons
-pkgver=26.03_01
+pkgver=26.11.07
 pkgrel=1
 pkgdesc="Neo candy icons"
 arch=('any')
 url="https://github.com/erikdubois/${_pkgname}"
 license=('GPL-3.0-or-later')
 options=('!strip' '!emptydirs')
-# Swapping the dash to an underscore in pkgver makes Arch version parsing happy
+# Swapping the dash to an underscore in pkgver makes Arch version parsing happy, Yipee!!
 source=("${pkgname}-${pkgver}.zip::${url}/archive/refs/tags/${pkgver/_/-}.zip")
-sha256sums=('9aa07fb7431dce96a588014aaec18c4ce8d06c75d24dc67096e1cc79be3c2c0b')
+sha256sums=('bd9dfcbde0694c5339a27ca385ec67eebe8b890974a2741f7bf0b70bbf4f282d')
 provides=("${pkgname}")
 
 package() {
