@@ -5,7 +5,6 @@ pkgbase = ttf-kreativekorp-commodore-berkelium
 	url = https://www.kreativekorp.com/software/fonts/c64/
 	arch = any
 	license = custom:relay-fonts-1.2f
-	depends = xorg-fonts-encodings
 	source = berkelium.zip::https://www.kreativekorp.com/swdownload/fonts/retro/berkelium.zip
 	sha256sums = 6f120d32a240a272798134fb01ed954b51f9f8b1570f7788c9202080ec9749e2
 
