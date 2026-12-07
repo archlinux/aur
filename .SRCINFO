@@ -1,6 +1,6 @@
 pkgbase = flydigi-vader4d
 	pkgdesc = Userspace DInput driver for Flydigi Vader 4 Pro (Rust)
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/JochemKuipers/flydigi-spacestation-linux
 	install = flydigi-vader4d.install
@@ -12,7 +12,7 @@ pkgbase = flydigi-vader4d
 	depends = systemd
 	depends = udev
 	options = !lto
-	source = flydigi-vader4d-0.2.1.tar.gz::https://github.com/JochemKuipers/flydigi-spacestation-linux/archive/refs/tags/v0.2.1.tar.gz
-	sha256sums = 915be51efd299d0b71924705132a0e40bf1ba6c1aa105cfc8295b04228ec3b0c
+	source = flydigi-vader4d-0.2.2.tar.gz::https://github.com/JochemKuipers/flydigi-spacestation-linux/archive/refs/tags/v0.2.2.tar.gz
+	sha256sums = e84f0d23a1a4552920e87cc739934130e6c904796adfa094e05c75f84cd329ea
 
 pkgname = flydigi-vader4d

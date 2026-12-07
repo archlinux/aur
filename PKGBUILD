@@ -1,6 +1,6 @@
 # Maintainer: BanzaiBrotha
 pkgname=flydigi-vader4d
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc='Userspace DInput driver for Flydigi Vader 4 Pro (Rust)'
 arch=('x86_64')
@@ -12,7 +12,7 @@ makedepends=('cargo' 'rust' 'git')
 options=('!lto')
 install="$pkgname.install"
 source=("$pkgname-$pkgver.tar.gz::https://github.com/JochemKuipers/flydigi-spacestation-linux/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('915be51efd299d0b71924705132a0e40bf1ba6c1aa105cfc8295b04228ec3b0c')
+sha256sums=('e84f0d23a1a4552920e87cc739934130e6c904796adfa094e05c75f84cd329ea')
 
 prepare() {
   ln -sfn "flydigi-spacestation-linux-$pkgver" "$srcdir/$pkgname-$pkgver"
