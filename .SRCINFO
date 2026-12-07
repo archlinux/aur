@@ -1,6 +1,6 @@
 pkgbase = claude-dashboard-bin
 	pkgdesc = k9s-style TUI for managing Claude Code sessions via tmux
-	pkgver = 0.19.0
+	pkgver = 0.22.1
 	pkgrel = 1
 	url = https://github.com/seunggabi/claude-dashboard
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = claude-dashboard-bin
 	provides = claude-dashboard
 	conflicts = claude-dashboard
 	options = !debug
-	source_x86_64 = claude-dashboard-bin-0.19.0-x86_64.tar.gz::https://github.com/seunggabi/claude-dashboard/releases/download/v0.19.0/claude-dashboard_0.19.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 67266a16ee3dc7251981872b2655aa46302842abba5456d6cb4cf02a2913acfe
-	source_aarch64 = claude-dashboard-bin-0.19.0-aarch64.tar.gz::https://github.com/seunggabi/claude-dashboard/releases/download/v0.19.0/claude-dashboard_0.19.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 6905d5a67f0ebde752247e1144af3439d9adf35af3bc5716a3303f16b6fa3b3d
+	source_x86_64 = claude-dashboard-bin-0.22.1-x86_64.tar.gz::https://github.com/seunggabi/claude-dashboard/releases/download/v0.22.1/claude-dashboard_0.22.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = c34127e88fab9dd9025a64fa25870de421aff0096f13845a4512c50e9a442f95
+	source_aarch64 = claude-dashboard-bin-0.22.1-aarch64.tar.gz::https://github.com/seunggabi/claude-dashboard/releases/download/v0.22.1/claude-dashboard_0.22.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = 016c8d7cbd8a463cb6b31c3d15728a920bcdca1dfc18f56112037546939219d1
 
 pkgname = claude-dashboard-bin
