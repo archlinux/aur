@@ -1,0 +1,19 @@
+pkgbase = ai-rsk-bin
+	pkgdesc = Security gate that blocks the build until vulnerabilities in AI-generated code are fixed
+	pkgver = 0.7.2
+	pkgrel = 1
+	url = https://github.com/krigsexe/ai-rsk
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = ai-rsk
+	conflicts = ai-rsk
+	options = !debug
+	source = ai-rsk-bin-0.7.2-LICENSE::https://raw.githubusercontent.com/krigsexe/ai-rsk/v0.7.2/LICENSE
+	sha256sums = 477b7ac47836036dca0290db55a0cc49a74d54203c7c64f631a2eea124443df3
+	source_x86_64 = ai-rsk-bin-0.7.2-x86_64.tar.gz::https://github.com/krigsexe/ai-rsk/releases/download/v0.7.2/ai-rsk-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 1d088568983348c579ceacadcec7a843a23d88df1a1adbb8040929e59dfcb6f7
+	source_aarch64 = ai-rsk-bin-0.7.2-aarch64.tar.gz::https://github.com/krigsexe/ai-rsk/releases/download/v0.7.2/ai-rsk-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 533f1595764c9dce4b308416dcc295518ab84e2c2833514cc68679dd20c2a3b8
+
+pkgname = ai-rsk-bin
