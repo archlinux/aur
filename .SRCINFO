@@ -1,21 +1,24 @@
 pkgbase = sabaki-bin
-	pkgdesc = An elegant Go board and SGF editor for a more civilized age.(Prebuilt version.Use system-wide electron)
-	pkgver = 0.60.0
+	pkgdesc = An elegant Go board and SGF editor for a more civilized age.
+	pkgver = 0.60.3
 	pkgrel = 1
-	url = https://sabaki.yichuanshen.de/
+	url = https://sabaki.yichuanshen.de
 	arch = aarch64
 	arch = x86_64
 	license = MIT
 	depends = electron43
-	provides = sabaki=0.60.0
+	provides = sabaki=0.60.3
 	conflicts = sabaki
 	conflicts = sabaki-electron
-	source = LICENSE-0.60.0.md::https://raw.githubusercontent.com/SabakiHQ/Sabaki/v0.60.0/LICENSE.md
+	source = LICENSE-0.60.3.md::https://raw.githubusercontent.com/SabakiHQ/Sabaki/v0.60.3/LICENSE.md
+	source = sabaki.js
 	source = sabaki.sh
 	sha256sums = a5c065dbac7a3076b8ac3437280ac8d721cb52c6c6ff8d0e5509fa9111c81349
-	sha256sums = a774c2f54fbbeeaac3cefc0f7250796d30c86d27f0fd40b7eaf9c0fdb021623d
-	source_aarch64 = sabaki-0.60.0-aarch64.AppImage::https://github.com/SabakiHQ/Sabaki/releases/download/v0.60.0/sabaki-v0.60.0-linux-arm64.AppImage
-	source_x86_64 = sabaki-0.60.0-x86_64.AppImage::https://github.com/SabakiHQ/Sabaki/releases/download/v0.60.0/sabaki-v0.60.0-linux-x64.AppImage
-	sha256sums_x86_64 = 51105f5308b4f563ffd9284e17508fe2a52a3662457ed8a0c3f23308d4a026ff
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	source_aarch64 = sabaki-0.60.3-aarch64.AppImage::https://github.com/SabakiHQ/Sabaki/releases/download/v0.60.3/sabaki-v0.60.3-linux-arm64.AppImage
+	sha256sums_aarch64 = 584f92ba3304ba1a9af2a08f7ef3ccbbbc1b0417a5882a2684826ad4b0391a73
+	source_x86_64 = sabaki-0.60.3-x86_64.AppImage::https://github.com/SabakiHQ/Sabaki/releases/download/v0.60.3/sabaki-v0.60.3-linux-x64.AppImage
+	sha256sums_x86_64 = 73d4371ee31a7f98a311e69f859b9c926d3f5d993451a143f4b535030b86e7c2
 
 pkgname = sabaki-bin
