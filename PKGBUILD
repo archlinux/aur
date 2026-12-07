@@ -7,12 +7,12 @@
 pkgbase=widgie-git
 pkgname=(widgie-git widgie-dev-git widgie-apps-git)
 pkgver=0.4.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A lightweight widget library for applications which do not need a splashscreen."
 arch=('x86_64' 'aarch64')
 url="https://gitlab.com/manner/widgie"
 license=('GPL3')
-makedepends=(git wayland-protocols wayland libxkbcommon freetype2 libxkbcommon-x11 libxcb xcb-util-image xorgproto flint)
+makedepends=(git wayland-protocols wayland libxkbcommon freetype2 libxkbcommon-x11 libxcb xcb-util-image xorgproto flint libical)
 source=("git+https://gitlab.com/manner/widgie")
 sha256sums=(SKIP)
 options=('staticlibs')
@@ -26,7 +26,7 @@ pkgver() {
 
 build() {
     cd "$_builddir"
-    ./configure --prefix=/usr --enable-release
+    ./configure --prefix=/usr --enable-release --enable-calendar --enable-calculator
     make -j$(nproc)
     # stage a full install once; each package_*() copies its own subset below
     make DESTDIR="$srcdir/staging" install
@@ -58,8 +58,8 @@ package_widgie-dev-git() {
 }
 
 package_widgie-apps-git() {
-    pkgdesc="Small applications written in widgie: widgie-menu, widgie-stopper, widgie-counter, widgie-calculator, pinentry-widgie."
-    depends=(widgie-git flint)
+    pkgdesc="Small applications written in widgie: widgie-menu, widgie-stopper, widgie-counter, widgie-calculator, pinentry-widgie, widgie-calendar."
+    depends=(widgie-git flint libical)
     provides=(widgie-apps)
     conflicts=(widgie-apps)
     install -d "$pkgdir/usr/bin"
