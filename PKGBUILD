@@ -1,6 +1,6 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=simple-icons
-pkgver=16.39.0
+pkgver=16.40.0
 pkgrel=1
 pkgdesc="Free SVG icons for popular brands."
 arch=('any')
@@ -10,7 +10,7 @@ license=('CC0-1.0')
 conflicts=("${pkgname}")
 options=('!strip')
 source=("${pkgname}-${pkgver}.tar.gz::${_ghurl}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('26b27ef4639b60a6977db15ee00abab99d5fd1e916deda1a14c3aaf1cf4069ba')
+sha256sums=('ecd447e88d29f78b198b55381574baf9c4c37929ef16f753e3584c1ecea631a2')
 package() {
 	install -Dm644 "${srcdir}/${pkgname}-${pkgver}/icons/"*.svg -t "${pkgdir}/usr/share/icons/${pkgname}/scalable"
 	install -Dm644 "${srcdir}/${pkgname}-${pkgver}/LICENSE.md" -t "${pkgdir}/usr/share/licenses/${pkgname}"
