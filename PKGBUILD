@@ -1,6 +1,6 @@
 # Maintainer: n0yd <deehark87 at gmail dot com>
 pkgname=nhl-hitz-pro-bin
-pkgver=1.1.2
+pkgver=1.1.4
 pkgrel=1
 pkgdesc='Native Linux recompilation of NHL Hitz Pro for the original Xbox'
 arch=('x86_64')
@@ -15,7 +15,7 @@ options=('!strip' '!debug')
 
 _archive="NHLHitzPro-${pkgver}-linux-Linux-x64.tar.gz"
 source=("$url/releases/download/v$pkgver/$_archive")
-sha256sums=('853c9b37fdeb81af198ddfc2d2779b04b4e051cec993d457a8a01ecde037a41a')
+sha256sums=('1d0c4cfcf17cedaffa16c63b55de5e2c618f25064602b71703501c80aecf29ec')
 
 prepare() {
   local offset
