@@ -1,7 +1,7 @@
 # Maintainer: thelooter <evekolb2204@gmail.com>
 
 pkgname=gcx-git
-pkgver=1.9.1.r1.g8d35e19
+pkgver=1.10.0.r10.gb4a3930
 pkgrel=1
 pkgdesc='A CLI for managing Grafana Cloud resources, optimized for agentic usage (VCS, builds the main branch)'
 arch=('x86_64' 'aarch64')
@@ -27,6 +27,9 @@ prepare() {
 
 	# Pre-fetch modules so build() runs against a read-only tree.
 	export GOPATH="$srcdir/gopath"
+	# Use the packaged go (makedepends), not a version-manager shim (mise, asdf)
+	# earlier on PATH: mise refuses to run in upstream's untrusted mise.toml.
+	export PATH="/usr/bin:$PATH"
 	export GOFLAGS='-modcacherw'
 	go mod download
 }
@@ -35,6 +38,7 @@ build() {
 	cd "$pkgname"
 
 	export GOPATH="$srcdir/gopath"
+	export PATH="/usr/bin:$PATH"
 	export CGO_CPPFLAGS="${CPPFLAGS}"
 	export CGO_CFLAGS="${CFLAGS}"
 	export CGO_CXXFLAGS="${CXXFLAGS}"
@@ -67,7 +71,11 @@ check() {
 	cd "$pkgname"
 
 	export GOPATH="$srcdir/gopath"
+	export PATH="/usr/bin:$PATH"
 	export GOFLAGS='-mod=readonly -modcacherw'
+	# Tests assert human-mode output; running under an AI agent (CLAUDECODE etc.)
+	# would flip gcx into agent mode. The explicit falsy value wins over detection.
+	export GCX_AGENT_MODE=0
 
 	# Full unit suite: unlike the release tarball, the git checkout has the
 	# .git metadata the skills-drift test needs, so nothing is excluded.
