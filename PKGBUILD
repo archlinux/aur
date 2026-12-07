@@ -1,7 +1,7 @@
 # Maintainer: Ivan Odnoorov <elcheshirecat at yandex dot ru>
 pkgname=ymusic-cli-bin
 _pkgname=ymusic-cli
-pkgver=3.15.0
+pkgver=3.16.0
 pkgrel=1
 pkgdesc="Terminal client for Yandex Music: My Wave, likes, stations (TUI) — prebuilt static binary"
 arch=('x86_64')
@@ -13,7 +13,7 @@ provides=("$_pkgname")
 conflicts=("$_pkgname")
 options=('!strip' '!debug')
 source=("$url/releases/download/v$pkgver/ymusic-$pkgver-x86_64-linux.tar.gz")
-sha256sums=('ab730038a1f8c9b812224ec8811ab4b570db436180ca8553027b3dd8dec43e1f')
+sha256sums=('644f5f541db2410fd731cebf5f8fbeeb23da27e244d00841c3cd1a31686ef187')
 
 package() {
   cd "ymusic-$pkgver-x86_64-linux"
