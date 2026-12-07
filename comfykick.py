@@ -1059,7 +1059,7 @@ def main() -> None:
     #         extracted_dir,
     #         custom_node_dirs
     #     )
-    
+
     run_prekick_commands(config, extracted_dir)
 
     log.info(
