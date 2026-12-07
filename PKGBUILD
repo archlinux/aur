@@ -5,7 +5,7 @@ pkgdesc='Provides the Distributed Systems Annex (DSA) to build distributed appli
 
 epoch=1
 pkgver=26.2
-pkgrel=2
+pkgrel=3
 
 arch=(x86_64 aarch64)
 url='https://github.com/AdaCore/PolyORB'
@@ -87,6 +87,11 @@ package()
    cd $srcdir/PolyORB
 
    make -j1 DESTDIR=$pkgdir install
+
+   # The sources generated from IDL files name their IDL source, with the build directory, in their header comments.
+   # GNAT's source checksums ignore comments, so this doesn't affect the installed .ali files.
+   #
+   find "$pkgdir/usr/include/polyorb" -name '*.ad[sb]' -exec sed -i "s|$srcdir/||g" {} +
 
    # Install the license.
    #
