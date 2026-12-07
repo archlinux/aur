@@ -1,11 +1,11 @@
 pkgbase = linkerd-edge-recommended-bin
 	pkgdesc = Ultralight, security-first service mesh for Kubernetes. Recommended edge release.
 	pkgver = 26.8.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://linkerd.io/
 	arch = x86_64
 	arch = aarch64
-	license = Apache
+	license = Apache-2.0
 	depends = glibc
 	provides = linkerd
 	conflicts = linkerd-bin
