@@ -1,0 +1,18 @@
+pkgbase = ansible-static-lint-bin
+	pkgdesc = Static Ansible linter in Go that needs no Ansible installation
+	pkgver = 0.7.2
+	pkgrel = 1
+	url = https://github.com/arhuman/ansible-static-lint
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = ansible-static-lint
+	conflicts = ansible-static-lint
+	options = !strip
+	options = !debug
+	source_x86_64 = ansible-static-lint-0.7.2-x86_64.tar.gz::https://github.com/arhuman/ansible-static-lint/releases/download/v0.7.2/ansible-static-lint_0.7.2_linux_amd64.tar.gz
+	sha256sums_x86_64 = 70f58f209ec9b1000f09676d874aa5c3a16096630b486ed143a25531c9484159
+	source_aarch64 = ansible-static-lint-0.7.2-aarch64.tar.gz::https://github.com/arhuman/ansible-static-lint/releases/download/v0.7.2/ansible-static-lint_0.7.2_linux_arm64.tar.gz
+	sha256sums_aarch64 = a844d64af49212d29fd11ac4c268e316fee5f103f7e19e27811ebfa3f36d366d
+
+pkgname = ansible-static-lint-bin
