@@ -1,7 +1,7 @@
 # Maintainer: Osilvfe <osilvfe@gmail.com>
 
 pkgname=yaqmc-bin
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc='Unofficial QQ Music client (official Electron binary release)'
 arch=('x86_64' 'aarch64')
@@ -44,8 +44,8 @@ source=("LICENSE::https://raw.githubusercontent.com/YAQMC/YAQMC/v${pkgver}/LICEN
 source_x86_64=("YAQMC-linux-x64.deb::https://github.com/YAQMC/YAQMC/releases/download/v${pkgver}/YAQMC-linux-x64.deb")
 source_aarch64=("YAQMC-linux-arm64.deb::https://github.com/YAQMC/YAQMC/releases/download/v${pkgver}/YAQMC-linux-arm64.deb")
 sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('9fef3753d42070c0e4ff83edc360fb5ee6933231233c9bb43b16d5e82ac190b4')
-sha256sums_aarch64=('12408a9f00a35e64e4bb16f9f887f0f4ceff5149aa5469ad780ace0298690a39')
+sha256sums_x86_64=('f9c12d8c91d209daeb63b3a02bd94050569bb92cd4000ee8d4e3865669dfd2d3')
+sha256sums_aarch64=('cea318b985ee06e931bce8b5dbf8b0299e7569ce241c3ff8c5a16ee3e63a7385')
 
 prepare() {
   local _asset_arch
