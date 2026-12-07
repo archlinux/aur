@@ -1,0 +1,26 @@
+pkgbase = rex-terminal-bin
+	pkgdesc = Lightweight workspace terminal with a GPU-accelerated terminal, code editor, git tools and web preview
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/Gazi2050/rex
+	arch = x86_64
+	license = Apache-2.0
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	depends = glib2
+	depends = cairo
+	depends = gdk-pixbuf2
+	depends = libsoup3
+	depends = dbus
+	depends = hicolor-icon-theme
+	provides = rex-terminal
+	conflicts = rex-terminal
+	noextract = LICENSE-1.0.0
+	options = !strip
+	options = !debug
+	source = rex-terminal-bin-1.0.0.deb::https://github.com/Gazi2050/rex/releases/download/v1.0.0/Rex_Terminal_1.0.0_amd64.deb
+	source = LICENSE-1.0.0::https://raw.githubusercontent.com/Gazi2050/rex/v1.0.0/LICENSE
+	sha256sums = bc3bc89b08c26f833413768cb0a4dde12f130df1adddf4417f5d51167af897df
+	sha256sums = cb2d1edc19d5289394d10b53a654e4f708a6f3bfb2e92d12015573dd00106a07
+
+pkgname = rex-terminal-bin
