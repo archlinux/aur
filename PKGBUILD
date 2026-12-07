@@ -13,7 +13,7 @@
 # Contributor: eworm
 
 pkgname=opera
-pkgver=141.0.6089.55
+pkgver=142.0.6098.9
 pkgrel=1
 pkgdesc="A fast and secure web browser"
 url="https://www.opera.com/"
@@ -26,7 +26,7 @@ optdepends=(
     'qt6-base' 'qt5-base'
     'upower: opera battery save'
 )
-chromium_version=158.0.8127.89
+chromium_version=159.0.8154.34
 source=(
     "https://get.geo.opera.com/ftp/pub/${pkgname}/desktop/${pkgver}/linux/${pkgname}-stable_${pkgver}_amd64.deb"
     "opera"
@@ -37,13 +37,13 @@ source=(
     "libffmpeg-${chromium_version}.so::https://github.com/ModLabsCC/chromium-ffmpeg-prebuilt/releases/download/chromium-${chromium_version}/libffmpeg.so"
 )
 
-sha512sums=('11de1426fcfbbc7c4c332f0bdd9c231398d29410220bbf7526dd1a15354f4de2c350b83dcf3ed86b187b6e6a6e3bae5308b1c90d6f15061fdff2a04f4bb6cc6f'
+sha512sums=('22eb19c4837c150286247a9af472ea621d68652c45be12e6f89eb4748778b05f2e979d16cf651d3365d9e1e9a9940244fdcea105cbb66a4f2fa15f972fdd331a'
             '7e854e4c972785b8941f60117fbe4b88baeb8d7ca845ef2e10e8064043411da73821ba1ab0068df61e902f242a3ce355b51ffa9eab5397ff3ae3b5defd1be496'
             'ddb1773877fcfd7d9674e63263a80f9dd5a3ba414cda4cc6c411c88d49c1d5175eede66d9362558ddd53c928c723101e4e110479ae88b8aec4d2366ec179297f'
             'aaaa4435a3b6a08bf8e6ad4802afcbf111c1e8f477054251f031b70ae57ac1234fa19048121d64c878dc3b1de03522ce7ef11a263a86dc7062f643d569ecff82'
             '800d62321344ff4e3521ff20fae281cad9206bae80e60965784d144f8bf852f756cbc21f4c9d8d4e93d026da7ca10e0eda7601c83a6d8d85125831eacb907d9a'
             '43d4a066758805597527dbdfc95b4c8ad4b22c5db812b9493e50f8820c72f30c1e431bed40fdb821ab0c23a63aa31dc0e946ab708cc23ac617446964fa6b96f2'
-            '66a805564ca7ed527fc7a71ac660da81acd8182fff942cdc666f00cb769039683fd6033909adaa62abed5ac7cc47a1526ac8291f09388d053133a8d3142b2e06')
+            'e9637a4dbf36a9e6296b7f5da13e70da05557569a347710d8f441a54023f54af2c03105d8ac6fb3887827939691058c0483763c2ebcc3a21548c7e25e8783afc')
 
 prepare() {
     sed -e "s/%pkgname%/$pkgname/g" -i "$srcdir/opera"
