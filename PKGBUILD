@@ -3,7 +3,7 @@
 pkgname=gnatformat
 pkgdesc='An opinionated code formatter for the Ada language.'
 pkgver=27.0w
-pkgrel=2
+pkgrel=3
 epoch=1
 
 url='https://github.com/AdaCore/gnatformat'
@@ -22,8 +22,8 @@ build()
 {
    cd $srcdir/gnatformat-27.0w-20260409-162F3-src
 
-   LIBRARY_TYPE=relocatable make lib
-   LIBRARY_TYPE=relocatable make bin
+   LIBRARY_TYPE=relocatable make BUILD_MODE=prod lib
+   LIBRARY_TYPE=relocatable make BUILD_MODE=prod bin
 }
 
 
@@ -31,8 +31,11 @@ package()
 {
    cd $srcdir/gnatformat-27.0w-20260409-162F3-src
 
-   make PREFIX=$pkgdir/usr install-lib
-   make PREFIX=$pkgdir/usr install-bin-stripped
+   # Use 'install-bin', since 'install-bin-stripped' strips the binary in prod mode, which defeats makepkg's debug
+   # package.
+   #
+   make BUILD_MODE=prod PREFIX=$pkgdir/usr install-lib
+   make BUILD_MODE=prod PREFIX=$pkgdir/usr install-bin
 
 
    ## Install the license.

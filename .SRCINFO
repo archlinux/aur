@@ -1,7 +1,7 @@
 pkgbase = gnatformat
 	pkgdesc = An opinionated code formatter for the Ada language.
 	pkgver = 27.0w
-	pkgrel = 2
+	pkgrel = 3
 	epoch = 1
 	url = https://github.com/AdaCore/gnatformat
 	arch = i686
