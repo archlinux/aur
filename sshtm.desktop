@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=SSH Tunnel Manager
+Comment=Manage SSH tunnel profiles and connections
+Exec=sshtm-desktop
+TryExec=sshtm-desktop
+Icon=com.besrabasant.sshtm
+Terminal=false
+Categories=Network;
+StartupNotify=true
