@@ -2,7 +2,7 @@
 # Contributor: ArkFlame Studios <maintainers@arkflame.dev>
 
 pkgname=flamewm-bin
-pkgver=0.2.5
+pkgver=0.2.9
 pkgrel=1
 pkgdesc='Fast Rust X11 window manager and desktop session, with a preliminary Wayland compositor'
 arch=('x86_64')
@@ -103,7 +103,7 @@ source=(
   "flamewm-${pkgver}-amd64.deb::https://github.com/ArkFlame/flamewm/releases/download/${_tag}/flamewm_${_debver}_amd64.deb"
   "flamewm-lock.pam::https://raw.githubusercontent.com/ArkFlame/flamewm/${_tag}/packaging/arch/flamewm-lock.pam"
 )
-sha256sums=('109c29ff748d0ef51192d570854c275b1370bc1086d567abfd28b125a29688d5'
+sha256sums=('7a23d5f8c930c93faf6c9232a974139332d7458174234fbb400fb0a26d436114'
             '2f9b7a7a8a8583ed40969240ee7d0d42ffba4a44b69a7d241bd60634795a8e84')
 
 package() {
