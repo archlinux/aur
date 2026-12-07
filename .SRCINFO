@@ -1,0 +1,17 @@
+pkgbase = scaffy
+	pkgdesc = Generate a complete FastAPI backend project
+	pkgver = 0.4.0
+	pkgrel = 1
+	url = https://github.com/sanjayadanushka712/Scaffy
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-hatchling
+	makedepends = python-wheel
+	depends = python
+	depends = python-jinja
+	source = scaffy-0.4.0.tar.gz::https://github.com/sanjayadanushka712/Scaffy/archive/refs/tags/v0.4.0.tar.gz
+	sha256sums = 3b1005946442d21b20a64f8ba86692893ddd5ffb91d3ad2a56ff7a998d42341f
+
+pkgname = scaffy
