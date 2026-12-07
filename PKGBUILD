@@ -6,14 +6,14 @@
 _name=cs-script
 pkgname="${_name}-bin"
 pkgver=4.14.14.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Run C# sources like scripts"
 arch=('any')
 url="https://github.com/oleg-shilo/${_name}"
 license=('MIT')
 provides=("${_name}")
 conflicts=("${_name}")
-depends=('sh' 'dotnet-sdk-bin')
+depends=('sh' 'dotnet-sdk-10.0')
 
 source=(
   "${url}/releases/download/v${pkgver}/${_name}.linux.v${pkgver}.7z"
@@ -22,7 +22,7 @@ source=(
 )
 sha256sums=('9c9fb2431c1295e143cb9d201c508f39c33b5d8a222309c1cf19d257aa03575c'
             '4e91a26c6578de60de3c7f14d8880f6ebb63e64214703d6582061eceeb62115a'
-            'bf92629b6f0e1c9c3a9e217339354301493300603da54af0488d8905f5154859')
+            'a7379f0421f2e30dae04fafa3f148f0efbaf8b0d15af05fb78c2fefa6a6c85a6')
 
 package() {
   install -dm755 "${pkgdir}/usr/share/${_name}"

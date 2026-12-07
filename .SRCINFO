@@ -1,19 +1,19 @@
 pkgbase = cs-script-bin
 	pkgdesc = Run C# sources like scripts
 	pkgver = 4.14.14.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/oleg-shilo/cs-script
 	arch = any
 	license = MIT
 	depends = sh
-	depends = dotnet-sdk-bin
+	depends = dotnet-sdk-10.0
 	provides = cs-script
 	conflicts = cs-script
 	source = https://github.com/oleg-shilo/cs-script/releases/download/v4.14.14.0/cs-script.linux.v4.14.14.0.7z
 	source = https://github.com/oleg-shilo/cs-script/blob/v4.14.14.0/LICENSE
 	source = css.sh
 	sha256sums = 9c9fb2431c1295e143cb9d201c508f39c33b5d8a222309c1cf19d257aa03575c
-	sha256sums = 9d04cbe42d28096fb6f0327ff91dd4df75185089b73990fc9b077af8b9a28dff
-	sha256sums = bf92629b6f0e1c9c3a9e217339354301493300603da54af0488d8905f5154859
+	sha256sums = 4e91a26c6578de60de3c7f14d8880f6ebb63e64214703d6582061eceeb62115a
+	sha256sums = c5938d5b740a221d2c1cd205cd5624a7a9cc9196fdc6be0193cfaf5b7eb83864
 
 pkgname = cs-script-bin
