@@ -3,7 +3,7 @@
 pkgname=ada-libfswatch
 pkgdesc='An Ada binding to the libfswatch library in the fswatch project.'
 pkgver=27.0w
-pkgrel=2
+pkgrel=3
 epoch=1
 
 url=https://github.com/AdaCore/ada_libfswatch
@@ -54,13 +54,15 @@ package()
 {
    cd $srcdir/$_source_dir
 
-   OS=unix \
-   make install DESTDIR=$pkgdir/usr
-
-   # 'gprinstall' installs a soft link for '/usr/lib/libfswatch.so' 
-   # which is already owned by fswatch, so remove it.
+   # Install the Ada binding only. 'make install' runs 'gprinstall -r', which would also copy the system's libfswatch
+   # library and headers into this package.
    #
-   rm "$pkgdir/usr/lib/libfswatch.so"
+   OS=unix \
+   gprinstall -f -p -P ada_libfswatch --prefix="$pkgdir/usr"
+
+   # Install the project file for the system libfswatch, which 'ada_libfswatch.gpr' imports.
+   #
+   install -D -m644 c_lib/c_libfswatch.gpr "$pkgdir/usr/share/gpr/c_libfswatch.gpr"
    
    # Install the license.
    #
