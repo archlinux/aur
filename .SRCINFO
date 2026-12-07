@@ -1,7 +1,7 @@
 pkgbase = rootapp-bin
 	pkgdesc = Root App is a new Discord alternative, designed for gaming communities and large online groups
 	pkgver = 0.9.172
-	pkgrel = 4
+	pkgrel = 6
 	url = https://www.rootapp.com
 	arch = x86_64
 	license = LicenseRef-proprietary
@@ -61,6 +61,7 @@ pkgbase = rootapp-bin
 	optdepends = waybar: org.kde.StatusNotifierItem tray host on wlroots compositors
 	optdepends = webkit2gtk-4.1: embedded web view and web authentication dialogs (Avalonia NativeWebDialog/WebAuthenticationBroker on Linux)
 	optdepends = ibus: input-method portal (org.freedesktop.portal.IBus) for CJK and other IME text input
+	optdepends = fcitx5: input-method service (org.fcitx.Fcitx.InputMethod1) for CJK and other IME text input
 	optdepends = libvlc: LibVLC runtime for the Root player (P/Invoke module libvlc, resolved through /usr/lib/libvlc.so)
 	optdepends = vlc-plugin-ffmpeg: video and stream codecs for LibVLC playback (pulls libvlc)
 	optdepends = vlc-plugin-pulse: audio output for LibVLC playback on PipeWire and PulseAudio (pulls libvlc)

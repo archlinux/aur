@@ -1,7 +1,8 @@
 # rootapp-bin
+# depends: DT_NEEDED union + payload strings (ASCII/UTF-16) from Root 0.9.172 x86_64 AppImage, resolved against core+extra 2026-12-07
 pkgname=rootapp-bin
 pkgver=0.9.172
-pkgrel=4
+pkgrel=6
 pkgdesc="Root App is a new Discord alternative, designed for gaming communities and large online groups"
 arch=('x86_64')
 url="https://www.rootapp.com"
@@ -64,6 +65,7 @@ optdepends=('xdg-desktop-portal: file-picker and screen-share dialogs'
             'waybar: org.kde.StatusNotifierItem tray host on wlroots compositors'
             'webkit2gtk-4.1: embedded web view and web authentication dialogs (Avalonia NativeWebDialog/WebAuthenticationBroker on Linux)'
             'ibus: input-method portal (org.freedesktop.portal.IBus) for CJK and other IME text input'
+            'fcitx5: input-method service (org.fcitx.Fcitx.InputMethod1) for CJK and other IME text input'
             'libvlc: LibVLC runtime for the Root player (P/Invoke module libvlc, resolved through /usr/lib/libvlc.so)'
             'vlc-plugin-ffmpeg: video and stream codecs for LibVLC playback (pulls libvlc)'
             'vlc-plugin-pulse: audio output for LibVLC playback on PipeWire and PulseAudio (pulls libvlc)'
