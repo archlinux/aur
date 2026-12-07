@@ -1,6 +1,7 @@
 # Maintainer: Damjan Georgievski <gdamjan@gmail.com>
 pkgname="vouch-proxy"
-pkgver=0.50.0 # renovate: datasource=github-tags depName=vouch/vouch-proxy
+# renovate: datasource=github-tags depName=vouch/vouch-proxy
+pkgver=0.51.0
 pkgrel=1
 pkgdesc="an SSO and OAuth / OIDC login solution for Nginx using the auth_request module"
 arch=('x86_64')
@@ -24,5 +25,5 @@ package() {
   install -Dm755 vouch-proxy "$pkgdir"/usr/bin/vouch-proxy
 }
 
-sha256sums=('87f6bd07b258e19d4982eb417df701659bbbb05fbf4f29d63cf70ba3912210ee'
+sha256sums=('ca67419b6fc8f7e928a65683696884c20d307c45f69fece259baadc71b9a376a'
             'f4c79517e2eca2ca13756bf2c4fdafa7c2970195548151bf527178dfd8953603')
