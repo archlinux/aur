@@ -1,0 +1,27 @@
+pkgbase = voyager
+	pkgdesc = Mobile-first client for Lemmy and PieFed
+	pkgver = 2.49.1
+	pkgrel = 1
+	url = https://github.com/aeharding/voyager
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-only AND CC0-1.0
+	makedepends = cargo
+	makedepends = nodejs
+	makedepends = pnpm
+	depends = cairo
+	depends = dbus
+	depends = gdk-pixbuf2
+	depends = glib2
+	depends = glibc
+	depends = gtk3
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libsoup3
+	depends = webkit2gtk-4.1
+	optdepends = gst-plugins-good: audio and video playback
+	options = !lto
+	source = voyager-2.49.1.tar.gz::https://github.com/aeharding/voyager/archive/refs/tags/2.49.1.tar.gz
+	sha256sums = 7f2da008ca5fdc4f1310a5f3d894f24f1a0cb34f3b69bcf65a78c54a77c9bf6d
+
+pkgname = voyager
