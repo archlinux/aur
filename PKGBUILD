@@ -3,9 +3,10 @@
 # from the release tools/package/pdfium.lock pins (aur/build.sh checks
 # they agree). The packages are those tools/package/packages lists, as
 # Debian's and Fedora's (crates/skwir/Cargo.toml), with the same files:
-# skwir-minimal the program, each group's helpers a package depending on
+# skwir-base the program, each group's helpers a package depending on
 # it and on what they link, `skwir` and `skwir-full` the tiers, and the
-# packages merged into skwir-documents made again, empty, to be updated.
+# packages merged into another or renamed (skwir-minimal, skwir-base's
+# name up to 0.9.1) made again, empty, to be updated.
 # skwir-git/ builds the same packages from main, skwir-bin/ installs those
 # a release built from this PKGBUILD. `just package-aur` writes each
 # .SRCINFO beside its PKGBUILD. `just aur-prepare <tag>` fills the source
@@ -15,11 +16,12 @@
 
 pkgbase=skwir
 pkgname=(
-  skwir-minimal skwir-documents skwir-media skwir-maps-models skwir-remote
+  skwir-base skwir-documents skwir-media skwir-maps-models skwir-remote
   skwir-tools skwir-print skwir-heif skwir-tree-sitter skwir-wasm
   skwir-poppler skwir-mupdf skwir skwir-full skwir-mermaid skwir-math
+  skwir-minimal
 )
-pkgver=0.9.1
+pkgver=0.9.2
 pkgrel=1
 pkgdesc='An augmented file manager, for humans and agents'
 arch=('x86_64' 'aarch64')
@@ -43,7 +45,7 @@ source_x86_64=("pdfium-linux-x64-$_pdfium.tgz::https://github.com/bblanchon/pdfi
 source_aarch64=("pdfium-linux-arm64-$_pdfium.tgz::https://github.com/bblanchon/pdfium-binaries/releases/download/chromium%2F$_pdfium/pdfium-linux-arm64.tgz")
 # skwir's: filled by aur-prepare after the release tag is pushed; PDFium's: as
 # tools/package/pdfium.lock pins them.
-sha256sums=('30969938635b9e689918a6b321c660989a3cbb92d4d84aaffcb37d1ca0173fab')
+sha256sums=('4c95d9024067e39f332b8b083e3d046116ca1bc087a58c30b53c0e0acaf932fb')
 sha256sums_x86_64=('e1c3ce6e270cb5e0c20816b379ad9f2c1309972697c505f508de92bf5e7d6659')
 sha256sums_aarch64=('8b8818f2ec57d1b213d952ca6d7f0ffeca9d0110487d0e20ad83ba918bc92efa')
 
@@ -70,7 +72,7 @@ build() {
 
 # A package's licence and the notices of what its programs link, the
 # source's (ADR-063), in the folder named as the package is, whichever
-# base made it: skwir looks in skwir-minimal's for its own
+# base made it: skwir looks in skwir-base's for its own
 # (crates/platform/src/about.rs).
 _licences() {
   install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$1/"
@@ -79,7 +81,7 @@ _licences() {
   fi
 }
 
-package_skwir-minimal() {
+package_skwir-base() {
   pkgdesc='An augmented file manager, for humans and agents: the program alone'
   # What its programs link, and what skwir opens at run time (the Vulkan
   # loader and a driver for it, fontconfig).
@@ -97,6 +99,13 @@ package_skwir-minimal() {
     "inter-font: skwir's own interface font, when chosen"
     "ttf-jetbrains-mono: skwir's own code font, when chosen"
   )
+  # Named skwir-minimal up to 0.9.1 (tools/package/packages' `merged`,
+  # issue #35): that package of before conflicts with it, the one made
+  # below holds nothing. Replaced below that version alone: a repository
+  # built from this base (aurutils') holds the empty one too, which an
+  # unversioned `replaces` would offer to replace at every -Syu.
+  conflicts=('skwir-minimal<0.9.2')
+  replaces=('skwir-minimal<0.9.2')
   cd "$pkgbase-$pkgver"
   install -Dm755 target/dist/skwir "$pkgdir/usr/bin/skwir"
   # Started under this name, skwir is `skwir view` (ADR-151).
@@ -110,22 +119,23 @@ package_skwir-minimal() {
   install -Dm644 tools/package/linux/skwir.portal -t "$pkgdir/usr/share/xdg-desktop-portal/portals/"
   install -Dm644 tools/package/linux/org.freedesktop.impl.portal.desktop.skwir.service -t "$pkgdir/usr/share/dbus-1/services/"
   install -Dm644 crates/ui/assets/org.skwir.skwir.svg -t "$pkgdir/usr/share/icons/hicolor/scalable/apps/"
-  install -Dm644 README.md -t "$pkgdir/usr/share/doc/skwir-minimal/"
-  _licences skwir-minimal
+  install -Dm644 README.md -t "$pkgdir/usr/share/doc/skwir-base/"
+  _licences skwir-base
 }
 
 package_skwir-documents() {
   pkgdesc="skwir's documents and reading: PDFs through PDFium, DjVu, Mermaid diagrams and formulas"
-  depends=("skwir-minimal=$pkgver" "skwir-print=$pkgver" 'libgcc' 'glibc' 'djvulibre')
+  depends=("skwir-base=$pkgver" "skwir-print=$pkgver" 'libgcc' 'glibc' 'djvulibre')
   optdepends=(
     'libreoffice-fresh: office documents shown as pages'
     'pandoc-cli: text documents read by Pandoc'
   )
   # Its helpers were skwir's own, and Mermaid's and the formulas' packages
   # of their own, up to 0.7.2 (tools/package/packages' `merged`): their
-  # packages of before conflict with it, those made below hold nothing.
+  # packages of before conflict with it, those made below hold nothing,
+  # and are replaced below that version alone, as skwir-base's are.
   conflicts=('skwir-mermaid<0.7.3' 'skwir-math<0.7.3')
-  replaces=('skwir-mermaid' 'skwir-math')
+  replaces=('skwir-mermaid<0.7.3' 'skwir-math<0.7.3')
   # skwir's own, PDFium's, the DjVuLibre reader's (a program linking
   # DjVuLibre, GPL v2 or later, with code under Apache-2.0 is under the
   # GPL v3, ADR-061) and KaTeX's fonts', which the formulas' helper
@@ -146,7 +156,7 @@ package_skwir-media() {
   # most files. The bad and ugly sets, for the rest, are skwir-full's:
   # the player says when a file needs them (ADR-041 amended).
   depends=(
-    "skwir-minimal=$pkgver" 'libgcc' 'glibc' 'gstreamer'
+    "skwir-base=$pkgver" 'libgcc' 'glibc' 'gstreamer'
     'gst-plugins-base-libs' 'gst-plugins-base' 'gst-plugins-good'
     'gst-libav'
   )
@@ -161,7 +171,7 @@ package_skwir-media() {
 
 package_skwir-maps-models() {
   pkgdesc="skwir's 3D models, drawings and G-code drawn in its previews"
-  depends=("skwir-minimal=$pkgver" 'libgcc' 'glibc')
+  depends=("skwir-base=$pkgver" 'libgcc' 'glibc')
   optdepends=('perl-image-exiftool: writing and removing pictures locations')
   # The STEP reader the model helper is built with (ogeom) is under the
   # LGPL 2.1.
@@ -175,7 +185,7 @@ package_skwir-remote() {
   pkgdesc="skwir's remote folders, through sshfs and GVfs, and the phones KDE holds"
   # What remote folders mount through (ADR-077): sshfs for sftp://, GVfs
   # for SMB and the other addresses, and the FUSE the phone helper needs.
-  depends=("skwir-minimal=$pkgver" 'libgcc' 'glibc' 'fuse3' 'sshfs' 'gvfs' 'gvfs-smb')
+  depends=("skwir-base=$pkgver" 'libgcc' 'glibc' 'fuse3' 'sshfs' 'gvfs' 'gvfs-smb')
   optdepends=(
     'rclone: opening rclone remotes, s3:// and servers that ask a password'
     'gvfs-mtp: phones over MTP'
@@ -194,7 +204,7 @@ package_skwir-remote() {
 
 package_skwir-tools() {
   pkgdesc="skwir's tools: Git's state and histories beside the files"
-  depends=("skwir-minimal=$pkgver" "skwir-print=$pkgver" 'libgcc' 'glibc')
+  depends=("skwir-base=$pkgver" "skwir-print=$pkgver" 'libgcc' 'glibc')
   cd "$pkgbase-$pkgver"
   install -Dm755 target/dist/skwir-git-worker -t "$pkgdir/usr/lib/skwir/"
   _licences skwir-tools
@@ -202,7 +212,7 @@ package_skwir-tools() {
 
 package_skwir-print() {
   pkgdesc="skwir's printing, booklets and Smaller copies"
-  depends=("skwir-minimal=$pkgver" 'libgcc' 'glibc')
+  depends=("skwir-base=$pkgver" 'libgcc' 'glibc')
   cd "$pkgbase-$pkgver"
   install -Dm755 target/dist/skwir-print-worker -t "$pkgdir/usr/lib/skwir/"
   _licences skwir-print
@@ -210,7 +220,7 @@ package_skwir-print() {
 
 package_skwir-heif() {
   pkgdesc='HEIC and AVIF pictures read by libheif for skwir'
-  depends=("skwir-minimal=$pkgver" 'libgcc' 'glibc' 'libheif')
+  depends=("skwir-base=$pkgver" 'libgcc' 'glibc' 'libheif')
   cd "$pkgbase-$pkgver"
   install -Dm755 target/dist/skwir-heif-worker -t "$pkgdir/usr/lib/skwir/"
   _licences skwir-heif
@@ -218,7 +228,7 @@ package_skwir-heif() {
 
 package_skwir-tree-sitter() {
   pkgdesc='Code colored in skwir by the tree-sitter grammars editors installed'
-  depends=("skwir-minimal=$pkgver" 'libgcc' 'glibc')
+  depends=("skwir-base=$pkgver" 'libgcc' 'glibc')
   cd "$pkgbase-$pkgver"
   install -Dm755 target/dist/skwir-tree-sitter-worker -t "$pkgdir/usr/lib/skwir/"
   _licences skwir-tree-sitter
@@ -226,7 +236,7 @@ package_skwir-tree-sitter() {
 
 package_skwir-wasm() {
   pkgdesc="skwir's plugins from outside that run as WebAssembly modules"
-  depends=("skwir-minimal=$pkgver" 'libgcc' 'glibc')
+  depends=("skwir-base=$pkgver" 'libgcc' 'glibc')
   cd "$pkgbase-$pkgver"
   install -Dm755 target/dist/skwir-module-worker -t "$pkgdir/usr/lib/skwir/"
   _licences skwir-wasm
@@ -234,7 +244,7 @@ package_skwir-wasm() {
 
 package_skwir-poppler() {
   pkgdesc="skwir's PDF reader through Poppler"
-  depends=("skwir-minimal=$pkgver" 'libgcc' 'glibc' 'poppler-glib' 'cairo' 'glib2')
+  depends=("skwir-base=$pkgver" 'libgcc' 'glibc' 'poppler-glib' 'cairo' 'glib2')
   # skwir's code, linking Poppler (GPL v2 or v3, ADR-042).
   license=('GPL-3.0-only')
   cd "$pkgbase-$pkgver"
@@ -244,7 +254,7 @@ package_skwir-poppler() {
 
 package_skwir-mupdf() {
   pkgdesc="skwir's MuPDF engine: PDFs, and books laid out into pages"
-  depends=("skwir-minimal=$pkgver" 'libgcc' 'glibc')
+  depends=("skwir-base=$pkgver" 'libgcc' 'glibc')
   # skwir's code, linking MuPDF (ADR-014).
   license=('AGPL-3.0-or-later')
   cd "$pkgbase-$pkgver"
@@ -256,7 +266,7 @@ package_skwir() {
   # Every feature that shows with nothing added (ADR-041 amended): a
   # package holding only its licence, depending on its tier's packages.
   depends=(
-    "skwir-minimal=$pkgver" "skwir-documents=$pkgver" "skwir-media=$pkgver"
+    "skwir-base=$pkgver" "skwir-documents=$pkgver" "skwir-media=$pkgver"
     "skwir-maps-models=$pkgver" "skwir-remote=$pkgver" "skwir-tools=$pkgver"
     "skwir-print=$pkgver" "skwir-heif=$pkgver" "skwir-tree-sitter=$pkgver"
   )
@@ -279,22 +289,41 @@ package_skwir-full() {
   _licences skwir-full
 }
 
-# The packages merged into skwir-documents (tools/package/packages'
-# `merged`), holding only their licence and depending on it: an AUR
-# helper that updates what is installed, with `pacman -U`, which leaves
-# `replaces` to repositories, updates them to these and installs
-# skwir-documents in the same transaction, which takes their files.
-# Once skwir is updated they can be removed.
+# The packages merged into another or renamed (tools/package/packages'
+# `merged`), holding only their licence and depending on the one holding
+# their files now: an AUR helper that updates what is installed, with
+# `pacman -U`, which leaves `replaces` to repositories, updates them to
+# these and installs that one in the same transaction, which takes their
+# files. Once skwir is updated they can be removed. Each asks that one from
+# below alone (ADR-041, amended 2026-12-07): holding nothing, it mixes no
+# builds, and once the base no longer makes it, the one a system kept lets
+# every later one in, where `=$pkgver` would stop each update after.
 package_skwir-mermaid() {
   pkgdesc='A transitional package: skwir-documents holds Mermaid diagrams now; it can be removed'
-  depends=("skwir-documents=$pkgver")
+  depends=("skwir-documents>=$pkgver")
   cd "$pkgbase-$pkgver"
   _licences skwir-mermaid
 }
 
 package_skwir-math() {
   pkgdesc='A transitional package: skwir-documents holds the formulas now; it can be removed'
-  depends=("skwir-documents=$pkgver")
+  depends=("skwir-documents>=$pkgver")
   cd "$pkgbase-$pkgver"
   _licences skwir-math
+}
+
+# skwir-base's name up to 0.9.1, made again as those above are. An AUR
+# helper may install skwir-base as a dependency of it: marked as
+# installed explicitly (`pacman -D --asexplicit skwir-base`), skwir-base
+# stays when this is removed with what it needed (`pacman -Rs`), and a
+# sweep of orphans leaves it. Its pkgdesc says so, and so does pacman as
+# it is installed or updated from the package that held the program
+# (skwir-minimal.install, beside this PKGBUILD, which aur.py publishes with
+# it).
+package_skwir-minimal() {
+  pkgdesc='A transitional package: skwir-minimal is skwir-base now; before removing it, keep skwir-base: sudo pacman -D --asexplicit skwir-base'
+  depends=("skwir-base>=$pkgver")
+  install=skwir-minimal.install
+  cd "$pkgbase-$pkgver"
+  _licences skwir-minimal
 }

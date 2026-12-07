@@ -1,0 +1,21 @@
+# skwir-minimal, the program up to 0.9.1, is skwir-base now (ADR-041,
+# amended 2026-12-06 and 2026-12-07), and this package holds nothing. An
+# AUR helper may have installed skwir-base as a dependency of it alone,
+# which removing it with what it needs (`pacman -Rs`), or a sweep of
+# orphans, would then remove with the program. pacman says so as this is
+# installed, and as a system that had the program under this name is
+# updated to it: once, not at each update after (0.9.2 is the table's
+# `since`, tools/package/packages).
+
+post_install() {
+  echo "skwir-minimal is skwir-base now, which holds the program. An AUR helper may"
+  echo "have installed skwir-base as a dependency: before removing skwir-minimal,"
+  echo "mark skwir-base as installed explicitly, so that it stays:"
+  echo "    sudo pacman -D --asexplicit skwir-base"
+}
+
+post_upgrade() {
+  if [ "$(vercmp "$2" 0.9.2)" -lt 0 ]; then
+    post_install
+  fi
+}
