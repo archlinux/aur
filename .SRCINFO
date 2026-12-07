@@ -1,0 +1,17 @@
+pkgbase = pgdash-bin
+	pkgdesc = Command-line tool for sending PostgreSQL reports to pgdash.io
+	pkgver = 1.14.1
+	pkgrel = 1
+	url = https://github.com/rapidloop/pgdash
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	provides = pgdash
+	conflicts = pgdash
+	options = !debug
+	source_x86_64 = pgdash-bin-1.14.1-x86_64.tar.gz::https://github.com/rapidloop/pgdash/releases/download/v1.14.1/pgdash_1.14.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = 14fac54d0e7d3088c92a3ae46fdb9a483654bbf38b58c25261712a8ce64ba918
+	source_aarch64 = pgdash-bin-1.14.1-aarch64.tar.gz::https://github.com/rapidloop/pgdash/releases/download/v1.14.1/pgdash_1.14.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = 0c818690428d102e56278d67fdc1951725ac3a575b2cf9d06c9189efbfecd483
+
+pkgname = pgdash-bin
