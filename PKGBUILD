@@ -1,6 +1,6 @@
 # Maintainer: John-Michael Mulesa <jmulesa@gmail.com>
 pkgname=balun-bin
-pkgver=0.2.4
+pkgver=0.2.5
 pkgrel=1
 pkgdesc="A lightweight cross-platform HDHomeRun live TV viewer (Pre-compiled Binary)"
 arch=('x86_64')
@@ -24,7 +24,7 @@ provides=("balun=${pkgver}")
 conflicts=('balun')
 # Use the official Arch pre-compiled package as the source
 source=("${pkgname}-${pkgver}.pkg.tar.zst::${url}/releases/download/v${pkgver}/balun-${CARCH}.pkg.tar.zst")
-sha256sums=('bb27d963001a4ddf6a05b47dcf902c0bbe57ac91a3635d3634d3c65c4ad4552f')
+sha256sums=('6a9a29fe2b06ed80e07736d7963d15f5673d4497557a5dae33dc337faf54754c')
 
 package() {
   # The source is a .pkg.tar.zst which makepkg extracts to $srcdir.

@@ -1,6 +1,6 @@
 pkgbase = balun-bin
 	pkgdesc = A lightweight cross-platform HDHomeRun live TV viewer (Pre-compiled Binary)
-	pkgver = 0.2.4
+	pkgver = 0.2.5
 	pkgrel = 1
 	url = https://github.com/jm2/balun
 	arch = x86_64
@@ -15,10 +15,10 @@ pkgbase = balun-bin
 	depends = gst-plugins-bad-libs
 	depends = gst-plugin-gtk4
 	depends = gst-libav
-	provides = balun=0.2.4
+	provides = balun=0.2.5
 	conflicts = balun
 	options = !debug
-	source = balun-bin-0.2.4.pkg.tar.zst::https://github.com/jm2/balun/releases/download/v0.2.4/balun-x86_64.pkg.tar.zst
-	sha256sums = bb27d963001a4ddf6a05b47dcf902c0bbe57ac91a3635d3634d3c65c4ad4552f
+	source = balun-bin-0.2.5.pkg.tar.zst::https://github.com/jm2/balun/releases/download/v0.2.5/balun-x86_64.pkg.tar.zst
+	sha256sums = 6a9a29fe2b06ed80e07736d7963d15f5673d4497557a5dae33dc337faf54754c
 
 pkgname = balun-bin
