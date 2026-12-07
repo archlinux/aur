@@ -1,6 +1,6 @@
 # Maintainer: buding <1259085392z@gmail.com>
 pkgname=pixelterm-c
-pkgver=1.8.11
+pkgver=1.8.14
 pkgrel=1
 pkgdesc="A high-performance terminal image/video/book browser written in C, based on the Chafa library"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ makedepends=('pkgconf')
 provides=('pixelterm-c')
 options=('!debug' '!strip')
 source=("pixelterm-c-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('efa8bea3bc8b75cf9e006f5ac51b8d313050f754d6acdd5d6bd395392b1b8e4e')
+sha256sums=('60c501b69ba1c119ce5396fe276816502dc758382a931967ccb6fc937a9747bd')
 
 build() {
   cd "${srcdir}/PixelTerm-C-${pkgver}"
@@ -34,4 +34,4 @@ package() {
   install -Dm644 completions/fish/pixelterm.fish "${pkgdir}/usr/share/fish/vendor_completions.d/pixelterm.fish"
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
-# rebuild-deps: libmupdf=1.28.6-1 ffmpeg=2:9.1-1
+# rebuild-deps: libmupdf=1.28.7-2 ffmpeg=2:9.1-2
