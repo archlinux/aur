@@ -1,6 +1,6 @@
 pkgbase = lituus-bin
 	pkgdesc = Settings app for Hyprland and other desktops without one (prebuilt binary)
-	pkgver = 0.5.0
+	pkgver = 0.5.1
 	pkgrel = 1
 	url = https://github.com/giosuel/lituus
 	arch = x86_64
@@ -24,20 +24,33 @@ pkgbase = lituus-bin
 	optdepends = networkmanager-openconnect: Cisco AnyConnect connections, with web sign-in
 	optdepends = bluez: Bluetooth, and files over Bluetooth (its obexd)
 	optdepends = pipewire-pulse: the Sound page and Bluetooth audio profiles
-	optdepends = hyprland: the Displays, Keyboard, Mouse & touchpad and Shortcuts pages
+	optdepends = hyprland: Displays, Keyboard, Mouse & touchpad and Shortcuts, and parts of Power, Night light and Accessibility
+	optdepends = upower: the batteries on Power
+	optdepends = power-profiles-daemon: the power profile on Power
+	optdepends = hypridle: the idle times on Power
+	optdepends = brightnessctl: dimming the screens before they turn off
+	optdepends = hyprlock: locking the screen when idle (or swaylock, gtklock)
+	optdepends = cups: the Printers page
+	optdepends = avahi: printers found on the network
+	optdepends = cups-pk-helper: changing printers as a user who is not a CUPS admin
+	optdepends = gsettings-desktop-schemas: Appearance and Accessibility (with dconf)
+	optdepends = dconf: keeping what Appearance and Accessibility change
 	optdepends = awww: the Wallpaper page (or hyprpaper)
 	optdepends = hyprpaper: the Wallpaper page (or awww)
+	optdepends = hyprsunset: the Night light page
 	optdepends = matugen: colours that follow the wallpaper
 	optdepends = xdg-terminal-exec: the default terminal on Default apps
 	optdepends = pacman-contrib: current update counts on System (checkupdates)
+	optdepends = orca: the screen reader on Accessibility
+	optdepends = hyprpolkitagent: admin passwords for renaming the computer, Date & language and shared connections (or another polkit agent)
 	optdepends = xdg-desktop-portal: file dialogs (certificates, VPN files, files to send)
 	optdepends = gnome-keyring: passwords kept "for me only" (or KWallet)
-	provides = lituus=0.5.0
+	provides = lituus=0.5.1
 	conflicts = lituus
 	options = !debug
-	source_x86_64 = https://github.com/giosuel/lituus/releases/download/v0.5.0/Lituus-0.5.0-linux-x64.tar.gz
-	sha256sums_x86_64 = a3eb886b1afefb090228c8488e6e491ace03ce52d5b82b665c898e9a1e59ceb1
-	source_aarch64 = https://github.com/giosuel/lituus/releases/download/v0.5.0/Lituus-0.5.0-linux-arm64.tar.gz
-	sha256sums_aarch64 = 724ccc6a84d73a5a5e01772c8931f9e6b282a00c072c1447c11ddff2c000fd94
+	source_x86_64 = https://github.com/giosuel/lituus/releases/download/v0.5.1/Lituus-0.5.1-linux-x64.tar.gz
+	sha256sums_x86_64 = 1a92fe80bff6d6327570648cad929c831981be355de6e92a32e62e96cedab3af
+	source_aarch64 = https://github.com/giosuel/lituus/releases/download/v0.5.1/Lituus-0.5.1-linux-arm64.tar.gz
+	sha256sums_aarch64 = d7b79f44c59e4960c1db9da4df690245ccd801c60ef11c2f567cd0898ada1da2
 
 pkgname = lituus-bin

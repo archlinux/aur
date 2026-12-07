@@ -1,7 +1,7 @@
 # Maintainer: giosuel <me@giosuel.ch>
 pkgname=lituus-bin
 _pkgname=lituus
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc='Settings app for Hyprland and other desktops without one (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -14,12 +14,25 @@ optdepends=('networkmanager-openvpn: OpenVPN connections'
             'networkmanager-openconnect: Cisco AnyConnect connections, with web sign-in'
             'bluez: Bluetooth, and files over Bluetooth (its obexd)'
             'pipewire-pulse: the Sound page and Bluetooth audio profiles'
-            'hyprland: the Displays, Keyboard, Mouse & touchpad and Shortcuts pages'
+            'hyprland: Displays, Keyboard, Mouse & touchpad and Shortcuts, and parts of Power, Night light and Accessibility'
+            'upower: the batteries on Power'
+            'power-profiles-daemon: the power profile on Power'
+            'hypridle: the idle times on Power'
+            'brightnessctl: dimming the screens before they turn off'
+            'hyprlock: locking the screen when idle (or swaylock, gtklock)'
+            'cups: the Printers page'
+            'avahi: printers found on the network'
+            'cups-pk-helper: changing printers as a user who is not a CUPS admin'
+            'gsettings-desktop-schemas: Appearance and Accessibility (with dconf)'
+            'dconf: keeping what Appearance and Accessibility change'
             'awww: the Wallpaper page (or hyprpaper)'
             'hyprpaper: the Wallpaper page (or awww)'
+            'hyprsunset: the Night light page'
             'matugen: colours that follow the wallpaper'
             'xdg-terminal-exec: the default terminal on Default apps'
             'pacman-contrib: current update counts on System (checkupdates)'
+            'orca: the screen reader on Accessibility'
+            'hyprpolkitagent: admin passwords for renaming the computer, Date & language and shared connections (or another polkit agent)'
             'xdg-desktop-portal: file dialogs (certificates, VPN files, files to send)'
             'gnome-keyring: passwords kept "for me only" (or KWallet)')
 provides=("$_pkgname=$pkgver")
@@ -27,8 +40,8 @@ conflicts=("$_pkgname")
 options=('!debug') # the release binary is already stripped
 source_x86_64=("$url/releases/download/v$pkgver/Lituus-$pkgver-linux-x64.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/Lituus-$pkgver-linux-arm64.tar.gz")
-sha256sums_x86_64=('a3eb886b1afefb090228c8488e6e491ace03ce52d5b82b665c898e9a1e59ceb1')
-sha256sums_aarch64=('724ccc6a84d73a5a5e01772c8931f9e6b282a00c072c1447c11ddff2c000fd94')
+sha256sums_x86_64=('1a92fe80bff6d6327570648cad929c831981be355de6e92a32e62e96cedab3af')
+sha256sums_aarch64=('d7b79f44c59e4960c1db9da4df690245ccd801c60ef11c2f567cd0898ada1da2')
 
 package() {
   case "$CARCH" in
