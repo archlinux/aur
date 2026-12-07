@@ -10,7 +10,7 @@
 # After changing this file: `makepkg --printsrcinfo > .SRCINFO`.
 
 pkgname=audiovek-cli
-pkgver=0.12.0
+pkgver=0.12.1
 pkgrel=1
 pkgdesc="Control Bose Bluetooth headphones and speakers from the command line"
 arch=('x86_64' 'aarch64')
@@ -27,7 +27,7 @@ provides=('bose-connect-cli')
 conflicts=('bose-connect-cli')
 replaces=('bose-connect-cli')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('406328d27c91c8f0d422044eca698a01ba0f954c342f4879d080105a00820ce2')
+sha256sums=('0c3c75e63142f961e46fc73375070ec5f5f21204575ceda0a2981720ce7e714d')
 
 _srcdir="audiovek-${pkgver}"
 
