@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=sysknife-bin
-pkgver=0.31.0
+pkgver=0.32.1
 pkgrel=1
 pkgdesc="Approval-gated AI administration for Linux"
 arch=('x86_64' 'aarch64')
@@ -18,10 +18,10 @@ source_x86_64=("${pkgname}-${pkgver}-x86_64-sysknife-daemon-v${pkgver}::${_dl}/s
 source_aarch64=("${pkgname}-${pkgver}-aarch64-sysknife-daemon-v${pkgver}::${_dl}/sysknife-daemon-v${pkgver}-linux-aarch64"
             "${pkgname}-${pkgver}-aarch64-sysknife-v${pkgver}::${_dl}/sysknife-v${pkgver}-linux-aarch64")
 sha256sums=('1c2ca74f06af306be5d655f7456a0e507482d985ca297f1e3053a14530fb531a')
-sha256sums_x86_64=('a5b01b38b2844c9e9f4da4155203748ae9773e463794a21d1a23fda540509ecd'
-                   '632c5e1ea805fcdac3f790ab1ff994736e4f013065c1182fcbb67b0b20e5ac84')
-sha256sums_aarch64=('61b60585d0c2955e664dc16bb51904cbd6564d13c60ca862b43135ddd590abe8'
-                    '0fe0da9a3387afdf8e3415bdbecc489d0c48a5d258ebd54e45a24a3b49c9a0a0')
+sha256sums_x86_64=('b8480d760ed36203e78d8a206be323bfdfafdd383ef41bee41f8c66bb4516549'
+                   'b100165e0e51fd3cb68b9f10597d6e5210080d9cf252b74bbeafdb7ad9dd126c')
+sha256sums_aarch64=('09f0d7aa45adc02f4add09ad37f695166e798c6b4ef222cb53c7752eb32be440'
+                    '81a9a260d89072ad94d13660515bafa2b9faa074198309089cfb77dd8c2c802e')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}-sysknife-daemon-v${pkgver}" "${pkgdir}/usr/bin/sysknife-daemon"
