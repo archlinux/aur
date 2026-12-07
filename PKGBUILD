@@ -1,5 +1,4 @@
-# Maintainer: Coraline Shuryn <coraline.shuryn@gmail.com>
-
+# Maintainer: Viridian <viridivn AT proton DOT me>
 pkgname=spirula-studio
 pkgver=2026.11.27
 pkgrel=1
