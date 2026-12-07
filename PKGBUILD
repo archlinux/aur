@@ -1,6 +1,6 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=githits
-pkgver=0.42.0
+pkgver=0.43.0
 pkgrel=1
 pkgdesc="CLI and MCP server giving AI coding agents code context from open-source packages (GitHits)"
 arch=('x86_64')
@@ -11,7 +11,7 @@ makedepends=('npm')
 optdepends=('gnome-keyring: Secret Service backend for storing OAuth credentials (or set GITHITS_AUTH_STORAGE=file)'
             'kwallet: Secret Service backend for storing OAuth credentials (or set GITHITS_AUTH_STORAGE=file)')
 source=("$pkgname-$pkgver.tgz::https://registry.npmjs.org/githits/-/githits-$pkgver.tgz")
-sha256sums=('1bb48747fe64d5b5fbd1761be9590c59c1f6e10ceaabaae3a1a673d14e9bec21')
+sha256sums=('a8558b207874d49d4e1146ed7bea723c2e61d4753ecc31d74ee33ffe140b369d')
 noextract=("$pkgname-$pkgver.tgz")
 
 latestver() {
