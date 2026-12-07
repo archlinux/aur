@@ -10,12 +10,13 @@
 pkgname=langkit
 pkgdesc='Compiler for syntactic and semantic language analysis libraries'
 pkgver=27.0w
-pkgrel=1
+pkgrel=2
 epoch=1
 
 url='https://github.com/AdaCore/langkit'
 arch=(i686 x86_64)
-license=(Apache-2.0)
+license=('Apache-2.0 WITH LLVM-exception')
+options=(!lto)
 
 
 depends=(
@@ -26,6 +27,10 @@ depends=(
     ocaml-zarith
     prettier-ada
     python
+    python-docutils
+    python-funcy
+    python-mako
+    python-yaml
 )
 
 makedepends=(
@@ -33,18 +38,15 @@ makedepends=(
     gprbuild
     python-pip
     python-coverage
-    python-docutils
     python-e3-core
 #    python-e3-testsuite
-    python-funcy
-    python-mako
     python-pexpect
     python-pycodestyle
     python-pygments
     python-ptyprocess
     python-railroad-diagrams
+    python-setuptools
     python-sphinx
-    texlive-bin
 )
 
 
@@ -154,6 +156,10 @@ package()
         --no-build-isolation \
         --ignore-installed   \
         .
+
+    # Recompile the bytecode, without '$pkgdir' in the source paths.
+    #
+    python -m compileall -q -f -s "$pkgdir" -p / "$pkgdir$python_site/langkit"
     
     
     ## Install Java bindings source and JNI support files.
@@ -177,8 +183,9 @@ package()
     #
     dune install \
         --root=lkt/build/ocaml \
-        --prefix="$pkgdir/usr" \
-        --libdir="$pkgdir/usr/lib/ocaml"
+        --prefix=/usr \
+        --libdir=/usr/lib/ocaml \
+        --destdir="$pkgdir"
 
     rm -rf "$pkgdir/usr/ocaml"
 
