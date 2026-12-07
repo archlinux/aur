@@ -3,7 +3,7 @@
 # GitHub below is the upstream-maintained mirror used for clickable links and release artifacts.
 pkgname=nostr-vpn-cli-bin
 _pkgname=nvpn
-pkgver=4.1.24
+pkgver=4.1.27
 pkgrel=1
 pkgdesc='nvpn CLI/daemon for Nostr VPN, a Tailscale-style private mesh VPN (prebuilt musl binary)'
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -26,8 +26,8 @@ source_aarch64=("${_url_base}/nvpn-v${pkgver}-${_aarch64_arch}.tar.gz")
 source_armv7h=("${_url_base}/nvpn-v${pkgver}-${_armv7h_arch}.tar.gz")
 source=('LICENSE')
 sha256sums=('0db560024163fbcc5ee5cff1971684ca448da90088f341db083a38548846c3d5')
-sha256sums_x86_64=('0e0c1dad505199d47cb2144222e67228d906b24f2edc83a4259a4f9baecb45e1')
-sha256sums_aarch64=('c4554b9b7f3d3759aff2227467e474a6a9a43aa1182cd1b2d084461e2cc83abc')
+sha256sums_x86_64=('2c5c3fc87d667a52db1b9f742138d964c33ea88db9efbb8cd7d56b853f1bca58')
+sha256sums_aarch64=('9767c196805e26514c6ac925a2b8ed69c16f0cce6cd278e75190867b5add99f5')
 sha256sums_armv7h=('e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855')
 
 package() {
