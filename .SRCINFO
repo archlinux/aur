@@ -1,6 +1,6 @@
 pkgbase = b4n-bin
 	pkgdesc = A terminal-based tool for browsing Kubernetes resources
-	pkgver = 1.4.0
+	pkgver = 1.5.0
 	pkgrel = 1
 	url = https://github.com/fioletoven/b4n
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = b4n-bin
 	provides = b4n
 	conflicts = b4n
 	options = !debug
-	source_x86_64 = b4n-bin-1.4.0-x86_64.tar.gz::https://github.com/fioletoven/b4n/releases/download/v1.4.0/b4n-1.4.0-x86_64-linux.tar.gz
-	sha256sums_x86_64 = 0f800cd4f7a51ce27e38a440cab5037f92712fc88e8a5d9495e001820f7a51fe
-	source_aarch64 = b4n-bin-1.4.0-aarch64.tar.gz::https://github.com/fioletoven/b4n/releases/download/v1.4.0/b4n-1.4.0-aarch64-linux.tar.gz
-	sha256sums_aarch64 = feb6081678e3c148f0a6648ab73b6b3c98b9e4f636fa48731a49c638873a06fa
+	source_x86_64 = b4n-bin-1.5.0-x86_64.tar.gz::https://github.com/fioletoven/b4n/releases/download/v1.5.0/b4n-1.5.0-x86_64-linux.tar.gz
+	sha256sums_x86_64 = aac6b0617087e96575d2b96ebdd39f82b4ecb0d5f801bedfc67f6f58ecc7f294
+	source_aarch64 = b4n-bin-1.5.0-aarch64.tar.gz::https://github.com/fioletoven/b4n/releases/download/v1.5.0/b4n-1.5.0-aarch64-linux.tar.gz
+	sha256sums_aarch64 = 3a1cb08a2bf2f9ceb2ac9a159cfda37ec9b3b0ec515637659e3331537c9aff4f
 
 pkgname = b4n-bin
