@@ -45,10 +45,12 @@ post_install() {
     echo "    - meowrch-profile: Manage performance profiles"
     echo "    - dlss-swapper: NVIDIA DLSS optimization"
     echo "    - zink-run: OpenGL to Vulkan wrapper"
-    echo "    - update-meowrch: Meowrch system update tool"
+    echo "    - meowrch: Meowrch system command line (wm, update, status)"
+    echo "    - update-meowrch: alias for 'meowrch update' (kept for compatibility)"
     echo "==> Gaming: Use 'meowrch-game-run %command%' in Steam for optimal performance"
     echo "==> Run 'sudo meowrch-autotune --tune' to optimize for your hardware"
-    echo "==> System updates: Run 'update-meowrch update' to update Meowrch"
+    echo "==> System updates: Run 'meowrch update' to update Meowrch"
+    echo "==> Window managers: Run 'meowrch wm list' to see what is installed"
 }
 
 post_upgrade() {

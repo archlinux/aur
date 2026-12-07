@@ -1,6 +1,6 @@
 # Maintainer: dimflix <dimflix.official@gmail.com>
 pkgname=meowrch-tools
-pkgver=3.2.0
+pkgver=3.2.1
 pkgrel=1
 pkgdesc="Performance optimization tools and scripts for Meowrch distribution"
 arch=('any')
@@ -19,7 +19,7 @@ optdepends=('nvidia-utils: for NVIDIA GPU optimizations'
             'sudo: for system updates')
 install=meowrch-tools.install
 source=("$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('85e50bfb3286a17c69fda093b4cde7d8762f4afdb779e4becb935e0e58711ce1')
+sha256sums=('1c797a4f567571f036b19944bb452df635f460a55f57d2d080e3ca3031dfd228')
 
 package() {
     cd "$srcdir/meowrch-tools-$pkgver"
@@ -32,6 +32,9 @@ package() {
     chmod +x "$pkgdir/usr/bin/core/"*
     chmod +x "$pkgdir/usr/bin/wrappers/"*
     chmod +x "$pkgdir/usr/bin/gaming/"*
+    # meowrch CLI objects (sourced, but keep them readable and consistent)
+    chmod +x "$pkgdir/usr/lib/meowrch/cli/"*
+    find "$pkgdir/usr/lib/meowrch/py" -name '*.py' -exec chmod 644 {} +
     
     # Units and data files must not be executable
     chmod 644 "$pkgdir/usr/lib/systemd/system/"*
