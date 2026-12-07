@@ -4,9 +4,11 @@ pkgbase = sphinxcontrib-adadomain
 	pkgrel = 1
 	url = https://github.com/AdaCore/sphinxcontrib-adadomain
 	arch = any
-	license = BSD
+	license = BSD-2-Clause
+	makedepends = git
 	makedepends = python-setuptools
 	depends = python-sphinx
+	optdepends = libadalang: for parsing Ada declarations in the documented sources
 	source = git+https://github.com/AdaCore/sphinxcontrib-adadomain.git#branch=26.1
 	sha256sums = SKIP
 
