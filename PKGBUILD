@@ -1,12 +1,14 @@
 ##
 # Maintainer: pyamsoft <developer(dot)pyamsoft(at)gmail(dot)com>
+#
+# shellcheck shell=bash
 ##
 
 pkgname=pstate-frequency
 # shellcheck disable=SC2034
 pkgdesc="Easily control Intel p-state driver"
 # shellcheck disable=SC2034
-pkgver=3.18.0
+pkgver=3.19.0
 # shellcheck disable=SC2034
 pkgrel=1
 # shellcheck disable=SC2034
@@ -36,7 +38,7 @@ source=(
   "${url}/archive/${pkgver}.zip"
   "00-fix-prefix.patch")
 # shellcheck disable=SC2034
-sha256sums=('8f5eeea646f21438f445761657b36678816c5c660e45a6f6a221758d7697de02'
+sha256sums=('19f1a471cbf2c174a8802c137dce86a4ff7ed875092a98826782e2dfcf1401b2'
   'e5423df20c03ef19448a78a1ae39e630d90f63c6c4e0962296ad292665575f0d')
 
 prepare() {
