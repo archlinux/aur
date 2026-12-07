@@ -1,0 +1,22 @@
+pkgbase = zero-term-bin
+	pkgdesc = Terminal tabs that survive, with your terminal's own scrollback (a tmux alternative)
+	pkgver = 0.4.2
+	pkgrel = 1
+	url = https://github.com/1ay1/zero
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = zero-term
+	conflicts = zero
+	conflicts = zero-bin
+	conflicts = zero-term
+	options = !strip
+	options = !debug
+	source = LICENSE-0.4.2::https://raw.githubusercontent.com/1ay1/zero/v0.4.2/LICENSE
+	sha256sums = cfae02110e712488faf7ff7b2cb1f95131452887d7ed3fb784b51646d7c6b7d5
+	source_x86_64 = zero-0.4.2-x86_64::https://github.com/1ay1/zero/releases/download/v0.4.2/zero-linux-x86_64
+	sha256sums_x86_64 = 016ee7c0d9eb04c09eea8b20f476990c4e72de5f14d086835ffbef4588475956
+	source_aarch64 = zero-0.4.2-aarch64::https://github.com/1ay1/zero/releases/download/v0.4.2/zero-linux-aarch64
+	sha256sums_aarch64 = 3b6c0ee7bc41542acff4f23bf4796308296add38bf85e9bb406b242d07ad2769
+
+pkgname = zero-term-bin
