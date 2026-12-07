@@ -10,10 +10,10 @@
 # /usr/share/miyu/packages/webui/；托盘照 /usr 摆好的整层拷进 /usr。`replaces` 只有 `pacman -Syu` 读同步库时用，-U 和 AUR 不用。
 
 pkgname=miyu-agent-desktop
-_version=2026.11.0-rc.11
-_web=2026.11.0-rc.11
-pkgver=2026.11.0rc11
-pkgrel=2
+_version=2026.12.0-rc.12
+_web=2026.12.0-rc.12
+pkgver=2026.12.0rc12
+pkgrel=1
 pkgdesc="An agent harness that's user-friendly, RAM-efficient, good-looking and extensible."
 arch=('x86_64' 'aarch64')
 url='https://github.com/miyu-agent/miyu'
@@ -32,12 +32,12 @@ source_x86_64=("miyu-core-${_version}-linux-x86_64.tar.gz::${_release}/miyu-core
 source_aarch64=("miyu-core-${_version}-linux-aarch64.tar.gz::${_release}/miyu-core-${_version}-linux-aarch64.tar.gz"
                 "miyu-webui-${_web}-linux-aarch64.tar.gz::${_release}/webui-${_web}-linux-aarch64.tar.gz"
                 "miyu-applet-${_version}-linux-aarch64.tar.gz::${_release}/miyu-applet-${_version}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('5ada456caab0fc00bc1cdea983c57efd01257d83af270f8970074626dd373192'
-                   '3f59d2aef897f214a540d6cc94af3d55da445f576128411cf6718bc6bb49038d'
-                   'e6a98edd3c3c9c8c5d991ce2ca51061fa9b889dc028526da636feb87ca04819e')
-sha256sums_aarch64=('e1caea456581d278770854ea81dc8d4c16b458f1c0e350c2992076d8389431e7'
-                    '3e6cb8eafaa64c84dad5029701ff6eb919fb2ffbca59c307aa46b8a6684426d2'
-                    'fd24ef51ae90ec2366af8a3731d82bc7f562d9fd9a0a1a485a167f978bc1c46c')
+sha256sums_x86_64=('43d488de0cab59277f527f4f5ff7ffe61ce0fb27b1bb4c66881bcb61984ba468'
+                   '9aebd0449a745d5b6883553b68d92787759026e649a257b79805f64180a4c690'
+                   '8b100a7ac5b6aa305fb1aeffbf85767e8010d4a4d9b29aff51715df450527b10')
+sha256sums_aarch64=('b4a1cf99541e0608680025be3eb793d48ac2bae701f4ad0350d340696cebf585'
+                    '63d3923d228d3b012a80f9b653b57492405bc8a9c04d6cf1655c3118dab30dad'
+                    '63959d410c2027e71d7527b273806daacfd8e425adf2ec4ee0a8939eb02675e7')
 
 package() {
   local core="miyu-core-${_version}-linux-${CARCH}"
