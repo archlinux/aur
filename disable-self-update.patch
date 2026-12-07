@@ -1,0 +1,17 @@
+diff --git a/ai_diffusion/model/updates.py b/ai_diffusion/model/updates.py
+index 1365da3..566fc56 100644
+--- a/ai_diffusion/model/updates.py
++++ b/ai_diffusion/model/updates.py
+@@ -69,6 +69,12 @@ class AutoUpdate(QObject, ObservableProperties):
+         if self.state is UpdateState.restart_required:
+             return
+ 
++        if not os.access(self.plugin_dir, os.W_OK):
++            log.info(f"Plugin directory {self.plugin_dir} is read-only, skipping update check")
++            self.error = "Plugin is installed by the system package manager, update it from there"
++            self.state = UpdateState.failed_check
++            return
++
+         self.state = UpdateState.checking
+         log.info(f"Checking for latest plugin version at {self.api_url}")
+         result = await self._net.get(

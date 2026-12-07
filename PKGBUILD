@@ -4,7 +4,7 @@
 pkgname=krita-ai-diffusion
 pkgver=1.54.0pre
 _tag=v1.54.0-pre
-pkgrel=1
+pkgrel=2
 pkgdesc="Streamlined interface for generating images with AI in Krita. Inpaint and outpaint with optional text prompt, no tweaking required"
 arch=('any')
 url="https://github.com/Acly/krita-ai-diffusion"
@@ -23,8 +23,10 @@ checkdepends=(
     'openssl'
 )
 install=krita-ai-diffusion.install
-source=("${pkgname}::git+${url}.git#tag=${_tag}")
-sha256sums=('4bd11be2d2634ccbd917f3274b9e61d43e78a26c1fc37c200050211e0df791ad')
+source=("${pkgname}::git+${url}.git#tag=${_tag}"
+        "disable-self-update.patch")
+sha256sums=('4bd11be2d2634ccbd917f3274b9e61d43e78a26c1fc37c200050211e0df791ad'
+            'a96809961a030a55159c60b8664897dd7cc50a96cb8f4d3c497fdff908910084')
 
 # If `git lfs install` was run before, `makepkg` may error
 # Set this env var to resolve
@@ -34,6 +36,8 @@ prepare() {
     # The plugin itself will run inside Krita's embedded Python,
     # and only has access to the Python standard library and Qt
     cd "${srcdir}/${pkgname}"
+    # pacman owns the plugin files, so the built-in updater cannot write them
+    patch -Np1 -i ../disable-self-update.patch
     git submodule update --init --recursive
     git lfs install --local
     git remote add network-origin "${url}.git"
