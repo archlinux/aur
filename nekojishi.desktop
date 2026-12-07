@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Nekojishi
+Name[zh_TW]=家有大貓
+Comment=A free furry/kemono visual novel
+Exec=nekojishi
+Icon=nekojishi
+Terminal=false
+Categories=Game;
