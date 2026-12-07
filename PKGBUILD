@@ -1,7 +1,7 @@
 # Maintainer: Rod Kay  <charlie5 on #ada at irc.libera.chat>
 
 pkgname=adacurses
-pkgver=20260523
+pkgver=20261205
 pkgrel=1
 epoch=1
 pkgdesc='An Ada binding to the ncurses C library.'
@@ -9,14 +9,16 @@ pkgdesc='An Ada binding to the ncurses C library.'
 arch=(x86_64 aarch64)
 url='https://invisible-island.net/ncurses/ncurses-Ada95.html'
 license=(MIT)
+options=(!lto)
 
+depends=(bash ncurses)
 makedepends=(gcc-ada)
 
 source=(https://invisible-mirror.net/archives/AdaCurses/current/AdaCurses-$pkgver.tgz
         adacurses.gpr.in)
 
-sha256sums=(8e8da3c9f39175c84ca0be963be8d9704fc5d877634c45efa27ff1a97df16984
-            3d722aac3df43e5baad8ee1054de86a4d3c41b234efdff97ae2bac0ee22e3b4a)
+sha256sums=('02d3a560c6df81ffd5fa3d3e3887c156e603c5e6dccad80f01f4a7cd084d743f'
+            '3d722aac3df43e5baad8ee1054de86a4d3c41b234efdff97ae2bac0ee22e3b4a')
 
 _prefix=/usr
 
