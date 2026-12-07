@@ -1,7 +1,7 @@
 pkgbase = classicuo-launcher-bin
 	pkgdesc = Launcher for ClassicUO, an open-source Ultima Online client (prebuilt binary)
 	pkgver = 0.1.0.20261008
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.classicuo.org/
 	arch = x86_64
 	license = BSD-2-Clause
@@ -13,9 +13,11 @@ pkgbase = classicuo-launcher-bin
 	options = !strip
 	options = !debug
 	source = ClassicUOLauncher::https://raw.githubusercontent.com/ClassicUO/deploy/b92b75b15506f0403ed4b92b60e26a8362254417/launcher/linux-x64/ClassicUOLauncher
+	source = classicuo-launcher.sh
 	source = classicuo-launcher.desktop
 	source = classicuo-launcher.png
 	sha256sums = 2c17ae329001209079056deb3f4d2eda55148ebc31bf89809b6766d5faf3226d
+	sha256sums = 8478ec5581827675c55d07e541ed31aa291134f0d9d6671bf44be73b81a6d6ae
 	sha256sums = e7c5c9e9ca854095ab685293e51032df47468ef119ec0b2b269a83a1bbe5d0ac
 	sha256sums = 44284cd54392e3e19002b95ac44d5dd62bd3d3fa5952c9cd9119914fd2e9afc4
 

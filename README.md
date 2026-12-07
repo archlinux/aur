@@ -9,6 +9,7 @@ AUR-пакет с официальным Linux-бинарником **ClassicUO 
 | --- | --- |
 | `PKGBUILD` | Рецепт сборки пакета |
 | `.SRCINFO` | Метаданные для AUR (генерируются из `PKGBUILD`) |
+| `classicuo-launcher.sh` | Обёртка запуска из пользовательского каталога |
 | `classicuo-launcher.desktop` | Ярлык для меню приложений |
 | `classicuo-launcher.png` | Иконка приложения (256×256) |
 
@@ -16,6 +17,14 @@ AUR-пакет с официальным Linux-бинарником **ClassicUO 
 закреплён на конкретном коммите, поэтому контрольная сумма стабильна.
 Локальный файл `ClassicUOLauncher` из этой папки полностью совпадает с
 загружаемым (SHA-256 `2c17ae32…`).
+
+Лаунчер устанавливает и обновляет клиент ClassicUO в подкаталоге `ClassicUO`
+рядом со своим исполняемым файлом. Поэтому сам бинарник ставится в
+`/usr/lib/classicuo-launcher`, а `/usr/bin/classicuo-launcher` — это обёртка:
+при первом запуске она копирует бинарник в `~/ClassicUOLauncher` и запускает
+копию оттуда. Так встроенный апдейтер может писать в
+`~/ClassicUOLauncher/ClassicUO`. Каталог можно переопределить переменной
+`CLASSICUO_LAUNCHER_DIR`.
 
 ## Сборка и установка
 
@@ -40,8 +49,9 @@ cd classicuo-launcher-bin
 # 3. Скопируйте сюда PKGBUILD, .SRCINFO, .desktop и .png
 # 4. Проверьте и отправьте:
 makepkg --printsrcinfo > .SRCINFO
-git add PKGBUILD .SRCINFO classicuo-launcher.desktop classicuo-launcher.png
-git commit -m "Initial import: classicuo-launcher-bin 0.1.0.20261008-1"
+git add PKGBUILD .SRCINFO classicuo-launcher.sh \
+  classicuo-launcher.desktop classicuo-launcher.png
+git commit -m "classicuo-launcher-bin 0.1.0.20261008-2"
 git push
 ```
 
@@ -59,7 +69,8 @@ makepkg --printsrcinfo > .SRCINFO
 
 ## Примечание
 
-У лаунчера есть встроенный самоапдейтер. При установке в `/usr` он не может
-обновить собственный исполняемый файл (системный каталог доступен только
-root), поэтому обновлять лаунчер нужно через AUR. Обновление самого клиента
-ClassicUO при этом работает штатно.
+Встроенный самоапдейтер лаунчера работает: обёртка запускает копию бинарника
+из `~/ClassicUOLauncher`, поэтому лаунчер может обновлять и себя, и клиент
+ClassicUO. Пакет остаётся базовой версией: при обновлении пакета обёртка
+заменяет копию, только если бинарник из пакета новее, и не перезаписывает
+копию, которую лаунчер обновил сам.
