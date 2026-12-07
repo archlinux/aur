@@ -7,7 +7,7 @@
 pkgname=scale_tail
 # For a release, CI's `aur` job (scripts/aur-files.sh) fills in pkgver and the tarball's sha256
 # and writes .SRCINFO; copy that artifact to the AUR repository, and back here.
-pkgver=0.7.8
+pkgver=0.7.9
 pkgrel=1
 pkgdesc='System-tray control centre for the Tailscale CLI'
 arch=(x86_64 aarch64)
@@ -24,7 +24,7 @@ optdepends=('libnotify: notifications (notify-send)'
             'uq: Tailscale tile in uQ quick settings instead of the tray')
 options=(!lto !debug)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('66c517c8cceac409c2e73341365cd0e0eabbdb3fe91e8bb3bdb5cb0eabb8fd7c')
+sha256sums=('d88c5fc0575b172c28f999072c2a7b69ff9a712978865523ced408e41877bdb7')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
