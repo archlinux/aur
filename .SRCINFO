@@ -1,0 +1,12 @@
+pkgbase = uq-icons
+	pkgdesc = uQ's own icon packs (Ring, Island, Line) in every uQ theme's colours
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/asafelobotomy/uq
+	arch = any
+	license = CC0-1.0
+	makedepends = python
+	source = uq-0.3.84.tar.gz::https://github.com/asafelobotomy/uq/archive/refs/tags/v0.3.84.tar.gz
+	sha256sums = f76915c8cafe8c6c40159bdb7e34fe04a993acf1c09d8907b93ec7cad8db404c
+
+pkgname = uq-icons
