@@ -15,7 +15,7 @@ pkgbase=imagemagick-full
 pkgname=(
     'imagemagick-full'
     'imagemagick-full-doc')
-pkgver=7.1.2.36
+pkgver=7.1.2.37
 pkgrel=1
 arch=('x86_64')
 _qdepth='32'
@@ -77,7 +77,7 @@ makedepends=(
     'zlib'
     'zstd')
 source=("git+https://github.com/ImageMagick/ImageMagick.git#tag=${pkgver%.*}-${pkgver##*.}")
-sha256sums=('7225b225c82a0b14be5c0eee42982510e05ecc7b88ab55efc3c8708d25f048db')
+sha256sums=('418fd1c100d93ca642728b243f52268d22304b81d31bfcd2023298336e8fea0a')
 validpgpkeys=('D8272EF51DA223E4D05B466989AB63D48277377A')  # Lexie Parsimoniae
 
 build() {
