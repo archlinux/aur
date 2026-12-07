@@ -1,0 +1,14 @@
+pkgbase = warp-cors-bin
+	pkgdesc = Proxy server that adds CORS headers to proxied requests
+	pkgver = 0.4.1
+	pkgrel = 1
+	url = https://github.com/bassetts/warp-cors
+	arch = x86_64
+	license = MIT
+	provides = warp-cors
+	conflicts = warp-cors
+	options = !debug
+	source_x86_64 = warp-cors-bin-0.4.1-x86_64.tar.gz::https://github.com/bassetts/warp-cors/releases/download/0.4.1/warp-cors-0.4.1-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 68607fb26a35d94d0fe1a7eb5c5b8e34b5979a0a9dcde8886d6d8bac413b02a9
+
+pkgname = warp-cors-bin
