@@ -1,7 +1,7 @@
 # Maintainer: Thomas L <zobi8225 at gmail dot com>
 pkgname=orgamnesia-bin
 _pkgname=orgamnesia
-pkgver=1.11.1
+pkgver=1.13.1
 pkgrel=1
 pkgdesc="Lightweight Obsidian: second brain and personal wiki in Rust. Markdown and/or Emacs Org-mode notes. (prebuilt)"
 arch=('x86_64')
@@ -15,7 +15,7 @@ options=('!strip' '!debug')
 # Nothing is compiled: the package that the release workflow builds from
 # packaging/arch-release (so with ORGAMNESIA_PACKAGE=aur) is only unpacked.
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-1-x86_64.pkg.tar.zst")
-sha256sums_x86_64=('b1e41d77550c2fca0060e04f518815a18d131b4300d93b3291bcccf409b1eaf7')
+sha256sums_x86_64=('d808ffa739fba8dc683821c19275d5c714bf5ae1a17aea861556f6ec9c69fef4')
 
 package() {
   cp -a "$srcdir/usr" "$pkgdir/"
