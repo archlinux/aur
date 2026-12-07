@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=rowel-bin
 _pkgname=Rowel
-pkgver=1.2.2
+pkgver=1.2.3
 pkgrel=1
 pkgdesc="Free Offline-first Password Manager."
 arch=('x86_64')
@@ -18,7 +18,7 @@ depends=(
 	'libappindicator'
 )
 source=("${pkgname%-bin}-${pkgver}.deb::${_ghurl}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb")
-sha256sums=('9b2075f7fc6c2d11ab7de18397337d8973500d76338a43f68094c329359570ea')
+sha256sums=('653110ae2ef8dc83f073ddcf39a95a5cab38f846e5126be34355b414c46689ed')
 _install_icons() {
 	local _s="${1:-$srcdir}" _n="${pkgname%-bin}" _i _e _z
 	while IFS= read -r -d '' _i; do
