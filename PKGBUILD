@@ -3,17 +3,20 @@
 pkgname=gnatcoll-core
 pkgdesc='Gnat components collection - Core packages.'
 pkgver=27.0w
-pkgrel=1
+pkgrel=2
 epoch=1
 
 url='https://github.com/AdaCore/gnatcoll-core'
 arch=(x86_64 aarch64)
-license=(GPL-3.0 custom)
+license=('GPL-3.0-or-later WITH GCC-exception-3.1'
+         'Apache-2.0 WITH LLVM-exception')   # 'gnatcoll-directed_graph' is Apache.
+options=(!lto)
 
 depends=(libgpr)
 makedepends=(gprbuild-toolbox
              python-sphinx
              python-sphinx_rtd_theme
+             rsync
              texlive-meta)
 
 source=(https://github.com/charlie5/archlinux-gnatstudio-support/raw/refs/heads/main/gnatstudio-sources-2026/gnatcoll-core-src.tar.gz)
