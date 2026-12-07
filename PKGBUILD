@@ -4,7 +4,7 @@
 _name=gle
 pkgname="${_name}-te"
 pkgver=3.1.0
-pkgrel=2
+pkgrel=3
 pkgdesc="A library of C functions that draw extruded surfaces, including surfaces of revolution, sweeps, tubes, polycones, polycylinders and helicoids."
 arch=('i686' 'x86_64')
 url="http://www.linas.org/${_name}/index.html"
@@ -14,7 +14,7 @@ makedepends=('gcc' 'glut')
 options=(!libtool)
 
 source=(
-  "http://downloads.sourceforge.net/${_name}/${_name}-${pkgver}.tar.gz"
+  "https://downloads.sourceforge.net/${_name}/${_name}-${pkgver}.tar.gz"
   'fix-glu-callbacks.patch'
 )
 sha256sums=('dc8a74b5632b2c3fc84d33c2bf6ee43210b71b8ddf0a3166a25aeb46620bfa27'
