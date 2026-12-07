@@ -12,7 +12,7 @@ url="https://maplibre.org/martin/"
 _git_organisation=maplibre
 
 pkgver=2.0.0
-pkgrel=2
+pkgrel=3
 _tag="martin-v${pkgver}"
 
 arch=("x86_64" "i686")
@@ -94,7 +94,7 @@ package() {
         "${pkgdir}/usr/bin/martin"
     install -Dm 0644 \
         "README.md" \
-        "${pkgdir}/usr/share/docs/martin/README.md"
+        "${pkgdir}/usr/share/doc/martin/README.md"
 
     cd "${srcdir}"
     install -Dm 0755 \
