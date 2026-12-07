@@ -3,7 +3,7 @@
 pkgname=vss-text
 pkgdesc='A high level Unicode text processing library for Ada.'
 pkgver=27.0w
-pkgrel=1
+pkgrel=2
 #epoch=1
 
 url=https://github.com/AdaCore/vss-text
@@ -11,7 +11,7 @@ url=https://github.com/AdaCore/vss-text
 arch=(i686 x86_64)
 license=('Apache-2.0 WITH LLVM-exception')
 
-depends=(xmlada)
+depends=(gcc-ada)
 makedepends=(gprbuild)
          
 source=(https://github.com/charlie5/archlinux-gnatstudio-support/raw/refs/heads/main/gnatstudio-sources-2026/vss-text-src.tar.gz)
