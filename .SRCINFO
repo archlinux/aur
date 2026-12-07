@@ -1,6 +1,6 @@
 pkgbase = xianyu-cli-bin
 	pkgdesc = Terminal CLI for Xianyu (Goofish)
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/Microck/xianyu-cli
 	license = MIT
@@ -8,10 +8,10 @@ pkgbase = xianyu-cli-bin
 	conflicts = xianyu-cli
 	provides = xianyu-cli
 	arch = aarch64
-	source_aarch64 = xianyu-cli-bin_0.1.0_aarch64.tar.gz::https://github.com/Microck/xianyu-cli/releases/download/v0.1.0/xianyu_0.1.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 93c5286cddc574cba5b5b89db713207fa39021d65df5960b3c365f52f40ed670
+	source_aarch64 = xianyu-cli-bin_0.1.1_aarch64.tar.gz::https://github.com/Microck/xianyu-cli/releases/download/v0.1.1/xianyu_0.1.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = 3314f1f59b1435678aa9032da7ff2cc2323f1c10e971bd404087cdbaf40ed567
 	arch = x86_64
-	source_x86_64 = xianyu-cli-bin_0.1.0_x86_64.tar.gz::https://github.com/Microck/xianyu-cli/releases/download/v0.1.0/xianyu_0.1.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 8e9e2be7b221548989a0bd8489c6b27012c2ae7e3451b76e31594a34d2163ee7
+	source_x86_64 = xianyu-cli-bin_0.1.1_x86_64.tar.gz::https://github.com/Microck/xianyu-cli/releases/download/v0.1.1/xianyu_0.1.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = a7fcb1d5e36053689c191a3cb31b3783f9af7eabed94b157654a2cf41e1cf233
 	
 pkgname = xianyu-cli-bin
