@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=modelharbor-bin
 _pkgname=ModelHarbor
-pkgver=2.0.11
+pkgver=2.0.14
 _electronversion=45
 pkgrel=1
 pkgdesc="Lokale KI-Chatmodelle mit einem Klick: Hardware-Erkennung, llama.cpp-Backends (CUDA/ROCm/Vulkan/Metal/SYCL/CPU), HuggingFace-Downloads, vier Presets."
@@ -19,10 +19,10 @@ source=(
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('4aade4eb64ae49c937168fcf8ddc6849b8d6dc21d18e6b93d3dc6b6754c3a1ef'
-            'e167ae19419045aef48ea5eb6ec5685e7410b8f5fca2c8772533790391f79d90'
-            '4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
-            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+sha256sums=('16371e24dc3776aa4f0760192f23a0f5c6ab2225885bcca0be7b40d12806e92d'
+			'e167ae19419045aef48ea5eb6ec5685e7410b8f5fca2c8772533790391f79d90'
+			'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
+			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_app_dir() {
 	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
