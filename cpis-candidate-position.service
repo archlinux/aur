@@ -1,0 +1,19 @@
+[Unit]
+Description=Position Sogou candidates from the KWin caret and keep them on screen
+After=plasma-kwin_wayland.service
+PartOf=graphical-session.target plasma-workspace-wayland.target
+
+[Service]
+Type=exec
+RuntimeDirectory=cpis-candidate-position
+RuntimeDirectoryMode=0700
+ExecStart=/usr/lib/fcitx5-sogou-caret-fix/position %t/cpis-candidate-position %t/cpis-candidate-position/anchor
+ExecStartPost=-/usr/bin/python /usr/lib/fcitx5-sogou-caret-fix/kwin-anchor.py load %t/cpis-candidate-position
+ExecStopPost=-/usr/bin/python /usr/lib/fcitx5-sogou-caret-fix/kwin-anchor.py unload %t/cpis-candidate-position
+Restart=on-failure
+RestartSec=3s
+TimeoutStartSec=24s
+TimeoutStopSec=10s
+
+[Install]
+WantedBy=plasma-workspace-wayland.target
