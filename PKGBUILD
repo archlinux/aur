@@ -2,7 +2,7 @@
 
 pkgname=magistrate
 pkgver=1.7.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Serialization and checkpointing library for C++, with Kokkos support"
 arch=('x86_64')
 url="https://github.com/DARMA-tasking/$pkgname"
@@ -25,6 +25,8 @@ prepare() {
   # Keep the old checkpoint name usable with find_package(checkpoint): give checkpointConfig.cmake its own lib/cmake/checkpoint folder, loading magistrateConfig.cmake so the targets and their Kokkos and Kokkos Kernels dependencies are found
   sed -i '/checkpointConfig.cmake"$/,/COMPONENT/s|lib/cmake/magistrate|lib/cmake/checkpoint|' CMakeLists.txt
   sed -i 's|${SELF_DIR}/magistrateTargets.cmake|${SELF_DIR}/../magistrate/magistrateConfig.cmake|' cmake/checkpointConfig.cmake.in
+  # Define magistrate::all_libs, the target Trilinos packages (TeuchosComm) link when they use an installed magistrate, as Trilinos does for its bundled copy
+  printf '%s\n' 'if(NOT TARGET magistrate::all_libs)' '  add_library(magistrate::all_libs INTERFACE IMPORTED)' '  target_link_libraries(magistrate::all_libs INTERFACE vt::lib::checkpoint)' 'endif()' >> cmake/magistrateConfig.cmake.in
 }
 
 build() {

@@ -1,7 +1,7 @@
 pkgbase = magistrate
 	pkgdesc = Serialization and checkpointing library for C++, with Kokkos support
 	pkgver = 1.7.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/DARMA-tasking/magistrate
 	arch = x86_64
 	license = BSD-3-Clause
