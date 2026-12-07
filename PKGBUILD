@@ -2,8 +2,8 @@
 ##If you spot any issues, please don't hesitate to email me.
 ##Email: pony at just-a-pony dot net
 pkgname=yukigram-desktop
-pkgver=7.4.7.0
-pkgrel=2
+pkgver=7.4.7.1
+pkgrel=1
 pkgdesc='A patch-based Telegram Desktop fork, minus the bullshit, plus the features'
 arch=('x86_64')
 url="https://github.com/yukigram/yukigram"
@@ -96,16 +96,14 @@ source=(
   "https://github.com/yukigram/yukigram/archive/refs/tags/v${pkgver}.tar.gz"
   wallet-engine-${_wallet_engine_patch_commit}.patch::https://github.com/desktop-app/patches/raw/${_wallet_engine_patch_commit}/wallet-engine.patch
   "0000-Fix-Pony-fix-lang-res-file-loc.patch"
-  "0001-Fix-Pony-rename-TelegramWidgetHelper.patch"
 )
 
 sha512sums=('63e1649120de004530961b9fae6a3a0cb015af8ad24d2aba60bf2187e442a7a2cad02a876682a3b1bd8e6526de0c8b1457890caad6be0f18d935a3e832fe3702'
             'b77517cefa298b6420890a060fc917fb0d95ebf7b2c2a60fc491203859da3296fe33229ea03f53032642ed0eb14ef118916f9099ed0f0ba7c643dcb684d1d891'
             'f1a38de20459c5b780c98aaab037fdf34357980e7f3b93c4b523636d016ca4ffc9d9679c2ee4a246b138ef0474b8190d2db1874b204c006b0f30b3c950c62ff6'
-            '0e17974dec76273360820f8f3b5326c382100e1904ffe6f821b03dbd6719f0bf745947987bea1608e709228cfb3d217be504fc967fe0c90dcf4f3b0e19d21a74'
+            'd13862c513e67e08a14099d464e6b2465f81f5e9d9f30f0f6f1d467b2a000bd8f5090c9a8d9b500b252e451d0b4656636f66ab6752d318102722ca0d52c976a3'
             '02a56630652d9fbf80a78a4aba46d64a6a32cc9768dab8465a5ede75686895d10716b9ade03957eefdbec50abb4d93788352bf507f782a7e9b9f890ff2eca91d'
-            '392c4ca2a7b6dc276a49f5281949ec4f96707c881113441c1c717e5fd6cc689a85634a49bbd6f55150d09340be298cb25bf2b5d54b1a2fe87b5baa87f1c0ea72'
-            '5413351933ab2a444acca873a8f727981f4635cad0dfb7863b2d62643331ca390afe8915aa07ee57b4c91841dcdc05945724760684a971ff2868a35e72614552')
+            '392c4ca2a7b6dc276a49f5281949ec4f96707c881113441c1c717e5fd6cc689a85634a49bbd6f55150d09340be298cb25bf2b5d54b1a2fe87b5baa87f1c0ea72')
 
 
 prepare() {
@@ -114,7 +112,6 @@ prepare() {
     patch -Np1 <"$p"
   done
   patch -Np1 < "$srcdir"/0000-Fix-Pony-fix-lang-res-file-loc.patch
-  patch -Np1 < "$srcdir"/0001-Fix-Pony-rename-TelegramWidgetHelper.patch
   
   cd "$srcdir"/wallet-engine-${_wallet_engine_ver}
   patch -Np1 -i "$srcdir"/wallet-engine-${_wallet_engine_patch_commit}.patch
