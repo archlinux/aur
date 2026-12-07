@@ -1,0 +1,7 @@
+user = dnshield
+
+listener = [::1]:53
+
+upstream = tls 9.9.9.9:853 dns.quad9.net
+
+host = /etc/hosts
