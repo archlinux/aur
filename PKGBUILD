@@ -3,15 +3,17 @@
 pkgname=gnatcoll-gnatinspect
 pkgdesc='GNAT Components Collection - the gnatinspect tool.'
 pkgver=27.0w
-pkgrel=1
+pkgrel=2
 epoch=1
 
 url=https://github.com/AdaCore/gnatcoll-db
 arch=(i686 x86_64)
 license=('GPL-3.0-or-later WITH GCC-exception-3.1')
 
-depends=(gnatcoll-readline gnatcoll-xref)
+depends=(gcc-ada   # 'gnatinspect' runs 'gnatls'.
+         sqlite)
 makedepends=(gprbuild
+             gnatcoll-xref   # Linked statically.
              python-sphinx
              python-sphinx_rtd_theme
              texlive-binextra
