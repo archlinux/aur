@@ -10,7 +10,7 @@
 pkgname=langkit
 pkgdesc='Compiler for syntactic and semantic language analysis libraries'
 pkgver=27.0w
-pkgrel=2
+pkgrel=3
 epoch=1
 
 url='https://github.com/AdaCore/langkit'
@@ -37,13 +37,7 @@ makedepends=(
     dune
     gprbuild
     python-pip
-    python-coverage
-    python-e3-core
-#    python-e3-testsuite
-    python-pexpect
     python-pycodestyle
-    python-pygments
-    python-ptyprocess
     python-railroad-diagrams
     python-setuptools
     python-sphinx
@@ -100,7 +94,9 @@ build()
     #
     python manage.py make \
         --no-mypy \
-        --library-types=static,static-pic,relocatable
+        --library-types=static,static-pic,relocatable \
+        --build-mode=prod \
+        --gargs="-R -cargs $ada_flags -largs $LDFLAGS -gargs"
 
 
     ## Build the OCaml bindings.
@@ -137,6 +133,7 @@ package()
            -c lkt/langkit.yaml \
            "$pkgdir/usr" \
            --library-types=static,static-pic,relocatable \
+           --build-mode=prod \
            --disable-all-mains
 
 
