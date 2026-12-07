@@ -1,6 +1,6 @@
 pkgbase = freehand
 	pkgdesc = AI agent harness with model-managed context and terminal and web interfaces
-	pkgver = 0.1.2
+	pkgver = 0.1.3
 	pkgrel = 1
 	url = https://github.com/microsoft/FreeHand
 	arch = any
@@ -19,7 +19,7 @@ pkgbase = freehand
 	optdepends = wl-clipboard: clipboard support on Wayland
 	optdepends = xclip: clipboard support on X11
 	optdepends = xdg-utils: open files and URLs
-	source = freehand-0.1.2.tar.gz::https://github.com/microsoft/FreeHand/archive/refs/tags/v0.1.2.tar.gz
-	sha256sums = e2e32e6e13ad41a9c6b28907a2741cbfff371a634f7c7a79beef064afc57d344
+	source = freehand-0.1.3.tar.gz::https://github.com/microsoft/FreeHand/archive/refs/tags/v0.1.3.tar.gz
+	sha256sums = 47145719fff2a647ed54dcd0b2b14cbaa2bac37a9f208dd1721055c50a92b88d
 
 pkgname = freehand
