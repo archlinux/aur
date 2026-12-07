@@ -1,6 +1,6 @@
 # Maintainer: satodu <sato.du@gmail.com>
 pkgname=kappa-file-manager
-pkgver=1.1.0
+pkgver=1.1.1
 pkgrel=1
 pkgdesc='Brutalist file manager for Ryoku OS and any Wayland desktop (Rust core, Quickshell UI); independent community project'
 arch=('x86_64' 'aarch64')
@@ -21,7 +21,7 @@ optdepends=('ryoku-desktop: follow the Ryoku theme, radius and language'
             'ghostty: default terminal for "Open terminal here" (any terminal in $TERMINAL also works)')
 _tag="v${pkgver//_/-}"
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('3f0a4f6088b0dc88f174d4f73cd568a0ffaf610392b2ccf6fd11e97ef8238f34')
+sha256sums=('ab1409368b21db8cf0c3cf2867b46303b88f8e3cc4e54fa4f942a4a649c2bf35')
 
 prepare() {
   cd "$pkgname-${pkgver//_/-}"
