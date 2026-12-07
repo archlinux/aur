@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=cachy-auto-update
-pkgver=2.0.2
+pkgver=2.1.0
 pkgrel=1
 pkgdesc="Unattended background updates for CachyOS, aware of battery, gaming and manual package management"
 arch=('x86_64' 'aarch64')
@@ -32,7 +32,7 @@ backup=('etc/cachy-auto-update/cachy-auto-update.conf'
 options=('!debug')
 install="${pkgname}.install"
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('ff33f26cff6b2b0ac5586989a80048e6a083b37b39d80b1d486c8d9aa5f8fee9')
+sha256sums=('16494b8c3101a0fa9961d2f8bb50f912abb5dcff314f5d1096c33df7ea894270')
 
 prepare() {
   cd "${pkgname}-${pkgver}"

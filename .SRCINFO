@@ -1,6 +1,6 @@
 pkgbase = cachy-auto-update
 	pkgdesc = Unattended background updates for CachyOS, aware of battery, gaming and manual package management
-	pkgver = 2.0.2
+	pkgver = 2.1.0
 	pkgrel = 1
 	url = https://github.com/LoonixTools/cachy-auto-update
 	install = cachy-auto-update.install
@@ -38,7 +38,7 @@ pkgbase = cachy-auto-update
 	options = !debug
 	backup = etc/cachy-auto-update/cachy-auto-update.conf
 	backup = etc/logrotate.d/cachy-auto-update
-	source = cachy-auto-update-2.0.2.tar.gz::https://github.com/LoonixTools/cachy-auto-update/archive/refs/tags/v2.0.2.tar.gz
-	sha256sums = ff33f26cff6b2b0ac5586989a80048e6a083b37b39d80b1d486c8d9aa5f8fee9
+	source = cachy-auto-update-2.1.0.tar.gz::https://github.com/LoonixTools/cachy-auto-update/archive/refs/tags/v2.1.0.tar.gz
+	sha256sums = 16494b8c3101a0fa9961d2f8bb50f912abb5dcff314f5d1096c33df7ea894270
 
 pkgname = cachy-auto-update
