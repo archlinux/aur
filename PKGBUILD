@@ -67,18 +67,7 @@ set_env(){
 set_lto(){
   # libente_auth_frb.so: undefined symbol: ring_core_0_17_14__LIMB_is_zero
   # Add -ffat-lto-objects flag to LTOFLAGS to prevent undefined symbol.
-  : "${CC:=$(command -v gcc || command -v clang)}"
-  case "$CC" in
-    *gcc*)
-        LTOFLAGS="$LTOFLAGS -fuse-linker-plugin -ffat-lto-objects"
-        export LTOFLAGS
-		;;
-	*clang*)
-        LTOFLAGS="$LTOFLAGS -ffat-lto-objects"
-        export LTOFLAGS
-		;;
-  esac
-  echo "CC:" $CC
+  LTOFLAGS="$LTOFLAGS -ffat-lto-objects"
   echo "LTOFLAGS:" $LTOFLAGS
   export LTOFLAGS
 }
