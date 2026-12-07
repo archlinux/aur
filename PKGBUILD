@@ -2,7 +2,7 @@
 
 _pkgname=gputaskman
 pkgname=$_pkgname-bin
-pkgver=0.5.0
+pkgver=0.5.2
 pkgrel=1
 pkgdesc='An htop for what is inside your GPU: per-process VRAM, engines and LLM buffer breakdown'
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ provides=("gputaskman=$pkgver")
 conflicts=('gputaskman')
 source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/${_pkgname}-$pkgver-linux-x64.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/${_pkgname}-$pkgver-linux-arm64.tar.gz")
-sha256sums_x86_64=('f5a5d9bffb48cbef1145808c13906684acf028d5d80abde3cb9690316378021c')
-sha256sums_aarch64=('024af60164ac4e3950bb053a1d545592bf75981c7eefacfe8d290365bfb3dfa0')
+sha256sums_x86_64=('6e639b06f9a2e4b57e7d0defad2b23320c95c266902a4b9ca7e9397bc8a9f33d')
+sha256sums_aarch64=('841e55eae899baf366dda60b1a04c146d31a94256e977fbc8ebfc235a26cd490')
 options=('!debug')
 
 package() {
