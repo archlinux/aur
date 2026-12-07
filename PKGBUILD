@@ -2,7 +2,7 @@
 
 _gemname=rubocop-yard
 pkgname=ruby-$_gemname
-pkgver=1.4.0
+pkgver=1.5.0
 pkgrel=1
 pkgdesc="A RuboCop plugin to check YARDoc format"
 arch=(any)
@@ -12,7 +12,7 @@ depends=(
   ruby
   ruby-lint_roller
   ruby-rubocop
-  ruby-yard
+  'ruby-yard>=0.9.44'
 )
 makedepends=(
   ruby-rdoc
@@ -23,8 +23,8 @@ checkdepends=(
   ruby-rubocop-rspec
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('c8f5c6f196edf70f23a6bd84fe166d6f38b50d94ab6e68a27c5e5f3e5ff15d42')
-b2sums=('580b84233a6004f1dd96712932bdaa8585fc49a7c1698471c8e949704a241b794af124a51fed4a4bd7ab39918592c00108eb7ed1c53eb3dd22f2cfbf89aeb13a')
+sha256sums=('fe4168f0a474d8745ba50248a2a6968943167d43e170b5dadf83db78c7996a36')
+b2sums=('c84649f04292461ec0b1fbefab58088ab65f77d04db0fbf8d3b4e3dfe0cabcc9fc467c332cfbdc5da25fdffaeeb92423eae3800d7ac7b6abaa7289532ecfaa23')
 
 prepare() {
   cd "${_gemname}-${pkgver}"
@@ -37,6 +37,26 @@ plugin_config.each do |cop_name, config|\n\
   existing = RuboCop::ConfigLoader.default_configuration[cop_name] || {}\n\
   RuboCop::ConfigLoader.default_configuration[cop_name] = existing.merge(config)\n\
 end" spec/spec_helper.rb
+
+  # Skip specs that need yard 0.9.46 type syntax, extra has 0.9.45.
+  # TODO: Remove when ruby-yard 0.9.46 or later is in extra.
+  cat >> spec/spec_helper.rb <<'EOF'
+
+RSpec.configure do |config|
+  config.filter_run_excluding full_description: Regexp.union(
+    'CollectionStyle when EnforcedStyle is long autocorrects only the collection name, keeping union spelling',
+    'CollectionStyle when EnforcedStyle is short drops names from grouped and union types',
+    'CollectionStyle when EnforcedStyle is short autocorrects only the collection name, keeping union spelling',
+    'CollectionStyle when EnforcedStyle is short rewrites nested Hash<K, V> keeping K and V as written',
+    'CollectionType when EnforcedStyle is long keeps grouped and intersection types when autocorrecting',
+    'CollectionType when EnforcedStyle is long corrects only the offending collection, inside groups and alongside other types',
+    'CollectionType when EnforcedStyle is long does not register an offense for correct syntax',
+    'CollectionType when EnforcedStyle is short corrects only the offending collection, inside groups and alongside other types',
+    'TagTypeSyntax does not register an offense for valid syntax',
+    'TagTypeSyntax marks the whole type list when it contains a group'
+  )
+end
+EOF
 }
 
 build() {
