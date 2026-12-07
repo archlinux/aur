@@ -2,7 +2,7 @@
 pkgname=discord-phoenix-sunbird
 epoch=1
 pkgver=0.1.0.2498
-pkgrel=2
+pkgrel=3
 _distro=2.0.1
 _loader=2026.12.06.1934-bb475f2
 _sunbird=bb475f23692e2f82c3718c1f889c9894d5a860ee
@@ -13,7 +13,7 @@ license=('LicenseRef-custom' 'EUPL-1.2')
 depends=('alsa-lib' 'at-spi2-core' 'cairo' 'dbus' 'expat' 'gcc-libs' 'glib2' 'libcups' 'libpulse'
          'libx11' 'libxcb' 'libxcomposite' 'libxdamage' 'libxext' 'libxfixes' 'libxkbcommon'
          'libxkbcommon-x11' 'libxrandr' 'mesa' 'nspr' 'nss' 'pango' 'systemd-libs')
-makedepends=('brotli' 'cargo')
+makedepends=('brotli')
 provides=('discord-phoenix')
 conflicts=('discord-phoenix' 'discord-phoenix-bin' 'discord-phoenix-sunbird-bin')
 replaces=('discord-phoenix-sunbird-bin')
@@ -21,16 +21,19 @@ options=('!strip' '!debug')
 # The package is Discord's own Phoenix build (the one Sunbird recommends, from
 # update.sunbird.tools/discord.json) from Discord's package host, with the checksum Sunbird lists.
 _distrourl="https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/${_distro}/full.distro"
-# The loader is Sunbird's (EUPL-1.2) LD_PRELOAD runtime. It is built here from the Sunbird
-# commit that matches the loader version sunbird.tools publishes (_loader), so the source is
-# pinned by commit and checksum. Nothing is patched on disk: the launcher preloads the
-# loader, as Sunbird's own does.
+# The loader is Sunbird's (EUPL-1.2) prebuilt LD_PRELOAD runtime from assets.sunbird.tools, the
+# build matching the version sunbird.tools publishes (_loader). Its source is the Sunbird
+# commit _sunbird (the one _loader was built from). Nothing is patched on disk: the launcher
+# preloads the loader, as Sunbird's own does. The checksum is pinned here, so a loader
+# Sunbird publishes after this package was updated fails the check until it is updated.
 source=("discord-phoenix-${pkgver}.distro::$_distrourl"
-        "sunbird-$_sunbird.tar.gz::https://github.com/sunbird-tools/sunbird/archive/$_sunbird.tar.gz"
+        "libphoenix-${_loader}.so::https://assets.sunbird.tools/plugins/libphoenix-linux-x86_64.so"
+        "LICENSE-EUPL-1.2-${_sunbird}::https://raw.githubusercontent.com/sunbird-tools/sunbird/${_sunbird}/LICENSE"
         "discord-phoenix.desktop"
         "discord-phoenix.sh")
 sha256sums=('1c12ce8e1bc7c5b6a90bcc2de2cf85f51de03947c76538f117e437ce8fa523d7'
-            'a44b502dff50d75c9a7967a975d58c1f2c939b3e815685372e68471f95d0ccf2'
+            'c6b21dba4fa0a8f8744424577ca2e20e05c01b2b9d36f888faf0fb1b62ba41b0'
+            '655cca4a63ddba8508d0657bdb035c76827e92958f0e87a51001616a977bb99b'
             '3cdbfd3335030f85ae0f10ba5ce72cfd687d294bc80eaf0c42fcb70f5e6657c0'
             'c582ff7ec775c6d398ec2b4e4101a62ded6557b522382054d5116f8b10486a75')
 
@@ -42,17 +45,6 @@ prepare() {
 	cd "$srcdir"
 	mkdir -p app
 	brotli -dc "discord-phoenix-${pkgver}.distro" | tar -x -C app --strip-components=1 files
-
-	cd "$srcdir/sunbird-$_sunbird"
-	export RUSTUP_TOOLCHAIN=stable
-	cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
-}
-
-build() {
-	cd "$srcdir/sunbird-$_sunbird"
-	export RUSTUP_TOOLCHAIN=stable
-	export CARGO_TARGET_DIR=target
-	cargo build --frozen --release -p phoenix-loader
 }
 
 package() {
@@ -65,9 +57,9 @@ package() {
 	rm -rf "$pkgdir/opt/discord-phoenix/usr/share"
 	install -Dm644 "$pkgdir/usr/share/doc/discord-phoenix/ThirdPartyNotices.html" \
 		"$pkgdir/usr/share/licenses/$pkgname/ThirdPartyNotices.html"
-	install -Dm644 "$srcdir/sunbird-$_sunbird/LICENSE" \
+	install -Dm644 "$srcdir/LICENSE-EUPL-1.2-$_sunbird" \
 		"$pkgdir/usr/share/licenses/$pkgname/LICENSE-EUPL-1.2"
-	install -Dm755 "$srcdir/sunbird-$_sunbird/target/release/libphoenix.so" \
+	install -Dm755 "$srcdir/libphoenix-${_loader}.so" \
 		"$pkgdir/usr/lib/discord-phoenix/libphoenix.so"
 	install -Dm755 "$srcdir/discord-phoenix.sh" "$pkgdir/usr/bin/discord-phoenix"
 	install -Dm644 "$srcdir/discord-phoenix.desktop" \

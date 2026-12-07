@@ -3,4 +3,4 @@ src/
 pkg/
 *.so
 *.distro
-*.tar.gz
+LICENSE-*

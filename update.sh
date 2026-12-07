@@ -1,7 +1,7 @@
 #!/bin/bash
 # Tracks the Linux x64 Discord Phoenix build Sunbird recommends (update.sunbird.tools:
 # version, package URL on Discord's own host, SHA-256) and the Sunbird commit its loader
-# (version.json) was built from. Updates PKGBUILD/.SRCINFO if either changed, builds to
+# (version.json) was built from, and its prebuilt loader. Updates PKGBUILD/.SRCINFO if either changed, builds to
 # verify (makepkg downloads and checks the package), and commits.
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")"
@@ -24,7 +24,8 @@ if [[ ! "$latest_ver" =~ ^[0-9.]+$ || ! "$app_sha" =~ ^[0-9a-f]{64}$ || -z "$lat
 	echo "Could not read a valid linux-x86_64 build from update.sunbird.tools (version='$latest_ver' url='$url')" >&2
 	exit 1
 fi
-latest_loader=$(curl -fsSL https://assets.sunbird.tools/version.json | sed -n 's/.*"loader": *"\([^"]*\)".*/\1/p')
+manifest=$(curl -fsSL https://assets.sunbird.tools/version.json)
+latest_loader=$(sed -n 's/.*"loader": *"\([^"]*\)".*/\1/p' <<<"$manifest")
 
 if [[ -z "$latest_loader" ]]; then
 	echo "Could not read loader version from sunbird.tools" >&2
@@ -41,18 +42,25 @@ if [[ "$latest_ver" == "$current_ver" && "$latest_distro" == "$current_distro" &
 	exit 0
 fi
 
-workdir=$(mktemp -d)
-trap 'rm -rf "$workdir"' EXIT
-
-# The loader version ends in the short commit it was built from; resolve it and pin the
-# source tarball by commit and checksum.
+# The loader version ends in the short commit it was built from; resolve it, and pin the
+# prebuilt loader (checked against the CRC32 Sunbird publishes) and its LICENSE by checksum.
 sunbird_commit=$(curl -fsSL "https://api.github.com/repos/sunbird-tools/sunbird/commits/${latest_loader##*-}" | jq -r '.sha // empty')
 if [[ -z "$sunbird_commit" ]]; then
 	echo "Could not resolve the Sunbird commit for loader $latest_loader" >&2
 	exit 1
 fi
-curl -fsSL -o "sunbird-$sunbird_commit.tar.gz" "https://github.com/sunbird-tools/sunbird/archive/$sunbird_commit.tar.gz"
-loader_sha=$(sha256sum "sunbird-$sunbird_commit.tar.gz" | cut -d' ' -f1)
+workdir=$(mktemp -d)
+trap 'rm -rf "$workdir"' EXIT
+curl -fsSL -o "$workdir/libphoenix.so" https://assets.sunbird.tools/plugins/libphoenix-linux-x86_64.so
+curl -fsSL -o "$workdir/LICENSE" "https://raw.githubusercontent.com/sunbird-tools/sunbird/$sunbird_commit/LICENSE"
+want_crc=$(sed -n 's/.*"libphoenix-linux-x86_64\.so": *\([0-9]*\).*/\1/p' <<<"$manifest")
+got_crc=$(gzip -c <"$workdir/libphoenix.so" | tail -c8 | od -An -N4 -tu4 | tr -d ' \n')
+if [[ -z "$want_crc" || "$want_crc" != "$got_crc" ]]; then
+	echo "Loader CRC mismatch (site says '$want_crc', got '$got_crc'); it changed while updating, try again" >&2
+	exit 1
+fi
+loader_sha=$(sha256sum "$workdir/libphoenix.so" | cut -d' ' -f1)
+license_sha=$(sha256sum "$workdir/LICENSE" | cut -d' ' -f1)
 
 new_ver=$current_ver
 new_rel=$((current_rel + 1))
@@ -71,14 +79,14 @@ sed -i \
 	-e "s/^pkgrel=.*/pkgrel=$new_rel/" \
 	-e "s/^_loader=.*/_loader=$latest_loader/" \
 	-e "s/^_sunbird=.*/_sunbird=$sunbird_commit/" \
-	-e "/^sha256sums=/{n;s/'[0-9a-f]*'/'$loader_sha'/}" \
+	-e "/^sha256sums=/{n;s/'[0-9a-f]*'/'$loader_sha'/;n;s/'[0-9a-f]*'/'$license_sha'/}" \
 	"$pkgbuild"
 
 makepkg --printsrcinfo >.SRCINFO
 
 echo "Verifying build"
 makepkg -f --clean
-rm -f ./*.pkg.tar.* ./*.distro ./sunbird-*.tar.gz
+rm -f ./*.pkg.tar.* ./*.distro ./*.so ./LICENSE-*
 rm -rf pkg src
 
 git add "$pkgbuild" .SRCINFO
