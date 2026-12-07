@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=ClassicUO Launcher
+GenericName=Ultima Online Launcher
+Comment=Manage profiles and launch ClassicUO
+Exec=classicuo-launcher
+Icon=classicuo-launcher
+Terminal=false
+Categories=Game;RolePlaying;
+Keywords=Ultima;Online;UO;ClassicUO;MMORPG;
+StartupNotify=true
+StartupWMClass=classicuo-launcher
