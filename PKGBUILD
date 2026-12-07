@@ -1,7 +1,7 @@
-# Maintainer: Your Name <you@example.com>
+# Maintainer: Josef Vybíhal <josef.vybihal@gmail.com>
 pkgname=athas
-pkgver=0.19.1
-pkgrel=3
+pkgver=0.20.0
+pkgrel=1
 pkgdesc="A lightweight, cross-platform code editor, written in Rust and drawn by the GPU with GPUI, with Git support, AI agents, vim keybindings."
 arch=('x86_64')
 url="https://github.com/athasdev/athas"
@@ -46,7 +46,7 @@ makedepends=(
 )
 options=('strip' '!staticlibs' '!zipman' '!debug' 'buildflags' 'lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('fecf1c7b48cce8b120da33c13d15e4e5da2787f8c8ef4161539755c6470020f6')
+sha256sums=('12bbacff1928c443c624766c3e79dffa4cd39df77350472b8985f826afbbf56b')
 
 _srcenv() {
 	export CARGO_HOME="$srcdir"

@@ -1,7 +1,7 @@
 pkgbase = athas
 	pkgdesc = A lightweight, cross-platform code editor, written in Rust and drawn by the GPU with GPUI, with Git support, AI agents, vim keybindings.
-	pkgver = 0.19.1
-	pkgrel = 3
+	pkgver = 0.20.0
+	pkgrel = 1
 	url = https://github.com/athasdev/athas
 	arch = x86_64
 	license = AGPL-3.0-or-later
@@ -45,7 +45,7 @@ pkgbase = athas
 	options = !debug
 	options = buildflags
 	options = lto
-	source = athas-0.19.1.tar.gz::https://github.com/athasdev/athas/archive/v0.19.1.tar.gz
-	sha256sums = fecf1c7b48cce8b120da33c13d15e4e5da2787f8c8ef4161539755c6470020f6
+	source = athas-0.20.0.tar.gz::https://github.com/athasdev/athas/archive/v0.20.0.tar.gz
+	sha256sums = 12bbacff1928c443c624766c3e79dffa4cd39df77350472b8985f826afbbf56b
 
 pkgname = athas
