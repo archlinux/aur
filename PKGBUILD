@@ -2,7 +2,7 @@
 # Maintainer: bethropolis <bethropolis at gmail dot com>
 
 pkgname='podbox'
-pkgver=0.9.9
+pkgver=0.10.0
 pkgrel=1
 pkgdesc='Podman-native container environment manager'
 url='https://github.com/bethropolis/podbox'
@@ -14,7 +14,7 @@ depends=('podman')
 makedepends=('rustup')
 optdepends=('fish: default shell in prebuilt images' 'openssh: for SSH agent forwarding')
 source=("${pkgname}_${pkgver}.tar.gz::https://github.com/bethropolis/podbox/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('06ff16106f0be64145298469d306909b0eac519fdeb3dbb6fdb78a8217147ab3')
+sha256sums=('0e56ab9475e5da9caf87be67ebd8ecfe4d9f822d38ce09b3e54b3f52736548aa')
 prepare() {
   cd "$pkgname-$pkgver"
 
@@ -29,7 +29,7 @@ prepare() {
 }
 build() {
   cd "$pkgname-$pkgver"
-  PODBOX_VERSION="v$pkgver" cargo build --release --locked -p podbox-cli 2>&1 | tee build.log
+  PODBOX_GUEST_STATIC=1 PODBOX_VERSION="v$pkgver" cargo build --release --locked -p podbox-cli 2>&1 | tee build.log
   local rc="${PIPESTATUS[0]}"
   [ "$rc" -eq 0 ] || return "$rc"
 
