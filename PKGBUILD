@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=red-editor-bin
-pkgver=0.12.0
+pkgver=0.13.0
 pkgrel=1
 pkgdesc="Vim-like modal text editor"
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=("${pkgname%-bin}" 'red')
 options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/red-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('0732742fc90d796e5a28ccc507ca2f437530e58308da10587175415df5999097')
+sha256sums_x86_64=('ac7f79745517372cdbaf938dd2ef8f8d2321b6008c1be7e441b7bcfae4836057')
 
 package() {
   install -Dm755 "./red" "${pkgdir}/usr/bin/red-editor"
