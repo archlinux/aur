@@ -1,6 +1,6 @@
 # Maintainer: Twilight0 <https://github.com/Twilight0>
 pkgname=dell-xps-brightness-dkms
-pkgver=1.0.1
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="DKMS driver for Dell XPS L702X EC hardware brightness keys (Fn+F4 / Fn+F5)"
 arch=('any')
@@ -11,9 +11,9 @@ source=("dell-xps-brightness.c"
         "Makefile"
         "dkms.conf"
         "dell-xps-brightness.conf")
-sha256sums=('2fe23b008a2d4ba2ff41c4aae2864849aef83668d7a388c059041b8b53b7860f'
-            'abaaf738c5ee608fd417a1f22e9bce249beaa7bc3c937970465b13e5d6bf1aed'
-            'd0379f43530554eeadd5bf2855d85e1eb68981c94df86a9cfc1607497a7a1c77'
+sha256sums=('6e30e6c757f875310ee9424c7c42acacfbf575419b37a31aca616557934a0cb9'
+            '195e4eba170daba9e256838b8a93ffaba3c4a3a2ee9bcfca7b6ebf5a353e39c2'
+            '5270aae64383445a1c57d6aa1e807eb71c60a7a848d07a35c497574a95b9c736'
             '72d0efb0a0dc01a072200f6302b6de7aa34d07421e035de9307e3a32c7699e6d')
 
 package() {
