@@ -3,11 +3,11 @@
 
 pkgname=linkerd-edge-bin
 pkgver=26.12.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Ultralight, security-first service mesh for Kubernetes"
 arch=('x86_64' 'aarch64')
 url="https://linkerd.io/"
-license=('Apache')
+license=('Apache-2.0')
 depends=('glibc')
 options=('!debug' '!strip')
 provides=('linkerd')
