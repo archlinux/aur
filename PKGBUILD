@@ -3,25 +3,22 @@
 pkgname=templates_parser
 pkgdesc='Ada tools to create templated text streams, such as dynamic HTML documents.'
 pkgver=27.0w
-pkgrel=1
+pkgrel=2
 
 url='https://github.com/AdaCore/templates-parser'
 arch=(x86_64)
-license=(Apache-2.0)
+license=(GPL-3.0-or-later 'GPL-3.0-or-later WITH GCC-exception-3.1')   # The tools have no runtime exception.
 
 
-depends=(gnatcoll-gmp langkit)
+depends=(gcc-ada xmlada)
 
 makedepends=(
   gprbuild
-  python-setuptools
-  python-mako
-  python-funcy
-  python-e3-core
-  python-docutils
   python-sphinx
   python-sphinx_rtd_theme
   texlive-binextra
+  texlive-fontsrecommended
+  texlive-latexextra
 )
 
 
@@ -35,9 +32,13 @@ sha256sums=('753e355a1cbd71996b161eb10253ad42a64f5a1588d2abc118bd3a541eabf359')
 build() {
   cd "${_srcdir}"
 
+  # Always build the XML support. Upstream's auto-detection of XML/Ada
+  # depends on the build environment, so the result would otherwise vary.
+  #
   make PROCESSORS=0 \
        DEFAULT_LIBRARY_TYPE=relocatable \
        prefix=/usr \
+       TP_XMLADA=Installed \
        setup
 
   make PROCESSORS=0
