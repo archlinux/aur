@@ -1,6 +1,6 @@
 pkgbase = proton-pass-cli
 	pkgdesc = A command-line interface for Proton Pass
-	pkgver = 2.8.0
+	pkgver = 2.8.1
 	pkgrel = 1
 	url = https://protonpass.github.io/pass-cli
 	arch = aarch64
@@ -11,7 +11,7 @@ pkgbase = proton-pass-cli
 	depends = glibc
 	depends = libgcc
 	depends = sqlcipher
-	source = proton-pass-cli::git+https://github.com/protonpass/pass-cli.git#tag=2.8.0
-	b2sums = 4bfdce4edf2cb5491cd0875da602997653aa2fe367da25576549762f1c4d83b976a511d884c0535df5ff7ff2d6cadf6b4f8a32f93451244ffde0ab15cd1b97f0
+	source = proton-pass-cli::git+https://github.com/protonpass/pass-cli.git#tag=2.8.1
+	b2sums = 69165c3e84cc8db354095d7764dc4a387e60ec35540b0c88872914121372d791a65b25c5afbfe3e5d0fdea7960cff062a69323a4df3630bd265721b5b01b4376
 
 pkgname = proton-pass-cli
