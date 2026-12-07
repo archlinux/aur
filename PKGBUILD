@@ -11,12 +11,13 @@ pkgname=(gnatcoll-gmp
          gnatcoll-zlib)
 pkgdesc='GNAT Components Collection - Language and library bindings.'
 pkgver=27.0w
-pkgrel=1
+pkgrel=2
 epoch=1
 
 url=https://github.com/AdaCore/gnatcoll-bindings
 arch=(i686 x86_64)
-license=(GPL3 custom)
+license=('GPL-3.0-or-later WITH GCC-exception-3.1')
+options=(!lto)
 
 depends=(gnatcoll-core)
 makedepends=(python python-setuptools gprbuild libiconv syslog-ng)
@@ -98,6 +99,7 @@ _install_license()
 package_gnatcoll-python()
 {
     pkgdesc='GNAT Components Collection - Interface to the python 3 interpreter.'
+    license=('GPL-3.0-or-later WITH GCC-exception-3.1' GPL-3.0-or-later)   # 'python_support.c' has no runtime exception.
     depends=(python gnatcoll-core)
     provides=(gnatcoll-python)
     replaces=(gnatcoll-python)
@@ -136,6 +138,7 @@ package_gnatcoll-iconv()
 package_gnatcoll-gmp()
 {
     pkgdesc='GNAT Components Collection - Bindings to GMP'
+    license=('GPL-3.0-or-later WITH GCC-exception-3.1' GPL-2.0-or-later)   # 'gmp_support.c' and friends are GPL-2.0-or-later.
     depends=(gmp gnatcoll-core)
 
     cd $srcdir/$_source_dir/gmp
