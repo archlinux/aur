@@ -2,7 +2,7 @@
 # Builds soroi-split from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-split
 _app=soroi-split
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Split: shared expenses and balances from Soroi Split, offline too"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ optdepends=('xdg-utils: open the Soroi sign-in in the browser'
             'zenity: save the CSV export')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('7ae74cad0261e4e5cfd11d77888130b636bef310cfee0a0611c147a67065d44d')
+sha256sums=('9b648ca64831e8f1fb163573cb56184829672889c0bbd28c67f92961cc3239ad')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"

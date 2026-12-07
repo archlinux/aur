@@ -1,6 +1,6 @@
 pkgbase = soroi-split
 	pkgdesc = Split: shared expenses and balances from Soroi Split, offline too
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = soroi-split
 	depends = libxrandr
 	optdepends = xdg-utils: open the Soroi sign-in in the browser
 	optdepends = zenity: save the CSV export
-	source = soroi-split-0.1.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/soroi-split-v0.1.0.tar.gz
-	sha256sums = 7ae74cad0261e4e5cfd11d77888130b636bef310cfee0a0611c147a67065d44d
+	source = soroi-split-0.1.1.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/soroi-split-v0.1.1.tar.gz
+	sha256sums = 9b648ca64831e8f1fb163573cb56184829672889c0bbd28c67f92961cc3239ad
 
 pkgname = soroi-split
