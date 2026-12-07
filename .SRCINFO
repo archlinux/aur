@@ -1,6 +1,6 @@
 pkgbase = ghostty-nightly-bin
 	pkgdesc = Fast, native, feature-rich terminal emulator pushing modern features
-	pkgver = 20261206.r19089.g9564c9e
+	pkgver = 20261207.r19099.ge92100b
 	pkgrel = 1
 	url = https://github.com/ghostty-org/ghostty
 	arch = x86_64
@@ -21,12 +21,12 @@ pkgbase = ghostty-nightly-bin
 	depends = pixman
 	depends = wayland
 	depends = zlib
-	source = ghostty-nightly-bin-20261206.r19089.g9564c9e-1-x86_64.tar.zst::https://github.com/jpenilla/ghostty-nightly-bin/releases/download/nightly/ghostty-nightly-bin-x86_64.tar.zst
-	source = ghostty-terminfo-nightly-bin-20261206.r19089.g9564c9e-1-x86_64.tar.zst::https://github.com/jpenilla/ghostty-nightly-bin/releases/download/nightly/ghostty-terminfo-nightly-bin-x86_64.tar.zst
-	source = ghostty-shell-integration-nightly-bin-20261206.r19089.g9564c9e-1-x86_64.tar.zst::https://github.com/jpenilla/ghostty-nightly-bin/releases/download/nightly/ghostty-shell-integration-nightly-bin-x86_64.tar.zst
-	sha256sums = 0d99a2a8925798e93b4d0cf9fab8bbeceb792c6d5389a74ce93882b1bcff196b
-	sha256sums = b9abe6076ec6898d62e6ff97512de8f9f8d19e04441cd7b749ae042bc37b5846
-	sha256sums = 00194e42d5e70671ff7c95f36da3acd4b0d0d7691fc2e4c02451d94fb30ac70e
+	source = ghostty-nightly-bin-20261207.r19099.ge92100b-1-x86_64.tar.zst::https://github.com/jpenilla/ghostty-nightly-bin/releases/download/nightly/ghostty-nightly-bin-x86_64.tar.zst
+	source = ghostty-terminfo-nightly-bin-20261207.r19099.ge92100b-1-x86_64.tar.zst::https://github.com/jpenilla/ghostty-nightly-bin/releases/download/nightly/ghostty-terminfo-nightly-bin-x86_64.tar.zst
+	source = ghostty-shell-integration-nightly-bin-20261207.r19099.ge92100b-1-x86_64.tar.zst::https://github.com/jpenilla/ghostty-nightly-bin/releases/download/nightly/ghostty-shell-integration-nightly-bin-x86_64.tar.zst
+	sha256sums = 0ee6da1d3d5961b845b14d7d55e7780edbac6d5e504166d6d2bf9e0e4e677d64
+	sha256sums = 34ded4f57376d6a440cd24cbbe3859ada158356d42fefd4cecdfd46be2b90575
+	sha256sums = 00d5f35aa6ba5db703d958d589b4bd3a065a29b53ca83cf2e16264402458e162
 
 pkgname = ghostty-nightly-bin
 	depends = bzip2
@@ -47,20 +47,20 @@ pkgname = ghostty-nightly-bin
 	depends = zlib
 	depends = ghostty-shell-integration-nightly-bin
 	depends = ghostty-terminfo-nightly-bin
-	provides = ghostty=20261206.r19089.g9564c9e
+	provides = ghostty=20261207.r19099.ge92100b
 	conflicts = ghostty
 	conflicts = ghostty-git
 
 pkgname = ghostty-shell-integration-nightly-bin
 	pkgdesc = Shell integration scripts for ghostty
 	depends = 
-	provides = ghostty-shell-integration=20261206.r19089.g9564c9e
+	provides = ghostty-shell-integration=20261207.r19099.ge92100b
 	conflicts = ghostty-shell-integration
 	conflicts = ghostty-shell-integration-git
 
 pkgname = ghostty-terminfo-nightly-bin
 	pkgdesc = Terminfo for ghostty
 	depends = 
-	provides = ghostty-terminfo=20261206.r19089.g9564c9e
+	provides = ghostty-terminfo=20261207.r19099.ge92100b
 	conflicts = ghostty-terminfo
 	conflicts = ghostty-terminfo-git
