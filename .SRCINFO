@@ -1,6 +1,6 @@
 pkgbase = arch-recovery
 	pkgdesc = Recovery boot entry: boot Btrfs snapshots, roll back to one or chroot into the system
-	pkgver = 0.1.1
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/jabla/arch-recovery
 	arch = any
@@ -21,11 +21,12 @@ pkgbase = arch-recovery
 	depends = gawk
 	depends = glibc
 	depends = grep
+	depends = jq
 	depends = kbd
 	depends = kexec-tools
 	depends = kmod
 	depends = kmscon
-	depends = mkinitcpio
+	depends = mkinitcpio>=42
 	depends = ncurses
 	depends = pacman
 	depends = pango
@@ -37,7 +38,7 @@ pkgbase = arch-recovery
 	depends = xkeyboard-config
 	optdepends = libnotify: offer the rollback in a notification after booting a snapshot
 	optdepends = sbctl: signing for Secure Boot
-	source = git+https://github.com/jabla/arch-recovery.git#tag=v0.1.1
-	sha256sums = b651ea1cbe857edc66660e5c86f8af9a6923c9bf50604a62101daf071cef8e1f
+	source = git+https://github.com/jabla/arch-recovery.git#tag=v0.2.0
+	sha256sums = f1e632114284b8f0f5667eb8d23654864a7f917fa844d3748b9dca3e24a71fbd
 
 pkgname = arch-recovery
