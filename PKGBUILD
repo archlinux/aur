@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=python-bytestruct
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 epoch=
 pkgdesc="Declarative binary records and composable codecs, using only the standard library"
@@ -37,7 +37,7 @@ options=()
 changelog=
 source=("${pkgname}::git+${url}.git#tag=v${pkgver}")
 noextract=()
-sha256sums=('f4375f58010b5972a0836356a0c09547ac544580e1bd2dc0a14872897bea9201')
+sha256sums=('d3c6ff209fe40a6a196a2b7b4a977e6c696caf83dcc1847c6416003fff99f495')
 #validpgpkeys=()
 
 prepare(){
