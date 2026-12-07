@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=mediachips-bin
 _pkgname=MediaChips
-pkgver=3.0.0
+pkgver=3.3.0
 _electronversion=42
 pkgrel=1
 pkgdesc="Manage your videos, add any metadata to them and play them."
@@ -24,8 +24,8 @@ source=(
 options=(
 	'!emptydirs'
 )
-sha256sums=('c4bd9af72ffadb1d47f38a5fb76f791775da02a68d4fcabc30d97c7c309ffb8f'
-            '4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
+sha256sums=('cac1791dc63ce5016d1f25aadc939e1947e789f539c94b9d9df45ece5d48b194'
+            'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_app_dir() {
 	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
