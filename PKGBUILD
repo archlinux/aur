@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=yutu-git
-pkgver=r835.59e2564
+pkgver=r855.b7f3a06
 pkgrel=1
 pkgdesc='CLI, MCP server, and AI agent to automate YouTube workflows (git version)'
 arch=('x86_64' 'aarch64')
