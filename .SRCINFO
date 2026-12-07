@@ -1,6 +1,6 @@
 pkgbase = keep-sorted
 	pkgdesc = Language-agnostic formatter that sorts lines between two markers in a larger file
-	pkgver = 0.11.0
+	pkgver = 0.11.1
 	pkgrel = 1
 	url = https://github.com/google/keep-sorted
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = keep-sorted
 	makedepends = git
 	makedepends = go
 	depends = glibc
-	source = keep-sorted::git+https://github.com/google/keep-sorted.git#tag=v0.11.0
-	sha256sums = 97f37f8d4fb677fd06422e141a11471e12ce4410cff7d3b0b142dfcfa8bd6a4c
+	source = keep-sorted::git+https://github.com/google/keep-sorted.git#tag=v0.11.1
+	sha256sums = 09bc7abc2542a6e4f01bf5a2627960eeea83d89d5b1c051ae7e0424d59a9a396
 
 pkgname = keep-sorted
