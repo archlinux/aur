@@ -1,0 +1,40 @@
+--- a/crates/aztek_host/build.rs
++++ b/crates/aztek_host/build.rs
+@@ -1,4 +1,4 @@
+-//! Python 3.13 only, the VFX Reference Platform CY2027 version: a build against any other stops here, naming the one it found.
++//! Python 3.14 only, the VFX Reference Platform CY2027 version: a build against any other stops here, naming the one it found.
+ 
+ fn main() {
+     // The build's date and stamp, for about -date and -cutIdentifier.
+@@ -10,9 +10,9 @@
+     #[cfg(feature = "python")]
+     {
+         let v = pyo3_build_config::get().version();
+-        if (v.major, v.minor) != (3, 13) {
++        if (v.major, v.minor) != (3, 14) {
+             panic!(
+-                "Aztek embeds Python 3.13, and pyo3 found Python {}.{}. Point PYO3_PYTHON at a python3.13 (./build.sh --deps \
++                "Aztek embeds Python 3.14, and pyo3 found Python {}.{}. Point PYO3_PYTHON at a python3.13 (./build.sh --deps \
+                  installs one, tools/python/fetch-python.sh fetches one), or build with --no-default-features.",
+                 v.major, v.minor
+             );
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -45,7 +45,7 @@
+       endif()
+     endif()
+   endif()
+-  find_package(Python3 3.13 EXACT COMPONENTS Interpreter Development.Embed)
++  find_package(Python3 3.14 COMPONENTS Interpreter Development.Embed)
+   if(NOT Python3_FOUND)
+     message(FATAL_ERROR "Python 3.13 with its development files is required. ./build.sh --deps (or build.ps1) installs or "
+                         "fetches it; tools/python/fetch-python.sh <folder> then -DAZTEK_PYTHON_BUNDLE=<folder> uses a "
+@@ -152,6 +152,7 @@
+   app/src/icons_more.cpp
+   app/src/icons_render.cpp
+   app/src/renderview.cpp
++  app/src/rendertotexture.cpp
+   app/src/rendersettings.cpp
+   app/src/scriptui.cpp
+   app/src/examples.cpp
+

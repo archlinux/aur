@@ -1,0 +1,22 @@
+pkgbase = aztek-git
+	pkgdesc = Modelling, UVs, rigging and animation that behaves like familiar 3D software. Rust core, Qt shell, Vulkan viewport, Python
+	pkgver = 2.2446.0.r26.g93b087b4
+	pkgrel = 1
+	url = https://github.com/srlegrand/Aztek
+	arch = any
+	license = LGPL-3.0
+	makedepends = git
+	makedepends = cmake
+	makedepends = make
+	makedepends = rustup
+	makedepends = vulkan-headers
+	makedepends = svgo
+	makedepends = oxipng
+	depends = qt6-base
+	depends = python
+	source = git+https://github.com/srlegrand/Aztek.git
+	source = pythonversion.patch
+	sha256sums = SKIP
+	sha256sums = b4c16d3189f34ef252cffb9299a6079bc70a83f4ebbfce1db3d2b87041e4a2da
+
+pkgname = aztek-git
