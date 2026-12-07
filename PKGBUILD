@@ -7,7 +7,7 @@
 pkgbase=widgie
 pkgname=(widgie widgie-dev widgie-apps)
 pkgver=0.4.0
-pkgrel=2
+pkgrel=3
 pkgdesc="A lightweight widget library for applications which do not need a splashscreen."
 arch=('x86_64' 'aarch64')
 url="https://gitlab.com/manner/widgie"
@@ -21,7 +21,7 @@ _builddir="widgie-$pkgver"
 
 build() {
     cd "$_builddir"
-    ./configure --prefix=/usr --enable-release
+    ./configure --prefix=/usr --enable-release --enable-calendar --enable-calculator
     make -j$(nproc)
     # stage a full install once; each package_*() copies its own subset below
     make DESTDIR="$srcdir/staging" install
@@ -51,8 +51,8 @@ package_widgie-dev() {
 }
 
 package_widgie-apps() {
-    pkgdesc="Small applications written in widgie: widgie-menu, widgie-stopper, widgie-counter, widgie-calculator, pinentry-widgie."
-    depends=(widgie flint)
+    pkgdesc="Small applications written in widgie: widgie-menu, widgie-stopper, widgie-counter, widgie-calculator, pinentry-widgie, widgie-calendar."
+    depends=(widgie flint libical)
     conflicts=(widgie-apps-git)
     install -d "$pkgdir/usr/bin"
     cp -a "$srcdir/staging/usr/bin/." "$pkgdir/usr/bin/"
