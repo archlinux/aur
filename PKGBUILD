@@ -1,8 +1,8 @@
 # Maintainer: Peter Mattern <pmattern at arcor dot de>
 
 pkgname=thunderbird-extension-cardbook
-pkgver=120.8
-_commit=76674281d1394f1892736b5918c7be1c9ead50f2
+pkgver=121.4
+_commit=3cb09269e4759e5c7971cb1f49ac770b5866d5e5
 pkgrel=1
 pkgdesc='A new Thunderbird address book based on the CardDAV and vCard standards'
 arch=('any')
@@ -11,7 +11,7 @@ license=('MPL-2.0')
 depends=('thunderbird')
 conflicts=('thunderbird<128' 'thunderbird>=163')
 source=("${url}/-/archive/${_commit}/${pkgname#thunderbird-extension-}-${pkgver}.tar.gz")
-sha256sums=('00eb22bf4c889eb1ac3a6a865649b147cedb35fb0b9bcc746da581da2adfc93a')
+sha256sums=('36a0a881b587e82ccb2ac25ec4000831c73b16a28cf0b5a7680843cb640df644')
 
 build() {
     cd CardBook-${_commit}
