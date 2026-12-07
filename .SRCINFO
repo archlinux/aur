@@ -1,6 +1,6 @@
 pkgbase = quaver-music-appimage
 	pkgdesc = Third-party QQ Music client built with Electron (AppImage)
-	pkgver = 2.1.0
+	pkgver = 2.1.1
 	pkgrel = 1
 	url = https://github.com/Team-Quaver/quaver-music
 	arch = x86_64
@@ -39,7 +39,7 @@ pkgbase = quaver-music-appimage
 	conflicts = quaver-music-bin
 	options = !strip
 	options = !debug
-	source = Quaver-2.1.0-x86_64.AppImage::https://github.com/Team-Quaver/quaver-music/releases/download/v2.1.0/Quaver-2.1.0-x86_64.AppImage
-	sha256sums = e415d94b4bfe8945815d8859527ad4de677d9cafd8be479601f304ecd254864c
+	source = Quaver-2.1.1-x86_64.AppImage::https://github.com/Team-Quaver/quaver-music/releases/download/v2.1.1/Quaver-2.1.1-x86_64.AppImage
+	sha256sums = d8a8f5a08300592160043f109f09137c353d2017277069b48971c37d67d1332e
 
 pkgname = quaver-music-appimage
