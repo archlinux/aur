@@ -8,7 +8,7 @@ pkgrel=1
 pkgdesc='An Ada 2012 library to monitor filesystem events using the Linux inotify API.'
 url=https://github.com/onox/inotify-ada
 arch=(i686 x86_64)
-license=(Apache License 2.0)
+license=(Apache-2.0)
 
 depends=(gcc-ada)
 makedepends=(gprbuild alire)
@@ -21,7 +21,12 @@ build()
 {
     cd $srcdir/$pkgname-2.0.1
 
-    alr build --validation
+    # 'alr build' generates 'config/inotify_config.gpr', which the project files import. Keep Alire's settings in the
+    # build tree, and stop it fetching the community index, so it needs no network and leaves '~/.config/alire' alone.
+    #
+    mkdir -p alire-settings
+    alr -n --settings="$PWD/alire-settings" settings --global --set index.auto_community false
+    alr -n --settings="$PWD/alire-settings" build --validation
 
     gprbuild inotify.gpr
     gprbuild monitor.gpr
