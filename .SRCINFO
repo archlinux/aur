@@ -1,0 +1,21 @@
+pkgbase = keycard-cli-bin
+	pkgdesc = Command-line tool and shell to manage Keycard smart cards
+	pkgver = 4.0.2
+	pkgrel = 1
+	url = https://github.com/keycard-tech/keycard-cli
+	arch = x86_64
+	arch = aarch64
+	license = MPL-2.0
+	depends = glibc
+	depends = pcsclite
+	provides = keycard-cli
+	conflicts = keycard-cli
+	options = !debug
+	source = keycard-cli-bin-4.0.2-LICENSE::https://raw.githubusercontent.com/keycard-tech/keycard-cli/v4.0.2/LICENSE.md
+	sha256sums = 86299535d4d06830eb8e53a37d074d7b51345eedfbe7edd89a1656bf35077662
+	source_x86_64 = keycard-cli-bin-4.0.2-x86_64::https://github.com/keycard-tech/keycard-cli/releases/download/v4.0.2/keycard-linux-amd64
+	sha256sums_x86_64 = c1c95a72424d577bc53909481fa390fcf3ec9f910877e94c472f2a9f8e4cba5e
+	source_aarch64 = keycard-cli-bin-4.0.2-aarch64::https://github.com/keycard-tech/keycard-cli/releases/download/v4.0.2/keycard-linux-arm64
+	sha256sums_aarch64 = 71e124c3a6f60a32aece1f399c290ea7f31cdccf24774df5802ee91607215d9e
+
+pkgname = keycard-cli-bin
