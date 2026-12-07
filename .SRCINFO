@@ -1,0 +1,19 @@
+pkgbase = weavon-bin
+	pkgdesc = Drop-in Pandoc replacement in safe Rust, with built-in PDF engine, Lua filters and citeproc
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://weavon.org
+	arch = x86_64
+	arch = aarch64
+	license = MIT OR Apache-2.0
+	depends = gcc-libs
+	depends = glibc
+	provides = weavon
+	conflicts = weavon
+	options = !debug
+	source_x86_64 = weavon-bin-0.3.0-x86_64.tar.gz::https://github.com/weavon/weavon/releases/download/v0.3.0/weavon-v0.3.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = ffe74a7d08e9ecf68b7690189ff8c11e1626b6caf279608a3a511109e9991712
+	source_aarch64 = weavon-bin-0.3.0-aarch64.tar.gz::https://github.com/weavon/weavon/releases/download/v0.3.0/weavon-v0.3.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 044bb58c7e7d47a7eb89519ab685d663a16179bf9249c5d687c67dffe672667f
+
+pkgname = weavon-bin
