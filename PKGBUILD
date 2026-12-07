@@ -3,7 +3,7 @@
 # Previous maintainer: Dråfølin <derg@drafolin.ch>
 
 pkgname=high-tide
-pkgver=1.14.0
+pkgver=1.15.1
 pkgrel=1
 pkgdesc="Linux client for TIDAL streaming service"
 url="https://github.com/Nokse22/high-tide"
@@ -39,8 +39,8 @@ makedepends=(
 )
 
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Nokse22/high-tide/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('10b5505bced9483d5fd8bff6800d5febfe63aedd22f26fcd0f8b07f1ec969bd0')
-b2sums=('d58b65c24f491590891966c4bc34563249d10112f507540702bf86fdb9f9e7f8c98d8d95a7f6f22694013daf095fff887904a33fbcabb6c79e350253da2d3659')
+sha256sums=('ddc2ee7e7a98e503392c9ea244468484c9a78484eefaa89cd5f253ecc7bacc6c')
+b2sums=('cd9dc8ebe1cba42e5fb52c1fb9211129a42d578104ce041cfca0d5a6717327a526c890f70b7e7538b0261f32e645c514aed6bf800779043955c5eaadcc26207b')
 
 build() {
   arch-meson "${pkgname}-${pkgver}" build
