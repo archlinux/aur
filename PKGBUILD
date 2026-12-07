@@ -2,7 +2,7 @@
 
 pkgname=rust-blender-mcp-bin
 _pkgname=rust-blender-mcp
-pkgver=0.2.3
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="MCP server for Blender, with 26 typed tools over a native in-Blender bridge"
 arch=('x86_64' 'aarch64')
@@ -20,10 +20,10 @@ options=('!strip' '!debug')
 _target="${CARCH}-unknown-linux-gnu"
 
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('94f1b2a368b664892eded482946bed8378cc139b7d6d2031257226892f656cae')
+sha256sums_x86_64=('60c5b0db6eba8b153339986c5e570ae0a348584251c030d13b66a5ff3089219a')
+sha256sums_aarch64=('96f24eb8f273eff47372f642aea9a76efbfb894599492995cfe65fa4893622ca')
 
 source_aarch64=("${_pkgname}-${pkgver}-aarch64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_aarch64=('936cb59c4ae2fff9be980b65310c11db31a63a6425c97bf83d85b53a0f3827e9')
 
 latestver() {
   curl -fsSL "https://api.github.com/repos/EL4CTEO/rust-blender-mcp/releases/latest" |
