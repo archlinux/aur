@@ -8,8 +8,8 @@ pkgdesc="KreativeKorp's Apple II GS/OS system font: Shaston, in 4 different vari
 arch=('any')
 url='https://www.kreativekorp.com/software/fonts/apple2/'
 license=('custom:relay-fonts-1.2f')
-depends=('xorg-fonts-encodings')
 
+# pkglint: ignore=PB106
 DLAGENTS=('https::/usr/bin/curl -qgb "" -fLC - --retry 3 --retry-delay 3 -A Mozilla -o %o %u')
 
 source=(
