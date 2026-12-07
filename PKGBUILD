@@ -6,7 +6,7 @@ _name=talkey
 # A placeholder. makepkg runs pkgver() against the clone and rewrites this line
 # in place, so whatever is committed here is only what the AUR page shows until
 # the next build.
-pkgver=0.2.0.r39.gd2339e8
+pkgver=0.2.1.r0.g1061a86
 pkgrel=1
 pkgdesc="Push-to-talk voice input for X11/i3 - hold a key, speak, the text is typed. Offline, no API key."
 arch=('any')
