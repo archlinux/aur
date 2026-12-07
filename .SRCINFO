@@ -1,0 +1,17 @@
+pkgbase = iptv-proxy-bin
+	pkgdesc = IPTV reverse proxy for M3U/M3U8 playlists and Xtream Codes accounts
+	pkgver = 4.7.3
+	pkgrel = 1
+	url = https://github.com/pierre-emmanuelj/iptv-proxy
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	provides = iptv-proxy
+	conflicts = iptv-proxy
+	options = !debug
+	source_x86_64 = iptv-proxy-bin-4.7.3-x86_64.tar.gz::https://github.com/pierre-emmanuelj/iptv-proxy/releases/download/v4.7.3/iptv-proxy_4.7.3_linux_amd64.tar.gz
+	sha256sums_x86_64 = 294ce3025fcad77703687daad569f6e4f09ddc06654a063eccb2328d36a18ac0
+	source_aarch64 = iptv-proxy-bin-4.7.3-aarch64.tar.gz::https://github.com/pierre-emmanuelj/iptv-proxy/releases/download/v4.7.3/iptv-proxy_4.7.3_linux_arm64.tar.gz
+	sha256sums_aarch64 = f5d1635c4c18989c4c9d0c046a76488f93ab2520baaa63197ed262a6fa83f6da
+
+pkgname = iptv-proxy-bin
