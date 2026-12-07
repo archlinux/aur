@@ -6,7 +6,7 @@
 pkgname=gnatstudio
 pkgdesc='GNAT Programming Studio for Ada.'
 pkgver=27.0w
-pkgrel=1
+pkgrel=2
 epoch=1
 
 arch=(x86_64 aarch64)
@@ -15,20 +15,21 @@ license=(GPL-3.0-or-later)
 
 conflicts=(gnatstudio-appimage gnatstudio-bin)
 
-depends=(clang
-         ada_language_server
+depends=(ada_language_server
          gnatcoll-python
          gnatcoll-xref
-         gnatcoll-db2ada
+         gnatcoll-gnatinspect   # For the 'Load Xref Info' build target.
          gtkada
          python-gobject
          python-cairo
          python-yaml
          python-jedi
-         python-pycodestyle
-         python-sphinx_rtd_theme)
+         python-pycodestyle)
 
+optdepends=('clang: for C and C++ support (clangd)')
 makedepends=(gprbuild
+             python-sphinx
+             python-sphinx_rtd_theme
              python-setuptools   # Provides 'distutils', which 'configure' needs.
              texlive-meta
              graphviz)
