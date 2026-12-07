@@ -5,7 +5,7 @@
 
 pkgname=owlshot-bin
 _pkgname=owlshot
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc='Wayland screenshot picker for mango and niri: freeze every output, pick a region, window or monitor, then save, copy or annotate (prebuilt)'
 arch=(x86_64)
@@ -24,7 +24,7 @@ options=(!debug)
 provides=("$_pkgname")
 conflicts=("$_pkgname")
 source=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-linux.tar.gz")
-b2sums=('8a95423d25d9b2226de363989f66192f9cc96034ed49d74c52655e9cc639f030d4682934a62896a8ee691ef36981d507c604f9931b9ee4e0bb36ba0403e456d4')
+b2sums=('a0de465db9b646b069bab1871850d0de5bcde4a49380d173341ca8eb8ff8ab1cb6c0f11e2975faa14fc9e78980d5e2a5fa1b1c5684eef9d71ef22c3cf58b011a')
 
 package() {
   cd "$_pkgname-$pkgver-x86_64-linux"
