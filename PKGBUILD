@@ -14,8 +14,8 @@ pkgdesc="KreativeKorp's font bundle themed after the TRS-80: Another Man's Treas
 arch=('any')
 url='https://www.kreativekorp.com/software/fonts/trs80/'
 license=('custom:relay-fonts-1.2f')
-depends=('xorg-fonts-encodings')
 
+# pkglint: ignore=PB106
 DLAGENTS=('https::/usr/bin/curl -qgb "" -fLC - --retry 3 --retry-delay 3 -A Mozilla -o %o %u')
 
 source=(
