@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=apiflow-bin
 _pkgname=ApiFlow
-pkgver=0.9.85
+pkgver=0.9.87
 pkgrel=1
 pkgdesc="A modern API workspace that works both online and offline — combining API documentation, testing, mock, and AI-powered automation in one lightweight tool."
 arch=(
@@ -24,8 +24,8 @@ source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/trueleaf/apiflow/v
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${_ghurl}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_arm64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb")
 sha256sums=('1c8f6daf492f059c2837ab0c8b505b81e9d9220013c094a2e9fac893399d08f5')
-sha256sums_aarch64=('4f9ef1fe80025b380827639a21a36bd4890971e32bdaff2c7e7c8daa240c1bb5')
-sha256sums_x86_64=('1bf4df43cf455a4db439f3652c18cc6567f05b1b3c039db8b006c64e1ca83acc')
+sha256sums_aarch64=('a23a0300e91ea104c54e86acdfe3bbc7e1f8441615af5c94de7bc85d744c350d')
+sha256sums_x86_64=('c8b6f468c5248fd98ee017ca9fb6a474fcefc9342d625aee63685c587043be22')
 _install_icons() {
 	local _s="${1:-$srcdir}" _n="${pkgname%-bin}" _i _e _z
 	while IFS= read -r -d '' _i; do
