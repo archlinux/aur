@@ -3,7 +3,8 @@
 pkgname=aulos-bin
 _pkgname=aulos
 _appid=io.github.m0rf30.Aulos
-pkgver=0.21.0 # renovate: datasource=github-releases depName=M0Rf30/aulos
+# renovate: datasource=github-releases depName=M0Rf30/aulos
+pkgver=0.21.0
 pkgrel=1
 pkgdesc="A modern music player: local library, Subsonic, MPD, podcasts, radio and a MilkDrop visualizer (binary release)"
 arch=(x86_64 aarch64)
@@ -27,8 +28,8 @@ optdepends=(
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 options=(!strip !debug)
-source_x86_64=("${url}/releases/download/${pkgver}/${_pkgname}-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
-source_aarch64=("${url}/releases/download/${pkgver}/${_pkgname}-${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
+source_x86_64=("${url}/releases/download/${pkgver}/aulos-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
+source_aarch64=("${url}/releases/download/${pkgver}/aulos-${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums_x86_64=('01342524b06b95137b57c8c616bf5266f4941c1a860e56059d2e73f68a0e203f')
 sha256sums_aarch64=('9bca38e6b77e0d218d9a742019f28583d7dab9e0964eec821969aafc7aab026a')
 
