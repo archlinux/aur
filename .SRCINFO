@@ -1,12 +1,12 @@
 pkgbase = carapace
 	pkgdesc = multi-shell multi-command argument completer
-	pkgver = 1.8.5
+	pkgver = 1.8.6
 	pkgrel = 1
 	url = https://carapace.sh/
 	arch = x86_64
 	license = MIT
 	makedepends = go
-	source = carapace-1.8.5.tar.gz::https://github.com/carapace-sh/carapace-bin/archive/refs/tags/v1.8.5.tar.gz
-	sha256sums = e301baf4c1921d22da98e01813dadb7c1c6db435120c3e9db5b4e209e307d5dd
+	source = carapace-1.8.6.tar.gz::https://github.com/carapace-sh/carapace-bin/archive/refs/tags/v1.8.6.tar.gz
+	sha256sums = 0bdaf311fdabb40795a32941100d8442a63ac7a90be7a545fb2105c0c52f246d
 
 pkgname = carapace

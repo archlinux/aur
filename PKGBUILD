@@ -1,5 +1,5 @@
 pkgname="carapace"
-pkgver=1.8.5
+pkgver=1.8.6
 pkgrel=1
 pkgdesc="multi-shell multi-command argument completer"
 arch=("x86_64")
@@ -7,7 +7,7 @@ url="https://carapace.sh/"
 license=("MIT")
 makedepends=("go")
 source=("$pkgname-$pkgver.tar.gz::https://github.com/carapace-sh/carapace-bin/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('e301baf4c1921d22da98e01813dadb7c1c6db435120c3e9db5b4e209e307d5dd')
+sha256sums=('0bdaf311fdabb40795a32941100d8442a63ac7a90be7a545fb2105c0c52f246d')
 
 prepare() {
     cd "${srcdir}/carapace-bin-${pkgver}"
