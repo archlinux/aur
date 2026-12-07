@@ -1,6 +1,6 @@
 pkgbase = z-library-bin
 	pkgdesc = Z-library application
-	pkgver = 3.3.1
+	pkgver = 3.3.2
 	pkgrel = 1
 	url = https://z-lib.fm/z-access
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = z-library-bin
 	depends = util-linux-libs
 	depends = libsecret
 	depends = libappindicator-gtk3
-	source = https://s3proxy-alp.cdn-zlib.sk/swfs_second_public_files/soft/desktop/Z-Library_3.3.1_amd64.deb
-	sha256sums = SKIP
+	source = https://s3proxy-alp.cdn-zlib.sk/swfs_second_public_files/soft/desktop/Z-Library_3.3.2_amd64.deb
+	sha256sums = 62f03d46f45bb1b9abab45ba7e2a806c8fc7940ab32032c00c2316f0a88fb428
 
 pkgname = z-library-bin

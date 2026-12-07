@@ -1,6 +1,6 @@
 # Maintainer: Maciej Dems <macdems@gmail.com>
 pkgname=z-library-bin
-pkgver=3.3.1
+pkgver=3.3.2
 pkgrel=1
 pkgdesc="Z-library application"
 arch=('x86_64')
@@ -12,7 +12,7 @@ license=('ISC')
 #source=("https://dln1.ncdn.ec/general-files/soft/desktop/Z-Library_${pkgver}_amd64.deb")
 #source=("https://s3proxy.cdn-zlib.sk/te_public_files/soft/desktop/Z-Library_${pkgver}_amd64.deb")
 source=("https://s3proxy-alp.cdn-zlib.sk/swfs_second_public_files/soft/desktop/Z-Library_${pkgver}_amd64.deb")
-sha256sums=('SKIP')
+sha256sums=('62f03d46f45bb1b9abab45ba7e2a806c8fc7940ab32032c00c2316f0a88fb428')
 
 prepare() {
     mkdir -p "$srcdir/z-library"
