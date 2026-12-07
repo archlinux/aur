@@ -1,6 +1,6 @@
 # Maintainer: ooxxcc <chinazp1@gmail.com>
 pkgname=alma-server-bin
-pkgver=0.4.1788
+pkgver=0.4.1794
 pkgrel=1
 pkgdesc="Headless Alma server: the full Alma agent backend without the desktop window, used from phone, browser or terminal, repackaged from the official Linux release"
 arch=('x86_64' 'aarch64')
@@ -8,18 +8,22 @@ url="https://alma.now/"
 license=('LicenseRef-Proprietary')
 # Self-contained bundle (Node.js, native modules, bun, uv, Go server); stripping breaks it
 options=('!strip' '!debug')
+# Slim build (SLIM=1): drop browser UI and tool runtimes (bun/uv/lark-cli/rtk).
+# Phone relay, terminal and API keep working (verified). Default full build —
+# the AUR release stays the canonical complete bundle.
+SLIM="${SLIM:-0}"
 install="alma-server-bin.install"
 
 source=('alma-server@.service' 'alma-server.service' 'systemd.md')
-sha256sums=('52dd8dc31c76d37d994cc0ed76885ed61c7a359dc288c1e86a7ba50b6db92163'
-            '8aac1fa4c06ea6a67e6e22a1da07b5e9d240da8ca1a119c56a432535a2ca3661'
-            '7c0fba3df908e285ef2062f50d83339ea0d2ec11d235cb9a2875ddf99d4fa89f')
+sha256sums=('cfe6ac2e4224992c2b00e884acbf53212b1e1b5c7d487ae38a652439a847463d'
+            'd16dfa30083605f37a38d1e9d48b781eaf444b4e68a4e47c8d15b14b9c07fe72'
+            '34128d3c99bc66810ef84208323189049fe8b152a30e5240a685ee6418a2040c')
 
 source_x86_64=("alma-server-${pkgver}-linux-x64.tar.gz::https://github.com/yetone/alma-releases/releases/download/v${pkgver}/alma-server-${pkgver}-linux-x64.tar.gz")
 source_aarch64=("alma-server-${pkgver}-linux-arm64.tar.gz::https://github.com/yetone/alma-releases/releases/download/v${pkgver}/alma-server-${pkgver}-linux-arm64.tar.gz")
 
-sha256sums_x86_64=('6884ef222aa2959d013d8592d271485d0a758bfc4672e0992657cf2142066467')
-sha256sums_aarch64=('19d27a40e9d22029bc37537ac5aa96c1eef43cff6c0cf604bcae4132aec887c4')
+sha256sums_x86_64=('72ca434c17c740426cf84c328c78ab1990f3346e9cc9cf2c25fd02ba1d8981f7')
+sha256sums_aarch64=('e3e0928a352dbf65f5df7a0d585072b4b0190c11261106a30e036a61b2eae693')
 
 package() {
     local _suffix
@@ -35,6 +39,15 @@ package() {
     cp -a "${srcdir}/alma-server-${pkgver}-linux-${_suffix}" "${pkgdir}/opt/alma-server"
     install -d "${pkgdir}/usr/bin"
     ln -s /opt/alma-server/bin/alma-server "${pkgdir}/usr/bin/alma-server"
+
+    # 可选瘦身：手机 relay / 终端 CLI / API 无需浏览器 UI 与工具运行时（实测启动无缺失）
+    if [[ "$SLIM" == 1 ]]; then
+        rm -rf "${pkgdir}/opt/alma-server/resources/web" \
+               "${pkgdir}/opt/alma-server/resources/bun" \
+               "${pkgdir}/opt/alma-server/resources/uv" \
+               "${pkgdir}/opt/alma-server/resources/lark-cli" \
+               "${pkgdir}/opt/alma-server/resources/rtk"
+    fi
 
     install -Dm644 alma-server@.service -t "${pkgdir}/usr/lib/systemd/system"
     install -Dm644 alma-server.service -t "${pkgdir}/usr/lib/systemd/user"
