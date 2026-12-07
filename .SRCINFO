@@ -1,14 +1,14 @@
 pkgbase = coursier
 	pkgdesc = Pure Scala Artifact Fetching
-	pkgver = 2.1.24
+	pkgver = 2.1.27
 	pkgrel = 1
 	url = http://get-coursier.io
 	arch = any
-	license = Apache
-	depends = java-runtime-headless>=8
+	license = Apache-2.0
+	depends = java-runtime-headless>=17
 	depends = bash
-	noextract = builder-2.1.24
-	source = builder-2.1.24::https://github.com/coursier/coursier/releases/download/v2.1.24/coursier
-	sha256sums = 7aa975f12469726d6bb87852107afe0b8d6f3c82b12a49ef43cc6647c4e057ca
+	noextract = builder-2.1.27
+	source = builder-2.1.27::https://github.com/coursier/coursier/releases/download/v2.1.27/coursier
+	sha256sums = 3ca246c74dd46225cc9c1e708a06a50529aa0b554cd5bff93324bf5e6fe065a6
 
 pkgname = coursier
