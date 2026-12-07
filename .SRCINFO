@@ -1,7 +1,7 @@
 pkgbase = megadot
 	pkgdesc = MegaCrit fork of Godot Engine
 	pkgver = 4.5.1_m.14
-	pkgrel = 1
+	pkgrel = 2
 	url = https://megadot.megacrit.com/
 	arch = any
 	license = custom
@@ -24,7 +24,7 @@ pkgbase = megadot
 	depends = miniupnpc
 	depends = openxr
 	depends = pcre2
-	depends = dotnet-sdk-9.0
+	depends = dotnet-sdk
 	optdepends = pipewire-alsa: for audio support
 	optdepends = pulse-native-provider: for audio support
 	source = megadot-4.5.1_m.14.zip::https://megadot.megacrit.com/4.5.1-m.14/megadot-4.5.1-m.14-linux-x86_64-editor-csharp.zip
