@@ -1,18 +1,18 @@
 pkgbase = gcx-bin
 	pkgdesc = A CLI for managing Grafana Cloud resources, optimized for agentic usage (prebuilt binary)
-	pkgver = 1.9.1
+	pkgver = 1.10.0
 	pkgrel = 1
 	url = https://github.com/grafana/gcx
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
-	provides = gcx=1.9.1
+	provides = gcx=1.10.0
 	conflicts = gcx
 	options = !strip
 	options = !debug
-	source_x86_64 = gcx-bin-1.9.1-x86_64.tar.gz::https://github.com/grafana/gcx/releases/download/v1.9.1/gcx_1.9.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = c40c250d10df7e7955dc276d1c47f329560a68c3774aa8e2fb4ed10308b57651
-	source_aarch64 = gcx-bin-1.9.1-aarch64.tar.gz::https://github.com/grafana/gcx/releases/download/v1.9.1/gcx_1.9.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = e5e1e096e863adcbede30cea1b3fff1da170a7bb81d5b4f67a66a7bd452b8f7e
+	source_x86_64 = gcx-bin-1.10.0-x86_64.tar.gz::https://github.com/grafana/gcx/releases/download/v1.10.0/gcx_1.10.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 6d2732e6577a12b24bddb4509365dd67039a2a767e5c5e50eb4e915e4ad193da
+	source_aarch64 = gcx-bin-1.10.0-aarch64.tar.gz::https://github.com/grafana/gcx/releases/download/v1.10.0/gcx_1.10.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 7c17100897bfea9996305f71a5bcf50eace6a7b9fb3ef900b102dc4defb1e7f3
 
 pkgname = gcx-bin
