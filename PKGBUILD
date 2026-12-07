@@ -4,7 +4,7 @@ _appname=nuclear
 pkgname="${_appname}-player"
 _pkgname='Nuclear Player'
 _debname="com.${pkgname//-/}.Nuclear"
-pkgver=1.57.0
+pkgver=1.58.0
 _nodeversion=26
 pkgrel=1
 pkgdesc="Streaming music player that finds free music for you."
@@ -41,7 +41,7 @@ options=(
 	'!debug'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${_ghurl}/archive/refs/tags/player@${pkgver}.tar.gz")
-sha256sums=('937159390766a4d4c5ed34fd46ba447109517f4bfcb28ee948aa2d94b7fb162a')
+sha256sums=('c2ee8bcd7cd43c62e28974e25afc93e2dfd299b20563d05ef6f4379786d22f47')
 _ensure_local_nvm() {
 	local NVM_DIR="${srcdir}/.nvm"
 	source /usr/share/nvm/init-nvm.sh || [[ $? != 1 ]]
