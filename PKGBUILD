@@ -2,7 +2,7 @@
 # Maintainer: sivepanda
 
 pkgname='teabag-bin'
-pkgver=0.0.4
+pkgver=0.1.0
 pkgrel=1
 pkgdesc='TUI AppImage installer tool'
 url='https://github.com/sivepanda/teabag'
@@ -12,10 +12,10 @@ provides=('teabag')
 conflicts=('teabag')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/sivepanda/teabag/releases/download/v${pkgver}/teabag_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('03ed0221ddaf49a685ab080763e359c9e86db97e8d9e79f766c17fa2e892169f')
+sha256sums_aarch64=('5b98c87b05d754dd9d2c523b45e1b207a0d5c019793c037e49fcda10756b0a5b')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/sivepanda/teabag/releases/download/v${pkgver}/teabag_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('9bd9a4ccdc3f8e435558e0d01f447e9b6abe26984145b48f47ce61791513a687')
+sha256sums_x86_64=('85045f4ca26c82f71e38ce137f95ab02bbb74dd677540075b9ade8c846bea3ca')
 
 package() {
   install -Dm755 "./teabag" "${pkgdir}/usr/bin/teabag"
