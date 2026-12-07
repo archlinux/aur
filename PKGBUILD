@@ -2,7 +2,7 @@
 # contributor: Asuka Minato <asukaminato at nyan dot eu dot org>
 pkgname=nextai-translator-bin
 _pkgname=NextAI.Translator
-pkgver=0.6.74
+pkgver=0.6.80
 pkgrel=1
 pkgdesc="Browser extension and cross-platform desktop application for translation based on ChatGPT API.基于 ChatGPT API 的划词翻译浏览器插件和跨平台桌面端应用"
 arch=('x86_64')
@@ -17,9 +17,10 @@ depends=(
 	'gtk3'
 	'webkit2gtk-4.1'
 	'xdotool'
+	'openssl-3'
 )
 source=("${pkgname%-bin}-${pkgver}.deb::${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb")
-sha256sums=('0f5f1fa0024843d52a746c94115b8244c4ce1c515764e57a59eb28b5dc7922ec')
+sha256sums=('f50e9a8f284e55598b6766e3beeaa08abc1952bb61c96c2434fe6d92313e3c25')
 _install_icons() {
 	local _s="${1:-$srcdir}" _n="${pkgname%-bin}" _i _e _z
 	while IFS= read -r -d '' _i; do
