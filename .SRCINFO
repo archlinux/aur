@@ -1,6 +1,6 @@
 pkgbase = gixy-ng
 	pkgdesc = NGINX configuration static analyzer focused on security (maintained fork of yandex/gixy)
-	pkgver = 0.2.65
+	pkgver = 0.2.66
 	pkgrel = 1
 	url = https://gixy.getpagespeed.com/
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = gixy-ng
 	optdepends = python-rich: prettier terminal output
 	provides = gixy
 	conflicts = gixy
-	source = https://files.pythonhosted.org/packages/source/g/gixy_ng/gixy_ng-0.2.65.tar.gz
-	sha256sums = af9cebff40445083bac4d555a3fce3dae62bbdf148ccda6d18d8c32b223f5749
+	source = https://files.pythonhosted.org/packages/source/g/gixy_ng/gixy_ng-0.2.66.tar.gz
+	sha256sums = dc265c7967f3114882d3e4f725d81d0b86cd7ec0659b0a375061d08ae054a7ca
 
 pkgname = gixy-ng
