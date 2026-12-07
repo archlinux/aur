@@ -2,7 +2,7 @@
 
 _zig=zig
 pkgname="minizign"
-pkgver=0.1.14
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="Minisign reimplemented in Zig"
 arch=(
@@ -14,13 +14,13 @@ license=(
 )
 makedepends=(
   'git'
-  "zig>=0.17"
+  "zig>=0.17.1"
 )
 _pkgsrc="${url##*/}"
 source=(
-  "${_pkgsrc}::git+${url}.git#tag=${pkgver}?signed"
+  "${_pkgsrc}::git+${url}.git#tag=${pkgver}" #?signed"
 )
-b2sums=('651f5fdf72fa1eef26687f0576bb94f7403b6df9c54a436eadfed08343112065a44ec2199904215cd7d89c6ae2252d38405b454f16de03700d729f2fad577f27')
+b2sums=('674ddd5f486b6d9fb3e5b135f57a70b98d036c9cd92022206be5511e21ed829c1fc324a914b9247e699b72de49479c0fa3fdb6325c4eba39c479201ec643586d')
 validpgpkeys=(
   '54A2B8892CC3D6A597B92B6C210627AABA709FE1' # Frank Denis (Jedi/Sector One) <pgp@pureftpd.org>
 )
