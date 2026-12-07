@@ -1,7 +1,7 @@
 # Maintainer:  Dessa Simpson <dxs@k7dxs.net>
 # Contributor: Dessa Simpson <dxs@k7dxs.net>
 pkgname=pat-bin
-pkgver=1.0.1
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="A modern Winlink client"
 arch=('i686' 'x86_64' 'armhf' 'armv6h')
@@ -17,10 +17,10 @@ source_i686=("https://github.com/la5nta/pat/releases/download/v${pkgver}/pat_${p
 source_x86_64=("https://github.com/la5nta/pat/releases/download/v${pkgver}/pat_${pkgver}_linux_amd64.deb")
 source_armhf=("https://github.com/la5nta/pat/releases/download/v${pkgver}/pat_${pkgver}_linux_armhf.deb")
 source_armv6h=("https://github.com/la5nta/pat/releases/download/v${pkgver}/pat_${pkgver}_linux_armhf.deb")
-sha512sums_i686=('c2c76c5237ad09070d75c95a9414165c543305b524e00c655d1ecb4622ae296251e40b1a39bd7e3d16f82c8ab4cc880a6ecae641e6f410b8cf46947e01dac487')
-sha512sums_x86_64=('8904b2dbbd506fc343284c27279c3250d6759e482c50700d4abb6db8226fa6ea4461c8cee0093034d7812882853ddb4acc90695a495a12da8296a36983ca1b61')
-sha512sums_armhf=('a62bce5f818114ccc7d735facd3fbd805f9f3030cdd5498e4a7e2836c00a29f671e5ab9b413a1b0a36313d35e976929b71f19fa8b83293c40e3f941b8c0a60fe')
-sha512sums_armv6h=('a62bce5f818114ccc7d735facd3fbd805f9f3030cdd5498e4a7e2836c00a29f671e5ab9b413a1b0a36313d35e976929b71f19fa8b83293c40e3f941b8c0a60fe')
+sha512sums_i686=('75fe0192078806685f8758a2688af337508d1516e00880f7937c4a5fd4be26de19bcc6a76e3f47b815292b5a378a62d1044b82184300e46c2665ef2f6971f5c2')
+sha512sums_x86_64=('71470fb4a56ed8688fe0c59857f07a0c42033ff1c362383225b22178308153a36176e26a25b287b4b09f75d3d13d1d7fb7bd89b1e8caf31c085a0379e95321f8')
+sha512sums_armhf=('1c55c8dc1b7c2bf274f04ffa43d7a81a74dcf1394bb0936c6d165679a4806ba73195d05f54f010e4e8147233fe52618bc7fbe6d91877939bab6e6d5146bc2623')
+sha512sums_armv6h=('1c55c8dc1b7c2bf274f04ffa43d7a81a74dcf1394bb0936c6d165679a4806ba73195d05f54f010e4e8147233fe52618bc7fbe6d91877939bab6e6d5146bc2623')
 
 package() {
 	# Extract package data
