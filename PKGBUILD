@@ -2,14 +2,14 @@
 
 pkgname=sdlada
 pkgver=2.5.20
-pkgrel=1
+pkgrel=2
 pkgdesc="An Ada binding to SDL"
 
 arch=(i686 x86_64)
 url=https://github.com/Lucretia/sdlada
 license=(Zlib)
 
-depends=(gcc-ada sdl2_ttf sdl2_image)
+depends=(gcc-ada sdl2 sdl2_ttf sdl2_image)
 makedepends=(gprbuild)
 
 source=(https://github.com/ada-game-framework/sdlada/archive/refs/tags/v$pkgver.tar.gz)
