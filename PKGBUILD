@@ -9,7 +9,7 @@ pkgrel=1
 url=https://github.com/AdaCore/vss-extra
 
 arch=(i686 x86_64)
-license=(Apache)
+license=('Apache-2.0 WITH LLVM-exception')
 
 depends=(vss-text)
 makedepends=(gprbuild)
