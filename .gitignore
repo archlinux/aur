@@ -1,0 +1,12 @@
+/src/
+/pkg/
+/gamescope/
+/libdisplay-info/
+/libliftoff/
+/openvr/
+/reshade/
+/SPIRV-Headers/
+/vkroots/
+/wlroots/
+*.pkg.tar*
+*.log
