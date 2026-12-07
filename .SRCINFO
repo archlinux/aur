@@ -1,0 +1,19 @@
+pkgbase = lakeserve-bin
+	pkgdesc = Low-latency, Spark Connect compatible SQL serving over Iceberg tables
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/contrastdata/lakeserve
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	depends = gcc-libs
+	depends = glibc
+	provides = lakeserve
+	conflicts = lakeserve
+	options = !debug
+	source_x86_64 = lakeserve-bin-0.2.0-x86_64.tar.gz::https://github.com/contrastdata/lakeserve/releases/download/v0.2.0/lakeserve-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 3a6b4ee9b8398966585b959bffaefb948b961ad1b7df8b189cc2be768b530411
+	source_aarch64 = lakeserve-bin-0.2.0-aarch64.tar.gz::https://github.com/contrastdata/lakeserve/releases/download/v0.2.0/lakeserve-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 04c8f3a06794460069adeb8b89f0001211ef6744f1b9a10b27766e54ba322c3a
+
+pkgname = lakeserve-bin
