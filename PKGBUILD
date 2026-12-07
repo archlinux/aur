@@ -1,4 +1,4 @@
-# Maintainer: Coraline Shuryn <coraline.shuryn@gmail.com>
+# Maintainer: Viridian <viridivn AT proton DOT me>
 pkgname=antigravity-cli
 pkgver=1.5.25_4542227695927296
 pkgrel=1
