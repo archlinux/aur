@@ -9,7 +9,7 @@
 # 感谢 Peternal 对 SVG图标 的授权
 pkgname=bilibili-bin
 _pkgver=1.21.0
-_subver=1
+_subver=2
 pkgver="${_pkgver}_${_subver}"
 _electronversion=45
 epoch=5
@@ -37,10 +37,10 @@ source=(
 	"${pkgname%-bin}.sh"
 )
 sha256sums=('21668b8229199de1a523b82805c80d6e110a67fef5766aa7cc3c7df4416d1468'
-			'4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
-			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
-sha256sums_aarch64=('a45086c7ffc2ae35c5d65920caf59dd67e6307d0050fa4a497429728c4d21eb0')
-sha256sums_x86_64=('cb3a16e9d9d65e7251c61f59bf8e5b59ee102b296729715524cd1272fb56877c')
+            'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
+            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+sha256sums_aarch64=('24702edde9ca8e1a4b0a8b8b54c583a25e0a6af46cc4b1bc3058c612814a1355')
+sha256sums_x86_64=('d78ceafdaabf6d8ce4539daa9bcdba9e3d4e531fc02e881b4eb99a8f3a4df1f3')
 _get_app_dir() {
 	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
