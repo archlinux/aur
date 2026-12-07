@@ -1,5 +1,5 @@
 pkgname=lunahr
-pkgver=2.2.1
+pkgver=2.3
 pkgrel=1
 pkgdesc="Heart rate monitor for VRChat OSC with Polar H10 (BLE) and Pulsoid support"
 arch=('x86_64')
@@ -17,7 +17,7 @@ depends=(
 )
 
 source=(https://github.com/PetLucy/LunaHR-Linux/archive/refs/tags/v${pkgver}.tar.gz)
-sha256sums=('156bf682dda7a32d806202a02006370d8449e29159eabb9199eb82a38b5a86da')
+sha256sums=('b378d8946666a210d291b87eac7139f5e936011d0b61b6d6593ef0e7c2b2368d')
 
 package() {
   cd "$srcdir/LunaHR-Linux-${pkgver}"
