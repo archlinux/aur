@@ -2,15 +2,15 @@
 
 pkgname=libmirisdr6-git
 pkgver=r210.134a7e9
-pkgrel=1
+pkgrel=4
 pkgdesc="Support of Mirics MSi001 + MSi2500 SDR devices, including all SDRplay devices (git)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/BertoldVdb/libmirisdr-6"
 license=('GPL-2.0-or-later' 'GPL-3.0-or-later' 'MIT')
 depends=('glibc' 'gcc-libs' 'libusb' 'soapysdr')
 makedepends=('cmake' 'git')
-provides=('libmirisdr.so=5-64')
-conflicts=('libmirisdr-git' 'libmirisdr4-git' 'libmirisdr4-v1' 'libmirisdr5-git')
+provides=('libmirisdr6' 'libmirisdr.so=5-64')
+conflicts=('libmirisdr6' 'libmirisdr' 'libmirisdr4' 'libmirisdr5' 'libmirisdr-git' 'libmirisdr4-git' 'libmirisdr4-v1' 'libmirisdr5-git')
 source=("git+https://github.com/BertoldVdb/libmirisdr-6.git")
 md5sums=('SKIP')
 
