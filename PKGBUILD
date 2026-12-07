@@ -1,7 +1,7 @@
 # Maintainer: Cedric Roijakkers <cedric.roijakkers01 at vodafoneziggo dot com>
 
 pkgname=freerdp-aad-helper
-pkgver='3.34.1'
+pkgver='3.34.2'
 pkgrel='1'
 pkgdesc='AAD (Entra ID) browser auth helpers for FreeRDP (webview and xdg-open), for Azure Virtual Desktop'
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('freerdp' 'webkit2gtk-4.1' 'python' 'xdg-utils')
 makedepends=('cmake' 'ninja' 'git' 'openssl')
 source=("git+https://github.com/FreeRDP/FreeRDP#tag=${pkgver}"
         "git+https://github.com/akallabeth/webview#commit=2a0a1303c5e8c9c5b73fa9e461739042ebdabe6f")
-sha512sums=('d95db48b5173b7da58f8b107feaec73810f6fae4e5050d60d7adcffce20fd33a215cae8ba609643f77bebd2d74da934051f7ba8d869761090465de2fa511672e'
+sha512sums=('948c22eadef9e30e4acfedc1d4ab6f49619e3276f542f6ca9e27dbe8674c65db01dfbda9137999ffde9ea11be71e7f8494c90d1a4dd82d01146bd0dfacf9ec09'
             'f5b3fce27cdf53207613470ddb8d21931ddb0fa90d4db6170fe36c30fc408996f7451595ab56a7105c86bcbb208a27a7a710d1a4a0a445d2958ba107083d25c4')
 
 prepare() {
