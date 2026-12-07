@@ -1,7 +1,7 @@
 # Maintainer: sukanka <su975853527@gmail.com>
 
 _pkgname=CVXR
-_pkgver=1.9.3
+_pkgver=1.9.4
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -31,8 +31,8 @@ optdepends=(
   r-testthat
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('d794b01fc66baf6f199ebdf539138a83')
-b2sums=('8fa02743ba90604165be9a00a267e6427164bcf7d4ea8f343f5401ef147303941ae09cc073e4dc2daf7f4a74790369c1fcc90d3d37632c22a5584b23f8b8da69')
+md5sums=('287161ab9da8a5f9dead00b7fa3145ea')
+b2sums=('c68f0f553ee5b5d0c75c66da1e045d264c4d2668b081bddf567ed90cf78e094982922a958d44256e3b4adf9563b41f1f3d3e28a9c3c09c087c1c885de08c0462')
 
 build() {
   mkdir build
