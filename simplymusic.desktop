@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=SimplyMusic
+Comment=FOSS YouTube Music client (SimplyMusic fork)
+Exec=simplymusic %u
+Icon=simplymusic
+Terminal=false
+Categories=Audio;AudioVideo;
+StartupWMClass=SimpMusic
+MimeType=x-scheme-handler/simpmusic;x-scheme-handler/wordbyword;
