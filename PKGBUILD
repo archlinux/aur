@@ -1,7 +1,7 @@
 # Maintainer: Luis Martinez <luis dot martinez at disroot dot org>
 
 pkgname=neovim-indent-blankline
-pkgver=3.11.0
+pkgver=3.11.1
 pkgrel=1
 pkgdesc="Indent guides for Neovim"
 arch=('any')
@@ -10,7 +10,7 @@ license=('MIT')
 groups=('neovim-plugins')
 install=indent-blankline.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('808ef1581d15611797fc9205aebe501e88868bcc34f7d3989a432268219b384b')
+sha256sums=('2f2759b39c15a626a7f707d58331eedfe98a99cf9dc0a96d43efdd69fb24a612')
 
 package() {
     depends=('neovim')

@@ -1,14 +1,14 @@
 pkgbase = neovim-indent-blankline
 	pkgdesc = Indent guides for Neovim
-	pkgver = 3.11.0
+	pkgver = 3.11.1
 	pkgrel = 1
 	url = https://github.com/lukas-reineke/indent-blankline.nvim
 	install = indent-blankline.install
 	arch = any
 	groups = neovim-plugins
 	license = MIT
-	source = neovim-indent-blankline-3.11.0.tar.gz::https://github.com/lukas-reineke/indent-blankline.nvim/archive/v3.11.0.tar.gz
-	sha256sums = 808ef1581d15611797fc9205aebe501e88868bcc34f7d3989a432268219b384b
+	source = neovim-indent-blankline-3.11.1.tar.gz::https://github.com/lukas-reineke/indent-blankline.nvim/archive/v3.11.1.tar.gz
+	sha256sums = 2f2759b39c15a626a7f707d58331eedfe98a99cf9dc0a96d43efdd69fb24a612
 
 pkgname = neovim-indent-blankline
 	depends = neovim
