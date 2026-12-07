@@ -2,7 +2,7 @@
 # Contributor: Josep Bigorra <jjbigorra@gmail.com>
 
 pkgname=maak
-pkgver=1.6.6
+pkgver=1.6.8
 pkgrel=1
 pkgdesc="Command runner à la Make using Guile Scheme"
 
@@ -27,7 +27,7 @@ makedepends=(
 # `maak sync-version' writes $pkgver, and the checksum is updated afterwards
 # from the published archive, which is the one thing no release task can know.
 source=("$pkgname-$pkgver.tar.gz::https://github.com/jjba23/maak/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('58e9b1f595a815347edbc31d18cd7b5593fe3fec60bf34f94e2b1ab340b743fc')
+sha256sums=('78698040df0146bca09d3085c95e95c027919e8b6840940d835ea4fd4f02d433')
 
 # Guile looks for byte-compiled modules under the site-ccache directory, which
 # differs between distributions (and between a Guile installed system-wide and

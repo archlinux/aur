@@ -1,6 +1,6 @@
 pkgbase = maak
 	pkgdesc = Command runner à la Make using Guile Scheme
-	pkgver = 1.6.6
+	pkgver = 1.6.8
 	pkgrel = 1
 	url = https://github.com/jjba23/maak
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = maak
 	depends = coreutils
 	depends = guile
 	depends = util-linux
-	source = maak-1.6.6.tar.gz::https://github.com/jjba23/maak/archive/refs/tags/v1.6.6.tar.gz
-	sha256sums = 58e9b1f595a815347edbc31d18cd7b5593fe3fec60bf34f94e2b1ab340b743fc
+	source = maak-1.6.8.tar.gz::https://github.com/jjba23/maak/archive/refs/tags/v1.6.8.tar.gz
+	sha256sums = 78698040df0146bca09d3085c95e95c027919e8b6840940d835ea4fd4f02d433
 
 pkgname = maak
