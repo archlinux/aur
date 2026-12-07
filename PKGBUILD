@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=dezoomify-bin
-pkgver=26.12.5
+pkgver=26.12.6
 pkgrel=1
 pkgdesc="Download full-resolution images from zoomable image viewers"
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/dezoomify-cli-v${pkgver}-linux-x86_64.tar.gz")
-sha256sums_x86_64=('16fd92152546939a75a863c04513e56928f406b6e50661a9ac8bfe2d77bd8cdd')
+sha256sums_x86_64=('4ef818398337ca1a7de1fec6bdf0dac6b3cec0633a1dbffd0f41c5352b7183c7')
 
 package() {
   install -Dm755 "dezoomify-cli" "${pkgdir}/usr/bin/dezoomify-cli"
