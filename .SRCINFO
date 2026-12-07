@@ -1,7 +1,7 @@
 pkgbase = gemini-desktop-linux-bin
 	pkgdesc = Unofficial Linux port of the official Google Gemini desktop app (prebuilt binary)
 	pkgver = 1.25.5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/xxnuo/gemini-desktop-linux
 	arch = x86_64
 	license = LicenseRef-proprietary
@@ -23,10 +23,10 @@ pkgbase = gemini-desktop-linux-bin
 	conflicts = gemini-desktop-linux
 	conflicts = gemini-desktop
 	conflicts = gemini-desktop-bin
-	noextract = gemini-desktop-linux-1.25.5-1-x86_64.pkg.tar.zst
+	noextract = gemini-desktop-linux-1.25.5-2-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = gemini-desktop-linux-1.25.5-1-x86_64.pkg.tar.zst::https://github.com/xxnuo/gemini-desktop-linux/releases/download/v1.25.5-1/gemini-desktop-linux-1.25.5-1-x86_64.pkg.tar.zst
-	sha256sums = 16a7cec83761846f71b3cac083159d264c20dfd1859b98553b323ef0048b4995
+	source = gemini-desktop-linux-1.25.5-2-x86_64.pkg.tar.zst::https://github.com/xxnuo/gemini-desktop-linux/releases/download/v1.25.5-2/gemini-desktop-linux-1.25.5-2-x86_64.pkg.tar.zst
+	sha256sums = bbc305acf5c0b236cc2e78813697b3d164e0b984fcde2a36258d22f7c9c27bfa
 
 pkgname = gemini-desktop-linux-bin
