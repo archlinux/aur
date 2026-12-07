@@ -1,6 +1,6 @@
 pkgbase = linux-xanmod-lts
 	pkgdesc = Linux Xanmod - Long Term Support [LTS]
-	pkgver = 6.18.66
+	pkgver = 6.18.67
 	pkgrel = 1
 	url = http://www.xanmod.org/
 	arch = x86_64
@@ -25,13 +25,13 @@ pkgbase = linux-xanmod-lts
 	options = !strip
 	source = https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.tar.xz
 	source = https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.tar.sign
-	source = https://downloads.sourceforge.net/project/xanmod/releases/lts/6.18.66-xanmod1/patch-6.18.66-xanmod1.xz
+	source = https://downloads.sourceforge.net/project/xanmod/releases/lts/6.18.67-xanmod1/patch-6.18.67-xanmod1.xz
 	source = choose-gcc-optimization.sh
 	validpgpkeys = ABAF11C65A2970B130ABE3C479BE3E4300411886
 	validpgpkeys = 647F28654894E3BD457199BE38DBBDC86092693E
 	sha256sums = 9106a4605da9e31ff17659d958782b815f9591ab308d03b0ee21aad6c7dced4b
 	sha256sums = SKIP
-	sha256sums = 6e242a7fd7aedfbf0d50fb12bd8a84f4163dd19163df63954eb634cb8facd417
+	sha256sums = 68731e29e719abcaea6c7506d4a665b3ab9e7e7a5b3a2bae2689fc6a032c4cd6
 	sha256sums = f4acc1760990c54348a029315d1505ccb7c7270cd70a9aeb728bffcced51e767
 
 pkgname = linux-xanmod-lts
