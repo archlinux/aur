@@ -1,6 +1,6 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=znote-bin
-pkgver=4.11.0
+pkgver=4.11.1
 _electronversion=36
 pkgrel=1
 pkgdesc="Write a note. Press play. The AI reads your files, runs your code, and writes the result inline.Plain .md files on your disk — yours forever."
@@ -14,7 +14,7 @@ license=('LicenseRef-custom')
 provides=("${pkgname%-bin}=${pkgver}")
 conflicts=("${pkgname%-bin}")
 depends=(
-	"electron${_electronversion}"
+	"electron${_electronversion}-bin"
 )
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.AppImage::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}-${pkgver}-arm64.AppImage")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.AppImage::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}-${pkgver}.AppImage")
@@ -26,8 +26,8 @@ source=(
 sha256sums=('65dff9c234613d5ca892f8a52b54de23fcf3b9f996d51651bc611aca239ef606'
             '4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
-sha256sums_aarch64=('b69185c840fc2e12573314afb05b252b52a8a5093032f770aea7eab78867a39e')
-sha256sums_x86_64=('e8aadeddf552b46424d6f885ea4866db53fd8a11d55a52d9cb6219b3c1e2988a')
+sha256sums_aarch64=('e1ccca8ac74d96652f977f0070c592e10d5d432509851336e071e273645fefe8')
+sha256sums_x86_64=('82526383115252816d29651c1f86f91f1ab7bb1de4ec75d931c1ff56a0980143')
 _get_app_dir() {
 	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
