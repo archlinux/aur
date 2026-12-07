@@ -1,8 +1,8 @@
 pkgname=qtjambi
 pkgver=6.12.1
-pkgrel=1
+pkgrel=2
 qtver=6.12.1
-qtjambiver=6.12.0
+qtjambiver=6.12.1
 pkgdesc="QtJambi is Qt bindings for the Java programming language originally developed by Trolltech"
 arch=(x86_64)
 url="https://github.com/OmixVisualization/qtjambi"
@@ -66,18 +66,17 @@ sha256sums=(SKIP)
 
 prepare() {
   cd "${srcdir}/${pkgname}-${qtjambiver}"
-  patch -p1 < ../../build_release_only.patch
-  patch -p1 < ../../warn_off.patch
-  patch -p1 < ../../rm_warn_dollar.patch
-  patch -p1 < ../../qt6_12_1.patch
+  #patch -p1 < ../../xxx.patch
 }
 
 build() {
   cd "${srcdir}/${pkgname}-${qtjambiver}"
   export JAVA_HOME=/usr/lib/jvm/java-27-openjdk
   export JAVA_HOME_TARGET=$JAVA_HOME
-  ant generator.make
-  ant generator.run
+  export CMAKE_BUILD_PARALLEL_LEVEL=4
+  export CXXFLAGS=-std=gnu++17 # qtjambi issue 247
+  sudo ln -sf /usr/lib/qt6/mkspecs /usr/mkspecs # qtjambi issue 247
+  ant generate.all
   #patch -p1 < ../../xxx.patch
   ant compile
 }
