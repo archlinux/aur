@@ -1,6 +1,6 @@
 pkgbase = kimchi-bin
 	pkgdesc = Terminal coding agent powered by Kimchi's multi-model orchestration
-	pkgver = 1.47.1
+	pkgver = 1.48.0
 	pkgrel = 1
 	url = https://github.com/getkimchi/kimchi
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = kimchi-bin
 	provides = kimchi
 	conflicts = kimchi
 	options = !debug
-	source = kimchi-bin-1.47.1-LICENSE::https://raw.githubusercontent.com/getkimchi/kimchi/v1.47.1/LICENSE
+	source = kimchi-bin-1.48.0-LICENSE::https://raw.githubusercontent.com/getkimchi/kimchi/v1.48.0/LICENSE
 	sha256sums = f1d4bccc8cbd1beb2adee81b287ea2631c368c6c930e080b113fcd22638ca700
-	source_x86_64 = kimchi-bin-1.47.1-x86_64.tar.gz::https://github.com/getkimchi/kimchi/releases/download/v1.47.1/kimchi_linux_amd64.tar.gz
-	sha256sums_x86_64 = f01af28be10f404de225691044c0948e9473bd65c0b9a27ea0bc1165b05c6f11
-	source_aarch64 = kimchi-bin-1.47.1-aarch64.tar.gz::https://github.com/getkimchi/kimchi/releases/download/v1.47.1/kimchi_linux_arm64.tar.gz
-	sha256sums_aarch64 = 0a1cdf5f853a57efae6591a0cc0c227cb032f0bb5fe42e733d6490eec2847fc5
+	source_x86_64 = kimchi-bin-1.48.0-x86_64.tar.gz::https://github.com/getkimchi/kimchi/releases/download/v1.48.0/kimchi_linux_amd64.tar.gz
+	sha256sums_x86_64 = ed672d0c0e162b2782453a225a68fcbafd9d92773a554c437d0703d2da052564
+	source_aarch64 = kimchi-bin-1.48.0-aarch64.tar.gz::https://github.com/getkimchi/kimchi/releases/download/v1.48.0/kimchi_linux_arm64.tar.gz
+	sha256sums_aarch64 = 86063055e10aef6eaa787adede77a578404ecc7c5134a6656d512cf36fcd8cc8
 
 pkgname = kimchi-bin
