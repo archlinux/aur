@@ -33,7 +33,7 @@ pkgbase = datasette
 	depends = python-flexcache
 	depends = python-markupsafe
 	depends = python-typing_extensions
-	conflicts = datasette
+	conflicts = datasette-git
 	source = datasette-0.65.6.tar.gz::https://github.com/simonw/datasette/archive/refs/tags/0.65.6.tar.gz
 	sha256sums = eaf4f0be261f9221dfb6b54249d98b7463e0fe74ebd691becfe65d5105e24d68
 

@@ -42,7 +42,7 @@ depends=(
     python-typing_extensions
 )
 makedepends=(python-build python-installer python-wheel)
-conflicts=("datasette")
+conflicts=("${_name}-git")
 
 source=("${_name}-$pkgver.tar.gz::https://github.com/simonw/${_name}/archive/refs/tags/${pkgver}.tar.gz")
 sha256sums=('eaf4f0be261f9221dfb6b54249d98b7463e0fe74ebd691becfe65d5105e24d68')
