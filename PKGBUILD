@@ -2,13 +2,13 @@
 pkgname=rewise
 pkgver=0.4.0
 _pkgver="${pkgver}-2"
-pkgrel=1
+pkgrel=2
 pkgdesc="Extract files from Wise installers without executing them."
 arch=('x86_64')
 url="https://codeberg.org/CYBERDEV/REWise"
-license=('GPL3')
+license=('GPL-3.0-or-later')
 depends=('libbsd' 'zlib')
-makedepends=('autoconf' 'automake' 'libbsd' 'zlib')
+makedepends=('autoconf-archive')
 source=(
 	"${pkgname}-${_pkgver}.tar.gz::${url}/archive/v${_pkgver}.tar.gz"
 )
