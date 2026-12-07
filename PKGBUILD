@@ -3,7 +3,7 @@
 pkgname=ada-web-server
 epoch=1
 pkgver=25.2.0
-pkgrel=3
+pkgrel=4
 pkgdesc='A complete embeddable web application framework for Ada.'
 
 arch=(x86_64 aarch64)
@@ -75,6 +75,10 @@ package()
    make -j1 DESTDIR=$pkgdir install
 
    rm $pkgdir/usr/bin/{templates2ada,templatespp}
+
+   # Remove the build directory from the installed project's linker options. The libraries are found in /usr/lib.
+   #
+   sed -i "s|\"-L$srcdir/[^\"]*\", ||g" "$pkgdir/usr/share/gpr/aws.gpr"
 
    # Install the license.
    #
