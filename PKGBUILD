@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=viff-bin
 _pkgname=Viff
-pkgver=0.4.11
+pkgver=0.4.12
 pkgrel=1
 pkgdesc="A lightweight, native Git client, with a read-only project browser, an English/Chinese interface, and optional AI-written commit messages."
 arch=('x86_64')
@@ -14,7 +14,7 @@ depends=(
 	'hicolor-icon-theme'
 )
 source=("${pkgname%-bin}-${pkgver}.deb::${url}/releases/download/v${pkgver}/${pkgname%-bin}-v${pkgver}-linux-amd64.deb")
-sha256sums=('2252da820f3b26639f7128fd41fb20aaf1af5e2e064e18cc6752e76136ee86d5')
+sha256sums=('8a0cfc106ca776cda3bba7f3310f2edc02d0048d4556ddbe800b23779c8347ae')
 _install_icons() {
 	local _s="${1:-$srcdir}" _n="${pkgname%-bin}" _i _e _z
 	while IFS= read -r -d '' _i; do
