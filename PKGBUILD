@@ -1,7 +1,7 @@
 # Maintainer: Snowy Fluffy <snowy.lnnk@gmail.com>
 pkgname=openmouse-desktop-bin
 _pkgname=openmouse-desktop
-pkgver=1.4.0
+pkgver=1.5.0
 pkgrel=1
 pkgdesc='Native desktop app for configuring gaming mice and keyboards (GPUI/Rust, prebuilt)'
 arch=('x86_64')
@@ -29,7 +29,7 @@ source=("$_pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/$_pkgn
         "LICENSE-$pkgver::https://raw.githubusercontent.com/OpenMouse-Project/Desktop/v$pkgver/LICENSE"
         "install-linux-$pkgver.sh::https://raw.githubusercontent.com/OpenMouse-Project/Desktop/v$pkgver/install-linux.sh")
 noextract=("$_pkgname-$pkgver-x86_64.tar.gz")
-sha256sums=('d073965036ef3bf68524f672a8df700b21e4e736351c028e455cc85a5b8ff4b3'
+sha256sums=('81385e221c5ecc85c150dbe3cfae5f1943a1816fdf71f33467203ed03c8ab256'
             '429cc8696668f427bbce064e7527bc1ed0f74ad0e99f44419af22836993d73b3'
             '0a73a7d1f0405d8543d01a885270b78bce9a6072505d1bc98afb631a70d630ab')
 
