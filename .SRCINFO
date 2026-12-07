@@ -1,0 +1,17 @@
+pkgbase = uspto-cli-bin
+	pkgdesc = Command-line client for the USPTO Open Data Portal API
+	pkgver = 0.5.1
+	pkgrel = 1
+	url = https://github.com/smcronin/uspto-cli
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = uspto-cli
+	conflicts = uspto-cli
+	options = !debug
+	source_x86_64 = uspto-cli-bin-0.5.1-x86_64.tar.gz::https://github.com/smcronin/uspto-cli/releases/download/v0.5.1/uspto_0.5.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = 45fcdf45f3d052485ee459d2da65cce33ec8f4b6b1a940336cd0b224cf10efe0
+	source_aarch64 = uspto-cli-bin-0.5.1-aarch64.tar.gz::https://github.com/smcronin/uspto-cli/releases/download/v0.5.1/uspto_0.5.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = 2f081a34694107cf82b3d29634ad2e5d76bd0220545618421e70862a6f03ff9b
+
+pkgname = uspto-cli-bin
