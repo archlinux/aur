@@ -11,7 +11,7 @@ epoch=1
 
 arch=(x86_64 aarch64)
 url='https://github.com/AdaCore/gps'
-license=(GPL-3.0-only)
+license=(GPL-3.0-or-later)
 
 conflicts=(gnatstudio-appimage gnatstudio-bin)
 
@@ -29,6 +29,7 @@ depends=(clang
          python-sphinx_rtd_theme)
 
 makedepends=(gprbuild
+             python-setuptools   # Provides 'distutils', which 'configure' needs.
              texlive-meta
              graphviz)
 
@@ -43,6 +44,9 @@ sha256sums=(78a6c118eae0ed69d66ece947dfe27ac771bc4c22e0eefa88c636801fe6da692
             f29080c1d283929cedaa630df27d1688b2099ab5f82601fbf98028a528e935ae
             e21894fc1a0fbc90c25b0c524969703d685f283adc09225744d9013de3b00533
             9d454434aecbc6bb6ce70985feabb97417291c831ae0ac4deec69a5b79fe722f)
+
+
+options=(!strip)
 
 
 prepare()
@@ -99,8 +103,6 @@ EOF
 
 package()
 {
-#   options=(!strip)
-
    cd $srcdir/gnatstudio-2026.2-20260409-1617D-src
 
    OS=unix make DESTDIR=$pkgdir         install
