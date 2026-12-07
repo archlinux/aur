@@ -1,14 +1,18 @@
 pkgbase = epson-inkjet-printer-202101w
 	pkgdesc = Epson inkjet printer driver (L1210, L1250, L3200, L3210)
-	pkgver = 1.0.2
-	pkgrel = 2
-	url = https://download.ebz.epson.net/dsc/search/01/search/?OSC=LX
+	pkgver = 1.0.3
+	pkgrel = 1
+	url = https://download.ebz.epson.net/man/linux/escp.html
 	arch = x86_64
 	license = custom:Epson End User Software License Agreement
+	makedepends = curl
 	depends = epson-inkjet-printer-filter
-	depends = gcc-libs
 	depends = glibc
-	source = https://download3.ebz.epson.net/dsc/f/03/00/15/15/02/f5cba2761f2f501363cdbf7e1b9b9879b0715aa5/epson-inkjet-printer-202101w-1.0.2-1.src.rpm
-	sha256sums = 9f415fdb07e13ebb98873007d06ae1a58a6475d890deb918ba4bd9c9182b9f9e
+	depends = libgcc
+	depends = libstdc++
+	provides = libEpson_202101w.so
+	provides = libEpson_202101w.MT.so
+	source = https://download-center.epson.com/f/module/54142a20-70bd-4f75-b146-a3a3a0bc9eee/epson-inkjet-printer-202101w-1.0.3-1.src.rpm
+	sha256sums = f34c1864a65cb638fbe591b86babb05640f5d0bf7b18e674332135d386934de1
 
 pkgname = epson-inkjet-printer-202101w
