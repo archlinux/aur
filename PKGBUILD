@@ -5,8 +5,8 @@
 
 _pkgname="velox"
 pkgname="$_pkgname-git"
-pkgver=0.0.3.r255.gfcc0412
-pkgrel=1
+pkgver=0.0.3.r257.g40b3f9c
+pkgrel=2
 pkgdesc="Simple xcb window manager inspired by awesome, xmonad, and dwm"
 url="https://github.com/michaelforney/velox"
 license=('MIT')
@@ -21,7 +21,7 @@ depends=(
 )
 makedepends=('git')
 
-provides=("$_pkgname")
+provides=("$_pkgname" 'wayland-compositor')
 conflicts=("$_pkgname")
 
 _pkgsrc="$_pkgname"
@@ -39,7 +39,7 @@ pkgver() {
 
 prepare() {
   cd "$_pkgsrc"
-  tee config.mk <<EOF
+  tee config.mk << EOF
 PREFIX = /usr
 LIBEXECDIR = /usr/lib
 V = 1
