@@ -1,7 +1,7 @@
 # Maintainer: AUR maintainer
 # Stoat's official Solid.js web client (static site; no Node.js runtime required).
 pkgname=stoat-for-web
-pkgver=0.18.2
+pkgver=0.18.3
 pkgrel=1
 pkgdesc='Official Stoat web client for self-hosted instances (static assets)'
 arch=('any')
@@ -14,13 +14,11 @@ optdepends=('nginx: serve the generated web assets with Nginx')
 backup=('etc/webapps/stoat-web/config')
 
 # Main repo tracks the release tag. Submodules must match gitlinks in that tag.
-_sdk_commit='869f60b5e3daf484e7bd4266f401f63bb761c54d'
 _livekit_commit='a67176da7f0580ea9fdad22e58a963668f047fca'
 
 source=(
   "for-web::git+https://github.com/stoatchat/for-web.git#tag=stoat-for-web-v${pkgver}"
-  "stoat-js::git+https://github.com/stoatchat/javascript-client-sdk.git#commit=${_sdk_commit}"
-  "solid-livekit-components::git+https://github.com/stoatchat/javascript-solid-livekit-components.git#commit=${_livekit_commit}"
+  "solid-livekit-components::git+https://github.com/revoltchat/solid-livekit-components.git#commit=${_livekit_commit}"
   'stoat-for-web.conf'
   'stoat-for-web-render'
   '90-stoat-for-web.hook'
@@ -28,7 +26,6 @@ source=(
   'README.arch.md'
 )
 sha256sums=(
-  'SKIP'
   'SKIP'
   'SKIP'
   '9417cf0e9aef2833fd92686315dd324c51e3adcd2bce3244eb2679c1719f82bf'
@@ -43,13 +40,10 @@ prepare() {
 
   # Never fetch submodules implicitly: all public submodules have pinned VCS sources.
   local actual
-  actual="$(git ls-tree HEAD packages/stoat.js | awk '{print $3}')"
-  [[ "$actual" == "$_sdk_commit" ]] || { echo 'stoat.js gitlink mismatch' >&2; return 1; }
   actual="$(git ls-tree HEAD packages/solid-livekit-components | awk '{print $3}')"
   [[ "$actual" == "$_livekit_commit" ]] || { echo 'livekit gitlink mismatch' >&2; return 1; }
 
-  rm -rf packages/stoat.js packages/solid-livekit-components
-  cp -a "$srcdir/stoat-js" packages/stoat.js
+  rm -rf packages/solid-livekit-components
   cp -a "$srcdir/solid-livekit-components" packages/solid-livekit-components
 
   # The private brand/assets git submodule is deliberately not fetched.
@@ -65,7 +59,6 @@ build() {
   export COREPACK_HOME="$srcdir/.corepack"
   export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 
-  corepack pnpm --filter stoat.js build
   corepack pnpm --filter solid-livekit-components build
   corepack pnpm --filter client exec lingui compile --typescript
   corepack pnpm --filter client exec node scripts/copyAssets.mjs
