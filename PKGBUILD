@@ -8,6 +8,8 @@ pkgdesc="The next-generation successor of pmrp, allows for playing various inter
 arch=('any')
 url="https://github.com/hakerdefo/${_name}"
 license=('MIT')
+provides=("${_name}")
+conflicts=("${_name}")
 depends=('bash' 'curl' 'jq' 'mpv' 'fzf' 'util-linux')
 makedepends=('git')
 

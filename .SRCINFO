@@ -12,6 +12,8 @@ pkgbase = pmrp-ng-git
 	depends = mpv
 	depends = fzf
 	depends = util-linux
+	provides = pmrp-ng
+	conflicts = pmrp-ng
 	source = pmrp-ng-git::git+https://github.com/hakerdefo/pmrp-ng.git
 	sha256sums = SKIP
 
