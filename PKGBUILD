@@ -11,6 +11,11 @@
 # completion symlink only when it exists. So the package ships whatever was built
 # and needs no edit to flip tiny on or off.
 #
+# Unlike the release packages, this one also ships `jennifer-tiny-dev`
+# (`make build-tinygo-dev`): `jennifer-tiny` with the developer subcommands
+# (profile, test, fmt, lint, ...), for profiling and testing on the TinyGo
+# runtime. It follows `jennifer-tiny`: skipped when TinyGo can't build it.
+#
 # Arch ships Go 1.27, which needs TinyGo >= 0.43.0: older releases either reject
 # Go 1.27 or (0.42) fail the `-scheduler=tasks` link with a duplicate
 # `tinygo_task_exit` symbol (https://github.com/tinygo-org/tinygo/issues/5652).
@@ -21,7 +26,7 @@
 
 pkgname=jennifer-git
 _realname=jennifer
-pkgver=0.28.0.r91.g5c5112b
+pkgver=0.29.0.r1.g0254c7d
 pkgrel=1
 pkgdesc='Jennifer programming language interpreter (built from source)'
 arch=('x86_64' 'aarch64')
@@ -63,8 +68,11 @@ build() {
     # `make build` builds the standard-Go `jennifer` and, when the toolchain can,
     # the TinyGo `jennifer-tiny`; it skips the tiny half gracefully otherwise (see
     # the header note), so this never fails for lack of a working
-    # TinyGo. package() installs whichever binaries were produced.
-    make build GOBUILDFLAGS=-trimpath
+    # TinyGo. package() installs whichever binaries were produced. PREFIX is
+    # explicit (an inherited PREFIX in the environment would change the built-in
+    # module path); /usr is where package() installs.
+    make build GOBUILDFLAGS=-trimpath PREFIX=/usr
+    make build-tinygo-dev PREFIX=/usr
 }
 
 check() {
@@ -80,6 +88,9 @@ package() {
     install -Dm755 jennifer      "$pkgdir/usr/bin/jennifer"
     if [[ -f jennifer-tiny ]]; then
         install -Dm755 jennifer-tiny "$pkgdir/usr/bin/jennifer-tiny"
+    fi
+    if [[ -f jennifer-tiny-dev ]]; then
+        install -Dm755 jennifer-tiny-dev "$pkgdir/usr/bin/jennifer-tiny-dev"
     fi
 
     # Man pages, gzipped. The jennifer-tiny.1 page ships only when its binary did.
@@ -99,6 +110,9 @@ package() {
         "$pkgdir/usr/share/bash-completion/completions/jennifer"
     if [[ -f jennifer-tiny ]]; then
         ln -sf jennifer "$pkgdir/usr/share/bash-completion/completions/jennifer-tiny"
+    fi
+    if [[ -f jennifer-tiny-dev ]]; then
+        ln -sf jennifer "$pkgdir/usr/share/bash-completion/completions/jennifer-tiny-dev"
     fi
 
     # Vim / Neovim syntax highlighting, so `.j` files highlight with no user
