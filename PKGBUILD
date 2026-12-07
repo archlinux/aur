@@ -9,7 +9,7 @@ epoch=1
 url='https://github.com/AdaCore/spawn'
 
 arch=(i686 x86_64 aarch64)
-license=(Apache)
+license=('Apache-2.0 WITH LLVM-exception')
 
 depends=(gtkada)
 makedepends=(gprbuild)
