@@ -7,8 +7,9 @@
   url='https://github.com/Bitpainter75/FerrumPix'
   license=('GPL-3.0-only')
   depends=('glibc' 'zlib' 'fontconfig' 'freetype2' 'libx11' 'libxcb' 'libxkbcommon' 'libice' 'libsm'
-           'mpv' 'libraw')
+           'mpv')
   optdepends=('libheif: read HEIC and HEIF files (not bundled because of HEVC patents)'
+              'libraw: fallback if the bundled LibRaw cannot be loaded'
               'libjxl: read and write JPEG XL files'
               'dnglab: convert RAW files to DNG')
   provides=('ferrumpix')
