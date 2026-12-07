@@ -1,7 +1,7 @@
 # Maintainer: Damjan Georgievski <gdamjan@gmail.com>
 pkgname=ferriskey
 # renovate: datasource=github-tags depName=ferriskey/ferriskey
-pkgver=0.10.3
+pkgver=0.11.0
 pkgrel=1
 pkgdesc="open-source IAM solution designed for modern cloud-native environments, high-performance and written in Rust"
 arch=("x86_64")
@@ -42,4 +42,4 @@ package() {
   cp -r $pkgname-$pkgver/front/dist/. "$pkgdir"/usr/share/webapps/$pkgname
 }
 
-sha256sums=('dd04dc4d331940c214012600fa4ceeddcc171b110b11ad15b73a60adc974a116')
+sha256sums=('8d8f6393496d74849ba41b40dad9b6ac73b05f483567ae0f815145b3c2548314')
