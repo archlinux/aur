@@ -1,7 +1,7 @@
 pkgbase = cosmic-ext-mail
 	pkgdesc = Mail client for the COSMIC desktop
 	pkgver = 0.2.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/cosmic-ext-orbit/cosmic-ext-mail
 	arch = x86_64
 	arch = aarch64
