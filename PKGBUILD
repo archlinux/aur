@@ -1,6 +1,6 @@
 # Maintainer: Rikka <ayasa0520@gmail.com>
 pkgname=waydroid-helper
-pkgver=0.3.0
+pkgver=0.3.2
 pkgrel=1
 pkgdesc="GUI for Waydroid configuration, extensions, embedded windows and gamepad mapping"
 arch=('x86_64' 'aarch64')
@@ -8,7 +8,7 @@ _upstream=https://github.com/waydroid-helper
 url="$_upstream/$pkgname"
 license=('GPL-3.0-or-later' 'LGPL-2.1-only' 'LGPL-2.1-or-later' 'Apache-2.0' 'Zlib' 'LicenseRef-Valve-Controller-Artwork')
 depends=(
-  'android-tools' 'fakeroot' 'waydroid'
+  'android-tools' 'fakeroot' 'polkit' 'unzip' 'waydroid'
   'python' 'python-aiofiles' 'python-cairo' 'python-dbus' 'python-gobject>=3.50.0'
   'python-httpx' 'python-pywayland' 'python-yaml'
   'gtk4>=1:4.24' 'libadwaita' 'librsvg' 'libshumate' 'vte4'
@@ -30,7 +30,7 @@ source=(
   "libmanette-$_libmanette.tar.gz::$_upstream/libmanette/archive/$_libmanette.tar.gz"
 )
 sha256sums=(
-  '467c2cc5534e14bba54fe24603b75dbc29f913f11748fe6cae0e2893df7c3024'
+  '387dde2f149a3bc81315cded691a9341f13c35f67fce293002334d3413972b3f'
   '765e76a1168ebbb5d34604c7abdcd8a845058d485cad3a8dda88f2f1e56ac328'
   '909afc1a9d6a7ebfda13fd9ded30ddaebdd494433859ac1e6504b42433294384'
 )
