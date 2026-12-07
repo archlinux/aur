@@ -797,10 +797,25 @@ class ShareHarvester:
         tokens = [str(e.get("share_fid_token") or "") for e in entries]
         saved_top: List[str] = []
         all_ok = True
-        for start in range(0, len(fids), self.save_batch_size):
-            batch_fids = fids[start:start + self.save_batch_size]
-            batch_tokens = tokens[start:start + self.save_batch_size]
-            batch_entries = list(entries[start:start + self.save_batch_size])
+        # 按“文件数”和“累计体积”双重切批：云盘只有 10GB，转存 oversized 批次会失败。
+        # 每批下载完立刻删除其网盘副本，避免多批叠加占满配额。
+        max_batch_bytes = 5 * 1024 ** 3
+        batches: List[List[int]] = []
+        cur: List[int] = []
+        cur_bytes = 0
+        for idx, e in enumerate(entries):
+            sz = int(e.get("size") or 0)
+            if cur and (len(cur) >= self.save_batch_size or cur_bytes + sz > max_batch_bytes):
+                batches.append(cur)
+                cur, cur_bytes = [], 0
+            cur.append(idx)
+            cur_bytes += sz
+        if cur:
+            batches.append(cur)
+        for idxs in batches:
+            batch_fids = [fids[i] for i in idxs]
+            batch_tokens = [tokens[i] for i in idxs]
+            batch_entries = [entries[i] for i in idxs]
             if self.dry_run:
                 LOG.info("[dry-run] 转存 %d 项到网盘根目录：%s", len(batch_fids),
                          [e.get("file_name") for e in batch_entries])
@@ -816,6 +831,7 @@ class ShareHarvester:
             saved_top.extend(batch_saved)
             # 下载：只处理本批里的文件；文件夹递归由主循环逐文件夹转存处理。
             # save_as_top_fids 的顺序与提交的 fid_list 一一对应，因此按索引配对。
+            batch_ok = True
             for i, entry in enumerate(batch_entries):
                 # API 条目中 file=true 表示普通文件；只有文件才下载，目录由主循环递归处理。
                 if entry.get("dir") or not entry.get("file"):
@@ -824,7 +840,16 @@ class ShareHarvester:
                     LOG.info("达到 --max-files=%d，跳过其余文件", self.max_files)
                     break
                 drive_fid = batch_saved[i] if i < len(batch_saved) else ""
-                all_ok = self._download_file(entry, share_path, drive_fid=drive_fid) and all_ok
+                ok = self._download_file(entry, share_path, drive_fid=drive_fid)
+                batch_ok = batch_ok and ok
+                all_ok = all_ok and ok
+            # 本批下载完成，立刻删除本批的网盘副本，释放配额给下一批
+            if batch_saved and batch_ok and not self.keep_cloud_copy and not self.dry_run:
+                try:
+                    self.client.delete_files(batch_saved)
+                    LOG.info("  已释放本批 %d 个网盘副本", len(batch_saved))
+                except QuarkError as exc:
+                    LOG.warning("  释放本批网盘副本失败（不影响已下载文件）：%s", exc)
         return saved_top, all_ok
 
     def harvest(self, share_url: str) -> Stats:
