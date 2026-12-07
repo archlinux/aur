@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=kubernetes-mcp-server
-pkgver=0.1.3
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Model Context Protocol (MCP) server for Kubernetes and OpenShift'
 arch=('x86_64' 'aarch64' 'powerpc64le')
@@ -11,7 +11,7 @@ depends=('glibc')
 makedepends=('go')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         'demo.kubeconfig')
-sha256sums=('536d097878e8cf27e26cdca1355431b6c7e91a18b18c5dc416e205a435e14346'
+sha256sums=('13b71a7fc5fb0c7f5037b72187a19cbc83a53eb511e12ab1b4d962b48c57da36'
             '0ecdac7bcbde044afbf603e049b0493bb2eda037eed1fd3e63fc72f638bcd1b8')
 
 prepare() {
