@@ -1,0 +1,23 @@
+pkgbase = ckman-bin
+	pkgdesc = CanoKey management CLI (device config, OATH, PIV, OpenPGP, FIDO2)
+	pkgver = 0.2.3
+	pkgrel = 1
+	url = https://github.com/canokeys/canokey-manager
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	depends = pcsclite
+	depends = systemd-libs
+	depends = ccid
+	provides = ckman
+	conflicts = ckman
+	options = !strip
+	options = !debug
+	source = ckman-0.2.3-src.tar.gz::https://github.com/canokeys/canokey-manager/releases/download/v0.2.3/source.tar.gz
+	sha256sums = a8d9e0885715d80f40f177b70defb8fc5a7cedf0b69905f8e982943e887c9069
+	source_x86_64 = https://github.com/canokeys/canokey-manager/releases/download/v0.2.3/ckman-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 949b6f1d22665729261fa3873b98e36fd72bce20c55d87715491a34ce950b7fc
+	source_aarch64 = https://github.com/canokeys/canokey-manager/releases/download/v0.2.3/ckman-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = c3ace451826cb37a9cf430bf95bbd98c3acd74ea037e8d7cd37301079f1c8f43
+
+pkgname = ckman-bin
