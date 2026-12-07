@@ -1,6 +1,6 @@
 pkgbase = spotifast
 	pkgdesc = Native Spotify client
-	pkgver = 0.17.3
+	pkgver = 0.18.0
 	pkgrel = 1
 	url = https://github.com/crmne/spotifast
 	install = spotifast.install
@@ -24,7 +24,7 @@ pkgbase = spotifast
 	conflicts = spotifast-git
 	options = !debug
 	options = !lto
-	source = spotifast-0.17.3.tar.gz::https://github.com/crmne/spotifast/releases/download/v0.17.3/spotifast-v0.17.3-source.tar.gz
-	sha256sums = c92b5dc00d6b5433e1c31054c3ed8fb9913e33fc7be732e14232c27686f90378
+	source = spotifast-0.18.0.tar.gz::https://github.com/crmne/spotifast/releases/download/v0.18.0/spotifast-v0.18.0-source.tar.gz
+	sha256sums = 8343411b9b5fb1fbbecc95aeccf3ef751298dd5764dd4db8818df27bfc165c51
 
 pkgname = spotifast
