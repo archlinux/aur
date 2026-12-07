@@ -2,15 +2,16 @@
 
 pkgname=spark2014-bin
 pkgver=16.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Formally defined programming language based on Ada (Binary version)'
 
 url=https://github.com/alire-project/GNAT-FSF-builds
 arch=(x86_64)
 license=(GPL-3.0-or-later)
 
-depends=(gmp python)
+depends=(gmp zlib)
 optdepends=('java-runtime: for the Z3 and cvc5 Java bindings'
+            'python: for the Z3 Python bindings'
             'perl: for gprofng-display-html')
 provides=(spark2014)
 conflicts=(spark2014)

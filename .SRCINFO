@@ -1,13 +1,14 @@
 pkgbase = spark2014-bin
 	pkgdesc = Formally defined programming language based on Ada (Binary version)
 	pkgver = 16.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/alire-project/GNAT-FSF-builds
 	arch = x86_64
 	license = GPL-3.0-or-later
 	depends = gmp
-	depends = python
+	depends = zlib
 	optdepends = java-runtime: for the Z3 and cvc5 Java bindings
+	optdepends = python: for the Z3 Python bindings
 	optdepends = perl: for gprofng-display-html
 	provides = spark2014
 	conflicts = spark2014
