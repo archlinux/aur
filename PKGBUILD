@@ -1,6 +1,6 @@
 # Maintainer: Tymon3310 <aur@tymon3310.dev>
 pkgname=pipette-desktop-keychron-bin
-pkgver=0.6.2
+pkgver=0.6.3
 pkgrel=1
 pkgdesc="Pipette — Vial-compatible keyboard configurator (AppImage). Keychron fork"
 arch=("x86_64")
@@ -15,7 +15,7 @@ optdepends=('dfu-util: flash Keychron firmware')
 options=('!strip' '!debug')
 _appimage="${pkgname}-${pkgver}.AppImage"
 source=("${_appimage}::https://github.com/Tymon3310/pipette-desktop/releases/download/v${pkgver}/Pipette-linux-x86_64.AppImage")
-sha256sums=('ef15336f08d5f5ea48b9b9637a1d44553988570f0af988e01b967ab9af79f751')
+sha256sums=('6830558121ed532f1e60b349ea5d5adb2eaf463421209e68b644d4c251eb9a1d')
 
 prepare() {
   cd "$srcdir"
@@ -27,7 +27,10 @@ prepare() {
 package() {
   cd "$srcdir/squashfs-root"
   install -Dm755 usr/bin/pipette "$pkgdir/usr/bin/pipette-desktop"
-  install -Dm644 usr/lib/Pipette/udev/59-vial.rules "$pkgdir/usr/lib/udev/rules.d/70-pipette-desktop.rules"
+  # MCP server; the app looks for it next to its own binary
+  install -Dm755 usr/bin/pipette-mcp "$pkgdir/usr/bin/pipette-mcp"
+  # uaccess rules must sort before 73-seat-late.rules
+  install -Dm644 usr/lib/Pipette/udev/59-vial.rules "$pkgdir/usr/lib/udev/rules.d/59-pipette-desktop.rules"
   install -Dm644 usr/share/icons/hicolor/1024x1024/apps/pipette.png \
     "$pkgdir/usr/share/icons/hicolor/1024x1024/apps/pipette-desktop.png"
 

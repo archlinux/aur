@@ -1,6 +1,6 @@
 pkgbase = pipette-desktop-keychron-bin
 	pkgdesc = Pipette — Vial-compatible keyboard configurator (AppImage). Keychron fork
-	pkgver = 0.6.2
+	pkgver = 0.6.3
 	pkgrel = 1
 	url = https://github.com/Tymon3310/pipette-desktop
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = pipette-desktop-keychron-bin
 	conflicts = pipette-desktop-bin
 	options = !strip
 	options = !debug
-	source = pipette-desktop-keychron-bin-0.6.2.AppImage::https://github.com/Tymon3310/pipette-desktop/releases/download/v0.6.2/Pipette-linux-x86_64.AppImage
-	sha256sums = ef15336f08d5f5ea48b9b9637a1d44553988570f0af988e01b967ab9af79f751
+	source = pipette-desktop-keychron-bin-0.6.3.AppImage::https://github.com/Tymon3310/pipette-desktop/releases/download/v0.6.3/Pipette-linux-x86_64.AppImage
+	sha256sums = 6830558121ed532f1e60b349ea5d5adb2eaf463421209e68b644d4c251eb9a1d
 
 pkgname = pipette-desktop-keychron-bin
