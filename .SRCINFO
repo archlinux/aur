@@ -5,7 +5,6 @@ pkgbase = ttf-kreativekorp-commodore-petme
 	url = https://www.kreativekorp.com/software/fonts/c64/
 	arch = any
 	license = custom:relay-fonts-1.2f
-	depends = xorg-fonts-encodings
 	conflicts = ttf-petme
 	source = petme.zip::https://www.kreativekorp.com/swdownload/fonts/retro/petme.zip
 	sha256sums = 5479b901ef7b5f87bbd1a24ca13afe116f56450f97025ac6e28776f5a77edf6e

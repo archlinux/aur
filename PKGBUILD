@@ -12,9 +12,9 @@ pkgdesc="KreativeKorp's ultimate Commodore font bundle: Pet Me, with variations 
 arch=('any')
 url='https://www.kreativekorp.com/software/fonts/c64/'
 license=('custom:relay-fonts-1.2f')
-depends=('xorg-fonts-encodings')
 conflicts=('ttf-petme')
 
+# pkglint: ignore=PB106
 DLAGENTS=('https::/usr/bin/curl -qgb "" -fLC - --retry 3 --retry-delay 3 -A Mozilla -o %o %u')
 
 source=(
