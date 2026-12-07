@@ -6,7 +6,7 @@
 #
 # A new release: bump pkgver, then `updpkgsums && makepkg --printsrcinfo > .SRCINFO`.
 pkgname=zero-term-bin
-pkgver=0.4.2
+pkgver=0.4.3
 pkgrel=1
 pkgdesc='Terminal tabs that survive, with your terminal'\''s own scrollback (a tmux alternative)'
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ source=("LICENSE-$pkgver::https://raw.githubusercontent.com/1ay1/zero/v$pkgver/L
 source_x86_64=("zero-$pkgver-x86_64::https://github.com/1ay1/zero/releases/download/v$pkgver/zero-linux-x86_64")
 source_aarch64=("zero-$pkgver-aarch64::https://github.com/1ay1/zero/releases/download/v$pkgver/zero-linux-aarch64")
 sha256sums=('cfae02110e712488faf7ff7b2cb1f95131452887d7ed3fb784b51646d7c6b7d5')
-sha256sums_x86_64=('016ee7c0d9eb04c09eea8b20f476990c4e72de5f14d086835ffbef4588475956')
-sha256sums_aarch64=('3b6c0ee7bc41542acff4f23bf4796308296add38bf85e9bb406b242d07ad2769')
+sha256sums_x86_64=('9d56d191d13f78ba01b4b748146738594c16b7e3715e9325a835b0ae735ff3f9')
+sha256sums_aarch64=('49fac2225b114acf9344c788e1b4c5f9aca35ce207ce7ee57dfd03b39c4d191f')
 options=('!strip' '!debug')
 
 package() {
