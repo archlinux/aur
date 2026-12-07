@@ -1,21 +1,21 @@
 pkgbase = linux-xanmod-linux-bin-x64v2
 	pkgdesc = The Linux kernel and modules with Xanmod patches - Current Stable (MAIN) - Prebuilt version - x64v2
-	pkgver = 7.3.7
+	pkgver = 7.3.8
 	pkgrel = 1
 	url = http://www.xanmod.org/
 	arch = x86_64
 	license = GPL-2.0-only
 	makedepends = curl
 	makedepends = libxml2
-	noextract = https://sourceforge.net/projects/xanmod/files/releases/main/7.3.7-xanmod1/7.3.7-x64v2-xanmod1/linux-image-7.3.7-x64v2-xanmod1_7.3.7-x64v2-xanmod1-0~20261201.g31976b6_amd64.deb
-	noextract = https://sourceforge.net/projects/xanmod/files/releases/main/7.3.7-xanmod1/7.3.7-x64v2-xanmod1/linux-headers-7.3.7-x64v2-xanmod1_7.3.7-x64v2-xanmod1-0~20261201.g31976b6_amd64.deb
+	noextract = https://sourceforge.net/projects/xanmod/files/releases/main/7.3.8-xanmod1/7.3.8-x64v2-xanmod1/linux-image-7.3.8-x64v2-xanmod1_7.3.8-x64v2-xanmod1-0~20261206.ga2c184c_amd64.deb
+	noextract = https://sourceforge.net/projects/xanmod/files/releases/main/7.3.8-xanmod1/7.3.8-x64v2-xanmod1/linux-headers-7.3.8-x64v2-xanmod1_7.3.8-x64v2-xanmod1-0~20261206.ga2c184c_amd64.deb
 	options = !strip
-	source = https://sourceforge.net/projects/xanmod/files/releases/main/7.3.7-xanmod1/7.3.7-x64v2-xanmod1/linux-image-7.3.7-x64v2-xanmod1_7.3.7-x64v2-xanmod1-0~20261201.g31976b6_amd64.deb
-	source = https://sourceforge.net/projects/xanmod/files/releases/main/7.3.7-xanmod1/7.3.7-x64v2-xanmod1/linux-headers-7.3.7-x64v2-xanmod1_7.3.7-x64v2-xanmod1-0~20261201.g31976b6_amd64.deb
+	source = https://sourceforge.net/projects/xanmod/files/releases/main/7.3.8-xanmod1/7.3.8-x64v2-xanmod1/linux-image-7.3.8-x64v2-xanmod1_7.3.8-x64v2-xanmod1-0~20261206.ga2c184c_amd64.deb
+	source = https://sourceforge.net/projects/xanmod/files/releases/main/7.3.8-xanmod1/7.3.8-x64v2-xanmod1/linux-headers-7.3.8-x64v2-xanmod1_7.3.8-x64v2-xanmod1-0~20261206.ga2c184c_amd64.deb
 	validpgpkeys = ABAF11C65A2970B130ABE3C479BE3E4300411886
 	validpgpkeys = 647F28654894E3BD457199BE38DBBDC86092693E
-	sha256sums = 9fccef743c4a2a0d090c51f763d6733a02b91b1a645b4613fb2d9e7c911fe142
-	sha256sums = dacf7ba96058abfcd28fb5a1d8811b7c6a3a26400d624a46931e2a53cb532832
+	sha256sums = 4394141326540a789e87ab2ec9a05ce1a54eebd86b129f18e047e94dd9e6fa4c
+	sha256sums = 2033894ef46f4ab3663c463c44096a53454137d429dc0d429657d08f93030423
 
 pkgname = linux-xanmod-linux-bin-x64v2
 
