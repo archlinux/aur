@@ -1,0 +1,20 @@
+pkgbase = re_gent-bin
+	pkgdesc = Version control for AI coding agents that records and blames what an agent changed
+	pkgver = 1.1.0
+	pkgrel = 1
+	url = https://github.com/regent-vcs/re_gent
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	provides = re_gent
+	conflicts = re_gent
+	options = !strip
+	options = !debug
+	source = re_gent-1.1.0-LICENSE::https://raw.githubusercontent.com/regent-vcs/re_gent/v1.1.0/LICENSE
+	sha256sums = e1b1427893b0c1d8b127397830e77988c4f0127e18e8048b03ac89129f27597a
+	source_x86_64 = re_gent-1.1.0-x86_64.tar.gz::https://github.com/regent-vcs/re_gent/releases/download/v1.1.0/re_gent_1.1.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 88a44730756db0055617dacdce47922e06aadfb768d599868938eb6b6df0b254
+	source_aarch64 = re_gent-1.1.0-aarch64.tar.gz::https://github.com/regent-vcs/re_gent/releases/download/v1.1.0/re_gent_1.1.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 2dd718d85dc7934824f3a5496e259cb84a0fb53a66def28ecd507728ae658def
+
+pkgname = re_gent-bin
