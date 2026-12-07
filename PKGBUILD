@@ -1,6 +1,7 @@
 # Maintainer: Network Jack <Network_Jack@null.net>
 
-pkgname=zoitechat-otr-git
+pkgbase=zoitechat-otr
+pkgname=${pkgbase}-git
 pkgver=r58.a6b795e
 pkgrel=1
 pkgdesc="Off-The-Record (OTR) support to ZoiteChat"
@@ -9,8 +10,8 @@ url="https://github.com/ZoiteChat/zoitechat-otr"
 license=('GPLv2')
 depends=('libgcrypt' 'libotr' 'zoitechat')
 makedepends=('git' 'meson' 'ninja')
-provides=("${pkgname%-git}")
-conflicts=("${pkgname%-git}")
+provides=("${pkgbase}-git")
+conflicts=("${pkgbase}-git")
 install=
 source=("${pkgname}::git+https://github.com/ZoiteChat/zoitechat-otr.git")
 sha256sums=('SKIP')
