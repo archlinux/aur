@@ -1,0 +1,5 @@
+[hexowl-bin]
+source = "github"
+github = "DECE2183/hexowl"
+use_latest_release = true
+prefix = "v"

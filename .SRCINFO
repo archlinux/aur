@@ -1,0 +1,18 @@
+pkgbase = hexowl-bin
+	pkgdesc = A Lightweight and flexible programmer's calculator with user variables and functions support
+	pkgver = 1.5.1
+	pkgrel = 1
+	url = https://github.com/DECE2183/hexowl
+	arch = x86_64
+	license = GPL-3.0
+	provides = hexowl
+	conflicts = hexowl
+	options = !strip
+	source = README-1.5.1.md::https://raw.githubusercontent.com/DECE2183/hexowl/v1.5.1/README.md
+	source = LICENSE-1.5.1::https://raw.githubusercontent.com/DECE2183/hexowl/v1.5.1/LICENSE
+	sha256sums = 14bd55e9aaa06bf7d4f8dcf16a8de263bc5117ccf0b9c29c1ea73c8b78e98b6a
+	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+	source_x86_64 = hexowl-x86_64-1.5.1::https://github.com/DECE2183/hexowl/releases/download/v1.5.1/hexowl
+	sha256sums_x86_64 = a3f6ae1e738893562bb8aab978863b13a2e71f6ad530265ec5cac970f26cfa26
+
+pkgname = hexowl-bin
