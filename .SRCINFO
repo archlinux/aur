@@ -1,6 +1,6 @@
 pkgbase = quiet-md-official-bin
 	pkgdesc = Local-first Markdown notes editor and scriptable CLI (official prebuilt Arch package)
-	pkgver = 0.2.1
+	pkgver = 0.2.3
 	pkgrel = 1
 	url = https://quiet.md
 	arch = x86_64
@@ -22,13 +22,13 @@ pkgbase = quiet-md-official-bin
 	optdepends = vulkan-nouveau: NVIDIA 开源驱动的 Vulkan 支持
 	optdepends = nvidia-utils: NVIDIA 专有驱动的 Vulkan 支持
 	optdepends = vulkan-swrast: 没有 GPU 驱动时的软件 Vulkan（虚拟机/容器）
-	provides = quiet-md=0.2.1
+	provides = quiet-md=0.2.3
 	conflicts = quiet-md
 	conflicts = quiet-md-bin
-	noextract = quiet-md-0.2.1-x86_64.pkg.tar.zst
+	noextract = quiet-md-0.2.3-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = quiet-md-0.2.1-x86_64.pkg.tar.zst::https://github.com/s1dashu/quiet-md/releases/download/v0.2.1/quiet-md-bin-0.2.1-1-x86_64.pkg.tar.zst
-	sha256sums = b368a385308ba1024bb615038367276c86afafd0a1e331ce52cf15f4a9d0ae57
+	source = quiet-md-0.2.3-x86_64.pkg.tar.zst::https://github.com/s1dashu/quiet-md/releases/download/v0.2.3/quiet-md-bin-0.2.3-1-x86_64.pkg.tar.zst
+	sha256sums = b8e9b529dff1015ba1b8f03a96bd891b840e104f593aaec09af6475baabb7373
 
 pkgname = quiet-md-official-bin
