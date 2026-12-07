@@ -1,7 +1,8 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=flasher-software-and-documentation
-pkgver=996a
+_tagname=1.010a
+pkgver=${_tagname//./}
 pkgrel=1
 pkgdesc="Segger Flasher Software and Documentation Pack for Linux"
 arch=('x86_64' 'aarch64')
@@ -11,12 +12,15 @@ depends=(
     libgcc
     libstdc++
 )
-source_x86_64=("Flasher_Linux_${pkgver/./}_x86_64.tgz::https://www.segger.com/downloads/flasher/Flasher_Linux_V${pkgver/./}_x86_64.tgz")
-source_aarch64=("Flasher_Linux_${pkgver/./}_arm64.tgz::https://www.segger.com/downloads/flasher/Flasher_Linux_V${pkgver/./}_arm64.tgz")
+makepends=(
+    libarchive
+)
+source_x86_64=("Flasher_Linux_${pkgver}_x86_64.tgz::https://www.segger.com/downloads/flasher/Flasher_Linux_x86_64.tgz")
+source_aarch64=("Flasher_Linux_${pkgver}_arm64.tgz::https://www.segger.com/downloads/flasher/Flasher_Linux_arm64.tgz")
 source=("Flasher.svg")
 sha256sums=('debad3e258c6fca6b7c58dbe711eee366eeef0e0f021eee4810281e93afa758b')
-sha256sums_x86_64=('c1d631fbac414fe0b07cb2b3e61c327df5e6c720454375b972998035e74ff960')
-sha256sums_aarch64=('0a84dbd1a175cdb7a51998068f4a4487cb08c0e5f7b960b2af9b249d75fefa1e')
+sha256sums_x86_64=('746800204ae40f173a8f5fe4cd9a9fb83109619e8ccf7cd3a015e4894d57f974')
+sha256sums_aarch64=('07b6587f12f5a8a81729e13c3046f041d67e551c99c040f1bdf91b0e24184a20')
 install=$pkgname.install
 url="https://www.segger.com/program-embedded-systems/"
 conflicts=("${pkgname}" "j-link-software-and-documentation")
@@ -29,10 +33,10 @@ options=(!strip)
 prepare() {
     # Change src path name
     if [ ${CARCH} = "x86_64" ]; then
-        mv Flasher_Linux_V${pkgver/./}_x86_64 Flasher
+        mv Flasher_Linux_V${pkgver}_x86_64 Flasher
     fi
     if [ ${CARCH} = "aarch64" ]; then
-       mv Flasher_Linux_V${pkgver/./}_arm64 Flasher
+       mv Flasher_Linux_V${pkgver}_arm64 Flasher
     fi
 }
 
