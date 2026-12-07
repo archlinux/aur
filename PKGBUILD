@@ -1,7 +1,7 @@
 # Maintainer: Dmitriy Geels <dmitry.geels@gmail.com>
 
 pkgname=adcode-bin
-pkgver=2.8.1
+pkgver=2.9.0
 pkgrel=1
 pkgdesc="An ad-supported, AI-native IDE"
 arch=('x86_64')
@@ -28,7 +28,7 @@ conflicts=('adcode')
 source=(
     "${pkgname}-${pkgver}.deb::${url}/releases/download/v${pkgver}/ADCode-amd64.deb"
 )
-sha256sums=('9fbbba2772ab4ad81a839a92b69804abaefd0d7f0bfb3139e518a868c8db247a')
+sha256sums=('ce6372a9a9f763e602068fe2f505e5c3f732643ce3583a620adfc7a473bbaf4f')
 
 noextract=("${pkgname}-${pkgver}.deb")
 
