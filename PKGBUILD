@@ -4,7 +4,7 @@
 # Contributor: Nicolas Storme <nicolas@atelier-web.com>
 
 pkgname=goaccess-legacy
-pkgver=1.13
+pkgver=1.13.1
 pkgrel=1
 pkgdesc="An open source real-time web log analyzer and interactive viewer (lagacy)"
 arch=('x86_64')
@@ -24,7 +24,7 @@ optdepends=(
 )
 backup=('etc/goaccess/goaccess.conf')
 source=("${pkgname}::git+https://github.com/allinurl/goaccess.git#tag=v${pkgver}")
-sha512sums=('61fb94e9e4a66ec29342cba3043130f5f7a0bc1f542cf54dd6659e525a095dced3e5b130373356c42a5b31256a8e9c89f88430631d3584c956fe17b0fe180030')
+sha512sums=('c1d8b35c80dc46b61b7beb5db56b57848ee906633e6ed269ead986beaf0397a64e2d5d98e6087a1cb97707f54d14126ab88049ca4808f92ae6e5f2e52d60326f')
 
 prepare() {
 	cd $pkgname
