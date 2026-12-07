@@ -1,6 +1,6 @@
 pkgbase = sable-web
 	pkgdesc = A Matrix client built to enhance user experience
-	pkgver = 26.11.4
+	pkgver = 26.12.3
 	pkgrel = 1
 	url = https://git.sable.moe/SableClient/sable-next
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = sable-web
 	makedepends = pnpm
 	makedepends = rust-wasm
 	makedepends = binaryen
-	source = sable-26.11.4.tar.gz::https://git.sable.moe/SableClient/sable-next/archive/v26.11.4.tar.gz
-	sha512sums = 109c2043fb148a50becc6c945af045d44677a50a9ef8cd6485d75ea6b55270650fed485e68fdab3dd58ec50a230d9e8d62bf206a42e33e3f937f2179197198c6
+	source = sable-26.12.3.tar.gz::https://git.sable.moe/SableClient/sable-next/archive/v26.12.3.tar.gz
+	sha512sums = 727f43bfcc722c6770fd7dbbe0012297c5278a817021ce7c121b01fd52ff7f3c00a111fc6ab0d489df8aa170a34e5d9758e2ea92059148d7f0541572c0761c9d
 
 pkgname = sable-web
 	backup = etc/webapps/sable/config.json
