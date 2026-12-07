@@ -1,6 +1,6 @@
 pkgbase = linux-stub
 	pkgdesc = Linux, with initramfs dependency made optional and CONFIG_DEV_BLK_NVME=y.
-	pkgver = 7.3.7.arch1
+	pkgver = 7.3.8.arch1
 	pkgrel = 1
 	url = https://github.com/archlinux/linux
 	arch = x86_64
@@ -26,24 +26,24 @@ pkgbase = linux-stub
 	makedepends = zstd
 	options = !debug
 	options = !strip
-	source = https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.7.tar.xz
-	source = https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.7.tar.sign
-	source = https://github.com/archlinux/linux/releases/download/v7.3.7-arch1/linux-v7.3.7-arch1.patch.zst
-	source = https://github.com/archlinux/linux/releases/download/v7.3.7-arch1/linux-v7.3.7-arch1.patch.zst.sig
+	source = https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.8.tar.xz
+	source = https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.8.tar.sign
+	source = https://github.com/archlinux/linux/releases/download/v7.3.8-arch1/linux-v7.3.8-arch1.patch.zst
+	source = https://github.com/archlinux/linux/releases/download/v7.3.8-arch1/linux-v7.3.8-arch1.patch.zst.sig
 	validpgpkeys = ABAF11C65A2970B130ABE3C479BE3E4300411886
 	validpgpkeys = 647F28654894E3BD457199BE38DBBDC86092693E
 	validpgpkeys = 83BC8889351B5DEBBB68416EB8AC08600F108CDF
-	sha256sums = c4cbb90c12f90d59e49320b9ab0b5e7b7de0c15dd56ede5bc0c81ba16b30e59d
+	sha256sums = 92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec
 	sha256sums = SKIP
-	sha256sums = 23037457924ee72147064f56db027d8d59ad5a5717bf8579fe4b264d81531a51
+	sha256sums = a0ec177eb3a93f03227724b7a509f2aa91f78ed25cbfa24f0758b0b8fc927133
 	sha256sums = SKIP
-	b2sums = 3a1e78505f93384354c0e0561b88e46dbbb92e35d0a0187a65c385324a5c3491363dbba9fd7bf4f95a12e8b878fbdd74fbc216f1b461a1f4c1df516edd597efd
+	b2sums = 5873e9fbacb6f5e5e8fbea280bd0372bc3b4dfd532716ec64910fda23191e7890e9b63e7da2eb9349211e3bf8f7e33a55f5385c6febd389a78b49498e00971ad
 	b2sums = SKIP
-	b2sums = 5fd182a189e7b6874b5c94c6f2f1ad4a60fa09ccf83e8de4066ffcb6b32526943b4814018eb5c66f5a6b383c34615cea2edac25ea678e1dad13131f629c77fe8
+	b2sums = 3e04101dd7f3cd9f5d50f70a7d719e06be1e01e8d581c588198d43295297f4eb20ac34971860bb85515aa6169f24ecc27314debff79e3e8b15bc1c07f4de9798
 	b2sums = SKIP
-	source_x86_64 = config-7.3.7.arch1-1.x86_64::https://gitlab.archlinux.org/api/v4/projects/42594/repository/files/config.x86_64/raw/?ref=7.3.7.arch1-1
-	sha256sums_x86_64 = 53425f7810565a8795f8d0e8b2f37eb8ea0a2c4c63fa25b36c198a365f681a4f
-	b2sums_x86_64 = 1ceb2f07792032baf4183cd7feb3a3325d5909588b34e0e351b8f5c5ce5c6c490cf934fb45fd99f14a27009766a37b83b51e421e0fbbe44baf1a92530443dde4
+	source_x86_64 = config-7.3.8.arch1-1.x86_64::https://gitlab.archlinux.org/api/v4/projects/42594/repository/files/config.x86_64/raw/?ref=7.3.8.arch1-1
+	sha256sums_x86_64 = 8cd138e323903cbed284b44296e2c25905dc99eed8ecc85bf56fd5664e93b8fd
+	b2sums_x86_64 = 119cee1019bc9cb1f16be0ad390abc147b9998c85027063b42e28a93cb4315faa0cbeffc4554bd9ce91ff6da076818053dbad48451f9f2c525906d6fc90d2d82
 
 pkgname = linux-stub
 	pkgdesc = kernel and modules for the Linux kernel, with initramfs dependency made optional and CONFIG_DEV_BLK_NVME=y.
