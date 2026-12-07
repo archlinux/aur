@@ -2,17 +2,20 @@
 
 _pkgname=fcitx5-virtualkeyboard-ui
 pkgname=$_pkgname-git
-pkgver=5.0.0.r38.gd451680
-pkgrel=3
+pkgver=5.1.1.r70.g3cb6579
+pkgrel=1
 pkgdesc='Wayland virtual keyboard UI module for Fcitx5'
 arch=('x86_64')
 url='https://github.com/clear-code/fcitx5-virtualkeyboard-ui'
 license=('LGPL-2.1-or-later')
 depends=(
   'cairo'
-  'fcitx5>=5.0.14'
+  'fcitx5>=5.1.6'
   'gdk-pixbuf2'
   'glib2'
+  'glibc'
+  'libgcc'
+  'libstdc++'
   'pango'
   'wayland'
 )
@@ -32,14 +35,8 @@ optdepends=(
 )
 provides=("$_pkgname")
 conflicts=("$_pkgname")
-source=(
-  "git+$url.git"
-  'fix-virtualkeyevent.patch'
-  'fix-wayland-display-user-data.patch'
-)
-sha256sums=('SKIP'
-            'a3ebeedfc5073ea7c353848458da4934023bac6f0563b072d1408a1eb2068feb'
-            '35dd048fdba856a731fb8243296bfe3d4137566e7c61a6d21471189a164b145e')
+source=("git+$url.git")
+sha256sums=('SKIP')
 
 pkgver() {
   cd "$_pkgname"
@@ -49,20 +46,14 @@ pkgver() {
   printf '%s.r%s.g%s' "$_version" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
-prepare() {
-  cd "$_pkgname"
-
-  patch -Np1 -i "$srcdir/fix-virtualkeyevent.patch"
-  patch -Np1 -i "$srcdir/fix-wayland-display-user-data.patch"
-}
-
 build() {
   cd "$_pkgname"
 
   local _wayland_protocols_dir
+  # NOTE: ECM 使用驼峰变量，上游协议生成规则仍读取大写变量。
   _wayland_protocols_dir=$(pkg-config --variable=pkgdatadir wayland-protocols)
   export CFLAGS="${CFLAGS} -ffile-prefix-map=${srcdir}=."
-  export CXXFLAGS="${CXXFLAGS} -fno-char8_t -ffile-prefix-map=${srcdir}=."
+  export CXXFLAGS="${CXXFLAGS} -ffile-prefix-map=${srcdir}=."
 
   rm -rf build
 
