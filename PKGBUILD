@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=seekdb-bin
-pkgver=1.4.1
+pkgver=1.4.1.1
 pkgrel=1
 pkgdesc="The AI-Native Search Database"
 arch=('x86_64' 'aarch64')
@@ -11,11 +11,12 @@ depends=('glibc' 'libaio')
 provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}")
 options=('!debug')
-_dl="${url}/releases/download/v${pkgver}"
-source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/seekdb-binary-${pkgver}.0-linux-x86_64-glibc2.17-20261125T072630Z-sdbab58f3d233bc.tar.gz")
-source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/seekdb-binary-${pkgver}.0-linux-aarch64-glibc2.17-20261125T072918Z-sdbab58f3d233bc.tar.gz")
-sha256sums_x86_64=('ba4879645b4fc79e7baf9fd0bcb5a966a8a5361caa7f48e8bf89e9af77e0ccc9')
-sha256sums_aarch64=('0a3825820fccd3e8443a1a2264c74b2139ccfa2afe821f20648e0dd2e353e719')
+_tag="v1.4.1+hotfix.1"
+_dl="${url}/releases/download/${_tag//+/%2B}"
+source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/seekdb-binary-${pkgver}-linux-x86_64-glibc2.17-20261204T093553Z-sdb5134733b0fd7.tar.gz")
+source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/seekdb-binary-${pkgver}-linux-aarch64-glibc2.17-20261204T094447Z-sdb5134733b0fd7.tar.gz")
+sha256sums_x86_64=('48c14adffee6e3a195b8305888c4fb5da6f4cd98e5293bae6ffc0c6e9cd9bcdd')
+sha256sums_aarch64=('26effe00ff40cf824dcb1dab65a5a12e36f3191514282d6a82968fc536087f3b')
 
 package() {
   install -Dm755 "bin/seekdb" "${pkgdir}/usr/bin/seekdb"

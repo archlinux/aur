@@ -1,6 +1,6 @@
 pkgbase = seekdb-bin
 	pkgdesc = The AI-Native Search Database
-	pkgver = 1.4.1
+	pkgver = 1.4.1.1
 	pkgrel = 1
 	url = https://github.com/oceanbase/seekdb
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = seekdb-bin
 	provides = seekdb
 	conflicts = seekdb
 	options = !debug
-	source_x86_64 = seekdb-bin-1.4.1-x86_64.tar.gz::https://github.com/oceanbase/seekdb/releases/download/v1.4.1/seekdb-binary-1.4.1.0-linux-x86_64-glibc2.17-20261125T072630Z-sdbab58f3d233bc.tar.gz
-	sha256sums_x86_64 = ba4879645b4fc79e7baf9fd0bcb5a966a8a5361caa7f48e8bf89e9af77e0ccc9
-	source_aarch64 = seekdb-bin-1.4.1-aarch64.tar.gz::https://github.com/oceanbase/seekdb/releases/download/v1.4.1/seekdb-binary-1.4.1.0-linux-aarch64-glibc2.17-20261125T072918Z-sdbab58f3d233bc.tar.gz
-	sha256sums_aarch64 = 0a3825820fccd3e8443a1a2264c74b2139ccfa2afe821f20648e0dd2e353e719
+	source_x86_64 = seekdb-bin-1.4.1.1-x86_64.tar.gz::https://github.com/oceanbase/seekdb/releases/download/v1.4.1%2Bhotfix.1/seekdb-binary-1.4.1.1-linux-x86_64-glibc2.17-20261204T093553Z-sdb5134733b0fd7.tar.gz
+	sha256sums_x86_64 = 48c14adffee6e3a195b8305888c4fb5da6f4cd98e5293bae6ffc0c6e9cd9bcdd
+	source_aarch64 = seekdb-bin-1.4.1.1-aarch64.tar.gz::https://github.com/oceanbase/seekdb/releases/download/v1.4.1%2Bhotfix.1/seekdb-binary-1.4.1.1-linux-aarch64-glibc2.17-20261204T094447Z-sdb5134733b0fd7.tar.gz
+	sha256sums_aarch64 = 26effe00ff40cf824dcb1dab65a5a12e36f3191514282d6a82968fc536087f3b
 
 pkgname = seekdb-bin
