@@ -2,7 +2,7 @@
 # Upstream: https://github.com/alexballas/go2tv
 
 pkgname=go2tv-bin
-pkgver=2.9.0
+pkgver=2.10.0
 pkgrel=1
 pkgdesc="Cast media files to Smart TVs and Chromecast devices (pre-built binary)"
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -23,10 +23,7 @@ _upstream_tag="v${pkgver}"
 
 # 架构无关的公共资源（从上游源码仓库获取）
 # 本地文件名必须带 ${pkgver}：makepkg 只按文件名识别并复用已下载的源码（不比对 URL），
-# 名字不带版本时，上一版留在 $startdir/$SRCDEST 里的旧文件会被当成新版本的源码：
-#   - 重新生成校验和时（pkgctl version upgrade / updpkgsums）算的是旧内容的哈希，写进 PKGBUILD；
-#   - 构建时 makepkg 直接 "Found" 旧文件，校验时报 "sha256sums ... FAILED"（校验不通过）。
-# 上游 assets/linux/app.go2tv.go2tv.appdata.xml 内含 <release version="...">，每次发版都会变。
+# 名字不带版本时，上一版留在 $startdir/$SRCDEST 里的旧文件会被当成新版本的源码
 source=(
   "LICENSE-${pkgver}::https://raw.githubusercontent.com/${_upstream_repo}/${_upstream_tag}/LICENSE"
   "go2tv-${pkgver}.desktop::https://raw.githubusercontent.com/${_upstream_repo}/${_upstream_tag}/assets/linux/app.go2tv.go2tv.desktop"
@@ -42,12 +39,12 @@ source_armv7h=("go2tv-${pkgver}-arm.zip::https://github.com/${_upstream_repo}/re
 
 sha256sums=('f3e74b19ba21d7c94eb917b4a9027e069de8350629d25a14e95161c4f6e6fe51'
             'cb4563f5856fac6b51f4c8b08e25520501bd7cca0dab48606025f350cdf1cc9a'
-            'cda0dc77f30536103029800b5c7a293c2e835f2d01842809bb9a6e744d37fd80'
+            '1ba63daa743a3016717b0d3617e3bc5725e13cd9510fad5b598d21724687f75b'
             '06ddd76db63dc6733dd12b3645fe817bb9e8c659cec6f1756031bcf91d459f23'
             'd1825ec83521c2e46399955cd42813a3df2051b856c6296cf122dc435d9ed570')
-sha256sums_x86_64=('d9651ee99a7acc4823fd62a33c8a0be3408f24219b8b85e421da3786f53e74de')
-sha256sums_aarch64=('52c41e271dcb323494d068ca657444beb9fb0135f43eab84557f1a1be10c7cca')
-sha256sums_armv7h=('6ae68eec68aa3ccb07b6278ba85ef71aa6d3331c0e524e0c29d6fb72fc929ad9')
+sha256sums_x86_64=('401f4bd2aa0e53ebefd18c4de05034f71c4fb05ff194dd95df08e29016d78915')
+sha256sums_aarch64=('39a77473a7b5654ff54283b15ce7cfc94c1e60c06f1641df2cb2c75bad7196fb')
+sha256sums_armv7h=('3ff10f60d009fc7e158298e2ca3e592b6dc3028931fd5e2192f8696388257903')
 
 package() {
     install -Dm755 "go2tv" -t "${pkgdir}/usr/bin"
