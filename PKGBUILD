@@ -3,7 +3,7 @@
 
 pkgname=manga-downloader-bin
 pkgver=28.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="CLI tool to download manga and comics from 595+ websites"
 arch=('x86_64' 'aarch64' 'i686')
 url="https://github.com/elboletaire/manga-downloader"
@@ -11,44 +11,74 @@ license=('AGPL-3.0-only')
 provides=('manga-downloader')
 conflicts=('manga-downloader')
 
-source=('LICENSE::https://raw.githubusercontent.com/elboletaire/manga-downloader/v'"$pkgver"'/LICENSE')
+_manifest="manga-downloader-v${pkgver}-SHA256SUMS.txt"
+
+source=(
+  "LICENSE::https://raw.githubusercontent.com/elboletaire/manga-downloader/v${pkgver}/LICENSE"
+  "${_manifest}::https://github.com/elboletaire/manga-downloader/releases/download/v${pkgver}/${_manifest}"
+)
 
 source_x86_64=(
-  "manga-downloader.tar.gz::https://github.com/elboletaire/manga-downloader/releases/download/v${pkgver}/manga-downloader-v${pkgver}-linux-amd64.tar.gz"
-  "manga-downloader.tar.gz.md5::https://github.com/elboletaire/manga-downloader/releases/download/v${pkgver}/manga-downloader-v${pkgver}-linux-amd64.tar.gz.md5"
+  "manga-downloader-v${pkgver}-linux-amd64.tar.gz::https://github.com/elboletaire/manga-downloader/releases/download/v${pkgver}/manga-downloader-v${pkgver}-linux-amd64.tar.gz"
 )
 
 source_aarch64=(
-  "manga-downloader.tar.gz::https://github.com/elboletaire/manga-downloader/releases/download/v${pkgver}/manga-downloader-v${pkgver}-linux-arm64.tar.gz"
-  "manga-downloader.tar.gz.md5::https://github.com/elboletaire/manga-downloader/releases/download/v${pkgver}/manga-downloader-v${pkgver}-linux-arm64.tar.gz.md5"
+  "manga-downloader-v${pkgver}-linux-arm64.tar.gz::https://github.com/elboletaire/manga-downloader/releases/download/v${pkgver}/manga-downloader-v${pkgver}-linux-arm64.tar.gz"
 )
 
 source_i686=(
-  "manga-downloader.tar.gz::https://github.com/elboletaire/manga-downloader/releases/download/v${pkgver}/manga-downloader-v${pkgver}-linux-386.tar.gz"
-  "manga-downloader.tar.gz.md5::https://github.com/elboletaire/manga-downloader/releases/download/v${pkgver}/manga-downloader-v${pkgver}-linux-386.tar.gz.md5"
+  "manga-downloader-v${pkgver}-linux-386.tar.gz::https://github.com/elboletaire/manga-downloader/releases/download/v${pkgver}/manga-downloader-v${pkgver}-linux-386.tar.gz"
 )
 
-md5sums=('SKIP')
-md5sums_x86_64=('SKIP' 'SKIP')
-md5sums_aarch64=('SKIP' 'SKIP')
-md5sums_i686=('SKIP' 'SKIP')
+# The manifest is pinned; individual archive hashes are verified in prepare().
+sha256sums=(
+  'SKIP'
+  '4d16599215ab5c1acf78beda53a47a31fc76eb9ab075df6c0635a6c365201be4'
+)
+
+sha256sums_x86_64=('SKIP')
+sha256sums_aarch64=('SKIP')
+sha256sums_i686=('SKIP')
 
 prepare() {
-  local published_checksum archive_checksum
+  local archive expected actual
 
-  published_checksum=$(tr -d '[:space:]' <"$srcdir/manga-downloader.tar.gz.md5")
+  case "$CARCH" in
+  x86_64)
+    archive="manga-downloader-v${pkgver}-linux-amd64.tar.gz"
+    ;;
+  aarch64)
+    archive="manga-downloader-v${pkgver}-linux-arm64.tar.gz"
+    ;;
+  i686)
+    archive="manga-downloader-v${pkgver}-linux-386.tar.gz"
+    ;;
+  esac
 
-  [[ "$published_checksum" =~ ^[[:xdigit:]]{32}$ ]] || {
-    error "Invalid upstream MD5 checksum"
+  expected=$(
+    awk -v file="$archive" '
+      $2 == file { print $1; found=1 }
+      END { if (!found) exit 1 }
+    ' "$srcdir/$_manifest"
+  ) || {
+    error "Archive checksum not found in upstream manifest"
     return 1
   }
 
-  archive_checksum=$(md5sum "$srcdir/manga-downloader.tar.gz" | cut -d ' ' -f1)
-
-  [[ "${archive_checksum,,}" == "${published_checksum,,}" ]] || {
-    error "MD5 checksum mismatch"
+  [[ "$expected" =~ ^[[:xdigit:]]{64}$ ]] || {
+    error "Invalid SHA-256 checksum in upstream manifest"
     return 1
   }
+
+  actual=$(sha256sum "$srcdir/$archive")
+  actual=${actual%% *}
+
+  [[ "${actual,,}" == "${expected,,}" ]] || {
+    error "SHA-256 checksum mismatch for $archive"
+    return 1
+  }
+
+  msg "SHA-256 checksum verified for $archive"
 }
 
 package() {
