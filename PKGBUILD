@@ -1,6 +1,6 @@
 # Maintainer: Sheyiyuan <sheyiyuantan90@qq.com>
 pkgname=zero-beat-git
-pkgver=0.7.0.r78.ged6eb91
+pkgver=0.8.0.r14.g34f8bdd
 pkgrel=1
 pkgdesc="Terminal music player for NetEase Cloud Music and Bilibili (TUI)"
 arch=('x86_64' 'aarch64')
@@ -17,20 +17,32 @@ sha256sums=('SKIP')
 pkgver() {
   cd "$srcdir/zero-beat"
   local _ver
-  _ver=$(git describe --tags --abbrev=0 2>/dev/null || echo v0.4.0)
+  # main 是伞仓，应用 tag 在 release 分支上，describe 不到时用 Makefile 的 VERSION。
+  _ver=$(git describe --tags --abbrev=0 2>/dev/null || true)
+  if [ -z "$_ver" ]; then
+    _ver="v$(sed -n 's/^VERSION ?= //p' Makefile)"
+  fi
   printf '%s.r%s.g%s' \
     "${_ver#v}" \
     "$(git rev-list --count HEAD)" \
     "$(git rev-parse --short HEAD)"
 }
 
-build() {
+prepare() {
   cd "$srcdir/zero-beat"
+  git submodule update --init zero-beat-core zero-beat-tui
+}
+
+build() {
+  cd "$srcdir/zero-beat/zero-beat-tui"
   export CGO_ENABLED=0
-  # 注入完整 pkgver（如 0.5.0.r123.gabcdef），-git 包的「关于」不再显示截断的 tag。
+  export GOWORK=off
+  # 子模块里的 core 比已发布模块 tag 新。关掉 go.work 后改指这次检出的 core。
+  go mod edit -replace github.com/sheyiyuan/zero-beat-core=../zero-beat-core
+  # 注入完整 pkgver（如 0.8.0.r14.gabcdef），-git 包的「关于」不再显示截断的 tag。
   go build -buildmode=pie -trimpath -buildvcs=false \
     -ldflags "-s -w -bindnow -X main.version=${pkgver}" \
-    -o zero ./cmd/zero
+    -o "$srcdir/zero-beat/zero" ./cmd/zero
 }
 
 package() {
