@@ -1,6 +1,6 @@
 # Maintainer: giosuel <me@giosuel.ch>
 pkgname=lituus
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc='Settings app for Hyprland and other desktops without one'
 arch=('x86_64' 'aarch64')
@@ -13,12 +13,25 @@ optdepends=('networkmanager-openvpn: OpenVPN connections'
             'networkmanager-openconnect: Cisco AnyConnect connections, with web sign-in'
             'bluez: Bluetooth, and files over Bluetooth (its obexd)'
             'pipewire-pulse: the Sound page and Bluetooth audio profiles'
-            'hyprland: the Displays, Keyboard, Mouse & touchpad and Shortcuts pages'
+            'hyprland: Displays, Keyboard, Mouse & touchpad and Shortcuts, and parts of Power, Night light and Accessibility'
+            'upower: the batteries on Power'
+            'power-profiles-daemon: the power profile on Power'
+            'hypridle: the idle times on Power'
+            'brightnessctl: dimming the screens before they turn off'
+            'hyprlock: locking the screen when idle (or swaylock, gtklock)'
+            'cups: the Printers page'
+            'avahi: printers found on the network'
+            'cups-pk-helper: changing printers as a user who is not a CUPS admin'
+            'gsettings-desktop-schemas: Appearance and Accessibility (with dconf)'
+            'dconf: keeping what Appearance and Accessibility change'
             'awww: the Wallpaper page (or hyprpaper)'
             'hyprpaper: the Wallpaper page (or awww)'
+            'hyprsunset: the Night light page'
             'matugen: colours that follow the wallpaper'
             'xdg-terminal-exec: the default terminal on Default apps'
             'pacman-contrib: current update counts on System (checkupdates)'
+            'orca: the screen reader on Accessibility'
+            'hyprpolkitagent: admin passwords for renaming the computer, Date & language and shared connections (or another polkit agent)'
             'xdg-desktop-portal: file dialogs (certificates, VPN files, files to send)'
             'gnome-keyring: passwords kept "for me only" (or KWallet)')
 makedepends=('cargo')
@@ -27,7 +40,7 @@ makedepends=('cargo')
 checkdepends=('ttf-dejavu')
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('7657f593e619a2be27b7a349ca0b7b000365c0c64b79351c8c6cb418b36e5499')
+sha256sums=('40b8e4cf49a18183b5e2d6f120a00d8857b15bfa295bafdcafe76c5d688ffa34')
 
 prepare() {
   cd "$pkgname-$pkgver"
