@@ -1,6 +1,6 @@
 pkgbase = ordewell-bin
 	pkgdesc = Turn one goal into a plan graph run by parallel coding agents
-	pkgver = 0.15.8
+	pkgver = 0.15.10
 	pkgrel = 1
 	url = https://github.com/ordewell/ordewell
 	arch = x86_64
@@ -12,11 +12,11 @@ pkgbase = ordewell-bin
 	provides = ordewell
 	conflicts = ordewell
 	options = !debug
-	source = ordewell-bin-0.15.8-LICENSE::https://raw.githubusercontent.com/ordewell/ordewell/v0.15.8/LICENSE
+	source = ordewell-bin-0.15.10-LICENSE::https://raw.githubusercontent.com/ordewell/ordewell/v0.15.10/LICENSE
 	sha256sums = cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-	source_x86_64 = ordewell-bin-0.15.8-x86_64.tar.gz::https://github.com/ordewell/ordewell/releases/download/v0.15.8/ordewell-linux-x64.tar.gz
-	sha256sums_x86_64 = e1f01ac567d4d09c9708aa0089d5cb6b4f75cd2ddf6aa747ee8fda3cb8cb5025
-	source_aarch64 = ordewell-bin-0.15.8-aarch64.tar.gz::https://github.com/ordewell/ordewell/releases/download/v0.15.8/ordewell-linux-arm64.tar.gz
-	sha256sums_aarch64 = a21143663f4515d2da3aa479f653bf5e13e7a3614e83d1ec789463b9b3671bf4
+	source_x86_64 = ordewell-bin-0.15.10-x86_64.tar.gz::https://github.com/ordewell/ordewell/releases/download/v0.15.10/ordewell-linux-x64.tar.gz
+	sha256sums_x86_64 = d0b91257a4853d0889cf31d6fda83ef9c264b4122682561b059de9c175cd2769
+	source_aarch64 = ordewell-bin-0.15.10-aarch64.tar.gz::https://github.com/ordewell/ordewell/releases/download/v0.15.10/ordewell-linux-arm64.tar.gz
+	sha256sums_aarch64 = ad2374fc3012d86a3324401b0804aa85bfbb318fed54589910dc7ee37262128d
 
 pkgname = ordewell-bin
