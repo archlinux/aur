@@ -3,7 +3,7 @@
 _pkgname="azahar"
 pkgname="$_pkgname-appimage"
 
-pkgver=2127.0.1
+pkgver=2127.1
 
 pkgrel=1
 epoch=1
@@ -21,7 +21,7 @@ depends=("ffmpeg"
 	 "fuse2")
 _appimage="$_pkgname"_"$pkgver.AppImage"
 source=($_appimage::"https://github.com/azahar-emu/azahar/releases/download/$pkgver/$_pkgname.AppImage")
-sha256sums=('496501b49b6b90b474047bb70de218e704e3681e42884e015be40001efb99442')
+sha256sums=('da8c528b4af8a992a32e9dc1f388ba9a796b2d7fc481c53bd39533e049e099d1')
 
 options=("!strip")
 build() {

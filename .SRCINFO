@@ -1,6 +1,6 @@
 pkgbase = azahar-appimage
 	pkgdesc = Azahar is an open-source 3DS emulator project based on Citra. (already compiled)
-	pkgver = 2127.0.1
+	pkgver = 2127.1
 	pkgrel = 1
 	epoch = 1
 	url = https://azahar-emu.org
@@ -14,7 +14,7 @@ pkgbase = azahar-appimage
 	conflicts = azahar-git
 	conflicts = azahar-appimage-wayland
 	options = !strip
-	source = azahar_2127.0.1.AppImage::https://github.com/azahar-emu/azahar/releases/download/2127.0.1/azahar.AppImage
-	sha256sums = 496501b49b6b90b474047bb70de218e704e3681e42884e015be40001efb99442
+	source = azahar_2127.1.AppImage::https://github.com/azahar-emu/azahar/releases/download/2127.1/azahar.AppImage
+	sha256sums = da8c528b4af8a992a32e9dc1f388ba9a796b2d7fc481c53bd39533e049e099d1
 
 pkgname = azahar-appimage
