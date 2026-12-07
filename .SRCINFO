@@ -1,6 +1,6 @@
 pkgbase = debsig-verify
 	pkgdesc = Debian package signature verification tool
-	pkgver = 0.34
+	pkgver = 0.35
 	pkgrel = 1
 	url = https://manpages.debian.org/unstable/debsig-verify/debsig-verify.1
 	arch = aarch64
@@ -18,8 +18,8 @@ pkgbase = debsig-verify
 	depends = gnupg
 	depends = libmd
 	options = emptydirs
-	source = debsig-verify::git+https://git.dpkg.org/git/dpkg/debsig-verify.git#tag=0.34?signed
+	source = debsig-verify::git+https://git.dpkg.org/git/dpkg/debsig-verify.git#tag=0.35?signed
 	validpgpkeys = 4F3E74F436050C10F5696574B972BF3EA4AE57A3
-	sha256sums = 3e0280f9c3f639d083fc00852daeab26a4c745d10cbd845594614170c72574b8
+	sha256sums = e98fd57b9a5ca07700158afe4e45fc4f4baf264701fab678df00fb718eef21c3
 
 pkgname = debsig-verify

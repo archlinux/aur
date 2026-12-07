@@ -3,7 +3,7 @@
 # Contributor: Antoine Pierlot-Garcin <antoine@bokbox.com>
 
 pkgname="debsig-verify"
-pkgver=0.34
+pkgver=0.35
 pkgrel=1
 pkgdesc="Debian package signature verification tool"
 arch=(
@@ -37,7 +37,7 @@ _pkgsrc="${pkgname}"
 source=(
   "${_pkgsrc}::git+${_url}#tag=${pkgver}?signed"
 )
-sha256sums=('3e0280f9c3f639d083fc00852daeab26a4c745d10cbd845594614170c72574b8')
+sha256sums=('e98fd57b9a5ca07700158afe4e45fc4f4baf264701fab678df00fb718eef21c3')
 validpgpkeys=(
   '4F3E74F436050C10F5696574B972BF3EA4AE57A3' # Guillem Jover <guillem@debian.org>
 )
@@ -64,6 +64,5 @@ package() {
   make DESTDIR="${pkgdir}" install
 
   cd "doc"
-  install -vDm644 "policy-syntax.txt" "${pkgdir}/usr/share/doc/${pkgname}/policy-syntax.txt"
-  install -vDm644 "policy.dtd" "${pkgdir}/usr/share/doc/${pkgname}/policy.dtd"
+  install -vDm644 "policy-syntax.txt" "policy.dtd" -t "${pkgdir}/usr/share/doc/${pkgname}/policy-syntax.txt"
 }
