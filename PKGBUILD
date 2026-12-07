@@ -1,12 +1,12 @@
 # Maintainer: satodu <sato.du@gmail.com>
 pkgname=kappa-file-manager
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='Brutalist file manager for Ryoku OS and any Wayland desktop (Rust core, Quickshell UI); independent community project'
 arch=('x86_64' 'aarch64')
 url='https://github.com/satodu/kappa-file-manager'
 license=('0BSD')
-depends=('quickshell' 'ttf-nerd-fonts-symbols' 'xdg-utils' 'glib2' 'udisks2' 'gcc-libs' 'glibc')
+depends=('quickshell' 'ttf-nerd-fonts-symbols' 'xdg-utils' 'glib2' 'udisks2' 'gcc-libs' 'glibc' 'libmtp')
 makedepends=('cargo')
 optdepends=('ryoku-desktop: follow the Ryoku theme, radius and language'
             'ttf-space-grotesk: interface font'
@@ -21,7 +21,7 @@ optdepends=('ryoku-desktop: follow the Ryoku theme, radius and language'
             'ghostty: default terminal for "Open terminal here" (any terminal in $TERMINAL also works)')
 _tag="v${pkgver//_/-}"
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('d7f100a634fcd8ed06bbf056704ececb6117fdfe068bbbff622b728c43b6ec6c')
+sha256sums=('3f0a4f6088b0dc88f174d4f73cd568a0ffaf610392b2ccf6fd11e97ef8238f34')
 
 prepare() {
   cd "$pkgname-${pkgver//_/-}"
