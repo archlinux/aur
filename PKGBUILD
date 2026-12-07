@@ -1,7 +1,7 @@
 # Maintainer: Alexander Beck <dev@daallexx.eu>
 
 pkgname=etr
-pkgver=1.4.0
+pkgver=1.4.1
 pkgrel=1
 pkgdesc='ETR - ECMP Traceroute'
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('libpcap')
 makedepends=('git' 'go')
 install=etr.install
 source=("git+https://github.com/tkjaer/etr#tag=v${pkgver}")
-sha512sums=('bb6552f79369f5cacbdbd55f24511a697095821c622b177f2851d9e8302deac5b823b922f86922d445d575878c07e10ed8760347b7fc0c175f9014279e973fed')
+sha512sums=('9b2cfc6a9facfd8a64949ef6f560aa88fe797295af5efd45f448da13d352675bbc5b4c43b7b00d5e85c2ed65a0d08803ec172ea93ad907a63e6ea6be7bbd6580')
 
 prepare(){
   cd "$pkgname"
