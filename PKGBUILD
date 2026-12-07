@@ -10,7 +10,7 @@ _srcname=gpr2-27.0w-20260324-164D3-src
 
 url='https://github.com/AdaCore/gpr'
 arch=(i686 x86_64)
-license=(GPL-3.0-only Apache-2.0)
+license=(GPL-3.0-or-later 'Apache-2.0 WITH LLVM-exception')
 
 
 depends=(gnatcoll-iconv
@@ -22,7 +22,13 @@ depends=(gnatcoll-iconv
          python-mako
          python-docutils)
 
-makedepends=(gprbuild python-e3-core)
+makedepends=(gprbuild
+             python-e3-core
+             python-sphinx
+             python-sphinx_rtd_theme
+             texlive-binextra
+             texlive-fontsrecommended
+             texlive-latexextra)
 
 
 source=("https://github.com/charlie5/archlinux-gnatstudio-support/raw/refs/heads/main/gnatstudio-sources-2026/gpr2-src.tar.gz")
@@ -63,6 +69,7 @@ build()
 package_gpr()
 {
     pkgdesc='Ada GPR project file parser library.'
+    license=('Apache-2.0 WITH LLVM-exception')
     depends=(gnatcoll-iconv gnatcoll-gmp langkit)
 
     cd "$srcdir/$_srcname"
@@ -94,6 +101,7 @@ package_gpr()
 package_gpr2tools()
 {
     pkgdesc='Ada GPR project file parser tools.'
+    license=(GPL-3.0-or-later)
     depends=(gpr python python-funcy python-mako python-docutils which)
 
     cd "$srcdir/$_srcname"
