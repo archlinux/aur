@@ -9,7 +9,9 @@ pkgver=1.2.3
 pkgrel=1
 pkgdesc='Offline TOTP/HOTP authenticator with an encrypted local vault (prebuilt)'
 arch=('x86_64')
-url='https://github.com/amad3v/arsu'
+url='https://arsu.amad3v.workers.dev'
+# The sources: the signed tags and the release downloads.
+_repo='https://github.com/amad3v/arsu'
 license=('MIT')
 depends=(
   'cairo'
@@ -28,7 +30,7 @@ provides=("$_pkgname")
 conflicts=("$_pkgname")
 # The binary ships as released: don't strip it or split out debug symbols.
 options=('!strip' '!debug')
-_release="$url/releases/download/v$pkgver"
+_release="$_repo/releases/download/v$pkgver"
 _tree="https://raw.githubusercontent.com/amad3v/arsu/v$pkgver"
 # The release's checksums are signed: makepkg checks SHA256SUMS against
 # this key, and prepare() checks the binary against SHA256SUMS.
