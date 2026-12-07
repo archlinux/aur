@@ -2,8 +2,8 @@
 pkgname=elan-bin
 _pkgname=elan
 _pkgname_caps=ELAN
-pkgver="7.1"
-pkgrel=3
+pkgver=7.2
+pkgrel=1
 pkgdesc="A video and audio annotation tool"
 arch=('x86_64')
 url="https://tla.mpi.nl/tools/tla-tools/elan/"
@@ -31,7 +31,7 @@ license=('GPL-3.0-or-later')
 source=("https://www.mpi.nl/tools/${_pkgname}/${_pkgname_caps}_${pkgver//\./\-}_linux.tar.gz"
         "${_pkgname}.desktop"
         "${_pkgname}_wrapper.sh")
-sha256sums=('ab0095ccb4dca8439d76da6cb14d22613c446d6edf021729ca454f65d9c77b94'
+sha256sums=('03a1ab69af686d579bdb9e85edf6fe47712381f597322c42f89d1fa15b42e19f'
             '29952b1c1cc51afec11e9aaf119e65656199b8eaa41972854fe0b1871dfd0dcb'
             'baf3fc09376cc59df4db7239cda6c1f23999d3414aa644ef29c7a7ae09211a62')
 options=(!debug)
