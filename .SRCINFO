@@ -1,22 +1,23 @@
 pkgbase = android-toolkit-git
 	pkgdesc = A cross platform desktop app written in Typescript/Node using React and Electron.A GUI for adb and can be used to modify android devices such as firesticks and google TVs.
-	pkgver = 1.5.27.r0.gbd487d4
+	pkgver = 1.5.29.r0.gf669fdb
 	pkgrel = 1
 	url = https://github.com/AnthonyGress/Android-Toolkit
-	arch = x86_64
+	arch = any
 	license = MIT
 	makedepends = npm
 	makedepends = git
 	makedepends = nvm
 	makedepends = gendesk
 	makedepends = jq
+	makedepends = imagemagick
 	depends = android-sdk-platform-tools
 	depends = electron25-bin
-	provides = android-toolkit=1.5.27
+	provides = android-toolkit=1.5.29
 	conflicts = android-toolkit
 	source = android-toolkit.git::git+https://github.com/AnthonyGress/Android-Toolkit.git
 	source = android-toolkit.sh
 	sha256sums = SKIP
-	sha256sums = dfcd6603d29c7b8d88e019b517a2e5c1a7b5ab905a0961a8b81adfa508b258b8
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = android-toolkit-git
