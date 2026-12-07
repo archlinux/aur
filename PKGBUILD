@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=wryme
-pkgver=1.11.0
+pkgver=1.12.0
 pkgrel=1
 _srcdir="wryme-${pkgver}"
 pkgdesc="That calm window where agents come to meet you, as a TUI and desktop app"
@@ -12,7 +12,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('6354ff5d51446c6b4d0d9a38bcec370a1708d0c1c06034157686764f74f6992a')
+sha256sums=('497268fb9412a5203bccebdaa9a2ec93a68d47825db0178760bbe50471840878')
 
 prepare() {
   cd "${_srcdir}"
