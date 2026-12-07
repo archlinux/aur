@@ -1,7 +1,7 @@
 pkgbase = gnatcoll-postgres
 	pkgdesc = GNAT Components Collection - Postgres database support.
 	pkgver = 27.0w
-	pkgrel = 2
+	pkgrel = 3
 	epoch = 1
 	url = https://github.com/AdaCore/gnatcoll-db
 	arch = i686
@@ -14,7 +14,7 @@ pkgbase = gnatcoll-postgres
 	makedepends = texlive-fontsrecommended
 	makedepends = texlive-latexextra
 	depends = gnatcoll-sql
-	depends = postgresql
+	depends = postgresql-libs
 	options = !lto
 	source = https://github.com/charlie5/archlinux-gnatstudio-support/raw/refs/heads/main/gnatstudio-sources-2026/gnatcoll-db-src.tar.gz
 	sha256sums = e78dae022a70f60ecbbee0e1a79b999d706fe078efa149b1664777293b1dfef8

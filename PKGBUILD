@@ -4,7 +4,7 @@
 pkgname=gnatcoll-postgres
 pkgdesc='GNAT Components Collection - Postgres database support.'
 pkgver=27.0w
-pkgrel=2
+pkgrel=3
 epoch=1
 
 _repo_name=gnatcoll-db
@@ -15,7 +15,7 @@ arch=(i686 x86_64)
 license=('GPL-3.0-or-later WITH GCC-exception-3.1')
 options=(!lto)
 
-depends=(gnatcoll-sql postgresql)
+depends=(gnatcoll-sql postgresql-libs)
 makedepends=(gprbuild
              python-sphinx
              python-sphinx_rtd_theme
