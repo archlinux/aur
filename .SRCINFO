@@ -1,0 +1,22 @@
+pkgbase = sonic-topography-git
+	pkgdesc = A desktop music player and 3D audio visualizer.一个桌面音乐播放器和 3D 音乐可视化应用
+	pkgver = 1.2.0.r0.g7236428
+	pkgrel = 1
+	url = https://github.com/yin-yizhen/sonic-topography
+	arch = any
+	license = LicenseRef-custom
+	makedepends = npm
+	makedepends = git
+	makedepends = nvm
+	makedepends = gendesk
+	makedepends = jq
+	makedepends = imagemagick
+	depends = electron42
+	source = sonic-topography.git::git+https://github.com/yin-yizhen/sonic-topography.git
+	source = sonic-topography.js
+	source = sonic-topography.sh
+	sha256sums = SKIP
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+
+pkgname = sonic-topography-git
