@@ -1,0 +1,26 @@
+pkgbase = upgr
+	pkgdesc = One frontend for every package manager: upgrade, search, install and remove from a CLI or a GUI
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://git.dhopcs.org/riley/upgr
+	arch = x86_64
+	arch = aarch64
+	license = MIT OR Apache-2.0
+	makedepends = cargo
+	depends = gcc-libs
+	depends = glibc
+	depends = libglvnd
+	depends = libx11
+	depends = libxcursor
+	depends = libxi
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = libxrandr
+	depends = wayland
+	optdepends = paru: AUR packages
+	optdepends = yay: AUR packages, when paru isn't installed
+	optdepends = xdg-desktop-portal: choosing a directory in the app
+	source = upgr-0.1.0.tar.gz::https://git.dhopcs.org/riley/upgr/archive/v0.1.0.tar.gz
+	sha256sums = 915ad2a6c34457acd3b4dd58836998da95e79ad776b9d0b3451b0e05f2686b7c
+
+pkgname = upgr
