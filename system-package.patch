@@ -1,6 +1,6 @@
 --- a/src/commands/update.rs
 +++ b/src/commands/update.rs
-@@ -89,6 +89,11 @@
+@@ -107,6 +107,11 @@
  /// place. Idempotent — with `force`, reinstalls even when already up to date. The executable it
  /// replaced, or `None` when it was up to date.
  async fn binary(force: bool) -> Result<Option<PathBuf>> {
@@ -12,7 +12,7 @@
      let asset = ASSET.ok_or_else(|| {
          anyhow!(
              "no prebuilt funes binary for this platform ({}/{}) — build from source: {REPO}#building-from-source",
-@@ -282,6 +287,10 @@
+@@ -380,6 +385,10 @@
  /// offline, or the check fails. Never errors and never blocks for long — a short timeout and
  /// any failure just yield no notice, so the check can't break or stall status.
  pub async fn upgrade_notice() -> Option<String> {
@@ -25,9 +25,9 @@
          Ok(Ok(v)) => v,
 --- a/src/main.rs
 +++ b/src/main.rs
-@@ -214,10 +214,10 @@
-     /// flagged by an updated ruleset); needs no source transcript. Cleans the local memory only: it
-     /// does NOT scrub an already-published remote, which the push gate can only stop adding to.
+@@ -215,10 +215,10 @@
+     /// source transcript, and cleans the local memory only: it does NOT scrub an already-published
+     /// remote, which the push gate can only stop adding to.
      Scrub,
 -    /// Update funes in place: download the latest release binary for this platform and replace the
 -    /// running executable, then bring the installed agent integrations to their newest release.
@@ -41,18 +41,17 @@
      },
 --- a/docs/add.md
 +++ b/docs/add.md
-@@ -88,10 +88,13 @@
+@@ -75,9 +75,12 @@
 
  ## Getting the newest integration
 
--`funes update` replaces the binary, then takes each installed integration to what its source now
-+`funes update` takes each installed integration to what its source now
- holds and re-runs its setup, on the host's memory, only when that changed its files. None of an add's
- one-time steps run: no first index, no first push. An install named with `--from` stays as it is,
- and so does a copy no source lists. The update says so.
+-`funes update` replaces the binary, then brings each installed integration to its newest release
++`funes update` brings each installed integration to its newest release
+ and, when its files changed, re-runs its setup on the host's memory. None of an add's one-time
+ steps run.
 +
 +In the Arch Linux package, the binary is managed by pacman. Upgrade the `funes` AUR
 +package to update it; `funes update` (including `--force`) only updates integrations.
 
- Re-running `funes add <agent>` does the same for one agent, and more: it installs on the host's
- memory, or binds the host to the one you name first, and re-runs the integration's setup, which clears what an older funes
+ Re-running `funes add <agent>` does the same for one agent, and always re-runs its setup.
+ `funes remove` first gives a clean slate.
