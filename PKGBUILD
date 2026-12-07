@@ -2,7 +2,7 @@
 pkgname=cranky-git
 # A placeholder, not kept up to date: pkgver() sets the version from the
 # tags when the package is built.
-pkgver=0.14.0.r234.gd8489a9
+pkgver=0.15.0.r98.g026f3ba
 pkgrel=1
 pkgdesc="A minimalist, performant, and modular bar for Hyprland (git version)"
 arch=('x86_64' 'aarch64')
@@ -65,7 +65,7 @@ check() {
 	export CARGO_TARGET_DIR=target
 	export RUSTFLAGS="${RUSTFLAGS:-} --cap-lints warn"
 	# Unit tests only: the integration tests need dbus-daemon, a headless sway
-	# and grim, and tests/architecture.rs is a gate for the repository.
+	# and grim, and crates/app/tests/architecture.rs is a gate for the repository.
 	cargo test --frozen --workspace --lib --bins
 }
 
