@@ -1,9 +1,9 @@
 # Maintainer: CPT-Dawn <ping@cptdawn.dev>
 pkgname=lucent
 _reponame=Lucent
-pkgver=2.1.1
+pkgver=2.2.0
 pkgrel=1
-pkgdesc="The lightest notification daemon for Wayland"
+pkgdesc="Wayland notification daemon and volume/brightness OSD that exits when idle: no memory, no wakeups until it's needed"
 arch=('x86_64' 'aarch64')
 url="https://github.com/CPT-Dawn/Lucent"
 license=('MIT')
@@ -12,8 +12,8 @@ optdepends=('wireplumber: lucent osd volume and mic'
             'brightnessctl: lucent osd brightness')
 makedepends=('cargo')
 provides=("lucent")
-source=("https://github.com/CPT-Dawn/Lucent/archive/refs/tags/v2.1.1.tar.gz")
-sha256sums=('8636fb0b3e44c7bf70e0c59360f673ddfa73c18815971c27e139303b26c8056d')
+source=("https://github.com/CPT-Dawn/Lucent/archive/refs/tags/v2.2.0.tar.gz")
+sha256sums=('12159bc72995f467b1c5f80fd2c114448129ad6741df3eb85d6a18510a65af9d')
 
 build() {
   cd "${_reponame}-${pkgver}"
