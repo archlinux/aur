@@ -1,6 +1,6 @@
 pkgbase = pdserv
 	pkgdesc = The PdServ library provides process data communication mechanisms for Linux real-time applications in user space (i. e. using RT-PREEMPT). The main focus is placed on providing a process-data interface without interfering real-time operation.
-	pkgver = 3.4.1
+	pkgver = 3.5.0
 	pkgrel = 1
 	url = https://gitlab.com/etherlab.org/pdserv
 	arch = x86_64
@@ -9,8 +9,6 @@ pkgbase = pdserv
 	makedepends = cmake
 	makedepends = ninja
 	makedepends = pkgconf
-	depends = gcc-libs
-	depends = glibc
 	depends = gnutls
 	depends = libsasl
 	depends = libyaml
@@ -20,7 +18,7 @@ pkgbase = pdserv
 	optdepends = pdcom: The Data Logging Service (DLS) is a data logging system for EtherLab, that is capable of collecting, compressing and storing high-frequency realtime data. The goal is, to allow the user unlimited and performant access to the stored data.
 	provides = pdserv
 	conflicts = pdserv
-	source = pdserv-3.4.1.tar.gz::https://gitlab.com/etherlab.org/pdserv/-/archive/3.4.1/pdserv-3.4.1.tar.gz
-	sha256sums = 8ed90afafef320cfa37b5be7ff19ad70b1646ac80029b8e1958ab63ce8a1077f
+	source = pdserv::git+https://gitlab.com/etherlab.org/pdserv.git#tag=3.5.0
+	sha256sums = eebc479ddaa73a7a1d3cae70f4b375996e11ce6eb0534eaa92c2e8ec7a3de80b
 
 pkgname = pdserv

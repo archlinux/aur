@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=pdserv
-pkgver=3.4.1
+pkgver=3.5.0
 pkgrel=1
 pkgdesc="The PdServ library provides process data communication mechanisms for Linux real-time applications in user space (i. e. using RT-PREEMPT). The main focus is placed on providing a process-data interface without interfering real-time operation."
 arch=($CARCH)
@@ -11,8 +11,6 @@ provides=(${pkgname})
 conflicts=(${pkgname})
 replaces=()
 depends=(
-    gcc-libs
-    glibc
     gnutls
     libsasl
     libyaml
@@ -33,18 +31,21 @@ optdepends=(
 backup=()
 options=()
 #install=${pkgname}.install
-source=(
-    "${pkgname}-${pkgver}.tar.gz::${url}/-/archive/${pkgver}/${pkgname}-${pkgver}.tar.gz")
+source=("${pkgname}::git+${url}.git#tag=${pkgver}")
+sha256sums=('eebc479ddaa73a7a1d3cae70f4b375996e11ce6eb0534eaa92c2e8ec7a3de80b')
 
-sha256sums=('8ed90afafef320cfa37b5be7ff19ad70b1646ac80029b8e1958ab63ce8a1077f')
+prepare() {
+    git -C "${srcdir}/${pkgname}" clean -dfx
+}
 
 build() {
-    cd "${srcdir}/${pkgname}-${pkgver}"
+    cd "${srcdir}/${pkgname}"
     cmake -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INSTALL_PREFIX=/usr \
         -DPAM_SERVICE_DIR=/etc/security \
-	 -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
-        -Wno-dev \
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+        -DENABLE_PACKAGE_METADATA=OFF \
+        -Wno-author \
         -B build \
         -G Ninja
 
@@ -52,6 +53,5 @@ build() {
 }
 
 package() {
-
-    DESTDIR="${pkgdir}" ninja -C "${srcdir}"/${pkgname}-${pkgver}/build install
+    DESTDIR="${pkgdir}" ninja -C "${srcdir}"/${pkgname}/build install
 }
