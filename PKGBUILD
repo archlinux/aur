@@ -13,10 +13,10 @@ _tag=0.0.26-rc.1
 # and a satellite's hello report. From the release notes.
 _commit=8290259d320249ae049c1d434a6bf41d4ea32d63
 pkgver=${_tag/-rc./rc}
-pkgrel=1
+pkgrel=2
 # The GStreamer this release's patch set was built for. Exact: kahawai and
 # the plugins it loads must agree on one GStreamer.
-_gst=1.28.8
+_gst=1.28.9
 _gst_prefix=/opt/kahawai-gstreamer
 pkgdesc="Self-hosted media streaming: hub, mediahost and transcoder in one binary"
 arch=(x86_64 aarch64)
