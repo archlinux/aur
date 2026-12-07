@@ -1,7 +1,7 @@
 # Maintainer: Claudia Pellegrino <auerhuhn@archlinux.org>
 
 pkgname=wiso-steuer-2027
-pkgver=34.0.1600
+pkgver=34.01.1960
 pkgrel=1
 pkgdesc='File your German tax return for the tax year 2026'
 arch=('x86_64')
@@ -30,23 +30,21 @@ _installer_name="WISOSteuer2027Update$(
 )"
 
 source=(
-  'https://update1.buhl-data.com/ESD/Steuer/2027/WISOSteuer2027.exe'
-  # Uncomment once upstream has published the first updater
-  # "https://download.buhl.de/hotline/db/9/${_installer_name}.exe"
+  "https://download.buhl.de/hotline/db/9/${_installer_name}.exe"
   # Uncomment once upstream has published the manual
   # 'https://update1.buhl-data.com/Steuer/2027/Handbuch_WISO_Steuer_Win.pdf'
   'wiso-steuer-2027.bash'
   'wiso-steuer-2027.desktop'
 )
 
-sha512sums=('SKIP'
+sha512sums=('def3295265f646897cdbca59f7c7ee7697339820e34b74893097ed06a743bafa121be9e402fa3e9e2b3a5d5d72af847b02b5749e070635e4616bf1503a7f2dda'
             # 'SKIP'
             'c89291d1bd8be28e714bf09785702cbccc956423e44c7ebf852292814f9c21ff33a2f5f378e04e75b1feb0fed0533a802f9a48e7e0156f930b071f5fd8c8f0d2'
             'a932940540af52a840a4373af304b28fe4f4bff8fc7548181c95115bd898563dec93d9ef42f8fe459d6acfbf4d08bc0cec00042f7c13d7fb74ec369d16a62b63')
 
 prepare() {
   mkdir -p "${srcdir}/${pkgname}-msi"
-  7z x -o"${srcdir}/${pkgname}-msi" "${srcdir}/WISOSteuer2027.exe"
+  7z x -o"${srcdir}/${pkgname}-msi" "${srcdir}/${_installer_name}.exe"
   # Use a symlink to strip the first three path elements
   mkdir -p "${srcdir}/${pkgname}-staging" \
     "${srcdir}/${pkgname}-tmpextract/PFiles64/WISO"

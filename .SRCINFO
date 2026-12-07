@@ -1,6 +1,6 @@
 pkgbase = wiso-steuer-2027
 	pkgdesc = File your German tax return for the tax year 2026
-	pkgver = 34.0.1600
+	pkgver = 34.01.1960
 	pkgrel = 1
 	url = https://www.buhl.de/produkte/wiso-steuer
 	install = wiso-steuer-2027.install
@@ -18,10 +18,10 @@ pkgbase = wiso-steuer-2027
 	depends = winetricks
 	depends = zenity
 	options = !strip
-	source = https://update1.buhl-data.com/ESD/Steuer/2027/WISOSteuer2027.exe
+	source = https://download.buhl.de/hotline/db/9/WISOSteuer2027Update341960.exe
 	source = wiso-steuer-2027.bash
 	source = wiso-steuer-2027.desktop
-	sha512sums = SKIP
+	sha512sums = def3295265f646897cdbca59f7c7ee7697339820e34b74893097ed06a743bafa121be9e402fa3e9e2b3a5d5d72af847b02b5749e070635e4616bf1503a7f2dda
 	sha512sums = c89291d1bd8be28e714bf09785702cbccc956423e44c7ebf852292814f9c21ff33a2f5f378e04e75b1feb0fed0533a802f9a48e7e0156f930b071f5fd8c8f0d2
 	sha512sums = a932940540af52a840a4373af304b28fe4f4bff8fc7548181c95115bd898563dec93d9ef42f8fe459d6acfbf4d08bc0cec00042f7c13d7fb74ec369d16a62b63
 
