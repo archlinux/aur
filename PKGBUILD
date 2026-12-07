@@ -3,7 +3,7 @@
 _lang=typst
 _pkgname="tree-sitter-$_lang"
 pkgname="$_pkgname-git"
-pkgver=v0.11.0.r3.g3924cb9
+pkgver=v0.11.0.r13.g46cf4de
 pkgrel=1
 pkgdesc="Typst grammar for tree-sitter"
 arch=('x86_64')
@@ -24,7 +24,7 @@ pkgver() {
 
 prepare() {
   cd "$_pkgname"
-  tree-sitter generate --no-bindings src/grammar.json
+  tree-sitter generate src/grammar.json
 }
 
 build() {
