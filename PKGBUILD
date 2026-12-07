@@ -4,7 +4,7 @@
 _pkgauthor=yamafaktory
 _pkgname=jql
 pkgname=${_pkgname}-bin
-pkgver=9.0.5
+pkgver=9.0.6
 _pkgvername=jql-v${pkgver}
 pkgrel=1
 pkgdesc='A JSON Query Language CLI tool'
@@ -24,12 +24,12 @@ source=("PERFORMANCE-${pkgver}.md::${_urlraw}/PERFORMANCE.md"
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgvername}-${_barch[0]}-unknown-linux-musl.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgvername}-${_barch[1]}-unknown-linux-musl.tar.gz")
 
-sha256sums=('de6ce715b44970a71d6ae7d476bfe9ab8e6c3c512b88a2af3ca5da4da89848d5'
+sha256sums=('bf85a573ad9d27000bbbed982b6026b17c18c24f0437b7944b409fdf6966d589'
             '9c838d764df73a54555ceca5d5b4ee92be4e3ed846af876b0d992dd1f1694ada'
             'a2d0e76cc3e9053d72ab5372728ae01c3c323848db4d3c40d713f9de62be30cc'
             '2282729282450a05a4908270ed7685dfc6aa0c3e86f2352cf4daa252c4cf6bf8')
-sha256sums_x86_64=('6fcee875408f325503f65c84fe7d4175b6702fa8e551c4b29ab38fba13a96aa2')
-sha256sums_aarch64=('2f4d893c65c9d3e95da0429676da700d2a678a7e21702e3db120a53c36e42d82')
+sha256sums_x86_64=('1db7b9411afaade0a3233f13779ad547e2336639913af9092a84a2c67691beb1')
+sha256sums_aarch64=('879a659300f549aa6c7f5c1a82970b4ac0ac0e133dc44dbc07108c968eb4a89a')
 
 package() {
     cd "${srcdir}" || exit 1
