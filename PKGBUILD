@@ -3,7 +3,7 @@ pkgver=1.30.2
 pkgrel=1
 pkgdesc="Zed editor with globalization support (pre-built binary)"
 arch=('x86_64' 'aarch64')
-url="https://github.com/wenyinos/ZedG"
+url="https://github.com/WenYin-Community/ZedG"
 license=('AGPL-3.0-or-later' 'Apache-2.0' 'GPL-3.0-or-later')
 # 只提供 zedg 命令:不再安装 /usr/bin/zed,故不再 provide zed。
 # 但仍需与官方 zed 包冲突——两者都会安装 dev.zed.Zed.desktop。
@@ -11,8 +11,8 @@ provides=('zedg')
 conflicts=('zedg' 'zed')
 options=('!strip' '!debug')
 
-source_x86_64=("https://github.com/wenyinos/ZedG/releases/download/v${pkgver}/zedg-zh-cn-linux-x86_64-v${pkgver}.tar.gz")
-source_aarch64=("https://github.com/wenyinos/ZedG/releases/download/v${pkgver}/zedg-zh-cn-linux-aarch64-v${pkgver}.tar.gz")
+source_x86_64=("https://github.com/WenYin-Community/ZedG/releases/download/v${pkgver}/zedg-zh-cn-linux-x86_64-v${pkgver}.tar.gz")
+source_aarch64=("https://github.com/WenYin-Community/ZedG/releases/download/v${pkgver}/zedg-zh-cn-linux-aarch64-v${pkgver}.tar.gz")
 
 sha256sums_x86_64=('8d9fc303423d54971bdb310e37813b1beba82500a9087b00e5f03c630901fcde')
 sha256sums_aarch64=('b4a0bcc985c7496e9b339da8b42862c7a8fecacd7039288e6af30ff93c5957ff')
