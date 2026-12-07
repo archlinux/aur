@@ -4,7 +4,7 @@ _rawname="SMB3-Foundry"
 _pkgbase="smb3-foundry"
 pkgname="${_pkgbase}-git"
 pkgver=1.6.r66.gd907aafd
-pkgrel=2
+pkgrel=3
 pkgdesc="A modern Super Mario Bros. 3 level editor (development version)"
 arch=('x86_64')
 url="https://github.com/mchlnix/${_rawname}"
@@ -63,7 +63,7 @@ build() {
 
   # Build the Rust extension modules with maturin
   for crate in r6502 rsmb3parse; do
-    msg2 "Building Rust module: $crate"
+    echo "  -> Building Rust module: $crate"
     (
       cd "rust/$crate"
       maturin build --release --strip
@@ -86,7 +86,7 @@ package() {
 
   # 2. Install the Rust extension wheels into the Python site-packages
   for crate in r6502 rsmb3parse; do
-    msg2 "Installing Python wheel for: $crate"
+    echo "  -> Installing Python wheel for: $crate"
     python -m installer --destdir="$pkgdir" \
       "rust/$crate/target/wheels/"*.whl
   done
