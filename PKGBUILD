@@ -1,25 +1,22 @@
 # Maintainer: ensky0 <ensky0 at gmail dot com>
 pkgname=tildaz-bin
 _pkgname=tildaz
-pkgver=0.10.10
+pkgver=0.10.11
 pkgrel=1
 pkgdesc='Quake-style drop-down terminal for Wayland, built on libghostty-vt'
 arch=('x86_64' 'aarch64')
 url='https://github.com/ensky0/tildaz'
 license=('AGPL-3.0-or-later')
-depends=('glibc' 'libxkbcommon' 'freetype2' 'fontconfig')
-optdepends=('harfbuzz: ligature rendering'
-            'dbus: KDE Plasma global hotkey (KGlobalAccel)'
-            'glib2: GNOME / Cinnamon Shell extension settings'
-            'libglvnd: GPU rendering (EGL / GLES)'
-            'mesa: GPU rendering (GBM buffers)')
+# Same list as the official packages (dist/linux/package.sh, #865).
+depends=('glibc' 'libxkbcommon' 'freetype2' 'fontconfig' 'harfbuzz' 'dbus' 'glib2'
+         'libglvnd' 'mesa' 'xdg-utils')
 provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}")
 options=('!strip' '!debug')
 source_x86_64=("${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('a89a1d84060e9cd69ec2126ad9b4242c7dc5a5fb526113b203656d1c9e00e5c5')
-sha256sums_aarch64=('aaae362edf22a084161c508698e616bfc47517a753b90f7453894519b4b80823')
+sha256sums_x86_64=('f4a82db9867da5ef78e0f2428bcf7f80e85dd279caeaac7fc30c517123448e18')
+sha256sums_aarch64=('e8bdf1274df8d5b5bdb8fe4fdc7a74d25dc6a10c6c34032c74452952cde8bde2')
 
 package() {
   cd "${srcdir}/${_pkgname}-v${pkgver}-linux-${CARCH}"
