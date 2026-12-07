@@ -1,0 +1,17 @@
+pkgbase = ida-mcp-bin
+	pkgdesc = Headless IDA Pro MCP Server (Rust binary)
+	pkgver = 9.5.2
+	pkgrel = 1
+	url = https://github.com/blacktop/ida-mcp-rs
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = ida-mcp
+	conflicts = ida-mcp
+	options = !debug
+	source_x86_64 = ida-mcp-bin_9.5.2_x86_64.tar.gz::https://github.com/blacktop/ida-mcp-rs/releases/download/v9.5.2/ida-mcp_9.5.2_linux_x86_64.tar.gz
+	sha256sums_x86_64 = 50f20bbeccbac1bd6bf87ef6db392ea802174b6456a4572d7a931d7d48aaf693
+	source_aarch64 = ida-mcp-bin_9.5.2_aarch64.tar.gz::https://github.com/blacktop/ida-mcp-rs/releases/download/v9.5.2/ida-mcp_9.5.2_linux_arm64.tar.gz
+	sha256sums_aarch64 = 6cebc28f9f1845efec1ccd0c61ee0aeaf3bd89e1a52536db3ce5d12988a9b558
+
+pkgname = ida-mcp-bin
