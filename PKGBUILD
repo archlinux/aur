@@ -3,7 +3,7 @@
 _pkgname=vial-keychron
 _Pkgname=Vial
 pkgname=vial-keychron-git
-pkgver=r701.99b73db
+pkgver=r717.e330207
 pkgrel=1
 pkgdesc="Vial is an open-source cross-platform (Windows, Linux and Mac) GUI and a QMK fork for configuring your keyboard in real time, similar to VIA. Keychron branch."
 arch=('x86_64' 'i686')

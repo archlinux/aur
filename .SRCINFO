@@ -1,6 +1,6 @@
 pkgbase = vial-keychron-git
 	pkgdesc = Vial is an open-source cross-platform (Windows, Linux and Mac) GUI and a QMK fork for configuring your keyboard in real time, similar to VIA. Keychron branch.
-	pkgver = r701.99b73db
+	pkgver = r717.e330207
 	pkgrel = 1
 	url = https://github.com/Tymon3310/vial-gui
 	arch = x86_64
