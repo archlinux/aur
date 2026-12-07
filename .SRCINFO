@@ -1,6 +1,6 @@
 pkgbase = arch-smart-update
 	pkgdesc = Intelligent update advisor and wrapper for Arch Linux and derivatives
-	pkgver = 3.31.2
+	pkgver = 3.32.0
 	pkgrel = 1
 	url = https://github.com/motorrin/arch-smart-update
 	arch = any
@@ -45,7 +45,7 @@ pkgbase = arch-smart-update
 	optdepends = gamemode: to postpone background checks when gaming
 	optdepends = snap-pac: for automatic Btrfs snapshots on update (if using snapper)
 	optdepends = psmisc: for alternative pacman lock detection using fuser
-	source = arch-smart-update-3.31.2.tar.gz::https://github.com/motorrin/arch-smart-update/archive/refs/tags/v3.31.2.tar.gz
-	sha256sums = e502ecf5d59427ef00b8abebebdf2fa1627b17168bad629ee86a7ccc5c4972bf
+	source = arch-smart-update-3.32.0.tar.gz::https://github.com/motorrin/arch-smart-update/archive/refs/tags/v3.32.0.tar.gz
+	sha256sums = 57865d2be4be1231ab1662d04774c0b44712bfc40513f1a085f236aa46519cf1
 
 pkgname = arch-smart-update
