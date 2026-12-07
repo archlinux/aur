@@ -9,6 +9,8 @@ pkgrel=1
 arch=('i686' 'x86_64')
 url="https://git.kernel.org/pub/scm/network/ofono/phonesim.git"
 license=('GPL-2.0-or-later')
+provides=("${_name}")
+conflicts=("${_name}")
 depends=('qt5-declarative' 'libpng' 'freetype2' 'libsm' 'libice' 'libxrender' 'fontconfig' 'libxext' 'libx11' 'harfbuzz' 'libxcb' 'graphite' 'libxau' 'libxdmcp')
 makedepends=('git' 'gcc')
 

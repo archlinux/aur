@@ -22,6 +22,8 @@ pkgbase = phonesim-git
 	depends = graphite
 	depends = libxau
 	depends = libxdmcp
+	provides = phonesim
+	conflicts = phonesim
 	source = phonesim::git+https://git.kernel.org/pub/scm/network/ofono/phonesim.git
 	sha512sums = SKIP
 
