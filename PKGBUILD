@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=versitygw
-pkgver=1.11.0
+pkgver=1.12.0
 pkgrel=1
 pkgdesc='S3 object storage server for a filesystem'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ makedepends=('go')
 backup=('etc/versitygw.d/example.conf'
         'etc/versitygw.d/example-iam.conf')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('97d35b99ce46c23c56723dbc46526de17b3b23e33b00e8044e9e3f420a3927c4')
+sha256sums=('e6d0d149767e2b11862ebaec16f785f480ba2e423a60f16f2134fd941d7d6cf4')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
