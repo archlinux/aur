@@ -1,6 +1,6 @@
 pkgbase = gremlins-bin
 	pkgdesc = Mutation testing for Go
-	pkgver = 0.7.0
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/go-gremlins/gremlins
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = gremlins-bin
 	provides = gremlins
 	conflicts = gremlins
 	options = !debug
-	source_x86_64 = gremlins-bin-0.7.0-x86_64.tar.gz::https://github.com/go-gremlins/gremlins/releases/download/v0.7.0/gremlins_0.7.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = fea655ddc0719109637698dae8bdca4b7d286e6d3975d7db8666fac2a2664686
-	source_aarch64 = gremlins-bin-0.7.0-aarch64.tar.gz::https://github.com/go-gremlins/gremlins/releases/download/v0.7.0/gremlins_0.7.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 4aa8b314bee05faba5eabd237d4f2989e3da168a4f1d21f479b01c9fea7df169
+	source_x86_64 = gremlins-bin-0.8.0-x86_64.tar.gz::https://github.com/go-gremlins/gremlins/releases/download/v0.8.0/gremlins_0.8.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 9308a3f2523a19ce6938ddd12912b61f8cc45c4ef39e9d9f7560032968518de0
+	source_aarch64 = gremlins-bin-0.8.0-aarch64.tar.gz::https://github.com/go-gremlins/gremlins/releases/download/v0.8.0/gremlins_0.8.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = d4c8b27519b68d32a2d21f439affe4950756b529c3a63b57a0e6d48312d7a5a4
 
 pkgname = gremlins-bin
