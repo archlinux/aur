@@ -8,7 +8,7 @@ pkgname=(
 )
 pkgbase=vencord
 _pkgname=Vencord
-pkgver=1.15.20
+pkgver=1.15.21
 pkgrel=1
 pkgdesc="The cutest Discord client mod"
 arch=(any)
@@ -21,7 +21,7 @@ makedepends=(
     pnpm
 )
 source=("git+$_ghurl.git#tag=v$pkgver")
-sha256sums=('3aa388a6f241fe7e7cd01c7b5e53a57524895ee6a786d802edeb1558f285a5b7')
+sha256sums=('55ab0e562fc92326d1e58bae0b0565fb1512f88658f6a58569d97e4a6768960c')
 
 prepare() {
     cd "$srcdir"/$_pkgname
