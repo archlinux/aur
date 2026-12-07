@@ -1,7 +1,7 @@
 # Maintainer: illusory <becomeillusory@gmail.com>
 # 自用维护：仅信任官方 GitHub release 资产，sha256 锁定官方 SHA256SUMS.txt。
 pkgname=wordcraft-private-bin
-pkgver=0.20.1
+pkgver=0.20.2
 pkgrel=4
 pkgdesc='自用维护：开源 clean-room 版 Microsoft Word 替代（纯 Rust 字处理器），上游 storytold/wordcraft'
 arch=('x86_64')
@@ -24,7 +24,7 @@ optdepends=('alsa-lib: sound support'
             'xdg-desktop-portal: native desktop integration and file dialogs'
             'cups: printing support')
 source=("https://github.com/storytold/wordcraft/releases/download/v${pkgver}/wordcraft-${pkgver}-linux-x86_64.pkg.tar.zst")
-sha256sums=('5579e00dfe550d801bf75c58a8d3f723d7ad7ace18c32e595db047705eb410a2')
+sha256sums=('0b3b5e7863bb073fb5a0c4b55c86ba7a6d3c70858cb6d28097cc364ef9e6d4d7')
 
 package() {
   bsdtar -xf "$srcdir/wordcraft-$pkgver-linux-x86_64.pkg.tar.zst" \
