@@ -563,10 +563,17 @@ class GoQuarkDownloader:
         self.ensure_goquark()
         target_dir = self.out_dir
         target_dir.mkdir(parents=True, exist_ok=True)
-        proc = self._run([self.cfg.goquark_bin, "download", fid, str(target_dir / local_name)],
-                         timeout=120)
-        if proc.returncode != 0:
-            return DownloadResult(ok=False, fid=fid, error=(proc.stdout + proc.stderr).strip())
+        try:
+            proc = self._run([self.cfg.goquark_bin, "download", fid, str(target_dir / local_name)],
+                             timeout=120)
+            if proc.returncode != 0:
+                text = (proc.stdout + proc.stderr).strip()
+                # "已存在" 之类的入队失败信息可能其实任务已在队列，交给 wait_download 判断
+                if "already" not in text.lower() and "exist" not in text.lower():
+                    return DownloadResult(ok=False, fid=fid, error=text)
+        except subprocess.TimeoutExpired:
+            # goquark download 只是异步入队；CLI 卡住不代表任务失败，继续轮询队列即可
+            LOG.warning("goquark download 入队调用超时（任务可能仍在下载）：fid=%s", fid)
         # goquark download 是异步入队；等待队列里该任务完成
         if not self.wait_download(fid):
             return DownloadResult(ok=False, fid=fid, error="下载队列超时或未完成")
@@ -773,7 +780,7 @@ class ShareHarvester:
             for e in entries:
                 name = safe_component(str(e.get("file_name") or ""))
                 child = f"{share_path}/{name}".strip("/")
-                if e.get("dir") or e.get("file_type") in (0, "0"):
+                if e.get("dir") or e.get("file_type") in (0, "0") or not e.get("file"):
                     if self.only.startswith(child + "/") or self.only in child:
                         filtered.append(e)
                 elif share_path == self.only or self.only in share_path:
@@ -781,6 +788,11 @@ class ShareHarvester:
             entries = filtered
             if not entries:
                 return [], True
+        # 只转存文件，不转存目录：转存文件夹会按整棵子树计文件数，
+        # 轻易超过用户等级的单次转存上限。目录通过分享 API 递归遍历，单独处理其文件。
+        entries = [e for e in entries if e.get("file") and not e.get("dir")]
+        if not entries:
+            return [], True
         fids = [str(e.get("fid") or "") for e in entries]
         tokens = [str(e.get("share_fid_token") or "") for e in entries]
         saved_top: List[str] = []
@@ -805,7 +817,8 @@ class ShareHarvester:
             # 下载：只处理本批里的文件；文件夹递归由主循环逐文件夹转存处理。
             # save_as_top_fids 的顺序与提交的 fid_list 一一对应，因此按索引配对。
             for i, entry in enumerate(batch_entries):
-                if entry.get("dir") or entry.get("file"):
+                # API 条目中 file=true 表示普通文件；只有文件才下载，目录由主循环递归处理。
+                if entry.get("dir") or not entry.get("file"):
                     continue
                 if self.max_files and self._files_done >= self.max_files:
                     LOG.info("达到 --max-files=%d，跳过其余文件", self.max_files)
@@ -865,10 +878,15 @@ class ShareHarvester:
                 if self.dry_run:
                     LOG.info("[dry-run] 删除网盘顶层副本：%s", saved_top)
                 else:
-                    self.client.delete_files(saved_top)
-                    if self.purge_recycle:
-                        self.client.purge_recycle(saved_top)
-                    LOG.info("  已删除本轮转存的 %d 个顶层副本", len(saved_top))
+                    try:
+                        self.client.delete_files(saved_top)
+                        if self.purge_recycle:
+                            self.client.purge_recycle(saved_top)
+                        LOG.info("  已删除本轮转存的 %d 个顶层副本", len(saved_top))
+                    except QuarkError as exc:
+                        # 清理是非关键步骤：上一轮的同名任务可能仍在处理导致 23004；
+                        # 不应因此中止整个下载流程，只记录告警。
+                        LOG.warning("  清理网盘副本失败（不影响已下载文件）：%s", exc)
             elif saved_top and not ok:
                 LOG.warning("本轮有下载失败，保留 %d 个网盘副本便于排查", len(saved_top))
 
