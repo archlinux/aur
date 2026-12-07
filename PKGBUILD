@@ -1,6 +1,6 @@
 # Maintainer: Guru <anjanaya@gmail.com>
 pkgname=forgejo-mcp-bin
-pkgver=3.6.0
+pkgver=3.7.0
 pkgrel=1
 pkgdesc="MCP server for Forgejo integration with AI assistants like Claude, the binary package"
 arch=('x86_64' 'aarch64')
@@ -11,8 +11,8 @@ provides=('forgejo-mcp')
 conflicts=('forgejo-mcp')
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://git.b4mad.industries/agentic-forges/forgejo-mcp/releases/download/v${pkgver}/forgejo-mcp_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://git.b4mad.industries/agentic-forges/forgejo-mcp/releases/download/v${pkgver}/forgejo-mcp_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('7f29d6e3c452f74f920fa06f89e7ad7f0c0047f39522cb36ff596f0cdd9fe069')
-sha256sums_aarch64=('960d0a3b2d9121cb2b48b0759713f5f29bf5274d4df9bf91aa62e9e3561d7c16')
+sha256sums_x86_64=('d7ea86d972afd915ffc5318fe41984871a8f5a9d6b14ad1a381d3e9972f174b2')
+sha256sums_aarch64=('7913d67b5d7b84857992d5e8e13fbf7da3e5c8a13395cf793499465f627f516b')
 
 package() {
     local _arch=amd64
