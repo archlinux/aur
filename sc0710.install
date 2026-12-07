@@ -6,6 +6,61 @@ DRV_NAME="sc0710"
 FW_LIB="/usr/lib/sc0710/sc0710-firmware-lib.sh"
 EXTRACT_SCRIPT="/usr/lib/sc0710/extract-firmware.sh"
 
+# Generic names shared with the mz0380 (4K60 Pro MK.1) package: create them only
+# when free, remove them only while they still point to sc0710. They are not
+# package files, so the two packages never conflict over them.
+ALIASES=(
+    "/usr/bin/capture-card-cli:/usr/bin/sc0710-cli"
+    "/usr/bin/capture-card-gui:/usr/bin/sc0710-gui"
+)
+
+_alias_is_ours() {
+    [[ -L "$1" ]] || return 1
+    [[ "$(basename "$(readlink "$1")")" == sc0710-* ]]
+}
+
+create_aliases() {
+    local pair link target
+    for pair in "${ALIASES[@]}"; do
+        link="${pair%%:*}"
+        target="${pair#*:}"
+        [[ -x "$target" ]] || continue
+        if [[ ! -e "$link" && ! -L "$link" ]] || _alias_is_ours "$link"; then
+            ln -sfn "$target" "$link"
+        else
+            echo "note: ${link} already belongs to another driver; use ${target##*/}."
+        fi
+    done
+}
+
+remove_aliases() {
+    local pair link
+    for pair in "${ALIASES[@]}"; do
+        link="${pair%%:*}"
+        if _alias_is_ours "$link"; then
+            rm -f "$link"
+        fi
+    done
+}
+
+# The 4K60 Pro MK.1 (12ab:0371) is a different chip with its own driver.
+mk1_present() {
+    local dev
+    for dev in /sys/bus/pci/devices/*; do
+        [[ -r "$dev/vendor" && -r "$dev/device" ]] || continue
+        [[ "$(<"$dev/vendor")" == "0x12ab" && "$(<"$dev/device")" == "0x0371" ]] && return 0
+    done
+    return 1
+}
+
+print_mk1_note() {
+    mk1_present || return 0
+    echo "Note: an Elgato 4K60 Pro MK.1 (12ab:0371) was found. This package does not"
+    echo "drive it; the MK.1 uses the separate mz0380 driver:"
+    echo "  yay -S mz0380-dkms-git      (https://github.com/Nakildias/mz0380)"
+    echo ""
+}
+
 is_ecp5_card() {
     if [[ -f "$FW_LIB" ]]; then
         # shellcheck source=/dev/null
@@ -131,8 +186,10 @@ post_install_common() {
         echo "Detected card: none (no 12ab:0710 device found)"
     fi
     echo ""
+    print_mk1_note
+    create_aliases
     echo "Manage the driver with:"
-    echo "  sc0710-cli --status"
+    echo "  sc0710-cli --status   (or capture-card-cli, if not taken by another driver)"
     echo "  sc0710-cli --help"
     echo ""
 
@@ -173,4 +230,8 @@ _dkms_finalize() {
 
 pre_remove() {
     _dkms_cleanup
+}
+
+post_remove() {
+    remove_aliases
 }
