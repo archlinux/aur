@@ -7,7 +7,7 @@ pkgname=(
   apparmor.d-base
   apparmor.d-tools
 )
-pkgver=0.4916.0
+pkgver=0.4917.0
 pkgrel=1
 pkgdesc="Full set of apparmor profiles"
 arch=('x86_64' 'armv6h' 'armv7h' 'aarch64')
@@ -17,7 +17,7 @@ depends=('apparmor>=4.1.3' 'apparmor<5.0.0')
 makedepends=('go' 'git' 'just')
 source=("https://github.com/roddhjav/$pkgbase/releases/download/v$pkgver/$pkgbase-$pkgver.tar.gz"
         "https://github.com/roddhjav/$pkgbase/releases/download/v$pkgver/$pkgbase-$pkgver.tar.gz.asc")
-sha512sums=('d65d0afa2f562fa2c9f497767c1c11faddf46d197765c8262f90c3b4c82c450b4b5d236298099238fb1e6404f33bb105a9e1f303fe7961aab86bc5695d0d6fdd'
+sha512sums=('36219c10ad759d41186b41eb4c8f560485563e692c01b3d453e9e24c8f4da3d68a1382fdb90461f850909e84fccf75572d54adcd52b5f4abc603161f683b37f8'
             'SKIP')
 
 # The public key is found at https://pujol.io/keys
