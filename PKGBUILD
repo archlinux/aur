@@ -1,7 +1,7 @@
 # Maintainer: Cassidy Marble <cassidy at marble dot sh>
 # shellcheck disable=SC2034,SC2154
 pkgname=lattice-ircd-bin
-pkgver=0.1.1
+pkgver=0.1.3
 pkgrel=1
 pkgdesc="Post-quantum IRC server with mandatory ML-DSA mutual TLS (prebuilt)"
 url="https://github.com/Mosaic-Software-SpA/lattice-ircd"
@@ -18,14 +18,14 @@ options=('!strip' '!debug')
 
 # The aur-bin GitHub workflow keeps this owner in sync with the repository
 # and recalculates the payload checksum from the release asset before makepkg
-# runs. The committed values match the current 0.1.1 release so the recipe can
+# runs. The committed values match the current 0.1.3 release so the recipe can
 # be uploaded to the AUR as-is.
 _github_repo=Mosaic-Software-SpA/lattice-ircd
 
 source=("lattice-ircd-$pkgver-$CARCH.tar.gz::https://github.com/$_github_repo/releases/download/v$pkgver/lattice-ircd-$pkgver-$CARCH.tar.gz"
         "lattice-ircd.service"
         "lattice-ircd.sysusers")
-sha256sums=('f845b907861f0b117c9607c92f2998d440464055127fc10d37383a59b57fd8dd'
+sha256sums=('b271364dffa972380f4afb9ed1b0481703ad525190c524bcf651d9ed10f90822'
             'e6f0f9a0e59191dcfa96b1aa9c6865fe93a2842d698021a72aedcc41d3b239a5'
             'fc24b933e5d26343405362c677bc82cb24ee5568a8b92727a06a68092429f95c')
 

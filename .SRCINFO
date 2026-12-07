@@ -1,6 +1,6 @@
 pkgbase = lattice-ircd-bin
 	pkgdesc = Post-quantum IRC server with mandatory ML-DSA mutual TLS (prebuilt)
-	pkgver = 0.1.1
+	pkgver = 0.1.3
 	pkgrel = 1
 	url = https://github.com/Mosaic-Software-SpA/lattice-ircd
 	install = lattice-ircd-bin.install
@@ -14,10 +14,10 @@ pkgbase = lattice-ircd-bin
 	conflicts = lattice-ircd
 	options = !strip
 	options = !debug
-	source = lattice-ircd-0.1.1-x86_64.tar.gz::https://github.com/Mosaic-Software-SpA/lattice-ircd/releases/download/v0.1.1/lattice-ircd-0.1.1-x86_64.tar.gz
+	source = lattice-ircd-0.1.3-x86_64.tar.gz::https://github.com/Mosaic-Software-SpA/lattice-ircd/releases/download/v0.1.3/lattice-ircd-0.1.3-x86_64.tar.gz
 	source = lattice-ircd.service
 	source = lattice-ircd.sysusers
-	sha256sums = f845b907861f0b117c9607c92f2998d440464055127fc10d37383a59b57fd8dd
+	sha256sums = b271364dffa972380f4afb9ed1b0481703ad525190c524bcf651d9ed10f90822
 	sha256sums = e6f0f9a0e59191dcfa96b1aa9c6865fe93a2842d698021a72aedcc41d3b239a5
 	sha256sums = fc24b933e5d26343405362c677bc82cb24ee5568a8b92727a06a68092429f95c
 
