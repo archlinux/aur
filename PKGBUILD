@@ -1,7 +1,7 @@
 # Maintainer: Miguel Regueiro <miguelpr4242@gmail.com>
 
 pkgname=camilo
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc='Terminal camera app for Kitty'
 arch=('x86_64')
@@ -18,7 +18,7 @@ optdepends=('kitty: recommended terminal with graphics protocol support')
 conflicts=('camilo-bin')
 options=('!lto')
 source=("${pkgname}-${pkgver}.crate::https://static.crates.io/crates/${pkgname}/${pkgname}-${pkgver}.crate")
-sha256sums=('b1ba9c01e4bcd8171f17c015be0fb448eb96f1b62f156eaef8476a5d6c9375fb')
+sha256sums=('87d7757ef1e79ec448541450546419b8670c26961c84be835de569b7b15b6f95')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
