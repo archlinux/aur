@@ -2,7 +2,7 @@
 
 pkgname=opencrabs-bin
 pkgver=0.6.2
-pkgrel=1
+pkgrel=2
 pkgdesc='Autonomous, self-improving AI agent in a single Rust binary (prebuilt)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/opencrabs/opencrabs'
@@ -17,8 +17,8 @@ source=("opencrabs-${pkgver}-LICENSE.md::https://raw.githubusercontent.com/openc
 source_x86_64=("${_release}/opencrabs-v${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("${_release}/opencrabs-v${pkgver}-linux-arm64.tar.gz")
 sha256sums=('f996b971825089bcd77a5dedda20ecfe7f0bd44f73238caa8467a21c1ed4e44c')
-sha256sums_x86_64=('223b95766c1f1056d30cc951807f5bf5b5fd70b3a17ab352f6e1955bbe0a0db8')
-sha256sums_aarch64=('2e9c6d2a8a9aeb698012df0032c54f0345e5c4ff1a56be8dafca9c23f48b0f56')
+sha256sums_x86_64=('5ab49620fd8ff6cabbed0b6d1eb866e6642482c5e1b2b6368934c271c7c43a60')
+sha256sums_aarch64=('346644cb7b39f5ef4426134e40be04eec14ac341736a1e7646a25bbf5f686ea2')
 
 _home_env() {
   export HOME="${srcdir}/home"
