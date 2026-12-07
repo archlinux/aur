@@ -1,0 +1,27 @@
+pkgbase = kemoji-steamos-bin
+	pkgdesc = KDE emoji data and QML components built for SteamOS 3.9.5
+	pkgver = 0.2.r126.g161aa2a
+	pkgrel = 1
+	url = https://invent.kde.org/libraries/kemoji
+	arch = x86_64
+	license = LGPL-2.0-or-later
+	license = LGPL-3.0-only
+	license = Unicode-3.0
+	depends = ki18n>=6.28
+	depends = ki18n<6.29
+	depends = kirigami>=6.28
+	depends = kirigami<6.29
+	depends = qt6-base>=6.11.1
+	depends = qt6-base<6.12
+	depends = qt6-declarative>=6.11.1
+	depends = qt6-declarative<6.12
+	provides = kemoji=0.2.r126.g161aa2a
+	conflicts = kemoji
+	conflicts = kemoji-git
+	noextract = kemoji-git-0.2.r126.g161aa2a-1-x86_64.pkg.tar.zst
+	options = !strip
+	options = !debug
+	source = https://github.com/tguruslan/plasma-keyboard-full/releases/download/v0.1.0-steamos/kemoji-git-0.2.r126.g161aa2a-1-x86_64.pkg.tar.zst
+	sha256sums = cdb5f977d4e5701c9c18dd11a1e6cad9719997e6626e8c2d3b1804a64956fe31
+
+pkgname = kemoji-steamos-bin
