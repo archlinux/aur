@@ -1,0 +1,16 @@
+pkgbase = thanks-stars-bin
+	pkgdesc = Star the GitHub repositories of your project's dependencies
+	pkgver = 0.10.1
+	pkgrel = 1
+	url = https://github.com/kenzo-pj/thanks-stars
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	provides = thanks-stars
+	conflicts = thanks-stars
+	options = !debug
+	source_x86_64 = thanks-stars-bin-0.10.1-x86_64.tar.gz::https://github.com/kenzo-pj/thanks-stars/releases/download/v0.10.1/thanks-stars-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = acc030c24fa57b20d0c29b636ad69ad3d31f3976804c3e108e7fa63036a40bc3
+
+pkgname = thanks-stars-bin
