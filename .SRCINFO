@@ -1,6 +1,6 @@
 pkgbase = hyprmoncfg
 	pkgdesc = Terminal-first monitor configurator and auto-switching daemon for Hyprland
-	pkgver = 1.30.3
+	pkgver = 1.30.4
 	pkgrel = 1
 	url = https://github.com/crmne/hyprmoncfg
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = hyprmoncfg
 	conflicts = hyprmoncfg-bin
 	conflicts = hyprmoncfg-git
 	options = !debug
-	source = hyprmoncfg-1.30.3.tar.gz::https://github.com/crmne/hyprmoncfg/archive/refs/tags/v1.30.3.tar.gz
-	source = hyprmoncfg-1.30.3-deps.tar.xz::https://github.com/crmne/hyprmoncfg/releases/download/v1.30.3/hyprmoncfg-1.30.3-deps.tar.xz
-	sha256sums = d18edc2ed4334943087189e3805b816c5f90bdaa624d64c2426ec516595e541a
-	sha256sums = 70e6bd13f4c344f1be898479284e78f810e0d3eff1b72783e4c59647c88eef45
+	source = hyprmoncfg-1.30.4.tar.gz::https://github.com/crmne/hyprmoncfg/archive/refs/tags/v1.30.4.tar.gz
+	source = hyprmoncfg-1.30.4-deps.tar.xz::https://github.com/crmne/hyprmoncfg/releases/download/v1.30.4/hyprmoncfg-1.30.4-deps.tar.xz
+	sha256sums = 65da07c5eb3dd89ba6ee8d74b10669bd103c5f899db3109e983f51444a7ed50f
+	sha256sums = 6272b6a585e31a7e41f2e2b61ff90ad3ce450ed897b593d29d1b1af2ce78ec4e
 
 pkgname = hyprmoncfg
