@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=voicenux
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="VoiceMod for Linux. Real-time voice changer and soundboard for PipeWire"
 arch=('x86_64')
@@ -22,7 +22,7 @@ optdepends=('xdg-desktop-portal: global shortcuts')
 # set in upstream's release profile.
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/voicenux/voicenux/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('061f8d9cbb081b362922fe0dedfdff32cd52220e17a1bf9af68a4b13dee6d8c3')
+sha256sums=('4a1d9a9fdc719aeac9530411e21cd96e5322d21b77db88670c50aed586bd155d')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
