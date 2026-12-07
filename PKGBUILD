@@ -3,22 +3,28 @@
 pkgname=libadalang
 pkgdesc="A high performance semantic engine for the Ada programming language."
 pkgver=27.0w
-pkgrel=1
+pkgrel=2
 epoch=2
 
 url="https://github.com/AdaCore/libadalang"
 arch=(x86_64)
-license=(Apache-2.0)
+license=('Apache-2.0 WITH LLVM-exception')
 
-depends=(gnatcoll-gmp langkit)
+depends=(gnatcoll-gmp langkit gpr)   # 'libadalang.gpr' imports 'gpr2', and the library links 'libgpr2.so'.
 makedepends=(gprbuild
-             gpr
              python-setuptools
              python-mako
              python-funcy
              python-e3-core
              python-docutils
-             python-sphinx)
+             python-sphinx
+             dune               # For the OCaml bindings.
+             ocaml
+             ocaml-ctypes
+             ocaml-zarith)
+
+optdepends=('ocaml-ctypes: for the OCaml bindings'
+            'ocaml-zarith: for the OCaml bindings')
 
 source=("https://github.com/charlie5/archlinux-gnatstudio-support/raw/refs/heads/main/gnatstudio-sources-2026/libadalang-src.tar.gz")
 sha256sums=('a829f8401c5b1f1786ba529ab2a7d3db1ac8bb8d241e55e14bc8f641df5e6c80')
@@ -107,8 +113,9 @@ package()
   #
   dune install \
       --root=build/ocaml \
-      --prefix="$pkgdir/usr" \
-      --libdir="$pkgdir/usr/lib/ocaml"
+      --prefix=/usr \
+      --libdir=/usr/lib/ocaml \
+      --destdir="$pkgdir"
 
   rm -rf "$pkgdir/usr/ocaml"
 
