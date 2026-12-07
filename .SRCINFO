@@ -1,6 +1,6 @@
 pkgbase = hyprlume
 	pkgdesc = Pure-Rust Wayland desktop environment built with GPUI and hyprlume-comp (niri fork)
-	pkgver = 1.1.1
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://github.com/sumerchoudhary78/hyprlume
 	arch = x86_64
@@ -25,6 +25,7 @@ pkgbase = hyprlume
 	depends = libinput
 	depends = mesa
 	depends = seatd
+	depends = swaybg
 	depends = pango
 	depends = cairo
 	depends = fontconfig
@@ -39,6 +40,8 @@ pkgbase = hyprlume
 	optdepends = wl-clipboard: opt-in text clipboard history
 	optdepends = grim: Wayland screenshots
 	optdepends = slurp: capture region selection
+	optdepends = playerctl: MPRIS media-key playback control
+	optdepends = brightnessctl: backlight control for brightness keys
 	optdepends = udisks2: removable drive mounting and safe removal
 	optdepends = gnome-keyring: Secret Service keyring integration
 	optdepends = networkmanager: native Wi-Fi connectivity service
@@ -48,8 +51,8 @@ pkgbase = hyprlume
 	optdepends = inter-font: shell sans-serif font
 	optdepends = ttf-jetbrains-mono: shell monospace font
 	options = !lto
-	source = git+https://github.com/sumerchoudhary78/hyprlume.git#tag=v1.1.1
-	source = git+https://github.com/sumerchoudhary78/hyprlume-comp.git#tag=v1.1.1
+	source = git+https://github.com/sumerchoudhary78/hyprlume.git#tag=v2.0.0
+	source = git+https://github.com/sumerchoudhary78/hyprlume-comp.git#tag=v2.0.0
 	sha256sums = SKIP
 	sha256sums = SKIP
 

@@ -1,6 +1,6 @@
 # Maintainer: sumerjakhar78 (AUR), sumerchoudhary78 (GitHub)
 pkgname=hyprlume
-pkgver=1.1.1
+pkgver=2.0.0
 pkgrel=1
 pkgdesc='Pure-Rust Wayland desktop environment built with GPUI and hyprlume-comp (niri fork)'
 arch=('x86_64' 'aarch64')
@@ -18,6 +18,7 @@ depends=(
   'libinput'
   'mesa'
   'seatd'
+  'swaybg'
   'pango'
   'cairo'
   'fontconfig'
@@ -35,6 +36,8 @@ optdepends=(
   'wl-clipboard: opt-in text clipboard history'
   'grim: Wayland screenshots'
   'slurp: capture region selection'
+  'playerctl: MPRIS media-key playback control'
+  'brightnessctl: backlight control for brightness keys'
   'udisks2: removable drive mounting and safe removal'
   'gnome-keyring: Secret Service keyring integration'
   'networkmanager: native Wi-Fi connectivity service'
