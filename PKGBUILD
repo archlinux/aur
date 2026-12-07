@@ -4,7 +4,7 @@
 # published copy (version and checksum filled in, plus .SRCINFO) into its `aur` artifact.
 
 pkgname=uqexec
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="uQ's Windows app support: install and run .exe and .msi programs in their own sandbox, with app menu entries"
 arch=('x86_64')
@@ -17,7 +17,7 @@ optdepends=('umu-launcher: run apps and games on Proton (multilib)'
             'qt6-wayland: run the window natively on Wayland'
             'uq: Windows apps page in uQ Settings')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('f1c9e79b4297454abba0f73fc4cbe5dea2f6a4510c7c01bc684f696f888339f2')
+sha256sums=('c4b08f00115acef8eefe3ab63bd7572b26f3bcc965dbb9e819dcbbbea5d61a41')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 

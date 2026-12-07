@@ -1,6 +1,6 @@
 pkgbase = uqexec
 	pkgdesc = uQ's Windows app support: install and run .exe and .msi programs in their own sandbox, with app menu entries
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uqexec
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = uqexec
 	optdepends = qt6-wayland: run the window natively on Wayland
 	optdepends = uq: Windows apps page in uQ Settings
 	conflicts = uq<0.3.41
-	source = uqexec-0.1.1.tar.gz::https://github.com/asafelobotomy/uqexec/archive/refs/tags/v0.1.1.tar.gz
-	sha256sums = f1c9e79b4297454abba0f73fc4cbe5dea2f6a4510c7c01bc684f696f888339f2
+	source = uqexec-0.1.2.tar.gz::https://github.com/asafelobotomy/uqexec/archive/refs/tags/v0.1.2.tar.gz
+	sha256sums = c4b08f00115acef8eefe3ab63bd7572b26f3bcc965dbb9e819dcbbbea5d61a41
 
 pkgname = uqexec
