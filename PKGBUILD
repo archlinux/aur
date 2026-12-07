@@ -2,7 +2,7 @@
 # Maintainer: bethropolis <bethropolis at gmail dot com>
 
 pkgname='podbox-bin'
-pkgver=0.9.9
+pkgver=0.10.0
 pkgrel=1
 pkgdesc='Podman-native container environment manager'
 url='https://github.com/bethropolis/podbox'
@@ -14,10 +14,10 @@ depends=('podman')
 optdepends=('fish: default shell in prebuilt images' 'openssh: for SSH agent forwarding')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/bethropolis/podbox/releases/download/v${pkgver}/podbox-v${pkgver}-linux-arm64.tar.gz")
-sha256sums_aarch64=('c95c8b937c097d42fd1e46bae7d9d43731aa8312408eacdc059fecbc0d188fca')
+sha256sums_aarch64=('27ce201fb70a0951feedb9a64aad1b9bcc8ac0cb7a16f3ed6f8ed02d0a1be5cf')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/bethropolis/podbox/releases/download/v${pkgver}/podbox-v${pkgver}-linux-x86_64.tar.gz")
-sha256sums_x86_64=('d1902e2df4bdc7c0ea14bca0f5967da472291a8acc987ac51d7e0cfc69934f72')
+sha256sums_x86_64=('5d0bbd7f03f5760823966d2cdb8e05fba05507093e89ab3bb7c5de61814ccb77')
 
 package() {
   install -Dm755 "./podbox" "${pkgdir}/usr/bin/podbox"
