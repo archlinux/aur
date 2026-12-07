@@ -7,8 +7,8 @@
 
 pkgname=freeciv-sdl2
 _pkgname=freeciv
-pkgver=3.2.6
-pkgrel=2
+pkgver=3.2.7
+pkgrel=1
 pkgdesc="A multiuser clone of the famous Microprose game of Civilization - SDL2 Client"
 arch=('i686' 'x86_64')
 url="https://www.freeciv.org"
@@ -28,7 +28,7 @@ conflicts=('freeciv' 'freeciv-git')
 options=('!libtool')
 
 source=("git+https://github.com/freeciv/freeciv.git#tag=R${pkgver//./_}")
-sha256sums=('968426df94f5885cd805d1ac6e5c7c1a338fb9d7d4f1983c6cc72a409786f042')
+sha256sums=('a1fd6d71cfb2e2eb795376bfea03e73dd875de0f487d566688eeadd88c2c7472')
 
 build() {
   cd "$srcdir"/$_pkgname
