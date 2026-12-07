@@ -1,18 +1,21 @@
 # Maintainer: Carlos Prieto <prietus@live.com>
 
 pkgname=livefetch-git
-pkgver=0.1.0.r0.g0000000
+pkgver=0.2.0.r0.g40c264a
 pkgrel=1
-pkgdesc="Animated fastfetch-style system info with a live refreshing dashboard"
+pkgdesc="Fastfetch-style system info with animated logos (kitty, iTerm2, sixel)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/prietus/livefetch"
 license=('MIT')
-depends=('libwebp' 'gcc-libs')
+depends=('glibc' 'gcc-libs' 'libwebp')
 makedepends=('cargo' 'git')
 optdepends=(
     'pciutils: GPU detection'
     'iproute2: local IP detection'
-    'lm_sensors: CPU temperature on systems without hwmon labels'
+    'procps-ng: window manager and audio server detection'
+    'glib2: GTK theme, icons and font (gsettings)'
+    'xorg-xprop: window manager name on X11'
+    'xorg-xrandr: display resolution on X11'
 )
 provides=("${pkgname%-git}")
 conflicts=("${pkgname%-git}")
@@ -52,4 +55,5 @@ package() {
     install -Dm755 "target/release/${pkgname%-git}" "${pkgdir}/usr/bin/${pkgname%-git}"
     install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname%-git}/README.md"
     install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname%-git}/LICENSE"
+    install -Dm644 THIRD-PARTY-LICENSES "${pkgdir}/usr/share/licenses/${pkgname%-git}/THIRD-PARTY-LICENSES"
 }
