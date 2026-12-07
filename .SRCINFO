@@ -1,6 +1,6 @@
 pkgbase = python-pysimplegui
 	pkgdesc = Create GUIs using Python, quickly and easily
-	pkgver = 6.4
+	pkgver = 6.5
 	pkgrel = 1
 	url = https://github.com/PySimpleGUI/PySimpleGUI
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = python-pysimplegui
 	makedepends = python-wheel
 	depends = python
 	depends = tk
-	source = https://github.com/PySimpleGUI/PySimpleGUI/archive/refs/tags/6.4.tar.gz
-	sha256sums = 4c218e1190da0dcb6cd74ec179426a0f9bbc9cdd0019d888018c3619ba23ffbf
+	source = https://github.com/PySimpleGUI/PySimpleGUI/archive/refs/tags/6.5.tar.gz
+	sha256sums = c06909c75fe6522286176d42c04b30a9fcfca730a9096503e60c0cc3e9872270
 
 pkgname = python-pysimplegui
