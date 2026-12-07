@@ -1,0 +1,25 @@
+pkgbase = tasks-org
+	pkgdesc = Open source to-do list with synchronization
+	pkgver = 15.14.2
+	pkgrel = 1
+	url = https://tasks.org/
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	makedepends = gradle
+	makedepends = java-environment>=25
+	makedepends = zip
+	depends = java-runtime>=25
+	depends = bash
+	depends = hicolor-icon-theme
+	source = tasks-org-15.14.2.tar.gz::https://github.com/tasks/tasks/archive/refs/tags/15.14.2.tar.gz
+	source = tasks-org.desktop
+	source = tasks-org.sh
+	sha512sums = 8246f249bf082b159767f587f907a65f56567ad2852301475e141b3b9e15aa4bf3037a871b3e5bc2f79e5dc00517a477134bfeedf9cb1af7388d0216c77b970f
+	sha512sums = SKIP
+	sha512sums = SKIP
+	b2sums = 75b1527401c5a4967f7e1568922da29384906624c6e3f280ea2033cbe469e5fbf1128367c68e16fabe4669eac6229ea7b45e451d6b8d4a30c2f25b41e7f1b2ca
+	b2sums = SKIP
+	b2sums = SKIP
+
+pkgname = tasks-org

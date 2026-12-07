@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Tasks.org
+GenericName=Task Manager
+Comment=Open Source to-do app with synchronization
+Exec=tasks-org
+Icon=tasks-org
+Terminal=false
+Type=Application
+Categories=Office;Calendar;GTK;GNOME;
