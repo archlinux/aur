@@ -3,7 +3,7 @@
 
 pkgname=ahven
 pkgver=2.9
-pkgrel=1
+pkgrel=2
 pkgdesc="A simple unit test framework for the Ada programming language."
 
 arch=(i686 x86_64)
@@ -11,7 +11,7 @@ url=http://ahven-framework.com
 license=(ISC)
 
 depends=(gcc-ada)
-makedepends=(gprbuild sphinxcontrib-adadomain)
+makedepends=(gprbuild python-sphinx)
 
 source=(https://www.ahven-framework.com/releases/ahven-2.9.tar.gz)
 sha256sums=(35187a3833c2fe62710f47e5bde3ee1c32fd964bcedf2ca65c3f324e82a8a1fa)
