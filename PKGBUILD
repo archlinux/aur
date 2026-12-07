@@ -1,7 +1,7 @@
 # Maintainer: BanzaiBrotha
 pkgname=flydigi-spacestation
 pkgver=0.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Flydigi Space Station for Linux — configure Vader 4 Pro'
 arch=('x86_64')
 url='https://github.com/JochemKuipers/flydigi-spacestation-linux'
@@ -17,6 +17,7 @@ makedepends=(
   'cargo'
   'rust'
   'git'
+  'python'
   'pkgconf'
   'qt5-base'
   'qt5-declarative'
@@ -32,7 +33,12 @@ prepare() {
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
-  ./packaging/stage.sh companion --force-build --out "$srcdir/stage-companion"
+  # v0.2.0 ships stage.py; later tags use stage.sh
+  if [[ -f packaging/stage.sh ]]; then
+    ./packaging/stage.sh companion --force-build --out "$srcdir/stage-companion"
+  else
+    python packaging/stage.py companion --force-build --out "$srcdir/stage-companion"
+  fi
 }
 
 package() {

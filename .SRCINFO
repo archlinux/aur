@@ -1,13 +1,14 @@
 pkgbase = flydigi-spacestation
 	pkgdesc = Flydigi Space Station for Linux — configure Vader 4 Pro
 	pkgver = 0.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/JochemKuipers/flydigi-spacestation-linux
 	arch = x86_64
 	license = MIT
 	makedepends = cargo
 	makedepends = rust
 	makedepends = git
+	makedepends = python
 	makedepends = pkgconf
 	makedepends = qt5-base
 	makedepends = qt5-declarative
