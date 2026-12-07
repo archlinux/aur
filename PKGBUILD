@@ -3,7 +3,7 @@ pkgname=lenovo-legion-linux-toolkit-release
 srcname=LenovoLegion
 # Development package of the current state of the repository (the release package is lenovo-legion-linux-toolkit-release
 # in the AUR, built from the tag release/<version>), version by pkgver(): <last release>.r<commits>.g<commit>
-pkgver=2.21.0
+pkgver=2.22.0
 pkgrel=1
 pkgdesc="Lenovo Legion Linux Toolkit - for Lenovo Legion laptops"
 arch=("x86_64")
@@ -53,13 +53,15 @@ package() {
 
   #daemon, gui, dkms
   cp -r $srcdir/$pkgname-$pkgver/$srcname/Installation/* $pkgdir/opt/$pkgname-$pkgver
-  # log, data are shared with group legion (root:legion 2770), set by systemd-tmpfiles after the group is created
-  chmod 750 $pkgdir/opt/$pkgname-$pkgver/log
-  chmod 750 $pkgdir/opt/$pkgname-$pkgver/data
+  # settings and logs are outside of the directory of the version (/var/lib/lenovo-legion, /var/log/lenovo-legion,
+  # the settings of the GUI and its log in the home of the user), the directories of the build are not packaged
+  rm -rf $pkgdir/opt/$pkgname-$pkgver/log $pkgdir/opt/$pkgname-$pkgver/data
   # daemon modules (.so) are loaded by the root daemon: root only, the daemon refuses group/other writable files
   chmod 755 $pkgdir/opt/$pkgname-$pkgver/modules
   chmod 644 $pkgdir/opt/$pkgname-$pkgver/modules/*.so
-  printf 'd /opt/%s/log  2770 root legion -\nd /opt/%s/data 2770 root legion -\nd /opt/%s/modules 0755 root root -\n' "$pkgname-$pkgver" "$pkgname-$pkgver" "$pkgname-$pkgver" > $pkgdir/usr/lib/tmpfiles.d/lenovo-legion.conf
+  # settings of the daemon (readable by the group legion), its logs (readable by the group legion), set by
+  # systemd-tmpfiles after the group is created
+  printf 'd /var/lib/lenovo-legion 2750 root legion -\nd /var/log/lenovo-legion 2750 root legion -\nd /opt/%s/modules 0755 root root -\n' "$pkgname-$pkgver" > $pkgdir/usr/lib/tmpfiles.d/lenovo-legion.conf
 
   #daemon setings
   cp $srcdir/$pkgname-$pkgver/$srcname/$srcname-Daemon/lenovo-legion-daemon.service $pkgdir/usr/lib/systemd/system/

@@ -15,8 +15,9 @@ setup_legion_group() {
 }
 
 notify_previous_versions() {
-  # Every version has its own directory, settings (data) and logs (log) of other versions stay there:
-  # they are not used (settings may be incompatible) and not removed (they may be still needed)
+  # Every version has its own directory (the program). Up to 2.21 also the settings (data) and the logs (log) were
+  # there: the first start of the daemon and of the application takes the newest settings over to
+  # /var/lib/lenovo-legion and ~/.config/LenovoLegion; the directories are not removed (their logs may be needed)
   current="$(readlink -f /opt/LenovoLegion 2>/dev/null)"
   found=0
 
@@ -26,7 +27,7 @@ notify_previous_versions() {
     [ "$dir" = "$current" ] && continue
 
     if [ "$found" -eq 0 ]; then
-      echo "Directories of other versions remain, their settings (data) and logs (log) are not used by this version:"
+      echo "Directories of other versions remain (the settings are now in /var/lib/lenovo-legion, taken over from the newest one):"
       found=1
     fi
 
@@ -49,6 +50,9 @@ post_install() {
 post_upgrade() {
   setup_legion_group
   notify_previous_versions
+  # The daemon is not restarted here: the new daemon may need the new kernel modules, loaded at the boot
+  echo "==> Restart the system to use the new version: the kernel modules and the daemon are loaded at the boot"
+  echo "    (the application shows 'Restart needed' while an older daemon or kernel module runs)."
   echo "Please run 'systemctl enable lenovo-legion-daemon.service' to enable the service"
   echo "Please run 'systemctl start lenovo-legion-daemon.service' to start the service"
   echo "Please run 'systemctl status lenovo-legion-daemon.service' to check the status of the service"
