@@ -1,7 +1,7 @@
 # Contributor: Patrick Mischke
 pkgname='python-ibmcloudant'
 _name='ibmcloudant'
-pkgver=0.11.13
+pkgver=0.11.15
 pkgrel=1
 pkgdesc="Python Library for Cloudant and CouchDB Access. Successor of python-cloudant"
 url="https://github.com/IBM/cloudant-python-sdk"
@@ -10,7 +10,7 @@ makedepends=('python-setuptools' 'python-flit' 'python-installer')
 license=('Apache-2.0')
 arch=('any')
 source=("https://github.com/IBM/cloudant-python-sdk/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('3454efbac1000b78a2409709eeac7ad63bbb77573aee23b7e9135c3c172fb356')
+sha256sums=('707778e29edf54b962375ba73061628030cb7ccb18b9b3dad77995c38b9bda9b')
 
 build() {
   cd "cloudant-python-sdk-$pkgver"
