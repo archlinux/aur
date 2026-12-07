@@ -2,7 +2,7 @@
 
 pkgname=teuchos
 pkgver=17.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Common tools for Trilinos: smart pointers, parameter lists, communicators, timers and BLAS/LAPACK wrappers (from Trilinos)"
 arch=('x86_64')
 _name=Trilinos
@@ -17,6 +17,9 @@ depends=('glibc'
          'kokkos'
          'magistrate'
          'boost-libs'
+         'boost'
+         'eigen'
+         'valgrind'
          'binutils'
          'yaml-cpp'
          'qd'
@@ -25,10 +28,7 @@ depends=('glibc'
          'blas'
          'lapack')
 makedepends=('cmake'
-             'python'
-             'boost'
-             'eigen'
-             'valgrind')
+             'python')
 _tag=trilinos-release-${pkgver//./-}
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/$_tag.tar.gz"
         "FindTPLQT.cmake")
