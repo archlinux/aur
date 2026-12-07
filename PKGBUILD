@@ -1,9 +1,9 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
-# Created with assistance from GLM 5.3 Flash.
+# Created with assistance from SubQ Savant 1.4 Free.
 # Upstream: WinterSnowfall <https://github.com/WinterSnowfall/d7vk>
 
 pkgname=d7vk-bin
-pkgver=2.4
+pkgver=2.5
 pkgrel=1
 pkgdesc="Vulkan-based D3D7/6/5/3 implementation for Wine (prebuilt ddraw.dll)"
 arch=('x86_64')
@@ -12,10 +12,13 @@ license=('Zlib')
 depends=('wine' 'vulkan-icd-loader')
 conflicts=('d7vk' 'd7vk-git')
 options=('!debug')
-source=("d7vk-v${pkgver}.zip::https://github.com/WinterSnowfall/d7vk/releases/download/v${pkgver}/d7vk-v${pkgver}.zip")
-sha256sums=('41a1c803b651390e348b057be084defd01489f343f3ee534281e578b5e80363e')
+source=("d7vk-v${pkgver}.zip::https://github.com/WinterSnowfall/d7vk/releases/download/v${pkgver}/d7vk-v${pkgver}.zip"
+        "LICENSE")
+sha256sums=('f566ea13179309ddf334e155fa29ae624d937ed88a4874a5dacb7ba61e76eedb'
+            'a5cb1a6ded7d2d7e92d550ba28edd21be2d1d4044662b399887351023e30ce64')
 
 package() {
+    install -Dm644 "${srcdir}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
     cd "${srcdir}/d7vk-v${pkgver}"
 
     # Install ddraw.dll to package directory
