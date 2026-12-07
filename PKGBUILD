@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=rms
-_pkgver=8.2-1
+_pkgver=8.3-0
 pkgname=r-${_pkgname,,}
-pkgver=8.2.1
+pkgver=8.3.0
 pkgrel=1
 pkgdesc='Regression Modeling Strategies'
 arch=('x86_64')
@@ -41,7 +41,7 @@ makedepends=(
   gcc-fortran
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('b82ff163aaee4e229b0b40507b3644867a463dadc6e854c39e83f36bcf96c863')
+sha256sums=('9a901857c2a41eac22c30a2ce9784e328406d96713b546ec18f1474b8967264b')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
