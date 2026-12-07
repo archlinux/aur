@@ -4,7 +4,7 @@
 
 _pkgname=kse
 pkgname=keystore-explorer
-pkgver=5.7.0
+pkgver=5.7.1
 pkgrel=1
 pkgdesc='KeyStore Explorer is a free GUI replacement for the Java command-line utilities keytool and jarsigner'
 arch=('any')
@@ -14,7 +14,7 @@ depends=('java-runtime')
 makedepends=('java-environment')
 conflicts=('keystore-explorer-bin' 'keystore-explorer-git')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/kaikramer/${pkgname}/archive/v${pkgver}.tar.gz")
-b2sums=('90f625ac32b9ba1614f812cd313f50aafd4e728541900726088e99a36401cf37f62a7e8ccfe8b9194256364a2b25663d6f9333c0905192a1f7b1801b8d23aff1')
+b2sums=('0423fc5685d7d5b07862bd4651e33c8aa452ac84864de6cbf6c6fb78ad4f3cf758526d3e8cf2bcd1a4fa26e7dcf9d9cda626a53edf9a38f58495ab6c9e466577')
 
 build() {
   cd "${pkgname}-${pkgver}"/${_pkgname}
