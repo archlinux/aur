@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=canvast-bin
 _pkgname=Canvast
-pkgver=1.0.1
+pkgver=1.2.0
 _electronversion=44
 pkgrel=1
 pkgdesc="Your references, drawings and notes, in one place. A creative workspace on an endless canvas: reference boards, vector drawing, comics, a library of your files and linked notes. Offline: one HTML file or a desktop app, no account, no network."
@@ -22,10 +22,10 @@ source=(
 )
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${url}/releases/download/v${pkgver}/${pkgname%-bin}-${pkgver}-aarch64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-amd64.deb::${url}/releases/download/v${pkgver}/${pkgname%-bin}-${pkgver}-x86_64.deb")
-sha256sums=('4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
+sha256sums=('a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
-sha256sums_aarch64=('b3034af12962ad0cb24089fbbe047d6d58f0a56f0426cae006a739afc11b7822')
-sha256sums_x86_64=('ede4ed56f5aa2682a5580baf3fe5097359503b2cd065b87eaa874c23c121dfcc')
+sha256sums_aarch64=('01e70cbc76929a1a5a81dae4be1f5882d155e47ccfe4b15b4dee8c3f64c440f3')
+sha256sums_x86_64=('98fe4e99f991be15da6705d10bb1e0bc8ee39ed99a5af8d02228d3f479c6eaa3')
 _get_app_dir() {
 	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
