@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=zigzag-bin
-pkgver=0.1.18
+pkgver=0.1.19
 pkgrel=1
 pkgdesc="Embroidery editor: turn SVG artwork into machine embroidery files (PES, DST, JEF, VP3 and more), adjust the stitches visually, and drive a Brother Skitch over Bluetooth"
 arch=('x86_64')
@@ -33,7 +33,7 @@ options=('!strip' '!debug')
 _tarname="ZigZag-${pkgver}-${CARCH}-linux.tar.gz"
 source_x86_64=("${_tarname}::https://github.com/simpsoka/zigzag/releases/download/v${pkgver}/${_tarname}")
 sha256sums=('d1f149d732148e59075e27e1ba292bb28226d5814233d44fc6363df753481982')
-sha256sums_x86_64=('41603d0e73a9cc3a23ba5d190a4f574f9827b47c488828352cd97bcf35336ea7')
+sha256sums_x86_64=('215a024e6a180020b90f74c39d73049479586cb8b8ae245100ed6da8238a3bcc')
 # Upstream ships no Linux icon or .desktop file, so the launcher below uses the
 # application icon upstream keeps for its Mac and Windows builds; the tag in
 # the URL follows pkgver, so an icon can never lag behind the binaries.
