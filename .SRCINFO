@@ -1,6 +1,6 @@
 pkgbase = whisrs-bin
 	pkgdesc = Linux-first voice-to-text dictation tool, written in Rust (prebuilt binary)
-	pkgver = 0.2.3
+	pkgver = 0.2.4
 	pkgrel = 1
 	url = https://github.com/y0sif/whisrs
 	arch = x86_64
@@ -9,12 +9,12 @@ pkgbase = whisrs-bin
 	depends = gcc-libs
 	depends = alsa-lib
 	depends = libxkbcommon
-	provides = whisrs=0.2.3
+	provides = whisrs=0.2.4
 	conflicts = whisrs
 	conflicts = whisrs-git
-	source_x86_64 = whisrs-bin-0.2.3-x86_64.tar.gz::https://github.com/y0sif/whisrs/releases/download/v0.2.3/whisrs-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 6a4332e7825014bbb7891d5ee5326e8499e07b8aac477edbd481505fecb15e29
-	source_aarch64 = whisrs-bin-0.2.3-aarch64.tar.gz::https://github.com/y0sif/whisrs/releases/download/v0.2.3/whisrs-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 3260435cb045bcb9630c9d227737a670dfe6a78d7588318e48c4af0bb7e76077
+	source_x86_64 = whisrs-bin-0.2.4-x86_64.tar.gz::https://github.com/y0sif/whisrs/releases/download/v0.2.4/whisrs-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 66ea987cb3ccb48a916dbdd5cf4177b269db8cdcf64b4cda7a205dc082bda8c4
+	source_aarch64 = whisrs-bin-0.2.4-aarch64.tar.gz::https://github.com/y0sif/whisrs/releases/download/v0.2.4/whisrs-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 1f681ab9abec1c48d0b04551850aae03dfd856065b987d3310252f77bd73dd7b
 
 pkgname = whisrs-bin
