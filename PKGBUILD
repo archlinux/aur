@@ -2,7 +2,7 @@
 # Contributor: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
 
 pkgname=goenv
-pkgver=3.2.2
+pkgver=3.2.3
 pkgrel=1
 pkgdesc="Like pyenv and rbenv, but for Go."
 license=(MIT)
@@ -12,7 +12,7 @@ depends=(bash)
 makedepends=(go)
 checkdepends=(git)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz")
-sha256sums=('b5b39ce5b711a64e75a2d7df27a867645338002a2184beb49cb7984755ed6975')
+sha256sums=('8d389babcbe2f24d84996b3f2ec613c3cf0cf06654db59b7066705c3441f5056')
 
 prepare() {
     cd "$srcdir/$pkgname-$pkgver"
