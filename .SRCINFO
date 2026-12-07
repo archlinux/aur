@@ -1,0 +1,21 @@
+pkgbase = mfp-bin
+	pkgdesc = Play the music mixes from musicforprogramming.net in the terminal
+	pkgver = 0.3.2
+	pkgrel = 1
+	url = https://github.com/guptarohit/mfp
+	arch = x86_64
+	license = BSD-3-Clause
+	depends = alsa-lib
+	depends = glibc
+	depends = libgcc
+	depends = openssl-3
+	provides = mfp
+	conflicts = mfp
+	options = !strip
+	options = !debug
+	source = mfp-0.3.2-LICENSE::https://raw.githubusercontent.com/guptarohit/mfp/v0.3.2/LICENSE
+	sha256sums = bcf8be19aad0e5e4136c869b7dcb29d700367b3f9314eda49dd244fee33ef280
+	source_x86_64 = mfp-0.3.2-x86_64::https://github.com/guptarohit/mfp/releases/download/v0.3.2/mfp-0.3.2-linux-x86_64-gnu
+	sha256sums_x86_64 = 0dfd38e1131dc52cbe79c5e49f296aaf1e6898a0f1aa4bf4fdc854f46013a42d
+
+pkgname = mfp-bin
