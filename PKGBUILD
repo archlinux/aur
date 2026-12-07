@@ -1,6 +1,6 @@
 pkgname=tomodoro-bin
-pkgver=0.1.0
-pkgrel=2
+pkgver=0.1.1
+pkgrel=1
 pkgdesc='Offline Pomodoro timer with task tracking and focus sounds (prebuilt binary)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/skorotkiewicz/tomodoro'
@@ -16,8 +16,8 @@ source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgve
 sha256sums=('0fff82564c6bf668d228e798e55909cc678362f721ebe6d0ac87d9652c7687e1'
             'e8680067cff323f7f91ccb67165992129d746a6cb8121b959f283db37b0f6666'
             'ea9ca5206cb7a8986b01b3510aec6dfd46eea647c0706dd9e3002826c990736a')
-sha256sums_x86_64=('c6ab4fb5776817a8e7c45b254d5332e9b69a75d1b86f83ced06df29924409151')
-sha256sums_aarch64=('4bd4b2a8fa22e92a5589714f7535d4535626e0db3cd7ece1ab2f79119b260a4a')
+sha256sums_x86_64=('e425dac176e2dfb27737a15a84a9a41dee882a2c03c29a0bd365fa78e395fe5c')
+sha256sums_aarch64=('c0347740ab034198c5f483c935adfa5c0f6c101f05fe8e0ae4d32c39c53e72be')
 
 package() {
   install -Dm755 "$srcdir/tomodoro" "$pkgdir/usr/bin/tomodoro"
