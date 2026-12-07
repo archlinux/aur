@@ -2,8 +2,8 @@
 
 pkgname=hqplayer-embedded-sse
 _debpkgname=hqplayer-embedded
-_debpkgver=6.2.1-7
-pkgver=6.2.1
+_debpkgver=6.3.0-8
+pkgver=6.3.0
 pkgrel=1
 pkgdesc="Signalyst HQPlayer Embedded
  HQPlayer - the high-end upsampling multichannel software HD-audio player"
@@ -17,7 +17,7 @@ source=("https://www.signalyst.com/bins/hqplayerd/resolute/hqplayerd_"$_debpkgve
         'hqplayerd.service'
         'hqplayerd_user.service'
         )
-sha256sums=('b4adb8354226412d45ce89ce78cb4c278e64c05d74f950dd69f2c363b7869507'
+sha256sums=('3d92ff9758fe02f5a6176ee02ceb57911e6501d77e0f709e285e6950f31eaa4b'
             '15b8150b86441b92ac0192f21fe80ca220b74af97c1b423125c1cbf60b23f069'
             'e40b296cea92dcbb68660f80796b9b41ef55230cfb0755724cd2ca484ab24fd7')
 install=${pkgname}.install
