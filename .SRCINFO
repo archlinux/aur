@@ -1,0 +1,20 @@
+pkgbase = txtop-bin
+	pkgdesc = Terminal display of the transaction mempool of a Cardano node
+	pkgver = 0.17.0
+	pkgrel = 1
+	url = https://github.com/blinklabs-io/txtop
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	provides = txtop
+	conflicts = txtop
+	options = !strip
+	options = !debug
+	source = txtop-0.17.0-LICENSE::https://raw.githubusercontent.com/blinklabs-io/txtop/v0.17.0/LICENSE
+	sha256sums = 73a1e2677d35c4a758ad552fa8bfc59079f583118d657342d7499e363fe23fd0
+	source_x86_64 = txtop-0.17.0-x86_64::https://github.com/blinklabs-io/txtop/releases/download/v0.17.0/txtop-v0.17.0-linux-amd64
+	sha256sums_x86_64 = 98540fd237f3d5efbd5fb7ce2316b033d7c9a600f1c4824d9958eff4b1065c14
+	source_aarch64 = txtop-0.17.0-aarch64::https://github.com/blinklabs-io/txtop/releases/download/v0.17.0/txtop-v0.17.0-linux-arm64
+	sha256sums_aarch64 = c1527400ea4abdd9c8770e26ea2d80043bc865dd61f2e74c8338098f53f6ac53
+
+pkgname = txtop-bin
