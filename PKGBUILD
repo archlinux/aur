@@ -1,7 +1,7 @@
 # Maintainer: Charles Dong <chardon_cs@proton.me>
 
 pkgname=cargo-fframes
-pkgver=1.4.2
+pkgver=1.4.4
 pkgrel=1
 epoch=
 pkgdesc="Programmatic video rendering framework that is actually fast"

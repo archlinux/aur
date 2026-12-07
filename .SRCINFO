@@ -1,6 +1,6 @@
 pkgbase = cargo-fframes
 	pkgdesc = Programmatic video rendering framework that is actually fast
-	pkgver = 1.4.2
+	pkgver = 1.4.4
 	pkgrel = 1
 	url = https://github.com/dmtrKovalenko/fframes
 	arch = any
