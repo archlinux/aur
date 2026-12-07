@@ -53,7 +53,7 @@ package()
     mkdir -p "${pkgdir}"/usr/share/webapps/"${pkgname}"/
 
     # Install the software.
-    cp -r "${srcdir}"/"${_pkgname}"/* "${pkgdir}"/usr/share/webapps/"${pkgname}"/
+    cp -R "${srcdir}"/"${_pkgname}"/* "${pkgdir}"/usr/share/webapps/"${pkgname}"/
     install -Dm644 "${srcdir}"/override-"${pkgname}".conf "${pkgdir}"/usr/lib/systemd/system/php-fpm.service.d/
     chown -R http:http "${pkgdir}"/usr/share/webapps/"${pkgname}"/
 
