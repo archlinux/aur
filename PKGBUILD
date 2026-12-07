@@ -8,7 +8,7 @@ url="https://github.com/lenvora/SimplyMusic"
 license=('GPL-3.0-only')
 provides=('simplymusic')
 conflicts=('simplymusic')
-depends=('gtk3' 'hicolor-icon-theme')
+depends=('gtk3' 'hicolor-icon-theme' 'mpv')
 options=(!strip)
 source=("SimplyMusic-${pkgver}-linux-x64.tar.gz::https://github.com/lenvora/SimplyMusic/releases/download/v${pkgver}/SimplyMusic-${pkgver}-linux-x64.tar.gz"
         "simplymusic.desktop"
