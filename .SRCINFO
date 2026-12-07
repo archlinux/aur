@@ -1,25 +1,26 @@
 pkgbase = android-toolkit-bin
-	pkgdesc = A cross platform desktop app written in Typescript/Node using React and Electron.A GUI for adb and can be used to modify android devices such as firesticks and google TVs.(Prebuilt version.Use system-wide electron)
-	pkgver = 1.5.27
+	pkgdesc = A cross platform desktop app written in Typescript/Node using React and Electron.A GUI for adb and can be used to modify android devices such as firesticks and google TVs.
+	pkgver = 1.5.29
 	pkgrel = 1
 	url = https://github.com/AnthonyGress/Android-Toolkit
 	arch = aarch64
 	arch = x86_64
 	license = MIT
-	makedepends = asar
 	depends = android-sdk-platform-tools
-	depends = electron25
-	provides = android-toolkit=1.5.27
+	depends = electron25-bin
+	provides = android-toolkit=1.5.29
 	conflicts = android-toolkit
 	options = !strip
 	options = !emptydirs
-	source = LICENSE-1.5.27::https://raw.githubusercontent.com/AnthonyGress/Android-Toolkit/v1.5.27/LICENSE
+	source = LICENSE-1.5.29::https://raw.githubusercontent.com/AnthonyGress/Android-Toolkit/v1.5.29/LICENSE
+	source = android-toolkit.js
 	source = android-toolkit.sh
 	sha256sums = 65cb0d2fdca7e4375a2ab466fb1e37fef2514eb10c88c5cf8998893a77295176
-	sha256sums = a774c2f54fbbeeaac3cefc0f7250796d30c86d27f0fd40b7eaf9c0fdb021623d
-	source_aarch64 = android-toolkit-1.5.27-aarch64.AppImage::https://github.com/AnthonyGress/Android-Toolkit/releases/download/v1.5.27/Android-Toolkit-arm64.AppImage
-	sha256sums_aarch64 = 6aa88bf6775373f35be73708cfa353410d6856cdd41d1ac4db17a67c98d4a7c7
-	source_x86_64 = android-toolkit-1.5.27-x86_64.AppImage::https://github.com/AnthonyGress/Android-Toolkit/releases/download/v1.5.27/Android-Toolkit-x86_64.AppImage
-	sha256sums_x86_64 = f50172fa71f527e03353e9eb500e9ac4e8eae23cf48462474d103c8b3bc8fa5b
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	source_aarch64 = android-toolkit-1.5.29-aarch64.AppImage::https://github.com/AnthonyGress/Android-Toolkit/releases/download/v1.5.29/Android-Toolkit-arm64.AppImage
+	sha256sums_aarch64 = bfc1151f772d6467a3b05c337b0d12682e2c7994b20bf98fbf5eec55202a0961
+	source_x86_64 = android-toolkit-1.5.29-x86_64.AppImage::https://github.com/AnthonyGress/Android-Toolkit/releases/download/v1.5.29/Android-Toolkit-x86_64.AppImage
+	sha256sums_x86_64 = 4e41b7652a8db570d48e6e077e0be946c60f06d465d7b1ab318701bbf5576ee6
 
 pkgname = android-toolkit-bin
