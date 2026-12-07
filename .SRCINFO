@@ -1,6 +1,6 @@
 pkgbase = uqtasks
 	pkgdesc = uQ's task manager: apps and processes grouped by app, with CPU, memory and GPU use, scdr priorities and End task
-	pkgver = 0.2.4
+	pkgver = 0.2.5
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uqtasks
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = uqtasks
 	optdepends = uq: Task manager page in uQ Settings
 	optdepends = scdr: see and set app priorities
 	conflicts = uq<0.3.41
-	source = uqtasks-0.2.4.tar.gz::https://github.com/asafelobotomy/uqtasks/archive/refs/tags/v0.2.4.tar.gz
-	sha256sums = f56cc8cd8de97763ccc26d12261cacad990796f384961fad26ab0e1ebe78a82b
+	source = uqtasks-0.2.5.tar.gz::https://github.com/asafelobotomy/uqtasks/archive/refs/tags/v0.2.5.tar.gz
+	sha256sums = 8d728df909f55f8fbb48fe3f428028b6637853fbcffaddc35a598099ecb51fa0
 
 pkgname = uqtasks
