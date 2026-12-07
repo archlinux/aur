@@ -1,7 +1,7 @@
 # Maintainer: Mark Collins <tera_1225 [aaht] hotmail ðot com>
 pkgname=puck
-pkgver="2.3.70"
-_weird_number="261"
+pkgver=2.3.70
+_weird_number=261
 pkgrel=2
 pkgdesc="Program for the use and computation of kinship data"
 arch=(any)
