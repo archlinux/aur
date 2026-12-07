@@ -45,11 +45,12 @@ sha512sums_x86_64=('ac970011bd3625eaee823784b34e997a4d4c6f108ec0a0e913545fa7dae1
 provides=('ente-auth')
 conflicts=('ente-auth')
 options=('strip')
-# libente_auth_frb.so: undefined symbol: ring_core_0_17_14__LIMB_is_zero
-#options=('strip' '!lto')
 
 export PATH_=$PATH
 export LDFLAGS="$LDFLAGS"
+# libente_auth_frb.so: undefined symbol: ring_core_0_17_14__LIMB_is_zero
+# Add -ffat-lto-objects flag to LTOFLAGS to prevent undefined symbol.
+export LTOFLAGS="$LTOFLAGS -ffat-lto-objects"
 unset RUSTFLAGS
 
 pkgver() {
@@ -64,27 +65,16 @@ set_env(){
     export JAVA_HOME="/usr/lib/jvm/java-${_jdk_ver}-openjdk"
 }
 
-set_lto(){
-  # libente_auth_frb.so: undefined symbol: ring_core_0_17_14__LIMB_is_zero
-  # Add -ffat-lto-objects flag to LTOFLAGS to prevent undefined symbol.
-  LTOFLAGS="$LTOFLAGS -ffat-lto-objects"
-  echo "LTOFLAGS:" $LTOFLAGS
-  export LTOFLAGS
-}
-
 prepare(){
   cd "$srcdir/ente"
   # mobile/apps/auth/assets/simple-icons/
   git submodule update --init --recursive
 
   #patch -p1 -i "${srcdir}/fix-flutter.patch"
-  #sed "/flutter_secure_storage_linux/d" mobile/pubspec.yaml -i
 
   set_env
-  set_lto
-
   cd "$srcdir/ente/mobile/apps/auth/"
-	# Disable analytics
+  # Disable analytics
   flutter --disable-analytics
 
   # Ensure no build artifacts are cached
@@ -103,7 +93,6 @@ prepare(){
 
 build() {
   set_env
-  set_lto
 
   # Avoid build failure due to newer Clang versions
   # https://github.com/juliansteenbakker/flutter_secure_storage/issues/965
@@ -161,8 +150,8 @@ package(){
   mkdir -p "${pkgdir}/usr/bin"
   ln -sf "/usr/lib/enteauth/enteauth" "${pkgdir}/usr/bin/enteauth"
 
-	APPDATA_FILE="$pkgdir/usr/share/metainfo/enteauth.appdata.xml"
-	RELEASE_DATE=$(git log -1 ${_commit} --pretty="%cd" --date=format:%Y-%m-%d)
+  APPDATA_FILE="$pkgdir/usr/share/metainfo/enteauth.appdata.xml"
+  RELEASE_DATE=$(git log -1 ${_commit} --pretty="%cd" --date=format:%Y-%m-%d)
 
   # Extract version from pkgver (e.g., 4.4.15.r0.gbb7d369eeb -> 4.4.15)
   VERSION_NAME=${pkgver%%\.r*}
