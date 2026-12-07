@@ -5,11 +5,11 @@
 _lang=toml
 _pkgname="tree-sitter-$_lang"
 pkgname="$_pkgname-git"
-pkgver=v0.5.1.r2.g8bd2056
-pkgrel=3
+pkgver=v0.7.0.r0.g64b5683
+pkgrel=1
 pkgdesc="TOML grammar for tree-sitter"
 arch=('x86_64')
-url="https://github.com/ikatyang/tree-sitter-toml"
+url=https://github.com/tree-sitter-grammars/tree-sitter-toml
 license=('MIT')
 groups=('tree-sitter-grammars')
 makedepends=('git' 'tree-sitter-cli')
@@ -26,7 +26,7 @@ pkgver() {
 
 prepare() {
   cd "$_pkgname"
-  tree-sitter generate --no-bindings src/grammar.json
+  tree-sitter generate src/grammar.json
 }
 
 build() {

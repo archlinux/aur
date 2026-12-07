@@ -1,8 +1,8 @@
 pkgbase = tree-sitter-toml-git
 	pkgdesc = TOML grammar for tree-sitter
-	pkgver = v0.5.1.r2.g8bd2056
-	pkgrel = 3
-	url = https://github.com/ikatyang/tree-sitter-toml
+	pkgver = v0.7.0.r0.g64b5683
+	pkgrel = 1
+	url = https://github.com/tree-sitter-grammars/tree-sitter-toml
 	arch = x86_64
 	groups = tree-sitter-grammars
 	license = MIT
@@ -10,7 +10,7 @@ pkgbase = tree-sitter-toml-git
 	makedepends = tree-sitter-cli
 	optdepends = tree-sitter: core library
 	provides = libtree-sitter-toml.so
-	source = tree-sitter-toml::git+https://github.com/ikatyang/tree-sitter-toml
+	source = tree-sitter-toml::git+https://github.com/tree-sitter-grammars/tree-sitter-toml
 	b2sums = SKIP
 
 pkgname = tree-sitter-toml-git
