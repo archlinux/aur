@@ -1,7 +1,7 @@
 pkgbase = flask-unsign-wordlist
 	pkgdesc = Standalone wordlist-only component for flask-unsign
 	pkgver = 2024.01
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Paradoxis/Flask-Unsign-Wordlist
 	arch = any
 	license = MIT
