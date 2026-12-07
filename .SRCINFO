@@ -1,6 +1,6 @@
 pkgbase = hyprmoncfg-git
 	pkgdesc = Terminal-first monitor configurator and auto-switching daemon for Hyprland
-	pkgver = r486.7d477d8
+	pkgver = r488.9ce742b
 	pkgrel = 1
 	url = https://github.com/crmne/hyprmoncfg
 	arch = x86_64
