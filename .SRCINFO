@@ -1,8 +1,8 @@
 pkgbase = vicinae-takoba
-	pkgdesc = Japanese dictionary, translator, TTS, and Anki integration for launchers — search Jotoba, translate on the fly, add cards to Anki
-	pkgver = 0.2.5
+	pkgdesc = Tofu Extension — Japanese dictionary, translation, TTS, and Anki for Vicinae and Raycast
+	pkgver = 0.3.0
 	pkgrel = 1
-	url = https://github.com/kurojs/Takoba
+	url = https://github.com/kurojs/tofu-extension
 	install = takoba.install
 	arch = any
 	license = MIT
@@ -11,7 +11,7 @@ pkgbase = vicinae-takoba
 	depends = vicinae-bin
 	depends = nodejs
 	depends = npm
-	source = Takoba-0.2.5.tar.gz::https://github.com/kurojs/Takoba/archive/v0.2.5.tar.gz
+	source = tofu-extension-0.3.0.tar.gz::https://github.com/kurojs/tofu-extension/archive/v0.3.0.tar.gz
 	sha256sums = SKIP
 
 pkgname = vicinae-takoba

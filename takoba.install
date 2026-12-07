@@ -3,23 +3,21 @@ _src="/usr/share/vicinae-takoba"
 _install_for_user() {
   local home="$1"
   local user="$2"
-  local dst="$home/.local/share/vicinae/extensions/takoba"
+  local dst="$home/.local/share/vicinae/extensions/tofu"
+  local old="$home/.local/share/vicinae/extensions/takoba"
   [ -d "$home" ] || return 0
+  # Remove the pre-0.3.0 directory so the extension is not loaded twice.
+  rm -rf "$old"
   mkdir -p "$dst/assets"
-  mkdir -p "$dst/dict"
-  mkdir -p "$dst/scripts"
-  cp "$_src/takoba.js" "$dst/"
+  cp "$_src/tofu.js" "$dst/"
   cp "$_src/package.json" "$dst/"
-  cp "$_src/icon.svg" "$dst/"
-  cp "$_src/assets/icon.svg" "$dst/assets/"
-  cp -r "$_src/dict/"* "$dst/dict/"
-  cp "$_src/scripts/furigana-worker.cjs" "$dst/scripts/"
+  cp "$_src/assets/icon.png" "$dst/assets/"
   chown -R "$user:$user" "$dst"
 }
 
 _remove_for_user() {
   local home="$1"
-  local dst="$home/.local/share/vicinae/extensions/takoba"
+  local dst="$home/.local/share/vicinae/extensions/tofu"
   [ -d "$dst" ] && rm -rf "$dst"
 }
 
