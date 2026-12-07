@@ -1,6 +1,6 @@
 pkgbase = perl-mojolicious
 	pkgdesc = Real-time web framework
-	pkgver = 9.54
+	pkgver = 9.55
 	pkgrel = 1
 	url = https://metacpan.org/release/Mojolicious
 	arch = any
@@ -10,8 +10,8 @@ pkgbase = perl-mojolicious
 	optdepends = perl-cpanel-json-xs>=4.09: Faster JSON encoding and decoding
 	optdepends = perl-role-tiny>=2.000001: Role support
 	options = !emptydirs
-	source = https://cpan.metacpan.org/authors/id/S/SR/SRI/Mojolicious-9.54.tar.gz
-	md5sums = b4ef3bb34e0cc2e7c7096124823e810e
-	sha512sums = ce25c64f8fa758c1b6f4075972b2f6192d142b063fb46b0594ceb86366b9319562d706d9853704e64702f3cdec4d310d156b9461b352e65295f80b76b1c7e5de
+	source = https://cpan.metacpan.org/authors/id/S/SR/SRI/Mojolicious-9.55.tar.gz
+	md5sums = 3c242cee406f2348b8a9368f7cd735bb
+	sha512sums = f8543254b7d7411767debcdcb84561ac285fae10388df2effcd2f5e50b5b258ccb5c7dc4224c42d0d6b7661880111b7aee55b22c966b336bb7014e00925365cc
 
 pkgname = perl-mojolicious
