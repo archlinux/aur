@@ -34,7 +34,7 @@ package()
     mkdir -p "${pkgdir}"/usr/share/pixmaps/
 
     # Install the software.
-    cp -r "${srcdir}"/Cake_Wallet_v"${pkgver}"_Linux/* "${pkgdir}"/opt/"${pkgname}"/
+    cp -R "${srcdir}"/Cake_Wallet_v"${pkgver}"_Linux/* "${pkgdir}"/opt/"${pkgname}"/
     ln -s /opt/"${pkgname}"/"${_pkgname}" "${pkgdir}"/usr/bin/
     install -Dm644 "${srcdir}"/Cake_Wallet_v"${pkgver}"_Linux/data/flutter_assets/assets/images/cakewallet_logo.png "${pkgdir}"/usr/share/pixmaps/"${_pkgname}".png
     install -Dm644 "${srcdir}"/"${pkgname}".desktop "${pkgdir}"/usr/share/applications/
