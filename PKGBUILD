@@ -1,12 +1,12 @@
 pkgname=revo-panel-bin
-pkgver=0.1.4
+pkgver=0.1.5
 url=https://github.com/leychan/revo-panel
 license=(GPL-3.0-only)
 source=(LICENSE)
 sha256sums=(3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986)
-source_x86_64=(revo-panel-bin-0.1.4.deb::https://github.com/leychan/revo-panel/releases/download/v0.1.4/RevoPanel_0.1.4_amd64.deb)
-sha256sums_x86_64=(b10873cd2404ba06184524ed046245a9dc07bd5cc816b6c18866d5a9157b1e8b)
-noextract=(revo-panel-bin-0.1.4.deb)
+source_x86_64=(revo-panel-bin-0.1.5.deb::https://github.com/leychan/revo-panel/releases/download/v0.1.5/RevoPanel_0.1.5_amd64.deb)
+sha256sums_x86_64=(806fd1b6adb5e0e6a441d1b4abd7f8f810b5a7798175fdcc5d6755c0202a638d)
+noextract=(revo-panel-bin-0.1.5.deb)
 pkgrel=1
 pkgdesc='Linux hardware control panel for MECHREVO laptops'
 arch=('x86_64')
