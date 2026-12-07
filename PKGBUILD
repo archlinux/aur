@@ -1,8 +1,8 @@
-# Maintainer: Alexis Rossfelder <rossfelderalexis@gmail.com>
+# Maintainer: Alexis Rossfelder <alexis.aur@liteapp.fr>
 pkgname=discord-phoenix-sunbird
 epoch=1
 pkgver=0.1.0.2498
-pkgrel=3
+pkgrel=4
 _distro=2.0.1
 _loader=2026.12.06.1934-bb475f2
 _sunbird=bb475f23692e2f82c3718c1f889c9894d5a860ee
@@ -10,9 +10,10 @@ pkgdesc="Native Rust Discord client (alpha) with the Sunbird plugin runtime prel
 arch=('x86_64')
 url="https://sunbird.tools/"
 license=('LicenseRef-custom' 'EUPL-1.2')
-depends=('alsa-lib' 'at-spi2-core' 'cairo' 'dbus' 'expat' 'gcc-libs' 'glib2' 'libcups' 'libpulse'
-         'libx11' 'libxcb' 'libxcomposite' 'libxdamage' 'libxext' 'libxfixes' 'libxkbcommon'
-         'libxkbcommon-x11' 'libxrandr' 'mesa' 'nspr' 'nss' 'pango' 'systemd-libs')
+depends=('alsa-lib' 'at-spi2-core' 'cairo' 'dbus' 'expat' 'gcc-libs' 'glib2' 'gtk3' 'libcups' 'libpulse'
+         'libva' 'libx11' 'libxcb' 'libxcomposite' 'libxcursor' 'libxdamage' 'libxext' 'libxfixes'
+         'libxkbcommon' 'libxkbcommon-x11' 'libxrandr' 'mesa' 'nspr' 'nss' 'pango' 'pciutils'
+         'systemd-libs')
 makedepends=('brotli')
 provides=('discord-phoenix')
 conflicts=('discord-phoenix' 'discord-phoenix-bin' 'discord-phoenix-sunbird-bin')
