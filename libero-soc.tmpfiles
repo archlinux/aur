@@ -1,0 +1,3 @@
+# FlexLM writes lock files to /usr/tmp/.flexlm
+d /usr/tmp 1777 root root -
+d /usr/tmp/.flexlm 1777 root root -

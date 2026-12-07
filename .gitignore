@@ -1,0 +1,9 @@
+# Proprietary installer: never committed (download it from Microchip)
+*.zip
+*.7z
+*.bin
+# makepkg output
+src/
+pkg/
+*.pkg.tar.*
+*.log

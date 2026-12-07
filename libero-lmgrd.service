@@ -1,0 +1,17 @@
+[Unit]
+Description=Microchip Libero FlexLM license manager (lmgrd)
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/opt/microchip/license/License.dat
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/conf.d/libero-lmgrd
+# lmgrd refuses to run as root; run it as an unprivileged user.
+DynamicUser=yes
+LogsDirectory=libero-lmgrd
+ExecStart=/bin/sh -c 'exec "$LMGRD" -z -c "$LICENSE_FILE" -l /var/log/libero-lmgrd/lmgrd.log'
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
