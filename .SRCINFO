@@ -1,6 +1,6 @@
 pkgbase = youwee-bin
 	pkgdesc = A beautifull YouTube, TikTok, Instagram and 1800+ sites downloader (yt-dlp GUI) and AI summary video content for cross-platform.
-	pkgver = 0.21.0
+	pkgver = 0.22.0
 	pkgrel = 1
 	url = https://github.com/vanloctech/youwee
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = youwee-bin
 	depends = yt-dlp
 	depends = ffmpeg
 	depends = bun
-	provides = youwee=0.21.0
+	provides = youwee=0.22.0
 	conflicts = youwee
-	source = youwee-0.21.0.deb::https://github.com/vanloctech/youwee/releases/download/v0.21.0/Youwee-Linux.deb
-	source = LICENSE-0.21.0::https://raw.githubusercontent.com/vanloctech/youwee/v0.21.0/LICENSE
-	sha256sums = 806598fc53de5b930a13714bd2b850be1d039630c9d16ccde1340ab643edcbd6
+	source = youwee-0.22.0.deb::https://github.com/vanloctech/youwee/releases/download/v0.22.0/Youwee-Linux.deb
+	source = LICENSE-0.22.0::https://raw.githubusercontent.com/vanloctech/youwee/v0.22.0/LICENSE
+	sha256sums = f0a9624863bd84abc6ed6a67d4df4bbeaf9b3c74c92de814ae2f96927cb90ddd
 	sha256sums = 1cea78a161f726406b7611610171f5ac0e42b620126334e1150084179faf5b7b
 
 pkgname = youwee-bin
