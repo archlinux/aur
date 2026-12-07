@@ -1,7 +1,7 @@
 # Maintainer: thelooter <evekolb2204@gmail.com>
 
 pkgname=gcx
-pkgver=1.9.1
+pkgver=1.10.0
 pkgrel=1
 pkgdesc='A CLI for managing Grafana Cloud resources, optimized for agentic usage'
 arch=('x86_64' 'aarch64')
@@ -10,13 +10,16 @@ license=('Apache-2.0')
 makedepends=('go>=1.26.3')
 options=('!debug')  # The Go toolchain ships statically-linked binaries without DWARF in a separate package.
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('a40ecede1c53ebc7b876456ea3d417cccc08b1adefb828f2587d7abb7402abc6')
+sha256sums=('e3f405927675e8e95c4bffc02e12a6c028457bb5ea860b40add307e949cfea67')
 
 prepare() {
 	cd "$pkgname-$pkgver"
 
 	# Pre-fetch modules so build() can run offline with a read-only source tree.
 	export GOPATH="$srcdir/gopath"
+	# Use the packaged go (makedepends), not a version-manager shim (mise, asdf)
+	# earlier on PATH: mise refuses to run in upstream's untrusted mise.toml.
+	export PATH="/usr/bin:$PATH"
 	export GOFLAGS='-modcacherw'
 	go mod download
 }
@@ -25,6 +28,7 @@ build() {
 	cd "$pkgname-$pkgver"
 
 	export GOPATH="$srcdir/gopath"
+	export PATH="/usr/bin:$PATH"
 	export CGO_CPPFLAGS="${CPPFLAGS}"
 	export CGO_CFLAGS="${CFLAGS}"
 	export CGO_CXXFLAGS="${CXXFLAGS}"
@@ -57,7 +61,11 @@ check() {
 	cd "$pkgname-$pkgver"
 
 	export GOPATH="$srcdir/gopath"
+	export PATH="/usr/bin:$PATH"
 	export GOFLAGS='-mod=readonly -modcacherw'
+	# Tests assert human-mode output; running under an AI agent (CLAUDECODE etc.)
+	# would flip gcx into agent mode. The explicit falsy value wins over detection.
+	export GCX_AGENT_MODE=0
 
 	# Upstream's full unit suite. cmd/gcx/root is excluded: its skills-drift
 	# test shells out to `git ls-files`, which needs a git checkout the
