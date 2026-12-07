@@ -1,6 +1,6 @@
 pkgbase = gemini-desktop-linux
 	pkgdesc = Unofficial Linux port of the official Google Gemini desktop app
-	pkgver = 1.25.4
+	pkgver = 1.25.5
 	pkgrel = 1
 	url = https://github.com/xxnuo/gemini-desktop-linux
 	arch = x86_64
@@ -28,11 +28,11 @@ pkgbase = gemini-desktop-linux
 	provides = gemini-desktop
 	conflicts = gemini-desktop
 	conflicts = gemini-desktop-bin
-	noextract = Gemini-1.25.4.crx3
+	noextract = Gemini-1.25.5.crx3
 	options = !lto
-	source = Gemini-1.25.4.crx3::https://dl.google.com/release2/Google%20DeepMind/adntb4anetds54zr4k7uqxej64vq_1.25.4/-533dd80c-942a-4464-b6a9-2e59428d784e-_1.25.4_all_adrhrcuezttmn7kvmetbojlxedya.crx3
-	source = gemini-desktop-linux::git+https://github.com/xxnuo/gemini-desktop-linux.git#tag=v1.25.4-1
-	sha256sums = 289e9f45cf037ef6eec99a46dca47d1679b443cb51586d097739e45d689e51dc
+	source = Gemini-1.25.5.crx3::https://dl.google.com/release2/Google%20DeepMind/bhcivtgm3yaisr5yk5qwhjrxhu_1.25.5/-533dd80c-942a-4464-b6a9-2e59428d784e-_1.25.5_all_a2vpamobwlcogg5xlu3zc4n4sq.crx3
+	source = gemini-desktop-linux::git+https://github.com/xxnuo/gemini-desktop-linux.git#tag=v1.25.5-1
+	sha256sums = 1d3e6f5112d726b5bd78f89ca8d67cc05c0760128fe1bf4d8d74e0f9a95cfc4d
 	sha256sums = SKIP
 
 pkgname = gemini-desktop-linux
