@@ -2,16 +2,27 @@
 
 pkgname=gnatstudio-bin
 pkgver=2026.2
-pkgrel=3
+pkgrel=4
 epoch=1
 pkgdesc='GNAT Programming Studio for Ada binary'
 
 arch=(x86_64)
 url='https://github.com/AdaCore/gnatstudio'
-license=(GPL3)
+license=(GPL-3.0-or-later)
 
 depends=(python
-         adwaita-icon-theme-legacy)
+         adwaita-icon-theme-legacy
+         libx11            # The bundled GTK and Cairo libraries link to these system X11 libraries.
+         libxcb
+         libxcomposite
+         libxcursor
+         libxdamage
+         libxext
+         libxfixes
+         libxi
+         libxinerama
+         libxrandr)
+optdepends=('libxcrypt-compat: for printing via CUPS')
 conflicts=(gnatstudio
            gnatstudio-appimage)
 
@@ -31,6 +42,10 @@ package() {
 
     ./doinstall "$pkgdir/opt/gnatstudio"
 
+    # 'doinstall' generates the GTK input method modules cache with '$pkgdir' in its paths. Remove it.
+    #
+    sed -i "s|$pkgdir||g" "$pkgdir/opt/gnatstudio/lib/gnatstudio/gtk-3.0/3.0.0/immodules.cache"
+
 
     # Install missing AdwaitaLegacy icons.
     #
@@ -47,10 +62,15 @@ package() {
     done
 
 
-    # Regenerate the GDK loaders pixbuf cache.
+    # Regenerate the GDK loaders pixbuf cache, with the bundled tool, from the loaders in '$pkgdir'. Then remove
+    # '$pkgdir' from the loader paths.
     #
-    GDK_PIXBUF_MODULEDIR=/opt/gnatstudio/lib/gnatstudio/gdk-pixbuf-2.0/2.10.0/loaders \
-    gdk-pixbuf-query-loaders > $pkgdir/opt/gnatstudio/lib/gnatstudio/gdk-pixbuf-2.0/2.10.0/loaders.cache
+    local _pixbuf=/opt/gnatstudio/lib/gnatstudio/gdk-pixbuf-2.0/2.10.0
+
+    GDK_PIXBUF_MODULEDIR="$pkgdir$_pixbuf/loaders" \
+    LD_LIBRARY_PATH="$pkgdir/opt/gnatstudio/lib/gnatstudio${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
+    "$pkgdir/opt/gnatstudio/bin/gdk-pixbuf-query-loaders" \
+        | sed "s|$pkgdir||g" > "$pkgdir$_pixbuf/loaders.cache"
     
 
     # Install the license.
