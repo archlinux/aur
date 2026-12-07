@@ -1,6 +1,6 @@
 pkgbase = mise-bin
 	pkgdesc = dev tools, env vars, task runner
-	pkgver = 2026.12.3
+	pkgver = 2026.12.4
 	pkgrel = 1
 	url = https://github.com/jdx/mise
 	arch = x86_64
@@ -15,9 +15,9 @@ pkgbase = mise-bin
 	conflicts = rtx
 	replaces = rtx
 	options = !debug
-	source_x86_64 = https://github.com/jdx/mise/releases/download/v2026.12.3/mise-v2026.12.3-linux-x64.tar.xz
-	sha256sums_x86_64 = f6efaa3345cd9ea3d757e0e9571139967cd321034fe898307e498ecd2a169e9e
-	source_aarch64 = https://github.com/jdx/mise/releases/download/v2026.12.3/mise-v2026.12.3-linux-arm64.tar.xz
-	sha256sums_aarch64 = 4f8ae2e922630a8d265a2c010382093558a7978c2fa1cd854187c2cc14fc85ce
+	source_x86_64 = https://github.com/jdx/mise/releases/download/v2026.12.4/mise-v2026.12.4-linux-x64.tar.xz
+	sha256sums_x86_64 = 09d6a96f388814f60a814fd14a1458aa7804eabc457ad135e3d4ec7ebb226e8c
+	source_aarch64 = https://github.com/jdx/mise/releases/download/v2026.12.4/mise-v2026.12.4-linux-arm64.tar.xz
+	sha256sums_aarch64 = b03423cec98d7d5bce836a85c5facb9c740a8f4e9047f4e546491bd82cdddef1
 
 pkgname = mise-bin
