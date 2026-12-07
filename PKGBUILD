@@ -2,7 +2,7 @@
 
 pkgname=camilo-bin
 _pkgname=camilo
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc='Terminal camera app for Kitty (prebuilt portable binary)'
 arch=('x86_64')
@@ -19,7 +19,7 @@ provides=("${_pkgname}=${pkgver}")
 conflicts=('camilo')
 
 source=("${_pkgname}-${pkgver}-${CARCH}-unknown-linux-gnu.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-${CARCH}-unknown-linux-gnu.tar.gz")
-sha256sums=('40de3694a2c0b9a3ed59e1cdc20c31c42cc1979db6ad7ad6845c54aeff764f9b')
+sha256sums=('fe7033c9e126d2ecc5e6a5e9df2e962980cb9102c9fbc102c5434c607f9c65d9')
 
 package() {
   cd "${_pkgname}-${pkgver}-${CARCH}-unknown-linux-gnu"
