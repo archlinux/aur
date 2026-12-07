@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A modern, container-friendly, optionally-distributed, fault-tolerant, highly available, leader-electing, highly configurable, precompiled, multi-architecture, portable, security-hardened, production-ready cron replacement"
 
-pkgver=1.2.76
+pkgver=1.2.77
 pkgrel=1
 _gitversion=${pkgver}
 
@@ -33,10 +33,10 @@ source_i686=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_g
 source_x86_64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}")
 source_aarch64=("${_appname}-${arch[2]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[2]}")
 sha256sums=('0bd06e55daf021493fd9448c09781eb71276cf34f5c732a1f3e556dc1ee8c11d'
-            '20817828c875a63119bd61e0730bd3dcaa960a1b668040155868425fbbe0d0c2')
-sha256sums_i686=('eb9d3727226f7567e86f42d8d5ceb5c1b9d86d21e3f60b4b38382be93c473449')
-sha256sums_x86_64=('455bf868899ca75eefbdfc1673f41092d4dfe8fb89e6ef7f63c45e181b89d14f')
-sha256sums_aarch64=('c79541de9834d0b8f04182a40d9c4eedf65f37b4301c9fdf66a30fffe350bc3f')
+            'fe38e1cd1bbaf610ac8cbf8bc7be0ffb9a4c098a5ee536969c604b82222292a3')
+sha256sums_i686=('1450147fb3037d256f0bb2ca89b3208ffd5cda6087d4ef5818083a1ad64dffae')
+sha256sums_x86_64=('fba306ead461ec30b4e5aadf01933b7ea57675d939a11f6fcad6579830611142')
+sha256sums_aarch64=('4fd8c776f519ad6f39f208c856a90d9f4421b482b9c06ed23e7df539781feed7')
 
 
 prepare() {
