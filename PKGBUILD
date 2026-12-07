@@ -1,8 +1,8 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
-# Created with assistance from GLM 5.3 Flash.
+# Created with assistance from SubQ Savant 1.4 Free.
 
 pkgname=pake-cli
-pkgver=3.21.0
+pkgver=3.22.0
 pkgrel=1
 pkgdesc="Turn any webpage into a desktop app with one command (Tauri/Rust-based CLI)"
 arch=('any')
@@ -19,7 +19,7 @@ options=('!debug')
 _pkgname=pake-cli
 
 source=("https://registry.npmjs.org/${_pkgname}/-/${_pkgname}-${pkgver}.tgz")
-b2sums=('e719234e53f1c2477ff3f46a76b39645bfbc708dffd9e899354b30b2995a6c76fc8961da5810c821fadc9b5b27207ee7d9c48cc6a15f882519df896d73be8528')
+b2sums=('e3693bda0965a080180452d86837926e1af804ba5dcb5b159084af6bc1e32fb09cc0da9572e29ef8d05e9bcd17b245b0fea88af3259f5ac5e1decb7727be3757')
 
 prepare() {
     bsdtar -xf "${_pkgname}-${pkgver}.tgz"
