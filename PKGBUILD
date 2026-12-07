@@ -1,4 +1,4 @@
-# Maintainer: Coraline Shuryn <coraline.shuryn@gmail.com>
+# Maintainer: Viridian <viridivn AT proton DOT me>
 pkgname=backplane
 pkgver=0.16.5
 pkgrel=1
