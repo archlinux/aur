@@ -26,10 +26,10 @@
 #   then set _upver, run updpkgsums, makepkg --printsrcinfo > .SRCINFO
 #
 pkgname=caldera-music-beta-bin
-_upver=1.2.0-beta.31
+_upver=1.2.0-beta.34
 pkgver=${_upver//-/}
 pkgver=${pkgver//beta./beta}
-pkgrel=2
+pkgrel=1
 pkgdesc="Caldera Music headless Plex player daemon (beta channel, prebuilt)"
 arch=('x86_64' 'aarch64' 'armv7h')
 url="https://caldera.homes/music/headless/"
@@ -55,9 +55,9 @@ noextract=("caldera-music-$_upver-x86_64.tar.gz"
            "caldera-music-$_upver-armv7h.tar.gz")
 sha256sums=('f7cfc22555d54cad4f907e2edc539266ee6a5916e48d3d169f015abe1415fc89'
             '912fb61bce6c0888bd5154c1e3fd12a141a7509f3e3c3b56f288bae6249ba922')
-sha256sums_x86_64=('e6c733d5474df7ed45af9d57b763d689c191b5e2707f211c5b4a2119793b46e6')
-sha256sums_aarch64=('f59cdbb0a6ba169265b33f463fdff4a62d2934533dcdf7934146dd67fc542b0c')
-sha256sums_armv7h=('e9f06079f52941628d9556dab825ab86f89cf53efea81632ef2bc4f013a9d567')
+sha256sums_x86_64=('d8c2bd96244901fec56f5ccab167618fbb7cc09878f0f62153a247548984a0ad')
+sha256sums_aarch64=('287fd04bdfc91c7e41c5924fc347e36b47cf5806cafa9a4095e0e84461d92ebc')
+sha256sums_armv7h=('aec8dbedb5ba3e91b8c830c2d1f17706e121d09d4038af682d7f4b3aaf825207')
 
 prepare() {
     rm -rf caldera-music
