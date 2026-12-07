@@ -1,7 +1,7 @@
 pkgbase = octomap
 	pkgdesc = Efficient probabilistic 3D mapping framework based on octrees
 	pkgver = 2.0.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://octomap.github.io/
 	arch = i686
 	arch = x86_64
@@ -9,7 +9,6 @@ pkgbase = octomap
 	makedepends = cmake
 	provides = octomap
 	conflicts = octomap-git
-	options = staticlibs
 	source = octomap-2.0.1.tar.gz::https://github.com/OctoMap/octomap/archive/v2.0.1.tar.gz
 	sha256sums = b3bbadf9ee9f05792d08f626dd0e784489fdad662eb2fbf311683241706bf60f
 
