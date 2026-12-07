@@ -1,8 +1,8 @@
 # Maintainer: Lu Xu <oliver_lew at outlook dot com>
 
 pkgname=puzzle-timer-git
-pkgver=0.4.0.r13.gd745f10
-pkgrel=1
+pkgver=0.4.0.r66.gf465d45
+pkgrel=2
 pkgdesc="Native GTK4/libadwaita speedcubing timer (git version)"
 arch=('x86_64')
 url="https://github.com/xlucn/puzzle-timer"
@@ -16,7 +16,7 @@ sha256sums=('SKIP')
 
 pkgver() {
   cd "$pkgname"
-  git describe --long --tags 2>/dev/null |
+  git describe --long --tags --match 'v*' 2>/dev/null |
     sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g' ||
     printf 'r%s.%s\n' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
