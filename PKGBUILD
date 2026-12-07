@@ -1,6 +1,6 @@
 # Maintainer: Ludovic Lerus <little.corn3620@fastmail.com>
 pkgname=hubble.md-bin
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc="Local-first Markdown editor (Hubble desktop app) — prebuilt binary"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ source_aarch64=("hubble.md-$pkgver-aarch64.deb::https://github.com/bholmesdev/hu
 # MIT license isn't inside the .deb; pull it from the tagged source.
 source=("hubble.md-$pkgver-LICENSE::https://raw.githubusercontent.com/bholmesdev/hubble.md/desktop-v$pkgver/LICENSE")
 sha256sums=('86ee45fc09f4b8b03eb68e2ba5fbb3eca0ace3e5ece46f805d8c6103266230b4')
-sha256sums_x86_64=('952bc0cf72e684fd26b14dbf7920dc584da771972bf3115837f874a8c098647a')
-sha256sums_aarch64=('e94f29f679a6c56102ac9b3d22ff8e00b7a3ca31919cd478c5763efd3ea92dcd')
+sha256sums_x86_64=('de2a93a7c42214e172cd630977bdbb4190da7deb16d615f497c8cfced5018f49')
+sha256sums_aarch64=('02bb2e73d3ac26c4735b9b4ddb27141501e9dc30cc31840cfae1e32e7aabfd76')
 
 package() {
 	cd "$srcdir"
