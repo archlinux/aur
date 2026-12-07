@@ -1,6 +1,6 @@
 pkgbase = stably-orca
 	pkgdesc = Stably AI Orca agentic coding IDE and headless runtime (built from source)
-	pkgver = 1.4.292
+	pkgver = 1.4.293
 	pkgrel = 1
 	url = https://github.com/stablyai/orca
 	install = stably-orca.install
@@ -46,7 +46,7 @@ pkgbase = stably-orca
 	optdepends = xorg-xauth: Xwayland authentication for the KWin virtual display service
 	optdepends = xorg-xdpyinfo: external X display readiness validation
 	optdepends = xorg-xwayland: Xwayland support for the KWin virtual display service
-	provides = orca-ide=1.4.292
+	provides = orca-ide=1.4.293
 	conflicts = stably-orca-bin
 	conflicts = stably-orca-git
 	conflicts = orca-ide
@@ -56,7 +56,7 @@ pkgbase = stably-orca
 	noextract = pnpm-exe-linux-arm64-12.18.0.tgz
 	options = !strip
 	options = !debug
-	source = stably-orca-1.4.292-b79050f0c0f944753ce491127937d607900b5fd1.tar.gz::https://github.com/stablyai/orca/archive/b79050f0c0f944753ce491127937d607900b5fd1.tar.gz
+	source = stably-orca-1.4.293-6cdee05942b072f25d650a1135a96c46f7d40579.tar.gz::https://github.com/stablyai/orca/archive/6cdee05942b072f25d650a1135a96c46f7d40579.tar.gz
 	source = pnpm-12.18.0.tgz::https://registry.npmjs.org/pnpm/-/pnpm-12.18.0.tgz
 	source = stably-orca.sh
 	source = orca-ide.sh
@@ -67,7 +67,7 @@ pkgbase = stably-orca
 	source = stably-orca-kwin-display
 	source = stably-orca-serve.env.example
 	source = stably-orca-serve-kwin.conf.example
-	sha256sums = b8e5eacc905a8d3ca793cf447b37645ba45c37d5b1f96de7c7ae00528481c1e8
+	sha256sums = be922c1724e40747c659b79c7fd102c1c80fb6c831c8155da782bb34085e1c49
 	sha256sums = 29d1d7d99bf6ec6d0a3dbb0ec5656f0d16e997e8be676ca45c581d11cb71f753
 	sha256sums = 44631efb6f8fbe5356304c93437c33d008dd94653222732234ad41efb23c52a4
 	sha256sums = 408f13e3c31e84cd268be94241954e25ca06d6fafa1fe563d06f68485ca5b281
