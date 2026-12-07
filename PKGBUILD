@@ -2,7 +2,7 @@
 # Maintainer: Tuna support <info@tuna.am>
 
 pkgname='tuna.am-bin'
-pkgver=0.43.1
+pkgver=0.44.0
 pkgrel=1
 pkgdesc='Tuna - software for create HTTP/TCP/SSH tunnels to local network'
 url='https://tuna.am/'
@@ -12,13 +12,13 @@ provides=('tuna')
 conflicts=('tuna')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://releases.tuna.am/tuna/v${pkgver}/tuna_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('0bda6844a2ce9ad320f86f1d4bb475a3a00186f90cfaf443d7c45d518462353f')
+sha256sums_aarch64=('2b8a44059e411f1023a4ee4ffc9eea3b1f80886a33eb7dd66afc3dcd0b32aa55')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://releases.tuna.am/tuna/v${pkgver}/tuna_${pkgver}_linux_armv7.tar.gz")
-sha256sums_armv7h=('29831e07802954b9f63c915541a60471543995f64151cf8e0cf7fc4b04dcc963')
+sha256sums_armv7h=('1182881916182a35b46d59332e5bcd6a0e99264e91bfcd349b647ddf71aee21e')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://releases.tuna.am/tuna/v${pkgver}/tuna_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('bba41481c5f2e983d3df0bf23c272fac8693657162a805219be5209ea667ad13')
+sha256sums_x86_64=('c6853ddd477e857d4b1cb857eb8abf3ac8334a4a6a09d2b6639e5c41a3c4db5e')
 
 package() {
   # bin
