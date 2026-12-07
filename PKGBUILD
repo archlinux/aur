@@ -3,7 +3,7 @@
 pkgname=libadalang
 pkgdesc="A high performance semantic engine for the Ada programming language."
 pkgver=27.0w
-pkgrel=2
+pkgrel=3
 epoch=2
 
 url="https://github.com/AdaCore/libadalang"
@@ -12,12 +12,9 @@ license=('Apache-2.0 WITH LLVM-exception')
 
 depends=(gnatcoll-gmp langkit gpr)   # 'libadalang.gpr' imports 'gpr2', and the library links 'libgpr2.so'.
 makedepends=(gprbuild
-             python-setuptools
              python-mako
              python-funcy
-             python-e3-core
              python-docutils
-             python-sphinx
              dune               # For the OCaml bindings.
              ocaml
              ocaml-ctypes
@@ -43,7 +40,8 @@ build()
   python -m langkit.scripts.lkm generate
 
   python -m langkit.scripts.lkm build \
-         --library-types=static,static-pic,relocatable
+         --library-types=static,static-pic,relocatable \
+         --build-mode=prod
 
 
   ## Build the OCaml bindings
@@ -67,7 +65,8 @@ package()
   cd "$srcdir/libadalang-27.0w-20260324-1687D-src"
 
   python -m langkit.scripts.lkm install \
-            "$pkgdir/usr" --library-types=static,static-pic,relocatable
+            "$pkgdir/usr" --library-types=static,static-pic,relocatable \
+            --build-mode=prod
 
 
   ## Install the users manual.
