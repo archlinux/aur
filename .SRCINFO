@@ -1,6 +1,6 @@
 pkgbase = cloudemu-bin
 	pkgdesc = Local cloud provider simulator
-	pkgver = 2.15.0
+	pkgver = 2.15.1
 	pkgrel = 1
 	url = https://github.com/stackshy/cloudemu
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = cloudemu-bin
 	provides = cloudemu
 	conflicts = cloudemu
 	options = !debug
-	source_x86_64 = cloudemu-bin-2.15.0-x86_64.tar.gz::https://github.com/stackshy/cloudemu/releases/download/v2.15.0/cloudemu_2.15.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = e88da42ebef2dba7474868205b8380e7206ac7f4a1e770d6ebb57b9503967cec
-	source_aarch64 = cloudemu-bin-2.15.0-aarch64.tar.gz::https://github.com/stackshy/cloudemu/releases/download/v2.15.0/cloudemu_2.15.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 2992d8c7c59f5565a719379ce345c9d765640442a036fac1fc475da0078136e0
+	source_x86_64 = cloudemu-bin-2.15.1-x86_64.tar.gz::https://github.com/stackshy/cloudemu/releases/download/v2.15.1/cloudemu_2.15.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = 49d6d47e1d1a27b4db10a97dac0f24808e67dab5ce670a98dd2bfb8ad8b53e34
+	source_aarch64 = cloudemu-bin-2.15.1-aarch64.tar.gz::https://github.com/stackshy/cloudemu/releases/download/v2.15.1/cloudemu_2.15.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = 67e1a14c9bd80521e66c0d13e3aff5466b90844e7d19b2dc98abf75b1e194349
 
 pkgname = cloudemu-bin
