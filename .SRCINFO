@@ -1,0 +1,15 @@
+pkgbase = grep-app-cli
+	pkgdesc = CLI for grep.app — search code across 1M+ public GitHub repos with syntax highlighting
+	pkgver = 0.1.6
+	pkgrel = 1
+	url = https://github.com/sudosubin/grep-app-cli
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	provides = grep-app-cli
+	conflicts = grep-app-cli
+	options = !lto
+	source = grep-app-cli-0.1.6.tar.gz::https://github.com/sudosubin/grep-app-cli/archive/refs/tags/v0.1.6.tar.gz
+	sha256sums = 455c609c183d69dab346d4ee571a9ff9cb3230227be5db95ed28aa81f0228bb6
+
+pkgname = grep-app-cli
