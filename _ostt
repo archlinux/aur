@@ -15,13 +15,14 @@ _ostt() {
 
     local context curcontext="$curcontext" state line
     _arguments "${_arguments_options[@]}" : \
-'-o+[Write transcription to file instead of stdout (record default command)]:FILE:_default' \
-'--output=[Write transcription to file instead of stdout (record default command)]:FILE:_default' \
+'-o+[Write transcription to file instead of stdout (record default command)]:FILE:_files' \
+'--output=[Write transcription to file instead of stdout (record default command)]:FILE:_files' \
 '-p+[Enable processing after transcription. If the action fails, the unprocessed transcription is output instead and ostt exits with status 3]' \
 '--process=[Enable processing after transcription. If the action fails, the unprocessed transcription is output instead and ostt exits with status 3]' \
 '--attach=[Image to send to the processing action (AI actions get the image, bash actions its path in OSTT_ATTACHMENT)]:FILE:_files' \
 '-m+[Override transcription model for this run]:PROVIDER/MODEL:_default' \
 '--model=[Override transcription model for this run]:PROVIDER/MODEL:_default' \
+'--format=[Output format (record default command, defaults to text)]:FORMAT:(text json)' \
 '*--param=[Override a transcription param for this run, as key=value]:KEY=VALUE:_default' \
 '-c[Copy transcription to clipboard instead of stdout (record default command)]' \
 '--clipboard[Copy transcription to clipboard instead of stdout (record default command)]' \
@@ -41,13 +42,14 @@ _ostt() {
         case $line[1] in
             (record)
 _arguments "${_arguments_options[@]}" : \
-'-o+[Write transcription to file instead of stdout]:FILE:_default' \
-'--output=[Write transcription to file instead of stdout]:FILE:_default' \
+'-o+[Write transcription to file instead of stdout]:FILE:_files' \
+'--output=[Write transcription to file instead of stdout]:FILE:_files' \
 '-p+[Enable processing after transcription. Optionally specify action ID to skip picker. If the action fails, the unprocessed transcription is output instead and ostt exits with status 3]' \
 '--process=[Enable processing after transcription. Optionally specify action ID to skip picker. If the action fails, the unprocessed transcription is output instead and ostt exits with status 3]' \
 '--attach=[Image to send to the processing action (AI actions get the image, bash actions its path in OSTT_ATTACHMENT)]:FILE:_files' \
 '-m+[Override transcription model for this run]:PROVIDER/MODEL:_default' \
 '--model=[Override transcription model for this run]:PROVIDER/MODEL:_default' \
+'--format=[Output format (defaults to text)]:FORMAT:(text json)' \
 '*--param=[Override a transcription param for this run, as key=value]:KEY=VALUE:_default' \
 '-c[Copy transcription to clipboard instead of stdout]' \
 '--clipboard[Copy transcription to clipboard instead of stdout]' \
@@ -58,13 +60,14 @@ _arguments "${_arguments_options[@]}" : \
 ;;
 (r)
 _arguments "${_arguments_options[@]}" : \
-'-o+[Write transcription to file instead of stdout]:FILE:_default' \
-'--output=[Write transcription to file instead of stdout]:FILE:_default' \
+'-o+[Write transcription to file instead of stdout]:FILE:_files' \
+'--output=[Write transcription to file instead of stdout]:FILE:_files' \
 '-p+[Enable processing after transcription. Optionally specify action ID to skip picker. If the action fails, the unprocessed transcription is output instead and ostt exits with status 3]' \
 '--process=[Enable processing after transcription. Optionally specify action ID to skip picker. If the action fails, the unprocessed transcription is output instead and ostt exits with status 3]' \
 '--attach=[Image to send to the processing action (AI actions get the image, bash actions its path in OSTT_ATTACHMENT)]:FILE:_files' \
 '-m+[Override transcription model for this run]:PROVIDER/MODEL:_default' \
 '--model=[Override transcription model for this run]:PROVIDER/MODEL:_default' \
+'--format=[Output format (defaults to text)]:FORMAT:(text json)' \
 '*--param=[Override a transcription param for this run, as key=value]:KEY=VALUE:_default' \
 '-c[Copy transcription to clipboard instead of stdout]' \
 '--clipboard[Copy transcription to clipboard instead of stdout]' \
@@ -75,13 +78,14 @@ _arguments "${_arguments_options[@]}" : \
 ;;
 (retry)
 _arguments "${_arguments_options[@]}" : \
-'-o+[Write transcription to file instead of stdout]:FILE:_default' \
-'--output=[Write transcription to file instead of stdout]:FILE:_default' \
+'-o+[Write transcription to file instead of stdout]:FILE:_files' \
+'--output=[Write transcription to file instead of stdout]:FILE:_files' \
 '-p+[Enable processing after transcription. Optionally specify action ID to skip picker. If the action fails, the unprocessed transcription is output instead and ostt exits with status 3]' \
 '--process=[Enable processing after transcription. Optionally specify action ID to skip picker. If the action fails, the unprocessed transcription is output instead and ostt exits with status 3]' \
 '--attach=[Image to send to the processing action (AI actions get the image, bash actions its path in OSTT_ATTACHMENT)]:FILE:_files' \
 '-m+[Override transcription model for this run]:PROVIDER/MODEL:_default' \
 '--model=[Override transcription model for this run]:PROVIDER/MODEL:_default' \
+'--format=[Output format]:FORMAT:(text json)' \
 '*--param=[Override a transcription param for this run, as key=value]:KEY=VALUE:_default' \
 '-c[Copy transcription to clipboard instead of stdout]' \
 '--clipboard[Copy transcription to clipboard instead of stdout]' \
@@ -93,38 +97,46 @@ _arguments "${_arguments_options[@]}" : \
 ;;
 (transcribe)
 _arguments "${_arguments_options[@]}" : \
-'-o+[Write transcription to file instead of stdout]:FILE:_default' \
-'--output=[Write transcription to file instead of stdout]:FILE:_default' \
+'--input-format=[Raw audio input format (omit for encoded container formats like WAV, MP3, OGG)]:INPUT_FORMAT:((s16le\:"Raw signed 16-bit little-endian mono PCM"))' \
+'--sample-rate=[Sample rate in Hz for raw PCM input (default\: 16000, mono)]:HZ:_default' \
+'-o+[Write transcription to file instead of stdout]:FILE:_files' \
+'--output=[Write transcription to file instead of stdout]:FILE:_files' \
 '-p+[Enable processing after transcription. Optionally specify action ID to skip picker. If the action fails, the unprocessed transcription is output instead and ostt exits with status 3]' \
 '--process=[Enable processing after transcription. Optionally specify action ID to skip picker. If the action fails, the unprocessed transcription is output instead and ostt exits with status 3]' \
 '--attach=[Image to send to the processing action (AI actions get the image, bash actions its path in OSTT_ATTACHMENT)]:FILE:_files' \
 '-m+[Override transcription model for this run]:PROVIDER/MODEL:_default' \
 '--model=[Override transcription model for this run]:PROVIDER/MODEL:_default' \
+'--format=[Output format (jsonl requires --stream)]:FORMAT:(text json jsonl)' \
 '*--param=[Override a transcription param for this run, as key=value]:KEY=VALUE:_default' \
+'--stream[Transcribe 16 kHz mono s16le PCM from stdin as it arrives, printing partial and final results as JSON lines (requires \`-\` and \`--format jsonl\`)]' \
 '-c[Copy transcription to clipboard instead of stdout]' \
 '--clipboard[Copy transcription to clipboard instead of stdout]' \
 '--paste[Paste transcription into the focused app]' \
 '-h[Print help (see more with '\''--help'\'')]' \
 '--help[Print help (see more with '\''--help'\'')]' \
-':file -- Path to the audio file to transcribe:_files' \
+':file -- Path to the audio file to transcribe, or '\''-'\'' to read audio from stdin:_files' \
 && ret=0
 ;;
 (t)
 _arguments "${_arguments_options[@]}" : \
-'-o+[Write transcription to file instead of stdout]:FILE:_default' \
-'--output=[Write transcription to file instead of stdout]:FILE:_default' \
+'--input-format=[Raw audio input format (omit for encoded container formats like WAV, MP3, OGG)]:INPUT_FORMAT:((s16le\:"Raw signed 16-bit little-endian mono PCM"))' \
+'--sample-rate=[Sample rate in Hz for raw PCM input (default\: 16000, mono)]:HZ:_default' \
+'-o+[Write transcription to file instead of stdout]:FILE:_files' \
+'--output=[Write transcription to file instead of stdout]:FILE:_files' \
 '-p+[Enable processing after transcription. Optionally specify action ID to skip picker. If the action fails, the unprocessed transcription is output instead and ostt exits with status 3]' \
 '--process=[Enable processing after transcription. Optionally specify action ID to skip picker. If the action fails, the unprocessed transcription is output instead and ostt exits with status 3]' \
 '--attach=[Image to send to the processing action (AI actions get the image, bash actions its path in OSTT_ATTACHMENT)]:FILE:_files' \
 '-m+[Override transcription model for this run]:PROVIDER/MODEL:_default' \
 '--model=[Override transcription model for this run]:PROVIDER/MODEL:_default' \
+'--format=[Output format (jsonl requires --stream)]:FORMAT:(text json jsonl)' \
 '*--param=[Override a transcription param for this run, as key=value]:KEY=VALUE:_default' \
+'--stream[Transcribe 16 kHz mono s16le PCM from stdin as it arrives, printing partial and final results as JSON lines (requires \`-\` and \`--format jsonl\`)]' \
 '-c[Copy transcription to clipboard instead of stdout]' \
 '--clipboard[Copy transcription to clipboard instead of stdout]' \
 '--paste[Paste transcription into the focused app]' \
 '-h[Print help (see more with '\''--help'\'')]' \
 '--help[Print help (see more with '\''--help'\'')]' \
-':file -- Path to the audio file to transcribe:_files' \
+':file -- Path to the audio file to transcribe, or '\''-'\'' to read audio from stdin:_files' \
 && ret=0
 ;;
 (replay)
@@ -382,6 +394,7 @@ _arguments "${_arguments_options[@]}" : \
         case $line[1] in
             (download)
 _arguments "${_arguments_options[@]}" : \
+'--format=[Output format]:FORMAT:(text jsonl)' \
 '*--param=[Override a transcription param for this run, as key=value]:KEY=VALUE:_default' \
 '-h[Print help]' \
 '--help[Print help]' \
@@ -1049,8 +1062,8 @@ esac
 ;;
 (process)
 _arguments "${_arguments_options[@]}" : \
-'-o+[Write result to file instead of stdout (shadows global -o)]:FILE:_default' \
-'--output=[Write result to file instead of stdout (shadows global -o)]:FILE:_default' \
+'-o+[Write result to file instead of stdout (shadows global -o)]:FILE:_files' \
+'--output=[Write result to file instead of stdout (shadows global -o)]:FILE:_files' \
 '--attach=[Image to send to the action (AI actions get the image, bash actions its path in OSTT_ATTACHMENT)]:FILE:_files' \
 '--format=[Output format for \`ostt process list\`]:FORMAT:(table json)' \
 '*--param=[Override a transcription param for this run, as key=value]:KEY=VALUE:_default' \
@@ -1065,8 +1078,8 @@ _arguments "${_arguments_options[@]}" : \
 ;;
 (p)
 _arguments "${_arguments_options[@]}" : \
-'-o+[Write result to file instead of stdout (shadows global -o)]:FILE:_default' \
-'--output=[Write result to file instead of stdout (shadows global -o)]:FILE:_default' \
+'-o+[Write result to file instead of stdout (shadows global -o)]:FILE:_files' \
+'--output=[Write result to file instead of stdout (shadows global -o)]:FILE:_files' \
 '--attach=[Image to send to the action (AI actions get the image, bash actions its path in OSTT_ATTACHMENT)]:FILE:_files' \
 '--format=[Output format for \`ostt process list\`]:FORMAT:(table json)' \
 '*--param=[Override a transcription param for this run, as key=value]:KEY=VALUE:_default' \
@@ -1211,15 +1224,6 @@ _arguments "${_arguments_options[@]}" : \
 '--help[Print help]' \
 && ret=0
 ;;
-(run)
-_arguments "${_arguments_options[@]}" : \
-'--model-id=[Model ID to load (defaults to the currently active local model)]:MODEL_ID:_default' \
-'--idle-timeout-secs=[Exit after this many seconds of inactivity (omit for no timeout)]:IDLE_TIMEOUT_SECS:_default' \
-'*--param=[Override a transcription param for this run, as key=value]:KEY=VALUE:_default' \
-'-h[Print help]' \
-'--help[Print help]' \
-&& ret=0
-;;
 (help)
 _arguments "${_arguments_options[@]}" : \
 ":: :_ostt__daemon__help_commands" \
@@ -1253,10 +1257,6 @@ _arguments "${_arguments_options[@]}" : \
 && ret=0
 ;;
 (uninstall)
-_arguments "${_arguments_options[@]}" : \
-&& ret=0
-;;
-(run)
 _arguments "${_arguments_options[@]}" : \
 && ret=0
 ;;
@@ -1329,15 +1329,6 @@ _arguments "${_arguments_options[@]}" : \
 '--help[Print help]' \
 && ret=0
 ;;
-(run)
-_arguments "${_arguments_options[@]}" : \
-'--model-id=[Model ID to load (defaults to the currently active local model)]:MODEL_ID:_default' \
-'--idle-timeout-secs=[Exit after this many seconds of inactivity (omit for no timeout)]:IDLE_TIMEOUT_SECS:_default' \
-'*--param=[Override a transcription param for this run, as key=value]:KEY=VALUE:_default' \
-'-h[Print help]' \
-'--help[Print help]' \
-&& ret=0
-;;
 (help)
 _arguments "${_arguments_options[@]}" : \
 ":: :_ostt__daemon__help_commands" \
@@ -1371,10 +1362,6 @@ _arguments "${_arguments_options[@]}" : \
 && ret=0
 ;;
 (uninstall)
-_arguments "${_arguments_options[@]}" : \
-&& ret=0
-;;
-(run)
 _arguments "${_arguments_options[@]}" : \
 && ret=0
 ;;
@@ -1706,10 +1693,6 @@ _arguments "${_arguments_options[@]}" : \
 _arguments "${_arguments_options[@]}" : \
 && ret=0
 ;;
-(run)
-_arguments "${_arguments_options[@]}" : \
-&& ret=0
-;;
         esac
     ;;
 esac
@@ -1733,8 +1716,8 @@ _ostt_commands() {
 'record:Record audio with real-time visualization (default)' \
 'r:Record audio with real-time visualization (default)' \
 'retry:Retry transcription of a previous recording' \
-'transcribe:Transcribe a pre-recorded audio file' \
-'t:Transcribe a pre-recorded audio file' \
+'transcribe:Transcribe a pre-recorded audio file or audio on stdin' \
+'t:Transcribe a pre-recorded audio file or audio on stdin' \
 'replay:Replay a previous recording using system audio player' \
 'rp:Replay a previous recording using system audio player' \
 'auth:Manage cloud provider credentials' \
@@ -1954,7 +1937,6 @@ _ostt__daemon_commands() {
 'status:Show daemon status (running, model, PID, service)' \
 'install:Install daemon as a login service (auto-start on login)' \
 'uninstall:Remove the daemon login service' \
-'run:\[Internal\] Run the daemon process — used by the service manager and daemon start' \
 'help:Print this message or the help of the given subcommand(s)' \
     )
     _describe -t commands 'ostt daemon commands' commands "$@"
@@ -1968,7 +1950,6 @@ _ostt__daemon__help_commands() {
 'status:Show daemon status (running, model, PID, service)' \
 'install:Install daemon as a login service (auto-start on login)' \
 'uninstall:Remove the daemon login service' \
-'run:\[Internal\] Run the daemon process — used by the service manager and daemon start' \
 'help:Print this message or the help of the given subcommand(s)' \
     )
     _describe -t commands 'ostt daemon help commands' commands "$@"
@@ -1987,11 +1968,6 @@ _ostt__daemon__help__install_commands() {
 _ostt__daemon__help__restart_commands() {
     local commands; commands=()
     _describe -t commands 'ostt daemon help restart commands' commands "$@"
-}
-(( $+functions[_ostt__daemon__help__run_commands] )) ||
-_ostt__daemon__help__run_commands() {
-    local commands; commands=()
-    _describe -t commands 'ostt daemon help run commands' commands "$@"
 }
 (( $+functions[_ostt__daemon__help__start_commands] )) ||
 _ostt__daemon__help__start_commands() {
@@ -2023,11 +1999,6 @@ _ostt__daemon__restart_commands() {
     local commands; commands=()
     _describe -t commands 'ostt daemon restart commands' commands "$@"
 }
-(( $+functions[_ostt__daemon__run_commands] )) ||
-_ostt__daemon__run_commands() {
-    local commands; commands=()
-    _describe -t commands 'ostt daemon run commands' commands "$@"
-}
 (( $+functions[_ostt__daemon__start_commands] )) ||
 _ostt__daemon__start_commands() {
     local commands; commands=()
@@ -2053,7 +2024,7 @@ _ostt__help_commands() {
     local commands; commands=(
 'record:Record audio with real-time visualization (default)' \
 'retry:Retry transcription of a previous recording' \
-'transcribe:Transcribe a pre-recorded audio file' \
+'transcribe:Transcribe a pre-recorded audio file or audio on stdin' \
 'replay:Replay a previous recording using system audio player' \
 'auth:Manage cloud provider credentials' \
 'model:Choose and manage cloud or local transcription models' \
@@ -2159,7 +2130,6 @@ _ostt__help__daemon_commands() {
 'status:Show daemon status (running, model, PID, service)' \
 'install:Install daemon as a login service (auto-start on login)' \
 'uninstall:Remove the daemon login service' \
-'run:\[Internal\] Run the daemon process — used by the service manager and daemon start' \
     )
     _describe -t commands 'ostt help daemon commands' commands "$@"
 }
@@ -2172,11 +2142,6 @@ _ostt__help__daemon__install_commands() {
 _ostt__help__daemon__restart_commands() {
     local commands; commands=()
     _describe -t commands 'ostt help daemon restart commands' commands "$@"
-}
-(( $+functions[_ostt__help__daemon__run_commands] )) ||
-_ostt__help__daemon__run_commands() {
-    local commands; commands=()
-    _describe -t commands 'ostt help daemon run commands' commands "$@"
 }
 (( $+functions[_ostt__help__daemon__start_commands] )) ||
 _ostt__help__daemon__start_commands() {
