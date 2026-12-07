@@ -11,7 +11,7 @@ pkgname=(gnatcoll-gmp
          gnatcoll-zlib)
 pkgdesc='GNAT Components Collection - Language and library bindings.'
 pkgver=27.0w
-pkgrel=2
+pkgrel=3
 epoch=1
 
 url=https://github.com/AdaCore/gnatcoll-bindings
@@ -20,14 +20,12 @@ license=('GPL-3.0-or-later WITH GCC-exception-3.1')
 options=(!lto)
 
 depends=(gnatcoll-core)
-makedepends=(python python-setuptools gprbuild libiconv syslog-ng)
+makedepends=(python gprbuild)
 
 source=(https://github.com/charlie5/archlinux-gnatstudio-support/raw/refs/heads/main/gnatstudio-sources-2026/gnatcoll-bindings-src.tar.gz
-        fix-python2-dont-cache-prefix-during-install.patch
         fix-python3-dont-cache-prefix-during-install.patch)
 
 sha256sums=(60976319bd461e2fa48b585d92621780d1bbaa16d3b83074e9d076d412d0ae36
-            3c01d8f03f3b9702b4ffb9c668f3bbf33f6908fb8f7a4ce55092cc784d637dc4
             78e6493e38e74d1a2b246de9a50395f07e8d35cb0e7a3694cb62ef2d57d13286)
 
 _source_dir=gnatcoll-bindings-27.0w-20260324-16166-src
@@ -37,7 +35,6 @@ prepare()
 {
     cd $srcdir/$_source_dir
 
-    patch -p0 < $srcdir/fix-python2-dont-cache-prefix-during-install.patch
     patch -p0 < $srcdir/fix-python3-dont-cache-prefix-during-install.patch
 }
 
@@ -101,8 +98,6 @@ package_gnatcoll-python()
     pkgdesc='GNAT Components Collection - Interface to the python 3 interpreter.'
     license=('GPL-3.0-or-later WITH GCC-exception-3.1' GPL-3.0-or-later)   # 'python_support.c' has no runtime exception.
     depends=(python gnatcoll-core)
-    provides=(gnatcoll-python)
-    replaces=(gnatcoll-python)
 
     cd $srcdir/$_source_dir/python3
     python setup.py install --prefix=$pkgdir/usr
@@ -126,7 +121,7 @@ package_gnatcoll-readline()
 package_gnatcoll-iconv()
 {
     pkgdesc='GNAT Components Collection - Bindings to Libiconv'
-    depends=(libiconv gnatcoll-core)
+    depends=(gnatcoll-core)   # Uses the glibc iconv.
 
     cd $srcdir/$_source_dir/iconv
     python setup.py install --prefix=$pkgdir/usr
@@ -175,7 +170,7 @@ package_gnatcoll-omp()
 package_gnatcoll-syslog()
 {
     pkgdesc='GNAT Components Collection - Bindings to the Syslog the system logger on Unix systems.'
-    depends=(syslog-ng gnatcoll-core)
+    depends=(gnatcoll-core)   # Uses the glibc syslog API.
 
     cd $srcdir/$_source_dir/syslog
     python setup.py install --prefix=$pkgdir/usr
