@@ -1,5 +1,5 @@
 pkgname=strength-coach-for-garmin
-pkgver=5.7.6
+pkgver=5.8.0
 pkgrel=1
 pkgdesc='Sync your devices and track your strength training'
 arch=('x86_64')
@@ -32,6 +32,9 @@ build() {
   else
     export RUSTFLAGS="-C link-arg=-fuse-ld=mold"
   fi
+
+  # Profile of the tests, committed by `make publish` when it has cargo-pgo, if this rustc reads it
+  export RUSTFLAGS="$RUSTFLAGS $(resources/packaging/pgo_flags.sh)"
 
   make build
 }
