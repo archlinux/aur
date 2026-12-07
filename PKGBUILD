@@ -2,7 +2,7 @@
 
 _Name="Sideband"
 pkgname="${_Name,,}"
-pkgver=2.2.0
+pkgver=2.3.2
 pkgrel=1
 pkgdesc="Communicate with people or LXMF-compatible systems over Reticulum networks"
 arch=(
@@ -60,12 +60,12 @@ conflicts=(
 _pkgsrc="${_url##*/}-${pkgver}"
 source=(
   "${_url}/archive/refs/tags/${pkgver}/${_pkgsrc}.tar.gz"
-  # "${_pkgsrc}-manifest.rsm::${_url}/releases/download/${pkgver}/manifest.rsm"
+  # "${_pkgsrc}.rsm::${_url}/releases/download/${pkgver}/${pkgname}_${pkgver}.rsm"
 )
-sha256sums=('0050b5531fa012f31da4292649c75c4c19a3d963b6708c63f65cab63adf2deef')
+sha256sums=('2857d8ec03a0458d6bfb9dbc6cac1461fd36adf979b997390d2232ace21d4e42')
 
 # verify() {
-#   rngit release "${_pkgsrc}-manifest.rsm" verify \
+#   rngit release "${_pkgsrc}.rsm" verify \
 #     --signer bc7291552be7a58f361522990465165c
 # }
 

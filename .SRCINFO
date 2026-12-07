@@ -1,6 +1,6 @@
 pkgbase = sideband
 	pkgdesc = Communicate with people or LXMF-compatible systems over Reticulum networks
-	pkgver = 2.2.0
+	pkgver = 2.3.2
 	pkgrel = 1
 	url = https://unsigned.io/software/Sideband.html
 	arch = any
@@ -34,9 +34,9 @@ pkgbase = sideband
 	optdepends = python-pysocks: proxying of MQTT connection
 	optdepends = python-firebase: FireBase data collection
 	optdepends = python-keyring: keystore
-	provides = python-sbapp=2.2.0
+	provides = python-sbapp=2.3.2
 	conflicts = python-sbapp
-	source = https://github.com/markqvist/Sideband/archive/refs/tags/2.2.0/Sideband-2.2.0.tar.gz
-	sha256sums = 0050b5531fa012f31da4292649c75c4c19a3d963b6708c63f65cab63adf2deef
+	source = https://github.com/markqvist/Sideband/archive/refs/tags/2.3.2/Sideband-2.3.2.tar.gz
+	sha256sums = 2857d8ec03a0458d6bfb9dbc6cac1461fd36adf979b997390d2232ace21d4e42
 
 pkgname = sideband
