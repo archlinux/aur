@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=ecode
 pkgver=0.9.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Lightweight multi-platform code editor designed for modern hardware with a focus on responsiveness and performance."
 arch=('x86_64' 'aarch64')
 url="https://github.com/SpartanJ/ecode"
@@ -22,7 +22,7 @@ source=("git+https://github.com/SpartanJ/eepp.git#tag=$pkgname-$pkgver"
         'git+https://github.com/SpartanJ/soil2.git'
         'git+https://github.com/jimon/premake-ninja.git'
         'git+https://github.com/Jarod42/premake-cmake.git')
-sha256sums=('c611459d1f4f9b6fb10659306e9abab1bf7f92bd31a7a1f1faf889d6054ca54d'
+sha256sums=('68a24cc4570f906581fa3d2b53769f0bae33cfa56fb9cfde7c3443b33c10109c'
             'SKIP'
             'SKIP'
             'SKIP'
