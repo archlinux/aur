@@ -1,21 +1,21 @@
 pkgbase = neanes-bin
 	pkgdesc = A free and open source scorewriter for notating Byzantine chant in Byzantine notation.
-	pkgver = 0.5.59
+	pkgver = 0.5.61
 	pkgrel = 1
 	url = https://neanes.github.io/neanes/
 	arch = aarch64
 	arch = x86_64
 	license = GPL-3.0-only
 	depends = electron45
-	provides = neanes=0.5.59
+	provides = neanes=0.5.61
 	conflicts = neanes
 	source = neanes.js
 	source = neanes.sh
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = ace275e253744ca62d2572776df26b947f3c89616239985003126db635fc300e
-	source_aarch64 = neanes-0.5.59-aarch64.AppImage::https://github.com/neanes/neanes/releases/download/v0.5.59/Neanes-0.5.59-arm64.AppImage
-	sha256sums_aarch64 = 14bd9f11880c37d9879a4e8d2172c88c885c0b7089ad82714eabbfb1457af659
-	source_x86_64 = neanes-0.5.59-x86_64.AppImage::https://github.com/neanes/neanes/releases/download/v0.5.59/Neanes-0.5.59.AppImage
-	sha256sums_x86_64 = c4e9a489f56239caa46db561d9173ae38a104c3f635c57089ca6c96ad8272e0e
+	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	source_aarch64 = neanes-0.5.61-aarch64.AppImage::https://github.com/neanes/neanes/releases/download/v0.5.61/Neanes-0.5.61-arm64.AppImage
+	sha256sums_aarch64 = 0ec658c5c21effa8bf73b185cf7423e7a87b3c599abebeba007785119582307f
+	source_x86_64 = neanes-0.5.61-x86_64.AppImage::https://github.com/neanes/neanes/releases/download/v0.5.61/Neanes-0.5.61.AppImage
+	sha256sums_x86_64 = e4d3009c386686e9294f44cd783c16ccce7154b00e6888bf3495daf230cadc80
 
 pkgname = neanes-bin
