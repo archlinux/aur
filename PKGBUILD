@@ -6,7 +6,7 @@
 pkgname=ladybird
 epoch=1
 pkgver=2026.49.2
-pkgrel=1
+pkgrel=2
 pkgdesc='Truly independent web browser'
 arch=(x86_64)
 url='https://github.com/LadybirdBrowser/ladybird'
@@ -52,6 +52,7 @@ prepare() {
     -S ladybird \
     -DBUILD_SHARED_LIBS=OFF \
     -DBUILD_TESTING=OFF \
+    -DLADYBIRD_BASELINE_CPU_TARGET=ON \
     -DCMAKE_BUILD_TYPE=Release \
     -DLADYBIRD_VERSION="${pkgver}" \
     $use_linker \
