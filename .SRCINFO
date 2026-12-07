@@ -1,7 +1,7 @@
 pkgbase = backslash-bin
 	pkgdesc = A fast, extensible launcher for Linux
-	pkgver = 0.7.0
-	pkgrel = 2
+	pkgver = 0.8.2
+	pkgrel = 1
 	url = https://github.com/backslash-app/backslash
 	arch = x86_64
 	arch = aarch64
@@ -30,9 +30,9 @@ pkgbase = backslash-bin
 	conflicts = backslash
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/backslash-app/backslash/releases/download/v0.7.0/backslash_0.7.0_amd64.deb
-	sha256sums_x86_64 = 3a788beda7ac896cfffeed250b2d807ef972502d7b998ee5833e0482bd20b13d
-	source_aarch64 = https://github.com/backslash-app/backslash/releases/download/v0.7.0/backslash_0.7.0_arm64.deb
-	sha256sums_aarch64 = 761c5ce161cb3287273a7e8ef23b11c3fc5e12c9d9ebe12db19097ec48c2efe4
+	source_x86_64 = https://github.com/backslash-app/backslash/releases/download/v0.8.2/backslash_0.8.2_amd64.deb
+	sha256sums_x86_64 = 41ef686ee0232f2d35be0a61cf8bcda41b8c152591ab9587590d4fd04669ad0f
+	source_aarch64 = https://github.com/backslash-app/backslash/releases/download/v0.8.2/backslash_0.8.2_arm64.deb
+	sha256sums_aarch64 = efa91981b279aef31c779353ffc2264edda185670ca3df4e7402af9f26e843aa
 
 pkgname = backslash-bin
