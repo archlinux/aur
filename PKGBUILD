@@ -1,27 +1,22 @@
-# Maintainer: Andrew Rabert <ar@nullsum.net>
+# Maintainer: ORION MELAENO <midway64@proton.me>
+# Contributor: Andrew Rabert <ar@nullsum.net>
+
 pkgname=nuked-sc55
-pkgver=0.3.1
+pkgver=final
 pkgrel=1
-pkgdesc='Roland SC-55 series emulator'
+pkgdesc='Roland SC-55 series emulation'
 arch=('i686' 'x86_64')
-license=('MAME')
+license=('GPL-2.0-or-later')
 url='https://github.com/nukeykt/Nuked-SC55'
 depends=('rtmidi' 'sdl2')
-makedepends=('cmake')
-source=("https://github.com/nukeykt/Nuked-SC55/archive/refs/tags/${pkgver}.tar.gz"
-        "fix_base_path.patch")
-sha256sums=('339d807361819793606093588782ad7d3706bd7aa8cff09fb26bd0ce15a70e54'
-            'e713fe18983e380910f29bcac74b5334fdd7a7962cacde64e10acf3e3af572ac')
-
-prepare() {
-    cd "${srcdir}/Nuked-SC55-${pkgver}"
-    for patch_file in ../*.patch; do
-        patch -Np1 < "${patch_file}"
-    done
-}
+makedepends=('cmake' 'git')
+provides=('nuked-sc55')
+conflicts=('nuked-sc55')
+source=('git+https://github.com/nukeykt/Nuked-SC55.git#tag=${pkgver}')
+sha256sums=('b225c764af03f808f6dc21d05d868152af1427711065a531e0cf0d8b2b0a4a71')
 
 build() {
-    cd "${srcdir}/Nuked-SC55-${pkgver}"
+    cd "${srcdir}/Nuked-SC55"
     mkdir -p build
     cd build
     cmake \
@@ -34,7 +29,7 @@ build() {
 }
 
 package() {
-    cd "${srcdir}/Nuked-SC55-${pkgver}/build"
+    cd "${srcdir}/Nuked-SC55/build"
     DESTDIR="${pkgdir}" make install
     install -Dm0644 -t "$pkgdir/usr/share/licenses/$pkgname" ../LICENSE
 }

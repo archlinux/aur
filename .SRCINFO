@@ -1,17 +1,18 @@
 pkgbase = nuked-sc55
-	pkgdesc = Roland SC-55 series emulator
-	pkgver = 0.3.1
+	pkgdesc = Roland SC-55 series emulation
+	pkgver = final
 	pkgrel = 1
 	url = https://github.com/nukeykt/Nuked-SC55
 	arch = i686
 	arch = x86_64
-	license = MAME
+	license = GPL-2.0-or-later
 	makedepends = cmake
+	makedepends = git
 	depends = rtmidi
 	depends = sdl2
-	source = https://github.com/nukeykt/Nuked-SC55/archive/refs/tags/0.3.1.tar.gz
-	source = fix_base_path.patch
-	sha256sums = 339d807361819793606093588782ad7d3706bd7aa8cff09fb26bd0ce15a70e54
-	sha256sums = e713fe18983e380910f29bcac74b5334fdd7a7962cacde64e10acf3e3af572ac
+	provides = nuked-sc55
+	conflicts = nuked-sc55
+	source = git+https://github.com/nukeykt/Nuked-SC55.git#tag=${pkgver}
+	sha256sums = b225c764af03f808f6dc21d05d868152af1427711065a531e0cf0d8b2b0a4a71
 
 pkgname = nuked-sc55
