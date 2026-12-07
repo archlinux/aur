@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=fleet-cli-git
-pkgver=r4882.5ed0121
+pkgver=r4887.40fd634
 pkgrel=1
 pkgdesc='Deploy workloads from Git to large fleets of Kubernetes clusters (git version)'
 arch=('x86_64' 'aarch64')

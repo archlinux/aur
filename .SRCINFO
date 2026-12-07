@@ -1,6 +1,6 @@
 pkgbase = fleet-cli-git
 	pkgdesc = Deploy workloads from Git to large fleets of Kubernetes clusters (git version)
-	pkgver = r4882.5ed0121
+	pkgver = r4887.40fd634
 	pkgrel = 1
 	url = https://github.com/rancher/fleet
 	arch = x86_64
