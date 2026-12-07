@@ -2,7 +2,7 @@
 pkgname=aurora-player-git
 _pkgname=Aurora
 _zhsname='极光播放器'
-pkgver=0.10.5.r0.g2bea2ba
+pkgver=0.11.2.r734.g2bea2ba
 _electronversion=44
 _nodeversion=24
 pkgrel=1
@@ -22,6 +22,7 @@ makedepends=(
 	'gendesk'
 	'jq'
 	'curl'
+	'imagemagick'
 )
 source=(
 	"${pkgname%-git}.git::git+${url}.git"
@@ -32,10 +33,20 @@ sha256sums=('SKIP'
 			'4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
 			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_project_dir() {
-	local d
-	while IFS= read -r d; do
-		find "$d" -name "package.json" ! -path "*/node_modules/*" 2>/dev/null | grep -q . && { echo "$d"; return; }
-	done < <(find "${srcdir}" -maxdepth 1 -mindepth 1 -type d ! -name '.*')
+	local _d _f _t _bt= _best= _bs=0
+	while IFS= read -r _d; do
+		_t=$(jq -er '((.dependencies // {}) + (.devDependencies // {}) + (.optionalDependencies // {}) + (.peerDependencies // {})) as $a
+			| select([$a | keys[] | select(test("^(electron|@electron-forge/|@electron/)"))] | length > 0)
+			| if (.devDependencies // {}) | has("@electron-forge/cli") then "electron-forge"
+			elif (.devDependencies // {}) | has("electron-builder") then "electron-builder"
+			elif (.devDependencies // {}) | has("electron-packager") then "electron-packager"
+			elif (.build | type) == "object" then "electron-builder" else "" end' "${_d}/package.json" 2>/dev/null) || continue
+		for _f in "${_d}"/forge.config.*; do [[ -e ${_f} ]] && _t=electron-forge; done
+		for _f in "${_d}"/electron-builder.{yml,yaml,json,json5,toml}; do [[ -e ${_f} ]] && _t=electron-builder; done
+		(( 1 + (${#_t} > 0) > _bs )) && { _best=${_d}; _bt=${_t}; _bs=$((1 + (${#_t} > 0))); }
+	done < <(find "${srcdir}" \( -name '.*' -o -name node_modules -o -name resources \) -prune -o -type f -name package.json -printf '%h\n' 2>/dev/null)
+	[[ -n ${_best} ]] || { echo "ERROR: no package.json depending on electron under ${srcdir}" >&2; return 1; }
+	[[ ${1} == tool ]] && printf '%s\n' "${_bt}" || printf '%s\n' "${_best}"
 }
 pkgver() {
 	cd "$(_get_project_dir)" || return 1
@@ -76,17 +87,22 @@ _set_electron_build_env() {
 	export ELECTRON_BUILDER_OFFLINE=true
 	export SYSTEM_ELECTRON_VERSION="$(electron${_electronversion} -v | sed 's/^v//')"
 }
-_set_npm_build_env() {
+_set_build_cache() {
 	export HOME="${srcdir}/.home"
 	export XDG_CACHE_HOME="${HOME}/.cache"
 	export XDG_CONFIG_HOME="${HOME}/.config"
 	export XDG_DATA_HOME="${HOME}/.local/share"
+	export XDG_STATE_HOME="${HOME}/.local/state"
+	mkdir -p "${HOME}" "${XDG_CACHE_HOME}" "${XDG_CONFIG_HOME}" "${XDG_DATA_HOME}" "${XDG_STATE_HOME}"
+}
+_set_npm_build_env() {
+	_set_build_cache
 	export npm_config_cache="${HOME}/.npm_cache"
 	export COREPACK_NPM_REGISTRY="${COREPACK_NPM_REGISTRY:-${NPM_CONFIG_REGISTRY:-https://registry.npmjs.org}}"
 	export COREPACK_HOME="${HOME}/.corepack"
 	export npm_config_audit=false
 	export npm_config_registry="${NPM_CONFIG_REGISTRY:-${npm_config_registry:-https://registry.npmjs.org}}"
-	mkdir -p "${HOME}" "${npm_config_cache}" "${COREPACK_HOME}"
+	mkdir -p "${npm_config_cache}" "${COREPACK_HOME}"
 }
 _generate_icons() {
 	local _src="$(_get_project_dir)/build/icon-512.png" _s _max _last=0 _sizes=()
