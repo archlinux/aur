@@ -2,12 +2,12 @@
 
 pkgname=bruno
 pkgdesc="Opensource API Client for Exploring and Testing APIs"
-pkgver=4.3.0
+pkgver=4.4.0
 pkgrel=1
 arch=('x86_64')
 url="https://www.usebruno.com/"
 license=('MIT')
-_electron=electron37
+_electron=electron43
 depends=(
     "${_electron}"
     'alsa-lib'
@@ -23,7 +23,7 @@ source=(
    com.usebruno.app.Bruno.desktop
 )
 
-sha256sums=('0fa45df272c49e9c82e7192c5066162e02c26c89c017ceb8d7c07156b1e54e24'
+sha256sums=('886aa85000119b6c204ed93c5416b1272491dc7b1acd46466db24ce82163eb13'
             'e7267d33e2168f46942f57082a3c1c9afc46760038486c9cc9e9ff96d90fa841')
 
 _ensure_local_nvm() {
