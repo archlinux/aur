@@ -4,9 +4,8 @@
 # package, which holds the same files. It replaces rclone-manager-headless, the
 # RClone Manager Headless app (0.3.6 and older), whose settings it keeps using.
 pkgname=rclone-manager-server
-appname='RClone.Manager.Server'
-releasetag=0.3.7
-pkgver=0.3.7
+releasetag=0.3.8
+pkgver=0.3.8
 pkgrel=1
 pkgdesc="Manage Rclone from your browser, with a system tray or as a system service (no GUI libraries)"
 arch=('x86_64' 'aarch64')
@@ -23,10 +22,10 @@ install=rclone-manager-server.install
 # The release's Arch package (backend/server/package/nfpm.yaml): the server, the
 # systemd unit, its user and state folder, and the path the RClone Manager Headless
 # app ran from. makepkg unpacks it; its metadata files are left behind.
-source_x86_64=("${url}/releases/download/headless-v${releasetag}/${appname}-${pkgver}-1-x86_64.pkg.tar.zst")
-source_aarch64=("${url}/releases/download/headless-v${releasetag}/${appname}-${pkgver}-1-aarch64.pkg.tar.zst")
-sha256sums_x86_64=('41279bed42c5bb8f3b35535d4c9da6576fa35c2618ca62ae3311fd0a052feb47')
-sha256sums_aarch64=('f0c6bc98109aa466259ef171cf13dbdee0f3942409d5914f711c71bfb6f89398')
+source_x86_64=("${url}/releases/download/server-v${releasetag}/${pkgname}-${pkgver}-linux-x64.pkg.tar.zst")
+source_aarch64=("${url}/releases/download/server-v${releasetag}/${pkgname}-${pkgver}-linux-arm64.pkg.tar.zst")
+sha256sums_x86_64=('df753764e767cd886f16f72bd76f5082190e0173ed48596c37dd57e0f5b61528')
+sha256sums_aarch64=('2da108e41fa77e7ef1886593be8f3d5f118c8f3524234a659a97a07ac5d246c7')
 
 package() {
   cp -a "${srcdir}/usr" "${pkgdir}/"
