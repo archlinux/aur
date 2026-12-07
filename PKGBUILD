@@ -2,7 +2,7 @@
 
 _pkgname="etr"
 pkgname="${_pkgname}-bin"
-pkgver=1.4.0
+pkgver=1.4.1
 pkgrel=1
 pkgdesc='ETR - ECMP Traceroute'
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 install=etr.install
 source=("${_pkgname}-${pkgver}::${url}/releases/download/v${pkgver}/${_pkgname}-linux-amd64")
-sha256sums=('1dc4609fe9e744501adc29d81e26b567966cf8bc16b2718fb5719c89c0c21354')
+sha256sums=('bc3a526636afc1ff83068504ea8177926413c20e57e2047a7fd1b08d5ae0e7b3')
 
 options=(!debug)
 
