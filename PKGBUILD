@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=keep-sorted-bin
-pkgver=0.11.0
+pkgver=0.11.1
 pkgrel=1
 pkgdesc='Language-agnostic formatter that sorts lines between two markers in a larger file (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ conflicts=('keep-sorted')
 _release="${url}/releases/download/v${pkgver}"
 source_x86_64=("keep-sorted-${pkgver}-x86_64::${_release}/keep-sorted_linux_amd64")
 source_aarch64=("keep-sorted-${pkgver}-aarch64::${_release}/keep-sorted_linux_arm64")
-sha256sums_x86_64=('52b9e740287770ced338de09473b8e80dabc4617f220789f01997a5f8c1dfd7e')
-sha256sums_aarch64=('ce56c5e0599377fb110bb67314c23b60e269e64eb9b8cd44121d9c396dccc1d9')
+sha256sums_x86_64=('9ce147d9383368930a55a0cd69c0c16ddc09aac5d4f71800988da172aba7f4f1')
+sha256sums_aarch64=('bfde11968a7558eec27d1a979313d5129f10ebb45622a58a563078aabbfd11bf')
 
 package() {
   install -Dm755 "keep-sorted-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/keep-sorted"
