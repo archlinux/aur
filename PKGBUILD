@@ -3,11 +3,11 @@
 
 pkgname=mtgpu-s30-userland
 pkgver=3.1.0
-pkgrel=6
+pkgrel=7
 pkgdesc='Moore Threads MTT S30 userland graphics and compute drivers (OpenGL, Vulkan, VA-API, MUSA)'
 arch=('x86_64')
 install='mtgpu-s30-userland.install'
-url='https://github.com/cont1nu1ty/mtt-s30-arch'
+url='https://github.com/QuietCompass/mtt-s30-arch'
 license=('LicenseRef-MooreThreads' 'MIT' 'LGPL-2.1-or-later')
 depends=(
     'libdrm'
@@ -22,6 +22,7 @@ makedepends=(
     'cmake'
     'extra-cmake-modules'
     'libksysguard'
+    'libva'
     'qt6-base'
 )
 optdepends=(
@@ -33,10 +34,10 @@ provides=('vulkan-driver')
 conflicts=('mtgpu-userland')
 options=('!strip' '!debug')
 source=(
-    "musa_3.1.0-pc_x86.deb::https://github.com/cont1nu1ty/mtt-s30-arch/releases/download/v3.1.0/musa_3.1.0-pc_x86.deb"
+    "musa_3.1.0-pc_x86.deb::https://github.com/QuietCompass/mtt-s30-arch/releases/download/v3.1.0/musa_3.1.0-pc_x86.deb"
     'repair-mtgpu-dri.py'
-    "libEGL_mesa.so.0::https://github.com/cont1nu1ty/mtt-s30-arch/releases/download/v3.1.0/libEGL_mesa.so.0"
-    "libglapi.so.0::https://github.com/cont1nu1ty/mtt-s30-arch/releases/download/v3.1.0/libglapi.so.0"
+    "libEGL_mesa.so.0::https://github.com/QuietCompass/mtt-s30-arch/releases/download/v3.1.0/libEGL_mesa.so.0"
+    "libglapi.so.0::https://github.com/QuietCompass/mtt-s30-arch/releases/download/v3.1.0/libglapi.so.0"
     '00_mtgpu.json'
     '50_mtt_mesa.json'
     'musaicdconf.json'
@@ -62,13 +63,13 @@ sha256sums=('04c286ba452fe0cfbea2c47465f0c48b0659c09b896f05f363feba680dd8efda'
             '0435a924991e6e0a4e75f4fd9534195c5927026766bad3863de515bffdc05be8'
             '434c9f3309436f92abd3a8b02a4a128e13883ca8b12d146931db5925a91bb6d9'
             '11716f9be8035f185aa4a5ac8fac71bc3bc3fb6e2e13ab0986ec37a4a9c712cb'
-            '103860ef433a1198b3df31f050f7403ac1fbc9024f0d9998cc6c40d1457c2c44'
+            '4483ca26f5f537deb55e74013fd5590ea76e06af722aa4e04166a97b3a42bf9a'
             'd75046f39628fbbe72df4763ef3b9f5a3bcba479a1e08c74561b7bf8d560611c'
             '8872d65ea147f6d9b684f3e814344460d832a6078c3424ad840c7a916b19ac41'
-            '4cd34098ddca9ff773533d5fc41134cf7347de0f455debe72017ebbe280ab215'
+            'c25240c1a7946880d049f54eaf885182b5530281fec51b9f95eebdf802ded19a'
             'add2149912e2c83bdb1671ba1eca9260988eb8c2ecbb8c77ed9a511758e865dd'
             'd716390014d923fb9a292dce9596d8b43967712f216b348001930832d140e935'
-            'cbc9b4b4239d26a812d39e6df2e9d61873fcada7da44c5211a26834f940cf4f6')
+            'c54da8b39787eeaa5a381b35386df47fe2a56b992ac2fcca84ba70069ec9202b')
 
 prepare() {
     rm -rf "$srcdir/deb-data"
@@ -102,10 +103,11 @@ package() {
     find "$deb/usr/local/musa/lib" -maxdepth 1 \( -type f -o -type l \) -name "*.so*" \
         -exec cp -P -t "$pkgdir/usr/lib" {} +
 
-    # 2. DRI drivers
+    # 2. DRI drivers (replace thin VA-API dispatcher with BGRX/RGBX-fixed wrapper)
     install -d "$pkgdir/usr/lib/dri"
     find "$deb/usr/lib/x86_64-linux-gnu/dri" -maxdepth 1 \( -type f -o -type l \) -name "*.so*" \
         -exec cp -P -t "$pkgdir/usr/lib/dri" {} +
+    install -m755 "$srcdir/mtgpu-guards/mtgpu_drv_video.so" "$pkgdir/usr/lib/dri/mtgpu_drv_video.so"
 
     # 3. GBM backend
     install -d "$pkgdir/usr/lib/gbm"
@@ -120,6 +122,7 @@ package() {
     install -m755 "$srcdir/mtgpu-guards/libEGL_mtgpu_guard.so" "$pkgdir/usr/lib/mthreads/egl/"
     install -m755 "$srcdir/mtgpu-guards/libEGL_mtt_mesa_guard.so" "$pkgdir/usr/lib/mthreads/egl/"
     install -m755 "$srcdir/mtgpu-guards/libVK_MT_guard.so" "$pkgdir/usr/lib/mthreads/egl/"
+    install -m755 "$srcdir/mtgpu-guards/libmtgpu_pipewire_guard.so" "$pkgdir/usr/lib/mthreads/egl/"
 
     # 5. Guarded GLVND and Vulkan ICD registrations
     install -d "$pkgdir/usr/share/glvnd/egl_vendor.d"

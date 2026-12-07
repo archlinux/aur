@@ -21,7 +21,7 @@ post_install() {
 ::  - To verify GPU status and temperature, run:
 ::      mthreads-gmi
 ::  - Documentation and issue tracker:
-::      https://github.com/cont1nu1ty/mtt-s30-arch
+::      https://github.com/QuietCompass/mtt-s30-arch
 MSG
 }
 

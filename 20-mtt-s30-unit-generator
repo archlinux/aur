@@ -31,8 +31,19 @@ Environment="QT_PLUGIN_PATH=/usr/lib/mtgpu/plugins:/usr/lib/qt6/plugins"
 EOF
 fi
 
-if { [ "$ACTIVE" = "1" ] && [ "$DISPLAY_PRIMARY" = "1" ]; } ||
-   { [ "$ACTIVE" = "0" ] && [ "$MODULE_LOADED" = "1" ]; }; then
+if [ "$ACTIVE" = "1" ] && [ "$DISPLAY_PRIMARY" = "1" ]; then
+    mkdir -p "$OUT_DIR/plasma-plasmashell.service.d"
+    cat > "$OUT_DIR/plasma-plasmashell.service.d/10-mtt-s30.conf" <<'EOF'
+[Service]
+Environment=QT_QUICK_BACKEND=software
+Environment=LD_PRELOAD=/usr/lib/mthreads/egl/libmtgpu_pipewire_guard.so
+EOF
+    mkdir -p "$OUT_DIR/app-org.kde.krdpserver.service.d"
+    cat > "$OUT_DIR/app-org.kde.krdpserver.service.d/10-mtt-s30.conf" <<'EOF'
+[Service]
+Environment=LD_PRELOAD=/usr/lib/mthreads/egl/libmtgpu_pipewire_guard.so
+EOF
+elif [ "$ACTIVE" = "0" ] && [ "$MODULE_LOADED" = "1" ]; then
     mkdir -p "$OUT_DIR/plasma-plasmashell.service.d"
     cat > "$OUT_DIR/plasma-plasmashell.service.d/10-mtt-s30.conf" <<'EOF'
 [Service]
