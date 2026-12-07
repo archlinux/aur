@@ -1,0 +1,16 @@
+pkgbase = gatr-bin
+	pkgdesc = Machine-wide readers/writer lock between heavy agent work and performance measurements (binary release)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/kryptic-sh/gatr
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = gatr=0.1.0
+	conflicts = gatr
+	source_x86_64 = gatr-v0.1.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/gatr/releases/download/v0.1.0/gatr-v0.1.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = dd4968556521fea0b1cf37302250bc298541227e34588b5ef0cf957b0ddf867b
+	source_aarch64 = gatr-v0.1.0-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/gatr/releases/download/v0.1.0/gatr-v0.1.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 3033c4bc528de80190623ccec12fe6f9c918c6c0c7f21a3900269729f12f3364
+
+pkgname = gatr-bin
