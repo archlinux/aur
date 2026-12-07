@@ -6,10 +6,10 @@
 #PKGEXT=.pkg.tar
 
 pkgbase=clion
-pkgname=(clion clion-jre clion-cmake clion-gdb clion-lldb)
+pkgname=(clion clion-jre clion-gdb clion-lldb)
 _pkgname=clion
 _dlname=CLion
-pkgver=2026.3.0.3
+pkgver=2026.3.1
 pkgrel=1
 epoch=1
 pkgdesc="Cross-platform IDE for C and C++ from JetBrains."
@@ -22,8 +22,8 @@ source=("jetbrains-${pkgbase}.desktop")
 source_x86_64=("https://download.jetbrains.com/cpp/${_dlname}-${pkgver}.tar.gz")
 source_aarch64=("https://download.jetbrains.com/cpp/${_dlname}-${pkgver}-aarch64.tar.gz")
 sha256sums=('a7a3f9891f5d8e7e5650afe00819909413fa2ed911393dd0648fba91233974a2')
-sha256sums_x86_64=('4696ca07cc0a833f26d4ddbce7ac8cfff023b744da7ba26b761449b85f7ff8cb')
-sha256sums_aarch64=('7eed7c5055125d52280550fca782781c3e926f17a73a9e538d7646c8115633c2')
+sha256sums_x86_64=('bb85bf190632372e4f7ad9f4addd71d9c952b35d0c2e84231d3782f3bdbcd114')
+sha256sums_aarch64=('ff3d2b0e555c0004534d1cb98869f39fe8f99dd4a9e01029bde6cb3fdabd6fe7')
 noextract=("${_dlname}-${pkgver}.tar.gz"
            "${_dlname}-${pkgver}-aarch64.tar.gz")
 
@@ -46,11 +46,9 @@ package_clion() {
     depends=('libdbusmenu-glib')
     optdepends=(
         'clion-jre: JetBrains custom Java Runtime (Recommended)'
-        'clion-cmake: JetBrains packaged CMake tools'
         'clion-gdb: JetBrains packaged GNU debugger'
         'clion-lldb: JetBrains packaged LLVM debugger'
         'java-runtime: JRE - Required if clion-jre is not installed.  See https://www.jetbrains.com/help/clion/switching-boot-jdk.html when using an external JRE.'
-        'cmake: Build system - Required if clion-cmake is not installed'
         'gdb: native GNU debugger'
         'lldb: native LLVM debugger'
         'gcc: GNU compiler'
@@ -62,9 +60,12 @@ package_clion() {
     backup=("opt/${pkgbase}/bin/clion64.vmoptions"
             "opt/${pkgbase}/bin/idea.properties")
 
+    # The CMake binaries are moved into the cmake plugin as of 2026.3.1
+    conflicts=('clion-cmake<1:2026.3.1')
+    replaces=('clion-cmake<1:2026.3.1')
+
     rsync -rtl "${srcdir}/opt" "${pkgdir}" \
           --exclude=/opt/${pkgbase}/jbr \
-          --exclude=/opt/${pkgbase}/bin/cmake \
           --exclude=/opt/${pkgbase}/bin/gdb \
           --exclude=/opt/${pkgbase}/bin/lldb
 
@@ -89,12 +90,6 @@ package_clion-jre() {
     url="https://github.com/JetBrains/JetBrainsRuntime"
     install -d -m755 "${pkgdir}/opt/${pkgbase}"
     rsync -rtl "${srcdir}/opt/${pkgbase}/jbr" "${pkgdir}/opt/${pkgbase}"
-}
-
-package_clion-cmake() {
-    pkgdesc="JetBrains packaged CMake tools for CLion"
-    install -d -m755 "${pkgdir}/opt/${pkgbase}/bin"
-    rsync -rtl "${srcdir}/opt/${pkgbase}/bin/cmake" "${pkgdir}/opt/${pkgbase}/bin"
 }
 
 package_clion-gdb() {

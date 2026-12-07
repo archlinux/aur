@@ -1,6 +1,6 @@
 pkgbase = clion
 	pkgdesc = Cross-platform IDE for C and C++ from JetBrains.
-	pkgver = 2026.3.0.3
+	pkgver = 2026.3.1
 	pkgrel = 1
 	epoch = 1
 	url = http://www.jetbrains.com/clion
@@ -8,24 +8,22 @@ pkgbase = clion
 	arch = aarch64
 	license = custom
 	makedepends = rsync
-	noextract = CLion-2026.3.0.3.tar.gz
-	noextract = CLion-2026.3.0.3-aarch64.tar.gz
+	noextract = CLion-2026.3.1.tar.gz
+	noextract = CLion-2026.3.1-aarch64.tar.gz
 	options = !strip
 	source = jetbrains-clion.desktop
 	sha256sums = a7a3f9891f5d8e7e5650afe00819909413fa2ed911393dd0648fba91233974a2
-	source_x86_64 = https://download.jetbrains.com/cpp/CLion-2026.3.0.3.tar.gz
-	sha256sums_x86_64 = 4696ca07cc0a833f26d4ddbce7ac8cfff023b744da7ba26b761449b85f7ff8cb
-	source_aarch64 = https://download.jetbrains.com/cpp/CLion-2026.3.0.3-aarch64.tar.gz
-	sha256sums_aarch64 = 7eed7c5055125d52280550fca782781c3e926f17a73a9e538d7646c8115633c2
+	source_x86_64 = https://download.jetbrains.com/cpp/CLion-2026.3.1.tar.gz
+	sha256sums_x86_64 = bb85bf190632372e4f7ad9f4addd71d9c952b35d0c2e84231d3782f3bdbcd114
+	source_aarch64 = https://download.jetbrains.com/cpp/CLion-2026.3.1-aarch64.tar.gz
+	sha256sums_aarch64 = ff3d2b0e555c0004534d1cb98869f39fe8f99dd4a9e01029bde6cb3fdabd6fe7
 
 pkgname = clion
 	depends = libdbusmenu-glib
 	optdepends = clion-jre: JetBrains custom Java Runtime (Recommended)
-	optdepends = clion-cmake: JetBrains packaged CMake tools
 	optdepends = clion-gdb: JetBrains packaged GNU debugger
 	optdepends = clion-lldb: JetBrains packaged LLVM debugger
 	optdepends = java-runtime: JRE - Required if clion-jre is not installed. See https://www.jetbrains.com/help/clion/switching-boot-jdk.html when using an external JRE.
-	optdepends = cmake: Build system - Required if clion-cmake is not installed
 	optdepends = gdb: native GNU debugger
 	optdepends = lldb: native LLVM debugger
 	optdepends = gcc: GNU compiler
@@ -33,15 +31,14 @@ pkgname = clion
 	optdepends = gtest: C++ testing
 	optdepends = python: Python language support
 	optdepends = doxygen: Code documentation generation
+	conflicts = clion-cmake<1:2026.3.1
+	replaces = clion-cmake<1:2026.3.1
 	backup = opt/clion/bin/clion64.vmoptions
 	backup = opt/clion/bin/idea.properties
 
 pkgname = clion-jre
 	pkgdesc = JetBrains custom Java Runtime for CLion (Recommended)
 	url = https://github.com/JetBrains/JetBrainsRuntime
-
-pkgname = clion-cmake
-	pkgdesc = JetBrains packaged CMake tools for CLion
 
 pkgname = clion-gdb
 	pkgdesc = JetBrains packaged GNU Debugger for CLion
