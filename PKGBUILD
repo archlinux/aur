@@ -2,7 +2,7 @@
 
 pkgname=adacurses
 pkgver=20261205
-pkgrel=1
+pkgrel=2
 epoch=1
 pkgdesc='An Ada binding to the ncurses C library.'
 
@@ -12,7 +12,7 @@ license=(MIT)
 options=(!lto)
 
 depends=(bash ncurses)
-makedepends=(gcc-ada)
+makedepends=(gcc-ada gprbuild)
 
 source=(https://invisible-mirror.net/archives/AdaCurses/current/AdaCurses-$pkgver.tgz
         adacurses.gpr.in)
@@ -38,7 +38,6 @@ build()
    cd $srcdir/AdaCurses-$pkgver
 
    ./configure --prefix=$_prefix                                 \
-               --with-install-prefix=$pkgdir                     \
                --with-ada-include=$_prefix/include/adacurses     \
                --with-ada-objects=$_prefix/lib/adacurses         \
                --libdir=$_prefix/lib/adacurses                   \
@@ -52,7 +51,12 @@ package()
 {
    cd $srcdir/AdaCurses-$pkgver
 
-   DESTDIR=$pkgdir make install
+   make DESTDIR="$pkgdir" install
+
+   # adacurses-config sets DESTDIR, to the install prefix given to configure, in a line it doesn't use. Without that
+   # prefix, the line is left as ': "${}"', which bash rejects.
+   #
+   sed -i '/^: "\${[^}]*}"$/d' "$pkgdir/usr/bin/adacurses-config"
 
    mkdir -p $pkgdir$_prefix/share/gpr
 
@@ -60,7 +64,7 @@ package()
       $srcdir/adacurses.gpr.in  \
       > $pkgdir$_prefix/share/gpr/adacurses.gpr
 
-   make -C doc install.html
+   make -C doc DESTDIR="$pkgdir" install.html
 
    # Install the license.
    #

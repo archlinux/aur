@@ -1,13 +1,14 @@
 pkgbase = adacurses
 	pkgdesc = An Ada binding to the ncurses C library.
 	pkgver = 20261205
-	pkgrel = 1
+	pkgrel = 2
 	epoch = 1
 	url = https://invisible-island.net/ncurses/ncurses-Ada95.html
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = gcc-ada
+	makedepends = gprbuild
 	depends = bash
 	depends = ncurses
 	options = !lto
