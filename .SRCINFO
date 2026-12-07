@@ -1,0 +1,15 @@
+pkgbase = python-byten-verify
+	pkgdesc = Local forensic triage: hash sameness (BYTEN:PC-001), timestamp drift (BYTEN:TP-001), boleto and NF-e check digits
+	pkgver = 1.1.0
+	pkgrel = 1
+	url = https://byten.com.br
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	depends = python
+	source = https://github.com/CiceroAgustinho/byten-verify/releases/download/v1.1.0/byten_verify-1.1.0.tar.gz
+	sha256sums = 7e0f8764d098be89778a5233c937807439795bd2f8b80186135ad335fe051a6a
+
+pkgname = python-byten-verify
