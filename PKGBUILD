@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=linglong-tools
-pkgver=2.4.1
+pkgver=2.4.2
 pkgrel=1
 pkgdesc='A command line helper for linglong.'
 arch=($CARCH)
