@@ -3,7 +3,7 @@
 pkgname=vulkan-nouveau-aliveos
 epoch=1
 pkgver=26.3.1
-pkgrel=7
+pkgrel=8
 pkgdesc="Open-source Vulkan driver for NVIDIA GPUs (AliveOS NVK / Fermi research fork)"
 url="https://github.com/Twilight0/vulkan-nouveau-aliveos"
 arch=('x86_64')
@@ -70,6 +70,7 @@ source=(
   "0008-nouveau-nvk-nak-Fermi-3D-storage-image-z-tiling.patch"
   "0009-nouveau-nvk-enable-Fermi-by-default-without-opt-in-e.patch"
   "0010-nouveau-nak-SM20-lower-al2p-to-iadd-on-Fermi.patch"
+  "0011-nouveau-nvk-conditional-fermi-drains-and-descriptor-cache.patch"
 )
 
 # Rust crates required by Mesa NVK / NAK subprojects (Mesa 26.3.1)
@@ -125,6 +126,7 @@ sha256sums=('4e4e438eac7b840a9383988cbb7c08dad8041da544b9319fc26d319fa7348961'
             '343a81dd78689962fc8db550ed5e2c9436b3b174607365bd555a0d76aad18778'
             '8bc41d656dfd514cdd58d19605a6416a9be07c57b285670a82db02a96ca4cf1c'
             '2ae33091fc1ae5c51aa3516fff21640351c1d898ecb1aeeb0fe2a050398f050b'
+            '683d79d3c593bcab26a05df056ed3d2da1a32023f9c34870dbb14e337b8a8132'
             'b8aa498d22c9bbaf482329839bc5620c46be275a19a812e9a22a2b07529a642a'
             '67914ab451f3bfd2e69e5e9d2ef3858484e7074d63f204fd166ec391b54de21d'
             'ed646292ffc8188ef8ea4d1e0e0150fb15a5c2e12ad9b8fc191ae7a8a7f3c4b9'
