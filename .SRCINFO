@@ -1,6 +1,6 @@
 pkgbase = decklink-sdk
 	pkgdesc = Blackmagic DeckLink SDK
-	pkgver = 16.0
+	pkgver = 16.6
 	pkgrel = 1
 	epoch = 1
 	url = https://www.blackmagicdesign.com/support/family/capture-and-playback
@@ -10,7 +10,7 @@ pkgbase = decklink-sdk
 	provides = blackmagic-decklink-sdk
 	conflicts = blackmagic-decklink-sdk
 	replaces = blackmagic-decklink-sdk
-	source = Blackmagic_DeckLink_SDK_16.0.zip::https://swr.cloud.blackmagicdesign.com/DeckLink/v16.0/Blackmagic_DeckLink_SDK_16.0.zip?verify=1775608673-WRXCSM4yIc9LcOlt%2B2KeuNMT4Zkg5UpoybktDUiN8%2Fw%3D
-	sha256sums = 8ca1a5f4ed56a59f1a9731860c901690488705879a3d865204fb7f132bf00cf9
+	source = Blackmagic_DeckLink_SDK_16.6.zip::https://sw.blackmagicdesign.com/DeckLink/v16.6/Blackmagic_DeckLink_SDK_16.6.zip?Key-Pair-Id=APKAJTKA3ZJMJRQITVEA&Signature=kMxxjjFf82XIFHlMcPe+0KmCZiEUvdgY+eNGHqr3GgzJ/YA7HtllhQaQgLsJjluYr2UbO5+aVJOdiOlLR4QI6zXYtvTYWWi57zhQ+Wq9innvckBfkwsI9OfTL0psfORqFS0hzChc2MiGluaMh8dWb2dpcv3uVTlu8wWjxB9tevRc2xJQpLHfa/3TxqLzEtkrVKZRFtozwnqzLGh5EYzIfopV6/lW1naTLSKrbGwL1yb7PXvYSHLZqtR2kd15j+fUUZwKGfMIuv6qD4XkGBHOAORsrXwlnJb3JHuJwKMQ35SmEthgd8CxezHWBAUQWSlaJIrq2haOmPqA6MiHYaCR1A==&Expires=1796613215
+	sha256sums = b96777b6371f3f9e01a5ebef0bc790f180e35d06fe47e98046c787934016408e
 
 pkgname = decklink-sdk
