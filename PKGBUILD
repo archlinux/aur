@@ -1,5 +1,5 @@
 pkgname=dogma-bin
-pkgver=3.5.0
+pkgver=3.5.1
 pkgrel=1
 pkgdesc="Bridges secrets from vault backends and infrastructure outputs into sops-encrypted files deployed to NixOS machines (binary package)"
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ conflicts=('dogma')
 source_x86_64=("dogma-x86_64-$pkgver.tar.gz::https://github.com/x71c9/dogma/releases/download/v$pkgver/dogma-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("dogma-aarch64-$pkgver.tar.gz::https://github.com/x71c9/dogma/releases/download/v$pkgver/dogma-aarch64-unknown-linux-gnu.tar.gz")
 
-sha256sums_x86_64=("43091ca8fcd3a7130f8797d1fbbcc8a702cc0fe54179e5e2ff7769c7adc5df8a")
-sha256sums_aarch64=("29a842c2cc706a523fc8212c346556e3601cf88cc4d9fdc8e3b8c2244dc1cc0f")
+sha256sums_x86_64=("f43209a56dfa127caf1b6d44f1ef18afd3602e700bf499a5dd265c3c5d282b12")
+sha256sums_aarch64=("886c8dd2002212b09a1ac24cef27860fdcfc0496c524b89c7424977a6be28969")
 
 package() {
   if [[ $CARCH == "x86_64" ]]; then
