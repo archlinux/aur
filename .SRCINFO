@@ -1,0 +1,15 @@
+pkgbase = asciigears-git
+	pkgdesc = glxgears running in your terminal
+	pkgver = r1.ef73b5f
+	pkgrel = 1
+	url = https://git.bun.root.sx/bun/asciigears
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	makedepends = git
+	provides = asciigears
+	conflicts = asciigears
+	source = asciigears::git+https://git.bun.root.sx/bun/asciigears.git
+	sha256sums = SKIP
+
+pkgname = asciigears-git
