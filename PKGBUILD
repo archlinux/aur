@@ -1,6 +1,6 @@
 # Maintainer: Jon Kinney <jon@headway.io>
 pkgname=vernier
-pkgver=0.5.2
+pkgver=0.5.3
 pkgrel=1
 pkgdesc="Cross-platform pixel-measurement overlay in Rust"
 arch=('x86_64' 'aarch64')
@@ -33,7 +33,7 @@ optdepends=(
     'xdg-desktop-portal-hyprland: global hotkey via the GlobalShortcuts portal'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/jondkinney/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('2db6f11af031009e282fe0f0508594173242edb3f881ca131357eee5ba4c8d03')
+sha256sums=('10604baf1de8dc88501b778e48d2d5931db09de8a31b3f5e005e188d995d666f')
 
 prepare() {
     cd "$pkgname-$pkgver"
