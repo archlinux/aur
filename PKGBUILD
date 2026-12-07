@@ -9,9 +9,9 @@ options=('!lto')
 pkgdesc='A static site generator for video publishing'
 pkgname=hyper8-cli
 pkgrel=1
-pkgver=1.1.0
+pkgver=1.2.0
 provides=('hyper8')
-sha256sums=('789f6bb5bdb50ac8f01c52209f87737f8d04990991901885a9635289954aaae3')
+sha256sums=('2a828a1ac5e31c4f20c5819ca3f50b73aa32c002b7dc2ca975b30ef2c1cc22b4')
 url='https://hyper8.org'
 
 source=("hyper8-${pkgver}.tar.gz::https://codeberg.org/simonrepp/hyper8/archive/${pkgver}.tar.gz")
