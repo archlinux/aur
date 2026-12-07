@@ -2,7 +2,7 @@
 
 pkgname=proton-meet-bin
 _name=${pkgname%-bin}
-pkgver=1.0.14
+pkgver=1.0.15
 pkgrel=1
 pkgdesc='Secure, end-to-end encrypted video conferencing'
 arch=(any)
@@ -14,9 +14,9 @@ provides=($_name)
 conflicts=($_name)
 source=($_name-$pkgver.deb::https://proton.me/download/meet/linux/$pkgver/ProtonMeet-desktop.deb
         $_name.sh)
-sha512sums=('883f0375567275b252e202c4a4e4114a0ac44a61fab62058dd8e1eb6f5e55be1b8db50ff675ac4cecbd5045390ba7b0c4c43960105e39a695cfec2a9de73ff52'
+sha512sums=('249f9f4fb715f2602c6744a174ab9756f2f84b1c2640e42180faf66925fe39d619315d3b557261a159adc5443d49118da9571931f90a6b509851870c9ccad0e8'
             '558644ebe5a0fb43fead451e93b65f4006108ea76fb5241b591fe06951f9d1be742ef6fbac307d86020d132eeee3a2c182604351144f7c750fe4f275c876ae9b')
-b2sums=('63e875d1fe73a91bd51cc44539ce277f8d174ad26b51d25403b865cefe06ce93e41786582974f5674693372f4a798ddd66d9087ef1d1edc0ac39b5d7c32fe3ce'
+b2sums=('e13c1ee9d7ab63ac58c2a7743df52fd619e305adc98ba81d986586f24c3be6387fb3322ccf6a7c25828b417393931558641c3c0289061eb42451d347e57fd0a1'
         'cc16def864fd2e9134c194b473db94b0588871af895803fe4151ab7b715f66bbbb695a0964c03577da12b72397230626dabf186885cd206de412c8eac3a47e4a')
 
 prepare() {
