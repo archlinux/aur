@@ -1,7 +1,7 @@
 # Maintainer: Ian Vidricksen <luftwafflez09 at gmail dot com>
 
 pkgname=recast
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc='Qt front end for FFmpeg: convert, trim, make GIFs, extract audio, merge and subtitle media'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ license=('MIT')
 depends=('ffmpeg' 'glibc' 'hicolor-icon-theme' 'libgcc' 'libstdc++' 'qt6-base' 'qt6-svg')
 makedepends=('cmake' 'ninja')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('42e7988f8e49a38e6efef3dddf975a7a77b25ea444b2da5a2c4dc1fae93e2c28')
+sha256sums=('0e1855f9d391c9b3a2b60f2e18bacf0ee4fc1db96411f6383ad23308dd4c01b7')
 
 build() {
   cmake -B build -S "$pkgname-$pkgver" -G Ninja \
