@@ -1,6 +1,6 @@
 # CaptureAge for Arch Linux
 
-Unofficial AUR packaging of CaptureAge:DE 1.26.0.
+Unofficial AUR packaging of CaptureAge:DE 1.27.1.
 Spectate Age of Empires II: Definitive Edition through Steam Proton.
 
 [![Automation health](https://github.com/Firstp1ck/captureage-bin/actions/workflows/health.yml/badge.svg)](https://github.com/Firstp1ck/captureage-bin/blob/automation-health/health.json)

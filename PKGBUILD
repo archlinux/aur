@@ -1,8 +1,8 @@
 # Maintainer: Firstpick <firstpick1992@proton.me>
 
 pkgname=captureage-bin
-pkgver=1.26.0
-pkgrel=6
+pkgver=1.27.1
+pkgrel=1
 pkgdesc='Advanced spectating for Age of Empires II: Definitive Edition (Windows binary via Proton)'
 arch=('x86_64')
 url='https://captureage.com/cade'
@@ -27,14 +27,16 @@ source=(
   'README.md'
 )
 noextract=("$_archive")
-sha256sums=('5b3b4765f4d9df06dd5cb614f0467a0212efd8b47f5dc60919fd8716745e3510'
-            'ae494feccf07742fca18f174e4bf32c07b44ced812e0f408bf2d139583b22acb'
-            '001b62f8af99bb64c11002b011842cdbd46beddf56019730a7c3f3ce479d7c9a'
-            '6ecc0cf6936dca8552492114051bfe173df3bcf86b98d111ed1eda8c474b2f91'
-            'bcf898c2e3f7949ac72ca04706b3941db4532167ff3bd27363baa8e675c99c8e'
-            '3c17f11425e8e62166a9a278622173f5f2479c2f7ef9f732a4b9d4acbd22814e'
-            '35599267d69f141d105a99e22a11d9cd65a0ea263a97fefe092366987071c25f'
-            '5bc9b6343373f5a441571f0c6f76c31d86f53e3b5311a562b9ed1dec7485c19f')
+sha256sums=(
+  '449ac5e1438293919872c376d730fb2f7d18043192ac6d015ea9d0dcd726ef81'
+  'ae494feccf07742fca18f174e4bf32c07b44ced812e0f408bf2d139583b22acb'
+  '001b62f8af99bb64c11002b011842cdbd46beddf56019730a7c3f3ce479d7c9a'
+  '6ecc0cf6936dca8552492114051bfe173df3bcf86b98d111ed1eda8c474b2f91'
+  'bcf898c2e3f7949ac72ca04706b3941db4532167ff3bd27363baa8e675c99c8e'
+  '3c17f11425e8e62166a9a278622173f5f2479c2f7ef9f732a4b9d4acbd22814e'
+  '35599267d69f141d105a99e22a11d9cd65a0ea263a97fefe092366987071c25f'
+  '8fb4c4f296b9cbc1b5bd0e7be4e640a74ff6095b3763b51c26eeef367e822192'
+)
 
 prepare() {
   mkdir -p "$srcdir/captureage-app"
