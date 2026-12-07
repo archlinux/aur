@@ -1,7 +1,7 @@
 pkgbase = adwair-icon-theme-git
 	pkgdesc = Icon theme blending the polished look of WhiteSur with the native feel of Adwaita (light and dark app icons)
 	pkgver = r94.4d675b9
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/kusaida/Adwair
 	arch = any
 	license = GPL-3.0-only

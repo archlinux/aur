@@ -1,7 +1,7 @@
 # Maintainer: Gaou Piou <i.am.piou@gmail.com>
 pkgname=adwair-icon-theme-git
 pkgver=r94.4d675b9
-pkgrel=2
+pkgrel=3
 pkgdesc="Icon theme blending the polished look of WhiteSur with the native feel of Adwaita (light and dark app icons)"
 arch=('any')
 url="https://github.com/kusaida/Adwair"
@@ -78,6 +78,9 @@ build() {
   echo "==> Colours: ${_sel[*]:-none}${_apps:+ (with coloured app icons)}"
   for _c in "${_sel[@]}"; do
     ./install.sh --color "$_c" "${_apps[@]}" --name "Adwair-${_c^}" --path "$srcdir/dist" >/dev/null
+    # Upstream copies the base index.theme as is, so every light variant would
+    # show up as "Adwair" in theme pickers.
+    sed -i "s/^Name=.*/Name=Adwair-${_c^}/" "$srcdir/dist/Adwair-${_c^}/index.theme"
   done
 }
 
