@@ -4,12 +4,12 @@
 
 #_ver_pacman_static=7.1.0.r9.g54d9411-18
 
-_commit=b44976b96941b9ae034838fb279ed126128cb042
+_commit=0d8442e66226892111b84f1a2d783573d9693e10
 
 pkgname=paru-static
 _pkgname=paru
 pkgver=2.2.1
-pkgrel=2
+pkgrel=3
 pkgdesc='Feature packed AUR helper'
 url='https://github.com/Morganamilo/paru'
 source=(git+https://github.com/Morganamilo/paru.git#commit=$_commit
@@ -23,7 +23,7 @@ makedepends=('rustup' 'musl' 'kernel-headers-musl' 'lld' 'git' 'pacman-static>=7
 #conflicts=('paru')
 #replaces=('paru')
 optdepends=('bat: colored pkgbuild printing' 'devtools: build in chroot and downloading pkgbuilds')
-sha256sums=('4a86924e24f3516c2d380fd7d3e6da8270a8013564aa2902913c10939c047914')
+sha256sums=('88826fffba2181531e52b19fc3bff8b6a32b62f4d0262e571007758fe372103b')
 #options=('!lto')
 #options=('lto')
 
@@ -96,6 +96,10 @@ checkver() {
   test "$(echo "$@" | tr " " "\n" | sort -Vr | head -n 1)" == "$1";
 }
 
+pkgver() {
+  cd "$srcdir/$_pkgname"
+  git describe --long --tags --abbrev=7 | sed 's/^v//; s/-[0-9].*//'
+}
 prepare() {
   cd "$srcdir/$_pkgname"
 
