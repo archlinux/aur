@@ -1,9 +1,9 @@
 # Maintainer: Krzysztof Demir Kuźniak <krzysztofdemirkuzniak@gmail.com>
 
 pkgname=fla2anim
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
-pkgdesc="Convert XFL-based Flash projects to Pencil2D, Synfig, SWF and image sequences"
+pkgdesc="Convert XFL-based Flash projects to Pencil2D, Synfig, AniCraft, SWF and image sequences"
 arch=('any')
 url="https://github.com/kuznix-code/fla2anim"
 license=('MIT')
@@ -27,7 +27,7 @@ source=(
     "${pkgname}-${pkgver}.tar.gz::https://github.com/kuznix-code/fla2anim/archive/refs/tags/v${pkgver}.tar.gz"
 )
 
-sha256sums=('f8a1688baf9794be7f4fca77ceff97e10dcbeceddf4307be8bc0cd30227ae149')
+sha256sums=('1d02e6e3354c09b3d1b311fa9ec06838f11f08c9f98e7b6927cbf40832dd816c')
 
 build() {
     cd "${srcdir}/${pkgname}-${pkgver}"
