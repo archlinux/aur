@@ -1,5 +1,5 @@
 pkgname=hyperledger-fabric-ca-bin
-pkgver=1.5.22
+pkgver=1.5.23
 pkgrel=1
 pkgdesc="Hyperledger Fabric CA binaries (fabric-ca-client and fabric-ca-server)"
 arch=('x86_64')
@@ -10,7 +10,7 @@ provides=('hyperledger-fabric-ca')
 conflicts=('hyperledger-fabric-ca')
 options=('!strip')
 source=("https://github.com/hyperledger/fabric-ca/releases/download/v${pkgver}/hyperledger-fabric-ca-linux-amd64-${pkgver}.tar.gz")
-sha256sums=('7f52ab98481ac0e4bfcf5b5aabfb403fa692ee100ae3b2ca3bf3f2152851573d')
+sha256sums=('4a0959c481833dcf9af07844f9d93d5bc52770c9fb71f224fdf34ef7705f4974')
 
 package() {
   local _bins=(
