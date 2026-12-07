@@ -1,8 +1,8 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 # Contributor: Christopher Reimer <mail at c-reimer dot de>
 pkgname=opengothic
-pkgver=1.0.3756
-_tag=0.92
+pkgver=1.0.4233
+_tag=0.93
 pkgrel=1
 pkgdesc="Open source re-implementation of Gothic 2: Night of the Raven."
 arch=('x86_64')
@@ -32,9 +32,11 @@ source=("git+https://github.com/Try/OpenGothic#tag=v${_tag}"
         "git+https://github.com/schellingb/TinySoundFont.git"
         "git+https://github.com/GothicKit/ZenKit.git"
         "git+https://github.com/GothicKit/dmusic.git"
+        "git+https://github.com/Tencent/rapidjson.git"
         "git+https://github.com/lmichaelis/phoenix-libsquish.git"
 )
-sha256sums=('017a6371973811bee13d17cbd71be81012a6c065c6d355593a2db8cd7d5886a9'
+sha256sums=('f3cc766fe9aa8fd7b17582373f495b66dec22373e4e9300b44af6e3a3fe7c229'
+            'SKIP'
             'SKIP'
             'SKIP'
             'SKIP'
@@ -50,6 +52,7 @@ prepare() {
   git config submodule.lib/TinySoundFont.url "$srcdir/TinySoundFont"
   git config submodule.lib/ZenKit.url "$srcdir/ZenKit"
   git config submodule.lib/dmusic.url "$srcdir/dmusic"
+  git config submodule.lib/rapidjson.url "$srcdir/rapidjson"
   git -c protocol.file.allow=always submodule update
 
   cd lib/ZenKit
@@ -62,7 +65,7 @@ build() {
   local cmake_options=(
     -B build
     -S OpenGothic
-    -W no-dev
+    -W no-author
     -D CMAKE_BUILD_TYPE='RelWithDebInfo'
     -D CMAKE_INSTALL_PREFIX='/usr'
     -D CMAKE_POLICY_VERSION_MINIMUM='3.5'
