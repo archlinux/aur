@@ -4,6 +4,8 @@ Description=SSH Tunnel Manager Daemon
 [Service]
 Type=simple
 ExecStart=%h/.local/bin/sshtmd
+Restart=on-failure
+RestartSec=2s
 
 [Install]
 WantedBy=default.target
