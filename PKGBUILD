@@ -1,7 +1,7 @@
 # Maintainer: Huayu ZHANG <zhanghuayu1233@gmail.com>
 
 pkgname=bochs-gdb-stub
-pkgver=2.8
+pkgver=3.1
 pkgrel=1
 pkgdesc="A portable x86 PC emulation software package with gdbstub"
 arch=('x86_64' 'aarch64')
@@ -11,9 +11,14 @@ depends=('gcc-libs' 'libxrandr' 'libxpm' 'gtk2')
 replaces=("bochs-gdb")
 conflicts=("bochs-gdb")
 source=("http://downloads.sourceforge.net/sourceforge/bochs/bochs-$pkgver.tar.gz")
-sha256sums=('a85b13aff7d8411f7a9f356ba6c33b5f5dc1fbb107eb5018cc23a62639da0059')
+sha256sums=('14aaf78dbe1337987923fffc4e7a962ae56abcf9a87474ace39e593f9f84ee84')
 
 prepare() {
+    # upstream's 3.1 tarball extracts to a bare "bochs/" dir, not "bochs-$pkgver/"
+    if [ ! -d "$srcdir/bochs-$pkgver" ] && [ -d "$srcdir/bochs" ]; then
+        mv "$srcdir/bochs" "$srcdir/bochs-$pkgver"
+    fi
+
     cd "$srcdir/bochs-$pkgver"
     # 4.X kernel is basically 3.20
     sed -i 's/2\.6\*|3\.\*)/2.6*|3.*|4.*)/' configure*
@@ -32,9 +37,7 @@ build() {
         --enable-cpu-level=6 \
         --enable-fpu \
         --enable-3dnow \
-        --enable-disasm \
         --enable-long-phy-address \
-        --enable-disasm \
         --enable-pcidev \
         --enable-usb \
         --enable-gdb-stub
