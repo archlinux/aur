@@ -10,7 +10,7 @@
 
 pkgname=jennifer-bin
 _realname=jennifer
-pkgver=0.28.0
+pkgver=0.29.0
 pkgrel=1
 pkgdesc='Jennifer programming language interpreter (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -31,8 +31,8 @@ source_aarch64=("$_realname-$pkgver-linux-arm64.tar.gz::$url/releases/download/$
 # update these on each release. AUR maintainer note: replace SKIP
 # with the real sums when you bump pkgver. CI publishes a
 # pre-filled PKGBUILD-bin as a release asset; copy from there.
-sha256sums_x86_64=('3244e109a6d2f28b676f1613aac3193bb991c90994967894dba5720719ca4011')
-sha256sums_aarch64=('c1b84a1fd363b6dc2b9a1418c02755b538f1fb502d71e19af7ec71b4099ffe9e')
+sha256sums_x86_64=('ad53ba66fc2e3bc4bd41a807f6a040b1250879d91220b32de9effc8242ad64e2')
+sha256sums_aarch64=('92f51a5e8eb067b748b00d961b3d5c774c88a36272ac2b35fff8dd4a5826f610')
 
 # The release tarball lays out as `jennifer-X.Y.Z-linux-ARCH/` with
 # both binaries at the top of that directory.
