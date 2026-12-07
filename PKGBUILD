@@ -1,7 +1,7 @@
 # Maintainer: novica <nnovica@gmail.com>
 
 pkgname=librepaper
-pkgver=0.0.91 # renovate: datasource=github-releases depName=LibrePaper/librepaper
+pkgver=0.0.94 # renovate: datasource=github-releases depName=LibrePaper/librepaper
 pkgrel=1
 pkgdesc="A free collaborative writing, editing, and commenting platform"
 url="https://github.com/LibrePaper/librepaper"
@@ -73,4 +73,4 @@ EOF
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
 
-sha512sums=('11182c3105cf0c0956018385f9372051e68b0efcf01f85ccf1e77d1239da2899566b12d00cc9f46540d4d4050d5a2581d82cdb7e8b369a99f0e11b22f4371cc5')
+sha512sums=('c5872a292b7c94cfc3df893f54276a5e7126f92ecd5163f7e231059fb653c601d9456b3479b75a2697382331bc808374e9f52f4a6a90b850d6890d5ed74d0710')
