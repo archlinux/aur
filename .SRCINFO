@@ -8,28 +8,28 @@ pkgbase = plasma-keyboard-full-git
 	license = GPL-3.0-only
 	license = LGPL-2.1-only
 	makedepends = cmake
-	makedepends = extra-cmake-modules>=6.30
+	makedepends = extra-cmake-modules>=6.28
 	makedepends = git
 	makedepends = ninja
 	makedepends = pkgconf
 	makedepends = plasma-wayland-protocols
 	makedepends = wayland-protocols
 	depends = anthy
-	depends = kcmutils>=6.30
-	depends = kconfig>=6.30
-	depends = kcoreaddons>=6.30
-	depends = kcrash>=6.30
+	depends = kcmutils>=6.28
+	depends = kconfig>=6.28
+	depends = kcoreaddons>=6.28
+	depends = kcrash>=6.28
 	depends = kemoji>=0.1
-	depends = kguiaddons>=6.30
-	depends = ki18n>=6.30
+	depends = kguiaddons>=6.28
+	depends = ki18n>=6.28
 	depends = kirigami
 	depends = kirigami-addons
 	depends = kitemmodels
-	depends = kpackage>=6.30
+	depends = kpackage>=6.28
 	depends = libchewing
 	depends = libhangul
 	depends = libpinyin
-	depends = libplasma>=6.8.2
+	depends = libplasma>=6.7.3
 	depends = libxkbcommon
 	depends = qt6-base>=6.11
 	depends = qt6-declarative>=6.11
