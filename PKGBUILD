@@ -2,29 +2,27 @@
 # Contributor: kiasoc5 <kiasoc5 at tutanota dot com>
 # Contributor: benpiano800 <benpiano800@protonmail.com>
 
-_pkgname=libcpufeatures
-pkgname="${_pkgname}"
+_name=libcpufeatures
+pkgname="${_name}"
 pkgver=0.11.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A cross-platform C library to retrieve CPU features (such as available instructions) at runtime."
 url="https://github.com/google/cpu_features"
 arch=('i686' 'x86_64')
 license=('Apache-2.0')
 depends=('glibc')
 makedepends=('cmake' 'git' 'gtest')
-provides=("${_pkgname}=${pkgver}")
-conflicts=("${_pkgname}-git")
+conflicts=("${_name}-git")
 
-source=("${_pkgname}::git+${url}.git#tag=v${pkgver}")
+source=("${_name}::git+${url}.git#tag=v${pkgver}")
 sha256sums=('SKIP')
 
 prepare() {
   mkdir -p "${srcdir}/build"
   cd "${srcdir}/build"
 
-  cmake "${srcdir}/${_pkgname}" \
+  cmake "${srcdir}/${_name}" \
     -DCMAKE_INSTALL_PREFIX=/ \
-    -DCMAKE_BUILD_TYPE=Release \
     -DBUILD_SHARED_LIBS=ON \
     -DBUILD_TESTING=OFF
 }
@@ -38,6 +36,6 @@ package() {
   cd "${srcdir}/build"
   make DESTDIR="${pkgdir}" install
 
-  install -Dm644 "${srcdir}/${_pkgname}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm644 "${srcdir}/${_name}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
 
