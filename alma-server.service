@@ -1,0 +1,20 @@
+# Alma server running in your own user manager:
+#
+#     systemctl --user enable --now alma-server
+#
+# Zero configuration (defaults as in the system template); data dir and
+# settings stay under your account. Non-default settings via
+# `systemctl --user edit alma-server` (Environment=ALMA_PORT=..., ...).
+#
+# `loginctl enable-linger ooxx` keeps it running after logout.
+
+[Unit]
+Description=Alma server
+
+[Service]
+ExecStart=/usr/bin/alma-server serve
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

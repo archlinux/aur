@@ -1,0 +1,15 @@
+# -*- mode: shell-script -*-
+
+post_install() {
+    echo -e "\n\e[1m Alma Server $1\e[0m\n"
+    cat <<EOF
+To start Alma server:
+
+    systemctl --user enable --now alma-server        (your own account)
+    sudo systemctl enable --now alma-server@ooxx     (as another user)
+
+Pair your phone (once, state persists): alma-server pair --token <token>
+(token from https://community.alma.now/connect-desktop)
+
+EOF
+}
