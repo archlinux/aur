@@ -9,7 +9,7 @@ pkgname=(
 pkgbase=vencord-bin
 _zipdirname=builds
 _dirname=vencord
-pkgver=1.15.20
+pkgver=1.15.21
 pkgrel=1
 pkgdesc="The cutest Discord client mod"
 arch=(any)
@@ -19,9 +19,9 @@ license=(GPL3)
 makedepends=(
     unzip
 )
-_commit_sha="9a08a1916138f2a74d1b41139d535b545edcddd5"
+_commit_sha="002bf78c76a52d210126a646d9d051ade657cb8c"
 source=("${pkgname}"-"${pkgver}".zip::"$_ghurl"/archive/"$_commit_sha".zip)
-sha256sums=('14c2f98b9cb39a6b023dcd3e9818c28398a5c4a62419fcffffb918370dcd0e2e')
+sha256sums=('cdd49666b198585867f42bd9212bdf63a4e68c920ccb0969085172dd714f99d6')
 
 package_vencord-bin() {
     pkgdesc+=" (replaces Vesktop's built-in Vencord)"
