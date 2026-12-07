@@ -1,7 +1,7 @@
 # Maintainer: Tim Hellhake
 
 pkgname=rider
-pkgver='2026.3.0.2'
+pkgver='2026.3.1'
 pkgrel=1
 epoch=1
 pkgdesc='A cross-platform .NET IDE by JetBrains.'
@@ -18,9 +18,9 @@ _srcfile="JetBrains.Rider-${pkgver}"
 source=('jetbrains-rider.desktop')
 sha256sums=('4d5438fd52380ccd09deef98cb82707f296ebb27a3faed2fceb1b68eba335ec8')
 source_x86_64=("https://download.jetbrains.com/rider/${_srcfile}.tar.gz")
-sha256sums_x86_64=('d3e843135970d48c58033690229bf5965497ab5b1e11bac1b9e70743232203b7')
+sha256sums_x86_64=('2109cb6526e951fafd581f94ca5a1409f58623d52160fac77b3b86a19d8731f2')
 source_aarch64=("https://download.jetbrains.com/rider/${_srcfile}-aarch64.tar.gz")
-sha256sums_aarch64=('b6a229cddaea292e8214dbfae9a670dd0a7a1693c3eafa6cc05f9dbd48c76685')
+sha256sums_aarch64=('f27da3d0e3878b5e22d553f9ed1def674c7b1a8fe3b443331102acefca7497cd')
 
 package() {
     install_base="/opt"
