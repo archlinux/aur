@@ -1,0 +1,24 @@
+pkgbase = artifact-keeper-bin
+	pkgdesc = Self-hosted universal artifact registry, an alternative to Artifactory and Nexus
+	pkgver = 1.12.5
+	pkgrel = 1
+	url = https://github.com/artifact-keeper/artifact-keeper
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	depends = xz
+	depends = zlib
+	provides = artifact-keeper
+	conflicts = artifact-keeper
+	options = !strip
+	options = !debug
+	source = artifact-keeper-1.12.5-LICENSE::https://raw.githubusercontent.com/artifact-keeper/artifact-keeper/v1.12.5/LICENSE
+	sha256sums = 505c94f6ffb3543d93e5a33271566c22a8830664855e5ac0ac098a95b76020a2
+	source_x86_64 = artifact-keeper-1.12.5-x86_64.tar.gz::https://github.com/artifact-keeper/artifact-keeper/releases/download/v1.12.5/artifact-keeper-linux-amd64.tar.gz
+	sha256sums_x86_64 = 86e9a73e623b46bc3297415f6775ec37cb8179d7dd70718e0aaa9511f77fe61e
+	source_aarch64 = artifact-keeper-1.12.5-aarch64.tar.gz::https://github.com/artifact-keeper/artifact-keeper/releases/download/v1.12.5/artifact-keeper-linux-arm64.tar.gz
+	sha256sums_aarch64 = d5d61ee845db276a60ca145e1d6a1e824e8cb04d7d7b84ffc8dbc701d8f93180
+
+pkgname = artifact-keeper-bin
