@@ -1,16 +1,17 @@
 # Maintainer: Kristofer Lund <kristoferlund@users.noreply.github.com>
 pkgname=ostt-cuda-bin
-pkgver=0.0.37
+pkgver=0.0.38
 pkgrel=1
 pkgdesc="Open Speech-to-Text: terminal app for recording and transcribing audio (prebuilt binary, NVIDIA CUDA 13 build)"
 arch=('x86_64')
 url="https://github.com/kristoferlund/ostt"
 license=('MIT')
-depends=('glibc' 'gcc-libs' 'openssl' 'alsa-lib' 'ffmpeg' 'cuda>=13' 'nvidia-utils')
+depends=('glibc' 'gcc-libs' 'openssl' 'alsa-lib' 'cuda>=13' 'nvidia-utils')
 optdepends=(
     'wl-clipboard: clipboard support on Wayland'
     'xclip: clipboard support on X11'
     'mpv: better audio playback for `ostt replay`'
+    'ffmpeg: audio formats OSTT does not read or write itself, such as AMR, WMA and MP3 recordings'
 )
 provides=("ostt=${pkgver}")
 conflicts=('ostt')
@@ -20,11 +21,11 @@ source=("ostt-${pkgver}-cuda13.tar.gz::${url}/releases/download/v${pkgver}/ostt-
         'ostt.bash'
         '_ostt'
         'ostt.fish')
-sha256sums=('cc36ebf4407ed37de90ae7fcd3de456e37d0eeeaa471479ae4408db3abd3c101'
+sha256sums=('688b9da6eff101ede4436e042d207123535030bb95f0fc6f9588efbff5627ddf'
             '8bcb6bd9c06c2cce21a54db8e1455c1aa154275667828f772dd74d03272e65bd'
-            '8ef4733fbdeff4dfbcb176ee5b2975beb054916447e598b2d19ae2e04f37cc14'
-            'c7c9c737c3b74b260b7e90b83a2bba0c4439fb2b8220069dcd23513bb06eab95'
-            '43c18893d7913b08c78eda92aeff17835426e39bcc6f908d8def49991ca1b606')
+            '0c9c236bfb238cda3883a6a3dd1e9b6cec8886856507348542ca79e22bf7a79a'
+            'ed014d8a47ffb207bea22f9d17c60871ecdd33a74618d76a003d2c33d6bcb221'
+            '1adb9bec10040e406cc877c0a8910af7aceabb193079c089c6a632d55d59d905')
 
 package() {
     install -Dm755 ostt "${pkgdir}/usr/bin/ostt"
