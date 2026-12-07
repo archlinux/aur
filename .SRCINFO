@@ -1,6 +1,6 @@
 pkgbase = colibri-bin
 	pkgdesc = Tiny local inference engine for large MoE models (prebuilt)
-	pkgver = 2.3.0
+	pkgver = 2.4.0
 	pkgrel = 1
 	url = https://github.com/JustVugg/colibri
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = colibri-bin
 	optdepends = python-huggingface-hub: model download helpers for convert
 	provides = colibri
 	conflicts = colibri
-	source = https://github.com/JustVugg/colibri/releases/download/v2.3.0/colibri-v2.3.0-linux-x86_64.tar.gz
-	source = colibri-src-2.3.0.tar.gz::https://github.com/JustVugg/colibri/archive/refs/tags/v2.3.0.tar.gz
-	sha256sums = 242fffa007a7fd03dc45b4f3ee9eaebc7b299e4c2fe499481c0c8c8f528de999
-	sha256sums = 03ed0fe0cdc84757ddd0e0e864a83201201f94646cdfe8cfb5f114e7b64dbb91
+	source = https://github.com/JustVugg/colibri/releases/download/v2.4.0/colibri-v2.4.0-linux-x86_64.tar.gz
+	source = colibri-src-2.4.0.tar.gz::https://github.com/JustVugg/colibri/archive/refs/tags/v2.4.0.tar.gz
+	sha256sums = 0391c357e8100bdc45c31dfa90aca9968a8012fd359171c6fd174b49ce105a76
+	sha256sums = 5e0d054e2d96f65279ad904a0fb8e70b2c53e31f86041f165aeb8a9f26475e2a
 
 pkgname = colibri-bin
