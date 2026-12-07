@@ -1,6 +1,6 @@
 pkgbase = yt-dlp-nightly-bin
 	pkgdesc = A youtube-dl fork with additional features and fixes (Nightly binary build)
-	pkgver = 2026.11.23.232705
+	pkgver = 2026.12.06.003813
 	pkgrel = 1
 	url = https://github.com/yt-dlp/yt-dlp-nightly-builds
 	arch = any
@@ -29,9 +29,9 @@ pkgbase = yt-dlp-nightly-bin
 	provides = yt-dlp
 	conflicts = yt-dlp
 	conflicts = yt-dlp-git
-	source = yt-dlp-2026.11.23.232705::https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/download/2026.11.23.232705/yt-dlp
-	source = yt-dlp-src-2026.11.23.232705.tar.gz::https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/download/2026.11.23.232705/yt-dlp.tar.gz
-	sha256sums = e5e36eda175ae4e0f747d2609c0eba4b99bf775e83b994adc07d538e88c6827d
-	sha256sums = a40884686ffbf39ee954f36a689b4a616957cc8478a2d77024733aee6af1631f
+	source = yt-dlp-2026.12.06.003813::https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/download/2026.12.06.003813/yt-dlp
+	source = yt-dlp-src-2026.12.06.003813.tar.gz::https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/download/2026.12.06.003813/yt-dlp.tar.gz
+	sha256sums = 6719564a18c764419522d0da8dea1f54c4ee49f47e0e2bdde91962b75ac45173
+	sha256sums = d6973c876bc3997fdb52654679a64b045f84a4368b5e05b1d0db774d6e37da51
 
 pkgname = yt-dlp-nightly-bin
