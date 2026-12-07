@@ -1,7 +1,7 @@
 # Maintainer: fnrir <fnr1r0@protonmail.com>
 pkgname=g3mtool
-pkgver=1.3.7
-_tag=2026.11.25
+pkgver=1.3.9
+_tag=2026.12.04
 pkgrel=1
 epoch=
 pkgdesc="Command-line tool for modding GameMaker games"
@@ -26,7 +26,7 @@ install=
 changelog=
 source=("G3MTool-$_tag.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
 noextract=()
-sha256sums=('2ffe688d1cd06b7cb940d14ba57b6252a82b35a79e3b87f252297a78694f1ef1')
+sha256sums=('114ac30b747e3ccaee7000ce39847f19e6929e99796cc0b7286c52ca77f3cf3d')
 validpgpkeys=()
 
 _dotnet_arch=x64
