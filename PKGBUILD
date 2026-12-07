@@ -1,6 +1,6 @@
 # Maintainer: Joop Kiefte <ikojba at gmail dot com>
 pkgname=accolade
-pkgver=0.26.5
+pkgver=0.26.6
 pkgrel=1
 pkgdesc="Screenplay editor for Fountain, with PDF/HTML/FDX export"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('glibc' 'hicolor-icon-theme' 'libgl' 'libx11' 'libxcursor' 'libxrandr' 
 makedepends=('go' 'pkgconf' 'mesa')
 conflicts=('accolade-git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('1f0cd3bea7916a151e361e9fa7207b93901eb3d6f84e694126a43600a40303d0')
+sha256sums=('6f93b542ea5f26e6db3feeb44d95bc9922798829b012fbcbb5a91bf3d50d5774')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -35,6 +35,7 @@ package() {
   cd "$pkgname-$pkgver"
   install -Dm755 accolade "$pkgdir/usr/bin/accolade"
   install -Dm644 packaging/linux/accolade.desktop "$pkgdir/usr/share/applications/eu.kiefte.Accolade.desktop"
+  install -Dm644 packaging/linux/accolade-link.desktop "$pkgdir/usr/share/applications/eu.kiefte.Accolade-link.desktop"
   install -Dm644 Icon.png "$pkgdir/usr/share/icons/hicolor/512x512/apps/accolade.png"
   install -Dm644 packaging/linux/accolade-fountain.xml "$pkgdir/usr/share/mime/packages/accolade-fountain.xml"
   install -Dm644 README.md LICENSING.md AUTHORS -t "$pkgdir/usr/share/doc/$pkgname"
