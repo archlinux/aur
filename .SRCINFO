@@ -6,6 +6,7 @@ pkgbase = ini_file_manager
 	arch = i686
 	arch = x86_64
 	license = MIT
+	makedepends = gprbuild
 	depends = gcc-ada
 	source = https://sourceforge.net/projects/ini-files/files/ini-files/ini-files-11.zip
 	source = construct.gpr

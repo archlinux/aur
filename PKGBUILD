@@ -10,6 +10,7 @@ url=https://sourceforge.net/projects/ini-files
 license=(MIT)
 
 depends=(gcc-ada)
+makedepends=(gprbuild)
 
 source=(https://sourceforge.net/projects/ini-files/files/ini-files/ini-files-$pkgver.zip
         construct.gpr
@@ -34,4 +35,9 @@ package()
    cd $srcdir/ini-files
 
    gprinstall -p -P ini_files.gpr --prefix="$pkgdir/usr"
+
+   # Install the license, from the header of 'config.ads'.
+   #
+   install -d "$pkgdir/usr/share/licenses/$pkgname"
+   sed -n '/Copyright/,/THE SOFTWARE\./ { s/^-- \{0,2\}//; p }' config.ads > "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
