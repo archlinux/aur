@@ -1,6 +1,6 @@
 pkgbase = neo-candy-icons-git
 	pkgdesc = Neo candy icons (git version)
-	pkgver = r57.c3bb698
+	pkgver = r71.1002927
 	pkgrel = 1
 	url = https://github.com/erikdubois/neo-candy-icons
 	arch = any
