@@ -1,7 +1,7 @@
 pkgbase = prettier-ada
 	pkgdesc = Pretty printer for Ada.
 	pkgver = 27.0w
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/AdaCore/prettier-ada
 	arch = i686
 	arch = x86_64

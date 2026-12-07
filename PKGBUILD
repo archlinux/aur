@@ -3,7 +3,7 @@
 pkgname=prettier-ada
 pkgdesc='Pretty printer for Ada.'
 pkgver=27.0w
-pkgrel=1
+pkgrel=2
 
 url=https://github.com/AdaCore/prettier-ada
 arch=(i686 x86_64)
@@ -22,7 +22,7 @@ build()
 {
     cd $srcdir/prettier-ada-27.0w-20260324-166DC-src
 
-    make all
+    make BUILD_MODE=prod all
 }
 
 
@@ -31,7 +31,7 @@ package()
     cd $srcdir/prettier-ada-27.0w-20260324-166DC-src
 
     PREFIX=$pkgdir/usr \
-    make install-all
+    make BUILD_MODE=prod install-all
 
     # Install the license.
     #
