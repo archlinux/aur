@@ -6,11 +6,11 @@ pkgname=(
   'mullvad-vpn-daemon-beta'
 )
 pkgbase=mullvad-vpn-beta
-_pkgver=2026.6
-_channel=stable
+_pkgver=2026.7
+_channel=beta
 _rel=1
-# pkgver=${_pkgver}.${_channel}${_rel}  # beta
-pkgver=${_pkgver}.${_channel}  # stable
+pkgver=${_pkgver}.${_channel}${_rel}  # beta
+# pkgver=${_pkgver}.${_channel}  # stable
 pkgrel=1
 _nodeversion=24
 pkgdesc="The Mullvad VPN client app for desktop - beta channel"
@@ -34,14 +34,14 @@ makedepends=(
   'typescript'
 )
 source=(
-  # "git+https://github.com/mullvad/mullvadvpn-app.git#tag=${_pkgver}-${_channel}${_rel}?signed"  # beta
-  "git+https://github.com/mullvad/mullvadvpn-app.git#tag=${_pkgver}?signed"  # stable
+  "git+https://github.com/mullvad/mullvadvpn-app.git#tag=${_pkgver}-${_channel}${_rel}?signed"  # beta
+  # "git+https://github.com/mullvad/mullvadvpn-app.git#tag=${_pkgver}?signed"  # stable
   "git+https://github.com/mullvad/mullvadvpn-app-binaries.git"
   'no-rpm.diff'
   'no-publish.diff'
   "${pkgbase%-beta}.sh"
 )
-sha256sums=('90de21d28fad5a4420e5e4d7ed2a98c100f22afb3666f83d8a0fbecde125f451'
+sha256sums=('2d604e46d1c8a653da0358538bf8a224dcd5ffe2326d05c8677fab6910dc01d9'
             'SKIP'
             'f3976a76352b09677487569a8538819fd393dbd6c8dbc6345f3022a08054faa9'
             '0cd7bccb05af010cc26cb0a0bb91cb68f279c4d64d7ace35e1902f020bf50311'
@@ -116,7 +116,7 @@ build() {
 
   echo "Preparing for packaging Mullvad VPN ${PRODUCT_VERSION}..."
 
-  for sh in bash zsh fish; do
+  for sh in bash zsh fish nushell; do
     echo "Generating shell completion script for ${sh}..."
     cargo run --bin mullvad "${CARGO_ARGS[@]}" -- shell-completions "${sh}" \
       build/shell-completions/
@@ -206,4 +206,6 @@ package_mullvad-vpn-daemon-beta() {
     "$pkgdir/usr/share/zsh/site-functions/"
   install -Dm644 build/shell-completions/mullvad.fish -t \
     "$pkgdir/usr/share/fish/vendor_completions.d/"
+  install -Dm644 build/shell-completions/mullvad.nu -t \
+    "$pkgdir/usr/share/nushell/vendor/autoload/"
 }
