@@ -5,8 +5,8 @@ pkgdesc='A meta package which installs all Ada tools and components.'
 pkgver=3.0
 pkgrel=1
 
-arch=(x86 x86_64)
-license=(none)
+arch=(i686 x86_64)
+license=(GPL-3.0-or-later)
 
 depends=(adacurses
          adaogg
