@@ -1,6 +1,6 @@
 pkgbase = gossamer-bin
 	pkgdesc = The Gossamer programming language and tooling
-	pkgver = 0.89.2
+	pkgver = 0.90.0
 	pkgrel = 1
 	url = https://github.com/gossamer-lang/gossamer
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = gossamer-bin
 	conflicts = gossamer
 	options = !strip
 	options = staticlibs
-	source_x86_64 = gos-x86_64-0.89.2.tgz::https://github.com/gossamer-lang/gossamer/releases/download/v0.89.2/gos-0.89.2-linux-x86_64.tar.gz
-	sha256sums_x86_64 = e8a086be9e2fc193846edfc5066560999e50766b9265714751cfa888fcd68871
-	source_aarch64 = gos-aarch64-0.89.2.tgz::https://github.com/gossamer-lang/gossamer/releases/download/v0.89.2/gos-0.89.2-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 412c484db3c6c1b23d49115e71b4630a2345334e4d79af3fb27a2647cecf08d1
+	source_x86_64 = gos-x86_64-0.90.0.tgz::https://github.com/gossamer-lang/gossamer/releases/download/v0.90.0/gos-0.90.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = e089792f53515ee420cce12bbfe4cfba8a140595458192324c5c4b1d495ed5c5
+	source_aarch64 = gos-aarch64-0.90.0.tgz::https://github.com/gossamer-lang/gossamer/releases/download/v0.90.0/gos-0.90.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = a9c13da8aba5ae1e0f29f43abcc51ea6440b7011a8bfba30e16337323aebc89d
 
 pkgname = gossamer-bin
