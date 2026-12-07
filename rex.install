@@ -1,0 +1,154 @@
+function post_install() {
+# pacman runs this after a first install has put the package's files in place,
+# with the new version as $1:
+#
+#   post_install 1.2.0-1
+#
+# A first install enables nothing, as with the .deb and .rpm. The administrator
+# chooses between the two services, and the login server needs accounts before
+# it is useful. There is no `systemctl daemon-reload` either, because pacman
+# runs it once the install finishes, before anyone can act on the hints below.
+#
+# pre-install.sh explains why these scripts have no shebang and use `return`.
+echo "rex: to serve the rex account, run: systemctl enable --now rex.service"
+echo "rex: to start that server only when a client connects, run: systemctl enable --now rex.socket"
+echo "rex: to serve many accounts, edit /etc/rex/accounts.jsonc, then run:" \
+    "systemctl enable --now rex-login-server.service"
+echo "rex: to start the login server only when a client connects, run:" \
+    "systemctl enable --now rex-login-server.socket"
+echo "rex: to run a personal server for your own account, run: rex server install"
+return 0
+
+}
+
+function post_remove() {
+# pacman runs this after `pacman -R rex` has removed the package's files, with
+# the removed version as $1:
+#
+#   post_remove 1.2.0-1
+#
+# There is nothing to do. Like the .deb and .rpm, removal keeps the rex account
+# and /var/lib/rex, which hold the server's data. pacman keeps edited
+# configuration files as .pacsave.
+#
+# pre-install.sh explains why these scripts have no shebang and use `return`.
+return 0
+
+}
+
+function post_upgrade() {
+# pacman runs this after an upgrade or a downgrade has put the new files in
+# place, with the new version as $1 and the old version as $2:
+#
+#   post_upgrade 1.2.0-1 1.1.0-1
+#
+# It restarts each service that is running, so that it uses the new binary, and
+# leaves stopped services stopped, as the .deb and .rpm do.
+#
+# Personal servers, the ones the user units in /usr/lib/systemd/user run, are
+# not restarted. A restart would end every session in them, and a root script
+# has no good way to reach each account's systemd user manager. They keep the
+# old version until their owner restarts them. The comment at the top of
+# /usr/lib/systemd/user/rex.service shows how.
+#
+# systemd keeps its own copy of each unit file and rereads them only on
+# `systemctl daemon-reload`. On Arch, systemd's pacman hook runs that reload,
+# but only once every package in the upgrade is done, which is after this
+# script. So the script reloads first. Without that, a service restarted here
+# would still run with the old unit file, and the new one would only take
+# effect at its next restart. The .deb and .rpm scripts reload first for the
+# same reason.
+#
+# Containers and chroots often have systemctl but no running systemd, and there
+# is nothing to reload or restart.
+#
+# pre-install.sh explains why these scripts have no shebang and use `return`.
+if [ -d /run/systemd/system ]; then
+    systemctl daemon-reload || true
+    systemctl try-restart rex.service rex-login-server.service || true
+fi
+return 0
+
+}
+
+function pre_install() {
+# pacman runs this before it unpacks the package on a first install, with the
+# new version as $1:
+#
+#   pre_install 1.2.0-1
+#
+# There is nothing to do. The rex account and /var/lib/rex come from
+# /usr/lib/sysusers.d/rex.conf and /usr/lib/tmpfiles.d/rex.conf, which pacman
+# applies once the install finishes.
+#
+# The script exists only because nfpm fills a missing script with the shared
+# .deb and .rpm one, which would run useradd and parse dpkg's arguments.
+#
+# These files are not scripts of their own. nfpm pastes each one into a shell
+# function in the package's .INSTALL file, named after the step it runs in:
+#
+#   function post_install() {
+#   # pacman runs this after a first install ...
+#   echo "rex: to serve the rex account, run: ..."
+#   return 0
+#   }
+#
+# pacman sources .INSTALL and calls the function for each step. That is why the
+# files have no shebang, which would only be a comment there, and no `set -e`,
+# which would apply to pacman's whole script shell. It is also why they end
+# with `return` rather than `exit`, which would end that shell too.
+return 0
+
+}
+
+function pre_remove() {
+# pacman runs this before `pacman -R rex` removes the package's files, with the
+# version being removed as $1:
+#
+#   pre_remove 1.2.0-1
+#
+# Upgrades never run it, so the services keep running through an upgrade and
+# post-upgrade.sh restarts them afterwards.
+#
+# It stops and disables both services and their sockets, as the .deb and .rpm
+# do. Left enabled, a unit's links in /etc/systemd/system would point at a file
+# that no longer exists, and an active socket would try to start the removed
+# binary at the next connection. Stopping each socket and its service in one
+# command means no connection can start the service again in between.
+#
+# The user units in /usr/lib/systemd/user are only partly cleaned up, because
+# root cannot reach every account's own settings. `systemctl --global disable`
+# removes the links that `systemctl --global enable` made for every account.
+# Links that an account made for itself live in its ~/.config/systemd/user and
+# stay behind, pointing at a file that no longer exists. They do no harm.
+# systemd reports the unit as not found and starts nothing. A personal server
+# that is already running keeps running until it stops.
+#
+# pre-install.sh explains why these scripts have no shebang and use `return`.
+if [ -d /run/systemd/system ]; then
+    systemctl stop rex.socket rex.service rex-login-server.socket rex-login-server.service || true
+fi
+# Disabling only removes symlinks, so it works even when systemd is not running.
+if command -v systemctl >/dev/null 2>&1; then
+    systemctl disable rex.socket rex.service rex-login-server.socket \
+        rex-login-server.service >/dev/null 2>&1 || true
+    systemctl --global disable rex.socket rex.service >/dev/null 2>&1 || true
+fi
+return 0
+
+}
+
+function pre_upgrade() {
+# pacman runs this before an upgrade or a downgrade unpacks the new files, with
+# the new version as $1 and the old version as $2:
+#
+#   pre_upgrade 1.2.0-1 1.1.0-1
+#
+# There is nothing to do. The services keep running while the files change, and
+# post-upgrade.sh restarts them afterwards.
+#
+# pre-install.sh explains why these scripts have no shebang and use `return`.
+return 0
+
+}
+
