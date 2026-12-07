@@ -35,7 +35,7 @@ package()
     mkdir -p "${pkgdir}"/usr/share/java/"${pkgname}"/
 
     # Install the software.
-    cp -r "${srcdir}"/"${pkgname}"/ch.elexis.core.p2site/target/products/Elexis3/linux/gtk/"${CARCH}"/* "${pkgdir}"/usr/share/java/"${pkgname}"/
+    cp -R "${srcdir}"/"${pkgname}"/ch.elexis.core.p2site/target/products/Elexis3/linux/gtk/"${CARCH}"/* "${pkgdir}"/usr/share/java/"${pkgname}"/
     ln -s /usr/share/java/"${pkgname}"/Elexis3 "${pkgdir}"/usr/bin/"${pkgname}"
 
     # Install the documentation.
