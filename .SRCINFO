@@ -1,6 +1,6 @@
 pkgbase = coddy-agent-bin
 	pkgdesc = General-purpose agent with a console TUI and an ACP server
-	pkgver = 1.4.67
+	pkgver = 1.4.68
 	pkgrel = 1
 	url = https://github.com/coddy-project/coddy-agent
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = coddy-agent-bin
 	provides = coddy-agent
 	conflicts = coddy-agent
 	options = !debug
-	source = coddy-agent-bin-1.4.67-LICENSE::https://raw.githubusercontent.com/coddy-project/coddy-agent/1.4.67/LICENSE
+	source = coddy-agent-bin-1.4.68-LICENSE::https://raw.githubusercontent.com/coddy-project/coddy-agent/1.4.68/LICENSE
 	sha256sums = c3e1be9b60cb2797323867b2cc7edd00d68ed96acc0efd6e82138b9af73cccfd
-	source_x86_64 = coddy-agent-bin-1.4.67-x86_64.tar.gz::https://github.com/coddy-project/coddy-agent/releases/download/1.4.67/coddy_1.4.67_linux_amd64.tar.gz
-	sha256sums_x86_64 = 20016c0970f605c46d01c0620a5f1c454eba9bcb39f6f62cabeff9e2ae4c0571
-	source_aarch64 = coddy-agent-bin-1.4.67-aarch64.tar.gz::https://github.com/coddy-project/coddy-agent/releases/download/1.4.67/coddy_1.4.67_linux_arm64.tar.gz
-	sha256sums_aarch64 = d83bf73fb5e65da41582ccc88dc38b70815d9c05b1cd0ec978ff6c005b861ff3
+	source_x86_64 = coddy-agent-bin-1.4.68-x86_64.tar.gz::https://github.com/coddy-project/coddy-agent/releases/download/1.4.68/coddy_1.4.68_linux_amd64.tar.gz
+	sha256sums_x86_64 = b837013ec5b540eb627ee6d8f9d66f318b90c44488c84e6387eb1fac741f57fe
+	source_aarch64 = coddy-agent-bin-1.4.68-aarch64.tar.gz::https://github.com/coddy-project/coddy-agent/releases/download/1.4.68/coddy_1.4.68_linux_arm64.tar.gz
+	sha256sums_aarch64 = c89388131731eada5bff14281a5a4f4b4af295ffef4fdefd38d83f7833d12bfd
 
 pkgname = coddy-agent-bin
