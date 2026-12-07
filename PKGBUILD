@@ -3,7 +3,7 @@
 _reponame="OpenViking"
 _cmdname="ov"
 pkgname="${_reponame,,}-cli"
-pkgver=0.5.4
+pkgver=0.5.5
 pkgrel=1
 pkgdesc="Rust CLI client for OpenViking"
 arch=('i686' 'pentium4' 'x86_64' 'arm' 'armv7h' 'armv6h' 'aarch64' 'riscv64')
@@ -13,7 +13,7 @@ conflicts=("${_cmdname}")
 depends=("bzip2" "glibc" "libgcc" "xz")
 makedepends=("cargo")
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/cli@${pkgver}.tar.gz")
-sha256sums=('abfca602a37f726d257c57f40e51216e8624163cfb4b05d852fe3efb6896ae24')
+sha256sums=('b684d00336f70d23626d763f9f1cd9869b01169fa1392f2a149c723d4523a539')
 
 prepare() {
     cd "${_reponame}-cli-${pkgver}"
