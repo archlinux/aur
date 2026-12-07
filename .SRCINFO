@@ -1,26 +1,26 @@
 pkgbase = airi-bin
 	pkgdesc = 💖🧸 Self hosted, you owned Grok Companion, a container of souls of waifu, cyber livings to bring them into our worlds, wishing to achieve Neuro-sama's altitude.
-	pkgver = 0.15.5
-	pkgrel = 2
+	pkgver = 0.16.0
+	pkgrel = 1
 	url = https://airi.moeru.ai/docs/
 	arch = aarch64
 	arch = x86_64
 	license = MIT
 	depends = electron43
 	depends = libxt
-	provides = airi=0.15.5
+	provides = airi=0.16.0
 	conflicts = airi
 	options = !emptydirs
 	options = !strip
-	source = LICENSE-0.15.5::https://raw.githubusercontent.com/moeru-ai/airi/v0.15.5/LICENSE
+	source = LICENSE-0.16.0::https://raw.githubusercontent.com/moeru-ai/airi/v0.16.0/LICENSE
 	source = airi.js
 	source = airi.sh
 	sha256sums = f334260edf0508041280b534ca9d0abd5a02a9626c1d2e20a556ac4eb72b07f9
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = d1e4e7e73d690e97039739dd1bf8f1eb046c2fd7e44305b15008ad842a503904
-	source_aarch64 = airi-0.15.5-aarch64.pacman::https://github.com/moeru-ai/airi/releases/download/v0.15.5/AIRI-0.15.5-linux-aarch64.pacman
-	sha256sums_aarch64 = 906c6ca390f02f8e61277760e6250ca18ce0423755e2ff83adfc47c8e5fe0bb7
-	source_x86_64 = airi-0.15.5-x86_64.pacman::https://github.com/moeru-ai/airi/releases/download/v0.15.5/AIRI-0.15.5-linux-x64.pacman
-	sha256sums_x86_64 = b0f4ebc8b3bffd402b11c5062fc9a3e848c4e5b30a6ee705cd35a610f20b1647
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	source_aarch64 = airi-0.16.0-aarch64.pacman::https://github.com/moeru-ai/airi/releases/download/v0.16.0/AIRI-0.16.0-linux-aarch64.pacman
+	sha256sums_aarch64 = f503474d415a3d6eb6eb3f571e9d465a39456374a23cc8e8e3f948586e6bba62
+	source_x86_64 = airi-0.16.0-x86_64.pacman::https://github.com/moeru-ai/airi/releases/download/v0.16.0/AIRI-0.16.0-linux-x64.pacman
+	sha256sums_x86_64 = aede468b57190284f5455ce4c608c7db70c5695ef537fa831bd49761a8af2663
 
 pkgname = airi-bin
