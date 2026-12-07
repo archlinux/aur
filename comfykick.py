@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Launch and manage a versioned ComfyUI instance."""
 
 import json
