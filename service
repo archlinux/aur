@@ -1,0 +1,6 @@
+type            = process
+command         = /usr/bin/dnshield --conf /etc/dnshield.conf
+smooth-recovery = true
+logfile         = /var/log/dinit/dnshield.log
+depends-on      = network.target
+before          = login.target

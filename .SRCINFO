@@ -1,0 +1,17 @@
+pkgbase = dnshield-dinit
+	pkgdesc = Dinit script for dnshield.
+	pkgver = 20260723
+	pkgrel = 1
+	url = https://codeberg.org/zacoons/dnshield
+	arch = any
+	license = Unlicense
+	depends = dnshield
+	backup = etc/dnshield.conf
+	source = sysusers
+	source = conf
+	source = service
+	b2sums = SKIP
+	b2sums = SKIP
+	b2sums = SKIP
+
+pkgname = dnshield-dinit

@@ -1,0 +1,22 @@
+# Maintainer: zacoons <zac@zacoons.com>
+
+pkgname=dnshield-dinit
+pkgver=20260723
+pkgrel=1
+pkgdesc="Dinit script for dnshield."
+arch=(any)
+url=https://codeberg.org/zacoons/dnshield
+license=(Unlicense)
+depends=(dnshield)
+backup=(etc/dnshield.conf)
+
+source=(sysusers conf service)
+
+b2sums=(SKIP SKIP SKIP)
+
+package() {
+	cd "$srcdir"
+	install -Dm 644 sysusers "$pkgdir/usr/lib/sysusers.d/dnshield.conf"
+	install -Dm 644 conf "$pkgdir/etc/dnshield.conf"
+	install -Dm 644 service "$pkgdir/etc/dinit.d/dnshield"
+}
