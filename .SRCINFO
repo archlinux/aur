@@ -1,18 +1,18 @@
 pkgbase = gerbil-bin
 	pkgdesc = A desktop app for running Large Language Models locally.
-	pkgver = 1.29.2
+	pkgver = 1.29.3
 	pkgrel = 1
 	url = https://github.com/lone-cloud/gerbil
 	arch = x86_64
 	license = AGPL-3.0-only
 	depends = electron45
-	provides = gerbil=1.29.2
+	provides = gerbil=1.29.3
 	conflicts = gerbil
-	source = gerbil-1.29.2-x86_64.AppImage::https://github.com/lone-cloud/gerbil/releases/download/v1.29.2/Gerbil-1.29.2.AppImage
+	source = gerbil-1.29.3-x86_64.AppImage::https://github.com/lone-cloud/gerbil/releases/download/v1.29.3/Gerbil-1.29.3.AppImage
 	source = gerbil.js
 	source = gerbil.sh
-	sha256sums = 38e428df860c07205e6a79743f418493c80473ce46a9c1c6f7bd8e8033e09749
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = ace275e253744ca62d2572776df26b947f3c89616239985003126db635fc300e
+	sha256sums = 87936608e9671223916722186cb2ed1e045f08f55a001f733db71c673f7af799
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = gerbil-bin
