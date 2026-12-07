@@ -2,8 +2,8 @@
 
 pkgname=ankama-launcher
 epoch=1
-pkgver=0.16.1
-pkgrel=3
+pkgver=0.16.2
+pkgrel=1
 pkgdesc='Official launcher for Ankama games (Dofus, Dofus Retro, Wakfu)'
 url='https://www.ankama.com/en/launcher'
 
@@ -19,8 +19,8 @@ _source_url='https://launcher2-prod.cdn.ankama.com/installers/production/linux/A
 source_x86_64=("${pkgname}-${pkgver}-x86_64.deb::${_source_url}_amd64.deb")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.deb::${_source_url}_arm64.deb")
 sha512sums=('3add7c123544655095e1589da49e115f2c75e96c25258d79f46d1698032ae56f7c3b23addc312b5a5d678f19a3365a6964c46354f309c87c2c0580e5b633d1d3')
-sha512sums_x86_64=('2cd09fae16629dd38248d66450d84d506ccb538fd129884450ead40a071c466322db048cf2dae377b047ff3ab3989f84bf916caabc1be1f53a1805fb9a9ad278')
-sha512sums_aarch64=('da9f91fd3e169ad91fe48a1013c1d1d2a80df94dcd12317bec44631a4af9e06e1fb8a291f9e130ec0668fb439fb495ff8620b7325852ccc1feffc3b4fbccd74d')
+sha512sums_x86_64=('c80d0acd93655890a6d880297feb13ba0c5310c8966d50453711545bdcc2ff7e7b259a15d2ae2da099841aa5378fe19a29715946069030f03ad93054b4b3e0c3')
+sha512sums_aarch64=('15de7e2dc917104c91851d77d29576f39c3ff6df974e45493347488c7910cb64001078aaf77994a7d7b7da6b8f23201662fe764e83ce29daad4bada2d1aec1fb')
 
 package() {
     bsdtar -xf data.tar.* -C "${pkgdir}" --no-same-permissions --exclude './usr/share/doc'
