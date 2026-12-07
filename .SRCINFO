@@ -1,6 +1,6 @@
 pkgbase = mcpp-bin
 	pkgdesc = Modern C++ build & package management tool (prebuilt binary)
-	pkgver = 2026.12.7.1
+	pkgver = 2026.12.7.2
 	pkgrel = 1
 	url = https://github.com/mcpp-community/mcpp
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = mcpp-bin
 	options = !strip
 	source = mcpp.sh
 	sha256sums = SKIP
-	source_x86_64 = mcpp-2026.12.7.1-linux-x86_64.tar.gz::https://github.com/mcpp-community/mcpp/releases/download/v2026.12.7.1/mcpp-2026.12.7.1-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 200d99c9da9e6a5d7d44e368ac91f400a6f37b0f4892c8652b22d0a91b76576f
-	source_aarch64 = mcpp-2026.12.7.1-linux-aarch64.tar.gz::https://github.com/mcpp-community/mcpp/releases/download/v2026.12.7.1/mcpp-2026.12.7.1-linux-aarch64.tar.gz
-	sha256sums_aarch64 = ba92c79bcc78d26c7158bc5153c35eabad31e7cb2f9d07a3b57a392e1fba2628
+	source_x86_64 = mcpp-2026.12.7.2-linux-x86_64.tar.gz::https://github.com/mcpp-community/mcpp/releases/download/v2026.12.7.2/mcpp-2026.12.7.2-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 7bad805b1909eec5b464084a07d83845561144b29af6f09d422b235b8efa9b81
+	source_aarch64 = mcpp-2026.12.7.2-linux-aarch64.tar.gz::https://github.com/mcpp-community/mcpp/releases/download/v2026.12.7.2/mcpp-2026.12.7.2-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 4cba2cd2361bb48220ec440c667867cb4e893855c11576400b026e4234514876
 
 pkgname = mcpp-bin
