@@ -4,7 +4,7 @@
 # Edit the template in the tidemail repository, not this file.
 
 pkgname=tidemail-bin
-pkgver=1.11.0
+pkgver=1.12.0
 pkgrel=1
 pkgdesc="Keyboard-first terminal email client with multi-account mail, a unified inbox, drafts, contacts, search, and optional AI tools"
 arch=('x86_64' 'aarch64')
@@ -31,8 +31,8 @@ source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgve
 sha256sums=('7ded3abde5f4be92306e0ee24c6db97b1825e4eaa1b8fd473669c521f5a409dd'
             'a2510a7a5185a520ea815f8c19799055a363e2cd9c98e7c9d8ce748a703db0b6'
             '65217068259c58ac622c1ceb73acf33c96eaa0f1905a936410ac7936853d2b44')
-sha256sums_x86_64=('1a2fe072bda53c845b5969a794b9d7e59456f10455686cb672e98e48fe5b0558')
-sha256sums_aarch64=('9c7cfde76b2b720f9460bd779f3970bd7d811676946a6af46145a1fb53897acd')
+sha256sums_x86_64=('c3a5a1a057dd2baadc77f2db59f22fe2a54a9705107e007643710ab7bb900880')
+sha256sums_aarch64=('46eccd765508cb77c3c9527360a6c77b2f4a1bdf0def161d7ec13058b488b0ba')
 
 package() {
   install -Dm755 "$srcdir/tidemail-linux-$CARCH" "$pkgdir/usr/bin/tidemail"
