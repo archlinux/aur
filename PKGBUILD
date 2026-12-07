@@ -3,20 +3,20 @@
 # Commented out lines are problematic and will be addressed in a future PKGBUILD release.
 
 pkgname=kazakov_simple_components
-pkgver=4.80
+pkgver=4.83
 pkgrel=1
 pkgdesc="A set of low-level Ada components by Dmitri Kazakov."
 arch=(i686 x86_64)
 url=http://www.dmitry-kazakov.de/ada/components.htm
-license=(GPL2+)
+license=('GPL-2.0-or-later WITH GNAT-exception')
 
 depends=(unixodbc)
 makedepends=(gprbuild)
 
-source=(http://www.dmitry-kazakov.de/ada/components_4_80.tgz
+source=(http://www.dmitry-kazakov.de/ada/components_${pkgver/./_}.tgz
         LICENSE)
-sha256sums=(4db980861d5b0f86affd7d31acd2430011d347e211d443e49ab60fc40578b823
-            3718d08bc7d42a49e6ce06d6d942f4e310e0db3c4336de1c9fd91dc6c3711615)
+sha256sums=('cb373e350e299037d728532a503ce825f0b974a4783b46529e3b383d0af9d8f4'
+            '3718d08bc7d42a49e6ce06d6d942f4e310e0db3c4336de1c9fd91dc6c3711615')
 
 export Target_OS=Linux
    
