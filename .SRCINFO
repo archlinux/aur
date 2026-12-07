@@ -1,6 +1,6 @@
 pkgbase = pepe-bin
 	pkgdesc = Fast HTTP load testing tool with a live terminal dashboard
-	pkgver = 0.61.1
+	pkgver = 0.64.0
 	pkgrel = 1
 	url = https://github.com/omarmhaimdat/pepe
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = pepe-bin
 	provides = pepe
 	conflicts = pepe
 	options = !debug
-	source_x86_64 = pepe-bin-0.61.1-x86_64.tar.xz::https://github.com/omarmhaimdat/pepe/releases/download/v0.61.1/pepe-x86_64-unknown-linux-musl.tar.xz
-	sha256sums_x86_64 = f0f2ecce511937cfdecea8b3f0e98196da174593e4c974dc9b73d59bb027786e
-	source_aarch64 = pepe-bin-0.61.1-aarch64.tar.xz::https://github.com/omarmhaimdat/pepe/releases/download/v0.61.1/pepe-aarch64-unknown-linux-musl.tar.xz
-	sha256sums_aarch64 = df8eefd1051602e240301775541eabc3ecc1c994d23fa0086c33c4c22a72196e
+	source_x86_64 = pepe-bin-0.64.0-x86_64.tar.xz::https://github.com/omarmhaimdat/pepe/releases/download/v0.64.0/pepe-x86_64-unknown-linux-musl.tar.xz
+	sha256sums_x86_64 = d69c3da6dc95260a3babccc4fd5a65741689b4eeabec0c381769aa4921c3650b
+	source_aarch64 = pepe-bin-0.64.0-aarch64.tar.xz::https://github.com/omarmhaimdat/pepe/releases/download/v0.64.0/pepe-aarch64-unknown-linux-musl.tar.xz
+	sha256sums_aarch64 = e445fd361ea23b801ae7bb3c7fc406a9fbeaec6611c2930113569d03dc53028a
 
 pkgname = pepe-bin
