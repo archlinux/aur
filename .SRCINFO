@@ -1,5 +1,5 @@
 pkgbase = xtermium-nightly-bin
-	pkgdesc = Cross-platform terminal and session manager with web/file browsers and AI (nightly build)
+	pkgdesc = Terminal and session manager for humans and agents (nightly build)
 	pkgver = 20261206.163807
 	pkgrel = 1
 	url = https://xtermium.com
