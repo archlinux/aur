@@ -1,7 +1,7 @@
 # Maintainer: VConet <v-conet@outlook.com>
 
 pkgname=open-cad-studio-appimage
-pkgver=2026.48
+pkgver=2026.49
 pkgrel=1
 pkgdesc="A CAD application built with Rust — 2D/3D drawing, DWG/DXF support, and GPU-accelerated rendering (AppImage)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ conflicts=('open-cad-studio')
 
 noextract=("OpenCADStudio-v${pkgver}-linux-${CARCH}.AppImage")
 source=("OpenCADStudio-v${pkgver}-linux-${CARCH}.AppImage::https://github.com/HakanSeven12/OpenCADStudio/releases/download/v${pkgver}/OpenCADStudio-v${pkgver}-linux-${CARCH}.AppImage")
-sha256sums=('664e27bd8ba2d47269b5a3bcc824de4d8318d91afb679a963e06ab8a3e001db1')
+sha256sums=('be12a00274c172163143079a0cd91970ea34b9b2ee38d6642c594098341a016e')
 
 options=('!strip')
 
