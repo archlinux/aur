@@ -12,8 +12,6 @@ license=('MIT')
 depends=('python')
 checkdepends=('python-pytest')
 makedepends=('python-uv-build' 'python-hatchling' 'python-build' 'python-installer' 'python-wheel')
-provides=('python-raztint')
-conflicts=('python-raztint')
 options=('!emptydirs')
 
 source=(
