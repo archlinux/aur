@@ -1,6 +1,6 @@
 pkgbase = vinted-cli-bin
 	pkgdesc = Terminal CLI for Vinted
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/Microck/vinted-cli
 	license = MIT
@@ -8,10 +8,10 @@ pkgbase = vinted-cli-bin
 	conflicts = vinted-cli
 	provides = vinted-cli
 	arch = aarch64
-	source_aarch64 = vinted-cli-bin_0.3.0_aarch64.tar.gz::https://github.com/Microck/vinted-cli/releases/download/v0.3.0/vinted_0.3.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 1d8780118ef6dceca87faa60f57c2f350dbdd2e3a9cb7a9e8357998ebb1dc5a3
+	source_aarch64 = vinted-cli-bin_0.4.0_aarch64.tar.gz::https://github.com/Microck/vinted-cli/releases/download/v0.4.0/vinted_0.4.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 127fb1e59fc6e8db2442c15ba33eedf9d3ffce229b499796c135fbe98c017043
 	arch = x86_64
-	source_x86_64 = vinted-cli-bin_0.3.0_x86_64.tar.gz::https://github.com/Microck/vinted-cli/releases/download/v0.3.0/vinted_0.3.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 01fad101653bc427497406e17d4741ccfabbab221b168cb4e73c3f26e650b750
+	source_x86_64 = vinted-cli-bin_0.4.0_x86_64.tar.gz::https://github.com/Microck/vinted-cli/releases/download/v0.4.0/vinted_0.4.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 7dce529e561f58c73eb24028e5155e77e773a37eddf47e294b53b86928b10a92
 	
 pkgname = vinted-cli-bin
