@@ -1,6 +1,6 @@
 pkgbase = sciverse
 	pkgdesc = Sciverse Agent Tools — OpenAI / Anthropic / LangChain compatible tool schema and async client for Sciverse retrieval APIs
-	pkgver = 1.3.0
+	pkgver = 1.4.0
 	pkgrel = 1
 	url = https://github.com/opendatalab/Sciverse-Agent-Tools
 	arch = any
@@ -13,9 +13,9 @@ pkgbase = sciverse
 	makedepends = python-installer
 	depends = python-httpx
 	depends = python-pydantic
-	source = sciverse-1.3.0.tar.gz::https://github.com/opendatalab/Sciverse-Agent-Tools/archive/refs/tags/v1.3.0.tar.gz
-	source = sciverse-skill-1.3.0.tar.gz::https://github.com/opendatalab/Sciverse-Agent-Tools/releases/download/v1.3.0/web-skill.tgz
-	sha256sums = 74207eb89fb9cbb1cbc7b4497a1737bc581066894842970e508dbc5f210f7c85
-	sha256sums = bea6a63300ffe25aea55649e3bf7a08eeb36fa64377c0aa66e1229cb34a7b206
+	source = sciverse-1.4.0.tar.gz::https://github.com/opendatalab/Sciverse-Agent-Tools/archive/refs/tags/v1.4.0.tar.gz
+	source = sciverse-skill-1.4.0.tar.gz::https://github.com/opendatalab/Sciverse-Agent-Tools/releases/download/v1.4.0/web-skill.tgz
+	sha256sums = 56c189beed15383981376d3363c38ff5436d576e6571b589d9992ac8b6b31c77
+	sha256sums = 168c75af4bec56003d3a1092680cc241326f14cc571283f98d9a01923a977913
 
 pkgname = sciverse
