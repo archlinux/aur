@@ -1,7 +1,7 @@
 pkgbase = kirc-git
 	pkgdesc = KISS for IRC, an IRC client written in POSIX C99
 	pkgver = 1.2.2.r0.5f3b746
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/mcpcpc/kirc
 	arch = x86_64
 	license = MIT
