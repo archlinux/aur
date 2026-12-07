@@ -1,6 +1,6 @@
 # Maintainer: Tymon3310 <aur@tymon3310.dev>
 pkgname=pipette-desktop-keychron-git
-pkgver=0.5.9.r9.ga5d83447
+pkgver=0.6.3.r0.g24c1f13c
 pkgrel=1
 pkgdesc="Pipette — Vial-compatible keyboard configurator (Git version). Keychron fork"
 arch=('x86_64')
@@ -45,13 +45,17 @@ prepare() {
 build() {
   cd "pipette-desktop"
   _env
+  node scripts/build-sidecar.mjs
   pnpm exec tauri build --no-bundle
 }
 
 package() {
   cd "pipette-desktop"
   install -Dm755 src-tauri/target/release/pipette "$pkgdir/usr/bin/pipette-desktop"
-  install -Dm644 scripts/59-vial.rules "$pkgdir/usr/lib/udev/rules.d/70-pipette-desktop.rules"
+  # MCP server; the app looks for it next to its own binary
+  install -Dm755 "src-tauri/binaries/pipette-mcp-$CARCH-unknown-linux-gnu" "$pkgdir/usr/bin/pipette-mcp"
+  # uaccess rules must sort before 73-seat-late.rules
+  install -Dm644 scripts/59-vial.rules "$pkgdir/usr/lib/udev/rules.d/59-pipette-desktop.rules"
   install -Dm644 build/icon.png "$pkgdir/usr/share/icons/hicolor/1024x1024/apps/pipette-desktop.png"
 
   install -dm755 "$pkgdir/usr/share/applications"

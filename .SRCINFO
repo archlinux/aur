@@ -1,6 +1,6 @@
 pkgbase = pipette-desktop-keychron-git
 	pkgdesc = Pipette — Vial-compatible keyboard configurator (Git version). Keychron fork
-	pkgver = 0.5.9.r9.ga5d83447
+	pkgver = 0.6.3.r0.g24c1f13c
 	pkgrel = 1
 	url = https://github.com/tymon3310/pipette-desktop
 	arch = x86_64
