@@ -1,0 +1,19 @@
+pkgbase = classroom-session-sync-git
+	pkgdesc = Sync Google Classroom due dates to a local .ics file when your school blocks the Calendar API
+	pkgver = 1.0.0.r8.g81d366e
+	pkgrel = 1
+	url = https://github.com/agokule/google-classroom-calendar-sync
+	install = classroom-session-sync-git.install
+	arch = any
+	license = MIT
+	makedepends = git
+	makedepends = npm
+	depends = nodejs>=22
+	depends = chromium
+	depends = bash
+	provides = classroom-session-sync
+	conflicts = classroom-session-sync
+	source = git+https://github.com/agokule/google-classroom-calendar-sync.git
+	sha256sums = SKIP
+
+pkgname = classroom-session-sync-git

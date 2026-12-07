@@ -1,0 +1,10 @@
+post_install() {
+  cat <<'EOF'
+==> Set up classroom-sync as your normal user (not root):
+      classroom-sync config   # add your classrooms
+      classroom-sync login    # sign in to your school Google account
+      classroom-sync run      # check that a sync works
+==> Then turn on the daily sync (writes ~/.classroom-sync/classroom.ics):
+      systemctl --user enable --now classroom-sync.timer
+EOF
+}
