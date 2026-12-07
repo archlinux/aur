@@ -1,9 +1,9 @@
-# Maintainer: nightranger73 <nightranger7@gmail.com>
+# Maintainer: "Federico Paolini"<nightranger7@gmail.com>
 
 pkgname=playontv-git
-pkgver=r12.74ea28b
+pkgver=r0.7.0.r31.3c445f0
 pkgrel=1
-pkgdesc="10-foot TV launcher built in Lazarus/FPC (Qt6) with remote, gamepad, AntiMicroX, and PWA support"
+pkgdesc="10-foot TV launcher built in Lazarus/FPC (Qt6) with remote, built-in gamepad mouse, and PWA support"
 arch=('x86_64' 'aarch64')
 url="https://github.com/nightranger73/PlayOnTV"
 license=('MIT')
@@ -13,7 +13,7 @@ optdepends=(
   'curl: HTTPS PWA icon fetching (falls back to wget if absent)'
   'librsvg: SVG icon rendering for Linux .desktop entries'
   'libcec: TV remote control via HDMI-CEC (cec-client)'
-  'antimicrox: custom gamepad profiles for external apps and PWAs'
+  'libxtst: built-in gamepad mouse & keyboard emulation on X11'
   'xdotool: Virtual Keyboard text injection into browsers on X11'
   'wtype: Virtual Keyboard text injection into browsers on Wayland (Sway/Hyprland)'
   'ydotool: Virtual Keyboard text injection on Wayland GNOME/KDE'
@@ -61,9 +61,9 @@ package() {
       "${pkgdir}/usr/share/playontv/launcher_config.json"
   fi
 
-  if [ -f ANTIMICROX_CHEATSHEET.md ]; then
-    install -Dm644 ANTIMICROX_CHEATSHEET.md \
-      "${pkgdir}/usr/share/playontv/ANTIMICROX_CHEATSHEET.md"
+  if [ -f GAMEPAD_MOUSE_CHEATSHEET.md ]; then
+    install -Dm644 GAMEPAD_MOUSE_CHEATSHEET.md \
+      "${pkgdir}/usr/share/playontv/GAMEPAD_MOUSE_CHEATSHEET.md"
   fi
 
   if [ -f packaging/linux/icon.png ]; then

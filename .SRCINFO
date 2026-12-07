@@ -1,6 +1,6 @@
 pkgbase = playontv-git
-	pkgdesc = 10-foot TV launcher built in Lazarus/FPC (Qt6) with remote, gamepad, AntiMicroX, and PWA support
-	pkgver = r12.74ea28b
+	pkgdesc = 10-foot TV launcher built in Lazarus/FPC (Qt6) with remote, built-in gamepad mouse, and PWA support
+	pkgver = r0.7.0.r31.3c445f0
 	pkgrel = 1
 	url = https://github.com/nightranger73/PlayOnTV
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = playontv-git
 	optdepends = curl: HTTPS PWA icon fetching (falls back to wget if absent)
 	optdepends = librsvg: SVG icon rendering for Linux .desktop entries
 	optdepends = libcec: TV remote control via HDMI-CEC (cec-client)
-	optdepends = antimicrox: custom gamepad profiles for external apps and PWAs
+	optdepends = libxtst: built-in gamepad mouse & keyboard emulation on X11
 	optdepends = xdotool: Virtual Keyboard text injection into browsers on X11
 	optdepends = wtype: Virtual Keyboard text injection into browsers on Wayland (Sway/Hyprland)
 	optdepends = ydotool: Virtual Keyboard text injection on Wayland GNOME/KDE
