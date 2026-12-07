@@ -2,7 +2,7 @@
 # Maintainer: j4y <j4y_w4lk3r@pobox.com>
 
 pkgname='scrollback-bin'
-pkgver=0.7.4
+pkgver=0.7.6
 pkgrel=1
 pkgdesc='Search, read and resume your coding-agent chats (Claude Code, Codex, Cursor) from all your machines.'
 url='https://github.com/j4y-w4lk3r/scrollback'
@@ -12,10 +12,10 @@ provides=('scrollback')
 conflicts=('scrollback' 'scrollback-git')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/j4y-w4lk3r/scrollback/releases/download/v${pkgver}/scrollback_${pkgver}_Linux_arm64.tar.gz")
-sha256sums_aarch64=('2d1b46e37f973215472eeb9b0c1a62b3e38a7a443aee66c7f9bc4bac3ac777dc')
+sha256sums_aarch64=('42ac037ed09d300c07244c96f9350d41b24af2a346ff3bdb3807aef4992ab30b')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/j4y-w4lk3r/scrollback/releases/download/v${pkgver}/scrollback_${pkgver}_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('c83fdf42d401c3b7ed5a44854d5ce4e32c9dcf6ebc5d234041995072600085e6')
+sha256sums_x86_64=('df859874b7ae48046b1835412e1b3e23ec97b8b7a219158be4ad95803c74bef4')
 
 package() {
   install -Dm755 "./scrollback" "${pkgdir}/usr/bin/scrollback"
