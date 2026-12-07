@@ -3,7 +3,7 @@
 
 _pkgname=AMDuProf_Linux_x64
 pkgname=amduprof
-pkgver=5.0.1479
+pkgver=6.0.1520
 pkgrel=1
 pkgdesc="AMD uProf performance analysis tool."
 arch=('x86_64')
@@ -14,13 +14,11 @@ source=(
 	"modulefile"
 )
 options=('staticlibs' '!strip' 'libtool')
-optdepends=('env-modules')
+optdepends=('environment-modules')
 depends=(dkms)
 install=amduprof.install
-md5sums=(
-	"90cb6ea91e65df34c4cf3913c1b301a3"
-	"SKIP"
-)
+md5sums=('d917c4397acca44ea328b48ba57d79af'
+         'c050a8f94ff7923d447e3f82cbabd313')
 
 amduprof_prefix=/opt/${pkgname}
 
