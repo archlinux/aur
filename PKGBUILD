@@ -1,6 +1,6 @@
 # Maintainer: Kristofer Lund <kristoferlund@users.noreply.github.com>
 pkgname=ostt
-pkgver=0.0.37
+pkgver=0.0.38
 pkgrel=1
 pkgdesc="Open Speech-to-Text: Terminal application for recording and transcribing audio"
 arch=('x86_64' 'aarch64')
@@ -9,16 +9,16 @@ license=('MIT')
 depends=(
     'alsa-lib'      # Audio capture (Linux)
     'openssl'       # TLS for API calls
-    'ffmpeg'        # Audio format conversion
 )
 optdepends=(
     'wl-clipboard: Clipboard support on Wayland'
     'xclip: Clipboard support on X11'
+    'ffmpeg: Audio formats OSTT does not read or write itself, such as AMR, WMA and MP3 recordings'
 )
 makedepends=('cargo' 'rust' 'git' 'pkgconf' 'cmake')
 options=('!lto' '!debug')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/kristoferlund/ostt/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('a67036b4b51898d85415fa355ecc3b5401c0e242c608fb120f8afd29072f4920')
+sha256sums=('7ee6d4412993844cd0cf6cf7cd3ed7414e442bcace71d602c83cbb4c97839aaf')
 
 prepare() {
     cd "ostt-${pkgver}"
