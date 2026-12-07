@@ -3,8 +3,8 @@ pkgname=lenovo-legion-linux-toolkit-release
 srcname=LenovoLegion
 # Development package of the current state of the repository (the release package is lenovo-legion-linux-toolkit-release
 # in the AUR, built from the tag release/<version>), version by pkgver(): <last release>.r<commits>.g<commit>
-pkgver=2.20.1
-pkgrel=2
+pkgver=2.21.0
+pkgrel=1
 pkgdesc="Lenovo Legion Linux Toolkit - for Lenovo Legion laptops"
 arch=("x86_64")
 url="git+https://github.com/bolekjar/lenovo-legion-linux-toolkit.git#tag=release/${pkgver}"
