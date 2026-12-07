@@ -1,6 +1,6 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=sleek-bin
-pkgver=2.2.0
+pkgver=2.3.0
 _electronversion=45
 pkgrel=1
 pkgdesc="An open-source (FOSS) todo manager based on the todo.txt syntax."
@@ -23,10 +23,10 @@ source=(
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${url}/releases/download/v${pkgver}/${pkgname%-bin}-${pkgver}-linux-arm64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${url}/releases/download/v${pkgver}/${pkgname%-bin}-${pkgver}-linux-amd64.deb")
 sha256sums=('0cbf66efd20da740b34fc36b0154d12185daca9af19d7c4363df6ec926da573c'
-            '4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
-            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
-sha256sums_aarch64=('766dcaeb4acc3f6df135962fb0b7af953621fd9a262be0bbf72ce42f3e6af910')
-sha256sums_x86_64=('c8fc0efc92b98a12e4ef77939a1d2a23d4a2da866e7db8add55472bb2948062e')
+			'4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
+			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+sha256sums_aarch64=('145ca9dd7438d835ba887801d16de21cc5e65a81bcb8ed45b42ef5decc1a7c56')
+sha256sums_x86_64=('351a743e91df9389cc841ad21374a46903586ab3882d939f96b07a67d073a125')
 _get_app_dir() {
 	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
