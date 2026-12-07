@@ -1,6 +1,6 @@
 pkgbase = meitou-launcher-bin
 	pkgdesc = Launcher for open-source reimplementation of the Kenshi engine in C# / .NET 10 using a custom Vulkan renderer. Needs your own copy of Kenshi.
-	pkgver = 1.24.0
+	pkgver = 1.24.1
 	pkgrel = 1
 	url = https://github.com/VlcekM/MeitouClient
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = meitou-launcher-bin
 	depends = hicolor-icon-theme
 	options = strip
 	options = !debug
-	source = MeitouLauncher-linux-x64-1.24.0.AppImage::https://github.com/VlcekM/MeitouClient/releases/download/launcher-v1.24.0/MeitouLauncher-linux-x64.AppImage
+	source = MeitouLauncher-linux-x64-1.24.1.AppImage::https://github.com/VlcekM/MeitouClient/releases/download/launcher-v1.24.1/MeitouLauncher-linux-x64.AppImage
 	source = MeitouLauncher.desktop
-	sha256sums = a66c7a05efe8070778bb06849b99fbc24247dff051f11c64fc8ead9f72b30e89
+	sha256sums = 2af35deada47c74e8ba2b6d6826f5c5c2c5775d784f7c9cc42fa21e6c554f4a6
 	sha256sums = 99e0b84fd188cdc13f620dbc2e7f1aef5100d3d1d54b03f3a43271d073c60135
 
 pkgname = meitou-launcher-bin
