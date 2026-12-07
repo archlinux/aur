@@ -3,7 +3,7 @@
 pkgname=ada-web-server
 epoch=1
 pkgver=25.2.0
-pkgrel=2
+pkgrel=3
 pkgdesc='A complete embeddable web application framework for Ada.'
 
 arch=(x86_64 aarch64)
@@ -14,7 +14,8 @@ options=(!lto)
 depends=(gcc-ada
          gnatcoll-core
          openssl
-         python)
+         python
+         zlib)
 
 makedepends=(gprbuild
              texlive-meta
