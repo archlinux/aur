@@ -1,7 +1,7 @@
 # Maintainer: Scott Jones <scottajones@gmail.com>
 
 pkgname=omarchy-webapp-theme
-pkgver=0.3.9
+pkgver=0.3.10
 pkgrel=1
 pkgdesc="Make Slack, Discord, GitHub, Linear, Outlook, WhatsApp, Notion and HEY follow your Omarchy theme"
 arch=('any')
@@ -24,9 +24,9 @@ conflicts=('omarchy-slack-theme')
 provides=('omarchy-slack-theme')
 install="$pkgname.install"
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-# Pinned to the published v0.3.9 tag tarball. Regenerate with `updpkgsums` on
+# Pinned to the published v0.3.10 tag tarball. Regenerate with `updpkgsums` on
 # every version bump — a stale sum fails the build for everyone.
-sha256sums=('d60d3357bf8d945b1e7a571a7ec9f969412a4591ea60610a89766b59af62f148')
+sha256sums=('79f95b5185d866f7bd5bdbd0aaa47ed37bcce1cb6f9926915b1d0b3ca4546e1d')
 
 package() {
   cd "$srcdir/$pkgname-$pkgver"
@@ -40,10 +40,32 @@ package() {
   # itself, so installed at this path it only does the per-user wiring.
   install -Dm755 install.sh "$pkgdir/usr/bin/omarchy-webapp-theme-setup"
 
-  # The unpacked extension. Users get it via --load-extension, pointed here by
-  # omarchy-webapp-theme-setup.
+  # The unpacked extension. Chromium, Brave, Edge and Helium load it via
+  # --load-extension, wired by omarchy-webapp-theme-setup.
   install -dm755 "$pkgdir/usr/share/$pkgname/extension"
   install -Dm644 -t "$pkgdir/usr/share/$pkgname/extension" extension/*
+
+  # Signed CRX + external-extension descriptor for Google Chrome on Linux.
+  # Branded Google Chrome ignores --load-extension; placing <id>.json under
+  # /usr/share/google-chrome/extensions/ installs and upgrades the CRX
+  # automatically without colliding with Omarchy's managed policy files.
+  local crx_ver ext_id
+  crx_ver=$(bsdtar -xOf crx/omarchy-webapp-theme.crx manifest.json |
+    sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)
+  if [[ $crx_ver != "$pkgver" ]]; then
+    echo "Error: crx/omarchy-webapp-theme.crx is version '$crx_ver', expected '$pkgver'." >&2
+    echo "Run ./scripts/pack-crx.sh <key.pem> before tagging the release." >&2
+    return 1
+  fi
+  ext_id=$(grep -o 'chrome-extension://[a-p]*' \
+    native-host/com.omarchy.webapp_theme.json.template | head -1 | sed 's|chrome-extension://||')
+  install -Dm644 crx/omarchy-webapp-theme.crx \
+    "$pkgdir/usr/share/$pkgname/crx/omarchy-webapp-theme.crx"
+  install -dm755 "$pkgdir/usr/share/google-chrome/extensions"
+  printf '{\n  "external_crx": "/usr/share/%s/crx/omarchy-webapp-theme.crx",\n  "external_version": "%s"\n}\n' \
+    "$pkgname" "$pkgver" \
+    >"$pkgdir/usr/share/google-chrome/extensions/$ext_id.json"
+  chmod 644 "$pkgdir/usr/share/google-chrome/extensions/$ext_id.json"
 
   # The omarchy theme-set hook. Can't be installed into ~ from a package, so
   # omarchy-webapp-theme-setup links it into the user's hooks dir.

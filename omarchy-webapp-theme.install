@@ -1,16 +1,17 @@
 post_install() {
   cat <<'EOF'
 
-  The native-messaging host is registered system-wide, but the per-user bits
-  (the omarchy theme-set hook and the browser --load-extension flag) can't be
-  installed from a package. Finish setup as your normal user:
+  The native-messaging host and Google Chrome external extension are registered
+  system-wide, but the per-user bits (the omarchy theme-set hook, plus
+  --load-extension for Chromium/Brave/Edge/Helium) can't be installed from a
+  package. Finish setup as your normal user:
 
       omarchy-webapp-theme-setup
 
   (Upgrading from omarchy-slack-theme? The setup also cleans up that old
   wiring.) Then fully quit your browser -- closing the window isn't enough:
 
-      pkill brave    # or chromium / google-chrome-stable
+      pkill chrome   # or brave / chromium
 
   Open app.slack.com, web.whatsapp.com, github.com, linear.app, discord.com,
   outlook.office.com, app.notion.com or app.hey.com and switch omarchy themes;
