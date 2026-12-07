@@ -1,16 +1,16 @@
 pkgbase = kapi-bin
 	pkgdesc = A Go-based interactive TUI CLI for project scaffolding
-	pkgver = 1.4.1_beta.1
+	pkgver = 1.4.2_beta.1
 	pkgrel = 1
 	url = https://github.com/slouowzee/kapi
 	license = MIT
 	conflicts = KAPI
 	provides = KAPI
 	arch = aarch64
-	source_aarch64 = kapi-bin_1.4.1_beta.1_aarch64.tar.gz::https://github.com/slouowzee/KAPI/releases/download/v1.4.1-beta.1/KAPI_linux_arm64.tar.gz
-	sha256sums_aarch64 = e4341c4989765f34a3d2115ce0ab7abae8496f0eb3c0b0873f688620061f8067
+	source_aarch64 = kapi-bin_1.4.2_beta.1_aarch64.tar.gz::https://github.com/slouowzee/KAPI/releases/download/v1.4.2-beta.1/KAPI_linux_arm64.tar.gz
+	sha256sums_aarch64 = 0b10d8c8e9df8edf5ac463129619951669c04a6324f1ce53bb52933d6b59e76d
 	arch = x86_64
-	source_x86_64 = kapi-bin_1.4.1_beta.1_x86_64.tar.gz::https://github.com/slouowzee/KAPI/releases/download/v1.4.1-beta.1/KAPI_linux_amd64.tar.gz
-	sha256sums_x86_64 = 8161b4b70ec5d14c735cb595b4fd075b68608ad85e3818b75ca4cb505c4ec3b3
+	source_x86_64 = kapi-bin_1.4.2_beta.1_x86_64.tar.gz::https://github.com/slouowzee/KAPI/releases/download/v1.4.2-beta.1/KAPI_linux_amd64.tar.gz
+	sha256sums_x86_64 = 710124d56afbbe915e7cd76741da988fe1cea6dd764b8f3ebcf73b15932ec056
 	
 pkgname = kapi-bin
