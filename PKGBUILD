@@ -3,15 +3,15 @@
 pkgname=gnatformat
 pkgdesc='An opinionated code formatter for the Ada language.'
 pkgver=27.0w
-pkgrel=1
+pkgrel=2
 epoch=1
 
 url='https://github.com/AdaCore/gnatformat'
 
 arch=(i686 x86_64 aarch64)
-license=(Apache-2.0)
+license=('Apache-2.0 WITH LLVM-exception')
 
-depends=(libadalang)
+depends=(libadalang vss-extra)   # 'vss-extra' provides 'vss_os'.
 makedepends=(gprbuild)
 
 source=(https://github.com/charlie5/archlinux-gnatstudio-support/raw/refs/heads/main/gnatstudio-sources-2026/gnatformat-src.tar.gz)
