@@ -1,16 +1,17 @@
 # Maintainer: Kristofer Lund <kristoferlund@users.noreply.github.com>
 pkgname=ostt-bin
-pkgver=0.0.37
+pkgver=0.0.38
 pkgrel=1
 pkgdesc="Open Speech-to-Text: terminal app for recording and transcribing audio (prebuilt CPU binary)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/kristoferlund/ostt"
 license=('MIT')
-depends=('glibc' 'gcc-libs' 'openssl' 'alsa-lib' 'ffmpeg')
+depends=('glibc' 'gcc-libs' 'openssl' 'alsa-lib')
 optdepends=(
     'wl-clipboard: clipboard support on Wayland'
     'xclip: clipboard support on X11'
     'mpv: better audio playback for `ostt replay`'
+    'ffmpeg: audio formats OSTT does not read or write itself, such as AMR, WMA and MP3 recordings'
 )
 provides=("ostt=${pkgver}")
 conflicts=('ostt')
@@ -18,11 +19,11 @@ options=('!debug')
 source=('ostt.bash' '_ostt' 'ostt.fish')
 source_x86_64=("ostt-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/ostt-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("ostt-${pkgver}-aarch64.tar.gz::${url}/releases/download/v${pkgver}/ostt-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums=('8ef4733fbdeff4dfbcb176ee5b2975beb054916447e598b2d19ae2e04f37cc14'
-            'c7c9c737c3b74b260b7e90b83a2bba0c4439fb2b8220069dcd23513bb06eab95'
-            '43c18893d7913b08c78eda92aeff17835426e39bcc6f908d8def49991ca1b606')
-sha256sums_x86_64=('479207a59aa77e79b5673137087010df19cdb5a9b1318d9923bebbe641e6b852')
-sha256sums_aarch64=('e64deded293f45bbd7ca48b1e0bc2dc94223c3e4d3fadcf783a07bab96767a79')
+sha256sums=('0c9c236bfb238cda3883a6a3dd1e9b6cec8886856507348542ca79e22bf7a79a'
+            'ed014d8a47ffb207bea22f9d17c60871ecdd33a74618d76a003d2c33d6bcb221'
+            '1adb9bec10040e406cc877c0a8910af7aceabb193079c089c6a632d55d59d905')
+sha256sums_x86_64=('0e72cf84a330802d9b2e2f661239e70290f38e9dc5c2640f3db74d4f08e41007')
+sha256sums_aarch64=('6f7e52106a70d03ec703f0a76282a9c9b98b888528fa6cd67eae935175f16360')
 
 package() {
     local triple
