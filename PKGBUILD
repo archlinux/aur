@@ -9,7 +9,8 @@ pkgdesc="Draco is a library for compressing and decompressing 3D geometric meshe
 arch=('x86_64')
 url="https://google.github.io/draco/"
 license=('Apache-2.0')
-conflicts=('draco-git')
+provides=("${_name}-3d")
+conflicts=('draco-git' "${_name}-3d")
 makedepends=('cmake' 'git')
 depends=('glibc' 'libstdc++' 'libgcc')
 

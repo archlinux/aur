@@ -10,7 +10,9 @@ pkgbase = draco-3d-git
 	depends = glibc
 	depends = libstdc++
 	depends = libgcc
+	provides = draco-3d
 	conflicts = draco-git
+	conflicts = draco-3d
 	source = git+https://github.com/google/draco.git#branch=main
 	sha256sums = SKIP
 
