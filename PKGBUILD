@@ -3,8 +3,8 @@
 # Maintainer: shenmo <shenmo@spark-app.store>
 
 pkgname=amber-package-manager
-pkgver=2.0.7
-_pkgdlver=v2.0.7
+pkgver=2.0.9
+_pkgdlver=v2.0.9
 pkgrel=1
 pkgdesc='bwrap wrapper for install and running debs inside a Amber-PM container'
 arch=('x86_64' 'aarch64')
@@ -40,7 +40,7 @@ options=(!strip !debug)
 
 
 source=("$pkgname-$pkgver-$pkgrel.tar.gz::https://cdn09022024.gitlink.org.cn/api/v1/repos/shenmo7192/amber-pm/archive/${_pkgdlver}.tar.gz")
-sha256sums=('71725f8bcae783dbac069c89c907a833022313c5432fb532ec18549b90309a50')
+sha256sums=('09a63c43d8c2b6450d114bab77a4e2bc630515608f7161debcc489179ee708f0')
 
 build() {
     cd "$srcdir/amber-pm" || return 1
