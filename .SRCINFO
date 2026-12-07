@@ -1,7 +1,7 @@
 pkgbase = alto
 	pkgdesc = GUI file synchronization client that can sync with any cloud provider (uses system-wide Electron and rclone)
 	pkgver = 0.13.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/hwittenborn/alto
 	arch = x86_64
 	license = GPL-3.0-or-later

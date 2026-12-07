@@ -5,7 +5,7 @@ export _electron=electron41
 
 pkgname=alto
 pkgver=0.13.0
-pkgrel=2
+pkgrel=3
 pkgdesc="GUI file synchronization client that can sync with any cloud provider (uses system-wide Electron and rclone)"
 arch=('x86_64')
 url="https://github.com/hwittenborn/${pkgname}"
@@ -149,7 +149,7 @@ prepare() {
 build() {
   cd "$pkgname-$pkgver"
 
-  npm install
+  npm ci --cache "$srcdir/npm-cache"
   npm install --save-dev --no-audit --no-fund @electron-forge/plugin-local-electron
 }
 
