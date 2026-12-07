@@ -1,13 +1,13 @@
 pkgbase = qovery-cli
 	pkgdesc = Qovery Command Line Interface
-	pkgver = 1.189.3
+	pkgver = 1.189.4
 	pkgrel = 1
 	url = https://github.com/Qovery/qovery-cli
 	arch = x86_64
 	license = GPL
 	makedepends = git
 	makedepends = go
-	source = https://github.com/Qovery/qovery-cli/archive/v1.189.3.tar.gz
-	md5sums = 0ebb9923cf7685356a112f77819b9a91
+	source = https://github.com/Qovery/qovery-cli/archive/v1.189.4.tar.gz
+	md5sums = a1e57943e70913fef56db9ec154762a9
 
 pkgname = qovery-cli
