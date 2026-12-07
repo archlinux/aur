@@ -1,0 +1,9 @@
+["g3mtool"]
+source = "github"
+github = "y114git/G3MTool"
+use_max_release = true
+use_release_name = true
+include_regex = '^\d+\.\d+\.\d+/\d+\.\d+\.\d+$'
+from_pattern = '^(\d+\.\d+\.\d+)/\d+\.\d+\.\d+$'
+to_pattern = '\1'
+
