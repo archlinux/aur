@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=autoshade-bin
-pkgver=1.19.0
+pkgver=1.19.1
 pkgrel=1
 pkgdesc="AI-assisted RAW photo developer"
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.zip::${_dl}/AutoShade-${pkgver}-linux-x64.zip")
-sha256sums_x86_64=('62d32515d3a41c3348498f64dee15aa1c766c1de490a655441ab5b04542f0657')
+sha256sums_x86_64=('2aa7e18218b0704c5a73fa7dabe2e8cfc0a8955c936226f35a5e313bc399b1e7')
 
 package() {
   install -Dm755 "AutoShade-${pkgver}-linux-x64/autoshade" "${pkgdir}/usr/bin/autoshade"
