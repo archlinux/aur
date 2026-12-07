@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: 0BSD
 
 pkgname=quosparr-git
-pkgver=1.13.1.r0.g4891f73
+pkgver=1.13.5.r0.g5efa8d6
 pkgrel=1
 pkgdesc='Native desktop tray monitor for AI quotas, session usage and costs'
 arch=('x86_64' 'aarch64')
