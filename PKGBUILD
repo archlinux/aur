@@ -3,7 +3,7 @@
 pkgname=aunit
 epoch=1
 pkgver=25.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Ada unit testing framework.'
 
 arch=(x86_64 aarch64)
@@ -50,6 +50,11 @@ package()
    cd $srcdir/$_pkg_src_dir
 
    make INSTALL=$pkgdir/usr install
+
+   # Keep only the PDF from the LaTeX build directory, which 'make install' copies whole. Its other files (.aux, .fls,
+   # .log, ...) are build leftovers, and some record the build directory.
+   #
+   find "$pkgdir/usr/share/doc/aunit/pdf" -mindepth 1 ! -name '*.pdf' -delete
 
    # Install the license.
    #
