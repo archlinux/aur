@@ -6,23 +6,26 @@
 # compares. They hold while the libraries Arch had at the release keep
 # their sonames (libpoppler-glib.so.8, libarchive.so.13, libheif.so.1,
 # GStreamer 1.0, libdjvulibre.so.21), as any of the AUR's: one that moves
-# asks for a release. makepkg downloads every package of the base. The
-# packages merged into skwir-documents, which ../PKGBUILD makes again,
-# empty, to be updated, have no -bin twin: skwir-bin was one package
-# until the split, and its update takes their files along.
+# asks for a release. makepkg downloads every package of the base. Of the
+# packages merged into another or renamed, which ../PKGBUILD makes again,
+# empty, to be updated, those skwir-bin had a -bin twin of
+# (tools/package/packages' `merged`, `bin`: skwir-minimal-bin, which
+# skwir-base-bin is since 0.9.2) are made again too, the release's empty
+# one unpacked; the others it never had, one package until the split,
+# whose update took their files along.
 # `just aur-prepare <tag>` fills their checksums, the release's own;
 # `just aur-publish <tag>` pushes it (docs/RELEASING.md).
 # Maintainer: venator <venator at tutamail dot com>
 
 pkgbase=skwir-bin
 pkgname=(
-  skwir-minimal-bin skwir-documents-bin skwir-media-bin
+  skwir-base-bin skwir-documents-bin skwir-media-bin
   skwir-maps-models-bin skwir-remote-bin skwir-tools-bin
   skwir-print-bin skwir-heif-bin skwir-tree-sitter-bin
   skwir-wasm-bin skwir-poppler-bin skwir-mupdf-bin skwir-bin
-  skwir-full-bin
+  skwir-full-bin skwir-minimal-bin
 )
-pkgver=0.9.1
+pkgver=0.9.2
 pkgrel=1
 pkgdesc='An augmented file manager, for humans and agents (the release build)'
 arch=('x86_64')
@@ -43,7 +46,7 @@ for _package in "${pkgname[@]%-bin}"; do
 done
 unset _package
 # Filled by aur-prepare with the release's.
-sha256sums=('1875e1dee8ee8c4384c0fb0b5e58842347a776c9de269037178ed38698b5aebd' '7243ce2e7cd6707695abf8196e46da943ed0d6ee7f556daecd61b6249db900b3' 'd3ae7c8c063cdb511ae855634e0e40b90da1049e4af49d88915331baad836fbe' '19808c5d0d08c51abc85845a9f6de4c3edfd93046c4f970eeb74962986c26de1' 'c55faec7fa2070b6c7f06487d66538b0bd30d6c218c824bad398700174933b7d' '9339d40f9045f1996b3aeab4fd321b82b2830265194580033b16831b5c0477d2' '8617707479fa68f44c011db16870cd333493a943b8dce083850e0eb8ab242d44' '9fae9ee09e53ce95351f7b617686817b299ffb671a819de5d2eda79582b8ecd0' 'bf62a413eb431898205cf30c0370eb9ea2b816d71a5f468359020723f021cfba' '908ba0b5273c8fd439ac46320f354916466e83a84963d32226fc2d406c794354' '801fadef3fe846ad5fc24e73410a901c19f94a5b0b0f783b80136465ef49f818' '9ea3059c36e6f19802252bea943d3a4f810c87ddc871fe59dec091732d3ee139' '03b30b4be72b9332e7fac3b4d668873c2bd796674b9e32cbdd749ddcce83afb5' '79d980087b640bf98296124b2542fe799d6f3b183b9e19d1a1c6439d6191f87f')
+sha256sums=('71dbb39b7803797c0d79eb73d711cc02c036fad71b2217a2618cb366cc491bc5' 'f14202a2a03a055ad67295a26366cb0529f149b5146c3091dfa527c93221f703' '5a510b5e9b50c0ad6b414a59323ddb334a797712d542c2b24568e830956d7d1a' '198de068ec270102b76afc4ab0a756a1ac207e35431635b274c2fa28d3ce09f6' '9b3800f1230e05ffad1619d793cee5ef07258f65240db8b74a766f9421c448cf' 'a7f79e61e350fcfa7cee60f407321d5a66308f4e17eb8da0613d3c72daf22d56' '4800e5168efdf4d8b3cdccc3c8b13a8844a50d19e727ff83e09061720904c487' 'b62dd1749ba1034953a850e77adf7076b292031739319f4b9cc94387a73b8802' '05d5d1d74280cdbb8c2346dc495de91a4fa2594a882633c6f69f88c8e67a2827' 'b54c15131144099fea86f5ea3c4e558bee117504ac9a4274f6ea3b18d2a662eb' '7de6ad7c09111da8558f0e3c02bbf2b272e43bbb61f928533ee293597d73f1d0' '3149f54b2ad2adecf812b5a1d5febd453e2f79ccb76a52f3c5d7af67731abc88' '73f4186d5c6a24b61f95c9d4f7edb25da70de6f45337b1d66f4872fd6add5171' '53c15e2ffe6eeeb021d1c97cfa1ef6a812e70b21571dd0b675a486f7c0a4d0b9' 'a7701e94ef74cde02a99e25c38cfd7f6df3287b24e0e458bdf09bba7b008d659')
 
 # The files of the release's package `$1`, without pacman's own records.
 _unpack() {
@@ -51,9 +54,13 @@ _unpack() {
     --exclude .PKGINFO --exclude .BUILDINFO --exclude .MTREE --exclude .INSTALL
 }
 
-package_skwir-minimal-bin() {
-  provides=("skwir-minimal=$pkgver")
-  conflicts=('skwir-minimal')
+package_skwir-base-bin() {
+  provides=("skwir-base=$pkgver")
+  # skwir-minimal-bin up to 0.9.1, which provides skwir-minimal at its
+  # version, renamed: the one made below holds nothing, and is not
+  # replaced (a repository of these holds it too).
+  conflicts=('skwir-base' 'skwir-minimal<0.9.2')
+  replaces=('skwir-minimal-bin<0.9.2')
   pkgdesc='An augmented file manager, for humans and agents: the program alone'
   # What its programs link, and what skwir opens at run time (the Vulkan
   # loader and a driver for it, fontconfig).
@@ -71,14 +78,14 @@ package_skwir-minimal-bin() {
     "inter-font: skwir's own interface font, when chosen"
     "ttf-jetbrains-mono: skwir's own code font, when chosen"
   )
-  _unpack skwir-minimal
+  _unpack skwir-base
 }
 
 package_skwir-documents-bin() {
   provides=("skwir-documents=$pkgver")
   conflicts=('skwir-documents' 'skwir-mermaid<0.7.3' 'skwir-math<0.7.3')
   pkgdesc="skwir's documents and reading: PDFs through PDFium, DjVu, Mermaid diagrams and formulas"
-  depends=("skwir-minimal-bin=$pkgver" "skwir-print-bin=$pkgver" 'libgcc' 'glibc' 'djvulibre')
+  depends=("skwir-base-bin=$pkgver" "skwir-print-bin=$pkgver" 'libgcc' 'glibc' 'djvulibre')
   optdepends=(
     'libreoffice-fresh: office documents shown as pages'
     'pandoc-cli: text documents read by Pandoc'
@@ -99,7 +106,7 @@ package_skwir-media-bin() {
   # most files. The bad and ugly sets, for the rest, are skwir-full's:
   # the player says when a file needs them (ADR-041 amended).
   depends=(
-    "skwir-minimal-bin=$pkgver" 'libgcc' 'glibc' 'gstreamer'
+    "skwir-base-bin=$pkgver" 'libgcc' 'glibc' 'gstreamer'
     'gst-plugins-base-libs' 'gst-plugins-base' 'gst-plugins-good'
     'gst-libav'
   )
@@ -114,7 +121,7 @@ package_skwir-maps-models-bin() {
   provides=("skwir-maps-models=$pkgver")
   conflicts=('skwir-maps-models')
   pkgdesc="skwir's 3D models, drawings and G-code drawn in its previews"
-  depends=("skwir-minimal-bin=$pkgver" 'libgcc' 'glibc')
+  depends=("skwir-base-bin=$pkgver" 'libgcc' 'glibc')
   optdepends=('perl-image-exiftool: writing and removing pictures locations')
   # The STEP reader the model helper is built with (ogeom) is under the
   # LGPL 2.1.
@@ -128,7 +135,7 @@ package_skwir-remote-bin() {
   pkgdesc="skwir's remote folders, through sshfs and GVfs, and the phones KDE holds"
   # What remote folders mount through (ADR-077): sshfs for sftp://, GVfs
   # for SMB and the other addresses, and the FUSE the phone helper needs.
-  depends=("skwir-minimal-bin=$pkgver" 'libgcc' 'glibc' 'fuse3' 'sshfs' 'gvfs' 'gvfs-smb')
+  depends=("skwir-base-bin=$pkgver" 'libgcc' 'glibc' 'fuse3' 'sshfs' 'gvfs' 'gvfs-smb')
   optdepends=(
     'rclone: opening rclone remotes, s3:// and servers that ask a password'
     'gvfs-mtp: phones over MTP'
@@ -147,7 +154,7 @@ package_skwir-tools-bin() {
   provides=("skwir-tools=$pkgver")
   conflicts=('skwir-tools')
   pkgdesc="skwir's tools: Git's state and histories beside the files"
-  depends=("skwir-minimal-bin=$pkgver" "skwir-print-bin=$pkgver" 'libgcc' 'glibc')
+  depends=("skwir-base-bin=$pkgver" "skwir-print-bin=$pkgver" 'libgcc' 'glibc')
   _unpack skwir-tools
 }
 
@@ -155,7 +162,7 @@ package_skwir-print-bin() {
   provides=("skwir-print=$pkgver")
   conflicts=('skwir-print')
   pkgdesc="skwir's printing, booklets and Smaller copies"
-  depends=("skwir-minimal-bin=$pkgver" 'libgcc' 'glibc')
+  depends=("skwir-base-bin=$pkgver" 'libgcc' 'glibc')
   _unpack skwir-print
 }
 
@@ -163,7 +170,7 @@ package_skwir-heif-bin() {
   provides=("skwir-heif=$pkgver")
   conflicts=('skwir-heif')
   pkgdesc='HEIC and AVIF pictures read by libheif for skwir'
-  depends=("skwir-minimal-bin=$pkgver" 'libgcc' 'glibc' 'libheif')
+  depends=("skwir-base-bin=$pkgver" 'libgcc' 'glibc' 'libheif')
   _unpack skwir-heif
 }
 
@@ -171,7 +178,7 @@ package_skwir-tree-sitter-bin() {
   provides=("skwir-tree-sitter=$pkgver")
   conflicts=('skwir-tree-sitter')
   pkgdesc='Code colored in skwir by the tree-sitter grammars editors installed'
-  depends=("skwir-minimal-bin=$pkgver" 'libgcc' 'glibc')
+  depends=("skwir-base-bin=$pkgver" 'libgcc' 'glibc')
   _unpack skwir-tree-sitter
 }
 
@@ -179,7 +186,7 @@ package_skwir-wasm-bin() {
   provides=("skwir-wasm=$pkgver")
   conflicts=('skwir-wasm')
   pkgdesc="skwir's plugins from outside that run as WebAssembly modules"
-  depends=("skwir-minimal-bin=$pkgver" 'libgcc' 'glibc')
+  depends=("skwir-base-bin=$pkgver" 'libgcc' 'glibc')
   _unpack skwir-wasm
 }
 
@@ -187,7 +194,7 @@ package_skwir-poppler-bin() {
   provides=("skwir-poppler=$pkgver")
   conflicts=('skwir-poppler')
   pkgdesc="skwir's PDF reader through Poppler"
-  depends=("skwir-minimal-bin=$pkgver" 'libgcc' 'glibc' 'poppler-glib' 'cairo' 'glib2')
+  depends=("skwir-base-bin=$pkgver" 'libgcc' 'glibc' 'poppler-glib' 'cairo' 'glib2')
   # skwir's code, linking Poppler (GPL v2 or v3, ADR-042).
   license=('GPL-3.0-only')
   _unpack skwir-poppler
@@ -197,7 +204,7 @@ package_skwir-mupdf-bin() {
   provides=("skwir-mupdf=$pkgver")
   conflicts=('skwir-mupdf')
   pkgdesc="skwir's MuPDF engine: PDFs, and books laid out into pages"
-  depends=("skwir-minimal-bin=$pkgver" 'libgcc' 'glibc')
+  depends=("skwir-base-bin=$pkgver" 'libgcc' 'glibc')
   # skwir's code, linking MuPDF (ADR-014).
   license=('AGPL-3.0-or-later')
   _unpack skwir-mupdf
@@ -209,7 +216,7 @@ package_skwir-bin() {
   # Every feature that shows with nothing added (ADR-041 amended): a
   # package holding only its licence, depending on its tier's packages.
   depends=(
-    "skwir-minimal-bin=$pkgver" "skwir-documents-bin=$pkgver"
+    "skwir-base-bin=$pkgver" "skwir-documents-bin=$pkgver"
     "skwir-media-bin=$pkgver" "skwir-maps-models-bin=$pkgver"
     "skwir-remote-bin=$pkgver" "skwir-tools-bin=$pkgver"
     "skwir-print-bin=$pkgver" "skwir-heif-bin=$pkgver"
@@ -232,4 +239,24 @@ package_skwir-full-bin() {
   )
   optdepends=('skwird: name searches answered from an index kept current')
   _unpack skwir-full
+}
+
+# skwir-base-bin's name up to 0.9.1, the release's empty skwir-minimal:
+# an AUR helper updates it to this and brings skwir-base-bin in the same
+# transaction, which takes its files; it asks skwir-base-bin from below
+# alone, as ../PKGBUILD's does. It may install skwir-base-bin as a
+# dependency of it: marked as installed explicitly (`pacman -D
+# --asexplicit skwir-base-bin`), it stays when this is removed with what
+# it needed (`pacman -Rs`), and a sweep of orphans leaves it. Its pkgdesc
+# says so, and so does pacman as it is installed or updated from the
+# package that held the program: by an install file of its own
+# (skwir-minimal-bin.install, beside this PKGBUILD, which aur.py
+# publishes with it), as _unpack leaves out the release package's.
+package_skwir-minimal-bin() {
+  provides=("skwir-minimal=$pkgver")
+  conflicts=('skwir-minimal')
+  pkgdesc='A transitional package: skwir-minimal is skwir-base now; before removing it, keep skwir-base-bin: sudo pacman -D --asexplicit skwir-base-bin'
+  depends=("skwir-base-bin>=$pkgver")
+  install=skwir-minimal-bin.install
+  _unpack skwir-minimal
 }
