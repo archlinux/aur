@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 pkgname=gw
-pkgver=1.2.6
+pkgver=2.0.0
 pkgrel=1
 pkgdesc="Genome browser and variant annotation"
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('gcc-libs' 'freetype2' 'fontconfig' 'glfw' 'htslib')
 makedepends=('make')
 source=("$url/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('4ab7afc7c8785f956e9ee32c984a5f69c4671d3025d53493a5cd9e295701dad0')
+sha256sums=('4f7d2e298d5da168a05f3d9a1c14437f0ac886df87fde7f7a26ea9cfee1d306a')
 
 prepare(){
   cd $srcdir/$pkgname-$pkgver
