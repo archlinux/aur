@@ -1,6 +1,6 @@
 pkgbase = open4k
 	pkgdesc = Viewer and recorder for HDMI capture cards with GPU upscaling, frame generation and Elgato 4K X/4K S controls
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/emaspa/open4k
 	install = open4k.install
@@ -31,7 +31,7 @@ pkgbase = open4k
 	optdepends = gst-libav: AAC audio for MP4 recordings
 	optdepends = gst-plugin-pipewire: PipeWire audio sources
 	options = !lto
-	source = open4k-0.1.0.tar.gz::https://github.com/emaspa/open4k/archive/refs/tags/v0.1.0.tar.gz
-	sha256sums = 70562df292ac6bd81e60227798c306420d7178c7798c2e7b9f6b6b742ef90483
+	source = open4k-0.2.0.tar.gz::https://github.com/emaspa/open4k/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = 63eacc31e95632159e01a380394e92865d94db8c7fe64956daa04a59eb14eecd
 
 pkgname = open4k

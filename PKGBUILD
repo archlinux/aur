@@ -1,6 +1,6 @@
 # Maintainer: Emanuele Sparvoli <sparvoli@gmail.com>
 pkgname=open4k
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Viewer and recorder for HDMI capture cards with GPU upscaling, frame generation and Elgato 4K X/4K S controls"
 arch=('x86_64')
@@ -19,7 +19,7 @@ optdepends=('gst-plugins-bad-libs: NVENC encoders'
 install=open4k.install
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/emaspa/open4k/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('70562df292ac6bd81e60227798c306420d7178c7798c2e7b9f6b6b742ef90483')
+sha256sums=('63eacc31e95632159e01a380394e92865d94db8c7fe64956daa04a59eb14eecd')
 
 prepare() {
   cd "$pkgname-$pkgver"
