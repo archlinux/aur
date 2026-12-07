@@ -1,0 +1,21 @@
+--  Library project for the Arch Linux 'ini_file_manager' package.
+--
+--  Upstream's 'ini_files.gpr' only builds the test programs, so this project replaces it to build the 'Config'
+--  package as a shared library.
+--
+library project Ini_Files is
+
+   for Languages       use ("Ada");
+   for Source_Dirs     use (".");
+   for Source_Files    use ("config.ads", "config.adb");
+   for Object_Dir      use "obj";
+   for Library_Dir     use "lib";
+   for Library_Name    use "ini_files";
+   for Library_Kind    use "relocatable";
+   for Library_Version use "libini_files.so." & external ("INI_FILES_VERSION", "0");
+
+   package Compiler is
+      for Default_Switches ("Ada") use ("-O2");
+   end Compiler;
+
+end Ini_Files;
