@@ -1,0 +1,19 @@
+pkgbase = astartectl-bin
+	pkgdesc = Command-line client for the Astarte IoT platform
+	pkgver = 26.5.0
+	pkgrel = 1
+	url = https://github.com/astarte-platform/astartectl
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	provides = astartectl
+	conflicts = astartectl
+	options = !debug
+	source = astartectl-bin-26.5.0-LICENSE::https://raw.githubusercontent.com/astarte-platform/astartectl/v26.5.0/LICENSE
+	sha256sums = cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+	source_x86_64 = astartectl-bin-26.5.0-x86_64.tar.gz::https://github.com/astarte-platform/astartectl/releases/download/v26.5.0/astartectl_26.5.0_linux_x86_64.tar.gz
+	sha256sums_x86_64 = a4c6739a8f88060f5d17fc96bfc369b813c082594741df51f4dd0c4facb78c0d
+	source_aarch64 = astartectl-bin-26.5.0-aarch64.tar.gz::https://github.com/astarte-platform/astartectl/releases/download/v26.5.0/astartectl_26.5.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 0d7353254d1420e5eb316b064ab1e7bca40f815fbd8f327835dfcf6c4a9ab0bc
+
+pkgname = astartectl-bin
