@@ -3,15 +3,15 @@
 pkgname=lal-refactor
 pkgdesc='A collection of source code refactoring tools for Ada.'
 pkgver=27.0w
-pkgrel=1
+pkgrel=2
 epoch=1
 
 url='https://github.com/AdaCore/lal-refactor'
 
 arch=(i686 x86_64 aarch64)
-license=(Apache-2.0)
+license=('Apache-2.0 WITH LLVM-exception')
 
-depends=(gcc-ada adasat libadalang-tools)
+depends=(gcc-ada adasat libadalang-tools vss-extra)   # 'vss-extra' provides 'vss_json' and 'vss_os'.
 makedepends=(gprbuild)
 
 source=(https://github.com/charlie5/archlinux-gnatstudio-support/raw/refs/heads/main/gnatstudio-sources-2026/lal-refactor-src.tar.gz)
