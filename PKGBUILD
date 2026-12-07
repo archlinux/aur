@@ -2,7 +2,7 @@
 
 pkgname=owlbar-bin
 _pkgname=owlbar
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Wayland bar, popouts and on-screen display for mango and niri, drawn in the Apex holo language (prebuilt)'
 arch=(x86_64)
@@ -37,7 +37,7 @@ options=(!debug)
 # copies this file into the AUR clone on each tag, then sets pkgver, pkgrel
 # and b2sums. Edit it here, never on the AUR.
 source=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-linux.tar.gz")
-b2sums=('2e6ed0e389c9a217670387f657dcbe14f21071ae0ec24367069176bd304dd6041a0242082d2f2e3205f4a2d6cf0f20b197c4d7f7a2533c196704bddb8ac300d1')
+b2sums=('45c6a7f4ed03f86e457bf076ea2638148ca8dadc5ffdcab0701ff151fd5ef18c889b2e76bfdf0442bc2a5b71fde6a203c5921255c113a800fbbaa52b11ee05a1')
 
 package() {
   cd "$_pkgname-$pkgver-x86_64-linux"
