@@ -5,7 +5,7 @@
 
 pkgname=web-ext
 # https://github.com/mozilla/web-ext/releases
-pkgver=10.8.0
+pkgver=10.9.0
 pkgrel=1
 pkgdesc='A command line tool to help build, run, and test web extensions'
 arch=(any)
@@ -25,7 +25,7 @@ conflicts=('nodejs-web-ext')
 options=('!strip')
 # tarball on npmjs lacks scripts for building from sources
 source=("https://github.com/mozilla/web-ext/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('1a7040cab3dabebf3581ddea45cbd40454d72cf61231711fcf144145da86b5a3')
+sha256sums=('7a015fecfc8b24f1e3c3378d98b4f29202b614937355a66b65e816dbafbbfae3')
 
 prepare() {
   cd "$srcdir"
