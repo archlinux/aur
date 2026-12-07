@@ -2,7 +2,7 @@
 # Contributor: autinerd <autinerd-arch at kuyateh dot eu>
 
 pkgname=arcticons-icon-theme
-pkgver=15.3.2.1
+pkgver=15.4.7.0
 pkgrel=1
 pkgdesc='A monotone line-based icon pack for android - freedesktop version'
 arch=('any')
@@ -12,7 +12,7 @@ options=(!strip)
 provides=('arcticons-icon-theme')
 conflicts=('arcticons-icon-theme')
 source=("${url}/archive/${pkgver}.tar.gz")
-sha512sums=('3b7fc675984610cd5d9d3cfc9dbc885cb7d076d9cbc05c689c571c23959d4ec642ba6717a8bbbe29476fb757284097cc0950aa25261ac7a6c22dc41051c0d539')
+sha512sums=('d094b5f31338d61f50e5f40ad86a00380f5e7f8993fdcf7480328e15b149584250b47f3a4deef12d862dee43d319090e2f7b822df7a303a19ecb6cbe34ea6da5')
 
 package() {
 	cd "$srcdir/arcticons-linux"
