@@ -1,6 +1,6 @@
 # Maintainer: andeen171 <zeanderpreys@gmail.com>
 pkgname=g15-cli
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc="Keyboard backlight, fan and power control for Dell G15 laptops (AW-ELC 187c:0550)"
 arch=('x86_64')
@@ -13,7 +13,7 @@ optdepends=(
   'polkit: password prompt for the power and fan controls in the bar plugin'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('dc45ca46163a7c67ae69ee74b3287c87fa8efdc4391e0605d4d50f6a5ef2617e')
+sha256sums=('a78a31881020ccfbfcca0ea57c01075777052cbebf155752112d117ca43f43e0')
 
 prepare() {
   cd "$pkgname-$pkgver"
