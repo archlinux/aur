@@ -8,9 +8,14 @@ pkgdesc="Modern, performance focused unix commands"
 arch=('x86_64')
 url="https://github.com/SUPERCILEX/fuc"
 license=('Apache-2.0')
-depends=('gcc-libs')
-makedepends=('cargo')
-checkdepends=('cargo')
+depends=(
+	'glibc'
+	'libgcc'
+)
+makedepends=(
+	'cargo'
+	'rust'
+)
 source=("$pkgname-$pkgver.tar.gz::https://github.com/SUPERCILEX/fuc/archive/refs/tags/${pkgver}.tar.gz")
 sha256sums=('a26265c85d1f13fec555606a8aaa5b978d84e637de2b3cf321dd85c843339f93')
 
