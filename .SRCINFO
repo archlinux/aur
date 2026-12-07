@@ -1,7 +1,7 @@
 pkgbase = runewarp-git
 	pkgdesc = Ingress tunneling platform for exposing local services over outbound QUIC
 	pkgver = 0.3.0.r0.g0000000
-	pkgrel = 1
+	pkgrel = 2
 	url = https://runewarp.com
 	arch = x86_64
 	arch = aarch64

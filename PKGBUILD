@@ -2,7 +2,7 @@
 # Contributor: dtcristo
 pkgname=runewarp-git
 pkgver=0.3.0.r0.g0000000
-pkgrel=1
+pkgrel=2
 pkgdesc='Ingress tunneling platform for exposing local services over outbound QUIC'
 arch=('x86_64' 'aarch64')
 url='https://runewarp.com'
@@ -63,4 +63,6 @@ package() {
   install -Dm644 README.md "${pkgdir}/usr/share/doc/runewarp/README.md"
   install -Dm644 CHANGELOG.md "${pkgdir}/usr/share/doc/runewarp/CHANGELOG.md"
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/runewarp/LICENSE"
+  install -Dm644 packaging/systemd/runewarp-endpoint.service "${pkgdir}/usr/lib/systemd/system/runewarp-endpoint.service"
+  install -Dm644 packaging/systemd/runewarp-relay.service "${pkgdir}/usr/lib/systemd/system/runewarp-relay.service"
 }
