@@ -3,9 +3,9 @@
 
 pkgname=ffmpeg-full
 pkgver=9.1
-pkgrel=1
+pkgrel=2
 _svt_hevc_ver='4181c9ee0611baefb40b4c0ed10023cfd837d522'
-_whispercpp_ver='1.9.5'
+_whispercpp_ver='1.9.6'
 pkgdesc='Complete solution to record, convert and stream audio and video (all possible features including libfdk-aac)'
 arch=('x86_64')
 url='https://ffmpeg.org/'
@@ -152,6 +152,7 @@ makedepends=(
     'lv2'
     'nasm'
     'opencl-headers'
+    'patchutils'
     'spirv-headers'
     'vulkan-headers')
 provides=(
@@ -174,11 +175,14 @@ source=("https://ffmpeg.org/releases/ffmpeg-${pkgver}.tar.xz"{,.asc}
         '050-ffmpeg-fix-cuda-nvcc-with-gcc14.patch'
         '060-ffmpeg-lensfun-fix-pkgconfig.patch'
         '070-ffmpeg-whisper.cpp-fix-pkgconfig.patch'
+        '080-ffmpeg-add-shine4-support-part-001.patch'::'https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/d332cdafecf141e6d9c2de4f18b8b5f3891d81fc'
+        '090-ffmpeg-add-shine4-support-part-002.patch'::'https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/68e479d1dca720ef2b6191c27fd60905186b8324'
+        '100-ffmpeg-add-shine4-support-part-003.patch'::'https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/1a54c7b714e1953902a78b8269259124c1161e1c'
         'LICENSE')
 sha256sums=('1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433'
             'SKIP'
             'SKIP'
-            'ff1a9053feb509ff9d7729703355541ae9690073a6b1c40eb692c962e0dc1720'
+            '7ab15dc88022d2425ad94dcffd8abbf1b6d7018089b4e48d6b40780738e0b445'
             '13132f22a475acd811a5610ffab08d6156d992b40dad0ddcacd8a76a9e8cdd74'
             'a164ebdc4d281352bf7ad1b179aae4aeb33f1191c444bed96cb8ab333c046f81'
             'bb16c7022349600f672f42e60c1133ce9a5956ef25dd81273f9ff1444c0eb7e7'
@@ -186,6 +190,9 @@ sha256sums=('1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433'
             'd8c3e8b8d107eda4ef7c921bc20a9250d8c9aed47e4602c1d57e479bffb25bd2'
             'c39addf190d25d1182c5c5658677f77ee7c1ae542969b2004441c62a425d324b'
             '2c846c629ad129ae8ce50791de4f1d390714db6d6420a35406b83b9b44999d4a'
+            '155aac71af55850ccfe94fc63534de34bf7a148751c11e5da6f30f2946b7bc89'
+            'c320f9ac4b25f52ec43d8ff174f443ac2eec711594b06a6192e35b3ae1225dc5'
+            '3ce0655ffea9c1ba5123bcf6ca49a91561c170eeb4b9809b4f55023c37f631b3'
             '04a7176400907fd7db0d69116b99de49e582a6e176b3bfb36a03e50a4cb26a36')
 validpgpkeys=('FCF986EA15E6E293A5644F10B4322F04D67658D8')
 
@@ -202,6 +209,9 @@ prepare() {
     patch -d "ffmpeg-${pkgver}" -Np1 -i "${srcdir}/050-ffmpeg-fix-cuda-nvcc-with-gcc14.patch"
     patch -d lensfun -Np1 -i "${srcdir}/060-ffmpeg-lensfun-fix-pkgconfig.patch"
     patch -d "whisper.cpp-${_whispercpp_ver}" -Np1 -i "${srcdir}/070-ffmpeg-whisper.cpp-fix-pkgconfig.patch"
+    patch -d "ffmpeg-${pkgver}" -Np1 -i <(filterdiff -x '*/tests/*' "${srcdir}/080-ffmpeg-add-shine4-support-part-001.patch")
+    patch -d "ffmpeg-${pkgver}" -Np1 -i <(filterdiff -i '*/mpegaudio.h' "${srcdir}/090-ffmpeg-add-shine4-support-part-002.patch")
+    patch -d "ffmpeg-${pkgver}" -Np1 -i <(filterdiff -x '*/tests/*' "${srcdir}/100-ffmpeg-add-shine4-support-part-003.patch")
 }
 
 build() {
