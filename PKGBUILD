@@ -3,7 +3,7 @@
 pkgname=gnatcoll-db2ada
 pkgdesc='GNAT Components Collection - Tool to generate Ada code from database schemas.'
 pkgver=27.0w
-pkgrel=1
+pkgrel=2
 epoch=1
 
 _repo_name=gnatcoll-db
@@ -13,8 +13,10 @@ url=https://github.com/AdaCore/gnatcoll-db
 arch=(i686 x86_64)
 license=('GPL-3.0-or-later WITH GCC-exception-3.1')
 
-depends=(gnatcoll-core gnatcoll-sql python)
+depends=(python)   # 'gnatcoll_db2ada' runs python for its '-orm' and '-dot' options.
 makedepends=(gprbuild
+             gnatcoll-core   # Linked statically.
+             gnatcoll-sql
              python-sphinx
              python-sphinx_rtd_theme
              texlive-binextra
