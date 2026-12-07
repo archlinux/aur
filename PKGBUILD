@@ -3,7 +3,7 @@
 _name=seacas
 pkgname=seacas-sycl
 pkgver=2026.08.11
-pkgrel=1
+pkgrel=2
 pkgdesc="Sandia Engineering Analysis Code Access System: Exodus II, IOSS and mesh tools (with SYCL)"
 arch=('x86_64')
 url="https://github.com/sandialabs/$_name"
@@ -21,7 +21,7 @@ depends=('glibc'
          'matio'
          'metis'
          'parmetis'
-         'zoltan'
+         'trilinos-zoltan'
          'fmt'
          'libx11'
          'zlib'
@@ -33,7 +33,7 @@ depends=('glibc'
          'intel-oneapi-compiler-dpcpp-cpp-runtime-libs'
          'intel-oneapi-openmp'
          'faodel'
-         'pamgen'
+         'trilinos-pamgen'
          'robin-map'
          'hopscotch-map'
          'util-linux')
