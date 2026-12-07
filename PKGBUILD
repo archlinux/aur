@@ -2,7 +2,7 @@
 
 pkgname=cosmic-ext-mail
 pkgver=0.2.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Mail client for the COSMIC desktop'
 arch=('x86_64' 'aarch64')
 url='https://github.com/cosmic-ext-orbit/cosmic-ext-mail'
@@ -36,6 +36,14 @@ sha256sums_aarch64=('69808fce029a3751079892fa1c103776d8c29da6395a03e63f5fa039259
 prepare() {
   cd "$pkgname-$pkgver"
   cargo fetch --locked --target "$(rustc --print host-tuple)"
+
+  # Upstream ships an empty MimeType=, so the app is never registered for
+  # `mailto:` and COSMIC Settings only offers other handlers (e.g. Firefox).
+  # Drop this patch once fixed upstream (issue / PR):
+  # https://github.com/cosmic-ext-orbit/cosmic-ext-mail/issues/12
+  # https://github.com/cosmic-ext-orbit/cosmic-ext-mail/pull/13
+  sed -i '/^MimeType=/d' resources/app.desktop
+  printf 'MimeType=x-scheme-handler/mailto;\n' >> resources/app.desktop
 }
 
 build() {
