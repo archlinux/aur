@@ -5,7 +5,7 @@
 # Contributor: Dimitris Kiziridis <ragouel at outlook dot com>
 pkgname=netron-bin
 _pkgname=Netron
-pkgver=9.3.8
+pkgver=9.3.9
 _electronversion=45
 pkgrel=1
 pkgdesc="Visualizer for neural network, deep learning and machine learning models."
@@ -25,9 +25,9 @@ source=(
 )
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-amd64.deb")
 sha256sums=('535cb2c7c8990f967c106e3035e4df8d3e070144af1163b86c8bb58b65fe5e88'
-            '4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
-            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
-sha256sums_x86_64=('ca570e8b503e4dcd166a97b0e7a7e524500d661516aa2c76424f030e52c16564')
+			'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
+			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+sha256sums_x86_64=('0b40dbed8aae69c163df05d6ce62cbeb8334802bda8fffad78f824eacf5448a8')
 _get_app_dir() {
 	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
