@@ -1,6 +1,6 @@
 # Maintainer: J. Rechsteiner <jrechsteiner@bluewin.ch>
 pkgname=bookmark-organisator
-pkgver=1.0.7
+pkgver=1.0.8
 pkgrel=2
 pkgdesc="Ein Tool zum Organisieren von Lesezeichen (Bookmarks)"
 arch=('any')
@@ -13,7 +13,7 @@ conflicts=('bookmark-organisator')
 install=bookmark-organisator.install
 
 source=("${pkgname}::git+https://github.com/wergosam/bookmark-organisator.git#tag=v${pkgver}")
-sha256sums=('6d6a567b85b75f58e2d004651cfe86f21e51018cda8d02961b90621e2efa10ea')
+sha256sums=('61b5356d38c45bc2032ccfed5b5b29f583717b0f3688b4a501ee9c3ba450e71f')
 
 package() {
     cd "${pkgname}"

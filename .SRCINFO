@@ -1,6 +1,6 @@
 pkgbase = bookmark-organisator
 	pkgdesc = Ein Tool zum Organisieren von Lesezeichen (Bookmarks)
-	pkgver = 1.0.7
+	pkgver = 1.0.8
 	pkgrel = 2
 	url = https://github.com/wergosam/bookmark-organisator
 	install = bookmark-organisator.install
@@ -11,7 +11,7 @@ pkgbase = bookmark-organisator
 	depends = python-pyqt6
 	provides = bookmark-organisator
 	conflicts = bookmark-organisator
-	source = bookmark-organisator::git+https://github.com/wergosam/bookmark-organisator.git#tag=v1.0.7
-	sha256sums = 6d6a567b85b75f58e2d004651cfe86f21e51018cda8d02961b90621e2efa10ea
+	source = bookmark-organisator::git+https://github.com/wergosam/bookmark-organisator.git#tag=v1.0.8
+	sha256sums = 61b5356d38c45bc2032ccfed5b5b29f583717b0f3688b4a501ee9c3ba450e71f
 
 pkgname = bookmark-organisator
