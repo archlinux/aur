@@ -1,6 +1,6 @@
 # Maintainer: leychan <leychan@users.noreply.github.com>
 pkgname=agent-loom-bin
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 pkgdesc='Manage rules, Skills, and MCP servers for AI coding agents'
 arch=('x86_64')
@@ -12,7 +12,7 @@ conflicts=('agent-loom')
 options=('!strip' '!debug')
 _archive="agent-loom-${pkgver}-linux-x86_64-arch"
 source=("${url}/releases/download/v${pkgver}/${_archive}.tar.gz")
-sha256sums=('e3150c84d6b509dbe0ef166ef3633794cfa95acb3758d10cfb6c25d73355b72a')
+sha256sums=('ebdc61d2a11a25db082a0b14f8bcb46ef3fa27fc24b8ea2d87c8c20f1fb370ac')
 
 package() {
   cd "$srcdir/$_archive"
