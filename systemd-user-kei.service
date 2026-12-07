@@ -1,0 +1,17 @@
+[Unit]
+Description = kei Media Sync Engine
+Documentation = /usr/share/doc/kei/background-sync.md
+After = network-online.target
+Wants = network-online.target
+
+[Service]
+Type = notify
+Environment = MALLOC_ARENA_MAX = 2
+ExecStart = /usr/bin/kei service run --config %h/.config/kei/config.toml
+Restart = on-failure
+RestartSec = 5 min
+WatchdogSec = 120
+NotifyAccess = main
+
+[Install]
+WantedBy = default.target

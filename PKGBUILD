@@ -9,7 +9,7 @@ pkgdesc="Fast, parallel photo sync from the cloud to local storage"
 url="https://github.com/rhoopr/kei"
 
 pkgver=0.30.0
-pkgrel=1
+pkgrel=2
 
 arch=("x86_64" "i686")
 license=("MIT")
@@ -30,10 +30,12 @@ options=("!lto")
 source=(
     "${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
     "${pkgname}-${pkgver}-LICENSE::${url}/raw/refs/tags/v${pkgver}/LICENSE"
+    "systemd-user-kei.service"
 )
 b2sums=(
     "1aeb337ed982e821fb5bda5f145477eb5cdf6ccf410b53c5850d6329d943089fcac0f083edd81cd00fbc6a864804f37132e455333711e5d47417fc0dc1e5b387"
     "f6dc0928cf8b2e32a43f51600dfb1bd3ab5d8794b2c259a9171ace0d2d6aad28012a6561193c80a7b58a2f81384c67773d7ded7d60c19a8f14f7f7672f87e373"
+    "50d69ee7de65487aecc3643a304fdc3facaf2ec15e4abee685c83e88e61a1ddc84494bdf979c4105fb3ba0f42c35d56f2f7513d1056763a764c7af51387726bf"
 )
 
 prepare() {
@@ -77,4 +79,7 @@ package() {
     install -Dm 0644 \
         "${pkgname}-${pkgver}-LICENSE" \
         "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+    install -Dm 0644 \
+        "systemd-user-kei.service" \
+        "${pkgdir}/usr/lib/systemd/user/kei.service"
 }
