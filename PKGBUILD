@@ -2,7 +2,7 @@
 
 pkgname=kconnect-bin
 _pkgname="${pkgname%-bin}"
-pkgver=0.5.26
+pkgver=0.5.28
 pkgrel=1
 pkgdesc='CLI utility that can be used to discover and securely access Kubernetes clusters across multiple operating environments.'
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 source_x86_64=("${_pkgname}_${pkgver}_linux_amd64.tar.gz::${url}/releases/download/$pkgver/${_pkgname}_linux_amd64.tar.gz")
 source_aarch64=("${_pkgname}_${pkgver}_linux_arm64.tar.gz::${url}/releases/download/$pkgver/${_pkgname}_linux_arm64.tar.gz")
-sha256sums_x86_64=('7ac322cd5a5af04e2d72c0e81742757c5d1ef8de36526f8a11ae5f03792da46c')
-sha256sums_aarch64=('48c549ce20f93a219746e81f06a95767f43bb72e0c82458f038b7cceef249a81')
+sha256sums_x86_64=('83198b635ded4c428d27164cc7c5d72dde46a1199e3bb8c5ba00e589fb128cbb')
+sha256sums_aarch64=('db1992cd0a54e3b55a8a2d1b18d9372a46200f8027caa1e6eee53d715f990012')
 
 package() {
     install -Dm 755 "${_pkgname}" -t "${pkgdir}/usr/bin"
