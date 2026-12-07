@@ -1,0 +1,22 @@
+pkgbase = mz0380-dkms-git
+	pkgdesc = DKMS driver for the Elgato 4K60 Pro MK.1 capture card (YUAN MZ0380, 12ab:0371)
+	pkgver = 2026.12.07.1.r3.4e8b2d9
+	pkgrel = 1
+	url = https://github.com/Nakildias/mz0380
+	install = mz0380.install
+	arch = x86_64
+	license = GPL-2.0-only
+	makedepends = git
+	depends = dkms
+	optdepends = pyside6: mz0380-gui driver manager
+	optdepends = v4l-utils: signal and format details in mz0380-cli / mz0380-gui
+	provides = mz0380-dkms
+	provides = mz0380-cli
+	provides = elgato-4k60pro-mk1-driver
+	provides = elgato-4k60pro-mk1-dkms
+	conflicts = mz0380-dkms
+	conflicts = mz0380
+	source = git+https://github.com/Nakildias/mz0380.git
+	sha256sums = SKIP
+
+pkgname = mz0380-dkms-git

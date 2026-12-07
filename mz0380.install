@@ -1,0 +1,172 @@
+#!/bin/bash
+# pacman install hooks for mz0380-dkms-git.
+#
+# Copyright (c) 2025-2026 Nakildias <nakildiaspro@gmail.com>
+#
+# Card detection and the IOMMU check use /usr/lib/mz0380/mz0380-card-lib.sh.
+# No modules-load.d: the PCI modalias loads mz0380 only where an MK.1 exists.
+
+DRV_NAME="mz0380"
+CARD_LIB="/usr/lib/mz0380/mz0380-card-lib.sh"
+
+# Generic names shared with sc0710: create them only when free, remove them
+# only while they still point to mz0380.
+ALIASES=(
+    "/usr/bin/capture-card-cli:/usr/bin/mz0380-cli"
+    "/usr/bin/capture-card-gui:/usr/bin/mz0380-gui"
+)
+
+_load_card_lib() {
+    [[ -f "$CARD_LIB" ]] || return 1
+    # shellcheck source=/dev/null
+    source "$CARD_LIB"
+}
+
+_alias_is_ours() {
+    local link="$1" target
+    [[ -L "$link" ]] || return 1
+    target="$(readlink "$link")"
+    [[ "$(basename "$target")" == mz0380-* ]]
+}
+
+# The 4K60 Pro MK.2, 4K Pro and Cam Link Pro (12ab:0710) use the sc0710 driver.
+sc0710_card_present() {
+    local dev
+    for dev in /sys/bus/pci/devices/*; do
+        [[ -r "$dev/vendor" && -r "$dev/device" ]] || continue
+        [[ "$(<"$dev/vendor")" == "0x12ab" && "$(<"$dev/device")" == "0x0710" ]] && return 0
+    done
+    return 1
+}
+
+print_sc0710_note() {
+    sc0710_card_present || return 0
+    echo "Note: an Elgato 4K60 Pro MK.2 / 4K Pro / Cam Link Pro (12ab:0710) was found."
+    echo "This package does not drive it; those cards use the sc0710 driver:"
+    echo "  yay -S sc0710-dkms-git      (https://github.com/Nakildias/sc0710)"
+    echo ""
+}
+
+create_aliases() {
+    local pair link target
+    for pair in "${ALIASES[@]}"; do
+        link="${pair%%:*}"
+        target="${pair#*:}"
+        if [[ ! -e "$link" && ! -L "$link" ]] || _alias_is_ours "$link"; then
+            ln -sfn "$target" "$link"
+        else
+            echo "note: ${link} already belongs to another driver; use ${target##*/} for the MK.1."
+        fi
+    done
+}
+
+remove_aliases() {
+    local pair link
+    for pair in "${ALIASES[@]}"; do
+        link="${pair%%:*}"
+        if _alias_is_ours "$link"; then
+            rm -f "$link"
+        fi
+    done
+}
+
+_dkms_cleanup() {
+    local ver_item
+
+    lsmod | grep -q "^${DRV_NAME} " && rmmod "$DRV_NAME" 2>/dev/null || true
+
+    for ver_item in $(dkms status 2>/dev/null | awk -F'[:,]' "/^${DRV_NAME}/ {print \$1}" | tr -d ' '); do
+        dkms remove "$ver_item" --all >/dev/null 2>&1 || \
+            rm -rf "/var/lib/dkms/$(echo "$ver_item" | tr ',' '/')" 2>/dev/null
+    done
+    rmdir "/var/lib/dkms/${DRV_NAME}" 2>/dev/null || true
+    rm -rf "/usr/src/${DRV_NAME:?}-"*
+
+    # Drop stale modules left when an older DKMS version was removed without --all.
+    find /usr/lib/modules -path "*/updates/dkms/${DRV_NAME}.ko*" -delete 2>/dev/null || true
+    find /usr/lib/modules -path "*/kernel/drivers/media/pci/${DRV_NAME}.ko*" -delete 2>/dev/null || true
+    depmod -a 2>/dev/null || true
+}
+
+_reload_audio_rules() {
+    udevadm control --reload 2>/dev/null || true
+}
+
+pre_install() {
+    _dkms_cleanup
+}
+
+pre_upgrade() {
+    _dkms_cleanup
+}
+
+post_install_common() {
+    echo ""
+    echo "Installed: DKMS module, mz0380-cli, mz0380-gui, audio profile and udev rule."
+    echo ""
+
+    create_aliases
+    _reload_audio_rules
+
+    if _load_card_lib && mz0380_card_present; then
+        echo "Detected card: $(mz0380_card_name) ($(mz0380_function_count)/4 PCI functions)"
+    else
+        echo "Detected card: none (no 12ab:0371 device found)"
+    fi
+    echo ""
+    print_sc0710_note
+    echo "Manage the driver with:"
+    echo "  mz0380-cli --status     (also: capture-card-cli)"
+    echo "  mz0380-cli --help"
+    echo "  mz0380-gui              (needs pyside6)"
+    echo ""
+}
+
+_dkms_finalize() {
+    local lib="/usr/lib/mz0380/mz0380-dkms-lib.sh"
+
+    if [[ -f "$lib" ]]; then
+        # shellcheck source=/dev/null
+        source "$lib"
+        mz0380_dkms_ensure_installed
+    fi
+
+    _load_card_lib || return 0
+    mz0380_card_present || return 0
+
+    if ! mz0380_iommu_ok; then
+        echo "warning: IOMMU DMA translation is not active (type: $(mz0380_iommu_type))."
+        mz0380_iommu_hint
+        echo ""
+        echo "The driver is installed but will refuse to load until this is fixed."
+        return 0
+    fi
+
+    for dep in videodev videobuf2-common videobuf2-v4l2 videobuf2-vmalloc snd-pcm; do
+        modprobe "$dep" 2>/dev/null || true
+    done
+    if modprobe "$DRV_NAME" 2>/dev/null; then
+        echo "Driver loaded. Check it with: mz0380-cli --status"
+    else
+        echo "The driver did not load. See: sudo dmesg | grep mz0380"
+    fi
+}
+
+post_install() {
+    post_install_common
+    _dkms_finalize
+}
+
+post_upgrade() {
+    post_install_common
+    _dkms_finalize
+}
+
+pre_remove() {
+    _dkms_cleanup
+}
+
+post_remove() {
+    remove_aliases
+    _reload_audio_rules
+}
