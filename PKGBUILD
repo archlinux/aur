@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=tweedie
-_pkgver=3.2.2
+_pkgver=3.3.1
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -17,13 +17,14 @@ makedepends=(
   gcc-fortran
 )
 optdepends=(
+  r-glm2
   r-knitr
   r-rmarkdown
   r-testthat
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('ee30e698ec0fa56c767accc87d964e0f')
-b2sums=('507bcc25ba3ba0cfc18a6733c44b2eeb786a9175d9670d272d72902fa29631b10e36038f85beca3c2773b1c0d9f89456ba9e99bcbfeb2869711e744d925fbbba')
+md5sums=('87241f0982c097c3a2b0caf76bae05b9')
+b2sums=('518f6d6d7ab80355a30b7ad9a1deea51002737039771d1cb6693f8e233b66f0045ce031e3a6e379bdf6229b073f62ccad507a2ad8748afe30ccc8ad99019609b')
 
 build() {
   mkdir build
