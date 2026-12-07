@@ -1,7 +1,7 @@
 pkgbase = pslib
 	pkgdesc = A C language library to create PostScript files on the fly
 	pkgver = 0.4.8
-	pkgrel = 1
+	pkgrel = 2
 	url = http://pslib.sourceforge.net/
 	arch = x86_64
 	arch = aarch64
@@ -15,7 +15,7 @@ pkgbase = pslib
 	depends = perl-xml-parser
 	depends = intltool
 	depends = giflib
-	source = http://downloads.sourceforge.net/project/pslib/pslib/0.4.8/pslib-0.4.8.tar.gz
+	source = https://downloads.sourceforge.net/project/pslib/pslib/0.4.8/pslib-0.4.8.tar.gz
 	sha256sums = 81a58dbc12ee514cb4a3e1d608ec86e8a9b3c43ad8098e8f57759b03f8e31fae
 
 pkgname = pslib
