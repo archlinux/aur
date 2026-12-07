@@ -1,6 +1,6 @@
 pkgbase = asmr-git
 	pkgdesc = Zero-server, self-hosted assembly package manager written in pure x86_64 assembly (git)
-	pkgver = 0.3.1.r0.gf35f342
+	pkgver = 0.11.0.r1.g40b7ea2
 	pkgrel = 1
 	url = https://github.com/asmrsh/asmr
 	arch = x86_64
