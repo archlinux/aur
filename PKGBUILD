@@ -8,8 +8,8 @@ export CARGO_HOME CARGO_TARGET_DIR RUSTUP_TOOLCHAIN
 
 _pkgname="yazi"
 pkgname="$_pkgname-git"
-pkgver=26.5.6.r47.gc92c4ab
-pkgrel=2
+pkgver=26.9.1.r60.gd827362
+pkgrel=1
 pkgdesc="Blazing fast terminal file manager written in Rust, based on async I/O"
 url="https://github.com/sxyazi/yazi"
 arch=('x86_64' 'aarch64')
@@ -75,7 +75,6 @@ build() {
   export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=$_units
 
   cd "$_pkgsrc"
-  export YAZI_GEN_COMPLETIONS=true
   export RUSTONIG_DYNAMIC_LIBONIG=1
   cargo build --release --frozen --no-default-features
 }
@@ -93,19 +92,17 @@ package() {
   install -Dm644 "LICENSE" -t "$pkgdir/usr/share/licenses/$pkgname/"
   install -Dm644 "README.md" -t "$pkgdir/usr/share/doc/$pkgname/"
 
-  _install_completions "$_pkgname-boot" "$_pkgname"
-  _install_completions "$_pkgname-cli" "ya"
-
   cd assets
   install -Dm644 "yazi.desktop" -t "$pkgdir/usr/share/applications/"
   install -Dm644 <(magick logo.png -resize 512x512 -) "$pkgdir/usr/share/icons/hicolor/512x512/apps/$_pkgname.png"
-}
 
-_install_completions() {
-  pushd "$1/completions"
-  install -Dm644 "$2.bash" "$pkgdir/usr/share/bash-completion/completions/$2"
-  install -Dm644 "$2.fish" -t "$pkgdir/usr/share/fish/vendor_completions.d/"
-  install -Dm644 "_$2" -t "$pkgdir/usr/share/zsh/site-functions/"
-  install -Dm644 "$2.elv" -t "$pkgdir/usr/share/elvish/lib/"
-  popd
+  cd completions
+  for i in ya yazi; do
+    install -Dm644 "$i.bash" "$pkgdir/usr/share/bash-completion/completions/$i"
+    install -Dm644 "$i.elv" -t "$pkgdir/usr/share/elvish/lib/"
+    install -Dm644 "$i.fish" -t "$pkgdir/usr/share/fish/vendor_completions.d/"
+    install -Dm644 "$i.nu" -t "$pkgdir/usr/share/nushell/vendor/autoload/"
+    install -Dm644 "_$i.ps1" "$pkgdir/usr/share/powershell/Modules/$i.ps1"
+    install -Dm644 "_$i" -t "$pkgdir/usr/share/zsh/site-functions/"
+  done
 }
