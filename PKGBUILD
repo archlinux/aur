@@ -2,7 +2,7 @@
 # Contributor: Noah Heller <softwareenginer@pm.me>
 _emsdk=4.0.12
 pkgname=advantagescope-git
-pkgver=27.0.0.ralpha.5.9.g058f8f6e
+pkgver=27.0.0.rbeta.1.21.g52326bedb
 pkgrel=1
 epoch=
 pkgdesc="robot diagnostics, log review/analysis, and data visualization application tool"
@@ -15,7 +15,7 @@ depends=("$_electron" at-spi2-core bash glibc gtk3 hicolor-icon-theme libgcc lib
 makedepends=(emscripten git npm)
 checkdepends=()
 optdepends=()
-provides=()
+provides=(advantagescope)
 conflicts=(advantagescope)
 replaces=()
 backup=()
@@ -23,12 +23,12 @@ options=()
 install=
 changelog=
 source=("git+$url.git"
-        "advantagescope-git.desktop"
+        "advantagescope.desktop"
         "remove-version.patch")
 noextract=()
 b2sums=('SKIP'
         '9a501c0358f06bdea2802fa6e783cec578171fc854c030e2bd6be53640d91948a6e32feec6a098ffdbca269f31da1102d4383bc47f5fe23446e90d211a23ac14'
-        '49e71a8305de082ed17af8ff82468e720325330ec778e81a915c0cd2cd0a01a011d2c2eb0ab6e307487d9abf569082628762a3fe5436055aa468f8728052d1ae')
+        'ae21aa63b565622c0cb9ab90f13acb419422613486d99d37731b5361dd595d17af9a748b92a67ff497849620abb27e6c37fb0286eeea4e0fae9e52fb1510391d')
 validpgpkeys=()
 
 prepare() {
@@ -45,11 +45,7 @@ prepare() {
     echo "Apply patch $src..."
     patch -Np1 < "../$src"
   done
-  # allow git sources (they are depended on)
-  # need to do a scriptless fetch before a normal one to make `youtube-dl-exec` work
-  # Upstream bug report: https://github.com/Mechanical-Advantage/AdvantageScope/issues/570
-  NPM_CONFIG_ALLOW_GIT=all npm ci --ignore-scripts
-  NPM_CONFIG_ALLOW_GIT=all npm install
+  npm ci
 }
 
 pkgver() {
@@ -71,15 +67,15 @@ build() {
 
 package() {
   local x86_64=linux-unpacked
-  install -Dm644 -t "${pkgdir}/usr/share/applications" "${pkgname}.desktop"
-  install -Dm755 /dev/stdin "${pkgdir}/usr/bin/${pkgname}" <<EOF
+  install -Dm644 -t "${pkgdir}/usr/share/applications" "${pkgname%-git}.desktop"
+  install -Dm755 /dev/stdin "${pkgdir}/usr/bin/${pkgname%-git}" <<EOF
 #! /usr/bin/sh
-exec $_electron "/usr/lib/${pkgname}/app.asar" "\$@"
+exec $_electron "/usr/lib/${pkgname%-git}/app.asar" "\$@"
 EOF
   cd AdvantageScope
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/$pkgname/LICENSE"
-  install -d "${pkgdir}/usr/lib/${pkgname}/"
-  cp -r dist/${!CARCH}/resources/* "${pkgdir}/usr/lib/${pkgname}"
+  install -d "${pkgdir}/usr/lib/${pkgname%-git}/"
+  cp -r dist/${!CARCH}/resources/* "${pkgdir}/usr/lib/${pkgname%-git}"
   cd icons/app/app-icons-linux
   for i in *x*.png; do
     local dir=${i%.png}

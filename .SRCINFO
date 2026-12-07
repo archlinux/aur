@@ -1,6 +1,6 @@
 pkgbase = advantagescope-git
 	pkgdesc = robot diagnostics, log review/analysis, and data visualization application tool
-	pkgver = 27.0.0.ralpha.5.9.g058f8f6e
+	pkgver = 27.0.0.rbeta.1.21.g52326bedb
 	pkgrel = 1
 	url = https://github.com/Mechanical-Advantage/AdvantageScope
 	arch = x86_64
@@ -23,12 +23,13 @@ pkgbase = advantagescope-git
 	depends = nss
 	depends = python3
 	depends = xdg-utils
+	provides = advantagescope
 	conflicts = advantagescope
 	source = git+https://github.com/Mechanical-Advantage/AdvantageScope.git
-	source = advantagescope-git.desktop
+	source = advantagescope.desktop
 	source = remove-version.patch
 	b2sums = SKIP
 	b2sums = 9a501c0358f06bdea2802fa6e783cec578171fc854c030e2bd6be53640d91948a6e32feec6a098ffdbca269f31da1102d4383bc47f5fe23446e90d211a23ac14
-	b2sums = 49e71a8305de082ed17af8ff82468e720325330ec778e81a915c0cd2cd0a01a011d2c2eb0ab6e307487d9abf569082628762a3fe5436055aa468f8728052d1ae
+	b2sums = ae21aa63b565622c0cb9ab90f13acb419422613486d99d37731b5361dd595d17af9a748b92a67ff497849620abb27e6c37fb0286eeea4e0fae9e52fb1510391d
 
 pkgname = advantagescope-git
