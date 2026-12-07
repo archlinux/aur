@@ -1,17 +1,18 @@
 pkgbase = gprbuild
 	pkgdesc = Builder for multi-language systems.
 	pkgver = 27.0w
-	pkgrel = 1
+	pkgrel = 2
 	epoch = 1
 	url = https://github.com/AdaCore/gprbuild
 	arch = x86_64
 	arch = aarch64
-	license = GPL-3.0
-	license = custom
+	license = GPL-3.0-or-later
+	license = GPL-3.0-or-later WITH GCC-exception-3.1
 	makedepends = gprbuild
 	makedepends = python-sphinx
 	depends = gcc-ada
 	depends = xmlada
+	options = !lto
 	source = https://github.com/charlie5/archlinux-gnatstudio-support/raw/refs/heads/main/gnatstudio-sources-2026/gprbuild-src.tar.gz
 	source = https://github.com/charlie5/archlinux-gnatstudio-support/raw/refs/heads/main/gnatstudio-sources-2026/gprconfig-kb-src.tar.gz
 	source = 0001-Makefile-build-relocatable-instead-of-static-binary.patch
@@ -23,17 +24,21 @@ pkgbase = gprbuild
 
 pkgname = libgpr
 	pkgdesc = Ada library to handle Gnat project files.
+	license = GPL-3.0-or-later WITH GCC-exception-3.1
 	depends = xmlada
 
 pkgname = gprbuild
 	depends = libgpr
+	depends = gprtools
 	conflicts = gprbuild-bootstrap
 	conflicts = gprbuild-bootstrap-debug
 
 pkgname = gprtools
+	license = GPL-3.0-or-later
 	conflicts = gprbuild-bootstrap
 	conflicts = gprbuild-bootstrap-debug
 
 pkgname = gprname
+	license = GPL-3.0-or-later
 	conflicts = gprbuild-bootstrap
 	conflicts = gprbuild-bootstrap-debug

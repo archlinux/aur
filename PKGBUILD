@@ -7,12 +7,13 @@ pkgbase=gprbuild
 pkgdesc='Builder for multi-language systems.'
 pkgname=(libgpr gprbuild gprtools gprname)
 pkgver=27.0w
-pkgrel=1
+pkgrel=2
 epoch=1
 
 arch=(x86_64 aarch64)
 url='https://github.com/AdaCore/gprbuild'
-license=(GPL-3.0 custom)
+license=(GPL-3.0-or-later 'GPL-3.0-or-later WITH GCC-exception-3.1')
+options=(!lto)
 
 depends=(gcc-ada xmlada)
 makedepends=(gprbuild python-sphinx)
@@ -95,6 +96,7 @@ _install_licenses()
 package_libgpr()
 {
    pkgdesc='Ada library to handle Gnat project files.'
+   license=('GPL-3.0-or-later WITH GCC-exception-3.1')
    depends=(xmlada)
 
    cd $srcdir/$_gprbuild_src
@@ -106,7 +108,7 @@ package_libgpr()
 
 package_gprbuild()
 {
-   depends=(libgpr)
+   depends=(libgpr gprtools)   # 'gprtools' provides 'gprconfig', which 'gprbuild' needs to auto-configure.
    conflicts=(gprbuild-bootstrap gprbuild-bootstrap-debug)
 
    cd $srcdir/$_gprbuild_src
@@ -130,6 +132,7 @@ package_gprbuild()
 
 package_gprtools()
 {
+   license=(GPL-3.0-or-later)
    conflicts=(gprbuild-bootstrap gprbuild-bootstrap-debug)
 
    cd $srcdir/$_gprbuild_src
@@ -147,6 +150,7 @@ package_gprtools()
 
 package_gprname()
 {
+   license=(GPL-3.0-or-later)
    conflicts=(gprbuild-bootstrap gprbuild-bootstrap-debug)
 
    cd $srcdir/$_gprbuild_src
