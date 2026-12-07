@@ -1,6 +1,6 @@
 # Maintainer: Marmotz <contact@marmotz.dev>
 pkgname=graphene-term-bin
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 pkgdesc='A modern, GPU-accelerated terminal emulator for Linux'
 arch=('x86_64')
@@ -12,11 +12,11 @@ optdepends=('vulkan-icd-loader: Vulkan rendering backend')
 provides=('graphene-term')
 conflicts=('graphene-term')
 options=('!debug' '!strip')
-source=("graphene-v0.6.0-x86_64-linux-gnu.tar.gz::https://github.com/marmotz/graphene-term/releases/download/v0.6.0/graphene-v0.6.0-x86_64-linux-gnu.tar.gz")
-sha256sums=('24e189ff58b66836e0b23d865d6523d3a859f6d9e62fe3e8ef6710546057f115')
+source=("graphene-v0.6.1-x86_64-linux-gnu.tar.gz::https://github.com/marmotz/graphene-term/releases/download/v0.6.1/graphene-v0.6.1-x86_64-linux-gnu.tar.gz")
+sha256sums=('0e4f2cf41904e68990228a984a74ae9316129e52f8eaf4986665ef7c356291a1')
 
 package() {
-  cd "graphene-v0.6.0-x86_64-linux-gnu"
+  cd "graphene-v0.6.1-x86_64-linux-gnu"
   install -Dm755 graphene "$pkgdir/usr/bin/graphene"
   install -Dm644 graphene.desktop "$pkgdir/usr/share/applications/graphene.desktop"
   install -Dm644 graphene.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/graphene.svg"
