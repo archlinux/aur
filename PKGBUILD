@@ -3,7 +3,7 @@
 pkgname=gnatcoll-sqlite
 pkgdesc='GNAT Components Collection - SQLite database support.'
 pkgver=27.0w
-pkgrel=1
+pkgrel=2
 epoch=1
 
 _repo_name=gnatcoll-db
@@ -11,10 +11,16 @@ _source_dir=gnatcoll-db-27.0w-20260324-165F4-src
 
 url=https://github.com/AdaCore/gnatcoll-db
 arch=(i686 x86_64)
-license=(GPL3 custom)
+license=('GPL-3.0-or-later WITH GCC-exception-3.1')
+options=(!lto)
 
 depends=(gnatcoll-sql)
-makedepends=(gprbuild)
+makedepends=(gprbuild
+             python-sphinx
+             python-sphinx_rtd_theme
+             texlive-binextra
+             texlive-fontsrecommended
+             texlive-latexextra)
 
 source=(https://github.com/charlie5/archlinux-gnatstudio-support/raw/refs/heads/main/gnatstudio-sources-2026/gnatcoll-db-src.tar.gz)
 sha256sums=(e78dae022a70f60ecbbee0e1a79b999d706fe078efa149b1664777293b1dfef8)
