@@ -8,7 +8,7 @@
 # own PKGBUILD, docs/src/guide/install.md's "Verify the tag" section, and install.sh.txt's own
 # header, which state the same limit for every checksum this project publishes).
 pkgname=prikk-bin
-pkgver=0.64.0
+pkgver=0.65.0
 pkgrel=1
 pkgdesc="A version control system, prebuilt binary (checksum proves download integrity, not provenance)"
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ provides=('prikk')
 conflicts=('prikk')
 source_x86_64=("https://github.com/prikk-vcs/prikk/releases/download/${pkgver}/prikk-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("https://github.com/prikk-vcs/prikk/releases/download/${pkgver}/prikk-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('60256627d246c0b96a17db1026e0ac2d28ba7d53fb0b479e84e0dd3dcbd866bb')
-sha256sums_aarch64=('78cad125abf79478bc4359d73fb22f2758466c12d923a5086a44a5310cbafbd7')
+sha256sums_x86_64=('a3829c019ffb9ef152bdf319614ab7d6c41f8bfad0c8af06dbd93c75fdf74a4c')
+sha256sums_aarch64=('1c1bbc28d16afd492b82f5e09aa4264651a6bb26027b13091502bbeabbb27875')
 
 package() {
   install -Dm755 prikk "$pkgdir/usr/bin/prikk"
