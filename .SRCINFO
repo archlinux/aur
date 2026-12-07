@@ -1,0 +1,19 @@
+pkgbase = git-sumi-bin
+	pkgdesc = Configurable commit message linter
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/welpo/git-sumi
+	arch = x86_64
+	arch = aarch64
+	license = MIT OR Apache-2.0
+	depends = glibc
+	depends = libgcc
+	provides = git-sumi
+	conflicts = git-sumi
+	options = !debug
+	source_x86_64 = git-sumi-bin-0.3.0-x86_64.tar.xz::https://github.com/welpo/git-sumi/releases/download/v0.3.0/git-sumi-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = eb18bb8b25a0e6771b65088a4cfebab5abaa89daf25fc7195979f70278193329
+	source_aarch64 = git-sumi-bin-0.3.0-aarch64.tar.xz::https://github.com/welpo/git-sumi/releases/download/v0.3.0/git-sumi-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = 2b2c5bc92dc14248124d348c18ef75b68fc51a61661424dd314dc50ba4b27d41
+
+pkgname = git-sumi-bin
