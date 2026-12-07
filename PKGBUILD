@@ -2,7 +2,7 @@
 
 
 pkgname=gt3-revisited-git
-pkgver=0.6.3.r4.g634adfa
+pkgver=0.9.4.r7.gd4489cf
 pkgrel=1
 pkgdesc="Open reimplementation of the Gran Turismo 3 A-Spec engine (latest Git version)"
 arch=('x86_64')
@@ -19,17 +19,15 @@ conflicts=('gt3-revisited' 'gt3-revisited-bin')
 
 source=(
   'git+https://github.com/matt-pulsipher/GT3-revisited.git'
-  'gt3r.png::https://raw.githubusercontent.com/sxdot/GT3-revisited/master/gt3r.png'
 )
 
 sha256sums=(
   'SKIP'
-  '60736ba89a11a51688e010119ad6b87d59732cadb041da28e7424b96168f3bfa'
 )
 
 pkgver() {
   cd "$srcdir/GT3-revisited"
-  git describe --long --tags --abbrev=7 | sed 's/^v//;s/-/.r/;s/-g/.g/'
+  git describe --long --tags --match 'v[0-9]*' --abbrev=7 | sed 's/^v//;s/-/.r/;s/-g/.g/'
 }
 
 build() {
@@ -52,7 +50,4 @@ package() {
 
   install -Dm644 LICENSE \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-
-  install -Dm644 "$srcdir/gt3r.png" \
-    "$pkgdir/usr/share/icons/hicolor/1024x1024/apps/gt3r.png"
 }
