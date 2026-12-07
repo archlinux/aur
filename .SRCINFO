@@ -1,0 +1,23 @@
+pkgbase = cranshot-bin
+	pkgdesc = Cut a part of the screen, keep it above your windows and translate its text
+	pkgver = 1.0.1
+	pkgrel = 1
+	url = https://cranshot.dmitrysamoylenko.in
+	arch = x86_64
+	license = Apache-2.0 OR MIT
+	depends = glibc
+	depends = gcc-libs
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = vulkan-icd-loader
+	depends = hicolor-icon-theme
+	optdepends = vulkan-driver: GPU rendering
+	optdepends = xdg-desktop-portal: screen capture and file dialogs on Wayland
+	provides = cranshot
+	conflicts = cranshot
+	options = !strip
+	options = !debug
+	source = https://cranshot.dmitrysamoylenko.in/download/cranshot-1.0.1-x86_64-linux.tar.gz
+	sha256sums = a761e82e210025e82e3c0b1cbe8c2eb8049502a77742a2d81c98d6b591dbdb2d
+
+pkgname = cranshot-bin
