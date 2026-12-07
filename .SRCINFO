@@ -1,6 +1,6 @@
 pkgbase = nostr-vpn-bin
 	pkgdesc = GTK4/libadwaita desktop client for Nostr VPN, a Tailscale-style private mesh VPN (prebuilt)
-	pkgver = 4.1.24
+	pkgver = 4.1.27
 	pkgrel = 1
 	url = https://github.com/mmalmi/nostr-vpn
 	arch = x86_64
@@ -13,12 +13,12 @@ pkgbase = nostr-vpn-bin
 	depends = curl
 	depends = xdg-utils
 	depends = nostr-vpn-cli
-	provides = nostr-vpn=4.1.24
+	provides = nostr-vpn=4.1.27
 	conflicts = nostr-vpn
 	conflicts = nostr-vpn-git
-	source = nostr-vpn-bin-4.1.24.deb::https://github.com/mmalmi/nostr-vpn/releases/download/v4.1.24/nostr-vpn-v4.1.24-linux-x64.deb
+	source = nostr-vpn-bin-4.1.27.deb::https://github.com/mmalmi/nostr-vpn/releases/download/v4.1.27/nostr-vpn-v4.1.27-linux-x64.deb
 	source = LICENSE
-	sha256sums = 23ce9ecb016670228219bf7a93935fefbf776f8bd3454c0f8ad801db8295e3ed
+	sha256sums = 78f18e9f7d6c029c728dc60f3611e0f14b4b1232e6aef58f410f6ba86a49517a
 	sha256sums = 0db560024163fbcc5ee5cff1971684ca448da90088f341db083a38548846c3d5
 
 pkgname = nostr-vpn-bin
