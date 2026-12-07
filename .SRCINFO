@@ -1,6 +1,6 @@
 pkgbase = trzsz-bin
 	pkgdesc = The go version of trzsz, makes all terminals that support local shell to support trzsz ( trz / tsz ).(Prebuilt version)
-	pkgver = 1.2.0
+	pkgver = 1.2.1
 	pkgrel = 1
 	url = https://trzsz.github.io/go
 	arch = aarch64
@@ -8,17 +8,17 @@ pkgbase = trzsz-bin
 	arch = i686
 	arch = x86_64
 	license = MIT
-	provides = trzsz=1.2.0
+	provides = trzsz=1.2.1
 	conflicts = trzsz
-	source = LICENSE-1.2.0::https://raw.githubusercontent.com/trzsz/trzsz-go/v1.2.0/LICENSE
+	source = LICENSE-1.2.1::https://raw.githubusercontent.com/trzsz/trzsz-go/v1.2.1/LICENSE
 	sha256sums = 30fbfa725e8534e0f14891463caa18acf797242ed834801b74d2fdb8476b7eda
-	source_aarch64 = trzsz-1.2.0-aarch64.rpm::https://github.com/trzsz/trzsz-go/releases/download/v1.2.0/trzsz_1.2.0_linux_aarch64.rpm
-	sha256sums_aarch64 = 1357409bbed43b9eb2f756bb4e7d980044b0956e33e04edb06ba757d65989797
-	source_armv7h = trzsz-1.2.0-armv7h.rpm::https://github.com/trzsz/trzsz-go/releases/download/v1.2.0/trzsz_1.2.0_linux_armv7.rpm
-	sha256sums_armv7h = 8a1c1f61cf40c5d717db14f73b6f0ff1249ecde323e37d1409046b661fe7d1cf
-	source_i686 = trzsz-1.2.0-i686.rpm::https://github.com/trzsz/trzsz-go/releases/download/v1.2.0/trzsz_1.2.0_linux_i386.rpm
-	sha256sums_i686 = f6d1d142c8afa0c476c312c3bfc304017d6bf15ff2cf50fa9d685fa583559331
-	source_x86_64 = trzsz-1.2.0-x86_64.rpm::https://github.com/trzsz/trzsz-go/releases/download/v1.2.0/trzsz_1.2.0_linux_x86_64.rpm
-	sha256sums_x86_64 = d6b1aae1c2804f2f44fdd0308c2ea8d1a47f39675e0a29178834abaf910fcec5
+	source_aarch64 = trzsz-1.2.1-aarch64.tar.gz::https://github.com/trzsz/trzsz-go/releases/download/v1.2.1/trzsz_1.2.1_linux_aarch64.tar.gz
+	sha256sums_aarch64 = c8f2be073f33d50b2f8cc4a9425128bedec32347f36ca83879429945644fbbee
+	source_armv7h = trzsz-1.2.1-armv7h.tar.gz::https://github.com/trzsz/trzsz-go/releases/download/v1.2.1/trzsz_1.2.1_linux_armv7.tar.gz
+	sha256sums_armv7h = 874f451d4c6eab9f9d0857bb453ceb5f471cc4f90dfa95397dd8c0b0244008ef
+	source_i686 = trzsz-1.2.1-i686.tar.gz::https://github.com/trzsz/trzsz-go/releases/download/v1.2.1/trzsz_1.2.1_linux_i386.tar.gz
+	sha256sums_i686 = de280107e368f1b8ed3195e52e09cc6fb950cea6837fc20757dd0abb36ed4996
+	source_x86_64 = trzsz-1.2.1-x86_64.tar.gz::https://github.com/trzsz/trzsz-go/releases/download/v1.2.1/trzsz_1.2.1_linux_x86_64.tar.gz
+	sha256sums_x86_64 = a22fbde0060bf79b801d753e5afa62db11d65332ac44110ffcd3618acdb26c6f
 
 pkgname = trzsz-bin
