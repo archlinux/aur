@@ -2,5 +2,5 @@
 src/
 pkg/
 *.so
-*.AppImage
+*.distro
 *.tar.gz
