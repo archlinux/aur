@@ -1,7 +1,7 @@
 # Maintainer: illusory <becomeillusory@gmail.com>
 # 自用维护：仅信任官方 GitHub release 资产，sha256 锁定官方 SHA256SUMS.txt。
 pkgname=photocraft-private-bin
-pkgver=0.24.1
+pkgver=0.24.2
 pkgrel=4
 pkgdesc='自用维护：开源 clean-room 版 Adobe Photoshop 替代（图像编辑），上游 storytold/photocraft'
 arch=('x86_64')
@@ -24,7 +24,7 @@ optdepends=('alsa-lib: sound support'
             'xdg-desktop-portal: native desktop integration and file dialogs'
             'cups: printing support')
 source=("https://github.com/storytold/photocraft/releases/download/v${pkgver}/photocraft-${pkgver}-linux-x86_64.pkg.tar.zst")
-sha256sums=('fd3d7565ed20c2a5aa9ff0fe8f056cdf9d69330c4b467e7066fc16231d9d7dff')
+sha256sums=('568985d97ac9e1a4c6893f88b73672310f9e29c4839762f14265f62c6a1d1465')
 
 package() {
   bsdtar -xf "$srcdir/photocraft-$pkgver-linux-x86_64.pkg.tar.zst" \
