@@ -1,6 +1,6 @@
 # Maintainer: ooxxcc <chinazp1@gmail.com>
 pkgname=alma-server-bin
-pkgver=0.4.1804
+pkgver=0.4.1807
 pkgrel=1
 pkgdesc="Headless Alma server: the full Alma agent backend without the desktop window, used from phone, browser or terminal, repackaged from the official Linux release"
 arch=('x86_64' 'aarch64')
@@ -8,9 +8,10 @@ url="https://alma.now/"
 license=('LicenseRef-Proprietary')
 # Self-contained bundle (Node.js, native modules, bun, uv, Go server); stripping breaks it
 options=('!strip' '!debug')
-# Slim build (SLIM=1): drop browser UI and tool runtimes (bun/uv/lark-cli/rtk).
-# Phone relay, terminal and API keep working (verified). Default full build —
-# the AUR release stays the canonical complete bundle.
+# Slim build (SLIM): drop components not needed for phone relay / terminal / API.
+#   SLIM=1: drop browser UI + tool runtimes (web/bun/uv/lark-cli/rtk) → ~423M
+#   SLIM=2: relay core only (bin+go) → ~44M; Node bridges degrade, server keeps serving
+# Default full build — the AUR release stays the canonical complete bundle.
 SLIM="${SLIM:-0}"
 install="alma-server-bin.install"
 
@@ -22,8 +23,8 @@ sha256sums=('cfe6ac2e4224992c2b00e884acbf53212b1e1b5c7d487ae38a652439a847463d'
 source_x86_64=("alma-server-${pkgver}-linux-x64.tar.gz::https://github.com/yetone/alma-releases/releases/download/v${pkgver}/alma-server-${pkgver}-linux-x64.tar.gz")
 source_aarch64=("alma-server-${pkgver}-linux-arm64.tar.gz::https://github.com/yetone/alma-releases/releases/download/v${pkgver}/alma-server-${pkgver}-linux-arm64.tar.gz")
 
-sha256sums_x86_64=('3c1bf6d1ba5c47da611f8137fb6a9284c122bc8e843c962ae1345690d81fdd2a')
-sha256sums_aarch64=('9e60d431d752379d8a89d164f6f77c8818a7d8f4841a3ef0f71f66f3c8b77033')
+sha256sums_x86_64=('f707c256cbb9ae4dbe0086cf2174010ebf19866bb935e20578c72774a93be002')
+sha256sums_aarch64=('5b976e716560dafe241d074511d1e47750559e94f4cc53240292ac33f58a15dc')
 
 package() {
     local _suffix
@@ -41,8 +42,12 @@ package() {
     ln -s /opt/alma-server/bin/alma-server "${pkgdir}/usr/bin/alma-server"
 
     # 可选瘦身：手机 relay / 终端 CLI / API 无需浏览器 UI 与工具运行时（实测启动无缺失）
-    if [[ "$SLIM" == 1 ]]; then
+    if [[ "$SLIM" -ge 1 ]]; then
         rm -rf "${pkgdir}/opt/alma-server/resources/web"                "${pkgdir}/opt/alma-server/resources/bun"                "${pkgdir}/opt/alma-server/resources/uv"                "${pkgdir}/opt/alma-server/resources/lark-cli"                "${pkgdir}/opt/alma-server/resources/rtk"
+    fi
+    # SLIM=2: relay core only (bin+go); Node bridges (memory/plugins/MCP/self-update) degrade
+    if [[ "$SLIM" -ge 2 ]]; then
+        rm -rf "${pkgdir}/opt/alma-server/runtime"                "${pkgdir}/opt/alma-server/lib"                "${pkgdir}/opt/alma-server/resources"
     fi
 
     install -Dm644 alma-server@.service -t "${pkgdir}/usr/lib/systemd/system"
