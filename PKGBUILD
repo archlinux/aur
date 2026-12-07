@@ -10,13 +10,11 @@ makedepends=('gettext')
 source=(
     'kernel-efi-copy.template'
 )
-md5sums=('00e5a27e02f2d8cef8196a7678dbe173')
-
+md5sums=('1d015a98c0383eab0eea727de8b4daa3')
 
 build() {
-    cat "${srcdir}/kernel-efi-copy.template" | ESP_DIR_VALUE=${ESP_DIR:-"/boot/efi/EFI/arch/"} envsubst '$ESP_DIR_VALUE' > "${srcdir}/kernel-efi-copy"
+    cat "${srcdir}/kernel-efi-copy.template" | ESP_DIR_VALUE=${ESP_DIR:-"/boot/efi/EFI/arch/"} envsubst '$ESP_DIR_VALUE' >"${srcdir}/kernel-efi-copy"
 }
-
 
 package() {
     install -m755 -d "${pkgdir}/usr/lib/initcpio/post/"
