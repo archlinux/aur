@@ -3,20 +3,23 @@
 pkgname=ada-web-server
 epoch=1
 pkgver=25.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc='A complete embeddable web application framework for Ada.'
 
 arch=(x86_64 aarch64)
 url='https://github.com/AdaCore/aws'
-license=(GPL-3.0 custom)
+license=(GPL-3.0-or-later 'GPL-3.0-or-later WITH GCC-exception-3.1')   # The demos, tests and tools lack the exception.
+options=(!lto)
 
-depends=(gnatcoll-core
+depends=(gcc-ada
+         gnatcoll-core
          openssl
          python)
 
 makedepends=(gprbuild
              texlive-meta
-             python-sphinx)
+             python-sphinx
+             python-sphinx_rtd_theme)
 
 provides=(aws)
 
