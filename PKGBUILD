@@ -2,7 +2,7 @@
 _appname=dashplayer
 pkgname="${_appname//hp/h-p}-bin"
 _pkgname=DashPlayer
-pkgver=6.23.0
+pkgver=6.28.0
 _electronversion=45
 pkgrel=1
 pkgdesc="A video player designed specifically for English learning.一款专为英语学习打造的视频播放器"
@@ -16,7 +16,6 @@ depends=(
 	"electron${_electronversion}"
 	'ffmpeg'
 	'yt-dlp'
-	'nodejs'
 )
 source=(
 	"${pkgname%-bin}-${pkgver}.deb::${_ghurl}/releases/download/v${pkgver}/${_appname}_${pkgver}_amd64.deb"
@@ -24,7 +23,7 @@ source=(
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('aae1d215294f99c0e9bdf1ff026140a2a351c6a5f22381949a6243dea72b68f1'
+sha256sums=('5ee213d9bf6cc7fdf2aa1678d165f7d1f28638f444c10355b99b023493d169d2'
 			'8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef'
 			'4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
 			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')

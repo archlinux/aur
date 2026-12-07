@@ -1,6 +1,6 @@
 pkgbase = dash-player-bin
 	pkgdesc = A video player designed specifically for English learning.一款专为英语学习打造的视频播放器
-	pkgver = 6.23.0
+	pkgver = 6.28.0
 	pkgrel = 1
 	url = https://dash-player.solidspoon.xyz/
 	arch = x86_64
@@ -8,14 +8,13 @@ pkgbase = dash-player-bin
 	depends = electron45
 	depends = ffmpeg
 	depends = yt-dlp
-	depends = nodejs
-	provides = dash-player=6.23.0
+	provides = dash-player=6.28.0
 	conflicts = dash-player
-	source = dash-player-6.23.0.deb::https://github.com/solidSpoon/DashPlayer/releases/download/v6.23.0/dashplayer_6.23.0_amd64.deb
-	source = LICENSE-6.23.0::https://raw.githubusercontent.com/solidSpoon/DashPlayer/v6.23.0/LICENSE
+	source = dash-player-6.28.0.deb::https://github.com/solidSpoon/DashPlayer/releases/download/v6.28.0/dashplayer_6.28.0_amd64.deb
+	source = LICENSE-6.28.0::https://raw.githubusercontent.com/solidSpoon/DashPlayer/v6.28.0/LICENSE
 	source = dash-player.js
 	source = dash-player.sh
-	sha256sums = aae1d215294f99c0e9bdf1ff026140a2a351c6a5f22381949a6243dea72b68f1
+	sha256sums = 5ee213d9bf6cc7fdf2aa1678d165f7d1f28638f444c10355b99b023493d169d2
 	sha256sums = 8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
 	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
