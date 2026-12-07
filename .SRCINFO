@@ -1,6 +1,6 @@
 pkgbase = dimcode-bin
 	pkgdesc = AI coding agent CLI and terminal coding assistant
-	pkgver = 0.5.35
+	pkgver = 0.5.38
 	pkgrel = 1
 	url = https://github.com/arcships/dimcode
 	arch = x86_64
@@ -12,11 +12,11 @@ pkgbase = dimcode-bin
 	options = !strip
 	options = !debug
 	options = !lto
-	source = LICENSE-0.5.35::https://github.com/arcships/dimcode/releases/download/v0.5.35/LICENSE
+	source = LICENSE-0.5.38::https://github.com/arcships/dimcode/releases/download/v0.5.38/LICENSE
 	sha256sums = 207c5f7b94bab2649590458fb3d54d2c53db886536a8da0ca4207d96eb332f08
-	source_x86_64 = dimcode-0.5.35-linux-x64.tar.gz::https://github.com/arcships/dimcode/releases/download/v0.5.35/dimcode-0.5.35-linux-x64.tar.gz
-	sha256sums_x86_64 = 7acb65bd8413b6f58cb7287c38e2ebf23f3ee60c44494c31409db47604d518a9
-	source_aarch64 = dimcode-0.5.35-linux-arm64.tar.gz::https://github.com/arcships/dimcode/releases/download/v0.5.35/dimcode-0.5.35-linux-arm64.tar.gz
-	sha256sums_aarch64 = 2ebeec6ca97c3697e6f5bcc8931b896f6310edf8bbdecfae4bb34efc24b3766d
+	source_x86_64 = dimcode-0.5.38-linux-x64.tar.gz::https://github.com/arcships/dimcode/releases/download/v0.5.38/dimcode-0.5.38-linux-x64.tar.gz
+	sha256sums_x86_64 = e61ff54aca91c6796288c6e255fb5017f8912f990318a64cd11380f7e37b7bf6
+	source_aarch64 = dimcode-0.5.38-linux-arm64.tar.gz::https://github.com/arcships/dimcode/releases/download/v0.5.38/dimcode-0.5.38-linux-arm64.tar.gz
+	sha256sums_aarch64 = fd65a72fb00eaeb75a330a439d44b64d3b874e798298d9a10f5c12760f931066
 
 pkgname = dimcode-bin
