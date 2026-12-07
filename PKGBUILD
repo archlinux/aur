@@ -2,12 +2,12 @@
 # Partially adapted from https://github.com/wasta-linux/lameta-snap
 
 pkgname=lameta
-pkgver=3.0.21_beta
-pkgrel=3
+pkgver=3.0.25_beta
+pkgrel=1
 _upstream_pkgver="${pkgver//_/-}"
 _electron=electron39 # this is not what is used by upstream, but rather the nearest one in extra repo
 pkgdesc="The Metadata Editor for Transparent Archiving of language document materials"
-arch=('x86_64')
+arch=('any')
 url="https://github.com/onset/lameta"
 license=('MIT')
 options=(!debug !strip) # save time
@@ -28,20 +28,19 @@ source=(
     'no_node_pin.patch'
     'use_native_ffprobe.patch'
 )
-sha256sums=('60658ca8c3db5c8791f853e8fc81e667fa8fb242d8f4ad47b0cd354f69fb7898'
+sha256sums=('50b63aa84b3417f1fc7464dbea7083fd3647c40ac38c77ecc77bbec9df52ed75'
             '874e1acc986076e9c876c6ccd2efc7ee0dcda322733c018fb8e3d0bf010b8791'
-            '013659645d17441f98ed7a8bfcf3a1ef4385aeeb84ddc76e2a59afea42a2da44'
-            '5eef4e9a817cb48edcadbb29d07e1158f1164ce1d043ca1836c2e9ad370f3584')
+            '172074764c5f824fe385cc2e89cca4c9a8c27405c6bbbf485540110109e43751'
+            '8d53ec5af2dea3a3c65f120ed76d68e1dea1d2e6c24d5b4c1c334d1f7ceff77b')
 
 prepare() {
     cd "${srcdir}/${pkgname}-${_upstream_pkgver}"
+    echo "Amending .yarnrc.yaml to hide YN0013 (FETCH_NOT_CACHED) warnings" 
     echo -e 'logFilters:\n  - code: "YN0013"\n    level: "discard"' >> .yarnrc.yml
-    echo "Applying patch to unpin node and yarn versions"
+    echo "Applying patch to unpin node version"
     patch --forward --strip=1 --input="${srcdir}/no_node_pin.patch"
     echo "Applying patch to use system ffprobe"
-    patch --strip=1 --input="${srcdir}/use_native_ffprobe.patch"
-    echo "Fixing wrong version in package.json, see https://github.com/onset/lameta/pull/71"
-    sed -i 's/3.0.9-alpha/'"$_upstream_pkgver"'/g' package.json
+    patch --strip=1 --strip=1 --input="${srcdir}/use_native_ffprobe.patch"
 }
 
 build() {

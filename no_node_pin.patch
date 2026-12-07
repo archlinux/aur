@@ -1,6 +1,6 @@
-diff -ura lameta-3.0.18-betaorig/package.json lameta-3.0.18-betanew/package.json
---- lameta-3.0.18-betaorig/package.json	2026-05-29 07:14:23.686125283 +0200
-+++ lameta-3.0.18-betanew/package.json	2026-05-29 07:15:38.308913428 +0200
+diff -ura a/package.json b/package.json
+--- b/package.json	2026-05-29 07:14:23.686125283 +0200
++++ a/package.json	2026-05-29 07:15:38.308913428 +0200
 @@ -259,9 +259,6 @@
      "xmllint-wasm": "^4.0.2",
      "xpath": "^0.0.33"
