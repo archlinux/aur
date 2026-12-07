@@ -1,6 +1,6 @@
 pkgbase = linger-bin
 	pkgdesc = Personal AI agent that runs a local model on your own machine, turning mail, chats and meetings into shared memory
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/simplexai-labs/linger
 	arch = x86_64
@@ -32,10 +32,10 @@ pkgbase = linger-bin
 	conflicts = linger
 	options = !strip
 	options = !debug
-	source = Linger-0.2.1-linux-x64.tar.gz::https://github.com/simplexai-labs/linger/releases/download/desktop-v0.2.1/Linger-0.2.1-linux-x64.tar.gz
-	source = linger.svg::https://raw.githubusercontent.com/simplexai-labs/linger/desktop-v0.2.1/assets/logo-horizontal.svg
-	source = LICENSE::https://raw.githubusercontent.com/simplexai-labs/linger/desktop-v0.2.1/LICENSE
-	sha256sums = a170027f7e6048f93b1bce6accbeace6f7e348539ed014a6219c65935416d190
+	source = Linger-0.2.2-linux-x64.tar.gz::https://github.com/simplexai-labs/linger/releases/download/desktop-v0.2.2/Linger-0.2.2-linux-x64.tar.gz
+	source = linger.svg::https://raw.githubusercontent.com/simplexai-labs/linger/desktop-v0.2.2/assets/logo-horizontal.svg
+	source = LICENSE::https://raw.githubusercontent.com/simplexai-labs/linger/desktop-v0.2.2/LICENSE
+	sha256sums = baa39c7b3c860d32b5fc22a6c8f4b54dd1ed59e87dbe6b3a816b0241b6e2b8ed
 	sha256sums = a0aa9e9fc9f9ba51456486bdacbca16f24234b922a23fe9bedf5ec45dceaf86b
 	sha256sums = c0885bd7ddca2e3a26648168725d358cd2dc7269e80968a9481dacebb4139e65
 
