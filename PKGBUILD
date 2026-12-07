@@ -2,7 +2,7 @@
 # Contributor: Mikhail Velichko <efklid@gmail.com>
 
 pkgname='warspear'
-pkgver=13.4.2
+pkgver=13.6.1
 pkgrel=1
 pkgdesc='Warspear Online is a cross-platform massively multiplayer online roleplaying game (MMORPG) for smart phones.'
 arch=('i686' 'x86_64')
@@ -19,8 +19,8 @@ optdepends=(
 source_i686=("http://distr.warspear-online.com/linux/pool/non-free/w/warspear/warspear_${pkgver}_i386.deb")
 source_x86_64=("http://distr.warspear-online.com/linux/pool/non-free/w/warspear/warspear_${pkgver}_amd64.deb")
 
-sha512sums_i686=('059dc2fd383890b2f1afd63a89cef9571e854e9a53020a2e924ca992e3657a62a5583d385a01cd1b63b23a05b15a1615c0d879fded5ed51045f3a84bce533edd')
-sha512sums_x86_64=('44720aedc1e7cb49feab524972fad3268103300e613d50fa6e65f55dc4e0af49c9f953154f090e4abca83cd34b39a1003ff37d425d0c0218d62a97c8c9b6902c')
+sha512sums_i686=('0c422e193ddb0c0558f16d9bd0f886f1378da84b09d6c4d78ded4744b0905d49d4c9b42fdfed38b62a8605d610a007cf7a4870e4c7fad3e78f017215bacf9c33')
+sha512sums_x86_64=('05642b6736bc8746225878a2f8bcf578e741b4e74616eaee6d960338dd316b1870898b9faf3c2e18b928dc419571ea12af69e51c62f11e2ab01c9aae6f80d19c')
 
 prepare() {
     tar -xf data.tar.zst
