@@ -1,6 +1,6 @@
 # Maintainer: kay-ws <a3.works@gmail.com>
 pkgname=bcon
-pkgver=1.5.1
+pkgver=1.6.1
 pkgrel=1
 pkgdesc="GPU-accelerated terminal emulator for Linux console (DRM/KMS)"
 arch=('x86_64')
@@ -45,8 +45,8 @@ optdepends=(
 
 source=("bcon-${pkgver}.tar.gz::https://github.com/sanohiro/bcon/archive/refs/tags/v${pkgver}.tar.gz"
         "bcon-default.toml")
-sha256sums=('da176f788fea939166e260460b386430ff39eca020f0a6bf43cb84c5e2e5213c'
-            '34aaa8bc982699fb579a42c710ce68d2c1d0bf8e28daf2c8c78abe1f0bbd67f2')
+sha256sums=('205f41d5b379cb991495d39ca8c2b176ce0c3ed43c2c08ea3e9861ac99a8d3a3'
+            'af5168650c5ce8736308a6f5320519ddff676213aaa3c14f323eb14ceb14f538')
 
 prepare() {
     cd "$srcdir/bcon-$pkgver"
@@ -75,6 +75,9 @@ check() {
     #      fontconfig at template-generation time, so detected fonts vary
     #      by host (build machine vs end-user machine vs CI chroot). We
     #      keep the "[font]" heading and strip its body in both files.
+    #      The body ends at the first blank line (1.6.1-1): [font] is the
+    #      last live section, so ending it only at the next "[" heading
+    #      dropped every commented section after it from the comparison.
     rm -f "$srcdir/bcon-default-runtime.toml"
     ./target/release/bcon --init-config="$srcdir/bcon-default-runtime.toml" 2>/dev/null
 
@@ -86,6 +89,7 @@ check() {
         awk '
             /^# Config path: / { next }
             /^\[font\]$/      { in_font = 1; print; next }
+            /^$/ && in_font   { in_font = 0; print; next }
             /^\[/ && in_font  { in_font = 0; print; next }
             in_font           { next }
                               { print }

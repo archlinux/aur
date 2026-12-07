@@ -25,6 +25,12 @@ font_decrease = [
 font_reset = ["ctrl+0"]
 scroll_up = ["shift+pageup"]
 scroll_down = ["shift+pagedown"]
+select_left = ["shift+left"]
+select_right = ["shift+right"]
+select_up = ["shift+up"]
+select_down = ["shift+down"]
+select_home = ["shift+home"]
+select_end = ["shift+end"]
 ime_toggle = ["ctrl+shift+j"]
 reset_terminal = ["ctrl+shift+escape"]
 notification_panel = ["ctrl+shift+n"]
@@ -195,6 +201,16 @@ prev_tab = ["ctrl+pageup"]
 # [display]
 # prefer_external = true    # Prefer external monitors (HDMI/DP) over internal (eDP)
 # auto_switch = true        # Auto-switch to external monitor on hotplug connect
+# rotation = 0              # Display rotation in clockwise degrees: 0, 90, 180, 270
+#                           # For tablets / portrait monitors whose panel ships
+#                           # in a different physical orientation than expected.
+#                           # 0 = no rotation (default). Applied via GL projection
+#                           # transform (no hardware dependency).
+#                           # Caveat: LCD subpixel rendering assumes the panel's
+#                           # physical subpixel layout, so when rotation is 90/270
+#                           # switch font.render_mode to "grayscale" or set
+#                           # font.lcd_subpixel = "vrgb"/"vbgr" to match.
+#                           # Changing this at runtime requires a restart.
 #
 # Connector priority (when prefer_external = true):
 #   HDMI > DisplayPort > DVI > VGA > eDP (internal)
