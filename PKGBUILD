@@ -1,9 +1,9 @@
 # Maintainer: Alexis Rossfelder <rossfelderalexis@gmail.com>
 pkgname=discord-phoenix-bin
-pkgver=0.1.0.2383
+pkgver=0.1.0.2498
 pkgrel=1
-_build=gef01fa9
-pkgdesc="Native Rust Discord client, alpha AppImage (needs Discord alpha channel access)"
+_distro=2.0.1
+pkgdesc="Native Rust Discord client, alpha build (needs Discord alpha channel access)"
 arch=('x86_64')
 url="https://sunbird.tools/"
 license=('LicenseRef-custom')
@@ -11,33 +11,32 @@ depends=('alsa-lib' 'at-spi2-core' 'cairo' 'dbus' 'expat' 'gcc-libs' 'glib2' 'li
          'libx11' 'libxcb' 'libxcomposite' 'libxdamage' 'libxext' 'libxfixes' 'libxkbcommon'
          'libxkbcommon-x11' 'libxrandr' 'mesa' 'nspr' 'nss' 'pango' 'systemd-libs')
 optdepends=('discord-phoenix-sunbird: Sunbird plugin runtime and access-gate loader')
+makedepends=('brotli')
 provides=('discord-phoenix')
 conflicts=('discord-phoenix')
 options=('!strip' '!debug')
 install=$pkgname.install
-# Third-party mirror of Discord's unreleased alpha builds, the same one sunbird.tools
-# links to; it is not run by Discord or by this package. The checksum is the one
-# sunbird.tools lists for this build. Discord publishes no official download for it.
-_mirror="https://dl.redeem.saarland/desktop/${_build}"
-source=("discord-phoenix-${pkgver}.AppImage::$_mirror/linux-x64.AppImage"
+# The package is Discord's own Phoenix build (the one Sunbird recommends, from
+# update.sunbird.tools/discord.json) from Discord's package host, with the checksum Sunbird lists.
+_distrourl="https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/${_distro}/full.distro"
+source=("discord-phoenix-${pkgver}.distro::$_distrourl"
         "discord-phoenix.desktop")
-noextract=("discord-phoenix-${pkgver}.AppImage")
-sha256sums=('7e7680a32883220320924fa1b086624b41de2303f8e218d21f86723fc916d359'
+sha256sums=('1c12ce8e1bc7c5b6a90bcc2de2cf85f51de03947c76538f117e437ce8fa523d7'
             '5e6b531ac59351975b0bfa7780897bc44ba73d857ccffb19fa90db0e27439fe2')
 
 prepare() {
-	# Only the AppImage runtime runs here, to unpack the image. It is installed unpacked
-	# on purpose: run as an AppImage, Discord Phoenix writes its own desktop entry and
-	# icons into ~/.local/share, which duplicates this package's launcher (and bypasses
-	# the Sunbird wrapper).
-	chmod +x "$srcdir/discord-phoenix-${pkgver}.AppImage"
+	# The package is a brotli-compressed tarball whose "files" directory is the app. It is
+	# installed unpacked on purpose: it is not an AppImage, so Discord Phoenix doesn't write
+	# its own desktop entry and icons into ~/.local/share, which would duplicate this
+	# package's launcher (and bypass the Sunbird wrapper).
 	cd "$srcdir"
-	./discord-phoenix-${pkgver}.AppImage --appimage-extract >/dev/null
+	mkdir -p app
+	brotli -dc "discord-phoenix-${pkgver}.distro" | tar -x -C app --strip-components=1 files
 }
 
 package() {
 	install -d "$pkgdir/opt/discord-phoenix" "$pkgdir/usr/share"
-	cp -a "$srcdir/squashfs-root/usr" "$pkgdir/opt/discord-phoenix/usr"
+	cp -a "$srcdir/app" "$pkgdir/opt/discord-phoenix/usr"
 	# Hicolor icons and docs belong in /usr/share; the image's own desktop entry is
 	# replaced by ours.
 	mv "$pkgdir/opt/discord-phoenix/usr/share/icons" "$pkgdir/usr/share/icons"

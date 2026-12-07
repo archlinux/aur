@@ -1,4 +1,4 @@
 *.pkg.tar.*
 src/
 pkg/
-*.AppImage
+*.distro
