@@ -1,6 +1,6 @@
 pkgbase = kabutam
 	pkgdesc = Terminal-based stock and portfolio tracking tool
-	pkgver = 0.1.9
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://codeberg.org/tonrl/kabutam
 	arch = any
@@ -14,9 +14,11 @@ pkgbase = kabutam
 	depends = python-yfinance
 	depends = python-wcwidth
 	depends = python-jpholiday
+	depends = python-argcomplete
+	depends = python-beautifulsoup4
 	optdepends = pass: secret storage backend (default)
 	optdepends = libsecret: Secret Service secret storage backend
-	source = kabutam::git+https://codeberg.org/tonrl/kabutam.git#tag=v0.1.9
+	source = kabutam::git+https://codeberg.org/tonrl/kabutam.git#tag=v0.2.2
 	sha256sums = b9726d49be2f73d80e43c70f74006486117941d74e96791366004543d427d946
 
 pkgname = kabutam

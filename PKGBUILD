@@ -1,7 +1,7 @@
 # Maintainer: liqoxowz <hoswt4s3321399@gmail.com>
 
 pkgname=kabutam
-pkgver=0.1.9
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="Terminal-based stock and portfolio tracking tool"
 arch=('any')
@@ -13,6 +13,8 @@ depends=(
         'python-yfinance'
         'python-wcwidth'
         'python-jpholiday'
+        'python-argcomplete'
+        'python-beautifulsoup4'
 )
 
 optdepends=(
