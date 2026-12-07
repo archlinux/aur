@@ -1,6 +1,6 @@
 pkgbase = mirrorproxy-bin
 	pkgdesc = Mirror and download accelerator for GitHub, Docker, npm, PyPI, Cargo and more
-	pkgver = 1.8.3
+	pkgver = 1.8.4
 	pkgrel = 1
 	url = https://github.com/inbjo/MirrorProxy
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = mirrorproxy-bin
 	provides = mirrorproxy
 	conflicts = mirrorproxy
 	options = !debug
-	source = mirrorproxy-bin-1.8.3-LICENSE::https://raw.githubusercontent.com/inbjo/MirrorProxy/v1.8.3/LICENSE
+	source = mirrorproxy-bin-1.8.4-LICENSE::https://raw.githubusercontent.com/inbjo/MirrorProxy/v1.8.4/LICENSE
 	sha256sums = d12faa744c2f445332aa3c981453269c10157d920bc433abfc9945f55b1454d8
-	source_x86_64 = mirrorproxy-bin-1.8.3-x86_64.tar.gz::https://github.com/inbjo/MirrorProxy/releases/download/v1.8.3/mirrorproxy-client-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = ae80b1e8bbd3444020ea7ce74dd26ee2eb5be099bf891a29df8022bdbd4701f1
-	source_aarch64 = mirrorproxy-bin-1.8.3-aarch64.tar.gz::https://github.com/inbjo/MirrorProxy/releases/download/v1.8.3/mirrorproxy-client-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 32a0a8587815be32e6393058728a876ffad67676b2984699766993ebf5dce916
+	source_x86_64 = mirrorproxy-bin-1.8.4-x86_64.tar.gz::https://github.com/inbjo/MirrorProxy/releases/download/v1.8.4/mirrorproxy-client-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 9ade9b5123d5554308be63b2ac40b43b15f81cb229c0e1acde3de5117dfeb4a3
+	source_aarch64 = mirrorproxy-bin-1.8.4-aarch64.tar.gz::https://github.com/inbjo/MirrorProxy/releases/download/v1.8.4/mirrorproxy-client-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 5af9aec36d6d7ea2bddbff24690aa8078af65731c9d2d595d0e6b88869ec26fa
 
 pkgname = mirrorproxy-bin
