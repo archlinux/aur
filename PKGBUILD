@@ -1,6 +1,6 @@
 # Maintainer: ooxxcc <chinazp1@gmail.com>
 pkgname=alma-server-bin
-pkgver=0.4.1794
+pkgver=0.4.1804
 pkgrel=1
 pkgdesc="Headless Alma server: the full Alma agent backend without the desktop window, used from phone, browser or terminal, repackaged from the official Linux release"
 arch=('x86_64' 'aarch64')
@@ -22,8 +22,8 @@ sha256sums=('cfe6ac2e4224992c2b00e884acbf53212b1e1b5c7d487ae38a652439a847463d'
 source_x86_64=("alma-server-${pkgver}-linux-x64.tar.gz::https://github.com/yetone/alma-releases/releases/download/v${pkgver}/alma-server-${pkgver}-linux-x64.tar.gz")
 source_aarch64=("alma-server-${pkgver}-linux-arm64.tar.gz::https://github.com/yetone/alma-releases/releases/download/v${pkgver}/alma-server-${pkgver}-linux-arm64.tar.gz")
 
-sha256sums_x86_64=('72ca434c17c740426cf84c328c78ab1990f3346e9cc9cf2c25fd02ba1d8981f7')
-sha256sums_aarch64=('e3e0928a352dbf65f5df7a0d585072b4b0190c11261106a30e036a61b2eae693')
+sha256sums_x86_64=('3c1bf6d1ba5c47da611f8137fb6a9284c122bc8e843c962ae1345690d81fdd2a')
+sha256sums_aarch64=('9e60d431d752379d8a89d164f6f77c8818a7d8f4841a3ef0f71f66f3c8b77033')
 
 package() {
     local _suffix
@@ -42,11 +42,7 @@ package() {
 
     # 可选瘦身：手机 relay / 终端 CLI / API 无需浏览器 UI 与工具运行时（实测启动无缺失）
     if [[ "$SLIM" == 1 ]]; then
-        rm -rf "${pkgdir}/opt/alma-server/resources/web" \
-               "${pkgdir}/opt/alma-server/resources/bun" \
-               "${pkgdir}/opt/alma-server/resources/uv" \
-               "${pkgdir}/opt/alma-server/resources/lark-cli" \
-               "${pkgdir}/opt/alma-server/resources/rtk"
+        rm -rf "${pkgdir}/opt/alma-server/resources/web"                "${pkgdir}/opt/alma-server/resources/bun"                "${pkgdir}/opt/alma-server/resources/uv"                "${pkgdir}/opt/alma-server/resources/lark-cli"                "${pkgdir}/opt/alma-server/resources/rtk"
     fi
 
     install -Dm644 alma-server@.service -t "${pkgdir}/usr/lib/systemd/system"
