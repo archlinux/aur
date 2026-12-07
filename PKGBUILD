@@ -1,7 +1,7 @@
 # Maintainer: JP Roemer <jp+aur@roemer.im>
 
 pkgname=kconnect
-pkgver=0.5.26
+pkgver=0.5.28
 pkgrel=1
 pkgdesc='CLI utility that can be used to discover and securely access Kubernetes clusters across multiple operating environments.'
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,7 @@ conflicts=("${pkgname}-bin")
 source=(
     "${pkgname}_${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz"
 )
-sha256sums=('9f951f63eb8e7d5452cbfffcd6f09f2dd7239c914f86d2e320ffd17b224e3314')
+sha256sums=('3f7a47f09fbf7abc4ef84a38dd4dfa1ace47d8d90cc5c44ee495f767d952adc0')
 
 export GGO_ENABLED="0"
 export CGO_CPPFLAGS="${CPPFLAGS}"
