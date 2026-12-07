@@ -1,6 +1,6 @@
 pkgbase = omniroute
 	pkgdesc = Unified AI router with 160+ providers, RTK+Caveman compression, auto fallback, MCP/A2A, desktop, PWA, and OpenAI-compatible APIs.
-	pkgver = 3.8.54
+	pkgver = 3.8.55
 	pkgrel = 1
 	url = https://omniroute.online
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = omniroute
 	optdepends = nodejs-better-sqlite3: SQLite storage for local data
 	options = !strip
 	options = !emptydirs
-	source = https://registry.npmjs.org/omniroute/-/omniroute-3.8.54.tgz
-	sha256sums = 19b91105c0bdcc829b123b693e44abf754683d680183c1265a9af6c981f97de5
+	source = https://registry.npmjs.org/omniroute/-/omniroute-3.8.55.tgz
+	sha256sums = 419036b6fb8e9861eaa9d1400bdb133df671686e2c94cfc7c5a52bf5dc930b76
 
 pkgname = omniroute
