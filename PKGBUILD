@@ -1,6 +1,6 @@
 # Maintainer: Dmitriy Geels <dmitriy dot geels at gmail dot com>
 pkgname=rust-anything-bin
-pkgver=5.1.1
+pkgver=5.2.0
 pkgrel=1
 pkgdesc='Incrementally port applications to Rust and verify them against recorded behavior'
 arch=('x86_64' 'aarch64')
@@ -30,8 +30,8 @@ _asset="rust-anything-v${pkgver}"
 _release="$url/releases/download/v$pkgver"
 source_x86_64=("$_release/$_asset-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$_release/$_asset-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('fa95403075923fbd40169f9f02c44771ac674b981e75041affeec607deccf48f')
-sha256sums_aarch64=('2d4b565c156699a2eb84b73658001fab8c87f1e8f8b169a90cf47a989a84765a')
+sha256sums_x86_64=('6ed64b50643e2513e75cd9fe762ad191f9bc2da91bb5933b25e392d50c23e455')
+sha256sums_aarch64=('af1f405fb24bfb55dd1d558b4ee35e181c4e32c99bec35686e346030db486e05')
 
 package() {
   cd "$srcdir/$_asset-$CARCH-unknown-linux-gnu"
