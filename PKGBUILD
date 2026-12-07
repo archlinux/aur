@@ -2,7 +2,7 @@
 pkgname=spinframework-cli
 _realname=spin
 # renovate: datasource=github-tags depName=spinframework/spin
-pkgver=4.3.0
+pkgver=4.3.1
 pkgrel=1
 pkgdesc='an open source framework for building and running fast, secure, and composable cloud microservices with WebAssembly'
 arch=('x86_64')
@@ -36,4 +36,4 @@ package() {
   install -Dm0755 $_realname-$pkgver/target/$CARCH-unknown-linux-gnu/release/spin "$pkgdir"/usr/bin/spin-cli
 }
 
-sha256sums=('5c5c5759fa40912bc39c992e8c652212a97e0cd8f881baaa512e0c5eb829b60a')
+sha256sums=('91141a86589cd68e52aac00fb7f9c7e18bd56f57aaadb7fcf39d29106ca0048b')
