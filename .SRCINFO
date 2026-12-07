@@ -1,6 +1,6 @@
 pkgbase = pagesift-bin
 	pkgdesc = Local-first web and document ingestion engine
-	pkgver = 1.7.0
+	pkgver = 1.8.1
 	pkgrel = 1
 	url = https://github.com/yolow92/pagesift
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = pagesift-bin
 	provides = pagesift
 	conflicts = pagesift
 	options = !debug
-	source_x86_64 = pagesift-bin-1.7.0-x86_64.tar.gz::https://github.com/yolow92/pagesift/releases/download/v1.7.0/pagesift-v1.7.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = ed6cf80ce894cbb4b27c6ebdb4da4991357d8bc0758ac555677c45eb14fe95e9
-	source_aarch64 = pagesift-bin-1.7.0-aarch64.tar.gz::https://github.com/yolow92/pagesift/releases/download/v1.7.0/pagesift-v1.7.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = e5fce0c691e2d7831cc7962dc638fa53a42f6f28eb0ea84267dcdbc344561487
+	source_x86_64 = pagesift-bin-1.8.1-x86_64.tar.gz::https://github.com/yolow92/pagesift/releases/download/v1.8.1/pagesift-v1.8.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 2a9a038d4897b49c5253f05f968a49caaf6d3762e9be0072ccf5041367412e46
+	source_aarch64 = pagesift-bin-1.8.1-aarch64.tar.gz::https://github.com/yolow92/pagesift/releases/download/v1.8.1/pagesift-v1.8.1-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 7c67934ffa7011bb8a794bf5e68b3b9855749bf50efb04da108aa2d23761e073
 
 pkgname = pagesift-bin
