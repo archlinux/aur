@@ -1,6 +1,6 @@
 pkgbase = python-pytelegrambotapi-git
 	pkgdesc = Python Telegram bot api - git
-	pkgver = r3345.115464bc
+	pkgver = r9.4d33c38
 	pkgrel = 1
 	url = https://github.com/eternnoir/pyTelegramBotAPI
 	arch = any
