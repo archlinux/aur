@@ -5,7 +5,7 @@
 
 _pkgname="crosspaste"
 pkgname="${_pkgname}-desktop-bin"
-pkgver=2.3.1.2781
+pkgver=2.3.2.2845
 _mver="${pkgver%.*}"
 _pver="${pkgver##*.}"
 pkgrel=1
@@ -17,8 +17,8 @@ url="https://github.com/crosspaste/crosspaste-desktop"
 license=("AGPL-3.0-or-later")
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/$pkgver/${_pkgname}-${_mver}-${_pver}-linux-amd64.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/$pkgver/${_pkgname}-${_mver}-${_pver}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('5912e9cfca45e3e888c1ceda7db230b61fa1b2807a5e6fbbee227f3192468433')
-sha256sums_aarch64=('08857ade4a41949c2186febd891c6e9badfb2b6d12a1a6b4d9f88b88ef27d22d')
+sha256sums_x86_64=('23f6593f169ce0cd55a83c7fa97d2b78540ec141b987663fc7a8f7af46fb842c')
+sha256sums_aarch64=('d6952efcf7998e9e49386dab9fad782a54e6d9aa1ee4f519a8cdca70cbafb1f0')
 
 prepare() {
   sed -E \

@@ -1,6 +1,6 @@
 pkgbase = crosspaste-desktop-bin
 	pkgdesc = Universal Pasteboard Across Devices
-	pkgver = 2.3.1.2781
+	pkgver = 2.3.2.2845
 	pkgrel = 1
 	url = https://github.com/crosspaste/crosspaste-desktop
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = crosspaste-desktop-bin
 	license = AGPL-3.0-or-later
 	provides = crosspaste-desktop
 	conflicts = crosspaste-desktop
-	source_x86_64 = crosspaste-desktop-bin-2.3.1.2781-x86_64.tar.gz::https://github.com/crosspaste/crosspaste-desktop/releases/download/2.3.1.2781/crosspaste-2.3.1-2781-linux-amd64.tar.gz
-	sha256sums_x86_64 = 5912e9cfca45e3e888c1ceda7db230b61fa1b2807a5e6fbbee227f3192468433
-	source_aarch64 = crosspaste-desktop-bin-2.3.1.2781-aarch64.tar.gz::https://github.com/crosspaste/crosspaste-desktop/releases/download/2.3.1.2781/crosspaste-2.3.1-2781-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 08857ade4a41949c2186febd891c6e9badfb2b6d12a1a6b4d9f88b88ef27d22d
+	source_x86_64 = crosspaste-desktop-bin-2.3.2.2845-x86_64.tar.gz::https://github.com/crosspaste/crosspaste-desktop/releases/download/2.3.2.2845/crosspaste-2.3.2-2845-linux-amd64.tar.gz
+	sha256sums_x86_64 = 23f6593f169ce0cd55a83c7fa97d2b78540ec141b987663fc7a8f7af46fb842c
+	source_aarch64 = crosspaste-desktop-bin-2.3.2.2845-aarch64.tar.gz::https://github.com/crosspaste/crosspaste-desktop/releases/download/2.3.2.2845/crosspaste-2.3.2-2845-linux-aarch64.tar.gz
+	sha256sums_aarch64 = d6952efcf7998e9e49386dab9fad782a54e6d9aa1ee4f519a8cdca70cbafb1f0
 
 pkgname = crosspaste-desktop-bin
