@@ -1,6 +1,6 @@
 pkgbase = mex
 	pkgdesc = Terminal UI to browse and debug mDNS/DNS-SD on the local link — live services, records, queries, raw packets, and anomaly detection
-	pkgver = 3.5.3
+	pkgver = 3.6.0
 	pkgrel = 1
 	url = https://github.com/hrzlgnm/mex
 	arch = x86_64
@@ -11,10 +11,10 @@ pkgbase = mex
 	makedepends = rust
 	options = !strip
 	options = !emptydirs
-	source = mex-3.5.3.tar.gz::https://github.com/hrzlgnm/mex/archive/refs/tags/v3.5.3.tar.gz
-	source = mex-3.5.3.tar.gz.asc::https://github.com/hrzlgnm/mex/releases/download/v3.5.3/v3.5.3.tar.gz.asc
+	source = mex-3.6.0.tar.gz::https://github.com/hrzlgnm/mex/archive/refs/tags/v3.6.0.tar.gz
+	source = mex-3.6.0.tar.gz.asc::https://github.com/hrzlgnm/mex/releases/download/v3.6.0/v3.6.0.tar.gz.asc
 	validpgpkeys = 030E86C19549819CB9BA36B8A97DB931AA7EFF13
-	sha256sums = 862b67627fe38397c2f18fa97ff3cfdedbb0d9c81ed50abf3112715981c5e64c
+	sha256sums = 9c7cfa9dd6736fbe43e515a8ffb3cebf93a905f095674447cab2420038757d0b
 	sha256sums = SKIP
 
 pkgname = mex
