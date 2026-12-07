@@ -9,6 +9,8 @@ pkgdesc="Little Bash script for playing various internet radio stations"
 arch=('any')
 url="https://github.com/hakerdefo/${_name}"
 license=('CC0-1.0')
+provides=("${_name}")
+conflicts=("${_name}")
 depends=('bash' 'mpg123')
 makedepends=('git')
 

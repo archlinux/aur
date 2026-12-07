@@ -8,6 +8,8 @@ pkgbase = pmrp-git
 	makedepends = git
 	depends = bash
 	depends = mpg123
+	provides = pmrp
+	conflicts = pmrp
 	source = pmrp-git::git+https://github.com/hakerdefo/pmrp.git
 	sha256sums = SKIP
 
