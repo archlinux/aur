@@ -2,7 +2,7 @@
 _appname=typora
 pkgname="${_appname}-free-with-plugin"
 _pkgname=Typora
-pkgver=1.19.17
+pkgver=1.19.18
 _typoraver=0.11.18
 _electronversion=13
 pkgrel=1
@@ -34,7 +34,7 @@ source=(
 install="${pkgname}.install"
 source_aarch64=("${pkgname}-${_typoraver}-aarch64.deb::${_dlurl}/releases/download/v${_typoraver}/${_appname}_${_typoraver}_arm64.deb")
 source_x86_64=("${pkgname}-${_typoraver}-x86_64.deb::${_dlurl}/releases/download/v${_typoraver}/${_appname}_${_typoraver}_amd64.deb")
-sha256sums=('1a6d4d3bea37eb779d6fd367324a4881d4209054c2849effb52fd944f715d37c'
+sha256sums=('d01392aa697f1fdbcb66a8f65a5dec53ad41ad7a28f1d69bfde0df8197f8e640'
 			'9915d11804104e76bc74d76b2aaf3a24e41737527acaee7c7f7df03580439d9d')
 sha256sums_aarch64=('12ad46732c4da7d9414701c584fee942baf83b89165563f18ba03d859eb59ad8')
 sha256sums_x86_64=('a202935a754c4b7344cc947db143e12885e4a716ca5f70f607f0318c346bb6c6')
