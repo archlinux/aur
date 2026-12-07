@@ -2,7 +2,7 @@
 # Maintainer: jonahz <jonah.zuercher@adfinis.com>
 
 pkgname='bssh-bin'
-pkgver=0.2.3
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='SSH client for the Bastion'
 url='https://github.com/adfinis/bssh'
@@ -13,13 +13,13 @@ conflicts=('bssh')
 depends=('openssh')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/adfinis/bssh/releases/download/v${pkgver}/bssh-v${pkgver}-linux-arm64.tar.gz")
-sha256sums_aarch64=('e28599a1f61d8faf0a965873ec3dc97a373bf6ea40038dacb682140c6c052831')
+sha256sums_aarch64=('1aee8c9a19747bf249ee07f0c79b172f8b74462cb99275bfe109462cb54ad74a')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/adfinis/bssh/releases/download/v${pkgver}/bssh-v${pkgver}-linux-amd64.tar.gz")
-sha256sums_x86_64=('c7121475abe7f65c52c7d982671bca63951c13e849160c5243d17b46976d3e69')
+sha256sums_x86_64=('012310350f5e35b4e0a813dc7d6aa27f3981c6c3fc459c27f1e9eb00c713405d')
 
 package() {
-  cd ./bssh-v0.2.3-linux-amd64
+  cd ./bssh-v0.3.0-linux-amd64
   # bin
   install -Dm755 "./bssh" "${pkgdir}/usr/bin/bssh"
   # license
