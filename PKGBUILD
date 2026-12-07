@@ -60,7 +60,7 @@ package() {
 	install -D ${pkgname}-${pkgver}/templates/micro-colors.micro $pkgdir/usr/share/${pkgname}/templates/micro-colors.micro
 	install -D ${pkgname}-${pkgver}/templates/gtk.css $pkgdir/usr/share/${pkgname}/templates/gtk.css
 	install -D ${pkgname}-${pkgver}/templates/niri-colors.kdl $pkgdir/usr/share/${pkgname}/templates/niri-colors.kdl
-	install -D ${pkgname}-${pkgver}/templates-theme.el $pkgdir/usr/share/hellwal/${pkgname}/templates/hellwal-theme.el
+	install -D ${pkgname}-${pkgver}/templates/hellwal-theme.el $pkgdir/usr/share/${pkgname}/templates/hellwal-theme.el
 
 	# themes
 	install -D ${pkgname}-${pkgver}/themes/catppuccin.hellwal $pkgdir/usr/share/${pkgname}/themes/catppuccin.hellwal
