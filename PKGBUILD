@@ -3,7 +3,7 @@
 # The `synth` AUR name is an unrelated data generator, so this package is namespaced under absmach-.
 
 pkgname=absmach-synth-bin
-pkgver=0.1.6
+pkgver=0.1.7
 pkgrel=1
 pkgdesc='Open-source circuit compiler for engineers and AI agents'
 arch=(x86_64 aarch64)
@@ -16,8 +16,8 @@ source=("synth-$pkgver-LICENSE::https://raw.githubusercontent.com/absmach/synth/
 source_x86_64=("synth-$pkgver-linux-amd64::https://github.com/absmach/synth/releases/download/v$pkgver/synth-linux-amd64")
 source_aarch64=("synth-$pkgver-linux-arm64::https://github.com/absmach/synth/releases/download/v$pkgver/synth-linux-arm64")
 sha256sums=('0ebe78cbd230f066a0004ec5016574c562345d63b0a0fedd0a5000cf9236a582')
-sha256sums_x86_64=('dfb6487cd2d09e14765c883b0e8d6e7dfbbaf90e31f16c87ba23ede99718289a')
-sha256sums_aarch64=('a46333dd5e954d15ea5302b7f44b620b0f0e4b31cf5a043636f22d2ca481e242')
+sha256sums_x86_64=('4cd783516870e21b1d7b02b950488b529ad292e7d7cd54ca8444fd81a6440538')
+sha256sums_aarch64=('efa44cecf6a42650f1882e994d512029eec4083d43c61a7aec719b4e827dae62')
 
 package() {
   local arch_suffix=amd64
