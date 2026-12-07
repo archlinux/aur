@@ -5,14 +5,14 @@
 # repo (tag wallpapers-X.Y.Z, made by .github/workflows/wallpapers.yml); bump pkgver, then take
 # the checksum from that workflow.
 pkgname=uq-wallpapers
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="uQ's wallpaper collection: CC0 photos and paintings with time-of-day and season slideshows"
 arch=(any)
 url="https://github.com/asafelobotomy/uq"
 license=(CC0-1.0)
 source=("https://github.com/asafelobotomy/uq/releases/download/wallpapers-$pkgver/uq-wallpapers-$pkgver.tar")
-sha256sums=('5492b32bceacaffc40a0ad2cab547017cf1ad6fbf01ef6c148c4c8c6243bacc7')
+sha256sums=('82b7d91d84c045e002faf09d6f2a25e0ea2ccdb4759e2925fb9d90ecfdbf9bd2')
 
 package() {
   local dest="$pkgdir/usr/share/uq/wallpapers"
