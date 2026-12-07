@@ -3,19 +3,15 @@
 
 pkgname=sage-numerical-backends-gurobi
 pkgver=10.4
-pkgrel=1
+pkgrel=2
 pkgdesc='Gurobi mixed integer linear programming backend for SageMath'
 arch=(x86_64)
 url='https://github.com/mkoeppe/sage-numerical-backends-gurobi'
 license=(GPL-2.0-or-later)
-depends=(sagemath gurobi python-cysignals)
+depends=('sagemath<11' gurobi python-cysignals)
 makedepends=(cython python-build python-installer python-wheel python-setuptools)
 source=(https://github.com/mkoeppe/$pkgname/archive/v$pkgver/$pkgname-$pkgver.tar.gz)
 sha256sums=('05b2a6187ceeff6b91ae299a9651767b154ef2dbdc9805b3e766a6fda205b4e5')
-
-package() {
-	cd $_name-$pkgver
-}
 
 build() {
 	cd $pkgname-$pkgver

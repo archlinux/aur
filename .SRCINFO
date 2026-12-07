@@ -1,7 +1,7 @@
 pkgbase = sage-numerical-backends-gurobi
 	pkgdesc = Gurobi mixed integer linear programming backend for SageMath
 	pkgver = 10.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/mkoeppe/sage-numerical-backends-gurobi
 	arch = x86_64
 	license = GPL-2.0-or-later
@@ -10,7 +10,7 @@ pkgbase = sage-numerical-backends-gurobi
 	makedepends = python-installer
 	makedepends = python-wheel
 	makedepends = python-setuptools
-	depends = sagemath
+	depends = sagemath<11
 	depends = gurobi
 	depends = python-cysignals
 	source = https://github.com/mkoeppe/sage-numerical-backends-gurobi/archive/v10.4/sage-numerical-backends-gurobi-10.4.tar.gz
