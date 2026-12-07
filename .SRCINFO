@@ -11,6 +11,7 @@ pkgbase = stably-orca-git
 	makedepends = python
 	makedepends = unzip
 	makedepends = wayland
+	makedepends = cargo
 	depends = zlib
 	depends = hicolor-icon-theme
 	depends = gtk3

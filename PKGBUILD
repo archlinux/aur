@@ -29,6 +29,9 @@ makedepends=(
   'unzip'
   # Headers for the native Wayland clipboard helper compiled in build().
   'wayland'
+  # electron-builder's beforePack hook compiles the required Rust helper
+  # native/orca-terminal-host (shipped in resources/bin) with cargo.
+  'cargo'
 )
 provides=('stably-orca')
 conflicts=('stably-orca' 'stably-orca-bin')
