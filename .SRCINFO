@@ -1,6 +1,6 @@
 pkgbase = privacynotes-bin
 	pkgdesc = End-to-end encrypted notes, tasks, files, passwords, journal and bookmarks. (deb version)
-	pkgver = 0.921.8
+	pkgver = 0.974.1
 	pkgrel = 1
 	url = https://github.com/LifetimeLabsDev/PrivacyNotes.app
 	arch = x86_64
@@ -17,13 +17,13 @@ pkgbase = privacynotes-bin
 	depends = libsoup3
 	depends = webkit2gtk-4.1
 	provides = privacynotes
-	provides = privacynotes=0.921.8
+	provides = privacynotes=0.974.1
 	conflicts = privacynotes
 	conflicts = privacynotes-appimage-bin
 	options = !debug
-	source_x86_64 = privacynotes-0.921.8-x86_64.deb::https://github.com/LifetimeLabsDev/PrivacyNotes.app/releases/download/v0.921.8/PrivacyNotes_0.921.8_amd64.deb
-	sha256sums_x86_64 = 94b4c4626e91f7792d1b75249cc5669e9f9998267161111bee83779180a9e9cc
-	source_aarch64 = privacynotes-0.921.8-aarch64.deb::https://github.com/LifetimeLabsDev/PrivacyNotes.app/releases/download/v0.921.8/PrivacyNotes_0.921.8_arm64.deb
-	sha256sums_aarch64 = f05709dc12b3b325d0242d4995eaf6190313952974dab227545920a894413a75
+	source_x86_64 = privacynotes-0.974.1-x86_64.deb::https://github.com/LifetimeLabsDev/PrivacyNotes.app/releases/download/v0.974.1/PrivacyNotes_0.974.1_amd64.deb
+	sha256sums_x86_64 = 4190186372d964e1286509bad82cd70add69e9c2a6324340a1b9e3fb043cdc4c
+	source_aarch64 = privacynotes-0.974.1-aarch64.deb::https://github.com/LifetimeLabsDev/PrivacyNotes.app/releases/download/v0.974.1/PrivacyNotes_0.974.1_arm64.deb
+	sha256sums_aarch64 = ed013f3f0e396773397b44dba7d76749448599770564cf3e097235451cb303c0
 
 pkgname = privacynotes-bin
