@@ -2,7 +2,7 @@
 # Contributor: Luis Martinez <luis at martinez at disroot dot org>
 # Contributor: Caltlgin Stsodaat <contact@fossdaily.xyz>
 pkgname=jello-bin
-pkgver=2.0.0
+pkgver=2.1.0
 pkgrel=1
 pkgdesc="CLI tool to filter JSON and JSON Lines data with Python syntax. (Similar to jq)"
 arch=(
@@ -21,8 +21,8 @@ source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/kellyjonbrazil/jel
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${url}/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}-1_arm64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${url}/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}-1_amd64.deb")
 sha256sums=('1a404c97debd32c80005736bd368078ccc8f858c8ebafa2576b0c3919afb92c4')
-sha256sums_aarch64=('a7a644251c3cece2d1585aee4f9db452245a9b13c8530fc1701907145e8c6fb9')
-sha256sums_x86_64=('cf5043f276d3d0858df0afd42961cfc77a8cbf1e9342c5ad1ca952b3115f07fd')
+sha256sums_aarch64=('47a5741339db6b1c42bffec750c0888185fb975f7e45ac3d181a19253642d9b6')
+sha256sums_x86_64=('5cc7fc45726c7b1f6d8c94b742b643d8878622b9585f05d044185242946e1d01')
 prepare() {
 	bsdtar -xf "${srcdir}/data."*
 }
