@@ -6,6 +6,7 @@ pkgbase = ahven
 	arch = i686
 	arch = x86_64
 	license = ISC
+	makedepends = gprbuild
 	makedepends = sphinxcontrib-adadomain
 	depends = gcc-ada
 	source = https://www.ahven-framework.com/releases/ahven-2.9.tar.gz

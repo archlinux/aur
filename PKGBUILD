@@ -11,7 +11,7 @@ url=http://ahven-framework.com
 license=(ISC)
 
 depends=(gcc-ada)
-makedepends=(sphinxcontrib-adadomain)
+makedepends=(gprbuild sphinxcontrib-adadomain)
 
 source=(https://www.ahven-framework.com/releases/ahven-2.9.tar.gz)
 sha256sums=(35187a3833c2fe62710f47e5bde3ee1c32fd964bcedf2ca65c3f324e82a8a1fa)
