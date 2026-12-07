@@ -1,13 +1,13 @@
 pkgbase = gnatcoverage-bin
 	pkgdesc = Source and object coverage analysis tool.
 	pkgver = 26.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/AdaCore/gnatcoverage
 	arch = x86_64
 	license = GPL-3.0-only
-	depends = llvm
-	depends = valgrind
+	optdepends = llvm: to produce LLVM coverage data for gnatcov
 	provides = gnatcoverage
+	conflicts = gnatcoverage
 	source = https://github.com/alire-project/GNAT-FSF-builds/releases/download/gnatcov-26.2-1/gnatcov-x86_64-linux-26.2-1.tar.gz
 	source = COPYING3
 	sha256sums = 6a186a9ba103dbc21957124769a4b51f2ccf87d6af1d81f474496fc480089a48
