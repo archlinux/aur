@@ -3,8 +3,8 @@
 pkgname=magnolia-qda
 _name=Magnolia
 _name_lc=magnolia
-pkgver=2.3.1
-pkgrel=2
+pkgver=2.4.0
+pkgrel=1
 pkgdesc="Free and open-source qualitative data analysis software."
 arch=('x86_64')
 url="https://github.com/caledavis/$_name"
@@ -29,7 +29,7 @@ source=(
   "${pkgname}-${pkgver}.zip::${url}/archive/refs/tags/v${pkgver}.zip"
   "${pkgname}.desktop"
 )
-sha256sums=('f5f932e41bd7027b47eb02043ae33ec530cdc39041dd2f7ac6f9acaed0fd66b7'
+sha256sums=('0bae550dc76a1d06afe292dd06eba2575b13051bbddcecf419aa439d50b8f958'
             'ae872917b09c435709d674cf1b66deff859cad2b8401240acdc1af2218917137')
 options=('!lto')
 
