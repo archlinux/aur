@@ -2,7 +2,7 @@
 
 pkgname=seacas
 pkgver=2026.08.11
-pkgrel=2
+pkgrel=3
 pkgdesc="Sandia Engineering Analysis Code Access System: Exodus II, IOSS and mesh tools"
 arch=('x86_64')
 url="https://github.com/sandialabs/$pkgname"
@@ -20,7 +20,7 @@ depends=('glibc'
          'matio'
          'metis'
          'parmetis'
-         'zoltan'
+         'trilinos-zoltan'
          'fmt'
          'libx11'
          'zlib'
@@ -29,7 +29,7 @@ depends=('glibc'
          'aws-sdk-cpp'
          'kokkos'
          'faodel'
-         'pamgen'
+         'trilinos-pamgen'
          'robin-map'
          'hopscotch-map'
          'util-linux')
