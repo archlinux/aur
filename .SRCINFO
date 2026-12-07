@@ -1,0 +1,19 @@
+pkgbase = cmdshape-bin
+	pkgdesc = Filter noisy command output for coding agents with deterministic rules
+	pkgver = 0.9.6
+	pkgrel = 1
+	url = https://github.com/suppierk/cmdshape
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = cmdshape
+	conflicts = cmdshape
+	options = !debug
+	source = cmdshape-bin-0.9.6-LICENSE::https://raw.githubusercontent.com/suppierk/cmdshape/0.9.6/LICENSE
+	sha256sums = bb80ba2fa41f64905dce45936458857fa02d96910d38c49f862c0cbb73a2fef1
+	source_x86_64 = cmdshape-bin-0.9.6-x86_64.zip::https://github.com/suppierk/cmdshape/releases/download/0.9.6/cmdshape_0.9.6_linux_amd64.zip
+	sha256sums_x86_64 = 0b99b41f1b171953d3350b87a54c384284e0dcf7f13b657cba3652de343d9d29
+	source_aarch64 = cmdshape-bin-0.9.6-aarch64.zip::https://github.com/suppierk/cmdshape/releases/download/0.9.6/cmdshape_0.9.6_linux_arm64.zip
+	sha256sums_aarch64 = 369c6fa7844de0a46e51326bc7b99eb418c0f6c0f031e6230ef2ee6281945c38
+
+pkgname = cmdshape-bin
