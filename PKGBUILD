@@ -3,7 +3,7 @@
 # Contributor: David Birks <david@birks.dev>
 
 pkgname=aws-iam-authenticator
-pkgver=0.7.24
+pkgver=0.7.25
 pkgrel=1
 pkgdesc='A tool to use AWS IAM credentials to authenticate to a Kubernetes cluster'
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ makedepends=('go')
 provides=("${pkgname}")
 conflicts=("${pkgname}-bin" "${pkgname}-git")
 source=("${pkgname}_${pkgver}.tar.gz::https://github.com/kubernetes-sigs/aws-iam-authenticator/archive/v$pkgver.tar.gz")
-sha512sums=('0edfb78e5538025204eeb03be208a3f6ac39f534c16dd923c2e91c8aec0bb400ff1685fbde4b60113d4fa568c74f3bd5181e6b1af1f7536cc958cf6ccde1c0c4')
+sha512sums=('6db978bdb35abd3694741136150f7b71b4d1600a114f05eb0d1f34c9cfcf241f0e84274cea449b469375f2c1a634647a3a75dcdee9e5d9171302c4aab60527f1')
 
 export GGO_ENABLED="0"
 export CGO_CPPFLAGS="${CPPFLAGS}"
