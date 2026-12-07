@@ -1,6 +1,6 @@
 pkgbase = rustconn-ru
 	pkgdesc = Modern connection manager for SSH, RDP, VNC, SPICE and more (with Russian localization)
-	pkgver = 0.26.4
+	pkgver = 0.27.0
 	pkgrel = 1
 	url = https://github.com/zbndev/RustConn-ru
 	arch = x86_64
@@ -48,11 +48,11 @@ pkgbase = rustconn-ru
 	optdepends = tigervnc: External VNC client fallback
 	optdepends = virt-viewer: External SPICE client fallback
 	optdepends = waypipe: Wayland application forwarding for SSH connections
-	provides = rustconn=0.26.4
+	provides = rustconn=0.27.0
 	conflicts = rustconn
 	conflicts = rustconn-appimage
 	conflicts = rustconn-bin
-	source = RustConn-0.26.4-ru.1.tar.gz::https://github.com/zbndev/RustConn-ru/archive/refs/tags/v0.26.4-ru.1.tar.gz
-	sha256sums = 48ac361d30502dd0f05ace67570c70cc0c723520953823338c9cedae9ddeb367
+	source = RustConn-0.27.0-ru.1.tar.gz::https://github.com/zbndev/RustConn-ru/archive/refs/tags/v0.27.0-ru.1.tar.gz
+	sha256sums = 4743e5de387f5f692e46b931a4949a600f9ca01fd4bb677f836cc40240eaa849
 
 pkgname = rustconn-ru
