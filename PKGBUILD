@@ -1,5 +1,5 @@
 pkgname=disc-image-studio-rust-appimage
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Linux-native physical disc image generator, calibration wizard, and safe burning tool"
 arch=('x86_64')
@@ -11,7 +11,7 @@ conflicts=('disc-image-studio-rust')
 options=('!strip' '!debug')
 _appimage="DiscImageStudio-${pkgver}-x86_64.AppImage"
 source=("${_appimage}::${url}/releases/download/v${pkgver}/${_appimage}")
-sha256sums=('107988439b5da421e546eb9d12de79ce561d6827f1a5f7a7b2017016e3bdf783')
+sha256sums=('8480ee61b836f92975088f64b5d5924496a4117665c14c3b5d48ca5a02df6464')
 
 prepare() {
   chmod +x "${_appimage}"
