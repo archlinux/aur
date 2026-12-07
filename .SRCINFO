@@ -1,6 +1,6 @@
 pkgbase = babashka-bin
 	pkgdesc = A Clojure babashka for the grey areas of Bash.
-	pkgver = 1.13.230
+	pkgver = 1.13.231
 	pkgrel = 1
 	url = https://github.com/borkdude/babashka
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = babashka-bin
 	provides = babashka
 	conflicts = babashka
 	options = !debug
-	source_x86_64 = babashka-bin-1.13.230-linux-amd64-static.tar.gz::https://github.com/borkdude/babashka/releases/download/v1.13.230/babashka-1.13.230-linux-amd64-static.tar.gz
-	sha256sums_x86_64 = ffa98e905c75b6b13eb0b644b778219205180569bfe6004a3e35c3a9798a145d
-	source_aarch64 = babashka-bin-1.13.230-linux-aarch64-static.tar.gz::https://github.com/borkdude/babashka/releases/download/v1.13.230/babashka-1.13.230-linux-aarch64-static.tar.gz
-	sha256sums_aarch64 = d3935b08e8e2e81d1dd56be0ad72715cf1ebcd01cae6f8a6c909b5e4faa23884
+	source_x86_64 = babashka-bin-1.13.231-linux-amd64-static.tar.gz::https://github.com/borkdude/babashka/releases/download/v1.13.231/babashka-1.13.231-linux-amd64-static.tar.gz
+	sha256sums_x86_64 = 9ab4211e8570044ce0d92521393ee38a15a5acacbf694f9cce98a88c5cdcbfa8
+	source_aarch64 = babashka-bin-1.13.231-linux-aarch64-static.tar.gz::https://github.com/borkdude/babashka/releases/download/v1.13.231/babashka-1.13.231-linux-aarch64-static.tar.gz
+	sha256sums_aarch64 = e8aec8434509c49bc9b608f674a859cbb479ba62e92e70d73016068bfce377a2
 
 pkgname = babashka-bin
