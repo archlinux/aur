@@ -1,6 +1,6 @@
 pkgbase = pipette-desktop-git
 	pkgdesc = Pipette — Vial-compatible keyboard configurator (Git version)
-	pkgver = 0.5.0.r0.g5c0160ee
+	pkgver = 0.6.0.r0.g1d1884a
 	pkgrel = 1
 	url = https://github.com/darakuneko/pipette-desktop
 	arch = x86_64
