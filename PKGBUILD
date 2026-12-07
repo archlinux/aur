@@ -4,7 +4,7 @@
 
 pkgname=python-prospector
 _name=prospector
-pkgver=1.20.1
+pkgver=1.21.0
 pkgrel=1
 pkgdesc="Python static analysis tool"
 url="https://github.com/PyCQA/prospector/"
@@ -20,7 +20,7 @@ makedepends=('python-poetry'
 license=('GPL-2.0-only')
 arch=('any')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/${_name}-dev/${_name}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('f1515cd13dd18e9dcb38a99a24c9fe4f7bb7118c213c7019713be42de32174ed')
+sha256sums=('401a94bc3d14b557c718aa917d56996e6db6fbefaa62cceba7ecb9e13b493f20')
 
 build() {
 	cd "$_name-$pkgver"
