@@ -1,7 +1,7 @@
 # Maintainer: Kaz Walker <me@kaz.codes>
 pkgname=filmcraft-auto-bin
 _pkgname=filmcraft
-pkgver=0.21.0
+pkgver=0.21.1
 pkgrel=1
 pkgdesc='Open-source non-linear video editor written in pure Rust (official binary release)'
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ options=('!strip' '!debug')
 
 source_x86_64=("${_pkgname}-${pkgver}-linux-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("${_pkgname}-${pkgver}-linux-aarch64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('4023f8c864ee2bf9b66319cd5b6e719e66c5f49b892720ae78bf62253af8d39d')
-sha256sums_aarch64=('4ecac95cf69162bcf1d6e1b4742ff971754255a2b4ead7754eac2228df20da7e')
+sha256sums_x86_64=('899e882e0b09ecbb7f3903b3babc61e774fb9c517074e3f0c47afb1b91b9a172')
+sha256sums_aarch64=('1d4904136260dc566dc7335a7d7f2c101ba52f455aca1e43f45c2651dc296432')
 
 package() {
     cd "${_pkgname}-${pkgver}-linux-${CARCH}"
