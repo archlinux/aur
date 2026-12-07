@@ -1,7 +1,7 @@
 # Maintainer: Nils Pukropp <contact@narl.io>
 
 pkgname=proton-drive-for-linux
-pkgver=4.0.0
+pkgver=4.1.0
 pkgrel=1
 pkgdesc="Unofficial Proton Drive client: files-on-demand FUSE mount, CLI, GTK4 app and tray"
 arch=('x86_64')
@@ -27,7 +27,7 @@ options=('!lto')
 install=proton-drive.install
 source=("$pkgname-$pkgver.tar.gz::$_repo/archive/refs/tags/v$pkgver.tar.gz"
         "basemap-v1.pmtiles::https://github.com/narrrl/proton-rs/releases/download/basemap-v1/basemap-v1.pmtiles")
-sha256sums=('59cfe5dc1172be6fa73cda898cfe70081d74582e8064168dde3758ed765affa4'
+sha256sums=('6962b63f9ded4e81c61f0d91b234bcc2ea6f72104a5023d1591ac7f0c5853a80'
             'ce9acab1b7ed7f15b23e2365b1b6a580db79f4bc4421851ee673eff4c920d280')
 
 _srcname="proton-drive-linux-$pkgver"
