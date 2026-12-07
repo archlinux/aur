@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=caddyui-bin
-pkgver=2.70.0
+pkgver=2.71.0
 pkgrel=1
 pkgdesc="Self-hosted web UI for managing Caddy proxy hosts, redirects and certificates"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/caddyui_v${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/caddyui_v${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('0f6e1247bb2e2570a85f90802122b74d02b3720c64255bac57a1b5499da99607')
-sha256sums_aarch64=('0d0923716f50fa1d287b98e06a8abcffd49dddad0c43d1bbf6b8cb4127301998')
+sha256sums_x86_64=('d20c215fb83a5cbdb63039e5ac68ef17ccd296aa0dbfc7eab01bcccedc698a4d')
+sha256sums_aarch64=('9d08acc87e48a019560e79034c4a540eafd1fff1259aaeca73ee54c99bdbc0b6')
 
 package() {
   local _dir
