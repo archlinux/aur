@@ -1,11 +1,11 @@
 # Maintainer: Kazoku <k4zoku@pm.me>
 
 _pkgbase=dearsql
-_tag=f47fdbe16810f92db26d6311a16a865e814b1b10
+_tag=7f2cdc7c5aa7dadad8329fea5e2edd6c7e31eb4a
 _vcpkg_commit=77df67cfff9c12ccfdb52284e07c87c75092f723
 _mongo_patch_commit=bd93b56711a393a3c498991e023f94b7542832bb
 pkgname=${_pkgbase}
-pkgver=0.8.3
+pkgver=0.8.4
 pkgrel=1
 pkgdesc="Cross-platform SQL database client"
 arch=('x86_64')
@@ -36,7 +36,7 @@ source=(
     "vcpkg-${_vcpkg_commit}.tar.gz::https://github.com/microsoft/vcpkg/archive/${_vcpkg_commit}.tar.gz"
     "mongo-cmake-4.4.patch::https://raw.githubusercontent.com/microsoft/vcpkg/${_mongo_patch_commit}/ports/mongo-c-driver/cmake-4.4.patch"
 )
-sha256sums=('c6fb7a6d4aabe48be9f35eba97915fda2df8f1fce223b7fcfb7676ac11189eb6'
+sha256sums=('b4c09eb85ffaed74a331ed75f884ff7e8b86e839bd4abf11024281eacdbe6522'
             '0edebdc4f04b88ec608b1a35bff67132d4686e4059bb06a528c2664a5436937e'
             '138092b6f9a01ea46325fa55813350578719cf901c56e69166d7466ef2d03d84')
 
