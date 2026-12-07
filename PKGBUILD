@@ -3,7 +3,7 @@
 pkgname=gnatcoll-sqlite
 pkgdesc='GNAT Components Collection - SQLite database support.'
 pkgver=27.0w
-pkgrel=2
+pkgrel=3
 epoch=1
 
 _repo_name=gnatcoll-db
@@ -14,7 +14,7 @@ arch=(i686 x86_64)
 license=('GPL-3.0-or-later WITH GCC-exception-3.1')
 options=(!lto)
 
-depends=(gnatcoll-sql)
+depends=(gnatcoll-sql sqlite)
 makedepends=(gprbuild
              python-sphinx
              python-sphinx_rtd_theme
@@ -35,7 +35,9 @@ build()
     CFLAGS="${CFLAGS//-Wformat}"
     CFLAGS="${CFLAGS//-Werror=format-security}"
 
-    make setup BUILD=PROD prefix=/usr
+    # Link the system SQLite, rather than the outdated copy embedded in the sources.
+    #
+    make setup BUILD=PROD prefix=/usr GNATCOLL_SQLITE=external
     make -j1 GPRBUILD_OPTIONS="-R -cargs $CFLAGS -largs $LDFLAGS -gargs"
   
 
