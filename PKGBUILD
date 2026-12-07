@@ -9,6 +9,8 @@ pkgdesc="Playable Super Mario Bros NES-style Mario level editor"
 arch=('x86_64')
 url="https://github.com/ColinTr/${_gitrepo}"
 license=('MIT')
+provides=("${_name}")
+conflicts=("${_name}")
 depends=('libgcc' 'glibc' 'libstdc++' 'libglvnd' 'qt5-base' 'qt5-multimedia' 'hicolor-icon-theme')
 makedepends=('git')
 

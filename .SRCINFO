@@ -13,6 +13,8 @@ pkgbase = marioqt-git
 	depends = qt5-base
 	depends = qt5-multimedia
 	depends = hicolor-icon-theme
+	provides = marioqt
+	conflicts = marioqt
 	source = git+https://github.com/ColinTr/MarioQT.git#branch=master
 	source = marioqt.desktop
 	source = marioqt-icons.tar.gz
