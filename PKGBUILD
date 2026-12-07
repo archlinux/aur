@@ -1,21 +1,27 @@
 # Maintainer: Luis Martinez <luis dot martinez at disroot dot org>
 
 pkgname=jellex
-pkgver=0.5.7
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="TUI to filter JSON data with Python syntax"
-arch=('any')
+arch=(any)
 url="https://github.com/kellyjonbrazil/jellex"
-license=('MIT')
-depends=('jello' 'python-pygments' 'python-prompt_toolkit')
-makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+license=(MIT)
+depends=(jello python python-pygments python-prompt_toolkit)
+makedepends=(python-build python-installer python-setuptools python-wheel)
+checkdepends=(python-pytest)
 changelog=CHANGELOG
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('134dcf59909fd9870795c6a9e7e8daf4e6a0613712350077f186a950fe33b338')
+sha256sums=('e6dd329205647d7c0d6305af5ff610a9cbbd7af860e00e7b5c3001d92396d025')
 
 build() {
 	cd "$pkgname-$pkgver"
 	python -m build --wheel --no-isolation
+}
+
+check() {
+    cd "$pkgname-$pkgver"
+    pytest -x
 }
 
 package() {
