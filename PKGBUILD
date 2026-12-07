@@ -1,7 +1,7 @@
 # Maintainer: dom1torii <https://domitori.xyz>
 
 pkgname=yasp-bin
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1 
 pkgdesc='Cross-platform TUI CS2 server picker written in Go'
 arch=(x86_64)
@@ -12,7 +12,7 @@ _archive="yet-another-server-picker_Linux_x86_64"
 source=("${_archive}-${pkgver}.tar.gz::$url/releases/download/$pkgver/$_archive.tar.gz"
         "yasp.desktop"
         "icon-yasp-256.png")
-sha256sums=('eb7381240c4b161bdae03ff03a84e43675000258750471926b997f6552835904'
+sha256sums=('0b1717840128651e8a2787a24fab97f4613e3d181252e49b363e284c274b9b08'
             'SKIP'
             'SKIP')
 
