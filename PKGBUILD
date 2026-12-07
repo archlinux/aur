@@ -10,7 +10,7 @@
 
 set -u
 pkgname=pcsclite
-pkgver=2.5.4
+pkgver=2.5.5
 pkgrel=1
 pkgdesc="PC/SC Architecture smartcard middleware library"
 pkgdesc+=" (32-bit)"
@@ -40,6 +40,7 @@ provides=(
   'libpcsclite_real.so'
   'libpcscspy.so'
 )
+options=('!debug')
 validpgpkeys=('F5E11B9FFE911146F41D953D78A1B4DFE8F9C57E') # Ludovic Rousseau <rousseau@debian.org>
 source=(
   "git+https://github.com/LudovicRousseau/PCSC.git?signed#tag=${pkgver}"
@@ -47,7 +48,7 @@ source=(
   "systemd-unit-conflicts.diff"
   "0001-Allow-to-run-32-bit-pcscd-on-64-bit-systems.patch"
 )
-sha256sums=('ca20712dfd41f1384a2a933c34b00f69001ed2a7271e93398c5906fa557301ec'
+sha256sums=('ea3a15257e02680b247e7ad60c4f91c8bd520a112b2fd70539c239607f21556b'
             'f174b131908f6e8104e7a07654bba5a7b038f2cee97eed19389fbca85f922946'
             '30c1c2bdf57d8d27bd0b717d0804cbfba549d6507f74450a7924fc5b998a3067'
             '6623cfd64ce75c3c8a4274210a437f3d192908bd3b5505f5c529c2aebd581581')
