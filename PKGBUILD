@@ -6,10 +6,10 @@
 pkgname=randrctl
 pkgdesc="Lightweight profile based screen manager for X"
 pkgver=1.11.0
-pkgrel=6
+pkgrel=7
 arch=('any')
 url="http://github.com/koiuo/randrctl"
-license=('GPL3')
+license=('GPL-3.0-only')
 makedepends=('git' 'python-build' 'python-installer' 'python-pbr' 'python-wheel' 'python-hatchling' 'python-hatch-vcs')
 depends=('python' 'python-argcomplete' 'python-yaml' 'xorg-xrandr')
 optdepends=('bash-completion: bash shell prompt auto-completions')

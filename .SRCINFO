@@ -1,11 +1,11 @@
 pkgbase = randrctl
 	pkgdesc = Lightweight profile based screen manager for X
 	pkgver = 1.11.0
-	pkgrel = 6
+	pkgrel = 7
 	url = http://github.com/koiuo/randrctl
 	install = randrctl.install
 	arch = any
-	license = GPL3
+	license = GPL-3.0-only
 	makedepends = git
 	makedepends = python-build
 	makedepends = python-installer
