@@ -2,7 +2,7 @@
 
 pkgname=welp
 pkgver=1.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A very cool Wayland wallpaper daemon with shader transitions"
 arch=('x86_64' 'aarch64')
 url="https://github.com/qxb3/welp"
@@ -14,7 +14,7 @@ optdepends=(
   'vulkan-icd-loader: Vulkan backend'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/qxb3/welp/archive/v$pkgver.tar.gz")
-sha256sums=('c0a30e0100cb1e02eb78291d31c3c56c3433cb3cd619b93947c15a1c68669ce7')
+sha256sums=('3618a84d971d5c33415e51a39e60e162e4145a45d42dc4d3001b73fb42550e72')
 
 build() {
   cd "$pkgname-$pkgver"
