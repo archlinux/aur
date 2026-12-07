@@ -1,0 +1,22 @@
+pkgbase = kifix
+	pkgdesc = KI-Shell-Assistent für Linux (PyQt6; Ollama, Anthropic oder OpenAI-kompatibel)
+	pkgver = 1.1.0
+	pkgrel = 1
+	url = https://github.com/wergosam/kifix
+	arch = any
+	license = GPL-3.0-or-later
+	checkdepends = python-pytest
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = python-pyqt6
+	optdepends = python-keyring: API-Keys im Passwortspeicher (KDE Wallet) statt in config.json
+	optdepends = polkit: grafische Passwortabfrage beim Installieren fehlender Programme
+	optdepends = ksshaskpass: grafische sudo-Passwortabfrage unter KDE
+	optdepends = ollama: systemweite lokale KI (sonst richtet kifix eine eigene im Home-Verzeichnis ein)
+	source = kifix-1.1.0.tar.gz::https://github.com/wergosam/kifix/archive/v1.1.0.tar.gz
+	sha256sums = SKIP
+
+pkgname = kifix
