@@ -1,6 +1,6 @@
 pkgbase = filmcraft
 	pkgdesc = vibe coded clean-room reimplementation of Adobe Premiere Pro
-	pkgver = 0.21.0
+	pkgver = 0.21.1
 	pkgrel = 1
 	url = https://getartcraft.com/apps/filmcraft
 	arch = x86_64
@@ -11,8 +11,8 @@ pkgbase = filmcraft
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = libgcc
-	source = https://github.com/storytold/filmcraft/archive/refs/tags/v0.21.0/filmcraft-0.21.0.tar.gz
-	sha256sums = 50a3fc695259b3e2d301a239dcdee72d010826ef8f9b650a69fa0c3fade97faa
+	source = https://github.com/storytold/filmcraft/archive/refs/tags/v0.21.1/filmcraft-0.21.1.tar.gz
+	sha256sums = 508a630e70b96e7d187146eab0dce41887bd81262193b9bf2aba070f1e504101
 
 pkgname = filmcraft
 	depends = alsa-lib
