@@ -1,6 +1,6 @@
 pkgbase = codeg-server-bin
 	pkgdesc = Standalone server of Codeg, a collaborative multi-agent AI coding workspace (prebuilt binary)
-	pkgver = 0.51.1
+	pkgver = 0.52.0
 	pkgrel = 1
 	url = https://github.com/xintaofei/codeg
 	arch = x86_64
@@ -13,11 +13,11 @@ pkgbase = codeg-server-bin
 	provides = codeg-server
 	conflicts = codeg-server
 	options = !strip
-	source = LICENSE-0.51.1::https://raw.githubusercontent.com/xintaofei/codeg/v0.51.1/LICENSE
+	source = LICENSE-0.52.0::https://raw.githubusercontent.com/xintaofei/codeg/v0.52.0/LICENSE
 	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
-	source_x86_64 = codeg-server-linux-x64.tar.gz::https://github.com/xintaofei/codeg/releases/download/v0.51.1/codeg-server-linux-x64.tar.gz
-	sha256sums_x86_64 = b13991cdf4bbe1ec87979e13ad8680b105c37db636c8b9cdad0d0ce2099a83ba
-	source_aarch64 = codeg-server-linux-arm64.tar.gz::https://github.com/xintaofei/codeg/releases/download/v0.51.1/codeg-server-linux-arm64.tar.gz
-	sha256sums_aarch64 = 39f7ffa4c4462d44fb48a22af4c6f8c5f55b5d41feef055a98c44bdb440048da
+	source_x86_64 = codeg-server-linux-x64.tar.gz::https://github.com/xintaofei/codeg/releases/download/v0.52.0/codeg-server-linux-x64.tar.gz
+	sha256sums_x86_64 = ca92ba3b64023dba481137212dfd59064a733ac936785f4e649b0fd6b88cafa4
+	source_aarch64 = codeg-server-linux-arm64.tar.gz::https://github.com/xintaofei/codeg/releases/download/v0.52.0/codeg-server-linux-arm64.tar.gz
+	sha256sums_aarch64 = 95d5b898121e12c6c22aede39a594fa2da2ee9ca041278166b656330a53bdff5
 
 pkgname = codeg-server-bin
