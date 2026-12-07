@@ -78,7 +78,7 @@ package()
 
     # Install the documentation.
     install -Dm644 "${srcdir}"/"${pkgname}"/README.md "${pkgdir}"/usr/share/doc/"${pkgname}"/
-    cp -r "${srcdir}"/"${pkgname}"/doc/* "${pkgdir}"/usr/share/doc/"${pkgname}"/
+    cp -R "${srcdir}"/"${pkgname}"/doc/* "${pkgdir}"/usr/share/doc/"${pkgname}"/
 
     cd "${pkgdir}"/usr/share/doc/"${pkgname}"/ || exit 1
     declare -r _list="$(ls -l)"
