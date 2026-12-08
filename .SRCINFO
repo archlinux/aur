@@ -1,26 +1,23 @@
 pkgbase = kiri
 	pkgdesc = A small, fast container runtime for macOS, Windows and Linux with free Ngrok alternative
-	pkgver = 0.3.0
-	pkgrel = 3
+	pkgver = 0.3.2
+	pkgrel = 1
 	url = https://runkiri.com/
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
 	makedepends = cargo
-	depends = kiri-lite=0.3.0
-	depends = libwebkit2gtk-4.1.so=0-64
-	depends = libgtk-3.so=0-64
-	depends = libgdk-3.so=0-64
-	depends = libgdk_pixbuf-2.0.so=0-64
-	depends = libjavascriptcoregtk-4.1.so=0-64
-	depends = libgobject-2.0.so=0-64
-	depends = libglib-2.0.so=0-64
-	depends = libgcc_s.so=1-64
-	optdepends = docker: use the docker cli with kiri
+	depends = kiri-lite=0.3.2
+	depends = gtk3
+	depends = gdk-pixbuf2
+	depends = webkit2gtk-4.1
+	depends = glib2
+	depends = libgcc
+	depends = docker
 	optdepends = docker-compose: use docker compose with kiri
 	optdepends = docker-buildx: use docker buildx with kiri
 	options = !lto
-	source = kiri-0.3.0.tar.gz::https://github.com/libracoder/kiri/archive/refs/tags/v0.3.0.tar.gz
-	sha512sums = 491f58a965a185eb0c123c18f426e66ab824edb206b4b95928c7f7e4498020a080bff00f2da5559af24352eabfb74f3c47807cad66a3c0f8fa9a1ceccf9fd813
+	source = kiri-0.3.2.tar.gz::https://github.com/libracoder/kiri/archive/refs/tags/v0.3.2.tar.gz
+	sha512sums = 60f01657a8804e61f3d9a617e6f18db97ad3426eab0caba47d6fb0fe3d09e6cf2466fb05376edafa0c2c7901bb3b4872c48d7f33740c8fc9d3892836181cd107
 
 pkgname = kiri

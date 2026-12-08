@@ -11,14 +11,11 @@ makedepends=(
 )
 depends=(
 	"kiri-lite=$pkgver"
-	'libwebkit2gtk-4.1.so=0-64'
-	'libgtk-3.so=0-64'
-	'libgdk-3.so=0-64'
-	'libgdk_pixbuf-2.0.so=0-64'
-	'libjavascriptcoregtk-4.1.so=0-64'
-	'libgobject-2.0.so=0-64'
-	'libglib-2.0.so=0-64'
-	'libgcc_s.so=1-64'
+	'gtk3'
+	'gdk-pixbuf2'
+	'webkit2gtk-4.1'
+	'glib2'
+	'libgcc'
 	'docker'
 )
 options=(!lto)
