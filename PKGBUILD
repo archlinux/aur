@@ -6,7 +6,7 @@ _major=25
 _minor=0
 _patch=5.1
 _java_version=$_major.$_minor.$_patch
-_build=635.102
+_build=635.117
 pkgver="${_java_version}b${_build}"
 pkgrel=1
 pkgdesc="OpenJDK Java $_major runtime with some fixes and enhancements by JetBrains"
@@ -22,7 +22,7 @@ provides=("java-runtime=$_major" "java-runtime-headless=$_major" "java-environme
 _zipname="jbr_jcef-$_java_version-linux-x64-b$_build.tar.gz"
 install=$pkgname.install
 source=("https://cache-redirector.jetbrains.com/intellij-jbr/${_zipname}")
-b2sums=('de2b78c1c2efa536110f90926116da3f66c02ef693ab8e1230beeffb919f938121a0e62034071bb1ba06ce22b870c43fe2da6ff954e084ab0602fe70a57e4df8')
+b2sums=('9bc0e0fcd5e434193869a9e2aea7aac0fbe588352438c1e87ca2e116c3ea6035ff12255ecd8bae4fdfde6c043e2145bd05e2ea8a0966f226e85062f92c05726a')
 
 package() {
     rm "$srcdir/$_zipname"

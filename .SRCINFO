@@ -1,6 +1,6 @@
 pkgbase = jre-jetbrains
 	pkgdesc = OpenJDK Java 25 runtime with some fixes and enhancements by JetBrains
-	pkgver = 25.0.5.1b635.102
+	pkgver = 25.0.5.1b635.117
 	pkgrel = 1
 	url = https://github.com/JetBrains/JetBrainsRuntime
 	install = jre-jetbrains.install
@@ -20,7 +20,7 @@ pkgbase = jre-jetbrains
 	replaces = jetbrains-jre
 	options = !strip
 	options = !debug
-	source = https://cache-redirector.jetbrains.com/intellij-jbr/jbr_jcef-25.0.5.1-linux-x64-b635.102.tar.gz
-	b2sums = de2b78c1c2efa536110f90926116da3f66c02ef693ab8e1230beeffb919f938121a0e62034071bb1ba06ce22b870c43fe2da6ff954e084ab0602fe70a57e4df8
+	source = https://cache-redirector.jetbrains.com/intellij-jbr/jbr_jcef-25.0.5.1-linux-x64-b635.117.tar.gz
+	b2sums = 9bc0e0fcd5e434193869a9e2aea7aac0fbe588352438c1e87ca2e116c3ea6035ff12255ecd8bae4fdfde6c043e2145bd05e2ea8a0966f226e85062f92c05726a
 
 pkgname = jre-jetbrains
