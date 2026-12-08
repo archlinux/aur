@@ -2,7 +2,7 @@
 # Builds tailor from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-tailor
 _app=tailor
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="Settings and appearance hub for Hyprland: themes, fonts, cursor, keyboard, touchpad, brightness, night light and default apps"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ optdepends=('hyprsunset: night light' 'qt6ct: Qt apps follow the Qt settings' 'k
 makedepends=('cargo')
 conflicts=('tailor')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('80b669bffec557740fa843a22916cc02c146803036216f87618d774deac62d66')
+sha256sums=('64e25113250d0f6c5eec313e5bc0660138b1612f42369c6a69a2ea86f33b615d')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
@@ -38,6 +38,7 @@ package() {
   cd "soroi-desktop-$_app-v$pkgver"
   install -Dm755 target/release/tailor "$pkgdir/usr/bin/tailor"
   install -Dm644 apps/tailor/assets/tailor.desktop "$pkgdir/usr/share/applications/tailor.desktop"
+  install -Dm644 apps/tailor/assets/tailor.shortcuts "$pkgdir/usr/share/beacon/shortcuts/tailor.shortcuts"
   for s in 32 48 64 128 256 512; do
     install -Dm644 "apps/tailor/assets/icons/tailor-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/tailor.png"
   done
