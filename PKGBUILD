@@ -10,7 +10,7 @@
 # -- that instance returns a 404 on anonymous fetches even for public
 # repos, confirmed on the now-archived scaffold-arch-package.
 pkgname=washy-washy-cli-bin
-pkgver=4.0.4
+pkgver=4.0.5
 pkgrel=1
 pkgdesc="Turns a JSON chart of laundry piles into a phone PDF and a printable PDF"
 arch=('x86_64' 'aarch64')
@@ -57,10 +57,10 @@ source_aarch64=(
 # against. Not updpkgsums: it resolves $CARCH from the machine running
 # it, so a single-arch runner can only ever correctly checksum its own
 # arch. See rules/packaging.md.
-sha256sums_x86_64=('9d51061fa55095b45e932901e594385c49729869e3378bf630b7fc9e5de839ad'
-                    '0d52bf282a9a270a590f69ad3ab774b859f690dd8ba9004dbbbd67749d13eee9')
-sha256sums_aarch64=('acdc9e4260c4a43c8852be68fdd34548e3b54c22b442f4089eec41222df04818'
-                    '0d52bf282a9a270a590f69ad3ab774b859f690dd8ba9004dbbbd67749d13eee9')
+sha256sums_x86_64=('c89db4ff6cdd39021f4f7488251281fdb1650287c717cc228640619c71e1cea3'
+                    '31cabd6347cdde9f02f9cd8cc1dd83e830fcdeef66a5a11678a9b5c73373607c')
+sha256sums_aarch64=('6ffd4b41b7b42b3bf25578a4f4a2aa3473824056fc1cf91ab559d51299ea1600'
+                    '31cabd6347cdde9f02f9cd8cc1dd83e830fcdeef66a5a11678a9b5c73373607c')
 
 # No LICENSE install: this PKGBUILD lives alone in the AUR git repo, with
 # nothing else from the upstream checkout beside it, and it isn't in
