@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Maintainer: Fabio Di Giorgio <ravnos at duck dot com>
 pkgname=fake-systemd-bin
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='systemctl and journalctl compatibility layer for systems without systemd (prebuilt static binary)'
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ conflicts=('fake-systemd' 'systemd')
 options=('!strip' '!debug')
 source_x86_64=("https://github.com/0cool-f/fake-systemd/releases/download/v$pkgver/fake-systemd-$pkgver-x86_64-linux-musl.tar.gz")
 source_aarch64=("https://github.com/0cool-f/fake-systemd/releases/download/v$pkgver/fake-systemd-$pkgver-aarch64-linux-musl.tar.gz")
-sha256sums_x86_64=('500edd067471b2d6229e0b3459d52ef7145da3212721cacbf8f2c60fcb3715ac')
-sha256sums_aarch64=('e971a697d1d517d988e96d1b061192b6c1468a809f627b809c930336f96c0711')
+sha256sums_x86_64=('6db29d9cac8252b6dabd8272234cbdf409b2f2c9ab181eba60cd021eb63f01ea')
+sha256sums_aarch64=('987193e809c7d80e3f97b2e477cb05478662df07bfdc40d8849f796830fb1c8c')
 
 package() {
     case $CARCH in
