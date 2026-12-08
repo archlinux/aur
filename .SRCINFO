@@ -1,6 +1,6 @@
 pkgbase = r-matrixqcvis
 	pkgdesc = Shiny-based interactive data-quality exploration for omics data
-	pkgver = 1.20.2
+	pkgver = 1.22.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/MatrixQCvis
 	arch = any
@@ -38,7 +38,7 @@ pkgbase = r-matrixqcvis
 	optdepends = r-knitr
 	optdepends = r-statmod
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/MatrixQCvis_1.20.2.tar.gz
-	sha256sums = ba2b135f10b7e91b780e8bb39d26dcd2a578cfcc778391fa08ece5a79df466ba
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/MatrixQCvis_1.22.0.tar.gz
+	sha256sums = b18b5d327c6c4f90e3004196dfc986e4d1cf8d0daf43deba28ed2251badcc927
 
 pkgname = r-matrixqcvis
