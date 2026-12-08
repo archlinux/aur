@@ -2,7 +2,7 @@
 
 _pkgname=ScreenCraft
 pkgname=screencraft-git
-pkgver=0.0.0.r167.gcd52362
+pkgver=0.0.0.r175.g743e8cd
 pkgrel=1
 url="https://${pkgname%-git}.mdnlabs.dev"
 _url="https://github.com/MarshallNickolauson/$_pkgname"
@@ -39,6 +39,7 @@ _srcenv() {
 	fi
 	export CARGO_PROFILE_RELEASE_OPT_LEVEL=3
 	CFLAGS+=' -fno-lto'
+	RUSTFLAGS+=" --remap-path-prefix $PWD=/"
 	export CARGO_TARGET_DIR=target
 	export RUSTUP_TOOLCHAIN=stable
 }
@@ -53,8 +54,8 @@ prepare() {
 pkgver() {
 	cd "$_pkgname"
 	git tag v0.0.0 a32cb8c ||:
-	git describe --long --tags --abbrev=7 --match="v*" HEAD |
-			sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+	git describe --long --tags --abbrev=7 --match='v*' --exclude '*-nightly*' HEAD |
+		sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 build() {

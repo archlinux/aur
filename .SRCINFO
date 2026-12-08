@@ -1,6 +1,6 @@
 pkgbase = screencraft-git
 	pkgdesc = vibe coded clean-room reimplementation of Screen Studio(Git HEAD)
-	pkgver = 0.0.0.r167.gcd52362
+	pkgver = 0.0.0.r175.g743e8cd
 	pkgrel = 1
 	url = https://screencraft.mdnlabs.dev
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = screencraft-git
 	depends = libxtst
 	depends = pipewire-v4l2
 	depends = xdg-desktop-portal
-	provides = ScreenCraft=0.0.0.r167.gcd52362
+	provides = ScreenCraft=0.0.0.r175.g743e8cd
 	conflicts = ScreenCraft
 	options = !lto
 	source = git+https://github.com/MarshallNickolauson/ScreenCraft.git
