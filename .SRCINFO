@@ -1,6 +1,6 @@
 pkgbase = android-cli
 	pkgdesc = Google Android CLI prebuilt binary
-	pkgver = 1.1.16919734
+	pkgver = 1.1.17123800
 	pkgrel = 1
 	url = https://developer.android.com/tools/agents/android-cli
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = android-cli
 	depends = glibc
 	options = !strip
 	options = !debug
-	source_x86_64 = android-cli-1.1.16919734-x86_64::https://dl.google.com/android/cli/1.1.16919734/linux_x86_64/android-cli
+	source_x86_64 = android-cli-1.1.17123800-x86_64::https://dl.google.com/android/cli/1.1.17123800/linux_x86_64/android-cli
 	source_x86_64 = LICENSE
-	sha256sums_x86_64 = 9803784ddf24d4699929eece519ffa8b066afa9a2b93bd58749b3c6d2caaeeec
+	sha256sums_x86_64 = 1350e4f182015b833f5e9e80ca7cde8d14f9f6078d110d44fbef87b21556c93f
 	sha256sums_x86_64 = 65c32078048f3fdb0ab70bd7d287d78c45a0d8e20a71b23b7ac1bf5e2e87729e
 
 pkgname = android-cli

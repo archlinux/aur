@@ -1,5 +1,5 @@
 pkgname=android-cli
-pkgver=1.1.16919734
+pkgver=1.1.17123800
 pkgrel=1
 pkgdesc='Google Android CLI prebuilt binary'
 arch=('x86_64')
@@ -13,7 +13,7 @@ source_x86_64=(
   'LICENSE'
 )
 sha256sums_x86_64=(
-  '9803784ddf24d4699929eece519ffa8b066afa9a2b93bd58749b3c6d2caaeeec'
+  '1350e4f182015b833f5e9e80ca7cde8d14f9f6078d110d44fbef87b21556c93f'
   '65c32078048f3fdb0ab70bd7d287d78c45a0d8e20a71b23b7ac1bf5e2e87729e'
 )
 
