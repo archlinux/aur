@@ -1,6 +1,6 @@
 # Maintainer: Vendetta1871
 pkgname=skvirt-git
-pkgver=r17.4134f51
+pkgver=r18.b4061a8
 pkgrel=1
 pkgdesc="Touch-driven on-screen keyboard for fcitx5 on KWin (Wayland)"
 arch=('x86_64')
