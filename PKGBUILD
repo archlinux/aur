@@ -1,7 +1,7 @@
 # Maintainer: Athulkrishna <athulkrishnasv2015@gmail.com>
 pkgname=craft-anything-bin
 _pkgname=craft-anything
-pkgver=0.6.1
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Understand how any software works, and craft your own (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ conflicts=("$_pkgname")
 options=('!strip')
 source_x86_64=("$_pkgname-$pkgver-linux-x86_64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-linux-aarch64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-aarch64.tar.gz")
-sha256sums_x86_64=('83ec0730c9117f399122b315c63ed4c3a8d31ac55bddd74cb8b33cd2f76ef704')
-sha256sums_aarch64=('b4255ac806e2a598b9fc6dba4e8ed2190e49baafd2f68dd7e037f3294e472941')
+sha256sums_x86_64=('841e9967166df83413f03642c367716fd3f0f0175d5b3dc8617d5e79502b9df5')
+sha256sums_aarch64=('6578e92a0749ddef28a97eac93f7a52d73e8599932b34c9c0a0b0c91a3d0c6a9')
 
 package() {
 	local _root="$srcdir/$_pkgname-$pkgver-linux-$CARCH"
