@@ -1,6 +1,6 @@
 pkgbase = mpd-discord-rpc
 	pkgdesc = Displays metadata of currently playing song from MPD in Discord using Rich Presence
-	pkgver = 1.11.1
+	pkgver = 1.12.0
 	pkgrel = 2
 	url = https://github.com/JakeStanger/mpd-discord-rpc
 	arch = i686
@@ -14,7 +14,7 @@ pkgbase = mpd-discord-rpc
 	depends = libgcc
 	depends = openssl
 	options = !lto
-	source = mpd-discord-rpc-1.11.1.tar.gz::https://github.com/JakeStanger/mpd-discord-rpc/archive/refs/tags/v1.11.1.tar.gz
-	sha256sums = 511a40549605d0a4b288a4e089bf449a76cc5508de1d4aacfe55a8ee79f9677a
+	source = mpd-discord-rpc-1.12.0.tar.gz::https://github.com/JakeStanger/mpd-discord-rpc/archive/refs/tags/v1.12.0.tar.gz
+	sha256sums = 8b67f8aa9a92a7b3eccfc8cfd9b1d844da87ae6b77b0a2cc9c33a1d1ab89cf89
 
 pkgname = mpd-discord-rpc
