@@ -1,6 +1,6 @@
 pkgbase = plasma-drop
 	pkgdesc = KDE Plasma 6 dropdown app launcher for Wayland (Yakuake-style for any app)
-	pkgver = 1.18.3
+	pkgver = 1.18.5
 	pkgrel = 1
 	url = https://github.com/SkeLLLa/plasma-drop
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = plasma-drop
 	depends = glibc
 	depends = libgcc
 	depends = kwin
-	source = plasma-drop-1.18.3.tar.gz::https://github.com/SkeLLLa/plasma-drop/archive/v1.18.3.tar.gz
-	sha256sums = 41dc03da57f673181163d476081b674f7def823c5b456fdd1dc8f6ad063f0dcd
+	source = plasma-drop-1.18.5.tar.gz::https://github.com/SkeLLLa/plasma-drop/archive/v1.18.5.tar.gz
+	sha256sums = 8825a1604fa9edc1768375413f36dff93ae133816569eac67651347334a2737a
 
 pkgname = plasma-drop
