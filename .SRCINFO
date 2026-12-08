@@ -1,6 +1,6 @@
 pkgbase = dr14_tmeter
 	pkgdesc = Compute the DR14 dynamic range value of audio files
-	pkgver = 2.2.0
+	pkgver = 2.3.0
 	pkgrel = 1
 	url = https://github.com/simon-r/dr14_t.meter
 	arch = any
@@ -18,7 +18,7 @@ pkgbase = dr14_tmeter
 	optdepends = python-scipy: --compress option
 	optdepends = python-mutagen: --tag option
 	conflicts = python-dr14_tmeter
-	source = dr14_tmeter-2.2.0.tar.gz::https://github.com/simon-r/dr14_t.meter/archive/refs/tags/v2.2.0.tar.gz
-	sha256sums = 125733b8dc99ec48beaa57293efb23dd937a7bf8342be7cccbd61ca6f33ff56b
+	source = dr14_tmeter-2.3.0.tar.gz::https://github.com/simon-r/dr14_t.meter/archive/refs/tags/v2.3.0.tar.gz
+	sha256sums = 2b0f2604cc3f40cc17a3b174cbfe75aa7cfe3ba03e0c99f23c1885458e83cafe
 
 pkgname = dr14_tmeter

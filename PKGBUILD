@@ -3,7 +3,7 @@
 
 _name=dr14_t.meter
 pkgname=dr14_tmeter
-pkgver=2.2.0
+pkgver=2.3.0
 pkgrel=1
 pkgdesc="Compute the DR14 dynamic range value of audio files"
 arch=(any)
@@ -16,7 +16,7 @@ optdepends=('python-matplotlib: plotting options'
             'python-mutagen: --tag option')
 conflicts=(python-dr14_tmeter)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('125733b8dc99ec48beaa57293efb23dd937a7bf8342be7cccbd61ca6f33ff56b')
+sha256sums=('2b0f2604cc3f40cc17a3b174cbfe75aa7cfe3ba03e0c99f23c1885458e83cafe')
 
 build() {
   cd "$_name-$pkgver"
