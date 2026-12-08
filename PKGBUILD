@@ -1,12 +1,12 @@
-# Maintainer: fr0stb1rd@proton.me
+# Maintainer: fr0stb1rd <fr0stb1rd@proton.me>
 
 pkgname=open-suite-bin
 _name=open-suite
-pkgver=20261207.213215
+pkgver=20261208.045231
 pkgrel=1
 pkgdesc='Intercepting proxy and web app security testing suite'
-arch=('x86_64')
-url='https://github.com/scottsturrock/open-suite'
+arch=('x86_64' 'aarch64')
+url='https://github.com/open-web-security/open-suite'
 # Open Suite itself is AGPL-3.0 (the project states "v3.0", with no "or later").
 # The AppImage also carries its own runtime and tools under their own licences:
 # Temurin JDK (GPL-2.0 with Classpath Exception), OWASP ZAP (Apache-2.0),
@@ -41,6 +41,10 @@ depends=(
   'pango'
   'systemd-libs'
 )
+# The x86_64 AppImage carries its own Chromium and chromedriver. The aarch64 one
+# has none (upstream builds no Chromium for 64-bit ARM Linux) and uses the
+# system's; Arch's chromium package ships chromedriver as well.
+depends_aarch64=('chromium')
 makedepends=('libarchive')
 optdepends=(
   'python: brands the testing browser window with the Open Suite icon'
@@ -55,12 +59,15 @@ options=('!strip' '!debug')
 # Upstream tags are build timestamps (YYYYMMDD-HHMMSS). A pkgver may not contain
 # a hyphen, so the tag's hyphen is written as a dot in pkgver and undone here.
 _tag="${pkgver/./-}"
-_appimage="${pkgname}-${pkgver}-x86_64.AppImage"
-noextract=("${_appimage}")
-source=("${_appimage}::${url}/releases/download/${_tag}/opensuite-x86_64.appimage"
-        'open-suite.desktop')
-sha256sums=('ed74ac62c7d3fd35176ef988b8d470e5a517b23f2832c7d76d9956e901ae6d48'
-            '7d3d69acafc2cb434ef1231c852095bff9b850f666b6f9589308158d22e7d55d')
+_appimage="${pkgname}-${pkgver}-${CARCH}.AppImage"
+noextract=("${pkgname}-${pkgver}-x86_64.AppImage"
+           "${pkgname}-${pkgver}-aarch64.AppImage")
+source=('open-suite.desktop')
+source_x86_64=("${pkgname}-${pkgver}-x86_64.AppImage::${url}/releases/download/${_tag}/opensuite-x86_64.appimage")
+source_aarch64=("${pkgname}-${pkgver}-aarch64.AppImage::${url}/releases/download/${_tag}/opensuite-aarch64.appimage")
+sha256sums=('7d3d69acafc2cb434ef1231c852095bff9b850f666b6f9589308158d22e7d55d')
+sha256sums_x86_64=('63a7a512a44807a72f33a6f1b6414335e3b10fa34118e346cd0286ce76de3a65')
+sha256sums_aarch64=('19889ab8c11f17c61228c1266b9e1c5d789e10c5df75bd378f549f18b6226455')
 
 prepare() {
   cd "${srcdir}"

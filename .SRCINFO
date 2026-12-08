@@ -1,9 +1,10 @@
 pkgbase = open-suite-bin
 	pkgdesc = Intercepting proxy and web app security testing suite
-	pkgver = 20261207.213215
+	pkgver = 20261208.045231
 	pkgrel = 1
-	url = https://github.com/scottsturrock/open-suite
+	url = https://github.com/open-web-security/open-suite
 	arch = x86_64
+	arch = aarch64
 	license = AGPL-3.0-only
 	makedepends = libarchive
 	depends = alsa-lib
@@ -35,14 +36,18 @@ pkgbase = open-suite-bin
 	depends = systemd-libs
 	optdepends = python: brands the testing browser window with the Open Suite icon
 	optdepends = xdg-utils: open links in the default browser
-	provides = open-suite=20261207.213215
+	provides = open-suite=20261208.045231
 	conflicts = open-suite
-	noextract = open-suite-bin-20261207.213215-x86_64.AppImage
+	noextract = open-suite-bin-20261208.045231-x86_64.AppImage
+	noextract = open-suite-bin-20261208.045231-aarch64.AppImage
 	options = !strip
 	options = !debug
-	source = open-suite-bin-20261207.213215-x86_64.AppImage::https://github.com/scottsturrock/open-suite/releases/download/20261207-213215/opensuite-x86_64.appimage
 	source = open-suite.desktop
-	sha256sums = ed74ac62c7d3fd35176ef988b8d470e5a517b23f2832c7d76d9956e901ae6d48
 	sha256sums = 7d3d69acafc2cb434ef1231c852095bff9b850f666b6f9589308158d22e7d55d
+	source_x86_64 = open-suite-bin-20261208.045231-x86_64.AppImage::https://github.com/open-web-security/open-suite/releases/download/20261208-045231/opensuite-x86_64.appimage
+	sha256sums_x86_64 = 63a7a512a44807a72f33a6f1b6414335e3b10fa34118e346cd0286ce76de3a65
+	source_aarch64 = open-suite-bin-20261208.045231-aarch64.AppImage::https://github.com/open-web-security/open-suite/releases/download/20261208-045231/opensuite-aarch64.appimage
+	depends_aarch64 = chromium
+	sha256sums_aarch64 = 19889ab8c11f17c61228c1266b9e1c5d789e10c5df75bd378f549f18b6226455
 
 pkgname = open-suite-bin
