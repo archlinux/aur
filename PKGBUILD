@@ -1,7 +1,7 @@
 # Maintainer: Parham Alvani <parham.alvani@gmail.com>
 
 pkgname=okd-client-bin
-pkgver="5.1.0_okd_scos.ec.7"
+pkgver="5.1.0_okd_scos.ec.8"
 pkgrel=1
 pkgdesc="Client tools for OpenShift"
 arch=(x86_64)
@@ -10,7 +10,7 @@ license=('Apache')
 
 source=("https://github.com/okd-project/okd/releases/download/${pkgver//_/-}/openshift-client-linux-${pkgver//_/-}.tar.gz")
 
-sha256sums=('7b4324d30f10719f090fb77d69fa921c2e15b43b25dd939d115ae71122b45c55')
+sha256sums=('54edfc36406c895d1ebbf76dd4764f9410c70021eaaaabf7e430942b978f539b')
 
 prepare() {
 	# generate completion
