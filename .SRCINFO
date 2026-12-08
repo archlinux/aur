@@ -1,0 +1,17 @@
+pkgbase = agata-gtk-theme
+	pkgdesc = Agata GTK 2/3/4, GNOME Shell 51, Cinnamon and Xfwm4 theme in Nord and Gruvbox, dark and light
+	pkgver = 1.1.3
+	pkgrel = 1
+	url = https://github.com/deividsonorio/agata-gtk-theme
+	arch = any
+	license = GPL-3.0-only
+	optdepends = gtk-engine-murrine: GTK 2 applications
+	optdepends = gnome-shell: GNOME Shell theme
+	optdepends = gnome-shell-extensions: User Themes extension to apply the Shell theme
+	optdepends = cinnamon: Cinnamon desktop theme
+	optdepends = xfwm4: Xfce window borders
+	options = !strip
+	source = agata-gtk-theme-1.1.3.tar.gz::https://github.com/deividsonorio/agata-gtk-theme/archive/refs/tags/v1.1.3.tar.gz
+	sha256sums = ac0ef4e2ab8fd7733e0cccc4e5022bbea0fb68d462184afa0d5d70fe022854f3
+
+pkgname = agata-gtk-theme
