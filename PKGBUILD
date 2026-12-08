@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=RcppDate
-_pkgver=0.0.8
+_pkgver=0.0.9
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -16,8 +16,8 @@ optdepends=(
   r-rcpp
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('5c7c0db43ac5da1b317da038ecc4660d')
-b2sums=('fe70ca027a8cbcdfff4c2c9d583e3e07eb56f167bae8a1dd1924eb949b9bea70ab52a5310cd713bed07f39078b84e4e6b3acf0f2a58b1734342e6fba17fbedef')
+md5sums=('b622bfe9862895f3df7f19a5a381ac68')
+b2sums=('9103b3e3d4e29813bfa6b4157c9159a937ff69967b727fda83bc8c95a189b4026f31c96f257083f6f435439345ff102a442b2214544ef5e922350ebd52d49bdd')
 
 build() {
   mkdir build
