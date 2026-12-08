@@ -1,15 +1,17 @@
 pkgbase = lib32-libvpx
 	pkgdesc = VP8 and VP9 codec
-	pkgver = 1.16.0
-	pkgrel = 2
+	pkgver = 1.17.0
+	pkgrel = 1
 	url = https://www.webmproject.org/
 	arch = x86_64
 	license = custom:BSD
+	makedepends = gcc
 	makedepends = git
+	makedepends = lib32-gcc-libs
 	makedepends = nasm
 	depends = libvpx
 	provides = libvpx.so
-	source = git+https://chromium.googlesource.com/webm/libvpx#tag=04def0a07f8bfa95785e30e6db95036cda17f9b2
-	b2sums = aebe079b448e4c1e0bb084d380266dde054800d0fcff3286e6de09d35365aa99eeeb9068ba22a532184c90abb6e8fa6109719ea48463b5d28d9a57a35f83e0a4
+	source = git+https://chromium.googlesource.com/webm/libvpx#tag=82615ff0733cd4063838c352bc2e2ab225f37ade
+	b2sums = df306f55209c8761336d9139e9ecfc04a20f68da4fca2a0b8ae2d2318d19af4d46cd5272f2c826f3c492129689ec98f4399942c7e56c61ba02e6696800904ecd
 
 pkgname = lib32-libvpx
