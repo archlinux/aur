@@ -1,7 +1,7 @@
 # Maintainer: Yellow <yellow@example.com>
 pkgname=nuvio-desktop-bin
-_pkgver=0.1.41-alpha
-pkgver=0.1.41alpha
+_pkgver=0.1.42-alpha
+pkgver=0.1.42alpha
 pkgrel=1
 pkgdesc="Desktop media app to browse, organize, and play media from sources you add"
 arch=('x86_64')
@@ -38,7 +38,7 @@ depends=(
 options=('!strip' '!debug')  # prebuilt binaries: don't strip, don't emit a debug package
 source=("nuvio-${_pkgver}.deb::${url}/releases/download/${_pkgver}/Nuvio-Linux-${CARCH}-${_pkgver}.deb")
 noextract=("nuvio-${_pkgver}.deb")
-sha256sums=('e04322923c233925b400bc72bb5fb1259f33490a5afe6795b09810b963bbb05e')
+sha256sums=('4e45847ef1b52bfb9f7c9812cc26f020eb11efe1255c85408c810126c3468cdb')
 
 package() {
   bsdtar -xf "${srcdir}/nuvio-${_pkgver}.deb" -C "${srcdir}" data.tar.zst
