@@ -1,0 +1,15 @@
+pkgbase = zeek-summarizer-git
+	pkgdesc = Summarize a directory of Zeek logs into per-host text, JSON or HTML reports
+	pkgver = 0.17.0.r0.g2b24d0f
+	pkgrel = 1
+	url = https://github.com/stratosphereips/zeek-summarizer
+	arch = any
+	license = GPL-2.0-only
+	makedepends = git
+	depends = python
+	depends = python-rich
+	depends = python-tabulate
+	source = zeek-summarizer-git::git+https://github.com/stratosphereips/zeek-summarizer
+	sha256sums = SKIP
+
+pkgname = zeek-summarizer-git
