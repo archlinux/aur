@@ -57,14 +57,31 @@ check() {
     cp -a tests "$srcdir/check-tests"
     cd "$srcdir"
     PYTHONPATH="$srcdir/check-root$site" python -c 'import transfer_queue._controller_engine'
-    # Real local Ray/ZMQ servers and the default SimpleStorage backend.
-    # Upstream's hardware/optional-provider skip markers remain unchanged;
-    # no CPU tests are deselected. No external Mooncake/Yuanrong cluster exists.
-    CUDA_VISIBLE_DEVICES= HIP_VISIBLE_DEVICES= ROCR_VISIBLE_DEVICES= \
-    TQ_TEST_BACKEND=SimpleStorage RAY_TMPDIR="$srcdir/ray" \
-    PYTHONPATH="$srcdir/check-root$site" \
-        python -m pytest -q -ra -o addopts='' --basetemp="$srcdir/pytest-tmp" \
-        --junitxml="$srcdir/pytest-results.xml" check-tests
+    # Run each module in a fresh process so Ray workers and object stores
+    # from one module do not accumulate across the full suite.
+    local _module _relative _backend _run
+    local _failed=0
+    local -a _modules _backends
+    mapfile -d '' _modules < <(find check-tests -type f \( -name 'test_*.py' -o -name '*_test.py' \) -print0 | sort -z)
+    for _module in "${_modules[@]}"; do
+        _relative=${_module#check-tests/}
+        _backends=(python)
+        if [[ $_relative == e2e/* ]]; then
+            # Upstream runs the E2E suite once per controller.
+            _backends+=(rust)
+        fi
+        for _backend in "${_backends[@]}"; do
+            _run="${_backend}-${_relative//\//-}"
+            CUDA_VISIBLE_DEVICES= HIP_VISIBLE_DEVICES= ROCR_VISIBLE_DEVICES= \
+            TQ_CONTROLLER_BACKEND="$_backend" TQ_TEST_BACKEND=SimpleStorage \
+            RAY_DEFAULT_OBJECT_STORE_MAX_MEMORY_BYTES=2147483648 \
+            RAY_TMPDIR="$srcdir/ray" PYTHONPATH="$srcdir/check-root$site" \
+                python -m pytest -v -ra --tb=short -o addopts='' \
+                    --basetemp="$srcdir/pytest-tmp-$_run" \
+                    --junitxml="$srcdir/pytest-results-$_run.xml" "$_module" || _failed=1
+        done
+    done
+    return "$_failed"
 }
 
 package() {
