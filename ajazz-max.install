@@ -1,0 +1,11 @@
+post_install() {
+    # Arch's appstream hook ignores /usr/share/metainfo, and app stores read
+    # the generated cache rather than the metainfo file itself.
+    if command -v appstreamcli >/dev/null; then
+        appstreamcli refresh-cache --force >/dev/null 2>&1 || true
+    fi
+}
+
+post_upgrade() {
+    post_install
+}
