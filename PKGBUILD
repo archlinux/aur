@@ -3,7 +3,7 @@
 # shellcheck disable=2034,2148,2154
 
 pkgname=comfykick
-pkgver=1.9.2
+pkgver=1.9.3
 pkgrel=1
 pkgdesc="The Official ComfyUI Launch Process SUCKs🤮, this is better."
 arch=(any)
@@ -26,7 +26,7 @@ source=(LICENSE
         override.conf)
 
 sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
-            'e9a69fbeeada3a23f9ef828c9135b9f0847f162470af1709db6599466ca34ac3'
+            'fbf024c8f9afeb847008a05be0d9600abbc1697921171b4fd53ebd66ba21f921'
             '6ef02ca6240ea2332a62556d21b30b6fbd37c9c10abd423085f3ad4e6e6b2b05'
             '775e4f5601d4af7c07a233ef4b0155ecb2fb3f56d1dbc5c81f3e96f817a2cff4'
             '4c993df4c0fa00334a9817adedcf2f2bcf8e60e071b378895b520cf0322782b2')
