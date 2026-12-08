@@ -1,17 +1,15 @@
 pkgbase = ragtime
 	pkgdesc = Chat and file transfer over HF with Data2G
-	pkgver = 0.4.0beta
+	pkgver = 0.5.0beta
 	pkgrel = 1
 	url = https://github.com/baitisj/ragtime
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	license = LGPL-2.1-or-later
 	license = BSD-3-Clause
 	makedepends = cmake
 	makedepends = git
 	makedepends = ninja
-	makedepends = patchelf
 	depends = glibc
 	depends = libgcc
 	depends = libstdc++
@@ -26,10 +24,10 @@ pkgbase = ragtime
 	depends = wxwidgets-common
 	depends = wxwidgets-gtk3
 	optdepends = data2g: data2g-host, the modem Ragtime talks to (can also run on another machine)
-	source = ragtime-0.4.0beta.tar.gz::https://github.com/baitisj/ragtime/archive/refs/tags/v0.4.0-beta.tar.gz
-	source = git+https://github.com/baitisj/sotto.git#commit=aa44cdb69e30fe5feb5666db3bde4ab3a5d1e031
+	source = ragtime-0.5.0beta.tar.gz::https://github.com/baitisj/ragtime/archive/refs/tags/v0.5.0-beta.tar.gz
+	source = git+https://github.com/baitisj/sotto.git#commit=da438c772d159480c762fc72476d99d87a14fcb4
 	source = git+https://github.com/xiph/rnnoise.git#commit=6cbfd53eb348a8d394e0757b4025c6ded34eb2b6
-	sha256sums = b93a2eb40aaa226b9c9798f04cca5be93051695966b96fb4f8bff6e78fe16679
+	sha256sums = d5c20effcd83e27352c747a57379b976fb9dc234cd6d8dbe3e224438f325cb52
 	sha256sums = SKIP
 	sha256sums = SKIP
 
