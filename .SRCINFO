@@ -1,23 +1,24 @@
 pkgbase = altair-bin
 	pkgdesc = A beautiful feature-rich GraphQL Client for all platforms.
-	pkgver = 8.5.12
+	pkgver = 8.5.13
 	pkgrel = 1
 	url = https://altairgraphql.dev/
 	arch = aarch64
 	arch = x86_64
 	license = MIT
 	depends = electron38
-	provides = altair=8.5.12
+	depends = openssl-3
+	provides = altair=8.5.13
 	conflicts = altair
-	source = LICENSE-8.5.12::https://raw.githubusercontent.com/altair-graphql/altair/v8.5.12/packages/altair-core/LICENSE
+	source = LICENSE-8.5.13::https://raw.githubusercontent.com/altair-graphql/altair/v8.5.13/packages/altair-core/LICENSE
 	source = altair.js
 	source = altair.sh
 	sha256sums = a406579cd136771c705c521db86ca7d60a6f3de7c9b5460e6193a2df27861bde
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = altair-8.5.12-aarch64.AppImage::https://github.com/altair-graphql/altair/releases/download/v8.5.12/altair_8.5.12_arm64_linux.AppImage
-	sha256sums_aarch64 = 4adc511fe061171640b996eba5e6a5ce38f76750e410b8826b0316fd9b2f82d7
-	source_x86_64 = altair-8.5.12-x86_64.AppImage::https://github.com/altair-graphql/altair/releases/download/v8.5.12/altair_8.5.12_x86_64_linux.AppImage
-	sha256sums_x86_64 = da1d3efcb2822ca0e7772387eb6155265378114604d7bfedb97eb502d950e5c5
+	source_aarch64 = altair-8.5.13-aarch64.AppImage::https://github.com/altair-graphql/altair/releases/download/v8.5.13/altair_8.5.13_arm64_linux.AppImage
+	sha256sums_aarch64 = 2e6a00d6fce217f8fd7f1dddd6bcf8206da713751582ae712f250051c2004848
+	source_x86_64 = altair-8.5.13-x86_64.AppImage::https://github.com/altair-graphql/altair/releases/download/v8.5.13/altair_8.5.13_x86_64_linux.AppImage
+	sha256sums_x86_64 = 11e9fa33e0cffdd84abb1c6b65db738783a8294ee8afd08377f78963e5480d56
 
 pkgname = altair-bin
