@@ -1,7 +1,7 @@
 # Maintainer: Sheikh Limon <sheikhlimon404@gmail.com>
 
 pkgname=goose-desktop-bin
-pkgver=1.61.1
+pkgver=1.62.0
 pkgrel=1
 pkgdesc="Goose Desktop and CLI (prebuilt) - an open source, extensible AI agent that goes beyond code suggestions - install, execute, edit, and test with any LLM"
 arch=('x86_64')
@@ -24,8 +24,8 @@ source=(
     "goose_${pkgver}_amd64-vulkan.deb::https://github.com/aaif-goose/goose/releases/download/v${pkgver}/goose_${pkgver}_amd64-vulkan.deb"
     "goose-cli-${pkgver}-vulkan.tar.bz2::https://github.com/aaif-goose/goose/releases/download/v${pkgver}/goose-x86_64-unknown-linux-gnu-vulkan.tar.bz2"
 )
-b2sums=('47e0b164c5da883df591e014a7b870b48fd26c2b9f8f7c7728ce596dd35b57f082f5bb969c4ddfebfc2d4414f3e6909e13714f2f99d2d4ad4e5afd77268b1bf4'
-        '5a111e0cef382b1c8d23a69ec51a85bc8e0c9538cf011b9e56a4a84184bc8024d14f35556317f6a251397280bc256cc3f557575c4c182e9a90cfceabac8f38fe')
+b2sums=('bf2d700213b738b550a393322ccf27653679bd7ac5cdf0f35e466b2d988f420b45d902de23b2b2ce264bd3423cfc3eabe862c0fea95aebce9b2fe63e128b3e4d'
+        '2c58a42d87ae11aba40808f2ffcd0a8b901b7adb3035fc57cb0fc1127361848688887e3568996bc66a18207e8572c7c22db8ad1e80faf3e0693345ad3ddb8f06')
 
 build() { :; }
 
