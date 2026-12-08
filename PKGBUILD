@@ -5,7 +5,7 @@ _pkgname=neomd
 pkgname=${_pkgname}-bin
 pkgdesc="A minimal email TUI where you read with Markdown and write in Neovim"
 
-pkgver=0.10.7
+pkgver=0.10.8
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -21,8 +21,8 @@ conflicts=("${_pkgname}")
 
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('95c6fe0d850c7c15801a7bc613d3d3ac7cbc2ece054131eb31eba375caca3fbf')
-sha256sums_aarch64=('49b353e61892b03cf8c5e323b55b1f43e628f9c4c863990e817e996787b51fbc')
+sha256sums_x86_64=('3bc9a867c0c338a30407ea307f67108fb88a7a2ef41535d9be14d3d2d7cf932e')
+sha256sums_aarch64=('f1fcf35eea3a57dc45aeba2d06d4bc789987ab19ff2c1d64ea28cf094a85ae0e')
 
 package() {
     cd "${srcdir}/" || exit
