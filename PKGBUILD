@@ -3,7 +3,7 @@
 _pkgname=csctl
 pkgname=${_pkgname}-bin
 pkgver=0.0.5 # renovate: datasource=github-releases depName=SovereignCloudStack/csctl
-pkgrel=1
+pkgrel=2
 url="https://github.com/SovereignCloudStack/$_pkgname"
 pkgdesc="csctl"
 license=('Apache-2.0')
