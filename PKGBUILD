@@ -1,7 +1,7 @@
 # Maintainer: Joost Molenaar <jjm@j0057.nl>
 
 pkgname=bootc
-pkgver=1.17.5
+pkgver=1.17.6
 pkgrel=1
 pkgdesc='Boot and upgrade via container images'
 url='https://github.com/bootc-dev/bootc'
@@ -22,7 +22,7 @@ depends=(
 )
 arch=('x86_64')
 source=("https://github.com/bootc-dev/bootc/releases/download/v$pkgver/bootc-$pkgver.tar.zstd")
-sha256sums=('6be0a34b3b9f89f5320c1862c2fcc71acea3c043793face5c4686e67e0e19297')
+sha256sums=('f32959757c347ef8042361cae44cef6839856d01851ddead57ee07d1ac58b7f8')
 
 prepare() {
     cd $pkgname-$pkgver
