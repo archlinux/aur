@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=ClipWire
+Comment=Sync the clipboard across Linux machines
+Exec=clipwire
+Icon=clipwire
+Terminal=false
+Categories=Network;
