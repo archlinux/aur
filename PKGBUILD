@@ -4,7 +4,7 @@
 # copy of this file and its .SRCINFO (makepkg --printsrcinfo > .SRCINFO).
 
 pkgname=pila-git
-pkgver=0.12.0.r1475.ga8dea52
+pkgver=0.12.1.r1566.gf237eaa
 pkgrel=1
 pkgdesc='A stacking Wayland compositor built on Smithay'
 arch=(x86_64 aarch64)
@@ -37,6 +37,7 @@ optdepends=(
     'pipewire: screen sharing'
     'xdg-desktop-portal-gtk: file chooser and other portals'
     'xdg-utils: opening links and files from programs such as kitty (xdg-open)'
+    "python: pila-check's window, workspace and capture scenarios"
 )
 provides=(pila)
 conflicts=(pila)

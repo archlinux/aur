@@ -1,6 +1,6 @@
 pkgbase = pila-git
 	pkgdesc = A stacking Wayland compositor built on Smithay
-	pkgver = 0.12.0.r1475.ga8dea52
+	pkgver = 0.12.1.r1566.gf237eaa
 	pkgrel = 1
 	url = https://github.com/igalmarino/pila
 	arch = x86_64
@@ -26,6 +26,7 @@ pkgbase = pila-git
 	optdepends = pipewire: screen sharing
 	optdepends = xdg-desktop-portal-gtk: file chooser and other portals
 	optdepends = xdg-utils: opening links and files from programs such as kitty (xdg-open)
+	optdepends = python: pila-check's window, workspace and capture scenarios
 	provides = pila
 	conflicts = pila
 	options = !strip
