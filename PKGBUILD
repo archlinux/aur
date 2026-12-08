@@ -1,6 +1,6 @@
 # Maintainer: Daniel Caixinha <2683004+dcaixinha@users.noreply.github.com>
 pkgname=agent-session-status
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc='Show coding-agent session status in desktop status bars'
 arch=('x86_64')
@@ -22,7 +22,7 @@ optdepends=(
   'openai-codex-bin: local Codex session events'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('cd08741761004013937b22f9bddada45160f76356e69d664db2119df657d6821')
+sha256sums=('756c4f4e8002ea794a50febf879396b759fd6cc037968e83b53487e872d26b24')
 
 prepare() {
   cd "$pkgname-$pkgver"
