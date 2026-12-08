@@ -1,28 +1,34 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=ofdgo-git
-pkgver=1.1.0+r0+g92c427b
+pkgver=1.3.4+r1+g3ea06a0
 pkgrel=1
-pkgdesc="Native cross-platform pure-Go OFD / PDF / XPS rendering and viewing tool"
+pkgdesc="Native cross-platform pure-Go OFD / PDF / XPS rendering and viewing tool (with virtual printer)"
 arch=($CARCH)
 url="https://github.com/xiaoqidun/ofdgo"
 license=('Apache-2.0')
-provides=(${pkgname%-git})
-conflicts=(${pkgname%-git})
+provides=(${pkgname%-git} ofdgo-printer)
+conflicts=(${pkgname%-git} ofdgo-printer)
 #replaces=(${pkgname})
 depends=(
     hicolor-icon-theme
 )
-optdepends=()
+optdepends=(
+    'cups: OpenPrinting CUPS - daemon package'
+    'cups-filters: OpenPrinting CUPS Filters'
+)
 makedepends=(
     git
     go
 )
 backup=()
 options=('!debug')
-#install=${pkgname}.install
-source=("${pkgname}::git+${url}.git")
-sha256sums=('SKIP')
+install=${pkgname%-git}.install
+source=(
+    "${pkgname}::git+${url}.git"
+    "${pkgname%-git}.install"
+)
+sha256sums=('SKIP' 'SKIP')
 
 prepare() {
     git -C "${srcdir}/${pkgname}" clean -dfx
@@ -46,13 +52,38 @@ build() {
     export GOFLAGS="-buildmode=pie -trimpath -ldflags=-linkmode=external -mod=readonly -modcacherw"
 
     mkdir -pv build/
-    go build -o build/ofdgo ./cmd/webview 
+    go build -o build/ofdgo ./cmd/webview
+    go build -o build/ofdgo-printer ./cmd/printer
 }
 
 package() {
     cd "${srcdir}/${pkgname}"
 
     install -vDm0755 build/${pkgname%-git} -t ${pkgdir}/usr/bin/
+    install -vDm0755 build/ofdgo-printer -t ${pkgdir}/usr/bin/
+    install -vdm0755 ${pkgdir}/var/lib/ofdgo-printer/output
+    install -vDm0644 /dev/stdin ${pkgdir}/usr/lib/systemd/system/ofdgo-printer.service <<'EOF'
+[Unit]
+Description=OFDGo Virtual Printer (IPP Everywhere)
+Documentation=https://github.com/xiaoqidun/ofdgo
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=ofdgo-printer
+StateDirectoryMode=0755
+ExecStart=/usr/bin/ofdgo-printer -listen 127.0.0.1:8631 -output /var/lib/ofdgo-printer/output
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target
+EOF
     install -vDm0644 assets/webui/ofdgo.png -t ${pkgdir}/usr/share/icons/hicolor/512x512/apps/
     install -vDm0644 assets/webui/ofdgo.svg -t ${pkgdir}/usr/share/icons/hicolor/scalable/apps/
     install -vDm0644 *.md -t ${pkgdir}/usr/share/doc/${pkgname}/
