@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=proxxx-bin
-pkgver=0.19.2
+pkgver=0.20.0
 pkgrel=1
 pkgdesc="TUI and CLI for Proxmox VE and Proxmox Backup Server"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/proxxx-${pkgver}-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/proxxx-${pkgver}-aarch64-unknown-linux-musl.tar.gz")
-sha256sums_x86_64=('9d76fa7a7f9b318c03568efc86bedfa0a74df9ef940ab0cc420634e0be423f9e')
-sha256sums_aarch64=('18dad461357ccbc508a6ae0cb1e3ed009ebad6a69a427292cdf480f91536deab')
+sha256sums_x86_64=('056eeef4bb12394ed475ed0d36e6bdaa319742762447b51d13029ef5621eda95')
+sha256sums_aarch64=('323ef265bb8aa486b08a3e987922ac4838fcc4736cb3ecfbb8e459d6ff22acf9')
 
 package() {
   local _dir
