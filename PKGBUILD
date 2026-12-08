@@ -6,7 +6,7 @@ _pkgver="7.14.0"
 _pkgdate="261208"
 _foldername=${pkgname}
 pkgver=$_pkgver+$_pkgdate
-pkgrel=1
+pkgrel=2
 pkgdesc="The most popular FOSS online survey tool on the web."
 options=(!strip)
 depends=('php')
@@ -45,7 +45,8 @@ package() {
     ln -s /etc/webapps/limesurvey/config.php "$pkgdir"/usr/share/webapps/limesurvey/application/config/config.php
 
     chown -R http:http "$_instdir"/limesurvey/application/config
-    
+
+    mkdir "$_instdir"/limesurvey/application/runtime
     chown -R http:http "$_instdir"/limesurvey/application/runtime
     
     chown -R http:http "$_instdir"/limesurvey/upload

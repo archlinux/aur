@@ -1,7 +1,7 @@
 pkgbase = limesurvey
 	pkgdesc = The most popular FOSS online survey tool on the web.
 	pkgver = 7.14.0+261208
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.limesurvey.org
 	arch = any
 	license = GPL2
