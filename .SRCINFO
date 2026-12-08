@@ -1,6 +1,6 @@
 pkgbase = python-rosbags
 	pkgdesc = Pure Python library to read, modify, convert, and write rosbag files
-	pkgver = 0.11.9
+	pkgver = 0.11.11
 	pkgrel = 2
 	url = https://gitlab.com/ternaris/rosbags
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = python-rosbags
 	depends = python-numpy
 	depends = python-ruamel-yaml
 	depends = python-typing_extensions
-	source = git+https://gitlab.com/ternaris/rosbags.git#tag=v0.11.9
-	sha256sums = 7baa6106887b6f610076316987294860c9df675d8665393ff425c736e98139a2
+	source = git+https://gitlab.com/ternaris/rosbags.git#tag=v0.11.11
+	sha256sums = a3ca695ebbbf8bfbad771a04a5969c6770d468fb3c6e1afe92a99de160ae30fd
 
 pkgname = python-rosbags
