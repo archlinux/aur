@@ -1,0 +1,21 @@
+pkgbase = codex-threadripper-bin
+	pkgdesc = Keep Codex thread history aligned to one provider bucket
+	pkgver = 0.3.6
+	pkgrel = 1
+	url = https://github.com/wangnov/codex-threadripper
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	provides = codex-threadripper
+	conflicts = codex-threadripper
+	options = !debug
+	source = codex-threadripper-bin-LICENSE::https://raw.githubusercontent.com/wangnov/codex-threadripper/c2e2dbc2b201d4c0adcd461c8c0fd205bce82d15/LICENSE
+	sha256sums = b8db398275935e2550e420d1903527853a7b448d06f7f76f996716dfeeeda11a
+	source_x86_64 = codex-threadripper-bin-0.3.6-x86_64.tar.xz::https://github.com/wangnov/codex-threadripper/releases/download/v0.3.6/codex-threadripper-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = d55c31f3eb30b639c79242273edcc13abad10f0f3521914b6b04c12289121b80
+	source_aarch64 = codex-threadripper-bin-0.3.6-aarch64.tar.xz::https://github.com/wangnov/codex-threadripper/releases/download/v0.3.6/codex-threadripper-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = 939b07412db895bbc4552a480b8aad5bf6def0a7af05359907545e45ccd22169
+
+pkgname = codex-threadripper-bin
