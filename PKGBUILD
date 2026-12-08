@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_gitname}-bin
 pkgdesc="End-to-end test runner for CLI tools"
 
-pkgver=0.32.1
+pkgver=0.33.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,9 +29,9 @@ _pkgsrc="${_gitname}-${pkgver}"
 source=("${_pkgsrc}-checksums.txt::${_ghurl}/releases/download/${_gitversion}/checksums.txt")
 source_x86_64=("${_pkgsrc}-${arch[0]}.tgz::${_ghurl}/releases/download/${_gitversion}/${_pkgsrc//-/_}_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgsrc}-${arch[1]}.tgz::${_ghurl}/releases/download/${_gitversion}/${_pkgsrc//-/_}_${_barch[1]}.tar.gz")
-sha256sums=('5ac050ea4c76988599ba29cd0ee53d8371fc9941d368c8f8e41b19e357f075cc')
-sha256sums_x86_64=('8b5c3a5179b6535775c3acc32e451995c936a899e5c3648dbe2403fc465c3a35')
-sha256sums_aarch64=('69c8d7a9d6fdfdd80e79fabd3d07e61a4b936b3ef44228beacf6609188e39e72')
+sha256sums=('bde0b3b5515465c91f02f26bc1e62b4bb0249eb3c980855e280640df9e055aa4')
+sha256sums_x86_64=('fdf6ecaf34e6c7180da8265798efc222162d68766fc66843625160642516d736')
+sha256sums_aarch64=('9c2752e66a5f48bc6484f5058fd1426428e2ff8dd17499e07027e1277feeb7f2')
 
 
 verify() {
