@@ -1,7 +1,7 @@
 pkgbase = python-qiskit-addon-cutting
 	pkgdesc = Reduce width and depth of quantum circuits by cutting gates and wires
-	pkgver = 0.10.0
-	pkgrel = 2
+	pkgver = 0.10.1
+	pkgrel = 1
 	url = https://github.com/Qiskit/qiskit-addon-cutting
 	arch = any
 	license = Apache-2.0
@@ -9,13 +9,14 @@ pkgbase = python-qiskit-addon-cutting
 	checkdepends = python-pytest
 	checkdepends = python-qiskit-aer
 	checkdepends = python-qiskit-ibm-runtime
+	makedepends = git
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-hatchling
 	depends = python-numpy
 	depends = python-qiskit
 	depends = python-rustworkx
-	source = qiskit-addon-cutting-0.10.0.tar.gz::https://github.com/Qiskit/qiskit-addon-cutting/archive/refs/tags/0.10.0.tar.gz
-	b2sums = d807482bb6e53c385152bce0909d6b76848e5ce5b0f722357d53e699d80fce188f7dc0eb4fa28ba2b0190e72c0a0cc2d36e51ec0b16620581cf405b77e62f069
+	source = qiskit-addon-cutting::git+https://github.com/Qiskit/qiskit-addon-cutting.git#tag=0.10.1
+	b2sums = 4ed7e8dbd9ef8de06ca39aacece4d81a965849b105dd904c31d5c1687257c5a9f0d683ec08afc5b88fdc58ec859f86fd958009ddf5e2cf8c7d21c932c3812d85
 
 pkgname = python-qiskit-addon-cutting
