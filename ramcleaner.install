@@ -8,8 +8,9 @@ AURGEN_MESSAGES
 
 pre_remove() {
     cat <<'AURGEN_MESSAGES'
-ramcleaner: users who enabled the watch timer should run
+ramcleaner: run these commands before removal in each user session that uses the watch service.
   systemctl --user disable --now ramcleaner-watch.timer
+  systemctl --user stop ramcleaner-watch.service
 AURGEN_MESSAGES
 }
 

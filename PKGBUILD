@@ -8,7 +8,7 @@
 # Maintainer: Eser KUBALI <eserlxl@gmail.com>
 
 pkgname=ramcleaner
-pkgver=0.3.2
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Find processes holding unused memory, attribute them to their owner, and stop them only after approval'
 arch=('any')
@@ -16,7 +16,7 @@ url='https://github.com/eserlxl/ramCleaner'
 license=('GPL-3.0-or-later')
 depends=('python>=3.11')
 makedepends=('git')
-optdepends=('libnotify: Stop/Later/Hide/Details desktop notifications for ramcleaner watch' 'zenity: Hide duration menu and Details checklist for ramcleaner watch')
+optdepends=('libnotify: Stop/Later/Hide/Details desktop notifications for ramcleaner watch' 'zenity: Hide duration menu and Details checklist for ramcleaner watch' 'kdialog: Hide duration menu and Details checklist for ramcleaner watch with dialog = "kdialog"')
 install='ramcleaner.install'
 source=("$pkgname::git+$url.git#tag=v$pkgver?signed")
 b2sums=('SKIP')
@@ -40,6 +40,6 @@ package() {
     done
     # Install Make build artifacts
     make install DESTDIR="$pkgdir" PREFIX=/usr
-    python -m compileall -q -o 0 -o 1 -d /usr/lib/ramcleaner "$pkgdir/usr/lib/ramcleaner"
+    python -m compileall -q -o 0 -o 1 -o 2 -d /usr/lib/ramcleaner "$pkgdir/usr/lib/ramcleaner"
 }
 validpgpkeys=('2B0541BF62E91D538C55739DF677BC1E3BD7246E')
