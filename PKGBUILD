@@ -7,7 +7,7 @@ pkgrel=3
 epoch=1
 
 url='https://github.com/AdaCore/gnatcoll-core'
-arch=(x86_64 aarch64)
+arch=(x86_64)
 license=('GPL-3.0-or-later WITH GCC-exception-3.1'
          'Apache-2.0 WITH LLVM-exception')   # 'gnatcoll-directed_graph' is Apache.
 options=(!lto)
