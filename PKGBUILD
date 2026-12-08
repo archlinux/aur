@@ -1,7 +1,7 @@
 # Maintainer: Pierre Chapuis <arch@catwell.info>
 
 pkgname="zml-smi-bin"
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Universal diagnostic and monitoring tool for GPUs, TPUs and NPUs"
 arch=(x86_64 aarch64 armv7h)
@@ -12,10 +12,10 @@ provides=(zml-smi)
 conflicts=(zml-smi)
 
 source_x86_64=("https://mirror.zml.ai/zml-smi/v$pkgver/zml-smi-v$pkgver-linux-amd64.tar.zst")
-sha256sums_x86_64=("4314878a87053ebc26062b0f856e96702958ea9172c8850094b12a1236be9877")
+sha256sums_x86_64=("d918c88f4fa8172fa50c2c265b7c1ba4b54780352d85ac45b311dcd3df648e5c")
 
 source_aarch64=("https://mirror.zml.ai/zml-smi/v$pkgver/zml-smi-v$pkgver-linux-arm64.tar.zst")
-sha256sums_aarch64=("ace50ffae340839ddd277202cc81da8292ca19eed721494dbf4534508cb157f0")
+sha256sums_aarch64=("9616d06b0713aa4eb708e225d811038e4b7d1bb35fe432a9a9531d29b9d86273")
 
 package () {
     mkdir -p "$pkgdir/usr/share"
