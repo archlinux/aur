@@ -3,7 +3,7 @@
 # shellcheck disable=SC2148,SC2034,SC2154,SC2164
 # Maintainer: Frederik “Freso” S. Olesen <archlinux at freso.dk>
 pkgname=obs-vertical-canvas
-pkgver=1.6.8
+pkgver=1.6.9
 pkgrel=1
 pkgdesc='Add vertical canvas to OBS'
 arch=('x86_64' 'x86_64_v3')
@@ -12,7 +12,7 @@ license=('GPL-2.0-or-later')
 depends=('obs-studio>=31.1')
 makedepends=('cmake' 'simde')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Aitum/${pkgname}/archive/refs/tags/${pkgver}.tar.gz")
-b2sums=('9079bb62353e36ca0c6dbdcbdad12eb3e7b591343ee86e81967a31adfe0128106f6d3cdad105facc9db3e7ad18ae1c1995cb110f28a6dd0a86c9101423e06b13')
+b2sums=('fb0946a636e413782c5ca183454386862cd8d9f82164173a96f6e2c0a29de7bc100e74177f1519705c3395d0177ffb7d57501f41be9032146ca0570170556461')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
