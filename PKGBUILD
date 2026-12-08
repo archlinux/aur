@@ -4,7 +4,7 @@
 pkgbase=logitech-trueforce-dkms
 pkgname=('logitech-trueforce-dkms' 'logi-wheel' 'logi-wheel-gui')
 _dkmsname=logitech-trueforce
-pkgver=0.43.5
+pkgver=0.43.6
 pkgrel=1
 pkgdesc="DKMS kernel driver for Logitech racing wheels (RS50, G PRO, G923): force feedback, TrueForce texture routing, and wheel settings via sysfs"
 arch=('x86_64')
@@ -27,7 +27,7 @@ options=('!lto')
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # sha256 of the v0.18.0 release tarball. On the next version bump, regenerate:
 #   updpkgsums && makepkg --printsrcinfo > .SRCINFO
-sha256sums=('2e02fac1549b7144dfb03337001598c1c1450862d754ce95948361b4cf727e7a')
+sha256sums=('c7bebad826e828e621088c852c7cf459e101ef65eff5bc9233fbbd53b5446ed3')
 
 _src() {
 	echo "$srcdir/logitech-trueforce-linux-driver-$pkgver"
