@@ -3,7 +3,6 @@ pkgbase = markdown
 	pkgver = 27.0w
 	pkgrel = 2
 	url = https://github.com/AdaCore/markdown
-	arch = i686
 	arch = x86_64
 	license = Apache-2.0 WITH LLVM-exception
 	makedepends = gprbuild-toolbox
