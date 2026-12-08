@@ -4,9 +4,10 @@
 
 pkgname=hoarder-git
 _pkgname=hoarder
-pkgver=0.1.0.r0.g0000000
+# render.sh replaces this with VERSION.r0.g<sha7> of the release tag.
+pkgver=1.0.4.r0.g4630d9a
 pkgrel=1
-pkgdesc='Pixel-exact screenshots and a clipboard that outlives the app that set it, for Wayland (latest commit)'
+pkgdesc='Pixel-exact screenshots and clipboard history for Wayland, in one Rust binary that replaces grim and cliphist (latest commit)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/CPT-Dawn/Hoarder'
 license=('MIT')
