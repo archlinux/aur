@@ -1,6 +1,6 @@
 pkgbase = bili23-downloader
 	pkgdesc = Bili23 Downloader
-	pkgver = 2.21.0
+	pkgver = 2.22.1
 	pkgrel = 1
 	url = https://bili23.scott-sloan.cn/
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = bili23-downloader
 	depends = libtiff5
 	depends = ffmpeg
 	options = !strip
-	source = https://github.com/ScottSloan/Bili23-Downloader/releases/download/v2.21.0/Bili23-Downloader_2.21.0_linux_amd64.deb
-	source = https://raw.githubusercontent.com/ScottSloan/Bili23-Downloader/main/LICENSE
-	sha256sums = c050be6f60c4b2f1b0b0f5186f05dc8a805b65796147d29b34551c96697b1026
+	source = https://gh-proxy.org/https://github.com/ScottSloan/Bili23-Downloader/releases/download/v2.22.1/Bili23-Downloader_2.22.1_linux_amd64.deb
+	source = https://gh-proxy.org/https://raw.githubusercontent.com/ScottSloan/Bili23-Downloader/main/LICENSE
+	sha256sums = 21ac11b63cb049d36ac353348d171e4292cbb01edbd66bb6ff618e62b30acbc2
 	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
 
 pkgname = bili23-downloader
