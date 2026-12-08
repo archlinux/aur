@@ -1,6 +1,6 @@
 pkgbase = flyenv-bin
 	pkgdesc = A modern alternative to XAMPP, MAMP, Laragon and Laravel Herd, with runtimes, databases, web servers, local sites, HTTPS, AI coding tools and MCP.
-	pkgver = 4.21.0
+	pkgver = 4.21.2
 	pkgrel = 1
 	url = https://www.flyenv.com/
 	arch = aarch64
@@ -39,17 +39,17 @@ pkgbase = flyenv-bin
 	optdepends = bind
 	optdepends = pure-ftpd
 	optdepends = minio
-	provides = flyenv=4.21.0
+	provides = flyenv=4.21.2
 	conflicts = flyenv
-	source = LICENSE-4.21.0::https://raw.githubusercontent.com/xpf0000/PhpWebStudy/v4.21.0/LICENSE
+	source = LICENSE-4.21.2::https://raw.githubusercontent.com/xpf0000/PhpWebStudy/v4.21.2/LICENSE
 	source = flyenv.js
 	source = flyenv.sh
 	sha256sums = 01d77fe9ffb39b0a9507ca8d1cae189f56efd625078c3b13b59ce7aae42a4f7d
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = d1e4e7e73d690e97039739dd1bf8f1eb046c2fd7e44305b15008ad842a503904
-	source_aarch64 = flyenv-4.21.0-aarch64.rpm::https://github.com/xpf0000/FlyEnv/releases/download/v4.21.0/FlyEnv-4.21.0-arm64.rpm
-	sha256sums_aarch64 = 55dde96744e6364fa07fa8e7c2f0e3951407cd4f67c9f465de4e5310202121de
-	source_x86_64 = flyenv-4.21.0-x86_64.rpm::https://github.com/xpf0000/FlyEnv/releases/download/v4.21.0/FlyEnv-4.21.0-x64.rpm
-	sha256sums_x86_64 = 9178fdafb34309eb1d58d12fa48e5cf7d08734a2205c89d63221bd6ad49e152d
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	source_aarch64 = flyenv-4.21.2-aarch64.deb::https://github.com/xpf0000/FlyEnv/releases/download/v4.21.2/FlyEnv-4.21.2-arm64.deb
+	sha256sums_aarch64 = aa0ad645fe6a580417505556bf94cd75cddff7808486efcb100fb693f3f61535
+	source_x86_64 = flyenv-4.21.2-x86_64.deb::https://github.com/xpf0000/FlyEnv/releases/download/v4.21.2/FlyEnv-4.21.2-x64.deb
+	sha256sums_x86_64 = ece48a5e026560f0033b57182b2bddc44c62c520f9eb4876f575e1758d04bc9f
 
 pkgname = flyenv-bin
