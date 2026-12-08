@@ -1,6 +1,6 @@
 pkgbase = clin-rs
 	pkgdesc = Feature-packed TUI note management app inspired by Obsidian
-	pkgver = 0.14.2
+	pkgver = 0.14.3
 	pkgrel = 1
 	url = https://github.com/reekta92/clin-rs
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = clin-rs
 	depends = libgcc
 	depends = libgit2
 	options = !lto
-	source = clin-rs-0.14.2.tar.gz::https://github.com/reekta92/clin-rs/archive/v0.14.2.tar.gz
-	sha256sums = 71495c3b565d433706f4f93ba93a3e2be62017076f3f736fb9c111be66662e2f
+	source = clin-rs-0.14.3.tar.gz::https://github.com/reekta92/clin-rs/archive/v0.14.3.tar.gz
+	sha256sums = def7ea2b057ad4ed4007e5d2789f52f8446b221e6b2afaf5e64c777f5e482967
 
 pkgname = clin-rs
