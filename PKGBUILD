@@ -1,6 +1,6 @@
 # Maintainer: Bernardo Pinto Gomes <bernardopgomes@hotmail.com>
 pkgname=streamworks-bin
-pkgver=1.21.2
+pkgver=1.22.0
 pkgrel=1
 pkgdesc='Streaming Hub local-first para desktop, web e operações'
 arch=('x86_64')
@@ -50,7 +50,7 @@ source=(
   'streamworks-512.png'
 )
 sha256sums=(
-  'a79d1b4b1b2da15bac66e5d5f8c8b4a6b5f90f6185397455d4d29cc4fa26fc84'
+  'c34ec26551fc17c2d58571252801f11a5a2a62b3e378735938c85a4cbc8057e4'
   'SKIP'
   'acc50f91fb906893da66db639a7be7b6eb16869f4a72bedcff4be5c3f507dc15'
   'adb5560313a4503a634ac61dc73d397be6b3fa39603bc51ed0151dc36fdad943'
