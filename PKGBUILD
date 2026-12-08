@@ -1,7 +1,7 @@
 # Maintainer: Luis Martinez <luis dot martinez at disroot dot org>
 
 pkgname=python-unstructured
-pkgver=0.27.38
+pkgver=0.27.39
 pkgrel=1
 pkgdesc="A library that prepares raw documents for downstream ML tasks."
 license=(Apache-2.0)
@@ -10,7 +10,7 @@ url="https://github.com/Unstructured-IO/unstructured"
 depends=(python)
 makedepends=(python-build python-installer python-hatchling python-wheel)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz")
-sha256sums=('afd965628d205887a26f1e9bda8c2cd0a36f2b3f42331d73c9f36f6a0d7005e8')
+sha256sums=('b21d2454bf30758e513093c3f7af8b56e805d72f4995525d06b23895c5eebc10')
 
 build() {
     cd "unstructured-$pkgver"
