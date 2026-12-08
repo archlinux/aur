@@ -1,7 +1,7 @@
 pkgbase = aocl
 	pkgdesc = AMD Optimizing CPU Libraries
 	pkgver = 6.0.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.amd.com/en/developer/aocl.html
 	arch = x86_64
 	license = custom

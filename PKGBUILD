@@ -18,7 +18,7 @@ _fetch_data=$(curl -sA 'Mozilla' "${url}") && {
 
 pkgbase='aocl'
 pkgname=('aocl-aocc' 'aocl-gcc')
-pkgrel=1
+pkgrel=2
 pkgdesc="AMD Optimizing CPU Libraries"
 arch=('x86_64')
 license=('custom')
@@ -108,8 +108,8 @@ _setup_modulefile() {
             -i "${prefix:?}/${_variant}/modulefile"
     fi
 
-    mkdir -p "${pkgdir}/etc/modules/modulefiles"
-    ln -s "${aocl_prefix}/${_variant}/modulefile" "${pkgdir}/etc/modules/modulefiles/aocl-${_variant}"
+    mkdir -p "${pkgdir}/usr/share/modules/modulefiles"
+    ln -s "${aocl_prefix}/${_variant}/modulefile" "${pkgdir}/usr/share/modules/modulefiles/aocl-${_variant}"
 }
 
 package_aocl-aocc() {
