@@ -1,7 +1,7 @@
 # Maintainer: John Regan <john@jrjrtech.com>
 pkgname=perl-future-http
 pkgver=0.17
-pkgrel=2
+pkgrel=3
 pkgdesc='Future::HTTP - provide the most appropriate HTTP client with a Future API'
 _dist=Future-HTTP
 arch=('any')

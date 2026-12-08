@@ -1,7 +1,7 @@
 pkgbase = perl-future-http
 	pkgdesc = Future::HTTP - provide the most appropriate HTTP client with a Future API
 	pkgver = 0.17
-	pkgrel = 2
+	pkgrel = 3
 	url = https://metacpan.org/release/Future-HTTP
 	arch = any
 	license = GPL
