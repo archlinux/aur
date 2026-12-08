@@ -1,9 +1,9 @@
 post_install() {
   echo "
-Welcome to the autentico!
+Welcome to the Autentico!
 -----------------------------------------------------------------------------
+Default Config File: /etc/autentico/autentico.env
 Default Data Path: /var/lib/autentico/
-Default Config File: /var/lib/autentico/.env
 Default User & Group: autentico:autentico
 
 $ sudo systemctl start autentico.service
@@ -29,8 +29,8 @@ popd > /dev/null
 post_upgrade() {
   echo "
 -----------------------------------------------------------------------------
+Default Config File: /etc/autentico/autentico.env
 Default Data Path: /var/lib/autentico/
-Default Config File: /var/lib/autentico/.env
 Default User & Group: autentico:autentico
 
 $ sudo systemctl restart autentico.service
@@ -44,8 +44,8 @@ More: https://github.com/eugenioenko/autentico
 post_remove() {
   echo "You need to remove database and config by yourself.
 -----------------------------------------------------------------------------
+Default Config File: /etc/autentico/autentico.env
 Default Data Path: /var/lib/autentico/
-Default Config File: /var/lib/autentico/.env
 Default User & Group: autentico:autentico
 -----------------------------------------------------------------------------  
 "
