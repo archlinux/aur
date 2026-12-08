@@ -7,7 +7,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A fast, memory-efficient, developer-focused desktop SQL client"
 
-pkgver=0.4.1
+pkgver=0.5.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,9 +29,9 @@ options=('!strip')
 source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.deb::${_ghurl}/releases/download/${_gitversion}/${_gitname}_${pkgver}_${_barch[0]}.deb")
-sha256sums=('76835d062985d3a6b0b890d1e2828c74f816717bddbd1e9d111b8875b25c2455'
+sha256sums=('e0197e4553f44f6271fdb8e16a04e0b1108f0714bafea689a8d2c94a318f1a0f'
             '51c7b772f15a83ac914c7c506fb6efa05b19ec0f340f9c1b5ef67fbaa4317e56')
-sha256sums_x86_64=('4f3c1d268a8374a197649f8e3669ce8e42c5c11aff6ad6a6bdf84656c3299072')
+sha256sums_x86_64=('9da6d9dfc490f7178107fab8badaedd21ba80d34f0239f0c47928a39319d1cbf')
 
 
 package() {
