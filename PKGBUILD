@@ -1,7 +1,7 @@
 # Maintainer: Stefan Tatschner <stefan.tatschner@mailbox.org>
 
 pkgname=gallia
-pkgver=2.1.1
+pkgver=2.2.0
 pkgrel=1
 pkgdesc='Extendable Pentesting Framework'
 arch=(any)
@@ -12,10 +12,8 @@ depends=(
 	"python-pydantic"
 	"python-aiosqlite"
 	"python-argcomplete"
-	"python-tabulate"
 	"python-platformdirs"
 	"python-wcwidth"
-	"python-boltons"
 )
 makedepends=(
 	"python-uv-build"
@@ -28,7 +26,7 @@ checkdepends=(
 	"bats"
 )
 source=("https://github.com/Fraunhofer-AISEC/gallia/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('77fe264f9a19235d575e0679472d97f83fe2df736f7d0033e6a4ceef5a62d499')
+sha256sums=('f113d28bb2998430f7cc0dd9e4dde6ce0509eaef876431a1177fcd762511aafb')
 
 build() {
 	cd "$pkgname-$pkgver"

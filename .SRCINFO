@@ -1,6 +1,6 @@
 pkgbase = gallia
 	pkgdesc = Extendable Pentesting Framework
-	pkgver = 2.1.1
+	pkgver = 2.2.0
 	pkgrel = 1
 	url = https://github.com/Fraunhofer-AISEC/gallia
 	arch = any
@@ -15,11 +15,9 @@ pkgbase = gallia
 	depends = python-pydantic
 	depends = python-aiosqlite
 	depends = python-argcomplete
-	depends = python-tabulate
 	depends = python-platformdirs
 	depends = python-wcwidth
-	depends = python-boltons
-	source = https://github.com/Fraunhofer-AISEC/gallia/archive/refs/tags/v2.1.1.tar.gz
-	sha256sums = 77fe264f9a19235d575e0679472d97f83fe2df736f7d0033e6a4ceef5a62d499
+	source = https://github.com/Fraunhofer-AISEC/gallia/archive/refs/tags/v2.2.0.tar.gz
+	sha256sums = f113d28bb2998430f7cc0dd9e4dde6ce0509eaef876431a1177fcd762511aafb
 
 pkgname = gallia
