@@ -1,6 +1,6 @@
 # Maintainer: captience <milkkjello@gmail.com>
 pkgname=tide
-pkgver=4.0.0
+pkgver=4.0.1
 pkgrel=1
 pkgdesc="A YouTube Music client"
 arch=('any')
@@ -38,7 +38,7 @@ makedepends=(
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # computed from the GitHub tag tarball at release time (updpkgsums once
 # v$pkgver is tagged and pushed); until then this is the previous release's.
-sha256sums=('030e834d5d4899fed58da18c78f24995ef10c8bec2861428c9b8fa0247865d0a')
+sha256sums=('f7019020347d03a0a3bbeac3ce0f18df43eaa74042cd7e059c3f8019e18d34e8')
 
 build() {
   cd "$pkgname-$pkgver"
