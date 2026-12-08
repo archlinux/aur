@@ -1,8 +1,8 @@
 pkgbase = electerm-bin
 	pkgdesc = An electron-based SSH/SFTP Connection manager and terminal
 	pkgver = 6.3.6
-	pkgrel = 1
-	url = https://electerm.html5beta.com
+	pkgrel = 2
+	url = https://electerm.org/
 	arch = x86_64
 	license = MIT
 	provides = electerm

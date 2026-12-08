@@ -2,10 +2,10 @@
 
 pkgname=electerm-bin
 pkgver=6.3.6
-pkgrel=1
+pkgrel=2
 pkgdesc="An electron-based SSH/SFTP Connection manager and terminal"
 arch=('x86_64')
-url="https://electerm.html5beta.com"
+url="https://electerm.org/"
 license=('MIT')
 _pkgname="electerm"
 provides=("electerm")
