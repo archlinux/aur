@@ -2,7 +2,7 @@
 # Installs the prebuilt tidings binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-tidings-bin
 _app=tidings
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="Notifications for Wayland: popups, lasting history, do not disturb and per-app rules, with Rosé Pine themes (prebuilt binary)"
 arch=('x86_64')
@@ -13,12 +13,13 @@ provides=('soroi-tidings' 'notification-daemon')
 conflicts=('soroi-tidings')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('963b8ba15227b036170ac4a43a31cda21db0ea9ad69d5bc9973922371c3761f4')
+sha256sums_x86_64=('a43e363945fd54e39fc2f8652dd86ab463c085b21d7beff9742dc18ace056f59')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
   install -Dm755 tidings "$pkgdir/usr/bin/tidings"
   install -Dm644 tidings.desktop "$pkgdir/usr/share/applications/tidings.desktop"
+  install -Dm644 tidings.shortcuts "$pkgdir/usr/share/beacon/shortcuts/tidings.shortcuts"
   install -Dm644 dev.soroi.Tidings.service "$pkgdir/usr/share/dbus-1/services/dev.soroi.Tidings.service"
   for s in 32 48 64 128 256 512; do
     install -Dm644 "icons/tidings-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/tidings.png"
