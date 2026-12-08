@@ -1,0 +1,20 @@
+pkgbase = canary-checker-bin
+	pkgdesc = Kubernetes-native health check platform
+	pkgver = 1.2.0
+	pkgrel = 1
+	url = https://github.com/flanksource/canary-checker
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	provides = canary-checker
+	conflicts = canary-checker
+	options = !strip
+	options = !debug
+	source = canary-checker-1.2.0-LICENSE::https://raw.githubusercontent.com/flanksource/canary-checker/v1.2.0/LICENSE
+	sha256sums = b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1
+	source_x86_64 = canary-checker-1.2.0-x86_64::https://github.com/flanksource/canary-checker/releases/download/v1.2.0/canary-checker_linux_amd64
+	sha256sums_x86_64 = 96548c6a252165dede41e17223bb01648641ff8e4c8870ad72d1233623bf5d16
+	source_aarch64 = canary-checker-1.2.0-aarch64::https://github.com/flanksource/canary-checker/releases/download/v1.2.0/canary-checker_linux_arm64
+	sha256sums_aarch64 = 4b91a0cfe43dec23319ce52f4ee7a51ae69c2b4a3c6dfe691d6b169398ee61aa
+
+pkgname = canary-checker-bin
