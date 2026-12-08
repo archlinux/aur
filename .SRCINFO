@@ -1,6 +1,6 @@
 pkgbase = phpstorm-eap
 	pkgdesc = Lightning-smart PHP IDE. Early Access Program.
-	pkgver = 263.8311.111
+	pkgver = 263.8311.189
 	pkgrel = 1
 	url = https://www.jetbrains.com/phpstorm/
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = phpstorm-eap
 	makedepends = rsync
 	depends = libdbusmenu-glib
 	options = !strip
-	source = https://download.jetbrains.com/webide/PhpStorm-263.8311.111.tar.gz
+	source = https://download.jetbrains.com/webide/PhpStorm-2026.3.1.tar.gz
 	source = jetbrains-phpstorm-eap.desktop
-	sha256sums = fee90acb60dddd1d1e44b13f060215b2515fadf2cb0d98c947af18e8bccc9a55
+	sha256sums = 4529210ca070c3f6c94a58a3a922b5c41aad7f0e85e4a1a5fb9c5bb580a7b570
 	sha256sums = 72bffbc2ca1d8c97fb0a18a9493faf6323fef28bf9e38e0c573602d8630982c7
 
 pkgname = phpstorm-eap
