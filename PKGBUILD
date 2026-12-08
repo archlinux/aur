@@ -3,7 +3,7 @@
 pkgname=insensical-bin
 _pkgname=insensical
 _repo=mah3uz/insensical-release
-pkgver=0.9.1
+pkgver=0.10.0
 pkgrel=1
 pkgdesc='A terminal multiplexer with a window of its own, for supervising many terminals and coding agents (prebuilt)'
 arch=('x86_64')
@@ -16,7 +16,7 @@ provides=('insensical')
 conflicts=('insensical')
 options=('!strip' '!debug')
 source=("https://github.com/$_repo/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=('8d29a3c5796ae3724ffd850029b2233e4b45fab4fa592a5387e15dd6621a6afb')
+sha256sums=('e914e39147d78d06a3f1c3cca405b12b040d52b9d80341c9d5094fa2601dc2ef')
 
 package() {
   cd "$_pkgname-$pkgver-x86_64-unknown-linux-gnu"

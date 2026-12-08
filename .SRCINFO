@@ -1,6 +1,6 @@
 pkgbase = insensical-bin
 	pkgdesc = A terminal multiplexer with a window of its own, for supervising many terminals and coding agents (prebuilt)
-	pkgver = 0.9.1
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://insensical.com
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = insensical-bin
 	conflicts = insensical
 	options = !strip
 	options = !debug
-	source = https://github.com/mah3uz/insensical-release/releases/download/v0.9.1/insensical-0.9.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums = 8d29a3c5796ae3724ffd850029b2233e4b45fab4fa592a5387e15dd6621a6afb
+	source = https://github.com/mah3uz/insensical-release/releases/download/v0.10.0/insensical-0.10.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = e914e39147d78d06a3f1c3cca405b12b040d52b9d80341c9d5094fa2601dc2ef
 
 pkgname = insensical-bin
