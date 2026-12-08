@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=t3-code-bin
-pkgver=0.1.14
+pkgver=0.1.15
 pkgrel=1
 pkgdesc="Desktop GUI for coding agents"
 arch=('x86_64' 'aarch64')
@@ -24,8 +24,8 @@ _deb_aarch64="T3-Code-${pkgver}-arm64.deb"
 source_x86_64=("${_deb_x86_64}::https://github.com/pingdotgg/t3code/releases/download/v${pkgver}/${_deb_x86_64}")
 source_aarch64=("${_deb_aarch64}::https://github.com/pingdotgg/t3code/releases/download/v${pkgver}/${_deb_aarch64}")
 noextract=("${_deb_x86_64}" "${_deb_aarch64}")
-sha256sums_x86_64=('36bb7ef8ebfc46c6fb660dd732a93923302b1c1bc7378d78c141bc0a3bba3b03')
-sha256sums_aarch64=('491e9c95c2fc222f7e4f66a8100609326aa3fafa40c300744d3beebfc6546105')
+sha256sums_x86_64=('d6c5b12b98dc79f6a57edf49f414c7d15167102da287bc256a0bf083e016bd85')
+sha256sums_aarch64=('13f618c30cb722161c55f60bd6f9ca8ed337320969214707fcd1e2b3cf7a697c')
 
 package() {
   local _deb_var="_deb_${CARCH}"
