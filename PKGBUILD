@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=drift-review-bin
-pkgver=0.31.0
+pkgver=0.32.0
 pkgrel=1
 pkgdesc="Review uncommitted changes like a pull request in the terminal, with GitHub and GitLab PR review"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/tothale
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/drift-linux-x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/drift-linux-aarch64.tar.gz")
 sha256sums=('28dc68e7fb1e0a666a92b69d6889c660268806fafe46a0a0fbd32cd56358559c')
-sha256sums_x86_64=('ec49b88c841b35eecd2088374fa4980cc805c1c4ebcdc317855f74e7efa16e36')
-sha256sums_aarch64=('8528b0151e22a231dbb2abe232cfc191b84b5a73ababc6fbe4dedba7d69bd945')
+sha256sums_x86_64=('233d78ccfcf4108f7229d27d7f6a546d7ec9b5e59eb5e8e6037324a5d225ead3')
+sha256sums_aarch64=('fe01fdb4ea1834c013510f8bf69470ca2f45e8f469ce97318d05435ea2f9d34a')
 
 package() {
   install -Dm755 "drift" "${pkgdir}/usr/bin/drift"
