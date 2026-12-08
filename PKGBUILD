@@ -1,7 +1,7 @@
 # Maintainer: oysterAV contributors
 # shellcheck disable=SC2034
 pkgname=oysterav
-pkgver=0.15.2
+pkgver=0.16.0
 pkgrel=1
 pkgdesc="Linux security orchestrator: oyst-cli backend + oysterAV GTK4 GUI"
 arch=('any')
@@ -32,7 +32,7 @@ optdepends=(
   'uq: security tile and Settings page in the uQ desktop'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('cc89c0f6d5fddeb2d2aa58030733949bc3c572ba2ffc31c7cf93c887daf5eaf0')
+sha256sums=('1cfb38938f870db07f92442b912de604af7636cbdce0ac146b513d562e8b1b49')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
