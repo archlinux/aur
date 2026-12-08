@@ -1,7 +1,7 @@
 # Maintainer: Adrian Grzeca <adrian@grzeca.me>
 
 pkgname=data2g
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 pkgdesc='HF data modem on the SSTVAE OFDM waveform (VARA-compatible host ports, KISS): host, GUI and tools'
 arch=(x86_64 aarch64)
@@ -11,7 +11,7 @@ depends=(glibc libgcc libstdc++ hamlib qt6-base qt6-multimedia qt6-websockets zl
 makedepends=(cmake ninja)
 optdepends=('rtkit: real-time priority for the audio threads without extra permissions')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('3afc0b8453f9db80b347b177763b7de0a72f7bb87c8de12bcd85adffa12cab37')
+sha256sums=('4cf43d3b83a87572bf811ae33b44df8da0c9373224bacad460bf2f12837794c0')
 
 build() {
     # System Hamlib (the same version upstream pins in native/cmake/hamlib.cmake),
@@ -31,7 +31,7 @@ build() {
 package() {
     local p=Data2G-$pkgver/native/packaging png size b
 
-    for b in data2g-host data2g-gui data2g-web data2g-monitor data2g-audio-check data2g-replay data2g-bench-rx data2g-bench-turn; do
+    for b in data2g-host data2g-gui data2g-web data2g-monitor data2g-audio-check data2g-replay data2g-bench-rx data2g-bench-tx data2g-bench-turn; do
         install -Dm755 "build/$b" "$pkgdir/usr/bin/$b"
     done
     # `data2g`, as in upstream's AppImage: the .desktop file's Exec= and the
