@@ -1,6 +1,6 @@
 pkgbase = hyprscreenshot-git
 	pkgdesc = A hyprtoolkit-based screenshot utility
-	pkgver = 0.0.1
+	pkgver = 0.1.0.r0.geb9d03e
 	pkgrel = 1
 	url = https://github.com/hyprwm/hyprscreenshot
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = hyprscreenshot-git
 	depends = libpng
 	depends = libxkbcommon
 	depends = pixman
-	provides = hyprscreenshot=0.0.1
+	provides = hyprscreenshot=0.1.0
 	conflicts = hyprscreenshot
 	source = hyprscreenshot::git+https://github.com/hyprwm/hyprscreenshot.git
 	sha256sums = SKIP

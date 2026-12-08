@@ -2,7 +2,7 @@
 
 _pkgname="hyprscreenshot"
 pkgname="$_pkgname-git"
-pkgver=0.0.1
+pkgver=0.1.0.r0.geb9d03e
 pkgrel=1
 pkgdesc="A hyprtoolkit-based screenshot utility"
 arch=('x86_64' 'aarch64')
@@ -33,13 +33,8 @@ sha256sums=('SKIP')
 
 pkgver() {
   cd "$_pkgsrc"
-  set -o pipefail                            # CHANGE THIS ONCE A TAGGED RELEASE COMES OUT
-  if git describe; then
-    local _tag=$(git tag -l --contains $(git describe --tags --abbrev=0) --sort=-v:refname | head -n1 | sed 's/^v//')
-    printf "%s.r%s.g%s" "$_tag" $(git rev-list --count --cherry-pick "v${_tag}...HEAD") $(git rev-parse --short=7 HEAD)
-  else
-    echo 0.0.1
-  fi
+  local _tag=$(git tag -l --contains $(git describe --tags --abbrev=0) --sort=-v:refname | head -n1 | sed 's/^v//')
+  printf "%s.r%s.g%s" "$_tag" $(git rev-list --count --cherry-pick "v${_tag}...HEAD") $(git rev-parse --short=7 HEAD)
 }
 
 build() {
