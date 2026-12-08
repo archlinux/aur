@@ -17,7 +17,7 @@ provides=('12to11')
 conflicts=('12to11')
 depends=(
 	wayland pixman libx11 libxi libxkbfile libglvnd
-	libxrandr libxcb libdrm libxshmfence libxpresent
+	libxrandr libxcb libdrm libxshmfence libxpresent libxcursor
 )
 
 pkgver() {
