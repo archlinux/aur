@@ -7,7 +7,7 @@ pkgver=4.83
 pkgrel=3
 pkgdesc="A set of low-level Ada components by Dmitri Kazakov."
 arch=(i686 x86_64)
-url=http://www.dmitry-kazakov.de/ada/components.htm
+url=https://www.dmitry-kazakov.de/ada/components.htm
 license=('GPL-2.0-or-later WITH GNAT-exception')
 
 depends=(gnutls openssl unixodbc)
@@ -15,7 +15,7 @@ optdepends=('julia: for the Julia bindings'
             'python: for the Python bindings')
 makedepends=(gprbuild)
 
-source=(http://www.dmitry-kazakov.de/ada/components_${pkgver/./_}.tgz
+source=(https://www.dmitry-kazakov.de/ada/components_${pkgver/./_}.tgz
         LICENSE)
 sha256sums=('cb373e350e299037d728532a503ce825f0b974a4783b46529e3b383d0af9d8f4'
             '3718d08bc7d42a49e6ce06d6d942f4e310e0db3c4336de1c9fd91dc6c3711615')
@@ -27,7 +27,6 @@ build()
 {
    cd "$srcdir"
 
-   export Target_OS=Linux
    
    gprbuild -P strings_edit.gpr
    gprbuild -P tables.gpr
@@ -64,9 +63,8 @@ build()
 
 
 
-install_gpr()
+_install_gpr()
 {
-   export Target_OS=Linux
    
    gprinstall -p --prefix="$pkgdir/usr" --sources-subdir="include/kazakov" --lib-subdir="lib/kazakov"   -P "$1"
 }
@@ -77,36 +75,35 @@ package()
 {
    cd "$srcdir"
 
-   export Target_OS=Linux
    
-   install_gpr strings_edit.gpr
-   install_gpr tables.gpr
-   install_gpr xpm/xpm_parser.gpr
+   _install_gpr strings_edit.gpr
+   _install_gpr tables.gpr
+   _install_gpr xpm/xpm_parser.gpr
    
    #   gprinstall -p --prefix="$pkgdir/usr" -P odbc/odbc.gpr
 
-   install_gpr components.gpr
-   install_gpr components-sqlite.gpr
-   install_gpr components-python.gpr
-   install_gpr components-openssl.gpr
-   install_gpr components-odbc.gpr
-   install_gpr components-ntp.gpr
-   install_gpr components-julia.gpr
-#      install_gpr components-json.gpr
-   install_gpr components-gnutls.gpr
+   _install_gpr components.gpr
+   _install_gpr components-sqlite.gpr
+   _install_gpr components-python.gpr
+   _install_gpr components-openssl.gpr
+   _install_gpr components-odbc.gpr
+   _install_gpr components-ntp.gpr
+   _install_gpr components-julia.gpr
+#      _install_gpr components-json.gpr
+   _install_gpr components-gnutls.gpr
    
    #   gprbuild -P components-gnade.gpr
 
-   install_gpr components-connections_server.gpr
-   install_gpr components-connections_server-smtp.gpr
-   install_gpr components-connections_server-secure.gpr
-   install_gpr components-connections_server-openssl.gpr
-   install_gpr components-connections_server-mqtt.gpr
-   install_gpr components-connections_server-modbus.gpr
-   install_gpr components-connections_server-ldap.gpr
-   install_gpr components-connections_server-http_server.gpr
-   install_gpr components-connections_server-http_server-sqlite_browser.gpr
-   install_gpr components-connections_server-elv_max_cube.gpr
+   _install_gpr components-connections_server.gpr
+   _install_gpr components-connections_server-smtp.gpr
+   _install_gpr components-connections_server-secure.gpr
+   _install_gpr components-connections_server-openssl.gpr
+   _install_gpr components-connections_server-mqtt.gpr
+   _install_gpr components-connections_server-modbus.gpr
+   _install_gpr components-connections_server-ldap.gpr
+   _install_gpr components-connections_server-http_server.gpr
+   _install_gpr components-connections_server-http_server-sqlite_browser.gpr
+   _install_gpr components-connections_server-elv_max_cube.gpr
 
    # Remove the build directory from the installed project's linker options. The libraries are found in /usr/lib.
    #
