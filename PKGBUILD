@@ -2,7 +2,7 @@
 
 pkgname=wattpdl
 _name=wattpdl
-pkgver=2.0.3
+pkgver=2.0.4
 pkgrel=1
 pkgdesc='Download Wattpad stories as offline .txt/.docx/.epub/.md/.pdf files with a Rich CLI'
 arch=('any')
@@ -29,7 +29,7 @@ checkdepends=(
 )
 source=("${_name}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
 # Run `updpkgsums` to fill this in after editing pkgver
-sha256sums=('40999ef68278233f54f10d812c9805f0c736198e05702a648c7b26da6e188b3f')
+sha256sums=('284f2bef061f0aedc11595a74270c4aa9462c7905c8c7cbce7b3e6c2c90a7fdf')
 
 build() {
   cd "${_name}-${pkgver}"
