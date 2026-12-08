@@ -1,0 +1,69 @@
+post_install() {
+  install -d -m 0777 /var/log/TrustAgent
+  install -d -m 0755 /etc/qianxin-trustagent
+  if [[ -s /etc/qianxin-trustagent/spa-key ]]; then
+    install -m 0644 /etc/qianxin-trustagent/spa-key /var/log/TrustAgent/spatemp.file
+    install -m 0644 /etc/qianxin-trustagent/spa-key /var/log/TrustAgent/package.txt
+  fi
+  for home in /home/* /root; do
+    [[ -d $home ]] || continue
+    install -d -m 0755 "$home/.TrustAgent"
+    if [[ ! -e $home/.TrustAgent/TrustAgentExtra.config ]]; then
+      install -m 0644 /opt/apps/com.qianxin.trustagent/files/bin/TrustAgentExtra.config "$home/.TrustAgent/TrustAgentExtra.config"
+      chown --reference="$home" "$home/.TrustAgent" "$home/.TrustAgent/TrustAgentExtra.config" 2>/dev/null || true
+    fi
+  done
+  _qax_install_nss_cert
+  systemctl daemon-reload >/dev/null 2>&1 || true
+  systemctl enable --now trustservice.service trustdservice.service trustagentfront.service trustservicemgr.service >/dev/null 2>&1 || true
+  printf '%s\n' \
+    'Qianxin TrustAgent installed.' \
+    'SPA key: /etc/qianxin-trustagent/spa-key (defaults to the public .deb filename).' \
+    'If your gateway served a tenant-specific installer, put that exact filename in the file above and restart trustservice.' \
+    'Services: trustservice, trustdservice, trustagentfront, trustservicemgr.' \
+    'Launch the GUI from the application menu or /opt/apps/com.qianxin.trustagent/files/bin/gui_start.sh.'
+}
+
+post_upgrade() {
+  post_install
+}
+
+pre_remove() {
+  systemctl disable --now trustservice.service trustdservice.service trustagentfront.service trustservicemgr.service >/dev/null 2>&1 || true
+  _qax_remove_nss_cert
+}
+
+post_remove() {
+  systemctl daemon-reload >/dev/null 2>&1 || true
+}
+
+_qax_install_nss_cert() {
+  local certutil=/opt/apps/com.qianxin.trustagent/files/bin/certutil
+  local cert=/usr/share/ca-certificates/ztna_server.pem
+  local libs=/opt/apps/com.qianxin.trustagent/files/bin/cert:/opt/apps/com.qianxin.trustagent/files/lib
+  [[ -x $certutil && -f $cert ]] || return 0
+  for home in /home/* /root; do
+    [[ -d $home ]] || continue
+    local db
+    for db in "$home/.pki/nssdb" "$home"/.mozilla/firefox/*; do
+      [[ -f $db/cert9.db ]] || continue
+      if ! LD_LIBRARY_PATH=$libs "$certutil" -d "sql:$db" -L 2>/dev/null | grep -q 'trust@localhost'; then
+        LD_LIBRARY_PATH=$libs "$certutil" -d "sql:$db" -A -t 'C,,' -n 'trust@localhost' -i "$cert" >/dev/null 2>&1 || true
+      fi
+    done
+  done
+}
+
+_qax_remove_nss_cert() {
+  local certutil=/opt/apps/com.qianxin.trustagent/files/bin/certutil
+  local libs=/opt/apps/com.qianxin.trustagent/files/bin/cert:/opt/apps/com.qianxin.trustagent/files/lib
+  [[ -x $certutil ]] || return 0
+  for home in /home/* /root; do
+    [[ -d $home ]] || continue
+    local db
+    for db in "$home/.pki/nssdb" "$home"/.mozilla/firefox/*; do
+      [[ -f $db/cert9.db ]] || continue
+      LD_LIBRARY_PATH=$libs "$certutil" -d "sql:$db" -D -n 'trust@localhost' >/dev/null 2>&1 || true
+    done
+  done
+}
