@@ -1,0 +1,20 @@
+pkgbase = promxy-bin
+	pkgdesc = Aggregating proxy for highly available Prometheus setups
+	pkgver = 0.0.97
+	pkgrel = 1
+	url = https://github.com/jacksontj/promxy
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = promxy
+	conflicts = promxy
+	options = !strip
+	options = !debug
+	source = promxy-0.0.97-LICENSE::https://raw.githubusercontent.com/jacksontj/promxy/v0.0.97/LICENSE
+	sha256sums = 714407c304769bcc5222227c00d8b698fa060854e740f84ccba897cce6b54e03
+	source_x86_64 = promxy-0.0.97-x86_64::https://github.com/jacksontj/promxy/releases/download/v0.0.97/promxy-v0.0.97-linux-amd64
+	sha256sums_x86_64 = dd861108acf0f702c1d6e4e0a9777d5d20f855b7146b985e5d76419a1e6b5f91
+	source_aarch64 = promxy-0.0.97-aarch64::https://github.com/jacksontj/promxy/releases/download/v0.0.97/promxy-v0.0.97-linux-arm64
+	sha256sums_aarch64 = 242b53c262612df8eaa7c8b26a2cb342e70386f5fd4d400b4312cf835744cef4
+
+pkgname = promxy-bin
