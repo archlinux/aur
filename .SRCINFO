@@ -1,6 +1,6 @@
 pkgbase = ffcuesplitter
 	pkgdesc = FFmpeg based audio splitter for CDDA images associated with .cue files
-	pkgver = 1.0.32
+	pkgver = 1.1.1
 	pkgrel = 1
 	url = https://github.com/jeanslack/FFcuesplitter
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = ffcuesplitter
 	depends = python-charset-normalizer
 	depends = python-tqdm
 	depends = ffmpeg
-	source = ffcuesplitter-1.0.32.tar.gz::https://github.com/jeanslack/FFcuesplitter/archive/refs/tags/v1.0.32.tar.gz
-	sha256sums = 41c9b026811b09058cbf9afd0cb69ce768ccd9ff4c9b4f98bc3b67ca378afcd1
+	source = ffcuesplitter-1.1.1.tar.gz::https://github.com/jeanslack/FFcuesplitter/archive/refs/tags/v1.1.1.tar.gz
+	sha256sums = 11b1d6bf58e2b936762f17fd456732e40f40b842bcc3d8241bb8acfb2232f609
 
 pkgname = ffcuesplitter
