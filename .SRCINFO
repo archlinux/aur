@@ -1,7 +1,7 @@
 pkgbase = libero-soc
 	pkgdesc = Microchip Libero SoC Design Suite (FPGA tools for PolarFire and other Microchip FPGAs)
 	pkgver = 2026.1
-	pkgrel = 2
+	pkgrel = 3
 	url = https://www.microchip.com/en-us/products/fpgas-and-plds/fpga-and-soc-design-tools/fpga/libero-software-later-versions
 	install = libero-soc.install
 	arch = x86_64

@@ -20,7 +20,7 @@
 
 pkgname=libero-soc
 pkgver=2026.1
-pkgrel=2
+pkgrel=3
 pkgdesc="Microchip Libero SoC Design Suite (FPGA tools for PolarFire and other Microchip FPGAs)"
 arch=('x86_64')
 url="https://www.microchip.com/en-us/products/fpgas-and-plds/fpga-and-soc-design-tools/fpga/libero-software-later-versions"
@@ -103,6 +103,16 @@ package() {
       "${pkgdir}${_prefix}" 2>/dev/null \
     | xargs -0 -r sed -i -e 's/Debug_TRANSCEIVER—Optimize/Debug_TRANSCEIVER-Optimize/g' \
                          -e 's/Debug_TRANSCEIVER%E2%80%94Optimize/Debug_TRANSCEIVER-Optimize/g'
+
+  # The launcher only knows RHEL/Alma/Ubuntu.  On anything else it puts the bundled RHEL
+  # libstdc++ first in LD_LIBRARY_PATH, which is too old for Arch's libicu (GLIBCXX_3.4.30).
+  # Treat Arch like Ubuntu 24, the branch that uses the system libstdc++.
+  local _v
+  for _v in "${pkgdir}${_prefix}"/{Libero_SoC/Designer,Program_Debug}/bin64/actel_setup_vars_nomotif; do
+    [[ -f ${_v} ]] || continue
+    sed -i '/^isubuntu24()$/,/^}$/ s|^  res=`cat /etc/issue|  [ -f /etc/arch-release ] \&\& return 0\n&|' "${_v}"
+    grep -q 'arch-release' "${_v}" || { echo "ERROR: could not patch ${_v}" >&2; return 1; }
+  done
 
   # The installer writes absolute paths into scripts and config files: drop the $pkgdir prefix
   # from text files.  Binaries are left untouched; warn if any still references the build dir.
