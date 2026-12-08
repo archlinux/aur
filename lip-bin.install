@@ -1,0 +1,8 @@
+post_install() {
+    echo '==> lip will download and set up its Wine runtime automatically,'
+    echo '    there is no need to install wine by yourself'
+}
+
+post_upgrade() {
+    post_install
+}
