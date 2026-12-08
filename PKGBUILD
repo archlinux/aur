@@ -5,8 +5,8 @@
 # template there, not this copy.
 
 pkgname=atomic-agent-desktop-bin
-pkgver=0.0.12
-_version=0.0.12
+pkgver=0.0.14
+_version=0.0.14
 pkgrel=1
 pkgdesc='Desktop app for Atomic Agent: starts the bundled agent locally and gives it a chat window (https://atomicagent.io)'
 arch=('x86_64' 'aarch64')
@@ -24,18 +24,18 @@ options=('!strip' '!debug')
 
 # The release's deb of each architecture, repacked: electron-builder makes the deb and the rpm,
 # and the AUR package comes from the same files.
-_base='https://github.com/AtomicBot-ai/atomic-agent/releases/download/desktop-v0.0.12'
-source_x86_64=("${_base}/Atomic-Agent-0.0.12-amd64.deb")
-source_aarch64=("${_base}/Atomic-Agent-0.0.12-arm64.deb")
-sha256sums_x86_64=('2238bd3585ec149a5910527d0cf16a59590c4f2baaa4e917700e61d1837cf45e')
-sha256sums_aarch64=('e282bdc68bd5579612245ac7306be8d702022039b969a0d17436168faf882d3f')
-noextract=('Atomic-Agent-0.0.12-amd64.deb' 'Atomic-Agent-0.0.12-arm64.deb')
+_base='https://github.com/AtomicBot-ai/atomic-agent/releases/download/desktop-v0.0.14'
+source_x86_64=("${_base}/Atomic-Agent-0.0.14-amd64.deb")
+source_aarch64=("${_base}/Atomic-Agent-0.0.14-arm64.deb")
+sha256sums_x86_64=('7b021f07a033f2b00d67ec3173b0e88f8f540ee0400bf166b05573b331bb9c2a')
+sha256sums_aarch64=('cfeca09f8d04aebd5cfce2ff70e339b0fd9e6d1edd064022a03ec93cf0e5d830')
+noextract=('Atomic-Agent-0.0.14-amd64.deb' 'Atomic-Agent-0.0.14-arm64.deb')
 
 package() {
   local deb
   case "${CARCH}" in
-    x86_64) deb='Atomic-Agent-0.0.12-amd64.deb' ;;
-    aarch64) deb='Atomic-Agent-0.0.12-arm64.deb' ;;
+    x86_64) deb='Atomic-Agent-0.0.14-amd64.deb' ;;
+    aarch64) deb='Atomic-Agent-0.0.14-arm64.deb' ;;
   esac
 
   # The deb's data archive as it is: /opt/Atomic Agent (electron-builder's layout, which the app's
