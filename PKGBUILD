@@ -1,9 +1,9 @@
 # Maintainer: Alex Potapenko <opotapenko@gmail.com>
 
 pkgname=strata-engine-bin
-pkgver=0.2.28
+pkgver=0.2.29
 pkgrel=1
-_control=0.1.75.0     # the Terminal (strata-control) of release 0.2.28, from install-manifest.txt
+_control=0.1.77     # the Terminal (strata-control) of release 0.2.29, from install-manifest.txt
 pkgdesc='Run large MoE models (Qwen3.8-Flash-Next, Qwen4-35B-A3B, Hy4-Flash, ...) on consumer NVIDIA GPUs plus system RAM, with a local OpenAI/Anthropic-compatible API (official CUDA 13 binaries)'
 arch=('x86_64')
 url='https://github.com/Niko1221/Strata'
@@ -25,14 +25,14 @@ conflicts=('strata-engine' 'strata-engine-git')
 # engines' manifests are signed): makepkg must not strip, nor add debug info, or Strata refuses them.
 options=('!strip' '!debug')
 
-# Release assets. The update feed of 0.2.28 (strata-feed.json) still points at the engine builds of earlier
+# Release assets. The update feed of 0.2.29 (strata-feed.json) still points at the engine builds of earlier
 # releases where nothing newer was built, so the URLs below name several tags. Hashes are the feed's.
 _dl="$url/releases/download"
 _terminal="strata-control-$_control-linux-x86_64.tar.gz"
 # name in the feed : shape (or "engine" for the main engine) : version : release tag : file
 _engines=(
   "engine:0.1.73:v0.2.25:strata-engine-0.1.73-linux-x86_64-cuda-cuda13.tar.gz"
-  "q4_lite:0.1.74:v0.2.26:strata-q4-lite-0.1.74-linux-x86_64-cuda-cuda13.tar.gz"
+  "q4_lite:0.1.77:v0.2.29:strata-q4-lite-0.1.77-linux-x86_64-cuda-cuda13.tar.gz"
   "hy4:0.1.67:v0.2.21:strata-hy4-0.1.67-linux-x86_64-cuda-cuda13.tar.gz"
   "inkling2:0.1.73:v0.2.25:strata-inkling-0.1.73-linux-x86_64-cuda-cuda13.tar.gz"
   "ling32:0.1.73:v0.2.25:strata-ling32-0.1.73-linux-x86_64-cuda-cuda13.tar.gz"
@@ -47,9 +47,9 @@ source+=("LICENSE-$pkgver::https://raw.githubusercontent.com/Niko1221/Strata/v$p
 # The tarballs have no top folder (each holds its own BUILD.json, engine-component.json and libraries):
 # package() unpacks each one into its own folder.
 noextract=("${source[@]##*/}")
-sha256sums=('8be92728bffae583e0be9fe3ca597b5d586477bbec80005b845c8b6b204bd9cc'
+sha256sums=('211d41214fe31399e2e84acf320ce56c974bf5eb5c000853a5e55165f6c9bc82'
             'cb26b74a4e62b0f820e600e3dad0d30d33bb69f8de0f2ad3916f9c882cee41a2'
-            '5247077894851509c3d8f2cb44f4d67a7bcdf780b5cd0050cf767868f6090ebd'
+            'd158125045a892f4e403f633b00c272c32ff5de99dbc5c36f4581b9a098c7c41'
             'e411b07ef992be79a64a3af66f92cb53ec58115f25f1dc6b591042832e0e1f99'
             '80ada2c5b61606b2e2d655181b4eabada15b63e38989e840ecd59ba26a1107f4'
             '93d58427a23caf3206fa3bfcfed9ef039029ba22e03f15432909fd7402ea9e81'
