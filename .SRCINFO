@@ -1,6 +1,6 @@
 pkgbase = linuxqq-nt-bwrap
 	pkgdesc = New Linux QQ based on Electron, with bubblewrap sandbox and some tweaks
-	pkgver = 3.2.35_54395
+	pkgver = 3.2.36_55123
 	pkgrel = 1
 	url = https://im.qq.com/linuxqq/index.shtml
 	install = linuxqq-nt-bwrap.install
@@ -48,11 +48,11 @@ pkgbase = linuxqq-nt-bwrap
 	sha256sums = bb2ec0f104da4da7422d9b0f51c71d0ab38ed2a21764a7a643ab42689e098e4b
 	sha256sums = cc002ee0eb2e8702c97d16f4ce628841cd5fe10195875a075432e92248741424
 	sha256sums = f1c778b5a8b23bc77fd8e5e89056fea07309794c9a44ec38134a176cf1f7b675
-	source_x86_64 = https://qqdl.gtimg.cn/qqfile/QQNT/9.9.37/beta/816b3c79/linuxqq_3.2.35-54395_amd64.deb
-	sha256sums_x86_64 = 7de03862327abbd16da27130413698c9517782b27194afc593bc3abf9b55f9ac
-	source_aarch64 = https://qqdl.gtimg.cn/qqfile/QQNT/9.9.37/beta/816b3c79/linuxqq_3.2.35-54395_arm64.deb
-	sha256sums_aarch64 = 5f93ea62347dd772c7be4115413c95d2a60d189f3dd81bc194834bd4d7343cf2
-	source_loong64 = https://qqdl.gtimg.cn/qqfile/QQNT/9.9.37/beta/816b3c79/linuxqq_3.2.35-54395_loongarch64.deb
-	sha256sums_loong64 = e41dcfcf6729610e5db9a5090964fb01f4487f85f27858301f0c9d3eee747d58
+	source_x86_64 = https://qqdl.gtimg.cn/qqfile/QQNT/9.9.38/beta/c5991759/linuxqq_3.2.36-55123_amd64.deb
+	sha256sums_x86_64 = 92336673431dee3a06f5bb5143bac0127617515c10383e712791106ad3314a9f
+	source_aarch64 = https://qqdl.gtimg.cn/qqfile/QQNT/9.9.38/beta/c5991759/linuxqq_3.2.36-55123_arm64.deb
+	sha256sums_aarch64 = 9cb27974987d012d4997f7f86c5dabae0e8393f309c3171913a4eb815f771b25
+	source_loong64 = https://qqdl.gtimg.cn/qqfile/QQNT/9.9.38/beta/c5991759/linuxqq_3.2.36-55123_loongarch64.deb
+	sha256sums_loong64 = 7a18031c0790cfcae00fbd52b3444ed8b37766e39e0352592ec9663f554d000d
 
 pkgname = linuxqq-nt-bwrap

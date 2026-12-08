@@ -2,10 +2,10 @@
 # Maintainer: sukanka
 
 _pkgname=linuxqq
-_base_pkgver=3.2.35-54395
+_base_pkgver=3.2.36-55123
 _update_pkgver=${_base_pkgver}
-_nt_ver=9.9.37
-_md5=816b3c79
+_nt_ver=9.9.38
+_md5=c5991759
 pkgname=linuxqq-nt-bwrap
 pkgver="${_update_pkgver//-/_}"
 pkgrel=1
@@ -40,9 +40,9 @@ sha256sums=('2748a351259d378ab9773000cbf1ea0448de5ae92f28bb9e366fa795e1715739'
             'bb2ec0f104da4da7422d9b0f51c71d0ab38ed2a21764a7a643ab42689e098e4b'
             'cc002ee0eb2e8702c97d16f4ce628841cd5fe10195875a075432e92248741424'
             'f1c778b5a8b23bc77fd8e5e89056fea07309794c9a44ec38134a176cf1f7b675')
-sha256sums_x86_64=('7de03862327abbd16da27130413698c9517782b27194afc593bc3abf9b55f9ac')
-sha256sums_aarch64=('5f93ea62347dd772c7be4115413c95d2a60d189f3dd81bc194834bd4d7343cf2')
-sha256sums_loong64=('e41dcfcf6729610e5db9a5090964fb01f4487f85f27858301f0c9d3eee747d58')
+sha256sums_x86_64=('92336673431dee3a06f5bb5143bac0127617515c10383e712791106ad3314a9f')
+sha256sums_aarch64=('9cb27974987d012d4997f7f86c5dabae0e8393f309c3171913a4eb815f771b25')
+sha256sums_loong64=('7a18031c0790cfcae00fbd52b3444ed8b37766e39e0352592ec9663f554d000d')
 
 prepare() {
     local base_ver=${_base_pkgver}
