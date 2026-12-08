@@ -1,0 +1,17 @@
+pkgbase = obituary-bin
+	pkgdesc = Trash bin and lifespan guard for files deleted by AI coding agents (FileTomb)
+	pkgver = 2.5.1
+	pkgrel = 1
+	url = https://github.com/woodfishhhh/obituary
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = obituary
+	conflicts = obituary
+	options = !debug
+	source_x86_64 = obituary-bin-2.5.1-x86_64.tar.gz::https://github.com/woodfishhhh/obituary/releases/download/v2.5.1/obituary_2.5.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = 3f85bd570ff04cf6e988b978eaef479d76482c819233d30368dee9e667264d0c
+	source_aarch64 = obituary-bin-2.5.1-aarch64.tar.gz::https://github.com/woodfishhhh/obituary/releases/download/v2.5.1/obituary_2.5.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = 02de395329cb86c95a6abfc064100c74bccb15108059db29170a1228e89c1403
+
+pkgname = obituary-bin
