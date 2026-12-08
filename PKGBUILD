@@ -4,7 +4,7 @@
 # Contributor: T.J. Townsend <blakkheim@archlinux.org>
 
 pkgname=minisign-git
-pkgver=0.12.r55.g41006b4
+pkgver=2.0.0.r6.g3bbc582
 pkgrel=1
 epoch=1
 pkgdesc='A dead simple tool to sign files and verify signatures.'
@@ -30,10 +30,17 @@ build() {
 
 check() {
   cd minisign
-  zig-out/bin/minisign -GW -p test.pub -s test.sec
   echo 'ohai!' > msg.txt
-  zig-out/bin/minisign -S -s test.sec -m msg.txt
-  zig-out/bin/minisign -V -p test.pub -m msg.txt -x msg.txt.minisig
+
+  # SLH-DSA
+  zig-out/bin/minisign -GW -p test.slh-dsa.pub -s test.slh-dsa.sec
+  zig-out/bin/minisign -S -s test.slh-dsa.sec -m msg.txt
+  zig-out/bin/minisign -V -p test.slh-dsa.pub -m msg.txt -x msg.txt.minisig2
+
+  # Ed25519
+  zig-out/bin/minisign -GWE -p test.ed25519.pub -s test.ed25519.sec
+  zig-out/bin/minisign -S -s test.ed25519.sec -m msg.txt
+  zig-out/bin/minisign -V -p test.ed25519.pub -m msg.txt -x msg.txt.minisig
 }
 
 package() {
