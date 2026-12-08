@@ -1,7 +1,7 @@
 # Maintainer: Maximilian Roos <m@maxroos.com>
 # Maintained at: https://github.com/max-sixty/worktrunk/blob/main/.github/aur/PKGBUILD
 pkgname=worktrunk-bin
-pkgver=0.83.0
+pkgver=0.84.0
 pkgrel=1
 pkgdesc="CLI for git worktree management, designed for running AI agents in parallel"
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ provides=('worktrunk')
 conflicts=('worktrunk')
 source_x86_64=("${pkgname}-${pkgver}.tar.gz::https://github.com/max-sixty/worktrunk/releases/download/v${pkgver}/worktrunk-x86_64-unknown-linux-musl.tar.xz")
 source_aarch64=("${pkgname}-${pkgver}.tar.gz::https://github.com/max-sixty/worktrunk/releases/download/v${pkgver}/worktrunk-aarch64-unknown-linux-musl.tar.xz")
-sha256sums_x86_64=('e0dd5e5eb365890ddc7b255183c227e441fbb7da04cab5b72e54fa80fd21818b')
-sha256sums_aarch64=('e0dd5e5eb365890ddc7b255183c227e441fbb7da04cab5b72e54fa80fd21818b')
+sha256sums_x86_64=('6a6b2fe1fc630f94402b931b7120c8feecd6d10761c6f36b3aa913c041c61fd5')
+sha256sums_aarch64=('6a6b2fe1fc630f94402b931b7120c8feecd6d10761c6f36b3aa913c041c61fd5')
 
 package() {
   cd "worktrunk-$CARCH-unknown-linux-musl"
