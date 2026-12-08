@@ -1,6 +1,6 @@
 pkgbase = ggsql-bin
 	pkgdesc = SQL extension for declarative data visualization
-	pkgver = 0.5.2
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/posit-dev/ggsql
 	arch = x86_64
@@ -10,16 +10,16 @@ pkgbase = ggsql-bin
 	depends = libgcc
 	depends = libstdc++
 	depends = hicolor-icon-theme
-	provides = ggsql=0.5.2
+	provides = ggsql=0.6.0
 	conflicts = ggsql
 	options = !debug
-	source_x86_64 = ggsql-bin-0.5.2_amd64.deb::https://github.com/posit-dev/ggsql/releases/download/v0.5.2/ggsql_0.5.2_amd64.deb
-	source_x86_64 = LICENSE::https://raw.githubusercontent.com/posit-dev/ggsql/refs/tags/v0.5.2/LICENSE.md
-	sha256sums_x86_64 = 04a6d6b709be00a93c2810062d95d7526da1cd1d9f2c9180107d6d8dba743e21
+	source_x86_64 = ggsql-bin-0.6.0_amd64.deb::https://github.com/posit-dev/ggsql/releases/download/v0.6.0/ggsql_0.6.0_amd64.deb
+	source_x86_64 = LICENSE-0.6.0::https://raw.githubusercontent.com/posit-dev/ggsql/refs/tags/v0.6.0/LICENSE.md
+	sha256sums_x86_64 = c0fd733f7c2d21ca9ab136398d8fb37f2130d7f08132d0ae091d9be488f57136
 	sha256sums_x86_64 = c4faf3235a2b77ac03e7c050c640b36a1873b7889d96cbe2951bf75fa4f8bd9d
-	source_aarch64 = ggsql-bin-0.5.2_arm64.deb::https://github.com/posit-dev/ggsql/releases/download/v0.5.2/ggsql_0.5.2_arm64.deb
-	source_aarch64 = LICENSE::https://raw.githubusercontent.com/posit-dev/ggsql/refs/tags/v0.5.2/LICENSE.md
-	sha256sums_aarch64 = 58b4922b6a29439d044f761bed981f40b94fde0289396dc5e7711abdeaa571ec
+	source_aarch64 = ggsql-bin-0.6.0_arm64.deb::https://github.com/posit-dev/ggsql/releases/download/v0.6.0/ggsql_0.6.0_arm64.deb
+	source_aarch64 = LICENSE-0.6.0::https://raw.githubusercontent.com/posit-dev/ggsql/refs/tags/v0.6.0/LICENSE.md
+	sha256sums_aarch64 = 109ba75816a5d5b52c72a4ea34fd023a3e1610633c2f9840fc00942d6d3081a1
 	sha256sums_aarch64 = c4faf3235a2b77ac03e7c050c640b36a1873b7889d96cbe2951bf75fa4f8bd9d
 
 pkgname = ggsql-bin
