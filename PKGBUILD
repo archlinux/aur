@@ -2,8 +2,8 @@
 # Contributor: mawcomw  <mawcomw@gmail.com>
 
 pkgname=limesurvey
-_pkgver="7.13.1"
-_pkgdate="261203"
+_pkgver="7.14.0"
+_pkgdate="261208"
 _foldername=${pkgname}
 pkgver=$_pkgver+$_pkgdate
 pkgrel=1
@@ -16,7 +16,7 @@ url="https://www.limesurvey.org"
 source=(
 https://download.limesurvey.org/latest-master/limesurvey${pkgver}.zip
 )
-sha256sums=('5b7985ce0f74921d65ec1f32cfb3b7f641c1b8f83579631e8bdbcd57c0ee6f76')
+sha256sums=('78cacee0820f722f4b86f55d87fca0d5a2eaf518aa75710bc219f339c6850324')
 
 optdepends=('apache: a supported application server'
 	    'nginx: a supported application server'
@@ -45,6 +45,9 @@ package() {
     ln -s /etc/webapps/limesurvey/config.php "$pkgdir"/usr/share/webapps/limesurvey/application/config/config.php
 
     chown -R http:http "$_instdir"/limesurvey/application/config
+    
+    chown -R http:http "$_instdir"/limesurvey/application/runtime
+    
     chown -R http:http "$_instdir"/limesurvey/upload
     chown -R http:http "$_instdir"/limesurvey/tmp
 
