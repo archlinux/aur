@@ -1,0 +1,4 @@
+/libfprint-remicrfp/
+/pkg/
+/src/
+/*.pkg.tar.*

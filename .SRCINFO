@@ -1,0 +1,27 @@
+pkgbase = libfprint-remicrfp-git
+	pkgdesc = Library for fingerprint readers (upstream master with standalone remicrfp ChromeOS EC MoC driver)
+	pkgver = 1.94.100.r2079.g51cb543
+	pkgrel = 1
+	url = https://github.com/Remik1r3n/libfprint-remicrfp
+	arch = x86_64
+	license = LGPL-2.1-or-later
+	checkdepends = python
+	checkdepends = python-cairo
+	checkdepends = python-gobject
+	checkdepends = umockdev
+	makedepends = git
+	makedepends = glib2-devel
+	makedepends = gobject-introspection
+	makedepends = gtk-doc
+	makedepends = meson
+	depends = libgudev
+	depends = libgusb
+	depends = nss
+	depends = pixman
+	provides = libfprint=1.94.100.r2079.g51cb543
+	provides = libfprint-2.so
+	conflicts = libfprint
+	source = libfprint-remicrfp::git+https://github.com/Remik1r3n/libfprint-remicrfp.git#branch=remicrfp
+	sha256sums = SKIP
+
+pkgname = libfprint-remicrfp-git
