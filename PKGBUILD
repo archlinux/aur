@@ -5,16 +5,16 @@
 # Contributor: Filipe Nascimento <flipee at tuta dot io>
 
 pkgname=dstask
-pkgver=1.0.1
-pkgrel=2
 pkgdesc='Git-powered terminal-based todo/note manager with full markdown note for each task'
-arch=('aarch64' 'armv6h' 'armv7h' 'i686' 'x86_64' )
+pkgver=1.1.0
+pkgrel=1
 url='https://github.com/naggie/dstask'
-license=('MIT')  # SPDX-License-Identifier: MIT
-depends=('glibc')
+arch=('aarch64' 'armv6h' 'armv7h' 'i686' 'x86_64' )
+license=('MIT')
 makedepends=('git' 'go')
+depends=('glibc')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('afca526d049874e2609d91c0e5f186d614c684ec13b2fe517e00ec4eeb4f70da')
+sha256sums=('71ae06f8f2e02ccbccd69f59f84c4036242e3d26ab14d001d68ce7f6a33881ba')
 
 build() {
   _commit=$(zcat "$pkgname-$pkgver.tar.gz" | git get-tar-commit-id)
@@ -39,9 +39,19 @@ build() {
     go build -ldflags="$_GOLDFLAGS" -o "$_exe" "./cmd/$_exe/main.go"
   done
 
-  for _shell in bash fish zsh; do
+  for _shell in bash fish nushell zsh; do
     ./dstask "$_shell-completion" > "_completions.$_shell"
   done
+
+  cat <<EOF >_completions.nu
+module completions {
+
+$(cat _completions.nushell)
+
+}
+
+export use completions *
+EOF
 }
 
 check() {
@@ -59,6 +69,7 @@ package() {
 
   install -Dm0644 _completions.bash "$pkgdir/usr/share/bash-completion/completions/$pkgname"
   install -Dm0644 _completions.fish "$pkgdir/usr/share/fish/vendor_completions.d/$pkgname.fish"
+  install -Dm0644 _completions.nu   "$pkgdir/usr/share/nushell/vendor/autoload/$pkgname.nu"
   install -Dm0644 _completions.zsh  "$pkgdir/usr/share/zsh/site-functions/_$pkgname"
 }
 
