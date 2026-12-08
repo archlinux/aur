@@ -1,5 +1,5 @@
 pkgname=rsyslog
-pkgver=8.2610.0
+pkgver=8.2612.0
 pkgrel=1
 pkgdesc="An enhanced multi-threaded syslogd with a focus on security and reliability"
 url="http://www.rsyslog.com/"
@@ -22,7 +22,7 @@ source=("$pkgname-$pkgver.tar.gz::https://github.com/rsyslog/rsyslog/archive/v${
         'rsyslog.tmpfiles'
         )
 
-sha256sums=('65ba2e2476a05fa4a5526fadfd328e4e13ad8649a5d18877c7c10b4917163dda'
+sha256sums=('1b4da9ae9401cf74c94c09d606cad35aa8f752b077abe2cf4c12433da47c7f29'
             '0f5bea3fd4dff2c9f097bf95768b2e1f6e9cfd9a08eab98bc3b3b4d2ed44119a'
             'bc7ea11a697c20cdaa6730cfa0b4465cef0fec0e3f6b39aeff8deae9756aafbb'
             '81b9f9b78395405b679849143a6709911d00e9317928fdb2a2540f52965847c2'
