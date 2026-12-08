@@ -1,6 +1,6 @@
 # Maintainer: Robin H. <robin@blckct.io>
 pkgname=alfaview
-pkgver=9.30.5
+pkgver=9.31.3
 pkgrel=1
 pkgdesc='High quality audio video conferencing for professional online meetings and live classes'
 arch=('x86_64')
@@ -13,7 +13,7 @@ provides=("alfaview=${pkgver}")
 install="$pkgname.install"
 source=("https://assets.alfaview.com/stable/linux/deb/${pkgname}_${pkgver}.deb")
 noextract=("${pkgname}_${pkgver}.deb")
-sha256sums=('a076039c7644eacff4590207462251fb27ba8c6215221f7638e609ce18a91243')
+sha256sums=('f3c857132b39d16b7ba97ed7d05d6d28762ac600fd6be7326311f91ef1f7aca2')
 
 prepare() {
   mkdir -p deb-data
