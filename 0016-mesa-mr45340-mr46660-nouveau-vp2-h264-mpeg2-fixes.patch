@@ -1,0 +1,946 @@
+From: MrNoname3 <1271030-MrNonam3@users.noreply.gitlab.freedesktop.org>
+Co-authored-by: Francesco Stimola <francesco-stimola@users.noreply.github.com>
+Subject: [PATCH] nouveau/vp2: import MR !45340/!46660 H.264, MPEG-2, and VA entrypoint fixes
+
+Imported from francesco-stimola/mesa-nouveau-fixes (v2.2.0, patches/mesa-main
+0022-0028 and 0030-0034) for Tesla VP2 (nv84: GeForce 8, 9, GT200):
+- 0022: zero the VP2 decoder ring surface before channel init
+- 0023: wait for video engines before destroying a VP2 decoder
+- 0024: give every VP2 picture a motion vector slot
+- 0025: clear only the mbring allocated by the VP2 decoder
+- 0026: clear the whole vpring when a VP2 decoder is created
+- 0027: keep each VP2 H.264 reference in its buffer slot
+- 0028: pipeline PBSP and PVP2 on consecutive VP2 H.264 frames (~2x 1080p speedup)
+- 0030: dequantise non-intra MPEG-2 blocks on VP2 per spec
+- 0031: decode MPEG-2 field pictures on VP2
+- 0032: decode MPEG-2 dual-prime prediction on VP2
+- 0033: predict skipped and vectorless MPEG-2 macroblocks on VP2
+- 0034: advertise only PIPE_VIDEO_ENTRYPOINT_BITSTREAM decoding on VP2
+---
+
+diff --git a/src/gallium/auxiliary/vl/vl_mpeg12_bitstream.c b/src/gallium/auxiliary/vl/vl_mpeg12_bitstream.c
+--- a/src/gallium/auxiliary/vl/vl_mpeg12_bitstream.c
++++ b/src/gallium/auxiliary/vl/vl_mpeg12_bitstream.c
+@@ -669,6 +669,14 @@
+       mb->PMV[1][s][0] = wrap(mb->PMV[1][s][0] + delta[0], bs->desc->f_code[s][0]);
+       mb->PMV[1][s][1] = wrap(DIV2DOWN(mb->PMV[1][s][1]) + delta[1], bs->desc->f_code[s][1]) * 2;
+ 
++   } else if (dmv) {
++      /* a dual prime vector is a field vector, kept in frame units */
++      motion_vector(bs, 0, s, dmv, delta, dmvector);
++      mb->PMV[0][s][0] = wrap(mb->PMV[0][s][0] + delta[0], bs->desc->f_code[s][0]);
++      mb->PMV[0][s][1] = wrap(DIV2DOWN(mb->PMV[0][s][1]) + delta[1], bs->desc->f_code[s][1]) * 2;
++      mb->dmvector[0] = dmvector[0];
++      mb->dmvector[1] = dmvector[1];
++
+    } else {
+       motion_vector(bs, 0, s, dmv, delta, dmvector);
+       mb->PMV[0][s][0] = wrap(mb->PMV[0][s][0] + delta[0], bs->desc->f_code[s][0]);
+@@ -683,15 +691,24 @@
+    short dmvector[2], delta[2];
+ 
+    if (mb->macroblock_modes.bits.field_motion_type == PIPE_MPEG12_MO_TYPE_16x8) {
+-      mb->motion_vertical_field_select |= vl_vlc_get_uimsbf(&bs->vlc, 1) << s;
+-      motion_vector(bs, 0, s, dmv, delta, dmvector);
+-
+-      mb->motion_vertical_field_select |= vl_vlc_get_uimsbf(&bs->vlc, 1) << (s + 2);
+-      motion_vector(bs, 1, s, dmv, delta, dmvector);
++      for (int r = 0; r < 2; ++r) {
++         mb->motion_vertical_field_select |= vl_vlc_get_uimsbf(&bs->vlc, 1) << (s + 2 * r);
++         motion_vector(bs, r, s, dmv, delta, dmvector);
++         mb->PMV[r][s][0] = wrap(mb->PMV[r][s][0] + delta[0], bs->desc->f_code[s][0]);
++         mb->PMV[r][s][1] = wrap(mb->PMV[r][s][1] + delta[1], bs->desc->f_code[s][1]);
++      }
+    } else {
+       if (!dmv)
+          mb->motion_vertical_field_select |= vl_vlc_get_uimsbf(&bs->vlc, 1) << s;
+       motion_vector(bs, 0, s, dmv, delta, dmvector);
++      mb->PMV[0][s][0] = wrap(mb->PMV[0][s][0] + delta[0], bs->desc->f_code[s][0]);
++      mb->PMV[0][s][1] = wrap(mb->PMV[0][s][1] + delta[1], bs->desc->f_code[s][1]);
++      mb->PMV[1][s][0] = mb->PMV[0][s][0];
++      mb->PMV[1][s][1] = mb->PMV[0][s][1];
++      if (dmv) {
++         mb->dmvector[0] = dmvector[0];
++         mb->dmvector[1] = dmvector[1];
++      }
+    }
+ }
+ 
+@@ -948,6 +965,7 @@
+ 
+       if (mb.macroblock_type & (PIPE_MPEG12_MB_TYPE_INTRA | PIPE_MPEG12_MB_TYPE_PATTERN)) {
+          memset(dct_blocks, 0, sizeof(dct_blocks));
++         mb.quantiser_scale = dct_scale;
+          decode_dct(bs, &mb, dct_scale);
+       } else
+          mb.coded_block_pattern = 0;
+diff --git a/src/gallium/drivers/nouveau/nv50/nv84_video.c b/src/gallium/drivers/nouveau/nv50/nv84_video.c
+--- a/src/gallium/drivers/nouveau/nv50/nv84_video.c
++++ b/src/gallium/drivers/nouveau/nv50/nv84_video.c
+@@ -30,6 +30,8 @@
+ #include "util/u_surface.h"
+ #include "util/vl_zscan_data.h"
+ 
++#include "util/os_time.h"
++
+ #include "nv50/nv84_video.h"
+ 
+ static int
+@@ -126,14 +128,32 @@
+  * weave it into the target.
+  */
+ static void
+-nv84_decoder_weave(struct nv84_decoder *dec, struct nv84_video_buffer *target)
++nv84_decoder_weave(struct nv84_decoder *dec, struct nv84_video_buffer *target,
++                   struct nouveau_bo *fence, uint32_t vp_done)
+ {
+    struct pipe_context *pipe = dec->base.context;
++   struct nv50_context *nv50 = nv50_context(pipe);
++   struct nouveau_pushbuf *push = nv50->base.pushbuf;
+    unsigned i;
+ 
+    if (!target->fields)
+       return;
+ 
++   /* For H.264, PVP2 writes the fields, then the slot's fence, after its
++    * channel has moved on: the 3D channel waits for the fence before it
++    * reads them. */
++   if (fence) {
++      simple_mtx_lock(&nv50->screen->state_lock);
++      PUSH_SPACE(push, 5);
++      PUSH_REF1(push, fence, NOUVEAU_BO_VRAM | NOUVEAU_BO_RD);
++      BEGIN_NV04(push, SUBC_3D(NV84_SUBCHAN_SEMAPHORE_ADDRESS_HIGH), 4);
++      PUSH_DATAh(push, fence->offset);
++      PUSH_DATA (push, fence->offset);
++      PUSH_DATA (push, vp_done);
++      PUSH_DATA (push, NV84_SUBCHAN_SEMAPHORE_TRIGGER_ACQUIRE_GEQUAL);
++      simple_mtx_unlock(&nv50->screen->state_lock);
++   }
++
+    for (i = 0; i < 2; ++i)
+       nv50_blit_weave(pipe, target->resources[i], target->fields->resources[i]);
+    /* Submit now: VP waits for this before it writes the fields again. */
+@@ -154,11 +174,17 @@
+ 
+    struct pipe_h264_picture_desc *desc = (struct pipe_h264_picture_desc *)picture;
+ 
++   /* PVP2 writes this to the slot's fence once it is done with the picture */
++   const unsigned slot = dec->slot;
++   const uint32_t vp_done = 2 * dec->slot_uses[slot] + 3;
++
+    assert(target->base.buffer_format == PIPE_FORMAT_NV12);
+ 
+    nv84_decoder_bsp(dec, desc, num_buffers, data, num_bytes, dest);
+    nv84_decoder_vp_h264(dec, desc, dest);
+-   nv84_decoder_weave(dec, target);
++   nv84_decoder_weave(dec, target, dec->fence[slot], vp_done);
++   dec->slot_uses[slot]++;
++   dec->slot = (slot + 1) % NV84_SLOTS;
+ }
+ 
+ static void
+@@ -234,7 +260,7 @@
+ 
+    nv84_decoder_vp_mpeg12(dec, (struct pipe_mpeg12_picture_desc *)picture,
+                           nv84_video_fields(target));
+-   nv84_decoder_weave(dec, (struct nv84_video_buffer *)target);
++   nv84_decoder_weave(dec, (struct nv84_video_buffer *)target, NULL, 0);
+    return 0;
+ }
+ 
+@@ -254,20 +280,61 @@
+    }
+ }
+ 
++/* Waits until the fence of a slot reaches value, as the engines write it; gives
++ * up after two seconds, when the GPU no longer runs. */
++bool
++nv84_decoder_slot_wait(struct nv84_decoder *dec, unsigned slot, uint32_t value)
++{
++   struct nouveau_bo *fence = dec->fence[slot];
++   int64_t end = os_time_get_nano() + 2000000000ll;
++
++   if (nouveau_bo_map(fence, 0, dec->client))
++      return false;
++   while (*(volatile uint32_t *)fence->map < value) {
++      if (os_time_get_nano() > end)
++         return false;
++      os_time_sleep(100);
++   }
++   return true;
++}
++
+ static void
+ nv84_decoder_destroy(struct pipe_video_codec *decoder)
+ {
+    struct nv84_decoder *dec = (struct nv84_decoder *)decoder;
++   struct nouveau_screen *screen = nouveau_screen(decoder->context->screen);
++   struct nouveau_bo *busy[] = { dec->bsp_data, dec->vp_data, dec->mbring, dec->vp_scratch };
++   unsigned i;
++
++   for (i = 0; i < NV84_SLOTS; ++i)
++      if (dec->slot_uses[i])
++         nv84_decoder_slot_wait(dec, i, 2 * dec->slot_uses[i] + 1);
++
++   /* The engines may still be decoding: freeing what they read and removing
++    * their objects from under them leaves them hung, so wait for them first. */
++   for (i = 0; i < ARRAY_SIZE(busy); ++i)
++      if (busy[i])
++         BO_WAIT(screen, busy[i], NOUVEAU_BO_RDWR, dec->client);
++   for (i = 0; i < NV84_SLOTS; ++i) {
++      struct nouveau_bo *slot[] = { dec->vpring[i], dec->bitstream[i], dec->vp_params[i],
++                                    dec->fence[i] };
++      for (unsigned j = 0; j < ARRAY_SIZE(slot); ++j)
++         if (slot[j])
++            BO_WAIT(screen, slot[j], NOUVEAU_BO_RDWR, dec->client);
++   }
+ 
+    nouveau_bo_ref(NULL, &dec->bsp_fw);
+    nouveau_bo_ref(NULL, &dec->bsp_data);
+    nouveau_bo_ref(NULL, &dec->vp_fw);
+    nouveau_bo_ref(NULL, &dec->vp_data);
+    nouveau_bo_ref(NULL, &dec->mbring);
+-   nouveau_bo_ref(NULL, &dec->vpring);
+-   nouveau_bo_ref(NULL, &dec->bitstream);
+-   nouveau_bo_ref(NULL, &dec->vp_params);
+-   nouveau_bo_ref(NULL, &dec->fence);
++   nouveau_bo_ref(NULL, &dec->vp_scratch);
++   for (i = 0; i < NV84_SLOTS; i++) {
++      nouveau_bo_ref(NULL, &dec->vpring[i]);
++      nouveau_bo_ref(NULL, &dec->bitstream[i]);
++      nouveau_bo_ref(NULL, &dec->vp_params[i]);
++      nouveau_bo_ref(NULL, &dec->fence[i]);
++   }
+ 
+    nouveau_object_del(&dec->bsp);
+    nouveau_object_del(&dec->vp);
+@@ -408,15 +475,10 @@
+    if (ret)
+       goto fail;
+    if (is_h264) {
+-      ret = nouveau_bo_new(screen->device, NOUVEAU_BO_VRAM | NOUVEAU_BO_NOSNOOP,
+-                           0,
+-                           2 * (dec->vpring_deblock +
+-                                dec->vpring_residual +
+-                                dec->vpring_ctrl +
+-                                0x1000),
+-                           NULL, &dec->vpring);
+-      if (ret)
+-         goto fail;
++      dec->vpring_size = align(dec->vpring_deblock + dec->vpring_residual +
++                               dec->vpring_ctrl + 0x1000, 0x1000);
++      dec->bitstream_size = align(0x700 + MAX2(0x40000, 0x800 + 0x180 * dec->frame_mbs),
++                                  0x1000);
+       ret = nouveau_bo_new(screen->device, NOUVEAU_BO_VRAM | NOUVEAU_BO_NOSNOOP,
+                            0,
+                            (templ->max_references + 1) * dec->frame_mbs * 0x40 +
+@@ -424,21 +486,30 @@
+                            NULL, &dec->mbring);
+       if (ret)
+          goto fail;
+-      ret = nouveau_bo_new(screen->device, NOUVEAU_BO_GART,
+-                           0, 2 * (0x700 + MAX2(0x40000, 0x800 + 0x180 * dec->frame_mbs)),
+-                           NULL, &dec->bitstream);
+-      if (ret)
+-         goto fail;
+-      ret = BO_MAP(screen, dec->bitstream, NOUVEAU_BO_WR, dec->client);
+-      if (ret)
+-         goto fail;
+-      ret = nouveau_bo_new(screen->device, NOUVEAU_BO_GART,
+-                           0, 0x2000, NULL, &dec->vp_params);
+-      if (ret)
+-         goto fail;
+-      ret = BO_MAP(screen, dec->vp_params, NOUVEAU_BO_WR, dec->client);
++      ret = nouveau_bo_new(screen->device, NOUVEAU_BO_VRAM | NOUVEAU_BO_NOSNOOP,
++                           0, 0x2000, NULL, &dec->vp_scratch);
+       if (ret)
+          goto fail;
++      for (i = 0; i < NV84_SLOTS; i++) {
++         ret = nouveau_bo_new(screen->device, NOUVEAU_BO_VRAM | NOUVEAU_BO_NOSNOOP,
++                              0, dec->vpring_size, NULL, &dec->vpring[i]);
++         if (ret)
++            goto fail;
++         ret = nouveau_bo_new(screen->device, NOUVEAU_BO_GART,
++                              0, dec->bitstream_size, NULL, &dec->bitstream[i]);
++         if (ret)
++            goto fail;
++         ret = BO_MAP(screen, dec->bitstream[i], NOUVEAU_BO_WR, dec->client);
++         if (ret)
++            goto fail;
++         ret = nouveau_bo_new(screen->device, NOUVEAU_BO_GART,
++                              0, 0x1000, NULL, &dec->vp_params[i]);
++         if (ret)
++            goto fail;
++         ret = BO_MAP(screen, dec->vp_params[i], NOUVEAU_BO_WR, dec->client);
++         if (ret)
++            goto fail;
++      }
+    }
+    if (is_mpeg12) {
+       ret = nouveau_bo_new(screen->device, NOUVEAU_BO_GART,
+@@ -453,14 +524,16 @@
+          goto fail;
+    }
+ 
+-   ret = nouveau_bo_new(screen->device, NOUVEAU_BO_VRAM,
+-                        0, 0x1000, NULL, &dec->fence);
+-   if (ret)
+-      goto fail;
+-   ret = BO_MAP(screen, dec->fence, NOUVEAU_BO_WR, dec->client);
+-   if (ret)
+-      goto fail;
+-   *(uint32_t *)dec->fence->map = 0;
++   for (i = 0; i < NV84_SLOTS; i++) {
++      ret = nouveau_bo_new(screen->device, NOUVEAU_BO_VRAM,
++                           0, 0x1000, NULL, &dec->fence[i]);
++      if (ret)
++         goto fail;
++      ret = BO_MAP(screen, dec->fence[i], NOUVEAU_BO_WR, dec->client);
++      if (ret)
++         goto fail;
++      *(uint32_t *)dec->fence[i]->map = 0;
++   }
+ 
+    if (is_h264) {
+       nouveau_pushbuf_bufctx(bsp_push, dec->bsp_bufctx);
+@@ -493,9 +566,13 @@
+        * of doing this... perhaps makes sense to just copy the relevant logic
+        * here. */
+       color.f[0] = color.f[1] = color.f[2] = color.f[3] = 0;
++      memset(&surf, 0, sizeof(surf));
++      memset(&mip, 0, sizeof(mip));
++      mip.base.base.target = PIPE_TEXTURE_2D;
+       surf.offset = dec->frame_size;
+-      surf.width = 64;
+-      surf.height = (templ->max_references + 1) * dec->frame_mbs / 4;
++      surf.width = 1024;
++      surf.height = DIV_ROUND_UP((templ->max_references + 1) * dec->frame_mbs * 0x40,
++                                 0x1000);
+       surf.depth = 1;
+       surf.base.format = PIPE_FORMAT_B8G8R8A8_UNORM;
+       surf.base.level = 0;
+@@ -505,27 +582,30 @@
+       mip.base.domain = NOUVEAU_BO_VRAM;
+       mip.base.bo = dec->mbring;
+       mip.base.address = dec->mbring->offset;
+-      nv50_clear_render_target_internal(context, &surf, &color, 0, 0, 64, 4760, false);
+-      surf.offset = dec->vpring->size / 2 - 0x1000;
++      nv50_clear_render_target_internal(context, &surf, &color, 0, 0, 1024, surf.height, false);
++      /* PVP2 reads parts of the vpring PBSP leaves untouched */
++      surf.offset = 0;
+       surf.width = 1024;
+-      surf.height = 1;
++      surf.height = dec->vpring[0]->size / 0x1000;
+       mip.level[0].pitch = surf.width * 4;
+-      mip.base.bo = dec->vpring;
+-      mip.base.address = dec->vpring->offset;
+-      nv50_clear_render_target_internal(context, &surf, &color, 0, 0, 1024, 1, false);
+-      surf.offset = dec->vpring->size - 0x1000;
+-      nv50_clear_render_target_internal(context, &surf, &color, 0, 0, 1024, 1, false);
++      for (i = 0; i < NV84_SLOTS; i++) {
++         mip.base.bo = dec->vpring[i];
++         mip.base.address = dec->vpring[i]->offset;
++         nv50_clear_render_target_internal(context, &surf, &color, 0, 0, 1024, surf.height, false);
++      }
+ 
+-      PUSH_SPACE(nv50->base.pushbuf, 5);
+-      PUSH_REF1(nv50->base.pushbuf, dec->fence, NOUVEAU_BO_VRAM | NOUVEAU_BO_RDWR);
+       /* The clear_render_target is done via 3D engine, so use it to write to a
+        * sempahore to indicate that it's done.
+        */
+-      BEGIN_NV04(nv50->base.pushbuf, NV50_3D(QUERY_ADDRESS_HIGH), 4);
+-      PUSH_DATAh(nv50->base.pushbuf, dec->fence->offset);
+-      PUSH_DATA (nv50->base.pushbuf, dec->fence->offset);
+-      PUSH_DATA (nv50->base.pushbuf, 1);
+-      PUSH_DATA (nv50->base.pushbuf, 0xf010);
++      PUSH_SPACE(nv50->base.pushbuf, 5 * NV84_SLOTS);
++      for (i = 0; i < NV84_SLOTS; i++) {
++         PUSH_REF1(nv50->base.pushbuf, dec->fence[i], NOUVEAU_BO_VRAM | NOUVEAU_BO_RDWR);
++         BEGIN_NV04(nv50->base.pushbuf, NV50_3D(QUERY_ADDRESS_HIGH), 4);
++         PUSH_DATAh(nv50->base.pushbuf, dec->fence[i]->offset);
++         PUSH_DATA (nv50->base.pushbuf, dec->fence[i]->offset);
++         PUSH_DATA (nv50->base.pushbuf, 1);
++         PUSH_DATA (nv50->base.pushbuf, 0xf010);
++      }
+       PUSH_KICK (nv50->base.pushbuf);
+ 
+       PUSH_SPACE(bsp_push, 2 + 12 + 2 + 4 + 3);
+@@ -866,7 +946,8 @@
+       return ((codec == PIPE_VIDEO_FORMAT_MPEG4_AVC &&
+                profile <= PIPE_VIDEO_PROFILE_MPEG4_AVC_HIGH) ||
+               codec == PIPE_VIDEO_FORMAT_MPEG12) &&
+-         firmware_present(pscreen, codec);
++         firmware_present(pscreen, codec) &&
++         entrypoint == PIPE_VIDEO_ENTRYPOINT_BITSTREAM;
+    case PIPE_VIDEO_CAP_MAX_WIDTH:
+    case PIPE_VIDEO_CAP_MAX_HEIGHT:
+       return 2048;
+diff --git a/src/gallium/drivers/nouveau/nv50/nv84_video.h b/src/gallium/drivers/nouveau/nv50/nv84_video.h
+--- a/src/gallium/drivers/nouveau/nv50/nv84_video.h
++++ b/src/gallium/drivers/nouveau/nv50/nv84_video.h
+@@ -69,6 +69,11 @@
+    return buf && buf->fields ? buf->fields : buf;
+ }
+ 
++#define NV84_SLOTS 3
++
++struct nv84_decoder;
++bool nv84_decoder_slot_wait(struct nv84_decoder *dec, unsigned slot, uint32_t value);
++
+ struct nv84_decoder {
+    struct pipe_video_codec base;
+    struct nouveau_client *client;
+@@ -78,23 +83,27 @@
+ 
+    struct nouveau_bo *bsp_fw, *bsp_data;
+    struct nouveau_bo *vp_fw, *vp_data;
+-   struct nouveau_bo *mbring, *vpring;
++   struct nouveau_bo *mbring, *vp_scratch;
+ 
+    /*
+-    * states:
+-    *  0: init
+-    *  1: vpring/mbring cleared, bsp is ready
+-    *  2: bsp is done, vp is ready
+-    * and then vp it back to 1
++    * H.264 frames cycle through NV84_SLOTS slots, each with its own buffers,
++    * so that PBSP parses a frame while PVP2 reconstructs the ones before. The
++    * fence of a slot counts up: on the slot's k-th frame PBSP waits for 2k+1
++    * (rings cleared, or PVP2 done with the slot) and writes 2k+2, then PVP2
++    * waits for 2k+2 and writes 2k+3. The engines write it when they are done,
++    * after their channel has moved on, so the CPU reads the fence itself
++    * before it refills a slot.
+     */
+-   struct nouveau_bo *fence;
+-
+-   struct nouveau_bo *bitstream;
+-   struct nouveau_bo *vp_params;
++   struct nouveau_bo *vpring[NV84_SLOTS], *fence[NV84_SLOTS];
++   struct nouveau_bo *bitstream[NV84_SLOTS], *vp_params[NV84_SLOTS];
++   unsigned slot, vpring_size, bitstream_size;
++   unsigned slot_uses[NV84_SLOTS];
+ 
+    size_t vp_fw2_offset;
+ 
+    unsigned frame_mbs, frame_size;
++   /* H.264 references by their place in the engines' reference tables */
++   struct nv84_video_buffer *h264_refs[16];
+    /* VPRING layout:
+         RESIDUAL
+         CTRL
+@@ -112,6 +121,10 @@
+    const int *zscan;
+    uint8_t mpeg12_intra_matrix[64];
+    uint8_t mpeg12_non_intra_matrix[64];
++   /* Target and structure of the last MPEG-2 picture, to tell the second
++    * field of a frame from the first one. */
++   struct nv84_video_buffer *mpeg12_last_target;
++   unsigned mpeg12_last_structure;
+ };
+ 
+ static inline uint32_t mb(uint32_t coord)
+diff --git a/src/gallium/drivers/nouveau/nv50/nv84_video_bsp.c b/src/gallium/drivers/nouveau/nv50/nv84_video_bsp.c
+--- a/src/gallium/drivers/nouveau/nv50/nv84_video_bsp.c
++++ b/src/gallium/drivers/nouveau/nv50/nv84_video_bsp.c
+@@ -96,15 +96,23 @@
+    int i;
+    static const uint32_t end[] = {0x0b010000, 0, 0x0b010000, 0};
+    char indexes[17] = {0};
++   bool dest_is_ref = false;
+    struct nouveau_pushbuf *push = dec->bsp_pushbuf;
++   struct nouveau_bo *vpring = dec->vpring[dec->slot];
++   struct nouveau_bo *bitstream = dec->bitstream[dec->slot];
++   struct nouveau_bo *fence = dec->fence[dec->slot];
++   uint32_t seq = 2 * dec->slot_uses[dec->slot];
+    struct nouveau_pushbuf_refn bo_refs[] = {
+-      { dec->vpring, NOUVEAU_BO_RDWR | NOUVEAU_BO_VRAM },
++      { vpring, NOUVEAU_BO_RDWR | NOUVEAU_BO_VRAM },
+       { dec->mbring, NOUVEAU_BO_RDWR | NOUVEAU_BO_VRAM },
+-      { dec->bitstream, NOUVEAU_BO_RDWR | NOUVEAU_BO_GART },
+-      { dec->fence, NOUVEAU_BO_RDWR | NOUVEAU_BO_VRAM },
++      { bitstream, NOUVEAU_BO_RDWR | NOUVEAU_BO_GART },
++      { fence, NOUVEAU_BO_RDWR | NOUVEAU_BO_VRAM },
+    };
+ 
+-   BO_WAIT(screen, dec->fence, NOUVEAU_BO_RDWR, dec->client);
++   /* The bitstream and parameters of this slot are free once PVP2 is done
++    * with the slot's last frame */
++   BO_WAIT(screen, bitstream, NOUVEAU_BO_RDWR, dec->client);
++   nv84_decoder_slot_wait(dec, dec->slot, seq + 1);
+ 
+    STATIC_ASSERT(sizeof(struct iparm) == 0x530);
+ 
+@@ -112,10 +120,30 @@
+ 
+    dest->frame_num = dest->frame_num_max = desc->frame_num;
+ 
+-   for (i = 0; i < 16; i++) {
+-      struct iref *ref = &params.ipicparm.refs[i];
++   /* A picture's stored motion vectors name references by their place in
++    * the reference tables, so a reference keeps its place while it is one. */
++   struct nv84_video_buffer *refs[16] = {0};
++   unsigned num_refs, place[16], j;
++
++   for (num_refs = 0; num_refs < 16 && desc->ref[num_refs]; ++num_refs) {
++      struct nv84_video_buffer *frame = nv84_video_fields(desc->ref[num_refs]);
++      for (j = 0; j < 16 && dec->h264_refs[j] != frame; ++j);
++      place[num_refs] = j;
++      if (j < 16)
++         refs[j] = frame;
++   }
++   for (i = 0; i < num_refs; ++i) {
++      if (place[i] < 16)
++         continue;
++      for (j = 0; refs[j]; ++j);
++      place[i] = j;
++      refs[j] = nv84_video_fields(desc->ref[i]);
++   }
++   memcpy(dec->h264_refs, refs, sizeof(refs));
++
++   for (i = 0; i < num_refs; i++) {
++      struct iref *ref = &params.ipicparm.refs[place[i]];
+       struct nv84_video_buffer *frame = nv84_video_fields(desc->ref[i]);
+-      if (!frame) break;
+       /* The frame index is relative to the last IDR frame. So once the frame
+        * num goes back to 0, previous reference frames need to have a negative
+        * index.
+@@ -136,6 +164,7 @@
+       ref->u00 = ref->mvidx = frame->mvidx;
+       ref->field_pic_flag = desc->field_pic_flag;
+       indexes[frame->mvidx] = 1;
++      dest_is_ref |= frame == dest;
+    }
+ 
+    /* Needs to be adjusted if we ever support non-4:2:0 videos */
+@@ -153,19 +182,20 @@
+       params.ipicparm.curr_pic_order_cnt = desc->field_order_cnt[0];
+    params.ipicparm.field_order_cnt[0] = desc->field_order_cnt[0];
+    params.ipicparm.field_order_cnt[1] = desc->field_order_cnt[1];
+-   if (desc->is_reference) {
+-      if (dest->mvidx < 0) {
+-         for (i = 0; i < desc->num_ref_frames + 1; i++) {
+-            if (!indexes[i]) {
+-               dest->mvidx = i;
+-               break;
+-            }
++   /* The engines store every picture's motion vectors, for the pictures that
++    * take it as their co-located one: give this one a slot no reference in
++    * use holds. A surface keeps its slot across pictures, which another
++    * surface may have taken since; the second field of a frame shares it. */
++   if (dest->mvidx < 0 || (indexes[dest->mvidx] && !dest_is_ref)) {
++      for (i = 0; i < desc->num_ref_frames + 1; i++) {
++         if (!indexes[i]) {
++            dest->mvidx = i;
++            break;
+          }
+-         assert(i != desc->num_ref_frames + 1);
+       }
+-
+-      params.ipicparm.u1cc = params.ipicparm.curr_mvidx = dest->mvidx;
++      assert(i != desc->num_ref_frames + 1);
+    }
++   params.ipicparm.u1cc = params.ipicparm.curr_mvidx = dest->mvidx;
+ 
+    params.iseqparm.num_ref_frames = desc->num_ref_frames;
+    params.iseqparm.mb_adaptive_frame_field_flag = desc->pps->sps->mb_adaptive_frame_field_flag;
+@@ -189,48 +219,46 @@
+    params.ipicparm.deblocking_filter_control_present_flag = desc->pps->deblocking_filter_control_present_flag;
+    params.ipicparm.redundant_pic_cnt_present_flag = desc->pps->redundant_pic_cnt_present_flag;
+ 
+-   memcpy(dec->bitstream->map, &params, sizeof(params));
++   memcpy(bitstream->map, &params, sizeof(params));
+    for (i = 0; i < num_buffers; i++) {
+-      assert(total_bytes + num_bytes[i] < dec->bitstream->size / 2 - 0x700);
+-      memcpy(dec->bitstream->map + 0x700 + total_bytes, data[i], num_bytes[i]);
++      assert(total_bytes + num_bytes[i] < dec->bitstream_size - 0x700);
++      memcpy(bitstream->map + 0x700 + total_bytes, data[i], num_bytes[i]);
+       total_bytes += num_bytes[i];
+    }
+-   memcpy(dec->bitstream->map + 0x700 + total_bytes, end, sizeof(end));
++   memcpy(bitstream->map + 0x700 + total_bytes, end, sizeof(end));
+    total_bytes += sizeof(end);
+    more_params[1] = total_bytes;
+-   memcpy(dec->bitstream->map + 0x600, more_params, sizeof(more_params));
++   memcpy(bitstream->map + 0x600, more_params, sizeof(more_params));
+ 
+    PUSH_SPACE(push, 5 + 21 + 3 + 2 + 4 + 2);
+    PUSH_REFN(push, bo_refs, ARRAY_SIZE(bo_refs));
+ 
+-   /* Wait for the fence = 1 */
+-   BEGIN_NV04(push, SUBC_BSP(0x10), 4);
+-   PUSH_DATAh(push, dec->fence->offset);
+-   PUSH_DATA (push, dec->fence->offset);
+-   PUSH_DATA (push, 1);
+-   PUSH_DATA (push, 1);
+-
+-   /* TODO: Use both halves of bitstream/vpring for alternating frames */
++   /* Wait until PVP2 is done with this slot */
++   BEGIN_NV04(push, SUBC_BSP(NV84_SUBCHAN_SEMAPHORE_ADDRESS_HIGH), 4);
++   PUSH_DATAh(push, fence->offset);
++   PUSH_DATA (push, fence->offset);
++   PUSH_DATA (push, seq + 1);
++   PUSH_DATA (push, NV84_SUBCHAN_SEMAPHORE_TRIGGER_ACQUIRE_GEQUAL);
+ 
+    /* Kick off the BSP */
+    BEGIN_NV04(push, SUBC_BSP(0x400), 20);
+-   PUSH_DATA (push, dec->bitstream->offset >> 8);
+-   PUSH_DATA (push, (dec->bitstream->offset >> 8) + 7);
+-   PUSH_DATA (push, dec->bitstream->size / 2 - 0x700);
+-   PUSH_DATA (push, (dec->bitstream->offset >> 8) + 6);
++   PUSH_DATA (push, bitstream->offset >> 8);
++   PUSH_DATA (push, (bitstream->offset >> 8) + 7);
++   PUSH_DATA (push, dec->bitstream_size - 0x700);
++   PUSH_DATA (push, (bitstream->offset >> 8) + 6);
+    PUSH_DATA (push, 1);
+    PUSH_DATA (push, dec->mbring->offset >> 8);
+    PUSH_DATA (push, dec->frame_size);
+    PUSH_DATA (push, (dec->mbring->offset + dec->frame_size) >> 8);
+-   PUSH_DATA (push, dec->vpring->offset >> 8);
+-   PUSH_DATA (push, dec->vpring->size / 2);
++   PUSH_DATA (push, vpring->offset >> 8);
++   PUSH_DATA (push, dec->vpring_size);
+    PUSH_DATA (push, dec->vpring_residual);
+    PUSH_DATA (push, dec->vpring_ctrl);
+    PUSH_DATA (push, 0);
+    PUSH_DATA (push, dec->vpring_residual);
+    PUSH_DATA (push, dec->vpring_residual + dec->vpring_ctrl);
+    PUSH_DATA (push, dec->vpring_deblock);
+-   PUSH_DATA (push, (dec->vpring->offset + dec->vpring_ctrl +
++   PUSH_DATA (push, (vpring->offset + dec->vpring_ctrl +
+                      dec->vpring_residual + dec->vpring_deblock) >> 8);
+    PUSH_DATA (push, 0x654321);
+    PUSH_DATA (push, 0);
+@@ -243,11 +271,11 @@
+    BEGIN_NV04(push, SUBC_BSP(0x300), 1);
+    PUSH_DATA (push, 0);
+ 
+-   /* Write fence = 2, intr */
++   /* Write fence = seq + 2, intr */
+    BEGIN_NV04(push, SUBC_BSP(0x610), 3);
+-   PUSH_DATAh(push, dec->fence->offset);
+-   PUSH_DATA (push, dec->fence->offset);
+-   PUSH_DATA (push, 2);
++   PUSH_DATAh(push, fence->offset);
++   PUSH_DATA (push, fence->offset);
++   PUSH_DATA (push, seq + 2);
+ 
+    BEGIN_NV04(push, SUBC_BSP(0x304), 1);
+    PUSH_DATA (push, 0x101);
+diff --git a/src/gallium/drivers/nouveau/nv50/nv84_video_vp.c b/src/gallium/drivers/nouveau/nv50/nv84_video_vp.c
+--- a/src/gallium/drivers/nouveau/nv50/nv84_video_vp.c
++++ b/src/gallium/drivers/nouveau/nv50/nv84_video_vp.c
+@@ -73,13 +73,17 @@
+       height = align(dest->base.height, 16);
+ 
+    struct nouveau_pushbuf *push = dec->vp_pushbuf;
++   struct nouveau_bo *vpring = dec->vpring[dec->slot];
++   struct nouveau_bo *vp_params = dec->vp_params[dec->slot];
++   struct nouveau_bo *fence = dec->fence[dec->slot];
++   uint32_t seq = 2 * dec->slot_uses[dec->slot];
+    struct nouveau_pushbuf_refn bo_refs[] = {
+       { dest->interlaced, NOUVEAU_BO_RDWR | NOUVEAU_BO_VRAM },
+       { dest->full, NOUVEAU_BO_RDWR | NOUVEAU_BO_VRAM },
+-      { dec->vpring, NOUVEAU_BO_RDWR | NOUVEAU_BO_VRAM },
+-      { dec->mbring, NOUVEAU_BO_RDWR | NOUVEAU_BO_VRAM },
+-      { dec->vp_params, NOUVEAU_BO_RDWR | NOUVEAU_BO_GART },
+-      { dec->fence, NOUVEAU_BO_RDWR | NOUVEAU_BO_VRAM },
++      { vpring, NOUVEAU_BO_RDWR | NOUVEAU_BO_VRAM },
++      { dec->vp_scratch, NOUVEAU_BO_RDWR | NOUVEAU_BO_VRAM },
++      { vp_params, NOUVEAU_BO_RDWR | NOUVEAU_BO_GART },
++      { fence, NOUVEAU_BO_RDWR | NOUVEAU_BO_VRAM },
+    };
+    int num_refs = ARRAY_SIZE(bo_refs);
+    bool is_ref = desc->is_reference;
+@@ -123,14 +127,16 @@
+ 
+    struct nouveau_bo *ref2_default = dest->full;
+ 
++   if (desc->ref[0])
++      ref2_default = nv84_video_fields(desc->ref[0])->full;
++
++   /* in the places nv84_decoder_bsp() gave the references */
+    for (i = 0; i < 16; i++) {
+-      struct nv84_video_buffer *buf = nv84_video_fields(desc->ref[i]);
++      struct nv84_video_buffer *buf = dec->h264_refs[i];
+       struct nouveau_bo *bo1, *bo2;
+       if (buf) {
+          bo1 = buf->interlaced;
+          bo2 = buf->full;
+-         if (i == 0)
+-            ref2_default = buf->full;
+       } else {
+          bo1 = dest->interlaced;
+          bo2 = ref2_default;
+@@ -144,17 +150,17 @@
+       PUSH_REFN(push, bo_refs, ARRAY_SIZE(bo_refs));
+    }
+ 
+-   memcpy(dec->vp_params->map, &param1, sizeof(param1));
+-   memcpy(dec->vp_params->map + 0x400, &param2, sizeof(param2));
++   memcpy(vp_params->map, &param1, sizeof(param1));
++   memcpy(vp_params->map + 0x400, &param2, sizeof(param2));
+ 
+    PUSH_REFN(push, bo_refs, num_refs);
+ 
+    /* Wait for BSP to have completed */
+-   BEGIN_NV04(push, SUBC_VP(0x10), 4);
+-   PUSH_DATAh(push, dec->fence->offset);
+-   PUSH_DATA (push, dec->fence->offset);
+-   PUSH_DATA (push, 2);
+-   PUSH_DATA (push, 1); /* wait for sem == 2 */
++   BEGIN_NV04(push, SUBC_VP(NV84_SUBCHAN_SEMAPHORE_ADDRESS_HIGH), 4);
++   PUSH_DATAh(push, fence->offset);
++   PUSH_DATA (push, fence->offset);
++   PUSH_DATA (push, seq + 2);
++   PUSH_DATA (push, NV84_SUBCHAN_SEMAPHORE_TRIGGER_ACQUIRE_GEQUAL);
+ 
+    /* VP step 1 */
+    BEGIN_NV04(push, SUBC_VP(0x400), 15);
+@@ -162,13 +168,13 @@
+    PUSH_DATA (push, param2.mbs);
+    PUSH_DATA (push, 0x3987654); /* each nibble probably a dma index */
+    PUSH_DATA (push, 0x55001); /* constant */
+-   PUSH_DATA (push, dec->vp_params->offset >> 8);
+-   PUSH_DATA (push, (dec->vpring->offset + dec->vpring_residual) >> 8);
++   PUSH_DATA (push, vp_params->offset >> 8);
++   PUSH_DATA (push, (vpring->offset + dec->vpring_residual) >> 8);
+    PUSH_DATA (push, dec->vpring_ctrl);
+-   PUSH_DATA (push, dec->vpring->offset >> 8);
+-   PUSH_DATA (push, dec->bitstream->size / 2 - 0x700);
+-   PUSH_DATA (push, (dec->mbring->offset + dec->mbring->size - 0x2000) >> 8);
+-   PUSH_DATA (push, (dec->vpring->offset + dec->vpring_ctrl +
++   PUSH_DATA (push, vpring->offset >> 8);
++   PUSH_DATA (push, dec->bitstream_size - 0x700);
++   PUSH_DATA (push, dec->vp_scratch->offset >> 8);
++   PUSH_DATA (push, (vpring->offset + dec->vpring_ctrl +
+                      dec->vpring_residual + dec->vpring_deblock) >> 8);
+    PUSH_DATA (push, 0);
+    PUSH_DATA (push, 0x100008);
+@@ -185,8 +191,8 @@
+    /* VP step 2 */
+    BEGIN_NV04(push, SUBC_VP(0x400), 5);
+    PUSH_DATA (push, 0x54530201);
+-   PUSH_DATA (push, (dec->vp_params->offset >> 8) + 0x4);
+-   PUSH_DATA (push, (dec->vpring->offset + dec->vpring_ctrl +
++   PUSH_DATA (push, (vp_params->offset >> 8) + 0x4);
++   PUSH_DATA (push, (vpring->offset + dec->vpring_ctrl +
+                      dec->vpring_residual) >> 8);
+    PUSH_DATA (push, dest->interlaced->offset >> 8);
+    PUSH_DATA (push, dest->interlaced->offset >> 8);
+@@ -203,11 +209,11 @@
+    BEGIN_NV04(push, SUBC_VP(0x300), 1);
+    PUSH_DATA (push, 0);
+ 
+-   /* Set the semaphore back to 1 */
++   /* Release the slot */
+    BEGIN_NV04(push, SUBC_VP(0x610), 3);
+-   PUSH_DATAh(push, dec->fence->offset);
+-   PUSH_DATA (push, dec->fence->offset);
+-   PUSH_DATA (push, 1);
++   PUSH_DATAh(push, fence->offset);
++   PUSH_DATA (push, fence->offset);
++   PUSH_DATA (push, seq + 3);
+ 
+    /* Write to the semaphore location, intr */
+    BEGIN_NV04(push, SUBC_VP(0x304), 1);
+@@ -221,8 +227,15 @@
+    PUSH_KICK (push);
+ }
+ 
+-static inline int16_t inverse_quantize(int16_t val, uint8_t quant, int mpeg1) {
+-   int16_t ret = val * quant / 16;
++/* val is QF * quantiser_scale; non-intra blocks add sign(QF) * quantiser_scale
++ * (ISO/IEC 13818-2 7.4.2.3). */
++static inline int16_t inverse_quantize(int16_t val, uint8_t quant, int mpeg1,
++                                       int intra, int scale) {
++   int ret;
++   if (intra)
++      ret = val * quant / 16;
++   else
++      ret = (2 * val + (val > 0 ? scale : val < 0 ? -scale : 0)) * quant / 32;
+    if (mpeg1 && ret) {
+       if (ret > 0)
+          ret = (ret - 1) | 1;
+@@ -236,6 +249,39 @@
+    return ret;
+ }
+ 
++/* The dual prime vector for the field of the other parity (ISO/IEC 13818-2
++ * 7.6.3.6), in field units. */
++static inline int16_t
++dual_prime(int v, int m, int dmv)
++{
++   return ((v * m + (v > 0)) >> 1) + dmv;
++}
++
++/* VP2 takes the dual prime vectors for the other parity in PMV[.][1]: in a
++ * frame picture the top field's in [0][1] and the bottom field's in [1][1],
++ * vertically in frame units like the vector itself; in a field picture the
++ * one in [0][1]. */
++static void
++nv84_dual_prime(const struct pipe_mpeg12_picture_desc *desc,
++                const struct pipe_mpeg12_macroblock *mb, uint16_t pmv[8])
++{
++   int x = mb->PMV[0][0][0], y = mb->PMV[0][0][1];
++
++   if (desc->picture_structure == PIPE_MPEG12_PICTURE_STRUCTURE_FRAME) {
++      int mt = desc->top_field_first ? 1 : 3, mb_ = 4 - mt;
++      y >>= 1;
++      pmv[2] = dual_prime(x, mt, mb->dmvector[0]);
++      pmv[3] = (dual_prime(y, mt, mb->dmvector[1]) - 1) * 2;
++      pmv[6] = dual_prime(x, mb_, mb->dmvector[0]);
++      pmv[7] = (dual_prime(y, mb_, mb->dmvector[1]) + 1) * 2;
++   } else {
++      int e = desc->picture_structure == PIPE_MPEG12_PICTURE_STRUCTURE_FIELD_TOP ? -1 : 1;
++      pmv[2] = dual_prime(x, 1, mb->dmvector[0]);
++      pmv[3] = dual_prime(y, 1, mb->dmvector[1]) + e;
++      pmv[6] = pmv[7] = 0;
++   }
++}
++
+ struct mpeg12_mb_info {
+    uint32_t index;
+    uint8_t unk4;
+@@ -270,10 +316,25 @@
+    if (macrob->macroblock_modes.bits.dct_type)
+       info.unk4 |= 0x20;
+    info.unk5 = (macrob->motion_vertical_field_select << 4) |
+-      (macrob->macroblock_modes.value & 0xf);
++      (desc->picture_structure == PIPE_MPEG12_PICTURE_STRUCTURE_FRAME ?
++       macrob->macroblock_modes.bits.frame_motion_type :
++       macrob->macroblock_modes.bits.field_motion_type);
+    info.coded_block_pattern = macrob->coded_block_pattern;
++   /* a P macroblock without motion vectors predicts from the same place in
++    * the reference field of the same parity or frame (ISO/IEC 13818-2 7.6.3.5) */
++   if (!intra && !motion &&
++       desc->picture_coding_type == PIPE_MPEG12_PICTURE_CODING_TYPE_P) {
++      info.unk4 |= PIPE_MPEG12_MB_TYPE_MOTION_FORWARD;
++      if (desc->picture_structure == PIPE_MPEG12_PICTURE_STRUCTURE_FRAME)
++         info.unk5 = PIPE_MPEG12_MO_TYPE_FRAME;
++      else
++         info.unk5 = PIPE_MPEG12_MO_TYPE_FIELD |
++            (desc->picture_structure == PIPE_MPEG12_PICTURE_STRUCTURE_FIELD_BOTTOM ? 0x10 : 0);
++   }
+    if (motion) {
+       memcpy(info.PMV, macrob->PMV, sizeof(info.PMV));
++      if ((info.unk5 & 3) == PIPE_MPEG12_MO_TYPE_DUAL_PRIME)
++         nv84_dual_prime(desc, macrob, info.PMV);
+    }
+    blocks = macrob->blocks;
+    for (mask = 0x20, block_index = 0; mask > 0; mask >>= 1, block_index++) {
+@@ -340,7 +401,7 @@
+             i += (shift - 1) / 2;
+             bmask0 >>= shift - 1;
+             *dec->mpeg12_data++ = dec->zscan[i] * 2;
+-            tmp = inverse_quantize(blocks[i], quant_matrix[i], mpeg1);
++            tmp = inverse_quantize(blocks[i], quant_matrix[i], mpeg1, intra, macrob->quantiser_scale);
+             *dec->mpeg12_data++ = tmp;
+             sum += tmp;
+             count++;
+@@ -352,7 +413,7 @@
+             i += (shift - 1) / 2;
+             bmask1 >>= shift - 1;
+             *dec->mpeg12_data++ = dec->zscan[i] * 2;
+-            tmp = inverse_quantize(blocks[i], quant_matrix[i], mpeg1);
++            tmp = inverse_quantize(blocks[i], quant_matrix[i], mpeg1, intra, macrob->quantiser_scale);
+             *dec->mpeg12_data++ = tmp;
+             sum += tmp;
+             count++;
+@@ -399,7 +460,7 @@
+             while (likely(i < 64 && !(tmp = blocks[i]))) i++;
+             if (i >= 64) break;
+             *dec->mpeg12_data++ = dec->zscan[i] * 2;
+-            tmp = inverse_quantize(tmp, quant_matrix[i], mpeg1);
++            tmp = inverse_quantize(tmp, quant_matrix[i], mpeg1, intra, macrob->quantiser_scale);
+             *dec->mpeg12_data++ = tmp;
+             sum += tmp;
+             count++;
+@@ -452,6 +513,28 @@
+       info.coded_block_pattern = 0;
+       info.skipped = macrob->num_skipped_macroblocks - 1;
+       memset(info.block_counts, 0, sizeof(info.block_counts));
++      /* skipped macroblocks in a P picture predict from the same place in
++       * the reference field or frame (ISO/IEC 13818-2 7.6.6) */
++      if (desc->picture_coding_type == PIPE_MPEG12_PICTURE_CODING_TYPE_P) {
++         info.unk4 = PIPE_MPEG12_MB_TYPE_MOTION_FORWARD;
++         if (desc->picture_structure == PIPE_MPEG12_PICTURE_STRUCTURE_FRAME)
++            info.unk5 = PIPE_MPEG12_MO_TYPE_FRAME;
++         else
++            info.unk5 = PIPE_MPEG12_MO_TYPE_FIELD |
++               (desc->picture_structure == PIPE_MPEG12_PICTURE_STRUCTURE_FIELD_BOTTOM ? 0x10 : 0);
++         memset(info.PMV, 0, sizeof(info.PMV));
++      } else {
++         /* in a B picture they keep the direction and vectors of the
++          * macroblock before, with frame prediction in a frame picture and
++          * prediction from the field of the same parity in a field picture */
++         info.unk4 &= PIPE_MPEG12_MB_TYPE_MOTION_FORWARD |
++                      PIPE_MPEG12_MB_TYPE_MOTION_BACKWARD;
++         if (desc->picture_structure == PIPE_MPEG12_PICTURE_STRUCTURE_FRAME)
++            info.unk5 = PIPE_MPEG12_MO_TYPE_FRAME;
++         else
++            info.unk5 = PIPE_MPEG12_MO_TYPE_FIELD |
++               (desc->picture_structure == PIPE_MPEG12_PICTURE_STRUCTURE_FIELD_BOTTOM ? 0x30 : 0);
++      }
+       memcpy(dec->mpeg12_mb_info, &info, sizeof(info));
+       dec->mpeg12_mb_info += sizeof(info);
+    }
+@@ -491,6 +574,7 @@
+       { dec->mpeg12_bo, NOUVEAU_BO_RDWR | NOUVEAU_BO_GART },
+    };
+    int i, num_refs = ARRAY_SIZE(bo_refs);
++   bool second_field;
+    struct mpeg12_header header = {0};
+    struct nv50_miptree *y = nv50_miptree(dest->resources[0]);
+    struct nv50_miptree *uv = nv50_miptree(dest->resources[1]);
+@@ -508,15 +592,27 @@
+    header.luma_bottom_size = y->layer_stride;
+    header.chroma_top_size = uv->layer_stride;
+    header.mbs = mb(dec->base.width) * mb(dec->base.height);
++   if (desc->picture_structure != PIPE_MPEG12_PICTURE_STRUCTURE_FRAME)
++      header.mbs /= 2;
+    header.mb_info_size = dec->mpeg12_mb_info - dec->mpeg12_bo->map - 0x100;
+    header.mb_width_minus1 = mb(dec->base.width) - 1;
+    header.mb_height_minus1 = mb(dec->base.height) - 1;
+    header.width = align(dec->base.width, 16);
+    header.height = align(dec->base.height, 16);
+-   header.progressive = desc->frame_pred_frame_dct;
++   header.progressive = desc->frame_pred_frame_dct &&
++      desc->picture_structure == PIPE_MPEG12_PICTURE_STRUCTURE_FRAME;
+    header.frames = 1 + (desc->ref[0] != NULL) + (desc->ref[1] != NULL);
+    header.picture_structure = desc->picture_structure;
+-   header.unk28 = 0x50100;
++   /* The two fields of a frame are decoded one after the other into the same
++    * target, so the second one follows the first field of the other parity. */
++   second_field = desc->picture_structure != PIPE_MPEG12_PICTURE_STRUCTURE_FRAME &&
++      dec->mpeg12_last_target == dest &&
++      dec->mpeg12_last_structure != PIPE_MPEG12_PICTURE_STRUCTURE_FRAME &&
++      dec->mpeg12_last_structure != desc->picture_structure;
++   dec->mpeg12_last_target = dest;
++   dec->mpeg12_last_structure = second_field ? PIPE_MPEG12_PICTURE_STRUCTURE_FRAME :
++      desc->picture_structure;
++   header.unk28 = 0x50100 | second_field;
+ 
+    memcpy(dec->mpeg12_bo->map, &header, sizeof(header));
+ 
+diff --git a/src/gallium/include/pipe/p_video_state.h b/src/gallium/include/pipe/p_video_state.h
+--- a/src/gallium/include/pipe/p_video_state.h
++++ b/src/gallium/include/pipe/p_video_state.h
+@@ -308,12 +308,18 @@
+    /* see Table 7-7 in the spec */
+    short PMV[2][2][2];
+ 
++   /* dual prime: the differential motion vector, see section 7.6.3.6 */
++   short dmvector[2];
++
+    /* see figure 6.10-12 in the spec */
+    unsigned short coded_block_pattern;
+ 
+    /* see figure 6.10-12 in the spec */
+    short *blocks;
+ 
++   /* quantiser_scale the blocks are multiplied by, see section 7.4.2.2 */
++   unsigned char quantiser_scale;
++
+    /* Number of skipped macroblocks after this macroblock */
+    unsigned short num_skipped_macroblocks;
+ };

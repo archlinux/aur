@@ -1,0 +1,106 @@
+From: Twilight0 <twilight0@vivaldi.net>
+Subject: [PATCH] nouveau/codegen: rematerialize immediate and constbuf loads on spill
+
+When nv50_ir_ra spills a single-definition, unpredicated, unconstrained
+GPR value whose defining instruction is a pure immediate OP_MOV
+(FILE_IMMEDIATE) or non-indirect constant-buffer OP_LOAD
+(FILE_MEMORY_CONST) with no pseudo uses, rematerialize the definition
+directly before its uses instead of spilling and reloading via slow
+local memory (FILE_MEMORY_LOCAL).
+
+On NVC3 (GF106), this improves glmark2 ideas 159 -> 239 FPS (+50.3%),
+shadow 1067 -> 1269 FPS (+18.9%), and terrain 61 -> 65 FPS (+6.6%).
+
+Generated-by: LLM
+---
+ src/gallium/drivers/nouveau/codegen/nv50_ir_ra.cpp | 53 ++++++++++++++++++++--
+ 1 file changed, 50 insertions(+), 3 deletions(-)
+
+diff --git a/src/gallium/drivers/nouveau/codegen/nv50_ir_ra.cpp b/src/gallium/drivers/nouveau/codegen/nv50_ir_ra.cpp
+index 11111111..22222222 100644
+--- a/src/gallium/drivers/nouveau/codegen/nv50_ir_ra.cpp
++++ b/src/gallium/drivers/nouveau/codegen/nv50_ir_ra.cpp
+@@ -1676,6 +1676,41 @@ value_cmp(ValueRef *a, ValueRef *b) {
+ // For "Pseudo" instructions (like PHI, SPLIT, MERGE) we can erase the use
+ // if we have spilled to a memory location, or simply with the new register.
+ // No load or conversion instruction should be needed.
++static bool
++canRematerialize(const Instruction *defi, const LValue *dval, const Value *slot)
++{
++   if (!defi || defi->isPseudo() || defi->getPredicate() ||
++       defi->defCount() != 1 || defi->constrainedDefs())
++      return false;
++   if (slot->reg.file != FILE_MEMORY_LOCAL || dval->reg.file != FILE_GPR ||
++       typeOfSize(dval->reg.size) == TYPE_B96)
++      return false;
++   if (defi->op == OP_MOV && defi->src(0).getFile() == FILE_IMMEDIATE)
++      return true;
++   if (defi->op == OP_LOAD && defi->src(0).getFile() == FILE_MEMORY_CONST &&
++       !defi->src(0).isIndirect(0))
++      return true;
++   return false;
++}
++
++static LValue *
++rematerializeDef(Function *func, Instruction *usei, const LValue *dval,
++               const Instruction *defi)
++{
++   LValue *val = cloneShallow(func, const_cast<LValue *>(dval));
++   val->noSpill = 1;
++
++   Instruction *remat = new_Instruction(func, defi->op, defi->dType);
++   remat->sType = defi->sType;
++   remat->subOp = defi->subOp;
++   remat->lanes = defi->lanes;
++   remat->setDef(0, val);
++   remat->setSrc(0, cloneShallow(func, defi->getSrc(0)));
++
++   usei->bb->insertBefore(usei, remat);
++   return val;
++}
++
+ bool
+ SpillCodeInserter::run(const std::list<ValuePair>& lst)
+ {
+@@ -1706,6 +1737,17 @@ SpillCodeInserter::run(const std::list<ValuePair>& lst)
+          std::vector<ValueRef *> refs(dval->uses.begin(), dval->uses.end());
+          std::sort(refs.begin(), refs.end(), value_cmp);
+ 
++         bool remat = (defs.size() == 1) && canRematerialize(defi, dval, slot);
++         if (remat) {
++            for (std::vector<ValueRef *>::const_iterator u_it = refs.begin();
++                 u_it != refs.end(); ++u_it) {
++               if ((*u_it)->getInsn()->isPseudo()) {
++                  remat = false;
++                  break;
++               }
++            }
++         }
++
+          // Unspill at each use *before* inserting spill instructions,
+          // we don't want to have the spill instructions in the use list here.
+          for (std::vector<ValueRef*>::const_iterator it = refs.begin();
+@@ -1718,17 +1760,18 @@ SpillCodeInserter::run(const std::list<ValuePair>& lst)
+                last = NULL;
+             } else {
+                if (!last || (usei != last->next && usei != last))
+-                  tmp = unspill(usei, dval, slot);
++                  tmp = remat ? rematerializeDef(func, usei, dval, defi)
++                              : unspill(usei, dval, slot);
+                last = usei;
+             }
+             u->set(tmp);
+          }
+ 
+          assert(defi);
+-         if (defi->isPseudo()) {
++         if (remat || defi->isPseudo()) {
+             d = defs.erase(d);
+             --d;
+-            if (slot->reg.file == FILE_MEMORY_LOCAL)
++            if (remat || slot->reg.file == FILE_MEMORY_LOCAL)
+                to_del.insert(defi);
+             else
+                defi->setDef(0, slot);
+-- 
+2.56.1

@@ -2,7 +2,7 @@
 
 pkgname=mesa-aliveos
 pkgver=26.3.1
-pkgrel=6
+pkgrel=9
 pkgdesc="Open-source OpenGL and VA-API drivers (AliveOS patched Mesa)"
 url="https://github.com/Twilight0/mesa-aliveos"
 arch=('x86_64')
@@ -81,6 +81,9 @@ source=(
   "0011-nouveau-codegen-clamp-ssbo-offsets-before-u64-add.patch"
   "0012-nouveau-nvc0-restrict-10bit-and-16bit-display-formats-on-fermi.patch"
   "0013-drirc-disable-mesa_glthread-by-default-on-nouveau.patch"
+  "0014-nouveau-codegen-rematerialize-constants-on-spill.patch"
+  "0015-mesa-mr46660-nouveau-progressive-video-and-vl-compositor.patch"
+  "0016-mesa-mr45340-mr46660-nouveau-vp2-h264-mpeg2-fixes.patch"
 )
 sha256sums=(
   '4e4e438eac7b840a9383988cbb7c08dad8041da544b9319fc26d319fa7348961'
@@ -97,6 +100,9 @@ sha256sums=(
   'f3e738eb754a01911446263f0727535fe0acb53c725e545b8d130397fccf8025'
   '8017c5a3a37777aafbbace325b98bda7680c77c80ea391213495166893d113db'
   '3f9984cc4d0b5c1c6e33402ded222c6d9a31ddbffd9f4be8f7ded6cbb045e3ca'
+  '464ff59c9f28b8eff3a821357a5906120e663341d0cae473c45b75a70c1307b1'
+  'c7e901ebc5bbf4794d987d4c9c9f3e4a394ca04a2cef69231e6fb5f242a2e2ff'
+  'e01881c35e094055ba6477fa490f8cd6cb2262e4301b810c70831c15f92c4e6c'
 )
 
 prepare() {
