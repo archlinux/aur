@@ -3,7 +3,7 @@
 # AUR page: https://aur.archlinux.org/packages/rowq-bin
 
 pkgname=rowq-bin
-pkgver=1.0.4
+pkgver=1.0.5
 pkgrel=1
 pkgdesc="Query rows in tables, documents and databases from the terminal (pre-built binary)"
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ _base_url="https://github.com/denisotree/rowq/releases/download/v${pkgver}"
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::${_base_url}/rowq-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::${_base_url}/rowq-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
 
-sha256sums_x86_64=('cef903a841280c232f18e5531661749baef8cd93ab189078903da2572c3835cb')
-sha256sums_aarch64=('a2d24f97e336b8acfd22bd1a28ceb56a8405960c9bcb9a9e3a259e13cf0d5bd9')
+sha256sums_x86_64=('a121510fa341f56211e21981345fec183f177ca96b18524d47e81276da65c8b3')
+sha256sums_aarch64=('2c992bf64d583bc7147f08f0c64878e01ea47319172e2f525c316599ab5ffa00')
 
 package() {
     local _src_dir="rowq-v${pkgver}-${CARCH}-unknown-linux-gnu"

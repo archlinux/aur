@@ -1,6 +1,6 @@
 pkgbase = rowq-bin
 	pkgdesc = Query rows in tables, documents and databases from the terminal (pre-built binary)
-	pkgver = 1.0.4
+	pkgver = 1.0.5
 	pkgrel = 1
 	url = https://github.com/denisotree/rowq
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = rowq-bin
 	license = Apache-2.0
 	provides = rowq
 	conflicts = rowq
-	source_x86_64 = rowq-bin-1.0.4-x86_64.tar.gz::https://github.com/denisotree/rowq/releases/download/v1.0.4/rowq-v1.0.4-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = cef903a841280c232f18e5531661749baef8cd93ab189078903da2572c3835cb
-	source_aarch64 = rowq-bin-1.0.4-aarch64.tar.gz::https://github.com/denisotree/rowq/releases/download/v1.0.4/rowq-v1.0.4-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = a2d24f97e336b8acfd22bd1a28ceb56a8405960c9bcb9a9e3a259e13cf0d5bd9
+	source_x86_64 = rowq-bin-1.0.5-x86_64.tar.gz::https://github.com/denisotree/rowq/releases/download/v1.0.5/rowq-v1.0.5-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = a121510fa341f56211e21981345fec183f177ca96b18524d47e81276da65c8b3
+	source_aarch64 = rowq-bin-1.0.5-aarch64.tar.gz::https://github.com/denisotree/rowq/releases/download/v1.0.5/rowq-v1.0.5-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 2c992bf64d583bc7147f08f0c64878e01ea47319172e2f525c316599ab5ffa00
 
 pkgname = rowq-bin
