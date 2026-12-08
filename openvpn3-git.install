@@ -1,11 +1,15 @@
 post_install() {
+  systemd-sysusers /usr/lib/sysusers.d/openvpn3-git.conf
   openvpn3-admin init-config --write-configs
-  systemctl reload dbus
+  if [ -d /run/systemd/system ]; then
+    systemctl reload dbus
+  fi
 }
 
 post_upgrade() {
-  openvpn3-admin init-config --write-configs
-  systemctl reload dbus
-  systemctl restart net.openvpn.v3.netcfg.slice
+  post_install
+  if [ -d /run/systemd/system ]; then
+    systemctl restart net.openvpn.v3.netcfg.slice
+  fi
 }
 

@@ -1,12 +1,13 @@
 pkgbase = openvpn3-git
 	pkgdesc = OpenVPN 3 Linux client
-	pkgver = 27.r13.g3ebfcb9
+	pkgver = 27.r79.g1017fbe
 	pkgrel = 1
 	url = https://codeberg.org/OpenVPN/openvpn3-linux
 	install = openvpn3-git.install
 	arch = x86_64
 	arch = aarch64
 	license = AGPL-3.0-only
+	checkdepends = dbus
 	makedepends = git
 	makedepends = python-docutils
 	makedepends = python-jinja
@@ -22,19 +23,22 @@ pkgbase = openvpn3-git
 	depends = python-systemd
 	depends = tinyxml2>=2.1.0
 	depends = libnl>=3.2.29
-	depends = gdbuspp
+	depends = fmt
+	depends = gdbuspp>=4
 	optdepends = polkit>=0.105: for systemd-resolved integration
 	optdepends = repkg: Automatically rebuild the package on dependency updates
-	provides = openvpn3=27.r13.g3ebfcb9
+	provides = openvpn3=27.r79.g1017fbe
 	conflicts = openvpn3
 	source = git+https://codeberg.org/OpenVPN/openvpn3-linux.git
 	source = git+https://github.com/OpenVPN/openvpn3.git
 	source = git+https://github.com/chriskohlhoff/asio.git
+	source = openssl4.patch
 	source = openvpn3.rule
 	source = sysusers-openvpn3.conf
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
+	sha256sums = c5e72a7763057bdc2dd89d7c72c3625d1faa4da79782c95734516ae7c4704f94
 	sha256sums = ec0b8e28ae77b4b074d3eb8a084626e6dcfc587a07bef5d53fe1c6e160c0fc01
 	sha256sums = 045e914bb6fff5a082314dfc805bb511c9a80170619fa1e94a07825fa977c90a
 

@@ -1,0 +1,152 @@
+From 28469efe3ae770268b2b5c6aa607ed1489e101f0 Mon Sep 17 00:00:00 2001
+From: Arne Schwabe <arne@openvpn.net>
+Date: Wed, 25 Mar 2026 12:01:35 +0100
+Subject: [PATCH] Support OpenSSL 4.0
+
+ASN1 integers are now opaque, so use the proper methods to access them. A
+few methods now return const pointers.
+
+Jira: OVPN3-1420
+Signed-off-by: Arne Schwabe <arne@openvpn.net>
+---
+ openvpn/openssl/pki/x509certinfo.hpp | 52 ++++++++++++++++++++--------
+ openvpn/openssl/ssl/sslctx.hpp       | 13 +++----
+ 2 files changed, 45 insertions(+), 20 deletions(-)
+
+diff --git a/openvpn/openssl/pki/x509certinfo.hpp b/openvpn/openssl/pki/x509certinfo.hpp
+index 9eed7a70..6cac098c 100644
+--- a/openvpn/openssl/pki/x509certinfo.hpp
++++ b/openvpn/openssl/pki/x509certinfo.hpp
+@@ -29,6 +29,8 @@
+ 
+ namespace openvpn::OpenSSLPKI {
+ 
++using BIGNUM_ptr = std::unique_ptr<::BIGNUM, decltype(&::BN_free)>;
++
+ /**
+  *  Retrieve the complete X.509 Certificate Subject field
+  *
+@@ -137,14 +139,15 @@ static inline std::string x509_get_field(::X509 *cert, const int nid)
+ {
+     static const char nullc = '\0';
+     std::string ret;
+-    X509_NAME *x509_name = X509_get_subject_name(cert);
++
++    auto *x509_name = X509_get_subject_name(cert);
+     int i = X509_NAME_get_index_by_NID(x509_name, nid, -1);
+     if (i >= 0)
+     {
+-        X509_NAME_ENTRY *ent = X509_NAME_get_entry(x509_name, i);
++        const X509_NAME_ENTRY *ent = X509_NAME_get_entry(x509_name, i);
+         if (ent)
+         {
+-            ASN1_STRING *val = X509_NAME_ENTRY_get_data(ent);
++            const ASN1_STRING *val = X509_NAME_ENTRY_get_data(ent);
+             unsigned char *buf;
+             buf = (unsigned char *)1; // bug in OpenSSL 0.9.6b ASN1_STRING_to_UTF8
+                                       // requires this workaround
+@@ -162,7 +165,9 @@ static inline std::string x509_get_field(::X509 *cert, const int nid)
+         i = X509_get_ext_by_NID(cert, nid, -1);
+         if (i >= 0)
+         {
+-            X509_EXTENSION *ext = X509_get_ext(cert, i);
++            /* auto is used here to get const with newer OpenSSL 4.0 and without const
++             * otherwise to match the call to X509V3_EXT_print */
++            auto *ext = X509_get_ext(cert, i);
+             if (ext)
+             {
+                 BIO *bio = BIO_new(BIO_s_mem());
+@@ -194,21 +199,28 @@ static inline std::string x509_get_field(::X509 *cert, const int nid)
+  *
+  * @return Returns the numeric representation of the certificate serial number
+  *         as a std::string.
++ *
++ *         In case of failure, an empty string is returned.
+  */
+ static inline std::string x509_get_serial(::X509 *cert)
+ {
+     const ASN1_INTEGER *asn1_i = X509_get_serialNumber(cert);
+-    BIGNUM *bignum = ASN1_INTEGER_to_BN(asn1_i, NULL);
+-    char *openssl_serial = BN_bn2dec(bignum);
+-    BN_free(bignum);
++    const OpenSSLPKI::BIGNUM_ptr bignum(ASN1_INTEGER_to_BN(asn1_i, nullptr), BN_free);
++    if (!bignum)
++    {
++        return {};
++    }
++
++    char *openssl_serial = BN_bn2dec(bignum.get());
+ 
+-    if (openssl_serial)
++    if (!openssl_serial)
+     {
+-        const std::string ret = openssl_serial;
+-        OPENSSL_free(openssl_serial);
+-        return ret;
++        return {};
+     }
+-    return std::string();
++
++    const std::string ret = openssl_serial;
++    OPENSSL_free(openssl_serial);
++    return ret;
+ }
+ 
+ /**
+@@ -219,11 +231,23 @@ static inline std::string x509_get_serial(::X509 *cert)
+  *
+  * @return Returns the hexadecimal representation of the certificate
+  *         serial number as a std::string.
++ *
++ *         In case of failure, an empty string is returned.
+  */
+ static inline std::string x509_get_serial_hex(::X509 *cert)
+ {
+-    const ASN1_INTEGER *asn1_i = X509_get_serialNumber(cert);
+-    return render_hex_sep(asn1_i->data, asn1_i->length, ':', false);
++    const ASN1_INTEGER *asn1_i = X509_get0_serialNumber(cert);
++    const OpenSSLPKI::BIGNUM_ptr serial(ASN1_INTEGER_to_BN(asn1_i, nullptr), BN_free);
++
++    if (!serial)
++        return {};
++
++    int numbytesoutput = BN_num_bytes(serial.get());
++
++    std::unique_ptr<unsigned char[]> buf(new unsigned char[numbytesoutput]);
++
++    BN_bn2binpad(serial.get(), buf.get(), numbytesoutput);
++    return render_hex_sep(buf.get(), numbytesoutput, ':', false);
+ }
+ 
+ /**
+diff --git a/openvpn/openssl/ssl/sslctx.hpp b/openvpn/openssl/ssl/sslctx.hpp
+index bf612b89..63be115a 100644
+--- a/openvpn/openssl/ssl/sslctx.hpp
++++ b/openvpn/openssl/ssl/sslctx.hpp
+@@ -1824,16 +1824,17 @@ class OpenSSLContext : public SSLFactoryAPI
+         const ASN1_INTEGER *ai = X509_get_serialNumber(cert);
+         if (!ai)
+             return;
+-        if (ai->type == V_ASN1_NEG_INTEGER) // negative serial number is considered to be undefined
++
++        OpenSSLPKI::BIGNUM_ptr bn(ASN1_INTEGER_to_BN(ai, nullptr), BN_free);
++        if (!bn)
+             return;
+-        if (!is_safe_conversion<int>(authcert.serial.size()))
++        if (BN_is_negative(bn.get())) // negative serial number is considered to be undefined
+             return;
+-        BIGNUM *bn = ASN1_INTEGER_to_BN(ai, NULL);
+-        if (!bn)
++
++        if (!is_safe_conversion<int>(authcert.serial.size()))
+             return;
+ 
+-        BN_bn2binpad(bn, authcert.serial.number(), static_cast<int>(authcert.serial.size()));
+-        BN_free(bn);
++        BN_bn2binpad(bn.get(), authcert.serial.number(), static_cast<int>(authcert.serial.size()));
+     }
+ 
+     static std::string cert_status_line(int preverify_ok,
+-- 
+2.56.1
+
