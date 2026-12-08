@@ -1,6 +1,6 @@
 pkgbase = proxy-scraper-checker-bin
 	pkgdesc = Scrapes HTTP, SOCKS4 and SOCKS5 proxies from public sources and checks which ones work
-	pkgver = 4259
+	pkgver = 4263
 	pkgrel = 1
 	url = https://github.com/monosans/proxy-scraper-checker
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = proxy-scraper-checker-bin
 	provides = proxy-scraper-checker
 	conflicts = proxy-scraper-checker
 	options = !debug
-	source_x86_64 = proxy-scraper-checker-bin-4259-x86_64.zip::https://github.com/monosans/proxy-scraper-checker/releases/download/build-4259/proxy-scraper-checker-binary-x86_64-unknown-linux-gnu.zip
-	sha256sums_x86_64 = de70783456f8b15e8ef23d65f5b8a4d318e13414c809ed073602f1a4ce1a9e8a
-	source_aarch64 = proxy-scraper-checker-bin-4259-aarch64.zip::https://github.com/monosans/proxy-scraper-checker/releases/download/build-4259/proxy-scraper-checker-binary-aarch64-unknown-linux-gnu.zip
-	sha256sums_aarch64 = fecccd212a46112c9167aa7feef1e02b2d14490c5b5c44caf37406fc891e8cd9
+	source_x86_64 = proxy-scraper-checker-bin-4263-x86_64.zip::https://github.com/monosans/proxy-scraper-checker/releases/download/build-4263/proxy-scraper-checker-binary-x86_64-unknown-linux-gnu.zip
+	sha256sums_x86_64 = 79e155772d5a1aa5a15ca14d77a26776d4db1c9ef77ec089467e9b84e34ce01b
+	source_aarch64 = proxy-scraper-checker-bin-4263-aarch64.zip::https://github.com/monosans/proxy-scraper-checker/releases/download/build-4263/proxy-scraper-checker-binary-aarch64-unknown-linux-gnu.zip
+	sha256sums_aarch64 = 855ad434d752dd031320aaebd4e48569a66b47734dc28b08f5a18db5f79f6c33
 
 pkgname = proxy-scraper-checker-bin
