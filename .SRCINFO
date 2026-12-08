@@ -1,26 +1,26 @@
 pkgbase = tuber-rs-bin
 	pkgdesc = CLI and TUI to view and manage Tuber and Beanstalkd queues (prebuilt)
-	pkgver = 0.21.0
+	pkgver = 0.22.0
 	pkgrel = 1
 	url = https://github.com/tuberq/tuber-rs
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	provides = tuber-cli=0.21.0
-	provides = tuber-tui=0.21.0
+	provides = tuber-cli=0.22.0
+	provides = tuber-tui=0.22.0
 	conflicts = tuber-cli
 	conflicts = tuber-tui
 	options = !strip
 	options = !debug
-	source = tuber-rs-0.21.0-LICENSE::https://github.com/tuberq/tuber-rs/raw/v0.21.0/LICENSE
+	source = tuber-rs-0.22.0-LICENSE::https://github.com/tuberq/tuber-rs/raw/v0.22.0/LICENSE
 	sha256sums = 1e32d315d17aad1b936e3b2cf8d25edea713b23ae99b70c2c4f35f01770648a7
-	source_x86_64 = tuber-cli-0.21.0-x86_64.tar.gz::https://github.com/tuberq/tuber-rs/releases/download/v0.21.0/tuber-cli-x86_64-unknown-linux-musl.tar.gz
-	source_x86_64 = tuber-tui-0.21.0-x86_64.tar.gz::https://github.com/tuberq/tuber-rs/releases/download/v0.21.0/tuber-tui-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = 3ee551c0d3705a8d37e0477a28b4e42dfa32b5086c56094c74fb6c08ba769543
-	sha256sums_x86_64 = 042587b7208ce9db35699a79d31f067e02342f46fa8ca3de389de6527dce065b
-	source_aarch64 = tuber-cli-0.21.0-aarch64.tar.gz::https://github.com/tuberq/tuber-rs/releases/download/v0.21.0/tuber-cli-aarch64-unknown-linux-musl.tar.gz
-	source_aarch64 = tuber-tui-0.21.0-aarch64.tar.gz::https://github.com/tuberq/tuber-rs/releases/download/v0.21.0/tuber-tui-aarch64-unknown-linux-musl.tar.gz
-	sha256sums_aarch64 = 5e8c622c8fcf33b076ef2906fbe592ebf7e6660561770e041eb1d750231684d1
-	sha256sums_aarch64 = 782ae1dd9009135485926de9e472c2d5df4a8512182684e6f367b91b933590ac
+	source_x86_64 = tuber-cli-0.22.0-x86_64.tar.gz::https://github.com/tuberq/tuber-rs/releases/download/v0.22.0/tuber-cli-x86_64-unknown-linux-musl.tar.gz
+	source_x86_64 = tuber-tui-0.22.0-x86_64.tar.gz::https://github.com/tuberq/tuber-rs/releases/download/v0.22.0/tuber-tui-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 3eb695b43cb4536eb52bd5145d0ee559e4b1b76714e909031af482874e7656f2
+	sha256sums_x86_64 = f79c6619a5a64140b384c8d6a3af01538623e97f8390976f5857d3b6ed680b6b
+	source_aarch64 = tuber-cli-0.22.0-aarch64.tar.gz::https://github.com/tuberq/tuber-rs/releases/download/v0.22.0/tuber-cli-aarch64-unknown-linux-musl.tar.gz
+	source_aarch64 = tuber-tui-0.22.0-aarch64.tar.gz::https://github.com/tuberq/tuber-rs/releases/download/v0.22.0/tuber-tui-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = ae410f87ac6090a23c5b3481f19d8c5b4395fe76b7311143ea7d9aeca484ff7c
+	sha256sums_aarch64 = e2fe93f9e669c0817ce63d30cc2a04ab6cf540342fdec767907677bb9730b936
 
 pkgname = tuber-rs-bin
