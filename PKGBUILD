@@ -1,7 +1,7 @@
 # Maintainer: Carlos Aznarán <caznaranl@uni.pe>
 _base=manim-slides
 pkgname=python-${_base,,}
-pkgver=5.7.0
+pkgver=5.7.1
 pkgrel=1
 pkgdesc="Tool for live presentations using manim"
 arch=(x86_64)
@@ -14,7 +14,7 @@ makedepends=(python-build python-installer python-hatch-fancy-pypi-readme)
 checkdepends=(python-pytest-cov python-pytest-qt pyside6 python-pytest-missing-modules
   python-manimgl manim python-setuptools xorg-server-xvfb)
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('9c640b2acd7cfd018e5f90994680a239a7943502774f47cb335fafe8e4c6908b266e790f87823ac220d5e58b6e1d31e2ae2166564321b5e4eefa05b44020ba01')
+sha512sums=('9ded9fb99b97cf0cbc33fca089d2623699be0c717ac74a2c968c49ac3f401ef8152b252b342bb3f411da638f54d54aa2a16fe0e8081f1c5b8a25a52d73a2285d')
 
 build() {
   cd ${_base}-${pkgver}
