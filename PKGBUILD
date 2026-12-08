@@ -1,13 +1,13 @@
 # Maintainer: Marco Ziliani (rylos)
 pkgname=ryfile-bin
 _pkgname=ryfile
-pkgver=0.8.10
+pkgver=0.8.11
 pkgrel=1
 pkgdesc='Fast file manager for the Linux desktop in pure Rust: tabs, dual pane, SMB, SFTP and MTP, archives as folders, eza icons (prebuilt)'
 arch=(x86_64)
 url='https://github.com/rylos/ryfile'
 license=('AGPL-3.0-or-later')
-depends=(gcc-libs glibc libxkbcommon libglvnd libarchive hicolor-icon-theme)
+depends=(gcc-libs glibc libxkbcommon libglvnd libarchive hicolor-icon-theme shared-mime-info)
 optdepends=(
   'wayland: native Wayland window'
   'libx11: X11 window'
@@ -27,7 +27,7 @@ provides=(ryfile)
 conflicts=(ryfile ryfile-git)
 options=(!strip !debug)
 source=("$_pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-linux.tar.gz")
-sha256sums=('e238bd5293338b30eb4886b9995ea982501623a1220acc83f53fc11f049b8aa5')
+sha256sums=('47e5161f3b9b14fe74871a66c2c7e33faacbb3958e5fb063cbf0080f50758087')
 
 package() {
   cd "$_pkgname-$pkgver-x86_64-linux"
