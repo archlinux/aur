@@ -1,6 +1,6 @@
 pkgbase = learnx-bin
 	pkgdesc = App for Tsinghua University Web Learning
-	pkgver = 19.2.0
+	pkgver = 19.3.0
 	pkgrel = 1
 	url = https://github.com/robertying/learnX
 	arch = x86_64
@@ -18,11 +18,11 @@ pkgbase = learnx-bin
 	conflicts = learnx
 	options = !strip
 	options = !debug
-	source = learnx-bin-19.2.0-LICENSE::https://github.com/robertying/learnX/raw/v19.2.0/LICENSE
+	source = learnx-bin-19.3.0-LICENSE::https://github.com/robertying/learnX/raw/v19.3.0/LICENSE
 	sha256sums = 9ae174327eb931b1d6007dd9b925fb7afeac643e37b8dac38492735c8dc84cbc
-	source_x86_64 = learnx-bin-19.2.0-x86_64.deb::https://github.com/robertying/learnX/releases/download/v19.2.0/learnX-linux-amd64-v19.2.0.deb
-	sha256sums_x86_64 = d65e99c8355c2dba7bd0d238dd060d23319218a3d825344cb34f5fe7999fbc05
-	source_aarch64 = learnx-bin-19.2.0-aarch64.deb::https://github.com/robertying/learnX/releases/download/v19.2.0/learnX-linux-arm64-v19.2.0.deb
-	sha256sums_aarch64 = fbcc6b948931257c6b47befec37d4cf53fc70ef429b7a120670cc6c219ed261c
+	source_x86_64 = learnx-bin-19.3.0-x86_64.deb::https://github.com/robertying/learnX/releases/download/v19.3.0/learnX-linux-amd64-v19.3.0.deb
+	sha256sums_x86_64 = c94b84f5508ad48a349d8e944e0cfae1842ad25ace905bcbabce07511a08c45f
+	source_aarch64 = learnx-bin-19.3.0-aarch64.deb::https://github.com/robertying/learnX/releases/download/v19.3.0/learnX-linux-arm64-v19.3.0.deb
+	sha256sums_aarch64 = 22d051e36189ca7c9079d6d7fa4a186a53dcfef62146b2b04848015ad20b5e2f
 
 pkgname = learnx-bin
