@@ -2,7 +2,7 @@
 # Maintainer: Francisco Guimarães <3680556+franciscocpg at users dot noreply dot github dot com>
 
 pkgname='spot-go-bin'
-pkgver=0.7.1
+pkgver=0.7.2
 pkgrel=1
 pkgdesc='A Spotify terminal UI'
 url='https://github.com/spot-go/spot-go'
@@ -12,13 +12,13 @@ provides=('spot-go')
 conflicts=('spot-go')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/spot-go/spot-go/releases/download/v${pkgver}/spot-go_linux_arm64.tar.gz")
-sha256sums_aarch64=('fab45635a1abc96cfcfbdc63c3cc877be1de126d8ecabe66e82ff8c4e1d4e0f2')
+sha256sums_aarch64=('3a325ef02ac776b3c6bd7c64b393d43f1b53b5719d4bc4aace49f69862e93874')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/spot-go/spot-go/releases/download/v${pkgver}/spot-go_linux_armv7.tar.gz")
-sha256sums_armv7h=('d8c35f8278b545d17077f79294480d59c5229c05d77531396d99127bd198f25f')
+sha256sums_armv7h=('969e870f9f6b839d144142bb1088901b5d59aba0642a4d73e0780005be53547d')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/spot-go/spot-go/releases/download/v${pkgver}/spot-go_linux_amd64.tar.gz")
-sha256sums_x86_64=('8712cf232e52d8f0abfa2e1011d0760634821e87955af53152b320a1345a5499')
+sha256sums_x86_64=('5153211617df9207bea447bf7c7e2b1feed845ab6ff78c3de9d00951caf11974')
 
 package() {
   install -Dm755 ./spot-go "${pkgdir}/usr/bin/spot-go"
