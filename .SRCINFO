@@ -1,7 +1,7 @@
 pkgbase = helcanium
 	pkgdesc = Helium Browser with native Wayland Vulkan rendering and Vulkan Video decoding/encoding
-	pkgver = 158.0.8127.36
-	pkgrel = 5
+	pkgver = 159.0.8154.58
+	pkgrel = 1
 	url = https://github.com/lumexren/vulcanium
 	arch = x86_64
 	license = BSD-3-Clause
@@ -86,18 +86,21 @@ pkgbase = helcanium
 	optdepends = org.freedesktop.secrets: password storage backend on GNOME, KDE and Xfce
 	optdepends = upower: Battery Status API support
 	provides = helium-browser
+	conflicts = helium-browser
+	conflicts = helium-browser-bin
+	conflicts = helium-browser-beta-bin
 	conflicts = helcanium-bin
 	options = !lto
-	source = https://tarballs.imput.net/chromium-158.0.8127.36/chromium-158.0.8127.36-base.tar.zst
-	source = https://tarballs.imput.net/chromium-158.0.8127.36/chromium-158.0.8127.36-linux-x64.tar.zst
-	source = git+https://chromium.googlesource.com/external/github.com/google/crubit.git#commit=d757594f6f7ac27c0cf9c8ea63d9136f8e1f77ae
-	source = git+https://github.com/imputnet/helium-linux.git#tag=0.22.2.1
-	source = git+https://github.com/imputnet/helium.git#commit=f32f2c066787492b9ba112dc1be1ad230b53658a
+	source = https://tarballs.imput.net/chromium-159.0.8154.58/chromium-159.0.8154.58-base.tar.zst
+	source = https://tarballs.imput.net/chromium-159.0.8154.58/chromium-159.0.8154.58-linux-x64.tar.zst
+	source = git+https://chromium.googlesource.com/external/github.com/google/crubit.git#commit=6cdbd6b427cbaf539e32c84d8df42a4830981304
+	source = git+https://github.com/imputnet/helium-linux.git#commit=12e3641b8c26b51e582add9662eb242234bf4dd3
+	source = git+https://github.com/imputnet/helium.git#commit=1d1ed343e9a278d56ed97aba1d46b1ab3d6220a9
 	source = https://github.com/foutrelis/chromium-launcher/archive/v8/chromium-launcher-8.tar.gz
 	source = git+https://github.com/lumexren/vulcanium.git
-	sha256sums = 0790d05b2ec7be328c373357f2410d21d8f9ca4ab2abd4c3d057dc470fb2497f
-	sha256sums = e3b64a9847b91176b5158ec3a217b11b9d91253dc3d4282551c956d601e8d22f
-	sha256sums = fa10e66c8078c2e02cf7e1df0810b7c7d77b89592cc27fca7a756cc4a5ba06cb
+	sha256sums = 1b881c99b388a7c2022bdc526be227fffeff4e98e2841c2a61ca346a4ff47d35
+	sha256sums = 00ec32c8dd38e7b7f138f7dbe085ef246953ca1173a1670f0137cca4b59c473f
+	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = 213e50f48b67feb4441078d50b0fd431df34323be15be97c55302d3fdac4483a

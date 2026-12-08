@@ -1,15 +1,15 @@
 # Maintainer: lumexren <lumexren@gmail.com>
 
 pkgname=helcanium
-pkgver=158.0.8127.36
-pkgrel=5
+pkgver=159.0.8154.58
+pkgrel=1
 _launcher_ver=8
 _manual_clone=0
 _system_clang=1
 # Check the CRUBIT_REVISION found in tools/rust/update_rust.py
 #_crubit_rev=20dc640430bd60ff2f7f8dbf69c311c5f807adde
 # The commit above cannot be built successfully, use the last known good commit for stable toolchain
-_crubit_rev=d757594f6f7ac27c0cf9c8ea63d9136f8e1f77ae
+_crubit_rev=6cdbd6b427cbaf539e32c84d8df42a4830981304
 # ungoogled chromium variables
 pkgdesc="Helium Browser with native Wayland Vulkan rendering and Vulkan Video decoding/encoding"
 arch=('x86_64')
@@ -83,18 +83,18 @@ optdepends=('pipewire: WebRTC desktop sharing under Wayland'
             'org.freedesktop.secrets: password storage backend on GNOME, KDE and Xfce'
             'upower: Battery Status API support')
 provides=('helium-browser')
-conflicts=('helcanium-bin')
+conflicts=('helium-browser' 'helium-browser-bin' 'helium-browser-beta-bin' 'helcanium-bin')
 options=('!lto') # Chromium adds its own flags for ThinLTO
 source=("https://tarballs.imput.net/chromium-$pkgver/chromium-$pkgver-base.tar.zst"
         "https://tarballs.imput.net/chromium-$pkgver/chromium-$pkgver-linux-x64.tar.zst"
         "git+https://chromium.googlesource.com/external/github.com/google/crubit.git#commit=$_crubit_rev"
-        "git+https://github.com/imputnet/helium-linux.git#tag=0.22.2.1"
-        "git+https://github.com/imputnet/helium.git#commit=f32f2c066787492b9ba112dc1be1ad230b53658a"
+        "git+https://github.com/imputnet/helium-linux.git#commit=12e3641b8c26b51e582add9662eb242234bf4dd3"
+        "git+https://github.com/imputnet/helium.git#commit=1d1ed343e9a278d56ed97aba1d46b1ab3d6220a9"
         https://github.com/foutrelis/chromium-launcher/archive/v$_launcher_ver/chromium-launcher-$_launcher_ver.tar.gz
         "git+https://github.com/lumexren/vulcanium.git")
-sha256sums=('0790d05b2ec7be328c373357f2410d21d8f9ca4ab2abd4c3d057dc470fb2497f'
-            'e3b64a9847b91176b5158ec3a217b11b9d91253dc3d4282551c956d601e8d22f'
-            'fa10e66c8078c2e02cf7e1df0810b7c7d77b89592cc27fca7a756cc4a5ba06cb'
+sha256sums=('1b881c99b388a7c2022bdc526be227fffeff4e98e2841c2a61ca346a4ff47d35'
+            '00ec32c8dd38e7b7f138f7dbe085ef246953ca1173a1670f0137cca4b59c473f'
+            'SKIP'
             'SKIP'
             'SKIP'
             '213e50f48b67feb4441078d50b0fd431df34323be15be97c55302d3fdac4483a'
@@ -188,9 +188,6 @@ prepare() {
   # Credit: https://github.com/ungoogled-software/ungoogled-chromium/pull/3837
   patch -Np1 -i "$srcdir/vulcanium/arch/chromium-150-revert-avx-flag-change.patch"
 
-  # To unbundle simdutf
-  patch -Np1 -i "$srcdir/vulcanium/arch/chromium-147-simdutf-8.0-base-char.patch"
-
   patch -Np1 -i "$srcdir/vulcanium/arch/chromium-152-unbundle-minizip-undo-unicode.patch"
 
   patch -Np1 -i "$srcdir/vulcanium/arch/chromium-152-unbundle-opus-devtools.patch"
@@ -213,6 +210,15 @@ prepare() {
 
   # The unbundled brotli doesn't provide brotli:headers
   sed -i '/brotli:headers/ d' third_party/pdfium/core/fxcodec/BUILD.gn
+
+  # The unbundled zstd.gn doesn't define a :headers target (needed by net/ and caspian/)
+  cat >> build/linux/unbundle/zstd.gn <<'EOF'
+
+group("headers") {
+  public_configs = [ ":system_zstd" ]
+  public_deps = [ ":zstd_headers" ]
+}
+EOF
 
   rm -rf third_party/devtools-frontend/src/node_modules/esbuild/
   ln -s /usr/lib/node_modules/esbuild/ third_party/devtools-frontend/src/node_modules/esbuild
@@ -237,7 +243,7 @@ prepare() {
   msg2 'Pruning binaries (Helium)'
   python "$_utils/prune_binaries.py" --keep-build-dependencies ./ "$_helium_core/pruning.list" || echo "some errors"
   msg2 'Applying Helium patches'
-  python "$_utils/patches.py" apply ./ "$_helium_core/patches" "$_helium_linux/patches"
+  python "$_utils/patches.py" apply ./ "$_helium_core/patches"
   msg2 'Applying Helium domain substitution'
   python "$_utils/domain_substitution.py" apply -r "$_helium_core/domain_regex.list" \
     -f "$_helium_core/domain_substitution.list" -c domainsubcache.tar.gz ./
@@ -255,16 +261,9 @@ prepare() {
     _line="${_line%%#*}"
     _line="${_line//[[:space:]]/}"
     [[ -z "$_line" ]] && continue
-    [[ "$_line" == "branding/0001-vulcanium-branding.patch" ]] && continue
     msg2 "Applying Vulcanium patch: $_line"
     patch -Np1 -i "$_vpatch_dir/$_line"
   done < "$_vpatch_dir/series"
-
-  msg2 "Applying Helcanium branding patch"
-  patch -Np1 -i "$_vpatch_dir/branding/0003-helcanium-branding.patch"
-
-  msg2 "Applying Helcanium internal logo assets"
-  "$srcdir/vulcanium/scripts/apply-branding-icons.sh" helcanium ./ "$srcdir/vulcanium"
 
   # Link to system tools required by the build
   mkdir -p third_party/node/linux/node-linux-x64/bin \
@@ -381,6 +380,7 @@ build() {
       'clang_use_chrome_plugins=false'
       "clang_version=\"$_clang_version\""
       'chrome_pgo_phase=2'
+      'use_alloc_token=false'
       'v8_metagen_libclang_so="/usr/lib/libclang.so"'
       "v8_metagen_libclang_bindings_dir=\"$_site_packages\""
     )
@@ -516,7 +516,6 @@ if (( ${#_disable_features[@]} > 0 )); then
   _flags+=("--disable-features=$(IFS=,; echo "${_disable_features[*]}")")
 fi
 
-export HELCANIUM_DESKTOP="helcanium.desktop"
 export HELIUM_DESKTOP="helcanium.desktop"
 export CHROME_DESKTOP="helcanium.desktop"
 export CHROME_VERSION_EXTRA="helcanium"
@@ -575,12 +574,18 @@ EOF
   cp "${toplevel_files[@]/#/out/Release/}" "$pkgdir/usr/lib/helcanium/"
   install -Dvm644 -t "$pkgdir/usr/lib/helcanium/locales" out/Release/locales/*.pak
 
-  for size in 16 24 32 48 64 128 256; do
-    install -Dvm644 "$srcdir/vulcanium/assets/icons/helcanium/${size}.png" \
+  for size in 24 48 64 128 256; do
+    install -Dvm644 "chrome/app/theme/chromium/product_logo_${size}.png" \
       "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/helcanium.png"
   done
-  install -Dvm644 "$srcdir/vulcanium/assets/icons/helcanium.svg" \
-    "$pkgdir/usr/share/icons/hicolor/scalable/apps/helcanium.svg"
+  for size in 16 32; do
+    install -Dvm644 "chrome/app/theme/default_100_percent/chromium/product_logo_${size}.png" \
+      "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/helcanium.png"
+  done
+  if [[ -f chrome/app/theme/chromium/product_logo.svg ]]; then
+    install -Dvm644 chrome/app/theme/chromium/product_logo.svg \
+      "$pkgdir/usr/share/icons/hicolor/scalable/apps/helcanium.svg"
+  fi
 
   install -Dvm644 LICENSE "$pkgdir/usr/share/licenses/helcanium/LICENSE"
 }
