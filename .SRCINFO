@@ -1,6 +1,6 @@
 pkgbase = magicterm-bin
 	pkgdesc = Cross-platform SSH/SFTP client with E2E encryption
-	pkgver = 0.8.1
+	pkgver = 0.8.2
 	pkgrel = 1
 	url = https://github.com/D3FVLT/MagicTerm
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = magicterm-bin
 	provides = magicterm
 	conflicts = magicterm
 	options = !strip
-	source = magicterm-bin-0.8.1.AppImage::https://github.com/D3FVLT/MagicTerm/releases/download/v0.8.1/MagicTerm-0.8.1-x86_64.AppImage
-	sha256sums = e995beddb81baf49d3315c3745e2c6044b0c24ef83f4e4589130275b65870f5a
+	source = magicterm-bin-0.8.2.AppImage::https://github.com/D3FVLT/MagicTerm/releases/download/v0.8.2/MagicTerm-0.8.2-x86_64.AppImage
+	sha256sums = 9cb01df289700c26bef5643c0a83f0b32a11709fb23aaff5ac3514f8e770b0c8
 
 pkgname = magicterm-bin

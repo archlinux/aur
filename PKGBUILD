@@ -1,6 +1,6 @@
 # Maintainer: MagicTerm <magicterm@users.noreply.github.com>
 pkgname=magicterm-bin
-pkgver=0.8.1
+pkgver=0.8.2
 pkgrel=1
 pkgdesc="Cross-platform SSH/SFTP client with E2E encryption"
 arch=('x86_64')
@@ -11,7 +11,7 @@ provides=('magicterm')
 conflicts=('magicterm')
 options=('!strip')
 source=("${pkgname}-${pkgver}.AppImage::https://github.com/D3FVLT/MagicTerm/releases/download/v${pkgver}/MagicTerm-${pkgver}-x86_64.AppImage")
-sha256sums=('e995beddb81baf49d3315c3745e2c6044b0c24ef83f4e4589130275b65870f5a')
+sha256sums=('9cb01df289700c26bef5643c0a83f0b32a11709fb23aaff5ac3514f8e770b0c8')
 
 prepare() {
     chmod +x "${pkgname}-${pkgver}.AppImage"
