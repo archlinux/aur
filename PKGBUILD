@@ -2,7 +2,7 @@
 _base=jacobi
 pkgname=python-${_base}
 pkgdesc="Compute numerical derivatives"
-pkgver=0.10.0
+pkgver=0.10.1
 pkgrel=1
 arch=(any)
 url="https://github.com/HDembinski/${_base}"
@@ -11,7 +11,7 @@ depends=(python-numpy)
 makedepends=(python-build python-installer python-setuptools-scm python-wheel)
 checkdepends=(python-pytest-benchmark)
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('f866fc2e5c5c403cc344faf23e7b899447757bd81e8876e76267097d1b54139d20421050697ad023a886562973f8bf10f28c7793f97a16627ae46249777bb905')
+sha512sums=('a5757e88ddb6e4ea5789505c9ef079885ac497415c63f7387fa8b79f3a74871690ebf847a5c254a65a9304dd57c5fa7063c99e05477994a2f8e2a5ee5ebfd834')
 
 build() {
   cd ${_base}-${pkgver}
