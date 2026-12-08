@@ -10,7 +10,7 @@
 pkgname=langkit
 pkgdesc='Compiler for syntactic and semantic language analysis libraries'
 pkgver=27.0w
-pkgrel=4
+pkgrel=5
 epoch=1
 
 url='https://github.com/AdaCore/langkit'
@@ -36,11 +36,14 @@ depends=(
 makedepends=(
     dune
     gprbuild
-    python-pip
+    python-build
+    python-installer
     python-pycodestyle
     python-railroad-diagrams
     python-setuptools
     python-sphinx
+    python-wheel
+    python-sphinx_rtd_theme
 )
 
 
@@ -67,6 +70,14 @@ prepare()
     ## Use the AdaSAT source tree from the second tarball.
     #
     ln -sfn "$srcdir/$_adasat_src" langkit/adasat
+
+
+    ## Always build the bootstrap Liblktlang.
+    #
+    # manage.py skips it if 'import liblktlang' works, and with langkit installed that loads the installed
+    # liblktlang.so, so the build would generate code with the installed library instead of its own.
+    #
+    sed -i 's/^    if p.returncode == 0:$/    if False:/' manage.py
 }
 
 
@@ -104,9 +115,16 @@ build()
     dune build --root=lkt/build/ocaml
 
 
+    ## Build the langkit Python package.
+    #
+    python -m build --wheel --no-isolation
+
+
     ## Build the documentation.
     #
-    make -C doc html
+    # doc/conf.py appends the source tree to Python's path, so autodoc would import an installed langkit first.
+    #
+    PYTHONPATH="$PWD" make -C doc html
 }
 
 
@@ -144,25 +162,13 @@ package()
     rm -rf "$pkgdir/usr/python"
 
 
-    ## Install the langkit Python package itself.
+    ## Install the langkit Python package itself. installer also byte-compiles it.
     #
-    pip install              \
-        --root="$pkgdir"     \
-        --prefix=/usr        \
-        --no-deps            \
-        --no-build-isolation \
-        --ignore-installed   \
-        .
+    python -m installer --destdir="$pkgdir" dist/*.whl
 
-    # pip records the build directory in 'direct_url.json'. It only matters for packages installed from a URL, so
-    # remove it, and its entry in RECORD.
+    # Byte-compile liblktlang's binding, which lkm installs as source only, without '$pkgdir' in the source paths.
     #
-    rm "$pkgdir$python_site"/langkit-*.dist-info/direct_url.json
-    sed -i '/direct_url\.json/d' "$pkgdir$python_site"/langkit-*.dist-info/RECORD
-
-    # Recompile the bytecode, without '$pkgdir' in the source paths.
-    #
-    python -m compileall -q -f -s "$pkgdir" -p / "$pkgdir$python_site/langkit"
+    python -m compileall -q -f -s "$pkgdir" -p / "$pkgdir$python_site/liblktlang"
     
     
     ## Remove the build directory from installed files.
