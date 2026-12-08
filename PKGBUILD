@@ -2,7 +2,7 @@
 
 _pkgname_base=pixivfe
 pkgname=$_pkgname_base-git
-pkgver=v3.1.0.r330.g6dacda1
+pkgver=v3.1.0.r368.g784463a
 pkgrel=1
 pkgdesc='An open source alternative frontend for Pixiv'
 arch=('any')

@@ -1,6 +1,6 @@
 [Unit]
 Description=PixivFE - An open-source alternative front-end for pixiv.
-Ater=network-online.target
+After=network-online.target
 Wants=network-online.target
 
 [Service]
