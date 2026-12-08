@@ -1,6 +1,6 @@
 pkgbase = r-gars
 	pkgdesc = GARS: Genetic Algorithm for the identification of Robust Subsets of variables in high-dimensional and challenging datasets
-	pkgver = 1.32.0
+	pkgver = 1.34.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/GARS
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = r-gars
 	optdepends = r-biocstyle
 	optdepends = r-knitr
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/GARS_1.32.0.tar.gz
-	sha256sums = 5d81f360a024b80279f468e78f963a835754dde7edd65d4a96ac0cad325443bc
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/GARS_1.34.0.tar.gz
+	sha256sums = 0eb8b5793dcae8aeff0617c4589243f68e2657ab8b3ea4105dd25e2e508826b3
 
 pkgname = r-gars
