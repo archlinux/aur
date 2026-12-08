@@ -30,7 +30,10 @@ license=('LicenseRef-Microchip-proprietary')
 # lib32-*: the FlexLM utilities in Designer/bin (lmhostid, lmutil, actlmgrd) are 32-bit (multilib).
 depends=('openmotif' 'libx11' 'libxext' 'libxrender' 'libxtst' 'libxi' 'libxft' 'fontconfig'
          'freetype2' 'libpng' 'zlib' 'glib2' 'glibc' 'libxml2-legacy' 'lib32-glibc' 'lib32-gcc-libs'
-         'ca-certificates')
+         'ca-certificates'
+         # 32-bit tools in Designer/binfp: fpbitgen/rwnetlist (bitstream), jobmgr (programming jobs)
+         'lib32-zlib' 'lib32-libx11' 'lib32-libxext' 'lib32-libxrender' 'lib32-libsm'
+         'lib32-libice' 'lib32-fontconfig' 'lib32-freetype2' 'lib32-glib2')
 makedepends=('libarchive' 'unzip')
 optdepends=('xorg-fonts-misc: X11 bitmap fonts if the GUI shows missing glyphs')
 options=('!strip' '!debug' 'staticlibs')
