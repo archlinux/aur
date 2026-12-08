@@ -1,5 +1,5 @@
 pkgname=bedrock-on-linux-bin
-pkgver=3.0.0
+pkgver=3.0.1
 pkgrel=1
 pkgdesc="Run Minecraft Bedrock for Windows on Linux with native Microsoft identity and multiplayer"
 arch=(x86_64)
@@ -13,8 +13,8 @@ conflicts=("bedrock-on-linux")
 provides=(bedrock-on-linux)
 
 _appimage="BedrockOnLinux-${pkgver}-x86_64.AppImage"
-source=("${_appimage}::https://github.com/Wyze3306/BedrockOnLinux/releases/download/v3.0.0/BedrockOnLinux-3.0.0-x86_64.AppImage")
-sha256sums=('92bb5dcce50b242d48c4c044a894f5fcf47a73ecf62e6bcd0f3aa2fb27b3d35a')
+source=("${_appimage}::https://github.com/Wyze3306/BedrockOnLinux/releases/download/v3.0.1/BedrockOnLinux-3.0.1-x86_64.AppImage")
+sha256sums=('487a0251eb592ae19a92e626faf1218ebbf839d8d96b06ae9f55888529601456')
 noextract=("${_appimage}")
 
 prepare() {
