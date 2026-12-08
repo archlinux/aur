@@ -4,8 +4,8 @@
 # this file plus `makepkg --printsrcinfo > .SRCINFO` to
 # ssh://aur@aur.archlinux.org/ftx-for-linux.git.
 pkgname=ftx-for-linux
-_pkgtag=0.1.0
-pkgver=0.1.0
+_pkgtag=0.2.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Native GTK4/libadwaita FT8 and FT4 program for TCI radios (decoders ported from WSJT-X)"
 arch=('x86_64')
@@ -16,7 +16,7 @@ depends=('gtk4' 'libadwaita' 'glib2' 'fftw' 'libwebsockets')
 # tools at meson-configure time even though DESTDIR skips the actual refresh.
 makedepends=('meson' 'desktop-file-utils' 'gtk-update-icon-cache')
 source=("$pkgname-$_pkgtag.tar.gz::$url/archive/refs/tags/v$_pkgtag.tar.gz")
-sha256sums=('88fce89b7d1415d8f131e8b7204bc5c7cd10d86cab9df224ed7daedf12e68cf0')
+sha256sums=('81aa96be35a1b6b65a8d68e944e8b3b9f044a9eb9be15f0cbd38c9c812669954')
 
 build() {
   arch-meson "$pkgname-$_pkgtag" build
