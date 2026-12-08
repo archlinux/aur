@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=kiri-desktop-lite-bin
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=1
 pkgdesc="Tiny, fast container runtime speaking the Docker API (engine only)"
 arch=('x86_64' 'aarch64')
@@ -30,8 +30,8 @@ source_x86_64=(
 source_aarch64=(
   "kiri-lite-${pkgver}-aarch64.deb::${_dl}/kiri-lite_${pkgver}_arm64.deb"
 )
-sha256sums_x86_64=('7c06fe334d96f4a7348994a8822de9c5f0d3c75663ce693515c89b92f775b210')
-sha256sums_aarch64=('8eed6dff9cc04e5bcb116c1658c5449bd4c1fd97a39ff5cb03601f39c059738d')
+sha256sums_x86_64=('9f010f927330d23ec6cebb3180d348963822057ca792673c7c7d6471e5633591')
+sha256sums_aarch64=('4007562e027ffd643a2be12a2c0eb84503af01a6568988f0d4638d7f5c741056')
 # makepkg would unpack the .deb into srcdir; _unpack_deb does it here.
 noextract=("kiri-lite-${pkgver}-x86_64.deb" "kiri-lite-${pkgver}-aarch64.deb")
 
