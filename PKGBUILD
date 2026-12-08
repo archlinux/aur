@@ -1,7 +1,7 @@
 # Maintainer: ajsem <https://github.com/ajsem1337>
 pkgname=package-menu-bin
 _pkgname=package-menu
-pkgver=2.0.0
+pkgver=2.1.0
 pkgrel=1
 pkgdesc='TUI for managing Arch Linux system packages (prebuilt binary)'
 arch=('x86_64')
@@ -16,7 +16,7 @@ conflicts=("$_pkgname")
 options=('!strip' '!debug')
 source_x86_64=("$_pkgname-$pkgver-x86_64-linux.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-linux.tar.gz")
 # The value in the release's SHA256SUMS.
-sha256sums_x86_64=('6ec6d00d47b98367494f2911ff637f801b78f393eae83bb1f3fceb3b8f2f38f2')
+sha256sums_x86_64=('816f27aaec0dec3e180020565ef04740876c8e7ab07076aedd83f5f5aa3fc068')
 
 package() {
   cd "$_pkgname-$pkgver-x86_64-linux"
