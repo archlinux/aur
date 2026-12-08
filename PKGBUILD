@@ -3,7 +3,7 @@
 # Maintainer: Christian Cornelssen <email@address.invalid>
 
 pkgname=theia-electron
-pkgver=1.77.0
+pkgver=1.77.1
 pkgrel=1
 arch=('i686' 'x86_64' 'aarch64')
 url='https://www.theia-ide.org/'
@@ -63,9 +63,7 @@ prepare() {
       .dependencies."react" = "^19.3.0" |
       .dependencies."react-dom" = "^19.3.0" |
       .devDependencies."@types/react" = "^19.3.0" |
-      .devDependencies."@types/react-dom" = "^19.3.0" |
-      .overrides."minimatch" = "^10.2.6" |
-      .resolutions."**/minimatch" = "^10.2.6"' >package.json
+      .devDependencies."@types/react-dom" = "^19.3.0"' >package.json
 }
 
 build() {
