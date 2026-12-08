@@ -2,7 +2,7 @@
 # Installs the prebuilt headroom binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-headroom-bin
 _app=headroom
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="See what fills your disks: a sunburst of folders and files, like Filelight (prebuilt binary)"
 arch=('x86_64')
@@ -14,12 +14,13 @@ provides=('soroi-headroom')
 conflicts=('soroi-headroom' 'headroom')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('7ddd363cb8d1b74ce75712f97d0cb237c90abdf4499caac35a5d76d148fb5e0c')
+sha256sums_x86_64=('70ff9c94b963e2932217c5d06352f709a0bd7c7d7f6384c9a5ce0bd2fd495507')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
   install -Dm755 headroom "$pkgdir/usr/bin/headroom"
   install -Dm644 headroom.desktop "$pkgdir/usr/share/applications/headroom.desktop"
+  install -Dm644 headroom.shortcuts "$pkgdir/usr/share/beacon/shortcuts/headroom.shortcuts"
   for s in 32 48 64 128 256 512; do
     install -Dm644 "icons/headroom-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/headroom.png"
   done
