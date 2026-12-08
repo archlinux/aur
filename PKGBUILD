@@ -14,8 +14,8 @@ _json_export=${TAGEDITOR_JSON_EXPORT:-ON}
 
 _reponame=tageditor
 pkgname=tageditor
-pkgver=3.9.11
-pkgrel=2
+pkgver=3.9.12
+pkgrel=1
 pkgdesc='A tag editor with Qt GUI and command-line interface supporting MP4/M4A/AAC (iTunes), ID3, Vorbis, Opus, FLAC and Matroska'
 arch=('x86_64')
 url="https://github.com/Martchus/${_reponame}"
@@ -47,7 +47,7 @@ checkdepends=(
 [[ $_js_provider == qml ]] && depends+=('qt6-declarative')
 [[ $_json_export == ON ]] && makedepends+=('reflective-rapidjson')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Martchus/${_reponame}/archive/v${pkgver}.tar.gz")
-sha256sums=('ccb04b41cae2455852839bdaef94456fadc4254619b97a8736f71a0b031dcffe')
+sha256sums=('e1db1260b53f60a53a53612ba0fcff4683bcdc7b4feedc7d366ef1b94a2efdaf')
 
 build() {
     local cmake_options=(
