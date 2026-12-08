@@ -1,8 +1,8 @@
 # Maintainer: Chuanshanjia <1845776552@qq.com>
 
 pkgname=qualcomm-software-center
-pkgver=1.32.1
-pkgrel=3
+pkgver=1.34.0
+pkgrel=1
 pkgdesc="Qualcomm Software Center - Discover and download software distributions, service tasks, tools and change requests"
 arch=('x86_64')
 url="https://www.qualcomm.com/developer/software/qualcomm-software-center"
@@ -13,7 +13,7 @@ options=('!strip' '!emptydirs')
 source=("https://softwarecenter.qualcomm.com/api/download/software/tools/Qualcomm_Software_Center/Linux/Debian/${pkgver}/QualcommSoftwareCenter${pkgver}.Linux-x86.deb"
         "qualcomm-software-center.sh"
         "qualcomm-software-center.install")
-sha256sums=('eb74ccc4bf1978d8c888db3b94bc48dafd3d20050bb3b5748aff673f94422d3a'
+sha256sums=('a99c7736c43cd4d2c55ab7f422a16320838a022ee5a7f753f42c5d3aa91e809f'
             '0fc617df91468164544287aefecc2ed2d46be6883ae391df23d56c1c00b02d44'
             '98afada75658fbd6b03a53f0e09120b18b236b09965a8acecbf14aceead081f5')
 
@@ -38,10 +38,17 @@ prepare() {
         sed -i 's@osReleaseInfoMap.get("VERSION_ID").replace@(osReleaseInfoMap.get("VERSION_ID") || "rolling").replace@g' \
             "temp_extract/opt/qcom/softwarecenter/bin/resources/app/dist/start-server.js"
 
-        # 上游写死的 /local/mnt/workspace 在普通系统上不可写，改成用户可写的默认下载目录
-        sed -i 's|\[enums_1.Path.PRODUCT_DOWNLOAD, "/local/mnt/workspace/"\]|[enums_1.Path.PRODUCT_DOWNLOAD, "/var/tmp/qcom/softwarecenter/downloads"]|g' \
-            "temp_extract/opt/qcom/softwarecenter/bin/resources/app/dist/main.js" \
-            "temp_extract/opt/qcom/softwarecenter/bin/resources/app/dist/start-server.js"
+        # 上游写死的 /local/mnt/workspace 在普通系统上不可写，改成用户可写的默认下载目录。
+        # 该常量在不同版本里位置会变（1.32.x 在 dist/static/chunk-*.js，变量别名有
+        # enums_1.Path / N.Path 等写法），所以对 dist 下全部 .js 按 Path.PRODUCT_DOWNLOAD
+        # 赋值匹配，避免上游搬动代码后补丁静默失效。
+        find "temp_extract/opt/qcom/softwarecenter/bin/resources/app/dist" -type f -name "*.js" \
+            -exec sed -E -i 's|(Path\.PRODUCT_DOWNLOAD, *")/local/mnt/workspace/"|\1/var/tmp/qcom/softwarecenter/downloads"|g' {} +
+        if grep -rEq 'Path\.PRODUCT_DOWNLOAD, *"/local/mnt/workspace/"' \
+            "temp_extract/opt/qcom/softwarecenter/bin/resources/app/dist"; then
+            error "PRODUCT_DOWNLOAD 下载目录补丁未生效，上游代码可能再次变动"
+            return 1
+        fi
     fi
 }
 

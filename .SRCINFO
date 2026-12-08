@@ -1,7 +1,7 @@
 pkgbase = qualcomm-software-center
 	pkgdesc = Qualcomm Software Center - Discover and download software distributions, service tasks, tools and change requests
-	pkgver = 1.32.1
-	pkgrel = 3
+	pkgver = 1.34.0
+	pkgrel = 1
 	url = https://www.qualcomm.com/developer/software/qualcomm-software-center
 	install = qualcomm-software-center.install
 	arch = x86_64
@@ -10,10 +10,10 @@ pkgbase = qualcomm-software-center
 	depends = hicolor-icon-theme
 	options = !strip
 	options = !emptydirs
-	source = https://softwarecenter.qualcomm.com/api/download/software/tools/Qualcomm_Software_Center/Linux/Debian/1.32.1/QualcommSoftwareCenter1.32.1.Linux-x86.deb
+	source = https://softwarecenter.qualcomm.com/api/download/software/tools/Qualcomm_Software_Center/Linux/Debian/1.34.0/QualcommSoftwareCenter1.34.0.Linux-x86.deb
 	source = qualcomm-software-center.sh
 	source = qualcomm-software-center.install
-	sha256sums = eb74ccc4bf1978d8c888db3b94bc48dafd3d20050bb3b5748aff673f94422d3a
+	sha256sums = a99c7736c43cd4d2c55ab7f422a16320838a022ee5a7f753f42c5d3aa91e809f
 	sha256sums = 0fc617df91468164544287aefecc2ed2d46be6883ae391df23d56c1c00b02d44
 	sha256sums = 98afada75658fbd6b03a53f0e09120b18b236b09965a8acecbf14aceead081f5
 
