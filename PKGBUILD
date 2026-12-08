@@ -1,7 +1,7 @@
 # Maintainer: Nythera Dev <https://github.com/Nythera-Dev>
 _pkgname=nythera-lib
 pkgname=${_pkgname}-git
-pkgver=0.2.1.r99.gd3960613f263
+pkgver=0.2.1.r104.ga02bac72cbc3
 pkgrel=1
 pkgdesc='Shared infrastructure for Nythera Shell and Files'
 arch=(x86_64)
