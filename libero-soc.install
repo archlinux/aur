@@ -3,10 +3,14 @@ post_install() {
 ==> Libero SoC installed under /opt/microchip.
 ==> 1. Log out/in (or `source /etc/profile.d/libero-soc.sh`) to get libero on PATH.
 ==> 2. License: run `lmhostid` to get this machine's MAC/hostid, request the free Silver (or paid)
-==>    license from Microchip, put License.dat in /opt/microchip/license with its DAEMON lines
-==>    pointing to /opt/microchip/Libero_SoC_v<ver>/LicenseDaemons, then:
-==>        sudo systemctl enable --now libero-lmgrd
-==>    (the package provides /usr/lib/ld-lsb-x86-64.so.3 for the FlexLM daemons).
+==>    "Floating License for Windows/Linux Server" from Microchip, then:
+==>        sudo libero-install-license ~/Downloads/License.dat
+==>    It copies it to /opt/microchip/license, fills in the SERVER/DAEMON placeholders and
+==>    (re)starts libero-lmgrd. Check with: lmutil lmstat -a -c 1702@localhost
+==>    (the package provides /usr/lib/ld-lsb-x86-64.so.3 for the FlexLM daemons, and
+==>    /etc/pki/tls/certs/ca-bundle.crt so Libero can download IP cores).
+==>    Configure cores from your user vault (~/.actel/vault, filled by download_core or the
+==>    Catalog): the bundled MegaVault is read-only and core generation fails from it.
 ==> 3. FlashPro 6 programmer: run, as root,  /opt/microchip/Libero_SoC_v<ver>/Program_Debug/bin/fp6_env_install
 ==>    (creates /etc/cyusb.conf and /etc/udev/rules.d/88-cyusb.rules), then replug the programmer.
 ==> 4. Check missing system packages with  /opt/microchip/Libero_SoC_v<ver>/Libero_SoC/Designer/bin/check_linux_req

@@ -45,9 +45,11 @@ source=("local://${_installer}"
         'libero-soc.sh'
         'libero-lmgrd.service'
         'libero-lmgrd.conf'
-        'libero-soc.tmpfiles')
+        'libero-soc.tmpfiles'
+        'libero-install-license')
 noextract=("${_installer}")
 sha256sums=('SKIP'
+            'SKIP'
             'SKIP'
             'SKIP'
             'SKIP'
@@ -127,6 +129,8 @@ package() {
   install -Dm644 "${srcdir}/libero-lmgrd.service" "${pkgdir}/usr/lib/systemd/system/libero-lmgrd.service"
   install -Dm644 "${srcdir}/libero-lmgrd.conf" "${pkgdir}/etc/conf.d/libero-lmgrd"
   install -Dm644 "${srcdir}/libero-soc.tmpfiles" "${pkgdir}/usr/lib/tmpfiles.d/libero-soc.conf"
+  install -Dm755 "${srcdir}/libero-install-license" "${pkgdir}/usr/bin/libero-install-license"
+  sed -i "s|@PREFIX@|${_prefix}|g" "${pkgdir}/usr/bin/libero-install-license"
   sed -i "s|@PREFIX@|${_prefix}|g" "${pkgdir}/etc/conf.d/libero-lmgrd"
   install -dm755 "${pkgdir}/opt/microchip/license"
 

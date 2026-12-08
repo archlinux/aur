@@ -1,0 +1,34 @@
+#!/bin/sh
+# Install a Microchip License.dat for the local libero-lmgrd service (run as root).
+#   libero-install-license /path/to/License.dat
+# Microchip ships the file with placeholders ("SERVER <put.hostname.here> ..." and
+# "DAEMON actlmgrd PATH/actlmgrd"). This copies it to /opt/microchip/license/License.dat,
+# keeps the previous file as License.dat.bak, sets the server to localhost, points the
+# DAEMON/VENDOR lines at the packaged daemons, and (re)starts libero-lmgrd.
+set -eu
+
+src=${1:?usage: libero-install-license /path/to/License.dat}
+dst=/opt/microchip/license/License.dat
+daemons=@PREFIX@/LicenseDaemons
+
+[ "$(id -u)" -eq 0 ] || { echo "run as root (sudo)" >&2; exit 1; }
+[ -r "$src" ] || { echo "cannot read $src" >&2; exit 1; }
+
+install -dm755 /opt/microchip/license
+[ -f "$dst" ] && cp -f "$dst" "$dst.bak"
+tmp=$(mktemp)
+sed -E -e 's#^SERVER[[:space:]]+<put\.hostname\.here>[[:space:]]#SERVER localhost #' \
+    -e "s#^(DAEMON|VENDOR)([[:space:]]+)([A-Za-z0-9_]+)([[:space:]]+)PATH/#\1\2\3\4$daemons/#" \
+    "$src" | tr -d '\r' > "$tmp"
+install -m644 "$tmp" "$dst"
+rm -f "$tmp"
+
+grep -E '^(SERVER|DAEMON|VENDOR)' "$dst"
+for d in $(awk '/^(DAEMON|VENDOR)/ {print $3}' "$dst"); do
+    [ -x "$d" ] || echo "WARNING: daemon path $d does not exist" >&2
+done
+
+systemctl enable libero-lmgrd >/dev/null 2>&1 || true
+systemctl restart libero-lmgrd
+echo "License installed in $dst; libero-lmgrd restarted."
+echo "Check with:  lmutil lmstat -a -c 1702@localhost"
