@@ -1,6 +1,6 @@
 pkgbase = crabber-bin
 	pkgdesc = XMPP messenger built on GPUI (release binaries)
-	pkgver = 0.9.7
+	pkgver = 0.9.8
 	pkgrel = 1
 	url = https://github.com/auf-gg/crabber
 	arch = x86_64
@@ -20,9 +20,9 @@ pkgbase = crabber-bin
 	provides = crabber
 	conflicts = crabber
 	conflicts = crabber-git
-	source_x86_64 = https://github.com/auf-gg/crabber/releases/download/v0.9.7/crabber-0.9.7-x86_64-linux.tar.gz
-	sha256sums_x86_64 = 5d30504df32fc0706766064d964d66879f8c1710fba81b3acb8bd9e5637f9a37
-	source_aarch64 = https://github.com/auf-gg/crabber/releases/download/v0.9.7/crabber-0.9.7-aarch64-linux.tar.gz
-	sha256sums_aarch64 = 077a142a33d5f2de6e40cd3c134b271d96913eac0cc7a7100e187b3346c54d8a
+	source_x86_64 = https://github.com/auf-gg/crabber/releases/download/v0.9.8/crabber-0.9.8-x86_64-linux.tar.gz
+	sha256sums_x86_64 = 8319c29bfacabf272eec86c0c0c58ff79c0a7b374085aff1c9485148820cbfdd
+	source_aarch64 = https://github.com/auf-gg/crabber/releases/download/v0.9.8/crabber-0.9.8-aarch64-linux.tar.gz
+	sha256sums_aarch64 = 0c1cce6f0567b1c2761a0eb7c603526b847d092b391e1d486536acbbd130f26e
 
 pkgname = crabber-bin

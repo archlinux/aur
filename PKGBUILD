@@ -9,7 +9,7 @@ _gitname='crabber'
 _giturl="https://github.com/auf-gg/${_gitname}"
 
 pkgname=crabber-bin
-pkgver=0.9.7
+pkgver=0.9.8
 pkgrel=1
 pkgdesc='XMPP messenger built on GPUI (release binaries)'
 arch=('x86_64' 'aarch64')
@@ -34,10 +34,10 @@ conflicts=('crabber' 'crabber-git')
 # Tarballs produced by build.yml: crabber-<version>-<arch>-linux.tar.gz
 # containing the binary, .desktop file, icon and LICENSE.
 source_x86_64=("${_giturl}/releases/download/v${pkgver}/crabber-${pkgver}-x86_64-linux.tar.gz")
-sha256sums_x86_64=('5d30504df32fc0706766064d964d66879f8c1710fba81b3acb8bd9e5637f9a37')
+sha256sums_x86_64=('8319c29bfacabf272eec86c0c0c58ff79c0a7b374085aff1c9485148820cbfdd')
 
 source_aarch64=("${_giturl}/releases/download/v${pkgver}/crabber-${pkgver}-aarch64-linux.tar.gz")
-sha256sums_aarch64=('077a142a33d5f2de6e40cd3c134b271d96913eac0cc7a7100e187b3346c54d8a')
+sha256sums_aarch64=('0c1cce6f0567b1c2761a0eb7c603526b847d092b391e1d486536acbbd130f26e')
 
 package() {
   cd "crabber-${pkgver}-${CARCH}-linux"
