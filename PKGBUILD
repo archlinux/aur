@@ -2,7 +2,7 @@
 
 pkgname=agy-switch-cli-bin
 _pkgname=agy-switch-cli
-pkgver=1.3.1
+pkgver=1.3.2
 pkgrel=1
 pkgdesc='Headless multi-account manager, quota inspector, and credential switcher for Antigravity CLI (agy)'
 arch=('x86_64' 'aarch64')
@@ -23,8 +23,8 @@ source_x86_64=(
 source_aarch64=(
     "${_pkgname}-v${pkgver}-aarch64-unknown-linux-musl.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-aarch64-unknown-linux-musl.tar.gz"
 )
-sha256sums_x86_64=('ec2a5c5a0e20801da614842f29eaf9b8e24847eff174cf65ad87e8243c22f5e3')
-sha256sums_aarch64=('ca81c6cf410df44fc5880b8bdaaa160b6faf0285cd8fede9500ffeaf533a1e79')
+sha256sums_x86_64=('e9ff77ada807c2c5f11676219e74a71f4a551a72592e2e154262daee3f66db86')
+sha256sums_aarch64=('dda22ea27662e9b555f7e63778d675541fadf1a3b7386947444cf93e553b73b3')
 
 package() {
     local _dir="${srcdir}/${_pkgname}-v${pkgver}-${CARCH}-unknown-linux-musl"
