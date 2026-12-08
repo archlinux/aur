@@ -2,7 +2,7 @@
 
 pkgname=whsp-cli-bin
 pkgver=1.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc='End-to-end encrypted push notifications from the terminal: send alerts to your phone from scripts, cron and CI (ntfy alternative)'
 arch=('x86_64' 'aarch64')
 url='https://whsp.dev/'
@@ -10,7 +10,8 @@ url='https://whsp.dev/'
 license=('LicenseRef-whsp')
 # Runtime: what readelf -d lists as NEEDED (libc, libm, libpthread, librt, libdl: glibc; libgcc_s: libgcc; libz: zlib).
 # libcurl and OpenSSL are bundled, not linked. Since 1.2.0 the binary doesn't ask for libcrypt.so.1: no libxcrypt-compat.
-depends=('glibc' 'libgcc' 'zlib')
+# ca-certificates: the bundled curl reads the system's certificates, and every request fails without them.
+depends=('glibc' 'libgcc' 'zlib' 'ca-certificates')
 provides=('whsp-cli' 'whsp')
 conflicts=('whsp-cli' 'whsp')
 options=('!strip' '!debug')
@@ -18,8 +19,8 @@ options=('!strip' '!debug')
 _release="https://github.com/whsp-dev/whsp/releases/download/v${pkgver}"
 source_x86_64=("${_release}/whsp-${pkgver}-linux-x64.tar.gz")
 source_aarch64=("${_release}/whsp-${pkgver}-linux-arm64.tar.gz")
-sha256sums_x86_64=('f1102f5454331a4c2db096318ae87aefbedf44c2e9999b1a54bcc9fe2cb95861')
-sha256sums_aarch64=('cde5902fca2c6cd5c77553c3e635a94d3a204aff00ec60f03c3b7f6f36b04f35')
+sha256sums_x86_64=('5f097b4034b67f796fc4208df693f239d6327b53aff7e764fd4da1909aaccea8')
+sha256sums_aarch64=('cbabb05f74cb007e5ec90fffe32229e516d4d17d2a387394e8859a176f349dee')
 
 package() {
   local target=x64
