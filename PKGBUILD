@@ -1,7 +1,8 @@
 # Maintainer: tee < teeaur at duck dot com >
 # Co-maintainer: robertfoster
 pkgname=rayfish-bin
-pkgver=0.5.21 # renovate: datasource=github-releases depName=rayfish/rayfish
+# renovate: datasource=github-releases depName=rayfish/rayfish
+pkgver=0.5.21
 pkgrel=1
 pkgdesc="P2P mesh VPN powered by iroh"
 arch=(x86_64 aarch64)
