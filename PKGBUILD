@@ -2,7 +2,7 @@
 # resolved from the latest v* tag, so no manual version/checksum bump is
 # needed when upstream pushes a new tag.
 pkgname=ccp_tree
-pkgver=1.2.0
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="ccp: 📄 Snapshot, 📋 blueprint, 🏗️ scaffold. Instantly capture project structure & files to Markdown/.tree, then regenerate anywhere."
 arch=('x86_64' 'aarch64')
