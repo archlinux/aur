@@ -1,7 +1,7 @@
 # Maintainer: Dylan Delgado <dylan1496@live.com>
 # Contributor: ml <ml@visu.li>
 pkgname=spruce
-pkgver=1.35.16
+pkgver=1.35.30
 pkgrel=1
 pkgdesc='General purpose YAML/JSON merging tool'
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('Apache')
 depends=('glibc')
 makedepends=('go')
 source=("$url/archive/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('e09ca729fd8a328cd25a62ceefafd84114df2c8945cd7bfb25c122e818ac98d1')
+sha256sums=('14a71041a797d7d62a50aa606a655b5bc25ad537923e724b35b12e6b09ee2753')
 
 build() {
   cd "$pkgname-$pkgver"
