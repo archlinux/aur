@@ -6,7 +6,7 @@ pkgver=27.0w
 pkgrel=3
 
 url=https://github.com/AdaCore/gnatdoc
-arch=(i686 x86_64)
+arch=(x86_64)
 license=(GPL-3.0-or-later 'GPL-3.0-or-later WITH GCC-exception-3.1' 'Apache-2.0 WITH LLVM-exception')
 
 depends=(gnatcoll-core markdown libadalang)

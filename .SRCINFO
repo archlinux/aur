@@ -3,7 +3,6 @@ pkgbase = gnatdoc
 	pkgver = 27.0w
 	pkgrel = 3
 	url = https://github.com/AdaCore/gnatdoc
-	arch = i686
 	arch = x86_64
 	license = GPL-3.0-or-later
 	license = GPL-3.0-or-later WITH GCC-exception-3.1
