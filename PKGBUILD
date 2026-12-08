@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=apexo-code-bin
-pkgver=1.3.0
+pkgver=1.3.1
 pkgrel=1
 pkgdesc="General-purpose terminal coding agent"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/cluster
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/apexo-linux-x64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/apexo-linux-arm64.tar.gz")
 sha256sums=('625f0f619133f89bbbb2abe37369613dfa1885eba1e50d02170deb62bb42cb6b')
-sha256sums_x86_64=('23828fa4e7a468fcd6004b731dd54451d2a20593267c43daef849077ecd57fdc')
-sha256sums_aarch64=('41100a0e6f9655cd29652d3b1bd5845f46a22c875bcab42dc9803ab4f66c6c47')
+sha256sums_x86_64=('de8690d045a029d981f1329328681b6b25fea652606d1faff45302535b409ca3')
+sha256sums_aarch64=('20e1677e92e9c3c62b8db6e29b49d2bd9cb674132394c5f4c1a8524d3774ffa9')
 
 package() {
   install -Dm755 "./apexo" "${pkgdir}/usr/bin/apexo"
