@@ -1,6 +1,6 @@
 pkgbase = livefetch-git
 	pkgdesc = Fastfetch-style system info with animated logos (kitty, iTerm2, sixel)
-	pkgver = 0.2.0.r0.g40c264a
+	pkgver = 0.2.1.r0.g2b554fe
 	pkgrel = 1
 	url = https://github.com/prietus/livefetch
 	arch = x86_64

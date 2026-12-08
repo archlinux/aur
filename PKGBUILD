@@ -1,7 +1,7 @@
 # Maintainer: Carlos Prieto <prietus@live.com>
 
 pkgname=livefetch-git
-pkgver=0.2.0.r0.g40c264a
+pkgver=0.2.1.r0.g2b554fe
 pkgrel=1
 pkgdesc="Fastfetch-style system info with animated logos (kitty, iTerm2, sixel)"
 arch=('x86_64' 'aarch64')
@@ -53,6 +53,13 @@ check() {
 package() {
     cd "${pkgname%-git}"
     install -Dm755 "target/release/${pkgname%-git}" "${pkgdir}/usr/bin/${pkgname%-git}"
+
+    local bin="target/release/${pkgname%-git}"
+    "$bin" --man | install -Dm644 /dev/stdin "${pkgdir}/usr/share/man/man1/${pkgname%-git}.1"
+    "$bin" --completions bash | install -Dm644 /dev/stdin "${pkgdir}/usr/share/bash-completion/completions/${pkgname%-git}"
+    "$bin" --completions zsh | install -Dm644 /dev/stdin "${pkgdir}/usr/share/zsh/site-functions/_${pkgname%-git}"
+    "$bin" --completions fish | install -Dm644 /dev/stdin "${pkgdir}/usr/share/fish/vendor_completions.d/${pkgname%-git}.fish"
+
     install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname%-git}/README.md"
     install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname%-git}/LICENSE"
     install -Dm644 THIRD-PARTY-LICENSES "${pkgdir}/usr/share/licenses/${pkgname%-git}/THIRD-PARTY-LICENSES"
