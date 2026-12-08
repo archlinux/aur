@@ -3,7 +3,7 @@
 # Debian 13 and verified on Arch Linux by the release workflow).
 pkgname=bitter-browser-bin
 _pkgname=bitter-browser
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc='Focused, native web browser for the Linux desktop (prebuilt binary)'
 arch=('x86_64')
@@ -11,6 +11,8 @@ url='https://browser.bebitterbebetter.com.br/'
 license=('MPL-2.0')
 depends=('dconf' 'glib2' 'glibc' 'gtk4' 'hicolor-icon-theme' 'libadwaita' 'libgcc' 'libsoup3' 'pango' 'webkitgtk-6.0')
 optdepends=('gst-plugins-good: VP9, WebM and Opus video, as used by YouTube'
+            'xorg-server-xvfb: headless mode for automation (bitter-cli agent start --headless)'
+            'libxtst: real pointer and key input in headless mode'
             'gst-plugins-bad: Media Source Extensions demuxers and AV1 decoding'
             'gst-libav: H.264 and AAC video'
             'gst-plugin-va: hardware video decoding on Intel and AMD graphics'
@@ -22,7 +24,7 @@ provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname" 'bitter-browser-git')
 options=('!strip' '!debug')
 source_x86_64=("https://github.com/bernardopg/bitter-browser/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.xz")
-sha256sums_x86_64=('9cdaf7e39ce53af914cf62450102633ccbe1faf61b4c2952020f3153b38c7bc6')
+sha256sums_x86_64=('499ce9933b768f7d16c107673306f14b327b1400eb10ce9b0c031bff5c02f1a2')
 
 package() {
     cd "$_pkgname-$pkgver-linux-$CARCH"
