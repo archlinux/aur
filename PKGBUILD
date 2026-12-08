@@ -2,7 +2,7 @@
 # Written by upgr's release workflow (.forgejo/scripts/aur.py) for each release.
 
 pkgname="upgr-bin"
-pkgver="0.1.0"
+pkgver="0.2.0"
 pkgrel="1"
 pkgdesc="One frontend for every package manager: upgrade, search, install and remove from a CLI or a GUI"
 arch=("x86_64" "aarch64")
@@ -32,13 +32,13 @@ source_x86_64=(
   "upgr-$pkgver-x86_64.tar.xz::$url/releases/download/v$pkgver/upgr-x86_64-unknown-linux-gnu.tar.xz"
 )
 sha256sums_x86_64=(
-  "8fd24a436b4387b5161f14238268ae2facee17aede7a9cfe63a9d17f17fa7441"
+  "0ab84781627157def9c61f91ce1ad683aeeb5ba0914168e0ef882cab1410562d"
 )
 source_aarch64=(
   "upgr-$pkgver-aarch64.tar.xz::$url/releases/download/v$pkgver/upgr-aarch64-unknown-linux-gnu.tar.xz"
 )
 sha256sums_aarch64=(
-  "1a1ad41adad6b8e766e086670b7188c2e3dac26c243c4cc3ce4192b7e4e25b32"
+  "e1dac2fb476f56d43771776feaa4535bb8c409c95d330b4127f3ab36c0183a85"
 )
 
 package() {
