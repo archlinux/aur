@@ -1,0 +1,20 @@
+pkgbase = tofu-extension
+	pkgdesc = Tofu Extension — Japanese dictionary, translation, TTS, and Anki for Vicinae and Raycast
+	pkgver = 0.3.1
+	pkgrel = 1
+	url = https://github.com/kurojs/tofu-extension
+	install = tofu.install
+	arch = any
+	license = MIT
+	makedepends = git
+	makedepends = npm
+	depends = vicinae-bin
+	depends = nodejs
+	depends = npm
+	provides = vicinae-takoba
+	conflicts = vicinae-takoba
+	replaces = vicinae-takoba
+	source = tofu-extension-0.3.1.tar.gz::https://github.com/kurojs/tofu-extension/archive/v0.3.1.tar.gz
+	sha256sums = SKIP
+
+pkgname = tofu-extension

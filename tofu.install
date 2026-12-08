@@ -1,0 +1,40 @@
+_src="/usr/share/tofu-extension"
+
+_install_for_user() {
+  local home="$1"
+  local user="$2"
+  local dst="$home/.local/share/vicinae/extensions/tofu"
+  local old="$home/.local/share/vicinae/extensions/takoba"
+  [ -d "$home" ] || return 0
+  # Remove the pre-0.3.0 directory so the extension is not loaded twice.
+  rm -rf "$old"
+  mkdir -p "$dst/assets"
+  cp "$_src/tofu.js" "$dst/"
+  cp "$_src/package.json" "$dst/"
+  cp "$_src/assets/icon.png" "$dst/assets/"
+  chown -R "$user:$user" "$dst"
+}
+
+_remove_for_user() {
+  local home="$1"
+  local dst="$home/.local/share/vicinae/extensions/tofu"
+  [ -d "$dst" ] && rm -rf "$dst"
+}
+
+post_install() {
+  for home in /home/*; do
+    [ -d "$home" ] || continue
+    _install_for_user "$home" "$(basename "$home")"
+  done
+}
+
+post_upgrade() {
+  post_install
+}
+
+post_remove() {
+  for home in /home/*; do
+    [ -d "$home" ] || continue
+    _remove_for_user "$home"
+  done
+}
