@@ -2,7 +2,7 @@
 
 pkgname=elpaudio-mini-git
 pkgdesc="Simple audio player, written on GameBreaker (git version)"
-pkgver=0.0.11.r2.g95e5763
+pkgver=0.0.12.1.r0.g518dc46
 pkgrel=1
 arch=(x86_64)
 url="https://codeberg.org/elpAudio/elpAudioMini"
