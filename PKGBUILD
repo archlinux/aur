@@ -3,7 +3,7 @@
 # shellcheck shell=bash disable=SC2034,SC2154
 pkgname=ensu-bin
 _pkgname=ensu
-pkgver=0.1.22
+pkgver=0.1.23
 pkgrel=1
 pkgdesc="Ente's local LLM app - private, offline AI chat (Tauri)"
 arch=('x86_64')
@@ -18,7 +18,7 @@ depends=(
   'gtk3'
 )
 source=("${_pkgname}_${pkgver}_amd64.deb::${_url}/releases/download/${_pkgname}-v${pkgver}/Ensu_${pkgver}_amd64.deb")
-sha256sums=('0cf9e2a962d5b5ffb851b352bba33d4a1cd4c339e11063b0cd2f8076637a2e5d')
+sha256sums=('4ff88d578bd9b1f95918e2c5004f6dcb0995a1e69e1a352a8b9cafeda33d30a7')
 
 package() {
   bsdtar -xf data.tar.gz -C "${pkgdir}/"
