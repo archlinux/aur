@@ -2,7 +2,7 @@
 
 pkgname=gnatcoverage-bin
 pkgver=26.2
-pkgrel=2
+pkgrel=3
 pkgdesc='Source and object coverage analysis tool.'
 
 arch=(x86_64)
@@ -11,7 +11,8 @@ license=(GPL-3.0-only)
 
 provides=(gnatcoverage)
 conflicts=(gnatcoverage)
-optdepends=('llvm: to produce LLVM coverage data for gnatcov')
+optdepends=('llvm: to produce LLVM coverage data for gnatcov'
+            'python: to run the XML report example scripts')
 
 source=(https://github.com/alire-project/GNAT-FSF-builds/releases/download/gnatcov-$pkgver-1/gnatcov-x86_64-linux-$pkgver-1.tar.gz
         COPYING3)
