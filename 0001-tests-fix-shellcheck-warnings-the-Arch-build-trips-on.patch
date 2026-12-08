@@ -1,0 +1,100 @@
+From d4fe638f62edef19b9dd884fe6ed53d27301d56c Mon Sep 17 00:00:00 2001
+Message-ID: <d4fe638f62edef19b9dd884fe6ed53d27301d56c.1796713319.git.maciek.borzecki@gmail.com>
+From: Maciek Borzecki <maciek.borzecki@gmail.com>
+Date: Tue, 8 Dec 2026 07:59:33 +0100
+Subject: [PATCH] tests: fix shellcheck warnings the Arch build trips on
+
+Signed-off-by: Maciek Borzecki <maciek.borzecki@gmail.com>
+---
+ tests/check-dl-pkgproxy.sh          | 4 ++++
+ tests/check-pkgproxy-guest-shell.sh | 1 +
+ tests/check-query.sh                | 4 ++--
+ tests/smoke-pkgproxy.sh             | 2 +-
+ 4 files changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/tests/check-dl-pkgproxy.sh b/tests/check-dl-pkgproxy.sh
+index 28bb15e..3972723 100755
+--- a/tests/check-dl-pkgproxy.sh
++++ b/tests/check-dl-pkgproxy.sh
+@@ -246,6 +246,7 @@ count() {
+ 
+ # An unreachable pkgproxy is tried once, for the checksum list, and the
+ # image after it skips pkgproxy, saying why.
++# shellcheck disable=SC2115
+ rm -rf "$work/run"
+ unreachable="http://127.0.0.1:$closed"
+ skipping="Skipping pkgproxy at $unreachable, unreachable recently"
+@@ -287,6 +288,7 @@ GARDEN_DL_PKGPROXY="$unreachable" check "unreachable pkgproxy, remembered 290 se
+ [ "$(count 'Skipping pkgproxy')" = 1 ] || fail "unreachable pkgproxy, remembered 290 seconds ago: not skipped"
+ 
+ # An HTTP error from pkgproxy says it is there: it is not skipped after it.
++# shellcheck disable=SC2115
+ rm -rf "$work/run"
+ echo fail >"$work/mode"
+ echo fail >"$work/volatile-mode"
+@@ -299,6 +301,7 @@ echo ok >"$work/volatile-mode"
+ echo "ok: pkgproxy answers with errors: not remembered"
+ 
+ # Where nothing can be written, nothing is remembered: it is tried each time.
++# shellcheck disable=SC2115
+ rm -rf "$work/run"
+ touch "$work/run"
+ for n in 1 2; do
+@@ -310,6 +313,7 @@ rm -f "$work/run"
+ 
+ # Downloads at once, of different files, each find the pkgproxy unreachable
+ # or skip it, and all of them succeed.
++# shellcheck disable=SC2115
+ rm -rf "$work/run" "$work/dl"
+ pids=''
+ for n in 1 2 3 4; do
+diff --git a/tests/check-pkgproxy-guest-shell.sh b/tests/check-pkgproxy-guest-shell.sh
+index c6dfc9b..8147c3a 100755
+--- a/tests/check-pkgproxy-guest-shell.sh
++++ b/tests/check-pkgproxy-guest-shell.sh
+@@ -107,6 +107,7 @@ for shell in $shells; do
+ 			case_name="$shell, ${tools// /+}, pkgproxy $state"
+ 			# A guest's PATH: the shell as sh, grep, touch, and the tools.
+ 			bin="$tmp/bin"
++			# shellcheck disable=SC2115
+ 			rm -rf "$bin" "$tmp/run" "$tmp/hosts" "$tmp/fetches"
+ 			mkdir -p "$bin" "$tmp/run"
+ 			touch "$tmp/fetches"
+diff --git a/tests/check-query.sh b/tests/check-query.sh
+index fadb65b..43b35e7 100755
+--- a/tests/check-query.sh
++++ b/tests/check-query.sh
+@@ -40,7 +40,7 @@ if [ -z "$mem_mb" ]; then
+ 	echo "FAIL: $run_file: vm.memory_mb not found"
+ 	exit 1
+ fi
+-if ! echo "$mem_mb" | grep -qE '^[0-9]+$'; then
++if ! grep -qE '^[0-9]+$' <<<"$mem_mb"; then
+ 	echo "FAIL: $run_file: vm.memory_mb is not numeric: $mem_mb"
+ 	exit 1
+ fi
+@@ -70,7 +70,7 @@ if [ "$is_ubuntu_core" -eq 1 ]; then
+ 		exit 1
+ 	fi
+ 	# Ensure there is no second user
+-	if echo "$query_output" | grep -q '^system\.users\.1\.'; then
++	if grep -q '^system\.users\.1\.' <<<"$query_output"; then
+ 		echo "FAIL: $run_file: ubuntu-core should not have system.users.1.*"
+ 		exit 1
+ 	fi
+diff --git a/tests/smoke-pkgproxy.sh b/tests/smoke-pkgproxy.sh
+index 0c93226..5b757f1 100755
+--- a/tests/smoke-pkgproxy.sh
++++ b/tests/smoke-pkgproxy.sh
+@@ -299,7 +299,7 @@ if [ -z "$want_ip" ]; then
+ 		fail "the guest is set up for a pkgproxy"
+ else
+ 	url="http://pkgproxy:$want_port"
+-	echo "$hosts" | grep -q "^${want_ip//./\\.}[[:space:]]*pkgproxy" ||
++	grep -q "^${want_ip//./\\.}[[:space:]]*pkgproxy" <<<"$hosts" ||
+ 		fail "pkgproxy resolves to \"$hosts\" in the guest, want $want_ip"
+ 	guest "grep -qF 'GOPROXY=\"$url/go,direct\"' /etc/environment" ||
+ 		fail "/etc/environment has no GOPROXY=$url/go"
+-- 
+2.56.1
+

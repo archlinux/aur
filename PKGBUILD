@@ -1,6 +1,6 @@
 # Maintainer: Maciej Borzecki <maciek.borzecki@gmail.com
 pkgname=image-garden
-pkgver=0.6.3
+pkgver=0.8.1
 pkgrel=1
 pkgdesc="Tool for creating test virtual machines"
 arch=(any)
@@ -18,9 +18,11 @@ options=()
 install=
 source=(
 	"$pkgname-$pkgver.tar.bz2::https://gitlab.com/zygoon/${pkgname}/-/archive/v${pkgver}/image-garden-v${pkgver}.tar.bz2"
+	"0001-tests-fix-shellcheck-warnings-the-Arch-build-trips-on.patch"
+	"0002-tests-exercise-only-curl-in-the-pkgproxy-guest-shell-check.patch"
 )
 noextract=()
-sha256sums=('416b7090223a5c8c1429ae165778860581a5fc203237af175099ff649127ac7c')
+sha256sums=('8c7bfb1958c87aac40ac0bc29ea1d895b1504e107714a154f3e5170398174c91' 'e449d5dd1f46c32910a2abeb631abaed7f8d36142854cb9eaa583589592145f2' '132507302c5cc53c8ea8ce02344b2687ed24d9567b285bb60ca32bf126be9afe')
 
 prepare() {
 	cd "$pkgname-v$pkgver"

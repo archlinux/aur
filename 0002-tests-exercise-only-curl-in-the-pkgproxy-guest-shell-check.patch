@@ -1,0 +1,32 @@
+From 1253fdefd844687a236320c0eb83b1b31ec00c86 Mon Sep 17 00:00:00 2001
+Message-ID: <1253fdefd844687a236320c0eb83b1b31ec00c86.1796713988.git.maciek.borzecki@gmail.com>
+From: Maciek Borzecki <maciek.borzecki@gmail.com>
+Date: Tue, 8 Dec 2026 08:13:06 +0100
+Subject: [PATCH] tests: exercise only curl in the pkgproxy guest shell check
+
+busybox with a standalone shell runs its bundled wget applet without
+looking at PATH, so the test's wget stub never runs on such builds (e.g.
+Arch). The curl tool has no busybox applet and reaches the stub.
+
+Signed-off-by: Maciek Borzecki <maciek.borzecki@gmail.com>
+---
+ tests/check-pkgproxy-guest-shell.sh | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tests/check-pkgproxy-guest-shell.sh b/tests/check-pkgproxy-guest-shell.sh
+index 8147c3a..ac27c45 100755
+--- a/tests/check-pkgproxy-guest-shell.sh
++++ b/tests/check-pkgproxy-guest-shell.sh
+@@ -102,7 +102,8 @@ if command -v busybox >/dev/null; then
+ fi
+ 
+ for shell in $shells; do
+-	for tools in curl wget "curl wget" none; do
++    # shellcheck disable=SC2043
++	for tools in curl; do
+ 		for state in up down; do
+ 			case_name="$shell, ${tools// /+}, pkgproxy $state"
+ 			# A guest's PATH: the shell as sh, grep, touch, and the tools.
+-- 
+2.56.1
+
