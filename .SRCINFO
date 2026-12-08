@@ -1,0 +1,17 @@
+pkgbase = artifactory_exporter-bin
+	pkgdesc = Prometheus exporter for JFrog Artifactory
+	pkgver = 1.16.1
+	pkgrel = 1
+	url = https://github.com/peimanja/artifactory_exporter
+	arch = x86_64
+	license = Apache-2.0
+	depends = glibc
+	provides = artifactory_exporter
+	conflicts = artifactory_exporter
+	options = !debug
+	source = artifactory_exporter-bin-1.16.1-LICENSE::https://raw.githubusercontent.com/peimanja/artifactory_exporter/v1.16.1/LICENSE
+	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+	source_x86_64 = artifactory_exporter-bin-1.16.1-x86_64.tar.gz::https://github.com/peimanja/artifactory_exporter/releases/download/v1.16.1/artifactory_exporter-v1.16.1-linux-amd64.tar.gz
+	sha256sums_x86_64 = bfbf44139429a25bcec58f922043be5562f4056b94e79c5569b0f166a250487e
+
+pkgname = artifactory_exporter-bin
