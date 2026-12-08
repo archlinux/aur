@@ -1,6 +1,6 @@
 pkgbase = obs-rust
 	pkgdesc = Free, open source software for live streaming and recording
-	pkgver = 1.0.1beta.20261205
+	pkgver = 1.0.1beta.20261207
 	pkgrel = 1
 	url = https://github.com/obs-rust
 	arch = x86_64
@@ -37,11 +37,11 @@ pkgbase = obs-rust
 	depends = qrcodegencpp-cmake
 	depends = python
 	depends = luajit
-	source = obs-rust::git+https://github.com/obs-rust/obs-studio.git#tag=obs-studio-rust-v1.0.1-beta.20261205
+	source = obs-rust::git+https://github.com/obs-rust/obs-studio.git#tag=obs-studio-rust-v1.0.1-beta.20261207
 	source = obs-rust-libdshowcapture::git+https://github.com/obs-rust/libdshowcapture.git
 	source = obs-rust-obs-browser::git+https://github.com/obs-rust/obs-browser.git
 	source = obs-rust-obs-websocket::git+https://github.com/obs-rust/obs-websocket.git
-	sha256sums = 889e9c900a23cd64a3c45ae30ae7eef8f92524cbef2f72b917dbca2980017f63
+	sha256sums = 79639162ea03fcb910f37f8e2572dd0d8172f592b366b6400dbf0c58e71d6c75
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
