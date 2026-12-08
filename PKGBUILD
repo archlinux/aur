@@ -1,7 +1,7 @@
 # Maintainer: Juliette Cordor
 pkgname=kiri
-pkgver=0.3.0
-pkgrel=3
+pkgver=0.3.2
+pkgrel=1
 pkgdesc='A small, fast container runtime for macOS, Windows and Linux with free Ngrok alternative'
 arch=('x86_64' 'aarch64')
 url='https://runkiri.com/'
@@ -10,7 +10,6 @@ makedepends=(
 	'cargo'
 )
 depends=(
-	# provides the kiri cli, engine and daemon
 	"kiri-lite=$pkgver"
 	'libwebkit2gtk-4.1.so=0-64'
 	'libgtk-3.so=0-64'
@@ -20,10 +19,10 @@ depends=(
 	'libgobject-2.0.so=0-64'
 	'libglib-2.0.so=0-64'
 	'libgcc_s.so=1-64'
+	'docker'
 )
 options=(!lto)
 optdepends=(
-	'docker: use the docker cli with kiri'
 	'docker-compose: use docker compose with kiri'
 	'docker-buildx: use docker buildx with kiri'
 )
@@ -31,7 +30,7 @@ optdepends=(
 source=(
 	"$pkgname-$pkgver.tar.gz::https://github.com/libracoder/kiri/archive/refs/tags/v$pkgver.tar.gz"
 )
-sha512sums=('491f58a965a185eb0c123c18f426e66ab824edb206b4b95928c7f7e4498020a080bff00f2da5559af24352eabfb74f3c47807cad66a3c0f8fa9a1ceccf9fd813')
+sha512sums=('60f01657a8804e61f3d9a617e6f18db97ad3426eab0caba47d6fb0fe3d09e6cf2466fb05376edafa0c2c7901bb3b4872c48d7f33740c8fc9d3892836181cd107')
 
 prepare() {
   cd "$srcdir/$pkgname-$pkgver"
