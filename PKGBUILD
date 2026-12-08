@@ -1,11 +1,11 @@
 # Maintainer: sumerjakhar78 (AUR), sumerchoudhary78 (GitHub)
 pkgname=hyprlume
-pkgver=2.0.1
+pkgver=2.5.0
 pkgrel=1
 pkgdesc='Pure-Rust Wayland desktop environment built with GPUI and hyprlume-comp (niri fork)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/sumerchoudhary78/hyprlume'
-license=('MIT' 'Apache-2.0' 'GPL-3.0-or-later' 'OFL-1.1')
+license=('MIT' 'Apache-2.0' 'GPL-3.0-or-later' 'OFL-1.1' 'ISC')
 depends=(
   'glibc'
   'gcc-libs'
@@ -101,5 +101,6 @@ package() {
   install -Dm644 "$srcdir/hyprlume-comp/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-GPL-3.0"
   install -Dm644 NOTICE "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
   install -Dm644 assets/fonts/instrument-serif/OFL.txt "$pkgdir/usr/share/licenses/$pkgname/InstrumentSerif-OFL.txt"
+  install -Dm644 assets/fonts/lucide/LICENSE "$pkgdir/usr/share/licenses/$pkgname/Lucide-ISC.txt"
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 }

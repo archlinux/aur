@@ -1,6 +1,6 @@
 pkgbase = hyprlume
 	pkgdesc = Pure-Rust Wayland desktop environment built with GPUI and hyprlume-comp (niri fork)
-	pkgver = 2.0.1
+	pkgver = 2.5.0
 	pkgrel = 1
 	url = https://github.com/sumerchoudhary78/hyprlume
 	arch = x86_64
@@ -9,6 +9,7 @@ pkgbase = hyprlume
 	license = Apache-2.0
 	license = GPL-3.0-or-later
 	license = OFL-1.1
+	license = ISC
 	makedepends = cargo
 	makedepends = git
 	makedepends = pkgconf
@@ -51,8 +52,8 @@ pkgbase = hyprlume
 	optdepends = upower: system battery status
 	optdepends = power-profiles-daemon: power profile selection
 	options = !lto
-	source = git+https://github.com/sumerchoudhary78/hyprlume.git#tag=v2.0.1
-	source = git+https://github.com/sumerchoudhary78/hyprlume-comp.git#tag=v2.0.1
+	source = git+https://github.com/sumerchoudhary78/hyprlume.git#tag=v2.5.0
+	source = git+https://github.com/sumerchoudhary78/hyprlume-comp.git#tag=v2.5.0
 	sha256sums = SKIP
 	sha256sums = SKIP
 
