@@ -3,7 +3,7 @@
 
 pkgname=syncthing-bin
 _realname=syncthing
-pkgver=2.1.7
+pkgver=2.2.0
 pkgrel=1
 pkgdesc="Open Source Continuous Replication / Cluster Synchronization Thing: binary."
 url="https://syncthing.net/"
@@ -17,11 +17,11 @@ source_x86_64=("https://github.com/syncthing/${_realname}/releases/download/v${p
 source_aarch64=("https://github.com/syncthing/${_realname}/releases/download/v${pkgver}/${_realname}-linux-arm64-v${pkgver}.tar.gz")
 source_armv7h=("https://github.com/syncthing/${_realname}/releases/download/v${pkgver}/${_realname}-linux-arm-v${pkgver}.tar.gz")
 source_i686=("https://github.com/syncthing/${_realname}/releases/download/v${pkgver}/${_realname}-linux-386-v${pkgver}.tar.gz")
-sha256sums=('e9794cab0adf5b0a59d9b631e994dce055c57cb805228555bdfa68118be4bd0a')
-sha256sums_x86_64=('2edc416e7ed136b7c858ed5f3f02a3b8316589605e54c380228ceea7acbf0142')
-sha256sums_aarch64=('48e456690cd2b97e7d26b02b5ac35f62a3b36172267b144cfeaf02c993ab955c')
-sha256sums_armv7h=('d8b59029e25992bc0d280fccc5626e5dca743b285fca1a36db1148fcf871b639')
-sha256sums_i686=('3cbee24e509011d19859a2147f641b6cfff6e63e23ad3c30a410ea79f9322bac')
+sha256sums=('53366a604eb942cb2a5b327912a6b94d70f9e47503503fbc5b045de2b6d307cb')
+sha256sums_x86_64=('7482a95771c7ac7adf1b59dd1c471ca11ab54387c35557a209d09a7b363dcda4')
+sha256sums_aarch64=('b318c3e4952685cc339587a5039a704e5f6c74fe39dd734b5623306f83ae4a36')
+sha256sums_armv7h=('0a847131e3e4f7667c4b4850c92efd89956252173e6b10a8c214cd1fbf5a02aa')
+sha256sums_i686=('730db9d91715ffe7248b71f37edf2c7db500e20ca04c272e5a7359a44d1ef8ee')
 
 package() {
 case "$CARCH" in
