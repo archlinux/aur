@@ -1,0 +1,17 @@
+pkgbase = pyrra-bin
+	pkgdesc = Manage Prometheus-based service level objectives (SLOs)
+	pkgver = 0.10.2
+	pkgrel = 1
+	url = https://github.com/prometheus-community/pyrra
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	provides = pyrra
+	conflicts = pyrra
+	options = !debug
+	source_x86_64 = pyrra-bin-0.10.2-x86_64.tar.gz::https://github.com/prometheus-community/pyrra/releases/download/v0.10.2/pyrra_0.10.2_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = e86b8cc1c44057cf2f72915b8c0e9c1e6d5c3573d23f9abce51b0921d3252d2f
+	source_aarch64 = pyrra-bin-0.10.2-aarch64.tar.gz::https://github.com/prometheus-community/pyrra/releases/download/v0.10.2/pyrra_0.10.2_Linux_arm64.tar.gz
+	sha256sums_aarch64 = a05955e111b1306b8789d94f7b685445d5680f51991216bac5c2dc9f24af1fb1
+
+pkgname = pyrra-bin
