@@ -1,6 +1,6 @@
 pkgbase = express
 	pkgdesc = Official Express App for Linux
-	pkgver = 3.78.62
+	pkgver = 3.79.80
 	pkgrel = 1
 	url = https://express.ms/download/deb
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = express
 	depends = libsecret
 	optdepends = libappindicator-gtk3
 	options = !strip
-	source = https://updates.express.ms/desktop/eXpress_3.78.62_amd64.deb
-	sha256sums = c5dab4f3006b18ca7aa1f16594c0269df2a95c8d4e7d43c4b5716adc1efe2687
+	source = https://updates.express.ms/desktop/eXpress_3.79.80_amd64.deb
+	sha256sums = a5c42567b17a7fc8ad83ee53ad8c78cca86313a7dbc5e4d35895c7b980163579
 
 pkgname = express
