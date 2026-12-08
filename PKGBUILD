@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=minke-bin
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=1
 pkgdesc="Minke desktop agent powered by DeepSeek Harness"
 arch=('x86_64')
@@ -53,7 +53,7 @@ options=('!debug' '!strip')
 _deb="Minke-linux-x64-${pkgver}.deb"
 source=("${_deb}::https://github.com/lencx/Minke/releases/download/v${pkgver}/Minke-linux-x64.deb")
 noextract=("${_deb}")
-sha256sums=('92f4ff2ed3a3724a098cfb7ce0bdb548f9cbd34dbdd78bd81362dd16e8aa0da1')
+sha256sums=('f26289c134fc373a8e2fb219aa0f95c32104e5e7b25614ea81678dc06067001b')
 
 package() {
   local data_archive
