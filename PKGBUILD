@@ -1,7 +1,7 @@
 # Maintainer: Sebastian Korotkiewicz <skorotkiewicz@gmail.com>
 pkgname=photocraft-bin
 _pkgname=${pkgname%-bin}
-pkgver=0.24.2
+pkgver=0.24.3
 pkgrel=1
 pkgdesc='Layer-based image and photo editor (prebuilt binaries)'
 arch=('x86_64' 'aarch64')
@@ -33,8 +33,8 @@ sha256sums=('1c7f55355e7d821f9ae1071639d6d58f57480d65128715d409f0da79acff6d64'
             '262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a'
             'a76abf002c49097d146e86740a3105a5d00450b1592e820a1109a8c5680cd697'
             'b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57')
-sha256sums_x86_64=('ec4dd0d51abbe89921ceea5af77e6d14f1799ecbac081df30d0eb43670a1276b')
-sha256sums_aarch64=('ef0db69c752ad2485f39acfae181a8ebc7315742867764e4cc54bac34ff11b77')
+sha256sums_x86_64=('b8344bd7c7b98fdb3ce358ae973b39abd31da7e94408946a622e729c3b2a6e57')
+sha256sums_aarch64=('1510d6d115514f8c43a935276d04558e9ac109c42b03a80f32824996331b93ea')
 
 package() {
   cd "$srcdir/$_pkgname-$pkgver-linux-$CARCH"
