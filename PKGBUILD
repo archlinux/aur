@@ -1,6 +1,6 @@
 # Maintainer: Jon Kinney <jon@headway.io>
 pkgname=hyprcorrect
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Keyboard-driven desktop spelling and typo corrector (Hyprland-first)"
 arch=('x86_64' 'aarch64')
@@ -10,24 +10,28 @@ license=('MIT' 'Apache-2.0')
 # so AUR helpers don't prompt for it on install.
 options=(!debug)
 depends=(
+    'at-spi2-core'    # desktop text/caret access
+    'gsettings-desktop-schemas' # persistent toolkit accessibility setup
+    'python'         # explicit setup entry point and TUI bridge
+    'dbus'            # synchronous Secret Service client
     'fontconfig'
     'freetype2'
     'hyprland'         # daemon registers its chord via `hyprctl bind`
     'libglvnd'         # OpenGL surface for the egui prefs window
     'libsecret'        # keyring backend the LLM API key lives in
-    'libxkbcommon'     # capture-side keysym translation
+    'libxkbcommon'     # explicit shortcut recording
     'wayland'
-    'wtype'            # synthetic input (the only emit path)
 )
 makedepends=(
     'cargo'
     'pkgconf'
 )
 optdepends=(
-    'wl-clipboard: enables the clipboard / selection fallback when the keystroke buffer is empty'
+    'gnome-keyring: persistent LLM credential storage (or another Secret Service provider)'
+    'polkit: authenticate explicit Docker actions when the system socket is restricted'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/jondkinney/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('2dfe0f60b1b92e184c2c2b7a4556d99edca3eed5e149a87c75ae0a05a22627b4')
+sha256sums=('b3da65f9dcfe0188d17983b587095ce51c0793c22150b6b57296d3247adf7551')
 
 prepare() {
     cd "$pkgname-$pkgver"
