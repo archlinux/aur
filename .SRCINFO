@@ -3,7 +3,6 @@ pkgbase = gpr
 	pkgver = 27.0w
 	pkgrel = 3
 	url = https://github.com/AdaCore/gpr
-	arch = i686
 	arch = x86_64
 	license = GPL-3.0-or-later
 	license = Apache-2.0 WITH LLVM-exception

@@ -9,7 +9,7 @@ pkgrel=3
 _srcname=gpr2-27.0w-20260324-164D3-src
 
 url='https://github.com/AdaCore/gpr'
-arch=(i686 x86_64)
+arch=(x86_64)
 options=(!lto)     # makepkg would strip the LTO objects out of the installed static libraries.
 license=(GPL-3.0-or-later 'Apache-2.0 WITH LLVM-exception')
 
