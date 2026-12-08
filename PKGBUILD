@@ -21,15 +21,15 @@ prepare() {
   cd "$pkgname"
 
   export RUSTUP_TOOLCHAIN=stable
-	cargo fetch --locked --target host-tuple
+  cargo fetch --locked --target host-tuple
 }
 
 build() {
   cd "$pkgname"
 
   export RUSTUP_TOOLCHAIN=stable
-	export CARGO_TARGET_DIR=target
-	cargo build --frozen --release --no-default-features --features crypto-openssl
+  export CARGO_TARGET_DIR=target
+  cargo build --frozen --release --no-default-features --features crypto-openssl
 }
 
 check() {
