@@ -1,5 +1,5 @@
 pkgname=raid-util-bin
-pkgver=3.0.3
+pkgver=3.0.4
 pkgrel=1
 pkgdesc="A simple and modern GUI for managing RAID."
 arch=('x86_64')
@@ -15,8 +15,8 @@ depends=(
 
 options=('!debug' '!strip')
 
-source=("https://github.com/mijocecr/raid-util/releases/download/raid-util_v3.0.3/RAID-Util.tar.gz")
-sha256sums=('2318e85dbf96d94e008e1140883fdfb08b47836ee071ddc33d7d06c5f244aafa')
+source=("https://github.com/mijocecr/raid-util/releases/download/raid-util_v3.0.4/RAID-Util.tar.gz")
+sha256sums=('7736464f6fcf02546f22779652697a4aef23439487bce3aa6ddeebb695531ca3')
 
 package() {
   install -d "$pkgdir/usr/lib/raid-util"
