@@ -1,0 +1,16 @@
+pkgbase = git-hound-bin
+	pkgdesc = GitHub reconnaissance tool that finds leaked secrets in code
+	pkgver = 3.2
+	pkgrel = 1
+	url = https://github.com/tillson/git-hound
+	arch = x86_64
+	license = MIT
+	provides = git-hound
+	conflicts = git-hound
+	options = !debug
+	source = git-hound-bin-3.2-LICENSE::https://raw.githubusercontent.com/tillson/git-hound/v3.2/LICENSE
+	sha256sums = 263a3f9f64a341465462abc9ad537c795b1f43a3d464b34884dfff7027894125
+	source_x86_64 = git-hound-bin-3.2-x86_64.zip::https://github.com/tillson/git-hound/releases/download/v3.2/git-hound_linux_amd64.zip
+	sha256sums_x86_64 = 8d4ed7284d072af6b54953cbd840752a288d6b115f7be25a03776a62d0345281
+
+pkgname = git-hound-bin
