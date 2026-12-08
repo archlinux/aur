@@ -1,5 +1,5 @@
 pkgname=augenblick
-pkgver=0.6.3
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Fullscreen eye-blink overlay for X11 and Wayland"
 arch=('x86_64' 'aarch64')
@@ -9,7 +9,7 @@ depends=('glibc')
 makedepends=('rust')
 
 source=("$pkgname-$pkgver.tar.gz::https://codeload.github.com/x71c9/$pkgname/tar.gz/refs/tags/v$pkgver")
-sha256sums=("7e9abe9f06c4d65e7a2e506f04748163a2911757b22fe4715e7cff77276e8e7a")
+sha256sums=("493fb5791a4259ab59fe58975e0c076907116a279c400e6f30b381c01fdd6fea")
 
 prepare() {
   cd "$pkgname-$pkgver"

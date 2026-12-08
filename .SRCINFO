@@ -1,6 +1,6 @@
 pkgbase = augenblick
 	pkgdesc = Fullscreen eye-blink overlay for X11 and Wayland
-	pkgver = 0.6.3
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/x71c9/augenblick
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = augenblick
 	license = MIT
 	makedepends = rust
 	depends = glibc
-	source = augenblick-0.6.3.tar.gz::https://codeload.github.com/x71c9/augenblick/tar.gz/refs/tags/v0.6.3
-	sha256sums = 7e9abe9f06c4d65e7a2e506f04748163a2911757b22fe4715e7cff77276e8e7a
+	source = augenblick-0.7.0.tar.gz::https://codeload.github.com/x71c9/augenblick/tar.gz/refs/tags/v0.7.0
+	sha256sums = 493fb5791a4259ab59fe58975e0c076907116a279c400e6f30b381c01fdd6fea
 
 pkgname = augenblick
