@@ -1,7 +1,7 @@
 pkgbase = bazecor
 	pkgdesc = Graphical configurator for Dygma keyboards
 	pkgver = 1.13.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Dygmalab/Bazecor
 	arch = x86_64
 	license = GPL-3.0-only
@@ -12,8 +12,8 @@ pkgbase = bazecor
 	noextract = Bazecor-1.13.0-x64.AppImage
 	options = !strip
 	source = https://github.com/Dygmalab/Bazecor/releases/download/v1.13.0/Bazecor-1.13.0-x64.AppImage
-	source = 10-dygma.rules
+	source = 60-dygma.rules
 	sha256sums = 22e6abe94bfa81f421e26ff0b5826cccfee598fdd92572e6f8b8022498ece62f
-	sha256sums = aba17eabd0f8cbb5118d6d1013e40f3991e5e7c38f97e68f3053f8f5d098ff3c
+	sha256sums = fb41ab779d29b04af7957dc773c3d516c70b7a2730e56b57163959e3d6b83245
 
 pkgname = bazecor

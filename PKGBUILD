@@ -5,10 +5,12 @@ _pkgver=1.13.0
 # because upstream tag/asset naming is inconsistent. Only bump _pkgver by hand.
 _tag="v${_pkgver}"
 _appimage="Bazecor-${_pkgver}-x64.AppImage"
+# Same path Bazecor's own "Install udev rules" prompt writes to.
+_udev_rules="/etc/udev/rules.d/60-dygma.rules"
 
 pkgname="bazecor"
 pkgver=${_pkgver/-/.}
-pkgrel=1
+pkgrel=2
 pkgdesc="Graphical configurator for Dygma keyboards"
 url="https://github.com/Dygmalab/Bazecor"
 license=("GPL-3.0-only")
@@ -21,11 +23,24 @@ noextract=("${_appimage}")
 
 # https://github.com/Dygmalab/Bazecor/releases/download/v1.4.0-rc4/Bazecor-1.4.0-rc.4-x64.AppImage
 source=("${url}/releases/download/${_tag}/${_appimage}"
-  "10-dygma.rules")
+  "60-dygma.rules")
 sha256sums=('22e6abe94bfa81f421e26ff0b5826cccfee598fdd92572e6f8b8022498ece62f'
-            'aba17eabd0f8cbb5118d6d1013e40f3991e5e7c38f97e68f3053f8f5d098ff3c')
+            'fb41ab779d29b04af7957dc773c3d516c70b7a2730e56b57163959e3d6b83245')
 
 prepare() {
+  # If the user let Bazecor install its udev rules, that file exists but no package
+  # owns it, so pacman would refuse to install over it. Stop here and say why.
+  if [[ -e $_udev_rules || -L $_udev_rules ]] && ! pacman -Qqo "$_udev_rules" &>/dev/null; then
+    error "%s already exists and no package owns it." "$_udev_rules"
+    plain "Bazecor's \"Install udev rules\" prompt created it. This package now installs that"
+    plain "file itself, so pacman would refuse to install over it. Remove it, then update again:"
+    plain ""
+    plain "    sudo rm %s" "$_udev_rules"
+    plain ""
+    plain "The package installs the same rules, so nothing is lost unless you edited the file."
+    return 1
+  fi
+
   chmod +x "${_appimage}"
   "./${_appimage}" --appimage-extract
 }
@@ -62,7 +77,8 @@ package() {
   install -dm755 "${pkgdir}/usr/bin"
   ln -s "/opt/${pkgname}/${_appimage}" "${pkgdir}/usr/bin/${pkgname}"
 
-  # Udev Rules
-  # https://github.com/Dygmalab/Bazecor/blob/development/src/main/utils/udev.ts#L6C1-L6C284
-  install -Dm644 "${srcdir}/10-dygma.rules" "${pkgdir}/etc/udev/rules.d/10-dygma.rules"
+  # Udev rules. 60-dygma.rules must match `udevRulesToWrite` in
+  # https://github.com/Dygmalab/Bazecor/blob/development/src/main/utils/udev.ts
+  # exactly, comments included, or Bazecor asks to install them on every start.
+  install -Dm644 "${srcdir}/60-dygma.rules" "${pkgdir}${_udev_rules}"
 }
