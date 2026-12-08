@@ -2,14 +2,14 @@
 # Co-Maintainer: Lukas Grossar <lukasgrossar@gmail.com>
 
 pkgname=k0sctl-bin
-pkgver=0.33.1
+pkgver=0.34.0
 pkgrel=1
 pkgdesc="A bootstrapping and management tool for k0s clusters."
 arch=('x86_64')
 url="https://github.com/k0sproject/k0sctl"
 license=('Apache-2.0')
 source=("k0sctl-linux-amd64-$pkgver::https://github.com/k0sproject/k0sctl/releases/download/v${pkgver}/k0sctl-linux-amd64")
-sha256sums=('bd5cd9125c93d8d30c33f7b2f3693fed0d74140a248d433dad74f2b7015295b5')
+sha256sums=('49439684e52a601924136ae8aa4aff81330c1976de8fe21d8a9a687fd68058ba')
 options=(!strip)
 provides=("k0sctl")
 conflicts=("k0sctl")
