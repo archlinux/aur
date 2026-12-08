@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Streamline Player
+Comment=Watch your Streamline library
+Exec=streamline-player
+Icon=streamline-player
+Terminal=false
+Categories=AudioVideo;Video;Player;

@@ -1,0 +1,31 @@
+pkgbase = streamline-player-git
+	pkgdesc = Desktop player for a Streamline media library (Qt and QtWebEngine build)
+	pkgver = 0.1.0.r334.g9dfcf72
+	pkgrel = 1
+	url = https://github.com/Streamline-HQ/streamline-player
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	makedepends = cargo
+	makedepends = git
+	makedepends = nodejs
+	makedepends = pnpm
+	makedepends = pkgconf
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libstdc++
+	depends = mpv
+	depends = qt6-base
+	depends = qt6-webchannel
+	depends = qt6-webengine
+	optdepends = qt6-wayland: native Wayland windows
+	provides = streamline-player
+	conflicts = streamline-player
+	options = !lto
+	source = streamline-player::git+https://github.com/Streamline-HQ/streamline-player.git#branch=feat/tauri3-qt
+	source = streamline-player.desktop
+	sha256sums = SKIP
+	sha256sums = 75f9ff4fbdb61212d639b09c7cef901d219f2dd87eae391d485e6fe8adf84b16
+
+pkgname = streamline-player-git
