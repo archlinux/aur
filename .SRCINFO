@@ -1,6 +1,6 @@
 pkgbase = hadolint-bin
 	pkgdesc = Dockerfile linter, validate inline bash, written in Haskell
-	pkgver = 2.15.1
+	pkgver = 2.16.1
 	pkgrel = 1
 	url = https://github.com/hadolint/hadolint
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = hadolint-bin
 	provides = hadolint
 	conflicts = hadolint
 	options = !strip
-	source = LICENSE::https://raw.githubusercontent.com/hadolint/hadolint/v2.15.1/LICENSE
+	source = LICENSE::https://raw.githubusercontent.com/hadolint/hadolint/v2.16.1/LICENSE
 	sha256sums = 589ed823e9a84c56feb95ac58e7cf384626b9cbf4fda2a907bc36e103de1bad2
-	source_x86_64 = hadolint-bin-2.15.1::https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-linux-x86_64
-	sha256sums_x86_64 = c7187db94eeeeca956519a6af171adc31453941a1e777961f6e680f697c8c507
-	source_aarch64 = hadolint-bin-2.15.1::https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-linux-arm64
-	sha256sums_aarch64 = f6198ef8090f404dbb771abfee086eb8c48ac177f30da7fd3510aca35b344b5d
+	source_x86_64 = hadolint-bin-2.16.1::https://github.com/hadolint/hadolint/releases/download/v2.16.1/hadolint-linux-x86_64
+	sha256sums_x86_64 = a61d39d96e6567f80066a978f37374116392ebae7024f1e09130eb1c96402244
+	source_aarch64 = hadolint-bin-2.16.1::https://github.com/hadolint/hadolint/releases/download/v2.16.1/hadolint-linux-arm64
+	sha256sums_aarch64 = a61d39d96e6567f80066a978f37374116392ebae7024f1e09130eb1c96402244
 
 pkgname = hadolint-bin
