@@ -1,6 +1,6 @@
 pkgbase = pyfa
 	pkgdesc = EVE Online Fitting Assistant
-	pkgver = 2.70.1
+	pkgver = 2.71.0
 	pkgrel = 1
 	url = https://github.com/pyfa-org/Pyfa
 	arch = any
@@ -25,7 +25,7 @@ pkgbase = pyfa
 	depends = python-requests-cache
 	depends = webkit2gtk-4.1
 	options = !strip
-	source = pyfa-2.70.1.tar.gz::https://github.com/pyfa-org/Pyfa/archive/v2.70.1.tar.gz
+	source = pyfa-2.71.0.tar.gz::https://github.com/pyfa-org/Pyfa/archive/v2.71.0.tar.gz
 	source = pyfa.desktop
 	source = pyfa-start.sh
 	sha256sums = 8eb71dceec7d2a5a62799a54ee2030c998dcaade22baf77644f66478d7c9da5c
