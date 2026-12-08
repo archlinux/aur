@@ -7,7 +7,7 @@ pkgrel=2
 
 pkgdesc='An Ada 2012 library to monitor filesystem events using the Linux inotify API.'
 url=https://github.com/onox/inotify-ada
-arch=(i686 x86_64)
+arch=(x86_64)
 license=(Apache-2.0)
 
 depends=(gcc-ada)

@@ -4,7 +4,6 @@ pkgbase = inotify-ada
 	pkgrel = 2
 	epoch = 1
 	url = https://github.com/onox/inotify-ada
-	arch = i686
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = gprbuild
