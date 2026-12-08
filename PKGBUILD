@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=rhdf5
-_pkgver=2.58.0
+_pkgver=2.58.1
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -30,8 +30,8 @@ optdepends=(
   r-withr
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('244b811ba433fcf742a2e513cd779f9a')
-b2sums=('112f94528dbf615b44338b1e7500a01478ca774ca0971b58a83ddfc8c8e2b02acd711adb4650a716ba9fddb6ed4d0f31025c8df0052fc1307153fd4685bad340')
+md5sums=('4189cfc95f431ee91fb97fe309c8dda4')
+b2sums=('7b4b8fd591d799062991d417143df9ef7f91cacb955da62a079cdc20f4abcb73dda9ad28885ea36f85ff707d3efd14b8967012391cd3de8463073cedf43c158c')
 
 build() {
   mkdir build
