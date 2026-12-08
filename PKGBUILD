@@ -1,10 +1,10 @@
 # Maintainer: Jonathan Capps <hello at cappsy dot dev>
 pkgname=cosmic-ext-applet-logomenu-git
-pkgver=v0.6.11.r7.g0cd4a39
+pkgver=v0.9.1.r4.g795cc67
 pkgrel=1
 pkgdesc="Logo Menu applet for the COSMIC™ desktop"
 arch=('x86_64' 'aarch64')
-url="https://github.com/cosmic-utils/cosmic-ext-applet-logomenu"
+url="https://github.com/cosmic-ext-orbit/cosmic-ext-applet-logomenu"
 license=('GPL-3.0-or-later')
 depends=('cosmic-applets')
 makedepends=(
@@ -14,7 +14,7 @@ makedepends=(
 )
 provides=("${pkgname%-git}")
 conflicts=("${pkgname%-git}")
-source=('git+https://github.com/cosmic-utils/cosmic-ext-applet-logomenu.git')
+source=('git+https://github.com/cosmic-ext-orbit/cosmic-ext-applet-logomenu.git')
 sha256sums=('SKIP')
 
 pkgver() {
