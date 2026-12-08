@@ -1,0 +1,18 @@
+pkgbase = calert-bin
+	pkgdesc = Send Prometheus Alertmanager notifications to Google Chat
+	pkgver = 2.5.0
+	pkgrel = 1
+	url = https://github.com/mr-karan/calert
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = calert
+	conflicts = calert
+	options = !strip
+	options = !debug
+	source_x86_64 = calert-2.5.0-x86_64.tar.gz::https://github.com/mr-karan/calert/releases/download/v2.5.0/calert_2.5.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = d7d5062bbd0cafa73b17f0fec51b4c4383214b483cd1280ceb68a817c674bea6
+	source_aarch64 = calert-2.5.0-aarch64.tar.gz::https://github.com/mr-karan/calert/releases/download/v2.5.0/calert_2.5.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 44445397322246a06e16af2335d72a063f0bd46f73a64799a3335fa4d16f2717
+
+pkgname = calert-bin
