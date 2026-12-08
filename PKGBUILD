@@ -8,12 +8,15 @@ conflicts=('powerlevel11k-git')
 url="https://github.com/Qaaxaap/powerlevel11k"
 license=("GPL-3.0-or-later")
 depends=('libssh2' 'libgit2')
-makedepends=('rust' 'cmake' 'gettext' 'pkg-config')
+makedepends=('cargo' 'cmake' 'gettext' 'pkg-config')
 source=("${pkgname}-${pkgver//_/-}.tar.gz::https://github.com/Qaaxaap/powerlevel11k/archive/v${pkgver//_/-}.tar.gz")
 sha256sums=('2730195bf556dd766fe8171b640261d255cf40327dc6f647ece008e61b77b6e3')
 options=(!lto)
 
 build () {
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+
     cd "$srcdir/${pkgname}-${pkgver//_/-}"
     cargo build --release --locked
 }
