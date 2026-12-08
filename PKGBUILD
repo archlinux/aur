@@ -17,10 +17,11 @@ makedepends=(
 	'nodejs'
 	'npm'
 	'pnpm'
+	'jq'
 	'libgit2' 'libgit2.so'
 )
 source=(
-	"radicle-explorer::git+https://$_node/${_rid#rad:}.git"
+	"radicle-gui::git+https://$_node/${_rid#rad:}.git"
 	"radicle-explorer.config.json"
 	"radicle-explorer.nginx.conf"
 	"radicle-httpd.system.service"
@@ -33,23 +34,34 @@ b2sums=('SKIP'
         '75b438724669793478e4bfed2745c4e9c97e25f24863eabe2c0f7bbb72571bc6f572bc07092576678162a7c7cf1f861e2046a69f11bb1408597e1e98bbd5e2b6')
 
 pkgver() {
-	cd radicle-explorer
-	git describe --long --tags | sed -r 's#^releases/##; s/^v//; s/-rc\./rc/; s/[^-]*-g/r&/; s/-/./g'
+	cd radicle-gui
+	git describe --long --tags --match 'releases/httpd/*' | sed -r 's#^releases/httpd/##; s/^v//; s/-rc\./rc/; s/[^-]*-g/r&/; s/-/./g'
 }
 
 prepare() {
-	cd radicle-explorer/explorer
+	cd radicle-gui
+
+	# translate the npm workspace into a pnpm workspace
+	# NOTE: workspace dependencies are declared by plain version, not `workspace:`
+	jq '{
+		packages: .workspaces,
+		overrides: .overrides,
+		linkWorkspacePackages: true,
+	}' package.json >pnpm-workspace.yaml
 	pnpm import
 	pnpm install \
+		--frozen-lockfile \
+		--filter 'radicle-explorer...' \
 		--dangerously-allow-all-builds \
 		--shamefully-hoist \
 		# EOL
 
+	cd explorer
 	cargo fetch --locked --target host-tuple
 }
 
 build() {
-	cd radicle-explorer/explorer
+	cd radicle-gui/explorer
 	export VITE_RUNTIME_CONFIG=true
 	pnpm --config.verifyDepsBeforeRun=false \
 		build
@@ -78,7 +90,7 @@ build() {
 }
 
 check() {
-	cd radicle-explorer/explorer
+	cd radicle-gui/explorer
 	(
 	# Ideally, we'd use `env -i`, but `cargo test` forces a recompilation
 	# if build flags don't match (+ we want to test what we ship anyway).
@@ -104,7 +116,7 @@ package_radicle-explorer-git() {
 	provides=('radicle-explorer')
 	conflicts=('radicle-explorer')
 
-	cd radicle-explorer/explorer
+	cd radicle-gui/explorer
 
 	install -dm755 \
 		"$pkgdir/usr/share/radicle-explorer"
@@ -136,7 +148,7 @@ package_radicle-httpd-git() {
 	provides=('radicle-httpd')
 	conflicts=('radicle-httpd')
 
-	cd radicle-explorer/explorer
+	cd radicle-gui/explorer
 
 	#
 	# TODO: proper radicle-search integration
