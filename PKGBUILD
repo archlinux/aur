@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=orca-ide-bin
 _pkgname=Orca
-pkgver=1.4.295
+pkgver=1.4.296
 _electronversion=45
 pkgrel=1
 pkgdesc="ADE for working with a fleet of parallel agents. Run any coding agent with your own subscription."
@@ -42,8 +42,8 @@ source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/downloa
 sha256sums=('ff1b611f80580d49f4b97e93a97b24eb050b0671b26b8afe16341fab699112f3'
             'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
-sha256sums_aarch64=('4758f77a2667a1fe230bb821b4689ac557ae06d2cc65fd58f3b98c99e75c830b')
-sha256sums_x86_64=('03ccd1f6b2837ff0fd6637462bce297acdbd499900efd2c2e22d03c4edffb36e')
+sha256sums_aarch64=('12bf343847a0a62b66de0fd56a4fa473600d4c8992afefcdfdbc1f66b5fbe5f8')
+sha256sums_x86_64=('c20010a2ee7f9c8e843c90b1c6bb445a926be99d710a712736fd4b10bbd36813')
 _get_app_dir() {
 	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
