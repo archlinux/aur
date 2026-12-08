@@ -1,8 +1,8 @@
 # Maintainer: Graham Gower <graham dot gower at gmail dot com>
 _gitname=SLiM
-_gittag=v5.2 # tag, branch, or commit; comment out to use latest
+_gittag=v6.0 # tag, branch, or commit; comment out to use latest
 pkgname=slim-simulator
-pkgver=5.2.r0.gf11de0d7
+pkgver=6.0.r0.g6f4f7809
 pkgrel=1
 pkgdesc="A forwards-time population genetic simulator."
 arch=("x86_64")
