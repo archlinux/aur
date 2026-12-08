@@ -1,10 +1,10 @@
 # Maintainer: gonwex <gonwe at qq dot com>
 
 pkgname=perplexity-bin
-pkgver=26.10.3
-pkgrel=2
-_build=141572
-_sha256=e8468ec157985594001f0ba5c7fa2df4343ccee24cf1a71b4dfda56bf1600d8d
+pkgver=26.11.3
+pkgrel=1
+_build=191557
+_sha256=5a01413bc12a0c2fc4db95f025995bd31e2e0fb6289ed2cd98808e34cc8b67ab
 pkgdesc='Official Perplexity desktop app and Portable Computer for Linux'
 arch=('x86_64')
 url='https://www.perplexity.ai/hub/products/portable-computer'
