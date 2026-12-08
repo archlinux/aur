@@ -1,0 +1,15 @@
+pkgbase = fantech-kanata-wg9
+	pkgdesc = Linux configurator for the Fantech Kanata Wireless WG9 mouse
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/xcvbn13/fantech-kanata-wg9-driver
+	install = fantech-kanata-wg9.install
+	arch = any
+	license = MIT
+	makedepends = git
+	depends = python
+	depends = python-pyqt5
+	source = fantech-kanata-wg9::git+https://github.com/xcvbn13/fantech-kanata-wg9-driver.git#tag=v0.1.0
+	sha256sums = SKIP
+
+pkgname = fantech-kanata-wg9
