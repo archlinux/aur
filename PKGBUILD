@@ -1,6 +1,6 @@
 # Maintainer: Dreamink0 <Dream_ink@qq.com>
 pkgname=vrcs-bin
-pkgver=0.4.7
+pkgver=0.4.11
 pkgrel=1
 pkgdesc="Real-time caption, translation, learning and AI tool for VRChat"
 arch=('x86_64')
@@ -36,7 +36,7 @@ options=('!strip' '!debug')
 _deb="VRCS-${pkgver}-linux-x86_64.deb"
 noextract=("${_deb}")
 source=("${_deb}::${url}/releases/download/${pkgver}/${_deb}")
-sha256sums=('6bb03bb3f3064f5d06e80b18c3cfbd0ac3d40edc69eb1c7a3acea55993abf4cc')
+sha256sums=('f3cc107251f5074502dbbc564058bc0019a3ec031913480c912075b54b820680')
 
 package() {
   local data_tar
