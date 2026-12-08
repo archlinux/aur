@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+
+_npkgname=ofdgo-printer
+
+all_off="$(tput sgr0)"
+bold="${all_off}$(tput bold)"
+blue="${bold}$(tput setaf 4)"
+yellow="${bold}$(tput setaf 3)"
+
+note() {
+    printf "${blue}==>${yellow} NOTE:${bold} $1${all_off}\n"
+}
+
+post_install() {
+    note "虚拟打印服务已安装。启动并开机自启："
+    note "  sudo systemctl enable --now ${_npkgname}.service"
+    note ""
+    note "IPP 端点：ipp://127.0.0.1:8631/ipp/print"
+    note "输出目录：/var/lib/ofdgo-printer/output"
+    note ""
+    note "如需注册到 CUPS 队列（需已安装并启动 cups.service），执行："
+    note "  sudo lpadmin -p OFDGo -v ipp://127.0.0.1:8631/ipp/print -m everywhere -E"
+    note "  sudo lpadmin -p OFDGo -o printer-is-shared=false"
+    note "移除队列： sudo lpadmin -x OFDGo"
+}
+
+post_upgrade() {
+    post_install
+}
