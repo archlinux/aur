@@ -1,7 +1,7 @@
 # Maintainer: Iyán Méndez Veiga <me (at) iyanmv (dot) com>
 _name=json_repair
 pkgname=python-$_name
-pkgver=0.64.9
+pkgver=0.64.10
 pkgrel=1
 pkgdesc="A python module to repair invalid JSON, commonly used to parse the output of LLMs"
 arch=(any)
@@ -27,7 +27,7 @@ checkdepends=(
     python-pytest
 )
 source=($_name-$pkgver.tar.gz::https://github.com/mangiucugna/$_name/archive/refs/tags/v$pkgver.tar.gz)
-b2sums=('c7ab1326fb77c82177a7ca83cba1a149850f037186abf4b408d665af6c84bfd1e68d0f2a68d28ebbbd535bd2cce3d0fae7b24c69f9631bb1bc6644c14ec5cf08')
+b2sums=('28b7073548727cca9b600aace0c4e6ce6bfc3a56bdf02bfad0c2de1b6ab73894480cb635dcf31e4ff7bbef5c708da9ac5a8f0337ae0a6583d8c7c914084d85b1')
 
 build() {
     cd $_name-$pkgver

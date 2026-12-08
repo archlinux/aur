@@ -1,6 +1,6 @@
 pkgbase = python-json_repair
 	pkgdesc = A python module to repair invalid JSON, commonly used to parse the output of LLMs
-	pkgver = 0.64.9
+	pkgver = 0.64.10
 	pkgrel = 1
 	url = https://github.com/mangiucugna/json_repair
 	arch = any
@@ -18,7 +18,7 @@ pkgbase = python-json_repair
 	depends = python
 	optdepends = python-jsonschema: jsonschema support
 	optdepends = python-pydantic: pydantic support
-	source = json_repair-0.64.9.tar.gz::https://github.com/mangiucugna/json_repair/archive/refs/tags/v0.64.9.tar.gz
-	b2sums = c7ab1326fb77c82177a7ca83cba1a149850f037186abf4b408d665af6c84bfd1e68d0f2a68d28ebbbd535bd2cce3d0fae7b24c69f9631bb1bc6644c14ec5cf08
+	source = json_repair-0.64.10.tar.gz::https://github.com/mangiucugna/json_repair/archive/refs/tags/v0.64.10.tar.gz
+	b2sums = 28b7073548727cca9b600aace0c4e6ce6bfc3a56bdf02bfad0c2de1b6ab73894480cb635dcf31e4ff7bbef5c708da9ac5a8f0337ae0a6583d8c7c914084d85b1
 
 pkgname = python-json_repair
