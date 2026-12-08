@@ -1,7 +1,7 @@
 # Maintainer: Zan Skamljic <zan.skamljic@gmail.com>
 
 pkgname=tde-session
-pkgver=0.4.1
+pkgver=0.4.2
 pkgrel=1
 pkgdesc='The TDE desktop session: a wlroots compositor, overview, bar, lock screen and settings'
 arch=(x86_64 aarch64)
@@ -12,7 +12,9 @@ depends=(
   glibc
   layer-shell-qt
   libcanberra
+  libdrm
   libgcc
+  libglvnd
   libinput
   libpulse
   libsecret
@@ -20,6 +22,7 @@ depends=(
   'libtde>=0.4.0'
   libxkbcommon
   lua
+  mesa
   openssh
   pam
   pango
@@ -58,7 +61,7 @@ optdepends=(
   'xorg-xinit: X11 sessions from the login screen'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('78aa9e57b652468e9d443807948324254039d70d941eb1198c5ee0639a2987d8')
+sha256sums=('946e23d3fa9eb1691f978624e3f65c441889d426dbe17fa78df94956c41d2843')
 
 build() {
   cmake -B build -S "$pkgname-$pkgver" -G Ninja \
