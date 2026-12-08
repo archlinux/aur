@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=safe-chain-git
-pkgver=r1621.b851512
+pkgver=r1629.4352209
 pkgrel=1
 pkgdesc='Protect against malicious code installed via npm, yarn, pnpm, pip, uv and poetry (git version)'
 arch=('any')

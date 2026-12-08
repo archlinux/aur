@@ -1,6 +1,6 @@
 pkgbase = safe-chain-git
 	pkgdesc = Protect against malicious code installed via npm, yarn, pnpm, pip, uv and poetry (git version)
-	pkgver = r1621.b851512
+	pkgver = r1629.4352209
 	pkgrel = 1
 	url = https://github.com/AikidoSec/safe-chain
 	arch = any
