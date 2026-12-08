@@ -1,7 +1,7 @@
 # Maintainer: sandwichfarm <sandwich.farm@protonmail.com>
 
 pkgname=nsyte
-pkgver=0.29.1
+pkgver=0.29.2
 pkgrel=1
 pkgdesc="Publish your site to nostr and blossom servers"
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('MIT')
 makedepends=('deno')
 conflicts=('nsyte-bin' 'nsite-git')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('a01ce8d6174dfba3a5f0543f324b401d4d972ea20f74489166cacd5708c905ec')
+sha256sums=('63f5062f17462a96531d36f44cc6fd91349b5c3102e5d6fd69b2bea12e5c7eba')
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"

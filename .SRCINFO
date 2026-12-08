@@ -1,6 +1,6 @@
 pkgbase = nsyte
 	pkgdesc = Publish your site to nostr and blossom servers
-	pkgver = 0.29.1
+	pkgver = 0.29.2
 	pkgrel = 1
 	url = https://github.com/sandwichfarm/nsyte
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = nsyte
 	makedepends = deno
 	conflicts = nsyte-bin
 	conflicts = nsite-git
-	source = nsyte-0.29.1.tar.gz::https://github.com/sandwichfarm/nsyte/archive/refs/tags/v0.29.1.tar.gz
-	sha256sums = a01ce8d6174dfba3a5f0543f324b401d4d972ea20f74489166cacd5708c905ec
+	source = nsyte-0.29.2.tar.gz::https://github.com/sandwichfarm/nsyte/archive/refs/tags/v0.29.2.tar.gz
+	sha256sums = 63f5062f17462a96531d36f44cc6fd91349b5c3102e5d6fd69b2bea12e5c7eba
 
 pkgname = nsyte
