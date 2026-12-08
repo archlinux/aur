@@ -1,8 +1,8 @@
 pkgbase = atorch-dl24p-git
 	pkgdesc = Load Test Bench & Viewer - control and data logging for the aTorch DL24P electronic load
-	pkgver = 0.1.0.r83.g6eead4c
-	pkgrel = 2
-	url = https://github.com/nevetssf/aTorch-DL24P
+	pkgver = 0.1.0.r98.g2fe7cd1
+	pkgrel = 1
+	url = https://github.com/jose1711/aTorch-DL24P
 	arch = any
 	license = MIT
 	makedepends = git
@@ -17,9 +17,10 @@ pkgbase = atorch-dl24p-git
 	depends = python-matplotlib
 	depends = python-seaborn
 	depends = python-plotly
+	optdepends = python-bleak: Bluetooth LE connection (DL24_BLE)
 	provides = atorch-dl24p
 	conflicts = atorch-dl24p
-	source = git+https://github.com/nevetssf/aTorch-DL24P.git
+	source = git+https://github.com/jose1711/aTorch-DL24P.git#branch=all-features
 	source = atorch-dl24p.sh
 	source = atorch-dl24p-viewer.sh
 	source = atorch-dl24p.desktop

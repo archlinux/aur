@@ -2,19 +2,21 @@
 
 pkgname=atorch-dl24p-git
 _pkgname=aTorch-DL24P
-pkgver=0.1.0.r83.g6eead4c
-pkgrel=2
+pkgver=0.1.0.r98.g2fe7cd1
+pkgrel=1
 pkgdesc="Load Test Bench & Viewer - control and data logging for the aTorch DL24P electronic load"
-url="https://github.com/nevetssf/aTorch-DL24P"
+url="https://github.com/jose1711/aTorch-DL24P"
 license=('MIT')
 arch=('any')
 depends=('python' 'pyside6' 'qt6-webengine' 'python-pyqtgraph' 'python-pyserial'
          'python-numpy' 'python-pandas' 'python-hidapi' 'python-matplotlib'
          'python-seaborn' 'python-plotly')
+optdepends=('python-bleak: Bluetooth LE connection (DL24_BLE)')
 makedepends=('git')
 provides=('atorch-dl24p')
 conflicts=('atorch-dl24p')
-source=("git+${url}.git"
+# Fork with the features not merged upstream (yet): pulse/cable/monitor tests, battery history, ...
+source=("git+${url}.git#branch=all-features"
         atorch-dl24p.sh
         atorch-dl24p-viewer.sh
         atorch-dl24p.desktop
