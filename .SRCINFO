@@ -1,11 +1,11 @@
 pkgbase = vmware-govc-bin
 	pkgdesc = VMWare vSphere CLI
-	pkgver = 0.56.0
+	pkgver = 0.56.2
 	pkgrel = 1
 	url = https://github.com/vmware/govmomi/tree/main/govc
 	arch = x86_64
 	license = Apache-2.0
-	source = vmware-govc-bin-0.56.0.tar.gz::https://github.com/vmware/govmomi/releases/download/v0.56.0/govc_Linux_x86_64.tar.gz
-	sha256sums = beabfa250fb91f1a9687586448a24c24fd4f95324fa905d157241d0c9efcfeb0
+	source = vmware-govc-bin-0.56.2.tar.gz::https://github.com/vmware/govmomi/releases/download/v0.56.2/govc_Linux_x86_64.tar.gz
+	sha256sums = 12889f30e42e868487041f6628e9789606c80e13a194fb37c099abffc92d5a59
 
 pkgname = vmware-govc-bin

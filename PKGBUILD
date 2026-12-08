@@ -1,7 +1,7 @@
 # Maintainer: minus <minus@mnus.de>
 
 pkgname=vmware-govc-bin
-pkgver=0.56.0
+pkgver=0.56.2
 pkgrel=1
 pkgdesc="VMWare vSphere CLI"
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('Apache-2.0')
 source=(
 	"$pkgname-$pkgver.tar.gz::https://github.com/vmware/govmomi/releases/download/v$pkgver/govc_Linux_x86_64.tar.gz"
 )
-sha256sums=('beabfa250fb91f1a9687586448a24c24fd4f95324fa905d157241d0c9efcfeb0')
+sha256sums=('12889f30e42e868487041f6628e9789606c80e13a194fb37c099abffc92d5a59')
 
 package() {
   cd "$srcdir"
