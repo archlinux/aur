@@ -1,0 +1,17 @@
+pkgbase = oscnotify
+	pkgdesc = Send desktop notifications via terminal escape sequences (kitty OSC 99, OSC 777, OSC 9)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://codeberg.org/rumpelsepp/oscnotify
+	arch = any
+	license = EUPL-1.2
+	checkdepends = python-pytest
+	checkdepends = python-hypothesis
+	makedepends = python-uv-build
+	makedepends = python-build
+	makedepends = python-installer
+	depends = python
+	source = oscnotify-0.1.0.tar.gz::https://codeberg.org/rumpelsepp/oscnotify/archive/v0.1.0.tar.gz
+	sha256sums = e52c3147a39969b6481a0039a0a6f52df515bf9fae5061d850581eb609a8f48e
+
+pkgname = oscnotify
