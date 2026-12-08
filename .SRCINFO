@@ -1,6 +1,6 @@
 pkgbase = kiro-ide
 	pkgdesc = An agentic AI IDE with spec-driven development from prototype to production
-	pkgver = 1.6.32
+	pkgver = 1.6.42
 	pkgrel = 1
 	epoch = 2
 	url = https://kiro.dev/
@@ -41,12 +41,12 @@ pkgbase = kiro-ide
 	conflicts = kiro
 	options = !debug
 	options = !strip
-	source = kiro-ide-1.6.32.deb::https://prod.download.desktop.kiro.dev/releases/stable/linux-x64/signed/1.6.32/deb/kiro-ide-1.6.32-stable-linux-x64.deb
-	source = kiro-ide-1.6.32-deb-signature.bin::https://prod.download.desktop.kiro.dev/releases/stable/linux-x64/signed/1.6.32/deb/signature.bin
-	source = kiro-ide-1.6.32-certificate.pem::https://prod.download.desktop.kiro.dev/releases/stable/linux-x64/signed/1.6.32/deb/certificate.pem
+	source = kiro-ide-1.6.42.deb::https://prod.download.desktop.kiro.dev/releases/stable/linux-x64/signed/1.6.42/deb/kiro-ide-1.6.42-stable-linux-x64.deb
+	source = kiro-ide-1.6.42-deb-signature.bin::https://prod.download.desktop.kiro.dev/releases/stable/linux-x64/signed/1.6.42/deb/signature.bin
+	source = kiro-ide-1.6.42-certificate.pem::https://prod.download.desktop.kiro.dev/releases/stable/linux-x64/signed/1.6.42/deb/certificate.pem
 	source = Kiro-LICENSE.txt
-	b2sums = 01af21d2e53196ea0a24ebef3e25d32103a9abb9b9ea2d5bee0942d193a57f350cbc529c8d96c69e4d13a8f37b281de25d3ce978ecdc0dc8fe7e136428ab356a
-	b2sums = 15df4e8826daed222f82c7c6f4975c95ddb2a00a78b282c882759ff375d2bf68d395840752e045c43221558992a66089d8d33c1356f193d6e4fb6be886523361
+	b2sums = 30c00bd03099208d03ba55673bd63f9f1b857986b8a53cd56b1c7e0166b6e3cbe20d56e5bf76b4268c308f8133270ddfaab65abcc7f155098b65363144e0725f
+	b2sums = bb42a9611ce53f3d188ac38ff8d1327484f7786937384455176a25ac45425033156d637f5c5e3e1482b09688fa36db8492f5d7ea243e51fb9ca7a550c809b270
 	b2sums = 4cba4d51523a883653b28e04abc4a0e444d7672636153be9c99058b4469137ab2c591466d9452c5471e1577c6ce9a54edca28f14c01e6d66b36b72eb53f92bc8
 	b2sums = 4fee11387ffa92e8fba85ca53dcd51906efb5aa0d581002510a66e63916e439c836539de374db5e5b5a4470a1790b6dc0348e7ceb555a8de4dd5210b6c0f7a01
 
