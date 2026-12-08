@@ -1,6 +1,6 @@
 pkgbase = file-browser-tui
 	pkgdesc = A Dolphin-like file manager for kitty
-	pkgver = 1.4.4
+	pkgver = 1.4.5
 	pkgrel = 1
 	url = https://github.com/adelmonte/file-browser-tui
 	install = file-browser-tui.install
@@ -27,7 +27,7 @@ pkgbase = file-browser-tui
 	optdepends = kdeconnect: Send to Device and browsing phones over Wi-Fi
 	optdepends = glib2: file type icons for unusual files
 	optdepends = xdg-desktop-portal-tui: use as the Open and Save dialog for other programs
-	source = file-browser-tui-1.4.4.tar.gz::https://github.com/adelmonte/file-browser-tui/archive/refs/tags/v1.4.4.tar.gz
-	sha256sums = 91809804c66d104fc20cbf6d1cfc47d092769eb68cad970a19b16b66e49e4869
+	source = file-browser-tui-1.4.5.tar.gz::https://github.com/adelmonte/file-browser-tui/archive/refs/tags/v1.4.5.tar.gz
+	sha256sums = 135d5f624b327d85c27744352317e7cbe68c5509927d0e86e105d57149b23ac2
 
 pkgname = file-browser-tui
