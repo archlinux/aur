@@ -6,8 +6,8 @@
 #   4. Build and test (run: makepkg -sf)
 # (credit to aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=open-webui-desktop-bin for the directions):
 pkgname=radiance-inference
-pkgver=2.6.0
-pkgrel=3
+pkgver=2.7.0
+pkgrel=1
 pkgdesc="C++20 LLM inference server for AMD GPUs (built for the newest detected GPU) with OpenAI-compatible HTTP API (release)"
 arch=('x86_64')
 url="https://codeberg.org/StillDeadcode/radiance"
@@ -32,7 +32,7 @@ source=("https://codeberg.org/StillDeadcode/radiance/archive/v${pkgver}.tar.gz"
         inkling2-format-security.patch
         r4d-selftest-chrono-order.patch
         qwenimageeditplus-format-security.patch)
-sha256sums=('c93bd7f37dceb4286575437fecd4b34f09e41662ece7544e76a2d86015d5593c'
+sha256sums=('fc6a5e29ca8023bef57e3773bde55c70d87c3a685033b1d0f15db9d45c9f76ca'
             'c903669f221faea09545b70525f780001d73648c66cfc472ac9b23df23956400'
             'f03e9c85f9540527b2d1a756238fb3dd25c1e4718c78b48eb0e0ef8b3313c9e5'
             'b688df0cef638cb046daa901c0d1861441fa9f23a0932a51a816977c0d5e5fd5'
