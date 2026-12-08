@@ -6,7 +6,7 @@ pkgver=25.2.0
 pkgrel=5
 pkgdesc='A complete embeddable web application framework for Ada.'
 
-arch=(x86_64 aarch64)
+arch=(x86_64)
 url='https://github.com/AdaCore/aws'
 license=(GPL-3.0-or-later 'GPL-3.0-or-later WITH GCC-exception-3.1')   # The demos, tests and tools lack the exception.
 options=(!lto)
