@@ -3,7 +3,7 @@
 
 pkgname=open-quickshare
 pkgver=0.19.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Complete Quick Share implementation for Linux with Bluetooth LE and Wi-Fi Direct"
 arch=('x86_64' 'aarch64')
 url="https://github.com/ignotusbucius/${pkgname}"
@@ -34,11 +34,6 @@ makedepends=(
   'nodejs'
   'pnpm'
   'protobuf'
-)
-
-provides=(
-  'r-quick-share'
-  'rquickshare'
 )
 
 options=('!lto')
