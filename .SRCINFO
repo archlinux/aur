@@ -1,6 +1,6 @@
 pkgbase = skvirt
 	pkgdesc = Touch-driven on-screen keyboard for fcitx5 on KWin (Wayland)
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/Vendetta1871/skvirt
 	arch = x86_64
@@ -14,6 +14,7 @@ pkgbase = skvirt
 	depends = fcitx5
 	depends = libime
 	depends = hunspell
+	depends = vosk-api
 	depends = kconfig
 	depends = kcoreaddons
 	depends = ki18n
@@ -21,9 +22,8 @@ pkgbase = skvirt
 	depends = kirigami
 	optdepends = hunspell-en_us: English word suggestions
 	optdepends = hunspell-ru: Russian word suggestions
-	optdepends = whisper-cpp: voice input via whisper-server
-	optdepends = fcitx5-commit: insert dictated text as one commit instead of key taps
-	source = skvirt-0.3.0.tar.gz::https://github.com/Vendetta1871/skvirt/archive/refs/tags/v0.3.0.tar.gz
-	sha256sums = c31438f8e6ce2035116a29136eadbe20255780b70b55908778548a2826076b3e
+	optdepends = fcitx5-commit>=0.2.0: live dictation shown in the field while speaking
+	source = skvirt-0.4.0.tar.gz::https://github.com/Vendetta1871/skvirt/archive/refs/tags/v0.4.0.tar.gz
+	sha256sums = 7b72ac9fca24bbbc5f346a52a21fde68dfd8fc4a9559c41b5f08f56403b2aaec
 
 pkgname = skvirt
