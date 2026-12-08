@@ -6,8 +6,8 @@
 _reponame=passwordfile
 pkgbase=passwordfile
 pkgname=("${pkgbase}" "${pkgbase}-doc")
-pkgver=5.2.1
-pkgrel=2
+pkgver=5.2.2
+pkgrel=1
 pkgdesc='C++ library to read/write passwords from/to encrypted files using AES-256-CBC via OpenSSL'
 arch=('x86_64')
 url="https://github.com/Martchus/${_reponame}"
@@ -30,7 +30,7 @@ checkdepends=(
     'cppunit'
 )
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Martchus/${_reponame}/archive/v${pkgver}.tar.gz")
-sha256sums=('5308d03ffa53760cce55baceb37686411548363b22460ead9d41aaf0b2045fa7')
+sha256sums=('e7264efa3ecfa81c429483e56bd05fa08a423dc4e70bfd1b94945c4548912f47')
 
 build() {
     local cmake_options=(
