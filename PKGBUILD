@@ -1,7 +1,7 @@
 # Maintainer: thenomadcode <thenomadcodeinfo@gmail.com>
 
 pkgname=stably-orca-bin
-pkgver=1.4.295
+pkgver=1.4.297
 pkgrel=1
 pkgdesc="Stably AI Orca - Electron-based agentic coding IDE (prebuilt AppImage)"
 arch=('x86_64' 'aarch64')
@@ -31,8 +31,8 @@ source_x86_64=("${pkgname}-${pkgver}-x86_64.AppImage::${url}/releases/download/v
 source_aarch64=("${pkgname}-${pkgver}-aarch64.AppImage::${url}/releases/download/v${pkgver}/orca-linux-arm64.AppImage")
 sha256sums=('99a4d39e313a217f68cae6eb5e5437f2522da037b99de989291e34524484795c'
             '05728d7dfad97b6b8d6b10dc3859fff566334500e480df4c5c8372491cf4f172')
-sha256sums_x86_64=('9efae87d29d637f9bd73402bd014f1d2d69a183659a18aafc5fa7601988903dc')
-sha256sums_aarch64=('7c4b1d77a478b1a174cfb0babf0bd48f27f7b67253ee35dabeadf651771d72e9')
+sha256sums_x86_64=('5a3c2c6fc0dbc93c605bca9f2c4bc54dc4a63eca0834d315c9dd89b325965d42')
+sha256sums_aarch64=('a6d32af5774d9667df30ce7c3e2ca5d93626903a89b50ec38cb3702c0caac94d')
 noextract=("${pkgname}-${pkgver}-x86_64.AppImage" "${pkgname}-${pkgver}-aarch64.AppImage")
 
 prepare() {
