@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=blanc-bin
 _pkgname=Blanc
-pkgver=1.55.1
+pkgver=1.56.0
 _electronversion=45
 pkgrel=1
 pkgdesc="Open-source desktop browser with a minimal Island interface, built-in ad and tracker blocking, private tabs."
@@ -20,30 +20,39 @@ source=(
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('efb26c8c0b0723e35f9c5f9369d1be439ec429dae083bf297494f4ace432a9ea'
+sha256sums=('f14c5a7fb6952f74ac95585739fede7de4f56931ec63e727b799c25646d0ddef'
             '2ed3f1dce1cdce4260ece8e13f7bb6e367be1b9766b479624c0f4c4cf6701369'
             'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_app_dir() {
-	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
-		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
+	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null |
+		while read -r d; do [[ -d "${d}/resources" ]] && {
+			echo "$d"
+			return 0
+		}; done
 }
 _check_electron_version() {
 	local _v=$(strings "$(find "$(_get_app_dir)" -maxdepth 1 -type f \
-		-executable -printf '%s %p\n' | sort -nr | head -1 | cut -d' ' -f2-)" \
-		| grep -oP 'Electron/\K[0-9]+' | head -1)
-	[[ -z "$_v" ]] && { echo -e "\033[1;33mNote: Could not check version.\033[0m"; return; }
-	(( _v == _electronversion )) && c=32 || c=31
+		-executable -printf '%s %p\n' | sort -nr | head -1 | cut -d' ' -f2-)" |
+		grep -oP 'Electron/\K[0-9]+' | head -1)
+	[[ -z "$_v" ]] && {
+		echo -e "\033[1;33mNote: Could not check version.\033[0m"
+		return
+	}
+	((_v == _electronversion)) && c=32 || c=31
 	echo -e "Electron version: \033[1;${c}m$_v$([[ $c -eq 31 ]] && echo " (expected $_electronversion)")\033[0m"
 }
 _install_icons() {
 	local _s="${1:-$srcdir}" _n="${pkgname%-bin}" _i _e _z
 	while IFS= read -r -d '' _i; do
 		_e=${_i##*.}
-		_z=$(printf %s "${_i%/*}"|grep -oE '[0-9]+x[0-9]+(@[0-9]+x?)?|scalable'|tail -n1)
-		[[ $_z ]] || _z=$([[ $_e == svg ]]&&echo scalable||od -An -tx1 -j16 -N8 "$_i"| \
-		{ read a b c d e f g h; printf %dx%d 0x$a$b$c$d 0x$e$f$g$h; })
-		[[ $_z =~ ^[0-9]+x[0-9]+(@[0-9]+x?)?$ || $_z == scalable ]]||_z=scalable
+		_z=$(printf %s "${_i%/*}" | grep -oE '[0-9]+x[0-9]+(@[0-9]+x?)?|scalable' | tail -n1)
+		[[ $_z ]] || _z=$([[ $_e == svg ]] && echo scalable || od -An -tx1 -j16 -N8 "$_i" |
+			{
+				read a b c d e f g h
+				printf %dx%d 0x$a$b$c$d 0x$e$f$g$h
+			})
+		[[ $_z =~ ^[0-9]+x[0-9]+(@[0-9]+x?)?$ || $_z == scalable ]] || _z=scalable
 		install -Dm644 "$_i" "$pkgdir/usr/share/icons/hicolor/$_z/apps/$_n.$_e"
 	done < <(find "$_s" \( -path '*/share/icons/*' -o -path '*/share/pixmaps/*' \
 		-o -path '*entries/icons/*' \) -type f \( -name '*.png' -o -name '*.svg' \) -print0 2>/dev/null)
@@ -65,7 +74,7 @@ prepare() {
 	" "${srcdir}/${pkgname%-bin}.sh" "${srcdir}/${pkgname%-bin}.js"
 	chmod +x "${srcdir}/${pkgname%-bin}-${pkgver}-${CARCH}.AppImage"
 	rm -rf "${srcdir}/squashfs-root"
-	"${srcdir}/${pkgname%-bin}-${pkgver}-${CARCH}.AppImage" --appimage-extract > /dev/null
+	"${srcdir}/${pkgname%-bin}-${pkgver}-${CARCH}.AppImage" --appimage-extract >/dev/null
 	_check_electron_version
 	sed -i "s/AppRun/${pkgname%-bin}/g" "$(_get_app_dir)/${pkgname%-bin}.desktop"
 	find "$(_get_app_dir)/resources" -type d -exec chmod 755 {} +
