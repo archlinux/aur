@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=lovable-oj-bin
-pkgver=0.5.6
+pkgver=0.5.7
 pkgrel=1
 pkgdesc='Experimental next generation frontend tooling (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("lovable-oj-${pkgver}-LICENSE::https://raw.githubusercontent.com/lovable
 source_x86_64=("oj-${pkgver}-x86_64.tar.gz::${_release}/oj-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("oj-${pkgver}-aarch64.tar.gz::${_release}/oj-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('3cc3fc954c836676b3e485b8af1f9870b8d50b3e3ec4b94b81f5f2ef012cf535')
-sha256sums_x86_64=('79cd0780f202cf05f68b6d32c20e32e5074379a03460f4a100876bb82d7fa64f')
-sha256sums_aarch64=('bac585980ff87b0597897cbbe05653400a2a5a126a61a587a6b6b0c938a4b959')
+sha256sums_x86_64=('7d831bb69675213fcdbaa4772e5ad311b9b39ae86e40efe3a45eb33e3c9d2cd7')
+sha256sums_aarch64=('0b1653c8da7c813829cb246cbc902c20d52ca947cb95a2becc3501b141fcf99c')
 
 package() {
   install -Dm755 oj -t "${pkgdir}/usr/bin"
