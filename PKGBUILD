@@ -2,7 +2,7 @@
 
 pkgname=texturecraft-git
 _pkgname=${pkgname%-git}
-pkgver=v0.3.1.r120.g85729f1
+pkgver=0.3.1.r2252.g13aef20
 pkgrel=1
 url="https://getartcraft.com/apps/$_pkgname"
 _url="https://github.com/storytold/$_pkgname"
@@ -46,8 +46,8 @@ prepare() {
 
 pkgver() {
 	cd "$_pkgname"
-	git describe --long --tags --abbrev=7 HEAD |
-			sed 's/\([^-]*-g\)/r\1/;s/-/./g'
+	git describe --long --tags --abbrev=7 --match='v*' --exclude '*-nightly*' HEAD |
+		sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 build() {

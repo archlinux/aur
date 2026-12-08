@@ -1,6 +1,6 @@
 pkgbase = texturecraft-git
 	pkgdesc = vibe coded clean-room reimplementation of Adobe Substance 3D Painter (Git HEAD)
-	pkgver = v0.3.1.r120.g85729f1
+	pkgver = 0.3.1.r2252.g13aef20
 	pkgrel = 1
 	url = https://getartcraft.com/apps/texturecraft
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = texturecraft-git
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = libgcc
-	provides = texturecraft=v0.3.1.r120.g85729f1
+	provides = texturecraft=0.3.1.r2252.g13aef20
 	conflicts = texturecraft
 	source = git+https://github.com/storytold/texturecraft.git
 	sha256sums = SKIP
