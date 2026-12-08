@@ -1,6 +1,6 @@
 pkgbase = artifact-keeper-bin
 	pkgdesc = Self-hosted universal artifact registry, an alternative to Artifactory and Nexus
-	pkgver = 1.12.5
+	pkgver = 1.12.6
 	pkgrel = 1
 	url = https://github.com/artifact-keeper/artifact-keeper
 	arch = x86_64
@@ -14,11 +14,11 @@ pkgbase = artifact-keeper-bin
 	conflicts = artifact-keeper
 	options = !strip
 	options = !debug
-	source = artifact-keeper-1.12.5-LICENSE::https://raw.githubusercontent.com/artifact-keeper/artifact-keeper/v1.12.5/LICENSE
+	source = artifact-keeper-1.12.6-LICENSE::https://raw.githubusercontent.com/artifact-keeper/artifact-keeper/v1.12.6/LICENSE
 	sha256sums = 505c94f6ffb3543d93e5a33271566c22a8830664855e5ac0ac098a95b76020a2
-	source_x86_64 = artifact-keeper-1.12.5-x86_64.tar.gz::https://github.com/artifact-keeper/artifact-keeper/releases/download/v1.12.5/artifact-keeper-linux-amd64.tar.gz
-	sha256sums_x86_64 = 86e9a73e623b46bc3297415f6775ec37cb8179d7dd70718e0aaa9511f77fe61e
-	source_aarch64 = artifact-keeper-1.12.5-aarch64.tar.gz::https://github.com/artifact-keeper/artifact-keeper/releases/download/v1.12.5/artifact-keeper-linux-arm64.tar.gz
-	sha256sums_aarch64 = d5d61ee845db276a60ca145e1d6a1e824e8cb04d7d7b84ffc8dbc701d8f93180
+	source_x86_64 = artifact-keeper-1.12.6-x86_64.tar.gz::https://github.com/artifact-keeper/artifact-keeper/releases/download/v1.12.6/artifact-keeper-linux-amd64.tar.gz
+	sha256sums_x86_64 = 86b418fb5cd8ac22fde750f019e487086359ce14d5d4a3087be3018ea32307da
+	source_aarch64 = artifact-keeper-1.12.6-aarch64.tar.gz::https://github.com/artifact-keeper/artifact-keeper/releases/download/v1.12.6/artifact-keeper-linux-arm64.tar.gz
+	sha256sums_aarch64 = 36f4de968436e59e62478cf6288834047944702a172693ca182bae90ec63e37f
 
 pkgname = artifact-keeper-bin
