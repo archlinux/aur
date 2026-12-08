@@ -2,7 +2,7 @@
 # Builds soroi-time from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-time
 _app=soroi-time
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="Time: a timer for your hours in the tray or menu bar, saved on this computer, with optional Soroi Time sync"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcu
 optdepends=('xdg-utils: open the Soroi sign-in in the browser')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('40593847c5460faf8721af50f384841a2bd3a382829279588dddbafeef31e7ff')
+sha256sums=('0556434db8a505ec449baafb14dd9922d919acb71d376c402866e198443665bd')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
