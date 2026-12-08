@@ -1,6 +1,6 @@
 pkgbase = mtui-bin
 	pkgdesc = A terminal client for Modbus industrial devices
-	pkgver = 1.13.1
+	pkgver = 1.13.3
 	pkgrel = 1
 	url = https://github.com/inowattio/mtui
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = mtui-bin
 	provides = mtui
 	conflicts = mtui
 	options = !debug
-	source = mtui-bin-1.13.1-LICENSE::https://raw.githubusercontent.com/inowattio/mtui/v1.13.1/LICENSE
+	source = mtui-bin-1.13.3-LICENSE::https://raw.githubusercontent.com/inowattio/mtui/v1.13.3/LICENSE
 	sha256sums = 8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643
-	source_x86_64 = mtui-bin-1.13.1-x86_64::https://github.com/inowattio/mtui/releases/download/v1.13.1/mtui-v1.13.1-x86_64-unknown-linux-gnu
-	sha256sums_x86_64 = 76bc9aed6f22776677c990eaa23e1d86426b6e16f92ce8636344cf39b15f5de0
-	source_aarch64 = mtui-bin-1.13.1-aarch64::https://github.com/inowattio/mtui/releases/download/v1.13.1/mtui-v1.13.1-aarch64-unknown-linux-gnu
-	sha256sums_aarch64 = 10357632f63a6e6238cf6959a9a305af3350d625e02f67118d54e020b556d71a
+	source_x86_64 = mtui-bin-1.13.3-x86_64::https://github.com/inowattio/mtui/releases/download/v1.13.3/mtui-v1.13.3-x86_64-unknown-linux-gnu
+	sha256sums_x86_64 = 65d101308fb16e12d178c8217d87d64180064581b3eb46c177e35170d4b4943a
+	source_aarch64 = mtui-bin-1.13.3-aarch64::https://github.com/inowattio/mtui/releases/download/v1.13.3/mtui-v1.13.3-aarch64-unknown-linux-gnu
+	sha256sums_aarch64 = 070ad75b5469213fad51ab683ac410ce64d616467c173a41277507a8ab269639
 
 pkgname = mtui-bin
