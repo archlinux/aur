@@ -1,7 +1,7 @@
 # Maintainer: "Federico Paolini"<nightranger7@gmail.com>
 
 pkgname=playontv-git
-pkgver=r0.7.0.r31.3c445f0
+pkgver=r0.7.0.r33.b4b8504
 pkgrel=1
 pkgdesc="10-foot TV launcher built in Lazarus/FPC (Qt6) with remote, built-in gamepad mouse, and PWA support"
 arch=('x86_64' 'aarch64')
