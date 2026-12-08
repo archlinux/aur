@@ -1,9 +1,10 @@
 pkgbase = tapgres-bin
 	pkgdesc = Passively tap a local PostgreSQL port and decode its wire traffic to stdout
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://github.com/sunng87/tapgres
 	arch = x86_64
+	arch = aarch64
 	license = MIT
 	makedepends = patchelf
 	depends = glibc
@@ -11,9 +12,11 @@ pkgbase = tapgres-bin
 	depends = libpcap
 	provides = tapgres
 	conflicts = tapgres
-	source = tapgres-bin-0.3.0::https://github.com/sunng87/tapgres/releases/download/v0.3.0/tapgres-linux-x86_64
-	source = tapgres-0.3.0.1.gz::https://github.com/sunng87/tapgres/releases/download/v0.3.0/tapgres.1.gz
-	sha256sums = e5aa4a402ec233c3e41c50e68a7aa07161d947243fc25d0e37e5e84fe817e7db
-	sha256sums = f4c9c68700a17e3ca8301ea2106e2957873c7094c00374281f55500f7c0ba704
+	source = tapgres-0.3.1.1.gz::https://github.com/sunng87/tapgres/releases/download/v0.3.1/tapgres.1.gz
+	sha256sums = a7329727e4bbfe6997b51e3b4d7957615b0f32348592d6244a513280a079990e
+	source_x86_64 = tapgres-bin-0.3.1::https://github.com/sunng87/tapgres/releases/download/v0.3.1/tapgres-linux-x86_64
+	sha256sums_x86_64 = 8994853cb2883dfdc309ca979c3840f05a4b844fe3d29ed7565812f368960c09
+	source_aarch64 = tapgres-bin-0.3.1::https://github.com/sunng87/tapgres/releases/download/v0.3.1/tapgres-linux-aarch64
+	sha256sums_aarch64 = 8d2e508c90392142d29c1417cdb2f15ed363b037c21f054e1b642ac60012e23c
 
 pkgname = tapgres-bin
