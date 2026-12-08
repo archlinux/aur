@@ -1,0 +1,20 @@
+pkgbase = otel-desktop-viewer-bin
+	pkgdesc = Local OpenTelemetry viewer for traces, metrics and logs
+	pkgver = 0.9.1
+	pkgrel = 1
+	url = https://github.com/ctrlspice/otel-desktop-viewer
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	provides = otel-desktop-viewer
+	conflicts = otel-desktop-viewer
+	options = !debug
+	source_x86_64 = otel-desktop-viewer-bin-0.9.1-x86_64.tar.gz::https://github.com/ctrlspice/otel-desktop-viewer/releases/download/v0.9.1/otel-desktop-viewer_linux_amd64.tar.gz
+	sha256sums_x86_64 = 6800c761a24056bdb62ce96fbfe3e867e8ee423ab52c7d9be1f859ea9506dfbd
+	source_aarch64 = otel-desktop-viewer-bin-0.9.1-aarch64.tar.gz::https://github.com/ctrlspice/otel-desktop-viewer/releases/download/v0.9.1/otel-desktop-viewer_linux_arm64.tar.gz
+	sha256sums_aarch64 = a5a8474d7c1adf38560844ff244d4388432066ec8c7d4da55d3aba612d413ada
+
+pkgname = otel-desktop-viewer-bin
