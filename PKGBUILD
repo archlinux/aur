@@ -2,7 +2,7 @@
 # Builds headroom from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-headroom
 _app=headroom
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="See what fills your disks: a sunburst of folders and files, like Filelight"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ optdepends=('glib2: move files to the trash' 'xdg-utils: open folders in the fil
 makedepends=('cargo')
 conflicts=('headroom')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('5e8bdbbe89e82e125f0db2704222c9a75679a4038a428d1fb5295214a9039922')
+sha256sums=('9433db8e82b2d9cab046e13f278f42b20b966dd51e0adc97c28599edc9cb4910')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
@@ -38,6 +38,7 @@ package() {
   cd "soroi-desktop-$_app-v$pkgver"
   install -Dm755 target/release/headroom "$pkgdir/usr/bin/headroom"
   install -Dm644 apps/headroom/assets/headroom.desktop "$pkgdir/usr/share/applications/headroom.desktop"
+  install -Dm644 apps/headroom/assets/headroom.shortcuts "$pkgdir/usr/share/beacon/shortcuts/headroom.shortcuts"
   for s in 32 48 64 128 256 512; do
     install -Dm644 "apps/headroom/assets/icons/headroom-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/headroom.png"
   done
