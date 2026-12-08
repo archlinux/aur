@@ -1,6 +1,6 @@
 # Maintainer: Vendetta1871
 pkgname=skvirt
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc="Touch-driven on-screen keyboard for fcitx5 on KWin (Wayland)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ optdepends=('hunspell-en_us: English word suggestions'
             'hunspell-ru: Russian word suggestions'
             'fcitx5-commit>=0.2.0: live dictation shown in the field while speaking')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('7b72ac9fca24bbbc5f346a52a21fde68dfd8fc4a9559c41b5f08f56403b2aaec')
+sha256sums=('8f5a29d3bccd12c733e0392d9a20bbd08197fd640c93272a992d861946e5b994')
 
 build() {
     cmake -B build -S "$pkgname-$pkgver" -DCMAKE_BUILD_TYPE=Release

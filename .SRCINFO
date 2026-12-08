@@ -1,6 +1,6 @@
 pkgbase = skvirt
 	pkgdesc = Touch-driven on-screen keyboard for fcitx5 on KWin (Wayland)
-	pkgver = 0.4.0
+	pkgver = 0.4.1
 	pkgrel = 1
 	url = https://github.com/Vendetta1871/skvirt
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = skvirt
 	optdepends = hunspell-en_us: English word suggestions
 	optdepends = hunspell-ru: Russian word suggestions
 	optdepends = fcitx5-commit>=0.2.0: live dictation shown in the field while speaking
-	source = skvirt-0.4.0.tar.gz::https://github.com/Vendetta1871/skvirt/archive/refs/tags/v0.4.0.tar.gz
-	sha256sums = 7b72ac9fca24bbbc5f346a52a21fde68dfd8fc4a9559c41b5f08f56403b2aaec
+	source = skvirt-0.4.1.tar.gz::https://github.com/Vendetta1871/skvirt/archive/refs/tags/v0.4.1.tar.gz
+	sha256sums = 8f5a29d3bccd12c733e0392d9a20bbd08197fd640c93272a992d861946e5b994
 
 pkgname = skvirt
