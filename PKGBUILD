@@ -1,6 +1,6 @@
 # Maintainer: Johan Larsson <johan@jolars.co>
 pkgname=panache-bin
-pkgver=3.20.0
+pkgver=3.20.1
 pkgrel=1
 pkgdesc="A language server, formatter, and linter for Quarto and other Markdown flavors"
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ conflicts=('panache')
 options=(!strip)
 source_x86_64=("panache-$pkgver-x86_64-unknown-linux-gnu.tar.gz::$url/releases/download/v$pkgver/panache-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("panache-$pkgver-aarch64-unknown-linux-gnu.tar.gz::$url/releases/download/v$pkgver/panache-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('27169068dcb21e88b850629bb8d4014ad3fc848b2f6bc88cdd098f7d4390b4db')
-sha256sums_aarch64=('274785203d8f51a0a61f1dbcb1c206a0fa2829db930a080e045f7e94f57c71cb')
+sha256sums_x86_64=('a0405a208de1ff3693415486b1051d6ebb5af1b2b17d62a47a0fb28d27157dba')
+sha256sums_aarch64=('bd9e3de27869aec28f49192e53d08a865260d7ba45dbab3554ebc015836d3548')
 
 package() {
     # Binary
