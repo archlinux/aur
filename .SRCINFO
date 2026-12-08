@@ -1,6 +1,6 @@
 pkgbase = hqplayer6
 	pkgdesc = The high-end upsampling multichannel software HD-audio player
-	pkgver = 6.3.0
+	pkgver = 6.3.1
 	pkgrel = 1
 	url = http://www.signalyst.com/consumer.html
 	install = hqplayer6.install
@@ -23,7 +23,7 @@ pkgbase = hqplayer6
 	conflicts = hqplayer4
 	conflicts = hqplayer5
 	options = !strip
-	source = https://www.signalyst.com/bins/resolute/hqplayer6desktop_6.3.0-8_amd64.deb
-	sha256sums = 5ac4e3cc60faa116f1e0d6b72f0102a4a6fe19ac137b1eeea8029f0465e94579
+	source = https://www.signalyst.com/bins/resolute/hqplayer6desktop_6.3.1-9_amd64.deb
+	sha256sums = d328c835db9e7e6cc2c7dcf3cacad56789ced161ee6873060bd41314ff6d6a97
 
 pkgname = hqplayer6
