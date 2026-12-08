@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=pairedGSEA
-_pkgver=1.12.1
+_pkgver=1.14.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -43,8 +43,8 @@ optdepends=(
   r-writexl
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('2b1def61b8133c994947582fbab7a08c')
-b2sums=('cf90197f0d3c87908eedb644cf58462ae79a61f55e58013ffecf672d40616bc47e59755a031f80236a657061ef9ff17d4d73f31a526a17c7fbce93607eea27bc')
+md5sums=('ec8a879ac8e4c815f31795df81a694fe')
+b2sums=('9dca2b9784162a2092de1db1b8b4ef9b3d498cc868113a2cbca264d33f01a82c0d44e36dd5130ba92f4d1c4222e9c9c459b06324bd3241d4844f7298f309ed8b')
 
 build() {
   mkdir build
