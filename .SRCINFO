@@ -1,6 +1,6 @@
 pkgbase = tapgres
 	pkgdesc = Passively tap a local PostgreSQL port and decode its wire traffic to stdout
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://github.com/sunng87/tapgres
 	arch = x86_64
@@ -8,11 +8,12 @@ pkgbase = tapgres
 	license = MIT
 	makedepends = cargo
 	makedepends = pandoc
+	makedepends = cmake
 	depends = gcc-libs
 	depends = libpcap
 	provides = tapgres
 	conflicts = tapgres-bin
-	source = tapgres-0.3.0.tar.gz::https://github.com/sunng87/tapgres/archive/refs/tags/v0.3.0.tar.gz
-	sha256sums = b0d3ab463a4eb68abcbed1810522debfe56b71c5f05836157faf52658cbd8a43
+	source = tapgres-0.3.1.tar.gz::https://github.com/sunng87/tapgres/archive/refs/tags/v0.3.1.tar.gz
+	sha256sums = 07cfdf37a44ce10c21cec64505ab84b313201c9caf6b99c87407921093787a3a
 
 pkgname = tapgres
