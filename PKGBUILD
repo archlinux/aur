@@ -1,7 +1,7 @@
 # Maintainer: Marcel W. Wysocki <maci.stgn@gmail.com>
 
 pkgname=xdg-desktop-portal-generic
-pkgver=2.0.4
+pkgver=3.0.0
 pkgrel=1
 pkgdesc='Generic XDG desktop portal backend for Wayland compositors (experimental, see .install notes)'
 arch=('x86_64')
@@ -9,10 +9,13 @@ url='https://github.com/lamco-admin/xdg-desktop-portal-generic'
 license=('MIT' 'Apache-2.0')
 depends=('xdg-desktop-portal' 'pipewire' 'libxkbcommon' 'wayland')
 makedepends=('cargo' 'clang' 'pkgconf')
+# libspa-sys builds a C shim; GCC LTO objects in it can't be resolved by the
+# lld link upstream uses (undefined spa_buffer_find_meta_data_libspa_rs).
+options=('!lto')
 install=$pkgname.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         '0001-fix-input-capture-for-deskflow-on-wayland.patch')
-sha256sums=('d1810be641d41717013308203f732283d9d3d4c557484755b3b3a1ea25c2b25b'
+sha256sums=('ca5a437cee68512fc72b898ad2af056009d71855eb936e48b3efbc7b72a30c89'
             '8c6391f10aeaa444dd089062a61ae8132d0166156aced5eec947ac442f29db86')
 
 prepare() {
