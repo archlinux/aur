@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=reqable-bin
 _pkgname=Reqable
-pkgver=3.3.17
+pkgver=3.3.18
 pkgrel=1
 pkgdesc="A cross platform professional HTTP development and Debugger that supports HTTP1, HTTP2, and HTTP3 (QUIC) protocols."
 arch=('x86_64')
@@ -27,17 +27,20 @@ source=(
 	"LICENSE.html"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('5d7a11eff2c4a8be2de02c65743a8d8900174572ffad78b0a6d449e74e2de08c'
-			'94e84a48f1df9905d0fb29ce53bfa665427130859db7c7c5c02cce8f5c066ddb'
-			'd7002fa1a9ae60749490e982fa8a4f4622f7381b02559f5b014df033c0773a3c')
+sha256sums=('75f3c51902b172a808e957fd870019cb69089824f510ba21f186e4a88611e66d'
+            '94e84a48f1df9905d0fb29ce53bfa665427130859db7c7c5c02cce8f5c066ddb'
+            'd7002fa1a9ae60749490e982fa8a4f4622f7381b02559f5b014df033c0773a3c')
 _install_icons() {
 	local _s="${1:-$srcdir}" _n="${pkgname%-bin}" _i _e _z
 	while IFS= read -r -d '' _i; do
 		_e=${_i##*.}
-		_z=$(printf %s "${_i%/*}"|grep -oE '[0-9]+x[0-9]+(@[0-9]+x?)?|scalable'|tail -n1)
-		[[ $_z ]] || _z=$([[ $_e == svg ]]&&echo scalable||od -An -tx1 -j16 -N8 "$_i"| \
-		{ read a b c d e f g h; printf %dx%d 0x$a$b$c$d 0x$e$f$g$h; })
-		[[ $_z =~ ^[0-9]+x[0-9]+(@[0-9]+x?)?$ || $_z == scalable ]]||_z=scalable
+		_z=$(printf %s "${_i%/*}" | grep -oE '[0-9]+x[0-9]+(@[0-9]+x?)?|scalable' | tail -n1)
+		[[ $_z ]] || _z=$([[ $_e == svg ]] && echo scalable || od -An -tx1 -j16 -N8 "$_i" |
+			{
+				read a b c d e f g h
+				printf %dx%d 0x$a$b$c$d 0x$e$f$g$h
+			})
+		[[ $_z =~ ^[0-9]+x[0-9]+(@[0-9]+x?)?$ || $_z == scalable ]] || _z=scalable
 		install -Dm644 "$_i" "$pkgdir/usr/share/icons/hicolor/$_z/apps/$_n.$_e"
 	done < <(find "$_s" \( -path '*/share/icons/*' -o -path '*/share/pixmaps/*' \
 		-o -path '*entries/icons/*' \) -type f \( -name '*.png' -o -name '*.svg' \) -print0 2>/dev/null)
