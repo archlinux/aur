@@ -1,6 +1,6 @@
 pkgbase = psst-bin
 	pkgdesc = Fast and multi-platform Spotify client with native GUI (precompiled binary)
-	pkgver = 2026.12.03_d93a26e
+	pkgver = 2026.12.08_acc7cf8
 	pkgrel = 1
 	url = https://github.com/jpochyla/psst
 	arch = x86_64
@@ -12,10 +12,10 @@ pkgbase = psst-bin
 	conflicts = psst
 	conflicts = psst-git
 	conflicts = psst-git-bin
-	source = psst-2026.12.03_d93a26e::https://github.com/jpochyla/psst/releases/download/rolling/psst-linux-x86_64
+	source = psst-2026.12.08_acc7cf8::https://github.com/jpochyla/psst/releases/download/rolling/psst-linux-x86_64
 	source = psst.desktop::https://raw.githubusercontent.com/jpochyla/psst/refs/heads/main/.pkg/psst.desktop
 	source = psst.png::https://raw.githubusercontent.com/jpochyla/psst/main/psst-gui/assets/logo_512.png
-	sha256sums = a9d6c85642761e030d9d6d3164e5a5a82e8691f1724aa6632d8684c096f9367e
+	sha256sums = c91acb7b59e3ca57801e53d5a86d3c0c219b1117b10e27904aa136b9780c461e
 	sha256sums = ca6cd059c7cb16806d9f75b4c754de0916c888af1697d8e8250a3956be4265ae
 	sha256sums = da79acff7d35ef5c51ee6a516c852a4ad75e84ba83d3a0fbe789d677e627ebaf
 
