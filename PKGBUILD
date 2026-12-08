@@ -7,7 +7,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Multi-engine web search from the command line"
 
-pkgver=2.5.0
+pkgver=2.6.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,10 +29,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[1]}.tar.gz")
-sha256sums=('5a11846b841819f3d45df2d7fc3915c6648d0f13665d7f4db7dbc7924f4d04a0'
+sha256sums=('e6b3f3b5f3313ad6be930aed3f625e03b63c692cd6facfb5d13ff09855d08916'
             '647221b987aeb9a07979d10ff7ca51dea253d3baca226aee75838f7f72b72bf1')
-sha256sums_x86_64=('668c920d27f32d27d4226b3ac1816820bc22da1c8356714af1820c392c7c66af')
-sha256sums_aarch64=('2a69bc7af43511f7c3b822e682a79db0b40c1080da60929754401b8faa33775c')
+sha256sums_x86_64=('f7d879425cd09646f084c58e5a34c129477ffd56bce97aa1108ce733929a39e5')
+sha256sums_aarch64=('5c334d50bbbedfc729490f456b14e2a7b7ad01cd3e69e1765958dc29790c2964')
 
 
 case ${CARCH} in
