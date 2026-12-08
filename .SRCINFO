@@ -1,12 +1,12 @@
 pkgbase = fnotifystat
 	pkgdesc = file activity monitoring tool
-	pkgver = 0.02.11
+	pkgver = 0.03.00
 	pkgrel = 1
 	url = https://github.com/ColinIanKing/fnotifystat
 	arch = x86_64
 	license = GPL2
 	optdepends = bash-completion: bash completion support
-	source = fnotifystat-0.02.11.tar.gz::https://github.com/ColinIanKing/fnotifystat/archive/refs/tags/V0.02.11.tar.gz
-	sha256sums = cb0f7388fe65eb5ab85ee51da569f3cb84bc76fb94ab83c1be1b5541bd745726
+	source = fnotifystat-0.03.00.tar.gz::https://github.com/ColinIanKing/fnotifystat/archive/refs/tags/V0.03.00.tar.gz
+	sha256sums = 6b7b14ff72b836dc62d1d06474b17c9aa30d4c46ec9973e74f94abea82f112f3
 
 pkgname = fnotifystat
