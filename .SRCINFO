@@ -1,0 +1,25 @@
+pkgbase = voidlink-git
+	pkgdesc = Keyboard-first Bluetooth manager for the terminal (TUI for BlueZ), latest main
+	pkgver = 1.1.0.r7.g2bb0494
+	pkgrel = 1
+	url = https://github.com/CPT-Dawn/VoidLink
+	install = voidlink.install
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	makedepends = git
+	depends = bluez
+	depends = dbus
+	depends = glibc
+	depends = libgcc
+	optdepends = ttf-nerd-fonts-symbols-mono: device and status icons (or run with --no-nerd-font)
+	optdepends = pipewire-audio: connect Bluetooth headphones and speakers
+	optdepends = bluez-utils: bluetoothctl for troubleshooting
+	provides = voidlink
+	conflicts = voidlink
+	conflicts = voidlink-bin
+	source = voidlink::git+https://github.com/CPT-Dawn/VoidLink.git
+	sha256sums = SKIP
+
+pkgname = voidlink-git
