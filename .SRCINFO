@@ -1,0 +1,23 @@
+pkgbase = s3-browser-git
+	pkgdesc = Cross-platform S3 browser (built from the latest master)
+	pkgver = 0.1.0.r0.g0000000
+	pkgrel = 1
+	url = https://jonasled.dev/jonasled/s3-browser
+	arch = x86_64
+	license = MIT
+	makedepends = git
+	makedepends = rust
+	makedepends = nodejs
+	makedepends = pnpm
+	makedepends = pkgconf
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	optdepends = org.freedesktop.secrets: keep secret keys in the system keychain
+	provides = s3-browser
+	conflicts = s3-browser
+	options = !strip
+	options = !lto
+	source = s3-browser-git::git+https://jonasled.dev/jonasled/s3-browser.git#branch=master
+	sha256sums = SKIP
+
+pkgname = s3-browser-git
