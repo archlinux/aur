@@ -1,0 +1,177 @@
+--- a/src/nouveau/vulkan/nvk_cmd_buffer.h
++++ b/src/nouveau/vulkan/nvk_cmd_buffer.h
+@@ -472,7 +472,9 @@
+                                    struct nvk_fermi_tex_cache_slot *tex_cache,
+                                    uint8_t subc,
+                                    uint32_t bind_tsc_mthd,
+-                                   uint32_t bind_tic_mthd);
++                                   uint32_t bind_tic_mthd,
++                                   uint32_t tsc_flush_mthd,
++                                   uint32_t tic_flush_mthd);
+ 
+ void nvk_cmd_buffer_emit_bound_su(struct nvk_cmd_buffer *cmd,
+                                   const struct nvk_descriptor_state *desc,
+--- a/src/nouveau/vulkan/nvk_cmd_buffer.c
++++ b/src/nouveau/vulkan/nvk_cmd_buffer.c
+@@ -1512,11 +1512,15 @@
+                               struct nvk_fermi_tex_cache_slot *tex_cache,
+                               uint8_t subc,
+                               uint32_t bind_tsc_mthd,
+-                              uint32_t bind_tic_mthd)
++                              uint32_t bind_tic_mthd,
++                              uint32_t tsc_flush_mthd,
++                              uint32_t tic_flush_mthd)
+ {
+    if (map->tex_count == 0)
+       return;
+ 
++   bool emitted_tsc = false;
++   bool emitted_tic = false;
+    struct nv_push *p = NULL;
+    for (uint32_t slot = 0; slot < map->tex_count; slot++) {
+       const struct nvk_bound_tex *bt = &map->texs[slot];
+@@ -1559,10 +1563,33 @@
+       if (emit_tsc) {
+          __push_mthd(p, subc, bind_tsc_mthd);
+          P_INLINE_DATA(p, tsc_val);
++         emitted_tsc = true;
+       }
+       if (emit_tic) {
+          __push_mthd(p, subc, bind_tic_mthd);
+          P_INLINE_DATA(p, tic_val);
++         emitted_tic = true;
++      }
++   }
++
++   /* Fermi caches TIC/TSC entries in hardware. A BIND_TSC/BIND_TIC only
++    * updates the bind table; the descriptor itself is read through that
++    * cache, so a stale entry keeps returning the previous texture/sampler.
++    * Gallium always follows the binds with TSC_FLUSH/TIC_FLUSH
++    * (nvc0_compute.c:125,140; nvc0_tex.c:610,732) and NVK did not.
++    *
++    * The flush is whole-cache, so only issue it when a bind changed; the
++    * per-command-buffer cache above already knows that.
++    */
++   if (emitted_tsc || emitted_tic) {
++      struct nv_push *pf = nvk_cmd_buffer_push(cmd, 8);
++      if (emitted_tsc && tsc_flush_mthd != 0) {
++         __push_mthd(pf, subc, tsc_flush_mthd);
++         P_INLINE_DATA(pf, 0);
++      }
++      if (emitted_tic && tic_flush_mthd != 0) {
++         __push_mthd(pf, subc, tic_flush_mthd);
++         P_INLINE_DATA(pf, 0);
+       }
+    }
+ }
+--- a/src/nouveau/vulkan/nvk_cmd_draw.c
++++ b/src/nouveau/vulkan/nvk_cmd_draw.c
+@@ -4467,7 +4467,9 @@
+                                        cmd->state.gfx.fermi_tex[stage],
+                                        SUBC_NV9097,
+                                        0x2400 + 0x20 * group,
+-                                       0x2404 + 0x20 * group);
++                                       0x2404 + 0x20 * group,
++                                       0x1330 /* TSC_FLUSH */,
++                                       0x1334 /* TIC_FLUSH */);
+       }
+ 
+       if (shader->bound_su_map.su_count > 0)
+--- a/src/nouveau/vulkan/nvk_cmd_dispatch.c
++++ b/src/nouveau/vulkan/nvk_cmd_dispatch.c
+@@ -181,6 +181,14 @@
+          P_IMMD(p, NVA0C0, INVALIDATE_TEXTURE_HEADER_CACHE_NO_WFI, {
+             .lines = LINES_ALL,
+          });
++      } else {
++         /* Fermi compute class is 0x90c0, not Kepler's 0xa0c0. */
++         P_IMMD(p, NV90C0, INVALIDATE_SAMPLER_CACHE_NO_WFI, {
++            .lines = LINES_ALL,
++         });
++         P_IMMD(p, NV90C0, INVALIDATE_TEXTURE_HEADER_CACHE_NO_WFI, {
++            .lines = LINES_ALL,
++         });
+       }
+    }
+ }
+@@ -227,7 +235,9 @@
+       nvk_cmd_buffer_emit_bound_tex(cmd, desc,
+                                     &cmd->state.cs.shader->bound_tex_map,
+                                     cmd->state.cs.fermi_tex,
+-                                    SUBC_NV90C0, 0x0228, 0x022c);
++                                    SUBC_NV90C0, 0x0228, 0x022c,
++                                    0x1330 /* TSC_FLUSH */,
++                                    0x1334 /* TIC_FLUSH */);
+       nvk_cmd_buffer_emit_bound_su(cmd, desc,
+                                    &cmd->state.cs.shader->bound_su_map,
+                                    cmd->state.cs.fermi_su,
+--- a/src/nouveau/vulkan/nvk_queue.c
++++ b/src/nouveau/vulkan/nvk_queue.c
+@@ -25,6 +25,19 @@
+ static VkResult
+ nvk_queue_push(struct nvk_queue *queue, const struct nv_push *push);
+ 
++/* Fermi's compute engine is 0x90c0 (NV90C0), not Kepler's 0xa0c0 (NVA0C0).
++ * The texture/sampler pool addresses must be programmed on the class the
++ * engine actually uses, otherwise that engine never learns where the TIC/TSC
++ * tables live and sampled images read as zeros.
++ */
++static bool
++nvk_queue_is_fermi_compute(struct nvk_queue *queue)
++{
++   struct nvk_device *dev = nvk_queue_device(queue);
++   const struct nvk_physical_device *pdev = nvk_device_physical(dev);
++   return pdev->info.cls_compute < KEPLER_COMPUTE_A;
++}
++
+ static void
+ nvk_queue_heap_state_init(struct nvk_queue_heap_state *qhs)
+ {
+@@ -63,6 +76,15 @@
+    struct nv_push *p = &push;
+ 
+    if (queue->engines & NVKMD_ENGINE_COMPUTE) {
++      if (nvk_queue_is_fermi_compute(queue)) {
++         P_MTHD(p, NV90C0, SET_TEX_HEADER_POOL_A);
++         P_NV90C0_SET_TEX_HEADER_POOL_A(p, image_heap_addr >> 32);
++         P_NV90C0_SET_TEX_HEADER_POOL_B(p, image_heap_addr);
++         P_NV90C0_SET_TEX_HEADER_POOL_C(p, image_count - 1);
++         P_IMMD(p, NV90C0, INVALIDATE_TEXTURE_HEADER_CACHE_NO_WFI, {
++            .lines = LINES_ALL
++         });
++      } else {
+       P_MTHD(p, NVA0C0, SET_TEX_HEADER_POOL_A);
+       P_NVA0C0_SET_TEX_HEADER_POOL_A(p, image_heap_addr >> 32);
+       P_NVA0C0_SET_TEX_HEADER_POOL_B(p, image_heap_addr);
+@@ -70,6 +92,7 @@
+       P_IMMD(p, NVA0C0, INVALIDATE_TEXTURE_HEADER_CACHE_NO_WFI, {
+          .lines = LINES_ALL
+       });
++      }
+    }
+ 
+    if (queue->engines & NVKMD_ENGINE_3D) {
+@@ -112,6 +135,15 @@
+    struct nv_push *p = &push;
+ 
+    if (queue->engines & NVKMD_ENGINE_COMPUTE) {
++      if (nvk_queue_is_fermi_compute(queue)) {
++         P_MTHD(p, NV90C0, SET_TEX_SAMPLER_POOL_A);
++         P_NV90C0_SET_TEX_SAMPLER_POOL_A(p, sampler_heap_addr >> 32);
++         P_NV90C0_SET_TEX_SAMPLER_POOL_B(p, sampler_heap_addr);
++         P_NV90C0_SET_TEX_SAMPLER_POOL_C(p, sampler_count - 1);
++         P_IMMD(p, NV90C0, INVALIDATE_SAMPLER_CACHE_NO_WFI, {
++            .lines = LINES_ALL
++         });
++      } else {
+       P_MTHD(p, NVA0C0, SET_TEX_SAMPLER_POOL_A);
+       P_NVA0C0_SET_TEX_SAMPLER_POOL_A(p, sampler_heap_addr >> 32);
+       P_NVA0C0_SET_TEX_SAMPLER_POOL_B(p, sampler_heap_addr);
+@@ -119,6 +151,7 @@
+       P_IMMD(p, NVA0C0, INVALIDATE_SAMPLER_CACHE_NO_WFI, {
+          .lines = LINES_ALL
+       });
++      }
+    }
+ 
+    if (queue->engines & NVKMD_ENGINE_3D) {
