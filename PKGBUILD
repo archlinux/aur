@@ -5,41 +5,49 @@
 # Contributor: Rui ZHAO <renyuneyun@gmail.com>
 # Contributor: Antoine Bertin <ant.bertin@gmail.com>
 pkgname=linux-enable-ir-emitter
-pkgver=6.1.2
+pkgver=7.0.0
 pkgrel=1
 pkgdesc="Enables infrared cameras that are not directly enabled out-of-the box"
 arch=(x86_64)
 url=https://github.com/EmixamPP/linux-enable-ir-emitter
 license=(MIT)
 depends=(
-    fmt
-    gtk3
-    opencv
-    spdlog
-    yaml-cpp
+    clang-libs
+    v4l-utils
 )
 makedepends=(
-    argparse
-    meson
-    qt6-base
-    zlib
+    cargo
+    git
 )
 conflicts=(
     chicony-ir-toggle
     linux-enable-ir-emitter-git
 )
 install=linux-enable-ir-emitter.install
-source=($pkgname-$pkgver.tar.gz::https://github.com/EmixamPP/$pkgname/archive/refs/tags/$pkgver.tar.gz)
-b2sums=('5c332526ecc24f1be9128fe5c18bafd8af035ad870635ca74746b67fbec341cdce7c545a471459d1ae9b2b0c73cd452acefe41dfeeaacdb5dfac6a3ca6245cfd')
+source=($pkgname::git+https://github.com/EmixamPP/$pkgname.git#tag=$pkgver)
+b2sums=('7b536876f7d4722685e97f18f5f227c495b371df5e1f145658a3d6c5fbae24e49a22fca3b66b4f8c9e867f627da3021db4d41e3489c0ca7c0264f3f4b491892c')
+
+prepare() {
+    cd $pkgname
+    export RUSTUP_TOOLCHAIN=stable
+    cargo fetch --locked --target host-tuple
+}
 
 build() {
-    mkdir -p build
-    arch-meson $pkgname-$pkgver build
-    meson compile -C build
+    cd $pkgname
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+    cargo build --frozen --release --all-features
+}
+
+check() {
+    cd $pkgname
+    export RUSTUP_TOOLCHAIN=stable
+    cargo test --frozen --all-features
 }
 
 package() {
-    cd $pkgname-$pkgver
-    meson install -C ../build --destdir "$pkgdir"
+    cd $pkgname
+    install -Dm0755 -t "$pkgdir"/usr/bin/ target/release/$pkgname
     install -Dm 644 LICENSE "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
 }

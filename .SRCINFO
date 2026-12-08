@@ -1,23 +1,18 @@
 pkgbase = linux-enable-ir-emitter
 	pkgdesc = Enables infrared cameras that are not directly enabled out-of-the box
-	pkgver = 6.1.2
+	pkgver = 7.0.0
 	pkgrel = 1
 	url = https://github.com/EmixamPP/linux-enable-ir-emitter
 	install = linux-enable-ir-emitter.install
 	arch = x86_64
 	license = MIT
-	makedepends = argparse
-	makedepends = meson
-	makedepends = qt6-base
-	makedepends = zlib
-	depends = fmt
-	depends = gtk3
-	depends = opencv
-	depends = spdlog
-	depends = yaml-cpp
+	makedepends = cargo
+	makedepends = git
+	depends = clang-libs
+	depends = v4l-utils
 	conflicts = chicony-ir-toggle
 	conflicts = linux-enable-ir-emitter-git
-	source = linux-enable-ir-emitter-6.1.2.tar.gz::https://github.com/EmixamPP/linux-enable-ir-emitter/archive/refs/tags/6.1.2.tar.gz
-	b2sums = 5c332526ecc24f1be9128fe5c18bafd8af035ad870635ca74746b67fbec341cdce7c545a471459d1ae9b2b0c73cd452acefe41dfeeaacdb5dfac6a3ca6245cfd
+	source = linux-enable-ir-emitter::git+https://github.com/EmixamPP/linux-enable-ir-emitter.git#tag=7.0.0
+	b2sums = 7b536876f7d4722685e97f18f5f227c495b371df5e1f145658a3d6c5fbae24e49a22fca3b66b4f8c9e867f627da3021db4d41e3489c0ca7c0264f3f4b491892c
 
 pkgname = linux-enable-ir-emitter

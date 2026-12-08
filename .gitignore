@@ -1,13 +1,3 @@
-*.tar
+linux-enable-ir-emitter
 *.tar.*
-*.jar
-*.exe
-*.msi
-*.zip
-*.tgz
 *.log
-*.log.*
-*.sig
-
-pkg/
-src/

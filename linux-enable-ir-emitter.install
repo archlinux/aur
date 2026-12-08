@@ -1,9 +1,8 @@
-post_install() {
+post_upgrade() {
   echo ""
-  echo "You can optionally enable the systemd service with:"
-  echo "# systemctl enable linux-enable-ir-emitter --now"
-  echo ""
-  echo "This service automatically executes linux-enable-ir-emitter run"
-  echo "when system is boot, or after waking up from a suspension or hibernation"
+  echo "v7 is incompatible with the v6. Run
+  echo "$ linux-enable-ir-emitter migrate"
+  echo "For more info read:
+  echo "https://github.com/EmixamPP/linux-enable-ir-emitter/blob/master/README.md#migration-from-v6"
   echo ""
 }
