@@ -1,6 +1,6 @@
 # Maintainer: WoWo-kun <imamyabunaiya13@gmail.com>
 pkgname=fantech-kanata-wg9
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Linux configurator for the Fantech Kanata Wireless WG9 mouse"
 arch=('any')
