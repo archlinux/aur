@@ -1,8 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 # Contributor: Christopher Reimer <mail at c-reimer dot de>
 pkgname=opengothic
-pkgver=1.0.4233
-_tag=0.93
+pkgver=1.0.4234
 pkgrel=1
 pkgdesc="Open source re-implementation of Gothic 2: Night of the Raven."
 arch=('x86_64')
@@ -26,7 +25,7 @@ makedepends=(
   'glslang'
   'vulkan-headers'
 )
-source=("git+https://github.com/Try/OpenGothic#tag=v${_tag}"
+source=("git+https://github.com/Try/OpenGothic#tag=$pkgname-v$pkgver"
         "git+https://github.com/Try/Tempest.git"
         "git+https://github.com/bulletphysics/bullet3.git"
         "git+https://github.com/schellingb/TinySoundFont.git"
@@ -35,7 +34,7 @@ source=("git+https://github.com/Try/OpenGothic#tag=v${_tag}"
         "git+https://github.com/Tencent/rapidjson.git"
         "git+https://github.com/lmichaelis/phoenix-libsquish.git"
 )
-sha256sums=('f3cc766fe9aa8fd7b17582373f495b66dec22373e4e9300b44af6e3a3fe7c229'
+sha256sums=('070085f21bf413240396d3137b057f36293c0d553d332260660fadff96df5b8f'
             'SKIP'
             'SKIP'
             'SKIP'
