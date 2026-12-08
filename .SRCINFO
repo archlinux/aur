@@ -1,6 +1,6 @@
 pkgbase = bs-manager-git
 	pkgdesc = An all-in-one tool for managing Beat Saber versions, maps, mods, and more
-	pkgver = v1.6.0.r27.ge14e7ab
+	pkgver = v1.6.0.r30.g0a01faa
 	pkgrel = 1
 	url = https://github.com/Zagrios/bs-manager
 	arch = x86_64
@@ -16,7 +16,9 @@ pkgbase = bs-manager-git
 	options = !lto
 	source = git+https://github.com/Zagrios/bs-manager.git
 	source = bs-manager.desktop
+	source = steamrt3-detection.patch
 	sha256sums = SKIP
 	sha256sums = cb35ac15f308e0dca35aa2a948f3102eb96ec0c9faa1771b91d5a49309398874
+	sha256sums = 84716ededcfd636477c122cb3ebfc24acee1318da133a924cdb7bf47df3c3d16
 
 pkgname = bs-manager-git
