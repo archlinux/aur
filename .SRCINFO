@@ -1,11 +1,12 @@
 pkgbase = triliumnext-bin
 	pkgdesc = Build your personal knowledge base with TriliumNext Notes.
 	pkgver = 0.108.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://triliumnotes.org/
 	arch = aarch64
 	arch = x86_64
 	license = AGPL-3.0-only
+	makedepends = imagemagick
 	depends = electron45
 	provides = trilium
 	provides = triliumnext=0.108.0
@@ -14,7 +15,7 @@ pkgbase = triliumnext-bin
 	conflicts = trilium-cn
 	source = triliumnext.js
 	source = triliumnext.sh
-	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 	source_aarch64 = triliumnext-0.108.0-aarch64.deb::https://github.com/TriliumNext/Trilium/releases/download/v0.108.0/TriliumNotes-v0.108.0-linux-arm64.deb
 	sha256sums_aarch64 = 5fe692b097d162d96169bb00cae1aa0416219bc07c130534d8c5abdfd219f7bf
