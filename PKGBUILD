@@ -1,7 +1,7 @@
 # Maintainer: Alex S. <shantanna_at_hotmail_dot_com>
 
 pkgname=pandacode
-pkgver=0.3.137
+pkgver=0.3.175
 pkgrel=1
 pkgdesc="Lightweight coding agent workspace"
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ _appimage="PandaCode-Linux-${CARCH}.AppImage"
 
 source_x86_64=("PandaCode-Linux-x86_64.AppImage::https://github.com/aicodeking/pandacode/releases/download/v${pkgver}/PandaCode-Linux-x86_64.AppImage")
 source_aarch64=("PandaCode-Linux-aarch64.AppImage::https://github.com/aicodeking/pandacode/releases/download/v${pkgver}/PandaCode-Linux-aarch64.AppImage")
-sha256sums_x86_64=('d654e011151eb31fdc7d0ee17030f5b561266befec4fb8875e927962019d0442')
-sha256sums_aarch64=('574e7b2af93daf0d359044b94fab83528bb82fb0f506bf412bd930bd5e0e3212')
+sha256sums_x86_64=('187f40080c9d01e279656735474adb7b2a36ef77625ec2d52d877d3903d76b8c')
+sha256sums_aarch64=('68d2fa74bd491b08c0a7d04aaddb40624843c94a72221e41cfde8fcb59e05106')
 prepare() {
   cd "${srcdir}"
   chmod +x "${_appimage}"
