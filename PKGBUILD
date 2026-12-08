@@ -4,7 +4,7 @@
 # Contributor: Simon Doppler (dopsi) <dop.simon@gmail.com>
 
 pkgname=firefly-iii
-pkgver=6.7.12
+pkgver=6.7.15
 pkgrel=1
 pkgdesc='PHP personal finances manager'
 arch=('any')
@@ -24,7 +24,7 @@ source=("$pkgname-$pkgver.tar.gz::https://github.com/${pkgname}/${pkgname}/relea
         "$pkgname-cron.service"
         "$pkgname-cron.timer"
         "apache.example.conf")
-sha256sums=('78968730e46c12c27ccedf10d1f29a3eaba77e0ef26bbfa7c81894e30a2e360a'
+sha256sums=('cd893dd32e035e72d36bd981aab88a02effc6e1385baf787bfe35a4d9996c153'
             'SKIP'
             'SKIP'
             'SKIP')
