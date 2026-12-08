@@ -12,7 +12,7 @@ _mkver=7.0.14-mk6
 # renovate: datasource=github-tags depName=multikernel/daxfs
 _daxfsver=0.1.0
 pkgver=${_mkver//-/.}
-pkgrel=2
+pkgrel=3
 pkgdesc='Linux with Multikernel support'
 url='https://multikernel.io'
 arch=(x86_64)
@@ -78,7 +78,9 @@ EOF
   echo "Setting config..."
   cp ../config.$CARCH .config
   # Multikernel host/spawn support (needs OF for the device-tree resource model);
-  # Rust disabled: Arch's config targets a newer kernel/toolchain pairing
+  # Rust disabled: Arch's config targets a newer kernel/toolchain pairing.
+  # kerf loads spawned kernels as ELF vmlinux, so under lockdown kexec needs the
+  # vmlinux signature verifier (images signed with `kerf sign`)
   scripts/config \
     -e OF \
     -e MEMORY_HOTPLUG \
@@ -89,6 +91,7 @@ EOF
     -e VSOCKETS \
     -e MULTIKERNEL_VSOCKETS \
     -e DAXFS \
+    -e KEXEC_VMLINUX_VERIFY_SIG \
     -d RUST
   make olddefconfig
   diff -u ../config.$CARCH .config || :
@@ -96,7 +99,7 @@ EOF
   local _opt
   # Built in: spawned kernels boot container images without modules, and
   # kerf exec needs the vsock transport inside them
-  for _opt in MULTIKERNEL MKTTY DAXFS VSOCKETS MULTIKERNEL_VSOCKETS; do
+  for _opt in MULTIKERNEL MKTTY DAXFS VSOCKETS MULTIKERNEL_VSOCKETS KEXEC_VMLINUX_VERIFY_SIG; do
     [[ $(scripts/config -s $_opt) = y ]] || { echo "CONFIG_$_opt not enabled"; return 1; }
   done
 
