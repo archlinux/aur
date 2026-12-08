@@ -1,0 +1,21 @@
+pkgbase = web-cache-vulnerability-scanner-bin
+	pkgdesc = Scanner for web cache poisoning vulnerabilities (wcvs)
+	pkgver = 2.0.0
+	pkgrel = 1
+	url = https://github.com/hackmanit/web-cache-vulnerability-scanner
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	depends = glibc
+	provides = web-cache-vulnerability-scanner
+	conflicts = web-cache-vulnerability-scanner
+	options = !strip
+	options = !debug
+	source = web-cache-vulnerability-scanner-2.0.0-LICENSE::https://raw.githubusercontent.com/hackmanit/web-cache-vulnerability-scanner/2.0.0/LICENSE
+	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+	source_x86_64 = web-cache-vulnerability-scanner-2.0.0-x86_64.tar.gz::https://github.com/hackmanit/web-cache-vulnerability-scanner/releases/download/2.0.0/web-cache-vulnerability-scanner_2.0.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = b24f9bf18fc10b3f805b9b719411ccecbe1f40a619c242b9eefc4365b5dc4a58
+	source_aarch64 = web-cache-vulnerability-scanner-2.0.0-aarch64.tar.gz::https://github.com/hackmanit/web-cache-vulnerability-scanner/releases/download/2.0.0/web-cache-vulnerability-scanner_2.0.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = bac8d7beb5a388ed67d4733eee8b6aada1ef855cbb02c55a682b84b8bbee486e
+
+pkgname = web-cache-vulnerability-scanner-bin
