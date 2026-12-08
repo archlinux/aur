@@ -1,0 +1,23 @@
+pkgbase = clipen-bin
+	pkgdesc = Pure-Rust headless 2D NURBS, SVG and .ai vector CAD engine, CLI and MCP server
+	pkgver = 0.6.0
+	pkgrel = 1
+	url = https://github.com/wrong-nebula/clipen
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	license = Apache-2.0
+	provides = clipen
+	conflicts = clipen
+	options = !strip
+	options = !debug
+	source_x86_64 = clipen-0.6.0-linux-x86_64-musl.tar.gz::https://github.com/wrong-nebula/clipen/releases/download/v0.6.0/clipen-linux-x86_64-musl.tar.gz
+	source_x86_64 = clipen-LICENSE-MIT::https://github.com/wrong-nebula/clipen/raw/v0.6.0/LICENSE-MIT
+	sha256sums_x86_64 = db6864b8a6d522de1b142918a99ecf3ff94fedf2669e8523538e1358ebd7b0b5
+	sha256sums_x86_64 = d00215658cde5d6c81af811453424f93cf04c60c7233cb82440c522cf1f04337
+	source_aarch64 = clipen-0.6.0-linux-aarch64-musl.tar.gz::https://github.com/wrong-nebula/clipen/releases/download/v0.6.0/clipen-linux-aarch64-musl.tar.gz
+	source_aarch64 = clipen-LICENSE-MIT::https://github.com/wrong-nebula/clipen/raw/v0.6.0/LICENSE-MIT
+	sha256sums_aarch64 = 3044f86a57725c3b7f4ed2e00c2e0fcf81fd2e4b86565f2c8f4a82a557b51080
+	sha256sums_aarch64 = d00215658cde5d6c81af811453424f93cf04c60c7233cb82440c522cf1f04337
+
+pkgname = clipen-bin
