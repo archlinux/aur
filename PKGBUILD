@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=tsuru-client-bin
-pkgver=1.38.1
+pkgver=1.39.0
 pkgrel=1
 pkgdesc="Command-line client for the Tsuru PaaS"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/tsuru/t
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/tsuru_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/tsuru_${pkgver}_linux_arm64.tar.gz")
 sha256sums=('047e4f042a8441f2b58bc4181a1d167bc462870f511b3b82f71d9ef3104c1a3e')
-sha256sums_x86_64=('7d8ca839ba420a533b735750ac2b1ee534cfa10b632cb35c3dd3539ed0125dd6')
-sha256sums_aarch64=('f0d419b42ee5e082b69e091ca82485d001d0d8611d5a5c3b2af21ad67350fed8')
+sha256sums_x86_64=('64af1b60c3bf2f1babfa0080c065a9f5d65de937e4bc5ec488105a6135d30bd3')
+sha256sums_aarch64=('5742480a0c845065d0ae05d3b57ac032a37cee5677eff0e0d13c1e404ad21aca')
 
 package() {
   install -Dm755 "tsuru" "${pkgdir}/usr/bin/tsuru"
