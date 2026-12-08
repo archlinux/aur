@@ -1,7 +1,7 @@
 pkgbase = reflective-rapidjson
 	pkgdesc = Code generator for serializing/deserializing C++ objects to/from JSON using Clang and RapidJSON
 	pkgver = 0.0.17
-	pkgrel = 2
+	pkgrel = 4
 	url = https://github.com/Martchus/reflective-rapidjson
 	arch = x86_64
 	license = GPL-2.0-or-later
@@ -35,3 +35,7 @@ pkgname = reflective-rapidjson
 	depends = libLLVM.so
 	optdepends = boost: use Boost.Hana instead of code generator
 	optdepends = reflective-rapidjson-doc: API documentation
+
+pkgname = reflective-rapidjson-doc
+	pkgdesc = Code generator for serializing/deserializing C++ objects to/from JSON using Clang and RapidJSON - API documentation
+	depends = 
