@@ -1,6 +1,8 @@
-*
-!.gitignore
-!PKGBUILD
-!.SRCINFO
-!koharu.png
-!koharu.desktop
+# Only excludes, no "!" negations: github-actions-deploy-aur copies the
+# package directory with rsync --filter=':- .gitignore', and rsync does not
+# understand gitignore's negation (a "*" + "!PKGBUILD" list copies nothing).
+/src/
+/pkg/
+*.deb
+*.pkg.tar*
+*.log
