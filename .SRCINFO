@@ -1,6 +1,6 @@
 pkgbase = nyala-bin
 	pkgdesc = A browser for the terminal.
-	pkgver = 0.2.1
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://nyala.wimpys.world/
 	license = BlueOak-1.0.0
@@ -8,10 +8,10 @@ pkgbase = nyala-bin
 	conflicts = nyala
 	provides = nyala
 	arch = aarch64
-	source_aarch64 = https://github.com/wimpysworld/nyala/releases/download/v0.2.1/nyala_0.2.1_arm64.tar.gz
-	sha256sums_aarch64 = dca7d22d48a543824209b7e18acdf38e1b7c815e97d61cfe16fe82336b2d0664
+	source_aarch64 = https://github.com/wimpysworld/nyala/releases/download/v0.3.0/nyala_0.3.0_arm64.tar.gz
+	sha256sums_aarch64 = 318cd1adac35518ebb548f86fd218060db409bab389eabfba9cd4177b71ac9c5
 	arch = x86_64
-	source_x86_64 = https://github.com/wimpysworld/nyala/releases/download/v0.2.1/nyala_0.2.1_amd64.tar.gz
-	sha256sums_x86_64 = 2565344b71e562e2ace88f9baf95c3c023edfac54f24df8b25c636cc6ed64791
+	source_x86_64 = https://github.com/wimpysworld/nyala/releases/download/v0.3.0/nyala_0.3.0_amd64.tar.gz
+	sha256sums_x86_64 = 1dd4a0c89d4e276d4f55c05daf890fda5eac9249fcb238e0fdf24a96f55e06b8
 	
 pkgname = nyala-bin
