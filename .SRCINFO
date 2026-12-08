@@ -1,6 +1,6 @@
 pkgbase = vectorcraft-git
 	pkgdesc = vibe coded clean-room reimplementation of Adobe Illustrator (Git HEAD)
-	pkgver = 0.14.0.r505.g22c83b5
+	pkgver = 0.21.0.r20449.g90fa68c
 	pkgrel = 1
 	url = https://getartcraft.com/apps/vectorcraft
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = vectorcraft-git
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = libgcc
-	provides = vectorcraft=0.14.0.r505.g22c83b5
+	provides = vectorcraft=0.21.0.r20449.g90fa68c
 	conflicts = vectorcraft
 	source = git+https://github.com/storytold/vectorcraft.git
 	sha256sums = SKIP
