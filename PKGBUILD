@@ -6,7 +6,7 @@ pkgname=('python-ultralytics')
 _pkgname='ultralytics'
 pkgver=8.4.230
 _pkgdir=${_pkgname}-${pkgver}
-pkgrel=1
+pkgrel=2
 pkgdesc="Object detection, multi-object tracking, instance segmentation, pose estimation and image classification."
 url="https://github.com/ultralytics/ultralytics"
 depends=(
@@ -32,11 +32,11 @@ depends=(
   'python-sentry_sdk'
   'python-flatbuffers'
   'yt-dlp'
-  'python-onnx'
-  'python-tensorflow')
+  'python-onnx')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 checkdepends=(ipython)
-optdepends=('ipython: notebook output for environment checks')
+optdepends=('ipython: notebook output for environment checks'
+            'python-tensorflow: TensorFlow model export and inference')
 license=('AGPL-3.0-or-later')
 arch=('any')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/ultralytics/ultralytics/archive/refs/tags/v${pkgver}.tar.gz"
