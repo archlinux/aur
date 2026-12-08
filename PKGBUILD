@@ -1,15 +1,15 @@
 # Maintainer: lumexren <lumexren@gmail.com>
 
 pkgname=vulcanium
-pkgver=158.0.8127.36
-pkgrel=5
+pkgver=159.0.8154.58
+pkgrel=1
 _launcher_ver=8
 _manual_clone=0
 _system_clang=1
 # Check the CRUBIT_REVISION found in tools/rust/update_rust.py
 #_crubit_rev=20dc640430bd60ff2f7f8dbf69c311c5f807adde
 # The commit above cannot be built successfully, use the last known good commit for stable toolchain
-_crubit_rev=d757594f6f7ac27c0cf9c8ea63d9136f8e1f77ae
+_crubit_rev=6cdbd6b427cbaf539e32c84d8df42a4830981304
 pkgdesc="Chromium with native Wayland Vulkan rendering and Vulkan Video decoding/encoding"
 arch=('x86_64')
 url="https://github.com/lumexren/vulcanium"
@@ -88,8 +88,8 @@ source=(https://commondatastorage.googleapis.com/chromium-browser-official/chrom
         "git+https://chromium.googlesource.com/external/github.com/google/crubit.git#commit=$_crubit_rev"
         https://github.com/foutrelis/chromium-launcher/archive/v$_launcher_ver/chromium-launcher-$_launcher_ver.tar.gz
         "git+https://github.com/lumexren/vulcanium.git")
-sha256sums=('8a93030a68231ea046479c47d6b26dfae43becef1b5343cf95f8146109291d6d'
-            'fa10e66c8078c2e02cf7e1df0810b7c7d77b89592cc27fca7a756cc4a5ba06cb'
+sha256sums=('14785ef091598166f20dcd3b787f0e945929db56150010febecc5c7fdf5349c6'
+            'SKIP'
             '213e50f48b67feb4441078d50b0fd431df34323be15be97c55302d3fdac4483a'
             'SKIP')
 
@@ -194,9 +194,6 @@ prepare() {
   # Credit: https://github.com/ungoogled-software/ungoogled-chromium/pull/3837
   patch -Np1 -i "$srcdir/vulcanium/arch/chromium-150-revert-avx-flag-change.patch"
 
-  # To unbundle simdutf
-  patch -Np1 -i "$srcdir/vulcanium/arch/chromium-147-simdutf-8.0-base-char.patch"
-
   patch -Np1 -i "$srcdir/vulcanium/arch/chromium-152-unbundle-minizip-undo-unicode.patch"
 
   patch -Np1 -i "$srcdir/vulcanium/arch/chromium-152-unbundle-opus-devtools.patch"
@@ -233,11 +230,17 @@ prepare() {
     done < "$_vpatch_dir/series"
   fi
 
-  msg2 "Applying Vulcanium internal logo assets"
-  "$srcdir/vulcanium/scripts/apply-branding-icons.sh" vulcanium ./ "$srcdir/vulcanium"
-
   # The unbundled brotli doesn't provide brotli:headers
   sed -i '/brotli:headers/ d' third_party/pdfium/core/fxcodec/BUILD.gn
+
+  # The unbundled zstd.gn doesn't define a :headers target (needed by net/ and caspian/)
+  cat >> build/linux/unbundle/zstd.gn <<'EOF'
+
+group("headers") {
+  public_configs = [ ":system_zstd" ]
+  public_deps = [ ":zstd_headers" ]
+}
+EOF
 
   # Link to system tools required by the build
   mkdir -p third_party/node/linux/node-linux-x64/bin \
@@ -369,6 +372,7 @@ build() {
       'clang_use_chrome_plugins=false'
       "clang_version=\"$_clang_version\""
       'chrome_pgo_phase=2'
+      'use_alloc_token=false'
       'v8_metagen_libclang_so="/usr/lib/libclang.so"'
       "v8_metagen_libclang_bindings_dir=\"$_site_packages\""
     )
@@ -568,12 +572,18 @@ EOF
   cp "${toplevel_files[@]/#/out/Release/}" "$pkgdir/usr/lib/vulcanium/"
   install -Dvm644 -t "$pkgdir/usr/lib/vulcanium/locales" out/Release/locales/*.pak
 
-  for size in 16 24 32 48 64 128 256; do
-    install -Dvm644 "$srcdir/vulcanium/assets/icons/vulcanium/${size}.png" \
+  for size in 24 48 64 128 256; do
+    install -Dvm644 "chrome/app/theme/chromium/product_logo_${size}.png" \
       "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/vulcanium.png"
   done
-  install -Dvm644 "$srcdir/vulcanium/assets/icons/vulcanium.svg" \
-    "$pkgdir/usr/share/icons/hicolor/scalable/apps/vulcanium.svg"
+  for size in 16 32; do
+    install -Dvm644 "chrome/app/theme/default_100_percent/chromium/product_logo_${size}.png" \
+      "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/vulcanium.png"
+  done
+  if [[ -f chrome/app/theme/chromium/product_logo.svg ]]; then
+    install -Dvm644 chrome/app/theme/chromium/product_logo.svg \
+      "$pkgdir/usr/share/icons/hicolor/scalable/apps/vulcanium.svg"
+  fi
 
   install -Dvm644 LICENSE "$pkgdir/usr/share/licenses/vulcanium/LICENSE"
 }
