@@ -1,7 +1,7 @@
 pkgbase = perl-filter-signatures
 	pkgdesc = Filter::signatures
 	pkgver = 0.19
-	pkgrel = 1
+	pkgrel = 2
 	url = https://metacpan.org/release/Filter-signatures
 	arch = any
 	license = GPL

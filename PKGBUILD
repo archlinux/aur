@@ -1,7 +1,7 @@
 # Maintainer: John Regan <john@jrjrtech.com>
 pkgname=perl-filter-signatures
 pkgver=0.19
-pkgrel=1
+pkgrel=2
 pkgdesc='Filter::signatures'
 _dist=Filter-signatures
 arch=('any')
