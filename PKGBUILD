@@ -2,7 +2,7 @@
 # Installs the prebuilt uplink binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-uplink-bin
 _app=uplink
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="A clean network manager: Wi-Fi, wired and VPN connections on one screen, with Rosé Pine themes (prebuilt binary)"
 arch=('x86_64')
@@ -13,12 +13,13 @@ provides=('soroi-uplink')
 conflicts=('soroi-uplink' 'uplink')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('3b18d2f934fb96e7fcf6e9c066faa4309b458c9ab84009b97bdcfe723f26d059')
+sha256sums_x86_64=('67c5bdea88664269facd7951ed0b8aaf3e4eb2d29a16fb01733dea0dc9e35b6a')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
   install -Dm755 uplink "$pkgdir/usr/bin/uplink"
   install -Dm644 uplink.desktop "$pkgdir/usr/share/applications/uplink.desktop"
+  install -Dm644 uplink.shortcuts "$pkgdir/usr/share/beacon/shortcuts/uplink.shortcuts"
   for s in 32 48 64 128 256 512; do
     install -Dm644 "icons/uplink-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/uplink.png"
   done
