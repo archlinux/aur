@@ -3,7 +3,7 @@
 pkgname=gnatcoll-core
 pkgdesc='Gnat components collection - Core packages.'
 pkgver=27.0w
-pkgrel=2
+pkgrel=3
 epoch=1
 
 url='https://github.com/AdaCore/gnatcoll-core'
@@ -23,6 +23,18 @@ source=(https://github.com/charlie5/archlinux-gnatstudio-support/raw/refs/heads/
 sha256sums=(040986aa04626e6f253840bee4c30b219974e72a2f604ed29779e3588122d392)
 
 _gnatcoll_core_src=gnatcoll-core-27.0w-20260324-16311-src
+
+
+prepare()
+{
+   cd $srcdir/$_gnatcoll_core_src
+
+   # Pass GPRBUILD_OPTIONS, and so makepkg's flags, to gprbuild. The Makefile doesn't use it, and the build script
+   # parses '--gpr-opts' but then runs gprbuild without them.
+   #
+   sed -i 's/^ --enable-shared=$(ENABLE_SHARED)$/& --gpr-opts $(GPRBUILD_OPTIONS)/' Makefile
+   sed -i 's/status = gpr.build(\[\])/status = gpr.build(args.gpr_opts)/'      gprproject/__init__.py
+}
 
 
 build()

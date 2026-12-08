@@ -1,7 +1,7 @@
 pkgbase = gnatcoll-core
 	pkgdesc = Gnat components collection - Core packages.
 	pkgver = 27.0w
-	pkgrel = 2
+	pkgrel = 3
 	epoch = 1
 	url = https://github.com/AdaCore/gnatcoll-core
 	arch = x86_64
