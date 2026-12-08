@@ -4,7 +4,7 @@
 # Contributor: Peter Reschenhofer <peterreschenhofer at gmail dot com>
 
 pkgname=gams
-pkgver=54.7.0
+pkgver=55.1.0
 pkgrel=1
 pkgdesc='A high-level modeling system for mathematical optimization'
 arch=('x86_64')
@@ -17,7 +17,7 @@ options=('!strip')
 # Official GAMS CDN, as linked from https://gams.com/download/
 source=("$pkgname-$pkgver.exe::https://d37drm4t2jghv5.cloudfront.net/distributions/$pkgver/linux/linux_x64_64_sfx.exe"
   "gams-studio.desktop")
-sha256sums=('9cbb7c11da0bce51825c3e67985bb149214a7a415c8c42c2c639a0919a1b4bd2'
+sha256sums=('7bb552b99cf30f0ea9c5767bf0583b9b33a95282457f843f4898e71a7b2f353d'
             'e05cf76f5980b5a44c35dd812afafde262a53a00fc9fa89bcbca68e26a8edb16')
 
 package() {
