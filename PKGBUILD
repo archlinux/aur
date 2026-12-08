@@ -1,6 +1,6 @@
 # Maintainer: Kristofer Lund <kristoferlund@users.noreply.github.com>
 pkgname=ostt-vulkan-bin
-pkgver=0.0.39
+pkgver=0.0.40
 pkgrel=1
 pkgdesc="Open Speech-to-Text: terminal app for recording and transcribing audio (prebuilt binary, AMD/Intel Vulkan build)"
 arch=('x86_64')
@@ -22,7 +22,7 @@ source=("ostt-${pkgver}-vulkan.tar.gz::${url}/releases/download/v${pkgver}/ostt-
         'ostt.bash'
         '_ostt'
         'ostt.fish')
-sha256sums=('18f2e6b01b98ed721d49fa46dd24be8fbb561d77249085b03a94099c44d55c45'
+sha256sums=('14119c9bb2232e4f8eb998a49a74f8613246cab325adacc8dd84bf17d4c0e354'
             '8bcb6bd9c06c2cce21a54db8e1455c1aa154275667828f772dd74d03272e65bd'
             '0c9c236bfb238cda3883a6a3dd1e9b6cec8886856507348542ca79e22bf7a79a'
             'ed014d8a47ffb207bea22f9d17c60871ecdd33a74618d76a003d2c33d6bcb221'
