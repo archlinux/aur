@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=rustconn
 _app_id=io.github.totoshko88.RustConn
-pkgver=0.26.9
+pkgver=0.27.3
 pkgrel=1
 pkgdesc="Modern connection manager for SSH, RDP, VNC, SPICE and more"
 arch=('x86_64')
@@ -57,7 +57,7 @@ optdepends=(
   'waypipe: Wayland application forwarding for SSH connections'
 )
 source=("RustConn-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('01f0fdad1c867c6cf9ffa0f20626c37ab336707a5ef9ddf3f9efe021d4317308')
+sha256sums=('4e3ecbf5931ab18907c57d1a2a6bcc903e2fb29faf56ecf1a0bca070a16c6880')
 
 prepare() {
   cd "RustConn-$pkgver"
@@ -73,7 +73,6 @@ build() {
   export ZSTD_SYS_USE_PKG_CONFIG=1
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
-  export CARGO_PROFILE_RELEASE_LTO=true
   export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
   cargo build --frozen --release \
     -p "$pkgname" --features adw-1-10,gtk-4-24,vte-0-84,web-embedded \
