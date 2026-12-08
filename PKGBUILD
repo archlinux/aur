@@ -2,7 +2,7 @@
 
 pkgbase=zfs-assistant
 pkgname=(zfs-assistant zfs-assistant-cli)
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc='Manage OpenZFS pools, datasets, snapshots and backups'
 arch=(x86_64 aarch64)
@@ -10,7 +10,7 @@ url='https://gitlab.com/zfs-assistant/zfs-assistant'
 license=(GPL-3.0-or-later)
 makedepends=(cargo cmake pkgconf qt6-base qt6-svg qt6-tools)
 source=("$pkgbase-$pkgver.tar.gz::$url/-/archive/$pkgver/$pkgbase-$pkgver.tar.gz")
-sha256sums=('22d4c41b4449e686c8ccfce24158fe1468e7f10dceaf85cf8eec10563fbc8b74')
+sha256sums=('f44063fce50fc44ab80f520272722d50ba9af47f18c3932da08f2372eb67e412')
 
 prepare() {
     cd "$pkgbase-$pkgver"
