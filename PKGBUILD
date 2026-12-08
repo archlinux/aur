@@ -3,7 +3,7 @@
 _pkgname=qwen-code
 pkgname=${_pkgname}-bin
 _name=qwen
-pkgver=0.29.5
+pkgver=0.29.6
 pkgrel=1
 pkgdesc="Open-source AI agent originally based on Gemini CLI by QwenLM"
 arch=('x86_64' 'aarch64')
@@ -22,9 +22,9 @@ source_x86_64=("${_pkgname}-${pkgver}-linux-x64.tar.gz::${url}/releases/download
 source_aarch64=("${_pkgname}-${pkgver}-linux-arm64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-linux-arm64.tar.gz"
                 "system-defaults.json")
 
-b2sums_x86_64=('0364fabeb6857d1320d717e35da7ac5861ec939dbdefadf50f0f74077f11b58bbb54e520c097796d72697ee12dad8a5c5156a6871abc561fb1b499214e223153'
+b2sums_x86_64=('5e4abaed617c51b1bb06047242f22ec67434104b679203443ed7eae12a31f9716941e06e8ea5c14a9eb5074bb33fe92a880fddc3c8287c9e4a95449a9a885b94'
                '30c86151e58bd11bd1d39238646aae2dd8bc743ca2a03b64371a9dc36eae81c3acade6f39fe0235b0e7f8b059c7181d04ae5d134a3a316e0f9b3815b8f197bee')
-b2sums_aarch64=('097651f4b019400977f02d6828aeffc9e7c0363799bc70ae707c3d43828f0ae8160116a2a1b4deebe1ee1899da7f5915bc9aabfe9c71882d3ee719fdadcb0b86'
+b2sums_aarch64=('7418e6b10c68f97b46aa1027bcd4344fe32a8a8873b67b1b94ccdcc8abb4156b3974c4501b190f76adbad1d9c87514ae82d774852ccd76f89ac263e3f1329ade'
                 '30c86151e58bd11bd1d39238646aae2dd8bc743ca2a03b64371a9dc36eae81c3acade6f39fe0235b0e7f8b059c7181d04ae5d134a3a316e0f9b3815b8f197bee')
 
 package() {
