@@ -6,7 +6,7 @@
 # Contributor: sekret
 
 pkgname=roomeqwizard-beta
-pkgver=5.40.beta.153
+pkgver=5.40.beta.155
 pkgrel=1
 pkgdesc="A room acoustics analysis software for measuring and analysing room and loudspeaker responses"
 arch=('x86_64' 'aarch64')
@@ -21,8 +21,8 @@ source=(
     "https://www.roomeqwizard.com/Sampledata.mdat"
 )
 
-sha512sums=('9465db0a8b9844dd817260814148469ec41686bd9b1ed16bfcf40268bacb83a8bfba07af203c801ff2ea74d272b7ee9a81b6b48189add590929626e71f08a63d'
-            '79214c2c9e35dc2dfbc926b37c058ed8a67edc156823c25b353492379aa542534997b0ca94676921252d6152bfe4fb1196c7c6df16645f14ce9ffbd8e9859770')
+sha256sums=('e5e075ed39df88221c817e876d783b1f9a3d2968133849273be6c6541d612db8'
+            '53174595f4363700da5d94ec6ea92812dacf95591007498936161f6903b651b5')
 
 package() {
   export INSTALL4J_JAVA_HOME_OVERRIDE=/usr/lib/jvm/default
