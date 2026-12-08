@@ -1,6 +1,6 @@
 pkgbase = slskr-bin
 	pkgdesc = Rust Soulseek daemon with bundled Web UI
-	pkgver = 0.2.104
+	pkgver = 0.2.107
 	pkgrel = 3
 	url = https://github.com/snapetech-org/slskr
 	arch = x86_64
@@ -17,9 +17,9 @@ pkgbase = slskr-bin
 	sha256sums = 308ec26e906beb290ae7a18ca3a8f1a898cee0591923da3ac0d66d0791d9da25
 	sha256sums = 384dc783fd133eadcee6d9575eb41209fd231bd0728b815a5cf4af2ff6c43629
 	sha256sums = efbe26e7b0765a17276981f4694d30d3174cba6799588e7ae6590acdd1fe73d9
-	source_x86_64 = slskr-v0.2.104-x86_64-unknown-linux-gnu.tar.gz::https://github.com/snapetech-org/slskr/releases/download/v0.2.104/slskr-v0.2.104-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 632409faa577f976da4f80cc5871b513f830e9b1013316fde4ba01a3cd7f7c34
-	source_aarch64 = slskr-v0.2.104-aarch64-unknown-linux-gnu.tar.gz::https://github.com/snapetech-org/slskr/releases/download/v0.2.104/slskr-v0.2.104-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = c611d6e9b14f0f20698a0a98e01ff2fd48341ec6f22d79b7a525baeb6987ee17
+	source_x86_64 = slskr-v0.2.107-x86_64-unknown-linux-gnu.tar.gz::https://github.com/snapetech-org/slskr/releases/download/v0.2.107/slskr-v0.2.107-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 20e64d1ff1ab048388a09bcfacae67ac700dc696b859cbfa6b61dcf3ef0e559b
+	source_aarch64 = slskr-v0.2.107-aarch64-unknown-linux-gnu.tar.gz::https://github.com/snapetech-org/slskr/releases/download/v0.2.107/slskr-v0.2.107-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = e3e9daff1f75fbdbe244cd889c729d8755461df37d1eb86ca02e580462381c11
 
 pkgname = slskr-bin
