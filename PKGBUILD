@@ -1,68 +1,54 @@
 # Maintainer: Moabeat <moabeat@berlin.de>
 
 pkgname=beaver-notes
-pkgver=4.4.0
+pkgver=5.0.1
 pkgrel=1
-epoch=
 pkgdesc="Your Personal Note-Taking Haven for Privacy and Efficiency"
-_electron=electron39
 arch=('x86_64')
 url="https://www.beavernotes.com/"
 license=('MIT')
-depends=("$_electron" 'hicolor-icon-theme')
-makedepends=('asar' 'npm' 'yarn' 'nodejs' 'libxcrypt-compat')
-provides=('beaver-notes')
-source=("$pkgname-$pkgver.tar.gz::https://github.com/Daniele-rolli/Beaver-Notes/archive/refs/tags/$pkgver.tar.gz"
+depends=(
+    'alsa-lib'
+    'cairo'
+    'dbus'
+    'fontconfig'
+    'gdk-pixbuf2'
+    'glib2'
+    'gtk3'
+    'hicolor-icon-theme'
+    'libgcc'
+    'libsoup3'
+    'openssl'
+    'systemd-libs'
+    'webkit2gtk-4.1'
+)
+makedepends=('cargo' 'npm' 'yarn' 'nodejs' 'git')
+options=('!lto')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/Beaver-Notes/Beaver-Notes/archive/refs/tags/v$pkgver.tar.gz"
         "beaver-notes.desktop")
-b2sums=('700893c47df9787f78afae3bb1e3735a4c575469c6e2dfc8b62b569e936a49722fb9c218ffc8d90465b1ab3082f6512b49a7938129a89c71f37d1c20ca78778b'
-        'f8aa4e47ede5efc642c97fb30dd483c9e120b58f05964711c0c2bce831c90e0129f5c0ec544a47bcd769159eb1dadd79ccfe34311436e56208ac2af4567cab51')
+b2sums=('9194a008bdd96b8126e3f8bfa10ec11cfad9ed0f800d272d6933265a0c4a1a18fb897ba8a382bb31d5216af5c9c609d20c60927c80033b6a38f482cffb42d5e2'
+        '3dc55567b3954fe8ab5576d4050853f89fe3fabd7fb004aee8e785ac2b8b122256eeb81c0d57d86701ea567e26fad08aae9e0b428da2b82369c831db6fb15be4')
 
 prepare() {
-    	_ver="$(</usr/lib/${_electron}/version)"
-    	cd "Beaver-Notes-$pkgver"
-    	yarn install
+    cd "Beaver-Notes-$pkgver"
+    export RUSTUP_TOOLCHAIN=stable
+    yarn install --frozen-lockfile
+    cargo fetch --locked --manifest-path src-tauri/Cargo.toml \
+        --target "$(rustc --print host-tuple)"
 }
 
 build() {
-	cd "Beaver-Notes-$pkgver"
-
-	# Build the application
-	yarn build
-	yarn electron-builder build \
-		--config electron-builder.config.cjs \
-		--linux deb $dist \
-		-c.electronDist=/usr/lib/"$_electron" \
-		-c.electronVersion="$_ver"
+    cd "Beaver-Notes-$pkgver"
+    export RUSTUP_TOOLCHAIN=stable
+	yarn build --no-bundle
 }
 	
 package() {
 	cd "Beaver-Notes-$pkgver"
 
-	local i686=linux-ia32-unpacked x86_64=linux-unpacked aarch64=linux-arm64-unpacked
-
-	# Install wrapper
-    	install -Dm755 /dev/null "${pkgdir}/usr/bin/$pkgname"
-    	cat >>"${pkgdir}/usr/bin/$pkgname" <<EOD
-#! /usr/bin/sh
-exec $_electron /usr/lib/beaver-notes "\$@"
-EOD
-
-	# Copy full application to destiation directory
-    	install -d "$pkgdir/usr/lib/$pkgname/"
-    	asar e "dist/${!CARCH}/resources/app.asar" "$pkgdir/usr/lib/$pkgname/"
-	
-	# Remove unneccesary assets to prevent errors
-	rm -rf "$pkgdir/usr/lib/$pkgname/.gitbook"
-
-	# Install desktop file
+    install -Dm 755 src-tauri/target/release/beaver-notes "$pkgdir"/usr/bin/beaver-notes
 	install -Dm 644 ../beaver-notes.desktop "$pkgdir"/usr/share/applications/beaver-notes.desktop
-	
-	# Install icons
-  	for i in 32 64 128 256 512 1024; do
-    		install -Dm644 "dist/.icon-set/icon-linux_${i}.png" \
-      		"$pkgdir/usr/share/icons/hicolor/${i}x${i}/apps/$pkgname.png"
-  	done
-
-	# Install license
+    install -Dm644 "buildResources/icon.png" \
+      		"$pkgdir/usr/share/icons/hicolor/512x512/apps/$pkgname.png"
 	install -Dm 644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
