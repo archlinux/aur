@@ -1,0 +1,23 @@
+pkgbase = cml-bin
+	pkgdesc = Continuous Machine Learning: CI/CD for machine learning projects
+	pkgver = 0.20.6
+	pkgrel = 1
+	url = https://github.com/iterative/cml
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	provides = cml
+	conflicts = cml
+	options = !strip
+	options = !debug
+	source = cml-0.20.6-LICENSE::https://raw.githubusercontent.com/iterative/cml/v0.20.6/LICENSE
+	sha256sums = 15288d6b8ed3d61dc63c43ac0de19e8944e6428565856e871b05fedf5ab98d3d
+	source_x86_64 = cml-0.20.6-x86_64::https://github.com/iterative/cml/releases/download/v0.20.6/cml-linux-x64
+	sha256sums_x86_64 = 74621a15b0c2cdd2b7751c5eb91228b10661fb0ec21b1564d1146820b5792655
+	source_aarch64 = cml-0.20.6-aarch64::https://github.com/iterative/cml/releases/download/v0.20.6/cml-linux-arm64
+	sha256sums_aarch64 = 541b42f1da88d9ca46fb665d5319e93c099d54b4040547524a4b5e4523b355b9
+
+pkgname = cml-bin
