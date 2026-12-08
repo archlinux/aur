@@ -1,7 +1,7 @@
 pkgbase = bibata-material-cursor-theme-bin
 	pkgdesc = Bibata cursor themes using Material Design 3's tonal color system
-	pkgver = 1.5.0
-	pkgrel = 3
+	pkgver = 1.6.0
+	pkgrel = 1
 	url = https://github.com/SakibShahariar/material-bibata-cursor
 	arch = any
 	license = MIT
@@ -10,11 +10,11 @@ pkgbase = bibata-material-cursor-theme-bin
 	provides = bibata-cursor-theme
 	conflicts = bibata-material-cursor-theme
 	options = !strip
-	source = https://github.com/SakibShahariar/material-bibata-cursor/releases/download/v1.5.0/bibata-material-dark-v1.5.0.tar.gz
-	source = https://github.com/SakibShahariar/material-bibata-cursor/releases/download/v1.5.0/bibata-material-light-v1.5.0.tar.gz
-	source = LICENSE-upstream::https://raw.githubusercontent.com/SakibShahariar/material-bibata-cursor/refs/tags/v1.5.0/LICENSE
-	sha256sums = 8a0cfddd60787c65a078ce494b5708c1d68f3e576118fde0701949edb40cba04
-	sha256sums = db8e41025be52abd211de6485cb12b411058f7de811216bc0f495c7b04a1364b
+	source = https://github.com/SakibShahariar/material-bibata-cursor/releases/download/v1.6.0/bibata-material-dark-v1.6.0.tar.gz
+	source = https://github.com/SakibShahariar/material-bibata-cursor/releases/download/v1.6.0/bibata-material-light-v1.6.0.tar.gz
+	source = LICENSE-upstream::https://raw.githubusercontent.com/SakibShahariar/material-bibata-cursor/refs/tags/v1.6.0/LICENSE
+	sha256sums = b2cb51a7e78feed120185c5311e93b6665b5cb7e50378e35524bba39e07a1ec3
+	sha256sums = 3a94b13380652eaf84e916c8f457e454430636005568d5cf1e180bd0d1cc5f0a
 	sha256sums = f2088b19938f1e5a3e1049cf141130b410af889526c118898b80be581d7d926d
 
 pkgname = bibata-material-cursor-theme-bin
