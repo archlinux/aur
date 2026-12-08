@@ -1,6 +1,6 @@
 # Maintainer: Benigno B. Junior <benignobjunior@gmail.com>
 pkgname=skillshare
-pkgver=0.37.1
+pkgver=0.38.0
 pkgrel=1
 pkgdesc='Sync skills across all AI CLI tools with one command'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ depends=('glibc')
 makedepends=('go')
 conflicts=('skillshare-bin')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('2555749c68326dd80f597a13026b2c7bb776ef43b73e1d4ef8a588add4e8ebf3')
+sha256sums=('8b3b8e1262dd0a62d7ec54461880c548130e1a64096ce3c83b5fe99dbc1900fd')
 
 build() {
     cd "${pkgname}-${pkgver}"
