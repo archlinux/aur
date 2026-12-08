@@ -1,6 +1,6 @@
 pkgbase = clipwire-bin
 	pkgdesc = Sync the clipboard across Linux machines over TLS
-	pkgver = 0.1.21
+	pkgver = 0.1.22
 	pkgrel = 1
 	url = https://github.com/fredjunior54/clipwire
 	arch = x86_64
@@ -17,15 +17,11 @@ pkgbase = clipwire-bin
 	depends = libxi
 	optdepends = wl-clipboard: clipboard access on Wayland
 	optdepends = xclip: clipboard access on X11
-	provides = clipwire=0.1.21
+	provides = clipwire=0.1.22
 	conflicts = clipwire
 	options = !strip
 	options = !debug
-	source = https://github.com/fredjunior54/clipwire/releases/download/v0.1.21/clipwire-0.1.21-linux-x86_64.tar.gz
-	source = clipwire-0.1.21-icon.png::https://raw.githubusercontent.com/fredjunior54/clipwire/v0.1.21/assets/icon.png
-	source = clipwire.desktop
-	sha256sums = 1b9ddabf622d44190c530b865be53f124f771e3d1c06fe3523c1519b744fcfcc
-	sha256sums = ab104544dc906ce9a4b5ca5587b7f2bcc24d0f8e7d56f4294d91801f74d843fc
-	sha256sums = c87d2801e5fbb64816b2daf5c7dba0956b25df78d6fb85a60e4c52f42c412913
+	source = https://github.com/fredjunior54/clipwire/releases/download/v0.1.22/clipwire-0.1.22-linux-x86_64.tar.gz
+	sha256sums = 4d49b701a8df8f34b5c3ebf9eaeaf00fc7ac3d8a4001316ea5a571dd36cd297c
 
 pkgname = clipwire-bin

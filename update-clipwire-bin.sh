@@ -88,22 +88,14 @@ fi
 url=$upstream/releases/download/$tag/$name
 digest=$(jq -r --arg name "$name" --arg url "$url" '.assets[] | select(.name == $name and .browser_download_url == $url and .state == "uploaded") | .digest // empty' <<< "$release")
 if [[ ! $digest =~ ^sha256:[0-9a-f]{64}$ ]]; then done_msg 'The archive or its public SHA-256 digest is not ready; nothing changed.'; exit 0; fi
-log 'Download and verify the archive and packaging sources'
+log 'Download and verify the release archive'
 curl -fsSL --max-time 120 "$url" -o "$work/$name"
 printf '%s  %s\n' "${digest#sha256:}" "$work/$name" | sha256sum --check --status || fail 'Release archive SHA-256 mismatch.'
-icon=clipwire-$version-icon.png
-curl -fsSL --max-time 30 "https://raw.githubusercontent.com/$repo/$tag/assets/icon.png" -o "$work/$icon"
-cp -- clipwire.desktop "$work/"
-icon_hash=$(sha256sum "$work/$icon")
-desktop_hash=$(sha256sum "$work/clipwire.desktop")
-checksums=("${digest#sha256:}" "${icon_hash%% *}" "${desktop_hash%% *}")
-printf "    '%s'\n" "${checksums[@]}" > "$work/checksums"
-awk -v version="$version" -v checksums="$work/checksums" '
+awk -v version="$version" -v digest="${digest#sha256:}" '
     /^pkgver=/ { print "pkgver=" version; next }
     /^pkgrel=/ { print "pkgrel=1"; next }
-    /^sha256sums=\($/ { print; while (getline line < checksums) print line; skipping=1; next }
-    skipping && /^\)$/ { skipping=0 }
-    !skipping { print }
+    /^sha256sums=/ { printf "sha256sums=(\047%s\047)\n", digest; next }
+    { print }
 ' "$work/recipe" > "$work/PKGBUILD"
 log 'Generate .SRCINFO and verify the Arch package'
 (cd "$work" && makepkg --printsrcinfo > .SRCINFO && makepkg --verifysource && makepkg --cleanbuild)
