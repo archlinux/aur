@@ -1,0 +1,21 @@
+pkgbase = branchbox-bin
+	pkgdesc = Parallel, isolated dev environments with real containers and databases for humans and AI coding agents
+	pkgver = 0.13.4
+	pkgrel = 1
+	url = https://github.com/branchbox/branchbox
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	depends = bash
+	provides = branchbox
+	conflicts = branchbox
+	options = !strip
+	options = !debug
+	source_x86_64 = branchbox-0.13.4-x86_64.tar.gz::https://github.com/branchbox/branchbox/releases/download/v0.13.4/branchbox-0.13.4-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 2ad796b53269c8af599a27ce508d2dcfda0772e91caba1b1b345229cfcd335eb
+	source_aarch64 = branchbox-0.13.4-aarch64.tar.gz::https://github.com/branchbox/branchbox/releases/download/v0.13.4/branchbox-0.13.4-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = de5a1d12d53f999c7e8841cc759bc6db81a5650dfc6ca3a6af5dcdac9c9d5847
+
+pkgname = branchbox-bin
