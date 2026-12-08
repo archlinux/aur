@@ -2,7 +2,7 @@
 pkgname=ente-auth
 _app_id=io.ente.auth
 pkgver=4.4.27
-pkgrel=3
+pkgrel=4
 _flutter_ver=3.47.8  ## Check .github/actions/setup-flutter/action.yml for FLUTTER_VERSION
 pkgdesc="Open source 2FA authenticator, with end-to-end encrypted backups"
 arch=('x86_64' 'aarch64')
@@ -34,11 +34,6 @@ checkdepends=(
   'appstream'
   'desktop-file-utils'
 )
-
-# Disable LTO to avoid undefined symbols
-# libente_auth_frb.so: undefined symbol: ring_core_0_17_14__LIMB_is_zero
-options=('!lto')
-
 source=("git+https://github.com/ente/ente.git#tag=auth-v$pkgver"
         'git+https://github.com/simple-icons/simple-icons.git')
 sha256sums=('a5b0047c6e270f10c9b2f9d52e82b117f6058f0c703efe851aeac6b92aa39215'
@@ -77,6 +72,10 @@ build() {
   fvm dart --disable-analytics
 
   pushd rust
+
+  # libente_auth_frb.so: undefined symbol: ring_core_0_17_14__LIMB_is_zero
+  CFLAGS+=" -ffat-lto-objects"
+
   export RUSTUP_TOOLCHAIN=stable
 
   # codegen runs dart directly, add Flutter SDK bin to PATH
