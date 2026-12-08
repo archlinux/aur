@@ -1,6 +1,6 @@
 pkgbase = kifix
 	pkgdesc = KI-Shell-Assistent für Linux (PyQt6; Ollama, Anthropic oder OpenAI-kompatibel)
-	pkgver = 1.1.1
+	pkgver = 1.1.2
 	pkgrel = 1
 	url = https://github.com/wergosam/kifix
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = kifix
 	optdepends = polkit: grafische Passwortabfrage beim Installieren fehlender Programme
 	optdepends = ksshaskpass: grafische sudo-Passwortabfrage unter KDE
 	optdepends = ollama: systemweite lokale KI (sonst richtet kifix eine eigene im Home-Verzeichnis ein)
-	source = kifix-1.1.1.tar.gz::https://github.com/wergosam/kifix/archive/v1.1.1.tar.gz
-	sha256sums = 24711112bcd87c97ae73527ab9bd4d300fd569dd08bae8e50999ef9708783a76
+	source = kifix-1.1.2.tar.gz::https://github.com/wergosam/kifix/archive/v1.1.2.tar.gz
+	sha256sums = ebca9a27d85d9002cf14e122fd8ad085c59da13d8bdbb71603bc7b66a0454094
 
 pkgname = kifix
