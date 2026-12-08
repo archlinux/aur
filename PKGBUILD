@@ -2,7 +2,7 @@
 # Installs the prebuilt burrow binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-burrow-bin
 _app=burrow
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=1
 pkgdesc="A fast, keyboard-friendly file browser for Linux, with previews and a trash (prebuilt binary)"
 arch=('x86_64')
@@ -17,12 +17,13 @@ provides=('soroi-burrow')
 conflicts=('soroi-burrow' 'burrow')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('0c6cb3333224964b16594216fb567352f4d79e994bec57692844186908318343')
+sha256sums_x86_64=('0a446d82fffcb99b2880116fa3b4806e25a0b37420247ebce6fb95363fb6a4a3')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
   install -Dm755 burrow "$pkgdir/usr/bin/burrow"
   install -Dm644 burrow.desktop "$pkgdir/usr/share/applications/burrow.desktop"
+  install -Dm644 burrow.shortcuts "$pkgdir/usr/share/beacon/shortcuts/burrow.shortcuts"
   for s in 32 48 64 128 256 512; do
     install -Dm644 "icons/burrow-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/burrow.png"
   done
