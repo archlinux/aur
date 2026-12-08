@@ -13,14 +13,17 @@ depends=(
   glibc
   layer-shell-qt
   libcanberra
+  libdrm
   libgcc
+  libglvnd
   libinput
   libpulse
   libsecret
   libstdc++
-  'libtde>=0.3.0'
+  'libtde>=0.4.0'
   libxkbcommon
   lua
+  mesa
   openssh
   pam
   pango
