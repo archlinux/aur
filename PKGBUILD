@@ -1,7 +1,7 @@
 # Maintainer: Sean Snell <ssnell@lakecs.net>
 pkgname=smc-bridge-hrdctl
-pkgver=0.4.0
-pkgrel=2
+pkgver=0.5.0
+pkgrel=1
 pkgdesc="smc-bridge plugin and CLI for Ham Radio Deluxe's native TCP IP Server"
 arch=('any')
 url="https://github.com/dhtseany/smc-bridge-hrdctl"
@@ -10,7 +10,7 @@ depends=('python')
 optdepends=('smc-bridge: control HRD from the SMC-Mixer through the hrdctl plugin')
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/dhtseany/smc-bridge-hrdctl/archive/refs/tags/v$pkgver.tar.gz")
-sha512sums=('8e0ff9f6cefd8ed28de12d709bbf2a58e8633372f273a7a1ab02ee77b69a4c340a8d15508244e9eb09356be1e1bc1d4037b8892a54d530570a26c2bb7b5013e1')
+sha512sums=('37e875301c6dc31abf885b19f93c628ac3170fec668c6f08fe6ca01666ac78b440a3c969d2155b801a5ea287a7395fe0f2461015982b961839add81b2881d92b')
 
 build() {
   cd "$pkgname-$pkgver"
