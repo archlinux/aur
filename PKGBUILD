@@ -14,7 +14,7 @@ pkgrel=5
 epoch=1
 
 url='https://github.com/AdaCore/langkit'
-arch=(i686 x86_64)
+arch=(x86_64)
 license=('Apache-2.0 WITH LLVM-exception')
 options=(!lto)
 
