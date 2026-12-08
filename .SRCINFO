@@ -1,7 +1,7 @@
 pkgbase = ungoogled-vulcanium
 	pkgdesc = ungoogled-chromium with native Wayland Vulkan rendering and Vulkan Video decoding/encoding
-	pkgver = 158.0.8127.36
-	pkgrel = 5
+	pkgver = 159.0.8154.58
+	pkgrel = 1
 	url = https://github.com/lumexren/vulcanium
 	arch = x86_64
 	license = BSD-3-Clause
@@ -94,14 +94,14 @@ pkgbase = ungoogled-vulcanium
 	conflicts = vulcanium-bin
 	conflicts = ungoogled-vulcanium-bin
 	options = !lto
-	source = https://commondatastorage.googleapis.com/chromium-browser-official/chromium-158.0.8127.36-lite.tar.xz
-	source = git+https://chromium.googlesource.com/external/github.com/google/crubit.git#commit=d757594f6f7ac27c0cf9c8ea63d9136f8e1f77ae
-	source = ungoogled-chromium-158.0.8127.36-1.tar.gz::https://github.com/ungoogled-software/ungoogled-chromium/archive/158.0.8127.36-1.tar.gz
+	source = https://commondatastorage.googleapis.com/chromium-browser-official/chromium-159.0.8154.58-lite.tar.xz
+	source = git+https://chromium.googlesource.com/external/github.com/google/crubit.git#commit=6cdbd6b427cbaf539e32c84d8df42a4830981304
+	source = ungoogled-chromium-66abce4538136ae66fed6fee6beafbc9df9952e0.tar.gz::https://github.com/Ahrotahn/ungoogled-chromium/archive/66abce4538136ae66fed6fee6beafbc9df9952e0.tar.gz
 	source = https://github.com/foutrelis/chromium-launcher/archive/v8/chromium-launcher-8.tar.gz
 	source = git+https://github.com/lumexren/vulcanium.git
-	sha256sums = 8a93030a68231ea046479c47d6b26dfae43becef1b5343cf95f8146109291d6d
-	sha256sums = fa10e66c8078c2e02cf7e1df0810b7c7d77b89592cc27fca7a756cc4a5ba06cb
-	sha256sums = 7c6436fad80824245828b649ca776cb1c44f6827267858a7b1bb482ab62819c9
+	sha256sums = 14785ef091598166f20dcd3b787f0e945929db56150010febecc5c7fdf5349c6
+	sha256sums = SKIP
+	sha256sums = e0b3f46a1224386be7b8fcb2b81f57e69fed94bd1b5c8a3278af09f288eaf2e5
 	sha256sums = 213e50f48b67feb4441078d50b0fd431df34323be15be97c55302d3fdac4483a
 	sha256sums = SKIP
 
