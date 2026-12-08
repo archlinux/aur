@@ -7,7 +7,7 @@ pkgbase=gprbuild
 pkgdesc='Builder for multi-language systems.'
 pkgname=(libgpr gprbuild gprtools gprname)
 pkgver=27.0w
-pkgrel=3
+pkgrel=4
 epoch=1
 
 arch=(x86_64 aarch64)
@@ -122,11 +122,6 @@ package_gprbuild()
    # We don't need to distribute the installation script.
    #
    rm -f -- $pkgdir/usr/doinstall
-
-   # Install the knowledge base.
-   #
-   cp -fr $srcdir/$_gprconfig_kb_src/db \
-          $pkgdir/usr/share/gprconfig
 }
 
 
