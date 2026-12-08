@@ -2,7 +2,7 @@
 # Installs the prebuilt viewfinder binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-viewfinder-bin
 _app=viewfinder
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="Screenshots and screen recordings for Hyprland: select an area, mark it up or trim the video (prebuilt binary)"
 arch=('x86_64')
@@ -14,12 +14,13 @@ provides=('soroi-viewfinder')
 conflicts=('soroi-viewfinder')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('bf522e2b33a67da0f1949eb7a5281f756281501f8dc0a1174817888c7ab16ea1')
+sha256sums_x86_64=('d65606a26a3f7b73a42e4b06601a2a18518aa265fec17bce23b4daf625826e5c')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
   install -Dm755 viewfinder "$pkgdir/usr/bin/viewfinder"
   install -Dm644 viewfinder.desktop "$pkgdir/usr/share/applications/viewfinder.desktop"
+  install -Dm644 viewfinder.shortcuts "$pkgdir/usr/share/beacon/shortcuts/viewfinder.shortcuts"
   for s in 32 48 64 128 256 512; do
     install -Dm644 "icons/viewfinder-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/viewfinder.png"
   done
