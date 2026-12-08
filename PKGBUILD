@@ -1,9 +1,11 @@
 # Maintainer: illusory <becomeillusory@gmail.com>
 # 自用维护：Zed 汉化版的 x86-64-v3 自编译重打包版。
 #   与 zed-private-bin 的区别：
-#     zed-private-bin  = 重打包 x6nux-oss/zed-globalization 的通用 x86_64 产物
-#     zed-v3-bin       = 重打包 Become-ILLUSORY/zed-v3-build 的 x86-64-v3 自编译产物
-#   两者提供同名软件（provides=zed），只能装其一，故显式 conflicts。
+#     zed-private-bin = 重打包 LI-NA/zed-i18n 的 Ubuntu deb，装 /usr/bin/zedg，
+#                        provides=zedg，不冲突官方 zed，多语言合成包
+#     zed-v3-bin      = 重打包 Become-ILLUSORY/zed-v3-build 的 .pkg.tar.zst，
+#                       装 /usr/bin/zed，provides=zed，与官方 zed 互斥
+#   两者文件零重叠（zed vs zedg），可以同时安装。
 #
 #   上游是 .pkg.tar.zst（已是完整 pacman 包），直接解包重装，
 #   布局由我们的构建脚本按官方 docs/src/development/linux.md 决定：
@@ -15,7 +17,7 @@
 #   AMD Excavator(2015)+ / 全部 Zen。更老的 CPU 会 SIGILL。
 pkgname=zed-v3-bin
 pkgver=1.31.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Zed 编辑器汉化版（x86-64-v3 自编译重打包，需 AVX2 及以上 CPU）'
 arch=('x86_64')
 url='https://github.com/Become-ILLUSORY/zed-v3-build'
@@ -36,7 +38,7 @@ options=('!strip' '!debug')
 _zedver=1.31.0
 # 文件名随版本变化，用 :: 重命名为固定名，避免 pkgver 改动时 source 名漂移。
 source=("zed-v3-${pkgver}.pkg.tar.zst::https://github.com/Become-ILLUSORY/zed-v3-build/releases/download/v3-v${_zedver}/zed-${_zedver}-1-x86_64.pkg.tar.zst")
-sha256sums=('SKIP')
+sha256sums=('9c6758b8cff3d63a0d32b24dbc75721aadb28ba1d563f78a73bc54c615b89948')
 
 package() {
   # 上游产物已经是完整 pacman 包，解开后剔除元数据，

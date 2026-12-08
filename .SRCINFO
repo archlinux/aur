@@ -1,7 +1,7 @@
 pkgbase = zed-v3-bin
 	pkgdesc = Zed 编辑器汉化版（x86-64-v3 自编译重打包，需 AVX2 及以上 CPU）
 	pkgver = 1.31.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Become-ILLUSORY/zed-v3-build
 	arch = x86_64
 	license = AGPL-3.0-or-later
@@ -35,6 +35,6 @@ pkgbase = zed-v3-bin
 	options = !strip
 	options = !debug
 	source = zed-v3-1.31.0.pkg.tar.zst::https://github.com/Become-ILLUSORY/zed-v3-build/releases/download/v3-v1.31.0/zed-1.31.0-1-x86_64.pkg.tar.zst
-	sha256sums = SKIP
+	sha256sums = 9c6758b8cff3d63a0d32b24dbc75721aadb28ba1d563f78a73bc54c615b89948
 
 pkgname = zed-v3-bin
