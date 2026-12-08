@@ -5,8 +5,8 @@
 
 pkgname=tango-cpp
 _pkgname=cppTango
-pkgver="10.3.4.1"
-pkgrel=2
+pkgver="10.3.5"
+pkgrel=1
 groups=("tango-controls")
 pkgdesc="TANGO distributed control system - shared library"
 arch=("x86_64" "armv7h")
@@ -22,7 +22,7 @@ source=(
   "subscribe-event-inline.patch"
 )
 
-sha256sums=('cb8ad7fc83061a4efa4ea1caeb4803f3acd641044e85295b850404708806b1d3'
+sha256sums=('0a95d2d6c9bc23cb6f250326c9f99f18d841e3fe784379a5c9e719b4adb725ae'
             '428bd91581e6d7f8caa73cd399fe66b69f996d68fc71c7ef382e79270a153e88'
             '80a2d6dbc8acdf03eebb33f9f8f304319e017b1b4e347d8b75f064a6cbcee6f7')
 
