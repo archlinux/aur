@@ -1,7 +1,7 @@
 # Maintainer: Iyán Méndez Veiga <me (at) iyanmv (dot) com>
 _name=pdbufr
 pkgname=python-${_name}
-pkgver=0.16.0
+pkgver=0.17.0
 pkgrel=1
 pkgdesc="High-level BUFR interface for ecCodes"
 arch=(any)
@@ -25,7 +25,7 @@ checkdepends=(
     python-requests
 )
 source=($_name::git+https://github.com/ecmwf/$_name.git#tag=$pkgver)
-b2sums=('283dc6c7083889df45b1dec974cd40826d8bef04700710340e5f2247478b6c68bdcb3d814eae948e6a6d8b28548473ad3cd2e2f793e3b07b31cd1fa948fc0d09')
+b2sums=('beec8d03ab76fe6c1e640256280e4154264bacf10ae1195e72ad8131b9117790f31ea1643b7422a9ec1026554b816fe6e66e965a1332d80f7936119eae8ace88')
 
 build() {
     cd $_name
