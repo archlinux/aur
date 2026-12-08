@@ -1,6 +1,6 @@
 pkgbase = mcp-grafana
 	pkgdesc = MCP server for Grafana
-	pkgver = 2.5.0
+	pkgver = 2.6.0
 	pkgrel = 1
 	url = https://github.com/grafana/mcp-grafana
 	install = mcp-grafana.install
@@ -9,7 +9,7 @@ pkgbase = mcp-grafana
 	license = Apache-2.0
 	makedepends = go
 	depends = glibc
-	source = mcp-grafana-2.5.0.tar.gz::https://github.com/grafana/mcp-grafana/archive/refs/tags/v2.5.0.tar.gz
-	sha256sums = 57a4fe92910a64c321ddf98d50f43b8c1aa8cd8b267c088eb7d353b06df37ce8
+	source = mcp-grafana-2.6.0.tar.gz::https://github.com/grafana/mcp-grafana/archive/refs/tags/v2.6.0.tar.gz
+	sha256sums = 16794697ca669fa6e1f71fe4396287349cbc162acd7e0f857b8641e199d3d184
 
 pkgname = mcp-grafana
