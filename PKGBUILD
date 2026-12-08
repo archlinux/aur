@@ -2,7 +2,8 @@
 
 pkgname=njmule-bin
 _pkgname=njmule
-pkgver=0.5.3 # renovate: datasource=github-releases depName=njMule/njMule
+# renovate: datasource=github-releases depName=njMule/njMule
+pkgver=0.5.3
 pkgrel=1
 pkgdesc="Modern eMule-compatible eD2K/Kad client with desktop and web UI (binary release)"
 arch=(x86_64 aarch64)
