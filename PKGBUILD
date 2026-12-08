@@ -4,7 +4,7 @@
 # Based on package by: Denis Saintilma <1068des@gmail.com>
 
 pkgname=tautulli
-pkgver=2.19.1
+pkgver=2.19.2
 pkgrel=1
 pkgdesc="A Python based monitoring and tracking tool for Plex Media Server."
 arch=('any')
@@ -24,7 +24,7 @@ source=("$pkgname-$pkgver.tar.gz::https://github.com/Tautulli/Tautulli/archive/v
         'tautulli.service'
         'tautulli.sysusers')
 
-sha256sums=('a655a30d54216d604d0e65a390f609fa9d53f9ea1655efa5aa7902127512dca7'
+sha256sums=('68088f1ea912c4c4b05cf3ef9ad5ecdc22934b8ca8d341bda0d0e132fc1cdb59'
             'a054b8abfabb44d35a97642050286751f77d22e22f3d00077960b370051aa4f4'
             '9c0171e17c042bf6809e22991e10b67d16e5bae4289c276514fd4566fc993412'
             'e6bb046d1022f0d2623f42c092f993c395a938a1f2a16c2986e76506bbfb54f8')
