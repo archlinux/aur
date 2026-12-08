@@ -6,8 +6,8 @@
 pkgbase=tagparser
 pkgname=("${pkgbase}" "${pkgbase}-doc")
 _reponame=tagparser
-pkgver=12.5.3
-pkgrel=2
+pkgver=12.5.4
+pkgrel=1
 pkgdesc='C++ library for reading and writing MP4/M4A/AAC (iTunes), ID3, Vorbis, Opus, FLAC and Matroska tags'
 arch=('x86_64')
 url="https://github.com/Martchus/${_reponame}"
@@ -34,7 +34,7 @@ optdepends=(
     "$pkgname-doc: API documentation"
 )
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Martchus/${_reponame}/archive/v${pkgver}.tar.gz")
-sha256sums=('902ba1759ed54cff5e5009d6d4d1dded9ee0bd0d23fb1221aef59adf25b0e455')
+sha256sums=('ef1753fadc32a3d2b470621d52ad1e717b303cdabb0a36c78cbff8b567f1996f')
 
 build() {
     local cmake_options=(
