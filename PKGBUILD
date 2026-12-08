@@ -2,7 +2,7 @@
 # Builds gangway from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-gangway
 _app=gangway
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Your SSH hosts in one window: find one, see if it answers, and connect, with a built-in SSH client and Rosé Pine themes"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcu
 optdepends=('openssh: connect with ssh instead of the built-in client' 'tailscale: list Tailscale peers' 'avahi: list SSH servers on the local network')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('d9628464dbaa195c9747f290124fa34892fcd3572fb6d0eda80f3dc5bb0aa9ef')
+sha256sums=('5e38d68317c389e687cc04dd49525a6ca91c0c57c385e289970b7c165ff3a24f')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
@@ -37,6 +37,7 @@ package() {
   cd "soroi-desktop-$_app-v$pkgver"
   install -Dm755 target/release/gangway "$pkgdir/usr/bin/gangway"
   install -Dm644 apps/gangway/assets/gangway.desktop "$pkgdir/usr/share/applications/gangway.desktop"
+  install -Dm644 apps/gangway/assets/gangway.shortcuts "$pkgdir/usr/share/beacon/shortcuts/gangway.shortcuts"
   for s in 32 48 64 128 256 512; do
     install -Dm644 "apps/gangway/assets/icons/gangway-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/gangway.png"
   done
