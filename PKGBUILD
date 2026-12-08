@@ -1,7 +1,7 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
-# Created with assistance from Hy4 flash Free.
+# Created with assistance from SubQ Savant 1.4 Free.
 pkgname=opencadstudio
-pkgver=2026.48.0
+pkgver=2026.49.0
 pkgrel=1
 pkgdesc="A CAD application built with Rust — 2D/3D drawing, DWG/DXF support, and GPU-accelerated rendering"
 arch=('x86_64')
@@ -15,7 +15,7 @@ makedepends=(
 options=(!debug !lto)
 # The tag drops the trailing .0: pkgver 2026.44.0 -> tag v2026.44 -> extracts to OpenCADStudio-2026.44
 source=("$pkgname-$pkgver.tar.gz::https://github.com/HakanSeven12/OpenCADStudio/archive/refs/tags/v${pkgver%.*}.tar.gz")
-sha256sums=('054d0645e055e80fe679864bd5b1f9b26dd053771a82c2909dd8f4282951f4df')
+sha256sums=('520a37a92f3d1818f6270ec570d7563df62f675e13fca215694da67744df25a2')
 
 _pkgdir="OpenCADStudio-${pkgver%.*}"
 
