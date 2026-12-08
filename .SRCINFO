@@ -1,6 +1,6 @@
 pkgbase = pdfapps
 	pkgdesc = Fast, offline, subscription-free PDF editor with 13 built-in tools
-	pkgver = 1.15.2
+	pkgver = 1.15.3
 	pkgrel = 1
 	url = https://nelsonduarte.github.io/PDFApps/
 	arch = any
@@ -22,7 +22,7 @@ pkgbase = pdfapps
 	optdepends = tesseract-data-fra: French OCR
 	optdepends = tesseract-data-deu: German OCR
 	optdepends = ghostscript: advanced PDF compression
-	source = pdfapps-1.15.2.tar.gz::https://github.com/nelsonduarte/PDFApps/archive/refs/tags/v1.15.2.tar.gz
-	sha256sums = b8e2a2fd9f5bb66daead1095eb487d20f97b8825d5c853c30d67ffa5b39424c6
+	source = pdfapps-1.15.3.tar.gz::https://github.com/nelsonduarte/PDFApps/archive/refs/tags/v1.15.3.tar.gz
+	sha256sums = 2406abf8b287f8db84c91457f1ca99345c0223328f4b6a1e4c1536cdcffee6ae
 
 pkgname = pdfapps

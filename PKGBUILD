@@ -1,6 +1,6 @@
 # Maintainer: Nelson Duarte <nelsonduarte@github.com>
 pkgname=pdfapps
-pkgver=1.15.2
+pkgver=1.15.3
 pkgrel=1
 pkgdesc="Fast, offline, subscription-free PDF editor with 13 built-in tools"
 arch=('any')
@@ -28,7 +28,7 @@ optdepends=(
     'ghostscript: advanced PDF compression'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/nelsonduarte/PDFApps/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('b8e2a2fd9f5bb66daead1095eb487d20f97b8825d5c853c30d67ffa5b39424c6')
+sha256sums=('2406abf8b287f8db84c91457f1ca99345c0223328f4b6a1e4c1536cdcffee6ae')
 
 package() {
     cd "$srcdir/PDFApps-$pkgver"
