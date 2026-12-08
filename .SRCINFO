@@ -1,6 +1,6 @@
 pkgbase = tributary
 	pkgdesc = A high-performance, Rhythmbox-style media manager with unified local and remote backends
-	pkgver = 0.7.5
+	pkgver = 0.7.6
 	pkgrel = 1
 	url = https://github.com/jm2/tributary
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = tributary
 	depends = gst-libav
 	depends = dbus
 	options = !lto
-	source = tributary-0.7.5.tar.gz::https://github.com/jm2/tributary/archive/refs/tags/v0.7.5.tar.gz
-	sha256sums = 4833c8686d06a6aef2731b5dfb43773a3dac74019521b7c738dd176762782862
+	source = tributary-0.7.6.tar.gz::https://github.com/jm2/tributary/archive/refs/tags/v0.7.6.tar.gz
+	sha256sums = 0460599c82f9f10af8cb905d63f4d7eb9980c2b71149062d5ed0f3f48233e802
 
 pkgname = tributary
