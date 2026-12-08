@@ -2,7 +2,7 @@
 # Installs the prebuilt pinhole binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-pinhole-bin
 _app=pinhole
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="A fast image viewer: zoom, filmstrip, photo details and slideshows (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('soroi-pinhole')
 conflicts=('soroi-pinhole')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('3d40e1f8265a60c97af48958dee11e652e3adb8f602f5678c569402dfc1cbbd0')
+sha256sums_x86_64=('e37c6e78aca11a365d207a749fb09ede9e778593ef3cec07a17cf66fbcd7fd66')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
