@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=agentero-desktop-bin
-pkgver=0.19.4
+pkgver=0.20.0
 pkgrel=1
 pkgdesc="Unified research workspace for humans and agents: PDF question answering with citations, a vault for research material and writing tools"
 arch=('x86_64' 'aarch64')
@@ -30,8 +30,8 @@ source=("LICENSE-${pkgver}::${url}/raw/refs/tags/v${pkgver}/LICENSE")
 source_x86_64=("${_deb_x86_64}::${_releases}/${_deb_x86_64}")
 source_aarch64=("${_deb_aarch64}::${_releases}/${_deb_aarch64}")
 sha256sums=('f2b7f0cc6fb11f63654ac171d46640de6a8f63407a1a9fa77181a5c43a841fcf')
-sha256sums_x86_64=('d9b4a27a0e644b2cf6b7dffea166a6d7fe51104ed3ba3e3d7051a453b51f0f2e')
-sha256sums_aarch64=('22b4cc2d31e5f0e58a3c9f447fe4561b4203dee79aa43e628a56934f5806ddff')
+sha256sums_x86_64=('34c6f014b1238ff2e9bf0f49013c9ff1b4f0696a7d84e37021b619cdd072476f')
+sha256sums_aarch64=('4793203a51c796d12893e39e71133f9857970d33fc484300afe485193709320c')
 noextract=("${_deb_x86_64}" "${_deb_aarch64}")
 
 package() {
