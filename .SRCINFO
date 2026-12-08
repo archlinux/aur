@@ -1,0 +1,13 @@
+pkgbase = zeek-term-git
+	pkgdesc = Merge Zeek logs into a single time-sorted, colourised terminal view
+	pkgver = 0.18.0.r0.g15e81a9
+	pkgrel = 1
+	url = https://github.com/stratosphereips/zeek-term
+	arch = any
+	license = GPL-2.0-only
+	makedepends = git
+	depends = python
+	source = zeek-term-git::git+https://github.com/stratosphereips/zeek-term
+	sha256sums = SKIP
+
+pkgname = zeek-term-git
