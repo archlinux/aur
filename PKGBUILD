@@ -15,7 +15,7 @@ _json_export=${MINGW_64_TAGEDITOR_JSON_EXPORT:-ON}
 _reponame=tageditor
 pkgname=mingw-w64-tageditor
 _name=${pkgname#mingw-w64-}
-pkgver=3.9.11
+pkgver=3.9.12
 pkgrel=1
 arch=('any')
 pkgdesc='A tag editor with Qt GUI and command-line interface supporting MP4/M4A/AAC (iTunes), ID3, Vorbis, Opus, FLAC and Matroska'
@@ -26,11 +26,11 @@ depends=('mingw-w64-crt' 'mingw-w64-c++utilities' 'mingw-w64-qtutilities' 'mingw
 [[ $_webview_provider == webengine ]] && depends+=('mingw-w64-qt5-webengine')
 [[ $_js_provider == script ]] && depends+=('mingw-w64-qt5-script')
 [[ $_js_provider == qml ]] && depends+=('mingw-w64-qt5-declarative')
-makedepends=('mingw-w64-gcc' 'mingw-w64-cmake' 'mingw-w64-qt5-tools' 'ffmpeg' 'ninja')
+makedepends=('mingw-w64-gcc' 'mingw-w64-cmake' 'mingw-w64-qt5-tools' 'qtutilities-git' 'ffmpeg' 'ninja')
 [[ $_json_export == ON ]] && makedepends+=('mingw-w64-reflective-rapidjson')
 url="https://github.com/Martchus/${_reponame}"
 source=("${_name}-${pkgver}.tar.gz::https://github.com/Martchus/${_reponame}/archive/v${pkgver}.tar.gz")
-sha256sums=('ccb04b41cae2455852839bdaef94456fadc4254619b97a8736f71a0b031dcffe')
+sha256sums=('e1db1260b53f60a53a53612ba0fcff4683bcdc7b4feedc7d366ef1b94a2efdaf')
 options=(!buildflags staticlibs !strip !emptydirs)
 
 _architectures=('i686-w64-mingw32' 'x86_64-w64-mingw32')
@@ -63,6 +63,7 @@ build() {
         -DTAGEDITOR_CONFIGURATION_TARGET_SUFFIX:STRING=static
         -DBUILTIN_TRANSLATIONS:BOOL=ON
         -DBUILTIN_ICON_THEMES:STRING=breeze;breeze-dark
+        -DBUILTIN_ICON_THEMES_ERROR_ON_MISSING_ICON:BOOL=ON
         -DIMAGE_FORMAT_SUPPORT:STRING=Gif;ICO;Jpeg
         -DSVG_SUPPORT:BOOL=ON
         -DSVG_ICON_SUPPORT:BOOL=ON
@@ -85,6 +86,7 @@ build() {
         -DCONFIGURATION_NAME:STRING="${_cfg}" \
         -DCONFIGURATION_DISPLAY_NAME="" \
         -DCONFIGURATION_PACKAGE_SUFFIX:STRING="-${_cfg}" \
+        -DICONTOOL_PATH:FILEPATH="/usr/lib/qtutilities-git/icontool" \
         -DJS_PROVIDER:STRING="${_js_provider}" \
         -DENABLE_JSON_EXPORT:BOOL="${_json_export}" \
         -DREFLECTION_GENERATOR_EXECUTABLE:FILEPATH='/usr/bin/reflective_rapidjson_generator' \
