@@ -3,9 +3,9 @@
 pkgname=all-ada
 pkgdesc='A meta package which installs all Ada tools and components.'
 pkgver=3.0
-pkgrel=1
+pkgrel=2
 
-arch=(i686 x86_64)
+arch=(any)
 license=(GPL-3.0-or-later)
 
 depends=(adacurses
@@ -37,8 +37,6 @@ depends=(adacurses
          gnatcoll-zlib
          gnatcoverage-bin
          gnatdoc
-#         gnatstudio
-#         gnatstudio-appimage
          gnatstudio-bin
          gnatsymbolize
          gprbuild
@@ -60,5 +58,5 @@ depends=(adacurses
          sdlada
          spark2014-bin
          templates_parser
- #        vulkada
+         vulkada
          xmlada)

@@ -1,9 +1,8 @@
 pkgbase = all-ada
 	pkgdesc = A meta package which installs all Ada tools and components.
 	pkgver = 3.0
-	pkgrel = 1
-	arch = i686
-	arch = x86_64
+	pkgrel = 2
+	arch = any
 	license = GPL-3.0-or-later
 	depends = adacurses
 	depends = adaogg
@@ -52,6 +51,7 @@ pkgbase = all-ada
 	depends = sdlada
 	depends = spark2014-bin
 	depends = templates_parser
+	depends = vulkada
 	depends = xmlada
 
 pkgname = all-ada
