@@ -1,6 +1,6 @@
 pkgbase = anicraft-git
 	pkgdesc = vibe coded clean-room reimplementation of Adobe Animate (Git HEAD)
-	pkgver = 0.1.0.r124.gb763033
+	pkgver = 0.2.0.r1387.gdda7d28
 	pkgrel = 1
 	url = https://getartcraft.com/apps/anicraft
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = anicraft-git
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = libgcc
-	provides = anicraft=0.1.0.r124.gb763033
+	provides = anicraft=0.2.0.r1387.gdda7d28
 	conflicts = anicraft
 	source = git+https://github.com/storytold/anicraft.git
 	sha256sums = SKIP
