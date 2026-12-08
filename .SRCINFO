@@ -1,6 +1,6 @@
 pkgbase = binvec
 	pkgdesc = A simple application to convert raster graphics to vector graphics
-	pkgver = 1.21.1
+	pkgver = 1.21.2
 	pkgrel = 1
 	url = https://github.com/RouHim/binvec
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = binvec
 	arch = armv6h
 	license = MIT
 	makedepends = cargo
-	source = binvec-1.21.1.tar.gz::https://github.com/RouHim/binvec/archive/refs/tags/1.21.1.tar.gz
-	sha256sums = 342d20208e0508a54c76220602da52304e8c53b3989d9712b096aab66a8f6e80
+	source = binvec-1.21.2.tar.gz::https://github.com/RouHim/binvec/archive/refs/tags/1.21.2.tar.gz
+	sha256sums = 5d8427c50cc12a2e176232f62e0d5e0504d18f3464d44d62463e89b343955431
 
 pkgname = binvec
