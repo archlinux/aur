@@ -11,7 +11,7 @@
  
          try:
 -            os.symlink(path, f"/home/abc/bin/{alias}")
-+            os.symlink(path, f"/var/lib/viseron/bin/{alias}")
++            os.symlink(path, f"/run/viseron/bin/{alias}")
          except FileExistsError:
              pass
  
@@ -22,7 +22,7 @@
  
          try:
 -            os.symlink(path, f"/home/abc/bin/{alias}")
-+            os.symlink(path, f"/var/lib/viseron/bin/{alias}")
++            os.symlink(path, f"/run/viseron/bin/{alias}")
          except FileExistsError:
              pass
  

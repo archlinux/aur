@@ -10,7 +10,7 @@ Group=viseron
 WorkingDirectory=/usr/lib/viseron
 ExecStart=/usr/lib/viseron/bin/python -u -m viseron
 Environment="VISERON_CONFIG_DIR=/etc/viseron"
-Environment="PATH=/var/lib/viseron/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin"
+Environment="PATH=/run/viseron/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin"
 Environment="VISERON_FFMPEG_PATH=/usr/bin/ffmpeg"
 Environment="VISERON_GSTREAMER_PATH=/usr/bin/gstreamer"
 EnvironmentFile=-/etc/viseron/viseron.env

@@ -1,6 +1,6 @@
 pkgname=viseron
 pkgver=include(`.version')dnl
-pkgrel=1
+pkgrel=4
 pkgdesc="Self-hosted, local only NVR with object detection"
 arch=('x86_64')
 url="https://github.com/roflcoopter/viseron"

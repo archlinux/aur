@@ -1,0 +1,96 @@
+--- a/viseron/__init__.py
++++ b/viseron/__init__.py
+@@ -121,7 +121,12 @@ def setup_viseron(vis: Viseron) -> None:
+         vis.set_config(config)
+         setup_components(vis, config)
+ 
+-    vis.storage = vis.data[STORAGE_COMPONENT]
++    vis.storage = vis.data.get(STORAGE_COMPONENT)
++    if not vis.storage:
++        LOGGER.error(
++            "Storage component could not be initialized. "
++            "Viseron will not function correctly."
++        )
+     vis.start_event_writer()
+ 
+     registry = vis.domain_registry
+--- a/viseron/components/ffmpeg/const.py
++++ b/viseron/components/ffmpeg/const.py
+@@ -157,7 +157,7 @@ DEFAULT_RECORDER_AUDIO_CODEC = "unset"
+ DEFAULT_RECORDER_VIDEO_FILTERS: list[str] = []
+ DEFAULT_RECORDER_AUDIO_FILTERS: list[str] = []
+ DEFAULT_RECORDER_OUTPUT_ARGS: list[str] = []
+-DEFAULT_SEGMENTS_FOLDER = "/segments"
++DEFAULT_SEGMENTS_FOLDER = "/var/lib/viseron/segments"
+ 
+ DESC_RECORDER_HWACCEL_ARGS = "FFmpeg encoder hardware acceleration arguments."
+ DESC_RECORDER_CODEC = (
+--- a/viseron/components/storage/config.py
++++ b/viseron/components/storage/config.py
+@@ -516,35 +516,6 @@ STORAGE_SCHEMA = vol.Schema(
+ 
+ def _check_path_exists(tier: Tier, category: str):
+     """Check if path exists."""
+-    if category == TIER_CATEGORY_RECORDER and tier[CONFIG_PATH] == "/":
+-        for subcategory in [
+-            TIER_SUBCATEGORY_SEGMENTS,
+-            TIER_SUBCATEGORY_EVENT_CLIPS,
+-            TIER_SUBCATEGORY_THUMBNAILS,
+-        ]:
+-            if not os.path.exists(f"/{subcategory}"):
+-                raise vol.Invalid(
+-                    f"The /{subcategory} folder does not exist. "
+-                    "Please mount it to the container."
+-                )
+-        return
+-
+-    if category == TIER_CATEGORY_SNAPSHOTS and tier[CONFIG_PATH] == "/":
+-        if not os.path.exists(f"/{TIER_CATEGORY_SNAPSHOTS}"):
+-            raise vol.Invalid(
+-                f"The /{TIER_CATEGORY_SNAPSHOTS} folder does not exist. "
+-                "Please mount it to the container."
+-            )
+-        return
+-
+-    if category == TIER_CATEGORY_TIMELAPSE and tier[CONFIG_PATH] == "/":
+-        if not os.path.exists(f"/{TIER_CATEGORY_TIMELAPSE}"):
+-            raise vol.Invalid(
+-                f"The /{TIER_CATEGORY_TIMELAPSE} folder does not exist. "
+-                "Please mount it to the container."
+-            )
+-        return
+-
+     if not os.path.exists(tier[CONFIG_PATH]):
+         raise vol.Invalid(
+             f"The {tier[CONFIG_PATH]} folder does not exist. "
+--- a/viseron/components/storage/const.py
++++ b/viseron/components/storage/const.py
+@@ -103,7 +103,7 @@ DEFAULT_TIER_CHECK_SLEEP_BETWEEN_BATCHES
+ DEFAULT_RECORDER: dict[str, Any] = {}
+ DEFAULT_RECORDER_TIERS = [
+     {
+-        CONFIG_PATH: "/",
++        CONFIG_PATH: "/var/lib/viseron",
+         CONFIG_EVENTS: {
+             CONFIG_MAX_AGE: {
+                 CONFIG_DAYS: 7,
+@@ -114,7 +114,7 @@ DEFAULT_RECORDER_TIERS = [
+ DEFAULT_SNAPSHOTS: dict[str, Any] = {}
+ DEFAULT_SNAPSHOTS_TIERS = [
+     {
+-        CONFIG_PATH: "/",
++        CONFIG_PATH: "/var/lib/viseron",
+         CONFIG_MAX_AGE: {
+             CONFIG_DAYS: 7,
+         },
+--- a/viseron/const.py
++++ b/viseron/const.py
+@@ -6,7 +6,7 @@ from typing import Final
+ import cv2
+ 
+ DEFAULT_PORT = 9999
+-CONFIG_DIR = os.getenv("VISERON_CONFIG_DIR", "/config")
++CONFIG_DIR = os.getenv("VISERON_CONFIG_DIR", "/etc/viseron")
+ CONFIG_PATH = f"{CONFIG_DIR}/config.yaml"
+ SECRETS_PATH = f"{CONFIG_DIR}/secrets.yaml"
+ STORAGE_PATH = f"{CONFIG_DIR}/.viseron"

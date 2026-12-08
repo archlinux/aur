@@ -1,0 +1,33 @@
+--- a/viseron/components/ffmpeg/const.py
++++ b/viseron/components/ffmpeg/const.py
+@@ -31,8 +31,6 @@ CAMERA_INPUT_ARGS = [
+     "ignore_err",
+     "-use_wallclock_as_timestamps",
+     "1",
+-    "-vsync",
+-    "0",
+ ]
+ 
+ FFMPEG_LOGLEVELS = {
+--- a/viseron/components/ffmpeg/stream.py
++++ b/viseron/components/ffmpeg/stream.py
+@@ -135,6 +135,8 @@ class Stream:
+     def output_args(self) -> list:
+         """Return FFmpeg output args."""
+         return [
++            "-fps_mode",
++            "passthrough",
+             "-f",
+             "rawvideo",
+             "-pix_fmt",
+--- a/viseron/const.py
++++ b/viseron/const.py
+@@ -96,8 +96,6 @@ CAMERA_INPUT_ARGS = [
+     "+genpts",
+     "-use_wallclock_as_timestamps",
+     "1",
+-    "-vsync",
+-    "0",
+ ]
+ CAMERA_SEGMENT_DURATION = 5
+ 
