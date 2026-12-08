@@ -1,0 +1,19 @@
+pkgbase = sqz-bin
+	pkgdesc = Context compression for AI coding agents that shrinks tool output before it reaches the model
+	pkgver = 2.2.0
+	pkgrel = 1
+	url = https://github.com/ojuschugh1/sqz
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	provides = sqz
+	conflicts = sqz
+	options = !debug
+	source = sqz-bin-2.2.0-LICENSE::https://raw.githubusercontent.com/ojuschugh1/sqz/v2.2.0/LICENSE-APACHE
+	sha256sums = cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+	source_x86_64 = sqz-bin-2.2.0-x86_64.tar.gz::https://github.com/ojuschugh1/sqz/releases/download/v2.2.0/sqz-v2.2.0-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 2b05ca3027f42312bc8f2addd9cc99468512a3a9c229e885e13e362c3546a7fe
+	source_aarch64 = sqz-bin-2.2.0-aarch64.tar.gz::https://github.com/ojuschugh1/sqz/releases/download/v2.2.0/sqz-v2.2.0-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = 5abdb8d2e01a99708b2e727a096dfda91fbd2022ec4301b66f46b829e973c443
+
+pkgname = sqz-bin
