@@ -1,6 +1,6 @@
 pkgbase = finch-bin
 	pkgdesc = Finch: desktop client for the Finch agent platform, with cross-session memory, skills and mini tools
-	pkgver = 1.8.2
+	pkgver = 1.8.3
 	pkgrel = 1
 	url = https://github.com/finchtoys/finch-releases
 	arch = x86_64
@@ -40,10 +40,10 @@ pkgbase = finch-bin
 	provides = finch-desktop
 	conflicts = finch
 	conflicts = finch-desktop
-	noextract = Finch-1.8.2-amd64-linux.deb
+	noextract = Finch-1.8.3-amd64-linux.deb
 	options = !strip
 	options = !debug
-	source = Finch-1.8.2-amd64-linux.deb::https://github.com/finchtoys/finch-releases/releases/download/v1.8.2/Finch-1.8.2-amd64-linux.deb
-	sha256sums = 8128691d178968b485248871a75151e3d5928ce077778d5c1804248b68f406c8
+	source = Finch-1.8.3-amd64-linux.deb::https://github.com/finchtoys/finch-releases/releases/download/v1.8.3/Finch-1.8.3-amd64-linux.deb
+	sha256sums = 919dadd64862163dcc40bc2a3a9920c895e7be78859a66b6676af3d5964fb781
 
 pkgname = finch-bin
