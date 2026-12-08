@@ -5,7 +5,7 @@ pkgdesc='Provides the Distributed Systems Annex (DSA) to build distributed appli
 
 epoch=1
 pkgver=26.2
-pkgrel=4
+pkgrel=5
 
 arch=(x86_64)
 url='https://github.com/AdaCore/PolyORB'
@@ -96,6 +96,14 @@ package()
    # GNAT's source checksums ignore comments, so this doesn't affect the installed .ali files.
    #
    find "$pkgdir/usr/include/polyorb" -name '*.ad[sb]' -exec sed -i "s|$srcdir/||g" {} +
+
+   # Move the GNAT Studio help menu plug-in from share/gps, which GNAT Studio no longer reads, to where it looks, and
+   # point it at the user's guide's actual file.
+   #
+   install -Dm644 -t "$pkgdir/usr/share/gnatstudio/plug-ins" "$pkgdir/usr/share/gps/plug-ins/polyorb_gps.xml"
+   sed -i 's|<name>html/polyorb_ug/index.html</name>|<name>html/ug_contents.html</name>|' \
+       "$pkgdir/usr/share/gnatstudio/plug-ins/polyorb_gps.xml"
+   rm -r "$pkgdir/usr/share/gps"
 
    # Install the license.
    #
