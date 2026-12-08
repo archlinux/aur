@@ -18,7 +18,7 @@ optdepends=('python-h5py: for saving results to files'
             'python-paramiko: for remote computation launching'
             'ipython: for interactive shell')
 source=("plask-$pkgver-$pkgrel.tar.zst::https://get.plask.app/packages/plask-$pkgver-$pkgrel-x86_64.pkg.tar.zst")
-sha256sums=('86498e0814d4208872e79a354bb592948f51e454b8fd74c17f6e2b2682a14433')
+sha256sums=('843d43e437952302a6e2c05404c237789b02787f06b431ee71cb763a3782cf61')
 noextract=("plask-$pkgver-$pkgrel.tar.zst")
 
 package() {
