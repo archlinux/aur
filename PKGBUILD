@@ -1,7 +1,7 @@
 # Maintainer: Nelson Duarte <nelsonduarte@github.com>
 pkgname=pdfapps-bin
 _pkgname=pdfapps
-pkgver=1.15.2
+pkgver=1.15.3
 pkgrel=1
 pkgdesc="Fast, offline, subscription-free PDF editor (PyInstaller binary)"
 arch=('x86_64')
@@ -47,10 +47,10 @@ source=(
     "$_pkgname-$pkgver.svg::https://raw.githubusercontent.com/nelsonduarte/PDFApps/v$pkgver/pdfapps.svg"
 )
 sha256sums=(
-    'cb4c7ed4b7aab74d4da4c4102e4548ea5f614ca5f966eb9d6798c2c78c575cf9'
+    '758d04fe9d115c47df71a96346b54f8298fcc63f9efdb03fa2281c97d0cf5b5d'
     '7db363c32a832c173e807e3737b50425dd2554acf93b25715a68483c4ff68c51'
     '0d7610911a09ee9c5ff3770de433bc61c31d81825ff433e8c42e46eedc6324b5'
-    '3279e023ea7614156987eed77df284e77b95f8b598b9f8e716393f209400315c'
+    '8edad10a1821d5217cff638365d6e1fccc55cc57390b65f709bc064dbbf16920'
     '79800a6233787dc82b3ea31c7de75be10149e387d1180029ec14e59301663c77'
     '97d82b76f38a287d8eaaee1f295ed3848052f35855439a44f57197854ac20361'
 )
