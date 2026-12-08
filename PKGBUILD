@@ -6,7 +6,7 @@ pkgver=2.9
 pkgrel=2
 pkgdesc="A simple unit test framework for the Ada programming language."
 
-arch=(i686 x86_64)
+arch=(x86_64)
 url=https://www.ahven-framework.com
 license=(ISC)
 
