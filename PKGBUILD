@@ -8,7 +8,7 @@ license=('MIT')
 options=(!debug)
 depends=('glibc' 'gcc-libs' 'glib2' 'gtk3' 'libx11' 'libxcb' 'freetype2' 'fontconfig' 'mesa-utils')
 source=("PiPixiv-v$pkgver-linux-x86_64.AppImage::https://github.com/darriousliu/PiPixiv/releases/download/v$pkgver/PiPixiv-v$pkgver-linux-x86_64.AppImage")
-sha256sums=('025b23e77521bad7d02b92b2da3557f3787448c674e152d57fbd341ef2071cab')
+sha256sums=('60c9d103cc5058830465675b38c997581f97e510eb1ad2bafd99c13c82e523f6')
 
 noextract=("PiPixiv-v$pkgver-linux-x86_64.AppImage")
 
