@@ -1,6 +1,6 @@
 pkgbase = nowledge-mem
 	pkgdesc = Local-first memory and context management system for AI-powered workflows
-	pkgver = 0.10.130
+	pkgver = 0.10.132
 	pkgrel = 1
 	url = https://mem.nowledge.co
 	arch = x86_64
@@ -14,10 +14,10 @@ pkgbase = nowledge-mem
 	provides = nmem-cli
 	conflicts = nmem-cli
 	conflicts = nowledge-mem-bin
-	noextract = nowledge-mem-0.10.130.deb
+	noextract = nowledge-mem-0.10.132.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = nowledge-mem-0.10.130.deb::https://download-mem.nowledge.co/app/0.10.130/x86_64-unknown-linux-gnu.deb
-	sha256sums_x86_64 = e5d6a5d32e258121d7dc7dd78b928926d237d768b4606b9917a4e9829679bd14
+	source_x86_64 = nowledge-mem-0.10.132.deb::https://download-mem.nowledge.co/app/0.10.132/x86_64-unknown-linux-gnu.deb
+	sha256sums_x86_64 = 01abf180405bba468470ec544ebedc2ce0ba4938a469b83b821f92c7d1e5ee32
 
 pkgname = nowledge-mem
