@@ -2,8 +2,8 @@
 
 pkgname=subcraft-git
 _pkgname=${pkgname%-git}
-pkgver=0.1.8.r0.g56a23a7
-pkgrel=2
+pkgver=0.8.1.r1.g17e35fb
+pkgrel=1
 url="https://aalzard.github.io/$_pkgname"
 _url="https://github.com/Aalzard/$_pkgname"
 pkgdesc='vibe coded clean-room reimplementation of Adobe Substance Painter (Git HEAD)'
@@ -42,8 +42,8 @@ prepare() {
 
 pkgver() {
 	cd "$_pkgname"
-	git describe --long --tags --abbrev=7 --match="v*" HEAD |
-			sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+	git describe --long --tags --abbrev=7 --match='v*' --exclude '*-nightly*' HEAD |
+		sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 build() {
