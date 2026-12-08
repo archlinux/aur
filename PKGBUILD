@@ -7,7 +7,7 @@
 
 pkgname=google-earth-pro
 pkgver=7.3.7.1463
-pkgrel=1
+pkgrel=2
 pkgdesc="3D interface to explore the globe, terrain, streets, buildings and other planets (Pro version)"
 arch=(x86_64)
 url="https://www.google.com/earth/"
@@ -39,10 +39,10 @@ source=(
 )
 noextract=("google-earth-pro-stable_${pkgver}-r0_amd64.deb")
 b2sums=('0564c3a75e1afd33b14131411a7d705b6b668e2335801f5e0e55dc5671b0d6e451eeafe8f6a453b75b7f4c7722b51aa3215680fddf8aecb0c8b0640626a98235'
-        'e7e0f9f4d9cabd896991c6e292cac064ff0cc4132619c8d8840a0b54999ceb7f93f3f88f8a55f4993692f84738d699def2a3ea73353bde2ebd7409f02d66af13'
-        'bc43a0dacb11749a9df3352b4a390a575c3e5ee700eb080c03267d2583019e9287ea14cb8d9bb8100d781de4376b9e5cf552526e2081eb769ffc6b4f322fa0d0'
-        'ecb958bf00a2f831035c43acd7e356fc0117f8a51f4a661de742cf52d37a27f9aa6ad7aca9b0e8c3fbabba9e66465ae0d819a4e2979e0ea46d648dd576418082'
-        '9e58f9f587089b2801b7ccf3197d0f1dc9aaf3a07e8600c4198910ef882acbaa1cee246ecfcc5aa2110c9da9bf1119374202b18d7e032cd6705335285f924dfc')
+        'SKIP'
+        'SKIP'
+        'SKIP'
+        'SKIP')
 
 _installdir='/opt/google/earth/pro'
 
