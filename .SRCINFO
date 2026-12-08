@@ -1,6 +1,6 @@
 pkgbase = frpc-desktop-bin
 	pkgdesc = Cross-platform desktop client for FRP, visual configuration, easily achieve intranet penetration! frp跨平台桌面客户端,可视化配置,轻松实现内网穿透!支持所有frp版本.
-	pkgver = 2.1.0
+	pkgver = 2.1.1
 	pkgrel = 1
 	url = https://jwinks.com/p/frp/
 	arch = x86_64
@@ -12,12 +12,12 @@ pkgbase = frpc-desktop-bin
 	depends = webkit2gtk-4.1
 	depends = libayatana-indicator
 	depends = libappindicator
-	provides = frpc-desktop=2.1.0
+	provides = frpc-desktop=2.1.1
 	conflicts = frpc-desktop
 	options = !strip
-	source = frpc-desktop-2.1.0.deb::https://github.com/luckjiawei/frpc-desktop/releases/download/v2.1.0/Frpc-Desktop_2.1.0_amd64.deb
-	source = LICENSE-2.1.0::https://raw.githubusercontent.com/luckjiawei/frpc-desktop/v2.1.0/LICENSE
-	sha256sums = 15976ec5359f4590a32a57c35f6a5b0e8ab63d49b69656704d54761ccd7d0d36
+	source = frpc-desktop-2.1.1.deb::https://github.com/luckjiawei/frpc-desktop/releases/download/v2.1.1/Frpc-Desktop_2.1.1_amd64.deb
+	source = LICENSE-2.1.1::https://raw.githubusercontent.com/luckjiawei/frpc-desktop/v2.1.1/LICENSE
+	sha256sums = 8752670c922dbbf6f0258b0bcb8d687a02ed133effdb1d990d336b6c85900f27
 	sha256sums = 11e11a6ea4db42a2465df8f3a30f90fcf0835facb26823c4d2ce0c12a00acf8c
 
 pkgname = frpc-desktop-bin
