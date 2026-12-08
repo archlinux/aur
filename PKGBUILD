@@ -1,6 +1,6 @@
 # Maintainer: MeoArch <https://github.com/QwQdoge>
 pkgname=omnistore-bin-beta
-pkgver=0.1.5beta3
+pkgver=0.1.5beta4
 pkgrel=1
 pkgdesc="OmniStore software manager for MeoArch (Beta channel)"
 arch=('x86_64')
@@ -13,13 +13,13 @@ makedepends=('patchelf')
 optdepends=('meo-release: shared MeoArch application catalog and channel integration'
             'meo-account>=0.1.0-8: system AI connections and remembered catalog consent'
             'flatpak: install applications from Flatpak remotes')
-provides=('omnistore' 'omnistore-bin=0.1.5beta3')
+provides=('omnistore' 'omnistore-bin=0.1.5beta4')
 conflicts=('omnistore' 'omnistore-git' 'omnistore-bin')
-source=('omnistore-linux-x64.tar.gz::https://github.com/QwQdoge/OmniStore/releases/download/v0.1.5-beta.3/omnistore-linux-x64.tar.gz'
+source=('omnistore-linux-x64.tar.gz::https://github.com/QwQdoge/OmniStore/releases/download/v0.1.5-beta.4/omnistore-linux-x64.tar.gz'
         'org.meo.OmniStore.json'
         'omnistore.desktop'
-        'verify_release_exporter_contract.py::https://raw.githubusercontent.com/QwQdoge/OmniStore/7b8c007ee37f87b5c9555b4bcd97dac68bea3b41/verify_release_exporter_contract.py')
-sha256sums=('5b5d56c84114dc9926be1fe464dae30d3b7db0a9e11090041c4b5c62aace6330'
+        'verify_release_exporter_contract.py::https://raw.githubusercontent.com/QwQdoge/OmniStore/519b0bf3f09891587a9389f925ddf991e6bd7ab4/verify_release_exporter_contract.py')
+sha256sums=('6f0c4437b4f72bd3ea3c83cc38587fe9cfa33b74e3d0c4b274a736e4d6c45a09'
             'bb9f5e8267d2106ffed2927047df4dc0a2037a65c5b50002b51a2cf213484e1d'
             '50279aede8e00311980b46812ef4eaaf2ca33b8100d9bbb5850c9017a3df1904'
             'd4b7694e512898a32907be3a4fdf76ffba994b001ae2c957c0533b31b59c0773')
