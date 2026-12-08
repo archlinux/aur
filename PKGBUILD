@@ -2,7 +2,7 @@
 # Builds soroi-notes from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-notes
 _app=soroi-notes
-pkgver=0.2.2
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Notes: pages, links, tasks and images saved on this computer, with optional Soroi sync"
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ optdepends=('xdg-utils: open links and the Soroi sign-in in the browser'
             'soroi-dayglass: show dated pages in the calendar and send reminders')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('996d67c1478d527a40a333bb95af2d36b4d7d260d9db169e2a534f49cc3dc292')
+sha256sums=('d47f3d65d92601670d8d8e481acab670fe7f054fb3d8d3aba2165eddd957d268')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
@@ -39,6 +39,7 @@ package() {
   cd "soroi-desktop-$_app-v$pkgver"
   install -Dm755 target/release/soroi-notes "$pkgdir/usr/bin/soroi-notes"
   install -Dm644 apps/soroi-notes/assets/soroi-notes.desktop "$pkgdir/usr/share/applications/soroi-notes.desktop"
+  install -Dm644 apps/soroi-notes/assets/soroi-notes.shortcuts "$pkgdir/usr/share/beacon/shortcuts/soroi-notes.shortcuts"
   for s in 32 48 64 128 256 512; do
     install -Dm644 "apps/soroi-notes/assets/icons/soroi-notes-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/soroi-notes.png"
   done
