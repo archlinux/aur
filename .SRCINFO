@@ -1,0 +1,33 @@
+pkgbase = strata-manager
+	pkgdesc = Desktop manager for the official Strata runtime (Tauri v2 app)
+	pkgver = 0.2.59
+	pkgrel = 1
+	url = https://github.com/hongfaqiu/strata-manager
+	arch = x86_64
+	license = MIT
+	makedepends = git
+	makedepends = rust
+	makedepends = pnpm
+	makedepends = nodejs
+	makedepends = patchelf
+	makedepends = curl
+	makedepends = gettext
+	depends = webkit2gtk-4.1
+	depends = libayatana-appindicator
+	depends = gtk3
+	depends = librsvg
+	depends = gcr
+	depends = openssl
+	depends = dbus
+	depends = xdg-utils
+	depends = gnome-keyring
+	depends = libsecret
+	depends = p11-kit
+	depends = libcap-ng
+	depends = python-dbus
+	depends = sqlite
+	options = !lto
+	source = git+https://github.com/hongfaqiu/strata-manager.git#tag=v0.2.59
+	sha256sums = SKIP
+
+pkgname = strata-manager
