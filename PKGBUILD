@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=go-whisper-bin
-pkgver=0.0.45
+pkgver=0.0.46
 pkgrel=1
 pkgdesc="Speech-to-text server and CLI using whisper.cpp"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/mutable
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/gowhisper-linux-amd64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/gowhisper-linux-arm64")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('ca557b73c571031d7f023c2359dccf3f23c3f4c073b2d10fd5d3b7b453b5297e')
-sha256sums_aarch64=('c87d2ca98c14d4e1c0a9521f8b90eb38193473d2378968d7fd2287f09653bc2f')
+sha256sums_x86_64=('a3f8de25affabc01c2f36270d31f89ee25ef5eedd8bfb94c39a924afb23df388')
+sha256sums_aarch64=('3672c333cba7537a2e02578a11aa0bf94c413052138f1a6bcfb4788770a09875')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/gowhisper"
