@@ -1,6 +1,6 @@
 pkgbase = artcraft-git
 	pkgdesc = IDE for interactive AI image and video creation (Git HEAD)
-	pkgver = 0.41.0.r19.g800217e
+	pkgver = 0.41.0.r20.g1f969a9
 	pkgrel = 1
 	url = https://getartcraft.com/apps/artcraft
 	arch = x86_64
@@ -28,9 +28,8 @@ pkgbase = artcraft-git
 	depends = pango
 	depends = sqlite
 	depends = webkit2gtk-4.1
-	provides = artcraft=0.41.0.r19.g800217e
+	provides = artcraft=0.41.0.r20.g1f969a9
 	conflicts = artcraft
-	options = !lto
 	source = git+https://github.com/storytold/artcraft.git
 	sha256sums = SKIP
 

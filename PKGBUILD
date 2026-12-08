@@ -2,7 +2,7 @@
 
 pkgname=artcraft-git
 _pkgname=${pkgname%-git}
-pkgver=0.41.0.r19.g800217e
+pkgver=0.41.0.r20.g1f969a9
 pkgrel=1
 url="https://getartcraft.com/apps/$_pkgname"
 _url="https://github.com/storytold/$_pkgname"
@@ -31,7 +31,6 @@ makedepends=(cargo
              git
              nodejs-lts-krypton
              npm)
-options=(!lto)
 provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname")
 source=("git+$_url.git")
@@ -51,8 +50,8 @@ _srcenv() {
 	export CARGO_PROFILE_RELEASE_OPT_LEVEL=3
 	export CARGO_TARGET_DIR=target
 	export RUSTUP_TOOLCHAIN=stable
-	# CFLAGS+=' -fno-lto'
-	# CPPFLAGS+=' -fno-lto'
+	CFLAGS+=' -fno-lto'
+	CPPFLAGS+=' -fno-lto'
 	RUSTFLAGS+=" --remap-path-prefix $PWD=/"
 	export SQLX_OFFLINE=true
 }
