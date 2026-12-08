@@ -1,6 +1,6 @@
 pkgbase = tuitab
 	pkgdesc = Terminal tabular data explorer — CSV/JSON/YAML/TOML/Parquet/Excel/SQLite viewer
-	pkgver = 0.11.3
+	pkgver = 0.11.4
 	pkgrel = 1
 	url = https://github.com/denisotree/tuitab
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = tuitab
 	license = Apache-2.0
 	makedepends = rust
 	makedepends = cargo
-	source = tuitab-0.11.3.tar.gz::https://github.com/denisotree/tuitab/archive/refs/tags/v0.11.3.tar.gz
-	sha256sums = fc031830f7303a93df2fa7b4f4b25f2159003766b68911f87ce7e2d5c680df31
+	source = tuitab-0.11.4.tar.gz::https://github.com/denisotree/tuitab/archive/refs/tags/v0.11.4.tar.gz
+	sha256sums = 8df9f4ce85ffa309cd0ac93fda220ced2e9053d9687d014398ebd404cfb58dd9
 
 pkgname = tuitab

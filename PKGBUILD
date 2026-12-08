@@ -3,7 +3,7 @@
 # AUR page: https://aur.archlinux.org/packages/tuitab
 
 pkgname=tuitab
-pkgver=0.11.3
+pkgver=0.11.4
 pkgrel=1
 pkgdesc="Terminal tabular data explorer — CSV/JSON/YAML/TOML/Parquet/Excel/SQLite viewer"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ license=('Apache-2.0')
 depends=()
 makedepends=('rust' 'cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('fc031830f7303a93df2fa7b4f4b25f2159003766b68911f87ce7e2d5c680df31')
+sha256sums=('8df9f4ce85ffa309cd0ac93fda220ced2e9053d9687d014398ebd404cfb58dd9')
 
 prepare() {
     cd "$pkgname-$pkgver"
