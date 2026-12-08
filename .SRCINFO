@@ -1,6 +1,6 @@
 pkgbase = caddyui-bin
 	pkgdesc = Self-hosted web UI for managing Caddy proxy hosts, redirects and certificates
-	pkgver = 2.71.0
+	pkgver = 2.74.5
 	pkgrel = 1
 	url = https://github.com/X4Applegate/caddyui
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = caddyui-bin
 	provides = caddyui
 	conflicts = caddyui
 	options = !debug
-	source_x86_64 = caddyui-bin-2.71.0-x86_64.tar.gz::https://github.com/X4Applegate/caddyui/releases/download/v2.71.0/caddyui_v2.71.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = d20c215fb83a5cbdb63039e5ac68ef17ccd296aa0dbfc7eab01bcccedc698a4d
-	source_aarch64 = caddyui-bin-2.71.0-aarch64.tar.gz::https://github.com/X4Applegate/caddyui/releases/download/v2.71.0/caddyui_v2.71.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 9d08acc87e48a019560e79034c4a540eafd1fff1259aaeca73ee54c99bdbc0b6
+	source_x86_64 = caddyui-bin-2.74.5-x86_64.tar.gz::https://github.com/X4Applegate/caddyui/releases/download/v2.74.5/caddyui_v2.74.5_linux_amd64.tar.gz
+	sha256sums_x86_64 = 31b57318f745a5c5dbe4d2163b976ba362a19c7a46ebcfa1f2605550a9e910ad
+	source_aarch64 = caddyui-bin-2.74.5-aarch64.tar.gz::https://github.com/X4Applegate/caddyui/releases/download/v2.74.5/caddyui_v2.74.5_linux_arm64.tar.gz
+	sha256sums_aarch64 = 5e19ba3d5695c6e71333d23c738b9c4e3ac409c6120f6b9a6cc8c3c4fce007b9
 
 pkgname = caddyui-bin
