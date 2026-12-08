@@ -7,7 +7,7 @@ export CARGO_HOME CARGO_TARGET_DIR RUSTUP_TOOLCHAIN
 
 _pkgname="mpd-discord-rpc"
 pkgname="$_pkgname"
-pkgver=1.11.0
+pkgver=1.11.1
 pkgrel=2
 pkgdesc="Displays metadata of currently playing song from MPD in Discord using Rich Presence"
 url="https://github.com/JakeStanger/mpd-discord-rpc"
@@ -29,7 +29,7 @@ options=('!lto')
 _pkgsrc="$_pkgname-$pkgver"
 _pkgext="tar.gz"
 source=("$_pkgsrc.$_pkgext"::"$url/archive/refs/tags/v$pkgver.$_pkgext")
-sha256sums=('fa3d9fac82fa0f32d03d28ef6cab926e4907526636d44edabdfedc3525f9ad08')
+sha256sums=('511a40549605d0a4b288a4e089bf449a76cc5508de1d4aacfe55a8ee79f9677a')
 
 build() {
   local _nproc=$(nproc)
