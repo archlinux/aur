@@ -2,7 +2,7 @@
 # shellcheck shell=bash
 
 pkgname=bedrock-on-linux-git
-pkgver=v2.2.7.r2.gf6a7618
+pkgver=v3.0.0.r20.g2e2ff1b
 pkgrel=1
 pkgdesc="Run Minecraft Bedrock for Windows seamlessly on Linux."
 arch=('x86_64')
