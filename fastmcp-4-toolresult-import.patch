@@ -1,0 +1,48 @@
+diff -ru nbms-orig/nanobanana_mcp_server/tools/generate_image.py nbms-new/nanobanana_mcp_server/tools/generate_image.py
+--- a/nanobanana_mcp_server/tools/generate_image.py	2026-12-08 19:27:27.343029387 +0100
++++ b/nanobanana_mcp_server/tools/generate_image.py	2026-12-08 19:27:27.363305501 +0100
+@@ -5,7 +5,7 @@
+ from typing import Annotated, Literal
+ 
+ from fastmcp import Context, FastMCP
+-from fastmcp.tools.tool import ToolResult
++from fastmcp.tools.base import ToolResult
+ from mcp.types import TextContent
+ from pydantic import Field
+ 
+diff -ru nbms-orig/nanobanana_mcp_server/tools/maintenance.py nbms-new/nanobanana_mcp_server/tools/maintenance.py
+--- a/nanobanana_mcp_server/tools/maintenance.py	2026-12-08 19:27:27.343047027 +0100
++++ b/nanobanana_mcp_server/tools/maintenance.py	2026-12-08 19:27:27.359619304 +0100
+@@ -11,7 +11,7 @@
+ from typing import Annotated, Optional
+ from pydantic import Field
+ from fastmcp import FastMCP, Context
+-from fastmcp.tools.tool import ToolResult
++from fastmcp.tools.base import ToolResult
+ from mcp.types import TextContent
+ from ..core.exceptions import ValidationError
+ import logging
+diff -ru nbms-orig/nanobanana_mcp_server/tools/output_stats.py nbms-new/nanobanana_mcp_server/tools/output_stats.py
+--- a/nanobanana_mcp_server/tools/output_stats.py	2026-12-08 19:27:27.343057535 +0100
++++ b/nanobanana_mcp_server/tools/output_stats.py	2026-12-08 19:27:27.359582940 +0100
+@@ -3,7 +3,7 @@
+ """
+ 
+ from fastmcp import FastMCP, Context
+-from fastmcp.tools.tool import ToolResult
++from fastmcp.tools.base import ToolResult
+ from mcp.types import TextContent
+ from ..services import get_file_image_service
+ import logging
+diff -ru nbms-orig/nanobanana_mcp_server/tools/upload_file.py nbms-new/nanobanana_mcp_server/tools/upload_file.py
+--- a/nanobanana_mcp_server/tools/upload_file.py	2026-12-08 19:27:27.343064839 +0100
++++ b/nanobanana_mcp_server/tools/upload_file.py	2026-12-08 19:27:27.359531365 +0100
+@@ -1,7 +1,7 @@
+ from typing import Annotated, Optional
+ from pydantic import Field
+ from fastmcp import FastMCP, Context
+-from fastmcp.tools.tool import ToolResult
++from fastmcp.tools.base import ToolResult
+ from ..core.exceptions import ValidationError, FileOperationError
+ import logging
+ 
