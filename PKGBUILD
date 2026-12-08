@@ -2,7 +2,7 @@
 
 _name=smithy-json
 pkgname=python-$_name
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc='JSON serialization and deserialization support for Smithy tooling.'
 arch=('any')
@@ -16,7 +16,7 @@ makedepends=('python-hatchling'
              'python-installer')
 checkdepends=('python-pytest')
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/$_name/v$pkgver.tar.gz")
-sha256sums=('52dd75edd726ce157e8094e8418768c0a3139fc6c8bdee5b135e1680c26cab71')
+sha256sums=('a5e119b8e420f459cee8dcffa03c3f1d8afc101d36223fd3d21054fdba33392b')
 
 build() {
   cd "smithy-python-$_name-v$pkgver/packages/$_name"
