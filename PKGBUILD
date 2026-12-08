@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=zakura-bin
-pkgver=1.9.0
+pkgver=1.9.1
 pkgrel=1
 pkgdesc="Zcash full node"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/zakura-
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/zakurad-v${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/zakurad-v${pkgver}-linux-aarch64.tar.gz")
 sha256sums=('f8f096ab5ee815515b5db3c5764754cb2efa38f19e9d93dfe509c09850b2ecc2')
-sha256sums_x86_64=('7436aae1d8d9ca7e2e76141a98673e371ce8b4502544eef9151efa247e878bf8')
-sha256sums_aarch64=('b77373aa3f81277ca3dcb327659dc04d9653c24031ea493bc56804357d605c1d')
+sha256sums_x86_64=('1b6b62f65615459a773645720b250da8520ecec2f1f643672dda5e42fb749399')
+sha256sums_aarch64=('b8877bc005abb0659573df9d829877fe459bdb50781b791c42cf648073c36108')
 
 package() {
   install -Dm755 "./bin/zakurad" "${pkgdir}/usr/bin/zakurad"
