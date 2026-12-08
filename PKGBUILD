@@ -1,7 +1,7 @@
 # Maintainer: PastLeo <chgu82837@gmail.com>
 # Release-pinned binary recipe; generated updates follow published assets.
 pkgname=ibus-misstype-bin
-pkgver=0.6.5
+pkgver=0.6.6
 pkgrel=1
 pkgdesc='Offline, fuzzy Zhuyin input method for IBus (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -13,10 +13,10 @@ conflicts=('ibus-misstype' 'ibus-misstype-git' 'fcitx5-misstype'
            'fcitx5-misstype-git' 'fcitx5-misstype-bin' 'fcitx5-mistype-git')
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$pkgver/MisstypeIBus-$pkgver-arch-x86_64.pkg.tar.zst")
-sha256sums_x86_64=('dc52ba2e2daca6b69dda63f18822a7f60c21a98365c325906d268629d77a571a')
+sha256sums_x86_64=('6d36e52b5e3c01c5ab3b293d9da8fa23c621ebddc5fda64b957781fe772b18eb')
 source_aarch64=("$url/releases/download/v$pkgver/MisstypeIBus-$pkgver-arch-aarch64.pkg.tar.zst")
 # Placeholder: prepare_aur_bin.py pins it, or drops aarch64 for releases without that asset.
-sha256sums_aarch64=('3d6b7b3b693875c924df166d59e82f88668512375dce36335aa8b6fb85d0e366')
+sha256sums_aarch64=('41ed6af77740f24b2433cf1dd733de7dbe616526e4e142175275d0a1cd7a7264')
 noextract=("MisstypeIBus-$pkgver-arch-x86_64.pkg.tar.zst"
             "MisstypeIBus-$pkgver-arch-aarch64.pkg.tar.zst")
 
