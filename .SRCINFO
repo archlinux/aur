@@ -1,6 +1,6 @@
 pkgbase = vernier
 	pkgdesc = Cross-platform pixel-measurement overlay in Rust
-	pkgver = 0.5.3
+	pkgver = 0.5.4
 	pkgrel = 1
 	url = https://github.com/jondkinney/vernier
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = vernier
 	optdepends = xdg-desktop-portal-hyprland: global hotkey via the GlobalShortcuts portal
 	options = !lto
 	options = !debug
-	source = vernier-0.5.3.tar.gz::https://github.com/jondkinney/vernier/archive/refs/tags/v0.5.3.tar.gz
-	sha256sums = 10604baf1de8dc88501b778e48d2d5931db09de8a31b3f5e005e188d995d666f
+	source = vernier-0.5.4.tar.gz::https://github.com/jondkinney/vernier/archive/refs/tags/v0.5.4.tar.gz
+	sha256sums = 92e13473106e249e2544318ce743b7f6b82d7277cc21cdf654a46e1c8f14c85f
 
 pkgname = vernier
