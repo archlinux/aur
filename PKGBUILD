@@ -6,6 +6,8 @@ pkgver=2.13.0
 pkgrel=1
 pkgdesc="Automatic changelog generator using Jinja2 templates"
 arch=('any')
+# Keep the manpage path recorded by the installed wheel.
+options=('!zipman')
 url="https://github.com/pawamoy/git-changelog"
 license=('ISC')
 depends=(
