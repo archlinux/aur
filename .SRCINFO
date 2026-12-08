@@ -1,6 +1,6 @@
 pkgbase = trizbort-qt
 	pkgdesc = C++/Qt port of Trizbort, an interactive fiction Mapper
-	pkgver = 1.0.1
+	pkgver = 1.1
 	pkgrel = 1
 	url = https://jxself.org/trizbort-qt.shtml
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = trizbort-qt
 	depends = qt6-base
 	depends = hicolor-icon-theme
 	provides = trizbort-qt
-	source = https://jxself.org/trizbort-qt/1.0.1/trizbort-qt-1.0.1.tar.gz
-	sha256sums = 65de8340920426cd8db688b245182f94908d0b21d96b5d688688f64b4f92da08
+	source = https://jxself.org/trizbort-qt/1.1/trizbort-qt-1.1.tar.gz
+	sha256sums = 7d7d91471952a50a5f799a9b937bfd41f2027257bd5a0cf61416146b1e2d1eb4
 
 pkgname = trizbort-qt
