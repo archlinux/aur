@@ -1,7 +1,7 @@
 # Maintainer: xiliuya <xiliuya@aliyun.com>
 
 pkgname=v2ray-bin
-pkgver=5.56.0
+pkgver=5.57.2
 pkgrel=1
 pkgdesc="A platform for building proxies to bypass network restrictions"
 arch=('x86_64')
@@ -13,7 +13,7 @@ depends=('glibc')
 options=('!debug')
 source=("${pkgname%-bin}_${pkgver}.zip::https://github.com/v2fly/v2ray-core/releases/download/v${pkgver}/v2ray-linux-64.zip"
 	LICENSE)
-sha512sums=('275e13a9ece84cbe38479e2fc9ba23939699f0b6250dc3aa659523294ec9bb8afadd86205e0b851575980191aed4373679b61a38ba842e58a36dcb69b193527a'
+sha512sums=('787d37f23900653ebdc116c1924aeb677b52679f85aff75ef389ce42d2d182a83f327dc33a9e34c682595392e20d36b79f8d6a3fd3bc0a76a41bce838439e964'
 	'866fed989ae66146085718c7d12dcff81de0e3f6be426a8407ddf8c7da4dc68f71e3ff1324621a25e8f6edfdad3fc6ff2e6f72971731a0ff248a35808a6599c9')
 
 package() {
