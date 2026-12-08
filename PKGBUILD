@@ -11,7 +11,7 @@ provides=(konform-browser)
 conflicts=()
 _pkgname="${pkgname}"
 __pkgname=konform
-: ${_ffsrcvername:=153.8.0esr}
+: ${_ffsrcvername:=153.9.0esr}
 : ${_ffbuild:=1}
 : ${_lwrelver:=100}
 : ${_l10n_commit=2727528d7a299d3d8f6d1b4f5cbbcb23a4c848c7}
@@ -150,13 +150,13 @@ source=(
   "security-state--intermediates-${_tag}.zip::https://codeberg.org/konform-browser/source/releases/download/${_tag}/security-state--intermediates.zip"
 )
 noextract=("security-state--intermediates-${_tag}.zip")
-sha256sums=('3d51a545fe0048a9a79cef7d7f27438e90418549ab6222a9eaedb600813c1917'
-            '824d5e0bbcae30825ee4ec3267d21018b01d33ac2fda50065de8c41153d4ec85'
+sha512sums=('48ba16b1725b31a1f0a97a3c14015ddc7c21bb4be53550902b5d168e8023d9b51ad457efdaf1042b45ab50f29b3dc664be46b31fa65ed28ffaf2c5710c409286'
+            'fbb4216481440e9c3ba390c3ca1522d751dfafade5e7c3befcf61a569fe0c7b7563b65d7cb94d817f88b781bc08d7b891d1ffba6f562beee083897c9c5317a23'
             'SKIP'
-            '8c3a8581a4a5974d60afbe2d84e402da13da03a68ab66beb6eeee23f18cf68f4'
-            '68fb47f178d5c3412162d3bb8f74abbfcf1977e0ea4dc69647580ff6f8a93fb4'
-            'b86ddfc0cec482f7900f296857cdd0f1b736ff5037e0a86712b258ae0092924b'
-            '37d08e3d96a63619d34986dbb7137a379a031b18db42b2a00b42daa753a5c4c4')
+            'f66a15a9d88afb0ffe919ffcb52c908ff6da58d186b427fa53d43646d0ab4ff98a463ca01abb84b0fdbd0c6cb72a32f0f491d779184dcbe48ce1099ee6dad286'
+            '69aea8d5910e03073d5ff9ede769cbff67a6a417ef0fdf1c1a2e8407fa901768d9245d32e7e2f0043603ef254d193f9421463929b26d37959d1438273a4c0287'
+            '88bb5ea42385f7c9e3baa81ca6254d592e9cce98a657f5ec35e0425efd0b6d7a60ca1dfa5c8a55ed6ce96f799bb6d6b3741227d8c31d20ba8da548c0401d62d3'
+            'd7be587abb2e1b65b59abc5ef02213b71b150e89a7a035237e12a266714f069dc58be3c6105abdf61aae7a143a1f0d34d45734acf31f0f09c9d90845b165904a')
 
 validpgpkeys=(
   # Mozilla Software Releases <release@mozilla.com>
