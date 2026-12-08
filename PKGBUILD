@@ -1,6 +1,6 @@
 # Maintainer: Gilbert Gilb's <gilbsgilbert@gmail.com>
 pkgname=riscv32-gnu-toolchain-glibc-llvm-bin
-pkgver=2026.10.29
+pkgver=2026.12.08
 pkgrel=1
 pkgdesc="GNU toolchain for riscv32 Linux, including GCC and clang."
 arch=('x86_64')
@@ -16,10 +16,10 @@ optdepends=()
 makedepends=()
 options=(!strip)
 source=(
-  "riscv32-gnu-toolchain-glibc-llvm-bin-2026.10.29-riscv32-glibc-ubuntu-24.04-llvm.tar.xz::https://github.com/riscv-collab/riscv-gnu-toolchain/releases/download/2026.10.29/riscv32-glibc-ubuntu-24.04-llvm.tar.xz"
+  "riscv32-gnu-toolchain-glibc-llvm-bin-2026.12.08-riscv32-glibc-ubuntu-24.04-llvm.tar.xz::https://github.com/riscv-collab/riscv-gnu-toolchain/releases/download/2026.12.08/riscv32-glibc-ubuntu-24.04-llvm.tar.xz"
 )
 sha512sums=(
-  "f89fe9f665ca301adb54e2935fee0c7c84014d8a0856b8ab723f01cc76afd7a6db8fa7cffefcef4f5b67bf0f8d018a6008d0a0fe72d2d98d70ae1b1dc38c5268"
+  "af66b40ee12a06aec8271bfc0b2afd2c93d254bfa65b405952508bf0411e15aa9e750026d7df2a580e9cb19730ce7267474a2431b739e6ae3b9b748c27c36707"
 )
 
 package() {
