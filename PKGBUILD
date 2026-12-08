@@ -37,7 +37,6 @@ makedepends=(
 )
 _node="seed.radicle.dev"
 _rid="rad:z4V1sjrXqjvFdnCUbxPFqd5p4DtH5"
-url="https://app.radicle.dev/nodes/$_node/$_rid"
 source=(
   # radicle-desktop is maintained in radicle-explorer's repository
   "radicle-explorer::git+https://$_node/${_rid#rad:}.git"
