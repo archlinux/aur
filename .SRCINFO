@@ -1,6 +1,6 @@
 pkgbase = mpv-amd-full-git
 	pkgdesc = A free, open source, and cross-platform media player (git version with all possible libs except Nvidia)
-	pkgver = 0.41.0.r854.g7aa8580cab
+	pkgver = 0.42.0.r269.gafd386480c
 	pkgrel = 1
 	url = https://mpv.io/
 	arch = x86_64
@@ -29,6 +29,7 @@ pkgbase = mpv-amd-full-git
 	depends = libdisplay-info
 	depends = libdrm
 	depends = libdvdnav
+	depends = libdvdread
 	depends = libgl
 	depends = libjpeg.so
 	depends = libpipewire

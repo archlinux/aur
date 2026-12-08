@@ -5,7 +5,7 @@
 # Original: Daniel Bermond <dbermond@archlinux.org> https://aur.archlinux.org/packages/mpv-full-git
 
 pkgname=mpv-amd-full-git
-pkgver=0.41.0.r854.g7aa8580cab
+pkgver=0.42.0.r269.gafd386480c
 pkgrel=1
 pkgdesc='A free, open source, and cross-platform media player (git version with all possible libs except Nvidia)'
 arch=('x86_64')
@@ -28,6 +28,7 @@ depends=(
     'libdisplay-info'
     'libdrm'
     'libdvdnav'
+    'libdvdread'
     'libgl'
     'libjpeg.so'
     'libpipewire'
@@ -101,6 +102,7 @@ build() {
         -Dcdda='enabled' \
         -Dcplugins='enabled' \
         -Ddvbin='enabled' \
+        -Ddvda='enabled' \
         -Ddvdnav='enabled' \
         -Diconv='enabled' \
         -Djavascript='enabled' \
