@@ -1,6 +1,6 @@
 # Maintainer: mp0rta <contact@mp0rta.dev>
 pkgname=mqvpn-bin
-pkgver=0.21.0
+pkgver=0.22.0
 pkgrel=1
 pkgdesc="Multipath VPN using MASQUE CONNECT-IP (RFC 9484) and Multipath QUIC (prebuilt binary)"
 arch=(x86_64 aarch64)
@@ -12,12 +12,13 @@ conflicts=(mqvpn)
 options=(!strip !debug)
 source_x86_64=("https://github.com/mp0rta/mqvpn/releases/download/v${pkgver}/mqvpn_${pkgver}_amd64.tar.gz")
 source_aarch64=("https://github.com/mp0rta/mqvpn/releases/download/v${pkgver}/mqvpn_${pkgver}_arm64.tar.gz")
-sha256sums_x86_64=('07ac665c5dd215246bc4c5a8405ccfdb3c72812ae69d507e44b0cb77c5933b98')
-sha256sums_aarch64=('b3e4fd204c106474c64769793f1533e19538028fe585c2614ba616df483fbd9e')
+sha256sums_x86_64=('d7e2d71d7e41ecec65a6337133b5a407afd30f467bf5c11fa5cf6c4562a89382')
+sha256sums_aarch64=('46296e0181508b681375af1093e50e6ff3ccfd9776df2edf97e99e77f37d635b')
 
 package() {
   install -Dm755 bin/mqvpn "${pkgdir}/usr/bin/mqvpn"
   install -Dm755 bin/mqvpn-server-info "${pkgdir}/usr/bin/mqvpn-server-info"
+  install -Dm755 bin/mqvpnctl "${pkgdir}/usr/bin/mqvpnctl"
   install -Dm755 lib/mqvpn/mqvpn-server-nat.sh "${pkgdir}/usr/lib/mqvpn/mqvpn-server-nat.sh"
   # The NAT script runs this helper from its own directory.
   install -Dm755 lib/mqvpn/mqvpn-nat-config "${pkgdir}/usr/lib/mqvpn/mqvpn-nat-config"
