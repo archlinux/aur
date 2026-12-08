@@ -2,14 +2,14 @@
 # Contributor: finesoldat1k <https://github.com/finesoldat1k>
 pkgname=anishka
 pkgver=1.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Anime search and streaming app using public sources'
 arch=('x86_64')
 url='https://github.com/finesoldat1k/anishka'
 license=('GPL-3.0-only')
 depends=('glibc' 'libgcc' 'libstdc++' 'gtk3' 'glib2' 'at-spi2-core'
          'cairo' 'pango' 'fontconfig' 'gdk-pixbuf2' 'wayland' 'libepoxy'
-         'libglvnd' 'mpv' 'gsettings-desktop-schemas' 'hicolor-icon-theme' 'xdg-utils')
+         'libglvnd' 'mpv' 'pipewire-jack' 'gsettings-desktop-schemas' 'hicolor-icon-theme' 'xdg-utils')
 makedepends=('clang' 'cmake' 'curl' 'git' 'glib2-devel' 'ninja' 'pkgconf' 'python' 'unzip' 'util-linux' 'xz')
 conflicts=('anishka-bin' 'anishka-git')
 options=('!strip' '!debug')
