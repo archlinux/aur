@@ -1,0 +1,17 @@
+pkgbase = clipen
+	pkgdesc = Pure-Rust headless 2D NURBS, SVG and .ai vector CAD engine, CLI and MCP server
+	pkgver = 0.6.0
+	pkgrel = 1
+	url = https://github.com/wrong-nebula/clipen
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	license = Apache-2.0
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	conflicts = clipen-bin
+	source = clipen-0.6.0.tar.gz::https://github.com/wrong-nebula/clipen/archive/refs/tags/v0.6.0.tar.gz
+	sha256sums = 76bfb97211ff44fa15eadccc1349e082e9727cafcc0c65d3cabf99700750b728
+
+pkgname = clipen
