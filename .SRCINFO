@@ -1,13 +1,13 @@
 pkgbase = sling-cli-bin
 	pkgdesc = Sling is a CLI tool that extracts data from a source storage/database
-	pkgver = 1.6.8
+	pkgver = 1.6.9
 	pkgrel = 1
 	url = https://docs.slingdata.io
 	arch = x86_64
 	license = GPL-3.0-or-later
 	provides = sling
 	conflicts = sling
-	source = sling-cli-bin-1.6.8.tgz::https://github.com/slingdata-io/sling-cli/releases/download/v1.6.8/sling_linux_amd64.tar.gz
-	b2sums = e495e002850dbe60b699939e1e8dd13938d71c49d0a66a7816d1ce5019c078c4a10ccb012900e1b2e2517cf79480dcbf4fe1f52763504d95740bcb5baeb7ec61
+	source = sling-cli-bin-1.6.9.tgz::https://github.com/slingdata-io/sling-cli/releases/download/v1.6.9/sling_linux_amd64.tar.gz
+	b2sums = 731d8d145520e0e12da65f909ff1da741d6171e199c0fe58f8dea584909a3e51eb7684fbd26800e50d762f8089b033f98e2beb023f85760636eaa9bfee9dea26
 
 pkgname = sling-cli-bin
