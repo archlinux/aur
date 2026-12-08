@@ -1,11 +1,13 @@
 pkgbase = dnshield-systemd
 	pkgdesc = Systemd script for dnshield.
 	pkgver = 20260724
-	pkgrel = 1
+	pkgrel = 2
 	url = https://codeberg.org/zacoons/dnshield
 	arch = any
 	license = Unlicense
-	depends = dnshield
+	depends = dnshield-bin
+	provides = dnshield-init
+	conflicts = dnshield-init
 	backup = etc/dnshield.conf
 	source = sysusers
 	source = conf
