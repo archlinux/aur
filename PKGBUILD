@@ -25,7 +25,7 @@ license=('MIT')
 depends=(
   'python>=3.14' 'python<3.15'   # the minor in _pyver
   # the tools of pm's store (system-tools.py)
-  'nodejs>=26' 'npm' 'pnpm' "uv>=${_uvmin}" 'ripgrep' 'ffmpeg'
+  'nodejs>=26' 'npm' "uv>=${_uvmin}" 'ripgrep' 'ffmpeg'
   # the libraries of pm's Chromium (`hermes pm install chromium`)
   'nss' 'atk' 'at-spi2-core' 'cups' 'libdrm' 'libxkbcommon' 'mesa' 'pango'
   'cairo' 'alsa-lib' 'libxcomposite' 'libxdamage' 'libxrandr'
@@ -53,14 +53,13 @@ sha256sums=('e3f586ad2fa3fb701b945c900c15c2d78db439b18492da530fc31dff209e4098'
             'f6824d0250926db151b0a06043a8385a642d83048e2b73967625362076b7d818'
             '0d7ba134037ee7565f40091262eee82b18d089a63238a6bdca7c88d7f5eb324d'
             '196ba6f200257073a5f02bab284a11594e67bfe1e10470a83ab0fc9437ef777b'
-            'b079df6f6162180615ba92e67dae6062d7a22600462e76341d29b963aad25571'
+            '955bcb0d951eecb30b8401296c03ad962d0f8dec97456c052ed3a7c0eced2414'
             '7e0cd39185f3f8f430a8604c7c0a9b24098e6fd82d7427c6626ec690d7c746f8'
             '0e8b4aecdd406c3943215d93b3fb0c84b20bab36f767f8fd8ae20fac24c8e324'
             '686e47f54fc3278e979db8d65b1c11a19dfc85e6aca9cd2e1a5ee0ddec8927ae')
 # pnpm as upstream pins it (pm/lock.json): the native executable and the
 # launcher package, whose dist/ holds the node-gyp the executable runs, the
-# two artifacts pm installs. Only the build runs it: the package's pm store
-# takes the system pnpm.
+# two artifacts pm installs. Only the build runs it.
 source_x86_64=(
   "pnpm-exe-${_pnpmver}.tgz::https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-${_pnpmver}.tgz"
   "pnpm-${_pnpmver}.tgz::https://registry.npmjs.org/pnpm/-/pnpm-${_pnpmver}.tgz"
@@ -180,7 +179,8 @@ check() {
   test -s hermes_cli/web_dist/index.html
   test -s ui-tui/dist/entry.js
   test -s apps/desktop/dist-webapp/index.html
-  PYTHONPATH="$PWD" venv/bin/python -c \
+  # The import sets up a Hermes home: a throwaway one, not the builder's.
+  HERMES_HOME="${srcdir}/check-home" PYTHONPATH="$PWD" venv/bin/python -c \
     'import hermes_cli.main, anthropic, edge_tts, ddgs, keyring, lark_oapi, mautrix, olm'
 
   # pm runs the system uv from the system-tools store. Plugins with Python
