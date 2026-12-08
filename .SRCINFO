@@ -1,6 +1,6 @@
 pkgbase = gz-sensors8
 	pkgdesc = Provides numerous sensor models designed to generate realistic data from simulation environments.
-	pkgver = 8.3.0
+	pkgver = 8.4.0
 	pkgrel = 1
 	url = https://github.com/gazebosim/gz-sensors
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = gz-sensors8
 	depends = protobuf
 	depends = sdformat=14
 	provides = gz-sensors=8
-	source = https://github.com/gazebosim/gz-sensors/archive/gz-sensors8_8.3.0.tar.gz
-	sha256sums = 3a79c6dd107e7984f463146c63c3308de6c1b0f12505ea0a418d3a3afbb11d57
+	source = https://github.com/gazebosim/gz-sensors/archive/gz-sensors8_8.4.0.tar.gz
+	sha256sums = 6b38c7d1fccf83c0466c415a410d42187475fa653c9ac3b74ad42e7dfbe9e3d7
 
 pkgname = gz-sensors8
