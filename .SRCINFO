@@ -1,6 +1,6 @@
 pkgbase = frank-geary-bin
 	pkgdesc = GNOME Geary email client with FrankGeary workflow improvements, prebuilt binary
-	pkgver = 46.0_frank.8
+	pkgver = 46.0_frank.9
 	pkgrel = 1
 	url = https://github.com/akitaonrails/frank_geary
 	arch = x86_64
@@ -41,10 +41,10 @@ pkgbase = frank-geary-bin
 	provides = frank-geary
 	conflicts = geary
 	conflicts = frank-geary
-	noextract = frank-geary-46.0_frank.8-x86_64.tar.zst
+	noextract = frank-geary-46.0_frank.9-x86_64.tar.zst
 	options = !strip
 	options = !debug
-	source = frank-geary-46.0_frank.8-x86_64.tar.zst::https://github.com/akitaonrails/frank_geary/releases/download/v46.0-frank.8/frank-geary-46.0_frank.8-x86_64.tar.zst
-	sha256sums = 0b536479ab778f57f9a10fc5794f999f434dab5f3c79011508383c568d4f952f
+	source = frank-geary-46.0_frank.9-x86_64.tar.zst::https://github.com/akitaonrails/frank_geary/releases/download/v46.0-frank.9/frank-geary-46.0_frank.9-x86_64.tar.zst
+	sha256sums = 04ac1edc5f492c3c291b2ee840b827967c2b0b7a94a5d1fe901a898a90e57a31
 
 pkgname = frank-geary-bin
