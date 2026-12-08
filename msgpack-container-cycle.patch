@@ -1,0 +1,41 @@
+--- a/transfer_queue/utils/serial_utils.py
++++ b/transfer_queue/utils/serial_utils.py
+@@ -533,6 +533,29 @@
+     return view.nbytes == _PICKLE_FALLBACK_SENTINEL_SIZE and view.tobytes() == _PICKLE_FALLBACK_SENTINEL
+ 
+ 
++def _has_container_cycle(obj: Any) -> bool:
++    """Detect cycles in native containers before entering the MessagePack encoder."""
++    active: set[int] = set()
++    complete: set[int] = set()
++    stack = [(obj, False)]
++    while stack:
++        value, leaving = stack.pop()
++        if type(value) not in (dict, list, tuple):
++            continue
++        identity = id(value)
++        if leaving:
++            active.remove(identity)
++            complete.add(identity)
++        elif identity in active:
++            return True
++        elif identity not in complete:
++            active.add(identity)
++            stack.append((value, True))
++            children = value.values() if type(value) is dict else value
++            stack.extend((child, False) for child in children)
++    return False
++
++
+ def encode(obj: Any) -> list[bytestr]:
+     """Encode an object via msgpack zero-copy; falls back to pickle on failure.
+ 
+@@ -540,6 +563,8 @@
+     objects). Use this as the single entry point for all ZMQ message serialization.
+     """
+     try:
++        if _has_container_cycle(obj):
++            raise RecursionError("Cyclic container is not representable in MessagePack")
+         return list(_encoder.encode(obj))
+     except _ENCODE_FALLBACK_ERRORS as e:
+         logger.warning(

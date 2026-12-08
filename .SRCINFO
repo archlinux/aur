@@ -46,6 +46,8 @@ pkgbase = python-transfer-queue
 	options = !lto
 	options = !strip
 	source = python-transfer-queue-0.2.0.tar.gz::https://github.com/Ascend/TransferQueue/archive/refs/tags/v0.2.0.tar.gz
+	source = msgpack-container-cycle.patch
 	sha256sums = 49aeadd82b80152e0b35909f22aa82716c729d06fd6c9336d269876e2ddb0206
+	sha256sums = 56b92aa73b4bf66182e206695a20348a9cb0988996b49d83e02d8184991c6bdd
 
 pkgname = python-transfer-queue
