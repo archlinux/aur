@@ -1,10 +1,12 @@
 pkgname=samba-util-bin
 pkgver=4.6.2
-pkgrel=2
-pkgdesc="A simple and modern GUI for managing Samba."
+pkgrel=3
+pkgdesc="GUI and CLI for managing Samba shares, users and services."
 arch=('x86_64')
 url="https://github.com/mijocecr/samba-util"
 license=('MIT')
+provides=('samba-util')
+conflicts=('samba-util')
 
 depends=(
   'samba'        # smbd, nmbd, testparm, smbpasswd, pdbedit
