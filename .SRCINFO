@@ -1,6 +1,6 @@
 pkgbase = pvs-studio
 	pkgdesc = Static code analyzer for C and C++
-	pkgver = 8.01.113192.899
+	pkgver = 8.02.113364.901
 	pkgrel = 1
 	url = https://pvs-studio.com/en/pvs-studio/
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = pvs-studio
 	optdepends = strace: for pvs-studio-analyzer trace
 	conflicts = pvs-studio-bin
 	options = !debug
-	source = pvs-studio-8.01.113192.899-x86_64.tgz::https://files.pvs-studio.com/pvs-studio-8.01.113192.899-x86_64.tgz
-	sha256sums = 529e33130fc963be6516dc4852ca5bd5d01a4f2565925e60f6f2ad9ca73c2507
+	source = pvs-studio-8.02.113364.901-x86_64.tgz::https://files.pvs-studio.com/pvs-studio-8.02.113364.901-x86_64.tgz
+	sha256sums = dc2b39d2ed028f74c8dc7689aa9a4a65349519dabcee23f4b0ee484f3716b0a6
 
 pkgname = pvs-studio
