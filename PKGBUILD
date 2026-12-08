@@ -3,7 +3,7 @@
 pkgname=gtkada
 pkgdesc='Ada bindings for the Gtk+ library.'
 pkgver=27.0w
-pkgrel=1
+pkgrel=2
 epoch=1
 
 url='https://github.com/AdaCore/gtkada'
@@ -66,6 +66,11 @@ package()
     cd "${srcdir}/${_gtkada_src}"
 
     make -j1 DESTDIR="${pkgdir}" install
+
+    ## Move the GNAT Studio help menu plug-in from share/gps, which GNAT Studio no longer reads, to where it looks.
+    #
+    install -Dm644 -t "${pkgdir}/usr/share/gnatstudio/plug-ins" "${pkgdir}/usr/share/gps/plug-ins/gtkada.xml"
+    rm -r "${pkgdir}/usr/share/gps"
 
     ## Install the reference manual documentation.
     #
