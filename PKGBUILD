@@ -110,7 +110,7 @@ package()
    
    OS=unix make DESTDIR=$pkgdir -C docs install \
            > install_docs-output.log            \
-          1> install_docs-errors.log
+          2> install_docs-errors.log
 
    ln -s /usr $pkgdir/usr/share/gnatstudio/python
 
