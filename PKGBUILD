@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=bilibili
 _pkgver=1.21.0
-_subver=1
+_subver=2
 pkgver="${_pkgver}_${_subver}"
 _electronversion=45
 _nodeversion=24
@@ -46,8 +46,8 @@ source=(
 	"${pkgname}.js"
 	"${pkgname}.sh"
 )
-sha256sums=('52450cbb6678d51c51f5caef04f96d24144f82a2d197b08ddb99c20a14e52fa9'
-            '4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
+sha256sums=('1c2df4ae49f70efb54c6d19b6ab2e4735de6c8c399a029ee7bb55935172a7132'
+            'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_project_dir() {
 	local d
@@ -83,37 +83,30 @@ _set_electron_build_env() {
 	export ELECTRON_BUILDER_OFFLINE=true
 	export SYSTEM_ELECTRON_VERSION="$(electron${_electronversion} -v | sed 's/^v//')"
 }
-_set_pnpm_build_env() {
+_set_build_cache() {
 	export HOME="${srcdir}/.home"
 	export XDG_CACHE_HOME="${HOME}/.cache"
 	export XDG_CONFIG_HOME="${HOME}/.config"
 	export XDG_DATA_HOME="${HOME}/.local/share"
 	export XDG_STATE_HOME="${HOME}/.local/state"
-	export PNPM_HOME="${HOME}/.pnpm/bin"
-	export pnpm_config_cache_dir="${HOME}/.pnpm_cache"
-	export pnpm_config_store_dir="${HOME}/.pnpm_store"
-	export pnpm_config_global_dir="${HOME}/.pnpm/global"
-	export pnpm_config_state_dir="${HOME}/.pnpm/state"
-	export pnpm_config_node_linker=hoisted
-	export pnpm_config_minimum_release_age=0
-	export pnpm_config_update_notifier=false
+	mkdir -p "${HOME}" "${XDG_CACHE_HOME}" "${XDG_CONFIG_HOME}" "${XDG_DATA_HOME}" "${XDG_STATE_HOME}"
+}
+_set_pnpm_build_env() {
+	_set_build_cache
+		export PNPM_HOME="${HOME}/.pnpm/bin" pnpm_config_cache_dir="${HOME}/.pnpm_cache" \
+		pnpm_config_store_dir="${HOME}/.pnpm_store" pnpm_config_global_dir="${HOME}/.pnpm/global" \
+		pnpm_config_state_dir="${HOME}/.pnpm/state" pnpm_config_node_linker=hoisted \
+		pnpm_config_minimum_release_age=0 pnpm_config_update_notifier=false \
+		pnpm_config_block_exotic_subdeps=false pnpm_config_strict_dep_builds=false \
+		COREPACK_HOME="${HOME}/.corepack" npm_config_cache="${HOME}/.npm_cache"
 	export COREPACK_NPM_REGISTRY="${COREPACK_NPM_REGISTRY:-${NPM_CONFIG_REGISTRY:-https://registry.npmjs.org}}"
-	export COREPACK_HOME="${HOME}/.corepack"
-	mkdir -p "${HOME}" "${PNPM_HOME}" "${pnpm_config_cache_dir}" "${pnpm_config_store_dir}" "${pnpm_config_global_dir}" "${pnpm_config_state_dir}" "${COREPACK_HOME}"
+	export npm_config_registry="${COREPACK_NPM_REGISTRY}"
+	mkdir -p "${PNPM_HOME}" "${pnpm_config_cache_dir}" "${pnpm_config_store_dir}" "${pnpm_config_global_dir}" "${pnpm_config_state_dir}" "${COREPACK_HOME}" "${npm_config_cache}"
 	export PATH="${PNPM_HOME}:${PATH}"
-	local _detected=""
-	local _pkgjson="$(_get_project_dir)/package.json"
-	if [ -f "${_pkgjson}" ]; then
-		_detected="$(grep -o '"packageManager"[^,]*' "${_pkgjson}" 2>/dev/null | grep -oE 'pnpm@[^"+]+' | head -n1 | sed 's/^pnpm@//')"
-		if [ -z "${_detected}" ]; then
-			_detected="$(grep -oE '"pnpm"[[:space:]]*:[[:space:]]*"[^"]+"' "${_pkgjson}" 2>/dev/null | grep -oE '[0-9][0-9.]*' | head -n1)"
-		fi
-	fi
-	local _ver="${_pnpmver:-${_detected}}"
-	if [ -n "${_ver}" ]; then
-		npm install -g "pnpm@${_ver}" --prefix "${HOME}/.pnpm" \
-			--registry "${COREPACK_NPM_REGISTRY}"
-	fi
+	local _pkgjson="$(_get_project_dir)/package.json" _ver
+	_ver="${_pnpmver:-$(grep -o '"packageManager"[^,]*' "${_pkgjson}" 2>/dev/null | grep -oE 'pnpm@[^"+]+' | head -n1 | sed 's/^pnpm@//')}"
+	[ -n "${_ver}" ] || _ver="$(grep -oE '"pnpm"[[:space:]]*:[[:space:]]*"[^"]+"' "${_pkgjson}" 2>/dev/null | grep -oE '[0-9][0-9.]*' | head -n1)"
+	[ -n "${_ver}" ] && npm install -g "pnpm@${_ver}" --prefix "${HOME}/.pnpm" --registry "${COREPACK_NPM_REGISTRY}" || :
 }
 prepare() {
 	cd "$(_get_project_dir)"
