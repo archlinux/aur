@@ -1,6 +1,6 @@
 pkgbase = claude-agent-acp
 	pkgdesc = Use Claude Agent from any ACP client such as Zed!
-	pkgver = 0.115.0
+	pkgver = 0.115.1
 	pkgrel = 1
 	url = https://github.com/agentclientprotocol/claude-agent-acp
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = claude-agent-acp
 	conflicts = claude-code-acp
 	options = !strip
 	options = !debug
-	source = claude-agent-acp-0.115.0.tar.gz::https://github.com/agentclientprotocol/claude-agent-acp/archive/refs/tags/v0.115.0.tar.gz
-	sha256sums = caf1e7b0fd4db2201291b5a87db7550f03f955539f26e8b321a9ca0c51f074a8
+	source = claude-agent-acp-0.115.1.tar.gz::https://github.com/agentclientprotocol/claude-agent-acp/archive/refs/tags/v0.115.1.tar.gz
+	sha256sums = e3878c4843a5a3de2f6739dd3b3650df059283a6fe8d5273155561fbcf8e1f35
 
 pkgname = claude-agent-acp
