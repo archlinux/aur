@@ -1,6 +1,6 @@
 pkgbase = gufo
 	pkgdesc = Fast inference engine for AMD Strix Halo (gfx1151)
-	pkgver = 0.40.0
+	pkgver = 0.41.0
 	pkgrel = 1
 	url = https://github.com/gufo-org/gufo
 	arch = x86_64
@@ -28,7 +28,7 @@ pkgbase = gufo
 	depends = rocblas
 	options = !lto
 	options = !debug
-	source = gufo-0.40.0.tar.gz::https://github.com/gufo-org/gufo/archive/refs/tags/v0.40.0.tar.gz
-	sha256sums = dbc70f3cdfc6fbfe1122db3cb3a7fa8a81be89cf7f28dc71217bf278907ef560
+	source = gufo-0.41.0.tar.gz::https://github.com/gufo-org/gufo/archive/refs/tags/v0.41.0.tar.gz
+	sha256sums = 9f0a24cf9ebe1697383ab3fb01ac79c187211e20722fdb9b80d14138d4afafd3
 
 pkgname = gufo
