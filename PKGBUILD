@@ -1,11 +1,11 @@
 pkgname=vleer-bin
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Music, but without the subscription'
 arch=('x86_64' 'aarch64')
 url='https://vleer.app'
 license=('AGPL-3.0-only')
-depends=('alsa-lib' 'fontconfig' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11' 'vulkan-icd-loader')
+depends=('alsa-lib' 'libpipewire' 'fontconfig' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11' 'vulkan-icd-loader')
 makedepends=('minisign')
 optdepends=('wayland: Wayland support')
 provides=('vleer')
@@ -16,9 +16,9 @@ source_x86_64=("https://cdn.vleer.app/release/Vleer-${pkgver}-x86_64.tar.gz"
                "https://cdn.vleer.app/release/Vleer-${pkgver}-x86_64.tar.gz.minisig")
 source_aarch64=("https://cdn.vleer.app/release/Vleer-${pkgver}-aarch64.tar.gz"
                 "https://cdn.vleer.app/release/Vleer-${pkgver}-aarch64.tar.gz.minisig")
-sha256sums_x86_64=('ec6364d1207b3756cf6fcf64fa9ed2d811f5a92ac5783883a1a1516bbea7e3b0'
+sha256sums_x86_64=('236df1874edb69cf3d779a6e9013e3528640618f07bca13f37799b7f48f5b0ce'
                    'SKIP')
-sha256sums_aarch64=('802dd1ca3d56ac27a84b14dcbae9df38befc818c4a16dc80778569198018e581'
+sha256sums_aarch64=('955afe9eb6a1f58e3e8cd147bd6dfb1ca7748bfce2227afd08c36058538e08ee'
                     'SKIP')
 
 prepare() {
