@@ -1,12 +1,15 @@
 pkgbase = image-garden
 	pkgdesc = Tool for creating test virtual machines
 	pkgver = 0.8.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitlab.com/zygoon/image-garden
 	arch = any
 	license = Apache-2.0
 	makedepends = shellcheck
 	makedepends = python
+	makedepends = dash
+	makedepends = qemu-img
+	makedepends = mypy
 	depends = xorriso
 	depends = edk2-ovmf
 	depends = qemu-system-x86

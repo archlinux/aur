@@ -1,7 +1,7 @@
 # Maintainer: Maciej Borzecki <maciek.borzecki@gmail.com
 pkgname=image-garden
 pkgver=0.8.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Tool for creating test virtual machines"
 arch=(any)
 url="https://gitlab.com/zygoon/image-garden"
@@ -9,7 +9,7 @@ license=('Apache-2.0')
 groups=()
 depends=('xorriso' 'edk2-ovmf' 'qemu-system-x86' 'qemu-system-aarch64' 'whois' 'wget' 'xz' 'virtiofsd')
 optdepends=('qemu-system-ppc' 'qemu-system-riscv' 'qemu-system-s390x')
-makedepends=('shellcheck' 'python')
+makedepends=('shellcheck' 'python' 'dash' 'qemu-img' 'mypy')
 provides=()
 conflicts=()
 replaces=()
