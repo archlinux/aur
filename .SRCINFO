@@ -1,6 +1,6 @@
 pkgbase = comchan-bin
 	pkgdesc = A blazingly fast minimal serial monitor with plotter TUI and more
-	pkgver = 0.15.0
+	pkgver = 0.16.0
 	pkgrel = 1
 	url = https://github.com/Vaishnav-Sabari-Girish/ComChan
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = comchan-bin
 	depends = dbus
 	provides = comchan
 	conflicts = comchan
-	source_x86_64 = comchan-bin-0.15.0-x86_64.tar.xz::https://github.com/Vaishnav-Sabari-Girish/ComChan/releases/download/v0.15.0/comchan-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = 6a95ecad54c6e8e6f208794184ac2985781653f1a3b6f9c8f32bf9cfa9272771
-	source_aarch64 = comchan-bin-0.15.0-aarch64.tar.xz::https://github.com/Vaishnav-Sabari-Girish/ComChan/releases/download/v0.15.0/comchan-aarch64-unknown-linux-gnu.tar.xz
-	sha256sums_aarch64 = 8ae6b457605bd24dd14961279cec3f38799f9c813b93ccb02af913764df2ddb6
+	source_x86_64 = comchan-bin-0.16.0-x86_64.tar.xz::https://github.com/Vaishnav-Sabari-Girish/ComChan/releases/download/v0.16.0/comchan-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = a7204908dda287ad93ade1d3aaccdd2aa99295bf927dfc1c6ee661ef0d285802
+	source_aarch64 = comchan-bin-0.16.0-aarch64.tar.xz::https://github.com/Vaishnav-Sabari-Girish/ComChan/releases/download/v0.16.0/comchan-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = ac5a3474fd593442d2960d36a1348e52f5cd905437464ca2e6e3bbcb443c3d00
 
 pkgname = comchan-bin
