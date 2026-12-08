@@ -1,24 +1,24 @@
 pkgbase = postybirb-bin
 	pkgdesc = An application that helps artists post art and other multimedia to multiple websites more quickly.
-	pkgver = 4.1.10
+	pkgver = 4.1.11
 	pkgrel = 1
 	url = https://www.postybirb.com/
 	arch = aarch64
 	arch = x86_64
 	license = BSD-3-Clause
 	depends = electron42
-	provides = postybirb=4.1.10
+	provides = postybirb=4.1.11
 	conflicts = postybirb
 	conflicts = postybirb-plus
-	source = LICENSE-4.1.10::https://raw.githubusercontent.com/mvdicarlo/postybirb/v4.1.10/LICENSE
+	source = LICENSE-4.1.11::https://raw.githubusercontent.com/mvdicarlo/postybirb/v4.1.11/LICENSE
 	source = postybirb.js
 	source = postybirb.sh
 	sha256sums = f549ac630b1a4e0e8a80ae21c37d1c7d63f00e1cd155d5f747a5315b54ae2e31
-	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = postybirb-4.1.10-aarch64.deb::https://github.com/mvdicarlo/postybirb/releases/download/v4.1.10/PostyBirb-4.1.10-linux-deb-arm64.deb
-	sha256sums_aarch64 = 3141b1aaec4015302c1cdea32f86e009763011ae24869f7320f6efed28010607
-	source_x86_64 = postybirb-4.1.10-x86_64.deb::https://github.com/mvdicarlo/postybirb/releases/download/v4.1.10/PostyBirb-4.1.10-linux-deb-amd64.deb
-	sha256sums_x86_64 = 8fb9539a13149311c3ad56f556e18307c953d57bab3de757abc4bb844e1437be
+	source_aarch64 = postybirb-4.1.11-aarch64.deb::https://github.com/mvdicarlo/postybirb/releases/download/v4.1.11/PostyBirb-4.1.11-linux-deb-arm64.deb
+	sha256sums_aarch64 = 0fc19aec995e97f86f8c17fe39977794cbf9590c3f78224f08f02cfb30244e80
+	source_x86_64 = postybirb-4.1.11-x86_64.deb::https://github.com/mvdicarlo/postybirb/releases/download/v4.1.11/PostyBirb-4.1.11-linux-deb-amd64.deb
+	sha256sums_x86_64 = b5a200a2f29da1e21979a4a081f806f51e6a6da280e354866c24ffeb51c55622
 
 pkgname = postybirb-bin
