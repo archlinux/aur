@@ -4,31 +4,31 @@ _pkgname=codebase-memory-mcp
 pkgbase=$_pkgname-bin
 pkgname=($_pkgname-bin $_pkgname-ui-bin)
 pkgver=0.12.1 # renovate: datasource=github-releases depName=DeusData/codebase-memory-mcp
-pkgrel=1
+pkgrel=2
 pkgdesc="High-performance code intelligence MCP server with persistent knowledge graph"
 url="https://github.com/DeusData/$_pkgname"
 license=('MIT')
 arch=('x86_64' 'aarch64')
 source_x86_64=(
-    "$_pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v${pkgver}/$_pkgname-linux-amd64.tar.gz"
-    "$_pkgname-$pkgver-ui-x86_64.tar.gz::$url/releases/download/v${pkgver}/$_pkgname-ui-linux-amd64.tar.gz"
+    "$_pkgname-$pkgver-portable-x86_64.tar.gz::$url/releases/download/v${pkgver}/$_pkgname-linux-amd64-portable.tar.gz"
+    "$_pkgname-$pkgver-ui-portable-x86_64.tar.gz::$url/releases/download/v${pkgver}/$_pkgname-ui-linux-amd64-portable.tar.gz"
 )
 source_aarch64=(
-    "$_pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v${pkgver}/$_pkgname-linux-arm64.tar.gz"
-    "$_pkgname-$pkgver-ui-aarch64.tar.gz::$url/releases/download/v${pkgver}/$_pkgname-ui-linux-arm64.tar.gz"
+    "$_pkgname-$pkgver-portable-aarch64.tar.gz::$url/releases/download/v${pkgver}/$_pkgname-linux-arm64-portable.tar.gz"
+    "$_pkgname-$pkgver-ui-portable-aarch64.tar.gz::$url/releases/download/v${pkgver}/$_pkgname-ui-linux-arm64-portable.tar.gz"
 )
-sha512sums_x86_64=('54c9c05929c033e7e2635073397fe7167947399ab228fa3cfe4ca8acbd6b85d21e3ce383ebd34b65c0a46b7a5561fd01ca637e6d6dae85dad29b18de1990ab5b'
-                   '54c9c05929c033e7e2635073397fe7167947399ab228fa3cfe4ca8acbd6b85d21e3ce383ebd34b65c0a46b7a5561fd01ca637e6d6dae85dad29b18de1990ab5b')
-sha512sums_aarch64=('823a481b1b616413ac7db6a898fda1246ea967b51e331f88f8eb529f0dba1cec30caff546f393b2ece3080afa6a042d85173122e7053b8698554963f825de76a'
-                    '823a481b1b616413ac7db6a898fda1246ea967b51e331f88f8eb529f0dba1cec30caff546f393b2ece3080afa6a042d85173122e7053b8698554963f825de76a')
+sha512sums_x86_64=('46ddc128d4c5726cce90141d4690bb3701e9298c6ae8402af1929f74a9dd5adfa7ec3d190a4df76cabc701679539e2f7f1a020aab1502c520bf06da8a2fc6826'
+                   '46ddc128d4c5726cce90141d4690bb3701e9298c6ae8402af1929f74a9dd5adfa7ec3d190a4df76cabc701679539e2f7f1a020aab1502c520bf06da8a2fc6826')
+sha512sums_aarch64=('c54522a31bf27e02676e2cb6a0e2723f257d29f82916c223cd219846d71d6c6273ae094db6fc01c591847beebf1949edf0dccb8769ae4785263c4e5553daab99'
+                    'c54522a31bf27e02676e2cb6a0e2723f257d29f82916c223cd219846d71d6c6273ae094db6fc01c591847beebf1949edf0dccb8769ae4785263c4e5553daab99')
 noextract=(
-    "$_pkgname-$pkgver-ui-x86_64.tar.gz"
-    "$_pkgname-$pkgver-ui-aarch64.tar.gz"
+    "$_pkgname-$pkgver-ui-portable-x86_64.tar.gz"
+    "$_pkgname-$pkgver-ui-portable-aarch64.tar.gz"
 )
 
 prepare() {
     mkdir -p ui
-    tar -xf "$_pkgname-$pkgver-ui-$CARCH.tar.gz" -C ui
+    tar -xf "$_pkgname-$pkgver-ui-portable-$CARCH.tar.gz" -C ui
 }
 
 declare -A _pkgdescs _srcdirs
