@@ -2,7 +2,7 @@
 
 pkgname=fieldcraft-git
 _pkgname=${pkgname%-git}
-pkgver=0.7.0.r264.gaf132a5
+pkgver=0.9.1.r305.g1d681a1
 pkgrel=1
 url="https://tangency-labs.github.io/$_pkgname/"
 _url="https://github.com/tangency-labs/$_pkgname"
@@ -43,8 +43,8 @@ prepare() {
 
 pkgver() {
 	cd "$_pkgname"
-	git describe --long --tags --abbrev=7 --match="v*" HEAD |
-			sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+	git describe --long --tags --abbrev=7 --match='v*' --exclude '*-nightly*' HEAD |
+		sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 build() {
@@ -56,6 +56,6 @@ package() {
 	depends+=(libgcc_s.so)
 	cd "$_pkgname"
 	install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/$_pkgname"{,-cli}
-	install -Dm0644 -t "$pkgdir/usr/share/applications/" "packaging/linux/io.github.jyviko.$_pkgname.desktop"
+	install -Dm0644 -t "$pkgdir/usr/share/applications/" "packaging/linux/io.github.tangencylabs.$_pkgname.desktop"
 	install -Dm0644 -t "$pkgdir/usr/share/licenses/$pkgname/" LICENSE-{APACHE,MIT}
 }
