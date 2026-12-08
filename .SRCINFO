@@ -1,6 +1,6 @@
 pkgbase = soroi-docs
 	pkgdesc = Docs: documents on real pages on this computer, .docx and PDF, with optional Soroi sync
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = soroi-docs
 	optdepends = xdg-utils: open the Soroi sign-in in the browser
 	optdepends = zenity: open .docx files and save .docx and PDF files
 	optdepends = ttf-liberation: look-alikes for Arial, Times New Roman and Courier New
-	source = soroi-docs-0.1.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/soroi-docs-v0.1.0.tar.gz
-	sha256sums = 0fb0fcf31aefc276be674e5706d68df4e2465644339a87c50973296628c4d786
+	source = soroi-docs-0.2.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/soroi-docs-v0.2.0.tar.gz
+	sha256sums = f91d65c91a39bab46cfbcf4ba1394355a827b7649f341e5ecbccb9e6ba8edf37
 
 pkgname = soroi-docs
