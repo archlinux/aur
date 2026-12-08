@@ -1,6 +1,6 @@
 pkgbase = elyterminal-bin
 	pkgdesc = A GPU-accelerated terminal emulator built on GPUI
-	pkgver = 0.2.8
+	pkgver = 0.2.9
 	pkgrel = 1
 	url = https://github.com/ELY-Open-Source/ELYTerminal
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = elyterminal-bin
 	conflicts = elyterminal
 	options = !strip
 	options = !debug
-	source_x86_64 = ELYTerminal-0.2.8-linux-x86_64.tar.gz::https://github.com/ELY-Open-Source/ELYTerminal/releases/download/v0.2.8/ELYTerminal-0.2.8-linux-x86_64.tar.gz
-	sha256sums_x86_64 = f491e22d21e903bace99023442cc2d478079c7d7d61c8e7e48ec0fff6df97615
+	source_x86_64 = ELYTerminal-0.2.9-linux-x86_64.tar.gz::https://github.com/ELY-Open-Source/ELYTerminal/releases/download/v0.2.9/ELYTerminal-0.2.9-linux-x86_64.tar.gz
+	sha256sums_x86_64 = a43fbfc746b44e00f1eb9260201702a8b63cbf0c5168d0da054bdf0638d05973
 
 pkgname = elyterminal-bin
