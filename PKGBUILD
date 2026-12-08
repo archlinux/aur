@@ -1,7 +1,7 @@
 # Maintainer: Jon Kinney <jon@headway.io>
 pkgname=vernier-bin
 _pkgname=vernier
-pkgver=0.5.3
+pkgver=0.5.4
 pkgrel=1
 pkgdesc="Cross-platform pixel-measurement overlay in Rust (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -30,8 +30,8 @@ provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname" "$_pkgname-git")
 source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::https://github.com/jondkinney/$_pkgname/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-aarch64.tar.gz::https://github.com/jondkinney/$_pkgname/releases/download/v$pkgver/$_pkgname-$pkgver-aarch64.tar.gz")
-sha256sums_x86_64=('af47093de928a51879c1ec8abec65f05176ae2d657b970709903570e5cc8f737')
-sha256sums_aarch64=('7ac7ec94f85a8315dd6688a2fa6e6e427bbf090450432af3a5529e4ba1795acf')
+sha256sums_x86_64=('3a520640326d0bf09b5ffbb0cf3091a9396109a20fea58e89cfad9ea0746c365')
+sha256sums_aarch64=('5bc1e96e6da6be3a0764dcebe08883512f3ed3efb9ce9c32a11340878bac22a8')
 
 package() {
     # The tarball's top-level dir is named after the host arch, so
