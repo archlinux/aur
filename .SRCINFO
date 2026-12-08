@@ -1,0 +1,21 @@
+pkgbase = tablecli
+	pkgdesc = Fast, portable terminal UI for browsing databases
+	pkgver = 0.2.2
+	pkgrel = 1
+	url = https://github.com/tablecli/tablecli
+	arch = i686
+	arch = x86_64
+	arch = armv6h
+	arch = armv7h
+	license = Apache-2.0
+	license = MIT
+	makedepends = cargo
+	makedepends = clang
+	depends = glibc
+	depends = libgcc
+	depends = unixodbc
+	options = !lto
+	source = tablecli-0.2.2.tar.gz::https://github.com/tablecli/tablecli/releases/download/v0.2.2/source.tar.gz
+	sha256sums = 9adfd288813724b7763452390ce8fb448799b68a2338125cd10e5b5b816efb43
+
+pkgname = tablecli
