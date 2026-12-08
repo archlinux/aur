@@ -25,8 +25,10 @@ source_aarch64=("posh-linux-arm64-${sha256sums_aarch64}::https://github.com/JanD
 noextract=("themes-${sha256sums[0]}.zip")
 
 pkgver() {
-	curl --silent -L "https://api.github.com/repos/JanDeDobbeleer/oh-my-posh/releases/latest" |
-		sed -n 's/.*"tag_name": *"v\{0,1\}\([^"]*\)".*/\1/p'
+	local ver
+	ver=$(curl --silent -L "https://api.github.com/repos/JanDeDobbeleer/oh-my-posh/releases/latest" |
+		sed -n 's/.*"tag_name": *"v\{0,1\}\([^"]*\)".*/\1/p')
+	echo "${ver:-$pkgver}"
 }
 
 package() {
