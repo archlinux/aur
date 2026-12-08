@@ -3,18 +3,18 @@
 # canonical forge repository is the source, so this recipe and the crates.io crate (clck-kiosk;
 # crates.io `clck` is taken) are built from the same commit. The binary stays `clck`.
 pkgname=clck
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc="Wayland session locker with live kiosk outputs"
 arch=('x86_64')
-url="https://git.corbet.ch/corbet-fsl/clck"
-license=('LicenseRef-FSL-1.1-ALv2')
+url="https://git.corbet.ch/corbet-libre/clck"
+license=('LGPL-3.0-only WITH LGPL-3.0-linking-exception')
 depends=('pam' 'wayland' 'libxkbcommon')
 # clang: pam-sys generates its PAM bindings with bindgen (libclang) at build time.
 makedepends=('cargo' 'git' 'clang')
 conflicts=('nixlock' 'nixlock-bin' 'clck-bin')
 replaces=('nixlock-bin' 'nixlock')
-source=("$pkgname::git+https://git.corbet.ch/corbet-fsl/clck.git#tag=v$pkgver")
+source=("$pkgname::git+https://git.corbet.ch/corbet-libre/clck.git#tag=v$pkgver")
 sha256sums=('SKIP')
 
 prepare() {
