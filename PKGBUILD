@@ -2,7 +2,7 @@
 
 pkgname=njmule-bin
 _pkgname=njmule
-pkgver=0.5.2 # renovate: datasource=github-releases depName=njMule/njMule
+pkgver=0.5.3 # renovate: datasource=github-releases depName=njMule/njMule
 pkgrel=1
 pkgdesc="Modern eMule-compatible eD2K/Kad client with desktop and web UI (binary release)"
 arch=(x86_64 aarch64)
@@ -25,8 +25,8 @@ conflicts=(njmule)
 options=(!strip !debug)
 source_x86_64=("${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb")
 source_aarch64=("${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_arm64.deb")
-sha256sums_x86_64=('8ab10a12a01decaaa63bec0ae9b2ff96e8d9e56864cd15155f2ce926129ab194')
-sha256sums_aarch64=('2568955827993b1397da4a6d2e42b865b54ff86730f5986dc692ec8630edcff1')
+sha256sums_x86_64=('7e0084bf63cd3646cdc0bdd200cbe3f29b5232c56b4b22a8519fda7a6a7e34d2')
+sha256sums_aarch64=('8d92887139091d05ef803836f1239d14ce14cc92474e6f2c7241ee350b52d511')
 noextract=("${_pkgname}_${pkgver}_amd64.deb" "${_pkgname}_${pkgver}_arm64.deb")
 
 package() {
