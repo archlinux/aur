@@ -4,7 +4,6 @@ pkgbase = gnatsymbolize
 	pkgrel = 2
 	url = https://github.com/AdaCore
 	arch = x86_64
-	arch = aarch64
 	license = GPL-3.0-only
 	makedepends = gprbuild
 	depends = gcc-ada

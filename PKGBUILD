@@ -5,7 +5,7 @@ pkgver=2020
 pkgrel=2
 pkgdesc='Translates addresses to filename, line number, and function name for Ada programs.'
 
-arch=(x86_64 aarch64)
+arch=(x86_64)
 url='https://github.com/AdaCore'
 license=(GPL-3.0-only)
 
