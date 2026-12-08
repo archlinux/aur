@@ -1,10 +1,12 @@
 pkgname=rdesk-util-bin
 pkgver=1.2.0
-pkgrel=1
-pkgdesc="A simple and modern GUI for remote desktop administration over the LAN."
+pkgrel=2
+pkgdesc="GUI and CLI for remote desktop administration over the LAN."
 arch=('x86_64')
 url="https://github.com/mijocecr/rdesk-util"
 license=('MIT')
+provides=('rdesk-util')
+conflicts=('rdesk-util')
 
 depends=(
   'glibc'
