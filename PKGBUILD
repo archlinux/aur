@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=qsvaR
-_pkgver=1.16.0
+_pkgver=1.18.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -31,8 +31,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('7f647f9b7b94d4ec23fae53f75836a3e')
-b2sums=('e9337820c927e43b5488d6d55d399cb5b3f36cbc4c219d21e5a8022e1343821fadc8a5392b5592daa0c2629ec8fc5151a47882594a55512f34130f4a8bdce382')
+md5sums=('f9f7ca930bef561bd268f4c5e5543446')
+b2sums=('d3a8eadbaff57e883c574245d839c34b9f7317279417f69061a842e8c466bfebdb3962c83250c070592931ff2fc823acfbd3490ac349a47e3c0f0bebc3b132a5')
 
 build() {
   mkdir build
