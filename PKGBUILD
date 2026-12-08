@@ -4,7 +4,7 @@
 # Contributor: Brian Maloney
 
 pkgname=fluent-bit
-pkgver=5.0.7
+pkgver=5.2.1
 pkgrel=1
 pkgdesc='Collect data/logs from different sources, unify and send them to multiple destinations'
 arch=(x86_64 aarch64 armv7h)
@@ -16,8 +16,8 @@ conflicts=('fluent-bit-git')
 backup=('etc/fluent-bit/fluent-bit.conf'
         'etc/fluent-bit/parsers.conf')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/fluent/fluent-bit/archive/refs/tags/v${pkgver}.tar.gz")
-md5sums=('f8b8795e505c46e3aaeae90132677647')
-sha256sums=('a760cdce272d6025100346d27315cc03a9b3466e5a8a24aaae6f2ad6a9cda29f')
+md5sums=('344b70e36f8822942b0ab52baaa1a4f8')
+sha256sums=('c0673382fdbf220a35216dbe70521333e0d1f1da9acc70a76dc3f765b4ab1d08')
 
 build() {
     cmake \

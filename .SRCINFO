@@ -1,6 +1,6 @@
 pkgbase = fluent-bit
 	pkgdesc = Collect data/logs from different sources, unify and send them to multiple destinations
-	pkgver = 5.0.7
+	pkgver = 5.2.1
 	pkgrel = 1
 	url = https://fluentbit.io/
 	arch = x86_64
@@ -18,8 +18,8 @@ pkgbase = fluent-bit
 	conflicts = fluent-bit-git
 	backup = etc/fluent-bit/fluent-bit.conf
 	backup = etc/fluent-bit/parsers.conf
-	source = fluent-bit-5.0.7.tar.gz::https://github.com/fluent/fluent-bit/archive/refs/tags/v5.0.7.tar.gz
-	md5sums = f8b8795e505c46e3aaeae90132677647
-	sha256sums = a760cdce272d6025100346d27315cc03a9b3466e5a8a24aaae6f2ad6a9cda29f
+	source = fluent-bit-5.2.1.tar.gz::https://github.com/fluent/fluent-bit/archive/refs/tags/v5.2.1.tar.gz
+	md5sums = 344b70e36f8822942b0ab52baaa1a4f8
+	sha256sums = c0673382fdbf220a35216dbe70521333e0d1f1da9acc70a76dc3f765b4ab1d08
 
 pkgname = fluent-bit
