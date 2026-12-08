@@ -1,6 +1,6 @@
 pkgbase = s3-file-manager-bin
 	pkgdesc = Dual-panel file manager for Amazon S3 and S3-compatible storage (Qt 6, prebuilt)
-	pkgver = 1.0.0
+	pkgver = 1.0.1
 	pkgrel = 1
 	url = https://github.com/huycn/s3-file-manager
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = s3-file-manager-bin
 	conflicts = s3-file-manager
 	options = !strip
 	options = !debug
-	source = https://github.com/huycn/s3-file-manager/releases/download/v1.0.0/s3-file-manager-1.0.0-arch-x86_64.tar.zst
-	sha256sums = 0284c37c7b2aa67c6d32f558095e3e578f7699bb6270836a65e0835d6c113ae2
+	source = https://github.com/huycn/s3-file-manager/releases/download/v1.0.1/s3-file-manager-1.0.1-arch-x86_64.tar.zst
+	sha256sums = 9f74299deaf6e720f00b5132b0a8855405e4bbb5f45ab076bba7dbb91492c1b9
 
 pkgname = s3-file-manager-bin

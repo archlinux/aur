@@ -2,7 +2,7 @@
 
 pkgname=s3-file-manager-bin
 _name=s3-file-manager
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc='Dual-panel file manager for Amazon S3 and S3-compatible storage (Qt 6, prebuilt)'
 arch=('x86_64')
@@ -18,7 +18,7 @@ options=('!strip' '!debug')
 # Built by the project's release workflow on Arch (packaging/arch/build-prebuilt.sh),
 # with the AWS SDK linked statically.
 source=("$url/releases/download/v$pkgver/$_name-$pkgver-arch-$CARCH.tar.zst")
-sha256sums=('0284c37c7b2aa67c6d32f558095e3e578f7699bb6270836a65e0835d6c113ae2')
+sha256sums=('9f74299deaf6e720f00b5132b0a8855405e4bbb5f45ab076bba7dbb91492c1b9')
 
 package() {
   cp -dr --no-preserve=ownership usr "$pkgdir/"
