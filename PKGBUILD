@@ -3,7 +3,7 @@
 
 _pkgname=AlbumentationsX
 pkgname=python-albumentationsx
-pkgver=2.6.7
+pkgver=2.7.2
 pkgrel=1
 pkgdesc='Fast image augmentation library and easy to use wrapper around other libraries'
 arch=('any')
@@ -34,7 +34,7 @@ optdepends=(
   "python-torchvision: for transforms from torchvision"
 )
 source=("${_pkgname}-${pkgver}.tar.gz::https://github.com/albumentations-team/albumentationsx/archive/${pkgver}.tar.gz")
-sha512sums=('64c26c04d05ac18a0cd41e1c3a789e48a6f74d57f19cf83cba27fa08396d2d45b5c1c8c6e09d0f506270bf99deafd687a2569cc6888acc477ebad12c7700b7c3')
+sha512sums=('7e13138c6cc7c859606b0863e8107dee016ba40ed6f05fb9623f2ed22565b87fa19ead2dcd660f0c23bd6ebf0aefc2ad35d1c64c91e104ae5f7df2e224e4945d')
 
 build() {
   cd "${_pkgname}-${pkgver}"
