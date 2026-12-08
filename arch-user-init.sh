@@ -2,7 +2,7 @@
 set -e
 
 # ==========================================
-# (0) 目标站点盘点（对照上游 6.1.2 postinst 多注册源治理）
+# (0) 目标站点盘点（对照上游 6.2.0 postinst 多注册源治理）
 # ==========================================
 SITES=("$HOME/.local/share/Kingsoft/wps/jsaddons")
 # 个别构建仅生成小写 kingsoft（大小写敏感），两处都写入以免漏读
@@ -17,9 +17,9 @@ for _base in Kingsoft kingsoft; do
 done
 
 clean_authaddin() {
-    # 清理 chayuan 注册记录，保留其他插件状态。
-    # 升级换版本目录后记录会指向旧版路径（幽灵 path），全删走重新信任流程，
-    # namelist 中的哈希键串同步收缩。
+    # 清理失效的 chayuan 注册记录（幽灵 path），保留当前有效记录和其他插件状态。
+    # 升级换版本目录后旧记录指向已删除的旧版路径，会自动清理走重新信任流程；
+    # 同版本重启服务时若路径仍有效则保留授权记录，namelist 中的哈希键串同步收缩。
     python3 - "$1" << 'EOF'
 import json, os, sys
 
@@ -37,7 +37,9 @@ try:
                 to_delete = []
                 for k, v in data[host].items():
                     if isinstance(v, dict) and str(v.get('name', '')).startswith('chayuan'):
-                        to_delete.append(k)
+                        rec_path = str(v.get('path', ''))
+                        if not rec_path or not os.path.isdir(rec_path):
+                            to_delete.append(k)
 
                 if to_delete:
                     modified = True
@@ -55,6 +57,30 @@ try:
 except Exception:
     pass
 EOF
+}
+
+merge_chayuan_xml() {
+    # 安全合并单个 XML 注册清单（排除法过滤，自带双根保护），
+    # 独立保留该文件中其他插件条目（避免 publish.xml 覆盖 jsplugins.xml 独有条目）。
+    local target="$1"
+    local others=""
+    if [ -f "$target" ]; then
+        others=$(grep -i "jsplugin" "$target" \
+            | grep -vi "xml version" \
+            | grep -vi "<jsplugins>" \
+            | grep -vi "</jsplugins>" \
+            | grep -vi "chayuan" || true)
+    fi
+
+    {
+        echo '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        echo '<jsplugins>'
+        [ -n "$others" ] && echo "$others"
+        echo '    <jsplugin name="chayuan" type="wps" url="chayuan_@PKGVER@" version="@PKGVER@" enable="enable" install="null" customDomain=""/>'
+        echo '    <jsplugin name="chayuan-et" type="et" url="chayuan-et_@PKGVER@" version="@PKGVER@" enable="enable" install="null" customDomain=""/>'
+        echo '    <jsplugin name="chayuan-wpp" type="wpp" url="chayuan-wpp_@PKGVER@" version="@PKGVER@" enable="enable" install="null" customDomain=""/>'
+        echo '</jsplugins>'
+    } > "$target"
 }
 
 strip_chayuan_from_root_xml() {
@@ -97,38 +123,24 @@ for DEST in "${SITES[@]}"; do
     rm -rf "$DEST"/chayuan_* "$DEST"/chayuan-et_* "$DEST"/chayuan-wpp_* \
            "$DEST"/.chayuan*.installing
 
-    clean_authaddin "$DEST/authaddin.json"
-
     # 创建指向新版本 /opt 的软链接
     for comp in chayuan chayuan-et chayuan-wpp; do
         ln -sf "/opt/chayuan-wps-addon/${comp}_@PKGVER@" "$DEST/${comp}_@PKGVER@"
     done
 
+    # 新旧软链接切换完成后再清理失效的 authaddin 幽灵记录
+    clean_authaddin "$DEST/authaddin.json"
+
     # ==========================================
-    # (2) 安全合并配置（排除法过滤，自带双根保护）
+    # (2) 安全合并配置（publish.xml 与 jsplugins.xml 各自独立合并）
     # ==========================================
-    if [ -f "$DEST/publish.xml" ]; then
-        OTHERS=$(grep -i "jsplugin" "$DEST/publish.xml" \
-            | grep -vi "xml version" \
-            | grep -vi "<jsplugins>" \
-            | grep -vi "</jsplugins>" \
-            | grep -vi "chayuan" || true)
+    merge_chayuan_xml "$DEST/publish.xml"
+    # WPS(Linux) 实际按 jsplugins.xml 加载本地插件；若尚无 jsplugins.xml 则从 publish.xml 初始化
+    if [ ! -f "$DEST/jsplugins.xml" ]; then
+        cp -f "$DEST/publish.xml" "$DEST/jsplugins.xml"
     else
-        OTHERS=""
+        merge_chayuan_xml "$DEST/jsplugins.xml"
     fi
-
-    {
-        echo '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
-        echo '<jsplugins>'
-        [ -n "$OTHERS" ] && echo "$OTHERS"
-        echo '    <jsplugin name="chayuan" type="wps" url="chayuan_@PKGVER@" version="@PKGVER@" enable="enable" install="null" customDomain=""/>'
-        echo '    <jsplugin name="chayuan-et" type="et" url="chayuan-et_@PKGVER@" version="@PKGVER@" enable="enable" install="null" customDomain=""/>'
-        echo '    <jsplugin name="chayuan-wpp" type="wpp" url="chayuan-wpp_@PKGVER@" version="@PKGVER@" enable="enable" install="null" customDomain=""/>'
-        echo '</jsplugins>'
-    } > "$DEST/publish.xml"
-
-    # WPS(Linux) 实际按 jsplugins.xml 加载本地插件，publish.xml 只是 wpsjs 在线安装清单
-    cp -f "$DEST/publish.xml" "$DEST/jsplugins.xml"
 done
 
 # ==========================================
@@ -149,6 +161,10 @@ done
 MCP_HOME="$HOME/.config/chayuan-wps/mcp"
 mkdir -p "$MCP_HOME/runtime"
 
-cp -r /opt/chayuan-wps-addon/chayuan_@PKGVER@/mcp-sidecar/* "$MCP_HOME/runtime/" 2>/dev/null || true
+# 先移除旧版 bin 软链接并跳过拷贝 90MB+ 二进制目录，避免悬空软链接报错与重复拷贝
 rm -rf "$MCP_HOME/runtime/bin"
+for _item in /opt/chayuan-wps-addon/chayuan_@PKGVER@/mcp-sidecar/*; do
+    [ "$(basename "$_item")" = "bin" ] && continue
+    cp -rf "$_item" "$MCP_HOME/runtime/" 2>/dev/null || true
+done
 ln -sf "/opt/chayuan-wps-addon/chayuan_@PKGVER@/mcp-sidecar/bin" "$MCP_HOME/runtime/bin"
