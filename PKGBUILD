@@ -1,7 +1,7 @@
 # Maintainer: Dmitrij Vinokour <vinokour.dmitrij@gmail.com>
 pkgname=tcg-lightning-staging-bin
-_tag=0.1.38-rc.14
-pkgver=0.1.38rc.14
+_tag=0.1.38-rc.15
+pkgver=0.1.38rc.15
 pkgrel=1
 pkgdesc="Staging builds of TCG Lightning, Magic: The Gathering deck building app with Scryfall, EDHREC, Archidekt, Commander Spellbook support"
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ provides=('tcg-lightning-staging')
 conflicts=('tcg-lightning-staging')
 source_x86_64=("${pkgname}-${pkgver}-x86_64.deb::https://github.com/Dimfred/tcg-lightning/releases/download/v${_tag}/linux-tcg-lightning-staging_${_tag}_amd64.deb")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.deb::https://github.com/Dimfred/tcg-lightning/releases/download/v${_tag}/linux-tcg-lightning-staging_${_tag}_arm64.deb")
-sha256sums_x86_64=('14568f3f2a97dcab9bbf4ab311a07129d8ec43606c1e413d23c71fe06f6fabbd')
-sha256sums_aarch64=('4bb1548336e877e9bc277730f68f9402a962fb20115c9ab0b02306dab89d1742')
+sha256sums_x86_64=('e80e83bd5340b11b4c822da2140c9a6a995304c1b38532cde86c93f7b15b9d9f')
+sha256sums_aarch64=('1df4939d96b839af49115f02cb9197a10dcaea797c1cf2c8068678ae7d59e710')
 
 package() {
     bsdtar -xf "${srcdir}/${pkgname}-${pkgver}-${CARCH}.deb"
