@@ -1,7 +1,7 @@
 # Maintainer: Iyán Méndez Veiga <me (at) iyanmv (dot) com>
 _name=fastexcel
 pkgname=python-${_name}
-pkgver=0.21.0
+pkgver=0.22.0
 pkgrel=1
 pkgdesc="A fast excel reader for Rust and Python"
 arch=(x86_64)
@@ -29,7 +29,7 @@ checkdepends=(
     python-xlrd
 )
 source=($_name::git+https://github.com/ToucanToco/fastexcel#tag=v$pkgver)
-b2sums=('74fbaada63249d321b5b8f75091e732d0b88cbd9604251d0ee9a3463de0a0aa286468b00c10c2693d4ea09ae09eaf51672c8d5c9c6115fffc2f5f5713df997cc')
+b2sums=('66905acc37a188a5c2951b32343025c72e7ee278d21bbfd475439ee6dc28f5b0a6077dc43c379112931666266d5abe7f6325c5ce7ef8afd2a85f935723cff6f1')
 
 build() {
     cd $_name

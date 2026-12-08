@@ -1,6 +1,6 @@
 pkgbase = python-fastexcel
 	pkgdesc = A fast excel reader for Rust and Python
-	pkgver = 0.21.0
+	pkgver = 0.22.0
 	pkgrel = 1
 	url = https://github.com/ToucanToco/fastexcel
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = python-fastexcel
 	optdepends = python-pandas: Traditional usage (requires python-pyarrow, too)
 	optdepends = python-polars: Polars support
 	optdepends = python-pyarrow: Arrow support
-	source = fastexcel::git+https://github.com/ToucanToco/fastexcel#tag=v0.21.0
-	b2sums = 74fbaada63249d321b5b8f75091e732d0b88cbd9604251d0ee9a3463de0a0aa286468b00c10c2693d4ea09ae09eaf51672c8d5c9c6115fffc2f5f5713df997cc
+	source = fastexcel::git+https://github.com/ToucanToco/fastexcel#tag=v0.22.0
+	b2sums = 66905acc37a188a5c2951b32343025c72e7ee278d21bbfd475439ee6dc28f5b0a6077dc43c379112931666266d5abe7f6325c5ce7ef8afd2a85f935723cff6f1
 
 pkgname = python-fastexcel
