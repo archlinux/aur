@@ -1,6 +1,6 @@
 pkgbase = tde-session-bin
 	pkgdesc = The TDE desktop session: a wlroots compositor, overview, bar, lock screen and settings
-	pkgver = 0.4.1
+	pkgver = 0.4.2
 	pkgrel = 1
 	url = https://github.com/zskamljic/tde-session
 	arch = x86_64
@@ -9,7 +9,9 @@ pkgbase = tde-session-bin
 	depends = glibc
 	depends = layer-shell-qt
 	depends = libcanberra
+	depends = libdrm
 	depends = libgcc
+	depends = libglvnd
 	depends = libinput
 	depends = libpulse
 	depends = libsecret
@@ -17,6 +19,7 @@ pkgbase = tde-session-bin
 	depends = libtde>=0.4.0
 	depends = libxkbcommon
 	depends = lua
+	depends = mesa
 	depends = openssh
 	depends = pam
 	depends = pango
@@ -45,10 +48,10 @@ pkgbase = tde-session-bin
 	optdepends = greetd: Charon, the login screen
 	optdepends = accountsservice: names and pictures of people on the login screen
 	optdepends = xorg-xinit: X11 sessions from the login screen
-	provides = tde-session=0.4.1
+	provides = tde-session=0.4.2
 	conflicts = tde-session
-	noextract = tde-session-0.4.1-x86_64.tar.zst
-	source = tde-session-0.4.1-x86_64.tar.zst::https://github.com/zskamljic/tde-session/releases/download/v0.4.1/tde-session-0.4.1-x86_64.tar.zst
-	sha256sums = 50ecf11a38293e0535d8912fa1e79c0645a09e10e123cb80949af27954139e8e
+	noextract = tde-session-0.4.2-x86_64.tar.zst
+	source = tde-session-0.4.2-x86_64.tar.zst::https://github.com/zskamljic/tde-session/releases/download/v0.4.2/tde-session-0.4.2-x86_64.tar.zst
+	sha256sums = 035b70ddbfdf9607450f53ee39c5787f0574c7d68b3e8ba1433be09c5746400b
 
 pkgname = tde-session-bin

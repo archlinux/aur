@@ -2,7 +2,7 @@
 
 _pkgname=tde-session
 pkgname=tde-session-bin
-pkgver=0.4.1
+pkgver=0.4.2
 pkgrel=1
 pkgdesc='The TDE desktop session: a wlroots compositor, overview, bar, lock screen and settings'
 arch=(x86_64)
@@ -13,7 +13,9 @@ depends=(
   glibc
   layer-shell-qt
   libcanberra
+  libdrm
   libgcc
+  libglvnd
   libinput
   libpulse
   libsecret
@@ -21,6 +23,7 @@ depends=(
   'libtde>=0.4.0'
   libxkbcommon
   lua
+  mesa
   openssh
   pam
   pango
@@ -57,7 +60,7 @@ conflicts=("$_pkgname")
 # Built by the release workflow of the sources' repository, from the tag.
 source=("$_pkgname-$pkgver-x86_64.tar.zst::$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64.tar.zst")
 noextract=("$_pkgname-$pkgver-x86_64.tar.zst")
-sha256sums=('50ecf11a38293e0535d8912fa1e79c0645a09e10e123cb80949af27954139e8e')
+sha256sums=('035b70ddbfdf9607450f53ee39c5787f0574c7d68b3e8ba1433be09c5746400b')
 
 package() {
   bsdtar -xf "$_pkgname-$pkgver-x86_64.tar.zst" -C "$pkgdir"
