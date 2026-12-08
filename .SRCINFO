@@ -1,0 +1,16 @@
+pkgbase = fcitx5-smart-phrase-addon
+	pkgdesc = External Fcitx5 addon that learns corrected two-character pinyin phrases
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/fcitx/fcitx5
+	arch = x86_64
+	license = LGPL-2.1-or-later
+	makedepends = boost
+	makedepends = meson
+	makedepends = ninja
+	depends = fcitx5
+	depends = libime
+	optdepends = fcitx5-chinese-addons: pinyin integration
+	options = !lto
+
+pkgname = fcitx5-smart-phrase-addon
