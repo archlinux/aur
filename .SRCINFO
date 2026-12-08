@@ -1,7 +1,7 @@
 pkgbase = kube-bench-bin
 	pkgdesc = Checks whether Kubernetes is deployed according to security best practices as defined in the CIS Kubernetes Benchmark
 	pkgver = 0.17.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/aquasecurity/kube-bench
 	arch = x86_64
 	license = Apache-2.0

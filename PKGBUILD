@@ -3,7 +3,7 @@
 _pkgname=kube-bench
 pkgname=$_pkgname-bin
 pkgver=0.17.0 # renovate: datasource=github-releases depName=aquasecurity/kube-bench
-pkgrel=1
+pkgrel=2
 pkgdesc="Checks whether Kubernetes is deployed according to security best practices as defined in the CIS Kubernetes Benchmark"
 url="https://github.com/aquasecurity/$_pkgname"
 license=('Apache-2.0')
