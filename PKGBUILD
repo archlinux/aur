@@ -8,7 +8,7 @@ epoch=1
 
 url='https://github.com/AdaCore/lal-refactor'
 
-arch=(i686 x86_64 aarch64)
+arch=(x86_64)
 license=('Apache-2.0 WITH LLVM-exception')
 
 depends=(gcc-ada adasat libadalang-tools vss-extra)   # 'vss-extra' provides 'vss_json' and 'vss_os'.
