@@ -1,6 +1,6 @@
 pkgbase = prysm-beacon-chain
 	pkgdesc = Prysm Ethereum consensus client (beacon chain node)
-	pkgver = 7.3.3
+	pkgver = 7.4.0
 	pkgrel = 1
 	url = https://github.com/OffchainLabs/prysm
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = prysm-beacon-chain
 	conflicts = prysm-bin
 	options = !strip
 	options = !buildflags
-	source = prysm::git+https://github.com/OffchainLabs/prysm.git#tag=v7.3.3
-	sha256sums = 1e9ddd9b3bbe456f6056525750d8d50b0aa055f00e472c005fb701590029090d
+	source = prysm::git+https://github.com/OffchainLabs/prysm.git#tag=v7.4.0
+	sha256sums = 7fc1283c42f68f8781892eedce89b869025632d6e98fbe98b7ecb2993ccadfc9
 
 pkgname = prysm-beacon-chain
