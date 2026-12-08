@@ -1,6 +1,6 @@
 pkgbase = artcraft-texturecraft-bin
 	pkgdesc = Paint PBR textures directly on 3D meshes (prebuilt binary)
-	pkgver = 0.7.1
+	pkgver = 0.7.2
 	pkgrel = 1
 	url = https://github.com/storytold/texturecraft
 	arch = x86_64
@@ -19,17 +19,17 @@ pkgbase = artcraft-texturecraft-bin
 	depends = libxkbcommon-x11
 	depends = wayland
 	optdepends = flatpak: install Craft apps
-	provides = texturecraft=0.7.1
+	provides = texturecraft=0.7.2
 	conflicts = texturecraft
 	conflicts = texturecraft-bin
 	conflicts = texturecraft-git
 	conflicts = ai.storyteller.texturecraft
 	options = !strip
-	source_x86_64 = texturecraft-0.7.1-linux-x86_64.tar.gz::https://github.com/storytold/texturecraft/releases/download/v0.7.1/texturecraft-0.7.1-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 477c69eb7fc859b301ad2998d3ed4ef0bf2ee661446a7247613e27b371d39ec1
-	source_aarch64 = texturecraft-0.7.1-linux-aarch64.tar.gz::https://github.com/storytold/texturecraft/releases/download/v0.7.1/texturecraft-0.7.1-linux-aarch64.tar.gz
+	source_x86_64 = texturecraft-0.7.2-linux-x86_64.tar.gz::https://github.com/storytold/texturecraft/releases/download/v0.7.2/texturecraft-0.7.2-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 9ce2efec546addf39cc089fee5563de96269690ae63217fd1b3f883235dc7e34
+	source_aarch64 = texturecraft-0.7.2-linux-aarch64.tar.gz::https://github.com/storytold/texturecraft/releases/download/v0.7.2/texturecraft-0.7.2-linux-aarch64.tar.gz
 	depends_aarch64 = libxcb
 	optdepends_aarch64 = vulkan-icd-loader: GPU-accelerated rendering
-	sha256sums_aarch64 = c12ef7f26b44c18fb4b50077ea8de38136ad4b079888570b3d770b2cd6595abf
+	sha256sums_aarch64 = 23ef9779d4dedd7298ecf2b520644d91251886478fd1f5a26ff1b2fd9801ae9d
 
 pkgname = artcraft-texturecraft-bin
