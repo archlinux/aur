@@ -5,7 +5,7 @@ pkgver=11
 pkgrel=2
 pkgdesc="Ini configuration file reader and manipulator package for Ada."
 
-arch=(i686 x86_64)
+arch=(x86_64)
 url=https://sourceforge.net/projects/ini-files
 license=(MIT)
 

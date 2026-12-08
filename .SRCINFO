@@ -3,7 +3,6 @@ pkgbase = ini_file_manager
 	pkgver = 11
 	pkgrel = 2
 	url = https://sourceforge.net/projects/ini-files
-	arch = i686
 	arch = x86_64
 	license = MIT
 	makedepends = gprbuild
