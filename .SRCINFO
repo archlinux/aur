@@ -1,6 +1,6 @@
 pkgbase = materialcraft-git
-	pkgdesc = vibe coded clean-room reimplementation of Adobe Substance Designer (Git HEAD)
-	pkgver = v0.1.2.r290.g7476e99
+	pkgdesc = vibe coded clean-room reimplementation of Adobe Substance 3D Designer (Git HEAD)
+	pkgver = 0.1.2.r1441.g66d9cd2
 	pkgrel = 1
 	url = https://getartcraft.com/apps/materialcraft
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = materialcraft-git
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = libgcc
-	provides = materialcraft=v0.1.2.r290.g7476e99
+	provides = materialcraft=0.1.2.r1441.g66d9cd2
 	conflicts = materialcraft
 	source = git+https://github.com/storytold/materialcraft.git
 	sha256sums = SKIP

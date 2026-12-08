@@ -2,11 +2,11 @@
 
 pkgname=materialcraft-git
 _pkgname=${pkgname%-git}
-pkgver=v0.1.2.r290.g7476e99
+pkgver=0.1.2.r1441.g66d9cd2
 pkgrel=1
 url="https://getartcraft.com/apps/$_pkgname"
 _url="https://github.com/storytold/$_pkgname"
-pkgdesc='vibe coded clean-room reimplementation of Adobe Substance Designer (Git HEAD)'
+pkgdesc='vibe coded clean-room reimplementation of Adobe Substance 3D Designer (Git HEAD)'
 arch=(x86_64)
 license=(MIT Apache-2.0)
 depends=(glibc # libc.so libm.so
@@ -46,8 +46,8 @@ prepare() {
 
 pkgver() {
 	cd "$_pkgname"
-	git describe --long --tags --abbrev=7 HEAD |
-			sed 's/\([^-]*-g\)/r\1/;s/-/./g'
+	git describe --long --tags --abbrev=7 --match='v*' --exclude '*-nightly*' HEAD |
+		sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 build() {
