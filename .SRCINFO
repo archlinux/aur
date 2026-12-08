@@ -1,0 +1,19 @@
+pkgbase = vellum-git
+	pkgdesc = Featherweight Wayland wallpaper daemon: 2.5 MiB idle, zero wakeups, smooth transitions, rotation and a TUI (latest main)
+	pkgver = 2.0.3.r11.ge7c5543
+	pkgrel = 1
+	url = https://github.com/CPT-Dawn/Vellum
+	arch = x86_64
+	arch = aarch64
+	license = MIT OR Apache-2.0
+	makedepends = cargo
+	makedepends = git
+	depends = glibc
+	depends = libgcc
+	provides = vellum
+	conflicts = vellum
+	conflicts = vellum-bin
+	source = vellum::git+https://github.com/CPT-Dawn/Vellum.git
+	sha256sums = SKIP
+
+pkgname = vellum-git
