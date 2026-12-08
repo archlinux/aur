@@ -3,7 +3,7 @@
 pkgbase='sensu-go'
 pkgname=('sensu-go-agent' 'sensu-go-backend' 'sensu-go-cli')
 pkgdesc="Sensu is an open source monitoring tool for ephemeral infrastructure and distributed applications."
-pkgver=6.15.0
+pkgver=6.16.0
 pkgrel=1
 arch=('x86_64')
 url='https://sensu.io'
@@ -18,11 +18,11 @@ source=("${pkgbase}-${pkgver}.tar.gz::https://github.com/sensu/sensu-go/archive/
         "${pkgbase}-backend-${pkgver%.*}.yml.example::https://docs.sensu.io/sensu-go/${pkgver%.*}/files/backend.yml"
         "${pkgbase/-go/}.sysusers"
         "${pkgbase/-go/}.tmpfiles")
-sha256sums=('6addbc58f243239f06e590a34c150621a9c26672dbd6b14add282f16cb09a322'
+sha256sums=('6c73c3259b1150d787d0f75d7294fa7999b38e6296dd1fd792f2800088b0b2cd'
             '2e512118a12f6e716c9279efd7d48eaa4e5e927a8a80444868808f34223e3c99'
             '57c4e7835da2d58186e8e36518dc9e0b7cee93bd018619ec2a7210bf212d0d27'
-            '435ecda655594810f02181fe1b8e5e25a4a90f8cf992a9c6859226fbbad3300c'
-            '42cf8fcb1ed8127f4c481485b3decaca8490e1e538e113eab149e09e26c86e36'
+            'e501da5f780403df95fdf89e4ddcd9182faccdf01c363b6496649c29de618c4c'
+            'e501da5f780403df95fdf89e4ddcd9182faccdf01c363b6496649c29de618c4c'
             'c4560bc809d59d5b4bff5a03c7c0082ae4eb903b82dee1d8d01b431a98eccbb2'
             '7e5f0c7d8eb9161d9e9f40fd8ef825cc500156d4575eb3599c2083013bd22407')
 
