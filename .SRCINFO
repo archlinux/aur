@@ -1,6 +1,6 @@
 pkgbase = tensaku
 	pkgdesc = Modern screenshot annotation tool for Wayland
-	pkgver = 0.29.1
+	pkgver = 0.29.2
 	pkgrel = 1
 	url = https://github.com/jondkinney/tensaku
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = tensaku
 	depends = fontconfig
 	optdepends = hyprland: window snapping and pin placement
 	optdepends = sway: window snapping and pin placement
-	source = tensaku-0.29.1.tar.gz::https://github.com/jondkinney/tensaku/archive/refs/tags/v0.29.1.tar.gz
-	sha256sums = 44c57183d6a8bf0208010124dad7dc65b404c2ea70290c9041db90dc008279bc
+	source = tensaku-0.29.2.tar.gz::https://github.com/jondkinney/tensaku/archive/refs/tags/v0.29.2.tar.gz
+	sha256sums = 2dbe120af70b9ce12e3bba1bfb6cfa291b47ef8d37f6b538538f8b349f96e6d3
 
 pkgname = tensaku
