@@ -1,0 +1,19 @@
+pkgbase = prom-scrape-analyzer-bin
+	pkgdesc = Inspect Prometheus scrape endpoints, including protobuf ones
+	pkgver = 0.8.0
+	pkgrel = 1
+	url = https://github.com/pedro-stanaka/prom-scrape-analyzer
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = prom-scrape-analyzer
+	conflicts = prom-scrape-analyzer
+	options = !debug
+	source = prom-scrape-analyzer-bin-0.8.0-LICENSE::https://raw.githubusercontent.com/pedro-stanaka/prom-scrape-analyzer/v0.8.0/LICENSE
+	sha256sums = 0553128f0ce80a470032026ccf7d57a87616f88dcc28f3443a4becfe1fb16917
+	source_x86_64 = prom-scrape-analyzer-bin-0.8.0-x86_64.zip::https://github.com/pedro-stanaka/prom-scrape-analyzer/releases/download/v0.8.0/prom-scrape-analyzer-v0.8.0-linux-amd64.zip
+	sha256sums_x86_64 = 4a8b17e997a5113ef88e16d66241a2195c44701513cf7b3e48af88b762a92c5a
+	source_aarch64 = prom-scrape-analyzer-bin-0.8.0-aarch64.zip::https://github.com/pedro-stanaka/prom-scrape-analyzer/releases/download/v0.8.0/prom-scrape-analyzer-v0.8.0-linux-arm64.zip
+	sha256sums_aarch64 = 6736f950a45f285ea5d76fdf88c8f6f02abf37f7fa4032a41670a879b9e58af9
+
+pkgname = prom-scrape-analyzer-bin
