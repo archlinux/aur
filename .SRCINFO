@@ -1,6 +1,6 @@
 pkgbase = timoni
 	pkgdesc = Timoni is a package manager for Kubernetes, powered by CUE and inspired by Helm.
-	pkgver = 0.37.0
+	pkgver = 0.38.0
 	pkgrel = 1
 	url = https://github.com/stefanprodan/timoni
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = timoni
 	makedepends = gcc
 	provides = timoni
 	conflicts = timoni-bin
-	source = timoni-0.37.0.tar.gz::https://github.com/stefanprodan/timoni/archive/refs/tags/v0.37.0.tar.gz
-	sha256sums = 1d0b370008bdbbe56060d26d7c5527ce6c31bb4d2d15b70f729f0d325c80a3e8
+	source = timoni-0.38.0.tar.gz::https://github.com/stefanprodan/timoni/archive/refs/tags/v0.38.0.tar.gz
+	sha256sums = d6affddecfb2a68d27dbf3fe5ed42a7043534cadba30481f80e6f14735cf711e
 
 pkgname = timoni
