@@ -7,7 +7,7 @@
 _gitname="linux"
 _pkgname="$_gitname-vfio"
 pkgbase="$_pkgname"
-pkgver=7.3.6
+pkgver=7.3.8
 pkgrel=1
 pkgdesc='Linux'
 url='https://www.kernel.org'
@@ -82,7 +82,7 @@ source=(
   1001-6.14.0-add-acs-overrides.patch # updated from https://lkml.org/lkml/2013/5/30/513
 )
 sha256sums=(
-  '8183d475a76a0faffa92d6cd500af421f589dfd0300a0f1060bb875e11d45723' # cksum
+  '92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec' # cksum
   'SKIP'
   'SKIP'
   'SKIP'
