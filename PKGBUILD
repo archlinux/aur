@@ -2,12 +2,13 @@
 #Thanks for lettin' me borrow some of your code, Mike Cuche <mike@cuche.cc>
 pkgname=nyan-doom-git
 pkgver=r10575.2d3ef59b1
-pkgrel=1
+pkgrel=2
 pkgdesc="A cuddly fork of DSDA, with an emphasis on innovative and QoL features. (Git Version)"
 arch=('x86_64')
 url="https://github.com/andrikpowell/nyan-doom"
 license=('GPL2')
-depends=('fluidsynth' 'glu' 'libmad' 'sdl2_image' 'sdl2_mixer' 'sdl2_net' 'dumb' 'portmidi' 'libzip')
+depends=('glu' 'libspng' 'sdl3' 'libebur128' 'openal' 'libzip' 'libsndfile' 'hicolor-icon-theme')
+optdepends=('fluidsynth' 'libmad' 'libxmp' 'dumb' 'portmidi' 'discord-rpc' )
 makedepends=('cmake' 'imagemagick')
 source=("git+https://github.com/andrikpowell/nyan-doom.git")
 sha256sums=('SKIP')
@@ -18,10 +19,19 @@ pkgver() {
 }
 
 build() {
-	cd "${srcdir}/nyan-doom/prboom2"  
-	cmake . -DCMAKE_INSTALL_PREFIX=/usr \
-    -DCMAKE_BUILD_TYPE=Release
-	make -j$(nproc)
+	local _cmake_opts=(
+		-Wno-dev
+		-DCMAKE_INSTALL_PREFIX=/usr
+		-DCMAKE_BUILD_TYPE=Release
+	)
+	cd "${srcdir}/nyan-doom-${pkgver}/prboom2"  
+	if [[ -f /usr/include/discord_rpc.h ]]; then
+		_cmake_opts+=(-DWITH_DISCORD_RPC=ON)
+	else
+		_cmake_opts+=(-DWITH_DISCORD_RPC=OFF)
+	fi
+	cmake . "${_cmake_opts[@]}"
+	make
 }
 
 package() {
