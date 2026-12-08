@@ -1,6 +1,6 @@
 pkgbase = safe-chain
 	pkgdesc = Protect against malicious code installed via npm, yarn, pnpm, pip, uv and poetry
-	pkgver = 1.5.30
+	pkgver = 1.5.31
 	pkgrel = 1
 	url = https://github.com/AikidoSec/safe-chain
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = safe-chain
 	optdepends = uv: wrap uv and uvx
 	optdepends = python-poetry: wrap poetry
 	optdepends = python-pdm: wrap pdm
-	source = safe-chain-1.5.30.tar.gz::https://github.com/AikidoSec/safe-chain/archive/refs/tags/1.5.30.tar.gz
-	sha256sums = ca76c646f11d8e42669f3026e9e0192094a102bb2c111577ecbcb661451d4faa
+	source = safe-chain-1.5.31.tar.gz::https://github.com/AikidoSec/safe-chain/archive/refs/tags/1.5.31.tar.gz
+	sha256sums = 29ff17da0fe9ea2e198218073017dfaa2ef40efe8245634ccf545dec2d957245
 
 pkgname = safe-chain
