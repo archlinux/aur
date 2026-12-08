@@ -1,6 +1,6 @@
 pkgbase = stashpak
 	pkgdesc = Build Portable packages with ease.
-	pkgver = 0.7.2
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/Kimiblock/stashpak
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = stashpak
 	depends = devtools
 	depends = git
 	optdepends = devtools-cn-git: Arch Linux CN build prefixes
-	source = source::git+https://github.com/Kimiblock/stashpak.git#tag=0.7.2
-	sha256sums = 8bdaaa4f71003f94c79873228200009868a02a3a743a0bf97c61dc356d8b1736
+	source = source::git+https://github.com/Kimiblock/stashpak.git#tag=0.8.0
+	sha256sums = 305c87308f604be8f86b9bb1c9db00bf56433510ec459fde1e866e20907e1e86
 
 pkgname = stashpak
