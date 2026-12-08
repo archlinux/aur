@@ -2,7 +2,7 @@
 # Installs the prebuilt manifest binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-manifest-bin
 _app=manifest
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="A clean device manager: every piece of hardware, its driver and live state, with Rosé Pine themes (prebuilt binary)"
 arch=('x86_64')
@@ -13,12 +13,13 @@ provides=('soroi-manifest')
 conflicts=('soroi-manifest')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('144856457e73d46bb96a45048e0dc838179b85927dedc03f977406ea4714a9a6')
+sha256sums_x86_64=('fe748d6f2804d5b6d7ba0f08f3556dcdcb9f90adffed229d4d094cb57b2e684f')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
   install -Dm755 manifest "$pkgdir/usr/bin/manifest"
   install -Dm644 manifest.desktop "$pkgdir/usr/share/applications/manifest.desktop"
+  install -Dm644 manifest.shortcuts "$pkgdir/usr/share/beacon/shortcuts/manifest.shortcuts"
   for s in 32 48 64 128 256 512; do
     install -Dm644 "icons/manifest-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/manifest.png"
   done
