@@ -2,7 +2,7 @@
 # Contributor: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=BioNERO
-_pkgver=1.16.3
+_pkgver=1.22.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -46,8 +46,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('b2e88f41d5c99bbf9c63e34c6be8a77c')
-b2sums=('3be2fee9ba93071c620920eabfaf13742c605979e8da48e3c331de687ba286b27dba5cb65eb7ffcd500d2ca53ea216dadeb811d05eedd6bb3129ac0648968b16')
+md5sums=('6e00617cd00cd68ee5c48f0ff04d5898')
+b2sums=('353000e787aad367625569910c50ca7965a14e1bb5caf47cfe1ba3cbc8c53f7fb435fa000a4c9c995fdc4e766c07a6ed89e1e3591949a55038169209a5a9da46')
 
 build() {
   mkdir build
