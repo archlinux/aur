@@ -1,6 +1,6 @@
 pkgbase = hyprism-shell
 	pkgdesc = Hyprland and Quickshell desktop environment with dynamic theming
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/kristyancarvalho/hyprism
 	arch = any
@@ -64,7 +64,7 @@ pkgbase = hyprism-shell
 	optdepends = zathura: generated document viewer theme
 	optdepends = zathura-pdf-mupdf: PDF support for Zathura
 	backup = etc/pam.d/hyprism-lock
-	source = hyprism-0.2.0.tar.gz::https://github.com/kristyancarvalho/hyprism/archive/refs/tags/v0.2.0.tar.gz
-	sha256sums = a4a9f8afd80c673aeaece62c8002305aa3be16c884a99f73270f219dc95d6b28
+	source = hyprism-0.3.0.tar.gz::https://github.com/kristyancarvalho/hyprism/archive/refs/tags/v0.3.0.tar.gz
+	sha256sums = fc48d04f7269d0a764a9c6c0f50c84edf77cd68be61600ddf506d769880311bd
 
 pkgname = hyprism-shell
