@@ -2,7 +2,7 @@
 # Builds uplink from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-uplink
 _app=uplink
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc="A clean network manager: Wi-Fi, wired and VPN connections on one screen, with Rosé Pine themes"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcu
 makedepends=('cargo')
 conflicts=('uplink')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('64f12490aebd1fe8cde5d5ffa0d745be3d23bc6a2355aa241510655ead76eaf3')
+sha256sums=('e10e39ee93d159202c45cc21b9bb9fd5c8d83b7024c3d2cfb00c04e0f6b65630')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
