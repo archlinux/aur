@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=dartRverse
-_pkgver=1.3.0
+_pkgver=1.3.1
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -10,7 +10,6 @@ arch=(any)
 url="https://cran.r-project.org/package=$_pkgname"
 license=('GPL-3.0-or-later')
 depends=(
-  r-biocmanager
   r-cli
   r-httr
   r-remotes
@@ -28,8 +27,8 @@ optdepends=(
   r-withr
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('a132175ab19aaf10b4033a4230c76b33')
-b2sums=('752976f6109592149f559b4bfeb0f7711ea064f50840d3921b7c7e261aeaedb528f2a6c71e2eb62d6dcb436518bed3409401f9cde28f7aecfa6ffab1f18ca2ef')
+md5sums=('53623dbe589ee5449e98aedac52dac9e')
+b2sums=('39a97c593322df5f9d71389282bed49a270c970e878b33b3096190359ef95990bf01bd53dd49797ef64d4b0505ad0405a8da3e3b127364431272e333f9337b4d')
 
 build() {
   mkdir build
