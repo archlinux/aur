@@ -1,6 +1,6 @@
 pkgbase = soroi-tidings
 	pkgdesc = Notifications for Wayland: popups, lasting history, do not disturb and per-app rules, with Rosé Pine themes
-	pkgver = 0.3.1
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = soroi-tidings
 	depends = libxrandr
 	depends = fontconfig
 	provides = notification-daemon
-	source = soroi-tidings-0.3.1.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/tidings-v0.3.1.tar.gz
-	sha256sums = f57275ddaf07eb55ccac723472798d83f4e83ffe11e7c2978bda616885d6d832
+	source = soroi-tidings-0.4.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/tidings-v0.4.0.tar.gz
+	sha256sums = e38ac96aec09770a4ea7585c5ba139f53e2d2ddf7bfc99caa539fad8ca3c62a2
 
 pkgname = soroi-tidings
