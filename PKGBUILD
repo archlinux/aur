@@ -2,7 +2,7 @@
 
 pkgname=mailcraft-git
 _pkgname=${pkgname%-git}
-pkgver=0.8.2.r99.g99fe393
+pkgver=0.16.0.r1118.g4040f97
 pkgrel=1
 url="https://github.com/UCS-Care-Group/$_pkgname"
 pkgdesc='vibe coded clean-room reimplementation of Microsoft Outlook (Git HEAD)'
@@ -45,8 +45,8 @@ prepare() {
 
 pkgver() {
 	cd "$_pkgname"
-	git describe --long --tags --abbrev=7 --match="v*" HEAD |
-			sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+	git describe --long --tags --abbrev=7 --match='v*' --exclude '*-nightly*' HEAD |
+		sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 build() {
