@@ -1,7 +1,7 @@
 pkgbase = opentelemetry-cpp
 	pkgdesc = The C++ OpenTelemetry client.
 	pkgver = 1.30.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/open-telemetry/opentelemetry-cpp
 	arch = x86_64
 	arch = armv7h
@@ -17,8 +17,8 @@ pkgbase = opentelemetry-cpp
 	depends = curl
 	depends = prometheus-cpp
 	source = opentelemetry-cpp-1.30.0.tar.gz::https://github.com/open-telemetry/opentelemetry-cpp/archive/refs/tags/v1.30.0.tar.gz
-	source = opentelemetry-proto-1.11.1.tar.gz::https://github.com/open-telemetry/opentelemetry-proto/archive/refs/tags/v1.11.1.tar.gz
+	source = opentelemetry-proto-1.12.0.tar.gz::https://github.com/open-telemetry/opentelemetry-proto/archive/refs/tags/v1.12.0.tar.gz
 	sha256sums = 85aae7a42d7b71d17e510ddebc85db622d9078cc6d29cf9fb7373014b063859f
-	sha256sums = c0bdd2ff083665e0504a6574923ebe53c60c086ea11836c5aa543683f55a6c32
+	sha256sums = 18435f60c0e9b4224161c392a52255609c46f533e7fe3a0dafc3214e48f13aaf
 
 pkgname = opentelemetry-cpp

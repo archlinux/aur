@@ -8,8 +8,8 @@
 
 pkgname=opentelemetry-cpp
 pkgver="1.30.0"
-_proto_version="1.11.1"
-pkgrel=1
+_proto_version="1.12.0"
+pkgrel=2
 pkgdesc="The C++ OpenTelemetry client."
 arch=("x86_64" "armv7h")
 url="https://github.com/open-telemetry/opentelemetry-cpp"
@@ -21,7 +21,7 @@ source=(
   "opentelemetry-proto-${_proto_version}.tar.gz::https://github.com/open-telemetry/opentelemetry-proto/archive/refs/tags/v${_proto_version}.tar.gz"
 )
 sha256sums=('85aae7a42d7b71d17e510ddebc85db622d9078cc6d29cf9fb7373014b063859f'
-            'c0bdd2ff083665e0504a6574923ebe53c60c086ea11836c5aa543683f55a6c32')
+            '18435f60c0e9b4224161c392a52255609c46f533e7fe3a0dafc3214e48f13aaf')
 
 build() {
   cmake -B build -S "${pkgname}-${pkgver}" -DCMAKE_INSTALL_PREFIX=/usr \
