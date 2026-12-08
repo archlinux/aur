@@ -1,6 +1,6 @@
 pkgbase = horizon-launcher-bin
 	pkgdesc = Horizon is Minecraft Java Edition rewritten in Rust
-	pkgver = 0.2.109mirror4
+	pkgver = 0.2.109mirror5
 	pkgrel = 1
 	epoch = 1
 	url = https://playhorizon.dev
@@ -22,11 +22,11 @@ pkgbase = horizon-launcher-bin
 	optdepends = vulkan-driver: Vulkan graphics driver for the launcher and game
 	optdepends = gnome-keyring: persist Microsoft sign-in through Secret Service
 	optdepends = kwallet: alternative Secret Service provider for Microsoft sign-in
-	provides = horizon-launcher=0.2.109mirror4
+	provides = horizon-launcher=0.2.109mirror5
 	conflicts = horizon-launcher
 	options = !strip
 	options = !debug
-	source = horizon-launcher-0.2.109mirror4-linux-x86_64.tar.gz::https://dl.playhorizon.dev/launcher@0.2.109-mirror.4/horizon-launcher-linux-x86_64.tar.gz
+	source = horizon-launcher-0.2.109mirror5-linux-x86_64.tar.gz::https://dl.playhorizon.dev/launcher@0.2.109-mirror.5/horizon-launcher-linux-x86_64.tar.gz
 	source = horizon-launcher.sh
 	source = horizon-launcher.desktop
 	source = horizon.desktop
@@ -34,7 +34,7 @@ pkgbase = horizon-launcher-bin
 	source = LICENSE.upstream
 	source = OFL-Geist.txt
 	source = LICENSE
-	sha256sums = a3c28867c4fc70eae490c409df839a45e33c0c0eaab5a7dfcffcfdc83d75460f
+	sha256sums = 89c6df9a31db805858fc2a8dfb9fc79ee447c707db7dc7ab428944eb961c72c6
 	sha256sums = 7f92a543eba884aa862eca36639790437f2d1bc41ae2d24b0556dd6aa2cc3287
 	sha256sums = fb11867fdefb560a12d0edd06555ded73c520e7e72cf6f3959a074a4a13d3c90
 	sha256sums = 2eb5834d6d0b1189bef3f3f73139ca2fee7f5c837a4aaeb0df744005303b6a54
