@@ -2,7 +2,7 @@
 # Maintainer: Blacktop <https://github.com/blacktop>
 
 pkgname='ipsw-bin'
-pkgver=3.1.759
+pkgver=3.1.760
 pkgrel=1
 pkgdesc='iOS/macOS Research Swiss Army Knife'
 url='https://github.com/blacktop/ipsw'
@@ -13,10 +13,10 @@ conflicts=('ipsw')
 backup=('etc/ipsw.conf')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/blacktop/ipsw/releases/download/v${pkgver}/ipsw_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('c51e94ab7b39a3026503a78747ecb7043465287dd54c3d5f4bf78988a9907658')
+sha256sums_aarch64=('6cc3d4fd6505f7ea5c3a7e907707c873dd9c59b060aaec93279861da0e249184')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/blacktop/ipsw/releases/download/v${pkgver}/ipsw_${pkgver}_linux_x86_64.tar.gz")
-sha256sums_x86_64=('1f24376a671773c0b37b07da01ccb09ddaf3f1306ac3b7b18500f388bda98c25')
+sha256sums_x86_64=('ca444b3c0433ff27f044406617b68d0a5a771bbb4be1591179d2495badab32f7')
 
 package() {
   # bin
