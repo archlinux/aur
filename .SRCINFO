@@ -1,0 +1,20 @@
+pkgbase = aigitcommit-bin
+	pkgdesc = Generate Conventional Commit messages using OpenAI-compatible APIs
+	pkgver = 1.9.7
+	pkgrel = 1
+	url = https://github.com/mingcheng/aigitcommit
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	depends = zlib
+	provides = aigitcommit
+	conflicts = aigitcommit
+	options = !debug
+	source_x86_64 = aigitcommit-bin-1.9.7-x86_64.tar.gz::https://github.com/mingcheng/aigitcommit/releases/download/v1.9.7/aigitcommit-1.9.7-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 90a1696829305f9fb909cd5eb7a75a3733855b218663ca206de60f1dc7fbc58a
+	source_aarch64 = aigitcommit-bin-1.9.7-aarch64.tar.gz::https://github.com/mingcheng/aigitcommit/releases/download/v1.9.7/aigitcommit-1.9.7-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = ab3543867dc54fdb634b7c00e3dd4086cb14e1968dd7313b3b6d8738f6ef7615
+
+pkgname = aigitcommit-bin
