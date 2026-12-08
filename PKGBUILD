@@ -1,6 +1,6 @@
 # Maintainer: vbopk9x3 <vbopk9x3@4wrd.cc>
 pkgname=pangolin-bin
-pkgver=0.23.0
+pkgver=0.24.0
 pkgrel=1
 pkgdesc="Pangolin Client - Secure reverse proxy and tunnel (Binary version)"
 arch=('x86_64' 'aarch64' 'armv7h' 'armv6h' 'riscv64')
@@ -18,11 +18,11 @@ source_riscv64=("pangolin-${pkgver}::https://github.com/fosrl/cli/releases/downl
 
 
 # SHA256 Checksums (Generate these using 'updpkgsums')
-sha256sums_x86_64=('f947176b6c8721928a45ccfb0152bacd3b4b75c6f212da0292efb7799947d87c')
-sha256sums_aarch64=('bb5930cad86bd840bec67597194b83c717c7e9c11dfe851ab16ab65adde64711')
-sha256sums_armv7h=('9b4349d983d8145fc73b59067fa79c810c7c67643b8946a9bbd9230a329555ab')
-sha256sums_armv6h=('16431726a32bb2ab600316a3b69be2f9dfa2d5d43d0285e3d1942255a285978e')
-sha256sums_riscv64=('ee59bb9799fe654a3aa54508064035c7592d589d81fe49cffc8eb2523c8302ff')
+sha256sums_x86_64=('dfea0bf353c313d93ebed24bbd53711d2f88309783e9aff37530887860c4adcd')
+sha256sums_aarch64=('b102deb348f9468b55698d10fceb5d0f6445b0c50784fe23b3640308096e2485')
+sha256sums_armv7h=('130b87c78c08117a04a8e455d997ff079d4b97c1c43d5abce8e1d01fc0f5323f')
+sha256sums_armv6h=('4d8be772caa03f235542e0083a7fb3ff85386123985aa366906751d8eeaf44f4')
+sha256sums_riscv64=('d638ff3f423b0bbe686a0c526eb02c96f83f09699d370c797a7d4eaed64d5b28')
 
 package() {
     # Install the binary to /usr/bin and set executable permissions
