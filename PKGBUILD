@@ -1,6 +1,6 @@
 # Maintainer: Taylor Beeston <beeston.taylor@gmail.com>
 pkgname=image-colorizer
-pkgver=1.1.9
+pkgver=1.1.10
 pkgrel=1
 pkgdesc="Snap an image to a colorscheme extremely quickly"
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=(
   'vulkan-radeon: for Vulkan support on AMD GPUs'
 )
 source=("$pkgname-$pkgver.crate::https://static.crates.io/crates/$pkgname/$pkgname-$pkgver.crate")
-sha256sums=('166384e40a25eb3a1ad5e23ec0b733a164aa76e8414e282a47daa803bfee9702')
+sha256sums=('ad71541fb7026f3c9eea04967d8f78ad5ff23aca48db64c1b8f2e92d80585b24')
 
 build() {
   cd "$pkgname-$pkgver"
