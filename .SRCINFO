@@ -1,0 +1,19 @@
+pkgbase = retoc-bin
+	pkgdesc = Convert Unreal Engine IoStore (.utoc/.ucas) containers to/from legacy .pak format
+	pkgver = 0.1.5
+	pkgrel = 1
+	url = https://github.com/trumank/retoc
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = gcc-libs
+	depends = zlib
+	provides = retoc
+	conflicts = retoc
+	options = !debug
+	source_x86_64 = retoc-0.1.5-x86_64.tar.xz::https://github.com/trumank/retoc/releases/download/v0.1.5/retoc_cli-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 3c309a4aea0c6d0a5c6ee31b1d1b32768eb86ac67e3a1890d677eabe6ce26b36
+	source_aarch64 = retoc-0.1.5-aarch64.tar.xz::https://github.com/trumank/retoc/releases/download/v0.1.5/retoc_cli-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = a2dfe8e8f89963953c8e71fe54fda8871a994150ed6ebf5e3496fd663aaddda4
+
+pkgname = retoc-bin
