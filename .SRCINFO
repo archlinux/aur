@@ -1,6 +1,6 @@
 pkgbase = ironplc
 	pkgdesc = Prototype Rust-based SoftPLC
-	pkgver = 0.259.0
+	pkgver = 0.260.0
 	pkgrel = 1
 	url = https://github.com/ironplc/ironplc
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = ironplc
 	conflicts = ironplc
 	options = !lto
 	options = !debug
-	source = ironplc::git+https://github.com/ironplc/ironplc.git#tag=v0.259.0
-	sha256sums = 1acc06b4f03587170a4b25afa69d055392226bf7fd8314efeba1c55dc784f1b6
+	source = ironplc::git+https://github.com/ironplc/ironplc.git#tag=v0.260.0
+	sha256sums = a040074030b73605f1a2643cb54fc165519b5cd8c0991f3ab303a412f0af6fb3
 
 pkgname = ironplc
