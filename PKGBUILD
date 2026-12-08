@@ -1,7 +1,7 @@
 # Maintainer: TJ Smith
 
 pkgname='cfgd'
-pkgver='0.12.0'
+pkgver='0.12.1'
 pkgrel=1
 pkgdesc='Declarative, GitOps-style machine configuration management'
 arch=('aarch64' 'x86_64')
@@ -12,8 +12,8 @@ makedepends=('rust' 'cargo')
 optdepends=('git: GitOps source sync from remote repositories')
 conflicts=('cfgd')
 provides=('cfgd')
-source=("https://github.com/tj-smith47/cfgd/archive/refs/tags/v0.12.0.tar.gz")
-sha256sums=('SKIP')
+source=("${pkgname}_${pkgver}.tar.gz::https://github.com/tj-smith47/cfgd/releases/download/v${pkgver}/cfgd-${pkgver}-source.tar.gz")
+sha256sums=('621472c68214c62d1f4e5dbd70523cdd0275f16163fd24ca52230123a194f8b5')
 
 build() {
   cargo build --release --locked -p cfgd
