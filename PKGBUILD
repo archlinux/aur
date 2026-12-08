@@ -8,7 +8,7 @@
 _pkgname="palemoon"
 pkgname="$_pkgname-gtk3-bin"
 epoch=1
-pkgver=35.0.3
+pkgver=35.1.0
 pkgrel=1
 pkgdesc="Open source web browser based on Firefox focusing on efficiency"
 url="https://www.palemoon.org/"
@@ -32,7 +32,7 @@ source=(
   "https://rm-eu.palemoon.org/release/palemoon-${pkgver}.linux-x86_64-gtk3.tar.xz"{,.sig}
 )
 sha256sums=('b3803b30b5e6b9589387b7162cd24247da242fe77c0aed0d09bc51338d36d7d8'
-  '3bc53225ee934a59bc3b6817fa20f4b1b87506275aa656ae15b2222e42de7ea4'
+  'f535ba10712eeb301f6f81c662ffeca21d21c854c54fe4308a53e3e5708ed290'
   'SKIP')
 validpgpkeys=(
   '439F46F42C6AE3D23CF52E70865E6C87C65285EC' # T. Wine
