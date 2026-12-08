@@ -1,6 +1,6 @@
 pkgbase = soroi-dispatch-bin
 	pkgdesc = Dispatch: a keyboard-only kanban board for Claude Code tasks that shows what each one needs from you (prebuilt binary)
-	pkgver = 0.10.2
+	pkgver = 0.11.0
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = soroi-dispatch-bin
 	provides = soroi-dispatch
 	conflicts = soroi-dispatch
 	options = !debug
-	source_x86_64 = soroi-dispatch-0.10.2-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/soroi-dispatch-v0.10.2/soroi-dispatch-v0.10.2-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 77d894f61072fdbc48d335bcfb2ad1f044bf1b492882fbf1b7222ded570ac3a1
+	source_x86_64 = soroi-dispatch-0.11.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/soroi-dispatch-v0.11.0/soroi-dispatch-v0.11.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = a0f55d2b50e3195fa43ad6dd8643c2950e9cd7f510418611fe82dbac2c467374
 
 pkgname = soroi-dispatch-bin
