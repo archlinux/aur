@@ -3,7 +3,7 @@
 _pkggit=lima
 
 pkgname=lima-bin
-pkgver=2.3.0
+pkgver=2.3.1
 pkgrel=2
 pkgdesc="Linux virtual machines, typically on macOS, for running containerd."
 arch=('x86_64')
@@ -12,7 +12,7 @@ license=('MIT')
 provides=('lima')
 conflicts=('lima')
 source=("https://github.com/lima-vm/${_pkggit}/releases/download/v${pkgver}/${_pkggit}-${pkgver}-Linux-x86_64.tar.gz")
-sha256sums=('cc8ba97f1c801b899f7c9eda9919dfc4ce4fa2c140c53e5add15aa2d0a1936f9')
+sha256sums=('7689effbf7725295236084c620d8f6c53e3a5a8d262f14c92fd2e19459e51f13')
 
 package() {
   cp -r "${srcdir}" "${pkgdir}"/usr
