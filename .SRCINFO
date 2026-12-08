@@ -1,6 +1,6 @@
 pkgbase = xn-ptts-bin
 	pkgdesc = Phonon text-to-speech inference using xn
-	pkgver = 0.8.1
+	pkgver = 0.8.2
 	pkgrel = 1
 	url = https://github.com/gradium-ai/xn-ptts
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = xn-ptts-bin
 	provides = xn-ptts
 	conflicts = xn-ptts
 	options = !debug
-	source_x86_64 = xn-ptts-bin-0.8.1-x86_64.tar.gz::https://github.com/gradium-ai/xn-ptts/releases/download/v0.8.1/ptts-0.8.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 36859561cd7dc65db5f7f3f577e6df5fdd0e11dabbce966f3842fc4b9c5354a6
-	source_aarch64 = xn-ptts-bin-0.8.1-aarch64.tar.gz::https://github.com/gradium-ai/xn-ptts/releases/download/v0.8.1/ptts-0.8.1-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = be761cd75cd8cacd59e4582a2740354f893e07e9519e7c9a3e3b073a7c928a97
+	source_x86_64 = xn-ptts-bin-0.8.2-x86_64.tar.gz::https://github.com/gradium-ai/xn-ptts/releases/download/v0.8.2/ptts-0.8.2-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 8d1bcbfbd187abb084eec15dde5709126194a6eb9a04f7e19a783cbfeb52a273
+	source_aarch64 = xn-ptts-bin-0.8.2-aarch64.tar.gz::https://github.com/gradium-ai/xn-ptts/releases/download/v0.8.2/ptts-0.8.2-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 32e560fa15229e754c452c52b924dd82b4c0b7ab51c106611e23e25a223761a0
 
 pkgname = xn-ptts-bin
