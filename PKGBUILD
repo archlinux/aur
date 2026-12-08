@@ -1,5 +1,5 @@
 pkgname=pane-bin
-pkgver=2.4.276
+pkgver=2.4.277
 pkgrel=1
 pkgdesc="Terminal-native AI agent manager — any provider, one unified interface"
 arch=(x86_64 aarch64)
@@ -12,11 +12,11 @@ conflicts=("pane")
 provides=(pane)
 
 _appimage_x86_64="Pane-${pkgver}-linux-x86_64.AppImage"
-source_x86_64=("${_appimage_x86_64}::https://github.com/greenfield-inc/Pane/releases/download/v2.4.276/Pane-2.4.276-linux-x86_64.AppImage")
-sha256sums_x86_64=('13f2028acc1f8a3ff333bd690078bfcc882c0d00e8d336dc07c7eaf5f031b683')
+source_x86_64=("${_appimage_x86_64}::https://github.com/greenfield-inc/Pane/releases/download/v2.4.277/Pane-2.4.277-linux-x86_64.AppImage")
+sha256sums_x86_64=('99165ee6952d46f5175fe10945816126b22167a509d941057e8e32e2073c8c5a')
 _appimage_aarch64="Pane-${pkgver}-linux-arm64.AppImage"
-source_aarch64=("${_appimage_aarch64}::https://github.com/greenfield-inc/Pane/releases/download/v2.4.276/Pane-2.4.276-linux-arm64.AppImage")
-sha256sums_aarch64=('c160b40e99e26e072f004cd0b6a1681eca5860e655a521ca5d55cc41b49fc456')
+source_aarch64=("${_appimage_aarch64}::https://github.com/greenfield-inc/Pane/releases/download/v2.4.277/Pane-2.4.277-linux-arm64.AppImage")
+sha256sums_aarch64=('47a80a5f7e553e812dcb46e53e511c95068057932c4f0aba73f8fc95d5a435bb')
 case "${CARCH}" in
     x86_64) _appimage="${_appimage_x86_64}" ;;
     aarch64) _appimage="${_appimage_aarch64}" ;;
