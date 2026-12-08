@@ -3,7 +3,7 @@
 pkgname=gnatdoc
 pkgdesc='GNAT documentation generation tool.'
 pkgver=27.0w
-pkgrel=2
+pkgrel=3
 
 url=https://github.com/AdaCore/gnatdoc
 arch=(i686 x86_64)
@@ -51,10 +51,12 @@ package()
 {
     cd "$srcdir/$_srcdir"
 
-    ## Install the binary.
+    ## Install the binary, and its HTML and ODF templates. Usage mode leaves out the program's sources and project
+    #  file.
     #
     gprinstall gnat/gnatdoc.gpr                              \
                --prefix="$pkgdir/usr"                        \
+               --mode=usage                                  \
                --create-missing-dirs                         \
                -XGPR_UNIT_PROVIDER_LIBRARY_TYPE=relocatable  \
                -XGPR2_LIBRARY_TYPE=relocatable
@@ -67,8 +69,8 @@ package()
 
     ## Install the documentation.
     #
-    PREFIX="$pkgdir/usr"        \
-    make install-documentation  \
+    PREFIX="$pkgdir/usr"                            \
+    make -o build-documentation install-documentation  \
          1> install-docs-1.log  \
          2> install-docs-2.log
 
