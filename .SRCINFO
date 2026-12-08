@@ -1,6 +1,6 @@
 pkgbase = reitti
 	pkgdesc = Comprehensive personal location tracking and analysis
-	pkgver = 5.13.3
+	pkgver = 5.13.4
 	pkgrel = 1
 	url = https://github.com/dedicatedcode/reitti
 	install = reitti.install
@@ -15,7 +15,7 @@ pkgbase = reitti
 	optdepends = nominatim: reverse geocoding
 	optdepends = immich-server: photo integration
 	backup = etc/conf.d/reitti
-	source = git+https://github.com/dedicatedcode/reitti#tag=v5.13.3
+	source = git+https://github.com/dedicatedcode/reitti#tag=v5.13.4
 	source = reitti.install
 	source = reitti.service
 	source = reitti.sysusers
@@ -23,7 +23,7 @@ pkgbase = reitti
 	source = reitti.conf
 	source = reitti-nginx.conf
 	source = application-systemd.properties
-	sha256sums = f1c0aab947f88d3805258c1b9f4d8ac8e09d05ce3148f8e42f6aca56d54f88da
+	sha256sums = 106a452882181e864f70283fa822e719ae41e0fd34dc1e2be764cc0aa90f0efe
 	sha256sums = b046c2626e4e74ddb46aa9a65ddf7d59744ebb4a905001316aef90f16a5afb28
 	sha256sums = b2304c791f5d40c8427bdb329653edbbfedf871d1e2e1b7ef2bf96cf0367a3a0
 	sha256sums = 6d3fa7035e4f59b5b30a487d01358d8af24bc3d4d8f030e5d2d6512155ddb92e
