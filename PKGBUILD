@@ -20,7 +20,7 @@
 
 pkgname=libero-soc
 pkgver=2026.1
-pkgrel=3
+pkgrel=4
 pkgdesc="Microchip Libero SoC Design Suite (FPGA tools for PolarFire and other Microchip FPGAs)"
 arch=('x86_64')
 url="https://www.microchip.com/en-us/products/fpgas-and-plds/fpga-and-soc-design-tools/fpga/libero-software-later-versions"
@@ -29,7 +29,8 @@ license=('LicenseRef-Microchip-proprietary')
 # libxml2-legacy: libero_bin links libxml2.so.2 (Arch's libxml2 now ships .so.16).
 # lib32-*: the FlexLM utilities in Designer/bin (lmhostid, lmutil, actlmgrd) are 32-bit (multilib).
 depends=('openmotif' 'libx11' 'libxext' 'libxrender' 'libxtst' 'libxi' 'libxft' 'fontconfig'
-         'freetype2' 'libpng' 'zlib' 'glib2' 'glibc' 'libxml2-legacy' 'lib32-glibc' 'lib32-gcc-libs')
+         'freetype2' 'libpng' 'zlib' 'glib2' 'glibc' 'libxml2-legacy' 'lib32-glibc' 'lib32-gcc-libs'
+         'ca-certificates')
 makedepends=('libarchive' 'unzip')
 optdepends=('xorg-fonts-misc: X11 bitmap fonts if the GUI shows missing glyphs')
 options=('!strip' '!debug' 'staticlibs')
@@ -133,4 +134,10 @@ package() {
   # package provides.  Point it at the glibc loader.
   install -dm755 "${pkgdir}/usr/lib"
   ln -s ld-linux-x86-64.so.2 "${pkgdir}/usr/lib/ld-lsb-x86-64.so.3"
+
+  # Libero's IP catalogue download (libcurl) hard-codes the RHEL CA bundle path; without it
+  # every core download fails ("error setting certificate verify locations") and cores that
+  # are missing from the offline MegaVault (e.g. the IGLOO2 CCC) can't be fetched.
+  install -dm755 "${pkgdir}/etc/pki/tls/certs"
+  ln -s /etc/ssl/certs/ca-certificates.crt "${pkgdir}/etc/pki/tls/certs/ca-bundle.crt"
 }
