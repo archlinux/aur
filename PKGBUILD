@@ -1,6 +1,6 @@
 # Maintainer: Jürg Rechsteiner <info@computer-experte.ch>
 pkgname=github-manager
-pkgver=1.0.14
+pkgver=1.0.15
 pkgrel=1
 pkgdesc="PyQt6-Desktop-Tool zur Verwaltung von GitHub- und lokalen Git-Repositories ohne Terminal"
 arch=('any')
@@ -8,7 +8,7 @@ url="https://github.com/wergosam/github-manager"
 license=('GPL3')
 depends=('python' 'python-pyqt6' 'python-pygithub' 'python-gitpython' 'git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('ae3feb2a33bf2d82afba55a064569d65b1a7bc1c0cf665cf0944114e726b0aac')
+sha256sums=('f67af68ed53df39c25e6bae35c9197107968c31c8fce68ce50a1775a20c51f6b')
 
 package() {
     cd "github-manager-$pkgver"
