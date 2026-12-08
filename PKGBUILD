@@ -2,7 +2,7 @@
 # Builds mailroom from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-mailroom
 _app=mailroom
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Catches the mail your local apps send over SMTP, like Mailpit, so you can read it instead of sending it, with Rosé Pine themes"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcu
 optdepends=('xdg-utils: open mail and attachments in the browser')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('a0ce1909cb3c8da4302dc12b19c43671b8dc3b45797e91f6bebe8dbe83fb48d2')
+sha256sums=('8e73d163fcfdd96c421983505f49728810e9ae6931499317ba19766370645af9')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
