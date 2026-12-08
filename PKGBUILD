@@ -1,8 +1,8 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=ethercat
-pkgver=1.6.13
-pkgrel=2
+pkgver=1.6.14
+pkgrel=1
 pkgdesc="IgH EtherCAT Master for Linux"
 arch=($CARCH)
 url="https://gitlab.com/etherlab.org/ethercat"
@@ -24,7 +24,7 @@ options=()
 #install=${pkgname}.install
 source=("${pkgname}::git+${url}.git#tag=${pkgver}")
 
-sha256sums=('264ba1607853fd4e27d446c1ac76eaa71f9b0cc14fe11e4a4e83d53762d48af8')
+sha256sums=('b8746fde7e7becd6ba8d17f703be4ca7618bf96de3b4d577e49d39444ee36386')
 
 prepare() {
   git -C "${srcdir}/${pkgname}" clean -dfx
