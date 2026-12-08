@@ -1,12 +1,12 @@
 # Maintainer: blazebsc <blakeisfruity@proton.me>
 # Maintainer: ofatrii <pub@oftr.me>
 pkgname=froststrap-git
-pkgver=2.0.9.beta.3.r13.g1a0fe2fc
+pkgver=2.0.9.rc.1.r3.g37307b45
 pkgrel=1
 pkgdesc="A fork of Fishstrap/Bloxstrap, focused on performance and customization"
 arch=('x86_64')
 url="https://github.com/Froststrap/Froststrap"
-license=('MPL-2.0')
+license=('MPL-2.0' 'OFL-1.1')
 depends=('icu' 'dbus' 'fontconfig' 'hicolor-icon-theme')
 makedepends=('dotnet-sdk-10.0' 'git' 'rust' 'clang' 'zlib')
 provides=('froststrap')
@@ -51,4 +51,5 @@ package() {
     # Install licenses
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/MPL-2.0"
     install -Dm644 LICENSES/LicenseRef-Roblox.txt "$pkgdir/usr/share/licenses/$pkgname/LicenseRef-Roblox"
+    install -Dm644 LICENSES/OFL-1.1.txt "$pkgdir/usr/share/licenses/$pkgname/OFL-1.1"
 }
