@@ -2,7 +2,7 @@
 # Builds burrow from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-burrow
 _app=burrow
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=1
 pkgdesc="A fast, keyboard-friendly file browser for Linux, with previews and a trash"
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ optdepends=('glib2: move files on other drives to their trash'
 makedepends=('cargo')
 conflicts=('burrow')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('e91aa0a6e0b3e0e43e06998f6b64599f9b4887e2b68c96fcd2e4dde0c1d0172d')
+sha256sums=('4b01b46cc2114aef6a673a0fe0e8ef1c3a300079f0b53ca4d1f299fb1f603956')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
@@ -41,6 +41,7 @@ package() {
   cd "soroi-desktop-$_app-v$pkgver"
   install -Dm755 target/release/burrow "$pkgdir/usr/bin/burrow"
   install -Dm644 apps/burrow/assets/burrow.desktop "$pkgdir/usr/share/applications/burrow.desktop"
+  install -Dm644 apps/burrow/assets/burrow.shortcuts "$pkgdir/usr/share/beacon/shortcuts/burrow.shortcuts"
   for s in 32 48 64 128 256 512; do
     install -Dm644 "apps/burrow/assets/icons/burrow-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/burrow.png"
   done
