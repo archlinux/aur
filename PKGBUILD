@@ -1,5 +1,5 @@
 pkgname=baml-bin
-pkgver=0.4.1
+pkgver=0.4.2
 pkgrel=1
 pkgdesc="BAML wrapper - toolchain manager and launcher (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -10,10 +10,10 @@ options=('!strip')
 provides=('baml')
 conflicts=('baml')
 
-source_x86_64=("https://github.com/BoundaryML/baml/releases/download/baml-wrapper-0.4.1/baml-wrapper-no-self-update-0.4.1-x86_64-unknown-linux-gnu.tar.gz")
-source_aarch64=("https://github.com/BoundaryML/baml/releases/download/baml-wrapper-0.4.1/baml-wrapper-no-self-update-0.4.1-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('9797273129aa6524680b7d18cf5b71d173ea997ca6d39c01409d9937a63d17d7')
-sha256sums_aarch64=('bd67461416598a4e3d9530bf249f651191dbefd03644b9b15dfccbed6329a7dc')
+source_x86_64=("https://github.com/BoundaryML/baml/releases/download/baml-wrapper-0.4.2/baml-wrapper-no-self-update-0.4.2-x86_64-unknown-linux-gnu.tar.gz")
+source_aarch64=("https://github.com/BoundaryML/baml/releases/download/baml-wrapper-0.4.2/baml-wrapper-no-self-update-0.4.2-aarch64-unknown-linux-gnu.tar.gz")
+sha256sums_x86_64=('8929a09af73f3f7bdc9acdeee756de2103552adbabaecaf75a2fad991e86616e')
+sha256sums_aarch64=('187515948e58ebbe0cd1951b77016cebc9c416960a0d729bbda62e76ea5f06b8')
 
 package() {
     install -Dm755 bin/baml "$pkgdir/usr/bin/baml"
