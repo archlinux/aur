@@ -1,6 +1,6 @@
 pkgbase = euro-office-lite-bin
 	pkgdesc = Lightweight desktop office suite built on Tauri v2 and Euro-Office editors. No cloud, no telemetry.
-	pkgver = 0.18.6
+	pkgver = 0.18.8
 	pkgrel = 1
 	url = https://github.com/delmarguillen/euro-office-lite
 	arch = x86_64
@@ -18,9 +18,9 @@ pkgbase = euro-office-lite-bin
 	conflicts = euro-office-lite
 	options = !strip
 	options = !emptydirs
-	source_x86_64 = euro-office-lite-bin-0.18.6.deb::https://github.com/delmarguillen/euro-office-lite/releases/download/v0.18.6-alpha/Euro-Office-Lite_0.18.6-alpha_amd64.deb
+	source_x86_64 = euro-office-lite-bin-0.18.8.deb::https://github.com/delmarguillen/euro-office-lite/releases/download/v0.18.8-alpha/Euro-Office-Lite_0.18.8-alpha_amd64.deb
 	source_x86_64 = LICENSE::https://raw.githubusercontent.com/delmarguillen/euro-office-lite/refs/heads/main/LICENSE
-	b2sums_x86_64 = 4af8682286b07aa7cb36cf7263e7da6b277f4f549a3501c95e3cedd42b995136d3c70bf3e7d8096c090ac6b838c8bb1cbe1eb9f39253f80e19f2c7c82afd633f
+	b2sums_x86_64 = db77b9913efd66cfe4cea9d97e27dcb6cbc073e3ff46f8126f2812e153402fb91174423d32aa066a05ee18e8c684b9fac6f4f1235a2dfd4d7494f67290497f93
 	b2sums_x86_64 = 25ff89b638fae6a63641f5196157086bdcb76c6f1d4c49470551a3cfd131951d2b7c40c48a9380fa4569b725e43e57e85d48df4a56abf9a119ddcd1b11d2a897
 
 pkgname = euro-office-lite-bin
