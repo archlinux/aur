@@ -4,7 +4,7 @@ pkgname=froststrap
 _tag='v2.0.8'
 pkgver=${_tag#v}
 pkgver=${pkgver//-/.}
-pkgrel=2
+pkgrel=3
 pkgdesc="A fork of Fishstrap/Bloxstrap, focused on performance and customization"
 arch=('x86_64')
 url="https://github.com/Froststrap/Froststrap"
@@ -40,8 +40,10 @@ package() {
     # Install icon
     install -Dm644 build/icon512.png "$pkgdir/usr/share/icons/hicolor/512x512/apps/froststrap.png"
 
-    # Install desktop entry
-    install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/froststrap.desktop" <<EOF
+    # Install desktop entry (named froststrap-app.desktop so it doesn't
+    # shadow-collide with the user-level froststrap.desktop that Froststrap
+    # itself writes as a hidden URI handler, see Froststrap/UriHandler.cs)
+    install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/froststrap-app.desktop" <<EOF
 [Desktop Entry]
 Type=Application
 Name=Froststrap
