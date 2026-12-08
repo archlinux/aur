@@ -2,7 +2,7 @@
 
 pkgname=echomusic-appimage
 _pkgname=echomusic
-pkgver="2.3.2"
+pkgver="2.3.3"
 pkgrel=1
 pkgdesc="EchoMusic desktop client AppImage"
 arch=('x86_64')
@@ -13,8 +13,8 @@ optdepends=('libappindicator-gtk3: tray indicator support')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 options=('!strip')
-source_x86_64=("EchoMusic-2.3.2-linux-x86_64.AppImage::https://github.com/hoowhoami/EchoMusic/releases/download/v2.3.2/EchoMusic-2.3.2-linux-x86_64.AppImage")
-sha512sums_x86_64=('449b5387ed53d20083e172362adb2e3131368843444fbf7f4071e5e7827d3645cc6756b6f43b97fd3c58e9b070b037aef495f1d8e30d33aeaa406adac10b0041')
+source_x86_64=("EchoMusic-2.3.3-linux-x86_64.AppImage::https://github.com/hoowhoami/EchoMusic/releases/download/v2.3.3/EchoMusic-2.3.3-linux-x86_64.AppImage")
+sha512sums_x86_64=('00d12308de50991b3f74d7280c8f55a1dab3c8ba11b8b31ae18014423e6239fcce5e8979b24c5c393d8b854590dac37fcf858724a639523b4d2f0d1b8438422a')
 noextract=("EchoMusic-${pkgver}-linux-x86_64.AppImage")
 
 prepare() {
