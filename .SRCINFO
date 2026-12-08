@@ -1,6 +1,6 @@
 pkgbase = hyprlume
 	pkgdesc = Pure-Rust Wayland desktop environment built with GPUI and hyprlume-comp (niri fork)
-	pkgver = 2.6.0
+	pkgver = 2.7.0
 	pkgrel = 1
 	url = https://github.com/sumerchoudhary78/hyprlume
 	arch = x86_64
@@ -51,9 +51,21 @@ pkgbase = hyprlume
 	optdepends = bluez: native Bluetooth connectivity service
 	optdepends = upower: system battery status
 	optdepends = power-profiles-daemon: power profile selection
+	optdepends = wlsunset: night light
+	optdepends = gammastep: night light (alternative to wlsunset)
+	optdepends = tesseract: text from a screen region (OCR)
+	optdepends = tesseract-data-eng: English OCR language data
+	optdepends = wf-recorder: screen recording
+	optdepends = ffmpeg: GIF export of screen recordings
+	optdepends = satty: annotate screenshots
+	optdepends = swappy: annotate screenshots (alternative to satty)
+	optdepends = hyprpicker: colour picker (>pick)
+	optdepends = plocate: fast file search in the launcher
+	optdepends = fd: file search in the launcher (when plocate is absent)
+	optdepends = libcanberra: notification sounds
 	options = !lto
-	source = git+https://github.com/sumerchoudhary78/hyprlume.git#tag=v2.6.0
-	source = git+https://github.com/sumerchoudhary78/hyprlume-comp.git#tag=v2.6.0
+	source = git+https://github.com/sumerchoudhary78/hyprlume.git#tag=v2.7.0
+	source = git+https://github.com/sumerchoudhary78/hyprlume-comp.git#tag=v2.7.0
 	sha256sums = SKIP
 	sha256sums = SKIP
 

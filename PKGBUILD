@@ -1,6 +1,6 @@
 # Maintainer: sumerjakhar78 (AUR), sumerchoudhary78 (GitHub)
 pkgname=hyprlume
-pkgver=2.6.0
+pkgver=2.7.0
 pkgrel=1
 pkgdesc='Pure-Rust Wayland desktop environment built with GPUI and hyprlume-comp (niri fork)'
 arch=('x86_64' 'aarch64')
@@ -46,6 +46,18 @@ optdepends=(
   'bluez: native Bluetooth connectivity service'
   'upower: system battery status'
   'power-profiles-daemon: power profile selection'
+  'wlsunset: night light'
+  'gammastep: night light (alternative to wlsunset)'
+  'tesseract: text from a screen region (OCR)'
+  'tesseract-data-eng: English OCR language data'
+  'wf-recorder: screen recording'
+  'ffmpeg: GIF export of screen recordings'
+  'satty: annotate screenshots'
+  'swappy: annotate screenshots (alternative to satty)'
+  'hyprpicker: colour picker (>pick)'
+  'plocate: fast file search in the launcher'
+  'fd: file search in the launcher (when plocate is absent)'
+  'libcanberra: notification sounds'
 )
 # GCC LTO objects in native Cargo build dependencies cannot be linked by
 # rust-lld. Cargo's own thin LTO remains enabled in the release profile.
