@@ -6,7 +6,7 @@ pkgdesc='An open-source implementation of IEEE Standard 1003.5b-1996, the POSIX 
 pkgver=2026
 pkgrel=2
 
-arch=(i686 x86_64)
+arch=(x86_64)
 url=https://github.com/Blady-Com/florist
 license=(GPL-2.0-or-later)
 
