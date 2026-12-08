@@ -14,8 +14,8 @@ replaces=('capo-shell-mcp')
 # CI cross-builds a static Go binary per-arch and bundles it with LICENSE
 # and the systemd units into a per-arch release asset -- no separate
 # source archive needed.
-source_x86_64=("$pkgname-linux-amd64.tar.gz::$url/releases/download/v$pkgver/$pkgname-linux-amd64.tar.gz")
-source_aarch64=("$pkgname-linux-arm64.tar.gz::$url/releases/download/v$pkgver/$pkgname-linux-arm64.tar.gz")
+source_x86_64=("$pkgname-$pkgver-linux-amd64.tar.gz::$url/releases/download/v$pkgver/$pkgname-linux-amd64.tar.gz")
+source_aarch64=("$pkgname-$pkgver-linux-arm64.tar.gz::$url/releases/download/v$pkgver/$pkgname-linux-arm64.tar.gz")
 sha256sums_x86_64=('f977b9c7bf4d219137ef0a6bb6ec5225f0d25051c3dc641a3ddb9f17e2228837')
 sha256sums_aarch64=('81c50191d5739e7ee149b572ea34975d0702ebb2c09335b067bca312ae33aad6')
 

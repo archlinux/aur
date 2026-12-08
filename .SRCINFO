@@ -10,9 +10,9 @@ pkgbase = capi-shell-mcp
 	provides = capo-shell-mcp
 	conflicts = capo-shell-mcp
 	replaces = capo-shell-mcp
-	source_x86_64 = capi-shell-mcp-linux-amd64.tar.gz::https://github.com/cwrau/capi-shell-mcp/releases/download/v3.1.0/capi-shell-mcp-linux-amd64.tar.gz
+	source_x86_64 = capi-shell-mcp-3.1.0-linux-amd64.tar.gz::https://github.com/cwrau/capi-shell-mcp/releases/download/v3.1.0/capi-shell-mcp-linux-amd64.tar.gz
 	sha256sums_x86_64 = f977b9c7bf4d219137ef0a6bb6ec5225f0d25051c3dc641a3ddb9f17e2228837
-	source_aarch64 = capi-shell-mcp-linux-arm64.tar.gz::https://github.com/cwrau/capi-shell-mcp/releases/download/v3.1.0/capi-shell-mcp-linux-arm64.tar.gz
+	source_aarch64 = capi-shell-mcp-3.1.0-linux-arm64.tar.gz::https://github.com/cwrau/capi-shell-mcp/releases/download/v3.1.0/capi-shell-mcp-linux-arm64.tar.gz
 	sha256sums_aarch64 = 81c50191d5739e7ee149b572ea34975d0702ebb2c09335b067bca312ae33aad6
 
 pkgname = capi-shell-mcp
