@@ -1,6 +1,6 @@
 pkgbase = bigtext-bin
 	pkgdesc = Editor and log viewer for very large files
-	pkgver = 0.21.0
+	pkgver = 0.22.0
 	pkgrel = 1
 	url = https://github.com/erkinbek/bigtext
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = bigtext-bin
 	provides = bigtext
 	conflicts = bigtext
 	options = !debug
-	source = bigtext-bin-0.21.0-LICENSE::https://raw.githubusercontent.com/erkinbek/bigtext/v0.21.0/LICENSE
+	source = bigtext-bin-0.22.0-LICENSE::https://raw.githubusercontent.com/erkinbek/bigtext/v0.22.0/LICENSE
 	sha256sums = 1abe148c0be194a1fcdb711bc2668141a2db0fa6a03974698ff27905448966bf
-	source_x86_64 = bigtext-bin-0.21.0-x86_64.tar.gz::https://github.com/erkinbek/bigtext/releases/download/v0.21.0/bigtext-linux-x64.tar.gz
-	sha256sums_x86_64 = 710338a158db7cecf53b31b42a98a3995526d8147df64cce040a1708baa587f6
+	source_x86_64 = bigtext-bin-0.22.0-x86_64.tar.gz::https://github.com/erkinbek/bigtext/releases/download/v0.22.0/bigtext-linux-x64.tar.gz
+	sha256sums_x86_64 = 7f0a9564777a79cbcbac01f8d8962b84552753c11ab3347b4860eeb82736925a
 
 pkgname = bigtext-bin
