@@ -1,7 +1,7 @@
 # Maintainer: Fred Mitchell <fred at atomlogik dot de>
 
 pkgname=mitchell-gravity-set
-pkgver=0.2.2.0
+pkgver=0.2.2.2
 pkgrel=1
 pkgdesc="The Mitchell Gravity Set: explore a 3D fractal of Newtonian gravity, live"
 arch=('x86_64')
@@ -19,7 +19,7 @@ makedepends=('ghc' 'ghc-static' 'cabal-install')
 # GHC binaries carry no debug info: a -debug package would be empty.
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('724904fcc88eb51640a7aa41352f6798a2dc2e573205427b391730ba1296d997')
+sha256sums=('72adb3c5b18359646157f9da4045e4ed285e7d3ff9b260fa0b03d1f2bcd11098')
 
 _srcdir() { echo "$srcdir/mitchell-gravity-set-hs-$pkgver"; }
 
@@ -61,6 +61,11 @@ package() {
     install -Dm755 "$(cabal list-bin exe:mgs)" "$pkgdir/usr/bin/mgs"
     install -Dm644 packaging/mitchell-gravity-set.desktop \
         "$pkgdir/usr/share/applications/mitchell-gravity-set.desktop"
+    local size
+    for size in 16 24 32 48 64 128 256 512; do
+        install -Dm644 "packaging/icons/hicolor/${size}x${size}/apps/mitchell-gravity-set.png" \
+            "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/mitchell-gravity-set.png"
+    done
     install -Dm644 README.org "$pkgdir/usr/share/doc/$pkgname/README.org"
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
