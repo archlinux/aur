@@ -1,6 +1,0 @@
-post_install() {
-    mkdir -p /srv/buildnumber-generator/
-    chown buildnumber-generator-server /srv/buildnumber-generator/
-    chown buildnumber-generator-server /etc/buildnumber-generator.toml
-    chmod 640 /etc/buildnumber-generator.toml
-}

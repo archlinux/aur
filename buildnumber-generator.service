@@ -26,7 +26,7 @@ ExecStart=/usr/bin/buildnumber-generator-server /etc/buildnumber-generator.toml
 Environment=PYTHONUNBUFFERED=1
 Restart=on-failure
 Type=simple
-user=buildnumber-generator-server
+User=buildnumber-generator-server
 
 [Install]
 

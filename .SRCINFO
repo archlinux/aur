@@ -1,17 +1,32 @@
 pkgbase = buildnumber-generator
 	pkgdesc = Generate version specific build numbers from build IDs (e.g. GitLab CI_PIPELINE_IID)
 	pkgver = 2.0.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitlab.com/NikolasK-source/buildnumber-generator
-	install = buildnumber-generator.install
 	arch = any
-	license = GPLv3
+	license = GPL-3.0-or-later
+	checkdepends = python-pytest
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
 	makedepends = python-setuptools
-	depends = python
+	makedepends = python-wheel
+	depends = python>=3.11
 	depends = python-colorlog
-	depends = python-cryptography
-	depends = python-json-cmd-server
+	depends = python-json-cmd-server>=2.0
+	optdepends = python-psycopg2: PostgreSQL backend
+	optdepends = python-mysql-connector: MySQL backend
+	optdepends = python-pymssql: MSSQL backend
+	backup = etc/buildnumber-generator.toml
 	source = git+https://gitlab.com/NikolasK-source/buildnumber-generator.git#tag=v2.0.0
+	source = git+https://gitlab.com/NikolasK-source-pythonlib/exec_cmd.git
+	source = buildnumber-generator.service
+	source = buildnumber-generator-sysusers.conf
+	source = buildnumber-generator-tmpfiles.conf
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = SKIP
 	sha256sums = SKIP
 
 pkgname = buildnumber-generator
