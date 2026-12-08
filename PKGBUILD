@@ -1,6 +1,6 @@
 # Maintainer: kvunoff <kvunoff@proton.me>
 pkgname=whoisthat-bin
-pkgver=0.19.9
+pkgver=0.19.10
 pkgrel=1
 pkgdesc="Modern terminal-based VPN client with Xray-core backend (prebuilt binaries)"
 arch=('x86_64' 'aarch64')
@@ -21,8 +21,8 @@ options=(!strip !debug)
 source_x86_64=("whoisthat-${pkgver}-linux-amd64.tar.gz::${url}/releases/download/v${pkgver}/whoisthat-linux-amd64.tar.gz")
 source_aarch64=("whoisthat-${pkgver}-linux-arm64.tar.gz::${url}/releases/download/v${pkgver}/whoisthat-linux-arm64.tar.gz")
 # CI pins the checksums of the published release assets.
-sha256sums_x86_64=('30cc2d1759671fdfd4a329ca2b619d6300ad5e3f51bee48c6df755c6ef6edfe0')
-sha256sums_aarch64=('78fd3fe0580849d9e07cd873af3f1a09bd6d661e437d8030e850a6c0b5ebc338')
+sha256sums_x86_64=('0aa10c0019daa0dd2e8c810c4fccd863de4af8256793617e49ad9856aaffc7cf')
+sha256sums_aarch64=('88832c0d94db491f1d704e88d38dcce076363d64cd5b52cc297c80d5b3631f82')
 
 package() {
     local src
