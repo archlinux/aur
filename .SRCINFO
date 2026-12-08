@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-kk
 	pkgdesc = Kazakh language pack for Firefox Nightly
-	pkgver = 164.0a1.20261207.095226
+	pkgver = 164.0a1.20261207.214853
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-kk
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-kk-164.0a1.20261207.095226.xpi
-	source = firefox-nightly-i18n-kk-164.0a1.20261207.095226.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.kk.langpack.xpi
-	sha256sums = edf59e57b0462a7afe5318bae455764d9d5aba4fe5a2cf5170b996c409252126
+	noextract = firefox-nightly-i18n-kk-164.0a1.20261207.214853.xpi
+	source = firefox-nightly-i18n-kk-164.0a1.20261207.214853.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.kk.langpack.xpi
+	sha256sums = 7d5e75805305097b3fd2b9a78ec66183abc17b32db9afefbaf1d3c4e07a5cf64
 
 pkgname = firefox-nightly-i18n-kk
