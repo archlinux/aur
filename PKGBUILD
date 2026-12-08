@@ -1,13 +1,18 @@
 # Maintainer: ry2x
 
 pkgname=hyprcrop-bin
-pkgver=0.5.5
+pkgver=1.0.0
 pkgrel=1
-pkgdesc="A fast, Hyprland-native screenshot tool written in Rust"
+pkgdesc="Wayland screenshot tool for Hyprland and MangoWM"
 arch=('x86_64')
 url="https://github.com/ry2x/hyprcrop"
 license=('MIT')
-depends=('slurp' 'wl-clipboard' 'hyprland' 'libnotify' 'pipewire' 'xdg-desktop-portal-hyprland')
+depends=('slurp' 'wl-clipboard' 'libnotify')
+optdepends=(
+    'hyprland: Hyprland compositor support'
+    'mangowm: MangoWM compositor support'
+    'xdg-utils: open screenshots from desktop notifications'
+)
 provides=('hyprcrop')
 conflicts=('hyprcrop')
 
@@ -17,8 +22,8 @@ source=("LICENSE-${pkgver}::${url}/raw/v${pkgver}/LICENSE"
         "README-${pkgver}::${url}/raw/v${pkgver}/README.md")
 
 sha256sums=('7730947ada4144f1f707fa00247da2dca12e3ef8cb22c9939d42f032595a5e74'
-            '3d0e2f6bd62ad5e5bc8e568bad4255edf350b82114298374866748636dd84b0f')
-sha256sums_x86_64=('650bd92c534a6b2f64c94b617edc4fb416c3549582e9b34eeba3c3521e2cbfd5')
+            '9fcdad2b8dac53f5768e27ee7df103ea10b2c4b4c09002c7f468039c0e118eee')
+sha256sums_x86_64=('b8d8e68934e60978ba631dd81e5fc317d836fc6e0b951ca3e13a550a0c3ead85')
 
 package() {
     install -Dm755 "${srcdir}/hyprcrop-${pkgver}" "${pkgdir}/usr/bin/hyprcrop"
