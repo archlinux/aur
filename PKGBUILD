@@ -1,6 +1,6 @@
 # Maintainer: Syed Insaf <syedinsaf@proton.me>
 pkgname=otaripper-bin
-pkgver=3.6.0
+pkgver=3.7.0
 pkgrel=1
 pkgdesc="Ultra-fast partition extractor for Android OTA files (binary)"
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('Apache-2.0')
 provides=('otaripper')
 conflicts=('otaripper' 'otaripper-git')
 source=("otaripper-$pkgver-linux-static-x86_64.tar.gz::$url/releases/download/v$pkgver/otaripper-$pkgver-linux-static-x86_64.tar.gz")
-sha256sums=('f7620c791b06b96f67d6b7805fe27e390d6f87eccd6a0949a25e33363daef11b')
+sha256sums=('7704d6f07f33c60016d736665b41ec6742618169cb16221a6b5d10a308eed7ce')
 
 package() {
   install -Dm755 otaripper "$pkgdir/usr/bin/otaripper"
