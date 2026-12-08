@@ -12,7 +12,7 @@ fi
 ## basic info
 _pkgname="ryujinx"
 pkgname="$_pkgname-git"
-pkgver=r4809.153d632ee
+pkgver=r4886.12f681afd
 pkgrel=1
 pkgdesc="Experimental Nintendo Switch Emulator written in C#"
 url="https://ryujinx.app"
@@ -42,6 +42,13 @@ _source_ryujinx() {
 pkgver() {
 	cd "$srcdir/ryujinx"
 	printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+prepare() {
+	sed -i \
+	-e 's/\[with(MaxNrr)\]/new(MaxNrr)/' \
+	-e 's/\[with(MaxNro)\]/new(MaxNro)/' \
+	"$srcdir/ryujinx/src/Ryujinx.Horizon/Services/Ro/Ipc/RoInterface.cs"
 }
 
 build() (

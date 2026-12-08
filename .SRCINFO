@@ -1,6 +1,6 @@
 pkgbase = ryujinx-git
 	pkgdesc = Experimental Nintendo Switch Emulator written in C#
-	pkgver = r4809.153d632ee
+	pkgver = r4886.12f681afd
 	pkgrel = 1
 	url = https://ryujinx.app
 	arch = x86_64
