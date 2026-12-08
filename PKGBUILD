@@ -2,7 +2,7 @@
 
 _name=smithy-aws-event-stream
 pkgname=python-$_name
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc='Smithy components for Amazon Event Streams.'
 arch=('any')
@@ -18,7 +18,7 @@ checkdepends=('python-pytest'
               'python-pytest-asyncio'
               'python-smithy-json')
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/$_name/v$pkgver.tar.gz")
-sha256sums=('699fa00817f68499d32409bc4ed94abd5b5e6a8ceb7c425df624fb9e2e966f18')
+sha256sums=('a7bd0dccc569b9ccbf4ff36db7a74d4d68deb9ce22e3becca926f3a12eb675a9')
 
 build() {
   cd "smithy-python-$_name-v$pkgver/packages/$_name"
