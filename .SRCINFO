@@ -1,0 +1,28 @@
+pkgbase = zenith-bar-git
+	pkgdesc = The lightest beautiful status bar for Wayland: GTK4 glass themes at zero idle CPU, for Hyprland, Sway, niri and river (git version)
+	pkgver = 2.6.0.r7.g8b8e42f
+	pkgrel = 1
+	url = https://github.com/CPT-Dawn/Zenith
+	install = zenith-bar.install
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	makedepends = git
+	depends = libgcc
+	depends = glib2
+	depends = glibc
+	depends = graphene
+	depends = gtk4>=1:4.22
+	depends = gtk4-layer-shell
+	depends = libsoup3
+	depends = pango
+	optdepends = ttf-inter: the recommended UI font
+	optdepends = hoarder: clipboard history for the clipboard module
+	provides = zenith-bar
+	conflicts = zenith-bar
+	conflicts = zenith-bar-bin
+	options = !lto
+	source = zenith-bar::git+https://github.com/CPT-Dawn/Zenith.git
+	sha256sums = SKIP
+
+pkgname = zenith-bar-git
