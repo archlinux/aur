@@ -1,0 +1,20 @@
+pkgbase = kubehound-bin
+	pkgdesc = Build attack paths for Kubernetes clusters
+	pkgver = 1.6.7
+	pkgrel = 1
+	url = https://github.com/datadog/kubehound
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	provides = kubehound
+	conflicts = kubehound
+	options = !strip
+	options = !debug
+	source = kubehound-1.6.7-LICENSE::https://raw.githubusercontent.com/datadog/kubehound/v1.6.7/LICENSE
+	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+	source_x86_64 = kubehound-1.6.7-x86_64::https://github.com/datadog/kubehound/releases/download/v1.6.7/kubehound-Linux-x86_64
+	sha256sums_x86_64 = e64fbd9ca6374b6f68685b0fd4309649bdfa69faf77a17a0dad4596976599255
+	source_aarch64 = kubehound-1.6.7-aarch64::https://github.com/datadog/kubehound/releases/download/v1.6.7/kubehound-Linux-aarch64
+	sha256sums_aarch64 = 197dc3e8c1709a3c1472fe40e921faaf7f88d1851ee8857cde70934cad063eab
+
+pkgname = kubehound-bin
