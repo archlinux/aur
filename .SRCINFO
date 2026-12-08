@@ -1,0 +1,24 @@
+pkgbase = gnd-bin
+	pkgdesc = Graph Node Dev CLI, a Rust replacement for graph-cli for subgraph development
+	pkgver = 0.45.0
+	pkgrel = 1
+	url = https://github.com/graphprotocol/graph-node
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0 OR MIT
+	depends = glibc
+	depends = libgcc
+	provides = gnd
+	conflicts = gnd
+	options = !strip
+	options = !debug
+	source = gnd-0.45.0-LICENSE-APACHE::https://raw.githubusercontent.com/graphprotocol/graph-node/v0.45.0/LICENSE-APACHE
+	source = gnd-0.45.0-LICENSE-MIT::https://raw.githubusercontent.com/graphprotocol/graph-node/v0.45.0/LICENSE-MIT
+	sha256sums = 8c4eb24b8fca9fd11d31832e0fe23c483160d3599d033ceb054dacc63354971d
+	sha256sums = 17e61ada4f4920a675dab050e68e172db40b48c198fbe96ba55f1470e20b5050
+	source_x86_64 = gnd-0.45.0-x86_64.gz::https://github.com/graphprotocol/graph-node/releases/download/v0.45.0/gnd-linux-x86_64.gz
+	sha256sums_x86_64 = c9387e68c839f7262187f204f673275f71e2c67b63b2ab2a1217ac515f965c2d
+	source_aarch64 = gnd-0.45.0-aarch64.gz::https://github.com/graphprotocol/graph-node/releases/download/v0.45.0/gnd-linux-aarch64.gz
+	sha256sums_aarch64 = 2e8b6e388da9f1bfbd42c394880f6789ce568d1a76e1542d72050e83834a0ab8
+
+pkgname = gnd-bin
