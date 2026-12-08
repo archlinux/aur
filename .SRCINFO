@@ -1,6 +1,6 @@
 pkgbase = anker-launcher-bin
 	pkgdesc = Desktop client for AnkerGames (upstream AppImage)
-	pkgver = 0.1.36
+	pkgver = 0.1.37
 	pkgrel = 1
 	url = https://ankergames.net/launcher
 	arch = x86_64
@@ -13,12 +13,12 @@ pkgbase = anker-launcher-bin
 	depends = libxcb
 	depends = zlib
 	optdepends = xdg-utils: desktop integration and browser URL opening
-	provides = anker-launcher=0.1.36
+	provides = anker-launcher=0.1.37
 	conflicts = anker-launcher
-	noextract = anker-launcher-bin-0.1.36.AppImage
+	noextract = anker-launcher-bin-0.1.37.AppImage
 	options = !strip
 	options = !debug
-	source = anker-launcher-bin-0.1.36.AppImage::https://ankergames.net/api/v1/launcher-files/v0.1.36/AnkerLauncher-0.1.36-x86_64.AppImage
-	sha256sums = d6a12199abb5f51138466983d785e6aa8d46c48b23e0fab47c3899efbb4b35ce
+	source = anker-launcher-bin-0.1.37.AppImage::https://ankergames.net/api/v1/launcher-files/v0.1.37/AnkerLauncher-0.1.37-x86_64.AppImage
+	sha256sums = ada12dbefb8db1ed4bb992642ca20061202cf94147ff52912e235645113515cc
 
 pkgname = anker-launcher-bin
