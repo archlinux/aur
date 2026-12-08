@@ -1,9 +1,16 @@
 post_install() {
-    echo "Enable service with:"
-    echo "   systemctl --user enable --now sabnzbd-podman.service"
+    echo 'As the user who runs the containers, copy the sample if you have no configuration:'
+    echo '  cp -n /usr/share/sabnzbd-podman/podman-sabnzbd.env.example ~/.podman-sabnzbd.env'
+    echo 'Review TZ and the settings for your selected applications. Create their host directories.'
+    echo 'For Quadlet activation instructions, see /usr/share/doc/sabnzbd-podman/Readme-podman.md.'
+}
 
-    echo
-
-    echo "Enable timer with:"
-    echo "   systemctl --user enable --now sabnzbd-podman-update.timer"
+post_upgrade() {
+    if (( $(vercmp "$2" 0.6-1) < 0 )); then
+        echo 'Quadlet requires explicit mount paths. Compare your existing settings with the sample.'
+        post_install
+    elif (( $(vercmp "$2" 0.6-2) < 0 )); then
+        echo 'Quadlets now use the shared rootless directory. Remove personal links to /usr/share/sabnzbd-podman/quadlet/.'
+        echo 'Reload your user manager and enable the desired application targets. See /usr/share/doc/sabnzbd-podman/Readme-podman.md.'
+    fi
 }

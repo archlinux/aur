@@ -1,0 +1,22 @@
+[Unit]
+Description=SABnzbd
+PartOf=sabnzbd-podman@sabnzbd.target
+
+[Container]
+Image=lscr.io/linuxserver/sabnzbd:latest
+ContainerName=sabnzbd
+Network=nzb.network
+UserNS=keep-id
+User=0:0
+Environment=PUID=%U PGID=%G
+Environment=TZ
+PublishPort=127.0.0.1:${SABNZBD_PORT}:8080
+Volume=${SABNZBD_PATH_CONFIG}:/config
+Volume=${SABNZBD_PATH_INCOMPLETE_DOWNLOADS}:/incomplete-downloads
+Volume=${SABNZBD_PATH_DOWNLOADS}:/downloads
+AutoUpdate=registry
+
+[Service]
+EnvironmentFile=%h/.podman-sabnzbd.env
+ExecStartPre=/usr/lib/sabnzbd-podman/check-config TZ SABNZBD_PORT SABNZBD_PATH_CONFIG SABNZBD_PATH_INCOMPLETE_DOWNLOADS SABNZBD_PATH_DOWNLOADS
+Restart=on-failure
