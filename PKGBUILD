@@ -1,7 +1,7 @@
 # Maintainer: Iyán Méndez Veiga <me (at) iyanmv (dot) com>
 _name=pyzx
 pkgname=python-$_name
-pkgver=0.10.8
+pkgver=0.10.9
 pkgrel=1
 pkgdesc="A library for quantum circuit rewriting and optimisation using the ZX-calculus"
 arch=(any)
@@ -31,7 +31,7 @@ optdepends=(
     "python-quimb: tensor networks support"
 )
 source=($_name-$pkgver.tar.gz::https://github.com/zxcalc/pyzx/archive/refs/tags/v$pkgver.tar.gz)
-b2sums=('7fe19b2c488649bbe3900daa04f803d1408b7e86241c443803bd237d44ba0ea85aff565dc9b06ee2bae51b0bdcd9382dcb898f8c1cda59c598c1893c865344fa')
+b2sums=('9bdec797924749e79c8420c03e4171e276756967e4665886ff48daf172395528e782ff2ba0afae331f44ad58a109344b5bc81e05126c767a7ccb59e96be0be3d')
 
 build() {
     cd $_name-$pkgver
