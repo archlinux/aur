@@ -6,9 +6,9 @@
 # mineru itself: use an external vLLM server (see gfx90a-mineru-usage.md).
 pkgname=mineru-rocm-gfx90a-git
 _pkgname=MinerU
-_tag=mineru-4.3.0-released
-pkgver=4.3.0
-pkgrel=2
+_tag=mineru-4.4.0-released
+pkgver=4.4.0
+pkgrel=3
 pkgdesc='Practical document parsing tool (PDF/OFD/EPUB/HTML/images to Markdown/JSON), gfx90a ROCm stack'
 arch=('any')
 url='https://github.com/opendatalab/MinerU'
@@ -78,7 +78,7 @@ source=(
   "mineru-${pkgver}.tar.gz::https://github.com/opendatalab/MinerU/archive/refs/tags/${_tag}.tar.gz"
   gfx90a-mineru-usage.md
 )
-sha512sums=('011c550d943dda0d90a62adcdcd1c1cb0d1ffa58152d0321542832395d38a52f9914b19ce9394eb66ba04bc92539f0db16a3fd2d98030366878a58b54eba5dc7'
+sha512sums=('9d56c43151a5fb41549098ef02e25bbcae50807ca3489bee11d3707c6d15d170c9f71e85d9802fb7e3091f91cf0d998812736d1ef3251102a66532ca61427e00'
             '6ea7593df858a1e332332d44267daaa3db27dfbe6bd4c29bcef2e2fea97163f79612228b152b5590069de16828e36bc53eb523959d93bf6f48d96eace0b361be')
 
 build() {
