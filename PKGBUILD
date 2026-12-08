@@ -1,7 +1,7 @@
 # Maintainer: novica <nnovica@gmail.com>
 
 pkgname=ggsql
-pkgver=0.5.2 # renovate: datasource=github-releases depName=posit-dev/ggsql
+pkgver=0.6.0 # renovate: datasource=github-releases depName=posit-dev/ggsql
 pkgrel=1
 pkgdesc="SQL extension for declarative data visualization"
 url="https://github.com/posit-dev/ggsql"
@@ -33,4 +33,4 @@ package() {
     install -Dm644 LICENSE.md "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
 
-sha512sums=('154e2e85cfe011234648201e18da1da306abe9336cd5f409a28d3edb3000b19b806e7f041e5d572e479f5123afde301fbc5dc8d6b191291b40f3b8b013fe4d85')
+sha512sums=('c23a2e06c739d59618ca3da4f9638d73be10bddb37d5a870f968a6dd52e6a45d0e18542226fe76fea8413e9ca39f1a3fa4dbb547d7b48e1d13b6ae9a5aa40d2a')
