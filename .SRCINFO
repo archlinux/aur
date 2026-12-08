@@ -1,6 +1,6 @@
 pkgbase = atomic-agent-bin
 	pkgdesc = Local-first AI agent for the terminal: browses, edits files, runs approved commands, remembers (https://atomicagent.io)
-	pkgver = 0.11.0
+	pkgver = 0.12.0
 	pkgrel = 1
 	url = https://github.com/AtomicBot-ai/atomic-agent
 	arch = x86_64
@@ -17,9 +17,9 @@ pkgbase = atomic-agent-bin
 	conflicts = atomic-agent
 	options = !strip
 	options = !debug
-	source_x86_64 = atomic-agent-0.11.0-linux-x64.tar.gz::https://github.com/AtomicBot-ai/atomic-agent/releases/download/v0.11.0/atomic-agent-linux-x64.tar.gz
-	sha256sums_x86_64 = 69c9d74b4613441a90a0c708df25fb1ef403705eb80f6812d6e09e9c07896352
-	source_aarch64 = atomic-agent-0.11.0-linux-arm64.tar.gz::https://github.com/AtomicBot-ai/atomic-agent/releases/download/v0.11.0/atomic-agent-linux-arm64.tar.gz
-	sha256sums_aarch64 = a967ac3083f7c41b33be814ba3bcf3d3a62874e72a76caa722c5d9cb4403eb1e
+	source_x86_64 = atomic-agent-0.12.0-linux-x64.tar.gz::https://github.com/AtomicBot-ai/atomic-agent/releases/download/v0.12.0/atomic-agent-linux-x64.tar.gz
+	sha256sums_x86_64 = 8dfe634b569f577a8455b56a6648f28099a2ce61f085244ba2856433882d140a
+	source_aarch64 = atomic-agent-0.12.0-linux-arm64.tar.gz::https://github.com/AtomicBot-ai/atomic-agent/releases/download/v0.12.0/atomic-agent-linux-arm64.tar.gz
+	sha256sums_aarch64 = e02a5157eff28c3cc5b0568c333a59b77f2049e6909b91bc25ad07e7da28497b
 
 pkgname = atomic-agent-bin
