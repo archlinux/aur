@@ -2,7 +2,7 @@
 # Contributor: kuro <kuro@kuro.moe>
 
 pkgname=vicinae-takoba
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="Tofu Extension — Japanese dictionary, translation, TTS, and Anki for Vicinae and Raycast"
 arch=('any')
