@@ -1,0 +1,21 @@
+pkgbase = textembly
+	pkgdesc = Tiny, fast plain-text editor written in x86-64 assembly
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/cristocola/textembly
+	arch = x86_64
+	license = Apache-2.0
+	checkdepends = python
+	makedepends = nasm
+	makedepends = fltk
+	source = textembly-0.1.0.tar.gz::https://github.com/cristocola/textembly/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = 8d49b7b03e65534206192f889707ae3ecc3e979ca639b2934cd7a2d28fd329c4
+
+pkgname = textembly
+	depends = glibc
+
+pkgname = textembly-window
+	pkgdesc = Tiny, fast plain-text editor written in x86-64 assembly (FLTK window)
+	depends = glibc
+	depends = gcc-libs
+	depends = fltk
