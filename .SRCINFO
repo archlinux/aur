@@ -1,6 +1,6 @@
 pkgbase = python-smithy-cbor
 	pkgdesc = CBOR serialization and deserialization support for Smithy tooling.
-	pkgver = 0.5.0
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/smithy-lang/smithy-python/tree/develop/packages/smithy-cbor
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = python-smithy-cbor
 	makedepends = python-installer
 	depends = python
 	depends = python-smithy-core
-	source = smithy-cbor-0.5.0.tar.gz::https://github.com/smithy-lang/smithy-python/archive/refs/tags/smithy-cbor/v0.5.0.tar.gz
-	sha256sums = 4118b665af8d6fd64c39c64eb4a2e40e73fc3e517ee6fe99d71e6c801439d636
+	source = smithy-cbor-0.6.0.tar.gz::https://github.com/smithy-lang/smithy-python/archive/refs/tags/smithy-cbor/v0.6.0.tar.gz
+	sha256sums = 102dda130021b9defb86701547b458e2948118fb1ee46076d83d6544ace32882
 
 pkgname = python-smithy-cbor
