@@ -1,6 +1,6 @@
 pkgbase = romforge
 	pkgdesc = Identify, tidy and play your ROM collection
-	pkgver = 0.25.0
+	pkgver = 0.26.0
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/romforge
 	arch = x86_64
@@ -31,9 +31,9 @@ pkgbase = romforge
 	optdepends = uq: your games in look=see>do_ on uQ, its game-mode window rule and its theme
 	conflicts = romforge-bin
 	conflicts = oysterav<0.5.0
-	conflicts = uq<0.3.41
+	conflicts = uq<0.3.86
 	options = !lto
-	source = romforge-0.25.0.tar.gz::https://github.com/asafelobotomy/romforge/archive/refs/tags/v0.25.0.tar.gz
-	sha256sums = 73ea65234064f6546b9cd2f6302171697ae61a1cdf3bf118b43b884b84bfc4af
+	source = romforge-0.26.0.tar.gz::https://github.com/asafelobotomy/romforge/archive/refs/tags/v0.26.0.tar.gz
+	sha256sums = aca23d721bb56a6a7608d5fb4e46e772bfd68389bb91772219717ff33ec8ffd0
 
 pkgname = romforge
