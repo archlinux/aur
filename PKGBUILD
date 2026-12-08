@@ -12,13 +12,12 @@ makedepends=(
 )
 depends=(
 	'glibc'
-	'libgcc_s.so=1-64'
+	'libgcc'
+	'docker'
 )
 # fixes ring compilation
 options=(!lto)
 optdepends=(
-	# TODO: add docker cli to kiri libexec dir
-	'docker: use the docker cli with kiri'
 	'docker-compose: use docker compose with kiri'
 	'docker-buildx: use docker buildx with kiri'
 )
@@ -27,9 +26,14 @@ provides=($pkgname=$pkgver)
 source=(
 	"$pkgname-$pkgver.tar.gz::https://github.com/libracoder/$_pkgname/archive/refs/tags/v$pkgver.tar.gz"
 	"$_pkgname.sysusers"
+	"$_pkgname.install"
 )
-sha512sums=('60f01657a8804e61f3d9a617e6f18db97ad3426eab0caba47d6fb0fe3d09e6cf2466fb05376edafa0c2c7901bb3b4872c48d7f33740c8fc9d3892836181cd107'
-            '1ef4eaf474069e760267a4152b380f7129804335593aa954da19265c015b1dd0f75bbd8795797454cc1f2b36db73aea3e36b4a7b5d703ca5a771f5bcf3836e20')
+sha512sums=(
+	'60f01657a8804e61f3d9a617e6f18db97ad3426eab0caba47d6fb0fe3d09e6cf2466fb05376edafa0c2c7901bb3b4872c48d7f33740c8fc9d3892836181cd107'
+	'1ef4eaf474069e760267a4152b380f7129804335593aa954da19265c015b1dd0f75bbd8795797454cc1f2b36db73aea3e36b4a7b5d703ca5a771f5bcf3836e20'
+	'e4a870eb094ce402e9fed92d68dcb0f06fa42e45bb422c653dc33b9b7a76f9412cf59490fc6171f24c0147b7639bec8e1f7f4e6060e734dee00d5f51d37e2837'
+)
+install="$_pkgname.install"
 
 prepare() {
   cd "$srcdir/$_pkgname-$pkgver"
