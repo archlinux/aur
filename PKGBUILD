@@ -3,7 +3,7 @@
 pkgname=aunit
 epoch=1
 pkgver=25.0.0
-pkgrel=2
+pkgrel=3
 pkgdesc='Ada unit testing framework.'
 
 arch=(x86_64)
@@ -55,6 +55,14 @@ package()
    # .log, ...) are build leftovers, and some record the build directory.
    #
    find "$pkgdir/usr/share/doc/aunit/pdf" -mindepth 1 ! -name '*.pdf' -delete
+
+   # Move the GNAT Studio help menu plug-in from share/gps, which GNAT Studio no longer reads, to where it looks, and
+   # point it at the cookbook's actual file.
+   #
+   install -Dm644 -t "$pkgdir/usr/share/gnatstudio/plug-ins" "$pkgdir/usr/share/gps/plug-ins/aunit.xml"
+   sed -i 's|<name>aunit.html</name>|<name>html/aunit_cb.html</name>|' \
+       "$pkgdir/usr/share/gnatstudio/plug-ins/aunit.xml"
+   rm -r "$pkgdir/usr/share/gps"
 
    # Install the license.
    #

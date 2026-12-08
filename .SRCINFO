@@ -1,7 +1,7 @@
 pkgbase = aunit
 	pkgdesc = Ada unit testing framework.
 	pkgver = 25.0.0
-	pkgrel = 2
+	pkgrel = 3
 	epoch = 1
 	url = https://github.com/AdaCore/aunit
 	arch = x86_64
