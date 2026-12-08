@@ -1,12 +1,12 @@
 # Maintainer: dimflix <dimflix.official@gmail.com>
 pkgname=meowrch-tools
-pkgver=3.2.1
+pkgver=3.2.2
 pkgrel=1
 pkgdesc="Performance optimization tools and scripts for Meowrch distribution"
 arch=('any')
 url="https://github.com/meowrch/meowrch-tools"
 license=('MIT')
-depends=('bash' 'systemd' 'coreutils' 'curl' 'jq' 'tar' 'python3')
+depends=('bash' 'systemd' 'coreutils' 'curl' 'git' 'jq' 'tar' 'python3')
 optdepends=('nvidia-utils: for NVIDIA GPU optimizations'
             'gamemode: for gaming optimizations'
             'mangohud: for gaming performance monitoring'
@@ -19,7 +19,7 @@ optdepends=('nvidia-utils: for NVIDIA GPU optimizations'
             'sudo: for system updates')
 install=meowrch-tools.install
 source=("$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('1c797a4f567571f036b19944bb452df635f460a55f57d2d080e3ca3031dfd228')
+sha256sums=('4ecba6625649bf32d4659c89d4b5ac10a03eb632916ed0f48722bf2fcc213d2e')
 
 package() {
     cd "$srcdir/meowrch-tools-$pkgver"
