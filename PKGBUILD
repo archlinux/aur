@@ -1,13 +1,13 @@
 # Maintainer: Liviu Nicoara <lnicoara at thinkoid dot org>
 
 pkgname=ypdf-git
-pkgver=0.1.0.r3.g19a9296
+pkgver=0.1.0.r5.g7123ad5
 pkgrel=1
 pkgdesc="PDF parser/model library, headless Cairo renderer, and vim-style SDL2 viewer"
 arch=('x86_64' 'aarch64')
 url="https://github.com/thinkoid/ypdf"
 license=('WTFPL')
-depends=('boost-libs' 'libjpeg-turbo' 'jbig2dec' 'openjpeg2' 'libccittfax'
+depends=('boost-libs' 'zlib' 'libjpeg-turbo' 'jbig2dec' 'openjpeg2' 'libccittfax'
          'cairo' 'freetype2' 'fontconfig' 'sdl2')
 makedepends=('git' 'meson' 'boost')
 optdepends=('boost: headers for developing against libypdf')

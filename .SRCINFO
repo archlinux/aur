@@ -1,6 +1,6 @@
 pkgbase = ypdf-git
 	pkgdesc = PDF parser/model library, headless Cairo renderer, and vim-style SDL2 viewer
-	pkgver = 0.1.0.r3.g19a9296
+	pkgver = 0.1.0.r5.g7123ad5
 	pkgrel = 1
 	url = https://github.com/thinkoid/ypdf
 	arch = x86_64
@@ -10,6 +10,7 @@ pkgbase = ypdf-git
 	makedepends = meson
 	makedepends = boost
 	depends = boost-libs
+	depends = zlib
 	depends = libjpeg-turbo
 	depends = jbig2dec
 	depends = openjpeg2
