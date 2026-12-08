@@ -3,7 +3,7 @@
 pkgname=inotify-ada
 epoch=1
 pkgver=2.0.1
-pkgrel=1
+pkgrel=2
 
 pkgdesc='An Ada 2012 library to monitor filesystem events using the Linux inotify API.'
 url=https://github.com/onox/inotify-ada
@@ -26,10 +26,7 @@ build()
     #
     mkdir -p alire-settings
     alr -n --settings="$PWD/alire-settings" settings --global --set index.auto_community false
-    alr -n --settings="$PWD/alire-settings" build --validation
-
-    gprbuild inotify.gpr
-    gprbuild monitor.gpr
+    alr -n --settings="$PWD/alire-settings" build --release     # Builds inotify.gpr and monitor.gpr.
 }
 
 
@@ -38,5 +35,9 @@ package()
     cd $srcdir/$pkgname-2.0.1
 
     gprinstall -P inotify.gpr -p --prefix=$pkgdir/usr
-    gprinstall -P monitor.gpr -p --prefix=$pkgdir/usr
+
+    # Install the 'inotify-ada' program. 'gprinstall -P monitor.gpr' also installed its example source and a
+    # project file and manifest named 'monitor'.
+    #
+    install -Dm755 build/bin/inotify-ada -t "$pkgdir/usr/bin"
 }
