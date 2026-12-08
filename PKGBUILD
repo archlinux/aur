@@ -5,7 +5,7 @@
  
 pkgname=thunderbird-bin
 _pkgname=thunderbird
-pkgver=161.0
+pkgver=162.0
 _major=${pkgver/rc*}
 _build=${pkgver/*rc}
 pkgrel=1
@@ -26,8 +26,8 @@ source=(
   'vendor.js'
 )
 source_x86_64=(
-thunderbird-$pkgver-x86_64.tar.xz::https://archive.mozilla.org/pub/thunderbird/releases/161.0/linux-x86_64/en-US/thunderbird-161.0.tar.xz
-thunderbird-$pkgver-x86_64.tar.xz.asc::https://archive.mozilla.org/pub/thunderbird/releases/161.0/linux-x86_64/en-US/thunderbird-161.0.tar.xz.asc
+thunderbird-$pkgver-x86_64.tar.xz::https://archive.mozilla.org/pub/thunderbird/releases/162.0/linux-x86_64/en-US/thunderbird-162.0.tar.xz
+thunderbird-$pkgver-x86_64.tar.xz.asc::https://archive.mozilla.org/pub/thunderbird/releases/162.0/linux-x86_64/en-US/thunderbird-162.0.tar.xz.asc
 )
 
 
@@ -35,7 +35,7 @@ validpgpkeys=(14F26682D0916CDD81E37B6D61B7B526D98F0353) # Mozilla Software Relea
 
 sha512sums=('6813e1dfd43c67ad7517714988ac27e7fdfe4857c8e6612c165a8aa89fa013c5ab4f270c13945010422d3bda82a7b7cd5496eaa5cb5524f6b2fa1732e59fd737'
             'aeb444784732267f1b1e87e6084a776f82a1912c4c2637d2cf1de1c135dd9d41d2ef66d2bd3f9cbd3a79fad32d17ea6e2968ba644d5f887cb66ba6c09a2098f5')
-sha512sums_x86_64=('75c69b382f9f83fe18412559023e41424840c9e575b5630ef977ebe1696730d6b5e93bbeb2f8502bb05301ebb13e54f48cde5613bf8838f966fc9445d029eec0'
+sha512sums_x86_64=('5e471499f7d5738748cd23d41ba3ec5b3cdba2d1fb4e6650e32fb42155db6fd81888b744eb95611ddafe44545ece3c5293057a853a71ba9b200d9306659b4a1b'
                    'SKIP')
 
 
