@@ -1,6 +1,6 @@
 pkgbase = bitter-browser-git
 	pkgdesc = Focused, native web browser for the Linux desktop
-	pkgver = 0.7.0.r0.gef0962f
+	pkgver = 0.8.0.r0.gef722df
 	pkgrel = 1
 	url = https://browser.bebitterbebetter.com.br/
 	arch = x86_64
@@ -20,6 +20,8 @@ pkgbase = bitter-browser-git
 	depends = pango
 	depends = webkitgtk-6.0
 	optdepends = gst-plugins-good: VP9, WebM and Opus video, as used by YouTube
+	optdepends = xorg-server-xvfb: headless mode for automation (bitter-cli agent start --headless)
+	optdepends = libxtst: real pointer and key input in headless mode
 	optdepends = gst-plugins-bad: Media Source Extensions demuxers and AV1 decoding
 	optdepends = gst-libav: H.264 and AAC video
 	optdepends = gst-plugin-va: hardware video decoding on Intel and AMD graphics
