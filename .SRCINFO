@@ -1,6 +1,6 @@
 pkgbase = flyenv-git
 	pkgdesc = A modern alternative to XAMPP, MAMP, Laragon and Laravel Herd, with runtimes, databases, web servers, local sites, HTTPS, AI coding tools and MCP.
-	pkgver = 4.21.1.r3.g2736011
+	pkgver = 4.21.2.r1.gc39c72d
 	pkgrel = 1
 	url = https://www.flyenv.com/
 	arch = aarch64
@@ -12,6 +12,7 @@ pkgbase = flyenv-git
 	makedepends = nvm
 	makedepends = go
 	makedepends = jq
+	makedepends = imagemagick
 	depends = electron39
 	depends = 7zip
 	optdepends = ollala
@@ -48,7 +49,7 @@ pkgbase = flyenv-git
 	source = flyenv.js
 	source = flyenv.sh
 	sha256sums = SKIP
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = d1e4e7e73d690e97039739dd1bf8f1eb046c2fd7e44305b15008ad842a503904
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = flyenv-git
