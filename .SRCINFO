@@ -1,6 +1,6 @@
 pkgbase = openshot-bin
 	pkgdesc = An award-winning free and open-source video editor,is dedicated to delivering high quality video editing and animation solutions to the world.
-	pkgver = 4.1.1
+	pkgver = 4.3.0
 	pkgrel = 1
 	url = http://www.openshot.org/
 	arch = x86_64
@@ -136,6 +136,13 @@ pkgbase = openshot-bin
 	depends = xcb-util-keysyms
 	depends = xcb-util-renderutil
 	depends = xcb-util-wm
+	depends = libsm
+	depends = python-installer
+	depends = python-numpy
+	depends = qt5-wayland
+	depends = python-distro
+	depends = python-pyqt6
+	depends = apparmor
 	optdepends = faac: for exporting audio using AAC
 	optdepends = python-sentry-sdk: for error reporting
 	optdepends = python-simplejson: for JSON handling
@@ -147,12 +154,12 @@ pkgbase = openshot-bin
 	optdepends = python-selinux: for SELinux support
 	optdepends = shine: for MP3 encoding
 	optdepends = slang: for slang library support
-	provides = openshot=4.1.1
+	provides = openshot=4.3.0
 	conflicts = openshot
 	options = !strip
-	source = openshot-4.1.1-x86_64.AppImage::https://github.com/OpenShot/openshot-qt/releases/download/v4.1.1/OpenShot-v4.1.1-x86_64.AppImage
+	source = openshot-4.3.0-x86_64.AppImage::https://github.com/OpenShot/openshot-qt/releases/download/v4.3.0/OpenShot-v4.3.0-x86_64.AppImage
 	source = openshot.sh
-	sha256sums = 662d0c3cec67ddc90df6a8b0c723c0aac0d3bddf0c3c467eff562e818bb8c72f
+	sha256sums = 2d06badd0cfe969864f6d0597f70ddf4a8d0825d856158f951d17e2b81ca5d70
 	sha256sums = 40912f3657e52129985094b19047ac1d70451342b3933f736bedcd1a807c5e88
 
 pkgname = openshot-bin
