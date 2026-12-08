@@ -2,7 +2,7 @@
 
 pkgrealname=webcamoid
 pkgname=webcamoid-git
-pkgver=9.4.0.r34.g921c99cdd
+pkgver=10.0.0.r0.gef658a206
 pkgrel=1
 pkgdesc="Webcamoid is a full featured webcam capture application."
 url='https://webcamoid.github.io/'
@@ -13,18 +13,19 @@ depends=('qt6-declarative'
 optdepends=('v4l-utils: Extra formats support for webcams'
             'akvcam-dkms-git: Virtual camera support (Recommended)'
             'v4l2loopback-dkms: Virtual camera support'
-            'ffmpeg: Video playback/recording/conversion (Recommended)'
+            'ffmpeg: Video playback/recording/conversion'
             'pipewire: Screen capture'
             'libpulse: Audio playback (Recommended)'
             'alsa-lib: Audio playback'
             'portaudio: Audio playback'
-            'qt6-multimedia: Camera capture'
+            'qt6-multimedia: Alternative camera capture'
             'polkit: Root privileges for virtual camera module')
 makedepends=('alsa-lib'
              'cmake'
              'ffmpeg'
              'git'
              'libpulse'
+             'ninja'
              'pipewire'
              'portaudio'
              'qt6-multimedia'
@@ -74,14 +75,15 @@ build() {
     cmake \
         -S . \
         -B build \
+        -G Ninja \
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INSTALL_PREFIX=/usr \
         -DDAILY_BUILD=ON
-    make -C build $MAKEFLAGS
+    cmake --build build
 }
 
 package() {
     cd "${srcdir}/${pkgrealname}"
 
-    make -C build DESTDIR="${pkgdir}" install
+    DESTDIR="${pkgdir}" cmake --install build
 }
