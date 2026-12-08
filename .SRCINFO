@@ -1,6 +1,6 @@
 pkgbase = soroi-headroom-bin
 	pkgdesc = See what fills your disks: a sunburst of folders and files, like Filelight (prebuilt binary)
-	pkgver = 0.3.1
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = soroi-headroom-bin
 	conflicts = soroi-headroom
 	conflicts = headroom
 	options = !debug
-	source_x86_64 = headroom-0.3.1-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/headroom-v0.3.1/headroom-v0.3.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 70ff9c94b963e2932217c5d06352f709a0bd7c7d7f6384c9a5ce0bd2fd495507
+	source_x86_64 = headroom-0.4.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/headroom-v0.4.0/headroom-v0.4.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = fe63aa25a6e88e2a7a1bcf8e3c2ae298d9639fca5856cf438e03f05aee322c72
 
 pkgname = soroi-headroom-bin
