@@ -1,6 +1,6 @@
 # Maintainer: Ridho Aulia' Rahman <edoaurahman@gmail.com>
 pkgname=dbrust
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Lightweight database desktop client (PostgreSQL, SQL Server, ClickHouse, Redis, MongoDB)"
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ optdepends=('vulkan-icd-loader: GPU rendering via Vulkan'
             'libx11: X11 session support'
             'gnome-keyring: save passwords in the OS keyring (or KeePassXC/KWallet with Secret Service)')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('cc6203b8648e45baa52040f7e909f1842401f6a2fa714816b80cddaf27e860e8')
+sha256sums=('ad4cefa424182b8f1602e35c54e3570b71e1b5f88070c5efe1664c06d0826ed2')
 
 prepare() {
   cd "DbRust-$pkgver"

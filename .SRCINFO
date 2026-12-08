@@ -1,6 +1,6 @@
 pkgbase = dbrust
 	pkgdesc = Lightweight database desktop client (PostgreSQL, SQL Server, ClickHouse, Redis, MongoDB)
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/edoaurahman/DbRust
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = dbrust
 	optdepends = wayland: Wayland session support
 	optdepends = libx11: X11 session support
 	optdepends = gnome-keyring: save passwords in the OS keyring (or KeePassXC/KWallet with Secret Service)
-	source = dbrust-0.1.0.tar.gz::https://github.com/edoaurahman/DbRust/archive/refs/tags/v0.1.0.tar.gz
-	sha256sums = cc6203b8648e45baa52040f7e909f1842401f6a2fa714816b80cddaf27e860e8
+	source = dbrust-0.1.1.tar.gz::https://github.com/edoaurahman/DbRust/archive/refs/tags/v0.1.1.tar.gz
+	sha256sums = ad4cefa424182b8f1602e35c54e3570b71e1b5f88070c5efe1664c06d0826ed2
 
 pkgname = dbrust
