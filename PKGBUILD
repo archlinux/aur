@@ -5,7 +5,7 @@ pkgver=2026.09.07
 pkgrel=2
 pkgdesc="A complete Vulkan 1.4 thick binding for the Ada 2012 programming language."
 
-arch=(i686 x86_64)
+arch=(x86_64)
 url=https://phasercat.com/vulkada
 license=(LGPL-3.0-or-later)
 
