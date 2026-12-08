@@ -1,6 +1,6 @@
 pkgbase = pitchfork-bin
 	pkgdesc = Daemons with DX
-	pkgver = 2.37.0
+	pkgver = 2.38.0
 	pkgrel = 1
 	url = https://github.com/jdx/pitchfork
 	arch = x86_64
@@ -10,13 +10,13 @@ pkgbase = pitchfork-bin
 	depends = gcc-libs
 	provides = pitchfork
 	conflicts = pitchfork
-	source = LICENSE-2.37.0::https://raw.githubusercontent.com/jdx/pitchfork/v2.37.0/LICENSE
-	source = README-2.37.0.md::https://raw.githubusercontent.com/jdx/pitchfork/v2.37.0/README.md
+	source = LICENSE-2.38.0::https://raw.githubusercontent.com/jdx/pitchfork/v2.38.0/LICENSE
+	source = README-2.38.0.md::https://raw.githubusercontent.com/jdx/pitchfork/v2.38.0/README.md
 	sha256sums = 5ba5d69f83674602525196efe44114e546cf3440d363603961076e52b9647a5a
 	sha256sums = 1efc32f14e38eb6b4968cb87de1e34e4d686b27db966584ff1d0725294e0f1d1
-	source_x86_64 = pitchfork-x86_64-2.37.0.tar.gz::https://github.com/jdx/pitchfork/releases/download/v2.37.0/pitchfork-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 23d37cd1d64ec790ff0f4eb76891016337964b09cede5640980af558ab33d455
-	source_aarch64 = pitchfork-aarch64-2.37.0.tar.gz::https://github.com/jdx/pitchfork/releases/download/v2.37.0/pitchfork-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 485ba152a23827e294b71823f82c569671106c88f922cf36a120cef62b8d3213
+	source_x86_64 = pitchfork-x86_64-2.38.0.tar.gz::https://github.com/jdx/pitchfork/releases/download/v2.38.0/pitchfork-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 96f88a8634b887f723d2d53f3abbb0cac56ac8690f886012b3ab2699d0aac8bc
+	source_aarch64 = pitchfork-aarch64-2.38.0.tar.gz::https://github.com/jdx/pitchfork/releases/download/v2.38.0/pitchfork-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 4bb8ae421642be3ac98a1899062b80a78b52422a75053c4ee8f9ab4842a35c7b
 
 pkgname = pitchfork-bin
