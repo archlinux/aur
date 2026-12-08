@@ -5,7 +5,7 @@
 
 pkgname=anker-launcher-bin
 _pkgname=anker-launcher
-pkgver=0.1.37
+pkgver=0.1.38
 pkgrel=1
 pkgdesc="Desktop client for AnkerGames (upstream AppImage)"
 arch=('x86_64')
@@ -20,7 +20,7 @@ conflicts=('anker-launcher')
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.AppImage::https://ankergames.net/api/v1/launcher-files/v${pkgver}/AnkerLauncher-${pkgver}-x86_64.AppImage")
 noextract=("${pkgname}-${pkgver}.AppImage")
-sha256sums=('ada12dbefb8db1ed4bb992642ca20061202cf94147ff52912e235645113515cc')
+sha256sums=('7db64affcf2d761b70b4653c10a0be5a2843951ae4782fab015b5528abf531c0')
 
 prepare() {
   chmod +x "$srcdir/${pkgname}-${pkgver}.AppImage"
