@@ -1,17 +1,17 @@
 # Maintainer: Paul Hentschel <aur at hpminc dot com>
 
 pkgname=cmoc
-pkgver=0.1.101
+pkgver=0.1.102
 pkgrel=1
 pkgdesc="6809-generating cross-compiler for a subset of the C language."
 arch=('x86_64')
 url="http://gvlsywt.cluster051.hosting.ovh.net/dev/cmoc.html"
-license=('GPL3')
+license=('GPL-3.0-or-later')
 depends=('perl' 'lwtools')
 makedepends=('discount')
 source=("http://gvlsywt.cluster051.hosting.ovh.net/dev/$pkgname-$pkgver.tar.gz")
 
-sha256sums=('cfd8cead5c57c4bada35a9f1e74fe914a0f41633dec7fcc6ca7dcc54adc43fd3')
+sha256sums=('557ad7eb467110969f6de1c2b609271f9f9be133eac1d5f20229a920919630a9')
 
 build() {
   cd "$pkgname-$pkgver"
