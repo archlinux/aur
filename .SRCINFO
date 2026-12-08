@@ -1,18 +1,18 @@
 pkgbase = chaterm-bin
 	pkgdesc = A terminal tool with AI Agent, makes you no need to learn complicated regular expressions, Perl and Python, switches and Linux commands, SQL syntax can easily manage thousands of devices!
-	pkgver = 0.14.0
+	pkgver = 0.14.1
 	pkgrel = 1
 	url = https://chaterm.ai/
 	arch = x86_64
 	license = GPL-3.0-only
 	depends = electron45
 	depends = python
-	provides = chaterm=0.14.0
+	provides = chaterm=0.14.1
 	conflicts = chaterm
-	source = chaterm-0.14.0-x86_64.deb::https://github.com/chaterm/Chaterm/releases/download/v0.14.0/chaterm-0.14.0-linux-amd64.deb
+	source = chaterm-0.14.1-x86_64.deb::https://github.com/chaterm/Chaterm/releases/download/v0.14.1/chaterm-0.14.1-linux-amd64.deb
 	source = chaterm.js
 	source = chaterm.sh
-	sha256sums = a73633c6beb67d60ed81f3e2017b4507fbfe30e469bec093ec425fb958527db1
+	sha256sums = a3baf4dafe1764a41ebcbee4829664964911b700e12a1443005fc1fd9b6158e7
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
