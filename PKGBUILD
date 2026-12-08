@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=HarmonizR
-_pkgver=1.10.0
+_pkgver=1.12.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -28,8 +28,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('1048e01aa57ef57376e4a631eaee127b')
-b2sums=('01b40b52dd54379bee33d05e208a037de01555810c3d6786b0a92c9b4e63acbe470a6f303babbaefe72399b448abc37be7bfea6099a0bfca576f2ee7e405a959')
+md5sums=('84b465aa90f70ee571bc388a0caa286b')
+b2sums=('ebc1e1620eb4559abd64e51ed1d7c9042bd462f6a86843cd10ec88efc1b65652f4e42630d198df0c773a9f7b405d561ff7f01888878242e47409284eb2259815')
 
 build() {
   mkdir build
