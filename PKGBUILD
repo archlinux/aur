@@ -1,7 +1,7 @@
 # Maintainer: Danny <12793148@qq.com>
 
 pkgname=mitcad-bin
-pkgver=0.79.0
+pkgver=0.83.0
 pkgrel=1
 pkgdesc='Free, open-source parametric 3D CAD with a design history (AppImage release)'
 arch=(x86_64)
@@ -25,7 +25,7 @@ install=$pkgname.install
 #   _mirror=https://ghfast.top/ makepkg -si
 _mirror=${_mirror:-}
 source_x86_64=("Mitcad-$pkgver-x86_64.AppImage::${_mirror}https://github.com/mitcad/Mitcad/releases/download/v$pkgver/Mitcad-$pkgver-x86_64.AppImage")
-sha256sums_x86_64=('904566f22f24964fbd2dc1f38d6d8d6ded93ebad462b139c4590d6464db689fc')
+sha256sums_x86_64=('73400a9bf0a2b6df22509106a951b29ac279adf3b1fa42c5f58ef2855d3bbbad')
 
 prepare() {
   cd "$srcdir"

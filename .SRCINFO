@@ -1,6 +1,6 @@
 pkgbase = mitcad-bin
 	pkgdesc = Free, open-source parametric 3D CAD with a design history (AppImage release)
-	pkgver = 0.79.0
+	pkgver = 0.83.0
 	pkgrel = 1
 	url = https://github.com/mitcad/Mitcad
 	install = mitcad-bin.install
@@ -27,7 +27,7 @@ pkgbase = mitcad-bin
 	conflicts = mitcad-git
 	options = !strip
 	options = !debug
-	source_x86_64 = Mitcad-0.79.0-x86_64.AppImage::https://github.com/mitcad/Mitcad/releases/download/v0.79.0/Mitcad-0.79.0-x86_64.AppImage
-	sha256sums_x86_64 = 904566f22f24964fbd2dc1f38d6d8d6ded93ebad462b139c4590d6464db689fc
+	source_x86_64 = Mitcad-0.83.0-x86_64.AppImage::https://github.com/mitcad/Mitcad/releases/download/v0.83.0/Mitcad-0.83.0-x86_64.AppImage
+	sha256sums_x86_64 = 73400a9bf0a2b6df22509106a951b29ac279adf3b1fa42c5f58ef2855d3bbbad
 
 pkgname = mitcad-bin
