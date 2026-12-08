@@ -1,19 +1,19 @@
 pkgbase = woocommerce-pos-bin
 	pkgdesc = Electron Desktop App for WooCommerce POS.
-	pkgver = 2.0.6
+	pkgver = 2.0.7
 	pkgrel = 1
 	url = https://github.com/wcpos/electron
 	arch = x86_64
 	license = MIT
 	depends = electron45
 	depends = nodejs
-	provides = woocommerce-pos=2.0.6
+	provides = woocommerce-pos=2.0.7
 	conflicts = woocommerce-pos
-	source = woocommerce-pos-2.0.6.deb::https://github.com/wcpos/electron/releases/download/v2.0.6/woocommerce-pos_2.0.6_amd64.deb
+	source = woocommerce-pos-2.0.7.deb::https://github.com/wcpos/electron/releases/download/v2.0.7/woocommerce-pos_2.0.7_amd64.deb
 	source = woocommerce-pos.js
 	source = woocommerce-pos.sh
-	sha256sums = 180f10334d94cc5a87678cc00b241589c849f96a8a003ac0b00107a8fba1a15d
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = d1e4e7e73d690e97039739dd1bf8f1eb046c2fd7e44305b15008ad842a503904
+	sha256sums = fa9092c15272ccbc972599b47400f54bd2fbd2388d4b5d979cd020c40c0bf4b0
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = woocommerce-pos-bin
