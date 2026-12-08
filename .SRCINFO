@@ -1,6 +1,6 @@
 pkgbase = opencode-rune-bin
 	pkgdesc = OpenCode (Rune) desktop client and embeddable Rune session crates
-	pkgver = 0.0.0_dev_541
+	pkgver = 0.0.0_dev_546
 	pkgrel = 1
 	url = https://github.com/anomalyco/opencode-rune
 	arch = aarch64
@@ -13,9 +13,9 @@ pkgbase = opencode-rune-bin
 	depends = opencode
 	provides = opencode-rune
 	conflicts = opencode-rune
-	source_aarch64 = https://github.com/anomalyco/opencode-rune/releases/download/v0.0.0-dev-541/OpenCode-Rune-0.0.0-dev-541-linux-arm64.AppImage
-	sha256sums_aarch64 = 8ec41dc94b1064c3877217630eba28177b3b270a8c5a50b3d386fc9a5152b89b
-	source_x86_64 = https://github.com/anomalyco/opencode-rune/releases/download/v0.0.0-dev-541/OpenCode-Rune-0.0.0-dev-541-linux-x64.AppImage
-	sha256sums_x86_64 = b966f28c802275946e6936b1e6aae10e377cfe9a2a3670c409d703684efe3113
+	source_aarch64 = https://github.com/anomalyco/opencode-rune/releases/download/v0.0.0-dev-546/OpenCode-Rune-0.0.0-dev-546-linux-arm64.AppImage
+	sha256sums_aarch64 = 6923c825555856a654326f45a75d93eefc03f5057d13e613084ef871a318bed8
+	source_x86_64 = https://github.com/anomalyco/opencode-rune/releases/download/v0.0.0-dev-546/OpenCode-Rune-0.0.0-dev-546-linux-x64.AppImage
+	sha256sums_x86_64 = ffafa03c9e01df28440e93f4593202f5300cc9020d981f3b080253c63828cd79
 
 pkgname = opencode-rune-bin
