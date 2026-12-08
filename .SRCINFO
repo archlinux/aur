@@ -1,6 +1,6 @@
 pkgbase = upgr-bin
 	pkgdesc = One frontend for every package manager: upgrade, search, install and remove from a CLI or a GUI
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://git.dhopcs.org/riley/upgr
 	arch = x86_64
@@ -22,9 +22,9 @@ pkgbase = upgr-bin
 	provides = upgr
 	conflicts = upgr
 	options = !debug
-	source_x86_64 = upgr-0.2.0-x86_64.tar.xz::https://git.dhopcs.org/riley/upgr/releases/download/v0.2.0/upgr-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = 0ab84781627157def9c61f91ce1ad683aeeb5ba0914168e0ef882cab1410562d
-	source_aarch64 = upgr-0.2.0-aarch64.tar.xz::https://git.dhopcs.org/riley/upgr/releases/download/v0.2.0/upgr-aarch64-unknown-linux-gnu.tar.xz
-	sha256sums_aarch64 = e1dac2fb476f56d43771776feaa4535bb8c409c95d330b4127f3ab36c0183a85
+	source_x86_64 = upgr-0.2.1-x86_64.tar.xz::https://git.dhopcs.org/riley/upgr/releases/download/v0.2.1/upgr-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = aec16144ecec89af5dd6fe5634b79a54eda6f185a5a572390561363e6040dcda
+	source_aarch64 = upgr-0.2.1-aarch64.tar.xz::https://git.dhopcs.org/riley/upgr/releases/download/v0.2.1/upgr-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = 1fafffe057e03ffed940113cdd72d302f1de2e5ad1d02f6d86acc1d55c1b8f91
 
 pkgname = upgr-bin
