@@ -1,7 +1,7 @@
 # Maintainer: Iyán Méndez Veiga <me (at) iyanmv (dot) com>
 _name=qiskit-addon-sqd
 pkgname=python-$_name
-pkgver=0.14.1
+pkgver=0.14.2
 pkgrel=1
 pkgdesc="Sample-based Quantum Diagonalization"
 arch=(any)
@@ -28,7 +28,7 @@ makedepends=(
 # )
 checkdepends=(python-pytest)
 source=($_name::git+https://github.com/Qiskit/$_name.git#tag=$pkgver)
-b2sums=('a2b038a0e406db1064d04a5486ba4a54eacdfed3bacbc4f791b68671c85a327ce3f3c11939cc494f3fdcf095503a591bb725ebf367d8c94255838238e9ebb113')
+b2sums=('de1186fbd88ff4d2347a90ab2a2403b94f9ca34b22150329cfee8bffe2ae49fd19878a58a798db023e3da1f47656ca301559f35d65f36f95326037338666ea96')
 
 build() {
     cd $_name
