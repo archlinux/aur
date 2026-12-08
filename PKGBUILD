@@ -1,7 +1,7 @@
 # Maintainer: illusory <becomeillusory@gmail.com>
 # 自用维护：仅信任官方 GitHub release 资产，sha256 锁定官方 SHA256SUMS.txt。
 pkgname=filmcraft-private-bin
-pkgver=0.21.0
+pkgver=0.21.1
 pkgrel=4
 pkgdesc='自用维护：开源 clean-room 版 Adobe Premiere Pro 替代（视频编辑），上游 storytold/filmcraft'
 arch=('x86_64')
@@ -24,7 +24,7 @@ optdepends=('alsa-lib: sound support'
             'xdg-desktop-portal: native desktop integration and file dialogs'
             'cups: printing support')
 source=("https://github.com/storytold/filmcraft/releases/download/v${pkgver}/filmcraft-${pkgver}-linux-x86_64.pkg.tar.zst")
-sha256sums=('18e1d4d77789c00917216dd1df6d2bde1dbd4c4fe84c39d8313524d0ef4d04f1')
+sha256sums=('dbc508beeb45f1736943e9b66012660efc98e9284fcb55089b8558ad397e6b10')
 
 package() {
   bsdtar -xf "$srcdir/filmcraft-$pkgver-linux-x86_64.pkg.tar.zst" \
