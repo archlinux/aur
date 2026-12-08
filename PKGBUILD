@@ -4,7 +4,7 @@
 # those beside the executable it was started as — a wrapper on PATH, the
 # desktop entry and the icon sizes. The binary imports only libc and libm.
 pkgname=sashfold-bin
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="A web browser engine written from scratch, down to its own TLS client and Wayland window"
 arch=('x86_64')
@@ -17,7 +17,7 @@ optdepends=('vulkan-icd-loader: video decoded on the GPU (Vulkan Video)'
 provides=('sashfold')
 conflicts=('sashfold')
 source=("sashfold-${pkgver}-linux-x64.tar.gz::https://github.com/codingncaffeine/Sashfold/releases/download/v${pkgver}/sashfold-${pkgver}-linux-x64.tar.gz")
-sha256sums=('791a985e51cc088820cb074781eca14b89536d067ab27040257a0309674354aa')
+sha256sums=('74931b5e27c0804e3abcbcab8ac4c7ecd82174a98c97edad646e3608c5899375')
 
 package() {
     local staged="${srcdir}/sashfold-${pkgver}-linux-x64"
@@ -25,6 +25,7 @@ package() {
     install -Dm644 "${staged}/themes/"*.json -t "${pkgdir}/opt/sashfold/themes"
     install -Dm644 "${staged}/blocklists/README.md" -t "${pkgdir}/opt/sashfold/blocklists"
     install -Dm644 "${staged}/assets/icon.png" -t "${pkgdir}/opt/sashfold/assets"
+    install -Dm644 "${staged}/dictionaries/"* -t "${pkgdir}/opt/sashfold/dictionaries"
     install -Dm755 /dev/stdin "${pkgdir}/usr/bin/sashfold" <<'EOF'
 #!/bin/sh
 exec /opt/sashfold/sashfold "$@"
