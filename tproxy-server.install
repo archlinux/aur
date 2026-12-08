@@ -1,0 +1,75 @@
+# pacman install script for tproxy-server.
+#
+# Why this script exists:
+# - pacman's sysusers hook (20-systemd-sysusers.hook) runs *after* package
+#   scripts, so the tproxy account may not exist yet when files need to be
+#   chowned; systemd-sysusers is therefore run explicitly first (idempotent —
+#   the hook's later run is then a no-op).
+# - pacman extracts everything as root:root and resets directory ownership on
+#   every transaction, so the upstream layout (root:tproxy) is re-applied on
+#   install and on upgrade. Backup files keep their content on upgrade, but
+#   their modes may drift, so those are re-enforced too.
+#
+# This script deliberately does NOT create the token key. The persistent
+# signing key is provisioned on first start by tproxy-token-key.service (a
+# root oneshot running /usr/lib/tproxy-server/ensure-token-key.sh), which
+# creates /etc/tproxy-server/token.key (32 bytes, tproxy:tproxy, mode 0400)
+# only if absent and never overwrites it. Keeping secret generation out of
+# the package script is intentional.
+
+_tproxy_ensure_layout() {
+    local dir=/etc/tproxy-server
+
+    [ -d "$dir" ] || return 0
+
+    # 1) Make sure the service account/group exists.
+    if ! getent group tproxy &>/dev/null; then
+        systemd-sysusers &>/dev/null ||
+            echo "warning: systemd-sysusers failed; tproxy account not created" >&2
+    fi
+    getent group tproxy &>/dev/null || return 0
+
+    # 2) Upstream ownership/modes (see deploy/install.sh).
+    chown root:tproxy "$dir"
+    chmod 0750 "$dir"
+    if [ -e "$dir/config.json" ]; then
+        chown root:tproxy "$dir/config.json"
+        chmod 0640 "$dir/config.json"
+    fi
+    if [ -e "$dir/profiles.json" ]; then
+        chown root:tproxy "$dir/profiles.json"
+        chmod 0400 "$dir/profiles.json"
+    fi
+}
+
+post_install() {
+    _tproxy_ensure_layout
+
+    cat <<'EOF'
+==> tproxy-server setup:
+==>   * Edit /etc/tproxy-server/config.json (public_hostname, listeners).
+==>   * Edit /etc/tproxy-server/profiles.json: replace the example MTProxy
+==>     secret and set the backend address (127.0.0.1:2398 by default).
+==>   * On first start, tproxy-token-key.service (a root oneshot) provisions a
+==>     persistent 32-byte signing key at /etc/tproxy-server/token.key
+==>     (tproxy:tproxy, mode 0400). It is created once and never overwritten;
+==>     back it up and keep it stable across restarts.
+==>   * The relay listens on 127.0.0.1:8080 (admin metrics on 127.0.0.1:8081).
+==>     Put an HTTPS frontend (e.g. Caddy) in front of it — see the upstream
+==>     README for the full deployment layout.
+==>   * Start with: systemctl enable --now tproxy-server.service
+==>     (this runs the token-key oneshot first, then the relay).
+EOF
+}
+
+post_upgrade() {
+    _tproxy_ensure_layout
+}
+
+post_remove() {
+    cat <<'EOF'
+==> tproxy-server: the tproxy account and /etc/tproxy-server (including
+==> token.key and your configuration) were left in place. Remove them by
+==> hand if you no longer need them.
+EOF
+}

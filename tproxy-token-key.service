@@ -1,0 +1,11 @@
+[Unit]
+Description=Provision the persistent token key for tproxy-server
+Before=tproxy-server.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/tproxy-server/ensure-token-key.sh
+
+[Install]
+WantedBy=multi-user.target

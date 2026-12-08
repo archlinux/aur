@@ -1,0 +1,17 @@
+pkgbase = tproxy-server
+	pkgdesc = Proof-of-concept WEB proxy server for Telegram
+	pkgver = 0.r33.gc8adb8b
+	pkgrel = 1
+	url = https://github.com/telegramdesktop/tproxy-server
+	install = tproxy-server.install
+	arch = x86_64
+	license = unknown
+	makedepends = git
+	makedepends = go
+	optdepends = caddy: HTTPS frontend reverse proxy; the upstream README deployment layout expects one
+	backup = etc/tproxy-server/config.json
+	backup = etc/tproxy-server/profiles.json
+	source = git+https://github.com/telegramdesktop/tproxy-server.git
+	sha256sums = SKIP
+
+pkgname = tproxy-server
