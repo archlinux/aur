@@ -1,6 +1,6 @@
 pkgbase = yoyo-evolve-bin
 	pkgdesc = A coding agent that evolves its own source, in public 200 lines of Rust on day one, every commit since agent-written and tests-gated
-	pkgver = 0.6.0
+	pkgver = 0.7.1
 	pkgrel = 1
 	url = https://github.com/yologdev/yoyo-evolve
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = yoyo-evolve-bin
 	provides = yoyo-evolve
 	conflicts = yoyo-evolve
 	options = !debug
-	source = yoyo-evolve-bin-0.6.0-LICENSE::https://raw.githubusercontent.com/yologdev/yoyo-evolve/v0.6.0/LICENSE
+	source = yoyo-evolve-bin-0.7.1-LICENSE::https://raw.githubusercontent.com/yologdev/yoyo-evolve/v0.7.1/LICENSE
 	sha256sums = 3c5eb0f910afe903dbba909331ae756aaa76517da3df8609786ef660c994afe1
-	source_x86_64 = yoyo-evolve-bin-0.6.0-x86_64.tar.gz::https://github.com/yologdev/yoyo-evolve/releases/download/v0.6.0/yoyo-v0.6.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 685e0cc7979c0de7192a35944437444c47c71f0087124e4564e946f8957bb652
+	source_x86_64 = yoyo-evolve-bin-0.7.1-x86_64.tar.gz::https://github.com/yologdev/yoyo-evolve/releases/download/v0.7.1/yoyo-v0.7.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 42b6d383700604a24933859b8fa57a94ec9465ce39813de8584995b9b3685c56
 
 pkgname = yoyo-evolve-bin
