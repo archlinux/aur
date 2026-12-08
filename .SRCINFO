@@ -1,6 +1,6 @@
 pkgbase = arduino-ide
 	pkgdesc = Open-source electronics prototyping platform
-	pkgver = 2.3.10
+	pkgver = 2.3.11
 	pkgrel = 1
 	url = https://github.com/arduino/arduino-ide
 	arch = x86_64

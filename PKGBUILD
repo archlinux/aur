@@ -6,7 +6,7 @@
 # Contributor: Joshua Glass <joshuag1000@outlook.com>
 
 pkgname=arduino-ide
-pkgver=2.3.10
+pkgver=2.3.11
 pkgrel=1
 pkgdesc="Open-source electronics prototyping platform"
 arch=(x86_64)
