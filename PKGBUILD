@@ -11,13 +11,16 @@ _json_export=${TAGEDITOR_JSON_EXPORT:-OFF}
 
 _reponame=tageditor
 pkgname=tageditor-cli
-pkgver=3.9.11
-pkgrel=2
+pkgver=3.9.12
+pkgrel=1
 pkgdesc='A tag editor with command-line interface supporting MP4/M4A/AAC (iTunes), ID3, Vorbis, Opus, FLAC and Matroska (GUI disabled)'
 arch=('x86_64')
 url="https://github.com/Martchus/${_reponame}"
 license=('GPL-2.0-or-later')
 depends=(
+    'glibc'
+    'libgcc'
+    'libstdc++'
     'c++utilities'
     'tagparser'
 )
@@ -32,7 +35,7 @@ conflicts=("${pkgname%-cli}")
 provides=("${pkgname%-cli}")
 [[ $_json_export == ON ]] && makedepends+=('reflective-rapidjson')
 source=("${_reponame}-${pkgver}.tar.gz::https://github.com/Martchus/${_reponame}/archive/v${pkgver}.tar.gz")
-sha256sums=('ccb04b41cae2455852839bdaef94456fadc4254619b97a8736f71a0b031dcffe')
+sha256sums=('e1db1260b53f60a53a53612ba0fcff4683bcdc7b4feedc7d366ef1b94a2efdaf')
 
 build() {
     local cmake_options=(
