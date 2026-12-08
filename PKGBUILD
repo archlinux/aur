@@ -15,7 +15,7 @@ _enable_libsyncthing=${MINGW_W64_SYNCTHING_TRAY_ENABLE_LIBSYNCTHING:-ON}
 _reponame=syncthingtray
 pkgname=mingw-w64-syncthingtray
 _name=${pkgname#mingw-w64-}
-pkgver=2.1.7
+pkgver=2.1.10
 [[ $BUILD_BEFORE_TAGGING ]] && _pkgver=branch=master || _pkgver=tag=v$pkgver
 pkgrel=1
 arch=('any')
@@ -28,7 +28,7 @@ depends=('mingw-w64-crt' 'mingw-w64-qt5-svg' 'mingw-w64-c++utilities' 'mingw-w64
 [[ $_webview_provider == webengine ]] && depends+=('mingw-w64-qt5-webengine')
 [[ $_js_provider == script ]] && depends+=('mingw-w64-qt5-script')
 [[ $_js_provider == qml ]] && depends+=('mingw-w64-qt5-declarative')
-makedepends=('mingw-w64-gcc' 'mingw-w64-cmake' 'mingw-w64-qt5-tools' 'ffmpeg' 'ninja' 'git')
+makedepends=('mingw-w64-gcc' 'mingw-w64-cmake' 'mingw-w64-qt5-tools' 'qtutilities-git' 'ffmpeg' 'ninja' 'git')
 [[ $_enable_libsyncthing == ON ]] && makedepends+=('go')
 url=https://github.com/Martchus/${_reponame}
 _github_url=git+https://github.com/Martchus
@@ -80,6 +80,7 @@ build() {
         -DSYNCTHINGTRAY_CONFIGURATION_TARGET_SUFFIX:STRING=static
         -DBUILTIN_TRANSLATIONS:BOOL=ON
         -DBUILTIN_ICON_THEMES:STRING=breeze;breeze-dark
+        -DBUILTIN_ICON_THEMES_ERROR_ON_MISSING_ICON:BOOL=ON
         -DIMAGE_FORMAT_SUPPORT:STRING=Gif;ICO;Jpeg
         -DSVG_SUPPORT:BOOL=ON
         -DSVG_ICON_SUPPORT:BOOL=ON
@@ -101,6 +102,7 @@ build() {
         -DCONFIGURATION_NAME:STRING="${_cfg}" \
         -DCONFIGURATION_DISPLAY_NAME="" \
         -DCONFIGURATION_PACKAGE_SUFFIX:STRING="-${_cfg}" \
+        -DICONTOOL_PATH:FILEPATH="/usr/lib/qtutilities-git/icontool" \
         -DJS_PROVIDER:STRING="${_js_provider}" \
         -DSYSTEMD_SUPPORT=OFF \
         -DNO_FILE_ITEM_ACTION_PLUGIN=ON \
