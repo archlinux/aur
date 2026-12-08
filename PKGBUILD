@@ -10,7 +10,7 @@ _repo_name=gnatcoll-db
 _source_dir=gnatcoll-db-27.0w-20260324-165F4-src
 
 url=https://github.com/AdaCore/gnatcoll-db
-arch=(i686 x86_64)
+arch=(x86_64)
 license=('GPL-3.0-or-later WITH GCC-exception-3.1')
 options=(!lto)
 
