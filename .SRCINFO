@@ -1,6 +1,6 @@
 pkgbase = antigravity-server-bin-beta
 	pkgdesc = Headless web console and API proxy for Antigravity, tracking the upstream beta channel
-	pkgver = 5.0.6_beta.4
+	pkgver = 5.0.6_beta.5
 	pkgrel = 1
 	url = https://github.com/lbjlaq/Antigravity-Manager
 	install = antigravity-server-bin-beta.install
@@ -24,9 +24,9 @@ pkgbase = antigravity-server-bin-beta
 	b2sums = c64b92c11bd46d06d0f2d4ec16e4046d459e462ad9b819990fabf905c6a1196cfe719b57d99a5740bee06fb391e7a10dd3b78454e3784baff8fb89b68b0edcfc
 	b2sums = cff5666b8695bfa43e89f772b18511a91571d6a07b1292329fa121ea2c86c7b4a73036d6a6e66f1ea7818863a414f9374b4b94d089113ea09724ca6bda45a4b0
 	b2sums = 8351a96b02edbbc25713357f5a4a1e544ccc251eb54d20840ede5c977301bcf85a56f698522af94b97ce704fc6be71bb0011c02551099acb630f09a9a5d66025
-	source_x86_64 = antigravity-server-linux-x86_64-5.0.6_beta.4-1.tar.gz::https://github.com/lbjlaq/Antigravity-Manager/releases/download/preview/antigravity-server-linux-x86_64.tar.gz
-	b2sums_x86_64 = 40566b03fec9037337298c790457b7abc7a8b96e65d92f7c8773e4ee576276f00df351ccc8410190597b4146055e7378e3ada36eaafdac2ea2b6850961383b28
-	source_aarch64 = antigravity-server-linux-aarch64-5.0.6_beta.4-1.tar.gz::https://github.com/lbjlaq/Antigravity-Manager/releases/download/preview/antigravity-server-linux-aarch64.tar.gz
-	b2sums_aarch64 = fb779ff002cfb889c11d8b50c8aaa3ed013df2bb8b911a780e472720d87b8c1a789012962ca6bcbd2ff3769df50ac65e0ffb81f5380776fbc8045a32ebd05d27
+	source_x86_64 = antigravity-server-linux-x86_64-5.0.6_beta.5-1.tar.gz::https://github.com/lbjlaq/Antigravity-Manager/releases/download/preview/antigravity-server-linux-x86_64.tar.gz
+	b2sums_x86_64 = 16068f8febb18f19fe0dba7e6f71a3c257bb8cccb44e376f26180743188c8e900820b4930b78cea4def9a826d3a592b58f86605dbc790b33a3964eb1193f3f0c
+	source_aarch64 = antigravity-server-linux-aarch64-5.0.6_beta.5-1.tar.gz::https://github.com/lbjlaq/Antigravity-Manager/releases/download/preview/antigravity-server-linux-aarch64.tar.gz
+	b2sums_aarch64 = d1ed04d21b1a8592157a2434545b63576ca25031af2e3d100f9d87a1d2344f2b19bf6b8c6435b93414bb8edb98dd83f6a6f41c4a6768684da2cb0be0f4088e7b
 
 pkgname = antigravity-server-bin-beta
