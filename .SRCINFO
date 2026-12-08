@@ -1,6 +1,6 @@
 pkgbase = rowq
 	pkgdesc = Query rows in tables, documents and databases from the terminal
-	pkgver = 1.0.4
+	pkgver = 1.0.5
 	pkgrel = 1
 	url = https://github.com/denisotree/rowq
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = rowq
 	license = Apache-2.0
 	makedepends = rust
 	makedepends = cargo
-	source = rowq-1.0.4.tar.gz::https://github.com/denisotree/rowq/archive/refs/tags/v1.0.4.tar.gz
-	sha256sums = 3fe35b27795686ca44db237e9d4d6b968eab2e55f3fb23317e84b83026097110
+	source = rowq-1.0.5.tar.gz::https://github.com/denisotree/rowq/archive/refs/tags/v1.0.5.tar.gz
+	sha256sums = c4eeda27bd286d664e2f9db1e60f402cbca5b7d19f95c907800e0f8ad9939685
 
 pkgname = rowq
