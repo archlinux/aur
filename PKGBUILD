@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=openPrimeR
-_pkgver=1.36.0
+_pkgver=1.36.1
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -46,8 +46,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('546416b607a1afe5779b2a813e56220b')
-b2sums=('55f6e4709941c98095c0938ffec402ea636d6f32234f30f38d06b9691d02d655539e5b37c772515fa5bc286efdee35b292c478ae673518a783cff2ab1b9f8f78')
+md5sums=('84adbf11bdf9df836bf34f3cd95bd138')
+b2sums=('61d927c9711bdbf120abfd02d341da4b849b33bd66a69e581d59dac9f264ef0897670de729750f9bda9091bb8bc2e4c86c064365714ba2f383b8e8c259df393c')
 
 build() {
   mkdir build
