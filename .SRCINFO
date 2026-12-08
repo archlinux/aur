@@ -1,6 +1,6 @@
 pkgbase = soroi-notes-bin
 	pkgdesc = Notes: pages, links, tasks and images saved on this computer, with optional Soroi sync (prebuilt binary)
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = soroi-notes-bin
 	provides = soroi-notes
 	conflicts = soroi-notes
 	options = !debug
-	source_x86_64 = soroi-notes-0.3.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/soroi-notes-v0.3.0/soroi-notes-v0.3.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 80c58d15bb561744b4410284120fed63fe484099d80ff5bf65f1b884f33ed18d
+	source_x86_64 = soroi-notes-0.4.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/soroi-notes-v0.4.0/soroi-notes-v0.4.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = d0c5d7840ce8ba5c1a0e6f1db4fb614f7e3122b8efde5e1cfa7ee59ece231b5d
 
 pkgname = soroi-notes-bin
