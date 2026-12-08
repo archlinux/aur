@@ -1,7 +1,7 @@
 # Maintainer: Iyán Méndez Veiga <me (at) iyanmv (dot) com>
 _name=galois
 pkgname=python-$_name
-pkgver=0.4.11
+pkgver=0.4.13
 pkgrel=1
 pkgdesc="A performant NumPy extension for Galois fields and their applications"
 arch=(any)
@@ -24,7 +24,7 @@ checkdepends=(
     python-pytest-benchmark
 )
 source=($_name::git+https://github.com/mhostetter/$_name#tag=v$pkgver)
-b2sums=('d0d1049ede3da2881fa42bb52be94978e2d07d11c4b7fca8dd06bb5978486a176f427e58aea6ca7ae0251eba23ef4b4cf7739292ac7ce00fadb6d94fd76ac32d')
+b2sums=('0a40329b5cda273b0eca6c5e6c17202eb3b3fd58e8eeb4e8c8da0ffab9d69d1f6a0bb26be63d6eeb51bd8bf73ab06eab9342bc64ee49c43606d16f73c180a669')
 
 build() {
     cd $_name
@@ -33,10 +33,9 @@ build() {
 
 check() {
     cd $_name
-    local python_version=$(python -c 'import sys; print(".".join(map(str, sys.version_info[:2])))')
-    python -m installer --destdir=../test_dir dist/*.whl
-    rm -rf src
-    PYTHONPATH="$PWD/../test_dir/usr/lib/python$python_version/site-packages" pytest
+    python -m venv --system-site-packages test-env
+    test-env/bin/python -m installer dist/*.whl
+    test-env/bin/python -P -m pytest -o addopts=""
 }
 
 package() {
