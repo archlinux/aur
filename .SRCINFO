@@ -1,12 +1,12 @@
 pkgbase = hermes-agent-desktop-bin
 	pkgdesc = Hermes Agent desktop app from Nous Research — chat, voice, file browser, and settings UI for the local agent runtime (prebuilt binary)
-	pkgver = 0.23.6
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/NousResearch/hermes-agent
 	arch = x86_64
 	license = MIT
 	depends = electron44
-	depends = hermes-agent>=0.23.6
+	depends = hermes-agent>=1.0.0
 	depends = hicolor-icon-theme
 	depends = libnotify
 	depends = libsecret
@@ -16,10 +16,10 @@ pkgbase = hermes-agent-desktop-bin
 	optdepends = libayatana-appindicator: tray indicator support
 	provides = hermes-agent-desktop
 	conflicts = hermes-agent-desktop
-	noextract = hermes-agent-desktop-bin-0.23.6-1-prebuilt.tar.zst
+	noextract = hermes-agent-desktop-bin-1.0.0-1-prebuilt.tar.zst
 	options = !debug
 	options = !strip
-	source = hermes-agent-desktop-bin-0.23.6-1-prebuilt.tar.zst::https://github.com/jabla/hermes-agent-desktop-bin/releases/download/v0.23.6-1/hermes-agent-desktop-bin-0.23.6-1-x86_64.pkg.tar.zst
-	sha256sums = 7ffe1b025646565eda14dfad16f1810bddccf0c283d2047f455a8067109968ec
+	source = hermes-agent-desktop-bin-1.0.0-1-prebuilt.tar.zst::https://github.com/jabla/hermes-agent-desktop-bin/releases/download/v1.0.0-1/hermes-agent-desktop-bin-1.0.0-1-x86_64.pkg.tar.zst
+	sha256sums = 98bd05f37a2be590d50e94d6b6f5a4eea4c512f73d101b6ca0a705c003a8731f
 
 pkgname = hermes-agent-desktop-bin
