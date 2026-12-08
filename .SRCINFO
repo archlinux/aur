@@ -1,7 +1,7 @@
 pkgbase = vulkan-nouveau-aliveos
 	pkgdesc = Open-source Vulkan driver for NVIDIA GPUs (AliveOS NVK / Fermi research fork)
 	pkgver = 26.3.1
-	pkgrel = 9
+	pkgrel = 10
 	epoch = 1
 	url = https://github.com/Twilight0/vulkan-nouveau-aliveos
 	arch = x86_64
@@ -43,7 +43,7 @@ pkgbase = vulkan-nouveau-aliveos
 	depends = zlib
 	depends = zstd
 	optdepends = vulkan-mesa-layers: additional vulkan layers
-	provides = vulkan-nouveau=1:26.3.1-9
+	provides = vulkan-nouveau=1:26.3.1-10
 	provides = vulkan-driver
 	conflicts = vulkan-nouveau
 	options = !lto
