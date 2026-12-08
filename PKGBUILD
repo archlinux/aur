@@ -1,7 +1,7 @@
 # Maintainer: konung_yaropolk <yaro.andrianov@gmail.com>
 # SPDX-License-Identifier: 0BSD
 pkgname=fasttiff
-pkgver=1.28.6
+pkgver=1.28.7
 pkgrel=1
 pkgdesc="Multi-frame TIFF viewer with ImageJ-compatible GPU rendering"
 arch=('x86_64')
@@ -12,8 +12,8 @@ depends=('gcc-libs' 'glibc' 'vulkan-icd-loader' 'vulkan-driver' 'libxkbcommon'
          'desktop-file-utils' 'hicolor-icon-theme' 'dbus' 'xdg-desktop-portal' 'xdg-desktop-portal-impl')
 makedepends=('rust')
 options=('!debug' 'strip')
-source=("$url/releases/download/v1.28.6/FastTIFF-$pkgver.tar.gz")
-sha256sums=('bd158e8c5ea7e74c8b47a19e1e4e88b93998c3a2236c874cb3b4d82073ad0ade')
+source=("$url/releases/download/v1.28.7/FastTIFF-$pkgver.tar.gz")
+sha256sums=('ebb58ab37bbc553b27d56f4deffa82a5c69e85662cc0608c99307a757840c3df')
 
 prepare() {
     cd "FastTIFF-$pkgver"
