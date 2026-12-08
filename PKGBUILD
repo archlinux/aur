@@ -3,7 +3,7 @@
 
 _pkgname="xdg-desktop-portal-hyprland"
 pkgname="$_pkgname-git"
-pkgver=1.3.12.r5.g0b39218
+pkgver=1.5.0.r50.g4a29b0e
 pkgrel=1
 pkgdesc="xdg-desktop-portal backend for Hyprland"
 arch=('x86_64' 'aarch64')
@@ -12,13 +12,12 @@ license=('BSD-3-Clause')
 
 depends=(
   hyprlang-git
+  hyprtoolkit-git
   hyprutils-git
   libdrm
   libinih
   libpipewire
   mesa
-  qt6-base
-  qt6-wayland
   sdbus-cpp
   wayland
   xdg-desktop-portal

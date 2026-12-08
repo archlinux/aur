@@ -1,6 +1,6 @@
 pkgbase = xdg-desktop-portal-hyprland-git
 	pkgdesc = xdg-desktop-portal backend for Hyprland
-	pkgver = 1.3.12.r5.g0b39218
+	pkgver = 1.5.0.r50.g4a29b0e
 	pkgrel = 1
 	url = https://github.com/hyprwm/xdg-desktop-portal-hyprland
 	arch = x86_64
@@ -13,20 +13,19 @@ pkgbase = xdg-desktop-portal-hyprland-git
 	makedepends = ninja
 	makedepends = wayland-protocols
 	depends = hyprlang-git
+	depends = hyprtoolkit-git
 	depends = hyprutils-git
 	depends = libdrm
 	depends = libinih
 	depends = libpipewire
 	depends = mesa
-	depends = qt6-base
-	depends = qt6-wayland
 	depends = sdbus-cpp
 	depends = wayland
 	depends = xdg-desktop-portal
 	optdepends = grim: required for the screenshot portal to function
 	optdepends = slurp: support for interactive mode for the screenshot portal; one of the built-in chooser options for the screencast portal
 	optdepends = hyprland: the Hyprland compositor
-	provides = xdg-desktop-portal-hyprland=1.3.12
+	provides = xdg-desktop-portal-hyprland=1.5.0
 	provides = xdg-desktop-portal-impl
 	conflicts = xdg-desktop-portal-hyprland
 	source = xdg-desktop-portal-hyprland::git+https://github.com/hyprwm/xdg-desktop-portal-hyprland.git
