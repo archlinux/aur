@@ -9,7 +9,7 @@ provides=('powerlevel11k')
 url="https://github.com/Qaaxaap/powerlevel11k"
 license=("GPL-3.0-or-later")
 depends=('libssh2' 'libgit2')
-makedepends=('git' 'rust' 'cmake' 'gettext' 'pkg-config')
+makedepends=('git' 'cargo' 'cmake' 'gettext' 'pkg-config')
 source=("powerlevel11k::git+https://github.com/Qaaxaap/powerlevel11k.git")
 sha256sums=('SKIP')
 options=(!lto)
@@ -20,6 +20,9 @@ pkgver() {
 }
 
 build () {
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+
     cd "$srcdir/powerlevel11k"
     cargo build --release --locked
 }
