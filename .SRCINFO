@@ -5,7 +5,6 @@ pkgbase = adacurses
 	epoch = 1
 	url = https://invisible-island.net/ncurses/ncurses-Ada95.html
 	arch = x86_64
-	arch = aarch64
 	license = MIT
 	makedepends = gcc-ada
 	makedepends = gprbuild

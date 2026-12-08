@@ -6,7 +6,7 @@ pkgrel=2
 epoch=1
 pkgdesc='An Ada binding to the ncurses C library.'
 
-arch=(x86_64 aarch64)
+arch=(x86_64)
 url='https://invisible-island.net/ncurses/ncurses-Ada95.html'
 license=(MIT)
 options=(!lto)
