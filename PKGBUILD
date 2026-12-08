@@ -4,7 +4,7 @@
 
 _name=a2a-sdk
 pkgname=python-$_name
-pkgver=1.4.0
+pkgver=1.4.1
 pkgrel=1
 pkgdesc='A2A Python SDK.'
 arch=('any')
@@ -97,7 +97,7 @@ optdepends=('python-sse-starlette: http-server'
             'python-pyjwt: all'
             'python-alembic: all')
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('82f295e40a45e4aa5107033851c6913489e7bca323ac72bf56e094b49722816e')
+sha256sums=('b77f88013a6dc67937ddef978745c94f73afb182c9ac70b3e20c1a3722102a59')
 
 build() {
   cd "a2a-python-$pkgver"
