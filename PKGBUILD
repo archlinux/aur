@@ -1,7 +1,7 @@
 # Maintainer: WinnerWind <contact@winnerwind.in>
 
 pkgname=termcourse
-pkgver=0.4.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc='Terminal UI client for browsing and posting to Discourse forums'
 arch=('x86_64' 'aarch64')
