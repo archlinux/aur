@@ -8,7 +8,7 @@
 pkgname=alpaca-ai
 pkgdesc='Chat with local AI models or connect to third party AI providers'
 pkgver=9.2.5
-pkgrel=1
+pkgrel=2
 url='https://github.com/Jeffser/Alpaca'
 arch=(any)
 license=('GPL-3.0-or-later')
@@ -40,6 +40,7 @@ depends=(
   'python-odfpy'
   'python-ollama'
   'python-opencv'
+  'python-pandas'
   'python-pillow'
   'python-pyicu'
   'python-pydbus'

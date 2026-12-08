@@ -1,7 +1,7 @@
 pkgbase = alpaca-ai
 	pkgdesc = Chat with local AI models or connect to third party AI providers
 	pkgver = 9.2.5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Jeffser/Alpaca
 	arch = any
 	license = GPL-3.0-or-later
@@ -30,6 +30,7 @@ pkgbase = alpaca-ai
 	depends = python-odfpy
 	depends = python-ollama
 	depends = python-opencv
+	depends = python-pandas
 	depends = python-pillow
 	depends = python-pyicu
 	depends = python-pydbus
