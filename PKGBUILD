@@ -1,8 +1,8 @@
-# Maintainer: edward-p <edward At edward-p Dot xyz>
 # Maintainer: taotieren <admin@taotieren.com>
+# Contributor: edward-p <edward At edward-p Dot xyz>
 
 pkgname=proxmark3-iceman-git
-pkgver=4.21611.r767.g7ff85b0
+pkgver=4.23346.r1385.g35705e0
 pkgrel=1
 pkgdesc='RRG / Iceman repo - Proxmark3 RDV4.0 and other Proxmark3 platforms.'
 arch=('x86_64')
@@ -88,6 +88,8 @@ build() {
 
   mkdir "$DESTDIR"
 
+  _jobs=${NPROC:-$(nproc)}
+
   STANDALONE_MODES=(
     'LF_SKELETON'
     'LF_EM4100EMUL'
@@ -102,9 +104,13 @@ build() {
     'LF_SAMYRUN'
     'HF_14ASNIFF'
     'HF_14BSNIFF'
+    'HF_15SIM'
     'HF_15SNIFF'
     'HF_AVEFUL'
     'HF_CRAFTBYTE'
+    'HF_DOEGOX_AUTH0'
+    'HF_DOEGOX_COMMIT'
+    'HF_EMVPNG'
     'HF_LEGIC'
     'HF_MATTYRUN'
     'HF_MSDSAL'
@@ -125,27 +131,48 @@ build() {
     'HF_COLIN'
     'HF_ICECLASS'
     'HF_LEGICSIM'
+    'HF_LEGIC_RDV4'
     'HF_MFCSIM'
     'HF_REBLAY'
+    'HF_ST25_TEAROFF'
+  )
+  BT_STANDALONE_MODES=(
+    'HF_CARDHOPPER'
+    'HF_REBLAY'
+  )
+  HF_COLIN_SKIP=(
+    'SKIP_LF=1'
+    'SKIP_HITAG=1'
+    'SKIP_EM4x50=1'
+    'SKIP_EM4x70=1'
+    'SKIP_ZX8211=1'
+    'SKIP_ISO15693=1'
+    'SKIP_LEGICRF=1'
+    'SKIP_ISO14443b=1'
+    'SKIP_DESFIRE_SIM=1'
+    'SKIP_ICLASS=1'
+    'SKIP_SEOS=1'
+    'SKIP_FELICA=1'
+    'SKIP_NFCBARCODE=1'
+    'SKIP_HFSNIFF=1'
+    'SKIP_HFPLOT=1'
   )
 
   # Build recovery (without PLATFORM_EXTRAS and STANDALONE)
-  make \
+  make -j"${_jobs}" \
     PLATFORM="PM3RDV4" STANDALONE= FWTAG="rdv4-nostandalone" recovery/install
-  make \
+  make -j"${_jobs}" \
     PLATFORM="PM3OTHER" STANDALONE= FWTAG="other-nostandalone" recovery/install
 
-  # These firmware is not needed.
-  # rm build/usr/share/proxmark3/firmware/{fullimage-rdv4-nostandalone.elf,fullimage-other-nostandalone.elf}
-
-  # Build various firmwares
+  # Build common standalone firmwares. BTADDON is only needed by a few modes
+  # and otherwise pushes DANKARMULTI over the RDV4 osimage size limit.
   for standalone in ${STANDALONE_MODES[@]}; do
 
-    make \
-      PLATFORM="PM3RDV4" PLATFORM_EXTRAS="BTADDON" STANDALONE="${standalone}" \
+    make -j"${_jobs}" \
+      PLATFORM="PM3RDV4" STANDALONE="${standalone}" \
       FWTAG="rdv4-"$(echo ${standalone} | tr '[:upper:]' '[:lower:]') armsrc/install
 
-    make \
+    make -j"${_jobs}" \
       PLATFORM="PM3OTHER" STANDALONE="${standalone}" \
       FWTAG="other-"$(echo ${standalone} | tr '[:upper:]' '[:lower:]') armsrc/install
 
@@ -153,15 +180,26 @@ build() {
 
   for standalone in ${RDV4_STANDALONE_MODES[@]}; do
 
-    make \
-      PLATFORM="PM3RDV4" PLATFORM_EXTRAS="BTADDON" STANDALONE="${standalone}" \
+    platform_extras=()
+    if [[ " ${BT_STANDALONE_MODES[*]} " == *" ${standalone} "* ]]; then
+      platform_extras=('PLATFORM_EXTRAS=BTADDON')
+    fi
+
+    skip_args=()
+    if [[ "${standalone}" == "HF_COLIN" ]]; then
+      skip_args=("${HF_COLIN_SKIP[@]}")
+    fi
+
+    make -j"${_jobs}" \
+      PLATFORM="PM3RDV4" "${platform_extras[@]}" "${skip_args[@]}" \
+      STANDALONE="${standalone}" \
       FWTAG="rdv4-"$(echo ${standalone} | tr '[:upper:]' '[:lower:]') armsrc/install
 
   done
 
   # Build & install other targets
   #   make {client,bootrom,recovery,mfc_card_only,mfc_card_reader,mfd_aes_brute,fpga_compress,cryptorf,common}/install
-  make install
+  make -j"${_jobs}" install
 }
 
 # check() {
