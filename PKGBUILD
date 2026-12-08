@@ -1,7 +1,7 @@
 # Maintainer: MLM-stuff <gfxoxinzh@mozmail.com>
 pkgname=miniter-bin
 _pkgname=miniter
-pkgver=0.10.4
+pkgver=0.10.5
 pkgrel=1
 pkgdesc="Basic video editor (for simple tasks)"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ conflicts=('miniter')
 options=('!strip')
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.AppImage::https://github.com/mlm-games/miniter/releases/download/${pkgver}/miniter-${pkgver}-x86_64.AppImage")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64.AppImage::https://github.com/mlm-games/miniter/releases/download/${pkgver}/miniter-${pkgver}-aarch64.AppImage")
-sha256sums_x86_64=('b336232965de57faa5e0ccf629de94e294832e62397bca762f1e054a7c36cbf3')
-sha256sums_aarch64=('7a26d1025e70f0a1b4f86d5395d4a5cd81aa5b59d1117a9a5a13de0bee628969')
+sha256sums_x86_64=('5a64a084f8c3271c700ba3bffb0f9c1f0a142565a24cf49454ad9b6a4e28acfe')
+sha256sums_aarch64=('3a1e296d826370e4c1b8ebda04792085e4322b7ed5980a29449ca0cf738f7d0d')
 prepare() {
   chmod +x "${_pkgname}-${pkgver}-${CARCH}.AppImage"
   "./${_pkgname}-${pkgver}-${CARCH}.AppImage" --appimage-extract
