@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=RegEnrich
-_pkgver=1.22.2
+_pkgver=1.24.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -38,8 +38,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('e64d852114fcbcef58679b5497695c14')
-b2sums=('1b36c9d989e63e58c5501eebe49f8e5b534cdb59c9aee327e80a1fc5fa276aabe238bbb1fb2bdd23610826bd85a561f0760344f0226f4d4bee9c7a132b5c59e7')
+md5sums=('4154f0d79a0d9666c40fd9e464803ff2')
+b2sums=('1c770ef3dca9721956dab2f64245ae820f750e893b19b409ec18771e3b0efd5a7144fcfb73f65b45b635908c7fdabb666ca129188ac93fcc43421762df2c78d3')
 
 build() {
   mkdir build
