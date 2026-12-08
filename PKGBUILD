@@ -1,5 +1,5 @@
 pkgname=strength-coach-for-garmin
-pkgver=5.8.2
+pkgver=5.8.3
 pkgrel=1
 pkgdesc='Sync your devices and track your strength training'
 arch=('x86_64')
@@ -14,7 +14,7 @@ sha256sums=(
 )
 
 depends=('libnotify' 'sudo' 'webkit2gtk-4.1' 'xdg-utils' 'zlib-ng-compat')
-makedepends=('clang' 'lld' 'mold' 'npm' 'pnpm' 'python-toml' 'python-yaml' 'rust>=1:1.100' 'sccache')
+makedepends=('mold' 'npm' 'pnpm' 'python-toml' 'python-yaml' 'rust>=1:1.100' 'sccache')
 
 conflicts=('garmin-tracker-rs' 'strength-tracker-rs')
 replaces=('garmin-tracker-rs' 'strength-tracker-rs')
@@ -28,23 +28,15 @@ build() {
   export CARGO_BUILD_JOBS=$(nproc)
 
   if [ -z "$GITHUB_ACTIONS" ] && [ -z "$CI" ]; then
-    export RUSTFLAGS="-C target-cpu=native"
+    export RUSTFLAGS="-C target-cpu=native -C link-arg=-fuse-ld=mold"
   else
-    export RUSTFLAGS=""
+    export RUSTFLAGS="-C link-arg=-fuse-ld=mold"
   fi
 
   # Profile of the tests, committed by `make publish` when it has cargo-pgo, if this rustc reads it
   export RUSTFLAGS="$RUSTFLAGS $(resources/packaging/pgo_flags.sh)"
 
-  # Cross-language LTO when clang and lld match rustc's LLVM. It links with lld, so without
-  # `make build`, whose `mold --run` would take over the linker
-  source resources/packaging/cross_lto.sh
-  if [ "$XLTO" = 1 ]; then
-    pnpm tauri build
-  else
-    export RUSTFLAGS="$RUSTFLAGS -C link-arg=-fuse-ld=mold"
-    make build
-  fi
+  make build
 }
 
 package() {
