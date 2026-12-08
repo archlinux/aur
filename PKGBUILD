@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=BiocSet
-_pkgver=1.25.0
+_pkgver=1.28.1
 pkgname=r-${_pkgname,,}
-pkgver=1.25.0
+pkgver=1.28.1
 pkgrel=1
 pkgdesc='Representing Different Biological Sets'
 arch=('any')
@@ -36,7 +36,7 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('761cf583458ae9173ac1cdbc51ea76dfe0c3eb8a243bda7303943e82936dfcb5')
+sha256sums=('cea6266ac050315bb458baeea924e79b5e9bc94b4bfdb48c7ba6e90be68dd377')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
