@@ -1,0 +1,21 @@
+pkgbase = hullyeah-bin
+	pkgdesc = Pure-Rust headless 3D mesh conditioner, CLI and MCP server for AI agents
+	pkgver = 0.4.0
+	pkgrel = 1
+	url = https://github.com/wrong-nebula/hullyeah
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	license = Apache-2.0
+	depends = glibc
+	depends = libgcc
+	provides = hullyeah
+	conflicts = hullyeah
+	options = !strip
+	options = !debug
+	source_x86_64 = hullyeah-0.4.0-linux-x86_64.tar.gz::https://github.com/wrong-nebula/hullyeah/releases/download/v0.4.0/hullyeah-v0.4.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 772c232a56312ce4855d66f5ea34df7d39a2e8681815933a3aedc187dc7eaf94
+	source_aarch64 = hullyeah-0.4.0-linux-aarch64.tar.gz::https://github.com/wrong-nebula/hullyeah/releases/download/v0.4.0/hullyeah-v0.4.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = f5277108eab7f5d8ec803932b64d19d17424fe23bad22a03fa9e80af980ff6e1
+
+pkgname = hullyeah-bin
