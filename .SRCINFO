@@ -1,6 +1,6 @@
 pkgbase = roast
 	pkgdesc = Adversarial cross-model code review
-	pkgver = 1.5.7
+	pkgver = 1.5.8
 	pkgrel = 1
 	url = https://github.com/bluesky-social/roast
 	arch = aarch64
@@ -13,7 +13,7 @@ pkgbase = roast
 	provides = roast
 	conflicts = roast-git
 	conflicts = roast-bin
-	source = https://github.com/bluesky-social/roast/archive/refs/tags/v1.5.7.zip
-	sha256sums = 95ae8186aa5614c2720dddec8965b051962c73417a710c49732fa764d5afac64
+	source = https://github.com/bluesky-social/roast/archive/refs/tags/v1.5.8.zip
+	sha256sums = c7ef659d371a97cae487d7a045f57e77c5c351816a473509f00a3ad26df2bbab
 
 pkgname = roast
