@@ -1,6 +1,6 @@
 pkgbase = ghost-downloader-git
 	pkgdesc = A multi-threading async downloader with QThread based on PyQt/PySide.多线程下载器 协程下载器.
-	pkgver = 4.6.2.r1.g09f98d7
+	pkgver = 4.6.6.r1.g4b82b23
 	pkgrel = 1
 	url = https://gd.xychr.com/
 	arch = any
@@ -24,11 +24,12 @@ pkgbase = ghost-downloader-git
 	depends = python-loguru
 	depends = ffmpeg
 	depends = libtorrent-rasterbar
+	depends = xdg-utils
 	provides = ghost-downloader
 	conflicts = ghost-downloader
 	source = ghost-downloader.git::git+https://github.com/XiaoYouChR/Ghost-Downloader-3
 	source = ghost-downloader.sh
 	sha256sums = SKIP
-	sha256sums = 1ea8181f36e7a4b37f6fbe8c2c9bda7bd92fcc4e7934cedca97eed1826751b67
+	sha256sums = 89e86dcc0bd521ba0c792c7e6ad30c3541805d7972c0498e3c0beda42fac28dc
 
 pkgname = ghost-downloader-git

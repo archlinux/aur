@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=ghost-downloader-git
 _pkgname=Ghost-Downloader
-pkgver=4.6.2.r1.g09f98d7
+pkgver=4.6.6.r1.g4b82b23
 pkgrel=1
 pkgdesc="A multi-threading async downloader with QThread based on PyQt/PySide.多线程下载器 协程下载器."
 arch=('any')
@@ -25,6 +25,7 @@ depends=(
 	'python-loguru'
 	'ffmpeg'
 	'libtorrent-rasterbar'
+	'xdg-utils'
 )
 makedepends=(
 	'git'
@@ -38,7 +39,7 @@ source=(
 	"${pkgname%-git}.sh"
 )
 sha256sums=('SKIP'
-			'1ea8181f36e7a4b37f6fbe8c2c9bda7bd92fcc4e7934cedca97eed1826751b67')
+            '89e86dcc0bd521ba0c792c7e6ad30c3541805d7972c0498e3c0beda42fac28dc')
 _get_project_dir() {
 	local d
 	while IFS= read -r d; do
@@ -47,8 +48,10 @@ _get_project_dir() {
 }
 pkgver() {
 	cd "$(_get_project_dir)" || return 1
-	local _t=$(git tag --list --sort=-v:refname | grep -m1 -E '^v?[0-9]+(\.[0-9]+)+$' || :)
-	local _n=$(git rev-list --count "${_t:+$_t..}HEAD") _s=$(git rev-parse --short=7 HEAD)
+	local _t _n _s
+	_t=$(git tag --list --sort=-v:refname | grep -m1 -E '^v?[0-9]+(\.[0-9]+)+$' || :)
+	_n=$(git rev-list --count "${_t:+$_t..}HEAD")
+	_s=$(git rev-parse --short=7 HEAD)
 	[[ -n $_t ]] && printf '%s.r%s.g%s\n' "${_t#v}" "$_n" "$_s" || printf 'r%s.%s\n' "$_n" "$_s"
 }
 _set_python_uv_build_env() {
@@ -65,16 +68,22 @@ _set_python_uv_build_env() {
 	mkdir -p "${HOME}" "${UV_CACHE_DIR}"
 }
 _generate_icons() {
-	local _sizes=(16 24 32 48 64 96 128 256 512 1024) _src="$(_get_project_dir)/app/assets/logo.png" _s
-	for _s in "${_sizes[@]}"; do
-		install -d "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps"
-		magick "${_src}" -background none -filter Lanczos -resize "${_s}x${_s}" \
-			-strip -define png:compression-level=9 \
-			"${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/${pkgname%-git}.png"
+	local _src _dir _max _size
+	_src="$(_get_project_dir)/app/assets/logo.png"
+	_dir="${pkgdir}/usr/share/icons/hicolor"
+	_max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
+	for _size in 16 24 32 48 64 96 128 256 512 1024; do
+		(( _size <= _max )) || continue
+		install -d "${_dir}/${_size}x${_size}/apps"
+		magick "$_src" -background none -filter Lanczos \
+			-resize "${_size}x${_size}^" -gravity center \
+			-extent "${_size}x${_size}" -strip \
+			-define png:compression-level=9 \
+			"${_dir}/${_size}x${_size}/apps/${pkgname%-git}.png"
 	done
 }
 prepare() {
-	cd "$(_get_project_dir)"
+	cd "$(_get_project_dir)" || exit
 	_set_python_uv_build_env
 	sed -i -e "
 		s/@appname@/${pkgname%-git}/g
@@ -86,12 +95,13 @@ prepare() {
 		--categories="Network" \
 		--name="${_pkgname}" \
 		--exec="${pkgname%-git} %U"
-	local _pyver="$(cat .python-version)"
+	local _pyver
+	_pyver="$(cat .python-version)"
 	uv venv --clear --python "${_pyver}"
 	uv sync --python "${_pyver}"
 }
 build() {
-	cd "$(_get_project_dir)"
+	cd "$(_get_project_dir)" || exit
 	_set_python_uv_build_env
 	uv run scripts/deploy.py
 }
