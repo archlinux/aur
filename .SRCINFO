@@ -1,0 +1,18 @@
+pkgbase = preq-bin
+	pkgdesc = Detector for Common Reliability Enumerations (CREs) in logs and events
+	pkgver = 0.1.34
+	pkgrel = 1
+	url = https://github.com/prequel-dev/preq
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	depends = glibc
+	provides = preq
+	conflicts = preq
+	options = !debug
+	source_x86_64 = preq-bin-0.1.34-x86_64.tar.gz::https://github.com/prequel-dev/preq/releases/download/v0.1.34/preq-0.1.34-linux-amd64.tar.gz
+	sha256sums_x86_64 = a399aad794b9b6c03426dab2b225e7c82cd542b9cf97ca4e36dae39e9d6d5ebd
+	source_aarch64 = preq-bin-0.1.34-aarch64.tar.gz::https://github.com/prequel-dev/preq/releases/download/v0.1.34/preq-0.1.34-linux-arm64.tar.gz
+	sha256sums_aarch64 = 255ecc169438e07e97cf094bcf82d8bc32ec414bd4a3d59bc3d03be1d81a596d
+
+pkgname = preq-bin
