@@ -2,7 +2,7 @@
 # Builds viewfinder from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-viewfinder
 _app=viewfinder
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Screenshots and screen recordings for Hyprland: select an area, mark it up or trim the video"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcu
 optdepends=('hyprland: window rules, window picking and the fullscreen overlay')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('8bf54cc2c7fb0de6c7a3248cbc0ef9dbe5ad8ea55d6a0a18f4a143ec2f66f142')
+sha256sums=('174295b4cc7e41c50e453fa7a068a100c693fd9e371555e32b7b101b6f678fcf')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
