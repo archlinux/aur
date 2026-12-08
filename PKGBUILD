@@ -4,7 +4,7 @@ _pkgname=neocities-deploy
 pkgname=$_pkgname-git
 pkgdesc='Command-line tool for deploying your Neocities site'
 url="https://github.com/kugland/$_pkgname"
-pkgver=v0.1.30.69151f6a
+pkgver=v0.1.31.5e011374
 pkgrel=1
 arch=('any')
 source=("$_pkgname::git+${url}#branch=master")
