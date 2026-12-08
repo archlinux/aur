@@ -1,6 +1,6 @@
 pkgbase = livefetch-bin
 	pkgdesc = Fastfetch-style system info with animated logos (kitty, iTerm2, sixel)
-	pkgver = 0.3.2
+	pkgver = 0.3.3
 	pkgrel = 1
 	url = https://github.com/prietus/livefetch
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = livefetch-bin
 	optdepends = xorg-xrandr: display resolution on X11
 	provides = livefetch
 	conflicts = livefetch
-	source_x86_64 = livefetch-0.3.2-x86_64.tar.gz::https://github.com/prietus/livefetch/releases/download/v0.3.2/livefetch-v0.3.2-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 0f676b3c3df53f7a7bfc2a8af092f27c29406c3b9ebe92b7d19f673c18a4686e
+	source_x86_64 = livefetch-0.3.3-x86_64.tar.gz::https://github.com/prietus/livefetch/releases/download/v0.3.3/livefetch-v0.3.3-linux-x86_64.tar.gz
+	sha256sums_x86_64 = ad821864062cb721bb9159dcc3900f2ef328a8ba804aef768e5b03d6c77aeb56
 
 pkgname = livefetch-bin

@@ -2,7 +2,7 @@
 
 pkgname=livefetch-bin
 _pkgname=livefetch
-pkgver=0.3.2
+pkgver=0.3.3
 pkgrel=1
 pkgdesc="Fastfetch-style system info with animated logos (kitty, iTerm2, sixel)"
 arch=('x86_64')
@@ -20,7 +20,7 @@ optdepends=(
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-linux-x86_64.tar.gz")
-sha256sums_x86_64=('0f676b3c3df53f7a7bfc2a8af092f27c29406c3b9ebe92b7d19f673c18a4686e')
+sha256sums_x86_64=('ad821864062cb721bb9159dcc3900f2ef328a8ba804aef768e5b03d6c77aeb56')
 
 package() {
     cd "${_pkgname}-v${pkgver}-linux-x86_64"
