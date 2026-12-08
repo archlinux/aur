@@ -1,7 +1,7 @@
 # Maintainer: Jan-Niklas Tomski <jan-niklas at tomski dot me>
 _pkgname='wootility'
 pkgname="${_pkgname}5-beta"
-pkgver='5.5.0_beta.2'
+pkgver=5.5.0_beta.3
 _appimage="${_pkgname^}-${pkgver//_/-}.AppImage"
 pkgrel=1
 pkgdesc="Utility for configuring Wooting keyboards (AppImage beta release)"
@@ -16,7 +16,7 @@ options=(!strip)
 source=("${_appimage}::https://api.wooting.io/public/wootility/download?os=linux&version=${pkgver//_/-}"
         '70-wooting.rules')
 noextract=("${_appimage}")
-b2sums=('dc653496526b0f3f3e686b285609d353e5008d6cbb5363deee87e7c02f08021502bd9d8177d5f5f1740971dbf745690e72c9473da202ee9846a0451298f1737b'
+b2sums=('930f1e1583e96e6c17428b05184cfaddcf5f8242b0d7595b24770e8d9344ef565e9ef7dcb683f23fd9aad47ab4693dbbe748a8f7d82812ecf7095b83a0b94d45'
         '80b4a516f8aafb6eada36cdde59295f2358b22e6cc28b1a21b0b5f22a59bcfabc63bba956d23544faca5fd76a1c4b4c1ff98ada41e7c9ad015d48c7c436dbac1')
 
 prepare() {
