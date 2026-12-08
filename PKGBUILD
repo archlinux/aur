@@ -14,7 +14,7 @@ sha256sums=('f3a8a21a2892691af0dce5032893efa3e64346bf4f62d6483816c115b53a0198')
 
 build() {
 	local _cmake_opts=(
-		Wno-dev
+		-Wno-dev
 		-DCMAKE_INSTALL_PREFIX=/usr
 		-DCMAKE_BUILD_TYPE=Release
 	)
