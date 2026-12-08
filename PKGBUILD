@@ -1,6 +1,6 @@
 _pkgname=cyberdrop_dl_patched
 pkgname=cyberdropdownloader
-pkgver=10.17.3
+pkgver=10.18.0
 pkgrel=1
 pkgdesc="Bulk asynchronous downloader for multiple file hosts"
 arch=('any')
@@ -10,7 +10,6 @@ depends=(
     python-aiohappyeyeballs
     python-aiohttp
     python-aiolimiter
-    python-aiosqlite
     python-async-mega.py
     python-beautifulsoup4
     python-brotli
@@ -51,7 +50,7 @@ optdepends=(
 )
 conflicts=('cyberdrop-dl' 'cyberdrop-dl-git')
 source=("https://files.pythonhosted.org/packages/source/${_pkgname::1}/$_pkgname/$_pkgname-$pkgver.tar.gz")
-sha256sums=('5702d8a8fcbc094065ec76a23f804681045a24d0354d7ee5bc62c7868f16b07c')
+sha256sums=('c5ddb51a45c41cfb6a82a8b33e5b99cb0662a81f33b6efba0013de08f4c85b6a')
 
 build(){
     cd $_pkgname-$pkgver
