@@ -1,6 +1,6 @@
 pkgbase = r-demixt
 	pkgdesc = Cell type-specific deconvolution of heterogeneous tumor samples with two or three components using expression data from RNAseq or microarray platforms
-	pkgver = 2.0.0
+	pkgver = 2.2.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/DeMixT
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = r-demixt
 	optdepends = r-calibrate
 	optdepends = r-knitr
 	optdepends = r-rmarkdown
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/DeMixT_2.0.0.tar.gz
-	sha256sums = c228591f7973cb1cb2463bd381201891f43df3eb5f855101d81403e24e4fe924
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/DeMixT_2.2.0.tar.gz
+	sha256sums = c3f7594bb602872f13021377478dc129f519011b7e9cf13e94ab62503fb2f840
 
 pkgname = r-demixt
