@@ -3,7 +3,7 @@
 pkgname=ada-web-server
 epoch=1
 pkgver=25.2.0
-pkgrel=5
+pkgrel=6
 pkgdesc='A complete embeddable web application framework for Ada.'
 
 arch=(x86_64)
@@ -87,6 +87,11 @@ package()
    # Remove the build directory from the installed project's linker options. The libraries are found in /usr/lib.
    #
    sed -i "s|\"-L$srcdir/[^\"]*\", ||g" "$pkgdir/usr/share/gpr/aws.gpr"
+
+   # Don't install the GNAT Studio plug-ins. GNAT Studio no longer reads share/gps, aws.py is Python 2 code that
+   # Python 3 can't compile, and the ada2wsdl and wsdl2aws tools they run aren't built.
+   #
+   rm -r "$pkgdir/usr/share/gps"
 
    # Install the license.
    #
