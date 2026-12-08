@@ -22,10 +22,10 @@ depends=(
 )
 makedepends=(
 	'git'
-	'curl'
 	'zip'
 	'pnpm'
 	'nvm'
+	'jq'
 	'imagemagick'
 )
 source=(
