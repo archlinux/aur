@@ -1,81 +1,31 @@
 # Maintainer: Romain Gallet <gr211 at users.noreply.github.com>
-# Contributor: Romain Gallet <gr211 at users.noreply.github.com>
-_packager="Romain Gallet <gr211 at users.noreply.github.com>"
-pkgver=0.5
-pkgname=('sabnzbd-docker' 'sabnzbd-podman')
+pkgname=sabnzbd-podman
+pkgver=0.6
 pkgrel=2
-pkgdesc='Convenience launch service for Sabnzd, Nzbhydra2 and Sonarr in docker or podman'
+pkgdesc='Run SABnzbd, NZBHydra2 and Sonarr as Podman user services'
 url="https://github.com/grumlimited/sabnzbd-docker"
 arch=('any')
 license=('GPL-3.0-or-later')
-groups=()
-depends=()
-makedepends=()
-checkdepends=()
-optdepends=()
-provides=()
-backup=()
-options=()
-source=("file://sabnzbd-docker.service"
-        "file://sabnzbd-docker-update.timer"
-        "file://sabnzbd-docker-update.service"
-        "file://sabnzbd-podman.service"
-        "file://sabnzbd-podman-update.timer"
-        "file://sabnzbd-podman-update.service"
-        "file://docker-compose.yaml"
-        "file://default.env"
-        "file://docker.env"
-        "file://render-compose.sh"
-        "file://podman-compose.override.yaml")
-md5sums=('423657768bc2d9479b1d4d94a071a2e8'
-         'c0abd821b7fa46bf65aacb53802d8f75'
-         '69190df0c3b2ee74dce0cfa9476a75d7'
-         '0b59e68cdc2c05467c2824edc7517a0b'
-         '0ad65ce3028c32f9fdd451c13b8ed2e1'
-         'c6e2066c6293f33a0960376236b7d3be'
-         '86c471c654c795796dbef4f8f2f4bb8f'
-         '7101f988ca10464d1332268f7d5126d2'
-         'ca3297dc289172a03393cf431cbdf723'
-         'e897baedbae9c51c019ebc105e6b1bb9'
-         '8a8c5c133ead1bd60bc4d1e18596b087')
-noextract=()
+depends=('podman')
+conflicts=('sabnzbd-docker')
+install=sabnzbd-podman.install
+source=(sabnzbd.container nzbhydra2.container sonarr.container nzb.network
+        sabnzbd-podman@.target podman-sabnzbd.env.example check-config Readme-podman.md)
 
-package_sabnzbd-docker() {
-    install=sabnzbd-docker.install
-    conflicts=('sabnzbd-podman')
-    provides=('sabnzbd-podman')
-    depends=('docker-compose')
-
-    dest=${pkgdir}/opt/docker-sabnzbd
-	mkdir -p ${dest}
-	cp docker-compose.yaml ${dest}
-	cp default.env ${dest} # for Unit service
-	cp docker.env ${dest}/.env # for docker-compose
-
-    dest=${pkgdir}/usr/lib/systemd/user/
-	mkdir -p ${dest}
-	cp sabnzbd-docker.service ${dest}
-	cp sabnzbd-docker-update.service ${dest}
-	cp sabnzbd-docker-update.timer ${dest}
+package() {
+    local dest="${pkgdir}/usr/share/${pkgname}"
+    install -Dm644 -t "${pkgdir}/usr/share/containers/systemd/users" \
+        sabnzbd.container nzbhydra2.container sonarr.container nzb.network
+    install -Dm644 -t "${pkgdir}/usr/lib/systemd/user" sabnzbd-podman@.target
+    install -Dm644 -t "$dest" podman-sabnzbd.env.example
+    install -Dm755 -t "${pkgdir}/usr/lib/${pkgname}" check-config
+    install -Dm644 -t "${pkgdir}/usr/share/doc/${pkgname}" Readme-podman.md
 }
-
-package_sabnzbd-podman() {
-    install=sabnzbd-podman.install
-    conflicts=('sabnzbd-docker')
-    provides=('sabnzbd-podman')
-    depends=('podman-compose' 'gettext')
-
-    dest=${pkgdir}/opt/podman-sabnzbd
-	mkdir -p ${dest}
-	cp docker-compose.yaml ${dest}
-	cp default.env ${dest} # for Unit service
-	cp docker.env ${dest}/.env # for podman-compose
-	install -m644 render-compose.sh "${dest}/render-compose.sh"
-	install -m644 podman-compose.override.yaml "${dest}/podman-compose.override.yaml"
-
-    dest=${pkgdir}/usr/lib/systemd/user/
-	mkdir -p ${dest}
-	cp sabnzbd-podman.service ${dest}
-    cp sabnzbd-podman-update.service ${dest}
-    cp sabnzbd-podman-update.timer ${dest}
-}
+sha256sums=('1679feac6a2e7b9e3f6f51d279ec04acf8a9cd237723ac889e78bf13140ab7ed'
+            '35c6bb297f8c988dc54d755b1a7d62e7539d71836f31a4ae9c56a2504c6e16dc'
+            '2c931528fd8c8027a22ec1a42bbe1b4c7b8bc10ed0dd4fedae27d28662d32bc3'
+            '5bb14d93c1c8d78bc2c2098db5f9853383170593b9c217a97fba9a299b63bd6b'
+            '25633d945165b0500e4878976e0313a1442b5da6c64a983161f40d1b44929aca'
+            'e3d131dc8812fafcaa796a7299c10f9df0ca3945da595f10819d5fc5218ee112'
+            '4c7bfc3e805bf6f053ac9acaa0c7d8a0c1ba9450ab34fe0ee3f9a31da29693c5'
+            '4c334d8f76e4af46fe4c0905a2909fbd55d5801366a0b0f7ba6691206f7fb9f7')

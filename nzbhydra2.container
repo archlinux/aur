@@ -1,0 +1,20 @@
+[Unit]
+Description=NZBHydra2
+PartOf=sabnzbd-podman@nzbhydra2.target
+
+[Container]
+Image=lscr.io/linuxserver/nzbhydra2:latest
+ContainerName=nzbhydra2
+Network=nzb.network
+UserNS=keep-id
+User=0:0
+Environment=PUID=%U PGID=%G
+Environment=TZ
+PublishPort=127.0.0.1:${NZBHYDRA2_PORT}:5076
+Volume=${NZBHYDRA2_PATH_CONFIG}:/config
+AutoUpdate=registry
+
+[Service]
+EnvironmentFile=%h/.podman-sabnzbd.env
+ExecStartPre=/usr/lib/sabnzbd-podman/check-config TZ NZBHYDRA2_PORT NZBHYDRA2_PATH_CONFIG
+Restart=on-failure

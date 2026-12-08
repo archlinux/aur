@@ -1,0 +1,7 @@
+[Unit]
+Description=Start %i for this user
+Requires=%i.service
+After=%i.service
+
+[Install]
+WantedBy=default.target
