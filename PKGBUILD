@@ -3,7 +3,7 @@
 # Contributor: Aaron Abbott <aabmass at gmail dot com>
 
 pkgname=mycli
-pkgver=2.22.0
+pkgver=2.23.0
 pkgrel=1
 pkgdesc='Rich MySQL terminal client with autocompletion, syntax highlighting, and dataframes'
 arch=('any')
@@ -46,7 +46,7 @@ optdepends=(
 )
 options=(!emptydirs)
 source=("$pkgname-$pkgver.tar.gz::https://github.com/dbcli/mycli/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('6aeb49c5d7d338c9dd91da55ab214dec4b4d9102a96976e4bb118b70fa13267a')
+sha256sums=('93487d1e532099b1d4289fee23abff373e216a85faa30a58f04a2086e853bf50')
 
 build() {
     cd "$srcdir/$pkgname-$pkgver"
