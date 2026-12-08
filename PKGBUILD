@@ -1,6 +1,6 @@
 # Maintainer: PandaDEV <contact@pandadev.net>
 pkgname=dbdelve-bin
-pkgver=0.8.0
+pkgver=0.8.1
 pkgrel=1
 pkgdesc='A modern and performant database client for PostgreSQL, MySQL and SQLite'
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ conflicts=('dbdelve')
 options=('!strip' '!debug')
 source_x86_64=("${url}/releases/download/v${pkgver}/dbdelve-${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("${url}/releases/download/v${pkgver}/dbdelve-${pkgver}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('26f530d60aad49db6c4b808e321d8a1279366a06caf38f4577d708ba146bcfdb')
-sha256sums_aarch64=('dd3a853909c07ba0881bfa78565b6dbff6636769e24766ffcc1fffe4f7c04562')
+sha256sums_x86_64=('1f83a80a94454df631fec65bdf6fc17e4dc0bf9e93be78552a95ec4eca7b536d')
+sha256sums_aarch64=('a0e0ddab451d3e5b334535a673f76714ec19665a42c09200dc482d8c2da088cb')
 
 package() {
     cd "${srcdir}/dbdelve-${pkgver}-linux-${CARCH}"

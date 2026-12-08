@@ -1,6 +1,6 @@
 pkgbase = dbdelve-bin
 	pkgdesc = A modern and performant database client for PostgreSQL, MySQL and SQLite
-	pkgver = 0.8.0
+	pkgver = 0.8.1
 	pkgrel = 1
 	url = https://github.com/ShayanAbbas1/dbdelve
 	arch = x86_64
@@ -18,13 +18,13 @@ pkgbase = dbdelve-bin
 	depends = wayland
 	optdepends = org.freedesktop.secrets: store database passwords in a Secret Service keyring
 	optdepends = xdg-desktop-portal: file export dialogs
-	provides = dbdelve=0.8.0
+	provides = dbdelve=0.8.1
 	conflicts = dbdelve
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/ShayanAbbas1/dbdelve/releases/download/v0.8.0/dbdelve-0.8.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 26f530d60aad49db6c4b808e321d8a1279366a06caf38f4577d708ba146bcfdb
-	source_aarch64 = https://github.com/ShayanAbbas1/dbdelve/releases/download/v0.8.0/dbdelve-0.8.0-linux-aarch64.tar.gz
-	sha256sums_aarch64 = dd3a853909c07ba0881bfa78565b6dbff6636769e24766ffcc1fffe4f7c04562
+	source_x86_64 = https://github.com/ShayanAbbas1/dbdelve/releases/download/v0.8.1/dbdelve-0.8.1-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 1f83a80a94454df631fec65bdf6fc17e4dc0bf9e93be78552a95ec4eca7b536d
+	source_aarch64 = https://github.com/ShayanAbbas1/dbdelve/releases/download/v0.8.1/dbdelve-0.8.1-linux-aarch64.tar.gz
+	sha256sums_aarch64 = a0e0ddab451d3e5b334535a673f76714ec19665a42c09200dc482d8c2da088cb
 
 pkgname = dbdelve-bin
