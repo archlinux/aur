@@ -23,6 +23,7 @@ pkgbase = syncthingtray-git
 	makedepends = qtutilities-git
 	makedepends = perl
 	makedepends = python-myst-parser
+	makedepends = vulkan-headers
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = libgcc

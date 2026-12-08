@@ -42,6 +42,7 @@ makedepends=(
     'qtutilities-git'
     'perl'
     'python-myst-parser'
+    'vulkan-headers'
 )
 checkdepends=(
     'cppunit'
