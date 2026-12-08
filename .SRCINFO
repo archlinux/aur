@@ -1,6 +1,6 @@
 pkgbase = webstorm
 	pkgdesc = JavaScript IDE and HTML editor
-	pkgver = 2026.3.0.1
+	pkgver = 2026.3.1
 	pkgrel = 1
 	url = https://www.jetbrains.com/webstorm/
 	arch = x86_64
@@ -8,10 +8,10 @@ pkgbase = webstorm
 	license = custom:jetbrains
 	depends = glib2
 	options = !strip
-	source = https://download.jetbrains.com/webstorm/WebStorm-2026.3.0.1.tar.gz
+	source = https://download.jetbrains.com/webstorm/WebStorm-2026.3.1.tar.gz
 	source = jetbrains-webstorm.desktop
 	source = LICENSE
-	b2sums = 7612ea7b6028b47b993ff79916ab9e7ac8b3a4452bf74c2b0963060dcfc2d86761c2b4edc4b6de8a7831f75e4944862bd42ff4baf31ac4bc1d918ab60cd1c8c1
+	b2sums = 5865e7c1532d73eca69373204d74035c6a5deb44d78d924f7ce6bbcf69ea4321974886c1791bcf3d17adda64b60637f07535762ae1c5b3f87ab76a39967b0d5e
 	b2sums = a7c2c63112c967b1a866c2f27b5f4181a4a6a5666803a7a44fd9c4b707f69e69d21fbd8f95669f12e139838a3a90c730788f645cc303aed1ed78689637ec61ea
 	b2sums = dadaf0e67b598aa7a7a4bf8644943a7ee8ebf4412abb17cd307f5989e36caf9d0db529a0e717a9df5d9537b10c4b13e814b955ada6f0d445913c812b63804e77
 
