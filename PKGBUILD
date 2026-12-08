@@ -8,7 +8,7 @@ _quick_gui=${PASSWORD_MANAGER_QUICK_GUI:-ON}
 
 _reponame=passwordmanager
 pkgname=passwordmanager
-pkgver=4.4.2
+pkgver=4.4.3
 pkgrel=1
 pkgdesc='A simple password store using AES-256-CBC encryption via OpenSSL'
 arch=('x86_64')
@@ -33,7 +33,7 @@ makedepends=(
 )
 [[ $_quick_gui == ON ]] && depends+=('qt6-declarative')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Martchus/${_reponame}/archive/v${pkgver}.tar.gz")
-sha256sums=('af6d6e7bfe931129a4a6aa13c15636cff617c6310d4f2bcb29864712d757b2c0')
+sha256sums=('60744a3de774fa340dfce81549d19157622b815d33de2bade2e9ec17c4aca1f8')
 
 build() {
     local cmake_options=(
