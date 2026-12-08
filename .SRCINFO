@@ -1,6 +1,6 @@
 pkgbase = soroi-viewfinder
 	pkgdesc = Screenshots and screen recordings for Hyprland: select an area, mark it up or trim the video
-	pkgver = 0.2.2
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = soroi-viewfinder
 	depends = wl-clipboard
 	depends = libnotify
 	optdepends = hyprland: window rules, window picking and the fullscreen overlay
-	source = soroi-viewfinder-0.2.2.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/viewfinder-v0.2.2.tar.gz
-	sha256sums = c3a1e61afaa1311c93c06ce268735d180496722eec9d53ed2cec3f14724669a0
+	source = soroi-viewfinder-0.3.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/viewfinder-v0.3.0.tar.gz
+	sha256sums = 8bf54cc2c7fb0de6c7a3248cbc0ef9dbe5ad8ea55d6a0a18f4a143ec2f66f142
 
 pkgname = soroi-viewfinder
