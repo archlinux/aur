@@ -3,7 +3,6 @@ pkgbase = sdlada
 	pkgver = 2.5.20
 	pkgrel = 2
 	url = https://github.com/Lucretia/sdlada
-	arch = i686
 	arch = x86_64
 	license = Zlib
 	makedepends = gprbuild

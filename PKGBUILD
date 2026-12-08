@@ -5,7 +5,7 @@ pkgver=2.5.20
 pkgrel=2
 pkgdesc="An Ada binding to SDL"
 
-arch=(i686 x86_64)
+arch=(x86_64)
 url=https://github.com/Lucretia/sdlada
 license=(Zlib)
 
