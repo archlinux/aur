@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=opencode-desktop-bin
-pkgver=2.4.5
+pkgver=2.4.6
 pkgrel=1
 pkgdesc="OpenCode desktop client"
 arch=('x86_64' 'aarch64')
@@ -33,8 +33,8 @@ source=("LICENSE::https://raw.githubusercontent.com/anomalyco/opencode/v${pkgver
 source_x86_64=("opencode-desktop-${pkgver}-linux-amd64.deb::https://opencode.ai/files/bin/${pkgver}/opencode-desktop-linux-amd64.deb")
 source_aarch64=("opencode-desktop-${pkgver}-linux-arm64.deb::https://opencode.ai/files/bin/${pkgver}/opencode-desktop-linux-arm64.deb")
 sha256sums=('625f0f619133f89bbbb2abe37369613dfa1885eba1e50d02170deb62bb42cb6b')
-sha256sums_x86_64=('a26e0cb1602ce0b1618f4b2128f2a009dadf99435c853c2d6ed0e24278a0f508')
-sha256sums_aarch64=('86fb4ff8c161899e93b446dfdf5ac9d0c2788d0a6bc66adf03593a410b5eb561')
+sha256sums_x86_64=('2a1ebd994e0e679f51461d49924b6ebe5d6d024e2bf166f475096179e145e0ae')
+sha256sums_aarch64=('6661964f3471211923ee74d8224e00282cadbbd4148a7c54652cf4cce25b4870')
 
 package() {
   local _debarch=amd64
