@@ -1,6 +1,6 @@
 # Maintainer: danalec
 pkgname=rgy-search-git
-pkgver=20261130.r25fdb57
+pkgver=20261208.r520595d
 pkgrel=1
 pkgdesc="Whole-filesystem name search and content search in one stack (built from source, SIMD detected)"
 arch=('x86_64')
