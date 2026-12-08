@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=VariantAnnotation
-_pkgver=1.59.4
+_pkgver=1.60.1
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -55,8 +55,8 @@ optdepends=(
   r-txdb.hsapiens.ucsc.hg19.knowngene
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('84482a0ade1a8a0fe9340623cbca1ada')
-b2sums=('faa835725697f333f444bf3da9bdfbc2da3825b759cdb7f4e8f1b8e95d268f98468f881b57ea0a5e864cb38e4306992dd1c1e4ccda5666e8ddf0456df5b1621e')
+md5sums=('e2c0fb9431e179fc7ae03fa150562364')
+b2sums=('43ce532a286dc0cc380828f3dfd2b22a0041ce91ac61c8042f09c914e025b6b0601b282b46cc27e174fa1b23ddd84d22fe0b6f97f5d8c58c874118e44597b265')
 
 build() {
   mkdir build
