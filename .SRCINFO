@@ -1,0 +1,19 @@
+pkgbase = filter-repo-rs-bin
+	pkgdesc = Fast Rust implementation of git-filter-repo for rewriting Git history
+	pkgver = 1.0.5
+	pkgrel = 1
+	url = https://github.com/cactusinhand/filter-repo-rs
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	provides = filter-repo-rs
+	conflicts = filter-repo-rs
+	options = !strip
+	options = !debug
+	source = filter-repo-rs-1.0.5-LICENSE::https://raw.githubusercontent.com/cactusinhand/filter-repo-rs/v1.0.5/LICENSE
+	sha256sums = edc523a40ba6771bc17ece1a418256204ed1a7724bbece48da5cede615535ea3
+	source_x86_64 = filter-repo-rs-1.0.5-x86_64.tar.gz::https://github.com/cactusinhand/filter-repo-rs/releases/download/v1.0.5/filter-repo-rs-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 9eecadd1111e766f056942a04f10ca3a82d1f311a4995a9a628a65a453fffccf
+
+pkgname = filter-repo-rs-bin
