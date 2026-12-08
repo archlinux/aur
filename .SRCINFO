@@ -1,6 +1,6 @@
 pkgbase = mycli
 	pkgdesc = Rich MySQL terminal client with autocompletion, syntax highlighting, and dataframes
-	pkgver = 2.18.5
+	pkgver = 2.19.0
 	pkgrel = 1
 	url = https://github.com/dbcli/mycli
 	arch = any
@@ -35,7 +35,7 @@ pkgbase = mycli
 	optdepends = python-altair: dataframe support
 	optdepends = python-vl-convert: dataframe support
 	options = !emptydirs
-	source = mycli-2.18.5.tar.gz::https://github.com/dbcli/mycli/archive/refs/tags/v2.18.5.tar.gz
-	sha256sums = 3fa634dad5fc9284e4c92eb42d6179ca06f4aba97e823fc9e0bafaee058f5af2
+	source = mycli-2.19.0.tar.gz::https://github.com/dbcli/mycli/archive/refs/tags/v2.19.0.tar.gz
+	sha256sums = 40066329cf7396f8b4272eedd7dbc399f5c20fea558fd0be60132abd3457cacf
 
 pkgname = mycli
