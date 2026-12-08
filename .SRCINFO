@@ -1,6 +1,6 @@
 pkgbase = gdbuspp-git
 	pkgdesc = glib2 D-Bus C++ interface
-	pkgver = master_e4bad6d24558f683
+	pkgver = 4.0.r131.ge4bad6d
 	pkgrel = 1
 	url = https://codeberg.org/OpenVPN/gdbuspp
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = gdbuspp-git
 	makedepends = meson
 	depends = glib2
 	depends = python-xmltodict
-	provides = gdbuspp
+	provides = gdbuspp=4.0.r131.ge4bad6d
 	conflicts = gdbuspp
 	source = gdbuspp-git::git+https://codeberg.org/OpenVPN/gdbuspp.git
 	sha256sums = SKIP
