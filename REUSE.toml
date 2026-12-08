@@ -1,0 +1,6 @@
+version = 1
+
+[[annotations]]
+path = ["PKGBUILD", ".SRCINFO", "LICENSE", "REUSE.toml", "LICENSES/0BSD.txt"]
+SPDX-FileCopyrightText = "Arch Linux contributors"
+SPDX-License-Identifier = "0BSD"
