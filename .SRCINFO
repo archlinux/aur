@@ -1,0 +1,14 @@
+pkgbase = oki-mb491-mb471-mb451
+	pkgdesc = CUPS PostScript PPD files for the OKI MB451, MB471, MB491 and MB491+LP
+	pkgver = 1.1
+	pkgrel = 1
+	url = https://www.oki.com/uk/printing/support/drivers-and-utilities/
+	arch = any
+	license = GPL-2.0-or-later
+	depends = cups
+	depends = cups-filters
+	optdepends = okimfpsdrv: scanner driver for these multifunction printers
+	source = https://www.oki.com/uk/printing/download/MB491_MB471_MB451_Linux_110_31267.zip
+	sha256sums = 99fb9e840582b87b1d89431c1efd79a5e861882fee8c19e568978407f8a43ec1
+
+pkgname = oki-mb491-mb471-mb451
