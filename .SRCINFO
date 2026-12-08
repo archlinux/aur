@@ -1,0 +1,17 @@
+pkgbase = cxxcompression
+	pkgdesc = Compressed C++ file streams and std::streambuf (zstd, lz4, snappy, gzip)
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://gitlab.com/nikolask-cpp-libs/cxxcompression
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cmake
+	depends = zstd
+	depends = lz4
+	depends = snappy
+	depends = zlib
+	source = git+https://gitlab.com/nikolask-cpp-libs/cxxcompression.git#tag=v1.0.0
+	sha256sums = SKIP
+
+pkgname = cxxcompression
