@@ -1,64 +1,74 @@
 # Maintainer: illusory <becomeillusory@gmail.com>
-# 自用维护：重打包 x6nux-oss/zed-globalization 的 Zed 汉化版（上游 tar.gz）。
-#   上游 tar.gz 布局：
-#     usr/bin/zedg            <- 333MB GUI 主程序
-#     usr/libexec/zedg        <- CLI（按 ../libexec/zed-editor 定位主程序）
-#     usr/lib/zedg/libgit2.so.1.1.0  <- Ubuntu 构建残留，见 package() 说明，不装
-#     usr/bin/zed -> zedg     <- 生态兼容软链，会与官方 zed / zfs-utils 冲突，不装
-#     usr/bin/zedg-activate   <- 手动安装用的注册脚本
-#   安装时把 GUI 主程序放到 /usr/libexec/zed-editor，CLI 放 /usr/bin/zedg。
-#   桌面上只提供 zedg，不占用 /usr/bin/zed，故不与官方 extra/zed 发生文件冲突。
-#   AUR 上 zedg / zed-globalization 两个同名包指向旧仓库且文件重叠，显式 conflicts。
+# 自用维护：重打包 LI-NA/zed-i18n 的 Zed 多语言版（上游 Debian 包）。
+#   上游布局（usr/lib/zed-i18n/ 下是完整自包含树）：
+#     bin/zed             <- CLI，按 ../libexec/zed-editor 定位主程序
+#     libexec/zed-editor  <- GUI 主程序（RPATH $ORIGIN/../lib:/usr/lib/x86_64-linux-gnu）
+#     lib/*.so            <- Ubuntu 构建随包的 9 个库，见 package() 说明，不装
+#     share/...           <- desktop / 图标 / licenses
+#   usr/bin/zed-i18n 是上游给 dpkg 用的启动脚本（拦 --uninstall、禁应用内更新）。
+#   本包把它改名 zedg，延续旧版命令名；提示信息改写成 Arch 的说法。
+#   桌面项只注册 zedg，不占用 /usr/bin/zed（属 zfs-utils），故不与 extra/zed 冲突。
+#
+# 本 PKGBUILD 由 bootstrap/zed-private-bin/ 模板渲染；packages/pkg-zed-private-bin.sh
+# 每次更新都从模板整份重写，不依赖 AUR 上的现有内容。
 pkgname=zed-private-bin
-pkgver=1.31.0
+pkgver=1.31.0+i18n.1
 pkgrel=1
-pkgdesc='自用维护：Zed 编辑器汉化版（x6nux-oss/zed-globalization 预编译二进制重打包）'
+pkgdesc='自用维护：Zed 编辑器多语言版（LI-NA/zed-i18n 预编译 Debian 包重打包）'
 arch=('x86_64')
-url='https://github.com/x6nux-oss/zed-globalization'
-license=('AGPL-3.0-or-later' 'Apache-2.0' 'GPL-3.0-or-later')
+url='https://github.com/LI-NA/zed-i18n'
+license=('GPL-3.0-or-later')
 depends=(
   'alsa-lib' 'curl' 'fontconfig' 'git' 'glib2' 'glibc' 'gcc-libs'
   'libx11' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11'
   'nodejs' 'sqlite' 'vulkan-icd-loader' 'wayland' 'zstd'
 )
 optdepends=('org.freedesktop.secrets: 保持 Zed 账号登录状态')
-provides=('zedg')
-conflicts=('zedg' 'zed-globalization')
-options=('!strip' '!debug')
-# 文件名随版本变化，用 :: 重命名为固定名，避免 pkgver 改动时 source 名漂移。
-source=("zedg-zh-cn-linux-x86_64.tar.gz::https://github.com/x6nux-oss/zed-globalization/releases/download/v${pkgver}/zedg-zh-cn-linux-x86_64-v${pkgver}.tar.gz")
-sha256sums=('2402a5c9678a9643d860aabe8e3a6249490fbc75cb88967d37daca41c40bca4d')
+provides=("zed=${pkgver%%+*}" 'zed-i18n')
+# 上游 deb 与本包装的是同一个编辑器，只能装一个；zedg / zed-globalization 装的是
+# 同一个 GUI 主程序，文件重叠，显式排除。
+conflicts=(
+  'zed' 'zed-bin' 'zed-git' 'zed-preview-bin' 'zed-i18n' 'zed-i18n-bin'
+  'zedg' 'zed-globalization'
+)
+options=('!debug' '!strip')
+
+# 上游 tag 形如 v1.31.0-i18n.1，而 pkgver 用 deb control 的 Version 写法
+# 1.31.0+i18n.1 —— 与 AUR 上同类包的版本格式保持一致，便于版本比较。
+_tag="v${pkgver/+i18n./-i18n.}"
+source=("zed-i18n-linux-x86_64.deb::https://github.com/LI-NA/zed-i18n/releases/download/${_tag}/zed-i18n-linux-x86_64.deb")
+sha256sums=('b6ef7576f07964a6875b5042c9b6566e2c4c9c76e5a1a27a1679fa0d836ca9ca')
 
 package() {
-  local _src="${srcdir}/usr"
+  cd "$srcdir"
+  local _root="$pkgdir/usr/lib/zed-i18n"
 
-  # GUI 主程序。上游 RPATH 是 $ORIGIN/../lib/zedg（原本对应 usr/bin 下的位置），
-  # 放到 /usr/libexec 后指向 /usr/libexec/../lib/zedg = /usr/lib/zedg，仍然成立。
-  install -Dm755 "${_src}/bin/zedg" "${pkgdir}/usr/libexec/zed-editor"
+  # .deb 是 ar 归档，内含 control.tar.gz 与 data.tar.xz；只要 data。
+  rm -rf debroot
+  mkdir debroot
+  bsdtar -xf "${pkgname}-${pkgver}.deb" -C debroot
+  bsdtar -xf debroot/data.tar.xz -C "$pkgdir"
 
-  # CLI：上游 libexec/zedg 会按 ../libexec/zed-editor 定位主程序，放 /usr/bin 后
-  # 父目录是 /usr，同样解析到 /usr/libexec/zed-editor（已实测可启动）。
-  install -Dm755 "${_src}/libexec/zedg" "${pkgdir}/usr/bin/zedg"
+  # 不装随包的 9 个共享库（libX11-xcb / libxcb / libxkbcommon / libstdc++ 等）。
+  # 全部在官方仓库有对应包，二进制只要求 GLIBC <= 2.30、GLIBCXX <= 3.4.29。
+  # 而且随包的 libxkbcommon 是对着旧 X11 协议头编的，缺 dead_hamza keysym，
+  # 解析系统 Compose 文件会失败 —— 装上反而添乱。
+  rm -rf "$_root/lib"
 
-  # 不装 libgit2.so.1.1.0：两个二进制的动态段都没有它，二进制里也搜不到
-  # "libgit2" 字面量（不可能是 dlopen），是上游 Ubuntu 构建的残留。它自身
-  # NEEDED libmbedtls.so.14 / libpcre.so.3 等 Ubuntu 版本库，Arch 上不存在，
-  # 装上只会是个加载即失败的坏库，并让 check-install-deps 报假 MISSING。
+  # 启动脚本改名为 zedg，并把 dpkg 语境的三处文案改成 Arch 语境。
+  # --uninstall 必须在 exec 之前拦掉：上游 CLI 里带着 zed.dev 的 install.sh
+  # 卸载器，从包管理器装的它会去删官方安装与共享数据库，而不是删本包。
+  mv "$pkgdir/usr/bin/zed-i18n" "$pkgdir/usr/bin/zedg"
+  sed -i \
+    -e 's|Remove it with: sudo apt remove zed-i18n|用 sudo pacman -R zed-private-bin 移除|' \
+    -e 's|This Zed i18n build was installed as a Debian package\.|本 Zed i18n 构建由 Arch 软件包安装。|' \
+    -e 's|Zed i18n was installed as a Debian package\. Download the latest package from https://github.com/LI-NA/zed-i18n/releases/latest to update\.|本 Zed i18n 构建由 Arch 软件包安装，请用 pacman -Syu 或 AUR 助手升级。|' \
+    "$pkgdir/usr/bin/zedg"
 
-  # 生态兼容注册脚本（写 ~/.local/bin/zed，可选）
-  install -Dm755 "${_src}/bin/zedg-activate" "${pkgdir}/usr/bin/zedg-activate"
-
-  install -Dm644 "${_src}/share/icons/hicolor/512x512/apps/zedg.png" \
-    "${pkgdir}/usr/share/icons/hicolor/512x512/apps/zedg.png"
-  install -Dm644 "${_src}/share/icons/hicolor/1024x1024/apps/zedg.png" \
-    "${pkgdir}/usr/share/icons/hicolor/1024x1024/apps/zedg.png"
-
-  # 桌面项：文件名保持 zedg.desktop（不与官方 zed 的 dev.zed.Zed.desktop 冲突），
-  # 补上 inode/directory 让文件管理器里的“用…打开目录”生效。
-  install -Dm644 "${_src}/share/applications/zedg.desktop" \
-    "${pkgdir}/usr/share/applications/zedg.desktop"
-  sed -i -e 's|^Exec=.*|Exec=zedg %F|' \
-         -e 's|^TryExec=.*|TryExec=zedg|' \
-         -e 's|^MimeType=text/plain;$|MimeType=text/plain;inode/directory;|' \
-    "${pkgdir}/usr/share/applications/zedg.desktop"
+  # 桌面项的命令名跟着改成 zedg；图标名保持 zed-i18n，窗口 app_id 是
+  # dev.zed-i18n.Zed，desktop 文件名与它一致才能正确关联图标。
+  sed -i \
+    -e 's|^Exec=zed-i18n|Exec=zedg|' \
+    -e 's|^TryExec=zed-i18n|TryExec=zedg|' \
+    "$pkgdir/usr/share/applications/dev.zed-i18n.Zed.desktop"
 }
