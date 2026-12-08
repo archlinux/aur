@@ -1,6 +1,6 @@
 pkgbase = prux-bin
 	pkgdesc = Minimal terminal coding agent
-	pkgver = 1.7.0
+	pkgver = 1.8.0
 	pkgrel = 1
 	url = https://github.com/heng30/prux
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = prux-bin
 	provides = prux
 	conflicts = prux
 	options = !debug
-	source = prux-bin-1.7.0-LICENSE::https://raw.githubusercontent.com/heng30/prux/v1.7.0/LICENSE
+	source = prux-bin-1.8.0-LICENSE::https://raw.githubusercontent.com/heng30/prux/v1.8.0/LICENSE
 	sha256sums = 9b0c775c7778083fb9066eb13a9c4c83259f5a0bf6bc578da2cc72b7af885a29
-	source_x86_64 = prux-bin-1.7.0-x86_64.tar.gz::https://github.com/heng30/prux/releases/download/v1.7.0/prux-v1.7.0-x86_64-linux.tar.gz
-	sha256sums_x86_64 = f5ecbde69699028035ee0c345174c14fe32de9c5083a1adbe227c0ed1e204912
+	source_x86_64 = prux-bin-1.8.0-x86_64.tar.gz::https://github.com/heng30/prux/releases/download/v1.8.0/prux-v1.8.0-x86_64-linux.tar.gz
+	sha256sums_x86_64 = 0d55c9ca0cd4a51f2427eea55e3406f9e096c9e0b6206877055bb36f62c84a57
 
 pkgname = prux-bin
