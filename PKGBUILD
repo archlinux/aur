@@ -1,8 +1,8 @@
 # Maintainer: terusus <terusus plus aur dot archlinux at gmail dot com>
 
 pkgname=streamtube-bin
-pkgver=1.0.3
-pkgrel=2
+pkgver=1.0.6
+pkgrel=1
 pkgdesc='Native YouTube client with SponsorBlock, DeArrow and Return YouTube Dislike'
 arch=('x86_64')
 url='https://github.com/Avaneesh-Inamdar/Stream-Tube-Desktop'
