@@ -1,6 +1,6 @@
 pkgbase = ftpserver-bin
 	pkgdesc = FTP server with SFTP, S3, Dropbox and Google Drive backends
-	pkgver = 0.16.9
+	pkgver = 0.16.10
 	pkgrel = 1
 	url = https://github.com/fclairamb/ftpserver
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = ftpserver-bin
 	provides = ftpserver
 	conflicts = ftpserver
 	options = !debug
-	source_x86_64 = ftpserver-bin-0.16.9-x86_64.tar.gz::https://github.com/fclairamb/ftpserver/releases/download/v0.16.9/ftpserver-v0.16.9-linux-amd64.tar.gz
-	sha256sums_x86_64 = 980faecca7af234d489e99674c07598a01fc484e171b819f165bf1ba4525bdb8
-	source_aarch64 = ftpserver-bin-0.16.9-aarch64.tar.gz::https://github.com/fclairamb/ftpserver/releases/download/v0.16.9/ftpserver-v0.16.9-linux-arm64.tar.gz
-	sha256sums_aarch64 = d3d4672d34965788b36e11d241f368c71ceabd848f73389093a5e866bdb6f3dc
+	source_x86_64 = ftpserver-bin-0.16.10-x86_64.tar.gz::https://github.com/fclairamb/ftpserver/releases/download/v0.16.10/ftpserver-v0.16.10-linux-amd64.tar.gz
+	sha256sums_x86_64 = 48a12cc1a7ce59f84936fafd368028e62884de4c99068bcb9202da0fbad02640
+	source_aarch64 = ftpserver-bin-0.16.10-aarch64.tar.gz::https://github.com/fclairamb/ftpserver/releases/download/v0.16.10/ftpserver-v0.16.10-linux-arm64.tar.gz
+	sha256sums_aarch64 = bf2ab26e0e5c7672785bd6ba7d40d7df37a4586ea33d8b95c68c62e31bd4fff1
 
 pkgname = ftpserver-bin
