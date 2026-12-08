@@ -1,6 +1,6 @@
 # Maintainer: Kingkor Roy Tirtho <krtirho@gmail.com>
 pkgname=spotube-bin
-pkgver=6.1.0
+pkgver=6.2.0
 pkgrel=1
 pkgdesc="Open source, plugin powered music streaming client"
 arch=(x86_64 aarch64)
@@ -18,8 +18,8 @@ conflicts=('spotube')
 options=('!strip' '!debug')
 source_x86_64=("https://github.com/team-spotube/spotube/releases/download/v${pkgver}/spotube-linux-${pkgver}-x86_64.tar.xz")
 source_aarch64=("https://github.com/team-spotube/spotube/releases/download/v${pkgver}/spotube-linux-${pkgver}-aarch64.tar.xz")
-sha256sums_x86_64=('29441ff459b3e7260a26ea2f8a725aa92f4a9c5ddd2f4d4207c65a988cde795f')
-sha256sums_aarch64=('f59e233ee915e985c8788a48532f9a731f3d3c18bbe5067a4f3fbfc4b41afe48')
+sha256sums_x86_64=('14de5a811391370278c4598a095fef094cb54bed28b1e34a25fc83d1c81b799a')
+sha256sums_aarch64=('1a5763a52ca0ed9d843a2941cca7fe34dcc12f131692771a00b7fd5597fdc26d')
 
 package() {
   cd "spotube-linux-${pkgver}-${CARCH}"
