@@ -6,7 +6,7 @@ pkgver=25.0.0
 pkgrel=2
 pkgdesc='Ada unit testing framework.'
 
-arch=(x86_64 aarch64)
+arch=(x86_64)
 url='https://github.com/AdaCore/aunit'
 license=('GPL-3.0-or-later WITH GCC-exception-3.1')
 
