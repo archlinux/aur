@@ -6,8 +6,8 @@
 ## GPG key: https://greenbone.net/GBCommunitySigningKey.asc
 
 pkgname=gvm-libs
-pkgver=23.20.1
-pkgrel=2
+pkgver=23.21.0
+pkgrel=1
 pkgdesc='greenbone-vulnerability-manager libraries'
 arch=('x86_64')
 url="https://github.com/greenbone/gvm-libs"
@@ -41,9 +41,9 @@ replaces=('openvas-libraries')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
         "$pkgname-$pkgver.tar.gz.asc::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz.asc"
         "0001-osp_timeout.patch")
-sha256sums=('66b8b4f0b212ae212d2992af79a5f6f9073cc41b9bb1d4330a2828ec8093acbf'
+sha512sums=('5ae1663dd8b675f311099a6972364f2ea367bac50b20c55d210c1dee6d4fd51bbd185b34ad3a3014d4b6980224742987a6fd857e831a99020f1bc56de3dc07d7'
             'SKIP'
-            '310429ef203446e3272a516b97bcc15ba86aedd453a60ffa19136d2b491e9c5e')
+            '7e695991acb8c34d987439c9e8d3b46030dce5c78b413cbf293442e4cb1df11e37a27f443cabf6c979261728828ed6d04339d8e20d4bb20826bbc1e2c94e3f3f')
 validpgpkeys=('8AE4BE429B60A59B311C2E739823FAA60ED1E580') # GVM Transfer Integrity
 
 

@@ -1,5 +1,5 @@
---- a/gvm-libs-23.20.1/osp/osp.h
-+++ b/gvm-libs-23.20.1/osp/osp.h
+--- a/gvm-libs-23.21.1/osp/osp.h
++++ b/gvm-libs-23.21.1/osp/osp.h
 @@ -71,7 +71,7 @@
  
  /* OSP Connection handling */
