@@ -1,6 +1,6 @@
 pkgbase = python-unsloth
 	pkgdesc = 2-5x faster LLM fine-tuning with 70% less memory
-	pkgver = 2026.11.13
+	pkgver = 2026.12.5
 	pkgrel = 1
 	url = https://github.com/unslothai/unsloth
 	arch = x86_64
@@ -38,7 +38,7 @@ pkgbase = python-unsloth
 	depends = glibc
 	depends = gcc-libs
 	depends = python
-	depends = python-unsloth-zoo>=2026.11.13
+	depends = python-unsloth-zoo>=2026.12.4
 	depends = python-pytorch>=2.4
 	depends = python-pytorch<2.16
 	depends = python-torchvision
@@ -98,6 +98,7 @@ pkgbase = python-unsloth
 	depends = python-pandas
 	depends = python-pyjwt
 	depends = python-starlette
+	depends = python-websockets>=15.0.1
 	depends = uvicorn
 	optdepends = git: clone external repositories for GGUF conversion and Studio audio workflows
 	optdepends = python-boto3: S3 datasets in Studio
@@ -113,10 +114,11 @@ pkgbase = python-unsloth
 	options = !strip
 	options = !debug
 	options = !lto
-	source = unsloth-78eece71b32af0ef9cb351ebae0999e34b33c5ff.tar.gz::https://github.com/unslothai/unsloth/archive/78eece71b32af0ef9cb351ebae0999e34b33c5ff.tar.gz
+	source = unsloth-fb0f1f547c730d062a947162e905b52dd6b3d611.tar.gz::https://github.com/unslothai/unsloth/archive/fb0f1f547c730d062a947162e905b52dd6b3d611.tar.gz
 	source = frontend-runtime-inventory.ts
 	source = frontend-vite.config.ts
 	source = arch-torchvision-pair.patch
+	source = optional-hub-kernels.patch
 	source = frontend-source-build.py
 	source = frontend-sources.json
 	source = frontend-dagre-package-lock.json
@@ -184,10 +186,11 @@ pkgbase = python-unsloth
 	source = oxc-notice-95ced5ecf1133fbf41d4.txt::https://raw.githubusercontent.com/oxc-project/oxc-index-vec/8e09fe324eb6df02f56e4eacdfac958930300380/LICENSE
 	source = oxc-notice-b05785f9f18e6716bab6.txt::https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/MIT.txt
 	source = oxc-notice-c71d239df91726fc519c.txt::https://raw.githubusercontent.com/cloudwego/sonic-rs/41ae6e8a5962da26eab34432d1412f35ea6d199e/licenses/LICENSE-sonic
-	sha256sums = 6628ebb16b46932dc408152c82d002650e188cdde36d40f87dbc384b5b7e83fd
+	sha256sums = 7d5aedf7766344e324a79a49e973e0b67584b32191353982f2980b2bf1384808
 	sha256sums = 25fd9c2f251904b0ff5547c3b6023b22295028ebb33d436f2070dc395965fe1a
 	sha256sums = 7a6a453af08875e984ef1addb673122b0232bf3979c282435a96111e1183aa3f
 	sha256sums = 6f76ab18ae09ee637f89058bedafcf3c031f31e289922e78e23d83af9c3b4fba
+	sha256sums = ded5f5458d2878726ff91831b759898777833726cec4fe7a39965e74a706d403
 	sha256sums = 96778c766519fd65650f00dc808fb7ae2bad49f4e0852ee03ec3addd6498533c
 	sha256sums = 4123d9e19553658e388a25e2377b4405dba4a80c98278c05da86977c19bb1f39
 	sha256sums = 5ccf5e89f69b80acbce09bff9a3a90ce38785b1c97b0eb25a6f3d33ec5a9f0c4

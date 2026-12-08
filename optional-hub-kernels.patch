@@ -1,0 +1,17 @@
+--- a/unsloth/models/loader.py
++++ b/unsloth/models/loader.py
+@@ -1249,4 +1249,5 @@
+     import functools
+     from transformers import PreTrainedModel
++    from transformers.utils import is_kernels_available
+ 
+     original = PreTrainedModel.from_pretrained.__func__
+@@ -1256,4 +1257,8 @@
+     @functools.wraps(original)
+     def wrapped(cls, *args, **kwargs):
++        # Transformers 5.26 enables Hub kernels by default even when absent.
++        if (kwargs.get("use_kernels") is None and kwargs.get("kernel_config") is None
++                and not is_kernels_available()):
++            kwargs["use_kernels"] = False
+         output = original(cls, *args, **kwargs)
+         # output_loading_info = True returns (model, info).

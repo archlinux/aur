@@ -2,10 +2,9 @@
 
 pkgname=python-unsloth
 _pkgname=unsloth
-pkgver=2026.11.13
-# Upstream's Studio tag corresponds to 2026.11.5. This later commit
-# contains the 2026.11.9 Python release version in unsloth/_version.py.
-_commit=78eece71b32af0ef9cb351ebae0999e34b33c5ff
+pkgver=2026.12.5
+# Pin the commit that introduces version 2026.12.5 in unsloth/_version.py.
+_commit=fb0f1f547c730d062a947162e905b52dd6b3d611
 _source="${_pkgname}-${_commit}"
 pkgrel=1
 pkgdesc="2-5x faster LLM fine-tuning with 70% less memory"
@@ -22,7 +21,7 @@ depends=(
     'glibc'
     'gcc-libs'
     'python'
-    'python-unsloth-zoo>=2026.11.13'
+    'python-unsloth-zoo>=2026.12.4'
     'python-pytorch>=2.4'
     'python-pytorch<2.16'
     'python-torchvision'
@@ -88,6 +87,7 @@ depends=(
     'python-pandas'
     'python-pyjwt'
     'python-starlette'
+    'python-websockets>=15.0.1'
     'uvicorn'
 )
 makedepends=(
@@ -130,6 +130,7 @@ source=(
     'frontend-runtime-inventory.ts'
     'frontend-vite.config.ts'
     'arch-torchvision-pair.patch'
+    'optional-hub-kernels.patch'
     'frontend-source-build.py'
     'frontend-sources.json'
     'frontend-dagre-package-lock.json'
@@ -199,10 +200,11 @@ source=(
     'oxc-notice-c71d239df91726fc519c.txt::https://raw.githubusercontent.com/cloudwego/sonic-rs/41ae6e8a5962da26eab34432d1412f35ea6d199e/licenses/LICENSE-sonic'
 )
 sha256sums=(
-    '6628ebb16b46932dc408152c82d002650e188cdde36d40f87dbc384b5b7e83fd'
+    '7d5aedf7766344e324a79a49e973e0b67584b32191353982f2980b2bf1384808'
     '25fd9c2f251904b0ff5547c3b6023b22295028ebb33d436f2070dc395965fe1a'
     '7a6a453af08875e984ef1addb673122b0232bf3979c282435a96111e1183aa3f'
     '6f76ab18ae09ee637f89058bedafcf3c031f31e289922e78e23d83af9c3b4fba'
+    'ded5f5458d2878726ff91831b759898777833726cec4fe7a39965e74a706d403'
     '96778c766519fd65650f00dc808fb7ae2bad49f4e0852ee03ec3addd6498533c'
     '4123d9e19553658e388a25e2377b4405dba4a80c98278c05da86977c19bb1f39'
     '5ccf5e89f69b80acbce09bff9a3a90ce38785b1c97b0eb25a6f3d33ec5a9f0c4'
@@ -279,6 +281,12 @@ prepare() {
     printf '%s  %s\n' 'bbfff7584a71e1775f8aef0a20efb983adcf70b8f1bf9376206c648f509e194d' "$srcdir/docs-ui-swagger-package-lock.json" | sha256sum -c -
     cd "$_source"
     patch -Np1 --fuzz=0 -i "$srcdir/arch-torchvision-pair.patch"
+    patch -Np1 --fuzz=0 -i "$srcdir/optional-hub-kernels.patch"
+    # The context panel now receives the render callback instead of a rendered node.
+    local _context_test=studio/frontend/tests/context-usage-compact.test.ts
+    grep -Fq 'renderPanel\(usage\)' "$_context_test"
+    sed -i 's/renderPanel\\(usage\\)/renderPanel\\(renderUsage\\)/' "$_context_test"
+    grep -Fq 'renderPanel\(renderUsage\)' "$_context_test"
     # TRL 0.28 exposes both a deprecated GKD shim and the experimental class.
     # Patch the actual class before the legacy walk can patch only its config.
     python - <<'PYGKD'
