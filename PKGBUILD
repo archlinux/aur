@@ -5,9 +5,9 @@
 
 pkgname=ffmpeg-amd-full
 pkgver=9.1
-pkgrel=1
+pkgrel=2
 _svt_hevc_ver='4181c9ee0611baefb40b4c0ed10023cfd837d522'
-_whispercpp_ver='1.9.5'
+_whispercpp_ver='1.9.6'
 pkgdesc='Complete solution to record, convert and stream audio and video (all possible features including libfdk-aac for AMD)'
 arch=('x86_64')
 url='https://ffmpeg.org/'
@@ -170,7 +170,7 @@ source=("https://ffmpeg.org/releases/ffmpeg-${pkgver}.tar.xz"{,.asc}
 sha256sums=('1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433'
             'SKIP'
             'SKIP'
-            'ff1a9053feb509ff9d7729703355541ae9690073a6b1c40eb692c962e0dc1720'
+            '7ab15dc88022d2425ad94dcffd8abbf1b6d7018089b4e48d6b40780738e0b445'
             '13132f22a475acd811a5610ffab08d6156d992b40dad0ddcacd8a76a9e8cdd74'
             'a164ebdc4d281352bf7ad1b179aae4aeb33f1191c444bed96cb8ab333c046f81'
             'bb16c7022349600f672f42e60c1133ce9a5956ef25dd81273f9ff1444c0eb7e7'
