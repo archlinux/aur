@@ -1,0 +1,15 @@
+pkgbase = dockerhub-mcp
+	pkgdesc = MCP server for Docker Hub image search, repository and tag management
+	pkgver = 0.19.0
+	pkgrel = 1
+	url = https://github.com/docker/hub-mcp
+	arch = any
+	license = Apache-2.0
+	makedepends = npm
+	depends = nodejs>=22
+	source = dockerhub-mcp-0.19.0.tar.gz::https://github.com/docker/hub-mcp/archive/refs/tags/dockerhub-mcp/v0.19.0.tar.gz
+	source = dockerhub-mcp.js
+	sha256sums = cf153d5efc0f1aa9a7ac1f67c1d96f42a16bd25e0f4bd1d6f92e9faaae799aed
+	sha256sums = c19451c9e1f120235bb463645d60271ca886a2aa865f200ccfd87850a36bc1db
+
+pkgname = dockerhub-mcp
