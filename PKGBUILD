@@ -1,13 +1,15 @@
 # Maintainer: Smoolak <smoolak@gmail.com>
 pkgname=python-transfer-queue
-pkgver=0.1.12
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Asynchronous streaming tensor data management for distributed training'
-arch=('any')
+arch=('x86_64')
+# Keep GCC LTO objects out of the Rust link and preserve wheel RECORD bytes.
+options=('!lto' '!strip')
 url='https://github.com/Ascend/TransferQueue'
 license=('Apache-2.0')
 depends=(
-    'python' 'python-cloudpickle' 'python-hydra-core' 'python-msgspec'
+    'gcc-libs' 'glibc' 'python' 'python-cloudpickle' 'python-hydra-core' 'python-msgspec'
     'python-numpy' 'python-omegaconf' 'python-prometheus_client>=0.20.0'
     # Public Hydra imports Packaging at runtime from hydra.version.
     'python-packaging'
@@ -22,16 +24,18 @@ depends=(
     'libunwind'
 )
 # Public Hydra imports pkg_resources while building. Pyvers uses pip.
-makedepends=('python-pkg-resources' 'python-pip' 'python-build' 'python-installer' 'python-setuptools>=61' 'python-wheel')
+makedepends=('python-pkg-resources' 'python-pip' 'python-build' 'python-installer' 'python-setuptools>=62.4' 'python-setuptools-rust>=1.10' 'python-wheel' 'cargo')
 checkdepends=('python-pytest>=7' 'python-pytest-asyncio>=0.20' 'python-pytest-mock')
 optdepends=('python-netifaces: network interface discovery for Yuanrong storage')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('cf232dbc9630b2c74dbb1c9d0de54c240c6e5d7fa29deacabdc7d842240eef89')
+sha256sums=('49aeadd82b80152e0b35909f22aa82716c729d06fd6c9336d269876e2ddb0206')
 
 prepare() {
     cd "TransferQueue-$pkgver"
-    # Only install the public package, not top-level tests/tutorial namespaces.
-    printf '\n[tool.setuptools.packages.find]\ninclude = ["transfer_queue*"]\n' >> pyproject.toml
+    # Package only the public namespace and require the Linux Rust extension.
+    sed -i '/^\[tool.setuptools.packages.find\]$/a include = ["transfer_queue*"]' pyproject.toml
+    sed -i 's/^optional = true$/optional = false/' pyproject.toml
+    CARGO_HOME="$srcdir/cargo-home" cargo fetch --locked
     # The upstream fixture mocks an optional module that need not exist.
     # create=True makes its attribute patch consistent with that premise.
     sed -i 's/"transfer_queue.storage.clients.yuanrong_client.datasystem", ds_mock)/"transfer_queue.storage.clients.yuanrong_client.datasystem", ds_mock, create=True)/' \
@@ -40,16 +44,19 @@ prepare() {
 
 build() {
     cd "TransferQueue-$pkgver"
-    python -m build --wheel --no-isolation
+    CARGO_HOME="$srcdir/cargo-home" CARGO_NET_OFFLINE=true \
+        python -m build --wheel --no-isolation
 }
 
 check() {
     cd "TransferQueue-$pkgver"
+    CARGO_HOME="$srcdir/cargo-home" cargo test --offline --locked -p tq-controller
     local site
     site=$(python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
     python -m installer --destdir="$srcdir/check-root" dist/*.whl
     cp -a tests "$srcdir/check-tests"
     cd "$srcdir"
+    PYTHONPATH="$srcdir/check-root$site" python -c 'import transfer_queue._controller_engine'
     # Real local Ray/ZMQ servers and the default SimpleStorage backend.
     # Upstream's hardware/optional-provider skip markers remain unchanged;
     # no CPU tests are deselected. No external Mooncake/Yuanrong cluster exists.

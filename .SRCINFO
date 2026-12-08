@@ -1,9 +1,9 @@
 pkgbase = python-transfer-queue
 	pkgdesc = Asynchronous streaming tensor data management for distributed training
-	pkgver = 0.1.12
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/Ascend/TransferQueue
-	arch = any
+	arch = x86_64
 	license = Apache-2.0
 	checkdepends = python-pytest>=7
 	checkdepends = python-pytest-asyncio>=0.20
@@ -12,8 +12,12 @@ pkgbase = python-transfer-queue
 	makedepends = python-pip
 	makedepends = python-build
 	makedepends = python-installer
-	makedepends = python-setuptools>=61
+	makedepends = python-setuptools>=62.4
+	makedepends = python-setuptools-rust>=1.10
 	makedepends = python-wheel
+	makedepends = cargo
+	depends = gcc-libs
+	depends = glibc
 	depends = python
 	depends = python-cloudpickle
 	depends = python-hydra-core
@@ -39,7 +43,9 @@ pkgbase = python-transfer-queue
 	depends = py-spy
 	depends = libunwind
 	optdepends = python-netifaces: network interface discovery for Yuanrong storage
-	source = python-transfer-queue-0.1.12.tar.gz::https://github.com/Ascend/TransferQueue/archive/refs/tags/v0.1.12.tar.gz
-	sha256sums = cf232dbc9630b2c74dbb1c9d0de54c240c6e5d7fa29deacabdc7d842240eef89
+	options = !lto
+	options = !strip
+	source = python-transfer-queue-0.2.0.tar.gz::https://github.com/Ascend/TransferQueue/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = 49aeadd82b80152e0b35909f22aa82716c729d06fd6c9336d269876e2ddb0206
 
 pkgname = python-transfer-queue
