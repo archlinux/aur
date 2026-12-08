@@ -1,19 +1,19 @@
 pkgbase = poshtui-bin
 	pkgdesc = Gems documentation browser for Ruby developers
-	pkgver = 0.44.0
+	pkgver = 0.44.1
 	pkgrel = 1
 	url = https://poshtui.com
 	license = custom
 	conflicts = posh
 	provides = posh
 	arch = aarch64
-	source_aarch64 = https://github.com/skatkov/homebrew-tap/releases/download/0.44.0/homebrew-tap_Linux_arm64.tar.gz
-	sha256sums_aarch64 = b9b36db55b55394ab3238a7b194aee67ad008fe884f63a725e4f5402f58bb1d2
+	source_aarch64 = https://github.com/skatkov/homebrew-tap/releases/download/0.44.1/homebrew-tap_Linux_arm64.tar.gz
+	sha256sums_aarch64 = f5d7c915c34ef8a8de1f827f6852c42874fc2a19b819506b49289bec692297a4
 	arch = i686
-	source_i686 = https://github.com/skatkov/homebrew-tap/releases/download/0.44.0/homebrew-tap_Linux_i386.tar.gz
-	sha256sums_i686 = e7e6092dcf06db1b28a36320e8526bd4ad293ae7148232d9590378f6f27827e2
+	source_i686 = https://github.com/skatkov/homebrew-tap/releases/download/0.44.1/homebrew-tap_Linux_i386.tar.gz
+	sha256sums_i686 = 0bf6abdc9f6693d0ceea76a83b3c60a7f6557e16d60ece188479f8f9acb68438
 	arch = x86_64
-	source_x86_64 = https://github.com/skatkov/homebrew-tap/releases/download/0.44.0/homebrew-tap_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = 155600633c7ce4976c4c4e8b3862860ce3c34bb16319b738d0568b8e562f9591
+	source_x86_64 = https://github.com/skatkov/homebrew-tap/releases/download/0.44.1/homebrew-tap_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 505f9fc85c4dc98d21fe2d7666e5e03dd934ecee302e998a25627303053470de
 	
 pkgname = poshtui-bin
