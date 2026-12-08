@@ -4,7 +4,7 @@
 pkgname=open-quickshare-bin
 _pkgname="${pkgname%-bin}"
 pkgver=0.19.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Complete Quick Share implementation for Linux with Bluetooth LE and Wi-Fi Direct"
 arch=('x86_64')
 url="https://github.com/ignotusbucius/${_pkgname}"
@@ -48,14 +48,10 @@ sha256sums=('9295e9efd2e1d7561d295280b74cca30c45a6a4ec02823cdedbb9a4fb300d2fd')
 
 package() {
   bsdtar -xf data.tar.* -C "$pkgdir/"
-  #Fix icon handling on Wayland. Binary, desktop file, and icons need to be the same name when using tauri.
-  mv "${pkgdir}/usr/bin/rquickshare" "${pkgdir}/usr/bin/open-quickshare"
-  cd "${pkgdir}/usr/share/icons/hicolor"
-  for _size in {32,128,256}
-  do
-	  _size2=${_size}
-	  [[ "256" = "${_size}" ]] && _size2="${_size}@2"
-	  mv ${_size}x${_size2}/apps/rquickshare.png ${_size}x${_size2}/apps/open-quickshare.png
+  # Ensure consistent application naming for Wayland icon handling.
+  mv "$pkgdir/usr/bin/rquickshare" "$pkgdir/usr/bin/$_pkgname"
+  for _icon in "$pkgdir"/usr/share/icons/hicolor/*/apps/rquickshare.png; do
+    mv "$_icon" "${_icon%/*}/$_pkgname.png"
   done
-  sed -i 's/rquickshare/open-quickshare/g' "$pkgdir/usr/share/applications/${_pkgname}.desktop"
+  sed -i "s/rquickshare/$_pkgname/g" "$pkgdir/usr/share/applications/${_pkgname}.desktop"
 }
