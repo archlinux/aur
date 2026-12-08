@@ -1,7 +1,7 @@
 pkgbase = luciole-git
 	pkgdesc = A smooth, native Wayland file manager with fast previews, tabs, split view and Miller columns
 	pkgver = 0.1.0.r0.g000000000
-	pkgrel = 7
+	pkgrel = 8
 	url = https://github.com/noctalia-dev/luciole
 	arch = x86_64
 	arch = aarch64
@@ -49,6 +49,7 @@ pkgbase = luciole-git
 	optdepends = gvfs-smb: SMB network locations
 	optdepends = gvfs-dnssd: WebDAV and DNS-SD network discovery
 	optdepends = gvfs-mtp: MTP support for phones and media devices
+	optdepends = gvfs-afc: AFC support for iPhones and iPads
 	optdepends = glib-networking: secure WebDAV (TLS)
 	optdepends = xdg-terminal-exec: automatic terminal selection
 	optdepends = xdg-desktop-portal: use Luciole as the Open and Save file picker
