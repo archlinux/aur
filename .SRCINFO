@@ -1,6 +1,6 @@
 pkgbase = telltale-bin
 	pkgdesc = DNS resolver and ad blocker that explains every answer
-	pkgver = 0.10.0
+	pkgver = 0.11.0
 	pkgrel = 1
 	url = https://github.com/paimonsoror/telltaledns
 	arch = x86_64
@@ -10,13 +10,13 @@ pkgbase = telltale-bin
 	conflicts = telltale
 	options = !strip
 	options = !debug
-	source = telltale-0.10.0-LICENSE-MIT::https://raw.githubusercontent.com/paimonsoror/telltaledns/v0.10.0/LICENSE-MIT
-	source = telltale-0.10.0-LICENSE-APACHE::https://raw.githubusercontent.com/paimonsoror/telltaledns/v0.10.0/LICENSE-APACHE
+	source = telltale-0.11.0-LICENSE-MIT::https://raw.githubusercontent.com/paimonsoror/telltaledns/v0.11.0/LICENSE-MIT
+	source = telltale-0.11.0-LICENSE-APACHE::https://raw.githubusercontent.com/paimonsoror/telltaledns/v0.11.0/LICENSE-APACHE
 	sha256sums = 66f7b38e2ff61ec4928cdbba1ef4588986ff903ad85d90756c9dad1e87d9e5b3
 	sha256sums = cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-	source_x86_64 = telltale-0.10.0-x86_64::https://github.com/paimonsoror/telltaledns/releases/download/v0.10.0/telltale-x86_64-linux
-	sha256sums_x86_64 = d3b1a4e255bf8f2509a7c79f1891ccee0420d2319b0742c65039a481874c253d
-	source_aarch64 = telltale-0.10.0-aarch64::https://github.com/paimonsoror/telltaledns/releases/download/v0.10.0/telltale-aarch64-linux
-	sha256sums_aarch64 = b213712755d34ee2d9e8de71ff7e962e4c58f16f55dbb75026ac4ae934caa4ec
+	source_x86_64 = telltale-0.11.0-x86_64::https://github.com/paimonsoror/telltaledns/releases/download/v0.11.0/telltale-x86_64-linux
+	sha256sums_x86_64 = d529d2d7943771bfbb3bac9d5bce1ab3e9bf75eb07242603fd70dad21cf81316
+	source_aarch64 = telltale-0.11.0-aarch64::https://github.com/paimonsoror/telltaledns/releases/download/v0.11.0/telltale-aarch64-linux
+	sha256sums_aarch64 = 176964330f4bd9db81a26b55f950f727c41d34d2028ea6917cfa32d8f225c2ad
 
 pkgname = telltale-bin
