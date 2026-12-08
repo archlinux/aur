@@ -2,7 +2,7 @@
 # Maintainer: tee < teeaur at duck dot com >
 pkgname=ecode-bin
 pkgver=0.9.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Lightweight multi-platform code editor designed for modern hardware with a focus on responsiveness and performance"
 url="https://github.com/SpartanJ/ecode"
 license=(MIT)
@@ -11,9 +11,9 @@ depends=(glibc bash libelf libglvnd hicolor-icon-theme sdl2)
 provides=(ecode)
 conflicts=(ecode)
 source=("$url/raw/ecode-$pkgver/LICENSE")
-source_x86_64=("$url/releases/download/ecode-$pkgver/ecode-linux-$pkgver-$arch.tar.gz")
+source_x86_64=("ecode-$pkgver-$pkgrel.tgz::$url/releases/download/ecode-$pkgver/ecode-linux-$pkgver-$arch.tar.gz")
 sha256sums=('SKIP')
-sha256sums_x86_64=('2806d68aa08e81e89eabd1c5eb440b6711a7758e08e2cd24138ea242a4354ade')
+sha256sums_x86_64=('8683b4542d409c01e7abb1d38d3a33001bbbdf250a5d4ce5bedd1da89ca45db7')
 
 package() {
   install -Dm755 ecode/{ecode,ecode.bin} -t "$pkgdir/opt/$pkgname/"

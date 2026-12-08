@@ -1,7 +1,7 @@
 pkgbase = ecode-bin
 	pkgdesc = Lightweight multi-platform code editor designed for modern hardware with a focus on responsiveness and performance
 	pkgver = 0.9.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/SpartanJ/ecode
 	arch = x86_64
 	license = MIT
@@ -15,7 +15,7 @@ pkgbase = ecode-bin
 	conflicts = ecode
 	source = https://github.com/SpartanJ/ecode/raw/ecode-0.9.0/LICENSE
 	sha256sums = SKIP
-	source_x86_64 = https://github.com/SpartanJ/ecode/releases/download/ecode-0.9.0/ecode-linux-0.9.0-x86_64.tar.gz
-	sha256sums_x86_64 = 2806d68aa08e81e89eabd1c5eb440b6711a7758e08e2cd24138ea242a4354ade
+	source_x86_64 = ecode-0.9.0-2.tgz::https://github.com/SpartanJ/ecode/releases/download/ecode-0.9.0/ecode-linux-0.9.0-x86_64.tar.gz
+	sha256sums_x86_64 = 8683b4542d409c01e7abb1d38d3a33001bbbdf250a5d4ce5bedd1da89ca45db7
 
 pkgname = ecode-bin
