@@ -1,9 +1,9 @@
 # Maintainer: Julien Virey <julien.virey@gmail.com>
 
 pkgname=handy
-pkgver=0.10.2
+pkgver=0.10.3
 # git rev-parse "v$pkgver"
-_tag=a822741f9c697b6f6a00c557e4817bf59ae70867
+_tag=bd77b22ee33231114da09aff91b37810b9d0e955
 pkgrel=1
 pkgdesc="Open source and extensible speech-to-text application that works completely offline"
 arch=(x86_64 aarch64)
@@ -52,7 +52,7 @@ source=(
   "$pkgname-$pkgver::git+$url.git#tag=$_tag"
 )
 conflicts=("$pkgname-bin")
-sha256sums=('620b5b046a1f98ed4b4c835c9154bf7137b7316d6fba7fb18815ac9776603243')
+sha256sums=('82d331ebd6051bfff2d96e732c354f466e866f2452dd4aa6116dd84608360490')
 
 build() {
   cd "$pkgname-$pkgver"
