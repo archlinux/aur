@@ -1,7 +1,7 @@
 # Maintainer: Christos Longros <chris.longros@gmail.com>
 
 _pkgname=secretbase
-_pkgver=1.3.1
+_pkgver=1.4.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -12,9 +12,12 @@ license=('MIT')
 depends=(
   r
 )
+optdepends=(
+  r-testthat
+)
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('0cb59852ea54b9d99e85fd04708a7364')
-b2sums=('12b555a46aa426aae87db5a3ca6e1951e6265083c500318a90df2d3914a885a939b67229bdc1725b370bda765d0d50fb3c78ae2730508b7674251b645cff81a4')
+md5sums=('e7ee045af6950e4cc6edc76ef9428d4d')
+b2sums=('e7070165645d8876f4713145d0445c5527e26dd8fb1bd2148ec851ecbbf14e07072712431be205b6efd8ba6b2d1ddab6c6864abd11207b96005d8bd2d45e7666')
 
 build() {
   mkdir build
