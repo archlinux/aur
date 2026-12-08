@@ -1,6 +1,6 @@
 pkgbase = ostt
 	pkgdesc = Open Speech-to-Text: Terminal application for recording and transcribing audio
-	pkgver = 0.0.39
+	pkgver = 0.0.40
 	pkgrel = 1
 	url = https://github.com/kristoferlund/ostt
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = ostt
 	optdepends = ffmpeg: Audio formats OSTT does not read or write itself, such as AMR, WMA and MP3 recordings
 	options = !lto
 	options = !debug
-	source = ostt-0.0.39.tar.gz::https://github.com/kristoferlund/ostt/archive/refs/tags/v0.0.39.tar.gz
-	sha256sums = ff07a30deb0e8b6461fe86e748b6dc9558c4a01116adbf405da00bdb2ea68a20
+	source = ostt-0.0.40.tar.gz::https://github.com/kristoferlund/ostt/archive/refs/tags/v0.0.40.tar.gz
+	sha256sums = ba1507b6fec112c6aa31094ad9eb732b7b1353f369efa54785dc58158f898092
 
 pkgname = ostt
