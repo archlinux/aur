@@ -1,12 +1,12 @@
 pkgbase = apache-mime4j
 	pkgdesc = Apache JAMES Mime4j
-	pkgver = 0.8.15
+	pkgver = 0.8.16
 	pkgrel = 1
 	url = http://james.apache.org/
 	arch = x86_64
 	license = Apache-2.0
 	depends = java-runtime
-	source = https://www.apache.org/dyn/closer.lua/james/mime4j/0.8.15/apache-mime4j-core-0.8.15.jar
-	sha256sums = 96919d5180985a92350943be0854307abc0349ad8276eff5cdf05331794035c1
+	source = https://www.apache.org/dyn/closer.lua/james/mime4j/0.8.16/apache-mime4j-core-0.8.16.jar
+	sha256sums = a9f71b3857aba724afbd83410d908629aa499a554ab96165538b576f6d334fa4
 
 pkgname = apache-mime4j

@@ -1,7 +1,7 @@
 # Maintainer: robertfoster
 
 pkgname=apache-mime4j
-pkgver=0.8.15 # renovate: datasource=maven depName=org.apache.james:apache-mime4j-core
+pkgver=0.8.16 # renovate: datasource=maven depName=org.apache.james:apache-mime4j-core
 pkgrel=1
 pkgdesc="Apache JAMES Mime4j"
 arch=('x86_64')
@@ -15,4 +15,4 @@ package() {
     -t "${pkgdir}/usr/share/java/${pkgname}"
 }
 
-sha256sums=('96919d5180985a92350943be0854307abc0349ad8276eff5cdf05331794035c1')
+sha256sums=('a9f71b3857aba724afbd83410d908629aa499a554ab96165538b576f6d334fa4')
