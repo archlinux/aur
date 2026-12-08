@@ -2,7 +2,7 @@
 # Builds latch from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-latch
 _app=latch
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="A Wayland lock screen with a blurred wallpaper, a clock and a quote of the day"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ makedepends=('cargo')
 conflicts=('latch')
 backup=('etc/pam.d/latch')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('06057452a919cebca17ff4e1e0db8f1ce75ec1703db8994af90d1c69e71a1775')
+sha256sums=('36fcdb62abf37ae6a30cc3f1b3c0a1edae3bff3dacd899e0fec846278ebbfdfa')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
@@ -39,6 +39,7 @@ package() {
   install -Dm755 target/release/latch "$pkgdir/usr/bin/latch"
   install -Dm644 apps/latch/assets/pam "$pkgdir/etc/pam.d/latch"
   install -Dm644 apps/latch/assets/latch.desktop "$pkgdir/usr/share/applications/latch.desktop"
+  install -Dm644 apps/latch/assets/latch.shortcuts "$pkgdir/usr/share/beacon/shortcuts/latch.shortcuts"
   for s in 32 48 64 128 256 512; do
     install -Dm644 "apps/latch/assets/icons/latch-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/latch.png"
   done
