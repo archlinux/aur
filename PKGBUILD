@@ -2,7 +2,7 @@
 # Maintainer: Bruno Bollos Correa <bollos (at) outlook (dot) com (dot) br>
 
 pkgname=libremines
-pkgver=2.3.0
+pkgver=3.1.0
 pkgrel=1
 pkgdesc="A Free/Libre and Open Source Software Qt based Minesweeper game available for GNU/Linux and FreeBSD"
 arch=('x86_64')
@@ -14,7 +14,7 @@ makedepends=('cmake' 'qt6-base' 'qt6-svg' 'qt6-multimedia')
 provides=('libremines')
 conflicts=('libremines')
 source=("LibreMines-$pkgver.tar.gz::https://github.com/Bollos00/LibreMines/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('41a60f532ff43995071ad3e0b2b11c6dcfe81b1c23236fde207268390a8fb196')
+sha256sums=('ab75013750b7f31c0b88cb39ccdc511c270bff5e3c3ed0ea1e38e2cfe6472cf4')
 
 build() {
 	cd $srcdir/LibreMines-$pkgver
