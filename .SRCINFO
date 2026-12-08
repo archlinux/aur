@@ -1,17 +1,17 @@
 pkgbase = nordwand-mono
 	pkgdesc = Compact monospace neo-grotesque font designed for developers
-	pkgver = 1.6.0
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://github.com/tywr/Nordwand-Mono
 	install = nordwand-mono.install
 	arch = any
 	license = OFL-1.1
 	depends = fontconfig
-	source = NordwandMono-TTF-1.6.0.zip::https://github.com/tywr/Nordwand-Mono/releases/download/1.6.0/NordwandMono-TTF.zip
-	source = NordwandMono-OTF-1.6.0.zip::https://github.com/tywr/Nordwand-Mono/releases/download/1.6.0/NordwandMono-OTF.zip
-	source = LICENSE-FONT-1.6.0.txt::https://raw.githubusercontent.com/tywr/Nordwand-Mono/1.6.0/LICENSE-FONT.txt
-	sha256sums = 0ffbee5520ac436cba7cd7971c3d2d83ab6f52f3d61ae0da1fc0293c5428ae2b
-	sha256sums = 5bf51d39735322dbf1bfe545cd288d47f72ed19017dc1de00fab6205ce8afa04
+	source = NordwandMono-TTF-2.0.0.zip::https://github.com/tywr/Nordwand-Mono/releases/download/2.0.0/NordwandMono-TTF.zip
+	source = NordwandMono-OTF-2.0.0.zip::https://github.com/tywr/Nordwand-Mono/releases/download/2.0.0/NordwandMono-OTF.zip
+	source = LICENSE-FONT-2.0.0.txt::https://raw.githubusercontent.com/tywr/Nordwand-Mono/2.0.0/LICENSE-FONT.txt
+	sha256sums = e30484bfdebb34e284fba0fb5b77c03df8e0b5240141c7b2c61f9dbdfa62c035
+	sha256sums = e878d637e6b009bb6326b15d9013c615c83e7806f56beae4f415fd61742b9039
 	sha256sums = e0e493edae714ad5bb243a346f3fd45ecdd94a00584118297f2d05e0f6187d38
 
 pkgname = ttf-nordwand-mono

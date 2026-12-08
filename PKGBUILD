@@ -1,7 +1,7 @@
 # Maintainer: Sebastian Korotkiewicz <skorotkiewicz@gmail.com>
 pkgbase=nordwand-mono
 pkgname=('ttf-nordwand-mono' 'otf-nordwand-mono')
-pkgver=1.6.0
+pkgver=2.0.0
 pkgrel=1
 pkgdesc="Compact monospace neo-grotesque font designed for developers"
 arch=('any')
@@ -15,8 +15,8 @@ source=(
   "NordwandMono-OTF-$pkgver.zip::$url/releases/download/$pkgver/NordwandMono-OTF.zip"
   "LICENSE-FONT-$pkgver.txt::https://raw.githubusercontent.com/tywr/Nordwand-Mono/$pkgver/LICENSE-FONT.txt"
 )
-sha256sums=('0ffbee5520ac436cba7cd7971c3d2d83ab6f52f3d61ae0da1fc0293c5428ae2b'
-            '5bf51d39735322dbf1bfe545cd288d47f72ed19017dc1de00fab6205ce8afa04'
+sha256sums=('e30484bfdebb34e284fba0fb5b77c03df8e0b5240141c7b2c61f9dbdfa62c035'
+            'e878d637e6b009bb6326b15d9013c615c83e7806f56beae4f415fd61742b9039'
             'e0e493edae714ad5bb243a346f3fd45ecdd94a00584118297f2d05e0f6187d38')
 
 package_ttf-nordwand-mono() {
