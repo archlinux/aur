@@ -1,7 +1,8 @@
 pkgbase = radicle-desktop-git
 	pkgdesc = Radicle desktop app (Git version)
-	pkgver = 0.28.0.r1046.g45b3ac690
+	pkgver = 0.20.0.r0.gfdd846efb
 	pkgrel = 1
+	epoch = 1
 	url = https://desktop.radicle.dev/
 	arch = x86_64
 	license = GPL-3.0-only
@@ -27,7 +28,7 @@ pkgbase = radicle-desktop-git
 	depends = libsoup
 	depends = pango
 	depends = webkit2gtk-4.1
-	source = radicle-explorer::git+https://seed.radicle.dev/z4V1sjrXqjvFdnCUbxPFqd5p4DtH5.git
+	source = radicle-gui::git+https://seed.radicle.dev/z4V1sjrXqjvFdnCUbxPFqd5p4DtH5.git
 	sha256sums = SKIP
 
 pkgname = radicle-desktop-git

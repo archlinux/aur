@@ -2,7 +2,8 @@
 # Contributor: Thomas Scholtes <geigerzaehler@axiom.fm>
 
 pkgname=radicle-desktop-git
-pkgver=0.28.0.r1046.g45b3ac690
+epoch=1
+pkgver=0.20.0.r0.gfdd846efb
 pkgrel=1
 pkgdesc='Radicle desktop app (Git version)'
 arch=('x86_64')
@@ -38,27 +39,38 @@ makedepends=(
 _node="seed.radicle.dev"
 _rid="rad:z4V1sjrXqjvFdnCUbxPFqd5p4DtH5"
 source=(
-  # radicle-desktop is maintained in radicle-explorer's repository
-  "radicle-explorer::git+https://$_node/${_rid#rad:}.git"
+  "radicle-gui::git+https://$_node/${_rid#rad:}.git"
 )
 sha256sums=('SKIP')
 
 pkgver() {
-  cd radicle-explorer
+  cd radicle-gui
 
-  git describe --long --tags | sed -r 's#^releases/##; s/^v//; s/-rc\./rc/; s/[^-]*-g/r&/; s/-/./g'
+  git describe --long --tags --match 'releases/desktop/*' | sed -r 's#^releases/desktop/##; s/^v//; s/-rc\./rc/; s/[^-]*-g/r&/; s/-/./g'
 }
 
 prepare() {
-  cd radicle-explorer/desktop
+  cd radicle-gui
+
+  # translate the npm workspace into a pnpm workspace
+  # NOTE: workspace dependencies are declared by plain version, not `workspace:`
+  jq '{
+    packages: .workspaces,
+    overrides: .overrides,
+    linkWorkspacePackages: true,
+  }' package.json >pnpm-workspace.yaml
 
   # use cargo-tauri rather than downloading random blobs off Internet
   sed -r '\|@tauri-apps/cli|d' \
-    -i package.json
+    -i desktop/package.json
 
   pnpm import
   pnpm install \
+    --frozen-lockfile \
+    --filter 'radicle-desktop...' \
     --dangerously-allow-all-builds
+
+  cd desktop
   cargo fetch --locked --target "$(rustc --print host-tuple)"
 
   # disable ad-hoc pre-build script (we do it by hand in build(), see below)
@@ -76,7 +88,7 @@ prepare() {
 }
 
 build() {
-  cd radicle-explorer/desktop
+  cd radicle-gui/desktop
 
   # _Disable_ cross-toolchain LTO because we are using different toolchains
   # for C/C++ and Rust code (i.e., LLVM LTO is incompatible with GCC LTO).
@@ -98,7 +110,7 @@ package() {
     radicle-node
   )
 
-  cd radicle-explorer/desktop
+  cd radicle-gui/desktop
   cp -vdR --preserve=mode,timestamps \
     target/release/bundle/deb/*/data \
     -T "$pkgdir"
