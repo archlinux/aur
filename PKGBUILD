@@ -2,14 +2,14 @@
 # Co-Maintainer: Lukas Grossar <lukasgrossar@gmail.com>
 
 pkgname=k0s-bin
-pkgver=1.37.3+k0s.1
+pkgver=1.37.3+k0s.0
 pkgrel=1
 pkgdesc="k0s - Zero Friction Kubernetes"
 arch=('x86_64')
 url="https://github.com/k0sproject/k0s"
 license=('Apache-2.0')
 source=("https://github.com/k0sproject/k0s/releases/download/v${pkgver}/k0s-v${pkgver}-amd64")
-sha256sums=('4770cf89ff45e43292819f6e3a02a25a453bc750c777f6f7ad2de335f3f41df5')
+sha256sums=('1104c14987757196b9b7966714aa10bed9a6608cdb5b7f8313d5a9ae709c6840')
 options=(!strip)
 
 package() {
