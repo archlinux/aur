@@ -3,7 +3,7 @@ _appname=ratssearch
 pkgname="${_appname//ss/s-s}-bin"
 _pkgname=RatsSearch
 pkgver=2.3.7
-pkgrel=1
+pkgrel=2
 pkgdesc="BitTorrent P2P multi-platform search engine for Desktop and Web servers with integrated torrent client."
 arch=('x86_64')
 url="https://github.com/librats/rats-search"
@@ -28,6 +28,9 @@ depends=(
 	'xcb-util-image'
 	'pcre2'
 )
+makedepends=(
+	'imagemagick'
+)
 source=(
 	"${pkgname%-bin}-${pkgver}-x86_64.AppImage::${url}/releases/download/v${pkgver}/${_pkgname}-Linux-x64-v${pkgver}.AppImage"
 	"LICENSE-${pkgver}::https://raw.githubusercontent.com/librats/rats-search/v${pkgver}/LICENSE"
@@ -35,18 +38,29 @@ source=(
 )
 sha256sums=('1efe7f80d908af28799c1367395e7f809b1d65a32002b3462b31373bc2563aa5'
 			'fa6a25af037d88ee811669579da9674e5694611599600b11e691115054f6fe2f'
-			'216b754c5be3b7d33ebc915743a3bc4d6663a63b0a07468c88cc26bf20908cb4')
-_install_icons() {
-	local _s="${1:-$srcdir}" _n="${pkgname%-bin}" _i _e _z
-	while IFS= read -r -d '' _i; do
-		_e=${_i##*.}
-		_z=$(printf %s "${_i%/*}"|grep -oE '[0-9]+x[0-9]+(@[0-9]+x?)?|scalable'|tail -n1)
-		[[ $_z ]] || _z=$([[ $_e == svg ]]&&echo scalable||od -An -tx1 -j16 -N8 "$_i"| \
-		{ read a b c d e f g h; printf %dx%d 0x$a$b$c$d 0x$e$f$g$h; })
-		[[ $_z =~ ^[0-9]+x[0-9]+(@[0-9]+x?)?$ || $_z == scalable ]]||_z=scalable
-		install -Dm644 "$_i" "$pkgdir/usr/share/icons/hicolor/$_z/apps/$_n.$_e"
-	done < <(find "$_s" \( -path '*/share/icons/*' -o -path '*/share/pixmaps/*' \
-		-o -path '*entries/icons/*' \) -type f \( -name '*.png' -o -name '*.svg' \) -print0 2>/dev/null)
+			'11bcb7be9276fdd5bf485e04d3fc589c1dbc6a08c1812451cc93f804ae606645')
+_generate_icons() {
+	local _src="${srcdir}/squashfs-root/usr/share/icons/hicolor/512x512/apps/${_appname}.png"
+	local _size _max _sizes=()
+	_max=$(magick identify -format '%[fx:min(w,h)]' "${_src}") || return 1
+	for (( _size = 16; _size <= _max; _size *= 2 )); do
+		_sizes+=("$_size")
+		if (( _size <= 64 && _size * 3 / 2 <= _max )); then
+			_sizes+=("$((_size * 3 / 2))")
+		fi
+	done
+	for _size in "${_sizes[@]}"; do
+		install -d "${pkgdir}/usr/share/icons/hicolor/${_size}x${_size}/apps"
+		magick "${_src}" \
+			-background none \
+			-filter Lanczos \
+			-resize "${_size}x${_size}^" \
+			-gravity center \
+			-extent "${_size}x${_size}" \
+			-strip \
+			-define png:compression-level=9 \
+			"${pkgdir}/usr/share/icons/hicolor/${_size}x${_size}/apps/${pkgname%-bin}.png"
+	done
 }
 prepare() {
 	sed -i -e "
@@ -75,7 +89,7 @@ package() {
 	done
 	cp -a "${srcdir}/squashfs-root/usr/plugins" "${pkgdir}/usr/lib/${pkgname%-bin}"
 	cp -a "${srcdir}/squashfs-root/usr/translations" "${pkgdir}/usr/lib/${pkgname%-bin}"
-	_install_icons
+	_generate_icons
 	install -Dm644 "${srcdir}/squashfs-root/usr/share/applications/${_appname}.desktop" "${pkgdir}/usr/share/applications/${pkgname%-bin}.desktop"
 	install -Dm644 "${srcdir}/LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }

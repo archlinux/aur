@@ -1,10 +1,11 @@
 pkgbase = rats-search-bin
 	pkgdesc = BitTorrent P2P multi-platform search engine for Desktop and Web servers with integrated torrent client.
 	pkgver = 2.3.7
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/librats/rats-search
 	arch = x86_64
 	license = MIT
+	makedepends = imagemagick
 	depends = libx11
 	depends = libglvnd
 	depends = hicolor-icon-theme
@@ -28,6 +29,6 @@ pkgbase = rats-search-bin
 	source = rats-search.sh
 	sha256sums = 1efe7f80d908af28799c1367395e7f809b1d65a32002b3462b31373bc2563aa5
 	sha256sums = fa6a25af037d88ee811669579da9674e5694611599600b11e691115054f6fe2f
-	sha256sums = 216b754c5be3b7d33ebc915743a3bc4d6663a63b0a07468c88cc26bf20908cb4
+	sha256sums = 11bcb7be9276fdd5bf485e04d3fc589c1dbc6a08c1812451cc93f804ae606645
 
 pkgname = rats-search-bin

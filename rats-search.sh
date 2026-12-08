@@ -1,7 +1,7 @@
 #!/bin/bash
 set -o pipefail
 _APPDIR="/usr/lib/@appname@"
-_RUNNAME="${_APPDIR}/@runname@"
+_RUNNAME="${_APPDIR}/bin/@runname@"
 export PATH="${_APPDIR}${PATH:+:$PATH}"
 export LD_LIBRARY_PATH="${_APPDIR}:${_APPDIR}/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export QT_PLUGIN_PATH="${_APPDIR}/plugins${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}"
