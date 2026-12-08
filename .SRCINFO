@@ -1,0 +1,21 @@
+pkgbase = luster-ko-git
+	pkgdesc = Drawing and image processing software using Python scripts
+	pkgver = 0.1.8.r3.g7f16631
+	pkgrel = 1
+	url = https://github.com/aliakseis/luster-ko
+	arch = any
+	license = MIT
+	makedepends = git
+	makedepends = cmake
+	makedepends = make
+	makedepends = vulkan-headers
+	makedepends = oxipng
+	depends = qt6-base
+	depends = libglvnd
+	depends = libcups
+	depends = python
+	provides = luster-ko
+	source = git+https://github.com/aliakseis/luster-ko.git
+	sha256sums = SKIP
+
+pkgname = luster-ko-git
