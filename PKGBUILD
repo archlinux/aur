@@ -6,7 +6,7 @@ pkgname=kazakov_simple_components
 pkgver=4.83
 pkgrel=3
 pkgdesc="A set of low-level Ada components by Dmitri Kazakov."
-arch=(i686 x86_64)
+arch=(x86_64)
 url=https://www.dmitry-kazakov.de/ada/components.htm
 license=('GPL-2.0-or-later WITH GNAT-exception')
 
