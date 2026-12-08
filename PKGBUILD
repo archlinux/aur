@@ -3,8 +3,8 @@
 # Contributor: MrHacker <kmunoz@condorbs.net>
 
 pkgname=mssql-server-fts
-pkgver=17.0.5065.9
-_remRevision=3
+pkgver=17.0.5075.4
+_remRevision=4
 _prodver=${pkgver}-${_remRevision}
 pkgrel=1
 pkgdesc="Microsoft SQL Server 2025 Full Text Search"
@@ -21,7 +21,7 @@ license=('LicenseRef-Microsoft-SQL-Server-EULA')
 _debfile="${pkgname}_${_prodver}_amd64.deb"
 source=("https://packages.microsoft.com/ubuntu/24.04/mssql-server-2025/pool/main/m/${pkgname}/${_debfile}")
 noextract=("${_debfile}")
-sha256sums=('ae31f20bb1f868f3096b2b60d60f8562b5e31b208815d65e27829cf9282b7360')
+sha256sums=('efb86a0cdc6910f187655ef9294da41ed40164b3c66e73ceaedf82925cd51e23')
 
 # The .sfp is loaded into the engine process, so it has to match the engine
 # build exactly. Declared at the top level, not inside package(), so that

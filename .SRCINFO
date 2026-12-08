@@ -1,16 +1,16 @@
 pkgbase = mssql-server-fts
 	pkgdesc = Microsoft SQL Server 2025 Full Text Search
-	pkgver = 17.0.5065.9
+	pkgver = 17.0.5075.4
 	pkgrel = 1
 	url = https://learn.microsoft.com/en-us/sql/linux/sql-server-linux-overview?view=sql-server-ver17
 	install = mssql-server-fts.install
 	arch = x86_64
 	license = LicenseRef-Microsoft-SQL-Server-EULA
-	depends = mssql-server=17.0.5065.9
-	noextract = mssql-server-fts_17.0.5065.9-3_amd64.deb
+	depends = mssql-server=17.0.5075.4
+	noextract = mssql-server-fts_17.0.5075.4-4_amd64.deb
 	options = !strip
 	options = !debug
-	source = https://packages.microsoft.com/ubuntu/24.04/mssql-server-2025/pool/main/m/mssql-server-fts/mssql-server-fts_17.0.5065.9-3_amd64.deb
-	sha256sums = ae31f20bb1f868f3096b2b60d60f8562b5e31b208815d65e27829cf9282b7360
+	source = https://packages.microsoft.com/ubuntu/24.04/mssql-server-2025/pool/main/m/mssql-server-fts/mssql-server-fts_17.0.5075.4-4_amd64.deb
+	sha256sums = efb86a0cdc6910f187655ef9294da41ed40164b3c66e73ceaedf82925cd51e23
 
 pkgname = mssql-server-fts
