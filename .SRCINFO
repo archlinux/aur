@@ -1,15 +1,18 @@
 pkgbase = sphinxcontrib-adadomain
 	pkgdesc = Adds Ada domain support to Sphinx.
 	pkgver = 26.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/AdaCore/sphinxcontrib-adadomain
 	arch = any
 	license = BSD-2-Clause
 	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
 	makedepends = python-setuptools
+	makedepends = python-wheel
 	depends = python-sphinx
 	optdepends = libadalang: for parsing Ada declarations in the documented sources
-	source = git+https://github.com/AdaCore/sphinxcontrib-adadomain.git#branch=26.1
+	source = git+https://github.com/AdaCore/sphinxcontrib-adadomain.git#commit=9edb4cb25f76a5d7e489013e5e8264dc14e541d4
 	sha256sums = SKIP
 
 pkgname = sphinxcontrib-adadomain
