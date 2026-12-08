@@ -1,0 +1,22 @@
+pkgbase = ascend-bin
+	pkgdesc = Android System Control & ENhanced Debloater (prebuilt Debian binary)
+	pkgver = 1.3.0
+	pkgrel = 1
+	url = https://github.com/rootLocalGhost/A.S.C.E.N.D
+	arch = x86_64
+	license = MIT
+	makedepends = libarchive
+	depends = glibc
+	depends = gcc-libs
+	depends = gtk3
+	depends = webkit2gtk-4.1
+	optdepends = android-tools: adb and fastboot when the app has not downloaded its own platform-tools
+	provides = ascend
+	conflicts = ascend
+	noextract = A.S.C.E.N.D._1.3.0_amd64.deb
+	options = !strip
+	options = !debug
+	source = A.S.C.E.N.D._1.3.0_amd64.deb::https://github.com/rootLocalGhost/A.S.C.E.N.D/releases/download/v2.0.0/A.S.C.E.N.D._1.3.0_amd64.deb
+	sha256sums = 54378ea6032ddf75c65599d56fc55d5aff9c3601219c67ea4678b2cc5595d6ff
+
+pkgname = ascend-bin
