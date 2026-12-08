@@ -1,6 +1,6 @@
 pkgbase = wireshark-oqs
 	pkgdesc = Network traffic and protocol analyzer/sniffer
-	pkgver = 4.7.4
+	pkgver = 5.0.0
 	pkgrel = 1
 	url = https://www.wireshark.org/
 	arch = x86_64
@@ -54,12 +54,12 @@ pkgbase = wireshark-oqs
 	makedepends = zlib-ng
 	makedepends = zstd
 	options = !emptydirs
-	source = git+https://gitlab.com/wireshark/wireshark.git#tag=v4.7.4
+	source = git+https://gitlab.com/wireshark/wireshark.git#tag=v5.0.0
 	source = git+https://github.com/open-quantum-safe/oqs-provider.git#tag=refs/tags/0.12.0
 	source = https://raw.githubusercontent.com/open-quantum-safe/oqs-demos/5c693d8cb39e078d6cf775c4c392365d619d3191/wireshark/qsc_template.jinja2
 	source = https://raw.githubusercontent.com/open-quantum-safe/oqs-demos/5c693d8cb39e078d6cf775c4c392365d619d3191/wireshark/generate_qsc_header.py
 	source = wireshark.sysusers
-	b2sums = 742ca5c9cca76592c2f4f784faf7dff000857bee572450079459c7882ff8eddbd1a0e2f49c5be86f67eeb76e4ce86ccfe589343b8c846a38cee93733cfdadb98
+	b2sums = 6f99c985a7c9cc80a587dcad43ae5dbdf8527b34702b9d193cd54c00073b4be255b84652e0ce13d4161f8bd09e447e1ac796a429cbba1260d0b667d4709b4448
 	b2sums = 96b5959d64da8c406ff59c5ee48b7d992221dcdda26a3f83482bb654fb967c696f08e5143ec20efd18f23b2c3de01403ec0feb78dbfb2bbc66b6c5d3d08a3af1
 	b2sums = 8061cdb5ddce084be6566b57bf21f9281ff9cb7ffd986c1968d60e46624afb1a6e9aff02bf0cf065a89b868bc6ab5ceb5c222c1a7913d06db79ee778593a2997
 	b2sums = 15e4cfa9626dc6f4b0dff7096f7610791ba9b186fa21855a5203bbeb03c27afbe86e876f3dd0a7f7b6f79cb221c896beec344de0701b6ecd86ad40f318bf9019
