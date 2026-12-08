@@ -1,6 +1,6 @@
 pkgbase = postbird-bin
 	pkgdesc = Open source PostgreSQL GUI client.
-	pkgver = 0.9.2
+	pkgver = 0.9.3
 	pkgrel = 1
 	url = https://github.com/Paxa/postbird
 	arch = aarch64
@@ -8,14 +8,15 @@ pkgbase = postbird-bin
 	license = MIT
 	depends = glibc
 	depends = hicolor-icon-theme
-	provides = postbird=0.9.2
+	depends = bun
+	provides = postbird=0.9.3
 	conflicts = postbird
 	options = !strip
-	source = LICENSE-0.9.2::https://raw.githubusercontent.com/Paxa/postbird/v0.9.2/LICENSE
+	source = LICENSE-0.9.3::https://raw.githubusercontent.com/Paxa/postbird/v0.9.3/LICENSE
 	sha256sums = d93e84fa24bbea7e92d6cd171968d8da1f4a28047cc704f0700d17b57c7a9a9c
-	source_aarch64 = postbird-0.9.2-aarch64.deb::https://github.com/Paxa/postbird/releases/download/v0.9.2/Postbird-linux-arm64.deb
-	sha256sums_aarch64 = 1970a9bf65467863f5c02d56537f4d4ea5f984383f57718aee920ff961008d44
-	source_x86_64 = postbird-0.9.2-x86_64.deb::https://github.com/Paxa/postbird/releases/download/v0.9.2/Postbird-linux-x64.deb
-	sha256sums_x86_64 = 7d02294419e95605a09e5a836569e02b9265cfe042a2f27f488407bb880a13e7
+	source_aarch64 = postbird-0.9.3-aarch64.deb::https://github.com/Paxa/postbird/releases/download/v0.9.3/Postbird-linux-arm64.deb
+	sha256sums_aarch64 = 90ebcc101e32dc9359c1b9bdf3031aea03c65b901258135d8825937de497b4a0
+	source_x86_64 = postbird-0.9.3-x86_64.deb::https://github.com/Paxa/postbird/releases/download/v0.9.3/Postbird-linux-x64.deb
+	sha256sums_x86_64 = 64e044a3f33b1bc65d04f3b83ca1b204b2ea6b27e9039e41504b6b9b65edfc75
 
 pkgname = postbird-bin

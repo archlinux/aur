@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=postbird-bin
 _pkgname=Postbird
-pkgver=0.9.2
+pkgver=0.9.3
 pkgrel=1
 pkgdesc="Open source PostgreSQL GUI client."
 arch=(
@@ -15,6 +15,7 @@ conflicts=("${pkgname%-bin}")
 depends=(
 	'glibc'
 	'hicolor-icon-theme'
+	'bun'
 )
 options=(
 	'!strip'
@@ -23,8 +24,8 @@ source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/Paxa/postbird/v${p
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${url}/releases/download/v${pkgver}/${_pkgname}-linux-arm64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${url}/releases/download/v${pkgver}/${_pkgname}-linux-x64.deb")
 sha256sums=('d93e84fa24bbea7e92d6cd171968d8da1f4a28047cc704f0700d17b57c7a9a9c')
-sha256sums_aarch64=('1970a9bf65467863f5c02d56537f4d4ea5f984383f57718aee920ff961008d44')
-sha256sums_x86_64=('7d02294419e95605a09e5a836569e02b9265cfe042a2f27f488407bb880a13e7')
+sha256sums_aarch64=('90ebcc101e32dc9359c1b9bdf3031aea03c65b901258135d8825937de497b4a0')
+sha256sums_x86_64=('64e044a3f33b1bc65d04f3b83ca1b204b2ea6b27e9039e41504b6b9b65edfc75')
 _install_icons() {
 	local _src="${1:-${srcdir}}" _name="${pkgname%-bin}" _icon _ext _size _dest
 	while IFS= read -r -d '' _icon; do
