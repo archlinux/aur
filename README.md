@@ -9,8 +9,8 @@ Hulu, Bitmovin test streams, etc.) fails until a CDM is installed to
 Google Widevine Chrome Component at build time and installs it there — the
 same approach as AUR `chromium-widevine`, just pointed at Helium's paths.
 
-- Current Widevine: `4.10.3050.0`
-- Helium tested: `0.19.4.1` (Chromium `155`)
+- Current Widevine: `4.10.3112.0`
+- Helium tested: `0.22.7.1` (Chromium `158`)
 - Forked from [mary-ext/helium-widevine](https://github.com/mary-ext/helium-widevine)
 
 ## Install
@@ -28,7 +28,7 @@ Then **fully restart Helium** (not just reload a tab).
 
 ## Verify it works
 
-1. Open `helium://components` → `WidevineCdm` should list `4.10.3050.0`.
+1. Open `helium://components` → `WidevineCdm` should list `4.10.3112.0`.
 2. Play a DRM test stream, e.g. https://bitmovin.com/demos/drm.
 3. Then try your real target (Netflix / Spotify / etc.).
 
@@ -53,8 +53,9 @@ Widevine versions rotate a few times a year and old ones get revoked. To bump:
 
 1. Check AUR `chromium-widevine` for the newest `pkgver`, `_release_id`,
    `_file_id`, and `sha256sums`.
-2. Copy those into `PKGBUILD`, run `makepkg -f`, install, and re-verify
-   with the steps above.
+2. Copy those into `PKGBUILD` (check the source URL slug too — Google
+   changed `linux_` to `linux64_` in `4.10.3112.0`), run `makepkg -f`,
+   install, and re-verify with the steps above.
 
 ## Legal
 
