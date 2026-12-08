@@ -2,12 +2,14 @@
 
 pkgname=dnshield-openrc
 pkgver=20260724
-pkgrel=1
+pkgrel=2
 pkgdesc="OpenRC script for dnshield."
 arch=(any)
 url=https://codeberg.org/zacoons/dnshield
 license=(Unlicense)
-depends=(dnshield)
+depends=(dnshield-bin)
+provides=(dnshield-init)
+conflicts=(dnshield-init)
 backup=(etc/dnshield.conf)
 
 source=(sysusers conf service)
