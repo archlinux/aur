@@ -1,7 +1,7 @@
 pkgbase = capi-shell-mcp
 	pkgdesc = MCP provider for capi-shell — exec into cluster-api workload clusters
 	pkgver = 3.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/cwrau/capi-shell-mcp
 	install = capi-shell-mcp.install
 	arch = x86_64

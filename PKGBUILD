@@ -2,7 +2,7 @@
 
 pkgname=capi-shell-mcp
 pkgver=3.1.0 # renovate: datasource=github-releases depName=cwrau/capi-shell-mcp
-pkgrel=1
+pkgrel=2
 pkgdesc="MCP provider for capi-shell — exec into cluster-api workload clusters"
 url="https://github.com/cwrau/$pkgname"
 arch=('x86_64' 'aarch64')
