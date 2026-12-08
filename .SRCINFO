@@ -1,6 +1,6 @@
 pkgbase = waydroid-helper-bin
 	pkgdesc = GUI application for Waydroid configuration and extension installation (upstream AppImage)
-	pkgver = 0.3.1
+	pkgver = 0.3.2
 	pkgrel = 1
 	url = https://github.com/waydroid-helper/waydroid-helper
 	arch = x86_64
@@ -14,10 +14,10 @@ pkgbase = waydroid-helper-bin
 	optdepends = waydroid: the container this tool configures
 	provides = waydroid-helper
 	conflicts = waydroid-helper
-	noextract = waydroid-helper-bin-0.3.1.AppImage
+	noextract = waydroid-helper-bin-0.3.2.AppImage
 	options = !strip
 	options = !debug
-	source = waydroid-helper-bin-0.3.1.AppImage::https://github.com/waydroid-helper/waydroid-helper/releases/download/v0.3.1/waydroid-helper-0.3.1-x86_64.AppImage
-	sha256sums = eef01dbd3bea65480b6c5b0d5b4c4c52702a96e558a6b5cf68f2ab4d3ce2b447
+	source = waydroid-helper-bin-0.3.2.AppImage::https://github.com/waydroid-helper/waydroid-helper/releases/download/v0.3.2/waydroid-helper-0.3.2-x86_64.AppImage
+	sha256sums = 7c476d1ca2771df8ee851c830b1b6e082c3d60a2a2a1032128c7ad97b60b936e
 
 pkgname = waydroid-helper-bin

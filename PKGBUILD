@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=waydroid-helper-bin
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=1
 pkgdesc="GUI application for Waydroid configuration and extension installation (upstream AppImage)"
 arch=('x86_64')
@@ -19,7 +19,7 @@ conflicts=('waydroid-helper')
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.AppImage::${url}/releases/download/v${pkgver}/waydroid-helper-${pkgver}-x86_64.AppImage")
 noextract=("${pkgname}-${pkgver}.AppImage")
-sha256sums=('eef01dbd3bea65480b6c5b0d5b4c4c52702a96e558a6b5cf68f2ab4d3ce2b447')
+sha256sums=('7c476d1ca2771df8ee851c830b1b6e082c3d60a2a2a1032128c7ad97b60b936e')
 
 prepare() {
   chmod +x "$srcdir/${pkgname}-${pkgver}.AppImage"
@@ -34,10 +34,11 @@ package() {
   cp -a "$_root/." "$pkgdir/opt/$pkgname/"
   rm -f "$pkgdir/opt/$pkgname/.DirIcon"
 
-  # The payload is a PyInstaller bundle that locates its data through
-  # $APPDIR, and AppRun resolves nothing by itself - so both entry points get
-  # a wrapper rather than a symlink. The paths match what upstream's systemd
-  # unit (/usr/bin/waydroid-helper) and polkit policy (/usr/bin/waydroid-cli)
+  # The payload is a sharun bundle (since 0.3.2). AppRun runs bin/waydroid-helper
+  # with the bundled Python, and waydroid-cli finds the bundled fakeroot next to
+  # itself, so both are exec'd by their real path from a wrapper. The paths
+  # match what upstream's systemd units and D-Bus service
+  # (/usr/bin/waydroid-helper) and polkit policy (/usr/bin/waydroid-cli)
   # expect, so those files can be installed unmodified.
   install -d "$pkgdir/usr/bin"
   cat > "$pkgdir/usr/bin/waydroid-helper" << EOF
@@ -48,28 +49,26 @@ EOF
   cat > "$pkgdir/usr/bin/waydroid-cli" << EOF
 #!/bin/sh
 export APPDIR=/opt/$pkgname
-exec "\$APPDIR/usr/bin/waydroid-cli" "\$@"
+exec "\$APPDIR/bin/waydroid-cli" "\$@"
 EOF
   chmod 755 "$pkgdir/usr/bin/waydroid-helper" "$pkgdir/usr/bin/waydroid-cli"
 
-  # desktop integration has to live in the system tree to have any effect
-  install -Dm644 "$_root/usr/share/applications/com.jaoushingan.WaydroidHelper.desktop" \
-    "$pkgdir/usr/share/applications/com.jaoushingan.WaydroidHelper.desktop"
-  install -Dm644 "$_root/usr/share/metainfo/com.jaoushingan.WaydroidHelper.metainfo.xml" \
-    "$pkgdir/usr/share/metainfo/com.jaoushingan.WaydroidHelper.metainfo.xml"
-  install -Dm644 "$_root/usr/share/icons/hicolor/scalable/apps/com.jaoushingan.WaydroidHelper.svg" \
-    "$pkgdir/usr/share/icons/hicolor/scalable/apps/com.jaoushingan.WaydroidHelper.svg"
-  install -Dm644 "$_root/usr/share/icons/hicolor/symbolic/apps/com.jaoushingan.WaydroidHelper-symbolic.svg" \
-    "$pkgdir/usr/share/icons/hicolor/symbolic/apps/com.jaoushingan.WaydroidHelper-symbolic.svg"
-  install -Dm644 "$_root/usr/share/polkit-1/actions/com.jaoushingan.WaydroidHelper.policy" \
-    "$pkgdir/usr/share/polkit-1/actions/com.jaoushingan.WaydroidHelper.policy"
-  install -Dm644 "$_root/usr/share/dbus-1/system.d/id.waydro.Mount.conf" \
-    "$pkgdir/usr/share/dbus-1/system.d/id.waydro.Mount.conf"
-  install -Dm644 "$_root/usr/share/dbus-1/system-services/id.waydro.Mount.service" \
-    "$pkgdir/usr/share/dbus-1/system-services/id.waydro.Mount.service"
-  install -Dm644 "$_root/usr/lib/systemd/user/waydroid-monitor.service" \
-    "$pkgdir/usr/lib/systemd/user/waydroid-monitor.service"
-
-  install -Dm644 "$_root/usr/LICENSE" \
-    "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  # desktop integration has to live in the system tree to have any effect.
+  # The D-Bus service starts waydroid-mount.service, so the system unit is
+  # needed too.
+  local _f
+  for _f in \
+    share/applications/com.jaoushingan.WaydroidHelper.desktop \
+    share/metainfo/com.jaoushingan.WaydroidHelper.metainfo.xml \
+    share/icons/hicolor/scalable/apps/com.jaoushingan.WaydroidHelper.svg \
+    share/polkit-1/actions/com.jaoushingan.WaydroidHelper.policy \
+    share/dbus-1/system.d/id.waydro.Mount.conf \
+    share/dbus-1/system-services/id.waydro.Mount.service \
+    lib/systemd/system/waydroid-mount.service \
+    lib/systemd/user/waydroid-monitor.service
+  do
+    install -Dm644 "$_root/$_f" "$pkgdir/usr/$_f"
+  done
+  # the bundle ships no license text. GPL-3.0-or-later is in Arch's licenses
+  # package, so none is needed here.
 }
