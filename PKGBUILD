@@ -1,7 +1,7 @@
 # Maintainer: Jon Kinney <jon@headway.io>
 pkgname=hyprcorrect-bin
 _pkgname=hyprcorrect
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Keyboard-driven desktop spelling and typo corrector (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -9,6 +9,10 @@ url="https://github.com/jondkinney/hyprcorrect"
 license=('MIT' 'Apache-2.0')
 options=(!debug)
 depends=(
+    'at-spi2-core'
+    'gsettings-desktop-schemas'
+    'python'
+    'dbus'
     'fontconfig'
     'freetype2'
     'hyprland'
@@ -16,17 +20,17 @@ depends=(
     'libsecret'
     'libxkbcommon'
     'wayland'
-    'wtype'
 )
 optdepends=(
-    'wl-clipboard: enables the clipboard / selection fallback when the keystroke buffer is empty'
+    'gnome-keyring: persistent LLM credential storage (or another Secret Service provider)'
+    'polkit: authenticate explicit Docker actions when the system socket is restricted'
 )
 provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname" "$_pkgname-git")
 source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::https://github.com/jondkinney/$_pkgname/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-aarch64.tar.gz::https://github.com/jondkinney/$_pkgname/releases/download/v$pkgver/$_pkgname-$pkgver-aarch64.tar.gz")
-sha256sums_x86_64=('0ffb7ac366c6deb7cd92ad0e0cf8e7a90d237067cd159b4bdc0742ae33ee381f')
-sha256sums_aarch64=('347be159e9801481584d7e6753bdc7c5b31d416158e6beb19f4dbf9729af84f9')
+sha256sums_x86_64=('19b8368a25a9a29ffa7b03d30305982c00eddfe19775bb025b9f71d6de67334c')
+sha256sums_aarch64=('67cc8008e17263d71ed502a300a5a6ce7e1abee1561867eae7c77ff6c2f5979a')
 
 package() {
     # The release tarball is named after the host arch — $CARCH is set
