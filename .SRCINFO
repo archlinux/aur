@@ -1,6 +1,6 @@
 pkgbase = soroi-pinhole
 	pkgdesc = A fast image viewer: zoom, filmstrip, photo details and slideshows
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = soroi-pinhole
 	optdepends = wl-clipboard: copy images
 	optdepends = glib2: move images to the trash
 	optdepends = xdg-utils: show the folder and open map links
-	source = soroi-pinhole-0.3.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/pinhole-v0.3.0.tar.gz
-	sha256sums = 041d7cbda1f9541506d7d3445c563bf7e0b6eab621dd0d72ce02d8a6d0b2ecda
+	source = soroi-pinhole-0.3.1.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/pinhole-v0.3.1.tar.gz
+	sha256sums = 0d5c9e1959a412b09b4175bed9027e568cf9b8ff6ff499f5b45b0701bd08e0e0
 
 pkgname = soroi-pinhole
