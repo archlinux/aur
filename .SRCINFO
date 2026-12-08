@@ -1,6 +1,6 @@
 pkgbase = pago-bin
 	pkgdesc = Command-line password manager
-	pkgver = 0.27.0
+	pkgver = 0.28.0
 	pkgrel = 1
 	url = https://github.com/dbohdan/pago
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = pago-bin
 	provides = pago
 	conflicts = pago
 	options = !debug
-	source = pago-bin-0.27.0-LICENSE::https://raw.githubusercontent.com/dbohdan/pago/v0.27.0/LICENSE
+	source = pago-bin-0.28.0-LICENSE::https://raw.githubusercontent.com/dbohdan/pago/v0.28.0/LICENSE
 	sha256sums = 19f1be1ef513d5c33ef7b9eeecafcaf9e7dcd4a445e3025ce07b02c54ccb529d
-	source_x86_64 = pago-bin-0.27.0-x86_64.zip::https://github.com/dbohdan/pago/releases/download/v0.27.0/pago-v0.27.0-linux-amd64.zip
-	sha256sums_x86_64 = 851b37d1236d986b4e088f4e43cd482cd28d317c12179ebadf88f8361f2cff32
-	source_aarch64 = pago-bin-0.27.0-aarch64.zip::https://github.com/dbohdan/pago/releases/download/v0.27.0/pago-v0.27.0-linux-arm64.zip
-	sha256sums_aarch64 = 6b741d7981c31df0b199f65de214ef34450a75af3192e909df23e750ab18f65e
+	source_x86_64 = pago-bin-0.28.0-x86_64.zip::https://github.com/dbohdan/pago/releases/download/v0.28.0/pago-v0.28.0-linux-amd64.zip
+	sha256sums_x86_64 = f998805061bdadae4d2fd1ce2764d91986aac9534a86a0abe44782885002e65f
+	source_aarch64 = pago-bin-0.28.0-aarch64.zip::https://github.com/dbohdan/pago/releases/download/v0.28.0/pago-v0.28.0-linux-arm64.zip
+	sha256sums_aarch64 = 3f8b500827192d40b5ba1df6c411142651ba2217d7804c1b579f03132faae11c
 
 pkgname = pago-bin
