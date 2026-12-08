@@ -15,12 +15,13 @@ post_install() {
   done
   _qax_install_nss_cert
   systemctl daemon-reload >/dev/null 2>&1 || true
-  systemctl enable --now trustservice.service trustdservice.service trustagentfront.service trustservicemgr.service >/dev/null 2>&1 || true
+  systemctl disable --now trustagentfront.service >/dev/null 2>&1 || true
+  systemctl enable --now trustservice.service trustdservice.service trustservicemgr.service >/dev/null 2>&1 || true
   printf '%s\n' \
     'Qianxin TrustAgent installed.' \
     'SPA key: /etc/qianxin-trustagent/spa-key (defaults to the public .deb filename).' \
     'If your gateway served a tenant-specific installer, put that exact filename in the file above and restart trustservice.' \
-    'Services: trustservice, trustdservice, trustagentfront, trustservicemgr.' \
+    'Services: trustservice, trustdservice, trustservicemgr.' \
     'Launch the GUI from the application menu or /opt/apps/com.qianxin.trustagent/files/bin/gui_start.sh.'
 }
 
@@ -29,7 +30,7 @@ post_upgrade() {
 }
 
 pre_remove() {
-  systemctl disable --now trustservice.service trustdservice.service trustagentfront.service trustservicemgr.service >/dev/null 2>&1 || true
+  systemctl disable --now trustservice.service trustdservice.service trustservicemgr.service trustagentfront.service >/dev/null 2>&1 || true
   _qax_remove_nss_cert
 }
 

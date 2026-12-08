@@ -12,7 +12,6 @@
 #   /usr/lib/systemd/system/trustservice.service
 #   /usr/lib/systemd/system/trustdservice.service
 #   /usr/lib/systemd/system/trustservicemgr.service
-#   /usr/lib/systemd/system/trustagentfront.service
 #   /usr/share/ca-certificates/ztna_server.pem
 # User configuration:
 #   /etc/qianxin-trustagent/spa-key
@@ -25,9 +24,10 @@
 #   SPA activation key defaults to the source .deb filename; if your gateway served a tenant-specific installer (filename containing [host@port]), put that exact filename in /etc/qianxin-trustagent/spa-key and restart trustservice.
 #   The GUI uses the bundled Qt 5.15.17 runtime; openssl-1.1 is required by its libQt5Network.
 #   The vendor CA trust@localhost is added to existing NSS databases for the local HTTPS proxy; new users may need to re-run the package install or add it manually.
+#   3.5.1.1008.2 的 librecordlog.so 在 get_process_name_by_pid 中把 NUL 写到空 std::string 的越界下标，Arch 的 libstdc++ 会 abort；build() 在固定偏移改为写入栈缓冲区。上游升级后需重新核对补丁偏移。
 pkgname='qianxin-trustagent-bin'
 pkgver='3.5.1.1008.2'
-pkgrel=1
+pkgrel=2
 pkgdesc='Qianxin TrustAgent zero-trust client (proprietary Debian binary)'
 arch=('x86_64')
 url='https://zt.qianxin.com/authn/download/app'
@@ -70,6 +70,20 @@ for res in qtwebengine_devtools_resources.pak qtwebengine_resources.pak qtwebeng
     ln -s "../lib/$res" "$bin/$res"
   fi
 done
+
+# 3.5.1.1008.2: ZT_LOG::Util::get_process_name_by_pid writes a NUL through an
+# empty std::string index and aborts with Arch libstdc++.  Write the NUL into
+# the stack buffer instead.
+local recordlog="$bin/librecordlog.so"
+local offset=$((0x153ed5))
+local expected='488b9570faffff488b8518faffff4889d64889c7e89257fcffc60000'
+local actual
+actual=$(dd if="$recordlog" bs=1 skip="$offset" count=28 status=none | od -An -v -tx1 | tr -d ' \n')
+if [[ $actual != "$expected" ]]; then
+  printf 'librecordlog.so patch target mismatch; update the patch for this version\n' >&2
+  exit 1
+fi
+printf '\x48\x8b\x95\x70\xfa\xff\xff\xc6\x84\x15\xe0\xfb\xff\xff\x00\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90' | dd of="$recordlog" bs=1 seek="$offset" conv=notrunc status=none
 }
 
 package() {
@@ -84,27 +98,11 @@ chmod 666 "$bin/TrustAgent.config" "$bin/TrustAgentExtra.config"
 chmod 444 "$bin/TrustAgentSetting.config"
 chmod 755 "$bin/gui_start.sh" "$bin/TrustAgent" "$bin/TrustAgentSDK" \
   "$bin/trustservice" "$bin/trustdservice" "$bin/trustservicemgr" \
-  "$bin/trustvnic" "$bin/trustdns" "$bin/trustagentservice" 2>/dev/null || true
+  "$bin/trustvnic" "$bin/trustdns" 2>/dev/null || true
 
 install -Dm644 "$bin/trustservice.service" "$pkgdir/usr/lib/systemd/system/trustservice.service"
 install -Dm644 "$bin/trustdservice.service" "$pkgdir/usr/lib/systemd/system/trustdservice.service"
 install -Dm644 "$bin/trustservicemgr.service" "$pkgdir/usr/lib/systemd/system/trustservicemgr.service"
-cat > "$pkgdir/usr/lib/systemd/system/trustagentfront.service" <<'EOF'
-[Unit]
-Description=Front reverse proxy server and transparent proxy server of trustservice
-Wants=network.target
-After=network.target
-
-[Service]
-Type=simple
-User=root
-ExecStart=/opt/apps/com.qianxin.trustagent/files/bin/trustagentservice
-Restart=always
-RestartSec=3
-
-[Install]
-WantedBy=default.target
-EOF
 
 install -d -m 755 "$pkgdir/etc/qianxin-trustagent"
 deb=( "$srcdir"/*.deb )

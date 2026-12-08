@@ -1,7 +1,7 @@
 pkgbase = qianxin-trustagent-bin
 	pkgdesc = Qianxin TrustAgent zero-trust client (proprietary Debian binary)
 	pkgver = 3.5.1.1008.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://zt.qianxin.com/authn/download/app
 	install = qianxin-trustagent-bin.install
 	arch = x86_64
