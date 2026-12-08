@@ -2,7 +2,7 @@
 
 pkgname="workout-tracker-bin"
 _pkgname="${pkgname%-bin}"
-pkgver=2.11.0
+pkgver=2.12.0
 pkgrel=1
 pkgdesc="A workout tracking web application for personal use (or family, friends), geared towards running and other GPX-based activities"
 url="https://github.com/jovandeginste/workout-tracker"
@@ -20,8 +20,8 @@ b2sums=('ec89bbd6656597e4723381b78c57e0a508f8a1d35291553f6c57f0a9f507ea0fb19e4b9
         'fa90f14f6cacbe15a3a253372325ac263f66fd6a90118434b26831939c7a9cb1025e4a867e9c301f08f7527c5b06e9cbdee6ecac3fb2fd52215785408264b756'
         '3a7041fcbe36b7e15e69e303dcbf56ebd0b674d335128b456d4aca80590f992cc4707a0dce24691395070d4b4fc4cde7c9df1d8a654a367dd9125b7712a46c24'
         '52f16826f65e2fd13f3dd2158f6c0f934de1c39e546bac4e088a5bb478e33216225c11f9c10710a7efdb9fdec6ea44f5967f61be44dded86fecef5cd88435639')
-b2sums_x86_64=('4d7c52b4c8324a241221e78162d70c68128a5f0ccb412685c9f3dc6011a9a73110b85dbc4618aa5e876f1986ef6dd66dcddd8303c5e40baf9898f69aa1cdfa6a')
-b2sums_aarch64=('3f967c20e378f4f751b2cb89e5a7dd439d0bec8050b3ff339498f0b50bdd8a7536ad28075e3eb03d91dddc3c83ac02a2a7dde1f5b444afd71c6ec7eed6aa7156')
+b2sums_x86_64=('8ae212d54f22278f08f635cac7a721a1cc6c5614451646bb278d2e8e5dd495d1eadbb866c0dc9771307f9b6875aa4f42b66610f8e992b796eb11f31dd1dc241c')
+b2sums_aarch64=('cc4059ed0ac7693eb2e16a3327deb04406ad8897419e0d6795f67638ea61ceea5ed262a4583d7857350ee75f7c020c3511f832ab61aac41f4d1ae9e5838e2d03')
 backup=("etc/$_pkgname/env")
 install="$_pkgname.install"
 
