@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=ccrider-bin
-pkgver=1.20.1
+pkgver=1.20.2
 pkgrel=1
 pkgdesc="Search, browse and resume Claude Code sessions"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/neilber
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/ccrider_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/ccrider_${pkgver}_linux_arm64.tar.gz")
 sha256sums=('8723ca4104cab48f19e73ca06f2b9a452921d75459215b66b15d1e765b0fcd00')
-sha256sums_x86_64=('ab2f16b5fc64a2ff658d3d9fb564fbc0ef01f034bf3261455b7426f4aec8e543')
-sha256sums_aarch64=('fb8887a0dc8404068d771c1eb7eb826b6fad2560e7e0204154ea7be2330c2b21')
+sha256sums_x86_64=('c33e5c39e92335cf3d7ff6bbfb43f1d33239d15110824b9a645abef2a8968e24')
+sha256sums_aarch64=('d61a248881d9610d6efc7a1480280a9183c936dbcb6d58d27dad4ec08a4bf1a4')
 
 package() {
   install -Dm755 "ccrider" "${pkgdir}/usr/bin/ccrider"
