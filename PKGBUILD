@@ -54,6 +54,7 @@ build() {
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DRUFIN_BUILD_IDENTITY=stable \
+    -DRUFIN_PACKAGE='AUR rufin' \
     -DRUFIN_CARGO_FROZEN=ON
   cmake --build build-cmake --target rufin
 }
