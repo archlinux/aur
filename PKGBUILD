@@ -2,7 +2,7 @@
 # Builds upkeep from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-upkeep
 _app=upkeep
-pkgver=0.5.3
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="See what a pacman and AUR upgrade changes, and what needs your attention, before you run it"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ optdepends=('yay: upgrade AUR packages too' 'paru: upgrade AUR packages too')
 makedepends=('cargo')
 conflicts=('upkeep')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('747954b37629ce77cfe3b68664501f41041a1494cec541fd0a2a8be7751c45b6')
+sha256sums=('4780674dde607086331e2280feb390e539f8590c08dc6cdaf141e9de8c53f457')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
@@ -38,6 +38,7 @@ package() {
   cd "soroi-desktop-$_app-v$pkgver"
   install -Dm755 target/release/upkeep "$pkgdir/usr/bin/upkeep"
   install -Dm644 apps/upkeep/assets/upkeep.desktop "$pkgdir/usr/share/applications/upkeep.desktop"
+  install -Dm644 apps/upkeep/assets/upkeep.shortcuts "$pkgdir/usr/share/beacon/shortcuts/upkeep.shortcuts"
   for s in 32 48 64 128 256 512; do
     install -Dm644 "apps/upkeep/assets/icons/upkeep-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/upkeep.png"
   done
