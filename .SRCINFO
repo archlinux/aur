@@ -1,11 +1,12 @@
 pkgbase = vulkan-cts
 	pkgdesc = Khronos Vulkan Conformance Tests
 	pkgver = 1.4.7.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/KhronosGroup/VK-GL-CTS
 	arch = any
 	license = Apache-2.0
 	makedepends = python-lxml
+	makedepends = python-pyparsing
 	makedepends = git
 	makedepends = cmake
 	makedepends = gcc

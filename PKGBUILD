@@ -3,7 +3,7 @@
 _pkgbase=vk-gl-cts
 pkgname='vulkan-cts'
 pkgver=1.4.7.1
-pkgrel=1
+pkgrel=2
 arch=('any')
 pkgdesc='Khronos Vulkan Conformance Tests'
 url="https://github.com/KhronosGroup/VK-GL-CTS"
@@ -15,6 +15,7 @@ depends=(
 
 makedepends=(
 	python-lxml
+	python-pyparsing
 	git
 	cmake
 	gcc
@@ -41,7 +42,7 @@ prepare() {
 build() {
 	cd ${_pkgbase^^}/build
 	_p=$((`nproc` / 2 +1 ))
-	make -j${_p}
+	Python3_ROOT_DIR=/usr make -j${_p}
 }
 
 package() {
@@ -54,7 +55,7 @@ package() {
 	cd build/external/vulkancts/modules/vulkan
 	install -Dm755 /dev/stdin ${pkgdir}/usr/bin/deqp-vk <<EOF
 #! /usr/bin/bash
-## usage: deqp-vk --deqp-log-filename=$HOME/TestResults.qpa
+## usage: deqp-vk --deqp-log-filename=\$HOME/TestResults.qpa
 /usr/lib/vulkancts/deqp-vk --deqp-archive-dir=/usr/lib/vulkancts "\$@"
 EOF
 	install -D deqp-vk ${pkgdir}/usr/lib/vulkancts/deqp-vk
