@@ -2,7 +2,7 @@
 
 pkgname=s3-file-manager-git
 _name=s3-file-manager
-pkgver=1.0.0.r0.g62f08bb
+pkgver=1.0.1.r0.gc280fac
 pkgrel=1
 pkgdesc='Dual-panel file manager for Amazon S3 and S3-compatible storage (Qt 6)'
 arch=('x86_64' 'aarch64')
