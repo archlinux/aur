@@ -1,7 +1,7 @@
 # Maintainer: Mohamed Amine Zghal (medaminezghal) <medaminezghal at outlook dot com>
 
 pkgname=kokkos-kernels
-pkgver=5.3.0
+pkgver=5.3.1
 pkgrel=1
 pkgdesc="Math kernels (BLAS, sparse, graph, batched) built on Kokkos"
 arch=('x86_64')
@@ -24,7 +24,7 @@ makedepends=('cmake'
 checkdepends=('gtest')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('c09527d7f255c24ef285c5cf305f1b04c04a8ada2c1fc139bcb772ad27804012')
+sha256sums=('7812c9923fd3b010c2a8571b7830ebc7638c935c6df8fe7fe53784e1afa515ce')
 
 prepare() {
   cd "$pkgname-$pkgver"

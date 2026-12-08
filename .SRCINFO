@@ -1,6 +1,6 @@
 pkgbase = kokkos-kernels
 	pkgdesc = Math kernels (BLAS, sparse, graph, batched) built on Kokkos
-	pkgver = 5.3.0
+	pkgver = 5.3.1
 	pkgrel = 1
 	url = https://github.com/kokkos/kokkos-kernels
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = kokkos-kernels
 	depends = superlu
 	depends = metis
 	options = !lto
-	source = kokkos-kernels-5.3.0.tar.gz::https://github.com/kokkos/kokkos-kernels/archive/refs/tags/5.3.0.tar.gz
-	sha256sums = c09527d7f255c24ef285c5cf305f1b04c04a8ada2c1fc139bcb772ad27804012
+	source = kokkos-kernels-5.3.1.tar.gz::https://github.com/kokkos/kokkos-kernels/archive/refs/tags/5.3.1.tar.gz
+	sha256sums = 7812c9923fd3b010c2a8571b7830ebc7638c935c6df8fe7fe53784e1afa515ce
 
 pkgname = kokkos-kernels
