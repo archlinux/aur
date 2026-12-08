@@ -1,0 +1,20 @@
+pkgbase = tokenfold-bin
+	pkgdesc = Private, provider-neutral context compression for LLMs
+	pkgver = 0.6.2
+	pkgrel = 1
+	url = https://github.com/snchimata/tokenfold
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	provides = tokenfold
+	conflicts = tokenfold
+	options = !strip
+	options = !debug
+	source = tokenfold-0.6.2-LICENSE::https://raw.githubusercontent.com/snchimata/tokenfold/v0.6.2/LICENSE
+	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+	source_x86_64 = tokenfold-0.6.2-x86_64::https://github.com/snchimata/tokenfold/releases/download/v0.6.2/tokenfold-x86_64-unknown-linux-musl
+	sha256sums_x86_64 = e2c037902c93ff983b0bca8d91baeaea44d42d7923fcb86882ecfd8fb3f3d800
+	source_aarch64 = tokenfold-0.6.2-aarch64::https://github.com/snchimata/tokenfold/releases/download/v0.6.2/tokenfold-aarch64-unknown-linux-musl
+	sha256sums_aarch64 = cbc31189b48446303526f48202207cec25d931a117633119dcafde136a8c102f
+
+pkgname = tokenfold-bin
