@@ -2,7 +2,7 @@
 
 pkgname=omen-rgb-keyboard-dkms-git
 _pkgbase=omen-rgb-keyboard
-pkgver=1.4.r57.g3813bb4
+pkgver=1.5.r127.g5ca99f7
 pkgrel=1
 pkgdesc='Linux kernel driver for HP OMEN laptop RGB keyboard lighting (DKMS)'
 arch=('x86_64')
@@ -46,7 +46,7 @@ package() {
         "${pkgdir}/usr/lib/udev/rules.d/99-omen-rgb-keyboard.rules"
 
     # Blacklist hp_wmi to avoid WMI conflicts
-    install -Dm644 hp_wmi-blacklist.conf \
+    install -Dm644 blacklist-hp_wmi.conf \
         "${pkgdir}/usr/lib/modprobe.d/hp_wmi-blacklist.conf"
 
     # Auto-load module on boot
