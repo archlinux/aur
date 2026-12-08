@@ -1,8 +1,8 @@
 # Maintainer: MeoArch <https://github.com/QwQdoge>
-_srcdir=meo-kde-1c1c0017f8812faf363bf934790382d651388a30
+_srcdir=meo-kde-b1d636279fead0a23dd1733d2337785e5556c8b6
 pkgname=meo-desktop-beta
 pkgver=0.4.0
-pkgrel=27
+pkgrel=30
 pkgdesc="Meo Desktop integration for MeoArch, powered by KDE Plasma (Beta channel)"
 arch=('x86_64')
 url='https://github.com/QwQdoge/meo-kde'
@@ -33,8 +33,8 @@ install=meo-desktop.install
 # pacman writes the reviewed package payload as .pacnew and the install hook
 # below atomically adopts it during the same transaction.
 backup=('usr/lib/qt6/plugins/org.kde.kdecoration3/org.meo.decoration.so')
-source=('meo-kde-1c1c0017f8812faf363bf934790382d651388a30.tar.gz::https://codeload.github.com/QwQdoge/meo-kde/tar.gz/1c1c0017f8812faf363bf934790382d651388a30')
-sha256sums=('0d7b04057541d7565b63b7dd368198161d47daa9727fa52779e56e71eb5f8f3d')
+source=('meo-kde-b1d636279fead0a23dd1733d2337785e5556c8b6.tar.gz::https://codeload.github.com/QwQdoge/meo-kde/tar.gz/b1d636279fead0a23dd1733d2337785e5556c8b6')
+sha256sums=('4c0290e9d41926cc2a4db269b0269165eec954f25cc08bc49f569281c1783c20')
 
 # The release renderer supplies a pinned source tree as $srcdir/$_srcdir. This
 # recipe intentionally never reads a developer sibling checkout.
@@ -151,6 +151,7 @@ package() {
   for unit in \
       meo-dynamic-colors.path meo-dynamic-colors.service \
       meo-session-dynamic-colors.path meo-session-dynamic-colors.service \
+      meo-theme-auto.service meo-theme-auto.timer \
       meo-weather-refresh.service meo-weather-refresh.timer; do
     install -Dm644 "$source/defaults/systemd/$unit" "$pkgdir/usr/lib/systemd/user/$unit"
   done
