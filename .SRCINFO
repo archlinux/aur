@@ -1,4 +1,4 @@
-pkgbase = sabnzbd-podman
+pkgbase = sabnzbd-docker
 	pkgdesc = Run SABnzbd, NZBHydra2 and Sonarr as Podman user services
 	pkgver = 0.6
 	pkgrel = 2

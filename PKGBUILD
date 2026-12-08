@@ -1,4 +1,5 @@
 # Maintainer: Romain Gallet <gr211 at users.noreply.github.com>
+pkgbase=sabnzbd-docker
 pkgname=sabnzbd-podman
 pkgver=0.6
 pkgrel=2
