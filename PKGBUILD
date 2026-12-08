@@ -1,7 +1,7 @@
 # Author: futpib <futpib@gmail.com>
 
 pkgname=breeze-rofi-theme-git
-pkgver=r41.df07825
+pkgver=r44.5bb3517
 pkgrel=1
 pkgdesc="Breeze Themes for Rofi to match KDE Breeze Themes"
 arch=('x86_64')
@@ -36,7 +36,7 @@ prepare() {
     git submodule init
     git config submodule.breeze.url "${srcdir}/breeze"
     git config submodule.rofi.url "${srcdir}/rofi"
-    git submodule update
+    git -c protocol.file.allow=always submodule update
 }
 
 build() {

@@ -1,6 +1,6 @@
 pkgbase = breeze-rofi-theme-git
 	pkgdesc = Breeze Themes for Rofi to match KDE Breeze Themes
-	pkgver = r41.df07825
+	pkgver = r44.5bb3517
 	pkgrel = 1
 	url = https://github.com/futpib/breeze-rofi-theme
 	arch = x86_64
