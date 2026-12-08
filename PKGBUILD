@@ -1,18 +1,21 @@
 # Maintainer: FuzzyCheese
 # Co-maintainer: f4iey
 pkgname=wfview-git
-pkgver=r3327.801f7b1
+pkgver=r4033.5fd2c828
 pkgrel=1
 pkgdesc="Interface for Icom transceivers"
-arch=('i686' 'x86_64')
+arch=('x86_64' 'aarch64')
 url="https://wfview.org/"
-license=('GPL3')
-depends=('qt5-serialport' 'qt5-multimedia' 'qcustomplot' 'qt5-gamepad')
-makedepends=('git' 'eigen' 'rtaudio')
+license=('GPL-3.0-only')
+depends=('qt6-base' 'qt6-declarative' 'qt6-serialport' 'qt6-multimedia'
+         'qt6-websockets' 'qt6-svg' 'opus' 'portaudio' 'rtaudio' 'libpulse'
+         'hidapi' 'systemd-libs' 'hicolor-icon-theme')
+makedepends=('git' 'eigen')
+optdepends=('qt6-wayland: native Wayland support')
 provides=('wfview')
 conflicts=('wfview')
-source=('git+https://gitlab.com/eliggett/wfview.git')
-md5sums=(SKIP)
+source=("git+https://github.com/wf-group/wfview.git")
+sha256sums=('SKIP')
 
 pkgver() {
   cd "wfview"
@@ -20,18 +23,14 @@ pkgver() {
 }
 
 build() {
-  cd "${srcdir}"
+  cd "wfview"
   mkdir -p build
   cd build
-  qmake ../wfview/wfview.pro PREFIX=/usr
-  make 
+  qmake6 ../wfview.pro PREFIX=/usr
+  make
 }
 
 package() {
-  install -D "${srcdir}/build/wfview" "$pkgdir/usr/bin/wfview"
-  install -D "${srcdir}/wfview/resources/wfview.desktop" "$pkgdir/usr/share/applications/wfview.desktop"
-  install -D "${srcdir}/wfview/resources/wfview.png" "$pkgdir/usr/share/pixmaps/wfview.png"
-  mkdir -p "$pkgdir/usr/share/wfview/qdarkstyle"
-  cp -rv "${srcdir}/wfview/qdarkstyle" -t "$pkgdir/usr/share/wfview"
-  cp -rv "${srcdir}/wfview/rigs" "$pkgdir/usr/share/wfview"
+  cd "wfview/build"
+  make INSTALL_ROOT="$pkgdir" install
 }
