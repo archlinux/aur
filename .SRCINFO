@@ -1,6 +1,6 @@
 pkgbase = newt-bin
 	pkgdesc = Tunneled network connector for Pangolin
-	pkgver = 1.21.0
+	pkgver = 1.22.0
 	pkgrel = 1
 	url = https://github.com/fosrl/newt
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = newt-bin
 	provides = newt
 	conflicts = newt
 	options = !debug
-	source = newt-bin-1.21.0-LICENSE::https://raw.githubusercontent.com/fosrl/newt/1.21.0/LICENSE
+	source = newt-bin-1.22.0-LICENSE::https://raw.githubusercontent.com/fosrl/newt/1.22.0/LICENSE
 	sha256sums = 8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
-	source_x86_64 = newt-bin-1.21.0-x86_64::https://github.com/fosrl/newt/releases/download/1.21.0/newt_linux_amd64
-	sha256sums_x86_64 = a97491ec6ad1040feb63536725a40511c8902cfbfa4eb09163d056e3cf248e31
-	source_aarch64 = newt-bin-1.21.0-aarch64::https://github.com/fosrl/newt/releases/download/1.21.0/newt_linux_arm64
-	sha256sums_aarch64 = 70288c913c100be8ed9dba02514084a5d4b580ea39a55b8683352fb1bf78f6c0
+	source_x86_64 = newt-bin-1.22.0-x86_64::https://github.com/fosrl/newt/releases/download/1.22.0/newt_linux_amd64
+	sha256sums_x86_64 = 0ed1f6d33ad49048932627272fcd58832c4b0e8578863554298069e8b4635b0e
+	source_aarch64 = newt-bin-1.22.0-aarch64::https://github.com/fosrl/newt/releases/download/1.22.0/newt_linux_arm64
+	sha256sums_aarch64 = d9d5897dcbd0d9b7b4e1b1b8c5993cf3b31b9d7e9bea9e69532395955ed4921f
 
 pkgname = newt-bin
