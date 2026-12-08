@@ -4,7 +4,7 @@
 # launcher/), which also reads keys straight off a Rutoken S.
 
 pkgname=gost-rdp
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 _freerdpver=3.34.1
 _gostcommit=af2b7e69e855572202420ffc36bae06ccd70796b  # gost-engine v3.0.5-2
@@ -80,7 +80,7 @@ source=(
   "libprov::git+https://github.com/provider-corner/libprov.git#commit=$_libprovcommit"
 )
 _launcher="$pkgname-$pkgver/launcher"
-sha256sums=('f89511425dc0e74c9c6d24a3e3c847e9e100d40ece45a1b49cd71fc614831420'
+sha256sums=('73298921968e5b86154ab643414af0124f930eb48e68b14de8c10b9f116fd9d7'
             'baacfe9ca56d4354e4c9421b7bfe9ec9210588676b9a52f2ca9ba45740bd530c'
             '1ebb4522a72190d611cfdae13255e4ac48efbc1a935e17efa6c5513e7f7cddf9'
             '8a76442a96a14c63dca8b3dbf7557ddda6a715559a88bfc1e8a8830cc5ffb791')
