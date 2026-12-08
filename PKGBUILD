@@ -2,7 +2,7 @@
 
 pkgname=bettbox-compatible-pre
 _pkgname=Bettbox
-pkgver=1.20.3
+pkgver=1.20.4pre1
 pkgrel=1
 _pkgver="${pkgver/pre/-pre}"
 pkgdesc="A cross-platform network traffic routing and DNS debugging tool, deeply built on the powerful Mihomo core. (Build with GOAMD64=v1)"
@@ -26,7 +26,7 @@ depends=(
 )
 makedepends=('git' 'clang' 'cmake' 'ninja' 'go' 'rustup' 'fvm' 'patchelf')
 source=("${_pkgname}-${_pkgver}.tar.gz::${url}/archive/v${_pkgver}.tar.gz" "restart-bettbox.hook" "bettbox.desktop" "bettbox.install")
-sha256sums=('be97ab818ba48be6552d430a3acb9a34055df5b6d3c5d2716e85971ba9243876'
+sha256sums=('4c3abb907bb24b0350dc0d65bfa1f3b2f23b38172614243dea23496ae74d16a5'
             '03d4aadb32c7a3876ac3dbafeb3d2ecd38b0fc87d19ff57d5dc46d452fd026a2'
             'd7b7bdb64b1aabcedc8092a1498d743fad66d34b7f592194f805d039004d3e0f'
             'c6a494309939447475c29c83020d0ad19b12bed0b3f5aaae3c7c8b5f32942d2b')
