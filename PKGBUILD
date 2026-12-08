@@ -2,7 +2,7 @@
 
 _pkgname="hypriv"
 pkgname="$_pkgname-git"
-pkgver=0.0.1
+pkgver=0.1.0.r0.gf153ebe
 pkgrel=1
 pkgdesc="An image viewer written in hyprtoolkit"
 arch=('x86_64' 'aarch64')
@@ -32,13 +32,8 @@ sha256sums=('SKIP')
 
 pkgver() {
   cd "$_pkgsrc"
-  set -o pipefail
-  if git describe; then
-    local _tag=$(git tag -l --contains $(git describe --tags --abbrev=0) --sort=-v:refname | head -n1 | sed 's/^v//')
-    printf "%s.r%s.g%s" "$_tag" $(git rev-list --count --cherry-pick "v${_tag}...HEAD") $(git rev-parse --short=7 HEAD)
-  else
-    echo 0.0.1
-  fi
+  local _tag=$(git tag -l --contains $(git describe --tags --abbrev=0) --sort=-v:refname | head -n1 | sed 's/^v//')
+  printf "%s.r%s.g%s" "$_tag" $(git rev-list --count --cherry-pick "v${_tag}...HEAD") $(git rev-parse --short=7 HEAD)
 }
 
 build() {
