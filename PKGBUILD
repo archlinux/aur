@@ -20,7 +20,7 @@
 
 pkgname=libero-soc
 pkgver=2026.1
-pkgrel=4
+pkgrel=5
 pkgdesc="Microchip Libero SoC Design Suite (FPGA tools for PolarFire and other Microchip FPGAs)"
 arch=('x86_64')
 url="https://www.microchip.com/en-us/products/fpgas-and-plds/fpga-and-soc-design-tools/fpga/libero-software-later-versions"
