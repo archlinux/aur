@@ -1,6 +1,6 @@
 pkgbase = soroi-dayglass-bin
 	pkgdesc = A calendar popover for your bar, with Google Calendar and any iCal feed, in Rosé Pine themes (prebuilt binary)
-	pkgver = 0.2.6
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = soroi-dayglass-bin
 	provides = soroi-dayglass
 	conflicts = soroi-dayglass
 	options = !debug
-	source_x86_64 = dayglass-0.2.6-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/dayglass-v0.2.6/dayglass-v0.2.6-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = aa19f173fd306389e3881c772a1902c822043451c58074bce844ec69557cdd49
+	source_x86_64 = dayglass-0.3.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/dayglass-v0.3.0/dayglass-v0.3.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = b3f391f451367ab486d49e80c87acf3c2a26e22d19004759bda4d1da378bcf70
 
 pkgname = soroi-dayglass-bin
