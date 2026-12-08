@@ -1,0 +1,20 @@
+pkgbase = find-gh-poc-bin
+	pkgdesc = Find proof-of-concept exploits for CVEs on GitHub
+	pkgver = 2.0.0
+	pkgrel = 1
+	url = https://github.com/trickest/find-gh-poc
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = find-gh-poc
+	conflicts = find-gh-poc
+	options = !strip
+	options = !debug
+	source = find-gh-poc-2.0.0-LICENSE::https://raw.githubusercontent.com/trickest/find-gh-poc/v2.0.0/LICENSE
+	sha256sums = aeade40a840a8ac314b7e2d01dfa122ba0ed978c4b399b1b1400471773f44cb4
+	source_x86_64 = find-gh-poc-2.0.0-x86_64.tar.gz::https://github.com/trickest/find-gh-poc/releases/download/v2.0.0/find-gh-poc-2.0.0-linux-amd64.tar.gz
+	sha256sums_x86_64 = 65eb5db77440dce1f6d39b2f3efcd9d548a3f32ca0d5e56e535782f0bc864d12
+	source_aarch64 = find-gh-poc-2.0.0-aarch64.tar.gz::https://github.com/trickest/find-gh-poc/releases/download/v2.0.0/find-gh-poc-2.0.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 3fea4943e751d2e2134913dedd3e99d977f08042c4771547d18fe961192c126e
+
+pkgname = find-gh-poc-bin
