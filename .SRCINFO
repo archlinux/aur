@@ -1,6 +1,6 @@
 pkgbase = r-hilda
 	pkgdesc = Conducting statistical inference on comparing the mutational exposures of mutational signatures by using hierarchical latent Dirichlet allocation
-	pkgver = 1.26.0
+	pkgver = 1.28.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/HiLDA
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = r-hilda
 	optdepends = r-knitr
 	optdepends = r-rmarkdown
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/HiLDA_1.26.0.tar.gz
-	sha256sums = f78209d90b122ff1962ae6ccba14cf6118e105a86b719272b88464180e30a49a
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/HiLDA_1.28.0.tar.gz
+	sha256sums = a2f414e5ef213a75383435753022a9db854a583d332009cee42e7a983d2ef86a
 
 pkgname = r-hilda
