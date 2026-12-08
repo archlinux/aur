@@ -1,6 +1,6 @@
 pkgname=discord-phoenix
 pkgver=2.0.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Discord Phoenix (development channel) desktop client with the account access gate patched"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Vendicated/DiscordPhoenixPatcher"
@@ -23,6 +23,7 @@ prepare() {
   esac
 
   rm -rf "$srcdir/app"
+  # patchDesktop enables experiments by default; --no-experiments would drop them
   node "$srcdir/DiscordPhoenixPatcher/scripts/patchDesktop.ts" \
     --input "$srcdir/full.distro" \
     --platform linux \
