@@ -1,7 +1,7 @@
 pkgbase = mesa-aliveos
 	pkgdesc = Open-source OpenGL and VA-API drivers (AliveOS patched Mesa)
 	pkgver = 26.3.1
-	pkgrel = 9
+	pkgrel = 10
 	url = https://github.com/Twilight0/mesa-aliveos
 	arch = x86_64
 	license = MIT AND BSD-3-Clause AND SGI-B-2.0
@@ -38,9 +38,9 @@ pkgbase = mesa-aliveos
 	depends = zlib
 	depends = zstd
 	optdepends = opengl-man-pages: for the OpenGL API man pages
-	provides = mesa=1:26.3.1-9
-	provides = libva-mesa-driver=1:26.3.1-9
-	provides = mesa-libgl=1:26.3.1-9
+	provides = mesa=1:26.3.1-10
+	provides = libva-mesa-driver=1:26.3.1-10
+	provides = mesa-libgl=1:26.3.1-10
 	provides = libva-driver
 	provides = opengl-driver
 	conflicts = mesa
