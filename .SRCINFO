@@ -1,0 +1,20 @@
+pkgbase = wpprobe-bin
+	pkgdesc = Fast WordPress plugin enumeration tool
+	pkgver = 0.12.13
+	pkgrel = 1
+	url = https://github.com/chocapikk/wpprobe
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = wpprobe
+	conflicts = wpprobe
+	options = !strip
+	options = !debug
+	source = wpprobe-0.12.13-LICENSE.md::https://raw.githubusercontent.com/chocapikk/wpprobe/v0.12.13/LICENSE.md
+	sha256sums = 5af74d0c4bbc953f4d4515edb8b0754114d517e28581097ffca7e7e6ab2ec27d
+	source_x86_64 = wpprobe-0.12.13-x86_64::https://github.com/chocapikk/wpprobe/releases/download/v0.12.13/wpprobe_v0.12.13_linux_amd64
+	sha256sums_x86_64 = 10f16f11f006156f1cfdc90c487711c7e374a6e95faef563f3c124b85058cb1a
+	source_aarch64 = wpprobe-0.12.13-aarch64::https://github.com/chocapikk/wpprobe/releases/download/v0.12.13/wpprobe_v0.12.13_linux_arm64
+	sha256sums_aarch64 = 4545d18f72ee2b1ac0ab16cc49b4eb49f085e3b6df51351aae38b9d2affd1a65
+
+pkgname = wpprobe-bin
