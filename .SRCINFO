@@ -1,6 +1,6 @@
 pkgbase = chupathingyce-bin
 	pkgdesc = Halo: Combat Evolved native port for modern systems (prebuilt Linux release)
-	pkgver = 0.9.2b
+	pkgver = 0.9.2c
 	pkgrel = 1
 	url = https://github.com/ChupathingyCE/chupathingyce
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = chupathingyce-bin
 	conflicts = chupathingyce
 	conflicts = chupathingyce-git
 	options = !strip
-	source = chupathingyce-0.9.2b-linux64.zip::https://github.com/ChupathingyCE/chupathingyce/releases/download/v0.9.2b/chupathingyce-linux64-release.zip
-	sha256sums = 4443c445c8252be8441b16b54c5c988a9206458e9399a72e680f5e3a6c2db80b
+	source = chupathingyce-0.9.2c-linux64.zip::https://github.com/ChupathingyCE/chupathingyce/releases/download/v0.9.2c/chupathingyce-linux64-release.zip
+	sha256sums = 38f05f9b39bcb8136412388d7b5e21fa3cb9e8fa9ba3f5af5ffc0436082bfffa
 
 pkgname = chupathingyce-bin

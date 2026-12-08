@@ -1,6 +1,6 @@
 # Maintainer: Luke Bubar <luke@coldmail.xyz>
 pkgname=chupathingyce-bin
-pkgver=0.9.2b
+pkgver=0.9.2c
 pkgrel=1
 pkgdesc='Halo: Combat Evolved native port for modern systems (prebuilt Linux release)'
 arch=('x86_64')
@@ -12,7 +12,7 @@ provides=('chupathingyce')
 conflicts=('chupathingyce' 'chupathingyce-git')
 options=('!strip')
 source=("chupathingyce-${pkgver}-linux64.zip::${url}/releases/download/v${pkgver}/chupathingyce-linux64-release.zip")
-sha256sums=('4443c445c8252be8441b16b54c5c988a9206458e9399a72e680f5e3a6c2db80b')
+sha256sums=('38f05f9b39bcb8136412388d7b5e21fa3cb9e8fa9ba3f5af5ffc0436082bfffa')
 
 prepare() {
   mkdir -p "${srcdir}/payload"
