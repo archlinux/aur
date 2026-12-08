@@ -3,7 +3,6 @@ pkgbase = parse_args
 	pkgver = 0.9.1
 	pkgrel = 1
 	url = https://github.com/jhumphry/parse_args
-	arch = i686
 	arch = x86_64
 	license = ISC
 	makedepends = gprbuild

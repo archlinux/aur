@@ -5,7 +5,7 @@ pkgver=0.9.1
 pkgrel=1
 pkgdesc="An Ada 2012 package that provides simple command-line argument parsing."
 
-arch=(i686 x86_64)
+arch=(x86_64)
 url=https://github.com/jhumphry/parse_args
 license=(ISC)
 
