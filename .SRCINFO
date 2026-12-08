@@ -1,0 +1,17 @@
+pkgbase = nebius-cli-bin
+	pkgdesc = Command-line interface for Nebius Cloud (prebuilt binary)
+	pkgver = 0.12.316
+	pkgrel = 1
+	url = https://nebius.ai
+	arch = x86_64
+	arch = aarch64
+	license = custom
+	provides = nebius-cli
+	conflicts = nebius-cli
+	options = !strip
+	source_x86_64 = nebius-0.12.316-x86_64::https://storage.eu-north1.nebius.cloud/cli/release/0.12.316/linux/x86_64/nebius
+	sha256sums_x86_64 = 47785e296f8451bd12fb7ad9bea92734bc2c93df85fa201a0d3406f33f778867
+	source_aarch64 = nebius-0.12.316-aarch64::https://storage.eu-north1.nebius.cloud/cli/release/0.12.316/linux/arm64/nebius
+	sha256sums_aarch64 = 467e770a81e5a414791f14f49968dcbe6476fc217e7c01c960e518c635fa8334
+
+pkgname = nebius-cli-bin
