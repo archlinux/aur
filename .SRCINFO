@@ -1,6 +1,6 @@
 pkgbase = libopenshot
 	pkgdesc = A video editing, animation, and playback library for C++, Python, and Ruby
-	pkgver = 1.1.1
+	pkgver = 1.3.0
 	pkgrel = 1
 	url = https://github.com/OpenShot/libopenshot
 	arch = x86_64
@@ -8,8 +8,10 @@ pkgbase = libopenshot
 	makedepends = catch2
 	makedepends = cmake
 	makedepends = doxygen
+	makedepends = ninja
 	makedepends = swig
 	makedepends = vulkan-headers
+	depends = abseil-cpp
 	depends = babl
 	depends = ffmpeg
 	depends = glib2
@@ -18,7 +20,7 @@ pkgbase = libopenshot
 	depends = jsoncpp
 	depends = libgcc
 	depends = libgomp
-	depends = libopenshot-audio=1.0.2
+	depends = libopenshot-audio=1.2.0
 	depends = libpipewire
 	depends = libstdc++
 	depends = opencv
@@ -28,8 +30,8 @@ pkgbase = libopenshot
 	depends = resvg
 	depends = ruby
 	provides = libopenshot.so
-	source = libopenshot-1.1.1.tar.gz::https://github.com/OpenShot/libopenshot/archive/v1.1.1.tar.gz
-	sha512sums = 502ef29d0bcbcadc38f57aab395ca6b3391fa577e4e47812438dc87ad3182b2cfa9812f20675f16d386c94a710fe48404af72dd7a15096f76d3fc3bd661ad950
-	b2sums = 5dbf12970635feb5efccca5015bfdd9bfa127dde8d26247dea247312948d799df577d06a2f0c96dc5427a7934f68804ea63ba7fb4384927cfd1623a98f3959a1
+	source = libopenshot-1.3.0.tar.gz::https://github.com/OpenShot/libopenshot/archive/v1.3.0.tar.gz
+	sha512sums = f8ce4c9c32c752be8abc2732bafdf6acaf7cdb489c742ab1529e6f9fd5c66ad2cde1b77029538dde10555418eb18c467b557a2a61e3416219a0a4cc6652d13b8
+	b2sums = 9c20ebcab0582655623301656426f42523af649a26bc79e16663223f637802dec3fd2506a3b8d273a6e616fdcd9c9617ad6fbf8921fa5b6b8a36400a8ac425fa
 
 pkgname = libopenshot
