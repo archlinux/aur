@@ -1,6 +1,6 @@
 pkgbase = r-bugsigdbr
 	pkgdesc = R-side access to published microbial signatures from BugSigDB
-	pkgver = 1.20.0
+	pkgver = 1.20.1
 	pkgrel = 1
 	url = https://bioconductor.org/packages/bugsigdbr
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = r-bugsigdbr
 	optdepends = r-ontologyindex
 	optdepends = r-rmarkdown
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/bugsigdbr_1.20.0.tar.gz
-	sha256sums = 9bd79f477180be60d53df879f0c6667acde6881b1ba0fdda6194df0020160252
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/bugsigdbr_1.20.1.tar.gz
+	sha256sums = cf9708d5148fe9fb7977caebac60fdafa444b60435bac02a91dc523cd28a8468
 
 pkgname = r-bugsigdbr
