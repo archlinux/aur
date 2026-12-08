@@ -1,6 +1,6 @@
 pkgbase = hihat
 	pkgdesc = A free, open-source, and modern music player for local libraries on macOS. No ads, no accounts, no internet — just your music.
-	pkgver = 2.6.0
+	pkgver = 2.7.0
 	pkgrel = 1
 	url = https://github.com/johnnyshankman/hihat
 	arch = any
@@ -12,10 +12,10 @@ pkgbase = hihat
 	makedepends = jq
 	makedepends = imagemagick
 	depends = electron42
-	source = hihat-2.6.0::https://github.com/johnnyshankman/hihat/archive/refs/tags/2.6.0.tar.gz
+	source = hihat-2.7.0::https://github.com/johnnyshankman/hihat/archive/refs/tags/2.7.0.tar.gz
 	source = hihat.js
 	source = hihat.sh
-	sha256sums = c2e55b62e66ef109747c2a34509138a0a5598fc2041ba1952b2f50370d23505a
+	sha256sums = ee3e3e4847d2d7cb34585d0583801bdb61ac3937f26df3b8ccae8bdfad00f656
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
