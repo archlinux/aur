@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=sva
-_pkgver=3.60.0
+_pkgver=3.62.1
 pkgname=r-${_pkgname,,}
-pkgver=3.60.0
+pkgver=3.62.1
 pkgrel=1
 pkgdesc='Surrogate Variable Analysis'
 arch=('x86_64')
@@ -25,7 +25,7 @@ optdepends=(
   r-zebrafishrnaseq
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('d5d2b515d05abce9da50bbd2d9bbd17406078569c64064a46f22dde47f58b30f')
+sha256sums=('b3ae01031b0c1868dd06dffe6a152e67dfcfaffc6c52723017c40896c5349a5d')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
