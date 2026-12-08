@@ -1,7 +1,7 @@
 pkgbase = lyra-music-bin
 	pkgdesc = Lyra Music Desktop - Official AppImage version
 	pkgver = 1.0.40
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Lyra-Music-App/Lyra-Desktop-Releases
 	arch = x86_64
 	license = custom
