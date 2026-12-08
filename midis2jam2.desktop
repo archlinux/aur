@@ -1,9 +1,13 @@
 [Desktop Entry]
-Exec=/usr/bin/midis2jam2
-Icon=midis2jam2
-Name=midis2jam2
-StartupNotify=false
-Terminal=false
 Type=Application
-Categories=Music;Midi;Audio;
-Keywords=Music;Midi;Audio;
+Name=midis2jam2
+GenericName=MIDI Visualizer
+Comment=A remaster of MIDIJam, a 3D MIDI file visualizer
+Exec=midis2jam2 %f
+Icon=midis2jam2
+Terminal=false
+StartupNotify=false
+Categories=AudioVideo;Audio;Midi;Music;
+MimeType=audio/midi;audio/x-midi;
+Keywords=MIDI;Music;Audio;Visualizer;
+StartupWMClass=org-wysko-midis2jam2-MainKt
