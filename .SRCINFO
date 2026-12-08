@@ -1,14 +1,14 @@
 pkgbase = r-slam
 	pkgdesc = Sparse Lightweight Arrays and Matrices
-	pkgver = 0.1.56
+	pkgver = 0.1.57
 	pkgrel = 1
 	url = https://cran.r-project.org/package=slam
 	arch = x86_64
 	license = GPL-2.0-only
 	depends = blas
 	depends = r
-	source = https://cran.r-project.org/src/contrib/slam_0.1-56.tar.gz
-	md5sums = 4890ea226e37c59ee7c8dcc3ddb78838
-	b2sums = ef9786aa96e37e880c6b7a2c8c1933315c4aa114032a73b6702f751a014c133c2d16c587fbd77d45d02ebcb741abae3330608ba9d62cf305652a7dbb5cf1ad91
+	source = https://cran.r-project.org/src/contrib/slam_0.1-57.tar.gz
+	md5sums = 40804072b9b4d8a12dca118fac9608ae
+	b2sums = 00201ca488d6d6b36fa5a08ecdccf49a39376eaa4c6b34bf1fdebae1690142ac637b6ea15fbff36d586afc2ec552682da09cfb4b457434f4c931cc9dda154930
 
 pkgname = r-slam
