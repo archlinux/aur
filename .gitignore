@@ -1,0 +1,8 @@
+# makepkg downloads and builds here: track only the package sources.
+*
+!.gitignore
+!.SRCINFO
+!PKGBUILD
+!quickbuds.desktop
+!quickbuds.sh
+!LICENSE

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=QuickBuds
+Comment=Control OnePlus, OPPO and realme earbuds
+Exec=quickbuds
+Icon=quickbuds
+Terminal=false
+Categories=AudioVideo;Audio;
+StartupWMClass=quickbuds
