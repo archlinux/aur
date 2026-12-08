@@ -1,0 +1,35 @@
+pkgbase = cuewire
+	pkgdesc = A native Linux soundboard and PipeWire audio router
+	pkgver = 0.3.3
+	pkgrel = 1
+	url = https://github.com/7pxvr/Cuewire
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = cmake
+	makedepends = git
+	makedepends = ninja
+	makedepends = pkgconf
+	depends = brotli
+	depends = hicolor-icon-theme
+	depends = libelf
+	depends = libpulse
+	depends = libx11
+	depends = libxi
+	depends = libxtst
+	depends = pipewire
+	depends = qt6-base
+	depends = qt6-svg
+	depends = zlib
+	optdepends = ffmpeg: audio recording, trimmed clip export, and drag-and-drop format conversion
+	optdepends = yt-dlp: built-in URL audio downloader
+	provides = soundux
+	provides = soundux-mod
+	conflicts = cuewire-bin
+	conflicts = soundux
+	conflicts = soundux-git
+	conflicts = soundux-mod
+	options = !debug
+	source = git+https://github.com/7pxvr/Cuewire.git#tag=0.3.3
+	sha256sums = SKIP
+
+pkgname = cuewire
