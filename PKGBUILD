@@ -146,7 +146,9 @@ build() {
   # it was built for, so depends=() pins it: when Arch moves python to the
   # next minor, pacman holds that update back until this package follows
   # (to the new minor if upstream supports it, else to a bundled CPython).
-  UV_PYTHON_DOWNLOADS=never uv venv \
+  # /usr/bin/uv: the one depends=() checks, not an older uv earlier on the
+  # user's PATH.
+  UV_PYTHON_DOWNLOADS=never /usr/bin/uv venv \
     --clear \
     --python "/usr/bin/python${_pyver}" \
     --relocatable \
@@ -162,7 +164,7 @@ build() {
   CMAKE_POLICY_VERSION_MINIMUM=3.5 \
   UV_PYTHON_DOWNLOADS=never \
     UV_PROJECT_ENVIRONMENT="$PWD/venv" \
-    uv sync --locked --no-dev --no-install-project \
+    /usr/bin/uv sync --locked --no-dev --no-install-project \
       --extra all,messaging,anthropic,edge-tts,ddgs,doc-extract,keychain \
       --extra feishu,matrix,matrix-e2ee,teams,google-chat
 }
