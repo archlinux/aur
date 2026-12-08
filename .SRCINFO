@@ -1,6 +1,6 @@
 pkgbase = python-pymodbus
 	pkgdesc = A fully featured modbus protocol stack in python
-	pkgver = 3.16.2
+	pkgver = 3.16.3
 	pkgrel = 1
 	url = https://github.com/pymodbus-dev/pymodbus
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = python-pymodbus
 	optdepends = python-click
 	optdepends = python-aiohttp
 	optdepends = python-typer
-	source = v3.16.2.tar.gz::https://github.com/pymodbus-dev/pymodbus/archive/refs/tags/v3.16.2.tar.gz
-	sha256sums = f624c9fc6d5a5ba63eb82bac2f8c7bb6049aa1ddd2b6c0a76d1c8c140ed5c97e
+	source = v3.16.3.tar.gz::https://github.com/pymodbus-dev/pymodbus/archive/refs/tags/v3.16.3.tar.gz
+	sha256sums = 762725df4daecfe1ee9f27bf35f7b65bd62e52d9d96af34d814958b6e74a331b
 
 pkgname = python-pymodbus
