@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=SEtools
-_pkgver=1.22.0
+_pkgver=1.28.0
 pkgname=r-${_pkgname,,}
-pkgver=1.22.0
+pkgver=1.28.0
 pkgrel=1
 pkgdesc='SEtools: tools for working with SummarizedExperiment'
 arch=('any')
@@ -30,7 +30,7 @@ optdepends=(
   r-rmarkdown
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('d1edc2a22986536ea97104945220f2f4d1ff4926735d1364ad4c56fb8fa9f915')
+sha256sums=('6d9cfd1b0d2f1bc821f607ae0e17443899f3b94445e6d6da02c585c116315440')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
