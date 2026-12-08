@@ -1,6 +1,6 @@
 pkgbase = hyprland-git
 	pkgdesc = Hyprland is an independent, highly customizable, dynamic tiling Wayland compositor that doesn't sacrifice on its looks
-	pkgver = 0.56.2.r164.g1b85c7a
+	pkgver = 0.57.2.r287.gd3e41f9
 	pkgrel = 1
 	url = https://github.com/hyprwm/Hyprland
 	install = hyprland-git.install
@@ -24,7 +24,8 @@ pkgbase = hyprland-git
 	depends = hyprcursor-git
 	depends = hyprgraphics-git
 	depends = hyprland-guiutils-git
-	depends = hyprlang-git
+	depends = hyprtoolkit-git
+	depends = hyprtoolkit-lua-git
 	depends = hyprutils-git
 	depends = hyprwire-git
 	depends = lcms2
@@ -66,7 +67,7 @@ pkgbase = hyprland-git
 	depends = xorg-xwayland
 	optdepends = hyprpm-git: to build and install plugins
 	optdepends = rtkit: real-time scheduling support
-	provides = hyprland=0.56.2
+	provides = hyprland=0.57.2
 	provides = wayland-compositor
 	conflicts = hyprland
 	backup = usr/share/xdg-desktop-portal/hyprland-portals.conf

@@ -5,7 +5,7 @@
 
 _pkgname="hyprland"
 pkgname="$_pkgname-git"
-pkgver=0.56.2.r164.g1b85c7a
+pkgver=0.57.2.r287.gd3e41f9
 pkgrel=1
 pkgdesc="Hyprland is an independent, highly customizable, dynamic tiling Wayland compositor that doesn't sacrifice on its looks"
 arch=('x86_64' 'aarch64')
@@ -22,7 +22,8 @@ depends=(
   hyprcursor-git
   hyprgraphics-git
   hyprland-guiutils-git
-  hyprlang-git
+  hyprtoolkit-git
+  hyprtoolkit-lua-git
   hyprutils-git
   hyprwire-git
   lcms2
