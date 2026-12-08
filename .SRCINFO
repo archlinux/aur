@@ -1,0 +1,25 @@
+pkgbase = qlogexplorer-git
+	pkgdesc = A blazing-fast, cross-platform log viewer and analyzer designed to handle massive files. Zero file-locking, columns definition via regex, native JSON/NDJSON support and advanced multi-parameter search
+	pkgver = 1.2.1.r7.g7ec73ba
+	pkgrel = 1
+	url = https://rafaelfassi.github.io/qlogexplorer/
+	arch = any
+	license = GPL-3.0
+	makedepends = git
+	makedepends = cmake
+	makedepends = make
+	makedepends = vulkan-headers
+	makedepends = svgo
+	makedepends = oxipng
+	depends = qt6-base
+	depends = libglvnd
+	depends = re2
+	depends = abseil-cpp
+	depends = onetbb
+	provides = qlogexplorer
+	source = git+https://github.com/rafaelfassi/qlogexplorer.git
+	source = onetbb.patch
+	sha256sums = SKIP
+	sha256sums = 277e45be7cdb17628d5ff24035831cb7582986b5d7c5f6873f1a82fce7fe9d0c
+
+pkgname = qlogexplorer-git

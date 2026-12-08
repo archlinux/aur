@@ -1,0 +1,50 @@
+--- a/common/pch.h
++++ b/common/pch.h
+@@ -16,6 +16,7 @@
+ #include <fstream>
+ #include <limits>
+ #include <cmath>
++#include <execution>
+ 
+ // Qt Core
+ #include <QString>
+--- a/core/CMakeLists.txt
++++ b/core/CMakeLists.txt
+@@ -65,22 +65,15 @@
+         ${CMAKE_SOURCE_DIR}/3rdparty
+ )
+ 
++find_package(TBB REQUIRED COMPONENTS tbb)
++
+ target_link_libraries(${PROJECT_NAME}
+     PRIVATE
+         ${RE2_TARGETS}
+     PUBLIC
+         Qt${QT_VERSION_MAJOR}::Core
+-        Threads::Threads   
++        Threads::Threads
++        TBB::tbb
+ )
+ 
+-if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR MINGW)
+-    if (CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.0)
+-        message("Compiler does not support parallel algorithms.")
+-        add_definitions(-DNO_STD_PARALLEL_ALGORITHMS)
+-    elseif (CMAKE_CXX_COMPILER_VERSION VERSION_LESS 10.0)
+-        # GCC 9 supports parallel algorithms, but it requires libtbb.
+-        target_link_libraries(${PROJECT_NAME} PRIVATE -ltbb)
+-    endif()
+-endif()
+-
+ target_precompile_headers(${PROJECT_NAME} PRIVATE ${CMAKE_SOURCE_DIR}/common/pch.h)
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -39,6 +39,7 @@
+ find_package(Qt${QT_VERSION_MAJOR} COMPONENTS Widgets REQUIRED)
+ find_package(Qt${QT_VERSION_MAJOR} COMPONENTS Network REQUIRED)
+ find_package(Threads REQUIRED)
++find_package(TBB REQUIRED COMPONENTS tbb)
+ 
+ include(InstallRequiredSystemLibraries)
+ 
+
