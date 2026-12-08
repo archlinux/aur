@@ -2,7 +2,7 @@
 
 _name=aws-sdk-signers
 pkgname=python-$_name
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 pkgdesc='Standalone HTTP Request Signers for Amazon Web Services.'
 arch=('any')
@@ -18,7 +18,7 @@ checkdepends=('python-pytest'
               'python-freezegun'
               'python-smithy-aws-event-stream')
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/$_name/v$pkgver.tar.gz")
-sha256sums=('75846466cbf43d3bc1226b4c4f268f78fa05fbbfa1c9f352166c0efba3d282e6')
+sha256sums=('fcc8e8ed5106fc19b2bebfbf2c6f025f4b447792c5c60e118ad5b2429f81caa5')
 
 build() {
   cd "smithy-python-$_name-v$pkgver/packages/$_name"

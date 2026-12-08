@@ -1,6 +1,6 @@
 pkgbase = python-aws-sdk-signers
 	pkgdesc = Standalone HTTP Request Signers for Amazon Web Services.
-	pkgver = 0.6.0
+	pkgver = 0.6.1
 	pkgrel = 1
 	url = https://github.com/smithy-lang/smithy-python/tree/develop/packages/aws-sdk-signers
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = python-aws-sdk-signers
 	makedepends = python-build
 	makedepends = python-installer
 	depends = python
-	source = aws-sdk-signers-0.6.0.tar.gz::https://github.com/smithy-lang/smithy-python/archive/refs/tags/aws-sdk-signers/v0.6.0.tar.gz
-	sha256sums = 75846466cbf43d3bc1226b4c4f268f78fa05fbbfa1c9f352166c0efba3d282e6
+	source = aws-sdk-signers-0.6.1.tar.gz::https://github.com/smithy-lang/smithy-python/archive/refs/tags/aws-sdk-signers/v0.6.1.tar.gz
+	sha256sums = fcc8e8ed5106fc19b2bebfbf2c6f025f4b447792c5c60e118ad5b2429f81caa5
 
 pkgname = python-aws-sdk-signers
