@@ -5,7 +5,7 @@
 
 pkgname=thunderbird-beta-bin
 _pkgname=thunderbird-beta
-pkgver=162.0b4
+pkgver=163.0b1
 _major=${pkgver/rc*}
 _build=${pkgver/*rc}
 pkgrel=1
@@ -19,10 +19,10 @@ optdepends=('hyphen: Hyphenation'
 provides=("thunderbird=$pkgver")
 conflicts=('thunderbird-beta')
 install=$pkgname.install
-source=("https://archive.mozilla.org/pub/thunderbird/releases/162.0b4/linux-x86_64/en-US/thunderbird-162.0b4.tar.xz"
+source=("https://archive.mozilla.org/pub/thunderbird/releases/163.0b1/linux-x86_64/en-US/thunderbird-163.0b1.tar.xz"
         'org.mozilla.thunderbird-beta-bin.desktop'
         'vendor.js')
-sha512sums=('c03090f5a1dddb195095ac76376900f22d0843bbc783cff5444c92b4185bae59a7dd6d9b7ac5b77ce8e1376a27623a6c0e4021c7019223513545ec318bd02f0a'
+sha512sums=('67f9ec07b57e7705390495bdc4f0b223e6dda66376e6dbad13a710c9e6f8734284684e4ebe734db5f6a1fa0a63d4e59f8bdccd941ea7e5b24fa41b257d1c0545'
             'b42b4b86aa072dca7f9e401c1f0c593396cda45fe56326af997db4042549cf895f1f0682c0d007647cda5200f11c06cef13e006a5973eae2bfa31b86d4d32f79'
             'aeb444784732267f1b1e87e6084a776f82a1912c4c2637d2cf1de1c135dd9d41d2ef66d2bd3f9cbd3a79fad32d17ea6e2968ba644d5f887cb66ba6c09a2098f5')
 # RC
