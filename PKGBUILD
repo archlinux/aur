@@ -16,14 +16,14 @@ depends=(
 options=('!strip')
 install="${pkgname}.install"
 
-pkgver=0.6.177
+pkgver=0.6.1602
 pkgrel=1
 
 # NOTE: aarch64 releases use "arm64" in the asset filename, not "aarch64".
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/pnn64/deadsync/releases/download/v${pkgver}/deadsync-v${pkgver}-x86_64-linux.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/pnn64/deadsync/releases/download/v${pkgver}/deadsync-v${pkgver}-arm64-linux.tar.gz")
-sha256sums_x86_64=('4f2f64fea2a2284695367c20324aeb5e11bf29b852f051cacf4bb513e37990bf')
-sha256sums_aarch64=('a87f897f2d1795affe97d84420447d6d08a50a2956e8b08192c8b8f42a90b046')
+sha256sums_x86_64=('57b11b7f37301b7aabfd76da1789c5ab051c6f06fe3701ca8eb89d6d7bf2dd5a')
+sha256sums_aarch64=('65d278236f8507b98d25dc6691d154c9a07b02ac2899c4b07dc38534e36f1edf')
 
 package() {
     # The release tarball always extracts to a single "deadsync/" subdirectory.
