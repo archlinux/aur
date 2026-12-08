@@ -1,2 +1,3 @@
+qiskit-ibm-transpiler
 *.log
 *.tar.*
