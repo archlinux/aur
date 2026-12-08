@@ -2,7 +2,7 @@
 # Recipe based on the upstream packaging/aur/nightcap-git by vii <coderdayton14 at gmail dot com>
 
 pkgname=nightcap-git
-pkgver=0.6.0.r524.gd577998
+pkgver=0.6.1.r536.g212a805
 pkgrel=1
 pkgdesc='Android x86-64 Roblox compatibility runtime for Linux'
 arch=('x86_64')
