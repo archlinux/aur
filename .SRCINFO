@@ -1,17 +1,20 @@
 pkgbase = python-pyhdbpp
 	pkgdesc = hdb++ python3 API
-	pkgver = 2.1.0
+	pkgver = 2.1.3
 	pkgrel = 1
 	url = https://gitlab.com/tango-controls/hdbpp/libhdbpp-python
 	arch = any
 	license = LGPL-3.0-or-later
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
 	makedepends = python-setuptools
 	depends = python-pytango
-	depends = python-pyqtgraph
+	depends = python-numpy
 	depends = python-pymysql
 	depends = python-yaml
 	optdepends = python-psycopg2: for timescaledb
-	source = libhdbpp-python-2.1.0.tar.gz::https://gitlab.com/tango-controls/hdbpp/libhdbpp-python/-/archive/2.1.0/libhdbpp-python-2.1.0.tar.gz
-	sha256sums = 5eeec6dbc443599ff12bfe68b3ca9059095d76a401a78daa9167bfaaa48dd5e7
+	source = libhdbpp-python-2.1.3.tar.gz::https://gitlab.com/tango-controls/hdbpp/libhdbpp-python/-/archive/5d704feb1022bc75faaa58bb0e1627d7bff34797/libhdbpp-python-5d704feb1022bc75faaa58bb0e1627d7bff34797.tar.gz
+	sha256sums = 2c9cfe93f9c59cd723fb594741db23f85aa84588d6d0000706657326cdaf7d17
 
 pkgname = python-pyhdbpp
