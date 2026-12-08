@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=woxi-bin
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="Wolfram Language interpreter written in Rust"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/woxi-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/woxi-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('72945f3114220bfc41d6ad5c7456a4ff1a49a1936849197ddc00c85cea97821a')
-sha256sums_aarch64=('3747c833e22fdf46e86975c957e39b706de2ce514e3aba6f7c7476ebc7c82f6b')
+sha256sums_x86_64=('8e07db6874986484a406c15fc87a2669f071fab235f1b0089abf4a97e82ec144')
+sha256sums_aarch64=('d9a19d0045847dcd00f71ee12d6dffb2769589b97f3ba54d1f43c033d02a2df9')
 
 package() {
   install -Dm755 "woxi" "${pkgdir}/usr/bin/woxi"
