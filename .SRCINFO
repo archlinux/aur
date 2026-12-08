@@ -1,6 +1,6 @@
 pkgbase = go2tv-bin
 	pkgdesc = Cast media files to Smart TVs and Chromecast devices (pre-built binary)
-	pkgver = 2.10.0
+	pkgver = 2.10.1
 	pkgrel = 1
 	url = https://github.com/alexballas/go2tv
 	arch = x86_64
@@ -11,25 +11,25 @@ pkgbase = go2tv-bin
 	depends = libglvnd
 	depends = wayland
 	optdepends = ffmpeg: transcoding support
-	provides = go2tv=2.10.0
+	provides = go2tv=2.10.1
 	conflicts = go2tv
 	options = !strip
 	options = !debug
-	source = LICENSE-2.10.0::https://raw.githubusercontent.com/alexballas/go2tv/v2.10.0/LICENSE
-	source = go2tv-2.10.0.desktop::https://raw.githubusercontent.com/alexballas/go2tv/v2.10.0/assets/linux/app.go2tv.go2tv.desktop
-	source = go2tv-2.10.0.appdata.xml::https://raw.githubusercontent.com/alexballas/go2tv/v2.10.0/assets/linux/app.go2tv.go2tv.appdata.xml
-	source = go2tv-2.10.0.png::https://raw.githubusercontent.com/alexballas/go2tv/v2.10.0/assets/go2tv-icon-desktop-512.png
-	source = go2tv-2.10.0.svg::https://raw.githubusercontent.com/alexballas/go2tv/v2.10.0/assets/go2tv-icon-color.svg
+	source = LICENSE-2.10.1::https://raw.githubusercontent.com/alexballas/go2tv/v2.10.1/LICENSE
+	source = go2tv-2.10.1.desktop::https://raw.githubusercontent.com/alexballas/go2tv/v2.10.1/assets/linux/app.go2tv.go2tv.desktop
+	source = go2tv-2.10.1.appdata.xml::https://raw.githubusercontent.com/alexballas/go2tv/v2.10.1/assets/linux/app.go2tv.go2tv.appdata.xml
+	source = go2tv-2.10.1.png::https://raw.githubusercontent.com/alexballas/go2tv/v2.10.1/assets/go2tv-icon-desktop-512.png
+	source = go2tv-2.10.1.svg::https://raw.githubusercontent.com/alexballas/go2tv/v2.10.1/assets/go2tv-icon-color.svg
 	sha256sums = f3e74b19ba21d7c94eb917b4a9027e069de8350629d25a14e95161c4f6e6fe51
 	sha256sums = cb4563f5856fac6b51f4c8b08e25520501bd7cca0dab48606025f350cdf1cc9a
-	sha256sums = 1ba63daa743a3016717b0d3617e3bc5725e13cd9510fad5b598d21724687f75b
+	sha256sums = 8745a44dea5338f90345c9b07fad4168026d436832a513d49bc9ab0533d9e109
 	sha256sums = 06ddd76db63dc6733dd12b3645fe817bb9e8c659cec6f1756031bcf91d459f23
 	sha256sums = d1825ec83521c2e46399955cd42813a3df2051b856c6296cf122dc435d9ed570
-	source_x86_64 = go2tv-2.10.0-amd64.zip::https://github.com/alexballas/go2tv/releases/download/v2.10.0/go2tv_v2.10.0_linux_amd64.zip
-	sha256sums_x86_64 = 401f4bd2aa0e53ebefd18c4de05034f71c4fb05ff194dd95df08e29016d78915
-	source_aarch64 = go2tv-2.10.0-arm64.zip::https://github.com/alexballas/go2tv/releases/download/v2.10.0/go2tv_v2.10.0_linux_arm64.zip
-	sha256sums_aarch64 = 39a77473a7b5654ff54283b15ce7cfc94c1e60c06f1641df2cb2c75bad7196fb
-	source_armv7h = go2tv-2.10.0-arm.zip::https://github.com/alexballas/go2tv/releases/download/v2.10.0/go2tv_v2.10.0_linux_arm.zip
-	sha256sums_armv7h = 3ff10f60d009fc7e158298e2ca3e592b6dc3028931fd5e2192f8696388257903
+	source_x86_64 = go2tv-2.10.1-amd64.zip::https://github.com/alexballas/go2tv/releases/download/v2.10.1/go2tv_v2.10.1_linux_amd64.zip
+	sha256sums_x86_64 = 4a2f3c000703297ec220938cd6cc3c22e10bd9a9def52fd5e1efa58bd002b829
+	source_aarch64 = go2tv-2.10.1-arm64.zip::https://github.com/alexballas/go2tv/releases/download/v2.10.1/go2tv_v2.10.1_linux_arm64.zip
+	sha256sums_aarch64 = abd3312c4633f69244765725a6f65bf02e1c10396fab8e45ba3f76f3a78809d3
+	source_armv7h = go2tv-2.10.1-arm.zip::https://github.com/alexballas/go2tv/releases/download/v2.10.1/go2tv_v2.10.1_linux_arm.zip
+	sha256sums_armv7h = 5ded2318f576040e835054b396b31f7569db8752b4614bec812dbda22e2f1575
 
 pkgname = go2tv-bin
