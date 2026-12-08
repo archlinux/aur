@@ -2,7 +2,7 @@
 
 _name="Astor"
 pkgname=${_name,,}
-pkgver=7.6.2
+pkgver=7.6.3
 _jarfile="${_name}-${pkgver}-jar-with-dependencies.jar"
 pkgrel=1
 pkgdesc="A graphical Tango control system administration tool"
@@ -16,7 +16,7 @@ source=(
   launcher astor.desktop
 )
 sha256sums=(
-  "20c946cd4203a913d5cd798ec449b8ec3fd666bf618bde1f14adb0d3f9818fb2"
+  "33cb0323ee583c033ae1e1f8cce8c0864f1232332685c0e3c52b6a390d1c7eaa"
   "49f16c646996c55fa65f66b8eb8c948950834a93e9a75c71c9fd1b110d401eee"
   "af5373fa86149fe10becc1effe6f82df250f8d48b71135412319c8701b304bb3"
 )
