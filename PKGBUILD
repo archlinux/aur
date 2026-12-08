@@ -2,9 +2,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=ggiraph
-_pkgver=0.9.8
+_pkgver=0.9.9
 pkgname=r-${_pkgname,,}
-pkgver=0.9.8
+pkgver=0.9.9
 pkgrel=1
 pkgdesc="Make 'ggplot2' Graphics Interactive"
 arch=('x86_64')
@@ -43,7 +43,7 @@ optdepends=(
   r-xml2
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('7391ca4815f002b9bf4dce42422956917bf69123cd470ab98fd17db5f619eba6')
+sha256sums=('c76f10c58756d9437047c7f6342547550d6c58127d046027b352059b25535524')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"

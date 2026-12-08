@@ -1,6 +1,6 @@
 pkgbase = r-ggiraph
 	pkgdesc = Make 'ggplot2' Graphics Interactive
-	pkgver = 0.9.8
+	pkgver = 0.9.9
 	pkgrel = 1
 	url = https://cran.r-project.org/package=ggiraph
 	arch = x86_64
@@ -32,7 +32,7 @@ pkgbase = r-ggiraph
 	optdepends = r-shiny
 	optdepends = r-tinytest
 	optdepends = r-xml2
-	source = https://cran.r-project.org/src/contrib/ggiraph_0.9.8.tar.gz
-	sha256sums = 7391ca4815f002b9bf4dce42422956917bf69123cd470ab98fd17db5f619eba6
+	source = https://cran.r-project.org/src/contrib/ggiraph_0.9.9.tar.gz
+	sha256sums = c76f10c58756d9437047c7f6342547550d6c58127d046027b352059b25535524
 
 pkgname = r-ggiraph
