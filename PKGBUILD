@@ -1,10 +1,10 @@
 # Maintainer: vash909 <iu1bot@xzgroup.net>
 
 pkgname=cordiale-bin
-pkgver=1.0.28.46126810751
+pkgver=1.0.30.47887861181
 pkgrel=1
 # Upstream appends the GitHub Actions run ID to its binary package version.
-_upstream_tag=v1.0.28
+_upstream_tag=v1.0.30
 _asset=Cordiale_Arch_rolling_x86_64.pkg.tar.zst
 pkgdesc='Native desktop client for Grappa chat, built with Rust and Slint (official binary)'
 arch=('x86_64')
@@ -25,7 +25,7 @@ source=("${pkgname}-${_upstream_tag}-${_asset}::${url}/releases/download/${_upst
         "cordiale-${_upstream_tag}.LICENSE::https://raw.githubusercontent.com/Sythos/Cordiale/${_upstream_tag}/LICENSE"
         'README.md')
 noextract=("${pkgname}-${_upstream_tag}-${_asset}")
-sha256sums=('6475ac8974e80987261e7a701640c02bc5f2dfc12fb985e1be0a8c14a10f8ef1'
+sha256sums=('416e5ea5ca6312d48df9d68dde88d1159d37b525fb669eb3175ad15f8b68a721'
             '16a60eb22540b8af41f286ac0cc66bdb2f48c904067993661927c259ef145221'
             'f0ad2c89a6ee3cba5f4d12b02b6b1b8a5ea221e5f57730bfaae8bc1d88f46149')
 
