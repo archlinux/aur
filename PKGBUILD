@@ -8,7 +8,7 @@ pkgrel=2
 
 url=https://github.com/AdaCore/vss-extra
 
-arch=(i686 x86_64)
+arch=(x86_64)
 license=('Apache-2.0 WITH LLVM-exception')
 
 depends=(vss-text xmlada)   # xmlada: for the vss_xml_xmlada library.
