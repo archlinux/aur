@@ -4,12 +4,13 @@ pkgbase=gpr
 pkgdesc='Parser for Ada GPR project files.'
 pkgname=(gpr gpr2tools)
 pkgver=27.0w
-pkgrel=2
+pkgrel=3
 
 _srcname=gpr2-27.0w-20260324-164D3-src
 
 url='https://github.com/AdaCore/gpr'
 arch=(i686 x86_64)
+options=(!lto)     # makepkg would strip the LTO objects out of the installed static libraries.
 license=(GPL-3.0-or-later 'Apache-2.0 WITH LLVM-exception')
 
 
@@ -43,7 +44,15 @@ build()
     cd "$srcdir/$_srcname"
 
 
-    make setup prefix="$pkgdir/usr" GPR2KBDIR=/usr/share/gprconfig ENABLE_SHARED=yes
+    # Strip GCC warning flags that GNAT does not understand.
+    #
+    local _ada_flags="${CFLAGS//-Wformat}"
+    _ada_flags="${_ada_flags//-Werror=format-security}"
+
+    # The install prefix is given to each install target, so that each package installs into its own '$pkgdir'.
+    #
+    make setup prefix=/usr GPR2KBDIR=/usr/share/gprconfig ENABLE_SHARED=yes \
+               GPRBUILD_OPTIONS="-cargs $_ada_flags -largs $LDFLAGS -gargs"
     make -j1     # Building w/o -j1 can cause gcc to crash.
 
 
@@ -70,7 +79,7 @@ package_gpr()
     cd "$srcdir/$_srcname"
 
 
-    make -j1 install-libs
+    make -j1 prefix="$pkgdir/usr" install-libs
 
     cp "$pkgdir/usr/include/gpr2.static/"* \
        "$pkgdir/usr/include/gpr2.relocatable/"

@@ -1,7 +1,7 @@
 pkgbase = gpr
 	pkgdesc = Parser for Ada GPR project files.
 	pkgver = 27.0w
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/AdaCore/gpr
 	arch = i686
 	arch = x86_64
@@ -17,6 +17,7 @@ pkgbase = gpr
 	depends = gnatcoll-gmp
 	depends = gnatcoll-iconv
 	depends = xmlada
+	options = !lto
 	source = https://github.com/charlie5/archlinux-gnatstudio-support/raw/refs/heads/main/gnatstudio-sources-2026/gpr2-src.tar.gz
 	sha256sums = 24558c997acd35e755dbc58d8e6ad8ce2ba680e7b5a90c63e6d03f1311b8a38d
 
