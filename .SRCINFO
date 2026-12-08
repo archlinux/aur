@@ -1,6 +1,6 @@
 pkgbase = python-guidata
 	pkgdesc = guidata: Automatic GUI generation for easy dataset editing and display with Python
-	pkgver = 3.17.2
+	pkgver = 3.17.3
 	pkgrel = 1
 	url = https://github.com/PlotPyStack/guidata
 	arch = any
@@ -22,7 +22,7 @@ pkgbase = python-guidata
 	optdepends = spyder: GUI-based test launcher, dict/array editor
 	optdepends = python-sphinx: for building documentation
 	optdepends = python-pytest: for running tests
-	source = guidata-3.17.2.tar.gz::https://github.com/PlotPyStack/guidata/archive/refs/tags/v3.17.2.tar.gz
-	sha256sums = 3e15ca98672c277c3a315500a8f3577ba057731eaf234495120d11975289b142
+	source = guidata-3.17.3.tar.gz::https://github.com/PlotPyStack/guidata/archive/refs/tags/v3.17.3.tar.gz
+	sha256sums = fcdd1867c8f7047be99c319a3c274b21eab4691eab16bdf2dba9de9b4b81583e
 
 pkgname = python-guidata
