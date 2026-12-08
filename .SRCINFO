@@ -1,6 +1,6 @@
 pkgbase = ncfuse-dolphin
 	pkgdesc = Dolphin integration for ncfuse: keep on device / free up space menu and sync state emblems
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://gitlab.com/NikolasK-source/ncfuse
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = ncfuse-dolphin
 	depends = hicolor-icon-theme
 	depends = gcc-libs
 	depends = glibc
-	source = git+https://gitlab.com/NikolasK-source/ncfuse.git#tag=v0.1.0
+	source = git+https://gitlab.com/NikolasK-source/ncfuse.git#tag=v0.2.0
 	sha256sums = SKIP
 
 pkgname = ncfuse-dolphin

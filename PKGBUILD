@@ -1,7 +1,7 @@
 # Maintainer: Nikolas Koesling <nikolas@koesling.info>
 
 pkgname=ncfuse-dolphin
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Dolphin integration for ncfuse: keep on device / free up space menu and sync state emblems'
 arch=('x86_64' 'aarch64')
