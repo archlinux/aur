@@ -1,7 +1,7 @@
 pkgbase = anishka-bin
 	pkgdesc = Anime search and streaming app using public sources (binary)
 	pkgver = 1.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/finesoldat1k/anishka
 	arch = x86_64
 	license = GPL-3.0-only
@@ -25,7 +25,7 @@ pkgbase = anishka-bin
 	depends = graphite
 	depends = gtk3
 	depends = harfbuzz
-	depends = jack2
+	depends = pipewire-jack
 	depends = keyutils
 	depends = libcolord
 	depends = libcups

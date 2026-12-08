@@ -1,14 +1,14 @@
 # Maintainer: loki5512344 <lolpop334gg at gmail dot com>
 pkgname=anishka-bin
 pkgver=1.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Anime search and streaming app using public sources (binary)'
 arch=('x86_64')
 url='https://github.com/finesoldat1k/anishka'
 license=('GPL-3.0-only')
 depends=('bash' 'glibc' 'gcc-libs' 'libstdc++' 'alsa-lib' 'brotli' 'bzip2' 'cairo'
          'db5.3' 'dbus' 'e2fsprogs' 'expat' 'fontconfig' 'freetype2' 'fribidi'
-         'gdk-pixbuf2' 'gmp' 'graphite' 'gtk3' 'harfbuzz' 'jack2' 'keyutils'
+         'gdk-pixbuf2' 'gmp' 'graphite' 'gtk3' 'harfbuzz' 'pipewire-jack' 'keyutils'
          'libcolord' 'libcups' 'libdrm' 'libglvnd' 'libgpg-error' 'librsvg'
          'libusb' 'libx11' 'libxau' 'libxcb' 'libxdmcp' 'mesa' 'pango'
          'systemd-libs' 'wayland' 'zlib' 'gsettings-desktop-schemas'
