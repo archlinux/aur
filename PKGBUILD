@@ -1,6 +1,6 @@
 # Maintainer: Alex Dujardin <contact@alexcrea.xyz>
 pkgname=paintdotnet-wine-experimental
-pkgver=5.200.9810.36543
+pkgver=5.201.9838.36058
 pkgrel=1
 pkgdesc="Experimental Paint.NET with wine specific changes"
 arch=(x86_64)
@@ -18,7 +18,7 @@ source=(
   "${pkgname}.desktop"
 )
 
-sha256sums=('2458a55fca099ccb28d1866b87699a9d4e631b7288cbb7ed6726498c4fe441c2'
+sha256sums=('9e0a5fdba823f35f63782430d66ca365495e8ab607cad87ee37d7e6dd6550131'
             '99427d61744e6f7f80a6b6f32a80d31c36e629c100b5eee385034dd525c0a213'
             '2344898406e25f5d8f2fef4ecb4313bbb48ffd69eb85983e32209ba19b5cecff')
 
