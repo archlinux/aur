@@ -1,13 +1,13 @@
 pkgbase = dnshield-bin
 	pkgdesc = A small, speedy DNS proxy and bad-stuff-blocker.
 	pkgver = 0.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://codeberg.org/zacoons/dnshield
 	arch = x86_64
 	arch = aarch64
 	arch = riscv64
 	license = Unlicense
-	provides = dnshield
+	provides = dnshield=0.2.0
 	source_x86_64 = https://codeberg.org/zacoons/dnshield/releases/download/0.2.0/dnshield-linux-amd64.tar.gz
 	b2sums_x86_64 = SKIP
 	source_aarch64 = https://codeberg.org/zacoons/dnshield/releases/download/0.2.0/dnshield-linux-aarch64.tar.gz
