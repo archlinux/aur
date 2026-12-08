@@ -1,6 +1,6 @@
 pkgbase = shed-sh-bin
 	pkgdesc = A Linux shell with a powerful line editor and IPC socket extensibility
-	pkgver = 0.49.1
+	pkgver = 0.49.2
 	pkgrel = 1
 	url = https://github.com/km-clay/shed
 	install = shed.install
@@ -13,9 +13,9 @@ pkgbase = shed-sh-bin
 	provides = shed
 	conflicts = shed-sh
 	options = !strip
-	source = README-0.49.1.md::https://raw.githubusercontent.com/km-clay/shed/v0.49.1/README.md
+	source = README-0.49.2.md::https://raw.githubusercontent.com/km-clay/shed/v0.49.2/README.md
 	sha256sums = 886d8ae066c70434080f7e4793490a0d0818a77a5bbe74d2038b402368e4839a
-	source_x86_64 = shed-x86_64-0.49.1.tgz::https://github.com/km-clay/shed/releases/download/v0.49.1/shed-0.49.1-x86_64-linux-musl.tar.gz
-	sha256sums_x86_64 = d157ad8a85d55bdcb82e40ad18f2862288ce870e5a979deb9adc068f77b42c23
+	source_x86_64 = shed-x86_64-0.49.2.tgz::https://github.com/km-clay/shed/releases/download/v0.49.2/shed-0.49.2-x86_64-linux-musl.tar.gz
+	sha256sums_x86_64 = dd58ffce5a071ece47f82b84f2c5f7e05a709171354a005fd4e055c33b9b691e
 
 pkgname = shed-sh-bin
