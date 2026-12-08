@@ -1,6 +1,6 @@
 pkgbase = scidcommunity
 	pkgdesc = Enhanced fork of Scid chess database with Chess.com/Lichess integration, tablebase lookup, improved search, and additional training features
-	pkgver = 5.1.4.85
+	pkgver = 5.1.4.86
 	pkgrel = 1
 	url = https://github.com/whelanh/scidCommunity
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = scidcommunity
 	makedepends = git
 	depends = tcl
 	depends = tk
-	source = scidcommunity-5.1.4.85.tar.gz::https://github.com/whelanh/scidCommunity/archive/607f12747f49e9d92431894b7e37366028d67cbf.tar.gz
+	source = scidcommunity-5.1.4.86.tar.gz::https://github.com/whelanh/scidCommunity/archive/3facff1c31b8c3e34e9dd742f2e391422c655f55.tar.gz
 	sha256sums = SKIP
 
 pkgname = scidcommunity
