@@ -3,7 +3,7 @@
 
 _pkgname=data-importer
 pkgname=firefly-iii-$_pkgname
-pkgver=2.3.5
+pkgver=2.3.10
 pkgrel=1
 pkgdesc='The Firefly III Data Importer can import data into Firefly III'
 arch=('any')
@@ -15,7 +15,7 @@ optdepends=('nginx: HTTP server'
 options=('!strip' '!debug')
 install=$pkgname.install
 source=("$_pkgname-$pkgver.tar.gz::${url}/releases/download/v${pkgver}/DataImporter-v${pkgver}.tar.gz")
-sha256sums=('7e7249cf1e2436f3491f76e9b2d1c71210b83b65bc5541731de6e2dccab149ff')
+sha256sums=('ca79aebd411ed39f77f1b5c285fc14bac55cd54633b0c3cef443bd5da4015ff1')
 
 backup=("etc/webapps/$pkgname/config.env")
 

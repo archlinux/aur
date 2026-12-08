@@ -1,6 +1,6 @@
 pkgbase = firefly-iii-data-importer
 	pkgdesc = The Firefly III Data Importer can import data into Firefly III
-	pkgver = 2.3.5
+	pkgver = 2.3.10
 	pkgrel = 1
 	url = https://github.com/firefly-iii/data-importer
 	install = firefly-iii-data-importer.install
@@ -12,7 +12,7 @@ pkgbase = firefly-iii-data-importer
 	options = !strip
 	options = !debug
 	backup = etc/webapps/firefly-iii-data-importer/config.env
-	source = data-importer-2.3.5.tar.gz::https://github.com/firefly-iii/data-importer/releases/download/v2.3.5/DataImporter-v2.3.5.tar.gz
-	sha256sums = 7e7249cf1e2436f3491f76e9b2d1c71210b83b65bc5541731de6e2dccab149ff
+	source = data-importer-2.3.10.tar.gz::https://github.com/firefly-iii/data-importer/releases/download/v2.3.10/DataImporter-v2.3.10.tar.gz
+	sha256sums = ca79aebd411ed39f77f1b5c285fc14bac55cd54633b0c3cef443bd5da4015ff1
 
 pkgname = firefly-iii-data-importer
