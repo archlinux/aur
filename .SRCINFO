@@ -1,7 +1,7 @@
 pkgbase = zar
 	pkgdesc = Modern archive format with fast parallel compression, history, and FUSE mounting (prebuilt binaries)
 	pkgver = 0.20.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/brmmm3/zar-rs
 	install = zar.install
 	arch = x86_64
@@ -23,8 +23,8 @@ pkgbase = zar
 	sha256sums = 222d1a7c419648cbebefee75e014a8aabd59bad0247aaf57709c26a59c03d4eb
 	sha256sums = ea579db8501a470e260dad5af286bb941d3d83d5ed69be12bfe73727398ac4e6
 	source_x86_64 = zar-rs-0.20.0-x86_64.tar.gz::https://github.com/brmmm3/zar-rs/releases/download/0.20.0/zar-rs-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 1898936d174d0611376f401eff8e141feb1a59488f0b8637f6dec8d45fc58348
+	sha256sums_x86_64 = 5180cf08102269ac5f076a73bbad519dd761eee441e502b21efd757a8df22b25
 	source_aarch64 = zar-rs-0.20.0-aarch64.tar.gz::https://github.com/brmmm3/zar-rs/releases/download/0.20.0/zar-rs-linux-aarch64.tar.gz
-	sha256sums_aarch64 = e9463a55cab221e938687fd97c0d0a4a4caa7ef89ff8983b405b7a8b547cd5dc
+	sha256sums_aarch64 = 563bfb6ecbb3ec5ef6e65def32ee4c9764e8858bccb9a05c89cc07f21c5672f6
 
 pkgname = zar
