@@ -1,6 +1,6 @@
 pkgbase = duckstation-appimage
 	pkgdesc = Fast PlayStation 1 emulator (upstream rolling AppImage, non-SSE2 x86_64)
-	pkgver = 20261107
+	pkgver = 20261206
 	pkgrel = 1
 	url = https://github.com/stenzek/duckstation
 	arch = x86_64

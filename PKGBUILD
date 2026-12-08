@@ -1,7 +1,7 @@
 # Maintainer: Twilight0 <twilight0@vivaldi.net>
 
 pkgname=duckstation-appimage
-pkgver=20261107
+pkgver=20261206
 pkgrel=1
 pkgdesc="Fast PlayStation 1 emulator (upstream rolling AppImage, non-SSE2 x86_64)"
 arch=('x86_64')
