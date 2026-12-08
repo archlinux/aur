@@ -1,8 +1,8 @@
 # Maintainer: captience <milkkjello@gmail.com>
 pkgname=tide
-pkgver=3.2.1
+pkgver=4.0.0
 pkgrel=1
-pkgdesc="A YouTube Music client for Linux"
+pkgdesc="A YouTube Music client"
 arch=('any')
 url="https://github.com/captiencelovesarch/tide"
 license=('GPL-3.0-or-later')
@@ -16,14 +16,17 @@ depends=(
   'python-cryptography'
   'python-numpy'
   'python-mutagen'
-  'python-spotipy'
+  # the sign-in window: pywebview on WebKitGTK
+  'python-pywebview'
+  'python-gobject'
+  'webkit2gtk-4.1'
 )
 optdepends=(
   'python-secretstorage: GNOME/libsecret backend for cookie import'
   'kwallet: KDE wallet backend for cookie import'
   'python-pycryptodomex: much faster cookie reads from chromium browsers'
   'python-watchdog: live re-indexing for the local files plugin'
-  'librespot: Spotify Premium playback via the librespot backend'
+  'librespot: spotify playback in the extra sources plugin'
   'python-onnxruntime-cpu: the precise lyric timing plugin, and voice in vr'
   'python-yaml: word-synced lyrics from LRClib'
 )
@@ -35,7 +38,7 @@ makedepends=(
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # computed from the GitHub tag tarball at release time (updpkgsums once
 # v$pkgver is tagged and pushed); until then this is the previous release's.
-sha256sums=('398ba458f47834d5636af3f44591587a85d64596bbc9f7b771efd91ea8693e30')
+sha256sums=('030e834d5d4899fed58da18c78f24995ef10c8bec2861428c9b8fa0247865d0a')
 
 build() {
   cd "$pkgname-$pkgver"
