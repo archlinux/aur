@@ -2,12 +2,12 @@
 
 _name=smithy-aws-core
 pkgname=python-$_name
-pkgver=0.16.0
+pkgver=0.17.0
 pkgrel=1
 pkgdesc='Core Smithy components for AWS services and protocols.'
 arch=('any')
 _repo='https://github.com/smithy-lang/smithy-python'
-url="$_repo/tree/develop/packages/smithy-aws-core"
+url="$_repo/tree/develop/packages/$_name"
 license=('Apache-2.0')
 depends=('python'
          'python-smithy-core'
@@ -18,7 +18,6 @@ makedepends=('python-hatchling'
              'python-installer')
 checkdepends=('python-pytest'
               'python-pytest-asyncio'
-              'python-freezegun'
               'python-smithy-aws-checksums'
               'python-smithy-aws-event-stream'
               'python-smithy-json'
@@ -32,7 +31,7 @@ optdepends=('python-smithy-aws-checksums: checksums'
 
             'python-smithy-xml: xml')
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/$_name/v$pkgver.tar.gz")
-sha256sums=('3d986d50ccd45f61dcf9f88f6c0095cd94d3b7d2671286300426984183423e71')
+sha256sums=('2af35e73315989caebc7dac336d7e0d8e0a2814b66a9ce5d849337c394751dbc')
 
 build() {
   cd "smithy-python-$_name-v$pkgver/packages/$_name"
