@@ -1,6 +1,6 @@
 pkgbase = fasttiff-bin
 	pkgdesc = Multi-frame TIFF viewer with ImageJ-compatible GPU rendering (precompiled)
-	pkgver = 1.28.6
+	pkgver = 1.28.7
 	pkgrel = 1
 	url = https://github.com/konung-yaropolk/FastTIFF
 	arch = x86_64
@@ -23,12 +23,12 @@ pkgbase = fasttiff-bin
 	depends = dbus
 	depends = xdg-desktop-portal
 	depends = xdg-desktop-portal-impl
-	provides = fasttiff=1.28.6
+	provides = fasttiff=1.28.7
 	conflicts = fasttiff
-	noextract = fasttiff-1.28.6-1-x86_64.pkg.tar.zst
+	noextract = fasttiff-1.28.7-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = fasttiff-1.28.6-1-x86_64.pkg.tar.zst::https://github.com/konung-yaropolk/FastTIFF/releases/download/v1.28.6/FastTIFF-x86_64.pkg.tar.zst
-	sha256sums = 91d69d7d094f68f3e17c14da3b650089c7622fa35fa74efff76b840ff5f5dce9
+	source = fasttiff-1.28.7-1-x86_64.pkg.tar.zst::https://github.com/konung-yaropolk/FastTIFF/releases/download/v1.28.7/FastTIFF-x86_64.pkg.tar.zst
+	sha256sums = 0ce4439beb88cad1b3e9da338d8e2cacfbb9b39390d05f1c11fbb683ffefa11a
 
 pkgname = fasttiff-bin
