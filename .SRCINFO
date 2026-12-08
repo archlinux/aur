@@ -1,6 +1,6 @@
 pkgbase = epic-games-launcher-bin
 	pkgdesc = Official Epic Games Store launcher (Preview)
-	pkgver = 0.130.0
+	pkgver = 0.131.0
 	pkgrel = 1
 	url = https://launcher.epicgames.com/
 	arch = x86_64
@@ -20,12 +20,12 @@ pkgbase = epic-games-launcher-bin
 	depends = webkit2gtk-4.1
 	optdepends = libsecret: store authentication tokens in the system keyring
 	optdepends = xdg-utils: open external links in the default browser
-	provides = epic-games-launcher=0.130.0
+	provides = epic-games-launcher=0.131.0
 	conflicts = epic-games-launcher
-	noextract = EpicGamesLauncher-0.130.0-ge0f031e-x86_64.deb
+	noextract = EpicGamesLauncher-0.131.0-g4f9ec1e-x86_64.deb
 	options = !debug
 	options = !strip
-	source = EpicGamesLauncher-0.130.0-ge0f031e-x86_64.deb::https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.130.0%2Bge0f031e/Linux/EpicGamesLauncher-x86_64.deb
-	sha256sums = 8a58a6a3fa3026290898c1df01a34a51835330dda04a313170cb347bd0ebc646
+	source = EpicGamesLauncher-0.131.0-g4f9ec1e-x86_64.deb::https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.131.0%2Bg4f9ec1e/Linux/EpicGamesLauncher-x86_64.deb
+	sha256sums = bda138f650c913f0ff10a3cb1cd152b7d5bb3fb6d54dbdffaea4064581cafb4e
 
 pkgname = epic-games-launcher-bin
