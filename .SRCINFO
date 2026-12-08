@@ -1,6 +1,6 @@
 pkgbase = tinymediamanager-bin
 	pkgdesc = A media management tool written in Java/Swing.
-	pkgver = 5.3.5
+	pkgver = 5.3.6
 	pkgrel = 1
 	url = https://www.tinymediamanager.org
 	arch = x86_64
@@ -12,10 +12,10 @@ pkgbase = tinymediamanager-bin
 	source = tinymediamanager.png
 	sha256sums = 08499a10730b6af6113c4a56e4ed7bed068d7fed282080dfd550b66d6a8ac9f5
 	sha256sums = 79b50c260b1c1c1f695c0ea1d743742d11d9a1337a2bc73985e4428752492f0f
-	source_x86_64 = tinymediamanager-5.3.5-x86_64.tar.xz::https://release.tinymediamanager.org/v5/dist/tinyMediaManager-5.3.5-linux-amd64.tar.xz
-	sha256sums_x86_64 = 5901310291318bbbf0768d79dc859b4e8bb3151806fb00231c5b8ddd81aac24e
-	source_aarch64 = tinymediamanager-5.3.5-aarch64.tar.xz::https://release.tinymediamanager.org/v5/dist/tinyMediaManager-5.3.5-linux-arm64.tar.xz
-	sha256sums_aarch64 = 807a0183aae39bdc936af791b7c89ceee5576f0ffaefc709664c5174f3dcff37
+	source_x86_64 = tinymediamanager-5.3.6-x86_64.tar.xz::https://release.tinymediamanager.org/v5/dist/tinyMediaManager-5.3.6-linux-amd64.tar.xz
+	sha256sums_x86_64 = 273242d57727896885960d02038e3397688150779591531120e825f124da2e2a
+	source_aarch64 = tinymediamanager-5.3.6-aarch64.tar.xz::https://release.tinymediamanager.org/v5/dist/tinyMediaManager-5.3.6-linux-arm64.tar.xz
+	sha256sums_aarch64 = 0cbfaa4f3024684441d98be7aaf4712a19041b6526069b45787a724632151069
 
 pkgname = tinymediamanager-bin
 	depends = ffmpeg
