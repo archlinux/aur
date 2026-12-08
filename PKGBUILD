@@ -2,7 +2,7 @@
 
 pkgname=solidcraft-git
 _pkgname=${pkgname%-git}
-pkgver=0.21.0.nightly.20261024.75.1.r2.g19db763
+pkgver=0.41.0.r28166.g846497b
 pkgrel=1
 url="https://$_pkgname.io"
 _url="https://github.com/tangency-labs/$_pkgname"
@@ -45,8 +45,8 @@ prepare() {
 
 pkgver() {
 	cd "$_pkgname"
-	git describe --long --tags --abbrev=7 --match="v*" HEAD |
-			sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+	git describe --long --tags --abbrev=7 --match='v*' --exclude '*-nightly*' HEAD |
+		sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 build() {

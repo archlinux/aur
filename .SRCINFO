@@ -1,6 +1,6 @@
 pkgbase = solidcraft-git
 	pkgdesc = vibe coded clean-room reimplementation of Autodesk Fusion (Git HEAD)
-	pkgver = 0.21.0.nightly.20261024.75.1.r2.g19db763
+	pkgver = 0.41.0.r28166.g846497b
 	pkgrel = 1
 	url = https://solidcraft.io
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = solidcraft-git
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = libgcc
-	provides = solidcraft=0.21.0.nightly.20261024.75.1.r2.g19db763
+	provides = solidcraft=0.41.0.r28166.g846497b
 	conflicts = solidcraft
 	source = git+https://github.com/tangency-labs/solidcraft.git
 	sha256sums = SKIP
