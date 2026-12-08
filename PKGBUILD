@@ -1,6 +1,6 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=android-messages-desktop-bin
-pkgver=7.0.0
+pkgver=7.2.0
 pkgrel=1
 pkgdesc="Android Messages as a cross-platform desktop app"
 arch=('x86_64')
@@ -15,7 +15,7 @@ provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}")
 source=("$url/releases/download/v$pkgver/Android-Messages-v$pkgver-linux-x64.pacman"
         "LICENSE-upstream::$url/raw/v$pkgver/LICENSE")
-sha256sums=('c8fd18a2546768bbd30f354d3b8c7a6f23172fa35bb6b9d372d7b017b700c5e4'
+sha256sums=('f24fe2ab62f0bdec8b928f4d77efe458fa2910627dd3ed857e114dc0b3229dfa'
             '3ad8e115711a8eca0050f768179efdca0f978b195a9c4f856a9d805628d3886c')
 
 package() {
