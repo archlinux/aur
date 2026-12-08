@@ -1,0 +1,19 @@
+pkgbase = fmv-rs
+	pkgdesc = Fast, multi-threaded mv replacement for Linux
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/Sqrilizz/fmv
+	arch = x86_64
+	license = MIT
+	makedepends = rust
+	makedepends = git
+	depends = glibc
+	depends = gcc-libs
+	provides = fmv
+	conflicts = fmv
+	conflicts = fmv-rs-bin
+	options = !lto
+	source = fmv-rs::git+https://github.com/Sqrilizz/fmv.git#tag=v0.3.0
+	sha256sums = SKIP
+
+pkgname = fmv-rs
