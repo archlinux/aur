@@ -2,7 +2,7 @@
 
 pkgname=visual-studio-code-insiders-bin
 _pkgname=visual-studio-code-insiders
-pkgver=1796616654
+pkgver=1796694072
 pkgrel=1
 pkgdesc="Visual Studio Code Insiders (vscode): Editor for building and debugging modern web and cloud applications (official binary version)"
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -26,13 +26,13 @@ optdepends=('glib2: Needed for move to trash functionality'
             'bubblewrap: Agent host sandboxing' 'socat: Agent host sandboxing'
             )
 source=(${_pkgname}-bin.sh)
-source_x86_64=(code_x64_1796616654.deb::https://vscode.download.prss.microsoft.com/dbazure/download/insider/8d578c35358882e1372cc5bd96e1c3e4fdc28525/code-insiders_1.150.0-1796616654_amd64.deb)
-source_aarch64=(code_arm64_1796616611.deb::https://vscode.download.prss.microsoft.com/dbazure/download/insider/8d578c35358882e1372cc5bd96e1c3e4fdc28525/code-insiders_1.150.0-1796616611_arm64.deb)
-source_armv7h=(code_armhf_1796616346.deb::https://vscode.download.prss.microsoft.com/dbazure/download/insider/8d578c35358882e1372cc5bd96e1c3e4fdc28525/code-insiders_1.150.0-1796616346_armhf.deb)
+source_x86_64=(code_x64_1796694072.deb::https://vscode.download.prss.microsoft.com/dbazure/download/insider/be5531a90f90f4b542c62017a78e08091a72a3e3/code-insiders_1.150.0-1796694072_amd64.deb)
+source_aarch64=(code_arm64_1796694036.deb::https://vscode.download.prss.microsoft.com/dbazure/download/insider/be5531a90f90f4b542c62017a78e08091a72a3e3/code-insiders_1.150.0-1796694036_arm64.deb)
+source_armv7h=(code_armhf_1796693773.deb::https://vscode.download.prss.microsoft.com/dbazure/download/insider/be5531a90f90f4b542c62017a78e08091a72a3e3/code-insiders_1.150.0-1796693773_armhf.deb)
 sha256sums=('bf8abef6671392bf1f11d203fd940cc44e764e9c6352be7799880535c2f15087')
-sha256sums_x86_64=('51805bae7cf512b9c528e2d70686287dc1e30207349e95003d14ccc9ac96241d')
-sha256sums_aarch64=('2621baaceefe36519515cb18a260cfb5024bb77016be0e2250a4709b550dbf96')
-sha256sums_armv7h=('dae28f5e87422695186728d978cac54347efeac7e2f0b81b37fbb9e113ea8a6f')
+sha256sums_x86_64=('3f81076b26605792805dae1996017f4e182c09e13398aec719d27cf1846df066')
+sha256sums_aarch64=('61f9c6ba52fd883d02ef9b168a9972004d9c42ff82bd7df1f3a053dc654c7d58')
+sha256sums_armv7h=('fbf0da1aac8a127f7f8abf5a786d6afc661884ef521cada3122333eaa4fad6fa')
 
 package() {
   bsdtar -xf data.tar.xz -C "${pkgdir}/"
