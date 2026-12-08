@@ -1,7 +1,7 @@
 pkgbase = perl-contextual-return
 	pkgdesc = Contextual::Return - Create context-sensitive return values
 	pkgver = 0.004014
-	pkgrel = 1
+	pkgrel = 2
 	url = https://metacpan.org/release/Contextual-Return
 	arch = any
 	license = GPL

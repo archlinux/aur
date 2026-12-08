@@ -1,7 +1,7 @@
 # Contributor: John Regan <john@jrjrtech.com>
 pkgname=perl-contextual-return
 pkgver=0.004014
-pkgrel=1
+pkgrel=2
 pkgdesc='Contextual::Return - Create context-sensitive return values'
 _dist=Contextual-Return
 arch=('any')
