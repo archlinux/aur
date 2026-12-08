@@ -3,7 +3,7 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=emobie-bin
-pkgver=0.11.4
+pkgver=0.11.5
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/emobie'
@@ -11,16 +11,16 @@ pkgdesc='Compact emoji palette with macros and optional text expansion (prebuilt
 license=('MIT')
 depends=('webkit2gtk-4.1' 'libayatana-appindicator' 'gtk3' 'libxkbcommon')
 optdepends=('wl-clipboard: externally-verified Wayland clipboard for reliable Expand paste; copying emoji from uQ'\''s look=see>do_' 'uq: emoji search in uQ'\''s look=see>do_ (type :) and following uQ'\''s theme' 'acl: setfacl for instant keyboard access after Grant without logout' 'noto-fonts: characters for every font style (script, fraktur, circled and the rest)')
-provides=('emobie=0.11.4')
+provides=('emobie=0.11.5')
 conflicts=('emobie' 'uq<0.3.41')
 install='emobie-bin.install'
 options=('!strip' '!debug')
-source=('emobie-0.11.4-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/emobie/releases/download/v0.11.4/emobie-0.11.4-1-x86_64.pkg.tar.zst')
-noextract=('emobie-0.11.4-1-x86_64.pkg.tar.zst')
-sha256sums=('fe328d891317a3b8721b5ad13dbce580d61a6390bed8e989c0eba18d427ca861')
+source=('emobie-0.11.5-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/emobie/releases/download/v0.11.5/emobie-0.11.5-1-x86_64.pkg.tar.zst')
+noextract=('emobie-0.11.5-1-x86_64.pkg.tar.zst')
+sha256sums=('ede27350ec45b54e3d7523cd7835a2b7ee7c69748f303af2ef2d17ba6f5c2899')
 
 package() {
-    bsdtar -xpf "$srcdir/emobie-0.11.4-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
+    bsdtar -xpf "$srcdir/emobie-0.11.5-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
         --exclude .MTREE --exclude .INSTALL --exclude .CHANGELOG
     [ ! -d "$pkgdir/usr/share/licenses/emobie" ] || mv "$pkgdir/usr/share/licenses/emobie" "$pkgdir/usr/share/licenses/emobie-bin"
 }
