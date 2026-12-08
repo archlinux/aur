@@ -3,7 +3,7 @@
 # AUR page: https://aur.archlinux.org/packages/rowq
 
 pkgname=rowq
-pkgver=1.0.3
+pkgver=1.0.4
 pkgrel=1
 pkgdesc="Query rows in tables, documents and databases from the terminal"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ license=('Apache-2.0')
 depends=()
 makedepends=('rust' 'cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('a525c060a58a8174541c65ae5a59b16b0ea0d28e684da6218e186a09dd600db2')
+sha256sums=('3fe35b27795686ca44db237e9d4d6b968eab2e55f3fb23317e84b83026097110')
 
 prepare() {
     cd "$pkgname-$pkgver"
