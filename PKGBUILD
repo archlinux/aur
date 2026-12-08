@@ -1,7 +1,7 @@
 # Maintainer: Nikolas Koesling <nikolas@koesling.info>
 
 pkgname=buildnumber-generator
-pkgver=1.2.0
+pkgver=2.0.0
 pkgrel=1
 pkgdesc="Generate version specific build numbers from build IDs (e.g. GitLab CI_PIPELINE_IID)"
 url="https://gitlab.com/NikolasK-source/buildnumber-generator"
