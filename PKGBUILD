@@ -16,8 +16,10 @@ _optname=hermes-agent              # fixed install dir (pkgname-independent, mat
 _pyver=3.14                        # Arch's python minor; keep depends=() in step
 _uvmin=0.13.5                      # pm's uv pin (pm/lock.json); check() stops when it moves
 _pnpmver=12.15.0                   # pm's pnpm pin (pm/lock.json); prepare() stops when it moves
+# The venv's extras (see build()). system-tools.py records them for pm.
+_extras=all,messaging,anthropic,edge-tts,ddgs,doc-extract,keychain,feishu,matrix,matrix-e2ee,teams,google-chat
 pkgver=1.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Locally-run AI agent with tool use, web browsing, and automation"
 arch=('x86_64')
 url='https://github.com/NousResearch/hermes-agent'
@@ -53,7 +55,7 @@ sha256sums=('e3f586ad2fa3fb701b945c900c15c2d78db439b18492da530fc31dff209e4098'
             'f6824d0250926db151b0a06043a8385a642d83048e2b73967625362076b7d818'
             '0d7ba134037ee7565f40091262eee82b18d089a63238a6bdca7c88d7f5eb324d'
             '196ba6f200257073a5f02bab284a11594e67bfe1e10470a83ab0fc9437ef777b'
-            '955bcb0d951eecb30b8401296c03ad962d0f8dec97456c052ed3a7c0eced2414'
+            '0d73829437d20c2fce3ff15cd12e8a122f83b9c65f21d0fd6970105de3d362bc'
             '7e0cd39185f3f8f430a8604c7c0a9b24098e6fd82d7427c6626ec690d7c746f8'
             '0e8b4aecdd406c3943215d93b3fb0c84b20bab36f767f8fd8ae20fac24c8e324'
             '686e47f54fc3278e979db8d65b1c11a19dfc85e6aca9cd2e1a5ee0ddec8927ae')
@@ -168,9 +170,7 @@ build() {
   CMAKE_POLICY_VERSION_MINIMUM=3.5 \
   UV_PYTHON_DOWNLOADS=never \
     UV_PROJECT_ENVIRONMENT="$PWD/venv" \
-    /usr/bin/uv sync --locked --no-dev --no-install-project \
-      --extra all,messaging,anthropic,edge-tts,ddgs,doc-extract,keychain \
-      --extra feishu,matrix,matrix-e2ee,teams,google-chat
+    /usr/bin/uv sync --locked --no-dev --no-install-project --extra "${_extras}"
 }
 
 check() {
@@ -255,8 +255,8 @@ with open(path, "w", encoding="utf-8") as f:
 PY
 
   # pm's store of the tools depends=() provides: symlinks into /usr/bin under
-  # the pins of pm/lock.json (see system-tools.py).
-  venv/bin/python -B "$srcdir/system-tools.py" "$_optdir" "$_optdir/system-store/tools"
+  # the pins of pm/lock.json, plus the venv's extras (see system-tools.py).
+  venv/bin/python -B "$srcdir/system-tools.py" "$_optdir" "$_optdir/system-store/tools" "${_extras}"
 
   # Ship the prebuilt TUI into hermes_cli/tui_dist/ so _find_bundled_tui()
   # finds it and skips the npm install step (which would fail with EACCES on
