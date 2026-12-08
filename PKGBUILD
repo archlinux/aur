@@ -1,8 +1,8 @@
 # Maintainer: lumexren <lumexren@gmail.com>
 
 pkgname=ungoogled-vulcanium-bin
-pkgver=158.0.8127.36
-pkgrel=5
+pkgver=159.0.8154.58
+pkgrel=1
 pkgdesc="ungoogled-chromium with native Wayland Vulkan rendering and Vulkan Video decoding/encoding (prebuilt)"
 arch=('x86_64')
 url="https://github.com/lumexren/vulcanium"
@@ -77,7 +77,7 @@ backup=('etc/vulcanium/default-flags.conf')
 options=('!strip')
 source=("https://github.com/lumexren/vulcanium/releases/download/v${pkgver}-${pkgrel}/ungoogled-vulcanium-${pkgver}-${pkgrel}-x86_64.pkg.tar.zst")
 noextract=("ungoogled-vulcanium-${pkgver}-${pkgrel}-x86_64.pkg.tar.zst")
-sha256sums=('9ebe3684950deb3f138a5874f26f6b6d9d37bee950425fbc3cc4fdeb59878a6d')
+sha256sums=('b19bd7b81e535302c3fd058971924337138caa23ce8e6ac4aa01cf3d2c2f806b')
 
 package() {
   bsdtar -xf "${srcdir}/ungoogled-vulcanium-${pkgver}-${pkgrel}-x86_64.pkg.tar.zst" \
