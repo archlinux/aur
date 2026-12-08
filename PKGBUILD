@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=leaker-bin
-pkgver=1.9.2
+pkgver=1.9.3
 pkgrel=1
 pkgdesc="Passive leak enumeration tool"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/leaker_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/leaker_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('698751eb15feb5b45f12133491cbbb07818a2b4983e3464891e2c49187403baa')
-sha256sums_aarch64=('5965f002b3b6b8ed504f76facab9356c0455e07afb380ef061718298421faa4b')
+sha256sums_x86_64=('4c3b69297989f8d8738508f805ad8b72cd25fb572ccbd2ff9570e672cf13e325')
+sha256sums_aarch64=('43dccee03557eca092180bee3be7deba457151da2556a09b74f7eb9fb9cb9044')
 
 package() {
   install -Dm755 "leaker" "${pkgdir}/usr/bin/leaker"

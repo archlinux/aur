@@ -1,6 +1,6 @@
 pkgbase = leaker-bin
 	pkgdesc = Passive leak enumeration tool
-	pkgver = 1.9.2
+	pkgver = 1.9.3
 	pkgrel = 1
 	url = https://github.com/vflame6/leaker
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = leaker-bin
 	provides = leaker
 	conflicts = leaker
 	options = !debug
-	source_x86_64 = leaker-bin-1.9.2-x86_64.tar.gz::https://github.com/vflame6/leaker/releases/download/v1.9.2/leaker_1.9.2_linux_amd64.tar.gz
-	sha256sums_x86_64 = 698751eb15feb5b45f12133491cbbb07818a2b4983e3464891e2c49187403baa
-	source_aarch64 = leaker-bin-1.9.2-aarch64.tar.gz::https://github.com/vflame6/leaker/releases/download/v1.9.2/leaker_1.9.2_linux_arm64.tar.gz
-	sha256sums_aarch64 = 5965f002b3b6b8ed504f76facab9356c0455e07afb380ef061718298421faa4b
+	source_x86_64 = leaker-bin-1.9.3-x86_64.tar.gz::https://github.com/vflame6/leaker/releases/download/v1.9.3/leaker_1.9.3_linux_amd64.tar.gz
+	sha256sums_x86_64 = 4c3b69297989f8d8738508f805ad8b72cd25fb572ccbd2ff9570e672cf13e325
+	source_aarch64 = leaker-bin-1.9.3-aarch64.tar.gz::https://github.com/vflame6/leaker/releases/download/v1.9.3/leaker_1.9.3_linux_arm64.tar.gz
+	sha256sums_aarch64 = 43dccee03557eca092180bee3be7deba457151da2556a09b74f7eb9fb9cb9044
 
 pkgname = leaker-bin
