@@ -6,7 +6,7 @@
 # Contributor: Matheus <matheusgwdl@protonmail.com>
 
 pkgname="dprint-plugin-markdown"
-pkgver="0.30.3"
+pkgver="0.31.0"
 pkgrel="1"
 pkgdesc="Markdown code formatting plugin for dprint."
 arch=("any")
@@ -15,7 +15,7 @@ license=("MIT")
 depends=("dprint")
 makedepends=("rust" "rust-wasm")
 source=("${pkgname}-v${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha512sums=("9ca9d67a32691065828dcedd63eb81bd0956ed1c0261e1ae1d2064ac130339742785b13dfea6a6e4b813ee173dee3244b7ccbcecafee8daa43c6e1930ea0bec1")
+sha512sums=("30820159e5c85c6c5bec033435e1a13734a8725b543441acb6bad1d1cd7bfa84cc3273006db5465fadb1d2d70ef92ad1411c1422f0e2998aabed7ca710644d28")
 
 prepare()
 {
