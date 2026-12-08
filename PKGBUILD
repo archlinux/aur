@@ -1,8 +1,9 @@
 # Maintainer: yobson <aur@yobson.xyz>
 pkgname=stremio-linux-shell
 epoch=1
-pkgver=1.3.0
-pkgrel=3
+pkgver=1.3.1
+pkgrel=1
+_serverver=4.23.0
 pkgdesc="A native Linux client for Stremio"
 arch=('x86_64')
 url="https://github.com/Stremio/$pkgname"
@@ -26,12 +27,16 @@ optdepends=(
 provides=('stremio')
 conflicts=('stremio')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver//_/-}.tar.gz"
+    "stremio-server-v${_serverver}.js::https://dl.strem.io/server/v${_serverver}/desktop/server.js"
     'stremio.sh')
-sha256sums=('73a9b5b55127da7bc596d4882facde9ff9c3345a25ff67eb31370ab036af85c5'
-            'ebaa519b944b4524284b252430dd822f579e0db5b0a52d1decd9c4b0788075b7')
+sha256sums=('59892d2a1446aa4ab5708be2801b6f938e9880a96e60f5239223b637a8ecf1ab'
+    '0a69dfdac6e08845bac3c33fe89c25f14c8c299d8f2bb2744576495a60dc43e8'
+    'ebaa519b944b4524284b252430dd822f579e0db5b0a52d1decd9c4b0788075b7')
 
 prepare() {
     cd "$srcdir/$pkgname-${pkgver//_/-}"
+
+    install -m644 "$srcdir/stremio-server-v${_serverver}.js" data/server.js
 
     # Allow the self-hosted UI selected by stremio.sh to use the streaming server.
     sed -i 's@^            process.env.NO_CORS ||@            req.headers.origin === "http://localhost:8080" || process.env.NO_CORS ||@' data/server.js
@@ -53,7 +58,7 @@ build() {
     export GETTEXT_DIR=target/locale
     export STREMIO_LOCALEDIR=/usr/share/locale
 
-    cargo build --release --frozen --all-features
+    cargo build --release --frozen --features offline-build
 }
 
 package() {
