@@ -1,6 +1,6 @@
 pkgbase = python-qiskit
 	pkgdesc = An open-source SDK for working with (IBM) quantum computers
-	pkgver = 2.6.2
+	pkgver = 2.6.3
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/Qiskit/qiskit
@@ -43,7 +43,7 @@ pkgbase = python-qiskit
 	optdepends = python-z3-solver: theorem prover
 	provides = libqiskit.so
 	conflicts = python-qiskit-terra
-	source = qiskit::git+https://github.com/Qiskit/qiskit#tag=2.6.2
-	b2sums = 216367d161083b5910fc98ed5d81b3522a5940b0d55bc294809f013c7f248e151bbe422fdba9ee7269a40cb818bec20fea158c8786eeeaf5a1820f55d1bcc495
+	source = qiskit::git+https://github.com/Qiskit/qiskit#tag=2.6.3
+	b2sums = a949dc7167d342d5b3f04c7c262a72baf177559b9a64b174c8222a6ea3a98674597b1d89d35fe534e89820be480adadfc45131e1d8cf9ea9539592d07f873acc
 
 pkgname = python-qiskit
