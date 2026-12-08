@@ -1,32 +1,35 @@
 # Maintainer: Ameyama Izumi <souiken@oneamongus.ca>
 
 pkgname=bakaxl-bunny
-pkgver=4.0.0.bunny_aac68df
+pkgver=4.0.2
 pkgrel=1
-pkgdesc="Next Generation BakaXL Launcher. (none)"
+pkgdesc="A modern Minecraft launcher"
 arch=('x86_64')
 url="https://bakaxl.com"
+license=('LicenseRef-custom')
 depends=(
   'cairo'
+  'dbus'
+  'libgcc'
   'gdk-pixbuf2'
   'gtk3'
   'hicolor-icon-theme'
   'libsoup3'
-  'pango'
   'webkit2gtk-4.1'
   'glib2'
-  'gcc-libs'
   'glibc'
-  'openssl'
 )
 makedepends=(
   'desktop-file-utils'
 )
 
-source=("https://github.com/BakaXL-Launcher/BakaXL/releases/download/${pkgver//.bunny_/+bunny-}/bakaxl-${pkgver//.bunny_/+bunny-}-linux-${arch}.deb")
-sha256sums=('feb803cb133c47fae65a6494c7f9ea7969295bdfef80c27033f0d930ac4c5411')
+source=("https://github.com/BakaXL-Launcher/BakaXL/releases/download/${pkgver}/bakaxl-${pkgver}-linux-${arch}.deb")
+sha256sums=('6d5296156ed09ada5c92392ba489d9492bed3bcd716966d8ba15f1053a44d972')
 
 package() {
-  bsdtar -xf "${srcdir}/bakaxl-${pkgver//.bunny_/+bunny-}-linux-${arch}.deb" -C "${srcdir}"
+  bsdtar -xf "${srcdir}/bakaxl-${pkgver}-linux-${arch}.deb" -C "${srcdir}"
   bsdtar -xf "${srcdir}/data.tar.gz" -C "${pkgdir}"
+
+  install -dm755 "$pkgdir/usr/share/licenses/$pkgname"
+  echo "Proprietary software. Copyright (c) 2014-2026 BakaXL. All rights reserved." >"$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
