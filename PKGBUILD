@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=herdr-nvim-bin
-pkgver=1.3.1
+pkgver=1.4.0
 pkgrel=1
 pkgdesc="Neovim integration for the herdr workspace"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/ChmaraX
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/herdr-nvim-app-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/herdr-nvim-app-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('536eeb3e3c1f269843db27bebd93b86fa8e3cd18c22616854ea0f31445734042')
-sha256sums_x86_64=('561b97ab8299f9c27cc5e71445966075950d2327950208be5e659bf426aa10cf')
-sha256sums_aarch64=('5b043b510c10d3f868885547e8a5bff6cea9e31694e0f3fdeef47b1e32cf5720')
+sha256sums_x86_64=('d628125b72f8311485ba4165706df4e404f3119319b09163d488a090a9c8b839')
+sha256sums_aarch64=('b978bfa76095c17014e5c4a80cf00b4ee3b4ba0f704ca5c9d25394daa6b3e31f')
 
 package() {
   local _dir
