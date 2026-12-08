@@ -55,6 +55,12 @@ $EXTRA_RULES
 
   # Hermes is intentionally a terminal agent. Child commands inherit this
   # profile via ix, retaining the filesystem restrictions above.
+  # Tools that enumerate PATH (pip, shutil.which) also read the directories
+  # themselves, not just the executables inside them.
+  /usr/bin/ r,
+  /bin/ r,
+  /usr/sbin/ r,
+  /sbin/ r,
   /usr/bin/** rix,
   /bin/** rix,
   /usr/sbin/** rix,
@@ -76,6 +82,11 @@ $EXTRA_RULES
   # Temporary working files.
   /tmp/** rwk,
   /var/tmp/** rwk,
+
+  /usr/lib/hermes-local-stt/ r,
+  /usr/lib/hermes-local-stt/** mr,
+  /etc/hermes-local-stt/ r,
+  /etc/hermes-local-stt/** r,
 
   # Model API access, DNS, local IPC, and SSH to geeHTPC.
   network inet stream,

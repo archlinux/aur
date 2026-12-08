@@ -108,6 +108,16 @@ def run(cmd):
     subprocess.run(cmd, shell=True, check=False)
 
 
+def limit_line(limits, key, systemd_key=None, default=None):
+    """Render one systemd resource-control line, or nothing if unset."""
+    value = limits.get(key, default)
+    if value is None:
+        return ""
+    if isinstance(value, list):
+        value = value[-1]
+    return f"{systemd_key or key}={value}\n"
+
+
 def venv_path(instance):
     installs = rooted(f"/var/lib/{instance}/.hermes/installs")
     if not installs.is_dir():
@@ -161,14 +171,15 @@ def generate_systemd(instance, uid, cfg):
 
     gw_dir = f"/etc/systemd/system/hermes-gateway@{instance}.service.d"
 
-    write(
-        f"{gw_dir}/50-limits.conf",
-        "[Service]\n"
-        f"CPUWeight={limits.get('CPUWeight', '50')}\n"
-        f"MemoryHigh={limits.get('MemoryHigh', '3G')}\n"
-        f"MemoryMax={limits.get('MemoryMax', '4G')}\n"
-        f"TasksMax={limits.get('TasksMax', '1024')}\n",
+    gateway_limits = (
+        limit_line(limits, "CPUWeight", default="50")
+        + limit_line(limits, "OOMPolicy")
+        + limit_line(limits, "MemoryHigh", default="3G")
+        + limit_line(limits, "MemoryMax", default="4G")
+        + limit_line(limits, "MemorySwapMax")
+        + limit_line(limits, "TasksMax", default="1024")
     )
+    write(f"{gw_dir}/50-limits.conf", f"[Service]\n{gateway_limits}")
 
     network_body = f"IPAddressDeny={NETWORK_DENY}\n"
     
@@ -211,14 +222,19 @@ def generate_systemd(instance, uid, cfg):
 
     # Slice limits AND network (both generated from config)
     slice_dir = f"/etc/systemd/system/user-{uid}.slice.d"
-    write(
-        f"{slice_dir}/50-limits.conf",
-        "[Slice]\n"
-        f"CPUWeight={limits.get('CPUWeight', '50')}\n"
-        f"MemoryHigh={limits.get('SliceMemoryHigh', '6G')}\n"
-        f"MemoryMax={limits.get('SliceMemoryMax', '7G')}\n"
-        f"TasksMax={limits.get('TasksMax', '1024')}\n",
+    slice_limits = (
+        limit_line(limits, "CPUWeight", default="50")
+        + limit_line(limits, "SliceMemoryHigh", "MemoryHigh", default="6G")
+        + limit_line(limits, "SliceMemoryMax", "MemoryMax", default="7G")
+        + limit_line(
+            limits,
+            "SliceMemorySwapMax",
+            "MemorySwapMax",
+            default=limits.get("MemorySwapMax"),
+        )
+        + limit_line(limits, "TasksMax", default="1024")
     )
+    write(f"{slice_dir}/50-limits.conf", f"[Slice]\n{slice_limits}")
 
     slice_network = f"[Slice]\n{allow_lines}IPAddressDeny={NETWORK_DENY}\n"
 

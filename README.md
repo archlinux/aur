@@ -100,7 +100,15 @@ MemoryHigh=3G
 MemoryMax=4G
 CPUWeight=50
 TasksMax=1024
+# Optional gateway-only OOM behaviour:
+# OOMPolicy=continue
+# Optional swap limit (gateway and user slice):
+# MemorySwapMax=2G
 ```
+
+`OOMPolicy` is only written to the gateway drop-in because systemd does not
+accept it in `[Slice]` units. `MemorySwapMax` applies to both the gateway and
+the user slice; use `SliceMemorySwapMax` to override the slice value.
 
 ### Slice limits (dashboard/webui user services)
 
