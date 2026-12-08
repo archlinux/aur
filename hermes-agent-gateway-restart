@@ -1,0 +1,37 @@
+#!/bin/sh
+# Run by hermes-agent-gateway.hook after pacman installed or upgraded Hermes.
+# A Hermes service that outlives an upgrade keeps the old code loaded and
+# fails new chats. This restarts the running gateway, serve and dashboard
+# services of the system manager and of every running user manager. Units
+# with ExecReload (gateways) restart once their running work is done. The
+# others restart at once.
+
+set -f  # the unit patterns are for systemctl, not for the shell
+patterns='hermes-gateway*.service hermes-serve*.service hermes-dashboard*.service'
+
+# Not booted with systemd: a container or a chroot.
+[ -d /run/systemd/system ] || exit 0
+
+# restart_units <label> [--user --machine=<user>@]
+restart_units() {
+  label=$1
+  shift
+  # shellcheck disable=SC2086 # $patterns splits into its patterns
+  for unit in $(systemctl "$@" list-units --plain --no-legend --state=active $patterns 2>/dev/null | cut -d' ' -f1); do
+    if [ "$(systemctl "$@" show -P CanReload "$unit" 2>/dev/null)" = yes ]; then
+      when="once its running work is done (to restart it now: systemctl${1:+ --user} restart $unit)"
+    else
+      when='now'
+    fi
+    systemctl "$@" try-reload-or-restart --no-block "$unit" &&
+      echo "Hermes: $unit ($label) restarts $when"
+  done
+}
+
+restart_units system
+for uid in $(systemctl list-units --plain --no-legend --state=active 'user@*.service' 2>/dev/null |
+    sed -n 's/^user@\([0-9][0-9]*\)\.service .*/\1/p'); do
+  user=$(id -nu "$uid" 2>/dev/null) || continue
+  restart_units "user $user" --user --machine="$user@"
+done
+exit 0

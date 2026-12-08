@@ -1,0 +1,12 @@
+# Restarts running Hermes services after an upgrade, so they load the new code.
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = hermes-agent
+Target = hermes-agent-bin
+
+[Action]
+Description = Restarting running Hermes services...
+When = PostTransaction
+Exec = /usr/share/libalpm/scripts/hermes-agent-gateway-restart

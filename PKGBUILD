@@ -4,18 +4,19 @@
 # Upstream pins a large, partly native Python dependency set; uv's relocatable
 # venv keeps the packaged environment usable after makepkg moves it under /opt.
 # The local files (keep-venv-interpreter.patch, release-date-from-stamp.patch,
-# system-browser-fallback.patch, system-tools.py, hermes_agent_env.py) are the
-# same files as in hermes-agent-bin, whose CI builds this PKGBUILD under that
-# name (https://github.com/jabla/hermes-agent-bin).
+# system-browser-fallback.patch, system-tools.py, hermes_agent_env.py,
+# hermes-agent-gateway.hook, hermes-agent-gateway-restart) are the same files
+# as in hermes-agent-bin, whose CI builds this PKGBUILD under that name
+# (https://github.com/jabla/hermes-agent-bin).
 pkgname=hermes-agent
-_pkgver_tag=v0.23.6
-_commit=a6d60eda2aa6d0bf59189a79647ca8e35600a141
+_pkgver_tag=v1.0.0
+_commit=2e0157dd930767521e3f9ed1a7f61a7b59a0576d
 _tagver=${_pkgver_tag#v}           # tag without the leading v — GitHub strips it from the archive dir
 _optname=hermes-agent              # fixed install dir (pkgname-independent, matches source pkg)
 _pyver=3.14                        # Arch's python minor; keep depends=() in step
 _uvmin=0.13.5                      # pm's uv pin (pm/lock.json); check() stops when it moves
 _pnpmver=12.15.0                   # pm's pnpm pin (pm/lock.json); prepare() stops when it moves
-pkgver=0.23.6
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="Locally-run AI agent with tool use, web browsing, and automation"
 arch=('x86_64')
@@ -45,13 +46,17 @@ source=(
   'system-browser-fallback.patch'
   'system-tools.py'
   'hermes_agent_env.py'
+  'hermes-agent-gateway.hook'
+  'hermes-agent-gateway-restart'
 )
-sha256sums=('bca0f1f0b7a240ae11d0ccda09187701dbd2dab25df52fb8cf20b5cc815b306c'
+sha256sums=('e3f586ad2fa3fb701b945c900c15c2d78db439b18492da530fc31dff209e4098'
             'f6824d0250926db151b0a06043a8385a642d83048e2b73967625362076b7d818'
             '0d7ba134037ee7565f40091262eee82b18d089a63238a6bdca7c88d7f5eb324d'
             '196ba6f200257073a5f02bab284a11594e67bfe1e10470a83ab0fc9437ef777b'
             'b079df6f6162180615ba92e67dae6062d7a22600462e76341d29b963aad25571'
-            '7e0cd39185f3f8f430a8604c7c0a9b24098e6fd82d7427c6626ec690d7c746f8')
+            '7e0cd39185f3f8f430a8604c7c0a9b24098e6fd82d7427c6626ec690d7c746f8'
+            '0e8b4aecdd406c3943215d93b3fb0c84b20bab36f767f8fd8ae20fac24c8e324'
+            '686e47f54fc3278e979db8d65b1c11a19dfc85e6aca9cd2e1a5ee0ddec8927ae')
 # pnpm as upstream pins it (pm/lock.json): the native executable and the
 # launcher package, whose dist/ holds the node-gyp the executable runs, the
 # two artifacts pm installs. Only the build runs it: the package's pm store
@@ -341,6 +346,13 @@ PY
   } > "$pkgdir/usr/bin/hermes"
 
   chmod 755 "$pkgdir/usr/bin/hermes"
+
+  # A service that outlives an upgrade keeps the old code: pacman restarts
+  # the running ones (the script says how).
+  install -Dm644 "${srcdir}/hermes-agent-gateway.hook" \
+    "$pkgdir/usr/share/libalpm/hooks/hermes-agent-gateway.hook"
+  install -Dm755 "${srcdir}/hermes-agent-gateway-restart" \
+    "$pkgdir/usr/share/libalpm/scripts/hermes-agent-gateway-restart"
 
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

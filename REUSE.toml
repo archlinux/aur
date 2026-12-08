@@ -11,6 +11,8 @@ path = [
     "system-browser-fallback.patch",
     "system-tools.py",
     "hermes_agent_env.py",
+    "hermes-agent-gateway.hook",
+    "hermes-agent-gateway-restart",
 ]
 SPDX-FileCopyrightText = "hermes-agent AUR contributors"
 SPDX-License-Identifier = "0BSD"
