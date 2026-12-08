@@ -1,14 +1,16 @@
 pkgname=iscsi-util-bin
 pkgver=5.2.2
-pkgrel=2
-pkgdesc="A simple and modern GUI for managing iSCSI."
+pkgrel=3
+pkgdesc="GUI and CLI for managing iSCSI targets, sessions and CHAP."
 arch=('x86_64')
 license=('MIT')
+provides=('iscsi-util')
+conflicts=('iscsi-util')
 url="https://github.com/mijocecr/iscsi-util"
 
 depends=(
   'open-iscsi'     # iscsid + iscsiadm
-  'libnotify'      # notificaciones
+  'libnotify'      # desktop notifications
   'gptfdisk'       # sgdisk
   'util-linux'     # mount, umount, lsblk, blkid
   'e2fsprogs'      # mkfs.ext4
@@ -17,8 +19,8 @@ depends=(
   'f2fs-tools'     # mkfs.f2fs
   'ntfs-3g'        # mkfs.ntfs
   'exfatprogs'     # mkfs.exfat
-  'systemd'        # servicios
-  'cifs-utils'     # montajes SMB
+  'systemd'        # services
+  'cifs-utils'     # SMB mounts
 )
 
 options=('!debug' '!strip')
@@ -30,7 +32,7 @@ package() {
   install -d "$pkgdir/usr/lib/iscsi-util"
   cp -r "$srcdir"/* "$pkgdir/usr/lib/iscsi-util/"
 
-  # Asegurar permisos de ejecución en el binario principal
+  # Make the main binary executable
   chmod +x "$pkgdir/usr/lib/iscsi-util/ISCSI-Util"
 
   install -d "$pkgdir/usr/bin"
