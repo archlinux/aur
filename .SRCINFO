@@ -1,7 +1,7 @@
 pkgbase = vulcanium-bin
 	pkgdesc = Chromium with native Wayland Vulkan rendering and Vulkan Video decoding/encoding (prebuilt)
-	pkgver = 158.0.8127.36
-	pkgrel = 5
+	pkgver = 159.0.8154.58
+	pkgrel = 1
 	url = https://github.com/lumexren/vulcanium
 	arch = x86_64
 	license = BSD-3-Clause
@@ -72,10 +72,10 @@ pkgbase = vulcanium-bin
 	conflicts = vulcanium
 	conflicts = ungoogled-vulcanium
 	conflicts = ungoogled-vulcanium-bin
-	noextract = vulcanium-158.0.8127.36-5-x86_64.pkg.tar.zst
+	noextract = vulcanium-159.0.8154.58-1-x86_64.pkg.tar.zst
 	options = !strip
 	backup = etc/vulcanium/default-flags.conf
-	source = https://github.com/lumexren/vulcanium/releases/download/v158.0.8127.36-5/vulcanium-158.0.8127.36-5-x86_64.pkg.tar.zst
-	sha256sums = 2d2ff6b70b1987395977ac2f29d960e4de5fc77a8f7b51b41ceafe6f31021e01
+	source = https://github.com/lumexren/vulcanium/releases/download/v159.0.8154.58-1/vulcanium-159.0.8154.58-1-x86_64.pkg.tar.zst
+	sha256sums = c23b7fb46ddfb567696276d65e0d2887b85ff558bd41622dae47fae585046270
 
 pkgname = vulcanium-bin
