@@ -4,7 +4,7 @@
 _gitname="linux"
 _pkgname="${_gitname}-vfio-lts"
 pkgbase="$_pkgname"
-pkgver=6.18.65
+pkgver=6.18.67
 pkgrel=1
 pkgdesc='LTS Linux'
 url='https://www.kernel.org'
@@ -67,7 +67,7 @@ source=(
   1002-6.18.0-i915-vga-arbiter.patch  # updated from https://lkml.org/lkml/2014/5/9/517
 )
 sha256sums=(
-  'c92606f956f09dc50b5a0e2af9e86763fce27ada1647de97f8d1ac8cfc95801d' # cksum
+  '5101aecb9198c8153f6915b5f5186333b8e5f01b7f19ae465f39c14dc3a0a54c' # cksum
   'SKIP'
   'SKIP'
   'fc4525901142589d4bf7d2b8d1bc474647bff879e610147cd3498eca935a2289'
