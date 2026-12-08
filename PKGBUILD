@@ -4,7 +4,7 @@ pkgname=froststrap-bin
 _tag='v2.0.8'
 pkgver=${_tag#v}
 pkgver=${pkgver//-/.}
-pkgrel=2
+pkgrel=3
 pkgdesc="A fork of Fishstrap/Bloxstrap, focused on performance and customization"
 arch=('x86_64')
 url="https://github.com/Froststrap/Froststrap"
@@ -21,8 +21,10 @@ package() {
     # /usr/bin/froststrap, native libs in /usr/lib/froststrap)
     tar -xf Froststrap-linux-x64-archlinux.pkg.tar.zst -C "$pkgdir"
 
-    # Remove pacman metadata (ours replaces it)
+    # Remove pacman metadata (ours replaces it), and the AppImage marker
+    # that makes launchers mislabel the entry
     rm -f "$pkgdir"/.PKGINFO "$pkgdir"/.MTREE "$pkgdir"/.INSTALL
+    sed -i '/^X-AppImage-Version=/d' "$pkgdir/usr/share/applications/froststrap.desktop"
 
     # Install licenses
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/MPL-2.0"
