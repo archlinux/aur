@@ -1,6 +1,6 @@
 pkgbase = tuitab-bin
 	pkgdesc = Terminal tabular data explorer — CSV/JSON/YAML/TOML/Parquet/Excel/SQLite viewer (pre-built binary)
-	pkgver = 0.11.3
+	pkgver = 0.11.4
 	pkgrel = 1
 	url = https://github.com/denisotree/tuitab
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = tuitab-bin
 	license = Apache-2.0
 	provides = tuitab
 	conflicts = tuitab
-	source_x86_64 = tuitab-bin-0.11.3-x86_64.tar.gz::https://github.com/denisotree/tuitab/releases/download/v0.11.3/tuitab-v0.11.3-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 5a06ed2aa29e56669e41a11aaa1d87d5b4368ad42111526b1b6823e75ba7049a
-	source_aarch64 = tuitab-bin-0.11.3-aarch64.tar.gz::https://github.com/denisotree/tuitab/releases/download/v0.11.3/tuitab-v0.11.3-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 71b8f281d6187050cb473485f42866e646fdb52ac346db42e81f8fa7fc224f7c
+	source_x86_64 = tuitab-bin-0.11.4-x86_64.tar.gz::https://github.com/denisotree/tuitab/releases/download/v0.11.4/tuitab-v0.11.4-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 272d76ee8306eb568dad6fbe04ed65972ce747f6a1a29603ff17a00f4be6d0d5
+	source_aarch64 = tuitab-bin-0.11.4-aarch64.tar.gz::https://github.com/denisotree/tuitab/releases/download/v0.11.4/tuitab-v0.11.4-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = f253bf7097a6a57d4672683e83be9392d46fe8f10de02de4537894a1026d7d7d
 
 pkgname = tuitab-bin

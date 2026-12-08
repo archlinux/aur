@@ -3,7 +3,7 @@
 # AUR page: https://aur.archlinux.org/packages/tuitab-bin
 
 pkgname=tuitab-bin
-pkgver=0.11.3
+pkgver=0.11.4
 pkgrel=1
 pkgdesc="Terminal tabular data explorer — CSV/JSON/YAML/TOML/Parquet/Excel/SQLite viewer (pre-built binary)"
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ _base_url="https://github.com/denisotree/tuitab/releases/download/v${pkgver}"
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::${_base_url}/tuitab-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::${_base_url}/tuitab-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
 
-sha256sums_x86_64=('5a06ed2aa29e56669e41a11aaa1d87d5b4368ad42111526b1b6823e75ba7049a')
-sha256sums_aarch64=('71b8f281d6187050cb473485f42866e646fdb52ac346db42e81f8fa7fc224f7c')
+sha256sums_x86_64=('272d76ee8306eb568dad6fbe04ed65972ce747f6a1a29603ff17a00f4be6d0d5')
+sha256sums_aarch64=('f253bf7097a6a57d4672683e83be9392d46fe8f10de02de4537894a1026d7d7d')
 
 package() {
     local _src_dir="tuitab-v${pkgver}-${CARCH}-unknown-linux-gnu"
