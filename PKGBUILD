@@ -5,7 +5,7 @@ pkgver=2021.10.14
 pkgrel=2
 pkgdesc="A complete interface layer that brings the Ogg, Vorbis, and Theora libraries to the Ada 2012 programming language."
 
-arch=(i686 x86_64)
+arch=(x86_64)
 url=https://phasercat.com/adaogg
 license=(LGPL-3.0-or-later)
 
