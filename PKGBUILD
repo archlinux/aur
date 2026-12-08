@@ -1,6 +1,6 @@
 # Maintainer: Twilight0 <twilight0@vivaldi.net>
 pkgname=gemini-api-cli-bin
-pkgver=0.4.4
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Official command-line interface for the Google Gemini API (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -11,10 +11,10 @@ conflicts=('gemini-api-cli' 'gemini-api')
 options=('!strip')
 
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/google-gemini/gemini-api-cli/releases/download/v${pkgver}/gemini-api_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('976c0c7241c0d577f535249cf670c8e43503d34fbacd04fd0b008d98c34b6078')
+sha256sums_x86_64=('f9c8937c8e2df93b900886217dbe2d370a8449084c86bd1c9ece37f2dcb6944c')
 
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/google-gemini/gemini-api-cli/releases/download/v${pkgver}/gemini-api_Linux_arm64.tar.gz")
-sha256sums_aarch64=('53edd2cda106f06db4e8edf466269fce7448a5deff98d5fd158639ded6412f64')
+sha256sums_aarch64=('cee5b0352d8f9e82f74ccb5c390c43b77b3e02559d474bd40549f37f56c69fd5')
 
 package() {
     cd "${srcdir}"
