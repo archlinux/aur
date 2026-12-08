@@ -7,8 +7,8 @@
 # (credit to aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=open-webui-desktop-bin for the directions):
 pkgname=radiance-inference
 pkgver=2.6.0
-pkgrel=2
-pkgdesc="C++20 LLM inference server for AMD GPUs (built for the detected GPU(s)) with OpenAI-compatible HTTP API (release)"
+pkgrel=3
+pkgdesc="C++20 LLM inference server for AMD GPUs (built for the newest detected GPU) with OpenAI-compatible HTTP API (release)"
 arch=('x86_64')
 url="https://codeberg.org/StillDeadcode/radiance"
 license=('Apache-2.0')
@@ -45,15 +45,19 @@ sha256sums=('c93bd7f37dceb4286575437fecd4b34f09e41662ece7544e76a2d86015d5593c'
 # Device kernels are compiled for the architectures detected here, at build time, so
 # one package adapts to the machine building it. Ladder: RAD_GPU_TARGETS (verbatim
 # override) -> the ROCm arch tool, which is what upstream's own fallback runs -> the
-# KFD topology. Echoes a semicolon-separated list, or fails: an empty
-# -DRAD_GPU_TARGETS is "defined but empty", which upstream reads as "skip detection"
-# (CMakeLists.txt:50): the HIP backend stays ON with an empty target list and the
-# libraries print STATUS "no GPU targets".
+# KFD topology. Detection picks ONE architecture: the newest one. The newest card is
+# the inference GPU; the others are usually display adapters, and compiling kernels
+# for them only lengthens the build. A multi-arch inference box names every card
+# verbatim: RAD_GPU_TARGETS='gfx1201;gfx1100'. An empty -DRAD_GPU_TARGETS is "defined
+# but empty", which upstream reads as "skip detection" (CMakeLists.txt:50): the HIP
+# backend stays ON with an empty target list and the libraries print STATUS
+# "no GPU targets".
 _detect_gpu_targets() {
   local out='' a f v tool
 
-  # 1. The override wins verbatim. Set-but-blank is a typo, not a request for a
-  #    device-kernel-less build, so it fails closed instead of falling through.
+  # 1. The override wins verbatim, whole list and all. Set-but-blank is a typo, not a
+  #    request for a device-kernel-less build, so it fails closed instead of falling
+  #    through.
   if [[ -n ${RAD_GPU_TARGETS+x} ]]; then
     [[ -n ${RAD_GPU_TARGETS//[[:space:]]/} ]] || {
       echo "radiance-inference: RAD_GPU_TARGETS is set but empty - name at least one arch (e.g. 'gfx1201;gfx1100') or unset it to detect." >&2
@@ -71,25 +75,32 @@ _detect_gpu_targets() {
       [[ $a == gfx* ]] || continue
       [[ ";${out};" == *";${a};"* ]] || out="${out:+${out};}${a}"
     done
-    [[ -n $out ]] && { printf '%s\n' "$out"; return 0; }
+    [[ -n $out ]] && break
   done
 
-  # 3. No toolchain on PATH: read the cards straight off KFD. gfx_target_version is
-  #    decoded as upstream does (core/diag/sysinfo.cpp): gfx<major><minor hex><step hex>,
-  #    so 120001 -> gfx1201 and 110501 -> gfx1151.
-  for f in /sys/class/kfd/kfd/topology/nodes/*/properties; do
-    [[ -r $f ]] || continue
-    v=$(grep -E '^gfx_target_version [0-9]+$' "$f" | head -1 | sed -E 's/^gfx_target_version //')
-    [[ -n $v ]] || continue
-    v=$((10#$v))
-    ((v > 0)) || continue   # 0: a CPU node
-    a=$(printf 'gfx%d%x%x' $((v / 10000)) $(((v / 100) % 100)) $((v % 100)))
-    [[ ";${out};" == *";${a};"* ]] || out="${out:+${out};}${a}"
-  done
-  [[ -n $out ]] && { printf '%s\n' "$out"; return 0; }
+  # 3. No tool on PATH, or it enumerated no card: read the cards straight off KFD.
+  #    gfx_target_version is decoded as upstream does (core/diag/sysinfo.cpp):
+  #    gfx<major><minor hex><step hex>, so 120001 -> gfx1201 and 110501 -> gfx1151.
+  if [[ -z $out ]]; then
+    for f in /sys/class/kfd/kfd/topology/nodes/*/properties; do
+      [[ -r $f ]] || continue
+      v=$(grep -E '^gfx_target_version [0-9]+$' "$f" | head -1 | sed -E 's/^gfx_target_version //')
+      [[ -n $v ]] || continue
+      v=$((10#$v))
+      ((v > 0)) || continue   # 0: a CPU node
+      a=$(printf 'gfx%d%x%x' $((v / 10000)) $(((v / 100) % 100)) $((v % 100)))
+      [[ ";${out};" == *";${a};"* ]] || out="${out:+${out};}${a}"
+    done
+  fi
 
-  echo "radiance-inference: cannot detect GPU targets - set RAD_GPU_TARGETS (e.g. 'gfx1201;gfx1100') or install ROCm." >&2
-  return 1
+  [[ -n $out ]] || {
+    echo "radiance-inference: cannot detect GPU targets - set RAD_GPU_TARGETS (e.g. 'gfx1201;gfx1100') or install ROCm." >&2
+    return 1
+  }
+
+  # Newest arch only: version sort puts the highest gfx number last (gfx90a < gfx1100
+  # < gfx1201), so the other cards' arch drops out of the build.
+  printf '%s\n' "${out//;/$'\n'}" | sort -V | tail -1
 }
 
 # Patch paths are a/radiance/... so -p1 resolves them against ${srcdir}, not
