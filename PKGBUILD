@@ -8,15 +8,15 @@
 pkgname=hermes-agent-desktop
 _pkgname=hermes-desktop          # /usr/bin launcher name (AUR convention, lowercase)
 _upstream=Hermes                 # productName + executableName
-_pkgver_tag=v0.23.6
-_commit=a6d60eda2aa6d0bf59189a79647ca8e35600a141
+_pkgver_tag=v1.0.0
+_commit=2e0157dd930767521e3f9ed1a7f61a7b59a0576d
 # Arch's Electron runtime: the major upstream locks, or a newer one. prepare()
 # stops when upstream locks a newer major and points the launcher and its
 # test at this one.
 _electron=electron44
 # pm's pnpm pin (pm/lock.json); prepare() stops when it moves.
 _pnpmver=12.15.0
-pkgver=0.23.6
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="Desktop UI for Hermes Agent (chat, voice, files, settings)"
 arch=('x86_64')
@@ -53,8 +53,8 @@ source=(
   'launcher.test.cjs'
 )
 # Run updpkgsums after editing a local file.
-sha256sums=('bca0f1f0b7a240ae11d0ccda09187701dbd2dab25df52fb8cf20b5cc815b306c'
-            'e7456f3d2dedd50dba90bdb2ee88f40e724ed871e1255933aa3e565130dd95cd'
+sha256sums=('e3f586ad2fa3fb701b945c900c15c2d78db439b18492da530fc31dff209e4098'
+            '18ee62e959e3e3a806869861a45959da7aa9dcad99d080f7c028f912cff23c07'
             '412ad7b2b6bc5149a8d236ad2cb9be54d2ac0ab78dbd3c8e16deb4f4e683713f'
             'ac4077eb2846f90d36858c69d8fe99988606caa0059e85a9606273bb7bc29077'
             'eec8d504e034fc7dd06382184c6ebb313390b98c72ea1980a651a47d6d75d9d3'
@@ -294,11 +294,10 @@ check() {
     test -f "${file}"
   done
 
-  # The renderer took most of the typecheck's time, its "ui" vitest project
-  # (~1300 test files to scan) most of vitest's; upstream's CI runs both.
-  # The renderer's program holds src/ with those tests and every module they
-  # import, so a patched file outside it reaches neither. A file list this
-  # cannot read counts as reached.
+  # The "ui" vitest project (~1300 test files to scan) took most of vitest's
+  # time. Upstream's CI runs it. The renderer's program holds src/ with those
+  # tests and every module they import, so a patched file outside it reaches
+  # none of them. A file list this cannot read counts as reached.
   local program reaches_renderer=0
   program="$(cd apps/desktop && pnpm exec tsc -p . --listFilesOnly)" || program=
   if [[ "${program}" != *"${PWD}/apps/desktop/src/"* ]]; then
@@ -311,19 +310,11 @@ check() {
     fi
   done
   (( reaches_renderer )) ||
-    echo 'check(): no patched file reaches the renderer: no renderer typecheck, no ui tests'
+    echo 'check(): no patched file reaches the renderer: no ui tests'
 
-  # Upstream's typecheck script; its renderer part only when a patch reaches
-  # the renderer. pnpm exec -c keeps node_modules/.bin ahead of the system's
-  # PATH, like pnpm run.
-  local typecheck renderer='tsc -p . --noEmit'
-  typecheck="$(node -p 'require("./apps/desktop/package.json").scripts.typecheck')"
-  if [[ "${typecheck}" != "${renderer} && "* ]]; then
-    printf 'ERROR: upstream typecheck no longer starts with "%s": %s\n' "${renderer}" "${typecheck}"
-    return 1
-  fi
-  (( reaches_renderer )) || typecheck="${typecheck#"${renderer} && "}"
-  (cd apps/desktop && pnpm exec -c "${typecheck}")
+  # Upstream's typecheck script as it is (all of the app, with the native
+  # tsrs checker).
+  (cd apps/desktop && pnpm run typecheck)
 
   # Without HERMES_PYTHON, vitest's global setup installs Hermes' Python test
   # environment (a CPython, ffmpeg, node and the Python dependencies, from the

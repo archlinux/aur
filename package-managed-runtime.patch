@@ -1,6 +1,6 @@
 --- a/apps/desktop/electron/main.ts
 +++ b/apps/desktop/electron/main.ts
-@@ -793,6 +793,9 @@
+@@ -785,6 +785,9 @@
  
  const DEV_SERVER = process.env.HERMES_DESKTOP_DEV_SERVER
  const IS_PACKAGED = app.isPackaged || Boolean(process.env.HERMES_DESKTOP_IS_PACKAGED)
@@ -10,18 +10,18 @@
  const IS_MAC = process.platform === 'darwin'
  const IS_WINDOWS = process.platform === 'win32'
  const IS_WSL = isWslEnvironment()
-@@ -3580,6 +3583,10 @@
-  * production path to the checkout arms.
-  */
- function resolveCheckoutUpdateStrategy(): CheckoutStrategy {
+@@ -3496,6 +3499,10 @@
+ }
+ 
+ async function resolveCheckoutUpdateStrategy(): Promise<CheckoutStrategy> {
 +  if (PACKAGE_MANAGED_RUNTIME) {
 +    throw new Error(PACKAGE_MANAGED_UPDATE_MESSAGE)
 +  }
 +
-   return createCheckoutStrategy({
-     hermesHome: HERMES_HOME,
-     isWindows: IS_WINDOWS,
-@@ -4326,6 +4333,14 @@
+   const [{ createCheckoutStrategy }, { readSourceUpdate }] = await Promise.all([
+     import('./updater/checkout'), import('./updater/checkout-source')
+   ])
+@@ -4246,6 +4253,14 @@
  // Detection (checkUpdates / commit changelog / "N behind") stays in the UI;
  // only this apply action changed.
  async function applyUpdates(): Promise<UpdaterApplyResultWire> {
@@ -36,7 +36,7 @@
    return updateOperation.apply(async (): Promise<UpdaterApplyResultWire> => {
      updateInFlight = true
      let handedOff: boolean = false
-@@ -5043,6 +5058,17 @@
+@@ -4967,6 +4982,17 @@
  
    if (backend.kind === 'bootstrap-needed') {
      getFirstRunSetupGate().refuseReinstallAfterReady(backend, bootstrapRepairRequested)
@@ -54,7 +54,7 @@
      rememberLog('[bootstrap] no Hermes install found; starting first-launch bootstrap')
  
      if (await handOffWindowsBootstrapRecovery('bootstrap-needed')) {
-@@ -16628,14 +16654,24 @@
+@@ -16346,14 +16372,24 @@
  
  ipcMain.handle(
    'hermes:updates:check',
@@ -81,14 +81,14 @@
  )
  
  ipcMain.handle('hermes:updates:apply', async (_event, payload) =>
-@@ -16648,6 +16684,10 @@
+@@ -16365,6 +16401,10 @@
+ )
  
- // About ▸ Updates channel selector; source checkouts only (packages bake their channel).
  ipcMain.handle('hermes:updates:channel:set', async (_event, name: unknown): Promise<UpdaterStatusWire> => {
 +  if (PACKAGE_MANAGED_RUNTIME) {
 +    throw new Error(PACKAGE_MANAGED_UPDATE_MESSAGE)
 +  }
 +
    assertSourceUpdateChannel(INSTALL_STAMP)
- 
-   return resolveCheckoutUpdateStrategy().check({ force: true, setChannel: sourceChannelName(name) })
+   const [{ sourceChannelName }, strategy] = await Promise.all([
+     import('./updater/checkout-source'),
