@@ -15,6 +15,9 @@ provides=('soteria')
 conflicts=('soteria' 'soteria-git')
 install=soteria-bin.install
 
+# Upstream does not provide prebuilt binaries.
+# Binaries are built from upstream source via
+# publicly available GitHub Actions workflows.
 source=(
   "${_pkgname}-${pkgver}-linux-${CARCH}.tar.gz::https://github.com/ocean-sudo/soteria/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-${CARCH}.tar.gz"
   "soteria.service"
