@@ -2,7 +2,7 @@
 # Contributor: Ricky Morabito <codericcardo@gmail.com>
 
 pkgname=tokscale-bin
-pkgver=4.24.0
+pkgver=4.25.0
 pkgrel=1
 pkgdesc='CLI tool and TUI for tracking token usage and costs from AI coding agents (prebuilt binary)'
 arch=('x86_64')
@@ -14,7 +14,7 @@ conflicts=('tokscale' 'tokscale-git')
 options=('!debug')
 source=("tokscale-v$pkgver-linux-x64-gnu.tgz::https://registry.npmjs.org/@tokscale/cli-linux-x64-gnu/-/cli-linux-x64-gnu-$pkgver.tgz"
          "tokscale-LICENSE::https://raw.githubusercontent.com/junhoyeo/tokscale/v$pkgver/LICENSE")
-b2sums=('3ed585b0d1db0ff8ead104edd3e6074537b78158265a70a80538cdccf3da04a506325da0d4c3decb714bfd58740dd196f88de056927fd347229a0a821e4bf6f9'
+b2sums=('cad3f898de0ea26fac82330d9a7d68d09f3e4a6ff118cafb97811ada15d64dd107515cc335f4dfb57b1ddd82014a2206dce09433c431688687ad165a76cee836'
         'b1bda54b1595c875bc2ef3d02acbc5f4371406bd5c21fb56ecef98b2bc8357baf56dd8908e6f1867f4f4bc5c8ceeb7900c01e9f6ca4e44f31721419baba32381')
 
 package() {
