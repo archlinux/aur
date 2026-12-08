@@ -1,5 +1,5 @@
 pkgname=hyprism-shell-git
-pkgver=0.3.0
+pkgver=0.3.0.r1.g27af29a
 pkgrel=1
 pkgdesc='Hyprland and Quickshell desktop environment with dynamic theming (development version)'
 arch=('any')
