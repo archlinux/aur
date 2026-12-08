@@ -2,7 +2,7 @@
 
 pkgname=xdg-desktop-portal-umbriel-git
 pkgver=0.1.0.r0.0
-pkgrel=4
+pkgrel=5
 pkgdesc='xdg-desktop-portal backend for the Umbriel compositor'
 arch=('x86_64' 'aarch64')
 url='https://github.com/noctalia-dev/xdg-desktop-portal-umbriel'
@@ -47,7 +47,7 @@ b2sums=('SKIP')
 pkgver() {
   cd "$srcdir/xdg-desktop-portal-umbriel"
   local version
-  version=$(sed -n "s/^[[:space:]]*version: '\([^']*\)'.*/\1/p" meson.build)
+  version=$(<VERSION)
   printf '%s.r%s.%s' \
     "$version" \
     "$(git rev-list --count HEAD)" \

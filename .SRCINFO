@@ -1,7 +1,7 @@
 pkgbase = xdg-desktop-portal-umbriel-git
 	pkgdesc = xdg-desktop-portal backend for the Umbriel compositor
 	pkgver = 0.1.0.r0.0
-	pkgrel = 4
+	pkgrel = 5
 	url = https://github.com/noctalia-dev/xdg-desktop-portal-umbriel
 	arch = x86_64
 	arch = aarch64
