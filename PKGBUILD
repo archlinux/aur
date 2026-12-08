@@ -2,7 +2,7 @@
 # Installs the prebuilt gangway binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-gangway-bin
 _app=gangway
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Your SSH hosts in one window: find one, see if it answers, and connect, with a built-in SSH client and Rosé Pine themes (prebuilt binary)"
 arch=('x86_64')
@@ -14,12 +14,13 @@ provides=('soroi-gangway')
 conflicts=('soroi-gangway')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('3976af67d039100c23d808a4da21ef1d04d8f17cee48d80b07a4a013255e9bb6')
+sha256sums_x86_64=('3720587ad6577d05a6cc8652f264a1cf83da31436d10586bafbbfce6ed04699b')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
   install -Dm755 gangway "$pkgdir/usr/bin/gangway"
   install -Dm644 gangway.desktop "$pkgdir/usr/share/applications/gangway.desktop"
+  install -Dm644 gangway.shortcuts "$pkgdir/usr/share/beacon/shortcuts/gangway.shortcuts"
   for s in 32 48 64 128 256 512; do
     install -Dm644 "icons/gangway-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/gangway.png"
   done
