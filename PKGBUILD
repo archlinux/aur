@@ -2,7 +2,7 @@
 # Written by upgr's release workflow (.forgejo/scripts/aur.py) for each release.
 
 pkgname="upgr"
-pkgver="0.2.0"
+pkgver="0.2.1"
 pkgrel="1"
 pkgdesc="One frontend for every package manager: upgrade, search, install and remove from a CLI or a GUI"
 arch=("x86_64" "aarch64")
@@ -27,7 +27,7 @@ optdepends=(
   "xdg-desktop-portal: choosing a directory in the app"
 )
 source=("upgr-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=("e4ab741b458825d59864853785715457198d876dc79649561f9b4699335dc967")
+sha256sums=("9ef266bbd8f5a88525d6ba9f9f3ea124af23e53226878dbf02729a786a8ac5b7")
 
 prepare() {
   cd upgr
