@@ -1,6 +1,6 @@
 # Maintainer: Shreyan Parajuli <shreyanparajuli@sysnefo.com>
 pkgname=vsrustium-bin
-pkgver=1.148.0.2
+pkgver=1.148.0.3
 pkgrel=1
 pkgdesc="Native Rust-based VS Code alternative"
 arch=('x86_64')
@@ -25,11 +25,11 @@ conflicts=('vsrustium' 'vsrustium-git')
 options=('!strip')
 
 source=(
-    "vsrustium.tar.gz::https://github.com/rokartur/vsrustium/releases/download/v${pkgver}-insider/VSRustium-${pkgver}-insider-linux-x64.tar.gz"
+    "vsrustium.tar.gz::https://github.com/rokartur/vsrustium/releases/download/v${pkgver}/VSRustium-${pkgver}-linux-x64.tar.gz"
 )
 
 sha256sums=(
-    '35417836dee7c85a0526a4700ae20f8fbdccb8420fa4fc8bc92eb74621bce28a'
+    'da79513817761c9097235311a117adfd3bf4ac21cf736a1cd116b94eb28625b6'
 )
 
 package() {
