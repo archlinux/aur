@@ -1,6 +1,6 @@
 pkgbase = meru-git
 	pkgdesc = 📮 Nifty Gmail desktop app for macOS, Linux & Windows (previously Gmail Desktop).
-	pkgver = 3.65.0.r0.g2c0c62e
+	pkgver = 3.65.1_beta.1.r1.gc951d61
 	pkgrel = 1
 	url = https://meru.so/
 	arch = any
@@ -10,14 +10,15 @@ pkgbase = meru-git
 	makedepends = nvm
 	makedepends = gendesk
 	makedepends = jq
+	makedepends = imagemagick
 	depends = electron45
-	provides = meru=3.65.0
+	provides = meru=3.65.1_beta.1
 	conflicts = meru
 	source = meru.git::git+https://github.com/zoidsh/meru.git
 	source = meru.js
 	source = meru.sh
 	sha256sums = SKIP
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = d1e4e7e73d690e97039739dd1bf8f1eb046c2fd7e44305b15008ad842a503904
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = meru-git
