@@ -1,6 +1,6 @@
 pkgbase = nodejs-commitizen
 	pkgdesc = Git plugin to help you write consistent commit messages
-	pkgver = 4.3.2
+	pkgver = 5.1.0
 	pkgrel = 1
 	url = https://github.com/commitizen/cz-cli
 	arch = any
@@ -8,8 +8,8 @@ pkgbase = nodejs-commitizen
 	makedepends = npm
 	makedepends = jq
 	depends = nodejs>=10
-	noextract = commitizen-4.3.2.tgz
-	source = http://registry.npmjs.org/commitizen/-/commitizen-4.3.2.tgz
-	sha512sums = d59b37ef3f493ef01cb93492ae271967006138f54d371268bae638c8312df9e0fbd04a314f64d4f645621bc0ae07f3e6560d86e17b0019088ae180acb7deda0d
+	noextract = commitizen-5.1.0.tgz
+	source = http://registry.npmjs.org/commitizen/-/commitizen-5.1.0.tgz
+	sha512sums = b2476be783c69e1fd2f928eda97262586b385e70cf0c4230e24c038cfa6c18af0961eba00ad9c3de1a41cce1ab4191dfc4ecdb1989874108165ac7017dca5d3f
 
 pkgname = nodejs-commitizen
