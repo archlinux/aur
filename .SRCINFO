@@ -1,14 +1,16 @@
 pkgbase = ccp_tree
 	pkgdesc = ccp: 📄 Snapshot, 📋 blueprint, 🏗️ scaffold. Instantly capture project structure & files to Markdown/.tree, then regenerate anywhere.
-	pkgver = 0.1.5
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://github.com/AradPilevarJavid/ccp_tree
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = cargo
+	makedepends = git
 	depends = gcc-libs
-	source = ccp_tree-0.1.5.tar.gz::https://github.com/AradPilevarJavid/ccp_tree/archive/refs/tags/v0.1.5.tar.gz
-	sha256sums = 144271f115b3c1574fca33e53cc8398338db2d9aaaa9f173d79279bfc54c017f
+	options = !lto
+	source = ccp_tree::git+https://github.com/AradPilevarJavid/ccp_tree.git
+	sha256sums = SKIP
 
 pkgname = ccp_tree
