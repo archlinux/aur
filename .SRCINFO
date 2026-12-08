@@ -1,6 +1,6 @@
 pkgbase = xfetch-git
 	pkgdesc = Custom system information tool for X (Rust)
-	pkgver = r218.072a5de
+	pkgver = r229.a77203d
 	pkgrel = 1
 	url = https://github.com/xfetch-cli/xfetch
 	arch = x86_64
