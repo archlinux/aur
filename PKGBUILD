@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=frida-server-android-bin
-pkgver=17.31.0
+pkgver=17.31.1
 pkgrel=1
 pkgdesc='Frida server binaries for Android targets'
 arch=('any')
@@ -17,10 +17,10 @@ source=(
   "frida-server-${pkgver}-android-x86_64.xz::https://github.com/frida/frida/releases/download/${pkgver}/frida-server-${pkgver}-android-x86_64.xz"
 )
 sha256sums=('5ea1544b51a28bc823b03159190d4108f9fb4f4ef912389f5137c6d295e175b2'
-            'c97f3bfed144a68e9fbb0a15983892a9ca7a1f9bef09c05d2f6e02cac482db01'
-            '08c781496df6fa0ece0d997f34f0edc95b06f583675fbdc9d83403b066f7c120'
-            '27076563af4a52e244eae1e99ac98f4d0d794d14f832acb4e26f1b57b631335a'
-            '9be6b113a33bf2eddc2d521c900400680a25d3f79112da8f69fb14b8619a27f5')
+            '631f4fade35720f04aab9912eca1b06a4fd1f3661a4b7c0f4d5638c18b9d5d63'
+            '5ea825e7c352bb883a95acf9a18884655864f10db9428ccf42cc5035b09d04da'
+            '28badd8026a9ac30a534eb396092a6344ba73dea1a8ff7b0626fbd70931482ca'
+            'd10054badd8d5558bae804d53611a6021ec47a9a24cc74d59c96c8909c2963d6')
 
 latestver() {
   gh api repos/frida/frida/releases/latest --jq '.tag_name'
