@@ -1,5 +1,5 @@
 pkgname=baml
-pkgver=0.4.1
+pkgver=0.4.2
 pkgrel=1
 pkgdesc="BAML wrapper - toolchain manager and launcher (built from source)"
 arch=('x86_64' 'aarch64')
@@ -12,21 +12,21 @@ makedepends=('rust' 'cargo' 'cmake' 'gcc' 'python')
 provides=('baml')
 conflicts=('baml-bin')
 
-source=("$pkgname-$pkgver.tar.gz::https://github.com/BoundaryML/baml/archive/refs/tags/baml-wrapper-0.4.1.tar.gz")
-sha256sums=('ae8704d4c37338b6368b3bf2578030d791a16362747def9d8a36bfa4511357a3')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/BoundaryML/baml/archive/refs/tags/baml-wrapper-0.4.2.tar.gz")
+sha256sums=('d6b8dcf8202e2ce4d523f2680b26e30aae0b12cd8e4d0007675b9c9f44ce0dc9')
 
 prepare() {
-    cd "baml-baml-wrapper-0.4.1/baml_language"
+    cd "baml-baml-wrapper-0.4.2/baml_language"
     export RUSTUP_TOOLCHAIN=stable
     cargo fetch --locked
 }
 
 build() {
-    cd "baml-baml-wrapper-0.4.1/baml_language"
+    cd "baml-baml-wrapper-0.4.2/baml_language"
     export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
     # GitHub source archives have no .git metadata; compiler and host must agree.
-    export BAML_GIT_SHA=710ac39d282e159541ea991d63d4c212286b2ff6
+    export BAML_GIT_SHA=ff2680ca3047f25e00bd60898a7d540b96fbc77a
     cargo build --release --frozen --bin baml-cli --bin baml-pack-host
     python wrapper/build \
         --cli target/release/baml-cli \
@@ -36,6 +36,6 @@ build() {
 }
 
 package() {
-    cd "baml-baml-wrapper-0.4.1/baml_language"
+    cd "baml-baml-wrapper-0.4.2/baml_language"
     install -Dm755 "target/release/baml" "$pkgdir/usr/bin/baml"
 }
