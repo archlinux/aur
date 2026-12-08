@@ -1,7 +1,7 @@
 pkgbase = manga-downloader-gui-bin
 	pkgdesc = Desktop GUI for Manga Downloader
 	pkgver = 28.1.0
-	pkgrel = 3
+	pkgrel = 1
 	url = https://github.com/elboletaire/manga-downloader
 	arch = x86_64
 	arch = aarch64
