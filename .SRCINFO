@@ -1,6 +1,6 @@
 pkgbase = portfolio
 	pkgdesc = Track your portfolio performance (finance)
-	pkgver = 0.90.0
+	pkgver = 0.91.0
 	pkgrel = 1
 	url = https://github.com/portfolio-performance/portfolio
 	arch = i686
@@ -10,11 +10,11 @@ pkgbase = portfolio
 	depends = archlinux-java-run
 	depends = java-environment=21
 	optdepends = webkit2gtk-4.1: pie chart rendering without fallback to SWTChart
-	source = https://github.com/buchen/portfolio/archive/0.90.0.tar.gz
-	source = https://dlcdn.apache.org/maven/maven-3/3.10.0/binaries/apache-maven-3.10.0-bin.tar.gz
+	source = https://github.com/buchen/portfolio/archive/0.91.0.tar.gz
+	source = https://dlcdn.apache.org/maven/maven-3/3.10.2/binaries/apache-maven-3.10.2-bin.tar.gz
 	source = portfolio.sh
-	sha1sums = 31da097363094df7a4458fb8fc01b02ec34d7c38
-	sha1sums = 46e21f3dd2c2524faccf5bd4a7c7eb8f03b92f17
+	sha1sums = d9226c2f8b26dece2797f69527e97dbbc2e1009c
+	sha1sums = 797a015f7091a8cf56ecd68bb44f121b40aca9b8
 	sha1sums = 044c48a939e20311b27a1bbbd98d4866ee3eff3c
 
 pkgname = portfolio
