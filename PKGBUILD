@@ -6,8 +6,8 @@
 # Contributor: judd <jvinet@zeroflux.org>
 
 pkgname=fdformat
-_pkgmajor=2.38
-_realver=${_pkgmajor}.1
+_pkgmajor=2.42
+_realver=${_pkgmajor}.4
 pkgver=${_realver/-/}
 pkgrel=1
 pkgdesc='fdformat from util-linux'
@@ -17,8 +17,9 @@ makedepends=()
 license=('GPL2')
 validpgpkeys=('B0C64D14301CC6EFAEDF60E4E4B71D5EEC39C284')  # Karel Zak
 source=("https://www.kernel.org/pub/linux/utils/util-linux/v${_pkgmajor}/util-linux-${_realver}.tar."{xz,sign})
-sha256sums=('60492a19b44e6cf9a3ddff68325b333b8b52b6c59ce3ebd6a0ecaa4c5117e84f'
+sha256sums=('fbd62a100ab7bb8746ba0661255c3c48185b1e9021507c624da01fbc696330ec'
             'SKIP')
+
 
 build() {
   cd "util-linux-${_realver}"
