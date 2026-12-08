@@ -1,8 +1,8 @@
 pkgbase = mark-shot-bin
 	pkgdesc = Native screenshot, annotation and recording tool (prebuilt binary)
-	pkgver = 0.2.7
+	pkgver = 0.2.8
 	pkgrel = 1
-	url = https://github.com/jswysnemc/mark-shot
+	url = https://mark-shot.github.io/
 	arch = x86_64
 	arch = aarch64
 	license = MIT
@@ -22,12 +22,12 @@ pkgbase = mark-shot-bin
 	optdepends = noto-fonts-cjk: CJK fonts
 	optdepends = xdg-desktop-portal: portal capture
 	optdepends = mark-shot: source build if Arch ARM library versions differ
-	provides = mark-shot=0.2.7
+	provides = mark-shot=0.2.8
 	conflicts = mark-shot
 	options = !strip
-	source_x86_64 = mark-shot-prebuilt-0.2.7-x86_64.pkg.tar.zst::https://github.com/jswysnemc/mark-shot/releases/download/v0.2.7/mark-shot-bin-0.2.7-1-x86_64.pkg.tar.zst
-	sha256sums_x86_64 = 133b2813425bdf2ca4c615a6910c4da1535b822739bb3387879ad052091a2102
-	source_aarch64 = mark-shot-prebuilt-0.2.7-aarch64.pkg.tar.zst::https://github.com/jswysnemc/mark-shot/releases/download/v0.2.7/mark-shot-bin-0.2.7-1-aarch64.pkg.tar.zst
-	sha256sums_aarch64 = 8ca736eec8d04f6108e3f4db6dbd051ebe474e0fd65e9d4cc548c8242fd083ef
+	source_x86_64 = mark-shot-prebuilt-0.2.8-x86_64.pkg.tar.zst::https://github.com/jswysnemc/mark-shot/releases/download/v0.2.8/mark-shot-bin-0.2.8-1-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = 0273010ca372bdfde4e6b57bcc3c0bed05c553fb9f18cae188ffb30359aae9b7
+	source_aarch64 = mark-shot-prebuilt-0.2.8-aarch64.pkg.tar.zst::https://github.com/jswysnemc/mark-shot/releases/download/v0.2.8/mark-shot-bin-0.2.8-1-aarch64.pkg.tar.zst
+	sha256sums_aarch64 = 15769e7ce20b80f094a76c38627fa660009ed55fa46e4f89900512abb50bab5e
 
 pkgname = mark-shot-bin
