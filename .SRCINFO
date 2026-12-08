@@ -1,12 +1,12 @@
 pkgbase = apache-lucene
 	pkgdesc = Apache Lucene is a high-performance, full-featured text search engine library written entirely in Java.
-	pkgver = 10.6.0
+	pkgver = 10.6.1
 	pkgrel = 1
 	url = https://lucene.apache.org/
 	arch = any
 	license = Apache
 	depends = java-runtime
-	source = https://downloads.apache.org/lucene/java/10.6.0/lucene-10.6.0.tgz
-	sha256sums = 671d68798e08389de1e0e1534d9c504caba48cdc50f860ef7dccc50fdf8bfec2
+	source = https://downloads.apache.org/lucene/java/10.6.1/lucene-10.6.1.tgz
+	sha256sums = 70e0cf711d26879c73f9eb24792cd6636b792599c809176c285dc5efb8112194
 
 pkgname = apache-lucene
