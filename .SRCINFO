@@ -1,0 +1,16 @@
+pkgbase = alaska
+	pkgdesc = A simple, fast terminal music player for local files and OpenSubsonic servers
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/alpwrk/alaska
+	arch = x86_64
+	license = MIT
+	makedepends = rust
+	makedepends = pkgconf
+	depends = alsa-lib
+	depends = opus
+	options = !lto
+	source = alaska-0.1.0.tar.gz::https://github.com/alpwrk/alaska/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = a23396b4091ff4616cd317d9b19e146b7389d8fd69387123d4aac4e0a839c69d
+
+pkgname = alaska
