@@ -1,0 +1,17 @@
+pkgbase = bomctl-bin
+	pkgdesc = Format-agnostic SBOM tooling for fetching, converting and managing SBOMs
+	pkgver = 0.4.3
+	pkgrel = 1
+	url = https://github.com/bomctl/bomctl
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	provides = bomctl
+	conflicts = bomctl
+	options = !debug
+	source_x86_64 = bomctl-bin-0.4.3-x86_64.tar.gz::https://github.com/bomctl/bomctl/releases/download/v0.4.3/bomctl_0.4.3_linux_amd64.tar.gz
+	sha256sums_x86_64 = a43de7db845355146bc52cd6654200e71fdd9e555a45955ed7265967bea5ff35
+	source_aarch64 = bomctl-bin-0.4.3-aarch64.tar.gz::https://github.com/bomctl/bomctl/releases/download/v0.4.3/bomctl_0.4.3_linux_arm64.tar.gz
+	sha256sums_aarch64 = f364ee4fdf2d31023132b6a1eb5160295775e464ed52beaffe580f5594a7f5e1
+
+pkgname = bomctl-bin
