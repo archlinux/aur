@@ -3,7 +3,7 @@
 
 pkgname=yacd-meta
 _pkgname=Yacd-meta
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="Yet Another Clash Dashboard (MetaCubeX fork of yacd)"
 arch=('any')
@@ -14,7 +14,7 @@ makedepends=('bun')
 optdepends=('mihomo: Another Clash Kernel by MetaCubeX')
 provides=("${pkgname}")
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=('c198f0e401bba2ecf54db95c8a5e8e6ed05d38645ae6138a151a5ecb2398b68a1dd667443b38152b59dae520f45d46777f2da0be3ea0bac0b3ec2d88c00a44ab')
+b2sums=('cb3d485ced73ffa0873dae2b40a363ef96fcb0e6d950017cbde2923e83be3a1e6990e4073b1ada9e09d2e20b4ebcbfa984117157657a766cbd14d940349a3ed2')
 
 prepare() {
     cd "${_pkgname}-${pkgver}"
