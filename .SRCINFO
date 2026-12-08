@@ -1,6 +1,6 @@
 pkgbase = libxc
 	pkgdesc = A library of exchange-correlation functionals for density-functional theory
-	pkgver = 7.1.2
+	pkgver = 7.2.0
 	pkgrel = 1
 	url = https://libxc.gitlab.io
 	arch = i686
@@ -12,7 +12,7 @@ pkgbase = libxc
 	makedepends = python-pytest
 	depends = python-numpy
 	options = staticlibs
-	source = https://gitlab.com/libxc/libxc/-/archive/7.1.2/libxc-7.1.2.tar.gz
-	sha512sums = 660339cadc6838308feed1db1eb25a0bd09dd1673398a1bc0682557e9aed08d871cdf5d75a6914760e1479459490cd4aea6e4b97663eaf317322832605bf34a6
+	source = https://gitlab.com/libxc/libxc/-/archive/7.2.0/libxc-7.2.0.tar.gz
+	sha512sums = 95e43f677415a4129481200fb1d609982e2fe3778eb680578138c16b9d8f6831185a0658f96e8b15179bd38bcee99471ea622b2095c4ab781a04e09c43b8f279
 
 pkgname = libxc
