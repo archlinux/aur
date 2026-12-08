@@ -4,10 +4,10 @@
 # Contributor: Bruno Filipe < gmail-com: bmilreu >
 
 pkgname=ffmpeg-amd-full-git
-pkgver=9.2.r129276.gb09fc689d6
+pkgver=9.2.r129650.g2b5f17425f
 pkgrel=1
 _svt_hevc_ver='4181c9ee0611baefb40b4c0ed10023cfd837d522'
-_whispercpp_ver='1.9.5'
+_whispercpp_ver='1.9.6'
 pkgdesc='Complete solution to record, convert and stream audio and video (all possible features for AMD, including libfdk-aac; git version)'
 arch=('x86_64')
 url='https://ffmpeg.org/'
@@ -170,7 +170,7 @@ source=('git+https://git.ffmpeg.org/ffmpeg.git'
         'LICENSE')
 sha256sums=('SKIP'
             'SKIP'
-            'ff1a9053feb509ff9d7729703355541ae9690073a6b1c40eb692c962e0dc1720'
+            '7ab15dc88022d2425ad94dcffd8abbf1b6d7018089b4e48d6b40780738e0b445'
             'bf222066441afd11473dc755a6dcaacfa78a7b0a1f3bcb95d36ce54fc95f96e2'
             'a164ebdc4d281352bf7ad1b179aae4aeb33f1191c444bed96cb8ab333c046f81'
             'b55beed25b9377e0c9c9727e19307f219c6d750094ac37a38887309e26e4b116'
