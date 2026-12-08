@@ -1,8 +1,8 @@
 pkgbase = mark-shot
 	pkgdesc = Native screenshot, annotation and recording tool
-	pkgver = 0.2.7
+	pkgver = 0.2.8
 	pkgrel = 1
-	url = https://github.com/jswysnemc/mark-shot
+	url = https://mark-shot.github.io/
 	arch = x86_64
 	arch = aarch64
 	license = MIT
@@ -31,7 +31,7 @@ pkgbase = mark-shot
 	optdepends = xdg-desktop-portal: portal capture
 	conflicts = mark-shot-bin
 	options = !debug
-	source = mark-shot::git+https://github.com/jswysnemc/mark-shot.git#commit=91516416ce462f707bc8f8e0c7c2b1cdd862f874
+	source = mark-shot::git+https://github.com/jswysnemc/mark-shot.git#commit=82685b45add0a0e28f0924b0f2f4d945511b0424
 	sha256sums = SKIP
 
 pkgname = mark-shot
