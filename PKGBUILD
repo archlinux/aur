@@ -2,7 +2,7 @@
  
 pkgname="edid-json-tools-patch_edid"
 pkgver=r74.5e0ef9d
-pkgrel=1
+pkgrel=2
 pkgdesc='Parsing and converting between EDID binaries and JSON files. Fork with added patch_edid tool.'
 arch=('any')
 url='https://github.com/Joel-Valenciano/edid-json-tools'
@@ -34,7 +34,7 @@ package() {
   cd edid-json-tools
 
   # Do not install [CLI] because it brings click with it
-  pip install --isolated --root="$pkgdir" --ignore-installed --no-warn-script-location --editable .
+  pip install --isolated --root="$pkgdir" --ignore-installed --no-warn-script-location .
 
   install -Dm644 "$srcdir"/edid-json-tools/LICENSE.txt -t "$pkgdir"/usr/share/licenses/"$pkgname"
 }

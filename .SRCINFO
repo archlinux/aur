@@ -1,7 +1,7 @@
 pkgbase = edid-json-tools-patch_edid
 	pkgdesc = Parsing and converting between EDID binaries and JSON files. Fork with added patch_edid tool.
 	pkgver = r74.5e0ef9d
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Joel-Valenciano/edid-json-tools
 	arch = any
 	license = BSL-1.0
