@@ -1,6 +1,6 @@
 # Maintainer: aarto <aarto@aur.archlinux.org>
 pkgname=turso
-pkgver=0.8.3
+pkgver=0.8.4
 pkgrel=1
 pkgdesc='An in-process SQL database, compatible with SQLite.'
 url='https://github.com/tursodatabase/turso'
@@ -10,7 +10,7 @@ options=(!lto)
 depends=(glibc libgcc)
 makedepends=(cargo libaegis libgit2 mimalloc simsimd)
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/source.tar.gz")
-sha256sums=('5a47bee73c66be9abccc92ae03d1ca519e5d706b48a2bad8945147bb388ef84c')
+sha256sums=('725dc38cee3fbff9129d1e412ca91242c45a034681c4f5285e2f9cde1c6a9055')
 
 prepare() {
     cd "${pkgname}_cli-$pkgver"
