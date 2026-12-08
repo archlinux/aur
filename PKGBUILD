@@ -1,7 +1,7 @@
 # Maintainer: i am piou <i.am.piou@gmail.com>
 
 pkgname=hatter-icon-theme
-pkgver=4.2
+pkgver=4.3
 pkgrel=1
 pkgdesc="Rounded-square icon theme for GNOME with colour and Yaru variants"
 arch=('any')
@@ -12,7 +12,7 @@ makedepends=('rsync')
 optdepends=('adwaita-icon-theme: fallback for icons not covered by Hatter')
 options=('!strip')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Mibea/Hatter/archive/refs/tags/V$pkgver.tar.gz")
-sha256sums=('e82a1a5a8049c0778b454fbb2a746cb344d65ad2f59ad3b715106ea1b7fea095')
+sha256sums=('e990efd55eef7d53723bb6c2661744bccd24d5df46ce75c2d7e74e71c139870f')
 
 build() {
   cd "Hatter-$pkgver"
