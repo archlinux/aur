@@ -2,7 +2,7 @@
 # Installs the prebuilt mailroom binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-mailroom-bin
 _app=mailroom
-pkgver=0.2.2
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Catches the mail your local apps send over SMTP, like Mailpit, so you can read it instead of sending it, with Rosé Pine themes (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('soroi-mailroom')
 conflicts=('soroi-mailroom')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('ce1e1154974af2ba159944f0ec5bc15632267886471400a27be0e9d5f10e503f')
+sha256sums_x86_64=('99384c818020e4112a2c5bc78da3a48d6cd08394b686516f12f7a39ecd374205')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
