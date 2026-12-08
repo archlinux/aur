@@ -1,7 +1,7 @@
 pkgbase = lib32-libsoup3
 	pkgdesc = HTTP client/server library for GNOME (32-bit)
-	pkgver = 3.6.6
-	pkgrel = 2
+	pkgver = 3.8.1
+	pkgrel = 1
 	url = https://libsoup.gnome.org/
 	arch = x86_64
 	license = LGPL-2.0-or-later
@@ -22,8 +22,8 @@ pkgbase = lib32-libsoup3
 	depends = lib32-sqlite
 	depends = lib32-zlib
 	depends = libsoup3
-	source = git+https://gitlab.gnome.org/GNOME/libsoup.git#tag=3.6.6
-	b2sums = 2578d5f18b5bb633dfa593fc098053f720623cbc98e572539d19109442076f4bd3cb9d81ba952d371fc48511eff3cacd7efc0189910a872914e28c298646e5a6
+	source = git+https://gitlab.gnome.org/GNOME/libsoup.git#tag=3.8.1
+	b2sums = f08a41fbf00fd087a653111e66c8bed8a64612994f568dc72453b7e03c6f02769071602b3ed26181a277c076964a648ac1738cf0b20556a57e86e4ec1a36d11d
 
 pkgname = lib32-libsoup3
 	depends = lib32-brotli
