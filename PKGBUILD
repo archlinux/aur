@@ -3,7 +3,7 @@
 pkgname=ada-web-server
 epoch=1
 pkgver=25.2.0
-pkgrel=4
+pkgrel=5
 pkgdesc='A complete embeddable web application framework for Ada.'
 
 arch=(x86_64 aarch64)
@@ -29,11 +29,13 @@ _templates_parser_ver=25.0.0
 
 source=(aws.tar.gz::https://github.com/AdaCore/aws/archive/refs/tags/v$pkgver.tar.gz
         templates-parser.tar.gz::https://github.com/AdaCore/templates-parser/archive/refs/tags/v$_templates_parser_ver.tar.gz
-        set_debug_to_false_in_makefile_conf.patch)
+        set_debug_to_false_in_makefile_conf.patch
+        openssl-4.patch)
 
 sha256sums=(0d78b31f396952ee134babb83c4be6ae0b1ae795c430f0655bd0cda466cfd7f3
             03cd620c658aee3c2d69be0a8369e45666dc51d25d3cb580b77c4ad471446041
-            1dbf3251e9c3e40c9e958bf44669fb46248e5f18fe774eda1beec243fe01e17d)
+            1dbf3251e9c3e40c9e958bf44669fb46248e5f18fe774eda1beec243fe01e17d
+            6a78b890ad32b7153ff50634315480d52385136beedd1ed0c4e428bac547f95c)
 
 
 prepare()
@@ -44,6 +46,12 @@ prepare()
    ln -s $srcdir/templates-parser-$_templates_parser_ver templates_parser
 
    patch -Np0 -i $srcdir/set_debug_to_false_in_makefile_conf.patch
+
+   # Port the OpenSSL binding to OpenSSL 4, which removed the version-specific TLSv1*_method functions and
+   # ERR_remove_state. The TLSv1, TLSv1_1 and TLSv1_2 modes use the general TLS method, limited to their version.
+   # It still works with OpenSSL 3.
+   #
+   patch -Np1 -i $srcdir/openssl-4.patch
 }
 
 

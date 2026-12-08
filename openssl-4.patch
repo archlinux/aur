@@ -1,0 +1,107 @@
+diff -ru a/config/ssl/aws-net-ssl__openssl.adb b/config/ssl/aws-net-ssl__openssl.adb
+--- a/config/ssl/aws-net-ssl__openssl.adb	2026-12-08 19:37:20.722035752 +1100
++++ b/config/ssl/aws-net-ssl__openssl.adb	2026-12-08 19:37:35.215662259 +1100
+@@ -2124,7 +2124,7 @@
+ 
+                TA := Task_Identifiers.Reference (T);
+ 
+-               TSSL.ERR_remove_state (C.int (TA.TID));
++               null;  --  ERR_remove_state, which OpenSSL 4 removed.
+ 
+                if TA.Keep_Termination_Handler /= null then
+                   TA.Keep_Termination_Handler (Cause, T, X);
+@@ -2368,6 +2368,36 @@
+ 
+          Error_If (Context = TSSL.Null_CTX);
+ 
++         --  The version-specific methods are gone from OpenSSL 4, so the
++         --  TLSv1* modes use the general method, limited to their version.
++
++         declare
++            Proto_Version : constant array (Method) of C.long :=
++                        (TLS     | TLS_Server     | TLS_Client     => 0,
++                         TLSv1   | TLSv1_Server   | TLSv1_Client   =>
++                           TSSL.TLS1_VERSION,
++                         TLSv1_1 | TLSv1_1_Server | TLSv1_1_Client =>
++                           TSSL.TLS1_1_VERSION,
++                         TLSv1_2 | TLSv1_2_Server | TLSv1_2_Client =>
++                           TSSL.TLS1_2_VERSION);
++         begin
++            if Proto_Version (Security_Mode) /= 0 then
++               Error_If
++                 (TSSL.SSL_CTX_ctrl
++                    (Ctx  => Context,
++                     Cmd  => TSSL.SSL_CTRL_SET_MIN_PROTO_VERSION,
++                     Larg => Proto_Version (Security_Mode),
++                     Parg => TSSL.Null_Pointer) = 0);
++
++               Error_If
++                 (TSSL.SSL_CTX_ctrl
++                    (Ctx  => Context,
++                     Cmd  => TSSL.SSL_CTRL_SET_MAX_PROTO_VERSION,
++                     Larg => Proto_Version (Security_Mode),
++                     Parg => TSSL.Null_Pointer) = 0);
++            end if;
++         end;
++
+          if not Ticket_Support then
+             Error_If
+               (TSSL.SSL_CTX_set_options (Context, TSSL.SSL_OP_NO_TICKET) = 0);
+diff -ru a/config/ssl/ssl-thin__openssl.ads b/config/ssl/ssl-thin__openssl.ads
+--- a/config/ssl/ssl-thin__openssl.ads	2026-12-08 19:37:20.715368950 +1100
++++ b/config/ssl/ssl-thin__openssl.ads	2026-12-08 19:37:20.742036156 +1100
+@@ -256,6 +256,13 @@
+    SSL_CTRL_GET_EXTRA_CHAIN_CERTS    : constant := 82;
+    SSL_CTRL_CLEAR_EXTRA_CHAIN_CERTS  : constant := 83;
+ 
++   SSL_CTRL_SET_MIN_PROTO_VERSION    : constant := 123;
++   SSL_CTRL_SET_MAX_PROTO_VERSION    : constant := 124;
++
++   TLS1_VERSION                      : constant := 16#0301#;
++   TLS1_1_VERSION                    : constant := 16#0302#;
++   TLS1_2_VERSION                    : constant := 16#0303#;
++
+    SSL_SENT_SHUTDOWN                 : constant := 1;
+    SSL_RECEIVED_SHUTDOWN             : constant := 2;
+ 
+@@ -799,31 +806,31 @@
+      with Import, Convention => C, External_Name => "__aws_TLS_client_method";
+ 
+    function TLSv1_method         return SSL_Method
+-     with Import, Convention => C, External_Name => "TLSv1_method";
++     with Import, Convention => C, External_Name => "__aws_TLS_method";
+ 
+    function TLSv1_server_method  return SSL_Method
+-     with Import, Convention => C, External_Name => "TLSv1_server_method";
++     with Import, Convention => C, External_Name => "__aws_TLS_server_method";
+ 
+    function TLSv1_client_method  return SSL_Method
+-     with Import, Convention => C, External_Name => "TLSv1_client_method";
++     with Import, Convention => C, External_Name => "__aws_TLS_client_method";
+ 
+    function TLSv1_1_method         return SSL_Method
+-     with Import, Convention => C, External_Name => "TLSv1_1_method";
++     with Import, Convention => C, External_Name => "__aws_TLS_method";
+ 
+    function TLSv1_1_server_method  return SSL_Method
+-     with Import, Convention => C, External_Name => "TLSv1_1_server_method";
++     with Import, Convention => C, External_Name => "__aws_TLS_server_method";
+ 
+    function TLSv1_1_client_method  return SSL_Method
+-     with Import, Convention => C, External_Name => "TLSv1_1_client_method";
++     with Import, Convention => C, External_Name => "__aws_TLS_client_method";
+ 
+    function TLSv1_2_method         return SSL_Method
+-     with Import, Convention => C, External_Name => "TLSv1_2_method";
++     with Import, Convention => C, External_Name => "__aws_TLS_method";
+ 
+    function TLSv1_2_server_method  return SSL_Method
+-     with Import, Convention => C, External_Name => "TLSv1_2_server_method";
++     with Import, Convention => C, External_Name => "__aws_TLS_server_method";
+ 
+    function TLSv1_2_client_method  return SSL_Method
+-     with Import, Convention => C, External_Name => "TLSv1_2_client_method";
++     with Import, Convention => C, External_Name => "__aws_TLS_client_method";
+ 
+    function SSL_CTX_new (Meth : SSL_Method) return SSL_CTX
+      with Import, Convention => C, External_Name => "SSL_CTX_new";
