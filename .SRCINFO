@@ -1,7 +1,7 @@
 pkgbase = perl-text-mediawikiformat
 	pkgdesc = Translate Wiki markup into other text formats
 	pkgver = 1.04
-	pkgrel = 3
+	pkgrel = 4
 	url = https://metacpan.org/release/Text-MediawikiFormat
 	arch = any
 	license = GPL
@@ -9,6 +9,7 @@ pkgbase = perl-text-mediawikiformat
 	checkdepends = perl-test-nowarnings
 	checkdepends = perl-test-warn
 	depends = perl
+	depends = perl-cgi
 	options = !emptydirs
 	source = https://cpan.metacpan.org/authors/id/S/SZ/SZABGAB/Text-MediawikiFormat-1.04.tar.gz
 	sha1sums = 81dc3a467790234c62eac138d0f1a9c52c36ba36
