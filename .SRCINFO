@@ -1,6 +1,6 @@
 pkgbase = weft
 	pkgdesc = A fast, friendly waveform viewer for VCD, FST and GHW files
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://weft.fnord.tech/
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = weft
 	optdepends = vulkan-driver: GPU rendering through Vulkan, else Weft falls back to OpenGL
 	conflicts = weft-bin
 	options = !lto
-	source = weft-0.3.0.tar.gz::https://github.com/lukad/weft/archive/refs/tags/v0.3.0.tar.gz
-	sha256sums = 380554cc989e5b5a28ab79c0366542c5af66f7cb0625c5f8b47e2e35290c5c92
+	source = weft-0.3.1.tar.gz::https://github.com/lukad/weft/archive/refs/tags/v0.3.1.tar.gz
+	sha256sums = e5b66b2f0b20ada55847868b9b80bb6df4bddbd52254e0e98f8090ce8febb754
 
 pkgname = weft

@@ -1,7 +1,7 @@
 # Maintainer: Luka Dornhecker <luka at fnord dot tech>
 
 pkgname=weft
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc='A fast, friendly waveform viewer for VCD, FST and GHW files'
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ makedepends=('cargo')
 options=('!lto')
 conflicts=('weft-bin')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/lukad/weft/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('380554cc989e5b5a28ab79c0366542c5af66f7cb0625c5f8b47e2e35290c5c92')
+sha256sums=('e5b66b2f0b20ada55847868b9b80bb6df4bddbd52254e0e98f8090ce8febb754')
 
 _cargo_env() {
   export RUSTUP_TOOLCHAIN=stable
