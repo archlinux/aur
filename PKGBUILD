@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=issuerd-bin
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="Fast Keycloak-compatible IAM server"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/issuerd_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/issuerd_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('00f33bc34764b4200cf09e984a517ee53624c1ee7a4440adc71d33ff2c19f8b1')
-sha256sums_aarch64=('875afbfd6a6159bcfc3ff3800fb894135813717dacfef0486b4b9e9fd9b5934e')
+sha256sums_x86_64=('ef94e95382e0c73c262a4e681b0fb2f09a87a8d3f09163c95fab793a93579bcc')
+sha256sums_aarch64=('bcc1ec7d2e36517c69a4bc9ddeeeb1d9f987077f94f9f9a566fe845a3ffd8f32')
 
 package() {
   local _dir

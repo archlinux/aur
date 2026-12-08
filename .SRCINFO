@@ -1,6 +1,6 @@
 pkgbase = issuerd-bin
 	pkgdesc = Fast Keycloak-compatible IAM server
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://github.com/issuerd/issuerd
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = issuerd-bin
 	provides = issuerd
 	conflicts = issuerd
 	options = !debug
-	source_x86_64 = issuerd-bin-0.3.0-x86_64.tar.gz::https://github.com/issuerd/issuerd/releases/download/v0.3.0/issuerd_0.3.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 00f33bc34764b4200cf09e984a517ee53624c1ee7a4440adc71d33ff2c19f8b1
-	source_aarch64 = issuerd-bin-0.3.0-aarch64.tar.gz::https://github.com/issuerd/issuerd/releases/download/v0.3.0/issuerd_0.3.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 875afbfd6a6159bcfc3ff3800fb894135813717dacfef0486b4b9e9fd9b5934e
+	source_x86_64 = issuerd-bin-0.3.1-x86_64.tar.gz::https://github.com/issuerd/issuerd/releases/download/v0.3.1/issuerd_0.3.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = ef94e95382e0c73c262a4e681b0fb2f09a87a8d3f09163c95fab793a93579bcc
+	source_aarch64 = issuerd-bin-0.3.1-aarch64.tar.gz::https://github.com/issuerd/issuerd/releases/download/v0.3.1/issuerd_0.3.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = bcc1ec7d2e36517c69a4bc9ddeeeb1d9f987077f94f9f9a566fe845a3ffd8f32
 
 pkgname = issuerd-bin
