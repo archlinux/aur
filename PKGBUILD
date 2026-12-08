@@ -2,16 +2,17 @@
 # Builds lineup from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-lineup
 _app=lineup
-pkgver=0.2.2
+pkgver=0.3.0
 pkgrel=1
-pkgdesc="A clean display manager for Hyprland: arrange screens, set modes and see what is plugged in"
+pkgdesc="A clean display manager for Linux and macOS: arrange screens, set modes and see what is plugged in"
 arch=('x86_64' 'aarch64')
 url="https://github.com/soroistack/soroi-desktop"
 license=('MIT')
-depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'hyprland')
+depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcursor' 'libxi' 'libxrandr')
+optdepends=('ddcutil: brightness of external screens' 'kscreen: KDE Plasma' 'wlr-randr: labwc, Wayfire, river and other wlroots desktops' 'xorg-xrandr: X11 desktops')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('a8616677059374a7c3716a5c1a3f4fbe825e4247ef4a500f22ba0db4a7870f2b')
+sha256sums=('a9f5ed17ebc4b68bd7adea220ae06f964e6c2654e599e6a90408ec72720231d0')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
