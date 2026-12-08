@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=materialious
 _app_id=us.materialio.Materialious
-pkgver=1.19.8
+pkgver=1.19.10
 pkgrel=1
 _nodeversion=26
 _electronversion=45
@@ -18,7 +18,7 @@ makedepends=(
 checkdepends=('appstream')
 source=("Materialious-$pkgver.tar.gz::https://github.com/Materialious/Materialious/archive/refs/tags/$pkgver.tar.gz"
         "$pkgname.sh")
-sha256sums=('1f0a4ef8700d7e3f403be85ceff480cfadc8e12e9d6688e9ee94c4a61ff7f4d8'
+sha256sums=('1fc0e8f66e01d3f0e75890f3214382f2072c5b19e4c780d6075c495f63d706a6'
             'ae23af6865ab1638d46df5158fa09d41357f57068f1676af86e1a0e6e00459ed')
 
 _ensure_local_nvm() {
@@ -75,7 +75,6 @@ check() {
 package() {
   cd "Materialious-$pkgver/$pkgname/electron"
   install -Dm644 dist/linux-unpacked/resources/app.asar -t "$pkgdir/usr/lib/$pkgname/"
-  cp -a dist/linux-unpacked/resources/app.asar.unpacked -t "$pkgdir/usr/lib/$pkgname/"
   install -Dm644 assets/appIcon.png \
     "$pkgdir/usr/share/icons/hicolor/512x512/apps/${_app_id}.png"
   install -Dm644 "$pkgname.desktop" "$pkgdir/usr/share/applications/${_app_id}.desktop"
