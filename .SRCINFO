@@ -1,6 +1,6 @@
 pkgbase = hyprlayer-server-bin
 	pkgdesc = Hyprlayer runtime as a headless server, reached over a local socket or SSH
-	pkgver = 0.9.2
+	pkgver = 0.9.6
 	pkgrel = 1
 	url = https://brightblock.ai/hyprlayer
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = hyprlayer-server-bin
 	conflicts = hyprlayer-server
 	options = !strip
 	options = !debug
-	source = hyprlayer-server-x86_64-unknown-linux-gnu-0.9.2::https://github.com/BrightBlock/hyprlayer-app/releases/download/server-v0.9.2/hyprlayer-server-x86_64-unknown-linux-gnu
+	source = hyprlayer-server-x86_64-unknown-linux-gnu-0.9.6::https://github.com/BrightBlock/hyprlayer-app/releases/download/server-v0.9.6/hyprlayer-server-x86_64-unknown-linux-gnu
 	source = hyprlayer-server.service
-	sha256sums = ced4839b1365857cc21e0caccf5bef2f4d116d24b1fce94e0b8abcf5b23d6ebb
+	sha256sums = db5f12f06aec0d83762e074616bf5059ead046ee2e79289870aff70a6d02b880
 	sha256sums = e578119d5152948b1ba56576c36825d63bce9ad1266e1c8ac661365cd597adae
 
 pkgname = hyprlayer-server-bin
