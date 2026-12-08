@@ -5,8 +5,8 @@
 
 pkgname=tango-database
 _pkgname=TangoDatabase
-pkgver=5.31
-pkgrel=2
+pkgver=5.32
+pkgrel=1
 _pkgver=Database-Release-${pkgver}
 groups=("tango-controls")
 pkgdesc="TANGO distributed control system - database server"
@@ -25,7 +25,7 @@ source=(
   "tango-database.service" "collate.patch" "fortify.patch" "tango-db.conf" "create_db_user.sql" "check_and_create_db.sh"
 )
 sha256sums=(
-  "442cd3f78f2b00ae841ddf8c4b77a2845d2d61e540548416f02261c97b443b0e"
+  "9c112bc615e045c7a24e6502c8fca22b24c28325c04bf619c32f5c65d255d906"
   "a0e7dc022acc43d4eb96828ba0362bc1397607d5850e1b69ce5aa5ae90a74386"
   "a48e929dfffc7831cf2cb783aa51d38ddbfb3ee04bfa57d07947de8134f61ac3"
   "efbd160e7ad24e893887b95413499cc1c2b28506c58f05df6070aa1d8cfe7a17"
