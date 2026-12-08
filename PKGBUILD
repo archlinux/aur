@@ -2,11 +2,11 @@
 
 pkgname=gnatstudio-bin
 pkgver=2026.2
-pkgrel=5
+pkgrel=6
 epoch=1
 pkgdesc='GNAT Programming Studio for Ada binary'
 
-arch=(x86_64)
+arch=(x86_64 aarch64)
 url='https://github.com/AdaCore/gnatstudio'
 license=(GPL-3.0-or-later)
 
@@ -26,15 +26,20 @@ makedepends=(adwaita-icon-theme-legacy)   # package() copies some of its icons i
 conflicts=(gnatstudio
            gnatstudio-appimage)
 
-options=(!strip)
+options=(!strip !debug)
 
-_srcdir="gnatstudio-2026.2-20260409-x86_64-linux-bin"
+_release="gnatstudio-2026.2-20260409"
+_srcdir="$_release-$CARCH-linux-bin"
 
-source=(https://github.com/AdaCore/gnatstudio/releases/download/gnatstudio-2026.2-20260409/$_srcdir.tar.gz
-        COPYING3)
+source=(COPYING3
+        gnatstudio.desktop)
+source_x86_64=(https://github.com/AdaCore/gnatstudio/releases/download/$_release/$_release-x86_64-linux-bin.tar.gz)
+source_aarch64=(https://github.com/AdaCore/gnatstudio/releases/download/$_release/$_release-aarch64-linux-bin.tar.gz)
 
-sha256sums=(4017aa6698253732dbb611d1f784846a3fd508ae74bd0979b5e50f0207402fb7
-            8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903)
+sha256sums=(8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
+            b8897f74e1c518072b66e35b021a03778e29b0a4c1d7e2807a30d9083e0e4a8f)
+sha256sums_x86_64=(4017aa6698253732dbb611d1f784846a3fd508ae74bd0979b5e50f0207402fb7)
+sha256sums_aarch64=(5877bbe6eed939eed7a9bdebabbbcbb50dc8c279922f9558902fe2812446e00b)
 
 
 package() {
@@ -72,6 +77,29 @@ package() {
     "$pkgdir/opt/gnatstudio/bin/gdk-pixbuf-query-loaders" \
         | sed "s|$pkgdir||g" > "$pkgdir$_pixbuf/loaders.cache"
     
+
+    # Install launchers in '/usr/bin'. The bundle's 'gnatstudio' script finds the bundle from its own path, so it
+    # can't be symlinked.
+    #
+    local _prog
+
+    for _prog in gnatstudio gnatstudio_cli; do
+        install -Dm755 /dev/stdin "$pkgdir/usr/bin/$_prog" <<EOF
+#!/bin/sh
+exec /opt/gnatstudio/bin/$_prog "\$@"
+EOF
+    done
+
+
+    # Install the desktop entry and its icon. The bundle's logo is 58x64, despite its '32x32' directory, so it goes
+    # in pixmaps rather than a fixed-size icon theme directory.
+    #
+    install -Dm644 "$srcdir/gnatstudio.desktop" \
+        "$pkgdir/usr/share/applications/gnatstudio.desktop"
+
+    install -Dm644 "$pkgdir/opt/gnatstudio/share/gnatstudio/icons/hicolor/32x32/apps/gnatstudio_logo.png" \
+        "$pkgdir/usr/share/pixmaps/gnatstudio.png"
+
 
     # Install the license.
     #

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=GNAT Studio
+GenericName=Integrated Development Environment
+Comment=IDE for Ada, SPARK, C and C++
+Exec=gnatstudio
+Icon=gnatstudio
+Terminal=false
+Categories=Development;IDE;
