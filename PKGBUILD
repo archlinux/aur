@@ -15,7 +15,7 @@ _fetch_data=$(curl -sA 'Mozilla' "${url}") && {
 
 DLAGENTS=("https::/usr/bin/curl -A 'Mozilla' -fLC - --retry 3 --retry-delay 3 -o %o %u")
 pkgname=aocc
-pkgrel=1
+pkgrel=2
 pkgdesc="AMD Optimizing C/C++ Compiler"
 arch=('x86_64')
 license=('custom')
@@ -55,6 +55,6 @@ package() {
 
     # env-modules (optional)
     cp ${srcdir}/modulefile ${prefix}
-    mkdir -p ${pkgdir}/etc/modules/modulefiles
-    ln -s ${_aocc_prefix}/modulefile ${pkgdir}/etc/modules/modulefiles/${pkgname}
+    mkdir -p ${pkgdir}/usr/share/modules/modulefiles
+    ln -s ${_aocc_prefix}/modulefile ${pkgdir}/usr/share/modules/modulefiles/${pkgname}
 }
