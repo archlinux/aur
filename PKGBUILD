@@ -1,7 +1,7 @@
 # Maintainer: AChep <artemchep at gmail dot com>
 
 pkgname=keyguard-bin
-pkgver=3.12.0
+pkgver=3.13.0
 pkgrel=1
 pkgdesc='Multi-client for the Bitwarden® platform and KeePass (KDBX), designed to provide the best user experience possible.'
 arch=('x86_64' 'aarch64')
@@ -11,11 +11,11 @@ depends=('hicolor-icon-theme')
 provides=('keyguard')
 conflicts=('keyguard')
 options=('!strip')
-_releaseTag='r20261204'
+_releaseTag='r20261208'
 source_x86_64=("https://github.com/AChep/keyguard-app/releases/download/${_releaseTag}/Keyguard-${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("https://github.com/AChep/keyguard-app/releases/download/${_releaseTag}/Keyguard-${pkgver}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('fa1940c0dc8273b8289dceb0ca9f5a7ef630590d674bef2a50c4cc7ee67d3a00')
-sha256sums_aarch64=('6108023f72c847918af6a192e36106e69f31a16ad1310be1f8ad3b2c249f04e4')
+sha256sums_x86_64=('d371902f1cffaafc5166e8b7ea107fc45b9d0056d05fecca93cbc00ecee5f9a5')
+sha256sums_aarch64=('ec9acc33227d4ea81b170253bd7bd9893a48f4850e002a06c259753b478231f5')
 
 package() {
     cd Keyguard
