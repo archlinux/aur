@@ -5,11 +5,14 @@ pkgbase = ltchiptool
 	url = https://github.com/libretiny-eu/ltchiptool
 	arch = any
 	license = MIT
+	makedepends = git
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-poetry-core
 	makedepends = python-wheel
 	depends = bk7231tools
+	depends = ltchiptool-data
+	depends = python
 	depends = python-bitstruct
 	depends = python-click
 	depends = python-colorama
@@ -25,8 +28,8 @@ pkgbase = ltchiptool
 	depends = python-wxpython
 	depends = python-xmodem
 	depends = python-zeroconf
-	depends = python
-	source = ltchiptool-4.15.0.tar.gz::https://github.com/libretiny-eu/ltchiptool/archive/refs/tags/v4.15.0.tar.gz
-	b2sums = 2fcc33d8b6c1ba5fb7bfae67eb9e9a58000157697943f8eb18f58425eee5ab273d46799e1106c78530895430d9d946a31b42cdc1fddf8b5a1ae8b718474c015e
+	source = ltchiptool-4.15.0::git+https://github.com/libretiny-eu/ltchiptool.git#commit=410874f66b60da1dd667dbba69f499acbf16eb03?signed
+	validpgpkeys = A874B6246D23954F506CC60C43037AC62A600562
+	b2sums = SKIP
 
 pkgname = ltchiptool
