@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=alita_robot-bin
-pkgver=2.32.0
+pkgver=2.33.0
 pkgrel=1
 pkgdesc="Telegram group management bot"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/alita_robot_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/alita_robot_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('5ea361b6bb8326e57a774b4e2679792acd2d56e0640ef23e28d4bb50c93130e8')
-sha256sums_aarch64=('fd250644cd5a637fd097d35ea7607563af4561dc09e17a872e4c52bd63bcf486')
+sha256sums_x86_64=('3969121ec21629de91c7064ee7366a84dc2ab50b0359f6141472518aea117011')
+sha256sums_aarch64=('59c15244361002c121ad5ae197b091f495060f96210ddb80021f6ea0fed4e0ca')
 
 package() {
   install -Dm755 "alita_robot" "${pkgdir}/usr/bin/alita_robot"
