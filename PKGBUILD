@@ -1,7 +1,7 @@
 # Maintainer: chuanshanjia <1845776552@qq.com>
 
 pkgname=belt-bin
-pkgver=1.30.0
+pkgver=1.30.5
 pkgrel=1
 pkgdesc="CLI for inference.sh - run AI apps, manage skills, connect MCP servers"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source_x86_64=("inferencesh-cli-v${pkgver}-linux-amd64.tar.gz::https://dist.infe
 source_aarch64=("inferencesh-cli-v${pkgver}-linux-arm64.tar.gz::https://dist.inference.sh/cli/v${pkgver}/inferencesh-cli-v${pkgver}-linux-arm64.tar.gz")
 
 sha256sums=('2b8447683453e9a1eab7364b149fcb2066f68ef0e1db1dd1fade2792f6d4cc96')
-sha256sums_x86_64=('fc3706d59e4370dd563ed27fa92858faf778235d0fc3d7145fd509af8117fbc2')
-sha256sums_aarch64=('eb3cf0b6b616149d1508df653d9bf94d281d68d3c180bb8c316a5055f8f84c87')
+sha256sums_x86_64=('8e66adea0852e67016743738596ca2309f274218375f364108ba68e7c6c3f270')
+sha256sums_aarch64=('aa0307606fbfe986d8d33b2342ec0148eda24d6f7aef410774c0768c1520069c')
 
 package() {
     local _dist_arch
