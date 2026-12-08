@@ -1,7 +1,7 @@
 # Maintainer: Gesh <gesh@gesh.uni.cx>
 
 pkgname=python-types-pygments
-pkgver=2.21.0.20260819
+pkgver=2.21.0.20261122
 _name=${pkgname#python-}
 _name="${_name//-/_}"
 _src_folder="${_name}-${pkgver}"
@@ -15,7 +15,7 @@ makedepends=(
 license=('Apache-2.0')
 arch=('any')
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/${_name}/${_name}-${pkgver}.tar.gz")
-sha256sums=('68e0cb27115b08b681c843e30a153b5d9850c048e1158623ada36ccd4cf7e89b')
+sha256sums=('05cf2c546f607c89a6ea93b939939a40fe8af277da9084b2d0774e4926002f84')
 
 build() {
     cd "${srcdir}/${_src_folder}"
