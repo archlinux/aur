@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=dnvm-bin
-pkgver=1.1.4
+pkgver=1.1.5
 pkgrel=1
 pkgdesc="Install and update .NET SDKs"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/dn-vm/d
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/dnvm-${pkgver}-linux-x64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/dnvm-${pkgver}-linux-arm64.tar.gz")
 sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('b9dfc596b490608e5a15f91998fa629b2a718682ef8635a5fe5eb1131764d48c')
-sha256sums_aarch64=('355ebbbf24452e0f16435bbed74985b205b4a9b0b53719aecfeedace013cf8c5')
+sha256sums_x86_64=('e974cf4ce428abaefc4052a8cdb8febc8a467dfb16a7c749fd705e681c0f6da4')
+sha256sums_aarch64=('871c3b6727aa292f4a00a2f64d79830228a0c0a8d0626aeac070f7e7f9bdd19f')
 
 package() {
   install -Dm755 "dnvm" "${pkgdir}/usr/bin/dnvm"
