@@ -1,6 +1,6 @@
 pkgbase = zcode-bin
 	pkgdesc = ZCode - AI-powered code editor by ZAI
-	pkgver = 4.1.2
+	pkgver = 4.2.0
 	pkgrel = 1
 	url = https://zcode.z.ai/
 	arch = x86_64
@@ -18,10 +18,10 @@ pkgbase = zcode-bin
 	depends = ripgrep
 	depends = xdg-utils
 	options = !strip
-	source = zcode-4.1.2-x86_64.deb::https://cdn-zcode.z.ai/zcode/electron/releases/4.1.2/linux-x64/ZCode-4.1.2-linux-x64.deb
+	source = zcode-4.2.0-x86_64.deb::https://cdn-zcode.z.ai/zcode/electron/releases/4.2.0/linux-x64/ZCode-4.2.0-linux-x64.deb
 	source = LICENSE
 	source = zcode.sh
-	sha256sums = 6499bd8d26ea87ca9372b3e68fd512f0fd51fd210e3eef979a60e5c9c55c9f34
+	sha256sums = 789c58b5ab465ee3a088a27c49a0f0e9b1ee5bdf788610a2fb64547066d758da
 	sha256sums = SKIP
 	sha256sums = SKIP
 
