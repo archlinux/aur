@@ -1,5 +1,5 @@
 #!/bin/sh
-exec archlinux-java-run --min 25 --exec -- java \
+exec archlinux-java-run --min 27 --exec -- java \
   -XX:+UseZGC -XX:+UseStringDeduplication -Xms64m -Xmx1024m \
   --add-modules jdk.incubator.vector \
   --enable-native-access=ALL-UNNAMED \

@@ -2,14 +2,14 @@
 
 _pkgname=firefly-luciferin
 pkgname=${_pkgname}-git
-pkgver=2.28.4r32.g35b32cef
-pkgrel=2
+pkgver=3.0.5r4.g08b914f9
+pkgrel=1
 pkgdesc="Screen capture software for ambient and bias lighting"
 arch=('any')
 url="https://github.com/sblantipodi/firefly_luciferin"
 license=('GPL-3.0-or-later')
-depends=('archlinux-java-run' 'java-runtime>=25' 'hicolor-icon-theme')
-makedepends=('git' 'maven' 'java-environment>=25')
+depends=('archlinux-java-run' 'java-runtime>=27' 'hicolor-icon-theme')
+makedepends=('git' 'maven' 'java-environment>=27')
 optdepends=(
   'xdg-desktop-portal-wlr: For PipeWire XDG screen capture support (Wayland)'
   'gst-plugin-pipewire: For PipeWire XDG screen capture support (Wayland)'
@@ -21,7 +21,7 @@ provides=('firefly-luciferin')
 conflicts=('firefly-luciferin')
 source=("git+$url.git" "firefly-luciferin")
 sha256sums=('SKIP'
-            '46e4a7d9828fafb2374c52fc0a44928762e003747c62d448cd850d91d5add8e4')
+            'b395a072758fd6299124e8741e8b18af6ab069c4032eea25fd3fae193e87c0fd')
 
 pkgver() {
   cd "$srcdir/firefly_luciferin"
@@ -30,7 +30,7 @@ pkgver() {
 
 build() {
   cd "$srcdir/firefly_luciferin"
-  archlinux-java-run --min 25 --feature jdk --exec -- mvn package
+  archlinux-java-run --min 27 --feature jdk --exec -- mvn package
 }
 
 package() {

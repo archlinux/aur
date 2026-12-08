@@ -1,15 +1,15 @@
 pkgbase = firefly-luciferin-git
 	pkgdesc = Screen capture software for ambient and bias lighting
-	pkgver = 2.28.4r32.g35b32cef
-	pkgrel = 2
+	pkgver = 3.0.5r4.g08b914f9
+	pkgrel = 1
 	url = https://github.com/sblantipodi/firefly_luciferin
 	arch = any
 	license = GPL-3.0-or-later
 	makedepends = git
 	makedepends = maven
-	makedepends = java-environment>=25
+	makedepends = java-environment>=27
 	depends = archlinux-java-run
-	depends = java-runtime>=25
+	depends = java-runtime>=27
 	depends = hicolor-icon-theme
 	optdepends = xdg-desktop-portal-wlr: For PipeWire XDG screen capture support (Wayland)
 	optdepends = gst-plugin-pipewire: For PipeWire XDG screen capture support (Wayland)
@@ -21,6 +21,6 @@ pkgbase = firefly-luciferin-git
 	source = git+https://github.com/sblantipodi/firefly_luciferin.git
 	source = firefly-luciferin
 	sha256sums = SKIP
-	sha256sums = 46e4a7d9828fafb2374c52fc0a44928762e003747c62d448cd850d91d5add8e4
+	sha256sums = b395a072758fd6299124e8741e8b18af6ab069c4032eea25fd3fae193e87c0fd
 
 pkgname = firefly-luciferin-git
