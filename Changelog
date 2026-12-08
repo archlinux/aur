@@ -1,14 +1,29 @@
 -------------------------------------------------------
  Changelog    : wg-client
- Tags         : 9.1.1 ➙ 9.3.0
-              : 2026-11-21 ➙ 2026-11-29
+ Tags         : 9.1.2 ➙ 9.4.0
+              : 2026-11-22 ➙ 2026-12-08
               : 6 tags. See Docs for full changelog
 -------------------------------------------------------
 
- 2026-11-29   : 9.3.0
+ 2026-12-08   : 9.4.0
+              - **9.4.0**
+                * Add support for sudo-rs
+            
+                  * Alternative to sudo to starti/stop wireguard via wg-quick.
+                  * wg-quick-wrapper executable validates args and runs wg-quick
+                  * Updated provided sudoers file to use wg-quick-wrapper
+                  * By default sudo is used, if not found then sudo-rs is used
+                  * Some distros install sudo-rs as sudo which is now supported.
+                  * New config variable *sudo_cmd* that can be set to sudo, sudo-rs or auto (the default)
+                    This gives user control over which to use on Arch, Fedora et al that allow both
+                    both to be installed.
+                    wg-client execitable has new --sudo-cmd option, which takes the same
+                    set of values (sudo, sudo-rs or auto).
+
+ 2026-11-29   : 9.3.0, origin/master
               - 9.3.0 Minor format changes in resolv-manager logs.
 
- 2026-11-28   : 9.2.0, origin/master
+ 2026-11-28   : 9.2.0
               - **9.2.0**
                 * Buglet: Avoid an extremely unlikely edge case in resolv-manager.
             
@@ -20,7 +35,3 @@
 
  2026-11-22   : 9.1.2
               - 9.1.2 : Manual and man page updates (no code change)
-
- 2026-11-21   : 9.1.1
-              - **9.1.1**
-                * Doc change: add thank you to `Claude (Anthropic) <https://claude.ai>`_

@@ -10,27 +10,32 @@ pkgname='wg-client'
 pkgdesc='Linux Wireguard client (command line and gui)'
 _gitname='wg-client'
 
-pkgver="9.3.0"
+pkgver="9.4.0"
 pkgrel=1
 url="https://github.com/gene-git/wg-client"
 
 arch=(x86_64)
 license=(GPL-2.0-or-later)
 
-
 depends=(
+    bash
+    glibc
     hicolor-icon-theme
+    libcap
     'python>=3.14'
+    pyside6
+    python-pyconcurrent
     py-cidr
     python-psutil
     python-dateutil
-    python-pyconcurrent
-    pyside6
-    libcap
-    glibc
-    bash
+    sudo
     wireguard-tools
 )
+
+optdepends=(
+    'sudo-rs: Alternative to sudo'
+)
+
 makedepends=(
     gcc
     git
@@ -57,10 +62,8 @@ source=(
     "git+https://github.com/gene-git/${_gitname}#tag=${pkgver}"
     wg-client.tmpfiles
 )
-sha256sums=(
-    'SKIP'
-    'a2d0d2d1f3e59157dbab2aacc213b2cfaf158a1578adc88a811b35afe2407f2f'
-)
+sha256sums=('27870b522252430281240d4d38cc3e81f1eda24aca699b34fe3a47ff6e422780'
+            'a2d0d2d1f3e59157dbab2aacc213b2cfaf158a1578adc88a811b35afe2407f2f')
 
 changelog="Changelog"
 
