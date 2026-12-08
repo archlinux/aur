@@ -2,8 +2,8 @@
 
 pkgname=opence-bin
 _pkgname=opence
-pkgver=435
-_commit=c6855d9cd7b70a6b339a19c911f7bce649a323d8
+pkgver=500
+_commit=af84a95f8dd9b31f0f4503b3cd1dcfd113ae6e14
 pkgrel=1
 pkgdesc='Halo: Combat Evolved ported from the Xbox decompilation (needs your own Xbox disc image)'
 arch=('x86_64')
@@ -38,8 +38,8 @@ source=("halo-linux-release-$pkgver.zip::$url/releases/download/build-$pkgver/ha
         "opence-icon-512-$pkgver.png::$_raw/port/assets/icon/opence-icon.png"
         'opence.sh'
         'opence.desktop')
-sha256sums=('8e1a3c2b7fa635e04c800744fd33b4c161407ab4d601cbeb88713a820725477d'
-            '8cb91c093290e9997cdfe00ea3904dfb7e7dbbbeb8a1205ded818d2af30f7131'
+sha256sums=('eacb1e6cad4bad7d08ec1d08b170ecd87f43b5434ff17f34f87436385939b736'
+            'c95bbcc3a9c7087bf9f65b4c3d989736d1b012f2323fb667f852a0443c99f18d'
             '800572a2fdb7ad2521522b2a0a11d31f13f8dd9183a4314ff0849209f8732509'
             '4bfa804c3d8ee9d382cf05d5446d2fc6b01b40d2a047b1b76d897c96f9a8c74d'
             '1f0340a31cecf5f42e86979a333b6cf2faba3805a58553861fe9aaf76de9461a'
