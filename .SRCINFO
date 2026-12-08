@@ -1,6 +1,6 @@
 pkgbase = pg-schema-diff
 	pkgdesc = Diff PostgreSQL schemas and generate SQL migrations
-	pkgver = 1.0.9
+	pkgver = 1.0.10
 	pkgrel = 1
 	url = https://github.com/stripe/pg-schema-diff
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = pg-schema-diff
 	makedepends = git
 	makedepends = go
 	depends = glibc
-	source = pg-schema-diff::git+https://github.com/stripe/pg-schema-diff.git#tag=v1.0.9
-	sha256sums = f872febc4bbdc79be47904ea5e003b282345eeb3a75ef4245d61920f90092c4c
+	source = pg-schema-diff::git+https://github.com/stripe/pg-schema-diff.git#tag=v1.0.10
+	sha256sums = e14b103f39e23fe82fd505fa651e438f6cfb6c0e950d2347a420f75972f9954b
 
 pkgname = pg-schema-diff

@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=pg-schema-diff
-pkgver=1.0.9
+pkgver=1.0.10
 pkgrel=1
 pkgdesc='Diff PostgreSQL schemas and generate SQL migrations'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('glibc')
 makedepends=('git' 'go')
 source=("${pkgname}::git+${url}.git#tag=v${pkgver}")
-sha256sums=('f872febc4bbdc79be47904ea5e003b282345eeb3a75ef4245d61920f90092c4c')
+sha256sums=('e14b103f39e23fe82fd505fa651e438f6cfb6c0e950d2347a420f75972f9954b')
 
 prepare() {
   cd "${pkgname}"
