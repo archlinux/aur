@@ -1,6 +1,6 @@
 pkgbase = lichii-bin
 	pkgdesc = Experimental Nintendo Switch and Switch 2 emulator, fork of Eden (upstream AppImage)
-	pkgver = 457
+	pkgver = 596
 	pkgrel = 1
 	url = https://github.com/zortos293/Lichii
 	arch = x86_64
@@ -30,13 +30,13 @@ pkgbase = lichii-bin
 	optdepends = gamemode: Feral GameMode support
 	provides = lichii
 	conflicts = lichii
-	noextract = lichii-bin-457-x86_64-pgo.AppImage
-	noextract = lichii-bin-457-aarch64.AppImage
+	noextract = lichii-bin-596-x86_64-pgo.AppImage
+	noextract = lichii-bin-596-aarch64.AppImage
 	options = !strip
 	options = !debug
-	source_x86_64 = lichii-bin-457-x86_64-pgo.AppImage::https://github.com/zortos293/Lichii/releases/download/build-457/lichii-linux-x86_64-pgo.AppImage
-	sha256sums_x86_64 = 71a7095fec0220c38b90a7f5b8c13e6e164670721b78cac9a8ead9fb309ec00c
-	source_aarch64 = lichii-bin-457-aarch64.AppImage::https://github.com/zortos293/Lichii/releases/download/build-457/lichii-linux-aarch64.AppImage
-	sha256sums_aarch64 = 700f94d514901abf88247e80c15b0dc204e23ceeffc8a6e83b3ec5d8fa0ce8bc
+	source_x86_64 = lichii-bin-596-x86_64-pgo.AppImage::https://github.com/zortos293/Lichii/releases/download/build-596/lichii-linux-x86_64-pgo.AppImage
+	sha256sums_x86_64 = e7602e3cec67acc5eb97947e0b876ba092892fd2dc54b57e93e6a51a76c3c957
+	source_aarch64 = lichii-bin-596-aarch64.AppImage::https://github.com/zortos293/Lichii/releases/download/build-596/lichii-linux-aarch64.AppImage
+	sha256sums_aarch64 = 4a905175471ff56e9aacb70f72a487d3cd4594b17b608215ea333c5e3e42953c
 
 pkgname = lichii-bin
