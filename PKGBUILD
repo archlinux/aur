@@ -2,7 +2,7 @@
 pkgname=writ-bin
 _pkgname=jotra
 _legacy_name=writ
-pkgver=1.1.0
+pkgver=1.2.0
 pkgrel=1
 pkgdesc="Jotra, a light text editor for any text file, with full-text search and inline Markdown"
 arch=('x86_64')
@@ -20,7 +20,7 @@ source=("${_pkgname}-${pkgver}.AppImage::${url}/releases/download/v${pkgver}/Jot
         "${_pkgname}-${pkgver}.AppImage.minisign::${url}/releases/download/v${pkgver}/Jotra_${pkgver}_amd64.AppImage.sig"
         "LICENSE-${pkgver}::${url}/raw/v${pkgver}/LICENSE")
 noextract=("${_pkgname}-${pkgver}.AppImage")
-sha256sums=('25b7faf6ab5a8b7ff0e6238f20ec0f6aab2492a449c7ab73c23a3fa3ea693018'
+sha256sums=('2460ca68a428babfcb70bad35b89c17d2a8df0e1777e6909b64e7584c54ea539'
             'SKIP'
             'd957c6cfd8292045eb7bc6710d60e059830bb814d29d8b096cf350f2246adaf6')
 
