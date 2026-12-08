@@ -1,6 +1,6 @@
 pkgbase = nythera-files-git
 	pkgdesc = Nythera Files native Wayland file manager
-	pkgver = 0.1.2.r128.g75ed8f0d50cd
+	pkgver = 0.1.2.r129.g0e12e1acc226
 	pkgrel = 1
 	url = https://github.com/Nythera-Dev/Nythera-Files
 	arch = x86_64
@@ -12,7 +12,6 @@ pkgbase = nythera-files-git
 	depends = libblake3
 	depends = xxhash
 	depends = nythera-lib-git>=0.1.1
-	depends = nythera-lib-git<0.2.1
 	depends = libnythera_lib.so
 	depends = desktop-file-utils
 	depends = gdk-pixbuf2
