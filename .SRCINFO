@@ -1,6 +1,6 @@
 pkgbase = hyprcorrect-git
 	pkgdesc = Keyboard-driven desktop spelling and typo corrector (latest main)
-	pkgver = 0.6.0
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/jondkinney/hyprcorrect
 	arch = x86_64
@@ -10,6 +10,10 @@ pkgbase = hyprcorrect-git
 	makedepends = cargo
 	makedepends = git
 	makedepends = pkgconf
+	depends = at-spi2-core
+	depends = gsettings-desktop-schemas
+	depends = python
+	depends = dbus
 	depends = fontconfig
 	depends = freetype2
 	depends = hyprland
@@ -17,9 +21,9 @@ pkgbase = hyprcorrect-git
 	depends = libsecret
 	depends = libxkbcommon
 	depends = wayland
-	depends = wtype
-	optdepends = wl-clipboard: enables the clipboard / selection fallback when the keystroke buffer is empty
-	provides = hyprcorrect=0.6.0
+	optdepends = gnome-keyring: persistent LLM credential storage (or another Secret Service provider)
+	optdepends = polkit: authenticate explicit Docker actions when the system socket is restricted
+	provides = hyprcorrect=0.7.0
 	conflicts = hyprcorrect
 	conflicts = hyprcorrect-bin
 	options = !debug

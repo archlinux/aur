@@ -1,7 +1,7 @@
 # Maintainer: Jon Kinney <jon@headway.io>
 pkgname=hyprcorrect-git
 _pkgname=hyprcorrect
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Keyboard-driven desktop spelling and typo corrector (latest main)"
 arch=('x86_64' 'aarch64')
@@ -9,6 +9,10 @@ url="https://github.com/jondkinney/hyprcorrect"
 license=('MIT' 'Apache-2.0')
 options=(!debug)
 depends=(
+    'at-spi2-core'
+    'gsettings-desktop-schemas'
+    'python'
+    'dbus'
     'fontconfig'
     'freetype2'
     'hyprland'
@@ -16,7 +20,6 @@ depends=(
     'libsecret'
     'libxkbcommon'
     'wayland'
-    'wtype'
 )
 makedepends=(
     'cargo'
@@ -24,7 +27,8 @@ makedepends=(
     'pkgconf'
 )
 optdepends=(
-    'wl-clipboard: enables the clipboard / selection fallback when the keystroke buffer is empty'
+    'gnome-keyring: persistent LLM credential storage (or another Secret Service provider)'
+    'polkit: authenticate explicit Docker actions when the system socket is restricted'
 )
 provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname" "$_pkgname-bin")
