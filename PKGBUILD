@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=dplR
-_pkgver=1.9.0
+_pkgver=1.9.1
 pkgname=r-${_pkgname,,}
-pkgver=1.9.0
+pkgver=1.9.1
 pkgrel=1
 pkgdesc='Dendrochronology Program Library in R'
 arch=('x86_64')
@@ -37,7 +37,7 @@ makedepends=(
   gcc-fortran
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('b961607e27599257ba5420f2ff0f90d0f291446112441b0aaf88c8f7e6fdf3c6')
+sha256sums=('763ab4702de9ccb486cb93fb34811e67977199aae1f32522ba931b86110649e8')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
