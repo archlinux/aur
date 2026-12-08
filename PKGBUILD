@@ -1,7 +1,7 @@
 # Maintainer: alpwrk <x@alpwrk.cc>
 
 pkgname=alaska
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='A simple, fast terminal music player for local files and OpenSubsonic servers'
 arch=(x86_64)
@@ -12,7 +12,7 @@ license=(MIT)
 depends=(alsa-lib opus)
 makedepends=(rust pkgconf)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('a23396b4091ff4616cd317d9b19e146b7389d8fd69387123d4aac4e0a839c69d')
+sha256sums=('525a19c25071a14b6e8737bcb2669f4fd97b58ffccb20145c609daa81a888781')
 
 prepare() {
   cd "$pkgname-$pkgver"
