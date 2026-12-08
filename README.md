@@ -15,7 +15,9 @@ sudo make install
 Installed interface:
 
 ```text
-/usr/lib/liblhdcv5.so
+/usr/lib/liblhdcv5.so -> liblhdcv5.so.0
+/usr/lib/liblhdcv5.so.0 -> liblhdcv5.so.0.1.1
+/usr/lib/liblhdcv5.so.0.1.1
 /usr/include/lhdcv5/lhdcv5BT.h
 /usr/include/lhdcv5/lhdcv5_api.h
 /usr/lib/pkgconfig/lhdcv5.pc
