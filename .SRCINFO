@@ -8,7 +8,7 @@ pkgbase = kube-bench-bin
 	conflicts = kube-bench
 	conflicts = kube-bench-git
 	source = kube-bench-0.17.0.tar.gz::https://github.com/aquasecurity/kube-bench/releases/download/v0.17.0/kube-bench_0.17.0_linux_amd64.tar.gz
-	source = https://raw.githubusercontent.com/aquasecurity/kube-bench/v0.17.0/cfg/config.yaml
+	source = kube-bench-0.17.0-config.yaml::https://raw.githubusercontent.com/aquasecurity/kube-bench/v0.17.0/cfg/config.yaml
 	sha512sums = 6e42527ec845ddc2938f50bb62e340198c3cd8df6a23aac6b8fce07219968b18b2f63f77739eaafbebe6b1418362ce2d7e6a55c24cddd5862a2216d669df9d95
 	sha512sums = 93780a205d82c882bd596326c4212235a993c9a01dcfdd2a803c31d4e12a34d653915c600f26e2e3a31fe660c3043dc3dc56c12c11e2cbdaf3a8f098602c13d3
 
