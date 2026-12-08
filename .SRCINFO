@@ -1,7 +1,7 @@
 pkgbase = polyorb
 	pkgdesc = Provides the Distributed Systems Annex (DSA) to build distributed applications with Ada.
 	pkgver = 26.2
-	pkgrel = 3
+	pkgrel = 4
 	epoch = 1
 	url = https://github.com/AdaCore/PolyORB
 	arch = x86_64
@@ -17,9 +17,8 @@ pkgbase = polyorb
 	depends = gcc-ada
 	depends = xmlada
 	depends = gnatcoll-core
-	depends = openssl
 	options = !lto
-	source = git+https://github.com/charlie5/PolyORB.git
+	source = git+https://github.com/charlie5/PolyORB.git#commit=2339728e167cf611589883afd834d8e63a136a0e
 	source = json-build.sh-update_to_gnat22-patch
 	source = Makefile.in-update_to_gnat22-patch
 	source = polyorb_common.gpr-update_to_gnat22-patch

@@ -5,7 +5,7 @@ pkgdesc='Provides the Distributed Systems Annex (DSA) to build distributed appli
 
 epoch=1
 pkgver=26.2
-pkgrel=3
+pkgrel=4
 
 arch=(x86_64 aarch64)
 url='https://github.com/AdaCore/PolyORB'
@@ -14,8 +14,7 @@ options=(!lto)
 
 depends=(gcc-ada
          xmlada
-         gnatcoll-core
-         openssl)
+         gnatcoll-core)
 
 makedepends=(git
              gprbuild
@@ -26,7 +25,7 @@ makedepends=(git
              texlive-meta)
 
 #source=(git+https://github.com/AdaCore/PolyORB.git#branch=$pkgver
-source=(git+https://github.com/charlie5/PolyORB.git
+source=(git+https://github.com/charlie5/PolyORB.git#commit=2339728e167cf611589883afd834d8e63a136a0e
 #        patch-Makefile.in
         json-build.sh-update_to_gnat22-patch
         Makefile.in-update_to_gnat22-patch
@@ -47,6 +46,11 @@ prepare()
    patch -p0 -i $srcdir/json-build.sh-update_to_gnat22-patch
    patch -p0 -i $srcdir/Makefile.in-update_to_gnat22-patch
    patch -p0 -i $srcdir/polyorb_common.gpr-update_to_gnat22-patch
+
+   # Enable the gnatcoll support, which configure silently disabled: it tested HAVE_GNAT_PROJECT_gnatcoll, but the
+   # project check sets HAVE_GNAT_PROJECT_gnatcoll_core.
+   #
+   sed -i 's/HAVE_GNAT_PROJECT_gnatcoll"/HAVE_GNAT_PROJECT_gnatcoll_core"/' configure.ac support/ada.m4
 
    support/reconfig
 
@@ -70,7 +74,7 @@ build()
                --with-appli-perso="corba dsa moma"                       \
                --with-proto-perso="giop soap"                            \
                --with-corba-services="event ir naming notification time" \
-               --with-openssl
+               --without-openssl     # PolyORB's SSL code needs porting to OpenSSL 4 (TLSv1*_method are gone).
 #              --enable-debug=yes \
 #              --enable-assertion-policy=Check
 
