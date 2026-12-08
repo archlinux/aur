@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=adguarddnscli-bin
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="Client for AdGuard DNS"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/AdGuardDNSCLI_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/AdGuardDNSCLI_linux_arm64.tar.gz")
-sha256sums_x86_64=('92d9406e961957b383cc056c821f4c04ae2967715b385b1eb9f71a531e698255')
-sha256sums_aarch64=('ba589b425148e342728e70ddfa8721b0433fd0e423649b8c3f12394fda2a9b8b')
+sha256sums_x86_64=('f4c275beeddef3a7f52c5a32c0f9c9a64c4bd0f079ea287bc40e4109cd714f70')
+sha256sums_aarch64=('1c2cc408abf91b7e5470830e639966148f6068cd26c42fb29423ec3b60d7e568')
 
 package() {
   install -Dm755 "./AdGuardDNSCLI/adguarddns-cli" "${pkgdir}/usr/bin/adguarddns-cli"

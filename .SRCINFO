@@ -1,6 +1,6 @@
 pkgbase = adguarddnscli-bin
 	pkgdesc = Client for AdGuard DNS
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/AdguardTeam/AdGuardDNSCLI
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = adguarddnscli-bin
 	provides = adguarddnscli
 	conflicts = adguarddnscli
 	options = !debug
-	source_x86_64 = adguarddnscli-bin-0.2.1-x86_64.tar.gz::https://github.com/AdguardTeam/AdGuardDNSCLI/releases/download/v0.2.1/AdGuardDNSCLI_linux_amd64.tar.gz
-	sha256sums_x86_64 = 92d9406e961957b383cc056c821f4c04ae2967715b385b1eb9f71a531e698255
-	source_aarch64 = adguarddnscli-bin-0.2.1-aarch64.tar.gz::https://github.com/AdguardTeam/AdGuardDNSCLI/releases/download/v0.2.1/AdGuardDNSCLI_linux_arm64.tar.gz
-	sha256sums_aarch64 = ba589b425148e342728e70ddfa8721b0433fd0e423649b8c3f12394fda2a9b8b
+	source_x86_64 = adguarddnscli-bin-0.2.2-x86_64.tar.gz::https://github.com/AdguardTeam/AdGuardDNSCLI/releases/download/v0.2.2/AdGuardDNSCLI_linux_amd64.tar.gz
+	sha256sums_x86_64 = f4c275beeddef3a7f52c5a32c0f9c9a64c4bd0f079ea287bc40e4109cd714f70
+	source_aarch64 = adguarddnscli-bin-0.2.2-aarch64.tar.gz::https://github.com/AdguardTeam/AdGuardDNSCLI/releases/download/v0.2.2/AdGuardDNSCLI_linux_arm64.tar.gz
+	sha256sums_aarch64 = 1c2cc408abf91b7e5470830e639966148f6068cd26c42fb29423ec3b60d7e568
 
 pkgname = adguarddnscli-bin
