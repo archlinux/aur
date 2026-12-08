@@ -1,8 +1,8 @@
 pkgbase = daftar-cli-bin
 	pkgdesc = The command line and TUI of Daftar, for an Obsidian vault in a Git repository
-	pkgver = 0.37.1
+	pkgver = 0.37.2
 	pkgrel = 1
-	url = https://github.com/parham-alvani/notes-linux
+	url = https://github.com/elcuaderno/daftar-linux
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0-only
@@ -12,9 +12,9 @@ pkgbase = daftar-cli-bin
 	provides = daftar-cli
 	conflicts = daftar-cli
 	conflicts = daftar-bin
-	source_x86_64 = https://github.com/parham-alvani/notes-linux/releases/download/v0.37.1/daftar-cli-0.37.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 45445ea9619ea25446b03720d5b0978e8dd4412ee6cfa0151902b2e7aa5757d5
-	source_aarch64 = https://github.com/parham-alvani/notes-linux/releases/download/v0.37.1/daftar-cli-0.37.1-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 526b7ec8e013e2924cef0d7b4e721965fc9ddb93fcadb2a940d8e7a7b0cd2baa
+	source_x86_64 = https://github.com/elcuaderno/daftar-linux/releases/download/v0.37.2/daftar-cli-0.37.2-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 536c86f0199769ed2c2e314ccf325afd0159bc266d80318a5f34f5e0dbc94818
+	source_aarch64 = https://github.com/elcuaderno/daftar-linux/releases/download/v0.37.2/daftar-cli-0.37.2-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 2718f21786edb04feda09cc829878018451f3f3837d1bff1a044ff0d4006640d
 
 pkgname = daftar-cli-bin
