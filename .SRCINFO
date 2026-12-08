@@ -1,6 +1,6 @@
 pkgbase = ncfuse-status
 	pkgdesc = State window of the ncfuse tray applet
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://gitlab.com/NikolasK-source/ncfuse
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = ncfuse-status
 	depends = gcc-libs
 	depends = glibc
 	optdepends = qqc2-desktop-style: Plasma look
-	source = git+https://gitlab.com/NikolasK-source/ncfuse.git#tag=v0.1.0
+	source = git+https://gitlab.com/NikolasK-source/ncfuse.git#tag=v0.2.0
 	sha256sums = SKIP
 
 pkgname = ncfuse-status
