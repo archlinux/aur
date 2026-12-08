@@ -1,6 +1,6 @@
 pkgbase = knbud
 	pkgdesc = Scales Kubernetes workloads safely for NFS maintenance
-	pkgver = 1.0.4
+	pkgver = 1.0.5
 	pkgrel = 1
 	url = https://github.com/dcelasun/knbud
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = knbud
 	license = MIT
 	makedepends = go
 	depends = glibc
-	source = knbud-1.0.4.tar.gz::https://github.com/dcelasun/knbud/archive/refs/tags/v1.0.4.tar.gz
-	sha256sums = 873d053e0fd32621dcd9bd7deafe3162601352e8309e4b273cb13229a22e0bfe
+	source = knbud-1.0.5.tar.gz::https://github.com/dcelasun/knbud/archive/refs/tags/v1.0.5.tar.gz
+	sha256sums = 7f27753418c6e91dfe13940fc3758231b43904940e7a4c4dd8cf4b106cb2bce6
 
 pkgname = knbud
