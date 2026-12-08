@@ -1,6 +1,6 @@
 # Maintainer: MeoArch <https://github.com/QwQdoge>
 pkgname=omnistore-bin-beta
-pkgver=0.1.5beta2
+pkgver=0.1.5beta3
 pkgrel=1
 pkgdesc="OmniStore software manager for MeoArch (Beta channel)"
 arch=('x86_64')
@@ -13,13 +13,13 @@ makedepends=('patchelf')
 optdepends=('meo-release: shared MeoArch application catalog and channel integration'
             'meo-account>=0.1.0-8: system AI connections and remembered catalog consent'
             'flatpak: install applications from Flatpak remotes')
-provides=('omnistore' 'omnistore-bin=0.1.5beta2')
+provides=('omnistore' 'omnistore-bin=0.1.5beta3')
 conflicts=('omnistore' 'omnistore-git' 'omnistore-bin')
-source=('omnistore-linux-x64.tar.gz::https://github.com/QwQdoge/OmniStore/releases/download/v0.1.5-beta.2/omnistore-linux-x64.tar.gz'
+source=('omnistore-linux-x64.tar.gz::https://github.com/QwQdoge/OmniStore/releases/download/v0.1.5-beta.3/omnistore-linux-x64.tar.gz'
         'org.meo.OmniStore.json'
         'omnistore.desktop'
-        'verify_release_exporter_contract.py::https://raw.githubusercontent.com/QwQdoge/OmniStore/6df31d0b34b2901d14ae13f1a3929e7abe2a1e3e/verify_release_exporter_contract.py')
-sha256sums=('b2b99ec82b4531871d03ca3095932efbc63669771c73cb046b46d1a9321b0506'
+        'verify_release_exporter_contract.py::https://raw.githubusercontent.com/QwQdoge/OmniStore/7b8c007ee37f87b5c9555b4bcd97dac68bea3b41/verify_release_exporter_contract.py')
+sha256sums=('5b5d56c84114dc9926be1fe464dae30d3b7db0a9e11090041c4b5c62aace6330'
             'bb9f5e8267d2106ffed2927047df4dc0a2037a65c5b50002b51a2cf213484e1d'
             '50279aede8e00311980b46812ef4eaaf2ca33b8100d9bbb5850c9017a3df1904'
             'd4b7694e512898a32907be3a4fdf76ffba994b001ae2c957c0533b31b59c0773')
@@ -94,8 +94,20 @@ case "$command" in
     [ "$#" -eq 2 ] || { echo "omnistore-apps $command requires APP_ID SOURCE" >&2; exit 64; }
     exec /usr/lib/omnistore/backends/python_server --app-action "$command" --app-id "$1" --source "$2" --json
     ;;
+  preferences)
+    [ "$#" -eq 0 ] || { echo "omnistore-apps preferences takes no arguments" >&2; exit 64; }
+    exec /usr/lib/omnistore/backends/python_server --app-preferences --json
+    ;;
+  set-preferences)
+    [ "$#" -eq 1 ] || { echo "omnistore-apps set-preferences requires one JSON object" >&2; exit 64; }
+    exec /usr/lib/omnistore/backends/python_server --set-app-preferences "$1" --json
+    ;;
+  trim-cache)
+    [ "$#" -eq 0 ] || { echo "omnistore-apps trim-cache takes no arguments" >&2; exit 64; }
+    exec /usr/lib/omnistore/backends/python_server --trim-app-caches --json
+    ;;
   *)
-    echo "usage: omnistore-apps export | {clear-cache|reset-settings|clear-data|uninstall} APP_ID SOURCE" >&2
+    echo "usage: omnistore-apps export | preferences | set-preferences JSON | trim-cache | {clear-cache|reset-settings|clear-data|uninstall} APP_ID SOURCE" >&2
     exit 64
     ;;
 esac
@@ -156,6 +168,10 @@ EOF
 
   install -Dm644 "$srcdir/release_bundle/LICENSE" \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  if [ -f "$srcdir/release_bundle/THIRD_PARTY_NOTICES.md" ]; then
+    install -Dm644 "$srcdir/release_bundle/THIRD_PARTY_NOTICES.md" \
+      "$pkgdir/usr/share/licenses/$pkgname/THIRD_PARTY_NOTICES.md"
+  fi
   install -Dm644 "$srcdir/org.meo.OmniStore.json" \
     "$pkgdir/usr/share/meo-account/clients/org.meo.OmniStore.json"
 
