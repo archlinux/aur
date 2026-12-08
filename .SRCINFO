@@ -1,6 +1,6 @@
 pkgbase = video-downloader-mygo-bin
 	pkgdesc = Native video downloader with queue, built with Go, MyGo, yt-dlp and FFmpeg
-	pkgver = 3.4.0
+	pkgver = 3.5.0
 	pkgrel = 1
 	url = https://github.com/fazi-gondal/video-downloader-mygo
 	arch = x86_64
@@ -18,11 +18,11 @@ pkgbase = video-downloader-mygo-bin
 	conflicts = video-downloader-git
 	options = !debug
 	options = !strip
-	source = LICENSE::https://github.com/fazi-gondal/video-downloader-mygo/raw/v3.4.0/LICENSE
+	source = LICENSE::https://github.com/fazi-gondal/video-downloader-mygo/raw/v3.5.0/LICENSE
 	sha256sums = 6343be74bc7c2e695fd937106bc40a6417da892589dcf230bd2acc0fb2885da7
-	source_x86_64 = https://github.com/fazi-gondal/video-downloader-mygo/releases/download/v3.4.0/video-downloader-3.4.0-linux-amd64.tar.gz
-	sha256sums_x86_64 = 033bc5b1ba287b8b349b04118da1f9097f76e6ca7b8f5501e8de8209c8d5e4a1
-	source_aarch64 = https://github.com/fazi-gondal/video-downloader-mygo/releases/download/v3.4.0/video-downloader-3.4.0-linux-arm64.tar.gz
-	sha256sums_aarch64 = 8c39e5e58d51033473aa375adc5163e9103fa4660e5f998032b51c10a16e1998
+	source_x86_64 = https://github.com/fazi-gondal/video-downloader-mygo/releases/download/v3.5.0/video-downloader-3.5.0-linux-amd64.tar.gz
+	sha256sums_x86_64 = 78b395b9008e612328baaa63e7b0cec2e4445cac99d1f00e694435da0e3e6958
+	source_aarch64 = https://github.com/fazi-gondal/video-downloader-mygo/releases/download/v3.5.0/video-downloader-3.5.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 60f008a6802e4956c6693ac8a36389afd0ce84abb473a1b4d4302058a80a0147
 
 pkgname = video-downloader-mygo-bin

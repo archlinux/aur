@@ -1,7 +1,7 @@
 # Maintainer: @aardbol
 pkgname=video-downloader-mygo-bin
 _pkgname=video-downloader
-pkgver=3.4.0
+pkgver=3.5.0
 pkgrel=1
 pkgdesc='Native video downloader with queue, built with Go, MyGo, yt-dlp and FFmpeg'
 arch=('x86_64' 'aarch64')
@@ -25,8 +25,8 @@ source=("LICENSE::${url}/raw/v${pkgver}/LICENSE")
 source_x86_64=("${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-arm64.tar.gz")
 sha256sums=('6343be74bc7c2e695fd937106bc40a6417da892589dcf230bd2acc0fb2885da7')
-sha256sums_x86_64=('033bc5b1ba287b8b349b04118da1f9097f76e6ca7b8f5501e8de8209c8d5e4a1')
-sha256sums_aarch64=('8c39e5e58d51033473aa375adc5163e9103fa4660e5f998032b51c10a16e1998')
+sha256sums_x86_64=('78b395b9008e612328baaa63e7b0cec2e4445cac99d1f00e694435da0e3e6958')
+sha256sums_aarch64=('60f008a6802e4956c6693ac8a36389afd0ce84abb473a1b4d4302058a80a0147')
 
 package() {
   # Keep the app tree intact in /opt: the binary resolves its bundled
