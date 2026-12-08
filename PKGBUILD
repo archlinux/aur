@@ -1,7 +1,7 @@
 # Contributor: Lex Black <autumn-wind@web.de>
 
 pkgname=opencloud-web
-pkgver=8.3.0
+pkgver=9.0.0
 pkgrel=1
 pkgdesc="Web UI for OpenCloud"
 url="https://github.com/opencloud-eu/web"
@@ -12,7 +12,7 @@ install="opencloud-web.install"
 backup=("var/lib/opencloud-web/config.json")
 source=("${pkgname}::git+https://github.com/opencloud-eu/web.git#tag=v${pkgver/_/-}"
         "config.json")
-sha512sums=('4bd192d45896156d5ae5d4630514d388cd578801c00498216c90e590fa8ff6c60ad0f9ec73f3276b76b0083e4c8f4553602cc9dca4dc8971948bdc72b701902f'
+sha512sums=('6668475038573afba71fe75aa4da457785788c4c10b6ff49ff4f798a69a729d8bd16d7b5cfcc24d580a950c66b621503ffea6a65f0b4d410defb583116aa4c69'
             'c3692ff7d3f42af2c42d97d633cd14094c3b6421099b7eb74372ba9959ceca95f69c38da679b908802b7b5a5c2199484bb42ddc028e9e1372fb040fe51683e27')
 
 
