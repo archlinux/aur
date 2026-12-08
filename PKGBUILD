@@ -12,7 +12,7 @@ _mkver=7.0.14-mk6
 # renovate: datasource=github-tags depName=multikernel/daxfs
 _daxfsver=0.1.0
 pkgver=${_mkver//-/.}
-pkgrel=1
+pkgrel=2
 pkgdesc='Linux with Multikernel support'
 url='https://multikernel.io'
 arch=(x86_64)
@@ -243,4 +243,4 @@ for _p in "${pkgname[@]}"; do
 done
 sha256sums=('42c7e0350b645cafe94aa1b94090483b2f509da5a8a447643c1e96e84b9d5c0d'
             'd9e0f9b5aee1f1a707f9b09bac9222a21ab34afebf10eedbbb1554ed69d970ed')
-sha256sums_x86_64=('75366b057ddfafeb2c02a902aebdcbeb36ddcd56de74c82b1eadf4fac308555a')
+sha256sums_x86_64=('12251abdfbf575c46b9daa4a78b1aa75f5abab7fc67307b1f7a9ee1222f5b75f')
