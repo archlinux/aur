@@ -1,8 +1,8 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=scope-monitor
-pkgver=0.6.0
-pkgrel=3
+pkgver=0.7.1
+pkgrel=1
 pkgdesc="A multi-platform serial monitor with user-extensible features"
 arch=($CARCH)
 url="https://github.com/matheuswhite/scope-rs"
@@ -24,7 +24,7 @@ backup=()
 options=(!lto)
 install=
 source=("${pkgname}::git+${url}.git#tag=v${pkgver}")
-sha256sums=('5819846536f4d3616ac19ea09d89972960f37a50b0d51d6b0fc151012959b493')
+sha256sums=('bb0b743cdad12ee15b3e45899309b2242a0e0719ba36bddbb9a793f70d62c7a2')
 
 prepare() {
     git -C "${srcdir}/${pkgname}" clean -dfx
