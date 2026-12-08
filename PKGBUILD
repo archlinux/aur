@@ -3,7 +3,7 @@
 pkgname=libadalang
 pkgdesc="A high performance semantic engine for the Ada programming language."
 pkgver=27.0w
-pkgrel=4
+pkgrel=5
 epoch=2
 
 url="https://github.com/AdaCore/libadalang"
@@ -111,6 +111,11 @@ package()
      "$pkgdir$_python_site/"
 
   rm -fr "$pkgdir/usr/python"
+
+  # Byte-compile the binding, without '$pkgdir' in the source paths. Users can't write the cache, so without this
+  # Python compiles its 820 KB __init__.py at every import.
+  #
+  python -m compileall -q -f -s "$pkgdir" -p / "$pkgdir$_python_site/libadalang"
 
 
   ## Install the OCaml bindings.
