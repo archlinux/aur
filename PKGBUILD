@@ -1,6 +1,6 @@
 # Maintainer: patcito
 pkgname=regina-app-bin
-pkgver=0.1.48
+pkgver=0.1.49
 pkgrel=1
 pkgdesc="Regina desktop terminal for regina-core hosts (Exact build)"
 arch=('x86_64')
@@ -22,8 +22,8 @@ provides=('regina-app')
 conflicts=('regina-app')
 options=('!strip' '!debug')
 _asset="regina-app-${pkgver}-1-x86_64.pkg.tar.zst"
-source=("https://github.com/patcito/regina/releases/download/v0.1.48/${_asset}")
-sha256sums=('289f74c89e269bdaf48827722a7b233be7e229b5c8dc55d1661dfd67f1ef72ab')
+source=("https://github.com/patcito/regina/releases/download/v0.1.49/${_asset}")
+sha256sums=('2b449fec3d6edd49f9744c8c46387a1f8334e1ad21a2e6b7fc2d3b68aa85e84e')
 noextract=("${_asset}")
 
 package() {
