@@ -1,7 +1,7 @@
 # Maintainer: chadsr <git at ross dot ch>
 
 pkgname=herdr-app
-pkgver=0.1.20 # renovate: datasource=github-tags depName=herdrdev/herdr-app
+pkgver=0.1.21 # renovate: datasource=github-tags depName=herdrdev/herdr-app
 pkgrel=1
 pkgdesc="Native desktop workspace for terminals and coding agents that keep running"
 arch=('x86_64' 'aarch64')
@@ -42,7 +42,7 @@ source=(
 	"ghostty-$_ghostty_sha1.tar.gz::https://github.com/ghostty-org/ghostty/archive/$_ghostty_sha1.tar.gz"
 	"herdr-app.desktop"
 )
-b2sums=('a575ed6d3d8b4a53bcf5b7f72d4c3806a1c84018209e2b747ae832f2378f89bd3ddd5d07b309158b62c27c125923cc0ab9d4928316bc27e97053745119e9c576'
+b2sums=('b5c5d6838a91203df41429dab2e5ee111ec727ccd77ce755da725612862b9648708afb5d28cd44f380acfc700c512c616af8738d50ce011b4268317b633617a6'
         '62450cf71d7015f092b6fea0e725fbced508107df5b068f2203145a63521ad11a73923182c7db4decbd0548729dfb064276a3edeec051a9841cb8889d6f6ebd0'
         '3753c41a94a9e11021016006cfa2b6f61655d9feddbec72174550db4898bb2b9e311b19e5d8d276a580dc354d8f866021ec78e5f2fe62ebe52aaafda99bbba70')
 
