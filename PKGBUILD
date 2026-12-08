@@ -3,17 +3,17 @@
 
 _pyname="mt940"
 pkgname="python-mt-940"
-pkgver="4.30.0"
+pkgver="5.1.3"
 pkgrel=4
 pkgdesc="A library to parse MT940 files and returns smart Python collections for statistics and manipulation"
 arch=(any)
 url="https://github.com/WoLpH/mt940"
 license=('BSD')
 depends=('python')
-makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+makedepends=('python-build' 'python-installer' 'python-uv-build')
 source=("https://github.com/WoLpH/mt940/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha512sums=('f6b79e6296baaca080448b36b7b7d366e8e7fc58806c58139ea07e31bd428859ee3231e126c44155d6badb26559db89a1f73bfa5bab1d916962214b8d3c5d343')
-b2sums=('c1a90c80f30f3540705a3dc79848f1e563652934d7da297e9542220be02ce26e65268bc98e5361cd6197bb84244285a9dae95f53c04402ec9ec00192305ee0ad')
+sha512sums=('07bd31d628ccf220bff4a1ac6d25819ac9552020378529ea30f55f11c4b75c897f210c68f4bac1a435c511e76c7e25d75b158c66d8dfbb613917b7402283d76c')
+b2sums=('0e5532fa09248a583d9b63a8c2870e9a1ede1a82fb55569b92b40d0f4bfa94e3801352db17d65514b0cbcf05ea7585c1d3cb46c6b679b16fa91a8a227835928e')
 
 build() {
   cd "${_pyname}-${pkgver}"
