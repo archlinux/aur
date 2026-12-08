@@ -1,6 +1,6 @@
 pkgbase = kubectl-rexec-bin
 	pkgdesc = Audited kubectl exec
-	pkgver = 0.3.8
+	pkgver = 0.3.9
 	pkgrel = 1
 	url = https://github.com/Adyen/kubectl-rexec
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = kubectl-rexec-bin
 	provides = kubectl-rexec
 	conflicts = kubectl-rexec
 	options = !debug
-	source_x86_64 = kubectl-rexec-bin-0.3.8-x86_64.tar.gz::https://github.com/Adyen/kubectl-rexec/releases/download/v0.3.8/kubectl-rexec_0.3.8_linux_amd64.tar.gz
-	sha256sums_x86_64 = 34e6e18b7aa94444eff7da4843378e483cd93e6246ecaa7eb0e298184e17b568
-	source_aarch64 = kubectl-rexec-bin-0.3.8-aarch64.tar.gz::https://github.com/Adyen/kubectl-rexec/releases/download/v0.3.8/kubectl-rexec_0.3.8_linux_arm64.tar.gz
-	sha256sums_aarch64 = 497648748fd1ee997c3e253d52e3b28eb6d797a17aacbdf4bf7d2a338ddf8f9c
+	source_x86_64 = kubectl-rexec-bin-0.3.9-x86_64.tar.gz::https://github.com/Adyen/kubectl-rexec/releases/download/v0.3.9/kubectl-rexec_0.3.9_linux_amd64.tar.gz
+	sha256sums_x86_64 = c624fa8f945541c95122fe18e546f50901c2c20bd47686627e2a27f7c0119ded
+	source_aarch64 = kubectl-rexec-bin-0.3.9-aarch64.tar.gz::https://github.com/Adyen/kubectl-rexec/releases/download/v0.3.9/kubectl-rexec_0.3.9_linux_arm64.tar.gz
+	sha256sums_aarch64 = c789dcaffff542aed20f1bcfc99587779091a08bcb2648d84692d755db3ab9d3
 
 pkgname = kubectl-rexec-bin
