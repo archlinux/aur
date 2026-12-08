@@ -2,7 +2,7 @@
 
 pkgname=cxxshm
 pkgrel=1
-pkgver=2.0.5
+pkgver=2.0.6
 pkgdesc="A C++ library to handle POSIX shared memory"
 url="https://gitlab.com/nikolask-cpp-libs/cxxshm"
 license=('MIT')

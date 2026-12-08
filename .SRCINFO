@@ -1,13 +1,13 @@
 pkgbase = cxxshm
 	pkgdesc = A C++ library to handle POSIX shared memory
-	pkgver = 2.0.5
+	pkgver = 2.0.6
 	pkgrel = 1
 	url = https://gitlab.com/nikolask-cpp-libs/cxxshm
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = cmake
-	source = git+https://gitlab.com/nikolask-cpp-libs/cxxshm.git#tag=v2.0.5
+	source = git+https://gitlab.com/nikolask-cpp-libs/cxxshm.git#tag=v2.0.6
 	sha256sums = SKIP
 
 pkgname = cxxshm
