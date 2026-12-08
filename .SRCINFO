@@ -1,6 +1,6 @@
 pkgbase = kanidm-bin
 	pkgdesc = Modern identity management platform (prebuilt binaries)
-	pkgver = 1.12.2
+	pkgver = 1.12.3
 	pkgrel = 1
 	url = https://kanidm.com
 	arch = x86_64
@@ -8,10 +8,10 @@ pkgbase = kanidm-bin
 	license = MPL-2.0
 	options = !debug
 	options = !strip
-	source_x86_64 = kanidm-v1.12.2-x86_64-linux-gnu.tar.gz::https://github.com/bendik/kanidm/releases/download/v1.12.2-bin/kanidm-v1.12.2-x86_64-linux-gnu.tar.gz
-	sha256sums_x86_64 = ae7fecd16bfd8ce246dfedd8f7418630a79e64b8fee1178ab425d3783947f5cf
-	source_aarch64 = kanidm-v1.12.2-aarch64-linux-gnu.tar.gz::https://github.com/bendik/kanidm/releases/download/v1.12.2-bin/kanidm-v1.12.2-aarch64-linux-gnu.tar.gz
-	sha256sums_aarch64 = 486b9f1cd32c083939ed5b738552915229040bce99d15a866e3ab9e72547888e
+	source_x86_64 = kanidm-v1.12.3-x86_64-linux-gnu.tar.gz::https://github.com/bendik/kanidm/releases/download/v1.12.3-bin/kanidm-v1.12.3-x86_64-linux-gnu.tar.gz
+	sha256sums_x86_64 = 1ebd9c850efc2e0a9493d71e9ab9d5d1cbc6b5495648accd62b63d5b1232f18e
+	source_aarch64 = kanidm-v1.12.3-aarch64-linux-gnu.tar.gz::https://github.com/bendik/kanidm/releases/download/v1.12.3-bin/kanidm-v1.12.3-aarch64-linux-gnu.tar.gz
+	sha256sums_aarch64 = 788e74e15270086d6e87bc8c0283f284065113a358419556c03e18c19d2d9552
 
 pkgname = kanidm-clients-bin
 	pkgdesc = Kanidm command-line client (prebuilt binaries)
@@ -20,7 +20,7 @@ pkgname = kanidm-clients-bin
 	depends = openssl
 	depends = sqlite
 	provides = kanidm-clients
-	provides = kanidm-clients=1.12.2
+	provides = kanidm-clients=1.12.3
 	conflicts = kanidm-clients
 
 pkgname = kanidm-unixd-clients-bin
@@ -36,7 +36,7 @@ pkgname = kanidm-unixd-clients-bin
 	depends = tpm2-tss
 	depends = systemd-libs
 	provides = kanidm-unixd-clients
-	provides = kanidm-unixd-clients=1.12.2
+	provides = kanidm-unixd-clients=1.12.3
 	conflicts = kanidm-unixd-clients
 	conflicts = kanidm-unix-modules
 	replaces = kanidm-unix-modules
@@ -51,7 +51,7 @@ pkgname = kanidm-server-bin
 	depends = systemd-libs
 	depends = libcap
 	provides = kanidm-server
-	provides = kanidm-server=1.12.2
+	provides = kanidm-server=1.12.3
 	conflicts = kanidm-server
 
 pkgname = kanidm-bin
@@ -60,5 +60,5 @@ pkgname = kanidm-bin
 	depends = kanidm-unixd-clients-bin
 	depends = kanidm-server-bin
 	provides = kanidm
-	provides = kanidm=1.12.2
+	provides = kanidm=1.12.3
 	conflicts = kanidm
