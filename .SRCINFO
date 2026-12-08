@@ -1,6 +1,6 @@
 pkgbase = pakchan
 	pkgdesc = GTK4 package manager for Manjaro/Arch with real changelogs for Pacman, AUR, Flatpak, and Snap
-	pkgver = 2.1.2
+	pkgver = 2.2.0
 	pkgrel = 1
 	url = https://github.com/dodog/pakchan
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = pakchan
 	optdepends = flatpak: Flatpak search, install and update detection
 	optdepends = snapd: Snap support
 	optdepends = vte4: embedded terminal for update output
-	source = pakchan-2.1.2.tar.gz::https://github.com/dodog/pakchan/archive/refs/tags/v2.1.2.tar.gz
-	sha256sums = 40cb747cf60b01204c6c7ff99656be622f49c9e85581ee20bb44b6394127c2b1
+	source = pakchan-2.2.0.tar.gz::https://github.com/dodog/pakchan/archive/refs/tags/v2.2.0.tar.gz
+	sha256sums = f0124197aefa6dc18ee4285cd596e9ab6911ce910531bf04f3d5d76e1e01e502
 
 pkgname = pakchan
