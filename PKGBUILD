@@ -1,7 +1,7 @@
 # Maintainer: bsd-source <aur.handpick677@passfwd.com>
 
 pkgname=iwdtray
-pkgver=0.1.2
+pkgver=0.1.3
 pkgrel=1
 pkgdesc='Tray icon and GUI front-end for iwd'
 url='https://github.com/bsd-source/iwdtray'
@@ -13,8 +13,9 @@ checkdepends=('dbus')
 backup=('etc/iwdtray/iwdtray.conf')
 options=('!lto' '!debug')
 source=("$pkgname::git+$url.git#tag=v$pkgver")
-# Checksum of the tagged tree: run 'makepkg -g' after tagging each release.
-sha256sums=('e42a49ac958bc6ffb17cd5608a481fdbee0e4d78ca81ff5d44b1c935bd28c475')
+# Checksum of the tagged tree, so a moved tag fails the build. Update it
+# with 'makepkg -g' after tagging a release.
+sha256sums=('e13c430da03482c4e68cd7769a2f74511fab57e4574cb0027c0597c0f753a793')
 
 prepare() {
     cd "$pkgname"
