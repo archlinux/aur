@@ -1,9 +1,9 @@
-# Maintainer: rad4ngel <rad4ngel@proton.com>
+# Maintainer: rad4ngel <rad4ngel@proton.me>
 _pluginname=aitum-multistream
 _gitname=obs-${_pluginname}
 pkgname=obs-${_pluginname}-bin
-pkgver=1.0.9
-pkgrel=2
+pkgver=1.0.10
+pkgrel=1
 pkgdesc="OBS Studio plugin to multistream by aitum"
 arch=('x86_64')
 url="https://github.com/Aitum/obs-aitum-multistream"
@@ -13,9 +13,9 @@ depends=('obs-studio>=33.0.0')
 provides=("obs-${_pluginname}")
 conflicts=("${_gitname}" "obs-plugin-${_pluginname}-git")
 source=("${url}/releases/download/${pkgver}/${_pluginname}-linux-gnu.deb")
-b2sums=('66607b40d4097676b711755abebb76d2a2cc1d5c5f4a90dac09b2e9bd0a11fed153bfb9e17d21a5d7c140a045c5d0f014b1e83dbf6cebb229dd6eb9025982d2b')
-sha512sums=('4ede7e901de263b073ccec585e4a7ab1f4ba2805f4c259b99c62b7a55b69b9adcdc2d76ca9b37798391c49edcd1edd5e9232fd2bbe43680cee47e7cc2f7a106d')
-sha256sums=('4386ac9cc4b3f86fb7ecb29c00ef6545d257c3ce5b6c2782d98db13dfddcb4f9') // from github
+b2sums=('abaf0c16b533d6bdb68c99c5e2b00b470f367e5f49d9a416a4ebf13742c340773412034117dd097689f582a7bfbb329c1976c65e85beeffb0f088df349a04328')
+sha512sums=('39f3fb160992a4dda6a07e1cc1e3bd734c0826625b2a04cf2310230329406d5a40575354432bd30d3b8db1dba921a21295222992c9fa68ea141c65472ace84e4')
+sha256sums=('fb9151be4207ae5a5fc8ce3f003688dd56c263a0a79f1b9a91ca332a5d33327b') // from github
 
 package() {
     bsdtar -xvf data.tar.gz -C "$srcdir/"
