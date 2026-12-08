@@ -4,7 +4,7 @@ _dotnetver="10.0"
 
 pkgname=garnet-bin
 _pkgname=${pkgname/-bin/}
-pkgver=2.2.14 # datasource=github-releases depName=microsoft/garnet
+pkgver=2.2.15 # datasource=github-releases depName=microsoft/garnet
 pkgrel=1
 pkgdesc='A high-performance cache-store from Microsoft Research'
 url='https://microsoft.github.io/garnet'
@@ -26,8 +26,8 @@ source=(
 
 sha256sums=('c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383'
             'a536b51496a330d8faa8f00fea134177d6e48f404663211db876af5adc7e6470')
-sha256sums_aarch64=('b794cd59438d96d493f168af6514a1cc2cf101774aeb08f8be7818110dad6897')
-sha256sums_x86_64=('b794cd59438d96d493f168af6514a1cc2cf101774aeb08f8be7818110dad6897')
+sha256sums_aarch64=('ba1628b89efc755395e2a98293ef37cc398d4b9074de25dbaf8a33eb6fa095e9')
+sha256sums_x86_64=('ba1628b89efc755395e2a98293ef37cc398d4b9074de25dbaf8a33eb6fa095e9')
 
 package() {
 
