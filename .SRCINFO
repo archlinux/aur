@@ -1,0 +1,18 @@
+pkgbase = ultira-bin
+	pkgdesc = Electron app to see your Jira issue list, current issue, issue comments, commits and edits and it's pull request status - All at one glance.
+	pkgver = 0.1.3
+	pkgrel = 1
+	url = https://github.com/DanielTerletzkiy/ultira
+	arch = x86_64
+	license = LicenseRef-custom
+	makedepends = imagemagick
+	depends = hicolor-icon-theme
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = dbus
+	provides = ultira=0.1.3
+	conflicts = ultira
+	source = ultira-0.1.3-x86_64.AppImage::https://github.com/DanielTerletzkiy/ultira/releases/download/v0.1.3/Ultira-0.1.3-linux-x86_64.AppImage
+	sha256sums = 9b33c1e366200f3a831c1750fe37e7642e31d49657e4c83d877e6772429fcb00
+
+pkgname = ultira-bin
