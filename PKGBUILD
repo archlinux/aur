@@ -1,7 +1,7 @@
 # Maintainer: ZaViBiS <igordnepr27 at gmail dot com>
 
 pkgname=gputaskman
-pkgver=0.4.5
+pkgver=0.5.2
 pkgrel=1
 pkgdesc="A GPU task manager for Windows, Linux, and WSL: per-process VRAM, GPU activity, and LLM model/KV-cache insights (Windows AMD and NVIDIA)."
 arch=('any')
@@ -24,7 +24,7 @@ optdepends=(
   'nvidia-utils: NVML telemetry for NVIDIA GPUs'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('873cef40ebbd0e4f4465c4d812efd21de73d6def0b1d0f0ac7a6ff85d7c971fd')
+sha256sums=('08050f3cb391bc34522cddff245b1a01f5f978876772cc1fa3f05ae0a18536f7')
 
 prepare() {
   cd "$pkgname-$pkgver"

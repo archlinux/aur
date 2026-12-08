@@ -1,6 +1,6 @@
 pkgbase = gputaskman
 	pkgdesc = A GPU task manager for Windows, Linux, and WSL: per-process VRAM, GPU activity, and LLM model/KV-cache insights (Windows AMD and NVIDIA).
-	pkgver = 0.4.5
+	pkgver = 0.5.2
 	pkgrel = 1
 	url = https://github.com/shanselman/gputaskman
 	arch = any
@@ -15,7 +15,7 @@ pkgbase = gputaskman
 	depends = python-textual
 	optdepends = amdsmi: AMD SMI telemetry for AMD GPUs
 	optdepends = nvidia-utils: NVML telemetry for NVIDIA GPUs
-	source = gputaskman-0.4.5.tar.gz::https://github.com/shanselman/gputaskman/archive/refs/tags/v0.4.5.tar.gz
-	sha256sums = 873cef40ebbd0e4f4465c4d812efd21de73d6def0b1d0f0ac7a6ff85d7c971fd
+	source = gputaskman-0.5.2.tar.gz::https://github.com/shanselman/gputaskman/archive/refs/tags/v0.5.2.tar.gz
+	sha256sums = 08050f3cb391bc34522cddff245b1a01f5f978876772cc1fa3f05ae0a18536f7
 
 pkgname = gputaskman
