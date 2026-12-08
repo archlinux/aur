@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-sv-se
 	pkgdesc = Swedish language pack for Firefox Nightly
-	pkgver = 164.0a1.20261207.095226
+	pkgver = 164.0a1.20261207.214853
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-sv-se
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-sv-SE-164.0a1.20261207.095226.xpi
-	source = firefox-nightly-i18n-sv-SE-164.0a1.20261207.095226.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.sv-SE.langpack.xpi
-	sha256sums = 9b39857a67fa5792bff21af86556658dc1e781a20a480662fea58c7c2bda22e3
+	noextract = firefox-nightly-i18n-sv-SE-164.0a1.20261207.214853.xpi
+	source = firefox-nightly-i18n-sv-SE-164.0a1.20261207.214853.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.sv-SE.langpack.xpi
+	sha256sums = 009be7a48c27f3c1f6cdda7aeba00eb1c8f753bfc2893d0f9a5b64b3933a1e36
 
 pkgname = firefox-nightly-i18n-sv-se
