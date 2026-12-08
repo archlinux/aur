@@ -1,6 +1,6 @@
 pkgbase = ojo-bin
 	pkgdesc = Security scanner for dependencies, secrets, misconfiguration, and code (prebuilt binary)
-	pkgver = 0.5.2
+	pkgver = 0.5.3
 	pkgrel = 1
 	url = https://github.com/colibrisec/ojo
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = ojo-bin
 	conflicts = ojo
 	options = !strip
 	options = !debug
-	source_x86_64 = ojo-0.5.2-x86_64::https://github.com/colibrisec/ojo/releases/download/v0.5.2/ojo_v0.5.2_linux_amd64
-	sha256sums_x86_64 = b9f87ee987f9ad374d957fdc2e537bc2523b80e65e365367721a9e30cafe87e3
-	source_aarch64 = ojo-0.5.2-aarch64::https://github.com/colibrisec/ojo/releases/download/v0.5.2/ojo_v0.5.2_linux_arm64
-	sha256sums_aarch64 = e61b6ca1a4629ba29e80d191d1f345b7864f69d969165b76baa70eba750c0922
+	source_x86_64 = ojo-0.5.3-x86_64::https://github.com/colibrisec/ojo/releases/download/v0.5.3/ojo_v0.5.3_linux_amd64
+	sha256sums_x86_64 = 7c737c1e4251c2a9588a933d87542688f40675d12e45f8a4f34f035e6a5f8a87
+	source_aarch64 = ojo-0.5.3-aarch64::https://github.com/colibrisec/ojo/releases/download/v0.5.3/ojo_v0.5.3_linux_arm64
+	sha256sums_aarch64 = 17c7b52094d23c6b2d0ff9efb5735c6b1408712919cc92eab01507532f7f2bae
 
 pkgname = ojo-bin
