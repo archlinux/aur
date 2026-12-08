@@ -1,6 +1,6 @@
 # Maintainer: yakuda <yakuda@outlook.de>
 pkgname=linuxvr-viewshot
-pkgver=1.1.6
+pkgver=1.1.7
 pkgrel=1
 pkgdesc="Take photos in VR with a hand-frame gesture on Linux (WiVRn / Monado) - OpenXR API layer + desktop app"
 # Der OpenXR-Layer ist eine native .so (Rust) -> nicht 'any'
@@ -25,13 +25,14 @@ optdepends=('python-opencv: QR code detection in photos'
             'spectacle: desktop screenshot with a key (KDE Plasma)'
             'glib2: move deleted photos to the trash via gio (fallback)'
             'wl-clipboard: copy from the VR panel when only the background service runs'
-            'ffmpeg: Converter – turn videos into GIFs')
+            'ffmpeg: Converter – turn videos into GIFs, desktop GIF (stream camera)'
+            'gst-plugin-pipewire: desktop GIF (stream camera)')
 # Git-Tag darf einen Bindestrich haben (v0.5.0-alpha), pkgver nicht
 _tag="v${pkgver/_/-}"
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${_tag}.tar.gz")
 # Hinweis nach Installation/Update: einmal "Installieren" in der App drücken
 install="${pkgname}.install"
-sha256sums=('ec5653776ab3f8278a746bdf4b7a6ffa270ea46ca0a8897d5ef3d32f54e4c1f1')
+sha256sums=('cfb66f3a35f40fb4da27b0b6e8fb5129fa6bf44d922b99bf0f4ab1687edd17bd')
 
 _srcdir() { echo "LinuxVR-ViewShot-${_tag#v}"; }
 
