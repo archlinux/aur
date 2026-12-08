@@ -4,7 +4,7 @@
 pkgname=libadalang-tools
 pkgdesc='Libadalang-based tools for Ada: gnatpp, gnatmetric and gnatstub.'
 pkgver=27.0w
-pkgrel=1
+pkgrel=2
 epoch=1
 
 url='https://github.com/AdaCore/libadalang-tools'
@@ -37,7 +37,11 @@ package() {
   export BUILD_MODE=prod
 
   LIBRARY_TYPE=relocatable make install-lib
-  LIBRARY_TYPE=relocatable make install-bin-strip
+
+  # Install the tools. 'make install-bin-strip' copies all of bin/, which includes a unit-test driver, and strips the
+  # programs itself, so makepkg can't split their debug information into the debug package.
+  #
+  install -Dm755 bin/{gnatpp,gnatmetric,gnatstub} -t "$pkgdir/usr/bin"
 
   # Install the license.
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
