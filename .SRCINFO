@@ -1,6 +1,6 @@
 pkgbase = r-omicrexposome
 	pkgdesc = Exposome and omic data associatin and integration analysis
-	pkgver = 1.34.0
+	pkgver = 1.36.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/omicRexposome
 	arch = any
@@ -25,7 +25,7 @@ pkgbase = r-omicrexposome
 	optdepends = r-knitr
 	optdepends = r-rmarkdown
 	optdepends = r-snpstats
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/omicRexposome_1.34.0.tar.gz
-	sha256sums = 86f1926e6f297ba6d4c9bc88c01a6531b803d711a50b7ff25e16315b42e2d128
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/omicRexposome_1.36.0.tar.gz
+	sha256sums = 95f5bc8ad704134652c0a0f7ad536dd2d2fbccfc32a27df62da5c51fe56e6340
 
 pkgname = r-omicrexposome
