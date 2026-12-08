@@ -1,6 +1,6 @@
 pkgbase = soroi-tailor-bin
 	pkgdesc = Settings and appearance hub for Hyprland: themes, fonts, cursor, keyboard, touchpad, brightness, night light and default apps (prebuilt binary)
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = soroi-tailor-bin
 	conflicts = soroi-tailor
 	conflicts = tailor
 	options = !debug
-	source_x86_64 = tailor-0.3.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/tailor-v0.3.0/tailor-v0.3.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = ae1f4e8b3a81342d5457250186428061270a476f1c315bc9e4cc034626225e07
+	source_x86_64 = tailor-0.3.1-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/tailor-v0.3.1/tailor-v0.3.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 8fc4757199d87749fe01d6ed8021acc852b98a6b0d63200e405bd8ff4cc9ed80
 
 pkgname = soroi-tailor-bin
