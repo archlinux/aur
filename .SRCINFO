@@ -1,6 +1,6 @@
 pkgbase = open-suite-bin
 	pkgdesc = Intercepting proxy and web app security testing suite
-	pkgver = 20261206.194055
+	pkgver = 20261207.213215
 	pkgrel = 1
 	url = https://github.com/scottsturrock/open-suite
 	arch = x86_64
@@ -35,14 +35,14 @@ pkgbase = open-suite-bin
 	depends = systemd-libs
 	optdepends = python: brands the testing browser window with the Open Suite icon
 	optdepends = xdg-utils: open links in the default browser
-	provides = open-suite=20261206.194055
+	provides = open-suite=20261207.213215
 	conflicts = open-suite
-	noextract = open-suite-bin-20261206.194055-x86_64.AppImage
+	noextract = open-suite-bin-20261207.213215-x86_64.AppImage
 	options = !strip
 	options = !debug
-	source = open-suite-bin-20261206.194055-x86_64.AppImage::https://github.com/scottsturrock/open-suite/releases/download/20261206-194055/opensuite-x86_64.appimage
+	source = open-suite-bin-20261207.213215-x86_64.AppImage::https://github.com/scottsturrock/open-suite/releases/download/20261207-213215/opensuite-x86_64.appimage
 	source = open-suite.desktop
-	sha256sums = f65612357750ceaaa345228b9c8e73dcd85a51f52c50d2e546862cf147a7e82d
+	sha256sums = ed74ac62c7d3fd35176ef988b8d470e5a517b23f2832c7d76d9956e901ae6d48
 	sha256sums = 7d3d69acafc2cb434ef1231c852095bff9b850f666b6f9589308158d22e7d55d
 
 pkgname = open-suite-bin
