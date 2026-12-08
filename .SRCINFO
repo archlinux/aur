@@ -1,7 +1,7 @@
 pkgbase = radiance-inference
-	pkgdesc = C++20 LLM inference server for AMD GPUs (primarily gfx1201) with OpenAI-compatible HTTP API (release)
+	pkgdesc = C++20 LLM inference server for AMD GPUs (built for the detected GPU(s)) with OpenAI-compatible HTTP API (release)
 	pkgver = 2.6.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://codeberg.org/StillDeadcode/radiance
 	install = radiance-inference.install
 	arch = x86_64

@@ -7,8 +7,8 @@
 # (credit to aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=open-webui-desktop-bin for the directions):
 pkgname=radiance-inference
 pkgver=2.6.0
-pkgrel=1
-pkgdesc="C++20 LLM inference server for AMD GPUs (primarily gfx1201) with OpenAI-compatible HTTP API (release)"
+pkgrel=2
+pkgdesc="C++20 LLM inference server for AMD GPUs (built for the detected GPU(s)) with OpenAI-compatible HTTP API (release)"
 arch=('x86_64')
 url="https://codeberg.org/StillDeadcode/radiance"
 license=('Apache-2.0')
@@ -42,8 +42,55 @@ sha256sums=('c93bd7f37dceb4286575437fecd4b34f09e41662ece7544e76a2d86015d5593c'
 # Upstream builds with -Wall -Wextra only; Arch's makepkg.conf CFLAGS add
 # -Werror=format-security, which is fatal on inkling2.cpp's nm.f(names[s]).
 
-# Edit for other hardware: run `offload-arch`.
-_hip_archs='gfx1201'
+# Device kernels are compiled for the architectures detected here, at build time, so
+# one package adapts to the machine building it. Ladder: RAD_GPU_TARGETS (verbatim
+# override) -> the ROCm arch tool, which is what upstream's own fallback runs -> the
+# KFD topology. Echoes a semicolon-separated list, or fails: an empty
+# -DRAD_GPU_TARGETS is "defined but empty", which upstream reads as "skip detection"
+# (CMakeLists.txt:50): the HIP backend stays ON with an empty target list and the
+# libraries print STATUS "no GPU targets".
+_detect_gpu_targets() {
+  local out='' a f v tool
+
+  # 1. The override wins verbatim. Set-but-blank is a typo, not a request for a
+  #    device-kernel-less build, so it fails closed instead of falling through.
+  if [[ -n ${RAD_GPU_TARGETS+x} ]]; then
+    [[ -n ${RAD_GPU_TARGETS//[[:space:]]/} ]] || {
+      echo "radiance-inference: RAD_GPU_TARGETS is set but empty - name at least one arch (e.g. 'gfx1201;gfx1100') or unset it to detect." >&2
+      return 1
+    }
+    printf '%s\n' "$RAD_GPU_TARGETS"
+    return 0
+  fi
+
+  # 2. One line per visible device, integrated graphics included; keep gfx* only
+  #    (amdgpu-arch is the older name of the same tool).
+  for tool in offload-arch amdgpu-arch; do
+    command -v "$tool" >/dev/null 2>&1 || continue
+    for a in $("$tool" 2>/dev/null); do
+      [[ $a == gfx* ]] || continue
+      [[ ";${out};" == *";${a};"* ]] || out="${out:+${out};}${a}"
+    done
+    [[ -n $out ]] && { printf '%s\n' "$out"; return 0; }
+  done
+
+  # 3. No toolchain on PATH: read the cards straight off KFD. gfx_target_version is
+  #    decoded as upstream does (core/diag/sysinfo.cpp): gfx<major><minor hex><step hex>,
+  #    so 120001 -> gfx1201 and 110501 -> gfx1151.
+  for f in /sys/class/kfd/kfd/topology/nodes/*/properties; do
+    [[ -r $f ]] || continue
+    v=$(grep -E '^gfx_target_version [0-9]+$' "$f" | head -1 | sed -E 's/^gfx_target_version //')
+    [[ -n $v ]] || continue
+    v=$((10#$v))
+    ((v > 0)) || continue   # 0: a CPU node
+    a=$(printf 'gfx%d%x%x' $((v / 10000)) $(((v / 100) % 100)) $((v % 100)))
+    [[ ";${out};" == *";${a};"* ]] || out="${out:+${out};}${a}"
+  done
+  [[ -n $out ]] && { printf '%s\n' "$out"; return 0; }
+
+  echo "radiance-inference: cannot detect GPU targets - set RAD_GPU_TARGETS (e.g. 'gfx1201;gfx1100') or install ROCm." >&2
+  return 1
+}
 
 # Patch paths are a/radiance/... so -p1 resolves them against ${srcdir}, not
 # against the extracted tree.
@@ -55,11 +102,16 @@ prepare() {
 
 build() {
   cd "${srcdir}/radiance"
+  # Always an explicit, non-empty list (see _detect_gpu_targets); RAD_WITH_HIP=ON stays
+  # so a machine with no detectable GPU fails here rather than shipping host-only.
+  local targets
+  targets=$(_detect_gpu_targets) || return 1
+  msg "radiance-inference: HIP device kernels for ${targets}"
   cmake -S . -B build -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DRAD_WITH_HIP=ON \
-    -DRAD_GPU_TARGETS="${_hip_archs}" \
+    -DRAD_GPU_TARGETS="${targets}" \
     -DRAD_WITH_FFMPEG=ON \
     -DRAD_BUILD_TESTS=OFF \
     -DRAD_HIP_VOPD_REPEATABLE=OFF
