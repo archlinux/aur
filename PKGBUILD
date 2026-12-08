@@ -1,7 +1,7 @@
 # Maintainer: Thorsten Müller
 
 pkgname=filebeat-oss-bin
-pkgver=9.5.7
+pkgver=9.6.0
 pkgrel=0
 pkgdesc='Data shippers for Elasticsearch'
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('glibc')
 conflicts=(filebeat-oss)
 source=("https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-${pkgver}-linux-x86_64.tar.gz"
         "filebeat-oss.service")
-sha512sums=('22eea27f085d8df90c0ee275ebabf1e54f123420b62d98a4cbf67cb9631ceec908dffd91b13d32de0864c1beae138594c3db0b67f498f0e6512873a129119da7'
+sha512sums=('11946b5cc4aa31da4c7f3f9002551dcd8de7289eabd77304ff713879122926da4650b930be6fe8680a382864097c454abfc78102dc3082499e3db050fad8f55c'
             '405bc15510c0d39bbbf5f21db8eaa7b6a4032fd199c2115cfc6df23a32b072b40dffea524b9b779fbe624604b91d20e91d4e67e00e854ad5322ff9105609f779')
 backup=('etc/filebeat-oss/filebeat.yml' 'etc/filebeat-oss/fields.yml' 'etc/filebeat-oss/filebeat.reference.yml')
 srcpath="filebeat-${pkgver}-linux-x86_64"
