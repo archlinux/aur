@@ -62,11 +62,11 @@ package() {
   # translations
   local _home=/usr/share/webapps/$pkgname
   install -dm 755 "$pkgdir$_home"
-  cp -r .next/standalone/. "$pkgdir$_home/"
-  cp -r .next/static "$pkgdir$_home/.next/"
-  cp -r public "$pkgdir$_home/"
+  cp -R .next/standalone/. "$pkgdir$_home/"
+  cp -R .next/static "$pkgdir$_home/.next/"
+  cp -R public "$pkgdir$_home/"
   install -dm 755 "$pkgdir$_home/src"
-  cp -r src/messages "$pkgdir$_home/src/"
+  cp -R src/messages "$pkgdir$_home/src/"
   # Next.js' cache (the optimised images) in the service's cache directory
   ln -s "/var/cache/$pkgname" "$pkgdir$_home/.next/cache"
 
