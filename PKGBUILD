@@ -6,7 +6,9 @@ arch=('x86_64' 'aarch64')
 url='https://github.com/javy-fernandez/datacraft'
 license=('MIT' 'Apache-2.0')
 options=('!strip' '!debug')
-depends=('dbus' 'sqlite' 'vulkan-icd-loader')
+depends=('dbus' 'glibc' 'hicolor-icon-theme' 'libgcc' 'libx11' 'libxcursor'
+         'libxi' 'libxkbcommon' 'libxkbcommon-x11' 'sqlite'
+         'vulkan-driver' 'vulkan-icd-loader' 'wayland')
 optdepends=(
   'gnome-keyring: store database passwords in the Secret Service'
   'kwallet: store database passwords in the Secret Service'
