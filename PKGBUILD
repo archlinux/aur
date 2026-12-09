@@ -8,7 +8,7 @@
 # Contributor: Nicola Squartini <tensor5@gmail.com>
 
 pkgname="solidity"
-pkgver="0.8.39"
+pkgver="0.9.0"
 pkgrel="1"
 pkgdesc="Smart contract programming language."
 arch=("x86_64")
@@ -21,7 +21,7 @@ makedepends=("boost" "cmake" "fmt" "nlohmann-json" "range-v3")
 checkdepends=("cmake" "evmone")
 conflicts=("solidity-bin" "solidity-git")
 source=("${pkgname}-v${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${pkgname}_${pkgver}.tar.gz")
-sha512sums=("68d526bf4994919111d6827118c8208996e7f7b93a7e4d5f7d63b6aaf693c3ed2c5ace6f34ae9cd8fcc0014dd47b3c542295691162141a6e034f26d8b7e24e92")
+sha512sums=("7c3be3307f4e60ed0a050b1e3ab639f61ebd880b053d952af6d793b17076944156e644d0ccb7314787cc04b60967d973afd44b454e5065f158371be93e88999a")
 
 _compile()
 {

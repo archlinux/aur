@@ -1,6 +1,6 @@
 pkgbase = solidity
 	pkgdesc = Smart contract programming language.
-	pkgver = 0.8.39
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/argotorg/solidity
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = solidity
 	optdepends = z3: SMT checker
 	conflicts = solidity-bin
 	conflicts = solidity-git
-	source = solidity-v0.8.39.tar.gz::https://github.com/argotorg/solidity/releases/download/v0.8.39/solidity_0.8.39.tar.gz
-	sha512sums = 68d526bf4994919111d6827118c8208996e7f7b93a7e4d5f7d63b6aaf693c3ed2c5ace6f34ae9cd8fcc0014dd47b3c542295691162141a6e034f26d8b7e24e92
+	source = solidity-v0.9.0.tar.gz::https://github.com/argotorg/solidity/releases/download/v0.9.0/solidity_0.9.0.tar.gz
+	sha512sums = 7c3be3307f4e60ed0a050b1e3ab639f61ebd880b053d952af6d793b17076944156e644d0ccb7314787cc04b60967d973afd44b454e5065f158371be93e88999a
 
 pkgname = solidity
