@@ -23,7 +23,7 @@ prepare() {
   cd "${srcdir}"
   export GOPATH="${srcdir}/build"
   mkdir -p "${GOPATH}/src/${url#*://}"
-  cp -r fabric-"$pkgver"/* \
+  cp -R fabric-"$pkgver"/* \
     "${GOPATH}/src/${url#*://}"
 }
 
@@ -39,11 +39,11 @@ package() {
   install -Dm 644 -t "${pkgdir}/usr/share/licenses/${pkgname}" LICENSE
   install -Dm 644 -t "${pkgdir}/usr/share/doc/${pkgname}" README.md
 
-  cp -r release/*/bin \
+  cp -R release/*/bin \
     "${pkgdir}/usr"
   install -dm 755 "${pkgdir}/etc/hyperledger/fabric/msp"
   install -dm 755 "${pkgdir}/etc/hyperledger/fabric/tls"
-  cp -r sampleconfig/*.yaml \
+  cp -R sampleconfig/*.yaml \
     "${pkgdir}/etc/hyperledger/fabric"
 
   msg2 "Install systemd service"
