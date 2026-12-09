@@ -20,7 +20,7 @@
 
 pkgname=libero-soc
 pkgver=2026.1
-pkgrel=5
+pkgrel=6
 pkgdesc="Microchip Libero SoC Design Suite (FPGA tools for PolarFire and other Microchip FPGAs)"
 arch=('x86_64')
 url="https://www.microchip.com/en-us/products/fpgas-and-plds/fpga-and-soc-design-tools/fpga/libero-software-later-versions"
@@ -31,6 +31,8 @@ license=('LicenseRef-Microchip-proprietary')
 depends=('openmotif' 'libx11' 'libxext' 'libxrender' 'libxtst' 'libxi' 'libxft' 'fontconfig'
          'freetype2' 'libpng' 'zlib' 'glib2' 'glibc' 'libxml2-legacy' 'lib32-glibc' 'lib32-gcc-libs'
          'ca-certificates'
+         # FlexLM license daemons are linked against the LSB loader (ld-lsb-x86-64.so.3)
+         'ld-lsb'
          # 32-bit tools in Designer/binfp: fpbitgen/rwnetlist (bitstream), jobmgr (programming jobs)
          'lib32-zlib' 'lib32-libx11' 'lib32-libxext' 'lib32-libxrender' 'lib32-libsm'
          'lib32-libice' 'lib32-fontconfig' 'lib32-freetype2' 'lib32-glib2')
@@ -137,10 +139,6 @@ package() {
   sed -i "s|@PREFIX@|${_prefix}|g" "${pkgdir}/etc/conf.d/libero-lmgrd"
   install -dm755 "${pkgdir}/opt/microchip/license"
 
-  # FlexLM license daemons are often linked against the LSB loader, which no Arch or AUR
-  # package provides.  Point it at the glibc loader.
-  install -dm755 "${pkgdir}/usr/lib"
-  ln -s ld-linux-x86-64.so.2 "${pkgdir}/usr/lib/ld-lsb-x86-64.so.3"
 
   # Libero's IP catalogue download (libcurl) hard-codes the RHEL CA bundle path; without it
   # every core download fails ("error setting certificate verify locations") and cores that
