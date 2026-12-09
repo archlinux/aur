@@ -30,6 +30,10 @@ The MCP server also received several upgrades, improved background command suppo
 
 You can still use the MCP features with your own custom MCP client as before if you like.
 
+You can also disable this feature for certain categories as a whole:
+
+![](https://xpipe.io/assets/images/BlogPage/agent-disable.png)
+
 ## Wireguard integration
 
 There is now support for managing your local wireguard interfaces from within XPipe. You can add your interfaces by their config files and edit the config file of existing ones. The configured peers of each interface are then automatically listed:
@@ -134,6 +138,12 @@ You now have the option to control how the terminal session should behave once i
 
 A lot of memory leaks have been fixed, which reduces memory usage when XPipe runs for a longer time. The styling and font handling has also been reworked, which improves the rendering performance of the user interface. Startup performance has also been improved.
 
+## SFTP entries
+
+You can now create separate SFTP connection sub-entries for SSH connections to directly open SFTP file browser sessions or SFTP terminals:
+
+![](https://xpipe.io/assets/images/BlogPage/sftp-sub.png)
+
 ## Other
 
 - The HTTP proxy system default on Windows now also uses the proxy configured in the Windows settings
@@ -156,6 +166,5 @@ A lot of memory leaks have been fixed, which reduces memory usage when XPipe run
 - Fix connection drops during file transfers being shown as an unexpected error instead of an interrupted connection
 - Fix background sessions of a host with broken streams not being restarted, causing actions to fail repeatedly
 - Fix terminal launches being delayed by several seconds on Windows as every CLI call to the daemon took a long time to complete
-- Fix webtop docker deployments always using the PTB image instead of the release image
 - Fix synced key files in a git vault not being converted by the v24 vault migration, making them unavailable on other systems
 - Fix pageant check on Linux and macOS failing with an unexpected error when pageant was not running
