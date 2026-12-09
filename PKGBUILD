@@ -16,7 +16,7 @@ makedepends=(
   jq
   python
 )
-# The commit the package was published from (tag v17.13.22)
+# The commit the package was published from
 _commit="bbf7eb3b41b076a1792f4feda04edc7ff40ad707"
 # Microsoft's internal build signs the assemblies, so they're public signed with the public key from
 # Arcade, giving them the same strong name as upstream's
