@@ -1,0 +1,29 @@
+pkgbase = procfunc-bin
+	pkgdesc = Function-oriented abstractions for procedural 3D generation in Blender (bundled CPython 3.11 venv)
+	pkgver = 0.36.0
+	pkgrel = 1
+	url = https://github.com/princeton-vl/procfunc
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = uv
+	depends = libgcc
+	depends = libstdc++
+	depends = libgomp
+	depends = libglvnd
+	depends = libx11
+	depends = libxi
+	depends = libxrender
+	depends = libxfixes
+	depends = libxxf86vm
+	depends = libxkbcommon
+	depends = fontconfig
+	depends = freetype2
+	depends = zlib
+	provides = procfunc=0.36.0
+	conflicts = procfunc
+	options = !debug
+	options = !strip
+	source = LICENSE-0.36.0::https://github.com/princeton-vl/procfunc/raw/refs/tags/v0.36.0/LICENSE.md
+	sha256sums = adb1c4d8998ff5d06df8a0e8396f8be9ecef3c3be92b3964e73dd43539e0c929
+
+pkgname = procfunc-bin
