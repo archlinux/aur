@@ -1,3 +1,15 @@
+Mullvad Browser 16.0.4 - December 08 2026
+ * All Platforms
+   * Updated Firefox to 153.9.0esr
+   * Updated NoScript to 13.6.40.1984
+   * Updated uBlock Origin to 1.77.4
+   * Bug 602: Rebase stable onto 153.9.0esr [mullvad-browser]
+   * Bug 603: Quad9 warning not displaying correctly [mullvad-browser]
+   * Bug 45549: Backport Security Fixes from Firefox 162 [tor-browser]
+ * Build System
+   * All Platforms
+     * Bug 41957: Remove Henry from authorized tag signers [tor-browser-build]
+
 Mullvad Browser 16.0.3 - November 24 2026
  * All Platforms
    * Updated Firefox to 153.8.0esr
