@@ -6,7 +6,7 @@ pkgname=dotnet-vs-threading
 _nugetid=Microsoft.VisualStudio.Threading.Only
 _project=Microsoft.VisualStudio.Threading
 pkgver=18.13.4
-pkgrel=1
+pkgrel=2
 pkgdesc="Async synchronisation primitives, async collections, TPL and dataflow extensions, Microsoft.VisualStudio.Threading.Only (NuGet package)"
 arch=(any)
 url='https://github.com/microsoft/vs-threading'
@@ -18,20 +18,23 @@ makedepends=(
   jq
   python
 )
-# The commit the package was published from (tag v18.12.1)
-_commit="816950dca421b07df18e26aa75adcf09a35a0db6"
+# The commit the package was published from (18.13.4, which upstream hasn't tagged)
+_commit="fc528df9e7eaed326eac2898f18da3e8c0952434"
 # Microsoft's internal build signs the assemblies, so they're public signed with the public key from
 # Arcade, giving them the same strong name as upstream's
 _arcadecommit="94f797268292122de4b6344d6265fad658c53703"
 source=("vs-threading-$_commit.tar.gz::$url/archive/$_commit.tar.gz"
   "MSFT.snk::https://raw.githubusercontent.com/dotnet/arcade/$_arcadecommit/src/Microsoft.DotNet.Arcade.Sdk/tools/snk/MSFT.snk"
-  "lcl-to-resx.py")
-sha512sums=('d8e5bf92bb94d4a01e29c104f2f0d41330e7aa3413d8de981ddd73a0c4e10a394e7ed8b406dd01b981e5266a5fea6050ea036616c210ddcd4406adae824bb0c7'
+  "lcl-to-resx.py"
+  "waitforexitasync-test-stdin.patch")
+sha512sums=('b3f92e419de5c906636dd642366f8c6d20654880f4a7621bf6f80e2f21f1edfc8e271d4adb9afa93d26c274a0370ea6725dfe91f30e683d32203969c7e0ad179'
   '98c02c09b9fed2ad77d8403efa5788053abb66a9c6c2cb8dd5d15ce49daf25e3a128b9b281fa2bc79e7cfc33adfbbfff6901b63fc9b882a890c13737892e71e1'
-  'c55166dccaf9729657d5c6d639119d4bb3bc744a8e9f73f7beb7fed6fb3045ed0bf773f2ed59097ebffcc92bac1c25a933c60d1efba7cad1a5e49e90c2f5a4b4')
-b2sums=('b2f3c835c7b97159cb5b36c90cbbcd61ae4f0d3e930beb0e93e05431676e3f7aaea7a5a0f530b79f9a249f22302520be2405b886d6be932dea1af5923c936f6e'
+  'c55166dccaf9729657d5c6d639119d4bb3bc744a8e9f73f7beb7fed6fb3045ed0bf773f2ed59097ebffcc92bac1c25a933c60d1efba7cad1a5e49e90c2f5a4b4'
+  'dd7b75975adcf02d8d66fc1a67d0511a4374cb44d24e3209dd1ece7893313e8d0c2eaff3651ec462f0e872744865fad33ab641c002f8e596ea60d04ee3fb835d')
+b2sums=('b1d7bcdab9c44e7655efecc957d4d33444266c5a1373bec2b59f4e7ff5eeff9c7b7d1f3bbbacae5744655168a5c678f42958ae51f5804d523513ce9c836491fb'
   'df52cdab9f311499106f30869455797a02345bf43fd01e942fbb0312228660c88122fba00188484cb03616dfa4b234a83e73f132377c94169f2a26da175ff2ee'
-  '8311ff8071a93b0fd5a8b095da0172a9817c577377007269273fe72aff8021c8fa233ad7087f40772760fff015d9827c1c13c6bf5878fba75b69f3c96b872d24')
+  '8311ff8071a93b0fd5a8b095da0172a9817c577377007269273fe72aff8021c8fa233ad7087f40772760fff015d9827c1c13c6bf5878fba75b69f3c96b872d24'
+  'd18b32de347b98d98effb1ebeb9d25dd34d50c29cebc1f8f9d030180188aa8b17a96b4547cc248fe2a9119d3d49c0368433f3a760725fc4b765b057aa32c2f79')
 
 # The .NET SDK to build with: the one the installed selector names (dotnet-build-deps-10.0, or its
 # -bin variant), whose version is its SDK's (10.0.14.sdk114 for 10.0.114), rather than the newest one
@@ -58,10 +61,14 @@ _dotnet_env() {
   # Versions as in the official build, which Nerdbank.GitVersioning computes from git and
   # version.json. The file version ends in the first two bytes of the commit. The repository
   # information usually comes from git, which would find the repository this PKGBUILD is in instead.
+  # The assembly version is version.json's assemblyVersion, else (since 18.13) its version, major.minor
+  local _assemblyversion
+  _assemblyversion=$(jq -er '.assemblyVersion // .version | sub("-.*$"; "")' \
+    "$srcdir/vs-threading-$_commit/version.json") || exit
   _build_arguments=(
     --configuration Release
     -p:Version="$pkgver"
-    -p:AssemblyVersion="$(jq -r .assemblyVersion "$srcdir/vs-threading-$_commit/version.json").0.0"
+    -p:AssemblyVersion="$_assemblyversion.0.0"
     -p:FileVersion="$pkgver.$((16#${_commit:0:4}))"
     -p:InformationalVersion="$pkgver+${_commit:0:10}"
     -p:IncludeSourceRevisionInInformationalVersion=false
@@ -151,6 +158,11 @@ prepare() {
 
   # Upstream's NuGet.config, which has the feed the tests need
   mv nuget.config nuget.config.upstream
+
+  # Two WaitForExitAsync tests start a shell that should wait until they kill it, but with a standard
+  # input at its end, like the chroot's, it exits on its own first: give it one of its own, a pipe
+  # upstream: pending microsoft/vs-threading#1742
+  patch -Np1 -i "$srcdir/waitforexitasync-test-stdin.patch"
 }
 
 build() {

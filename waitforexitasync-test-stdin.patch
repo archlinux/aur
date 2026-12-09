@@ -1,0 +1,75 @@
+From 39c079e39dd1cd9997144281d0c80c88311ec2ac Mon Sep 17 00:00:00 2001
+From: Christian Pfeiffer <cpfeiffer@rev-crew.info>
+Date: Thu, 10 Dec 2026 00:18:32 +0100
+Subject: [PATCH] Give the WaitForExitAsync tests' shell a stdin of its own
+
+WaitForExitAsync_DoesNotCompleteTillKilled and WaitForExitAsync_Canceled
+start a shell that is meant to wait until the test kills it. It inherits
+the test runner's standard input, though. Where that is at its end
+already, as with /dev/null in a CI job or a container, the shell exits
+on its own with code 0 as soon as it starts: before the test checks that
+WaitForExitAsync hasn't completed, or before it kills the shell and
+expects code 137.
+
+Start the shell with a redirected standard input instead, a pipe that
+stays open while the test runs, in a helper the two tests share.
+UseShellExecute is false for the redirection; CreateNoWindow keeps the
+window hidden without it.
+---
+ .../AwaitExtensionsTests.cs                   | 25 ++++++++++++++++---
+ 1 file changed, 21 insertions(+), 4 deletions(-)
+
+diff --git a/test/Microsoft.VisualStudio.Threading.Tests/AwaitExtensionsTests.cs b/test/Microsoft.VisualStudio.Threading.Tests/AwaitExtensionsTests.cs
+index 2f51050c..05a4aaf9 100644
+--- a/test/Microsoft.VisualStudio.Threading.Tests/AwaitExtensionsTests.cs
++++ b/test/Microsoft.VisualStudio.Threading.Tests/AwaitExtensionsTests.cs
+@@ -455,9 +455,8 @@ public partial class AwaitExtensionsTests : TestBase
+     [Fact]
+     public async Task WaitForExitAsync_DoesNotCompleteTillKilled()
+     {
+-        string processName = RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? "cmd.exe" : "/bin/bash";
+         int expectedExitCode = RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? -1 : 128 + 9; // https://stackoverflow.com/a/1041309
+-        Process p = Process.Start(new ProcessStartInfo(processName) { CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden })!;
++        Process p = StartShell();
+         try
+         {
+             Task<int> t = AwaitExtensions.WaitForExitAsync(p);
+@@ -483,8 +482,7 @@ public partial class AwaitExtensionsTests : TestBase
+     [Fact]
+     public async Task WaitForExitAsync_Canceled()
+     {
+-        string processName = RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? "cmd.exe" : "/bin/bash";
+-        Process p = Process.Start(new ProcessStartInfo(processName) { CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden })!;
++        Process p = StartShell();
+         try
+         {
+             var cts = new CancellationTokenSource();
+@@ -868,6 +866,25 @@ public partial class AwaitExtensionsTests : TestBase
+         }
+     }
+ 
++    /// <summary>
++    /// Starts a shell that waits for input until it is killed.
++    /// </summary>
++    /// <remarks>
++    /// Its standard input is a pipe of its own, which stays open while the test runs.
++    /// Inherited from the test runner, it may be at its end already (e.g. <c>/dev/null</c> in CI),
++    /// and the shell would exit on its own as soon as it starts, before the test kills it.
++    /// </remarks>
++    private static Process StartShell()
++    {
++        string processName = RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? "cmd.exe" : "/bin/bash";
++        return Process.Start(new ProcessStartInfo(processName)
++        {
++            CreateNoWindow = true,
++            RedirectStandardInput = true,
++            UseShellExecute = false,
++        })!;
++    }
++
+     private class RegKeyTest : IDisposable
+     {
+         private readonly string keyName;
+-- 
+2.56.1
+
