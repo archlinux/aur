@@ -1,6 +1,6 @@
 # Maintainer: gfrank227 [at] gmail [dot] com
 pkgname=nordvpn-gui-bin
-pkgver=6.1.1
+pkgver=6.2.0
 pkgrel=1
 arch=('x86_64')
 pkgdesc='GUI for NordVPN'
@@ -11,7 +11,7 @@ options=('!debug')
 install=daemon_restart.install
 source=("https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn-gui/nordvpn-gui_${pkgver}_amd64.deb"
 		"daemon_restart.install")
-sha256sums=('f64ffe37ce483c0f717b8b565825cce2d7e350885c5b8470a0641ae93d25cd01'
+sha256sums=('4170c4fdef9154536953ed5a081a5c25740ea2aac9e29b99f19127ebab9c937b'
             'b3bc3b4519769cc9c78258b16eb44765ddd8168951997d8bafdc7b8fcb73d868')
 conflicts=(nordvpn-gui)
 prepare() {
