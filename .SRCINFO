@@ -1,0 +1,27 @@
+pkgbase = traywave-git
+	pkgdesc = Internet radio player in your system tray (Qt6/C++) (latest main)
+	pkgver = 0.4.2.r2.g98eb26b
+	pkgrel = 1
+	url = https://github.com/Kosava/TrayWave
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = git
+	depends = gcc-libs
+	depends = glibc
+	depends = qt6-base
+	depends = qt6-multimedia
+	depends = qt6-multimedia-ffmpeg
+	depends = qt6-svg
+	depends = layer-shell-qt
+	depends = wayland
+	optdepends = gnome-shell-extension-appindicator: tray icon on GNOME
+	optdepends = noto-fonts-emoji: colored emoji icons for categories and themes
+	provides = traywave=0.4.2
+	conflicts = traywave
+	source = traywave::git+https://github.com/Kosava/TrayWave.git
+	sha256sums = SKIP
+
+pkgname = traywave-git
