@@ -147,7 +147,7 @@ package_metamod-source-dev() {
   # copy into a server: the same for each game, with the binaries of every game (metamod.2.<game>.so,
   # bin/linux64 for the 64-bit servers). In /usr/lib, as it's mostly libraries.
   install -d "$pkgdir/usr/lib/metamod"
-  cp -r --no-preserve=ownership addons "$pkgdir/usr/lib/metamod/"
+  cp -R --no-preserve=ownership addons "$pkgdir/usr/lib/metamod/"
 
   local _licenses="$pkgdir/usr/share/licenses/${FUNCNAME[0]#package_}"
   install -Dm644 "$srcdir/$_name/LICENSE.txt" -t "$_licenses"
