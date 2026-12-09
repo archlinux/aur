@@ -1,6 +1,6 @@
 pkgbase = pi-ext-claude-bridge
 	pkgdesc = Claude Pro/Max subscription provider for the Pi coding agent, routed through the official Claude Code CLI
-	pkgver = 0.13.2
+	pkgver = 0.13.3
 	pkgrel = 1
 	url = https://github.com/elidickinson/pi-claude-bridge
 	install = pi-ext-claude-bridge.install
@@ -8,7 +8,7 @@ pkgbase = pi-ext-claude-bridge
 	license = MIT
 	makedepends = npm
 	depends = claude-code
-	source = pi-claude-bridge-0.13.2.tgz::https://registry.npmjs.org/pi-claude-bridge/-/pi-claude-bridge-0.13.2.tgz
-	sha256sums = db669bfcb706dc73734590e182f2daa9931de5e6cc4aca30938f37f14c7bdc64
+	source = pi-claude-bridge-0.13.3.tgz::https://registry.npmjs.org/pi-claude-bridge/-/pi-claude-bridge-0.13.3.tgz
+	sha256sums = ff4deaff6e1d5d2af28cdd16b461fb137dc30d0da70c34a02a1ead4c01a2e87b
 
 pkgname = pi-ext-claude-bridge
