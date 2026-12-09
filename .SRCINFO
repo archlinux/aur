@@ -1,0 +1,33 @@
+pkgbase = audiowave-git
+	pkgdesc = Modular desktop audio player inspired by Winamp and AIMP, with tabbed playlists and internet radio (latest main)
+	pkgver = 0.4.1.r0.g57d89f0
+	pkgrel = 1
+	url = https://github.com/Kosava/AudioWave
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	checkdepends = catch2
+	checkdepends = dbus
+	checkdepends = glib2
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = git
+	depends = gcc-libs
+	depends = glibc
+	depends = qt6-base
+	depends = qt6-svg
+	depends = ffmpeg
+	depends = taglib
+	depends = sqlite
+	depends = libxcb
+	depends = hicolor-icon-theme
+	optdepends = pipewire-pulse: sound output through PipeWire (any PulseAudio, ALSA or JACK setup also works)
+	optdepends = dunst: desktop notifications on window managers without a notification service
+	provides = audiowave=0.4.1
+	provides = audiowave-next
+	conflicts = audiowave
+	conflicts = audiowave-next
+	source = audiowave::git+https://github.com/Kosava/AudioWave.git
+	sha256sums = SKIP
+
+pkgname = audiowave-git
