@@ -6,7 +6,6 @@ pkgbase = vgui
 	arch = i686
 	license = CUSTOM
 	source = vgui::git+https://github.com/FWGS/vgui-dev
-	md5sums = SKIP
+	sha256sums = SKIP
 
 pkgname = vgui
-
