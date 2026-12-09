@@ -9,6 +9,8 @@
 # pull in GTK. The files are scripts/install-paths' settings_files.
 
 pkgname=pila-settings-git
+# Epoch 1, as pila-desktop's: the three show one version (tests/packaging.rs).
+epoch=1
 pkgver=0.13.0.r1630.gd0b3ca9
 pkgrel=1
 pkgdesc="Pila's settings in a window: its config file, edited in place"
