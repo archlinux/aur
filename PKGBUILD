@@ -6,7 +6,7 @@
 # and push. See README.md next to this file for the maintainer checklist.
 
 pkgname=freeturn-desktop-git
-pkgver=r15.54b526e
+pkgver=r26.69791e1
 pkgrel=1
 pkgdesc='FreeTurn VPN client - git build'
 arch=('x86_64')

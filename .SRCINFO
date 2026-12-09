@@ -1,6 +1,6 @@
 pkgbase = freeturn-desktop-git
 	pkgdesc = FreeTurn VPN client - git build
-	pkgver = r15.54b526e
+	pkgver = r26.69791e1
 	pkgrel = 1
 	url = https://gitlab.com/freeturn/freeturn-desktop
 	install = freeturn-desktop-git.install
