@@ -1,0 +1,21 @@
+build_prefix: extra-x86_64
+
+maintainers:
+  - github: lucaszhou007
+    email: lucaszhou007@gmail.com
+
+# On AUR since 2026-12-04; lilac manages version checks and pushes.
+
+update_on:
+  - source: pypi
+    pypi: mineru-vl-utils
+
+pre_build_script: |
+  if getattr(_G, 'newver', None):
+      update_pkgver_and_pkgrel(_G.newver)
+  else:
+      update_pkgrel()
+
+post_build_script: |
+  git_pkgbuild_commit()
+  update_aur_repo()

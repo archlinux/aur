@@ -10,13 +10,14 @@ url='https://github.com/opendatalab/MinerU'
 license=('Apache-2.0')
 depends=('python' 'python-httpx' 'python-httpx-retries' 'python-aiofiles' 'python-pillow' 'python-pydantic' 'python-loguru' 'python-tqdm')
 # NOTE: namcap statically reports a missing "python-pytorch" because it does
-# not resolve the provides= from python-pytorch-rocm-gfx90a-bin. That gfx90a
-# package is the intended provider and conflicts with generic torch builds.
+# not resolve the provides= from a python-pytorch-rocm-<arch> implementation.
+# Such an implementation is the intended provider and conflicts with generic
+# torch builds.
 optdepends=(
-  'python-pytorch-rocm-gfx90a-bin: gfx90a torch for local transformers/MLX VLM engine'
+  'python-pytorch-rocm-arch-bundle: ROCm torch for local transformers/MLX VLM engine'
   'python-safetensors: local transformers/MLX VLM engine'
   'python-transformers: local transformers VLM engine'
-  'python-vllm-rocm-aiter-gfx90a-git: gfx90a vLLM engine'
+  'python-vllm-rocm-arch-bundle: ROCm vLLM engine'
   'python-accelerate: local transformers VLM engine'
 )
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
