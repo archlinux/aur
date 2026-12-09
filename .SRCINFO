@@ -1,0 +1,22 @@
+pkgbase = kagan-bin
+	pkgdesc = Desktop app for coding with agents
+	pkgver = 0.21.0
+	pkgrel = 1
+	url = https://kagan.sh/
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	depends = webkit2gtk-4.1
+	depends = libxkbcommon-x11
+	depends = hicolor-icon-theme
+	provides = kagan
+	conflicts = kagan
+	conflicts = kagan-appimage
+	options = !strip
+	options = !debug
+	source_x86_64 = kagan-0.21.0-amd64.deb::https://github.com/kagan-sh/kagan/releases/download/v0.21.0/kagan_0.21.0_amd64.deb
+	sha256sums_x86_64 = 9a1ec22dfa1b8870a4ad00828d6d5e030fb3d47c4983e9a5bb0f27abb55704f9
+	source_aarch64 = kagan-0.21.0-arm64.deb::https://github.com/kagan-sh/kagan/releases/download/v0.21.0/kagan_0.21.0_arm64.deb
+	sha256sums_aarch64 = 779748b9defd7cde95dc1d65df2936f85d57986a423437658876575b1536e63e
+
+pkgname = kagan-bin
