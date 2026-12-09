@@ -1,7 +1,7 @@
 pkgbase = pilinara
 	pkgdesc = PiliPlus 的第三方Fork版本，做了一些自用改动
-	pkgver = 2.2.0
-	pkgrel = 2
+	pkgver = 2.2.1
+	pkgrel = 1
 	epoch = 1
 	url = https://github.com/Starfallan/PiliNara
 	arch = x86_64
@@ -19,9 +19,9 @@ pkgbase = pilinara
 	conflicts = pilinara-bin
 	conflicts = pilinara-git
 	options = !debug
-	source_x86_64 = pilinara::git+https://github.com/Starfallan/PiliNara.git#tag=2.2.0
+	source_x86_64 = pilinara::git+https://github.com/Starfallan/PiliNara.git#tag=2.2.1
 	source_x86_64 = 0001-fix-refresh-layout-semantics.patch
-	sha256sums_x86_64 = 193bcd36e8182dcf3ca61823fce5286bb91f6eff7d22ffb35cfa88c0e12e06c5
+	sha256sums_x86_64 = 7eefc242e0f5844fd17355ec258beec1c9e34bed26b1f75cf02ab408733a3cf2
 	sha256sums_x86_64 = 75d7a11411bbb713665e0c3eb1ed6a666b1641bb95fe3dd5c4b89aaeebe08906
 
 pkgname = pilinara
