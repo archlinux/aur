@@ -1,7 +1,7 @@
 pkgbase = inventcraft-bin
-	pkgdesc = Prebuilt parametric CAD application with an Inventor-style workflow
+	pkgdesc = Prebuilt parametric CAD application. A clean-room rewrite of Autodesk Inventor
 	pkgver = 0.5.7
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Artis-98/inventcraft
 	arch = x86_64
 	arch = aarch64

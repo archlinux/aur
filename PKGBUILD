@@ -3,8 +3,8 @@
 
 pkgname=inventcraft-bin
 pkgver=0.5.7
-pkgrel=1
-pkgdesc='Prebuilt parametric CAD application with an Inventor-style workflow'
+pkgrel=2
+pkgdesc='Prebuilt parametric CAD application. A clean-room rewrite of Autodesk Inventor'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Artis-98/inventcraft'
 license=('MIT')
