@@ -1,7 +1,7 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
-# Created with assistance from Hy4 flash Free.
+# Created with assistance from SubQ Savant 1.4 Free.
 pkgname=dxvk-clang-v3-bin
-pkgver=3.2
+pkgver=3.2.1
 pkgrel=1
 pkgdesc="Argonforge Clang-built DXVK for x86-64-v3 (prebuilt)"
 arch=('x86_64')
@@ -9,11 +9,11 @@ url="https://github.com/argonforge/dxvk-builds"
 license=('MIT')
 depends=('vulkan-icd-loader')
 options=('!strip')
-source=("dxvk-3.2-x86-64-v3.tar.zst::https://github.com/argonforge/dxvk-builds/releases/download/v3.2/dxvk-3.2-x86-64-v3.tar.zst")
-sha256sums=('fd4924fc65d93efb35481a2391faae8c53542d4c41845423e8a422da7d59b33c')
+source=("dxvk-3.2.1-x86-64-v3.tar.zst::https://github.com/argonforge/dxvk-builds/releases/download/v3.2.1/dxvk-3.2.1-x86-64-v3.tar.zst")
+sha256sums=('91b3eb4b274059f0869c69acd52963430d68f275a567cfe16fae7eae8699d1d2')
 package() {
   cd "${srcdir}"
-  bsdtar xf dxvk-3.2-x86-64-v3.tar.zst -C "${pkgdir}"
+  bsdtar xf dxvk-3.2.1-x86-64-v3.tar.zst -C "${pkgdir}"
   install -Dm644 /dev/stdin "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE" << 'EOF'
 MIT License
 

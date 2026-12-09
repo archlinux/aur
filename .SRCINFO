@@ -1,13 +1,13 @@
 pkgbase = dxvk-clang-v3-bin
 	pkgdesc = Argonforge Clang-built DXVK for x86-64-v3 (prebuilt)
-	pkgver = 3.2
+	pkgver = 3.2.1
 	pkgrel = 1
 	url = https://github.com/argonforge/dxvk-builds
 	arch = x86_64
 	license = MIT
 	depends = vulkan-icd-loader
 	options = !strip
-	source = dxvk-3.2-x86-64-v3.tar.zst::https://github.com/argonforge/dxvk-builds/releases/download/v3.2/dxvk-3.2-x86-64-v3.tar.zst
-	sha256sums = fd4924fc65d93efb35481a2391faae8c53542d4c41845423e8a422da7d59b33c
+	source = dxvk-3.2.1-x86-64-v3.tar.zst::https://github.com/argonforge/dxvk-builds/releases/download/v3.2.1/dxvk-3.2.1-x86-64-v3.tar.zst
+	sha256sums = 91b3eb4b274059f0869c69acd52963430d68f275a567cfe16fae7eae8699d1d2
 
 pkgname = dxvk-clang-v3-bin
