@@ -1,6 +1,6 @@
 pkgbase = python-nab
 	pkgdesc = PubGrub-based dependency resolver for Python packages.
-	pkgver = 0.0.28
+	pkgver = 0.0.32
 	pkgrel = 1
 	url = https://github.com/notatallshaw/nab
 	arch = any
@@ -9,12 +9,13 @@ pkgbase = python-nab
 	makedepends = python-hatchling
 	makedepends = python-installer
 	makedepends = python-wheel
-	source = nab-0.0.28.tar.gz::https://github.com/notatallshaw/nab/archive/refs/tags/v0.0.28.tar.gz
-	sha256sums = 4dd307e9dd68304b4083de054afcfa8c713bf585f21a6933b2f0f238ada79468
+	source = nab-0.0.32.tar.gz::https://github.com/notatallshaw/nab/archive/refs/tags/v0.0.32.tar.gz
+	sha256sums = 4673e3e24d6d8f463a2398a2b2f45be0d73093714932e3dac47c880abdac5e4f
 
 pkgname = python-nab
 	depends = python-nab-index
 	depends = python-nab-markersets
+	depends = python-packaging
 	depends = python-nab-project
 	depends = python-nab-provider
 	depends = python-nab-resolver
@@ -35,10 +36,10 @@ pkgname = python-nab-index
 pkgname = python-nab-markersets
 	pkgdesc = PEP 508 marker algebra: markers as sets of environments
 	depends = python-nab-resolver
-	optdepends = python-packaging
+	depends = python-packaging
 
 pkgname = python-nab-project
-	pkgdesc = Index-backed provider, lockfile emitter, and downloader for nab
+	pkgdesc = Python project resolution, lockfiles and downloads for nab
 	depends = python-build
 	depends = python-installer
 	depends = python-nab-index
@@ -52,9 +53,10 @@ pkgname = python-nab-project
 	conflicts = python-nab-python
 
 pkgname = python-nab-provider
-	pkgdesc = IO-free resolution core for nab
+	pkgdesc = Python package rules and candidate selection for nab
 	depends = python-nab-markersets
 	depends = python-nab-resolver
+	depends = python-packaging
 	depends = python-typing_extensions
 	conflicts = python-nab-python
 

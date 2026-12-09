@@ -9,7 +9,7 @@ pkgname=(
 )
 pkgbase=python-nab
 _name=${pkgbase#python-}
-pkgver=0.0.28
+pkgver=0.0.32
 pkgrel=1
 pkgdesc="PubGrub-based dependency resolver for Python packages."
 arch=('any')
@@ -17,12 +17,12 @@ url="https://github.com/notatallshaw/nab"
 license=('MIT')
 makedepends=(
   'python-build'
-  'python-hatchling'  ## >=0.0.29 requires >=1.33.0
+  'python-hatchling'
   'python-installer'
   'python-wheel'
 )
 source=("${_name}-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('4dd307e9dd68304b4083de054afcfa8c713bf585f21a6933b2f0f238ada79468')
+sha256sums=('4673e3e24d6d8f463a2398a2b2f45be0d73093714932e3dac47c880abdac5e4f')
 
 build() {
   cd "${_name}-$pkgver"
@@ -46,6 +46,7 @@ package_python-nab() {
   depends=(
     'python-nab-index'
     'python-nab-markersets'
+    'python-packaging'
     'python-nab-project'
     'python-nab-provider'
     'python-nab-resolver'
@@ -82,8 +83,10 @@ package_python-nab-index() {
 
 package_python-nab-markersets() {
   pkgdesc="PEP 508 marker algebra: markers as sets of environments"
-  depends=('python-nab-resolver')
-  optdepends=('python-packaging')
+  depends=(
+    'python-nab-resolver'
+    'python-packaging'
+  )
 
   cd "${_name}-$pkgver/${pkgname#python-}"
   python -m installer --destdir="$pkgdir" dist/*.whl
@@ -92,7 +95,7 @@ package_python-nab-markersets() {
 }
 
 package_python-nab-project() {
-  pkgdesc="Index-backed provider, lockfile emitter, and downloader for nab"
+  pkgdesc="Python project resolution, lockfiles and downloads for nab"
   depends=(
     'python-build'
     'python-installer'
@@ -114,10 +117,11 @@ package_python-nab-project() {
 }
 
 package_python-nab-provider() {
-  pkgdesc="IO-free resolution core for nab"
+  pkgdesc="Python package rules and candidate selection for nab"
   depends=(
     'python-nab-markersets'
     'python-nab-resolver'
+    'python-packaging'
     'python-typing_extensions'
   )
   conflicts=('python-nab-python')
