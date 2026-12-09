@@ -1,16 +1,17 @@
 pkgbase = gbt-git
 	pkgdesc = Highly configurable prompt builder for Bash and ZSH written in Go
-	pkgver = r306.fd9fbf3
+	pkgver = r309.df9991c
 	pkgrel = 1
 	url = https://github.com/jtyr/gbt
-	arch = any
+	arch = x86_64
 	license = MIT
 	makedepends = go
 	depends = git
+	depends = glibc
 	optdepends = nerd-fonts-complete
+	provides = gbt
 	conflicts = gbt
 	source = gbt::git+https://github.com/jtyr/gbt.git
 	sha256sums = SKIP
 
 pkgname = gbt-git
-
