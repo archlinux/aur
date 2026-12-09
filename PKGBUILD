@@ -7,7 +7,7 @@ _appalias=ch
 pkgname=${_appname}-bin
 pkgdesc="💥 Blazing fast terminal file manager written in Rust, based on async I/O with true dual panel mode"
 
-pkgver=26.11.21
+pkgver=26.12.09
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,8 +28,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.zip::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[0]}.zip")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.zip::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[1]}.zip")
-sha256sums_x86_64=('2b178d311997a97e7b3e609fac8369918c9e74cf9b2fd68b91e60120eeace93e')
-sha256sums_aarch64=('54cacefe7117f04862bf7f1c4b38d8bbaacea8adba390652b8d1e1b34b71ed92')
+sha256sums_x86_64=('8e3019f74f02d52ef77062dd0f1ea2840821dd27768ddbbde3cdd374bb352fa6')
+sha256sums_aarch64=('583458122f6fe94fd5e4ad9abbf8809de447556cc52729d962e18469dcbe0b7a')
 
 
 case ${CARCH} in

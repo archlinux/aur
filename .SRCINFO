@@ -1,6 +1,6 @@
 pkgbase = che-bin
 	pkgdesc = 💥 Blazing fast terminal file manager written in Rust, based on async I/O with true dual panel mode
-	pkgver = 26.11.21
+	pkgver = 26.12.09
 	pkgrel = 1
 	url = https://github.com/aroum/che
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = che-bin
 	provides = ch
 	conflicts = che
 	options = !strip
-	source_x86_64 = che-x86_64-26.11.21.zip::https://github.com/aroum/che/releases/download/v26.11.21/che-v26.11.21-x86_64-unknown-linux-gnu.zip
-	sha256sums_x86_64 = 2b178d311997a97e7b3e609fac8369918c9e74cf9b2fd68b91e60120eeace93e
-	source_aarch64 = che-aarch64-26.11.21.zip::https://github.com/aroum/che/releases/download/v26.11.21/che-v26.11.21-aarch64-unknown-linux-gnu.zip
-	sha256sums_aarch64 = 54cacefe7117f04862bf7f1c4b38d8bbaacea8adba390652b8d1e1b34b71ed92
+	source_x86_64 = che-x86_64-26.12.09.zip::https://github.com/aroum/che/releases/download/v26.12.09/che-v26.12.09-x86_64-unknown-linux-gnu.zip
+	sha256sums_x86_64 = 8e3019f74f02d52ef77062dd0f1ea2840821dd27768ddbbde3cdd374bb352fa6
+	source_aarch64 = che-aarch64-26.12.09.zip::https://github.com/aroum/che/releases/download/v26.12.09/che-v26.12.09-aarch64-unknown-linux-gnu.zip
+	sha256sums_aarch64 = 583458122f6fe94fd5e4ad9abbf8809de447556cc52729d962e18469dcbe0b7a
 
 pkgname = che-bin
