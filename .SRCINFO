@@ -1,6 +1,6 @@
 pkgbase = lexington
 	pkgdesc = Screenplay converter: Fountain, Final Draft, PDF, HTML, LaTeX, DOCX/ODT and more
-	pkgver = 1.77.1
+	pkgver = 1.78.1
 	pkgrel = 1
 	url = https://github.com/LaPingvino/lexington
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = lexington
 	optdepends = texlive-latex: LaTeX-to-PDF conversion (-to latexpdf)
 	optdepends = calibre: e-book formats through ebook-convert
 	optdepends = tesseract: reading scanned PDFs with OCR
-	source = lexington-1.77.1.tar.gz::https://github.com/LaPingvino/lexington/archive/refs/tags/v1.77.1.tar.gz
-	sha256sums = a42c4c6bcbb4bc5295f87f1c57cea2aa70e2fe209b61f99f6281021ad6eb4138
+	source = lexington-1.78.1.tar.gz::https://github.com/LaPingvino/lexington/archive/refs/tags/v1.78.1.tar.gz
+	sha256sums = c4ba68b9a1f9ab95ab210540628423150b255ac025ecd4cdccf42b8b69ef0a33
 
 pkgname = lexington
