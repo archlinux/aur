@@ -1,7 +1,7 @@
 # Maintainer: Rasi <rasi@xssn.at>
 
 pkgname=dropwatch-music
-pkgver=0.1.7
+pkgver=0.1.8
 pkgrel=1
 pkgdesc='Shows which albums by the artists in your music library you are missing'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ makedepends=('go>=2:1.27')
 conflicts=('dropwatch')
 backup=('etc/dropwatch.env')
 source=("dropwatch-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('27c9969a3efc9eb07cda3e90b6c7574af36762ac8511a66083cadf6167e1cb53')
+sha256sums=('e8482a303cecebf2b023a28b8ca4fc61152d954199d4bfc2182af1147ae45548')
 
 prepare() {
   cd "dropwatch-$pkgver"
