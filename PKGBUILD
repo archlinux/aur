@@ -1,18 +1,20 @@
 # Maintainer: cantosun99 <privat at cantosun dot de>
 pkgname=vllm-xpu
-pkgver=0.34.0
+pkgver=0.35.0
 pkgrel=1
 pkgdesc="vLLM optimized for Intel Arc GPUs"
 arch=('x86_64')
 url="https://github.com/vllm-project/vllm"
 license=('MIT')
-# python311 is required because vLLM and Triton XPU explicitly reject Python 3.14
-depends=('python311' 'intel-compute-runtime' 'level-zero-loader' 'intel-gmmlib' 'intel-deep-learning-essentials')
-makedepends=('python311' 'cmake' 'ninja' 'gcc' 'curl')
+# vLLM 0.34.0 supports Python >=3.11,<3.15, and the XPU stack (torch 2.15.0+xpu,
+# triton 3.9.0+xpu, vllm_xpu_kernels) ships wheels for Python 3.14, so we use
+# the system Python.
+depends=('python' 'intel-compute-runtime' 'level-zero-loader' 'intel-gmmlib' 'intel-deep-learning-essentials')
+makedepends=('python' 'cmake' 'ninja' 'gcc' 'curl')
 provides=('vllm')
 conflicts=('vllm')
 source=("vllm-${pkgver}.tar.gz::https://github.com/vllm-project/vllm/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('d4f23d572f496908a4b47b595f7de360911664fb90d2d6c5d1349ca45bf699f2')
+sha256sums=('26a02ee58bf51eef107d7e96a1579b2fb5a38479b28555a45bfbf204e7367b0f')
 install=$pkgname.install
 
 build() {
@@ -48,9 +50,9 @@ package() {
   export SETUPTOOLS_SCM_PRETEND_VERSION=$pkgver
 
   # Create an isolated virtual environment directly in the install prefix.
-  # We use --without-pip just in case Arch's python311 split package removed ensurepip.
+  # We use --without-pip to avoid relying on the interpreter's bundled ensurepip.
   # This perfectly bypasses PEP 668 (EXTERNALLY-MANAGED) restrictions!
-  /usr/bin/python3.11 -m venv --without-pip "$pkgdir/opt/vllm-xpu"
+  /usr/bin/python3 -m venv --without-pip "$pkgdir/opt/vllm-xpu"
 
   # Download and install pip directly into the isolated venv
   curl -sS https://bootstrap.pypa.io/get-pip.py | "$pkgdir/opt/vllm-xpu/bin/python"
@@ -69,7 +71,7 @@ package() {
   fi
 
   # Install XPU specific requirements.
-  # We force the extra index URL to guarantee pip finds triton==3.7.2+xpu!
+  # We force the extra index URL to guarantee pip finds triton==3.9.0+xpu!
   if [ -n "$_req_file" ]; then
     $_pip install -v --extra-index-url https://wheels.vllm.ai/xpu/ -r "$_req_file"
   fi
