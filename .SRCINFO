@@ -1,0 +1,22 @@
+pkgbase = ultrarig-installer-blackbox-bin
+	pkgdesc = Unofficial package of the UltraRig firmware installer for the Black Box (beta). Support: https://github.com/manuaguirre9/ultrarig
+	pkgver = 14.1
+	pkgrel = 1
+	url = https://ultrarig.app
+	arch = x86_64
+	license = LicenseRef-PolyForm-Strict-1.0.0
+	depends = polkit
+	depends = fontconfig
+	depends = freetype2
+	depends = libxft
+	depends = libxss
+	depends = libxext
+	depends = libxrender
+	depends = systemd-libs
+	depends = zlib
+	options = !strip
+	options = !debug
+	source = https://github.com/manuaguirre9/ultrarig/releases/download/alpha14.1-blackbox/UltraRig-alpha14.1-blackbox-linux-x64.tar.gz
+	sha256sums = df6f77a1acf84c53be64c060deb1a27ae015988d2197c723c34a6f4c020060cb
+
+pkgname = ultrarig-installer-blackbox-bin
