@@ -1,17 +1,18 @@
 pkgbase = librelinkupdesktop-bin
-	pkgdesc = A desktop application that fetches your blood sugar from LibreLinkUp.(Prebuilt version.Use system-wide electron)
-	pkgver = 0.1.16
+	pkgdesc = A desktop application that fetches your blood sugar from LibreLinkUp.
+	pkgver = 0.1.17
 	pkgrel = 1
-	url = https://crazymarvin.com/librelinkupdesktop/
+	url = https://crazymarvin.com/librelinkupdesktop
 	arch = x86_64
 	license = Apache-2.0
-	makedepends = asar
-	depends = electron34
-	provides = librelinkupdesktop=0.1.16
+	depends = electron45
+	provides = librelinkupdesktop=0.1.17
 	conflicts = librelinkupdesktop
-	source = librelinkupdesktop-0.1.16.deb::https://github.com/Crazy-Marvin/LibreLinkUpDesktop/releases/download/v0.1.16/LibreLinkUpDesktop-0.1.16-amd64.deb
+	source = librelinkupdesktop-0.1.17.deb::https://github.com/Crazy-Marvin/LibreLinkUpDesktop/releases/download/v0.1.17/LibreLinkUpDesktop-0.1.17-amd64.deb
+	source = librelinkupdesktop.js
 	source = librelinkupdesktop.sh
-	sha256sums = b4ce0f81493bf5b3c1a3198da725fb04359b913d03400b3bfbabb1e450063754
-	sha256sums = a774c2f54fbbeeaac3cefc0f7250796d30c86d27f0fd40b7eaf9c0fdb021623d
+	sha256sums = c6fcadf638f9980259047a426eeb9a4f8aeffcf092025e3a42cceb541bd29344
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = librelinkupdesktop-bin
