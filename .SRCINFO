@@ -1,6 +1,6 @@
 pkgbase = go-bin
 	pkgdesc = Go programming language (binary release)
-	pkgver = 1.27.4
+	pkgver = 1.27.5
 	pkgrel = 1
 	url = https://go.dev/
 	arch = x86_64
@@ -12,11 +12,11 @@ pkgbase = go-bin
 	conflicts = go
 	options = !strip
 	options = staticlibs
-	source_x86_64 = https://go.dev/dl/go1.27.4.linux-amd64.tar.gz
-	sha256sums_x86_64 = 7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840
-	source_aarch64 = https://go.dev/dl/go1.27.4.linux-arm64.tar.gz
-	sha256sums_aarch64 = 3392582988a273a87ab5043ee1b2c9c17a2c3c00580bf9326c47a2e0aaaeac92
-	source_armv7h = https://go.dev/dl/go1.27.4.linux-armv6l.tar.gz
-	sha256sums_armv7h = e50964c41c6e187375387939e2f380de7250eba44e2259dfeb75c540d9d585c3
+	source_x86_64 = https://go.dev/dl/go1.27.5.linux-amd64.tar.gz
+	sha256sums_x86_64 = 174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91
+	source_aarch64 = https://go.dev/dl/go1.27.5.linux-arm64.tar.gz
+	sha256sums_aarch64 = 6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb
+	source_armv7h = https://go.dev/dl/go1.27.5.linux-armv6l.tar.gz
+	sha256sums_armv7h = 405cb7f96e3be002c3751cff0ee4ac18a64358e3bb7c4a33321e91efbaca8b66
 
 pkgname = go-bin
