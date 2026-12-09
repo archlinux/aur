@@ -1,6 +1,6 @@
 pkgbase = easyeditor-bin
 	pkgdesc = An easy markdown editor that allows you to write MarkDown (MD) and preview it in real-time. You can save, load .md files and export to PDF.
-	pkgver = 2.5.1
+	pkgver = 2.6.0
 	pkgrel = 1
 	url = https://www.easyeditor.co.uk/
 	arch = aarch64
@@ -8,13 +8,14 @@ pkgbase = easyeditor-bin
 	license = LicenseRef-custom
 	depends = webkit2gtk-4.1
 	depends = gtk3
-	provides = easyeditor=2.5.1
+	depends = openssl-3
+	provides = easyeditor=2.6.0
 	conflicts = easyeditor
-	source = LICENSE-2.5.1::https://raw.githubusercontent.com/gcclinux/Easyeditor/v2.5.1/LICENSE
+	source = LICENSE-2.6.0::https://raw.githubusercontent.com/gcclinux/Easyeditor/v2.6.0/LICENSE
 	sha256sums = 77abfe2cc9f9b4df31d727b9b200e35ba5cd3080114d299f5df6cd089dc121de
-	source_aarch64 = easyeditor-2.5.1-aarch64.rpm::https://github.com/gcclinux/Easyeditor/releases/download/v2.5.1/easyeditor-2.5.1-1.aarch64.rpm
-	sha256sums_aarch64 = 47eaada5d0a37dc617a57407a9cd4072155d5cc41f9dd81eabff4d3f6968b309
-	source_x86_64 = easyeditor-2.5.1-x86_64.rpm::https://github.com/gcclinux/Easyeditor/releases/download/v2.5.1/easyeditor-2.5.1-1.x86_64.rpm
-	sha256sums_x86_64 = ff4dd65e44519fcd82a91a8c96b1675dac55988b479bff68a331b97ec6b94c4f
+	source_aarch64 = easyeditor-2.6.0-aarch64.deb::https://github.com/gcclinux/Easyeditor/releases/download/v2.6.0/easyeditor_2.6.0_arm64.deb
+	sha256sums_aarch64 = fe5f267e284157c1bb2b61d46f25b87c3c643c065064f15bfde78e4d3364e4bd
+	source_x86_64 = easyeditor-2.6.0-x86_64.deb::https://github.com/gcclinux/Easyeditor/releases/download/v2.6.0/easyeditor_2.6.0_amd64.deb
+	sha256sums_x86_64 = 313a52f3ad2d9cf4f408faaf658e2df1700a49b2bb7977c828fad490acf20c2c
 
 pkgname = easyeditor-bin
