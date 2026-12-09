@@ -1,6 +1,6 @@
 pkgbase = craft-launcher-bin
 	pkgdesc = The Craft App Launcher (prebuilt binary)
-	pkgver = 0.20.7
+	pkgver = 0.20.8
 	pkgrel = 1
 	url = https://github.com/storytold/craft-launcher
 	arch = x86_64
@@ -25,11 +25,11 @@ pkgbase = craft-launcher-bin
 	conflicts = artcraft-launcher
 	conflicts = artcraft-launcher-git
 	options = !strip
-	source_x86_64 = artcraft-launcher-0.20.7-linux-x86_64.tar.gz::https://github.com/storytold/craft-launcher/releases/download/v0.20.7/artcraft-launcher-0.20.7-linux-x86_64.tar.gz
-	sha256sums_x86_64 = fd93a1ade2b939fab2a7539b5ec8174fc46c8f70490c0a593c4d37bdbd3ca9a6
-	source_aarch64 = artcraft-launcher-0.20.7-linux-aarch64.tar.gz::https://github.com/storytold/craft-launcher/releases/download/v0.20.7/artcraft-launcher-0.20.7-linux-aarch64.tar.gz
+	source_x86_64 = artcraft-launcher-0.20.8-linux-x86_64.tar.gz::https://github.com/storytold/craft-launcher/releases/download/v0.20.8/artcraft-launcher-0.20.8-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 55db2168ccab75696926c21dc5f30ce513a0d6d04c299db4b06e7621f781be4c
+	source_aarch64 = artcraft-launcher-0.20.8-linux-aarch64.tar.gz::https://github.com/storytold/craft-launcher/releases/download/v0.20.8/artcraft-launcher-0.20.8-linux-aarch64.tar.gz
 	depends_aarch64 = libxcb
 	optdepends_aarch64 = vulkan-icd-loader: GPU-accelerated rendering
-	sha256sums_aarch64 = f56f25ffe8eae4bdb96bb6cf2ff8a762dfae829df903e52a16c95cf0ee6164e6
+	sha256sums_aarch64 = 58e1a7a6547bf4015ef37c3011563c6b2f4b0678292265315384c84152b9b45c
 
 pkgname = craft-launcher-bin
