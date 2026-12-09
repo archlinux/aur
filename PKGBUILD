@@ -21,8 +21,8 @@ pkgdesc="KreativeKorp's Apple Lisa font bundle: Empty Folders, Engelbart, Paper 
 arch=('any')
 url='https://www.kreativekorp.com/software/fonts/retro/'
 license=('custom:relay-fonts-1.2f')
-depends=('xorg-fonts-encodings')
 
+# pkglint: ignore=PB106
 DLAGENTS=('https::/usr/bin/curl -qgb "" -fLC - --retry 3 --retry-delay 3 -A Mozilla -o %o %u')
 
 source=(
