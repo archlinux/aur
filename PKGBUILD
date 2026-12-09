@@ -2,7 +2,7 @@
 
 pkgname=python-demangle
 _pkgname=demangle
-pkgver=0.9.6
+pkgver=0.9.7
 pkgrel=1
 pkgdesc="Read mangled symbol names in pure Python"
 arch=(any)
@@ -18,7 +18,7 @@ makedepends=(
 )
 checkdepends=(python-pytest)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('385c0d13dd7fc9b408aad835533a45f79b2944b0960e03d2f0df470826b21ada')
+sha256sums=('c124bcf44788b164caad5f56851bec580595a39aec4da015ff67d4cb3d994efa')
 
 build() {
     cd "$_pkgname-$pkgver"

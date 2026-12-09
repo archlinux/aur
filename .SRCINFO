@@ -1,6 +1,6 @@
 pkgbase = python-demangle
 	pkgdesc = Read mangled symbol names in pure Python
-	pkgver = 0.9.6
+	pkgver = 0.9.7
 	pkgrel = 1
 	url = https://github.com/r0ny123/demangle
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = python-demangle
 	makedepends = python-setuptools
 	makedepends = python-wheel
 	depends = python
-	source = python-demangle-0.9.6.tar.gz::https://github.com/r0ny123/demangle/archive/v0.9.6.tar.gz
-	sha256sums = 385c0d13dd7fc9b408aad835533a45f79b2944b0960e03d2f0df470826b21ada
+	source = python-demangle-0.9.7.tar.gz::https://github.com/r0ny123/demangle/archive/v0.9.7.tar.gz
+	sha256sums = c124bcf44788b164caad5f56851bec580595a39aec4da015ff67d4cb3d994efa
 
 pkgname = python-demangle
