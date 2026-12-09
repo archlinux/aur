@@ -9,7 +9,7 @@ _alias=runed
 pkgname=${_appname}-bin
 pkgdesc="An editor-first, agent-ready terminal workspace for software development"
 
-pkgver=0.4.5
+pkgver=0.5.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -31,8 +31,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.txz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_edition}-${_gitversion}-${_barch[0]}.tar.xz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.txz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_edition}-${_gitversion}-${_barch[1]}.tar.xz")
-sha256sums_x86_64=('25301e070855dbfab4bce906b6fc74440bb3006ea93789ff1457cd1910cb3b1c')
-sha256sums_aarch64=('b8425c7d9da388538dc895cd0f28f358287331be4e0ee9ebb34a3b5907173ee2')
+sha256sums_x86_64=('f217f46f66f67ac82e974f13958a858882309e633c50d276ba2b942128a15d5c')
+sha256sums_aarch64=('df1f268f74d71111019343d8886a4d114b25f960edd561f35b970ad596f82522')
 
 
 case ${CARCH} in
