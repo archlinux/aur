@@ -1,6 +1,6 @@
 pkgbase = prowlarr-nightly-bin
 	pkgdesc = Indexer manager/proxy for usenet and torrent users (nightly builds)
-	pkgver = 3.2.0.5848
+	pkgver = 3.2.1.5852
 	pkgrel = 1
 	url = https://prowlarr.com
 	install = prowlarr.install
@@ -46,11 +46,11 @@ pkgbase = prowlarr-nightly-bin
 	sha256sums = 0c9d7cda701395a8ddb708c111de58437543485702de23e23a0164a162a53bbc
 	sha256sums = ee61f5621eae6ab932fb093a4f75a0ab11bf9e3ca829f0d34c25014f68aeff7d
 	sha256sums = 75591d19518bafc60862c60848ecad84f92c7f2b47b2b4eeafcbbbd650a43043
-	source_x86_64 = Prowlarr.nightly.3.2.0.5848.linux-core-x64.tar.gz::https://prowlarr.servarr.com/v1/update/nightly/updatefile?version=3.2.0.5848&os=linux&runtime=netcore&arch=x64
-	sha256sums_x86_64 = c009afe1f99827e76de7d64353f00b926e1d2133f13daba1076d6514810d99bb
-	source_aarch64 = Prowlarr.nightly.3.2.0.5848.linux-core-arm64.tar.gz::https://prowlarr.servarr.com/v1/update/nightly/updatefile?version=3.2.0.5848&os=linux&runtime=netcore&arch=arm64
-	sha256sums_aarch64 = 657e78a179c55bef5b4a388f63a21e4a30b67a67f7af162434347e2270aa78c7
-	source_armv7h = Prowlarr.nightly.3.2.0.5848.linux-core-arm.tar.gz::https://prowlarr.servarr.com/v1/update/nightly/updatefile?version=3.2.0.5848&os=linux&runtime=netcore&arch=arm
-	sha256sums_armv7h = b544fa7f869b95a2d577580a1566f4c47f1eed819eae674b176a5981b36bd208
+	source_x86_64 = Prowlarr.nightly.3.2.1.5852.linux-core-x64.tar.gz::https://prowlarr.servarr.com/v1/update/nightly/updatefile?version=3.2.1.5852&os=linux&runtime=netcore&arch=x64
+	sha256sums_x86_64 = 8875a2d5a32af3c9e65dbed503a672727a1c88b09ba6b0b6c77f920761986167
+	source_aarch64 = Prowlarr.nightly.3.2.1.5852.linux-core-arm64.tar.gz::https://prowlarr.servarr.com/v1/update/nightly/updatefile?version=3.2.1.5852&os=linux&runtime=netcore&arch=arm64
+	sha256sums_aarch64 = ac9efe721051ebb869ce95529a2cf9a814d81da246de63c75c6f0e33062f50f2
+	source_armv7h = Prowlarr.nightly.3.2.1.5852.linux-core-arm.tar.gz::https://prowlarr.servarr.com/v1/update/nightly/updatefile?version=3.2.1.5852&os=linux&runtime=netcore&arch=arm
+	sha256sums_armv7h = 67ec01038121b2c155840e4cbb597ef12976841307f6450cd021ede0bb0c861a
 
 pkgname = prowlarr-nightly-bin
