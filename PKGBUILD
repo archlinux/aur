@@ -21,7 +21,7 @@ package() {
 
   # Move Data to Package Directory
   mkdir -p "${pkgdir}/opt"
-  cp -r main "${pkgdir}/opt/iortcw-data"
+  cp -R main "${pkgdir}/opt/iortcw-data"
   cp sp_pak2.pk3 "${pkgdir}/opt/iortcw-data"
   cp mp_pak1.pk3 "${pkgdir}/opt/iortcw-data"
   cp mp_pak2.pk3 "${pkgdir}/opt/iortcw-data"
