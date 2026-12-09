@@ -41,7 +41,7 @@ _archive="crewAI-$pkgver"
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz"
         textual-runtime.patch check-textual-runtime.py)
 sha256sums=('25958f08d1bde58095f243fab9a14adba11b67f4b6e669ef4b1661b4c869a456'
-            'e92512e9fb5f7934a041651ce76e36b799cb55cdac86459fd187893434db017f'
+            'e740ed8387ec178203e16019637ba9dd6bf227f6d3a98c98ba756de5a1b67c59'
             'fa7e5b5bbd68aebaa49fc2dd15d731c467a2adc46a4ca2bd17fda47400ea8585')
 
 prepare() {
