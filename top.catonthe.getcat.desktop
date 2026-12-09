@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=GetCat
+Comment=Native HTTP API client
+Comment[zh_CN]=原生 HTTP 接口调试客户端
+Comment[ja]=ネイティブ HTTP API クライアント
+Exec=getcat
+Icon=getcat
+Terminal=false
+Categories=Development;Network;
+Keywords=http;api;rest;request;
+StartupWMClass=top.catonthe.getcat
