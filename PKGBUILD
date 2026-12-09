@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A pure Rust CLI, and desktop application for encrypting and decrypting files and folders using password-based or key-pair-based encryption"
 
-pkgver=0.4.1
+pkgver=0.5.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,10 +30,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-cli-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-cli-${_barch[0]}.tar.gz"
 			   "${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.deb")
-sha256sums=('0ae489911263cb937d0050fe3492d1a1c786f3e813537adb8e2590676f496ae3'
+sha256sums=('f9ec0c41306fdc89338bea07c7728dbc529a81695f8d2754ac5b9bfbf6cba605'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('db2053ad9b887303e606eb6f087aaea25028807b328d96429e69f6f543a03836'
-                   '9ce37f4dcf3ecff7f29e331c5f411f94d71455bcc2b7e2c87cc085b04b64f2ca')
+sha256sums_x86_64=('f00872ccf5b2a13db25e984f76e939c7a9323489038a0e98b29a5e92544a6b3e'
+                   'eb674e7d4bc873fc112a4d85b49c94a0b431a439cdbeb5dfcb6bc804e77a42e5')
 
 
 prepare() {
