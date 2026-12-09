@@ -1,7 +1,7 @@
 pkgbase = synaxis-bin
 	pkgdesc = Matrix homeserver serving several server names from one deployment, a fork of Synapse (prebuilt)
-	pkgver = 0.1.0+synapse.1.166.0
-	pkgrel = 2
+	pkgver = 0.2.0+synapse.1.167.0
+	pkgrel = 1
 	url = https://github.com/Haven-Organization/synaxis
 	install = synapse.install
 	arch = x86_64
@@ -56,15 +56,15 @@ pkgbase = synaxis-bin
 	optdepends = python-hiredis
 	optdepends = python-pyicu: Improve user search for international display names
 	optdepends = python-authlib: OpenID SSO support
-	provides = synaxis=0.1.0+synapse.1.166.0
-	provides = matrix-synapse=1.166.0
+	provides = synaxis=0.2.0+synapse.1.167.0
+	provides = matrix-synapse=1.167.0
 	conflicts = synaxis
 	conflicts = matrix-synapse
-	noextract = synaxis-0.1.0+synapse.1.166.0-2-x86_64.pkg.tar.zst
+	noextract = synaxis-0.2.0+synapse.1.167.0-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
 	backup = etc/synapse/log_config.yaml
-	source = synaxis-0.1.0+synapse.1.166.0-2-x86_64.pkg.tar.zst::https://github.com/Haven-Organization/synaxis/releases/download/synaxis-v0.1.0+synapse.1.166.0/synaxis-0.1.0+synapse.1.166.0-2-x86_64.pkg.tar.zst
-	sha256sums = b8b75d8d9ce3b9ca34aa3cfd7e1b10184115a5b529592ff701d65fc4fddd586f
+	source = synaxis-0.2.0+synapse.1.167.0-1-x86_64.pkg.tar.zst::https://github.com/Haven-Organization/synaxis/releases/download/synaxis-v0.2.0+synapse.1.167.0/synaxis-0.2.0+synapse.1.167.0-1-x86_64.pkg.tar.zst
+	sha256sums = bfe2c2ee97372be89a10796193eeb6e9b77e01b063f69eb6a03ceeebf058c687
 
 pkgname = synaxis-bin

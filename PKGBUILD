@@ -16,12 +16,12 @@
 # release when Arch moves to a new Python.
 
 pkgname=synaxis-bin
-_synaxisver=0.1.0
-_synapsever=1.166.0
-_relpkgrel=2
+_synaxisver=0.2.0
+_synapsever=1.167.0
+_relpkgrel=1
 _python=3.14
 pkgver=${_synaxisver}+synapse.${_synapsever}
-pkgrel=2
+pkgrel=1
 pkgdesc="Matrix homeserver serving several server names from one deployment, a fork of Synapse (prebuilt)"
 url="https://github.com/Haven-Organization/synaxis"
 provides=("synaxis=$pkgver" "matrix-synapse=$_synapsever")
@@ -90,7 +90,7 @@ install=synapse.install
 _file="synaxis-$pkgver-$_relpkgrel-x86_64.pkg.tar.zst"
 source=("$_file::https://github.com/Haven-Organization/synaxis/releases/download/synaxis-v$pkgver/$_file")
 noextract=("$_file")
-sha256sums=('b8b75d8d9ce3b9ca34aa3cfd7e1b10184115a5b529592ff701d65fc4fddd586f')
+sha256sums=('bfe2c2ee97372be89a10796193eeb6e9b77e01b063f69eb6a03ceeebf058c687')
 
 package() {
   # The release file is itself a pacman package: take its files, and let
