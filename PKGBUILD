@@ -14,7 +14,7 @@
 
 pkgname=pila-desktop
 epoch=1
-pkgver=0.13.0.r1630.gd0b3ca9
+pkgver=0.14.0.r1652.gb393012
 pkgrel=1
 pkgdesc='Pila with a desktop: its settings app, default wallpaper, bar, launcher, notifications, lock and keys'
 arch=(any)
