@@ -1,0 +1,14 @@
+pkgbase = monke
+	pkgdesc = return to monke with tui typing tests
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/GitanElyon/monke
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	provides = monke
+	conflicts = monke
+	source = monke-0.1.0.tar.gz::https://static.crates.io/crates/monke/monke-0.1.0.crate
+	sha256sums = c8238fded9497131b048e417727ac42e65ca7dfcde01144ef4d35b98cc7dc2e2
+
+pkgname = monke
