@@ -11,7 +11,7 @@ _appname=tp
 pkgname=${_cratename}
 pkgdesc="A colorful htop/btop-style system monitor TUI"
 
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 _pkgvername=${pkgver}
 
@@ -29,7 +29,7 @@ provides=("${_appname}")
 conflicts=("${_pkgname}")
 
 source=("${_pkgname}-${_pkgvername}.crate::https://crates.io/api/v1/crates/${_cratename}/${_pkgvername}/download")
-sha256sums=('a444065e737440f960518a4fbd3537c14186c118fedcc653793c9c4cc76920b6')
+sha256sums=('247d5a1d2dd8f4267ca23ca399c35d776400f11efe1f026c07c498494055fcf3')
 
 
 build() {
