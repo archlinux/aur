@@ -4,7 +4,7 @@
 # MIT license. See LICENSE.packaging.
 
 pkgname=openshell-bin
-pkgver=0.1.11
+pkgver=0.1.12
 pkgrel=1
 pkgdesc='The safe, private runtime for autonomous AI agents.'
 arch=('x86_64' 'aarch64')
@@ -52,17 +52,17 @@ source_aarch64=(
 sha256sums=('d07c0367e2861e7fe70fa1b679f879f4fa2f9138ade4457d44ecf8b2e135bb45'
             'd789ba97dcc0a82122dc3fb6672486602ce6332c2a4e6478d02e618725581fe1'
             'd0fde0899d0df90c5bf2dc0054b8bcbe701198e3643239ffe77bd6a164c23d35'
-            '4fcc915b245f4813d72ee5afea54b32fa668fa8f3e470f7f9bc97f96e3e169b6'
+            'e15ef60ca905b18e016a06ba1c7ec52f9ab3a28b96fc03b1e62b9867d1dcd589'
             '707c93399d6af66b8f4479e5c9a4e1958958f883324f033aa7eae8d2708b8c13'
             'b21382e3e0ce1f394e66eca7ef8903c36214c9c267c5784d1ad58d96a1e6b95a')
-sha256sums_x86_64=('2e967c253b3dcd1a2e8a46d1fba87204e47959c3afa4bea5bd53d48e57481c00'
-                   'c8b298875cbcdaaf35227e081194db21ad65944e5da2814f31c1583d563a9b2a'
-                   '74205a8435b64313ccb9aae22822d2536763f6d4ff894a712c40a3c79e915279'
-                   '397a9b6dacec67be66b4397017e4d7eed71f3e6e5887be3cc7635d49b3b6e28d')
-sha256sums_aarch64=('d1aa7dc4c729ca40eece0491405120c545bc3e23150623a76c53ac3711e007b8'
-                    '924892e157eda4a886b1eacb5587872218f1118d9fb8ff1aee38b88edaa7fca1'
-                    'add9c6de47a099e9b963a8bfd4a467e03dd0528d393d27d34beca62f81770d56'
-                    'e1a04b78645c1fbd7b8c18cf2767ad339f770f423b242309761ee1ee44322c40')
+sha256sums_x86_64=('c7a405a031cd2900d04a6489980a01653b6adac003b821dba0d5cc0e46240b5d'
+                   '7bc66d05fce1f374f5d1b3a03b85ffb3feeb89a90c3caec60fed597b7577b6b5'
+                   '7e6c96f67a13edbbc6f2c7e15ba449301e8279757e22c9c0bc8c94735d3a994e'
+                   'df6795e74153642dfcb41b4ea385029c9eff74f82f0acfc24cdd0f340a72fa46')
+sha256sums_aarch64=('8eb74835466f39ca82d053462441680704b858410eacc42a9d5d9b735ea9f6bd'
+                    'bff0f1361bcf15a30f87785aff6ae8882ed9a087662b0a57edb7fd008fdc1599'
+                    '07843e91676a078374b538fea167e7b2617215a7fb13426b10b3329718d43314'
+                    'be0f8bf2e8372c045631424a1254cd7f22259cb6dc2a7f4c768cd0dd2ddf9e13')
 
 build() {
   pandoc -s -t man "$srcdir/openshell-$pkgver.1.md" -o "$srcdir/openshell.1"
