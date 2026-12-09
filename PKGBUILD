@@ -24,8 +24,8 @@ checkdepends=(
   "aspnet-runtime-$_dotnetsdkver"
   procps-ng # pkill, which stops the test proxy after the tests
 )
-# The commit the package was published from (tag Azure.Identity_1.21.0), and the official build of
-# it, see the file version 1.2100.26.21009 of its assemblies (encoding the date and build number)
+# The commit the package was published from, and the official build of it, whose date and build
+# number the file version of its assemblies encodes
 _commit="f7400e4471111bf7f2154834022786119acbdd77"
 _officialbuildid="20260410.9"
 # The recordings the tests play back, which upstream keeps in a separate repository, see
