@@ -2,7 +2,7 @@
 
 pkgbase=puppeteer
 pkgname=($pkgbase{,-core}) #,-chromium,-firefox})
-pkgver=26.0.0
+pkgver=26.1.0
 pkgrel=1
 pkgdesc='JavaScript API for Chrome and Firefox'
 arch=(any)
@@ -15,8 +15,8 @@ _archive2="$pkgbase-core-$pkgver"
 source=("https://registry.npmjs.org/$pkgbase/-/$_archive1.tgz"
         "https://registry.npmjs.org/$pkgbase-core/-/$_archive2.tgz")
 noextract=("$_archive.tgz")
-sha256sums=('08393050cca67430b0b4c329b1c098db31e4dcf4f6c387221028727877661780'
-            '787aeff55c34f9979344fd123a00aeae9730e6d328cd02c651b3283b20cbc9b0')
+sha256sums=('c01b359613d87e818cee11b7a53d678dee8519aa89bcef6a6b9b3aeae88e8f75'
+            '71872299b017314184c66d0369a2a234de1b2dd5ddb65f0c9adbdc8c4f1c49f3')
 
 _npm_i() {
 	npm install --no-audit --no-fund -g --prefix "$pkgdir/usr" "$1.tgz"
