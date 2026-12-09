@@ -1,0 +1,25 @@
+pkgbase = gitmoire-bin
+	pkgdesc = Gitmoire desktop Git client (official Linux binary)
+	pkgver = 1.0.2
+	pkgrel = 1
+	url = https://gitmoire.dev
+	arch = x86_64
+	license = LicenseRef-custom
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	depends = libayatana-appindicator
+	depends = libglvnd
+	depends = libxkbcommon
+	depends = mesa
+	depends = openssl
+	depends = git
+	provides = gitmoire=1.0.2
+	conflicts = gitmoire
+	options = !strip
+	options = !debug
+	source = LICENSE
+	source = https://github.com/davidsmorais/gitmoire/releases/download/v1.0.2/gitmoire_1.0.2_amd64.deb
+	sha256sums = da494c3c925a640d2b372124de3b00140fded0de1aaf2a89501c2c348cc3e817
+	sha256sums = 2879057d30205f8773eb2b67e2607917d8e0bd12ba5611bcd568d21a65a7a679
+
+pkgname = gitmoire-bin
