@@ -2,7 +2,7 @@
 
 pkgname=tunnelmole-client
 _npmname=tunnelmole
-pkgver=2.4.3
+pkgver=2.4.4
 pkgrel=1
 pkgdesc="Expose local servers to the internet through Tunnelmole"
 arch=('any')
@@ -12,7 +12,7 @@ depends=('nodejs')
 makedepends=('npm')
 source=("${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${_npmname}/-/tunnelmole-${pkgver}.tgz")
 noextract=("${pkgname}-${pkgver}.tgz")
-sha256sums=('092b60bcba1fbfd65d91ef69a173c9fc799b45780dcdbc00c17dc617fa8f27f1')
+sha256sums=('87d84aa97b96bd68f2d0c104548cdbaf05040315123b4004d7df01b0c1701891')
 
 package() {
   npm install -g --cache "${srcdir}/npm-cache" --prefix "${pkgdir}/usr" "${srcdir}/${pkgname}-${pkgver}.tgz"
