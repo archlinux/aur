@@ -1,5 +1,5 @@
 pkgbase = aurodle-git
-	pkgver = r414.deafaaf
+	pkgver = r468.326196b
 	pkgrel = 1
 	url = https://github.com/rmarquis/aurodle
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgname = aurodle-git
 	conflicts = aurodle
 
 pkgname = pacsaur-git
-	pkgdesc = pacman's command line for official and AUR packages, built on aurodle
+	pkgdesc = An AUR helper that uses pacman's syntax
 	depends = aurodle
 	depends = git
 	depends = pacman

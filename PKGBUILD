@@ -2,7 +2,7 @@
 _pkgname=aurodle
 pkgbase=$_pkgname-git
 pkgname=('aurodle-git' 'pacsaur-git')
-pkgver=r414.deafaaf
+pkgver=r468.326196b
 pkgrel=1
 arch=('x86_64')
 url="https://github.com/rmarquis/aurodle"
@@ -52,7 +52,7 @@ package_aurodle-git() {
 }
 
 package_pacsaur-git() {
-    pkgdesc="pacman's command line for official and AUR packages, built on aurodle"
+    pkgdesc="An AUR helper that uses pacman's syntax"
     # pacsaur does not run aurodle, but its man page and setup rely on it.
     depends=('aurodle' 'git' 'pacman')
     provides=('pacsaur')
