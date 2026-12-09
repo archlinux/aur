@@ -1,6 +1,6 @@
 # Maintainer: robertfoster
 pkgname=abyss-engine-git
-pkgver=r72.885eea0
+pkgver=r254.bf1feb3
 pkgrel=1
 pkgdesc="A game engine designed to run games similar to 2000's style ARPGs such as Diablo II"
 arch=('x86_64')
@@ -52,7 +52,7 @@ package() {
     cmake --install .
 
   mkdir -p "${pkgdir}/usr/share"
-  cp -r "${srcdir}/opendiablo2" \
+  cp -R "${srcdir}/opendiablo2" \
     "${pkgdir}/usr/share/opendiablo2"
 
   install -Dm755 "${srcdir}/opendiablo2.sh" \
