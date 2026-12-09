@@ -1,18 +1,18 @@
 pkgbase = raylib-wayland
 	pkgdesc = Simple and easy-to-use game programming library. Wayland backend
 	pkgver = 6.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.raylib.com
 	arch = x86_64
 	license = Zlib
 	makedepends = cmake
 	makedepends = git
-	makedepends = vulkan-headers
 	makedepends = wayland-protocols
+	makedepends = sdl3
 	depends = wayland
 	depends = libxkbcommon
 	depends = glu
-	depends = glfw
+	depends = sdl3
 	provides = raylib
 	conflicts = raylib
 	source = git+https://github.com/raysan5/raylib#tag=6.2

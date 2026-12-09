@@ -3,13 +3,13 @@
 _pkgname=raylib
 pkgname=$_pkgname-wayland
 pkgver=6.2
-pkgrel=1
+pkgrel=2
 pkgdesc='Simple and easy-to-use game programming library. Wayland backend'
 arch=(x86_64)
 url='https://www.raylib.com'
 license=(Zlib)
-depends=(wayland libxkbcommon glu glfw)
-makedepends=(cmake git vulkan-headers wayland-protocols)
+depends=(wayland libxkbcommon glu sdl3)
+makedepends=(cmake git wayland-protocols sdl3)
 provides=($_pkgname)
 conflicts=($_pkgname)
 source=("git+https://github.com/raysan5/raylib#tag=$pkgver")
@@ -25,9 +25,7 @@ build() {
     -D CMAKE_INSTALL_LIBDIR=lib \
     -D CMAKE_INSTALL_PREFIX=/usr \
     -D OpenGL_GL_PREFERENCE=GLVND \
-    -D PLATFORM=Desktop \
-    -D USE_EXTERNAL_GLFW=ON \
-    -D GLFW_BUILD_WAYLAND=ON \
+    -D PLATFORM=SDL \
     -D WITH_PIC=ON \
     -S $_pkgname \
     -W no-dev
