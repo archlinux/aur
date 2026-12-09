@@ -18,7 +18,7 @@ optdepends=(
   'xdg-utils: open links with xdg-open'
 )
 provides=('datacraft')
-conflicts=('datacraft-git')
+conflicts=('datacraft')
 source=(
   "epaint_default_fonts-0.36.2.tar.gz::https://static.crates.io/crates/epaint_default_fonts/epaint_default_fonts-0.36.2.crate"
   "Inter-LICENSE.txt::https://raw.githubusercontent.com/rsms/inter/v3.19/LICENSE.txt"
