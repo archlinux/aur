@@ -2,7 +2,7 @@
 # Contributor: Magnus Bjerke Vik <mbvett@gmail.com>
 
 pkgname=docker-credential-pass
-pkgver=0.9.13
+pkgver=0.9.14
 pkgrel=1
 pkgdesc='Store docker credentials using the Standard Unix Password Manager (pass)'
 arch=(x86_64)
@@ -12,11 +12,11 @@ depends=('pass')
 makedepends=('go')
 _gourl='github.com/docker/docker-credential-helpers'
 source_x86_64=(
-  "docker-credential-helpers-v${pkgver}.tar.gz::https://github.com/docker/docker-credential-helpers/archive/refs/tags/v0.9.13.tar.gz"
-  'LICENSE::https://raw.githubusercontent.com/docker/docker-credential-helpers/v0.9.13/LICENSE'
+  "docker-credential-helpers-v${pkgver}.tar.gz::https://github.com/docker/docker-credential-helpers/archive/refs/tags/v0.9.14.tar.gz"
+  'LICENSE::https://raw.githubusercontent.com/docker/docker-credential-helpers/v0.9.14/LICENSE'
 )
 sha256sums_x86_64=(
-  'b5bdcd9fe7539cbb4feb90aaf734e76c1232cd9ec5f0c976ad549657f53d7048'
+  '21c950f59d857354f64b72cd4f33686c9714f1b6a6574e4f65afaec1f8c7210a'
   'a6c2a5fdf40879f644bdb0da9042f245e7e263237d623264aafcf2470610ad8c'
 )
 noextract=('docker-credential-helpers-v${pkgver}.tar.gz')
