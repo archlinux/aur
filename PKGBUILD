@@ -30,5 +30,5 @@ package() {
   cd "sso-$pkgver" || exit
   # All of the plugin's modules, 1.0.0 added storage.js
   install -Dm644 -t "$pkgdir/usr/share/webapps/cryptpad/lib/plugins/sso" ./*.js package.json
-  cp -rt "$pkgdir/usr/share/webapps/cryptpad/lib/plugins/sso" client protocols node_modules
+  cp -Rt "$pkgdir/usr/share/webapps/cryptpad/lib/plugins/sso" client protocols node_modules
 }
