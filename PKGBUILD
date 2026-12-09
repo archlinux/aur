@@ -1,6 +1,6 @@
 # Maintainer: John Mylchreest <jmylchreest@gmail.com>
 pkgname=colophon-bin
-pkgver=0.0.38
+pkgver=0.0.39
 pkgrel=1
 pkgdesc="Themed Markdown static-site generator with pluggable publishers (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source_x86_64=("colophon-${pkgver}-x86_64.tar.gz::${_url}/releases/download/v${p
 source_aarch64=("colophon-${pkgver}-aarch64.tar.gz::${_url}/releases/download/v${pkgver}/colophon_${pkgver}_linux_arm64.tar.gz")
 
 sha256sums=('25066970ea0a1dc0f4a791b97ed2e5025450031637d0e9621c03d1bb3048929c')
-sha256sums_x86_64=('93c47a2729e105dcd4c2c2968912abbe8d6dd888df5caeb82fd51c62c621a3e6')
-sha256sums_aarch64=('c1c2cff2da82b7d3fcbd4da9fbabfeca1d5b026ee71470bb1ecfd0735f00796b')
+sha256sums_x86_64=('9a6b4d3a63dc9113ad64ddde4ba9fe5e92db4a19333261d65d216c1a63e0cc00')
+sha256sums_aarch64=('8561a7a3f4b45892ed070d73228924eb6206faf3fac190f657351236fae284a1')
 
 package() {
     install -Dm755 "${srcdir}/colophon" "${pkgdir}/usr/bin/colophon"
