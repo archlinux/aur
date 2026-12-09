@@ -1,6 +1,6 @@
 pkgbase = sonar
 	pkgdesc = A file manager inspired by KDE Dolphin
-	pkgver = 0.1.1
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/samtoxie/sonar
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = sonar
 	optdepends = xdg-desktop-portal: let other apps use Sonar as their file chooser
 	conflicts = sonar-bin
 	conflicts = sonar-git
-	source = sonar-0.1.1.tar.gz::https://github.com/samtoxie/sonar/archive/refs/tags/v0.1.1.tar.gz
-	sha256sums = 6ab39bfd4c8430fd92e20ab47a506e4926ad2560e870110f0d8072b8b3f69fb9
+	source = sonar-0.2.0.tar.gz::https://github.com/samtoxie/sonar/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = fff9c192efdc00bb4c46ca397275f927d2b563c151bca3e340dafd9bc3dcca9e
 
 pkgname = sonar

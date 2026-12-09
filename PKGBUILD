@@ -1,7 +1,7 @@
 # Maintainer: samtoxie <sam@toxopeus.it>
 
 pkgname=sonar
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='A file manager inspired by KDE Dolphin'
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ optdepends=('udisks2: mount and eject removable drives from the sidebar'
             'xdg-desktop-portal: let other apps use Sonar as their file chooser')
 conflicts=('sonar-bin' 'sonar-git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('6ab39bfd4c8430fd92e20ab47a506e4926ad2560e870110f0d8072b8b3f69fb9')
+sha256sums=('fff9c192efdc00bb4c46ca397275f927d2b563c151bca3e340dafd9bc3dcca9e')
 
 prepare() {
   cd "$pkgname-$pkgver"
