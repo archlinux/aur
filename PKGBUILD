@@ -2,7 +2,7 @@
 
 pkgname=tuber-rs-bin
 _pkgname=tuber-rs
-pkgver=0.24.0
+pkgver=0.25.0
 pkgrel=1
 pkgdesc="CLI and TUI to view and manage Tuber and Beanstalkd queues (prebuilt)"
 arch=('x86_64' 'aarch64')
@@ -19,10 +19,10 @@ source_aarch64=("tuber-cli-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgv
                 "tuber-tui-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/tuber-tui-aarch64-unknown-linux-musl.tar.gz")
 
 sha256sums=('1e32d315d17aad1b936e3b2cf8d25edea713b23ae99b70c2c4f35f01770648a7')
-sha256sums_x86_64=('ba7c1caf8176ae1e661bf482abb68aeb68cd782333f6217a23d33066751ef044'
-                   '6f556b8b6767c1493490cd8622b6a4b21d5a26c22f08f77454fb22bb1efb2a44')
-sha256sums_aarch64=('b2329ef07a10cc68dd8ec34f6f35c3e3520827d4b719ff515daab556824c1932'
-                    'ecf9ccb46af164fe5a5c6456073d58a31d722fcb002bc1e546de4a18dccbc351')
+sha256sums_x86_64=('55bc8d6d95a0fc5d4ae7765479b43b21bf70748c375787209b9bbfa83f2745f3'
+                   'd2f513af1c94bee43dd436ab5fb77bb064a3d80acbe7db4a3c78af779e0ef881')
+sha256sums_aarch64=('7809f7e1c0335a913515df18c960bf20f02efa3d83d153ec2e171bf9572a6072'
+                    'f249103745dce0ccb16b998c84f64ffae91e1c6af4c2d6971f66fc550e9d91e1')
 
 package() {
 	install -Dm755 "$srcdir/tuber-cli" "$pkgdir/usr/bin/tuber-cli"
