@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="⚡️ Ziggity an ultra fast, keyboard driven terminal UI for Git, written in Zig."
 
-pkgver=0.73.0
+pkgver=0.75.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,10 +30,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[1]}.tar.gz")
-sha256sums=('be2e6adebbb3743f4ab818d9a18f0af46c9c3ae10c70c384d046f7f7e1612a21'
+sha256sums=('faadb0700739534084cdaab367212963f483a2fa0575c71199a9d787f6533660'
             '233ff8831d0647d24e8adbe4a5c32a8148f570220dd8ccacf52920a41ebab8b3')
-sha256sums_x86_64=('5c8bb28ad99de0e8edb55ad2dd1999fb6cbf4a7386ac1d91c18539d7d6197efa')
-sha256sums_aarch64=('01bb1c7c4e3c4679e87d4870a38f140de8960417fdf8356e388a54ae99115e8b')
+sha256sums_x86_64=('42d95f56693d1053ccb2d613401dc5af080108d51a2bf9a7be1760e392550054')
+sha256sums_aarch64=('5f805592b341190539276a7cecbfe7f3d7bf084a522d6cb069561d4ca8f50b85')
 
 
 package() {
