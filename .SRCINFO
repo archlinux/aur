@@ -1,7 +1,7 @@
 pkgbase = opencadstudio-appimage-bin
 	pkgdesc = A CAD application built with Rust — 2D/3D drawing, DWG/DXF support, and GPU-accelerated rendering (prebuilt AppImage)
 	pkgver = 2026.49.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/HakanSeven12/OpenCADStudio
 	arch = x86_64
 	arch = aarch64

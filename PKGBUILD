@@ -1,11 +1,11 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
-# Created with assistance from SubQ Savant 1.4 Free.
+# Created with assistance from Hy4 flash.
 # Prebuilt AppImage bundle from the upstream release: the whole extracted
 # AppDir goes to /opt (it resolves its plugins and resources relative to the
 # executable), /usr/bin/opencadstudio is the launcher.
 pkgname=opencadstudio-appimage-bin
 pkgver=2026.49.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A CAD application built with Rust — 2D/3D drawing, DWG/DXF support, and GPU-accelerated rendering (prebuilt AppImage)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/HakanSeven12/OpenCADStudio"
