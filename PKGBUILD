@@ -2,7 +2,7 @@
   pkgname=ferrumpix-bin
   pkgver=0.9.97
   pkgrel=4
-  pkgdesc='Desktop Photo/RAW-Editor, Viewer, Gallery, Immich and Nextcloud Client in one App'
+  pkgdesc='A powerful image editor with layers, RAW processing, image viewing and photo gallery features'
   arch=('x86_64')
   url='https://github.com/Bitpainter75/FerrumPix'
   license=('GPL-3.0-only')
