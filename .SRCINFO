@@ -1,6 +1,6 @@
 pkgbase = sesh-bin
 	pkgdesc = Smart session manager for the terminal
-	pkgver = 2.35.0
+	pkgver = 2.36.0
 	pkgrel = 1
 	url = https://github.com/joshmedeski/sesh
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = sesh-bin
 	depends = tmux
 	provides = sesh
 	conflicts = sesh
-	source_x86_64 = sesh-bin-2.35.0.tar.gz::https://github.com/joshmedeski/sesh/releases/download/v2.35.0/sesh_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = 8ec92a47d0314e801af8408a70a80345af401997edd4b6d564a4f9bd709891f1
-	source_aarch64 = sesh-bin-2.35.0.tar.gz::https://github.com/joshmedeski/sesh/releases/download/v2.35.0/sesh_Linux_arm64.tar.gz
-	sha256sums_aarch64 = 8ec92a47d0314e801af8408a70a80345af401997edd4b6d564a4f9bd709891f1
-	source_i686 = sesh-bin-2.35.0.tar.gz::https://github.com/joshmedeski/sesh/releases/download/v2.35.0/sesh_Linux_i386.tar.gz
-	sha256sums_i686 = 8ec92a47d0314e801af8408a70a80345af401997edd4b6d564a4f9bd709891f1
+	source_x86_64 = sesh-bin-2.36.0.tar.gz::https://github.com/joshmedeski/sesh/releases/download/v2.36.0/sesh_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 35d04bdbf85a0460b74ecda593b68d8eb1c52657e2cc4b8d3e52a94d82335ce7
+	source_aarch64 = sesh-bin-2.36.0.tar.gz::https://github.com/joshmedeski/sesh/releases/download/v2.36.0/sesh_Linux_arm64.tar.gz
+	sha256sums_aarch64 = 35d04bdbf85a0460b74ecda593b68d8eb1c52657e2cc4b8d3e52a94d82335ce7
+	source_i686 = sesh-bin-2.36.0.tar.gz::https://github.com/joshmedeski/sesh/releases/download/v2.36.0/sesh_Linux_i386.tar.gz
+	sha256sums_i686 = 35d04bdbf85a0460b74ecda593b68d8eb1c52657e2cc4b8d3e52a94d82335ce7
 
 pkgname = sesh-bin
