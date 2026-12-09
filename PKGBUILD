@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=gator
-pkgver=3.23.1
+pkgver=3.24.0
 pkgrel=1
 pkgdesc='Suite of authorship tools for Gatekeeper policies'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('Apache-2.0')
 depends=('glibc')
 makedepends=('go')
 source=("gatekeeper-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('8d49585365c26e809754850b4119b0f97eaba608071b1c99bc3e68b41038272e')
+sha256sums=('94307777681a5e1fade92bea282aa2431996cb11b98240117a25187000f9053b')
 
 _gator_env() {
   export HOME="${srcdir}/home"
