@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=rust-blender-mcp
-pkgver=0.5.0
+pkgver=0.5.5
 pkgrel=1
 pkgdesc="MCP server for Blender, with 26 typed tools over a native in-Blender bridge"
 arch=('x86_64' 'aarch64')
@@ -18,7 +18,7 @@ install="${pkgname}.install"
 # link. The Rust code keeps Cargo.toml's own thin LTO either way.
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('c8f413f33a6452530ab527a3fe65fc5291bd99037e39d0db24162f6478ffb2ce')
+sha256sums=('656a1ad7ee6bbfe5e62e5e5e644a2e5c8066ea3d397c3347e865aa4e2516f0ae')
 
 latestver() {
   curl -fsSL "https://api.github.com/repos/EL4CTEO/rust-blender-mcp/releases/latest" |
