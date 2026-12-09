@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=kubara-bin
-pkgver=0.18.0
+pkgver=0.19.0
 pkgrel=1
 pkgdesc="A CLI and package manager for building, distributing, and bootstrapping multi-cluster Kubernetes platforms via pure GitOps"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/kubara-
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/kubara_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/kubara_${pkgver}_linux_arm64.tar.gz")
 sha256sums=('43fcb4fe343b3d149979293fb1fae589a8511846f4929fc21b9ec62b0e639291')
-sha256sums_x86_64=('21c5881356caa985af7ec7374e0ab931429a8b3d5112b3ce9b60313d90138ba7')
-sha256sums_aarch64=('bb5a7e56a396355e45c441096546dc662f980c0e5026b3d9709118a24367ca08')
+sha256sums_x86_64=('5f2e8416f39c895889ff6002ec6d85ae098cf40e6ccadc12811fcc03cf861f96')
+sha256sums_aarch64=('e2168bb397a01dc71a0982315e5761f184bfb9dfc57ca87c5d24a82163b3214f')
 
 package() {
   install -Dm755 "kubara" "${pkgdir}/usr/bin/kubara"
