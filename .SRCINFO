@@ -1,0 +1,22 @@
+pkgbase = i2ptorrents-bin
+	pkgdesc = Desktop GUI for the i2pd torrent client (official AppImage, binary)
+	pkgver = 0.3.1
+	pkgrel = 1
+	url = https://github.com/MetanoicArmor/i2ptorrents-gui
+	arch = x86_64
+	arch = aarch64
+	license = BSD-3-Clause
+	depends = hicolor-icon-theme
+	depends = zlib
+	depends = fuse2
+	options = !strip
+	source_x86_64 = I2PTorrents-linux-x86_64-v0.3.1.AppImage::https://github.com/MetanoicArmor/i2ptorrents-gui/releases/download/v0.3.1/I2PTorrents-linux-x86_64-v0.3.1.AppImage
+	source_x86_64 = icon.png::https://github.com/MetanoicArmor/i2ptorrents-gui/raw/v0.3.1/icon.png
+	sha256sums_x86_64 = 449f103778a7dc7eaca94d839a6d846b2ee6aa4e7da5c9fa992fd9ee8d5c7efa
+	sha256sums_x86_64 = 6adbf821b884b61d6ea76fff623d42dca77e5acbc8cd0dd7efb8551fe5ee4797
+	source_aarch64 = I2PTorrents-linux-aarch64-v0.3.1.AppImage::https://github.com/MetanoicArmor/i2ptorrents-gui/releases/download/v0.3.1/I2PTorrents-linux-aarch64-v0.3.1.AppImage
+	source_aarch64 = icon.png::https://github.com/MetanoicArmor/i2ptorrents-gui/raw/v0.3.1/icon.png
+	sha256sums_aarch64 = 09c1afa9e65fb62758516779fc9194db95cc80ef40a42cc592614a685917c7f7
+	sha256sums_aarch64 = 6adbf821b884b61d6ea76fff623d42dca77e5acbc8cd0dd7efb8551fe5ee4797
+
+pkgname = i2ptorrents-bin
