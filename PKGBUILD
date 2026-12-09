@@ -25,6 +25,11 @@ depends=(
   # wheels link against libs only it provides (libhipfile.so.0 etc.); the
   # generic official rocm-hip-sdk is NOT a substitute.
   'rocm-gfx90a-bin>=10.2'
+  # Python-side ROCm layer per AMD's official wheel distribution
+  # (rocm[libraries,device-gfx90a]): provides the importable amdsmi module
+  # used by torch's ROCm paths and vLLM's platform detection. rocm-gfx90a-bin
+  # ships the amd-smi CLI but NOT the importable module.
+  'python-rocm-gfx90a'
   'python-filelock'
   'python-typing_extensions'
   'python-setuptools'
@@ -50,12 +55,14 @@ optdepends=(
   'python-pytest: torch.testing'
 )
 provides=(
-  'python-pytorch=2.15.0'
-  'python-torchvision=0.29.2'
-  'python-torchaudio=2.11.1'
-  'python-triton=3.9.0'
+  'python-pytorch'
+  'python-torchvision'
+  'python-torchaudio'
+  'python-triton'
 )
-conflicts=('python-pytorch' 'python-torchvision' 'python-torchaudio' 'python-triton' 'python-pytorch-rocm' 'python-pytorch-opt-rocm')
+conflicts=('python-pytorch-rocm-arch-bundle' 'python-pytorch' 'python-torchvision' 'python-torchaudio' 'python-triton' 'python-pytorch-rocm' 'python-pytorch-opt-rocm'
+           'python-pytorch-cuda' 'python-pytorch-opt' 'python-pytorch-opt-cuda' 'python-pytorch-xpu'
+           'python-pytorch-opt-xpu' 'python-torchvision-cuda')
 makedepends=('python-installer' 'python-wheel')
 options=('!strip')
 source=(

@@ -1,0 +1,10 @@
+*
+!.gitignore
+!PKGBUILD
+!lilac.yaml
+!rocm_sdk.py
+!amd-versions.sh
+!LICENSE
+!LICENSES/
+!LICENSES/*
+!REUSE.toml
