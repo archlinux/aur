@@ -69,9 +69,12 @@ build()
    make GPRBUILD_OPTIONS="$GPRBUILD_OPTIONS" build
 
    cd doc
+   # The docs' output goes to log files, so show their ends if the build fails.
+   #
    make html                     \
         1> doc-make-warnings.log \
-        2> doc-make-errors.log
+        2> doc-make-errors.log   \
+     || { tail -n 40 doc-make-warnings.log doc-make-errors.log; false; }
 }
 
 
