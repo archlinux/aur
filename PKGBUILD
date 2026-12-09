@@ -6,20 +6,28 @@
 
 pkgname=gcsfuse
 pkgver=4.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A user-space file system for interacting with Google Cloud Storage"
 url="https://github.com/GoogleCloudPlatform/gcsfuse"
 arch=('x86_64')
-license=('APACHE')
-depends=('glibc' 'fuse')
-makedepends=('git' 'go')
-optdepends=('google-cloud-sdk: authentication helper')
-source=("$pkgname-$pkgver::https://github.com/GoogleCloudPlatform/gcsfuse/archive/refs/tags/v$pkgver.tar.gz")
+license=('Apache-2.0')
+depends=('glibc' 'fuse2')
+makedepends=('go')
+optdepends=('google-cloud-cli: authentication helper')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('c464b321e541713839d0fa72f7122b82c1460b2d2a721c55a8bb4e4ee04860ef')
 
+prepare() {
+  cd "$pkgname-$pkgver"
+  mkdir -p build
+  export GOPATH="$srcdir"
+  go mod download -modcacherw
+}
+
 build() {
-  cd "${srcdir}/${pkgname}-${pkgver}"
-  export GOPATH="$srcdir"/gopath
+  cd "$pkgname-$pkgver"
+  local _mod
+  export GOPATH="$srcdir"
   export CGO_CPPFLAGS="${CPPFLAGS}"
   export CGO_CFLAGS="${CFLAGS}"
   export CGO_CXXFLAGS="${CXXFLAGS}"
@@ -27,15 +35,22 @@ build() {
   export CGO_ENABLED=1
   export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
 
-  go install ./tools/build_gcsfuse
-  $GOPATH/bin/build_gcsfuse . "$srcdir" "$pkgver"
-  #go build -o ../bin/gcsfuse
-  #go build -o ../sbin/mount.gcsfuse ./tools/mount_gcsfuse
+  _mod=$(go list -m)
 
+  go build \
+    -ldflags "-compressdwarf=false -linkmode=external -X $_mod/common.gcsfuseVersion=$pkgver" \
+    -o build/gcsfuse \
+    .
+
+  go build \
+    -ldflags "-compressdwarf=false -linkmode=external" \
+    -o build/mount.gcsfuse \
+    ./tools/mount_gcsfuse
 }
 
 package() {
-  install -Dm 755 bin/gcsfuse "${pkgdir}/usr/bin/gcsfuse"
-  install -Dm 755 sbin/mount.gcsfuse "${pkgdir}/usr/bin/mount.gcsfuse"
-  cd "${pkgdir}/usr/bin" && ln -s mount.gcsfuse mount.fuse.gcsfuse
+  cd "$pkgname-$pkgver"
+  install -Dm755 build/gcsfuse "$pkgdir/usr/bin/gcsfuse"
+  install -Dm755 build/mount.gcsfuse "$pkgdir/usr/bin/mount.gcsfuse"
+  ln -s mount.gcsfuse "$pkgdir/usr/bin/mount.fuse.gcsfuse"
 }
