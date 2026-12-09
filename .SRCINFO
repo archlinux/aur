@@ -1,16 +1,16 @@
 pkgbase = fuzzynote-bin
 	pkgdesc = Terminal-based, hyper-fast, CRDT-backed, collaborative note-taking tool
-	pkgver = 0.52.0
+	pkgver = 0.53.0
 	pkgrel = 1
 	url = https://github.com/Sambigeara/fuzzynote
 	arch = aarch64
 	arch = x86_64
 	license = AGPL-3.0-only
-	provides = fuzzynote=0.52.0
+	provides = fuzzynote=0.53.0
 	conflicts = fuzzynote
-	source_aarch64 = fuzzynote-0.52.0-aarch64.tar.gz::https://github.com/Sambigeara/fuzzynote/releases/download/v0.52.0/fzn-aarch64-unknown-linux-musl.tar.gz
-	sha256sums_aarch64 = 6f466636c85cfcfbc2dbe9e0b0336830dfb2b9ee0d4e57d377b9cb6efc22754b
-	source_x86_64 = fuzzynote-0.52.0-x86_64.tar.gz::https://github.com/Sambigeara/fuzzynote/releases/download/v0.52.0/fzn-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = 578f412387fa9eb7685e1148a284011652be6afd0580179b30849a2a8f120cf8
+	source_aarch64 = fuzzynote-0.53.0-aarch64.tar.gz::https://github.com/Sambigeara/fuzzynote/releases/download/v0.53.0/fzn-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = ff2016b53f46a08a760d4f38fa96906ec96960e94c7b0c9f8d1271f9cb9738fe
+	source_x86_64 = fuzzynote-0.53.0-x86_64.tar.gz::https://github.com/Sambigeara/fuzzynote/releases/download/v0.53.0/fzn-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = eaf166c5d8eb66fe5f29cfd3076919c6b5d99548226ed8950fa54f2d3ba122da
 
 pkgname = fuzzynote-bin
