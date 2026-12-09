@@ -3,7 +3,7 @@
 pkgname=graphite-gtk-theme-fixed-git
 _name=graphite-gtk-theme
 _fixes=graphite
-pkgver=2026.08.23.r5.g364173f.f7.0c09bae
+pkgver=2026.08.23.r5.g364173f.f25.5060d58
 pkgrel=1
 pkgdesc="Graphite GTK theme, with GTK 3/4 geometry fixes (window buttons, headerbars, Nautilus, Electron/Chromium titlebars)"
 arch=('any')
