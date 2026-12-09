@@ -1,6 +1,6 @@
 # Maintainer: Emanuele Sparvoli <sparvoli@gmail.com>
 pkgname=frugalrgb
-pkgver=0.5.3
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Lightweight standalone RGB controller for PC hardware (no bloat, just LEDs)"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('gcc-libs' 'glibc' 'fontconfig' 'systemd-libs' 'libxkbcommon' 'wayland'
 makedepends=('cargo')
 install=frugalrgb.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d52197a61db41542053eb52cc6627bc7fd3eb599cf90f760e3ab70c67fc71a99')
+sha256sums=('da093af72c2687c8e5aa29c496ba5dfa613cefaa603eb4605a2ff3d839e62424')
 
 # The same flags for build and check, or check compiles everything again.
 # The remap keeps the build directory out of the binary.

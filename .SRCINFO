@@ -1,6 +1,6 @@
 pkgbase = frugalrgb
 	pkgdesc = Lightweight standalone RGB controller for PC hardware (no bloat, just LEDs)
-	pkgver = 0.5.3
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/emaspa/frugalRGB
 	install = frugalrgb.install
@@ -18,7 +18,7 @@ pkgbase = frugalrgb
 	depends = libxcursor
 	depends = libxi
 	depends = libxrandr
-	source = frugalrgb-0.5.3.tar.gz::https://github.com/emaspa/frugalRGB/archive/refs/tags/v0.5.3.tar.gz
-	sha256sums = d52197a61db41542053eb52cc6627bc7fd3eb599cf90f760e3ab70c67fc71a99
+	source = frugalrgb-0.6.0.tar.gz::https://github.com/emaspa/frugalRGB/archive/refs/tags/v0.6.0.tar.gz
+	sha256sums = da093af72c2687c8e5aa29c496ba5dfa613cefaa603eb4605a2ff3d839e62424
 
 pkgname = frugalrgb
