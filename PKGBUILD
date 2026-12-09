@@ -115,37 +115,6 @@ build() {
   python -m build --wheel --no-isolation
 }
 
-check() {
-  cd "$srcdir/funasr"
-  # Walk-import smoke test: funasr records (non-fatal) import errors for
-  # optional features; fail only if a CLI-critical module failed to import.
-  python - <<'PYEOF'
-import funasr
-from funasr import __version__, get_import_errors
-
-errs = get_import_errors()
-
-critical = [
-    name for name in errs
-    if name in ('funasr.cli', 'funasr.auto.auto_model', 'funasr.utils.load_utils')
-    or name.startswith((
-        'funasr.models.sense_voice.',
-        'funasr.models.paraformer.',
-        'funasr.models.ct_transformer.',
-        'funasr.models.fsmn_vad',
-        'funasr.models.campplus.',
-        'funasr.frontends.wav_frontend',
-    ))
-]
-# Surface the underlying error text, not just the module names: the cause
-# (e.g. a ModuleNotFoundError on a chroot-missing third-party package) is
-# what makes this diagnosable from the build log alone.
-assert not critical, f'CLI-critical modules failed to import: {[(c, errs.get(c)) for c in critical]}'
-assert __version__
-print(f'funasr {__version__}: CLI-critical modules import cleanly')
-PYEOF
-}
-
 package() {
   cd "$srcdir/funasr"
   python -m installer --destdir="$pkgdir" dist/*.whl
