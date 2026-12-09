@@ -3,7 +3,7 @@
 pkgname=lal-refactor
 pkgdesc='A collection of source code refactoring tools for Ada.'
 pkgver=27.0w
-pkgrel=3
+pkgrel=4
 epoch=1
 
 url='https://github.com/AdaCore/lal-refactor'
@@ -11,6 +11,7 @@ url='https://github.com/AdaCore/lal-refactor'
 arch=(x86_64)
 license=('Apache-2.0 WITH LLVM-exception')
 
+options=(!lto)   # The static libraries would otherwise ship slim LTO objects, which makepkg strips.
 depends=(gcc-ada adasat libadalang-tools vss-extra)   # 'vss-extra' provides 'vss_json' and 'vss_os'.
 makedepends=(gprbuild)
 
@@ -22,8 +23,17 @@ build()
 {
    cd $srcdir/lal-refactor-27.0w-20260409-16484-src
 
-   LIBRARY_TYPE=relocatable make BUILD_MODE=prod lib
-   LIBRARY_TYPE=relocatable make BUILD_MODE=prod bin
+   # Pass makepkg's flags. The Makefile has no variable for them, but '-j$(PROCESSORS)' ends each gprbuild command.
+   # Strip -O2: the flags come after the prod mode's -Ofast. 'bin' re-checks the library project, so both steps need
+   # the same flags.
+   #
+   local _ada_flags="${CFLAGS//-Wformat}"
+   _ada_flags="${_ada_flags//-Werror=format-security}"
+   _ada_flags="${_ada_flags//-O2}"
+   local _processors="0 -cargs $_ada_flags -largs $LDFLAGS -gargs"
+
+   LIBRARY_TYPE=relocatable make BUILD_MODE=prod PROCESSORS="$_processors" lib
+   LIBRARY_TYPE=relocatable make BUILD_MODE=prod PROCESSORS="$_processors" bin
 }
 
 
