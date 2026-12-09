@@ -1,0 +1,18 @@
+pkgbase = rodelacheck-bin
+	pkgdesc = Post-quantum readiness scanner for Git repositories and Linux supply chains.
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/rodela-ai/rodelacheck
+	license = MIT
+	optdepends = ca-certificates: for TLS chain validation
+	depends = git
+	conflicts = rodelacheck
+	provides = rodelacheck
+	arch = aarch64
+	source_aarch64 = rodelacheck-bin_0.1.0_aarch64.tar.gz::https://github.com/rodela-ai/rodelacheck/releases/download/v0.1.0/rodelacheck_0.1.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 9152e8b5e87dc886328bb5ca03b40984c09fe17938a3a349266da2ce54e77f6b
+	arch = x86_64
+	source_x86_64 = rodelacheck-bin_0.1.0_x86_64.tar.gz::https://github.com/rodela-ai/rodelacheck/releases/download/v0.1.0/rodelacheck_0.1.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 14cd18e16f46d985ac770ed60c102952d2fe2af325858aab176b7a89fdac03d1
+	
+pkgname = rodelacheck-bin
