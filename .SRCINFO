@@ -1,6 +1,6 @@
 pkgbase = gpu-mcp-server
 	pkgdesc = MCP server exposing NVIDIA GPU utilization, memory, temperature and power metrics to AI agents
-	pkgver = 0.2.1
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/pmady/gpu-mcp-server
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = gpu-mcp-server
 	makedepends = go
 	depends = glibc
 	depends = nvidia-utils
-	source = gpu-mcp-server-0.2.1.tar.gz::https://github.com/pmady/gpu-mcp-server/archive/refs/tags/v0.2.1.tar.gz
-	sha256sums = 98796173c6c0a90f97ed95954b19fe45bc8c42dcb3f99e5d31864485ec297e72
+	source = gpu-mcp-server-0.3.0.tar.gz::https://github.com/pmady/gpu-mcp-server/archive/refs/tags/v0.3.0.tar.gz
+	sha256sums = 13068babf18f6d90d9e8d9862620e6097cc1c1f8c66da84a692da0c8f843f582
 
 pkgname = gpu-mcp-server

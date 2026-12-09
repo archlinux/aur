@@ -2,7 +2,7 @@
 # Keywords: mcp nvidia gpu nvml monitoring ai-agents
 
 pkgname=gpu-mcp-server
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='MCP server exposing NVIDIA GPU utilization, memory, temperature and power metrics to AI agents'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ license=('Apache-2.0')
 depends=('glibc' 'nvidia-utils')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('98796173c6c0a90f97ed95954b19fe45bc8c42dcb3f99e5d31864485ec297e72')
+sha256sums=('13068babf18f6d90d9e8d9862620e6097cc1c1f8c66da84a692da0c8f843f582')
 
 prepare() {
     cd "$pkgname-$pkgver"
