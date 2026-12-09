@@ -2,7 +2,7 @@
 
 pkgname=dektec-dtplay
 pkgver=4.19.2
-pkgrel=1
+pkgrel=2
 pkgdesc='DekTec command-line transport stream player and generator (DtPlay)'
 arch=('x86_64')
 url="https://www.dektec.com/downloads/utilities/"
@@ -12,11 +12,11 @@ options=('!debug')
 # Built from the upstream source zip against DTAPI from the LinuxSDK.
 # _sdkver is the LinuxSDK the DTAPI objects are linked from; bump pkgrel
 # (not pkgver) when rebuilding against a newer SDK with unchanged DtPlay.
-_sdkver=2026.09.0
+_sdkver=2026.12.0
 source=("https://www.dektec.com/products/applications/DtPlay/downloads/DtPlay_v${pkgver}.zip"
         "https://www.dektec.com/products/SDK/DTAPI/Downloads/LinuxSDK_v${_sdkver}.tar.gz")
 sha256sums=('3024e7d4e543be3c013b7fa828a06f888c9bbde045dc51ef7f5d3efc435cb2e5'
-            'f7bdf97421b39047efa379cfffbd208114bf0f3cb37c3565d709e46f3157fdf3')
+            '1902287a0c4214801b0256c0ccbea3ac349b63eb00842c21369418c32e4a6681')
 
 prepare() {
   local dtplay_dir="${srcdir}/dtplay"
