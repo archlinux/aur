@@ -1,7 +1,7 @@
 pkgbase = zaptide-bin
 	pkgdesc = Native WhatsApp client built with GTK4 and libadwaita (upstream binary)
-	pkgver = 0.9.0
-	pkgrel = 2
+	pkgver = 1.0.0
+	pkgrel = 1
 	url = https://github.com/luminusOS/zaptide
 	arch = x86_64
 	license = MIT
@@ -25,14 +25,14 @@ pkgbase = zaptide-bin
 	optdepends = gst-libav: additional video codecs
 	optdepends = org.freedesktop.secrets: store the archive encryption key
 	optdepends = xdg-desktop-portal: desktop integration and attachment selection
-	provides = zaptide=0.9.0
+	provides = zaptide=1.0.0
 	conflicts = zaptide
 	conflicts = zaptide-git
 	options = !debug
 	options = !strip
-	source = dev.luminusos.ZapTide-0.9.0.metainfo.xml::https://raw.githubusercontent.com/luminusOS/zaptide/v0.9.0/packaging/flatpak/dev.luminusos.ZapTide.metainfo.xml
-	source = https://github.com/luminusOS/zaptide/releases/download/v0.9.0/zaptide-v0.9.0-x86_64-linux-gnu.tar.gz
-	sha256sums = 8e7db7728572483362cda469c928555c35798c779a7e4ab880409a4f4edd2cb5
-	sha256sums = dad383920de05aafe13d2a930dbb167cd2134bd3ae2dbfbd9747349d01db324b
+	source = org.luminusos.ZapTide-1.0.0.metainfo.xml::https://raw.githubusercontent.com/luminusOS/zaptide/v1.0.0/packaging/flatpak/org.luminusos.ZapTide.metainfo.xml
+	source = https://github.com/luminusOS/zaptide/releases/download/v1.0.0/zaptide-v1.0.0-x86_64-linux-gnu.tar.gz
+	sha256sums = 4324f5052c622065549f237b97228d0eba147510157264855b5a95280a314b89
+	sha256sums = 09e6743da17fd5c2cddea6fe694e158c8ac21f3fc9b8d006e1a96451374ef4a7
 
 pkgname = zaptide-bin

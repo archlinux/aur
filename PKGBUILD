@@ -1,6 +1,6 @@
 pkgname=zaptide-bin
-pkgver=0.9.0
-pkgrel=2
+pkgver=1.0.0
+pkgrel=1
 pkgdesc="Native WhatsApp client built with GTK4 and libadwaita (upstream binary)"
 arch=('x86_64')
 url="https://github.com/luminusOS/zaptide"
@@ -33,11 +33,11 @@ provides=("zaptide=${pkgver}")
 conflicts=('zaptide' 'zaptide-git')
 options=('!debug' '!strip')
 source=(
-  "dev.luminusos.ZapTide-${pkgver}.metainfo.xml::https://raw.githubusercontent.com/luminusOS/zaptide/v${pkgver}/packaging/flatpak/dev.luminusos.ZapTide.metainfo.xml"
+  "org.luminusos.ZapTide-${pkgver}.metainfo.xml::https://raw.githubusercontent.com/luminusOS/zaptide/v${pkgver}/packaging/flatpak/org.luminusos.ZapTide.metainfo.xml"
   "${url}/releases/download/v${pkgver}/zaptide-v${pkgver}-x86_64-linux-gnu.tar.gz"
 )
-sha256sums=('8e7db7728572483362cda469c928555c35798c779a7e4ab880409a4f4edd2cb5'
-            'dad383920de05aafe13d2a930dbb167cd2134bd3ae2dbfbd9747349d01db324b')
+sha256sums=('4324f5052c622065549f237b97228d0eba147510157264855b5a95280a314b89'
+            '09e6743da17fd5c2cddea6fe694e158c8ac21f3fc9b8d006e1a96451374ef4a7')
 
 # Use the native archive, which contains no bundled shared libraries or launcher.
 # SQLCipher, OpenSSL and libopus are statically linked by upstream.
@@ -52,22 +52,22 @@ build() {
 package() {
   cd "zaptide-v${pkgver}-${CARCH}-linux-gnu"
   install -Dm755 zaptide "${pkgdir}/usr/bin/zaptide"
-  install -Dm644 data/dev.luminusos.ZapTide.desktop \
-    "${pkgdir}/usr/share/applications/dev.luminusos.ZapTide.desktop"
-  sed -i 's/^Icon=zaptide$/Icon=dev.luminusos.ZapTide/' \
-    "${pkgdir}/usr/share/applications/dev.luminusos.ZapTide.desktop"
+  install -Dm644 data/org.luminusos.ZapTide.desktop \
+    "${pkgdir}/usr/share/applications/org.luminusos.ZapTide.desktop"
+  sed -i 's/^Icon=zaptide$/Icon=org.luminusos.ZapTide/' \
+    "${pkgdir}/usr/share/applications/org.luminusos.ZapTide.desktop"
   install -Dm644 data/icons/zaptide.svg \
-    "${pkgdir}/usr/share/icons/hicolor/scalable/apps/dev.luminusos.ZapTide.svg"
+    "${pkgdir}/usr/share/icons/hicolor/scalable/apps/org.luminusos.ZapTide.svg"
   local icon lang
   for icon in zaptide-symbolic zaptide-unread-symbolic; do
     install -Dm644 "data/icons/${icon}.svg" \
-      "${pkgdir}/usr/share/icons/hicolor/symbolic/apps/${icon/zaptide/dev.luminusos.ZapTide}.svg"
+      "${pkgdir}/usr/share/icons/hicolor/symbolic/apps/${icon/zaptide/org.luminusos.ZapTide}.svg"
   done
   for lang in $(cat po/LINGUAS); do
     install -Dm644 "po/${lang}.mo" \
       "${pkgdir}/usr/share/locale/${lang}/LC_MESSAGES/zaptide.mo"
   done
-  install -Dm644 "${srcdir}/dev.luminusos.ZapTide-${pkgver}.metainfo.xml" \
-    "${pkgdir}/usr/share/metainfo/dev.luminusos.ZapTide.metainfo.xml"
+  install -Dm644 "${srcdir}/org.luminusos.ZapTide-${pkgver}.metainfo.xml" \
+    "${pkgdir}/usr/share/metainfo/org.luminusos.ZapTide.metainfo.xml"
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
