@@ -1,25 +1,26 @@
 pkgbase = lvce-bin
 	pkgdesc = VS Code inspired text editor that mostly runs in a webworker.
-	pkgver = 0.129.3
+	pkgver = 0.129.5
 	pkgrel = 1
 	url = https://lvce-editor.github.io/lvce-editor
 	arch = aarch64
 	arch = x86_64
 	license = MIT
+	makedepends = imagemagick
 	depends = electron45
 	depends = nodejs
 	depends = python
-	provides = lvce=0.129.3
+	provides = lvce=0.129.5
 	conflicts = lvce
 	options = !strip
 	options = !emptydirs
 	source = lvce.js
 	source = lvce.sh
-	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = lvce-0.129.3-aarch64.deb::https://github.com/lvce-editor/lvce-editor/releases/download/v0.129.3/lvce-v0.129.3_arm64.deb
-	sha256sums_aarch64 = f3a4810be4dce0a61a2da9521243a28bf70fd83c3d22fbb83bc3ca583489e2b9
-	source_x86_64 = lvce-0.129.3-x86_64.deb::https://github.com/lvce-editor/lvce-editor/releases/download/v0.129.3/lvce-v0.129.3_amd64.deb
-	sha256sums_x86_64 = 492ff8ac2ca57353b535f538f5d297f185802005b9332979f5e8b24cd5558579
+	source_aarch64 = lvce-0.129.5-aarch64.deb::https://github.com/lvce-editor/lvce-editor/releases/download/v0.129.5/lvce-v0.129.5_arm64.deb
+	sha256sums_aarch64 = 1b5df3fad29c804c74973ae0890eab42289005f13842206c6397fd9a1ea7cfb4
+	source_x86_64 = lvce-0.129.5-x86_64.deb::https://github.com/lvce-editor/lvce-editor/releases/download/v0.129.5/lvce-v0.129.5_amd64.deb
+	sha256sums_x86_64 = 1b97f74875446a14e8f03bc36703823027b2ddfe7ad51cfcdcd52602c9803073
 
 pkgname = lvce-bin
