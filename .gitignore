@@ -1,0 +1,5 @@
+*
+!.gitignore
+!PKGBUILD
+!lilac.yaml
+!rocm-version.sh
