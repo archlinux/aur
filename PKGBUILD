@@ -8,7 +8,7 @@
 # RTX 30xx, which is faster.
 
 pkgname=dictate
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc='Local live dictation for niri on Wayland (whisper.cpp CUDA, Parakeet ONNX)'
 arch=('x86_64')
@@ -54,7 +54,7 @@ install=dictate.install
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # Updated by updpkgsums when tagging the release
-sha256sums=('52670988858d90355432a133ad439542c0a2f32d561721e5ba202972bb997c4a')
+sha256sums=('0e509f6f3d755e0fa80a2d3b7a2207b70f7dc406e27a181da73999fc89fa4521')
 
 prepare() {
   cd "$pkgname-$pkgver"
