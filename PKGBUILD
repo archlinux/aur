@@ -3,7 +3,7 @@
 pkgname=orianin-gtk-theme-fixed-git
 _name=orianin-gtk-theme
 _fixes=orianin
-pkgver=r10.g5cfdf21.f7.0c09bae
+pkgver=r10.g5cfdf21.f13.fea5fe0
 pkgrel=1
 pkgdesc="Orianin, a flat GTK theme, Nord colors, with GTK 3/4 geometry fixes (window buttons, headerbars, Nautilus, Electron/Chromium titlebars)"
 arch=('any')
