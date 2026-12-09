@@ -1,6 +1,6 @@
 pkgbase = tinyetl
 	pkgdesc = Fast, zero-config ETL in a single binary
-	pkgver = 0.12.0
+	pkgver = 0.13.1
 	pkgrel = 1
 	url = https://github.com/alrpal/TinyETL
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = tinyetl
 	conflicts = tinyetl-bin
 	options = !lto
 	options = !debug
-	source = tinyetl-0.12.0.tar.gz::https://github.com/alrpal/TinyETL/archive/v0.12.0.tar.gz
-	sha512sums = c3fcb9b29c56b6eb9cfb4613360d06f46aee29c69f14cbeae89f6ba429591222ff19fcda1edf883d886b56993891f1a062508f33ec0c4abc78f702e0094d924b
+	source = tinyetl-0.13.1.tar.gz::https://github.com/alrpal/TinyETL/archive/v0.13.1.tar.gz
+	sha512sums = 7932caa7142d2fc037173a08ac6e125c0f5c398837981cc85a864930edb191d8bccdcc01f7444586b023a523744af933259bdb2330052bcb237c5fc0321dd917
 
 pkgname = tinyetl

@@ -1,7 +1,7 @@
 # Maintainer: novica <nnovica@gmail.com>
 
 pkgname=tinyetl
-pkgver=0.12.0 # renovate: datasource=github-releases depName=alrpal/TinyETL
+pkgver=0.13.1 # renovate: datasource=github-releases depName=alrpal/TinyETL
 pkgrel=1
 pkgdesc="Fast, zero-config ETL in a single binary"
 url="https://github.com/alrpal/TinyETL"
@@ -34,4 +34,4 @@ package() {
   install -Dm644 "${srcdir}/TinyETL-${pkgver}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
 
-sha512sums=('c3fcb9b29c56b6eb9cfb4613360d06f46aee29c69f14cbeae89f6ba429591222ff19fcda1edf883d886b56993891f1a062508f33ec0c4abc78f702e0094d924b')
+sha512sums=('7932caa7142d2fc037173a08ac6e125c0f5c398837981cc85a864930edb191d8bccdcc01f7444586b023a523744af933259bdb2330052bcb237c5fc0321dd917')
