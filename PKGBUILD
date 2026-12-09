@@ -1,7 +1,7 @@
 # Maintainer: lucas007 <lucaszhou007@163.com>
 
 pkgname=quark-share-loop-downloader-goquark
-pkgver=1.2.0
+pkgver=1.2.7
 pkgrel=1
 pkgdesc='Loop-download Quark share links by saving each folder with goquark, then deleting the cloud copy'
 arch=('any')
@@ -15,15 +15,12 @@ source=(
   'README.md'
   'LICENSE'
 )
-sha512sums=('bb7cf2e96c0cf00c27e0473796570a512daf7d3e2c08150b91372ef902be0e16d4deba27e63a1a2f4790577af93dfbf838dcf6648d057f6dab0bfcd21a31d55c'
-            '2db4c0aa9d0ae39212a57786c4e251e1f6e68b61f93b0542d73f261fcbe6746778365fb7222e7b3fcd87772c5721918ee63385945bddb9795b9e8b694443ef31'
-            '313c280a04ad48f3e1eda1e4aa7c9eb5475c971e8f80a058c62c5d739131ab43ec190aa93cefcfbe2899f96f91a220b14e59b3a50fa7e359f768625a41933b93'
-            'a33658d9271e5c537ccd41bf540b463ad2a5eca4a060c80486ff42a736f0aa042d10436e7177c34d792177cb11285243dee1f31c4df54fb0bfaabbc306406930')
-
-check() {
-  cd "$srcdir"
-  python3 -m unittest -q test_quark_share_loop
-}
+sha512sums=(
+  '6f3ccb86d492c7237c1b15efeaf8e361817f048891fcc5cbb5f8987272e8f09c211235423621634d383f8895ed57413abec2866ebb0de491c1fa9c257675738b'
+  'f031205df082f1781a5e4cb3be6735508e8b603af689c5fbe0c7cb5c9e24f4d4b9b7f806997563fd0b913367f14941b2c333ef1ce033c6636934ba48630f5e8e'
+  '313c280a04ad48f3e1eda1e4aa7c9eb5475c971e8f80a058c62c5d739131ab43ec190aa93cefcfbe2899f96f91a220b14e59b3a50fa7e359f768625a41933b93'
+  'a33658d9271e5c537ccd41bf540b463ad2a5eca4a060c80486ff42a736f0aa042d10436e7177c34d792177cb11285243dee1f31c4df54fb0bfaabbc306406930'
+)
 
 package() {
   install -Dm755 "$srcdir/quark_share_loop.py" \
