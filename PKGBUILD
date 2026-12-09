@@ -1,6 +1,6 @@
 # Maintainer: HanHan666666 <tar.zip@outlook.com>
 pkgname=linglong-store-nightly-bin
-pkgver=3.7.0_nightly.20261103.2a1cdb3
+pkgver=3.7.0_nightly.20261209.b84f3f6
 pkgrel=1
 pkgdesc="Community store for browsing and installing Linyaps applications"
 arch=('x86_64' 'aarch64')
@@ -35,12 +35,12 @@ source=(
   'linglong-store.svg'
 )
 source_x86_64=(
-  "linglong-store-3.7.0-nightly.20261103+2a1cdb3-linux-amd64.tar.gz::https://github.com/HanHan666666/flutter-linglong-store/releases/download/nightly-202611/linglong-store-3.7.0-nightly.20261103+2a1cdb3-linux-amd64.tar.gz"
-  "linglong-store-3.7.0-nightly.20261103+2a1cdb3-linux-amd64.tar.gz.asc::https://github.com/HanHan666666/flutter-linglong-store/releases/download/nightly-202611/linglong-store-3.7.0-nightly.20261103+2a1cdb3-linux-amd64.tar.gz.asc"
+  "linglong-store-3.7.0-nightly.20261209+b84f3f6-linux-amd64.tar.gz::https://github.com/HanHan666666/flutter-linglong-store/releases/download/nightly-202612/linglong-store-3.7.0-nightly.20261209+b84f3f6-linux-amd64.tar.gz"
+  "linglong-store-3.7.0-nightly.20261209+b84f3f6-linux-amd64.tar.gz.asc::https://github.com/HanHan666666/flutter-linglong-store/releases/download/nightly-202612/linglong-store-3.7.0-nightly.20261209+b84f3f6-linux-amd64.tar.gz.asc"
 )
 source_aarch64=(
-  "linglong-store-3.7.0-nightly.20261103+2a1cdb3-linux-arm64.tar.gz::https://github.com/HanHan666666/flutter-linglong-store/releases/download/nightly-202611/linglong-store-3.7.0-nightly.20261103+2a1cdb3-linux-arm64.tar.gz"
-  "linglong-store-3.7.0-nightly.20261103+2a1cdb3-linux-arm64.tar.gz.asc::https://github.com/HanHan666666/flutter-linglong-store/releases/download/nightly-202611/linglong-store-3.7.0-nightly.20261103+2a1cdb3-linux-arm64.tar.gz.asc"
+  "linglong-store-3.7.0-nightly.20261209+b84f3f6-linux-arm64.tar.gz::https://github.com/HanHan666666/flutter-linglong-store/releases/download/nightly-202612/linglong-store-3.7.0-nightly.20261209+b84f3f6-linux-arm64.tar.gz"
+  "linglong-store-3.7.0-nightly.20261209+b84f3f6-linux-arm64.tar.gz.asc::https://github.com/HanHan666666/flutter-linglong-store/releases/download/nightly-202612/linglong-store-3.7.0-nightly.20261209+b84f3f6-linux-arm64.tar.gz.asc"
 )
 
 sha256sums=(
@@ -51,12 +51,12 @@ sha256sums=(
   'ca9c4e35c731cbf2fb4b1290e26af7fd0d2dc7bc8a89f6373e1334d27b19e60c'
 )
 sha256sums_x86_64=(
-  'ecfc41d8e85689ac86ce9b6b8a4bd74a6b517ad24c21e29f55f60796c3a6107f'
-  'fd35dc493b352ec96ad14cf57a54f328728833965ae9a21cd57b35436c7a246f'
+  '5f5f6923fd671178c3369066c125f2e260295b61789ee781df8ae6378329717f'
+  '8d84b3daa0e99070b89ad2322ee6427f5ed09787ddc8646d0d381459f0600d78'
 )
 sha256sums_aarch64=(
-  'f419d2fa793be125d8094d0f327db6bd6cc6c08e5904d517d69757afe7e66399'
-  'f49227173ad4f7029ca12262a1ecf2cbe753e625668b293849f4496b1f66b85d'
+  'b638090cb947e2b4a3a00bdf9e996cb78be3993b5529c0c349e1434a40b613f4'
+  '7af72630dc5bc58b62874f419a0cbc8aa68284e53455a46b1e136777930d9cac'
 )
 
 package() {
