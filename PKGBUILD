@@ -1,6 +1,6 @@
 # Maintainer: Davide Carnemolla <herbrant@protonmail.com>
 pkgname=codexbar-cli
-pkgver=0.85.0
+pkgver=0.86.0
 pkgrel=1
 pkgdesc='AI coding provider usage tracker CLI'
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ source_x86_64=("CodexBarCLI-v${pkgver}-linux-x86_64.tar.gz::https://github.com/s
 source_aarch64=("CodexBarCLI-v${pkgver}-linux-aarch64.tar.gz::https://github.com/steipete/CodexBar/releases/download/v${pkgver}/CodexBarCLI-v${pkgver}-linux-aarch64.tar.gz")
 
 sha256sums=('14293556b79940745123d0160c71d27ed0e9fe9b8a848093f3ed78f4853caafe')
-sha256sums_x86_64=('adaa5c7b4e09e26b135e5b958705a746189b289ade7fc3c26b1d0538259572a5')
-sha256sums_aarch64=('209d475d23e676f463590c9f304c58c0673b924ef618c58bc4629dee79e420b5')
+sha256sums_x86_64=('8ede9ebf93272760603436a6d117495ea76dc495b7d2af6f5ca5fac07616c233')
+sha256sums_aarch64=('7243cc57aa31e337c9726146607cc1bee2b1da5a590174be48dec10f88fc0955')
 package() {
     # Binary crashes when argv[0] has no directory component (Swift Foundation
     # bug: uses argv[0] to resolve its own path for resource lookup).
