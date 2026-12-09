@@ -1,7 +1,7 @@
 # Maintainer: Your name <bros at brocode dot sh>
 
 pkgname=rose-pine-bloom
-pkgver=4.0.0
+pkgver=4.1.0
 pkgrel=1
 pkgdesc="Generate Rosé Pine themes"
 arch=('x86_64')
@@ -9,7 +9,7 @@ url="https://github.com/rose-pine/rose-pine-bloom"
 license=('MIT')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('9bf63c1aa95375542c8292fa6149ff4dda1dcefdae8ab6589f764c99c0164788')
+sha256sums=('2d2bcba46630ea2593358f89cf590708f22ea5d4468b23336d72820ed4d13ccc')
 
 prepare() {
   cd "$pkgname-$pkgver"

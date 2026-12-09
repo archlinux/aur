@@ -1,12 +1,12 @@
 pkgbase = rose-pine-bloom
 	pkgdesc = Generate Rosé Pine themes
-	pkgver = 4.0.0
+	pkgver = 4.1.0
 	pkgrel = 1
 	url = https://github.com/rose-pine/rose-pine-bloom
 	arch = x86_64
 	license = MIT
 	makedepends = go
-	source = rose-pine-bloom-4.0.0.tar.gz::https://github.com/rose-pine/rose-pine-bloom/archive/v4.0.0.tar.gz
-	sha256sums = 9bf63c1aa95375542c8292fa6149ff4dda1dcefdae8ab6589f764c99c0164788
+	source = rose-pine-bloom-4.1.0.tar.gz::https://github.com/rose-pine/rose-pine-bloom/archive/v4.1.0.tar.gz
+	sha256sums = 2d2bcba46630ea2593358f89cf590708f22ea5d4468b23336d72820ed4d13ccc
 
 pkgname = rose-pine-bloom
