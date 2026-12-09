@@ -1,6 +1,6 @@
 pkgbase = zed-bin
 	pkgdesc = A high-performance, multiplayer code editor from the creators of Atom and Tree-sitter
-	pkgver = 1.31.0
+	pkgver = 1.32.0
 	pkgrel = 1
 	url = https://zed.dev
 	arch = x86_64
@@ -28,13 +28,13 @@ pkgbase = zed-bin
 	optdepends = rust-analyzer: improved Rust language support
 	optdepends = typescript-language-server: improved TypeScript/JavaScript support
 	optdepends = org.freedesktop.secrets: to keep you logged into your Zed account
-	provides = zed=1.31.0
+	provides = zed=1.32.0
 	conflicts = zed
 	conflicts = zed-git
 	conflicts = zed-preview-bin
-	source_x86_64 = zed-bin-1.31.0-x86_64.tar.gz::https://github.com/zed-industries/zed/releases/download/v1.31.0/zed-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 24c3e7d00b06271e9f20d71f4b9bff9809e6a02d84f4dc28c32f9aa89c322bb7
-	source_aarch64 = zed-bin-1.31.0-aarch64.tar.gz::https://github.com/zed-industries/zed/releases/download/v1.31.0/zed-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 5b211035b3f3cfa699f863bde3af0f84be53ade1be983512a9bc19247035d89a
+	source_x86_64 = zed-bin-1.32.0-x86_64.tar.gz::https://github.com/zed-industries/zed/releases/download/v1.32.0/zed-linux-x86_64.tar.gz
+	sha256sums_x86_64 = ce164b3f1f92cc947379c6c1dad359d0d7ac05fe1439a5ef387f4ddbc2a8221c
+	source_aarch64 = zed-bin-1.32.0-aarch64.tar.gz::https://github.com/zed-industries/zed/releases/download/v1.32.0/zed-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 5d173bfe96b879093257d32e0aaa0d4c80911cb9ac553626a10f151d1eae1372
 
 pkgname = zed-bin
