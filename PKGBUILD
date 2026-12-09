@@ -15,7 +15,7 @@ makedepends=(
   "dotnet-build-deps-$_dotnetsdkver"
   perl
 )
-# The commit the package was published from (tag rxnet-v7.0.0)
+# The commit the package was published from
 _commit="cf59bed2247fdd8f8c3c6fe05c328934518c0c96"
 source=("reactive-$_commit.tar.gz::$url/archive/$_commit.tar.gz")
 sha512sums=('29b580b595c63a0c5ba54cc54d89651b99328d199fb3488b0c865e8a98689176229ca1d1af38eb74e0ecb0d27a40fd5d3045314ed716005b27cd06d8b9bbfd22')
