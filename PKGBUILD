@@ -1,6 +1,6 @@
 # Maintainer: sougstron
 pkgname=kanban4ai
-pkgver=0.9.0
+pkgver=0.9.1
 pkgrel=1
 pkgdesc='Native kanban board CLI and TUI driven by AI coding agents'
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ optdepends=(
   'xclip: paste images under X11'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('471f2f195b5cf90b6852de148630f5edccffa82583a8d4e0ce63e5dffb9f9e5f')
+sha256sums=('34126e70bbf669035e89615a6d6129928afcad7d1d6aaec35c4ef3af03abeffd')
 
 prepare() {
   cd "$pkgname-$pkgver"
