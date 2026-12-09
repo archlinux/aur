@@ -7,7 +7,7 @@
 
 pkgname=strax-bin
 _name=strax
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Lean text editor that starts in under 150 ms (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -37,12 +37,12 @@ conflicts=("$_name")
 options=('!debug' '!strip')
 source_x86_64=("$url/releases/download/v$pkgver/$_name-$pkgver-linux-x86_64.tar.xz")
 source_aarch64=("$url/releases/download/v$pkgver/$_name-$pkgver-linux-aarch64.tar.xz")
-sha256sums_x86_64=('fd224262c5b18a6e3e2d1874c3ba3afce5ded75d35da0bdf79386ee5c5d58e7a')
-sha256sums_aarch64=('7a5fa9cfd3edec6e72d05d8f10ee415769431ca99b431b8709be564a03dbc2e0')
+sha256sums_x86_64=('de65bd3518c6a3819aac6fdf0923af8250d9d0e3317de5a1b3f6fea3e49da2ad')
+sha256sums_aarch64=('201673033a67f207f85315fc60f3fa2a2c205c60c8de6c62adaa9d6677732e2d')
 
 package() {
   cd "$_name-$pkgver-linux-$CARCH"
-  # bin/strax finds its grammars in ../share/strax/grammars.
+  # bin/strax finds its grammars and extensions in ../share/strax.
   install -Dm755 "bin/$_name" "$pkgdir/usr/bin/$_name"
   cp -r share "$pkgdir/usr/"
   install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE THIRD-PARTY-LICENSES.html
