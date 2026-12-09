@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=lue
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Terminal eBook reader with text-to-speech for EPUB, PDF, DOCX, HTML, RTF and Markdown"
 arch=('any')
@@ -10,7 +10,7 @@ license=('GPL-3.0-only')
 depends=('python' 'python-docx' 'python-edge-tts' 'python-markdown' 'python-numpy' 'python-platformdirs' 'python-pymupdf' 'python-rich' 'python-striprtf')
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools')
 source=("https://files.pythonhosted.org/packages/source/l/lue_reader/lue_reader-${pkgver}.tar.gz")
-sha256sums=('8e1ce6a5719e5e1cb69a231cb4074ffc842f533a2389fe78e2d419cd22b9f6a1')
+sha256sums=('88b5e58de23eae73562e996af699c33512ebe081ef3d935e38f7037759a40feb')
 
 build() {
   cd "lue_reader-${pkgver}"
