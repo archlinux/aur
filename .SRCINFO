@@ -1,6 +1,6 @@
 pkgbase = graphify
 	pkgdesc = AI coding assistant skill - turn any folder of code, docs, papers, images, or videos into a queryable knowledge graph
-	pkgver = 0.9.128
+	pkgver = 0.9.129
 	pkgrel = 1
 	url = https://github.com/Graphify-Labs/graphify
 	arch = any
@@ -69,7 +69,7 @@ pkgbase = graphify
 	optdepends = robotframework>=4.0: Robot Framework (.robot/.resource) extraction support
 	provides = graphifyy
 	conflicts = graphifyy
-	source = https://files.pythonhosted.org/packages/source/g/graphifyy/graphifyy-0.9.128.tar.gz
-	sha256sums = ba0b6494f00f4e9e2f1573aa582642f024589ed59b68f1952cda295239061298
+	source = https://files.pythonhosted.org/packages/source/g/graphifyy/graphifyy-0.9.129.tar.gz
+	sha256sums = 4fb3789197f0d003f0b9d5c3f4c6921d300de11a78ee80c0a8087ab94de90d84
 
 pkgname = graphify
