@@ -1,14 +1,25 @@
-# Colored makepkg-like functions
-note() {
-    printf "${_blue}==>${_yellow} NOTE:${_bold} %s${_all_off}\n" "$1"
-}
-
-_all_off="$(tput sgr0)"
-_bold="${_all_off}$(tput bold)"
-_blue="${_bold}$(tput setaf 4)"
-_yellow="${_bold}$(tput setaf 3)"
+_files=/opt/Koala.Clash/resources/files
 
 post_install() {
-    note "Custom flags should be put directly in: ~/.config/koala-clash-flags.conf"
-    note "The launcher is called: 'koala-clash'"
+    if [ -f /etc/systemd/system/SparkleService.service ] && [ ! -e "$_files/sparkle-service" ]; then
+        systemctl disable --now SparkleService >/dev/null 2>&1 || true
+        rm -f /etc/systemd/system/SparkleService.service
+        systemctl daemon-reload >/dev/null 2>&1 || true
+        rm -rf /var/lib/sparkle/service
+    fi
+
+    if [ -x "$_files/koala-clash-service" ] &&
+        "$_files/koala-clash-service" service status 2>&1 | grep -q '"state": "running"'; then
+        "$_files/koala-clash-service" service restart >/dev/null 2>&1 || true
+    fi
+}
+
+post_upgrade() {
+    post_install
+}
+
+pre_remove() {
+    if [ -x "$_files/koala-clash-service" ]; then
+        "$_files/koala-clash-service" service uninstall >/dev/null 2>&1 || true
+    fi
 }
