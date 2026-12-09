@@ -2,7 +2,7 @@
 #
 # THIS IS A TEMPLATE. It is not a valid PKGBUILD as it stands, and that is the point.
 #
-# `0.28.3` and `9843256c5998785f0c33984b5d84015fc739298d4fc27447ff0875020c5d0425` are filled in by `scripts/render_packaging.py` at publish
+# `0.28.6` and `b147955d5f07e5d5afb097d02323b277f5976ed5a9f16fd6b3da5b13830baade` are filled in by `scripts/render_packaging.py` at publish
 # time, from the tag being released and the sha256 of the tarball that was actually
 # downloaded. `just aur-publish <version>` renders it, generates .SRCINFO from the result
 # with a real `makepkg --printsrcinfo`, and pushes both to the AUR.
@@ -15,7 +15,7 @@
 #
 # makepkg rejects `@` in pkgver, so this template cannot be built or published by accident.
 pkgname=retch
-pkgver=0.28.3
+pkgver=0.28.6
 pkgrel=1
 pkgdesc="A fast, feature-rich system information fetcher written in Rust"
 arch=('x86_64' 'aarch64')
@@ -25,7 +25,7 @@ depends=('gcc-libs' 'glibc')
 makedepends=('cargo')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('9843256c5998785f0c33984b5d84015fc739298d4fc27447ff0875020c5d0425')
+sha256sums=('b147955d5f07e5d5afb097d02323b277f5976ed5a9f16fd6b3da5b13830baade')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -73,10 +73,12 @@ package() {
   install -d "$pkgdir/usr/share/bash-completion/completions"
   install -d "$pkgdir/usr/share/zsh/site-functions"
   install -d "$pkgdir/usr/share/fish/vendor_completions.d"
+  install -d "$pkgdir/usr/share/nushell/vendor/autoload"
   
-  "$pkgdir/usr/bin/retch" --completions bash > "$pkgdir/usr/share/bash-completion/completions/retch"
-  "$pkgdir/usr/bin/retch" --completions zsh > "$pkgdir/usr/share/zsh/site-functions/_retch"
-  "$pkgdir/usr/bin/retch" --completions fish > "$pkgdir/usr/share/fish/vendor_completions.d/retch.fish"
+  "$pkgdir/usr/bin/retch" --completions bash    > "$pkgdir/usr/share/bash-completion/completions/retch"
+  "$pkgdir/usr/bin/retch" --completions zsh     > "$pkgdir/usr/share/zsh/site-functions/_retch"
+  "$pkgdir/usr/bin/retch" --completions fish    > "$pkgdir/usr/share/fish/vendor_completions.d/retch.fish"
+  "$pkgdir/usr/bin/retch" --completions nushell > "$pkgdir/usr/share/nushell/vendor/autoload/50retch-completions.nu"
   
   # Install license and third-party notices. NOTICE carries the MIT attribution for the
   # adapted Fastfetch logos, which MIT requires to travel with every copy -- it used to
