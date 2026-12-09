@@ -2,7 +2,7 @@
 
 pkgname=snout-code-bin
 _pkgname=snout-code
-pkgver=1.0.23
+pkgver=1.0.24
 pkgrel=1
 # The pkgrel of the upstream Arch package this one unpacks, part of its file name.
 _rel=1
@@ -22,8 +22,8 @@ conflicts=("$_pkgname")
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-$_rel-x86_64.pkg.tar.zst")
 source_aarch64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-$_rel-aarch64.pkg.tar.zst")
-sha256sums_x86_64=('f9031536f5c44d1119e7dd2f6f7153847b8e9814c22f960e295b5191d6033bda')
-sha256sums_aarch64=('0fec1c22c5b63ac6e9fb25fbb8e047e08d8bb056cb8796c996115ded13992c33')
+sha256sums_x86_64=('f095f2e33e2aae307681241825bf0a2cae5b86ba5ad39a49e729b056fe797a42')
+sha256sums_aarch64=('5edb80988b093348ca17929ac11fccbfeb8f0c1ef6863748b9b7810aceeca7d9')
 
 package() {
   cp -a "$srcdir/usr" "$pkgdir/"
