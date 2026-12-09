@@ -1,6 +1,6 @@
 pkgbase = easyeditor-git
 	pkgdesc = An easy markdown editor that allows you to professionally write MarkDown (MD), Mermaid, PlantUML, KaTeX and preview it in real-time. Import only MD, Templates and Docx. You can save, load .md files and export to PDF, PNG, TXT & SSTP.
-	pkgver = 2.5.0.r3.gcf0f043
+	pkgver = 2.6.0.r2.g233104f
 	pkgrel = 1
 	url = https://www.easyeditor.co.uk/
 	arch = any
@@ -10,6 +10,7 @@ pkgbase = easyeditor-git
 	makedepends = git
 	makedepends = gendesk
 	makedepends = rustup
+	makedepends = imagemagick
 	depends = gtk3
 	depends = gdk-pixbuf2
 	depends = webkit2gtk-4.1
