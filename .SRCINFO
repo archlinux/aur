@@ -1,6 +1,6 @@
 pkgbase = tailport
 	pkgdesc = TUI to share local ports on your tailnet or publicly (Funnel, Caddy, Cloudflare)
-	pkgver = 0.3.7
+	pkgver = 0.3.8
 	pkgrel = 1
 	url = https://github.com/gruen/tailport
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = tailport
 	depends = glibc
 	depends = tailscale
 	depends = iproute2
-	source = tailport-0.3.7.tar.gz::https://github.com/gruen/tailport/archive/refs/tags/v0.3.7.tar.gz
-	sha256sums = 3785271abd7ca4c88b6b4635469dad8d3b2214010bf50bd21704214d2fac816c
+	source = tailport-0.3.8.tar.gz::https://github.com/gruen/tailport/archive/refs/tags/v0.3.8.tar.gz
+	sha256sums = 61c5fd65534efd2cadd356a124cdcb6fb2d50ed46a2c92aa0970b10def220efd
 
 pkgname = tailport
