@@ -1,13 +1,12 @@
 # Maintainer: AnandRift <https://github.com/Anand-Rift>    Email:- <anand.anandrift@gmail.com>
 pkgname=samflash
 pkgver=0.1.2
-pkgrel=4
+pkgrel=5
 pkgdesc="A GUI Samsung flashing tool (odin4 + heimdall)"
 arch=('x86_64')
 url="https://github.com/Anand-Rift/samflash"
 license=('GPL-3.0-or-later')
-depends=('qt6-base' 'heimdall')
-optdepends=('odin4-cli: Odin mode (AUR)')
+depends=('qt6-base' 'heimdall' 'odin4')
 makedepends=('cmake')
 changelog=CHANGELOG
 install=samflash.install
