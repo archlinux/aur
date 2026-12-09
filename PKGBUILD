@@ -60,7 +60,7 @@ package() {
   # In the addons folder of sourcemod, as it works with any game's SDK: the extensions (x64/ for
   # the 64-bit one) and the include file, as in upstream's packages
   install -d "$pkgdir/usr/lib/sourcemod"
-  cp -r --no-preserve=ownership "$srcdir"/build-{x86,x86_64}/package/addons "$pkgdir/usr/lib/sourcemod/"
+  cp -R --no-preserve=ownership "$srcdir"/build-{x86,x86_64}/package/addons "$pkgdir/usr/lib/sourcemod/"
 
   install -Dm644 /usr/src/sourcemod/licenses/LICENSE.txt -t "$pkgdir/usr/share/licenses/$pkgname"
   install -Dm644 "$srcdir/steamworks-sdk.txt" -t "$pkgdir/usr/share/licenses/$pkgname"
