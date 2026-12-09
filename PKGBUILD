@@ -1,6 +1,6 @@
 # makepkg --printsrcinfo > .SRCINFO
 pkgname=worklog-bin
-pkgver=1.5.1
+pkgver=1.5.2
 pkgrel=1
 pkgdesc="Local-first desktop project manager for small dev teams"
 arch=('x86_64')
@@ -14,7 +14,7 @@ depends=(
   'gcc-libs'
 )
 source=("https://github.com/regisx001/worklog/releases/download/app-v${pkgver}/worklog_${pkgver}_amd64.AppImage")
-sha256sums=('s8455a456adcada7ea158e99b449a1fb9b48959d2e663a60d3ec8300231b8ad33')
+sha256sums=('0525de2ea8afbb0b467a1fb49c3a1ebc9dfa2948eb3b0347a3ab5f76b13c587e')
 
 prepare() {
   cd "$srcdir"

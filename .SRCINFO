@@ -1,6 +1,6 @@
 pkgbase = worklog-bin
 	pkgdesc = Local-first desktop project manager for small dev teams
-	pkgver = 1.5.1
+	pkgver = 1.5.2
 	pkgrel = 1
 	url = https://github.com/regisx001/worklog
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = worklog-bin
 	depends = libsoup3
 	depends = glib2
 	depends = gcc-libs
-	source = https://github.com/regisx001/worklog/releases/download/app-v1.5.1/worklog_1.5.1_amd64.AppImage
-	sha256sums = s8455a456adcada7ea158e99b449a1fb9b48959d2e663a60d3ec8300231b8ad33
+	source = https://github.com/regisx001/worklog/releases/download/app-v1.5.2/worklog_1.5.2_amd64.AppImage
+	sha256sums = 0525de2ea8afbb0b467a1fb49c3a1ebc9dfa2948eb3b0347a3ab5f76b13c587e
 
 pkgname = worklog-bin
