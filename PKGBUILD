@@ -1,7 +1,7 @@
 # Maintainer: giosuel <me@giosuel.ch>
 pkgname=lituus-bin
 _pkgname=lituus
-pkgver=0.5.1
+pkgver=0.6.0
 pkgrel=1
 pkgdesc='Settings app for Hyprland and other desktops without one (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -40,8 +40,8 @@ conflicts=("$_pkgname")
 options=('!debug') # the release binary is already stripped
 source_x86_64=("$url/releases/download/v$pkgver/Lituus-$pkgver-linux-x64.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/Lituus-$pkgver-linux-arm64.tar.gz")
-sha256sums_x86_64=('1a92fe80bff6d6327570648cad929c831981be355de6e92a32e62e96cedab3af')
-sha256sums_aarch64=('d7b79f44c59e4960c1db9da4df690245ccd801c60ef11c2f567cd0898ada1da2')
+sha256sums_x86_64=('6625878e5a68cbf432e974f114fdd2a0b5156f81cbf52633e8509ffbcbbfd441')
+sha256sums_aarch64=('74ff8abc1bcefcbfaa9f3e40939bb7f8fb70921cc56fcf1c3a2d40b9fd0b95b3')
 
 package() {
   case "$CARCH" in

@@ -1,6 +1,6 @@
 pkgbase = lituus-bin
 	pkgdesc = Settings app for Hyprland and other desktops without one (prebuilt binary)
-	pkgver = 0.5.1
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/giosuel/lituus
 	arch = x86_64
@@ -45,12 +45,12 @@ pkgbase = lituus-bin
 	optdepends = hyprpolkitagent: admin passwords for renaming the computer, Date & language and shared connections (or another polkit agent)
 	optdepends = xdg-desktop-portal: file dialogs (certificates, VPN files, files to send)
 	optdepends = gnome-keyring: passwords kept "for me only" (or KWallet)
-	provides = lituus=0.5.1
+	provides = lituus=0.6.0
 	conflicts = lituus
 	options = !debug
-	source_x86_64 = https://github.com/giosuel/lituus/releases/download/v0.5.1/Lituus-0.5.1-linux-x64.tar.gz
-	sha256sums_x86_64 = 1a92fe80bff6d6327570648cad929c831981be355de6e92a32e62e96cedab3af
-	source_aarch64 = https://github.com/giosuel/lituus/releases/download/v0.5.1/Lituus-0.5.1-linux-arm64.tar.gz
-	sha256sums_aarch64 = d7b79f44c59e4960c1db9da4df690245ccd801c60ef11c2f567cd0898ada1da2
+	source_x86_64 = https://github.com/giosuel/lituus/releases/download/v0.6.0/Lituus-0.6.0-linux-x64.tar.gz
+	sha256sums_x86_64 = 6625878e5a68cbf432e974f114fdd2a0b5156f81cbf52633e8509ffbcbbfd441
+	source_aarch64 = https://github.com/giosuel/lituus/releases/download/v0.6.0/Lituus-0.6.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 74ff8abc1bcefcbfaa9f3e40939bb7f8fb70921cc56fcf1c3a2d40b9fd0b95b3
 
 pkgname = lituus-bin
