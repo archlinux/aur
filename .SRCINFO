@@ -1,6 +1,6 @@
 pkgbase = aptakube
 	pkgdesc = A modern and lightweight Kubernetes desktop client to help you operate workloads on multiple clusters. (free to use during the public preview)
-	pkgver = 1.23.1
+	pkgver = 1.23.2
 	pkgrel = 1
 	url = https://aptakube.com/
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = aptakube
 	depends = hicolor-icon-theme
 	depends = webkit2gtk-4.1
 	optdepends = gnome-terminal
-	noextract = aptakube-1.23.1.deb
+	noextract = aptakube-1.23.2.deb
 	options = !strip
-	source_x86_64 = aptakube-1.23.1.deb::https://releases.aptakube.com/aptakube_1.23.1_amd64.deb
-	sha256sums_x86_64 = f483c882e6087c661e17894d4c59b36424c51b8952dd206010192f235a6e2116
+	source_x86_64 = aptakube-1.23.2.deb::https://releases.aptakube.com/aptakube_1.23.2_amd64.deb
+	sha256sums_x86_64 = ed07820f0471e676ad4ae61000bfbe6df65994f36b1ba3ba8e75dd0afa958fa7
 
 pkgname = aptakube

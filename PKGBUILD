@@ -2,7 +2,7 @@
 _pkgname=aptakube
 
 pkgname="${_pkgname}"
-pkgver=1.23.1
+pkgver=1.23.2
 pkgrel=1
 pkgdesc="A modern and lightweight Kubernetes desktop client to help you operate workloads on multiple clusters. (free to use during the public preview)"
 arch=('x86_64')
@@ -15,7 +15,7 @@ options=(!strip)
 _debfile="${pkgname}-${pkgver}.deb"
 source_x86_64=("${_debfile}::https://releases.aptakube.com/${_pkgname}_${pkgver}_amd64.deb")
 noextract=("${_debfile}")
-sha256sums_x86_64=('f483c882e6087c661e17894d4c59b36424c51b8952dd206010192f235a6e2116')
+sha256sums_x86_64=('ed07820f0471e676ad4ae61000bfbe6df65994f36b1ba3ba8e75dd0afa958fa7')
 
 package() {
     cd "$srcdir"
