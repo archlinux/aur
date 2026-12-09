@@ -11,6 +11,8 @@ pkgbase = ayagami-git
 	makedepends = cargo
 	depends = libgcc
 	depends = glibc
+	provides = ayagami
+	conflicts = ayagami
 	source = ayagami-git::git+https://github.com/AyagamiDev/ayagami.git#branch=main
 	sha256sums = SKIP
 
