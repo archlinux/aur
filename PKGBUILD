@@ -5,7 +5,7 @@
 # Installs the release's x86_64 Linux tarball, built against glibc 2.28.
 
 pkgname=datui-bin
-pkgver=0.4.15
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="Explore tabular data in your terminal: Parquet, CSV, JSON and more"
 url="https://derekwisong.github.io/datui"
@@ -17,8 +17,8 @@ depends=("glibc" "gcc-libs")
 # The tarball ships a symbol table for backtraces; makepkg would strip it and
 # split the symbols into a debug package that pacman orphans at once.
 options=(!strip !debug)
-source=("$pkgname-$pkgver.tar.gz::https://github.com/derekwisong/datui/releases/download/v0.4.15/datui-v0.4.15-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=("0145d780de13ded630132c5eb471cbd454e5edbb419a2a241d9d6b121aba7265")
+source=("$pkgname-$pkgver.tar.gz::https://github.com/derekwisong/datui/releases/download/v0.5.0/datui-v0.5.0-x86_64-unknown-linux-gnu.tar.gz")
+sha256sums=("adbaa2e434a2364b1d4289bf2b4955543466c7030928d300379b3e3ff22fd8e4")
 
 package() {
     install -Dm755 datui -t "$pkgdir/usr/bin"
