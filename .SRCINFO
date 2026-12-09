@@ -1,6 +1,6 @@
 pkgbase = moon-bin
 	pkgdesc = Task runner and repo management tool for the web ecosystem
-	pkgver = 2.6.8
+	pkgver = 2.6.9
 	pkgrel = 1
 	url = https://github.com/moonrepo/moon
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = moon-bin
 	depends = libgcc
 	provides = moon
 	conflicts = moon
-	source_x86_64 = moon-2.6.8-x86_64.tar.xz::https://github.com/moonrepo/moon/releases/download/v2.6.8/moon_cli-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = 230bbcf12204f8e265e9fba57abe3e292823fc294c338c81a76b87fd837144e9
-	source_aarch64 = moon-2.6.8-aarch64.tar.xz::https://github.com/moonrepo/moon/releases/download/v2.6.8/moon_cli-aarch64-unknown-linux-gnu.tar.xz
-	sha256sums_aarch64 = 66f69f5d4afc83ed9c19605ea55d920c33847ce816ac186b92c71a73c62a37af
+	source_x86_64 = moon-2.6.9-x86_64.tar.xz::https://github.com/moonrepo/moon/releases/download/v2.6.9/moon_cli-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = fbaf9450b5863ef1d2bee01c2a8bd9c462eb9c41beae45ef259048853d50e2af
+	source_aarch64 = moon-2.6.9-aarch64.tar.xz::https://github.com/moonrepo/moon/releases/download/v2.6.9/moon_cli-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = c5fc385baf28d41fdee5a15d03200c76ee5d07c916644f69404f4e8827833544
 
 pkgname = moon-bin
