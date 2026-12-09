@@ -7,7 +7,7 @@ _appid=io.winspace.Development
 pkgname=${_gitname}-bin
 pkgdesc="Windows File Explorer-inspired file manager for Linux"
 
-pkgver=2.0.31
+pkgver=2.1.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -41,9 +41,9 @@ source=("LICENSE-${pkgver}::${_ghurlraw}/LICENSE" "THIRD_PARTY_NOTICES-${pkgver}
         "README-${pkgver}.md::${_ghurlraw}/README.md")
 source_x86_64=("${pkgname}-${pkgver}-${pkgrel}-${arch[0]}.tzst::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${pkgver}-${pkgrel}-${arch[0]}.pkg.tar.zst")
 sha256sums=('fa330b7ec7715da6050bb6cd8cc5ec86c61d0671da711fcc79460cf69193d260'
-            'e692556113c0d1f1ed7e5eb8710d354f55ad881fb131832218d715ade8bb14ec'
+            '3404bfa3248323571218e88b180d15030ccda00463fc35e9c555b42b1113051d'
             '5e8bf8acc0db92b15769f50e9ea617ecf46471a645daa2d6943a6f368c3a0242')
-sha256sums_x86_64=('7a701c3e881fbca071fb15271fdb2a49b509fd5ef10c9c7d769cd3c03194d148')
+sha256sums_x86_64=('16a6cd6e792fd4561f2d0a0c32e19ebf17d2f44b83df95de2eef231644f5cba8')
 
 noextract=("${source_x86_64[@]%%::*}")
 
