@@ -3,7 +3,7 @@
 
 pkgname=pgtcl
 _pkgname=Pgtcl
-pkgver=3.3.1
+pkgver=3.3.2
 pkgrel=1
 pkgdesc='Tcl client side interface to PostgreSQL (libpgtcl)'
 arch=('x86_64')
@@ -13,7 +13,7 @@ depends=('postgresql' 'postgresql-libs' 'tcl')
 conflicts=('pgtcl-ng')
 provides=('libpgtcl')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/flightaware/${_pkgname}/archive/v${pkgver}.tar.gz")
-sha256sums=('492ff3a051c9d4060a38798590780c1b60a64fbc8450e5dddf22f026dbece041')
+sha256sums=('ac9951f61088d225cb0f344774b04a3ecc899ce476c7c8bce7003c8e020984d2')
 
 build() {
   cd "${_pkgname}-${pkgver}"

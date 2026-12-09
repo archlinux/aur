@@ -1,6 +1,6 @@
 pkgbase = pgtcl
 	pkgdesc = Tcl client side interface to PostgreSQL (libpgtcl)
-	pkgver = 3.3.1
+	pkgver = 3.3.2
 	pkgrel = 1
 	url = https://flightaware.github.io/Pgtcl/
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = pgtcl
 	depends = tcl
 	provides = libpgtcl
 	conflicts = pgtcl-ng
-	source = pgtcl-3.3.1.tar.gz::https://github.com/flightaware/Pgtcl/archive/v3.3.1.tar.gz
-	sha256sums = 492ff3a051c9d4060a38798590780c1b60a64fbc8450e5dddf22f026dbece041
+	source = pgtcl-3.3.2.tar.gz::https://github.com/flightaware/Pgtcl/archive/v3.3.2.tar.gz
+	sha256sums = ac9951f61088d225cb0f344774b04a3ecc899ce476c7c8bce7003c8e020984d2
 
 pkgname = pgtcl
