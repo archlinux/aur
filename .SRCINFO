@@ -1,6 +1,6 @@
 pkgbase = synaxis-git
 	pkgdesc = Matrix homeserver serving several server names from one deployment, a fork of Synapse (latest commit)
-	pkgver = 0.2.0+synapse.1.167.0.r26423.g7f0782b54f
+	pkgver = 0.2.0+synapse.1.167.0.r26425.geaf559eeaf
 	pkgrel = 1
 	url = https://github.com/Haven-Organization/synaxis
 	install = synapse.install
@@ -70,7 +70,7 @@ pkgbase = synaxis-git
 	optdepends = python-hiredis
 	optdepends = python-pyicu: Improve user search for international display names
 	optdepends = python-authlib: OpenID SSO support
-	provides = synaxis=0.2.0+synapse.1.167.0.r26423.g7f0782b54f
+	provides = synaxis=0.2.0+synapse.1.167.0.r26425.geaf559eeaf
 	provides = matrix-synapse=1.167.0
 	conflicts = synaxis
 	conflicts = matrix-synapse
