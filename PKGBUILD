@@ -1,7 +1,7 @@
 # Maintainer: lenvora <lenvora@users.noreply.github.com>
 pkgname=simplymusic-bin
 pkgver=1.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="FOSS YouTube Music client for desktop (SimplyMusic fork, prebuilt bundle with bundled JRE and libmpv)"
 arch=('x86_64')
 url="https://github.com/lenvora/SimplyMusic"
@@ -14,7 +14,7 @@ source=("SimplyMusic-${pkgver}-linux-x64.tar.gz::https://github.com/lenvora/Simp
         "simplymusic.desktop"
         "simplymusic.png"
         "LICENSE")
-sha256sums=('36c70ff5eca18df4b7bb4ca77feb7f9ba3451830ab4078916755e283506adb77'
+sha256sums=('51c03030dd27264a4922caa1ce424a79be74b5c04062e43c0b44a524ab359826'
             'a069347dd17cb2fe4c310572d75b653aeb4efc591cde26d1b69b95673868f449'
             'fa50b78f711607904b1450114a83a1805cef045bd588515ab535d78fb86dd9b0'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
