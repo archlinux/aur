@@ -1,19 +1,19 @@
 pkgbase = carapace-aws-bin
 	pkgdesc = An enriched aws completer
-	pkgver = 0.0.43
+	pkgver = 0.0.44
 	pkgrel = 1
 	url = https://github.com/carapace-sh/carapace-aws
 	license = MIT
 	conflicts = carapace-aws
 	provides = carapace-aws
 	arch = aarch64
-	source_aarch64 = carapace-aws-bin_0.0.43_aarch64.tar.gz::https://github.com/carapace-sh/carapace-aws/releases/download/v0.0.43/carapace-aws_0.0.43_linux_arm64.tar.gz
-	sha256sums_aarch64 = 89647a52c777041df7e6488326194dbd7c6ba0ef177954c57ded34b7ea8e97b8
+	source_aarch64 = carapace-aws-bin_0.0.44_aarch64.tar.gz::https://github.com/carapace-sh/carapace-aws/releases/download/v0.0.44/carapace-aws_0.0.44_linux_arm64.tar.gz
+	sha256sums_aarch64 = 849466be2793209ebf269ded563e696a54206994928a43e1ff6535dc4e8a93be
 	arch = i686
-	source_i686 = carapace-aws-bin_0.0.43_i686.tar.gz::https://github.com/carapace-sh/carapace-aws/releases/download/v0.0.43/carapace-aws_0.0.43_linux_386.tar.gz
-	sha256sums_i686 = 969b08bcbce9a874ce44de254b939012e083f0f56cc2e5a916d494dc8373794b
+	source_i686 = carapace-aws-bin_0.0.44_i686.tar.gz::https://github.com/carapace-sh/carapace-aws/releases/download/v0.0.44/carapace-aws_0.0.44_linux_386.tar.gz
+	sha256sums_i686 = 0f540a870d5c5899672e49396e12a12bc33528e9a66099860fc585a5c1b3ca29
 	arch = x86_64
-	source_x86_64 = carapace-aws-bin_0.0.43_x86_64.tar.gz::https://github.com/carapace-sh/carapace-aws/releases/download/v0.0.43/carapace-aws_0.0.43_linux_amd64.tar.gz
-	sha256sums_x86_64 = ee39aeba30fc5b43bc553004a4b127f07626f2391a6613848531bb402c34aabd
+	source_x86_64 = carapace-aws-bin_0.0.44_x86_64.tar.gz::https://github.com/carapace-sh/carapace-aws/releases/download/v0.0.44/carapace-aws_0.0.44_linux_amd64.tar.gz
+	sha256sums_x86_64 = df0e6821d786028ff04fd91381c5accbbdb442cebbe5e30053eddf40dad30512
 	
 pkgname = carapace-aws-bin
