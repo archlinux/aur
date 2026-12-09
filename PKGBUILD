@@ -2,7 +2,7 @@
 
 pkgname=python-lazurite
 _pkg=lazurite
-pkgver=0.8.3
+pkgver=0.13.0
 pkgrel=1
 pkgdesc='Unofficial shader development tool for Minecraft: Bedrock Edition with RenderDragon graphics engine'
 arch=('any')
@@ -12,7 +12,7 @@ depends=('python-json-five' 'python-pcpp' 'python-pycryptodome' 'python-sympy' '
 makedepends=('python-poetry-core' 'python-build' 'python-installer')
 _checkdepends=('python-pytest' 'python-flask' 'python-django')
 source=("$_pkg-$pkgver.tar.gz::$url/releases/download/v$pkgver/$_pkg-$pkgver.tar.gz")
-sha256sums=('f6fe78b2f34b7cc47eada80e69bd789479a785de7a1906fd1beca7b81cb22c02')
+sha256sums=('c99d209aadb3305c787f1c79ec36d6f07f14b8cf3b4575aca383a9f185f28390')
 
 build() {
 	cd "$_pkg-$pkgver"
