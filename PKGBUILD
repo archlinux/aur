@@ -2,7 +2,7 @@
 
 pkgname=trapezist
 pkgver=0.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Read and edit PDFs and ebooks'
 arch=('x86_64' 'aarch64')
 url='https://github.com/arrufat/trapezist'
@@ -17,7 +17,7 @@ _zig_build() {
   ZIG_GLOBAL_CACHE_DIR="$srcdir/zig-global-cache" zig build \
     --system "$srcdir/$pkgname/zig-pkg" \
     -Dcpu=baseline \
-    -Doptimize=ReleaseSafe \
+    -Doptimize=fast \
     "$@"
 }
 

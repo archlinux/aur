@@ -1,7 +1,7 @@
 pkgbase = trapezist
 	pkgdesc = Read and edit PDFs and ebooks
 	pkgver = 0.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/arrufat/trapezist
 	arch = x86_64
 	arch = aarch64
