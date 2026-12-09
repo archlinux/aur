@@ -2,7 +2,7 @@
 
 _reponame="lk-jwt-service"
 pkgname="element-${_reponame}"
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=1
 pkgdesc='LiveKit Management Service for Element Call'
 arch=(x86_64)
@@ -19,9 +19,9 @@ source=(
 	"env.conf"
 )
 sha512sums=(
-	'641779134a24ddb10fab10b5884a6b442de85bbbbff7eb356d76fef760c57e7c802711fec307307ed97a7b161e94fae1477ab2f9ee6b61c800db2e0b31d8f72e'
+	'5608dac7586600e9a6f4c4eb81078232099a2f2ee3180f8dbd115272278ac36736ea3c03ef84e2e229a18d3f871fe7795530619ab1e6830250a42d0aca1abc3f'
 	'48fdad2ad2eb41fbba132cf7a8f2abe9ade07cc0d4d9a80c9a8f9180d7810dd46c41b34d889b4194756cbea15bd8d1875aa611bac4ee0cf993dcbf9079f02290'
-	'f85f83b54db9c6b2c8d237b7965729e686c2f1e360e0ca852de4cface25b59d4424be9b4226e23bda589bf1abb724204499f1077c2702a765d9ead8fb3e7665e'
+	'6fedcc2a33105bd5050d39547947068e27dfb2f091ced8c9d4b045fad306a6df257816b3c5ccf909c9a2936dec156db0396a7d27456745fcfa72bcb5de86fcc8'
 )
 
 prepare() {
