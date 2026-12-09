@@ -11,6 +11,6 @@ pkgbase = uac-launch-control-bin
 	depends = libxtst
 	depends = xdg-utils
 	source = uac-launch-control-bin-1.2.1.tar.gz::https://github.com/mikkelrask/uaclaunchcontrol/releases/download/v1.2.1/uac-launch-control-1.2.1-linux-x64.tar.gz
-	sha256sums = 3d060dc2954a5d01312af8c21f7602d7a79dcd770d20bc215aa78ecdf3fccb8e
+	sha256sums = 8f068e02fb712170f085c7435315e17d459bd7f9b039b708443ba8ce7935c606
 
 pkgname = uac-launch-control-bin

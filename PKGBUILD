@@ -9,7 +9,7 @@ license=('MIT')
 depends=('gtk3' 'nss' 'libxss' 'libxtst' 'xdg-utils')
 
 source=("$pkgname-$pkgver.tar.gz::https://github.com/mikkelrask/uaclaunchcontrol/releases/download/v$pkgver/uac-launch-control-$pkgver-linux-x64.tar.gz")
-sha256sums=('3d060dc2954a5d01312af8c21f7602d7a79dcd770d20bc215aa78ecdf3fccb8e')
+sha256sums=('8f068e02fb712170f085c7435315e17d459bd7f9b039b708443ba8ce7935c606')
 
 package() {
   install -dm755 "$pkgdir/opt/uac-launch-control"
