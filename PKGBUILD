@@ -1,7 +1,7 @@
 # Maintainer: Radu Potop <radu@wooptoo.com>
 
 pkgname=docker-credential-helpers
-pkgver=0.9.13
+pkgver=0.9.14
 pkgrel=1
 pkgdesc='Credential helpers for Docker (pass and secretservice)'
 arch=(x86_64)
@@ -20,7 +20,7 @@ conflicts=(
     'docker-credential-secretservice-bin'
 )
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('b5bdcd9fe7539cbb4feb90aaf734e76c1232cd9ec5f0c976ad549657f53d7048')
+sha256sums=('21c950f59d857354f64b72cd4f33686c9714f1b6a6574e4f65afaec1f8c7210a')
 
 build() {
     cd "${srcdir}/${pkgname}-${pkgver}"
