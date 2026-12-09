@@ -2,7 +2,7 @@
 
 pkgname=weft-bin
 _pkgname=weft
-pkgver=0.3.1
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='A fast, friendly waveform viewer for VCD, FST and GHW files (prebuilt)'
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname")
 options=('!strip' '!debug')
 source=("https://github.com/lukad/weft/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('e8a2a61dfa7a307c5009d55e06cce5f0972cacaf4fa071c386e482cff9413295')
+sha256sums=('11ec78e6160844205c0d21c838fb407cfebf3bc4fa378c6b22b1326aa5abf61e')
 
 package() {
   cd "$_pkgname-$pkgver-linux-x86_64"
