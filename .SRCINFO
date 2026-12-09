@@ -1,6 +1,6 @@
 pkgbase = bitwig-studio-earlyaccess
 	pkgdesc = Digital audio workstation for music production, remixing and live performance - early access version
-	pkgver = 6.2
+	pkgver = 6.2b1
 	pkgrel = 1
 	url = https://www.bitwig.com/
 	arch = x86_64

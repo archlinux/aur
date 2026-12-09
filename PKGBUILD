@@ -5,8 +5,8 @@
 pkgname='bitwig-studio-earlyaccess'
 _basever='6.2'
 _betaver='1'
-#pkgver=${_basever}b${_betaver}
-pkgver=${_basever}
+pkgver=${_basever}b${_betaver}
+#pkgver=${_basever}
 pkgrel='1'
 pkgdesc='Digital audio workstation for music production, remixing and live performance - early access version'
 arch=('x86_64')
