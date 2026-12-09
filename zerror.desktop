@@ -1,0 +1,9 @@
+[Desktop Entry]
+Categories=Education;
+Comment=AI question bank app with OCS, custom AI providers and models
+Exec=zerror
+StartupWMClass=zerror
+Icon=zerror
+Name=ZError
+Terminal=false
+Type=Application
