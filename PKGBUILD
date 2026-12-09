@@ -37,6 +37,63 @@ build()
 }
 
 
+check()
+{
+    cd $srcdir/$pkgname-2.0.1
+
+    # Smoke-test the monitor example, which is shipped as 'inotify-ada': watch a directory, change things in it, then
+    # delete it, which ends the monitor. Wait for its watches through /proc, so that no event is missed.
+    #
+    local _d="$srcdir/check-inotify"
+    rm -rf "$_d"
+    mkdir -p "$_d/watched"
+
+    build/bin/inotify-ada "$_d/watched" > "$_d/events" &
+    local _pid=$!
+
+    _wait_for_watches()
+    {
+        local i
+        for i in {1..100}; do
+            (( $(cat /proc/$_pid/fdinfo/* 2>/dev/null | grep -c '^inotify wd:') >= $1 )) && return 0
+            sleep 0.1
+        done
+        echo "inotify-ada didn't add $1 watches."
+        kill $_pid
+        return 1
+    }
+
+    _wait_for_watches 1
+    touch "$_d/watched/file"
+    mkdir "$_d/watched/sub"
+    _wait_for_watches 2
+    touch "$_d/watched/sub/nested"
+    mv "$_d/watched/file" "$_d/watched/renamed"
+    rm -r "$_d/watched"
+
+    local i
+    for i in {1..100}; do
+        kill -0 $_pid 2>/dev/null || break
+        sleep 0.1
+    done
+    if kill $_pid 2>/dev/null; then
+        echo "inotify-ada didn't exit when its directory was deleted."
+        false
+    fi
+    wait $_pid
+
+    if ! { grep -A1 -xF "CREATED $_d/watched"     "$_d/events" | grep -qxF "  [file] '$_d/watched/file'"         &&
+           grep -A1 -xF "CREATED $_d/watched/sub" "$_d/events" | grep -qxF "  [file] '$_d/watched/sub/nested'"  &&
+           grep -qxF "moved file '$_d/watched/file' to '$_d/watched/renamed'" "$_d/events"                     &&
+           grep -qxF "DELETED_SELF $_d/watched" "$_d/events"; }
+    then
+        echo "inotify-ada missed events. It reported:"
+        cat "$_d/events"
+        false
+    fi
+}
+
+
 package()
 {
     cd $srcdir/$pkgname-2.0.1
