@@ -1,16 +1,18 @@
 pkgbase = xinghuo-note-bin
 	pkgdesc = Note Master, a convenient note-taking tool for recording temporary information, reminders, or to-do tasks on the desktop. Beautiful interface, small size, and fast speed.(Prebuilt version)
-	pkgver = 3.0.4
+	pkgver = 3.0.6
 	pkgrel = 1
 	url = https://gitee.com/xinghuowangluo/note
 	arch = x86_64
 	license = MulanPSL-2.0
+	makedepends = imagemagick
 	depends = qt6-base
-	provides = xinghuo-note=3.0.4
+	depends = hicolor-icon-theme
+	provides = xinghuo-note=3.0.6
 	conflicts = xinghuo-note
-	source = xinghuo-note-3.0.4.deb::https://gitee.com/xinghuowangluo/note/releases/download/3.0.4/com.gitee.xinghuo.note_3.0.4-20261110_amd64_Deepin25.deb
-	source = LICENSE-3.0.4::https://gitee.com/xinghuowangluo/note/blob/3.0.4/LICENSE
-	sha256sums = 7faba3fbb8eceb91728cd2d30af41a1f7a175254c90b5d944c0a3204907d6db2
-	sha256sums = 76a39d97506331162e727db73fa9047d31df8a6d09ff65bb57483546c0a09421
+	source = xinghuo-note-3.0.6.deb::https://gitee.com/xinghuowangluo/note/releases/download/v3.0.6/com.gitee.xinghuo.note_3.0.6-20261125_amd64_Deepin25.deb
+	source = LICENSE-3.0.6::https://gitee.com/xinghuowangluo/note/raw/v3.0.6/LICENSE
+	sha256sums = cae0d7cb34b745b21e4b015749c1f88586f08255f536c49500bd5ba9844fcac5
+	sha256sums = 6326ae60dd78c85b1f2f6ff308ef1615ff939323270d838e8ebab20f5de1a8c5
 
 pkgname = xinghuo-note-bin
