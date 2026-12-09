@@ -1,6 +1,6 @@
 pkgbase = daftar-bin
 	pkgdesc = A native GTK app and a command line for an Obsidian vault in a Git repository
-	pkgver = 0.39.2
+	pkgver = 0.39.3
 	pkgrel = 1
 	url = https://elcuaderno.github.io/
 	arch = x86_64
@@ -27,9 +27,9 @@ pkgbase = daftar-bin
 	conflicts = daftar
 	conflicts = daftar-cli
 	conflicts = daftar-cli-bin
-	source = https://github.com/elcuaderno/daftar-linux/releases/download/v0.39.2/daftar-0.39.2-x86_64.tar.gz
-	source = LICENSE-0.39.2::https://raw.githubusercontent.com/elcuaderno/daftar-linux/v0.39.2/LICENSE
-	sha256sums = 0704acc365002a2db6c396088dde2d76ba2c81520508861fcc041e362e4c851e
+	source = https://github.com/elcuaderno/daftar-linux/releases/download/v0.39.3/daftar-0.39.3-x86_64.tar.gz
+	source = LICENSE-0.39.3::https://raw.githubusercontent.com/elcuaderno/daftar-linux/v0.39.3/LICENSE
+	sha256sums = af0a252fafa2b1862cedd1a3dc66bf896c9f98219c028b83145044e5ac64e93a
 	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
 
 pkgname = daftar-bin
