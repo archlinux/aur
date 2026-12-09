@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-network-monitor-bin
 pkgdesc="🌊 See your network breathe"
 
-pkgver=0.4.4
+pkgver=1.1.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,8 +26,8 @@ options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('9f54fd7330b480716f2e3804cc01a580abfb5b6d7fd6a8d955be55de29f03cf7')
-sha256sums_aarch64=('842d112d9a682cca68189b0fb36234d5df3da90ffb08e85b05133b7c25a35b0a')
+sha256sums_x86_64=('1492f26554f8fba02920f2130bbe16d3a7fe7d941897c303a55d3b1af73f11c5')
+sha256sums_aarch64=('5c2a9981cb68740ecbd903f57b3de0b2b07e1a7aff9133fe2bb6ddd7c34a6fc0')
 
 
 package() {
