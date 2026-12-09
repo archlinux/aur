@@ -5,7 +5,7 @@ pkgdesc='Provides the Distributed Systems Annex (DSA) to build distributed appli
 
 epoch=1
 pkgver=26.2
-pkgrel=5
+pkgrel=6
 
 arch=(x86_64)
 url='https://github.com/AdaCore/PolyORB'
@@ -67,6 +67,10 @@ build()
    CFLAGS="${CFLAGS//-Wformat}"
    CFLAGS="${CFLAGS//-Werror=format-security}"
 
+   # configure passes CFLAGS to the Ada and C compilers. Pass LDFLAGS to the programs' links, through the user hook
+   # for extra gprbuild and gnatmake switches.
+   #
+   EXTRA_GNATMAKE_FLAGS="-largs $LDFLAGS" \
    ./configure --prefix=/usr                                             \
                --enable-warnings=n                                       \
                --with-gprbuild=yes                                       \

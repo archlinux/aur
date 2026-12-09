@@ -1,7 +1,7 @@
 pkgbase = polyorb
 	pkgdesc = Provides the Distributed Systems Annex (DSA) to build distributed applications with Ada.
 	pkgver = 26.2
-	pkgrel = 5
+	pkgrel = 6
 	epoch = 1
 	url = https://github.com/AdaCore/PolyORB
 	arch = x86_64
