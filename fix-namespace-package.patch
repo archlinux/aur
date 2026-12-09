@@ -1,0 +1,36 @@
+Since the move from setup.py to pyproject.toml, the wheel ships sphinxcontrib/__init__.py, which declares the
+namespace through the deprecated pkg_resources. Installed, it turns the sphinxcontrib namespace that the other
+sphinxcontrib-* packages share into a regular package, so every import of a sphinxcontrib extension (including
+Sphinx's own builders) needs pkg_resources from setuptools. Remove it, so that sphinxcontrib stays a native namespace
+package, as with setup.py's namespace_packages before, and drop py-modules = ['__init__'], which names a module that
+doesn't exist.
+
+diff --git a/pyproject.toml b/pyproject.toml
+index 3fbbbe6..47987ed 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -28,4 +28,3 @@ classifiers=[
+ 
+ [tool.setuptools]
+ packages = ["sphinxcontrib"]
+-py-modules = ['__init__']
+diff --git a/sphinxcontrib/__init__.py b/sphinxcontrib/__init__.py
+deleted file mode 100644
+index b5a7dc2..0000000
+--- a/sphinxcontrib/__init__.py
++++ /dev/null
+@@ -1,14 +0,0 @@
+-# -*- coding: utf-8 -*-
+-"""
+-    sphinxcontrib
+-    ~~~~~~~~~~~~~
+-
+-    This package is a namespace package that contains all extensions
+-    distributed in the ``sphinx-contrib`` distribution.
+-
+-    :copyright: Copyright 2007-2009 by the Sphinx team, see AUTHORS.
+-    :license: BSD, see LICENSE for details.
+-"""
+-
+-__import__('pkg_resources').declare_namespace(__name__)
+-

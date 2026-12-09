@@ -1,7 +1,7 @@
 pkgbase = sphinxcontrib-adadomain
 	pkgdesc = Adds Ada domain support to Sphinx.
-	pkgver = 26.1
-	pkgrel = 3
+	pkgver = 27.0
+	pkgrel = 1
 	url = https://github.com/AdaCore/sphinxcontrib-adadomain
 	arch = any
 	license = BSD-2-Clause
@@ -11,12 +11,14 @@ pkgbase = sphinxcontrib-adadomain
 	makedepends = python-setuptools
 	makedepends = python-wheel
 	depends = python-sphinx
-	optdepends = libadalang: for the ada:procedure and ada:function directives
-	source = git+https://github.com/AdaCore/sphinxcontrib-adadomain.git#commit=9edb4cb25f76a5d7e489013e5e8264dc14e541d4
+	optdepends = libadalang: for the subprogram directives (ada:procedure, ada:function and their generic forms)
+	source = git+https://github.com/AdaCore/sphinxcontrib-adadomain.git#commit=4ccd3645ed4428a5d33eb53acf64707df78f8308
 	source = fix-desc_name-rawsource.patch
 	source = fix-subprograms-without-libadalang.patch
+	source = fix-namespace-package.patch
 	sha256sums = SKIP
-	sha256sums = 98878c363d1448d636f95ea3644c1e3819d20a021d2a11931db9a3f5f6108e62
-	sha256sums = dd976bfc5c7bc3e1e91670436e9ee312302cd878cdceb1cf826044fbd1323286
+	sha256sums = 7f76590184ea2dfac3ae2848f0d3a408d5196f9ef930e71dd074d464013aa797
+	sha256sums = 37ebeaeaa34ad8aa5640114dbe26658e5d52532bc5f6c7c5323ab9522e498908
+	sha256sums = 51368917f324daf5961e5b1e56503286c927ba760844b12a02320d2d9052176d
 
 pkgname = sphinxcontrib-adadomain

@@ -1,17 +1,20 @@
-The ada:procedure and ada:function directives parse the subprogram's spec with libadalang. The module imports
-libadalang optionally and sets USE_LAL, but never checks it, so without libadalang Sphinx aborts with "NameError:
-name 'lal_context' is not defined". Report a clear error for the directive instead, as for unparsable specs.
+The subprogram directives (ada:procedure, ada:function, ada:generic-procedure and ada:generic-function) parse the
+subprogram's spec with libadalang. The module imports libadalang optionally and sets USE_LAL, but never checks it, so
+without libadalang Sphinx aborts with "NameError: name 'lal_context' is not defined". Report a clear error for the
+directive instead, as for unparsable specs.
 
+diff --git a/sphinxcontrib/adadomain.py b/sphinxcontrib/adadomain.py
+index 4391ab2..7f4a2ee 100644
 --- a/sphinxcontrib/adadomain.py
 +++ b/sphinxcontrib/adadomain.py
-@@ -175,6 +175,12 @@
- 
-     def handle_subp_sig(self, sig: str, signode: desc_signature) -> str:
+@@ -175,6 +175,12 @@ class AdaObject(ObjectDescription):
+         self, sig: str, signode: desc_signature, generic: bool = False
+     ) -> str:
  
 +        if not USE_LAL:
 +            raise self.error(
-+                "ada:procedure and ada:function need libadalang, which is not"
-+                " installed"
++                "ada:procedure, ada:function and their generic forms need"
++                " libadalang, which is not installed"
 +            )
 +
          subp_spec_unit = lal_context.get_from_buffer(

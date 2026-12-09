@@ -2,8 +2,8 @@
 # Contributor: Julian Leyh <julian@vgai.de>
 
 pkgname=sphinxcontrib-adadomain
-pkgver=26.1
-pkgrel=3
+pkgver=27.0
+pkgrel=1
 pkgdesc="Adds Ada domain support to Sphinx."
 
 arch=(any)
@@ -11,25 +11,30 @@ url=https://github.com/AdaCore/sphinxcontrib-adadomain
 license=(BSD-2-Clause)
 depends=(python-sphinx)
 makedepends=(git python-build python-installer python-setuptools python-wheel)
-optdepends=('libadalang: for the ada:procedure and ada:function directives')
+optdepends=('libadalang: for the subprogram directives (ada:procedure, ada:function and their generic forms)')
 
-source=("git+$url.git#commit=9edb4cb25f76a5d7e489013e5e8264dc14e541d4"   # Branch 26.1.
+source=("git+$url.git#commit=4ccd3645ed4428a5d33eb53acf64707df78f8308"   # Branch release/27.0.
         fix-desc_name-rawsource.patch
-        fix-subprograms-without-libadalang.patch)
+        fix-subprograms-without-libadalang.patch
+        fix-namespace-package.patch)
 sha256sums=(SKIP
-            '98878c363d1448d636f95ea3644c1e3819d20a021d2a11931db9a3f5f6108e62'
-            'dd976bfc5c7bc3e1e91670436e9ee312302cd878cdceb1cf826044fbd1323286')
+            '7f76590184ea2dfac3ae2848f0d3a408d5196f9ef930e71dd074d464013aa797'
+            '37ebeaeaa34ad8aa5640114dbe26658e5d52532bc5f6c7c5323ab9522e498908'
+            '51368917f324daf5961e5b1e56503286c927ba760844b12a02320d2d9052176d')
 
 
 prepare()
 {
   cd "$srcdir/$pkgname"
 
-  # Fixes for two upstream bugs that abort Sphinx: current Docutils rejects the extension's nodes, and subprogram
-  # directives fail with a NameError when libadalang isn't installed. Each patch describes its bug.
+  # Fixes for three upstream bugs. Two abort Sphinx: current Docutils rejects the extension's nodes, and subprogram
+  # directives fail with a NameError when libadalang isn't installed. The third makes the wheel install
+  # sphinxcontrib/__init__.py, which would turn the namespace that all sphinxcontrib-* packages share into a regular
+  # package that needs pkg_resources. Each patch describes its bug.
   #
   patch -Np1 -i "$srcdir/fix-desc_name-rawsource.patch"
   patch -Np1 -i "$srcdir/fix-subprograms-without-libadalang.patch"
+  patch -Np1 -i "$srcdir/fix-namespace-package.patch"
 }
 
 
@@ -79,29 +84,37 @@ Pkg
 
     Raised for :ada:ref:`T`.
 
-.. ada:generic_package:: Pkg.Gen_Package
+.. ada:generic-package:: Pkg.Gen_Package
 
     :Formals:
         .. ada:type:: type F
             :package: Pkg.Gen_Package
 
+.. ada:generic-package-instantiation:: package Int_Gen is new Gen_Package
+    :package: Pkg
+
+.. ada:generic-subp-instantiation:: function Int_Identity is new Identity
+    :package: Pkg
+
 .. ada:package:: Pkg.Nested_Package
 
-    See :ada:ref:`Singleton` and :ada:type:`T`.
+    See :ada:ref:`Singleton`, :ada:ref:`Int_Gen` and :ada:type:`T`.
 EOF
 
   local _site
   _site=$(python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
   _sphinx() { PYTHONPATH="$_t/no-lal:$_t/root$_site" sphinx-build -q -b html "$_t/doc" "$_t/html" "$@"; }
 
+  [[ ! -e "$_t/root$_site/sphinxcontrib/__init__.py" ]] || { echo "The wheel ships sphinxcontrib/__init__.py"; false; }
+
   _sphinx -W
 
   local _id
-  for _id in Pkg.T Pkg.Singleton Pkg.Froob Pkg.Gen_Package.F
+  for _id in Pkg.T Pkg.Singleton Pkg.Froob Pkg.Gen_Package.F Pkg.Int_Gen Pkg.Int_Identity
   do
     grep -qF "id=\"$_id\"" "$_t/html/index.html" || { echo "Not documented: $_id"; false; }
   done
-  for _id in Pkg.T Pkg.Singleton
+  for _id in Pkg.T Pkg.Singleton Pkg.Int_Gen
   do
     grep -qF "<a class=\"reference internal\" href=\"#$_id\"" "$_t/html/index.html" ||
       { echo "Unresolved reference: $_id"; false; }
@@ -111,7 +124,8 @@ EOF
   #
   printf '%s\n' '' '.. ada:procedure:: procedure Foo (X : Standard.Integer)' '    :package: Pkg' >> "$_t/doc/index.rst"
   _sphinx -E 2> "$_t/no-lal.log"
-  grep -q 'ada:procedure and ada:function need libadalang' "$_t/no-lal.log" || { cat "$_t/no-lal.log"; false; }
+  grep -q 'ada:procedure, ada:function and their generic forms need libadalang' "$_t/no-lal.log" ||
+    { cat "$_t/no-lal.log"; false; }
 }
 
 
