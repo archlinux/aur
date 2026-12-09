@@ -6,7 +6,7 @@
 ## gpg --keyserver keyserver.ubuntu.com --recv-keys <KEY>
 
 pkgname=libredwg
-pkgver=0.14
+pkgver=0.15
 pkgrel=1
 pkgdesc="A free C library to handle DWG files"
 arch=('x86_64')
@@ -16,7 +16,7 @@ depends=('python' 'pcre2' 'perl' 'swig')
 provides=('python-libredwg')
 source=("$pkgname-$pkgver.tar.gz::https://ftp.gnu.org/gnu/$pkgname/$pkgname-$pkgver.tar.gz"
         "$pkgname-$pkgver.tar.gz.sig::https://ftp.gnu.org/gnu/$pkgname/$pkgname-$pkgver.tar.gz.sig")
-sha256sums=('cb6ee0b078c6d9e0f09d66f1feac33ba6342df88ae544e9f9335fab475218351'
+sha256sums=('5e6ffef2d680079e25029a88058ca8a1ccae735924ce0bc576331107da740fe6'
             'SKIP')
 validpgpkeys=('38A4167B0DB69E49C5F7216CB8C28866AB27A7A2') ## Reini Urban
 
