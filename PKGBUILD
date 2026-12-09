@@ -3,7 +3,7 @@
 
 _pkgname=timm
 pkgname=python-timm
-pkgver=1.0.31
+pkgver=1.0.32
 pkgrel=1
 pkgdesc='PyTorch Image Models'
 arch=('any')
@@ -27,7 +27,7 @@ makedepends=(
   python-wheel
 )
 checkdepends=('python-pytest')
-source=('source::git+https://github.com/huggingface/pytorch-image-models.git#commit=43b549bfe9d680bc94284cfd0b611152d18e97d7')
+source=('source::git+https://github.com/huggingface/pytorch-image-models.git#commit=b8ad33f27aa0a46ee015c24ba3f104249accaeec')
 sha256sums=('SKIP')
 
 build() {
