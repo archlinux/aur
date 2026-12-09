@@ -1,6 +1,6 @@
 pkgbase = kabegame-bin
 	pkgdesc = Plugin-driven anime media collector, gallery, and wallpaper manager
-	pkgver = 4.7.0
+	pkgver = 4.7.1
 	pkgrel = 1
 	url = https://github.com/kabegame/kabegame
 	install = kabegame-bin.install
@@ -43,7 +43,7 @@ pkgbase = kabegame-bin
 	conflicts = kabegame
 	options = !strip
 	options = !debug
-	source_x86_64 = kabegame-bin-4.7.0.deb::https://github.com/kabegame/kabegame/releases/download/v4.7.0/Linux-Kabegame-standard_4.7.0_amd64.deb
-	sha256sums_x86_64 = b41176ad279303ef82be1c2c705566fcf1fc04a8db881ffad7715603c7030f96
+	source_x86_64 = kabegame-bin-4.7.1.deb::https://github.com/kabegame/kabegame/releases/download/v4.7.1/Linux-Kabegame-standard_4.7.1_amd64.deb
+	sha256sums_x86_64 = 12a1a23ddaf7b280b851bf65bc7f9a86774f65e290145f342d833b669aa143d0
 
 pkgname = kabegame-bin

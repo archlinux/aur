@@ -1,7 +1,7 @@
 # Maintainer: yang208115 <a3305587173@outlook.com>
 
 pkgname=kabegame-bin
-pkgver=4.7.0
+pkgver=4.7.1
 pkgrel=1
 pkgdesc="Plugin-driven anime media collector, gallery, and wallpaper manager"
 arch=('x86_64')
@@ -49,7 +49,7 @@ optdepends=(
 options=('!strip' '!debug')
 install="${pkgname}.install"
 source_x86_64=("${pkgname}-${pkgver}.deb::https://github.com/kabegame/kabegame/releases/download/v${pkgver}/Linux-Kabegame-standard_${pkgver}_amd64.deb")
-sha256sums_x86_64=('b41176ad279303ef82be1c2c705566fcf1fc04a8db881ffad7715603c7030f96')
+sha256sums_x86_64=('12a1a23ddaf7b280b851bf65bc7f9a86774f65e290145f342d833b669aa143d0')
 
 package() {
   bsdtar -xf "${srcdir}"/data.tar.* -C "${pkgdir}/"
