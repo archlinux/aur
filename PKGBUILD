@@ -4,7 +4,7 @@ pkgname=relic-catppuccin-gtk-theme
 _repo=Catppuccin-GTK-Theme
 _commit=a0f69cc33299dc97267c3507fe8a001aecc46b0f
 _date=2026.06.25
-pkgver=2026.06.25.r28.cb377cd
+pkgver=2026.06.25.r34.5060d58
 pkgrel=1
 # 1: 2026-10-29, pkgver counts only the fixes commits of generic/ and relic/ (r9 after r11)
 epoch=1
