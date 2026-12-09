@@ -1,10 +1,9 @@
 pkgbase = relax-git
 	pkgdesc = Live compiler and JIT runtime for Rust: runs Cargo packages straight from source
 	pkgver = r6700.dec2c5b01
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/makepad/relax
 	arch = x86_64
-	arch = aarch64
 	license = MIT
 	makedepends = cargo
 	makedepends = git

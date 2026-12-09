@@ -2,9 +2,9 @@
 
 pkgname=relax-git
 pkgver=r6700.dec2c5b01
-pkgrel=1
+pkgrel=2
 pkgdesc="Live compiler and JIT runtime for Rust: runs Cargo packages straight from source"
-arch=('x86_64' 'aarch64')
+arch=('x86_64')
 url="https://github.com/makepad/relax"
 license=('MIT')
 depends=('libgcc' 'openssl')
