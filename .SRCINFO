@@ -1,6 +1,6 @@
 pkgbase = libpdfium
 	pkgdesc = PDF rendering and manipulation library
-	pkgver = 158.0.8127.107
+	pkgver = 159.0.8154.58
 	pkgrel = 1
 	url = https://pdfium.googlesource.com/pdfium/
 	arch = x86_64
@@ -26,22 +26,22 @@ pkgbase = libpdfium
 	depends = zlib
 	provides = libpdfium.so
 	options = !lto
-	source = pdfium::git+https://pdfium.googlesource.com/pdfium.git#commit=65a1784fbce7c80d4e3e226f69d56e28de06425b
-	source = build::git+https://chromium.googlesource.com/chromium/src/build.git#commit=ebdaeefa62db7c40f27cacb0eb034db3a5cdb849
-	source = buildtools::git+https://chromium.googlesource.com/chromium/src/buildtools.git#commit=64e87f9fbdaf6f53f6cff8f15e4b06f17cead514
-	source = abseil-cpp::git+https://chromium.googlesource.com/chromium/src/third_party/abseil-cpp.git#commit=a00d74bb55b38f213a3c6110b4bcab5bb565bd56
+	source = pdfium::git+https://pdfium.googlesource.com/pdfium.git#commit=8ebce9f265a884d64320228ce83b383d7d5b6c06
+	source = build::git+https://chromium.googlesource.com/chromium/src/build.git#commit=0c62137b8623a3fab2c6aa5d7c94f719b3aa31f6
+	source = buildtools::git+https://chromium.googlesource.com/chromium/src/buildtools.git#commit=d0d4c192e3c718016b3a0c5d44ccec632bccfe96
+	source = abseil-cpp::git+https://chromium.googlesource.com/chromium/src/third_party/abseil-cpp.git#commit=56722f9eb6f40fb1a140caffd36e8f1f61b57aaf
 	source = dragonbox::git+https://chromium.googlesource.com/external/github.com/jk-jeon/dragonbox.git#commit=beeeef91cf6fef89a4d4ba5e95d47ca64ccb3a44
-	source = generate_shim_headers.py::https://cdn.jsdelivr.net/gh/chromium/chromium@158.0.8127.107/tools/generate_shim_headers/generate_shim_headers.py
+	source = generate_shim_headers.py::https://cdn.jsdelivr.net/gh/chromium/chromium@159.0.8154.58/tools/generate_shim_headers/generate_shim_headers.py
 	source = compiler-rt-adjust-paths.patch
 	source = hermetic-python.patch
 	source = increase-fortify-level.patch
 	source = pdfium-installed-headers.patch
 	source = pdfium-shared-library.patch
 	source = pdfium-system-lcms2.patch
-	sha256sums = abe9c932db10632ec4abcebd4a2f7bd519618f869581490a86e44c01e90d5da1
-	sha256sums = 1a26b007c9afd9f065843509a8535063dee92f43c3852dffceecf1358f44f3fc
-	sha256sums = 042464a0dbe2060f40fe678d3bfb6a7307497fcd0f89c952ce844e0a8da17a0f
-	sha256sums = 81139ae7644b634486ea9cf144360e317adeb67e25f57aa03caac9e56610e829
+	sha256sums = afc0f1b4835db77a353db667f39ad0b877d2118e3344a2ccf1b8353143ebfbe0
+	sha256sums = 08a75af20574af12f1ba05c6e74027a45a1b4890e5f503c6b017bb871091565b
+	sha256sums = 9713f8e3e6a617f887e91ba2c9cf5b94d9c52d6f4383985da5f662c652213af5
+	sha256sums = 88802a1cba3dc54a7cf2920e631b0fc4e8942cf8c795f638821ba573fa55003f
 	sha256sums = 36401f4a3f1928af41d6954b17b1a48db7d1b91787bfc3fbb2687c040a1af4f3
 	sha256sums = 21df5ac8b9e5d3831f97cc168f484164a6717c52023214ef203cc4a34c484724
 	sha256sums = 4ada493a28e95a64d0ed2f47b924ae75930a16c93dcba34ccfb43ecb721d107b

@@ -1,7 +1,7 @@
 # Maintainer: qubeck <qubeck [AT] disroot [DOT] org>
 
 pkgname=libpdfium
-pkgver=158.0.8127.107
+pkgver=159.0.8154.58
 pkgrel=1
 pkgdesc='PDF rendering and manipulation library'
 arch=(x86_64)
@@ -34,14 +34,14 @@ provides=(${pkgname}.so)
 options=(!lto)
 
 # PDFium revision pinned by the current Chromium release
-_pdfium_commit=65a1784fbce7c80d4e3e226f69d56e28de06425b
+_pdfium_commit=8ebce9f265a884d64320228ce83b383d7d5b6c06
 
 # Pinned by PDFium's DEPS at the revision above
-_build_commit=ebdaeefa62db7c40f27cacb0eb034db3a5cdb849
-_buildtools_commit=64e87f9fbdaf6f53f6cff8f15e4b06f17cead514
-_abseil_commit=a00d74bb55b38f213a3c6110b4bcab5bb565bd56
+_build_commit=0c62137b8623a3fab2c6aa5d7c94f719b3aa31f6
+_buildtools_commit=d0d4c192e3c718016b3a0c5d44ccec632bccfe96
+_abseil_commit=56722f9eb6f40fb1a140caffd36e8f1f61b57aaf
 _dragonbox_commit=beeeef91cf6fef89a4d4ba5e95d47ca64ccb3a44
-_fast_float_commit=b0ab987b3dfdde13fa1915f65ef2a5c068d9208c
+_fast_float_commit=42f254836ee416ffcf2f4e6576260003ac33d48c
 
 source=(
   "pdfium::git+https://pdfium.googlesource.com/pdfium.git#commit=${_pdfium_commit}"
@@ -57,10 +57,10 @@ source=(
   'pdfium-shared-library.patch'
   'pdfium-system-lcms2.patch'
 )
-sha256sums=('abe9c932db10632ec4abcebd4a2f7bd519618f869581490a86e44c01e90d5da1'
-            '1a26b007c9afd9f065843509a8535063dee92f43c3852dffceecf1358f44f3fc'
-            '042464a0dbe2060f40fe678d3bfb6a7307497fcd0f89c952ce844e0a8da17a0f'
-            '81139ae7644b634486ea9cf144360e317adeb67e25f57aa03caac9e56610e829'
+sha256sums=('afc0f1b4835db77a353db667f39ad0b877d2118e3344a2ccf1b8353143ebfbe0'
+            '08a75af20574af12f1ba05c6e74027a45a1b4890e5f503c6b017bb871091565b'
+            '9713f8e3e6a617f887e91ba2c9cf5b94d9c52d6f4383985da5f662c652213af5'
+            '88802a1cba3dc54a7cf2920e631b0fc4e8942cf8c795f638821ba573fa55003f'
             '36401f4a3f1928af41d6954b17b1a48db7d1b91787bfc3fbb2687c040a1af4f3'
             '21df5ac8b9e5d3831f97cc168f484164a6717c52023214ef203cc4a34c484724'
             '4ada493a28e95a64d0ed2f47b924ae75930a16c93dcba34ccfb43ecb721d107b'
