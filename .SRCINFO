@@ -1,0 +1,42 @@
+pkgbase = ultrarig-installer-bin
+	pkgdesc = Unofficial package of the UltraRig firmware installer (beta). Support: https://github.com/manuaguirre9/ultrarig
+	pkgver = 14.1
+	pkgrel = 1
+	url = https://ultrarig.app
+	arch = x86_64
+	license = LicenseRef-PolyForm-Strict-1.0.0
+	depends = polkit
+	depends = fontconfig
+	depends = freetype2
+	depends = libxft
+	depends = libxss
+	depends = libxext
+	depends = libxrender
+	depends = systemd-libs
+	depends = zlib
+	noextract = UltraRig-alpha14.1-v1-linux-x64.tar.gz
+	noextract = UltraRig-alpha14.1-v2-linux-x64.tar.gz
+	noextract = UltraRig-alpha14.1-blackbox-linux-x64.tar.gz
+	noextract = UltraRig-alpha14.1-mini-linux-x64.tar.gz
+	options = !strip
+	options = !debug
+	source = UltraRig-alpha14.1-v1-linux-x64.tar.gz::https://github.com/manuaguirre9/ultrarig/releases/download/alpha14.1/UltraRig-alpha14.1-v1-linux-x64.tar.gz
+	source = UltraRig-alpha14.1-v2-linux-x64.tar.gz::https://github.com/manuaguirre9/ultrarig/releases/download/alpha14.1/UltraRig-alpha14.1-v2-linux-x64.tar.gz
+	source = UltraRig-alpha14.1-blackbox-linux-x64.tar.gz::https://github.com/manuaguirre9/ultrarig/releases/download/alpha14.1-blackbox/UltraRig-alpha14.1-blackbox-linux-x64.tar.gz
+	source = UltraRig-alpha14.1-mini-linux-x64.tar.gz::https://github.com/manuaguirre9/ultrarig/releases/download/alpha14.1-mini/UltraRig-alpha14.1-mini-linux-x64.tar.gz
+	sha256sums = e8574885fae2c06089a94f77020e30ebf06c63b4df6f22e1c7c3fc7b8529abd0
+	sha256sums = 0443fa2cb591df2ed7c834d14eff08586ba71d0ea8ede7587a95a0b0e5ef28e0
+	sha256sums = df6f77a1acf84c53be64c060deb1a27ae015988d2197c723c34a6f4c020060cb
+	sha256sums = ebb82c224983aa25e5969f7fe13b3850ace9a42fe51e8ce20f25057bea7ac6b2
+
+pkgname = ultrarig-installer-tank-v1-bin
+	pkgdesc = Unofficial package of the UltraRig firmware installer for Tank-G and Tank-B v1 (beta). Support: https://github.com/manuaguirre9/ultrarig
+
+pkgname = ultrarig-installer-tank-v2-bin
+	pkgdesc = Unofficial package of the UltraRig firmware installer for Tank-G and Tank-B v2 (beta). Support: https://github.com/manuaguirre9/ultrarig
+
+pkgname = ultrarig-installer-blackbox-bin
+	pkgdesc = Unofficial package of the UltraRig firmware installer for the Black Box (beta). Support: https://github.com/manuaguirre9/ultrarig
+
+pkgname = ultrarig-installer-mini-bin
+	pkgdesc = Unofficial package of the UltraRig firmware installer for the Tank Mini (beta). Support: https://github.com/manuaguirre9/ultrarig
