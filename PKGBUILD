@@ -2,7 +2,7 @@
 #Maintainer: Rafael Fontenelle <rafaelff at gnome dot org>
 
 pkgname="mongodb70-bin"
-pkgver=7.0.48
+pkgver=7.0.50
 _basever=7.0
 _basedist="jammy"
 pkgrel=1
@@ -38,10 +38,10 @@ noextract=(
 sha256sums=('47b884569102f7c79017ee78ef2e98204a25aa834c0ee7d5d62c270ab05d4e2b'
             'e5273bfee70fb114d7d17d03ef43cc6aae209c4224253abf4c9954cbcc087fc8'
             '09d99ca61eb07873d5334077acba22c33e7f7d0a9fa08c92734e0ac8430d6e27')
-sha256sums_x86_64=('8339fc1c5d2b886f3c6eaf9a4b98e1fb5a6dbf1a5c82a0dac320432a586e4883'
-                   '7d45755d91cf43ae5c4da3b780582c05d1437346513fe606d1882db346a85beb')
-sha256sums_aarch64=('11034d17b75814ca4d6de94c95f6b7f69308fa1c0c56ca289b028ba2beb10cb7'
-                    'a293c31501396f086ab4a1115ae9008145d5abf93ffe17f6633370703fff133d')
+sha256sums_x86_64=('f194aa4a7d65edff9c66b7f723b466374319955e7911b33297f93e4bb20fd1cd'
+                   '7173f9bed3566354a839a1d200b2c64e9d277f0c396fda4066262d7a80cbf976')
+sha256sums_aarch64=('12a494b65100cd4d4143f105f6bad47e568bd596069e3af06c61fa08265aa39a'
+                    'bdece97ed5125c18fb98fb582c4d8de30294f05f459d5555011026215af1d7ae')
 
 prepare() {
   mkdir -p output
