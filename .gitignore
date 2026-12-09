@@ -1,0 +1,9 @@
+*
+!.gitignore
+!PKGBUILD
+!lilac.yaml
+!LICENSE
+!LICENSES/
+!LICENSES/*
+!REUSE.toml
+!GFX90A-USAGE.md

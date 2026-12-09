@@ -56,7 +56,7 @@ depends=(
   # Directly imported by MinerU's local small-model / OCR paths. Use the
   # gfx90a build (AMD prebuilt torch 2.15 + MI210 kernels); it Provides
   # python-pytorch and conflicts with the generic ROCm/CPU torch builds.
-  'python-pytorch-rocm-gfx90a-bin'
+  'python-pytorch-rocm-gfx90a'
   'python-lxml'
   'python-sympy'
   'python-psutil'
@@ -73,6 +73,8 @@ depends=(
 optdepends=(
   'python-vllm-rocm-aiter-gfx90a-git: gfx90a-patched vLLM from source, local VLM engine'
 )
+provides=('mineru-rocm')
+conflicts=('mineru-rocm')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel' 'git')
 source=(
   "mineru-${pkgver}.tar.gz::https://github.com/opendatalab/MinerU/archive/refs/tags/${_tag}.tar.gz"
