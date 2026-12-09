@@ -1,5 +1,5 @@
 diff --git a/Telegram/SourceFiles/export/export_api_wrap.cpp b/Telegram/SourceFiles/export/export_api_wrap.cpp
-index eb36ea6..ac3c899 100644
+index eea3ff5..423f1c9 100644
 --- a/Telegram/SourceFiles/export/export_api_wrap.cpp
 +++ b/Telegram/SourceFiles/export/export_api_wrap.cpp
 @@ -11,20 +11,48 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
@@ -447,7 +447,7 @@ index eb36ea6..ac3c899 100644
  		|| (_settings->types & Type::Userpics)
  		|| (_settings->types & Type::Stories);
  
-@@ -1935,9 +2236,7 @@ void ApiWrap::skipFile(uint64 randomId) {
+@@ -1932,9 +2233,7 @@ void ApiWrap::skipFile(uint64 randomId) {
  		return;
  	}
  	LOG(("Export Info: File skipped."));
@@ -458,7 +458,7 @@ index eb36ea6..ac3c899 100644
  	base::take(_fileProcess)->done(QString());
  }
  
-@@ -3380,11 +3679,14 @@ bool ApiWrap::processFileLoad(
+@@ -3377,11 +3676,14 @@ bool ApiWrap::processFileLoad(
  	} else if ((_settings->media.types & policy.type) != policy.type) {
  		file.skipReason = SkipReason::FileType;
  		return true;
@@ -474,7 +474,7 @@ index eb36ea6..ac3c899 100644
  	}
  	loadFile(file, origin, std::move(progress), std::move(done));
  	return false;
-@@ -3429,10 +3731,12 @@ bool ApiWrap::processFileLoad(
+@@ -3426,10 +3728,12 @@ bool ApiWrap::processFileLoad(
  	} else if (!story && (_settings->media.types & type) != type) {
  		file.skipReason = SkipReason::FileType;
  		return true;
@@ -488,7 +488,7 @@ index eb36ea6..ac3c899 100644
  	}
  	loadFile(file, origin, std::move(progress), std::move(done));
  	return false;
-@@ -3461,6 +3765,82 @@ bool ApiWrap::writePreloadedFile(
+@@ -3458,6 +3762,82 @@ bool ApiWrap::writePreloadedFile(
  	return false;
  }
  
@@ -571,7 +571,7 @@ index eb36ea6..ac3c899 100644
  void ApiWrap::loadFile(
  		const Data::File &file,
  		const Data::FileOrigin &origin,
-@@ -3484,9 +3864,10 @@ void ApiWrap::loadFile(
+@@ -3481,9 +3861,10 @@ void ApiWrap::loadFile(
  		}
  	}
  
@@ -583,7 +583,7 @@ index eb36ea6..ac3c899 100644
  }
  
  auto ApiWrap::prepareFileProcess(
-@@ -3510,51 +3891,299 @@ auto ApiWrap::prepareFileProcess(
+@@ -3507,51 +3888,299 @@ auto ApiWrap::prepareFileProcess(
  }
  
  void ApiWrap::loadFilePart() {
@@ -908,7 +908,7 @@ index eb36ea6..ac3c899 100644
  			return;
  		}
  		const auto result = _fileProcess->file.writeBlock({});
-@@ -3577,6 +4206,7 @@ void ApiWrap::filePartDone(int64 offset, const MTPupload_File &result) {
+@@ -3574,6 +4203,7 @@ void ApiWrap::filePartDone(int64 offset, const MTPupload_File &result) {
  		while (!requests.empty() && !requests.front().bytes.isEmpty()) {
  			const auto &bytes = requests.front().bytes;
  			if (const auto result = file.writeBlock(bytes); !result) {
@@ -916,7 +916,7 @@ index eb36ea6..ac3c899 100644
  				ioError(result);
  				return;
  			}
-@@ -3600,6 +4230,7 @@ void ApiWrap::filePartDone(int64 offset, const MTPupload_File &result) {
+@@ -3597,6 +4227,7 @@ void ApiWrap::filePartDone(int64 offset, const MTPupload_File &result) {
  	auto process = base::take(_fileProcess);
  	const auto relativePath = process->relativePath;
  	_fileCache->save(process->location, relativePath);
@@ -924,7 +924,7 @@ index eb36ea6..ac3c899 100644
  	process->done(process->relativePath);
  }
  
-@@ -3612,56 +4243,54 @@ QString ApiWrap::filePartMediaFolder() const {
+@@ -3609,56 +4240,54 @@ QString ApiWrap::filePartMediaFolder() const {
  	return QString();
  }
  
@@ -1003,7 +1003,7 @@ index eb36ea6..ac3c899 100644
  				origin.customEmojiId,
  				folder,
  				result);
-@@ -3674,17 +4303,17 @@ void ApiWrap::filePartRefreshReference(int64 offset) {
+@@ -3671,17 +4300,17 @@ void ApiWrap::filePartRefreshReference(int64 offset) {
  			return;
  		}
  		const auto folder = filePartMediaFolder();
@@ -1028,7 +1028,7 @@ index eb36ea6..ac3c899 100644
  				origin,
  				folder,
  				result);
-@@ -3692,7 +4321,7 @@ void ApiWrap::filePartRefreshReference(int64 offset) {
+@@ -3689,7 +4318,7 @@ void ApiWrap::filePartRefreshReference(int64 offset) {
  		return;
  	}
  	if (!origin.messageId) {
@@ -1037,7 +1037,7 @@ index eb36ea6..ac3c899 100644
  		return;
  	}
  	if (origin.peer.type() == mtpc_inputPeerChannel
-@@ -3705,21 +4334,21 @@ void ApiWrap::filePartRefreshReference(int64 offset) {
+@@ -3702,21 +4331,21 @@ void ApiWrap::filePartRefreshReference(int64 offset) {
  				origin.peer.c_inputPeerChannelFromMessage().vpeer(),
  				origin.peer.c_inputPeerChannelFromMessage().vmsg_id(),
  				origin.peer.c_inputPeerChannelFromMessage().vchannel_id());
@@ -1064,7 +1064,7 @@ index eb36ea6..ac3c899 100644
  			origin.split,
  			MTPmessages_GetMessages(
  				MTP_vector<MTPInputMessage>(
-@@ -3727,23 +4356,22 @@ void ApiWrap::filePartRefreshReference(int64 offset) {
+@@ -3724,23 +4353,22 @@ void ApiWrap::filePartRefreshReference(int64 offset) {
  					MTP_inputMessageID(MTP_int(origin.messageId)))
  			)
  		).fail([=](const MTP::Error &error) {
@@ -1092,7 +1092,7 @@ index eb36ea6..ac3c899 100644
  	Expects(_selfId.has_value());
  
  	auto context = Data::ParseMediaContext();
-@@ -3781,16 +4409,15 @@ void ApiWrap::filePartExtractCustomEmojiReference(
+@@ -3778,16 +4406,15 @@ void ApiWrap::filePartExtractCustomEmojiReference(
  		filePartUnavailable();
  		return;
  	}
@@ -1111,7 +1111,7 @@ index eb36ea6..ac3c899 100644
  	Expects(_selfId.has_value());
  
  	const auto richMessage = ExtractFullRichMessage(
-@@ -3818,14 +4445,13 @@ void ApiWrap::filePartExtractRichReference(
+@@ -3815,14 +4442,13 @@ void ApiWrap::filePartExtractRichReference(
  		filePartUnavailable();
  		return;
  	}
@@ -1128,7 +1128,7 @@ index eb36ea6..ac3c899 100644
  
  	const auto folder = filePartMediaFolder();
  	result.match([&](const MTPDmessages_messagesNotModified &data) {
-@@ -3850,9 +4476,7 @@ void ApiWrap::filePartExtractReference(
+@@ -3847,9 +4473,7 @@ void ApiWrap::filePartExtractReference(
  					|| Data::RefreshFileReference(
  						refreshed,
  						message.thumb().file.location)) {
@@ -1139,7 +1139,7 @@ index eb36ea6..ac3c899 100644
  					return;
  				}
  			}
-@@ -3862,10 +4486,9 @@ void ApiWrap::filePartExtractReference(
+@@ -3859,10 +4483,9 @@ void ApiWrap::filePartExtractReference(
  }
  
  void ApiWrap::filePartExtractReference(
@@ -1151,7 +1151,7 @@ index eb36ea6..ac3c899 100644
  
  	const auto stories = Data::ParseStoriesSlice(
  		result.data().vstories(),
-@@ -3879,9 +4502,7 @@ void ApiWrap::filePartExtractReference(
+@@ -3876,9 +4499,7 @@ void ApiWrap::filePartExtractReference(
  				|| Data::RefreshFileReference(
  					refreshed,
  					story.thumb().file.location)) {
@@ -1162,7 +1162,7 @@ index eb36ea6..ac3c899 100644
  				return;
  			}
  		}
-@@ -3891,10 +4512,10 @@ void ApiWrap::filePartExtractReference(
+@@ -3888,10 +4509,10 @@ void ApiWrap::filePartExtractReference(
  
  void ApiWrap::filePartUnavailable() {
  	Expects(_fileProcess != nullptr);
@@ -1632,7 +1632,7 @@ index dcfc379..a9cdf79 100644
  		not_null<Ui::VerticalLayout*> container);
  	void addFormatAndLocation(
 diff --git a/Telegram/SourceFiles/storage/storage_account.cpp b/Telegram/SourceFiles/storage/storage_account.cpp
-index 8d5581f..f7c27e0 100644
+index 9ad600c..01cfb3d 100644
 --- a/Telegram/SourceFiles/storage/storage_account.cpp
 +++ b/Telegram/SourceFiles/storage/storage_account.cpp
 @@ -66,6 +66,12 @@ constexpr auto kSinglePeerTypeChat = qint32(8 + 2);
@@ -1648,7 +1648,7 @@ index 8d5581f..f7c27e0 100644
  constexpr auto kMultiDraftTagOld = quint64(0xFFFF'FFFF'FFFF'FF01ULL);
  constexpr auto kMultiDraftCursorsTagOld = quint64(0xFFFF'FFFF'FFFF'FF02ULL);
  constexpr auto kMultiDraftTag = quint64(0xFFFF'FFFF'FFFF'FF03ULL);
-@@ -2998,6 +3004,8 @@ void Account::writeExportSettings(const Export::Settings &settings) {
+@@ -3012,6 +3018,8 @@ void Account::writeExportSettings(const Export::Settings &settings) {
  		&& settings.fullChats == check.fullChats
  		&& settings.media.types == check.media.types
  		&& settings.media.sizeLimit == check.media.sizeLimit
@@ -1657,7 +1657,7 @@ index 8d5581f..f7c27e0 100644
  		&& settings.path == check.path
  		&& settings.format == check.format
  		&& settings.availableAt == check.availableAt
-@@ -3015,7 +3023,10 @@ void Account::writeExportSettings(const Export::Settings &settings) {
+@@ -3029,7 +3037,10 @@ void Account::writeExportSettings(const Export::Settings &settings) {
  	}
  	quint32 size = sizeof(quint32) * 6
  		+ Serialize::stringSize(settings.path)
@@ -1669,7 +1669,7 @@ index 8d5581f..f7c27e0 100644
  	EncryptedDescriptor data(size);
  	data.stream
  		<< quint32(settings.types)
-@@ -3049,6 +3060,17 @@ void Account::writeExportSettings(const Export::Settings &settings) {
+@@ -3063,6 +3074,17 @@ void Account::writeExportSettings(const Export::Settings &settings) {
  	data.stream << qint32(settings.singlePeerFrom);
  	data.stream << qint32(settings.singlePeerTill);
  
@@ -1687,7 +1687,7 @@ index 8d5581f..f7c27e0 100644
  	FileWriteDescriptor file(_exportSettingsKey, _basePath);
  	file.writeEncrypted(data, _localKey);
  }
-@@ -3104,11 +3126,40 @@ Export::Settings Account::readExportSettings() {
+@@ -3118,11 +3140,40 @@ Export::Settings Account::readExportSettings() {
  	if (!file.stream.atEnd()) {
  		file.stream >> singlePeerFrom >> singlePeerTill;
  	}
