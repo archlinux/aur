@@ -1,9 +1,9 @@
 # Maintainer: Moins Technologies Inc. <https://github.com/Moins-Technologies-Inc>
 
 pkgname=ouromail
-pkgver=0.16.0.ouromail.1
-_tag="v0.16.0-ouromail.1"
-_dir="OuroMail-0.16.0-ouromail.1"
+pkgver=0.16.0.ouromail.2
+_tag="v0.16.0-ouromail.2"
+_dir="OuroMail-0.16.0-ouromail.2"
 pkgrel=1
 pkgdesc="OuroMail: mail, calendar, contacts and tasks (MailCraft with Ouro theme, offline proofing, and Outlook signature import)"
 arch=('x86_64')
@@ -22,7 +22,7 @@ optdepends=(
 )
 makedepends=('cargo' 'git')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Moins-Technologies-Inc/OuroMail/archive/refs/tags/${_tag}.tar.gz")
-sha512sums=('2ba45d63690cfc0f551d9be36d806df8ffe9ba5669bf930c9d34cac042510921e392abdb3196de9d86e3ce4a9a670a75e180ae8aa8f9fad0b91b9f4547408f58')
+sha512sums=('10c3e5b43f9bb4b19659b4c6a0888babde16b8508e0799428220e3b27227fbc3128ca08930e1973a263c2677d416d0bec186f1be2f25183059afbd856ed5c974')
 options=('!lto' '!debug')
 
 _icons=(512 256 128 64 48 32 24 16)
@@ -45,7 +45,7 @@ build() {
   export CARGO_PROFILE_RELEASE_LTO=thin
   export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
   export CARGO_PROFILE_RELEASE_OPT_LEVEL=3
-  export MAILCRAFT_BUILD_SHA="92a7b70d"
+  export MAILCRAFT_BUILD_SHA="ae598d59"
   cargo build --frozen --release -p mailcraft -p mailcraft-cli
 }
 

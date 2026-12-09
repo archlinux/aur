@@ -1,6 +1,6 @@
 pkgbase = ouromail
 	pkgdesc = OuroMail: mail, calendar, contacts and tasks (MailCraft with Ouro theme, offline proofing, and Outlook signature import)
-	pkgver = 0.16.0.ouromail.1
+	pkgver = 0.16.0.ouromail.2
 	pkgrel = 1
 	url = https://github.com/Moins-Technologies-Inc/OuroMail
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = ouromail
 	optdepends = hunspell: offline spell-check dictionaries (with a language pack such as hunspell-en_us)
 	options = !lto
 	options = !debug
-	source = ouromail-0.16.0.ouromail.1.tar.gz::https://github.com/Moins-Technologies-Inc/OuroMail/archive/refs/tags/v0.16.0-ouromail.1.tar.gz
-	sha512sums = 2ba45d63690cfc0f551d9be36d806df8ffe9ba5669bf930c9d34cac042510921e392abdb3196de9d86e3ce4a9a670a75e180ae8aa8f9fad0b91b9f4547408f58
+	source = ouromail-0.16.0.ouromail.2.tar.gz::https://github.com/Moins-Technologies-Inc/OuroMail/archive/refs/tags/v0.16.0-ouromail.2.tar.gz
+	sha512sums = 10c3e5b43f9bb4b19659b4c6a0888babde16b8508e0799428220e3b27227fbc3128ca08930e1973a263c2677d416d0bec186f1be2f25183059afbd856ed5c974
 
 pkgname = ouromail
