@@ -1,6 +1,6 @@
 pkgbase = linuxvr-viewshot
 	pkgdesc = Take photos in VR with a hand-frame gesture on Linux (WiVRn / Monado) - OpenXR API layer + desktop app
-	pkgver = 1.1.7
+	pkgver = 1.1.8
 	pkgrel = 1
 	url = https://github.com/yakuda-stack/LinuxVR-ViewShot
 	install = linuxvr-viewshot.install
@@ -28,7 +28,7 @@ pkgbase = linuxvr-viewshot
 	optdepends = ffmpeg: Converter – turn videos into GIFs, desktop GIF (stream camera)
 	optdepends = gst-plugin-pipewire: desktop GIF (stream camera)
 	options = !lto
-	source = linuxvr-viewshot-1.1.7.tar.gz::https://github.com/yakuda-stack/LinuxVR-ViewShot/archive/refs/tags/v1.1.7.tar.gz
-	sha256sums = cfb66f3a35f40fb4da27b0b6e8fb5129fa6bf44d922b99bf0f4ab1687edd17bd
+	source = linuxvr-viewshot-1.1.8.tar.gz::https://github.com/yakuda-stack/LinuxVR-ViewShot/archive/refs/tags/v1.1.8.tar.gz
+	sha256sums = 2223de047bcf74075158ae135ce280950702ba4b74a5c2aef9bdf9d83bf04de1
 
 pkgname = linuxvr-viewshot
