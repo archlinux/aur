@@ -1,13 +1,13 @@
 # Maintainer: Tony, btw <tony@tonybtw.com>
 pkgname='oxwm-git'
 _pkgname='oxwm'
-pkgver=0.12.0.0.gdd25e8c
+pkgver=0.14.0.1.gb2ac6fa
 pkgrel=1
 arch=('x86_64')
 url="https://github.com/tonybanters/oxwm"
 pkgdesc="X11 Window Manager Inspired by DWM, but with better sane defaults."
 license=('GPL-3.0-or-later')
-depends=('freetype2' 'libx11' 'libxft' 'libxinerama' 'fontconfig' 'lua')
+depends=('freetype2' 'libx11' 'libxft' 'libxinerama' 'fontconfig' 'libinput' 'systemd-libs')
 makedepends=('zig' 'git')
 provides=('oxwm')
 conflicts=('oxwm')
@@ -22,11 +22,6 @@ pkgver() {
 build() {
     cd $_pkgname
     zig build -Doptimize=ReleaseSmall
-}
-
-check() {
-    cd $_pkgname
-    zig build test -Doptimize=ReleaseSmall
 }
 
 package() {

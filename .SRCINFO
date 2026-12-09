@@ -1,6 +1,6 @@
 pkgbase = oxwm-git
 	pkgdesc = X11 Window Manager Inspired by DWM, but with better sane defaults.
-	pkgver = 0.12.0.0.gdd25e8c
+	pkgver = 0.14.0.1.gb2ac6fa
 	pkgrel = 1
 	url = https://github.com/tonybanters/oxwm
 	arch = x86_64
@@ -12,7 +12,8 @@ pkgbase = oxwm-git
 	depends = libxft
 	depends = libxinerama
 	depends = fontconfig
-	depends = lua
+	depends = libinput
+	depends = systemd-libs
 	provides = oxwm
 	conflicts = oxwm
 	source = oxwm::git+https://github.com/tonybanters/oxwm.git
