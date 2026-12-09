@@ -1,13 +1,13 @@
 pkgbase = snd-usb-babyface-pro-dkms
 	pkgdesc = DKMS driver for the RME Babyface Pro FS (proprietary USB mode)
-	pkgver = 0.2.8
+	pkgver = 0.2.9
 	pkgrel = 1
 	url = https://github.com/ismail-bahloul/babyface-pro-linux
 	arch = any
 	license = GPL2
 	depends = dkms
 	optdepends = linux-headers: build against the stock kernel
-	source = https://github.com/ismail-bahloul/babyface-pro-linux/archive/v0.2.8/babyface-pro-linux-0.2.8.tar.gz
-	sha256sums = 30a2bebe448bea13d0b8236d45bb1d4e9b63c15a565bc872932a9605d08c04c8
+	source = https://github.com/ismail-bahloul/babyface-pro-linux/archive/v0.2.9/babyface-pro-linux-0.2.9.tar.gz
+	sha256sums = 517eae94379d5d92506e2f04cdcd89f4b7f5805d66dc768af4f9be5577fc5dea
 
 pkgname = snd-usb-babyface-pro-dkms

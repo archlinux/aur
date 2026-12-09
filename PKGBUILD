@@ -1,4 +1,4 @@
-# Maintainer: Ismaïl Bahloul <i.bahloul01@gmail.com>
+# Maintainer: Ismaïl Bahloul <ismail@ismailbahloul.com>
 
 # snd-usb-babyface-pro (DKMS) — Linux driver for the RME Babyface Pro FS,
 # proprietary USB mode (VID:PID 2a39:3fc0).
@@ -11,7 +11,7 @@
 # tarball checksum below.
 
 pkgname=snd-usb-babyface-pro-dkms
-pkgver=0.2.8
+pkgver=0.2.9
 pkgrel=1
 pkgdesc="DKMS driver for the RME Babyface Pro FS (proprietary USB mode)"
 arch=('any')
@@ -22,7 +22,7 @@ optdepends=(
     'linux-headers: build against the stock kernel'
 )
 source=("${url}/archive/v${pkgver}/babyface-pro-linux-${pkgver}.tar.gz")
-sha256sums=('30a2bebe448bea13d0b8236d45bb1d4e9b63c15a565bc872932a9605d08c04c8')
+sha256sums=('517eae94379d5d92506e2f04cdcd89f4b7f5805d66dc768af4f9be5577fc5dea')
 
 package() {
     cd "${srcdir}/babyface-pro-linux-${pkgver}"
