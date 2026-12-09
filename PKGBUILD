@@ -2,7 +2,7 @@
 
 pkgname=gnatsymbolize
 pkgver=2020
-pkgrel=2
+pkgrel=3
 pkgdesc='Translates addresses to filename, line number, and function name for Ada programs.'
 
 arch=(x86_64)
@@ -33,7 +33,12 @@ build()
 {
    cd $srcdir/$_pkg_src
 
-   gprbuild gnatsymbolize.adb
+   # Pass makepkg's flags. With no project file, there are no other switches.
+   #
+   local _ada_flags="${CFLAGS//-Wformat}"
+   _ada_flags="${_ada_flags//-Werror=format-security}"
+
+   gprbuild gnatsymbolize.adb -cargs $_ada_flags -largs $LDFLAGS -gargs
 }
 
 

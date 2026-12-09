@@ -1,7 +1,7 @@
 pkgbase = gnatsymbolize
 	pkgdesc = Translates addresses to filename, line number, and function name for Ada programs.
 	pkgver = 2020
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/AdaCore
 	arch = x86_64
 	license = GPL-3.0-only
