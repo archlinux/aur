@@ -1,6 +1,6 @@
 pkgbase = mdsilo-bin
 	pkgdesc = Lightweight Knowledge Base and Feed Reader.
-	pkgver = 0.8.2
+	pkgver = 0.8.3
 	pkgrel = 1
 	url = https://mdsilo.com/
 	arch = aarch64
@@ -8,11 +8,11 @@ pkgbase = mdsilo-bin
 	license = AGPL-3.0-or-later
 	depends = gtk3
 	depends = webkit2gtk-4.1
-	provides = mdsilo=0.8.2
+	provides = mdsilo=0.8.3
 	conflicts = mdsilo
-	source_aarch64 = mdsilo-0.8.2-aarch64.deb::https://github.com/mdSilo/mdSilo-app/releases/download/mdsilo-v0.8.2/mdsilo_0.8.2_arm64.deb
-	sha256sums_aarch64 = 597dcfb0cbe0292b7bf66e516913fd5ae1ab4a4858e469ea7176f49671454011
-	source_x86_64 = mdsilo-0.8.2-x86_64.deb::https://github.com/mdSilo/mdSilo-app/releases/download/mdsilo-v0.8.2/mdsilo_0.8.2_amd64.deb
-	sha256sums_x86_64 = 3ad0e207b896dfb80192d7b8acf3c4ff7c7e1ee95a9d89a4e731102cacc979f5
+	source_aarch64 = mdsilo-0.8.3-aarch64.deb::https://github.com/mdSilo/mdSilo-app/releases/download/mdsilo-v0.8.3/mdsilo_0.8.3_arm64.deb
+	sha256sums_aarch64 = 7842330b645d2cb1bb2154312d6cb432a659171f61b5caf09d16151d8df1e520
+	source_x86_64 = mdsilo-0.8.3-x86_64.deb::https://github.com/mdSilo/mdSilo-app/releases/download/mdsilo-v0.8.3/mdsilo_0.8.3_amd64.deb
+	sha256sums_x86_64 = 3d0129d81386659e3ea17376e6c9cc025470090c2c6e5616f051d215193fe429
 
 pkgname = mdsilo-bin
