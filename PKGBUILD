@@ -3,7 +3,7 @@
 
 pkgname=ahven
 pkgver=2.9
-pkgrel=2
+pkgrel=3
 pkgdesc="A simple unit test framework for the Ada programming language."
 
 arch=(x86_64)
@@ -17,11 +17,21 @@ source=(https://www.ahven-framework.com/releases/ahven-2.9.tar.gz)
 sha256sums=(35187a3833c2fe62710f47e5bde3ee1c32fd964bcedf2ca65c3f324e82a8a1fa)
 
 
+_ada_flags()
+{
+  # makepkg's CFLAGS without the C-only format warnings, for the Ada compiler. Comfignat already takes CFLAGS and
+  # LDFLAGS from the environment, but ADAFLAGS was empty, so the library was built without optimisation.
+  #
+  local _flags="${CFLAGS//-Wformat}"
+  echo "${_flags//-Werror=format-security}"
+}
+
+
 build()
 {
   cd $srcdir/$pkgname-$pkgver
   
-  make prefix=/usr
+  ADAFLAGS="$(_ada_flags)" make prefix=/usr
   
   make prefix=/usr docs           \
        1> build_docs-warnings.log \
@@ -33,7 +43,7 @@ check()
 {
   cd $srcdir/$pkgname-$pkgver
   
-  make check
+  ADAFLAGS="$(_ada_flags)" make check     # The same flags, or the library is rebuilt without them.
 }
 
 
