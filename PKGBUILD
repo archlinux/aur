@@ -2,7 +2,7 @@
 
 pkgname=sonar-bin
 _pkgname=sonar
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='A file manager inspired by KDE Dolphin (prebuilt release)'
 arch=('x86_64')
@@ -17,7 +17,7 @@ conflicts=('sonar' 'sonar-git')
 options=('!strip')
 source=("$_pkgname-$pkgver.deb::$url/releases/download/v$pkgver/Sonar_${pkgver}_amd64.deb"
         "LICENSE-$pkgver::https://raw.githubusercontent.com/samtoxie/sonar/v$pkgver/LICENSE")
-sha256sums=('42b77a7895aa496e3483e3a253c9c3aa824ccc0172bab0b68fd7d7e2b4070434'
+sha256sums=('f1cb817c0b0e719a846b9b61cf000ed75c68916bd4f502f0558212e90c1ec91d'
             '57fb42fbcd0b037ce528ed8f72f1ec095d67bc6825ecf1448ff39be1fe68a4b4')
 
 prepare() {
