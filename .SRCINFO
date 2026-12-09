@@ -1,6 +1,6 @@
 pkgbase = toggl-cli
 	pkgdesc = Unofficial CLI for Toggl Track written in Rust, using the v9 API.
-	pkgver = 0.6.0
+	pkgver = 0.6.1
 	pkgrel = 1
 	url = https://github.com/watercooler-labs/toggl-cli
 	arch = i686
@@ -9,7 +9,8 @@ pkgbase = toggl-cli
 	makedepends = cargo
 	depends = openssl
 	conflicts = toggl-cli-bin
-	source = toggl-cli-0.6.0.tar.gz::https://github.com/watercooler-labs/toggl-cli/archive/refs/tags/v0.6.0.tar.gz
-	sha512sums = 8a7f2f796a645fd57bb3ea1aaa62b06e9a299001f4456de11995c3ad1361c96f7e7f9c9c931c76150aeb9b7e08d9c49aebc1cc1e1cff7d69616147b29119e816
+	options = !lto
+	source = toggl-cli-0.6.1.tar.gz::https://github.com/watercooler-labs/toggl-cli/archive/refs/tags/v0.6.1.tar.gz
+	sha512sums = 1aac67911d0ba8ddaa4b77434833a2b42fb5ba44c933d07f466b4d75e87e40271d86e0a65b35688192f2809fad360f6a91c9e53c7d9cbc78918917e0d6100a1d
 
 pkgname = toggl-cli
