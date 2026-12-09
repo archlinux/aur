@@ -1,0 +1,24 @@
+post_install() {
+    cat <<'MSG'
+==> WaveWM is installed. To start it:
+      * display manager: choose the "WaveWM" session
+      * startx:          echo "exec wavewm-session" > ~/.xinitrc
+      * try it without logging out:
+          Xephyr :2 -screen 1280x800 -ac &
+          env -u WAYLAND_DISPLAY DISPLAY=:2 QT_QPA_PLATFORM=xcb wavewm
+==> Settings: wavewm-settings (or right-click the desktop). Quit the session: Super+Shift+Q.
+==> Log: ~/.local/state/wavewm/wavewm.log (RUST_LOG=debug for more detail).
+MSG
+}
+
+post_upgrade() {
+    cat <<'MSG'
+==> WaveWM updated. Log out and back in so the new wavewm-session is used.
+==> Coming from LinuxWM? Your settings, notes, to-dos and state move to the new folders
+    automatically on first start (~/.config/linuxwm → ~/.config/wavewm; a link stays at the old
+    place). Commands were renamed: linuxwm → wavewm, linuxwm-menu → wavewm-menu, and so on.
+    In WavePanel (~/.config/wavepanel-qt/config.toml) set:
+      lock_command   = "wavewm-lock"
+      logout_command = "pkill -TERM -x wavewm"
+MSG
+}
