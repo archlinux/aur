@@ -1,7 +1,7 @@
 # Maintainer: Kenneth Shaw <kenshaw at gmail dot com>
 
 pkgname=iv-cli
-pkgver=0.24.2
+pkgver=0.24.3
 pkgrel=1
 pkgdesc='A command-line image viewer using terminal graphics (Sixel, iTerm, Kitty)'
 arch=('i686' 'x86_64' 'armv6h' 'armv7h' 'aarch64')
@@ -12,7 +12,7 @@ optdepends=('libreoffice-fresh: preview office documents'
             'openslide: whole-slide image support')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('f910ce5dc05c319f4bd46757d9bdbbcc76c3761f3151384f139f107f12278deb')
+sha256sums=('b1c7220cb35476ae7648fc50ea28ca6413f2f9ab386f12ad84524646e3be9568')
 
 build() {
     cd iv-$pkgver
