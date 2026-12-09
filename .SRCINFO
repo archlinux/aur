@@ -1,7 +1,7 @@
 pkgbase = gpr
 	pkgdesc = Parser for Ada GPR project files.
 	pkgver = 27.0w
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/AdaCore/gpr
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -23,6 +23,7 @@ pkgbase = gpr
 pkgname = gpr
 	pkgdesc = Ada GPR project file parser library.
 	license = Apache-2.0 WITH LLVM-exception
+	depends = gcc-ada
 	depends = gnatcoll-core
 	depends = gnatcoll-gmp
 	depends = gnatcoll-iconv

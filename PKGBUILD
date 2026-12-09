@@ -4,7 +4,7 @@ pkgbase=gpr
 pkgdesc='Parser for Ada GPR project files.'
 pkgname=(gpr gpr2tools)
 pkgver=27.0w
-pkgrel=3
+pkgrel=4
 
 _srcname=gpr2-27.0w-20260324-164D3-src
 
@@ -44,10 +44,12 @@ build()
     cd "$srcdir/$_srcname"
 
 
-    # Strip GCC warning flags that GNAT does not understand.
+    # Strip GCC warning flags that GNAT does not understand, and -O2: the flags come after the project's switches,
+    # which use -Ofast for much of the library.
     #
     local _ada_flags="${CFLAGS//-Wformat}"
     _ada_flags="${_ada_flags//-Werror=format-security}"
+    _ada_flags="${_ada_flags//-O2}"
 
     # The install prefix is given to each install target, so that each package installs into its own '$pkgdir'.
     #
@@ -74,7 +76,7 @@ package_gpr()
 {
     pkgdesc='Ada GPR project file parser library.'
     license=('Apache-2.0 WITH LLVM-exception')
-    depends=(gnatcoll-core gnatcoll-gmp gnatcoll-iconv xmlada)
+    depends=(gcc-ada gnatcoll-core gnatcoll-gmp gnatcoll-iconv xmlada)
 
     cd "$srcdir/$_srcname"
 
