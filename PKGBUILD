@@ -2,7 +2,7 @@
 # Maintainer: ThePanz <thepanz@gmail.com>
 
 pkgname=docker-credential-secretservice-bin
-pkgver=0.9.13
+pkgver=0.9.14
 pkgrel=1
 pkgdesc="Store docker credentials using the D-Bus Secret Service"
 arch=('x86_64' 'aarch64')
@@ -24,9 +24,9 @@ source_aarch64=(
     "LICENSE::https://raw.githubusercontent.com/docker/docker-credential-helpers/v${pkgver}/LICENSE"
 )
 
-b2sums_x86_64=('3dde322fc8d89f6799b18e0636e05e03cc95a12bc35fc0019e9fb26ca785f3efb0757190183842470b86269fe64cea5dd819dc44e1ff3ef1fe90292f523b63dd'
+b2sums_x86_64=('095f57fa0b03066161b85f411d08684ab5818854eb73a021e435975399bfd5e3a01f0411dde247b5454ab32b72e3006866669fba897b9c872b1fa3addf2a3f6e'
                '7e5e1fc19b9fd4204acb61ea546d7ff33b1b7d913a27680a4a032365312e4a488ff4b3ac498d8c80c8ce374d7700085ed71b46f75438cd9d6bbee653be209806')
-b2sums_aarch64=('b64fdc6b287cad34be55826c86500739cdbf87381bdf3a5e574010a38fee09ff439bd0ad1e3529d25a232fb8db2bb4ac2a7f3c2bdacf85ed99cfcdbfb3de617c'
+b2sums_aarch64=('7421ea21d3d7541436234394b263cc8b39b47f662c9edd6e59e1867ef28cd872441a43f55ea16c5264c585664cd35e9a3147fbf97270f450efb7802a20937d65'
                 '7e5e1fc19b9fd4204acb61ea546d7ff33b1b7d913a27680a4a032365312e4a488ff4b3ac498d8c80c8ce374d7700085ed71b46f75438cd9d6bbee653be209806')
 
 package() {
