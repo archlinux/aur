@@ -24,7 +24,7 @@ webapps=usr/share/webapps
 package() {
   cd "${srcdir}"
   mkdir -p "${pkgdir}/${webapps}"
-  cp -r _"${pkgname}" "${pkgdir}/${webapps}/${pkgname}"
+  cp -R _"${pkgname}" "${pkgdir}/${webapps}/${pkgname}"
 }
 
 sha256sums=('fe138305a61d72094beb8c507dab728020158e4b00dae695a60b9803babb3e30')
