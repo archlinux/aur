@@ -1,0 +1,25 @@
+pkgbase = soroi-photos-bin
+	pkgdesc = Photos: backs up photo folders on this computer to Soroi Photos, from the tray or menu bar (prebuilt binary)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/soroistack/soroi-desktop
+	arch = x86_64
+	license = MIT
+	depends = gcc-libs
+	depends = glibc
+	depends = libglvnd
+	depends = libxkbcommon
+	depends = wayland
+	depends = libx11
+	depends = libxcursor
+	depends = libxi
+	depends = libxrandr
+	optdepends = xdg-utils: open the Soroi sign-in in the browser
+	optdepends = zenity: pick folders in a dialog
+	provides = soroi-photos
+	conflicts = soroi-photos
+	options = !debug
+	source_x86_64 = soroi-photos-0.1.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/soroi-photos-v0.1.0/soroi-photos-v0.1.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = bb2295cb471ead0e9ce665e8e46c0575dc64a555a0445e314ddaf4d8ede8a448
+
+pkgname = soroi-photos-bin
