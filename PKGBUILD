@@ -1,7 +1,8 @@
 # Maintainer: Nythera Dev <https://github.com/Nythera-Dev>
+# nythera-revision: 78c3cfa3e4d0d639a6edfdccb94a8dab9ad04c7e
 _pkgname=nythera-lib
 pkgname=${_pkgname}-git
-pkgver=0.2.1.r104.ga02bac72cbc3
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Shared infrastructure for Nythera Shell and Files'
 arch=(x86_64)
@@ -11,16 +12,11 @@ depends=(libblake3 xxhash exiv2 ffmpeg gdk-pixbuf2 libarchive libxml2 poppler-gl
          librsvg libstdc++ libwebp libxkbcommon md4c nlohmann-json pango
          tomlplusplus wayland zlib)
 makedepends=(cmake git meson ninja pkgconf stb 'toml11>=4.4' 'toml11<5' wayland-protocols)
-provides=("${_pkgname}=${pkgver%%.r*}" libnythera_lib.so)
+provides=("${_pkgname}=${pkgver}" libnythera_lib.so)
 conflicts=("$_pkgname")
 options=(!debug)
 source=("${_pkgname}::git+${url}.git#branch=testing")
 sha256sums=(SKIP)
-
-pkgver() {
-  cd "$srcdir/$_pkgname"
-  printf '%s.r%s.g%s' "$(cat VERSION)" "$(git rev-list --count HEAD)" "$(git rev-parse --short=12 HEAD)"
-}
 
 build() {
   arch-meson "$srcdir/$_pkgname" "$srcdir/build" -Dtests=disabled -Dnative_optimizations=false
