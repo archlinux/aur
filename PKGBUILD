@@ -3,7 +3,7 @@
 # Binary package - downloads prebuilt binary from GitHub releases
 
 pkgname=fresh-editor-bin
-pkgver=0.5.10
+pkgver=0.5.11
 pkgrel=1
 pkgdesc="A lightweight, fast terminal-based text editor with LSP support and TypeScript plugins"
 url="https://sinelaw.github.io/fresh/"
@@ -15,9 +15,9 @@ source_x86_64=("fresh-editor-${pkgver}-x86_64.tar.xz::https://github.com/sinelaw
 source_aarch64=("fresh-editor-${pkgver}-aarch64.tar.xz::https://github.com/sinelaw/fresh/releases/download/v${pkgver}/fresh-editor-aarch64-unknown-linux-gnu.tar.xz"
                "https://raw.githubusercontent.com/sinelaw/fresh/master/LICENSE")
 
-sha256sums_x86_64=("7ea741b73b2a6b606cdc28f117030d145a13ead9c7538b0993891c6b6044af5c"
+sha256sums_x86_64=("d241a4380cc9e0b9f4361b6b1d1194c907f705ab00cedd156bd586e2c8263adc"
                   "SKIP")
-sha256sums_aarch64=("2d57ed147cd48a883189397b4b0f6b2954aabbcbddb623bba60e7c4673bf4a3b"
+sha256sums_aarch64=("3e61dd5fed040360b92c0d272728f8be97e0bdc6f02f392ca19640e9c1b8a6e8"
                    "SKIP")
 
 depends=("gcc-libs" "glibc")
