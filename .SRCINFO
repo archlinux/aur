@@ -1,6 +1,6 @@
 pkgbase = hyperbox-bin
 	pkgdesc = Hyper fast email client for the modern human, written in Rust
-	pkgver = 0.1.42
+	pkgver = 0.1.43
 	pkgrel = 1
 	url = https://hyperbox.email
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = hyperbox-bin
 	conflicts = hyperbox
 	options = !debug
 	options = !strip
-	source_x86_64 = https://github.com/daedlock/hyperbox/releases/download/v0.1.42/hyperbox-0.1.42-x86_64.tar.gz
-	sha256sums_x86_64 = f93d5911006e5722d47f2281316e232bd3b75a738ff7913b1016eaaac0e2411e
+	source_x86_64 = https://github.com/daedlock/hyperbox/releases/download/v0.1.43/hyperbox-0.1.43-x86_64.tar.gz
+	sha256sums_x86_64 = 688f81c513c5464269dcc47badf8db734566e24131b5dd480027e4919552c829
 
 pkgname = hyperbox-bin
