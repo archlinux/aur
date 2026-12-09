@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=lunchpad-bin
-pkgver=1.2.0
+pkgver=1.2.1
 pkgrel=1
 pkgdesc="Macro application for Novation Launchpads"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/Lunchpad_${pkgver}_linux_x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/Lunchpad_${pkgver}_linux_aarch64.tar.gz")
-sha256sums_x86_64=('677908540c5bc7f5bb22e1969d2f8d4191de4bc1eb8476d11144d73ebcedceff')
-sha256sums_aarch64=('468265b8ea5aa780ea7162927b3be0b170649703ce3a230312fb9ac779bff4ac')
+sha256sums_x86_64=('388bc33d288e7ed4db9c3d32663512036c7d8ebbf29929f2dbd4bd3937773083')
+sha256sums_aarch64=('f3d975bfbeef1c4781632e05a81baa9ed7df2446f6704a9be028e707efd99c49')
 
 package() {
   local _dir
