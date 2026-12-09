@@ -1,5 +1,5 @@
 pkgname=openwhispr-vulkan
-pkgver=1.12.2
+pkgver=1.12.5
 pkgrel=1
 pkgdesc="Voice-to-text dictation app with local Whisper/Parakeet and cloud models (Vulkan GPU acceleration)"
 arch=('x86_64')
@@ -38,14 +38,14 @@ optdepends=(
 options=('!strip' '!debug')
 
 # Whisper.cpp fork version used by OpenWhispr
-_whisper_cpp_ver=0.0.11
+_whisper_cpp_ver=0.0.12
 
 source=(
   "https://github.com/OpenWhispr/openwhispr/releases/download/v${pkgver}/OpenWhispr-${pkgver}-linux-x64.tar.gz"
   "whisper.cpp-${_whisper_cpp_ver}.tar.gz::https://github.com/OpenWhispr/whisper.cpp/archive/refs/tags/${_whisper_cpp_ver}.tar.gz"
 )
-sha256sums=('22f20b472b2713200f00f4cba349e6af0f6cc94ab2461c7c943ff412f30f0e4d'
-            'a34f6e55a2981b2d0d746b6137d27d492fb6bd94eeeae25d3e20bc9201644b82')
+sha256sums=('7713e9148f16d73756f6fdc57eb035ee849b2687079329caefa44545ef52eb86'
+            '9b6a860acea5fae0429f105b5fb2c8c1e2e01064ddaa42f86aa53161f6c36f3a')
 # ^ Placeholders: the CI workflow replaces these with real SHA-256 sums
 #   via `updpkgsums` every time either version is bumped.
 
