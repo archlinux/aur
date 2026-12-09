@@ -1,6 +1,6 @@
 pkgbase = r-audio
 	pkgdesc = Audio Interface for R
-	pkgver = 0.1.12
+	pkgver = 0.1.13
 	pkgrel = 1
 	url = https://cran.r-project.org/package=audio
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = r-audio
 	license = LICENSE
 	makedepends = gcc-fortran
 	depends = r
-	source = https://cran.r-project.org/src/contrib/audio_0.1-12.tar.gz
-	sha256sums = bb358725f8758544202ca0da897f773848c9d2440ce2dbcfc76c69e03cae508e
+	source = https://cran.r-project.org/src/contrib/audio_0.1-13.tar.gz
+	sha256sums = 089cd6c8c35866ec5077a5af2554ecba2f54746805ee5e873aa58edbe23f6221
 
 pkgname = r-audio
