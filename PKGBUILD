@@ -12,8 +12,8 @@ pkgname=dektec-avfifo-examples
 # versioning scheme, which requires a downgrade in pure pkgver terms.
 epoch=1
 pkgver=2025.06
-pkgrel=1
-_sdkver=2026.09.0
+pkgrel=2
+_sdkver=2026.12.0
 pkgdesc='Code examples demonstrating the AvFifo API for receiving and transmitting SMPTE 2110 streams'
 arch=('x86_64')
 url="https://www.dektec.com/downloads/SDK/#linux"
@@ -27,7 +27,7 @@ depends=(
 makedepends=('make')
 source=("https://www.dektec.com/products/SDK/DTAPI/Downloads/LinuxSDK_v${_sdkver}.tar.gz"
         "https://www.dektec.com/products/SDK/AvFifoExamples/downloads/avfifoexamples.tar.gz")
-sha256sums=('f7bdf97421b39047efa379cfffbd208114bf0f3cb37c3565d709e46f3157fdf3'
+sha256sums=('1902287a0c4214801b0256c0ccbea3ac349b63eb00842c21369418c32e4a6681'
             'd697bd5a17999d6f5aacef3cea607669ca6e1350a2238aee451c4415e2f60171')
 
 prepare() {
