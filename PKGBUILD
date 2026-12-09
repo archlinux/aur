@@ -31,7 +31,7 @@
 #   Capture history defaults to $XDG_DATA_HOME/mark-shot/capture-history/ and can be redirected to another directory in settings.
 #   Screenshots default to ~/Pictures/screenshots/ and recordings to the Mark Shot folder inside the system videos directory.
 pkgname='mark-shot-native-bin'
-pkgver='0.2.7'
+pkgver='0.2.8'
 pkgrel=1
 pkgdesc='Native screenshot, annotation and recording tool for Wayland and X11'
 arch=('x86_64')
@@ -45,9 +45,9 @@ conflicts=('mark-shot' 'mark-shot-bin' 'mark-shot-arch-bin')
 replaces=()
 options=('!strip' '!debug')
 backup=()
-source=('mark-shot-bin-0.2.7-1-x86_64.pkg.tar.zst::https://github.com/jswysnemc/mark-shot/releases/download/v0.2.7/mark-shot-bin-0.2.7-1-x86_64.pkg.tar.zst')
-sha256sums=('133b2813425bdf2ca4c615a6910c4da1535b822739bb3387879ad052091a2102')
-noextract=('mark-shot-bin-0.2.7-1-x86_64.pkg.tar.zst')
+source=('mark-shot-bin-0.2.8-1-x86_64.pkg.tar.zst::https://github.com/jswysnemc/mark-shot/releases/download/v0.2.8/mark-shot-bin-0.2.8-1-x86_64.pkg.tar.zst')
+sha256sums=('0273010ca372bdfde4e6b57bcc3c0bed05c553fb9f18cae188ffb30359aae9b7')
+noextract=('mark-shot-bin-0.2.8-1-x86_64.pkg.tar.zst')
 
 prepare() {
 # The upstream release is already an Arch package.
