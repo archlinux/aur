@@ -1,6 +1,6 @@
 pkgbase = obituary-bin
 	pkgdesc = Trash bin and lifespan guard for files deleted by AI coding agents (FileTomb)
-	pkgver = 2.5.1
+	pkgver = 2.6.0
 	pkgrel = 1
 	url = https://github.com/woodfishhhh/obituary
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = obituary-bin
 	provides = obituary
 	conflicts = obituary
 	options = !debug
-	source_x86_64 = obituary-bin-2.5.1-x86_64.tar.gz::https://github.com/woodfishhhh/obituary/releases/download/v2.5.1/obituary_2.5.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = 3f85bd570ff04cf6e988b978eaef479d76482c819233d30368dee9e667264d0c
-	source_aarch64 = obituary-bin-2.5.1-aarch64.tar.gz::https://github.com/woodfishhhh/obituary/releases/download/v2.5.1/obituary_2.5.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = 02de395329cb86c95a6abfc064100c74bccb15108059db29170a1228e89c1403
+	source_x86_64 = obituary-bin-2.6.0-x86_64.tar.gz::https://github.com/woodfishhhh/obituary/releases/download/v2.6.0/obituary_2.6.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 1aefa61a9c83ff9d7e19bd933ac2d56039b1f96bec63ff6ae9b27e2a463d9b87
+	source_aarch64 = obituary-bin-2.6.0-aarch64.tar.gz::https://github.com/woodfishhhh/obituary/releases/download/v2.6.0/obituary_2.6.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = d6493847b02e67125630181ac0dcd0d806815e752c01205900d1b39b05227481
 
 pkgname = obituary-bin
