@@ -16,7 +16,7 @@ source=(
   "${_pkgname}-headers-${pkgver}-${pkgrel}-x86_64.pkg.tar.zst::https://github.com/antpln/${_pkgname}/releases/download/v${pkgver}/${_pkgname}-headers-${pkgver}-${pkgrel}-x86_64.pkg.tar.zst"
   "${_pkgname}.preset"
 )
-sha256sums=('312a70febe9a26a4989926a01f12557f3a0c56b851fb192c07a11d8963d14388' '6abb9467494048585cbf7d3cab38493b08d0b50cc73cfb67454484f4d553aeea' 'ed5f628f80039519b190f5ee5d529d167b6521a041ab20701f0c86a76a4ae963')
+sha256sums=('5c5116f5e8d20c582bc90d3cbbbde58bc4e3c2f35638d9b5efa97a080dae2cc4' '9321d92df4dbd96ad9573f30c8ff6009f263d50f8d4c42b696ec44d3d8e4f70e' 'ed5f628f80039519b190f5ee5d529d167b6521a041ab20701f0c86a76a4ae963')
 noextract=("${_pkgname}-${pkgver}-${pkgrel}-x86_64.pkg.tar.zst" "${_pkgname}-headers-${pkgver}-${pkgrel}-x86_64.pkg.tar.zst")
 
 package_linux-galaxyaudio-bin() {
