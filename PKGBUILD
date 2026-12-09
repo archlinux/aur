@@ -2,7 +2,7 @@
 
 pkgname=python-p115client
 _name=${pkgname#python-}
-pkgver=0.0.9.8
+pkgver=0.0.9.8.2
 pkgrel=1
 epoch=
 pkgdesc="Python 115 webdisk client."
@@ -61,7 +61,7 @@ makedepends=(
 options=('!strip' '!debug')
 source=("${_name}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
 noextract=()
-sha256sums=('d9c021728590edc93e75505163236f26c1ce5c047c8e16e09f87414a75706605')
+sha256sums=('4196ca1aad41f8181d5b5f96433a024b3b48c65c5f06daf8dd1a69ada4259a43')
 
 build() {
     cd "${srcdir}/${_name}-${pkgver}"
