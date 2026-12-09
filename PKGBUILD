@@ -19,7 +19,7 @@ _zig_build() {
     --system "$srcdir/trapezist/zig-pkg" \
     -Dcpu=baseline \
     -Dpie=true \
-    -Doptimize=ReleaseSafe \
+    -Doptimize=fast \
     "$@"
 }
 
