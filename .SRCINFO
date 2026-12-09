@@ -1,7 +1,7 @@
 pkgbase = rustcraft
 	pkgdesc = Minecraft game clone written in Rust
-	pkgver = 0.8
-	pkgrel = 3
+	pkgver = 0.26
+	pkgrel = 1
 	url = https://github.com/c2i-junia/rustcraft
 	arch = x86_64
 	license = MIT
@@ -17,7 +17,7 @@ pkgbase = rustcraft
 	depends = vulkan-driver
 	depends = vulkan-icd-loader
 	depends = alsa-lib
-	source = rustcraft-0.8.tar.gz::https://github.com/c2i-junia/rustcraft/archive/v0.8.tar.gz
+	source = rustcraft-0.26.tar.gz::https://github.com/c2i-junia/rustcraft/archive/v0.26.tar.gz
 	sha256sums = 5c9173396429072f514e944867b9ca4ee274c3ed17f5b5d9a79179a5fb5af0f8
 
 pkgname = rustcraft

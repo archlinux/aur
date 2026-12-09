@@ -1,10 +1,11 @@
-# Maintainer: Adam Perkowski <adas1per@protonmail.com>
+# Maintainer: kleintux <reg-archlinux AT klein DOT tuxli DOT ch> 
+# Contributor: Adam Perkowski <adas1per@protonmail.com>
 # https://github.com/adamperkowski/PKGBUILDs
 _pkgfont=Rustcraft
 _pkgfont_regular=RustCraftRegular
 pkgname=rustcraft
-pkgver=0.8
-pkgrel=3
+pkgver=0.26
+pkgrel=1
 pkgdesc='Minecraft game clone written in Rust'
 arch=('x86_64')
 url="https://github.com/c2i-junia/$pkgname"
