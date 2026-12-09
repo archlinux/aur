@@ -1,6 +1,6 @@
 pkgbase = inkdrop
 	pkgdesc = The Note-taking App with Robust Markdown Editor
-	pkgver = 6.1.5
+	pkgver = 6.2.0
 	pkgrel = 1
 	url = https://www.inkdrop.app/
 	arch = x86_64
@@ -15,9 +15,9 @@ pkgbase = inkdrop
 	optdepends = nodejs
 	options = !debug
 	options = !strip
-	source_x86_64 = inkdrop-6.1.5-x86_64.zip::https://dist.inkdrop.app/releases/inkdrop-6.1.5-x64-linux.zip
-	sha512sums_x86_64 = 32cf931ddc7cdcec3b6a20a081fcedf19f83aaa332cc857e8aafb15da641d1a459d7932800b779f1c59b70afca9dfdb4824996a94dbacd925463d8aa8bbace12
-	source_aarch64 = inkdrop-6.1.5-aarch64.zip::https://dist.inkdrop.app/releases/inkdrop-6.1.5-arm64-linux.zip
-	sha512sums_aarch64 = c1059b24c8b7106703b74080736b99a427556fdf98ffb8c4baaf4e51e602c8b46b048bdac0122ccad88f1b6a29ea22a395e7133deb8a8dfad8220f2c679df4b4
+	source_x86_64 = inkdrop-6.2.0-x86_64.zip::https://dist.inkdrop.app/releases/inkdrop-6.2.0-x64-linux.zip
+	sha512sums_x86_64 = d76dbacdb3803191e89bec0945781fec09ce5e8cb45e77d8f7d48c149c7bc51dc97c9a9e7513993e31d1928f3eb6df2e522fd56ecd6bc38385bea9cb57081ff6
+	source_aarch64 = inkdrop-6.2.0-aarch64.zip::https://dist.inkdrop.app/releases/inkdrop-6.2.0-arm64-linux.zip
+	sha512sums_aarch64 = 8e2435c850ff701916a2b6c4909efc6a5868bc8c2ed26e63afc4bd8ba28a214f50f31d7d1a029b3a036979ce3dfea3b9e0eefb06eed235bba3e6dcb8c783fa20
 
 pkgname = inkdrop
