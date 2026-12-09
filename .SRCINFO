@@ -1,0 +1,16 @@
+pkgbase = fru-git
+	pkgdesc = IPMI FRU information parser and generator
+	pkgver = r3.0499b52
+	pkgrel = 1
+	url = https://github.com/miloserdev/fru
+	arch = x86_64
+	license = custom
+	makedepends = git
+	makedepends = pkgconf
+	depends = cjson
+	provides = fru
+	conflicts = fru
+	source = fru-git::git+https://github.com/miloserdev/fru.git
+	sha256sums = SKIP
+
+pkgname = fru-git
