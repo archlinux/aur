@@ -1,13 +1,13 @@
 pkgbase = cjose
 	pkgdesc = C library implementing the Javascript Object Signing and Encryption (JOSE)
-	pkgver = 0.6.2.8
+	pkgver = 0.8.1
 	pkgrel = 1
 	url = https://github.com/OpenIDC/cjose
 	arch = x86_64
 	license = MIT
 	depends = openssl
 	depends = jansson
-	source = https://github.com/OpenIDC/cjose/releases/download/v0.6.2.8/cjose-0.6.2.8.tar.gz
-	sha256sums = eff840c865dec4e9cad78b519d23af256cf21e4bc4eca5992d3c52ede22e2a57
+	source = https://github.com/OpenIDC/cjose/releases/download/0.8.1/cjose-0.8.1.tar.gz
+	sha256sums = 7ae333e34c7f3d67a74e08263a56915d5bc60c10d500e7e0117fa13b6e5dc5bb
 
 pkgname = cjose

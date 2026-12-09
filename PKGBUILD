@@ -2,7 +2,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=cjose
-pkgver=0.6.2.8
+pkgver=0.8.1
 pkgrel=1
 pkgdesc='C library implementing the Javascript Object Signing and Encryption (JOSE)'
 arch=(x86_64)
@@ -11,8 +11,8 @@ license=(MIT)
 depends=(openssl
          jansson)
 _archive="$pkgname-$pkgver"
-source=("$url/releases/download/v$pkgver/$_archive.tar.gz")
-sha256sums=('eff840c865dec4e9cad78b519d23af256cf21e4bc4eca5992d3c52ede22e2a57')
+source=("$url/releases/download/$pkgver/$_archive.tar.gz")
+sha256sums=('7ae333e34c7f3d67a74e08263a56915d5bc60c10d500e7e0117fa13b6e5dc5bb')
 
 build() {
 	cd "$_archive"
