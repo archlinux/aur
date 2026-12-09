@@ -1,6 +1,6 @@
 pkgbase = rettui-bin
 	pkgdesc = Reticulum client for the terminal and the browser: LXMF messaging, NomadNet browsing and hosting, and RRC chat
-	pkgver = 2.1.1
+	pkgver = 2.1.2
 	pkgrel = 1
 	url = https://github.com/rettui-dev/rettui
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = rettui-bin
 	depends = gcc-libs
 	provides = rettui
 	conflicts = rettui
-	source_x86_64 = https://github.com/rettui-dev/rettui/releases/download/v2.1.1/rettui-v2.1.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = ee288ffbd13d30aa6efbad351d04701d136a36cbab8fc08de668d5edd8538986
-	source_aarch64 = https://github.com/rettui-dev/rettui/releases/download/v2.1.1/rettui-v2.1.1-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 31881ee197d5ace49c414620f6344d3c0fb890a36169e115589ad8581d930a2f
+	source_x86_64 = https://github.com/rettui-dev/rettui/releases/download/v2.1.2/rettui-v2.1.2-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 6365c5adcfbfb0ed4b27c14a9de9e5c82fee2aca6def5c5b8c8fc43dcabe3382
+	source_aarch64 = https://github.com/rettui-dev/rettui/releases/download/v2.1.2/rettui-v2.1.2-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 81ecaf5e0e6d867d060dc40983678bf32261df090bc770b92b3ab24807cce771
 
 pkgname = rettui-bin
