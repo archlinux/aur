@@ -1,0 +1,5 @@
+egcd-*.tar.gz
+python-egcd-*-any.pkg.tar
+python-egcd-*-any.pkg.tar.*
+pkg/
+src/
