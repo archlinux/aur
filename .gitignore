@@ -14,5 +14,7 @@
 !ventoy-persistent
 !ventoy-extend-persistent
 !ventoy.desktop
+!Ventoy2Disk.gtk3.desktop
+!Ventoy2Disk.qt5.desktop
 !sanitize.patch
 !ventoy.install
