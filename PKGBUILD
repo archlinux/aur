@@ -2,7 +2,7 @@
 
 pkgname=adacurses
 pkgver=20261205
-pkgrel=2
+pkgrel=3
 epoch=1
 pkgdesc='An Ada binding to the ncurses C library.'
 
@@ -11,7 +11,7 @@ url='https://invisible-island.net/ncurses/ncurses-Ada95.html'
 license=(MIT)
 options=(!lto)
 
-depends=(bash ncurses)
+depends=(bash gcc-ada ncurses)
 makedepends=(gcc-ada gprbuild)
 
 source=(https://invisible-mirror.net/archives/AdaCurses/current/AdaCurses-$pkgver.tgz
@@ -23,6 +23,15 @@ sha256sums=('02d3a560c6df81ffd5fa3d3e3887c156e603c5e6dccad80f01f4a7cd084d743f'
 _prefix=/usr
 
 
+# makepkg's flags, for Ada. GCC's -Wformat options are for C only.
+#
+_ada_flags()
+{
+   local _flags="${CFLAGS//-Wformat}"
+   echo "${_flags//-Werror=format-security}"
+}
+
+
 prepare()
 {
    cd $srcdir/AdaCurses-$pkgver
@@ -30,6 +39,13 @@ prepare()
    sed -e '/(INSTALL_PROG)/d'    \
        -e 's/@ADAGEN_LDFLAGS@//' \
        -i gen/Makefile.in
+
+   # Add a make variable for makepkg's flags to the library's gprbuild command and to the samples' Ada flags. They
+   # can't go in configure's ADAFLAGS: configure passes those to 'gnatmake -P', which rejects compiler switches, and
+   # would then build the library without its .ali files.
+   #
+   sed -i '/^@USE_GNAT_GPRBUILD@\tgprbuild /s/$/ -cargs:Ada $(MAKEPKG_ADAFLAGS)/' src/Makefile.in
+   sed -i 's/^ADAFLAGS\t= @ADAFLAGS@/& $(MAKEPKG_ADAFLAGS)/'                    samples/Makefile.in
 }
 
 
@@ -43,7 +59,7 @@ build()
                --libdir=$_prefix/lib/adacurses                   \
                --enable-widec
 
-   make -j1
+   make -j1 MAKEPKG_ADAFLAGS="$(_ada_flags)"     # configure gives C code CFLAGS itself.
 }
 
 
@@ -51,7 +67,7 @@ package()
 {
    cd $srcdir/AdaCurses-$pkgver
 
-   make DESTDIR="$pkgdir" install
+   make DESTDIR="$pkgdir" MAKEPKG_ADAFLAGS="$(_ada_flags)" install
 
    # adacurses-config sets DESTDIR, to the install prefix given to configure, in a line it doesn't use. Without that
    # prefix, the line is left as ': "${}"', which bash rejects.
