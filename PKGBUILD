@@ -1,6 +1,6 @@
 # Maintainer: Gentrit Biba <gentritbiba@gmail.com>
 pkgname=cogpit
-pkgver=3.13.1
+pkgver=3.13.2
 pkgrel=1
 pkgdesc="Control center for Claude Code, OpenAI Codex, and GitHub Copilot CLI sessions"
 arch=('x86_64')
@@ -8,7 +8,7 @@ url="https://github.com/gentritbiba/cogpit"
 license=('MIT')
 depends=('c-ares' 'gcc-libs' 'glibc' 'gtk3' 'libcups' 'libdrm' 'libnotify' 'libxcrypt-compat' 'libxss' 'mesa' 'nss' 'alsa-lib')
 source=("${pkgname}-${pkgver}.pacman::https://github.com/gentritbiba/cogpit/releases/download/v${pkgver}/cogpit-${pkgver}.pacman")
-sha256sums=('fcd23821dd2fbe33793fc801cd0133a747412fc0e1855fb5d9f2ba5994e3bb35')
+sha256sums=('7aa48596737ffd6622a32c5060c2f7064188b47fac2e079b7671b5fa98af00ab')
 # !strip: install the release's binaries exactly as built (cogpit-core is
 # stripped at build time, Electron ships stripped). !debug: nothing to split.
 options=('!strip' '!debug')
