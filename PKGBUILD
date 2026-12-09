@@ -1,7 +1,7 @@
 # Maintainer: ray0rfire
 # Dependencies follow Nexora's tested Hyprland 0.57.2 package recipe.
 pkgname=hyprland-plus
-pkgver=0.57.2.p4
+pkgver=0.57.2.p5
 pkgrel=1
 _udis86=5336633af70f3917760a6d441ff02d93477b0c86
 pkgdesc="Hyprland 0.57.2 with Halcyon window features, app-scoped pen pressure curves and Surface touchD integration"
@@ -25,7 +25,7 @@ optdepends=(
 provides=("hyprland=${pkgver%.p*}" wayland-compositor)
 conflicts=('hyprland')
 source=(
-  "hyprland-plus::git+https://github.com/trail-b1az3r/hyprland-plus.git#commit=ee4aa4d2096593c6267d9ff04b61263cffbbb5c0"
+  "hyprland-plus::git+https://github.com/trail-b1az3r/hyprland-plus.git#commit=339a4d69f770a4f3beab4e80abcd6c4e7e5e3477"
   "udis86::git+https://github.com/canihavesomecoffee/udis86.git#commit=${_udis86}"
 )
 sha256sums=('SKIP' 'SKIP')
