@@ -7,7 +7,7 @@ _appname=${_gitname}
 pkgname=${_appname}
 pkgdesc="Compiler, language server and package manager of the Zeen language"
 
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,7 +26,7 @@ depends=('glibc' 'libgcc' 'llvm-libs')
 options=('!lto' '!strip')
 
 source=("${pkgname}-${pkgver}.tgz::${_ghurl}/archive/${_gitversion}.tar.gz" "zora::git+https://github.com/zeen-lang/zora")
-sha256sums=('9985845ac68734dc8cefe9af7f4d0f2d7fdb0efb2ce84ce6126f3dd6d49637b2'
+sha256sums=('a64cbfee2ce1153f48947be015a2367c3fea30285e1cd6c89aa8bf536e19c5aa'
             'SKIP')
 
 
