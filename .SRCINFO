@@ -1,7 +1,7 @@
 pkgbase = sdlada
 	pkgdesc = An Ada binding to SDL
 	pkgver = 2.5.20
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/Lucretia/sdlada
 	arch = x86_64
 	license = Zlib
@@ -10,6 +10,7 @@ pkgbase = sdlada
 	depends = sdl2
 	depends = sdl2_ttf
 	depends = sdl2_image
+	options = !lto
 	source = https://github.com/ada-game-framework/sdlada/archive/refs/tags/v2.5.20.tar.gz
 	sha256sums = 7cdf93318bc12df6e02a06e20e52c5efea31a86708e04317c27275ff7118e805
 
