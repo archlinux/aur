@@ -1,8 +1,8 @@
 diff --git a/steps/01-install.sh b/steps/01-install.sh
-index 4883785..081fc90 100755
+index 1175203..13aa803 100755
 --- a/steps/01-install.sh
 +++ b/steps/01-install.sh
-@@ -37,8 +37,8 @@ case "$TARGET_OS" in
+@@ -40,8 +40,8 @@ case "$TARGET_OS" in
      ;;
  
    linux)
@@ -13,16 +13,16 @@ index 4883785..081fc90 100755
  
      if [ "$TARGET_ENVIRONMENT" == "musl" ]; then
  
-@@ -67,7 +67,7 @@ case "$TARGET_OS" in
-       [ -d "$MUSL_VERSION" ] || curl -L "$MUSL_URL/$MUSL_VERSION.tgz" | tar xz
+@@ -70,7 +70,7 @@ case "$TARGET_OS" in
+       [ -d "$MUSL_VERSION" ] || curl -sfL "$MUSL_URL/$MUSL_VERSION.tgz" | tar xz
        echo "$PWD/$MUSL_VERSION/bin" >> "$PATH_FILE"
  
 -      sudo apt-get install -y $PACKAGES
 +      #sudo apt-get install -y $PACKAGES
  
-     else
+     else # i.e. not musl
  
-@@ -81,11 +81,11 @@ case "$TARGET_OS" in
+@@ -108,11 +108,11 @@ case "$TARGET_OS" in
            ;;
  
          x86)
