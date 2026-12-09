@@ -1,6 +1,6 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=ente-cli
-pkgver=0.4.7
+pkgver=0.4.8
 pkgrel=1
 pkgdesc="A Command Line Utility for exporting data from Ente."
 arch=('x86_64' 'aarch64')
@@ -11,12 +11,10 @@ depends=(
   'glibc'
   'libgcc'
   'openssl'
-  'sqlcipher'
-  'sqlite'
 )
 makedepends=('cargo')
 source=("https://github.com/ente/ente/archive/refs/tags/$pkgname-v$pkgver.tar.gz")
-sha256sums=('4da3cae5b1625f3d44af4acf31fdd6611e6c0613dee99712ab91094231a4994a')
+sha256sums=('994a0db20aa2f124e32e05644c8868b543c559031d14b653447fdb2c37597f95')
 
 prepare(){
   cd "ente-$pkgname-v$pkgver"
@@ -27,8 +25,6 @@ prepare(){
 build() {
   cd "ente-$pkgname-v$pkgver/rust"
   CFLAGS+=" -ffat-lto-objects"
-  export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
-  export OPENSSL_NO_VENDOR=1
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
   export CARGO_PROFILE_RELEASE_LTO=true
