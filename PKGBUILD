@@ -2,7 +2,7 @@
 
 pkgname=python-numpy-groupies
 _name=numpy-groupies
-pkgver=0.16.8
+pkgver=0.17.0
 pkgrel=1
 pkgdesc='Optimised tools for group-indexing operations for python numpy'
 arch=("any")
@@ -15,7 +15,7 @@ optdepends=(
     'python-pandas: for pandas backend'
 )
 source=("git+${url}.git#tag=v${pkgver}")
-sha256sums=('78fad554b997675a05f23a4ee61d514c180672f24607a1e0e9ba075115ad63d7')
+sha256sums=('7c7aa632b9b3a1b79c5b3ae003d9f8f2974ab8c925f3a8fba7fbfac748ad6d26')
 
 build() {
     cd "${_name}"
