@@ -1,5 +1,5 @@
 pkgname=moonbit-bin
-pkgver=0.1.20261126
+pkgver=0.1.20261207
 pkgrel=1
 pkgdesc="Intelligent developer platform for Cloud and Edge using WASM"
 arch=('x86_64')
@@ -69,6 +69,6 @@ package() {
     cp -a "${srcdir}/bin/internal" "${pkgdir}/usr/share/moonbit/internal/"
   fi
 }
-sha256sums=('113527a9037fe12e463e6ac1e7698116bf703730243096328e4ac7e2774307c0'
-            'a3f7d82f1195e28ad9aad7b9b8b4cbca490cbf8146b306a376ea3beba4173751'
+sha256sums=('bfc70b6806cc3f4bee8a15ef5ead4b74f152982801168cee663de4cc77d2d4ca'
+            '34512ac4ba2847b4c372424dd068baf82a862a7c103bedac259f5b977cff8b64'
             'a7ba404eb6995d8573e81fbe6c302fa5de96081585dc0420d29e4b419056c6a3')
