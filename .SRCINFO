@@ -1,6 +1,6 @@
 pkgbase = nextcloud-app-cospend
 	pkgdesc = Shared budget manager Nextcloud app
-	pkgver = 4.6.0
+	pkgver = 4.6.1
 	pkgrel = 1
 	url = https://github.com/eneiluj/cospend-nc
 	arch = any
@@ -12,8 +12,8 @@ pkgbase = nextcloud-app-cospend
 	makedepends = yq
 	makedepends = composer
 	options = !strip
-	source = cospend-nc-v4.6.0.tar.gz::https://github.com/eneiluj/cospend-nc/archive/v4.6.0.tar.gz
-	sha512sums = 9eee69b5cdb01585da5b2db1098893d065ea59f444b6aa3cc55a8904fbac545e735615dc162e833e183d6caf875879ed4ff98ab630856d54259aca1b4aa2828c
+	source = cospend-nc-v4.6.1.tar.gz::https://github.com/eneiluj/cospend-nc/archive/v4.6.1.tar.gz
+	sha512sums = c8233890ae855fe316e6a7521c0a5982aa5f9cd01a9e9ab8c2bb63565f39eeef0166fe946fc4c1b4a1806cd36108a80fa2270927d558de4950966fadd8e48cf4
 
 pkgname = nextcloud-app-cospend
 	depends = nextcloud>=
