@@ -1,3 +1,4 @@
+# Generated from https://github.com/damentz/liquorix-package scripts/archlinux/pkg/PKGBUILD.in — do not edit here
 # Maintainer: Piotr Gorski <lucjan.lucjanov@gmail.com> PGP-Key: BDB26C5A
 # Contributor: shivik <> PGP-Key: 761E423C
 # Contributor: Michael Duell <mail@akurei.me> PGP-Key: 6EE23EBE
@@ -54,10 +55,10 @@ _htmldocs_enable=
 _major=7.3
 _srcname=linux-${_major}
 _lqxpatchname=liquorix-package
-_lqxpatchrel=9
+_lqxpatchrel=10
 _lqxpatchver=${_lqxpatchname}-${_major}-${_lqxpatchrel}
 pkgbase=linux-lqx
-pkgver=7.3.7.lqx1
+pkgver=7.3.8.lqx1
 pkgrel=1
 pkgdesc='Linux Liquorix'
 url='https://liquorix.net/'
@@ -65,10 +66,14 @@ arch=(x86_64)
 license=(GPL-2.0-only)
 makedepends=(
   bc
+  binutils
   cpio
   gettext
   git
+  glibc
   libelf
+  libgcc
+  openssl
   pahole
   perl
   python
@@ -76,7 +81,9 @@ makedepends=(
   rust-src
   rust-bindgen
   tar
+  xxhash
   xz
+  zlib
   zstd
 )
 
@@ -94,8 +101,6 @@ options=(
   !debug
   !strip
 )
-#_lucjanpath="https://raw.githubusercontent.com/sirlucjan/kernel-patches/master/${_major}"
-_lucjanpath="https://gitlab.com/sirlucjan/kernel-patches/raw/master/${_major}"
 
 source=("https://cdn.kernel.org/pub/linux/kernel/v7.x/${_srcname}.tar.xz"
         "https://cdn.kernel.org/pub/linux/kernel/v7.x/${_srcname}.tar.sign"
@@ -106,7 +111,7 @@ validpgpkeys=(
 )
 sha512sums=('14b99ea7cc2adc0798a183ac5f3e184587f2496c3b2d1d53b625574389891c69e8be375b5d03875fe859b09ac9314aa15da604087274ba815671135bd6a0e590'
             'SKIP'
-            'e2bf2328dcddc52b7d0695cbe117cd6872d129b04084996a7158e6f6580932da7fe262db37d1368d3c51bdabf3299760c7f5c01c7126492058ce92f8e621b3e3')
+            '8466721e8b58df197a574905867bd691e7c9565ee5b06999234ede18b501137463ee669e8a9e4528497285d9221d0715c37fa3ce9937926deaf0cbcead716d1a')
 
 
 
@@ -242,7 +247,8 @@ build() {
 _package() {
   pkgdesc="The $pkgdesc kernel and modules"
   depends=(coreutils kmod initramfs)
-  optdepends=('wireless-regdb: to set the correct wireless channels of your country'
+  optdepends=("$pkgbase-headers: headers and scripts for building modules"
+              'wireless-regdb: to set the correct wireless channels of your country'
               'linux-firmware: firmware images needed for some devices'
               'sof-firmware: firmware images needed for Sound Open Firmware capable devices'
               'modprobed-db: Keeps track of EVERY kernel module that has ever been probed - useful for those of us who make localmodconfig')
@@ -270,7 +276,18 @@ _package() {
 
 _package-headers() {
   pkgdesc="Headers and scripts for building modules for the $pkgdesc kernel"
-  depends=('linux-lqx' 'pahole')
+  depends=(
+    'linux-lqx'
+    binutils
+    glibc
+    libelf
+    libgcc
+    openssl
+    pahole
+    xxhash
+    zlib
+    zstd
+  )
   provides=(LINUX-HEADERS)
 
   cd $_srcname
@@ -374,7 +391,10 @@ _package-docs() {
     dst="${src#Documentation/}"
     dst="$builddir/Documentation/${dst#output/}"
     install -Dm644 "$src" "$dst"
-  done < <(find Documentation -name '.*' -prune -o ! -type d -print0)
+  done < <(
+    find Documentation \( -name '.*' -o -name __pycache__ \) -prune \
+      -o \! -type d -print0
+  )
 
   echo "Adding symlink..."
   mkdir -p "$pkgdir/usr/share/doc"
