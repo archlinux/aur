@@ -1,7 +1,7 @@
 pkgbase = jlink-software-and-documentation
 	pkgdesc = Segger JLink software & documentation pack for Linux
-	pkgver = 10.10
-	pkgrel = 2
+	pkgver = 10.12
+	pkgrel = 1
 	epoch = 66
 	url = https://www.segger.com/jlink-software.html
 	install = jlink-software-and-documentation.install
@@ -59,9 +59,9 @@ pkgbase = jlink-software-and-documentation
 	md5sums = 78a5e5dc623aa9e9c1ffe3974b084dfb
 	md5sums = 6661cbd2790e4168cd835e50a2fb4e1d
 	md5sums = e1d104e5ee6fada9b673707b8b3e6616
-	source_x86_64 = JLink_Linux_1010_x86_64.tgz::https://www.segger.com/downloads/jlink/JLink_Linux_V1010_x86_64.tgz
-	md5sums_x86_64 = 6f8de809baf47b16762823d28beccbd3
-	source_aarch64 = JLink_Linux_1010_arm64.tgz::https://www.segger.com/downloads/jlink/JLink_Linux_V1010_arm64.tgz
-	md5sums_aarch64 = b78cd3a59e490e72ce50e2009c28738c
+	source_x86_64 = JLink_Linux_1012_x86_64.tgz::https://www.segger.com/downloads/jlink/JLink_Linux_V1012_x86_64.tgz
+	md5sums_x86_64 = 61f39653af3acab26b2095526aa67b78
+	source_aarch64 = JLink_Linux_1012_arm64.tgz::https://www.segger.com/downloads/jlink/JLink_Linux_V1012_arm64.tgz
+	md5sums_aarch64 = 7b9d1ba9b80cf4baf797b276e38d7872
 
 pkgname = jlink-software-and-documentation
