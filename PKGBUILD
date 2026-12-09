@@ -12,22 +12,23 @@ pkgname='ssl-mgr'
 pkgdesc='Manage (re)new certificates and handle DANE TLSA key rollover'
 _gitname='ssl-mgr'
 
-pkgver="8.4.0"
+pkgver="8.5.0"
 pkgrel=1
 url="https://github.com/gene-git/ssl-mgr"
 
 arch=(any)
 license=(GPL-2.0-or-later)
 depends=(
+    bash
+    certbot 
     'python>=3.14' 
-    'python-cryptography' 
-    'python-dnspython' 
-    'python-tomli-w' 
-    'python-dateutil' 
-    'python-lockmgr>=2.1.0' 
-    'python-pyconcurrent'
-    'certbot'
-    'bash'
+    python-cryptography
+    python-dateutil
+    python-dnspython
+    python-lockmgr
+    python-rich
+    python-tomli-w
+    pyconcurrent
 )
 optdepends=(
     'dns_tools: dnssec and dns server manager'
@@ -62,7 +63,7 @@ validpgpkeys=( '7CCA1BA66669F3273DB52678E5B81343AB9809E1')   # Gene C
 
 #source=("git+https://github.com/gene-git/${_gitname}#tag=${pkgver}?signed")
 source=("git+https://github.com/gene-git/${_gitname}#tag=${pkgver}")
-sha512sums=('7326279ce1ffaf9353e223b9055de56035d89054c8406890621936d843a1088fb1b25ced871b5c62af6d16496379de6bf18b0a5767443e40d17f4bd23b6ba8ba')
+sha512sums=('e664205b56aff782d59f039d16058caad032be2ddeead7070f159193616dcb9b86423be6e99143b74145bc4c8fb7641b94180073d82b1fd181223b2969c4a9ad')
 
 build() {
     cd "${_gitname}"
