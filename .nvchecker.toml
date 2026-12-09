@@ -1,0 +1,6 @@
+# Usage: nvchecker -c .nvchecker.toml
+[trackma]
+source = "github"
+github = "z411/trackma"
+use_max_tag = true
+prefix = "v"
