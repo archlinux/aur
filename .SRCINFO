@@ -1,6 +1,6 @@
 pkgbase = picolimbo-bin
 	pkgdesc = Lightweight Minecraft limbo server supporting many protocol versions
-	pkgver = 1.15.0+mc26.3
+	pkgver = 1.16.0+mc26.4
 	pkgrel = 1
 	url = https://github.com/Quozul/PicoLimbo
 	arch = x86_64
@@ -10,9 +10,11 @@ pkgbase = picolimbo-bin
 	provides = picolimbo
 	conflicts = picolimbo
 	options = !debug
-	source_x86_64 = picolimbo-bin-1.15.0+mc26.3-x86_64.tar.gz::https://github.com/Quozul/PicoLimbo/releases/download/v1.15.0+mc26.3/pico_limbo_linux-x86_64-gnu.tar.gz
-	sha256sums_x86_64 = 091d7595738bf07f27299c50a3cc0ac7b1a44e510539141dcd9049e364f4015b
-	source_aarch64 = picolimbo-bin-1.15.0+mc26.3-aarch64.tar.gz::https://github.com/Quozul/PicoLimbo/releases/download/v1.15.0+mc26.3/pico_limbo_linux-aarch64-gnu.tar.gz
-	sha256sums_aarch64 = 891bde2112a153e943479068c5bf21570e59fc8084167332a1979d5aae79d8be
+	source = picolimbo-bin-1.16.0+mc26.4-LICENSE::https://raw.githubusercontent.com/Quozul/PicoLimbo/v1.16.0%2Bmc26.4/LICENSE
+	sha256sums = 431acec7b850b67f2cd0fb63f9548a10cdbae7dfb1d5bdd2702eca4f39408a44
+	source_x86_64 = picolimbo-bin-1.16.0+mc26.4-x86_64.tar.gz::https://github.com/Quozul/PicoLimbo/releases/download/v1.16.0+mc26.4/pico_limbo_linux-x86_64-gnu.tar.gz
+	sha256sums_x86_64 = 184a3344d254b77468888cd8a4e9eb0822dc9e01aa3c3d8b1809a2acdff8d051
+	source_aarch64 = picolimbo-bin-1.16.0+mc26.4-aarch64.tar.gz::https://github.com/Quozul/PicoLimbo/releases/download/v1.16.0+mc26.4/pico_limbo_linux-aarch64-gnu.tar.gz
+	sha256sums_aarch64 = ee2ba269a1125633e9fc86e5553d828e573e483ac80f3a0747c9552dfeff72c4
 
 pkgname = picolimbo-bin
