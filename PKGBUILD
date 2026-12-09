@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=odiff-bin
-pkgver=4.5.0
+pkgver=4.5.1
 pkgrel=1
 pkgdesc="Blazing fast SIMD-optimized image comparison CLI"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=(
 	"LICENSE-${pkgver}.txt::https://raw.githubusercontent.com/dmtrKovalenko/odiff/v${pkgver}/LICENSE.txt"
 )
 sha256sums=('9608ab37156c8d14fbb2fab1381d023c1fce07e7850306bba3a227a85ec4fab4')
-sha256sums_x86_64=('2eb5a7f44df925d93b451898de8bf213f0aac270a9781187746097ed7cd45324')
-sha256sums_aarch64=('245ad45851da200cfdd361374618fca22781919faaca255aed1c93b883beb476')
+sha256sums_x86_64=('b0d75734ed86aacdc69f36940abe89a93a23fb750ac4fabbf9cc96a7a4febf78')
+sha256sums_aarch64=('f1f8afb3a4efa8fa7f10d3425fdc6635a4146d8b81858eae5000b20d3dde5a44')
 source_x86_64=("odiff-linux-x64::https://github.com/dmtrKovalenko/odiff/releases/download/v${pkgver}/odiff-linux-x64")
 source_aarch64=("odiff-linux-arm64::https://github.com/dmtrKovalenko/odiff/releases/download/v${pkgver}/odiff-linux-arm64")
 noextract=('odiff-linux-x64' 'odiff-linux-arm64')
