@@ -1,7 +1,7 @@
 # Maintainer: xmengnet <my@liyp.cc>
 
 pkgname=quiet-md
-pkgver=0.2.3
+pkgver=0.2.4
 pkgrel=1
 pkgdesc='本地优先的富文本笔记，GPUI 绘制，兼容飞书 DocxXML，可直接编辑 Markdown 文件'
 arch=('x86_64')
@@ -18,6 +18,7 @@ depends=(
   'xdg-utils'
 )
 optdepends=(
+  'enchant: 拼写检查（也可装 hunspell 及对应语言的词典）'
   'noto-fonts: 界面字体（Noto Sans）'
   'noto-fonts-cjk: 中文界面和文档需要的 Noto Sans CJK'
   'xdg-desktop-portal: 打开、保存文件时的选择框'
@@ -30,7 +31,7 @@ source=("$pkgname-$pkgver.tar.gz::https://github.com/s1dashu/quiet-md/archive/v$
         com.s1dashu.quietmd-128.png
         com.s1dashu.quietmd-256.png
         com.s1dashu.quietmd-512.png)
-sha256sums=('cd04c0b73a082832e18c9f1850fadd3ca169dabec7e29ab8ab5d1ac969ba4129'
+sha256sums=('bdb7ccfcf8286e23d1883bacc74b6651fa770b8251d5ac7ec2ecc0a514762224'
             '63b00415e37f34af5aebdb7ae5a1b27b7f2e75989e81ea3f737f618f002beff2'
             'b3063a03af3a78d542a2b978ac022754e5975611168903a92800ab92bad12fcb'
             'e9df11d99c25190983f2985209512284a7f5d91b4e4d198da3b40faf1d685b08'
