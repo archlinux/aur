@@ -2,7 +2,7 @@
 # Contributor: doclic <doclic@tutanota.com>
 
 pkgname=clever-tools
-pkgver=5.5.0
+pkgver=5.6.0
 pkgrel=1
 pkgdesc="Command Line Interface for Clever Cloud. (Node.js)"
 arch=('any')
@@ -19,8 +19,8 @@ options=(!strip !debug)
 # "npm install -g clever-tools" installs, published with provenance attestation.
 source=("clever-tools-$pkgver.tgz::https://registry.npmjs.org/clever-tools/-/clever-tools-$pkgver.tgz"
         "clever-tools-$pkgver-package-lock.json::https://raw.githubusercontent.com/CleverCloud/clever-tools/$pkgver/package-lock.json")
-sha512sums=('edfa70e667ecb2c391d86928cd39af9eaeada1f219d63878e2c4e958ef4245b6ed9fe7b2b833353650033781e37799933ca6beb7406a4caeea308cf08a0fe046'
-            '271f1f503bfdcd462cc8d28c5a1137a79baf29bb928fb377954ab5c1f10bb2dad3710ca80f50104578d5423c9fa2481e58dcee0d483ba145898b30ee78687517')
+sha512sums=('18729524c2b0c7b3e31fde85396d17f120d99a8f14d66cd7f3f41420f3d50faeb144445a27db7024ca33c0191f51d6ea13927901baf537279c3a95f7d7a46370'
+            '38a5be1e864ade660a5fba602dd4b98e838398def3a1927b272e83c021b19191b5650985cb2362785097b6059e34cc2bc224c0b4b11022a07fe23cedfbdb3b13')
 
 prepare() {
   cd "${srcdir}/package"
