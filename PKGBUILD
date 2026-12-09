@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=lathe-bin
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="Generate command-line tools from OpenAPI, Swagger and google.api.http protos"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/lathe_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/lathe_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('6a91a86dc201fe53b3544978ce6b069e0e0f3bcf88ad31f237226eba7ab34a28')
-sha256sums_aarch64=('c5710826fa3a80f2955516212a633482d1e45158938873f1dad7887982c252a3')
+sha256sums_x86_64=('7b2549e280775a0ef77283f88fcd8b1384bf811746f96d40e7de69569ea757de')
+sha256sums_aarch64=('73e53e82cad59e0a8df5abe4b01dc6109cb5b71eb0d08467343c18715e537ffd')
 
 package() {
   install -Dm755 "lathe" "${pkgdir}/usr/bin/lathe"
