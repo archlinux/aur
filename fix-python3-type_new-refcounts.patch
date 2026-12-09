@@ -1,0 +1,20 @@
+--- python3/python_support.c	2026-12-09 10:55:24.159590402 +1100
++++ python3/python_support.c	2026-12-09 10:55:24.189590972 +1100
+@@ -725,10 +725,15 @@
+     b = PyTuple_New (0);
+     PyTuple_SET_ITEM (args, 1, b);  /* steal ref to b */
+   } else {
+-    PyTuple_SetItem (args, 1, bases);  /* increase refcount for bases */
++    /* PyTuple_SetItem steals a reference, and the caller releases its own
++       reference to bases afterwards, so add one for the tuple. */
++    Py_INCREF (bases);
++    PyTuple_SetItem (args, 1, bases);
+   }
+ 
+-  PyTuple_SetItem (args, 2, dict); /* increase refcount for dict */
++  /* Likewise for dict. */
++  Py_INCREF (dict);
++  PyTuple_SetItem (args, 2, dict);
+ 
+   result = PyType_Type.tp_new (m, args, kwargs);
+ 

@@ -11,7 +11,7 @@ pkgname=(gnatcoll-gmp
          gnatcoll-zlib)
 pkgdesc='GNAT Components Collection - Language and library bindings.'
 pkgver=27.0w
-pkgrel=3
+pkgrel=4
 epoch=1
 
 url=https://github.com/AdaCore/gnatcoll-bindings
@@ -23,10 +23,12 @@ depends=(gnatcoll-core)
 makedepends=(python gprbuild)
 
 source=(https://github.com/charlie5/archlinux-gnatstudio-support/raw/refs/heads/main/gnatstudio-sources-2026/gnatcoll-bindings-src.tar.gz
-        fix-python3-dont-cache-prefix-during-install.patch)
+        fix-python3-dont-cache-prefix-during-install.patch
+        fix-python3-type_new-refcounts.patch)
 
 sha256sums=(60976319bd461e2fa48b585d92621780d1bbaa16d3b83074e9d076d412d0ae36
-            78e6493e38e74d1a2b246de9a50395f07e8d35cb0e7a3694cb62ef2d57d13286)
+            78e6493e38e74d1a2b246de9a50395f07e8d35cb0e7a3694cb62ef2d57d13286
+            9663672a29bc0a9b08e8c698387c92d66c36c0db0a445c24c517e36c43dd1f07)
 
 _source_dir=gnatcoll-bindings-27.0w-20260324-16166-src
 
@@ -36,6 +38,11 @@ prepare()
     cd $srcdir/$_source_dir
 
     patch -p0 < $srcdir/fix-python3-dont-cache-prefix-during-install.patch
+
+    # Python class registration released the class dict and bases one time too many, a use-after-free that
+    # crashes GNAT Studio at startup about half the time with Python 3.14 (STORAGE_ERROR, s-intman.adb).
+    #
+    patch -p0 < $srcdir/fix-python3-type_new-refcounts.patch
 }
 
 
