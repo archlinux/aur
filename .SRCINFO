@@ -1,0 +1,14 @@
+pkgbase = vcxproj2cmake-converter
+	pkgdesc = Convert Visual C++ projects and solutions (.vcxproj/.sln/.slnx) to CMake
+	pkgver = 1.12.0
+	pkgrel = 1
+	url = https://github.com/chausner/vcxproj2cmake
+	arch = x86_64
+	license = MIT
+	makedepends = dotnet-sdk
+	makedepends = clang
+	depends = glibc
+	source = vcxproj2cmake-converter-1.12.0.tar.gz::https://github.com/chausner/vcxproj2cmake/archive/refs/tags/v1.12.0.tar.gz
+	sha256sums = 440106c9c52dd9d30d6cb6ca7cfa68d65e3d5ca66a1c93fee33251d24e34ffa9
+
+pkgname = vcxproj2cmake-converter
