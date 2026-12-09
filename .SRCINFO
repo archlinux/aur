@@ -1,6 +1,6 @@
 pkgbase = karere-bin
 	pkgdesc = Native GTK4/libadwaita WhatsApp client (prebuilt from upstream releases)
-	pkgver = 4.6.5
+	pkgver = 4.7.0
 	pkgrel = 1
 	url = https://github.com/tobagin/karere
 	arch = x86_64
@@ -41,13 +41,13 @@ pkgbase = karere-bin
 	depends = wayland
 	optdepends = hunspell: spell checking support
 	optdepends = libappindicator-gtk3: system tray integration
-	provides = karere=4.6.5
+	provides = karere=4.7.0
 	conflicts = karere
 	conflicts = karere-git
 	conflicts = karere-custom-css
 	options = !strip
 	options = !debug
-	source = karere-4.6.5-1-linux-x86_64.tar.zst::https://github.com/riccardomarotti/karere/releases/download/karere-bin-v4.6.5-1/karere-4.6.5-1-linux-x86_64.tar.zst
-	sha256sums = 4e87db99ef581e54850d7d00e52c81d57e9bfa89248012cab4dfa80363ca08e6
+	source = karere-4.7.0-1-linux-x86_64.tar.zst::https://github.com/riccardomarotti/karere/releases/download/karere-bin-v4.7.0-1/karere-4.7.0-1-linux-x86_64.tar.zst
+	sha256sums = a0367b7817a09c8e55aef3f9f6925d75463c2b2c4c7696900e4e7dad8013736b
 
 pkgname = karere-bin

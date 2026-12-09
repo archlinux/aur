@@ -3,7 +3,7 @@
 # Karere. Build recipe: https://github.com/riccardomarotti/karere/tree/main/packaging/karere-bin
 
 pkgname=karere-bin
-pkgver=4.6.5
+pkgver=4.7.0
 pkgrel=1
 pkgdesc='Native GTK4/libadwaita WhatsApp client (prebuilt from upstream releases)'
 arch=('x86_64')
@@ -32,7 +32,7 @@ source=("$_archive::https://github.com/riccardomarotti/karere/releases/download/
 
 # Deliberate placeholder: the release workflow MUST replace this with the
 # SHA256 of the published binary, and verify it, before pushing to AUR.
-sha256sums=('4e87db99ef581e54850d7d00e52c81d57e9bfa89248012cab4dfa80363ca08e6')
+sha256sums=('a0367b7817a09c8e55aef3f9f6925d75463c2b2c4c7696900e4e7dad8013736b')
 
 package() {
   install -d "$pkgdir"
