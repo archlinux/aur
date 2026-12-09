@@ -1,0 +1,23 @@
+[Unit]
+Description=nginx-simple-login authentication daemon
+Documentation=https://github.com/TerryGeng/nginx-simple-login
+After=network.target
+
+[Service]
+User=nslogin
+Group=nslogin
+ExecStart=/usr/bin/nslogind --config /etc/nginx-simple-login/config.yaml
+Restart=on-abort
+
+# Creating /var/lib/nginx-simple-login for the user database 
+# (created and owned by nslogin user).
+StateDirectory=nginx-simple-login
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,19 @@
+pkgbase = nginx-simple-login
+	pkgdesc = Lightweight authentication service backend for nginx auth_request
+	pkgver = 0.3
+	pkgrel = 1
+	url = https://github.com/TerryGeng/nginx-simple-login
+	arch = any
+	license = LGPL-2.0-or-later
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = python-flask
+	depends = python-pyyaml
+	depends = python-waitress
+	source = https://github.com/TerryGeng/nginx-simple-login/archive/refs/tags/v0.3.tar.gz
+	sha256sums = 0fcf52ec68e70df3a8cfe9ab54317c02191aff48d5e44478ab0254f913809d6d
+
+pkgname = nginx-simple-login
