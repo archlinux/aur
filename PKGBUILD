@@ -1,17 +1,18 @@
-# Maintainer: Adam Perkowski <adas1per@protonmail.com>
+# Maintainer: kleintux <reg-archlinux AT klein DOT tuxli DOT ch> 
+# Contributor: Adam Perkowski <adas1per@protonmail.com>
 # https://github.com/adamperkowski/PKGBUILDs
 _pkgname=rustcraft
 _pkgfont=Rustcraft
 _pkgfont_regular=RustCraftRegular
 pkgname="$_pkgname-bin"
-pkgver=0.8
-pkgrel=3
+pkgver=0.26
+pkgrel=1
 pkgdesc='Minecraft game clone written in Rust'
 arch=('x86_64')
 url="https://github.com/c2i-junia/$_pkgname"
 license=('MIT' 'CC BY-SA-4.0')
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$_pkgname-v$pkgver-linux-$CARCH.tar.gz")
-sha256sums=('a8d69e2be4f350530457cd87a9e9ab4c51e6d7991db99d0823309b9376e1e9f5')
+sha256sums=('5381555850eb54940bac9cd7d13a6675952040c6e1daee219260dd5452d35263')
 depends=('gcc-libs' 'vulkan-driver' 'vulkan-icd-loader' 'alsa-lib')
 provides=("$_pkgname")
 conflicts=("$_pkgname")
