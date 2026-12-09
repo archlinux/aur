@@ -6,7 +6,7 @@
 # Change the package here, not on the AUR.
 
 pkgname=strax
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Lean text editor that starts in under 150 ms'
 arch=('x86_64' 'aarch64')
@@ -28,7 +28,9 @@ depends=(
 )
 # clang and wasm-ld compile the syntax grammars to WebAssembly; cmake runs
 # in the build script of wasmtime-c-api-impl, which tree-sitter pulls in.
-makedepends=('cargo' 'clang' 'cmake' 'lld')
+# rust-wasm is Rust's WebAssembly target for the extensions (the hex view);
+# with rustup, prepare() adds the target instead.
+makedepends=('cargo' 'clang' 'cmake' 'lld' 'rust-wasm')
 optdepends=(
   'vulkan-icd-loader: GPU renderer (--renderer gpu)'
   'xdg-desktop-portal: open and save dialogs'
@@ -37,7 +39,7 @@ optdepends=(
 # reach the C code the build compiles.
 options=('!debug' '!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('36b276d8b95fdf99ecd31a77abcb6bb06d92bc355ddf02f1486b574d04f57ddb')
+sha256sums=('0aef4ef67c53e80139ed7df8785fb61efcad9c1231afc6fbbc691382bfdf888c')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -45,6 +47,9 @@ prepare() {
   cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
   # The grammar crates, whose C sources build-grammars compiles.
   cargo fetch --locked --manifest-path grammars/Cargo.toml
+  if command -v rustup > /dev/null; then
+    rustup target add wasm32-unknown-unknown
+  fi
 }
 
 build() {
@@ -54,6 +59,7 @@ build() {
   export CARGO_NET_OFFLINE=true
   cargo build --frozen --release -p strax-app
   cargo xtask build-grammars --out target/grammars
+  cargo xtask build-extensions --out target/extensions
 }
 
 check() {
@@ -65,11 +71,11 @@ check() {
 
 package() {
   cd "$pkgname-$pkgver"
-  # /usr/bin/strax finds its grammars in ../share/strax/grammars.
+  # /usr/bin/strax finds its grammars and extensions in ../share/strax.
   install -Dm755 target/release/strax "$pkgdir/usr/bin/strax"
   install -d "$pkgdir/usr/share/strax"
-  cp -r target/grammars "$pkgdir/usr/share/strax/"
-  find "$pkgdir/usr/share/strax/grammars" -type f -exec chmod 644 {} +
+  cp -r target/grammars target/extensions "$pkgdir/usr/share/strax/"
+  find "$pkgdir/usr/share/strax" -type f -exec chmod 644 {} +
   install -Dm644 -t "$pkgdir/usr/share/applications" assets/linux/strax.desktop
   for icon in assets/icon/hicolor/*/apps/strax.*; do
     install -Dm644 "$icon" "$pkgdir/usr/share/icons/${icon#assets/icon/}"
