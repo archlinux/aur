@@ -1,7 +1,7 @@
 pkgbase = element-lk-jwt-service-bin
 	pkgdesc = LiveKit Management Service for Element Call
 	pkgver = 0.10.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/vector-im/lk-jwt-service/
 	arch = x86_64
 	arch = aarch64

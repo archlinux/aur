@@ -7,7 +7,7 @@
 _reponame="lk-jwt-service"
 pkgname="element-${_reponame}-bin"
 pkgver=0.10.1
-pkgrel=1
+pkgrel=2
 pkgdesc='LiveKit Management Service for Element Call'
 arch=(x86_64 aarch64)
 url='https://github.com/vector-im/lk-jwt-service/'
@@ -34,7 +34,6 @@ sha512sums_aarch64=('e3cabdf2df408e9d4c85aaa452e72c68d2c5de92a7d7bbe377941bc7edd
 
 package() {
   install -vDm755 "${srcdir}/${_reponame}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/${_reponame}"
-  install -vDm755 $srcdir/${_reponame} -t "$pkgdir/usr/bin"
   install -vDm644 ${_reponame}.service -t "$pkgdir/usr/lib/systemd/system/"
   install -vDm644 env.conf -t "$pkgdir/etc/lk-jwt-service/"
 }
