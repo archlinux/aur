@@ -1,11 +1,11 @@
 pkgbase = ocm-cli-bin
 	pkgdesc = This project contains the ocm command line tool that simplifies the use of the OCM API available at api.openshift.com.
-	pkgver = 1.0.17
+	pkgver = 1.0.18
 	pkgrel = 0
 	url = https://github.com/openshift-online/ocm-cli
 	arch = x86_64
 	license = Apache
-	source = ocm-linux-amd64-1.0.17::https://github.com/openshift-online/ocm-cli/releases/download/v1.0.17/ocm-linux-amd64
-	sha256sums = ba794bf34336c0cf5a1845d3c32a5d357bb828d07782ce0323895bbb5e5c69ae
+	source = ocm-linux-amd64-1.0.18::https://github.com/openshift-online/ocm-cli/releases/download/v1.0.18/ocm-linux-amd64
+	sha256sums = fb24ccf453cf42224364a9af6a0fc649d40663e3e8243f046d0ff0661a8b9ebb
 
 pkgname = ocm-cli-bin
