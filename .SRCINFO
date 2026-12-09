@@ -1,7 +1,7 @@
 pkgbase = datadog-pup-cli
 	pkgdesc = Datadog API CLI (pup) — OAuth2/API-key CLI for metrics, logs, monitors, traces across 30+ Datadog products (built from source)
 	pkgver = 3.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/DataDog/pup
 	arch = x86_64
 	arch = aarch64

@@ -1,7 +1,7 @@
 # Maintainer: Guillaume VanderEst <gvanderest@gmail.com>
 pkgname=datadog-pup-cli
 pkgver=3.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Datadog API CLI (pup) — OAuth2/API-key CLI for metrics, logs, monitors, traces across 30+ Datadog products (built from source)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/DataDog/pup"
@@ -23,6 +23,9 @@ prepare() {
 build() {
     cd "$srcdir"
     export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
+    # aws-lc-sys >= 0.47 auto-detects a system AWS-LC via pkg-config and links it dynamically;
+    # build the bundled copy so the binary does not depend on the build machine's libcrypto-awslc.
+    export AWS_LC_SYS_USE_SYSTEM=0
     cargo build --frozen --release
 }
 
