@@ -1,12 +1,12 @@
 pkgbase = ukibak
 	pkgdesc = Unified Kernel Image backup utitlity
-	pkgver = 1.1.5
+	pkgver = 1.1.6
 	pkgrel = 1
 	url = https://github.com/FlashSystems/ukibak
 	arch = x86_64
 	license = MIT
 	makedepends = cargo
-	source = ukibak-1.1.5.tar.gz::https://github.com/FlashSystems/ukibak/archive/v1.1.5.tar.gz
-	sha256sums = 11116e8a20f24e29b33f1177880ac75351cf213134b20e6431a0edc13082bf06
+	source = ukibak-1.1.6.tar.gz::https://github.com/FlashSystems/ukibak/archive/v1.1.6.tar.gz
+	sha256sums = 20c849df3cd5ce5b84336b9541ea065f90be1fb7bac120345140474ae5572793
 
 pkgname = ukibak

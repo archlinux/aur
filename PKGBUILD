@@ -1,6 +1,6 @@
 # Maintainer: Daniel Goß <developer@flashsystems.de>
 pkgname=ukibak
-pkgver=1.1.5
+pkgver=1.1.6
 pkgrel=1
 pkgdesc="Unified Kernel Image backup utitlity"
 arch=('x86_64')
@@ -15,7 +15,7 @@ install=
 changelog=
 source=("$pkgname-$pkgver.tar.gz::https://github.com/FlashSystems/$pkgname/archive/v$pkgver.tar.gz")
 noextract=()
-sha256sums=('11116e8a20f24e29b33f1177880ac75351cf213134b20e6431a0edc13082bf06')
+sha256sums=('20c849df3cd5ce5b84336b9541ea065f90be1fb7bac120345140474ae5572793')
 
 prepare() {
   cd "$pkgname-$pkgver"
