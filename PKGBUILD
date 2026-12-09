@@ -9,11 +9,29 @@ pkgdesc="Evented I/O for V8 javascript (LTS release: Iron)"
 arch=('x86_64' 'armv7h' 'aarch64')
 url="https://nodejs.org"
 license=('MIT')
-depends=(openssl-3 zlib icu libuv c-ares brotli libnghttp2 zstd) # http-parser v8)
+depends=( # deps based on Arch packaging - https://gitlab.archlinux.org/archlinux/packaging/packages/nodejs/-/blob/231a7c580bbff5d669110f39bb664b077a1ccebf/PKGBUILD
+  'abseil-cpp'
+  'ada'
+  'brotli'
+  'c-ares'
+  'icu'
+  'libffi'
+  'libnghttp2'
+  'libnghttp3'
+  'libngtcp2'
+  'libuv'
+#  'llhttp'
+  'openssl'
+  'simdjson'
+#  'simdutf'
+#  'v8'
+  'zlib'
+  'zstd'
+)
+
 optdepends=('npm: nodejs package manager')
-conflicts=("${_pkgname}")
+conflicts=("${_pkgname}" nodejs)
 provides=("nodejs=$pkgver")
-conflicts=(nodejs)
 
 source_x86_64=("${_pkgname}_${pkgver}_x86_64.tar.xz::https://nodejs.org/dist/v${pkgver}/node-v${pkgver}-linux-x64.tar.xz")
 source_armv7h=("${_pkgname}_${pkgver}_armv7h.tar.xz::https://nodejs.org/dist/v${pkgver}/node-v${pkgver}-linux-armv7l.tar.xz")
