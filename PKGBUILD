@@ -6,7 +6,7 @@
 # the upstream repo and let `.github/workflows/ci.yml` republish.
 pkgname=lyr-bin
 _pkgname=lyr
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc="A desktop status bar for Wayland, Windows and macOS (binary release)"
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ conflicts=("$_pkgname")
 
 source_x86_64=("lyr-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/lyr/releases/download/v${pkgver}/lyr-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("lyr-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/lyr/releases/download/v${pkgver}/lyr-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('7e4afa908741111dc692468c3546f59f8f7a09f622caeb9ce4f3303ed6faf6d1')
-sha256sums_aarch64=('ecc1e2eb2ea3bd64c98dc7b17760bcd95110838ee4474f64f7d3ae94f97748ff')
+sha256sums_x86_64=('ba24a2884f88019b07ede1a180559ebdda96c0f2396fd4646205ad244056e589')
+sha256sums_aarch64=('db64c8f99cc97719c75d4587881d32f9b2a2fa1eab73348c45a6b8fc77c3c0e0')
 
 package() {
     install -Dm755 "$srcdir/lyr" "$pkgdir/usr/bin/lyr"
