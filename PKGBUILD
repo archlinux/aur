@@ -1,9 +1,9 @@
 # Maintainer: Kévin Unger <kevin.unger@proton.me>
-# Template — 0.65.1 and 6058fd36dc72ffb28a9ad14d050d0b7867214fd141c95e9bfd166b0521a1ae94 are substituted by .github/workflows/aur.yml
+# Template — 0.65.2 and 652fcc9b9e7c206cd33b1293c1de27d67ee1cf070a4ad9cbe64b4fab3c40007e are substituted by .github/workflows/aur.yml
 # (or scripts/aur-publish.sh) before pushing to the AUR.
 pkgname=blunderdb-bin
 _appname=blunderdb
-pkgver=0.65.1
+pkgver=0.65.2
 pkgrel=1
 pkgdesc="Backgammon blunder analysis tool (precompiled, webkit2gtk-4.1)"
 # Two architectures since H.14 (#256): the arm64 build is native (the release
@@ -13,16 +13,18 @@ pkgdesc="Backgammon blunder analysis tool (precompiled, webkit2gtk-4.1)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/kevung/blunderDB"
 license=('MIT')
-depends=('webkit2gtk-4.1' 'gtk3')
-optdepends=('gst-plugins-good: lecture des vidéos de match (MP4, WebM)'
-            'gst-libav: décodage H.264/HEVC')
+# gst-plugins-good is required, not optional: without its autoaudiosink WebKitGTK aborts
+# its web process as soon as a video is opened, and the window stays dead.
+depends=('webkit2gtk-4.1' 'gtk3' 'gst-plugins-good')
+optdepends=('gst-plugins-bad: décodage H.264/HEVC des vidéos de match'
+            'gst-libav: décodage H.264/AAC des vidéos de match')
 provides=('blunderdb')
 conflicts=('blunderdb')
 options=('!strip')
 source_x86_64=("blunderdb-${pkgver}-x86_64.tar.gz::https://github.com/kevung/blunderDB/releases/download/${pkgver}/blunderDB-linux-webkit2gtk-4.1-${pkgver}.tar.gz")
-sha256sums_x86_64=('6058fd36dc72ffb28a9ad14d050d0b7867214fd141c95e9bfd166b0521a1ae94')
+sha256sums_x86_64=('652fcc9b9e7c206cd33b1293c1de27d67ee1cf070a4ad9cbe64b4fab3c40007e')
 source_aarch64=("blunderdb-${pkgver}-aarch64.tar.gz::https://github.com/kevung/blunderDB/releases/download/${pkgver}/blunderDB-linux-arm64-webkit2gtk-4.1-${pkgver}.tar.gz")
-sha256sums_aarch64=('92c91aa805df1b6f3c01dd16dadbe626c91fe7179ee20f2c2e5e2b2ecea58553')
+sha256sums_aarch64=('6b8b849be4d85e3eef37ff65ce3eb106cc9a0277444718b24c477651c2434e68')
 
 # The two tarballs unpack into directories named after the asset, so the
 # directory to install from depends on the architecture being built.
