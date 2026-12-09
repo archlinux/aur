@@ -1,6 +1,6 @@
 # Maintainer: HurricanePootis <hurricanepootis@protonmail.com>
 pkgname=blender-bin
-pkgver=5.3.0
+pkgver=5.3.1
 pkgrel=1
 pkgdesc="A fully integrated 3D graphics creation suite (with packaged libraries and python3.11)"
 arch=('x86_64')
@@ -72,7 +72,7 @@ provides=('blender')
 conflicts=('blender')
 install="${pkgname}.install"
 source=("https://mirror.blender.org/release/Blender${pkgver:0:3}/blender-${pkgver}-linux-x64.tar.xz")
-sha256sums=('dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05')
+sha256sums=('32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe')
 validpgpkeys=()
 
 package() {
