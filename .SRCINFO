@@ -1,6 +1,6 @@
 pkgbase = rodelacheck-bin
 	pkgdesc = Algorithm-centric post-quantum readiness scanner for source, configuration and Git repositories.
-	pkgver = 0.3.0
+	pkgver = 0.3.2
 	pkgrel = 1
 	url = https://github.com/rodela-ai/rodelacheck
 	license = MIT
@@ -9,10 +9,10 @@ pkgbase = rodelacheck-bin
 	conflicts = rodelacheck
 	provides = rodelacheck
 	arch = aarch64
-	source_aarch64 = rodelacheck-bin_0.3.0_aarch64.tar.gz::https://github.com/rodela-ai/rodelacheck/releases/download/v0.3.0/rodelacheck_0.3.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 9347b2a96506b566d4daf76e018bf94d78de77f9bda809a367bc3065a0513da4
+	source_aarch64 = rodelacheck-bin_0.3.2_aarch64.tar.gz::https://github.com/rodela-ai/rodelacheck/releases/download/v0.3.2/rodelacheck_0.3.2_linux_arm64.tar.gz
+	sha256sums_aarch64 = fd2ad69817e4cb5d3355140c5be280911895d8ad6ce58ce852bc064271ea41ca
 	arch = x86_64
-	source_x86_64 = rodelacheck-bin_0.3.0_x86_64.tar.gz::https://github.com/rodela-ai/rodelacheck/releases/download/v0.3.0/rodelacheck_0.3.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 973095ef295272c0ec619da989645c855651b03e9ebc5423dfad7d542a46010e
+	source_x86_64 = rodelacheck-bin_0.3.2_x86_64.tar.gz::https://github.com/rodela-ai/rodelacheck/releases/download/v0.3.2/rodelacheck_0.3.2_linux_amd64.tar.gz
+	sha256sums_x86_64 = adbed2322266e903ceb73c8593982275a46dd022daa6e6429525230849aec493
 	
 pkgname = rodelacheck-bin
