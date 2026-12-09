@@ -1,19 +1,19 @@
 pkgbase = code-server
 	pkgdesc = VS Code in the browser
-	pkgver = 4.149.0
+	pkgver = 4.149.1
 	pkgrel = 1
 	url = https://github.com/coder/code-server
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	depends = glibc
-	source = code-server-4.149.0-user.service::https://raw.githubusercontent.com/coder/code-server/v4.149.0/ci/build/code-server-user.service
-	source = code-server-4.149.0@.service::https://raw.githubusercontent.com/coder/code-server/v4.149.0/ci/build/code-server@.service
+	source = code-server-4.149.1-user.service::https://raw.githubusercontent.com/coder/code-server/v4.149.1/ci/build/code-server-user.service
+	source = code-server-4.149.1@.service::https://raw.githubusercontent.com/coder/code-server/v4.149.1/ci/build/code-server@.service
 	sha512sums = 7040df09c7404a56dbbb32e09d04ead3b622773520feae19c6710656cef46ca5d79b1972bfebb931e309e495d041b9938cd6a51c39fc0f8f6133dfe711be9280
 	sha512sums = ab8e679c05f6184f163dccf0651e8c1fac22a29ae583148f8c93b6930ece27cdff45a48b425e8b15b8c8ce749015680a3ae8225b7e8037979ff3d228f396f629
-	source_x86_64 = https://github.com/coder/code-server/releases/download/v4.149.0/code-server-4.149.0-linux-amd64.tar.gz
-	sha512sums_x86_64 = 56d814346506bdcab0eefbae5548cbbd12478e3813a917947af9285bc8214b34d23b23ddb777787a53aae0b36df702ebb9e93e300c2b8059481f745989a06863
-	source_aarch64 = https://github.com/coder/code-server/releases/download/v4.149.0/code-server-4.149.0-linux-arm64.tar.gz
-	sha512sums_aarch64 = 5444a7e816c522c709c7c065579d27c793d2b0a9d0def1002ba184f1c4799e159837b39b29631ab1f7ba46dc4d58baeb1314bac384b30e4acd38f19857f08ffc
+	source_x86_64 = https://github.com/coder/code-server/releases/download/v4.149.1/code-server-4.149.1-linux-amd64.tar.gz
+	sha512sums_x86_64 = 458e90bbc5f2c721c72828053bbde05ee17fc58e60d520b55e3c8aa7c9db927ac3eec8c4c2a4991b8b021cf5c6d131a443b6a41279f2498342035d3e1153075d
+	source_aarch64 = https://github.com/coder/code-server/releases/download/v4.149.1/code-server-4.149.1-linux-arm64.tar.gz
+	sha512sums_aarch64 = 2b8374eaef4f8bbda682743ab4ae3dc7cc17e9072cbd908495243cd1092077087102e0db47ec59e2b24650b426f9311bbc48ce9581aa4144b77c88e199bdfe3d
 
 pkgname = code-server
