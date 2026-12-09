@@ -1,0 +1,41 @@
+build_prefix: extra-x86_64
+
+maintainers:
+  - github: lucaszhou007
+    email: lucaszhou007@gmail.com
+
+# Both wheels are in AUR but not in the official repos, so the devtools
+# chroot cannot resolve them. lilac builds these shadows first and injects
+# the artifacts (flat-complete: every non-official dep must be listed).
+repo_depends:
+  - python-pypdfium2
+  - python-ftfy
+
+# PyPI publishes wheels only for docvortex. Track the JSON API and keep the
+# 0.8.x line required by MinerU 4.4.0 (>=0.8.1,<0.9); older lines lack the
+# image_pagination module MinerU imports.
+# On AUR since 2026-12-04; lilac manages version checks and pushes.
+
+update_on:
+  - source: jq
+    url: https://pypi.org/pypi/docvortex/json
+    # Numeric sort: jq's plain `max` is a string compare and picks 0.6.9 over 0.6.26.
+    filter: '[.releases | keys[] | select(test("^0\\.8\\.[0-9]+$")) | split(".") | map(tonumber)] | max | map(tostring) | join(".")'
+
+pre_build_script: |
+  if getattr(_G, 'newver', None):
+      # Wheel URLs carry a PyPI content hash that changes with each version;
+      # resolve the new version's wheel URL from PyPI JSON, then let
+      # update_pkgver_and_pkgrel() refresh the checksums.
+      _j = httpx2.get('https://pypi.org/pypi/docvortex/'+_G.newver+'/json').json()
+      _url = next(u['url'] for u in _j['urls'] if 'cp311-abi3-manylinux_2_28_x86_64' in u['filename'])
+      for line in edit_file('PKGBUILD'):
+          if line.startswith('source=('):
+              line = 'source=("'+_url+'")'
+          print(line)
+      update_pkgver_and_pkgrel(_G.newver)
+  else:
+      update_pkgrel()
+post_build_script: |
+  git_pkgbuild_commit()
+  update_aur_repo()

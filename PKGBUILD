@@ -1,11 +1,11 @@
 # Maintainer: lucas007 <lucaszhou007@163.com>
 
-# MinerU pins docvortex>=0.6.24,<0.7; 0.6.26 is the last 0.6.x release.
-# 0.7.0 would break the MinerU constraint, so lilac tracks the 0.6.x API feed.
+# MinerU 4.4.0 pins docvortex>=0.8.1,<0.9; 0.8.3 is the current 0.8.x release.
+# lilac tracks the 0.8.x API feed.
 pkgname=python-docvortex
 _name=docvortex
-pkgver=0.6.26
-pkgrel=2
+pkgver=0.8.3
+pkgrel=1
 pkgdesc='Fast multi-format document parsing and conversion engine (MinerU dependency)'
 arch=('x86_64')
 url='https://github.com/opendatalab/DocVortex'
@@ -18,6 +18,8 @@ depends=(
   'python-numpy'
   'python-pillow'
   'python-pypdfium2'
+  'python-pypdf'
+  'python-reportlab'
   'python-pydantic'
   'python-ftfy'
   'python-fonttools'
@@ -44,8 +46,8 @@ optdepends=(
 makedepends=('python-build' 'python-installer' 'python-wheel')
 # PyPI publishes only wheels for docvortex; use the manylinux cp311-abi3 build.
 # Keep the original wheel filename: python -m installer parses the tags in it.
-source=("https://files.pythonhosted.org/packages/58/80/00a748f426357529db8150052b0c7a4efd54afbde11d0483781b74a30092/docvortex-0.6.26-cp311-abi3-manylinux_2_28_x86_64.whl")
-sha512sums=('dbc94f88469ff4fc5539b8f3d2600ce6a59f131b653509747170cc03d1d09b2fafabaca09b5d8b2eabf206da5b741a03fb9c194d0f2545558aae6bf8b5c3c0a1')
+source=("https://files.pythonhosted.org/packages/0a/6c/3f2f95f958a1e99c9bacef3b71a38cf701321856898e359f106b36cc8b16/docvortex-0.8.3-cp311-abi3-manylinux_2_28_x86_64.whl")
+sha512sums=('1cd6cefcd8fc466b101c7ae2e416d103395953b120f658cfde5e39088536a5ee9c4c5243750efdff46c9d91679f63baf04f6c1b7208ed7aa976c529b304eb43a')
 
 package() {
   python -m installer --destdir="$pkgdir" "$srcdir"/"${_name}-${pkgver}"-cp311-abi3-manylinux_2_28_x86_64.whl
