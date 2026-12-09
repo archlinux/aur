@@ -1,6 +1,6 @@
 # Maintainer: Ivan Potiienko (xxanqw)
 pkgname=gtasa-open-downgrader-git
-pkgver=0.3.3.r107.gc571fb5
+pkgver=0.3.3.r112.ge16bca3
 pkgrel=1
 pkgdesc='Downgrade GTA San Andreas and manage mods and multiplayer clients (development version)'
 arch=('x86_64')
@@ -19,7 +19,8 @@ pkgver() {
     cd "$srcdir/gtasa-open-downgrader"
     local version=${pkgver%%.r*} tag
     if tag=$(git describe --tags --abbrev=0 --match 'v[0-9]*' --exclude 'v*-*' 2>/dev/null) &&
-        [[ $(vercmp "${tag#v}" "$version") -gt 0 ]]; then
+        [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ &&
+           $(printf '%s\n' "$version" "${tag#v}" | LC_ALL=C sort -V | tail -n 1) == "${tag#v}" ]]; then
         version=${tag#v}
     fi
     # Keep revisions increasing when a stable tag matches the development base.

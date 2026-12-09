@@ -1,6 +1,6 @@
 pkgbase = gtasa-open-downgrader-git
 	pkgdesc = Downgrade GTA San Andreas and manage mods and multiplayer clients (development version)
-	pkgver = 0.3.3.r107.gc571fb5
+	pkgver = 0.3.3.r112.ge16bca3
 	pkgrel = 1
 	url = https://github.com/xxanqw/gtasa-open-downgrader
 	arch = x86_64
