@@ -1,6 +1,6 @@
 pkgbase = obs-branch-output
 	pkgdesc = OBS Studio plugin: Branch Output filter (per-source/scene streaming & recording)
-	pkgver = 1.0.13
+	pkgver = 1.1.2
 	pkgrel = 1
 	url = https://github.com/OPENSPHERE-Inc/branch-output
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = obs-branch-output
 	makedepends = gcc
 	depends = obs-studio
 	conflicts = obs-branch-output-bin
-	source = obs-branch-output-1.0.13.tar.gz::https://github.com/OPENSPHERE-Inc/branch-output/archive/refs/tags/1.0.13.tar.gz
+	source = obs-branch-output-1.1.2.tar.gz::https://github.com/OPENSPHERE-Inc/branch-output/archive/refs/tags/1.1.2.tar.gz
 	sha512sums = 1408275f9f30355efa7959d98453b6640017d38231de1c9e9d02e027a1999df1f298d710913480083b6a39c5f92a3d1b1c6d176e219ae17cb43ccad1509b0b46
 
 pkgname = obs-branch-output
