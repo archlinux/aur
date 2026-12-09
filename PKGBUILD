@@ -1,7 +1,7 @@
 # Maintainer: Thadah D. Denyse <thadahdenyse@protonmail.com>
 pkgname=synergy1-bin
 pkgver=1.22.4
-pkgrel=3
+pkgrel=4
 pkgdesc="Keyboard and mouse sharing solution. Synergy allows you to share one mouse and keyboard between multiple computers. Work seamlessly across Windows, macOS and Linux."
 arch=('x86_64')
 url="https://symless.com/synergy"
@@ -56,7 +56,7 @@ _prepare() {
     return 1
   fi
 
-  curl -fsSL -o "${srcdir}/${_pkgfile}" \
+  curl -fsSL -o "${_pkgfile}" \
     "https://symless.com/synergy/api/download/${_pkgfile}?token=${token}"
 }
 export -f _prepare
