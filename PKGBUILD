@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=webdav-bin
-pkgver=5.18.0
+pkgver=6.0.0
 pkgrel=1
 pkgdesc='Standalone WebDAV server (prebuilt)'
 arch=('x86_64' 'aarch64' 'armv7h' 'armv6h')
@@ -23,10 +23,10 @@ sha256sums=('d178253eaf9dee6faad783ec9a1d61c0babca6ddced3216ee81957e05873b201'
             'f775c6ec0eb47472b7d7a13a10508b5aedf2fa7a92aeb4a8492484e64dd64b56'
             '2e6ceac8a2cbdd85ceb6ebbb7cae7d1ad00b14fc8a7e131da9c7ef573f3246e0'
             'f236c800ceb469bbb5fe003866f51881f07637ad940a39bf375804e725996642')
-sha256sums_x86_64=('998e063d7336d277f1f88c1321cab8e174429a1d953e8b41235671c9b0d64497')
-sha256sums_aarch64=('7bf3b59edda9749689665bf26efcfcd610e53f10ef1cb1d87dbe8639cfbec00a')
-sha256sums_armv7h=('dd72c293f8877770f3decb31c6f051c147d03d54f55b7908f42bcc85b6365408')
-sha256sums_armv6h=('23a1eb6c2be3c1f5b7758f58ab4f1956d33feb517baa258ea552c7b0be1335e5')
+sha256sums_x86_64=('ad2d01a60344e7089d0ecf8fb11cd69d69f3c0b740365007d8fa0023f2ed9cb9')
+sha256sums_aarch64=('8e34f043a4a324a4d5b7c827631556b48f266846124ceb5ad75e59b288b5d79a')
+sha256sums_armv7h=('eaa094e6e30b858df9183485d7cffbdaadb2e0aa7efa7aadd1ad147cefa0ae0d')
+sha256sums_armv6h=('29aa3406c1bdb4d1d161f7f4b6afa5b05646d0ff49f5a3fef2aa1de984581acd')
 
 build() {
   for shell in bash fish zsh; do
