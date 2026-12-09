@@ -4,8 +4,8 @@
 # dependencies), about 2 GB on disk. It all goes under $srcdir, never ~/.gradle or ~/.konan, and none of it is installed.
 
 pkgname=whsp-cli
-pkgver=1.2.0
-pkgrel=2
+pkgver=1.3.0
+pkgrel=1
 pkgdesc='End-to-end encrypted push notifications from the terminal: send alerts to your phone from scripts, cron and CI (ntfy alternative)'
 # x86_64 only: Kotlin/Native has no compiler for an ARM Linux host. On aarch64, use whsp-cli-bin.
 arch=('x86_64')
@@ -20,30 +20,14 @@ depends=('glibc' 'libgcc' 'zlib' 'ca-certificates')
 provides=('whsp')
 conflicts=('whsp')
 makedepends=('jdk25-openjdk')
-# The v1.2.0 tag predates three Linux fixes that the release's own binaries carry (whsp 9cb82dd, 0792648): without them the
-# binary asks for libcrypt.so.1, can't connect where openssl.cnf has Fedora's crypto policies, and can't find the
-# certificates where they aren't in Debian's place.
-source=("whsp-${pkgver}.tar.gz::https://github.com/whsp-dev/whsp/archive/refs/tags/v${pkgver}.tar.gz"
-        'link-only-used-libraries.patch'
-        'skip-system-openssl-cnf.patch'
-        'read-system-certificates.patch')
-sha256sums=('528d545a0716e9e7f89e07c06470ca2d63bcee3094bee9f42a37b5783180333e'
-            '130891675d8be3b62c005aaf1d31e17d1bf2879ef823c5f98e7954ac85736f71'
-            '378675714c2ae58a60b6944bf1587d11dc2d564b74db5f36f21c5b9f9c5d5b1c'
-            'b39211c2a27743ce8bf57cab26d7175a1f23c01df7cf96db7945c055a0df5944')
+source=("whsp-${pkgver}.tar.gz::https://github.com/whsp-dev/whsp/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('e8df131e50ca7619cefb0a136f31e8ec3c2f88e2d7bf2bc3babba0eaa057761e')
 
 _gradle() {
   export JAVA_HOME=/usr/lib/jvm/java-25-openjdk
   export GRADLE_USER_HOME="${srcdir}/gradle-home"
   export KONAN_DATA_DIR="${srcdir}/konan"
   ./gradlew --no-daemon --console=plain "$@"
-}
-
-prepare() {
-  cd "whsp-${pkgver}"
-  patch -Np1 -i "${srcdir}/link-only-used-libraries.patch"
-  patch -Np1 -i "${srcdir}/skip-system-openssl-cnf.patch"
-  patch -Np1 -i "${srcdir}/read-system-certificates.patch"
 }
 
 build() {
