@@ -1,19 +1,19 @@
 pkgbase = carapace-gcloud-bin
 	pkgdesc = An enriched gcloud completer
-	pkgver = 0.0.1
+	pkgver = 0.0.3
 	pkgrel = 1
 	url = https://github.com/carapace-sh/carapace-gcloud
 	license = MIT
 	conflicts = carapace-gcloud
 	provides = carapace-gcloud
 	arch = aarch64
-	source_aarch64 = https://github.com/carapace-sh/carapace-gcloud/releases/download/v0.0.1/carapace-gcloud_0.0.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = 2ff6544bf54fd8c20d4dc8ecceb0a35ea9be24754b158a15c64de83c003682a4
+	source_aarch64 = carapace-gcloud-bin_0.0.3_aarch64.tar.gz::https://github.com/carapace-sh/carapace-gcloud/releases/download/v0.0.3/carapace-gcloud_0.0.3_linux_arm64.tar.gz
+	sha256sums_aarch64 = 12b5d86134a018ba5f5f64c4d2b61bac19d00c91eed287ebde89e141bffa7be0
 	arch = i686
-	source_i686 = https://github.com/carapace-sh/carapace-gcloud/releases/download/v0.0.1/carapace-gcloud_0.0.1_linux_386.tar.gz
-	sha256sums_i686 = 7b912ff263e81558a142df181b7d2211fa6c218d460bede3c69c03d022cb53da
+	source_i686 = carapace-gcloud-bin_0.0.3_i686.tar.gz::https://github.com/carapace-sh/carapace-gcloud/releases/download/v0.0.3/carapace-gcloud_0.0.3_linux_386.tar.gz
+	sha256sums_i686 = 811041d7f5486a5de053cd91af0f6475c56e1476243e40115ba728d064438ad2
 	arch = x86_64
-	source_x86_64 = https://github.com/carapace-sh/carapace-gcloud/releases/download/v0.0.1/carapace-gcloud_0.0.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = 7d023a60fbc1ecebd10bf55da512584767eecc169955d42b6de2a75ff6bd7f6f
+	source_x86_64 = carapace-gcloud-bin_0.0.3_x86_64.tar.gz::https://github.com/carapace-sh/carapace-gcloud/releases/download/v0.0.3/carapace-gcloud_0.0.3_linux_amd64.tar.gz
+	sha256sums_x86_64 = dd6e5da98c1da2779da2fa6627949d8430b8c9e16e2a0eb5130a073020abd692
 	
 pkgname = carapace-gcloud-bin

@@ -2,7 +2,7 @@
 # Maintainer: rsteube <rsteube@users.noreply.github.com>
 
 pkgname='carapace-gcloud-bin'
-pkgver=0.0.1
+pkgver=0.0.3
 pkgrel=1
 pkgdesc='An enriched gcloud completer'
 url='https://github.com/carapace-sh/carapace-gcloud'
@@ -12,14 +12,15 @@ provides=('carapace-gcloud')
 conflicts=('carapace-gcloud')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/carapace-sh/carapace-gcloud/releases/download/v${pkgver}/carapace-gcloud_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('2ff6544bf54fd8c20d4dc8ecceb0a35ea9be24754b158a15c64de83c003682a4')
+sha256sums_aarch64=('12b5d86134a018ba5f5f64c4d2b61bac19d00c91eed287ebde89e141bffa7be0')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/carapace-sh/carapace-gcloud/releases/download/v${pkgver}/carapace-gcloud_${pkgver}_linux_386.tar.gz")
-sha256sums_i686=('7b912ff263e81558a142df181b7d2211fa6c218d460bede3c69c03d022cb53da')
+sha256sums_i686=('811041d7f5486a5de053cd91af0f6475c56e1476243e40115ba728d064438ad2')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/carapace-sh/carapace-gcloud/releases/download/v${pkgver}/carapace-gcloud_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('7d023a60fbc1ecebd10bf55da512584767eecc169955d42b6de2a75ff6bd7f6f')
+sha256sums_x86_64=('dd6e5da98c1da2779da2fa6627949d8430b8c9e16e2a0eb5130a073020abd692')
 
 package() {
   install -Dm755 "./carapace-gcloud" "${pkgdir}/usr/bin/carapace-gcloud"
+  install -Dm644 "./gcloud.db.zst" "${pkgdir}/usr/share/carapace/man/gcloud.db.zst"
 }
