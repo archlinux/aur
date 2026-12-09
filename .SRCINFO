@@ -1,0 +1,20 @@
+pkgbase = plasma6-applets-application-title-bar
+	pkgdesc = KDE Plasma 6 widget with window title and controls
+	pkgver = 0.10.0
+	pkgrel = 1
+	url = https://github.com/antroids/application-title-bar
+	arch = any
+	license = GPL-3.0-or-later
+	depends = kcmutils
+	depends = kirigami
+	depends = kwindowsystem
+	depends = libplasma
+	depends = plasma-workspace
+	depends = plasma5support
+	depends = qt6-declarative
+	optdepends = kconfig: enables the borderless maximized windows setting
+	optdepends = ksvg: enables Aurorae window decoration icons
+	source = plasma6-applets-application-title-bar-0.10.0.tar.gz::https://github.com/antroids/application-title-bar/archive/refs/tags/v0.10.0.tar.gz
+	b2sums = cc57ae6b7b720e61ac3536ff021f0494b4d3735f8318790eec9ca63cefb36363557343a33f74c7ad69de9730bfb3ccfbfd89ee1f696d1eaae4ea2e3624bfbe98
+
+pkgname = plasma6-applets-application-title-bar
