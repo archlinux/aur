@@ -1,0 +1,16 @@
+pkgbase = qtlinq-git
+	pkgdesc = A header-only LINQ-style query library for Qt
+	pkgver = r41.g4765863
+	pkgrel = 1
+	url = https://github.com/martinrotter/qtlinq
+	arch = any
+	license = GPL-3.0
+	makedepends = cmake
+	makedepends = pkgconf
+	makedepends = git
+	depends = qt6-base
+	provides = qtlinq
+	source = git+https://github.com/martinrotter/qtlinq.git
+	sha256sums = SKIP
+
+pkgname = qtlinq-git
