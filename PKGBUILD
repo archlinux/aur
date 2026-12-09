@@ -3,7 +3,7 @@
 _pkgauthor=Martchus
 _pkgname=tageditor
 pkgname=${_pkgname}-bin
-pkgver=3.9.11
+pkgver=3.9.12
 _pkgvername=v${pkgver}
 pkgrel=1
 pkgdesc="A tag editor with Qt GUI and command-line interface supporting MP4/M4A/AAC (iTunes), ID3, Vorbis, Opus, FLAC and Matroska"
@@ -22,9 +22,9 @@ source=("LICENSE-${pkgver}::${_urlraw}/LICENSE"
         "ICON-${pkgver}.svg::${_urlraw}/resources/icons/hicolor/scalable/apps/tageditor.svg")
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tar.gz::${url}/releases/download/${_pkgvername}/${_pkgname}-${pkgver}-${_barch[0]}-pc-linux-gnu.tar.xz")
 sha256sums=('c03cea027b4b40e4402fabd08557736727ec3d5bc54ad64ab6472de432198cad'
-            '533c926c6b87a7e69f7b80f851747ed28ba65353ba98f88e0d358ae3634aa0b1'
+            'dacaf41360f0eedf397c2d7f55f94db3c5ee866eaa9be711b86f51cfb80df9cc'
             'd12704a39f79dcaaf7f14ac158542b2e5e2d37ec53a4cbd5d5a5f292a8e4228e')
-sha256sums_x86_64=('aa982c7dc26ce3064841ff7c75492996017bb184678707e9b4d6590e0d6dc76b')
+sha256sums_x86_64=('5f813b059d7b918490c68ab857b433e73d36fb4d8523acc559dc9f764afe33ce')
 
 
 prepare() {
