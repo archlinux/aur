@@ -1,5 +1,5 @@
 pkgname=zaptide
-pkgver=0.9.0
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="Native WhatsApp client built with GTK4 and libadwaita"
 arch=('x86_64' 'aarch64')
@@ -34,7 +34,7 @@ optdepends=(
 conflicts=('zaptide-bin' 'zaptide-git')
 options=('!debug' '!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('ca1050711f1d99ce461327e9604bef70d3c736fc79865b27ec54278f4e099b70')
+sha256sums=('cb73712d79c072129d7256546e8ef6bdb3b518938e682bb6cd332146bd384e3e')
 
 prepare() {
   cd "zaptide-${pkgver}"
@@ -56,22 +56,22 @@ build() {
 package() {
   cd "zaptide-${pkgver}"
   install -Dm755 target/release/zaptide "${pkgdir}/usr/bin/zaptide"
-  install -Dm644 data/dev.luminusos.ZapTide.desktop \
-    "${pkgdir}/usr/share/applications/dev.luminusos.ZapTide.desktop"
-  sed -i 's/^Icon=zaptide$/Icon=dev.luminusos.ZapTide/' \
-    "${pkgdir}/usr/share/applications/dev.luminusos.ZapTide.desktop"
+  install -Dm644 data/org.luminusos.ZapTide.desktop \
+    "${pkgdir}/usr/share/applications/org.luminusos.ZapTide.desktop"
+  sed -i 's/^Icon=zaptide$/Icon=org.luminusos.ZapTide/' \
+    "${pkgdir}/usr/share/applications/org.luminusos.ZapTide.desktop"
   install -Dm644 data/icons/zaptide.svg \
-    "${pkgdir}/usr/share/icons/hicolor/scalable/apps/dev.luminusos.ZapTide.svg"
+    "${pkgdir}/usr/share/icons/hicolor/scalable/apps/org.luminusos.ZapTide.svg"
   local icon lang
   for icon in zaptide-symbolic zaptide-unread-symbolic; do
     install -Dm644 "data/icons/${icon}.svg" \
-      "${pkgdir}/usr/share/icons/hicolor/symbolic/apps/${icon/zaptide/dev.luminusos.ZapTide}.svg"
+      "${pkgdir}/usr/share/icons/hicolor/symbolic/apps/${icon/zaptide/org.luminusos.ZapTide}.svg"
   done
   for lang in $(cat po/LINGUAS); do
     install -Dm644 "po/${lang}.mo" \
       "${pkgdir}/usr/share/locale/${lang}/LC_MESSAGES/zaptide.mo"
   done
-  install -Dm644 packaging/flatpak/dev.luminusos.ZapTide.metainfo.xml \
-    "${pkgdir}/usr/share/metainfo/dev.luminusos.ZapTide.metainfo.xml"
+  install -Dm644 packaging/flatpak/org.luminusos.ZapTide.metainfo.xml \
+    "${pkgdir}/usr/share/metainfo/org.luminusos.ZapTide.metainfo.xml"
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
