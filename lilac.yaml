@@ -1,0 +1,35 @@
+build_prefix: extra-x86_64
+
+maintainers:
+  - github: lucaszhou007
+    email: lucaszhou007@gmail.com
+
+# AMD's official ROCm Python wheel layer for gfx1250. AUR-managed
+# since 2026-12-05. Version tracking: a cmd source reads AMD's whl-next
+# index and emits the newest ROCm for which all four required artifacts
+# exist (see rocm-version.sh). pre_build rewrites _rocmver/pkgver and
+# refreshes checksums via updpkgsums. Also injected into the chroot via
+# repo_depends of python-pytorch-rocm-gfx1250 / python-vllm-*-gfx1250-git.
+
+update_on:
+  - source: cmd
+    # nvchecker runs from the umbrella repodir (not the package dir).
+    cmd: 'bash python-rocm-gfx1250/rocm-version.sh'
+
+pre_build_script: |
+  if getattr(_G, 'newver', None):
+      for line in edit_file('PKGBUILD'):
+          if line.startswith('_rocmver='):
+              line = '_rocmver=' + _G.newver
+          if line.startswith('pkgver='):
+              line = 'pkgver=' + _G.newver
+          print(line)
+      # All four source URLs embed _rocmver; hashes change with every release.
+      run_cmd(['updpkgsums'])
+      update_pkgrel()
+  else:
+      update_pkgrel()
+
+post_build_script: |
+  git_pkgbuild_commit()
+  update_aur_repo()
