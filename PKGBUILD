@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=docker-sbx-bin
 pkgver=0.55.2
-pkgrel=1
+pkgrel=3
 pkgdesc="Run AI coding agents in isolated Docker microVM sandboxes"
 arch=('x86_64' 'aarch64')
 url="https://www.docker.com/products/docker-sandboxes/"
@@ -50,26 +50,21 @@ package() {
     cp -a "${_src}/." "${_libexec}/"
     rm -f "${_libexec}/install.sh"
 
-    local _file _pattern
-    for _file in docker-docklet containerd-shim-nerdbox-v1 \
-                 mkfs.erofs mkfs.ext4 libsailor.so; do
+    local _file
+    for _file in docker-docklet containerd-shim-nerdbox-gpu-v1 \
+                 mkfs.erofs mkfs.ext4; do
         [[ -f "${_libexec}/${_file}" ]] || {
             echo "upstream no longer ships ${_file}; update the PKGBUILD" >&2
             return 1
         }
     done
-    for _pattern in 'nerdbox-kernel-*' 'nerdbox-rootfs-*.erofs' 'sailor-rootfs-*.erofs'; do
-        compgen -G "${_libexec}/${_pattern}" >/dev/null || {
-            echo "upstream no longer ships ${_pattern}; update the PKGBUILD" >&2
-            return 1
-        }
-    done
+    compgen -G "${_libexec}/sailor-rootfs-*.erofs" >/dev/null || {
+        echo "upstream no longer ships sailor-rootfs-*.erofs; update the PKGBUILD" >&2
+        return 1
+    }
 
     install -Dm755 "${_libexec}/sbx" "${pkgdir}/usr/bin/sbx"
     rm -f "${_libexec}/sbx"
-
-    install -Dm755 "${_libexec}/libsailor.so" "${_libexec}/lib/libsailor.so"
-    rm -f "${_libexec}/libsailor.so"
 
     install -Dm644 "${_libexec}/LICENSE" \
         "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
