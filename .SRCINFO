@@ -1,6 +1,6 @@
 pkgbase = wingdrive-nightly
 	pkgdesc = WingDrive desktop file manager, every release including alpha, beta and rc
-	pkgver = 3.13.1
+	pkgver = 3.14.0
 	pkgrel = 1
 	url = https://wingdrive.org
 	arch = x86_64
@@ -33,9 +33,9 @@ pkgbase = wingdrive-nightly
 	conflicts = wingdrive-bin
 	options = !strip
 	options = !debug
-	source = WingDrive-3.13.1-x86_64.AppImage::https://github.com/bernardopg/wingdrive/releases/download/v3.13.1/WingDrive-3.13.1-x86_64.AppImage
-	source = LICENSE::https://github.com/bernardopg/wingdrive/releases/download/v3.13.1/LICENSE
-	sha256sums = f9507e1130365d4bae7371acb657a992424631ee4a7f7090feb1c786bed28ce1
+	source = WingDrive-3.14.0-x86_64.AppImage::https://github.com/bernardopg/wingdrive/releases/download/v3.14.0/WingDrive-3.14.0-x86_64.AppImage
+	source = LICENSE::https://github.com/bernardopg/wingdrive/releases/download/v3.14.0/LICENSE
+	sha256sums = 560875f72dd50d78355dcf87de45be56398e5bf533fc3d2ed3078fc9fea3ec23
 	sha256sums = 57b9dfbad7aaae518f06685835124ca850c722aceef664feaf6a05144b0e7ae8
 
 pkgname = wingdrive-nightly
