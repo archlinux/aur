@@ -4,7 +4,7 @@
 
 pkgname=kazakov_simple_components
 pkgver=4.83
-pkgrel=4
+pkgrel=5
 pkgdesc="A set of low-level Ada components by Dmitri Kazakov."
 arch=(x86_64)
 url=https://www.dmitry-kazakov.de/ada/components.htm
@@ -17,13 +17,29 @@ makedepends=(gprbuild)
 options=(!lto)   # The installed objects would otherwise be slim LTO objects, which makepkg strips.
 
 source=(https://www.dmitry-kazakov.de/ada/components_${pkgver/./_}.tgz
-        LICENSE)
+        LICENSE
+        fix-generic_discrete_map-double-finalize.patch
+        fix-single_file-create-ignores-parameters.patch)
 sha256sums=('cb373e350e299037d728532a503ce825f0b974a4783b46529e3b383d0af9d8f4'
-            '3718d08bc7d42a49e6ce06d6d942f4e310e0db3c4336de1c9fd91dc6c3711615')
+            '3718d08bc7d42a49e6ce06d6d942f4e310e0db3c4336de1c9fd91dc6c3711615'
+            'af66c1158a17b2f2e9277ac7392bafb993403449a194c57f970e2e213cc41db4'
+            'e69a2bb32ee420e75dc9be35a149fb67e53f24a4b8111c470e082eed1221432f')
 
 export Target_OS=Linux
    
    
+prepare()
+{
+   cd "$srcdir"
+
+   # Fixes for two upstream bugs that the tests found: a discrete map that shares its data frees it too early, and
+   # Persistent.Single_File.Create returns a storage that was never opened. Each patch describes its bug.
+   #
+   patch -Np1 -i fix-generic_discrete_map-double-finalize.patch
+   patch -Np1 -i fix-single_file-create-ignores-parameters.patch
+}
+
+
 build()
 {
    cd "$srcdir"
@@ -77,17 +93,18 @@ check()
 
    # Build a selection of upstream's tests, with the same flags as build(), so that nothing that it built is compiled
    # again. Left out: the code generators; the tests that need a network, a second process or input; the slow and the
-   # performance tests; and test_generic_maps and test_single_file_persistence, which currently fail.
+   # performance tests.
    #
    local _strings_edit_tests=(test_base64 test_chacha20 test_dn test_iso_8601 test_iso_8859_{2..10} test_itu_t61
                               test_koi8 test_macos_roman test_oid test_radix50 test_rfc_3897 test_strings_edit
                               test_string_streams test_utf8 test_windows_125{0..8})
    local _components_tests=(test_approximations test_association test_block_streams test_b_trees test_cubic_spline
-                            test_generic_indefinite_sets test_generic_sets test_graphs test_handles
+                            test_generic_indefinite_sets test_generic_maps test_generic_sets test_graphs test_handles
                             test_linked_lists test_lock_free_fifo test_parser_stream_io test_persistent_memory_pool
                             test_persistent_storage test_persistent_streams test_pipe_streams test_sequencer
-                            test_stack test_storage_streams test_string_streams test_transactional_blocking_files
-                            test_unbounded_integers test_unbounded_rationals test_utf8_tables)
+                            test_single_file_persistence test_stack test_storage_streams test_string_streams
+                            test_transactional_blocking_files test_unbounded_integers test_unbounded_rationals
+                            test_utf8_tables)
 
    local _ada_flags="${CFLAGS//-Wformat}"
    _ada_flags="${_ada_flags//-Werror=format-security}"
