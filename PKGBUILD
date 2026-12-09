@@ -10,14 +10,16 @@
 # docs/INSTALL.md. pkgver goes up when the list changes.
 
 pkgname=pila-desktop
-pkgver=2
+pkgver=3
 pkgrel=1
-pkgdesc='Pila with a desktop: its default wallpaper, bar, launcher, notifications, lock and keys'
+pkgdesc='Pila with a desktop: its settings app, default wallpaper, bar, launcher, notifications, lock and keys'
 arch=(any)
 url='https://github.com/igalmarino/pila'
 license=(GPL-3.0-or-later)
 depends=(
     pila
+    # Pila's settings app.
+    pila-settings
     # The wallpaper (Pila's, drawn by swaybg), terminal, bar, launcher and
     # notifications.
     swaybg
