@@ -1,6 +1,6 @@
 pkgbase = liveside
 	pkgdesc = Twitch chat client with a window, a terminal frontend and a daemon
-	pkgver = 0.10.1
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://liveside.jifox.net
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = liveside
 	optdepends = streamlink: watching the stream from the window or the terminal
 	optdepends = python: the example bot
 	options = !lto
-	source = liveside-0.10.1.tar.gz::https://github.com/FoxKyong/liveside/archive/refs/tags/v0.10.1.tar.gz
-	sha256sums = ed21a8248fe41844b215ff3b7ec50f9dc89d206fe5844d32c3ef509a4875fda0
+	source = liveside-1.0.0.tar.gz::https://github.com/FoxKyong/liveside/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = 0edd09639d19f088190753958724e81ef5b5d0bb811e186ca8b52a6d43c4baba
 
 pkgname = liveside

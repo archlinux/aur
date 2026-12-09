@@ -1,7 +1,7 @@
 # Maintainer: Radim Vančo (FoxKyong) <radim.vanco@jifox.cz>
 
 pkgname=liveside
-pkgver=0.10.1
+pkgver=1.0.0
 pkgrel=1
 pkgdesc='Twitch chat client with a window, a terminal frontend and a daemon'
 arch=('x86_64' 'aarch64' 'riscv64')
@@ -20,7 +20,7 @@ optdepends=(
 # Rust uses (lld) cannot read: every aws_lc symbol came out undefined.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/FoxKyong/liveside/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('ed21a8248fe41844b215ff3b7ec50f9dc89d206fe5844d32c3ef509a4875fda0')
+sha256sums=('0edd09639d19f088190753958724e81ef5b5d0bb811e186ca8b52a6d43c4baba')
 
 prepare() {
   cd "$pkgname-$pkgver"
