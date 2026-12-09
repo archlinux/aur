@@ -1,7 +1,7 @@
 pkgbase = fieldcraft-bin
 	pkgdesc = Open-source finite-element / CAE modeler: mesh, set up, solve and export decks (binary release)
-	pkgver = 0.9.1
-	pkgrel = 2
+	pkgver = 0.10.1
+	pkgrel = 1
 	url = https://github.com/tangency-labs/fieldcraft
 	arch = x86_64
 	license = MIT OR Apache-2.0
@@ -24,17 +24,17 @@ pkgbase = fieldcraft-bin
 	optdepends = xdg-desktop-portal: open/save dialogs and file chooser portals on Wayland/desktop sandboxes
 	optdepends = zenity: open and save dialogs when no desktop portal is available
 	optdepends = xdg-utils: open links with xdg-open
-	provides = fieldcraft=0.9.1
+	provides = fieldcraft=0.10.1
 	conflicts = fieldcraft
 	options = !strip
 	options = !debug
-	source = https://github.com/tangency-labs/fieldcraft/releases/download/v0.9.1/fieldcraft-0.9.1-linux-x86_64.tar.gz
+	source = https://github.com/tangency-labs/fieldcraft/releases/download/v0.10.1/fieldcraft-0.10.1-linux-x86_64.tar.gz
 	source = egui-fonts-0.37.0.tar.gz::https://static.crates.io/crates/epaint_default_fonts/epaint_default_fonts-0.37.0.crate
 	source = ibm-plex-sans-OFL.txt::https://raw.githubusercontent.com/tangency-labs/solidcraft/v0.51.0/crates/look/fonts/ibm-plex-sans/OFL.txt
 	source = ibm-plex-mono-OFL.txt::https://raw.githubusercontent.com/tangency-labs/solidcraft/v0.51.0/crates/look/fonts/ibm-plex-mono/OFL.txt
 	source = liberation-sans-OFL.txt::https://raw.githubusercontent.com/tangency-labs/solidcraft/v0.51.0/crates/sketch/assets/fonts/liberation-sans/OFL.txt
-	source = noto-sans-hebrew-OFL.txt::https://raw.githubusercontent.com/tangency-labs/fieldcraft/v0.9.1/crates/ui-egui/fonts/NotoSansHebrew-OFL.txt
-	sha256sums = c3528df00129e095ce4cab5c6b31e848e66c44b1c685d142475cbd310ff90c7b
+	source = noto-sans-hebrew-OFL.txt::https://raw.githubusercontent.com/tangency-labs/fieldcraft/v0.10.1/crates/ui-egui/fonts/NotoSansHebrew-OFL.txt
+	sha256sums = b8e44ba800ca1af5f766d07fbef20fa2300cefa295ee1425f7162b66b128a618
 	sha256sums = cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19
 	sha256sums = 7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da
 	sha256sums = 7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da

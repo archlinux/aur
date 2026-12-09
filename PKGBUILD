@@ -1,7 +1,7 @@
 # Maintainer: FrogSnot
 pkgname=fieldcraft-bin
-pkgver=0.9.1
-pkgrel=2
+pkgver=0.10.1
+pkgrel=1
 pkgdesc='Open-source finite-element / CAE modeler: mesh, set up, solve and export decks (binary release)'
 arch=(x86_64)
 url='https://github.com/tangency-labs/fieldcraft'
@@ -31,7 +31,7 @@ source=("https://github.com/tangency-labs/fieldcraft/releases/download/v$pkgver/
         "ibm-plex-mono-OFL.txt::https://raw.githubusercontent.com/tangency-labs/solidcraft/v0.51.0/crates/look/fonts/ibm-plex-mono/OFL.txt"
         "liberation-sans-OFL.txt::https://raw.githubusercontent.com/tangency-labs/solidcraft/v0.51.0/crates/sketch/assets/fonts/liberation-sans/OFL.txt"
         "noto-sans-hebrew-OFL.txt::https://raw.githubusercontent.com/tangency-labs/fieldcraft/v$pkgver/crates/ui-egui/fonts/NotoSansHebrew-OFL.txt")
-sha256sums=('c3528df00129e095ce4cab5c6b31e848e66c44b1c685d142475cbd310ff90c7b'
+sha256sums=('b8e44ba800ca1af5f766d07fbef20fa2300cefa295ee1425f7162b66b128a618'
             'cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19'
             '7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da'
             '7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da'
