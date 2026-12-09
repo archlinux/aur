@@ -4,7 +4,7 @@
 # Contributor: Martoko <mbastholm at gmail dot com>
 
 pkgname=nordvpn-bin
-pkgver=6.1.1
+pkgver=6.2.0
 pkgrel=1
 pkgdesc="NordVPN CLI tool for Linux"
 arch=('x86_64' 'i686' 'armv7h' 'aarch64' 'armeabi')
@@ -19,11 +19,11 @@ source_i686=("https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn/no
 source_armv7h=("https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn/nordvpn_${pkgver//_/-}_armhf.deb")
 source_aarch64=("https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn/nordvpn_${pkgver//_/-}_arm64.deb")
 source_armeabi=("https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn/nordvpn_${pkgver//_/-}_armel.deb")
-sha256sums_x86_64=('6735782f84edb376fdee01450a6416dd9a3cd5645c43207d42442efc4a5c04de')
-sha256sums_i686=('a890fd0f3bb8e846ba669ad9994937afc9222f601ad27f22bd3c39889cfdb958')
-sha256sums_armv7h=('e62ad1ec5614cd74aff23269b8b69fb47f85946873b50cdb3dc1d547b28833d5')
-sha256sums_aarch64=('6cc3a164562d05bb8ffd5e8cf366be65280736c9ddd1faff3c35e8be080e02f6')
-sha256sums_armeabi=('4cc787aa4a7b4de002d8f20e447d5689de46deafbcf60ff585b1af791cfa63e4')
+sha256sums_x86_64=('5391fdf10fe5fcf4044e12379c9dcea7856585c952841caf69f17a6292bd1899')
+sha256sums_i686=('12b020f102f1461c13729e70acc95d48fe790e848d352f35c43f10f26944e9c7')
+sha256sums_armv7h=('8c23fad03f85db2082f6121a1e9e051b65dd21f5c4be6fb516452ff507859f8a')
+sha256sums_aarch64=('a4846b45923dda5163b82ffc34ba7291604d12e34db5e866d166a9791bcda25b')
+sha256sums_armeabi=('d7474d2c27dc479f5ff7c0739ee69ae9e7b367d8e612dd0368f88df42a4fdafb')
 _source="${provides}_${pkgver}_*.deb"
 
 package() {
