@@ -51,11 +51,11 @@ package() {
   install -dm755 "${pkgdir}/usr/share/licenses/${pkgname}"
 
   # Copy application files
-  cp -r app "${pkgdir}/opt/${pkgname%-bin}/"
-  cp -r asp "${pkgdir}/opt/${pkgname%-bin}/"
-  cp -r runtime "${pkgdir}/opt/${pkgname%-bin}/"
-  cp -r users "${pkgdir}/opt/${pkgname%-bin}/"
-  cp -r .registry "${pkgdir}/opt/${pkgname%-bin}/"
+  cp -R app "${pkgdir}/opt/${pkgname%-bin}/"
+  cp -R asp "${pkgdir}/opt/${pkgname%-bin}/"
+  cp -R runtime "${pkgdir}/opt/${pkgname%-bin}/"
+  cp -R users "${pkgdir}/opt/${pkgname%-bin}/"
+  cp -R .registry "${pkgdir}/opt/${pkgname%-bin}/"
   cp ApkgTool "${pkgdir}/opt/${pkgname%-bin}/"
 
   # Set permissions
