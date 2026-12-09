@@ -5,7 +5,7 @@
 # the release. No updater key is linked in, so Divvy never checks for updates; pacman updates it.
 
 pkgname=divvy
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc='Path of Exile 2 price-check overlay'
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ depends=('cairo' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk-layer-shell' 'gtk3' 'libsoup
 makedepends=('go' 'nodejs' 'pnpm')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
   'divvy.desktop')
-sha256sums=('5864f318d8e2f9a456a7e051ac231d0142dc482e3de83cdf7585ac09512cd7cb'
+sha256sums=('9fca18d04e7addbe16e7526aa14afae2b6ba9b9c853a8f3f2b47fb6f9fe20ef5'
   'e977685a3f2ddf9e73558cbf09873f4f1478afbbd4276ce8dcc9b37663e080c3')
 
 build() {
