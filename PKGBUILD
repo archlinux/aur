@@ -2,7 +2,7 @@
 
 _name=databricks-sdk
 pkgname=python-$_name
-pkgver=0.173.0
+pkgver=0.174.0
 pkgrel=1
 pkgdesc='Databricks SDK for Python (Beta).'
 arch=('any')
@@ -36,7 +36,7 @@ optdepends=('ipython: notebook'
             'python-protobuf: sandbox'
             'python-grpcio: sandbox')
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('a288b044fb7ef55eb0a56a2c356accd5e0025bc956c25c7072583b937bb83358')
+sha256sums=('046f75ccf5758b7660eb6b1f02e2233ffd550167ff5a546ab4f63e0c0df33908')
 
 prepare() {
   cd "$_name-py-$pkgver"
