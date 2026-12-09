@@ -2,7 +2,7 @@
 
 pkgname=python-pymobiledevice3
 _pkgname=pymobiledevice3
-pkgver=11.72.1
+pkgver=11.73.1
 pkgrel=1
 pkgdesc='Pure python3 implementation for working with iDevices'
 arch=('any')
@@ -75,7 +75,7 @@ checkdepends=(
   'python-httpx'
 )
 source=("${pkgname}::git+${url}.git#tag=v${pkgver}")
-sha256sums=('2498829fadaabd66d0829c523fdccf19e3a2600323dfd401c124a8dc5f270e1b')
+sha256sums=('3b2977bbff741d066b53dd9c21a3890b6b86f27c1f74d94a876bce8b6e080c9f')
 
 prepare() {
     git -C "${srcdir}/${pkgname}" clean -dfx
