@@ -114,12 +114,12 @@ package() {
   # Documentation: upstream's docs folder (the architecture, examples for nginx, Caddy, Apache httpd,
   # systemd and FreeBSD), the readme, the changelog with the upgrade notes, and the security policy
   install -dm 755 "$pkgdir/usr/share/doc/$pkgname"
-  cp -rt "$pkgdir/usr/share/doc/$pkgname" docs/.
+  cp -Rt "$pkgdir/usr/share/doc/$pkgname" docs/.
   install -Dm 644 -t "$pkgdir/usr/share/doc/$pkgname" readme.md CHANGELOG.md SECURITY.md
 
   # The server and the web app
   install -Dm 644 -t "$pkgdir/usr/share/webapps/$pkgname" package.json server.js
-  cp -rt "$pkgdir/usr/share/webapps/$pkgname" customize.dist lib node_modules scripts src www
+  cp -Rt "$pkgdir/usr/share/webapps/$pkgname" customize.dist lib node_modules scripts src www
 
   # The configuration in /etc/webapps/cryptpad. config.js is upstream's example with the data in
   # /var/lib/cryptpad, the log files in /var/log/cryptpad and the log in the journal as well. The seds
