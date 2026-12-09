@@ -1,7 +1,7 @@
 # Maintainer: George Rawlinson <grawlinson@archlinux.org>
 
 pkgname=lemmy-ui
-pkgver=0.19.21
+pkgver=0.19.22
 pkgrel=1
 pkgdesc='The official web app for lemmy'
 arch=('any')
