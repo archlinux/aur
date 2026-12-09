@@ -4,7 +4,7 @@ pkgname=relic-nightfox-gtk-theme
 _repo=Nightfox-GTK-Theme
 _commit=f0212f2aa0d3d6cc0b313020d2d0122f313eafc9
 _date=2025.10.23
-pkgver=2025.10.23.r28.cb377cd
+pkgver=2025.10.23.r37.78ae454
 pkgrel=1
 # 1: 2026-10-29, pkgver counts only the fixes commits of generic/ and relic/ (r9 after r11)
 epoch=1
@@ -100,5 +100,5 @@ package() {
   install -d "${pkgdir}/usr/share/themes"
   cd themes
   # every accent, light and dark, standard size, macOS-style window buttons
-  ./install.sh --dest "${pkgdir}/usr/share/themes" --theme all --color light dark --tweaks macos
+  ./install.sh --dest "${pkgdir}/usr/share/themes" --theme all --color light dark --tweaks macos duskfox
 }
