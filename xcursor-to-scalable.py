@@ -6,6 +6,11 @@ Each cursor becomes cursors_scalable/<name>/{<name>[-NN].svg, metadata.json};
 the SVGs embed the largest Xcursor bitmap as a PNG data URI. Symlinked cursor
 names are mirrored as directory symlinks.
 
+Before converting, every Xcursor file is also rewritten with intermediate
+bitmap sizes (SIZES) resampled from its largest image, so that any cursor-size
+setting from 16px up to the largest shipped size resolves to an exact match
+instead of being rescaled by the toolkit.
+
 Usage: xcursor-to-scalable.py THEME_DIR [THEME_DIR...]
 """
 import base64
@@ -15,8 +20,11 @@ import struct
 import sys
 import zlib
 
+from PIL import Image
+
 XCURSOR_MAGIC = b"Xcur"
 XCURSOR_IMAGE_TYPE = 0xFFFD0002
+SIZES = (16, 18, 20, 22, 24, 26, 28, 32, 36, 40, 48, 56, 64, 72, 80, 96)
 
 
 def read_xcursor(path):
@@ -35,6 +43,44 @@ def read_xcursor(path):
         pixels = data[pos + 36 : pos + 36 + w * h * 4]
         sizes.setdefault(nominal, []).append((w, h, xhot, yhot, delay, pixels))
     return sizes
+
+
+def write_xcursor(path, sizes):
+    """Write {nominal_size: [frame, ...]} as an Xcursor file."""
+    chunks = []
+    for nominal in sorted(sizes):
+        for w, h, xhot, yhot, delay, pixels in sizes[nominal]:
+            chunks.append((nominal, struct.pack("<9I", 36, XCURSOR_IMAGE_TYPE, nominal, 1, w, h, xhot, yhot, delay) + pixels))
+    pos = 16 + 12 * len(chunks)
+    head = b"Xcur" + struct.pack("<III", 16, 0x10000, len(chunks))
+    toc = b""
+    for nominal, body in chunks:
+        toc += struct.pack("<III", XCURSOR_IMAGE_TYPE, nominal, pos)
+        pos += len(body)
+    with open(path, "wb") as f:
+        f.write(head + toc + b"".join(body for _, body in chunks))
+
+
+def resample(frame, size):
+    """Lanczos-resample a premultiplied-ARGB frame to size x size."""
+    w, h, xhot, yhot, delay, pixels = frame
+    img = Image.frombytes("RGBa", (w, h), pixels, "raw", "BGRa")
+    out = img.resize((size, size), Image.LANCZOS).tobytes("raw", "BGRa")
+    hot = lambda v, n: min(size - 1, round(v * size / n))
+    return (size, size, hot(xhot, w), hot(yhot, h), delay, out)
+
+
+def add_sizes(path, wanted=SIZES):
+    sizes = read_xcursor(path)
+    if not sizes:
+        return False
+    src = sizes[max(sizes)]
+    missing = [n for n in wanted if n not in sizes]
+    for n in missing:
+        sizes[n] = [resample(fr, n) for fr in src]
+    if missing:
+        write_xcursor(path, sizes)
+    return bool(missing)
 
 
 def argb_to_png(w, h, pixels):
@@ -95,6 +141,14 @@ def convert_theme(theme):
         return
     os.makedirs(dst_dir, exist_ok=True)
     names = sorted(os.listdir(src_dir))
+    for name in names:
+        path = os.path.join(src_dir, name)
+        if os.path.islink(path):
+            continue
+        try:
+            add_sizes(path)
+        except ValueError:
+            pass
     converted = links = 0
     for name in names:
         path = os.path.join(src_dir, name)

@@ -2,18 +2,17 @@
 
 pkgname=drops-cursor-theme
 pkgver=2026.06.05.200310
-pkgrel=2
+pkgrel=3
 _pkgid=2330173
-pkgdesc="HDPI cursor theme drawn from scratch, available in 32/48/64/96px sizes"
+pkgdesc="Drop cursor themes by Moyash (14 colour variants), Xcursor sizes 16-96px plus GNOME Shell 50 scalable cursors"
 arch=('any')
 url="https://www.gnome-look.org/p/${_pkgid}"
 license=('GPL-3.0-or-later')
 depends=()
-makedepends=('curl' 'jq' 'perl' 'python' 'unzip')
+makedepends=('curl' 'jq' 'perl' 'python' 'python-pillow' 'unzip')
 options=('!strip' '!docs' '!debug')
-install=drops-cursor-theme.install
 source=('xcursor-to-scalable.py')
-sha256sums=('94b535771dcfe40ec606295f5929cbbcb9cd309dff4c1e4d7c9a7c4babf20798')
+sha256sums=('6271e74c4209660e7a26ef41eaf96a74a90a97dc48f309ebd3048794c5681b12')
 
 pkgver() {
   local json timestamp
@@ -52,7 +51,8 @@ build() {
   done
   rm -f ./*.zip
 
-  # GNOME Shell 50+ only loads cursors_scalable/ (SVG); Xcursor-only themes fall back to Adwaita
+  # Add the intermediate Xcursor sizes (16-96px) and generate cursors_scalable/
+  # (SVG): GNOME Shell 50+ only loads that, Xcursor-only themes fall back to Adwaita
   find "$srcdir" -mindepth 2 -maxdepth 2 -type d -exec test -d {}/cursors \; -print0 |
     xargs -0 python3 -I "$srcdir/xcursor-to-scalable.py"
 }
@@ -61,4 +61,14 @@ package() {
   install -dm755 "$pkgdir/usr/share/icons"
   find "$srcdir" -mindepth 2 -maxdepth 2 -type d \
     -exec cp -dr --no-preserve=ownership {} "$pkgdir/usr/share/icons/" \;
+
+  # Upstream metadata is inconsistent: quoted Inherits values, cursor.theme
+  # inheriting itself, and missing for some variants. index.theme is what
+  # libXcursor/GTK read, so keep only a cleaned-up one.
+  local theme
+  for theme in "$pkgdir"/usr/share/icons/Drop-*; do
+    rm -f "$theme/cursor.theme"
+    sed -i -E 's/^([A-Za-z]+)="(.*)"\r?$/\1=\2/; s/\r$//' "$theme/index.theme"
+  done
+  chmod 644 "$pkgdir"/usr/share/icons/Drop-*/index.theme
 }
