@@ -1,6 +1,6 @@
 pkgbase = scarlet-bin
 	pkgdesc = Single-user AI video editor
-	pkgver = 0.1.1221
+	pkgver = 0.1.1252
 	pkgrel = 1
 	url = https://github.com/Forward-Future/scarlet
 	arch = x86_64
@@ -34,12 +34,12 @@ pkgbase = scarlet-bin
 	depends = hicolor-icon-theme
 	provides = scarlet
 	conflicts = scarlet
-	noextract = LICENSE-0.1.1221
+	noextract = LICENSE-0.1.1252
 	options = !strip
 	options = !debug
-	source = scarlet-bin-0.1.1221.deb::https://github.com/Forward-Future/scarlet/releases/download/v0.1.1221/Scarlet-0.1.1221-Ubuntu-24.04-amd64.deb
-	source = LICENSE-0.1.1221::https://raw.githubusercontent.com/Forward-Future/scarlet/v0.1.1221/LICENSE
-	sha256sums = 355c99773e9692e232dca7b88752929e6aa6a04cc322ba1d6c0c14898c6cccb7
+	source = scarlet-bin-0.1.1252.deb::https://github.com/Forward-Future/scarlet/releases/download/v0.1.1252/Scarlet-0.1.1252-Ubuntu-24.04-amd64.deb
+	source = LICENSE-0.1.1252::https://raw.githubusercontent.com/Forward-Future/scarlet/v0.1.1252/LICENSE
+	sha256sums = 3fae4c1e05dadd30b7f6f3a8be676236be693666898f108dfdce0483e570afce
 	sha256sums = f07a1d8fd5bb4f367946fa36001450b5844fa5290ed89830c292042d98035446
 
 pkgname = scarlet-bin
