@@ -1,6 +1,6 @@
 pkgbase = makemkv-cli
 	pkgdesc = DVD and Blu-ray to MKV converter and network streamer - CLI only
-	pkgver = 2.0.0
+	pkgver = 2.1.0
 	pkgrel = 1
 	url = https://www.makemkv.com
 	install = makemkv.install
@@ -16,12 +16,12 @@ pkgbase = makemkv-cli
 	depends = zlib
 	provides = makemkv
 	conflicts = makemkv
-	source = https://www.makemkv.com/download/makemkv-bin-2.0.0.tar.gz
-	source = https://www.makemkv.com/download/makemkv-oss-2.0.0.tar.gz
+	source = https://www.makemkv.com/download/makemkv-bin-2.1.0.tar.gz
+	source = https://www.makemkv.com/download/makemkv-oss-2.1.0.tar.gz
 	source = makemkvcon.1
 	source = ffmpeg9.patch
-	b2sums = 7b5c912fec368e8f575c623d87ea1558e9bdf739375e39d4ef17b60fc637a3735ba21151a70ce0a4daf6e2f664f2dd39f9dc7f755da96ee129f52f41ec2b68c3
-	b2sums = b5c3c76168557641c4dfa849c4d564d401957e80edea93658a957df2b5b87d978d6ef93244d7bc5e5eb605c0b0bcd8aa8fc74b82155ed2eefcbe8a94ae26ebdb
+	b2sums = 9e5c9b3a2c5b2e57df08be9674569b82811b870218e1aa23256754d0fa17e18b57cbb3f344342e4943dfabcd5343d14e0925a441a23e685713f38df755c96bb9
+	b2sums = f98e0d4fcac2dd66c3bfc7421301bbfb11f7a6333a7c48498a6d659704074cde59c47f5768833f8b1cd1f3ccc05480f8a7e33c8936635a0491cb9f761abf2f83
 	b2sums = a318361982271bee3db2fa6f3e2b51afd7fe35f3dcb821c24bc21f8189be74cf9093559dbf9689eedd458226b30ddf59333af10ef509dc850331639b9035be39
 	b2sums = d35f702b1a46ca8093aabc29a45bad994c43312ddacc32337d4c86cf99f1b686c4e3fc50a70dcae2eda63cbb639a33537442b3bc65906ea9adf0f612c58d364e
 
