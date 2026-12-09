@@ -5,8 +5,8 @@
 
 pkgname=ladybird
 epoch=1
-pkgver=2026.49.2
-pkgrel=2
+pkgver=2026.50.0
+pkgrel=1
 pkgdesc='Truly independent web browser'
 arch=(x86_64)
 url='https://github.com/LadybirdBrowser/ladybird'
@@ -23,7 +23,7 @@ source=(
 sha256sums=(
   'SKIP'
   'SKIP'
-  'e268aed76a27dc8519be00f6c30a59ce2339683127839f8e097d14d92d7b4268'
+  '0fd9f3679ac40b41ed1a79a555ac6d7d7c92b87b9b6d8b27423703c6738eb07c'
   '4065634ed192973510df368f9148a19fbf4f2ebd1d7681c53163fa6f70f0412d'
 )
 

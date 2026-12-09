@@ -1,12 +1,12 @@
 diff --git a/UI/Qt/CMakeLists.txt b/UI/Qt/CMakeLists.txt
 --- a/UI/Qt/CMakeLists.txt
 +++ b/UI/Qt/CMakeLists.txt
-@@ -284,7 +284,7 @@
+@@ -296,7 +296,7 @@
  endif()
  
  qt_add_executable(ladybird main.cpp ladybird.qrc)
 -target_link_libraries(ladybird PRIVATE ladybird_impl)
 +target_link_libraries(ladybird PRIVATE ladybird_impl -Wl,--whole-archive harfbuzz fontconfig -Wl,--no-whole-archive)
  
- if (LINUX AND NOT BUILD_SHARED_LIBS AND NOT (ENABLE_ADDRESS_SANITIZER OR ENABLE_MEMORY_SANITIZER OR ENABLE_THREAD_SANITIZER OR ENABLE_UNDEFINED_SANITIZER))
-     target_link_options(ladybird PRIVATE "LINKER:--exclude-libs=ALL")
+ if (LINUX AND TARGET TestUIQt)
+     # TestUIQt also launches the browser offscreen. Static Qt needs the plugin in both executables.

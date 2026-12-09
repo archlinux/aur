@@ -1,7 +1,7 @@
 pkgbase = ladybird
 	pkgdesc = Truly independent web browser
-	pkgver = 2026.49.2
-	pkgrel = 2
+	pkgver = 2026.50.0
+	pkgrel = 1
 	epoch = 1
 	url = https://github.com/LadybirdBrowser/ladybird
 	arch = x86_64
@@ -44,13 +44,13 @@ pkgbase = ladybird
 	options = !buildflags
 	options = !staticlibs
 	options = !emptydirs
-	source = git+https://github.com/LadybirdBrowser/ladybird#tag=2026.49.2
+	source = git+https://github.com/LadybirdBrowser/ladybird#tag=2026.50.0
 	source = git+https://github.com/microsoft/vcpkg.git#commit=944dee83774536dd280cf459f41989584b9ef86a
 	source = hb-fc-whole-archive.patch
 	source = gcc-build.patch
 	sha256sums = SKIP
 	sha256sums = SKIP
-	sha256sums = e268aed76a27dc8519be00f6c30a59ce2339683127839f8e097d14d92d7b4268
+	sha256sums = 0fd9f3679ac40b41ed1a79a555ac6d7d7c92b87b9b6d8b27423703c6738eb07c
 	sha256sums = 4065634ed192973510df368f9148a19fbf4f2ebd1d7681c53163fa6f70f0412d
 
 pkgname = ladybird
