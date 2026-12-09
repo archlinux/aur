@@ -4,7 +4,7 @@
 # published copy (version and checksum filled in, plus .SRCINFO) into its `aur` artifact.
 
 pkgname=uqportal
-pkgver=0.12.0
+pkgver=0.17.0
 pkgrel=1
 pkgdesc="uQ's file manager, file picker and Open with dialog (an xdg-desktop-portal backend) in the uQ theme"
 arch=('x86_64' 'aarch64')
@@ -15,6 +15,8 @@ makedepends=('cmake' 'ninja' 'qt6-tools')
 optdepends=('qt6-wayland: run natively on Wayland'
             'papirus-icon-theme: the icons uQ uses'
             'ffmpegthumbnailer: thumbnails of videos'
+            'bubblewrap: run thumbnailers in a sandbox'
+            'papers: thumbnails of PDFs (evince works too)'
             'udisks2: mount, unlock, eject, format and rename drives from the side list'
             'ntfsprogs: format, rename and check Windows (NTFS) drives'
             'exfatprogs: format, rename and check exFAT drives'
@@ -22,10 +24,10 @@ optdepends=('qt6-wayland: run natively on Wayland'
             'btrfs-progs: format drives as Btrfs'
             'gvfs-smb: Windows and NAS shares'
             'oysterav: flagged files and the last scan shown in each folder'
-            'uq: File picker page in uQ Settings')
+            'uq: Files page in uQ Settings')
 install=uqportal.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('090100b3ddeda21d98e26e6b06083fa2426747423cb6e13a353c4f54ff84c8a9')
+sha256sums=('f6ac8f4e96adbe81afeae86d4576d94195fc0b41d97df3ac431a9122988c36b7')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
