@@ -1,0 +1,63 @@
+The signature handlers passed the signature node itself as the "rawsource" argument of addnodes.desc_name(), where
+Docutils expects the raw source text. Docutils 0.23 (Arch's current version) rejects that with "TypeError: First
+argument "rawsource" must be a string.", so Sphinx aborts on the first ada:type, ada:procedure, ada:function,
+ada:object, ada:package or ada:exception directive. Pass the name instead, as the other node calls do.
+
+--- a/sphinxcontrib/adadomain.py
++++ b/sphinxcontrib/adadomain.py
+@@ -195,7 +195,7 @@
+ 
+         kind = "function " if is_func else "procedure "
+         signode += addnodes.desc_annotation(kind, kind)
+-        signode += addnodes.desc_name(signode, subp_name)
++        signode += addnodes.desc_name(subp_name, subp_name)
+ 
+         signode += nodes.Text(" ")
+ 
+@@ -231,7 +231,7 @@
+         name = m.groups()[0]
+ 
+         signode += addnodes.desc_annotation("type ", "type ")
+-        signode += addnodes.desc_name(signode, name)
++        signode += addnodes.desc_name(name, name)
+         signode += addnodes.desc_type(name, "")
+ 
+         return name
+@@ -244,7 +244,7 @@
+         name, descr = m.groups()
+         descr = " " + descr
+ 
+-        signode += addnodes.desc_name(signode, name)
++        signode += addnodes.desc_name(name, name)
+         signode += addnodes.desc_annotation(descr, descr)
+         signode += addnodes.desc_type(name, "")
+ 
+@@ -254,16 +254,16 @@
+         signode += addnodes.desc_annotation(
+             "generic package ", "generic package "
+         )
+-        signode += addnodes.desc_name(signode, sig)
++        signode += addnodes.desc_name(sig, sig)
+         return sig
+ 
+     def handle_package_sig(self, sig: str, signode: desc_signature) -> str:
+         signode += addnodes.desc_annotation("package ", "package ")
+-        signode += addnodes.desc_name(signode, sig)
++        signode += addnodes.desc_name(sig, sig)
+         return sig
+ 
+     def handle_exception_sig(self, sig: str, signode: desc_signature) -> str:
+-        signode += addnodes.desc_name(signode, sig)
++        signode += addnodes.desc_name(sig, sig)
+         signode += addnodes.desc_annotation(": exception", ": exception")
+         return sig
+ 
+@@ -274,7 +274,7 @@
+         name, inst = m.groups()
+ 
+         signode += addnodes.desc_annotation("package ", "package ")
+-        signode += addnodes.desc_name(signode, name)
++        signode += addnodes.desc_name(name, name)
+         signode += addnodes.desc_name(" ", " ")
+         signode += addnodes.desc_annotation(" is new ", " is new ")
+         signode += addnodes.desc_name(inst, inst)
