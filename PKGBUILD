@@ -18,14 +18,16 @@ _vllm_tag=v0.28.1rc0+mi210.7
 _aiter_tag=v0.1.21
 _cdna2_tag=v1.6
 pkgver=0.28.1rc0.mi210.7
-pkgrel=3
+pkgrel=4
 pkgdesc='vLLM with gfx90a (MI210) patches, built from source for ROCm (AITER-ready)'
 arch=('x86_64')
 url='https://github.com/davetha/vllm'
 license=('Apache-2.0')
 depends=(
   'python'
-  'python-pytorch-rocm-gfx90a-bin'
+  # One-way runtime dependency (by design, see the 2026-12-09 pytorch/vllm
+  # split): vLLM may depend on the torch stack, never the other way round.
+  'python-pytorch-rocm-gfx90a'
   'python-numpy'
   'python-transformers'
   'python-tokenizers'
@@ -59,11 +61,11 @@ depends=(
   'python-uvloop'
   'python-loguru'
   # The amdsmi Python bindings (vLLM's ROCm platform detection does
-  # `import amdsmi`) come from python-rocm-gfx90a, NOT from rocm-gfx90a-bin:
-  # the bundle ships the amd-smi CLI but not the importable module. Native
-  # libs (rocblas/hipblas) still reach us via torch's repo_depends injection;
-  # listing the generic names risks pacman dropping the injected packages
-  # when rocm-gfx90a-bin conflicts with them.
+  # `import amdsmi`) and the ROCm runtime libraries live in python-rocm-gfx90a
+  # (AMD's SDK wheel layer): it ships the real rocm_sdk module, the bundled
+  # libraries (libamdhip64.so.7 etc., preloaded RTLD_GLOBAL by torch's
+  # rocm_sdk) and the amdsmi bindings — rocm-gfx90a-bin (/opt/rocm) is no
+  # longer part of this package's runtime chain.
   'python-rocm-gfx90a'
 )
 makedepends=(
@@ -78,15 +80,28 @@ makedepends=(
   'python-wheel'
   'python-jinja'
   'ccache'
+  # BUILD-ONLY HIP toolchain (clang/hipcc under /opt/rocm, injected via
+  # repo_makedepends): compiles the C/HIP extensions. The produced .so files
+  # reference HIP libs by SONAME only, which resolve at runtime against the
+  # bundled libraries python-rocm-gfx90a's rocm_sdk preloads (RTLD_GLOBAL) —
+  # rocm-gfx90a-bin is NOT a runtime dependency. TODO: replace this with the
+  # SDK devel wheel (rocm-sdk-devel, relocatable clang) to drop /opt/rocm
+  # from the build too.
+  'rocm-gfx90a-bin'
   # NOTE: rocm-hip-sdk / rocm-llvm are intentionally NOT listed: the custom
-  # rocm-gfx90a-bin (injected via torch's repo_depends) provides those names
-  # and conflicts with the generic official packages. Listing them here makes
-  # pacman drop the injected -I packages from the transaction.
+  # rocm-gfx90a-bin provides those names and conflicts with the generic
+  # official packages. Listing them here makes pacman drop the injected -I
+  # packages from the transaction.
 )
 optdepends=(
   # AITER gfx90a kernels are built into the Docker image, not an AUR package.
 )
-provides=('python-vllm' 'vllm')
+provides=('python-vllm' 'vllm'
+  # Virtual meta package: this package is the gfx90a (MI210) implementation
+  # of the ROCm vLLM stack. Arch-neutral consumers (funasr-rocm-git,
+  # mineru-rocm, ...) optdepend on the virtual name and let the
+  # user pick an implementation at install time.
+  'python-vllm-rocm-arch-bundle')
 # pacman ignores a conflict with a virtual name we provide ourselves, while
 # keeping it prevents co-installing the real AUR python-vllm (both install
 # the same site-packages/vllm/ tree).
@@ -102,10 +117,11 @@ sha512sums=('SKIP')
 build() {
   cd "$srcdir/vllm"
 
-  # BUILD PREREQUISITE: python-pytorch-rocm-gfx90a-bin must be installed in the
-  # build environment. setup.py's _is_hip() checks torch.version.hip, which is
-  # None for the CPU torch; without it get_requirements() raises
-  # "Unsupported platform". lilac's repo_depends injects it into the chroot.
+  # BUILD PREREQUISITES: python-pytorch-rocm-gfx90a (ROCm-enabled torch,
+  # torch.version.hip set — setup.py's _is_hip() raises "Unsupported platform"
+  # without it) and rocm-gfx90a-bin (/opt/rocm clang for the HIP extensions).
+  # lilac injects both into the chroot; the runtime chain needs only the
+  # former plus python-rocm-gfx90a.
   python -c 'import torch; assert torch.version.hip, "gfx90a torch required"'
 
   # The fork pins torch 2.11 + setuptools<80 for its wheel build. We use the
