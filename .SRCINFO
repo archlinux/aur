@@ -1,6 +1,6 @@
 pkgbase = tuxtalk-appimage
 	pkgdesc = Voice dictation for Linux: hold a key, talk, and your words are typed for you
-	pkgver = 0.26.0
+	pkgver = 0.27.0
 	pkgrel = 1
 	url = https://tuxtalk.app/
 	arch = x86_64
@@ -18,10 +18,10 @@ pkgbase = tuxtalk-appimage
 	replaces = talktype-appimage
 	options = !strip
 	install = tuxtalk-appimage.install
-	noextract = TuxTalk-v0.26.0-x86_64.AppImage
-	source = TuxTalk-v0.26.0-x86_64.AppImage::https://github.com/ronb1964/TuxTalk/releases/download/v0.26.0/TuxTalk-v0.26.0-x86_64.AppImage
+	noextract = TuxTalk-v0.27.0-x86_64.AppImage
+	source = TuxTalk-v0.27.0-x86_64.AppImage::https://github.com/ronb1964/TuxTalk/releases/download/v0.27.0/TuxTalk-v0.27.0-x86_64.AppImage
 	source = tuxtalk.desktop
-	sha256sums = 6a40d78f9371ccb0b1783b56d5507266f0cdf949da92b2eb92c46eb3fd837f2a
+	sha256sums = 3b2f39b4254c6087933e754779177a2a1e5a9ab0b34debeb1094ee0742dfbf3a
 	sha256sums = SKIP
 
 pkgname = tuxtalk-appimage
