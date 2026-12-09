@@ -7,6 +7,13 @@ Certification Authorities (CA) certificates.
 The format is based on Keep a Changelog (see https://keepachangelog.com),
 and this project versioning is YYYYMMDD.
 
+## 20261209
+
+### Added:
+
+- AC_SOLUTI_Multipla_v12
+- Autoridade_Certificadora_IDFEDERAL_v2
+
 ## 20261113
 
 ### Added:
