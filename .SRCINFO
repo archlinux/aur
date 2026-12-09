@@ -1,14 +1,14 @@
 pkgbase = hash-calculator-bin
 	pkgdesc = Hash Calculator is the console tool that can calculate about 70 cryptographic hashes of strings and files.
-	pkgver = 6.2.1
+	pkgver = 6.2.2
 	pkgrel = 1
 	url = https://github.com/aegoroff/hc
 	arch = x86_64
 	arch = aarch64
 	license = LGPL-3
-	source_x86_64 = https://github.com/aegoroff/hc/releases/download/6.2.1/hc-6.2.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 7180dd5ec977d617efa2d9c9985566986f12ea52179a8ea98ba701278950a4d4
-	source_aarch64 = https://github.com/aegoroff/hc/releases/download/6.2.1/hc-6.2.1-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 6b61fc3787cf566585b13b3fdb6f0317d2e10a5534b2f0fa10d7853ed1068820
+	source_x86_64 = https://github.com/aegoroff/hc/releases/download/6.2.2/hc-6.2.2-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = dc599b7fc8f8b3679eac39f68b71e022f2bf9eabd8d2caeb3f1aba42125cdb89
+	source_aarch64 = https://github.com/aegoroff/hc/releases/download/6.2.2/hc-6.2.2-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 9b3f0d6f9435d28ea69c7b4f271aeaed2897dcf8f144ca552a86520dd90c8cb3
 
 pkgname = hash-calculator-bin
