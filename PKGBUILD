@@ -4,7 +4,7 @@
 # Contributor: Daniel Greve <greve.daniel.l@gmail.com>
 
 pkgname=zsh-pure-prompt
-pkgver=1.28.4
+pkgver=1.28.5
 pkgrel=1
 pkgdesc='Pretty, minimal and fast ZSH prompt'
 arch=('any')
@@ -12,7 +12,7 @@ url='https://github.com/sindresorhus/pure'
 license=('MIT')
 depends=('zsh')
 source=("https://github.com/sindresorhus/pure/archive/v${pkgver}.tar.gz")
-b2sums=('e9e3192d6e0c5968bd563fe9d3f0b5e2989b1b5226dccd3f304b7904ca99a50f5bb7508ce9abdb622ab7b04af1e5a7be318b9ab37f7cf99b3888abd3bb76e3d7')
+b2sums=('530d203ee8c3691adb68b1e0ecf18700c155767c54d098f064d86c7d0fd303a8c61f44a3ac1c5259538302574fce6f135aa2de0518fd33fb379a1abea717da69')
 
 package() {
     cd pure-"${pkgver}"
