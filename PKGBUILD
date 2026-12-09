@@ -1,4 +1,4 @@
-# Contributor: GG <me at itsgg dot com>
+# Maintainer: David Morais <david@davidmorais.com>
 pkgname=gitmoire-bin
 pkgver=1.0.2
 pkgrel=1
