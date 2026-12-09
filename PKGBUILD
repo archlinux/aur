@@ -1,7 +1,7 @@
 # Maintainer: Petr Kracik <petrkr@petrkr.net>
 
 pkgname=mpremote
-pkgver=1.28.0
+pkgver=1.29.0
 pkgrel=1
 pkgdesc="This CLI tool provides an integrated set of utilities to remotely interact with and automate a MicroPython device over a serial connection"
 arch=('any')
@@ -21,7 +21,7 @@ makedepends=(
 )
 
 source=("https://files.pythonhosted.org/packages/source/m/mpremote/mpremote-${pkgver}.tar.gz")
-sha256sums=('fdb5626be83dff4e53c0184f8950814cb519b524dba7f1f8b1668aa477257a31')
+sha256sums=('ab0b6f21059698e573ca076fe9a0299e5fe7bbc3ca3f5b2f00007e22e51c7b80')
 
 build() {
 	cd $pkgname-$pkgver
