@@ -1,0 +1,2 @@
+# The collector runs as "signpost" and must be able to read its configuration.
+z /etc/foundryvtt-signpost/config.json 0640 root signpost - -

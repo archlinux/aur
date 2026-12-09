@@ -1,0 +1,11 @@
+post_install() {
+  cat <<'MSG'
+==> foundryvtt-signpost:
+    1. Add your Foundry instances to /etc/foundryvtt-signpost/config.json
+    2. systemctl enable --now foundryvtt-signpost
+    3. Serve /usr/share/foundryvtt-signpost/public with your web server, map
+       /status.json to /var/lib/foundryvtt-signpost/status.json and /custom/
+       to /etc/foundryvtt-signpost/custom/.
+       Examples: /usr/share/doc/foundryvtt-signpost/
+MSG
+}

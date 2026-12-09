@@ -1,0 +1,19 @@
+pkgbase = foundryvtt-signpost
+	pkgdesc = Self-hosted status page showing the world and game system of each Foundry VTT server
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/marcstraube/foundryvtt-signpost
+	install = foundryvtt-signpost.install
+	arch = any
+	license = MIT
+	license = OFL-1.1
+	depends = nodejs>=22
+	backup = etc/foundryvtt-signpost/config.json
+	source = foundryvtt-signpost-0.1.0.tar.gz::https://github.com/marcstraube/foundryvtt-signpost/archive/refs/tags/v0.1.0.tar.gz
+	source = foundryvtt-signpost.sysusers
+	source = foundryvtt-signpost.tmpfiles
+	sha512sums = 7f4e7250244ef3da6c985d4fa4a8e8dbe2c1e319ec79562f236181202d8485d2531f999a03fdaddbfd7d217ff023d51a3e64762e975a38fbfa37cfa3ce645acf
+	sha512sums = 0918483e5025d5cf4cdb1588e02c4512ce3a8ac653875577acc2fab57c767ae9ecb07e7115a3dce3fe99dd6e29be98e25911bcada23f8e1075eae72ae6c324ec
+	sha512sums = f05450ba9550049072ceb5758ceb9df22017c5db17335f838749b454f770ec20b524762ed2b0fe9eb78169685572d0a74a2143e462c3a8fcc84b13c4a539e92d
+
+pkgname = foundryvtt-signpost
