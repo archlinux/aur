@@ -3,7 +3,7 @@
 
 pkgname=prime-agent-bin
 _pkgname=prime-agent
-pkgver=0.10.7
+pkgver=0.10.8
 pkgrel=1
 pkgdesc='Self-improving RLM agent for coding workflows and long-running autonomous tasks'
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::$_rel/$_pkgname-$pkgver-linux-x
 source_aarch64=("$_pkgname-$pkgver-aarch64.tar.gz::$_rel/$_pkgname-$pkgver-linux-arm64.tar.gz")
 # The archive has no top-level directory; it is unpacked straight into the payload dir.
 noextract=("$_pkgname-$pkgver-x86_64.tar.gz" "$_pkgname-$pkgver-aarch64.tar.gz")
-sha256sums_x86_64=('a14141f82aebc88c98f0bc9c78a3def758c5c9d8851acdddcacae1ea337bd600')
-sha256sums_aarch64=('2fdaff57954552d3d638b6ca5fc832af7b336aed1b34a680758844cf93203167')
+sha256sums_x86_64=('4d0ef734295b92b0929178862f549224ef8ad951f87f03fdae69a65ac893da56')
+sha256sums_aarch64=('e056bb9087de7bfcea778fce9aed29c527e9a3d9cfa917356aafa867fc6560c9')
 
 package() {
     # The binary looks for prime-agent-runtime/, skills/ and its assets next to itself
