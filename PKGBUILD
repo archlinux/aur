@@ -207,7 +207,7 @@ prepare() {
 
   # The test proxy would get the recordings with git, from the git repository it finds above the
   # sources, so it gets them from the sources instead, in their own repository
-  cp -r "$srcdir/azure-sdk-assets-$_assetscommit/net/sdk/identity/$_nugetid/tests/SessionRecords" "sdk/identity/$_nugetid/tests/"
+  cp -R "$srcdir/azure-sdk-assets-$_assetscommit/net/sdk/identity/$_nugetid/tests/SessionRecords" "sdk/identity/$_nugetid/tests/"
   rm "sdk/identity/$_nugetid/assets.json"
   git init --quiet .
 }
