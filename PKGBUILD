@@ -3,12 +3,13 @@
 pkgname=inotify-ada
 epoch=1
 pkgver=2.0.1
-pkgrel=2
+pkgrel=3
 
 pkgdesc='An Ada 2012 library to monitor filesystem events using the Linux inotify API.'
 url=https://github.com/onox/inotify-ada
 arch=(x86_64)
 license=(Apache-2.0)
+options=(!lto)   # The static library would otherwise ship slim LTO objects, which makepkg strips.
 
 depends=(gcc-ada)
 makedepends=(gprbuild alire)
@@ -26,7 +27,13 @@ build()
     #
     mkdir -p alire-settings
     alr -n --settings="$PWD/alire-settings" settings --global --set index.auto_community false
-    alr -n --settings="$PWD/alire-settings" build --release     # Builds inotify.gpr and monitor.gpr.
+    # Pass makepkg's flags. Alire's generated config puts ADAFLAGS before the release profile's switches.
+    #
+    local _ada_flags="${CFLAGS//-Wformat}"
+    _ada_flags="${_ada_flags//-Werror=format-security}"
+
+    ADAFLAGS="$_ada_flags" \
+    alr -n --settings="$PWD/alire-settings" build --release -- -largs $LDFLAGS     # Builds inotify.gpr and monitor.gpr.
 }
 
 
