@@ -6,7 +6,7 @@
 _pkgname=opentubex
 _ghurl='https://github.com/OpenTubeX/OpenTubeX'
 pkgname=${_pkgname}-bin
-pkgver=0.38.5
+pkgver=0.38.6
 pkgrel=1
 pkgdesc="A highly customizable, privacy-focused desktop YouTube client"
 arch=('x86_64' 'aarch64')
@@ -32,5 +32,5 @@ package() {
     ln -s "/opt/OpenTubeX/$_pkgname" "$pkgdir/usr/bin/$_pkgname"
 }
 
-sha256sums_x86_64=('12af69dcafbe153ab15cd84bb0477e478bbd5ca3c35e90cb7f712e2e6d1b493d')
-sha256sums_aarch64=('274d24b3c69fc28cf9d0979b633c53119b589ec3197433ba14fdc7ce4fc57966')
+sha256sums_x86_64=('696b6a1eca2d5e7077bcee531ca0ed13491eb8b5ad0b8d6a66dd9fa9e9270ea4')
+sha256sums_aarch64=('c3aeb9f6d7e70718944f9d28a1e6cde4f8ea6847b9d1c8199dd3879162e8b897')
