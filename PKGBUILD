@@ -20,8 +20,8 @@ makedepends=(
   dotnet-vs-validation
   jq
 )
-# The commit the packages were published from (tag v0.19.11). OmniSharp.Extensions.JsonRpc.Generators
-# 0.19.11 was published from an earlier commit, only CI and dependency versions changed since.
+# The commit the packages were published from. OmniSharp.Extensions.JsonRpc.Generators 0.19.11 was
+# published from an earlier commit, only CI and dependency versions changed since.
 _commit="a601a66c59e570d297e83987aff79038c5449724"
 # The assertions of the tests, see prepare()
 _awesomeassertionsver=9.6.0
