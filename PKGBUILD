@@ -11,7 +11,7 @@ arch=('x86_64')
 url="https://github.com/c2i-junia/$pkgname"
 license=('MIT' 'CC BY-SA-4.0')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('5c9173396429072f514e944867b9ca4ee274c3ed17f5b5d9a79179a5fb5af0f8')
+sha256sums=('2ec33c3a13cd524452e568391fc8b5dc981cf6e447978a0cc150aae5b38e7cca')
 depends=('gcc-libs' 'vulkan-driver' 'vulkan-icd-loader' 'alsa-lib')
 makedepends=('rustup' 'just' 'git' 'bash' 'mold' 'clang' 'vulkan-tools')
 
