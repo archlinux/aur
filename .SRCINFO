@@ -1,6 +1,6 @@
 pkgbase = gora-desktop-bin
 	pkgdesc = Desktop workspace for AI agents (Claude Code, Codex and others): chats, projects, notes and server in one window
-	pkgver = 0.0.114
+	pkgver = 0.0.115
 	pkgrel = 1
 	url = https://github.com/coytx/gora
 	arch = x86_64
@@ -19,12 +19,12 @@ pkgbase = gora-desktop-bin
 	optdepends = libappindicator-gtk3: tray icon
 	provides = gora-desktop
 	conflicts = gora-desktop
-	noextract = LICENSE-0.0.114
+	noextract = LICENSE-0.0.115
 	options = !strip
 	options = !debug
-	source = gora-desktop-bin-0.0.114.deb::https://github.com/coytx/gora/releases/download/v0.0.114/Gora-0.0.114-linux-amd64.deb
-	source = LICENSE-0.0.114::https://raw.githubusercontent.com/coytx/gora/v0.0.114/LICENSE
-	sha256sums = 5741011551c6d9e5518bd9b678d34c24b16f778d8987d3660258284511b68afa
+	source = gora-desktop-bin-0.0.115.deb::https://github.com/coytx/gora/releases/download/v0.0.115/Gora-0.0.115-linux-amd64.deb
+	source = LICENSE-0.0.115::https://raw.githubusercontent.com/coytx/gora/v0.0.115/LICENSE
+	sha256sums = b1b8fa97d7810ff6ea7883a4e3aa39387dbc528b21a05f232c3e498cb9c9ac03
 	sha256sums = 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
 
 pkgname = gora-desktop-bin
