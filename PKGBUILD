@@ -1,7 +1,7 @@
 # Maintainer: SHORiN-KiWATA <fcl709@outlook.com>
 pkgname=chwd-arch-git
 pkgver=1.21.0.r60.gaf91727
-pkgrel=1
+pkgrel=2
 pkgdesc="CachyOS Hardware Detection Tool Forked for standard Arch Linux"
 arch=(x86_64)
 url="https://github.com/SHORiN-KiWATA/chwd"
@@ -54,9 +54,11 @@ package() {
   install -Dm755 "target/release/chwd" "$pkgdir/usr/bin/chwd"
   install -Dm755 scripts/chwd "$pkgdir"/var/lib/chwd/scripts/chwd
 
-  install -Dm644 target/release/build/chwd-*/out/chwd.bash "$pkgdir/usr/share/bash-completion/completions/chwd"
-  install -Dm644 target/release/build/chwd-*/out/chwd.fish "$pkgdir/usr/share/fish/vendor_completions.d/chwd.fish"
-  install -Dm644 target/release/build/chwd-*/out/_chwd "$pkgdir/usr/share/zsh/site-functions/_chwd"
+  local out_dir
+  out_dir=$(dirname "$(find target/release/build -path '*/chwd*/out/chwd.bash' -print -quit)")
+  install -Dm644 "$out_dir/chwd.bash" "$pkgdir/usr/share/bash-completion/completions/chwd"
+  install -Dm644 "$out_dir/chwd.fish" "$pkgdir/usr/share/fish/vendor_completions.d/chwd.fish"
+  install -Dm644 "$out_dir/_chwd" "$pkgdir/usr/share/zsh/site-functions/_chwd"
 
   install -d -m755 "$pkgdir"/var/lib/chwd/{db,local}/pci
 
