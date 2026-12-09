@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=edgevpn-bin
-pkgver=0.37.4
+pkgver=0.37.7
 pkgrel=1
 pkgdesc="sailboat: The immutable, decentralized, statically built p2p VPN without any central server and automatic discovery! Create decentralized introspectable tunnels over p2p with shared tokens"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/edgevpn-v${pkgver}-Linux-x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/edgevpn-v${pkgver}-Linux-arm64.tar.gz")
-sha256sums_x86_64=('684df91b964fffd04bc505c76ddb812570184a28b6d3ae396d6f846590b580e6')
-sha256sums_aarch64=('c45fa250bda54aedf1a5690782deb0e7747f0dce1adf1d5164530dc4a5c70bae')
+sha256sums_x86_64=('476ce26efaf5b8ea025df4ccb76d715c1e7a497c0c7d630c3108dbbffcd37bf9')
+sha256sums_aarch64=('290d493f2e079535b36379e1af03bf48f06ef79081ee412ae631a1c20e09b0a7')
 
 package() {
   install -Dm755 "edgevpn" "${pkgdir}/usr/bin/edgevpn"
