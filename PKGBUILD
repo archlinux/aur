@@ -2,7 +2,7 @@
 # Contributor: Jonas Nyrén <jonas.nyren*mindkiller.com>
 
 pkgname=sidplayfp
-pkgver=3.2.3
+pkgver=3.3.0
 pkgrel=1
 pkgdesc="Sidplay2 fork with improved filter emulation"
 arch=('x86_64')
@@ -12,7 +12,7 @@ depends=('libsidplayfp' 'alsa-lib' 'gcc-libs' 'glibc' 'mpg123')
 optdepends=('libpulse')
 source=("${pkgname}-${pkgver}.tar.gz"::"${url}/archive/refs/tags/v${pkgver}.tar.gz")
 
-sha256sums=('0bcea7273fba0de3dea7878601b37757be5a885b748d6de5b4737c6c97accf48')
+sha256sums=('12c69fe91112b7c169dd84e612220e48915650d99a547bbf7617d8b6a93949d3')
 
 prepare() {
   cd ${srcdir}/${pkgname}-${pkgver}
