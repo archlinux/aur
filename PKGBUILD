@@ -1,14 +1,14 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: Apache-2.0
 # Maintainer: Kaz Walker <me@kazatron.com>
 pkgname=nexus-virt
-pkgver=0.9.0
+pkgver=0.10.0
 pkgrel=1
-pkgdesc='Lightweight VM lifecycle daemon for containerd and Kata Containers'
+pkgdesc='VM lifecycle daemon for containerd and Kata Containers, and a cluster job scheduler'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Work-Fort/Nexus'
-license=('GPL-3.0-or-later')
+license=('Apache-2.0')
 depends=('containerd' 'cni-plugins-bin' 'coredns' 'kata-all-bin')
-makedepends=('go')
+makedepends=('go' 'nodejs' 'pnpm')
 install=nexus-virt.install
 backup=('etc/kata-containers/configuration.toml')
 
@@ -22,7 +22,7 @@ source_aarch64=("https://github.com/prometheus/node_exporter/releases/download/v
               "https://github.com/Work-Fort/Anvil/releases/download/v${_anvil_kernel_ver}/Image-${_anvil_kernel_ver}-aarch64.xz")
 noextract=("vmlinux-${_anvil_kernel_ver}-x86_64.xz"
            "Image-${_anvil_kernel_ver}-aarch64.xz")
-sha256sums=('1459b2e00af05011dea0a2d7517aa03ba3c1ca12d30b2dd48f2c7c0c4aabdcd3')
+sha256sums=('f6f77e46e35792774a7a5623afef5a2754de048b60046c2a70c7a4e4c9d3674f')
 sha256sums_x86_64=('c46e5b6f53948477ff3a19d97c58307394a29fe64a01905646f026ddc32cb65b'
                    '6f12bb335921fdc1334c288e52ad7cbf60c10ceabc6a0d0c8ad10f55d66eadef')
 sha256sums_aarch64=('de69ec8341c8068b7c8e4cfe3eb85065d24d984a3b33007f575d307d13eb89a6'
@@ -41,7 +41,10 @@ build() {
     rm -f mise.toml .mise.toml
     export CGO_ENABLED=0
     _ver="${pkgver}-aur"
-    go build -trimpath -ldflags "-s -w -X github.com/Work-Fort/Nexus/cmd.Version=${_ver}" -o nexus
+    # the scheduler's web page, embedded in nexus by -tags ui
+    (cd scheduler/web && pnpm install --frozen-lockfile --store-dir "${srcdir}/pnpm-store" && pnpm exec vite build)
+    go build -tags ui -trimpath -ldflags "-s -w -X github.com/Work-Fort/Nexus/cmd.Version=${_ver}" -o nexus
+    go build -trimpath -ldflags "-s -w" -o nexus-amdgpu-clocks ./scheduler/cmd/nexus-amdgpu-clocks/
     go build -trimpath -ldflags "-s -w -X main.Version=${_ver}" -o nexusctl ./cmd/nexusctl/
     go build -trimpath -ldflags "-s -w" -o nexus-netns ./cmd/nexus-netns/
     go build -trimpath -ldflags "-s -w" -o nexus-cni-exec ./cmd/nexus-cni-exec/
@@ -59,7 +62,13 @@ package() {
     install -Dm755 nexus-quota "${pkgdir}/usr/bin/nexus-quota"
     install -Dm755 nexus-btrfs "${pkgdir}/usr/bin/nexus-btrfs"
     install -Dm755 nexus-dns "${pkgdir}/usr/bin/nexus-dns"
+    # The scheduler's root helper for GPU clocks (gpu_clocks.driver: amdgpu). It runs through
+    # sudo; the sudoers rule is the operator's to add, and scheduler.gpu_clocks.amdgpu.helper
+    # must name this path.
+    install -Dm755 nexus-amdgpu-clocks "${pkgdir}/usr/lib/nexus/nexus-amdgpu-clocks"
     install -Dm644 dist/nexus.service "${pkgdir}/usr/lib/systemd/user/nexus.service"
+    sed -i 's|^ExecStart=%h/.local/bin/nexus |ExecStart=/usr/bin/nexus |' "${pkgdir}/usr/lib/systemd/user/nexus.service"
+    grep -q '^ExecStart=/usr/bin/nexus daemon$' "${pkgdir}/usr/lib/systemd/user/nexus.service"
     install -dm750 "${pkgdir}/etc/polkit-1/rules.d"
     install -m644 dist/49-nexus-resolved.rules "${pkgdir}/etc/polkit-1/rules.d/49-nexus-resolved.rules"
 
