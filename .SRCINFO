@@ -1,6 +1,6 @@
 pkgbase = pi-ext-mempalace
 	pkgdesc = MemPalace durable memory extension for pi coding agent — structured memories, knowledge graph, session hooks, and cross-wing navigation
-	pkgver = 0.4.1
+	pkgver = 0.4.2
 	pkgrel = 1
 	url = https://github.com/evertvorster/pi-ext-mempalace
 	install = pi-ext.install
@@ -9,7 +9,7 @@ pkgbase = pi-ext-mempalace
 	depends = pi-coding-agent
 	depends = python
 	depends = python-mempalace
-	source = pi-ext-mempalace-0.4.1.tar.gz::https://github.com/evertvorster/pi-ext-mempalace/archive/v0.4.1.tar.gz
-	sha256sums = e8c63abb385da23621ab61bb2db9aa6c400c9263fef4b24b9eaea3207afedeec
+	source = pi-ext-mempalace-0.4.2.tar.gz::https://github.com/evertvorster/pi-ext-mempalace/archive/v0.4.2.tar.gz
+	sha256sums = ae756ce86bb6601de9ee95c24513d4c03473c900d17f2c483d6d753ab5212f58
 
 pkgname = pi-ext-mempalace
