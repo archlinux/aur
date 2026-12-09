@@ -1,7 +1,7 @@
 pkgbase = gnatcoll-postgres
 	pkgdesc = GNAT Components Collection - Postgres database support.
 	pkgver = 27.0w
-	pkgrel = 4
+	pkgrel = 5
 	epoch = 1
 	url = https://github.com/AdaCore/gnatcoll-db
 	arch = x86_64

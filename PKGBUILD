@@ -4,7 +4,7 @@
 pkgname=gnatcoll-postgres
 pkgdesc='GNAT Components Collection - Postgres database support.'
 pkgver=27.0w
-pkgrel=4
+pkgrel=5
 epoch=1
 
 _repo_name=gnatcoll-db
@@ -26,13 +26,14 @@ build()
 {
     cd $srcdir/$_source_dir/postgres
 
-    # Rid flags not used by Ada.
+    # Pass makepkg's flags: CFLAGS as they are for the C code (postgres_support.c), and without the C-only format
+    # warnings for Ada.
     #
-    CFLAGS="${CFLAGS//-Wformat}"
-    CFLAGS="${CFLAGS//-Werror=format-security}"
+    local _ada_flags="${CFLAGS//-Wformat}"
+    _ada_flags="${_ada_flags//-Werror=format-security}"
 
     make setup BUILD=PROD prefix=/usr
-    make -j1 GPRBUILD_OPTIONS="-R -cargs $CFLAGS -largs $LDFLAGS -gargs"
+    make -j1 GPRBUILD_OPTIONS="-R -cargs:Ada $_ada_flags -cargs:C $CFLAGS -largs $LDFLAGS -gargs"
 }
 
 
