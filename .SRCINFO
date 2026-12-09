@@ -1,6 +1,6 @@
 pkgbase = openshot
 	pkgdesc = An award-winning free and open-source video editor
-	pkgver = 4.1.1
+	pkgver = 4.3.0
 	pkgrel = 1
 	url = https://www.openshot.org
 	arch = any
@@ -10,7 +10,8 @@ pkgbase = openshot
 	makedepends = python-setuptools
 	makedepends = python-wheel
 	depends = hicolor-icon-theme
-	depends = libopenshot=1.1.1
+	depends = libopenshot=1.3.0
+	depends = pyside6
 	depends = python
 	depends = python-certifi
 	depends = python-defusedxml
@@ -21,8 +22,9 @@ pkgbase = openshot
 	depends = python-pyqt6
 	depends = python-requests
 	depends = qt6-scxml
-	source = openshot-4.1.1.tar.gz::https://github.com/OpenShot/openshot-qt/archive/v4.1.1.tar.gz
-	sha512sums = 087de5f96885d1d4c8e705ee013ec86d885db3e29716e890aa578266f5c93816bb74c4658293a23e8047585e9ec680c59dcce97462b0f6d881467319ed81aebb
-	b2sums = 273e5a6ceb512846ecf9efd7f3be6c82ec8daf164d25e32dda56cafd5d7339ff42ef39e11882668785e1af4ee44c80a767273dd19f51c1365c3e8c818b31937c
+	depends = shiboken6
+	source = openshot-4.3.0.tar.gz::https://github.com/OpenShot/openshot-qt/archive/v4.3.0.tar.gz
+	sha512sums = 78d8f4acac244564c79cfcd533ea9b4f9ef0d142a9aa05a590199b4faac6154496a2c840fa5307d4c9b612be66404b9a58543e7f4d1baf09311956d8957eb8e2
+	b2sums = a50063420a642a9339601a70abd30b86de59ca9907583f603c74f533c1d9e2bdabbef5f3ae8c9db6249dd92759fc0fbdb2501caa847276b11b31ea45d235f2f0
 
 pkgname = openshot
