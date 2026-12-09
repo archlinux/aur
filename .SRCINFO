@@ -1,7 +1,7 @@
 pkgbase = strata-rocm-gfx90a-git
 	pkgdesc = Strata inference engine (OpenAI/Anthropic-compatible API), experimental gfx90a (MI210) HIP build
 	pkgver = 0.2.17.r3.3142b66b9
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/wujian47/strata-gfx90a
 	arch = x86_64
 	license = MIT

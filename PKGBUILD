@@ -12,7 +12,7 @@ pkgname=strata-rocm-gfx90a-git
 _engine_commit=3142b66b96e9c0e775e30f620b11b191a1427c2a
 _patch_commit=255163519413a29ca7a4f372d71e5112e490adef
 pkgver=0.2.17.r3.3142b66b9
-pkgrel=1
+pkgrel=2
 pkgdesc='Strata inference engine (OpenAI/Anthropic-compatible API), experimental gfx90a (MI210) HIP build'
 arch=('x86_64')
 url='https://github.com/wujian47/strata-gfx90a'
@@ -62,25 +62,18 @@ prepare() {
 build() {
   cd "$srcdir/strata-engine/engine"
   # hip-gfx90a-tests inherits the M1 engine config (STRATA_HIP_GFX90A=ON,
-  # HIP arch gfx90a, portable AVX2 CPU baseline) and adds the host-only
-  # device policy test used by check(). Only the engine targets plus that
-  # test are compiled here; the GPU parity targets need a real MI210 and
-  # are validated separately (see strata-gfx90a-usage.md).
+  # HIP arch gfx90a, portable AVX2 CPU baseline). Only the engine targets
+  # are compiled here — tests are disabled, so the host-only
+  # hip_device_policy_test target the preset ships is not built; the GPU
+  # parity targets need a real MI210 and are validated separately (see
+  # strata-gfx90a-usage.md).
   cmake --preset hip-gfx90a-tests \
     -DCMAKE_C_COMPILER=/opt/rocm/llvm/bin/clang \
     -DCMAKE_CXX_COMPILER=/opt/rocm/llvm/bin/clang++ \
     -DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++ \
     -DCMAKE_HIP_COMPILER_ROCM_ROOT=/opt/rocm \
     -DCMAKE_PREFIX_PATH=/opt/rocm
-  cmake --build --preset hip-gfx90a-tests --target strata strata-device hip_device_policy_test
-}
-
-check() {
-  cd "$srcdir/strata-engine/engine"
-  # Host-only policy test — the same one the patch repo's CI runs without
-  # a GPU. GPU parity tests need real hardware and are not part of the
-  # package build.
-  ./build/hip-gfx90a-tests/hip_device_policy_test
+  cmake --build --preset hip-gfx90a-tests --target strata strata-device
 }
 
 package() {
