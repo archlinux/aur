@@ -1,8 +1,8 @@
 # Maintainer: Cody Marsengill <cod.e.codes.dev@gmail.com>
 pkgname=marchat-bin
-pkgver=1.3.8
+pkgver=1.3.9
 pkgrel=1
-_pkgtag=v1.3.8
+_pkgtag=v1.3.9
 pkgdesc='Terminal chat with WebSockets (official release binaries)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Cod-e-Codes/marchat'
@@ -11,8 +11,8 @@ options=('!strip')
 depends=('glibc')
 source_x86_64=("marchat-${_pkgtag}-linux-amd64.zip::https://github.com/Cod-e-Codes/marchat/releases/download/${_pkgtag}/marchat-${_pkgtag}-linux-amd64.zip")
 source_aarch64=("marchat-${_pkgtag}-linux-arm64.zip::https://github.com/Cod-e-Codes/marchat/releases/download/${_pkgtag}/marchat-${_pkgtag}-linux-arm64.zip")
-sha256sums_x86_64=('47c6f14b650880115ea090a25a36fd1b746ff227b85d1f2f834fc459638f60b1')
-sha256sums_aarch64=('58cceeb97bf609c8a3b08c54032fb9d09baf87e3ad872a99b0e472c0502af7f7')
+sha256sums_x86_64=('f1c656772404c00316ee4b4192191448c1f1362c139c19f7ad6651b766608c21')
+sha256sums_aarch64=('061930f00aba62090ce4c4dd5c2488c2656af8e5cab7725016656fb3155d2ee4')
 
 package() {
   if [[ $CARCH == x86_64 ]]; then
