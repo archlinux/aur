@@ -1,6 +1,6 @@
 pkgbase = animathio-bin
 	pkgdesc = AniMathIO revolutionizes the creation of mathematical videos, tailored for educators, students, and professionals seeking to bring complex concepts to life.
-	pkgver = 2.9.1
+	pkgver = 2.10.0
 	pkgrel = 1
 	url = https://animathio.com/
 	arch = x86_64
@@ -8,11 +8,11 @@ pkgbase = animathio-bin
 	depends = libxkbcommon-x11
 	depends = alsa-lib
 	depends = hicolor-icon-theme
-	provides = animathio=2.9.1
+	provides = animathio=2.10.0
 	conflicts = animathio
-	source = animathio-2.9.1-x86_64.deb::https://github.com/AniMathIO/AniMathIO/releases/download/v2.9.1/AniMathIO_2.9.1_amd64.deb
-	source = LICENSE-2.9.1::https://raw.githubusercontent.com/AniMathIO/AniMathIO/v2.9.1/LICENSE
-	sha256sums = 22167d94973c68e2608882679fddd1bc0b98b86fac4376cd073b845d5c69269d
+	source = animathio-2.10.0-x86_64.deb::https://github.com/AniMathIO/AniMathIO/releases/download/v2.10.0/AniMathIO_2.10.0_amd64.deb
+	source = LICENSE-2.10.0::https://raw.githubusercontent.com/AniMathIO/AniMathIO/v2.10.0/LICENSE
+	sha256sums = cd165d819e714633662bc5e8c3c42c39f3a6a845c054cd1f0f481f02409dac5e
 	sha256sums = 48f6289b2552d107a41350b2ee3339010373d1e0dd59834b4c7de5ecab96df72
 
 pkgname = animathio-bin
