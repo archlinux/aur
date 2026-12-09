@@ -1,94 +1,185 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=converse
 _pkgname=Converse
-pkgver=0.2.3
+pkgver=0.2.4
 _electronversion=33
 _nodeversion=20
 pkgrel=1
-pkgdesc="Desktop app to chat and create tasks with various LLMs.(Use system-wide electron)"
+pkgdesc="Desktop app to chat and create tasks with various LLMs."
 arch=('any')
-url="https://github.com/louisdecharson/converse"
+url="https://louisdecharson.github.io/converse/"
+_ghurl="https://github.com/louisdecharson/converse"
 license=('MIT')
 depends=(
-    "electron${_electronversion}"
-    'python'
+	"electron${_electronversion}"
+	'python'
+	'nodejs'
 )
 makedepends=(
-    'npm'
-    'nvm'
-    'git'
-    'curl'
-    'yarn'
-    'git'
-    'libicns'
+	'npm'
+	'nvm'
+	'git'
+	'jq'
+	'yarn'
+	'git'
+	'libicns'
 )
 source=(
-    "${pkgname}-${pkgver}::git+${url}.git#tag=v${pkgver}"
-    "${pkgname}.sh"
+	"${pkgname}-${pkgver}.tar.gz::${_ghurl}/archive/refs/tags/v${pkgver}.tar.gz"
+	"${pkgname}.js"
+	"${pkgname}.sh"
 )
-sha256sums=('c19fcb2281c35e4f1fc63092d0da4e40e8f235f5885ab97d303547f4b3feb2c1'
-            'f2fe8c189974ffb9d445e9a42bd4f1d5b60185607c3fcafae79ab44be224e013')
+sha256sums=('37167f95bd96d36a50b0bd8505bebceb0a1de5b11077f85bb3b83632356eab8b'
+			'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
+			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+_get_project_dir() {
+	local _d _f _t _bt= _best= _bs=0
+	while IFS= read -r _d; do
+		_t=$(jq -er '((.dependencies // {}) + (.devDependencies // {}) + (.optionalDependencies // {}) + (.peerDependencies // {})) as $a
+			| select([$a | keys[] | select(test("^(electron|@electron-forge/|@electron/)"))] | length > 0)
+			| if (.devDependencies // {}) | has("@electron-forge/cli") then "electron-forge"
+			elif (.devDependencies // {}) | has("electron-builder") then "electron-builder"
+			elif (.devDependencies // {}) | has("electron-packager") then "electron-packager"
+			elif (.build | type) == "object" then "electron-builder" else "" end' "${_d}/package.json" 2>/dev/null) || continue
+		for _f in "${_d}"/forge.config.*; do [[ -e ${_f} ]] && _t=electron-forge; done
+		for _f in "${_d}"/electron-builder.{yml,yaml,json,json5,toml}; do [[ -e ${_f} ]] && _t=electron-builder; done
+		(( 1 + (${#_t} > 0) > _bs )) && { _best=${_d}; _bt=${_t}; _bs=$((1 + (${#_t} > 0))); }
+	done < <(find "${srcdir}" \( -name '.*' -o -name node_modules -o -name resources \) -prune -o -type f -name package.json -printf '%h\n' 2>/dev/null)
+	[[ -n ${_best} ]] || { echo "ERROR: no package.json depending on electron under ${srcdir}" >&2; return 1; }
+	[[ ${1} == tool ]] && printf '%s\n' "${_bt}" || printf '%s\n' "${_best}"
+}
 _ensure_local_nvm() {
-    local NVM_DIR="${srcdir}/.nvm"
-    source /usr/share/nvm/init-nvm.sh || [[ $? != 1 ]]
-    nvm install "${_nodeversion}"
-    nvm use "${_nodeversion}"
+	local NVM_DIR="${srcdir}/.nvm"
+	source /usr/share/nvm/init-nvm.sh || [[ $? != 1 ]]
+	nvm install "${_nodeversion}"
+	nvm use "${_nodeversion}"
+}
+_get_app_dir() {
+	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
+		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
+}
+_get_electron_version() {
+	local _v=$(find "$(_get_project_dir)" -name package.json ! -path '*/node_modules/*' -exec jq -r '.. | (.electron? // empty) | strings' {} + 2>/dev/null | sed 's/^[^0-9]*//' | grep -E '^[0-9]' | head -1 | sed 's/\..*//')
+	_v=${_v:-$(grep -hoE 'electron[@":][^0-9]*[0-9]+\.[0-9.]+' "$(_get_project_dir)"/*lock* 2>/dev/null | grep -oE '[0-9]+\.[0-9.]+' | head -1 | sed 's/\..*//')}
+	[[ "$_v" =~ ^[0-9] ]] || return 1
+	(( ${_v} == _electronversion )) && echo -e "\033[1;32mElectron version: ${_v}\033[0m" || echo -e "\033[1;31mElectron version: ${_v} (expected ${_electronversion})\033[0m"
+}
+_delete_other_arch_files() {
+	local _re='darwin|macos|android|bsd|musl|loong|riscv|win32|ia32'
+	if [[ ${CARCH} == aarch64 ]]; then
+		_re+='|x64|amd64|x86_64'
+	else
+		_re+='|arm64|aarch64|armv7'
+	fi
+	find "$(_get_app_dir)" -mindepth 1 -regextype posix-extended \
+		\( -iregex ".*/[^/]*(${_re})[^/]*\$" \
+		-o -iregex '.*/resources/(app-update\.yml|default_app\.asar)$' \
+		-o -iregex '.*/resources/(package-type|apparmor-profile)$' \
+		\) -prune -exec rm -rf {} +
+}
+_set_electron_build_env() {
+	export ELECTRON_DIST="/usr/lib/electron${_electronversion}"
+	export ELECTRON_OVERRIDE_DIST_PATH="${ELECTRON_DIST}"
+	export ELECTRON_SKIP_BINARY_DOWNLOAD=1
+	export ELECTRON_BUILDER_OFFLINE=true
+	export SYSTEM_ELECTRON_VERSION="$(<"${ELECTRON_DIST}/version")"
+}
+_set_build_cache() {
+	export HOME="${srcdir}/.home"
+	export XDG_CACHE_HOME="${HOME}/.cache"
+	export XDG_CONFIG_HOME="${HOME}/.config"
+	export XDG_DATA_HOME="${HOME}/.local/share"
+	export XDG_STATE_HOME="${HOME}/.local/state"
+	mkdir -p "${HOME}" "${XDG_CACHE_HOME}" "${XDG_CONFIG_HOME}" "${XDG_DATA_HOME}" "${XDG_STATE_HOME}"
+}
+_set_yarn_build_env() {
+	_set_build_cache
+	export YARN_CACHE_FOLDER="${HOME}/.yarn/cache" YARN_NETWORK_CONCURRENCY=32 \
+		COREPACK_HOME="${HOME}/.corepack" npm_config_cache="${HOME}/.npm_cache"
+	export COREPACK_NPM_REGISTRY="${COREPACK_NPM_REGISTRY:-${NPM_CONFIG_REGISTRY:-https://registry.npmjs.org}}"
+	export npm_config_registry="${COREPACK_NPM_REGISTRY:-${npm_config_registry:-https://registry.npmjs.org}}"
+	local _project_dir="$(_get_project_dir)" _yarnver _yarnmajor
+	local _pkgjson="${_project_dir}/package.json"
+	_yarnver="$(YARN_PKGJSON="${_pkgjson}" node -p "try { require(process.env.YARN_PKGJSON).packageManager?.split('@')[1]?.split(/[+-]/)[0] || '' } catch { '' }" 2>/dev/null || true)"
+	_yarnmajor="${_yarnver%%.*}"; _yarnmajor="${_yarnmajor:-0}"
+	mkdir -p "${YARN_CACHE_FOLDER}" "${COREPACK_HOME}" "${npm_config_cache}"
+	if [[ "${_yarnmajor}" -ge 2 ]] 2>/dev/null || [[ -f "${_project_dir}/.yarnrc.yml" ]]; then
+		export YARN_ENABLE_GLOBAL_CACHE=false YARN_ENABLE_MIRROR=false \
+			YARN_GLOBAL_FOLDER="${HOME}/.yarn/berry" YARN_NODE_LINKER=node-modules \
+			YARN_NM_MODE=hardlinks-local YARN_ENABLE_TELEMETRY=false YARN_ENABLE_SCRIPTS=true \
+			YARN_HTTP_TIMEOUT=600000 YARN_HTTP_RETRY=5 \
+			YARN_NPM_REGISTRY_SERVER="${YARN_NPM_REGISTRY_SERVER:-${NPM_CONFIG_REGISTRY:-https://registry.yarnpkg.com}}"
+		local _yarnhome="${HOME}/.yarn/install"
+		mkdir -p "${YARN_GLOBAL_FOLDER}" "${_yarnhome}"
+		if [[ -n "${_yarnver}" ]]; then
+			npm install -g "@yarnpkg/cli-dist@${_yarnver}" --prefix "${_yarnhome}" --registry "${npm_config_registry}"
+			export PATH="${_yarnhome}/bin:${PATH}"
+		fi
+	else
+		export YARN_GLOBAL_FOLDER="${HOME}/.yarn/global" YARN_LINK_FOLDER="${HOME}/.yarn/link" \
+			YARN_TEMP_FOLDER="${HOME}/.yarn/tmp" YARN_NETWORK_TIMEOUT=600000 \
+			YARN_CHILD_CONCURRENCY="$(nproc)" YARN_FROZEN_LOCKFILE=true \
+			YARN_IGNORE_ENGINES=true YARN_PRODUCTION=false \
+			YARN_REGISTRY="${NPM_CONFIG_REGISTRY:-https://registry.yarnpkg.com}"
+		mkdir -p "${YARN_GLOBAL_FOLDER}" "${YARN_LINK_FOLDER}" "${YARN_TEMP_FOLDER}"
+	fi
+	local _reg="${NPM_CONFIG_REGISTRY:-https://registry.yarnpkg.com}" _lockfile="${_project_dir}/yarn.lock"
+	_reg="${_reg%/}"
+	[[ -f "${_lockfile}" ]] && grep -q 'registry.yarnpkg.com' "${_lockfile}" && \
+		sed -i "s|https://registry.yarnpkg.com/|${_reg}/|g" "${_lockfile}" || :
+}
+makedepends+=('imagemagick')
+_generate_icons() {
+	local _src _dir _max _size
+	_src="$(_get_project_dir)/${_pkgname}_1024x1024x32.png"
+	_dir="${pkgdir}/usr/share/icons/hicolor"
+	_max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
+	for _size in 16 24 32 48 64 96 128 256 512 1024; do
+		(( _size <= _max )) || continue
+		install -d "${_dir}/${_size}x${_size}/apps"
+		magick "$_src" -background none -filter Lanczos \
+			-resize "${_size}x${_size}^" -gravity center \
+			-extent "${_size}x${_size}" -strip \
+			-define png:compression-level=9 \
+			"${_dir}/${_size}x${_size}/apps/${pkgname}.png"
+	done
 }
 prepare() {
-    cd "${srcdir}/${pkgname}-${pkgver}/app"
-    sed -i -e "
-        s/@electronversion@/${_electronversion}/g
-        s/@appname@/${pkgname}/g
-        s/@runname@/app.asar/g
-        s/@cfgdirname@/${_pkgname}/g
-        s/@options@/env ELECTRON_OZONE_PLATFORM_HINT=auto/g
-    " "${srcdir}/${pkgname}.sh"
-    _ensure_local_nvm
-    gendesk -q -f -n \
-        --pkgname="${pkgname}" \
-        --pkgdesc="${pkgdesc}" \
-        --categories="Utility" \
-        --name="${_pkgname}" \
-        --exec="${pkgname} %U"
-    export ELECTRON_SKIP_BINARY_DOWNLOAD=1
-    export SYSTEM_ELECTRON_VERSION="$(electron${_electronversion} -v | sed 's/v//g')"
-    HOME="${srcdir}/.electron-gyp"
-    mkdir -p "${srcdir}/.electron-gyp"
-    if [[ "$(curl -s ipinfo.io/country)" == *"CN"* ]]; then
-        {
-            echo -e '\n'
-            echo 'registry "https://registry.npmmirror.com"'
-            echo 'electron_mirror "https://registry.npmmirror.com/-/binary/electron/"'
-            echo 'electron_builder_binaries_mirror "https://registry.npmmirror.com/-/binary/electron-builder-binaries/"'
-            echo "cacheFolder "${srcdir}"/.yarn/cache"
-            echo "pluginsFolder "${srcdir}"/.yarn/plugins"
-            echo "globalFolder "${srcdir}"/.yarn/global"
-            echo 'useHardlinks true'
-            #echo 'buildFromSource true'
-            echo 'linkWorkspacePackages true'
-            echo 'fetchRetries 3'
-            echo 'fetchRetryTimeout 10000'
-        } >> .yarnrc
-        find ./ -type f -name "package-lock.json" -exec sed -i "s/registry.npmjs.org/registry.npmmirror.com/g" {} +
-    fi
-    sed -i "s/\"electron\": \"[^\"]*\"/\"electron\": \"${SYSTEM_ELECTRON_VERSION}\"/g" package.json
-    NODE_ENV=development    yarn install --cache-folder "${srcdir}/.yarn_cache"
-    icns2png -x icons/"${_pkgname}.icns" -o ./
+	cd "$(_get_project_dir)"
+	_get_electron_version
+	sed -i -e "
+		s/@electronversion@/${_electronversion}/g
+		s/@appname@/${pkgname}/g
+	" "${srcdir}/${pkgname}.sh"
+	gendesk -q -f -n \
+		--pkgname="${pkgname}" \
+		--pkgdesc="${pkgdesc}" \
+		--categories="Utility" \
+		--name="${_pkgname}" \
+		--exec="${pkgname} %U"
+	_ensure_local_nvm
+	_set_electron_build_env
+	_set_yarn_build_env
+	jq --arg ver "${SYSTEM_ELECTRON_VERSION}" '.devDependencies.electron = $ver' package.json > package.json.tmp && mv package.json.tmp package.json
+	icns2png -x icons/"${_pkgname}.icns" -o ./
+	export NODE_ENV=development
+	yarn install
+	icns2png -x icons/"${_pkgname}.icns" -o ./
 }
 build() {
-	cd "${srcdir}/${pkgname}-${pkgver}/app"
-	local electronDist="/usr/lib/electron${_electronversion}"
-    NODE_ENV=production     yarn electron-builder --linux dir -c.electronDist="${electronDist}"
+	cd "$(_get_project_dir)"
+	_ensure_local_nvm
+	_set_electron_build_env
+	_set_yarn_build_env
+	export NODE_ENV=production
+	yarn electron-builder --linux dir -c.electronDist="${ELECTRON_DIST}"
+	_delete_other_arch_files
 }
 package() {
-    install -Dm755 "${srcdir}/${pkgname}.sh" "${pkgdir}/usr/bin/${pkgname}"
-    install -Dm644 "${srcdir}/${pkgname}-${pkgver}/app/dist/linux-"*/resources/app.asar -t "${pkgdir}/usr/lib/${pkgname}"
-    cp -Pr --no-preserve=ownership "${srcdir}/${pkgname}-${pkgver}/app/dist/linux-"*/resources/app.asar.unpacked "${pkgdir}/usr/lib/${pkgname}"
-    _icon_sizes=(256x256 512x512 1024x1024)
-    for _icons in "${_icon_sizes[@]}";do
-        install -Dm644 "${srcdir}/${pkgname}-${pkgver}/app/${_pkgname}_${_icons}x32.png" \
-            "${pkgdir}/usr/share/icons/hicolor/${_icons}/apps/${pkgname}.png"
-    done
-    install -Dm644 "${srcdir}/${pkgname}-${pkgver}/app/${pkgname}.desktop" -t "${pkgdir}/usr/share/applications"
-    install -Dm644 "${srcdir}/${pkgname}-${pkgver}/app/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
+	install -Dm755 "${srcdir}/${pkgname}.sh" "${pkgdir}/usr/bin/${pkgname}"
+	install -Dm644 "${srcdir}/${pkgname}.js" -t "${pkgdir}/usr/lib/${pkgname}"
+	cp -a "$(_get_app_dir)/resources/." "${pkgdir}/usr/lib/${pkgname}/"
+	_generate_icons
+	install -Dm644 "$(_get_project_dir)/${pkgname}.desktop" -t "${pkgdir}/usr/share/applications"
+	install -Dm644 "$(_get_project_dir)/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }
