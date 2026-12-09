@@ -2,7 +2,7 @@
 
 _pkgbase=penpot
 pkgname=(penpot penpot-exporter penpot-frontend penpot-mcp)
-pkgver=2.19.3
+pkgver=2.20.0
 pkgrel=1
 pkgdesc="The open-source design tool for design and code collaboration "
 arch=('x86_64')
@@ -28,7 +28,7 @@ source=(
 )
 noextract=($pkgname-$pkgver.tgz)
 sha256sums=(
-  'c59f0949fd275a2c1185dee5a47adc665b028b202f818f292fe46ed3cb57e716'
+  '5debaf2fe1d6a0ecf76ecf1b47433e358ca219e24f94e72ce8e1d23f3a46022f'
   '4b82b8a79d8a143fd8a6e4473447f8946c095e2617ba5fcba4cb5b1fdd840c2c'
   '53f27ccf4098d59faf8fe09f5a9abedef4287281cbd9fbdeb6afdee60838f1e7'
   '828087c8fab14fb481b4bd01d92f47e9ecc9c07551a7a873bcfbafd1e3644afb'
@@ -44,7 +44,7 @@ sha256sums=(
 build() {
   export RUSTUP_HOME=${srcdir}/.rustup
   export CARGO_HOME=${srcdir}/.cargo
-  export RUST_VERSION=1.91.0
+  export RUST_VERSION=1.99.0
   export JAVA_HOME=/usr/lib/jvm/$(archlinux-java status | grep -o "[^ ]*-$_jdkver-[^ ]*" | head -n 1 | tr -d '[:space:]')/
   export PATH="$JAVA_HOME/bin/:/usr/lib/emscripten:$PATH"
   export EMSDK=$PWD/emsdk-${_emsdkver}/
