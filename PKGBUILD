@@ -1,7 +1,7 @@
 # Maintainer: Eyad Sibai <eyadsibai at users dot noreply dot github dot com>
 pkgname=beam-tv-git
 _pkgname=beam-tv
-pkgver=r81.1d03ab4
+pkgver=r86.c5c35f3
 pkgrel=1
 pkgdesc="Beam: control LG, Samsung, Android/Google and DLNA TVs, Sonos, casting and a wireless 4K second screen from Linux"
 arch=('any')
@@ -40,7 +40,7 @@ package() {
   # so they live together under /usr/lib and /usr/bin holds links to them.
   local lib="$pkgdir/usr/lib/$_pkgname"
   install -Dm755 -t "$lib/bin" .local/bin/*
-  install -Dm644 -t "$lib/share/beam" .local/share/beam/*.py
+  install -Dm644 -t "$lib/share/beam" .local/share/beam/*.py .local/share/beam/*.html
   install -d "$pkgdir/usr/bin"
   for f in .local/bin/*; do
     ln -s "/usr/lib/$_pkgname/bin/${f##*/}" "$pkgdir/usr/bin/${f##*/}"
