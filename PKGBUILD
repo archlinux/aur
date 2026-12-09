@@ -1,7 +1,7 @@
 # Maintainer: Aleš Dvoršak (AUR: elabjer)
 
 pkgname=studio-one-8
-pkgver=8.2.1.115414
+pkgver=8.2.2.115879
 pkgrel=1
 pkgdesc='Fender Studio Pro 8 digital audio workstation (formerly PreSonus Studio One)'
 arch=('x86_64')
@@ -37,7 +37,7 @@ conflicts=(
 options=('!strip')
 source=('studio-one-8.sh')
 source_x86_64=(
-  "studiopro8-${pkgver}.deb::https://studioone-content-r2.presonusmusic.com/studiopro/821RC1IMP8CT/studiopro8-${CARCH}.deb"
+  "studiopro8-${pkgver}.deb::https://studioone-content-r2.presonusmusic.com/studiopro/822RC1ED1T0R/studiopro8-${CARCH}.deb"
   "ffmpeg8-8.1.2-10-${CARCH}.pkg.tar.zst::https://archive.archlinux.org/packages/f/ffmpeg/ffmpeg-2%3A8.1.2-10-${CARCH}.pkg.tar.zst"
   "x265-4.2-2-${CARCH}.pkg.tar.zst::https://archive.archlinux.org/packages/x/x265/x265-4.2-2-${CARCH}.pkg.tar.zst"
   "libbluray-1.4.1-1-${CARCH}.pkg.tar.zst::https://archive.archlinux.org/packages/l/libbluray/libbluray-1.4.1-1-${CARCH}.pkg.tar.zst"
@@ -50,7 +50,7 @@ noextract=(
 )
 sha256sums=('1840eafebe28cb020c14ccf7d6947ba75559a72d9da5abe793ffc0e5539032c2')
 sha256sums_x86_64=(
-  '767f5129af9bc6646900bc75b426281b35bd5a685530e7423ad206a9575fac36'
+  'a39e91e1d2cd60b8106ea393e615c5b11c7994ca1bf2223bed8c4b9148582a4e'
   'a62451d12a395b95f4c15fb17b911367a97767a84ec2d86a596e0e603cf19fb7'
   'b45049a2d75051af6d2abd4b643d246a03d3f0e4ae466bfe800ec38cfe558b8f'
   'cc41033e93382c2529d23f8cdbe776385a6f3f409769198e7589d2058fca8853'
