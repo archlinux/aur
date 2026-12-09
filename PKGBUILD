@@ -78,7 +78,10 @@ depends=(
 # An attachment opens with gio open, once gio info has told its kind
 # from the shared MIME database (glib2 does not depend on it). kde-open
 # is tried only where gio is missing, which kde-cli-tools rules out
-# (qt6-base needs glib2). xdg-open only shows the data folder.
+# (qt6-base needs glib2). xdg-open never opens a file, but it comes
+# first for links, the sign-in pages and the data folder. gio open
+# stands in where it is missing, yet only xdg-open hands the browser
+# the window's activation token, which brings the browser to the front.
 # Printing runs CUPS's lp and lpstat, which come with cups, not with
 # libcups; Save as PDF needs neither. GNOME Online Accounts is asked
 # over D-Bus, with no GNOME library.
@@ -103,7 +106,7 @@ optdepends=(
   'shared-mime-info: tell attachment kinds apart, needed to open them'
   'vulkan-driver: Vulkan rendering (falls back to OpenGL/EGL without one)'
   'xdg-desktop-portal: native open and save dialogs'
-  'xdg-utils: show the data folder (File > Info) with xdg-open'
+  'xdg-utils: open links, sign-in pages and the data folder with xdg-open'
 )
 provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname")

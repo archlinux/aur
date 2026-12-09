@@ -47,7 +47,7 @@ pkgbase = mailcraft-bin
 	optdepends = shared-mime-info: tell attachment kinds apart, needed to open them
 	optdepends = vulkan-driver: Vulkan rendering (falls back to OpenGL/EGL without one)
 	optdepends = xdg-desktop-portal: native open and save dialogs
-	optdepends = xdg-utils: show the data folder (File > Info) with xdg-open
+	optdepends = xdg-utils: open links, sign-in pages and the data folder with xdg-open
 	provides = mailcraft=0.17.0
 	conflicts = mailcraft
 	options = !strip
