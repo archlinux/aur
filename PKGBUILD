@@ -1,7 +1,7 @@
 # Maintainer: Ingo Meyer <i.meyer@fz-juelich.de>
 
 pkgname="gr-framework"
-pkgver="0.73.27"
+pkgver="0.73.28"
 pkgrel="1"
 pkgdesc="A universal framework for cross-platform visualization applications."
 arch=("i686" "x86_64" "armv6h" "armv7h" "aarch64")
@@ -13,7 +13,7 @@ depends=("bzip2" "cairo" "fontconfig" "freetype2" "ghostscript" "glfw-x11" \
 makedepends=("cmake")
 optdepends=("ffmpeg: video support")
 source=("https://github.com/sciapp/gr/archive/v${pkgver}.tar.gz")
-sha256sums=("970cec765c4ef655b428d8af563edfadf21b733aa0530cf7e90ed18b913ee7b0")
+sha256sums=("cab04a57869e41a47211f3b282957df730356ec298be00b4b883d9624e589e10")
 
 prepare() {
     cd "${srcdir}/gr-${pkgver}" || return
