@@ -1,6 +1,6 @@
-# Maintainer: Kevin Boss <kevin dot boss at outlook dot com>
+# Maintainer: Kevin Boss <4927587+kevinboss@users.noreply.github.com>
 pkgname=haus-bin
-pkgver=0.12.1
+pkgver=0.13.0
 pkgrel=1
 pkgdesc="Command-line interface for Home Assistant"
 arch=('x86_64')
@@ -10,7 +10,7 @@ provides=('haus')
 conflicts=('haus')
 options=('!strip')
 source_x86_64=("${url}/releases/download/v${pkgver}/haus-v${pkgver}-linux-x64.tar.gz")
-sha256sums_x86_64=('549d8f2f020a6015d605da7141320907666cef5e9a0e0cf993a7f04eb46133bd')
+sha256sums_x86_64=('7018834f3f3c30f18787db5cc0416345ee9bb442bf0a472af2ebcf2104a3617b')
 
 package() {
   install -Dm755 "${srcdir}/haus-v${pkgver}-linux-x64/Haus" "${pkgdir}/usr/bin/haus"
