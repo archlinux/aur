@@ -1,8 +1,8 @@
 # Maintainer: Roland Kiraly <rolandgyulakiraly at outlook dot com>
 # https://github.com/rolki-png/nordlayer-latest/tree/master
 pkgname=nordlayer
-pkgver=3.6.0
-pkgrel=3
+pkgver=3.6.1
+pkgrel=1
 pkgdesc="Proprietary secure network access client for Linux"
 arch=('x86_64')
 url="https://nordlayer.com"
@@ -14,7 +14,7 @@ backup=('etc/default/nordlayer' 'etc/nordlayer/config.hcl')
 options=('!strip' '!emptydirs')
 install=${pkgname}.install
 source_x86_64=("https://downloads.nordlayer.com/linux/latest/debian/pool/main/nordlayer_${pkgver}_amd64.deb")
-sha256sums_x86_64=('037ff798826c3a453bd77b2ccd1e811c280a4205347a4a41a4f97791c3a3a9d2')
+sha256sums_x86_64=('67d0b07e2fbffa3a3813adbf5659063285b4f5d642744c4499adca196352a062')
 
 package() {
     bsdtar -xf "${srcdir}"/data.tar.* -C "${pkgdir}"
