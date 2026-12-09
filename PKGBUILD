@@ -3,7 +3,7 @@
 # 同じタグの Release から同版で出す (#1106)。sha256sums は release.yml が実値で埋める
 pkgbase=misskey-notedeck-bin
 pkgname=('misskey-notedeck-bin' 'notecli-bin')
-pkgver=1.111.2
+pkgver=1.111.3
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/notedeck-dev/notedeck'
@@ -13,8 +13,8 @@ source=("${pkgbase}-${pkgver}.tar.gz::https://github.com/notedeck-dev/notedeck/r
         "notedeck.desktop"
         "notedeck-icon-128.png::https://raw.githubusercontent.com/notedeck-dev/notedeck/v${pkgver}/src-tauri/icons/128x128.png"
         "notedeck-icon-32.png::https://raw.githubusercontent.com/notedeck-dev/notedeck/v${pkgver}/src-tauri/icons/32x32.png")
-sha256sums=('5150f839d1986051319acbec8b953dabf0820d2162416be735f32f0843fe586c'
-            'e2e89b30e365f3308aa53bfa8367bfad53b60d668ade75e17de72a0e6b4f4472'
+sha256sums=('c285461af0846db4231f4655373e5163ce58fb624acd53ca7b5cba477c51b8b1'
+            'fc039f978f108bf3c8e2a8f983fc5bca7d2b33604cebc5c083d518e9ceedf207'
             '402b528d0bc1d1747ad0aba623994ab4b3efa24ad3877c80bb9c8e31d2775ba5'
             'f31f9c3a4ac14b8aebadbf1ed1b0d0c094287192c86da8116c95728f4c152d37'
             '59c3cbdc2e85c927a8d95a09c07790e518caaf6bd7d9ef403abefe35893d743f')

@@ -1,16 +1,16 @@
 pkgbase = misskey-notedeck-bin
-	pkgver = 1.111.2
+	pkgver = 1.111.3
 	pkgrel = 1
 	url = https://github.com/notedeck-dev/notedeck
 	arch = x86_64
 	license = AGPL-3.0-or-later
-	source = misskey-notedeck-bin-1.111.2.tar.gz::https://github.com/notedeck-dev/notedeck/releases/download/v1.111.2/NoteDeck-1.111.2-linux-x64.tar.gz
-	source = notecli-1.111.2-linux-amd64::https://github.com/notedeck-dev/notedeck/releases/download/v1.111.2/notecli-1.111.2-linux-amd64
+	source = misskey-notedeck-bin-1.111.3.tar.gz::https://github.com/notedeck-dev/notedeck/releases/download/v1.111.3/NoteDeck-1.111.3-linux-x64.tar.gz
+	source = notecli-1.111.3-linux-amd64::https://github.com/notedeck-dev/notedeck/releases/download/v1.111.3/notecli-1.111.3-linux-amd64
 	source = notedeck.desktop
-	source = notedeck-icon-128.png::https://raw.githubusercontent.com/notedeck-dev/notedeck/v1.111.2/src-tauri/icons/128x128.png
-	source = notedeck-icon-32.png::https://raw.githubusercontent.com/notedeck-dev/notedeck/v1.111.2/src-tauri/icons/32x32.png
-	sha256sums = 5150f839d1986051319acbec8b953dabf0820d2162416be735f32f0843fe586c
-	sha256sums = e2e89b30e365f3308aa53bfa8367bfad53b60d668ade75e17de72a0e6b4f4472
+	source = notedeck-icon-128.png::https://raw.githubusercontent.com/notedeck-dev/notedeck/v1.111.3/src-tauri/icons/128x128.png
+	source = notedeck-icon-32.png::https://raw.githubusercontent.com/notedeck-dev/notedeck/v1.111.3/src-tauri/icons/32x32.png
+	sha256sums = c285461af0846db4231f4655373e5163ce58fb624acd53ca7b5cba477c51b8b1
+	sha256sums = fc039f978f108bf3c8e2a8f983fc5bca7d2b33604cebc5c083d518e9ceedf207
 	sha256sums = 402b528d0bc1d1747ad0aba623994ab4b3efa24ad3877c80bb9c8e31d2775ba5
 	sha256sums = f31f9c3a4ac14b8aebadbf1ed1b0d0c094287192c86da8116c95728f4c152d37
 	sha256sums = 59c3cbdc2e85c927a8d95a09c07790e518caaf6bd7d9ef403abefe35893d743f
@@ -22,7 +22,7 @@ pkgname = misskey-notedeck-bin
 	depends = libayatana-appindicator
 	depends = librsvg
 	depends = glib-networking
-	optdepends = notecli-bin=1.111.2: CLI
+	optdepends = notecli-bin=1.111.3: CLI
 	provides = notedeck
 	provides = notemaid
 	conflicts = notedeck
