@@ -3,7 +3,7 @@
 _pkgname='imfile-desktop'
 _Pkgname='imfile'
 pkgname='imfile-appimage'
-pkgver=2.3.4
+pkgver=2.3.5
 pkgrel=1
 pkgdesc='A full-featured download manager, forked from Motrix (AppImage version)'
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -19,9 +19,9 @@ source_x86_64=("${_Pkgname}-${pkgver}-x86_64.AppImage::${_baseurl}/imFile-${pkgv
 source_aarch64=("${_Pkgname}-${pkgver}-aarch64.AppImage::${_baseurl}/imFile-${pkgver}-arm64.AppImage")
 source_armv7h=("${_Pkgname}-${pkgver}-armv7h.AppImage::${_baseurl}/imFile-${pkgver}-armv7l.AppImage")
 
-sha256sums_x86_64=('e232d11e512d8831c0a31d968612979e2d338addff7f7169ea8ef6a8fb7ff628')
-sha256sums_aarch64=('1cf5e7612edfbe01f238e3ef49d8c32f9c0cb798cea92c1f7de5b70695202406')
-sha256sums_armv7h=('60a48b0c2e3a2b42f18282442b2c82aa55c56f7bf68932cc64fe0270b5746def')
+sha256sums_x86_64=('0a3664f2d392c4ad5313e6c2ee1899e6e2602642e71bf64d572230b35055567b')
+sha256sums_aarch64=('44730627bc78531fe4fa54b81343948863901183cfbad58c043cdabe521f52e9')
+sha256sums_armv7h=('cdcdfc19b714495e60cb086afb31fc5479aaa8e61b8514e8eca420c71466b7e5')
 
 _appimage="${_Pkgname}-${pkgver}-${CARCH}.AppImage"
 noextract=("${_appimage}")
