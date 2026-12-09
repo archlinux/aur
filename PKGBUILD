@@ -68,8 +68,8 @@ package() {
 
   # community rules
   install -d "$pkgdir/usr/share/modsecurity/crs"
-  cp -r "rules" "$pkgdir/usr/share/modsecurity/crs"
+  cp -R "rules" "$pkgdir/usr/share/modsecurity/crs"
   rm "$pkgdir"/usr/share/modsecurity/crs/rules/*.conf.example
-  cp -r "regex-assembly" "$pkgdir/usr/share/modsecurity/crs"
-  cp -r "plugins" "$pkgdir/usr/share/modsecurity/crs"
+  cp -R "regex-assembly" "$pkgdir/usr/share/modsecurity/crs"
+  cp -R "plugins" "$pkgdir/usr/share/modsecurity/crs"
 }
