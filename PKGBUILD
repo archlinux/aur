@@ -8,7 +8,7 @@
 # Contributor: hero <erdetb at web dot de>
 # Maintainer: aksr <aksr at t-com dot me>
 pkgname=llpp-git
-pkgver=35.r37.gd9ad4e4
+pkgver=35.r88.g8818686
 pkgrel=1
 pkgdesc='A graphical PDF viewer which aims to superficially resemble less(1).'
 arch=('i686' 'x86_64')
@@ -59,6 +59,8 @@ prepare() {
 	sed -i -e 's@-lmupdf@-lmupdf -lharfbuzz@' build.bash
 	# E.g.: variable ‘rootmediabox’ might be clobbered by ‘longjmp’ or ‘vfork’
 	sed -i -e 's/ -Werror//g' build.bash
+	## XXX
+	sed -i 's/^#u="/u="/' misc/getmupdf.sh
 }
 
 build() {
