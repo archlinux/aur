@@ -1,6 +1,6 @@
 pkgbase = bettbox-bin
 	pkgdesc = Another Better Network Toolbox
-	pkgver = 1.20.3
+	pkgver = 1.20.4
 	pkgrel = 1
 	url = https://github.com/appshubcc/Bettbox
 	install = bettbox.install
@@ -12,7 +12,7 @@ pkgbase = bettbox-bin
 	depends = libayatana-indicator
 	depends = libkeybinder3
 	optdepends = polkit: TUN 模式授权（配合 polkit 规则免密调用 resolvectl）
-	provides = bettbox=1.20.3
+	provides = bettbox=1.20.4
 	conflicts = bettbox
 	conflicts = bettbox-compatible
 	conflicts = bettbox-compatible-bin
@@ -34,9 +34,9 @@ pkgbase = bettbox-bin
 	source = bettbox.install
 	sha256sums = 25e4c72f27aeecb3499f236b20a1aac26288710e855c8f13bb526cda94b9e287
 	sha256sums = 40d61c873b4a66e936b05df4c2c0f5b014ca9933bfc9578dedc2571325079187
-	source_x86_64 = bettbox-bin-1.20.3-x86_64.deb::https://github.com/appshubcc/Bettbox/releases/download/v1.20.3/Bettbox-1.20.3-linux-amd64-standard.deb
-	sha256sums_x86_64 = aa0d1df91caaf2281461f3870eccba88199fb4bd29036054204639013e6fc25c
-	source_aarch64 = bettbox-bin-1.20.3-aarch64.deb::https://github.com/appshubcc/Bettbox/releases/download/v1.20.3/Bettbox-1.20.3-linux-arm64-standard.deb
-	sha256sums_aarch64 = fd278254dcda4f69e237a0c34d547cf9dc5431e94c3e4eece9b61520ca52178b
+	source_x86_64 = bettbox-bin-1.20.4-x86_64.deb::https://github.com/appshubcc/Bettbox/releases/download/v1.20.4/Bettbox-1.20.4-linux-amd64-standard.deb
+	sha256sums_x86_64 = 1abfcde3f8f435c66491e549740e01560a3fc65c1a7c8ed54c88b4269883637d
+	source_aarch64 = bettbox-bin-1.20.4-aarch64.deb::https://github.com/appshubcc/Bettbox/releases/download/v1.20.4/Bettbox-1.20.4-linux-arm64-standard.deb
+	sha256sums_aarch64 = d2e65452aaa6f950f8f8426285f2e34e31006c0d1eab08039a09a623f23e4493
 
 pkgname = bettbox-bin
