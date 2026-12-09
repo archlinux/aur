@@ -14,7 +14,7 @@
 # build()).
 pkgbase=nimdow-wl-git
 pkgname=(nimdow-wl-git nimdow-wl-desktop-git)
-pkgver=0.7.41.r558.gb48ca85
+pkgver=0.8.0.r574.g1e30683
 pkgrel=1
 arch=('x86_64' 'aarch64')
 url='https://github.com/Vyrnexis/nimdow-wl'
@@ -66,6 +66,7 @@ package_nimdow-wl-git() {
     "$pkgdir/usr/share/xdg-desktop-portal/nimdow-wl-portals.conf"
   install -Dm644 doc/nimdow-wl.1 "$pkgdir/usr/share/man/man1/nimdow-wl.1"
   install -Dm644 README.md "$pkgdir/usr/share/doc/nimdow-wl-git/README.md"
+  install -Dm644 -t "$pkgdir/usr/share/doc/nimdow-wl-git/doc" doc/*.md
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/nimdow-wl-git/LICENSE"
 }
 
