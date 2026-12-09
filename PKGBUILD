@@ -11,6 +11,7 @@ makedepends=('git')
 source=("git+https://github.com/WgpArch/aur-security-dashboard.git#tag=v${pkgver}")
 sha256sums=('SKIP')
 options=('strip')
+
 package() {
     cd "$srcdir/$pkgname"
 
