@@ -1,0 +1,15 @@
+# mbvd.service runs as the mbvd system user, which must read the config. The
+# pacman sysusers hook runs after this script, so make the user here.
+_mbvd_config_access() {
+    systemd-sysusers /usr/lib/sysusers.d/mbvd.conf
+    chgrp mbvd /etc/mbv/config.toml
+    chmod 0640 /etc/mbv/config.toml
+}
+
+post_install() {
+    _mbvd_config_access
+}
+
+post_upgrade() {
+    _mbvd_config_access
+}
