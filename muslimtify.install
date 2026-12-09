@@ -9,8 +9,6 @@ _enable_for_user() {
         echo "      systemctl --user daemon-reload"
         echo "      systemctl --user disable --now muslimtify.timer 2>/dev/null || true"
         echo "      systemctl --user enable --now muslimtify.service"
-        echo "    Optional one-time setup (auto-detect location & method):"
-        echo "      muslimtify daemon install"
         return
     fi
 
@@ -39,8 +37,8 @@ _enable_for_user() {
 
 post_install() {
     _enable_for_user
-    echo "==> For auto-detected location and calculation method, run as your user:"
-    echo "      muslimtify daemon install"
+    echo "==> The daemon detects your location and calculation method on its first run."
+    echo "    Change them with the muslimtify command or in muslimtify-gui."
 }
 
 post_upgrade() {

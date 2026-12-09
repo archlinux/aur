@@ -1,10 +1,10 @@
 # Maintainer: Rizki Rakasiwi <rizkirr.xyz@gmail.com>
 pkgname=muslimtify
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="An Islamic prayer time notification daemon for Linux, with a command line tool and a desktop app"
 arch=('x86_64' 'aarch64')
-url="https://github.com/muslimtify-org/muslimtify"
+url="https://www.muslimtify.org"
 license=('GPL-3.0-only')
 # raylib's GLFW loads the X11 libraries at run time, so they are not picked up from the binary.
 depends=('libnotify' 'curl' 'libglvnd' 'glu' 'libx11' 'libxrandr' 'libxinerama' 'libxcursor'
@@ -12,8 +12,8 @@ depends=('libnotify' 'curl' 'libglvnd' 'glu' 'libx11' 'libxrandr' 'libxinerama' 
 makedepends=('cmake' 'pkgconf' 'libnotify' 'curl' 'libx11' 'libxrandr' 'libxinerama'
              'libxcursor' 'libxi' 'mesa' 'glu')
 install=muslimtify.install
-source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('012ac99010463689467fd351b1386d71ba0386731c339a6a058247697cb83af4')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/muslimtify-org/muslimtify/archive/v$pkgver.tar.gz")
+sha256sums=('7a90d323ccabc80f7a869fdf47d1a654a4bf136d4b9f9bc9c1713a65ea0cfc2a')
 
 build() {
     cmake -B build -S "$pkgname-$pkgver" \
