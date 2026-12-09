@@ -6,7 +6,7 @@
 
 pkgname=divvy-bin
 _pkgname=divvy
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc='Path of Exile 2 price-check overlay'
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ conflicts=("$_pkgname")
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-aarch64.tar.gz")
-sha256sums_x86_64=('438f2ba2c6d5487afb29a344c0658ff68a3890532eb4f5cb54479d4fdf5b5167')
-sha256sums_aarch64=('977ec2f4cb56b99a1c191c2bf42e946be54d3f82a7431a84d72fee02aa6d2bd6')
+sha256sums_x86_64=('0b5dd47cb35cce2b2b63c2ccccc450200b079b1085b76bcf411f40ca4b69d7c4')
+sha256sums_aarch64=('eb544971ca3cb7a5da86f6698f1eca04e92a0ff5e6b2f25458a41846d10699bb')
 
 package() {
   cd "$_pkgname-$pkgver-linux-$CARCH"

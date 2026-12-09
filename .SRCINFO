@@ -1,6 +1,6 @@
 pkgbase = divvy-bin
 	pkgdesc = Path of Exile 2 price-check overlay
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/BorrowedMirror/divvy
 	arch = x86_64
@@ -21,9 +21,9 @@ pkgbase = divvy-bin
 	conflicts = divvy
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/BorrowedMirror/divvy/releases/download/v0.1.1/divvy-0.1.1-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 438f2ba2c6d5487afb29a344c0658ff68a3890532eb4f5cb54479d4fdf5b5167
-	source_aarch64 = https://github.com/BorrowedMirror/divvy/releases/download/v0.1.1/divvy-0.1.1-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 977ec2f4cb56b99a1c191c2bf42e946be54d3f82a7431a84d72fee02aa6d2bd6
+	source_x86_64 = https://github.com/BorrowedMirror/divvy/releases/download/v0.1.2/divvy-0.1.2-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 0b5dd47cb35cce2b2b63c2ccccc450200b079b1085b76bcf411f40ca4b69d7c4
+	source_aarch64 = https://github.com/BorrowedMirror/divvy/releases/download/v0.1.2/divvy-0.1.2-linux-aarch64.tar.gz
+	sha256sums_aarch64 = eb544971ca3cb7a5da86f6698f1eca04e92a0ff5e6b2f25458a41846d10699bb
 
 pkgname = divvy-bin
