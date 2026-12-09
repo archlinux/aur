@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: 0BSD
+# shellcheck shell=bash
+
+# After replacing either binary, stop whatever is still running the old copy so
+# the new one takes over immediately instead of at the next login. Panel applets
+# are restarted by the panel within milliseconds; old settings windows are
+# closed; a daemon started by the pre-0.7.0 systemd unit is killed so that
+# systemd's Restart=on-failure brings back the new binary.
+#
+# Left alone: the in-app "Run in Background" daemon (it hands over by itself)
+# and anything already running a 0.7.0+ binary, which shares settings with the
+# new version.
+_stop_replaced() {
+  for exe in /proc/[0-9]*/exe; do
+    case "$(readlink "$exe" 2>/dev/null)" in
+      "/usr/bin/cosmic-ext-nightlight (deleted)") old=false ;;
+      "/usr/bin/cosmic-nightlight (deleted)") old=true ;;
+      *) continue ;;
+    esac
+    dir=${exe%/exe}
+    pid=${dir#/proc/}
+    if grep -qxz -e --applet "$dir/cmdline" 2>/dev/null \
+      || { [ "$(tr -cd '\0' <"$dir/cmdline" 2>/dev/null | wc -c)" -eq 1 ] \
+           && grep -qz '^COSMIC_PANEL_NAME=.' "$dir/environ" 2>/dev/null; }; then
+      kill "$pid" 2>/dev/null || true
+    elif [ "$old" = true ] && ! grep -qxz -e --managed "$dir/cmdline" 2>/dev/null; then
+      if grep -qs '/cosmic-nightlight\.service$' "$dir/cgroup"; then
+        kill -KILL "$pid" 2>/dev/null || true
+      else
+        kill "$pid" 2>/dev/null || true
+      fi
+    fi
+  done
+}
+
+post_install() {
+  _stop_replaced
+}
+
+post_upgrade() {
+  _stop_replaced
+}
+
+# Reset the gamma ramp while the helper is still installed; it is a no-op if the
+# screen is already neutral.
+pre_remove() {
+  /usr/bin/cosmic-ext-nightlight-helper --off >/dev/null 2>&1 || true
+}
+
+# Drop each session's cached "what is currently on screen" note, since the tint
+# has just been cleared.
+post_remove() {
+  rm -f /run/user/*/cosmic-nightlight-shown 2>/dev/null || true
+}
