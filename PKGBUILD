@@ -1,24 +1,24 @@
 # Maintainer: CastSound Team <ci@castsound.app>
 pkgname=castsound-bin
-pkgver=1.0.39
-pkgrel=2
+pkgver=1.0.40
+pkgrel=1
 pkgdesc="Turn your smartphone into complete PC peripherals (speaker, mic, webcam) with ultra-low latency"
 arch=('x86_64' 'aarch64')
 url="https://castsound.app"
 license=('custom')
 provides=('castsound')
 conflicts=('castsound')
-depends=('alsa-lib' 'gtk3' 'libpulse' 'pipewire' 'ffmpeg' 'ca-certificates' 'libxkbcommon-x11')
+depends=('alsa-lib' 'gtk3' 'libpulse' 'pipewire' 'ffmpeg')
 optdepends=(
   'pipewire-pulse: PulseAudio compatibility via PipeWire'
   'v4l2loopback-dkms: Virtual camera streaming support'
 )
 source=('.managed_by_aur')
 sha256sums=('e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855')
-source_x86_64=("CastSound-${pkgver}-${pkgrel}-linux-x86_64.tar.gz::https://github.com/CastSound/CastSound-Desktop/releases/download/v${pkgver}/CastSound-${pkgver}-linux-x86_64.tar.gz")
-source_aarch64=("CastSound-${pkgver}-${pkgrel}-linux-aarch64.tar.gz::https://github.com/CastSound/CastSound-Desktop/releases/download/v${pkgver}/CastSound-${pkgver}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('2cbc43042219c4a3605b4d4a6df07e4649a7d701562139dba32d881ba597db23')
-sha256sums_aarch64=('fd7e4454e46c60db0cd79834ac5009a0d065d01ba1fd0b4cd6187a3b285edfd2')
+source_x86_64=("CastSound-${pkgver}-linux-x86_64.tar.gz::https://github.com/CastSound/CastSound-Desktop/releases/download/v${pkgver}/CastSound-${pkgver}-linux-x86_64.tar.gz")
+source_aarch64=("CastSound-${pkgver}-linux-aarch64.tar.gz::https://github.com/CastSound/CastSound-Desktop/releases/download/v${pkgver}/CastSound-${pkgver}-linux-aarch64.tar.gz")
+sha256sums_x86_64=('09ebe7311e96ffe6bb43244b9982600328cf61fe037da1370261f49123257999')
+sha256sums_aarch64=('fe1e2a3e2fe243664ef6721f7836e091b9499b7a37df6ace7d5329f6af7f89de')
 
 package() {
   cd "${srcdir}"
