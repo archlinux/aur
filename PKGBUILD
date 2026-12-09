@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=doc-scraper-bin
-pkgver=2.29.0
+pkgver=2.30.0
 pkgrel=1
 pkgdesc="Scrape documentation sites into clean Markdown for LLM ingestion"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/doc-scraper_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/doc-scraper_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('75a2785c5d3d28de11e9ad6c6ad027c422545d1ad8957c432ea012dd3ae67f41')
-sha256sums_aarch64=('77df94417bdc7af27cafa3b4eb77394f89f87ccfc112515dd72adcb7d7fef943')
+sha256sums_x86_64=('f2a420b4e77e684193540609a9a625ae8297dffc94b142641ff7448658e18a11')
+sha256sums_aarch64=('d593accceefc8021ad1a7c297e1dcf0b96f6a4fda642aacbd4b325a5a35d3764')
 
 package() {
   install -Dm755 "doc-scraper" "${pkgdir}/usr/bin/doc-scraper"
