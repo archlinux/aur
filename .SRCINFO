@@ -1,6 +1,6 @@
 pkgbase = yakuda-connect
 	pkgdesc = WiVRn VR management software with gaming optimization and OpenXR/OpenVR fixes
-	pkgver = 1.5.5
+	pkgver = 1.5.6
 	pkgrel = 1
 	url = https://github.com/yakuda-stack/yakuda-connect
 	arch = any
@@ -25,7 +25,7 @@ pkgbase = yakuda-connect
 	optdepends = cmake: xrBinder bauen (OpenXR-Tastenbelegung im Controls-Tab)
 	provides = yakuda-connect
 	conflicts = yakuda-connect-git
-	source = yakuda-connect-1.5.5.tar.gz::https://github.com/yakuda-stack/yakuda-connect/archive/refs/tags/v1.5.5.tar.gz
-	sha256sums = 6f86fb3d2f3a0dfb2705366cb22acd338355752c2d927b5d34833e9ba0de51cd
+	source = yakuda-connect-1.5.6.tar.gz::https://github.com/yakuda-stack/yakuda-connect/archive/refs/tags/v1.5.6.tar.gz
+	sha256sums = 741a16f8271cd673b50add97148ecab0cde3ef56e9c8f74e2829956078e556c4
 
 pkgname = yakuda-connect
