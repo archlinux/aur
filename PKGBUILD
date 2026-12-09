@@ -6,7 +6,7 @@
 pkgbase=webstorm-eap
 pkgname=(webstorm-eap webstorm-eap-jre)
 _pkgname=WebStorm
-pkgver=263.8311.23
+pkgver=263.8311.103
 _pkgver=2026.3.1
 pkgrel=1
 pkgdesc="JavaScript IDE and HTML editor. Early Access Program."
@@ -19,7 +19,7 @@ source=(https://download.jetbrains.com/webstorm/${_pkgname}-${pkgver}.tar.gz
   jetbrains-webstorm-eap.desktop
   ${_pkgname}_license.txt)
 
-sha512sums=('7dd0e845e57b864fde7758eea18cb42f9b570a6e3f75126ed6f874660c160f35dc528a98cf9cf9dded98a5c9a4d643a7a1c39c8ccfae26a0a416369408ceafb3'
+sha512sums=('e6734fab6ded6e58d8987c97698770472b508296c0667b6803b8ef3d893d7683955ca941acfb1b6c75659e162896634246397a1eed595e0e280820d4f4098ffe'
             'ec23fd12819b10e328e93d4f176b108c3e34ca12f19148d576541b6ea348f8e797a14294819b0714e9bbc5cc11e7485f534825aaa21dd6ba79740f071c391f15'
             '1f8d58d9ede3631e7cc78a73dfc1687b0b9f9c134e0142c31cb606d0f82835d81f1ede7afb7c55b266283660b6e23f58c3580b39e220cc43a00bb3a6dd2cf804')
 
