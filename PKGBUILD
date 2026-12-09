@@ -3,7 +3,7 @@
 pkgname=jasper-gtk-theme-fixed-git
 _name=jasper-gtk-theme
 _fixes=jasper
-pkgver=r121.gec9f301.f22.1db24ea
+pkgver=r121.gec9f301.f30.5060d58
 pkgrel=1
 pkgdesc="Jasper GTK theme, Dracula colors, with GTK 3/4 geometry fixes (window buttons, headerbars, Nautilus, Electron/Chromium titlebars)"
 arch=('any')
