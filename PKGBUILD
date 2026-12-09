@@ -1,7 +1,7 @@
 # Maintainer: theorangeguo
 # Packaging Repo: https://github.com/theorangeguo/aur-packages/tree/main/packages/cpa-manager-plus-bin
 pkgname=cpa-manager-plus-bin
-pkgver=1.14.11
+pkgver=1.14.12
 pkgrel=1
 pkgdesc=Management\ panel\ and\ analytics\ server\ for\ CLIProxyAPI
 arch=(x86_64 aarch64 )
@@ -19,10 +19,10 @@ install=cpa-manager-plus-bin.install
 source=(cpa-manager-plus.env.example cpa-manager-plus.service )
 sha256sums=('d3a612277579023580d18391c54c529029d21d4d971a4fe34b39c2b90a90d196'
             '6d31dd15f87463d748b400dc0f00a07ec0f700de213dc4eaaaabdbe2e4135f35')
-sha256sums_x86_64=('301b29ee8f2a30b7ecd30069c33092019d2f5362215f73581c86108e69657df9')
-sha256sums_aarch64=('a6a1577d4e05f24539c6c2957ee3424b54774d7fdb61f2ceb623d078ed264b58')
-source_x86_64=(cpa-manager-plus-bin-1.14.11-x86_64.tar.gz::https://github.com/cpamp-hq/cpamp/releases/download/v1.14.11/cpa-manager-plus_v1.14.11_linux_amd64.tar.gz )
-source_aarch64=(cpa-manager-plus-bin-1.14.11-aarch64.tar.gz::https://github.com/cpamp-hq/cpamp/releases/download/v1.14.11/cpa-manager-plus_v1.14.11_linux_arm64.tar.gz )
+sha256sums_x86_64=('a318ecf058af0b8f601741573c389d3bb1eec0ab49a0062d9b4710601cd36776')
+sha256sums_aarch64=('5c778624316778654379bcb22a46024def8a69dec1c77765e4468102895e9157')
+source_x86_64=(cpa-manager-plus-bin-1.14.12-x86_64.tar.gz::https://github.com/cpamp-hq/cpamp/releases/download/v1.14.12/cpa-manager-plus_v1.14.12_linux_amd64.tar.gz )
+source_aarch64=(cpa-manager-plus-bin-1.14.12-aarch64.tar.gz::https://github.com/cpamp-hq/cpamp/releases/download/v1.14.12/cpa-manager-plus_v1.14.12_linux_arm64.tar.gz )
 
 _binary_source_path=\*/cpa-manager-plus
 _install_bin_path=/usr/bin/cpa-manager-plus
