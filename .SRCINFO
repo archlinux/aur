@@ -13,7 +13,6 @@ pkgbase = sglang-rocm-gfx90a
 	makedepends = python-setuptools-scm
 	depends = python>=3.11
 	depends = python-pytorch-rocm-gfx90a
-	depends = python-vllm-rocm-aiter-gfx90a-git
 	depends = python-transformers
 	depends = python-tokenizers
 	depends = python-aiohttp

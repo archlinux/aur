@@ -16,8 +16,8 @@
 #   extensions need a full cargo toolchain and are not required for the
 #   gfx90a inference path; disabling them yields a pure-Python wheel.
 # - GPU stack: gfx90a torch comes from python-pytorch-rocm-gfx90a (AMD SDK
-#   wheel layer), vllm from python-vllm-rocm-aiter-gfx90a-git. Never use the
-#   stock python-vllm / python-pytorch (CUDA) on this machine.
+#   wheel layer). SGLang is its own serving engine and does NOT depend on
+#   vLLM; never use the stock python-pytorch (CUDA) on this machine.
 pkgname=sglang-rocm-gfx90a
 _commit=c79830bfaa50e62e794fc79c0b9e78a5bd675b15
 pkgver=0.5.12.r24486.gc79830b
@@ -29,7 +29,6 @@ license=('Apache-2.0')
 depends=(
   'python>=3.11'
   'python-pytorch-rocm-gfx90a'
-  'python-vllm-rocm-aiter-gfx90a-git'
   'python-transformers'
   'python-tokenizers'
   'python-aiohttp'
