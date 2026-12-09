@@ -1,6 +1,6 @@
 # Maintainer: longyinstudio<1606776851@qq.com>
 pkgname=devcrate
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="A fast, cross-platform developer toolkit built on Tauri."
 arch=('x86_64')
@@ -14,7 +14,7 @@ source=(
   "devcrate.desktop"
 )
 sha256sums=(
-  '3875e23e78ef54138798b86e134cc547ea476db70c5963989924c9da4881036d'
+  '7c78c36036a273c5304a9721fc42367ecd1bd2e355b08a7d544a8b01373d5b69'
   'c195dadca4560de368eb437776443e8935011a02772ec19828c3cbef9ecf51f6'
   '2d182e37d3dd440d5e05a10e7c061cecd8adad28aa2e6def241053d6422c2e17'
 )

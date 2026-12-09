@@ -1,6 +1,6 @@
 pkgbase = devcrate
 	pkgdesc = A fast, cross-platform developer toolkit built on Tauri.
-	pkgver = 0.6.0
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/LongYinStudio/DevCrate
 	arch = x86_64
@@ -9,10 +9,10 @@ pkgbase = devcrate
 	depends = gtk3
 	depends = hicolor-icon-theme
 	depends = webkit2gtk-4.1
-	source = https://github.com/LongYinStudio/DevCrate/releases/download/v0.6.0/devcrate_0.6.0_amd64.deb
+	source = https://github.com/LongYinStudio/DevCrate/releases/download/v0.7.0/devcrate_0.7.0_amd64.deb
 	source = devcrate.png
 	source = devcrate.desktop
-	sha256sums = 3875e23e78ef54138798b86e134cc547ea476db70c5963989924c9da4881036d
+	sha256sums = 7c78c36036a273c5304a9721fc42367ecd1bd2e355b08a7d544a8b01373d5b69
 	sha256sums = c195dadca4560de368eb437776443e8935011a02772ec19828c3cbef9ecf51f6
 	sha256sums = 2d182e37d3dd440d5e05a10e7c061cecd8adad28aa2e6def241053d6422c2e17
 
