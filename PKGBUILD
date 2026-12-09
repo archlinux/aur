@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=reflection
-pkgver=0.5
+pkgver=0.6
 pkgrel=1
 pkgdesc='Collaborative, local-first GTK text editor'
 arch=(x86_64)
@@ -28,7 +28,7 @@ makedepends=(blueprint-compiler
 options=(!lto)
 _archive="$pkgname-$pkgver"
 source=("$url/archive/$pkgver/$_archive.tar.gz")
-sha256sums=('f613130bdd0fefd8c0c6f64a2ed621a3a37e2eefb51dbdfb194c7a1659f145a9')
+sha256sums=('2ceba58bc2fbd191f35fd865bf5090f11bfd47e067fb022dd4a31e3ee8aa394d')
 
 prepare() {
 	cd "$_archive"

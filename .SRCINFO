@@ -1,6 +1,6 @@
 pkgbase = reflection
 	pkgdesc = Collaborative, local-first GTK text editor
-	pkgver = 0.5
+	pkgver = 0.6
 	pkgrel = 1
 	url = https://github.com/p2panda/reflection
 	arch = x86_64
@@ -36,7 +36,7 @@ pkgbase = reflection
 	depends = pango
 	depends = libpango-1.0.so
 	options = !lto
-	source = https://github.com/p2panda/reflection/archive/0.5/reflection-0.5.tar.gz
-	sha256sums = f613130bdd0fefd8c0c6f64a2ed621a3a37e2eefb51dbdfb194c7a1659f145a9
+	source = https://github.com/p2panda/reflection/archive/0.6/reflection-0.6.tar.gz
+	sha256sums = 2ceba58bc2fbd191f35fd865bf5090f11bfd47e067fb022dd4a31e3ee8aa394d
 
 pkgname = reflection
