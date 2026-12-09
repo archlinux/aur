@@ -1,6 +1,6 @@
 pkgbase = thinkwatch-core-bin
 	pkgdesc = Gateway engine for Claude Code, Codex and other AI clients (server build of twcore)
-	pkgver = 0.102.0
+	pkgver = 0.103.1
 	pkgrel = 1
 	url = https://github.com/ThinkWatchProject/ThinkWatch-Core
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = thinkwatch-core-bin
 	depends = glibc
 	depends = gcc-libs
 	options = !debug
-	source = 0.102.0-twcore-x86_64-unknown-linux-gnu.tar.gz::https://github.com/ThinkWatchProject/ThinkWatch-Core/releases/download/v0.102.0/twcore-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums = 3797c3e88cd9c0d9a852fa41cb91a4985f1db1651a9ea44ba0bf1504b0b31c33
+	source = 0.103.1-twcore-x86_64-unknown-linux-gnu.tar.gz::https://github.com/ThinkWatchProject/ThinkWatch-Core/releases/download/v0.103.1/twcore-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = 34453ad2065b68e9c99055d3340f79496005804eedf123367dbd9d60664533fc
 
 pkgname = thinkwatch-core-bin
