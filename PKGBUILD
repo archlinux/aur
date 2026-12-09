@@ -15,7 +15,7 @@
 pkgname=funasr-rocm-gfx90a-git
 _tag='v1.4.29'
 pkgver=1.4.29
-pkgrel=2
+pkgrel=3
 pkgdesc='OpenAI-compatible speech recognition toolkit with an agent-friendly CLI, gfx90a ROCm stack'
 arch=('any')
 url='https://github.com/modelscope/FunASR'
@@ -51,13 +51,17 @@ depends=(
   'python-threadpoolctl'
   # funasr-server entry points
   'python-websockets'
+  # Model backends / CLI entry points are shipped as hard dependencies:
+  # fun-asr-nano / Qwen-Audio LLM models import transformers at load time;
+  # funasr-hydra / funasr-train / funasr-export need hydra-core, tensorboardx
+  # for training logs, and cam++ diarization uses umap-learn for clustering.
+  'python-transformers'
+  'python-hydra-core'
+  'python-tensorboardx'
+  'python-umap-learn'
 )
 optdepends=(
-  'python-transformers: fun-asr-nano / Qwen-Audio / LLM-backed models (--model fun-asr-nano)'
   'python-vllm-rocm-aiter-gfx90a-git: gfx90a-patched vLLM engine for FunASR JEV models'
-  'python-hydra-core: funasr-hydra / funasr-train / funasr-export entry points'
-  'python-tensorboardx: training logging (funasr-train)'
-  'python-umap-learn: cam++ speaker diarization UMAP clustering backend'
 )
 makedepends=('git' 'python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 provides=('funasr' 'funasr-rocm')
@@ -68,7 +72,7 @@ source=(
   funasr-lazy-kaldiio.patch
 )
 sha512sums=('SKIP'
-            '25789c0a37afa544f85da50196cd58a4da359b94c592b198ed663b7103e71ed710fdeaef03009d8c9a7304ada14bf8ed260224944937a48e97faa3cff3642aba'
+            'f407f49ebc33ce98390702d4ed2a2ec6d5c0397a5a7aa6b20452213fc646fb32e9096c7e6048f08481993852011a12c33e0d2fc412573a7fbef22ffc249b4909'
             '73964ae0d937af64335efad9040a10ff5259cb2d97b07bb9014bdc47448382e25df9da8db5e952ada2960e0c23dd279fcfc7de77f383ffb88e7f021dffd8367e')
 
 pkgver() {
