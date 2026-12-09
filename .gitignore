@@ -1,0 +1,18 @@
+# Upstream game build output and local retail-disc data
+/build-pc/
+/build/
+/tmp/
+/local/
+/disc/
+live_account*.json
+*.o
+*.obj
+*.pe
+*.log
+
+# makepkg output
+/src/
+/pkg/
+/*.pkg.tar.*
+/*.src.tar.*
+/*.sig
