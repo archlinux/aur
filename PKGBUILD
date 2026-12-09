@@ -1,10 +1,12 @@
 pkgname=uac-launch-control-bin
 pkgver=1.2.1
-pkgrel=1
+pkgrel=2
 pkgdesc="A launcher for managing Doom mods and configurations"
 arch=('x86_64')
 url="https://github.com/mikkelrask/uaclaunchcontrol"
 license=('MIT')
+# Preserve the prebuilt Electron binaries and skip debug-symbol extraction.
+options=('!strip' '!debug')
 
 depends=('gtk3' 'nss' 'libxss' 'libxtst' 'xdg-utils')
 
