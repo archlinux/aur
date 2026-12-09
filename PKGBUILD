@@ -12,6 +12,10 @@ depends=('dbus' 'glibc' 'hicolor-icon-theme' 'libgcc' 'libx11' 'libxcursor'
 optdepends=(
   'gnome-keyring: store database passwords in the Secret Service'
   'kwallet: store database passwords in the Secret Service'
+  'oracle-instantclient-basic: Oracle connections (libclntsh)'
+  'xdg-desktop-portal: native open and save dialogs'
+  'zenity: open and save dialogs when no portal is available'
+  'xdg-utils: open links with xdg-open'
 )
 provides=('datacraft')
 conflicts=('datacraft-git')
