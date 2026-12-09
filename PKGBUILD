@@ -1,7 +1,7 @@
 # Maintainer: 7pxvr <grigorijl015@gmail.com>
 
 pkgname=cuewire
-pkgver=0.3.4
+pkgver=0.3.5
 pkgrel=1
 pkgdesc="A native Linux soundboard and PipeWire audio router"
 arch=('x86_64')
