@@ -3,8 +3,8 @@
 #   makepkg --printsrcinfo > .SRCINFO
 
 pkgname=sharky-shell-bin
-pkgver=0.1.2
-_tag=0.1.2
+pkgver=0.1.3
+_tag=0.1.3
 pkgrel=1
 epoch=1
 pkgdesc="Unix-first interactive shell written in Rust (prebuilt binary, alpha)"
@@ -19,7 +19,7 @@ source=(
   "LICENSE-$_tag::$url/raw/v$_tag/LICENSE"
 )
 sha256sums=(
-  'e980f852fe4378f3e2abe1b3055e8d9bdc65d8edae6f13bce9ddf2edc1ca2deb'
+  '050b765a093b023c9ed10a83a0d803c6a6a427f3e1138584bd99e9374e440ca3'
   '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
 )
 
