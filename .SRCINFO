@@ -1,0 +1,44 @@
+pkgbase = cthulhu-git
+	pkgdesc = Desktop-agnostic screen reader with speech, Braille, and Tentacle support
+	pkgver = 2026.12.01.r767.ga7e69b1
+	pkgrel = 1
+	url = https://git.stormux.org/storm/cthulhu
+	arch = x86_64
+	arch = aarch64
+	arch = armv7h
+	license = GPL-3.0-or-later
+	makedepends = git
+	makedepends = go
+	makedepends = pkgconf
+	depends = glibc
+	depends = at-spi2-core
+	depends = glib2
+	depends = gdk-pixbuf2
+	depends = gtk3
+	depends = speech-dispatcher
+	depends = gstreamer
+	depends = gst-plugins-base
+	depends = gst-plugins-good
+	depends = brltty
+	depends = liblouis
+	depends = libx11
+	depends = libxres
+	depends = libxtst
+	depends = libxi
+	depends = libxfixes
+	depends = libxkbcommon
+	depends = xclip
+	depends = dbus
+	optdepends = git: Discover and update Tentacle repositories
+	optdepends = libusb: DECtalk USB hardware speech
+	optdepends = tesseract: OCR engine for text recognition
+	optdepends = tesseract-data-eng: English OCR language data
+	provides = cthulhu=2026.12.01.r767.ga7e69b1
+	conflicts = cthulhu
+	options = !debug
+	options = !lto
+	source = cthulhu::git+https://git.stormux.org/storm/cthulhu.git#branch=master
+	sha512sums = SKIP
+	optdepends_x86_64 = wine-access: Wine, Proton, NVDA Controller, and Tolk integration
+
+pkgname = cthulhu-git
