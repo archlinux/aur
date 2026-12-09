@@ -1,7 +1,7 @@
 # Maintainer: robertfoster
 
 pkgname=dnschain-git
-pkgver=348.def0e61
+pkgver=344.67c567e
 pkgrel=1
 pkgdesc="A blockchain-based DNS + HTTP server that fixes HTTPS security, and more!"
 arch=(any)
@@ -27,7 +27,7 @@ package() {
   # Path for dnschain
   _npmdir="$pkgdir/usr/lib/node_modules/"
   mkdir -p "$_npmdir"
-  cp -r dnschain "$_npmdir"
+  cp -R dnschain "$_npmdir"
 
   # Copy systemd service
   mkdir -p "$pkgdir/usr/lib/systemd/system"
