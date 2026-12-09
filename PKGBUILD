@@ -3,7 +3,7 @@ pkgname=lenovo-legion-linux-toolkit-release
 srcname=LenovoLegion
 # Development package of the current state of the repository (the release package is lenovo-legion-linux-toolkit-release
 # in the AUR, built from the tag release/<version>), version by pkgver(): <last release>.r<commits>.g<commit>
-pkgver=2.23.0
+pkgver=2.24.0
 pkgrel=1
 pkgdesc="Lenovo Legion Linux Toolkit - for Lenovo Legion laptops"
 arch=("x86_64")
@@ -78,6 +78,8 @@ package() {
   cp $srcdir/$pkgname-$pkgver/$srcname/$srcname-Application/LenovoLegion.desktop $pkgdir/usr/share/applications/
 
   #command line interface
-  cargo build --manifest-path $srcdir/$pkgname-$pkgver/lenovo-legion-cli/Cargo.toml -r
+  # debug symbols for the debug package (makepkg option debug): the release profile of cargo strips them, also the ones
+  # of DEBUG_RUSTFLAGS, without the debug info of the profile (gdb-add-index: "No debugging symbols")
+  CARGO_PROFILE_RELEASE_DEBUG=2 cargo build --manifest-path $srcdir/$pkgname-$pkgver/lenovo-legion-cli/Cargo.toml -r
   cp $srcdir/$pkgname-$pkgver/lenovo-legion-cli/target/release/lenovo-legion-cli $pkgdir/opt/$pkgname-$pkgver
 }
