@@ -1,7 +1,7 @@
 # Maintainer: Takahashi Rinta <1586182829@qq.com>
 
 pkgname=kanesumi-runtime
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Kanesumi runtime resources: UI translations and version stamp (data only)'
 arch=('any')
@@ -12,10 +12,10 @@ depends=('noto-fonts' 'noto-fonts-cjk')
 # 门户缺失时应用照常启动，只是文件选择 / 打开 URI / 外观设置返回不可用。
 optdepends=(
   'xdg-desktop-portal: file chooser, open URI and appearance settings (portal frontend)'
-  'xdg-desktop-portal-gtk: generic backend when the desktop does not ship one'
+  'xdg-desktop-portal-gtk: generic backend when the desktop does not ship one (portal backend)'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/ProjectArcturius/Kanesumi/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('2520e8a5e8a9979dc5be7fbbbdd66f0e8ff2d1a711147061e990d39a7afda9c2')
+sha256sums=('7cf48ec55d98be3a0a734ee7593b196bb69232b3d25ce1e501c5e126c499b6a2')
 
 prepare() {
   cd "Kanesumi-$pkgver"
