@@ -1,6 +1,6 @@
 pkgname=icalingua++
 _pkgname=icalingua
-pkgver=2.12.28
+pkgver=2.26.10
 pkgrel=1
 pkgdesc='A branch of deleted Icalingua, with limited support'
 license=('AGPL-3.0')
@@ -30,5 +30,5 @@ package() {
 }
 sha256sums=('43da1c99b7a6aee974c20da3bcf925b660dff4ba44a447c86066c84c8bc95fbd'
             '33a02b61af9cd48abd332b6a13964c939649c7ec089bc1a1aca4014bbb8785d2')
-sha256sums_aarch64=('b3454448e567f600366b4aedb6a93e1b52fd8e256f0160899b45b6e194315766')
-sha256sums_x86_64=('94d97340f0d75d536e69c89cd41623580e6c18b44b95c19545aa873e6677658b')
+sha256sums_aarch64=('9306dc347d22f38d79cba5cd471fc9c1f410b2547d8e10b8aa3a37cbcc3f3093')
+sha256sums_x86_64=('9306dc347d22f38d79cba5cd471fc9c1f410b2547d8e10b8aa3a37cbcc3f3093')
