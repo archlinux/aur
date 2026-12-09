@@ -5,6 +5,7 @@ pkgbase = parse_args
 	url = https://github.com/jhumphry/parse_args
 	arch = x86_64
 	license = ISC
+	checkdepends = aunit
 	makedepends = gprbuild
 	depends = gcc-ada
 	options = !lto

@@ -11,6 +11,7 @@ license=(ISC)
 
 depends=(gcc-ada)
 makedepends=(gprbuild)
+checkdepends=(aunit)
 options=(!lto)   # The static library would otherwise ship slim LTO objects, which makepkg strips.
 
 _commit=8b2e575ef44bad0050e2f954a5b847b5b49fdb09   # Upstream has not tagged 0.9.1; this is the commit that bumped the version.
@@ -52,6 +53,26 @@ build()
   gprbuild -P parse_args.gpr -cargs $_ada_flags -gargs
 }
 
+
+check()
+{
+  cd $srcdir/parse_args-$_commit
+
+  # Run the AUnit tests. Pass the same flags as build(), so that the library isn't recompiled.
+  #
+  local _ada_flags="${CFLAGS//-Wformat}"
+  _ada_flags="${_ada_flags//-Werror=format-security}"
+  _ada_flags="${_ada_flags//-O2}"
+
+  gprbuild -P tests/parse_args_tests.gpr -aP . -cargs $_ada_flags -gargs
+  tests/bin/parse_args_tests > tests.log
+  cat tests.log
+
+  # The test runner exits with success even when tests fail, so check its summary.
+  #
+  grep -q '^Failed Assertions: *0 *$' tests.log
+  grep -q '^Unexpected Errors: *0 *$' tests.log
+}
 
 package() 
 {
