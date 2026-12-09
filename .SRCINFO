@@ -1,6 +1,6 @@
 pkgbase = bilibili-tui
 	pkgdesc = A terminal user interface (TUI) client for Bilibili
-	pkgver = 1.1.0
+	pkgver = 1.1.1
 	pkgrel = 1
 	url = https://github.com/MareDevi/bilibili-tui
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = bilibili-tui
 	depends = mpv
 	depends = openssl
 	depends = yt-dlp
-	source = bilibili-tui-1.1.0.tar.gz::https://github.com/MareDevi/bilibili-tui/archive/v1.1.0.tar.gz
-	sha256sums = f6bd7bf097478406135310c66e8d590d61c0fde0535aeaa63c04c9fe255ba419
+	source = bilibili-tui-1.1.1.tar.gz::https://github.com/MareDevi/bilibili-tui/archive/v1.1.1.tar.gz
+	sha256sums = 2a9148c4e515ba3410d508caf0e0f92bd780d0beb874f20e1cef57ddb6ade21c
 
 pkgname = bilibili-tui
