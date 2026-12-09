@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=dfdisk-bin
-pkgver=0.2.3
+pkgver=0.2.4
 pkgrel=1
 pkgdesc="Modern forensic disk imaging, damaged media rescue and evidence management"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/dfdisk-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/dfdisk-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('70bdd493a36133d960a49f5991f0b1b3a4b44f529db19d9a28bde5ca2c8f7702')
-sha256sums_aarch64=('cb4cc7afe01f0cc6f3e263ea30ded099211b6d4adc526a158f6498252a40c335')
+sha256sums_x86_64=('4c85b420b811b84db91ed1ef3ab968eeca8d90cae779ba0a699c6244200cd5ab')
+sha256sums_aarch64=('d176e0be75e744d6e44a883eddeb28c9afb75bbb75cc905c2f4cf5b8de31ef75')
 
 package() {
   local _dir
