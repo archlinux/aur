@@ -70,8 +70,14 @@ package() {
   ln -s ../lib/bowel/bowel "${pkgdir}/usr/bin/bowel"
 
   # The desktop entry of the app runs it by the path of the Debian package.
-  sed -i 's|^Exec=/opt/bowel/bowel$|Exec=/usr/bin/bowel|' \
+  # Keep any launch arguments the entry supplies, such as %U.
+  sed -i 's|^Exec=/opt/bowel/bowel\([[:space:]].*\)\?$|Exec=/usr/bin/bowel\1|' \
     "${pkgdir}/usr/share/applications/bowel.desktop"
+  grep -q '^Exec=/usr/bin/bowel' \
+    "${pkgdir}/usr/share/applications/bowel.desktop" || {
+    echo 'Could not rewrite the Exec line of the desktop entry' >&2
+    return 1
+  }
 
   # The licence of the app, and the exception of the licensor that allows
   # packaging it: the terms ask every package to carry both.
