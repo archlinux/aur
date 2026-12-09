@@ -2,7 +2,7 @@
 # Maintainer: Fernandez Ludovic <lfernandez dot dev at gmail dot com>
 
 pkgname='golangci-lint-bin'
-pkgver=2.15.0
+pkgver=2.16.0
 pkgrel=1
 pkgdesc='Fast linters runner for Go.'
 url='https://golangci.com'
@@ -12,16 +12,16 @@ provides=('golangci-lint-bin')
 conflicts=('golangci-lint')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/golangci/golangci-lint/releases/download/v${pkgver}/golangci-lint-${pkgver}-linux-arm64.tar.gz")
-sha256sums_aarch64=('b4d8f17068b35ee6060cc2f69a16fb48740d706fbba81661c318649c114a6998')
+sha256sums_aarch64=('528fd13315d32c624407cbd1f8e0193cbb469c3911ff5c998fbc5a40091e1066')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/golangci/golangci-lint/releases/download/v${pkgver}/golangci-lint-${pkgver}-linux-armv7.tar.gz")
-sha256sums_armv7h=('4b3b298b9055447b34f28dfac6d19a6c42d3a6f2a943af93d38a63ee96be2858')
+sha256sums_armv7h=('fb78cd452596994241a725a8670228ad5e27328c89cbdddadb5d5e7f9092db98')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/golangci/golangci-lint/releases/download/v${pkgver}/golangci-lint-${pkgver}-linux-386.tar.gz")
-sha256sums_i686=('c9337add333713af8d4fe264d4d387ba59c5ce272697f2b7140265bdc6c51d22')
+sha256sums_i686=('478a268dd33521157c74c9c0103b951306160128e65cb8f45d15c749a6d55794')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/golangci/golangci-lint/releases/download/v${pkgver}/golangci-lint-${pkgver}-linux-amd64.tar.gz")
-sha256sums_x86_64=('9b7fe6a6bf6334b98decf8d86b11415ea7889afdabdd1959fdce23af2a9ebcea')
+sha256sums_x86_64=('9bb2f6f4a1d527a30f4dbf185efcb6435e86578f3bef62eb0a476467ca15e758')
 
 package() {
   local x86_64=amd64 i686=386 aarch64=arm64 armv6h=armv6 armv7h=armv7
