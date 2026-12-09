@@ -1,0 +1,32 @@
+pkgbase = rterm-git
+	pkgdesc = Fast terminal emulator for Wayland and X11 with tabs, split panes, search and a dropdown mode (Rust + Slint) (latest main)
+	pkgver = 0.6.2.r0.g27f9339
+	pkgrel = 1
+	url = https://github.com/Kosava/rTerm
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	makedepends = git
+	depends = gcc-libs
+	depends = glibc
+	depends = fontconfig
+	depends = freetype2
+	depends = libglvnd
+	depends = wayland
+	depends = libxkbcommon
+	depends = libx11
+	depends = libxcursor
+	depends = libxrandr
+	depends = libxi
+	depends = libxkbcommon-x11
+	optdepends = ttf-jetbrains-mono: recommended font
+	optdepends = xdg-utils: opening links with Ctrl+click
+	provides = rterm=0.6.2
+	conflicts = rterm
+	options = !lto
+	options = !debug
+	source = rterm::git+https://github.com/Kosava/rTerm.git
+	sha256sums = SKIP
+
+pkgname = rterm-git
