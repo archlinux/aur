@@ -9,7 +9,7 @@
 # is declared and the heavy (~340 MB) download happens at runtime, per user.
 
 pkgname=kotlin-toolchain
-pkgver=0.14.1
+pkgver=0.15.0
 pkgrel=1
 pkgdesc="JetBrains Kotlin Toolchain CLI (Amper) -- bootstrap wrapper that downloads its own JDK and toolchain distribution on first run"
 arch=('any')
@@ -21,7 +21,7 @@ source=("kotlin::https://packages.jetbrains.team/maven/p/amper/amper/org/jetbrai
         "LICENSE.txt::https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/v${pkgver}/LICENSE.txt"
         "NOTICE.txt::https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/v${pkgver}/NOTICE.txt")
 noextract=('kotlin')
-sha256sums=('91d116a4ab534cb3b45ad505cf1c072c328703ab69a4880d8daa8b744cca594c'
+sha256sums=('b99647a39578d20ba932cc53d19523ee0a398bb9333f0faa4906c00fb58ef136'
             'f9a85c61ba4fe8bacc300053b3384b5fc7d9f585a08dc7b9a465b7c0716c4f50'
             'c88ce978e9c66bd27e0b301a4950b5cb62919de395420c229077879420adbcf4')
 
