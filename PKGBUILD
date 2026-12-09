@@ -3,7 +3,7 @@
 
 _pkgname="organicmaps"
 pkgname="$_pkgname-git"
-pkgver=2025.05.20.r101.gd9ca79e
+pkgver=2026.12.02.r9.g2d9b7e3
 pkgrel=1
 pkgdesc="An offline maps app for travelers, tourists, hikers, and cyclists, using crowd-sourced OpenStreetMap data"
 url="https://github.com/organicmaps/organicmaps"
@@ -11,28 +11,25 @@ license=("Apache-2.0")
 arch=("x86_64" "aarch64" "riscv64")
 
 depends=(
-  'freetype2'
   'hicolor-icon-theme'
-  'icu'
   'libglvnd'
-  'perl'
   'python'
   'qt6-base'
   'qt6-positioning'
   'qt6-svg'
 )
 makedepends=(
-  'boost'
   'cmake'
   'git'
   'glm'
   'libxcursor'
   'libxi'
   'libxinerama'
-  'libxml2'
   'libxrandr'
   'ninja'
+  'qt6-tools'
   'vulkan-headers'
+  'vulkan-tools'
 )
 
 provides=("$_pkgname")
@@ -58,19 +55,18 @@ prepare() {
 
   git rm -r '3party/CMake-MetalShaderSupport'
   git rm -r '3party/Vulkan-Headers'
-  git rm -r '3party/boost'
-  git rm -r '3party/freetype/freetype'
   git rm -r '3party/glm'
-  git rm -r '3party/harfbuzz/harfbuzz'
-  git rm -r '3party/icu/icu'
 
   git submodule update --init --recursive --depth 1
 
-  sed -E \
-    -e 's&PLATFORM_LINUX OR PLATFORM_ANDROID&FALSE&' \
-    -e 's&FATAL_ERROR&WARNING&g' \
-    -e '/add_compile_options/d' \
-    -i CMakeLists.txt
+  # warn instead of error
+  sed -e 's&FATAL_ERROR&WARNING&g' -i CMakeLists.txt
+
+  # skip custom linker options
+  sed -e 's&PLATFORM_LINUX OR PLATFORM_ANDROID&FALSE&' -i CMakeLists.txt
+
+  # skip custom compiler options
+  sed -e '1i macro(add_compile_options)\nmessage(STATUS "PKGBUILD: ignoring add_compile_options(${ARGV})")\nendmacro()' -i CMakeLists.txt
 }
 
 pkgver() {
@@ -94,7 +90,7 @@ build() {
     -DCMAKE_BUILD_TYPE=None
     -DCMAKE_INSTALL_PREFIX='/usr'
     -DCMAKE_UNITY_BUILD=OFF
-    -Wno-dev
+    -Wno-author
   )
 
   cmake "${_cmake_options[@]}"
@@ -111,5 +107,4 @@ package() {
   rm -rf "$pkgdir"/usr/include
   rm -rf "$pkgdir"/usr/lib
   rm -rf "$pkgdir"/usr/share/organicmaps/data/*test*
-  rm -rf "$pkgdir"/usr/share/organicmaps/data/.Trash
 }
