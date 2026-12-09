@@ -7,7 +7,7 @@ pkgbase=${_appname}-bin
 pkgname=(${_appname}-bin ${_appname}-gui-bin)
 pkgdesc="Fast file copier with SSH streaming, deduplication & block-order I/O"
 
-pkgver=4.4.0
+pkgver=4.4.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,10 +29,10 @@ source=("ICON-${pkgver}.png::${_ghurlraw}/assets/${_appname}-logo.png"
 source_x86_64=("${_appname}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-linux"
 			   "${_appname}-gui-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}_gui-linux")
 sha256sums=('a24c52f69fb0055d6c9c07ee4dac6221b9627e1a0283bb7d7b2c60043a945a1d'
-            'cb7478322397efd48c7559dabe471517477a97d399845b0ce662828724eba23b'
+            'f28ce6a8643303e7ce960c6cf1c0ff6ae651db419efe045630088c4928e8e4b8'
             'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30')
-sha256sums_x86_64=('831fd5485f8ad76527da80599071e04133191c128396ce4c72966bb4670d17e4'
-                   'e5e7197ff2ccd3d6f914f14eb3af8e11331af44c0e8e07d5c647708c232ff1fb')
+sha256sums_x86_64=('0ce168bd01c9c6d2d2479ff5c5d35bf3b2d4fac92f3d1db74b7f3419b3e163bc'
+                   '59b3cdd6d2f12a17095ba55745270aa8d73b2b306750d96e57120e5fa9dce6bf')
 
 
 package_blitcp-bin() {
