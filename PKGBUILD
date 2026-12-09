@@ -187,7 +187,7 @@ package_sourcebans-pp() {
   # The panel in /usr/share/webapps, without its tests and development files, the install wizard and
   # the updater, which the panel refuses to run next to: they're sourcebans-pp's, outside the web root
   install -d "$_webroot" "$pkgdir/usr/share/$_name"
-  cp -r --no-preserve=ownership "$_src"/web/. "$_webroot/"
+  cp -R --no-preserve=ownership "$_src"/web/. "$_webroot/"
   rm -r "${_webroot:?}"/{tests,phpstan,bin,demos,includes/PHPStan} \
     "$_webroot"/{.gitignore,phpstan*.neon,phpstan*.php,phpunit.xml,package.json,package-lock.json}
   # Nor what the libraries ship besides their code and licences: documentation, tests, examples, the
