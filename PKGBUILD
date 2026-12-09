@@ -2,7 +2,7 @@
 pkgname='doors-git'
 _pkgname='doors'
 pkgver=0
-pkgrel=3
+pkgrel=4
 pkgdesc='Wayland compositor inspired by bspwm'
 arch=(x86_64)
 url='https://dawn.wine/CreeperFace/doors'
