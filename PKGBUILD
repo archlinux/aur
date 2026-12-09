@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=podgents-bin
 _pkgname=PodGents
-pkgver=0.1.0.3
+pkgver=0.1.0.4
 _electronversion=45
 pkgrel=1
 pkgdesc="Turn your coding agents into a team that ships. Source-available, self-hosted multi-agent workspace."
@@ -26,13 +26,13 @@ source=(
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.AppImage::${_ghurl}/releases/download/v${pkgver}/PodGents-0.1.0-3-linux-arm64.AppImage")
-source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.AppImage::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-0.1.0-3-linux-x86_64.AppImage")
+source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.AppImage::${_ghurl}/releases/download/v${pkgver}/PodGents-0.1.0-4-linux-arm64.AppImage")
+source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.AppImage::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-0.1.0-4-linux-x86_64.AppImage")
 sha256sums=('6654c2bc00173d62379a14f7e57afa260f4442e75380b500444705abdf9e0e3e'
-            'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
-            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
-sha256sums_aarch64=('5c8fde132f4002f49aed396086eb35b1da833c42c44376a81b6fcd70afce3fb5')
-sha256sums_x86_64=('dde35a8a6ec5edf9eb8bc7a30da357b8c82c81757773974b645d4ff405d2ecbb')
+			'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
+			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+sha256sums_aarch64=('dd356d05070ab30347d0c4c3d54ab58ddb5e4a1f22f5474127b6e960f6475efa')
+sha256sums_x86_64=('2470e8898ec42ac20231b9b9a1d300d7740f6ec4691644fb9169e57dfefc26c4')
 _get_app_dir() {
 	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
