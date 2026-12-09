@@ -1,6 +1,6 @@
 pkgbase = freecad-weekly-appimage
 	pkgdesc = A general purpose 3D CAD modeler
-	pkgver = 27.0.0_2026.12.02
+	pkgver = 27.0.0_2026.12.09
 	pkgrel = 1
 	url = https://www.freecad.org/
 	arch = x86_64
@@ -10,13 +10,13 @@ pkgbase = freecad-weekly-appimage
 	depends = fuse2
 	provides = freecad
 	conflicts = freecad
-	noextract = freecad-27.0.0_2026.12.02.AppImage
+	noextract = freecad-27.0.0_2026.12.09.AppImage
 	options = !strip
 	options = !debug
-	source = freecad-27.0.0_2026.12.02.AppImage::https://github.com/FreeCAD/FreeCAD/releases/download/weekly-2026.12.02/FreeCAD_weekly-2026.12.02-Linux-x86_64.AppImage
+	source = freecad-27.0.0_2026.12.09.AppImage::https://github.com/FreeCAD/FreeCAD/releases/download/weekly-2026.12.09/FreeCAD_weekly-2026.12.09-Linux-x86_64.AppImage
 	source = freecad.sh
 	source = org.freecad.FreeCAD.desktop.patch
-	sha256sums = 4b2c5e50e7921aa05e5c023031c053a5cf0cbc3566b69089117dce7eee175ece
+	sha256sums = 9491a977ece230bffbcf73269598f3a43c40e7c823b07858d7bd661b7228f385
 	sha256sums = 67147f6d0a907f983d34d560512cc10aacec12cd796d4e90c308a97a81e25f82
 	sha256sums = cec2dab7f769f1c235c657dea36cdbdec5ad57d8db5ec57ee88db1cc75572fd5
 
