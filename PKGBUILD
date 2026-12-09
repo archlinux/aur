@@ -5,7 +5,7 @@
 pkgname=python-docvortex
 _name=docvortex
 pkgver=0.8.3
-pkgrel=1
+pkgrel=2
 pkgdesc='Fast multi-format document parsing and conversion engine (MinerU dependency)'
 arch=('x86_64')
 url='https://github.com/opendatalab/DocVortex'
