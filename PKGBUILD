@@ -6,7 +6,7 @@
 # workflow fills in pkgver and the checksums. Only released versions are
 # packaged, so the server and every client match.
 pkgname=kestrel-nvr-bin
-pkgver=0.7.26
+pkgver=0.7.27
 pkgrel=1
 pkgdesc="Your cameras, recordings and events in one place, with a server for every device (prebuilt)"
 arch=('x86_64' 'aarch64')
@@ -26,8 +26,8 @@ source=('kestrel-nvr.desktop' 'kestrel-nvr.user.service' 'kestrel-nvr.system.ser
 source_x86_64=("kestrel-nvr-${pkgver}-linux-x86_64.tar.gz::$url/releases/download/${pkgver}/kestrel-nvr-${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("kestrel-nvr-${pkgver}-linux-aarch64.tar.gz::$url/releases/download/${pkgver}/kestrel-nvr-${pkgver}-linux-aarch64.tar.gz")
 sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
-sha256sums_x86_64=('459e27871f08a19f2a27a399d6cda3d75269af7c22d310f916445c1a0614ade9')
-sha256sums_aarch64=('a4c009838fc078d60fb19247fb9784d8fdf05a8c0e45367e181364bca4ae8efe')
+sha256sums_x86_64=('733233b1b3b8b619f5bba6e45b9c22d3a4f6a53787268de4bd807653d483e07a')
+sha256sums_aarch64=('8024f7f4d4e356251469ccbc9dbd3060e74aa7cbe92c330d1cfbe97bb381b1dd')
 
 package() {
   local bundle="kestrel-nvr-${pkgver}-linux-${CARCH}/lib/kestrel-nvr"
