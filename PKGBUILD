@@ -2,7 +2,7 @@
 # Repository: https://github.com/aslafy-z/aur-packages
 
 pkgname=kprompt-bin
-pkgver=1.4.0 # renovate: datasource=github-releases depName=kprompt packageName=kprompt/kprompt
+pkgver=1.6.0 # renovate: datasource=github-releases depName=kprompt packageName=kprompt/kprompt
 pkgrel=1
 pkgdesc='AI Kubernetes CLI: natural language to a reviewable plan, applied after approval'
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ source=("kprompt-${pkgver}-NOTICE::https://raw.githubusercontent.com/kprompt/kpr
 source_x86_64=("https://github.com/kprompt/kprompt/releases/download/v${pkgver}/kprompt_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("https://github.com/kprompt/kprompt/releases/download/v${pkgver}/kprompt_${pkgver}_linux_arm64.tar.gz")
 sha256sums=('3513bb19225b1e4d2f6ee1f8e5247b62063cefc71bd513beef65afc1e0f39150')
-sha256sums_x86_64=('09aaf13c627c8ff2b9dd48c804631c3a2c4cd9abe400e8c985515a120834ac09')
-sha256sums_aarch64=('2ddb0f29043972a56e9eed92ac2e8fa70305eb87e932093078700132d9096726')
+sha256sums_x86_64=('3e48a9f66107be2321b9b9c863b494aeb9a4ec59ee70a607cddbe5290910bc48')
+sha256sums_aarch64=('a736685efd83ba7aa64d0780c2f50febd471ae4405cb5377b1ace66af5e251c5')
 
 package() {
     install -D -m755 "${srcdir}/kprompt" "${pkgdir}/usr/bin/kprompt"
