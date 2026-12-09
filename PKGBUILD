@@ -1,6 +1,6 @@
 # Maintainer: Benigno B. Junior <benignobjunior@gmail.com>
 pkgname=pgschema
-pkgver=1.15.0
+pkgver=2.0.0
 pkgrel=1
 pkgdesc='Declarative schema migration CLI for Postgres (Terraform-style)'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ depends=('glibc')
 makedepends=('go')
 conflicts=('pgschema-bin')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('082fa8b8cd924e6586d9e1b82c21cf65eb2594082e7f59ae0b6297e8b9d8abd4')
+sha256sums=('4bedbece05f6cf5945e2c4ae36d56db202fc2a4d3ff2ff11a56d42384ee55236')
 
 build() {
     cd "${pkgname}-${pkgver}"
