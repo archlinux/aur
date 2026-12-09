@@ -1,6 +1,6 @@
 pkgbase = cranshot-bin
 	pkgdesc = Cut a part of the screen, keep it above your windows and translate its text
-	pkgver = 1.0.4
+	pkgver = 1.0.5
 	pkgrel = 1
 	url = https://cranshot.dmitrysamoylenko.in
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = cranshot-bin
 	conflicts = cranshot
 	options = !strip
 	options = !debug
-	source = https://cranshot.dmitrysamoylenko.in/download/cranshot-1.0.4-x86_64-linux.tar.gz
-	sha256sums = 5f0de86cf8e7dcb985a329b782e7ef55f9cdb8109343f0ccc6e247c87b3e1ea6
+	source = https://cranshot.dmitrysamoylenko.in/download/cranshot-1.0.5-x86_64-linux.tar.gz
+	sha256sums = e17ea4e60eb3af45af06852fd36631ef9852a0c06698c04b44a12f879c341b02
 
 pkgname = cranshot-bin
