@@ -1,6 +1,6 @@
 pkgbase = claude-mem
 	pkgdesc = Memory compression system for Claude Code - persist context across sessions
-	pkgver = 17.2.4
+	pkgver = 17.3.1
 	pkgrel = 1
 	url = https://github.com/thedotmack/claude-mem
 	arch = any
@@ -8,10 +8,10 @@ pkgbase = claude-mem
 	makedepends = npm
 	depends = nodejs>=20.12.0
 	depends = bun
-	noextract = claude-mem-17.2.4.tgz
-	source = https://registry.npmjs.org/claude-mem/-/claude-mem-17.2.4.tgz
+	noextract = claude-mem-17.3.1.tgz
+	source = https://registry.npmjs.org/claude-mem/-/claude-mem-17.3.1.tgz
 	source = claude-mem-worker.service
-	sha256sums = c61a9542a1ffc85f78eb990de38e4eb7517f910d965266e61dc8002973ed2098
+	sha256sums = cd625393e5109020c0ad034eec5487db22a7c7f555c06ab28a27eb2db2981347
 	sha256sums = aa9e319949c5aaf754e80a06ea41704309ffad7f11a9cdc5c476dc1ed02fae70
 
 pkgname = claude-mem
