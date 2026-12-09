@@ -71,6 +71,58 @@ build()
 
 
 
+check()
+{
+   cd "$srcdir"
+
+   # Build a selection of upstream's tests, with the same flags as build(), so that nothing that it built is compiled
+   # again. Left out: the code generators; the tests that need a network, a second process or input; the slow and the
+   # performance tests; and test_generic_maps and test_single_file_persistence, which currently fail.
+   #
+   local _strings_edit_tests=(test_base64 test_chacha20 test_dn test_iso_8601 test_iso_8859_{2..10} test_itu_t61
+                              test_koi8 test_macos_roman test_oid test_radix50 test_rfc_3897 test_strings_edit
+                              test_string_streams test_utf8 test_windows_125{0..8})
+   local _components_tests=(test_approximations test_association test_block_streams test_b_trees test_cubic_spline
+                            test_generic_indefinite_sets test_generic_sets test_graphs test_handles
+                            test_linked_lists test_lock_free_fifo test_parser_stream_io test_persistent_memory_pool
+                            test_persistent_storage test_persistent_streams test_pipe_streams test_sequencer
+                            test_stack test_storage_streams test_string_streams test_transactional_blocking_files
+                            test_unbounded_integers test_unbounded_rationals test_utf8_tables)
+
+   local _ada_flags="${CFLAGS//-Wformat}"
+   _ada_flags="${_ada_flags//-Werror=format-security}"
+
+   _gprbuild() { gprbuild "$@" -cargs:Ada $_ada_flags -cargs:C $CFLAGS -gargs; }
+
+   _gprbuild -P test_strings_edit/strings_edit-test.gpr "${_strings_edit_tests[@]/%/.adb}"
+   _gprbuild -P test_tables/tables-test.gpr             test_tables.adb
+   _gprbuild -P test_components/components-tests.gpr    "${_components_tests[@]/%/.adb}"
+
+   # test_ieee_754 checks for an overflow by calling a function of a Pure package and ignoring its result. Ada lets the
+   # optimizer drop such a call (RM 10.2.1(18)), and -O2 does, so build that test without optimization.
+   #
+   gprbuild -P test_components/components-tests.gpr test_ieee_754.adb -cargs:Ada $_ada_flags -O0 -gargs
+   _components_tests+=(test_ieee_754)
+
+   # The tests report a failure by printing the exception, and still exit with success, so check their output too.
+   #
+   local _test _failed=0
+   for _test in "${_strings_edit_tests[@]/#/test_strings_edit/}" \
+                test_tables/test_tables                         \
+                "${_components_tests[@]/#/test_components/}"
+   do
+      if ! (cd "${_test%/*}" && timeout 120 "./${_test##*/}" < /dev/null > "${_test##*/}.out" 2>&1) \
+         || grep -aqE '^Error *:|raised [A-Z_][A-Z_.]* ' "$_test.out"
+      then
+         echo "FAILED: $_test"
+         tail -n 20 "$_test.out" | cat -v
+         _failed=1
+      fi
+   done
+   (( _failed == 0 ))
+}
+
+
 _install_gpr()
 {
    
