@@ -1,11 +1,11 @@
 # Maintainer: Syner <ploscarusynxy@gmail.com>
 pkgname=synfetch-git
 _pkgname=synfetch
-pkgver=r1.abcdef
+pkgver=r15.5700ec7
 pkgrel=1
 pkgdesc="A fast and customizable system info tool with a synthwave theme and live mode"
 arch=('any')
-url="https://github.com/SXSLVT/synfetch"
+url="https://codeberg.org/SXSLVT/synfetch"
 license=('GPL3')
 depends=('bash')
 makedepends=('git')
@@ -15,7 +15,7 @@ optdepends=(
 )
 provides=("$_pkgname")
 conflicts=("$_pkgname")
-source=("$_pkgname::git+https://github.com/SXSLVT/synfetch.git")
+source=("$_pkgname::git+https://codeberg.org/SXSLVT/synfetch.git")
 sha256sums=('SKIP')
 
 pkgver() {
