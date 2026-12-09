@@ -1,0 +1,4 @@
+# UltraRig: deja abrir el puerto serie USB del pedal al usuario de la sesion, sin sumarlo al grupo dialout, y le dice a ModemManager que no
+# lo pruebe como modem. 3654:5155 es UltraRig en todos los modelos (Tank-G, Tank-B, Black Box, Mini; el firmware de fabrica no tiene puerto
+# serie: su MIDI va por ALSA, que ya es del usuario de la sesion).
+SUBSYSTEM=="tty", ATTRS{idVendor}=="3654", MODE="0660", TAG+="uaccess", ENV{ID_MM_DEVICE_IGNORE}="1"
