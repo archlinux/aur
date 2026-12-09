@@ -1,6 +1,6 @@
 # Maintainer: Dax <mail@thdxr.com>
 pkgname=opencode-beta
-pkgver=2.5.0
+pkgver=2.5.1
 pkgrel=1
 pkgdesc='OpenCode beta - the AI coding agent for the terminal'
 url='https://github.com/anomalyco/opencode'
@@ -12,10 +12,10 @@ conflicts=('opencode' 'opencode2')
 options=('!strip' '!debug')
 source=('LICENSE' 'opencode2')
 sha256sums=('625f0f619133f89bbbb2abe37369613dfa1885eba1e50d02170deb62bb42cb6b' 'cd03022601e4848a957999a2a7b1c1ccf18b94f9a084a44719f62abaacebe83c')
-source_x86_64=('opencode-beta-2.5.0-x86_64.tgz::https://registry.npmjs.org/@opencode/cli-linux-x64-baseline/-/cli-linux-x64-baseline-2.5.0.tgz')
-sha256sums_x86_64=('ece6a99c56e460894c2036d8e907e103ccf92337c88bfe8d13893f5d8021b1a7')
-source_aarch64=('opencode-beta-2.5.0-aarch64.tgz::https://registry.npmjs.org/@opencode/cli-linux-arm64/-/cli-linux-arm64-2.5.0.tgz')
-sha256sums_aarch64=('605c755134592ef541851471e7a488d6ea5113b2fef77e919649dc313410eca7')
+source_x86_64=('opencode-beta-2.5.1-x86_64.tgz::https://registry.npmjs.org/@opencode/cli-linux-x64-baseline/-/cli-linux-x64-baseline-2.5.1.tgz')
+sha256sums_x86_64=('a8899a01c7a10c1d57d03796091e43d1d72d748b6b817c9b4806e83378e0ab53')
+source_aarch64=('opencode-beta-2.5.1-aarch64.tgz::https://registry.npmjs.org/@opencode/cli-linux-arm64/-/cli-linux-arm64-2.5.1.tgz')
+sha256sums_aarch64=('c9d41425539eb25d55270ef97ab8ea24275f533d34d2eb08ce7101fb41207b14')
 
 package() {
   install -Dm755 "$srcdir/package/bin/opencode" "$pkgdir/usr/bin/opencode"
