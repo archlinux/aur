@@ -1,6 +1,6 @@
 pkgbase = sidemark-git
 	pkgdesc = PDF viewer and annotator with a live markdown notes sidebar
-	pkgver = 0.7.0.r0.gec86692
+	pkgver = 0.8.0.r0.g2a67abb
 	pkgrel = 1
 	url = https://github.com/brokkoli71/sidemark
 	arch = any
