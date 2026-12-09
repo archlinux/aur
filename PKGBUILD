@@ -1,7 +1,7 @@
 # Maintainer: asamk <asamk@gmx.de>
 
 pkgname=signal-cli
-pkgver=0.14.10
+pkgver=0.14.11
 pkgrel=1
 pkgdesc="Provides a commandline and dbus interface for secure Signal messaging."
 arch=('any')
@@ -12,7 +12,7 @@ makedepends=('java-environment>=25' 'gradle' 'asciidoc')
 source=("https://github.com/AsamK/${pkgname}/archive/v${pkgver}.tar.gz"
         "https://github.com/AsamK/${pkgname}/releases/download/v${pkgver}/v${pkgver}.tar.gz.asc"
         "${pkgname}.sh")
-sha512sums=('6035082dd73bde463d46ccf2d594b70adffdec1c903473c0a622fe5a3565b564fb89d36be161aa4d70cdc05b53c4e17b426d3eecd2f105acb5ccf2fe4446d5ec'
+sha512sums=('61461ed66284242808dd4bc37c891cfa07b34065108aa23c4480e73dcd11f7761d99448c73549d231f08b40e623dcb9fe12ee138c49267723f26a9c6c5250dd6'
             'SKIP'
             '64f181bd9170af5c462899fba765a92b8225e24c3fd2a25deec31d9879dec76a987de9efa065fc3e60e8f5a787e934e0abbdd43ab94445ad3eecacfe1a9de74d')
 validpgpkeys=('FA10826A74907F9EC6BBB7FC2BA2CD21B5B09570')
