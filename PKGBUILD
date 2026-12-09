@@ -34,7 +34,7 @@
 pkgname=powershell-preview
 # The upstream tag without the hyphen, which pacman doesn't allow (7.7.0-rc.1 is 7.7.0rc.1). Prereleases
 # sort before their release: 7.7.0preview.5 < 7.7.0rc.1 < 7.7.0.
-pkgver=7.7.0
+pkgver=7.7.1
 _pkgver=${pkgver%%[a-z]*}
 # The tag: 7.7.0-rc.1 of pkgver 7.7.0rc.1, a release's as it is
 _suffix=${pkgver#"$_pkgver"}
@@ -165,7 +165,7 @@ source=("git+https://github.com/PowerShell/PowerShell.git#tag=v$_tag"
   "update-pwsh-deps.ps1"
   "update-pwsh-deps"
   "powershell-deps.hook")
-sha512sums=('d3a4d2176be248b2255589b910e854bee9d0d89c9ca20e82adf1441278b6eefd4b1784667d8526c9b3e612b10a6935285223abc3418ebd475ba2c0f8cc9eee6e'
+sha512sums=('c707f4ac97db8fa63603b1cbdbf75020cb8c220ebe4ca563da11ec1dff5c6463611b9eb523c6ebb0f7a67a7fbc53b1407287236192a87ed4fb01ad41cd2f5113'
   '673e931ea136511fa2c638035334a7ea1800aafb1d4100d94cf0adf1086888f765a3d92f9f294060c5f088eab4d4c12c2d70cc5dc5a4ec4f56b80f26d16cc644'
   '326b55c2eff49b21b427812c394afd000ef3e5b4da86dca087fb897e39e423be3b5c105e087f79da5dc39b0b268a9c0876f198ab67b845f31ee765caa4694aac'
   'c9efa8a5c497dad6dfb773c17f01e004f65e842bac4612c5842563efe0d07fff5d64a1729c8436e4bcdb5f4cac24202168855fded3c31e1cff764303718883c3'
@@ -197,7 +197,7 @@ sha512sums=('d3a4d2176be248b2255589b910e854bee9d0d89c9ca20e82adf1441278b6eefd4b1
   '501e304575a23c12d2e8466de14b51d1b4d25d72a64c633ea9170a6d64ef65df38fb542e1f42c6ffdaa5a55dbbfbca2327ff5c81b77cc6019fda717dbef68351'
   '1a6acc32f7cecbf0e32f540870cc1d19c5f6fa59a24334eab51c41245b6b039ae0b2f17ab644d9229291626a9887611e442815f916fd8fdd2193ab558762307b'
   '1afffe7e4797188f0ac2378f6032db5d0ffdeca12d5804250b62e0a946a65e7dab7a7d6c9674dedeebfb3e0501360b549e4d333841d0da6662c266b4589bdba0')
-b2sums=('5da84aba00a5af8e12ae666d153ac1d7787a3c6e2f26f9de3085d052b7c46c3d9c393d3fe44099fb42582d19b35ebc76bfd82354d63bf068dfde49d24ba944b0'
+b2sums=('341caa4a416afd6e32d560a693c44068d56f02e8baa8bd17d2b0efdc3c6d8326c89c84d58f652576108440e8903e39dfe13703685e4f80c0cc292356cd1fbd33'
   '225d5b6a94fed8a1bb9c6b57412e719bfe2c5cc2ce8730fcd3ecd3193df4a3d54e0d12052b08ace97e5099ca75c59d39510005baf70d2b99b9b08abd243c2731'
   'ce0b02fbdcb1b179f2b04cc230ac2c720563f33f09cb6787e706056638ea7c105cd4c35b4d8dc240cb08191107fe5d0053b9060705b9e4fb1da44e50763e0032'
   '79b0ef16583d5c36f30319c377f4f6f1bca8f05eadb2aac1df5544ca6db82c7bc978ad2c45e6aebf99813c059dd0e523b8093dbd47285cf0b4a85c0b6cf35f59'
@@ -588,7 +588,7 @@ prepare() {
   local _utility=src/Microsoft.PowerShell.Commands.Utility/Microsoft.PowerShell.Commands.Utility.csproj
   local _markdownrenderver
   _markdownrenderver=$(sed -n -E 's|.*<PackageReference Include="Microsoft.PowerShell.MarkdownRender" Version="([^"]+)".*|\1|p' "$_utility")
-  cp -r "$srcdir/MarkdownRender/src" "$_markdownrender"
+  cp -R "$srcdir/MarkdownRender/src" "$_markdownrender"
   sed -i -e 's|<DelaySign>true</DelaySign>|<PublicSign>true</PublicSign>|' \
     -e 's|<TargetFramework>|<Version>'"$_markdownrenderver"'</Version>\n    &|' \
     "$_markdownrender/Microsoft.PowerShell.MarkdownRender.csproj"
@@ -889,8 +889,15 @@ check() {
       test/tools/"$_project"
   done
 
-  # Microsoft.CSharp is part of .NET, and the warning about the needless reference (NU1510) is an error
-  sed -i '/Microsoft.CSharp/d' test/tools/NamedPipeConnection/src/code/Microsoft.PowerShell.NamedPipeConnection.csproj
+  # Microsoft.CSharp is part of .NET, and the warning about the needless reference (NU1510) is an error.
+  # Microsoft.PowerShell.CoreCLR.Eventing from the sources being tested rather than a published release
+  # from nuget.org, whose dependencies can be newer than the .NET we build with (7.6.10's need
+  # System.Diagnostics.EventLog 10.0.15)
+  local _namedpipe=test/tools/NamedPipeConnection/src/code/Microsoft.PowerShell.NamedPipeConnection.csproj
+  sed -i -E -e '/Microsoft.CSharp/d' \
+    -e 's|<PackageReference Include="Microsoft.PowerShell.CoreCLR.Eventing" Version="[^"]+" />|<ProjectReference Include="../../../../../src/Microsoft.PowerShell.CoreCLR.Eventing/Microsoft.PowerShell.CoreCLR.Eventing.csproj" />|' \
+    "$_namedpipe"
+  grep -q '<ProjectReference Include="[./]*src/Microsoft.PowerShell.CoreCLR.Eventing/' "$_namedpipe" || exit
   dotnet publish \
     --configuration Release \
     --no-self-contained \
@@ -913,7 +920,7 @@ check() {
   export PATH="$_test_pshome:$PWD/bin${PATH:+:${PATH}}"
 
   # The modules the tests use from the PowerShell Gallery (PSGalleryTestModules.csproj), from source
-  cp -r "$srcdir/SelfSignedCertificate/SelfSignedCertificate" test/tools/Modules/
+  cp -R "$srcdir/SelfSignedCertificate/SelfSignedCertificate" test/tools/Modules/
 
   # Pester from source as well, which build.psm1 saves from the PowerShell Gallery, rather than
   # powershell-pester-4, which needs powershell to build. The Gherkin parser comes from
@@ -924,7 +931,7 @@ check() {
   local _gherkin=/usr/share/nuget/packages/Gherkin.5.1.0.nupkg
   rm -rf "$srcdir/test-modules"
   mkdir -p "${_pester%/*}"
-  cp -r "$srcdir/Pester-$_pesterver" "$_pester"
+  cp -R "$srcdir/Pester-$_pesterver" "$_pester"
   rm -r "$_pester/lib/Gherkin/legacy" "$_pester/vendor"
   if [[ -f "$_gherkin" ]]; then
     rm -r "$_pester/lib/Gherkin/core"
