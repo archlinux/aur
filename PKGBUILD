@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="The cadastre for your codebase"
 
-pkgver=0.4.0
+pkgver=0.5.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,8 +27,8 @@ options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('72a9f79268a9ed0e7d5462aaba55c8082ec3da803815602b51eab452419f923e')
-sha256sums_aarch64=('7f47b6ab401c503c8b0250796e7fdbf9b40e05ae8d356a9bb393d9593d7405bf')
+sha256sums_x86_64=('c568d3fc5f9990974dc04cca1701256a3e992151290bb37a8a523903ab9dd468')
+sha256sums_aarch64=('bb9e50b1130e925b52d0b010124d71773050a63ce016fbac550d572ddc7f089b')
 
 
 package() {
