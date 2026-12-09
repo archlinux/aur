@@ -6,9 +6,9 @@
 
 _pkgname='dstask'
 pkgname="$_pkgname-git"
-pkgver=1.0.1.r7.g7ee599a
-pkgrel=1
 pkgdesc='Git-powered terminal-based todo/note manager with full markdown note for each task (development version)'
+pkgver=1.1.0.r0.g45183c5
+pkgrel=2
 url='https://github.com/naggie/dstask'
 arch=('aarch64' 'armv6h' 'armv7h' 'i686' 'x86_64' )
 license=('MIT')  # SPDX-License-Identifier: MIT
@@ -62,9 +62,19 @@ build() {
   go build -ldflags="$_GOLDFLAGS" -o dstask        ./cmd/dstask/main.go
   go build -ldflags="$_GOLDFLAGS" -o dstask-import ./cmd/dstask-import/main.go
 
-  for _shell in bash fish zsh; do
+  for _shell in bash fish nushell zsh; do
     ./dstask "$_shell-completion" > "_completions.$_shell"
   done
+
+  cat <<EOF >_completions.nu
+module completions {
+
+$(cat _completions.nushell)
+
+}
+
+export use completions *
+EOF
 }
 
 check() {
@@ -80,6 +90,7 @@ package() {
 
   install -Dm0644 _completions.bash "$pkgdir/usr/share/bash-completion/completions/$_pkgname"
   install -Dm0644 _completions.fish "$pkgdir/usr/share/fish/vendor_completions.d/$_pkgname.fish"
+  install -Dm0644 _completions.nu   "$pkgdir/usr/share/nushell/vendor/autoload/$_pkgname.nu"
   install -Dm0644 _completions.zsh  "$pkgdir/usr/share/zsh/site-functions/_$_pkgname"
 
   install -Dm0644 -t "$pkgdir/usr/share/doc/$pkgname/" ./*.md doc/*.md
