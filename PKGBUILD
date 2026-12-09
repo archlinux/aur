@@ -2,7 +2,7 @@
 
 pkgname=mailcraft-bin
 _pkgname=mailcraft
-pkgver=0.16.0
+pkgver=0.17.0
 pkgrel=1
 pkgdesc='Open-source native mail, calendar, contacts and tasks app, Outlook alternative (binary release)'
 arch=('x86_64' 'aarch64')
@@ -11,10 +11,11 @@ url='https://github.com/UCSLabs/mailcraft'
 # statically. Inventory: the crates whose source paths the binaries
 # embed, with their crates.io licenses, completed from Cargo.lock for
 # the crates that leave no path (Linux targets, non-dev dependencies),
-# the fonts compiled into mailcraft (mailcraft-cli has none), the
-# spelling dictionary compiled into both, and the logo of mailcraft's
-# About box. A crate that offers MIT or Apache-2.0 adds nothing; only
-# the other terms are listed. Left out: webpki-root-certs
+# the fonts compiled into mailcraft (mailcraft-cli has only Inter and
+# JetBrains Mono, for the PDFs it prints), the spelling dictionary
+# compiled into both, and the logo of mailcraft's About box. A crate
+# that offers MIT or Apache-2.0 adds nothing; only the other terms are
+# listed. Left out: webpki-root-certs
 # (CDLA-Permissive-2.0, browser and Android builds only), clipboard-win
 # and error-code (BSL-1.0, Windows only), colored (MPL-2.0, test
 # tooling only), the uniffi crates (MPL-2.0, mobile app only).
@@ -78,15 +79,20 @@ depends=(
 # from the shared MIME database (glib2 does not depend on it). kde-open
 # is tried only where gio is missing, which kde-cli-tools rules out
 # (qt6-base needs glib2). xdg-open only shows the data folder.
+# Printing runs CUPS's lp and lpstat, which come with cups, not with
+# libcups; Save as PDF needs neither. GNOME Online Accounts is asked
+# over D-Bus, with no GNOME library.
 # The scripts the bundled fonts lack come from system fonts that
 # MailCraft looks up by file name, without fontconfig (FALLBACK_FACES
-# in crates/ui-egui/src/theme.rs): any other CJK font is not seen.
-# noto-fonts and noto-fonts-cjk ship the first names of its lists;
-# adobe-source-han-sans-otc-fonts ships SourceHanSans.ttc, not among
-# them. DejaVu Sans, the last resort, has Hebrew, Georgian and Arabic,
-# but neither CJK, Thai nor Devanagari.
+# in crates/engine/src/system_fonts.rs), on screen and in print: any
+# other CJK font is not seen. noto-fonts and noto-fonts-cjk ship the
+# first names of its lists; adobe-source-han-sans-otc-fonts ships
+# SourceHanSans.ttc, not among them. DejaVu Sans, the last resort, has
+# Hebrew, Georgian and Arabic, but neither CJK, Thai nor Devanagari.
 optdepends=(
+  'cups: print on the system printers (File > Print)'
   'glib2: open attachments with gio'
+  'gnome-online-accounts: import mail accounts set up in GNOME (File > Info)'
   'gnupg: OpenPGP keys kept in GnuPG'
   'noto-fonts: Hebrew and Georgian interface, Arabic, Thai and Devanagari text'
   'noto-fonts-cjk: Japanese interface, Chinese, Japanese and Korean text'
@@ -121,8 +127,8 @@ sha256sums=('262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a'
             'a76abf002c49097d146e86740a3105a5d00450b1592e820a1109a8c5680cd697'
             '6221ea8a1eaaed962e5d57657b8a409d5d6d4dc7d4ec565b36af5154ac23a5ea'
             'cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19')
-sha256sums_x86_64=('7b2b686ee9277773af6006b86f31cec7370cb93315b080ebf677f4f346fd1695')
-sha256sums_aarch64=('0b78405a5f66a0d25f26cffe0ad046b570db9579978e5bd5c3090ecb7fd4c980')
+sha256sums_x86_64=('e0befd3657a39efaa645e010479a0bb97ce95de56b8e944702b8262c55789d6c')
+sha256sums_aarch64=('4f7cfff53ce6d6149b8e64b9ba4ea24a22508ef860bea7eefde4a238a7ecb65e')
 
 package() {
   cd "$_pkgname-$pkgver-linux-$CARCH"
