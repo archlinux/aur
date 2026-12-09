@@ -1,6 +1,6 @@
 pkgbase = ieumoffice-bin
 	pkgdesc = IeumOffice - desktop office suite for DOCX/XLSX/PPTX/PDF/HWP/Markdown (prebuilt binary)
-	pkgver = 0.13.8
+	pkgver = 0.13.9
 	pkgrel = 1
 	url = https://ieumoffice.com
 	arch = x86_64
@@ -20,9 +20,9 @@ pkgbase = ieumoffice-bin
 	conflicts = ieumoffice
 	options = !strip
 	options = !debug
-	source = https://github.com/pblsketch/openoffice/releases/download/v0.13.8/ieumoffice-0.13.8.x86_64.rpm
-	source = LICENSE-0.13.8::https://raw.githubusercontent.com/pblsketch/openoffice/v0.13.8/LICENSE
-	sha512sums = 37fb653e4c9255a76e3068172786c39e40a7d7ec1fd581f97f0ee20daa317dc00dacadcac9c3f220c125618a872a98bb71509c20689121b1db8641e01d8bf4ee
+	source = https://github.com/pblsketch/openoffice/releases/download/v0.13.9/ieumoffice-0.13.9.x86_64.rpm
+	source = LICENSE-0.13.9::https://raw.githubusercontent.com/pblsketch/openoffice/v0.13.9/LICENSE
+	sha512sums = 58cca02fb90677a548f59b97dc959bbba14e75a3fb5e372afd576fec4dee565d238fdf78a507fb1d782485400d871f7592e812e99f9edfceb5313119ccaed525
 	sha512sums = e351f5ca50c8c31fb7c97043090d20afe7a3a1d725123f3e811236b7a83b1e7f2443ebf58e2cbd229e2b8d5a9ebc8c04c7c06bdacb8fa88973b9aaf1696e8811
 
 pkgname = ieumoffice-bin
