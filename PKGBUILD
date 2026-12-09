@@ -6,7 +6,7 @@ pkgname=runyte
 pkgedition=desktop
 alias=runed
 appid="com.${pkgname}.${pkgname^}"
-pkgver=0.4.5
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="An editor-first, agent-ready terminal workspace for software development"
 
@@ -22,7 +22,7 @@ depends=('glibc' 'libgcc')
 options=('!lto' '!strip' '!debug')
 
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('9178a39893197f61bf00cd1fc000ec53dd5435abb2ffaabeed661fe36d5d9b5b')
+sha256sums=('f5cefeb992f6ec144288d91c1b587435db917124c5d3679d888d975a14f4474a')
 
 prepare() {
 	cd "${pkgname}-${pkgver}" || exit
