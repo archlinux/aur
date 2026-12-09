@@ -1,6 +1,6 @@
 pkgbase = pvpn-go
 	pkgdesc = Proton VPN client with TUI for Linux (WireGuard + Stealth)
-	pkgver = 0.2.14
+	pkgver = 0.2.15
 	pkgrel = 1
 	url = https://github.com/YourDoritos/pVPN
 	install = pvpn-go.install
@@ -11,7 +11,7 @@ pkgbase = pvpn-go
 	makedepends = git
 	depends = glibc
 	optdepends = noto-fonts-emoji: country flag glyphs in the server list
-	source = pvpn-go-0.2.14.tar.gz::https://github.com/YourDoritos/pVPN/archive/v0.2.14.tar.gz
-	sha256sums = 194132a138eecfe7d0e36da8effd571295b914cd993aa26fd3145df5e1a2ccd5
+	source = pvpn-go-0.2.15.tar.gz::https://github.com/YourDoritos/pVPN/archive/v0.2.15.tar.gz
+	sha256sums = 25d525eeb53afe60d311603ee69b168c83e1ddefe2f1fffaa827ac590fd2b3e1
 
 pkgname = pvpn-go

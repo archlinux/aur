@@ -1,6 +1,6 @@
 # Maintainer: Paul Goessmann <paul.goessmann@proton.me>
 pkgname=pvpn-go
-pkgver=0.2.14
+pkgver=0.2.15
 pkgrel=1
 pkgdesc='Proton VPN client with TUI for Linux (WireGuard + Stealth)'
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ install=pvpn-go.install
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
 # Regenerated from the real tarball by the aur-publish job on every tag.
 # If you bump pkgver by hand, run `updpkgsums` so the two stay in step.
-sha256sums=('194132a138eecfe7d0e36da8effd571295b914cd993aa26fd3145df5e1a2ccd5')
+sha256sums=('25d525eeb53afe60d311603ee69b168c83e1ddefe2f1fffaa827ac590fd2b3e1')
 
 _srcdir="pVPN-${pkgver}"
 
