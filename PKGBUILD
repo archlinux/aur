@@ -2,7 +2,7 @@
 
 pkgname=adaogg
 pkgver=2021.10.14
-pkgrel=2
+pkgrel=3
 pkgdesc="A complete interface layer that brings the Ogg, Vorbis, and Theora libraries to the Ada 2012 programming language."
 
 arch=(x86_64)
@@ -11,6 +11,7 @@ license=(LGPL-3.0-or-later)
 
 depends=(gcc-ada libogg libtheora libvorbis)
 makedepends=(gprbuild)
+options=(!lto)   # The static library would otherwise ship slim LTO objects, which makepkg strips.
 
 source=(https://phasercat.com/wp-content/uploads/2020/08/adaogg_10142021.zip
         adaogg.gpr
@@ -33,8 +34,13 @@ build()
    cd $srcdir/adaogg
 
    # The 'fast' build mode is the optimised one ('debug' is the project's default).
+   # Pass makepkg's flags, without -O2: they come after the mode's -O3. Nothing is linked, so LDFLAGS isn't needed.
    #
-   gprbuild -p -P adaogg.gpr -XBuild_Mode=fast
+   local _ada_flags="${CFLAGS//-Wformat}"
+   _ada_flags="${_ada_flags//-Werror=format-security}"
+   _ada_flags="${_ada_flags//-O2}"
+
+   gprbuild -p -P adaogg.gpr -XBuild_Mode=fast -cargs $_ada_flags -gargs
 }
 
 
