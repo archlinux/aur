@@ -1,6 +1,6 @@
 pkgbase = helix-db
 	pkgdesc = CLI for an OLTP graph database with vector and full-text search
-	pkgver = 3.9.0
+	pkgver = 3.10.0
 	pkgrel = 1
 	url = https://github.com/HelixDB/helix-db
 	install = helix-db.install
@@ -14,7 +14,7 @@ pkgbase = helix-db
 	optdepends = npm: TypeScript queries and agent skill installs
 	optdepends = podman: run local instances
 	options = !lto
-	source = helix-db-3.9.0.tar.gz::https://github.com/HelixDB/helix-db/archive/refs/tags/v3.9.0.tar.gz
-	sha256sums = deda936f64300ffa1f2d8c3b2fb5a713ca46704e37ea42c2fda092a7f918e66a
+	source = helix-db-3.10.0.tar.gz::https://github.com/HelixDB/helix-db/archive/refs/tags/v3.10.0.tar.gz
+	sha256sums = 248d6b440421f5ac7bb70ae1871e741a0534afec0159f2fcaac7f0380aed569e
 
 pkgname = helix-db
