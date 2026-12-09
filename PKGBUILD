@@ -3,14 +3,15 @@
 pkgname=libadalang
 pkgdesc="A high performance semantic engine for the Ada programming language."
 pkgver=27.0w
-pkgrel=5
+pkgrel=6
 epoch=2
 
 url="https://github.com/AdaCore/libadalang"
 arch=(x86_64)
 license=('Apache-2.0 WITH LLVM-exception')
 
-depends=(gnatcoll-gmp langkit gpr)   # 'libadalang.gpr' imports 'gpr2', and the library links 'libgpr2.so'.
+options=(!lto)   # The static libraries would otherwise ship slim LTO objects, which makepkg strips.
+depends=(gcc-ada gnatcoll-gmp langkit gpr)   # 'libadalang.gpr' imports 'gpr2', and the library links 'libgpr2.so'.
 makedepends=(gprbuild
              python-mako
              python-funcy
@@ -32,16 +33,19 @@ build()
 {
   cd "$srcdir/libadalang-27.0w-20260324-1687D-src"
 
-  ADA_FLAGS="$CFLAGS"
-  ADA_FLAGS="${ADA_FLAGS//-Wformat}"
-  ADA_FLAGS="${ADA_FLAGS//-Werror=format-security}"
+  # Pass makepkg's flags. Strip -O2: lkm puts them after the prod mode's -Ofast (and the -O1 of one big unit).
+  #
+  local _ada_flags="${CFLAGS//-Wformat}"
+  _ada_flags="${_ada_flags//-Werror=format-security}"
+  _ada_flags="${_ada_flags//-O2}"
 
 
   python -m langkit.scripts.lkm generate
 
   python -m langkit.scripts.lkm build \
          --library-types=static,static-pic,relocatable \
-         --build-mode=prod
+         --build-mode=prod \
+         --gargs="-cargs:Ada $_ada_flags -cargs:C ${CFLAGS//-O2} -largs $LDFLAGS -gargs"
 
 
   ## Build the OCaml bindings
