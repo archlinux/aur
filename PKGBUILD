@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Fast, stateless CLI for web search and scrape"
 
-pkgver=0.22.0
+pkgver=0.22.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,8 +26,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('ce1f7e2959aa2c43ade46a34b531f8701381d882c7255f430e71ebc3cb14e503')
-sha256sums_aarch64=('7e654bf02e846dbdb45c594b1ac557777d4b6bb0a0e3c3650f37fac0be1039a2')
+sha256sums_x86_64=('8647e5818a98fbf7160958ccb14454359a5034994046046fc7266e07fc7620ff')
+sha256sums_aarch64=('32c166fb2efdda5378312e5db151fd98f7e9603b7511b69d8cdb179c12db0ee1')
 
 
 package() {

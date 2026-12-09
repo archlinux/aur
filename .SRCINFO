@@ -1,6 +1,6 @@
 pkgbase = ketch-bin
 	pkgdesc = Fast, stateless CLI for web search and scrape
-	pkgver = 0.22.0
+	pkgver = 0.22.1
 	pkgrel = 1
 	url = https://github.com/1broseidon/ketch
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = ketch-bin
 	provides = ketch
 	conflicts = ketch
 	options = !strip
-	source_x86_64 = ketch-x86_64-0.22.0.tgz::https://github.com/1broseidon/ketch/releases/download/v0.22.0/ketch_0.22.0_linux_x86_64.tar.gz
-	sha256sums_x86_64 = ce1f7e2959aa2c43ade46a34b531f8701381d882c7255f430e71ebc3cb14e503
-	source_aarch64 = ketch-aarch64-0.22.0.tgz::https://github.com/1broseidon/ketch/releases/download/v0.22.0/ketch_0.22.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 7e654bf02e846dbdb45c594b1ac557777d4b6bb0a0e3c3650f37fac0be1039a2
+	source_x86_64 = ketch-x86_64-0.22.1.tgz::https://github.com/1broseidon/ketch/releases/download/v0.22.1/ketch_0.22.1_linux_x86_64.tar.gz
+	sha256sums_x86_64 = 8647e5818a98fbf7160958ccb14454359a5034994046046fc7266e07fc7620ff
+	source_aarch64 = ketch-aarch64-0.22.1.tgz::https://github.com/1broseidon/ketch/releases/download/v0.22.1/ketch_0.22.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = 32c166fb2efdda5378312e5db151fd98f7e9603b7511b69d8cdb179c12db0ee1
 
 pkgname = ketch-bin
