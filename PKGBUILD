@@ -7,7 +7,7 @@ _pkgname=aptakube
 
 pkgname="${_pkgname}"-appimage
 provides=("aptakube")
-pkgver=1.23.1
+pkgver=1.23.2
 pkgrel=1
 pkgdesc="A modern and lightweight Kubernetes desktop client to help you operate workloads on multiple clusters. (free to use during the public preview)"
 arch=('x86_64')
@@ -18,7 +18,7 @@ options=(!strip)
 _appimage="${pkgname}-${pkgver}.AppImage"
 source_x86_64=("${_appimage}::https://releases.aptakube.com/${_pkgname}_${pkgver}_amd64.AppImage")
 noextract=("${_appimage}")
-sha256sums_x86_64=('bf80506f08684c573320af94fde545285bd8b6e17774a433e3be79e23d9217b2')
+sha256sums_x86_64=('2b325c49911052eafc52097836c91ef5bb64730fad5100b95d9181f39b002746')
 
 prepare() {
     chmod +x "${_appimage}"
