@@ -1,6 +1,6 @@
 pkgbase = slashdocs-bin
 	pkgdesc = Let AI agents publish reviewable HTML documents
-	pkgver = 0.6.0
+	pkgver = 0.6.1
 	pkgrel = 1
 	url = https://github.com/razorpay/slashdocs
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = slashdocs-bin
 	provides = slashdocs
 	conflicts = slashdocs
 	options = !debug
-	source_x86_64 = slashdocs-bin-0.6.0-x86_64.tar.gz::https://github.com/razorpay/slashdocs/releases/download/v0.6.0/slashdocs_0.6.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 8c631c35c2324e168346ce72b32d9b78ba4a1b6b44554d7c1e67b0d689f90db4
-	source_aarch64 = slashdocs-bin-0.6.0-aarch64.tar.gz::https://github.com/razorpay/slashdocs/releases/download/v0.6.0/slashdocs_0.6.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 07246b1105fd021c4437e792c00858aff5cbcba511706742375a4acc73df0462
+	source_x86_64 = slashdocs-bin-0.6.1-x86_64.tar.gz::https://github.com/razorpay/slashdocs/releases/download/v0.6.1/slashdocs_0.6.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = 086db208ec9feae3f03f8cc6342e1503d31647c7fdb7a8a4d875c2307a0d88ac
+	source_aarch64 = slashdocs-bin-0.6.1-aarch64.tar.gz::https://github.com/razorpay/slashdocs/releases/download/v0.6.1/slashdocs_0.6.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = 91729516b5ee79c390353add1f115c7ffcb6441b4ecf94097c04f33f305b967d
 
 pkgname = slashdocs-bin
