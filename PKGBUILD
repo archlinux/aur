@@ -2,7 +2,7 @@
 
 pkgname=ouromail-git
 _pkgname=ouromail
-pkgver=0.16.0.r5531.g92a7b70d
+pkgver=0.16.0.r5534.gae598d59
 pkgrel=1
 pkgdesc="OuroMail: mail, calendar, contacts and tasks (MailCraft with Ouro theme, offline proofing, and Outlook signature import — rolling ouromail/main)"
 arch=('x86_64')
