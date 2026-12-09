@@ -1,7 +1,7 @@
 pkgbase = dialogcraft
-	pkgdesc = Desktop client for OpenAI GPT API.(Use system-wide electron)
-	pkgver = 1.0.8
-	pkgrel = 9
+	pkgdesc = An application built to interact seamlessly with the OpenRouter API. It provides a user-friendly interface to manage and control your conversations with AI models, all from the comfort of your PC.
+	pkgver = 1.1.0
+	pkgrel = 1
 	url = https://github.com/Hayden2018/dialogcraft
 	arch = any
 	license = MIT
@@ -10,11 +10,14 @@ pkgbase = dialogcraft
 	makedepends = nvm
 	makedepends = curl
 	makedepends = git
-	depends = electron25
+	makedepends = imagemagick
+	depends = electron25-bin
 	conflicts = dialogcraft
-	source = dialogcraft-1.0.8::git+https://github.com/Hayden2018/dialogcraft#tag=v1.0.8
+	source = dialogcraft-1.1.0.tar.gz::https://github.com/Hayden2018/dialogcraft/archive/refs/tags/v1.1.0.tar.gz
+	source = dialogcraft.js
 	source = dialogcraft.sh
-	sha256sums = 185c56456a60f2687d11bdcb28633de1b595ef3697313b67fab4eb2e29a9a01d
-	sha256sums = 291f50480f5a61bc9c68db7d44cd0412071128706baa868a9cb854f8779a1980
+	sha256sums = 9822f6273760fff7278b8d31b7223c54a5b32cf645a6fc695ca711faf5ed2eb2
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = dialogcraft
