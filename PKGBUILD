@@ -2,7 +2,7 @@
 pkgname=aurora-player-git
 _pkgname=Aurora
 _zhsname='极光播放器'
-pkgver=0.11.2.r734.g2bea2ba
+pkgver=0.13.0.r0.g1f1f3f5
 _electronversion=44
 _nodeversion=24
 pkgrel=1
@@ -30,8 +30,8 @@ source=(
 	"${pkgname%-git}.sh"
 )
 sha256sums=('SKIP'
-			'4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
-			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+            '4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
+            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_project_dir() {
 	local _d _f _t _bt= _best= _bs=0
 	while IFS= read -r _d; do
@@ -50,9 +50,11 @@ _get_project_dir() {
 }
 pkgver() {
 	cd "$(_get_project_dir)" || return 1
-	local _t=$(git tag --list --sort=-v:refname | grep -m1 -E '^v?[0-9]+(\.[0-9]+)+(-[0-9A-Za-z][0-9A-Za-z.-]*)?$' || :)
-	local _n=$(git rev-list --count "${_t:+$_t..}HEAD") _s=$(git rev-parse --short=7 HEAD) _v=${_t#v}; _v=${_v//-/_}
-	[[ -n $_t ]] && printf '%s.r%s.g%s\n' "$_v" "$_n" "$_s" || printf 'r%s.%s\n' "$_n" "$_s"
+	local _t _n _s
+	_t=$(git tag --list --sort=-v:refname | grep -m1 -E '^v?[0-9]+(\.[0-9]+)+$' || :)
+	_n=$(git rev-list --count "${_t:+$_t..}HEAD")
+	_s=$(git rev-parse --short=7 HEAD)
+	[[ -n $_t ]] && printf '%s.r%s.g%s\n' "${_t#v}" "$_n" "$_s" || printf 'r%s.%s\n' "$_n" "$_s"
 }
 _ensure_local_nvm() {
 	local NVM_DIR="${srcdir}/.nvm"
@@ -71,14 +73,17 @@ _get_electron_version() {
 	(( ${_v} == _electronversion )) && echo -e "\033[1;32mElectron version: ${_v}\033[0m" || echo -e "\033[1;31mElectron version: ${_v} (expected ${_electronversion})\033[0m"
 }
 _delete_other_arch_files() {
-	local _archrem=$([[ "${CARCH}" == "aarch64" ]] && echo x64 || echo arm)
-	find "$(_get_app_dir)" -mindepth 1 -type d \
-		\( -name '*darwin*' -o -name '*android*' -o -name "*bsd*" -o -name "*musl*" -o -name "*loong*" -o -name "*riscv*" -o -name 'win32*' -o -name "*ia32*" -o -name "*${_archrem}*" \) \
-		-prune -exec rm -rf {} +
-	find "$(_get_app_dir)" -mindepth 1 -type f \
-		\( -name '*darwin*.node' -o -name '*android*.node' -o -name 'win32*.node' -o -name "*ia32*.node" -o -name "*${_archrem}*.node" \) \
-		-prune -exec rm -rf {} +
-	rm -rf "$(_get_app_dir)/resources/default_app.asar"
+	local _re='darwin|macos|android|bsd|musl|loong|riscv|win32|ia32'
+	if [[ ${CARCH} == aarch64 ]]; then
+		_re+='|x64|amd64|x86_64'
+	else
+		_re+='|arm64|aarch64|armv7'
+	fi
+	find "$(_get_app_dir)" -mindepth 1 -regextype posix-extended \
+		\( -iregex ".*/[^/]*(${_re})[^/]*\$" \
+		-o -iregex '.*/resources/(app-update\.yml|default_app\.asar)$' \
+		-o -iregex '.*/resources/(package-type|apparmor-profile)$' \
+		\) -prune -exec rm -rf {} +
 }
 _set_electron_build_env() {
 	export ELECTRON_DIST="/usr/lib/electron${_electronversion}"
@@ -105,13 +110,18 @@ _set_npm_build_env() {
 	mkdir -p "${npm_config_cache}" "${COREPACK_HOME}"
 }
 _generate_icons() {
-	local _src="$(_get_project_dir)/build/icon-512.png" _s _max _last=0 _sizes=()
-	_max=$(magick identify -format '%[fx:min(w,h)]' "${_src}") || return 1
-	for (( _s=16; _s<=_max; _s*=2 )); do
-		_sizes+=("$_s"); _last=$_s; (( _s<=64 && _s*3/2<=_max )) && { _sizes+=("$((_s*3/2))"); _last=$((_s*3/2)); }
-	done
-	for _s in "${_sizes[@]}"; do
-		install -d "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps"; magick "${_src}" -background none -filter Lanczos -resize "${_s}x${_s}^" -gravity center -extent "${_s}x${_s}" -strip -define png:compression-level=9 "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/${pkgname%-git}.png"
+	local _src _dir _max _size
+	_src="$(_get_project_dir)/build/icon-512.png"
+	_dir="${pkgdir}/usr/share/icons/hicolor"
+	_max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
+	for _size in 16 24 32 48 64 96 128 256 512 1024; do
+		(( _size <= _max )) || continue
+		install -d "${_dir}/${_size}x${_size}/apps"
+		magick "$_src" -background none -filter Lanczos \
+			-resize "${_size}x${_size}^" -gravity center \
+			-extent "${_size}x${_size}" -strip \
+			-define png:compression-level=9 \
+			"${_dir}/${_size}x${_size}/apps/${pkgname%-git}.png"
 	done
 }
 prepare() {
@@ -135,8 +145,7 @@ prepare() {
 	export NODE_ENV=development
 	npm install --replace-registry-host=always --no-audit --no-fund
 	local _kugou_dir="$(_get_project_dir)/vendor/KuGouMusicApi"
-	curl -fL --retry 3 -o "${srcdir}/.kugou-latest.tar.gz" \
-		"https://codeload.github.com/MakcRe/KuGouMusicApi/tar.gz/HEAD" || return 1
+	curl -fL --retry 3 -o "${srcdir}/.kugou-latest.tar.gz" "https://codeload.github.com/MakcRe/KuGouMusicApi/tar.gz/HEAD" || return 1
 	mkdir -p "${_kugou_dir}"
 	tar -xf "${srcdir}/.kugou-latest.tar.gz" -C "${_kugou_dir}" --strip-components=1
 	( cd "${_kugou_dir}" && npm install --omit=dev --no-audit --no-fund )
@@ -157,5 +166,5 @@ package() {
 	cp -a "$(_get_app_dir)/resources/." "${pkgdir}/usr/lib/${pkgname%-git}/"
 	_generate_icons
 	install -Dm644 "$(_get_project_dir)/${pkgname%-git}.desktop" -t "${pkgdir}/usr/share/applications"
-	install -Dm644 "$(_get_project_dir)/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+	#install -Dm644 "$(_get_project_dir)/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
