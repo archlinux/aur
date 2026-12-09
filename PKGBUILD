@@ -3,7 +3,7 @@
 pkgname=python-bitbox02
 _pkgname=py-bitbox02
 _gitname=bitbox02-firmware-py-bitbox02
-pkgver=7.0.0
+pkgver=8.0.0
 pkgrel=1
 pkgdesc="Python code to communicate with BitBox02 cryptocurrency wallet"
 arch=('any')
@@ -13,7 +13,7 @@ url="https://github.com/digitalbitbox/bitbox02-firmware"
 license=('Apache')
 options=('!emptydirs')
 source=(https://github.com/digitalbitbox/bitbox02-firmware/archive/$_pkgname-$pkgver.tar.gz)
-sha256sums=('4a5608d981c65e3399f66033ffba66c5b0c604da558e5d4521a14025ef5fe5ea')
+sha256sums=('f1e4ae2b5049ce1188a407c4db6963564d5f6623bcbe20b20a521d89df6f05cd')
 
 build() {
   cd "$srcdir/$_gitname-$pkgver/py/bitbox02"
