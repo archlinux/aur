@@ -1,0 +1,24 @@
+pkgbase = kanesumi-gallery-bin
+	pkgdesc = Kanesumi Gallery: control gallery for the Kanesumi design language (prebuilt)
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/ProjectArcturius/Kanesumi
+	arch = x86_64
+	license = Apache-2.0
+	depends = kanesumi-runtime
+	depends = wayland
+	depends = libxkbcommon
+	depends = libdrm
+	depends = mesa
+	depends = expat
+	depends = libffi
+	depends = noto-fonts
+	depends = noto-fonts-cjk
+	optdepends = xdg-desktop-portal: file chooser, open URI and appearance settings
+	optdepends = xdg-desktop-portal-gtk: generic backend when the desktop does not ship one
+	provides = kanesumi-gallery
+	conflicts = kanesumi-gallery
+	source = kanesumi-gallery-bin-0.2.0.tar.gz::https://github.com/ProjectArcturius/Kanesumi/releases/download/v0.2.0/kanesumi-gallery-0.2.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = 84278f720965f02475fb95f165d4846a37560772a3519bc097448b0406486038
+
+pkgname = kanesumi-gallery-bin
