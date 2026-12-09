@@ -1,6 +1,6 @@
 pkgbase = diffyml-bin
 	pkgdesc = Fast structural YAML diff tool
-	pkgver = 1.8.4
+	pkgver = 1.8.5
 	pkgrel = 1
 	url = https://github.com/szhekpisov/diffyml
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = diffyml-bin
 	provides = diffyml
 	conflicts = diffyml
 	options = !debug
-	source_x86_64 = diffyml-bin-1.8.4-x86_64.tar.gz::https://github.com/szhekpisov/diffyml/releases/download/v1.8.4/diffyml_1.8.4_linux_amd64.tar.gz
-	sha256sums_x86_64 = 737a89193407d6c6504ccafd8c0127b98c1ac3f0d9c5997fc943c372678c451f
-	source_aarch64 = diffyml-bin-1.8.4-aarch64.tar.gz::https://github.com/szhekpisov/diffyml/releases/download/v1.8.4/diffyml_1.8.4_linux_arm64.tar.gz
-	sha256sums_aarch64 = adf03339c4c23f04d1d82385c8a0d98195787fb947ae2dc3726385c53faa3139
+	source_x86_64 = diffyml-bin-1.8.5-x86_64.tar.gz::https://github.com/szhekpisov/diffyml/releases/download/v1.8.5/diffyml_1.8.5_linux_amd64.tar.gz
+	sha256sums_x86_64 = e303c423e239166f4764ea4d116fad4efb4ff9f0862d52b0a9020b2c01aab298
+	source_aarch64 = diffyml-bin-1.8.5-aarch64.tar.gz::https://github.com/szhekpisov/diffyml/releases/download/v1.8.5/diffyml_1.8.5_linux_arm64.tar.gz
+	sha256sums_aarch64 = 3e0c1d2cba6a91c8432847445defbb9beb59df721d57ea13d4a4986ac2def9d9
 
 pkgname = diffyml-bin
