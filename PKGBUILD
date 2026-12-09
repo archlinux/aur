@@ -3,7 +3,7 @@
 pkgname=aunit
 epoch=1
 pkgver=25.0.0
-pkgrel=3
+pkgrel=4
 pkgdesc='Ada unit testing framework.'
 
 arch=(x86_64)
@@ -17,6 +17,7 @@ makedepends=(gprbuild
              texlive-binextra
              texlive-fontsrecommended
              texlive-latexextra)
+options=(!lto)   # The static library would otherwise ship slim LTO objects, which makepkg strips.
 
 source=(https://github.com/AdaCore/aunit/archive/refs/tags/v$pkgver.tar.gz
         aunit.gpr.patch)
@@ -38,7 +39,12 @@ build()
 {
    cd $srcdir/$_pkg_src_dir
 
-   make
+   # Pass makepkg's flags. They come after the project's -O2. Nothing is linked, so LDFLAGS isn't needed.
+   #
+   local _ada_flags="${CFLAGS//-Wformat}"
+   _ada_flags="${_ada_flags//-Werror=format-security}"
+
+   make GPROPTS_EXTRA="-cargs $_ada_flags -gargs"
    make -C doc all                 \
         1> build_docs-warnings.log \
         2> build_docs-errors.log

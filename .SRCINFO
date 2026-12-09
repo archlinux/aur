@@ -1,7 +1,7 @@
 pkgbase = aunit
 	pkgdesc = Ada unit testing framework.
 	pkgver = 25.0.0
-	pkgrel = 3
+	pkgrel = 4
 	epoch = 1
 	url = https://github.com/AdaCore/aunit
 	arch = x86_64
@@ -13,6 +13,7 @@ pkgbase = aunit
 	makedepends = texlive-fontsrecommended
 	makedepends = texlive-latexextra
 	depends = gcc-ada
+	options = !lto
 	source = https://github.com/AdaCore/aunit/archive/refs/tags/v25.0.0.tar.gz
 	source = aunit.gpr.patch
 	sha256sums = 6468914556c95504e9aed1dd81a1fc9969e56416bd3bb25dd3bae3905f35d379
