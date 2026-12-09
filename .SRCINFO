@@ -1,6 +1,6 @@
 pkgbase = junior-desktop
 	pkgdesc = The desktop app for Junior
-	pkgver = 3.2.86
+	pkgver = 3.2.87
 	pkgrel = 1
 	url = https://github.com/Andrew-AI-JR/Desktop-Releases
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = junior-desktop
 	optdepends = libappindicator-gtk3: for system tray support
 	options = !strip
 	options = !emptydirs
-	source = junior-desktop_3.2.86_amd64.deb::https://github.com/Andrew-AI-JR/Desktop-Releases/releases/download/v3.2.86/junior-desktop_3.2.86_amd64.deb
-	sha256sums = 97ee405795a912dd390fab8ee552e2e1ee9423fae23af7e2eeb11f0b72b9c3c9
+	source = junior-desktop_3.2.87_amd64.deb::https://github.com/Andrew-AI-JR/Desktop-Releases/releases/download/v3.2.87/junior-desktop_3.2.87_amd64.deb
+	sha256sums = 280569a52efa837ee4d9cf2e7ac880588c98fef958fbaa88e18e0e717225a4a9
 
 pkgname = junior-desktop
