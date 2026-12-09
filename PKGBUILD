@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=rockstar-bin
-pkgver=2.0.51
+pkgver=2.0.52
 pkgrel=1
 pkgdesc="Home of the Rockstar programming language"
 arch=('x86_64')
@@ -15,7 +15,7 @@ _dl="${url}/releases/download/v${pkgver}"
 source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/RockstarLang/rockstar/v${pkgver}/LICENSE")
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/rockstar-v${pkgver}-linux-x64.tar.gz")
 sha256sums=('8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef')
-sha256sums_x86_64=('7b9ba1a7e5b1dc11967dec1957572136648101529d755d6debfccb34ab2fc321')
+sha256sums_x86_64=('38df97556c0c227616ac8281d96f603f0da270999147ec6a073dc9d3be0cf386')
 
 package() {
   install -Dm755 "rockstar-linux-x64-binary/rockstar" "${pkgdir}/usr/bin/rockstar"
