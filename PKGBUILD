@@ -1,6 +1,6 @@
 # Maintainer: Leonid Lednev <leonidledn at gmail dot com>
 pkgname=nuclei-git
-pkgver=3.11.1.r7413.c108156200
+pkgver=3.11.1.r7580.70251677d3
 pkgrel=1
 pkgdesc="Fast and customizable vulnerability scanner"
 arch=('x86_64' 'aarch64' 'i686' 'armv7h')
@@ -32,13 +32,14 @@ prepare() {
 
 build() {
   cd nuclei
+  mkdir -p bin
   export CGO_CPPFLAGS="$CPPFLAGS"
   export CGO_CFLAGS="$CFLAGS"
   export CGO_CXXFLAGS="$CXXFLAGS"
   export CGO_LDFLAGS="$LDFLAGS"
   export GOPATH="$srcdir"
   export GOFLAGS='-buildmode=pie -mod=readonly -modcacherw'
-  go build -ldflags "-compressdwarf=false -linkmode external" ./cmd/{nuclei,docgen}
+  go build -ldflags "-compressdwarf=false -linkmode external" -o ./bin ./cmd/{nuclei,docgen}
 }
 
 check() {
@@ -52,9 +53,9 @@ check() {
 
 package() {
   cd nuclei
-  install -Dm0755 nuclei -t "$pkgdir/usr/bin/"
+  install -Dm0755 bin/nuclei -t "$pkgdir/usr/bin/"
   install -Dm0644 LICENSE.md -t "$pkgdir/usr/share/licenses/$pkgname"
-  install -Dm0644 <(./docgen /dev/stdout nuclei-jsonschema.json) "$pkgdir/usr/share/doc/$pkgname/docs.md"
+  install -Dm0644 <(bin/docgen /dev/stdout nuclei-jsonschema.json) "$pkgdir/usr/share/doc/$pkgname/docs.md"
 }
 
 # vim: ts=2 sw=2 et:
