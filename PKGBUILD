@@ -14,7 +14,7 @@ package() {
 
   cd "$srcdir/AutoIndex-${pkgver}"
   mkdir -p "$pkgdir/srv/http/autoindex"
-  cp -r * "${pkgdir}/srv/http/autoindex"
+  cp -R * "${pkgdir}/srv/http/autoindex"
 
 }
 
