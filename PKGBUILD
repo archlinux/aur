@@ -5,7 +5,7 @@
 # sets pkgver from the tag, and runs `updpkgsums` to fill sha256sums from the
 # actual GitHub tarball. Do not hand-edit pkgver/sha256sums here.
 pkgname=zish
-pkgver=0.26.1
+pkgver=0.26.3
 pkgrel=1
 pkgdesc="fast, familiar POSIX/bash shell in Zig with kernel-enforced (Landlock+seccomp) sandboxing"
 arch=('x86_64')
@@ -15,7 +15,7 @@ depends=('glibc')
 # zish requires the Zig 0.17 std/build API.
 makedepends=('zig>=0.17.0')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/rotkonetworks/$pkgname/archive/v$pkgver.tar.gz")
-sha256sums=('eb2e38574f774af1836aae29db686f7767ef7c328cfe9ead88a982c0a9ed98cf')
+sha256sums=('38d3db2fb69c22a8c896bcfb7d791b34384dcfe8f93caeece03c98f2138c2063')
 
 build() {
     cd "$pkgname-$pkgver"
