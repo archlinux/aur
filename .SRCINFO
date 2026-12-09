@@ -1,6 +1,6 @@
 pkgbase = dedao-dl-bin
 	pkgdesc = Get app course download tool, you can view article content in terminal, generate PDF, audio file, markdown manuscript, download e-book from DeDao.com.(Written in GO.Prebuilt version)得到APP课程下载工具,可在终端查看文章内容,可生成PDF,音频文件,markdown文稿,可下载电子书。
-	pkgver = 1.3.3
+	pkgver = 1.3.4
 	pkgrel = 1
 	url = https://github.com/yann0917/dedao-dl
 	arch = aarch64
@@ -9,15 +9,15 @@ pkgbase = dedao-dl-bin
 	optdepends = wkhtmltopdf: Convert to PDF
 	optdepends = ffmpeg: Audio synthesis
 	optdepends = google-chrome: Generate PDF
-	provides = dedao-dl=1.3.3
+	provides = dedao-dl=1.3.4
 	conflicts = dedao-dl
-	noextract = dedao-dl-1.3.3-x86_64.tar.gz
+	noextract = dedao-dl-1.3.4-x86_64.tar.gz
 	options = !strip
-	source = LICENSE-1.3.3::https://raw.githubusercontent.com/yann0917/dedao-dl/v1.3.3/LICENSE
+	source = LICENSE-1.3.4::https://raw.githubusercontent.com/yann0917/dedao-dl/v1.3.4/LICENSE
 	sha256sums = 1ba8379d33340e518c32fe24046f7cb0530250ec193e7e3d0ea72fd558a1e926
-	source_aarch64 = dedao-dl-1.3.3-aarch64.tar.gz::https://github.com/yann0917/dedao-dl/releases/download/v1.3.3/dedao-dl-linux-arm64.tar.gz
-	sha256sums_aarch64 = ece02b2b0aad18524dfd60f1360c0375b9a051fc16c0fd5ba309d77ff3d50d35
-	source_x86_64 = dedao-dl-1.3.3-x86_64.tar.gz::https://github.com/yann0917/dedao-dl/releases/download/v1.3.3/dedao-dl-linux-amd64.tar.gz
-	sha256sums_x86_64 = 35bd88ff95ebcb56a1ac80cb722833d84f4921ac6c751637d957ca9ba5cec835
+	source_aarch64 = dedao-dl-1.3.4-aarch64.tar.gz::https://github.com/yann0917/dedao-dl/releases/download/v1.3.4/dedao-dl-linux-arm64.tar.gz
+	sha256sums_aarch64 = 264c1ac4dfc086e494d0621cd1ab3eeeac3971849434351809fc451379321f90
+	source_x86_64 = dedao-dl-1.3.4-x86_64.tar.gz::https://github.com/yann0917/dedao-dl/releases/download/v1.3.4/dedao-dl-linux-amd64.tar.gz
+	sha256sums_x86_64 = c13773440140edce4a5108c495de64d9e94d3f2346f717b6e0f5d8dfaf6566b7
 
 pkgname = dedao-dl-bin
