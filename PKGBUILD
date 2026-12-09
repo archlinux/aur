@@ -2,7 +2,7 @@
 pkgname=stao-bin
 # pkgver uses underscore instead of plus (AUR requirement)
 # e.g., 1.2.0+5 becomes 1.2.0_5
-pkgver=1.6.3_20
+pkgver=1.6.4_21
 pkgrel=1
 pkgdesc="Standing desk reminder app - track your standing and sitting time"
 arch=('x86_64')
@@ -31,7 +31,7 @@ _appimage_name="stao-${_fullver}-linux.AppImage"
 
 source=("${_appimage_name}::https://downloads.stao.app/releases/v${_basever}/${_appimage_name}"
         "terms-of-service.html::https://www.stao.app/terms")
-sha256sums=('3069f9569581a51ad357ef101edd27415944df60ee1c89c9fd0a3e465b773f85'
+sha256sums=('cda2eb687e1f41de90b16d1427e28f195b5e9095849a249ec8b61fb94895a3ef'
             'SKIP')
 
 package() {
