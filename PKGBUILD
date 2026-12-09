@@ -1,6 +1,6 @@
 # Maintainer: Christopher Cooper <christopher@cg505.com>
 pkgname=marklite
-pkgver=1.4.0
+pkgver=1.5.0
 pkgrel=1
 pkgdesc='A lightweight Markdown viewer and editor for Linux'
 arch=('x86_64')
@@ -10,10 +10,10 @@ depends=('gtk3')
 makedepends=('flutter' 'clang' 'cmake' 'ninja' 'pkgconf')
 # There are no specific tags or source tarballs for releases.
 # The commit is determined by manually inspecting the git history.
-_commit=c58580c99061a3ae70bce0e90ba574e833b24c05
+_commit=126f225c7870f5dc515eb5dd8ec051a30b3339ae
 source=("${pkgname}-${pkgver}.tar.gz::https://gitlab.com/mchilson/marklite/-/archive/${_commit}/marklite-${_commit}.tar.gz"
         'marklite.desktop')
-b2sums=('275d6aebcffad10d3635fccac65c9e06177d2e8bcc9b6f44cbead0494a0b86d3a5cd391b9ffc45316eafba9ffd3e8dc38943305dd75803f2840f3e57429d631a'
+b2sums=('86c23ae8a2448d5a87e5ee7de1322f8d7c538eee10ea080397bed9cfd7606ac1e7677c89c2c17990cc7adb1e13b0f1c9cf3df09420c9d921912d8dea54f14a5e'
         '55f9fe3888754e9408fe23ce088cf7237112ea22b7234e60ac6c61ccee773c19fb14da7465a45562bf23cb326d514f9b2251cd601211dba87160b75fb00ce7b9')
 
 build() {
