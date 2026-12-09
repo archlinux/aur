@@ -1,50 +1,128 @@
-opentubex (0.38.5) stable; urgency=medium
-
-  [ Highlights ]
-  * Settings are easier to find your way around: General has tabs, related
-    settings link to each other, technical options fold away under Advanced
-    options, labels say what they change, and search also finds settings by what
-    they do or by words like "ads" and "dark mode".
+opentubex (0.38.6) stable; urgency=medium
 
   [ New features ]
-  * Twitch chat can show badges next to names, such as those of moderators,
-    VIPs, and subscribers. Turn them on in the chat settings.
-  * A new "Switch to new tabs" setting in General makes "Open in a New Tab"
-    switch to the tab instead of opening it in the background.
-  * Twitch videos now show their chapters, which you can jump to, along with how
-    much of them is muted and when they expire. Hovering their thumbnails
-    previews them.
-  * You can now choose which types of content the New subscription feed shows,
-    such as only videos and live streams.
-  * A new "Minimum views in search results" setting under Focus hides videos
-    with fewer views and loads more results to make up for them.
-  * The Twitch page has a Following tab that shows which of the channels you
-    follow are live, followed by the rest.
-  * Data saver in Playback lowers video quality, thumbnails and buffering with
-    one choice, and Hide distractions in Focus hides recommendations, or also
-    comments, counts and Shorts, at once.
+  * Choose which platforms besides YouTube you use, in the new-user tutorial or
+    under Settings > General. The others disappear from search, the channel
+    list, and the navigation, and channels you follow on them come back when you
+    turn them on again.
+  * The YouTube account recommendations on Home can hide music, such as songs
+    YouTube suggests because of your YouTube Music listening.
+  * Comments, descriptions, and posts in languages you don't read can now be
+    translated automatically. Turn it on under Settings > General > Language and
+    region > Translation.
+  * The player can offer the next playlist or queue video when the end screen or
+    outro begins, so you can skip ahead. Turn it on in Player settings.
+  * Sort your playlists into groups on the Playlists page, and switch between
+    all playlists, one group, or the ones in no group. Deleting a group keeps
+    its playlists.
+  * The RSS tab of your subscriptions can now show the items of a single feed,
+    which you pick from the filter in its header.
+  * Removing a downloaded file can now delete it permanently instead of moving
+    it to the trash.
+  * Timestamp notes are now saved in OpenTubeX, and a new marker button saves a
+    moment without pausing. The new Notes page lists notes and markers by video,
+    where you can search and edit them, jump back to their moment, and copy them
+    as Markdown, save them to a file or, on desktop, add them to Obsidian.
+  * A new setting keeps the channels you open available offline and can also
+    save all subscribed channels in the background. Channel search results can
+    be sorted by date, and playlists and posts can be searched.
+  * The channel list can sort channels by their last upload and show the ones
+    without uploads for a chosen time. An optional notification tells you when
+    subscribed channels or RSS feeds go quiet.
+  * With channel data saving turned on, the command palette finds saved videos
+    from your subscribed channels.
+  * Signed in, Twitch chat starts with the recent messages and highlights
+    messages meant for you, and you can reply, pick people to mention after
+    typing @, and open reply threads. Emote search shows all matches together,
+    and live streams show their title, uptime, category, and current viewers.
+  * A new subscription setting lets the header of the Subscriptions page, with
+    its tabs and groups, scroll away with the feed instead of staying at the top
+    of the screen.
+  * Daily limits have a new option to only play videos that fit in the time
+    left. Videos that would run past the limit don't start, and a playing video
+    finishes instead of pausing midway, unless it's live or looping.
+  * Twitch chats that several streams share show which channels share them, with
+    each channel's viewers, and which channel each message was sent in. Messages
+    that moderators delete in Twitch and YouTube live chats now disappear or
+    show as deleted.
+  * Shows can now be browsed by season: pick a season above the episode list to
+    see only its episodes.
 
   [ Improvements ]
-  * Videos played with yt-dlp start sooner, and OpenTubeX now warns when the
-    yt-dlp it uses is too old for YouTube playback.
-  * Search filters now appear as compact filter chips with icons instead of
-    radio button columns, and downloads show their progress with a wavy progress
-    indicator.
-  * Refreshing subscriptions retries channels that fail, for example with HTTP
-    404 or 500, after the other channels and only lists them as errors when they
-    fail again.
-  * Subscription groups can use any emoji as their icon, and groups in both
-    subscriptions and the Tab Organizer have more icons to choose from.
-  * Long reply threads stay readable on phones and in narrow windows: replies
-    use smaller avatars, and replies stop indenting after three levels.
-  * Videos resume sooner after seeking when Parallel Segment Loading is turned
-    on.
+  * Errors and empty pages are clearer: they show an icon with the message, and
+    a Retry button when something failed to load. Posts, channels and hashtags
+    that fail to load now say so instead of showing a blank or empty page.
+  * Busy YouTube and Twitch live chats use less CPU and stay responsive while
+    messages scroll by or while reading older messages.
+  * Gamepads now open the menu of a video, tab, or other item with Y, stay
+    inside open menus and dropdowns, and show where the focus lands after Back.
+    The search filters open on their options instead of the Close button.
+  * Marking videos, posts, or Twitch streams as seen in the subscription feed
+    now also marks their notifications read.
+  * Videos start playing much sooner after you open them, and a video you just
+    watched starts even faster when you open it again.
+  * Dialogs such as New Group and Add to playlist leave room for their lists on
+    phones in landscape, and History, Channel list, and Trending fit their
+    controls into fewer rows.
+  * The mouse's Back button now steps back in Settings and closes Settings and
+    dialogs, instead of moving the page hidden behind them.
+  * Twitch chat's message box shows emotes as images instead of their names,
+    like on Twitch, and grows to show long messages in full.
+  * Repeated double taps and held seek keys now preview the target on the seek
+    bar and seek once you stop, while the other controls stay hidden. On phones
+    and tablets, seek, volume, and brightness pop-ups cover less of the video.
+  * Clicking a tab switches to it as soon as you press the mouse button, as fast
+    as switching with Ctrl+1–9. To keep dragging a tab from switching to it,
+    turn on switching tabs on release in the layout settings.
+  * The command palette finds videos in large libraries much faster and no
+    longer stalls while you type.
+  * Sync settings now split logging in and registering into separate tabs, so
+    registering no longer shows a passphrase field. Registering through single
+    sign-on on a server with encrypted sync now creates a recovery phrase too.
+  * Sync now keeps the order of videos in your playlists the same on all your
+    devices when you rearrange them.
+  * Installing a downloaded DEB or RPM package for the first time now adds the
+    OpenTubeX repository, so your package manager keeps OpenTubeX updated.
+  * Expanded tab groups show their icon and name in a header that moves the
+    whole group, and their tabs stay together. Drop a tab into or out of a group
+    to change its group. Links opened from a grouped tab join its group.
+  * The arrow next to Subscribe is back for channels the current profile doesn't
+    follow, so you can subscribe other profiles without switching. It also shows
+    the icons of your other profiles that follow the channel.
+  * Settings search lists every matching setting with where it is, best matches
+    first, and finds settings by words in any order. It no longer hides settings
+    whose name contains another match, such as maximum playback speed.
 
   [ Fixed bugs ]
-  * Twitch channel pages no longer show no videos or clips when Twitch briefly
-    fails to send them, and refreshing followed Twitch channels no longer drops
-    their videos or clips for the same reason.
-  * Videos and comments load on connections that YouTube limits, such as Tor,
-    where they often failed with HTTP 403.
+  * When YouTube rate-limits your connection, videos played with yt-dlp now
+    load, possibly in lower quality, instead of failing.
+  * Videos now resume where you stopped even when the app closed while they were
+    playing. The Auto watched progress saving mode saves the position every 2
+    seconds during playback.
+  * Videos are less likely to drop to the low-quality legacy formats after a
+    brief network or server hiccup. The player reconnects first and keeps the
+    selected quality.
+  * You can now choose the app icon on Wayland when OpenTubeX is installed from
+    the AUR, DEB, or RPM packages. It changes the icon in the app menu and
+    taskbar.
+  * Videos no longer fail to play with an HTTP 403 error, or switch to yt-dlp,
+    when YouTube sends a different version of its player.
+  * Videos that are still on YouTube no longer show up as “Could not verify” in
+    the removed videos list or as unchecked when you check a playlist for
+    unavailable videos.
+  * Previous in a shuffled playlist goes back to the video played before it,
+    instead of starting a new shuffled order.
+  * Watched comments now notify you of answers that YouTube nests under your
+    reply, and opening such a notification shows the answer.
+  * Limiting the number of videos shown for each channel now also counts the
+    channel's collaborations with other channels, so they no longer fill the
+    Videos feed past the limit.
+  * Sorting a long YouTube playlist no longer reshuffles the videos while it
+    loads. The list shows how many videos have loaded and sorts once they are
+    all in.
+  * YouTube playlists that list the same video more than once no longer get
+    stuck replaying it.
+  * Videos played through SABR no longer stop after about a minute when YouTube
+    doesn't trust the session yet.
 
- -- OpenTubeX contributors <info@opentubex.org>  Thu, 03 Dec 2026 23:43:46 +0000
+ -- OpenTubeX contributors <info@opentubex.org>  Wed, 09 Dec 2026 18:57:04 +0000
