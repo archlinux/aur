@@ -1,17 +1,17 @@
-# Maintainer: fuddlesworth <fuddlesworth at users dot noreply dot github dot com>
-# SPDX-FileCopyrightText: 2026 fuddlesworth
+# Maintainer: Phosphor Works Team <fuddlesworth at users dot noreply dot github dot com>
+# SPDX-FileCopyrightText: 2026 Phosphor Works Team
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 pkgname=plasmazones-bin
 # pkgver/pkgrel are placeholders; CI overwrites them with the release tag
-# before publishing. See packaging/arch/update-aur.sh.
-pkgver=3.5.5
-pkgrel=6
+# before publishing. See update-aur.sh in this directory.
+pkgver=3.6.0
+pkgrel=1
 # The GitHub release the tarball is downloaded from. v$pkgver for a normal
 # release; a rebuild-only republish lives on its own v$pkgver-r$pkgrel
 # release, because a published release is immutable and cannot take new
 # assets. CI rewrites this alongside pkgver/pkgrel.
-_release=v3.5.5-r5
+_release=v3.6.0
 pkgdesc='Window snapping, tiling and scrolling for KDE Plasma (binary)'
 arch=('x86_64')
 url='https://github.com/phosphorworks/PlasmaZones'
@@ -19,7 +19,7 @@ url='https://github.com/phosphorworks/PlasmaZones'
 # bundled Phosphor component shared libraries are LGPL-2.1-or-later. The
 # binary tarball contains all of them so both licenses apply to this
 # package.
-license=('GPL-3.0-or-later' 'LGPL-2.1-or-later')
+license=('GPL-3.0-or-later' 'LGPL-2.1-or-later' 'MIT' 'BSL-1.0' 'BSD-3-Clause' 'CC0-1.0' 'HPND-sell-variant')
 
 # KWin: minimum version, NOT an exact pin. The kwin-effect plugin's IID embeds
 # KWin's exact upstream version string and KWin refuses to load an effect whose
@@ -45,21 +45,24 @@ depends=(
     'kcolorscheme'
     'qt6-wayland'
     'kwin>=6.7.0'
+    # plasmazonesd draws its overlays through Vulkan only.
+    'vulkan-icd-loader'
 )
 optdepends=(
+    'vulkan-driver: the Vulkan driver for the GPU, which plasmazonesd needs to draw'
     'plasma-activities: activity-based layouts'
     'hwdata: readable GPU names in the rendering device picker'
 )
 provides=('plasmazones')
 conflicts=('plasmazones' 'plasmazones-git')
 source=("$pkgname-$pkgver-$pkgrel.tar.gz::$url/releases/download/$_release/plasmazones-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('cf44a259d9f5e0a5e7617276b5a31ca624f9dae092fabaaf120847727aed2986')
+sha256sums=('d18100b5104461dd1d8800b977b3993636c4d4711b7504d4f21e6652b89c5490')
 install=plasmazones.install
 
 package() {
-    # Release tarball contains the full install prefix, including every
-    # Phosphor component shared library, the CMake configs, and the
-    # headers — a straight copy preserves them.
+    # The release tarball holds the whole install prefix, including the
+    # private copy of the Phosphor libraries in
+    # usr/lib/phosphor-works/plasmazones. A straight copy keeps it.
     cp -a "$srcdir/plasmazones-linux-x86_64/usr" "$pkgdir/usr"
 
     # License files — GPL-3.0-or-later (main) + LGPL-2.1-or-later (the
