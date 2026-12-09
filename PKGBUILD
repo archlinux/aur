@@ -6,7 +6,7 @@ _appname=Porter
 pkgname=${_gitname}-bin
 pkgdesc="A sleek, fast, and secure desktop port monitoring application built with Tauri, React, and TypeScript"
 
-pkgver=0.9.1
+pkgver=0.9.3
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,7 +29,7 @@ options=('!strip')
 source=("LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.deb::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[0]}.deb")
 sha256sums=('3e6ec8b6bcef8ed4adeb55701eab79825d1dd5125f8bb0c8395131b32b0aff22')
-sha256sums_x86_64=('a2838a1c9be792d434d37c5b3c9c19bed5aa290094a8d5337aab68cc4b5d8aaa')
+sha256sums_x86_64=('2520b438332f5d58628bca5c0ecf11dd61fec17f4c10cd9ba0bd259371bd4e42')
 
 
 package() {
