@@ -1,0 +1,4 @@
+post_install() {
+  echo "V77 Remote desktop: run 'v77-remote-desktop' or use the application menu."
+  echo "To pair with a daemon on this machine, install v77-remote-bin (optdepend)."
+}

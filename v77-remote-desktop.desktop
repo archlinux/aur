@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=V77 Remote
+GenericName=Claude Code remote control
+Comment=Control Claude Code sessions from your desktop
+Exec=v77-remote-desktop
+Icon=v77-remote-desktop
+Categories=Development;
+Terminal=false
+StartupWMClass=V77 Remote
