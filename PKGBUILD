@@ -213,7 +213,7 @@ prepare() {
   patch -Np1 -i "$srcdir/azure-core-tests-no-broker.patch"
   # The test proxy would get the recordings with git, from the git repository it finds above the
   # sources, so it gets them from the sources instead, in their own repository
-  cp -r "$srcdir/azure-sdk-assets-$_assetscommit/net/sdk/core/$_nugetid/tests/SessionRecords" "sdk/core/$_nugetid/tests/"
+  cp -R "$srcdir/azure-sdk-assets-$_assetscommit/net/sdk/core/$_nugetid/tests/SessionRecords" "sdk/core/$_nugetid/tests/"
   rm "sdk/core/$_nugetid/assets.json"
   git init --quiet .
 }
