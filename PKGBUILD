@@ -3,7 +3,7 @@
 
 _name=fints
 pkgname=python-${_name}
-pkgver=5.0.0
+pkgver=5.0.1
 pkgrel=1
 pkgdesc="Minimal pure-python FinTS (formerly known as HBCI) implementation"
 arch=(any)
@@ -13,8 +13,7 @@ depends=('python' 'python-mt-940' 'python-bleach' 'python-sepaxml' 'python-reque
 makedepends=('python-setuptools')
 checkdepends=('python-pytest' 'python-pytest-mock')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/raphaelm/${pkgname}/archive/v${pkgver}.tar.gz")
-sha512sums=(a8a9a025158e8afee67d7f973fdb66712e056328279e1f375a0739c49c3d482e011d1915da45f390cdd09fa372d47253f8f746c000d1072a18dea9f6876e184b)
-
+sha512sums=('e185f7e34086940de92734d343625cc6b20457e9c6f1f57c7fb04d88c0b83d7db1ff632d264f5f8e4d442f24b33df2096f5bfced69332a72e8e41ad900d2a2b2')
 build() {
   cd "${pkgname}-${pkgver}"
   python setup.py build
