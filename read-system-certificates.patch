@@ -1,0 +1,178 @@
+diff --git a/client/src/linuxMain/kotlin/dev/whsp/client/Platform.linux.kt b/client/src/linuxMain/kotlin/dev/whsp/client/Platform.linux.kt
+index 1e7b766..12ff356 100644
+--- a/client/src/linuxMain/kotlin/dev/whsp/client/Platform.linux.kt
++++ b/client/src/linuxMain/kotlin/dev/whsp/client/Platform.linux.kt
+@@ -3,7 +3,13 @@ package dev.whsp.client
+ import io.ktor.client.HttpClient
+ import io.ktor.client.engine.curl.Curl
+ 
+-/** The curl engine's bundled OpenSSL skips the system's `openssl.cnf`: `src/nativeInterop/cinterop/opensslconf.def` says why. */
+-actual fun whspHttpClient(): HttpClient = HttpClient(Curl) { configureWhsp() }
++/**
++ * The curl engine's bundled OpenSSL skips the system's `openssl.cnf` (`src/nativeInterop/cinterop/opensslconf.def` says why) and
++ * reads the certificates from wherever this distribution keeps them ([systemCaBundle]).
++ */
++actual fun whspHttpClient(): HttpClient = HttpClient(Curl) {
++    engine { systemCaBundle()?.let { caInfo = it } }
++    configureWhsp()
++}
+ 
+ internal actual fun networkReason(e: Throwable): String? = e.message
+diff --git a/client/src/nativeMain/kotlin/dev/whsp/client/CaBundle.kt b/client/src/nativeMain/kotlin/dev/whsp/client/CaBundle.kt
+new file mode 100644
+index 0000000..c6fc3c6
+--- /dev/null
++++ b/client/src/nativeMain/kotlin/dev/whsp/client/CaBundle.kt
+@@ -0,0 +1,27 @@
++package dev.whsp.client
++
++import kotlinx.cinterop.ExperimentalForeignApi
++import kotlinx.cinterop.toKString
++import platform.posix.R_OK
++import platform.posix.access
++import platform.posix.getenv
++
++/**
++ * Where Linux distributions keep their bundle of trusted certificates, in the order tried. The curl that Ktor's engine bundles
++ * reads only Debian's, so on RHEL, Rocky and Alma, which don't have it, every HTTPS request failed with
++ * `CURLE_SSL_CACERT_BADFILE`.
++ */
++internal val CA_BUNDLES = listOf(
++    "/etc/ssl/certs/ca-certificates.crt", // Debian, Ubuntu, Arch, Alpine
++    "/etc/pki/tls/certs/ca-bundle.crt", // Fedora, RHEL, Rocky, Alma
++    "/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem", // the RHEL family's, which the one above links to
++    "/etc/ssl/ca-bundle.pem", // openSUSE
++    "/etc/ssl/cert.pem", // Alpine, the BSDs
++)
++
++/** The bundle curl reads: `SSL_CERT_FILE` when it's set, as OpenSSL takes it, else the first of [CA_BUNDLES] there is. */
++internal fun caBundle(sslCertFile: String?, exists: (String) -> Boolean): String? = sslCertFile?.takeIf { it.isNotEmpty() } ?: CA_BUNDLES.firstOrNull(exists)
++
++/** [caBundle] on this machine; null leaves curl to its own default. */
++@OptIn(ExperimentalForeignApi::class)
++internal fun systemCaBundle(): String? = caBundle(getenv("SSL_CERT_FILE")?.toKString()) { access(it, R_OK) == 0 }
+diff --git a/client/src/nativeTest/kotlin/dev/whsp/client/CaBundleTest.kt b/client/src/nativeTest/kotlin/dev/whsp/client/CaBundleTest.kt
+new file mode 100644
+index 0000000..2d405d9
+--- /dev/null
++++ b/client/src/nativeTest/kotlin/dev/whsp/client/CaBundleTest.kt
+@@ -0,0 +1,33 @@
++package dev.whsp.client
++
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertNull
++
++class CaBundleTest {
++    @Test
++    fun `debian's bundle comes first where it exists`() {
++        assertEquals("/etc/ssl/certs/ca-certificates.crt", caBundle(null) { true })
++    }
++
++    @Test
++    fun `the rhel family's bundle is found without debian's`() {
++        val rocky = setOf("/etc/pki/tls/certs/ca-bundle.crt", "/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem")
++        assertEquals("/etc/pki/tls/certs/ca-bundle.crt", caBundle(null) { it in rocky })
++    }
++
++    @Test
++    fun `ssl_cert_file wins over every bundle`() {
++        assertEquals("/opt/certs.pem", caBundle("/opt/certs.pem") { true })
++    }
++
++    @Test
++    fun `an empty ssl_cert_file is ignored`() {
++        assertEquals("/etc/ssl/cert.pem", caBundle("") { it == "/etc/ssl/cert.pem" })
++    }
++
++    @Test
++    fun `no bundle leaves curl to its default`() {
++        assertNull(caBundle(null) { false })
++    }
++}
+diff --git a/server/src/linuxMain/kotlin/dev/whsp/server/HttpClient.linux.kt b/server/src/linuxMain/kotlin/dev/whsp/server/HttpClient.linux.kt
+index 34b62e1..6b33732 100644
+--- a/server/src/linuxMain/kotlin/dev/whsp/server/HttpClient.linux.kt
++++ b/server/src/linuxMain/kotlin/dev/whsp/server/HttpClient.linux.kt
+@@ -4,4 +4,8 @@ import io.ktor.client.HttpClient
+ import io.ktor.client.HttpClientConfig
+ import io.ktor.client.engine.curl.Curl
+ 
+-actual fun httpClient(configure: HttpClientConfig<*>.() -> Unit): HttpClient = HttpClient(Curl, configure)
++/** Reads the certificates from wherever this distribution keeps them ([systemCaBundle]). */
++actual fun httpClient(configure: HttpClientConfig<*>.() -> Unit): HttpClient = HttpClient(Curl) {
++    engine { systemCaBundle()?.let { caInfo = it } }
++    configure()
++}
+diff --git a/server/src/nativeMain/kotlin/dev/whsp/server/CaBundle.kt b/server/src/nativeMain/kotlin/dev/whsp/server/CaBundle.kt
+new file mode 100644
+index 0000000..dd8ede2
+--- /dev/null
++++ b/server/src/nativeMain/kotlin/dev/whsp/server/CaBundle.kt
+@@ -0,0 +1,27 @@
++package dev.whsp.server
++
++import kotlinx.cinterop.ExperimentalForeignApi
++import kotlinx.cinterop.toKString
++import platform.posix.R_OK
++import platform.posix.access
++import platform.posix.getenv
++
++/**
++ * Where Linux distributions keep their bundle of trusted certificates, in the order tried. The curl that Ktor's engine bundles
++ * reads only Debian's, so on RHEL, Rocky and Alma, which don't have it, every HTTPS request failed with
++ * `CURLE_SSL_CACERT_BADFILE`.
++ */
++internal val CA_BUNDLES = listOf(
++    "/etc/ssl/certs/ca-certificates.crt", // Debian, Ubuntu, Arch, Alpine
++    "/etc/pki/tls/certs/ca-bundle.crt", // Fedora, RHEL, Rocky, Alma
++    "/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem", // the RHEL family's, which the one above links to
++    "/etc/ssl/ca-bundle.pem", // openSUSE
++    "/etc/ssl/cert.pem", // Alpine, the BSDs
++)
++
++/** The bundle curl reads: `SSL_CERT_FILE` when it's set, as OpenSSL takes it, else the first of [CA_BUNDLES] there is. */
++internal fun caBundle(sslCertFile: String?, exists: (String) -> Boolean): String? = sslCertFile?.takeIf { it.isNotEmpty() } ?: CA_BUNDLES.firstOrNull(exists)
++
++/** [caBundle] on this machine; null leaves curl to its own default. */
++@OptIn(ExperimentalForeignApi::class)
++internal fun systemCaBundle(): String? = caBundle(getenv("SSL_CERT_FILE")?.toKString()) { access(it, R_OK) == 0 }
+diff --git a/server/src/nativeTest/kotlin/dev/whsp/server/CaBundleTest.kt b/server/src/nativeTest/kotlin/dev/whsp/server/CaBundleTest.kt
+new file mode 100644
+index 0000000..8d9dcdd
+--- /dev/null
++++ b/server/src/nativeTest/kotlin/dev/whsp/server/CaBundleTest.kt
+@@ -0,0 +1,33 @@
++package dev.whsp.server
++
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertNull
++
++class CaBundleTest {
++    @Test
++    fun `debian's bundle comes first where it exists`() {
++        assertEquals("/etc/ssl/certs/ca-certificates.crt", caBundle(null) { true })
++    }
++
++    @Test
++    fun `the rhel family's bundle is found without debian's`() {
++        val rocky = setOf("/etc/pki/tls/certs/ca-bundle.crt", "/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem")
++        assertEquals("/etc/pki/tls/certs/ca-bundle.crt", caBundle(null) { it in rocky })
++    }
++
++    @Test
++    fun `ssl_cert_file wins over every bundle`() {
++        assertEquals("/opt/certs.pem", caBundle("/opt/certs.pem") { true })
++    }
++
++    @Test
++    fun `an empty ssl_cert_file is ignored`() {
++        assertEquals("/etc/ssl/cert.pem", caBundle("") { it == "/etc/ssl/cert.pem" })
++    }
++
++    @Test
++    fun `no bundle leaves curl to its default`() {
++        assertNull(caBundle(null) { false })
++    }
++}
