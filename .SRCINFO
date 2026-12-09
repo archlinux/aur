@@ -1,0 +1,16 @@
+pkgbase = cabextract-git
+	pkgdesc = A program to extract Microsoft Cabinet files
+	pkgver = 1.12.r27.g37cee20
+	pkgrel = 1
+	url = https://www.cabextract.org.uk/
+	arch = i686
+	arch = x86_64
+	license = GPL-2.0-or-later
+	makedepends = git
+	depends = glibc
+	provides = cabextract=1.12.r27.g37cee20
+	conflicts = cabextract
+	source = git+https://github.com/kyz/libmspack.git
+	sha256sums = SKIP
+
+pkgname = cabextract-git
