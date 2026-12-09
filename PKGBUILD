@@ -1,7 +1,7 @@
 # Maintainer: Yorick Peterse <aur AT yorickpeterse DOT com>
 
 pkgname=inko
-pkgver=0.21.1
+pkgver=0.22.0
 pkgrel=1
 pkgdesc="A language for building concurrent software with confidence "
 url="https://inko-lang.org"
@@ -13,7 +13,7 @@ provides=(inko)
 conflicts=(inko-git)
 options=(strip !docs !libtool !staticlibs)
 source=("https://releases.inko-lang.org/${pkgver}.tar.gz")
-sha256sums=('f883b34b404fbc977775b6d38c2bcf89580fe7afe11f58f8391fa72188625cda')
+sha256sums=('4245a2cbd4984ca330195c1c67164d250f2902d8859ee042b3770e02def0d168')
 options=(!lto)
 
 build() {
