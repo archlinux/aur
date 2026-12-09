@@ -1,0 +1,15 @@
+# The plugin is built for one Hyprland build: the packaged one was built against the build
+# machine's, so build it again for this machine's (as omastation-plugin.hook does on updates).
+_plugin() {
+  /usr/lib/omastation/omastation-plugin-build ||
+    echo "omastation: the Hyprland plugin did not build; retry with /usr/lib/omastation/omastation-plugin-build" >&2
+}
+
+post_install() {
+  _plugin
+  echo "omastation: to set it up, see https://github.com/realazizk/omastation#get-started"
+}
+
+post_upgrade() {
+  _plugin
+}

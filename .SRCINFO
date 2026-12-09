@@ -1,0 +1,41 @@
+pkgbase = omastation-git
+	pkgdesc = RDP server for your Hyprland desktop (latest main)
+	pkgver = 0.1.0.r0.g0000000
+	pkgrel = 1
+	url = https://github.com/realazizk/omastation
+	install = omastation-git.install
+	arch = x86_64
+	license = MIT
+	makedepends = git
+	makedepends = openh264
+	makedepends = vulkan-headers
+	makedepends = zig>=0.17
+	makedepends = zig<0.18
+	depends = binutils
+	depends = fuse3
+	depends = gcc
+	depends = gsm
+	depends = hyprland
+	depends = jq
+	depends = libfdk-aac
+	depends = libpipewire
+	depends = libva
+	depends = libxkbcommon
+	depends = mesa
+	depends = openssl
+	depends = opus
+	depends = pam
+	depends = pkgconf
+	depends = vulkan-icd-loader
+	optdepends = openh264: H.264 in software without a VA-API GPU (NVIDIA, virtual machines)
+	optdepends = pipewire: audio to the client, the client microphone as a source (with wireplumber)
+	optdepends = ufw: firewall profile for port 3389 (TCP and UDP)
+	provides = omastation=0.1.0
+	conflicts = omastation
+	options = !debug
+	options = !strip
+	backup = etc/ufw/applications.d/omastation
+	source = omastation::git+https://github.com/realazizk/omastation.git
+	sha256sums = SKIP
+
+pkgname = omastation-git
