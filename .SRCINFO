@@ -1,6 +1,6 @@
 pkgbase = dasel
-	pkgdesc = Select, put and delete data from CSV, HCL, INI, JSON, KDL, TOML, XML and YAML files with a single CLI tool
-	pkgver = 3.11.2
+	pkgdesc = Select, put and delete data from CSV, HCL, INI, JSON, KDL, NDJSON, TOML, XML and YAML files with a single CLI tool
+	pkgver = 3.12.0
 	pkgrel = 1
 	url = https://github.com/TomWright/dasel
 	changelog = dasel.changelog
@@ -13,8 +13,8 @@ pkgbase = dasel
 	license = MIT
 	makedepends = go
 	depends = glibc
-	source = dasel-3.11.2.tar.gz::https://github.com/TomWright/dasel/archive/v3.11.2.tar.gz
-	sha256sums = 5471fe33b28c98efed2b1a13431ed24097785f56a24dc9fb15e37b1e266446e1
-	b2sums = 702fe7c85958fe1208446f8e941415177cd379a6a97276e308d04d1c7454225ba823d954b46d846a79f40d10f33d2669e5fd66a628ea309c6ce03e0ce5f24e80
+	source = dasel-3.12.0.tar.gz::https://github.com/TomWright/dasel/archive/v3.12.0.tar.gz
+	sha256sums = 1564a6a5b7c8c83a25ba9b54a6f2785de9f082f8e3e56beb581dfbb1573fc63a
+	b2sums = f4075ecdc21dab22a0084b4f07281274c347e1a5ad5fe6ef5a026cfc72a450692736793fb7236441548b773888324fb7b1fa805475f274facdbe006c56296cc0
 
 pkgname = dasel
