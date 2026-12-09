@@ -10,7 +10,7 @@
 pkgname=langkit
 pkgdesc='Compiler for syntactic and semantic language analysis libraries'
 pkgver=27.0w
-pkgrel=5
+pkgrel=6
 epoch=1
 
 url='https://github.com/AdaCore/langkit'
@@ -21,6 +21,7 @@ options=(!lto)
 
 depends=(
     adasat
+    gcc-ada
     gnatcoll-gmp
     gnatcoll-iconv
     ocaml-ctypes
@@ -86,11 +87,12 @@ build()
     cd "$srcdir/$_langkit_src"
 
 
-    ## Strip GCC warning flags that GNAT does not understand.
+    ## Strip GCC warning flags that GNAT does not understand, and -O2: the flags come after the prod mode's -Ofast.
     #
     local ada_flags="$CFLAGS"
     ada_flags="${ada_flags//-Wformat/}"
     ada_flags="${ada_flags//-Werror=format-security/}"
+    ada_flags="${ada_flags//-O2/}"
 
 
     ## Build the Langkit_Support library used by all generated libraries.
