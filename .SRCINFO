@@ -1,6 +1,6 @@
 pkgbase = strata-manager-git
 	pkgdesc = Desktop manager for the official Strata runtime (Tauri v2 app, development version)
-	pkgver = 0.2.60.r0.g8bcb769be
+	pkgver = 0.2.61.r1.g962dc92f71
 	pkgrel = 1
 	url = https://github.com/hongfaqiu/strata-manager
 	arch = x86_64
