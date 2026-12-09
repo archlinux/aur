@@ -1,7 +1,7 @@
 # Maintainer: Nikos Toutountzoglou <nikos.toutou@protonmail.com>
 
 pkgname=ffmpeg-dektec
-pkgver=9.0.2_dektec14
+pkgver=9.1_dektec1
 pkgrel=1
 epoch=1
 _cdtapiver=6.15.0
@@ -32,7 +32,7 @@ source=(
   "dtnmos-${_dtnmosver}.tar.gz::https://github.com/dektec-com/dtnmos/archive/refs/tags/v${_dtnmosver}.tar.gz"
   "civetweb-${_civetwebver}.tar.gz::https://github.com/civetweb/civetweb/archive/refs/tags/v${_civetwebver}.tar.gz"
 )
-sha256sums=('d133adf5077a97a8ce345bfc9ecab0adbeaeff90e01f285249b825bc3e83d091'
+sha256sums=('f35c5af6a4612f7e3c2a40a678cdaafe7c35a41b80bf7d3444198dbfca7fe87f'
             'dc39e799643fa7a11c875d9a0b9bce16453b4b24327928e9cd250fe21cf87ecc'
             'dfa46b33c7e18144be1fd30b47d972b121f09dbeaf7d3f88abec1bb0c56e6281'
             'f0e471c1bf4e7804a6cfb41ea9d13e7d623b2bcc7bc1e2a4dd54951a24d60285')
