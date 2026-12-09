@@ -16,8 +16,8 @@ makedepends=(
 )
 # MediatR 13 and later come under the Reciprocal Public License or a commercial licence instead of
 # Apache 2.0, so this packages the last release of MediatR 12.
-# The commit it was published from (tag v12.5.0). MediatR.Contracts 2.0.1 was published from an
-# earlier commit, only its project file changed since.
+# The commit it was published from. MediatR.Contracts 2.0.1 was published from an earlier commit,
+# only its project file changed since.
 _commit="8a64581e2570e7410c5f44835d9ea112beccbe6b"
 source=("MediatR-$_commit.tar.gz::$url/archive/$_commit.tar.gz")
 sha512sums=('9923173eb9f1225c0535294cd4eff087440acdde2861c3a68182d9badc9e4c2312d69e0981404d31c97df652dc6cca1116f87cc5f8d8a6defe5ea1c116270809')
