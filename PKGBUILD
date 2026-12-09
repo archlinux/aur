@@ -5,7 +5,7 @@
 # https://github.com/livekit/livekit-cli
 
 pkgname=livekit-cli-bin
-pkgver=2.20.2
+pkgver=3.0.0
 pkgrel=1
 pkgdesc='LiveKit CLI: command line utilities that interacts with LiveKit'
 arch=(x86_64 aarch64)
@@ -22,8 +22,8 @@ source_aarch64=(
     "https://github.com/livekit/livekit-cli/releases/download/v${pkgver}/lk_${pkgver}_linux_arm64.tar.gz"
 )
 
-sha256sums_x86_64=('41c390c706c4423d02c514918bcbcad2da0d1336d06ac7d62f74e04392925c0b')
-sha256sums_aarch64=('89a7db39ba371bb64808c8961f892895953ddf0fcd3f514c750d367ec92dfc39')
+sha256sums_x86_64=('cf203b4acd4ac6d0961d1539b97006ebce3a14f1882f3287e364274fe87dd221')
+sha256sums_aarch64=('8e26efdcf139575af420e41b03e7edac5003b57f5463038ea01eb1dd9b49b6e5')
 
 package() {
   install -vDm755 "${srcdir}/lk" -t "$pkgdir/usr/bin"
