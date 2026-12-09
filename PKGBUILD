@@ -14,10 +14,10 @@
 # this file from the release tag.
 
 pkgname=synaxis
-_synaxisver=0.1.0
-_synapsever=1.166.0
+_synaxisver=0.2.0
+_synapsever=1.167.0
 pkgver=${_synaxisver}+synapse.${_synapsever}
-pkgrel=2
+pkgrel=1
 pkgdesc="Matrix homeserver serving several server names from one deployment, a fork of Synapse"
 url="https://github.com/Haven-Organization/synaxis"
 provides=("matrix-synapse=$_synapsever")
