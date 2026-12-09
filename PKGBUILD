@@ -5,7 +5,7 @@
 pkgname=dotnet-nerdbank-streams
 _nugetid=Nerdbank.Streams
 pkgver=2.14.416
-pkgrel=1
+pkgrel=2
 pkgdesc="Streams for full duplex in-proc communication, wrap a WebSocket, split a stream into multiple channels, Nerdbank.Streams (NuGet package)"
 arch=(any)
 url='https://github.com/dotnet/Nerdbank.Streams'
@@ -19,13 +19,13 @@ makedepends=(
 )
 # The commit the package was published from (tag v2.14.411), and the commit of the MessagePack
 # submodule it uses some sources of
-_commit="bdd943456d04a2c68b87d6b559de7f3ab1186bc1"
+_commit="bc07eb9abd9b0f70c5f6de5b10e050db23a01f11"
 _messagepackcommit="a718919a6b01ca8bb883f579b3cc78f8cc219a81"
 source=("Nerdbank.Streams-$_commit.tar.gz::$url/archive/$_commit.tar.gz"
   "MessagePack-CSharp-$_messagepackcommit.tar.gz::https://github.com/AArnott/MessagePack-CSharp/archive/$_messagepackcommit.tar.gz")
-sha512sums=('fff5fdff9affeb9172611082a857effbe234158a0e64ca97d5fcf99a31ca742fa76a53d8e400a0539e581a841f2373ec66bcf70ef8d994cb3390d91cc48dc832'
+sha512sums=('342356104939f18e9adc883f18e316c77759bafa31f9ce4dad5a134931504ddfbc6fdfd2a9defa5ca5018859d52b287feadeedca4575ab9a9b7b6a372da86b88'
   '94707a0f85e6fdb7c14be2d73e150ecd499846a795a316ca2534ee793877c3cc903f983790a7985668e5905700099f26692ba99b45ebb3d3556d18b7215701db')
-b2sums=('40555daef5ebad0070a1dbb62a172509ce2cf6274853368638cf03bc00dd4a4f8e6eb2edca4b839a8d526a2e298e6feaceb3c8419330b0515c704a0fb1bc234e'
+b2sums=('22f8a1946edfc88461432fe033d97955441c0a861fdc8ca0a73e39bd596ebe493d1a532e2ee7789c9ab39250928636c3d973a6db1e4fc185424016d31a8e5ca9'
   '7f2cda90be668caed1410eaa5c7df29ca3eea644fac278f6740b47ec0116f10e6bd3478f391ced4ad9671897d27196fa49c8a7cf910b464b712292c9fc629fd5')
 
 # The .NET SDK to build with: the one the installed selector names (dotnet-build-deps-10.0, or its
