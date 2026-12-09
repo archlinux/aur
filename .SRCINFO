@@ -1,19 +1,19 @@
 pkgbase = bitrise-bin
 	pkgdesc = The workflow runner that powers Bitrise builds.Run your automations on your Mac or Linux machine.
-	pkgver = 3.5.0
+	pkgver = 3.6.0
 	pkgrel = 1
 	url = https://www.bitrise.io/cli
 	arch = aarch64
 	arch = x86_64
 	license = MIT
-	provides = bitrise=3.5.0
+	provides = bitrise=3.6.0
 	conflicts = bitrise
 	options = !strip
-	source = LICENSE-3.5.0::https://raw.githubusercontent.com/bitrise-io/bitrise/v3.5.0/LICENSE
+	source = LICENSE-3.6.0::https://raw.githubusercontent.com/bitrise-io/bitrise/v3.6.0/LICENSE
 	sha256sums = a0379118157469b6a466bf070c8986ffbca0874d10bb4950e0c6018544914414
-	source_aarch64 = bitrise-3.5.0-aarch64::https://github.com/bitrise-io/bitrise/releases/download/v3.5.0/bitrise-Linux-arm64
-	sha256sums_aarch64 = a9865355a9115db71c2a5ffbfd4a8624d03fac885f8f94fada980b7178d8bef4
-	source_x86_64 = bitrise-3.5.0-x86_64::https://github.com/bitrise-io/bitrise/releases/download/v3.5.0/bitrise-Linux-x86_64
-	sha256sums_x86_64 = 3d03bbf5e35510c812c0e70a069a1b9f9c88eec4c0c36dc30444bacdf81ee3ee
+	source_aarch64 = bitrise-3.6.0-aarch64::https://github.com/bitrise-io/bitrise/releases/download/v3.6.0/bitrise-Linux-arm64
+	sha256sums_aarch64 = d3aa39df9fbf063ed0c639ea7a962737065f4e3d13b6d3220cf66c880b31fd42
+	source_x86_64 = bitrise-3.6.0-x86_64::https://github.com/bitrise-io/bitrise/releases/download/v3.6.0/bitrise-Linux-x86_64
+	sha256sums_x86_64 = ccb3be0e3f2cdfdd7ab1fa90b23b7a8edca01d135c9cf198517b780aa5476358
 
 pkgname = bitrise-bin
