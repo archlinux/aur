@@ -3,7 +3,7 @@
 pkgname=gtkada
 pkgdesc='Ada bindings for the Gtk+ library.'
 pkgver=27.0w
-pkgrel=2
+pkgrel=3
 epoch=1
 
 url='https://github.com/AdaCore/gtkada'
@@ -16,8 +16,7 @@ depends=(gcc-ada
 makedepends=(gprbuild-toolbox
              python-sphinx
              python-sphinx_rtd_theme
-             texlive-meta
-             gnatdoc)
+             texlive-meta)
 
 _gtkada_src=gtkada-27.0w-20260409-163D3-src
 
@@ -32,8 +31,6 @@ prepare()
     cd "${srcdir}/${_gtkada_src}"
 
     patch -Np1 -i ../Makefile.in-patch
-
-    sed -i 's/gnatdoc3/gnatdoc/g' docs/gtkada_rm/Makefile
 }
 
 
@@ -55,9 +52,9 @@ build()
     make -j1 GPRBUILD_SWITCHES="-R -cargs ${_ada_flags} -largs ${LDFLAGS} -gargs"
 
 
-    ## Make the documentation.
+    ## Make the user's guide. Not the reference manual: gnatdoc shows GtkAda's doc markup in it as literal text.
     #
-    make docs > make_docs.log
+    make -C docs/gtkada_ug html latexpdf > make_docs.log
 }
 
 
@@ -67,15 +64,13 @@ package()
 
     make -j1 DESTDIR="${pkgdir}" install
 
-    ## Move the GNAT Studio help menu plug-in from share/gps, which GNAT Studio no longer reads, to where it looks.
+    ## Move the GNAT Studio help menu plug-in from share/gps, which GNAT Studio no longer reads, to where it looks,
+    #  and drop its entry for the reference manual, which isn't built.
     #
     install -Dm644 -t "${pkgdir}/usr/share/gnatstudio/plug-ins" "${pkgdir}/usr/share/gps/plug-ins/gtkada.xml"
+    sed -i '/<documentation_file>/{N;/gtkada_rm/{:a;N;/<\/documentation_file>/!ba;d}}' \
+        "${pkgdir}/usr/share/gnatstudio/plug-ins/gtkada.xml"
     rm -r "${pkgdir}/usr/share/gps"
-
-    ## Install the reference manual documentation.
-    #
-    # mv docs/gtkada_rm/doc_obj/gnatdoc/html \
-    #   "${pkgdir}/usr/share/doc/${pkgname}/gtkada_rm"
 
 
     ## Install the license.
