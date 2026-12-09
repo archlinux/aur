@@ -1,0 +1,21 @@
+# makepkg build directories
+/src/
+/pkg/
+
+# Built Arch packages and source packages
+/*.pkg.tar
+/*.pkg.tar.*
+/*.src.tar.gz
+/*.src.tar.zst
+/*.gz
+
+# makepkg logs and signatures
+/*.log
+/*.log.*
+/*.sig
+
+# Editor and temporary files
+*~
+*.swp
+*.swo
+.DS_Store
