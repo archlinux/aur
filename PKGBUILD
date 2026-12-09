@@ -4,7 +4,7 @@ _appname=code
 _pkgname="visual-studio-${_appname}"
 pkgname="${_pkgname}-electron-bin"
 _debname=com.microsoft.VSCode
-pkgver=1.149.0
+pkgver=1.149.1
 _electronversion=43
 pkgrel=1
 pkgdesc="Visual Studio Code (vscode): Editor for building and debugging modern web and cloud applications."
@@ -59,11 +59,11 @@ source=(
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.rpm::https://update.code.visualstudio.com/${pkgver}/linux-rpm-arm64/stable")
 source_armv7h=("${pkgname%-bin}-${pkgver}-armv7h.rpm::https://update.code.visualstudio.com/${pkgver}/linux-rpm-armhf/stable")
 source_x86_64=("${pkgname%-bin}-${pkgver}-${CARCH}.rpm::https://update.code.visualstudio.com/${pkgver}/linux-rpm-x64/stable")
-sha256sums=('4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
+sha256sums=('a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '3211b90722e2c34c51d41c31726eb6f7c3cecbb6d215c4a281e47b264ba6239e')
-sha256sums_aarch64=('269c2cb30be5c9d631bf1ff444707eab78df53be7da02951c54d1d812031652c')
-sha256sums_armv7h=('80816361a373a6ce66d377e53af0856847674546adc435b096adf5dd8e074445')
-sha256sums_x86_64=('c4d08c59485249f84c2e098d7ebc90332b1aff8552cb655dfe445004b6bb9e79')
+sha256sums_aarch64=('052cda7eccf5d555f88658ba2657df98abf1dcb302f1b6806df54b32675446c4')
+sha256sums_armv7h=('8de421887d7771293c4ab99d75651992731c003c97457076485265248a5178c1')
+sha256sums_x86_64=('b21a2c41ce6b939ff93884cf4c2c512a800cb21d5f8b81e172cfc4b6ee76d36b')
 pkgver() {
 	cat "${srcdir}/.pkgver" 2>/dev/null || echo "${pkgver}"
 }
@@ -80,13 +80,18 @@ _check_electron_version() {
 	echo -e "Electron version: \033[1;${c}m$_v$([[ $c -eq 31 ]] && echo " (expected $_electronversion)")\033[0m"
 }
 _generate_icons() {
-	local _src="$(_get_app_dir)/resources/app/resources/linux/code.png" _s _max _last=0 _sizes=()
-	_max=$(magick identify -format '%[fx:min(w,h)]' "${_src}") || return 1
-	for (( _s=16; _s<=_max; _s*=2 )); do
-		_sizes+=("$_s"); _last=$_s; (( _s<=64 && _s*3/2<=_max )) && { _sizes+=("$((_s*3/2))"); _last=$((_s*3/2)); }
-	done
-	for _s in "${_sizes[@]}"; do
-		install -d "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps"; magick "${_src}" -background none -filter Lanczos -resize "${_s}x${_s}^" -gravity center -extent "${_s}x${_s}" -strip -define png:compression-level=9 "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/${pkgname%-bin}.png"
+	local _src _dir _max _size
+	_src="$(_get_app_dir)/resources/app/resources/linux/code.png"
+	_dir="${pkgdir}/usr/share/icons/hicolor"
+	_max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
+	for _size in 16 24 32 48 64 96 128 256 512 1024; do
+		(( _size <= _max )) || continue
+		install -d "${_dir}/${_size}x${_size}/apps"
+		magick "$_src" -background none -filter Lanczos \
+			-resize "${_size}x${_size}^" -gravity center \
+			-extent "${_size}x${_size}" -strip \
+			-define png:compression-level=9 \
+			"${_dir}/${_size}x${_size}/apps/${pkgname%-bin}.png"
 	done
 }
 prepare() {
