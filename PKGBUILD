@@ -2,7 +2,7 @@
 
 pkgbase='trueconf-client'
 pkgname='trueconf'
-pkgver=9.0.0.2692
+pkgver=9.0.0.2836
 pkgrel='1'
 pkgdesc='TrueConf for Linux is a video conferencing app with advanced collaboration tools and user-friendly UI. All you need to get started is any PC or laptop with an Internet connection.'
 arch=('x86_64')
@@ -19,7 +19,7 @@ depends=('freetype2' 'lame' 'libidn' 'speex' 'v4l-utils' 'libxext' 'libx11' 'lib
 install="${pkgname}.install"
 _channel=stable
 source=("$mirror/$pkgname-$pkgver-$pkgrel-$arch.pkg.tar.zst")
-sha512sums=('82b66b34b983a147b05ac34f8051d4865b4480a7644ddc243969e24821d3bb688133534a522dd926b2da22b19f1de50046b72f7419b621a6482fa32d0f36cbf4')
+sha512sums=('3a96a074ad3802ebea8d6cf92fe11b5410c05f8e3de670e34fa0e59c81a0de2ebe34c3e88f071edeea1c45d04e419c2c8ebb6ced43d47cf1c47d9c7d44ac75f6')
 
 package() {
   cd "${srcdir}"
