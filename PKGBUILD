@@ -6,7 +6,7 @@
 _appname=ledger-live-desktop
 pkgname=ledger-live
 _electron='electron45'
-pkgver=4.30.0
+pkgver=4.32.0
 pkgrel=1
 pkgdesc="Maintain your Ledger devices"
 arch=('x86_64')
@@ -16,7 +16,7 @@ depends=('ledger-udev' "${_electron}")
 makedepends=('node-gyp' 'python' 'pnpm' 'nvm' 'desktop-file-utils')
 source=("${_appname}-${pkgver}.tar.gz::https://github.com/LedgerHQ/ledger-live/archive/@ledgerhq/live-desktop@${pkgver}.tar.gz"
         "${_appname}.sh")
-sha512sums=('d07b0e2ce7327c0a55c5d740d0759b0b766dbdcd3dec27f3da88801f060573cbea2dcf79480a0b2f0726da214a77d66a883c13d061620ee93f3e7b7fa71c7ac5'
+sha512sums=('c9960e3f155ee624db1d557298f1ef003403fe14216054661ea114ac0192f6bf0ace98bd96e341e6dbc435a903df44e9f5c06cc138b77443c07ab8d0cfee347f'
             '70effe952d7007e79e43523f5e8d868228eedb5049465c2ebea017f9c8b0b25f82e0c6f56cef59e40479d29149969cde8e7098edf8a0cad7b23a9a123e5f0755')
 
 _nvm_install() {
