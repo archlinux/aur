@@ -4,7 +4,7 @@ pkgname=aulos-bin
 _pkgname=aulos
 _appid=io.github.m0rf30.Aulos
 # renovate: datasource=github-releases depName=M0Rf30/aulos
-pkgver=0.21.0
+pkgver=0.22.0
 pkgrel=1
 pkgdesc="A modern music player: local library, Subsonic, MPD, podcasts, radio and a MilkDrop visualizer (binary release)"
 arch=(x86_64 aarch64)
@@ -30,8 +30,8 @@ conflicts=("${_pkgname}")
 options=(!strip !debug)
 source_x86_64=("${url}/releases/download/${pkgver}/aulos-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${url}/releases/download/${pkgver}/aulos-${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('01342524b06b95137b57c8c616bf5266f4941c1a860e56059d2e73f68a0e203f')
-sha256sums_aarch64=('9bca38e6b77e0d218d9a742019f28583d7dab9e0964eec821969aafc7aab026a')
+sha256sums_x86_64=('48a208c2572d07fd4022bbb6578572168e759dbde0f3f07063d179b6489772ae')
+sha256sums_aarch64=('e2cb4d880028b709afc1909a35cffcc8192be4fde66ea85a4bf6272438b673d8')
 
 package() {
   cd "${_pkgname}-${pkgver}-${CARCH}-unknown-linux-gnu"
