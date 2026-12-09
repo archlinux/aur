@@ -1,6 +1,6 @@
 pkgbase = jotawm-keybinds-git
 	pkgdesc = Always-on-top popup showing jotawm's keybinds
-	pkgver = 2026.12.01.r138.7dc53b6
+	pkgver = 2026.12.09.r139.cc785be
 	pkgrel = 1
 	url = https://github.com/jotalea/jotawm
 	arch = x86_64
