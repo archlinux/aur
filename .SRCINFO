@@ -1,6 +1,6 @@
 pkgbase = noodle-bin
 	pkgdesc = A delicious REST client for your terminal
-	pkgver = 1.0.3
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/wilfredinni/noodle
 	arch = x86_64
@@ -10,13 +10,13 @@ pkgbase = noodle-bin
 	provides = noodle
 	conflicts = noodle
 	options = !strip
-	source = README-1.0.3.md::https://raw.githubusercontent.com/wilfredinni/noodle/v1.0.3/README.md
-	source = LICENSE-1.0.3::https://raw.githubusercontent.com/wilfredinni/noodle/v1.0.3/LICENSE
+	source = README-1.1.0.md::https://raw.githubusercontent.com/wilfredinni/noodle/v1.1.0/README.md
+	source = LICENSE-1.1.0::https://raw.githubusercontent.com/wilfredinni/noodle/v1.1.0/LICENSE
 	sha256sums = 918dcf9b7884a0965d102b96e58ce9984e0c257e343966637ae8bbf4d847ff9d
 	sha256sums = fcf353912854f70ba3768b3755a934d16b8cbc98ed183cc1e8124639b179ef01
-	source_x86_64 = noodle-x86_64-1.0.3::https://github.com/wilfredinni/noodle/releases/download/v1.0.3/noodle-linux-x86_64
-	sha256sums_x86_64 = 3fdd0ee7717487be043cf782bb663ed6f54433d33a9dc5d27dd9a54fae974e25
-	source_aarch64 = noodle-aarch64-1.0.3::https://github.com/wilfredinni/noodle/releases/download/v1.0.3/noodle-linux-arm64
-	sha256sums_aarch64 = 85f67ffa7533d4466ee5d9052d3613e84c1ee015b8b913bcef7e131a1513de7c
+	source_x86_64 = noodle-x86_64-1.1.0::https://github.com/wilfredinni/noodle/releases/download/v1.1.0/noodle-linux-x86_64
+	sha256sums_x86_64 = 4da18c6ae5c66167803529a39d53c2708a44ade8d048517361b8feb51613d801
+	source_aarch64 = noodle-aarch64-1.1.0::https://github.com/wilfredinni/noodle/releases/download/v1.1.0/noodle-linux-arm64
+	sha256sums_aarch64 = 8c5716158e909aafdb2f514958ff694b002dd4467e651fc65d816597c0edae3a
 
 pkgname = noodle-bin
