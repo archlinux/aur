@@ -16,7 +16,7 @@ package() {
   install -d "${pkgdir}/usr/bin"
   install -d "${pkgdir}/opt/${pkgname%%-cli}"
 
-  cp -r "${srcdir}/${pkgname%%-cli}/"* \
+  cp -R "${srcdir}/${pkgname%%-cli}/"* \
     "${pkgdir}/opt/${pkgname%%-cli}"
   chmod +x "${pkgdir}/opt/${pkgname%%-cli}/bin/dependency-check.sh"
   ln -s /opt/${pkgname%%-cli}/bin/dependency-check.sh \
