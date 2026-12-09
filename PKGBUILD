@@ -4,7 +4,7 @@
 # Co-Maintainer: Kenneth Shaw <kenshaw at gmail dot com>
 
 pkgname=talosctl-bin
-pkgver=1.14.7
+pkgver=1.14.8
 pkgrel=1
 pkgdesc="talosctl - A modern OS for Kubernetes"
 arch=('x86_64' 'aarch64' 'armv7h' 'riscv64')
@@ -20,11 +20,11 @@ source_aarch64=("talosctl-${pkgver}-aarch64::${url}/releases/download/v${pkgver}
 source_armv7h=("talosctl-${pkgver}-armv7h::${url}/releases/download/v${pkgver}/talosctl-linux-armv7")
 source_riscv64=("talosctl-${pkgver}-riscv64::${url}/releases/download/v${pkgver}/talosctl-linux-riscv64")
 
-sha256sums=('e27a9541d19d6276c6beb82f7af9cf8638fd40105da04ea8dbbf15a707ad9a35')
-sha256sums_x86_64=('823deb86e20d79f08d000b266e63e4bffc772ee80364ce405bad5659bcacfb18')
-sha256sums_aarch64=('b5537c9e59ab60c763bee9ab476bf936ecd400799ff670e1f1e8e19182f8233a')
-sha256sums_armv7h=('f2300f760adad444b89719bafa049a6dc591f583f89dbaef779a0d684b086cdd')
-sha256sums_riscv64=('c9304264a0e5c4bbad044ffe06a4dc23cf048531f991fe7bf6c2703a1221e3b5')
+sha256sums=('f825827fec827cc35b6b3ddb3d2b99dbaf3c735078c772b9497d40d6d825a695')
+sha256sums_x86_64=('cb13f4841d9c41763bf5e95a8a069bfac5d5e914bb99d4d0f3d53ce3b63a7ece')
+sha256sums_aarch64=('8ccbb38dce92262f72f1f520b19c64c1f74cae9f21e3419f86aaf170cb0083b0')
+sha256sums_armv7h=('bec9cf0fa0c50e825444a7eaac67a0e514382b6cb80b4f1c2032c9b3617be46f')
+sha256sums_riscv64=('8621b14102d0649d1838a8cced980432cebbc1aadf66822efcfaf70f1e12ffa6')
 
 check() {
   chmod +x "talosctl-${pkgver}-${CARCH}"
