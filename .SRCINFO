@@ -1,11 +1,11 @@
 pkgbase = katagami
-	pkgver = 1.9.2
+	pkgver = 1.9.3
 	pkgrel = 1
 	url = https://github.com/Kevin-Liu-01/Katagami
 	arch = any
 	license = OFL-1.1
-	source = Katagami-1.9.2.zip::https://github.com/Kevin-Liu-01/Katagami/releases/download/v1.9.2/Katagami-1.9.2.zip
-	sha256sums = c8f999d13776ab5c13c2b578e25baff5ce0c02890dfaf241c0cb1af110d59396
+	source = Katagami-1.9.3.zip::https://github.com/Kevin-Liu-01/Katagami/releases/download/v1.9.3/Katagami-1.9.3.zip
+	sha256sums = 9a8f398857f078d4c4c707394853b1b1929425deb911fc6fcc1e723317df0197
 
 pkgname = ttf-katagami
 	pkgdesc = Katagami type family: Sans, Round, Text, Serif and Mono (variable fonts)
