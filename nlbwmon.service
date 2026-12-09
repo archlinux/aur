@@ -1,0 +1,30 @@
+[Unit]
+Description=Netlink per-host traffic accounting
+Documentation=https://github.com/jow-/nlbwmon
+After=systemd-modules-load.service systemd-sysctl.service network.target
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=exec
+EnvironmentFile=/etc/nlbwmon.conf
+# Require the administrator to select the actual LAN prefixes.
+ExecStartPre=/usr/bin/test -n "${NLBWMON_NETWORKS}"
+# Also work on first start after installing, without a reboot.
+ExecStartPre=/usr/bin/modprobe nf_conntrack_netlink
+ExecStartPre=/usr/lib/systemd/systemd-sysctl --prefix=/net/netfilter/nf_conntrack_acct
+ExecStartPre=/usr/bin/grep -qx 1 /proc/sys/net/netfilter/nf_conntrack_acct
+ExecStart=/usr/bin/nlbwmon -o /var/lib/nlbwmon -p /usr/share/nlbwmon/protocols $NLBWMON_OPTIONS $NLBWMON_NETWORKS
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=30s
+StateDirectory=nlbwmon
+StateDirectoryMode=0700
+UMask=0077
+PrivateTmp=yes
+ProtectSystem=full
+ProtectHome=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

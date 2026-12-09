@@ -1,0 +1,24 @@
+--- CMakeLists.txt.orig	2026-12-09 09:55:57.088549891 +0400
++++ CMakeLists.txt	2026-12-09 09:58:14.314711057 +0400
+@@ -1,4 +1,4 @@
+-cmake_minimum_required(VERSION 3.0)
++cmake_minimum_required(VERSION 3.5)
+ include(CheckFunctionExists)
+ 
+ project(nlbwmon C)
+--- subnets.c.orig	2026-12-09 09:54:51.248995598 +0400
++++ subnets.c	2026-12-09 09:56:57.302387654 +0400
+@@ -32,11 +32,11 @@
+ static int
+ parse_subnet(const char *addr, struct subnet *net)
+ {
+-	char *mask, *e, tmp[INET6_ADDRSTRLEN] = { };
++	char *e, tmp[INET6_ADDRSTRLEN] = { };
+ 	unsigned long int n;
+ 	uint8_t i, b;
+ 
+-	mask = strchr(addr, '/');
++	const char *mask = strchr(addr, '/');
+ 
+ 	if (mask)
+ 		memcpy(tmp, addr, mask++ - addr);
