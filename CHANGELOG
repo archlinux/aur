@@ -1,8 +1,8 @@
-samflash 0.1.2-5
+samflash 0.1.2-6
 
 - Fixed source URL to point to the correct GitHub repository (Anand-Rift/samflash)
 - Tagged and released v0.1.2 on GitHub; updated checksum accordingly
-- Made odin4 a hard dependency (required for Odin mode to work)
-- Bumped pkgrel to 5
+- Made odin4-cli a hard dependency (required for Odin mode to work)
+- Bumped pkgrel to 6
 
 Thanks to Xeve for the help!
