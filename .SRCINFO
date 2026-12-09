@@ -1,6 +1,6 @@
 pkgbase = wlr-utils-bin
 	pkgdesc = Native screen tools for wlroots compositors: pick, switch, capture, inspect and annotate (prebuilt binaries)
-	pkgver = 1.12.0
+	pkgver = 1.12.1
 	pkgrel = 1
 	url = https://github.com/sjourdois/wlr-utils
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = wlr-utils-bin
 	optdepends = xdg-desktop-portal-wlr: screencast portal that drives wlr-chooser
 	provides = wlr-utils
 	conflicts = wlr-utils
-	source = wlr-utils-x86_64-unknown-linux-gnu-1.12.0.tar.xz::https://github.com/sjourdois/wlr-utils/releases/download/v1.12.0/wlr-utils-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums = abb1988779df78f0a1fffb38dfc72e901c271f44f0d7aa4d664dc599ca7069ef
+	source = wlr-utils-x86_64-unknown-linux-gnu-1.12.1.tar.xz::https://github.com/sjourdois/wlr-utils/releases/download/v1.12.1/wlr-utils-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums = be0033ca59cfdd2ca6b3c680f58624d4102934d089e0031ac9de646336a1dc55
 
 pkgname = wlr-utils-bin
