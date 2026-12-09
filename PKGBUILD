@@ -1,7 +1,7 @@
 # Maintainer: Juliette Cordor
 pkgname=kiri
 pkgver=0.3.2
-pkgrel=1
+pkgrel=2
 pkgdesc='A small, fast container runtime for macOS, Windows and Linux with free Ngrok alternative'
 arch=('x86_64' 'aarch64')
 url='https://runkiri.com/'
@@ -10,7 +10,7 @@ makedepends=(
 	'cargo'
 )
 depends=(
-	"kiri-lite=$pkgver"
+	"kiri-lite"
 	'gtk3'
 	'gdk-pixbuf2'
 	'webkit2gtk-4.1'
