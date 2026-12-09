@@ -1,0 +1,18 @@
+pkgbase = redlib-nachtalb-git
+	pkgdesc = Private front-end for Reddit
+	pkgver = 2026.1123.1.r14.g2cf3ec5
+	pkgrel = 1
+	url = https://github.com/Nachtalb/redlib
+	arch = x86_64
+	license = AGPL-3.0
+	makedepends = cargo
+	makedepends = git
+	provides = redlib
+	conflicts = redlib
+	conflicts = redlib-nachtalb
+	options = !lto
+	backup = etc/redlib.conf
+	source = redlib::git+https://github.com/Nachtalb/redlib
+	sha256sums = SKIP
+
+pkgname = redlib-nachtalb-git
