@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=safe-migrate-bin
-pkgver=0.14.0
+pkgver=0.15.1
 pkgrel=1
 pkgdesc="Check PostgreSQL migrations for operations that would take dangerous locks"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/dsecuri
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/safe-migrate-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/safe-migrate-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30')
-sha256sums_x86_64=('dd70a07d526649e88ffa2e8513d9b059979a56d468b06f042da516e5d481a02d')
-sha256sums_aarch64=('650996fc48c61c317eb400ae7959714b8190bad545dfa5dfb72ea0506bc4bfd4')
+sha256sums_x86_64=('8ff8cc2faafdf1a2f4ce299b2339c51dd70fdb62f6ed861e780b330487c3e558')
+sha256sums_aarch64=('d17249f66cf7f826fb4d751f7e4a57021fc20e15d63d4e629c667379f4c60b17')
 
 package() {
   install -Dm755 "safe-migrate" "${pkgdir}/usr/bin/safe-migrate"
