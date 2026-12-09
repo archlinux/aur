@@ -1,7 +1,7 @@
 # Maintainer: Eyad Sibai <eyadsibai at users dot noreply dot github dot com>
 pkgname=beam-tv-git
 _pkgname=beam-tv
-pkgver=r65.9bdb314
+pkgver=r67.9d34130
 pkgrel=1
 pkgdesc="Beam: control LG, Samsung, Android/Google and DLNA TVs, Sonos, casting and a wireless 4K second screen from Linux"
 arch=('any')
@@ -56,6 +56,8 @@ package() {
 
   install -Dm644 -t "$pkgdir/usr/share/$_pkgname/examples" examples/config
   install -Dm644 -t "$pkgdir/usr/share/$_pkgname/examples/scenes" examples/scenes/*
+  # The agent skill, for AI agents to drive Beam (copy it into the agent's skills folder)
+  install -Dm644 -t "$pkgdir/usr/share/$_pkgname/skills/beam" skills/beam/SKILL.md
   install -Dm644 -t "$pkgdir/usr/lib/systemd/user" examples/systemd/lgtv-devmode-renew.{service,timer}
   install -Dm644 -t "$pkgdir/usr/lib/systemd/user" examples/systemd/beam-mpris.service
   sed -i 's|%h/.local/bin/beam|/usr/bin/beam|' "$pkgdir/usr/lib/systemd/user/lgtv-devmode-renew.service"

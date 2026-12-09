@@ -6,6 +6,7 @@ post_install() {
 ==> Omarchy menu TV entries: beam menu install
 ==> Media keys without Omarchy: systemctl --user enable --now beam-mpris.service
 ==> Example settings/scenes: /usr/share/beam-tv/examples
+==> Skill for AI agents:     mkdir -p ~/.claude/skills && cp -r /usr/share/beam-tv/skills/beam ~/.claude/skills/
 ==> LG Developer Mode timer: save the token first (lgtv devmode fetch, or lgtv devmode set <token>),
                              check lgtv devmode status, then:
                              systemctl --user enable --now lgtv-devmode-renew.timer
