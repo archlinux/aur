@@ -1,7 +1,7 @@
 # Maintainer: novica <nnovica@gmail.com>
 
 pkgname=tinyetl-bin
-pkgver=0.13.0 # renovate: datasource=github-releases depName=alrpal/TinyETL
+pkgver=0.13.1 # renovate: datasource=github-releases depName=alrpal/TinyETL
 pkgrel=1
 pkgdesc="Fast, zero-config ETL in a single binary"
 arch=('x86_64')
@@ -13,7 +13,7 @@ options=('!debug')
 provides_x86_64=("tinyetl=${pkgver}")
 source_x86_64=("${pkgname}-${pkgver}.tar.gz::https://github.com/alrpal/TinyETL/releases/download/v${pkgver}/tinyetl-linux-x86_64.tar.gz"
                 "LICENSE-${pkgver}::https://raw.githubusercontent.com/alrpal/TinyETL/refs/tags/v${pkgver}/LICENSE")
-sha256sums_x86_64=('609435ab88d948d21e715a992989d5f9be0aff4a0ade54dd187e112af3f1dc56'
+sha256sums_x86_64=('b9c6ac69c9e0e47a3d188fe2929a0f3fa5045dca81a164e443323fd51871a499'
                    '3c14c6403d4565757f7ee93cec91d8895d82cac5a9bf1cb44abd343e4c639886')
 
 package() {

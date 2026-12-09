@@ -1,6 +1,6 @@
 pkgbase = tinyetl-bin
 	pkgdesc = Fast, zero-config ETL in a single binary
-	pkgver = 0.13.0
+	pkgver = 0.13.1
 	pkgrel = 1
 	url = https://github.com/alrpal/TinyETL
 	arch = x86_64
@@ -11,10 +11,10 @@ pkgbase = tinyetl-bin
 	depends = unixodbc
 	conflicts = tinyetl
 	options = !debug
-	source_x86_64 = tinyetl-bin-0.13.0.tar.gz::https://github.com/alrpal/TinyETL/releases/download/v0.13.0/tinyetl-linux-x86_64.tar.gz
-	source_x86_64 = LICENSE-0.13.0::https://raw.githubusercontent.com/alrpal/TinyETL/refs/tags/v0.13.0/LICENSE
-	provides_x86_64 = tinyetl=0.13.0
-	sha256sums_x86_64 = 609435ab88d948d21e715a992989d5f9be0aff4a0ade54dd187e112af3f1dc56
+	source_x86_64 = tinyetl-bin-0.13.1.tar.gz::https://github.com/alrpal/TinyETL/releases/download/v0.13.1/tinyetl-linux-x86_64.tar.gz
+	source_x86_64 = LICENSE-0.13.1::https://raw.githubusercontent.com/alrpal/TinyETL/refs/tags/v0.13.1/LICENSE
+	provides_x86_64 = tinyetl=0.13.1
+	sha256sums_x86_64 = b9c6ac69c9e0e47a3d188fe2929a0f3fa5045dca81a164e443323fd51871a499
 	sha256sums_x86_64 = 3c14c6403d4565757f7ee93cec91d8895d82cac5a9bf1cb44abd343e4c639886
 
 pkgname = tinyetl-bin
