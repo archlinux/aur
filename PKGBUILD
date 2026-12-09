@@ -90,7 +90,7 @@ _package_extension() {
   install -dm755 "$_extdir/dist"
   install -m644 "$_src/package.json" "$_src"/*.md "$_src"/*.txt -t "$_extdir/"
   install -m644 "$_src/dist/extension.js" -t "$_extdir/dist/"
-  cp -r --no-preserve=ownership "$_src"/{docs,examples,media,snippets,themes} "$_extdir/"
+  cp -R --no-preserve=ownership "$_src"/{docs,examples,media,snippets,themes} "$_extdir/"
   cp -a "$_src/modules" "$_extdir/"
   # The package of the calling package function
   install -Dm644 "$_src/LICENSE.txt" -t "$pkgdir/usr/share/licenses/${FUNCNAME[1]#package_}/"
