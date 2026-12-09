@@ -6,7 +6,7 @@
 # workflow fills in pkgver and the checksums. Only released versions are
 # packaged, so the server and every client match.
 pkgname=kestrel-nvr-bin
-pkgver=0.7.34
+pkgver=0.7.35
 pkgrel=1
 pkgdesc="Your cameras, recordings and events in one place, with a server for every device (prebuilt)"
 arch=('x86_64' 'aarch64')
@@ -16,6 +16,7 @@ depends=('glibc' 'gcc-libs')
 optdepends=('webkit2gtk-4.1: the desktop app'
             'gtk3: the desktop app'
             'libayatana-appindicator: the desktop app in the tray'
+            'libnotify: alerts from the desktop app'
             'ffmpeg: recording cameras')
 provides=('kestrel-nvr')
 # The AUR's kestrel, a file encryption tool, has a kestrel command too
@@ -26,8 +27,8 @@ source=('kestrel-nvr.desktop' 'kestrel-nvr.user.service' 'kestrel-nvr.system.ser
 source_x86_64=("kestrel-nvr-${pkgver}-linux-x86_64.tar.gz::$url/releases/download/${pkgver}/kestrel-nvr-${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("kestrel-nvr-${pkgver}-linux-aarch64.tar.gz::$url/releases/download/${pkgver}/kestrel-nvr-${pkgver}-linux-aarch64.tar.gz")
 sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
-sha256sums_x86_64=('edfbc1e91c25882412ec6cf13440bd9f5ccc07492457484409b852c5067fc9ee')
-sha256sums_aarch64=('c8f379021b6a40f317fe67400c6edfe932e9b61506b15536b4c416f500044765')
+sha256sums_x86_64=('4fff21b728221193ab1a5102dfb2cc15cdd87b8393d4117b31fc16e933670633')
+sha256sums_aarch64=('2c40ad74b39ff909cc22b1ab41286c1c8cbab89d6365230b5278bfd5f0cf85f3')
 
 package() {
   local bundle="kestrel-nvr-${pkgver}-linux-${CARCH}/lib/kestrel-nvr"
