@@ -11,7 +11,7 @@
 pkgname=pila-settings-git
 # Epoch 1, as pila-desktop's: the three show one version (tests/packaging.rs).
 epoch=1
-pkgver=0.13.0.r1630.gd0b3ca9
+pkgver=0.14.0.r1652.gb393012
 pkgrel=1
 pkgdesc="Pila's settings in a window: its config file, edited in place"
 arch=(x86_64 aarch64)
