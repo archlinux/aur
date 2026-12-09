@@ -2,7 +2,7 @@
 
 pkgname=dektec-dtrecord
 pkgver=4.16.3
-pkgrel=1
+pkgrel=2
 pkgdesc='DekTec command-line transport stream recorder (DtRecord)'
 arch=('x86_64')
 url="https://www.dektec.com/downloads/utilities/"
@@ -12,11 +12,11 @@ options=('!debug')
 # Built from the upstream source zip against DTAPI from the LinuxSDK.
 # _sdkver is the LinuxSDK the DTAPI objects are linked from; bump pkgrel
 # (not pkgver) when rebuilding against a newer SDK with unchanged DtRecord.
-_sdkver=2026.09.0
+_sdkver=2026.12.0
 source=("https://www.dektec.com/products/applications/DtRecord/downloads/DtRecord_v${pkgver}.zip"
         "https://www.dektec.com/products/SDK/DTAPI/Downloads/LinuxSDK_v${_sdkver}.tar.gz")
 sha256sums=('e4fce1f14f03a589f2696ef228f6943a9e2b678146d5bab1fb7e9924104162eb'
-            'f7bdf97421b39047efa379cfffbd208114bf0f3cb37c3565d709e46f3157fdf3')
+            '1902287a0c4214801b0256c0ccbea3ac349b63eb00842c21369418c32e4a6681')
 
 prepare() {
   local dtrecord_dir="${srcdir}/dtrecord"
