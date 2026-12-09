@@ -1,6 +1,6 @@
 pkgbase = lody-bin
 	pkgdesc = A development platform built for parallel AI Agent workflows
-	pkgver = 0.119.0
+	pkgver = 0.120.0
 	pkgrel = 1
 	url = https://lody.ai
 	arch = x86_64
@@ -20,10 +20,10 @@ pkgbase = lody-bin
 	optdepends = libappindicator: tray icon support
 	provides = lody
 	conflicts = lody
-	noextract = lody-bin-0.119.0-amd64.deb
+	noextract = lody-bin-0.120.0-amd64.deb
 	options = !strip
 	options = !debug
-	source = lody-bin-0.119.0-amd64.deb::https://updates.lody.ai/production/Lody-0.119.0-amd64.deb
-	sha256sums = 16e115e0e513d5786c4a808fd3d68800e44ba548ce2ceb6b531cbc530d2f11d0
+	source = lody-bin-0.120.0-amd64.deb::https://updates.lody.ai/production/Lody-0.120.0-amd64.deb
+	sha256sums = e7fe6a13eba6fdbd5abb677861e1dac70795760b7e2a5dfd781a64437358b1e0
 
 pkgname = lody-bin

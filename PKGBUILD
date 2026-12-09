@@ -1,6 +1,6 @@
 # Maintainer: Qingxu <me@linioi.com>
 pkgname=lody-bin
-pkgver=0.119.0
+pkgver=0.120.0
 pkgrel=1
 pkgdesc='A development platform built for parallel AI Agent workflows'
 url='https://lody.ai'
@@ -41,7 +41,7 @@ source=(
 noextract=(
     "$pkgname-$pkgver-amd64.deb"
 )
-sha256sums=('16e115e0e513d5786c4a808fd3d68800e44ba548ce2ceb6b531cbc530d2f11d0')
+sha256sums=('e7fe6a13eba6fdbd5abb677861e1dac70795760b7e2a5dfd781a64437358b1e0')
 
 package() {
     local _deb="$srcdir/$pkgname-$pkgver-amd64.deb"
