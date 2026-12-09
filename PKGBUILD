@@ -3,7 +3,7 @@ _raw_pkgver=02.09.02.62
 
 pkgname=bambu-studio
 pkgver=2.9.2
-pkgrel=1
+pkgrel=2
 pkgdesc="PC Software for BambuLab and other 3D printers"
 arch=('x86_64')
 url="https://github.com/bambulab/BambuStudio"
@@ -63,6 +63,9 @@ build() {
 	export CMAKE_POLICY_VERSION_MINIMUM=3.5
 	# GCC 15 defaults to c23, which breaks some old code ...
 	export CC='gcc -std=gnu99'
+	# makepkg (without chroot) in a git repository breaks `git apply` in deps/Boost
+	# we need have this set or the patch does not apply.
+	export GIT_CEILING_DIRECTORIES="$srcdir"
 
 	cd $srcdir/BambuStudio-$_raw_pkgver/deps/build
 	cmake ../ \
@@ -83,7 +86,7 @@ build() {
 		-DCURL_FOUND=1 \
 		-DEXPAT_FOUND=1 \
 		-DZLIB_FOUND=1
-	make
+	cmake --build .
 	patch -Np1 -d "$srcdir/BambuStudio_deps/usr/local/include" < "$srcdir/cgal-fix-boost-mpl-include.patch"
 
 	cd $srcdir/BambuStudio-$_raw_pkgver/build
