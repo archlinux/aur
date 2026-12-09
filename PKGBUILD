@@ -4,7 +4,7 @@ _reponame=osmosis
 _orgname=${_reponame}-labs
 _pkgname=${_reponame}d
 pkgname=${_pkgname}-bin
-pkgver=32.0.1
+pkgver=32.0.3
 pkgrel=1
 pkgdesc="The AMM Laboratory on Cosmos"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("https://raw.githubusercontent.com/${_orgname}/${_reponame}/v${pkgver}/L
 source_x86_64=("${_pkgname}-${pkgver}-linux-x86_64::https://github.com/${_orgname}/${_reponame}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-amd64")
 source_aarch64=("${_pkgname}-${pkgver}-linux-aarch64::https://github.com/${_orgname}/${_reponame}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-arm64")
 sha256sums=('5d3757d59c66aefaf44ecc8bbf1cd4ca23fcb43221e94c8d60eff95de5bcfa6b')
-sha256sums_x86_64=('31e32c18374016f7a703a306eb5552e9106460273c94cfaee60a8f38eee33a95')
-sha256sums_aarch64=('595e0ccaa5514d2390c1401da2b5d384af646f24ebb340f2d64ede28f828d55f')
+sha256sums_x86_64=('bba1afaba49cbc803226a071a4a0e3cbf4cc7edc2b1da27a55b612740a78060b')
+sha256sums_aarch64=('84f352d12cda9aad51a3e7e8282c11a297c13a6a5268f1e3124a44d5e22f46ce')
 
 package() {
     install -D "${_pkgname}-${pkgver}-linux-${arch}" "$pkgdir/usr/bin/${_pkgname}"
