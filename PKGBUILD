@@ -2,7 +2,7 @@
 # Maintainer: RODELA.AI <dev@rodela.ai>
 
 pkgname='rodelacheck-bin'
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Algorithm-centric post-quantum readiness scanner for source, configuration and Git repositories.'
 url='https://github.com/rodela-ai/rodelacheck'
@@ -14,12 +14,13 @@ depends=('git')
 optdepends=('ca-certificates: for TLS chain validation')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/rodela-ai/rodelacheck/releases/download/v${pkgver}/rodelacheck_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('9d941a26828310a75c50929c8b6994c0c9106b772331f78e9178e40e8e27b9b9')
+sha256sums_aarch64=('9347b2a96506b566d4daf76e018bf94d78de77f9bda809a367bc3065a0513da4')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/rodela-ai/rodelacheck/releases/download/v${pkgver}/rodelacheck_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('577d2b2e9e2cb3530f25e8b295e450f9b57097832fdae049ddc1ef462cf57380')
+sha256sums_x86_64=('973095ef295272c0ec619da989645c855651b03e9ebc5423dfad7d542a46010e')
 
 package() {
   install -Dm755 "./rodelacheck" "${pkgdir}/usr/bin/rodelacheck"
   install -Dm644 "./LICENSE" "${pkgdir}/usr/share/licenses/rodelacheck/LICENSE"
+  install -Dm644 "./THIRD_PARTY_NOTICES.md" "${pkgdir}/usr/share/licenses/rodelacheck/THIRD_PARTY_NOTICES.md"
 }
