@@ -2,7 +2,7 @@
 
 pkgname=reolink-cli-bin
 _pkgname=reolink-cli
-pkgver=0.24.1
+pkgver=0.24.2
 pkgrel=1
 pkgdesc="The CLI for devices manufactured by Reolink"
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ conflicts=('reolink-cli' 'reolink-gateway')
 
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-external-linux-x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-external-linux-arm64.tar.gz")
-sha256sums_x86_64=('39249dd99ca93326d876fab5508133c219c494bee1be200dc7850e92b4ea1bf2')
-sha256sums_aarch64=('f7b0ea4ffaa59a14be4407bcb52b78f80ab2f34fa06d659d44a0d10364e9af18')
+sha256sums_x86_64=('6e3cf595cd7aa42396064be15dac8515b9b2bd5bd3cc0a06dc173e716cb75e0b')
+sha256sums_aarch64=('65b125734534bf63c16b90cd2afcb0f46ea07506722fd7fda07e147a92a03b0c')
 
 package() {
   local _arch=x86_64
