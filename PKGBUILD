@@ -4,6 +4,8 @@
 # copy of this file and its .SRCINFO (makepkg --printsrcinfo > .SRCINFO).
 
 pkgname=pila-git
+# Epoch 1, as pila-desktop's: the three show one version (tests/packaging.rs).
+epoch=1
 pkgver=0.13.0.r1630.gd0b3ca9
 pkgrel=1
 pkgdesc='A stacking Wayland compositor built on Smithay'
