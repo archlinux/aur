@@ -1,6 +1,6 @@
 pkgbase = xjobs
 	pkgdesc = A utility like xargs, but with enhanced support for multiprocessor machines
-	pkgver = 20250529
+	pkgver = 20261205
 	pkgrel = 1
 	url = http://www.maier-komor.de/xjobs.html
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = xjobs
 	makedepends = gcc
 	depends = glibc
 	depends = ncurses
-	source = http://www.maier-komor.de/xjobs/xjobs-20250529.tgz
-	md5sums = bc0e943864e4c2f0f49d0179fa93c2da
-	sha1sums = fc028e61010af90ddd9b7efc43bcc2c4ed3c82d4
-	sha256sums = 1d1ee4ab1f4de5f9fc24c2852b489eac0c2b085964a8aa364bf9b1416f54138e
+	source = http://www.maier-komor.de/xjobs/xjobs-20261205.tgz
+	md5sums = 2261c1e583fe10fd3d8edebd7d16f0dc
+	sha1sums = 0368bed2e84875505611593335686bef3ad6151a
+	sha256sums = 2d0789bf634c9f5181488d48b1b9145f85ee67bf8fc02c2c4a69fd7e444f2708
 
 pkgname = xjobs
