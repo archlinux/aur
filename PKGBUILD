@@ -3,7 +3,7 @@
 # strata-manager-bin: official prebuilt binaries (upstream .deb), no compilation
 
 pkgname=strata-manager-bin
-pkgver=0.2.59
+pkgver=0.2.61
 pkgrel=1
 pkgdesc="Desktop manager for the official Strata runtime (Tauri v2 app, prebuilt binaries)"
 arch=('x86_64')
@@ -32,7 +32,7 @@ source=(
   "LICENSE::https://raw.githubusercontent.com/hongfaqiu/strata-manager/v${pkgver}/LICENSE"
 )
 sha256sums=(
-  'eb857306f774096276a6b9163a1c17fa1a254330d6382c2b6580b5a9599ae004'
+  '9d5553735fe6afd9bb600513aa0831dc2e538bd22bb0d0c6cb12a3d379d7415d'
   '2beb36707b016f0dcaa78fd35d5de80310dbf70faea865cc915171f6e48ced6b'
 )
 
