@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=newt-bin
-pkgver=1.22.0
+pkgver=1.22.1
 pkgrel=1
 pkgdesc="Tunneled network connector for Pangolin"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/fosrl/n
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/newt_linux_amd64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/newt_linux_arm64")
 sha256sums=('8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef')
-sha256sums_x86_64=('0ed1f6d33ad49048932627272fcd58832c4b0e8578863554298069e8b4635b0e')
-sha256sums_aarch64=('d9d5897dcbd0d9b7b4e1b1b8c5993cf3b31b9d7e9bea9e69532395955ed4921f')
+sha256sums_x86_64=('d5f5890bd2ae8bd58dd6f22c6a4314b59a9edae050e872786ffddc50110b8bfb')
+sha256sums_aarch64=('2a3479d2167d71648201d250c154071073c5b87eacac70f5515ed6d3dcb83f34')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/newt"
