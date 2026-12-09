@@ -1,0 +1,9 @@
+*
+!.gitignore
+!PKGBUILD
+!lilac.yaml
+!mineru-rocm-usage.md
+!LICENSE
+!LICENSES/
+!LICENSES/*
+!REUSE.toml
