@@ -6,7 +6,7 @@ _pkgname=baken
 pkgname=${_pkgname}-bin
 pkgdesc="Bake'n Deck - Rekordbox to CDJ prep toolkit: loudness gain, Key+BPM playlist sort, and CDJ-safe MP3 transcode"
 
-pkgver=4.18.0
+pkgver=4.19.0
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -30,9 +30,9 @@ source=("LICENSE-${pkgver}::${_urlghraw}/LICENSE"
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${_urlgh}/releases/download/${_pkgvername}/${_pkgname}-${_pkgvername}-${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${_urlgh}/releases/download/${_pkgvername}/${_pkgname}-${_pkgvername}-${_barch[1]}.tar.gz")
 sha256sums=('08e71ca36a425ca384c0c028fa9ee04f2de6caceee94ba539cb0f9c7715e6e89'
-            '221f21d03229a3961e5052a09618f80bb322dd5e3b5a9ced6ec68eb2c77291d4')
-sha256sums_x86_64=('985a5bb95f9429d5362098ea81d7337752cd366a18cb8ad1172bb19d4f9adfb4')
-sha256sums_aarch64=('20a0787bf7ec87fa08391f69b78b1c21789869b58ddcedb155bc2485e69b14a6')
+            'fc94813b50100e04d8477c5b3291c8ddc4ffd5da5053352252e1d15a8337b042')
+sha256sums_x86_64=('ae727e99d0a4a4966db6edf40554d70e25e1510f3b7338ddb3e698af909497ae')
+sha256sums_aarch64=('88d97c1f8578f5c8d2fd3312fa5917d5fd42b0d369113890dd837b848c80f14a')
 
 
 package() {
