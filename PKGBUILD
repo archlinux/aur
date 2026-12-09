@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=orca-ide-bin
 _pkgname=Orca
-pkgver=1.4.298
+pkgver=1.4.300
 _electronversion=45
 pkgrel=1
 pkgdesc="ADE for working with a fleet of parallel agents. Run any coding agent with your own subscription."
@@ -42,24 +42,18 @@ source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/downloa
 sha256sums=('ff1b611f80580d49f4b97e93a97b24eb050b0671b26b8afe16341fab699112f3'
             'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
-sha256sums_aarch64=('8ddee56307c7fb23c390b33b7ec5920ca3b2fa436823868381b4f27cec572580')
-sha256sums_x86_64=('432d9b8e0d9d485f6debf5a8aab9a55356d369a2e3db3016b3edbad8486b9434')
+sha256sums_aarch64=('8e00cfc45478d285ca9604bf7370c2d69acbf81c18d4162f5cf676af0555668f')
+sha256sums_x86_64=('281adfda1f4c4ef1a2ab8f12398994b031a5ec59a3747351ead99e32bd884fee')
 _get_app_dir() {
-	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null |
-		while read -r d; do [[ -d "${d}/resources" ]] && {
-			echo "$d"
-			return 0
-		}; done
+	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
+		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
 }
 _check_electron_version() {
-	local _v=$(strings "$(find "$(_get_app_dir)" -maxdepth 1 -type f \
-		-executable -printf '%s %p\n' | sort -nr | head -1 | cut -d' ' -f2-)" |
-		grep -oP 'Electron/\K[0-9]+' | head -1)
-	[[ -z "$_v" ]] && {
-		echo -e "\033[1;33mNote: Could not check version.\033[0m"
-		return
-	}
-	((_v == _electronversion)) && c=32 || c=31
+	local _v; _v=$(strings "$(find "$(_get_app_dir)" -maxdepth 1 -type f \
+		-executable -printf '%s %p\n' | sort -nr | head -1 | cut -d' ' -f2-)" \
+		| grep -oP 'Electron/\K[0-9]+' | head -1)
+	[[ -z "$_v" ]] && { echo -e "\033[1;33mNote: Could not check version.\033[0m"; return; }
+	(( _v == _electronversion )) && c=32 || c=31
 	echo -e "Electron version: \033[1;${c}m$_v$([[ $c -eq 31 ]] && echo " (expected $_electronversion)")\033[0m"
 }
 _install_icons() {
@@ -70,19 +64,23 @@ _install_icons() {
 		[[ $_e == png ]] && _z=$(od -An -tu4 --endian=big -j16 -N8 "$_i" | \
 			awk '{print $1"x"$2}')
 		[[ $_z =~ ^[0-9]+x[0-9]+$ ]] || _z=scalable
-		install -Dm644 "$_i" "$pkgdir/usr/share/icons/hicolor/$_z/apps/$_n.$_e"
-	done < <(find "$_s" $ -path '*/share/icons/*' -o -path '*/share/pixmaps/*' \
-		-o -path '*entries/icons/*' $ -type f $ -name '*.png' -o -name '*.svg' $ -print0 2>/dev/null)
+		install -Dm644 "$_i" "${pkgdir}/usr/share/icons/hicolor/$_z/apps/$_n.$_e"
+	done < <(find "$_s" \( -path '*icons/hicolor/*' -o -path '*/share/pixmaps/*' \) \
+		-type f \( -name '*.png' -o -name '*.svg' \) -print0 2>/dev/null)
 }
 _delete_other_arch_files() {
-	local _archrem=$([[ "${CARCH}" == "aarch64" ]] && echo x64 || echo arm)
-	find "$(_get_app_dir)" -type d \
-		\( -name '*darwin*' -o -name '*android*' -o -name "*bsd*" -o -name "*musl*" -o -name "*loong*" -o -name "*riscv*" -o -name 'win32*' -o -name "*ia32*" -o -name "*${_archrem}*" \) \
-		-prune -exec rm -rf {} +
-	find "$(_get_app_dir)" -type f \
-		\( -name '*darwin*.node' -o -name '*android*.node' -o -name 'win32*.node' -o -name "*ia32*.node" -o -name "*${_archrem}*.node" \) \
-		-prune -exec rm -rf {} +
-	rm -rf "$(_get_app_dir)/resources/default_app.asar"
+	local _re='darwin|macos|android|bsd|musl|loong|riscv|win32|ia32'
+	if [[ ${CARCH} == aarch64 ]]; then
+		_re+='|x64|amd64|x86_64'
+	else
+		_re+='|arm64|aarch64|armv7'
+	fi
+	local _keep=(\( -path '*/orcad-template/targets' -o -path '*/resources/ripgrep' \) -prune -o)
+	find "$(_get_app_dir)" -mindepth 1 -regextype posix-extended "${_keep[@]}" \
+		\( -iregex ".*/[^/]*(${_re})[^/]*\$" \
+		-o -iregex '.*/resources/(app-update\.yml|default_app\.asar)$' \
+		-o -iregex '.*/resources/(package-type|apparmor-profile)$' \
+		\) -prune -exec rm -rf {} +
 }
 prepare() {
 	bsdtar -xf "${srcdir}"/data.tar.* -C "${srcdir}"
