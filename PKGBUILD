@@ -6,7 +6,7 @@
 # pushes to the AUR. Edit depends / package() etc. here — never in the
 # AUR repo directly.
 pkgname=tensaku
-pkgver=0.29.2
+pkgver=0.30.0
 pkgrel=1
 pkgdesc='Modern screenshot annotation tool for Wayland'
 arch=('x86_64')
@@ -20,7 +20,7 @@ makedepends=('rust')
 optdepends=('hyprland: window snapping and pin placement'
             'sway: window snapping and pin placement')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('2dbe120af70b9ce12e3bba1bfb6cfa291b47ef8d37f6b538538f8b349f96e6d3')
+sha256sums=('e9778cb83af208c3cd4fe3e5c71d41d5d66e15d9a404a62c860e5b3104d2aa47')
 
 prepare() {
   cd "$pkgname-$pkgver"
