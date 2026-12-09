@@ -6,11 +6,15 @@
 #   rocm-sdk-core   host runtime + amd-smi CLI (+ the amdsmi Python bindings)
 #   rocm-sdk-libraries            pre-built math/ML host libraries
 #   rocm-sdk-device-gfx90a        pre-compiled gfx90a (MI210) GPU kernels
-# This is the python-side ROCm layer: everything `import amdsmi` (vLLM
-# platform detection, torch ROCm paths) needs lives here. Native /opt/rocm
-# stays with rocm-gfx90a-bin; there is deliberately no standalone 'amdsmi'
-# package — the module is extracted from AMD's own rocm-sdk-core wheel
-# (share/amd_smi/amdsmi, the same code AMD publishes on PyPI).
+# This is the python-side ROCm layer, and since 2026-12-09 the ONLY ROCm
+# layer for the python-pytorch-rocm-gfx90a / python-vllm-rocm-aiter-gfx90a-git
+# chain: everything `import amdsmi` (vLLM platform detection, torch ROCm
+# paths) needs lives here, and torch's import-time preloader resolves against
+# the bundled SDK libraries via the real rocm_sdk module shipped by the rocm
+# meta wheel — neither of those packages needs rocm-gfx90a-bin (/opt/rocm)
+# any more. There is deliberately no standalone 'amdsmi' package — the module
+# is extracted from AMD's own rocm-sdk-core wheel (share/amd_smi/amdsmi, the
+# same code AMD publishes on PyPI).
 pkgname=python-rocm-gfx90a
 _rocmver=10.2.0
 pkgver=10.2.0
@@ -20,6 +24,17 @@ arch=('x86_64')
 url='https://repo.amd.com/rocm/'
 license=('MIT')
 depends=('python')
+# Virtual meta package: this package is the gfx90a (MI210) implementation of
+# the ROCm python layer. Consumers that do not care about the concrete GPU
+# architecture depend on python-rocm-arch-bundle and let the user pick an
+# implementation (currently this one).
+provides=('python-rocm-arch-bundle')
+# Mutual exclusion with a generic python-rocm packaging (AMD's PyPI 'rocm'
+# wheel distribution ships the same site-packages trees: rocm_sdk/,
+# _rocm_sdk_*, amdsmi/). Declared even though no python-rocm package exists
+# in the official repos or the AUR yet — conflicts against a missing package
+# are inert until one appears.
+conflicts=('python-rocm' 'python-rocm-arch-bundle')
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools')
 options=('!strip')
 source=(
