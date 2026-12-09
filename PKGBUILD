@@ -27,7 +27,7 @@ options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Beaver-Notes/Beaver-Notes/archive/refs/tags/v$pkgver.tar.gz"
         "beaver-notes.desktop")
 b2sums=('9194a008bdd96b8126e3f8bfa10ec11cfad9ed0f800d272d6933265a0c4a1a18fb897ba8a382bb31d5216af5c9c609d20c60927c80033b6a38f482cffb42d5e2'
-        '3dc55567b3954fe8ab5576d4050853f89fe3fabd7fb004aee8e785ac2b8b122256eeb81c0d57d86701ea567e26fad08aae9e0b428da2b82369c831db6fb15be4')
+        'f8aa4e47ede5efc642c97fb30dd483c9e120b58f05964711c0c2bce831c90e0129f5c0ec544a47bcd769159eb1dadd79ccfe34311436e56208ac2af4567cab51')
 
 prepare() {
     cd "Beaver-Notes-$pkgver"
@@ -42,7 +42,7 @@ build() {
     export RUSTUP_TOOLCHAIN=stable
 	yarn build --no-bundle
 }
-	
+
 package() {
 	cd "Beaver-Notes-$pkgver"
 
