@@ -13,7 +13,7 @@
 
 pkgname=mesa-rk35xx-git
 pkgdesc="an open-source implementation of the OpenGL specification, git version"
-pkgver=27.0.0_devel.235424.895b9ed8a55.480d6f1
+pkgver=27.0.0_devel.235833.d3d6efeef62.d41d8cd
 pkgrel=1
 arch=($CARCH)
 makedepends=(
@@ -94,7 +94,6 @@ license=('custom')
 source=(
     'mesa::git+https://gitlab.freedesktop.org/mesa/mesa.git' #branch=26.3'
     'LICENSE'
-    '0001-panfrost-Fix-types-of-panfrost_vdrm-functions.patch'
 )
 
 options=(!lto !debug)
@@ -137,7 +136,6 @@ declare -A _crates=(
 
 #b2sums=('SKIP'
 #        'SKIP'
-#        '01f04dcb94b27fcbbb595fe9a2358fbb93bf97a527fcf8b16d8ff2819220556f831711e0658ac1c18ca0f56cac20cef6e18e554b2ffe8a9cb0c5e71cbb40f2e8' # 0001-panfrost-Fix-types-of-panfrost_vdrm-functions.patch
 #        '5fed0ea98fea7b72e9d015bddbc5337d936eb3a07f358e29421d081e76bf927bc270be5ef98e38b969b0a59a362c5b330554b446f81627821f52b2fbea0bb12c' # xml
 #        '431439d31632d177aeb15f910b4f546efa76d54fc74fc8e140399dc5e54eca33fd606f11dbfb48fa83067c8474ee512e62751895d5948367b65ab08b984284e5' # zerocopy
 #        'a6d47c903be6094423d89b8ec3ca899d0a84df6dbd6e76632bb6c9b9f40ad9c216f8fa400310753d392f85072756b43ac3892e0a2c4d55f87ab6463002554823' # ucd-trie
@@ -173,7 +171,6 @@ declare -A _crates=(
 
 b2sums=('SKIP'
         'SKIP'
-        '01f04dcb94b27fcbbb595fe9a2358fbb93bf97a527fcf8b16d8ff2819220556f831711e0658ac1c18ca0f56cac20cef6e18e554b2ffe8a9cb0c5e71cbb40f2e8'
         '5fed0ea98fea7b72e9d015bddbc5337d936eb3a07f358e29421d081e76bf927bc270be5ef98e38b969b0a59a362c5b330554b446f81627821f52b2fbea0bb12c'
         '431439d31632d177aeb15f910b4f546efa76d54fc74fc8e140399dc5e54eca33fd606f11dbfb48fa83067c8474ee512e62751895d5948367b65ab08b984284e5'
         'a6d47c903be6094423d89b8ec3ca899d0a84df6dbd6e76632bb6c9b9f40ad9c216f8fa400310753d392f85072756b43ac3892e0a2c4d55f87ab6463002554823'
