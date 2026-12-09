@@ -2,23 +2,30 @@
 
 _pkg=seeed-voicecard
 pkgbase="${_pkg}-dkms-git"
-pkgname=("${_pkg}-dkms-git" "${_pkg}-4mic-dkms-git" "${_pkg}-8mic-dkms-git")
-pkgver=r323.014b0b7
+pkgname=("${_pkg}-dkms-git" "${_pkg}-2mic-dkms-git" "${_pkg}-4mic-dkms-git" "${_pkg}-8mic-dkms-git")
+pkgver=r4.1.g8cce4e8
 pkgrel=1
 pkgdesc="The drivers of Seed Studio ReSpeaker Mic Hat and ReSpeaker Mic Arrays for Raspberry Pi."
-arch=('x86_64' 'armv7h' 'aarch64')
+arch=('x86_64' 'armv7h')
 url="https://github.com/respeaker/seeed-voicecard"
-license=('GPL3')
+license=('GPL-3.0-or-later')
 depends=('dkms' 'i2c-tools')
 makedepends=('git')
-source=('git+https://github.com/M0Rf30/seeed-voicecard.git'
+source=('git+https://github.com/respeaker/seeed-voicecard.git'
   'dkms.conf'
-  "${_pkg}.conf")
+  "${_pkg}.conf"
+  '5.9-fix.patch')
 _overlays="/boot/overlays/"
 
 pkgver() {
   cd "$srcdir/${_pkg}"
-  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+  printf "r%s.%s" $(git tag | cut -c 2- | tail -1) $(git describe | cut -d "-" -f 3)
+}
+
+prepare() {
+  cd "$srcdir/${_pkg}"
+  patch -Np1 -i ../5.9-fix.patch
+  cd ac108_plugin/ && make clean
 }
 
 package_seeed-voicecard-dkms-git() {
@@ -26,7 +33,7 @@ package_seeed-voicecard-dkms-git() {
 
   msg2 "Install clean sources"
   mkdir -p "$pkgdir/usr/src/"
-  cp -r "../${_pkg}" "$pkgdir/usr/src/${_pkg}-$pkgver"
+  cp -R "../${_pkg}" "$pkgdir/usr/src/${_pkg}-$pkgver"
 
   msg2 "Install configs"
   mkdir -p "$pkgdir/etc/voicecard" || true
@@ -62,6 +69,16 @@ package_seeed-voicecard-dkms-git() {
 
 }
 
+package_seeed-voicecard-2mic-dkms-git() {
+  pkgdesc="DTB Overlay for Seed Studio ReSpeaker Mic Hat for Raspberry Pi."
+  depends=("${_pkg}-dkms-git")
+  install="${_pkg}-2mic.install"
+
+  cd "$srcdir/${_pkg}"
+
+  install -Dt "$pkgdir/${_overlays}" -m644 seeed-2mic-voicecard.dtbo
+}
+
 package_seeed-voicecard-4mic-dkms-git() {
   pkgdesc="DTB Overlay for Seed Studio ReSpeaker 4 Mic Array and 4-Mics Linear Array Kit for Raspberry Pi."
   depends=("${_pkg}-dkms-git")
@@ -86,6 +103,7 @@ package_seeed-voicecard-8mic-dkms-git() {
     "$pkgdir/usr/share/pulseaudio/alsa-mixer/profile-sets/seeed-voicecard-8mic.conf"
 }
 
-md5sums=('SKIP'
-         'af2a2b56702534a1b00cf6484cf56216'
-         '6b65fdfe30dff9e0a6e8f4792d058e50')
+sha256sums=('SKIP'
+  '255d88241b7e73834d2010633252cd7421384eb3029f65e596d4aa7aa344723c'
+  '35a0046d1ac4a7389b764f652c38156054c0342360b938d48d484349c4a62d07'
+  '1012d44eda100cc4b457df6d0469a330e9f2f61e1443c8db79c2e157efaf619c')
