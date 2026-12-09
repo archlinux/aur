@@ -41,6 +41,62 @@ build()
 }
 
 
+check()
+{
+   cd "$srcdir/ini-files"
+
+   # Build upstream's test programs against the library from build(), with the same flags, so that it isn't
+   # recompiled. prepare() replaced upstream's project, which built them from the library's sources.
+   #
+   local _ada_flags="${CFLAGS//-Wformat}"
+   _ada_flags="${_ada_flags//-Werror=format-security}"
+
+   cat > check_tests.gpr <<'EOF'
+with "ini_files";
+project Check_Tests is
+   for Source_Dirs use ("tests");
+   for Main use ("rosetta_read_cfg.adb", "rosetta_updt_cfg_reset.adb", "test_config.adb");
+   for Object_Dir use "obj-check";
+   for Exec_Dir use "tests";
+end Check_Tests;
+EOF
+   gprbuild -p -P check_tests.gpr -XINI_FILES_VERSION=$pkgver -cargs $_ada_flags -largs $LDFLAGS
+
+   cd tests
+
+   # Rosetta Code's "Read a configuration file" task. Its data file has DOS line endings, which GNAT keeps on Linux.
+   #
+   sed -i 's/\r$//' rosetta_read.cfg
+   diff -u - <(./rosetta_read_cfg) <<'EOF'
+fullname = Foo Barber
+favouritefruit = banana
+needspeeling = TRUE
+seedsremoved = FALSE
+otherfamily = Rhu Barber, Harry Barber
+EOF
+
+   # Rosetta Code's "Update a configuration file" task, as far as upstream implements it: disable NEEDSPEELING and
+   # set NUMBEROFBANANAS to 1024.
+   #
+   ./rosetta_updt_cfg_reset update
+   diff rosetta_BEFORE_updt.cfg rosetta_updt.cfg > rosetta_updt.diff || true
+   diff -u - rosetta_updt.diff <<'EOF'
+18c18
+< NEEDSPEELING
+---
+> ; NEEDSPEELING
+24c24
+< NUMBEROFBANANAS 48
+---
+> NUMBEROFBANANAS 1024
+EOF
+
+   # Reading, replacing values and sections, and the three reactions to bad input. It must run to completion.
+   #
+   ./test_config
+}
+
+
 package() 
 {
    cd "$srcdir/ini-files"
