@@ -55,7 +55,7 @@ package() {
   # In the addons folder of sourcemod, as it uses no SDK: the extensions (the 64-bit one in x64/),
   # the include file and the test plugin, as in upstream's package
   install -d "$pkgdir/usr/lib/sourcemod"
-  cp -r --no-preserve=ownership "$srcdir/$_name-$_commit/build/package/addons" "$pkgdir/usr/lib/sourcemod/"
+  cp -R --no-preserve=ownership "$srcdir/$_name-$_commit/build/package/addons" "$pkgdir/usr/lib/sourcemod/"
 
   # The licence with the exceptions, and the GPL texts it refers to
   install -Dm644 "$srcdir/$_name-$_commit/LICENSE.txt" "$srcdir/$_name-$_commit"/licenses/GPLv{2,3}.txt \
