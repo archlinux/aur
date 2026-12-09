@@ -5,7 +5,7 @@ _pkgname="${pkgname//-bin/""}"
 __pkgname=konform
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
-pkgver=153.8.0_100
+pkgver=153.9.0_100
 _konformver="${pkgver%_*}"
 _konformrel="${pkgver#*_}"
 pkgrel=1
@@ -82,13 +82,13 @@ source=(
 )
 source_aarch64=("${_uploadpath_aarch64}" "${_uploadpath_sig_aarch64}")
 source_x86_64=("${_uploadpath_x86_64}" "${_uploadpath_sig_x86_64}")
-sha256sums=('3d51a545fe0048a9a79cef7d7f27438e90418549ab6222a9eaedb600813c1917'
-            'b86ddfc0cec482f7900f296857cdd0f1b736ff5037e0a86712b258ae0092924b'
-            'c683b93bcb843da6de51ee49dd163c6eb9889f27988357aba3ca8766abd76f2e'
-            '68fb47f178d5c3412162d3bb8f74abbfcf1977e0ea4dc69647580ff6f8a93fb4')
-sha256sums_x86_64=('2a85eda4b819185d493504521353eef4a6bb17cd46fcaaf27ce84ece17b97922'
+sha512sums=('48ba16b1725b31a1f0a97a3c14015ddc7c21bb4be53550902b5d168e8023d9b51ad457efdaf1042b45ab50f29b3dc664be46b31fa65ed28ffaf2c5710c409286'
+            '88bb5ea42385f7c9e3baa81ca6254d592e9cce98a657f5ec35e0425efd0b6d7a60ca1dfa5c8a55ed6ce96f799bb6d6b3741227d8c31d20ba8da548c0401d62d3'
+            '97f90af6663f1e1e3467eb33e02cdba14d315fadfb751eb0c07c2fcc904d026ff56db0b32784960c08fa4bb7c541a8cb045730098502e56db68242ab35ac13e5'
+            '69aea8d5910e03073d5ff9ede769cbff67a6a417ef0fdf1c1a2e8407fa901768d9245d32e7e2f0043603ef254d193f9421463929b26d37959d1438273a4c0287')
+sha512sums_x86_64=('296a4ed5786da1232e54848c6130c1f97b0f66d042ef7d225e05964f6a6f8003d5c58d47bcb1fe056cd51afe94e3398886154427b400770d7af23460302c2c89'
                    'SKIP')
-sha256sums_aarch64=('2159f80bd9ab1f67a29a354c9818c4b47be0471ad58ffd953d017becefc5b71a'
+sha512sums_aarch64=('c5d8f7d9df225ef27ed4ce1a48ef7b30d0f63824caeeafb00bbf56f2d0272fb23a01c8813597abe28c2c3ca3f41e6aab3f0722dd4db902e83ada4b47c9efb97c'
                     'SKIP')
 
 package() {
