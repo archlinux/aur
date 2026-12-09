@@ -2,7 +2,7 @@
 
 pkgname=python-connexion
 _name=${pkgname#python-}
-pkgver=3.4.0.dev1
+pkgver=3.4.0
 pkgrel=1
 pkgdesc="Connexion is a modern Python web framework that makes spec-first and api-first development easy"
 arch=(any)
