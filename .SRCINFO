@@ -1,6 +1,6 @@
 pkgbase = vcvrack-computerscare
 	pkgdesc = Computerscare VCV Rack modules
-	pkgver = 2.4.1
+	pkgver = 2.4.2
 	pkgrel = 1
 	url = https://github.com/freddyz/computerscare-vcv-modules
 	arch = aarch64
@@ -12,7 +12,7 @@ pkgbase = vcvrack-computerscare
 	makedepends = zstd
 	depends = gcc-libs
 	depends = vcvrack
-	source = vcvrack-computerscare-2.4.1.tar.gz::https://github.com/freddyz/computerscare-vcv-modules/archive/refs/tags/v2.4.1.tar.gz
-	sha256sums = 0b77c87ad2eda7393ea99cb7be8f41012a7a4b0731de726b6f6e14140d0ad5ae
+	source = vcvrack-computerscare-2.4.2.tar.gz::https://github.com/freddyz/computerscare-vcv-modules/archive/refs/tags/v2.4.2.tar.gz
+	sha256sums = fd97bd4513cc485a098a48cb720d2a990e172f4db67fafec3ad58e65294b370d
 
 pkgname = vcvrack-computerscare
