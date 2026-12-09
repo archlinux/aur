@@ -1,6 +1,6 @@
 pkgbase = magnetic-gtk-theme-fixed-git
 	pkgdesc = Magnetic GTK theme, with GTK 3/4 geometry fixes (window buttons, headerbars, Nautilus, Electron/Chromium titlebars)
-	pkgver = r53.g6d315e6.f7.0c09bae
+	pkgver = r53.g6d315e6.f18.d6f3d52
 	pkgrel = 1
 	url = https://github.com/vinceliuice/Magnetic-gtk-theme
 	install = magnetic-gtk-theme-fixed.install

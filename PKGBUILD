@@ -3,7 +3,7 @@
 pkgname=magnetic-gtk-theme-fixed-git
 _name=magnetic-gtk-theme
 _fixes=magnetic
-pkgver=r53.g6d315e6.f7.0c09bae
+pkgver=r53.g6d315e6.f18.d6f3d52
 pkgrel=1
 pkgdesc="Magnetic GTK theme, with GTK 3/4 geometry fixes (window buttons, headerbars, Nautilus, Electron/Chromium titlebars)"
 arch=('any')
