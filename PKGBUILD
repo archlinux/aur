@@ -2,7 +2,7 @@
 
 pkgname=qmtui-bin
 _pkgname=qmtui
-pkgver=0.5.7
+pkgver=0.5.8
 pkgrel=1
 pkgdesc="Linux terminal qqmusic player (.NET 10 Native AOT pre-built package)"
 arch=('x86_64' 'aarch64')
@@ -27,8 +27,8 @@ replaces=('qqmusic-tui' 'qqmusic-tui-bin')
 
 source_x86_64=("${_pkgname}-${pkgver}-linux-x86_64.tar.gz::https://github.com/Viemean/qmtui/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("${_pkgname}-${pkgver}-linux-aarch64.tar.gz::https://github.com/Viemean/qmtui/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('8f486e0dbd593225fd371ec0fd6277bc41436c467775ac30e807b3d79c181bdf')
-sha256sums_aarch64=('d3120fda0ee9314d79146690b01b822b7aef6ecb5bb80590879ee4a69ddfdeff')
+sha256sums_x86_64=('06881db376d950cb8b6fbc885974b23e4391d7d27748c31cf79e94d7453f4b54')
+sha256sums_aarch64=('dd2a8a19621eecd46055974a3f0456120458913aa9065edf509454460926b846')
 
 package() {
     install -Dm755 "${srcdir}/qmtui" "${pkgdir}/usr/bin/qmtui"
