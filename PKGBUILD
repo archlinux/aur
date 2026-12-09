@@ -1,6 +1,6 @@
 # Maintainer: giosuel <me@giosuel.ch>
 pkgname=lituus
-pkgver=0.5.1
+pkgver=0.6.0
 pkgrel=1
 pkgdesc='Settings app for Hyprland and other desktops without one'
 arch=('x86_64' 'aarch64')
@@ -40,7 +40,7 @@ makedepends=('cargo')
 checkdepends=('ttf-dejavu')
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('40b8e4cf49a18183b5e2d6f120a00d8857b15bfa295bafdcafe76c5d688ffa34')
+sha256sums=('7c4d7af9c716291ff107e42bf0d7ddbd9a697c1e726b72607951c26caecdf5a1')
 
 prepare() {
   cd "$pkgname-$pkgver"
