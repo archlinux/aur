@@ -1,7 +1,7 @@
 # Maintainer: Rashesh Padia
 pkgname=collabora-office-bin
 pkgver=26.04.6.3
-pkgrel=1
+pkgrel=2
 _source_tag=cp-26.04.6-3
 pkgdesc='Collabora Office - Qt6 desktop document editor powered by Collabora Online (unofficial third-party build, not provided by Collabora)'
 arch=('x86_64')
@@ -47,7 +47,7 @@ options=('!strip' '!debug')
 # This package only unpacks that asset.
 # https://github.com/Rash419/collabora-office-asset
 source=("collabora-office-${_source_tag}-x86_64.tar.zst::https://github.com/Rash419/collabora-office-asset/releases/download/${_source_tag}/collabora-office-${_source_tag}-x86_64.tar.zst")
-sha256sums=('9d890aea37caad1488c55b110c2ff073c99493d8bc42b3479ba0cec8212fc610')
+sha256sums=('a60d800f87194ee2ecfc22735dc5619e3951a1a8c0ca767dd4bb2ec39c9e88a2')
 
 package() {
     cp -a "$srcdir/usr" "$pkgdir/"
