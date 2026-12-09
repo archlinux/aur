@@ -1,6 +1,6 @@
 pkgbase = pufferpanel-bin
 	pkgdesc = PufferPanel: A web-base game management system (binary version).
-	pkgver = 3.0.8
+	pkgver = 3.0.9
 	pkgrel = 1
 	url = https://github.com/PufferPanel/PufferPanel
 	arch = x86_64
@@ -15,9 +15,9 @@ pkgbase = pufferpanel-bin
 	backup = etc/pufferpanel/config.json
 	backup = etc/pufferpanel/config.json
 	backup = etc/pufferpanel/config.json
-	source_x86_64 = https://github.com/PufferPanel/PufferPanel/releases/download/v3.0.8/pufferpanel_3.0.8_amd64.deb
-	b2sums_x86_64 = 466d9f38db3b6229523506c595b91008b394608b755a42b35bfb2801e6d974b017cef167d7ada411735e5c6bee68992d658140bbe1717b8e154282ed9b8ad73d
-	source_aarch64 = https://github.com/PufferPanel/PufferPanel/releases/download/v3.0.8/pufferpanel_3.0.8_arm64.deb
-	b2sums_aarch64 = 394c788d22e80cb4dea17a1c7525e497c338bafa142a9e2d9287bd7f0813e688d9e6b9f570e73d942f7ef554574e033bf531f0c0bfe78abf64f2d68adb090374
+	source_x86_64 = https://github.com/PufferPanel/PufferPanel/releases/download/v3.0.9/pufferpanel_3.0.9_amd64.deb
+	b2sums_x86_64 = d7b4aabc5294297bc0eed1c226fa5331904e4d5b087bdd7f1f8d6cac3fe12959023c2c9728506c3c442ba8cc83665853593a9b41ef4327042ef58e9f7b26f2fc
+	source_aarch64 = https://github.com/PufferPanel/PufferPanel/releases/download/v3.0.9/pufferpanel_3.0.9_arm64.deb
+	b2sums_aarch64 = dac6d2ab20c932bf39aebcc6bd8b43ad9a04ff0fbda623349d803815ca64f7c806ac93512525de3fd6af6985252bb27bdd53190a9c349c803dfe4938b9f066c4
 
 pkgname = pufferpanel-bin
