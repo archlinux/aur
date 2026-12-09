@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=deja-vu-bin
-pkgver=0.25.4
+pkgver=0.25.5
 pkgrel=1
 pkgdesc='Shared local memory, cross-agent handoff and code recovery for coding agents (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ conflicts=('deja-vu' 'deja')
 _release="${url}/releases/download/v${pkgver}"
 source_x86_64=("${_release}/deja-vu_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${_release}/deja-vu_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('46fb6f250f2c85f5c610dcf3534eaca439a953f91c5a34bbb1d1ad73d1fc193c')
-sha256sums_aarch64=('9512c71d29a1384d31d3c7a8c597597144ef314f14105602ee07bec23a2f84f6')
+sha256sums_x86_64=('592ac52230540beb6e1984d499aaf3163ca37e5aa5902e07262aa43a2799f3fb')
+sha256sums_aarch64=('6264cdbf03c4c6850441307a71b34d8b87d3abb3e259703d3f3b969c248e1688')
 
 build() {
   for shell in bash fish zsh; do
