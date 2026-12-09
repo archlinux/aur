@@ -232,7 +232,7 @@ package() {
   # (cleanUpBeforeBuild.ps1)
   local _destdir="$pkgdir/usr/share/powershell/Modules/$_module/$pkgver"
   install -dm755 "$_destdir"
-  cp -r --no-preserve=ownership Pester.ps?1 nunit_schema_2.5.xsd junit_schema_4.xsd \
+  cp -R --no-preserve=ownership Pester.ps?1 nunit_schema_2.5.xsd junit_schema_4.xsd \
     bin Functions Dependencies Snippets en-US lib "$_destdir/"
   find "$_destdir" -name '*.Tests.ps1' -delete
   install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
