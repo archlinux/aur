@@ -1,10 +1,10 @@
 # Maintainer: Adityarup Laha <me@adityaruplaha.me>
 
 _pkgname=enrichit
-_pkgver=0.2.7
+_pkgver=0.2.8
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
-pkgrel=2
+pkgrel=1
 pkgdesc="'C++' Implementations of Functional Enrichment Analysis"
 arch=(x86_64)
 url="https://cran.r-project.org/package=$_pkgname"
@@ -32,8 +32,8 @@ optdepends=(
   r-testthat
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('4b99f352a49a102049417578d536bf60')
-b2sums=('fe0b75fff3e743309ec95010a74c63de1ea6d003221d3d623b0b578c959949ad50f8f2819979be2fbb45b451c682ee61e24be1a3271930400f7a551d7a540d42')
+md5sums=('71316e223c79033a5b40a09dd9646ddc')
+b2sums=('584c52bffd4f34f38b432a25f916a57e257fcd7bb7c196a32f74b0b3af83137429aa46ed2b6d49ec595d92043aa8cec2c4e11e0ce3d42af98b8512c1f4b395d7')
 
 build() {
   mkdir build
