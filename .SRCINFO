@@ -1,6 +1,6 @@
 pkgbase = cpumon
 	pkgdesc = Real-time CPU monitoring for Linux - temperatures, frequencies, throttling, and fan status
-	pkgver = 0.2.12
+	pkgver = 0.2.13
 	pkgrel = 1
 	url = https://github.com/Mohabdo21/cpumon
 	install = cpumon.install
@@ -10,7 +10,7 @@ pkgbase = cpumon
 	makedepends = go
 	makedepends = git
 	depends = libcap
-	source = cpumon::git+https://github.com/Mohabdo21/cpumon.git#tag=v0.2.12
-	sha256sums = ef9c9ae355d5a6878dbbffc4c23ca0cbd17866589199824ade81f34545a86fa8
+	source = cpumon::git+https://github.com/Mohabdo21/cpumon.git#tag=v0.2.13
+	sha256sums = d679f77bd92f0b8846ada26113d43093a50b0826a9c3f7d38681c9575fb32654
 
 pkgname = cpumon
