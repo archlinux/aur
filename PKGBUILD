@@ -2,9 +2,9 @@
 # fills pkgver, _tag and sha256sums from the release on git.kvt.nl and pushes it
 # with a generated .SRCINFO. Do not edit those three lines by hand in the AUR.
 pkgname=kvt-rusty-teams-bin
-pkgver=0.6.1.kvt.12
+pkgver=0.7.0.kvt.1
 pkgrel=1
-_tag=v0.6.1-kvt.12
+_tag=v0.7.0-kvt.1
 pkgdesc='Native Microsoft Teams client in Rust (KVT build)'
 arch=('x86_64')
 url='https://git.kvt.nl/ict/rusty-teams'
@@ -15,7 +15,7 @@ provides=('rusty-teams')
 conflicts=('rusty-teams' 'rusty-teams-bin' 'rusty-teams-git')
 options=('!strip' '!debug')
 source=("rusty-teams-${_tag#v}-linux-x86_64.tar.gz::https://git.kvt.nl/api/v1/projects/ict/rusty-teams/releases/${_tag}/assets/rusty-teams-${_tag#v}-linux-x86_64.tar.gz")
-sha256sums=('7501eb877dced4fdd02ffe9e6ece923d5b3455ec3b4a93c8dc2f457da2dab509')
+sha256sums=('1c619d1bfe69bb4d6988006efa3ebd01fc435fe6cea9e3169aebd56084aefd25')
 
 package() {
   cd "rusty-teams-${_tag#v}-linux-x86_64"
