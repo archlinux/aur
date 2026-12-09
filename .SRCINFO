@@ -1,6 +1,6 @@
 pkgbase = r-bdgraph
 	pkgdesc = Bayesian Structure Learning in Graphical Models using Birth-Death MCMC
-	pkgver = 2.74
+	pkgver = 2.75
 	pkgrel = 1
 	url = https://cran.r-project.org/package=BDgraph
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = r-bdgraph
 	optdepends = r-skimr
 	optdepends = r-ssgraph
 	optdepends = r-tmvtnorm
-	source = https://cran.r-project.org/src/contrib/BDgraph_2.74.tar.gz
-	sha256sums = af78a936a8887c4e5521e35356700b903f466ee1796464a2361585efb07814aa
+	source = https://cran.r-project.org/src/contrib/BDgraph_2.75.tar.gz
+	sha256sums = 3d761f732a835010d6704479bac4b4982648ba7fe3eb9542d8a2759fe326f431
 
 pkgname = r-bdgraph
