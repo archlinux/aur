@@ -1,6 +1,6 @@
 # Maintainer: Matthias Braun <me@matthiasbraun.eu>
 pkgname=glas-pdf-bin
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="PDF and image editor: edit PDF text in its original font, move and remove elements, add text, shapes and notes, rearrange pages; annotate, crop and rotate images"
 arch=(x86_64)
@@ -32,10 +32,10 @@ source=(
     "glas-pdf-${pkgver}.1::https://gitlab.com/bullbytes/glas-pdf/-/raw/v${pkgver}/man/glas-pdf.1"
     "glas-pdf-${pkgver}.desktop::https://gitlab.com/bullbytes/glas-pdf/-/raw/v${pkgver}/data/glas-pdf.desktop"
 )
-b2sums=('74cd0ea03e775e259319647ec9bcd4297ba192fa0e02787aa2f5c76bd0563201fe92071d3cc0e8a4b04f4c6836a9b870f6d01546fb68c98544401fe230cc084b'
+b2sums=('099d6b72c554d3df801a0795766515d760241112bce3a609fdd1118ff6154984739a9b06c9848d6f6de89f2b4a6c4e2119e5497a38ccb07abe28f5a9a4291ac3'
         'b6829320f725e3e45c4807ef5deb4738a691fb3ab146d8531b81fdbccd8376a826c8ec76165985cdf37d534f68e395652c96841ba7636c4bd34c49b7c7b3a9ec'
-        'dc3df223b750472c5ce06ef869b36a799ba116b2e812d027cdbeabc8cfbcc623c8f524222421543f0929246a775fd79b6d5dbd395ad5ab897e28daceab16fb64'
-        '43a859b59e416106b8f314d092fdef501444a3625f4ce00c61383a6c0d5ac35a7d8731e83aeeada15952ebf97fbf616bf5fed47b773e09415b9f795b9bb4dc0f')
+        'ded32e319550c4feadc90f088a4aa5e3c51f64b5bd9212d5c651a410641f38762432c4aec043e2186c2742ed720fbdefb24efbb55db9cb7a7d172c6694a1ff9f'
+        '6f47082a4658d60e1eccc6fbf77cf3edee9034862ff5841c26cf0e75187d1e85fd1ee1dc251344846d85de43666eab7a4ec6ff5dbc91bc00d32dc8acf4faafba')
 
 package() {
     install -Dm755 "glas-pdf-${pkgver}-x86_64"   "$pkgdir/usr/bin/glas-pdf"
