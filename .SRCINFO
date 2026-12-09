@@ -1,5 +1,5 @@
 pkgbase = taigikeyboard
-	pkgver = 3.9.0
+	pkgver = 2026.12.0
 	pkgrel = 1
 	url = https://taigikeyboard.tw
 	arch = x86_64
@@ -22,8 +22,8 @@ pkgbase = taigikeyboard
 	optdepends = ttf-jf-openhuninn: font with more support for Taigi
 	optdepends = ttf-iansui-git: font with more support for Taigi
 	options = !lto
-	source = taigikeyboard-3.9.0.tar.gz::https://github.com/taigikeyboard/taigikeyboard/archive/refs/tags/desktop-3.9.0.tar.gz
-	sha512sums = 79c67f8d4de0a0283ddf08fa05cae9ccc2b6980fd9fb3040eb7c6498cfdc60ea5f39558fb4371f65ea52b9db808532158a2bf18413d03cadae1ac35a0ae0cbda
+	source = taigikeyboard-2026.12.0.tar.gz::https://github.com/taigikeyboard/taigikeyboard/archive/refs/tags/desktop-2026.12.0.tar.gz
+	sha512sums = 52ceb92d8ab71238b2fc9eae184153098f4a6b02ebfb7a457fcbfdd61abf1f1cc221cb91867222956067ecb12a42a7b279104d69633331bc85ea4a307b84f497
 
 pkgname = fcitx5-taigikeyboard
 	pkgdesc = Taigi input method for Fcitx5

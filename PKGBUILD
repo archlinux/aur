@@ -2,7 +2,7 @@
 
 pkgbase=taigikeyboard
 pkgname=(fcitx5-taigikeyboard ibus-taigikeyboard taigikeyboard-common)
-pkgver=3.9.0
+pkgver=2026.12.0
 _tag="desktop-${pkgver}"
 pkgrel=1
 arch=('x86_64')
@@ -28,7 +28,7 @@ makedepends=(
 	'fcitx5'
 )
 source=("${pkgbase}-${pkgver}.tar.gz::https://github.com/taigikeyboard/taigikeyboard/archive/refs/tags/${_tag}.tar.gz")
-sha512sums=('79c67f8d4de0a0283ddf08fa05cae9ccc2b6980fd9fb3040eb7c6498cfdc60ea5f39558fb4371f65ea52b9db808532158a2bf18413d03cadae1ac35a0ae0cbda')
+sha512sums=('52ceb92d8ab71238b2fc9eae184153098f4a6b02ebfb7a457fcbfdd61abf1f1cc221cb91867222956067ecb12a42a7b279104d69633331bc85ea4a307b84f497')
 # Unbundling libsqlite3-sys while using LTO for C still leads to errors. Disable
 # it instead.
 options=(!lto)
