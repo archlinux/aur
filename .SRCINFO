@@ -1,7 +1,7 @@
 pkgbase = adasat
 	pkgdesc = Implementation of a DPLL-based SAT solver in Ada.
 	pkgver = 27.0w
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/AdaCore/AdaSAT
 	arch = x86_64
 	license = Apache-2.0 WITH LLVM-exception

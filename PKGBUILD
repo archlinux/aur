@@ -3,7 +3,7 @@
 pkgname=adasat
 pkgdesc='Implementation of a DPLL-based SAT solver in Ada.'
 pkgver=27.0w
-pkgrel=2
+pkgrel=3
 
 url=https://github.com/AdaCore/AdaSAT
 arch=(x86_64)
@@ -31,8 +31,18 @@ build()
 {
     cd $srcdir/adasat-27.0w-20260324-1629D-src
 
-    BUILD_MODE=prod \
-    make all-libs
+    # Build each library kind, as 'make all-libs' does, but pass makepkg's flags. Drop their -O2, so that
+    # upstream's -Ofast still applies.
+    #
+    local _ada_flags="${CFLAGS//-Wformat}"
+    _ada_flags="${_ada_flags//-Werror=format-security}"
+    _ada_flags="${_ada_flags//-O2}"
+
+    local _kind
+    for _kind in static static-pic relocatable; do
+        gprbuild -P adasat.gpr -p -j0 --relocate-build-tree=. -XLIBRARY_TYPE=$_kind -XBUILD_MODE=prod \
+                 -cargs $_ada_flags -largs $LDFLAGS -gargs
+    done
 }
 
 
