@@ -8,10 +8,10 @@ pkgname=plasmazones
 # pkgver/pkgrel are placeholders; CI rewrites them against the release tag
 # before publishing. See packaging/arch/update-aur.sh.
 pkgver=3.5.5
-pkgrel=5
+pkgrel=6
 pkgdesc='Window snapping, tiling and scrolling for KDE Plasma'
 arch=('x86_64')
-url='https://github.com/phosphor-works/PlasmaZones'
+url='https://github.com/phosphorworks/PlasmaZones'
 license=('GPL-3.0-or-later' 'LGPL-2.1-or-later')
 
 # KWin: minimum version, NOT an exact pin. The kwin-effect plugin's IID embeds
@@ -71,7 +71,7 @@ noextract=('luau-0.745.tar.gz' 'valijson-1.1.3.tar.gz')
 # awk rewrite in the publish-aur job, and update-aur.sh). Keep one entry per
 # line with the release tarball's first: that rewrite relies on both.
 sha256sums=(
-    '764dc81dfa85f30fde64067fa2a3e1cdcebfe29e45a2682ba29e61fb6fbb5c60'
+    'e9e69a78262a406a8d81b878663e96bec2759590e61f2daba061f583a0fe75c0'
     '53c22773bace6cabbabaead576fbc08d11a0317fce11a3dbf9d027dda6849248' # luau-0.745.tar.gz
     '887b53b1a924f6fe0b35fa3bbc9bbbe5ae8c72097b7f0f7c17b45f4cfa646029' # valijson-1.1.3.tar.gz
 )
