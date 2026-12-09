@@ -4,7 +4,7 @@
 pkgname=florist
 pkgdesc='An open-source implementation of IEEE Standard 1003.5b-1996, the POSIX Ada binding.'
 pkgver=2026
-pkgrel=2
+pkgrel=3
 
 arch=(x86_64)
 url=https://github.com/Blady-Com/florist
@@ -12,7 +12,8 @@ license=(GPL-2.0-or-later)
 
 depends=(gcc-ada)
 makedepends=(git gprbuild)
-options=(staticlibs !strip)
+options=(staticlibs !strip !lto !debug)   # !lto: keep real code in the static library. !debug: with !strip there's
+                                          # no debug package, only empty /usr/src/debug directories.
 
 source=(git+https://github.com/Blady-Com/florist.git#commit=05ac0091de3acdafb86681880dc1b88d478d2a1b
         posix-signals.patch
@@ -45,7 +46,12 @@ build()
 {
   cd $srcdir/$pkgname
 
-  ./configure --prefix=/usr --with-build-type=Production
+  # Pass makepkg's flags to the Ada compiler too (configure already takes CFLAGS and LDFLAGS).
+  #
+  local _ada_flags="${CFLAGS//-Wformat}"
+  _ada_flags="${_ada_flags//-Werror=format-security}"
+
+  ADAFLAGS="$_ada_flags" ./configure --prefix=/usr --with-build-type=Production
 
   make GPRBUILD="gprbuild -j0"     # The Makefile has no parallelism setting of its own.
   

@@ -1,7 +1,7 @@
 pkgbase = florist
 	pkgdesc = An open-source implementation of IEEE Standard 1003.5b-1996, the POSIX Ada binding.
 	pkgver = 2026
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/Blady-Com/florist
 	arch = x86_64
 	license = GPL-2.0-or-later
@@ -10,6 +10,8 @@ pkgbase = florist
 	depends = gcc-ada
 	options = staticlibs
 	options = !strip
+	options = !lto
+	options = !debug
 	source = git+https://github.com/Blady-Com/florist.git#commit=05ac0091de3acdafb86681880dc1b88d478d2a1b
 	source = posix-signals.patch
 	source = posix-implementation.patch
