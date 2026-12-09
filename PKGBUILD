@@ -51,6 +51,19 @@ build()
 }
 
 
+check()
+{
+   cd $srcdir/$_pkg_src_dir
+
+   # Run AUnit's self-test, which fails if its results differ from 'test/expected.out'.
+   # Pass the same flags as build(), so that the library isn't recompiled.
+   #
+   local _ada_flags="${CFLAGS//-Wformat}"
+   _ada_flags="${_ada_flags//-Werror=format-security}"
+
+   make -C test test PROJECT_PATH_ARG="GPR_PROJECT_PATH=$PWD/lib/gnat" LARGS="-cargs $_ada_flags -gargs"
+}
+
 package()
 {
    cd $srcdir/$_pkg_src_dir
