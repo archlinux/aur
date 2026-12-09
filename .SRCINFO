@@ -1,6 +1,6 @@
 pkgbase = photo2pdf-bin
 	pkgdesc = Convert photos into PDFs and PDFs back into photos
-	pkgver = 1.0.1
+	pkgver = 1.1.0
 	pkgrel = 3
 	url = https://github.com/srynprjl/Photo2PDF
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = photo2pdf-bin
 	depends = zlib
 	options = !strip
 	options = !debug
-	source = photo2pdf-1.0.1-linux-x86_64.tar.gz::https://github.com/srynprjl/Photo2PDF/releases/download/v1.0.1/photo2pdf-1.0.1-linux-x86_64.tar.gz
+	source = photo2pdf-1.1.0-linux-x86_64.tar.gz::https://github.com/srynprjl/Photo2PDF/releases/download/v1.1.0/photo2pdf-1.1.0-linux-x86_64.tar.gz
 	sha256sums = SKIP
 
 pkgname = photo2pdf-bin

@@ -2,7 +2,7 @@
 # Maintainer: Shreyan Parajuli
 
 pkgname=photo2pdf-bin
-pkgver=1.0.1
+pkgver=1.1.0
 pkgrel=3
 pkgdesc="Convert photos into PDFs and PDFs back into photos"
 arch=('x86_64')
