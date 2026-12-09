@@ -1,0 +1,20 @@
+# The plugin is built for one Hyprland build: the packaged one was built against the build
+# machine's, so build it again for this machine's (as omastation-plugin.hook does on updates).
+_plugin() {
+  /usr/lib/omastation/omastation-plugin-build ||
+    echo "omastation: the Hyprland plugin did not build; retry with /usr/lib/omastation/omastation-plugin-build" >&2
+}
+
+post_install() {
+  _plugin
+  # The release package is built for x86-64-v3 (AVX2).
+  case $(/usr/lib/ld-linux-x86-64.so.2 --help 2>/dev/null) in
+    *"x86-64-v3 (supported"*) ;;
+    *) echo "omastation: this CPU lacks x86-64-v3 (AVX2) and omastation-bin will not run on it; install omastation-git instead" >&2 ;;
+  esac
+  echo "omastation: to set it up, see https://github.com/realazizk/omastation#get-started"
+}
+
+post_upgrade() {
+  _plugin
+}
