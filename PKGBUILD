@@ -3,7 +3,7 @@
 pkgname=inkdrop
 _pkgname=inkdrop
 _appid=app.inkdrop.Inkdrop
-pkgver=6.3.0
+pkgver=6.3.1
 pkgrel=1
 pkgdesc="The Note-taking App with Robust Markdown Editor"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ options=(!debug !strip)
 
 source_x86_64=(${_pkgname}-${pkgver}-x86_64.zip::https://dist.inkdrop.app/releases/inkdrop-${pkgver}-x64-linux.zip)
 source_aarch64=(${_pkgname}-${pkgver}-aarch64.zip::https://dist.inkdrop.app/releases/inkdrop-${pkgver}-arm64-linux.zip)
-sha512sums_x86_64=('cfc601f526da878dc0054f6b8babf8a3b53bbd25025925795b73a5889fbfd1d4815f627978e41ff3b26c966993d7e945b0374eb46f0311b34a18d217b6477187')
-sha512sums_aarch64=('d79193775eb1c167a2dadf28f4b1fa5d3840909862cf85fab5726f6906c7a41026c950bdbb38e9770752816fc9661e39405c0c5aa6d99ae069d8dbd9a41ca85d')
+sha512sums_x86_64=('6153363d7225f996963bc8c9922326ddfda158f85c34fc3859351440b13f7e7b507383277aff49fe8df2fb580d10693777c9bdcff26937eeea3e0cfd3b776b35')
+sha512sums_aarch64=('46901022f789802c2dbd500762c3745e9cd3239deaf6c31a2a6d833ccd896aab3f9a052fc89a9e4a014e95d2af705605e83b36fd4d1976b7c8b1e383f9cc2bd3')
 
 package() {
     install -Dm644 ${srcdir}/${_appid}.desktop ${pkgdir}/usr/share/applications/${_appid}.desktop
