@@ -1,12 +1,12 @@
 # Maintainer: hyperpuncher
 pkgname=spoti-bin
-pkgver=0.11.0
+pkgver=0.12.0
 pkgrel=1
 pkgdesc='lightweight native Spotify client'
 arch=('x86_64' 'aarch64')
 url='https://github.com/hyperpuncher/spoti'
 license=('MIT AND Zlib AND ISC AND OFL-1.1 AND Unicode-3.0')
-depends=('curl' 'cairo' 'pango>=1.56' 'glib2' 'glibc' 'hicolor-icon-theme'
+depends=('curl' 'cairo' 'fontconfig' 'pango' 'glib2' 'glibc' 'hicolor-icon-theme'
 	'libsecret' 'sdl3' 'sdl3_image'
 	'systemd-libs' 'xdg-utils')
 optdepends=('noto-fonts: additional script and symbol coverage'
@@ -18,8 +18,8 @@ conflicts=('spoti')
 options=('!strip')
 source_x86_64=("$pkgname-$pkgver-linux-x64.tar.zst::$url/releases/download/v$pkgver/spoti-linux-x64.tar.zst")
 source_aarch64=("$pkgname-$pkgver-linux-arm64.tar.zst::$url/releases/download/v$pkgver/spoti-linux-arm64.tar.zst")
-sha256sums_x86_64=('dfbfe20af03a9b60237a4834249ddc215acda2ecd8fe1b2585991b4b56663521')
-sha256sums_aarch64=('7ea7762450c486d732841afc3876384b80e0d40e8a795a96f1ace57f0f1035a6')
+sha256sums_x86_64=('30bfb2ea46a0c1816940add713eb8b5e864974244d91b7eeb614d33133f59ae6')
+sha256sums_aarch64=('fd1eb203f99618b0d5242ee99ff5bc30f2010f4692ff1ca427c50cc0f35847fe')
 
 package() {
 	cd "$srcdir"
