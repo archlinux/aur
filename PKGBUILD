@@ -1,18 +1,16 @@
 # Maintainer: Eyad Sibai <eyadsibai at users dot noreply dot github dot com>
 pkgname=beam-tv-git
 _pkgname=beam-tv
-pkgver=r67.9d34130
+pkgver=r68.e136912
 pkgrel=1
 pkgdesc="Beam: control LG, Samsung, Android/Google and DLNA TVs, Sonos, casting and a wireless 4K second screen from Linux"
 arch=('any')
 url="https://github.com/eyadsibai/beam-tv"
 license=('MIT')
-depends=('python' 'uv' 'jq' 'bash')
+depends=('python' 'uv' 'jq' 'bash' 'ffmpeg' 'yt-dlp')
 makedepends=('git')
 checkdepends=()
 optdepends=(
-  'ffmpeg: cast videos to the TV (cast, dlna)'
-  'yt-dlp: cast web links and search YouTube'
   'avahi: find LG TVs automatically (LGwebOSTV.local)'
   'soco-cli: Sonos volume control (BEAM_SONOS)'
   'sunshine: use the TV as a wireless Hyprland monitor (tv-screen)'
