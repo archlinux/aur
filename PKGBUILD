@@ -1,4 +1,4 @@
-# Maintainer:  yjun <jerrysteve1101 at gmail dot com>
+# Maintainer: yjun <jerrysteve1101 at gmail dot com>
 # Maintainer: taotieren <admin@taotieren.com>
 # based on the PKGBUILD of dsview
 # Origin Contributor: Anatol Pomozov
@@ -6,7 +6,7 @@
 # Origin Contributor: Thomas Krug <t.krug@elektronenpumpe.de>
 
 pkgname=pxview-git
-pkgver=1.6.6.r464.c4f0137
+pkgver=1.6.8.r486.281ea32
 pkgrel=1
 epoch=1
 pkgdesc='GUI program for supporting various instruments from PXLogic, including logic analyzers, oscilloscopes, etc.'
@@ -29,6 +29,7 @@ depends=(
   libzip
   zlib 
   qt6-base
+  qt6-httpserver
   qt6-multimedia
   qt6-serialport
   qt6-websockets

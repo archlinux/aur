@@ -1,6 +1,6 @@
 pkgbase = pxview-git
 	pkgdesc = GUI program for supporting various instruments from PXLogic, including logic analyzers, oscilloscopes, etc.
-	pkgver = 1.6.6.r464.c4f0137
+	pkgver = 1.6.8.r486.281ea32
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/PXLogic/PXView
@@ -33,6 +33,7 @@ pkgbase = pxview-git
 	depends = libzip
 	depends = zlib
 	depends = qt6-base
+	depends = qt6-httpserver
 	depends = qt6-multimedia
 	depends = qt6-serialport
 	depends = qt6-websockets
