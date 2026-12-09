@@ -3,11 +3,12 @@
 pkgname=markdown
 pkgdesc='A markdown parser for Ada.'
 pkgver=27.0w
-pkgrel=2
+pkgrel=3
 
 url='https://github.com/AdaCore/markdown'
 arch=(x86_64)
 license=('Apache-2.0 WITH LLVM-exception')
+options=(!lto)   # The static libraries would otherwise ship slim LTO objects, which makepkg strips.
 
 depends=(vss-text vss-extra)
 makedepends=(gprbuild-toolbox)
@@ -22,7 +23,14 @@ build()
 {
     cd "${srcdir}/${_srcdir}"
 
-    make BUILD_MODE=prod BUILD_PROFILE=release all
+    # Pass makepkg's flags, without -O2: the Makefile puts ADAFLAGS after the release profile's -O3. There's no
+    # shared library, so LDFLAGS isn't needed.
+    #
+    local _ada_flags="${CFLAGS//-Wformat}"
+    _ada_flags="${_ada_flags//-Werror=format-security}"
+    _ada_flags="${_ada_flags//-O2}"
+
+    make BUILD_MODE=prod BUILD_PROFILE=release ADAFLAGS="$_ada_flags" all
 }
 
 
