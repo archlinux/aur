@@ -4,17 +4,19 @@
 # Contributor: Thomas Krug <t.krug@elektronenpumpe.de>
 
 pkgname=dsview-git
-pkgver=1.6.2+r14+gcd1cb9c
+pkgver=1.6.2+r28+g60cd705
 pkgrel=1
-pkgdesc='GUI programe for supporting various instruments from DreamSourceLab, including logic analyzer, oscilloscope, etc.'
+pkgdesc='An open source multi-function instrument for everyone'
 arch=($CARCH)
 url='http://www.dreamsourcelab.com/'
 license=('GPL-3.0-only')
 provides=(
   ${pkgname%-git}
+  dsview-ctl
 )
 conflicts=(
   ${pkgname%-git}
+  dsview-ctl
 )
 replaces=()
 # Upstream added VCS dependency to libsigrokdecode :/
