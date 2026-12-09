@@ -1,7 +1,7 @@
 # Maintainer: Max Harmathy <harmathy@alumni.tum.de>
 pkgname=openstack_cli
-pkgver=0.14.0
-pkgrel=2
+pkgver=0.15.0
+pkgrel=1
 pkgdesc="CLI for the OpenStack written in Rust"
 arch=('x86_64')
 url="https://github.com/gtema/openstack"
@@ -17,7 +17,7 @@ makedepends=(
 conflicts=('osc')
 options=('!lto')
 source=("git+$url.git#tag=$pkgname-v$pkgver")
-sha256sums=('fe3efc192cd10605cb9171ec865f064037d0f930949db9bd7cde772edfd44296')
+sha256sums=('eb4ce05b8965f6ba48cb443d1bf21321c94d46a4435d7c214806f39e78e91037')
 
 prepare() {
   cd openstack
