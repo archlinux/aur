@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=log4j-sniffer-bin
-pkgver=1.21.0
+pkgver=1.22.0
 pkgrel=1
 pkgdesc="Scan archives for vulnerable log4j versions"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/palanti
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tgz::${_dl}/log4j-sniffer-${pkgver}-linux-amd64.tgz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tgz::${_dl}/log4j-sniffer-${pkgver}-linux-arm64.tgz")
 sha256sums=('8e6a8acf6633d0d7b746d458b5fa94df14c71906abfdfd9485c606483946a636')
-sha256sums_x86_64=('db5b82310cb9a3d2ea44034050df944ba1a054b1b481b8575368eaf13dc7b454')
-sha256sums_aarch64=('c23a8cb4485ebe7e07e82a9fed7db9b906244d7c907fbfc9e20296098915f0cb')
+sha256sums_x86_64=('c7443756d9e1b3990cb54c74b3d15e52834fb5df83089b8223be45468aba49b8')
+sha256sums_aarch64=('4b3bee63fab327efb08175f1ba4ab01be46c1362b3603eb76d56c37a54914191')
 
 package() {
   install -Dm755 "log4j-sniffer" "${pkgdir}/usr/bin/log4j-sniffer"
