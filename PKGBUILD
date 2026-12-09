@@ -4,7 +4,7 @@
 # pkgver is the Cargo.toml version with '-rc.N' written 'rcN' (pacman forbids '-');
 # scripts/bump-version.sh keeps them in step.
 pkgname=uq
-pkgver=0.3.86
+pkgver=0.3.87
 pkgrel=1
 _tag=${pkgver/rc/-rc.}
 # The uq-hyprland-pin this release's config/hypr/base.lua is tested with: equal to
@@ -16,17 +16,16 @@ arch=(x86_64)
 url="https://github.com/asafelobotomy/uq"
 license=(MIT CC0-1.0)
 depends=("uq-hyprland-pin>=$_pin" dbus glib2 shared-mime-info gcc-libs 'quickshell>=0.3.1' 'quickshell<0.4' upower systemd noto-fonts-emoji gnome-keyring
-  kirigami qqc2-desktop-style qt6-declarative kvantum polkit kcolorscheme kconfig
+  kirigami qqc2-desktop-style qt6-declarative polkit
   plasma-integration papirus-icon-theme uq-icons adw-gtk-theme inter-font ttf-jetbrains-mono
   xdg-desktop-portal-gtk xdg-desktop-portal-hyprland libnotify hyprsunset libxkbcommon xkeyboard-config
   kio-admin)
 install=uq.install
-makedepends=(cargo qt6-base qt6-declarative kcolorscheme kconfig)
+makedepends=(cargo cmake qt6-base qt6-declarative)
 checkdepends=(lua qt6-declarative)
 optdepends=(
   'qt6ct: Qt apps follow the uQ theme where plasma-integration is not installed'
   'kyko: default terminal (SUPER+Return)'
-  'kitty: terminal used where kyko is not installed'
   'bibata-cursor-theme: cursor theme used by every uQ theme'
   'wireplumber: volume keys and the Sound settings page'
   'networkmanager: network status in the shell and the Network settings page'
@@ -71,7 +70,7 @@ backup=(etc/pam.d/uq-greetd etc/pam.d/uq-greeter etc/pam.d/uq-lock etc/pam.d/uq-
 # (so its checksum) can change. The release workflow uploads exactly this file and prints its sum.
 source=("$pkgname-$_tag.tar.gz::$url/releases/download/v$_tag/$pkgname-$_tag.tar.gz")
 # The release asset's sha256 for this tag; update it with pkgver at each release (docs/releasing.md).
-sha256sums=('4de5ddb2c9387451e5d02c9cca02398558182406eb62084da4f458bc571f798d')
+sha256sums=('b37fa96cba3ed19d92540993a710c15e5440e70ccb0692a73d3eb5c33825beea')
 
 conflicts+=('bindle<0.1.47' 'kyko<1.3.3' 'oysterav<0.5.0' 'uqbit<0.6.1' 'uqview<0.1.6')  # uq-compat: from uQ's compat/family.toml
 
@@ -86,6 +85,9 @@ build() {
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
   cargo build --frozen --release -p uqd -p uqctl -p uqlip -p uqpad -p uq-settings -p uq-settings-helper
+  # uQ's Qt Widgets style (native/uq-qstyle), a Qt plugin.
+  cmake -S native/uq-qstyle -B target/uq-qstyle -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+  cmake --build target/uq-qstyle
 }
 
 # The full suite (cargo plus ~950 QML tests, about a minute) runs in CI before every tag, so builds
@@ -110,6 +112,7 @@ check() {
 package() {
   cd "$srcdir/$pkgname-$_tag"
   install -Dm755 target/release/uqd "$pkgdir/usr/bin/uqd"
+  DESTDIR="$pkgdir" cmake --install target/uq-qstyle
   install -Dm755 target/release/uqctl "$pkgdir/usr/bin/uqctl"
   install -Dm755 target/release/uqlip "$pkgdir/usr/bin/uqlip"
   install -Dm755 target/release/uqpad "$pkgdir/usr/bin/uqpad"
@@ -176,6 +179,8 @@ package() {
   install -Dm644 packaging/dbus/org.uq.Settings1.service "$pkgdir/usr/share/dbus-1/services/org.uq.Settings1.service"
   # uqd's Background portal backend: apps asking to start at login or run in the background.
   install -Dm644 packaging/portal/uqd.portal "$pkgdir/usr/share/xdg-desktop-portal/portals/uqd.portal"
+  # Which backend serves each portal in a uQ session (XDG_CURRENT_DESKTOP=uQ:Hyprland).
+  install -Dm644 packaging/portal/uq-portals.conf "$pkgdir/usr/share/xdg-desktop-portal/uq-portals.conf"
   install -Dm644 packaging/dbus/org.freedesktop.impl.portal.desktop.uqd.service \
     "$pkgdir/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.uqd.service"
   # uq-settings-helper: uQ's only root-side code. D-Bus-activated on the system bus, hardened
