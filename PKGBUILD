@@ -3,7 +3,7 @@
 #Maintainer: lifespirit <life at crabs dot com>
 
 pkgname="mongodb90-bin"
-pkgver="9.0.8"
+pkgver="9.0.9"
 _basever="9.0"
 _basedist="resolute"
 pkgrel=1
@@ -41,10 +41,10 @@ sha256sums=('47b884569102f7c79017ee78ef2e98204a25aa834c0ee7d5d62c270ab05d4e2b'
             '51ee1e1f71598aad919db79a195778e6cb6cfce48267565e88a401ebc64497ac'
             '09d99ca61eb07873d5334077acba22c33e7f7d0a9fa08c92734e0ac8430d6e27')
 
-sha256sums_x86_64=('bc5af0743d44c0715a85620d7de502cc7f72d58fc6491468cc55afac63beca9c'
-                   'cd10e4327d25e0e5dcd8d0b9a7657f4c7bf94c94074cde9a5a59b3336d897a78')
-sha256sums_aarch64=('b83a7d02243805ba3569767ccc0a52edb0ab371b2c3d2a644030a244a1b02e37'
-                    '32d17b5c91adf261646ea759964eeac4ee6501518abc8a04bed2ff308f2d6826')
+sha256sums_x86_64=('e4ae7257891d16e6573e88eb7d9599faa359d34cc2100574315bac5ea18e6a1c'
+                   'aadb2fe83819bc4f59bf735bbe345d50f4ad2a01ff3eb6c4bc53f36b7c499e34')
+sha256sums_aarch64=('57576eb588d9e0ce457bab5df0e7ef8cfd4822f20bac180e7f61fbe42b2be436'
+                    'bcc197d73da71e5ff5c3cc8dd3c11af4991bf78bb6975e33c0d87a9060121a69')
 
 prepare() {
 	mkdir -p output
