@@ -1,6 +1,6 @@
 # Maintainer: fgonzalezurriola <fgonzalezurriola@gmail.com>
 pkgname=shaula
-pkgver=0.1.11
+pkgver=0.1.12
 pkgrel=1
 pkgdesc='Capture, annotate, save, and copy screenshots on Wayland'
 arch=('x86_64' 'aarch64')
@@ -25,9 +25,10 @@ makedepends=(
   'meson'
   'ninja'
   'pkgconf'
+  'wayland-protocols'
 )
 optdepends=(
-  'grim: native capture on Niri and wlroots compositors'
+  'grim: native capture on Niri, Sway, Hyprland, and other screencopy compositors'
   'niri: compositor-specific setup integration'
   'quickshell: Noctalia Shell integration'
   'ttf-geist: recommended UI font'
@@ -39,7 +40,7 @@ install='shaula.install'
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
 # Release automation replaces the checked-in marker with the immutable tag
 # archive SHA-256 only inside the temporary AUR clone.
-sha256sums=('abc8b339a43364c617b48f2248bd762719512878d97f26f7c5a9319044b03ac7')
+sha256sums=('10cf6e8ef35e3f6f913f2b855e1a613461f97a25e72c24c2c16d4bda04ec1430')
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"
