@@ -1,6 +1,6 @@
 # Maintainer: hzxiaxz <hzxiaxz at gmail dot com>
 pkgname=koushi-matrix-bin
-pkgver=0.41.3
+pkgver=0.41.4
 pkgrel=1
 pkgdesc="Koushi (光子・格子) — Matrix desktop client built on Tauri and matrix-rust-sdk (binary release)"
 arch=('x86_64')
@@ -11,7 +11,7 @@ provides=('koushi-desktop')
 conflicts=('koushi-desktop')
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.deb::${url}/releases/download/v${pkgver}/Koushi-linux-x64.deb")
-sha256sums=('1cf6839c7ff68efdd582c2be6f139c2f7244b3bd40f6c12da7c73028118e86b8')
+sha256sums=('8bc983f5c811458d1700a575c2e7c59be62725ebbdea4ec3ae0ecd0359933a91')
 
 package() {
   bsdtar -xf data.tar.gz -C "$pkgdir"
