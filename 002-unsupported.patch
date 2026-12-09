@@ -1,14 +1,14 @@
 diff --git a/steps/04-install-extras.sh b/steps/04-install-extras.sh
-index cc577e5..e449931 100755
+index a7df4ae..6a622d3 100755
 --- a/steps/04-install-extras.sh
 +++ b/steps/04-install-extras.sh
-@@ -8,7 +8,8 @@ pushd "$SOURCE"
+@@ -11,7 +11,8 @@ pushd "$SOURCE"
  
- case "$OS" in
+ case "$TARGET_OS" in
    linux)
--    build/install-build-deps.sh
-+    patch ../pdfium/build/install-build-deps.py < ../003-apt-update.patch
-+    build/install-build-deps.sh --unsupported
+-    build/install-build-deps.sh --no-prompt
++    patch build/install-build-deps.py < "$ROOT/003-apt-update.patch"
++    build/install-build-deps.sh --no-prompt --unsupported
      gclient runhooks
-     build/linux/sysroot_scripts/install-sysroot.py "--arch=$CPU"
-     ;;
+     build/linux/sysroot_scripts/install-sysroot.py "--arch=$TARGET_CPU"
+ 
