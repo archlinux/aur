@@ -1,6 +1,6 @@
 pkgbase = python-pymctranslate
 	pkgdesc = A library of block mappings that can be used to convert from any Minecraft format into any other Minecraft format
-	pkgver = 1.2.53
+	pkgver = 1.2.54
 	pkgrel = 1
 	url = https://github.com/gentlegiantJGC/PyMCTranslate
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = python-pymctranslate
 	depends = python
 	depends = python-amulet-nbt
 	depends = python-numpy
-	source = git+https://github.com/gentlegiantJGC/PyMCTranslate.git#tag=1.2.53
-	sha256sums = 6514cf8d41fb583b26bc053ceb7c652f44496cf440eaf3e0351cfe67c1c0c87c
+	source = git+https://github.com/gentlegiantJGC/PyMCTranslate.git#tag=1.2.54
+	sha256sums = 256e865197e9e8f6d6135b23c042b7c52bfdef6798bef8f70d2e1f9f92cc0b88
 
 pkgname = python-pymctranslate
