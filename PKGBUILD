@@ -8,7 +8,7 @@ export CARGO_HOME CARGO_TARGET_DIR RUSTUP_TOOLCHAIN
 _pkgname="rapidraw"
 pkgname="$_pkgname"
 pkgdesc="GPU-accelerated RAW image editor"
-pkgver=1.7.2
+pkgver=1.7.3
 pkgrel=1
 url="https://github.com/CyberTimon/RapidRAW"
 license=('AGPL-3.0-only')
@@ -29,7 +29,7 @@ options=('!lto')
 _pkgsrc="RapidRAW-$pkgver"
 _pkgext="tar.gz"
 source=("$_pkgname-$pkgver.$_pkgext"::"$url/archive/refs/tags/v$pkgver.$_pkgext")
-sha256sums=('c37a8f3c8239f2bf06ca59fa9108e12370b4186f5987f3444c7ce9558549ed75')
+sha256sums=('e4a6df7efe3645d5c40a8a5b858d0fb7baf16f236a89bd2f393ce65e6eecf3d8')
 
 build() {
   local _units=$(($(nproc) > 16 ? $(nproc) : 16))
