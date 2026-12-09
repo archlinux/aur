@@ -34,8 +34,8 @@
 # Upstream does not sign its tags, so the archive checksum is the integrity check.
 
 pkgname=himmelblau
-pkgver=4.0.8
-pkgrel=4
+pkgver=4.0.11
+pkgrel=1
 pkgdesc="Azure Entra ID authentication for Linux (daemon, PAM, NSS, broker, SSO)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/himmelblau-idm/himmelblau"
@@ -102,7 +102,7 @@ install=himmelblau.install
 # !debug: the release binaries are packaged stripped, as on the other distros.
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('49accdf01c314b1f79618758a08aa4dd219787b957290ea512c761aca892148e')
+sha256sums=('574200a34d0609256b946efdfa5edd180253e820f4d30b59ffd81f78f126d360')
 
 # tpm2-tss 4.2.2s (the PGP-signed re-tag of 4.2.2) installs .pc files with
 # Version: 4.2.2s, which the tss-esapi build script cannot parse as semver.
