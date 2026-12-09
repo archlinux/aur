@@ -1,6 +1,6 @@
 pkgbase = zuse-bin
 	pkgdesc = Desktop and browser control plane for coding agents
-	pkgver = 0.27.18
+	pkgver = 0.27.19
 	pkgrel = 1
 	url = https://github.com/opcodehq/zuse
 	arch = x86_64
@@ -26,13 +26,13 @@ pkgbase = zuse-bin
 	provides = zuse
 	conflicts = zuse
 	conflicts = zuse-git
-	noextract = zuse-0.27.18-linux-x86_64.deb
-	noextract = zuse-0.27.18-linux-aarch64.deb
+	noextract = zuse-0.27.19-linux-x86_64.deb
+	noextract = zuse-0.27.19-linux-aarch64.deb
 	options = !debug
 	options = !strip
-	source_x86_64 = https://github.com/opcodehq/zuse/releases/download/v0.27.18/zuse-0.27.18-linux-x86_64.deb
-	sha256sums_x86_64 = b4efe0f6da3a798568b6c66fe5ea466571391a60666dcda25d35c17b3e21e558
-	source_aarch64 = https://github.com/opcodehq/zuse/releases/download/v0.27.18/zuse-0.27.18-linux-aarch64.deb
-	sha256sums_aarch64 = fcf4a7534e0241d837aaa911d0b80a93516dbaa06ce95505eb1102d4562b1aa5
+	source_x86_64 = https://github.com/opcodehq/zuse/releases/download/v0.27.19/zuse-0.27.19-linux-x86_64.deb
+	sha256sums_x86_64 = 6a27558d224a7d55fb3da39c282dc4e1a040b96a62af7168df0b310fa731995a
+	source_aarch64 = https://github.com/opcodehq/zuse/releases/download/v0.27.19/zuse-0.27.19-linux-aarch64.deb
+	sha256sums_aarch64 = 7ebb953d9c87e498cdef935b65c1fdcb0818ade57e3667f2f500553c6bf156a5
 
 pkgname = zuse-bin
