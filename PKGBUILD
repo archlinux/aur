@@ -5,8 +5,8 @@
 pkgname=dotnet-vs-threading
 _nugetid=Microsoft.VisualStudio.Threading.Only
 _project=Microsoft.VisualStudio.Threading
-pkgver=18.12.1
-pkgrel=2
+pkgver=18.13.4
+pkgrel=1
 pkgdesc="Async synchronisation primitives, async collections, TPL and dataflow extensions, Microsoft.VisualStudio.Threading.Only (NuGet package)"
 arch=(any)
 url='https://github.com/microsoft/vs-threading'
