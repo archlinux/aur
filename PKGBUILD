@@ -2,7 +2,7 @@
 
 pkgname=signal-cli-native
 _pkgname=signal-cli
-pkgver=0.14.10
+pkgver=0.14.11
 pkgrel=1
 pkgdesc="Provides a commandline for secure Signal messaging (graalvm native build)."
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -14,7 +14,7 @@ depends=('libsignal-client')
 makedepends=('jdk25-graalvm-bin' 'gradle' 'asciidoc')
 source=("https://github.com/AsamK/${_pkgname}/archive/v${pkgver}.tar.gz"
         "https://github.com/AsamK/${_pkgname}/releases/download/v${pkgver}/v${pkgver}.tar.gz.asc")
-sha512sums=('6035082dd73bde463d46ccf2d594b70adffdec1c903473c0a622fe5a3565b564fb89d36be161aa4d70cdc05b53c4e17b426d3eecd2f105acb5ccf2fe4446d5ec'
+sha512sums=('61461ed66284242808dd4bc37c891cfa07b34065108aa23c4480e73dcd11f7761d99448c73549d231f08b40e623dcb9fe12ee138c49267723f26a9c6c5250dd6'
             'SKIP')
 validpgpkeys=('FA10826A74907F9EC6BBB7FC2BA2CD21B5B09570')
 
