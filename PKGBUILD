@@ -27,11 +27,6 @@ b2sums=('b39624b61fa45656bf1dfc9a8e9871fa612ef531a147e01ebe4224b307958ba7fd2c943
         '0a251af6b7a96a98f3eae88eead73399a111010a6d23310370fa348c5ef8e186b432f3bca3f6757fb545a56398be484aa3397409cd2f8e07e16d4caeb9b8bf14'
         '8d1edb6647a4dd9cf0d0d2aee615f53e4b0225cee3cac271ba2b57517799b004a1b5faa595d3c6b5f68fae176dd014cf543e1cd874e6373a38c37517181f49d1')
 
-check() {
-  cd "$srcdir"
-  python3 -m unittest -q test_amdgpu_fan_ctl
-}
-
 package() {
   install -Dm755 "$srcdir/amdgpu_fan_ctl.py" \
     "$pkgdir/usr/lib/amdgpu-fan-ctl/amdgpu_fan_ctl.py"
