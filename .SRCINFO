@@ -1,10 +1,10 @@
 pkgbase = gitmoire-bin
 	pkgdesc = Gitmoire desktop Git client (official Linux binary)
 	pkgver = 1.0.2
-	pkgrel = 1
-	url = https://gitmoire.dev
+	pkgrel = 2
+	url = https://github.com/davidsmorais/gitmoire
 	arch = x86_64
-	license = LicenseRef-custom
+	license = MIT
 	depends = webkit2gtk-4.1
 	depends = gtk3
 	depends = libayatana-appindicator
@@ -19,7 +19,7 @@ pkgbase = gitmoire-bin
 	options = !debug
 	source = LICENSE
 	source = https://github.com/davidsmorais/gitmoire/releases/download/v1.0.2/gitmoire_1.0.2_amd64.deb
-	sha256sums = da494c3c925a640d2b372124de3b00140fded0de1aaf2a89501c2c348cc3e817
-	sha256sums = 2879057d30205f8773eb2b67e2607917d8e0bd12ba5611bcd568d21a65a7a679
+	sha256sums = 267ab8fadb162e0df4382eaa8880237b5cdbaaecec444239d0d7d1c34bf55a87
+	sha256sums = 9b9818e09b31ca645a7be791417c14f8ff30f2b857cdab0b6af02fbaeb3a0615
 
 pkgname = gitmoire-bin
