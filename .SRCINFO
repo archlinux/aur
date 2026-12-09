@@ -1,6 +1,6 @@
 pkgbase = ymusic-cli-bin
 	pkgdesc = Terminal client for Yandex Music: My Wave, likes, stations (TUI) — prebuilt static binary
-	pkgver = 3.16.0
+	pkgver = 3.17.0
 	pkgrel = 1
 	url = https://github.com/iodnoorov/ymusic
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = ymusic-cli-bin
 	conflicts = ymusic-cli
 	options = !strip
 	options = !debug
-	source = https://github.com/iodnoorov/ymusic/releases/download/v3.16.0/ymusic-3.16.0-x86_64-linux.tar.gz
-	sha256sums = 644f5f541db2410fd731cebf5f8fbeeb23da27e244d00841c3cd1a31686ef187
+	source = https://github.com/iodnoorov/ymusic/releases/download/v3.17.0/ymusic-3.17.0-x86_64-linux.tar.gz
+	sha256sums = 5b558b921cf79e4f84facbd133d1dfadea34bcac92aadb35fdb4ce7ee327e5cd
 
 pkgname = ymusic-cli-bin
