@@ -2,7 +2,7 @@
 _pkggroupname="HBuilderX"
 _pkgname="hbuilderx"
 pkgname="hbuilderx-bin"
-pkgver=5.38.2026113003
+pkgver=5.39.2026120809
 pkgrel=1
 epoch=1
 provides=('HBuilderX')
@@ -14,7 +14,7 @@ source=(
 "https://download1.dcloud.net.cn/download/$_pkggroupname.$pkgver.linux_x64.full.tar.gz"
 "${_pkgname}.service"
 )
-sha256sums=('9ad143375806049582bab62b95cdf56be4005a086938a4cfe9cc604c382cfb39'
+sha256sums=('1b65437fd076fe4cefb1b29f6bd6bcc097250560c185cdc137f6df39a3883c51'
             '69d7d79be0b001e495e7417c6d6a8c50951e76563e0c394cd8007618b748826b')
 options=(!strip !debug)
 
