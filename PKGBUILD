@@ -6,7 +6,7 @@ pkgdesc='lightweight native Spotify client'
 arch=('x86_64' 'aarch64')
 url='https://github.com/hyperpuncher/spoti'
 license=('MIT AND Zlib AND ISC AND OFL-1.1 AND Unicode-3.0')
-depends=('curl' 'cairo' 'pango>=1.56' 'glib2' 'glibc' 'hicolor-icon-theme'
+depends=('curl' 'cairo' 'fontconfig' 'pango' 'glib2' 'glibc' 'hicolor-icon-theme'
 	'libsecret' 'sdl3' 'sdl3_image'
 	'systemd-libs' 'xdg-utils')
 optdepends=('noto-fonts: additional script and symbol coverage'

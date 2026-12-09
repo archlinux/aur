@@ -11,7 +11,8 @@ pkgbase = spoti-git
 	makedepends = odin>=dev_2026_12
 	depends = curl
 	depends = cairo
-	depends = pango>=1.56
+	depends = fontconfig
+	depends = pango
 	depends = glib2
 	depends = glibc
 	depends = hicolor-icon-theme
