@@ -1,4 +1,4 @@
-# Maintainer: Ryan Kes <alrayyes@gmail.com>
+# Maintainer: Ryan Kes <alias+aur@ryankes.eu>
 
 pkgname=corrupter-git
 pkgver=r28.0ddcd9b
