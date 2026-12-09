@@ -1,6 +1,6 @@
 pkgbase = genoma
 	pkgdesc = A Wayland shell toolkit: a Rust core drawing through Vulkan, interfaces written in Luau and reloaded live
-	pkgver = 0.1.29
+	pkgver = 0.1.30
 	pkgrel = 1
 	url = https://github.com/AkusenArcade/Genoma
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = genoma
 	optdepends = wl-screenrec: screen recording (@genoma/kit/record)
 	optdepends = wf-recorder: screen recording without wl-screenrec
 	options = !lto
-	source = genoma-0.1.29.tar.gz::https://github.com/AkusenArcade/Genoma/archive/refs/tags/v0.1.29.tar.gz
-	sha256sums = 135a9c077cae7a4dddfe544e4972586051b75bc82e93b5387b746375e2cb19ea
+	source = genoma-0.1.30.tar.gz::https://github.com/AkusenArcade/Genoma/archive/refs/tags/v0.1.30.tar.gz
+	sha256sums = c310166bd879d59224ffa8aabe13c383e373acfc2a68ff0bffce094a55b8ab1d
 
 pkgname = genoma
