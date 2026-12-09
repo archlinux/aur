@@ -1,6 +1,6 @@
 pkgbase = bitwig-studio-earlyaccess
 	pkgdesc = Digital audio workstation for music production, remixing and live performance - early access version
-	pkgver = 6.1.10
+	pkgver = 6.2
 	pkgrel = 1
 	url = https://www.bitwig.com/
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = bitwig-studio-earlyaccess
 	conflicts = bitwig-8-track
 	conflicts = bitwig-studio
 	options = !strip
-	source = bitwig-studio-6.1.10.deb::https://www.bitwig.com/dl/Bitwig%20Studio/6.1.10/installer_linux/
-	sha256sums = 9f0f58583678649590993d831471728b8cdfea70e09580a29e87779b32eb10e8
+	source = bitwig-studio-6.2-beta-1.deb::https://www.bitwig.com/dl/Bitwig%20Studio/6.2%20Beta%201/installer_linux/
+	sha256sums = bf06d00d5821e7e2e07b6ba6da22e0962dc252893cb1103da1f9a978790f9761
 
 pkgname = bitwig-studio-earlyaccess

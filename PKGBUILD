@@ -3,8 +3,8 @@
 # Upstream: Bitwig GmbH <support@bitwig.com>
 
 pkgname='bitwig-studio-earlyaccess'
-_basever='6.1.10'
-_betaver='7'
+_basever='6.2'
+_betaver='1'
 #pkgver=${_basever}b${_betaver}
 pkgver=${_basever}
 pkgrel='1'
@@ -20,12 +20,12 @@ conflicts=('bitwig-studio-legacy' 'bitwig-8-track' 'bitwig-studio')
 options=(!strip)
 
 #BETA SOURCE
-#source=("bitwig-studio-${_basever}-beta-${_betaver}.deb::https://www.bitwig.com/dl/Bitwig%20Studio/${_basever}%20Beta%20${_betaver}/installer_linux/")
+source=("bitwig-studio-${_basever}-beta-${_betaver}.deb::https://www.bitwig.com/dl/Bitwig%20Studio/${_basever}%20Beta%20${_betaver}/installer_linux/")
 
 #RELEASE SOURCE
-source=("bitwig-studio-${_basever}.deb::https://www.bitwig.com/dl/Bitwig%20Studio/${_basever}/installer_linux/")
+#source=("bitwig-studio-${_basever}.deb::https://www.bitwig.com/dl/Bitwig%20Studio/${_basever}/installer_linux/")
 
-sha256sums=('9f0f58583678649590993d831471728b8cdfea70e09580a29e87779b32eb10e8')
+sha256sums=('bf06d00d5821e7e2e07b6ba6da22e0962dc252893cb1103da1f9a978790f9761')
 
 package() {
   # Unpack package contents
