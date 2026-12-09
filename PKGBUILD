@@ -1,7 +1,7 @@
 # Maintainer: Hao Long <aur@esd.cc>
 
 pkgname=httpx
-pkgver=1.13.0
+pkgver=1.13.1
 pkgrel=1
 pkgdesc="A fast and multi-purpose HTTP toolkit allow to run multiple probers using retryablehttp library"
 arch=("x86_64" "i686")
@@ -12,7 +12,7 @@ conflicts=('httpx' 'python-httpx')
 depends=("glibc")
 makedepends=("go")
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-b2sums=('a2d82475dac2bacef67844fd5bfef2cb225e075ad40952d9422e0cf996fe95012884c41e18cd421ebe4a1fc7cf7d7ea091c49a82f311c8019faf318a11386d70')
+b2sums=('5e42504e2ccb3fd7e652a6b4b8951c618ccf4069ac0f2a74f4b6fc9c139f12ddda9bb1d29a6b6008ab7729d63cb575f07673bcffa2e5a254d18f921f65727935')
 
 build() {
   cd ${pkgname}-${pkgver}/cmd/${pkgname}
