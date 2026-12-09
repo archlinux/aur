@@ -49,9 +49,12 @@ build() {
 
   ADAFLAGS="$_ada_flags" make PROCESSORS=0
 
+  # The docs' output goes to log files, so show their ends if the build fails.
+  #
   make build-doc \
     1>build-docs-warnings.log \
-    2>build-docs-errors.log
+    2>build-docs-errors.log \
+    || { tail -n 40 build-docs-warnings.log build-docs-errors.log; false; }
 }
 
 
