@@ -1,6 +1,6 @@
 pkgbase = ordo
 	pkgdesc = Terminal-first, single-user project planning tool
-	pkgver = 0.16.1
+	pkgver = 0.16.2
 	pkgrel = 1
 	url = https://github.com/ilyasturki/ordo
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = ordo
 	makedepends = go
 	provides = ordo
 	conflicts = ordo-bin
-	source = ordo-0.16.1.tar.gz::https://github.com/ilyasturki/ordo/archive/v0.16.1.tar.gz
-	sha256sums = 82c8c83371c5a8a0195db44af47c6bc4db4f883871ff5103e259f3025c3fb254
+	source = ordo-0.16.2.tar.gz::https://github.com/ilyasturki/ordo/archive/v0.16.2.tar.gz
+	sha256sums = c88a443fc69d3948b49ca3feb49c67d31b596e68a156e4de8578a6cffb2aae14
 
 pkgname = ordo
