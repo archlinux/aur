@@ -1,0 +1,18 @@
+pkgbase = libmspack-git
+	pkgdesc = A library for Microsoft compression formats
+	pkgver = 1.12.r27.g37cee20
+	pkgrel = 1
+	url = https://www.cabextract.org.uk/libmspack/
+	arch = i686
+	arch = x86_64
+	license = LGPL-2.1-or-later
+	makedepends = git
+	depends = glibc
+	provides = libmspack=1.12.r27.g37cee20
+	provides = libmspack.so
+	conflicts = libmspack
+	options = staticlibs
+	source = git+https://github.com/kyz/libmspack.git
+	sha256sums = SKIP
+
+pkgname = libmspack-git
