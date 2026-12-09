@@ -3,15 +3,15 @@
 # Contributor: Alexander Epaneshnikov <alex19ep@archlinux.org>
 # Contributor: Ivan Shapovalov <intelfx@intelfx.name>
 
-# Synaxis built from the latest commit on main. Lives in the Synaxis repo as
+# Synaxis built from the latest commit on develop. Lives in the Synaxis repo as
 # packaging/arch-git; the "Synaxis AUR git" workflow copies it to the AUR with
-# a new pkgver on every push to main.
+# a new pkgver on every push to develop.
 #
 # pkgver: the Synaxis and Synapse versions in the code, then the commit count
 # and hash, so it sorts after the release it is based on.
 
 pkgname=synaxis-git
-pkgver=0.2.0+synapse.1.167.0.r26429.gc109368937
+pkgver=0.2.0+synapse.1.167.0.r26430.g0de5c80a01
 pkgrel=1
 pkgdesc="Matrix homeserver serving several server names from one deployment, a fork of Synapse (latest commit)"
 url="https://github.com/Haven-Organization/synaxis"
@@ -102,7 +102,7 @@ backup=(
 options=(!lto)
 install=synapse.install
 source=(
-  "synaxis::git+$_repo#branch=main"
+  "synaxis::git+$_repo#branch=develop"
   generic_worker.yaml.example
   synapse.service
   synapse.target
