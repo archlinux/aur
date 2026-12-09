@@ -4,7 +4,7 @@
 
 _pkgname=ntfy
 pkgname=${_pkgname}sh-bin
-pkgver=2.38.3
+pkgver=2.38.4
 pkgrel=1
 pkgdesc="Send push notifications to your phone or desktop (upstream bin)"
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -27,9 +27,9 @@ source_x86_64=("${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_linux_
 source_aarch64=("${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_linux_arm64.tar.gz")
 source_armv7h=("${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_linux_armv7.tar.gz")
 sha256sums=('0799a140256072b350b56c1b2db5fc21c94c6992277d6d1364c28ddf7058cc8f')
-sha256sums_x86_64=('b47bbfb7f93f0993aa19fc0412a686f11ea350644fcea598b8c37bcae3ced9e8')
-sha256sums_aarch64=('43b9e0b7a841210d09cefdc75dd25f5419529cdfe2677c551c2e5b6420e03ed1')
-sha256sums_armv7h=('3016ae7d2c9173cbc6ee8fc042e2760503c3a1b2b50da781f7ba7420d0ae6fe6')
+sha256sums_x86_64=('067d17fda524519d44ed7b416739ee0e91ee6e6f35f1f403d66d0f9b42947ebe')
+sha256sums_aarch64=('1e381f852f231a08e6f989dc9a6c6450017bbc092bf53da4b915a4ee68a354a7')
+sha256sums_armv7h=('e60047373dab1332971398b9419441fb83e556c50273a060950d0ac9713e41d7')
 
 package() {
   case "${CARCH}" in
