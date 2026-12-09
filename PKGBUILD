@@ -1,7 +1,7 @@
 # Maintainer: Kitty Dae Elliott <kdelliott@pm.me>
 pkgname=remanager-bin
 pkgdesc="Open-source mod manager for reMarkable tablets"
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=1
 arch=('x86_64')
 url="https://remanager.io/"
@@ -13,7 +13,7 @@ source=(
 	"reManager.svg::https://raw.githubusercontent.com/rmitchellscott/reManager/refs/tags/v${pkgver}/assets/icon.svg"
 	"reManager.desktop"
 )
-sha256sums=('f086bac6384a86fca0cbab0e7eb5c4be45683ab32e73a7e83645af2dc8849fac'
+sha256sums=('65c543e76e2c78dbe5251794f8be65adbb8e3b5a7979c22b12f38eb387aa8274'
             'ae00ec88e4ad4284755aeef6fbdc6c9af5abe32625bf1512e51ba56a0bed40ec'
             'af71e3ee3c5c2f59f045a96ac4a8d4b609a2a66ed02ee05458a07536d022c94d')
 
