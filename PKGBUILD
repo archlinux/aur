@@ -7,7 +7,7 @@ _appname=${_pkgname}
 pkgname=${_pkgname}-bin
 pkgdesc="A minimal CLI tool for managing and executing SQL queries across multiple databases"
 
-pkgver=0.5.4
+pkgver=0.6.0
 pkgrel=1
 _pkgvername=v${pkgver}-beta
 
@@ -29,9 +29,9 @@ source=("LICENSE-${pkgver}::${_urlraw}/LICENSE"
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}::${url}/releases/download/${_pkgvername}/${_appname}-${_barch[0]}")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}::${url}/releases/download/${_pkgvername}/${_appname}-${_barch[1]}")
 sha256sums=('f87660b383928d6c66256ff89cc4c441e041b16fc786760822bd49567e33fcde'
-            '14d54f8d355314b23f799bd4ba2cefddd447127665057378374676485279b8b6')
-sha256sums_x86_64=('2886a9c3c1bc1f30b16d7ddb29fa564faa9afcdae410ded6d44a33ca64bd43fc')
-sha256sums_aarch64=('8d79eaa28326aebacace3f266e533ac74c2f908bc2518c8f2d0f6e538ace5f56')
+            'b990ccf3bbb00885981fc555d6db50db11aa67b04b9b2bceabdd986d3f338f7c')
+sha256sums_x86_64=('380a44b780eb5267b34db3343fc08037caf3cfbea752238400a1bc83dae40246')
+sha256sums_aarch64=('7925ac4238796ad4eba13bf8bfa628934e1cf96b879bf668ac1f0697dd8c932c')
 
 
 package() {
