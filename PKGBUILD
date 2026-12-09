@@ -7,9 +7,10 @@
 # pila) and the standard tools its default configuration runs. Installing
 # pila-git alone gives the compositor alone; the defaults that aren't installed
 # are skipped. The same list is in packaging/nfpm-desktop.yaml, flake.nix and
-# docs/INSTALL.md. pkgver is pila-git's, set with it at each release; epoch 1,
-# as its versions were 1 to 3 before, which pacman takes as newer than 0.x. A
-# change to the list between releases goes out with pkgrel.
+# docs/INSTALL.md. Its version is pila-git's, set with it at each release
+# (epoch 1 in all three: this one's versions were 1 to 3 before, which pacman
+# takes as newer than 0.x). A change to the list between releases goes out
+# with pkgrel.
 
 pkgname=pila-desktop
 epoch=1
