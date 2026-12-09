@@ -1,6 +1,6 @@
 pkgbase = remmina-plugin-ultraviewer-git
 	pkgdesc = UltraViewer remote desktop protocol plugin for Remmina
-	pkgver = 0.2.5.r0.g85905d0
+	pkgver = 0.2.6.r0.ga855be9
 	pkgrel = 1
 	url = https://github.com/hmtheboy154/remmina-plugin-ultraviewer
 	arch = x86_64
