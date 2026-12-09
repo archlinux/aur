@@ -1,6 +1,6 @@
 pkgbase = shakedown-cli
 	pkgdesc = Migration rehearsal for databases
-	pkgver = 0.3.3
+	pkgver = 0.3.4
 	pkgrel = 1
 	url = https://github.com/mAmineChniti/shakedown
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = shakedown-cli
 	license = MIT
 	source = LICENSE
 	sha256sums = SKIP
-	source_x86_64 = shakedown-0.3.3::https://github.com/mAmineChniti/shakedown/releases/download/v0.3.3/shakedown_linux_amd64
+	source_x86_64 = shakedown-0.3.4::https://github.com/mAmineChniti/shakedown/releases/download/v0.3.4/shakedown_linux_amd64
 	sha256sums_x86_64 = SKIP
-	source_aarch64 = shakedown-0.3.3::https://github.com/mAmineChniti/shakedown/releases/download/v0.3.3/shakedown_linux_arm64
+	source_aarch64 = shakedown-0.3.4::https://github.com/mAmineChniti/shakedown/releases/download/v0.3.4/shakedown_linux_arm64
 	sha256sums_aarch64 = SKIP
 
 pkgname = shakedown-cli
