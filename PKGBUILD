@@ -1,5 +1,5 @@
 pkgname=sshtm-desktop
-pkgver=1.10.1
+pkgver=1.10.2
 pkgrel=1
 pkgdesc="Optional Fyne desktop client for SSH Tunnel Manager"
 arch=('x86_64')
