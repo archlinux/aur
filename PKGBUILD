@@ -3,7 +3,7 @@
 pkgname=ada-web-server
 epoch=1
 pkgver=25.2.0
-pkgrel=6
+pkgrel=7
 pkgdesc='A complete embeddable web application framework for Ada.'
 
 arch=(x86_64)
@@ -57,6 +57,13 @@ prepare()
 
 build()
 {
+   # Pass makepkg's flags. shared.gpr puts ADAFLAGS after the release mode's -O2, and already gives C code CFLAGS and
+   # the tools LDFLAGS.
+   #
+   local _ada_flags="${CFLAGS//-Wformat}"
+   _ada_flags="${_ada_flags//-Werror=format-security}"
+   export ADAFLAGS="$_ada_flags"
+
    cd $srcdir/aws-$pkgver/templates_parser
 
    PRJ_BUILD=Release DEBUG=false make prefix=/usr setup
@@ -66,7 +73,9 @@ build()
    cd $srcdir/aws-$pkgver
 
    PRJ_BUILD=Release DEBUG=false make -j1 prefix=/usr SOCKET=openssl setup
-   PRJ_BUILD=Release DEBUG=false make -j1 build
+   # aws.gpr is an aggregate library, which ignores its projects' linker options, so pass LDFLAGS for libaws.so.
+   #
+   PRJ_BUILD=Release DEBUG=false make -j1 build GPRBUILD="gprbuild -largs $LDFLAGS -gargs"
 
    cd $srcdir/aws-$pkgver/docs
 
