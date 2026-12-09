@@ -4,7 +4,7 @@ pkgname=mandara-bin
 _pkgname="${pkgname%-bin}"
 _appid=org.mandara.studio
 # renovate: datasource=github-releases depName=theHamdiz/mandara
-pkgver=0.46.1
+pkgver=0.47.0
 pkgrel=1
 pkgdesc="GPU-accelerated, design-first Wayland desktop shell for MangoWM, Niri and Hyprland (binary release)"
 arch=(x86_64 aarch64)
@@ -42,8 +42,8 @@ backup=("etc/pam.d/${_pkgname}-lock")
 options=(!strip !debug)
 source_x86_64=("${url}/releases/download/v${pkgver}/mandara-${pkgver}-x86_64-linux-gnu.tar.gz")
 source_aarch64=("${url}/releases/download/v${pkgver}/mandara-${pkgver}-aarch64-linux-gnu.tar.gz")
-sha256sums_x86_64=('9198a0f0a2e4b318e9dbe2e5130e85e182da5884505601212d053f0ff320bdd7')
-sha256sums_aarch64=('740cef583167eebeba998dc297ca0806a297781d13c3b28641dbf5a84a8aad6a')
+sha256sums_x86_64=('4d941d074ef18aaff30655c692e95a7e8293f803f6ca4e234b9451b3ba91c40e')
+sha256sums_aarch64=('b29b02fc8b7f588ca61363aa636d2a72285273407ec9bbddbc853229d7ffcee9')
 
 package() {
   cd "${_pkgname}-${pkgver}-${CARCH}-linux-gnu"
