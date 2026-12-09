@@ -1,6 +1,6 @@
 pkgbase = nota-daw-bin
 	pkgdesc = Modern digital audio workstation (DAW) (upstream binary)
-	pkgver = 0.62.2
+	pkgver = 0.62.3
 	pkgrel = 1
 	url = https://github.com/nota-daw/nota
 	arch = x86_64
@@ -29,9 +29,9 @@ pkgbase = nota-daw-bin
 	conflicts = nota-daw
 	options = !strip
 	options = !debug
-	source = Nota-0.62.2-x86_64.AppImage::https://github.com/nota-daw/nota/releases/download/v0.62.2/Nota-0.62.2-x86_64.AppImage
-	source = LICENSE::https://raw.githubusercontent.com/nota-daw/nota/v0.62.2/LICENSE
-	sha256sums = 96494413fe7ece20658942fbf7bde6dfc5a069c76129b2e7b79cb77a866c7271
+	source = Nota-0.62.3-x86_64.AppImage::https://github.com/nota-daw/nota/releases/download/v0.62.3/Nota-0.62.3-x86_64.AppImage
+	source = LICENSE::https://raw.githubusercontent.com/nota-daw/nota/v0.62.3/LICENSE
+	sha256sums = 827df19620c916428d59e029e76bfafd1b2dbf385ea7615ddb27e02d69bf9290
 	sha256sums = 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
 
 pkgname = nota-daw-bin
