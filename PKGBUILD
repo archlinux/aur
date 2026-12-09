@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}
 pkgdesc="Fast, modern, and intuitive terminal editor with a rope-based buffer"
 
-pkgver=0.6.2
+pkgver=0.6.3
 pkgrel=1
 _gitversion=${pkgver}
 
@@ -27,7 +27,7 @@ depends=('glibc' 'libgcc')
 options=('!lto' '!strip')
 
 source=("${pkgname}-${pkgver}.tgz::${_ghurl}/archive/${_gitversion}.tar.gz")
-sha256sums=('977619728982427e3491dcfa63f11521edc82903f7d3a66b4ca057c2bba13950')
+sha256sums=('31e73a2a2ce2edf959dee381d89f2ce551c4a97df67a0a793defcf3508fd67ae')
 
 
 prepare() {
