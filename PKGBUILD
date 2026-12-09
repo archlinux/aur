@@ -5,7 +5,7 @@
 # They link only libc.so.6, libm.so.6 and libgcc_s.so.1 (no RPATH); any current
 # Arch glibc satisfies them. The efr-code package builds the same version from source.
 pkgname=efr-code-bin
-pkgver=0.0.15
+pkgver=0.0.16
 pkgrel=1
 pkgdesc='Terminal-first AI agent harness that lives in zsh, with a daemon that owns the state'
 arch=('x86_64')
@@ -28,7 +28,7 @@ _dist="${pkgname%-bin}-$pkgver-$CARCH-linux"
 source_x86_64=("$url/releases/download/v$pkgver/$_dist.tar.gz")
 # Filled in for each release by .github/workflows/aur.yml with the value that
 # upstream publishes in $_dist.tar.gz.sha256 next to the tarball.
-sha256sums_x86_64=('c37477ae1e0939eec579d430a1b9e48a299e13425bbd2544a8446c70a3098f6b')
+sha256sums_x86_64=('00fd4e3b6d57a62c1b6e7e3dfa026cef4b16befe6e6ae6230ee361bf22cf217d')
 
 package() {
   cd "$_dist"
