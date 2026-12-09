@@ -6,8 +6,8 @@
 pkgname=lib32-mariadb-connector-c
 _name=mariadb-connector-c
 # The version of Connector/C that mariadb-libs bundles (mariadb_config --cc_version)
-pkgver=3.4.11
-pkgrel=2
+pkgver=3.4.12
+pkgrel=1
 pkgdesc="MariaDB Connector/C, the client library of MariaDB (32-bit)"
 arch=(x86_64)
 url="https://mariadb.com/docs/connectors/mariadb-connector-c"
@@ -31,8 +31,8 @@ makedepends=(cmake git lib32-krb5)
 optdepends=('lib32-krb5: for gssapi authentication')
 provides=(libmariadb.so)
 source=("git+https://github.com/mariadb-corporation/mariadb-connector-c.git#tag=v$pkgver")
-sha512sums=('ace97fc25e3ce2486282a0ce4e9676824d7965d049d6f0b7a97788f6a4a4eb4f3d31866253c7830995cf25ceb01ee44c6e06b737f229b2389dd9f370a3358e35')
-b2sums=('657cf1fb5b261d8276c14457444a9d02ccf6881777ec8a38c6e77d5fd195e1084f8b8083560b195cc6cb1f04e3be839910d7304e40d20b379870b74b81efdea9')
+sha512sums=('9694d8a8a8efbf66fe569b789e2d4362e8a541a1c3d4863eb9fabf2386c809b21ab10d30ae30aebd49e2fc2d44edbe38f56e4c062d6c6deb9c46f75b23004827')
+b2sums=('82d9945c4a05cab8d07623eef2c22f62941e3142f17db6be8fc5f18ee47a69068deb0adc2cfceff9b8ad96e52c9920956625660983271270fba6fa4d875d22a9')
 
 build() {
   export CC="gcc -m32"
