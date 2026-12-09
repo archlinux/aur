@@ -1,6 +1,6 @@
 # Maintainer: CupIvan <mail@cupivan.ru>
 pkgname=quik
-pkgver=13.2.0
+pkgver=13.3.1
 pkgrel=1
 stratver=3.0.5
 #trustver=2.10.0
@@ -13,11 +13,11 @@ noextract=('keygen.zip')
 depends=('wine' 'unixodbc')
 
 source=(
-"https://arqatech.com/upload/iblock/ded/quik_${pkgver}_upd.zip"
-"ftp://ftp.quik.ru/public/updates/10.2/StratVolat_${stratver}_upd.zip"
+"https://arqatech.com/upload/iblock/591/quik_${pkgver}_upd.zip"
+#"ftp://ftp.quik.ru/public/updates/10.2/StratVolat_${stratver}_upd.zip"
 #"ftp://ftp.quik.ru/public/updates/11.2/TrustManager_${trustver}_upd.zip"
 #"ftp://ftp.quik.ru/public/updates/10.2/BTrading_${btradever}_upd.zip"
-"keygen.zip::ftp://ftp.quik.ru/public/updates/keygen_1.3.0_upd.zip"
+#"keygen.zip::ftp://ftp.quik.ru/public/updates/keygen_1.3.0_upd.zip"
 "https://github.com/alain-riedinger/luasocket/releases/download/3.0-5.3.5/luasocket-3.0-5.3.5.zip"
 "https://github.com/alain-riedinger/luasocket/releases/download/3.1-5.4.7/luasocket-3.1-5.4.7.zip"
 "quik"
@@ -26,11 +26,11 @@ source=(
 "ip.cfg"
 )
 sha256sums=(
-'dab9689d1c6c8ef90336126b9e66a9ecb818934866829cc8f2b0c5c3e0036a77' # quik_13.2.0_upd.zip
-'d32095309cd7359f4078a74179d8ae42e013e3fd3ad75837f0fa3941e7091b75' # StratVolat 3.0.5
+'0a754baa052bf81f188016aec637e5912f6bb30bc5156988c20517185c6e85dc' # quik_13.3.1_upd.zip
+#'d32095309cd7359f4078a74179d8ae42e013e3fd3ad75837f0fa3941e7091b75' # StratVolat 3.0.5
 #'ff4dd52e56fabe8c06730daca770a92312338303bc06b58d417105d44c5a0869' # TrustManager
 #'0f6724e6666c379cf9a1f53aa627f4b0c56fded2d7e3fbf3704d6526066fa8e3' # BasketTrading
-'bc66665d2209836abe51ae9258c289c0f682dba4ea5261f9319996a60a6a4ae7' # keygen
+#'bc66665d2209836abe51ae9258c289c0f682dba4ea5261f9319996a60a6a4ae7' # keygen
 'b2a3a2e2a895cea35aad5dee97640ef7bcccbb38e61e61b14baff6cecbdd79af' # lua-socket 5.3.5
 'f45993d0f5d1d84fe0c084433505d3a84babd6f5686fc2c3c7a7119b9727e927' # lua-socket 5.4.7
 '70f46a29703b822ddff8b502c07697a05e478b7de51b9e55d67c4dc37e1bb80f' # quik
@@ -41,7 +41,7 @@ sha256sums=(
 
 prepare() {
 	mkdir -p {keygen,socket-5.3,socket-5.4}
-	bsdtar -xzf keygen.zip -C keygen
+#	bsdtar -xzf keygen.zip -C keygen
 	bsdtar -xzf luasocket-3.0-5.3.5.zip -C socket-5.3
 	bsdtar -xzf luasocket-3.1-5.4.7.zip -C socket-5.4
 
@@ -62,9 +62,9 @@ package() {
 
 	# keygen
 	install -Dm755 quik-keygen "${pkgdir}/usr/bin/"
-	for fname in ./keygen/*.exe; do install -Dm755 $fname "$bindir/$fname"; done
-	for fname in ./keygen/*.dll; do install -Dm644 $fname "$bindir/$fname"; done
-	for fname in ./keygen/*.chm; do install -Dm644 $fname "$bindir/$fname"; done
+#	for fname in ./keygen/*.exe; do install -Dm755 $fname "$bindir/$fname"; done
+#	for fname in ./keygen/*.dll; do install -Dm644 $fname "$bindir/$fname"; done
+#	for fname in ./keygen/*.chm; do install -Dm644 $fname "$bindir/$fname"; done
 
 	# libs
 	cd "${srcdir}/socket-5.3/x64/"
