@@ -1,6 +1,6 @@
 pkgbase = ghostunnel
 	pkgdesc = TLS proxy with mutual authentication for securing non-TLS services
-	pkgver = 1.11.5
+	pkgver = 1.12.0
 	pkgrel = 1
 	url = https://github.com/ghostunnel/ghostunnel
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = ghostunnel
 	license = Apache-2.0
 	makedepends = go
 	depends = glibc
-	source = ghostunnel-1.11.5.tar.gz::https://github.com/ghostunnel/ghostunnel/archive/refs/tags/v1.11.5.tar.gz
-	sha256sums = 4e422caf02e8fc2082f749f56b37dd64133da0e288cebdfdde52be8537ead69a
+	source = ghostunnel-1.12.0.tar.gz::https://github.com/ghostunnel/ghostunnel/archive/refs/tags/v1.12.0.tar.gz
+	sha256sums = 10689c101dcbfc2acafac87754aa3fabfdc10ae68db97689826690ce4396b391
 
 pkgname = ghostunnel
