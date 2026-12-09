@@ -122,7 +122,7 @@
 _pkgname=chatto-desktop
 pkgname=chatto-desktop-bin
 pkgver=0.6.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Team and group chat desktop application'
 arch=('x86_64' 'aarch64')
 url="https://github.com/chattocorp/chatto"
@@ -164,5 +164,6 @@ package() {
     #---------------- DESKTOP + LAUNCHER
     install -Dm644 "${srcdir}/${_pkgname}.desktop" -t "${pkgdir}/usr/share/applications/"
     install -dm755 "${pkgdir}/usr/bin"
+    chmod 755 "${pkgdir}/opt/${_pkgname}"
     ln -s "/opt/${_pkgname}/${_pkgname}" "${pkgdir}/usr/bin/${_pkgname}"
 }

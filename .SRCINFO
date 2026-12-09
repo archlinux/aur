@@ -1,7 +1,7 @@
 pkgbase = chatto-desktop-bin
 	pkgdesc = Team and group chat desktop application
 	pkgver = 0.6.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/chattocorp/chatto
 	arch = x86_64
 	arch = aarch64
