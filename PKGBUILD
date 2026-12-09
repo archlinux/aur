@@ -2,7 +2,7 @@
 # Maintainer: rsteube <rsteube@users.noreply.github.com>
 
 pkgname='carapace-aws-bin'
-pkgver=0.0.41
+pkgver=0.0.43
 pkgrel=1
 pkgdesc='An enriched aws completer'
 url='https://github.com/carapace-sh/carapace-aws'
@@ -12,14 +12,15 @@ provides=('carapace-aws')
 conflicts=('carapace-aws')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/carapace-sh/carapace-aws/releases/download/v${pkgver}/carapace-aws_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('b48572b9a4ddb526493615de4707a2b26375dd8b88dbf82a180574e0a56f8a56')
+sha256sums_aarch64=('89647a52c777041df7e6488326194dbd7c6ba0ef177954c57ded34b7ea8e97b8')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/carapace-sh/carapace-aws/releases/download/v${pkgver}/carapace-aws_${pkgver}_linux_386.tar.gz")
-sha256sums_i686=('775f757564f498e94f88e804e1e9b5334847b2038aee056cc4587104dcbd1e29')
+sha256sums_i686=('969b08bcbce9a874ce44de254b939012e083f0f56cc2e5a916d494dc8373794b')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/carapace-sh/carapace-aws/releases/download/v${pkgver}/carapace-aws_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('96a9446781c88250cd634b4f5b4effc3c90861ca1db6954cabebe8bc750173ed')
+sha256sums_x86_64=('ee39aeba30fc5b43bc553004a4b127f07626f2391a6613848531bb402c34aabd')
 
 package() {
   install -Dm755 "./carapace-aws" "${pkgdir}/usr/bin/carapace-aws"
+  install -Dm644 "./aws.db.zst" "${pkgdir}/usr/share/carapace/man/aws.db.zst"
 }
