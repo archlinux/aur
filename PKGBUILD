@@ -33,7 +33,7 @@ package() {
   cd "$srcdir"
 
   mkdir -p "${pkgdir}/opt/"
-  cp -r squashfs-root "${pkgdir}/opt/$pkgname"
+  cp -R squashfs-root "${pkgdir}/opt/$pkgname"
 
   # launcher script expects the binary at the AppDir root
   ln -s usr/bin/SoulseekQt "${pkgdir}/opt/$pkgname/SoulseekQt"
