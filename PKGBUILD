@@ -1,6 +1,6 @@
 # Maintainer: Display-HDMI <wjr2009945@163.com>
 pkgname=ceru-music-bin
-pkgver=2.7.0
+pkgver=2.8.0
 pkgrel=1
 pkgdesc='澜音 - 一款简洁优雅的跨平台音乐播放器，支持获取公开音乐信息和基于插件的播放功能。'
 arch=('x86_64')
@@ -56,7 +56,7 @@ _debdir='澜音'
 source=("LICENSE::https://raw.githubusercontent.com/timeshiftsauce/CeruMusic/main/LICENSE")
 source_x86_64=("${_debname}::https://github.com/timeshiftsauce/CeruMusic/releases/download/v${pkgver}/${_debname}")
 sha256sums=('156192fbbc7e97514fc250480ed4bd1570f1a7f6e59420b088b4151a7e68431b')
-sha256sums_x86_64=('17d190919960f05a6a9226e751e064c63005012b89c0a98ebda2608fb70703b2')
+sha256sums_x86_64=('9c8f407588b338f9107d0cf16f381c78011626aa4d16d83d6ec9736078bc8a37')
 
 prepare() {
     # 只解出 app.asar 与 app.asar.unpacked，跳过 218MB 的 electron 二进制、

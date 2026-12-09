@@ -1,6 +1,6 @@
 pkgbase = ceru-music-bin
 	pkgdesc = 澜音 - 一款简洁优雅的跨平台音乐播放器，支持获取公开音乐信息和基于插件的播放功能。
-	pkgver = 2.7.0
+	pkgver = 2.8.0
 	pkgrel = 1
 	url = https://ceru.docs.shiqianjiang.cn/
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = ceru-music-bin
 	conflicts = ceru-music-appimage
 	source = LICENSE::https://raw.githubusercontent.com/timeshiftsauce/CeruMusic/main/LICENSE
 	sha256sums = 156192fbbc7e97514fc250480ed4bd1570f1a7f6e59420b088b4151a7e68431b
-	source_x86_64 = ceru-music-2.7.0-linux-amd64.deb::https://github.com/timeshiftsauce/CeruMusic/releases/download/v2.7.0/ceru-music-2.7.0-linux-amd64.deb
-	sha256sums_x86_64 = 17d190919960f05a6a9226e751e064c63005012b89c0a98ebda2608fb70703b2
+	source_x86_64 = ceru-music-2.8.0-linux-amd64.deb::https://github.com/timeshiftsauce/CeruMusic/releases/download/v2.8.0/ceru-music-2.8.0-linux-amd64.deb
+	sha256sums_x86_64 = 9c8f407588b338f9107d0cf16f381c78011626aa4d16d83d6ec9736078bc8a37
 
 pkgname = ceru-music-bin
