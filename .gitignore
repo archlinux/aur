@@ -1,0 +1,7 @@
+src/
+pkg/
+sources/
+*.pkg.tar.*
+*.tar.gz
+*.tar.xz
+build.log

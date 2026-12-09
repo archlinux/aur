@@ -1,0 +1,13 @@
+post_install() {
+  if [ -d /usr/share/gnome-shell/extensions/frostedglass-dynamic-icons@frostedglass ]; then
+    echo ":: FrostedGlass was built with dynamic icons. Enable the extension as your user:"
+    echo "   gnome-extensions enable frostedglass-dynamic-icons@frostedglass"
+    echo "   (then log out and back in once)"
+  fi
+  echo ":: Pick a FrostedGlass folder colour in GNOME Tweaks or:"
+  echo "   gsettings set org.gnome.desktop.interface icon-theme FrostedGlass"
+}
+
+post_upgrade() {
+  post_install
+}
