@@ -1,7 +1,7 @@
 # Maintainer: D Basso <dbas.so@poul.org>
 
 pkgname=strata-files
-pkgver=1.2.2
+pkgver=1.3.0
 pkgrel=1
 pkgdesc='A fast, keyboard-first file manager for Linux'
 url='https://stratafiles.io/ '
@@ -9,33 +9,38 @@ license=(MIT)
 makedepends=('cargo' 'quickjs-ng')
 depends=(
   'bubblewrap'
-  'desktop-file-utils'
-  'ffmpeg'
-  'ffmpegthumbnailer'
+  'cairo'
   'fontconfig'
-  'glibc>=2.39'
-  'gst-libav'
-  'gstreamer'
-  'gst-plugins-base'
-  'gst-plugins-good'
-  'gtk4'
-  'gtksourceview5'
+  'gdk-pixbuf2'
+  'glib2'
   'gvfs'
+  'libxkbcommon'
+  'pango'
   'poppler-glib'
   'unrar'
+  'wayland'
   'xdg-utils'
 )
 optdepends=(
-  'gvfs-smb: SMB network share support'
-  'imagemagick: additional image preview support'
-  'libraw: camera RAW preview support'
-  'dcraw: camera RAW preview support'
-  'xdg-desktop-portal: use Strata for Open/Save file chooser dialogs'
-  'udiskie: unlock encrypted volumes with Strata'
+    "alsa-lib: preview sound through ALSA"
+    "ffmpeg: video previews"
+    "ffmpegthumbnailer: video thumbnails"
+    "gvfs-smb: SMB network locations"
+    "imagemagick: RAW image previews"
+    "libpulse: preview sound through PulseAudio or PipeWire"
+    "libraw: RAW image previews when ImageMagick is unavailable"
+    "libx11: X11 sessions"
+    "libxcursor: X11 sessions"
+    "libxi: X11 sessions"
+    "libxkbcommon-x11: X11 sessions"
+    "libxrandr: X11 sessions"
+    "squashfs-tools: AppImage icon thumbnails"
+    "vulkan-icd-loader: GPU rendering instead of the CPU renderer"
+    "xdg-terminal-exec: preferred Open in Terminal launcher (AUR)"
 )
 arch=('i686' 'x86_64')
 source=("https://github.com/lgse/strata/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('857b784edd448b72857cc27f0b8ee28811070cfbb45ed5f898387942a8a28269')
+sha256sums=('ffdff2382e114fd1822ddfff44fd6701ec6ba88c89a231fe3637ab665e2b47ef')
 
 options=(!lto)
 
