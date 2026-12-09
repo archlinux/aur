@@ -2,7 +2,7 @@
 # Contributor: tassiovirginio <tassiovirginio@gmail.com>
 
 pkgname=strata-bin
-pkgver=1.2.2
+pkgver=1.3.0
 pkgrel=1
 pkgdesc='A fast, keyboard-first file manager for Linux'
 arch=('x86_64' 'aarch64')
@@ -11,35 +11,41 @@ license=('MIT')
 provides=('strata-files')
 conflicts=('strata-files')
 depends=(
-  'bubblewrap'
-  'desktop-file-utils'
-  'ffmpeg'
-  'ffmpegthumbnailer'
-  'fontconfig'
-  'glibc>=2.39'
-  'gst-libav'
-  'gstreamer'
-  'gst-plugins-base'
-  'gst-plugins-good'
-  'gtk4'
-  'gtksourceview5'
-  'gvfs'
-  'poppler-glib'
-  'xdg-utils'
+    "bubblewrap"
+    "cairo"
+    "fontconfig"
+    "gdk-pixbuf2"
+    "glib2"
+    "glibc>=2.39"
+    "gvfs"
+    "libxkbcommon"
+    "pango"
+    "poppler-glib"
+    "wayland"
+    "xdg-utils"
 )
 optdepends=(
-  'gvfs-smb: SMB network share support'
-  'imagemagick: additional image preview support'
-  'libraw: camera RAW preview support'
-  'dcraw: camera RAW preview support'
-  'xdg-desktop-portal: use Strata for Open/Save file chooser dialogs'
-  'udiskie: unlock encrypted volumes with Strata'
+    "alsa-lib: preview sound through ALSA"
+    "ffmpeg: video previews"
+    "ffmpegthumbnailer: video thumbnails"
+    "gvfs-smb: SMB network locations"
+    "imagemagick: RAW image previews"
+    "libpulse: preview sound through PulseAudio or PipeWire"
+    "libraw: RAW image previews when ImageMagick is unavailable"
+    "libx11: X11 sessions"
+    "libxcursor: X11 sessions"
+    "libxi: X11 sessions"
+    "libxkbcommon-x11: X11 sessions"
+    "libxrandr: X11 sessions"
+    "squashfs-tools: AppImage icon thumbnails"
+    "vulkan-icd-loader: GPU rendering instead of the CPU renderer"
+    "xdg-terminal-exec: preferred Open in Terminal launcher (AUR)"
 )
 source_x86_64=(
   "https://github.com/lgse/strata/releases/download/v${pkgver}/strata-${pkgver}-x86_64-unknown-linux-gnu.tar.gz"
 )
-sha256sums_x86_64=('3a9559292fc5cd1e0038c57eee652691edfba3509bdac5ea55424d91bbf9adf4')
-sha256sums_aarch64=('8dc0bf3f4e62e1c7d894bbb7dda15006019253844342f9c5dea33638b308560d')
+sha256sums_x86_64=('a550bcca96a56340074140b0b262de348a0abb18a6d14960ed5933f41cea5792')
+sha256sums_aarch64=('53545aeebf0ca892375c21f727b512c6c5b6b329d2927c719a9f6bcca2ad365e')
 
 source_aarch64=(
   "https://github.com/lgse/strata/releases/download/v${pkgver}/strata-${pkgver}-aarch64-unknown-linux-gnu.tar.gz"
