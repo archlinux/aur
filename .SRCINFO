@@ -1,0 +1,31 @@
+pkgbase = wine-access-git
+	pkgdesc = Wine accessibility helper with MSAA, NVDA Controller, and Tolk compatibility for screen readers
+	pkgver = r94.ga81e6d9
+	pkgrel = 1
+	url = https://git.stormux.org/storm/wine-access
+	arch = x86_64
+	license = LGPL-2.1-or-later
+	license = BSD-3-Clause
+	makedepends = cmake
+	makedepends = git
+	makedepends = pkgconf
+	makedepends = mingw-w64-gcc
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = glib2
+	depends = wine
+	depends = libxcb
+	depends = at-spi2-core
+	depends = json-glib
+	depends = libx11
+	optdepends = orca>=51: Orca screen reader integration
+	provides = wine-access
+	provides = cthulhu-wine-access
+	conflicts = wine-access
+	conflicts = cthulhu-wine-access
+	options = !lto
+	source = wine-access::git+https://git.stormux.org/storm/wine-access.git
+	sha256sums = SKIP
+
+pkgname = wine-access-git
