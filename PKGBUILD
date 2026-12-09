@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A browser-based terminal manager with tmux-inspired UI"
 
-pkgver=0.0.242
+pkgver=0.0.245
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -32,8 +32,8 @@ source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}")
 sha256sums=('98585c5f76895a52a71c34496f488fcd89206f62a0fcadd31edd8a3a7a7a96b0'
             '6767451d6f8834c148d0403d2a55fde5d5b70984059d28fe1c614ec8f08a3250')
-sha256sums_x86_64=('b2012ffd58251759eeafb05a333ed444f5341b414bb954238b0bb1632a2a8119')
-sha256sums_aarch64=('bb1e6cfedcae66994e090dbdf07fd7fbda8a19745551762d8cb7d641ce811501')
+sha256sums_x86_64=('94569528eef00f070243f66b0e63244b4f7048fd4953658cf1bbd8dce021ea6d')
+sha256sums_aarch64=('99095bf905deea34d4192517d41f279bac608a8ae2c199a54afea77d1f5faa66')
 
 
 package() {
