@@ -3,7 +3,7 @@
 
 _pkgbase=spacetimedb
 pkgname=(${_pkgbase}{,-cli}-bin)
-pkgver=2.16.3
+pkgver=2.17.0
 pkgrel=1
 pkgdesc="A relational database and a server combined into one (binary version)"
 arch=('x86_64' 'aarch64')
@@ -16,11 +16,11 @@ source=("spacetime-BSL-${pkgver}.txt::${_git}/raw/v${pkgver}/LICENSE.txt"
 _source() { echo "spacetime-${CARCH}-${pkgver}.tar.gz::${_git}/releases/download/v${pkgver}/spacetime-${CARCH}-unknown-linux-gnu.tar.gz"; }
 source_x86_64=("$(CARCH=x86_64 _source)")
 source_aarch64=("$(CARCH=aarch64 _source)")
-sha256sums=('d4485877e576b02a295442505bba0ab7b76aebc9e8d76b64c467ff9590e781a3'
+sha256sums=('bba913e09c29a50f1606d96cc83a8258bc60f040cba4bef7cc7754a4992193b8'
             'bc5673cdabd668504a1cee7bb6995a49eb4c2f7314fc18830d3d368a0c6bcc16'
             '2a31e8040c5177900122e8aeacb333742676b5e8f05046b53dc1f8f7ff62de60')
-sha256sums_x86_64=('e2731e956a339d01a75500b164e7922fa3dd02a7315aecd35ed22d61a13fb338')
-sha256sums_aarch64=('ba955188eaa50e30bcb960f8e54b35b378e4a647994d6d17905f8f26af10fe5a')
+sha256sums_x86_64=('bd64808faf487aa0deeb7a667ae154ae8f370f09739aec8c922f40faf4ff4cc2')
+sha256sums_aarch64=('477d3f29855fc4d8c7f2a9e01fef5e48f7ee2ba1a03b194113c1192767d33735')
 
 _package() {
 	install -Dm644 "spacetime-BSL-${pkgver}.txt" -t "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.txt"
