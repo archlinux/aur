@@ -1,7 +1,7 @@
 # Maintainer: Eyad Sibai <eyadsibai at users dot noreply dot github dot com>
 pkgname=beam-tv-git
 _pkgname=beam-tv
-pkgver=r86.c5c35f3
+pkgver=r89.c009e46
 pkgrel=1
 pkgdesc="Beam: control LG, Samsung, Android/Google and DLNA TVs, Sonos, casting and a wireless 4K second screen from Linux"
 arch=('any')

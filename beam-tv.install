@@ -1,7 +1,7 @@
 post_install() {
   cat <<'MSG'
 ==> Set up your TV:          beam setup
-==> Omarchy bar remote:      omarchy plugin add https://github.com/eyadsibai/beam-tv-plugin --enable
+==> Omarchy bar remote:      omarchy plugin add https://github.com/eyadsibai/omarchy-beam-plugin --enable
                              (or copy it: cp -r /usr/share/beam-tv/omarchy-plugin ~/.config/omarchy/plugins/eyad.beam)
 ==> Omarchy menu TV entries: beam menu install
 ==> Media keys without Omarchy: systemctl --user enable --now beam-mpris.service
