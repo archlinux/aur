@@ -1,7 +1,7 @@
 # Maintainer: Nikos Toutountzoglou <nikos.toutou@protonmail.com>
 
 pkgname=ffmpeg-dektec-bin
-pkgver=9.0.2_dektec14
+pkgver=9.1_dektec1
 pkgrel=1
 epoch=1
 _tag="n${pkgver%%_*}-${pkgver#*_}"
@@ -20,7 +20,7 @@ conflicts=('ffmpeg-dektec')
 # producing an empty -debug package for DekTec's already-stripped binaries.
 options=('!debug')
 source=("${pkgname}-${_tag}-linux64.tar.xz::https://github.com/dektec-com/ffmpeg-dektec/releases/download/${_tag}/ffmpeg-dektec-${_tag}-linux64.tar.xz")
-sha256sums=('74c7b701d59f59c42bb989f752a4dfcebbd844c3913c6fd8d348917e0d00b570')
+sha256sums=('6565fc62cf2d26597b45a6934ce1219767d86b1344b6003c1b5958c865efcb03')
 
 package() {
   cd "ffmpeg-dektec-${_tag}-linux64"

@@ -1,6 +1,6 @@
 pkgbase = ffmpeg-dektec-bin
 	pkgdesc = FFmpeg with DekTec SDI, DVB-ASI and SMPTE ST 2110 devices (prebuilt DekTec Linux release)
-	pkgver = 9.0.2_dektec14
+	pkgver = 9.1_dektec1
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/dektec-com/ffmpeg-dektec
@@ -17,7 +17,7 @@ pkgbase = ffmpeg-dektec-bin
 	provides = ffmpeg-dektec
 	conflicts = ffmpeg-dektec
 	options = !debug
-	source = ffmpeg-dektec-bin-n9.0.2-dektec14-linux64.tar.xz::https://github.com/dektec-com/ffmpeg-dektec/releases/download/n9.0.2-dektec14/ffmpeg-dektec-n9.0.2-dektec14-linux64.tar.xz
-	sha256sums = 74c7b701d59f59c42bb989f752a4dfcebbd844c3913c6fd8d348917e0d00b570
+	source = ffmpeg-dektec-bin-n9.1-dektec1-linux64.tar.xz::https://github.com/dektec-com/ffmpeg-dektec/releases/download/n9.1-dektec1/ffmpeg-dektec-n9.1-dektec1-linux64.tar.xz
+	sha256sums = 6565fc62cf2d26597b45a6934ce1219767d86b1344b6003c1b5958c865efcb03
 
 pkgname = ffmpeg-dektec-bin
