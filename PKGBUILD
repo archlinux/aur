@@ -1,4 +1,4 @@
-# Maintainer: alrayyes <alrayyes@users.noreply.github.com>
+# Maintainer: Ryan Kes <alias+aur@ryankes.eu>
 #
 # Builds for real from the tagged release tarball, against Arch's own
 # python-* packages — not the frozen-binary approach the .deb/.rpm
@@ -14,7 +14,7 @@
 # (ssh://aur@aur.archlinux.org/movie-planner.git), pushed there by
 # the release job, not from here.
 pkgname=movie-planner
-pkgver=1.37.11
+pkgver=1.37.12
 pkgrel=1
 pkgdesc="CLI that logs watched movies and syncs them to a CalDAV calendar"
 arch=('any')
@@ -44,7 +44,7 @@ source=(
   "${pkgname}-${pkgver}.tar.gz::https://github.com/alrayyes/movie-planner/archive/${_tag}.tar.gz"
 )
 sha256sums=(
-  'ab6f0bdd5771234af9b66bf71bf8e411ddab3cf8190803f84c54f1b3aeffbc77'
+  '23f2a064c8ee3dfc1f07c396667975f1f62b090c675e3117cae43e95689d044a'
 )
 
 build() {
