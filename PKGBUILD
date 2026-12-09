@@ -3,7 +3,7 @@
 # Maintainer: Carlos Alexandro Becker <carlos at becker dot software>
 
 pkgname='nfpm-bin'
-pkgver=2.49.0
+pkgver=2.49.1
 pkgrel=1
 pkgdesc='nFPM is Not FPM - a simple deb, rpm, apk, ipk, and arch linux packager written in Go.'
 url='https://nfpm.goreleaser.com'
@@ -13,10 +13,10 @@ provides=('nfpm')
 conflicts=('nfpm')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/goreleaser/nfpm/releases/download/v${pkgver}/nfpm_${pkgver}_Linux_arm64.tar.gz")
-sha256sums_aarch64=('d4eee71839e92c68cbd3b101640bad32d2856fc551acae0635be9118e48c9d9c')
+sha256sums_aarch64=('c28f963b7fca909f4cd26d2b3b0103bd091dcf528850e82bda9beb6ffd610a6d')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/goreleaser/nfpm/releases/download/v${pkgver}/nfpm_${pkgver}_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('2afaa5ffb5e3493402e31e7c67a5a1fb42133e3f66fc315ca0051934125561c7')
+sha256sums_x86_64=('381db5efc5b65219f14b91aae0493577191ac399d1108abd5d1387a6ff900dd6')
 
 package() {
   # bin
