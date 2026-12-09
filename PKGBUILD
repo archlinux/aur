@@ -1,6 +1,6 @@
 # Maintainer: Tony MJ. <tonymj@proton.me>
 pkgname=scruple-bin
-pkgver=0.0.5
+pkgver=0.0.6
 pkgrel=1
 pkgdesc="Scruple (XSL / ℈) — minimalist, post-quantum (SQIsign + RandomX) UTXO cryptocurrency node and desktop wallet"
 arch=('x86_64')
@@ -16,7 +16,7 @@ source=(
   "SHA256SUMS.txt::${url}/releases/download/v${pkgver}/SHA256SUMS.txt"
 )
 sha256sums=(
-  '8312675ca002c6ca4f04b56f24a6c99c907f364cd4f1783a13c3b0063bb80291'
+  '677cbd1e6c4a2fc51d9eb03d2e637c09d15584a276d55b3499a267b69bc581b0'
   'SKIP'
 )
 
