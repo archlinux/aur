@@ -1,7 +1,7 @@
 pkgbase = zerror-bin
 	pkgdesc = Tauri + Vue based AI question bank app with OCS, custom AI providers and models
 	pkgver = 2.3.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://app.zerror.cc
 	arch = x86_64
 	license = MIT
@@ -16,6 +16,7 @@ pkgbase = zerror-bin
 	depends = glib2
 	depends = libsoup3
 	depends = hicolor-icon-theme
+	optdepends = fuse2: run via FUSE mount instead of extracting each launch
 	provides = zerror
 	conflicts = zerror
 	options = !strip
