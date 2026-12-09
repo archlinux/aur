@@ -3,17 +3,17 @@
 
 _pkgname=nperf-gui
 pkgname=nperf-gui-appimage
-pkgver=2.15.11
+pkgver=3.0.1
 pkgrel=1
 pkgdesc="Nperf wide-area network speed test application."
 arch=('x86_64')
 url="https://www.nperf.com/"
 license=('LicenseRef-nPerf')
-depends=('fuse')
+depends=('fuse3')
 provides=('nperf-gui')
 _filename="nPerf-${pkgver}-${arch}.AppImage"
 source=("https://repo.nperf.com/linux/nperf/nPerf-${pkgver}-${arch}.AppImage")
-sha256sums=('13e422321043f1350384c566f8dfca75ca93fd3ee84b471cf3030eed53402d87')
+sha256sums=('cb5b4dd91907293e325e9776eebffeff919ac43860b97c9976b1816613accfb1')
 options=('!strip' '!debug')
 prepare() 
 {
@@ -34,10 +34,11 @@ package()
   echo -e $ExecScript > "${pkgdir}/usr/bin/${_pkgname}"
   chmod 755 "${pkgdir}/usr/bin/${_pkgname}"
 
-  # Install global Desktop-Integration
-#   _sizes=('256x256' '128x128' '64x64' '48x48' '32x32' '22x22' '16x16')
-#   for _size in ${_sizes[@]}; do
-#   install -Dm644 "${srcdir}/squashfs-root/usr/share/icons/hicolor/${_size}/apps/nPerf.png" "${pkgdir}/usr/share/icons/hicolor/${_size}/apps/nPerf.png"
-#   done
-  install -Dm644 "${srcdir}/squashfs-root/usr/share/applications/com.nperf.tester.desktop" "${pkgdir}/usr/share/applications/com.nperf.tester.desktop"
+  # Desktop integration: 3.0 ships a generic Exec=nperf / Icon=icon entry
+  install -Dm644 "${srcdir}/squashfs-root/usr/share/icons/hicolor/256x256/apps/icon.png" \
+    "${pkgdir}/usr/share/icons/hicolor/256x256/apps/${_pkgname}.png"
+  install -Dm644 "${srcdir}/squashfs-root/usr/share/applications/com.nperf.nPerf.desktop" \
+    "${pkgdir}/usr/share/applications/com.nperf.nPerf.desktop"
+  sed -i -e "s/^Exec=.*/Exec=${_pkgname}/" -e "s/^Icon=.*/Icon=${_pkgname}/" \
+    "${pkgdir}/usr/share/applications/com.nperf.nPerf.desktop"
 }

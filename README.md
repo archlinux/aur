@@ -23,7 +23,8 @@ cd aur-nperf-gui-appimage
 makepkg -si
 ```
 
-Requires `fuse` (fuse2) at runtime to run the AppImage.
+Requires `fuse3` at runtime: since 3.0 the AppImage uses the static type2
+runtime, which only needs a `fusermount` binary (no libfuse2).
 
 ## Updating to a new version
 
