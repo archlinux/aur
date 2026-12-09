@@ -20,12 +20,12 @@
 : ${_install_path:=usr/lib}
 : ${_wmclass:=floorp}
 
-: ${_runtime_commit:=2f9b407d6b51011f5bfd94e258dd5274d3114a70} # daily-1189
+: ${_runtime_commit:=a9ac5988c8aeb362c86569d45f6ca2454c278070} # daily-1220
 
 _pkgname="floorp"
 pkgname="$_pkgname"
-pkgver=12.21.4
-pkgrel=2
+pkgver=12.21.5
+pkgrel=1
 pkgdesc="Firefox-based web browser focused on performance and customizability"
 url="https://github.com/Floorp-Projects/Floorp"
 license=('MPL-2.0')
@@ -122,7 +122,7 @@ source=(
   "$_pkgname.desktop"
 )
 sha256sums=(
-  '8836148ccd942043ad848a94670789687873ef801be5c4d402a1f730722da288' # cksum
+  '508fe2b7cfc7e74b72d211e1486e22f2a4b58812264d681a54d1af92fbd45798' # cksum
   'SKIP'
   'SKIP'
   '8b38d000950cddd5fa0e1598540590af21f1aae1d30212fb11197c8526662604'
