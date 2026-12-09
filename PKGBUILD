@@ -12,7 +12,7 @@
 # After changing this file: `makepkg --printsrcinfo > .SRCINFO`.
 
 pkgname=audiovek-gui
-pkgver=0.12.2
+pkgver=0.13.0
 pkgrel=1
 pkgdesc="Control Bose Bluetooth headphones and speakers (GTK 4 window)"
 arch=('x86_64' 'aarch64')
@@ -36,7 +36,7 @@ optdepends=(
     'wireplumber: 44.1 kHz for Bluetooth speakers in party mode'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('31be3a2e2c0b3639fc997f36031ee2ffe7a18c08c06b486915883340b16f1e2e')
+sha256sums=('d195e5c4410243956a546e4244411c14ff6b9dfe9fae9529335a76f951318e2a')
 
 _srcdir="audiovek-${pkgver}"
 
