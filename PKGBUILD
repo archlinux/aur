@@ -1,7 +1,7 @@
 # Maintainer: Eyad Sibai <eyadsibai at users dot noreply dot github dot com>
 pkgname=beam-tv-git
 _pkgname=beam-tv
-pkgver=r89.c009e46
+pkgver=r90.a7ed4ec
 pkgrel=1
 pkgdesc="Beam: control LG, Samsung, Android/Google and DLNA TVs, Sonos, casting and a wireless 4K second screen from Linux"
 arch=('any')
@@ -17,6 +17,7 @@ optdepends=(
   'hyprland: wireless monitor (tv-screen)'
   'ufw: beam firewall'
   'android-tools: Android/Google TV apps list and text typing over ADB (optional)'
+  'libcec: control the TV this computer is plugged into, over HDMI-CEC (cectv)'
 )
 provides=("$_pkgname")
 conflicts=("$_pkgname")
@@ -63,7 +64,7 @@ package() {
   # Tab completion (bash-completion loads a file per command, so each links to beam's)
   local bashc="$pkgdir/usr/share/bash-completion/completions"
   install -Dm644 .local/share/bash-completion/completions/beam "$bashc/beam"
-  for t in lgtv samsungtv androidtv cast tv-screen dlna; do ln -s beam "$bashc/$t"; done
+  for t in lgtv samsungtv androidtv cectv cast tv-screen dlna; do ln -s beam "$bashc/$t"; done
   install -Dm644 .local/share/zsh/site-functions/_beam "$pkgdir/usr/share/zsh/site-functions/_beam"
   install -Dm644 -t "$pkgdir/usr/share/fish/vendor_completions.d" .config/fish/completions/*.fish
 
