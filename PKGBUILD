@@ -3,7 +3,7 @@
 pkgauthor="mthds-ai"
 pkgname="mthds"
 pkgdesc="CLI and SDK for methods — reusable workflows for AI coding agents"
-pkgver=0.39.0
+pkgver=0.40.0
 pkgrel=1
 arch=("x86_64")
 url="https://mthds.ai/"
@@ -21,7 +21,7 @@ options=(!strip emptydirs staticlibs zipman)
 noextract=("${pkgname}-${pkgver}.tgz")
 
 source=("${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${_npmname}/-/${_npmname}-${_npmver}.tgz")
-b2sums=('ed4aa8ac5873dc264319b5ca1b936ec754d4996a2e9e3077ad06322e502b57f084d30ffac12459bd6c8f6f9ce4375496d24c946386e37fd4a283e31ba9968cd1')
+b2sums=('36bbd5d049e860e97a5b9146e64a8676d5120b6d1a03f1769b9cc996ed5d6c7b37935e3e8fd6d2bfe629d452a75ca73788a1d143f9f532bfb228f0dc72c4b00c')
 
 # Document: https://wiki.archlinux.org/title/Node.js_package_guidelines
 package() {
