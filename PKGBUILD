@@ -17,7 +17,7 @@ makedepends=(
   dotnet-vs-validation
   jq
 )
-# The commit the package was published from (tag v2.14.411), and the commit of the MessagePack
+# The commit the package was published from (tag v2.14.416), and the commit of the MessagePack
 # submodule it uses some sources of
 _commit="bc07eb9abd9b0f70c5f6de5b10e050db23a01f11"
 _messagepackcommit="a718919a6b01ca8bb883f579b3cc78f8cc219a81"
