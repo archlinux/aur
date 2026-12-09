@@ -368,8 +368,8 @@ build() {
   local _platyps="$srcdir/platyPS-module/platyPS"
   rm -rf "$_platyps"
   mkdir -p "$_platyps"
-  cp -r src/platyPS/. platyPS.schema.md "$srcdir"/platyPS-publish/{Markdown.MAML,YamlDotNet}.dll "$_platyps"/
-  cp -r templates "$_platyps"/
+  cp -R src/platyPS/. platyPS.schema.md "$srcdir"/platyPS-publish/{Markdown.MAML,YamlDotNet}.dll "$_platyps"/
+  cp -R templates "$_platyps"/
 
   ## PSScriptAnalyzer, assembled like Start-ScriptAnalyzerBuild in its build.psm1 does
   cd "$srcdir"/PSScriptAnalyzer || exit
@@ -513,7 +513,7 @@ _check_prebuilt() {
 
 package() {
   install -dm755 "$pkgdir/usr/share/powershell/Modules"
-  cp -r "$srcdir"/PowerShellEditorServices/module/{PSScriptAnalyzer,PowerShellEditorServices} \
+  cp -R "$srcdir"/PowerShellEditorServices/module/{PSScriptAnalyzer,PowerShellEditorServices} \
     "$pkgdir/usr/share/powershell/Modules/"
 
   install -dm755 "$pkgdir/usr/share/doc/$pkgname"
