@@ -1,7 +1,7 @@
 # Maintainer: Gaou Piou <i.am.piou@gmail.com>
 pkgname=frostedglass-icon-theme
 pkgver=6.0.48
-pkgrel=1
+pkgrel=2
 pkgdesc="Frosted milky-glass icon theme for GNOME with selectable folder colours"
 arch=('any')
 url="https://www.gnome-look.org/p/2383782"
@@ -12,7 +12,7 @@ makedepends=('curl' 'jq' 'libarchive')
 optdepends=('yaru-icon-theme: Yaru fallback icons (the theme inherits from Yaru)'
             'adwaita-icon-theme: fallback for icons not covered by FrostedGlass'
             'python-gobject: frostedglass_logo.py puts logos of uncovered apps on a tile'
-            'gnome-shell: the bundled dynamic-icons extension (build with FROSTEDGLASS_ICONS=dynamic)')
+            'gnome-shell: the bundled dynamic-icons extension (FROSTEDGLASS_ICONS=dynamic)')
 options=('!strip')
 
 # gnome-look/pling only hands out short-lived signed download URLs, so the
@@ -23,22 +23,41 @@ _project=2383782
 _tarball="frostedglass-icon-theme-${pkgver}.tar.gz"
 _sha256='1a88854175b31c2a54d65c8bbdab372d51112467d2c603a99b1584f31eb20499'
 
-# The base theme FrostedGlass (blue folders) is always installed. Every extra
-# folder colour is a full copy of the theme (FrostedGlass-<Colour>, ~5.5 MB
-# each), so you pick which ones to build:
-#   FROSTEDGLASS_COLORS   "all", "none", or names separated by spaces/commas
-#                         (e.g. "purple,teal-yaru"); asked when unset and run
-#                         from a terminal
+# Everything the theme itself carries is chosen at build time. When makepkg
+# runs in a terminal you are asked; otherwise the defaults below are used.
+#
+#   FROSTEDGLASS_COLORS   which folder colours to install: "all", "none", or
+#                         names separated by spaces/commas (e.g. "purple,teal-yaru").
+#                         FrostedGlass with blue folders is always installed; every
+#                         extra colour is a separate FrostedGlass-<Colour> theme
+#                         (~5.5 MB each).
 #   FROSTEDGLASS_BUTTON   "Show Applications" button: search-grid (default),
-#                         rocket, dots or squircle
-#   FROSTEDGLASS_ICONS    static (default) or dynamic (icons that change while
-#                         an app is running; ships the GNOME Shell extension)
-# Without a terminal and without the variables, no colour is built.
+#                         rocket, squircle, dots, or a path to your own SVG
+#   FROSTEDGLASS_ICONS    static (default) or dynamic (icons that change while an
+#                         app is running; ships a GNOME Shell extension that has
+#                         to be enabled once)
+#
+# Options that need the target user's own session (rewriting snap .desktop
+# icons, painting logos of installed apps onto tiles) are not package options:
+# run the shipped frostedglass_logo.py as that user afterwards.
 
 _base=(blue teal green yellow orange red pink purple graphite dark)
 _colors=()
 for _c in "${_base[@]}"; do _colors+=("$_c" "${_c}-yaru"); done
-_buttons=(search-grid rocket dots squircle)
+_buttons=(search-grid rocket squircle dots)
+_button_labels=(
+  "A search field above two rows of three tile shapes (default)"
+  "Chubby rocket with a flame – colourful in the dock"
+  "3×3 grid of FrostedGlass tile shapes"
+  "3×3 grid of dots"
+)
+
+_in_list() {
+  local _x=$1 _v
+  shift
+  for _v in "$@"; do [[ "$_v" == "$_x" ]] && return 0; done
+  return 1
+}
 
 _proper() {
   local IFS=- _p _x _out=()
@@ -83,6 +102,59 @@ _resolve_colors() {
   esac
 }
 
+_resolve_button() {
+  local _raw _ans _i _n=${#_buttons[@]}
+  if [[ -z "${FROSTEDGLASS_BUTTON:-}" && -t 0 ]]; then
+    echo ""
+    echo "══ frostedglass-icon-theme: \"Show Applications\" button ══"
+    for (( _i=0; _i<_n; _i++ )); do
+      printf "    %d) %-11s %s\n" "$((_i+1))" "${_buttons[$_i]}" "${_button_labels[$_i]}"
+    done
+    printf "    %d) %-11s %s\n" "$((_n+1))" "file" "your own SVG file"
+    read -r -p "  Button [1]: " _ans || _ans=1
+    _ans="${_ans:-1}"
+    if [[ "$_ans" =~ ^[0-9]+$ ]] && (( _ans >= 1 && _ans <= _n )); then
+      FROSTEDGLASS_BUTTON="${_buttons[$((_ans-1))]}"
+    elif [[ "$_ans" == "$((_n+1))" ]]; then
+      read -r -e -p "  Path to the SVG file: " FROSTEDGLASS_BUTTON
+    else
+      FROSTEDGLASS_BUTTON="$_ans"
+    fi
+  fi
+
+  _raw="${FROSTEDGLASS_BUTTON:-search-grid}"
+  _raw="${_raw/#\~/$HOME}"
+  if [[ -f "$_raw" ]]; then
+    grep -qi '<svg' "$_raw" || { echo "Error: not an SVG file: $_raw" >&2; exit 1; }
+    BUTTON=file; BUTTON_FILE="$_raw"; BUTTON_LABEL="file:$(basename "$_raw")"
+  elif _in_list "$_raw" "${_buttons[@]}"; then
+    BUTTON="$_raw"; BUTTON_FILE=""; BUTTON_LABEL="$_raw"
+  else
+    echo "Error: unknown button '$_raw' (available: ${_buttons[*]}, or a path to an SVG file)" >&2
+    exit 1
+  fi
+}
+
+_resolve_icons() {
+  local _ans
+  if [[ -z "${FROSTEDGLASS_ICONS:-}" && -t 0 ]]; then
+    echo ""
+    echo "══ frostedglass-icon-theme: icon behaviour ══"
+    echo "    1) static      every icon is always the same (default)"
+    echo "    2) dynamic     some icons change while the app runs (Files, Camera,"
+    echo "                   Rhythmbox, Mixxx, video player, Transmission, OBS, Terminal);"
+    echo "                   needs the bundled GNOME Shell extension and one logout"
+    read -r -p "  Choice [1]: " _ans || _ans=1
+    case "${_ans:-1}" in
+      2|d|D|dynamic) FROSTEDGLASS_ICONS=dynamic ;;
+      *) FROSTEDGLASS_ICONS=static ;;
+    esac
+  fi
+  ICONS="${FROSTEDGLASS_ICONS:-static}"
+  [[ "$ICONS" == static || "$ICONS" == dynamic ]] ||
+    { echo "Error: unknown icon mode '$ICONS' (available: static, dynamic)" >&2; exit 1; }
+}
+
 _make_theme() {
   local _dir=$1 _color=$2 _t
   _t="$srcdir/dist/$_dir"
@@ -100,8 +172,13 @@ _make_theme() {
 
   cp -a "$srcdir/$_srcname/variants/buttons" "$_t/buttons"
   cp -f "$srcdir/$_srcname/change-button.sh" "$_t/buttons/change-button.sh"
-  cp -f "$_t/buttons/$BUTTON.svg" "$_t/symbolic/actions/view-app-grid-symbolic.svg"
-  printf 'folders=%s\nskip=\nicons=%s\nbutton=%s\n' "$_color" "$ICONS" "$BUTTON" \
+  if [[ "$BUTTON" == file ]]; then
+    cp -f "$BUTTON_FILE" "$_t/buttons/custom.svg"
+    cp -f "$_t/buttons/custom.svg" "$_t/symbolic/actions/view-app-grid-symbolic.svg"
+  else
+    cp -f "$_t/buttons/$BUTTON.svg" "$_t/symbolic/actions/view-app-grid-symbolic.svg"
+  fi
+  printf 'folders=%s\nskip=\nicons=%s\nbutton=%s\n' "$_color" "$ICONS" "$BUTTON_LABEL" \
     > "$_t/variant.conf"
 
   # Upstream copies the base index.theme as is, so every variant would show up
@@ -133,12 +210,8 @@ build() {
   mkdir -p "$srcdir/dist"
 
   _resolve_colors
-  BUTTON="${FROSTEDGLASS_BUTTON:-search-grid}"
-  ICONS="${FROSTEDGLASS_ICONS:-static}"
-  [[ " ${_buttons[*]} " == *" $BUTTON "* ]] ||
-    { echo "Error: unknown button '$BUTTON' (available: ${_buttons[*]})" >&2; exit 1; }
-  [[ "$ICONS" == static || "$ICONS" == dynamic ]] ||
-    { echo "Error: unknown icon mode '$ICONS' (available: static, dynamic)" >&2; exit 1; }
+  _resolve_button
+  _resolve_icons
 
   _make_theme "FrostedGlass" "blue"
   local _c _names=()
@@ -147,7 +220,7 @@ build() {
     _make_theme "$_name" "$_c"
     _names+=("$_name")
   done
-  echo "==> Themes: FrostedGlass${_names[*]:+, ${_names[*]}} — button: $BUTTON, icons: $ICONS"
+  echo "==> Themes: FrostedGlass${_names[*]:+, ${_names[*]}} — button: $BUTTON_LABEL, icons: $ICONS"
 
   if [[ "$ICONS" == dynamic ]]; then
     install -dm755 "$srcdir/ext"
@@ -166,6 +239,8 @@ package() {
   if [[ -d "$srcdir/ext" ]]; then
     install -dm755 "$pkgdir/usr/share/gnome-shell/extensions"
     cp -a "$srcdir/ext/." "$pkgdir/usr/share/gnome-shell/extensions/"
+    install -Dm755 "$startdir/frostedglass-enable-dynamic-icons" \
+      "$pkgdir/usr/bin/frostedglass-enable-dynamic-icons"
   fi
 
   install -Dm644 "$srcdir/frostedglass-icon-theme-${pkgver}/README.md" \

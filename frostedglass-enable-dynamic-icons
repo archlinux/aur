@@ -1,0 +1,19 @@
+#!/bin/sh
+# Enable the FrostedGlass dynamic-icons GNOME Shell extension for the current user.
+set -eu
+
+uuid=frostedglass-dynamic-icons@frostedglass
+
+if ! command -v gnome-extensions >/dev/null 2>&1; then
+  echo "gnome-extensions not found – install gnome-shell first." >&2
+  exit 1
+fi
+
+if ! gnome-extensions list 2>/dev/null | grep -qx "$uuid"; then
+  echo "$uuid is not installed." >&2
+  echo "This package was built with static icons; rebuild with FROSTEDGLASS_ICONS=dynamic." >&2
+  exit 1
+fi
+
+gnome-extensions enable "$uuid"
+echo "Dynamic FrostedGlass icons enabled – log out and back in once to activate them."
