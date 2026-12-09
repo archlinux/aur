@@ -1,7 +1,7 @@
 pkgbase = prettier-ada
 	pkgdesc = Pretty printer for Ada.
 	pkgver = 27.0w
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/AdaCore/prettier-ada
 	arch = x86_64
 	license = Apache-2.0 WITH LLVM-exception
@@ -9,6 +9,7 @@ pkgbase = prettier-ada
 	depends = gcc-ada
 	depends = gnatcoll-core
 	depends = vss-text
+	options = !lto
 	source = https://github.com/charlie5/archlinux-gnatstudio-support/raw/refs/heads/main/gnatstudio-sources-2026/prettier-ada-src.tar.gz
 	sha256sums = eb4d22ae96746161a29718b18b45fb29f214d69e3726a7e8abfb08d3187c71f2
 
