@@ -2,7 +2,7 @@
 # Contributor: Clint Valentine <valentine.clint@gmail.com>
 
 pkgname=csvtk
-pkgver=0.38.0
+pkgver=0.39.0
 pkgrel=1
 pkgdesc="A cross-platform, efficient and practical CSV/TSV toolkit in Golang"
 arch=('x86_64')
@@ -10,7 +10,7 @@ url="https://github.com/shenwei356/csvtk"
 license=('MIT')
 makedepends=('go')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/shenwei356/csvtk/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('0b2ed4c03b6082179b6c0d117a6d8e74d9bf53f334bb15d952fa059f58206d06')
+sha256sums=('4c6cdae73e9ef357f2b511a9ff0c055d7abe6140afaf67e668008558425b1723')
 
 build(){
   cd "${pkgname}-${pkgver}"/${pkgname}
