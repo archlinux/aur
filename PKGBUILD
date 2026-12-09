@@ -2,10 +2,10 @@
 
 pkgname=open-ag-dsp
 pkgrel=1
-pkgver=0.0.1
-pkgdesc="[vibe coded alpha!] GUI/CLI applications to control Yamaha AG03/AG06 audio interfaces"
+pkgver=0.1.0
+pkgdesc="GUI/CLI applications to control Yamaha AG03/AG06 audio interfaces"
 url="https://gitlab.com/NikolasK-source/open-ag-dsp"
-license=('MIT')
+license=('GPL-3.0-or-later')
 arch=('x86_64' 'aarch64')
 makedepends=('cmake' 'cxxopts' 'gtest')
 source=("git+https://gitlab.com/NikolasK-source/open-ag-dsp.git#tag=v${pkgver}")
