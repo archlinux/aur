@@ -103,7 +103,7 @@ package() {
   # is called app. gunicorn (--chdir) and the agent find it there.
   local _home=/usr/share/$pkgname
   install -dm 755 "$pkgdir$_home"
-  cp -r app "$pkgdir$_home/"
+  cp -R app "$pkgdir$_home/"
 
   install -Dm 755 "$srcdir/agent.py" "$pkgdir/usr/lib/$pkgname/agent"
   install -Dm 755 "$srcdir/check-settings.py" "$pkgdir/usr/lib/$pkgname/check-settings"
