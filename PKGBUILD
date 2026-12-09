@@ -2,14 +2,16 @@
 
 pkgname=parse_args
 pkgver=0.9.1
-pkgrel=1
+pkgrel=2
 pkgdesc="An Ada 2012 package that provides simple command-line argument parsing."
 
 arch=(x86_64)
 url=https://github.com/jhumphry/parse_args
 license=(ISC)
 
+depends=(gcc-ada)
 makedepends=(gprbuild)
+options=(!lto)   # The static library would otherwise ship slim LTO objects, which makepkg strips.
 
 _commit=8b2e575ef44bad0050e2f954a5b847b5b49fdb09   # Upstream has not tagged 0.9.1; this is the commit that bumped the version.
 
@@ -41,7 +43,13 @@ build()
 {
   cd $srcdir/parse_args-$_commit
 
-  gprbuild -P parse_args.gpr
+  # Pass makepkg's flags, without -O2: they come after the project's -O3. Nothing is linked, so LDFLAGS isn't needed.
+  #
+  local _ada_flags="${CFLAGS//-Wformat}"
+  _ada_flags="${_ada_flags//-Werror=format-security}"
+  _ada_flags="${_ada_flags//-O2}"
+
+  gprbuild -P parse_args.gpr -cargs $_ada_flags -gargs
 }
 
 
