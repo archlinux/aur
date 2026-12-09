@@ -2,7 +2,7 @@
 
 pkgname=rust-blender-mcp-bin
 _pkgname=rust-blender-mcp
-pkgver=0.5.0
+pkgver=0.5.5
 pkgrel=1
 pkgdesc="MCP server for Blender, with 26 typed tools over a native in-Blender bridge"
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ options=('!strip' '!debug')
 _target="${CARCH}-unknown-linux-gnu"
 
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('60c5b0db6eba8b153339986c5e570ae0a348584251c030d13b66a5ff3089219a')
-sha256sums_aarch64=('96f24eb8f273eff47372f642aea9a76efbfb894599492995cfe65fa4893622ca')
+sha256sums_x86_64=('1a964ee459e32eb61369210351b1a4de508b0f84d080d076647e642b4fc592f3')
+sha256sums_aarch64=('fc5eae017d816623b22f5cdd6359ee01d416876c3494dca8d62dc1910bfa306f')
 
 source_aarch64=("${_pkgname}-${pkgver}-aarch64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-aarch64-unknown-linux-gnu.tar.gz")
 
