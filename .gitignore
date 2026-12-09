@@ -1,0 +1,6 @@
+*.pkg.tar.*
+*.tar.gz
+pkg/
+src/
+*.deb
+LICENSE-*
