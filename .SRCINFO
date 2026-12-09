@@ -1,7 +1,7 @@
 pkgbase = sheprd
 	pkgdesc = Native GPUI client for an installed Herdr daemon (formerly herdr-gpui)
 	pkgver = 20261209.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/sheprd-labs/sheprd
 	arch = x86_64
 	arch = aarch64
@@ -31,6 +31,7 @@ pkgbase = sheprd
 	optdepends = xclip: clipboard on X11
 	optdepends = vulkan-radeon
 	optdepends = vulkan-intel
+	provides = sheprd
 	provides = herdr-gpui
 	conflicts = herdr-gpui
 	conflicts = sheprd-bin

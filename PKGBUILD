@@ -2,7 +2,7 @@
 
 pkgname=sheprd
 pkgver=20261209.1 # renovate: datasource=github-releases depName=sheprd-labs/sheprd
-pkgrel=1
+pkgrel=2
 pkgdesc="Native GPUI client for an installed Herdr daemon (formerly herdr-gpui)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/sheprd-labs/sheprd"
@@ -36,7 +36,7 @@ optdepends=(
 	'vulkan-radeon'
 	'vulkan-intel'
 )
-provides=('herdr-gpui')
+provides=("$pkgname" 'herdr-gpui')
 conflicts=('herdr-gpui' "$pkgname-bin")
 replaces=('herdr-gpui')
 options=('!lto')
