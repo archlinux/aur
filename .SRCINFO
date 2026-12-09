@@ -1,6 +1,6 @@
 pkgbase = termy-bin
 	pkgdesc = Minimal GPUI-powered terminal (pre-compiled binary)
-	pkgver = 1.0.0rc.11
+	pkgver = 1.0.0rc.13
 	pkgrel = 1
 	url = https://github.com/lassejlv/termy
 	arch = x86_64
@@ -19,12 +19,12 @@ pkgbase = termy-bin
 	provides = termy
 	conflicts = termy
 	source = termy.desktop
-	source = LICENSE::https://raw.githubusercontent.com/lassejlv/termy/v1.0.0-rc.11/LICENSE
-	source = termy_icon.png::https://raw.githubusercontent.com/lassejlv/termy/v1.0.0-rc.11/assets/termy_icon.png
+	source = LICENSE::https://raw.githubusercontent.com/lassejlv/termy/v1.0.0-rc.13/LICENSE
+	source = termy_icon.png::https://raw.githubusercontent.com/lassejlv/termy/v1.0.0-rc.13/assets/termy_icon.png
 	b2sums = ce3f66620d3a7da5bd6e017d3432e2f509c095aa32ee8b7ea4ccf24d879f201bf29e62b59708bf32a01338ceedb4bbe9152ee7209564cd0191e5a9c58f8389e2
 	b2sums = 0128ba93a8dc10df25286bd85db9df93ef7ad68abd077d895ba29c2b1af7eca9530dc7146f0941ff128738416e2319ed3f906ac3525f26eff2589be9369149eb
 	b2sums = 846adc793544028ef1bb111802a2e61013f6a0623f86d8546e27210ded24b1ef367e73ea4cda56a15f40c85a893d2f5c8288bbde035c9d77aa53d2fd223ead90
-	source_x86_64 = termy-1.0.0rc.11-x86_64.tar.gz::https://github.com/lassejlv/termy/releases/download/v1.0.0-rc.11/Termy-v1.0.0-rc.11-linux-x86_64.tar.gz
-	b2sums_x86_64 = 8ee843072787709566310c094d9950c291d21e47774a919ca43845134ee4d561dc30e05c49e63d8f9df33c2baa026d0a0b7cbd9ec7c6c5ce00cc7553c85e7e53
+	source_x86_64 = termy-1.0.0rc.13-x86_64.tar.gz::https://github.com/lassejlv/termy/releases/download/v1.0.0-rc.13/Termy-v1.0.0-rc.13-linux-x86_64.tar.gz
+	b2sums_x86_64 = 9b879dc60253a4891308e02731f8230f923296146a307116c5abb9bcfdacfa39448fe00aabadffdedddeb21eeb49fbbb47f1c2e133fe8d4ed8d2200e028d836d
 
 pkgname = termy-bin
