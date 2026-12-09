@@ -8,9 +8,6 @@ arch=('x86_64')
 url="https://www.dektec.com/downloads/utilities/"
 license=('LicenseRef-custom')
 depends=('gcc-libs' 'glibc' 'dektec-drivers-dkms')
-# Alternate version of the former dektec-utilities bundle: pacman offers to
-# remove the bundle when installing this.
-conflicts=('dektec-utilities')
 options=('!debug')
 # Built from the upstream source zip against DTAPI from the LinuxSDK.
 # _sdkver is the LinuxSDK the DTAPI objects are linked from; bump pkgrel
