@@ -28,7 +28,15 @@ prepare()
 {
     cd "$srcdir/$_srcdir"
 
+    # Upstream's 'make all' also builds the tests, and their project can't find spawn.gpr unless spawn is already
+    # installed. Leave them out; check() builds them.
+    #
     patch -Np0 -i "$srcdir/remove_broken_tests_from_Makefile.patch"
+
+    # check_die expects its child's output to be "help", but on exit GNAT's Text_IO ends the line, so on Linux the
+    # output is "help" and a line feed.
+    #
+    sed -i 's/Listener.Output \/= "help"/Listener.Output \/= "help" \& ASCII.LF/' testsuite/spawn/check_die.adb
 }
 
 
@@ -45,6 +53,31 @@ build()
 
     LIBRARY_TYPE=relocatable \
     gprbuild -P gnat/spawn_glib.gpr -j$(nproc) -cargs $_ada_flags -largs $LDFLAGS -gargs
+}
+
+
+check()
+{
+    cd "$srcdir/$_srcdir"
+
+    # Build upstream's tests against the static library from build(). Pass the same flags, so that the library isn't
+    # recompiled.
+    #
+    local _ada_flags="${CFLAGS//-Wformat}"
+    _ada_flags="${_ada_flags//-Werror=format-security}"
+
+    gprbuild -p -j0 -P gnat/tests/spawn_tests.gpr -aP gnat -XSPAWN_LIBRARY_TYPE=static \
+             -cargs $_ada_flags -largs $LDFLAGS -gargs
+
+    # Run each test here: upstream's 'make check' runs them in one shell loop, so only the last one's status counts.
+    # Leave out check_cmd, which tests Windows' cmd.exe argument quoting and fails elsewhere.
+    #
+    local _test
+    for _test in spawn_test spawn_unexpected wait_all spawn_bad_exe check_die spawn_kill spawn_stty
+    do
+        echo "== $_test"
+        .obj/spawn_test/$_test
+    done
 }
 
 
