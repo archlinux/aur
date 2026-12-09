@@ -45,9 +45,13 @@ build()
    _ada_flags="${_ada_flags//-Werror=format-security}"
 
    make GPROPTS_EXTRA="-cargs $_ada_flags -gargs"
+
+   # The docs' output goes to log files, so show their ends if the build fails.
+   #
    make -C doc all                 \
         1> build_docs-warnings.log \
-        2> build_docs-errors.log
+        2> build_docs-errors.log   \
+     || { tail -n 40 build_docs-warnings.log build_docs-errors.log; false; }
 }
 
 
