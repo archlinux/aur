@@ -1,6 +1,6 @@
 pkgbase = uqportal-bin
 	pkgdesc = uQ's file manager, file picker and Open with dialog (an xdg-desktop-portal backend) in the uQ theme (prebuilt)
-	pkgver = 0.11.2
+	pkgver = 0.12.0
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uqportal
 	install = uqportal-bin.install
@@ -16,6 +16,7 @@ pkgbase = uqportal-bin
 	depends = xdg-utils
 	depends = libarchive
 	depends = glib2
+	depends = libcups
 	depends = gvfs
 	depends = gvfs-mtp
 	depends = polkit
@@ -30,13 +31,13 @@ pkgbase = uqportal-bin
 	optdepends = gvfs-smb: Windows and NAS shares
 	optdepends = oysterav: flagged files and the last scan shown in each folder
 	optdepends = uq: File picker page in uQ Settings
-	provides = uqportal=0.11.2
+	provides = uqportal=0.12.0
 	conflicts = uqportal
 	conflicts = uq<0.3.41
-	noextract = uqportal-0.11.2-1-x86_64.pkg.tar.zst
+	noextract = uqportal-0.12.0-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = uqportal-0.11.2-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqportal/releases/download/v0.11.2/uqportal-0.11.2-1-x86_64.pkg.tar.zst
-	sha256sums = fd212f17592e855d8204b557debb5b938056bfab68289ec5e1a05e21430ce3d6
+	source = uqportal-0.12.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqportal/releases/download/v0.12.0/uqportal-0.12.0-1-x86_64.pkg.tar.zst
+	sha256sums = 086a20285e0c5af2a4c4665310be70f4dccc48ef6bfdce17b33f056acdef0630
 
 pkgname = uqportal-bin
