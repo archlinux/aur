@@ -1,0 +1,21 @@
+pkgbase = halo3-bin
+	pkgdesc = Native 64-bit Linux PC port of Halo 3
+	pkgver = 0.10.6
+	pkgrel = 1
+	url = https://github.com/summers-aaron/halo-3
+	arch = x86_64
+	license = custom
+	depends = dbus
+	depends = freetype2
+	depends = glibc
+	depends = libx11
+	depends = vulkan-icd-loader
+	optdepends = vulkan-driver: Vulkan implementation for your GPU
+	optdepends = xdg-desktop-portal: desktop-native ISO file chooser
+	options = !strip
+	source = halo3-bin-0.10.6-Linux-x86_64.tar.gz::https://github.com/summers-aaron/halo-3/releases/download/v0.10.6/Halo3-v0.10.6-Linux-x86_64.tar.gz
+	source = LICENSE::https://raw.githubusercontent.com/summers-aaron/halo-3/v0.10.6/LICENSE
+	sha256sums = 14beea884f63841c923a04768344c8b2fbdcd4e2326275baaccbd7c76ec79945
+	sha256sums = a0c57686ff9f7208bc12b538873df9d7e515259775755d956025e66255dc69d1
+
+pkgname = halo3-bin
