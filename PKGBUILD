@@ -1,34 +1,36 @@
 # Maintainer: Glax its@glax.dev
 pkgname=mica-bin
-pkgver=1.0.0
-pkgrel=5
+pkgver=2.0.0
+pkgrel=1
 pkgdesc="Use your Android phone as a microphone"
 arch=('x86_64')
 url="https://github.com/acaimingus/Mica"
 license=('MIT')
-source=("${pkgname}-${pkgver}_${pkgrel}::${url}/releases/download/${pkgver}/MicaListener-${pkgver}-amd64" # binary
+source=("${pkgname}-listener-${pkgver}_${pkgrel}::${url}/releases/download/${pkgver}/mica-listener" # binary
+	"${pkgname}-pairing-${pkgver}_${pkgrel}::${url}/releases/download/${pkgver}/mica-pairing" # pairing
 	"MicaListener.desktop"
 	"micalistener.service::${url}/raw/refs/heads/main/Packaging/Debian/usr/lib/systemd/user/micalistener.service" # systemd service
 	"micalistener.install")
-sha256sums=("53283c0e774af27681a88e23533226a2bed20d4932d31f06a8abdf01548c7c1a"
+sha256sums=("9d5e591c36671428a25d8d69857a261ccbd65ebf3b69755f8dba6a0aa9f3ff03"
+	"9d56f73366b36e3d9889c004f3f2e6fbff0f1b9a9c45bcd447803ba6f5ea128f"
 	"ccad0d61376365af60bd81ed1bd4d56c057d9959ffe341a98f7022990059048c"
-	"6ead1a31b9183f1d41962e1ded5a54409dd2409ab4a21eff5a9d78eef82bd2bf"
+	"93f41dea2c95a51d7ee412f377b3ea7aa01d171da3227a6f2ebd3c667d7de7ee"
 	"f98a73249a1bbb34b9562e21d5fab2fd95cfbf41c470eed4e89abcacbdb812f9")
-noextract=("${pkgname}-${pkgver}_${pkgrel}")
-provides=("mica" "micalistener")
+noextract=("${pkgname}-listener-${pkgver}_${pkgrel}"
+	"${pkgname}-pairing-${pkgver}_${pkgrel}")
+provides=("mica" "mica-listener" "mica-pairing")
+conflicts=("micalistener") # old name
 install="micalistener.install"
 depends=("avahi" "pipewire")
 optdepends=("systemd: Automatic service startup")
 
 package() {
 	# Copy files
-	install -Dm755 "${srcdir}/${pkgname}-${pkgver}_${pkgrel}" "${pkgdir}/usr/bin/MicaListener"
+	install -Dm755 "${srcdir}/${pkgname}-listener-${pkgver}_${pkgrel}" "${pkgdir}/usr/bin/mica-listener"
+	install -Dm755 "${srcdir}/${pkgname}-pairing-${pkgver}_${pkgrel}" "${pkgdir}/usr/bin/mica-pairing"
 
 	# Add .desktop entry
 	install -Dm644 "${srcdir}/MicaListener.desktop" "${pkgdir}/usr/share/applications/MicaListener.desktop"
-
-	# Update .desktop entry
-	# command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database || true
 
 	# Install service
 	install -Dm644 "${srcdir}/micalistener.service" "${pkgdir}/usr/lib/systemd/user/micalistener.service"
