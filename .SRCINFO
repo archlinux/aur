@@ -1,15 +1,16 @@
 pkgbase = lssh
 	pkgdesc = Simple SSH server manager
-	pkgver = 0.4.2
+	pkgver = 0.4.3
 	pkgrel = 1
 	url = https://github.com/Lecer69/LSSH
 	arch = x86_64
 	license = Unlicense
 	makedepends = cargo
 	depends = openssh
+	depends = rsync
 	depends = dbus
 	options = !debug
-	source = lssh-0.4.2.tar.gz::https://github.com/Lecer69/LSSH/archive/v0.4.2.tar.gz
-	sha256sums = 7b1b2ed6cf36b8783a8e6dbac210be4911a194f196e57114b1e4ad0909265637
+	source = lssh-0.4.3.tar.gz::https://github.com/Lecer69/LSSH/archive/v0.4.3.tar.gz
+	sha256sums = 3707437c4025d1d92ed711737f94a1e0f2fc52e73ff1bd5ab50cb5146e381c71
 
 pkgname = lssh

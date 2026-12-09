@@ -1,17 +1,17 @@
 # Maintainer: Lecer69 <https://github.com/Lecer69>
 pkgname=lssh
-pkgver=0.4.2
+pkgver=0.4.3
 pkgrel=1
 pkgdesc="Simple SSH server manager"
 arch=('x86_64')
 url="https://github.com/Lecer69/LSSH"
 license=('Unlicense')
-depends=('openssh' 'dbus')
+depends=('openssh' 'rsync' 'dbus')
 makedepends=('cargo')
 options=('!debug')
 # pkgver, pkgrel and sha256sums are filled in by .github/workflows/aur.yml on release.
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Lecer69/LSSH/archive/v$pkgver.tar.gz")
-sha256sums=('7b1b2ed6cf36b8783a8e6dbac210be4911a194f196e57114b1e4ad0909265637')
+sha256sums=('3707437c4025d1d92ed711737f94a1e0f2fc52e73ff1bd5ab50cb5146e381c71')
 
 build() {
     cd "LSSH-$pkgver"
