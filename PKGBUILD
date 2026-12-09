@@ -1,6 +1,6 @@
 # Maintainer: erdii <me at erdii dot engineering>
 pkgname=osdctl
-pkgver=0.67.0
+pkgver=0.68.0
 pkgrel=0
 pkgdesc="CLI for the OSD utilities"
 arch=("any")
@@ -10,7 +10,7 @@ license=("Apache")
 depends=()
 makedepends=("go" "goreleaser")
 source=("osdctl-${pkgver}::git+https://github.com/openshift/osdctl#tag=v${pkgver}")
-sha256sums=('70aa0d9c0f2f0522adbeb94f05c8085f9b5bdb7602134e55282ce5ae83dc5be2')
+sha256sums=('c46b41d50bdd344cf20a83bf070ed788a5383e3d41920d80c70c7e7d89c5e327')
 
 build() {
   cd "${srcdir}/osdctl-${pkgver}"
