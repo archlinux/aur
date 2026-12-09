@@ -1,14 +1,14 @@
 # Maintainer: Alexandre Leconte <aleconte@dwightstudio.fr>
 pkgname=jarmemu
-pkgver=1.1.7
-pkgrel=2
+pkgver=1.1.8
+pkgrel=1
 pkgdesc="Simple ARMv7 simulator written in Java, intended for educational purpose"
 arch=('any')
 url="https://dwightstudio.fr/jarmemu"
 license=('GPL-3')
 groups=()
 depends=("java-runtime>=21")
-makedepends=("desktop-file-utils")
+makedepends=()
 optdepends=()
 provides=()
 conflicts=()
@@ -19,7 +19,7 @@ install=
 changelog=
 source=("https://github.com/Dwight-Studio/JArmEmu/releases/download/v$pkgver/JArmEmu-$pkgver.zip")
 noextract=()
-sha256sums=("2c6d285734f9040e978848d535658e0b3ec71b2f0530c87230aa86230b5d3bdb")
+sha256sums=("3a36495cdb0c663b65869df39570b0f8e6385ea55c1145626ac296c588868159")
 
 build() {
     cd $srcdir/jarmemu
