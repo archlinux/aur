@@ -1,0 +1,21 @@
+pkgbase = srecord-git
+	pkgdesc = A collection of powerful tools for manipulating EPROM load files
+	pkgver = 1.65.r124.g6fa25239
+	pkgrel = 1
+	url = https://srecord.sourceforge.net/
+	arch = i686
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = git
+	makedepends = cmake
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = libgcrypt
+	provides = srecord=1.65.r124.g6fa25239
+	conflicts = srecord
+	options = staticlibs
+	source = git+https://git.code.sf.net/p/srecord/code
+	sha256sums = SKIP
+
+pkgname = srecord-git
